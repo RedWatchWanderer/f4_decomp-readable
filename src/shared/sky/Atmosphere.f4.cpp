@@ -164,7 +164,7 @@ struct ModelEntryQueue
     void* pLock;   // 0x10
 };
 
-void BSResource_EntryQueue_Push_BGSDeferredPathHelper(ModelEntryQueue* apQueue, BSResource::EntryBase* apEntry);   // BSResource::EntryQueue<...>::Push
+void BSResource_EntryQueue_Push_NiNode(ModelEntryQueue* apQueue, BSResource::EntryBase* apEntry);   // BSResource::EntryQueue<...>::Push
 
 // The database's ring of release queues and the index of the one in use.
 struct ModelEntryQueueRing
@@ -178,7 +178,7 @@ struct ModelEntryQueueRing
         // keeps the add and the wrap as two separate steps.
         unsigned __int64 uiIndex = uiCurrentQueue + (QUEUE_COUNT - 1);   // a 64-bit index
         __assume(uiIndex < 2 * QUEUE_COUNT);
-        BSResource_EntryQueue_Push_BGSDeferredPathHelper(&aQueues[uiIndex % QUEUE_COUNT], apEntry);
+        BSResource_EntryQueue_Push_NiNode(&aQueues[uiIndex % QUEUE_COUNT], apEntry);
     }
 
     ModelEntryQueue aQueues[QUEUE_COUNT];   // 0x0000
@@ -192,7 +192,7 @@ struct ModelEntryDB
     ModelEntryQueueRing kReleaseQueues;     // 0x88700
 };
 
-extern ModelEntryDB* BSTSingletonSDMBase_pinstanceS_4;   // BSResource::EntryDB<BSModelDB::DBTraits> instance pointer
+extern ModelEntryDB* BSTSingletonSDMBase_pinstanceS_BSModelDB;   // BSResource::EntryDB<BSModelDB::DBTraits> instance pointer
 
 // BSResource::RHandleType<Entry<NiPointer<NiNode>>, EntryDB<BSModelDB::DBTraits>>:
 // a counted reference to a model database entry.
@@ -210,7 +210,7 @@ public:
 
     static void Release(BSResource::EntryBase* apEntry)
     {
-        ModelEntryDB* pDB = BSTSingletonSDMBase_pinstanceS_4;
+        ModelEntryDB* pDB = BSTSingletonSDMBase_pinstanceS_BSModelDB;
         if (BSResource::EntryDBBaseUtil::ReleaseEntryAction(apEntry))
             pDB->kReleaseQueues.PushReleased(apEntry);
     }
@@ -239,7 +239,7 @@ namespace BSModelDB
     };
 }
 
-int BSModelDB_Demand_BSModelDB(const char* apPath, ModelHandle& arHandle, const BSModelDB::ArgsType& arArgs);   // BSModelDB::Demand
+int BSModelDB_Demand_BSResource(const char* apPath, ModelHandle& arHandle, const BSModelDB::ArgsType& arArgs);   // BSModelDB::Demand
 
 class BSShaderManager
 {
@@ -274,7 +274,7 @@ void Atmosphere::Init(NiNode* apSkyRoot, BSFogProperty* apFog)
 
     ModelHandle handle;
     BSModelDB::ArgsType kArgs;
-    if (BSModelDB_Demand_BSModelDB("Meshes\\Sky\\Atmosphere.nif", handle, kArgs) == 0)
+    if (BSModelDB_Demand_BSResource("Meshes\\Sky\\Atmosphere.nif", handle, kArgs) == 0)
     {
         NiAVObject* pObject = static_cast<ModelEntry*>(handle.pEntry)->pData;
         if (pObject)

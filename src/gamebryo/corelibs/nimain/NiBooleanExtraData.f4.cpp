@@ -5,8 +5,8 @@
 // @f4 0x141bd0250
 namespace ns_NiBooleanExtraData_CreateClone {
 // src: checked FO4 clone template; target RTTI identifies NiBooleanExtraData. Field defaults, base constructor/copy bindings and TLS category recovered independently.
-extern __declspec(thread) unsigned etMemContextS_2;struct Tag{unsigned old;Tag(unsigned v):old(etMemContextS_2){etMemContextS_2=v;}~Tag(){etMemContextS_2=old;}};extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
-struct Clone;struct Ctor_NiExtraData_ctor_void{virtual ~Ctor_NiExtraData_ctor_void();void* f8;void* f10;Ctor_NiExtraData_ctor_void();void NiExtraData_CopyMembers(Ctor_NiExtraData_ctor_void*,Clone*);};struct NiBooleanExtraData:Ctor_NiExtraData_ctor_void{unsigned char value;NiBooleanExtraData():value(0){}virtual ~NiBooleanExtraData();NiBooleanExtraData* CreateClone(Clone&);};
+extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned v):old(etMemContextS){etMemContextS=v;}~Tag(){etMemContextS=old;}};extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
+struct Clone;struct Ctor_NiExtraData_ctor{virtual ~Ctor_NiExtraData_ctor();void* f8;void* f10;Ctor_NiExtraData_ctor();void NiExtraData_CopyMembers(Ctor_NiExtraData_ctor*,Clone*);};struct NiBooleanExtraData:Ctor_NiExtraData_ctor{unsigned char value;NiBooleanExtraData():value(0){}virtual ~NiBooleanExtraData();NiBooleanExtraData* CreateClone(Clone&);};
 NiBooleanExtraData* NiBooleanExtraData::CreateClone(Clone& clone){Tag tag(0x3c);if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);void* memory=MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(NiBooleanExtraData),0,false);NiBooleanExtraData* result=memory?new(memory)NiBooleanExtraData:0;NiExtraData_CopyMembers(result,&clone);result->value=value;return result;}
 }   // namespace ns_NiBooleanExtraData_CreateClone
 
@@ -35,12 +35,12 @@ inline MemoryManager& GetMemoryManager()
 }
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 

@@ -92,7 +92,7 @@ extern "C" uint8_t MemoryManager_Instance_cbuffer;
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
 extern "C" void* BSGrassShaderProperty_ctor(void* obj);
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void* MemoryManager_Allocate(void* mgr, size_t size, uint32_t align, bool zero);
 
 struct AutoTag {
@@ -100,13 +100,13 @@ struct AutoTag {
 
     AutoTag(uint32_t v)
     {
-        prev = etMemContextS_2;
-        etMemContextS_2 = v;
+        prev = etMemContextS;
+        etMemContextS = v;
     }
 
     ~AutoTag()
     {
-        etMemContextS_2 = prev;
+        etMemContextS = prev;
     }
 };
 
@@ -197,53 +197,53 @@ void CreateNS_BSGrassShaderProperty_Create(void)
 }   // namespace ns_CreateNS_BSGrassShaderProperty_Create
 
 // @f4 0x142825870
-namespace ns_lambda_62f22f16_ctor {
+namespace ns_BSGrassShaderProperty_lambda_62f22f16_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_62f22f16_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BSGrassShaderProperty_lambda_62f22f16_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_62f22f16_ctor
+}   // namespace ns_BSGrassShaderProperty_lambda_62f22f16_ctor
 
 // @f4 0x142825880
-namespace ns_lambda_62f22f16_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
-void BSResource_Streamer_RescheduleEntry_TES_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BSGrassShaderProperty_lambda_62f22f16_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_62f22f16_operator_call(unsigned int* apValue, void** appObject)
+bool BSGrassShaderProperty_lambda_62f22f16_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_TES_2(BSTSingletonSDMBase_pinstanceS_23 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_62f22f16_operator_call
+}   // namespace ns_BSGrassShaderProperty_lambda_62f22f16_operator_call
 
 // @f4 0x142825910
-namespace ns_lambda_009c4fe1_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_23;
+namespace ns_BSGrassShaderProperty_lambda_009c4fe1_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager (the first argument is not used); always returns true.
-bool lambda_009c4fe1_operator_call(void* context, void* const& item)
+bool BSGrassShaderProperty_lambda_009c4fe1_operator_call(void* context, void* const& item)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, item);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, item);
     return true;
 }
-}   // namespace ns_lambda_009c4fe1_operator_call
+}   // namespace ns_BSGrassShaderProperty_lambda_009c4fe1_operator_call
 
 // @f4 0x142825930
-namespace ns_lambda_009c4fe1_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_23;
+namespace ns_BSGrassShaderProperty_lambda_009c4fe1_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_009c4fe1_helper_func_cdecl(void* apArg)
+bool BSGrassShaderProperty_lambda_009c4fe1_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_009c4fe1_helper_func_cdecl
+}   // namespace ns_BSGrassShaderProperty_lambda_009c4fe1_helper_func_cdecl
 
 // @f4 0x142825960
 namespace ns_BSGrassShaderProperty_scalar_deleting_dtor {

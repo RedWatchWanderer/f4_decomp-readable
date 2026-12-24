@@ -72,7 +72,7 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {};
 typedef BSTTuple<BSFixedString, BSFixedString> EventPair;
 typedef BSScrapArray<EventPair> EventArray;
 // Remove receives the scrap array as its object, followed by the index and count.
-extern void BSTArray_Remove_BShkbAnimationGraph_2(EventArray *, unsigned, unsigned);
+extern void BSTArray_Remove_BSFixedString_BSScrapArrayAllocator(EventArray *, unsigned, unsigned);
 static __forceinline int Find(const EventArray &events, const EventPair &key) {
   int found = -1;
   for (unsigned i = 0; i < events.size && found == -1; ++i)
@@ -84,7 +84,7 @@ static __forceinline bool RemoveEvent(EventArray &events,
                                       const EventPair &key) {
   int found = Find(events, key);
   if (found != -1)
-    BSTArray_Remove_BShkbAnimationGraph_2(&events, found, 1);
+    BSTArray_Remove_BSFixedString_BSScrapArrayAllocator(&events, found, 1);
   return found != -1;
 }
 static __forceinline void AddEvent(EventArray &events, const EventPair &key) {
@@ -128,15 +128,15 @@ struct LoadedPayloads : BSTSmallArrayHeapAllocatorCore {
     }
   }
 };
-extern const char string_431[];
-extern const char string_417[];
+extern const char str_Exit[];
+extern const char str_Enter[];
 extern BSFixedString StateEnterPayloadNameSC;
 extern unsigned S2_BShkbAnimationGraph;
 extern void atexit_BSAnimationGraphEventUtils_QStateEnterPayload_StateEnterPayloadNameSC();
 static __forceinline const BSFixedString &Enter() {
   if (!(S2_BShkbAnimationGraph & 1)) {
     S2_BShkbAnimationGraph |= 1;
-    new (&StateEnterPayloadNameSC) BSFixedString(string_417);
+    new (&StateEnterPayloadNameSC) BSFixedString(str_Enter);
     atexit(atexit_BSAnimationGraphEventUtils_QStateEnterPayload_StateEnterPayloadNameSC);
   }
   return StateEnterPayloadNameSC;
@@ -147,7 +147,7 @@ extern void atexit_BSAnimationGraphEventUtils_QStateExitPayload_StateExitPayload
 static __forceinline const BSFixedString &Exit() {
   if (!(S3_BShkbAnimationGraph & 1)) {
     S3_BShkbAnimationGraph |= 1;
-    new (&StateExitPayloadNameSC) BSFixedString(string_431);
+    new (&StateExitPayloadNameSC) BSFixedString(str_Exit);
     atexit(atexit_BSAnimationGraphEventUtils_QStateExitPayload_StateExitPayloadNameSC);
   }
   return StateExitPayloadNameSC;

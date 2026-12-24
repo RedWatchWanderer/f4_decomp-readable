@@ -484,7 +484,7 @@ struct BGSVoiceType {
     }
 };
 
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern Actor* pPlayer_2;
@@ -496,39 +496,39 @@ extern const char* sDefaultPlayerAddressFileMr_uValue_str;
 extern const char* sDefaultPlayerAddressFileMiss_uValue_str;
 
 extern void DialogueItem_InsertResponse(DialogueItem*, DialogueResponse*);
-extern DialogueResponse* DialogueResponse_ctor_void(void*);
+extern DialogueResponse* DialogueResponse_ctor(void*);
 extern void* operator_new(size_t);
 extern void MemoryManager_UpdateInitState(MemoryManager*, int32_t*);
 extern void* MemoryManager_Allocate(MemoryManager*, size_t, uint32_t, bool);
-extern int BSsprintf_char_u_int64_char(char*, size_t, const char*, ...);
+extern int BSsprintf_char_uint64(char*, size_t, const char*, ...);
 extern BGSVoiceType* TESObjectREFR_GetVoiceType(const TESObjectREFR*);
 extern TESNPC* Actor_GetNPC(const Actor*);
 extern int Actor_GetSex(const Actor*);
 extern bool TESTopicInfo_GetPlayerAddressDataForName(const BSFixedString&, BSFixedStringCS&, BSFixedString&);
-extern BSFixedString* BSFixedString_ctor_void(BSFixedString*);
+extern BSFixedString* BSFixedString_ctor(BSFixedString*);
 extern BSFixedString* BSFixedString_ctor_char(BSFixedString*, const char*);
 extern void BSFixedString_dtor(BSFixedString*);
 extern BSFixedString& BSFixedString_operator_shl(BSFixedString*, const char*);
-extern BSFixedString& BSFixedString_operator_assign_BSFixedString(BSFixedString*, const BSFixedString&);
+extern BSFixedString& BSFixedString_operator_assign(BSFixedString*, const BSFixedString&);
 extern const char* BSFixedString_QString(const BSFixedString*);
 extern unsigned int BSFixedString_QLength(const BSFixedString*);
-extern BSFixedStringCS* BSFixedStringCS_ctor_void(BSFixedStringCS*);
-extern BSFixedStringCS* BSFixedStringCS_ctor_BSFixedString(BSFixedStringCS*, const BSFixedStringCS&);
+extern BSFixedStringCS* BSFixedStringCS_ctor(BSFixedStringCS*);
+extern BSFixedStringCS* BSFixedStringCS_ctor_2(BSFixedStringCS*, const BSFixedStringCS&);
 extern void BSFixedStringCS_dtor(BSFixedStringCS*);
 extern BSFixedStringCS& BSFixedStringCS_operator_shl(BSFixedStringCS*, const char*);
-extern BSFixedStringCS& BSFixedStringCS_operator_assign_BSFixedString(BSFixedStringCS*, const BSFixedStringCS&);
+extern BSFixedStringCS& BSFixedStringCS_operator_assign(BSFixedStringCS*, const BSFixedStringCS&);
 extern const char* BSFixedStringCS_QString(const BSFixedStringCS*);
 
 struct AllocationContextScope {
     int32_t previous;
 
     AllocationContextScope(int32_t context) {
-        previous = etMemContextS_2;
-        etMemContextS_2 = context;
+        previous = etMemContextS;
+        etMemContextS = context;
     }
 
     ~AllocationContextScope() {
-        etMemContextS_2 = previous;
+        etMemContextS = previous;
     }
 };
 
@@ -541,7 +541,7 @@ static inline void* AllocateDialogueMemory(size_t size) {
 
 static inline void SetResponseText(DialogueResponse* apResponse, const BSFixedStringCS& arText) {
     BSFixedStringCS tempText;
-    BSFixedStringCS_operator_assign_BSFixedString(&apResponse->text, *BSFixedStringCS_ctor_BSFixedString(&tempText, arText));
+    BSFixedStringCS_operator_assign(&apResponse->text, *BSFixedStringCS_ctor_2(&tempText, arText));
     BSFixedStringCS_dtor(&tempText);
 }
 
@@ -568,9 +568,9 @@ bool TESTopic::InitDialogueItem(
 
     if ((apInfo->flagsHigh & 1) != 0) {
         BSFixedStringCS outdisplayname;
-        BSFixedStringCS_ctor_void(&outdisplayname);
+        BSFixedStringCS_ctor(&outdisplayname);
         BSFixedString outvoicefilename;
-        BSFixedString_ctor_void(&outvoicefilename);
+        BSFixedString_ctor(&outvoicefilename);
 
         bool bAddPrefix;
         {
@@ -588,7 +588,7 @@ bool TESTopic::InitDialogueItem(
                 BGSVoiceType* voiceType = TESObjectREFR_GetVoiceType(apSpeaker);
                 const char* ext = TESResponse_sFileTypeGame_uValue_str;
                 const char* voiceFile = BSFixedString_QString(&outvoicefilename);
-                BSsprintf_char_u_int64_char(
+                BSsprintf_char_uint64(
                     voicePath,
                     260,
                     "Data\\Sound\\Voice\\Fallout4.esm\\%s\\%s.%s",
@@ -601,7 +601,7 @@ bool TESTopic::InitDialogueItem(
                 Actor* player = pPlayer_2;
                 const char* voiceFile = BSFixedString_QString(&outvoicefilename);
                 const char* sexTag = Actor_GetSex(player) == 0 ? "M" : "F";
-                BSsprintf_char_u_int64_char(
+                BSsprintf_char_uint64(
                     voicePath,
                     260,
                     "Data\\Sound\\Voice\\Fallout4.esm\\%s\\%s_%s.%s",
@@ -616,14 +616,14 @@ bool TESTopic::InitDialogueItem(
         if (bAddPrefix) {
             char displayPath[260];
             const char* title = Actor_GetSex(pPlayer_2) == 0 ? sDefaultPlayerAddressDisplayMr_uValue_str : sDefaultPlayerAddressDisplayMiss_uValue_str;
-            BSsprintf_char_u_int64_char(displayPath, 260, "%s %s", title, BSFixedStringCS_QString(&outdisplayname));
+            BSsprintf_char_uint64(displayPath, 260, "%s %s", title, BSFixedStringCS_QString(&outdisplayname));
             BSFixedStringCS_operator_shl(&outdisplayname, displayPath);
         }
 
         void* mem = AllocateDialogueMemory(sizeof(DialogueResponse));
-        DialogueResponse* response = mem ? DialogueResponse_ctor_void(mem) : 0;
+        DialogueResponse* response = mem ? DialogueResponse_ctor(mem) : 0;
         SetResponseText(response, outdisplayname);
-        BSFixedString_operator_assign_BSFixedString(&response->voiceFile, outvoicefilename);
+        BSFixedString_operator_assign(&response->voiceFile, outvoicefilename);
         response->isPlayerAddress = true;
         DialogueItem_InsertResponse(&arOutItem, response);
 
@@ -638,7 +638,7 @@ bool TESTopic::InitDialogueItem(
                 BGSVoiceType* voiceType = TESObjectREFR_GetVoiceType(apSpeaker);
                 const char* ext = TESResponse_sFileTypeGame_uValue_str;
                 const char* voiceFile = BSFixedString_QString(&outvoicefilename);
-                BSsprintf_char_u_int64_char(
+                BSsprintf_char_uint64(
                     titlePath,
                     260,
                     "Data\\Sound\\Voice\\Fallout4.esm\\%s\\%s.%s",
@@ -649,9 +649,9 @@ bool TESTopic::InitDialogueItem(
             }
 
             void* mem2 = operator_new(sizeof(DialogueResponse));
-            DialogueResponse* response2 = mem2 ? DialogueResponse_ctor_void(mem2) : 0;
+            DialogueResponse* response2 = mem2 ? DialogueResponse_ctor(mem2) : 0;
             SetResponseText(response2, outdisplayname);
-            BSFixedString_operator_assign_BSFixedString(&response2->voiceFile, outvoicefilename);
+            BSFixedString_operator_assign(&response2->voiceFile, outvoicefilename);
             response2->isPlayerAddress = true;
             DialogueItem_InsertResponse(&arOutItem, response2);
         }
@@ -670,12 +670,12 @@ bool TESTopic::InitDialogueItem(
 namespace ns_TESTopic_GetAllMatchingInfos {
 // src: PC_PDB_2019 0x14061a940
 
-extern "C" __declspec(thread) int etMemContextS_2;
+extern "C" __declspec(thread) int etMemContextS;
 
 struct MemoryContextScope
 {
-    MemoryContextScope(int aiContext) : iOld(etMemContextS_2) { etMemContextS_2 = aiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = iOld; }
+    MemoryContextScope(int aiContext) : iOld(etMemContextS) { etMemContextS = aiContext; }
+    ~MemoryContextScope() { etMemContextS = iOld; }
     int iOld;
 };
 
@@ -834,7 +834,7 @@ public:
     void* data;
 };
 
-void BSFixedString_operator_assign_BSFixedString(BSFixedString* target, const BSFixedString& value); // assign
+void BSFixedString_operator_assign(BSFixedString* target, const BSFixedString& value); // assign
 
 struct Object
 {
@@ -849,7 +849,7 @@ bool Object::TESTopic_SetFormEditorID(const char* text)
 {
     BSFixedString value(text);
     bool same = name.data == value.data;
-    BSFixedString_operator_assign_BSFixedString(&name, value);
+    BSFixedString_operator_assign(&name, value);
     return same;
 }
 }   // namespace ns_TESTopic_SetFormEditorID
@@ -883,7 +883,7 @@ extern uint8_t pTopicTypeData;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t * SettingT_GameSettingCollection_pCollection;
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 uint64_t GameSettingCollection_ctor(uint8_t *);
 
 uint64_t BSFixedString_ctor_char(uint8_t *, char *);
@@ -893,8 +893,8 @@ extern Ent pTopicSubtypeData[125];
 
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 

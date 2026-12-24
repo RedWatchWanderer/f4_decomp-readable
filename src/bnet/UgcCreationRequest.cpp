@@ -10,7 +10,7 @@ extern const void *bnet_UgcCreationRequest_ENDPOINT;
 extern void *bnet_Logger_s_logFct;
 extern int bnet_Logger_s_minSeverity, bnet_Logger_s_maxDetail;
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void *);
-extern const char string_2710[], string_2839[];
+extern const char str_FixedString_Warning_s_Add_BNET_FIXED_STR[], str_Endpoint_recommends_at_least_one_platfor[];
 extern void bnet_Logger_Log_bnet_BdkMemoryLogT(int logLevel, char const *format, ...);
 extern char const *bnet_PlatformEnumToString(int platform);
 extern int bnet_GetCurrentPlatform();
@@ -103,7 +103,7 @@ extern void bnet_impl_JsonBuilder_AddKeyValue_char(JsonBuilder *json, const char
 extern void bnet_impl_JsonBuilder_ArrayBegin_char(JsonBuilder *json, const char *key);
 extern void bnet_impl_JsonBuilder_Push_char(JsonBuilder *json, const char *value);
 extern void bnet_impl_JsonBuilder_ArrayEnd(JsonBuilder *json);
-extern void bnet_impl_detail_FixedString_Append_17(JsonBuilder *json, const char *value, size_t size);
+extern void bnet_impl_detail_FixedString_Append_4096_uint64(JsonBuilder *json, const char *value, size_t size);
 extern void bnet_impl_JsonBuilder_AddKey(JsonBuilder *json, const char *key);
 extern void bnet_impl_JsonBuilder_ObjectEnd(JsonBuilder *json);
 
@@ -117,10 +117,10 @@ public:
     void Append(const char *text) {
         if (!text) {
             if (LogWarnings())
-                bnet_Logger_Log_bnet_BdkMemoryLogT(4, string_2710, "Appending FixedString with nullptr");
+                bnet_Logger_Log_bnet_BdkMemoryLogT(4, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Appending FixedString with nullptr");
             return;
         }
-        bnet_impl_detail_FixedString_Append_17(this, text, bnet_impl_StringUtil_CodePointLength_char(text));
+        bnet_impl_detail_FixedString_Append_4096_uint64(this, text, bnet_impl_StringUtil_CodePointLength_char(text));
     }
 
     void Write(const char *value) {
@@ -143,7 +143,7 @@ public:
 
 extern void bnet_BaseHttpRequest_AddBNETKey(void *request);
 extern void bnet_BaseHttpRequest_AddFingerprint(void *request);
-extern void bnet_BaseHttpRequest_AddUserToken_bnet_User_bool(void *request, const void *auth, bool enabled);
+extern void bnet_BaseHttpRequest_AddUserToken_User_bool(void *request, const void *auth, bool enabled);
 extern void bnet_BaseHttpRequest_AddContentType(void *request, const char *contentType);
 
 namespace bnet {
@@ -192,7 +192,7 @@ UgcCreationRequest::UgcCreationRequest(const User &user, const GlobalInfo &conte
     : CreationRequest(6, &context, bnet_UgcCreationRequest_ENDPOINT, 1, callback, false) {
     bnet_BaseHttpRequest_AddBNETKey(this);
     bnet_BaseHttpRequest_AddFingerprint(this);
-    bnet_BaseHttpRequest_AddUserToken_bnet_User_bool(this, &user, true);
+    bnet_BaseHttpRequest_AddUserToken_User_bool(this, &user, true);
     bnet_BaseHttpRequest_AddContentType(this, "application/json");
     json.BeginObject();
     bnet_impl_JsonBuilder_AddKeyValue_char(&json, "title", info.m_title.data());
@@ -217,7 +217,7 @@ UgcCreationRequest::UgcCreationRequest(const User &user, const GlobalInfo &conte
         bnet_impl_JsonBuilder_ArrayBegin_char(&json, "platforms");
         bnet_impl_JsonBuilder_Push_char(&json, bnet_PlatformEnumToString(bnet_GetCurrentPlatform()));
         if (LogWarnings())
-            bnet_Logger_Log_bnet_UgcLogT(4, string_2839);
+            bnet_Logger_Log_bnet_UgcLogT(4, str_Endpoint_recommends_at_least_one_platfor);
     }
     bnet_impl_JsonBuilder_ArrayEnd(&json);
     if (info.m_requiredMods.m_size) {
@@ -322,7 +322,7 @@ struct StringRef {
     StringRef() : pText(0), uiLength(0) {}
 
     // Unescapes the text.
-    DocumentId bnet_JsonSubString_str_2() const;
+    DocumentId bnet_JsonSubString_str_10_1() const;
 
     const char* pText;
     size_t uiLength;
@@ -434,7 +434,7 @@ bnet::UniquePtr<Unknown_Reply> bnet_impl_UniquePtrFactory_Create_bnet_UgcCreatio
 // Where a request's reply goes.
 struct Unknown_Callback {
     // Stores the reply's data.
-    void bnet_Callback_SetData_bnet_UniquePtr_bnet_UgcCreationResult(bnet::UniquePtr<Unknown_Reply>&& arReply);
+    void bnet_Callback_SetData_UgcCreationResult(bnet::UniquePtr<Unknown_Reply>&& arReply);
 
     char acHeader[0x28];
     uint64_t uiResult;      // 28
@@ -463,16 +463,16 @@ struct HttpResp {
 // The bnet result of an HTTP status.
 uint64_t bnet_StatusCodeToUslError(int aiStatus, int aiError);
 // The result of a finished request.
-Unknown_Result bnet_impl_UniquePtrFactory_StaticCast_27(Unknown_Callback** appCallback);
+Unknown_Result bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_UgcCreationResult(Unknown_Callback** appCallback);
 
 // The reply's element names and their "not found" messages.
-extern const char string_2822[];
-extern const char string_2823[];
-extern const char string_2845[];
-extern const char string_2846[];
-extern const char string_2847[];
-extern const char string_2848[];
-extern const char string_692[];
+extern const char str_platform_response[];
+extern const char str_platform_response_not_found_in_Json[];
+extern const char str_entitlement_id[];
+extern const char str_entitlement_id_not_found_in_Json[];
+extern const char str_document_id[];
+extern const char str_document_id_not_found_in_Json[];
+extern const char str_author[];
 
 // A request handler.  src: f4decomp_symbols.json (ReqHandler::OnHttpError)
 class ReqHandler {
@@ -506,24 +506,24 @@ Unknown_Result ReqHandler::bnet_UgcCreationRequest_ApplyResponse(HttpResp* apRes
         return MakeResult(uiResult);
     }
     const bnet::ElementNode* pResponse;
-    if (apResp->bnet_HttpResponse_GetData()->GetNode(string_2822, &pResponse) != bnet::ElementNode::kOK) {
-        SetError(string_2823);
+    if (apResp->bnet_HttpResponse_GetData()->GetNode(str_platform_response, &pResponse) != bnet::ElementNode::kOK) {
+        SetError(str_platform_response_not_found_in_Json);
         return MakeResult(0x0002000000000005ull);
     }
     int iEntitlement;
-    if (pResponse->GetInteger(string_2845, &iEntitlement) != bnet::ElementNode::kOK) {
-        SetError(string_2846);
+    if (pResponse->GetInteger(str_entitlement_id, &iEntitlement) != bnet::ElementNode::kOK) {
+        SetError(str_entitlement_id_not_found_in_Json);
         return MakeResult(0x0002000000000005ull);
     }
     bnet::StringRef kDocument;
-    if (pResponse->GetString(string_2847, &kDocument) != bnet::ElementNode::kOK) {
-        SetError(string_2848);
+    if (pResponse->GetString(str_document_id, &kDocument) != bnet::ElementNode::kOK) {
+        SetError(str_document_id_not_found_in_Json);
         return MakeResult(0x0002000000000005ull);
     }
     bnet::UserProfile kAuthor;
     {
         const bnet::ElementNode* pAuthor;
-        if (pResponse->GetNode(string_692, &pAuthor) == bnet::ElementNode::kOK) {
+        if (pResponse->GetNode(str_author, &pAuthor) == bnet::ElementNode::kOK) {
             bnet::BNetError eError;
             Unknown_ErrorText kErrorText;
             bnet_UgcConverter_ConvertCreationClubAuthorData(pAuthor, &kAuthor, &eError, &kErrorText);
@@ -534,7 +534,7 @@ Unknown_Result ReqHandler::bnet_UgcCreationRequest_ApplyResponse(HttpResp* apRes
         }
     }
     m_pCallback->uiResult = uiResult;
-    m_pCallback->bnet_Callback_SetData_bnet_UniquePtr_bnet_UgcCreationResult(bnet_impl_UniquePtrFactory_Create_bnet_UgcCreationResult(NewReply(iEntitlement, kDocument.bnet_JsonSubString_str_2(), kAuthor)));
-    return bnet_impl_UniquePtrFactory_StaticCast_27(&m_pCallback);
+    m_pCallback->bnet_Callback_SetData_UgcCreationResult(bnet_impl_UniquePtrFactory_Create_bnet_UgcCreationResult(NewReply(iEntitlement, kDocument.bnet_JsonSubString_str_10_1(), kAuthor)));
+    return bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_UgcCreationResult(&m_pCallback);
 }
 }   // namespace ns_bnet_UgcCreationRequest_ApplyResponse

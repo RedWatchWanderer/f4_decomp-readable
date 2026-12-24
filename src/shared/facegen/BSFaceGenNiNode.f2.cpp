@@ -364,8 +364,8 @@ public:
     static const BSFixedString& Tag() { return BSFaceGenBaseMorphExtraData_sTag; }
 };
 
-// BSTSingletonSDMBase_pinstanceS_24: BSFaceGenManager's singleton instance pointer (the PDB's QInstancePtr local static for BSFaceGenManager)
-extern BSFaceGenManager* BSTSingletonSDMBase_pinstanceS_24;
+// BSTSingletonSDMBase_pinstanceS_BSFaceGenManager: BSFaceGenManager's singleton instance pointer (the PDB's QInstancePtr local static for BSFaceGenManager)
+extern BSFaceGenManager* BSTSingletonSDMBase_pinstanceS_BSFaceGenManager;
 
 // BSFaceGenManager_fLodDistance_uValue_str: the value of BSFaceGenManager::fLodDistance, which QLodDistance returns
 extern float BSFaceGenManager_fLodDistance_uValue_str;
@@ -394,15 +394,15 @@ void BSFaceGenNiNode::UpdateAllChildrenMorphData(bool abChanged)
         objdata.ivertCount = pkTriShape->VertexCount;
         if (abChanged || GetForceBaseMorphs())
         {
-            BSTSingletonSDMBase_pinstanceS_24->RefreshMeshFromBaseMorphExtraData(pkTriShape);
+            BSTSingletonSDMBase_pinstanceS_BSFaceGenManager->RefreshMeshFromBaseMorphExtraData(pkTriShape);
             SetFlag(FNF_FORCE_BASE_MORPH, false);
             bBaseApplied = true;
             objdata.bbaseApplied = bBaseApplied;
         }
-        float fDistance = (BSTSingletonSDMBase_pinstanceS_24->GetCameraPosition() - GetWorldTranslate()).Length();
+        float fDistance = (BSTSingletonSDMBase_pinstanceS_BSFaceGenManager->GetCameraPosition() - GetWorldTranslate()).Length();
         if (bForceMorphUpdates && !bBaseApplied)
         {
-            BSTSingletonSDMBase_pinstanceS_24->RefreshMeshFromBaseMorphExtraData(pkTriShape);
+            BSTSingletonSDMBase_pinstanceS_BSFaceGenManager->RefreshMeshFromBaseMorphExtraData(pkTriShape);
             objdata.bbaseApplied = true;
         }
         if (!GetDisableMorphUpdates() || bForceMorphUpdates)

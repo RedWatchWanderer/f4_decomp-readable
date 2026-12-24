@@ -73,7 +73,7 @@ class ConsoleLog
 public:
     void PrintLine(const char* apFormat, ...);
 };
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 class IFunctionStub
 {
@@ -90,7 +90,7 @@ struct ErrorLambda
     void operator()(const char* apReason) const
     {
         const char* pName = (*ppFunction)->GetName().QString();
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("Function %s parameter %u failed conversion - %s", pName, *puiParam + 1, apReason);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Function %s parameter %u failed conversion - %s", pName, *puiParam + 1, apReason);
     }
 };
 

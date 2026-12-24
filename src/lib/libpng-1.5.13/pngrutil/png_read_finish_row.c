@@ -224,8 +224,8 @@ struct png_struct_def
 enum { PNG_AFTER_IDAT=8, PNG_FLAG_ZLIB_FINISHED=32, PNG_INTERLACE=2, png_IDAT=0x49444154, Z_OK=0, Z_PARTIAL_FLUSH=1, Z_STREAM_END=1 };
 int png_crc_finish(png_structp, png_uint_32);
 png_uint_32 png_read_chunk_header(png_structp);
-__declspec(noreturn) void png_error_2(png_structp, const char *); /* png_error */
-void png_read_data_2(png_structp, png_bytep, png_size_t); /* png_read_data */
+__declspec(noreturn) void png_error(png_structp, const char *); /* png_error */
+void png_read_data(png_structp, png_bytep, png_size_t); /* png_read_data */
 void png_calculate_crc(png_structp, png_bytep, png_size_t);
 void png_warning(png_structp, const char *);
 int inflate(z_stream *, int);
@@ -294,7 +294,7 @@ png_read_finish_row(png_structp png_ptr)
                png_crc_finish(png_ptr, 0);
                png_ptr->idat_size = png_read_chunk_header(png_ptr);
                if (png_ptr->chunk_name != png_IDAT)
-                  png_error_2(png_ptr, "Not enough image data");
+                  png_error(png_ptr, "Not enough image data");
             }
 
             png_ptr->zstream.avail_in = (uInt)png_ptr->zbuf_size;
@@ -303,7 +303,7 @@ png_read_finish_row(png_structp png_ptr)
             if (png_ptr->zbuf_size > png_ptr->idat_size)
                png_ptr->zstream.avail_in = (uInt)png_ptr->idat_size;
 
-            { png_bytep buf = png_ptr->zbuf; png_size_t length = png_ptr->zstream.avail_in; png_read_data_2(png_ptr, buf, length); png_calculate_crc(png_ptr, buf, length); }
+            { png_bytep buf = png_ptr->zbuf; png_size_t length = png_ptr->zstream.avail_in; png_read_data(png_ptr, buf, length); png_calculate_crc(png_ptr, buf, length); }
             png_ptr->idat_size -= png_ptr->zstream.avail_in;
          }
 
@@ -321,7 +321,7 @@ png_read_finish_row(png_structp png_ptr)
          }
 
          if (ret != Z_OK)
-            png_error_2(png_ptr, png_ptr->zstream.msg ? png_ptr->zstream.msg :
+            png_error(png_ptr, png_ptr->zstream.msg ? png_ptr->zstream.msg :
                 "Decompression Error");
 
          if (!(png_ptr->zstream.avail_out))

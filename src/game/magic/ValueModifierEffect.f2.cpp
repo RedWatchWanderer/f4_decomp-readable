@@ -229,7 +229,7 @@ namespace ns_ValueModifierEffect_GetCustomSkillUseMagnitudeMultiplier {
 // src: public symbol name, PC_PDB_2019 0x140c8b680
 // ValueModifierEffect::GetCustomSkillUseMagnitudeMultiplier
 
-class ActiveEffect_140c8b680
+class LocalActiveEffect
 {
 public:
     virtual void v00();
@@ -269,7 +269,7 @@ public:
     char pad08[0x90];
 };
 
-class ValueModifierEffect_140c8b680 : public ActiveEffect_140c8b680
+class LocalValueModifierEffect : public LocalActiveEffect
 {
 public:
     const void* pWhichActorValue;
@@ -287,7 +287,7 @@ static inline float ClampF(float v, float lo, float hi)
     return lo;
 }
 
-float ValueModifierEffect_140c8b680::ValueModifierEffect_GetCustomSkillUseMagnitudeMultiplier(float afSecondsElapsed)
+float LocalValueModifierEffect::ValueModifierEffect_GetCustomSkillUseMagnitudeMultiplier(float afSecondsElapsed)
 {
     float result = 0.0f;
     if (fLastAVDelta != 0.0f)

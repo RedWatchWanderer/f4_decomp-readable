@@ -441,7 +441,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x1458d0ac0 (pinstanceS, the pointer to the game's calendar)
-extern Calendar* BSTSingletonSDMBase_pinstanceS_34;
+extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
 
 // src: PC_PDB_2019 0x1401ce7c0 (Date::GetDaysBeforeMonth, a name not bound to its address yet)
 uint16_t Date_GetDaysInMonth(int aiMonth);
@@ -631,12 +631,12 @@ bool TESPackage::QualifyAsCurrentPackage(Actor* apActor)
         // month when it falls below 1).
         if (packSched.GetPackageStartTime() + (float)packSched.GetDuration() / 60.0f > 24.0f) {
             bDayYesterday = IsitDayofTheWeek(true);
-            int iMonth = BSTSingletonSDMBase_pinstanceS_34->GetMonth() - 1;
+            int iMonth = BSTSingletonSDMBase_pinstanceS_Calendar->GetMonth() - 1;
             if (iMonth < CALENDAR_MONTH_FIRST)
                 iMonth = CALENDAR_MONTH_LAST;
             if (packSched.GetMonth() == iMonth)
                 bMonthYesterday = true;
-            int iDate = BSTSingletonSDMBase_pinstanceS_34->GetDay() - 1;
+            int iDate = BSTSingletonSDMBase_pinstanceS_Calendar->GetDay() - 1;
             if (iDate < 1)
                 iDate = Date_GetDaysInMonth(iMonth);
             if (packSched.GetDate() == iDate)
@@ -646,11 +646,11 @@ bool TESPackage::QualifyAsCurrentPackage(Actor* apActor)
         // The schedule fits when its month, its date and its day of the week each are unset (0 for the month and
         // the date, -1 for the day of the week), fit the calendar now or were noted above, and its hour is unset
         // (-1) or TestHour accepts the start time, the duration and the calendar's hour.
-        if ((!packSched.GetMonth() || packSched.GetMonth() == BSTSingletonSDMBase_pinstanceS_34->GetMonth() || bMonthYesterday) &&
-            (!packSched.GetDate() || packSched.GetDate() == BSTSingletonSDMBase_pinstanceS_34->GetDay() || bDateYesterday) &&
+        if ((!packSched.GetMonth() || packSched.GetMonth() == BSTSingletonSDMBase_pinstanceS_Calendar->GetMonth() || bMonthYesterday) &&
+            (!packSched.GetDate() || packSched.GetDate() == BSTSingletonSDMBase_pinstanceS_Calendar->GetDay() || bDateYesterday) &&
             (packSched.GetDayOfWeek() == -1 || IsitDayofTheWeek(false) || bDayYesterday) &&
             (packSched.GetHour() == -1 ||
-             TestHour(packSched.GetPackageStartTime(), packSched.GetDuration(), BSTSingletonSDMBase_pinstanceS_34->GetHour()))) {
+             TestHour(packSched.GetPackageStartTime(), packSched.GetDuration(), BSTSingletonSDMBase_pinstanceS_Calendar->GetHour()))) {
             // The conditions of the package run on the actor; the reference of the package target, when there
             // is a target, is what they are aimed at. The looked-up reference is dropped again at once.
             ConditionCheckParams paramdata(apActor, 0, this);

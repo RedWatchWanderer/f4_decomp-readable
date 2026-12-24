@@ -13,40 +13,40 @@
 // @f4 0x141cfd590
 namespace ns_BSPSysStripUpdateModifier_CreateClone {
 extern "C" {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern void* BSPSysStripUpdateModifier_vftable[];
 void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
 void* __fastcall MemoryManager_Allocate(void* mgr, uint64_t size, uint32_t align, bool aligned);
-void NiPSysModifier_ctor_void(void* mem);
+void NiPSysModifier_ctor(void* mem);
 void NiPSysModifier_CopyMembers(void* self, void* prop, void* arg);
 }
 
-struct _141cfd590_Tls {
+struct Tls {
     uint32_t prev;
-    _141cfd590_Tls(uint32_t v) : prev(etMemContextS_2) {
-        etMemContextS_2 = v;
+    Tls(uint32_t v) : prev(etMemContextS) {
+        etMemContextS = v;
     }
-    ~_141cfd590_Tls() {
-        etMemContextS_2 = prev;
+    ~Tls() {
+        etMemContextS = prev;
     }
 };
 
-struct _141cfd590_Obj {
+struct Obj {
     void* vtbl;
 };
 
 // Allocates a property under guarded TLS mode and attaches it to the target object.
 // src: RTTI
 void* CreateGuardedProperty(void* self, void* arg) {
-    _141cfd590_Tls guard(0x3b);
+    Tls guard(0x3b);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    _141cfd590_Obj* obj = (_141cfd590_Obj*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x38, 0, false);
+    Obj* obj = (Obj*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x38, 0, false);
     if (obj) {
-        NiPSysModifier_ctor_void(obj);
+        NiPSysModifier_ctor(obj);
         obj->vtbl = BSPSysStripUpdateModifier_vftable;
     } else {
         obj = 0;
@@ -148,17 +148,17 @@ extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* BSPSysStripUpdateModifier_vftable[];
 extern "C" void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
 extern "C" void* MemoryManager_Allocate(void* mgr, size_t size, uint32_t align, bool zero);
-extern "C" void NiPSysModifier_ctor_void(void* obj);
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" void NiPSysModifier_ctor(void* obj);
+extern "C" __declspec(thread) uint32_t etMemContextS;
 
 struct AutoTag {
     uint32_t prev;
     AutoTag(uint32_t v) {
-        prev = etMemContextS_2;
-        etMemContextS_2 = v;
+        prev = etMemContextS;
+        etMemContextS = v;
     }
     ~AutoTag() {
-        etMemContextS_2 = prev;
+        etMemContextS = prev;
     }
 };
 
@@ -180,7 +180,7 @@ void* Create_BSPSysStripUpdateModifier()
     AutoTag guard(0x3b);
     CreatedObj* obj = (CreatedObj*)MemoryManager_Allocate(GetMemMgr(), 0x38, 0, false);
     if (obj) {
-        NiPSysModifier_ctor_void(obj);
+        NiPSysModifier_ctor(obj);
         obj->vtbl = BSPSysStripUpdateModifier_vftable;
         return obj;
     }
@@ -264,26 +264,26 @@ void BSPSysStripUpdateModifier::Initialize(NiPSysData* data, uint16_t particle, 
 }   // namespace ns_BSPSysStripUpdateModifier_Initialize
 
 // @f4 0x141cfd970
-namespace ns_BSPSysStripUpdateModifier_ctor_void {
+namespace ns_BSPSysStripUpdateModifier_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const BSPSysStripUpdateModifier_vftable[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* BSPSysStripUpdateModifier_ctor_void();
+    CombatInventoryItem* BSPSysStripUpdateModifier_ctor();
 };
 // Base class constructor.
-void NiPSysModifier_ctor_void(CombatInventoryItem* item);
+void NiPSysModifier_ctor(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::BSPSysStripUpdateModifier_ctor_void()
+CombatInventoryItem* CombatInventoryItem::BSPSysStripUpdateModifier_ctor()
 {
-    NiPSysModifier_ctor_void(this);
+    NiPSysModifier_ctor(this);
     vftable = BSPSysStripUpdateModifier_vftable;
     return this;
 }
-}   // namespace ns_BSPSysStripUpdateModifier_ctor_void
+}   // namespace ns_BSPSysStripUpdateModifier_ctor
 
 // @f4 0x141cfd9a0
 namespace ns_CreateNS_BSPSysStripUpdateModifier_Create {

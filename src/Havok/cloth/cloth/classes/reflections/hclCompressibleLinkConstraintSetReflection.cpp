@@ -69,7 +69,7 @@ hclCompressibleLinkConstraintSet::hclCompressibleLinkConstraintSet()
 }   // namespace ns_hclCompressibleLinkConstraintSet_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141dfa4a0
-namespace ns_hkArray_dtor_hclCompressibleLinkConstraintSetReflecti {
+namespace ns_hkArray_dtor_hclCompressibleLinkConstraintSet {
 struct PhysicsArrayStorage {
     void* data;
     int32_t size;
@@ -79,7 +79,7 @@ typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
 extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
 
 // src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_dtor_hclCompressibleLinkConstraintSetReflecti(PhysicsArrayStorage* array) {
+void hkArray_dtor_hclCompressibleLinkConstraintSet(PhysicsArrayStorage* array) {
     const int32_t capacityAndFlags = array->capacityAndFlags;
     array->size = 0;
     if (capacityAndFlags >= 0) {
@@ -88,7 +88,7 @@ void hkArray_dtor_hclCompressibleLinkConstraintSetReflecti(PhysicsArrayStorage* 
     array->data = nullptr;
     array->capacityAndFlags = INT32_MIN;
 }
-}   // namespace ns_hkArray_dtor_hclCompressibleLinkConstraintSetReflecti
+}   // namespace ns_hkArray_dtor_hclCompressibleLinkConstraintSet
 
 // @f4 0x141dfa510
 namespace ns_hclCompressibleLinkConstraintSet_dtor {
@@ -263,7 +263,7 @@ void BlockArray::hkArrayBase_hclCompressibleLinkConstraintSet_Link_clearAndDeall
 }   // namespace ns_hkArrayBase_hclCompressibleLinkConstraintSet_Link_clearAndDeallocate
 
 // @f4 0x141dfa6e0
-namespace ns_hkArray_clearAndDeallocate_hclCompressibleLinkConstraintSetReflecti {
+namespace ns_hkArray_clearAndDeallocate_hclCompressibleLinkConstraintSet {
 struct ArrayAllocator
 {
     virtual void Reserve();
@@ -282,7 +282,7 @@ struct InlineArrayStorage
     int32_t capacityAndFlags;
 };
 
-void hkArray_clearAndDeallocate_hclCompressibleLinkConstraintSetReflecti(InlineArrayStorage* array)
+void hkArray_clearAndDeallocate_hclCompressibleLinkConstraintSet(InlineArrayStorage* array)
 {
     const int32_t capacityAndFlags = array->capacityAndFlags;
     array->count = 0;
@@ -294,4 +294,55 @@ void hkArray_clearAndDeallocate_hclCompressibleLinkConstraintSetReflecti(InlineA
     array->entries = 0;
     array->capacityAndFlags = INT_MIN;
 }
-}   // namespace ns_hkArray_clearAndDeallocate_hclCompressibleLinkConstraintSetReflecti
+}   // namespace ns_hkArray_clearAndDeallocate_hclCompressibleLinkConstraintSet
+
+// @f4 0x142b0c030
+namespace ns_init_hclCompressibleLinkConstraintSetClass {
+extern unsigned char hclCompressibleLinkConstraintSetClass_Members[];
+extern unsigned char hclCompressibleLinkConstraintSetClass[];
+extern unsigned char hclConstraintSetClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
+
+void init_hclCompressibleLinkConstraintSetClass()
+{
+    hkClass_ctor(hclCompressibleLinkConstraintSetClass, "hclCompressibleLinkConstraintSet", hclConstraintSetClass, 48, 0, 0, 0, 0, hclCompressibleLinkConstraintSetClass_Members, 1, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hclCompressibleLinkConstraintSetClass
+
+// @f4 0x142b0c0a0
+namespace ns_init_hclCompressibleLinkConstraintSetLinkClass {
+extern unsigned char hclCompressibleLinkConstraintSet_LinkClass_Members[];
+extern unsigned char hclCompressibleLinkConstraintSetLinkClass[];
+
+void hkClass_ctor(void*, const char*, int, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
+
+void init_hclCompressibleLinkConstraintSetLinkClass()
+{
+    hkClass_ctor(hclCompressibleLinkConstraintSetLinkClass, "hclCompressibleLinkConstraintSetLink", 0, 16, 0, 0, 0, 0, hclCompressibleLinkConstraintSet_LinkClass_Members, 5, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hclCompressibleLinkConstraintSetLinkClass
+
+// @f4 0x142b0c100
+namespace ns_init_hclCompressibleLinkConstraintSetTypeInfo {
+extern const char* hclCompressibleLinkConstraintSetTypeInfo;
+extern const char* hclCompressibleLinkConstraintSetTypeInfo_m_scopedName;
+extern void* hclCompressibleLinkConstraintSetTypeInfo_m_finishLoadedObjectFunction;
+extern void* hclCompressibleLinkConstraintSetTypeInfo_m_cleanupLoadedObjectFunction;
+extern void* hclCompressibleLinkConstraintSetTypeInfo_m_vtable;
+extern unsigned __int64 hclCompressibleLinkConstraintSetTypeInfo_m_size;
+void* getVtablehclCompressibleLinkConstraintSet();
+void finishLoadedObjecthclCompressibleLinkConstraintSet(void* apObject);
+void cleanupLoadedObjecthclCompressibleLinkConstraintSet(void* apObject);
+
+void init_hclCompressibleLinkConstraintSetTypeInfo()
+{
+	void* pType = getVtablehclCompressibleLinkConstraintSet();
+	hclCompressibleLinkConstraintSetTypeInfo = "hclCompressibleLinkConstraintSet";
+	hclCompressibleLinkConstraintSetTypeInfo_m_scopedName = "!hclCompressibleLinkConstraintSet";
+	hclCompressibleLinkConstraintSetTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthclCompressibleLinkConstraintSet;
+	hclCompressibleLinkConstraintSetTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthclCompressibleLinkConstraintSet;
+	hclCompressibleLinkConstraintSetTypeInfo_m_vtable = pType;
+	hclCompressibleLinkConstraintSetTypeInfo_m_size = 0x30;
+}
+}   // namespace ns_init_hclCompressibleLinkConstraintSetTypeInfo

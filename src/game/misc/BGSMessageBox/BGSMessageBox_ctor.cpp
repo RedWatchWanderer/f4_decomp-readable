@@ -29,15 +29,15 @@ extern SettingT<GameSettingCollection> sYes;
 extern SettingT<GameSettingCollection> sNo;
 extern SettingT<GameSettingCollection> pYesToAllText;
 // The game clock.  src: reasoned
-extern BSTimer appTimer_2;
+extern BSTimer appTimer;
 // The message menu manager.  src: reasoned
-extern MessageMenuManager* BSTSingletonSDMBase_pinstanceS_39;
+extern MessageMenuManager* BSTSingletonSDMBase_pinstanceS_MessageMenuManager;
 // Whether the game's message menu may be used (false while one is being made).  src: reasoned
 extern bool bonlyOnce_BGSMessageBox;
 // Set to hide Windows message boxes.  src: reasoned
 extern bool BSGraphics_bFullScreen_uValue_str;
 // The interface; the game's message menu needs it.  src: reasoned
-extern void* BSTSingletonSDMBase_pinstanceS_116;
+extern void* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
 
 // src: PC_PDB_2019 (namespace name)
 namespace BGSMessageBox {
@@ -50,9 +50,9 @@ int BGSMessageBox::BGSMessageBox(unsigned int uiType, const char* apText, const 
     int iResult = 1;
     va_list args;
     va_start(args, apCaption);
-    appTimer_2.Disable();
+    appTimer.Disable();
     char cType = uiType & 0xf;
-    if (bonlyOnce_BGSMessageBox && BSTSingletonSDMBase_pinstanceS_116) {
+    if (bonlyOnce_BGSMessageBox && BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) {
         bonlyOnce_BGSMessageBox = false;
         const char* pButton1 = 0;
         const char* pButton2 = 0;
@@ -66,7 +66,7 @@ int BGSMessageBox::BGSMessageBox(unsigned int uiType, const char* apText, const 
             break;
         }
         if (cType != 0 && cType != 2) {
-            BSTSingletonSDMBase_pinstanceS_39->Create("", apText, 0, WARNING_NONE, pButton1, pButton2, pButton3, 0, false);
+            BSTSingletonSDMBase_pinstanceS_MessageMenuManager->Create("", apText, 0, WARNING_NONE, pButton1, pButton2, pButton3, 0, false);
         } else if (!BSGraphics_bFullScreen_uValue_str) {
             iResult = MessageBoxA(0, apText, apCaption, uiType);
         }
@@ -74,7 +74,7 @@ int BGSMessageBox::BGSMessageBox(unsigned int uiType, const char* apText, const 
     } else if (!BSGraphics_bFullScreen_uValue_str) {
         iResult = MessageBoxA(0, apText, apCaption, uiType);
     }
-    appTimer_2.Enable();
+    appTimer.Enable();
     va_end(args);
     return iResult;
 }

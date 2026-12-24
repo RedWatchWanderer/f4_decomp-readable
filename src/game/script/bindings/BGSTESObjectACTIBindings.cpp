@@ -35,16 +35,16 @@ void GameScript_BindTESObjectACTITypeToScript(Holder* holder)
 // @f4 0x1413f76a0
 namespace ns_GameScript_BindTESObjectACTIToScript {
 extern unsigned tls_index;                     // _tls_index
-extern "C" __declspec(thread) int etMemContextS_2;   // current allocation tag
+extern "C" __declspec(thread) int etMemContextS;   // current allocation tag
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
-extern const char string_156[];                 // "Activator"
-extern const char string_1225[];                 // "IsRadio"
+extern const char str_Activator[];                 // "Activator"
+extern const char str_IsRadio[];                 // "IsRadio"
 extern const unsigned char BSScript_NativeFunction0_TESObjectACTI_bool_vftable[];
 
 extern "C" void* MemoryManager_Allocate(void* aPool, unsigned aSize, unsigned aAlign, bool aClear);
 extern "C" void MemoryManager_UpdateInitState(void* aBuffer, void* aFence);
-extern "C" void BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(void* self, const char* aName, const char* aObjectName, bool aStatic, int aUserFlags);
+extern "C" void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* self, const char* aName, const char* aObjectName, bool aStatic, int aUserFlags);
 extern "C" void GameScript_BindTESObjectACTIToScript_mem_Activator_IsRadio_Activator_IsRadio();
 
 namespace BSScript
@@ -94,14 +94,14 @@ struct NativeFunction // src: PDB 1.10.155
 struct AllocationTagScope
 {
     int saved;
-    AllocationTagScope(int tag) : saved(etMemContextS_2) { etMemContextS_2 = tag; }
+    AllocationTagScope(int tag) : saved(etMemContextS) { etMemContextS = tag; }
 };
 
 struct TagRestore
 {
     int saved;
-    TagRestore() : saved(etMemContextS_2) {}
-    ~TagRestore() { etMemContextS_2 = saved; }
+    TagRestore() : saved(etMemContextS) {}
+    ~TagRestore() { etMemContextS = saved; }
 };
 
 namespace GameScript
@@ -116,7 +116,7 @@ void BindTESObjectACTIToScript(BSTSmartPointer<BSScript::IVirtualMachine, BSTSma
     NativeFunction* method = (NativeFunction*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x58, 0, false);
     if (method != nullptr)
     {
-        BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(method, string_1225, string_156, false, 0);
+        BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(method, str_IsRadio, str_Activator, false, 0);
         TypeInfo returnType;
         returnType.bits = 0;
         returnType.rawType = 5;
@@ -133,8 +133,8 @@ void BindTESObjectACTIToScript(BSTSmartPointer<BSScript::IVirtualMachine, BSTSma
     }
 
     apVM.pPtr->vftable->BindNativeMethod(apVM.pPtr, method);
-    apVM.pPtr->vftable->SetCallableFromTasklets(apVM.pPtr, string_156, string_1225, true);
-    etMemContextS_2 = scope.saved;
+    apVM.pPtr->vftable->SetCallableFromTasklets(apVM.pPtr, str_Activator, str_IsRadio, true);
+    etMemContextS = scope.saved;
 }
 } // namespace GameScript
 }   // namespace ns_GameScript_BindTESObjectACTIToScript
@@ -156,8 +156,8 @@ unsigned GameScript_BindTESObjectACTIToScript_mem_Activator_IsRadio_Activator_Is
 // @f4 0x1413f77d0
 namespace ns_BSScript_NativeFunction0_TESObjectACTI_bool_ctor {
 extern char BSScript_NativeFunction0_TESObjectACTI_bool_vftable;
-extern __declspec(thread) int etMemContextS_2;
-void BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(void* object, void* first, void* second, int third, int fourth);
+extern __declspec(thread) int etMemContextS;
+void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* object, void* first, void* second, int third, int fourth);
 
 struct TypeCode {
     struct Fields {
@@ -174,10 +174,10 @@ struct TypeCode {
 struct ScopedTag {
     int previous;
     ScopedTag(int tag) {
-        previous = etMemContextS_2;
-        etMemContextS_2 = tag;
+        previous = etMemContextS;
+        etMemContextS = tag;
     }
-    ~ScopedTag() { etMemContextS_2 = previous; }
+    ~ScopedTag() { etMemContextS = previous; }
 };
 
 struct Function {
@@ -190,7 +190,7 @@ struct Function {
 
 // Constructs a function object: base setup, vtable, callback and return type.
 Function* BSScript_NativeFunction0_TESObjectACTI_bool_ctor(Function* object, void* first, void* second, void* callback) {
-    BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(object, first, second, 0, 0);
+    BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(object, first, second, 0, 0);
     object->callback = callback;
     object->vtable = &BSScript_NativeFunction0_TESObjectACTI_bool_vftable;
     TypeCode code;
@@ -225,7 +225,7 @@ void* BSScript_NativeFunction0_TESObjectACTI_bool_scalar_deleting_dtor(void* apA
 }   // namespace ns_BSScript_NativeFunction0_TESObjectACTI_bool_scalar_deleting_dtor
 
 // @f4 0x1413f78c0
-namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSTESObjectACTIBindings {
+namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESObjectACTI {
 // src: RTTI
 class Actor;
 
@@ -239,7 +239,7 @@ void BSScript_Variable_Cleanup(Variable* variable);
 struct IVirtualMachine;
 
 // The script variable as the unit's object lookup takes it; only passed on by reference here.
-struct Variable_14139e0e0;
+struct LocalVariable;
 
 namespace BSScript
 {
@@ -266,19 +266,19 @@ struct TypeInfo
 };
 
 // A script variable: a type word and a value word. Releases its contents when it goes out of scope.
-struct Variable_1413f78c0
+struct VariableCopy
 {
 	enum { kRawTypeBool = 5 };
 
 	// Builds a boolean variable.
-	explicit Variable_1413f78c0(int abValue)
+	explicit VariableCopy(int abValue)
 	{
 		uiValue = 0;
 		VarType = TypeInfo(kRawTypeBool);
 		SetBool(static_cast<uint8_t>(abValue));
 	}
 
-	~Variable_1413f78c0() { BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(this)); }
+	~VariableCopy() { BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(this)); }
 
 	// Stores a boolean when the variable has the boolean type.
 	void SetBool(uint8_t abValue)
@@ -288,7 +288,7 @@ struct Variable_1413f78c0
 	}
 
 	// Takes over the other variable's contents by exchanging them with its own.
-	Variable_1413f78c0& operator=(Variable_1413f78c0&& arOther)
+	VariableCopy& operator=(VariableCopy&& arOther)
 	{
 		std::swap(arOther.VarType, VarType);
 		std::swap(arOther.uiValue, uiValue);
@@ -302,24 +302,24 @@ struct Variable_1413f78c0
 };
 
 // Resolves the script variable holding the bound object to the native object, or null.
-Actor* BSScript_TypeTraits_TESObjectACTI_ExtractFromVariable(const Variable_14139e0e0& arVariable, IVirtualMachine& arVM);
+Actor* BSScript_TypeTraits_TESObjectACTI_ExtractFromVariable(const LocalVariable& arVariable, IVirtualMachine& arVM);
 
 // The native call stub for a no-argument script function on an actor that returns a boolean.
 // Resolves the bound object, calls the native stub on it and stores the boolean result in arRetValue.
 // Returns false when the object cannot be resolved.
-bool BSScript_NativeFunction0_StubHandler_CallStub_BGSTESObjectACTIBindings(Variable_14139e0e0& arSelf, bool (*apStub)(IVirtualMachine*, unsigned int, Actor*),
-	BSScript::Internal::VirtualMachine* apVM, unsigned int auiStackID, Variable_1413f78c0& arRetValue)
+bool BSScript_NativeFunction0_StubHandler_CallStub_TESObjectACTI(LocalVariable& arSelf, bool (*apStub)(IVirtualMachine*, unsigned int, Actor*),
+	BSScript::Internal::VirtualMachine* apVM, unsigned int auiStackID, VariableCopy& arRetValue)
 {
 	Actor* pSelf = BSScript_TypeTraits_TESObjectACTI_ExtractFromVariable(arSelf, *reinterpret_cast<IVirtualMachine*>(apVM));
 	bool bSuccess = false;
 	if (pSelf) {
 		bSuccess = true;
-		Variable_1413f78c0 kResult(apStub(reinterpret_cast<IVirtualMachine*>(apVM), auiStackID, pSelf));
+		VariableCopy kResult(apStub(reinterpret_cast<IVirtualMachine*>(apVM), auiStackID, pSelf));
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;
 }
-}   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSTESObjectACTIBindings
+}   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESObjectACTI
 
 // @f4 0x1413f7980
 namespace ns_BSScript_TypeTraits_TESObjectACTI_ExtractFromVariable {
@@ -457,7 +457,7 @@ public:
 }  // namespace BSScript
 
 uint32_t BSScript_Stack_GetPageForFrame(BSScript::Stack* stack, const BSScript::StackFrame* frame);
-bool BSScript_NativeFunction0_StubHandler_CallStub_BGSTESObjectACTIBindings(BSScript::Variable& baseValue, BSScript::NativeFunction0<TESObjectACTI, bool>::Callback callback,
+bool BSScript_NativeFunction0_StubHandler_CallStub_TESObjectACTI(BSScript::Variable& baseValue, BSScript::NativeFunction0<TESObjectACTI, bool>::Callback callback,
                    BSScript::IVirtualMachine& vm, uint32_t stackID, BSScript::Variable& result);
 
 namespace BSScript {
@@ -468,7 +468,7 @@ bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& baseValue, IVirtual
                                                    Variable& result, const StackFrame& frame) const
 {
     BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    return BSScript_NativeFunction0_StubHandler_CallStub_BGSTESObjectACTIBindings(baseValue, callback, vm, stackID, result);
+    return BSScript_NativeFunction0_StubHandler_CallStub_TESObjectACTI(baseValue, callback, vm, stackID, result);
 }
 
 template bool NativeFunction0<TESObjectACTI, bool>::MarshallAndDispatch(
@@ -485,12 +485,12 @@ extern "C" {
     void* __fastcall BSScript_Object_GetHandle(void* sub);
 }
 
-struct _1413f7ac0_Mgr {
+struct Mgr {
     virtual void v0();
     virtual bool __fastcall Check(uint32_t id, void* val);
 };
 
-extern "C" _1413f7ac0_Mgr* BSScript_Object_pHandlePolicy;
+extern "C" Mgr* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
@@ -525,7 +525,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSTESObjectACTIBindings()
 
 // @f4 0x142adb430
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESObjectACTIBindings {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSTESObjectACTIBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -533,7 +533,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESObjectACTIBindings();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSTESObjectACTIBindings()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSTESObjectACTIBindings, string_2);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSTESObjectACTIBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSTESObjectACTIBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESObjectACTIBindings
@@ -572,7 +572,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSTESObjectACTIBindings()
 
 // @f4 0x142adb4c0
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectACTIBindings {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSTESObjectACTIBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -580,7 +580,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectACTIBind
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectACTIBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSTESObjectACTIBindings, string_2);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSTESObjectACTIBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectACTIBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectACTIBindings

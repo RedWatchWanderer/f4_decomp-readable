@@ -142,8 +142,8 @@ hclStretchLinkConstraintSetMx::hclStretchLinkConstraintSetMx()
 }   // namespace ns_hclStretchLinkConstraintSetMx_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141e03410
-namespace ns_hkArray_dtor_hclStretchLinkConstraintSetMxReflection {
-struct _141e03410_Alloc {
+namespace ns_hkArray_dtor_hclStretchLinkConstraintSetMx_Batch {
+struct Alloc {
     virtual void v0() = 0;
     virtual void v1() = 0;
     virtual void v2() = 0;
@@ -153,7 +153,7 @@ struct _141e03410_Alloc {
 
 extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
 
-struct _141e03410_Arr {
+struct Arr {
     void* data;
     uint32_t size;
     int32_t capAndFlags;
@@ -162,19 +162,19 @@ struct _141e03410_Arr {
     void Clear();
 };
 
-void _141e03410_Arr::Clear() {
+void Arr::Clear() {
     int32_t cap = capAndFlags;
     size = 0;
     if (cap >= 0) {
-        ((_141e03410_Alloc*)hkContainerHeapAllocator_s_alloc)->Free(data, (uint32_t)(cap & 0x3fffffff) * 0xc0);
+        ((Alloc*)hkContainerHeapAllocator_s_alloc)->Free(data, (uint32_t)(cap & 0x3fffffff) * 0xc0);
     }
     data = 0;
     capAndFlags = (int32_t)0x80000000u;
 }
-}   // namespace ns_hkArray_dtor_hclStretchLinkConstraintSetMxReflection
+}   // namespace ns_hkArray_dtor_hclStretchLinkConstraintSetMx_Batch
 
 // @f4 0x141e03470
-namespace ns_hkArray_dtor_hclStretchLinkConstraintSetMxReflection_2 {
+namespace ns_hkArray_dtor_hclStretchLinkConstraintSetMx_Single {
 // Allocator interface; slot 4 frees a block of a given size.
 class BlockAllocator
 {
@@ -206,11 +206,11 @@ struct ItemArray
 
     int GetCapacity() const { return (int)(capacityAndFlags & kCapacityMask); }
 
-    void hkArray_dtor_hclStretchLinkConstraintSetMxReflection();
+    void hkArray_dtor_hclStretchLinkConstraintSetMx();
 };
 
 // Empties the array, freeing owned storage, and leaves it without storage.
-void ItemArray::hkArray_dtor_hclStretchLinkConstraintSetMxReflection()
+void ItemArray::hkArray_dtor_hclStretchLinkConstraintSetMx()
 {
     size = 0;
     if (!(capacityAndFlags & kNotOwned))
@@ -225,7 +225,7 @@ void ItemArray::hkArray_dtor_hclStretchLinkConstraintSetMxReflection()
         capacityAndFlags = kNotOwned;
     }
 }
-}   // namespace ns_hkArray_dtor_hclStretchLinkConstraintSetMxReflection_2
+}   // namespace ns_hkArray_dtor_hclStretchLinkConstraintSetMx_Single
 
 // @f4 0x141e034f0
 namespace ns_hclStretchLinkConstraintSetMx_dtor {
@@ -424,7 +424,7 @@ void Array::hkArrayBase_hclStretchLinkConstraintSetMx_Single_clearAndDeallocate(
 }   // namespace ns_hkArrayBase_hclStretchLinkConstraintSetMx_Single_clearAndDeallocate
 
 // @f4 0x141e03710
-namespace ns_hkArray_clearAndDeallocate_hclStretchLinkConstraintSetMxReflection {
+namespace ns_hkArray_clearAndDeallocate_hclStretchLinkConstraintSetMx_Batch {
 // Havok memory allocator interface; slot 4 frees a buffer of a known size.
 class hkMemoryAllocator
 {
@@ -455,14 +455,14 @@ struct Element192Array
     int m_size;              // 0x08
     int m_capacityAndFlags;  // 0x0c
 
-    void hkArray_clearAndDeallocate_hclStretchLinkConstraintSetMxReflection();
+    void hkArray_clearAndDeallocate_hclStretchLinkConstraintSetMx_Batch();
 };
 
 // The container heap allocator (hkContainerHeapAllocator::s_alloc).
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 // Empties the array and returns its buffer to the container heap unless the buffer is not owned.
-void Element192Array::hkArray_clearAndDeallocate_hclStretchLinkConstraintSetMxReflection()
+void Element192Array::hkArray_clearAndDeallocate_hclStretchLinkConstraintSetMx_Batch()
 {
     hkMemoryAllocator& allocator = hkContainerHeapAllocator_s_alloc;
     m_size = 0;
@@ -471,10 +471,10 @@ void Element192Array::hkArray_clearAndDeallocate_hclStretchLinkConstraintSetMxRe
     m_data = 0;
     m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
 }
-}   // namespace ns_hkArray_clearAndDeallocate_hclStretchLinkConstraintSetMxReflection
+}   // namespace ns_hkArray_clearAndDeallocate_hclStretchLinkConstraintSetMx_Batch
 
 // @f4 0x141e03770
-namespace ns_hkArray_clearAndDeallocate_hclStretchLinkConstraintSetMxReflection_2 {
+namespace ns_hkArray_clearAndDeallocate_hclStretchLinkConstraintSetMx_Single {
 // The Havok container heap allocator; slot 4 frees a buffer.
 struct HeapAllocator {
     virtual void Slot0();
@@ -487,31 +487,31 @@ struct HeapAllocator {
 extern char hkContainerHeapAllocator_s_alloc[];
 
 // A 16-byte element.
-struct Item141e03770 {
+struct LocalItem {
     float v[4];
 };
 
 // hkArray<Item>: data, size, capacity (top bit = buffer not owned).
 struct HavokArray {
-    Item141e03770* data;  // 00
+    LocalItem* data;  // 00
     int32_t size;         // 08
     int32_t capacity;     // 0C
 
-    void hkArray_clearAndDeallocate_hclStretchLinkConstraintSetMxReflection_2();
+    void hkArray_clearAndDeallocate_hclStretchLinkConstraintSetMx_Single();
 };
 
 // hkArray::clearAndDeallocate.
-void HavokArray::hkArray_clearAndDeallocate_hclStretchLinkConstraintSetMxReflection_2()
+void HavokArray::hkArray_clearAndDeallocate_hclStretchLinkConstraintSetMx_Single()
 {
     size = 0;
     if (capacity >= 0)
     {
-        reinterpret_cast<HeapAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(Item141e03770)));
+        reinterpret_cast<HeapAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(LocalItem)));
     }
     data = NULL;
     capacity = static_cast<int32_t>(0x80000000);
 }
-}   // namespace ns_hkArray_clearAndDeallocate_hclStretchLinkConstraintSetMxReflection_2
+}   // namespace ns_hkArray_clearAndDeallocate_hclStretchLinkConstraintSetMx_Single
 
 // @f4 0x142b0f430
 namespace ns_init_hclStretchLinkConstraintSetMxBatchClass {

@@ -3,7 +3,7 @@
 #include <intrin.h>
 
 // @f4 0x141f67380
-namespace ns_BSEventOnFalseToTrueModifier_ctor_void {
+namespace ns_BSEventOnFalseToTrueModifier_ctor {
 class hkbEventPayload;
 class hkbVariableBindingSet;
 class hkbBindable;
@@ -88,7 +88,7 @@ BSEventOnFalseToTrueModifier::BSEventOnFalseToTrueModifier() : hkbModifier(kEven
     secondWasTrue = false;
     thirdWasTrue = false;
 }
-}   // namespace ns_BSEventOnFalseToTrueModifier_ctor_void
+}   // namespace ns_BSEventOnFalseToTrueModifier_ctor
 
 // @f4 0x141f67400
 namespace ns_BSEventOnFalseToTrueModifier_ctor_hkFinishLoadedObjectFlag {
@@ -283,7 +283,7 @@ void BSEventOnFalseToTrueModifier_update(Object4* apArg1, Object* __restrict apA
 namespace ns_BSEventOnFalseToTrueModifier_cloneNode {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void* BSEventOnFalseToTrueModifier_ctor_BSEventOnFalseToTrueModifier(void* mem, void* arg);
+extern "C" void* BSEventOnFalseToTrueModifier_ctor(void* mem, void* arg);
 
 struct hkMemoryAllocator {
     virtual ~hkMemoryAllocator();
@@ -300,7 +300,7 @@ struct hkMemoryRouter {
 void* AllocAndConstruct(void* arg) {
     hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* mem = router->m_heap->blockAlloc(0xa8);
-    return mem ? BSEventOnFalseToTrueModifier_ctor_BSEventOnFalseToTrueModifier(mem, arg) : 0;
+    return mem ? BSEventOnFalseToTrueModifier_ctor(mem, arg) : 0;
 }
 }   // namespace ns_BSEventOnFalseToTrueModifier_cloneNode
 

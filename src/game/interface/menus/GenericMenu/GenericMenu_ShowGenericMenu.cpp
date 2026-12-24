@@ -72,14 +72,14 @@ class AutoMemContext
 {
 public:
     explicit AutoMemContext(unsigned int a_context)                          // src: PC_PDB_2019 0x1400078e0 (constructor)
-        : eOldContext(etMemContextS_2)
+        : eOldContext(etMemContextS)
     {
-        etMemContextS_2 = a_context;
+        etMemContextS = a_context;
     }
 
     ~AutoMemContext()
     {
-        etMemContextS_2 = eOldContext;
+        etMemContextS = eOldContext;
     }
 
     unsigned int eOldContext;       // 0x00
@@ -106,11 +106,11 @@ extern bool GenericMenu_bRendersOnGeometry;               // whether the menu is
 extern bool GenericMenu_bSkipPipboyDefaultClose_S;               // whether the Pip-Boy's default close animation is skipped
 extern unsigned int GenericMenu_uiScaleMode;       // how the menu is scaled
 extern NiPointer<TESObjectREFR> GenericMenu_spPickRef;   // the object the menu shows
-extern PipboyManager* BSTSingletonSDMBase_pinstanceS_76;     // the Pip-Boy manager's instance
+extern PipboyManager* BSTSingletonSDMBase_pinstanceS_PipboyManager;     // the Pip-Boy manager's instance
 
 inline PipboyManager& PipboyManager::QInstance()
 {
-    return *BSTSingletonSDMBase_pinstanceS_76;
+    return *BSTSingletonSDMBase_pinstanceS_PipboyManager;
 }
 
 // The menu that shows a generic message.

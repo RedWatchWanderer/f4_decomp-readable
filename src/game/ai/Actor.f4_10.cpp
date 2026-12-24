@@ -130,8 +130,8 @@ public:
 };
 
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t auiContext) { uiPrevious = etMemContextS_2; etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    explicit MemoryContextScope(uint32_t auiContext) { uiPrevious = etMemContextS; etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 

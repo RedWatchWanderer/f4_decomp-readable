@@ -110,13 +110,13 @@ class BSTScatterTableBase : public BSTScatterTableKernel<Traits>, public Traits:
 {
     typename Traits::entry_type* pTable;      // +20
 
-    template <class Functor> void KillTable_14001dcd0(Functor& aFunctor, bool abFreeMemory);
+    template <class Functor> void KillTable(Functor& aFunctor, bool abFreeMemory);
 };
 
 // src: PC_PDB_2019 0x14001dcd0
 template <class Traits>
 template <class Functor>
-void BSTScatterTableBase<Traits>::KillTable_14001dcd0(Functor& aFunctor, bool abFreeMemory)
+void BSTScatterTableBase<Traits>::KillTable(Functor& aFunctor, bool abFreeMemory)
 {
     typename Traits::entry_type* entry = pTable;
     if (entry)
@@ -147,5 +147,5 @@ void BSTScatterTableBase<Traits>::KillTable_14001dcd0(Functor& aFunctor, bool ab
 typedef BSTScatterTableEntry<unsigned int, CombatTargetReservation*, BSTScatterTableDefaultKVStorage> ReservationEntry;
 typedef BSTScatterTableTraits<unsigned int, CombatTargetReservation*, BSTScatterTableDefaultKVStorage,
     BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<ReservationEntry>, 8> ReservationTraits;
-template void BSTScatterTableBase<ReservationTraits>::KillTable_14001dcd0<BSContainer::HashMapDeleter<unsigned int, CombatTargetReservation*> >(
+template void BSTScatterTableBase<ReservationTraits>::KillTable<BSContainer::HashMapDeleter<unsigned int, CombatTargetReservation*> >(
     BSContainer::HashMapDeleter<unsigned int, CombatTargetReservation*>&, bool);

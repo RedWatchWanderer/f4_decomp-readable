@@ -8,8 +8,8 @@ namespace ns_bnet_SessionTokenRequest_ApplyResponse {
 // src: RTTI 0x1426da2a0
 
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
-extern const char string_3096[];
-extern const char string_3152[];
+extern const char str_Expiration_point_was_set_before_the_refr[];
+extern const char str_platform_response_external_account_not_f[];
 
 namespace bnet {
 
@@ -80,11 +80,11 @@ struct String16 {
     uint64_t unk08;
     String16() : data(0), unk08(0) {}
 
-    FixedString128 bnet_JsonSubString_str_3() const;
-    FixedString64 bnet_JsonSubString_str_8() const;
-    FixedString48 bnet_JsonSubString_str_10() const;
-    FixedStringPlatform bnet_JsonSubString_str_9() const;
-    FixedStringToken bnet_JsonSubString_str_7() const;
+    FixedString128 bnet_JsonSubString_str() const;
+    FixedString64 bnet_JsonSubString_str_64_1() const;
+    FixedString48 bnet_JsonSubString_str_40_1() const;
+    FixedStringPlatform bnet_JsonSubString_str_32_1() const;
+    FixedStringToken bnet_JsonSubString_str_2000_1() const;
 };
 
 struct OptionalUInt {
@@ -181,7 +181,7 @@ public:
 
 } // namespace bnet
 
-void bnet_HttpRequest_SetResponseInfo_24(bnet::SessionRefreshRequest* handler, bnet::HttpResponse* response);
+void bnet_HttpRequest_SetResponseInfo_SessionAuthResult(bnet::SessionRefreshRequest* handler, bnet::HttpResponse* response);
 uint32_t bnet_HttpResponse_GetCode(bnet::HttpResponse* response);
 void* bnet_StatusCodeToUslError(uint32_t status, uint32_t code);
 bool bnet_HttpResponse_HasError(bnet::HttpResponse* response);
@@ -189,14 +189,14 @@ void* bnet_HttpResponse_GetData(bnet::HttpResponse* response);
 int bnet_ElementNode_GetNode(void* json, const char* key, void** value);
 int bnet_ElementNode_GetString(void* json, const char* key, bnet::String16* value);
 bnet::OptionalUInt bnet_SessionAuthTypeStringToEnum(const char* str);
-bnet::ExternalAccountDescriptor bnet_SessionExternalAccountInfo_ctor(
+bnet::ExternalAccountDescriptor bnet_SessionExternalAccountInfo_ctor_FixedString(
     bnet::FixedString64 sessionType,
     bnet::FixedStringPlatform platform,
     bnet::FixedString48 accountId,
     bnet::FixedString48 secondary);
-bnet::ExternalAccountDescriptor bnet_SessionExternalAccountInfo_ctor_bnet_SessionExternalAccountInfo(const bnet::ExternalAccountDescriptor& src);
-bnet::FixedStringToken* bnet_impl_detail_FixedString_ctor_18(bnet::FixedStringToken* dst, bnet::FixedStringToken* src);
-bnet::CompositeRecord bnet_SessionAuthResult_ctor(
+bnet::ExternalAccountDescriptor bnet_SessionExternalAccountInfo_ctor(const bnet::ExternalAccountDescriptor& src);
+bnet::FixedStringToken* bnet_impl_detail_FixedString_ctor_char_2000(bnet::FixedStringToken* dst, bnet::FixedStringToken* src);
+bnet::CompositeRecord bnet_SessionAuthResult_ctor_Session(
     const bnet::AuthBlock& auth,
     bnet::OptionalUInt sessionType,
     bnet::ExternalAccountDescriptor accountInfo,
@@ -206,10 +206,10 @@ bnet::CompositeRecord bnet_SessionAuthResult_ctor(
 void bnet_SessionAuthResult_operator_assign(bnet::HandlerQueue* queue, const bnet::CompositeRecord* record);
 void bnet_SessionAuthResult_dtor(bnet::CompositeRecord* record);
 void bnet_SessionExternalAccountInfo_dtor(bnet::ExternalAccountDescriptor* desc);
-bnet::RequestResult bnet_impl_UniquePtrFactory_StaticCast_84(bnet::HandlerData** dataSlot);
+bnet::RequestResult bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_SessionAuthResult(bnet::HandlerData** dataSlot);
 
 inline bnet::FixedStringToken::FixedStringToken(FixedStringToken&& o) {
-    bnet_impl_detail_FixedString_ctor_18(this, &o);
+    bnet_impl_detail_FixedString_ctor_char_2000(this, &o);
 }
 
 inline bnet::ExternalAccountDescriptor::~ExternalAccountDescriptor() {
@@ -227,7 +227,7 @@ inline void bnet::HandlerData::enqueue(const CompositeRecord& rec) {
 
 bnet::RequestResult bnet::SessionRefreshRequest::OnResponse(bnet::HttpResponse* response)
 {
-    bnet_HttpRequest_SetResponseInfo_24(this, response);
+    bnet_HttpRequest_SetResponseInfo_SessionAuthResult(this, response);
     uint32_t status = response->status;
     uint32_t code = bnet_HttpResponse_GetCode(response);
     void* token = bnet_StatusCodeToUslError(status, code);
@@ -278,7 +278,7 @@ bnet::RequestResult bnet::SessionRefreshRequest::OnResponse(bnet::HttpResponse* 
             return report(0x2000000000005ull);
 
         if (expire < refresh) {
-            log(string_3096);
+            log(str_Expiration_point_was_set_before_the_refr);
             return report(0x2000000000006ull);
         }
     }
@@ -287,13 +287,13 @@ bnet::RequestResult bnet::SessionRefreshRequest::OnResponse(bnet::HttpResponse* 
     {
         String16 sessionTypeString;
         if (bnet_ElementNode_GetString(platform, "session_type", &sessionTypeString) == 0) {
-            sessionType = bnet_SessionAuthTypeStringToEnum(sessionTypeString.bnet_JsonSubString_str_3().c_str());
+            sessionType = bnet_SessionAuthTypeStringToEnum(sessionTypeString.bnet_JsonSubString_str().c_str());
         }
     }
 
     void* external;
     if (bnet_ElementNode_GetNode(platform, "external_account", &external)) {
-        log(string_3152);
+        log(str_platform_response_external_account_not_f);
         return report(0x2000000000005ull);
     }
 
@@ -309,18 +309,18 @@ bnet::RequestResult bnet::SessionRefreshRequest::OnResponse(bnet::HttpResponse* 
     HandlerData** dataSlot = &m_data;
     (*dataSlot)->token = token;
 
-    (*dataSlot)->enqueue(bnet_SessionAuthResult_ctor(
-        AuthBlock(sessionToken.bnet_JsonSubString_str_7(), expire, refresh),
+    (*dataSlot)->enqueue(bnet_SessionAuthResult_ctor_Session(
+        AuthBlock(sessionToken.bnet_JsonSubString_str_2000_1(), expire, refresh),
         sessionType,
-        bnet_SessionExternalAccountInfo_ctor_bnet_SessionExternalAccountInfo(bnet_SessionExternalAccountInfo_ctor(
-            externalUsernameString.bnet_JsonSubString_str_8(),
-            externalPlatformString.bnet_JsonSubString_str_9(),
-            externalAccountIdString.bnet_JsonSubString_str_10(),
-            externalSecondaryString.bnet_JsonSubString_str_10())),
-        buidString.bnet_JsonSubString_str_10(),
-        masterString.bnet_JsonSubString_str_10(),
-        usernameString.bnet_JsonSubString_str_8()));
+        bnet_SessionExternalAccountInfo_ctor(bnet_SessionExternalAccountInfo_ctor_FixedString(
+            externalUsernameString.bnet_JsonSubString_str_64_1(),
+            externalPlatformString.bnet_JsonSubString_str_32_1(),
+            externalAccountIdString.bnet_JsonSubString_str_40_1(),
+            externalSecondaryString.bnet_JsonSubString_str_40_1())),
+        buidString.bnet_JsonSubString_str_40_1(),
+        masterString.bnet_JsonSubString_str_40_1(),
+        usernameString.bnet_JsonSubString_str_64_1()));
 
-    return bnet_impl_UniquePtrFactory_StaticCast_84(dataSlot);
+    return bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_SessionAuthResult(dataSlot);
 }
 }   // namespace ns_bnet_SessionTokenRequest_ApplyResponse

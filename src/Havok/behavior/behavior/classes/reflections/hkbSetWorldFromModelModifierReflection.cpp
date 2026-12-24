@@ -64,14 +64,14 @@ void* getVtablehkbSetWorldFromModelModifier()
 namespace ns_init_hkbSetWorldFromModelModifierClass {
 extern unsigned char hkbSetWorldFromModelModifierClass_Members[];
 extern unsigned char hkbSetWorldFromModelModifier_Default[];
-extern unsigned char hkbModifierClass_2[];
+extern unsigned char hkbModifierClass[];
 extern unsigned char hkbSetWorldFromModelModifierClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, void*, int64_t, int, int);
 
 void init_hkbSetWorldFromModelModifierClass()
 {
-    hkClass_ctor(hkbSetWorldFromModelModifierClass, "hkbSetWorldFromModelModifier", hkbModifierClass_2, 144, 0, 0, 0, 0, hkbSetWorldFromModelModifierClass_Members, 4, hkbSetWorldFromModelModifier_Default, 0, 0, 0);
+    hkClass_ctor(hkbSetWorldFromModelModifierClass, "hkbSetWorldFromModelModifier", hkbModifierClass, 144, 0, 0, 0, 0, hkbSetWorldFromModelModifierClass_Members, 4, hkbSetWorldFromModelModifier_Default, 0, 0, 0);
 }
 }   // namespace ns_init_hkbSetWorldFromModelModifierClass
 
@@ -83,18 +83,18 @@ extern void (*hkbSetWorldFromModelModifierTypeInfo_m_finishLoadedObjectFunction)
 extern void (*hkbSetWorldFromModelModifierTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkbSetWorldFromModelModifierTypeInfo_m_vtable;
 extern unsigned __int64 hkbSetWorldFromModelModifierTypeInfo_m_size;
-extern char string_2056[];
-extern char string_2057[];
-void* getVtablehkbSetWorldFromModelModifier_hkbSetWorldFromModelModifierReflection();
-void finishLoadedObjecthkbSetWorldFromModelModifier_hkbSetWorldFromModelModifierReflection();
+extern char str_hkbSetWorldFromModelModifier[];
+extern char str_hkbSetWorldFromModelModifier_2[];
+void* getVtablehkbSetWorldFromModelModifier();
+void finishLoadedObjecthkbSetWorldFromModelModifier();
 void cleanupLoadedObjecthkbSetWorldFromModelModifier();
 
 void init_hkbSetWorldFromModelModifierTypeInfo()
 {
-	void* pResult = getVtablehkbSetWorldFromModelModifier_hkbSetWorldFromModelModifierReflection();
-	hkbSetWorldFromModelModifierTypeInfo = string_2056;
-	hkbSetWorldFromModelModifierTypeInfo_m_scopedName = string_2057;
-	hkbSetWorldFromModelModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbSetWorldFromModelModifier_hkbSetWorldFromModelModifierReflection;
+	void* pResult = getVtablehkbSetWorldFromModelModifier();
+	hkbSetWorldFromModelModifierTypeInfo = str_hkbSetWorldFromModelModifier;
+	hkbSetWorldFromModelModifierTypeInfo_m_scopedName = str_hkbSetWorldFromModelModifier_2;
+	hkbSetWorldFromModelModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbSetWorldFromModelModifier;
 	hkbSetWorldFromModelModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbSetWorldFromModelModifier;
 	hkbSetWorldFromModelModifierTypeInfo_m_vtable = pResult;
 	hkbSetWorldFromModelModifierTypeInfo_m_size = 0x90;

@@ -89,16 +89,16 @@ class BSTGlobalEvent::EventSource : public BSTSingletonSDM<EventSource<Event>, :
 BSTGlobalEvent::EventSource<ClearQuickContainerEvent >* BSTGlobalEvent_EventSource_ClearQuickContainerEvent_ctor(void* storage,
                                                                     BSTGlobalEvent::KillSDMEventSource* killSDMSource);
 
-extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_8;  // the singleton
-extern BSTGlobalEvent::EventSource<ClearQuickContainerEvent >* BSTSingletonSDMBase_pinstanceS_59;  // the singleton of this event's source
-extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_7[13];  // its static buffer
+extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;  // the singleton
+extern BSTGlobalEvent::EventSource<ClearQuickContainerEvent >* BSTSingletonSDMBase_pinstanceS_ClearQuickContainerEvent;  // the singleton of this event's source
+extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_ClearQuickContainerEvent[13];  // its static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
 void BSTGlobalEvent::RegisterSink<ClearQuickContainerEvent >(BSTEventSink<ClearQuickContainerEvent >* sink)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_59) {
-        BSTSingletonSDMBase_pinstanceS_59 = BSTGlobalEvent_EventSource_ClearQuickContainerEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_7, &BSTSingletonSDMBase_pinstanceS_8->killSDMSource);
+    if (!BSTSingletonSDMBase_pinstanceS_ClearQuickContainerEvent) {
+        BSTSingletonSDMBase_pinstanceS_ClearQuickContainerEvent = BSTGlobalEvent_EventSource_ClearQuickContainerEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_ClearQuickContainerEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->killSDMSource);
     }
-    BSTSingletonSDMBase_pinstanceS_59->RegisterSink(sink);
+    BSTSingletonSDMBase_pinstanceS_ClearQuickContainerEvent->RegisterSink(sink);
 }

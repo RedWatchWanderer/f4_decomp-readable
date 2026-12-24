@@ -1,13 +1,16 @@
 // Functions of shared/animation/DynamicIdleDataSingleton in the original source (src: PDB 1.10.155).
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include <new>
 #include <intrin.h>
 #include "BSTArray.h"
+#include "BSReadWriteLock.h"
+#include "MemoryManager.h"
 
 // @f4 0x1400382a0
-namespace ns_BSTArray_ConstructItems_u_int_u_int_DynamicIdleDataSingletonHelper_FileInfo {
-// BSTArray_ConstructItems_u_int_u_int_DynamicIdleDataSingletonHelper_FileInfo: fills a run of slots of an array of string pairs with copies of one pair, building each copy in
+namespace ns_BSTArray_ConstructItems_DynamicIdleDataSingletonHelper {
+// BSTArray_ConstructItems_DynamicIdleDataSingletonHelper: fills a run of slots of an array of string pairs with copies of one pair, building each copy in
 // place. BSFixedString's copy constructor is bound by name; the pair and the array are private stand-ins in own
 // words.
 
@@ -27,21 +30,21 @@ struct StringPair
 
 struct StringPairArray
 {
-    void BSTArray_ConstructItems_u_int_u_int_DynamicIdleDataSingletonHelper_FileInfo(uint32_t start, uint32_t count, const StringPair& value);
+    void BSTArray_ConstructItems_DynamicIdleDataSingletonHelper(uint32_t start, uint32_t count, const StringPair& value);
 
     StringPair* entries;
 };
 
-void StringPairArray::BSTArray_ConstructItems_u_int_u_int_DynamicIdleDataSingletonHelper_FileInfo(uint32_t start, uint32_t count, const StringPair& value)
+void StringPairArray::BSTArray_ConstructItems_DynamicIdleDataSingletonHelper(uint32_t start, uint32_t count, const StringPair& value)
 {
     StringPair* slot = entries + start;
     for (uint32_t i = 0; i < count; ++i)
         new (&slot[i]) StringPair(value);
 }
-}   // namespace ns_BSTArray_ConstructItems_u_int_u_int_DynamicIdleDataSingletonHelper_FileInfo
+}   // namespace ns_BSTArray_ConstructItems_DynamicIdleDataSingletonHelper
 
 // @f4 0x140038300
-namespace ns_BSResource_EntryDBBase_DirectoryForEachStream_u_int_lambda_b2734f83 {
+namespace ns_BSResource_EntryDBBase_DirectoryForEachStream_lambda_b2734f83 {
 // src: PC_PDB_2019 0x140038300
 // BSResource::EntryDBBase<EntryDBTraits<BShkbHkxDB::DBTraits,EntryDB<BShkbHkxDB::DBTraits>>>::DirectoryForEachStream,
 // instantiated with the DynamicIdleDataSingleton.cpp lambda that loads every animation-data file of a directory
@@ -186,7 +189,7 @@ public:
 };
 
 // `anonymous namespace'::LoadDataFromFile
-bool LoadDataFromFile_DynamicIdleDataSingleton(BSTSmartPointer<BSResource::Stream>& arStream, FixedStringArena& arFiles);
+bool LoadDataFromFile(BSTSmartPointer<BSResource::Stream>& arStream, FixedStringArena& arFiles);
 
 struct AddIdleFilesFunctor
 {
@@ -196,7 +199,7 @@ struct AddIdleFilesFunctor
             ((unsigned long long)pSkipFile->uiExt << 32 | pSkipFile->uiFile))
         {
             FixedStringArena files;
-            LoadDataFromFile_DynamicIdleDataSingleton(arStream, files);
+            LoadDataFromFile(arStream, files);
             pHelper->AddFilesToLookup(files);
         }
     }
@@ -208,10 +211,10 @@ struct AddIdleFilesFunctor
 class HkxEntryDBBase
 {
 public:
-    BSResource::ErrorCode BSResource_EntryDBBase_DirectoryForEachStream_u_int_lambda_b2734f83(unsigned int auiDirectoryID, const AddIdleFilesFunctor& arFunctor);
+    BSResource::ErrorCode BSResource_EntryDBBase_DirectoryForEachStream_lambda_b2734f83(unsigned int auiDirectoryID, const AddIdleFilesFunctor& arFunctor);
 };
 
-BSResource::ErrorCode HkxEntryDBBase::BSResource_EntryDBBase_DirectoryForEachStream_u_int_lambda_b2734f83(unsigned int auiDirectoryID, const AddIdleFilesFunctor& arFunctor)
+BSResource::ErrorCode HkxEntryDBBase::BSResource_EntryDBBase_DirectoryForEachStream_lambda_b2734f83(unsigned int auiDirectoryID, const AddIdleFilesFunctor& arFunctor)
 {
     BSResource::ID id;
     BSTSmartPointer<BSResource::Stream> spstream;
@@ -226,15 +229,15 @@ BSResource::ErrorCode HkxEntryDBBase::BSResource_EntryDBBase_DirectoryForEachStr
     }
     return hr;
 }
-}   // namespace ns_BSResource_EntryDBBase_DirectoryForEachStream_u_int_lambda_b2734f83
+}   // namespace ns_BSResource_EntryDBBase_DirectoryForEachStream_lambda_b2734f83
 
 // @f4 0x140038db0
 namespace ns_DynamicIdleDataSingletonHelper_ctor {
 class DynamicIdleDataSingletonHelper;
-extern DynamicIdleDataSingletonHelper* BSTSingletonSDMBase_pinstanceS_13;
+extern DynamicIdleDataSingletonHelper* BSTSingletonSDMBase_pinstanceS_DynamicIdleDataSingletonHelper;
 template<class T> struct BSTSingletonSDMOpStaticBuffer {};
 template<class T, class Op> struct BSTSDMTraits {typedef T Object;typedef Op Allocator;};
-template<class Traits> struct BSTSingletonSDMBase : public Traits, public Traits::Allocator { BSTSingletonSDMBase() { BSTSingletonSDMBase_pinstanceS_13=static_cast<typename Traits::Object*>(this); } };
+template<class Traits> struct BSTSingletonSDMBase : public Traits, public Traits::Allocator { BSTSingletonSDMBase() { BSTSingletonSDMBase_pinstanceS_DynamicIdleDataSingletonHelper=static_cast<typename Traits::Object*>(this); } };
 template<class T,template<class> class Operation> struct BSTSingletonSDM : public BSTSingletonSDMBase<BSTSDMTraits<T,Operation<T> > > {};
 struct AnimationDataSetupEvent; struct AnimationDataCleanupEvent;
 template<class T> class BSTEventSink {public: virtual ~BSTEventSink();};
@@ -242,16 +245,16 @@ template<class T> class BSTEventSource {public: void RegisterSink(BSTEventSink<T
 namespace BSTGlobalEvent {
 template<class T> struct EventSource {unsigned char lifetimeState[16];BSTEventSource<T> Source;};
 }
-extern BSTGlobalEvent::EventSource<AnimationDataSetupEvent>* BSTSingletonSDMBase_pinstanceS_10;
-extern BSTGlobalEvent::EventSource<AnimationDataCleanupEvent>* BSTSingletonSDMBase_pinstanceS_11;
-extern char* BSTSingletonSDMBase_pinstanceS_8;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_2,BSTSingletonSDMOpStaticBuffer_cBuffer_3;
+extern BSTGlobalEvent::EventSource<AnimationDataSetupEvent>* BSTSingletonSDMBase_pinstanceS_AnimationDataSetupEvent;
+extern BSTGlobalEvent::EventSource<AnimationDataCleanupEvent>* BSTSingletonSDMBase_pinstanceS_AnimationDataCleanupEvent;
+extern char* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_AnimationDataSetupEvent,BSTSingletonSDMOpStaticBuffer_cBuffer_AnimationDataCleanupEvent;
 BSTGlobalEvent::EventSource<AnimationDataSetupEvent>* BSTGlobalEvent_EventSource_AnimationDataSetupEvent_ctor(void*,void*);
 BSTGlobalEvent::EventSource<AnimationDataCleanupEvent>* BSTGlobalEvent_EventSource_AnimationDataCleanupEvent_ctor(void*,void*);
-extern char BSTScatterTableKernel_deadbeef_5[];
+extern char BSTScatterTableKernel_deadbeef_DynamicIdleDataSingletonHelper[];
 class IdleDirectoryMap {
 public:
-    IdleDirectoryMap():uiSize(0),uiFree(0),uiLastFree(0),pTerminator(BSTScatterTableKernel_deadbeef_5),pTable(0){}
+    IdleDirectoryMap():uiSize(0),uiFree(0),uiLastFree(0),pTerminator(BSTScatterTableKernel_deadbeef_DynamicIdleDataSingletonHelper),pTable(0){}
     unsigned char traits[12];
     unsigned int uiSize,uiFree,uiLastFree;
     const void* pTerminator;
@@ -268,10 +271,10 @@ public:
 };
 // src: PC_PDB_2019 0x140038db0
 DynamicIdleDataSingletonHelper::DynamicIdleDataSingletonHelper():DataLock() {
-    if(!BSTSingletonSDMBase_pinstanceS_10) BSTSingletonSDMBase_pinstanceS_10=BSTGlobalEvent_EventSource_AnimationDataSetupEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_2,BSTSingletonSDMBase_pinstanceS_8+16);
-    BSTSingletonSDMBase_pinstanceS_10->Source.RegisterSink(this);
-    if(!BSTSingletonSDMBase_pinstanceS_11) BSTSingletonSDMBase_pinstanceS_11=BSTGlobalEvent_EventSource_AnimationDataCleanupEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_3,BSTSingletonSDMBase_pinstanceS_8+16);
-    BSTSingletonSDMBase_pinstanceS_11->Source.RegisterSink(this);
+    if(!BSTSingletonSDMBase_pinstanceS_AnimationDataSetupEvent) BSTSingletonSDMBase_pinstanceS_AnimationDataSetupEvent=BSTGlobalEvent_EventSource_AnimationDataSetupEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_AnimationDataSetupEvent,BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer+16);
+    BSTSingletonSDMBase_pinstanceS_AnimationDataSetupEvent->Source.RegisterSink(this);
+    if(!BSTSingletonSDMBase_pinstanceS_AnimationDataCleanupEvent) BSTSingletonSDMBase_pinstanceS_AnimationDataCleanupEvent=BSTGlobalEvent_EventSource_AnimationDataCleanupEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_AnimationDataCleanupEvent,BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer+16);
+    BSTSingletonSDMBase_pinstanceS_AnimationDataCleanupEvent->Source.RegisterSink(this);
 }
 
 
@@ -332,9 +335,9 @@ public:
     BSTEventSource<AnimationDataCleanupEvent> Source;
 };
 
-extern AnimationDataSetupEventSource* BSTSingletonSDMBase_pinstanceS_10;
-extern AnimationDataCleanupEventSource* BSTSingletonSDMBase_pinstanceS_11;
-extern void* BSTSingletonSDMBase_pinstanceS_13;
+extern AnimationDataSetupEventSource* BSTSingletonSDMBase_pinstanceS_AnimationDataSetupEvent;
+extern AnimationDataCleanupEventSource* BSTSingletonSDMBase_pinstanceS_AnimationDataCleanupEvent;
+extern void* BSTSingletonSDMBase_pinstanceS_DynamicIdleDataSingletonHelper;
 
 template <class T>
 struct BSTSingletonSDMBase
@@ -344,7 +347,7 @@ struct BSTSingletonSDMBase
 template <class T>
 struct BSTSingletonSDMOpStaticBuffer
 {
-    ~BSTSingletonSDMOpStaticBuffer() { BSTSingletonSDMBase_pinstanceS_13 = 0; }
+    ~BSTSingletonSDMOpStaticBuffer() { BSTSingletonSDMBase_pinstanceS_DynamicIdleDataSingletonHelper = 0; }
 };
 
 template <class T, class Op>
@@ -353,13 +356,13 @@ struct BSTSingletonSDM : public BSTSingletonSDMBase<T>, public Op
 };
 
 struct BSTScatterTableBaseStub;
-void BSTScatterTableBase_dtor_DynamicIdleDataSingleton(BSTScatterTableBaseStub* apTable);
+void BSTScatterTableBase_dtor_DynamicIdleDataSingletonHelper(BSTScatterTableBaseStub* apTable);
 
 template <class Entry>
 class BSTScatterTableBase
 {
 public:
-    ~BSTScatterTableBase() { BSTScatterTableBase_dtor_DynamicIdleDataSingleton((BSTScatterTableBaseStub*)this); }
+    ~BSTScatterTableBase() { BSTScatterTableBase_dtor_DynamicIdleDataSingletonHelper((BSTScatterTableBaseStub*)this); }
 
     __forceinline void ClearAndDelete()
     {
@@ -446,170 +449,346 @@ public:
 // src: PC_PDB_2019 0x140039320
 DynamicIdleDataSingletonHelper::~DynamicIdleDataSingletonHelper()
 {
-    if (BSTSingletonSDMBase_pinstanceS_10)
+    if (BSTSingletonSDMBase_pinstanceS_AnimationDataSetupEvent)
     {
-        BSTSingletonSDMBase_pinstanceS_10->Source.UnregisterSink(this);
+        BSTSingletonSDMBase_pinstanceS_AnimationDataSetupEvent->Source.UnregisterSink(this);
     }
-    if (BSTSingletonSDMBase_pinstanceS_11)
+    if (BSTSingletonSDMBase_pinstanceS_AnimationDataCleanupEvent)
     {
-        BSTSingletonSDMBase_pinstanceS_11->Source.UnregisterSink(this);
+        BSTSingletonSDMBase_pinstanceS_AnimationDataCleanupEvent->Source.UnregisterSink(this);
     }
     DirectoryToFileLookup.ClearAndDelete();
 }
 }   // namespace ns_DynamicIdleDataSingletonHelper_dtor
 
-// @f4 0x14003a230
-namespace ns_BSTArray_DestructItems_DynamicIdleDataSingleton {
-struct BSFixedString { ~BSFixedString(); void* data; };
-struct StringPair { BSFixedString key; BSFixedString value; };
-struct StringPairArray { StringPair* data; void DestroyRange(uint32_t index, uint32_t count); };
-void StringPairArray::DestroyRange(uint32_t index, uint32_t count) { StringPair* p = data + index; for (uint32_t i = 0; i < count; i++) p[i].~StringPair(); }
-}   // namespace ns_BSTArray_DestructItems_DynamicIdleDataSingleton
+// @f4 0x140039a00
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_DynamicIdleDataSingletonHelper_AddFileToLookup {
+#define BSTARRAY_SPECIAL_MEMBERS
 
-// @f4 0x14003a3c0
-namespace ns_DynamicIdleDataSingletonHelper_GetFilePath {
-class BSReadWriteLock;
-extern void BSReadWriteLock_LockForRead(BSReadWriteLock *self);
-extern void BSReadWriteLock_UnlockRead(BSReadWriteLock *self);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned &aiCRC, unsigned auiData, unsigned aInitialValue);
-extern void BSTArrayBase_ctor(BSTArrayBase *self);
-extern void BSTArrayBase_dtor(BSTArrayBase *self);
-extern bool BSTArrayBase_InitialReserve(BSTArrayBase *self, void *arFunctor, unsigned auiReserveSize, unsigned auiElemSize);
-extern const void *BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-
-class BSAutoReadLock {
-public:
-  BSReadWriteLock *pLock;
-  explicit BSAutoReadLock(BSReadWriteLock *apLock) : pLock(apLock) { BSReadWriteLock_LockForRead(pLock); }
-  ~BSAutoReadLock() {
-    if (pLock)
-      BSReadWriteLock_UnlockRead(pLock);
-  }
-};
-
-namespace BSResource {
-struct ID {
-  unsigned uiFile;
-  unsigned uiExt;
-  unsigned uiDir;
-  ID(const char *apPath);
-};
+namespace BSStringPool {
+    class Entry;
 }
 
 class BSFixedString {
 public:
-  ~BSFixedString();
-  const char *data;
+    BSFixedString() : pData(0) {}
+    BSFixedString(const char* apText);
+    BSFixedString(const BSFixedString& arOther);
+    ~BSFixedString();
+    const char* QString() const;
+    bool operator==(const BSFixedString& arOther) const { return pData == arOther.pData; }
+
+    BSStringPool::Entry* pData;
 };
 
-class BSScrapArrayAllocator {
+template <class T, unsigned int N, class Policy>
+class BSStringT {
 public:
-  void *heap;
-  void *data;
-  unsigned capacity;
-  BSScrapArrayAllocator() : heap(0), data(0), capacity(0) {}
-  void Deallocate();
+    BSStringT() : pString(0), sLen(0), sMaxLen(0) {}
+    BSStringT& operator+=(const char* apText);
+    const char* c_str() const { return pString ? pString : pEmpty; }
+
+    static const char* pEmpty;
+
+    char cData[N];
+    char* pString;
+    uint16_t sLen;
+    uint16_t sMaxLen;
 };
-struct ScrapFunctor {
-  const void *const *vtable;
-  BSScrapArrayAllocator *allocator;
+
+class FixedLengthMemoryManagementPol {};
+
+template <unsigned int N>
+class __declspec(align(16)) BSStaticStringT : public BSStringT<char, N, FixedLengthMemoryManagementPol> {
 };
-template <class T> class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-  static void DestructItems(T *apItems, unsigned auiCount) {
-    for (unsigned i = 0; i < auiCount; ++i)
-      apItems[i].~T();
-  }
-  explicit BSScrapArray(unsigned auiReserve) {
-    BSTArrayBase_ctor(this);
-    ScrapFunctor functor = {BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, this};
-    BSTArrayBase_InitialReserve(this, &functor, auiReserve, sizeof(T));
-  }
-  ~BSScrapArray() {
-    if (data) {
-      DestructItems(static_cast<T *>(data), size);
-      Deallocate();
-      size = 0;
+
+extern const char str_empty[];
+extern const char str_empty_3[];
+
+namespace FilePathUtilities {
+    bool SplitPath(const char* apPath, BSStaticStringT<260>& arDir, BSStaticStringT<260>& arFilename);
+}
+
+namespace BSResource {
+    struct FileID {
+        unsigned int uiFile;
+        unsigned int uiExt;
+    };
+    struct ID : FileID {
+        ID(const char* apPath);
+        unsigned int uiDir;
+    };
+}
+
+namespace BSCRC32 {
+void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
+}
+
+template <class T0, class T1, template <class, class> class T2>
+class BSTHashMap;
+template <class T0, class T1>
+struct BSTDefaultScatterTable;
+
+struct BSTScatterTableDefaultKVStorage {
+    template <class E>
+    static auto GetKey(const E& entry) -> decltype((entry.first)) { return entry.first; }
+    template <class E>
+    static auto GetValue(E& entry) -> decltype((entry.second)) { return entry.second; }
+    template <class E, class K, class V>
+    static void Construct(E& entry, const K& key, const V& value)
+    {
+        entry.first = key;
+        entry.second = value;
     }
-    BSTArrayBase_dtor(this);
-  }
 };
 
-template <class T> struct Slot {
-  unsigned key;
-  T value;
-  Slot *next;
+template <class K, class V, class Storage>
+struct BSTScatterTableEntry {
+    bool IsEmpty() const { return !next; }
+    const K& GetKey() const { return Storage::GetKey(*this); }
+    V& GetValue() { return Storage::GetValue(*this); }
+    BSTScatterTableEntry* GetNext() const { return next; }
+    void SetNext(BSTScatterTableEntry* entry) { next = entry; }
+    void Construct(const K& key, const V& value, BSTScatterTableEntry* nextEntry)
+    {
+        Storage::Construct(*this, key, value);
+        next = nextEntry;
+    }
+    void Relocate(const BSTScatterTableEntry& other) { memcpy_s(this, sizeof(BSTScatterTableEntry), &other, sizeof(other)); }
+
+    K first;
+    V second;
+    BSTScatterTableEntry* next;
 };
-template <class T> struct Table {
-  unsigned allocatorState, capacity, freeCount, freeOffset;
-  Slot<T> *sentinel;
-  void *allocator;
-  Slot<T> *entries;
-  __forceinline Slot<T> *find(unsigned key) const {
-    unsigned hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(hash, key, 0);
-    Slot<T> *match = 0;
-    if (entries) {
-      Slot<T> *iter = entries + ((capacity - 1) & hash);
-      if (iter && iter->next) {
+
+template <class K>
+struct BSTScatterTableDefaultHashPolicy {
+    static bool Equal(const K& left, const K& right) { return left == right; }
+    static unsigned int Hash(const K& key)
+    {
+        unsigned int hash;
+        BSCRC32::GenerateCRC(hash, key, 0);
+        return hash;
+    }
+};
+
+template <class E>
+struct BSTScatterTableHeapAllocator {
+    uint64_t unk00;
+    E* entries;
+};
+
+template <class K, class V, class Storage, class HashPolicy, class Allocator, unsigned int MinSize>
+struct BSTScatterTableTraits {
+    typedef K Key;
+    typedef V Value;
+    typedef Allocator AllocatorType;
+    typedef HashPolicy Hasher;
+    typedef BSTScatterTableEntry<K, V, Storage> Entry;
+};
+
+template <class Traits>
+class BSTScatterTableKernel {
+public:
+    typedef typename Traits::Key Key;
+    typedef typename Traits::Value Value;
+    typedef typename Traits::Entry Entry;
+
+    struct NoOpPreviousValueFunctor {
+        void operator()(const Value&) const {}
+    };
+
+    Entry* GetEntry(Entry* table, unsigned int hash) const { return table + (hash & (size - 1)); }
+
+    Entry* GetAt(Entry* table, unsigned int hash, const Key& key) const
+    {
+        Entry* found = 0;
+        if (table) {
+            Entry* entry = GetEntry(table, hash);
+            if (entry && entry->next) {
+                do {
+                    if (entry->first == key) {
+                        found = entry;
+                        break;
+                    }
+                    entry = entry->next;
+                } while (entry && entry != sentinel);
+            }
+        }
+        return found;
+    }
+
+    template <class T>
+    bool GetAt(Entry* table, unsigned int hash, const Key& key, T& value) const
+    {
+        Entry* entry = GetAt(table, hash, key);
+        bool found = entry != 0;
+        if (found)
+            value = entry->second;
+        return found;
+    }
+
+    Entry* GetNewEntry(Entry* table);
+
+    template <class F>
+    bool SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor);
+
+    uint32_t unk00;
+    uint32_t size;
+    uint32_t freeCount;
+    uint32_t lastFree;
+    Entry* sentinel;
+};
+
+// @f4-second-body 0x140038800
+template <class Traits>
+template <class F>
+bool BSTScatterTableKernel<Traits>::SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor)
+{
+    if (table) {
+        Entry* entry = GetEntry(table, hash);
+        if (entry->IsEmpty()) {
+            entry->Construct(key, value, sentinel);
+            --freeCount;
+            return true;
+        }
+
+        Entry* current = entry;
         do {
-          if (iter->key == key) {
-            match = iter;
-            break;
-          }
-          iter = iter->next;
-        } while (iter && iter != sentinel);
-      }
+            if (Traits::Hasher::Equal(current->GetKey(), key)) {
+                functor(current->GetValue());
+                current->GetValue() = value;
+                return true;
+            }
+            current = current->GetNext();
+        } while (current != sentinel);
+
+        Entry* fresh = GetNewEntry(table);
+        if (fresh) {
+            Entry* home = GetEntry(table, Traits::Hasher::Hash(entry->GetKey()));
+            if (entry == home) {
+                fresh->Construct(key, value, entry->GetNext());
+                entry->SetNext(fresh);
+            } else {
+                while (home->GetNext() != entry)
+                    home = home->GetNext();
+                fresh->Relocate(*entry);
+                home->SetNext(fresh);
+                entry->Construct(key, value, sentinel);
+            }
+            return true;
+        }
+        return false;
     }
-    return match;
-  }
-  __forceinline bool get(unsigned key, T &out) const {
-    Slot<T> *entry = find(key);
-    bool found = entry != 0;
-    if (found)
-      out = entry->value;
-    return found;
-  }
+    return false;
+}
+
+template <class Traits>
+class BSTScatterTableBase : public BSTScatterTableKernel<Traits>, public Traits::AllocatorType {
+public:
+    typedef BSTScatterTableKernel<Traits> Kernel;
+
+    bool GetAtImpl(typename Kernel::Key key, typename Kernel::Value& value) const
+    {
+        unsigned int hash = Traits::Hasher::Hash(key);
+        return Kernel::GetAt(this->entries, hash, key, value);
+    }
+
+    __forceinline void SetAt(typename Kernel::Key key, const typename Kernel::Value& value)
+    {
+        unsigned int hash = Traits::Hasher::Hash(key);
+        typename Kernel::NoOpPreviousValueFunctor functor;
+        while (!Kernel::SetAt(this->entries, hash, key, value, functor))
+            Rehash();
+    }
+
+private:
+    void Rehash();
 };
 
-class TESObjectREFR;
-template <unsigned N> class BSStaticStringT {
+template <class K, class V, template <class, class> class Table>
+class BSTHashMap {
 public:
-  char *pString;
-  unsigned short usLen, usMax;
+    __forceinline void SetAt(K key, const V& value) { table.SetAt(key, value); }
+    __forceinline bool GetAt(K key, V& value) const { return table.GetAtImpl(key, value); }
+
+    uint64_t unk00;
+    BSTScatterTableBase<BSTScatterTableTraits<K, V, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<K>,
+        BSTScatterTableHeapAllocator<BSTScatterTableEntry<K, V, BSTScatterTableDefaultKVStorage> >, 8> > table;
 };
-extern bool DynamicIdleDataSingleton_GetRandomFileName(TESObjectREFR &arActor, BSScrapArray<BSFixedString> &arRandomFilenameA, BSStaticStringT<260> &arOutPath);
-extern BSStaticStringT<260> &BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(BSStaticStringT<260> *self, const char *apString);
+
+
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    BSTArray() {}
+    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+
+    uint32_t Find(const T& item) const
+    {
+        uint32_t result = 0xffffffff;
+        for (uint32_t i = 0; i < size && result == 0xffffffff; ++i) {
+            if (static_cast<const T*>(data)[i] == item)
+                result = i;
+        }
+        return result;
+    }
+
+    uint32_t Add(const T& item)
+    {
+        uint32_t index = AddUninitialized(BSTArrayAllocatorFunctor<Allocator>(this), this->capacity, sizeof(T));
+        if (index != 0xffffffff) {
+            T* p = static_cast<T*>(this->data) + index;
+            if (p)
+                new (p) T(item);
+        }
+        return index;
+    }
+};
 
 class DynamicIdleDataSingletonHelper {
 public:
-  struct FileInfo;
-  struct FileArray : public BSTArrayHeapAllocator, public BSTArrayBase {};
-  struct CollectNames {
-    BSScrapArray<BSFixedString> &rNames;
-    explicit CollectNames(BSScrapArray<BSFixedString> &arNames) : rNames(arNames) {}
-  };
-  void *sinks[3];
-  void *mapHeader;
-  Table<FileArray *> DirectoryToFileLookup;
-  char DataLock[8];
-  bool GetFilePath(const char *apDirectory, TESObjectREFR &arActor, BSStaticStringT<260> &arOutPath) const;
-};
-extern void BSTArray_ForEach_lambda_d19a0fdd(DynamicIdleDataSingletonHelper::FileArray *self, const DynamicIdleDataSingletonHelper::CollectNames &arFunctor);
+    struct FileInfo {
+        FileInfo(const BSFixedString& arPath, const char* apName) : FilePath(arPath), Filename(apName) {}
+        bool operator==(const FileInfo& arOther) const { return FilePath == arOther.FilePath; }
+        BSFixedString FilePath;
+        BSFixedString Filename;
+    };
 
-// src: PC_PDB_2019 0x14003a3c0
-bool DynamicIdleDataSingletonHelper::GetFilePath(const char *apDirectory, TESObjectREFR &arActor,
-                                                 BSStaticStringT<260> &arOutPath) const {
-  BSAutoReadLock lock((BSReadWriteLock *)DataLock);
-  BSResource::ID sdir(apDirectory);
-  bool result = false;
-  FileArray *pFiles = 0;
-  if (DirectoryToFileLookup.get(sdir.uiDir, pFiles) && pFiles && pFiles->size) {
-    BSScrapArray<BSFixedString> randomAnimA(pFiles->size);
-    BSTArray_ForEach_lambda_d19a0fdd(pFiles, CollectNames(randomAnimA));
-    result = DynamicIdleDataSingleton_GetRandomFileName(arActor, randomAnimA, arOutPath);
-    BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(&arOutPath, ".hkx");
-  }
-  return result;
+    void AddFileToLookup(const BSFixedString& arFileToAdd);
+
+    uint64_t unk00[3];
+    BSTHashMap<unsigned int, BSTArray<FileInfo, BSTArrayHeapAllocator>*, BSTDefaultScatterTable> DirectoryToFileLookup;
+    BSReadWriteLock DataLock;
+};
+
+// src: PC_PDB_2019 0x140039a00
+void DynamicIdleDataSingletonHelper::AddFileToLookup(const BSFixedString& arFileToAdd)
+{
+    BSStaticStringT<260> dir;
+    BSStaticStringT<260> filename;
+    FilePathUtilities::SplitPath(arFileToAdd.QString(), dir, filename);
+    dir += str_empty_3;
+    BSResource::ID idToGetDirCRC(dir.pString ? dir.pString : str_empty);
+    BSTArray<FileInfo, BSTArrayHeapAllocator>* pfileA = 0;
+    if (!DirectoryToFileLookup.GetAt(idToGetDirCRC.uiDir, pfileA)) {
+        pfileA = new BSTArray<FileInfo, BSTArrayHeapAllocator>();
+        DirectoryToFileLookup.SetAt(idToGetDirCRC.uiDir, pfileA);
+    }
+    {
+        FileInfo info(arFileToAdd, filename.pString ? filename.pString : str_empty);
+        if (pfileA->Find(info) == 0xffffffff)
+            pfileA->Add(info);
+    }
 }
-}   // namespace ns_DynamicIdleDataSingletonHelper_GetFilePath
+}   // namespace ns_DynamicIdleDataSingletonHelper_AddFileToLookup
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
+// @f4 0x14003a230
+namespace ns_BSTArray_DestructItems_DynamicIdleDataSingletonHelper {
+struct BSFixedString { ~BSFixedString(); void* data; };
+struct StringPair { BSFixedString key; BSFixedString value; };
+struct StringPairArray { StringPair* data; void DestroyRange(uint32_t index, uint32_t count); };
+void StringPairArray::DestroyRange(uint32_t index, uint32_t count) { StringPair* p = data + index; for (uint32_t i = 0; i < count; i++) p[i].~StringPair(); }
+}   // namespace ns_BSTArray_DestructItems_DynamicIdleDataSingletonHelper

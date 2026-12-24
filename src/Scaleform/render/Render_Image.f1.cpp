@@ -31,7 +31,7 @@ public:
 } // namespace Render
 } // namespace Scaleform
 
-void Scaleform_Render_Matrix2x4_float_SetToAppend_Render_Matrix2x4_2(void* mat, const void* a, const void* b);
+void Scaleform_Render_Matrix2x4_float_SetToAppend_2(void* mat, const void* a, const void* b);
 
 // src: PC_PDB_2019 0x14213afc0
 void Scaleform::Render::Image::GetUVGenMatrix(Matrix2x4<float>* mat, TextureManager* manager)
@@ -44,7 +44,7 @@ void Scaleform::Render::Image::GetUVGenMatrix(Matrix2x4<float>* mat, TextureMana
         if (((Scaleform::Render::GetUvOverrideFn)(*(void***)this)[16])(this, &uvGenMatrix))
         {
             ((Scaleform::Render::GetMatrixFn)(*(void***)r)[7])(r, &invImageMatrix);
-            Scaleform_Render_Matrix2x4_float_SetToAppend_Render_Matrix2x4_2(mat, &uvGenMatrix, &invImageMatrix);
+            Scaleform_Render_Matrix2x4_float_SetToAppend_2(mat, &uvGenMatrix, &invImageMatrix);
         }
         else
         {

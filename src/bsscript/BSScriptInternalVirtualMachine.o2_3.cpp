@@ -12,7 +12,7 @@ namespace ns_BSScript_Internal_VirtualMachine_ForceFullGarbageCollection {
 struct MemoryContextMarker
 {
     uint32_t savedContext;
-    explicit MemoryContextMarker(uint32_t context) : savedContext(etMemContextS_2) { etMemContextS_2 = context; }
+    explicit MemoryContextMarker(uint32_t context) : savedContext(etMemContextS) { etMemContextS = context; }
 };
 
 struct SpinCounter
@@ -30,7 +30,7 @@ struct DetachedScriptArray
     void *data;
 };
 
-bool BSScript_Internal_ProcessCleanup_BSScriptInternalVirtualMachine_2(float budget, DetachedScriptArray *scripts, unsigned int *nextToClean, ObjectCleanupFunctor *functor, const char *name, void *vm);
+bool BSScript_Internal_ProcessCleanup_Object(float budget, DetachedScriptArray *scripts, unsigned int *nextToClean, ObjectCleanupFunctor *functor, const char *name, void *vm);
 
 namespace BSScript {
 namespace Internal {
@@ -78,9 +78,9 @@ void VirtualMachine::ForceFullGarbageCollection()
             _mm_mfence();
         }
         ObjectCleanupFunctor functor;
-        bool cleaned = BSScript_Internal_ProcessCleanup_BSScriptInternalVirtualMachine_2(0.0f, &kDetachedScripts, &uiNextObjectToClean, &functor, "Object", this);
+        bool cleaned = BSScript_Internal_ProcessCleanup_Object(0.0f, &kDetachedScripts, &uiNextObjectToClean, &functor, "Object", this);
         kAttachedScriptsLock.Unlock();
-        etMemContextS_2 = context.savedContext;
+        etMemContextS = context.savedContext;
         more = cleaned || objectsLeft;
         more = ProcessArrayCleanup(0.0f) || more;
         more = ProcessStructCleanup(0.0f) || more;
@@ -143,7 +143,7 @@ namespace ns_BSScript_Internal_VirtualMachine_GetObjectTypeImpl {
 namespace BSCRC32 { void GenerateCRC(unsigned int &, unsigned __int64, unsigned int); }
 bool BSScript_Internal_VirtualMachine_GetObjectTypeImpl(uint8_t *self,uint8_t *a1, uint8_t *a2);
 
-bool BSTScatterTableKernel_GetAt_BSScriptInternalVirtualMachine_4(uint8_t *, uint8_t *, uint32_t, uint8_t *, uint8_t *);
+bool BSTScatterTableKernel_GetAt_BSScriptInternalVirtualMachine(uint8_t *, uint8_t *, uint32_t, uint8_t *, uint8_t *);
 
 struct StateHolder40 {
     uint8_t pad[0x40];
@@ -171,14 +171,14 @@ bool BSScript_Internal_VirtualMachine_GetObjectTypeImpl(uint8_t *self,uint8_t *a
         }
     }
     BSCRC32::GenerateCRC(*(unsigned int *)(&home_8), *(uint64_t *)a1, 0);
-    v3 = BSTScatterTableKernel_GetAt_BSScriptInternalVirtualMachine_4 ((uint8_t *)(self + 0x170), *(uint8_t **)(self + 400),home_8,a1,a2);
+    v3 = BSTScatterTableKernel_GetAt_BSScriptInternalVirtualMachine ((uint8_t *)(self + 0x170), *(uint8_t **)(self + 400),home_8,a1,a2);
     bool result = false;
     if (((!v3) || (*(int64_t *)a2 == 0)) || (!IsState2Or3(*(int64_t *)a2))) {
         *(bool *)(self + 0xf0) = false;
         v4 = (*(char (**)(uint8_t *, uint8_t *))(*(int64_t *)(self + 200) + 0x18))(self + 200,a1);
         if (v4 == '\0') goto LAB;
         BSCRC32::GenerateCRC(*(unsigned int *)(&home_18), *(uint64_t *)a1, 0);
-        BSTScatterTableKernel_GetAt_BSScriptInternalVirtualMachine_4 ((uint8_t *)(self + 0x170), *(uint8_t **)(self + 400),home_18,a1,a2);
+        BSTScatterTableKernel_GetAt_BSScriptInternalVirtualMachine ((uint8_t *)(self + 0x170), *(uint8_t **)(self + 400),home_18,a1,a2);
     }
     {
         int64_t task = *(int64_t *)a2;
@@ -288,7 +288,7 @@ namespace BSScript
 
         // BSTScatterTableKernel<...>::GetAt<StructTypePtr>, which the kernel hands its own table to.
         // src: PC_PDB_2019 0x142752880
-        extern bool BSTScatterTableKernel_GetAt_BSScriptInternalVirtualMachine_8(ScatterTableKernel* apKernel, void* apEntries, unsigned int auiHash,
+        extern bool BSTScatterTableKernel_GetAt_BSScriptInternalVirtualMachine_3(ScatterTableKernel* apKernel, void* apEntries, unsigned int auiHash,
                                   const BSFixedString& arKey, StructTypePtr& arValue);
 
         // The entry table a BSTHashMap searches.  // src: PDB 1.10.155
@@ -297,7 +297,7 @@ namespace BSScript
             // Hands back the value stored under a hash and a name; false when the table holds no such name.
             bool GetAt(unsigned int auiHash, const BSFixedString& arKey, StructTypePtr& arValue)
             {
-                return BSTScatterTableKernel_GetAt_BSScriptInternalVirtualMachine_8(this, pEntries, auiHash, arKey, arValue);
+                return BSTScatterTableKernel_GetAt_BSScriptInternalVirtualMachine_3(this, pEntries, auiHash, arKey, arValue);
             }
 
             char cPad00[0x20];    // 0x00
@@ -366,10 +366,10 @@ namespace ns_BSScript_Internal_VirtualMachine_AttemptStackThaw {
 // src: PC_PDB_2019 0x142741bc0 BSScript::Internal::VirtualMachine::AttemptStackThaw
 
 // The allocation context of the current thread.  src: reasoned
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 struct MemoryContextScope {  // src: reasoned
-    MemoryContextScope(int32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    void Restore() { etMemContextS_2 = saved; }
+    MemoryContextScope(int32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    void Restore() { etMemContextS = saved; }
     int32_t saved;
 };
 
@@ -383,7 +383,7 @@ public:
 struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class RC = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer { public: T* pPtr; };
 
-extern const char string_3295[];
+extern const char str_Unable_to_thaw_stack_missing_tasklet_inf[];
 
 namespace BSScript {
 class Stack;
@@ -457,7 +457,7 @@ bool VirtualMachine::AttemptStackThaw(Stack* apStack)
                 apStack->eFreezeState = 0;
             } else {
                 char buffer[1024];
-                FormatError(apStack, string_3295, ErrorLogger::kError, buffer, 1024);
+                FormatError(apStack, str_Unable_to_thaw_stack_missing_tasklet_inf, ErrorLogger::kError, buffer, 1024);
                 ErrorLogger* pLogger = rkErrorLogger;
                 pLogger->PostCachedError(CachedErrorMessageImpl<char*>(buffer), ErrorLogger::kError);
             }

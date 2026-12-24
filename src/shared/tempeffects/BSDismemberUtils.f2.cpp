@@ -26,7 +26,7 @@ struct BoneIndices {
     unsigned char components[4];
 };
 extern const Point4 NiColorA_WHITE;
-extern const Point3 NiPoint3_ZERO_2;
+extern const Point3 NiPoint3_ZERO;
 extern const TexCoord NiPoint2_ZERO;
 struct __declspec(align(16)) VertexDirection {
     Point3 direction;
@@ -58,7 +58,7 @@ struct TriangleVertex {
             Point4 zero = {0.0f, 0.0f, 0.0f, 0.0f};
             boneWeights = zero;
         }
-        bitangent.direction = NiPoint3_ZERO_2;
+        bitangent.direction = NiPoint3_ZERO;
         tangent = bitangent;
         normal = bitangent;
         position = bitangent;
@@ -88,7 +88,7 @@ struct SplittingPlane {
     Point3 normal;
     float distance;
 };
-extern SplittingPlane *NiPlane_ctor_NiPoint3_NiPoint3(SplittingPlane *, const Point3 &, const Point3 &);
+extern SplittingPlane *NiPlane_ctor_NiPoint3(SplittingPlane *, const Point3 &, const Point3 &);
 extern float BSDismember_EdgePlaneIntersect(const SplittingPlane &, const TriangleVertex &, const TriangleVertex &,
                            TriangleVertex &);
 extern void BSDismember_StoreTriData(TriangleVertex &, TriangleVertex &, TriangleVertex &, TriangleMeshBuffer &,
@@ -127,7 +127,7 @@ void BSDismember_DoFacePlaneCut(const __m128 &origin, const __m128 &normal, Tria
                    TriangleVertex &c, TriangleMeshBuffer &mesh) {
     __m128 point = origin, direction = normal;
     SplittingPlane plane;
-    NiPlane_ctor_NiPoint3_NiPoint3(&plane, *reinterpret_cast<const Point3 *>(&direction),
+    NiPlane_ctor_NiPoint3(&plane, *reinterpret_cast<const Point3 *>(&direction),
                   *reinterpret_cast<const Point3 *>(&point));
     TriangleVertex ab, bc, ca;
     ab.sourceIndex = bc.sourceIndex = ca.sourceIndex = 0xffff;

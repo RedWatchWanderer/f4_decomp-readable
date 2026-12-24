@@ -391,15 +391,15 @@ extern SettingT<GameSettingCollection> sRadioStationDefaultName;
 
 extern BSTHashMap<float, int, BSTDefaultScatterTable> PlayerFreqsMap; // detected frequency counts
 extern BSTSet<float> DiscoveredFreqs; // detected frequencies
-extern bool bFirstUpdate_2; // bFirstUpdate
-extern A0xa30a2e76::ReceiverData* pPipboyReceiver_2; // pPipboyReceiver
-extern bool LastDeactivateWasAuto_2; // LastDeactivateWasAuto
-extern BSTEventSource<RadioManager::PipboyFrequencyDetectionEvent> PipboyFrequencyDetectionEventSource_2; // PipboyFrequencyDetectionEventSource
-extern BSTEventSource<RadioManager::PipboyTransmitterDetectionEvent> PipboyTransmitterDetectionEventSource_2; // PipboyTransmitterDetectionEventSource
+extern bool bFirstUpdate; // bFirstUpdate
+extern A0xa30a2e76::ReceiverData* pPipboyReceiver; // pPipboyReceiver
+extern bool LastDeactivateWasAuto; // LastDeactivateWasAuto
+extern BSTEventSource<RadioManager::PipboyFrequencyDetectionEvent> PipboyFrequencyDetectionEventSource; // PipboyFrequencyDetectionEventSource
+extern BSTEventSource<RadioManager::PipboyTransmitterDetectionEvent> PipboyTransmitterDetectionEventSource; // PipboyTransmitterDetectionEventSource
 
 namespace {
 
-bool IsAnyOtherDetected_RadioManager(ObjectRefHandle aQueryRepeater, ObjectRefHandle aRepeaterSource); // IsAnyOtherDetected
+bool IsAnyOtherDetected(ObjectRefHandle aQueryRepeater, ObjectRefHandle aRepeaterSource); // IsAnyOtherDetected
 
 // src: PC_PDB_2019 0x140cc4510
 void AddDetectedTransmitter(const A0xa30a2e76::TransmitterData& arTransData)
@@ -412,7 +412,7 @@ void AddDetectedTransmitter(const A0xa30a2e76::TransmitterData& arTransData)
     int itransCount = 0;
     if (!PlayerFreqsMap.GetAt(arTransData.fFrequency, itransCount) || !itransCount) {
         TESObjectREFR* pref = arTransData.hSourceRef.handle ? spsourceRef : sptransRef;
-        if (!bFirstUpdate_2) {
+        if (!bFirstUpdate) {
             const char* pname = 0;
             if (pref)
                 pname = pref->GetDisplayFullName();
@@ -424,8 +424,8 @@ void AddDetectedTransmitter(const A0xa30a2e76::TransmitterData& arTransData)
         }
         DiscoveredFreqs.Insert(arTransData.fFrequency);
         RadioManager::PipboyFrequencyDetectionEvent frequencyEvent = { arTransData.fFrequency, true };
-        PipboyFrequencyDetectionEventSource_2.Notify(frequencyEvent);
-        if (LastDeactivateWasAuto_2 && pPipboyReceiver_2 && !pPipboyReceiver_2->bUnk5c && pPipboyReceiver_2->fFrequency == arTransData.fFrequency)
+        PipboyFrequencyDetectionEventSource.Notify(frequencyEvent);
+        if (LastDeactivateWasAuto && pPipboyReceiver && !pPipboyReceiver->bUnk5c && pPipboyReceiver->fFrequency == arTransData.fFrequency)
             RadioManager::EnablePlayerRadio(true, true);
     }
     ++itransCount;
@@ -433,12 +433,12 @@ void AddDetectedTransmitter(const A0xa30a2e76::TransmitterData& arTransData)
 
     if (sptransRef) {
         RadioManager::PipboyTransmitterDetectionEvent transEvent = { sptransRef, true };
-        PipboyTransmitterDetectionEventSource_2.Notify(transEvent);
+        PipboyTransmitterDetectionEventSource.Notify(transEvent);
     }
     if (spsourceRef) {
-        if (!IsAnyOtherDetected_RadioManager(arTransData.hTransRef, arTransData.hSourceRef)) {
+        if (!IsAnyOtherDetected(arTransData.hTransRef, arTransData.hSourceRef)) {
             RadioManager::PipboyTransmitterDetectionEvent sourceEvent = { spsourceRef, false };
-            PipboyTransmitterDetectionEventSource_2.Notify(sourceEvent);
+            PipboyTransmitterDetectionEventSource.Notify(sourceEvent);
         }
     }
 }
@@ -496,18 +496,18 @@ struct NoOpPreviousValueFunctor {};
 struct AlwaysMatchFunctor {};
 
 struct FloatIntMap;
-bool BSTScatterTableKernel_SetAt_RadioManager_2(FloatIntMap* apThis, FloatIntEntry* apEntries, unsigned int auiCRC, const float& arKey, const int& arValue,
+bool BSTScatterTableKernel_SetAt_float_int_NoOpPreviousValueFunctor(FloatIntMap* apThis, FloatIntEntry* apEntries, unsigned int auiCRC, const float& arKey, const int& arValue,
                    NoOpPreviousValueFunctor& arFunctor);
-bool BSTScatterTableKernel_ConditionalRemoveAt_RadioManager_4(FloatIntMap* apThis, FloatIntEntry* apEntries, unsigned int auiCRC, const float& arKey,
+bool BSTScatterTableKernel_ConditionalRemoveAt_float_int(FloatIntMap* apThis, FloatIntEntry* apEntries, unsigned int auiCRC, const float& arKey,
                    AlwaysMatchFunctor& arFunctor);
-void BSTScatterTableBase_Rehash_RadioManager_2(FloatIntMap* apThis);
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int& arCRC, unsigned int auiData, unsigned int auiSeed);
+void BSTScatterTableBase_Rehash_float_int(FloatIntMap* apThis);
+void BSCRC32_GenerateCRC_2(unsigned int& arCRC, unsigned int auiData, unsigned int auiSeed);
 
 struct FloatIntMap {
     __forceinline static unsigned int Hash(const float& arKey)
     {
         unsigned int uiCRC;
-        BSCRC32_GenerateCRC_u_int_u_int_u_int(uiCRC, *reinterpret_cast<const unsigned int*>(&arKey), 0);
+        BSCRC32_GenerateCRC_2(uiCRC, *reinterpret_cast<const unsigned int*>(&arKey), 0);
         return uiCRC;
     }
     __forceinline bool GetAtHashed(unsigned int uiCRC, const float& arKey, int& arValue)
@@ -539,14 +539,14 @@ struct FloatIntMap {
     {
         NoOpPreviousValueFunctor kFunctor;
         unsigned int uiCRC = Hash(arKey);
-        while (!BSTScatterTableKernel_SetAt_RadioManager_2(this, pEntries, uiCRC, arKey, arValue, kFunctor))
-            BSTScatterTableBase_Rehash_RadioManager_2(this);
+        while (!BSTScatterTableKernel_SetAt_float_int_NoOpPreviousValueFunctor(this, pEntries, uiCRC, arKey, arValue, kFunctor))
+            BSTScatterTableBase_Rehash_float_int(this);
     }
     __forceinline bool RemoveAt(const float& arKey)
     {
         AlwaysMatchFunctor kFunctor;
         unsigned int uiCRC = Hash(arKey);
-        return BSTScatterTableKernel_ConditionalRemoveAt_RadioManager_4(this, pEntries, uiCRC, arKey, kFunctor);
+        return BSTScatterTableKernel_ConditionalRemoveAt_float_int(this, pEntries, uiCRC, arKey, kFunctor);
     }
 
     unsigned int uiPad00;
@@ -586,22 +586,22 @@ __declspec(noalias) bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWo
 const char* TESObjectREFR_GetDisplayFullName(TESObjectREFR* apRef);
 void SendHUDMessage_ShowRadioMessage(const char* apText);
 void RadioManager_EnablePlayerRadio(bool abFirst, bool abSecond);
-bool IsAnyOtherDetected_RadioManager(ObjectRefHandle aTransmitter, ObjectRefHandle aSource);
+bool IsAnyOtherDetected(ObjectRefHandle aTransmitter, ObjectRefHandle aSource);
 void BSTEventSource_RadioManager_PipboyFrequencyDetectionEvent_Notify(void* apSource, const PipboyFrequencyDetectionEvent& arEvent);
 void BSTEventSource_RadioManager_PipboyTransmitterDetectionEvent_Notify(void* apSource, const PipboyTransmitterDetectionEvent& arEvent);
-int BSsprintf_char_u_int64_char(char* apBuffer, size_t auiSize, const char* apFormat, ...);
+int BSsprintf_char_uint64(char* apBuffer, size_t auiSize, const char* apFormat, ...);
 
 extern FloatIntMap PlayerFreqsMap_at_8;
-extern bool bFirstUpdate_2;
-extern RadioState* pPipboyReceiver_2;
-extern bool LastDeactivateWasAuto_2;
-extern char PipboyFrequencyDetectionEventSource_2;
-extern char PipboyTransmitterDetectionEventSource_2;
+extern bool bFirstUpdate;
+extern RadioState* pPipboyReceiver;
+extern bool LastDeactivateWasAuto;
+extern char PipboyFrequencyDetectionEventSource;
+extern char PipboyTransmitterDetectionEventSource;
 extern SettingT<GameSettingCollection> sRadioSignalLost;
 extern SettingT<GameSettingCollection> sRadioStationDefaultName;
 
 // src: PC_PDB_2019 0x140cc60a0
-void RemoveDetectedTransmitter_TransmitterData(const TransmitterData& arTransData)
+void RemoveDetectedTransmitter(const TransmitterData& arTransData)
 {
     NiPointer<TESObjectREFR> sptransRef;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(arTransData.hTransmitter, sptransRef);
@@ -616,39 +616,39 @@ void RemoveDetectedTransmitter_TransmitterData(const TransmitterData& arTransDat
         } else {
             PlayerFreqsMap_at_8.RemoveAt(arTransData.fFrequency);
             TESObjectREFR* spRef = arTransData.hSource.iBits ? spsourceRef : sptransRef;
-            if (!bFirstUpdate_2) {
+            if (!bFirstUpdate) {
                 const char* pName = 0;
                 if (spRef)
                     pName = TESObjectREFR_GetDisplayFullName(spRef);
                 if (!pName || !*pName)
                     pName = sRadioStationDefaultName.uValue.str;
                 char acBuffer[0x400];
-                BSsprintf_char_u_int64_char(acBuffer, 0x400, sRadioSignalLost.uValue.str, pName);
+                BSsprintf_char_uint64(acBuffer, 0x400, sRadioSignalLost.uValue.str, pName);
                 SendHUDMessage_ShowRadioMessage(acBuffer);
             }
             PipboyFrequencyDetectionEvent kFreqEvent;
             kFreqEvent.fFrequency = arTransData.fFrequency;
             kFreqEvent.bDetected = false;
-            BSTEventSource_RadioManager_PipboyFrequencyDetectionEvent_Notify(&PipboyFrequencyDetectionEventSource_2, kFreqEvent);
-            RadioState* pRadio = pPipboyReceiver_2;
+            BSTEventSource_RadioManager_PipboyFrequencyDetectionEvent_Notify(&PipboyFrequencyDetectionEventSource, kFreqEvent);
+            RadioState* pRadio = pPipboyReceiver;
             if (pRadio && pRadio->bEnabled && pRadio->fFrequency == arTransData.fFrequency) {
                 RadioManager_EnablePlayerRadio(false, true);
-                LastDeactivateWasAuto_2 = true;
+                LastDeactivateWasAuto = true;
             }
         }
         if (sptransRef) {
             PipboyTransmitterDetectionEvent kEvent;
             kEvent.pRef = sptransRef;
             kEvent.bDetected = false;
-            BSTEventSource_RadioManager_PipboyTransmitterDetectionEvent_Notify(&PipboyTransmitterDetectionEventSource_2, kEvent);
+            BSTEventSource_RadioManager_PipboyTransmitterDetectionEvent_Notify(&PipboyTransmitterDetectionEventSource, kEvent);
         }
         if (spsourceRef) {
-            bool bOther = IsAnyOtherDetected_RadioManager(arTransData.hTransmitter, arTransData.hSource);
+            bool bOther = IsAnyOtherDetected(arTransData.hTransmitter, arTransData.hSource);
             if (!bOther) {
                 PipboyTransmitterDetectionEvent kEvent;
                 kEvent.pRef = spsourceRef;
                 kEvent.bDetected = bOther;
-                BSTEventSource_RadioManager_PipboyTransmitterDetectionEvent_Notify(&PipboyTransmitterDetectionEventSource_2, kEvent);
+                BSTEventSource_RadioManager_PipboyTransmitterDetectionEvent_Notify(&PipboyTransmitterDetectionEventSource, kEvent);
             }
         }
     }
@@ -656,7 +656,7 @@ void RemoveDetectedTransmitter_TransmitterData(const TransmitterData& arTransDat
 }   // namespace ns_RemoveDetectedTransmitter
 
 // @f4 0x140cc6e50
-namespace ns_lambda_a8e809a9_operator_call {
+namespace ns_RadioManager_lambda_a8e809a9_operator_call {
 class HandleManager;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -874,10 +874,10 @@ BSContainer::ForEachResult lambda_a8e809a9ecab1717c29c694da8329b76::operator()(
     // Go on with the next transmitter.
     return BSContainer::kContinue;
 }
-}   // namespace ns_lambda_a8e809a9_operator_call
+}   // namespace ns_RadioManager_lambda_a8e809a9_operator_call
 
 // @f4 0x140cc8090
-namespace ns_lambda_298336ac_operator_call {
+namespace ns_RadioManager_lambda_298336ac_operator_call {
 class HandleManager;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -1056,12 +1056,12 @@ struct ReceiverData
 };
 
 // src: PC_PDB_2019 0x145a6be30 (`anonymous namespace'::pPipboyReceiver)
-extern ReceiverData* pPipboyReceiver_2;
+extern ReceiverData* pPipboyReceiver;
 
 // src: PC_PDB_2019 0x140cc4510 (`anonymous namespace'::AddDetectedTransmitter)
-void AddDetectedTransmitter_TransmitterData(TransmitterData* apTransData);
+void AddDetectedTransmitter(TransmitterData* apTransData);
 // src: PC_PDB_2019 0x140cc60a0 (`anonymous namespace'::RemoveDetectedTransmitter)
-void RemoveDetectedTransmitter_TransmitterData(TransmitterData* apTransData);
+void RemoveDetectedTransmitter(TransmitterData* apTransData);
 
 // src: PC_PDB_2019 (the closure of a lambda in Game/Misc/RadioManager.cpp; it captures nothing)
 struct lambda_298336ac02bbcee4c6be3e113868cced
@@ -1075,7 +1075,7 @@ struct lambda_298336ac02bbcee4c6be3e113868cced
 BSContainer::ForEachResult lambda_298336ac02bbcee4c6be3e113868cced::operator()(
     const BSPointerHandle<TESObjectREFR>& ahTransRef, TransmitterData* apTransData) const
 {
-    if (pPipboyReceiver_2) {
+    if (pPipboyReceiver) {
         RADIO_DATA radioData;
         bool bHasData = false;
         // Read the transmitter's radio data from its reference.
@@ -1090,13 +1090,13 @@ BSContainer::ForEachResult lambda_298336ac02bbcee4c6be3e113868cced::operator()(
             if (fFrequency >= BGSAudio_QPipboyRadioMinFrequency() && fFrequency <= BGSAudio_QPipboyRadioMaxFrequency()) {
                 bool bWasDetected = apTransData->bDetected;
                 RangeInfo* pInfo =
-                    pPipboyReceiver_2->UpdateRangeInfo(ahTransRef, radioData, apTransData->hOwner, 0);
+                    pPipboyReceiver->UpdateRangeInfo(ahTransRef, radioData, apTransData->hOwner, 0);
                 if (bWasDetected != pInfo->bInRange) {
                     apTransData->bDetected = pInfo->bInRange;
                     if (bWasDetected)
-                        RemoveDetectedTransmitter_TransmitterData(apTransData);
+                        RemoveDetectedTransmitter(apTransData);
                     else
-                        AddDetectedTransmitter_TransmitterData(apTransData);
+                        AddDetectedTransmitter(apTransData);
                 }
             }
         }
@@ -1107,10 +1107,10 @@ BSContainer::ForEachResult lambda_298336ac02bbcee4c6be3e113868cced::operator()(
     apTransData->channels.PurgeEmptyChannels(&ctx);
     return BSContainer::kContinue;
 }
-}   // namespace ns_lambda_298336ac_operator_call
+}   // namespace ns_RadioManager_lambda_298336ac_operator_call
 
 // @f4 0x140cc87b0
-namespace ns_lambda_a6ab018d_operator_call {
+namespace ns_RadioManager_lambda_a6ab018d_operator_call {
 // Reference handles and smart pointers, with BSPointerHandleManagerInterface::GetSmartPointer's body visible as in the
 // game's headers (its callers are compiled knowing it does not keep the pointer it fills).
 
@@ -1304,10 +1304,10 @@ BSContainer::ForEachResult FindTransmitterNameLambda::operator()(BSPointerHandle
     }
     return rbFound ? BSContainer::kStop : BSContainer::kContinue;
 }
-}   // namespace ns_lambda_a6ab018d_operator_call
+}   // namespace ns_RadioManager_lambda_a6ab018d_operator_call
 
 // @f4 0x140cc8c50
-namespace ns_lambda_b575ef25_operator_call {
+namespace ns_RadioManager_lambda_b575ef25_operator_call {
 // Reference handles and smart pointers, with BSPointerHandleManagerInterface::GetSmartPointer's body visible as in the
 // game's headers (its callers are compiled knowing it does not keep the pointer it fills).
 
@@ -1499,10 +1499,10 @@ inline bool GetTransmitterData(BSPointerHandle<TESObjectREFR> ahRef, RADIO_DATA&
     return false;
 }
 
-// The inner lambda this one hands each transmitter on the frequency to (its call operator is lambda_0eebc84f_operator_call).
+// The inner lambda this one hands each transmitter on the frequency to (its call operator is RadioManager_lambda_0eebc84f_operator_call).
 struct TransmitterVisitorLambda
 {
-    BSContainer::ForEachResult lambda_0eebc84f_operator_call(BSPointerHandle<TESObjectREFR> ahTransRef, const TransmitterData* apTransData,
+    BSContainer::ForEachResult RadioManager_lambda_0eebc84f_operator_call(BSPointerHandle<TESObjectREFR> ahTransRef, const TransmitterData* apTransData,
                                              RADIO_DATA& arRadioData);
 };
 
@@ -1525,14 +1525,14 @@ BSContainer::ForEachResult VisitTransmittersOnFrequencyLambda::operator()(BSPoin
     {
         RADIO_DATA radioData;
         if (GetTransmitterData(ahTransRef, radioData))
-            reResult = rkVisitor.lambda_0eebc84f_operator_call(ahTransRef, apTransData, radioData);
+            reResult = rkVisitor.RadioManager_lambda_0eebc84f_operator_call(ahTransRef, apTransData, radioData);
     }
     return reResult;
 }
-}   // namespace ns_lambda_b575ef25_operator_call
+}   // namespace ns_RadioManager_lambda_b575ef25_operator_call
 
 // @f4 0x140ccc2d0
-namespace ns_BSTScatterTableKernel_SetAt_RadioManager_2 {
+namespace ns_BSTScatterTableKernel_SetAt_float_int_NoOpPreviousValueFunctor {
 struct ScatterEntry {
     float key;
     uint32_t val;
@@ -1542,8 +1542,8 @@ struct ScatterEntry {
 };
 
 extern "C" {
-    ScatterEntry* BSTScatterTableKernel_GetNewEntry_RadioManager_2(void* table, ScatterEntry* entries);
-    void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* outHash, uint32_t keyBits, uint32_t seed);
+    ScatterEntry* BSTScatterTableKernel_GetNewEntry_float_int(void* table, ScatterEntry* entries);
+    void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t keyBits, uint32_t seed);
 }
 
 struct ScatterTable {
@@ -1582,10 +1582,10 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const float& key,
             if (found) {
                 inserted = true;
             } else {
-                ScatterEntry* spare = BSTScatterTableKernel_GetNewEntry_RadioManager_2(this, entries);
+                ScatterEntry* spare = BSTScatterTableKernel_GetNewEntry_float_int(this, entries);
                 if (spare) {
                     uint32_t homeHash;
-                    BSCRC32_GenerateCRC_u_int_u_int_u_int(&homeHash, *reinterpret_cast<const uint32_t*>(&slot->key), 0);
+                    BSCRC32_GenerateCRC_2(&homeHash, *reinterpret_cast<const uint32_t*>(&slot->key), 0);
                     ScatterEntry* home = &entries[(capacity - 1) & homeHash];
                     if (slot == home) {
                         new (spare) ScatterEntry(key, val, slot->next);
@@ -1606,4 +1606,4 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const float& key,
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_RadioManager_2
+}   // namespace ns_BSTScatterTableKernel_SetAt_float_int_NoOpPreviousValueFunctor

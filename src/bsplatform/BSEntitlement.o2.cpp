@@ -1,48 +1,1132 @@
 // Functions of bsplatform/BSEntitlement in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include <stdint.h>
 #include <vector>
+#include <memory>
+#include <utility>
+#include <stdint.h>
+#include <new>
+#include <string.h>
+#include <stddef.h>
+#include <algorithm>
+#include <cstring>
 #include <xutility>
 #include <cstdint>
 #include <stdexcept>
-#include <new>
-#include <string.h>
-#include <memory>
-#include <utility>
 
-// @f4 0x142666aa0
-namespace ns_std_vector_Tidy_16 {
-extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* apMemory);
-void std_vector_Destroy_bnet_ExternalIdAccountInfo_bnet_ExternalIdAccountInfo(void* apThis, void* apFirst, void* apLast);
+// @f4 0x142663610
+namespace ns_std_Alloc_construct_Fn_ExternalIdAccountInfo {
+// The element type; its constructor from another element is bnet_ExternalIdAccountInfo_ctor.
+struct Element;
 
-void std_vector_Tidy_16(void** apThis)
+Element* bnet_ExternalIdAccountInfo_ctor(Element* a_this, Element& a_source);
+
+struct Element
+{
+    void* m_unk00;
+
+    Element(Element&& a_source) { bnet_ExternalIdAccountInfo_ctor(this, a_source); }
+};
+
+// The element's allocator (stateless, without a construct member of its own).
+struct ElementAllocator
+{
+};
+
+// std::_Alloc_construct's default path for an allocator without construct: a placement new of the element at
+// a_where from a_value (nothing when a_where is null). The tag and the allocator are not used.
+void std_Alloc_construct_Fn_ExternalIdAccountInfo(std::_Wrap_int, ElementAllocator&, Element* a_where, Element&& a_value)
+{
+    ::new (static_cast<void*>(a_where)) Element(std::forward<Element>(a_value));
+}
+}   // namespace ns_std_Alloc_construct_Fn_ExternalIdAccountInfo
+
+// @f4 0x142663b10
+namespace ns_std_Med3_bnet_ExternalIdAccountInfo {
+uint64_t bnet_impl_StringUtil_Compare_char(uint64_t, uint64_t);
+void std_swap_bnet_ExternalIdAccountInfo(uint64_t, uint64_t);
+
+void std_Med3_bnet_ExternalIdAccountInfo(int64_t argument1,int64_t argument2,int64_t argument3)
+
+{
+  int value1;
+  int64_t value2;
+  int64_t value3;
+
+  value3 = *(int64_t *)(argument1 + 0x48);
+  if (*(int64_t *)(argument1 + 0x58) == value3) {
+    value3 = argument1 + 0x68;
+  }
+  value2 = *(int64_t *)(argument2 + 0x48);
+  if (*(int64_t *)(argument2 + 0x58) == value2) {
+    value2 = argument2 + 0x68;
+  }
+  value1 = (int)(bnet_impl_StringUtil_Compare_char((uint64_t)(value2),(uint64_t)(value3)));
+  if (value1 < 0) {
+    std_swap_bnet_ExternalIdAccountInfo((uint64_t)(argument2),(uint64_t)(argument1));
+  }
+  value3 = *(int64_t *)(argument2 + 0x48);
+  if (*(int64_t *)(argument2 + 0x58) == value3) {
+    value3 = argument2 + 0x68;
+  }
+  value2 = *(int64_t *)(argument3 + 0x48);
+  if (*(int64_t *)(argument3 + 0x58) == value2) {
+    value2 = argument3 + 0x68;
+  }
+  value1 = (int)(bnet_impl_StringUtil_Compare_char((uint64_t)(value2),(uint64_t)(value3)));
+  if (value1 < 0) {
+    std_swap_bnet_ExternalIdAccountInfo((uint64_t)(argument3),(uint64_t)(argument2));
+    value3 = *(int64_t *)(argument1 + 0x48);
+    if (*(int64_t *)(argument1 + 0x58) == value3) {
+      value3 = argument1 + 0x68;
+    }
+    value2 = *(int64_t *)(argument2 + 0x48);
+    if (*(int64_t *)(argument2 + 0x58) == value2) {
+      value2 = argument2 + 0x68;
+    }
+    value1 = (int)(bnet_impl_StringUtil_Compare_char((uint64_t)(value2),(uint64_t)(value3)));
+    if (value1 < 0) {
+      std_swap_bnet_ExternalIdAccountInfo((uint64_t)(argument2),(uint64_t)(argument1));
+    }
+  }
+  return;
+}
+}   // namespace ns_std_Med3_bnet_ExternalIdAccountInfo
+
+// @f4 0x142663bd0
+namespace ns_std_Median_bnet_ExternalIdAccountInfo {
+void std_Med3_bnet_ExternalIdAccountInfo(void* first, void* last, void* result);
+
+void std_Median_bnet_ExternalIdAccountInfo(void* first, void* middle, void* last)
+{
+    ptrdiff_t count = (static_cast<char*>(last) - static_cast<char*>(first)) / 0xa8;
+
+    if (count > 0x28)
+    {
+        ptrdiff_t step = (count + 1) / 8;
+        char* p1 = static_cast<char*>(first) + step * 0xa8;
+        char* p2 = static_cast<char*>(first) + step * 0x150;
+
+        std_Med3_bnet_ExternalIdAccountInfo(first, p1, p2);
+        std_Med3_bnet_ExternalIdAccountInfo(static_cast<char*>(middle) - step * 0xa8, middle, static_cast<char*>(middle) + step * 0xa8);
+        std_Med3_bnet_ExternalIdAccountInfo(static_cast<char*>(last) - step * 0x150, static_cast<char*>(last) - step * 0xa8, last);
+        return std_Med3_bnet_ExternalIdAccountInfo(p1, middle, static_cast<char*>(last) - step * 0xa8);
+    }
+
+    return std_Med3_bnet_ExternalIdAccountInfo(first, middle, last);
+}
+}   // namespace ns_std_Median_bnet_ExternalIdAccountInfo
+
+// @f4 0x142663ce0
+namespace ns_std_Move_bnet_ExternalIdAccountInfo_bnet_ExternalIdAccountInfo {
+// bnet heap free hook (StdAllocator::deallocate)
+extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* ptr);
+
+namespace bnet
+{
+	template <class T>
+	class StdAllocator : public std::allocator<T>
+	{
+	public:
+		template <class U> struct rebind { typedef StdAllocator<U> other; };
+		StdAllocator() {}
+		template <class U> StdAllocator(const StdAllocator<U>&) {}
+		void deallocate(T* ptr, size_t) { bnet_impl_detail_ToValue_ctor_helper(ptr); }
+	};
+}
+
+// bnet::DynFixedString<40>: heap vector, length, inline buffer (0x48 bytes); Append is bnet_impl_detail_FixedString_Append_40_uint64.
+class LocalDynFixedString
+{
+public:
+	LocalDynFixedString(const LocalDynFixedString& rhs) : m_length(0)
+	{
+		m_buffer[0] = 0;
+		m_heap.clear();
+		bnet_impl_detail_FixedString_Append_40_uint64(rhs.c_str(), rhs.size());
+	}
+
+	LocalDynFixedString& operator=(const LocalDynFixedString& rhs)
+	{
+		m_length = 0;
+		m_buffer[0] = 0;
+		m_heap.clear();
+		bnet_impl_detail_FixedString_Append_40_uint64(rhs.c_str(), rhs.size());
+		return *this;
+	}
+
+	void bnet_impl_detail_FixedString_Append_40_uint64(const char* text, size_t length);   // Append
+
+	const char* c_str() const { return m_heap.capacity() ? m_heap.data() : m_buffer; }
+	size_t size() const { return m_length; }
+
+private:
+	std::vector<char, bnet::StdAllocator<char> > m_heap;   // 00
+	size_t m_length;                                        // 18
+	char m_buffer[40];                                      // 20
+};
+
+// bnet::DynFixedString<64> (0x60 bytes).
+class DynFixedStringCopy
+{
+public:
+	DynFixedStringCopy(const DynFixedStringCopy& rhs) : m_length(0)
+	{
+		m_buffer[0] = 0;
+		m_heap.clear();
+		Append(rhs.c_str(), rhs.size());
+	}
+
+	DynFixedStringCopy& operator=(const DynFixedStringCopy& rhs)
+	{
+		m_length = 0;
+		m_buffer[0] = 0;
+		m_heap.clear();
+		Append(rhs.c_str(), rhs.size());
+		return *this;
+	}
+
+	void Append(const char* text, size_t length);
+
+	const char* c_str() const { return m_heap.capacity() ? m_heap.data() : m_buffer; }
+	size_t size() const { return m_length; }
+
+private:
+	std::vector<char, bnet::StdAllocator<char> > m_heap;   // 00
+	size_t m_length;                                        // 18
+	char m_buffer[64];                                      // 20
+};
+
+int bnet_impl_StringUtil_Compare_char(const char* lhs, const char* rhs);   // string compare
+
+// Element of the heap (0xa8 bytes): two strings, ordered by the second.
+struct LocalStringPair
+{
+	bool operator<(const LocalStringPair& rhs) const
+	{
+		return bnet_impl_StringUtil_Compare_char(second.c_str(), rhs.second.c_str()) < 0;
+	}
+
+	LocalDynFixedString first;     // 00
+	DynFixedStringCopy second;    // 48
+};
+
+// std::_Copy_impl<StringPair*, StringPair*>(_First, _Last, _Dest, _Nonscalar_ptr_iterator_tag)
+LocalStringPair* std_Move_bnet_ExternalIdAccountInfo_bnet_ExternalIdAccountInfo(LocalStringPair* _First, LocalStringPair* _Last, LocalStringPair* _Dest)
+{
+	for (; _First != _Last; ++_Dest, ++_First)
+		*_Dest = *_First;
+	return (_Dest);
+}
+}   // namespace ns_std_Move_bnet_ExternalIdAccountInfo_bnet_ExternalIdAccountInfo
+
+// @f4 0x142663dc0
+namespace ns_std_Move_backward_bnet_ExternalIdAccountInfo_bnet_ExternalIdAccountInfo {
+// bnet heap free hook (StdAllocator::deallocate)
+extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* ptr);
+
+namespace bnet
+{
+	template <class T>
+	class StdAllocator : public std::allocator<T>
+	{
+	public:
+		template <class U> struct rebind { typedef StdAllocator<U> other; };
+		StdAllocator() {}
+		template <class U> StdAllocator(const StdAllocator<U>&) {}
+		void deallocate(T* ptr, size_t) { bnet_impl_detail_ToValue_ctor_helper(ptr); }
+	};
+}
+
+// bnet::DynFixedString<40>: heap vector, length, inline buffer (0x48 bytes); Append is bnet_impl_detail_FixedString_Append_40_uint64.
+class LocalDynFixedString
+{
+public:
+	LocalDynFixedString(const LocalDynFixedString& rhs) : m_length(0)
+	{
+		m_buffer[0] = 0;
+		m_heap.clear();
+		bnet_impl_detail_FixedString_Append_40_uint64(rhs.c_str(), rhs.size());
+	}
+
+	LocalDynFixedString& operator=(const LocalDynFixedString& rhs)
+	{
+		m_length = 0;
+		m_buffer[0] = 0;
+		m_heap.clear();
+		bnet_impl_detail_FixedString_Append_40_uint64(rhs.c_str(), rhs.size());
+		return *this;
+	}
+
+	void bnet_impl_detail_FixedString_Append_40_uint64(const char* text, size_t length);   // Append
+
+	const char* c_str() const { return m_heap.capacity() ? m_heap.data() : m_buffer; }
+	size_t size() const { return m_length; }
+
+private:
+	std::vector<char, bnet::StdAllocator<char> > m_heap;   // 00
+	size_t m_length;                                        // 18
+	char m_buffer[40];                                      // 20
+};
+
+// bnet::DynFixedString<64> (0x60 bytes).
+class DynFixedStringCopy
+{
+public:
+	DynFixedStringCopy(const DynFixedStringCopy& rhs) : m_length(0)
+	{
+		m_buffer[0] = 0;
+		m_heap.clear();
+		Append(rhs.c_str(), rhs.size());
+	}
+
+	DynFixedStringCopy& operator=(const DynFixedStringCopy& rhs)
+	{
+		m_length = 0;
+		m_buffer[0] = 0;
+		m_heap.clear();
+		Append(rhs.c_str(), rhs.size());
+		return *this;
+	}
+
+	void Append(const char* text, size_t length);
+
+	const char* c_str() const { return m_heap.capacity() ? m_heap.data() : m_buffer; }
+	size_t size() const { return m_length; }
+
+private:
+	std::vector<char, bnet::StdAllocator<char> > m_heap;   // 00
+	size_t m_length;                                        // 18
+	char m_buffer[64];                                      // 20
+};
+
+int bnet_impl_StringUtil_Compare_char(const char* lhs, const char* rhs);   // string compare
+
+// Element of the heap (0xa8 bytes): two strings, ordered by the second.
+struct LocalStringPair
+{
+	bool operator<(const LocalStringPair& rhs) const
+	{
+		return bnet_impl_StringUtil_Compare_char(second.c_str(), rhs.second.c_str()) < 0;
+	}
+
+	LocalDynFixedString first;     // 00
+	DynFixedStringCopy second;    // 48
+};
+
+// std::_Move_backward<StringPair*, StringPair*>(_First, _Last, _Dest, _Nonscalar_ptr_iterator_tag)
+LocalStringPair* std_Move_backward_bnet_ExternalIdAccountInfo_bnet_ExternalIdAccountInfo(LocalStringPair* _First, LocalStringPair* _Last, LocalStringPair* _Dest)
+{	// move [_First, _Last) backwards to [..., _Dest), arbitrary iterators
+	while (_First != _Last)
+		*--_Dest = std::move(*--_Last);
+	return (_Dest);
+}
+}   // namespace ns_std_Move_backward_bnet_ExternalIdAccountInfo_bnet_ExternalIdAccountInfo
+
+// @f4 0x142663eb0
+namespace ns_std_Pop_heap_bnet_ExternalIdAccountInfo_int64_bnet_ExternalIdAccountInfo {
+struct ElemA8 {
+    uint8_t data[0xa8];
+};
+
+extern void bnet_ExternalIdAccountInfo_operator_assign(void* a3, ElemA8* a1);
+extern void std_Adjust_heap_ExternalIdAccountInfo(ElemA8* a1, uint64_t zero, int64_t idx, void* a4);
+
+void insert_a8(ElemA8* a1, ElemA8* a2, void* a3, void* a4) {
+    bnet_ExternalIdAccountInfo_operator_assign(a3, a1);
+    std_Adjust_heap_ExternalIdAccountInfo(a1, 0, a2 - a1, a4);
+}
+}   // namespace ns_std_Pop_heap_bnet_ExternalIdAccountInfo_int64_bnet_ExternalIdAccountInfo
+
+// @f4 0x142664080
+namespace ns_std_Push_heap_ExternalIdAccountInfo {
+// bnet heap free hook (StdAllocator::deallocate)
+extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* ptr);
+
+namespace bnet
+{
+	template <class T>
+	class StdAllocator : public std::allocator<T>
+	{
+	public:
+		template <class U> struct rebind { typedef StdAllocator<U> other; };
+		StdAllocator() {}
+		template <class U> StdAllocator(const StdAllocator<U>&) {}
+		void deallocate(T* ptr, size_t) { bnet_impl_detail_ToValue_ctor_helper(ptr); }
+	};
+}
+
+// bnet::DynFixedString<40>: heap vector, length, inline buffer (0x48 bytes); Append is bnet_impl_detail_FixedString_Append_40_uint64.
+class LocalDynFixedString
+{
+public:
+	LocalDynFixedString(const LocalDynFixedString& rhs) : m_length(0)
+	{
+		m_buffer[0] = 0;
+		m_heap.clear();
+		bnet_impl_detail_FixedString_Append_40_uint64(rhs.c_str(), rhs.size());
+	}
+
+	LocalDynFixedString& operator=(const LocalDynFixedString& rhs)
+	{
+		m_length = 0;
+		m_buffer[0] = 0;
+		m_heap.clear();
+		bnet_impl_detail_FixedString_Append_40_uint64(rhs.c_str(), rhs.size());
+		return *this;
+	}
+
+	void bnet_impl_detail_FixedString_Append_40_uint64(const char* text, size_t length);   // Append
+
+	const char* c_str() const { return m_heap.capacity() ? m_heap.data() : m_buffer; }
+	size_t size() const { return m_length; }
+
+private:
+	std::vector<char, bnet::StdAllocator<char> > m_heap;   // 00
+	size_t m_length;                                        // 18
+	char m_buffer[40];                                      // 20
+};
+
+// bnet::DynFixedString<64> (0x60 bytes).
+class DynFixedStringCopy
+{
+public:
+	DynFixedStringCopy(const DynFixedStringCopy& rhs) : m_length(0)
+	{
+		m_buffer[0] = 0;
+		m_heap.clear();
+		Append(rhs.c_str(), rhs.size());
+	}
+
+	DynFixedStringCopy& operator=(const DynFixedStringCopy& rhs)
+	{
+		m_length = 0;
+		m_buffer[0] = 0;
+		m_heap.clear();
+		Append(rhs.c_str(), rhs.size());
+		return *this;
+	}
+
+	void Append(const char* text, size_t length);
+
+	const char* c_str() const { return m_heap.capacity() ? m_heap.data() : m_buffer; }
+	size_t size() const { return m_length; }
+
+private:
+	std::vector<char, bnet::StdAllocator<char> > m_heap;   // 00
+	size_t m_length;                                        // 18
+	char m_buffer[64];                                      // 20
+};
+
+int bnet_impl_StringUtil_Compare_char(const char* lhs, const char* rhs);   // string compare
+
+// Element of the heap (0xa8 bytes): two strings, ordered by the second.
+struct LocalStringPair
+{
+	bool operator<(const LocalStringPair& rhs) const
+	{
+		return bnet_impl_StringUtil_Compare_char(second.c_str(), rhs.second.c_str()) < 0;
+	}
+
+	LocalDynFixedString first;     // 00
+	DynFixedStringCopy second;    // 48
+};
+
+// std::_Push_heap<StringPair*, ptrdiff_t, StringPair>: percolate _Hole to _Top or where _Val belongs, using operator<
+void std_Push_heap_ExternalIdAccountInfo(LocalStringPair* _First, ptrdiff_t _Hole, ptrdiff_t _Top, LocalStringPair&& _Val)
+{
+	for (ptrdiff_t _Idx = (_Hole - 1) / 2;
+		_Top < _Hole && *(_First + _Idx) < _Val;
+		_Idx = (_Hole - 1) / 2)
+	{	// move _Hole up to parent
+		*(_First + _Hole) = std::move(*(_First + _Idx));
+		_Hole = _Idx;
+	}
+
+	*(_First + _Hole) = std::move(_Val);
+}
+}   // namespace ns_std_Push_heap_ExternalIdAccountInfo
+
+// @f4 0x142664200
+namespace ns_std_Sort_bnet_ExternalIdAccountInfo_int64 {
+namespace bnet
+{
+namespace _impl
+{
+template <class T>
+class StdAllocator
+{
+public:
+    typedef T value_type;
+    typedef T* pointer;
+    typedef const T* const_pointer;
+    typedef T& reference;
+    typedef const T& const_reference;
+    typedef size_t size_type;
+    typedef ptrdiff_t difference_type;
+
+    template <class U>
+    struct rebind
+    {
+        typedef StdAllocator<U> other;
+    };
+
+    StdAllocator() {}
+    template <class U>
+    StdAllocator(const StdAllocator<U>&) {}
+
+    T* allocate(size_t count);
+    void deallocate(T* ptr, size_t count);
+
+    void construct(T* ptr, const T& value) { ::new ((void*)ptr) T(value); }
+    void destroy(T* ptr) { ptr->~T(); }
+    size_t max_size() const { return (size_t)-1 / sizeof(T); }
+};
+
+template <class T, class U>
+bool operator==(const StdAllocator<T>&, const StdAllocator<U>&) { return true; }
+template <class T, class U>
+bool operator!=(const StdAllocator<T>&, const StdAllocator<U>&) { return false; }
+}
+
+struct FixedString40
+{
+    std::vector<char, _impl::StdAllocator<char> > m_dynamicBuffer;
+    unsigned __int64 m_length;
+    char m_buffer[40];
+};
+
+struct FixedString64
+{
+    std::vector<char, _impl::StdAllocator<char> > m_dynamicBuffer;
+    unsigned __int64 m_length;
+    char m_buffer[64];
+};
+
+struct ExternalIdAccountInfo
+{
+    FixedString40 m_accountId;
+    FixedString64 m_externalId;
+};
+}
+
+typedef bnet::ExternalIdAccountInfo AccountInfoT;
+
+std::pair<AccountInfoT*, AccountInfoT*> std_Unguarded_partition_bnet_ExternalIdAccountInfo(AccountInfoT* apFirst, AccountInfoT* apLast);
+void std_Make_heap_ExternalIdAccountInfo(AccountInfoT* apFirst, AccountInfoT* apLast, __int64* apDiff, AccountInfoT* apValue);
+void std_Sort_heap_bnet_ExternalIdAccountInfo(AccountInfoT* apFirst, AccountInfoT* apLast);
+void std_Insertion_sort1_ExternalIdAccountInfo(AccountInfoT* apFirst, AccountInfoT* apLast, AccountInfoT* apValue);
+
+void std_Sort_bnet_ExternalIdAccountInfo_int64(AccountInfoT* apFirst, AccountInfoT* apLast, __int64 aiIdeal)
+{
+    __int64 iCount;
+    for (; 32 < (iCount = apLast - apFirst) && 0 < aiIdeal;) {
+        std::pair<AccountInfoT*, AccountInfoT*> kMid = std_Unguarded_partition_bnet_ExternalIdAccountInfo(apFirst, apLast);
+        aiIdeal /= 2;
+        aiIdeal += aiIdeal / 2;
+        if (kMid.first - apFirst < apLast - kMid.second) {
+            std_Sort_bnet_ExternalIdAccountInfo_int64(apFirst, kMid.first, aiIdeal);
+            apFirst = kMid.second;
+        } else {
+            std_Sort_bnet_ExternalIdAccountInfo_int64(kMid.second, apLast, aiIdeal);
+            apLast = kMid.first;
+        }
+    }
+    if (32 < iCount) {
+        if (1 < apLast - apFirst)
+            std_Make_heap_ExternalIdAccountInfo(apFirst, apLast, 0, 0);
+        std_Sort_heap_bnet_ExternalIdAccountInfo(apFirst, apLast);
+    } else if (1 < iCount) {
+        std_Insertion_sort1_ExternalIdAccountInfo(apFirst, apLast, 0);
+    }
+}
+}   // namespace ns_std_Sort_bnet_ExternalIdAccountInfo_int64
+
+// @f4 0x1426643a0
+namespace ns_std_Sort_heap_bnet_ExternalIdAccountInfo {
+extern "C" void std_Pop_heap_0_bnet_ExternalIdAccountInfo_bnet_ExternalIdAccountInfo(void* a, void* b, uint32_t c);
+
+extern "C" void std_Sort_heap_bnet_ExternalIdAccountInfo(uint8_t* self, uint8_t* end)
+{
+    uint8_t* rbx = end;
+    uint8_t* rsi = self;
+    int64_t count = (int64_t)((end - self) / 0xa8);
+    if (count > 1) {
+        int64_t rdi = -static_cast<int64_t>(reinterpret_cast<uintptr_t>(self));
+        do {
+            std_Pop_heap_0_bnet_ExternalIdAccountInfo_bnet_ExternalIdAccountInfo(rsi, rbx, 0);
+            rbx -= 0xa8;
+            int64_t c2 = (static_cast<int64_t>(reinterpret_cast<uintptr_t>(rbx)) + rdi) / 0xa8;
+            if (c2 <= 1) {
+                break;
+            }
+        } while (true);
+    }
+}
+}   // namespace ns_std_Sort_heap_bnet_ExternalIdAccountInfo
+
+// @f4 0x142664440
+namespace ns_std_vector_Umove_ExternalIdAccountInfo {
+struct Tag
+{
+};
+void std_Uninit_move_ExternalIdAccountInfo(void* apA, void* apB, void* apC, Tag* apD, void* apE, Tag aTag);
+
+void std_vector_Umove_ExternalIdAccountInfo(void* apThis, void* apA, void* apB, void* apC)
+{
+	Tag kTag;
+	std_Uninit_move_ExternalIdAccountInfo(apA, apB, apC, &kTag, 0, kTag);
+}
+}   // namespace ns_std_vector_Umove_ExternalIdAccountInfo
+
+// @f4 0x1426647d0
+namespace ns_std_Uninit_def_fill_n_ExternalIdAccountInfo {
+extern void (*bnet_impl_detail_ToValue_ctor_helper)(char*);
+
+namespace bnet
+{
+    // Local names for the string storage and its fields are inferred.
+    struct CharVector
+    {
+        char* pBegin;
+        char* pEnd;
+        char* pCapacityEnd;
+
+        CharVector() : pBegin(0), pEnd(0), pCapacityEnd(0) {}
+        ~CharVector()
+        {
+            if (pBegin)
+            {
+                bnet_impl_detail_ToValue_ctor_helper(pBegin);
+                pBegin = 0;
+                pEnd = 0;
+                pCapacityEnd = 0;
+            }
+        }
+    };
+
+    template <size_t Capacity>
+    struct DynFixedString
+    {
+        CharVector storage;
+        size_t uiLength;
+        char acInline[Capacity];  // Inline string storage including the terminator.
+
+        DynFixedString() : uiLength(0)
+        {
+            acInline[0] = '\0';
+            storage.pEnd = storage.pBegin;
+        }
+    };
+
+    // Name from RTTI (FixedVector<bnet::ExternalIdAccountInfo>); its vector code steps 0xa8 bytes per element.
+    struct ExternalIdAccountInfo
+    {
+        DynFixedString<40> first;
+        DynFixedString<64> second;
+    };
+}
+
+void std_Wrap_alloc_destroy_ExternalIdAccountInfo(void* pAllocator, bnet::ExternalIdAccountInfo* pElement);
+
+// src: reasoned name 0x1426647d0
+void ConstructExternalIdAccountInfos(bnet::ExternalIdAccountInfo* pElement, size_t count,
+                                     void* pAllocator)
+{
+    bnet::ExternalIdAccountInfo* pFirst = pElement;
+    try
+    {
+        for (; count; --count, ++pElement)
+            new (pElement) bnet::ExternalIdAccountInfo;
+    }
+    catch (...)
+    {
+        for (; pFirst != pElement; ++pFirst)
+            std_Wrap_alloc_destroy_ExternalIdAccountInfo(pAllocator, pFirst);
+        throw;
+    }
+}
+}   // namespace ns_std_Uninit_def_fill_n_ExternalIdAccountInfo
+
+// @f4 0x142664860
+namespace ns_std_Uninit_move_ExternalIdAccountInfo {
+// src: PDB 1.10.155
+namespace bnet {
+    class ExternalIdAccountInfo {
+        // src: reasoned from the account record stride and pointer alignment
+        std::aligned_storage<0xa8, 8>::type storage;
+
+    public:
+        ExternalIdAccountInfo(const ExternalIdAccountInfo& other);
+        ~ExternalIdAccountInfo();
+    };
+
+    namespace _impl {
+        template <class T>
+        class StdAllocator : public std::allocator<T> {
+        public:
+            template <class U>
+            struct rebind {
+                typedef StdAllocator<U> other;
+            };
+
+            void destroy(T* element) { std_Wrap_alloc_destroy_ExternalIdAccountInfo(this, element); }
+        };
+    }
+}
+
+using bnet::ExternalIdAccountInfo;
+typedef bnet::_impl::StdAllocator<ExternalIdAccountInfo> AccountAllocator;
+
+void bnet_ExternalIdAccountInfo_ctor(ExternalIdAccountInfo* dst, const ExternalIdAccountInfo* src);
+void std_Wrap_alloc_destroy_ExternalIdAccountInfo(AccountAllocator* allocator, ExternalIdAccountInfo* element);
+
+inline bnet::ExternalIdAccountInfo::ExternalIdAccountInfo(const ExternalIdAccountInfo& other)
+{
+    bnet_ExternalIdAccountInfo_ctor(this, &other);
+}
+
+// src: PDB 1.10.155
+template ExternalIdAccountInfo* std::_Uninit_move<ExternalIdAccountInfo*, ExternalIdAccountInfo*,
+    AccountAllocator, ExternalIdAccountInfo>(ExternalIdAccountInfo*, ExternalIdAccountInfo*,
+    ExternalIdAccountInfo*, std::_Wrap_alloc<AccountAllocator>&, ExternalIdAccountInfo*,
+    std::_Nonscalar_ptr_iterator_tag);
+}   // namespace ns_std_Uninit_move_ExternalIdAccountInfo
+
+// @f4 0x1426648d0
+namespace ns_std_Uninitialized_default_fill_n_ExternalIdAccountInfo {
+struct Tag
+{
+};
+void std_Uninit_def_fill_n_ExternalIdAccountInfo(void* apA, void* apB, void* apC, void* apD, Tag aTag);
+
+void std_Uninitialized_default_fill_n_ExternalIdAccountInfo(void* apA, void* apB, void* apC)
+{
+	Tag kTag;
+	std_Uninit_def_fill_n_ExternalIdAccountInfo(apA, apB, apC, 0, kTag);
+}
+}   // namespace ns_std_Uninitialized_default_fill_n_ExternalIdAccountInfo
+
+// @f4 0x1426648f0
+namespace ns_std_Uninitialized_move_ExternalIdAccountInfo {
+// std_Uninitialized_move_ExternalIdAccountInfo: passes its four arguments on to std_Uninit_move_ExternalIdAccountInfo with a null fifth argument and an empty tag object
+// (passed by value, which is why the call is not a tail jump).
+// src: reasoned (name unknown)
+
+struct Tag {
+};
+
+void std_Uninit_move_ExternalIdAccountInfo(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, void* a_extra, Tag a_tag);
+
+void std_Uninitialized_move_ExternalIdAccountInfo(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4)
+{
+    Tag tag;
+    std_Uninit_move_ExternalIdAccountInfo(a_arg1, a_arg2, a_arg3, a_arg4, 0, tag);
+}
+}   // namespace ns_std_Uninitialized_move_ExternalIdAccountInfo
+
+// @f4 0x142664980
+namespace ns_std_Wrap_alloc_construct_ExternalIdAccountInfo {
+// src: PC_PDB_2019 0x142664980 (a std allocator construct<T> instantiation that copy-constructs in place; the PDB gives each one's exact name)
+void bnet_ExternalIdAccountInfo_ctor(void *destination, const void *source);
+
+struct Element {
+    char storage[1];
+    Element(const Element &other) { bnet_ExternalIdAccountInfo_ctor(this, &other); }
+};
+
+void std_Wrap_alloc_construct_ExternalIdAccountInfo(void *allocator, Element *where, const Element &value)
+{
+    (void)allocator;
+    ::new (static_cast<void *>(where)) Element(value);
+}
+}   // namespace ns_std_Wrap_alloc_construct_ExternalIdAccountInfo
+
+// @f4 0x1426649b0
+namespace ns_std_allocator_traits_construct_ExternalIdAccountInfo {
+// std_allocator_traits_construct_ExternalIdAccountInfo: constructs one value in storage the caller provides, the way
+// an allocator's construct does: if the destination is non-null, placement-new
+// a copy of the value there. The copy constructor is out of line at
+// 0x142665030.
+struct _bnet_ExternalIdAccountInfo_ctor
+{
+    unsigned char mBytes[0x90];
+
+    _bnet_ExternalIdAccountInfo_ctor(const _bnet_ExternalIdAccountInfo_ctor &arOther);
+};
+
+void std_allocator_traits_construct_ExternalIdAccountInfo(void *apAlloc, _bnet_ExternalIdAccountInfo_ctor *apPtr, const _bnet_ExternalIdAccountInfo_ctor &arValue)
+{
+    new (apPtr) _bnet_ExternalIdAccountInfo_ctor(arValue);
+}
+}   // namespace ns_std_allocator_traits_construct_ExternalIdAccountInfo
+
+// @f4 0x1426649e0
+namespace ns_std_Wrap_alloc_destroy_ExternalIdAccountInfo {
+typedef void (*DataReleaser)(void* data);
+
+extern DataReleaser bnet_impl_detail_ToValue_ctor_helper;
+
+struct ArrayBuffer
+{
+    void* data;
+    uint64_t size;
+    uint64_t capacity;
+};
+
+static inline void ReleaseBuffer(ArrayBuffer* buffer)
+{
+    if (buffer->data != NULL)
+    {
+        bnet_impl_detail_ToValue_ctor_helper(buffer->data);
+        buffer->data = NULL;
+        buffer->size = 0;
+        buffer->capacity = 0;
+    }
+}
+
+struct Object
+{
+    ArrayBuffer firstBuffer;
+    uint8_t unknown018[0x30];
+    ArrayBuffer secondBuffer;
+};
+
+void std_Wrap_alloc_destroy_ExternalIdAccountInfo(void* context, Object* object)
+{
+    if (object != NULL)
+    {
+        ReleaseBuffer(&object->secondBuffer);
+        ReleaseBuffer(&object->firstBuffer);
+    }
+}
+}   // namespace ns_std_Wrap_alloc_destroy_ExternalIdAccountInfo
+
+// @f4 0x142664a40
+namespace ns_std_allocator_traits_destroy_ExternalIdAccountInfo {
+extern "C" void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
+
+struct std_Wrap_alloc_destroy_ExternalIdAccountInfo_Struct
+{
+    void* unk00;
+    void* unk08;
+    void* unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint64_t unk38;
+    uint64_t unk40;
+    void* unk48;
+    void* unk50;
+    void* unk58;
+};
+
+extern "C" void std_allocator_traits_destroy_ExternalIdAccountInfo(std_Wrap_alloc_destroy_ExternalIdAccountInfo_Struct* self, std_Wrap_alloc_destroy_ExternalIdAccountInfo_Struct* obj)
+{
+    if (obj == nullptr)
+        return;
+
+    void* p48 = obj->unk48;
+    if (p48 != nullptr)
+    {
+        bnet_impl_detail_ToValue_ctor_helper(p48);
+        obj->unk48 = nullptr;
+        obj->unk50 = nullptr;
+        obj->unk58 = nullptr;
+    }
+
+    void* p00 = obj->unk00;
+    if (p00 != nullptr)
+    {
+        bnet_impl_detail_ToValue_ctor_helper(p00);
+        obj->unk00 = nullptr;
+        obj->unk08 = nullptr;
+        obj->unk10 = nullptr;
+    }
+}
+}   // namespace ns_std_allocator_traits_destroy_ExternalIdAccountInfo
+
+// @f4 0x142665580
+namespace ns_std_vector_dtor_ExternalIdAccountInfo {
+extern void (*bnet_impl_detail_ToValue_ctor_helper_address)(void* apMemory);
+void std_vector_Destroy_ExternalIdAccountInfo(void* apThis, void* apFirst, void* apLast);
+
+void std_vector_dtor_ExternalIdAccountInfo(void** apThis)
 {
 	if (apThis[0])
 	{
-		std_vector_Destroy_bnet_ExternalIdAccountInfo_bnet_ExternalIdAccountInfo(apThis, apThis[0], apThis[1]);
+		std_vector_Destroy_ExternalIdAccountInfo(apThis, apThis[0], apThis[1]);
+		bnet_impl_detail_ToValue_ctor_helper_address(apThis[0]);
+		apThis[0] = 0;
+		apThis[1] = 0;
+		apThis[2] = 0;
+	}
+}
+}   // namespace ns_std_vector_dtor_ExternalIdAccountInfo
+
+// @f4 0x1426667e0
+namespace ns_std_Vector_const_iterator_Compat_ExternalIdAccountInfo {
+// Does nothing (an empty override or callback).
+void std_Vector_const_iterator_Compat_ExternalIdAccountInfo()
+{
+}
+}   // namespace ns_std_Vector_const_iterator_Compat_ExternalIdAccountInfo
+
+// @f4 0x1426667f0
+namespace ns_std_vector_Destroy_ExternalIdAccountInfo {
+struct Vec {
+    void* first;
+    void* last;
+    void* end;
+};
+
+struct Elem {
+    Vec a;
+    uint8_t pad18[0x30];
+    Vec b;
+    uint8_t pad_tail[0x48];
+};
+
+extern "C" {
+extern void (* const bnet_impl_detail_ToValue_ctor_helper)(void*);
+}
+
+static __forceinline void ClearVec(Vec* v) {
+    if (v->first) {
+        bnet_impl_detail_ToValue_ctor_helper(v->first);
+        v->first = 0;
+        v->last = 0;
+        v->end = 0;
+    }
+}
+
+static __forceinline void DestroyElem(Elem* e) {
+    if (e) {
+        ClearVec(&e->b);
+        ClearVec(&e->a);
+    }
+}
+
+// Destroys vector pairs across [0x48] stride 0xa8.
+// src: reasoned name
+void DestroyRange(void* unused, Elem* first, Elem* last) {
+    for (; first != last; ++first) {
+        DestroyElem(first);
+    }
+}
+}   // namespace ns_std_vector_Destroy_ExternalIdAccountInfo
+
+// @f4 0x142666890
+namespace ns_std_vector_Grow_to_ExternalIdAccountInfo {
+struct Elem168 { char data[168]; };
+
+struct Vector168
+{
+    Elem168* pFirst;
+    Elem168* pLast;
+    Elem168* pEnd;
+
+    size_t capacity() const { return pEnd - pFirst; }
+    size_t max_size() const { return (size_t)-1 / sizeof(Elem168); }
+    size_t std_vector_Grow_to_ExternalIdAccountInfo(size_t _Count) const;
+};
+
+size_t Vector168::std_vector_Grow_to_ExternalIdAccountInfo(size_t _Count) const
+{
+    size_t _Capacity = capacity();
+    _Capacity = max_size() - _Capacity / 2 < _Capacity ? 0 : _Capacity + _Capacity / 2;
+    if (_Capacity < _Count)
+        _Capacity = _Count;
+    return _Capacity;
+}
+}   // namespace ns_std_vector_Grow_to_ExternalIdAccountInfo
+
+// @f4 0x1426668f0
+namespace ns_std_vector_Inside_ExternalIdAccountInfo {
+struct Obj {
+    unsigned __int64 m_start;
+    unsigned __int64 m_end;
+};
+bool std_vector_Inside_ExternalIdAccountInfo(Obj* self, unsigned __int64 v) { bool a = v < self->m_end; bool b = self->m_start <= v; return a && b; }
+}   // namespace ns_std_vector_Inside_ExternalIdAccountInfo
+
+// @f4 0x142666910
+namespace ns_std_vector_Make_iter_ExternalIdAccountInfo {
+// std_vector_Make_iter_ExternalIdAccountInfo: wraps the given pointer in a handle-sized result (returned through the caller's buffer).
+// src: reasoned (name unknown)
+struct Result {
+    Result(void* a_value) : value(a_value) {}
+
+    void* value;  // 00
+};
+
+struct Object {
+    uint64_t unk00;  // 00
+
+    Result std_vector_Make_iter_ExternalIdAccountInfo(void* a_value);
+};
+
+Result Object::std_vector_Make_iter_ExternalIdAccountInfo(void* a_value)
+{
+    return Result(a_value);
+}
+}   // namespace ns_std_vector_Make_iter_ExternalIdAccountInfo
+
+// @f4 0x142666920
+namespace ns_std_vector_Orphan_range_ExternalIdAccountInfo {
+// Does nothing (an empty override or callback).
+void std_vector_Orphan_range_ExternalIdAccountInfo()
+{
+}
+}   // namespace ns_std_vector_Orphan_range_ExternalIdAccountInfo
+
+// @f4 0x142666930
+namespace ns_std_vector_Reallocate_ExternalIdAccountInfo {
+// src: reasoned (VS2012 std::vector<T>::_Reallocate for a 0xA8-byte element, inlined into a bnet translation unit)
+// Grows the storage: moves the elements into a new block from the unit's allocation hook, destroys the old ones and
+// frees the old block.
+
+extern void* (*bnet_impl_Memory_s_allocator)(size_t aSize);   // the unit's allocation hook
+extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* apBlock);    // the unit's free hook
+
+// The 0xA8-byte element of the vector (layout not needed here).
+struct Elem
+{
+    char bytes[0xa8];
+};
+
+// Destroys [first, last) of the vector (the vector's _Destroy member).
+void DestroyRange(void* apVector, Elem* apFirst, Elem* apLast);
+
+struct _Nonscalar_ptr_iterator_tag
+{
+};
+
+// The allocator of the vector, forwarding to the hooks.
+struct ElemA8Allocator
+{
+    Elem* allocate(size_t aCount) { return (Elem*)bnet_impl_Memory_s_allocator(aCount * sizeof(Elem)); }
+    void deallocate(Elem* apBlock, size_t) { bnet_impl_detail_ToValue_ctor_helper(apBlock); }
+};
+
+inline _Nonscalar_ptr_iterator_tag _Ptr_cat(Elem*&, Elem*&)
+{
+    _Nonscalar_ptr_iterator_tag _Cat;
+    return _Cat;
+}
+
+// std::_Uninit_move<_Elem*, _Elem*, ElemA8Allocator, _Elem>
+Elem* std_Uninit_move_ExternalIdAccountInfo(Elem* _First, Elem* _Last, Elem* _Dest,
+                               ElemA8Allocator& _Al, Elem* _Valty, _Nonscalar_ptr_iterator_tag _Tag);
+
+class ElemA8Vector
+{
+public:
+    void _Reallocate(size_t _Count);
+    Elem* _Umove(Elem* _First, Elem* _Last, Elem* _Dest)
+    {
+        ElemA8Allocator _Al;
+        return std_Uninit_move_ExternalIdAccountInfo(_First, _Last, _Dest, _Al, (Elem*)0, _Ptr_cat(_First, _Dest));
+    }
+
+    Elem* _Myfirst;   // 00
+    Elem* _Mylast;    // 08
+    Elem* _Myend;     // 10
+};
+
+void ElemA8Vector::_Reallocate(size_t _Count)
+{
+    ElemA8Allocator _Al;
+    Elem* _Ptr = _Al.allocate(_Count);
+
+    try {
+        _Umove(_Myfirst, _Mylast, _Ptr);
+    } catch (...) {
+        _Al.deallocate(_Ptr, _Count);
+        throw;
+    }
+
+    size_t _Size = _Mylast - _Myfirst;
+    if (_Myfirst != 0) {
+        DestroyRange(this, _Myfirst, _Mylast);
+        _Al.deallocate(_Myfirst, _Myend - _Myfirst);
+    }
+
+    _Myend = _Ptr + _Count;
+    _Mylast = _Ptr + _Size;
+    _Myfirst = _Ptr;
+}
+}   // namespace ns_std_vector_Reallocate_ExternalIdAccountInfo
+
+// @f4 0x142666a00
+namespace ns_std_vector_Reserve_ExternalIdAccountInfo {
+// std::vector<bnet::ExternalIdAccountInfo,bnet::_impl::StdAllocator<bnet::ExternalIdAccountInfo>>::_Reserve(unsigned___int64)  // src: modding community (Buffout 4 PDB)
+struct bnet_ExternalIdAccountInfo_bnet_impl_StdAllocator_bnet_ExternalIdAccountInfo_Vector {
+    // bnet::ExternalIdAccountInfo,bnet::_impl::StdAllocator<bnet::ExternalIdAccountInfo>: 168 bytes (from max_size()).  src: modding community (Buffout 4 PDB)
+    struct Item {
+        uint8_t bytes[168];
+    };
+
+    size_t size() const { return _Mylast - _Myfirst; }
+    size_t max_size() const { return (size_t)-1 / sizeof(Item); }
+    size_t _Unused_capacity() const { return _Myend - _Mylast; }
+    size_t capacity() const { return _Myend - _Myfirst; }
+
+    void _Reserve(size_t count);
+    // std::vector::_Grow_to  // src: modding community (Buffout 4 PDB)
+    size_t std_vector_Grow_to_ExternalIdAccountInfo(size_t count) const;
+    // std::vector::_Reallocate  // src: modding community (Buffout 4 PDB)
+    void std_vector_Reallocate_ExternalIdAccountInfo(size_t count);
+
+    Item* _Myfirst;
+    Item* _Mylast;
+    Item* _Myend;
+};
+
+// Makes room for count more elements, growing the block exponentially.  src: modding community (Buffout 4 PDB)
+void bnet_ExternalIdAccountInfo_bnet_impl_StdAllocator_bnet_ExternalIdAccountInfo_Vector::_Reserve(size_t count)
+{
+    if (_Unused_capacity() < count) {
+        if (max_size() - size() < count)
+            std::_Xlength_error("vector<T> too long");
+        std_vector_Reallocate_ExternalIdAccountInfo(std_vector_Grow_to_ExternalIdAccountInfo(size() + count));
+    }
+}
+}   // namespace ns_std_vector_Reserve_ExternalIdAccountInfo
+
+// @f4 0x142666aa0
+namespace ns_std_vector_Tidy_ExternalIdAccountInfo {
+extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* apMemory);
+void std_vector_Destroy_ExternalIdAccountInfo(void* apThis, void* apFirst, void* apLast);
+
+void std_vector_Tidy_ExternalIdAccountInfo(void** apThis)
+{
+	if (apThis[0])
+	{
+		std_vector_Destroy_ExternalIdAccountInfo(apThis, apThis[0], apThis[1]);
 		bnet_impl_detail_ToValue_ctor_helper(apThis[0]);
 		apThis[0] = 0;
 		apThis[1] = 0;
 		apThis[2] = 0;
 	}
 }
-}   // namespace ns_std_vector_Tidy_16
+}   // namespace ns_std_vector_Tidy_ExternalIdAccountInfo
 
 // @f4 0x142666b10
-namespace ns_std_vector_Xlen_13 {
-// std_vector_Xlen_13: a std::vector growth check that failed: throws length_error("vector<T> too long").
+namespace ns_std_vector_Xlen_ExternalIdAccountInfo {
+// std_vector_Xlen_ExternalIdAccountInfo: a std::vector growth check that failed: throws length_error("vector<T> too long").
 // src: the string in the executable; std::vector<T>::_Xlen in the Visual C++ 2012 library
 
-void std_vector_Xlen_13()
+void std_vector_Xlen_ExternalIdAccountInfo()
 {
     std::_Xlength_error("vector<T> too long");
 }
-}   // namespace ns_std_vector_Xlen_13
+}   // namespace ns_std_vector_Xlen_ExternalIdAccountInfo
 
 // @f4 0x142666d00
-namespace ns_std_vector_clear_10 {
+namespace ns_std_vector_clear_ExternalIdAccountInfo {
 extern "C" {
-    void std_vector_Destroy_bnet_ExternalIdAccountInfo_bnet_ExternalIdAccountInfo(void* param1, void* param2, void* param3);
+    void std_vector_Destroy_ExternalIdAccountInfo(void* param1, void* param2, void* param3);
 }
 
 struct TargetObject {
@@ -50,37 +1134,37 @@ struct TargetObject {
     void* unk_field_1;
 };
 
-void std_vector_clear_10(TargetObject* self, void* unk_arg1) {
+void std_vector_clear_ExternalIdAccountInfo(TargetObject* self, void* unk_arg1) {
     void* arg_r8 = self->unk_field_1;
     void* arg_rdx = self->unk_field_0;
 
-    std_vector_Destroy_bnet_ExternalIdAccountInfo_bnet_ExternalIdAccountInfo(self, arg_rdx, arg_r8);
+    std_vector_Destroy_ExternalIdAccountInfo(self, arg_rdx, arg_r8);
 
     self->unk_field_0 = self->unk_field_0;
 
     self->unk_field_1 = self->unk_field_0;
 }
-}   // namespace ns_std_vector_clear_10
+}   // namespace ns_std_vector_clear_ExternalIdAccountInfo
 
 // @f4 0x142666e70
-namespace ns_std_vector_erase_8 {
-struct _Elem_1426667f0 {
+namespace ns_std_vector_erase_ExternalIdAccountInfo {
+struct Elem {
     uint8_t dummy;
 };
 
 struct EmptyTag {};
 
-void DestroyRange(void* self, _Elem_1426667f0* first, _Elem_1426667f0* last);
-_Elem_1426667f0* std_Move_bnet_ExternalIdAccountInfo_bnet_ExternalIdAccountInfo(_Elem_1426667f0* first, _Elem_1426667f0* last, _Elem_1426667f0* dest, EmptyTag tag);
+void DestroyRange(void* self, Elem* first, Elem* last);
+Elem* std_Move_bnet_ExternalIdAccountInfo_bnet_ExternalIdAccountInfo(Elem* first, Elem* last, Elem* dest, EmptyTag tag);
 
 struct VecIter {
-    _Elem_1426667f0* ptr;
-    VecIter(_Elem_1426667f0* p) : ptr(p) {}
+    Elem* ptr;
+    VecIter(Elem* p) : ptr(p) {}
 };
 
 struct Vec {
-    _Elem_1426667f0* first;
-    _Elem_1426667f0* last;
+    Elem* first;
+    Elem* last;
 
     VecIter erase(VecIter f, VecIter l);
 };
@@ -92,16 +1176,16 @@ VecIter Vec::erase(VecIter f, VecIter l) {
         last = first;
     } else if (f.ptr != l.ptr) {
         EmptyTag tag;
-        _Elem_1426667f0* newLast = std_Move_bnet_ExternalIdAccountInfo_bnet_ExternalIdAccountInfo(l.ptr, last, f.ptr, tag);
+        Elem* newLast = std_Move_bnet_ExternalIdAccountInfo_bnet_ExternalIdAccountInfo(l.ptr, last, f.ptr, tag);
         DestroyRange(this, newLast, last);
         last = newLast;
     }
     return f;
 }
-}   // namespace ns_std_vector_erase_8
+}   // namespace ns_std_vector_erase_ExternalIdAccountInfo
 
 // @f4 0x142667000
-namespace ns_std_vector_push_back_bnet_ExternalIdAccountInfo {
+namespace ns_std_vector_push_back_ExternalIdAccountInfo {
 // src: PDB 1.10.155
 
 struct Item;
@@ -141,11 +1225,11 @@ void bnet_ExternalIdAccountInfo_bnet_impl_StdAllocator_bnet_ExternalIdAccountInf
     }
     ++_Mylast;
 }
-}   // namespace ns_std_vector_push_back_bnet_ExternalIdAccountInfo
+}   // namespace ns_std_vector_push_back_ExternalIdAccountInfo
 
 // @f4 0x142667140
-namespace ns_std_vector_reserve_27 {
-extern "C" void std_vector_Reallocate_15(void* a_array, unsigned long long a_capacity);
+namespace ns_std_vector_reserve_ExternalIdAccountInfo {
+extern "C" void std_vector_Reallocate_ExternalIdAccountInfo(void* a_array, unsigned long long a_capacity);
 
 // A reserve helper for an array of 168-byte records kept in three pointers: the
 // first record, the end of the used range, and the end of the allocation.
@@ -155,23 +1239,23 @@ struct RecordArray
 	unsigned char* m_last;
 	unsigned char* m_end;
 
-	void std_vector_reserve_17(unsigned long long a_capacity);
+	void std_vector_reserve_ExternalIdAccountInfo(unsigned long long a_capacity);
 };
 
 // Ensure room for a_capacity records; the caller builds the new storage.
-void RecordArray::std_vector_reserve_17(unsigned long long a_capacity)
+void RecordArray::std_vector_reserve_ExternalIdAccountInfo(unsigned long long a_capacity)
 {
 	unsigned long long used = (m_end - m_first) / 168;
 	if (used >= a_capacity)
 		return;
 	if (a_capacity > 0x186186186186186ULL)
 		std::_Xlength_error("vector<T> too long");
-	std_vector_Reallocate_15(this, a_capacity);
+	std_vector_Reallocate_ExternalIdAccountInfo(this, a_capacity);
 }
-}   // namespace ns_std_vector_reserve_27
+}   // namespace ns_std_vector_reserve_ExternalIdAccountInfo
 
 // @f4 0x1426673e0
-namespace ns_std_vector_resize_5 {
+namespace ns_std_vector_resize_ExternalIdAccountInfo {
 namespace bnet
 {
 namespace _impl
@@ -236,43 +1320,43 @@ struct ExternalIdAccountInfo
 typedef std::vector<bnet::ExternalIdAccountInfo, bnet::_impl::StdAllocator<bnet::ExternalIdAccountInfo> > AccountVec;
 typedef std::_Wrap_alloc<bnet::_impl::StdAllocator<bnet::ExternalIdAccountInfo> > AccountAlloc;
 
-void std_Uninit_def_fill_n_11(bnet::ExternalIdAccountInfo* first, size_t count, AccountAlloc& al, bnet::ExternalIdAccountInfo* val,
+void std_Uninit_def_fill_n_ExternalIdAccountInfo(bnet::ExternalIdAccountInfo* first, size_t count, AccountAlloc& al, bnet::ExternalIdAccountInfo* val,
                    std::_Nonscalar_ptr_iterator_tag tag);
 
 inline void UninitializedDefaultFillN(bnet::ExternalIdAccountInfo* first, size_t count, AccountAlloc& al)
 {
-    std_Uninit_def_fill_n_11(first, count, al, std::_Val_type(first), std::_Ptr_cat(first, first));
+    std_Uninit_def_fill_n_ExternalIdAccountInfo(first, count, al, std::_Val_type(first), std::_Ptr_cat(first, first));
 }
 
 struct AccountVector : AccountVec
 {
-    iterator std_vector_erase_8(const_iterator first, const_iterator last);
-    void std_vector_Reserve_16(size_t count);
-    void std_vector_Tidy_16();
-    void std_vector_resize_5(size_t _Newsize);
+    iterator std_vector_erase_ExternalIdAccountInfo(const_iterator first, const_iterator last);
+    void std_vector_Reserve_ExternalIdAccountInfo(size_t count);
+    void std_vector_Tidy_ExternalIdAccountInfo();
+    void std_vector_resize_ExternalIdAccountInfo(size_t _Newsize);
 };
 
-void AccountVector::std_vector_resize_5(size_t _Newsize)
+void AccountVector::std_vector_resize_ExternalIdAccountInfo(size_t _Newsize)
 {
     if (_Newsize < size())
-        std_vector_erase_8(begin() + _Newsize, end());
+        std_vector_erase_ExternalIdAccountInfo(begin() + _Newsize, end());
     else if (size() < _Newsize)
     {
         _Alty _Alval(this->_Getal());
-        std_vector_Reserve_16(_Newsize - size());
+        std_vector_Reserve_ExternalIdAccountInfo(_Newsize - size());
         try
         {
             UninitializedDefaultFillN(this->_Mylast, _Newsize - size(), _Alval);
         }
         catch (...)
         {
-            std_vector_Tidy_16();
+            std_vector_Tidy_ExternalIdAccountInfo();
             throw;
         }
         this->_Mylast += _Newsize - size();
     }
 }
-}   // namespace ns_std_vector_resize_5
+}   // namespace ns_std_vector_resize_ExternalIdAccountInfo
 
 // @f4 0x142667500
 namespace ns_std_vector_size {
@@ -309,17 +1393,6 @@ size_t std_vector_size(const std::vector<Element168>* items)
 }   // namespace ns_std_vector_size
 
 // @f4 0x142670020
-namespace ns_std_Copy_impl_bnet_Platform_bnet_Platform_bnet_Platform_bnet_Platform_bnet_Platform {
-// src: reasoned name - moves a range of 4-byte elements onto another buffer and returns the position after them.
-unsigned int *std_Copy_impl_bnet_Platform_bnet_Platform_bnet_Platform_bnet_Platform_bnet_Platform(unsigned int *source, unsigned int *end, unsigned int *target)
-{
-    size_t count = (size_t)(end - source);
-    memmove(target, source, count * sizeof(unsigned int));
-    return target + count;
-}
-}   // namespace ns_std_Copy_impl_bnet_Platform_bnet_Platform_bnet_Platform_bnet_Platform_bnet_Platform
-
-// @f4 0x142670060
 namespace ns_std_Copy_impl_bnet_Platform_bnet_Platform {
 // src: reasoned name - moves a range of 4-byte elements onto another buffer and returns the position after them.
 unsigned int *std_Copy_impl_bnet_Platform_bnet_Platform(unsigned int *source, unsigned int *end, unsigned int *target)
@@ -330,8 +1403,19 @@ unsigned int *std_Copy_impl_bnet_Platform_bnet_Platform(unsigned int *source, un
 }
 }   // namespace ns_std_Copy_impl_bnet_Platform_bnet_Platform
 
+// @f4 0x142670060
+namespace ns_std_Copy_impl_bnet_Platform_bnet_Platform_Scalar_ptr_iterator_tag {
+// src: reasoned name - moves a range of 4-byte elements onto another buffer and returns the position after them.
+unsigned int *std_Copy_impl_bnet_Platform_bnet_Platform_Scalar_ptr_iterator_tag(unsigned int *source, unsigned int *end, unsigned int *target)
+{
+    size_t count = (size_t)(end - source);
+    memmove(target, source, count * sizeof(unsigned int));
+    return target + count;
+}
+}   // namespace ns_std_Copy_impl_bnet_Platform_bnet_Platform_Scalar_ptr_iterator_tag
+
 // @f4 0x1426700a0
-namespace ns_std_Destroy_range_20 {
+namespace ns_std_Destroy_range_bnet_Entitlements_Item {
 typedef uint8_t SlotStorage518[0x518];
 extern void bnet_Entitlements_Item_dtor(SlotStorage518*);
 
@@ -343,10 +1427,10 @@ void DestroySlotRangeOfStride518(SlotStorage518* begin, SlotStorage518* end) {
         }
     }
 }
-}   // namespace ns_std_Destroy_range_20
+}   // namespace ns_std_Destroy_range_bnet_Entitlements_Item
 
 // @f4 0x1426700e0
-namespace ns_std_Destroy_range_21 {
+namespace ns_std_Destroy_range_Entitlements_Item_Nonscalar_ptr_iterator_tag {
 typedef uint8_t SlotStorage518[0x518];
 extern void bnet_Entitlements_Item_dtor(SlotStorage518*);
 
@@ -358,20 +1442,20 @@ void DestroySlotRangeOfStride518(SlotStorage518* begin, SlotStorage518* end) {
         }
     }
 }
-}   // namespace ns_std_Destroy_range_21
+}   // namespace ns_std_Destroy_range_Entitlements_Item_Nonscalar_ptr_iterator_tag
 
 // @f4 0x142670140
-namespace ns_std_Alloc_construct_Fn_11 {
-// The element type; its constructor from another element is bnet_Entitlements_Item_ctor_bnet_Entitlements_Item.
+namespace ns_std_Alloc_construct_Fn_Entitlements_Item {
+// The element type; its constructor from another element is bnet_Entitlements_Item_ctor.
 struct Element;
 
-Element* bnet_Entitlements_Item_ctor_bnet_Entitlements_Item(Element* a_this, Element& a_source);
+Element* bnet_Entitlements_Item_ctor(Element* a_this, Element& a_source);
 
 struct Element
 {
     void* m_unk00;
 
-    Element(Element&& a_source) { bnet_Entitlements_Item_ctor_bnet_Entitlements_Item(this, a_source); }
+    Element(Element&& a_source) { bnet_Entitlements_Item_ctor(this, a_source); }
 };
 
 // The element's allocator (stateless, without a construct member of its own).
@@ -381,28 +1465,28 @@ struct ElementAllocator
 
 // std::_Alloc_construct's default path for an allocator without construct: a placement new of the element at
 // a_where from a_value (nothing when a_where is null). The tag and the allocator are not used.
-void std_Alloc_construct_Fn_11(std::_Wrap_int, ElementAllocator&, Element* a_where, Element&& a_value)
+void std_Alloc_construct_Fn_Entitlements_Item(std::_Wrap_int, ElementAllocator&, Element* a_where, Element&& a_value)
 {
     ::new (static_cast<void*>(a_where)) Element(std::forward<Element>(a_value));
 }
-}   // namespace ns_std_Alloc_construct_Fn_11
+}   // namespace ns_std_Alloc_construct_Fn_Entitlements_Item
 
 // @f4 0x142670180
-namespace ns_std_vector_Umove_13 {
+namespace ns_std_vector_Umove_Entitlements_Item {
 struct Tag
 {
 };
-void std_Uninit_move_18(void* apA, void* apB, void* apC, Tag* apD, void* apE, Tag aTag);
+void std_Uninit_move_Entitlements_Item(void* apA, void* apB, void* apC, Tag* apD, void* apE, Tag aTag);
 
-void std_vector_Umove_11(void* apThis, void* apA, void* apB, void* apC)
+void std_vector_Umove_Entitlements_Item(void* apThis, void* apA, void* apB, void* apC)
 {
 	Tag kTag;
-	std_Uninit_move_18(apA, apB, apC, &kTag, 0, kTag);
+	std_Uninit_move_Entitlements_Item(apA, apB, apC, &kTag, 0, kTag);
 }
-}   // namespace ns_std_vector_Umove_13
+}   // namespace ns_std_vector_Umove_Entitlements_Item
 
 // @f4 0x1426701c0
-namespace ns_std_Uninit_move_22 {
+namespace ns_std_Uninit_move_Entitlements_Item {
 // src: PDB 1.10.155
 
 struct Elem {
@@ -410,8 +1494,8 @@ struct Elem {
     __forceinline Elem(Elem& o);
     ~Elem();
 };
-void bnet_Entitlements_Item_ctor_bnet_Entitlements_Item(Elem* dst, Elem* src);
-inline Elem::Elem(Elem& o) { bnet_Entitlements_Item_ctor_bnet_Entitlements_Item(this, &o); }
+void bnet_Entitlements_Item_ctor(Elem* dst, Elem* src);
+inline Elem::Elem(Elem& o) { bnet_Entitlements_Item_ctor(this, &o); }
 
 // src: exception rollback destroys a constructed element only when its slot is non-null.
 void DestroyElement_bnet_Entitlements_Item_dtor(Elem* element);
@@ -434,61 +1518,61 @@ Elem* UninitMove(Elem* _First, Elem* _Last, Elem* _Dest, Alloc& _Al) {
     }
     return _Dest;
 }
-}   // namespace ns_std_Uninit_move_22
+}   // namespace ns_std_Uninit_move_Entitlements_Item
 
 // @f4 0x142670220
-namespace ns_std_Uninitialized_move_19 {
-// std_Uninitialized_move_13: passes its four arguments on to std_Uninit_move_18 with a null fifth argument and an empty tag object
+namespace ns_std_Uninitialized_move_Entitlements_Item {
+// std_Uninitialized_move_Entitlements_Item: passes its four arguments on to std_Uninit_move_Entitlements_Item with a null fifth argument and an empty tag object
 // (passed by value, which is why the call is not a tail jump).
 // src: reasoned (name unknown)
 
 struct Tag {
 };
 
-void std_Uninit_move_18(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, void* a_extra, Tag a_tag);
+void std_Uninit_move_Entitlements_Item(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, void* a_extra, Tag a_tag);
 
-void std_Uninitialized_move_13(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4)
+void std_Uninitialized_move_Entitlements_Item(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4)
 {
     Tag tag;
-    std_Uninit_move_18(a_arg1, a_arg2, a_arg3, a_arg4, 0, tag);
+    std_Uninit_move_Entitlements_Item(a_arg1, a_arg2, a_arg3, a_arg4, 0, tag);
 }
-}   // namespace ns_std_Uninitialized_move_19
+}   // namespace ns_std_Uninitialized_move_Entitlements_Item
 
 // @f4 0x142670260
-namespace ns_std_Wrap_alloc_construct_bnet_Entitlements_Item_bnet_Entitlements_Item {
-// src: placeholder name std_Wrap_alloc_construct_bnet_Entitlements_Item_bnet_Entitlements_Item (no PDB entry for this address)
+namespace ns_std_Wrap_alloc_construct_Entitlements_Item {
+// src: placeholder name std_Wrap_alloc_construct_Entitlements_Item (no PDB entry for this address)
 // allocator_traits<...>::construct for a 64-character fixed string: move-construct in place.
-void bnet_Entitlements_Item_ctor_bnet_Entitlements_Item(void *dst, void *src);
+void bnet_Entitlements_Item_ctor(void *dst, void *src);
 
 struct FixedString64 {
-	FixedString64(FixedString64 &other) { bnet_Entitlements_Item_ctor_bnet_Entitlements_Item(this, &other); }
+	FixedString64(FixedString64 &other) { bnet_Entitlements_Item_ctor(this, &other); }
 };
 
-void std_Wrap_alloc_construct_bnet_Entitlements_Item_bnet_Entitlements_Item(void *allocator, FixedString64 *ptr, FixedString64 *value)
+void std_Wrap_alloc_construct_Entitlements_Item(void *allocator, FixedString64 *ptr, FixedString64 *value)
 {
 	::new (static_cast<void *>(ptr)) FixedString64(*value);
 }
-}   // namespace ns_std_Wrap_alloc_construct_bnet_Entitlements_Item_bnet_Entitlements_Item
+}   // namespace ns_std_Wrap_alloc_construct_Entitlements_Item
 
 // @f4 0x142670290
-namespace ns_std_allocator_traits_construct_11 {
+namespace ns_std_allocator_traits_construct_Entitlements_Item {
 // src: PC_PDB_2019 0x142670290 (a std allocator construct<T> instantiation that copy-constructs in place; the PDB gives each one's exact name)
-void bnet_Entitlements_Item_ctor_bnet_Entitlements_Item(void *destination, const void *source);
+void bnet_Entitlements_Item_ctor(void *destination, const void *source);
 
 struct Element {
     char storage[1];
-    Element(const Element &other) { bnet_Entitlements_Item_ctor_bnet_Entitlements_Item(this, &other); }
+    Element(const Element &other) { bnet_Entitlements_Item_ctor(this, &other); }
 };
 
-void std_allocator_traits_construct_11(void *allocator, Element *where, const Element &value)
+void std_allocator_traits_construct_Entitlements_Item(void *allocator, Element *where, const Element &value)
 {
     (void)allocator;
     ::new (static_cast<void *>(where)) Element(value);
 }
-}   // namespace ns_std_allocator_traits_construct_11
+}   // namespace ns_std_allocator_traits_construct_Entitlements_Item
 
 // @f4 0x142670e40
-namespace ns_std_vector_dtor_16 {
+namespace ns_std_vector_dtor_Entitlements_Item {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
 struct Elem {
@@ -500,13 +1584,13 @@ struct Vec {
     Elem* last;
     Elem* end;
 
-    void std_vector_dtor_16();
+    void std_vector_dtor_Entitlements_Item();
 };
 
 void bnet_Entitlements_Item_dtor(Elem* p);
 
 // src: reasoned name (destroy and free element range)
-void Vec::std_vector_dtor_16() {
+void Vec::std_vector_dtor_Entitlements_Item() {
     Elem* p = first;
     if (p) {
         for (Elem* q = last; p != q; ++p) {
@@ -520,10 +1604,10 @@ void Vec::std_vector_dtor_16() {
         end = 0;
     }
 }
-}   // namespace ns_std_vector_dtor_16
+}   // namespace ns_std_vector_dtor_Entitlements_Item
 
 // @f4 0x142671180
-namespace ns_std_vector_operator_assign_2 {
+namespace ns_std_vector_operator_assign_Platform {
 namespace bnet
 {
 namespace _impl
@@ -584,17 +1668,17 @@ inline void bnet::_impl::StdAllocator<bnet::Platform>::deallocate(bnet::Platform
 
 typedef std::vector<bnet::Platform, bnet::_impl::StdAllocator<bnet::Platform> > PlatformVec;
 
-bnet::Platform* std_Copy_impl_bnet_Platform_bnet_Platform_bnet_Platform_bnet_Platform_bnet_Platform(bnet::Platform* first, bnet::Platform* last, bnet::Platform* dest);
+bnet::Platform* std_Copy_impl_bnet_Platform_bnet_Platform(bnet::Platform* first, bnet::Platform* last, bnet::Platform* dest);
 
 struct PlatformVectorAssign : PlatformVec
 {
     bool std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Buy(size_t count);
     void std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Tidy();
-    PlatformVectorAssign& std_vector_operator_assign_2(const PlatformVectorAssign& _Right);
+    PlatformVectorAssign& std_vector_operator_assign_Platform(const PlatformVectorAssign& _Right);
 };
 
 // src: reasoned (std::vector<bnet::Platform, StdAllocator>::operator= with _Tidy std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Tidy on unwind)
-PlatformVectorAssign& PlatformVectorAssign::std_vector_operator_assign_2(const PlatformVectorAssign& _Right)
+PlatformVectorAssign& PlatformVectorAssign::std_vector_operator_assign_Platform(const PlatformVectorAssign& _Right)
 {
     if (this != &_Right)
     {
@@ -610,7 +1694,7 @@ PlatformVectorAssign& PlatformVectorAssign::std_vector_operator_assign_2(const P
         else if (_Right.size() <= capacity())
         {
             bnet::Platform* _Ptr = _Right._Myfirst + size();
-            std_Copy_impl_bnet_Platform_bnet_Platform_bnet_Platform_bnet_Platform_bnet_Platform(_Right._Myfirst, _Ptr, this->_Myfirst);
+            std_Copy_impl_bnet_Platform_bnet_Platform(_Right._Myfirst, _Ptr, this->_Myfirst);
             _Alty _Alval(this->_Getal());
             this->_Mylast = std::_Uninit_copy(_Ptr, _Right._Mylast, this->_Mylast, _Alval, std::_Nonscalar_ptr_iterator_tag());
         }
@@ -638,7 +1722,7 @@ PlatformVectorAssign& PlatformVectorAssign::std_vector_operator_assign_2(const P
     }
     return *this;
 }
-}   // namespace ns_std_vector_operator_assign_2
+}   // namespace ns_std_vector_operator_assign_Platform
 
 // @f4 0x142671ec0
 namespace ns_std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Buy {
@@ -673,7 +1757,7 @@ bool DwordVector::std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_
 }   // namespace ns_std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Buy
 
 // @f4 0x142671f40
-namespace ns_std_vector_Destroy_bnet_Entitlements_Item_bnet_Entitlements_Item {
+namespace ns_std_vector_Destroy_Entitlements_Item {
 void bnet_Entitlements_Item_dtor(void* element);
 
 // Destroys each element in the half-open range.  src: reasoned name
@@ -684,11 +1768,11 @@ void destroy_entries(void* owner, unsigned char* first, unsigned char* last) {
         }
     }
 }
-}   // namespace ns_std_vector_Destroy_bnet_Entitlements_Item_bnet_Entitlements_Item
+}   // namespace ns_std_vector_Destroy_Entitlements_Item
 
 // @f4 0x142671f90
-namespace ns_std_vector_Grow_to_12 {
-size_t std_vector_Grow_to_12(const uint8_t* const* vec, size_t count)
+namespace ns_std_vector_Grow_to_Entitlements_Item {
+size_t std_vector_Grow_to_Entitlements_Item(const uint8_t* const* vec, size_t count)
 {
     size_t cap = static_cast<size_t>((vec[2] - vec[0]) / 1304);
     const size_t maxSize = 0x3241f693a1c451ULL;
@@ -702,27 +1786,27 @@ size_t std_vector_Grow_to_12(const uint8_t* const* vec, size_t count)
     }
     return cap;
 }
-}   // namespace ns_std_vector_Grow_to_12
+}   // namespace ns_std_vector_Grow_to_Entitlements_Item
 
 // @f4 0x142671ff0
-namespace ns_std_vector_Inside_bnet_Entitlements_Item {
+namespace ns_std_vector_Inside_Entitlements_Item {
 struct Obj {
     unsigned __int64 m_start;
     unsigned __int64 m_end;
 };
-bool std_vector_Inside_bnet_Entitlements_Item(Obj* self, unsigned __int64 v) { bool a = v < self->m_end; bool b = self->m_start <= v; return a && b; }
-}   // namespace ns_std_vector_Inside_bnet_Entitlements_Item
+bool std_vector_Inside_Entitlements_Item(Obj* self, unsigned __int64 v) { bool a = v < self->m_end; bool b = self->m_start <= v; return a && b; }
+}   // namespace ns_std_vector_Inside_Entitlements_Item
 
 // @f4 0x142672010
-namespace ns_std_vector_Orphan_range_bnet_Entitlements_Item_bnet_Entitlements_Item {
+namespace ns_std_vector_Orphan_range_Entitlements_Item {
 // Does nothing (an empty override or callback).
-void std_vector_Orphan_range_bnet_Entitlements_Item_bnet_Entitlements_Item()
+void std_vector_Orphan_range_Entitlements_Item()
 {
 }
-}   // namespace ns_std_vector_Orphan_range_bnet_Entitlements_Item_bnet_Entitlements_Item
+}   // namespace ns_std_vector_Orphan_range_Entitlements_Item
 
 // @f4 0x142672020
-namespace ns_std_vector_Reallocate_16 {
+namespace ns_std_vector_Reallocate_Entitlements_Item {
 extern void* (*bnet_impl_Memory_s_allocator)(size_t);
 extern void (*bnet_impl_detail_ToValue_ctor_helper_address)(void*);
 
@@ -736,22 +1820,22 @@ typedef Elem_1426701c0 Element;
 static_assert(sizeof(Element) == 0x518, "object stride");
 struct ElementAllocator {};
 struct MoveTag {};
-Element* std_Uninit_move_18(Element* first, Element* last,
+Element* std_Uninit_move_Entitlements_Item(Element* first, Element* last,
     Element* destination, ElementAllocator& alloc, Element*, MoveTag);
 
 inline Element* MoveRange(Element* begin, Element* end, Element* out) {
     ElementAllocator alloc;
     MoveTag tag;
-    return std_Uninit_move_18(begin, end, out, alloc, nullptr, tag);
+    return std_Uninit_move_Entitlements_Item(begin, end, out, alloc, nullptr, tag);
 }
 struct Vector_142672020 {
     Element* first;
     Element* last;
     Element* limit;
-    void std_vector_Reallocate_16(size_t count);
+    void std_vector_Reallocate_Entitlements_Item(size_t count);
 };
 // src: the range move and element destruction in this target establish the element stride and cleanup.
-void Vector_142672020::std_vector_Reallocate_16(size_t count) {
+void Vector_142672020::std_vector_Reallocate_Entitlements_Item(size_t count) {
     Element* replacement = static_cast<Element*>(bnet_impl_Memory_s_allocator(count * sizeof(Element)));
     try {
         MoveRange(first, last, replacement);
@@ -770,10 +1854,10 @@ void Vector_142672020::std_vector_Reallocate_16(size_t count) {
     last = replacement + previousSize;
     first = replacement;
 }
-}   // namespace ns_std_vector_Reallocate_16
+}   // namespace ns_std_vector_Reallocate_Entitlements_Item
 
 // @f4 0x142672110
-namespace ns_std_vector_Reserve_28 {
+namespace ns_std_vector_Reserve_Entitlements_Item {
 // std::vector<bnet::Entitlements::Item,bnet::_impl::StdAllocator<bnet::Entitlements::Item>>::_Reserve(unsigned___int64)  // src: modding community (Buffout 4 PDB)
 struct bnet_Entitlements_Item_bnet_impl_StdAllocator_bnet_Entitlements_Item_Vector {
     // bnet::Entitlements::Item,bnet::_impl::StdAllocator<bnet::Entitlements::Item>: 1304 bytes (from max_size()).  src: modding community (Buffout 4 PDB)
@@ -788,9 +1872,9 @@ struct bnet_Entitlements_Item_bnet_impl_StdAllocator_bnet_Entitlements_Item_Vect
 
     void _Reserve(size_t count);
     // std::vector::_Grow_to  // src: modding community (Buffout 4 PDB)
-    size_t std_vector_Grow_to_12(size_t count) const;
+    size_t std_vector_Grow_to_Entitlements_Item(size_t count) const;
     // std::vector::_Reallocate  // src: modding community (Buffout 4 PDB)
-    void std_vector_Reallocate_16(size_t count);
+    void std_vector_Reallocate_Entitlements_Item(size_t count);
 
     Item* _Myfirst;
     Item* _Mylast;
@@ -803,13 +1887,13 @@ void bnet_Entitlements_Item_bnet_impl_StdAllocator_bnet_Entitlements_Item_Vector
     if (_Unused_capacity() < count) {
         if (max_size() - size() < count)
             std::_Xlength_error("vector<T> too long");
-        std_vector_Reallocate_16(std_vector_Grow_to_12(size() + count));
+        std_vector_Reallocate_Entitlements_Item(std_vector_Grow_to_Entitlements_Item(size() + count));
     }
 }
-}   // namespace ns_std_vector_Reserve_28
+}   // namespace ns_std_vector_Reserve_Entitlements_Item
 
 // @f4 0x1426721b0
-namespace ns_std_vector_Tidy_17 {
+namespace ns_std_vector_Tidy_Entitlements_Item {
 extern void (*bnet_impl_detail_ToValue_ctor_helper_address)(void*);
 
 struct Elem_1426721b0 {
@@ -821,13 +1905,13 @@ struct Vec_1426721b0 {
     Elem_1426721b0* last;
     Elem_1426721b0* end;
 
-    void std_vector_Tidy_17();
+    void std_vector_Tidy_Entitlements_Item();
 };
 
 void bnet_Entitlements_Item_dtor(Elem_1426721b0* p);
 
 // src: reasoned name (destroy and free element range)
-void Vec_1426721b0::std_vector_Tidy_17() {
+void Vec_1426721b0::std_vector_Tidy_Entitlements_Item() {
     Elem_1426721b0* p = first;
     if (p) {
         for (Elem_1426721b0* q = last; p != q; ++p) {
@@ -841,29 +1925,29 @@ void Vec_1426721b0::std_vector_Tidy_17() {
         end = 0;
     }
 }
-}   // namespace ns_std_vector_Tidy_17
+}   // namespace ns_std_vector_Tidy_Entitlements_Item
 
 // @f4 0x142672250
-namespace ns_std_vector_Xlen_14 {
-// std_vector_Xlen_14: a std::vector growth check that failed: throws length_error("vector<T> too long").
+namespace ns_std_vector_Xlen_Entitlements_Item {
+// std_vector_Xlen_Entitlements_Item: a std::vector growth check that failed: throws length_error("vector<T> too long").
 // src: the string in the executable; std::vector<T>::_Xlen in the Visual C++ 2012 library
 
-void std_vector_Xlen_14()
+void std_vector_Xlen_Entitlements_Item()
 {
     std::_Xlength_error("vector<T> too long");
 }
-}   // namespace ns_std_vector_Xlen_14
+}   // namespace ns_std_vector_Xlen_Entitlements_Item
 
 // @f4 0x142672420
-namespace ns_std_vector_push_back_bnet_Entitlements_Item {
+namespace ns_std_vector_push_back_Entitlements_Item {
 // src: PDB 1.10.155
 
 struct Item_142672420;
-void bnet_Entitlements_Item_ctor_bnet_Entitlements_Item(Item_142672420* dst, const Item_142672420* src);
+void bnet_Entitlements_Item_ctor(Item_142672420* dst, const Item_142672420* src);
 
 struct Item_142672420 {
     uint8_t unk00[0x518];
-    Item_142672420(const Item_142672420& o) { bnet_Entitlements_Item_ctor_bnet_Entitlements_Item(this, &o); }
+    Item_142672420(const Item_142672420& o) { bnet_Entitlements_Item_ctor(this, &o); }
 };
 
 struct bnet_Entitlements_Item_bnet_impl_StdAllocator_bnet_Entitlements_Item_Vector {
@@ -895,7 +1979,7 @@ void bnet_Entitlements_Item_bnet_impl_StdAllocator_bnet_Entitlements_Item_Vector
     }
     ++_Mylast;
 }
-}   // namespace ns_std_vector_push_back_bnet_Entitlements_Item
+}   // namespace ns_std_vector_push_back_Entitlements_Item
 
 // @f4 0x142b437a0
 namespace ns_init_std_Error_objects_int_System_object_19 {
@@ -909,27 +1993,27 @@ int init_std_Error_objects_int_System_object_2()
 }   // namespace ns_init_std_Error_objects_int_System_object_19
 
 // @f4 0x142b437b0
-namespace ns_init_std_num_put_id_38 {
-extern void* std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_19 {
+extern void* std_num_put_id_char;
 
-void init_std_num_put_id_38()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_19()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_38
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_19
 
 // @f4 0x142b437c0
-namespace ns_init_std_num_put_id_39 {
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_19 {
 struct Manager;
 
-extern Manager* std_num_put_id_2;
+extern Manager* std_num_put_id_wchar_t;
 
 // Static initializer: the global instance pointer starts out empty.
-void init_std_num_put_id_39()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_19()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_39
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_19
 
 // @f4 0x142b437d0
 namespace ns_init_std_Error_objects_int_Generic_object_17 {
@@ -971,24 +2055,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_20
 
 // @f4 0x142b43800
-namespace ns_init_std_num_put_id_40 {
-extern void* std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_20 {
+extern void* std_num_put_id_char;
 
-void init_std_num_put_id_40()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_20()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_40
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_20
 
 // @f4 0x142b43810
-namespace ns_init_std_num_put_id_41 {
-extern void* std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_20 {
+extern void* std_num_put_id_wchar_t;
 
-void init_std_num_put_id_41()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_20()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_41
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_20
 
 // @f4 0x142b43820
 namespace ns_init_std_Error_objects_int_Generic_object_18 {
@@ -1030,24 +2114,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_21
 
 // @f4 0x142b43850
-namespace ns_init_std_num_put_id_42 {
-extern void* std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_21 {
+extern void* std_num_put_id_char;
 
-void init_std_num_put_id_42()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_21()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_42
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_21
 
 // @f4 0x142b43860
-namespace ns_init_std_num_put_id_43 {
-extern uint64_t std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_21 {
+extern uint64_t std_num_put_id_wchar_t;
 
-void init_std_num_put_id_43()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_21()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_43
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_21
 
 // @f4 0x142b43870
 namespace ns_init_std_Error_objects_int_Generic_object_19 {
@@ -1089,24 +2173,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_22
 
 // @f4 0x142b438a0
-namespace ns_init_std_num_put_id_44 {
-extern uint64_t std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_22 {
+extern uint64_t std_num_put_id_char;
 
-void init_std_num_put_id_44()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_22()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_44
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_22
 
 // @f4 0x142b438b0
-namespace ns_init_std_num_put_id_45 {
-extern uint64_t std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_22 {
+extern uint64_t std_num_put_id_wchar_t;
 
-void init_std_num_put_id_45()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_22()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_45
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_22
 
 // @f4 0x142b438c0
 namespace ns_init_std_Error_objects_int_Generic_object_20 {
@@ -1148,24 +2232,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_23
 
 // @f4 0x142b438f0
-namespace ns_init_std_num_put_id_46 {
-extern uint64_t std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_23 {
+extern uint64_t std_num_put_id_char;
 
-void init_std_num_put_id_46()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_23()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_46
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_23
 
 // @f4 0x142b43900
-namespace ns_init_std_num_put_id_47 {
-extern uint64_t std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_23 {
+extern uint64_t std_num_put_id_wchar_t;
 
-void init_std_num_put_id_47()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_23()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_47
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_23
 
 // @f4 0x142b43910
 namespace ns_init_std_Error_objects_int_Generic_object_21 {
@@ -1205,24 +2289,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_24
 
 // @f4 0x142b43940
-namespace ns_init_std_num_put_id_48 {
-extern uint64_t std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_24 {
+extern uint64_t std_num_put_id_char;
 
-void init_std_num_put_id_48()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_24()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_48
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_24
 
 // @f4 0x142b43950
-namespace ns_init_std_num_put_id_49 {
-extern uint64_t std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_24 {
+extern uint64_t std_num_put_id_wchar_t;
 
-void init_std_num_put_id_49()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_24()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_49
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_24
 
 // @f4 0x142b43960
 namespace ns_init_std_Error_objects_int_Generic_object_22 {
@@ -1264,25 +2348,25 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_25
 
 // @f4 0x142b43990
-namespace ns_init_std_num_put_id_50 {
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_25 {
 struct RuntimeObject;
-extern RuntimeObject* std_num_put_id;
+extern RuntimeObject* std_num_put_id_char;
 
-void init_std_num_put_id_50() {
-    std_num_put_id = 0;
+void init_std_num_put_id_char_back_insert_iterator_basic_string_25() {
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_50
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_25
 
 // @f4 0x142b439a0
-namespace ns_init_std_num_put_id_51 {
-extern void* std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_25 {
+extern void* std_num_put_id_wchar_t;
 
 // Static initialiser: starts the pointer out null.
-void init_std_num_put_id_51()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_25()
 {
-    std_num_put_id_2 = NULL;
+    std_num_put_id_wchar_t = NULL;
 }
-}   // namespace ns_init_std_num_put_id_51
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_25
 
 // @f4 0x142b439b0
 namespace ns_init_DEG_10_BSEntitlement {
@@ -1504,24 +2588,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_26
 
 // @f4 0x142b43bc0
-namespace ns_init_std_num_put_id_52 {
-extern uint64_t std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_26 {
+extern uint64_t std_num_put_id_char;
 
-void init_std_num_put_id_52()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_26()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_52
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_26
 
 // @f4 0x142b43bd0
-namespace ns_init_std_num_put_id_53 {
-extern uint64_t std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_26 {
+extern uint64_t std_num_put_id_wchar_t;
 
-void init_std_num_put_id_53()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_26()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_53
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_26
 
 // @f4 0x142b43be0
 namespace ns_init_std_Error_objects_int_Generic_object_23 {
@@ -1563,25 +2647,25 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_27
 
 // @f4 0x142b43c10
-namespace ns_init_std_num_put_id_54 {
-extern void* std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_27 {
+extern void* std_num_put_id_char;
 
 // Clears a global pointer.
-void init_std_num_put_id_54()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_27()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_54
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_27
 
 // @f4 0x142b43c20
-namespace ns_init_std_num_put_id_55 {
-extern uint64_t std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_27 {
+extern uint64_t std_num_put_id_wchar_t;
 
-void init_std_num_put_id_55()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_27()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_55
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_27
 
 // @f4 0x142b43c30
 namespace ns_init_std_Error_objects_int_Generic_object_24 {
@@ -1623,24 +2707,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_28
 
 // @f4 0x142b43c60
-namespace ns_init_std_num_put_id_56 {
-extern uint64_t std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_28 {
+extern uint64_t std_num_put_id_char;
 
-void init_std_num_put_id_56()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_28()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_56
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_28
 
 // @f4 0x142b43c70
-namespace ns_init_std_num_put_id_57 {
-extern uint64_t std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_28 {
+extern uint64_t std_num_put_id_wchar_t;
 
-void init_std_num_put_id_57()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_28()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_57
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_28
 
 // @f4 0x142b43c80
 namespace ns_init_std_Error_objects_int_Generic_object_25 {
@@ -1682,24 +2766,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_29
 
 // @f4 0x142b43cb0
-namespace ns_init_std_num_put_id_58 {
-extern uint64_t std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_29 {
+extern uint64_t std_num_put_id_char;
 
-void init_std_num_put_id_58()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_29()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_58
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_29
 
 // @f4 0x142b43cc0
-namespace ns_init_std_num_put_id_59 {
-extern uint64_t std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_29 {
+extern uint64_t std_num_put_id_wchar_t;
 
-void init_std_num_put_id_59()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_29()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_59
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_29
 
 // @f4 0x142b43cd0
 namespace ns_init_std_Error_objects_int_Generic_object_26 {
@@ -1741,24 +2825,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_30
 
 // @f4 0x142b43d00
-namespace ns_init_std_num_put_id_60 {
-extern uint64_t std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_30 {
+extern uint64_t std_num_put_id_char;
 
-void init_std_num_put_id_60()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_30()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_60
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_30
 
 // @f4 0x142b43d10
-namespace ns_init_std_num_put_id_61 {
-extern uint64_t std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_30 {
+extern uint64_t std_num_put_id_wchar_t;
 
-void init_std_num_put_id_61()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_30()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_61
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_30
 
 // @f4 0x142b43d20
 namespace ns_init_std_Error_objects_int_Generic_object_27 {
@@ -1800,24 +2884,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_31
 
 // @f4 0x142b43d50
-namespace ns_init_std_num_put_id_62 {
-extern uint64_t std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_31 {
+extern uint64_t std_num_put_id_char;
 
-void init_std_num_put_id_62()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_31()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_62
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_31
 
 // @f4 0x142b43d60
-namespace ns_init_std_num_put_id_63 {
-extern uint64_t std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_31 {
+extern uint64_t std_num_put_id_wchar_t;
 
-void init_std_num_put_id_63()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_31()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_63
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_31
 
 // @f4 0x142b43d70
 namespace ns_init_std_Error_objects_int_Generic_object_28 {
@@ -1859,24 +2943,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_32
 
 // @f4 0x142b43da0
-namespace ns_init_std_num_put_id_64 {
-extern uint64_t std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_32 {
+extern uint64_t std_num_put_id_char;
 
-void init_std_num_put_id_64()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_32()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_64
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_32
 
 // @f4 0x142b43db0
-namespace ns_init_std_num_put_id_65 {
-extern uint64_t std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_32 {
+extern uint64_t std_num_put_id_wchar_t;
 
-void init_std_num_put_id_65()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_32()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_65
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_32
 
 // @f4 0x142b43dc0
 namespace ns_init_std_Error_objects_int_Generic_object_29 {
@@ -1918,21 +3002,21 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_33
 
 // @f4 0x142b43df0
-namespace ns_init_std_num_put_id_66 {
-extern uint64_t std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_33 {
+extern uint64_t std_num_put_id_char;
 
-void init_std_num_put_id_66()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_33()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_66
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_33
 
 // @f4 0x142b43e00
-namespace ns_init_std_num_put_id_67 {
-extern uint64_t std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_33 {
+extern uint64_t std_num_put_id_wchar_t;
 
-void init_std_num_put_id_67() { std_num_put_id_2 = 0; }
-}   // namespace ns_init_std_num_put_id_67
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_33() { std_num_put_id_wchar_t = 0; }
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_33
 
 // @f4 0x142b43e10
 namespace ns_init_std_Error_objects_int_Generic_object_30 {
@@ -1974,24 +3058,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_34
 
 // @f4 0x142b43e40
-namespace ns_init_std_num_put_id_68 {
-extern uint64_t std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_34 {
+extern uint64_t std_num_put_id_char;
 
-void init_std_num_put_id_68()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_34()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_68
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_34
 
 // @f4 0x142b43e50
-namespace ns_init_std_num_put_id_69 {
-extern uint64_t std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_34 {
+extern uint64_t std_num_put_id_wchar_t;
 
-void init_std_num_put_id_69()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_34()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_69
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_34
 
 // @f4 0x142b43e60
 namespace ns_init_std_Error_objects_int_Generic_object_31 {
@@ -2033,24 +3117,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_35
 
 // @f4 0x142b43e90
-namespace ns_init_std_num_put_id_70 {
-extern uint64_t std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_35 {
+extern uint64_t std_num_put_id_char;
 
-void init_std_num_put_id_70()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_35()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_70
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_35
 
 // @f4 0x142b43ea0
-namespace ns_init_std_num_put_id_71 {
-extern uint64_t std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_35 {
+extern uint64_t std_num_put_id_wchar_t;
 
-void init_std_num_put_id_71()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_35()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_71
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_35
 
 // @f4 0x142b43eb0
 namespace ns_init_std_Error_objects_int_Generic_object_32 {
@@ -2092,24 +3176,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_36
 
 // @f4 0x142b43ee0
-namespace ns_init_std_num_put_id_72 {
-extern uint64_t std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_36 {
+extern uint64_t std_num_put_id_char;
 
-void init_std_num_put_id_72()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_36()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_72
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_36
 
 // @f4 0x142b43ef0
-namespace ns_init_std_num_put_id_73 {
-extern uint64_t std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_36 {
+extern uint64_t std_num_put_id_wchar_t;
 
-void init_std_num_put_id_73()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_36()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_73
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_36
 
 // @f4 0x142b43f00
 namespace ns_init_std_Error_objects_int_Generic_object_33 {
@@ -2151,24 +3235,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_37
 
 // @f4 0x142b43f30
-namespace ns_init_std_num_put_id_74 {
-extern uint64_t std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_37 {
+extern uint64_t std_num_put_id_char;
 
-void init_std_num_put_id_74()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_37()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_74
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_37
 
 // @f4 0x142b43f40
-namespace ns_init_std_num_put_id_75 {
-extern uint64_t std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_37 {
+extern uint64_t std_num_put_id_wchar_t;
 
-void init_std_num_put_id_75()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_37()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_75
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_37
 
 // @f4 0x142b43f50
 namespace ns_init_std_Error_objects_int_Generic_object_34 {
@@ -2210,24 +3294,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_38
 
 // @f4 0x142b43f80
-namespace ns_init_std_num_put_id_76 {
-extern uint64_t std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_38 {
+extern uint64_t std_num_put_id_char;
 
-void init_std_num_put_id_76()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_38()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_76
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_38
 
 // @f4 0x142b43f90
-namespace ns_init_std_num_put_id_77 {
-extern uint64_t std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_38 {
+extern uint64_t std_num_put_id_wchar_t;
 
-void init_std_num_put_id_77()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_38()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_77
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_38
 
 // @f4 0x142b43fa0
 namespace ns_init_std_Error_objects_int_Generic_object_35 {
@@ -2269,24 +3353,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_39
 
 // @f4 0x142b43fd0
-namespace ns_init_std_num_put_id_78 {
-extern uint64_t std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_39 {
+extern uint64_t std_num_put_id_char;
 
-void init_std_num_put_id_78()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_39()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_78
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_39
 
 // @f4 0x142b43fe0
-namespace ns_init_std_num_put_id_79 {
-extern uint64_t std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_39 {
+extern uint64_t std_num_put_id_wchar_t;
 
-void init_std_num_put_id_79()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_39()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_79
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_39
 
 // @f4 0x142b43ff0
 namespace ns_init_std_Error_objects_int_Generic_object_36 {
@@ -2328,24 +3412,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_40
 
 // @f4 0x142b44020
-namespace ns_init_std_num_put_id_80 {
-extern uint64_t std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_40 {
+extern uint64_t std_num_put_id_char;
 
-void init_std_num_put_id_80()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_40()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_80
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_40
 
 // @f4 0x142b44030
-namespace ns_init_std_num_put_id_81 {
-extern uint64_t std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_40 {
+extern uint64_t std_num_put_id_wchar_t;
 
-void init_std_num_put_id_81()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_40()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_81
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_40
 
 // @f4 0x142b44040
 namespace ns_init_std_Error_objects_int_Generic_object_37 {
@@ -2387,24 +3471,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_41
 
 // @f4 0x142b44070
-namespace ns_init_std_num_put_id_82 {
-extern uint64_t std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_41 {
+extern uint64_t std_num_put_id_char;
 
-void init_std_num_put_id_82()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_41()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_82
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_41
 
 // @f4 0x142b44080
-namespace ns_init_std_num_put_id_83 {
-extern uint64_t std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_41 {
+extern uint64_t std_num_put_id_wchar_t;
 
-void init_std_num_put_id_83()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_41()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_83
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_41
 
 // @f4 0x142b44090
 namespace ns_init_std_Error_objects_int_Generic_object_38 {
@@ -2446,24 +3530,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_42
 
 // @f4 0x142b440c0
-namespace ns_init_std_num_put_id_84 {
-extern uint64_t std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_42 {
+extern uint64_t std_num_put_id_char;
 
-void init_std_num_put_id_84()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_42()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_84
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_42
 
 // @f4 0x142b440d0
-namespace ns_init_std_num_put_id_85 {
-extern uint64_t std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_42 {
+extern uint64_t std_num_put_id_wchar_t;
 
-void init_std_num_put_id_85()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_42()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_85
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_42
 
 // @f4 0x142b440e0
 namespace ns_init_std_Error_objects_int_Generic_object_39 {
@@ -2505,24 +3589,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_43
 
 // @f4 0x142b44110
-namespace ns_init_std_num_put_id_86 {
-extern uint64_t std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_43 {
+extern uint64_t std_num_put_id_char;
 
-void init_std_num_put_id_86()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_43()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_86
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_43
 
 // @f4 0x142b44120
-namespace ns_init_std_num_put_id_87 {
-extern uint64_t std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_43 {
+extern uint64_t std_num_put_id_wchar_t;
 
-void init_std_num_put_id_87()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_43()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_87
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_43
 
 // @f4 0x142b44130
 namespace ns_init_std_Error_objects_int_Generic_object_40 {
@@ -2564,24 +3648,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_44
 
 // @f4 0x142b44160
-namespace ns_init_std_num_put_id_88 {
-extern uint64_t std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_44 {
+extern uint64_t std_num_put_id_char;
 
-void init_std_num_put_id_88()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_44()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_88
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_44
 
 // @f4 0x142b44170
-namespace ns_init_std_num_put_id_89 {
-extern void* std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_44 {
+extern void* std_num_put_id_wchar_t;
 
-void init_std_num_put_id_89()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_44()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_89
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_44
 
 // @f4 0x142b44180
 namespace ns_init_std_Error_objects_int_Generic_object_41 {
@@ -2623,24 +3707,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_45
 
 // @f4 0x142b441b0
-namespace ns_init_std_num_put_id_90 {
-extern void* std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_45 {
+extern void* std_num_put_id_char;
 
-void init_std_num_put_id_90()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_45()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_90
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_45
 
 // @f4 0x142b441c0
-namespace ns_init_std_num_put_id_91 {
-extern void* std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_45 {
+extern void* std_num_put_id_wchar_t;
 
-void init_std_num_put_id_91()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_45()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_91
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_45
 
 // @f4 0x142b441d0
 namespace ns_init_std_Error_objects_int_Generic_object_42 {
@@ -2682,24 +3766,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_46
 
 // @f4 0x142b44200
-namespace ns_init_std_num_put_id_92 {
-extern void* std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_46 {
+extern void* std_num_put_id_char;
 
-void init_std_num_put_id_92()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_46()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_92
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_46
 
 // @f4 0x142b44210
-namespace ns_init_std_num_put_id_93 {
-extern void* std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_46 {
+extern void* std_num_put_id_wchar_t;
 
-void init_std_num_put_id_93()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_46()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_93
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_46
 
 // @f4 0x142b44220
 namespace ns_init_std_Error_objects_int_Generic_object_43 {
@@ -2741,24 +3825,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_47
 
 // @f4 0x142b44250
-namespace ns_init_std_num_put_id_94 {
-extern void* std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_47 {
+extern void* std_num_put_id_char;
 
-void init_std_num_put_id_94()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_47()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_94
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_47
 
 // @f4 0x142b44260
-namespace ns_init_std_num_put_id_95 {
-extern void* std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_47 {
+extern void* std_num_put_id_wchar_t;
 
-void init_std_num_put_id_95()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_47()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_95
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_47
 
 // @f4 0x142b44270
 namespace ns_init_std_Error_objects_int_Generic_object_44 {
@@ -2800,24 +3884,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_48
 
 // @f4 0x142b442a0
-namespace ns_init_std_num_put_id_96 {
-extern void* std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_48 {
+extern void* std_num_put_id_char;
 
-void init_std_num_put_id_96()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_48()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_96
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_48
 
 // @f4 0x142b442b0
-namespace ns_init_std_num_put_id_97 {
-extern void* std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_48 {
+extern void* std_num_put_id_wchar_t;
 
-void init_std_num_put_id_97()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_48()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_97
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_48
 
 // @f4 0x142b442c0
 namespace ns_init_std_Error_objects_int_Generic_object_45 {
@@ -2859,24 +3943,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_49
 
 // @f4 0x142b442f0
-namespace ns_init_std_num_put_id_98 {
-extern void* std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_49 {
+extern void* std_num_put_id_char;
 
-void init_std_num_put_id_98()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_49()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_98
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_49
 
 // @f4 0x142b44300
-namespace ns_init_std_num_put_id_99 {
-extern void* std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_49 {
+extern void* std_num_put_id_wchar_t;
 
-void init_std_num_put_id_99()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_49()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_99
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_49
 
 // @f4 0x142b44310
 namespace ns_init_std_Error_objects_int_Generic_object_46 {
@@ -2918,24 +4002,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_50
 
 // @f4 0x142b44340
-namespace ns_init_std_num_put_id_100 {
-extern void* std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_50 {
+extern void* std_num_put_id_char;
 
-void init_std_num_put_id_100()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_50()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_100
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_50
 
 // @f4 0x142b44350
-namespace ns_init_std_num_put_id_101 {
-extern void* std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_50 {
+extern void* std_num_put_id_wchar_t;
 
-void init_std_num_put_id_101()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_50()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_101
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_50
 
 // @f4 0x142b44360
 namespace ns_init_std_Error_objects_int_Generic_object_47 {
@@ -2977,24 +4061,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_51
 
 // @f4 0x142b44390
-namespace ns_init_std_num_put_id_102 {
-extern void* std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_51 {
+extern void* std_num_put_id_char;
 
-void init_std_num_put_id_102()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_51()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_102
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_51
 
 // @f4 0x142b443a0
-namespace ns_init_std_num_put_id_103 {
-extern void* std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_51 {
+extern void* std_num_put_id_wchar_t;
 
-void init_std_num_put_id_103()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_51()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_103
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_51
 
 // @f4 0x142b443b0
 namespace ns_init_std_Error_objects_int_Generic_object_48 {
@@ -3036,24 +4120,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_52
 
 // @f4 0x142b443e0
-namespace ns_init_std_num_put_id_104 {
-extern void* std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_52 {
+extern void* std_num_put_id_char;
 
-void init_std_num_put_id_104()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_52()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_104
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_52
 
 // @f4 0x142b443f0
-namespace ns_init_std_num_put_id_105 {
-extern void* std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_52 {
+extern void* std_num_put_id_wchar_t;
 
-void init_std_num_put_id_105()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_52()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_105
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_52
 
 // @f4 0x142b44400
 namespace ns_init_std_Error_objects_int_Generic_object_49 {
@@ -3095,24 +4179,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_53
 
 // @f4 0x142b44430
-namespace ns_init_std_num_put_id_106 {
-extern void* std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_53 {
+extern void* std_num_put_id_char;
 
-void init_std_num_put_id_106()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_53()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_106
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_53
 
 // @f4 0x142b44440
-namespace ns_init_std_num_put_id_107 {
-extern void* std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_53 {
+extern void* std_num_put_id_wchar_t;
 
-void init_std_num_put_id_107()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_53()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_107
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_53
 
 // @f4 0x142b44450
 namespace ns_init_std_Error_objects_int_Generic_object_50 {
@@ -3154,24 +4238,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_54
 
 // @f4 0x142b44480
-namespace ns_init_std_num_put_id_108 {
-extern void* std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_54 {
+extern void* std_num_put_id_char;
 
-void init_std_num_put_id_108()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_54()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_108
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_54
 
 // @f4 0x142b44490
-namespace ns_init_std_num_put_id_109 {
-extern void* std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_54 {
+extern void* std_num_put_id_wchar_t;
 
-void init_std_num_put_id_109()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_54()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_109
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_54
 
 // @f4 0x142b444a0
 namespace ns_init_std_Error_objects_int_Generic_object_51 {
@@ -3213,24 +4297,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_55
 
 // @f4 0x142b444d0
-namespace ns_init_std_num_put_id_110 {
-extern void* std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_55 {
+extern void* std_num_put_id_char;
 
-void init_std_num_put_id_110()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_55()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_110
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_55
 
 // @f4 0x142b444e0
-namespace ns_init_std_num_put_id_111 {
-extern void* std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_55 {
+extern void* std_num_put_id_wchar_t;
 
-void init_std_num_put_id_111()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_55()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_111
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_55
 
 // @f4 0x142b444f0
 namespace ns_init_std_Error_objects_int_Generic_object_52 {
@@ -3272,24 +4356,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_56
 
 // @f4 0x142b44520
-namespace ns_init_std_num_put_id_112 {
-extern void* std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_56 {
+extern void* std_num_put_id_char;
 
-void init_std_num_put_id_112()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_56()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_112
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_56
 
 // @f4 0x142b44530
-namespace ns_init_std_num_put_id_113 {
-extern void* std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_56 {
+extern void* std_num_put_id_wchar_t;
 
-void init_std_num_put_id_113()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_56()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_113
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_56
 
 // @f4 0x142b44540
 namespace ns_init_std_Error_objects_int_Generic_object_53 {
@@ -3331,24 +4415,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_57
 
 // @f4 0x142b44570
-namespace ns_init_std_num_put_id_114 {
-extern void* std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_57 {
+extern void* std_num_put_id_char;
 
-void init_std_num_put_id_114()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_57()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_114
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_57
 
 // @f4 0x142b44580
-namespace ns_init_std_num_put_id_115 {
-extern void* std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_57 {
+extern void* std_num_put_id_wchar_t;
 
-void init_std_num_put_id_115()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_57()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_115
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_57
 
 // @f4 0x142b44590
 namespace ns_init_std_Error_objects_int_Generic_object_54 {
@@ -3390,24 +4474,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_58
 
 // @f4 0x142b445c0
-namespace ns_init_std_num_put_id_116 {
-extern void* std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_58 {
+extern void* std_num_put_id_char;
 
-void init_std_num_put_id_116()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_58()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_116
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_58
 
 // @f4 0x142b445d0
-namespace ns_init_std_num_put_id_117 {
-extern void* std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_58 {
+extern void* std_num_put_id_wchar_t;
 
-void init_std_num_put_id_117()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_58()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_117
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_58
 
 // @f4 0x142b445e0
 namespace ns_init_std_Error_objects_int_Generic_object_55 {
@@ -3449,24 +4533,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_59
 
 // @f4 0x142b44610
-namespace ns_init_std_num_put_id_118 {
-extern void* std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_59 {
+extern void* std_num_put_id_char;
 
-void init_std_num_put_id_118()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_59()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_118
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_59
 
 // @f4 0x142b44620
-namespace ns_init_std_num_put_id_119 {
-extern void* std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_59 {
+extern void* std_num_put_id_wchar_t;
 
-void init_std_num_put_id_119()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_59()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_119
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_59
 
 // @f4 0x142b44630
 namespace ns_init_std_Error_objects_int_Generic_object_56 {
@@ -3508,24 +4592,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_60
 
 // @f4 0x142b44660
-namespace ns_init_std_num_put_id_120 {
-extern void* std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_60 {
+extern void* std_num_put_id_char;
 
-void init_std_num_put_id_120()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_60()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_120
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_60
 
 // @f4 0x142b44670
-namespace ns_init_std_num_put_id_121 {
-extern void* std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_60 {
+extern void* std_num_put_id_wchar_t;
 
-void init_std_num_put_id_121()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_60()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_121
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_60
 
 // @f4 0x142b44680
 namespace ns_init_std_Error_objects_int_Generic_object_57 {
@@ -3567,24 +4651,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_61
 
 // @f4 0x142b446b0
-namespace ns_init_std_num_put_id_122 {
-extern void* std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_61 {
+extern void* std_num_put_id_char;
 
-void init_std_num_put_id_122()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_61()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_122
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_61
 
 // @f4 0x142b446c0
-namespace ns_init_std_num_put_id_123 {
-extern void* std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_61 {
+extern void* std_num_put_id_wchar_t;
 
-void init_std_num_put_id_123()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_61()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_123
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_61
 
 // @f4 0x142b446d0
 namespace ns_init_std_Error_objects_int_Generic_object_58 {
@@ -3626,24 +4710,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_62
 
 // @f4 0x142b44700
-namespace ns_init_std_num_put_id_124 {
-extern void* std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_62 {
+extern void* std_num_put_id_char;
 
-void init_std_num_put_id_124()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_62()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_124
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_62
 
 // @f4 0x142b44710
-namespace ns_init_std_num_put_id_125 {
-extern void* std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_62 {
+extern void* std_num_put_id_wchar_t;
 
-void init_std_num_put_id_125()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_62()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_125
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_62
 
 // @f4 0x142b44720
 namespace ns_init_std_Error_objects_int_Generic_object_59 {
@@ -3685,24 +4769,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_63
 
 // @f4 0x142b44750
-namespace ns_init_std_num_put_id_126 {
-extern void* std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_63 {
+extern void* std_num_put_id_char;
 
-void init_std_num_put_id_126()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_63()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_126
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_63
 
 // @f4 0x142b44760
-namespace ns_init_std_num_put_id_127 {
-extern void* std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_63 {
+extern void* std_num_put_id_wchar_t;
 
-void init_std_num_put_id_127()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_63()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_127
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_63
 
 // @f4 0x142b44770
 namespace ns_init_std_Error_objects_int_Generic_object_60 {
@@ -3744,24 +4828,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_64
 
 // @f4 0x142b447a0
-namespace ns_init_std_num_put_id_128 {
-extern void* std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_64 {
+extern void* std_num_put_id_char;
 
-void init_std_num_put_id_128()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_64()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_128
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_64
 
 // @f4 0x142b447b0
-namespace ns_init_std_num_put_id_129 {
-extern void* std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_64 {
+extern void* std_num_put_id_wchar_t;
 
-void init_std_num_put_id_129()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_64()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_129
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_64
 
 // @f4 0x142b447c0
 namespace ns_init_std_Error_objects_int_Generic_object_61 {
@@ -3803,24 +4887,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_65
 
 // @f4 0x142b447f0
-namespace ns_init_std_num_put_id_130 {
-extern void* std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_65 {
+extern void* std_num_put_id_char;
 
-void init_std_num_put_id_130()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_65()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_130
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_65
 
 // @f4 0x142b44800
-namespace ns_init_std_num_put_id_131 {
-extern void* std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_65 {
+extern void* std_num_put_id_wchar_t;
 
-void init_std_num_put_id_131()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_65()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_131
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_65
 
 // @f4 0x142b44810
 namespace ns_init_std_Error_objects_int_Generic_object_62 {
@@ -3862,24 +4946,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_66
 
 // @f4 0x142b44840
-namespace ns_init_std_num_put_id_132 {
-extern void* std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_66 {
+extern void* std_num_put_id_char;
 
-void init_std_num_put_id_132()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_66()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_132
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_66
 
 // @f4 0x142b44850
-namespace ns_init_std_num_put_id_133 {
-extern void* std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_66 {
+extern void* std_num_put_id_wchar_t;
 
-void init_std_num_put_id_133()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_66()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_133
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_66
 
 // @f4 0x142b44860
 namespace ns_init_std_Error_objects_int_Generic_object_63 {
@@ -3921,24 +5005,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_67
 
 // @f4 0x142b44890
-namespace ns_init_std_num_put_id_134 {
-extern void* std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_67 {
+extern void* std_num_put_id_char;
 
-void init_std_num_put_id_134()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_67()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_134
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_67
 
 // @f4 0x142b448a0
-namespace ns_init_std_num_put_id_135 {
-extern void* std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_67 {
+extern void* std_num_put_id_wchar_t;
 
-void init_std_num_put_id_135()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_67()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_135
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_67
 
 // @f4 0x142b448b0
 namespace ns_init_std_Error_objects_int_Generic_object_64 {
@@ -3980,24 +5064,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_68
 
 // @f4 0x142b448e0
-namespace ns_init_std_num_put_id_136 {
-extern void* std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_68 {
+extern void* std_num_put_id_char;
 
-void init_std_num_put_id_136()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_68()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_136
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_68
 
 // @f4 0x142b448f0
-namespace ns_init_std_num_put_id_137 {
-extern void* std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_68 {
+extern void* std_num_put_id_wchar_t;
 
-void init_std_num_put_id_137()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_68()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_137
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_68
 
 // @f4 0x142b44900
 namespace ns_init_std_Error_objects_int_Generic_object_65 {
@@ -4039,24 +5123,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_69
 
 // @f4 0x142b44930
-namespace ns_init_std_num_put_id_138 {
-extern void* std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_69 {
+extern void* std_num_put_id_char;
 
-void init_std_num_put_id_138()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_69()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_138
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_69
 
 // @f4 0x142b44940
-namespace ns_init_std_num_put_id_139 {
-extern void* std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_69 {
+extern void* std_num_put_id_wchar_t;
 
-void init_std_num_put_id_139()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_69()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_139
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_69
 
 // @f4 0x142b44950
 namespace ns_init_std_Error_objects_int_Generic_object_66 {
@@ -4098,24 +5182,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_70
 
 // @f4 0x142b44980
-namespace ns_init_std_num_put_id_140 {
-extern void* std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_70 {
+extern void* std_num_put_id_char;
 
-void init_std_num_put_id_140()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_70()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_140
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_70
 
 // @f4 0x142b44990
-namespace ns_init_std_num_put_id_141 {
-extern void* std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_70 {
+extern void* std_num_put_id_wchar_t;
 
-void init_std_num_put_id_141()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_70()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_141
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_70
 
 // @f4 0x142b449a0
 namespace ns_init_std_Error_objects_int_Generic_object_67 {
@@ -4157,24 +5241,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_71
 
 // @f4 0x142b449d0
-namespace ns_init_std_num_put_id_142 {
-extern void* std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_71 {
+extern void* std_num_put_id_char;
 
-void init_std_num_put_id_142()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_71()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_142
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_71
 
 // @f4 0x142b449e0
-namespace ns_init_std_num_put_id_143 {
-extern void* std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_71 {
+extern void* std_num_put_id_wchar_t;
 
-void init_std_num_put_id_143()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_71()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_143
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_71
 
 // @f4 0x142b449f0
 namespace ns_init_std_Error_objects_int_Generic_object_68 {
@@ -4216,24 +5300,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_72
 
 // @f4 0x142b44a20
-namespace ns_init_std_num_put_id_144 {
-extern void* std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_72 {
+extern void* std_num_put_id_char;
 
-void init_std_num_put_id_144()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_72()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_144
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_72
 
 // @f4 0x142b44a30
-namespace ns_init_std_num_put_id_145 {
-extern void* std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_72 {
+extern void* std_num_put_id_wchar_t;
 
-void init_std_num_put_id_145()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_72()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_145
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_72
 
 // @f4 0x142b44a40
 namespace ns_init_std_Error_objects_int_Generic_object_69 {
@@ -4275,24 +5359,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_73
 
 // @f4 0x142b44a70
-namespace ns_init_std_num_put_id_146 {
-extern void* std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_73 {
+extern void* std_num_put_id_char;
 
-void init_std_num_put_id_146()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_73()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_146
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_73
 
 // @f4 0x142b44a80
-namespace ns_init_std_num_put_id_147 {
-extern uint64_t std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_73 {
+extern uint64_t std_num_put_id_wchar_t;
 
-void init_std_num_put_id_147()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_73()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_147
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_73
 
 // @f4 0x142b44a90
 namespace ns_init_std_Error_objects_int_Generic_object_70 {
@@ -4334,24 +5418,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_74
 
 // @f4 0x142b44ac0
-namespace ns_init_std_num_put_id_148 {
-extern uint64_t std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_74 {
+extern uint64_t std_num_put_id_char;
 
-void init_std_num_put_id_148()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_74()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_148
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_74
 
 // @f4 0x142b44ad0
-namespace ns_init_std_num_put_id_149 {
-extern uint64_t std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_74 {
+extern uint64_t std_num_put_id_wchar_t;
 
-void init_std_num_put_id_149()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_74()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_149
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_74
 
 // @f4 0x142b44ae0
 namespace ns_init_std_Error_objects_int_Generic_object_71 {
@@ -4393,24 +5477,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_75
 
 // @f4 0x142b44b10
-namespace ns_init_std_num_put_id_150 {
-extern uint64_t std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_75 {
+extern uint64_t std_num_put_id_char;
 
-void init_std_num_put_id_150()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_75()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_150
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_75
 
 // @f4 0x142b44b20
-namespace ns_init_std_num_put_id_151 {
-extern uint64_t std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_75 {
+extern uint64_t std_num_put_id_wchar_t;
 
-void init_std_num_put_id_151()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_75()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_151
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_75
 
 // @f4 0x142b44b30
 namespace ns_init_std_Error_objects_int_Generic_object_72 {
@@ -4452,24 +5536,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_76
 
 // @f4 0x142b44b60
-namespace ns_init_std_num_put_id_152 {
-extern uint64_t std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_76 {
+extern uint64_t std_num_put_id_char;
 
-void init_std_num_put_id_152()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_76()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_152
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_76
 
 // @f4 0x142b44b70
-namespace ns_init_std_num_put_id_153 {
-extern uint64_t std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_76 {
+extern uint64_t std_num_put_id_wchar_t;
 
-void init_std_num_put_id_153()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_76()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_153
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_76
 
 // @f4 0x142b44b80
 namespace ns_init_std_Error_objects_int_Generic_object_73 {
@@ -4550,24 +5634,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_78
 
 // @f4 0x142b44be0
-namespace ns_init_std_num_put_id_154 {
-extern uint64_t std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_77 {
+extern uint64_t std_num_put_id_char;
 
-void init_std_num_put_id_154()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_77()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_154
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_77
 
 // @f4 0x142b44bf0
-namespace ns_init_std_num_put_id_155 {
-extern uint64_t std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_77 {
+extern uint64_t std_num_put_id_wchar_t;
 
-void init_std_num_put_id_155()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_77()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_155
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_77
 
 // @f4 0x142b44c00
 namespace ns_init_std_Error_objects_int_Generic_object_75 {
@@ -4609,24 +5693,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_79
 
 // @f4 0x142b44c30
-namespace ns_init_std_num_put_id_156 {
-extern uint64_t std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_78 {
+extern uint64_t std_num_put_id_char;
 
-void init_std_num_put_id_156()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_78()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_156
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_78
 
 // @f4 0x142b44c40
-namespace ns_init_std_num_put_id_157 {
-extern uint64_t std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_78 {
+extern uint64_t std_num_put_id_wchar_t;
 
-void init_std_num_put_id_157()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_78()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_157
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_78
 
 // @f4 0x142b44c50
 namespace ns_init_std_Error_objects_int_Generic_object_76 {
@@ -4668,24 +5752,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_80
 
 // @f4 0x142b44c80
-namespace ns_init_std_num_put_id_158 {
-extern uint64_t std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_79 {
+extern uint64_t std_num_put_id_char;
 
-void init_std_num_put_id_158()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_79()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_158
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_79
 
 // @f4 0x142b44c90
-namespace ns_init_std_num_put_id_159 {
-extern uint64_t std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_79 {
+extern uint64_t std_num_put_id_wchar_t;
 
-void init_std_num_put_id_159()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_79()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_159
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_79
 
 // @f4 0x142b44ca0
 namespace ns_init_std_Error_objects_int_Generic_object_77 {
@@ -4727,24 +5811,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_81
 
 // @f4 0x142b44cd0
-namespace ns_init_std_num_put_id_160 {
-extern uint64_t std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_80 {
+extern uint64_t std_num_put_id_char;
 
-void init_std_num_put_id_160()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_80()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_160
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_80
 
 // @f4 0x142b44ce0
-namespace ns_init_std_num_put_id_161 {
-extern uint64_t std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_80 {
+extern uint64_t std_num_put_id_wchar_t;
 
-void init_std_num_put_id_161()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_80()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_161
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_80
 
 // @f4 0x142b44cf0
 namespace ns_init_std_Error_objects_int_Generic_object_78 {
@@ -4786,24 +5870,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_82
 
 // @f4 0x142b44d20
-namespace ns_init_std_num_put_id_162 {
-extern uint64_t std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_81 {
+extern uint64_t std_num_put_id_char;
 
-void init_std_num_put_id_162()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_81()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_162
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_81
 
 // @f4 0x142b44d30
-namespace ns_init_std_num_put_id_163 {
-extern uint64_t std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_81 {
+extern uint64_t std_num_put_id_wchar_t;
 
-void init_std_num_put_id_163()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_81()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_163
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_81
 
 // @f4 0x142b44d40
 namespace ns_init_std_Error_objects_int_Generic_object_79 {
@@ -4845,24 +5929,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_83
 
 // @f4 0x142b44d70
-namespace ns_init_std_num_put_id_164 {
-extern uint64_t std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_82 {
+extern uint64_t std_num_put_id_char;
 
-void init_std_num_put_id_164()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_82()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_164
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_82
 
 // @f4 0x142b44d80
-namespace ns_init_std_num_put_id_165 {
-extern uint64_t std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_82 {
+extern uint64_t std_num_put_id_wchar_t;
 
-void init_std_num_put_id_165()
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_82()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_165
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_82
 
 // @f4 0x142b44d90
 namespace ns_init_std_Error_objects_int_Generic_object_80 {
@@ -4904,21 +5988,21 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_84
 
 // @f4 0x142b44dc0
-namespace ns_init_std_num_put_id_166 {
-extern uint64_t std_num_put_id;
+namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_83 {
+extern uint64_t std_num_put_id_char;
 
-void init_std_num_put_id_166()
+void init_std_num_put_id_char_back_insert_iterator_basic_string_83()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_166
+}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_83
 
 // @f4 0x142b44dd0
-namespace ns_init_std_num_put_id_167 {
-extern uint64_t std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_83 {
+extern uint64_t std_num_put_id_wchar_t;
 
-void init_std_num_put_id_167() { std_num_put_id_2 = 0; }
-}   // namespace ns_init_std_num_put_id_167
+void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_83() { std_num_put_id_wchar_t = 0; }
+}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_83
 
 // @f4 0x142b44de0
 namespace ns_init_std_Error_objects_int_Generic_object_81 {
@@ -4945,329 +6029,3 @@ int RegisterExitDestructor_std_Iostream_error_category()
     return atexit_atonexit(atexit_std_Error_objects_int_Iostream_object_81);
 }
 }   // namespace ns_init_std_Error_objects_int_Iostream_object_81
-
-// @f4 0x142b44e00
-namespace ns_init_std_Error_objects_int_System_object_85 {
-void atexit_std_Error_objects_int_System_object_86();
-int atexit_atonexit(void (*fn)());
-
-// src: RTTI (the destroyed object std_Error_objects_int_System_object is statically initialised with the std::_System_error_category vtable)
-// Registers the exit-time destructor of that std::_System_error_category object (this unit's copy of the registration).
-int RegisterExitDestructor_std_System_error_category()
-{
-    return atexit_atonexit(atexit_std_Error_objects_int_System_object_86);
-}
-}   // namespace ns_init_std_Error_objects_int_System_object_85
-
-// @f4 0x142b44e10
-namespace ns_init_std_num_put_id_168 {
-extern uint64_t std_num_put_id;
-
-void init_std_num_put_id_168()
-{
-    std_num_put_id = 0;
-}
-}   // namespace ns_init_std_num_put_id_168
-
-// @f4 0x142b44e20
-namespace ns_init_std_num_put_id_169 {
-extern uint64_t std_num_put_id_2;
-
-void init_std_num_put_id_169()
-{
-    std_num_put_id_2 = 0;
-}
-}   // namespace ns_init_std_num_put_id_169
-
-// @f4 0x142b44e30
-namespace ns_init_std_Error_objects_int_Generic_object_82 {
-void atexit_std_Error_objects_int_Generic_object_82();
-int atexit_atonexit(void (*fn)());
-
-// src: RTTI (the destroyed object std_Error_objects_int_Generic_object is statically initialised with the std::_Generic_error_category vtable)
-// Registers the exit-time destructor of that std::_Generic_error_category object (this unit's copy of the registration).
-int RegisterExitDestructor_std_Generic_error_category()
-{
-    return atexit_atonexit(atexit_std_Error_objects_int_Generic_object_82);
-}
-}   // namespace ns_init_std_Error_objects_int_Generic_object_82
-
-// @f4 0x142b44e40
-namespace ns_init_std_Error_objects_int_Iostream_object_82 {
-void atexit_std_Error_objects_int_Iostream_object_82();
-int atexit_atonexit(void (*fn)());
-
-// src: RTTI (the destroyed object std_Error_objects_int_Iostream_object is statically initialised with the std::_Iostream_error_category vtable)
-// Registers the exit-time destructor of that std::_Iostream_error_category object (this unit's copy of the registration).
-int RegisterExitDestructor_std_Iostream_error_category()
-{
-    return atexit_atonexit(atexit_std_Error_objects_int_Iostream_object_82);
-}
-}   // namespace ns_init_std_Error_objects_int_Iostream_object_82
-
-// @f4 0x142b44e50
-namespace ns_init_std_Error_objects_int_System_object_86 {
-void atexit_std_Error_objects_int_System_object_87();
-int atexit_atonexit(void (*fn)());
-
-// src: RTTI (the destroyed object std_Error_objects_int_System_object is statically initialised with the std::_System_error_category vtable)
-// Registers the exit-time destructor of that std::_System_error_category object (this unit's copy of the registration).
-int RegisterExitDestructor_std_System_error_category()
-{
-    return atexit_atonexit(atexit_std_Error_objects_int_System_object_87);
-}
-}   // namespace ns_init_std_Error_objects_int_System_object_86
-
-// @f4 0x142b44e60
-namespace ns_init_std_num_put_id_170 {
-
-extern uint64_t std_num_put_id;
-
-void init_std_num_put_id_170()
-{
-    std_num_put_id = 0;
-}
-}   // namespace ns_init_std_num_put_id_170
-
-// @f4 0x142b44e70
-namespace ns_init_std_num_put_id_171 {
-
-extern uint64_t std_num_put_id_2;
-
-void init_std_num_put_id_171()
-{
-    std_num_put_id_2 = 0;
-}
-}   // namespace ns_init_std_num_put_id_171
-
-// @f4 0x142b44e80
-namespace ns_init_std_Error_objects_int_Generic_object_83 {
-void atexit_std_Error_objects_int_Generic_object_83();
-int atexit_atonexit(void (*fn)());
-
-// src: RTTI (the destroyed object std_Error_objects_int_Generic_object is statically initialised with the std::_Generic_error_category vtable)
-// Registers the exit-time destructor of that std::_Generic_error_category object (this unit's copy of the registration).
-int RegisterExitDestructor_std_Generic_error_category()
-{
-    return atexit_atonexit(atexit_std_Error_objects_int_Generic_object_83);
-}
-}   // namespace ns_init_std_Error_objects_int_Generic_object_83
-
-// @f4 0x142b44e90
-namespace ns_init_std_Error_objects_int_Iostream_object_83 {
-void atexit_std_Error_objects_int_Iostream_object_83();
-int atexit_atonexit(void (*fn)());
-
-// src: RTTI (the destroyed object std_Error_objects_int_Iostream_object is statically initialised with the std::_Iostream_error_category vtable)
-// Registers the exit-time destructor of that std::_Iostream_error_category object (this unit's copy of the registration).
-int RegisterExitDestructor_std_Iostream_error_category()
-{
-    return atexit_atonexit(atexit_std_Error_objects_int_Iostream_object_83);
-}
-}   // namespace ns_init_std_Error_objects_int_Iostream_object_83
-
-// @f4 0x142b44ea0
-namespace ns_init_std_Error_objects_int_System_object_87 {
-void atexit_std_Error_objects_int_System_object_88();
-int atexit_atonexit(void (*fn)());
-
-// src: RTTI (the destroyed object std_Error_objects_int_System_object is statically initialised with the std::_System_error_category vtable)
-// Registers the exit-time destructor of that std::_System_error_category object (this unit's copy of the registration).
-int RegisterExitDestructor_std_System_error_category()
-{
-    return atexit_atonexit(atexit_std_Error_objects_int_System_object_88);
-}
-}   // namespace ns_init_std_Error_objects_int_System_object_87
-
-// @f4 0x142b44eb0
-namespace ns_init_std_num_put_id_172 {
-
-extern uint64_t std_num_put_id;
-
-void init_std_num_put_id_172()
-{
-    std_num_put_id = 0;
-}
-}   // namespace ns_init_std_num_put_id_172
-
-// @f4 0x142b44ec0
-namespace ns_init_std_num_put_id_173 {
-
-extern uint64_t std_num_put_id_2;
-
-void init_std_num_put_id_173()
-{
-    std_num_put_id_2 = 0;
-}
-}   // namespace ns_init_std_num_put_id_173
-
-// @f4 0x142b44ed0
-namespace ns_init_std_Error_objects_int_Generic_object_84 {
-void atexit_std_Error_objects_int_Generic_object_84();
-int atexit_atonexit(void (*fn)());
-
-// src: RTTI (the destroyed object std_Error_objects_int_Generic_object is statically initialised with the std::_Generic_error_category vtable)
-// Registers the exit-time destructor of that std::_Generic_error_category object (this unit's copy of the registration).
-int RegisterExitDestructor_std_Generic_error_category()
-{
-    return atexit_atonexit(atexit_std_Error_objects_int_Generic_object_84);
-}
-}   // namespace ns_init_std_Error_objects_int_Generic_object_84
-
-// @f4 0x142b44ee0
-namespace ns_init_std_Error_objects_int_Iostream_object_84 {
-void atexit_std_Error_objects_int_Iostream_object_84();
-int atexit_atonexit(void (*fn)());
-
-// src: RTTI (the destroyed object std_Error_objects_int_Iostream_object is statically initialised with the std::_Iostream_error_category vtable)
-// Registers the exit-time destructor of that std::_Iostream_error_category object (this unit's copy of the registration).
-int RegisterExitDestructor_std_Iostream_error_category()
-{
-    return atexit_atonexit(atexit_std_Error_objects_int_Iostream_object_84);
-}
-}   // namespace ns_init_std_Error_objects_int_Iostream_object_84
-
-// @f4 0x142b44ef0
-namespace ns_init_std_Error_objects_int_System_object_88 {
-void atexit_std_Error_objects_int_System_object_89();
-int atexit_atonexit(void (*fn)());
-
-// src: RTTI (the destroyed object std_Error_objects_int_System_object is statically initialised with the std::_System_error_category vtable)
-// Registers the exit-time destructor of that std::_System_error_category object (this unit's copy of the registration).
-int RegisterExitDestructor_std_System_error_category()
-{
-    return atexit_atonexit(atexit_std_Error_objects_int_System_object_89);
-}
-}   // namespace ns_init_std_Error_objects_int_System_object_88
-
-// @f4 0x142b44f00
-namespace ns_init_std_num_put_id_174 {
-
-extern uint64_t std_num_put_id;
-
-void init_std_num_put_id_174()
-{
-    std_num_put_id = 0;
-}
-}   // namespace ns_init_std_num_put_id_174
-
-// @f4 0x142b44f10
-namespace ns_init_std_num_put_id_175 {
-
-extern uint64_t std_num_put_id_2;
-
-void init_std_num_put_id_175()
-{
-    std_num_put_id_2 = 0;
-}
-}   // namespace ns_init_std_num_put_id_175
-
-// @f4 0x142b44f20
-namespace ns_init_std_Error_objects_int_Generic_object_85 {
-void atexit_std_Error_objects_int_Generic_object_85();
-int atexit_atonexit(void (*fn)());
-
-// src: RTTI (the destroyed object std_Error_objects_int_Generic_object is statically initialised with the std::_Generic_error_category vtable)
-// Registers the exit-time destructor of that std::_Generic_error_category object (this unit's copy of the registration).
-int RegisterExitDestructor_std_Generic_error_category()
-{
-    return atexit_atonexit(atexit_std_Error_objects_int_Generic_object_85);
-}
-}   // namespace ns_init_std_Error_objects_int_Generic_object_85
-
-// @f4 0x142b44f30
-namespace ns_init_std_Error_objects_int_Iostream_object_85 {
-void atexit_std_Error_objects_int_Iostream_object_85();
-int atexit_atonexit(void (*fn)());
-
-// src: RTTI (the destroyed object std_Error_objects_int_Iostream_object is statically initialised with the std::_Iostream_error_category vtable)
-// Registers the exit-time destructor of that std::_Iostream_error_category object (this unit's copy of the registration).
-int RegisterExitDestructor_std_Iostream_error_category()
-{
-    return atexit_atonexit(atexit_std_Error_objects_int_Iostream_object_85);
-}
-}   // namespace ns_init_std_Error_objects_int_Iostream_object_85
-
-// @f4 0x142b44f40
-namespace ns_init_std_Error_objects_int_System_object_89 {
-void atexit_std_Error_objects_int_System_object_90();
-int atexit_atonexit(void (*fn)());
-
-// src: RTTI (the destroyed object std_Error_objects_int_System_object is statically initialised with the std::_System_error_category vtable)
-// Registers the exit-time destructor of that std::_System_error_category object (this unit's copy of the registration).
-int RegisterExitDestructor_std_System_error_category()
-{
-    return atexit_atonexit(atexit_std_Error_objects_int_System_object_90);
-}
-}   // namespace ns_init_std_Error_objects_int_System_object_89
-
-// @f4 0x142b44f50
-namespace ns_init_std_num_put_id_176 {
-
-extern uint64_t std_num_put_id;
-
-void init_std_num_put_id_176()
-{
-    std_num_put_id = 0;
-}
-}   // namespace ns_init_std_num_put_id_176
-
-// @f4 0x142b44f60
-namespace ns_init_std_num_put_id_177 {
-
-extern uint64_t std_num_put_id_2;
-
-void init_std_num_put_id_177()
-{
-    std_num_put_id_2 = 0;
-}
-}   // namespace ns_init_std_num_put_id_177
-
-// @f4 0x142b44f70
-namespace ns_init_std_Error_objects_int_Generic_object_86 {
-void atexit_std_Error_objects_int_Generic_object_86();
-int atexit_atonexit(void (*fn)());
-
-// src: RTTI (the destroyed object std_Error_objects_int_Generic_object is statically initialised with the std::_Generic_error_category vtable)
-// Registers the exit-time destructor of that std::_Generic_error_category object (this unit's copy of the registration).
-int RegisterExitDestructor_std_Generic_error_category()
-{
-    return atexit_atonexit(atexit_std_Error_objects_int_Generic_object_86);
-}
-}   // namespace ns_init_std_Error_objects_int_Generic_object_86
-
-// @f4 0x142b44f80
-namespace ns_init_std_Error_objects_int_Iostream_object_86 {
-void atexit_std_Error_objects_int_Iostream_object_86();
-int atexit_atonexit(void (*fn)());
-
-// src: RTTI (the destroyed object std_Error_objects_int_Iostream_object is statically initialised with the std::_Iostream_error_category vtable)
-// Registers the exit-time destructor of that std::_Iostream_error_category object (this unit's copy of the registration).
-int RegisterExitDestructor_std_Iostream_error_category()
-{
-    return atexit_atonexit(atexit_std_Error_objects_int_Iostream_object_86);
-}
-}   // namespace ns_init_std_Error_objects_int_Iostream_object_86
-
-// @f4 0x142b44f90
-namespace ns_init_std_Error_objects_int_System_object_90 {
-void atexit_std_Error_objects_int_System_object_91();
-int atexit_atonexit(void (*fn)());
-
-// src: RTTI (the destroyed object std_Error_objects_int_System_object is statically initialised with the std::_System_error_category vtable)
-// Registers the exit-time destructor of that std::_System_error_category object (this unit's copy of the registration).
-int RegisterExitDestructor_std_System_error_category()
-{
-    return atexit_atonexit(atexit_std_Error_objects_int_System_object_91);
-}
-}   // namespace ns_init_std_Error_objects_int_System_object_90
-
-// @f4 0x142b44fa0
-namespace ns_init_std_num_put_id_178 {
-extern void* std_num_put_id;
-
-void init_std_num_put_id_178()
-{
-    std_num_put_id = 0;
-}
-}   // namespace ns_init_std_num_put_id_178

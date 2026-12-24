@@ -155,7 +155,7 @@ struct ScaleformMemoryHeap {
 
 extern ScaleformMemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-void operator_delete_void(void* pointer);
+void operator_delete_BGSAIWorldLocation(void* pointer);
 
 namespace Scaleform {
 namespace Render {
@@ -179,7 +179,7 @@ void* Scaleform::Render::ImageFileHandlerRegistry::scalar_deleting_destructor(un
         Scaleform_Memory_pGlobalHeap->vtbl->Free(Scaleform_Memory_pGlobalHeap, Handlers[0]);
     }
     if (flags & 1) {
-        operator_delete_void(this);
+        operator_delete_BGSAIWorldLocation(this);
     }
     return this;
 }
@@ -414,7 +414,7 @@ ImageFileWriter* ImageFileHandlerRegistry::GetWriter(ImageFileFormat format) {
 }   // namespace ns_Scaleform_Render_ImageFileHandlerRegistry_GetWriter
 
 // @f4 0x1422fc7a0
-namespace ns_Scaleform_ArrayData_PushBack_Scaleform_Render_ImageFileHandler {
+namespace ns_Scaleform_ArrayData_PushBack_ImageFileHandler {
 namespace Scaleform
 {
     typedef size_t UPInt;
@@ -488,7 +488,7 @@ namespace Scaleform
 
     template void ArrayData<Render::ImageFileHandler*, AllocatorGH<Render::ImageFileHandler*, 2>, ArrayDefaultPolicy>::PushBack(Render::ImageFileHandler* const& val);
 }
-}   // namespace ns_Scaleform_ArrayData_PushBack_Scaleform_Render_ImageFileHandler
+}   // namespace ns_Scaleform_ArrayData_PushBack_ImageFileHandler
 
 // @f4 0x1422fc820
 namespace ns_Scaleform_Render_ImageFileReader_Read {
@@ -498,7 +498,7 @@ class File;
 
 // Stand-in for Scaleform::Ptr<C>, the intrusive smart pointer (one pointer member); layout only.
 template <class C>
-class Ptr_1422fc820
+class LocalPtr
 {
 public:
     C* pObject;
@@ -563,7 +563,7 @@ Image* ImageFileReader::Read(File* file, const ImageCreateArgs& args) const
     info.Ptr1 = 0;
     info.Ptr2 = 0;
     info.Flags = 0;
-    Ptr_1422fc820<ImageSourceReader> reader = { MakeReader(file, &info) };
+    LocalPtr<ImageSourceReader> reader = { MakeReader(file, &info) };
     if (reader.pObject)
     {
         result = reader.pObject->ReadImage(args);
@@ -628,7 +628,7 @@ Image* ImageFileHandlerRegistry::ReadImage(File* file, const ImageCreateArgs& ar
 }   // namespace ns_Scaleform_Render_ImageFileHandlerRegistry_ReadImage
 
 // @f4 0x1422fc940
-namespace ns_Scaleform_ArrayDataBase_Reserve_Render_ImageFile {
+namespace ns_Scaleform_ArrayDataBase_Reserve_ImageFileHandler {
 namespace Scaleform {
 	typedef unsigned __int64 UPInt;
 
@@ -724,26 +724,26 @@ namespace Scaleform {
 		}
 	}
 }
-}   // namespace ns_Scaleform_ArrayDataBase_Reserve_Render_ImageFile
+}   // namespace ns_Scaleform_ArrayDataBase_Reserve_ImageFileHandler
 
 // @f4 0x1422fc9e0
-namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Render_ImageFile {
+namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_ImageFileHandler {
 struct ArrData {
     void* data;
     uint64_t size;
     uint64_t cap;
 };
 
-extern "C" void Scaleform_ArrayDataBase_Reserve_Render_ImageFile(ArrData* self, void* heap, uint64_t newCap);
+extern "C" void Scaleform_ArrayDataBase_Reserve_ImageFileHandler(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
-            Scaleform_ArrayDataBase_Reserve_Render_ImageFile(self, heap, newSize);
+            Scaleform_ArrayDataBase_Reserve_ImageFileHandler(self, heap, newSize);
         }
     } else if (newSize > self->cap) {
-        Scaleform_ArrayDataBase_Reserve_Render_ImageFile(self, heap, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_ImageFileHandler(self, heap, newSize + (newSize >> 2));
     }
     self->size = newSize;
 }
-}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Render_ImageFile
+}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_ImageFileHandler

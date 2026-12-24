@@ -17,7 +17,7 @@ void hkArrayUtil_reserve(uint64_t, uint64_t, uint64_t, int, uint32_t) throw();
 int64_t hkbnpRagdollInterface_getPhysicsInterface(int64_t a1);
 void hknpRagdollKeyFrameHierarchyUtility_initialize(int64_t * __restrict a1, uint64_t) throw();
 uint64_t *
-hknpRagdollKeyFrameHierarchyController_ctor_hknpRagdoll_hknpWorld_bool(uint64_t * __restrict a1,uint64_t a2,uint64_t a3,uint8_t a4);
+hknpRagdollKeyFrameHierarchyController_ctor_bool(uint64_t * __restrict a1,uint64_t a2,uint64_t a3,uint8_t a4);
 
 uint64_t * hkbnpRagdollRigidBodyController_ctor(uint64_t *a1,int64_t a2)
 {
@@ -40,7 +40,7 @@ uint64_t * hkbnpRagdollRigidBodyController_ctor(uint64_t *a1,int64_t a2)
   pv8 = (LPVOID)(TlsGetValue(hkMemoryRouter_s_memoryRouter));
   pu9 = (uint64_t *) (**(code_t **)(**(int64_t **)(0x58 + (int64_t)pv8) + 8)) (*(uint64_t **)(0x58 + (int64_t)pv8),0xe0u);
   if (!((uint64_t *)0x0 == pu9)) {
-    hknpRagdollKeyFrameHierarchyController_ctor_hknpRagdoll_hknpWorld_bool(pu9,l2,u3,0);
+    hknpRagdollKeyFrameHierarchyController_ctor_bool(pu9,l2,u3,0);
     *pu9 = (uint64_t)(&PTR_RagdollKeyFrameHierarchyController_vftable);
   } else {
     pu9 = (uint64_t *)0x0;
@@ -106,18 +106,18 @@ struct Object
 };
 
 extern void* RagdollKeyFrameHierarchyController_vftable[];
-void hknpRagdollKeyFrameHierarchyController_ctor_hknpRagdoll_hknpWorld_bool(Object*, unsigned __int64, unsigned __int64, unsigned int);
+void hknpRagdollKeyFrameHierarchyController_ctor_bool(Object*, unsigned __int64, unsigned __int64, unsigned int);
 
 Object* RagdollKeyFrameHierarchyController_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
 {
-	hknpRagdollKeyFrameHierarchyController_ctor_hknpRagdoll_hknpWorld_bool(apThis, auiArg1, auiArg2, 0);
+	hknpRagdollKeyFrameHierarchyController_ctor_bool(apThis, auiArg1, auiArg2, 0);
 	apThis->pVtable = RagdollKeyFrameHierarchyController_vftable;
 	return apThis;
 }
 }   // namespace ns_RagdollKeyFrameHierarchyController_ctor
 
 // @f4 0x1419c1800
-namespace ns_hkArray_dtor_hkbnpRagdollRigidBodyController {
+namespace ns_hkArray_dtor_ControlData {
 struct hkMemoryAllocator {
     virtual ~hkMemoryAllocator();
     virtual void* blockAlloc(int numBytes);
@@ -133,7 +133,7 @@ struct hkArray48 {
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_dtor_hkbnpRagdollRigidBodyController(hkArray48* self) {
+void hkArray_dtor_ControlData(hkArray48* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
@@ -142,10 +142,10 @@ void hkArray_dtor_hkbnpRagdollRigidBodyController(hkArray48* self) {
     self->m_data = 0;
     self->m_capacityAndFlags = 0x80000000;
 }
-}   // namespace ns_hkArray_dtor_hkbnpRagdollRigidBodyController
+}   // namespace ns_hkArray_dtor_ControlData
 
 // @f4 0x1419c1860
-namespace ns_hkArray_dtor_hkbnpRagdollRigidBodyController_2 {
+namespace ns_hkArray_dtor_Output {
 // The heap every buffer's block comes from: an object with a virtual free entry.
 class Allocator {
 public:
@@ -166,7 +166,7 @@ struct ValueBuffer {
 };
 
 // Frees the buffer's block and marks the buffer empty.
-void hkArray_dtor_hkbnpRagdollRigidBodyController_2(ValueBuffer* buffer)
+void hkArray_dtor_Output(ValueBuffer* buffer)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -179,10 +179,10 @@ void hkArray_dtor_hkbnpRagdollRigidBodyController_2(ValueBuffer* buffer)
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
 }
-}   // namespace ns_hkArray_dtor_hkbnpRagdollRigidBodyController_2
+}   // namespace ns_hkArray_dtor_Output
 
 // @f4 0x1419c18c0
-namespace ns_hkArray_dtor_hkbnpRagdollRigidBodyController_3 {
+namespace ns_hkArray_dtor_WorkElem {
 struct PhysicsArrayStorage {
     void* data;
     int32_t size;
@@ -192,7 +192,7 @@ typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
 extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
 
 // src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_dtor_hkbnpRagdollRigidBodyController_3(PhysicsArrayStorage* array) {
+void hkArray_dtor_WorkElem(PhysicsArrayStorage* array) {
     const int32_t capacityAndFlags = array->capacityAndFlags;
     array->size = 0;
     if (capacityAndFlags >= 0) {
@@ -201,7 +201,7 @@ void hkArray_dtor_hkbnpRagdollRigidBodyController_3(PhysicsArrayStorage* array) 
     array->data = nullptr;
     array->capacityAndFlags = INT32_MIN;
 }
-}   // namespace ns_hkArray_dtor_hkbnpRagdollRigidBodyController_3
+}   // namespace ns_hkArray_dtor_WorkElem
 
 // @f4 0x1419c1960
 namespace ns_hknpRagdollKeyFrameHierarchyController_dtor {
@@ -496,7 +496,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkbnpRagdollRigidBodyController_scalar_deleting_dtor
 
 // @f4 0x1419c1bf0
-namespace ns_hkArrayBase_clearAndDeallocate_hkbnpRagdollRigidBodyController {
+namespace ns_hkArrayBase_clearAndDeallocate_ControlData {
 // src: PC_PDB_2019 0x1419c1bf0
 
 struct hkMemoryAllocator {
@@ -521,10 +521,10 @@ void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
     self->m_data = nullptr;
     self->m_capacityAndFlags = 0x80000000u;
 }
-}   // namespace ns_hkArrayBase_clearAndDeallocate_hkbnpRagdollRigidBodyController
+}   // namespace ns_hkArrayBase_clearAndDeallocate_ControlData
 
 // @f4 0x1419c1c40
-namespace ns_hkArrayBase_clearAndDeallocate_hkbnpRagdollRigidBodyController_2 {
+namespace ns_hkArrayBase_clearAndDeallocate_Output {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x1419c1c40)
 
 struct hkMemoryAllocator {
@@ -556,10 +556,10 @@ struct hkArrayBase {
 };
 
 template struct hkArrayBase<Elem>;
-}   // namespace ns_hkArrayBase_clearAndDeallocate_hkbnpRagdollRigidBodyController_2
+}   // namespace ns_hkArrayBase_clearAndDeallocate_Output
 
 // @f4 0x1419c1ca0
-namespace ns_hkArrayBase_clearAndDeallocate_hkbnpRagdollRigidBodyController_3 {
+namespace ns_hkArrayBase_clearAndDeallocate_WorkElem {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x1419c1ca0)
 
 struct hkMemoryAllocator {
@@ -591,7 +591,7 @@ struct hkArrayBase {
 };
 
 template struct hkArrayBase<Elem>;
-}   // namespace ns_hkArrayBase_clearAndDeallocate_hkbnpRagdollRigidBodyController_3
+}   // namespace ns_hkArrayBase_clearAndDeallocate_WorkElem
 
 // @f4 0x1419c1d00
 namespace ns_hkArrayBase_hknpRagdollKeyFrameHierarchyUtility_ControlData_expandBy {
@@ -805,7 +805,7 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 }   // namespace ns_hkArrayBase_hknpRagdollKeyFrameHierarchyUtility_WorkElem_setSize
 
 // @f4 0x1419c1f30
-namespace ns_hkArray_clearAndDeallocate_hkbnpRagdollRigidBodyController {
+namespace ns_hkArray_clearAndDeallocate_ControlData {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x1419c1f30)
 
 struct hkMemoryAllocator {
@@ -840,10 +840,10 @@ struct hkArray {
 };
 
 template struct hkArray<Elem>;
-}   // namespace ns_hkArray_clearAndDeallocate_hkbnpRagdollRigidBodyController
+}   // namespace ns_hkArray_clearAndDeallocate_ControlData
 
 // @f4 0x1419c1f90
-namespace ns_hkArray_clearAndDeallocate_hkbnpRagdollRigidBodyController_2 {
+namespace ns_hkArray_clearAndDeallocate_Output {
 // src: PC_PDB_2019 0x140060630 (twin 0x1419c1f90)
 
 struct hkMemoryAllocator {
@@ -878,10 +878,10 @@ struct hkArray {
 };
 
 template struct hkArray<Elem>;
-}   // namespace ns_hkArray_clearAndDeallocate_hkbnpRagdollRigidBodyController_2
+}   // namespace ns_hkArray_clearAndDeallocate_Output
 
 // @f4 0x1419c1ff0
-namespace ns_hkArray_clearAndDeallocate_hkbnpRagdollRigidBodyController_3 {
+namespace ns_hkArray_clearAndDeallocate_WorkElem {
 class hknpRagdollKeyFrameHierarchyUtility
 {
 public:
@@ -935,10 +935,10 @@ void hkArray<hknpRagdollKeyFrameHierarchyUtility::WorkElem, hkContainerHeapAlloc
 	clear();
 	releaseMemory();
 }
-}   // namespace ns_hkArray_clearAndDeallocate_hkbnpRagdollRigidBodyController_3
+}   // namespace ns_hkArray_clearAndDeallocate_WorkElem
 
 // @f4 0x1419c2170
-namespace ns_hkArray_setSize_hkbnpRagdollRigidBodyController {
+namespace ns_hkArray_setSize_WorkElem {
 class hkMemoryAllocator {};
 struct hkResult {
     int m_enum;
@@ -948,7 +948,7 @@ struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
 extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct Alloc_1419c2170 {
+struct LocalAlloc {
     static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
 };
 struct Elem {
@@ -969,13 +969,13 @@ public:
 
 // src: PC_PDB_2019 0x1419c2170
 template <>
-void hkArray<Elem, Alloc_1419c2170>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int n) {
     int cap = m_capacityAndFlags & 0x3fffffff;
     if (cap < n) {
         int cap2 = 2 * cap;
         int newCap = (n < cap2) ? cap2 : n;
-        hkArrayUtil::_reserve(Alloc_1419c2170::get(), this, newCap, static_cast<int>(sizeof(Elem)));
+        hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
     m_size = n;
 }
-}   // namespace ns_hkArray_setSize_hkbnpRagdollRigidBodyController
+}   // namespace ns_hkArray_setSize_WorkElem

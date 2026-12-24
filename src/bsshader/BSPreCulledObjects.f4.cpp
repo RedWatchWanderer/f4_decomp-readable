@@ -36,14 +36,14 @@ struct BSTScatterTableDefaultHashPolicy
     }
 };
 struct CallbackMap;
-struct NoOpPreviousValueFunctor_142809720 {};
+struct LocalNoOpPreviousValueFunctor {};
 
 // BSTScatterTableKernel<...>::SetAt<NoOpPreviousValueFunctor>
-bool BSTScatterTableKernel_SetAt_BSPreCulledObjects_2(CallbackMap* apThis, Entry* apEntries, unsigned int auiHash,
+bool BSTScatterTableKernel_SetAt_NiAVObject_BSTTuple_bool_NoOpPreviousValueFunctor(CallbackMap* apThis, Entry* apEntries, unsigned int auiHash,
                    NiAVObject* const& aKey, const VisibilityCallback& aValue,
-                   NoOpPreviousValueFunctor_142809720& arFunctor);
+                   LocalNoOpPreviousValueFunctor& arFunctor);
 // BSTScatterTableBase<...>::Rehash
-void BSTScatterTableBase_Rehash_BSPreCulledObjects_2(CallbackMap* apThis);
+void BSTScatterTableBase_Rehash_NiAVObject_BSTTuple(CallbackMap* apThis);
 
 extern Entry* BSPreCulledObjects_ObjToCallbackMap_pTable;          // callback map entries
 
@@ -71,9 +71,9 @@ void BSPreCulledObjects::AddVisibilityCallBackForObj(NiAVObject* apObj, const Vi
         if (arCallback.first)
         {
             unsigned int uiHash = BSTScatterTableDefaultHashPolicy<NiAVObject*>()(pObj);
-            NoOpPreviousValueFunctor_142809720 functor;
-            while (!BSTScatterTableKernel_SetAt_BSPreCulledObjects_2(&BSPreCulledObjects_ObjToCallbackMap_at_8, BSPreCulledObjects_ObjToCallbackMap_pTable, uiHash, apObj, arCallback, functor))
-                BSTScatterTableBase_Rehash_BSPreCulledObjects_2(&BSPreCulledObjects_ObjToCallbackMap_at_8);
+            LocalNoOpPreviousValueFunctor functor;
+            while (!BSTScatterTableKernel_SetAt_NiAVObject_BSTTuple_bool_NoOpPreviousValueFunctor(&BSPreCulledObjects_ObjToCallbackMap_at_8, BSPreCulledObjects_ObjToCallbackMap_pTable, uiHash, apObj, arCallback, functor))
+                BSTScatterTableBase_Rehash_NiAVObject_BSTTuple(&BSPreCulledObjects_ObjToCallbackMap_at_8);
         }
     }
 }
@@ -404,7 +404,7 @@ void BSPreCulledObjects::TriggerAllVisibilityCallbacks()
 }   // namespace ns_BSPreCulledObjects_TriggerAllVisibilityCallbacks
 
 // @f4 0x14280b6d0
-namespace ns_BSTScatterTableKernel_SetAt_BSPreCulledObjects {
+namespace ns_BSTScatterTableKernel_SetAt_BSTTuple_bool_NoOpPreviousValueFunctor {
 struct ValT { uint64_t a; uint64_t b; ValT(const ValT& o) : a(o.a), b(o.b) {} ValT& operator=(const ValT& o) { if (&o != this) { a = o.a; b = o.b; } return *this; } };
 
 struct ScatterEntry {
@@ -416,8 +416,8 @@ struct ScatterEntry {
 };
 
 struct ScatterTable;
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSPreCulledObjects(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* outHash, uint32_t key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSTTuple_bool(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
 struct ScatterTable {
     uint32_t flagsOrReserved;
@@ -448,10 +448,10 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint32_t* k
                 cur = cur->next;
             } while (cur != sentinel);
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSPreCulledObjects(this, entries);
+                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSTTuple_bool(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_u_int_u_int_u_int(&existingHash, entry->key, 0);
+                    BSCRC32_GenerateCRC_2(&existingHash, entry->key, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
                         new (freeEntry) ScatterEntry(*key, *value, entry->next);
@@ -471,10 +471,10 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint32_t* k
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSPreCulledObjects
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSTTuple_bool_NoOpPreviousValueFunctor
 
 // @f4 0x14280b870
-namespace ns_BSTScatterTableKernel_SetAt_BSPreCulledObjects_2 {
+namespace ns_BSTScatterTableKernel_SetAt_NiAVObject_BSTTuple_bool_NoOpPreviousValueFunctor {
 struct ValT { uint64_t a; uint64_t b; ValT(const ValT& o) : a(o.a), b(o.b) {} ValT& operator=(const ValT& o) { if (&o != this) { a = o.a; b = o.b; } return *this; } };
 
 struct ScatterEntry {
@@ -486,8 +486,8 @@ struct ScatterEntry {
 };
 
 struct ScatterTable;
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSPreCulledObjects_2(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_NiAVObject_BSTTuple(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 
 struct ScatterTable {
     uint32_t flagsOrReserved;
@@ -518,10 +518,10 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* k
                 cur = cur->next;
             } while (cur != sentinel);
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSPreCulledObjects_2(this, entries);
+                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_NiAVObject_BSTTuple(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&existingHash, entry->key, 0);
+                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
                         new (freeEntry) ScatterEntry(*key, *value, entry->next);
@@ -541,4 +541,4 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* k
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSPreCulledObjects_2
+}   // namespace ns_BSTScatterTableKernel_SetAt_NiAVObject_BSTTuple_bool_NoOpPreviousValueFunctor

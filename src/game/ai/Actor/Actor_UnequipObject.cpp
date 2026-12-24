@@ -188,7 +188,7 @@ public:
     void EquipItem(const unsigned int& arHandleID, unsigned int auiNumber, const ExtraDataList* apExtra, bool abQueue, const BGSEquipSlot* apEquipSlot, bool abForce);
 };
 
-extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_49;   // BGSInventoryInterface::pinstanceS
+extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;   // BGSInventoryInterface::pinstanceS
 
 // src: PC_PDB_2019 (BGSObjectInstance, 16 bytes)
 class BGSObjectInstance
@@ -433,7 +433,7 @@ struct EquippedAmmoFunctor
     TESAmmo*& rpAmmo;
 };
 
-struct Unknown140dd7fb0Lambda
+struct Unknown_Lambda
 {
     const EquippedAmmoFunctor& rFunctor;
 };
@@ -447,7 +447,7 @@ public:
     // Visits the equipped weapons.
     BSContainer::ForEachResult ForEachEquippedWeapon(const EquippedAmmoFunctor& arFunctor) const
     {
-        Unknown140dd7fb0Lambda visit = { arFunctor };
+        Unknown_Lambda visit = { arFunctor };
         return ForEachEquippedItem(0x2b, visit);
     }
 };
@@ -469,7 +469,7 @@ public:
     void ForEachMagicTempEffect(F& arFunctor) const;
 };
 
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;   // ProcessLists::pinstanceS
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;   // ProcessLists::pinstanceS
 
 // src: PC_PDB_2019 (Actor: magic target at 0x110, process at 0x300, combat controller at 0x328, selected spells at 0x3e8)
 class Actor : public TESObjectREFR, public MagicTarget
@@ -527,7 +527,7 @@ public:
     bool UnequipObject(Actor* apActor, const BGSObjectInstance& arObject, unsigned int auiNumber, const BGSEquipSlot* apEquipSlot, unsigned int auiStackID, bool abQueue, bool abForce, bool abPlaySounds, bool abApplyNow, const BGSEquipSlot* apSlotBeingReplaced);
 };
 
-extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_71;   // ActorEquipManager::pinstanceS
+extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;   // ActorEquipManager::pinstanceS
 
 namespace ActorUtils
 {
@@ -560,7 +560,7 @@ void Actor::UnequipObject(TESBoundObject* apObject, ObjectEquipParams& arParams)
         return;
 
     InventoryInterface::Handle hitem(GetHandle(), apObject);
-    const BGSInventoryItem* pitem = BSTSingletonSDMBase_pinstanceS_49->RequestInventoryItem(hitem.uiID);
+    const BGSInventoryItem* pitem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(hitem.uiID);
     BGSEquipIndex equipIndex = GetEquipIndex(arParams.pEquipSlot);
     unsigned int uiStackID = arParams.uiStackID;
     unsigned int uiNumber = arParams.uiNumber;
@@ -612,7 +612,7 @@ void Actor::UnequipObject(TESBoundObject* apObject, ObjectEquipParams& arParams)
                             PlayPickUpSound(apObject, false, false);
                     }
                     FlagRestartMagicShaderForActorFunctor flagRestartForActor(this);
-                    BSTSingletonSDMBase_pinstanceS_15->ForEachMagicTempEffect(flagRestartForActor);
+                    BSTSingletonSDMBase_pinstanceS_ProcessLists->ForEachMagicTempEffect(flagRestartForActor);
                     ActorUtils::CalculateDamageTypeResistances(*this);
                     if (this == TESObjectREFR_pPlayerRefr && pPlayer_2->IsPipboyLightOn())
                     {
@@ -648,7 +648,7 @@ void Actor::UnequipObject(TESBoundObject* apObject, ObjectEquipParams& arParams)
                         {
                             if (pstack->pExtra->IsFavorite() && equipIndex.uiIndex == 0)
                             {
-                                BSTSingletonSDMBase_pinstanceS_49->EquipItem(hitem.uiID, arParams.uiNumber, pstack->pExtra, false, arParams.pEquipSlot, false);
+                                BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->EquipItem(hitem.uiID, arParams.uiNumber, pstack->pExtra, false, arParams.pEquipSlot, false);
                                 bunequip = false;
                             }
                         }
@@ -664,7 +664,7 @@ void Actor::UnequipObject(TESBoundObject* apObject, ObjectEquipParams& arParams)
                         }
                     }
                     if (pstack->pExtra->GetRemoveEnchantmentOnUnequip())
-                        BSTSingletonSDMBase_pinstanceS_49->RemoveItemExtra(hitem.uiID, REMOVE_ENCHANTMENT_ON_UNEQUIP_EXTRA, pstack->pExtra);
+                        BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RemoveItemExtra(hitem.uiID, REMOVE_ENCHANTMENT_ON_UNEQUIP_EXTRA, pstack->pExtra);
                     EnchantmentItem* penchantment = TESEnchantableForm::GetFormEnchanting(weapon.pObject, pstack->pExtra);
                     MagicSystem::CastingSource eSource = GetMagicCastingSource(equipIndex);
                     long long ispellSlot = eSource;   // the selected-spell slot of that casting source
@@ -694,7 +694,7 @@ void Actor::UnequipObject(TESBoundObject* apObject, ObjectEquipParams& arParams)
                             else
                             {
                                 BGSObjectInstance ammo(pammo, 0);
-                                BSTSingletonSDMBase_pinstanceS_71->UnequipObject(this, ammo, 1, arParams.pEquipSlot, 0xffffffff, false, false, true, false, 0);
+                                BSTSingletonSDMBase_pinstanceS_ActorEquipManager->UnequipObject(this, ammo, 1, arParams.pEquipSlot, 0xffffffff, false, false, true, false, 0);
                             }
                         }
                     }

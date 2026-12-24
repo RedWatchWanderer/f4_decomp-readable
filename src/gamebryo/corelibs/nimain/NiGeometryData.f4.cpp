@@ -2,7 +2,7 @@
 #include "f4_common.h"
 
 // @f4 0x141bafc20
-namespace ns_NiGeometryData_ctor_NiGeometryData {
+namespace ns_NiGeometryData_ctor_ushort {
 class NiPoint3 {
 public:
     float x, y, z;
@@ -15,7 +15,7 @@ class NiRTTI;
 class NiCloningProcess;
 class NiStream;
 
-extern "C" const NiPoint3 NiPoint3_ZERO_2;
+extern "C" const NiPoint3 NiPoint3_ZERO;
 extern "C" unsigned short NiGeometryData_ms_usNextID;
 
 class NiObject {
@@ -71,7 +71,7 @@ private:
 
 class NiBound {
 public:
-    NiBound() : center(NiPoint3_ZERO_2), radius(0.0f) {}
+    NiBound() : center(NiPoint3_ZERO), radius(0.0f) {}
     void ComputeFromData(int count, const NiPoint3* vertices);
 
 private:
@@ -164,10 +164,10 @@ NiGeometryData::NiGeometryData(unsigned short count, TPtrAllocation<NiPoint3> po
     if (!additionalData.Get() || !additionalData.Get()->keepDirtyFlags)
         dirtyFlags &= 0x8fff;
 }
-}   // namespace ns_NiGeometryData_ctor_NiGeometryData
+}   // namespace ns_NiGeometryData_ctor_ushort
 
 // @f4 0x141bafd40
-namespace ns_NiGeometryData_ctor_void {
+namespace ns_NiGeometryData_ctor {
 class NiObject
 {
     unsigned int m_uiRefCount, m_flags;
@@ -177,12 +177,12 @@ public:
     virtual ~NiObject();
 };
 struct NiPoint3 { float x,y,z; NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {} };
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 struct NiBound
 {
     NiPoint3 center;
     float radius;
-    NiBound() : center(NiPoint3_ZERO_2), radius(0) {}
+    NiBound() : center(NiPoint3_ZERO), radius(0) {}
 };
 class BSReadWriteLock
 {
@@ -227,4 +227,4 @@ NiGeometryData::NiGeometryData() : m_usVertices(0), m_usID(0), m_usDirtyFlags(0)
 }
 
 
-}   // namespace ns_NiGeometryData_ctor_void
+}   // namespace ns_NiGeometryData_ctor

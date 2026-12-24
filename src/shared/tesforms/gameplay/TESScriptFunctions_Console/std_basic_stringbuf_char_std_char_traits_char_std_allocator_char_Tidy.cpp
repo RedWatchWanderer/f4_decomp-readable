@@ -1,23 +1,20 @@
 #include "f4_common.h"
-
-struct MemoryManager {
-    void Deallocate(void* memory, bool aligned);
-};
+#include "MemoryManager.h"
 
 namespace std {
     template<class T> struct char_traits;
     template<class C, class Traits> struct __declspec(dllimport) basic_streambuf;
 }
 
-typedef std::basic_streambuf<char, std::char_traits<char> > StreamBuffer140554600;
+typedef std::basic_streambuf<char, std::char_traits<char> > StreamBuffer;
 
-void std_basic_stringbuf_char_std_char_traits_char_std_allocator_char_Tidy(StreamBuffer140554600* stream);
+void std_basic_stringbuf_char_std_char_traits_char_std_allocator_char_Tidy(StreamBuffer* stream);
 
 namespace std {
     template<class T> struct char_traits {};
 
     template<class C, class Traits> struct __declspec(dllimport) basic_streambuf {
-        friend void ::std_basic_stringbuf_char_std_char_traits_char_std_allocator_char_Tidy(::StreamBuffer140554600* stream);
+        friend void ::std_basic_stringbuf_char_std_char_traits_char_std_allocator_char_Tidy(::StreamBuffer* stream);
     protected:
         C* pptr() const;
         C* epptr() const;
@@ -37,7 +34,7 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(uint64_t* manager, int* state);
 
-void std_basic_stringbuf_char_std_char_traits_char_std_allocator_char_Tidy(StreamBuffer140554600* stream)
+void std_basic_stringbuf_char_std_char_traits_char_std_allocator_char_Tidy(StreamBuffer* stream)
 {
     if (stream->flags & 1)
     {

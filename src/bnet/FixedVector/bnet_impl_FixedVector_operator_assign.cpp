@@ -71,7 +71,7 @@ namespace _impl
     class FixedVector : public std::vector<T, Allocator>
     {
     public:
-        FixedVector& bnet_impl_FixedVector_operator_assign_11(FixedVector&& kOther);
+        FixedVector& bnet_impl_FixedVector_operator_assign_FixedString_16(FixedVector&& kOther);
 
         void clear()
         {
@@ -103,14 +103,14 @@ namespace _impl
 
 typedef bnet::_impl::FixedString<10, true, true, bnet::_impl::StdAllocator<char> > FixedString10;
 typedef std::vector<FixedString10, bnet::_impl::StdAllocator<FixedString10> > HeapStrings;
-extern "C" void std_vector_Tidy_BSModsManager(HeapStrings* strings);
+extern "C" void std_vector_Tidy_FixedString_10(HeapStrings* strings);
 
 template <> inline void HeapStrings::_Tidy()
 {
-    std_vector_Tidy_BSModsManager(this);
+    std_vector_Tidy_FixedString_10(this);
 }
 template <class T, size_t N, bool Overflow, class Allocator>
-bnet::_impl::FixedVector<T, N, Overflow, Allocator>& bnet::_impl::FixedVector<T, N, Overflow, Allocator>::bnet_impl_FixedVector_operator_assign_11(FixedVector&& kOther)
+bnet::_impl::FixedVector<T, N, Overflow, Allocator>& bnet::_impl::FixedVector<T, N, Overflow, Allocator>::bnet_impl_FixedVector_operator_assign_FixedString_16(FixedVector&& kOther)
 {
     clear();
     if (kOther.empty())
@@ -132,4 +132,4 @@ bnet::_impl::FixedVector<T, N, Overflow, Allocator>& bnet::_impl::FixedVector<T,
 
 typedef bnet::_impl::FixedVector<FixedString10, 16, true, bnet::_impl::StdAllocator<FixedString10> > FixedString10Vector;
 
-template FixedString10Vector& FixedString10Vector::bnet_impl_FixedVector_operator_assign_11(FixedString10Vector&&);
+template FixedString10Vector& FixedString10Vector::bnet_impl_FixedVector_operator_assign_FixedString_16(FixedString10Vector&&);

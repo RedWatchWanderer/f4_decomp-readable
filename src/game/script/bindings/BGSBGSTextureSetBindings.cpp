@@ -37,7 +37,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSBGSTextureSetBindings()
 
 // @f4 0x142ad8560
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSTextureSetBindings {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSBGSTextureSetBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -45,7 +45,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSTextureSetBindings();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSBGSTextureSetBindings()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSBGSTextureSetBindings, string_2);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSBGSTextureSetBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSTextureSetBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSTextureSetBindings
@@ -84,7 +84,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSBGSTextureSetBindings()
 
 // @f4 0x142ad85f0
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSTextureSetBindings {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSBGSTextureSetBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -92,7 +92,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSTextureSetBind
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSTextureSetBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSBGSTextureSetBindings, string_2);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSBGSTextureSetBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSTextureSetBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSTextureSetBindings

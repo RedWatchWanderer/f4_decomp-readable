@@ -98,11 +98,11 @@ public:
     bool bShowing;
 };
 
-extern BSTGlobalEvent::EventSource<HUDPerkVaultBoyData>* BSTSingletonSDMBase_pinstanceS_208;
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDPerkVaultBoySwfDisplayEvent> >* BSTSingletonSDMBase_pinstanceS_206;
-extern BSTGlobalEvent::EventSource<ShowingPerkVaultBoyState>* BSTSingletonSDMBase_pinstanceS_207;
-extern BSTGlobalEvent::EventSource<ShowingVATSCritAnim>* BSTSingletonSDMBase_pinstanceS_209;
-extern BSTGlobalEvent::EventSource<ShowingDialogueSpeechChallengeAnim>* BSTSingletonSDMBase_pinstanceS_211;
+extern BSTGlobalEvent::EventSource<HUDPerkVaultBoyData>* BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData;
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDPerkVaultBoySwfDisplayEvent> >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent;
+extern BSTGlobalEvent::EventSource<ShowingPerkVaultBoyState>* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingPerkVaultBoyState;
+extern BSTGlobalEvent::EventSource<ShowingVATSCritAnim>* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingVATSCritAnim;
+extern BSTGlobalEvent::EventSource<ShowingDialogueSpeechChallengeAnim>* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingDialogueSpeechChallengeAnim;
 
 template <class T>
 struct GlobalSource;
@@ -110,25 +110,25 @@ struct GlobalSource;
 template <>
 struct GlobalSource<ShowingPerkVaultBoyState>
 {
-    static BSTGlobalEvent::EventSource<ShowingPerkVaultBoyState>* Get() { return BSTSingletonSDMBase_pinstanceS_207; }
+    static BSTGlobalEvent::EventSource<ShowingPerkVaultBoyState>* Get() { return BSTSingletonSDMBase_pinstanceS_EventSource_ShowingPerkVaultBoyState; }
 };
 
 template <>
 struct GlobalSource<ShowingVATSCritAnim>
 {
-    static BSTGlobalEvent::EventSource<ShowingVATSCritAnim>* Get() { return BSTSingletonSDMBase_pinstanceS_209; }
+    static BSTGlobalEvent::EventSource<ShowingVATSCritAnim>* Get() { return BSTSingletonSDMBase_pinstanceS_EventSource_ShowingVATSCritAnim; }
 };
 
 template <>
 struct GlobalSource<ShowingDialogueSpeechChallengeAnim>
 {
-    static BSTGlobalEvent::EventSource<ShowingDialogueSpeechChallengeAnim>* Get() { return BSTSingletonSDMBase_pinstanceS_211; }
+    static BSTGlobalEvent::EventSource<ShowingDialogueSpeechChallengeAnim>* Get() { return BSTSingletonSDMBase_pinstanceS_EventSource_ShowingDialogueSpeechChallengeAnim; }
 };
 
 template <>
 struct GlobalSource<BSTValueRequestEvent<HUDPerkVaultBoySwfDisplayEvent> >
 {
-    static BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDPerkVaultBoySwfDisplayEvent> >* Get() { return BSTSingletonSDMBase_pinstanceS_206; }
+    static BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDPerkVaultBoySwfDisplayEvent> >* Get() { return BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent; }
 };
 
 template <class T>
@@ -207,7 +207,7 @@ public:
 // src: PC_PDB_2019 0x140a7ad60
 HUDPerkVaultBoyModel::~HUDPerkVaultBoyModel()
 {
-    BSTGlobalEvent::EventSource<HUDPerkVaultBoyData>* pSource = BSTSingletonSDMBase_pinstanceS_208;
+    BSTGlobalEvent::EventSource<HUDPerkVaultBoyData>* pSource = BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData;
     if (pSource)
         pSource->kSource.UnregisterSink(this);
 }
@@ -238,7 +238,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<HUDPerkVaultBoyData>* BSTSingletonSDMBase_pinstanceS_208;
+extern BSTGlobalEvent::EventSource<HUDPerkVaultBoyData>* BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -280,7 +280,7 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_208 = static_cast<BSTGlobalEvent::EventSource<HUDPerkVaultBoyData>*>(this);
+    BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData = static_cast<BSTGlobalEvent::EventSource<HUDPerkVaultBoyData>*>(this);
 }
 
 // src: RTTI (vtable)
@@ -290,7 +290,7 @@ BSTGlobalEvent::EventSource<HUDPerkVaultBoyData>::EventSource(void* manager) {
 }   // namespace ns_BSTGlobalEvent_EventSource_HUDPerkVaultBoyData_ctor
 
 // @f4 0x140a7cc90
-namespace ns_BSTGlobalEvent_EventSource_ctor_HUDPerkVaultBoyModel {
+namespace ns_BSTGlobalEvent_EventSource_ctor_ShowingDialogueSpeechChallengeAnim {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(void* manager, void* source);
@@ -315,7 +315,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim> >* BSTSingletonSDMBase_pinstanceS_212;
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim> >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -357,14 +357,14 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_212 = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim> >*>(this);
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim> >*>(this);
 }
 
 // src: RTTI (vtable)
 BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim> >::EventSource(void* manager) {
     BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(manager, this);
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ctor_HUDPerkVaultBoyModel
+}   // namespace ns_BSTGlobalEvent_EventSource_ctor_ShowingDialogueSpeechChallengeAnim
 
 // @f4 0x140a7cd40
 namespace ns_BSTGlobalEvent_EventSource_BSTValueRequestEvent_ShowingVATSCritAnim_ctor {
@@ -392,7 +392,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingVATSCritAnim> >* BSTSingletonSDMBase_pinstanceS_210;
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingVATSCritAnim> >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingVATSCritAnim;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -434,7 +434,7 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_210 = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingVATSCritAnim> >*>(this);
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingVATSCritAnim = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingVATSCritAnim> >*>(this);
 }
 
 // src: RTTI (vtable)
@@ -468,7 +468,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<ShowingDialogueSpeechChallengeAnim>* BSTSingletonSDMBase_pinstanceS_211;
+extern BSTGlobalEvent::EventSource<ShowingDialogueSpeechChallengeAnim>* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingDialogueSpeechChallengeAnim;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -510,7 +510,7 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_211 = static_cast<BSTGlobalEvent::EventSource<ShowingDialogueSpeechChallengeAnim>*>(this);
+    BSTSingletonSDMBase_pinstanceS_EventSource_ShowingDialogueSpeechChallengeAnim = static_cast<BSTGlobalEvent::EventSource<ShowingDialogueSpeechChallengeAnim>*>(this);
 }
 
 // src: RTTI (vtable)
@@ -544,7 +544,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<ShowingVATSCritAnim>* BSTSingletonSDMBase_pinstanceS_209;
+extern BSTGlobalEvent::EventSource<ShowingVATSCritAnim>* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingVATSCritAnim;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -586,7 +586,7 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_209 = static_cast<BSTGlobalEvent::EventSource<ShowingVATSCritAnim>*>(this);
+    BSTSingletonSDMBase_pinstanceS_EventSource_ShowingVATSCritAnim = static_cast<BSTGlobalEvent::EventSource<ShowingVATSCritAnim>*>(this);
 }
 
 // src: RTTI (vtable)
@@ -667,25 +667,25 @@ public:
     BSFixedString(const BSFixedString& other);
     ~BSFixedString();
 
-    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign_BSFixedString(other); }
+    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign(other); }
 
     // BSFixedString::operator=(BSFixedString&)  // src: modding community (Buffout 4 PDB)
-    BSFixedString& BSFixedString_operator_assign_BSFixedString(const BSFixedString& other);
+    BSFixedString& BSFixedString_operator_assign(const BSFixedString& other);
 
     void* data;
 };
 // A case-sensitive shared string.  src: modding community (Buffout 4 PDB)
 class BSFixedStringCS {
 public:
-    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_BSFixedString(other); }
+    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_2(other); }
     ~BSFixedStringCS() { BSFixedStringCS_dtor(); }
-    BSFixedStringCS& operator=(BSFixedStringCS& other) { return BSFixedStringCS_operator_assign_BSFixedString(other); }
+    BSFixedStringCS& operator=(BSFixedStringCS& other) { return BSFixedStringCS_operator_assign(other); }
 
     // BSFixedStringCS::operator=(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    BSFixedStringCS& BSFixedStringCS_operator_assign_BSFixedString(BSFixedStringCS& other);
+    BSFixedStringCS& BSFixedStringCS_operator_assign(BSFixedStringCS& other);
 
     // BSFixedStringCS::BSFixedStringCS(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    void BSFixedStringCS_ctor_BSFixedString(BSFixedStringCS& other);
+    void BSFixedStringCS_ctor_2(BSFixedStringCS& other);
     // BSFixedStringCS::~BSFixedStringCS  // src: modding community (Buffout 4 PDB)
     void BSFixedStringCS_dtor();
 
@@ -774,14 +774,14 @@ public:
 };
 
 // The global source of value requests for HUDPerkVaultBoySwfDisplayEvent, when it exists.  src: reasoned
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDPerkVaultBoySwfDisplayEvent> >* BSTSingletonSDMBase_pinstanceS_206;
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDPerkVaultBoySwfDisplayEvent> >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent;
 
 // Stops answering requests and announces that the value is gone.  src: modding community (Buffout 4 PDB)
 template <>
 BSTValueEventSource<HUDPerkVaultBoySwfDisplayEvent>::~BSTValueEventSource()
 {
-    if (BSTSingletonSDMBase_pinstanceS_206) {
-        BSTSingletonSDMBase_pinstanceS_206->source.UnregisterSink(this);
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent->source.UnregisterSink(this);
     }
     ClearValue();
 }
@@ -929,12 +929,12 @@ class BSTValueRequestEvent
 };
 
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDPerkVaultBoySwfDisplayEvent> >'s singleton pointer
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDPerkVaultBoySwfDisplayEvent> >* BSTSingletonSDMBase_pinstanceS_206;
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDPerkVaultBoySwfDisplayEvent> >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent;
 
 template <>
 inline BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDPerkVaultBoySwfDisplayEvent> >* BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDPerkVaultBoySwfDisplayEvent> >::GetInstance()
 {
-    return BSTSingletonSDMBase_pinstanceS_206;
+    return BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent;
 }
 
 template <class Event>

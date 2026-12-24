@@ -17,10 +17,10 @@ int FormatTextBuffer(char* buffer, unsigned __int64 size, const char* format, ..
 extern "C" {
 extern BSFixedString BSFixedString_QEmptyString_empty;
 extern int BSFixedString_QEmptyString_local_static_guard;
-extern const char string_2[];
+extern const char str_empty[];
 extern char atexit_BSFixedString_QEmptyString_empty;
 int atexit_atonexit(char* registry);
-BSFixedString& BSFixedString_operator_assign_BSFixedString(BSFixedString& target, const BSFixedString& source);
+BSFixedString& BSFixedString_operator_assign(BSFixedString& target, const BSFixedString& source);
 }
 
 // The argument supplied to the message generator: a pointer to a holder whose
@@ -50,7 +50,7 @@ BSFixedString& CachedErrorMessageImpl_lambda7e875a23::GetErrorMessage(BSFixedStr
     const int guard = BSFixedString_QEmptyString_local_static_guard;
     if ((guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard = guard | 1;
-        new (&BSFixedString_QEmptyString_empty) BSFixedString(string_2);
+        new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
         atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
     }
 
@@ -62,7 +62,7 @@ BSFixedString& CachedErrorMessageImpl_lambda7e875a23::GetErrorMessage(BSFixedStr
         cachedMessage = formatted;
     }
 
-    return BSFixedString_operator_assign_BSFixedString(result, cachedMessage);
+    return BSFixedString_operator_assign(result, cachedMessage);
 }
 
 } // namespace Internal

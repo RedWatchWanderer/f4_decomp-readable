@@ -6,10 +6,10 @@
 #include <string.h>
 
 // @f4 0x142318690
-namespace ns_Scaleform_HashSet_Add_u_int {
-extern void Scaleform_HashSetBase_add_void_u_int_u_int64(uint64_t, uint64_t, uint64_t, uint64_t);
+namespace ns_Scaleform_HashSet_Add_FixedSizeHash {
+extern void Scaleform_HashSetBase_add_uint_HashsetCachedEntry(uint64_t, uint64_t, uint64_t, uint64_t);
 
-void Scaleform_HashSet_Add_u_int(uint64_t argument1,int64_t argument2)
+void Scaleform_HashSet_Add_FixedSizeHash(uint64_t argument1,int64_t argument2)
 {
   int64_t value1;
   int64_t value2;
@@ -22,16 +22,16 @@ void Scaleform_HashSet_Add_u_int(uint64_t argument1,int64_t argument2)
     value2 = value2 + -1;
     value3 = value3 * 0x1003f + (uint64_t)*(uint8_t *)(value1 + argument2);
   } while (value2 != 0);
-  Scaleform_HashSetBase_add_void_u_int_u_int64((uint64_t)(argument1), (uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(value3));
+  Scaleform_HashSetBase_add_uint_HashsetCachedEntry((uint64_t)(argument1), (uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(value3));
   return;
 }
-}   // namespace ns_Scaleform_HashSet_Add_u_int
+}   // namespace ns_Scaleform_HashSet_Add_FixedSizeHash
 
 // @f4 0x1423186d0
-namespace ns_Scaleform_HashSetBase_Add_void_u_int {
-void Scaleform_HashSetBase_add_void_u_int_u_int64(const void* object, const void* key, const uint8_t* source, uint64_t hash);
+namespace ns_Scaleform_HashSetBase_Add_FixedSizeHash {
+void Scaleform_HashSetBase_add_uint_HashsetCachedEntry(const void* object, const void* key, const uint8_t* source, uint64_t hash);
 
-void Scaleform_HashSetBase_Add_void_u_int(const void* object, const void* key, const uint8_t* source)
+void Scaleform_HashSetBase_Add_FixedSizeHash(const void* object, const void* key, const uint8_t* source)
 {
     uint64_t count = 4;
     uint64_t hash = 0x1505;
@@ -39,9 +39,9 @@ void Scaleform_HashSetBase_Add_void_u_int(const void* object, const void* key, c
         uint8_t value = source[--count];
         hash = hash * 0x1003f + value;
     } while (count != 0);
-    Scaleform_HashSetBase_add_void_u_int_u_int64(object, key, source, hash);
+    Scaleform_HashSetBase_add_uint_HashsetCachedEntry(object, key, source, hash);
 }
-}   // namespace ns_Scaleform_HashSetBase_Add_void_u_int
+}   // namespace ns_Scaleform_HashSetBase_Add_FixedSizeHash
 
 // @f4 0x142318700
 namespace ns_Scaleform_Render_ComputeBoundsFill_Scaleform_Render_Matrix2x4_float {
@@ -81,7 +81,7 @@ uint64_t Scaleform_Construct_Scaleform_Render_FillStyleType(uint64_t arg1, uint6
 }   // namespace ns_Scaleform_Construct_Scaleform_Render_FillStyleType
 
 // @f4 0x1423187b0
-namespace ns_Scaleform_HashSetBase_add_void_u_int_u_int64 {
+namespace ns_Scaleform_HashSetBase_add_uint_HashsetCachedEntry {
 // Open-addressing hash set with cached hashes (Scaleform GFx HashSetBase layout).
 struct HashEntry
 {
@@ -112,15 +112,15 @@ struct HashSetUInt32
     void Add(void* heapAddr, const uint32_t& key, uint64_t hashValue);
 };
 
-void Scaleform_HashSetBase_setRawCapacity_GFx_ShapeSwf(HashSetUInt32* set, void* heapAddr, uint64_t newSize);
+void Scaleform_HashSetBase_setRawCapacity_uint_FixedSizeHash(HashSetUInt32* set, void* heapAddr, uint64_t newSize);
 
 // src: reasoned name (Scaleform HashSetBase::add with CheckExpand inlined)
 void HashSetUInt32::Add(void* heapAddr, const uint32_t& key, uint64_t hashValue)
 {
     if (table == nullptr) {
-        Scaleform_HashSetBase_setRawCapacity_GFx_ShapeSwf(this, heapAddr, 8);
+        Scaleform_HashSetBase_setRawCapacity_uint_FixedSizeHash(this, heapAddr, 8);
     } else if (table->entryCount * 5 > (table->sizeMask + 1) * 4) {
-        Scaleform_HashSetBase_setRawCapacity_GFx_ShapeSwf(this, heapAddr, (table->sizeMask + 1) * 2);
+        Scaleform_HashSetBase_setRawCapacity_uint_FixedSizeHash(this, heapAddr, (table->sizeMask + 1) * 2);
     }
 
     hashValue &= table->sizeMask;
@@ -158,10 +158,10 @@ void HashSetUInt32::Add(void* heapAddr, const uint32_t& key, uint64_t hashValue)
 
     naturalEntry->hashValue = hashValue;
 }
-}   // namespace ns_Scaleform_HashSetBase_add_void_u_int_u_int64
+}   // namespace ns_Scaleform_HashSetBase_add_uint_HashsetCachedEntry
 
 // @f4 0x142318a30
-namespace ns_Scaleform_Ptr_Scaleform_Render_GradientData_ctor_Scaleform_Ptr_Scaleform_Render_GradientData {
+namespace ns_Scaleform_Ptr_Scaleform_Render_GradientData_ctor_GFx_ShapeSwf {
 void Scaleform_RefCountImpl_AddRef(void* object);
 
 struct ObjectSlot
@@ -169,7 +169,7 @@ struct ObjectSlot
     void* object;
 };
 
-ObjectSlot* Scaleform_Ptr_Scaleform_Render_GradientData_ctor_Scaleform_Ptr_Scaleform_Render_GradientData(ObjectSlot* destination, ObjectSlot* source)
+ObjectSlot* Scaleform_Ptr_Scaleform_Render_GradientData_ctor_GFx_ShapeSwf(ObjectSlot* destination, ObjectSlot* source)
 {
     void* object = source->object;
     if (object)
@@ -177,10 +177,10 @@ ObjectSlot* Scaleform_Ptr_Scaleform_Render_GradientData_ctor_Scaleform_Ptr_Scale
     destination->object = source->object;
     return destination;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_Render_GradientData_ctor_Scaleform_Ptr_Scaleform_Render_GradientData
+}   // namespace ns_Scaleform_Ptr_Scaleform_Render_GradientData_ctor_GFx_ShapeSwf
 
 // @f4 0x142318a80
-namespace ns_Scaleform_Ptr_Scaleform_GFx_ShapeDataBase_ctor_Scaleform_GFx_ShapeDataBase {
+namespace ns_Scaleform_Ptr_Scaleform_GFx_ShapeDataBase_ctor_GFx_ShapeSwf {
 void Scaleform_RefCountImpl_AddRef(void* object);
 
 struct ObjectSlot
@@ -188,14 +188,14 @@ struct ObjectSlot
     void* object;
 };
 
-ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ShapeDataBase_ctor_Scaleform_GFx_ShapeDataBase(ObjectSlot* slot, void* replacement)
+ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ShapeDataBase_ctor_GFx_ShapeSwf(ObjectSlot* slot, void* replacement)
 {
     if (replacement)
         Scaleform_RefCountImpl_AddRef(replacement);
     slot->object = replacement;
     return slot;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_ShapeDataBase_ctor_Scaleform_GFx_ShapeDataBase
+}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_ShapeDataBase_ctor_GFx_ShapeSwf
 
 // @f4 0x142318ad0
 namespace ns_Scaleform_Render_ComplexFill_ctor {
@@ -252,7 +252,7 @@ ComplexFill::ComplexFill(ComplexFill const& o)
 }   // namespace ns_Scaleform_Render_ComplexFill_ctor
 
 // @f4 0x142318bc0
-namespace ns_Scaleform_GFx_ConstShapeWithStyles_ctor_Scaleform_GFx_ConstShapeWithStyles {
+namespace ns_Scaleform_GFx_ConstShapeWithStyles_ctor_GFx_ShapeSwf {
 // src: PC_PDB_2019 0x142318bc0 (declaration types; members are read and written at byte offsets)
 
 extern uint8_t Scaleform_RefCountImplCore_vftable[];
@@ -266,7 +266,7 @@ struct Vol142318bc0_8_uint32_t
     uint32_t volatile f;
 };
 
-uint8_t* Scaleform_GFx_ConstShapeWithStyles_ctor_Scaleform_GFx_ConstShapeWithStyles(uint8_t* a0, uint8_t* a1)
+uint8_t* Scaleform_GFx_ConstShapeWithStyles_ctor_GFx_ShapeSwf(uint8_t* a0, uint8_t* a1)
 {
     uint8_t t0;
     *(uint64_t*)(a0) = (uint64_t)Scaleform_RefCountImplCore_vftable;
@@ -288,7 +288,7 @@ uint8_t* Scaleform_GFx_ConstShapeWithStyles_ctor_Scaleform_GFx_ConstShapeWithSty
     ((uint64_t*)(a0 + 0x38))[0] = (uint64_t)0;
     return a0;
 }
-}   // namespace ns_Scaleform_GFx_ConstShapeWithStyles_ctor_Scaleform_GFx_ConstShapeWithStyles
+}   // namespace ns_Scaleform_GFx_ConstShapeWithStyles_ctor_GFx_ShapeSwf
 
 // @f4 0x142319250
 namespace ns_Scaleform_GFx_ShapeDataBase_ctor {
@@ -645,7 +645,7 @@ namespace Scaleform
 }   // namespace ns_Scaleform_GFx_SwfShapeDecoder_ctor
 
 // @f4 0x142319740
-namespace ns_Scaleform_Array_dtor_GFx_ShapeSwf {
+namespace ns_Scaleform_Array_dtor_FillStyleType_259 {
 namespace Scaleform
 {
     struct ArrayDefaultPolicy;
@@ -665,72 +665,72 @@ namespace Scaleform
 
 typedef Scaleform::ArrayDataBase<Scaleform::Render::FillStyleType,
     Scaleform::AllocatorGH<Scaleform::Render::FillStyleType, 259>,
-    Scaleform::ArrayDefaultPolicy> Scaleform_Array_dtor_GFx_ShapeSwf_FillStyleArrayData;
+    Scaleform::ArrayDefaultPolicy> Scaleform_Array_dtor_FillStyleType_259_FillStyleArrayData;
 
 // Destroys the fill-style array data (a destructor thunk that only forwards). Name unknown.
-void Scaleform_Array_dtor_GFx_ShapeSwf(Scaleform_Array_dtor_GFx_ShapeSwf_FillStyleArrayData* apData)
+void Scaleform_Array_dtor_FillStyleType_259(Scaleform_Array_dtor_FillStyleType_259_FillStyleArrayData* apData)
 {
-    apData->~Scaleform_Array_dtor_GFx_ShapeSwf_FillStyleArrayData();
+    apData->~Scaleform_Array_dtor_FillStyleType_259_FillStyleArrayData();
 }
-}   // namespace ns_Scaleform_Array_dtor_GFx_ShapeSwf
+}   // namespace ns_Scaleform_Array_dtor_FillStyleType_259
 
 // @f4 0x142319750
-namespace ns_Scaleform_Array_dtor_GFx_ShapeSwf_2 {
-void Scaleform_ArrayDataBase_dtor_GFx_ShapeSwf_2();
+namespace ns_Scaleform_Array_dtor_StrokeStyleType_259 {
+void Scaleform_ArrayDataBase_dtor_StrokeStyleType_259();
 
-void Scaleform_Array_dtor_GFx_ShapeSwf_2(void)
+void Scaleform_Array_dtor_StrokeStyleType(void)
 {
-    Scaleform_ArrayDataBase_dtor_GFx_ShapeSwf_2();
+    Scaleform_ArrayDataBase_dtor_StrokeStyleType_259();
     return;
 }
-}   // namespace ns_Scaleform_Array_dtor_GFx_ShapeSwf_2
+}   // namespace ns_Scaleform_Array_dtor_StrokeStyleType_259
 
 // @f4 0x142319760
-namespace ns_Scaleform_ArrayBase_dtor_GFx_ShapeSwf {
-void Scaleform_ArrayDataBase_dtor_GFx_ShapeSwf();
+namespace ns_Scaleform_ArrayBase_dtor_FillStyleType_259 {
+void Scaleform_ArrayDataBase_dtor_FillStyleType_259();
 
-void Scaleform_ArrayBase_dtor_GFx_ShapeSwf(void)
+void Scaleform_ArrayBase_dtor_FillStyleType_259(void)
 {
-    Scaleform_ArrayDataBase_dtor_GFx_ShapeSwf();
+    Scaleform_ArrayDataBase_dtor_FillStyleType_259();
     return;
 }
-}   // namespace ns_Scaleform_ArrayBase_dtor_GFx_ShapeSwf
+}   // namespace ns_Scaleform_ArrayBase_dtor_FillStyleType_259
 
 // @f4 0x142319770
-namespace ns_Scaleform_ArrayBase_dtor_GFx_ShapeSwf_2 {
-void Scaleform_ArrayDataBase_dtor_GFx_ShapeSwf_2();
+namespace ns_Scaleform_ArrayBase_dtor_StrokeStyleType_259 {
+void Scaleform_ArrayDataBase_dtor_StrokeStyleType_259();
 
-void Scaleform_ArrayBase_dtor_GFx_ShapeSwf_2(void)
+void Scaleform_ArrayBase_dtor_StrokeStyleType(void)
 {
-    Scaleform_ArrayDataBase_dtor_GFx_ShapeSwf_2();
+    Scaleform_ArrayDataBase_dtor_StrokeStyleType_259();
     return;
 }
-}   // namespace ns_Scaleform_ArrayBase_dtor_GFx_ShapeSwf_2
+}   // namespace ns_Scaleform_ArrayBase_dtor_StrokeStyleType_259
 
 // @f4 0x142319780
-namespace ns_Scaleform_ArrayData_dtor_GFx_ShapeSwf {
-void Scaleform_ArrayDataBase_dtor_GFx_ShapeSwf();
+namespace ns_Scaleform_ArrayData_dtor_FillStyleType_259 {
+void Scaleform_ArrayDataBase_dtor_FillStyleType_259();
 
-void Scaleform_ArrayData_dtor_GFx_ShapeSwf(void)
+void Scaleform_ArrayData_dtor_FillStyleType_259(void)
 {
-    Scaleform_ArrayDataBase_dtor_GFx_ShapeSwf();
+    Scaleform_ArrayDataBase_dtor_FillStyleType_259();
     return;
 }
-}   // namespace ns_Scaleform_ArrayData_dtor_GFx_ShapeSwf
+}   // namespace ns_Scaleform_ArrayData_dtor_FillStyleType_259
 
 // @f4 0x142319790
-namespace ns_Scaleform_ArrayData_dtor_GFx_ShapeSwf_2 {
-void Scaleform_ArrayDataBase_dtor_GFx_ShapeSwf_2();
+namespace ns_Scaleform_ArrayData_dtor_StrokeStyleType_259 {
+void Scaleform_ArrayDataBase_dtor_StrokeStyleType_259();
 
-void Scaleform_ArrayData_dtor_GFx_ShapeSwf_2(void)
+void Scaleform_ArrayData_dtor_StrokeStyleType_259(void)
 {
-    Scaleform_ArrayDataBase_dtor_GFx_ShapeSwf_2();
+    Scaleform_ArrayDataBase_dtor_StrokeStyleType_259();
     return;
 }
-}   // namespace ns_Scaleform_ArrayData_dtor_GFx_ShapeSwf_2
+}   // namespace ns_Scaleform_ArrayData_dtor_StrokeStyleType_259
 
 // @f4 0x1423197a0
-namespace ns_Scaleform_ArrayDataBase_dtor_GFx_ShapeSwf {
+namespace ns_Scaleform_ArrayDataBase_dtor_FillStyleType_259 {
 struct SharedObject;
 
 // Heap interface; only Free (slot 12) is used here.
@@ -769,11 +769,11 @@ struct KeyedReferenceArray
     KeyedReference* data;  // 0x00
     uint64_t size;         // 0x08
 
-    void Scaleform_ArrayDataBase_dtor_GFx_ShapeSwf();
+    void Scaleform_ArrayDataBase_dtor_FillStyleType_259();
 };
 
 // Drops the references, last first, then frees the storage.
-void KeyedReferenceArray::Scaleform_ArrayDataBase_dtor_GFx_ShapeSwf()
+void KeyedReferenceArray::Scaleform_ArrayDataBase_dtor_FillStyleType_259()
 {
     KeyedReference* entry = data + size - 1;
     for (uint64_t count = size; count; --count)
@@ -785,10 +785,10 @@ void KeyedReferenceArray::Scaleform_ArrayDataBase_dtor_GFx_ShapeSwf()
     if (data)
         Scaleform_Memory_pGlobalHeap->Free(data);
 }
-}   // namespace ns_Scaleform_ArrayDataBase_dtor_GFx_ShapeSwf
+}   // namespace ns_Scaleform_ArrayDataBase_dtor_FillStyleType_259
 
 // @f4 0x142319820
-namespace ns_Scaleform_ArrayDataBase_dtor_GFx_ShapeSwf_2 {
+namespace ns_Scaleform_ArrayDataBase_dtor_StrokeStyleType_259 {
 struct Allocator;
 
 struct Object
@@ -825,7 +825,7 @@ struct Manager
 
 extern Allocator* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_ArrayDataBase_dtor_GFx_ShapeSwf_2(Owner* owner)
+void Scaleform_ArrayDataBase_dtor_StrokeStyleType_259(Owner* owner)
 {
     uint64_t count = owner->count;
     Object* entry = owner->data + count - 1;
@@ -841,7 +841,7 @@ void Scaleform_ArrayDataBase_dtor_GFx_ShapeSwf_2(Owner* owner)
     if (owner->data)
         (*reinterpret_cast<Manager**>(&Scaleform_Memory_pGlobalHeap))->unk60(owner->data);
 }
-}   // namespace ns_Scaleform_ArrayDataBase_dtor_GFx_ShapeSwf_2
+}   // namespace ns_Scaleform_ArrayDataBase_dtor_StrokeStyleType_259
 
 // @f4 0x1423198b0
 namespace ns_Scaleform_GFx_ConstShapeWithStyles_dtor {
@@ -996,13 +996,13 @@ struct Object
 	Member28_Object k28;
 };
 
-void Scaleform_ArrayDataBase_dtor_GFx_ShapeSwf_2(void*);
-void Scaleform_ArrayDataBase_dtor_GFx_ShapeSwf(void*);
+void Scaleform_ArrayDataBase_dtor_StrokeStyleType_259(void*);
+void Scaleform_ArrayDataBase_dtor_FillStyleType_259(void*);
 
 void Scaleform_GFx_ShapeSwfReader_dtor(Object* apThis)
 {
-	Scaleform_ArrayDataBase_dtor_GFx_ShapeSwf_2(&apThis->k28);
-	Scaleform_ArrayDataBase_dtor_GFx_ShapeSwf(&apThis->k10);
+	Scaleform_ArrayDataBase_dtor_StrokeStyleType_259(&apThis->k28);
+	Scaleform_ArrayDataBase_dtor_FillStyleType_259(&apThis->k10);
 }
 }   // namespace ns_Scaleform_GFx_ShapeSwfReader_dtor
 
@@ -1038,28 +1038,28 @@ HandleHolder* Scaleform_Ptr_Scaleform_Render_ShapeMeshProvider_operator_assign_G
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_ShapeMeshProvider_operator_assign_GFx_ShapeSwf
 
 // @f4 0x142319b00
-namespace ns_Scaleform_ArrayBase_operator_index_GFx_ShapeSwf {
+namespace ns_Scaleform_ArrayBase_operator_index_Render_StrokeStyleType_AllocatorGH_GFx_ShapeSwf {
 struct BSTArrayBase {
     void* data;
 };
 
-void* Scaleform_ArrayBase_operator_index_GFx_ShapeSwf(const BSTArrayBase* array, uint64_t index)
+void* Scaleform_ArrayBase_operator_index_Render_StrokeStyleType_AllocatorGH_GFx_ShapeSwf(const BSTArrayBase* array, uint64_t index)
 {
     return (char*)array->data + index * 5 * 8;
 }
-}   // namespace ns_Scaleform_ArrayBase_operator_index_GFx_ShapeSwf
+}   // namespace ns_Scaleform_ArrayBase_operator_index_Render_StrokeStyleType_AllocatorGH_GFx_ShapeSwf
 
 // @f4 0x142319b10
-namespace ns_Scaleform_ArrayBase_operator_index_GFx_ShapeSwf_2 {
+namespace ns_Scaleform_ArrayBase_operator_index_Render_StrokeStyleType_AllocatorGH_GFx_ShapeSwf_2 {
 struct BSTArrayBase {
     void* data;
 };
 
-void* Scaleform_ArrayBase_operator_index_GFx_ShapeSwf_2(const BSTArrayBase* array, uint64_t index)
+void* Scaleform_ArrayBase_operator_index_Render_StrokeStyleType_AllocatorGH_GFx_ShapeSwf_2(const BSTArrayBase* array, uint64_t index)
 {
     return (char*)array->data + index * 5 * 8;
 }
-}   // namespace ns_Scaleform_ArrayBase_operator_index_GFx_ShapeSwf_2
+}   // namespace ns_Scaleform_ArrayBase_operator_index_Render_StrokeStyleType_AllocatorGH_GFx_ShapeSwf_2
 
 // @f4 0x142319b20
 namespace ns_Scaleform_Ptr_Scaleform_Render_Scale9GridInfo_operator_arrow {
@@ -1319,7 +1319,7 @@ uint8_t * Scaleform_GFx_SwfShapeCharacterDef_BindResourcesInStyles(uint8_t *self
 }   // namespace ns_Scaleform_GFx_SwfShapeCharacterDef_BindResourcesInStyles
 
 // @f4 0x14231a0b0
-namespace ns_Scaleform_HashSetBase_Clear_GFx_ShapeSwf {
+namespace ns_Scaleform_HashSetBase_Clear_uint_FixedSizeHash {
 class HeapAllocator
 {
 public:
@@ -1359,7 +1359,7 @@ struct TableOwner
     TableData* data;
 };
 
-void Scaleform_HashSetBase_Clear_GFx_ShapeSwf(TableOwner* owner)
+void Scaleform_HashSetBase_Clear_uint_FixedSizeHash(TableOwner* owner)
 {
     if (owner->data != 0)
     {
@@ -1375,7 +1375,7 @@ void Scaleform_HashSetBase_Clear_GFx_ShapeSwf(TableOwner* owner)
         owner->data = 0;
     }
 }
-}   // namespace ns_Scaleform_HashSetBase_Clear_GFx_ShapeSwf
+}   // namespace ns_Scaleform_HashSetBase_Clear_uint_FixedSizeHash
 
 // @f4 0x14231a110
 namespace ns_Scaleform_GFx_ConstShapeNoStyles_Clone {
@@ -1466,7 +1466,7 @@ public:
     virtual void ReservedSlot13() = 0;
     virtual uint64_t Invoke(uint64_t, uint32_t, uint64_t) = 0;
 };
-uint64_t Scaleform_GFx_ConstShapeWithStyles_ctor_Scaleform_GFx_ConstShapeWithStyles(uint64_t, uint64_t);
+uint64_t Scaleform_GFx_ConstShapeWithStyles_ctor_GFx_ShapeSwf(uint64_t, uint64_t);
 
 extern uint64_t Scaleform_Memory_pGlobalHeap;
 
@@ -1477,7 +1477,7 @@ uint64_t Scaleform_GFx_ConstShapeWithStyles_Clone(uint64_t arg1)
     outputValue1 = 0x47;
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_29*>(value1)->Invoke(arg1, 0x50, reinterpret_cast<uintptr_t>(&outputValue1));
     if (!(callResult1 == 0)) {
-        const uint64_t callResult2 = Scaleform_GFx_ConstShapeWithStyles_ctor_Scaleform_GFx_ConstShapeWithStyles(callResult1, arg1);
+        const uint64_t callResult2 = Scaleform_GFx_ConstShapeWithStyles_ctor_GFx_ShapeSwf(callResult1, arg1);
         return callResult2;
     }
     return callResult1;
@@ -1704,36 +1704,36 @@ long long Scaleform_GFx_SwfShapeCharacterDef_GetShape(Self* self)
 }   // namespace ns_Scaleform_GFx_SwfShapeCharacterDef_GetShape
 
 // @f4 0x14231a980
-namespace ns_Scaleform_ArrayBase_GetSize_GFx_ShapeSwf {
-// Scaleform_ArrayBase_GetSize_GFx_ShapeSwf: getter at offset 0x8 (src: reasoned from mov rax,[rcx+0x8]; ret).
+namespace ns_Scaleform_ArrayBase_GetSize_FillStyleType {
+// Scaleform_ArrayBase_GetSize_FillStyleType: getter at offset 0x8 (src: reasoned from mov rax,[rcx+0x8]; ret).
 struct Self {
     long long unk00;
     long long value;
 };
 
-long long Scaleform_ArrayBase_GetSize_GFx_ShapeSwf(Self* self)
+long long Scaleform_ArrayBase_GetSize_FillStyleType(Self* self)
 {
     return self->value;
 }
-}   // namespace ns_Scaleform_ArrayBase_GetSize_GFx_ShapeSwf
+}   // namespace ns_Scaleform_ArrayBase_GetSize_FillStyleType
 
 // @f4 0x14231a990
-namespace ns_Scaleform_ArrayBase_GetSize_GFx_ShapeSwf_2 {
+namespace ns_Scaleform_ArrayBase_GetSize_StrokeStyleType {
 // Stand-in for the class this getter belongs to; only the field it reads is known.
 class Unk {
 public:
     void* unk00;
     void* unk08;
 
-    void* Scaleform_ArrayBase_GetSize_GFx_ShapeSwf_2();
+    void* Scaleform_ArrayBase_GetSize_StrokeStyleType();
 };
 
 // Returns the pointer stored at offset 8.
-void* Unk::Scaleform_ArrayBase_GetSize_GFx_ShapeSwf_2()
+void* Unk::Scaleform_ArrayBase_GetSize_StrokeStyleType()
 {
     return unk08;
 }
-}   // namespace ns_Scaleform_ArrayBase_GetSize_GFx_ShapeSwf_2
+}   // namespace ns_Scaleform_ArrayBase_GetSize_StrokeStyleType
 
 // @f4 0x14231a9a0
 namespace ns_Scaleform_GFx_ConstShapeWithStyles_GetStrokeStyle {
@@ -2084,8 +2084,8 @@ struct Localm48
 };
 
 unsigned char Scaleform_GFx_ShapeSwfReader_Read(void*, Arg1*, unsigned __int64, unsigned __int64, unsigned char);
-void Scaleform_ArrayDataBase_dtor_GFx_ShapeSwf_2(void*);
-void Scaleform_ArrayDataBase_dtor_GFx_ShapeSwf(void*);
+void Scaleform_ArrayDataBase_dtor_StrokeStyleType_259(void*);
+void Scaleform_ArrayDataBase_dtor_FillStyleType_259(void*);
 
 unsigned char Scaleform_GFx_ConstShapeNoStyles_Read(unsigned __int64 auiArg0, Arg1* apArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned char auiArg4)
 {
@@ -2102,8 +2102,8 @@ unsigned char Scaleform_GFx_ConstShapeNoStyles_Read(unsigned __int64 auiArg0, Ar
 	kLocalm48.u8 = (unsigned __int64)v1;
 	unsigned char r0 = Scaleform_GFx_ShapeSwfReader_Read(&kLocalm48, apArg1, auiArg2, auiArg3, (unsigned char)((unsigned char)auiArg4));
 	unsigned int v2 = (unsigned char)r0;
-	Scaleform_ArrayDataBase_dtor_GFx_ShapeSwf_2(&kLocalm48.u28);
-	Scaleform_ArrayDataBase_dtor_GFx_ShapeSwf(&kLocalm48.u10);
+	Scaleform_ArrayDataBase_dtor_StrokeStyleType_259(&kLocalm48.u28);
+	Scaleform_ArrayDataBase_dtor_FillStyleType_259(&kLocalm48.u10);
 	return (unsigned char)v2;
 }
 }   // namespace ns_Scaleform_GFx_ConstShapeNoStyles_Read
@@ -3889,7 +3889,7 @@ int    ShapeSwfReader::ReadStrokeStyles(LoadProcess* p, TagType tagType)
 }   // namespace ns_Scaleform_GFx_ShapeSwfReader_ReadStrokeStyles
 
 // @f4 0x14231d8b0
-namespace ns_Scaleform_ArrayDataBase_Reserve_GFx_ShapeSwf {
+namespace ns_Scaleform_ArrayDataBase_Reserve_FillStyleType_259 {
 namespace Scaleform {
 	typedef unsigned __int64 UPInt;
 
@@ -3985,10 +3985,10 @@ namespace Scaleform {
 		}
 	}
 }
-}   // namespace ns_Scaleform_ArrayDataBase_Reserve_GFx_ShapeSwf
+}   // namespace ns_Scaleform_ArrayDataBase_Reserve_FillStyleType_259
 
 // @f4 0x14231d950
-namespace ns_Scaleform_ArrayDataBase_Reserve_GFx_ShapeSwf_2 {
+namespace ns_Scaleform_ArrayDataBase_Reserve_StrokeStyleType_259 {
 namespace Scaleform {
 	typedef unsigned __int64 UPInt;
 
@@ -4084,10 +4084,10 @@ namespace Scaleform {
 		}
 	}
 }
-}   // namespace ns_Scaleform_ArrayDataBase_Reserve_GFx_ShapeSwf_2
+}   // namespace ns_Scaleform_ArrayDataBase_Reserve_StrokeStyleType_259
 
 // @f4 0x14231d9f0
-namespace ns_Scaleform_ArrayBase_Resize_GFx_ShapeSwf {
+namespace ns_Scaleform_ArrayBase_Resize_FillStyleType {
 struct Element
 {
     uint8_t unknown000[8];
@@ -4100,12 +4100,12 @@ struct Object
     uint64_t count;
 };
 
-extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_ShapeSwf(Object* object, Object* other, uint64_t count);
+extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct_FillStyleType_259(Object* object, Object* other, uint64_t count);
 
-void Scaleform_ArrayBase_Resize_GFx_ShapeSwf(Object* object, uint64_t count)
+void Scaleform_ArrayBase_Resize_FillStyleType(Object* object, uint64_t count)
 {
     uint64_t oldCount = object->count;
-    Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_ShapeSwf(object, object, count);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_FillStyleType_259(object, object, count);
     if (count > oldCount)
     {
         Element* element = object->elements + oldCount;
@@ -4119,10 +4119,10 @@ void Scaleform_ArrayBase_Resize_GFx_ShapeSwf(Object* object, uint64_t count)
         }
     }
 }
-}   // namespace ns_Scaleform_ArrayBase_Resize_GFx_ShapeSwf
+}   // namespace ns_Scaleform_ArrayBase_Resize_FillStyleType
 
 // @f4 0x14231da60
-namespace ns_Scaleform_ArrayBase_Resize_GFx_ShapeSwf_2 {
+namespace ns_Scaleform_ArrayBase_Resize_StrokeStyleType_259 {
 struct Element
 {
     uint8_t unknown000[0x18];
@@ -4136,12 +4136,12 @@ struct ElementArray
     uint64_t count;
 };
 
-void Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_ShapeSwf_2(ElementArray* array, ElementArray* other, uint64_t count);
+void Scaleform_ArrayDataBase_ResizeNoConstruct_StrokeStyleType_259(ElementArray* array, ElementArray* other, uint64_t count);
 
-void Scaleform_ArrayBase_Resize_GFx_ShapeSwf_2(ElementArray* array, uint64_t count)
+void Scaleform_ArrayBase_Resize_StrokeStyleType_259(ElementArray* array, uint64_t count)
 {
     uint64_t oldCount = array->count;
-    Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_ShapeSwf_2(array, array, count);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_StrokeStyleType_259(array, array, count);
     if (count <= oldCount)
         return;
     Element* element = array->elements + oldCount;
@@ -4157,10 +4157,10 @@ void Scaleform_ArrayBase_Resize_GFx_ShapeSwf_2(ElementArray* array, uint64_t cou
         --remaining;
     }
 }
-}   // namespace ns_Scaleform_ArrayBase_Resize_GFx_ShapeSwf_2
+}   // namespace ns_Scaleform_ArrayBase_Resize_StrokeStyleType_259
 
 // @f4 0x14231dad0
-namespace ns_Scaleform_ArrayData_Resize_GFx_ShapeSwf {
+namespace ns_Scaleform_ArrayData_Resize_FillStyleType_259 {
 // Sixteen-byte array element; construction clears its second field.
 struct PairEntry
 {
@@ -4172,7 +4172,7 @@ struct PairEntry
 
 struct PairArrayData;
 
-void Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_ShapeSwf(PairArrayData* array, const void* heapAddress, size_t newSize);
+void Scaleform_ArrayDataBase_ResizeNoConstruct_FillStyleType_259(PairArrayData* array, const void* heapAddress, size_t newSize);
 
 // Constructs count default entries at items.
 inline void ConstructEntries(PairEntry* items, size_t count)
@@ -4187,21 +4187,21 @@ struct PairArrayData
     PairEntry* data;  // 0x00
     size_t size;      // 0x08
 
-    void Scaleform_ArrayData_Resize_GFx_ShapeSwf(size_t newSize);
+    void Scaleform_ArrayData_Resize_FillStyleType_259(size_t newSize);
 };
 
 // Resizes the storage and default-constructs any entries added at the end.
-void PairArrayData::Scaleform_ArrayData_Resize_GFx_ShapeSwf(size_t newSize)
+void PairArrayData::Scaleform_ArrayData_Resize_FillStyleType_259(size_t newSize)
 {
     size_t oldSize = size;
-    Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_ShapeSwf(this, this, newSize);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_FillStyleType_259(this, this, newSize);
     if (newSize > oldSize)
         ConstructEntries(data + oldSize, newSize - oldSize);
 }
-}   // namespace ns_Scaleform_ArrayData_Resize_GFx_ShapeSwf
+}   // namespace ns_Scaleform_ArrayData_Resize_FillStyleType_259
 
 // @f4 0x14231db40
-namespace ns_Scaleform_ArrayData_Resize_GFx_ShapeSwf_2 {
+namespace ns_Scaleform_ArrayData_Resize_StrokeStyleType_259 {
 struct EntryResource;
 
 struct Entry
@@ -4222,12 +4222,12 @@ struct EntryArray
     size_t capacity;
 };
 
-void Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_ShapeSwf_2(EntryArray* array, EntryArray* allocator, size_t count);
+void Scaleform_ArrayDataBase_ResizeNoConstruct_StrokeStyleType_259(EntryArray* array, EntryArray* allocator, size_t count);
 
-void Scaleform_ArrayData_Resize_GFx_ShapeSwf_2(EntryArray* array, size_t count)
+void Scaleform_ArrayData_Resize_StrokeStyleType_259(EntryArray* array, size_t count)
 {
     const size_t oldCount = array->count;
-    Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_ShapeSwf_2(array, array, count);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_StrokeStyleType_259(array, array, count);
     if (count > oldCount)
     {
         Entry* entry = &array->entries[oldCount];
@@ -4235,10 +4235,10 @@ void Scaleform_ArrayData_Resize_GFx_ShapeSwf_2(EntryArray* array, size_t count)
             new (entry) Entry;
     }
 }
-}   // namespace ns_Scaleform_ArrayData_Resize_GFx_ShapeSwf_2
+}   // namespace ns_Scaleform_ArrayData_Resize_StrokeStyleType_259
 
 // @f4 0x14231dbb0
-namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_ShapeSwf {
+namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_FillStyleType_259 {
 void Scaleform_RefCountImpl_Release(void* object);   // Scaleform::RefCountVImpl::Release
 
 namespace Scaleform {
@@ -4295,7 +4295,7 @@ void ArrayDataBase<Render::FillStyleType, AllocatorGH<Render::FillStyleType, 259
 }
 
 }
-}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_ShapeSwf
+}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_FillStyleType_259
 
 // @f4 0x14231dd50
 namespace ns_Scaleform_GFx_SwfShapeCharacterDef_SetRectBoundsLocal {
@@ -4338,7 +4338,7 @@ void Object::Scaleform_GFx_SwfShapeCharacterDef_SetRectBoundsLocal()
 }   // namespace ns_Scaleform_GFx_SwfShapeCharacterDef_SetRectBoundsLocal
 
 // @f4 0x14231df80
-namespace ns_Scaleform_HashSetBase_setRawCapacity_GFx_ShapeSwf {
+namespace ns_Scaleform_HashSetBase_setRawCapacity_uint_FixedSizeHash {
 // src: PC_PDB_2019 0x14231df80
 // Scaleform/GFx/GFx_ShapeSwf.cpp (template from Scaleform/Kernel/SF_Hash.h)
 
@@ -4519,7 +4519,7 @@ void HashSetUInt::setRawCapacity(void* pheapAddr, Scaleform::UPInt newSize)
     pTable = newHash.pTable;
     newHash.pTable = 0;
 }
-}   // namespace ns_Scaleform_HashSetBase_setRawCapacity_GFx_ShapeSwf
+}   // namespace ns_Scaleform_HashSetBase_setRawCapacity_uint_FixedSizeHash
 
 // @f4 0x142b24570
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GFx_ShapeSwf {

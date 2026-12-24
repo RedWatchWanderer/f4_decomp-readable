@@ -3,7 +3,7 @@
 #include <new>
 
 // @f4 0x1422e1f50
-namespace ns_Scaleform_HashSetBase_RemoveAlt_Scaleform_GFx_Movie {
+namespace ns_Scaleform_HashSetBase_RemoveAlt_Movie {
 extern void Scaleform_RefCountImpl_Release(void* p);
 
 struct HashNode {
@@ -12,14 +12,14 @@ struct HashNode {
 };
 
 struct Entry;
-extern void Scaleform_HashsetCachedNodeEntry_ctor_GFx_IMEManager_3(Entry* dst, const Entry& src);
+extern void Scaleform_HashsetCachedNodeEntry_ctor_GFx_Movie_Ptr_ASIMEManager(Entry* dst, const Entry& src);
 
 struct Entry {
     intptr_t NextInChain;
     uintptr_t CachedHash;
     HashNode Value;
 
-    __forceinline Entry(const Entry& e) { Scaleform_HashsetCachedNodeEntry_ctor_GFx_IMEManager_3(this, e); }
+    __forceinline Entry(const Entry& e) { Scaleform_HashsetCachedNodeEntry_ctor_GFx_Movie_Ptr_ASIMEManager(this, e); }
     __forceinline bool IsEmpty() const { return NextInChain == -2; }
     __forceinline uintptr_t GetCachedHash(uintptr_t) const { return CachedHash; }
     __forceinline void Clear() {
@@ -77,10 +77,10 @@ void HashSetBase::RemoveAlt(void* const& key) {
     e->Clear();
     pTable->EntryCount--;
 }
-}   // namespace ns_Scaleform_HashSetBase_RemoveAlt_Scaleform_GFx_Movie
+}   // namespace ns_Scaleform_HashSetBase_RemoveAlt_Movie
 
 // @f4 0x1422e2080
-namespace ns_Scaleform_HashSetBase_add_GFx_IMEManager {
+namespace ns_Scaleform_HashSetBase_add_HashNode_GFx_Movie_GFx_IMEManager {
 namespace Scaleform {
 
 template <class T, int SID> struct AllocatorLH {};
@@ -342,10 +342,10 @@ void TargetHashSet::add<ValT >(void* pmemAddr, const ValT& key, uint64_t hashVal
     naturalEntry->SetCachedHash(hashValue);
 }
 }
-}   // namespace ns_Scaleform_HashSetBase_add_GFx_IMEManager
+}   // namespace ns_Scaleform_HashSetBase_add_HashNode_GFx_Movie_GFx_IMEManager
 
 // @f4 0x1422e2200
-namespace ns_Scaleform_HashSetBase_add_GFx_IMEManager_2 {
+namespace ns_Scaleform_HashSetBase_add_HashNode_GFx_Movie_GFx_IMEManager_2 {
 namespace Scaleform {
 
 template <class T, int SID> struct AllocatorLH {};
@@ -607,7 +607,7 @@ void TargetHashSet::add<ValT::NodeRef >(void* pmemAddr, const ValT::NodeRef& key
     naturalEntry->SetCachedHash(hashValue);
 }
 }
-}   // namespace ns_Scaleform_HashSetBase_add_GFx_IMEManager_2
+}   // namespace ns_Scaleform_HashSetBase_add_HashNode_GFx_Movie_GFx_IMEManager_2
 
 // @f4 0x1422e26e0
 namespace ns_Scaleform_GFx_IMEManagerBase_ctor {

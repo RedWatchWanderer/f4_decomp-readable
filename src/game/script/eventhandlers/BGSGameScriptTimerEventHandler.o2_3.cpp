@@ -140,10 +140,10 @@ public:
 };
 
 // the game's VM
-extern GameVM* BSTSingletonSDMBase_pinstanceS_45;
+extern GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;
 
 // the dump format
-extern const char string_1048[];
+extern const char str_s_7[];
 
 // vftable of the CachedErrorMessageImpl holding the header lambda
 extern const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_be00e65b_vftable[];
@@ -196,8 +196,8 @@ namespace GameScript
         DumpTimerLambda(uint64_t aObject, const BSFixedString& aScriptName, BSScript::ErrorLogger& arLogger, DumpString& arPrefix, uint32_t auiTime)
             : uiObject(aObject), rScriptName(aScriptName), rLogger(arLogger), rPrefix(arPrefix), uiTime(auiTime) {}
 
-        BSContainer::ForEachResult lambda_94ff71a3_operator_call(const ScriptTimerPtr& arspTimer) const;
-        BSContainer::ForEachResult operator()(const ScriptTimerPtr& arspTimer) const { return lambda_94ff71a3_operator_call(arspTimer); }
+        BSContainer::ForEachResult BGSGameScriptTimerEventHandler_lambda_94ff71a3_operator_call(const ScriptTimerPtr& arspTimer) const;
+        BSContainer::ForEachResult operator()(const ScriptTimerPtr& arspTimer) const { return BGSGameScriptTimerEventHandler_lambda_94ff71a3_operator_call(arspTimer); }
 
         uint64_t uiObject;
         const BSFixedString& rScriptName;
@@ -212,8 +212,8 @@ namespace GameScript
         DumpGameTimerLambda(uint64_t aObject, const BSFixedString& aScriptName, BSScript::ErrorLogger& arLogger, DumpString& arPrefix, uint32_t auiTime)
             : uiObject(aObject), rScriptName(aScriptName), rLogger(arLogger), rPrefix(arPrefix), uiTime(auiTime) {}
 
-        BSContainer::ForEachResult lambda_bab57426_operator_call(const ScriptTimerPtr& arspTimer) const;
-        BSContainer::ForEachResult operator()(const ScriptTimerPtr& arspTimer) const { return lambda_bab57426_operator_call(arspTimer); }
+        BSContainer::ForEachResult BGSGameScriptTimerEventHandler_lambda_bab57426_operator_call(const ScriptTimerPtr& arspTimer) const;
+        BSContainer::ForEachResult operator()(const ScriptTimerPtr& arspTimer) const { return BGSGameScriptTimerEventHandler_lambda_bab57426_operator_call(arspTimer); }
 
         uint64_t uiObject;
         const BSFixedString& rScriptName;
@@ -240,10 +240,10 @@ namespace GameScript
 void GameScript::TimerEventHandler::DumpEventInformationToLog(const char* apLinePrefix, uint64_t aObject, const BSFixedString& aScriptName, BSScript::ErrorLogger& arLogger) const throw()
 {
     DumpString sPrefix;
-    sPrefix.SPrintF(string_1048, apLinePrefix);
+    sPrefix.SPrintF(str_s_7, apLinePrefix);
     arLogger.PostError(BSScript::Internal::DumpHeaderMessage(DumpHeaderLambda(apLinePrefix)), BSScript::ErrorLogger::kInfo);
-    uint32_t uiTime = BSTSingletonSDMBase_pinstanceS_45->GetCurrentVMTime();
-    uint32_t uiGameTime = BSTSingletonSDMBase_pinstanceS_45->GetCurrentVMGameTime();
+    uint32_t uiTime = BSTSingletonSDMBase_pinstanceS_GameVM->GetCurrentVMTime();
+    uint32_t uiGameTime = BSTSingletonSDMBase_pinstanceS_GameVM->GetCurrentVMGameTime();
     BSAutoLock<BSSpinLock> kLock(TimerLock);
     DumpTimerLambda kTimerFunctor(aObject, aScriptName, arLogger, sPrefix, uiTime);
     TimerQueue.ForEach(kTimerFunctor);

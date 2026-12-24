@@ -39,12 +39,12 @@ public:
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];  // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> vtable
 extern const void* BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable[];  // BSTAlignedHeapArrayAllocator<16>::AllocatorFunctor vtable
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];  // BSTArrayBase::IAllocatorFunctor vtable
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 
 struct MemoryContext {
     unsigned previous;
-    __forceinline MemoryContext(unsigned context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    __forceinline ~MemoryContext() { etMemContextS_2 = previous; }
+    __forceinline MemoryContext(unsigned context) : previous(etMemContextS) { etMemContextS = context; }
+    __forceinline ~MemoryContext() { etMemContextS = previous; }
 };
 
 struct ArrayFunctor {
@@ -57,8 +57,8 @@ extern void BSTAlignedHeapArrayAllocatorBase_ctor(void* self);
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& aiCRC, unsigned __int64 auiData, unsigned int aInitialValue);
 }
-extern void BSTScatterTableBase_ReserveImpl_BSPackedCombinedGeomDataExtra(void* self, unsigned int auiSize);
-extern void BSTScatterTableBase_Rehash_BSPackedCombinedGeomDataExtra(void* self);
+extern void BSTScatterTableBase_ReserveImpl_BSStaticTriShapeDB(void* self, unsigned int auiSize);
+extern void BSTScatterTableBase_Rehash_BSStaticTriShapeDB(void* self);
 
 struct ElementTransform : NiTransform {
     ElementTransform() { m_fScale = 1.0f; }
@@ -220,7 +220,7 @@ struct BufferTable {
         BSCRC32::GenerateCRC(crc, reinterpret_cast<unsigned __int64>(key), 0);
         unsigned h = crc;
         while (!Insert(entries, h, key, value))
-            BSTScatterTableBase_Rehash_BSPackedCombinedGeomDataExtra(this);
+            BSTScatterTableBase_Rehash_BSStaticTriShapeDB(this);
     }
 };
 
@@ -265,7 +265,7 @@ void BSPackedCombinedSharedGeomDataExtra::LoadBinary(NiStream& arStream) {
     }
     unsigned uigeomdatacount = 0;
     arStream.read(uigeomdatacount);
-    BSTScatterTableBase_ReserveImpl_BSPackedCombinedGeomDataExtra(&DataMap.table, uigeomdatacount);
+    BSTScatterTableBase_ReserveImpl_BSStaticTriShapeDB(&DataMap.table, uigeomdatacount);
     ShapeDataA.Reserve(uigeomdatacount);
     pGeomDataIDA = new BSStaticTriShapeDB::ShapeID[uigeomdatacount];
     arStream.m_pkIstr->readArray(pGeomDataIDA, uigeomdatacount);

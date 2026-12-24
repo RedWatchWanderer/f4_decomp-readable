@@ -4,7 +4,7 @@
 #include <intrin.h>
 
 // @f4 0x141930db0
-namespace ns_hkpPulleyConstraintData_ctor_void {
+namespace ns_hkpPulleyConstraintData_ctor {
 class hkBaseObject
 {
 public:
@@ -86,7 +86,7 @@ hkpPulleyConstraintData::hkpPulleyConstraintData()
     m_atoms.m_pulley.m_fixedPivotAinWorld.setZero();
     m_atoms.m_pulley.m_fixedPivotBinWorld.setZero();
 }
-}   // namespace ns_hkpPulleyConstraintData_ctor_void
+}   // namespace ns_hkpPulleyConstraintData_ctor
 
 // @f4 0x141930e10
 namespace ns_hkpPulleyConstraintData_getType {

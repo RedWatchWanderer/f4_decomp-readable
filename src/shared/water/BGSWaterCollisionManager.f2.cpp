@@ -22,8 +22,8 @@ extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks; // thread is insi
 
 struct MemoryContext {
     unsigned previous;
-    explicit MemoryContext(unsigned context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    void Restore() const { etMemContextS_2 = previous; }
+    explicit MemoryContext(unsigned context) : previous(etMemContextS) { etMemContextS = context; }
+    void Restore() const { etMemContextS = previous; }
 };
 
 struct hknpBodyId : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> {};
@@ -139,7 +139,7 @@ namespace TESHavokUtilities {
 float GetTotalBuoyancy(const hknpBody &arBody);
 }
 
-extern void hkVector4f_setRotatedDir_hkMatrix3f_hkVector4f(hkVector4f *self, const hkMatrix3f &a, const hkVector4f &b);
+extern void hkVector4f_setRotatedDir_hkMatrix3f(hkVector4f *self, const hkMatrix3f &a, const hkVector4f &b);
 extern void hknpBSWorld_markForWrite(const hknpBSWorld *self);
 extern void hknpBSWorld_applyBodyImpulseAt(hknpBSWorld *self, hknpBodyId bodyId, const hkVector4f &impulse,
                           const hkVector4f &position);
@@ -155,24 +155,24 @@ void GenerateCRC(unsigned &aiCRC, unsigned auiData, unsigned aInitialValue);
 }
 extern bool TESObjectREFR_QUnderwater(TESObjectREFR *self);
 
-extern bool BSTScatterTableKernel_SetAt_LoadedAreaBound(BodyIdSet *self, BodyIdSet::Entry *apTable, unsigned int auiHashValue,
+extern bool BSTScatterTableKernel_SetAt_hknpBodyId_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(BodyIdSet *self, BodyIdSet::Entry *apTable, unsigned int auiHashValue,
                           const hknpBodyId &aKey, const hknpBodyId &aValue,
                           BodyIdSet::NoOpPreviousValueFunctor &arPreviousValueHandler);
-extern void BSTScatterTableBase_Rehash_LoadedAreaBound(BodyIdSet *self);
+extern void BSTScatterTableBase_Rehash_hknpBodyId_BSTSetKeyValuePolicy(BodyIdSet *self);
 
 extern BodyIdSet BGSWaterCollisionManager_UnderwaterBodySet_at_8; // bodies currently in water
 extern BodyIdSet BGSWaterCollisionManager_FrameProcessedBodySet_at_8; // bodies processed this update
 
 extern SettingT<INISettingCollection> NAVMESH_TRIANGLE_PRECUT_MASK_BGSWaterCollisionManager;
-extern SettingT<INISettingCollection> fFloatingObjectFlattenedPrecisionMod_2;
-extern SettingT<INISettingCollection> fFloatingObjectClampOffsetForceDistanceFromCenter_2;
-extern SettingT<INISettingCollection> fFloatingObjectStartBobAtSubmergedPercent_2;
-extern SettingT<INISettingCollection> fFloatingObjectBobbingForceMultiplier_2;
-extern SettingT<INISettingCollection> fWaterGravityFactor_2;
-extern SettingT<GameSettingCollection> fSubmergedMaxSpeed_2;
-extern SettingT<GameSettingCollection> fSubmergedLinearDampingH_2;
-extern SettingT<GameSettingCollection> fSubmergedLinearDampingV_2;
-extern SettingT<GameSettingCollection> fSubmergedAngularDamping_2;
+extern SettingT<INISettingCollection> fFloatingObjectFlattenedPrecisionMod;
+extern SettingT<INISettingCollection> fFloatingObjectClampOffsetForceDistanceFromCenter;
+extern SettingT<INISettingCollection> fFloatingObjectStartBobAtSubmergedPercent;
+extern SettingT<INISettingCollection> fFloatingObjectBobbingForceMultiplier;
+extern SettingT<INISettingCollection> fWaterGravityFactor;
+extern SettingT<GameSettingCollection> fSubmergedMaxSpeed;
+extern SettingT<GameSettingCollection> fSubmergedLinearDampingH;
+extern SettingT<GameSettingCollection> fSubmergedLinearDampingV;
+extern SettingT<GameSettingCollection> fSubmergedAngularDamping;
 
 struct WorldWriteLock {
     enum Mode { Read, Write, None };
@@ -250,8 +250,8 @@ static __forceinline void Remove(BodyIdSet &set, const hknpBodyId &key) {
 static __forceinline void Insert(BodyIdSet &set, const hknpBodyId &key) {
     BodyIdSet::NoOpPreviousValueFunctor functor;
     unsigned hash = Hash(key);
-    while (!BSTScatterTableKernel_SetAt_LoadedAreaBound(&set, set.entries, hash, key, key, functor))
-        BSTScatterTableBase_Rehash_LoadedAreaBound(&set);
+    while (!BSTScatterTableKernel_SetAt_hknpBodyId_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(&set, set.entries, hash, key, key, functor))
+        BSTScatterTableBase_Rehash_hknpBodyId_BSTSetKeyValuePolicy(&set);
 }
 
 static __forceinline int IndexOfMaxComponent(const hkVector4f &v) {
@@ -297,8 +297,8 @@ RB_RESULT ProcessBody(hknpBodyId aBodyId, hknpBSWorld *apPhysicsWorld, float afT
 
             hkVector4f centerOfMass = apPhysicsWorld->getMotion(body.m_motionId).m_centerOfMass;
             float fSubmerged = (afWaterHeight - centerOfMass(2)) / (aabb.m_max(2) - centerOfMass(2));
-            if (fSubmerged <= fFloatingObjectStartBobAtSubmergedPercent_2.uValue.f && fBuoyancy > 0.0f)
-                fBuoyancy *= fFloatingObjectBobbingForceMultiplier_2.uValue.f;
+            if (fSubmerged <= fFloatingObjectStartBobAtSubmergedPercent.uValue.f && fBuoyancy > 0.0f)
+                fBuoyancy *= fFloatingObjectBobbingForceMultiplier.uValue.f;
 
             float fMass = apPhysicsWorld->getMotion(body.m_motionId).getMass().getReal();
             const hkVector4f &gravity = apPhysicsWorld->getGravity();
@@ -316,10 +316,10 @@ RB_RESULT ProcessBody(hknpBodyId aBodyId, hknpBSWorld *apPhysicsWorld, float afT
                 offset.set(0.0f, 0.0f, 0.0f, 0.0f);
                 const float &fMin = dimensions(iMin);
                 float fMax = dimensions(iMax);
-                float fTolerance = fFloatingObjectFlattenedPrecisionMod_2.uValue.f * fMin;
+                float fTolerance = fFloatingObjectFlattenedPrecisionMod.uValue.f * fMin;
                 if (fMax > fMin + fTolerance || fMax < fMin - fTolerance) {
-                    offset(iMin) = fFloatingObjectClampOffsetForceDistanceFromCenter_2.uValue.f * fMin * fMax * (fBuoyancy == 0.0f ? 0.0f : 1.0f);
-                    hkVector4f_setRotatedDir_hkMatrix3f_hkVector4f(&forceLocation, body.m_transform.getRotation(), offset);
+                    offset(iMin) = fFloatingObjectClampOffsetForceDistanceFromCenter.uValue.f * fMin * fMax * (fBuoyancy == 0.0f ? 0.0f : 1.0f);
+                    hkVector4f_setRotatedDir_hkMatrix3f(&forceLocation, body.m_transform.getRotation(), offset);
                     forceLocation.add(centerOfMass);
                 } else {
                     forceLocation = centerOfMass;
@@ -329,26 +329,26 @@ RB_RESULT ProcessBody(hknpBodyId aBodyId, hknpBSWorld *apPhysicsWorld, float afT
             }
 
             hkSimdFloat32 time = hkSimdFloat32::fromFloat(afTime);
-            if (centerOfMass(2) < afWaterHeight - fFloatingObjectFlattenedPrecisionMod_2.uValue.f * dimensions(iMin)) {
+            if (centerOfMass(2) < afWaterHeight - fFloatingObjectFlattenedPrecisionMod.uValue.f * dimensions(iMin)) {
                 WorldWriteLock lock(apPhysicsWorld);
                 hkVector4f impulse;
                 impulse.setMul(time, force);
                 hknpBSWorld_applyBodyImpulseAt(apPhysicsWorld, aBodyId, impulse, forceLocation);
                 lock.Unlock();
             }
-            BGSWaterCollisionManager_SetWaterGravityFactor(apPhysicsWorld, aBodyId, fWaterGravityFactor_2.uValue.f);
+            BGSWaterCollisionManager_SetWaterGravityFactor(apPhysicsWorld, aBodyId, fWaterGravityFactor.uValue.f);
 
             hkVector4f linVelocity = hknpWorld_getBodyLinearVelocity(apPhysicsWorld, aBodyId);
             float fZ = linVelocity.getComponent<2>().getReal();
             linVelocity(2) = 0.0f;
-            fZ *= expf(fSubmergedLinearDampingV_2.uValue.f * -1.0f * afTime);
-            if (linVelocity.length<3>().getReal() > fSubmergedMaxSpeed_2.uValue.f)
-                linVelocity.mul(expf(fSubmergedLinearDampingH_2.uValue.f * -1.0f * afTime));
+            fZ *= expf(fSubmergedLinearDampingV.uValue.f * -1.0f * afTime);
+            if (linVelocity.length<3>().getReal() > fSubmergedMaxSpeed.uValue.f)
+                linVelocity.mul(expf(fSubmergedLinearDampingH.uValue.f * -1.0f * afTime));
             linVelocity(2) = fZ;
 
             hkVector4f angVelocity;
             hknpWorld_getBodyAngularVelocity(apPhysicsWorld, aBodyId, angVelocity);
-            angVelocity.mul(expf(fSubmergedAngularDamping_2.uValue.f * -1.0f * afTime));
+            angVelocity.mul(expf(fSubmergedAngularDamping.uValue.f * -1.0f * afTime));
             {
                 WorldWriteLock lock(apPhysicsWorld);
                 hknpBSWorld_setBodyLinearVelocity(apPhysicsWorld, aBodyId, linVelocity);

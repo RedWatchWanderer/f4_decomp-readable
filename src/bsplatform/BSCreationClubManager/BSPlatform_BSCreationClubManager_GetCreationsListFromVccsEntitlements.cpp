@@ -23,7 +23,7 @@ public:
 };
 
 // the empty string
-extern const char string_2[];
+extern const char str_empty[];
 
 template <class T, class A = BSTArrayHeapAllocator>
 class BSTArray : public A, public BSTArrayBase
@@ -141,7 +141,7 @@ protected:
 };
 
 // vftable of the _Func_impl holding GetCreationsListFromVccsEntitlements's lambda
-extern const void* const std_Func_impl_vftable_181[];
+extern const void* const std_Func_impl_vftable_lambda_4af6dde3[];
 
 // the allocator of the _Func_impl: the game's operator new
 struct CreationsListLambdaAllocator
@@ -160,7 +160,7 @@ class __declspec(novtable) CreationsListLambdaImpl : public CreationsListFunctio
 {
 public:
     CreationsListLambdaImpl(const CreationsListLambda& arLambda, const CreationsListLambdaAllocator& arAllocator)
-        : CreationsListFunctionImplBase(std_Func_impl_vftable_181), kLambda(arLambda), kAllocator(arAllocator)
+        : CreationsListFunctionImplBase(std_Func_impl_vftable_lambda_4af6dde3), kLambda(arLambda), kAllocator(arAllocator)
     {
     }
 

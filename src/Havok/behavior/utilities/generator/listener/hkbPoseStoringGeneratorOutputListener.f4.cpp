@@ -6,7 +6,7 @@
 
 // @f4 0x141f52bb0
 #pragma push_macro("HK_FORCE_INLINE")
-namespace ns_hkbPoseStoringGeneratorOutputListener_ctor_void {
+namespace ns_hkbPoseStoringGeneratorOutputListener_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
 #define HK_FORCE_INLINE __forceinline
 
@@ -110,7 +110,7 @@ hkbPoseStoringGeneratorOutputListener::hkbPoseStoringGeneratorOutputListener() :
 {
     m_nodeToIndexMap = new hkPointerMap<const hkbNode*, int, hkContainerHeapAllocator>();
 }
-}   // namespace ns_hkbPoseStoringGeneratorOutputListener_ctor_void
+}   // namespace ns_hkbPoseStoringGeneratorOutputListener_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
 // @f4 0x141f52c40

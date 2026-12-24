@@ -6,7 +6,7 @@
 #include <cstring>
 
 // @f4 0x1422a6ea0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Classes_fl_system_ApplicationDomain {
 // Scaleform GFx AS3 method thunk: calls a native method that returns an object through its out-parameter
 // and, unless the call raised an exception, stores the object in the result value.
 
@@ -160,7 +160,7 @@ class ApplicationDomain : public AS3::Object
 
 using namespace Scaleform::GFx::AS3;
 
-extern void (Classes::fl_system::ApplicationDomain::*Scaleform_GFx_AS3_ThunkFunc0_Method_473)(SPtr<Instances::fl_system::ApplicationDomain>& result);
+extern void (Classes::fl_system::ApplicationDomain::*Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_system_ApplicationDomain)(SPtr<Instances::fl_system::ApplicationDomain>& result);
 
 // src: PC_PDB_2019 0x1422a6ea0
 template <>
@@ -169,12 +169,12 @@ void ThunkFunc0<Classes::fl_system::ApplicationDomain, 0, SPtr<Instances::fl_sys
 {
     Classes::fl_system::ApplicationDomain* obj = static_cast<Classes::fl_system::ApplicationDomain*>(_this.GetObject());
     UnboxArgV0Object<Instances::fl_system::ApplicationDomain> args(vm, result);
-    (obj->*Scaleform_GFx_AS3_ThunkFunc0_Method_473)(args.r);
+    (obj->*Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_system_ApplicationDomain)(args.r);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Classes_fl_system_ApplicationDomain
 
 // @f4 0x1422a6f50
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All_2 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_SecurityDomain {
 // Scaleform GFx AS3 method thunk: calls a native method that returns an object through its out-parameter
 // and, unless the call raised an exception, stores the object in the result value.
 
@@ -328,7 +328,7 @@ class SecurityDomain : public AS3::Object
 
 using namespace Scaleform::GFx::AS3;
 
-extern void (Classes::fl_system::SecurityDomain::*Scaleform_GFx_AS3_ThunkFunc0_Method_504)(SPtr<Instances::fl_system::SecurityDomain>& result);
+extern void (Classes::fl_system::SecurityDomain::*Scaleform_GFx_AS3_ThunkFunc0_Method_SecurityDomain)(SPtr<Instances::fl_system::SecurityDomain>& result);
 
 // src: PC_PDB_2019 0x1422a6f50
 template <>
@@ -337,12 +337,12 @@ void ThunkFunc0<Classes::fl_system::SecurityDomain, 0, SPtr<Instances::fl_system
 {
     Classes::fl_system::SecurityDomain* obj = static_cast<Classes::fl_system::SecurityDomain*>(_this.GetObject());
     UnboxArgV0Object<Instances::fl_system::SecurityDomain> args(vm, result);
-    (obj->*Scaleform_GFx_AS3_ThunkFunc0_Method_504)(args.r);
+    (obj->*Scaleform_GFx_AS3_ThunkFunc0_Method_SecurityDomain)(args.r);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All_2
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_SecurityDomain
 
 // @f4 0x1422a7000
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_System_All {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_system_IME_0 {
 // src: PC_PDB_2019 0x14218c4b0 (twin 0x1422a7000)
 
 namespace Scaleform {
@@ -405,7 +405,7 @@ struct VMInner {
     uint64_t f0[65];
     StringManager* StringMgr;
 };
-struct VM_1422a7000 {
+struct LocalVM {
     uint64_t f0[2];
     VMInner* Inner;
     uint64_t f18[18];
@@ -419,14 +419,14 @@ struct MemberFnPtr {
     void (*fn)(void*, Scaleform::GFx::AS3::Value&, const Scaleform::GFx::ASString&);
     int32_t adj;
 };
-extern "C" MemberFnPtr Scaleform_GFx_AS3_ThunkFunc1_Method_318;
+extern "C" MemberFnPtr Scaleform_GFx_AS3_ThunkFunc1_Method_fl_system_IME_0;
 
 struct UnboxArg {
-    VM_1422a7000* vm;
+    LocalVM* vm;
     Scaleform::GFx::AS3::Value* result;
     Scaleform::GFx::ASString arg;
 
-    UnboxArg(VM_1422a7000& v, Scaleform::GFx::AS3::Value& r, const Scaleform::GFx::ASString& def, uint32_t argc, const Scaleform::GFx::AS3::Value* argv)
+    UnboxArg(LocalVM& v, Scaleform::GFx::AS3::Value& r, const Scaleform::GFx::ASString& def, uint32_t argc, const Scaleform::GFx::AS3::Value* argv)
         : vm(&v), result(&r), arg(def) {
         if (argc > 0) {
             uint32_t k = argv[0].Flags & 0x1f;
@@ -450,9 +450,9 @@ struct ASStringEmpty {
     ~ASStringEmpty() { pNode->Release(); }
 };
 
-void Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_System_All(
+void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_system_IME_0(
     const void*,
-    VM_1422a7000& vm,
+    LocalVM& vm,
     const ThunkInfo& ti,
     Scaleform::GFx::AS3::Value& result,
     uint32_t argc,
@@ -462,14 +462,14 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_System_All(
     ASStringEmpty def(&vm.Inner->StringMgr->EmptyNode);
     UnboxArg args(vm, result, *reinterpret_cast<const Scaleform::GFx::ASString*>(&def), argc, argv);
     if (!vm.ExceptionThrown) {
-        uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc1_Method_318.adj;
-        Scaleform_GFx_AS3_ThunkFunc1_Method_318.fn(self, *args.result, args.arg);
+        uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc1_Method_fl_system_IME_0.adj;
+        Scaleform_GFx_AS3_ThunkFunc1_Method_fl_system_IME_0.fn(self, *args.result, args.arg);
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_System_All
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_system_IME_0
 
 // @f4 0x1422a7100
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All_3 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_IME_1 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a string through its out-parameter
 // and, unless the call raised an exception, stores the string in the result value.
 
@@ -599,7 +599,7 @@ class IME : public Object
 using namespace Scaleform::GFx;
 using namespace Scaleform::GFx::AS3;
 
-extern void (Classes::fl_system::IME::*Scaleform_GFx_AS3_ThunkFunc0_Method_501)(ASString& result);
+extern void (Classes::fl_system::IME::*Scaleform_GFx_AS3_ThunkFunc0_Method_IME_1)(ASString& result);
 
 // src: PC_PDB_2019 0x1422a7100
 template <>
@@ -608,9 +608,9 @@ void ThunkFunc0<Classes::fl_system::IME, 1, ASString>::Func(const ThunkInfo& ti,
 {
     Classes::fl_system::IME* obj = static_cast<Classes::fl_system::IME*>(_this.GetObject());
     UnboxArgV0String args(vm, result);
-    (obj->*Scaleform_GFx_AS3_ThunkFunc0_Method_501)(args.r);
+    (obj->*Scaleform_GFx_AS3_ThunkFunc0_Method_IME_1)(args.r);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All_3
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_IME_1
 
 // @f4 0x1422a7170
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_system_SecurityPanel_MakeClassTraits {
@@ -791,7 +791,7 @@ Pickable<Traits> SecurityPanel::MakeClassTraits(VM& vm)
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_system_SecurityPanel_MakeClassTraits
 
 // @f4 0x1422a7410
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All_5 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Classes_fl_system_Capabilities {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a bool through its out-parameter
 // and, unless the call raised an exception, stores the bool in the result value.
 
@@ -897,7 +897,7 @@ class Capabilities : public Object
 
 using namespace Scaleform::GFx::AS3;
 
-extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Method_474)(bool& result);
+extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_system_Capabilities)(bool& result);
 
 // src: PC_PDB_2019 0x1422a7410
 template <>
@@ -905,12 +905,12 @@ void ThunkFunc0<Classes::fl_system::Capabilities, 0, bool>::Func(const ThunkInfo
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Classes::fl_system::Capabilities*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_474)(args.r);
+    (static_cast<Classes::fl_system::Capabilities*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_system_Capabilities)(args.r);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All_5
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Classes_fl_system_Capabilities
 
 // @f4 0x1422a74a0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All_7 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Capabilities_1 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a bool through its out-parameter
 // and, unless the call raised an exception, stores the bool in the result value.
 
@@ -1016,7 +1016,7 @@ class Capabilities : public Object
 
 using namespace Scaleform::GFx::AS3;
 
-extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Method_475)(bool& result);
+extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_1)(bool& result);
 
 // src: PC_PDB_2019 0x1422a74a0
 template <>
@@ -1024,12 +1024,12 @@ void ThunkFunc0<Classes::fl_system::Capabilities, 1, bool>::Func(const ThunkInfo
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Classes::fl_system::Capabilities*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_475)(args.r);
+    (static_cast<Classes::fl_system::Capabilities*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_1)(args.r);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All_7
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Capabilities_1
 
 // @f4 0x1422a7510
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_System_All_3 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_system_IME_5 {
 // src: PC_PDB_2019 0x14218c4b0 (twin 0x1422a7510)
 
 namespace Scaleform {
@@ -1092,7 +1092,7 @@ struct VMInner {
     uint64_t f0[65];
     StringManager* StringMgr;
 };
-struct VM_1422a7510 {
+struct LocalVM {
     uint64_t f0[2];
     VMInner* Inner;
     uint64_t f18[18];
@@ -1106,14 +1106,14 @@ struct MemberFnPtr {
     void (*fn)(void*, Scaleform::GFx::AS3::Value&, const Scaleform::GFx::ASString&);
     int32_t adj;
 };
-extern "C" MemberFnPtr Scaleform_GFx_AS3_ThunkFunc1_Method_320;
+extern "C" MemberFnPtr Scaleform_GFx_AS3_ThunkFunc1_Method_fl_system_IME_5;
 
 struct UnboxArg {
-    VM_1422a7510* vm;
+    LocalVM* vm;
     Scaleform::GFx::AS3::Value* result;
     Scaleform::GFx::ASString arg;
 
-    UnboxArg(VM_1422a7510& v, Scaleform::GFx::AS3::Value& r, const Scaleform::GFx::ASString& def, uint32_t argc, const Scaleform::GFx::AS3::Value* argv)
+    UnboxArg(LocalVM& v, Scaleform::GFx::AS3::Value& r, const Scaleform::GFx::ASString& def, uint32_t argc, const Scaleform::GFx::AS3::Value* argv)
         : vm(&v), result(&r), arg(def) {
         if (argc > 0) {
             uint32_t k = argv[0].Flags & 0x1f;
@@ -1137,9 +1137,9 @@ struct ASStringEmpty {
     ~ASStringEmpty() { pNode->Release(); }
 };
 
-void Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_System_All_3(
+void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_system_IME_5(
     const void*,
-    VM_1422a7510& vm,
+    LocalVM& vm,
     const ThunkInfo& ti,
     Scaleform::GFx::AS3::Value& result,
     uint32_t argc,
@@ -1149,14 +1149,14 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_System_All_3(
     ASStringEmpty def(&vm.Inner->StringMgr->EmptyNode);
     UnboxArg args(vm, result, *reinterpret_cast<const Scaleform::GFx::ASString*>(&def), argc, argv);
     if (!vm.ExceptionThrown) {
-        uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc1_Method_320.adj;
-        Scaleform_GFx_AS3_ThunkFunc1_Method_320.fn(self, *args.result, args.arg);
+        uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc1_Method_fl_system_IME_5.adj;
+        Scaleform_GFx_AS3_ThunkFunc1_Method_fl_system_IME_5.fn(self, *args.result, args.arg);
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_System_All_3
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_system_IME_5
 
 // @f4 0x1422a7700
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All_8 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_system_Capabilities_2 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a bool through its out-parameter
 // and, unless the call raised an exception, stores the bool in the result value.
 
@@ -1262,7 +1262,7 @@ class Capabilities : public Object
 
 using namespace Scaleform::GFx::AS3;
 
-extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Method_476)(bool& result);
+extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_Capabilities_2)(bool& result);
 
 // src: PC_PDB_2019 0x1422a7700
 template <>
@@ -1270,12 +1270,12 @@ void ThunkFunc0<Classes::fl_system::Capabilities, 2, bool>::Func(const ThunkInfo
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Classes::fl_system::Capabilities*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_476)(args.r);
+    (static_cast<Classes::fl_system::Capabilities*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_Capabilities_2)(args.r);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All_8
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_system_Capabilities_2
 
 // @f4 0x1422a7770
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All_9 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_system_Capabilities_3 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a bool through its out-parameter
 // and, unless the call raised an exception, stores the bool in the result value.
 
@@ -1381,7 +1381,7 @@ class Capabilities : public Object
 
 using namespace Scaleform::GFx::AS3;
 
-extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Method_477)(bool& result);
+extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_Capabilities_3)(bool& result);
 
 // src: PC_PDB_2019 0x1422a7770
 template <>
@@ -1389,12 +1389,12 @@ void ThunkFunc0<Classes::fl_system::Capabilities, 3, bool>::Func(const ThunkInfo
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Classes::fl_system::Capabilities*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_477)(args.r);
+    (static_cast<Classes::fl_system::Capabilities*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_Capabilities_3)(args.r);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All_9
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_system_Capabilities_3
 
 // @f4 0x1422a78d0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All_10 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_system_Capabilities_4 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a bool through its out-parameter
 // and, unless the call raised an exception, stores the bool in the result value.
 
@@ -1500,7 +1500,7 @@ class Capabilities : public Object
 
 using namespace Scaleform::GFx::AS3;
 
-extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Method_478)(bool& result);
+extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_Capabilities_4)(bool& result);
 
 // src: PC_PDB_2019 0x1422a78d0
 template <>
@@ -1508,9 +1508,9 @@ void ThunkFunc0<Classes::fl_system::Capabilities, 4, bool>::Func(const ThunkInfo
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Classes::fl_system::Capabilities*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_478)(args.r);
+    (static_cast<Classes::fl_system::Capabilities*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_Capabilities_4)(args.r);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All_10
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_system_Capabilities_4
 
 // @f4 0x1422a7940
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_system_IMEConversionMode_MakeClassTraits {
@@ -1691,7 +1691,7 @@ Pickable<Traits> IMEConversionMode::MakeClassTraits(VM& vm)
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_system_IMEConversionMode_MakeClassTraits
 
 // @f4 0x1422a7a20
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All_11 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Capabilities_5 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a bool through its out-parameter
 // and, unless the call raised an exception, stores the bool in the result value.
 
@@ -1797,7 +1797,7 @@ class Capabilities : public Object
 
 using namespace Scaleform::GFx::AS3;
 
-extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Method_479)(bool& result);
+extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_5)(bool& result);
 
 // src: PC_PDB_2019 0x1422a7a20
 template <>
@@ -1805,12 +1805,12 @@ void ThunkFunc0<Classes::fl_system::Capabilities, 5, bool>::Func(const ThunkInfo
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Classes::fl_system::Capabilities*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_479)(args.r);
+    (static_cast<Classes::fl_system::Capabilities*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_5)(args.r);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All_11
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Capabilities_5
 
 // @f4 0x1422a7a90
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All_12 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Capabilities_6 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a bool through its out-parameter
 // and, unless the call raised an exception, stores the bool in the result value.
 
@@ -1916,7 +1916,7 @@ class Capabilities : public Object
 
 using namespace Scaleform::GFx::AS3;
 
-extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Method_480)(bool& result);
+extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_6)(bool& result);
 
 // src: PC_PDB_2019 0x1422a7a90
 template <>
@@ -1924,12 +1924,12 @@ void ThunkFunc0<Classes::fl_system::Capabilities, 6, bool>::Func(const ThunkInfo
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Classes::fl_system::Capabilities*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_480)(args.r);
+    (static_cast<Classes::fl_system::Capabilities*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_6)(args.r);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All_12
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Capabilities_6
 
 // @f4 0x1422a7b00
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All_13 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Capabilities_7 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a bool through its out-parameter
 // and, unless the call raised an exception, stores the bool in the result value.
 
@@ -2035,7 +2035,7 @@ class Capabilities : public Object
 
 using namespace Scaleform::GFx::AS3;
 
-extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Method_481)(bool& result);
+extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_7)(bool& result);
 
 // src: PC_PDB_2019 0x1422a7b00
 template <>
@@ -2043,12 +2043,12 @@ void ThunkFunc0<Classes::fl_system::Capabilities, 7, bool>::Func(const ThunkInfo
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Classes::fl_system::Capabilities*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_481)(args.r);
+    (static_cast<Classes::fl_system::Capabilities*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_7)(args.r);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All_13
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Capabilities_7
 
 // @f4 0x1422a7b70
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All_14 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Capabilities_8 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a bool through its out-parameter
 // and, unless the call raised an exception, stores the bool in the result value.
 
@@ -2154,7 +2154,7 @@ class Capabilities : public Object
 
 using namespace Scaleform::GFx::AS3;
 
-extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Method_482)(bool& result);
+extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_8)(bool& result);
 
 // src: PC_PDB_2019 0x1422a7b70
 template <>
@@ -2162,12 +2162,12 @@ void ThunkFunc0<Classes::fl_system::Capabilities, 8, bool>::Func(const ThunkInfo
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Classes::fl_system::Capabilities*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_482)(args.r);
+    (static_cast<Classes::fl_system::Capabilities*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_8)(args.r);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All_14
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Capabilities_8
 
 // @f4 0x1422a7be0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All_15 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Capabilities_9 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a bool through its out-parameter
 // and, unless the call raised an exception, stores the bool in the result value.
 
@@ -2273,7 +2273,7 @@ class Capabilities : public Object
 
 using namespace Scaleform::GFx::AS3;
 
-extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Method_483)(bool& result);
+extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_9)(bool& result);
 
 // src: PC_PDB_2019 0x1422a7be0
 template <>
@@ -2281,12 +2281,12 @@ void ThunkFunc0<Classes::fl_system::Capabilities, 9, bool>::Func(const ThunkInfo
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Classes::fl_system::Capabilities*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_483)(args.r);
+    (static_cast<Classes::fl_system::Capabilities*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_9)(args.r);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All_15
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Capabilities_9
 
 // @f4 0x1422a7c50
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All_16 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Capabilities_10 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a bool through its out-parameter
 // and, unless the call raised an exception, stores the bool in the result value.
 
@@ -2392,7 +2392,7 @@ class Capabilities : public Object
 
 using namespace Scaleform::GFx::AS3;
 
-extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Method_484)(bool& result);
+extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_10)(bool& result);
 
 // src: PC_PDB_2019 0x1422a7c50
 template <>
@@ -2400,12 +2400,12 @@ void ThunkFunc0<Classes::fl_system::Capabilities, 10, bool>::Func(const ThunkInf
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Classes::fl_system::Capabilities*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_484)(args.r);
+    (static_cast<Classes::fl_system::Capabilities*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_10)(args.r);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All_16
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Capabilities_10
 
 // @f4 0x1422a7cc0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All_17 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Capabilities_11 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a bool through its out-parameter
 // and, unless the call raised an exception, stores the bool in the result value.
 
@@ -2511,7 +2511,7 @@ class Capabilities : public Object
 
 using namespace Scaleform::GFx::AS3;
 
-extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Method_485)(bool& result);
+extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_11)(bool& result);
 
 // src: PC_PDB_2019 0x1422a7cc0
 template <>
@@ -2519,12 +2519,12 @@ void ThunkFunc0<Classes::fl_system::Capabilities, 11, bool>::Func(const ThunkInf
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Classes::fl_system::Capabilities*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_485)(args.r);
+    (static_cast<Classes::fl_system::Capabilities*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_11)(args.r);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All_17
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Capabilities_11
 
 // @f4 0x1422a7d30
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All_18 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Capabilities_12 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a bool through its out-parameter
 // and, unless the call raised an exception, stores the bool in the result value.
 
@@ -2630,7 +2630,7 @@ class Capabilities : public Object
 
 using namespace Scaleform::GFx::AS3;
 
-extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Method_486)(bool& result);
+extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_12)(bool& result);
 
 // src: PC_PDB_2019 0x1422a7d30
 template <>
@@ -2638,12 +2638,12 @@ void ThunkFunc0<Classes::fl_system::Capabilities, 12, bool>::Func(const ThunkInf
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Classes::fl_system::Capabilities*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_486)(args.r);
+    (static_cast<Classes::fl_system::Capabilities*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_12)(args.r);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All_18
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Capabilities_12
 
 // @f4 0x1422a7dc0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All_20 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Capabilities_13 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a bool through its out-parameter
 // and, unless the call raised an exception, stores the bool in the result value.
 
@@ -2749,7 +2749,7 @@ class Capabilities : public Object
 
 using namespace Scaleform::GFx::AS3;
 
-extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Method_487)(bool& result);
+extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_13)(bool& result);
 
 // src: PC_PDB_2019 0x1422a7dc0
 template <>
@@ -2757,34 +2757,34 @@ void ThunkFunc0<Classes::fl_system::Capabilities, 13, bool>::Func(const ThunkInf
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Classes::fl_system::Capabilities*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_487)(args.r);
+    (static_cast<Classes::fl_system::Capabilities*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_13)(args.r);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All_20
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Capabilities_13
 
 // @f4 0x1422a7e30
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All_21 {
-struct VU_1422a7e30 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_System_1 {
+struct LocalVU {
     union {
         uint32_t VUInt;
         uint64_t raw;
     };
     uint64_t hi;
-    explicit VU_1422a7e30(uint32_t u) : VUInt(u) {}
+    explicit LocalVU(uint32_t u) : VUInt(u) {}
 };
 
 struct Value {
     uint32_t Flags;
     uint32_t unk04;
     uint64_t Bonus;
-    VU_1422a7e30 value;
+    LocalVU value;
 
     void SetVal(uint32_t u) {
         Flags = (Flags & 0xffffffe3U) | 3U;
-        value = VU_1422a7e30(u);
+        value = LocalVU(u);
     }
 };
 
-struct VM_1422a7e30 {
+struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
 };
@@ -2799,13 +2799,13 @@ struct MemberFnPtr {
     int32_t adj;
 };
 
-extern "C" MemberFnPtr Scaleform_GFx_AS3_ThunkFunc0_Method_506;
+extern "C" MemberFnPtr Scaleform_GFx_AS3_ThunkFunc0_Method_System_1;
 
 struct UnboxResult {
-    VM_1422a7e30* vm;
+    LocalVM* vm;
     Value* result;
     uint32_t val;
-    UnboxResult(VM_1422a7e30& v, Value& r) : vm(&v), result(&r), val(0) {}
+    UnboxResult(LocalVM& v, Value& r) : vm(&v), result(&r), val(0) {}
     ~UnboxResult() {
         if (!vm->ExceptionThrown) {
             result->SetVal(val);
@@ -2814,20 +2814,20 @@ struct UnboxResult {
 };
 
 // src: PC_PDB_2019 0x1422a7e30
-void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All_3(
+void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_system_System_1(
     const void*,
-    VM_1422a7e30& vm,
+    LocalVM& vm,
     const ThunkInfo& ti,
     Value& result
 ) {
     UnboxResult ur(vm, result);
-    uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_506.adj;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_506.fn(self, ur.val);
+    uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_System_1.adj;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_System_1.fn(self, ur.val);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All_21
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_System_1
 
 // @f4 0x1422a7ea0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All_22 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Capabilities_14 {
 namespace Scaleform { namespace GFx { namespace AS3 {
 class VM {
 public:
@@ -2906,19 +2906,19 @@ public:
 }}}
 
 using namespace Scaleform::GFx::AS3;
-extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Method_488)(bool& result);   // Method
+extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_14)(bool& result);   // Method
 
 // src: PC_PDB_2019 0x1422a7ea0
 template <>
 void ThunkFunc0<Classes::fl_system::Capabilities, 14, bool>::Func(const ThunkInfo&, VM& vm, const Value& obj, Value& result, unsigned, const Value*) {
     Classes::fl_system::Capabilities* self = static_cast<Classes::fl_system::Capabilities*>(obj.GetObject());
     UnboxArgV0<bool> args(vm, result);
-    (self->*Scaleform_GFx_AS3_ThunkFunc0_Method_488)(args.r);
+    (self->*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_14)(args.r);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All_22
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Capabilities_14
 
 // @f4 0x1422a7f80
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All_23 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Capabilities_15 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a string through its out-parameter
 // and, unless the call raised an exception, stores the string in the result value.
 
@@ -3048,7 +3048,7 @@ class Capabilities : public Object
 using namespace Scaleform::GFx;
 using namespace Scaleform::GFx::AS3;
 
-extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Method_489)(ASString& result);
+extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_15)(ASString& result);
 
 // src: PC_PDB_2019 0x1422a7f80
 template <>
@@ -3057,12 +3057,12 @@ void ThunkFunc0<Classes::fl_system::Capabilities, 15, ASString>::Func(const Thun
 {
     Classes::fl_system::Capabilities* obj = static_cast<Classes::fl_system::Capabilities*>(_this.GetObject());
     UnboxArgV0String args(vm, result);
-    (obj->*Scaleform_GFx_AS3_ThunkFunc0_Method_489)(args.r);
+    (obj->*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_15)(args.r);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All_23
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Capabilities_15
 
 // @f4 0x1422a8100
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All_25 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Capabilities_16 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a bool through its out-parameter
 // and, unless the call raised an exception, stores the bool in the result value.
 
@@ -3168,7 +3168,7 @@ class Capabilities : public Object
 
 using namespace Scaleform::GFx::AS3;
 
-extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Method_490)(bool& result);
+extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_16)(bool& result);
 
 // src: PC_PDB_2019 0x1422a8100
 template <>
@@ -3176,12 +3176,12 @@ void ThunkFunc0<Classes::fl_system::Capabilities, 16, bool>::Func(const ThunkInf
                                     unsigned argc, const Value* argv)
 {
     UnboxArgV0Bool args(vm, result);
-    (static_cast<Classes::fl_system::Capabilities*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_490)(args.r);
+    (static_cast<Classes::fl_system::Capabilities*>(_this.GetObject())->*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_16)(args.r);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All_25
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Capabilities_16
 
 // @f4 0x1422a8190
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All_27 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Capabilities_17 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a string through its out-parameter
 // and, unless the call raised an exception, stores the string in the result value.
 
@@ -3311,7 +3311,7 @@ class Capabilities : public Object
 using namespace Scaleform::GFx;
 using namespace Scaleform::GFx::AS3;
 
-extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Method_491)(ASString& result);
+extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_17)(ASString& result);
 
 // src: PC_PDB_2019 0x1422a8190
 template <>
@@ -3320,12 +3320,12 @@ void ThunkFunc0<Classes::fl_system::Capabilities, 17, ASString>::Func(const Thun
 {
     Classes::fl_system::Capabilities* obj = static_cast<Classes::fl_system::Capabilities*>(_this.GetObject());
     UnboxArgV0String args(vm, result);
-    (obj->*Scaleform_GFx_AS3_ThunkFunc0_Method_491)(args.r);
+    (obj->*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_17)(args.r);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All_27
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Capabilities_17
 
 // @f4 0x1422a8220
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All_29 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Capabilities_18 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a string through its out-parameter
 // and, unless the call raised an exception, stores the string in the result value.
 
@@ -3455,7 +3455,7 @@ class Capabilities : public Object
 using namespace Scaleform::GFx;
 using namespace Scaleform::GFx::AS3;
 
-extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Method_492)(ASString& result);
+extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_18)(ASString& result);
 
 // src: PC_PDB_2019 0x1422a8220
 template <>
@@ -3464,12 +3464,12 @@ void ThunkFunc0<Classes::fl_system::Capabilities, 18, ASString>::Func(const Thun
 {
     Classes::fl_system::Capabilities* obj = static_cast<Classes::fl_system::Capabilities*>(_this.GetObject());
     UnboxArgV0String args(vm, result);
-    (obj->*Scaleform_GFx_AS3_ThunkFunc0_Method_492)(args.r);
+    (obj->*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_18)(args.r);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All_29
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Capabilities_18
 
 // @f4 0x1422a8290
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_System_All_5 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_system_System_6 {
 // src: PC_PDB_2019 0x14218c4b0 (twin 0x1422a8290)
 
 namespace Scaleform {
@@ -3532,7 +3532,7 @@ struct VMInner {
     uint64_t f0[65];
     StringManager* StringMgr;
 };
-struct VM_1422a8290 {
+struct LocalVM {
     uint64_t f0[2];
     VMInner* Inner;
     uint64_t f18[18];
@@ -3546,14 +3546,14 @@ struct MemberFnPtr {
     void (*fn)(void*, Scaleform::GFx::AS3::Value&, const Scaleform::GFx::ASString&);
     int32_t adj;
 };
-extern "C" MemberFnPtr Scaleform_GFx_AS3_ThunkFunc1_Method_322;
+extern "C" MemberFnPtr Scaleform_GFx_AS3_ThunkFunc1_Method_fl_system_System_6;
 
 struct UnboxArg {
-    VM_1422a8290* vm;
+    LocalVM* vm;
     Scaleform::GFx::AS3::Value* result;
     Scaleform::GFx::ASString arg;
 
-    UnboxArg(VM_1422a8290& v, Scaleform::GFx::AS3::Value& r, const Scaleform::GFx::ASString& def, uint32_t argc, const Scaleform::GFx::AS3::Value* argv)
+    UnboxArg(LocalVM& v, Scaleform::GFx::AS3::Value& r, const Scaleform::GFx::ASString& def, uint32_t argc, const Scaleform::GFx::AS3::Value* argv)
         : vm(&v), result(&r), arg(def) {
         if (argc > 0) {
             uint32_t k = argv[0].Flags & 0x1f;
@@ -3577,9 +3577,9 @@ struct ASStringEmpty {
     ~ASStringEmpty() { pNode->Release(); }
 };
 
-void Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_System_All_4(
+void Scaleform_GFx_AS3_ThunkFunc1_Func_System(
     const void*,
-    VM_1422a8290& vm,
+    LocalVM& vm,
     const ThunkInfo& ti,
     Scaleform::GFx::AS3::Value& result,
     uint32_t argc,
@@ -3589,14 +3589,14 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_System_All_4(
     ASStringEmpty def(&vm.Inner->StringMgr->EmptyNode);
     UnboxArg args(vm, result, *reinterpret_cast<const Scaleform::GFx::ASString*>(&def), argc, argv);
     if (!vm.ExceptionThrown) {
-        uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc1_Method_322.adj;
-        Scaleform_GFx_AS3_ThunkFunc1_Method_322.fn(self, *args.result, args.arg);
+        uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc1_Method_fl_system_System_6.adj;
+        Scaleform_GFx_AS3_ThunkFunc1_Method_fl_system_System_6.fn(self, *args.result, args.arg);
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_System_All_5
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_system_System_6
 
 // @f4 0x1422a8390
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All_30 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Capabilities_19 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a number through its out-parameter
 // and, unless the call raised an exception, stores the number in the result value.
 
@@ -3716,7 +3716,7 @@ class Capabilities : public Object
 
 using namespace Scaleform::GFx::AS3;
 
-extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Method_493)(double& result);
+extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_19)(double& result);
 
 // src: PC_PDB_2019 0x1422a8390
 template <>
@@ -3725,12 +3725,12 @@ void ThunkFunc0<Classes::fl_system::Capabilities, 19, double>::Func(const ThunkI
 {
     Classes::fl_system::Capabilities* obj = static_cast<Classes::fl_system::Capabilities*>(_this.GetObject());
     UnboxArgV0Number args(vm, result);
-    (obj->*Scaleform_GFx_AS3_ThunkFunc0_Method_493)(args.r);
+    (obj->*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_19)(args.r);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All_30
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Capabilities_19
 
 // @f4 0x1422a8400
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All_31 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Capabilities_20 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a string through its out-parameter
 // and, unless the call raised an exception, stores the string in the result value.
 
@@ -3860,7 +3860,7 @@ class Capabilities : public Object
 using namespace Scaleform::GFx;
 using namespace Scaleform::GFx::AS3;
 
-extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Method_494)(ASString& result);
+extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_20)(ASString& result);
 
 // src: PC_PDB_2019 0x1422a8400
 template <>
@@ -3869,12 +3869,12 @@ void ThunkFunc0<Classes::fl_system::Capabilities, 20, ASString>::Func(const Thun
 {
     Classes::fl_system::Capabilities* obj = static_cast<Classes::fl_system::Capabilities*>(_this.GetObject());
     UnboxArgV0String args(vm, result);
-    (obj->*Scaleform_GFx_AS3_ThunkFunc0_Method_494)(args.r);
+    (obj->*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_20)(args.r);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All_31
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Capabilities_20
 
 // @f4 0x1422a8470
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All_32 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Capabilities_21 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a string through its out-parameter
 // and, unless the call raised an exception, stores the string in the result value.
 
@@ -4004,7 +4004,7 @@ class Capabilities : public Object
 using namespace Scaleform::GFx;
 using namespace Scaleform::GFx::AS3;
 
-extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Method_495)(ASString& result);
+extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_21)(ASString& result);
 
 // src: PC_PDB_2019 0x1422a8470
 template <>
@@ -4013,12 +4013,12 @@ void ThunkFunc0<Classes::fl_system::Capabilities, 21, ASString>::Func(const Thun
 {
     Classes::fl_system::Capabilities* obj = static_cast<Classes::fl_system::Capabilities*>(_this.GetObject());
     UnboxArgV0String args(vm, result);
-    (obj->*Scaleform_GFx_AS3_ThunkFunc0_Method_495)(args.r);
+    (obj->*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_21)(args.r);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All_32
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Capabilities_21
 
 // @f4 0x1422a84e0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All_33 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Capabilities_22 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a number through its out-parameter
 // and, unless the call raised an exception, stores the number in the result value.
 
@@ -4138,7 +4138,7 @@ class Capabilities : public Object
 
 using namespace Scaleform::GFx::AS3;
 
-extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Method_496)(double& result);
+extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_22)(double& result);
 
 // src: PC_PDB_2019 0x1422a84e0
 template <>
@@ -4147,12 +4147,12 @@ void ThunkFunc0<Classes::fl_system::Capabilities, 22, double>::Func(const ThunkI
 {
     Classes::fl_system::Capabilities* obj = static_cast<Classes::fl_system::Capabilities*>(_this.GetObject());
     UnboxArgV0Number args(vm, result);
-    (obj->*Scaleform_GFx_AS3_ThunkFunc0_Method_496)(args.r);
+    (obj->*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_22)(args.r);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All_33
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Capabilities_22
 
 // @f4 0x1422a8550
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All_34 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Capabilities_23 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a number through its out-parameter
 // and, unless the call raised an exception, stores the number in the result value.
 
@@ -4272,7 +4272,7 @@ class Capabilities : public Object
 
 using namespace Scaleform::GFx::AS3;
 
-extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Method_497)(double& result);
+extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_23)(double& result);
 
 // src: PC_PDB_2019 0x1422a8550
 template <>
@@ -4281,12 +4281,12 @@ void ThunkFunc0<Classes::fl_system::Capabilities, 23, double>::Func(const ThunkI
 {
     Classes::fl_system::Capabilities* obj = static_cast<Classes::fl_system::Capabilities*>(_this.GetObject());
     UnboxArgV0Number args(vm, result);
-    (obj->*Scaleform_GFx_AS3_ThunkFunc0_Method_497)(args.r);
+    (obj->*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_23)(args.r);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All_34
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Capabilities_23
 
 // @f4 0x1422a85c0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All_35 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Capabilities_24 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a number through its out-parameter
 // and, unless the call raised an exception, stores the number in the result value.
 
@@ -4406,7 +4406,7 @@ class Capabilities : public Object
 
 using namespace Scaleform::GFx::AS3;
 
-extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Method_498)(double& result);
+extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_24)(double& result);
 
 // src: PC_PDB_2019 0x1422a85c0
 template <>
@@ -4415,12 +4415,12 @@ void ThunkFunc0<Classes::fl_system::Capabilities, 24, double>::Func(const ThunkI
 {
     Classes::fl_system::Capabilities* obj = static_cast<Classes::fl_system::Capabilities*>(_this.GetObject());
     UnboxArgV0Number args(vm, result);
-    (obj->*Scaleform_GFx_AS3_ThunkFunc0_Method_498)(args.r);
+    (obj->*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_24)(args.r);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All_35
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Capabilities_24
 
 // @f4 0x1422a8710
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All_36 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Capabilities_25 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a string through its out-parameter
 // and, unless the call raised an exception, stores the string in the result value.
 
@@ -4550,7 +4550,7 @@ class Capabilities : public Object
 using namespace Scaleform::GFx;
 using namespace Scaleform::GFx::AS3;
 
-extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Method_499)(ASString& result);
+extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_25)(ASString& result);
 
 // src: PC_PDB_2019 0x1422a8710
 template <>
@@ -4559,12 +4559,12 @@ void ThunkFunc0<Classes::fl_system::Capabilities, 25, ASString>::Func(const Thun
 {
     Classes::fl_system::Capabilities* obj = static_cast<Classes::fl_system::Capabilities*>(_this.GetObject());
     UnboxArgV0String args(vm, result);
-    (obj->*Scaleform_GFx_AS3_ThunkFunc0_Method_499)(args.r);
+    (obj->*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_25)(args.r);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All_36
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Capabilities_25
 
 // @f4 0x1422a8780
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All_37 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Capabilities_26 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a string through its out-parameter
 // and, unless the call raised an exception, stores the string in the result value.
 
@@ -4694,7 +4694,7 @@ class Capabilities : public Object
 using namespace Scaleform::GFx;
 using namespace Scaleform::GFx::AS3;
 
-extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Method_500)(ASString& result);
+extern void (Classes::fl_system::Capabilities::*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_26)(ASString& result);
 
 // src: PC_PDB_2019 0x1422a8780
 template <>
@@ -4703,12 +4703,12 @@ void ThunkFunc0<Classes::fl_system::Capabilities, 26, ASString>::Func(const Thun
 {
     Classes::fl_system::Capabilities* obj = static_cast<Classes::fl_system::Capabilities*>(_this.GetObject());
     UnboxArgV0String args(vm, result);
-    (obj->*Scaleform_GFx_AS3_ThunkFunc0_Method_500)(args.r);
+    (obj->*Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_26)(args.r);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All_37
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Capabilities_26
 
 // @f4 0x1422a87f0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All_38 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_system_ApplicationDomain_0 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns an object through its out-parameter
 // and, unless the call raised an exception, stores the object in the result value.
 
@@ -4856,7 +4856,7 @@ class ApplicationDomain : public AS3::Instances::fl::Object
 
 using namespace Scaleform::GFx::AS3;
 
-extern void (Instances::fl_system::ApplicationDomain::*Scaleform_GFx_AS3_ThunkFunc0_Method_472)(SPtr<Instances::fl_system::ApplicationDomain>& result);
+extern void (Instances::fl_system::ApplicationDomain::*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_ApplicationDomain_0)(SPtr<Instances::fl_system::ApplicationDomain>& result);
 
 // src: PC_PDB_2019 0x1422a87f0
 template <>
@@ -4865,12 +4865,12 @@ void ThunkFunc0<Instances::fl_system::ApplicationDomain, 0, SPtr<Instances::fl_s
 {
     Instances::fl_system::ApplicationDomain* obj = static_cast<Instances::fl_system::ApplicationDomain*>(_this.GetObject());
     UnboxArgV0Object<Instances::fl_system::ApplicationDomain> args(vm, result);
-    (obj->*Scaleform_GFx_AS3_ThunkFunc0_Method_472)(args.r);
+    (obj->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_ApplicationDomain_0)(args.r);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_System_All_38
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_system_ApplicationDomain_0
 
 // @f4 0x1422a88a0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_System_All_6 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_system_ApplicationDomain_1 {
 // src: PC_PDB_2019 0x14218c4b0 (twin 0x1422a88a0)
 
 namespace Scaleform {
@@ -4933,7 +4933,7 @@ struct VMInner {
     uint64_t f0[65];
     StringManager* StringMgr;
 };
-struct VM_1422a88a0 {
+struct LocalVM {
     uint64_t f0[2];
     VMInner* Inner;
     uint64_t f18[18];
@@ -4947,14 +4947,14 @@ struct MemberFnPtr {
     void (*fn)(void*, Scaleform::GFx::AS3::Value&, const Scaleform::GFx::ASString&);
     int32_t adj;
 };
-extern "C" MemberFnPtr Scaleform_GFx_AS3_ThunkFunc1_Method_316;
+extern "C" MemberFnPtr Scaleform_GFx_AS3_ThunkFunc1_Method_fl_system_ApplicationDomain_1;
 
 struct UnboxArg {
-    VM_1422a88a0* vm;
+    LocalVM* vm;
     Scaleform::GFx::AS3::Value* result;
     Scaleform::GFx::ASString arg;
 
-    UnboxArg(VM_1422a88a0& v, Scaleform::GFx::AS3::Value& r, const Scaleform::GFx::ASString& def, uint32_t argc, const Scaleform::GFx::AS3::Value* argv)
+    UnboxArg(LocalVM& v, Scaleform::GFx::AS3::Value& r, const Scaleform::GFx::ASString& def, uint32_t argc, const Scaleform::GFx::AS3::Value* argv)
         : vm(&v), result(&r), arg(def) {
         if (argc > 0) {
             uint32_t k = argv[0].Flags & 0x1f;
@@ -4978,9 +4978,9 @@ struct ASStringEmpty {
     ~ASStringEmpty() { pNode->Release(); }
 };
 
-void Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_System_All_5(
+void Scaleform_GFx_AS3_ThunkFunc1_Func_ApplicationDomain(
     const void*,
-    VM_1422a88a0& vm,
+    LocalVM& vm,
     const ThunkInfo& ti,
     Scaleform::GFx::AS3::Value& result,
     uint32_t argc,
@@ -4990,14 +4990,14 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_System_All_5(
     ASStringEmpty def(&vm.Inner->StringMgr->EmptyNode);
     UnboxArg args(vm, result, *reinterpret_cast<const Scaleform::GFx::ASString*>(&def), argc, argv);
     if (!vm.ExceptionThrown) {
-        uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc1_Method_316.adj;
-        Scaleform_GFx_AS3_ThunkFunc1_Method_316.fn(self, *args.result, args.arg);
+        uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc1_Method_fl_system_ApplicationDomain_1.adj;
+        Scaleform_GFx_AS3_ThunkFunc1_Method_fl_system_ApplicationDomain_1.fn(self, *args.result, args.arg);
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_System_All_6
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_system_ApplicationDomain_1
 
 // @f4 0x1422a89a0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_System_All_7 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_system_ApplicationDomain_2 {
 namespace Scaleform {
 namespace GFx {
 
@@ -5038,14 +5038,14 @@ public:
     operator bool() const { return Result; }
 };
 
-struct VU_1422a89a0 {
+struct LocalVU {
     union {
         bool VBool;
         uint64_t ValLo;
     };
     uint64_t ValHi;
-    VU_1422a89a0() {}
-    explicit VU_1422a89a0(bool b) : VBool(b) {}
+    LocalVU() {}
+    explicit LocalVU(bool b) : VBool(b) {}
 };
 
 class Value {
@@ -5053,12 +5053,12 @@ public:
     uint32_t Flags;
     uint32_t unk04;
     uint64_t Bonus;
-    VU_1422a89a0 value;
+    LocalVU value;
 
     CheckResult Convert2String(ASString& result) const;
     void SetBoolUnsafe(bool b) {
         Flags = (Flags & ~0x1eU) | 1U;
-        value = VU_1422a89a0(b);
+        value = LocalVU(b);
     }
 };
 
@@ -5101,7 +5101,7 @@ struct MemberFnPtr {
     void (*fn)(void*, bool&, const Scaleform::GFx::ASString&);
     int32_t adj;
 };
-extern "C" MemberFnPtr Scaleform_GFx_AS3_ThunkFunc1_Method_317;
+extern "C" MemberFnPtr Scaleform_GFx_AS3_ThunkFunc1_Method_fl_system_ApplicationDomain_2;
 
 struct ASStringEmpty {
     Scaleform::GFx::ASStringNode* pNode;
@@ -5166,15 +5166,15 @@ void ThunkFunc1<Instances::fl_system::ApplicationDomain, 2, bool, const ASString
     ASStringEmpty def(&vm.Inner->StringMgr->EmptyNode);
     UnboxArgStr args(vm, result, *reinterpret_cast<const ASString*>(&def), argc, argv);
     if (!vm.ExceptionThrown) {
-        uint8_t* self = static_cast<uint8_t*>(pObj) + Scaleform_GFx_AS3_ThunkFunc1_Method_317.adj;
-        Scaleform_GFx_AS3_ThunkFunc1_Method_317.fn(self, args.r, args.a1);
+        uint8_t* self = static_cast<uint8_t*>(pObj) + Scaleform_GFx_AS3_ThunkFunc1_Method_fl_system_ApplicationDomain_2.adj;
+        Scaleform_GFx_AS3_ThunkFunc1_Method_fl_system_ApplicationDomain_2.fn(self, args.r, args.a1);
     }
 }
 
 }  // namespace AS3
 }  // namespace GFx
 }  // namespace Scaleform
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_System_All_7
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_system_ApplicationDomain_2
 
 // @f4 0x1422a8c10
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_system_IME_MakeClassTraits {
@@ -5350,7 +5350,7 @@ Pickable<Traits> IME::MakeClassTraits(VM& vm)
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_system_IME_MakeClassTraits
 
 // @f4 0x1422a8ee0
-namespace ns_Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_AS3_Obj_System_All {
+namespace ns_Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_SecurityDomain {
 // Scaleform GFx AS3: stores an object reference in a value; the by-value reference is released on return.
 
 namespace Scaleform { namespace GFx { namespace AS3 {
@@ -5467,7 +5467,7 @@ Impl::ConvertUnsafe<SPtr<Instances::fl_system::SecurityDomain>, Value>::ConvertU
 }
 
 }}}
-}   // namespace ns_Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_AS3_Obj_System_All
+}   // namespace ns_Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_SecurityDomain
 
 // @f4 0x1422aa310
 namespace ns_Scaleform_GFx_AS3_Instances_fl_system_ApplicationDomain_AS3Constructor {

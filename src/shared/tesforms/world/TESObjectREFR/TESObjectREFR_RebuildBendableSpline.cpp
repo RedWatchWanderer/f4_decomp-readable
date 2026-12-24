@@ -10,7 +10,7 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "NiTransform.h"
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 extern const float real_41200000;
@@ -21,9 +21,9 @@ extern const hkSimdFloat32 xmm_3a83126f3a83126f3a83126f3a83126f;
 extern const hkVector4f xmm_000000003c23d70a3c23d70a3c23d70a;
 extern const hkTransformf g_vectorfConstants_29_m128_f32_0;
 extern void* BSXFlags_TagS;
-extern __declspec(thread) int etMemContextS_2;
-struct Record_1404c3690;
-void* GetOptionalEmbeddedMember(Record_1404c3690* record);
+extern __declspec(thread) int etMemContextS;
+struct Record;
+void* GetOptionalEmbeddedMember(Record* record);
 void* AllocateDefaultAlignedBytes(size_t size);
 void ProcessForwardableRequest(void* target, void* request);
 class BSTextureSet;
@@ -82,8 +82,8 @@ namespace BendableSpline
 struct GenerationParams
 {
     GenerationParams()
-        : m_start(NiPoint3(NiPoint3_ZERO_2, NiPoint3_ZERO_y, NiPoint3_ZERO_z)),
-          m_end(NiPoint3(NiPoint3_ZERO_2, NiPoint3_ZERO_y, NiPoint3_ZERO_z)),
+        : m_start(NiPoint3(NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z)),
+          m_end(NiPoint3(NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z)),
           m_bEndDetached(false),
           Color(0.1f,0.1f,0.1f)
     {
@@ -271,7 +271,7 @@ public:
     uint8_t pad_00[0x1a];
     uint8_t m_formType;
     uint8_t pad_1b[0x69];
-    Record_1404c3690* m_pTextureSet;
+    Record* m_pTextureSet;
 };
 // Q14: own scope object for the thread's memory-pool tag
 struct AllocationTagScope
@@ -279,12 +279,12 @@ struct AllocationTagScope
     int m_previousTag;
     inline AllocationTagScope(int tag)
     {
-        m_previousTag = etMemContextS_2;
-        etMemContextS_2 = tag;
+        m_previousTag = etMemContextS;
+        etMemContextS = tag;
     }
     inline ~AllocationTagScope()
     {
-        etMemContextS_2 = m_previousTag;
+        etMemContextS = m_previousTag;
     }
 };
 class TESObjectREFR

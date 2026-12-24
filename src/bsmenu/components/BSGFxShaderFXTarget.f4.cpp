@@ -7,7 +7,7 @@
 #include "BSSpinLock.h"
 
 // @f4 0x1420f1770
-namespace ns_BSGFxShaderFXTarget_ctor_Scaleform_GFx_Value {
+namespace ns_BSGFxShaderFXTarget_ctor_Scaleform_Value {
 namespace Scaleform {
 namespace GFx {
 class Movie;
@@ -119,9 +119,9 @@ public:
 };
 
 struct ApplyColorUpdateEvent;
-extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_8;
-extern BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>* BSTSingletonSDMBase_pinstanceS_355;
-extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_222[];
+extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>* BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent;
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_ApplyColorUpdateEvent[];
 
 enum HUDColorTypes { kNoHUDColor };
 enum BackgroundColorTypes { kNoBackgroundColor, kShadedBackground };
@@ -167,15 +167,15 @@ BSGFxShaderFXTarget::BSGFxShaderFXTarget(const Scaleform::GFx::Value& arFlashObj
     }
 
     typedef BSTGlobalEvent::EventSource<ApplyColorUpdateEvent> ColorUpdateSource;
-    if (!BSTSingletonSDMBase_pinstanceS_355) {
-        BSTSingletonSDMBase_pinstanceS_355 = new (BSTSingletonSDMOpStaticBuffer_cBuffer_222) ColorUpdateSource(&BSTSingletonSDMBase_pinstanceS_8->shutdownSource);
+    if (!BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent) {
+        BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent = new (BSTSingletonSDMOpStaticBuffer_cBuffer_ApplyColorUpdateEvent) ColorUpdateSource(&BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->shutdownSource);
     }
-    BSTSingletonSDMBase_pinstanceS_355->source.RegisterSink(this);
+    BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent->source.RegisterSink(this);
 }
-}   // namespace ns_BSGFxShaderFXTarget_ctor_Scaleform_GFx_Value
+}   // namespace ns_BSGFxShaderFXTarget_ctor_Scaleform_Value
 
 // @f4 0x1420f1890
-namespace ns_BSGFxShaderFXTarget_ctor_Scaleform_GFx_Value_char {
+namespace ns_BSGFxShaderFXTarget_ctor_Value_char {
 namespace Scaleform {
 namespace GFx {
 class Movie;
@@ -287,9 +287,9 @@ public:
 };
 
 struct ApplyColorUpdateEvent;
-extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_8;
-extern BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>* BSTSingletonSDMBase_pinstanceS_355;
-extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_222[];
+extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>* BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent;
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_ApplyColorUpdateEvent[];
 
 enum HUDColorTypes { kNoHUDColor };
 enum BackgroundColorTypes { kNoBackgroundColor, kShadedBackground };
@@ -335,15 +335,15 @@ BSGFxShaderFXTarget::BSGFxShaderFXTarget(const Scaleform::GFx::Value& parent, co
     }
 
     typedef BSTGlobalEvent::EventSource<ApplyColorUpdateEvent> ColorUpdateSource;
-    if (!BSTSingletonSDMBase_pinstanceS_355) {
-        BSTSingletonSDMBase_pinstanceS_355 = new (BSTSingletonSDMOpStaticBuffer_cBuffer_222) ColorUpdateSource(&BSTSingletonSDMBase_pinstanceS_8->shutdownSource);
+    if (!BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent) {
+        BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent = new (BSTSingletonSDMOpStaticBuffer_cBuffer_ApplyColorUpdateEvent) ColorUpdateSource(&BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->shutdownSource);
     }
-    BSTSingletonSDMBase_pinstanceS_355->source.RegisterSink(this);
+    BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent->source.RegisterSink(this);
 }
-}   // namespace ns_BSGFxShaderFXTarget_ctor_Scaleform_GFx_Value_char
+}   // namespace ns_BSGFxShaderFXTarget_ctor_Value_char
 
 // @f4 0x1420f19b0
-namespace ns_BSGFxShaderFXTarget_ctor_Scaleform_GFx_Movie_char {
+namespace ns_BSGFxShaderFXTarget_ctor_Movie {
 namespace Scaleform {
 namespace GFx {
 class Movie;
@@ -455,9 +455,9 @@ public:
 };
 
 struct ApplyColorUpdateEvent;
-extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_8;
-extern BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>* BSTSingletonSDMBase_pinstanceS_355;
-extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_222[];
+extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>* BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent;
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_ApplyColorUpdateEvent[];
 
 enum HUDColorTypes { kNoHUDColor };
 enum BackgroundColorTypes { kNoBackgroundColor, kShadedBackground };
@@ -503,15 +503,15 @@ BSGFxShaderFXTarget::BSGFxShaderFXTarget(const Scaleform::GFx::Movie& movie, con
     }
 
     typedef BSTGlobalEvent::EventSource<ApplyColorUpdateEvent> ColorUpdateSource;
-    if (!BSTSingletonSDMBase_pinstanceS_355) {
-        BSTSingletonSDMBase_pinstanceS_355 = new (BSTSingletonSDMOpStaticBuffer_cBuffer_222) ColorUpdateSource(&BSTSingletonSDMBase_pinstanceS_8->shutdownSource);
+    if (!BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent) {
+        BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent = new (BSTSingletonSDMOpStaticBuffer_cBuffer_ApplyColorUpdateEvent) ColorUpdateSource(&BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->shutdownSource);
     }
-    BSTSingletonSDMBase_pinstanceS_355->source.RegisterSink(this);
+    BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent->source.RegisterSink(this);
 }
-}   // namespace ns_BSGFxShaderFXTarget_ctor_Scaleform_GFx_Movie_char
+}   // namespace ns_BSGFxShaderFXTarget_ctor_Movie
 
 // @f4 0x1420f1ad0
-namespace ns_BSGFxShaderFXTarget_ctor_BSGFxDisplayObject_BSGFxDisplayObject_DisplayObjectInit {
+namespace ns_BSGFxShaderFXTarget_ctor_BSGFxDisplayObject {
 namespace Scaleform {
 namespace GFx {
 class Movie;
@@ -623,9 +623,9 @@ public:
 };
 
 struct ApplyColorUpdateEvent;
-extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_8;
-extern BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>* BSTSingletonSDMBase_pinstanceS_355;
-extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_222[];
+extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>* BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent;
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_ApplyColorUpdateEvent[];
 
 enum HUDColorTypes { kNoHUDColor };
 enum BackgroundColorTypes { kNoBackgroundColor, kShadedBackground };
@@ -671,59 +671,12 @@ BSGFxShaderFXTarget::BSGFxShaderFXTarget(BSGFxDisplayObject& parent, const Displ
     }
 
     typedef BSTGlobalEvent::EventSource<ApplyColorUpdateEvent> ColorUpdateSource;
-    if (!BSTSingletonSDMBase_pinstanceS_355) {
-        BSTSingletonSDMBase_pinstanceS_355 = new (BSTSingletonSDMOpStaticBuffer_cBuffer_222) ColorUpdateSource(&BSTSingletonSDMBase_pinstanceS_8->shutdownSource);
+    if (!BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent) {
+        BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent = new (BSTSingletonSDMOpStaticBuffer_cBuffer_ApplyColorUpdateEvent) ColorUpdateSource(&BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->shutdownSource);
     }
-    BSTSingletonSDMBase_pinstanceS_355->source.RegisterSink(this);
+    BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent->source.RegisterSink(this);
 }
-}   // namespace ns_BSGFxShaderFXTarget_ctor_BSGFxDisplayObject_BSGFxDisplayObject_DisplayObjectInit
-
-// @f4 0x1420f1f40
-namespace ns_BSGFxShaderFXTarget_SetGameColors {
-struct ColorSettings {
-    float values[24];
-};
-
-struct SendFlag {
-    uint8_t value;
-};
-
-struct EventSinkList {
-    uint8_t state[0x10];
-};
-
-namespace BSTGlobalEvent {
-template <class Event>
-struct EventSource {
-    EventSource(void* owner);
-    void* operator new(size_t, void* where) { return where; }
-    void operator delete(void*, void*) {}
-    uint8_t unk00[0x10];
-    EventSinkList sinks;        // +0x10
-};
-}
-
-struct ApplyColorUpdateEvent;
-
-extern __declspec(align(16)) ColorSettings BSGFxShaderFXTarget_GameColors;
-extern BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>* BSTSingletonSDMBase_pinstanceS_355;
-extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_222[];
-extern uint8_t* BSTSingletonSDMBase_pinstanceS_8;
-void BSTEventSource_ApplyColorUpdateEvent_Notify(EventSinkList* sinks, SendFlag* flag);
-
-
-void BSGFxShaderFXTarget_SetGameColors(const ColorSettings* settings)
-{
-    SendFlag flag = SendFlag();
-    BSGFxShaderFXTarget_GameColors = *settings;
-    BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>* source = BSTSingletonSDMBase_pinstanceS_355;
-    if (!source) {
-        source = new (BSTSingletonSDMOpStaticBuffer_cBuffer_222) BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>(BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-        BSTSingletonSDMBase_pinstanceS_355 = source;
-    }
-    BSTEventSource_ApplyColorUpdateEvent_Notify(&source->sinks, &flag);
-}
-}   // namespace ns_BSGFxShaderFXTarget_SetGameColors
+}   // namespace ns_BSGFxShaderFXTarget_ctor_BSGFxDisplayObject
 
 // @f4 0x1420f33c0
 namespace ns_BSTGlobalEvent_EventSource_ApplyColorUpdateEvent_ctor {
@@ -750,7 +703,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>* BSTSingletonSDMBase_pinstanceS_355;
+extern BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>* BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -792,7 +745,7 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_355 = static_cast<BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>*>(this);
+    BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent = static_cast<BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>*>(this);
 }
 
 // src: RTTI (vtable)

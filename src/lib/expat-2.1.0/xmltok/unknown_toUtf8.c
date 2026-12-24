@@ -100,7 +100,7 @@ struct unknown_encoding {
 enum { BT_LEAD2 = 5 };
 
 enum { XML_UTF8_ENCODE_MAX = 4 };
-int XmlUtf8Encode_2(int c, char *buf); /* XmlUtf8Encode */
+int XmlUtf8Encode(int c, char *buf); /* XmlUtf8Encode */
 /* src: Expat 2.1.0 xmltok.c */
 void
 unknown_toUtf8(const ENCODING *enc,
@@ -118,7 +118,7 @@ unknown_toUtf8(const ENCODING *enc,
     n = *utf8++;
     if (n == 0) {
       int c = uenc->convert(uenc->userData, *fromP);
-      n = XmlUtf8Encode_2(c, buf);
+      n = XmlUtf8Encode(c, buf);
       if (n > toLim - *toP)
         break;
       utf8 = buf;

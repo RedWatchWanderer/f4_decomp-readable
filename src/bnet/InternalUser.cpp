@@ -8,6 +8,8 @@
 #include <type_traits>
 #include <chrono>
 #include <vector>
+#include <windows.h>
+#include <assert.h>
 #include <algorithm>
 #include "BSSpinLock.h"
 #include <cstdint>
@@ -437,6 +439,16 @@ bool bnet_InternalUser_IsLoggedOut_Object::bnet_InternalUser_IsLoggedOut()
 }
 }   // namespace ns_bnet_InternalUser_IsLoggedOut
 
+// @f4 0x1425fb4a0
+namespace ns_bnet_InternalUser_SetUserJob {
+struct Obj {
+    char m_pad_0x0[0x15d8];
+    void* m_value;
+};
+
+void bnet_InternalUser_SetUserJob(Obj* self, void* v) { self->m_value = v; }
+}   // namespace ns_bnet_InternalUser_SetUserJob
+
 // @f4 0x1425fcf80
 namespace ns_bnet_InternalUser_UpdateSessionSuspendPoint {
 extern "C" __declspec(dllimport) long long __cdecl _Xtime_get_ticks();
@@ -484,7 +496,7 @@ struct Object3
     void* m7f8; // +0x7f8
 };
 
-void bnet_impl_detail_FixedString_Append_15(Object2*, void*, void*);
+void bnet_impl_detail_FixedString_Append_2000_uint64(Object2*, void*, void*);
 
 void bnet_InternalUser_SetSessionToken_bnet_Session_Token(Object* apArg1, Object3* apArg2)
 {
@@ -497,7 +509,7 @@ void bnet_InternalUser_SetSessionToken_bnet_Session_Token(Object* apArg1, Object
     {
         value2 = &apArg2->m20;
     }
-    bnet_impl_detail_FixedString_Append_15(sub, value2, apArg2->m18);
+    bnet_impl_detail_FixedString_Append_2000_uint64(sub, value2, apArg2->m18);
     sub->m7f0 = apArg2->m7f0;
     sub->m7f8 = apArg2->m7f8;
 }
@@ -569,7 +581,7 @@ struct Object3
 };
 
 void std_vector_char_bnet_impl_StdAllocator_char_operator_assign(Object2*, Object3*);
-void bnet_impl_detail_FixedString_Append_85(Object2*, void*, void*);
+void bnet_impl_detail_FixedString_Append_1800_uint64(Object2*, void*, void*);
 
 void* bnet_InternalUser_SetCdpAccessToken(Object* apArg1, Object3* apArg2)
 {
@@ -586,7 +598,7 @@ void* bnet_InternalUser_SetCdpAccessToken(Object* apArg1, Object3* apArg2)
     }
     else
     {
-        bnet_impl_detail_FixedString_Append_85(sub, &apArg2->m20, apArg2->m18);
+        bnet_impl_detail_FixedString_Append_1800_uint64(sub, &apArg2->m20, apArg2->m18);
     }
     apArg2->m18 = 0;
     (&apArg2->m20)[0] = 0;

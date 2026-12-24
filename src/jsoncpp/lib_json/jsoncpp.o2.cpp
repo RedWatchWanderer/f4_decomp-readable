@@ -59,14 +59,14 @@ void* std_operator_cast_char_std_char_traits_char_int64(void* self, Fn* fn)
 }   // namespace ns_std_operator_cast_char_std_char_traits_char_int64
 
 // @f4 0x141482850
-namespace ns_std_operator_eq_jsoncpp_2 {
+namespace ns_std_operator_eq_Tmap_traits {
 struct PathNode;
 
 struct PathHolder {
     PathNode* node;
 };
 
-bool std_Equal_jsoncpp(PathNode* node, PathHolder* holder, PathNode* other);
+bool std_Equal(PathNode* node, PathHolder* holder, PathNode* other);
 
 struct PathKey {
     PathHolder* holder;
@@ -74,17 +74,17 @@ struct PathKey {
 };
 
 // Whether two keys refer to the same node and id.
-bool std_operator_eq_jsoncpp(const PathKey* key, const PathKey* other) {
+bool std_operator_eq_Tmap_traits(const PathKey* key, const PathKey* other) {
     if (key->id == other->id) {
         PathHolder* otherHolder = other->holder;
         PathHolder* holder = key->holder;
-        if (std_Equal_jsoncpp(holder->node, holder, otherHolder->node)) {
+        if (std_Equal(holder->node, holder, otherHolder->node)) {
             return true;
         }
     }
     return false;
 }
-}   // namespace ns_std_operator_eq_jsoncpp_2
+}   // namespace ns_std_operator_eq_Tmap_traits
 
 // @f4 0x141482a10
 namespace ns_std_operator_Json_Value_CZString_const_Json_Value {
@@ -103,12 +103,12 @@ bool std_operator_Json_Value_CZString_const_Json_Value(const Key* a, const Key* 
 
 // @f4 0x141482a70
 namespace ns_std_operator_char_std_char_traits_char_std_allocator_char {
-int std_basic_string_char_std_char_traits_char_std_allocator_char_compare_basic_string_char_char_traits_char_allocator_char(void* a, void* b);
+int std_basic_string_char_std_char_traits_char_std_allocator_char_compare_basic_string(void* a, void* b);
 
-// src: reasoned; true when std_basic_string_char_std_char_traits_char_std_allocator_char_compare_basic_string_char_char_traits_char_allocator_char returns a negative value (a less-than comparison). Name unknown.
+// src: reasoned; true when std_basic_string_char_std_char_traits_char_std_allocator_char_compare_basic_string returns a negative value (a less-than comparison). Name unknown.
 bool std_operator_char_std_char_traits_char_std_allocator_char(void* a, void* b)
 {
-    return std_basic_string_char_std_char_traits_char_std_allocator_char_compare_basic_string_char_char_traits_char_allocator_char(a, b) < 0;
+    return std_basic_string_char_std_char_traits_char_std_allocator_char_compare_basic_string(a, b) < 0;
 }
 }   // namespace ns_std_operator_char_std_char_traits_char_std_allocator_char
 
@@ -262,7 +262,7 @@ void* std_Allocate_std_Tree_node_std_pair_Json_Value_CZString_Json_Value_void(si
 }   // namespace ns_std_Allocate_std_Tree_node_std_pair_Json_Value_CZString_Json_Value_void
 
 // @f4 0x141482cf0
-namespace ns_std_Allocate_jsoncpp {
+namespace ns_std_Allocate_Tree_node_basic_string {
 void* operator_new(unsigned long long size);  // operator new
 
 namespace std {
@@ -275,7 +275,7 @@ struct Element {
 };
 
 // src: reasoned (std::_Allocate<T> for a 64-byte element: null for zero, bad_alloc on overflow or failure). Name unknown.
-Element* std_Allocate_jsoncpp(unsigned long long count)
+Element* std_Allocate_Tree_node_basic_string(unsigned long long count)
 {
     void* p = 0;
     if (count == 0) {
@@ -284,7 +284,7 @@ Element* std_Allocate_jsoncpp(unsigned long long count)
     }
     return static_cast<Element*>(p);
 }
-}   // namespace ns_std_Allocate_jsoncpp
+}   // namespace ns_std_Allocate_Tree_node_basic_string
 
 // @f4 0x141482d30
 namespace ns_std_Allocate_Json_OurReader_StructuredError {
@@ -365,7 +365,7 @@ Element* std_Allocate_std_Container_proxy(unsigned long long count)
 }   // namespace ns_std_Allocate_std_Container_proxy
 
 // @f4 0x141482df0
-namespace ns_std_Allocate_u_int64_basic_string_char_char_traits_char_allocator_char {
+namespace ns_std_Allocate_basic_string_char_traits {
 void* operator_new(unsigned long long size);  // operator new
 
 namespace std {
@@ -378,7 +378,7 @@ struct Element {
 };
 
 // src: reasoned (std::_Allocate<T> for a 32-byte element: null for zero, bad_alloc on overflow or failure). Name unknown.
-Element* std_Allocate_u_int64_basic_string_char_char_traits_char_allocator_char(unsigned long long count)
+Element* std_Allocate_basic_string_char_traits(unsigned long long count)
 {
     void* p = 0;
     if (count == 0) {
@@ -387,7 +387,7 @@ Element* std_Allocate_u_int64_basic_string_char_char_traits_char_allocator_char(
     }
     return static_cast<Element*>(p);
 }
-}   // namespace ns_std_Allocate_u_int64_basic_string_char_char_traits_char_allocator_char
+}   // namespace ns_std_Allocate_basic_string_char_traits
 
 // @f4 0x141482e30
 namespace ns_std_Allocate_Json_OurReader_ErrorInfo_jsoncpp_2 {
@@ -504,24 +504,24 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_jsoncpp
 
 // @f4 0x142adf6b0
-namespace ns_init_std_num_put_id_jsoncpp {
-extern void* std_num_put_id;
+namespace ns_init_std_num_put_id_char_jsoncpp {
+extern void* std_num_put_id_char;
 
-void init_std_num_put_id_jsoncpp()
+void init_std_num_put_id_char_jsoncpp()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_jsoncpp
+}   // namespace ns_init_std_num_put_id_char_jsoncpp
 
 // @f4 0x142adf6c0
-namespace ns_init_std_num_put_id_jsoncpp_2 {
-extern void* std_num_put_id_2;
+namespace ns_init_std_num_put_id_wchar_t_jsoncpp {
+extern void* std_num_put_id_wchar_t;
 
-void init_std_num_put_id_jsoncpp_2()
+void init_std_num_put_id_wchar_t_jsoncpp()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_jsoncpp_2
+}   // namespace ns_init_std_num_put_id_wchar_t_jsoncpp
 
 // @f4 0x142adf6d0
 namespace ns_init_Json_Value_null {

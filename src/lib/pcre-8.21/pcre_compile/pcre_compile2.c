@@ -47,12 +47,6 @@ extern "C" {
 
 // Internal PCRE names that the project's shared 1.10.163 symbol map does
 // not yet bind. These addresses were confirmed at their call or use sites.
-#define compile_branch compile_branch_2
-#define compile_regex compile_regex_2
-#define is_anchored is_anchored_2
-#define pcre_memmove pcre_memmove_2
-#define pcre_malloc pcre_malloc_2
-#define pcre_free pcre_free_2
 #define _pcre_default_tables pcre_default_tables
 
 #define TRUE 1

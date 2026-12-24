@@ -23,8 +23,8 @@ class AIProcess;
 class BipedAnim;
 template<class TPointerTarget, template<class> class TRefManager> class BSTSmartPointer;
 template<class TPointerTarget> struct BSTSmartPointerIntrusiveRefCount;
-extern BSFixedString WeaponForeGripTargetRootC_BSAlignBoneModifierInterface;   // WeaponForeGripTargetRootC
-extern BSFixedString WeaponGripTargetRootC_BSAlignBoneModifierInterface;       // WeaponGripTargetRootC
+extern BSFixedString WeaponForeGripTargetRootC;   // WeaponForeGripTargetRootC
+extern BSFixedString WeaponGripTargetRootC;       // WeaponGripTargetRootC
 class NiQuaternion
 {
 public:
@@ -506,9 +506,9 @@ void BSAlignBoneModifierInterface::GetTargetInfoImpl(const hkbContext& arContext
         return;
     NiAVObject* pgripObject = 0;
     BSTSmartPointer<BSConnectPoint::Parent, BSTSmartPointerIntrusiveRefCount> spconnectParentC;
-    GetWeaponGripConnectParent(pWeaponBone, WeaponForeGripTargetRootC_BSAlignBoneModifierInterface, apTargetBoneNameC, pgripObject, spconnectParentC);
+    GetWeaponGripConnectParent(pWeaponBone, WeaponForeGripTargetRootC, apTargetBoneNameC, pgripObject, spconnectParentC);
     if (!spconnectParentC.pPtr)
-        GetWeaponGripConnectParent(pWeaponBone, WeaponGripTargetRootC_BSAlignBoneModifierInterface, apTargetBoneNameC, pgripObject, spconnectParentC);
+        GetWeaponGripConnectParent(pWeaponBone, WeaponGripTargetRootC, apTargetBoneNameC, pgripObject, spconnectParentC);
     if (spconnectParentC.pPtr) {
         NiTransform weaponWSInv;
         NiTransform poseWeapMS;

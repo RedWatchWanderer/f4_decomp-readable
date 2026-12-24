@@ -1,106 +1,72 @@
 // Functions of shared/tesforms/character/BGSSceneActionPackage in the original source (src: PDB 1.10.155).
-#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include <intrin.h>
+#include <string.h>
+#include <type_traits>
+#include <stddef.h>
+#include <stdint.h>
 #include "BSTArray.h"
-#include "CHUNK_ID.h"
-#include <new>
 
-// @f4 0x14059ba40
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_BGSSceneActionPackage_Load {
-#define BSTARRAY_SPECIAL_MEMBERS
-
-
-class TESPackage;
-
-// src: PC_PDB_2019 0x1401316e0, 0x140131730, 0x1401317f0
-class TESFile
+// @f4 0x14059c950
+namespace ns_AllocateSufficient_TESPackage_BSTArrayHeapAllocator {
+// A BSTArray of pointers: the heap block, its capacity and the element count.
+struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase
 {
-public:
-    CHUNK_ID GetTESChunk();
-    bool NextChunk();
-    bool GetChunkData(void* data, unsigned int size);
 };
 
-// src: RTTI and symbols for the array and its insertion members
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
+bool BSTArrayBase_SetAllocSize(uint32_t* count, BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>* allocator,
+                  uint32_t capacity, uint32_t requested, uint32_t elementSize);
+
+// Grows the array so that additionalCount more pointers fit, if they do not already.
+void AllocateSufficient_TESPackage_BSTArrayHeapAllocator(PointerArray* array, uint32_t additionalCount)
 {
-public:
-    // src: PC_PDB_2019 0x140583ac0
-    unsigned int Add(T&& value)
+    uint32_t requested = array->size + additionalCount;
+    if (requested > array->capacity)
     {
-        const unsigned int index = AddUninitialized();
-        new (static_cast<T*>(this->data) + index) T(static_cast<T&&>(value));
-        return index;
+        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
+        BSTArrayBase_SetAllocSize(&array->size, &allocator, array->capacity, requested, sizeof(void*));
     }
-
-private:
-    // src: PC_PDB_2019 0x14005f300
-    unsigned int AddUninitialized() throw() // Q14: The allocator does not throw during insertion.
-    {
-        return BSTArrayBase::AddUninitialized(
-            BSTArrayAllocatorFunctor<Allocator>(this), this->capacity, sizeof(T));
-    }
-};
-
-// src: PC_PDB_2019 0x1405975e0
-class BGSSceneAction
-{
-public:
-    virtual ~BGSSceneAction();
-    virtual bool Load(TESFile* apFile);
-
-private:
-    // src: reasoned scene action state and base size
-    unsigned int actionIndex;
-    unsigned int actorAliasID;
-    unsigned int flags;
-    unsigned int startPhase;
-    unsigned int endPhase;
-    unsigned int reservedActionState;
-};
-
-// src: PC_PDB_2019 0x14059ba40
-class BGSSceneActionPackage : public BGSSceneAction
-{
-public:
-    virtual bool Load(TESFile* apFile);
-
-private:
-    unsigned int iCurrentPackIndex;
-    BSTArray<TESPackage*, BSTArrayHeapAllocator> PackagesA;
-};
-
-// src: reasoned names from the ANAM and PNAM record tags
-static const unsigned int kActionBoundaryChunk = 0x4D414E41;
-static const unsigned int kPackageChunk = 0x4D414E50;
-
-// src: PC_PDB_2019 0x14059ba40
-bool BGSSceneActionPackage::Load(TESFile* apFile)
-{
-    bool loaded = BGSSceneAction::Load(apFile);
-    unsigned int chunk = kPackageChunk;
-    while (chunk != kActionBoundaryChunk && loaded)
-    {
-        apFile->NextChunk();
-        chunk = static_cast<unsigned int>(apFile->GetTESChunk());
-        switch (chunk)
-        {
-        case kActionBoundaryChunk:
-            break;
-        case kPackageChunk:
-        {
-            unsigned int iid = 0;
-            loaded = apFile->GetChunkData(&iid, sizeof(iid));
-            PackagesA.Add(reinterpret_cast<TESPackage*>(static_cast<uintptr_t>(iid)));
-            break;
-        }
-        default:
-            return loaded;
-        }
-    }
-    return loaded;
 }
-}   // namespace ns_BGSSceneActionPackage_Load
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+}   // namespace ns_AllocateSufficient_TESPackage_BSTArrayHeapAllocator
+
+// @f4 0x14059caa0
+namespace ns_BSTArray_TESPackage_BSTArrayHeapAllocator_Add_BGSSceneActionPackage {
+// Array object: the heap block (data and capacity) followed by the element count.
+struct PointerArray {
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+};
+
+// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
+uint32_t BSTArray_TESPackage_BSTArrayHeapAllocator_Add_BGSSceneActionPackage(PointerArray* array, void* const& item) {
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
+    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (index != 0xffffffff) {
+        void** elements = static_cast<void**>(array->allocator.data);
+        void** slot = &elements[index];
+        if (slot) {
+            *slot = item;
+        }
+    }
+    return index;
+}
+}   // namespace ns_BSTArray_TESPackage_BSTArrayHeapAllocator_Add_BGSSceneActionPackage
+
+// @f4 0x14059cb50
+namespace ns_BSTArray_TESPackage_BSTArrayHeapAllocator_SetAllocSize {
+// An array: the allocator, then the count.  src: modding community (BSTArray layout)
+class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
+public:
+    void BSTArray_TESPackage_BSTArrayHeapAllocator_SetAllocSize(uint32_t count);
+};
+
+void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
+
+// Resizes to the count, growing through the allocator.
+void Array::BSTArray_TESPackage_BSTArrayHeapAllocator_SetAllocSize(uint32_t count)
+{
+    uint32_t oldCapacity = capacity;
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 8);
+}
+}   // namespace ns_BSTArray_TESPackage_BSTArrayHeapAllocator_SetAllocSize

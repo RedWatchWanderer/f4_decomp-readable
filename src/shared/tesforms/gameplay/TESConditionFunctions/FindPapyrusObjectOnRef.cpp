@@ -103,7 +103,7 @@ public:
     unsigned char unk00[0xb0];
     VMPtr spVM;   // 0xb0
 };
-extern GameVM* BSTSingletonSDMBase_pinstanceS_45;
+extern GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;
 
 extern BSFixedString sObjRefTypeC;   // "ObjectReference"
 extern BSFixedString sRefAliasTypeC;   // "ReferenceAlias"
@@ -114,7 +114,7 @@ void atexit_anonymous_namespace_FindPapyrusObjectOnRef_sRefAliasTypeC();
 
 class IAliasFunctor;
 
-bool FindAndConvertPapyrusVariableValue_TESConditionFunctions(unsigned __int64 aHandle, const ObjectTypeInfoPtr& aspType, const BSFixedString& asVarName,
+bool FindAndConvertPapyrusVariableValue(unsigned __int64 aHandle, const ObjectTypeInfoPtr& aspType, const BSFixedString& asVarName,
                    BSScript::IVirtualMachine& arVM, float& arfValue);
 void TESObjectREFR_ForEachAlias(TESObjectREFR* apRef, IAliasFunctor* apFunctor);
 
@@ -149,10 +149,10 @@ static __forceinline bool IsA(const ObjectTypeInfoPtr& aspType, const BSFixedStr
     return bResult;
 }
 
-bool FindPapyrusObjectOnRef_TESObjectREFR_TESQuest_BSFixedString_BSFixedString_float(TESObjectREFR* apRef, const TESQuest* apScopeQuest, const BSFixedString& asScriptName,
+bool FindPapyrusObjectOnRef(TESObjectREFR* apRef, const TESQuest* apScopeQuest, const BSFixedString& asScriptName,
                    const BSFixedString& asVarName, float& arfFoundValue)
 {
-    VMPtr spVM(BSTSingletonSDMBase_pinstanceS_45->GetVM().pPtr);
+    VMPtr spVM(BSTSingletonSDMBase_pinstanceS_GameVM->GetVM().pPtr);
     ObjectTypeInfoPtr pobjType;
     bool bResult = false;
     arfFoundValue = 0.0f;
@@ -175,7 +175,7 @@ bool FindPapyrusObjectOnRef_TESObjectREFR_TESQuest_BSFixedString_BSFixedString_f
             unsigned __int64 uiHandle = spVM->GetObjectHandlePolicy().GetParentHandle(0x40, apRef);
             if (asVarName.QLength())
             {
-                bResult = FindAndConvertPapyrusVariableValue_TESConditionFunctions(uiHandle, pobjType, asVarName, *spVM, arfFoundValue);
+                bResult = FindAndConvertPapyrusVariableValue(uiHandle, pobjType, asVarName, *spVM, arfFoundValue);
             }
             else
             {

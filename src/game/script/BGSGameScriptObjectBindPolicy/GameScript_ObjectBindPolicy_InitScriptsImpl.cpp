@@ -10,13 +10,13 @@
 #include <intrin.h>
 
 // The current thread's memory context id.
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 
 // Q14: stand-in scope object for the thread memory context the game sets around the set insert.
 struct AutoMemContext
 {
-    AutoMemContext(int32_t aiContext) : iOld(etMemContextS_2) { etMemContextS_2 = aiContext; }
-    ~AutoMemContext() { etMemContextS_2 = iOld; }
+    AutoMemContext(int32_t aiContext) : iOld(etMemContextS) { etMemContextS = aiContext; }
+    ~AutoMemContext() { etMemContextS = iOld; }
     int32_t iOld;
 };
 

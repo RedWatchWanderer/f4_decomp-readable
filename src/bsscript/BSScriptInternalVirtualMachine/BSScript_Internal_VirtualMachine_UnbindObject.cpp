@@ -38,13 +38,13 @@ inline void operator delete(void* apPtr)
 // Q14: the thread's memory context, saved and restored by a scope object
 struct MemoryContextScope
 {
-    explicit MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2)
+    explicit MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS)
     {
-        etMemContextS_2 = auiContext;
+        etMemContextS = auiContext;
     }
     ~MemoryContextScope()
     {
-        etMemContextS_2 = uiPrevious;
+        etMemContextS = uiPrevious;
     }
     uint32_t uiPrevious;
 };

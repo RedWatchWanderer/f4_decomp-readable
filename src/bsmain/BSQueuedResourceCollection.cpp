@@ -9,11 +9,11 @@
 #include <emmintrin.h>
 
 // @f4 0x141ca8810
-namespace ns_BSQueuedResourceCollectionBase_ctor_void {
+namespace ns_BSQueuedResourceCollectionBase_ctor {
 extern "C" void QueuedFile_ctor(void* self, int a, int b, bool c);
 extern "C" void BSResource_IEntryDB_PostFlushNotify_ctor(void* self);
-extern "C" void* BSQueuedResourceCollectionBase_vftable;
-extern "C" void* BSQueuedResourceCollectionBase_vftable_2;
+extern "C" void* BSQueuedResourceCollectionBase_vftable_QueuedFile;
+extern "C" void* BSQueuedResourceCollectionBase_vftable_BSResource;
 
 struct BSQueuedResourceCollectionBase {
     void* vtable;
@@ -25,26 +25,26 @@ struct BSQueuedResourceCollectionBase {
     uint8_t unk80;
 };
 
-extern "C" BSQueuedResourceCollectionBase* BSQueuedResourceCollectionBase_ctor_void(BSQueuedResourceCollectionBase* self)
+extern "C" BSQueuedResourceCollectionBase* BSQueuedResourceCollectionBase_ctor(BSQueuedResourceCollectionBase* self)
 {
     QueuedFile_ctor(self, 5, 0, true);
     BSResource_IEntryDB_PostFlushNotify_ctor(&self->vtable60);
-    self->vtable = &BSQueuedResourceCollectionBase_vftable;
+    self->vtable = &BSQueuedResourceCollectionBase_vftable_QueuedFile;
     self->unk78 = 0;
-    self->vtable60 = &BSQueuedResourceCollectionBase_vftable_2;
+    self->vtable60 = &BSQueuedResourceCollectionBase_vftable_BSResource;
     self->unk7c = 5;
     self->unk80 = 1;
     return self;
 }
-}   // namespace ns_BSQueuedResourceCollectionBase_ctor_void
+}   // namespace ns_BSQueuedResourceCollectionBase_ctor
 
 // @f4 0x141ca8880
-namespace ns_BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY_QueuedFile_bool {
+namespace ns_BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY {
 extern "C" void QueuedFile_ctor(void* self);
 extern "C" void BSResource_IEntryDB_PostFlushNotify_ctor(void* self);
 extern "C" void QueuedFile_BeginQueuing(void* self);
-extern "C" void* BSQueuedResourceCollectionBase_vftable;
-extern "C" void* BSQueuedResourceCollectionBase_vftable_2;
+extern "C" void* BSQueuedResourceCollectionBase_vftable_QueuedFile;
+extern "C" void* BSQueuedResourceCollectionBase_vftable_BSResource;
 
 struct BSQueuedResourceCollectionBase {
     void* vtable;
@@ -56,19 +56,19 @@ struct BSQueuedResourceCollectionBase {
     uint8_t unk80;
 };
 
-extern "C" BSQueuedResourceCollectionBase* BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY_QueuedFile_bool(BSQueuedResourceCollectionBase* self)
+extern "C" BSQueuedResourceCollectionBase* BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(BSQueuedResourceCollectionBase* self)
 {
     QueuedFile_ctor(self);
     BSResource_IEntryDB_PostFlushNotify_ctor(&self->vtable60);
-    self->vtable = &BSQueuedResourceCollectionBase_vftable;
+    self->vtable = &BSQueuedResourceCollectionBase_vftable_QueuedFile;
     self->unk78 = 0;
     self->unk7c = 5;
     self->unk80 = 1;
-    self->vtable60 = &BSQueuedResourceCollectionBase_vftable_2;
+    self->vtable60 = &BSQueuedResourceCollectionBase_vftable_BSResource;
     QueuedFile_BeginQueuing(self);
     return self;
 }
-}   // namespace ns_BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY_QueuedFile_bool
+}   // namespace ns_BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY
 
 // @f4 0x141ca88f0
 namespace ns_BSQueuedResourceCollectionBase_Cancel {
@@ -109,12 +109,12 @@ void BSQueuedResourceCollectionBase_Requeue(void)
 namespace ns_BSQueuedResourceCollectionBase_GetDescription {
 extern int (__cdecl* imp_strncpy_s)(char* destination, unsigned long long size, const char* source, unsigned long long count);  // the strncpy_s import slot
 
-extern const char string_1952[];  // "Queued resource collection"
+extern const char str_Queued_resource_collection[];  // "Queued resource collection"
 
 // src: string in the image (the fixed name "Queued resource collection"); copies it into the buffer and returns false. Name unknown.
 bool BSQueuedResourceCollectionBase_GetDescription(void* object, char* buffer, unsigned int size)
 {
-    imp_strncpy_s(buffer, (unsigned long long)size + 1, string_1952, size);
+    imp_strncpy_s(buffer, (unsigned long long)size + 1, str_Queued_resource_collection, size);
     return false;
 }
 }   // namespace ns_BSQueuedResourceCollectionBase_GetDescription
@@ -598,7 +598,7 @@ bool BSQueuedResourceCollectionBase::TryCompleteTask()
 }   // namespace ns_BSQueuedResourceCollectionBase_TryCompleteTask
 
 // @f4 0x141ca8cd0
-namespace ns_lambda_4ac561ea_operator_call {
+namespace ns_BSQueuedResourceCollection_lambda_4ac561ea_operator_call {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 // src: reasoned (the renderer: a busy flag at 0x1438)
@@ -622,13 +622,13 @@ struct Settings
 // src: reasoned
 struct Owner
 {
-    bool lambda_4ac561ea_operator_call() const;
+    bool BSQueuedResourceCollection_lambda_4ac561ea_operator_call() const;
 
     Settings* settings; // 0x00
 };
 
 // Whether the work may run now: not when deferring on the render thread while the renderer is busy.
-bool Owner::lambda_4ac561ea_operator_call() const
+bool Owner::BSQueuedResourceCollection_lambda_4ac561ea_operator_call() const
 {
     if (settings->deferred)
     {
@@ -638,7 +638,7 @@ bool Owner::lambda_4ac561ea_operator_call() const
     }
     return true;
 }
-}   // namespace ns_lambda_4ac561ea_operator_call
+}   // namespace ns_BSQueuedResourceCollection_lambda_4ac561ea_operator_call
 
 // @f4 0x141ca8d30
 namespace ns_BSQueuedResourceCollectionBase_scalar_deleting_dtor {

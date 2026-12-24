@@ -3,6 +3,7 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 #include <new>
+#include <stdint.h>
 
 // @f4 0x141dfba60
 namespace ns_cleanupLoadedObjecthclGatherSomeVerticesOperatorVertexPair {
@@ -102,7 +103,7 @@ hclGatherSomeVerticesOperator* hclGatherSomeVerticesOperator::hclGatherSomeVerti
 }   // namespace ns_hclGatherSomeVerticesOperator_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141dfbb60
-namespace ns_hkArray_dtor_hclGatherSomeVerticesOperatorReflection {
+namespace ns_hkArray_dtor_hclGatherSomeVerticesOperator {
 struct PhysicsArrayStorage {
     void* data;
     int32_t size;
@@ -112,7 +113,7 @@ typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
 extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
 
 // src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_dtor_hclGatherSomeVerticesOperatorReflection(PhysicsArrayStorage* array) {
+void hkArray_dtor_hclGatherSomeVerticesOperator(PhysicsArrayStorage* array) {
     const int32_t capacityAndFlags = array->capacityAndFlags;
     array->size = 0;
     if (capacityAndFlags >= 0) {
@@ -121,7 +122,7 @@ void hkArray_dtor_hclGatherSomeVerticesOperatorReflection(PhysicsArrayStorage* a
     array->data = nullptr;
     array->capacityAndFlags = INT32_MIN;
 }
-}   // namespace ns_hkArray_dtor_hclGatherSomeVerticesOperatorReflection
+}   // namespace ns_hkArray_dtor_hclGatherSomeVerticesOperator
 
 // @f4 0x141dfbbd0
 namespace ns_hclGatherSomeVerticesOperator_dtor {
@@ -337,7 +338,7 @@ void Array::hkArrayBase_hclGatherSomeVerticesOperator_VertexPair_clearAndDealloc
 }   // namespace ns_hkArrayBase_hclGatherSomeVerticesOperator_VertexPair_clearAndDeallocate
 
 // @f4 0x141dfbd80
-namespace ns_hkArray_clearAndDeallocate_hclGatherSomeVerticesOperatorReflection {
+namespace ns_hkArray_clearAndDeallocate_hclGatherSomeVerticesOperator {
 struct PhysicsArrayStorage {
     void* data;
     int32_t size;
@@ -347,7 +348,7 @@ typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
 extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
 
 // src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_clearAndDeallocate_hclGatherSomeVerticesOperatorReflection(PhysicsArrayStorage* array) {
+void hkArray_clearAndDeallocate_hclGatherSomeVerticesOperator(PhysicsArrayStorage* array) {
     const int32_t capacityAndFlags = array->capacityAndFlags;
     array->size = 0;
     if (capacityAndFlags >= 0) {
@@ -356,4 +357,67 @@ void hkArray_clearAndDeallocate_hclGatherSomeVerticesOperatorReflection(PhysicsA
     array->data = nullptr;
     array->capacityAndFlags = INT32_MIN;
 }
-}   // namespace ns_hkArray_clearAndDeallocate_hclGatherSomeVerticesOperatorReflection
+}   // namespace ns_hkArray_clearAndDeallocate_hclGatherSomeVerticesOperator
+
+// @f4 0x142b0c700
+namespace ns_init_hclGatherSomeVerticesOperatorClass {
+extern unsigned char hclGatherSomeVerticesOperatorClass_Members[];
+extern unsigned char hclOperatorClass[];
+extern unsigned char hclGatherSomeVerticesOperatorClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
+
+void init_hclGatherSomeVerticesOperatorClass()
+{
+    hkClass_ctor(hclGatherSomeVerticesOperatorClass, "hclGatherSomeVerticesOperator", hclOperatorClass, 64, 0, 0, 0, 0, hclGatherSomeVerticesOperatorClass_Members, 4, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hclGatherSomeVerticesOperatorClass
+
+// @f4 0x142b0c770
+namespace ns_init_hclGatherSomeVerticesOperatorTypeInfo {
+extern const char* hclGatherSomeVerticesOperatorTypeInfo;
+extern const char* hclGatherSomeVerticesOperatorTypeInfo_m_scopedName;
+extern void* hclGatherSomeVerticesOperatorTypeInfo_m_finishLoadedObjectFunction;
+extern void* hclGatherSomeVerticesOperatorTypeInfo_m_cleanupLoadedObjectFunction;
+extern void* hclGatherSomeVerticesOperatorTypeInfo_m_vtable;
+extern unsigned __int64 hclGatherSomeVerticesOperatorTypeInfo_m_size;
+void* getVtablehclGatherSomeVerticesOperator();
+void finishLoadedObjecthclGatherSomeVerticesOperator(void* apObject);
+void cleanupLoadedObjecthclGatherSomeVerticesOperator(void* apObject);
+
+void init_hclGatherSomeVerticesOperatorTypeInfo()
+{
+	void* pType = getVtablehclGatherSomeVerticesOperator();
+	hclGatherSomeVerticesOperatorTypeInfo = "hclGatherSomeVerticesOperator";
+	hclGatherSomeVerticesOperatorTypeInfo_m_scopedName = "!hclGatherSomeVerticesOperator";
+	hclGatherSomeVerticesOperatorTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthclGatherSomeVerticesOperator;
+	hclGatherSomeVerticesOperatorTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthclGatherSomeVerticesOperator;
+	hclGatherSomeVerticesOperatorTypeInfo_m_vtable = pType;
+	hclGatherSomeVerticesOperatorTypeInfo_m_size = 0x40;
+}
+}   // namespace ns_init_hclGatherSomeVerticesOperatorTypeInfo
+
+// @f4 0x142b0c7d0
+namespace ns_init_hclGatherSomeVerticesOperatorVertexPairClass {
+struct hkClass;
+struct hkClassInterface;
+struct hkClassEnum;
+struct hkClassMember;
+struct hkClassDefaults;
+struct hkCustomAttributes;
+
+extern hkClass hclGatherSomeVerticesOperatorVertexPairClass;
+extern const hkClassMember hclGatherSomeVerticesOperator_VertexPairClass_Members[];
+hkClass* hkClass_ctor(hkClass* descriptor, const char* name, const hkClass* parent, int objectSize,
+                       const hkClassInterface* interfaces, int interfaceCount,
+                       const hkClassEnum* enums, int enumCount,
+                       const hkClassMember* members, int memberCount,
+                       const hkClassDefaults* defaults, const hkCustomAttributes* attributes,
+                       uint32_t flags, int version);
+
+void init_hclGatherSomeVerticesOperatorVertexPairClass()
+{
+    hkClass_ctor(&hclGatherSomeVerticesOperatorVertexPairClass, "hclGatherSomeVerticesOperatorVertexPair", 0, 4,
+                  0, 0, 0, 0, hclGatherSomeVerticesOperator_VertexPairClass_Members, 2, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hclGatherSomeVerticesOperatorVertexPairClass

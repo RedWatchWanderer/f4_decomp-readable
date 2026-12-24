@@ -349,7 +349,7 @@ public:
   void StopInteractingQuick(bool, bool, bool);
 };
 class Calendar;
-extern Calendar *BSTSingletonSDMBase_pinstanceS_34;
+extern Calendar *BSTSingletonSDMBase_pinstanceS_Calendar;
 extern float Calendar_GetHour(const Calendar *);
 extern bool Actor_IsPathing(const Actor *);
 extern bool Actor_GetCurrentPathfindingGoal_NiPoint3(Actor *, NiPoint3 &);
@@ -472,7 +472,7 @@ bool BGSProcedureSandboxExecState::ShouldPickNewProcedure(
   if (IsActivityActive() && hasFurnitureForActivity())
     return !MatchesActivity(BGSProcedureSandboxExecState_ProceduresForActivities[eActivity]);
   bool result = false;
-  float elapsed = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_34) - fLastTimeChanged;
+  float elapsed = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar) - fLastTimeChanged;
   if (elapsed < 0)
     elapsed += real_41c00000;
   if (elapsed > fProcedureDuration)

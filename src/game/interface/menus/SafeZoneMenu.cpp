@@ -9,10 +9,10 @@
 namespace ns_SafeZoneMenu_ctor {
 extern "C" void GameMenuBase_ctor(void* self);
 extern "C" void BSScaleformManager_LoadMovie(void* a, void* b, void* c, const char* d, void* e, int f, float g);
-extern "C" void* SafeZoneMenu_vftable;
-extern "C" void* SafeZoneMenu_vftable_2;
-extern "C" void* BSTSingletonSDMBase_pinstanceS_52;
-extern "C" char string_2;
+extern "C" void* SafeZoneMenu_vftable_SWFToCodeFunctionHandler;
+extern "C" void* SafeZoneMenu_vftable_BSInputEventUser;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
+extern "C" char str_empty;
 
 struct SafeZoneMenu {
     void* vtable;
@@ -26,9 +26,9 @@ struct SafeZoneMenu {
 extern "C" SafeZoneMenu* SafeZoneMenu_ctor(SafeZoneMenu* self)
 {
     GameMenuBase_ctor(self);
-    self->vtable = &SafeZoneMenu_vftable;
-    self->vtable10 = &SafeZoneMenu_vftable_2;
-    BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_52, self, &self->unk40, "SafeZone", &string_2, 1, 0.0f);
+    self->vtable = &SafeZoneMenu_vftable_SWFToCodeFunctionHandler;
+    self->vtable10 = &SafeZoneMenu_vftable_BSInputEventUser;
+    BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_BSScaleformManager, self, &self->unk40, "SafeZone", &str_empty, 1, 0.0f);
     self->unk64 = 0x12;
     return self;
 }
@@ -42,7 +42,7 @@ struct Menu;
 struct Registration;
 struct Argument;
 
-extern UI* BSTSingletonSDMBase_pinstanceS_26;
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern UIPool BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
 UI* UI_ctor(UIPool* pool);
 Menu* TMenuFactory_SafeZoneMenu_g_pSafeZoneMenuNameA_CreateMenu(Argument* argument);
@@ -51,9 +51,9 @@ void UI_RegisterMenu(UI* ui, const char* name, Menu* (*create)(Argument*), Argum
 // Registers the SafeZoneMenu creator with the UI, creating the UI on first use.  src: STRING "SafeZoneMenu"
 Registration* TMenuFactory_SafeZoneMenu_g_pSafeZoneMenuNameA_ctor(Registration* registration, Argument* argument)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_26)
-        BSTSingletonSDMBase_pinstanceS_26 = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
-    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_26, "SafeZoneMenu", TMenuFactory_SafeZoneMenu_g_pSafeZoneMenuNameA_CreateMenu, argument);
+    if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
+        BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "SafeZoneMenu", TMenuFactory_SafeZoneMenu_g_pSafeZoneMenuNameA_CreateMenu, argument);
     return registration;
 }
 }   // namespace ns_TMenuFactory_SafeZoneMenu_g_pSafeZoneMenuNameA_ctor
@@ -106,16 +106,16 @@ struct SafeZoneMenu {
 };
 
 // vtables of SafeZoneMenu and of its BSInputEventUser subobject (src: RTTI)
-extern const void* const SafeZoneMenu_vftable[];
-extern const void* const SafeZoneMenu_vftable_2[];
+extern const void* const SafeZoneMenu_vftable_SWFToCodeFunctionHandler[];
+extern const void* const SafeZoneMenu_vftable_BSInputEventUser[];
 // GameMenuBase destructor
 void GameMenuBase_dtor(SafeZoneMenu* menu);
 
 // src: RTTI: scalar deleting destructor of SafeZoneMenu (vtable slot 0)
 SafeZoneMenu* SafeZoneMenu_ScalarDeletingDestructor(SafeZoneMenu* menu, uint32_t flags)
 {
-    menu->vtable = SafeZoneMenu_vftable;
-    menu->inputEventUserVtable = SafeZoneMenu_vftable_2;
+    menu->vtable = SafeZoneMenu_vftable_SWFToCodeFunctionHandler;
+    menu->inputEventUserVtable = SafeZoneMenu_vftable_BSInputEventUser;
     GameMenuBase_dtor(menu);
     if (flags & 1) {
         Scaleform_Memory_pGlobalHeap->vtbl->Free(Scaleform_Memory_pGlobalHeap, menu);
@@ -126,7 +126,7 @@ SafeZoneMenu* SafeZoneMenu_ScalarDeletingDestructor(SafeZoneMenu* menu, uint32_t
 
 // @f4 0x142ace9d0
 namespace ns_init_g_SafeZoneMenuFactory {
-extern void* BSTSingletonSDMBase_pinstanceS_26;
+extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
 void* UI_ctor(const char* registry);
 uint64_t UI_RegisterMenu(void* manager, const char* name, void* callback, int flags);
@@ -134,11 +134,11 @@ void TMenuFactory_SafeZoneMenu_g_pSafeZoneMenuNameA_CreateMenu();
 
 uint64_t init_g_SafeZoneMenuFactory()
 {
-    if (!BSTSingletonSDMBase_pinstanceS_26)
+    if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
     {
-        BSTSingletonSDMBase_pinstanceS_26 = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
+        BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
     }
 
-    return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_26, "SafeZoneMenu", (void*)&TMenuFactory_SafeZoneMenu_g_pSafeZoneMenuNameA_CreateMenu, 0);
+    return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "SafeZoneMenu", (void*)&TMenuFactory_SafeZoneMenu_g_pSafeZoneMenuNameA_CreateMenu, 0);
 }
 }   // namespace ns_init_g_SafeZoneMenuFactory

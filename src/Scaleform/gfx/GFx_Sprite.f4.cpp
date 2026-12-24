@@ -146,7 +146,7 @@ void Sprite::GotoFrame(unsigned targetFrameNumber) {
 #pragma push_macro("GFX_CANDIDATELIST_FONTNAME")
 #pragma push_macro("GFX_CANDIDATELIST_LEVEL")
 #pragma push_macro("SF_HEAP_NEW")
-namespace ns_Scaleform_GFx_Sprite_SetIMECandidateListFont_Scaleform_GFx_FontResource {
+namespace ns_Scaleform_GFx_Sprite_SetIMECandidateListFont_FontResource {
 
 // Scaleform::GFx::Sprite::SetIMECandidateListFont
 // src: PC_PDB_2019 0x14226d840
@@ -552,7 +552,7 @@ void Sprite::SetIMECandidateListFont(FontResource* pfont)
 
 } // namespace GFx
 } // namespace Scaleform
-}   // namespace ns_Scaleform_GFx_Sprite_SetIMECandidateListFont_Scaleform_GFx_FontResource
+}   // namespace ns_Scaleform_GFx_Sprite_SetIMECandidateListFont_FontResource
 #pragma pop_macro("GFX_CANDIDATELIST_FONTNAME")
 #pragma pop_macro("GFX_CANDIDATELIST_LEVEL")
 #pragma pop_macro("SF_HEAP_NEW")

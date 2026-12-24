@@ -24,8 +24,8 @@ extern "C" Src* BSNavmeshVertHandle_ctor(Src* out, Src* in)
 
 // @f4 0x142555330
 namespace ns_BSNavmeshVertHandle_Print {
-extern "C" int BSsprintf_char_u_int64_char(char* buffer, uint64_t size, const char* format, ...);
-extern "C" const char string_2689[];
+extern "C" int BSsprintf_char_uint64(char* buffer, uint64_t size, const char* format, ...);
+extern "C" const char str_Nav_0x_08x_Vert_u[];
 
 struct BSNavmeshVertHandle_Print_Struct {
     uint32_t* unk00;
@@ -44,7 +44,7 @@ extern "C" int BSNavmeshVertHandle_Print(BSNavmeshVertHandle_Print_Struct* self,
         nav = 0;
     }
     uint32_t vert = self->unk08;
-    return BSsprintf_char_u_int64_char(buffer, value, string_2689, nav, vert);
+    return BSsprintf_char_uint64(buffer, value, str_Nav_0x_08x_Vert_u, nav, vert);
 }
 }   // namespace ns_BSNavmeshVertHandle_Print
 
@@ -97,9 +97,9 @@ char* BSNavmeshEdgeHandle_ctor(char* target, const char* source)
 
 // @f4 0x142555430
 namespace ns_BSNavmeshEdgeHandle_Print {
-extern const char string_2690[];  // "(Nav 0x%08x, Tri %u, Edge %d)"
+extern const char str_Nav_0x_08x_Tri_u_Edge_d[];  // "(Nav 0x%08x, Tri %u, Edge %d)"
 
-int BSsprintf_char_u_int64_char(char* apBuffer, unsigned __int64 aiSize, char* apFormat, ...);  // BSsprintf(char*,unsigned __int64,char*,...)  // src: F4SE address library
+int BSsprintf_char_uint64(char* apBuffer, unsigned __int64 aiSize, char* apFormat, ...);  // BSsprintf(char*,unsigned __int64,char*,...)  // src: F4SE address library
 
 struct BSNavmeshInfo {  // src: PDB 1.10.155
     unsigned int NavMeshID;
@@ -121,7 +121,7 @@ void BSNavmeshEdgeHandle::Print(char* apBuffer, unsigned int aiSize)
     unsigned int navMeshID = pNavMeshInfo != nullptr ? pNavMeshInfo->NavMeshID : 0;
     char* buffer = apBuffer;
     unsigned int bufferSize = aiSize;
-    BSsprintf_char_u_int64_char(buffer, bufferSize, (char*)string_2690, navMeshID, usTriangle, iEdgeIndex);
+    BSsprintf_char_uint64(buffer, bufferSize, (char*)str_Nav_0x_08x_Tri_u_Edge_d, navMeshID, usTriangle, iEdgeIndex);
 }
 }   // namespace ns_BSNavmeshEdgeHandle_Print
 

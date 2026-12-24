@@ -65,14 +65,14 @@ public:
     T* m_pObject;
 };
 
-struct HandleEntry_14000ab60
+struct HandleEntry
 {
     uint32_t iHandleEntryBits;
     uint32_t pad04;
     NiPointer<BSHandleRefObject> spPointer;
 };
 
-extern HandleEntry_14000ab60 BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
+extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
 class HandleManager;
 
@@ -88,7 +88,7 @@ public:
         const uint32_t iIndex = iBits & 0x1fffff;
         if (iBits != 0)
         {
-            HandleEntry_14000ab60& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
+            HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
             spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
             if (!(rEntry.iHandleEntryBits & 0x4000000) ||
                 (rEntry.iHandleEntryBits & 0x3e00000) != (iBits & 0x3e00000) ||
@@ -304,8 +304,8 @@ protected:
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > PlayerRefHandle;
 
 void TESObjectREFR_GetHandle(TESObjectREFR* ref, PlayerRefHandle* out);
-int lambda_0f881832_operator_call(void* context, const BGSInventoryItem* entry);
-int lambda_543015b2_operator_call(void* context, const InventoryEntry* entry);
+int ExamineMenu_lambda_0f881832_operator_call(void* context, const BGSInventoryItem* entry);
+int ExamineMenu_lambda_543015b2_operator_call(void* context, const InventoryEntry* entry);
 
 bool Scaleform_GFx_Value_ObjectInterface_GetMember(Scaleform::GFx::Value::ObjectInterface* iface, void* data, const char* name, Scaleform::GFx::Value* value, bool isDisplayObject);
 bool Scaleform_GFx_Value_ObjectInterface_RemoveElements(Scaleform::GFx::Value::ObjectInterface* iface, void* data, uint32_t first, int count);
@@ -410,7 +410,7 @@ void ExamineMenu::UpdateItemList(int aiIndexToSelect)
                 BSAutoLock<BSReadWriteLock, BSReadWriteLockReadPolicy> lock(pInvList->rwLock);
                 for (BGSInventoryItem& entry : pInvList->kItems)
                 {
-                    if (lambda_0f881832_operator_call(&ctx, &entry) != 1)
+                    if (ExamineMenu_lambda_0f881832_operator_call(&ctx, &entry) != 1)
                         break;
                 }
             }
@@ -441,7 +441,7 @@ void ExamineMenu::UpdateItemList(int aiIndexToSelect)
     {
         if (pInv->bStop)
             break;
-        if (!lambda_543015b2_operator_call(&itemCtx, &entry))
+        if (!ExamineMenu_lambda_543015b2_operator_call(&itemCtx, &entry))
             break;
     }
 

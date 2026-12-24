@@ -45,7 +45,7 @@ public:
     void bnet_BaseHttpRequest_AddBNETKey();
     void bnet_BaseHttpRequest_AddFingerprint();
     void bnet_BaseHttpRequest_AddContentType(const char* contentType);
-    void bnet_BaseHttpRequest_AddUserToken_bnet_User(const void* options);
+    void bnet_BaseHttpRequest_AddUserToken_User(const void* options);
 };
 typedef HttpRequest<Callback<ItemsCallbackValue,HttpResponseInfo> > ItemsRequestBase;
 namespace Entitlements {
@@ -59,7 +59,7 @@ SearchRequest::SearchRequest(const void* options, const void* service, const voi
     : ItemsRequestBase(4, service, bnet_Entitlements_EntitlementsUtil_BuildSearchUrl("/entitlements/search", query).Data(), 0, callback, false)
 {
     bnet_BaseHttpRequest_AddBNETKey();
-    bnet_BaseHttpRequest_AddUserToken_bnet_User(options);
+    bnet_BaseHttpRequest_AddUserToken_User(options);
     bnet_BaseHttpRequest_AddFingerprint();
     bnet_BaseHttpRequest_AddContentType("application/json");
 }
@@ -164,27 +164,27 @@ struct BNetHandler {
 
 extern "C" {
 extern void* (*bnet_impl_Memory_s_allocator)(size_t size);
-void __fastcall bnet_HttpRequest_SetResponseInfo_15(BNetHandler* self, BNetHttpResponse* resp);
+void __fastcall bnet_HttpRequest_SetResponseInfo_Vector(BNetHandler* self, BNetHttpResponse* resp);
 uint32_t __fastcall bnet_HttpResponse_GetCode(BNetHttpResponse* resp);
 uint64_t __fastcall bnet_StatusCodeToUslError(uint32_t status, uint32_t sub);
 bool __fastcall bnet_HttpResponse_HasError(BNetHttpResponse* resp);
 void* __fastcall bnet_HttpResponse_GetData(BNetHttpResponse* resp);
 int __fastcall bnet_ElementNode_GetNode(void* json, const char* key, BNetJsonArray** outNode);
-__declspec(noalias) void __fastcall bnet_impl_UniquePtrFactory_Create_bnet_impl_Vector_bnet_Entitlements_Item(BNetScopedData* self, void* ptr) throw(...);
-BNetEntitlementTmp* __fastcall bnet_Entitlements_Item_ctor_void(BNetEntitlementTmp* self) throw(...);
-void __fastcall std_vector_push_back_bnet_Entitlements_Item(BNetVec* vec, const BNetEntitlementTmp& item) throw(...);
+__declspec(noalias) void __fastcall bnet_impl_UniquePtrFactory_Create_Vector(BNetScopedData* self, void* ptr) throw(...);
+BNetEntitlementTmp* __fastcall bnet_Entitlements_Item_ctor_2(BNetEntitlementTmp* self) throw(...);
+void __fastcall std_vector_push_back_Entitlements_Item(BNetVec* vec, const BNetEntitlementTmp& item) throw(...);
 void __fastcall bnet_Entitlements_Item_dtor(BNetEntitlementTmp* self);
 void __fastcall bnet_Entitlements_Converter_ConvertItem(BNetJsonItem* src, void* dst, uint64_t* errCode, BNetErrorBuf* errBuf);
-void __fastcall bnet_impl_UniquePtrFactory_StaticCast_72(bnet::UniquePtr<bnet::BaseCallback>* out, BNetResponseData** src) throw(...);
+void __fastcall bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_Vector_Entitlements_Item(bnet::UniquePtr<bnet::BaseCallback>* out, BNetResponseData** src) throw(...);
 }
 template <class T>
 inline bnet::UniquePtr<T>::UniquePtr(const bnet::UniquePtr<T>& other) {
-    bnet_impl_UniquePtrFactory_StaticCast_72(this, (BNetResponseData**)&other);
+    bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_Vector_Entitlements_Item(this, (BNetResponseData**)&other);
 }
 
 
 __forceinline BNetEntitlementTmp::BNetEntitlementTmp(BNetEntitlementTmp*& out) {
-    out = bnet_Entitlements_Item_ctor_void(this);
+    out = bnet_Entitlements_Item_ctor_2(this);
 }
 
 __forceinline BNetEntitlementTmp::~BNetEntitlementTmp() {
@@ -194,11 +194,11 @@ __forceinline BNetEntitlementTmp::~BNetEntitlementTmp() {
 __forceinline void BNetVec::PushDefault() {
     BNetEntitlementTmp* ptr;
     BNetEntitlementTmp tmp(ptr);
-    std_vector_push_back_bnet_Entitlements_Item(this, *ptr);
+    std_vector_push_back_Entitlements_Item(this, *ptr);
 }
 
 inline BNetScopedData::BNetScopedData(BNetVec* p) {
-    bnet_impl_UniquePtrFactory_Create_bnet_impl_Vector_bnet_Entitlements_Item(this, p);
+    bnet_impl_UniquePtrFactory_Create_Vector(this, p);
 }
 
 static inline BNetVec* AllocVec() {
@@ -216,7 +216,7 @@ static inline BNetVec* AllocVec() {
 // Parses a BNet JSON response payload, logs errors on failure, and stores the parsed object in the result holder.
 // src: reasoned name
 bnet::UniquePtr<bnet::BaseCallback> BNetHandler::HandleResponse(BNetHttpResponse* resp) {
-    bnet_HttpRequest_SetResponseInfo_15(this, resp);
+    bnet_HttpRequest_SetResponseInfo_Vector(this, resp);
     uint32_t status = resp->statusCode;
     uint32_t sub = bnet_HttpResponse_GetCode(resp);
     uint64_t errCode = bnet_StatusCodeToUslError(status, sub);

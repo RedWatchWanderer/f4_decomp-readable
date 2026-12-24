@@ -3,7 +3,7 @@
 #include <intrin.h>
 
 // @f4 0x141eb5930
-namespace ns_hclBoneSpaceMeshMeshDeformPNTOperator_ctor_void {
+namespace ns_hclBoneSpaceMeshMeshDeformPNTOperator_ctor_hclBoneSpaceMeshMeshDeformPNTOperatorCpu {
 // Bone-space mesh mesh deform operator, PNT variant. Builds the operator: it runs the
 // hclBoneSpaceMeshMeshDeformOperator base with kind 0x1C, installs this operator's own
 // vtable, clears the two caches that follow the base, and labels the named object the base
@@ -63,11 +63,11 @@ hclBoneSpaceMeshMeshDeformPNTOperator* hclBoneSpaceMeshMeshDeformPNTOperator_cto
     hkStringPtr_operator_assign_char(self->named, "Bone-Space Mesh Mesh Deform Operator (PNT)");
     return self;
 }
-}   // namespace ns_hclBoneSpaceMeshMeshDeformPNTOperator_ctor_void
+}   // namespace ns_hclBoneSpaceMeshMeshDeformPNTOperator_ctor_hclBoneSpaceMeshMeshDeformPNTOperatorCpu
 
 // @f4 0x141eb59a0
 namespace ns_hclBoneSpaceMeshMeshDeformPNTOperator_dtor {
-struct Operator_141eb4350;
+struct Operator;
 
 // The engine's memory manager: releases a block of the given size.
 class MemoryAllocator {
@@ -86,7 +86,7 @@ struct HeapArray {
     uint32_t capacity;      // 0x0c
 };
 
-struct Operator_141eb59a0 {
+struct LocalOperator {
     const void* vtable;     // 0x00
     uint8_t unk08[0x90];
     HeapArray second;   // 0x98
@@ -95,7 +95,7 @@ struct Operator_141eb59a0 {
 
 extern const char hclBoneSpaceMeshMeshDeformPNTOperator_vftable;
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
-void hclBoneSpaceMeshMeshDeformOperator_dtor(Operator_141eb4350*);
+void hclBoneSpaceMeshMeshDeformOperator_dtor(Operator*);
 
 static inline MemoryAllocator* Allocator()
 {
@@ -112,12 +112,12 @@ static inline void Release(HeapArray* array, uint32_t stride)
     array->capacity = 0x80000000;
 }
 
-void hclBoneSpaceMeshMeshDeformPNTOperator_dtor(Operator_141eb59a0* self)
+void hclBoneSpaceMeshMeshDeformPNTOperator_dtor(LocalOperator* self)
 {
     self->vtable = &hclBoneSpaceMeshMeshDeformPNTOperator_vftable;
     Release(&self->first, 768);
     Release(&self->second, 512);
-    hclBoneSpaceMeshMeshDeformOperator_dtor((Operator_141eb4350*)self);
+    hclBoneSpaceMeshMeshDeformOperator_dtor((Operator*)self);
 }
 }   // namespace ns_hclBoneSpaceMeshMeshDeformPNTOperator_dtor
 
@@ -218,16 +218,16 @@ struct Object4
 };
 
 extern int hkMonitorStream_m_instance;
-extern unsigned char string_92[];
+extern unsigned char str_Et[];
 extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
+void hclBoneSpaceMeshMeshDeformOperator_executeCpu_LocalBlockPNT_PackedBlockData_FloatComponent(void*, void*, void*, void*);
+void hclBoneSpaceMeshMeshDeformOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_IgnoreComponent(void*, void*, void*, void*);
+void hclBoneSpaceMeshMeshDeformOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_hclBoneSpaceMeshMesh(void*, void*, void*, void*);
+void hclBoneSpaceMeshMeshDeformOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_hclBoneSpaceMeshMesh_2(void*, void*, void*, void*);
+void hclBoneSpaceMeshMeshDeformOperator_executeCpu_LocalBlockUnpackedPNT_UnpackedBlockData_FloatComponent(void*, void*, void*, void*);
+void hclBoneSpaceMeshMeshDeformOperator_executeCpu_LocalBlockUnpackedPNT_UnpackedBlockData_SIMDComponent_IgnoreComponent(void*, void*, void*, void*);
 void hclBoneSpaceMeshMeshDeformOperator_executeCpu_hclBoneSpaceMeshMeshDeformPNTOperatorCpu(void*, void*, void*, void*);
 void hclBoneSpaceMeshMeshDeformOperator_executeCpu_hclBoneSpaceMeshMeshDeformPNTOperatorCpu_2(void*, void*, void*, void*);
-void hclBoneSpaceMeshMeshDeformOperator_executeCpu_hclBoneSpaceMeshMeshDeformPNTOperatorCpu_3(void*, void*, void*, void*);
-void hclBoneSpaceMeshMeshDeformOperator_executeCpu_hclBoneSpaceMeshMeshDeformPNTOperatorCpu_4(void*, void*, void*, void*);
-void hclBoneSpaceMeshMeshDeformOperator_executeCpu_hclBoneSpaceMeshMeshDeformPNTOperatorCpu_5(void*, void*, void*, void*);
-void hclBoneSpaceMeshMeshDeformOperator_executeCpu_hclBoneSpaceMeshMeshDeformPNTOperatorCpu_6(void*, void*, void*, void*);
-void hclBoneSpaceMeshMeshDeformOperator_executeCpu_hclBoneSpaceMeshMeshDeformPNTOperatorCpu_7(void*, void*, void*, void*);
-void hclBoneSpaceMeshMeshDeformOperator_executeCpu_hclBoneSpaceMeshMeshDeformPNTOperatorCpu_8(void*, void*, void*, void*);
 
 void Object4::hclBoneSpaceMeshMeshDeformPNTOperator_executeCpu(void* apArg2, Object3* apArg3)
 {
@@ -246,24 +246,24 @@ void Object4::hclBoneSpaceMeshMeshDeformPNTOperator_executeCpu(void* apArg2, Obj
         void* value8 = this->m98;
         switch (value)
         {
-        case 0x100: hclBoneSpaceMeshMeshDeformOperator_executeCpu_hclBoneSpaceMeshMeshDeformPNTOperatorCpu_4(this, value8, apArg2, apArg3); break;
-        case 0x110: hclBoneSpaceMeshMeshDeformOperator_executeCpu_hclBoneSpaceMeshMeshDeformPNTOperatorCpu_3(this, value8, apArg2, apArg3); break;
-        case 0x111: hclBoneSpaceMeshMeshDeformOperator_executeCpu_hclBoneSpaceMeshMeshDeformPNTOperatorCpu_2(this, value8, apArg2, apArg3); break;
-        default: hclBoneSpaceMeshMeshDeformOperator_executeCpu_hclBoneSpaceMeshMeshDeformPNTOperatorCpu(this, value8, apArg2, apArg3); break;
+        case 0x100: hclBoneSpaceMeshMeshDeformOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_hclBoneSpaceMeshMesh_2(this, value8, apArg2, apArg3); break;
+        case 0x110: hclBoneSpaceMeshMeshDeformOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_hclBoneSpaceMeshMesh(this, value8, apArg2, apArg3); break;
+        case 0x111: hclBoneSpaceMeshMeshDeformOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_IgnoreComponent(this, value8, apArg2, apArg3); break;
+        default: hclBoneSpaceMeshMeshDeformOperator_executeCpu_LocalBlockPNT_PackedBlockData_FloatComponent(this, value8, apArg2, apArg3); break;
         }
     } else {
         void* value12 = this->ma8;
         switch (value)
         {
-        case 0x100: hclBoneSpaceMeshMeshDeformOperator_executeCpu_hclBoneSpaceMeshMeshDeformPNTOperatorCpu_8(this, value12, apArg2, apArg3); break;
-        case 0x110: hclBoneSpaceMeshMeshDeformOperator_executeCpu_hclBoneSpaceMeshMeshDeformPNTOperatorCpu_7(this, value12, apArg2, apArg3); break;
-        case 0x111: hclBoneSpaceMeshMeshDeformOperator_executeCpu_hclBoneSpaceMeshMeshDeformPNTOperatorCpu_6(this, value12, apArg2, apArg3); break;
-        default: hclBoneSpaceMeshMeshDeformOperator_executeCpu_hclBoneSpaceMeshMeshDeformPNTOperatorCpu_5(this, value12, apArg2, apArg3); break;
+        case 0x100: hclBoneSpaceMeshMeshDeformOperator_executeCpu_hclBoneSpaceMeshMeshDeformPNTOperatorCpu_2(this, value12, apArg2, apArg3); break;
+        case 0x110: hclBoneSpaceMeshMeshDeformOperator_executeCpu_hclBoneSpaceMeshMeshDeformPNTOperatorCpu(this, value12, apArg2, apArg3); break;
+        case 0x111: hclBoneSpaceMeshMeshDeformOperator_executeCpu_LocalBlockUnpackedPNT_UnpackedBlockData_SIMDComponent_IgnoreComponent(this, value12, apArg2, apArg3); break;
+        default: hclBoneSpaceMeshMeshDeformOperator_executeCpu_LocalBlockUnpackedPNT_UnpackedBlockData_FloatComponent(this, value12, apArg2, apArg3); break;
         }
     }
     if ((void*)result->m8 < (void*)result->m18)
     {
-        result->m8->m0 = (const char*)string_92;
+        result->m8->m0 = (const char*)str_Et;
         Object2* value16 = result->m8;
         value16->m8 = (int)__rdtsc();
         result->m8 = (Object2*)&value16->m10;

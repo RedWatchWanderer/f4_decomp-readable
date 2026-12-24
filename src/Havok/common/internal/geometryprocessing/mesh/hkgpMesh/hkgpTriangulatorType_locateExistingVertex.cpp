@@ -11,10 +11,10 @@ struct TriangulatorVertexLayout
     unsigned __int64 m_bits;
 };
 
-extern const char string_1617[];
-extern const char string_1618[];
-extern unsigned __int64 hkgpTopology_Edge_e_3;
-extern volatile unsigned hkgpTopology_Edge_local_static_guard_3;
+extern const char str_Y_NightlyJobs_06_23_Mon_05_Source_Common_3[];
+extern const char str_Cycle_detected_during_point_location[];
+extern unsigned __int64 hkgpTopology_Edge_e_hkgpTriangulatorType;
+extern volatile unsigned hkgpTopology_Edge_local_static_guard_hkgpTriangulatorType;
 
 class hkgpTopology
 {
@@ -36,14 +36,14 @@ public:
         }
         static const EDGE& null()
         {
-            unsigned guard = hkgpTopology_Edge_local_static_guard_3;
+            unsigned guard = hkgpTopology_Edge_local_static_guard_hkgpTriangulatorType;
             if ((guard & 1) == 0)
             {
                 guard |= 1;
-                new ((void*)&hkgpTopology_Edge_e_3) EDGE(0, 0);
-                hkgpTopology_Edge_local_static_guard_3 = guard;
+                new ((void*)&hkgpTopology_Edge_e_hkgpTriangulatorType) EDGE(0, 0);
+                hkgpTopology_Edge_local_static_guard_hkgpTriangulatorType = guard;
             }
-            return *(const EDGE*)&hkgpTopology_Edge_e_3;
+            return *(const EDGE*)&hkgpTopology_Edge_e_hkgpTriangulatorType;
         }
 
         Edge()
@@ -339,8 +339,8 @@ __forceinline TriangulatorInstance::Location TriangulatorInstance::locateVertex(
     {
         char assertBuf[512];
         hkErrStream ostr(assertBuf, sizeof(assertBuf));
-        ostr << string_1618;
-        if (hkError::messageError(0xb8c66b5f, assertBuf, string_1617, 938))
+        ostr << str_Cycle_detected_during_point_location;
+        if (hkError::messageError(0xb8c66b5f, assertBuf, str_Y_NightlyJobs_06_23_Mon_05_Source_Common_3, 938))
         {
             __debugbreak();
         }

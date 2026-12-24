@@ -72,8 +72,8 @@ enum TagType {
 }
 
 extern char *const HK_TAG_STRING_LIST[];
-extern char string_2[];
-extern const char string_1493[], string_1494[], string_1496[];
+extern char str_empty[];
+extern const char str_Unrecognised_tagfile_version[], str_Tagfile_Binary_hkBinaryTagfileReader_cpp[], str_This_does_not_look_like_a_binary_tagfile[];
 // The string table uses the out-of-line array append specialization.
 template <> void hkArrayBase<char *>::_append(hkMemoryAllocator &, char *const *, int);
 extern int hkError_messageWarning(int id, const char *description, const char *file, int line);
@@ -118,8 +118,8 @@ hkDataObject Reader::readObjectTree() {
         {
             char message[512];
             hkErrStream error(message, sizeof(message));
-            error << string_1496;
-            hkError_messageWarning(0x2ab6036f, message, string_1494, 806);
+            error << str_This_does_not_look_like_a_binary_tagfile;
+            hkError_messageWarning(0x2ab6036f, message, str_Tagfile_Binary_hkBinaryTagfileReader_cpp, 806);
         }
         return hkDataObject();
     }
@@ -135,7 +135,7 @@ hkDataObject Reader::readObjectTree() {
                 if (readInt() != 1)
                     return hkDataObject();
                 m_strings.clear();
-                m_strings.pushBack(string_2);
+                m_strings.pushBack(str_empty);
                 m_strings.pushBack(0);
                 m_strings.append(HK_TAG_STRING_LIST, 1752);
                 m_numPreviousStrings = 1754;
@@ -157,8 +157,8 @@ hkDataObject Reader::readObjectTree() {
             default: {
                 char message[512];
                 hkErrStream error(message, sizeof(message));
-                error << string_1493 << m_version;
-                hkError_messageWarning(0x2ab6036f, message, string_1494, 872);
+                error << str_Unrecognised_tagfile_version << m_version;
+                hkError_messageWarning(0x2ab6036f, message, str_Tagfile_Binary_hkBinaryTagfileReader_cpp, 872);
             }
                 return hkDataObject();
             }

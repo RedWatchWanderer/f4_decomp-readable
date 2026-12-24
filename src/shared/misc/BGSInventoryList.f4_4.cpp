@@ -1,149 +1,267 @@
 // Functions of shared/misc/BGSInventoryList in the original source (src: PDB 1.10.155).
-#define BSSCRAPARRAY_SPECIAL_MEMBERS
-#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
-#include "BSScrapArray.h"
-#include <new>
+#include "BSTArray_inst.h"
+#include "BSTEventSource.h"
+#include "BSPointerHandle.h"
+#include "BSReadWriteLock.h"
+#include "BSSpinLock.h"
+#include <intrin.h>
 
-// @f4 0x1401ac0a0
-#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_BGSInventoryList_RemoveItemsConditionally {
-#define BSTARRAY_SPECIAL_MEMBERS
-#define BSSCRAPARRAY_SPECIAL_MEMBERS
+// @f4 0x1401adef0
+namespace ns_StackConditionFunctions_IsNotAliased {
+// Reference handles and smart pointers, with BSPointerHandleManagerInterface::GetSmartPointer's body visible as in the
+// game's headers (its callers are compiled knowing it does not keep the pointer it fills).
 
-// src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
+template <int INDEX_BITS, int AGE_BITS>
+class BSUntypedPointerHandle
+{
+public:
+    unsigned int uiHandle;
+};
+
+template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle
+{
+public:
+    BSPointerHandle() {}
+    BSPointerHandle(const BSPointerHandle& ahHandle) : kHandle(ahHandle.kHandle) {}
+
+    BSPointerHandle& operator=(const BSPointerHandle& ahHandle)
+    {
+        kHandle = ahHandle.kHandle;
+        return *this;
+    }
+
+    bool operator==(const BSPointerHandle& ahHandle) const { return kHandle.uiHandle == ahHandle.kHandle.uiHandle; }
+
+    Handle kHandle;
+};
+
+// NiRefObject's reference count with the handle index above its low ten bits: the object is deleted when they reach zero.
+class BSHandleRefObject
+{
+public:
+    virtual ~BSHandleRefObject();
+    virtual void DeleteThis();
+
+    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
+
+    void DecRefCount()
+    {
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
+            DeleteThis();
+    }
+
+    long m_uiRefCount;
+};
+
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer(T* apObject = 0) : m_pObject(apObject) {}
+    ~NiPointer()
+    {
+        if (m_pObject)
+            m_pObject->DecRefCount();
+    }
+
+    NiPointer& operator=(T* apObject)
+    {
+        if (m_pObject != apObject)
+        {
+            if (apObject)
+                apObject->IncRefCount();
+            T* pOld = m_pObject;
+            m_pObject = apObject;
+            if (pOld)
+                pOld->DecRefCount();
+        }
+        return *this;
+    }
+
+    T* get() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
+    operator T*() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+class HandleManager
+{
+public:
+    // One entry per handle index: the age (bits 21-25) and in-use flag (bit 26) of the handle using it, and the object.
+    struct Entry
+    {
+        unsigned int uiBits;
+        BSHandleRefObject* pObject;
+    };
+};
+
+extern HandleManager::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[]; // the handle table
+
+template <class T, class Manager>
+class BSPointerHandleManagerInterface
+{
+public:
+    static BSPointerHandle<T> CreateHandle(T* apObject);
+    static bool GetSmartPointer(const BSPointerHandle<T>& ahHandle, NiPointer<T>& arspPointer);
+    static bool GetSmartPointer(BSPointerHandle<T>& ahHandle, NiPointer<T>& arspPointer);
+};
+
+template <class T, class Manager>
+bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointerHandle<T>& ahHandle, NiPointer<T>& arspPointer)
+{
+    unsigned int uiHandle = ahHandle.kHandle.uiHandle;
+    if (uiHandle)
+    {
+        unsigned int uiIndex = uiHandle & 0x1FFFFF;
+        unsigned int uiAge = uiHandle & 0x3E00000;
+        HandleManager::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
+        arspPointer = static_cast<T*>(rEntry.pObject);
+        if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge ||
+            (static_cast<unsigned int>(static_cast<BSHandleRefObject*>(arspPointer.get())->m_uiRefCount) >> 11) != uiIndex)
+            arspPointer = 0;
+    }
+    else
+    {
+        arspPointer = 0;
+    }
+    return arspPointer.get() != 0;
+}
+
+// The same, and a handle that no longer names its object is cleared.
+template <class T, class Manager>
+bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandle<T>& ahHandle, NiPointer<T>& arspPointer)
+{
+    unsigned int uiHandle = ahHandle.kHandle.uiHandle;
+    if (uiHandle)
+    {
+        unsigned int uiIndex = uiHandle & 0x1FFFFF;
+        unsigned int uiAge = uiHandle & 0x3E00000;
+        HandleManager::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
+        arspPointer = static_cast<T*>(rEntry.pObject);
+        if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge ||
+            (static_cast<unsigned int>(static_cast<BSHandleRefObject*>(arspPointer.get())->m_uiRefCount) >> 11) != uiIndex)
+        {
+            ahHandle.kHandle.uiHandle = 0;
+            arspPointer = 0;
+        }
+    }
+    else
+    {
+        arspPointer = 0;
+    }
+    return arspPointer.get() != 0;
+}
+
 class BSReadWriteLock
 {
 public:
-    void LockForWrite();
-    void UnlockWrite();
+    void LockForRead();
+    void UnlockRead();
 
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
+private:
+    unsigned int m_uiWriterThread;
+    unsigned int m_uiLockCount;
 };
 
-// Scoped write lock.  src: PC_PDB_2019 (BSAutoWriteLock)
-class BSAutoWriteLock
-{
-public:
-    explicit BSAutoWriteLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForWrite(); }
-    ~BSAutoWriteLock()
-    {
-        if (pLock)
-            pLock->UnlockWrite();
-    }
-
-    BSReadWriteLock* pLock;
-};
-
-// src: modding community (BSTArray over the shared allocator and base)
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    BSTArray() {}
-    ~BSTArray()
-    {
-        if (Allocator::data)
-        {
-            Allocator::Deallocate();
-            size = 0;
-        }
-    }
-
-    uint32_t QSize() const { return size; }
-    T& operator[](uint32_t auiIndex) { return static_cast<T*>(Allocator::data)[auiIndex]; }
-
-    // Adds one element's room at the end; returns its index (-1 when the array could not grow).
-    uint32_t AddUninitialized()
-    {
-        BSTArrayAllocatorFunctor<Allocator> kAllocator(this);
-        return BSTArrayBase::AddUninitialized(kAllocator, Allocator::capacity, sizeof(T));
-    }
-};
-
-// src: PC_PDB_2019 (BSScrapArray)
 template <class T>
-class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
+struct BSAutoLockReadLockPolicy
 {
+    static void Lock(T& lock) { lock.LockForRead(); }
+    static void Unlock(T& lock) { lock.UnlockRead(); }
 };
 
-class TESBoundObject;
+typedef BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> BSAutoReadLock;
 
-// src: PC_PDB_2019 (BGSInventoryItem, 16 bytes: the object and its first stack)
+class BaseExtraList
+{
+public:
+    bool HasExtra(unsigned char aeType) const;
+
+    void* pHead;
+    void* pTail;
+    void* pPresenceBits;
+};
+
+class ExtraDataList
+{
+public:
+    BSPointerHandle<class TESObjectREFR> GetOriginalReferenceHandle() const;
+
+    bool HasType(unsigned char aeType)
+    {
+        BSAutoReadLock kLock(kExtraRWLock);
+        return kBaseList.HasExtra(aeType);
+    }
+
+    void* unk00;
+    BaseExtraList kBaseList;
+    BSReadWriteLock kExtraRWLock;
+};
+
+bool ContainsFromAliasExtraData(const ExtraDataList* apList);
+
+class TESForm
+{
+public:
+    virtual ~TESForm();
+
+    void* pSourceFiles;
+    unsigned int iFormFlags;
+    unsigned int iFormID;
+    unsigned short sInGameFormFlags;
+    unsigned char cFormType;
+};
+
+class TESObjectREFR : public TESForm, public BSHandleRefObject
+{
+public:
+    // spExtraList (offset 0x100) is not in the shared headers yet.
+    ExtraDataList* QExtraList() const { return *reinterpret_cast<ExtraDataList* const*>(reinterpret_cast<const char*>(this) + 0x100); }
+};
+
+// The reference a handle names, or none.
+inline NiPointer<TESObjectREFR> GetReference(const BSPointerHandle<TESObjectREFR>& ahHandle)
+{
+    NiPointer<TESObjectREFR> spReference;
+    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(ahHandle, spReference);
+    return spReference;
+}
+
 class BGSInventoryItem
 {
 public:
-    // src: PC_PDB_2019 (BGSInventoryItem::Stack: the next stack at 0x10)
     class Stack
     {
     public:
-        void* pVTable;
-        unsigned int iRefCount;
-        unsigned int uiPad0C;
-        Stack* pNextStack;   // 0x10
+        virtual ~Stack();
+
+        unsigned int uiRefCount;
+        Stack* spNextStack;
+        ExtraDataList* spExtra;
+        unsigned int uiCount;
     };
-
-    bool RemoveStack(Stack* apStack);
-
-    TESBoundObject* pObject;
-    Stack* pStackData;   // 0x08
 };
 
-// src: PC_PDB_2019 (BGSInventoryList, 128 bytes: its event source, then the items at 0x58, the owner at 0x74, the lock at 0x78)
-class BGSInventoryList
+namespace StackConditionFunctions
 {
-public:
-    void RemoveItemsConditionally(bool (*aConditionFn)(const BGSInventoryItem::Stack&));
-
-protected:
-    void RemoveItem(uint32_t auiIndex);
-
-public:
-    char cEventSource[0x58];
-    BSTArray<BGSInventoryItem> DataA;   // 0x58
-    float fCachedWeight;                // 0x70
-    unsigned int hOwner;                // 0x74, the owner reference's handle
-    BSReadWriteLock RWLock;             // 0x78
-};
-
-// Removes the stacks the function picks; an item whose stacks are all picked is removed whole.
-// src: PC_PDB_2019 0x1401ac0a0
-void BGSInventoryList::RemoveItemsConditionally(bool (*aConditionFn)(const BGSInventoryItem::Stack&))
-{
-    BSAutoWriteLock kLock(&RWLock);
-    if (aConditionFn)
-    {
-        for (uint32_t i = 0; i < DataA.QSize(); ++i)
-        {
-            BSScrapArray<BGSInventoryItem::Stack*> StacksToRemoveA;
-            bool bRemoveAll = true;
-            for (BGSInventoryItem::Stack* pStack = DataA[i].pStackData; pStack; pStack = pStack->pNextStack)
-            {
-                if (aConditionFn(*pStack))
-                {
-                    const uint32_t uiIndex = StacksToRemoveA.AddUninitialized();
-                    if (uiIndex != 0xffffffff)
-                        new (static_cast<BGSInventoryItem::Stack**>(StacksToRemoveA.data) + uiIndex) BGSInventoryItem::Stack*(pStack);
-                }
-                else
-                    bRemoveAll = false;
-            }
-            if (bRemoveAll)
-            {
-                RemoveItem(i);
-                --i;
-            }
-            else
-            {
-                for (uint32_t j = 0; j < StacksToRemoveA.QSize(); ++j)
-                    DataA[i].RemoveStack(StacksToRemoveA[j]);
-            }
-        }
-    }
+    bool IsNotAliased(const BGSInventoryItem::Stack& arStack);
 }
-}   // namespace ns_BGSInventoryList_RemoveItemsConditionally
-#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
+// src: PC_PDB_2019 0x1401adef0
+bool StackConditionFunctions::IsNotAliased(const BGSInventoryItem::Stack& arStack)
+{
+    bool bAliased;
+    if (ContainsFromAliasExtraData(arStack.spExtra))
+        bAliased = true;
+    else
+    {
+        NiPointer<TESObjectREFR> prefrObj = GetReference(arStack.spExtra->GetOriginalReferenceHandle());
+        bAliased = prefrObj && prefrObj->QExtraList()->HasType(0x88);
+    }
+    return !bAliased;
+}
+}   // namespace ns_StackConditionFunctions_IsNotAliased

@@ -1,8 +1,14 @@
 // Functions of Havok/physics/physics/extensions/charactercontrol/proxy/hknpCharacterProxy in the original source (src: PDB 1.10.155).
+#define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "hkPlanarPrelude.h"
+#include <intrin.h>
 #include <new>
+#include <Windows.h>
+#include <stddef.h>
+#include <stdint.h>
 
 // @f4 0x141a6c0a0
 namespace ns_hkMath_quadCos_hknpCharacterProxy {
@@ -181,6 +187,3054 @@ float cos(float r) {
 
 }  // namespace hkMath
 }   // namespace ns_hkMath_cos_hknpCharacterProxy
+
+// @f4 0x141a6dfc0
+namespace ns_hknpCharacterProxy_applyDeferredUpdates {
+extern uint32_t hkMonitorStream_m_instance;
+extern const char str_TtCharacterProxyDeferredUpdate[];
+extern const char str_Et[];
+extern void* imp_TlsGetValue;
+
+struct hknpBodyId
+{
+    uint32_t m_value;
+};
+
+struct hknpWorld
+{
+    uint8_t pad0[0x38];
+    void* m_solver;
+};
+
+struct hknpCharacterProxyInternals
+{
+    uint8_t pad0[1];
+};
+
+struct ProfileScope
+{
+    const char* m_name;
+    uint32_t m_ticks;
+    uint8_t pad0c[4];
+};
+
+struct ProfileContext
+{
+    uint8_t pad0[8];
+    ProfileScope* m_current;
+    uint8_t pad10[8];
+    ProfileScope* m_end;
+};
+
+struct ObjectInteraction
+{
+    hknpBodyId m_bodyId;
+    uint8_t pad04[0xc];
+    hkVector4f m_impulse;
+    hkVector4f m_position;
+};
+
+struct hkArrayBaseObjectInteraction
+{
+    ObjectInteraction* m_data;
+    int32_t m_count;
+    int32_t m_capacity;
+};
+
+struct hkArrayObjectInteraction
+{
+    hkArrayBaseObjectInteraction m_base;
+};
+
+void hknpWorld_applyBodyImpulseAt(hknpWorld* world, hknpBodyId bodyId, const hkVector4f& impulse, const hkVector4f& position);
+hknpCharacterProxyInternals* hknpCharacterProxy_getInternals(hknpCharacterProxyInternals* proxy);
+void hknpCharacterProxyInternals_updatePhantom(hknpCharacterProxyInternals* internals);
+
+class hknpCharacterProxy
+{
+public:
+    void applyDeferredUpdates(const hkArrayObjectInteraction& objectInteractions);
+
+    uint8_t pad0[0x38];
+    hknpWorld* m_world;
+};
+
+static inline void* TlsGetValue(uint32_t index)
+{
+    return ((void* (__stdcall *)(uint32_t))imp_TlsGetValue)(index);
+}
+
+static inline void PushScope(ProfileContext* context, const char* name)
+{
+    ProfileScope* scope = context->m_current;
+    if (scope < context->m_end)
+    {
+        scope->m_name = name;
+        uint64_t ticks = __rdtsc();
+        scope->m_ticks = (uint32_t)ticks;
+        context->m_current = scope + 1;
+    }
+}
+
+// src: PC_PDB_2019 0x141a6dfc0
+void hknpCharacterProxy::applyDeferredUpdates(const hkArrayObjectInteraction& objectInteractions)
+{
+    ProfileContext* context = (ProfileContext*)TlsGetValue(hkMonitorStream_m_instance);
+    PushScope(context, str_TtCharacterProxyDeferredUpdate);
+
+    for (int32_t index = 0; index < objectInteractions.m_base.m_count; ++index)
+    {
+        ObjectInteraction* interaction = &objectInteractions.m_base.m_data[index];
+        hknpWorld_applyBodyImpulseAt(m_world, interaction->m_bodyId, interaction->m_impulse, interaction->m_position);
+    }
+
+    hknpCharacterProxyInternals* internals = hknpCharacterProxy_getInternals((hknpCharacterProxyInternals*)this);
+    hknpCharacterProxyInternals_updatePhantom(internals);
+
+    context = (ProfileContext*)TlsGetValue(hkMonitorStream_m_instance);
+    PushScope(context, str_Et);
+}
+}   // namespace ns_hknpCharacterProxy_applyDeferredUpdates
+
+// @f4 0x141a6e0d0
+namespace ns_hknpCharacterProxy_setShape {
+extern const hkTransformf g_vectorfConstants_29_m128_f32_0;
+
+struct hknpBodyId
+{
+    unsigned int m_serialAndIndex;
+    __forceinline bool isValid() const { return m_serialAndIndex != 0x7fffffff; }
+};
+
+class hknpShape : public hkReferencedObject
+{
+public:
+    virtual int getType() const;                                       // 20
+    virtual int calcSize() const;                                      // 28
+    virtual void calcAabb(const hkTransformf& transform, hkAabb& aabbOut) const; // 30
+
+    unsigned short m_flags;
+    unsigned char m_numShapeKeyBits;
+    unsigned char m_dispatchType;
+    float m_convexRadius;
+    unsigned __int64 m_userData;
+    void* m_properties;
+};
+
+class hknpWorld
+{
+public:
+    void setBodyShape(hknpBodyId bodyId, const hknpShape* shape);
+};
+
+class hknpCharacterProxyInternals;
+
+class hknpCharacterProxy : public hkReferencedObject
+{
+public:
+    struct Contact
+    {
+        char m_pad[0x40];
+    };
+
+    void setShape(const hknpShape* shape);
+
+    hkArray<Contact> m_manifold;          // +0x10
+    const hknpShape* m_shape;             // +0x20
+    unsigned __int64 m_userData;          // +0x28
+    hknpBodyId m_bodyId;                  // +0x30
+    unsigned int m_collisionFilterInfo;   // +0x34
+    hknpWorld* m_world;                   // +0x38
+    hkTransformf m_transform;             // +0x40
+    hkAabb m_aabb;                        // +0x80
+
+protected:
+    static hknpCharacterProxyInternals* __cdecl getInternals(hknpCharacterProxy* proxy);
+};
+
+class hknpCharacterProxyInternals
+{
+public:
+    void fireContactRemoved(const hknpCharacterProxy::Contact& contact) const;
+    void fireShapeChanged(const hknpShape* shape) const;
+};
+
+// src: PC_PDB_2019 0x141a6e0d0
+void hknpCharacterProxy::setShape(const hknpShape* shape)
+{
+    shape->addReference();
+    if (m_bodyId.isValid())
+    {
+        m_world->setBodyShape(m_bodyId, shape);
+    }
+    if (m_shape)
+    {
+        m_shape->removeReference();
+    }
+    m_shape = shape;
+    shape->calcAabb(g_vectorfConstants_29_m128_f32_0, m_aabb);
+
+    hknpCharacterProxyInternals* internals = getInternals(this);
+    for (int i = 0; i < m_manifold.getSize(); ++i)
+    {
+        internals->fireContactRemoved(m_manifold[i]);
+    }
+    m_manifold.clear();
+    internals->fireShapeChanged(shape);
+}
+}   // namespace ns_hknpCharacterProxy_setShape
+
+// @f4 0x141a6e200
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+namespace ns_hknpCharacterProxy_addCharacterProperty {
+// src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
+// body: rebuilt from the listing and PDB layouts (no SDK source for hknp); throw() on declarations drops the EH frame; the property is built before the acquire and in its own scope so the release compiles as a tail jump
+// target: ?addCharacterProperty@hknpCharacterProxy@@IEAAXXZ
+// unit:   -Zi -W4 -WX- -Ox -Ob1 -Oi -Ot -GF -Gm- -MD -GS- -fp:fast -Zc:wchar_t -Zc:forScope -GR -YuPhysics/Physics/hknpPhysics.h -Gd -TP
+// source: Havok/Physics/Physics/Extensions/CharacterControl/Proxy/hknpCharacterProxy.cpp (submit form: comments, line map and layout checks left out; full header: hklayout.h)
+#ifndef HK_DISABLE_MATH_CONSTRUCTORS
+#define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
+#endif
+template<class T0> struct hkBitFieldStorage;
+template<class T0> class hkBitFieldBase;
+template<class T0> class hkBlockStream;
+template<class T0> struct hkSignal1;
+template<class T0, class T1, int V2> class hkPtrAndInt;
+template<class T0, class T1> struct hkSignal2;
+template<class T0, class T1, class T2> struct hkSignal3;
+template<class T0> class hknpGrid;
+template<class T0, class T1, int V2, class T3> struct hkFreeListArray;
+template<class T0> struct hkFreeListArrayElement;
+struct _LIST_ENTRY;
+struct _RTL_CRITICAL_SECTION;
+struct _RTL_CRITICAL_SECTION_DEBUG;
+struct hkAabb16;
+class hkBitField;
+class hkBlockStreamAllocator;
+namespace hkBlockStreamBase {
+	struct Block;
+}
+namespace hkBlockStreamBase {
+	class LinkedRange;
+}
+namespace hkBlockStreamBase {
+	class Range;
+}
+namespace hkBlockStreamBase {
+	class Stream;
+}
+namespace hkBlockStreamBase {
+	class Writer;
+}
+class hkBlockStreamCommandWriter;
+class hkCommand;
+class hkCriticalSection;
+class hkIntSpaceUtil;
+class hkLocalFrame;
+class hkPrimaryCommandDispatcher;
+class hkRefCountedProperties;
+class hkSecondaryCommandDispatcher;
+struct hkSignal;
+struct hkSignal0;
+struct hkSlot;
+class hkTask;
+struct hkTaskGraph;
+class hkThreadLocalBlockStreamAllocator;
+class hknpAction;
+class hknpActionManager;
+class hknpBody;
+struct hknpBodyCinfo;
+struct hknpBodyId;
+struct hknpBodyIdBaseDiscriminant;
+struct hknpBodyIdPair;
+class hknpBodyManager;
+class hknpBodyQuality;
+struct hknpBodyQualityId;
+struct hknpBodyQualityIdBaseDiscriminant;
+class hknpBodyQualityLibrary;
+class hknpBroadPhase;
+class hknpBroadPhaseConfig;
+class hknpCharacterProxy;
+class hknpCharacterProxyListener;
+struct hknpCharacterProxyProperty;
+struct hknpClosestPointsQuery;
+struct hknpCollisionCache;
+class hknpCollisionCacheManager;
+class hknpCollisionCacheRange;
+class hknpCollisionCacheStream;
+struct hknpCollisionCacheType;
+class hknpCollisionDetector;
+struct hknpCollisionDispatchType;
+class hknpCollisionDispatcher;
+class hknpCollisionFilter;
+struct hknpCollisionFlags;
+class hknpCollisionQueryCollector;
+struct hknpCollisionQueryContext;
+class hknpCollisionQueryDispatcherBase;
+class hknpCommandGrid;
+class hknpConstraint;
+class hknpConstraintAtomSolver;
+class hknpConstraintCinfo;
+struct hknpConstraintIdDiscriminant;
+class hknpConstraintManager;
+class hknpConstraintSolver;
+class hknpContactConstraintSolver;
+struct hknpContactSolverType;
+class hknpCsAtomJacGrid;
+class hknpCsAtomJacRange;
+class hknpCsContactJacGrid;
+struct hknpCsContactJacInjector;
+class hknpCsContactJacRange;
+class hknpCsContactJacWriter;
+class hknpCsJacAndTempsRange;
+class hknpCsJacRange;
+class hknpDeactivatedIsland;
+class hknpDeactivationManager;
+struct hknpDeactivationState;
+class hknpDeactivationStepInfo;
+struct hknpDeactivationThreadData;
+class hknpEventDispatcher;
+struct hknpIdxRange;
+struct hknpImmediateConstraintIdDiscriminant;
+class hknpInplaceTriangleShape;
+class hknpInternalCommandProcessor;
+struct hknpIslandIdDiscriminant;
+class hknpMaterial;
+struct hknpMaterialId;
+struct hknpMaterialIdBaseDiscriminant;
+class hknpMaterialLibrary;
+class hknpModifier;
+class hknpModifierManager;
+class hknpMotion;
+struct hknpMotionCinfo;
+struct hknpMotionId;
+struct hknpMotionIdBaseDiscriminant;
+class hknpMotionManager;
+class hknpMotionProperties;
+struct hknpMotionPropertiesId;
+struct hknpMotionPropertiesIdBaseDiscriminant;
+class hknpMotionPropertiesLibrary;
+class hknpNullShapeTagCodec;
+class hknpPostCollideTask;
+class hknpPostSolveTask;
+struct hknpQueryFilterData;
+class hknpShape;
+struct hknpShapeCastQuery;
+class hknpShapeManager;
+struct hknpShapeQueryInfo;
+class hknpShapeSignals;
+class hknpShapeTagCodec;
+class hknpSimulation;
+class hknpSimulationContext;
+class hknpSimulationThreadContext;
+class hknpSolverData;
+struct hknpSolverIdDiscriminant;
+struct hknpSolverInfo;
+class hknpSolverStepInfo;
+class hknpSolverSumVelocity;
+class hknpSolverVelocity;
+class hknpSpaceSplitter;
+struct hknpSpaceSplitterData;
+struct hknpStepInput;
+class hknpSurfaceVelocity;
+class hknpThreadSafetyCheck;
+class hknpTriangleShape;
+class hknpWeldingModifier;
+class hknpWorld;
+struct hknpWorldCinfo;
+struct hknpWorldSignals;
+struct hkpConstraintAtom;
+class hkpConstraintData;
+struct hkpConstraintRuntime;
+struct hknpBodyId : public hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>
+{
+	hknpBodyId() {}
+	explicit hknpBodyId(int value) : hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>(value) {}
+	hknpBodyId(const hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>& handle) : hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>(handle) {}
+};
+class hknpCharacterProxy : public hkReferencedObject
+{
+public:
+	struct Contact;
+	struct TriggerShape;
+protected:
+	void addCharacterProperty() throw();
+public:
+	hkArray<hknpCharacterProxy::Contact,hkContainerHeapAllocator> m_manifold;
+	const hknpShape* m_shape;
+	unsigned __int64 m_userData;
+	hknpBodyId m_bodyId;
+	unsigned int m_collisionFilterInfo;
+	hknpWorld* m_world;
+	hkTransformf m_transform;
+	hkAabb m_aabb;
+	hkVector4f m_velocity;
+	hkVector4f m_lastDisplacement;
+	float m_dynamicFriction;
+	float m_staticFriction;
+	hkVector4f m_up;
+	float m_keepDistance;
+	float m_keepContactTolerance;
+	float m_contactAngleSensitivity;
+	int m_userPlanes;
+	float m_maxCharacterSpeedForSolver;
+	float m_characterStrength;
+	float m_characterMass;
+	hkArray<hknpCharacterProxyListener *,hkContainerHeapAllocator> m_listeners;
+	hkArray<hknpCharacterProxy::TriggerShape,hkContainerHeapAllocator> m_overlappingTriggers;
+	float m_maxSlopeCosine;
+	float m_penetrationRecoverySpeed;
+	int m_maxCastIterations;
+	hkBool m_refreshManifoldInCheckSupport;
+};
+struct hknpBodyIdBaseDiscriminant
+{
+};
+struct hknpCollisionDispatchType
+{
+	enum Enum {};
+};
+class hknpShape : public hkReferencedObject
+{
+public:
+	enum FlagsEnum {};
+	hkFlags<hknpShape::FlagsEnum,unsigned short> m_flags;
+	unsigned char m_numShapeKeyBits;
+	hkEnum<hknpCollisionDispatchType::Enum,unsigned char> m_dispatchType;
+	float m_convexRadius;
+	unsigned __int64 m_userData;
+	hkRefCountedProperties* m_properties;
+	unsigned char pad_0028[0x8];
+};
+template<> struct hkBitFieldStorage<hkArray<unsigned int,hkContainerHeapAllocator> >
+{
+	hkArray<unsigned int,hkContainerHeapAllocator> m_words;
+	int m_numBits;
+};
+template<> class hkBitFieldBase<hkBitFieldStorage<hkArray<unsigned int,hkContainerHeapAllocator> > >
+{
+public:
+	hkBitFieldStorage<hkArray<unsigned int,hkContainerHeapAllocator> > m_storage;
+};
+class hkBitField : public hkBitFieldBase<hkBitFieldStorage<hkArray<unsigned int,hkContainerHeapAllocator> > >
+{
+public:
+};
+namespace hkBlockStreamBase {
+	class Stream
+	{
+	public:
+		hkBlockStreamAllocator* m_allocator;
+		int m_numTotalElements;
+		hkBlockStreamBase::Stream* m_blockStreamPpu;
+		hkBool m_partiallyFreed;
+		hkBool m_zeroNewBlocks;
+		hkBool m_isLocked;
+		hkBool m_spuWronglySentConsumedBlockStreamBack;
+		hkInplaceArrayAligned16<hkBlockStreamBase::Block *,24,hkContainerHeapAllocator> m_blocks;
+	};
+}
+template<> class hkBlockStream<char> : public hkBlockStreamBase::Stream
+{
+public:
+};
+class hkIntSpaceUtil
+{
+public:
+	hkVector4f m_bitOffsetLow;
+	hkVector4f m_bitOffsetHigh;
+	hkVector4f m_bitScale;
+	hkVector4f m_bitScaleInv;
+	hkAabb m_aabb;
+};
+class hknpBodyManager
+{
+public:
+	template<class T0> void setProperty(hknpBodyId, unsigned short, T0 const &) throw();   // callee 0x141a6f4b0
+	struct PropertyBuffer;
+	struct ScheduledBodyChange;
+	enum ScheduledBodyFlagsEnum {};
+	hknpWorld* m_world;
+	hknpMotionManager* m_motionManager;
+	hkArray<hknpBody,hkContainerHeapAllocator> m_bodies;
+	hkBool m_bodyBufferIsUserOwned;
+	hknpBodyId m_firstFreeBodyId;
+	hkArray<hkAabb16,hkContainerHeapAllocator> m_previousAabbs;
+	hkArray<hkStringPtr,hkContainerHeapAllocator> m_bodyNames;
+	hkMap<unsigned short,hknpBodyManager::PropertyBuffer *,hkMapOperations<unsigned short>,hkContainerHeapAllocator> m_propertyMap;
+	unsigned int m_numAllocatedBodies;
+	unsigned int m_numMarkedBodies;
+	unsigned int m_peakBodyIndex;
+	hkArray<hknpBodyId,hkContainerHeapAllocator> m_activeBodyIds;
+	hkArray<unsigned char,hkContainerHeapAllocator> m_bodyIdToCellIndexMap;
+	hkArray<hknpBodyManager::ScheduledBodyChange,hkContainerHeapAllocator> m_scheduledBodyChanges;
+	hkArray<unsigned int,hkContainerHeapAllocator> m_scheduledBodyChangeIndices;
+	hkArray<hknpBodyId,hkContainerHeapAllocator> m_bodiesToAddAsActive;
+	hkArray<hknpBodyId,hkContainerHeapAllocator> m_bodiesToAddAsInactive;
+};
+class hknpConstraintManager
+{
+public:
+	hknpWorld* m_world;
+	hknpConstraint* m_constraintBuffer;
+	unsigned int m_capacity;
+	hkBool m_constraintBufferIsUserOwned;
+	hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant> m_firstDestroyedConstraintId;
+	hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant> m_firstFreeConstraintId;
+	unsigned int m_numAllocatedConstraints;
+	unsigned int m_numDestroyedConstraints;
+	hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant> m_peakConstraintId;
+};
+struct hknpContactSolverType
+{
+	enum Enum {};
+};
+struct hknpMotionId : public hkHandle<unsigned int,2147483647,hknpMotionIdBaseDiscriminant>
+{
+	hknpMotionId() {}
+	explicit hknpMotionId(int value) : hkHandle<unsigned int,2147483647,hknpMotionIdBaseDiscriminant>(value) {}
+	hknpMotionId(const hkHandle<unsigned int,2147483647,hknpMotionIdBaseDiscriminant>& handle) : hkHandle<unsigned int,2147483647,hknpMotionIdBaseDiscriminant>(handle) {}
+};
+class hknpMotionManager
+{
+public:
+	struct CellData;
+	hknpBodyManager* m_bodyManager;
+	hkArray<hknpMotion,hkContainerHeapAllocator> m_motions;
+	hkBool m_motionBufferIsUserOwned;
+	hknpMotionId m_firstFreeMotionId;
+	hknpMotionId m_firstMarkedMotionId;
+	unsigned int m_numAllocatedMotions;
+	unsigned int m_numMarkedMotions;
+	unsigned int m_peakMotionIndex;
+	hkArray<hknpMotionManager::CellData,hkContainerHeapAllocator> m_activeMotionGrid;
+	hkBool m_isLocked;
+};
+class hknpShapeManager
+{
+public:
+	struct MutableShapeInfo;
+	hkArray<hknpShapeManager::MutableShapeInfo *,hkContainerHeapAllocator> m_mutableShapeInfos;
+	hkArray<hknpShapeManager::MutableShapeInfo *,hkContainerHeapAllocator> m_freeMutableShapeInfos;
+	hkBool m_isAnyShapeMutated;
+};
+struct hknpSolverInfo
+{
+	float m_tau;
+	float m_frictionTau;
+	hkSimdFloat32 m_damping;
+	hkSimdFloat32 m_deltaTime;
+	hkSimdFloat32 m_invDeltaTime;
+	hkSimdFloat32 m_subStepDeltaTime;
+	hkSimdFloat32 m_subStepInvDeltaTime;
+	hkSimdFloat32 m_distanceToLinearTim;
+	hkSimdFloat32 m_linearTimToDistance;
+	hkSimdFloat32 m_collisionTolerance;
+	hkSimdFloat32 m_unitScale;
+	hkSimdFloat32 m_collisionAccuracy;
+	float m_maxApproachSpeedForHighQualitySolver;
+	int m_numSteps;
+	float m_invNumSteps;
+	int m_numMicroSteps;
+	float m_invNumMicroSteps;
+	float m_nominalGravityLength;
+	float m_expectedDeltaTime;
+	unsigned int m_stepSolveCount;
+	hkVector4f m_globalAccelerationPerSubStep;
+	hkVector4f m_globalAccelerationPerStep;
+	hkVector4f m_integrateVelocityFactor;
+	hkVector4f m_invIntegrateVelocityFactor;
+	hkSimdFloat32 m_rhsFactor;
+	hkSimdFloat32 m_frictionRhsFactor;
+	float m_dampDivTau;
+	float m_tauDivDamp;
+	float m_dampDivFrictionTau;
+	float m_frictionTauDivDamp;
+};
+struct _RTL_CRITICAL_SECTION
+{
+	_RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
+	long LockCount;
+	long RecursionCount;
+	void* OwningThread;
+	void* LockSemaphore;
+	unsigned __int64 SpinCount;
+};
+class hkCriticalSection
+{
+public:
+	_RTL_CRITICAL_SECTION m_section;
+};
+class hknpThreadSafetyCheck
+{
+public:
+	struct State;
+	struct State
+	{
+		unsigned int m_numReaders : 5;
+		unsigned int m_numWriters : 3;
+		unsigned int m_writerThreadId : 24;
+	};
+	void acquireWriteAccess() throw();
+	void releaseWriteAccess() throw();
+	hknpThreadSafetyCheck::State m_state;
+	hkCriticalSection m_criticalSection;
+	hkBool m_enabled;
+};
+struct hknpWorldCinfo
+{
+	enum LeavingBroadPhaseBehavior {};
+	enum SimulationType {};
+	int m_bodyBufferCapacity;
+	hknpBody* m_userBodyBuffer;
+	int m_motionBufferCapacity;
+	hknpMotion* m_userMotionBuffer;
+	int m_constraintBufferCapacity;
+	hknpConstraint* m_userConstraintBuffer;
+	hkBlockStreamAllocator* m_persistentStreamAllocator;
+	hkRefPtr<hknpMaterialLibrary> m_materialLibrary;
+	hkRefPtr<hknpMotionPropertiesLibrary> m_motionPropertiesLibrary;
+	hkRefPtr<hknpBodyQualityLibrary> m_qualityLibrary;
+	hkEnum<hknpWorldCinfo::SimulationType,unsigned char> m_simulationType;
+	int m_numSplitterCells;
+	hkVector4f m_gravity;
+	hkBool m_enableContactCaching;
+	hkBool m_mergeEventsBeforeDispatch;
+	hkEnum<hknpWorldCinfo::LeavingBroadPhaseBehavior,unsigned char> m_leavingBroadPhaseBehavior;
+	hkAabb m_broadPhaseAabb;
+	hkRefPtr<hknpBroadPhaseConfig> m_broadPhaseConfig;
+	hkRefPtr<hknpCollisionFilter> m_collisionFilter;
+	hkRefPtr<hknpShapeTagCodec> m_shapeTagCodec;
+	float m_collisionTolerance;
+	float m_relativeCollisionAccuracy;
+	hkBool m_enableWeldingForDefaultObjects;
+	hkBool m_enableWeldingForCriticalObjects;
+	float m_solverTau;
+	float m_solverDamp;
+	int m_solverIterations;
+	int m_solverMicrosteps;
+	float m_defaultSolverTimestep;
+	float m_maxApproachSpeedForHighQualitySolver;
+	hkBool m_enableDeactivation;
+	hkBool m_deleteCachesOnDeactivation;
+	int m_largeIslandSize;
+	hkBool m_enableSolverDynamicScheduling;
+	hknpContactSolverType::Enum m_contactSolverType;
+	float m_unitScale;
+	hkBool m_applyUnitScaleToStaticConstants;
+};
+template<> class hkPtrAndInt<hkSlot,unsigned int,3>
+{
+public:
+	unsigned __int64 m_ptrAndInt;
+};
+struct hkSlot
+{
+	virtual ~hkSlot();
+	hkPtrAndInt<hkSlot,unsigned int,3> m_next;
+	void* m_object;
+};
+struct hkSignal
+{
+	hkPtrAndInt<hkSlot,unsigned int,3> m_slots;
+};
+template<> struct hkSignal1<hknpWorld *> : public hkSignal
+{
+};
+template<> struct hkSignal2<hknpWorld *,hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant> > : public hkSignal
+{
+};
+template<> struct hkSignal2<hknpWorld *,hkVector4f const &> : public hkSignal
+{
+};
+template<> struct hkSignal2<hknpWorld *,hknpBodyId> : public hkSignal
+{
+};
+template<> struct hkSignal2<hknpWorld *,hknpBodyManager *> : public hkSignal
+{
+};
+template<> struct hkSignal2<hknpWorld *,hknpConstraint *> : public hkSignal
+{
+};
+template<> struct hkSignal2<hknpWorld *,hknpConstraintManager *> : public hkSignal
+{
+};
+template<> struct hkSignal2<hknpWorld *,hknpMotionId> : public hkSignal
+{
+};
+template<> struct hkSignal2<hknpWorld *,hknpMotionManager *> : public hkSignal
+{
+};
+template<> struct hkSignal2<hknpWorld *,hknpSolverData *> : public hkSignal
+{
+};
+template<> struct hkSignal2<hknpWorld *,hknpStepInput const &> : public hkSignal
+{
+};
+template<> struct hkSignal3<hknpWorld *,hknpBodyCinfo const *,hknpBodyId> : public hkSignal
+{
+};
+template<> struct hkSignal3<hknpWorld *,hknpBodyId,bool> : public hkSignal
+{
+};
+template<> struct hkSignal3<hknpWorld *,hknpBodyId,hkRefPtr<hknpShape const > &> : public hkSignal
+{
+};
+template<> struct hkSignal3<hknpWorld *,hknpBodyId,hknpBodyId> : public hkSignal
+{
+};
+template<> struct hkSignal3<hknpWorld *,hknpBodyId,hknpMotionId> : public hkSignal
+{
+};
+template<> struct hkSignal3<hknpWorld *,hknpConstraintCinfo const *,hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant> > : public hkSignal
+{
+};
+template<> struct hkSignal3<hknpWorld *,hknpMotionCinfo const *,hknpMotionId> : public hkSignal
+{
+};
+struct hknpWorldSignals
+{
+	struct BodyAddedSignal;
+	struct BodyAttachToCompoundSignal;
+	struct BodyBufferChangedSignal;
+	struct BodyBufferFullSignal;
+	struct BodyChangedSignal;
+	struct BodyCreatedSignal;
+	struct BodyDestroyedSignal;
+	struct BodyDetachToCompoundSignal;
+	struct BodyRemovedSignal;
+	struct BodyShapeSetSignal;
+	struct BodySwitchStaticDynamicSignal;
+	struct ConstraintBufferChangedSignal;
+	struct ConstraintBufferFullSignal;
+	struct ConstraintCreatedSignal;
+	struct ConstraintDestroyedSignal;
+	struct ConstraintDisabledSignal;
+	struct ConstraintEnabledSignal;
+	struct ImmediateConstraintAddedSignal;
+	struct MotionBufferChangedSignal;
+	struct MotionBufferFullSignal;
+	struct MotionCreatedSignal;
+	struct MotionDestroyedSignal;
+	struct PostCollideSignal;
+	struct PostSolveSignal;
+	struct PreCollideSignal;
+	struct PreSolveSignal;
+	struct StaticBodyMovedSignal;
+	struct WorldDestroyedSignal;
+	struct WorldShiftedSignal;
+	struct WorldDestroyedSignal : public hkSignal1<hknpWorld *>
+	{
+	};
+	struct WorldShiftedSignal : public hkSignal2<hknpWorld *,hkVector4f const &>
+	{
+	};
+	struct BodyBufferFullSignal : public hkSignal2<hknpWorld *,hknpBodyManager *>
+	{
+	};
+	struct BodyBufferChangedSignal : public hkSignal2<hknpWorld *,hknpBodyManager *>
+	{
+	};
+	struct BodyCreatedSignal : public hkSignal3<hknpWorld *,hknpBodyCinfo const *,hknpBodyId>
+	{
+	};
+	struct BodyAddedSignal : public hkSignal2<hknpWorld *,hknpBodyId>
+	{
+	};
+	struct BodyRemovedSignal : public hkSignal2<hknpWorld *,hknpBodyId>
+	{
+	};
+	struct BodyDestroyedSignal : public hkSignal2<hknpWorld *,hknpBodyId>
+	{
+	};
+	struct MotionBufferFullSignal : public hkSignal2<hknpWorld *,hknpMotionManager *>
+	{
+	};
+	struct MotionBufferChangedSignal : public hkSignal2<hknpWorld *,hknpMotionManager *>
+	{
+	};
+	struct MotionCreatedSignal : public hkSignal3<hknpWorld *,hknpMotionCinfo const *,hknpMotionId>
+	{
+	};
+	struct MotionDestroyedSignal : public hkSignal2<hknpWorld *,hknpMotionId>
+	{
+	};
+	struct StaticBodyMovedSignal : public hkSignal2<hknpWorld *,hknpBodyId>
+	{
+	};
+	struct BodySwitchStaticDynamicSignal : public hkSignal3<hknpWorld *,hknpBodyId,bool>
+	{
+	};
+	struct BodyAttachToCompoundSignal : public hkSignal3<hknpWorld *,hknpBodyId,hknpBodyId>
+	{
+	};
+	struct BodyDetachToCompoundSignal : public hkSignal3<hknpWorld *,hknpBodyId,hknpMotionId>
+	{
+	};
+	struct BodyShapeSetSignal : public hkSignal3<hknpWorld *,hknpBodyId,hkRefPtr<hknpShape const > &>
+	{
+	};
+	struct BodyChangedSignal : public hkSignal2<hknpWorld *,hknpBodyId>
+	{
+	};
+	struct ConstraintBufferFullSignal : public hkSignal2<hknpWorld *,hknpConstraintManager *>
+	{
+	};
+	struct ConstraintBufferChangedSignal : public hkSignal2<hknpWorld *,hknpConstraintManager *>
+	{
+	};
+	struct ConstraintCreatedSignal : public hkSignal3<hknpWorld *,hknpConstraintCinfo const *,hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant> >
+	{
+	};
+	struct ConstraintDestroyedSignal : public hkSignal2<hknpWorld *,hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant> >
+	{
+	};
+	struct ConstraintEnabledSignal : public hkSignal2<hknpWorld *,hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant> >
+	{
+	};
+	struct ConstraintDisabledSignal : public hkSignal2<hknpWorld *,hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant> >
+	{
+	};
+	struct ImmediateConstraintAddedSignal : public hkSignal2<hknpWorld *,hknpConstraint *>
+	{
+	};
+	struct PreCollideSignal : public hkSignal2<hknpWorld *,hknpStepInput const &>
+	{
+	};
+	struct PostCollideSignal : public hkSignal2<hknpWorld *,hknpSolverData *>
+	{
+	};
+	struct PreSolveSignal : public hkSignal2<hknpWorld *,hknpSolverData *>
+	{
+	};
+	struct PostSolveSignal : public hkSignal1<hknpWorld *>
+	{
+	};
+	hknpWorldSignals::WorldDestroyedSignal m_worldDestroyed;
+	hknpWorldSignals::WorldShiftedSignal m_worldShifted;
+	hknpWorldSignals::BodyBufferFullSignal m_bodyBufferFull;
+	hknpWorldSignals::BodyBufferChangedSignal m_bodyBufferChanged;
+	hknpWorldSignals::BodyCreatedSignal m_bodyCreated;
+	hknpWorldSignals::BodyAddedSignal m_bodyAdded;
+	hknpWorldSignals::BodyRemovedSignal m_bodyRemoved;
+	hknpWorldSignals::BodyDestroyedSignal m_bodyDestroyed;
+	hknpWorldSignals::MotionBufferFullSignal m_motionBufferFull;
+	hknpWorldSignals::MotionBufferChangedSignal m_motionBufferChanged;
+	hknpWorldSignals::MotionCreatedSignal m_motionCreated;
+	hknpWorldSignals::MotionDestroyedSignal m_motionDestroyed;
+	hknpWorldSignals::StaticBodyMovedSignal m_staticBodyMoved;
+	hknpWorldSignals::BodySwitchStaticDynamicSignal m_bodySwitchStaticDynamic;
+	hknpWorldSignals::BodyAttachToCompoundSignal m_bodyAttached;
+	hknpWorldSignals::BodyDetachToCompoundSignal m_bodyDetached;
+	hknpWorldSignals::BodyShapeSetSignal m_bodyShapeChanged;
+	hknpWorldSignals::BodyChangedSignal m_bodyChanged;
+	hknpWorldSignals::ConstraintBufferFullSignal m_constraintBufferFull;
+	hknpWorldSignals::ConstraintBufferChangedSignal m_constraintBufferChanged;
+	hknpWorldSignals::ConstraintCreatedSignal m_constraintCreated;
+	hknpWorldSignals::ConstraintDestroyedSignal m_constraintDestroyed;
+	hknpWorldSignals::ConstraintEnabledSignal m_constraintEnabled;
+	hknpWorldSignals::ConstraintDisabledSignal m_constraintDisabled;
+	hknpWorldSignals::ImmediateConstraintAddedSignal m_immediateConstraintAdded;
+	hknpWorldSignals::PreCollideSignal m_preCollide;
+	hknpWorldSignals::PostCollideSignal m_postCollide;
+	hknpWorldSignals::PreSolveSignal m_preSolve;
+	hknpWorldSignals::PostSolveSignal m_postSolve;
+};
+class hknpWorld : public hkReferencedObject
+{
+public:
+	enum SimulationStage {};
+	hknpBodyManager m_bodyManager;
+	hknpMotionManager m_motionManager;
+	hknpConstraintManager m_constraintManager;
+	hknpModifierManager* m_modifierManager;
+	hkRefPtr<hkBlockStreamAllocator> m_persistentStreamAllocator;
+	hkBlockStreamAllocator* m_stepLocalStreamAllocator;
+	hknpSimulation* m_simulation;
+	hknpSpaceSplitter* m_spaceSplitter;
+	hknpBroadPhase* m_broadPhase;
+	hkIntSpaceUtil m_intSpaceUtil;
+	hkSimdFloat32 m_collisionTolerance;
+	hknpCollisionCacheManager* m_collisionCacheManager;
+	hknpCollisionDispatcher* m_collisionDispatcher;
+	hknpCollisionQueryDispatcherBase* m_collisionQueryDispatcher;
+	hkBool m_contactCachingEnabled;
+	hkBlockStream<char> m_lastFrameContactData;
+	hknpContactSolverType::Enum m_contactSolverType;
+	hknpContactConstraintSolver* m_contactSolver;
+	hknpConstraintAtomSolver* m_constraintAtomSolver;
+	hknpSolverInfo m_solverInfo;
+	hkBool m_enableSolverDynamicScheduling;
+	hkArray<hknpSolverVelocity,hkContainerHeapAllocator> m_solverVelocities;
+	hkArray<hknpSolverSumVelocity,hkContainerHeapAllocator> m_solverSumVelocities;
+	hkBool m_deactivationEnabled;
+	hknpDeactivationManager* m_deactivationManager;
+	hkBool m_deleteCachesOnDeactivation;
+	hknpWorldSignals m_signals;
+	hkPrimaryCommandDispatcher* m_commandDispatcher;
+	hkRefPtr<hkSecondaryCommandDispatcher> m_traceDispatcher;
+	unsigned __int64 m_userData;
+	hkVector4f m_gravity;
+	hkRefPtr<hkReferencedObject> m_defaultModifierSet;
+	hkRefPtr<hknpMaterialLibrary> m_materialLibrary;
+	hkRefPtr<hknpMotionPropertiesLibrary> m_motionPropertiesLibrary;
+	hkRefPtr<hknpBodyQualityLibrary> m_qualityLibrary;
+	hkBitField m_dirtyMaterials;
+	hkBitField m_dirtyQualities;
+	hknpShapeManager m_shapeManager;
+	hkRefPtr<hknpShapeTagCodec> m_shapeTagCodec;
+	hknpNullShapeTagCodec* m_nullShapeTagCodec;
+	hkRefPtr<hknpEventDispatcher> m_eventDispatcher;
+	hkRefPtr<hknpInternalCommandProcessor> m_internalPhysicsCommandDispatcher;
+	hkBool m_consistencyChecksEnabled;
+	hknpPostCollideTask* m_postCollideTask;
+	hknpPostSolveTask* m_postSolveTask;
+	hkEnum<hknpWorld::SimulationStage,unsigned int> m_simulationStage;
+	hknpSimulationContext* m_simulationContext;
+	hknpActionManager* m_actionManager;
+	hkEnum<hknpWorldCinfo::SimulationType,unsigned char> m_simulationType;
+	hkBool m_mergeEventsBeforeDispatch;
+	hkEnum<hknpWorldCinfo::LeavingBroadPhaseBehavior,unsigned char> m_leavingBroadPhaseBehavior;
+	hknpThreadSafetyCheck m_threadSafetyCheck;
+};
+struct hkAabb16
+{
+	unsigned short m_min[3];
+	unsigned short m_key;
+	unsigned short m_max[3];
+	unsigned short m_key1;
+};
+struct hknpBodyQualityId : public hkHandle<unsigned char,255,hknpBodyQualityIdBaseDiscriminant>
+{
+	hknpBodyQualityId() {}
+	explicit hknpBodyQualityId(int value) : hkHandle<unsigned char,255,hknpBodyQualityIdBaseDiscriminant>(value) {}
+	hknpBodyQualityId(const hkHandle<unsigned char,255,hknpBodyQualityIdBaseDiscriminant>& handle) : hkHandle<unsigned char,255,hknpBodyQualityIdBaseDiscriminant>(handle) {}
+};
+struct hknpCollisionFlags : public hkFlags<void,int>
+{
+};
+struct hknpMaterialId : public hkHandle<unsigned short,65535,hknpMaterialIdBaseDiscriminant>
+{
+	hknpMaterialId() {}
+	explicit hknpMaterialId(int value) : hkHandle<unsigned short,65535,hknpMaterialIdBaseDiscriminant>(value) {}
+	hknpMaterialId(const hkHandle<unsigned short,65535,hknpMaterialIdBaseDiscriminant>& handle) : hkHandle<unsigned short,65535,hknpMaterialIdBaseDiscriminant>(handle) {}
+};
+class hknpBody
+{
+public:
+	enum SpuFlagsEnum {};
+	hkTransformf m_transform;
+	hknpCollisionFlags m_flags;
+	unsigned int m_collisionFilterInfo;
+	const hknpShape* m_shape;
+	hkAabb16 m_aabb;
+	hknpBodyId m_id;
+	hknpBodyId m_nextAttachedBodyId;
+	hknpMotionId m_motionId;
+	unsigned int m_broadPhaseId;
+	hknpMaterialId m_materialId;
+	hknpBodyQualityId m_qualityId;
+	unsigned char m_timAngle;
+	unsigned short m_maxTimDistance;
+	unsigned short m_maxContactDistance;
+	unsigned int m_indexIntoActiveListOrDeactivatedIslandId;
+	hkHalf m_radiusOfComCenteredBoundingSphere;
+	hkFlags<hknpBody::SpuFlagsEnum,unsigned char> m_spuFlags;
+	unsigned char m_shapeSizeDiv16;
+	hkPackedUnitVector<4> m_motionToBodyRotation;
+	unsigned __int64 m_userData;
+};
+struct hknpMotionPropertiesId : public hkHandle<unsigned short,65535,hknpMotionPropertiesIdBaseDiscriminant>
+{
+	hknpMotionPropertiesId() {}
+	explicit hknpMotionPropertiesId(int value) : hkHandle<unsigned short,65535,hknpMotionPropertiesIdBaseDiscriminant>(value) {}
+	hknpMotionPropertiesId(const hkHandle<unsigned short,65535,hknpMotionPropertiesIdBaseDiscriminant>& handle) : hkHandle<unsigned short,65535,hknpMotionPropertiesIdBaseDiscriminant>(handle) {}
+};
+struct hknpMotionIdBaseDiscriminant
+{
+};
+class hkpConstraintData : public hkReferencedObject
+{
+public:
+	enum ConstraintType {};
+	unsigned __int64 m_userData;
+};
+class hknpConstraint
+{
+public:
+	enum FlagsEnum {};
+	hknpBodyId m_bodyIdA;
+	hknpBodyId m_bodyIdB;
+	hkRefPtr<hkpConstraintData> m_data;
+	hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant> m_id;
+	hkHandle<unsigned short,65535,hknpImmediateConstraintIdDiscriminant> m_immediateId;
+	hkFlags<hknpConstraint::FlagsEnum,unsigned char> m_flags;
+	hkEnum<hkpConstraintData::ConstraintType,unsigned char> m_type;
+	const hkpConstraintAtom* m_atoms;
+	unsigned short m_sizeOfAtoms;
+	unsigned short m_sizeOfSchemas;
+	unsigned char m_numSolverResults;
+	unsigned char m_numSolverElemTemps;
+	unsigned short m_runtimeSize;
+	hkpConstraintRuntime* m_runtime;
+	unsigned __int64 m_userData;
+};
+struct hknpConstraintIdDiscriminant
+{
+};
+namespace hkBlockStreamBase {
+	class Range
+	{
+	public:
+		hkBlockStreamBase::Block* m_startBlock;
+		unsigned short m_startByteLocation;
+		unsigned short m_startBlockNumElements;
+		int m_numElements;
+	};
+}
+struct hknpBodyCinfo
+{
+	const hknpShape* m_shape;
+	hknpBodyId m_reservedBodyId;
+	hknpMotionId m_motionId;
+	hknpBodyQualityId m_qualityId;
+	hknpMaterialId m_materialId;
+	unsigned int m_collisionFilterInfo;
+	hknpCollisionFlags m_flags;
+	float m_collisionLookAheadDistance;
+	hkStringPtr m_name;
+	unsigned __int64 m_userData;
+	hkVector4f m_position;
+	hkQuaternionf m_orientation;
+	hkFlags<hknpBody::SpuFlagsEnum,unsigned char> m_spuFlags;
+	hkRefPtr<hkLocalFrame> m_localFrame;
+};
+struct hknpMotionCinfo
+{
+	hknpMotionPropertiesId m_motionPropertiesId;
+	hkBool m_enableDeactivation;
+	float m_inverseMass;
+	float m_massFactor;
+	float m_maxLinearAccelerationDistancePerStep;
+	float m_maxRotationToPreventTunneling;
+	hkVector4f m_inverseInertiaLocal;
+	hkVector4f m_centerOfMassWorld;
+	hkQuaternionf m_orientation;
+	hkVector4f m_linearVelocity;
+	hkVector4f m_angularVelocity;
+};
+class hknpConstraintCinfo
+{
+public:
+	hkRefPtr<hkpConstraintData> m_constraintData;
+	hknpBodyId m_bodyA;
+	hknpBodyId m_bodyB;
+	hkFlags<hknpConstraint::FlagsEnum,unsigned char> m_flags;
+};
+struct hknpStepInput
+{
+	float m_deltaTime;
+	hkBlockStreamAllocator* m_stepLocalStreamAllocator;
+	int m_numCpuThreads;
+	int m_numSpuThreads;
+};
+namespace hkBlockStreamBase {
+	class Writer
+	{
+	public:
+		hkBlockStreamBase::Stream* m_blockStream;
+		hkBlockStreamBase::Block* m_currentBlock;
+		int m_currentByteLocation;
+		int m_currentBlockNumElems;
+		hkThreadLocalBlockStreamAllocator* m_tlAllocator;
+		hkBool m_finalized;
+		int m_accessSize;
+	};
+}
+template<> class hkBlockStream<unsigned char> : public hkBlockStreamBase::Stream
+{
+public:
+	class Writer;
+	class Writer : public hkBlockStreamBase::Writer
+	{
+	public:
+	};
+};
+namespace hkBlockStreamBase {
+	class LinkedRange : public hkBlockStreamBase::Range
+	{
+	public:
+		hkBlockStreamBase::LinkedRange* m_next;
+		unsigned char pad_0018[0x8];
+	};
+}
+class hknpCsJacRange : public hkBlockStreamBase::LinkedRange
+{
+public:
+	unsigned char m_solverId;
+	unsigned char pad_0021[0xf];
+};
+class hknpCsJacAndTempsRange : public hknpCsJacRange
+{
+public:
+	hkBlockStreamBase::Range m_tempsRange;
+};
+class hknpCsAtomJacRange : public hknpCsJacAndTempsRange
+{
+public:
+};
+template<> class hknpGrid<hknpCsAtomJacRange>
+{
+public:
+	hkArray<hknpCsAtomJacRange,hkContainerHeapAllocator> m_entries;
+};
+class hknpCsAtomJacGrid : public hknpGrid<hknpCsAtomJacRange>
+{
+public:
+};
+class hknpCsContactJacWriter : public hkBlockStream<unsigned char>::Writer
+{
+public:
+	struct SolveStateInfo;
+	struct SolveStateInfo
+	{
+		int totalBytes;
+		int maxNumPoints;
+	};
+	hknpCsContactJacWriter::SolveStateInfo m_solveStateInfo;
+};
+class hknpCsContactJacRange : public hknpCsJacAndTempsRange
+{
+public:
+	hknpCsContactJacWriter::SolveStateInfo m_solveStateInfo;
+	unsigned char pad_0048[0x8];
+};
+template<> class hknpGrid<hknpCsContactJacRange>
+{
+public:
+	hkArray<hknpCsContactJacRange,hkContainerHeapAllocator> m_entries;
+};
+class hknpCsContactJacGrid : public hknpGrid<hknpCsContactJacRange>
+{
+public:
+};
+class hknpSolverData : public hkBaseObject
+{
+public:
+	struct ThreadData;
+	unsigned char pad_0008[0x8];
+	hknpCsContactJacGrid m_jacMovingGrid;
+	hknpCsContactJacGrid m_jacFixedGrid;
+	hknpCsAtomJacGrid m_jacConstraintsGrid;
+	hkBlockStream<unsigned char> m_contactSolverTempsStream;
+	hkArray<hknpSolverData::ThreadData,hkContainerHeapAllocator> m_threadData;
+	hknpSimulationContext* m_simulationContext;
+	unsigned char pad_0158[0x8];
+};
+struct hknpCharacterProxyProperty
+{
+    hknpCharacterProxy* m_proxy;
+};
+struct hkl_WriteCheck
+{
+    hknpThreadSafetyCheck* m_check;
+    hkl_WriteCheck(hknpThreadSafetyCheck* check) : m_check(check) {}
+    void acquire() { m_check->acquireWriteAccess(); }
+    ~hkl_WriteCheck() throw() { m_check->releaseWriteAccess(); }
+};
+
+void hknpCharacterProxy::addCharacterProperty() throw()
+{
+    hknpWorld* world = m_world;
+    hknpBodyId bid = m_bodyId;
+    hkl_WriteCheck wc(&world->m_threadSafetyCheck);
+    {
+        hknpCharacterProxyProperty prop;
+        prop.m_proxy = this;
+        wc.acquire();
+        world->m_bodyManager.setProperty(bid, (unsigned short)0xf001, prop);
+    }
+}
+}   // namespace ns_hknpCharacterProxy_addCharacterProperty
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+
+// @f4 0x141a6e260
+namespace ns_hknpCharacterProxy_getInternals {
+// src: PC_PDB_2019 0x141a6e260  static hknpCharacterProxyInternals* hknpCharacterProxy::getInternals(hknpCharacterProxy* proxy)
+struct hknpCharacterProxy_getInternals
+{
+    hknpCharacterProxy_getInternals();
+};
+
+hknpCharacterProxy_getInternals::hknpCharacterProxy_getInternals()
+{
+}
+}   // namespace ns_hknpCharacterProxy_getInternals
+
+// @f4 0x141a6e270
+namespace ns_hknpCharacterProxyInternals_QueryCollector_ctor {
+extern void* const hknpCollisionQueryCollector_vftable[];
+extern void* const hknpCharacterProxyInternals_QueryCollector_vftable[];
+extern __m128 g_vectorfConstants_34_m128_f32_0;
+
+struct QueryInput
+{
+    uint64_t unk00;
+    uint32_t value;
+};
+
+struct QueryCollector
+{
+    void* vfptr;
+    uint32_t unk08;
+    __m128 unk10;
+    void* items;
+    uint32_t unk28;
+    uint32_t unk2c;
+    uint64_t storage[8];
+    const QueryInput* source;
+    void* context;
+    uint8_t flags;
+};
+
+QueryCollector* hknpCharacterProxyInternals_QueryCollector_ctor(QueryCollector* self,
+                                         const QueryInput* input,
+                                         void* context,
+                                         uint8_t flags)
+{
+    self->vfptr = (void*)hknpCollisionQueryCollector_vftable;
+    self->unk08 = 0;
+    (&self->unk10)[0] = g_vectorfConstants_34_m128_f32_0;
+    self->vfptr = (void*)hknpCharacterProxyInternals_QueryCollector_vftable;
+    self->unk28 = 0;
+    self->unk2c = 0x80000004;
+    (&self->items)[0] = self->storage;
+    self->source = input;
+    (&self->context)[0] = context;
+    (&self->flags)[0] = flags;
+    self->unk08 = self->source->value;
+    return self;
+}
+}   // namespace ns_hknpCharacterProxyInternals_QueryCollector_ctor
+
+// @f4 0x141a6e2e0
+namespace ns_hknpCharacterProxyInternals_QueryCollector_addHit {
+// src: PC_PDB_2019 0x141a6e2e0
+class hkMemoryAllocator;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc; // hkContainerHeapAllocator::s_alloc
+
+class hkArrayUtil
+{
+public:
+    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int elemSize);
+};
+
+template <class T> class hkArray
+{
+public:
+    T& expandOne()
+    {
+        if (m_size == (m_capacityAndFlags & 0x3fffffff))
+            hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, this, sizeof(T));
+        return m_data[m_size++];
+    }
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+struct hknpBodyId { unsigned int m_serialAndIndex; };
+
+struct hknpMaterial
+{
+    char pad00[0x10];
+    unsigned char m_triggerType; // +0x10
+    char pad11[0x3f];
+};
+
+class hknpMaterialLibrary
+{
+public:
+    char pad00[0x28];
+    hknpMaterial* m_entries; // +0x28
+};
+
+struct hknpCollisionResult
+{
+    struct BodyInfo
+    {
+        hknpBodyId m_bodyId;          // +0x00
+        unsigned short m_shapeMaterialId; // +0x04
+        unsigned short pad06;
+        unsigned int m_shapeKey;      // +0x08
+        char pad0c[0x0c];
+    };
+    float m_position[4];
+    float m_normal[4];
+    float m_fraction;       // +0x20
+    char pad24[4];
+    BodyInfo m_queryBodyInfo; // +0x28
+    BodyInfo m_hitBodyInfo;   // +0x40
+    int m_queryType;
+    unsigned int m_hitResult;
+};
+
+class hknpCollisionQueryCollector
+{
+public:
+    virtual ~hknpCollisionQueryCollector();
+    virtual void reset();
+    virtual void Fn02();
+    virtual void addHit(const hknpCollisionResult& hit); // slot 3
+    char pad08[0x18];
+};
+
+class hknpAllHitsCollector : public hknpCollisionQueryCollector {};
+
+class hkBool
+{
+public:
+    hkBool(bool b) : m_bool((char)b) {}
+    char m_bool;
+};
+
+namespace hknpCharacterProxyInternals {
+
+struct TriggerHit
+{
+    TriggerHit(hknpBodyId bodyId, unsigned int shapeKey, bool type, float fraction)
+        : m_bodyId(bodyId), m_shapeKey(shapeKey), m_type(type), m_fraction(fraction) {}
+    hknpBodyId m_bodyId;
+    unsigned int m_shapeKey;
+    hkBool m_type;
+    float m_fraction;
+};
+
+class QueryCollector : public hknpCollisionQueryCollector
+{
+public:
+    virtual void addHit(const hknpCollisionResult& hit);
+    hkArray<TriggerHit> m_triggerHits;    // +0x20 (inplace 4)
+    TriggerHit m_storage[4];
+    hknpAllHitsCollector* m_collector;    // +0x70
+    const hknpMaterialLibrary* m_materialLibrary; // +0x78
+    bool m_collectTriggerHits;            // +0x80
+};
+
+void QueryCollector::addHit(const hknpCollisionResult& hit)
+{
+    const hknpMaterial& material = m_materialLibrary->m_entries[hit.m_hitBodyInfo.m_shapeMaterialId];
+    if (material.m_triggerType == 0)
+    {
+        m_collector->addHit(hit);
+        return;
+    }
+    if (m_collectTriggerHits)
+        new (&m_triggerHits.expandOne()) TriggerHit(hit.m_hitBodyInfo.m_bodyId, hit.m_hitBodyInfo.m_shapeKey, true, hit.m_fraction);
+}
+
+}
+}   // namespace ns_hknpCharacterProxyInternals_QueryCollector_addHit
+
+// @f4 0x141a6e390
+namespace ns_hknpCharacterProxyInternals_QueryCollector_hasHit {
+struct Object {
+    virtual void unk00();
+    virtual void unk08();
+    virtual void unk10();
+    virtual void unk18();
+    virtual void unk20();
+};
+
+struct Holder {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint64_t unk38;
+    uint64_t unk40;
+    uint64_t unk48;
+    uint64_t unk50;
+    uint64_t unk58;
+    uint64_t unk60;
+    uint64_t unk68;
+    Object* object;
+};
+
+void hknpCharacterProxyInternals_QueryCollector_hasHit(Holder* holder)
+{
+    holder->object->unk20();
+}
+}   // namespace ns_hknpCharacterProxyInternals_QueryCollector_hasHit
+
+// @f4 0x141a6e3b0
+namespace ns_hknpCharacterProxyInternals_QueryCollector_getNumHits {
+struct Object;
+struct Object2;
+
+struct Object
+{
+    uint8_t pad0[0x70];
+    Object2* m70; // +0x70
+};
+
+struct Object2
+{
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+};
+
+
+void hknpCharacterProxyInternals_QueryCollector_getNumHits(Object* apArg1)
+{
+    apArg1->m70->vf5();
+}
+}   // namespace ns_hknpCharacterProxyInternals_QueryCollector_getNumHits
+
+// @f4 0x141a6e3d0
+namespace ns_hknpCharacterProxyInternals_QueryCollector_getHits {
+struct Object;
+struct Object2;
+
+struct Object
+{
+    uint8_t pad0[0x70];
+    Object2* m70; // +0x70
+};
+
+struct Object2
+{
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+};
+
+
+void hknpCharacterProxyInternals_QueryCollector_getHits(Object* apArg1)
+{
+    apArg1->m70->vf6();
+}
+}   // namespace ns_hknpCharacterProxyInternals_QueryCollector_getHits
+
+// @f4 0x141a6e3f0
+namespace ns_hknpCharacterProxyInternals_QueryCollector_reset {
+struct Object;
+struct Object2;
+
+struct Object
+{
+    uint8_t pad0[0x28];
+    int m28; // +0x28
+    uint8_t pad2c[0x44];
+    Object2* m70; // +0x70
+};
+
+struct Object2
+{
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+};
+
+
+void hknpCharacterProxyInternals_QueryCollector_reset(Object* apArg1)
+{
+    apArg1->m70->vf2();
+    apArg1->m28 = 0;
+}
+}   // namespace ns_hknpCharacterProxyInternals_QueryCollector_reset
+
+// @f4 0x141a6eba0
+namespace ns_hknpCharacterProxyInternals_removePhantom {
+extern "C" void hknpWorld_destroyBodies(void* self, void* lock, uint32_t count, uint32_t flag);
+
+struct hknpCharacterProxyInternals_removePhantom_Struct {
+    uint8_t unk00[0x30];
+    uint32_t unk30;
+    uint32_t unk34;
+    void* unk38;
+};
+
+extern "C" void hknpCharacterProxyInternals_removePhantom(hknpCharacterProxyInternals_removePhantom_Struct* self)
+{
+    if (self->unk30 != 0x7FFFFFFF) {
+        void* p = self->unk38;
+        if (p != nullptr) {
+            hknpWorld_destroyBodies(p, &self->unk30, 1, 1);
+        }
+        self->unk30 = 0x7FFFFFFF;
+    }
+}
+}   // namespace ns_hknpCharacterProxyInternals_removePhantom
+
+// @f4 0x141a6ebe0
+namespace ns_hknpCharacterProxyInternals_updatePhantom {
+// The handle of a body in a Havok world.
+struct hknpBodyId {
+    bool isValid() const { return serialAndIndex != 0x7fffffff; }
+
+    uint32_t serialAndIndex;
+};
+
+class hkTransformf {
+public:
+    float data[16];
+};
+
+struct hknpActivationBehavior {
+    enum Enum { ZERO, ACTIVATE, ALL };
+};
+
+class hknpWorld {
+public:
+    void setBodyTransform(hknpBodyId bodyId, const hkTransformf& transform, hknpActivationBehavior::Enum activation);
+};
+
+class hknpCharacterProxy {
+public:
+    uint8_t unk00[0x30];
+    hknpBodyId bodyId;          // 0x30
+    uint32_t unk34;
+    hknpWorld* world;           // 0x38
+    hkTransformf transform;     // 0x40
+    uint8_t unk80[304 - 0x80];
+};
+
+class hknpCharacterProxyInternals : public hknpCharacterProxy {
+public:
+    void updatePhantom();
+};
+
+// Moves the phantom body to the proxy's transform when the proxy has one.
+// src: PC_PDB_2019 0x141a6ebe0
+void hknpCharacterProxyInternals::updatePhantom()
+{
+    if (bodyId.isValid())
+        world->setBodyTransform(bodyId, transform, hknpActivationBehavior::ACTIVATE);
+}
+}   // namespace ns_hknpCharacterProxyInternals_updatePhantom
+
+// @f4 0x141a6ec10
+namespace ns_hknpCharacterProxyInternals_updateOverlappingTriggers {
+
+// src: PC_PDB_2019 0x141a6ec10 hknpCharacterProxyInternals::updateOverlappingTriggers
+
+struct hknpBodyId { hkUint32 m_serialAndIndex; };  // src: reasoned
+
+class hknpTriggerEvent {
+public:
+    enum Status { STATUS_ENTERED = 0, STATUS_EXITED = 1 };  // src: reasoned
+};
+
+class hknpCharacterProxy {
+public:
+    struct TriggerShape {
+        hknpBodyId m_bodyId;
+        hkUint32 m_shapeKey;
+        hkBool m_seen;  // src: reasoned
+        bool operator==(const TriggerShape& o) const
+        {
+            return m_bodyId.m_serialAndIndex == o.m_bodyId.m_serialAndIndex && m_shapeKey == o.m_shapeKey;
+        }
+    };
+    char pad0[0x110];
+    hkArray<TriggerShape, hkContainerHeapAllocator> m_overlappingTriggers;  // +0x110 src: reasoned
+    char pad120[0x130 - 0x120];
+};
+
+template <typename T>
+class hkLocalArray : public hkArray<T, hkContainerHeapAllocator> {
+public:
+    T* m_localMemory;
+    int m_initialCapacity;
+};
+
+class hknpCharacterProxyInternals : public hknpCharacterProxy {
+public:
+    void fireTriggerVolumeInteraction(hknpBodyId bodyId, hkUint32 shapeKey, hknpTriggerEvent::Status status) const;
+    void updateOverlappingTriggers(const hkLocalArray<hknpCharacterProxy::TriggerShape>& triggersSeen);
+};
+
+void hknpCharacterProxyInternals::updateOverlappingTriggers(const hkLocalArray<hknpCharacterProxy::TriggerShape>& triggersSeen)
+{
+    for (int i = 0; i < m_overlappingTriggers.getSize(); i++)
+        m_overlappingTriggers[i].m_seen = false;
+
+    for (int i = 0; i < triggersSeen.getSize(); i++) {
+        const TriggerShape& t = triggersSeen[i];
+        int idx = m_overlappingTriggers.indexOf(t);
+        if (idx == -1) {
+            if (t.m_seen) {
+                fireTriggerVolumeInteraction(t.m_bodyId, t.m_shapeKey, hknpTriggerEvent::STATUS_ENTERED);
+                m_overlappingTriggers.pushBack(t);
+                continue;
+            }
+            fireTriggerVolumeInteraction(t.m_bodyId, t.m_shapeKey, hknpTriggerEvent::STATUS_ENTERED);
+        } else if (t.m_seen) {
+            m_overlappingTriggers[idx].m_seen = true;
+            continue;
+        } else {
+            m_overlappingTriggers.removeAt(idx);
+        }
+        fireTriggerVolumeInteraction(t.m_bodyId, t.m_shapeKey, hknpTriggerEvent::STATUS_EXITED);
+    }
+
+    for (int i = m_overlappingTriggers.getSize() - 1; i >= 0; i--) {
+        const TriggerShape& ts = m_overlappingTriggers[i];
+        if (!ts.m_seen) {
+            fireTriggerVolumeInteraction(ts.m_bodyId, ts.m_shapeKey, hknpTriggerEvent::STATUS_EXITED);
+            m_overlappingTriggers.removeAt(i);
+        }
+    }
+}
+}   // namespace ns_hknpCharacterProxyInternals_updateOverlappingTriggers
+
+// @f4 0x141a6ee50
+namespace ns_hknpCharacterProxyInternals_updateTriggersSeen {
+extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
+
+struct TriggerArrayAllocator
+{
+    hkMemoryAllocator& get(const void*) { return hkContainerHeapAllocator_s_alloc; }
+};
+
+struct hknpCharacterProxy
+{
+    struct TriggerShape
+    {
+        int m_bodyId;
+        int m_shapeKey;
+        hkBool m_seenThisStep;
+
+        bool operator==(const TriggerShape& o) const { return m_bodyId == o.m_bodyId && m_shapeKey == o.m_shapeKey; }
+    };
+};
+
+template <typename T>
+class hkLocalArray : public hkArray<T, TriggerArrayAllocator>
+{
+public:
+    T* m_localMemory;
+    int m_initialCapacity;
+};
+
+class hknpCollisionQueryCollector
+{
+public:
+    virtual ~hknpCollisionQueryCollector();
+    void* m_unk08;
+    void* m_unk10;
+    void* m_unk18;
+};
+
+struct hknpCharacterProxyInternals
+{
+    struct TriggerHit
+    {
+        hknpCharacterProxy::TriggerShape m_trigger;
+        float m_fraction;
+    };
+
+    class QueryCollector : public hknpCollisionQueryCollector
+    {
+    public:
+        hkArray<TriggerHit, TriggerArrayAllocator> m_triggerHits;
+    };
+
+    static void updateTriggersSeen(const QueryCollector* collector, float maxFraction, hkLocalArray<hknpCharacterProxy::TriggerShape>& triggersSeen);
+};
+
+// src: PC_PDB_2019 0x141a6ee50
+void hknpCharacterProxyInternals::updateTriggersSeen(const QueryCollector* collector, float maxFraction, hkLocalArray<hknpCharacterProxy::TriggerShape>& triggersSeen)
+{
+    for (int i = 0; i < triggersSeen.getSize(); i++) {
+        triggersSeen[i].m_seenThisStep = false;
+    }
+
+    for (int i = 0; i < collector->m_triggerHits.getSize(); i++) {
+        const TriggerHit& hit = collector->m_triggerHits[i];
+        if (hit.m_fraction <= maxFraction) {
+            int index = triggersSeen.indexOf(hit.m_trigger);
+            if (index != -1) {
+                triggersSeen[index].m_seenThisStep = true;
+            } else {
+                triggersSeen.pushBack(hit.m_trigger);
+            }
+        }
+    }
+}
+}   // namespace ns_hknpCharacterProxyInternals_updateTriggersSeen
+
+// @f4 0x141a6f170
+namespace ns_hknpBodyManager_getProperty_hknpCharacterProxyProperty {
+struct hknpBodyId
+{
+	unsigned int m_value;
+};
+
+struct HkArrayBase
+{
+	unsigned int* m_data;
+	int m_size;
+	int m_capacity;
+};
+
+struct HkBitFieldStorage
+{
+	HkArrayBase m_words;
+	unsigned int m_numBits;
+};
+
+struct HkBitField
+{
+	HkBitFieldStorage m_storage;
+};
+
+struct PropertyBuffer
+{
+	int m_bufferSize;
+	int m_propertySize;
+	HkBitField m_occupancy;
+	void* m_properties;
+};
+
+PropertyBuffer* hkMapBase_getWithDefault_ushort(void* map, unsigned __int16 key, void* defaultValue);
+
+// hknpBodyManager::getProperty<hknpCharacterProxyProperty>  // src: PDB 1.10.155
+void* hknpBodyManager_getProperty_hknpCharacterProxyProperty(void* manager, hknpBodyId bodyId, unsigned __int16 key)
+{
+	PropertyBuffer* buffer = hkMapBase_getWithDefault_ushort((char*)manager + 0x48, key, nullptr);
+	if (buffer != nullptr
+		&& buffer->m_occupancy.m_storage.m_numBits > bodyId.m_value
+		&& ((buffer->m_occupancy.m_storage.m_words.m_data[((long long)(int)bodyId.m_value) >> 5] >> (bodyId.m_value & 0x1F)) & 1u) != 0)
+	{
+		return (char*)buffer->m_properties + (unsigned __int64)bodyId.m_value * 8;
+	}
+	return nullptr;
+}
+}   // namespace ns_hknpBodyManager_getProperty_hknpCharacterProxyProperty
+
+// @f4 0x141a6f1f0
+namespace ns_hkAllocateStack_hknpCharacterProxy_TriggerShape {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
+extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
+extern "C" void* hkLifoAllocator_allocateFromNewSlab(void* stack, int bytes);
+
+struct hkLifoAllocator {
+    uint64_t unk00[2];
+    int32_t m_maxAllocSize;
+    uint32_t pad14;
+    uint8_t* m_cur;
+    uint8_t* m_end;
+};
+
+struct hkMemoryRouter {
+    hkLifoAllocator m_stack;
+};
+
+struct Elem { uint32_t d[3]; };
+
+Elem* hkAllocateStack_hknpCharacterProxy_TriggerShape(int numElems) {
+    hkMemoryRouter* r = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    int bytes = ((numElems * (int)sizeof(Elem)) + 0x7f) & ~0x7f;
+    uint8_t* cur = r->m_stack.m_cur;
+    uint8_t* next = cur + bytes;
+    if (bytes <= r->m_stack.m_maxAllocSize && next <= r->m_stack.m_end) {
+        r->m_stack.m_cur = next;
+        return (Elem*)cur;
+    }
+    return (Elem*)hkLifoAllocator_allocateFromNewSlab(&r->m_stack, bytes);
+}
+}   // namespace ns_hkAllocateStack_hknpCharacterProxy_TriggerShape
+
+// @f4 0x141a6f240
+namespace ns_hkAllocateStack_hkSurfaceConstraintInfo {
+struct ScratchArena
+{
+    void* allocator;
+    char* allocation;
+    int32_t maximumRequest;
+    char* cursor;
+    char* end;
+};
+
+extern uint32_t hkMemoryRouter_s_memoryRouter;
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
+char* hkLifoAllocator_allocateFromNewSlab(ScratchArena* arena, int32_t bytes);
+
+char* hkAllocateStack_hkSurfaceConstraintInfo(int32_t count)
+{
+    ScratchArena* arena = static_cast<ScratchArena*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    const int32_t bytes = (count * 64 + 127) & ~127;
+    char* start = arena->cursor;
+    char* next = start + bytes;
+    if (bytes <= arena->maximumRequest && next <= arena->end)
+    {
+        arena->cursor = next;
+        return start;
+    }
+    return hkLifoAllocator_allocateFromNewSlab(arena, bytes);
+}
+}   // namespace ns_hkAllocateStack_hkSurfaceConstraintInfo
+
+// @f4 0x141a6f290
+namespace ns_hkAllocateStack_hkSurfaceConstraintInteraction {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
+extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
+extern "C" void* hkLifoAllocator_allocateFromNewSlab(void* stack, int bytes);
+
+struct hkLifoAllocator {
+    uint64_t unk00[2];
+    int32_t m_maxAllocSize;
+    uint32_t pad14;
+    uint8_t* m_cur;
+    uint8_t* m_end;
+};
+
+struct hkMemoryRouter {
+    hkLifoAllocator m_stack;
+};
+
+struct Elem { uint64_t d[2]; };
+
+Elem* hkAllocateStack_hkSurfaceConstraintInteraction(int numElems) {
+    hkMemoryRouter* r = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    int bytes = ((numElems * (int)sizeof(Elem)) + 0x7f) & ~0x7f;
+    uint8_t* cur = r->m_stack.m_cur;
+    uint8_t* next = cur + bytes;
+    if (bytes <= r->m_stack.m_maxAllocSize && next <= r->m_stack.m_end) {
+        r->m_stack.m_cur = next;
+        return (Elem*)cur;
+    }
+    return (Elem*)hkLifoAllocator_allocateFromNewSlab(&r->m_stack, bytes);
+}
+}   // namespace ns_hkAllocateStack_hkSurfaceConstraintInteraction
+
+// @f4 0x141a6f2e0
+namespace ns_hkDeallocateStack_hknpCharacterProxy_TriggerShape {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long a_index);
+
+// The thread's scrap heap: a stack of blocks; the newest block can be handed back by moving the top down.
+struct ScrapHeapa6f2e0
+{
+	void*  unk00;    // 00
+	void*  unk08;    // 08
+	int    m_limit;  // 10: largest block served from the stack
+	int    unk14;    // 14
+	char*  m_top;    // 18: end of the newest block
+	void*  unk20;    // 20
+	void*  m_floor;  // 28
+};
+
+// The TLS slot that holds the thread's scrap heap.
+extern unsigned long hkMemoryRouter_s_memoryRouter;
+
+// The scrap heap's general free (block and its 16-byte aligned size).
+void hkLifoAllocator_slowBlockFree(ScrapHeapa6f2e0* a_heap, void* a_block, int a_size);
+
+// Frees a scrap block of a_count 12-byte elements: when it is the newest block on the thread's scrap stack, the top
+// just moves back down to it; otherwise the heap's general free takes it.
+void hkDeallocateStack_hknpCharacterProxy_TriggerShape(void* a_block, int a_count)
+{
+	int size = (a_count * 12 + 0x7f) & ~0x7f;
+	ScrapHeapa6f2e0* heap = static_cast<ScrapHeapa6f2e0*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+	int aligned = (size + 0xf) & ~0xf;
+	if (size <= heap->m_limit && static_cast<char*>(a_block) + aligned == heap->m_top && heap->m_floor != a_block) {
+		heap->m_top = static_cast<char*>(a_block);
+		return;
+	}
+	hkLifoAllocator_slowBlockFree(heap, a_block, aligned);
+}
+}   // namespace ns_hkDeallocateStack_hknpCharacterProxy_TriggerShape
+
+// @f4 0x141a6f350
+namespace ns_hkDeallocateStack_hkSurfaceConstraintInfo {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
+
+// Havok's per-thread last-in-first-out allocator for short-lived blocks.  src: modding community (Buffout 4 PDB)
+class hkLifoAllocator {
+public:
+    // hkLifoAllocator::slowBlockFree  // src: modding community (Buffout 4 PDB)
+    void hkLifoAllocator_slowBlockFree(void* block, int numBytes);
+
+    // Frees a block; the top block of the current slab just moves the top back.  src: reasoned
+    void blockFree(void* block, int numBytes)
+    {
+        int alignedBytes = (numBytes + 15) & ~15;
+        if (numBytes <= slabSize && static_cast<char*>(block) + alignedBytes == current && firstNonLifoEnd != block) {
+            current = block;
+        } else {
+            hkLifoAllocator_slowBlockFree(block, alignedBytes);
+        }
+    }
+
+    uint8_t pad00[0x10];
+    // Field names: src: reasoned
+    int slabSize;
+    void* current;
+    uint8_t pad20[0x8];
+    void* firstNonLifoEnd;
+};
+
+// The thread-local slot of the thread's memory router (its stack allocator comes first).  src: reasoned
+extern unsigned long hkMemoryRouter_s_memoryRouter;
+
+// class key unknown (no RTTI)
+class hkSurfaceConstraintInfo {
+    uint8_t data[64];  // src: reasoned (the size the code uses)
+};
+
+// Frees numElements Ts taken from the thread's Havok stack allocator (blocks are 128-byte multiples).
+// src: modding community (Buffout 4 PDB)
+template <class T>
+void hkDeallocateStack(T* elements, int numElements);
+
+template <>
+void hkDeallocateStack<hkSurfaceConstraintInfo>(hkSurfaceConstraintInfo* elements, int numElements)
+{
+    int numBytes = (numElements * static_cast<int>(sizeof(hkSurfaceConstraintInfo)) + 127) & ~127;
+    hkLifoAllocator& allocator = *static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    allocator.blockFree(elements, numBytes);
+}
+}   // namespace ns_hkDeallocateStack_hkSurfaceConstraintInfo
+
+// @f4 0x141a6f3c0
+namespace ns_hkDeallocateStack_hkSurfaceConstraintInteraction {
+// src: reasoned name for the per-thread allocator state.
+struct ThreadLocalStackAllocator
+{
+    const void* vtable;
+    void* implementation;
+    int slabSize;
+    char* cursor;
+    char* slabEnd;
+    char* deferredFreeEnd;
+};
+
+extern "C" DWORD hkMemoryRouter_s_memoryRouter;
+void hkLifoAllocator_slowBlockFree(ThreadLocalStackAllocator* allocator, void* block, int size);
+
+// src: reasoned name from the size rounding and cursor rewind.
+void ReleaseThreadLocalBlocks(char* block, int count)
+{
+    int size = (count * 16 + 127) & ~127;
+    ThreadLocalStackAllocator* allocator =
+        static_cast<ThreadLocalStackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    int alignedSize = (size + 15) & ~15;
+    if (size <= allocator->slabSize && block + alignedSize == allocator->cursor &&
+        allocator->deferredFreeEnd != block)
+    {
+        allocator->cursor = block;
+        return;
+    }
+    hkLifoAllocator_slowBlockFree(allocator, block, alignedSize);
+}
+}   // namespace ns_hkDeallocateStack_hkSurfaceConstraintInteraction
+
+// @f4 0x141a6f440
+namespace ns_hknpWorld_setBodyProperty_hknpCharacterProxyProperty {
+// addr: 0x14063fbd0
+// src: public symbol names, PC_PDB_2019 0x14063fbd0
+
+struct BodyId {
+    unsigned int value;
+    BodyId() {}
+};
+
+struct ThreadSafetyCheck {
+    uint8_t unk00[8];
+};
+
+struct BodyManager {
+    uint8_t unk00[0x680];
+};
+
+void hknpThreadSafetyCheck_acquireWriteAccess(ThreadSafetyCheck* check) throw();
+void hknpThreadSafetyCheck_releaseWriteAccess(ThreadSafetyCheck* check) throw();
+void hknpBodyManager_setProperty_hknpCharacterProxyProperty(BodyManager* manager, BodyId id, unsigned short key, const float& value) throw();
+
+struct World {
+    uint8_t unk00[0x10];
+    BodyManager bodyManager;
+    ThreadSafetyCheck threadSafety;
+    void hknpWorld_setBodyProperty_hknpCharacterProxyProperty(BodyId bodyId, unsigned short key, const float& value);
+};
+
+struct WriteGuard {
+    ThreadSafetyCheck& check;
+    WriteGuard(ThreadSafetyCheck& c) : check(c) { hknpThreadSafetyCheck_acquireWriteAccess(&check); }
+    ~WriteGuard() { hknpThreadSafetyCheck_releaseWriteAccess(&check); }
+};
+
+void World::hknpWorld_setBodyProperty_hknpCharacterProxyProperty(BodyId bodyId, unsigned short key, const float& value)
+{
+    WriteGuard guard(threadSafety);
+    hknpBodyManager_setProperty_hknpCharacterProxyProperty(&bodyManager, bodyId, key, value);
+}
+}   // namespace ns_hknpWorld_setBodyProperty_hknpCharacterProxyProperty
+
+// @f4 0x141a6f4b0
+namespace ns_hknpBodyManager_setProperty_hknpCharacterProxyProperty {
+typedef uint16_t hkUint16;
+typedef uint32_t hkUint32;
+typedef uint64_t hkUint64;
+typedef unsigned int hkBool32;
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+};
+
+struct hkContainerHeapAllocator
+{
+    struct Allocator : public hkMemoryAllocator
+    {
+    };
+
+    static hkMemoryAllocator& get(const void*) { return hkContainerHeapAllocator_s_alloc; }
+
+    // hkContainerHeapAllocator::s_alloc
+    static Allocator hkContainerHeapAllocator_s_alloc;
+};
+
+template<typename T>
+class hkArrayBase
+{
+public:
+    enum
+    {
+        CAPACITY_MASK = 0x3FFFFFFF
+    };
+
+    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
+
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+template<typename T, typename Allocator>
+class hkArray : public hkArrayBase<T>
+{
+};
+
+class hkBitField
+{
+public:
+    int get(int index) const { return (m_words.m_data[index >> 5] >> (index & 31)) & 1; }
+    void set(int index) { m_words.m_data[index >> 5] |= 1 << (index & 31); }
+
+    hkArray<hkUint32, hkContainerHeapAllocator> m_words;
+    int m_numBits;
+};
+
+template<typename KEY>
+struct hkMapOperations;
+
+template<typename KEY, typename VAL, typename OPS = hkMapOperations<KEY> >
+class hkMapBase
+{
+public:
+    VAL getWithDefault(KEY key, VAL def) const;
+    hkBool32 insert(hkMemoryAllocator& alloc, KEY key, VAL val);
+
+    void* m_elem;
+    int m_numElems;
+    int m_hashMod;
+};
+
+template<typename KEY, typename VAL, typename OPS = hkMapOperations<KEY>, typename Allocator = hkContainerHeapAllocator>
+class hkMap : public hkMapBase<KEY, VAL, OPS>
+{
+public:
+    hkBool32 insert(KEY key, VAL val) { return hkMapBase<KEY, VAL, OPS>::insert(Allocator::get(this), key, val); }
+};
+
+template<typename TYPE, TYPE INVALID_VALUE, typename DISCRIMINANT>
+struct hkHandle
+{
+    TYPE value() const { return m_value; }
+
+    TYPE m_value;
+};
+
+struct hknpBodyIdBaseDiscriminant;
+
+struct hknpBodyId : public hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>
+{
+};
+
+class hkReferencedObject
+{
+public:
+    virtual ~hkReferencedObject();
+
+    hkUint32 m_memSizeAndRefCount;
+};
+
+class hkLocalFrame : public hkReferencedObject
+{
+};
+
+class hknpCharacterProxy;
+
+struct hknpCharacterProxyProperty
+{
+    hknpCharacterProxy* m_proxyController;
+};
+
+struct hkSimplePropertyValue
+{
+    hkUint64 m_data;
+};
+
+class hknpBody;
+class hknpWorld;
+class hknpMotionManager;
+
+class hknpBodyManager
+{
+public:
+    // Per-body property storage of one property key: occupancy bits + one value slot per body.
+    struct PropertyBuffer
+    {
+        static PropertyBuffer* construct(int propertySize, int capacity, const PropertyBuffer* oldBuffer);
+        static void destruct(PropertyBuffer* buffer);
+
+        int m_bufferSize;
+        hkBitField m_occupancy;
+        void* m_properties;
+    };
+
+        // Sets property `key` of body `id`, growing (or creating) the key's buffer as needed.
+    // src: PC_PDB_2019 0x141a6f4b0
+    template<typename T>
+    void setProperty(hknpBodyId id, hkUint16 key, const T& value)
+    {
+        PropertyBuffer* buffer = m_propertyMap.getWithDefault(key, 0);
+        if (!buffer)
+        {
+            buffer = PropertyBuffer::construct(sizeof(T), m_bodies.getCapacity(), 0);
+            m_propertyMap.insert(key, buffer);
+        }
+        else if (id.value() >= static_cast<unsigned int>(buffer->m_occupancy.m_numBits))
+        {
+            PropertyBuffer* newBuffer = PropertyBuffer::construct(sizeof(T), m_bodies.getCapacity(), buffer);
+            PropertyBuffer::destruct(buffer);
+            buffer = newBuffer;
+            m_propertyMap.insert(key, buffer);
+        }
+        buffer->m_occupancy.set(id.value());
+        static_cast<T*>(buffer->m_properties)[id.value()] = value;
+    }
+
+    hknpWorld* m_world;
+    hknpMotionManager* m_motionManager;
+    hkArray<hknpBody, hkContainerHeapAllocator> m_bodies;
+    char m_bodyBufferIsUserOwned;
+    hknpBodyId m_firstFreeBodyId;
+    hkArray<int, hkContainerHeapAllocator> m_previousAabbs;
+    hkArray<void*, hkContainerHeapAllocator> m_bodyNames;
+    hkMap<hkUint16, PropertyBuffer*> m_propertyMap;
+};
+
+template void hknpBodyManager::setProperty<hknpCharacterProxyProperty>(hknpBodyId id, hkUint16 key, const hknpCharacterProxyProperty& value);
+}   // namespace ns_hknpBodyManager_setProperty_hknpCharacterProxyProperty
+
+// @f4 0x141a6f590
+namespace ns_hkSignal1_subscribe_hknpCharacterProxy {
+// hkSignal1_subscribe_hknpCharacterProxy: subscribes a member function of a hknpCharacterProxy to a Havok one-argument signal: a new member
+// slot (from the thread's Havok heap) is put at the head of the signal's slot list, keeping the list's flag bits.
+// Written after the Havok 2014.1.0 SDK headers (hkSignalSlots.h and .hxx, hkPtrAndInt.h and .inl, hkMemoryRouter.h,
+// hkMemoryAllocator.h, hkThreadLocalData.h), whose HK_FORCE_INLINE is __forceinline on this compiler; private stand-ins
+// of those classes until include/ has them. The thread-local slot of the memory router is a placeholder global.
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
+
+// src: Havok 2014.1.0 SDK, Common/Base/Memory/Allocator/hkMemoryAllocator.h
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* p, int numBytes);
+};
+
+// src: Havok 2014.1.0 SDK, Common/Base/Thread/Thread/hkThreadLocalData.h (Win32)
+template <typename T>
+class hkThreadLocalData
+{
+public:
+    __forceinline T getData() const { return (T)TlsGetValue(m_slotID); }
+
+    unsigned long m_slotID;
+};
+
+// src: Havok 2014.1.0 SDK, Common/Base/Memory/Router/hkMemoryRouter.h
+class hkMemoryRouter
+{
+public:
+    static inline hkMemoryRouter& getInstance();
+    inline hkMemoryAllocator& heap() { return *m_heap; }
+
+    uint8_t unknown000[0x58];   // the stack (lifo) allocator and the temp allocator
+    hkMemoryAllocator* m_heap;
+};
+
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter
+
+inline hkMemoryRouter& hkMemoryRouter::getInstance()
+{
+    return *hkMemoryRouter_s_memoryRouter.getData();
+}
+
+// src: Havok 2014.1.0 SDK, Common/Base/Types/hkPtrAndInt.h and .inl
+template <class PTYPE, class ITYPE = unsigned, ITYPE MASK = 0x3>
+class hkPtrAndInt
+{
+public:
+    __forceinline hkPtrAndInt(PTYPE* pntr, ITYPE i = 0) : m_ptrAndInt(reinterpret_cast<uintptr_t>(pntr) | static_cast<uintptr_t>(i)) {}
+    __forceinline PTYPE* getPtr() const { return reinterpret_cast<PTYPE*>(m_ptrAndInt & ~static_cast<uintptr_t>(MASK)); }
+    __forceinline ITYPE getInt() const { return static_cast<ITYPE>(m_ptrAndInt) & MASK; }
+    __forceinline void setPtr(PTYPE* e) { m_ptrAndInt = reinterpret_cast<uintptr_t>(e) | getInt(); }
+
+    uintptr_t m_ptrAndInt;
+};
+
+// src: Havok 2014.1.0 SDK, Common/Base/Types/hkSignalSlots.h
+struct hkSlot
+{
+    typedef hkPtrAndInt<hkSlot> SlotList;
+
+    __forceinline hkSlot(SlotList& slots, void* object, const char* name) : m_next(slots.getPtr()), m_object(object)
+    {
+        // Replaces the head of the list with this slot, keeping the list's flag bits.
+        slots.setPtr(this);
+    }
+    __forceinline virtual ~hkSlot() {}
+    virtual uint32_t matchMethod(const void* methodData, int methodLength) const = 0;
+
+    mutable SlotList m_next;
+    void* m_object;
+};
+
+struct hkSignal
+{
+    typedef hkPtrAndInt<hkSlot> SlotList;
+
+    mutable SlotList m_slots;
+};
+
+// src: Havok 2014.1.0 SDK, Common/Base/Types/hkSignalSlots.hxx (the one-argument signal)
+template <typename P0>
+struct hkSignal1 : hkSignal
+{
+    struct Slot : hkSlot
+    {
+        template <typename TYPE>
+        __forceinline Slot(SlotList& _slots, TYPE* object, const char* name) : hkSlot(_slots, object, name) {}
+        virtual ~Slot() {}
+        virtual void call(P0 p0) = 0;
+    };
+
+    template <typename TYPE, typename METHOD>
+    struct MemberSlot : Slot
+    {
+        __forceinline void* operator new(size_t nbytes) { return hkMemoryRouter::getInstance().heap().blockAlloc(sizeof(MemberSlot)); }
+
+        __forceinline MemberSlot(SlotList& _slots, TYPE* object, METHOD method, const char* name) : Slot(_slots, object, name), m_method(method) {}
+
+        virtual void call(P0 p0) { (reinterpret_cast<TYPE*>(Slot::m_object)->*m_method)(p0); }
+
+        virtual uint32_t matchMethod(const void* methodData, int methodLength) const
+        {
+            const bool sizeMatch = methodLength == sizeof(METHOD);
+            const bool addrMatch = *reinterpret_cast<const METHOD*>(methodData) == m_method;
+            return sizeMatch && addrMatch;
+        }
+
+        METHOD m_method;
+    };
+
+    // Connects a member method to this signal (the SDK's subscribe).
+    template <typename TYPE, typename METHOD>
+    Slot* hkSignal1_subscribe_hknpCharacterProxy(TYPE* object, METHOD method, const char* name)
+    {
+        return new MemberSlot<TYPE, METHOD>(m_slots, object, method, name);
+    }
+};
+
+class hknpWorld;
+
+// src: RTTI (class name)
+class __single_inheritance hknpCharacterProxy;
+
+typedef hkSignal1<hknpWorld*> SignalType;
+typedef void (hknpCharacterProxy::*SlotMethod)(hknpWorld*);
+
+template SignalType::Slot* SignalType::hkSignal1_subscribe_hknpCharacterProxy<hknpCharacterProxy, SlotMethod>(hknpCharacterProxy* object, SlotMethod method, const char* name);
+}   // namespace ns_hkSignal1_subscribe_hknpCharacterProxy
+
+// @f4 0x141a6f810
+namespace ns_hkLocalArray_hknpCharacterProxy_TriggerShape_ctor {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
+
+// Havok's per-thread last-in-first-out allocator for short-lived blocks.  src: modding community (Buffout 4 PDB)
+class hkLifoAllocator {
+public:
+    // hkLifoAllocator::slowBlockAlloc  // src: modding community (Buffout 4 PDB)
+    void* hkLifoAllocator_allocateFromNewSlab(int numBytes);
+
+    // Takes a block from the top of the current slab, or asks for a new slab.  src: reasoned
+    void* blockAlloc(int numBytes)
+    {
+        void* block = current;
+        char* end = static_cast<char*>(block) + numBytes;
+        if (numBytes <= slabSize && end <= slabEnd) {
+            current = end;
+            return block;
+        }
+        return hkLifoAllocator_allocateFromNewSlab(numBytes);
+    }
+
+    uint8_t pad00[0x10];
+    // Field names: src: reasoned
+    int slabSize;
+    void* current;
+    void* slabEnd;
+};
+
+// The thread-local slot of the thread's memory router (its stack allocator comes first).  src: reasoned
+extern unsigned long hkMemoryRouter_s_memoryRouter;
+
+// Takes numElements Ts from the thread's Havok stack allocator (blocks are 128-byte multiples).
+// src: modding community (Buffout 4 PDB)
+template <class T>
+inline T* hkAllocateStack(int numElements)
+{
+    hkLifoAllocator& allocator = *static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    int numBytes = (numElements * static_cast<int>(sizeof(T)) + 127) & ~127;
+    return static_cast<T*>(allocator.blockAlloc(numBytes));
+}
+
+// src: RTTI (class key)
+class hknpCharacterProxy {
+public:
+    // class key unknown (no RTTI)
+    struct TriggerShape {
+        uint8_t data[0xC];  // src: reasoned (the size the code uses)
+    };
+};
+
+// Havok's dynamic array.  src: modding community (Buffout 4 PDB)
+template <class T>
+class hkArray {
+public:
+    enum { DONT_DEALLOCATE_FLAG = 0x80000000 };
+
+    hkArray() : m_data(0), m_size(0), m_capacityAndFlags(DONT_DEALLOCATE_FLAG) {}
+
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+// An hkArray whose first block comes from the thread's stack allocator.  src: modding community (Buffout 4 PDB)
+template <class T>
+class hkLocalArray : public hkArray<T> {
+public:
+    hkLocalArray(int capacity);
+
+    T* m_localMemory;
+    int m_initialCapacity;
+};
+
+// Reserves room for capacity items on the thread's Havok stack.  src: modding community (Buffout 4 PDB)
+template <>
+hkLocalArray<hknpCharacterProxy::TriggerShape>::hkLocalArray(int capacity)
+{
+    m_initialCapacity = capacity;
+    m_data = capacity ? hkAllocateStack<hknpCharacterProxy::TriggerShape>(capacity) : 0;
+    m_localMemory = m_data;
+    m_capacityAndFlags = capacity | DONT_DEALLOCATE_FLAG;
+}
+}   // namespace ns_hkLocalArray_hknpCharacterProxy_TriggerShape_ctor
+
+// @f4 0x141a6f8a0
+namespace ns_hkLocalArray_hkSurfaceConstraintInfo_ctor {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
+
+// Havok's per-thread last-in-first-out allocator for short-lived blocks.  src: modding community (Buffout 4 PDB)
+class hkLifoAllocator {
+public:
+    // hkLifoAllocator::slowBlockAlloc  // src: modding community (Buffout 4 PDB)
+    void* hkLifoAllocator_allocateFromNewSlab(int numBytes);
+
+    // Takes a block from the top of the current slab, or asks for a new slab.  src: reasoned
+    void* blockAlloc(int numBytes)
+    {
+        void* block = current;
+        char* end = static_cast<char*>(block) + numBytes;
+        if (numBytes <= slabSize && end <= slabEnd) {
+            current = end;
+            return block;
+        }
+        return hkLifoAllocator_allocateFromNewSlab(numBytes);
+    }
+
+    uint8_t pad00[0x10];
+    // Field names: src: reasoned
+    int slabSize;
+    void* current;
+    void* slabEnd;
+};
+
+// The thread-local slot of the thread's memory router (its stack allocator comes first).  src: reasoned
+extern unsigned long hkMemoryRouter_s_memoryRouter;
+
+// Takes numElements Ts from the thread's Havok stack allocator (blocks are 128-byte multiples).
+// src: modding community (Buffout 4 PDB)
+template <class T>
+inline T* hkAllocateStack(int numElements)
+{
+    hkLifoAllocator& allocator = *static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    int numBytes = (numElements * static_cast<int>(sizeof(T)) + 127) & ~127;
+    return static_cast<T*>(allocator.blockAlloc(numBytes));
+}
+
+// class key unknown (no RTTI)
+struct hkSurfaceConstraintInfo {
+    uint8_t data[0x40];  // src: reasoned (the size the code uses)
+};
+
+// Havok's dynamic array.  src: modding community (Buffout 4 PDB)
+template <class T>
+class hkArray {
+public:
+    enum { DONT_DEALLOCATE_FLAG = 0x80000000 };
+
+    hkArray() : m_data(0), m_size(0), m_capacityAndFlags(DONT_DEALLOCATE_FLAG) {}
+
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+// An hkArray whose first block comes from the thread's stack allocator.  src: modding community (Buffout 4 PDB)
+template <class T>
+class hkLocalArray : public hkArray<T> {
+public:
+    hkLocalArray(int capacity);
+
+    T* m_localMemory;
+    int m_initialCapacity;
+};
+
+// Reserves room for capacity items on the thread's Havok stack.  src: modding community (Buffout 4 PDB)
+template <>
+hkLocalArray<hkSurfaceConstraintInfo>::hkLocalArray(int capacity)
+{
+    m_initialCapacity = capacity;
+    m_data = capacity ? hkAllocateStack<hkSurfaceConstraintInfo>(capacity) : 0;
+    m_localMemory = m_data;
+    m_capacityAndFlags = capacity | DONT_DEALLOCATE_FLAG;
+}
+}   // namespace ns_hkLocalArray_hkSurfaceConstraintInfo_ctor
+
+// @f4 0x141a6f920
+namespace ns_hkLocalArray_hkSurfaceConstraintInteraction_ctor {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
+
+// Havok's per-thread last-in-first-out allocator for short-lived blocks.  src: modding community (Buffout 4 PDB)
+class hkLifoAllocator {
+public:
+    // hkLifoAllocator::slowBlockAlloc  // src: modding community (Buffout 4 PDB)
+    void* hkLifoAllocator_allocateFromNewSlab(int numBytes);
+
+    // Takes a block from the top of the current slab, or asks for a new slab.  src: reasoned
+    void* blockAlloc(int numBytes)
+    {
+        void* block = current;
+        char* end = static_cast<char*>(block) + numBytes;
+        if (numBytes <= slabSize && end <= slabEnd) {
+            current = end;
+            return block;
+        }
+        return hkLifoAllocator_allocateFromNewSlab(numBytes);
+    }
+
+    uint8_t pad00[0x10];
+    // Field names: src: reasoned
+    int slabSize;
+    void* current;
+    void* slabEnd;
+};
+
+// The thread-local slot of the thread's memory router (its stack allocator comes first).  src: reasoned
+extern unsigned long hkMemoryRouter_s_memoryRouter;
+
+// Takes numElements Ts from the thread's Havok stack allocator (blocks are 128-byte multiples).
+// src: modding community (Buffout 4 PDB)
+template <class T>
+inline T* hkAllocateStack(int numElements)
+{
+    hkLifoAllocator& allocator = *static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    int numBytes = (numElements * static_cast<int>(sizeof(T)) + 127) & ~127;
+    return static_cast<T*>(allocator.blockAlloc(numBytes));
+}
+
+// class key unknown (no RTTI)
+struct hkSurfaceConstraintInteraction {
+    uint8_t data[0x10];  // src: reasoned (the size the code uses)
+};
+
+// Havok's dynamic array.  src: modding community (Buffout 4 PDB)
+template <class T>
+class hkArray {
+public:
+    enum { DONT_DEALLOCATE_FLAG = 0x80000000 };
+
+    hkArray() : m_data(0), m_size(0), m_capacityAndFlags(DONT_DEALLOCATE_FLAG) {}
+
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+// An hkArray whose first block comes from the thread's stack allocator.  src: modding community (Buffout 4 PDB)
+template <class T>
+class hkLocalArray : public hkArray<T> {
+public:
+    hkLocalArray(int capacity);
+
+    T* m_localMemory;
+    int m_initialCapacity;
+};
+
+// Reserves room for capacity items on the thread's Havok stack.  src: modding community (Buffout 4 PDB)
+template <>
+hkLocalArray<hkSurfaceConstraintInteraction>::hkLocalArray(int capacity)
+{
+    m_initialCapacity = capacity;
+    m_data = capacity ? hkAllocateStack<hkSurfaceConstraintInteraction>(capacity) : 0;
+    m_localMemory = m_data;
+    m_capacityAndFlags = capacity | DONT_DEALLOCATE_FLAG;
+}
+}   // namespace ns_hkLocalArray_hkSurfaceConstraintInteraction_ctor
+
+// @f4 0x141a6fa50
+namespace ns_hkArray_hknpCharacterProxyListener_hkContainerHeapAllocator_dtor {
+struct PhysicsArrayStorage {
+    void* data;
+    int32_t size;
+    int32_t capacityAndFlags;
+};
+typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
+extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
+
+// src: REASONED; Frees owned physics array storage and resets the header.
+void hkArray_hknpCharacterProxyListener_hkContainerHeapAllocator_dtor(PhysicsArrayStorage* array) {
+    const int32_t capacityAndFlags = array->capacityAndFlags;
+    array->size = 0;
+    if (capacityAndFlags >= 0) {
+        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->data, (capacityAndFlags & 0x3fffffffu) * 8);
+    }
+    array->data = nullptr;
+    array->capacityAndFlags = INT32_MIN;
+}
+}   // namespace ns_hkArray_hknpCharacterProxyListener_hkContainerHeapAllocator_dtor
+
+// @f4 0x141a6fab0
+namespace ns_hkArray_hknpCharacterProxy_Contact_hkContainerHeapAllocator_dtor {
+// Base interface of the Havok memory system; only the virtuals up to bufFree
+// matter for the array.  // src: PDB 1.10.155
+struct hkMemoryAllocator
+{
+	virtual ~hkMemoryAllocator();
+	virtual void* blockAlloc(int numBytes);
+	virtual void blockFree(void* p, int numBytes);
+	virtual void* bufAlloc(int& reqNumBytesInOut);
+	virtual void bufFree(void* p, int numBytes);
+};
+
+// Allocator that hands the request to the heap.  // src: PDB 1.10.155
+struct hkContainerHeapAllocator : hkMemoryAllocator
+{
+	static hkContainerHeapAllocator s_alloc;
+};
+
+// A character-proxy contact record; the buffer is freed in 64-byte blocks.
+// src: PDB 1.10.155
+struct CharacterProxyContact
+{
+	unsigned char m_pad[0x40];
+};
+
+// src: PDB 1.10.155
+struct CharacterProxyContactArray
+{
+	CharacterProxyContact* m_data;   // 0x00
+	int m_size;                      // 0x08
+	int m_capacityAndFlags;          // 0x0C, top two bits carry flags
+};
+
+extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
+
+// Destroys the array and returns its buffer to the heap.  A negative capacity
+// means the array still uses inplace storage, so only the bookkeeping is reset.
+// src: PDB 1.10.155  hkArray<hknpCharacterProxy::Contact,
+// hkContainerHeapAllocator>::~hkArray
+void hkArray_hknpCharacterProxy_Contact_hkContainerHeapAllocator_dtor(CharacterProxyContactArray* array)
+{
+	hkMemoryAllocator& allocator = hkContainerHeapAllocator_s_alloc;
+	int capacityAndFlags = array->m_capacityAndFlags;
+
+	array->m_size = 0;
+	if (capacityAndFlags >= 0)
+	{
+		allocator.bufFree(array->m_data, (capacityAndFlags & 0x3FFFFFFF) * 64);
+		array->m_data = nullptr;
+		array->m_capacityAndFlags = (int)0x80000000;
+	}
+	else
+	{
+		array->m_data = nullptr;
+		array->m_capacityAndFlags = (int)0x80000000;
+	}
+}
+}   // namespace ns_hkArray_hknpCharacterProxy_Contact_hkContainerHeapAllocator_dtor
+
+// @f4 0x141a6fb10
+namespace ns_hkArray_dtor_hknpCharacterProxyInternals {
+struct HeapAllocator
+{
+    virtual ~HeapAllocator();
+    virtual void* BlockAllocate(int32_t bytes);
+    virtual void BlockFree(void* memory, int32_t bytes);
+    virtual void* BufferAllocate(int32_t& bytes);
+    virtual void BufferFree(void* memory, int32_t bytes);
+};
+
+extern HeapAllocator hkContainerHeapAllocator_s_alloc;
+
+struct HavokArray
+{
+    void* elements;
+    int32_t count;
+    int32_t capacityAndFlags;
+
+    void hkArray_dtor_hknpCharacterProxyInternals();
+};
+
+void HavokArray::hkArray_dtor_hknpCharacterProxyInternals()
+{
+    const int32_t elementSize = 16;
+    const int32_t capacity = capacityAndFlags;
+    count = 0;
+    if (capacity >= 0)
+    {
+        HeapAllocator* heap = &hkContainerHeapAllocator_s_alloc;
+        heap->BufferFree(elements, (capacity & 0x3fffffff) * elementSize);
+    }
+    elements = 0;
+    capacityAndFlags = INT32_MIN;
+}
+}   // namespace ns_hkArray_dtor_hknpCharacterProxyInternals
+
+// @f4 0x141a6fb70
+namespace ns_hkArray_hknpCharacterProxy_TriggerShape_hkContainerHeapAllocator_dtor {
+struct hkMemoryAllocator {
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* p, int numBytes);
+    virtual void* bufAlloc(int& reqNumBytesInOut);
+    virtual void bufFree(void* p, int numBytes);
+};
+extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
+
+struct hkArray48 {
+    void* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
+};
+
+void hkArray_hknpCharacterProxy_TriggerShape_hkContainerHeapAllocator_dtor(hkArray48* self) {
+    self->m_size = 0;
+    if (self->m_capacityAndFlags >= 0) {
+        hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
+        alloc->bufFree(self->m_data, (self->m_capacityAndFlags & 0x3fffffff) * 12);
+    }
+    self->m_data = 0;
+    self->m_capacityAndFlags = 0x80000000;
+}
+}   // namespace ns_hkArray_hknpCharacterProxy_TriggerShape_hkContainerHeapAllocator_dtor
+
+// @f4 0x141a6fbd0
+namespace ns_hkArray_hkSurfaceConstraintInfo_hkContainerHeapAllocator_dtor {
+// The global Havok memory allocator singleton: RTTI ??_R0?AVhkMemoryAllocator@@@8 at 0x14382a4e0,
+// vtable ??_7hkMemoryAllocator@@6B@ at 0x142dbce88.  src: RTTI in the executable.
+struct AllocVTable {
+    void* rtti;                                     // +0x00
+    void* (*BlockAlloc)(void*, int);                // +0x08
+    void (*BlockFree)(void*, void*, int);           // +0x10
+    void* (*BufAlloc)(void*, int);                  // +0x18
+    void (*BufFree)(void*, void*, int);             // +0x20
+};
+
+struct AllocObject {
+    AllocVTable* vtable;                            // +0x00
+};
+
+extern AllocObject hkContainerHeapAllocator_s_alloc;
+
+// An array whose backing block is released in units of 64-byte items.  src: layout read from the call site.
+struct Target {
+    void* data;          // +0x00
+    uint32_t size;       // +0x08
+    int32_t capacity;    // +0x0c, high bit set means the block is not owned
+};
+
+void hkArray_hkSurfaceConstraintInfo_hkContainerHeapAllocator_dtor(Target* self) {
+    int32_t cap = self->capacity;
+    self->size = 0;
+    if (cap >= 0) {
+        hkContainerHeapAllocator_s_alloc.vtable->BufFree(&hkContainerHeapAllocator_s_alloc, self->data, (cap & 0x3fffffff) * 64);
+    }
+    self->data = nullptr;
+    self->capacity = 0x80000000;
+}
+}   // namespace ns_hkArray_hkSurfaceConstraintInfo_hkContainerHeapAllocator_dtor
+
+// @f4 0x141a6fc30
+namespace ns_hkArray_hkSurfaceConstraintInteraction_hkContainerHeapAllocator_dtor {
+// The Havok container heap allocator; slot 4 frees a buffer.
+struct HeapAllocator {
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void BufFree(void* buffer, int32_t bytes);
+};
+// The allocator instance (hkContainerHeapAllocator::s_alloc).
+extern char hkContainerHeapAllocator_s_alloc[];
+
+// A 16-byte element.
+struct LocalItem {
+    float v[4];
+};
+
+// hkArray<Item>: data, size, capacity (top bit = buffer not owned).
+struct HavokArray {
+    LocalItem* data;  // 00
+    int32_t size;         // 08
+    int32_t capacity;     // 0C
+
+    void hkArray_hkSurfaceConstraintInteraction_hkContainerHeapAllocator_dtor();
+};
+
+// hkArray::clearAndDeallocate.
+void HavokArray::hkArray_hkSurfaceConstraintInteraction_hkContainerHeapAllocator_dtor()
+{
+    size = 0;
+    if (capacity >= 0)
+    {
+        reinterpret_cast<HeapAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(LocalItem)));
+    }
+    data = NULL;
+    capacity = static_cast<int32_t>(0x80000000);
+}
+}   // namespace ns_hkArray_hkSurfaceConstraintInteraction_hkContainerHeapAllocator_dtor
+
+// @f4 0x141a6fcf0
+namespace ns_hkInplaceArray_dtor_hknpCharacterProxyInternals {
+// The Havok container heap allocator; slot 4 frees a buffer.
+struct HeapAllocator {
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void BufFree(void* buffer, int32_t bytes);
+};
+// The allocator instance (hkContainerHeapAllocator::s_alloc).
+extern char hkContainerHeapAllocator_s_alloc[];
+
+// A 16-byte element.
+struct LocalItem {
+    float v[4];
+};
+
+// hkArray<Item>: data, size, capacity (top bit = buffer not owned).
+struct HavokArray {
+    LocalItem* data;  // 00
+    int32_t size;         // 08
+    int32_t capacity;     // 0C
+
+    void hkInplaceArray_dtor_hknpCharacterProxyInternals();
+};
+
+// hkArray::clearAndDeallocate.
+void HavokArray::hkInplaceArray_dtor_hknpCharacterProxyInternals()
+{
+    size = 0;
+    if (capacity >= 0)
+    {
+        reinterpret_cast<HeapAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(LocalItem)));
+    }
+    data = NULL;
+    capacity = static_cast<int32_t>(0x80000000);
+}
+}   // namespace ns_hkInplaceArray_dtor_hknpCharacterProxyInternals
+
+// @f4 0x141a6fd50
+namespace ns_hkLocalArray_hknpCharacterProxy_TriggerShape_dtor {
+// src: Havok (hkLocalArray<T>::~hkLocalArray): returns the local buffer to the thread's LIFO allocator (hkDeallocateStack; frees in place when it is the
+// in place when it is the last block of the slab, otherwise hkLifoAllocator::slowBlockFree, hkLifoAllocator_slowBlockFree), then
+// the hkArray base frees heap storage through hkContainerHeapAllocator::s_alloc (hkContainerHeapAllocator_s_alloc).
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIndex);
+
+extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot of the thread's router)
+
+// src: Havok (hkLifoAllocator)
+class hkLifoAllocator
+{
+public:
+    void fastBlockFree(void* p, int numBytesIn)
+    {
+        int numBytes = (numBytesIn + 15) & ~15;
+        if (numBytesIn <= m_slabSize && (char*)p + numBytes == m_cur && m_firstNonLifoEnd != p)
+            m_cur = p;
+        else
+            hkLifoAllocator_slowBlockFree(p, numBytes);
+    }
+
+    void hkLifoAllocator_slowBlockFree(void* p, int numBytes) throw();   // hkLifoAllocator::slowBlockFree
+
+    void* m_vtable;              // 00
+    void* m_impl;                // 08
+    int m_slabSize;              // 10
+    void* m_cur;                 // 18
+    void* m_end;                 // 20
+    void* m_firstNonLifoEnd;     // 28
+};
+
+// src: Havok (hkMemoryRouter, one per thread, found through a TLS slot; its LIFO stack comes first)
+class hkMemoryRouter
+{
+public:
+    static hkMemoryRouter& getInstance() { return *(hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter); }
+    hkLifoAllocator& stack() { return m_stack; }
+
+    hkLifoAllocator m_stack;   // 00
+};
+
+template <class T>
+void LocalHkDeallocateStack(T* p, int n)
+{
+    hkMemoryRouter::getInstance().stack().fastBlockFree(p, (n * (int)sizeof(T) + 127) & ~127);
+}
+
+// src: Havok (hkMemoryAllocator)
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* p, int numBytes);
+    virtual void* bufAlloc(int& reqNumBytesInOut);
+    virtual void bufFree(void* p, int numBytes);   // slot 4
+};
+
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
+
+struct Element
+{
+    char data[0xc];
+};
+
+// src: Havok (hkArrayBase<T> / hkArray<T, hkContainerHeapAllocator>)
+template <class T>
+class LocalHkArray
+{
+public:
+    enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
+
+    ~LocalHkArray() { _clearAndDeallocate(hkContainerHeapAllocator_s_alloc); }
+
+    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
+    void clear() { m_size = 0; }
+
+    void _clearAndDeallocate(hkMemoryAllocator& alloc)
+    {
+        clear();
+        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
+            alloc.bufFree(m_data, getCapacity() * (int)sizeof(T));
+        m_data = 0;
+        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
+    }
+
+    T* m_data;                 // 00
+    int m_size;                // 08
+    int m_capacityAndFlags;    // 0c
+};
+
+// src: Havok (hkLocalArray<T>: an hkArray whose first buffer comes from the thread's LIFO allocator)
+template <class T>
+class LocalHkLocalArray : public LocalHkArray<T>
+{
+public:
+    ~LocalHkLocalArray()
+    {
+        if (m_localMemory == this->m_data)
+            this->m_size = 0;
+        LocalHkDeallocateStack(m_localMemory, m_initialCapacity);
+    }
+
+    T* m_localMemory;          // 10
+    int m_initialCapacity;     // 18
+};
+
+template class LocalHkLocalArray<Element>;
+}   // namespace ns_hkLocalArray_hknpCharacterProxy_TriggerShape_dtor
+
+// @f4 0x141a6ff90
+namespace ns_hknpCharacterProxyInternals_QueryCollector_dtor {
+class Allocator {
+public:
+    virtual void unk00();
+    virtual void unk08();
+    virtual void unk10();
+    virtual void unk18();
+    virtual void unk20(void* block, uint32_t bytes);
+};
+
+extern Allocator hkContainerHeapAllocator_s_alloc;
+extern const void* const hkBaseObject_vftable[];
+
+
+struct PairBuffer {
+    const void* const* vtable;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    void* data;
+    uint32_t unk28;
+    int32_t count;
+};
+
+void hknpCharacterProxyInternals_QueryCollector_dtor(PairBuffer* buffer)
+{
+    int32_t count = buffer->count;
+    buffer->unk28 = 0;
+    if (count >= 0)
+    {
+        uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 16;
+        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        allocator->unk20(buffer->data, bytes);
+    }
+    buffer->data = 0;
+    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->vtable = hkBaseObject_vftable;
+}
+}   // namespace ns_hknpCharacterProxyInternals_QueryCollector_dtor
+
+// @f4 0x141a6fff0
+namespace ns_hkSignal1_MemberSlot_operator_new_hknpCharacterProxy {
+// Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
+// hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
+// code needs; offsets as in the x64 build.
+typedef unsigned char hkUint8;
+typedef unsigned short hkUint16;
+typedef unsigned int hkUint32;
+typedef unsigned long long hkUlong;
+typedef unsigned long long hk_size_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+template<typename T>
+class hkThreadLocalData
+{
+public:
+    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
+    unsigned long m_slotID;
+};
+
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void blockFree(void* p, int numBytes) = 0;
+};
+
+template<typename T> class hkThreadLocalData;
+class hkMemoryRouter;
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
+
+class hkMemoryRouter
+{
+public:
+    typedef hkMemoryAllocator Allocator;
+    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
+    Allocator& heap() { return *m_heap; }
+protected:
+    char m_stack[0x50];         // hkLifoAllocator
+    Allocator* m_temp;          // +0x50
+    Allocator* m_heap;          // +0x58
+    Allocator* m_debug;
+    Allocator* m_solver;
+    void* m_userData;
+    hkUint32 m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
+};
+
+// operator new of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
+void* hkSignal1_MemberSlot_operator_new_hknpCharacterProxy()
+{
+    return hkMemoryRouter::getInstance().heap().blockAlloc(0x20);
+}
+}   // namespace ns_hkSignal1_MemberSlot_operator_new_hknpCharacterProxy
 
 // @f4 0x141a70030
 namespace ns_hkSignal1_MemberSlot_operator_delete_hknpCharacterProxy {
@@ -879,7 +3933,7 @@ struct Element
 
 // src: Havok (hkArrayBase<T>)
 template <class T>
-class hkArrayBase141a70780
+class LocalHkArrayBase
 {
 public:
     int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
@@ -894,7 +3948,7 @@ public:
 hkResult hkArrayUtil_reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
 
 template <class T>
-void hkArrayBase141a70780<T>::_setSize(hkMemoryAllocator& alloc, int n)
+void LocalHkArrayBase<T>::_setSize(hkMemoryAllocator& alloc, int n)
 {
     if (getCapacity() < n) {
         int capacity2 = 2 * getCapacity();
@@ -904,7 +3958,7 @@ void hkArrayBase141a70780<T>::_setSize(hkMemoryAllocator& alloc, int n)
     m_size = n;
 }
 
-template class hkArrayBase141a70780<Element>;
+template class LocalHkArrayBase<Element>;
 }   // namespace ns_hkArrayBase_hkSurfaceConstraintInfo_setSize
 
 // @f4 0x141a707e0
@@ -1058,7 +4112,7 @@ void Object::hkArrayBase_hkSurfaceConstraintInteraction_clear()
 }   // namespace ns_hkArrayBase_hkSurfaceConstraintInteraction_clear
 
 // @f4 0x141a708d0
-namespace ns_hkArray_clearAndDeallocate_hknpCharacterProxy {
+namespace ns_hkArray_clearAndDeallocate_hknpCharacterProxyListener {
 struct PhysicsArrayStorage {
     void* data;
     int32_t size;
@@ -1068,7 +4122,7 @@ typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
 extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
 
 // src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_clearAndDeallocate_hknpCharacterProxy(PhysicsArrayStorage* array) {
+void hkArray_clearAndDeallocate_hknpCharacterProxyListener(PhysicsArrayStorage* array) {
     const int32_t capacityAndFlags = array->capacityAndFlags;
     array->size = 0;
     if (capacityAndFlags >= 0) {
@@ -1077,10 +4131,10 @@ void hkArray_clearAndDeallocate_hknpCharacterProxy(PhysicsArrayStorage* array) {
     array->data = nullptr;
     array->capacityAndFlags = INT32_MIN;
 }
-}   // namespace ns_hkArray_clearAndDeallocate_hknpCharacterProxy
+}   // namespace ns_hkArray_clearAndDeallocate_hknpCharacterProxyListener
 
 // @f4 0x141a70930
-namespace ns_hkArray_clearAndDeallocate_hknpCharacterProxy_2 {
+namespace ns_hkArray_clearAndDeallocate_Contact {
 struct PhysicsArrayStorage {
     void* data;
     int32_t size;
@@ -1090,7 +4144,7 @@ typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
 extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
 
 // src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_clearAndDeallocate_hknpCharacterProxy_2(PhysicsArrayStorage* array) {
+void hkArray_clearAndDeallocate_Contact(PhysicsArrayStorage* array) {
     const int32_t capacityAndFlags = array->capacityAndFlags;
     array->size = 0;
     if (capacityAndFlags >= 0) {
@@ -1099,10 +4153,10 @@ void hkArray_clearAndDeallocate_hknpCharacterProxy_2(PhysicsArrayStorage* array)
     array->data = nullptr;
     array->capacityAndFlags = INT32_MIN;
 }
-}   // namespace ns_hkArray_clearAndDeallocate_hknpCharacterProxy_2
+}   // namespace ns_hkArray_clearAndDeallocate_Contact
 
 // @f4 0x141a70990
-namespace ns_hkArray_clearAndDeallocate_hknpCharacterProxy_3 {
+namespace ns_hkArray_clearAndDeallocate_hknpCharacterProxyInternals {
 // The Havok container heap allocator; slot 4 frees a buffer.
 struct HeapAllocator {
     virtual void Slot0();
@@ -1115,34 +4169,34 @@ struct HeapAllocator {
 extern char hkContainerHeapAllocator_s_alloc[];
 
 // A 16-byte element.
-struct Item141a70990 {
+struct LocalItem {
     float v[4];
 };
 
 // hkArray<Item>: data, size, capacity (top bit = buffer not owned).
 struct HavokArray {
-    Item141a70990* data;  // 00
+    LocalItem* data;  // 00
     int32_t size;         // 08
     int32_t capacity;     // 0C
 
-    void hkArray_clearAndDeallocate_hknpCharacterProxy_3();
+    void hkArray_clearAndDeallocate_hknpCharacterProxyInternals();
 };
 
 // hkArray::clearAndDeallocate.
-void HavokArray::hkArray_clearAndDeallocate_hknpCharacterProxy_3()
+void HavokArray::hkArray_clearAndDeallocate_hknpCharacterProxyInternals()
 {
     size = 0;
     if (capacity >= 0)
     {
-        reinterpret_cast<HeapAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(Item141a70990)));
+        reinterpret_cast<HeapAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(LocalItem)));
     }
     data = NULL;
     capacity = static_cast<int32_t>(0x80000000);
 }
-}   // namespace ns_hkArray_clearAndDeallocate_hknpCharacterProxy_3
+}   // namespace ns_hkArray_clearAndDeallocate_hknpCharacterProxyInternals
 
 // @f4 0x141a709f0
-namespace ns_hkArray_clearAndDeallocate_hknpCharacterProxy_4 {
+namespace ns_hkArray_clearAndDeallocate_TriggerShape {
 struct hkMemoryAllocator {
     virtual ~hkMemoryAllocator();
     virtual void* blockAlloc(int numBytes);
@@ -1158,7 +4212,7 @@ struct hkArray48 {
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_clearAndDeallocate_hknpCharacterProxy_4(hkArray48* self) {
+void hkArray_clearAndDeallocate_TriggerShape(hkArray48* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
@@ -1167,10 +4221,10 @@ void hkArray_clearAndDeallocate_hknpCharacterProxy_4(hkArray48* self) {
     self->m_data = 0;
     self->m_capacityAndFlags = 0x80000000;
 }
-}   // namespace ns_hkArray_clearAndDeallocate_hknpCharacterProxy_4
+}   // namespace ns_hkArray_clearAndDeallocate_TriggerShape
 
 // @f4 0x141a70a50
-namespace ns_hkArray_clearAndDeallocate_hknpCharacterProxy_5 {
+namespace ns_hkArray_clearAndDeallocate_hkSurfaceConstraintInfo {
 struct PhysicsArrayStorage {
     void* data;
     int32_t size;
@@ -1180,7 +4234,7 @@ typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
 extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
 
 // src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_clearAndDeallocate_hknpCharacterProxy_5(PhysicsArrayStorage* array) {
+void hkArray_clearAndDeallocate_hkSurfaceConstraintInfo(PhysicsArrayStorage* array) {
     const int32_t capacityAndFlags = array->capacityAndFlags;
     array->size = 0;
     if (capacityAndFlags >= 0) {
@@ -1189,10 +4243,10 @@ void hkArray_clearAndDeallocate_hknpCharacterProxy_5(PhysicsArrayStorage* array)
     array->data = nullptr;
     array->capacityAndFlags = INT32_MIN;
 }
-}   // namespace ns_hkArray_clearAndDeallocate_hknpCharacterProxy_5
+}   // namespace ns_hkArray_clearAndDeallocate_hkSurfaceConstraintInfo
 
 // @f4 0x141a70ab0
-namespace ns_hkArray_clearAndDeallocate_hknpCharacterProxy_6 {
+namespace ns_hkArray_clearAndDeallocate_hkSurfaceConstraintInteraction {
 struct PhysicsArrayStorage {
     void* data;
     int32_t size;
@@ -1202,7 +4256,7 @@ typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
 extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
 
 // src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_clearAndDeallocate_hknpCharacterProxy_6(PhysicsArrayStorage* array) {
+void hkArray_clearAndDeallocate_hkSurfaceConstraintInteraction(PhysicsArrayStorage* array) {
     const int32_t capacityAndFlags = array->capacityAndFlags;
     array->size = 0;
     if (capacityAndFlags >= 0) {
@@ -1211,7 +4265,7 @@ void hkArray_clearAndDeallocate_hknpCharacterProxy_6(PhysicsArrayStorage* array)
     array->data = nullptr;
     array->capacityAndFlags = INT32_MIN;
 }
-}   // namespace ns_hkArray_clearAndDeallocate_hknpCharacterProxy_6
+}   // namespace ns_hkArray_clearAndDeallocate_hkSurfaceConstraintInteraction
 
 // @f4 0x141a70b10
 namespace ns_hkArray_expandOne_hknpCharacterProxy {
@@ -1254,18 +4308,18 @@ TransformRows* TransformArray::hkArray_expandOne_hknpCharacterProxy()
 }   // namespace ns_hkArray_expandOne_hknpCharacterProxy
 
 // @f4 0x141a70b60
-namespace ns_hkArray_expandOne_hknpCharacterProxy_2 {
+namespace ns_hkArray_expandOne_hknpCharacterProxyInternals {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 extern "C" void hkArrayUtil_reserveMore(const void** alloc, void* arr, int elemSize);
 struct Elem16 { uint64_t a, b; };
 struct hkArray16 { Elem16* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
-Elem16* hkArray_expandOne_hknpCharacterProxy_2(hkArray16* self) {
+Elem16* hkArray_expandOne_hknpCharacterProxyInternals(hkArray16* self) {
     if (self->m_size == (self->m_capacityAndFlags & 0x3fffffff)) {
         hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, self, (int)sizeof(Elem16));
     }
     return &self->m_data[self->m_size++];
 }
-}   // namespace ns_hkArray_expandOne_hknpCharacterProxy_2
+}   // namespace ns_hkArray_expandOne_hknpCharacterProxyInternals
 
 // @f4 0x141a70cf0
 namespace ns_hkSignal1_MemberSlot_matchMethod_hknpCharacterProxy {
@@ -1333,7 +4387,7 @@ void MatrixArray::hkArray_hknpCharacterProxy_Contact_hkContainerHeapAllocator_pu
 }   // namespace ns_hkArray_hknpCharacterProxy_Contact_hkContainerHeapAllocator_pushBack
 
 // @f4 0x141a70d80
-namespace ns_hkArray_pushBack_hknpCharacterProxy_TriggerShape {
+namespace ns_hkArray_pushBack_hknpCharacterProxy {
 // One 12-byte stored element.  src: reasoned name
 struct Element
 {
@@ -1358,7 +4412,7 @@ extern "C" void hkArrayUtil_reserveMore(void* allocator, void* array, uint32_t e
 extern "C" char hkContainerHeapAllocator_s_alloc[];
 
 // Appends one element to the array.  src: reasoned name
-void hkArray_pushBack_hknpCharacterProxy_TriggerShape(Array* self, const Element* value)
+void hkArray_pushBack_hknpCharacterProxy(Array* self, const Element* value)
 {
     if (self->count == (self->capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, self, 0xc);
@@ -1372,7 +4426,7 @@ void hkArray_pushBack_hknpCharacterProxy_TriggerShape(Array* self, const Element
     }
     ++self->count;
 }
-}   // namespace ns_hkArray_pushBack_hknpCharacterProxy_TriggerShape
+}   // namespace ns_hkArray_pushBack_hknpCharacterProxy
 
 // @f4 0x141a70e40
 namespace ns_hkArray_reserve_hknpCharacterProxy {

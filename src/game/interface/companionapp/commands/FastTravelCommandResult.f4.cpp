@@ -8,7 +8,7 @@ namespace ns_FastTravelCommandResult_ctor {
 // FastTravelCommandResult::FastTravelCommandResult(unsigned int, bool, bool, const BSStringT<char,-1,...>&)
 // (Game/Interface/CompanionApp/Commands/FastTravelCommandResult.cpp).
 
-extern const char string_2[];   // ""
+extern const char str_empty[];   // ""
 
 // src: PC_PDB_2019 (DynamicMemoryManagementPol<T,N>, the string's allocation policy)
 template <class T, int N>
@@ -23,7 +23,7 @@ class BSStringT : public Pol<T, N>
 public:
     BSStringT(const BSStringT& other) : pString(0), sLen(0), sMaxLen(0) { Set(other.c_str()); }
 
-    const T* c_str() const { return pString ? pString : string_2; }
+    const T* c_str() const { return pString ? pString : str_empty; }
     bool Set(const T* string, uint64_t maxLength = 0);
 
     T* pString;         // 00

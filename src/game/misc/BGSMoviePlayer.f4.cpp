@@ -41,8 +41,8 @@ class AutoMemContext
 {
 public:
     // src: PC_PDB_2019 0x1400078e0
-    AutoMemContext(MEM_CONTEXT context, bool, const char*, int) : previous(static_cast<MEM_CONTEXT>(etMemContextS_2)) { etMemContextS_2 = context; }
-    ~AutoMemContext() { etMemContextS_2 = previous; }
+    AutoMemContext(MEM_CONTEXT context, bool, const char*, int) : previous(static_cast<MEM_CONTEXT>(etMemContextS)) { etMemContextS = context; }
+    ~AutoMemContext() { etMemContextS = previous; }
 
     MEM_CONTEXT previous;
 };
@@ -152,13 +152,13 @@ public:
 };
 
 // The single movie player instance.
-extern BGSMoviePlayer* pMoviePlayer_2;
+extern BGSMoviePlayer* pMoviePlayer;
 
 // src: PC_PDB_2019 0x140d1d310
 void BGSMoviePlayer::Create()
 {
     AutoMemContext memContext(MC_MOVIE_PLAYER, false, 0, 0);
-    pMoviePlayer_2 = new (MemoryManager::Instance().Allocate(sizeof(BGSMoviePlayer), 0, false)) BGSMoviePlayer();
+    pMoviePlayer = new (MemoryManager::Instance().Allocate(sizeof(BGSMoviePlayer), 0, false)) BGSMoviePlayer();
 }
 }   // namespace ns_BGSMoviePlayer_Create
 

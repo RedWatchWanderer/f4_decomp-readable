@@ -19,18 +19,18 @@ enum MEM_CONTEXT
 // src: reasoned (the UI system's allocations)
 };
 
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;   // the thread's memory context
+extern __declspec(thread) MEM_CONTEXT etMemContextS;   // the thread's memory context
 
 // Files the thread's allocations under one memory context while it lives.  src: PC_PDB_2019 0x1400078e0
 class AutoMemContext
 {
 public:
     AutoMemContext(MEM_CONTEXT eContext, bool bUnknown, const char* pFile, int iLine)
-        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS_2))
+        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS))
     {
-        etMemContextS_2 = eContext;
+        etMemContextS = eContext;
     }
-    ~AutoMemContext() { etMemContextS_2 = eOldContext; }
+    ~AutoMemContext() { etMemContextS = eOldContext; }
 
     MEM_CONTEXT eOldContext;
 };
@@ -359,21 +359,21 @@ public:
     unsigned int uiMenuMode;
 };
 
-extern UI* BSTSingletonSDMBase_pinstanceS_26;   // BSTSingletonSDM<UI>::pinstanceS
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;   // BSTSingletonSDM<UI>::pinstanceS
 
 inline UI& QUIInstance()
 {
-    return *BSTSingletonSDMBase_pinstanceS_26;
+    return *BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 }
 
 class UIMessageQueue;
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;   // BSTSingletonSDM<UIMessageQueue>::pinstanceS
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;   // BSTSingletonSDM<UIMessageQueue>::pinstanceS
 
 class UIMessageQueue : public BSTSingletonSDM<UIMessageQueue, BSTSingletonSDMOpStaticBuffer>
 {
 public:
     void AddMessage(const BSFixedString& arMenu, UI_MESSAGE_TYPE aeType);   // 0x14204cb90
-    static UIMessageQueue& QInstance() { return *BSTSingletonSDMBase_pinstanceS_35; }
+    static UIMessageQueue& QInstance() { return *BSTSingletonSDMBase_pinstanceS_UIMessageQueue; }
 };
 
 class HUDModeType;

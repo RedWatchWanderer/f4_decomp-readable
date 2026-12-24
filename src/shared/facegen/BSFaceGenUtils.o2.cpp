@@ -1,166 +1,148 @@
 // Functions of shared/facegen/BSFaceGenUtils in the original source (src: PDB 1.10.155).
-#define BSTARRAYHEAP_SPECIAL_MEMBERS
-#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSScrapArray.h"
 #include "BSTArray.h"
+#include "NiRefObject.h"
+#include "TESForm.h"
 #include "BSFixedString.h"
+#include <string.h>
 #include <stdint.h>
+#include "MemoryManager.h"
+#include <vector>
+#include <intrin.h>
+#include <new>
+#include "BSSpinLock.h"
+#include "NiExtraData.h"
+#include <stdexcept>
 
-// @f4 0x1406905e0
-#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_lambda_320eee73_operator_call {
-#define BSTARRAYHEAP_SPECIAL_MEMBERS
-#define BSTARRAY_SPECIAL_MEMBERS
+// @f4 0x140691190
+namespace ns_AllocateSufficient_BGSHeadPart_BSScrapArrayAllocator {
+struct BGSHeadPart;  // BGSHeadPart
+class ScrapHeap;
 
+// BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
+void BSTArrayBase_SetAllocSize(BSTArrayBase& array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
 
-// src: PDB 1.10.155 (class, member, method, enumeration and template names, layouts of the stand-ins)
-namespace BSContainer
+// BSTArray<BGSHeadPart*, BSScrapArrayAllocator>
+struct BGSHeadPartPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
+
+};
+
+// Grows the block so that count more items fit.  src: modding community (Buffout 4 PDB)
+void AllocateSufficient(BGSHeadPartPtrArrayScrap& array, uint32_t count)
 {
-	enum ForEachResult
-	{
-		Stop = 0,
-		Continue = 1,
-		SkipChildren = 2
-	};
+    uint32_t needed = array.size + count;
+    if (needed > array.capacity) {
+        BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(&array);
+        BSTArrayBase_SetAllocSize(array, allocator, array.capacity, needed, sizeof(BGSHeadPart*));
+    }
 }
+}   // namespace ns_AllocateSufficient_BGSHeadPart_BSScrapArrayAllocator
 
-enum SEX
-{
-	SEX_NONE = -1,
-	SEX_MALE = 0,
-	SEX_FEMALE = 1,
-	SEX_COUNT = 2
+// @f4 0x140692f00
+namespace ns_BSFaceGenUtils_CopyOutHeadParts_ctor {
+// The scrap allocator the array uses; only the type name matters here.
+class BSScrapArrayAllocator {
 };
 
-// src: PDB 1.10.155 (class, member and method names)
-template <class T>
-class BSTArrayConstIterator
-{
-public:
-	bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-	const T& operator*() const { return *pCurrent; }
-	BSTArrayConstIterator& operator++()
-	{
-		++pCurrent;
-		return *this;
-	}
-
-protected:
-	BSTArrayConstIterator(const T* apItem) : pCurrent(apItem) {}
-	template <class TElement, class TAllocator>
-	friend class BSTArray;
-
-	const T* pCurrent;
+// A dynamic array with the scrap allocator: data at 0, capacity at 0x10 and
+// the shared size bookkeeping at 0x18.
+struct ScrapArray {
+    void* data;         // 0x00
+    uint64_t data08;    // 0x08
+    uint32_t capacity;  // 0x10
+    uint32_t data14;    // 0x14
+    BSTArrayBase base;  // 0x18
 };
 
-// src: PDB 1.10.155 (class template and its begin and end)
-template <class T, class TAllocator>
-class BSTArray : protected TAllocator, public BSTArrayBase
-{
-public:
-	BSTArrayConstIterator<T> begin() const { return BSTArrayConstIterator<T>(size == 0 ? 0 : static_cast<const T*>(this->QBuffer())); }
-	BSTArrayConstIterator<T> end() const
-	{
-		return BSTArrayConstIterator<T>(size == 0 ? 0 : static_cast<const T*>(this->QBuffer()) + size);
-	}
+// The holder whose first field remembers the array.
+struct Holder {
+    void* field00;  // 0x00
 };
 
-struct BGSCharacterMorphSliderDummy;
+void BSTArrayBase_SetAllocSize(BSTArrayBase* self, BSTArrayBase::IAllocatorFunctor* functor,
+                   uint32_t capacity, uint32_t needed, uint32_t itemSize);
 
-namespace BGSCharacterMorph
+Holder* BSFaceGenUtils_CopyOutHeadParts_ctor(Holder* self, ScrapArray* array, uint32_t extra)
 {
-	struct Preset;
+    self->field00 = array;
 
-	// src: PDB 1.10.155 (class, members and the equality)
-	struct Slider
-	{
-		bool operator==(const Slider& arOther) const
-		{
-			return pMorphNamesA[0].pData == arOther.pMorphNamesA[0].pData && pMorphNamesA[1].pData == arOther.pMorphNamesA[1].pData;
-		}
-
-		BSFixedString pMorphNamesA[2];
-		const unsigned int uiUniqueID;
-	};
-
-	// src: PDB 1.10.155 (class and members)
-	struct Group
-	{
-		BSFixedString Name;
-		BSTArray<Preset, BSTArrayHeapAllocator> PresetsA;
-		BSTArray<unsigned int, BSTArrayHeapAllocator> SlidersA;
-		unsigned short usPresetMaskID;
-		uint8_t unknown03A[0x6];
-	};
+    uint32_t needed = array->base.size + extra;
+    if (needed > array->capacity) {
+        BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor((BSScrapArrayAllocator*)array);
+        BSTArrayBase_SetAllocSize(&array->base, &functor, array->capacity, needed, 8);
+    }
+    return self;
 }
+}   // namespace ns_BSFaceGenUtils_CopyOutHeadParts_ctor
 
-class TESRace;
-class TESNPC;
-
-// src: PDB 1.10.155 (class and GetSex)
-class TESActorBase
-{
+// @f4 0x140693640
+namespace ns_BSFaceGenUtils_CopyOutHeadParts_operator_call {
+// The heap block of a scrap array (memory from the thread's scrap heap).  src: RTTI (class key from
+// BSTArrayAllocatorFunctor<BSScrapArrayAllocator>)
+class BSScrapArrayAllocator {
 public:
-	SEX GetSex() const;
+    void* allocator;
+    void* data;
+    uint32_t capacity;
+
+    uint32_t GetCapacity() const { return capacity; }
 };
 
-// src: PDB 1.10.155 (class and the morph slider value methods)
-class TESNPC : public TESActorBase
-{
-public:
-	float GetMorphSliderValue(unsigned int auiSliderID) const;
-	void SetMorphSliderValue(unsigned int auiSliderID, float afValue);
+// A scrap array of pointers.
+struct PointerScrapArray : BSScrapArrayAllocator {
+    BSTArrayBase base;
+
+    uint32_t Push(void* a_item)
+    {
+        BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
+        uint32_t index = base.AddUninitialized(functor, GetCapacity(), sizeof(void*));
+        if (index != 0xFFFFFFFF)
+            new (&static_cast<void**>(data)[index]) void*(a_item);
+        return index;
+    }
 };
 
-// src: PDB 1.10.155 (class and the morph group and slider methods)
-class TESRace
-{
-public:
-	BGSCharacterMorph::Group* GetMorphGroup(SEX aeSex, const BSFixedString& arName, bool abMale);
-	// TESRace::GetMorphSlider (src: PDB 1.10.155): the shared map binds this address under its placeholder name
-	const BGSCharacterMorph::Slider* GetMorphSlider(unsigned int auiSliderID) const;
+// Something that collects pointers into a scrap array it does not own.
+struct PointerCollector {
+    PointerScrapArray* m_array;
+
+    uint32_t BSFaceGenUtils_CopyOutHeadParts_operator_call(void* a_item);
 };
 
-// The lambda of this function, written out as the closure the compiler generates (its captures and its call operator), because the checker binds only placeholders.
-// The function is BSFaceGenUtils::ApplyGeneticsToActor.
-// src: PDB 1.10.155 (the lambda type and its captures)
-class lambda_320eee73c544e869c5506fb460641dbc
+// Appends a_item to the collector's array (nothing is stored when the array could not grow); always returns 1, so
+// the caller goes on to the next item.
+uint32_t PointerCollector::BSFaceGenUtils_CopyOutHeadParts_operator_call(void* a_item)
 {
-public:
-	TESRace*& prace;
-	const TESNPC& arNPC1;
-	TESNPC& arFaceNPC;
-
-	BSContainer::ForEachResult operator()(const BGSCharacterMorph::Group* apGroup) const;
-};
-
-// src: PDB 1.10.155 0x1406905e0
-BSContainer::ForEachResult lambda_320eee73c544e869c5506fb460641dbc::operator()(const BGSCharacterMorph::Group* apGroup) const
-{
-	BGSCharacterMorph::Group* pMorphGroup = prace->GetMorphGroup(arNPC1.GetSex(), apGroup->Name, false);
-	if (pMorphGroup)
-	{
-		for (unsigned int uiSliderID : apGroup->SlidersA)
-		{
-			const BGSCharacterMorph::Slider* pSlider = prace->GetMorphSlider(uiSliderID);
-			float fValue = arNPC1.GetMorphSliderValue(uiSliderID);
-			bool bSetValue = true;
-			for (unsigned int uiMorphSliderID : pMorphGroup->SlidersA)
-			{
-				if (*pSlider == *prace->GetMorphSlider(uiMorphSliderID))
-				{
-					if (uiMorphSliderID != 0xffffffff)
-						bSetValue = false;
-					break;
-				}
-			}
-			if (bSetValue)
-				arFaceNPC.SetMorphSliderValue(uiSliderID, fValue);
-		}
-	}
-	return BSContainer::Continue;
+    m_array->Push(a_item);
+    return 1;
 }
-}   // namespace ns_lambda_320eee73_operator_call
-#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+}   // namespace ns_BSFaceGenUtils_CopyOutHeadParts_operator_call
+
+// @f4 0x140694300
+namespace ns_BSTArray_BGSHeadPart_BSScrapArrayAllocator_SetAllocSize {
+// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
+class BSScrapArrayAllocator {
+public:
+    void* allocator;
+    void* data;
+    uint32_t capacity;
+    uint32_t unknown014;
+};
+
+// An array: the allocator, then the count.  src: modding community (BSTArray layout)
+class Array : public BSScrapArrayAllocator, public BSTArrayBase {
+public:
+    void BSTArray_BGSHeadPart_BSScrapArrayAllocator_SetAllocSize(uint32_t count);
+};
+
+void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
+
+// Resizes to the count, growing through the allocator.
+void Array::BSTArray_BGSHeadPart_BSScrapArrayAllocator_SetAllocSize(uint32_t count)
+{
+    uint32_t oldCapacity = capacity;
+    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 8);
+}
+}   // namespace ns_BSTArray_BGSHeadPart_BSScrapArrayAllocator_SetAllocSize

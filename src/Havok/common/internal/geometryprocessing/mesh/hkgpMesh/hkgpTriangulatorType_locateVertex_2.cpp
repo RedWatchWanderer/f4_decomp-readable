@@ -72,16 +72,16 @@ typedef hkgpTriangulatorType<
     Base::SparseEdgeDataPolicy<EdgeData, Alloc>, -1, 4, 15, 0>
     Triangulator;
 
-extern const char string_1617[];
-extern Triangulator::Edge hkgpTopology_Edge_e_3;
-extern unsigned hkgpTopology_Edge_local_static_guard_3;
+extern const char str_Y_NightlyJobs_06_23_Mon_05_Source_Common_3[];
+extern Triangulator::Edge hkgpTopology_Edge_e_hkgpTriangulatorType;
+extern unsigned hkgpTopology_Edge_local_static_guard_hkgpTriangulatorType;
 static inline const Triangulator::Edge &nullEdge() {
-  if (!(hkgpTopology_Edge_local_static_guard_3 & 1)) {
-    hkgpTopology_Edge_local_static_guard_3 |= 1;
-    hkgpTopology_Edge_e_3.m_triangle = 0;
-    hkgpTopology_Edge_e_3.m_index = 0;
+  if (!(hkgpTopology_Edge_local_static_guard_hkgpTriangulatorType & 1)) {
+    hkgpTopology_Edge_local_static_guard_hkgpTriangulatorType |= 1;
+    hkgpTopology_Edge_e_hkgpTriangulatorType.m_triangle = 0;
+    hkgpTopology_Edge_e_hkgpTriangulatorType.m_index = 0;
   }
-  return hkgpTopology_Edge_e_3;
+  return hkgpTopology_Edge_e_hkgpTriangulatorType;
 }
 
 // src: PC_PDB_2019 0x141973130
@@ -145,7 +145,7 @@ Triangulator::Location Triangulator::locateVertex(int x, int y) const {
     char assertBuf[512];
     hkErrStream ostr(assertBuf, sizeof(assertBuf));
     ostr << "Cycle detected during point location";
-    if (hkError::messageError(0xb8c66b5f, assertBuf, string_1617, 938))
+    if (hkError::messageError(0xb8c66b5f, assertBuf, str_Y_NightlyJobs_06_23_Mon_05_Source_Common_3, 938))
       __debugbreak();
   }
   return Location(Location::FAILED, nullEdge());

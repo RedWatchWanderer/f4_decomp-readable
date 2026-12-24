@@ -125,7 +125,7 @@ struct Unknown_Compare {
 
 // ArrayQuickSortRecursive<BSTTuple<unsigned int,BGSKeyword const *>, lambda, BSScrapArrayAllocator>.
 // src: PC_PDB_2019 0x1402dc0a0
-void ArrayQuickSortRecursive_BGSSoundKeywordMapping(Unknown_TupleArray& arArray, const Unknown_Compare& arFunctor, uint32_t aiLowIndex, uint32_t aiHighIndex);
+void ArrayQuickSortRecursive_lambda_838ded05(Unknown_TupleArray& arArray, const Unknown_Compare& arFunctor, uint32_t aiLowIndex, uint32_t aiHighIndex);
 
 // BSTScatterTableBase<BSTScatterTableTraits<BGSKeyword*, ...> >.  src: PC_PDB_2019 (BSTScatterTable layout)
 class Unknown_ScatterTable {
@@ -133,7 +133,7 @@ public:
     uint32_t GetSize() const { return uiCapacity - uiFree; }
 
     // ForEachImpl<SetForEachConstShimFunctor<lambda> >.  src: PC_PDB_2019 0x1402dc450
-    void BSTScatterTableBase_ForEachImpl_BGSSoundKeywordMapping_2(const Unknown_Shim& aFunctor) const;
+    void BSTScatterTableBase_ForEachImpl_lambda_e2569c66(const Unknown_Shim& aFunctor) const;
 
     uint32_t uiPad00;
     uint32_t uiCapacity;
@@ -148,7 +148,7 @@ public:
 class Unknown_KeywordSet {
 public:
     template <class F>
-    void ForEach(const F& aFunctor) const { kTable.BSTScatterTableBase_ForEachImpl_BGSSoundKeywordMapping_2(Unknown_Shim(aFunctor)); }
+    void ForEach(const F& aFunctor) const { kTable.BSTScatterTableBase_ForEachImpl_lambda_e2569c66(Unknown_Shim(aFunctor)); }
 
     void* pHashPolicyPad;
     Unknown_ScatterTable kTable;
@@ -214,10 +214,10 @@ void BGSSoundKeywordMapping::GetSortedKeywordArray(BSScrapArray<const BGSKeyword
                 BSTArrayInternal::SwapElements(&kTupleArray.GetData()[0], &kTupleArray.GetData()[j], &kTemp, sizeof(Unknown_Tuple));
                 uint32_t uiPivot = j;
                 if (uiPivot > 0) {
-                    ArrayQuickSortRecursive_BGSSoundKeywordMapping(kTupleArray, kCompare, 0, uiPivot - 1);
+                    ArrayQuickSortRecursive_lambda_838ded05(kTupleArray, kCompare, 0, uiPivot - 1);
                 }
                 if (uiPivot < kTupleArray.size - 1) {
-                    ArrayQuickSortRecursive_BGSSoundKeywordMapping(kTupleArray, kCompare, uiPivot + 1, uiEnd);
+                    ArrayQuickSortRecursive_lambda_838ded05(kTupleArray, kCompare, uiPivot + 1, uiEnd);
                 }
             }
         }
@@ -503,7 +503,7 @@ struct BGSKeywordInitFunctor
     BSTSet<BGSKeyword*, BSTScatterTableDefaultHashPolicy<BGSKeyword*>>* pInitializedSet;
 };
 
-int lambda_40111c93_operator_call(BGSKeywordInitFunctor* a_functor, BGSKeyword* a_keyword);
+int BGSSoundKeywordMapping_lambda_40111c93_operator_call(BGSKeywordInitFunctor* a_functor, BGSKeyword* a_keyword);
 
 // Until InitItem resolves them, the sound descriptor fields hold the form id in place of the pointer
 static inline unsigned int GetPendingFormID(BGSSoundDescriptorForm* apForm)
@@ -548,7 +548,7 @@ void BGSSoundKeywordMapping::InitItemImpl()
             int iResult = 1;
             while (iter != iterEnd && iResult == 1)
             {
-                iResult = lambda_40111c93_operator_call(&functor, iter->key);
+                iResult = BGSSoundKeywordMapping_lambda_40111c93_operator_call(&functor, iter->key);
                 ++iter;
             }
         }
@@ -589,21 +589,21 @@ namespace ns_ConcreteObjectFormFactory_BGSSoundKeywordMapping_148_115_8_ctor {
 class BGSSoundKeywordMapping;  // src: RTTI
 
 // The base of every form factory: holds the factory's name.  src: RTTI (IFormFactory)
-class __declspec(novtable) IFormFactory_1402dd2f0 {
+class __declspec(novtable) LocalIFormFactory {
 public:
-    IFormFactory_1402dd2f0(const char* a_name) : name(a_name) {}
-    virtual ~IFormFactory_1402dd2f0();
+    LocalIFormFactory(const char* a_name) : name(a_name) {}
+    virtual ~LocalIFormFactory();
 
     const char* name;  // 08
 };
 
-void IFormFactory_RegisterFormFactory(uint8_t a_formType, IFormFactory_1402dd2f0* a_factory);  // registers the factory for a form type
+void IFormFactory_RegisterFormFactory(uint8_t a_formType, LocalIFormFactory* a_factory);  // registers the factory for a form type
 
 // The factory for one form class and its form type.  src: RTTI
 template <class T, uint32_t FORM_TYPE>
-class ConcreteFormFactory : public IFormFactory_1402dd2f0 {
+class ConcreteFormFactory : public LocalIFormFactory {
 public:
-    ConcreteFormFactory(const char* a_name) : IFormFactory_1402dd2f0(a_name) { IFormFactory_RegisterFormFactory(FORM_TYPE, this); }
+    ConcreteFormFactory(const char* a_name) : LocalIFormFactory(a_name) { IFormFactory_RegisterFormFactory(FORM_TYPE, this); }
     virtual ~ConcreteFormFactory();
 };
 

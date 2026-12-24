@@ -1,11 +1,295 @@
 // Functions of shared/ai/BGSProcedureRange in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "Actor.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSPathingLocation.h"
+#include <float.h>
+#include <intrin.h>
 #include "BSTArray.h"
 #include "NiPoint3.h"
-#include <intrin.h>
 #include <emmintrin.h>
 #include <new>
+#include "TESObjectREFR.h"
+#include <math.h>
 #include "MemoryManager.h"
+
+// @f4 0x140015280
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_BGSProcedureRange_DoGuidedRanging {
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+
+class BSPathingRequest;
+class BSPathingAvoidNodeArray;
+
+// The shared interfaces omit GetLinearVelocity and leave pathing slot 2 unnamed.
+struct ReferenceMethods {
+  void *beforeVelocity[172];
+  void (*GetLinearVelocity)(const TESObjectREFR *, NiPoint3 &);
+};
+struct MovementMethods {
+  void *beforePathingLocation[2];
+  void (*GetPathingLocation)(const IMovementState *, BSPathingLocation &);
+};
+
+// The actor is the implicit first argument of these calls.
+// The returned pointer is compared to the active request and released with it.
+extern bool Actor_GetCurrentPathingRequest(const Actor *, void *);
+extern bool Actor_DidPathingFail(const Actor *);
+extern float Actor_GetNormalizedAcceleration(const Actor *);
+extern float Actor_GetNormalizedDeceleration(const Actor *);
+extern float Actor_GetNormalizedAngleAcceleration(const Actor *);
+extern void Actor_BuildRequest_BSPathingLocation(Actor *, void *, BSPathingLocation &, float,
+                          BSPathingAvoidNodeArray *, bool);
+extern bool Actor_SetPathfindingGoal_BSTSmartPointer(Actor *, void *);
+
+struct BSNavmeshWaypoint {
+  NiPoint3 Position;
+  unsigned short usTriangleIndex;
+  unsigned int uiFlags;
+};
+
+// Both locations are constructed in place and destroyed in reverse order.
+extern void BSPathingLocation_ctor(BSPathingLocation *);
+extern void BSPathingLocation_ctor_NiPoint3(BSPathingLocation *, const NiPoint3 &, const BSPathingLocation &);
+extern void BSPathingLocation_dtor(BSPathingLocation *);
+struct PathLocation : BSPathingLocation {
+  PathLocation() { BSPathingLocation_ctor(this); }
+  PathLocation(const NiPoint3 &position, const BSPathingLocation &origin) {
+    BSPathingLocation_ctor_NiPoint3(this, position, origin);
+  }
+  ~PathLocation() { BSPathingLocation_dtor(this); }
+};
+
+class IMovementParameters : public BSIntrusiveRefCounted {
+public:
+  virtual ~IMovementParameters();
+  void IncRef() { _InterlockedIncrement(reinterpret_cast<long *>(&uiRefCount)); }
+  void DecRef() {
+    if (_InterlockedExchangeAdd(reinterpret_cast<long *>(&uiRefCount), -1) - 1 == 0)
+      delete this;
+  }
+};
+class MovementParameters : public IMovementParameters {
+public:
+  NiPoint3 MaxRotationSpeedMult;
+  float fMaxSpeed, fAcceleration, fDeceleration, fAngleAcceleration;
+};
+template <class T, template<class> class Policy = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer {
+public:
+  T *pObject;
+  BSTSmartPointer() : pObject(0) {}
+  BSTSmartPointer(T *p) : pObject(p) {
+    if (p)
+      p->IncRef();
+  }
+  ~BSTSmartPointer() {
+    T *obj = pObject;
+    if (obj)
+      obj->DecRef();
+  }
+  BSTSmartPointer &operator=(const BSTSmartPointer &p) {
+    T *old = pObject;
+    if (p.pObject != old) {
+      if (p.pObject)
+        p.pObject->IncRef();
+      pObject = p.pObject;
+      if (old)
+        old->DecRef();
+    }
+    return *this;
+  }
+  T *operator->() const { return pObject; }
+};
+class BSPathingRequest : public BSIntrusiveRefCounted {
+public:
+  virtual ~BSPathingRequest();
+  char pathingData[0x100 - 0xc];
+  BSTSmartPointer<IMovementParameters> spDefaultParameters;
+  char searchData[0x38];
+  void DecRef() {
+    if (_InterlockedDecrement(reinterpret_cast<long *>(&uiRefCount)) == 0)
+      delete this;
+  }
+};
+class PathingRequest : public BSPathingRequest {
+public:
+  PathingRequest();
+  static void *operator new(size_t);
+};
+extern void *operator_new(size_t);
+inline void *PathingRequest::operator new(size_t size) {
+  return operator_new(size);
+}
+
+class BSPathingSolution;
+class IProcedureTreeExecState {};
+class BGSProcedureRangeExecState : public IProcedureTreeExecState {
+public:
+  char execState[0x18];
+  BSPathingLocation CurrentTargetLocation;
+  char ValidWaypoints[0x18];
+  char InvalidWaypoints[0x18];
+  BSNavmeshWaypoint CurrentWaypoint;
+  char WarpUtil[0xc];
+  float fLastWaypointEvalTime;
+  unsigned hActor;
+  BSTSmartPointer<BSPathingRequest> spRequest;
+  BSTSmartPointer<MovementParameters> spParameters;
+  void *spMessageQueue;
+  BSPathingRequest *spRequestFromLeaderToLocation;
+  enum RANGE_STATE { Unset, Guided = 4 } eState;
+  unsigned eDestination;
+  BSPathingSolution *spSolution;
+  int iSpliceStartIndex, iSpliceEndIndex;
+  float MovementTimer, GoToLeaderCooldown, SideSwitchCooldown;
+  NiPoint3 IdleWanderPoint;
+  bool bDoSplice, bPreferRightSide, RequiresDirectPathFromLeader, IsVisible;
+  TESObjectREFR *spLeaderRef;
+};
+
+class BGSProcessParams {
+public:
+  Actor &rProcessingActor;
+};
+class BGSProcessContext {
+public:
+  BGSProcessParams &rParams;
+  IProcedureTreeExecState &rExecState;
+};
+class BGSProcedureRange {
+public:
+  bool DoGuidedRanging(BGSProcessContext &arContext) const;
+};
+
+extern Actor *pPlayer_2;
+extern float fAIRangeWaypointVelocityFactor_uValue_str, appTimer_fDelta, fRangingSearchDistanceSC_uValue_str, fRangingRetainCurrentWaypointTimeoutSC_uValue_str,
+    fRangingGoalRadiusSC_uValue_str;
+extern float real_3c23d70a;
+extern uint64_t appTimer_uiLastTime;
+extern NiPoint3 DefaultRotationSpeedMultS_BGSProcedureRange;
+
+// Member calls pass the state or location first.
+extern bool BGSProcedureRangeExecState_ShouldIdle(BGSProcedureRangeExecState const *);
+extern bool IsPlayerInDialogue();
+extern void BGSProcedureRangeExecState_UpdateInvalidWaypoints(BGSProcedureRangeExecState *, float);
+extern void BGSProcedureRangeExecState_AddInvalidWaypoint(BGSProcedureRangeExecState *,
+                          BSNavmeshWaypoint const &, float);
+extern bool BGSProcedureRangeExecState_SelectBestWaypointForActor(BGSProcedureRangeExecState *, Actor const *,
+                          BSNavmeshWaypoint &);
+extern bool BSPathingLocation_ResolveNavMeshInfo(BSPathingLocation *);
+extern BSPathingLocation &BSPathingLocation_operator_assign(BSPathingLocation *,
+                                        BSPathingLocation const &);
+// These assignments receive the smart pointer by address and discard its returned reference.
+extern void *BSTSmartPointer_operator_assign_BSPathingRequest_BSTSmartPointerIntrusiveRefCount_BGSDeferredPathHelper_2(void *, BSPathingRequest *);
+extern void *BSTSmartPointer_operator_assign_BSPathingSolution_BGSProcedureRange(void *, BSPathingSolution *);
+
+static inline float LengthSquared(const NiPoint3 &p) {
+  return p.Dot(p);
+}
+
+// src: PC_PDB_2019 0x140015280
+bool BGSProcedureRange::DoGuidedRanging(BGSProcessContext &arContext) const
+    {
+  BGSProcedureRangeExecState &state =
+      static_cast<BGSProcedureRangeExecState &>(arContext.rExecState);
+  bool guided = false;
+  TESObjectREFR *ref = state.spLeaderRef;
+  Actor *leader =
+      ref ? (ref->cFormType == 65 ? static_cast<Actor *>(ref) : 0) : 0;
+  if (leader) {
+    Actor *actor = &arContext.rParams.rProcessingActor;
+    if (BGSProcedureRangeExecState_ShouldIdle(&state) &&
+        (leader != pPlayer_2 || !IsPlayerInDialogue())) {
+      guided = false;
+    } else {
+      NiPoint3 actorPos = actor->data.Location;
+      NiPoint3 leaderPos = leader->data.Location;
+      NiPoint3 leaderVel;
+      const ReferenceMethods *methods = *reinterpret_cast<const ReferenceMethods *const *>(leader);
+      methods->GetLinearVelocity(leader, leaderVel);
+      float speedSquared = LengthSquared(leaderVel);
+
+      leaderPos += leaderVel * (appTimer_fDelta * fAIRangeWaypointVelocityFactor_uValue_str);
+      leaderPos -= actorPos;
+      if (LengthSquared(leaderPos) <
+          4.f * fRangingSearchDistanceSC_uValue_str * fRangingSearchDistanceSC_uValue_str) {
+        float currentTime = static_cast<float>(appTimer_uiLastTime) * 0.001f;
+        BGSProcedureRangeExecState_UpdateInvalidWaypoints(&state, currentTime);
+        BSTSmartPointer<BSPathingRequest> spcurrentRequest;
+        Actor_GetCurrentPathingRequest(actor, &spcurrentRequest);
+        if (spcurrentRequest.pObject &&
+            state.spRequest.pObject == spcurrentRequest.pObject &&
+            Actor_DidPathingFail(actor) &&
+            state.CurrentWaypoint.usTriangleIndex != 0xffff)
+          BGSProcedureRangeExecState_AddInvalidWaypoint(&state, state.CurrentWaypoint, currentTime);
+        if (state.CurrentWaypoint.usTriangleIndex != 0xffff &&
+            state.spRequest.pObject &&
+            !(speedSquared > real_3c23d70a &&
+              currentTime - state.fLastWaypointEvalTime > fRangingRetainCurrentWaypointTimeoutSC_uValue_str) &&
+            currentTime - state.fLastWaypointEvalTime < 3.f) {
+          guided = true;
+        } else {
+          BSNavmeshWaypoint targetWaypoint;
+          if (BGSProcedureRangeExecState_SelectBestWaypointForActor(&state, actor, targetWaypoint)) {
+            if (!state.spRequest.pObject ||
+                targetWaypoint.usTriangleIndex !=
+                    state.CurrentWaypoint.usTriangleIndex ||
+                !(LengthSquared(targetWaypoint.Position -
+                                state.CurrentWaypoint.Position) <
+                  real_3c23d70a) ||
+                state.eState != state.Guided) {
+              state.CurrentWaypoint = targetWaypoint;
+              NiPoint3 newTargetPos(targetWaypoint.Position);
+              PathLocation currentLoc;
+              const IMovementState *movement = actor;
+              const MovementMethods *movementMethods =
+                  *reinterpret_cast<const MovementMethods *const *>(movement);
+              movementMethods->GetPathingLocation(movement, currentLoc);
+              PathLocation targetLocation(newTargetPos, currentLoc);
+              BSPathingLocation_ResolveNavMeshInfo(&targetLocation);
+              BSPathingLocation_operator_assign(&state.CurrentTargetLocation, targetLocation);
+              BSTSmartPointer_operator_assign_BSPathingRequest_BSTSmartPointerIntrusiveRefCount_BGSDeferredPathHelper_2(&state.spRequest, new PathingRequest);
+              state.spParameters->fMaxSpeed = 2.5f;
+              state.spParameters->MaxRotationSpeedMult = DefaultRotationSpeedMultS_BGSProcedureRange;
+              state.spParameters->fAcceleration = Actor_GetNormalizedAcceleration(actor);
+              state.spParameters->fDeceleration = Actor_GetNormalizedDeceleration(actor);
+              state.spParameters->fAngleAcceleration = Actor_GetNormalizedAngleAcceleration(actor);
+              state.bDoSplice = false;
+              BSTSmartPointer_operator_assign_BSPathingSolution_BGSProcedureRange(&state.spSolution, 0);
+              Actor_BuildRequest_BSPathingLocation(actor, &state.spRequest, state.CurrentTargetLocation,
+                            fRangingGoalRadiusSC_uValue_str, 0, false);
+              state.spRequest->spDefaultParameters = state.spParameters.pObject;
+              Actor_SetPathfindingGoal_BSTSmartPointer(actor, &state.spRequest);
+              state.eState = state.Guided;
+            }
+            guided = true;
+          } else {
+            state.CurrentWaypoint.usTriangleIndex = 0xffff;
+          }
+        }
+      }
+    }
+  }
+  if (!guided && state.eState == state.Guided) {
+    state.eState = state.Unset;
+    state.eDestination = 0;
+    state.RequiresDirectPathFromLeader = false;
+    state.IsVisible = (arContext.rParams.rProcessingActor.nVisFlags & 1) != 0;
+    state.fLastWaypointEvalTime = -FLT_MAX;
+  }
+  return guided;
+}
+}   // namespace ns_BGSProcedureRange_DoGuidedRanging
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x140019a80
 namespace ns_RangeLeaderInfo_Regroup {
@@ -226,7 +510,7 @@ public:
     RangeFollowerInfo* QFollowerInfo(BSPointerHandle<Actor> ahFollower);
 };
 
-extern BGSRangeFormationsSingleton* BSTSingletonSDMBase_pinstanceS_5;   // the singleton instance
+extern BGSRangeFormationsSingleton* BSTSingletonSDMBase_pinstanceS_BGSRangeFormationsSingleton;   // the singleton instance
 
 // The sort order's closure; it captures nothing. src: PC_PDB_2019 (the sort functions' template arguments).
 struct lambda_544a6126265dafbe2921c1d1080fed71 {
@@ -242,8 +526,8 @@ public:
 };
 
 // src: PC_PDB_2019 0x14001c000 (ArrayPartitionRecursive) and 0x14001c170 (ArrayQuickSortRecursive) for this closure
-unsigned int ArrayPartitionRecursive_BGSProcedureRange(BSTArray<BSPointerHandle<Actor> >* array, const SortPredicate* predicate, unsigned int low, unsigned int high);
-void ArrayQuickSortRecursive_BGSProcedureRange(BSTArray<BSPointerHandle<Actor> >* array, const SortPredicate* predicate, unsigned int low, unsigned int high);
+unsigned int ArrayPartitionRecursive_lambda_544a6126(BSTArray<BSPointerHandle<Actor> >* array, const SortPredicate* predicate, unsigned int low, unsigned int high);
+void ArrayQuickSortRecursive_lambda_544a6126(BSTArray<BSPointerHandle<Actor> >* array, const SortPredicate* predicate, unsigned int low, unsigned int high);
 
 
 // The engine's quick sort, as far as it is inlined into 0x140019a80. src: reasoned from that function.
@@ -251,11 +535,11 @@ template <class T, class Predicate>
 inline void ArrayQuickSortRecursive(BSTArray<T>& arArray, const Predicate& arPredicate, unsigned int auiLow, unsigned int auiHigh)
 {
     if (auiLow < auiHigh) {
-        unsigned int uiPivot = ArrayPartitionRecursive_BGSProcedureRange(&arArray, &arPredicate, auiLow, auiHigh);
+        unsigned int uiPivot = ArrayPartitionRecursive_lambda_544a6126(&arArray, &arPredicate, auiLow, auiHigh);
         if (uiPivot > 0)
-            ArrayQuickSortRecursive_BGSProcedureRange(&arArray, &arPredicate, auiLow, uiPivot - 1);
+            ArrayQuickSortRecursive_lambda_544a6126(&arArray, &arPredicate, auiLow, uiPivot - 1);
         if (uiPivot < arArray.size - 1)
-            ArrayQuickSortRecursive_BGSProcedureRange(&arArray, &arPredicate, uiPivot + 1, auiHigh);
+            ArrayQuickSortRecursive_lambda_544a6126(&arArray, &arPredicate, uiPivot + 1, auiHigh);
     }
 }
 
@@ -276,7 +560,7 @@ void RangeLeaderInfo::Regroup(BSPointerHandle<Actor> ahLeader)
         float fTotalSpacing = 0.0f;
         for (uint32_t i = 0, uiCount = FollowersA.size; i < uiCount; ++i) {
             BSPointerHandle<Actor> hactor = FollowersA[i];
-            RangeFollowerInfo* pInfo = BSTSingletonSDMBase_pinstanceS_5->QFollowerInfo(hactor);
+            RangeFollowerInfo* pInfo = BSTSingletonSDMBase_pinstanceS_BGSRangeFormationsSingleton->QFollowerInfo(hactor);
             NiPointer<Actor> spactor;
             BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hactor, spactor);
             if (spactor && pInfo) {
@@ -287,7 +571,7 @@ void RangeLeaderInfo::Regroup(BSPointerHandle<Actor> ahLeader)
                     BSPointerHandle<Actor> hotherActor = FollowersA[i + 1];
                     BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hotherActor, spotherActor);
                     if (spotherActor) {
-                        RangeFollowerInfo* pOtherInfo = BSTSingletonSDMBase_pinstanceS_5->QFollowerInfo(hotherActor);
+                        RangeFollowerInfo* pOtherInfo = BSTSingletonSDMBase_pinstanceS_BGSRangeFormationsSingleton->QFollowerInfo(hotherActor);
                         if (pOtherInfo && pInfo->iGroup == pOtherInfo->iGroup) {
                             float fSide = 1.0f;
                             if (spleader) {
@@ -320,7 +604,7 @@ void RangeLeaderInfo::Regroup(BSPointerHandle<Actor> ahLeader)
         }
     } else if (FollowersA.size == 1) {
         BSPointerHandle<Actor> hfirst = FollowersA[0];
-        RangeFollowerInfo* pInfo = BSTSingletonSDMBase_pinstanceS_5->QFollowerInfo(hfirst);
+        RangeFollowerInfo* pInfo = BSTSingletonSDMBase_pinstanceS_BGSRangeFormationsSingleton->QFollowerInfo(hfirst);
         if (pInfo) {
             // Q14: the clock is read into a local before the two stores; written after them, the read moves behind
             // the stores and the bytes differ.
@@ -333,8 +617,115 @@ void RangeLeaderInfo::Regroup(BSPointerHandle<Actor> ahLeader)
 }
 }   // namespace ns_RangeLeaderInfo_Regroup
 
+// @f4 0x14001b620
+#pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_IsStraightPathToPointClearForActor {
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+
+class BSNavmesh;
+class BSNavmeshInfo;
+class BSPathingCell;
+
+template <class T, class Allocator>
+class BSTArray;
+
+class BSPathingLocation {
+public:
+    BSPathingLocation();
+    ~BSPathingLocation();
+
+    NiPoint3 Location;
+    const BSNavmeshInfo* pNavMesh;
+    const BSTArray<const BSNavmeshInfo*, BSTArrayHeapAllocator>* pNavMeshes;
+    BSPathingCell* spCell;
+    unsigned short usTriangle;
+    unsigned char uiFlags;
+    unsigned char uiClientData;
+};
+
+class FindTriangleForLocationFilter {
+public:
+    virtual ~FindTriangleForLocationFilter() {}
+    virtual bool IsValidTri(const NiPoint3& arLocation, const BSNavmesh& arNavmesh, unsigned short ausTriangle, const NiPoint3& arTriLocation) = 0;
+};
+
+class FindTriangleForLocationTraversableFilter : public FindTriangleForLocationFilter {
+public:
+    FindTriangleForLocationTraversableFilter(unsigned char aucTraversalFlags, float afMinZ, float afMaxZ);
+    virtual bool IsValidTri(const NiPoint3& arLocation, const BSNavmesh& arNavmesh, unsigned short ausTriangle, const NiPoint3& arTriLocation);
+
+    unsigned char ucTraversalFlags;
+    float fMinZ;
+    float fMaxZ;
+};
+
+class CombatUtilities {
+public:
+    static bool CheckNavmeshLineOfSight(BSPathingLocation& arStartLocation, const NiPoint3& arEndPosition);
+};
+
+class MagicTarget {
+public:
+    virtual ~MagicTarget();
+
+    char unk08[0x18 - 0x8];
+};
+
+class IMovementState {
+public:
+    virtual ~IMovementState();
+    virtual void Unk08() const;
+    virtual void GetPathingCurrentLocation(BSPathingLocation& arLocation) const = 0;
+};
+
+class ActorState : public IMovementState {
+public:
+    char unk08[0x10 - 0x8];
+};
+
+class Actor : public TESObjectREFR, public MagicTarget, public ActorState {
+public:
+    unsigned char GetTraversalFlags() const;
+    float GetForwardLength() const;   // the forward length
+};
+
+// src: PC_PDB_2019 0x14001b620
+// Whether the navmesh is clear on a straight line from the actor's pathing location to a point a little beyond the
+// target position (extended along the flat direction by the actor's forward length).
+bool IsStraightPathToPointClearForActor(const Actor* const apActor, const NiPoint3& arTargetPosition)
+{
+    bool bClear = false;
+    BSPathingLocation startLocation;
+    apActor->GetPathingCurrentLocation(startLocation);
+    NiPoint3 kDirection(arTargetPosition.x - startLocation.Location.x, arTargetPosition.y - startLocation.Location.y, 0.0f);
+    float fLength = sqrtf(kDirection.y * kDirection.y + kDirection.x * kDirection.x + kDirection.z * kDirection.z);
+    if (fLength > 1e-06f) {
+        float fInvLength = 1.0f / fLength;
+        kDirection.x *= fInvLength;
+        kDirection.y *= fInvLength;
+        kDirection.z *= fInvLength;
+    } else {
+        kDirection.x = 0.0f;
+        kDirection.y = 0.0f;
+        kDirection.z = 0.0f;
+    }
+    float fForwardLength = apActor->GetForwardLength();
+    kDirection.x *= fForwardLength;
+    kDirection.y *= fForwardLength;
+    NiPoint3 extendedEndPosition(arTargetPosition.x + kDirection.x, arTargetPosition.y + kDirection.y, arTargetPosition.z + kDirection.z * fForwardLength);
+    FindTriangleForLocationTraversableFilter filter(apActor->GetTraversalFlags(), 0.0f, 64.0f);
+    if (CombatUtilities::CheckNavmeshLineOfSight(startLocation, extendedEndPosition))
+        bClear = true;
+    return bClear;
+}
+}   // namespace ns_IsStraightPathToPointClearForActor
+#pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
+
 // @f4 0x14001bab0
-namespace ns_lambda_53988c36_operator_call {
+namespace ns_BGSProcedureRange_lambda_53988c36_operator_call {
 class HandleManager;
 class RangeFollowerInfo;
 
@@ -614,4 +1005,4 @@ BSContainer::ForEachResult lambda_53988c36a183fc66f0cb842d2b07498d::operator()(
     // Go on with the next follower.
     return BSContainer::kContinue;
 }
-}   // namespace ns_lambda_53988c36_operator_call
+}   // namespace ns_BGSProcedureRange_lambda_53988c36_operator_call

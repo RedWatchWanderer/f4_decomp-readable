@@ -6,7 +6,7 @@
 #include "MemoryManager.h"
 
 // @f4 0x141ba4b90
-namespace ns_NiTexture_Create_BSFixedString_bool_bool {
+namespace ns_NiTexture_Create_BSFixedString {
 extern char MemoryManager_Instance_cbuffer[];          // cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // uiinitFence
 
@@ -35,11 +35,11 @@ class AutoMemContext
 {
 public:
     AutoMemContext(MEM_CONTEXT eContext, bool bUnknown, const char* pFile, int iLine)
-        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS_2))
+        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS))
     {
-        etMemContextS_2 = eContext;
+        etMemContextS = eContext;
     }
-    ~AutoMemContext() { etMemContextS_2 = eOldContext; }
+    ~AutoMemContext() { etMemContextS = eOldContext; }
 
     MEM_CONTEXT eOldContext;
 };
@@ -174,10 +174,10 @@ NiTexture* NiTexture::Create(const BSFixedString& kFileName, bool, bool aAllowDe
     pTexture->uiFlags &= ~0x400;
     return pTexture;
 }
-}   // namespace ns_NiTexture_Create_BSFixedString_bool_bool
+}   // namespace ns_NiTexture_Create_BSFixedString
 
 // @f4 0x141ba4e70
-namespace ns_NiTexture_Create_NiTexture {
+namespace ns_NiTexture_Create_BSTSmartPointer {
 namespace BSResource {
 class Stream;
 }
@@ -216,7 +216,7 @@ private:
 };
 
 extern char MemoryManager_Instance_cbuffer[];
-extern char const string_1936[];
+extern char const str_ddx[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) bool NiTextureThreadData_AllowDegrade;
 void MemoryManager_UpdateInitState(char* buffer, unsigned int* initFence);
@@ -230,14 +230,14 @@ protected:
 // src: reasoned name for restoring the allocation context on scope exit.
 class ScopedAllocationContext {
 public:
-    explicit ScopedAllocationContext(unsigned int context) : previousContext(etMemContextS_2)
+    explicit ScopedAllocationContext(unsigned int context) : previousContext(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
 
     ~ScopedAllocationContext()
     {
-        etMemContextS_2 = previousContext;
+        etMemContextS = previousContext;
     }
 
 private:
@@ -328,7 +328,7 @@ NiTexture* NiTexture::Create(ResourceStreamPtr const& arspStream, char const* ap
                 extension = apFileName;
             character = *apFileName;
         }
-        texture->m_bIsDDX = extension && _stricmp(extension, string_1936) == 0;
+        texture->m_bIsDDX = extension && _stricmp(extension, str_ddx) == 0;
         texture->m_kName = kFileName;
     } else if (abIsDDXHint) {
         texture->m_bIsDDX = abIsDDXHint;
@@ -338,4 +338,4 @@ NiTexture* NiTexture::Create(ResourceStreamPtr const& arspStream, char const* ap
     texture->uiFlags &= ~kInitializing;
     return texture;
 }
-}   // namespace ns_NiTexture_Create_NiTexture
+}   // namespace ns_NiTexture_Create_BSTSmartPointer

@@ -16,8 +16,8 @@ extern Setting NVHBAO_fBias; // src: fBias:NVHBAO
 // src: reasoned name, restores the thread memory context on scope exit
 struct AutoMemoryContext {
     uint32_t previous;
-    AutoMemoryContext(uint32_t context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~AutoMemoryContext() { etMemContextS_2 = previous; }
+    AutoMemoryContext(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
+    ~AutoMemoryContext() { etMemContextS = previous; }
 };
 
 // src: reasoned name, derives to reach SettingT's protected statics
@@ -56,8 +56,8 @@ extern Setting NVHBAO_fBlurSharpness; // src: fBlurSharpness:NVHBAO
 // src: reasoned name, restores the thread memory context on scope exit
 struct AutoMemoryContext {
     uint32_t previous;
-    AutoMemoryContext(uint32_t context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~AutoMemoryContext() { etMemContextS_2 = previous; }
+    AutoMemoryContext(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
+    ~AutoMemoryContext() { etMemContextS = previous; }
 };
 
 // src: reasoned name, derives to reach SettingT's protected statics
@@ -96,8 +96,8 @@ extern Setting NVHBAO_fBlurSharpnessProfileBackgroundViewDepth; // src: fBlurSha
 // src: reasoned name, restores the thread memory context on scope exit
 struct AutoMemoryContext {
     uint32_t previous;
-    AutoMemoryContext(uint32_t context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~AutoMemoryContext() { etMemContextS_2 = previous; }
+    AutoMemoryContext(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
+    ~AutoMemoryContext() { etMemContextS = previous; }
 };
 
 // src: reasoned name, derives to reach SettingT's protected statics
@@ -136,8 +136,8 @@ extern Setting NVHBAO_fBlurSharpnessProfileForegroundSharpnessScale; // src: fBl
 // src: reasoned name, restores the thread memory context on scope exit
 struct AutoMemoryContext {
     uint32_t previous;
-    AutoMemoryContext(uint32_t context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~AutoMemoryContext() { etMemContextS_2 = previous; }
+    AutoMemoryContext(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
+    ~AutoMemoryContext() { etMemContextS = previous; }
 };
 
 // src: reasoned name, derives to reach SettingT's protected statics
@@ -176,8 +176,8 @@ extern Setting NVHBAO_fBlurSharpnessProfileForegroundViewDepth; // src: fBlurSha
 // src: reasoned name, restores the thread memory context on scope exit
 struct AutoMemoryContext {
     uint32_t previous;
-    AutoMemoryContext(uint32_t context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~AutoMemoryContext() { etMemContextS_2 = previous; }
+    AutoMemoryContext(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
+    ~AutoMemoryContext() { etMemContextS = previous; }
 };
 
 // src: reasoned name, derives to reach SettingT's protected statics
@@ -216,8 +216,8 @@ extern Setting NVHBAO_fCoarseAO; // src: fCoarseAO:NVHBAO
 // src: reasoned name, restores the thread memory context on scope exit
 struct AutoMemoryContext {
     uint32_t previous;
-    AutoMemoryContext(uint32_t context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~AutoMemoryContext() { etMemContextS_2 = previous; }
+    AutoMemoryContext(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
+    ~AutoMemoryContext() { etMemContextS = previous; }
 };
 
 // src: reasoned name, derives to reach SettingT's protected statics
@@ -256,8 +256,8 @@ extern Setting NVHBAO_fDepthThresholdMaxViewDepth; // src: fDepthThresholdMaxVie
 // src: reasoned name, restores the thread memory context on scope exit
 struct AutoMemoryContext {
     uint32_t previous;
-    AutoMemoryContext(uint32_t context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~AutoMemoryContext() { etMemContextS_2 = previous; }
+    AutoMemoryContext(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
+    ~AutoMemoryContext() { etMemContextS = previous; }
 };
 
 // src: reasoned name, derives to reach SettingT's protected statics
@@ -296,8 +296,8 @@ extern Setting NVHBAO_fDepthThresholdSharpness; // src: fDepthThresholdSharpness
 // src: reasoned name, restores the thread memory context on scope exit
 struct AutoMemoryContext {
     uint32_t previous;
-    AutoMemoryContext(uint32_t context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~AutoMemoryContext() { etMemContextS_2 = previous; }
+    AutoMemoryContext(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
+    ~AutoMemoryContext() { etMemContextS = previous; }
 };
 
 // src: reasoned name, derives to reach SettingT's protected statics
@@ -339,8 +339,8 @@ int atexit_atonexit(void (*apFunc)());
 struct MemoryContextScope
 {
     unsigned int m_saved;
-    MemoryContextScope(uint32_t context) : m_saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = m_saved; }
+    MemoryContextScope(uint32_t context) : m_saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = m_saved; }
     MemoryContextScope& operator=(const MemoryContextScope& rhs_) { m_saved = rhs_.m_saved; return *this; }
 };
 
@@ -384,8 +384,8 @@ int atexit_atonexit(void (*apFunc)());
 struct MemoryContextScope
 {
     unsigned int m_saved;
-    MemoryContextScope(uint32_t context) : m_saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = m_saved; }
+    MemoryContextScope(uint32_t context) : m_saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = m_saved; }
     MemoryContextScope& operator=(const MemoryContextScope& rhs_) { m_saved = rhs_.m_saved; return *this; }
 };
 
@@ -429,8 +429,8 @@ int atexit_atonexit(void (*apFunc)());
 struct MemoryContextScope
 {
     unsigned int m_saved;
-    MemoryContextScope(uint32_t context) : m_saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = m_saved; }
+    MemoryContextScope(uint32_t context) : m_saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = m_saved; }
     MemoryContextScope& operator=(const MemoryContextScope& rhs_) { m_saved = rhs_.m_saved; return *this; }
 };
 

@@ -15,7 +15,6 @@
 #define MAX_NAME_SIZE 32
 #define MAX_NAME_COUNT 10000
 #define POSIX_MALLOC_THRESHOLD 10
-#define match_ref match_ref_2
 
 /* ---- from pcre_internal.h (PCRE 8.21) ---- */
 typedef unsigned char uschar;

@@ -140,7 +140,7 @@ struct BufferedStream
     int32_t capacity;
 };
 void hkString_memCpy(void*,const void*,uint32_t);
-int32_t refillBuffer_hkBufferedStreamReader(void* reader, uint8_t* buffer, int32_t capacity);
+int32_t refillBuffer(void* reader, uint8_t* buffer, int32_t capacity);
 
 int32_t hkBufferedStreamReader_read(BufferedStream* stream, uint8_t* dest, int32_t count)
 {
@@ -155,7 +155,7 @@ int32_t hkBufferedStreamReader_read(BufferedStream* stream, uint8_t* dest, int32
             totalRead += available;
             stream->position = 0;
             stream->end = 0;
-            available = refillBuffer_hkBufferedStreamReader(stream->reader, stream->buffer, stream->capacity);
+            available = refillBuffer(stream->reader, stream->buffer, stream->capacity);
             if (available == 0)
                 return totalRead;
             stream->end = available;
@@ -180,7 +180,7 @@ public:
     virtual void v5();
     virtual int skip(int nbytes);   // 30
 };
-int refillBuffer_hkBufferedStreamReader(hkStreamReader* sr, char* buf, int nbytes);   // refillBuffer (static)
+int refillBuffer(hkStreamReader* sr, char* buf, int nbytes);   // refillBuffer (static)
 class hkBufferedStreamReader : public hkStreamReader {
 public:
     virtual int skip(int nbytes);
@@ -209,7 +209,7 @@ int hkBufferedStreamReader::skip(int nbytes) {
             return n + buffered;
         nbytes -= toSkip;
         skipped = toSkip + buffered;
-        buffered = refillBuffer_hkBufferedStreamReader(m_stream, m_buf.begin, m_buf.capacity);
+        buffered = refillBuffer(m_stream, m_buf.begin, m_buf.capacity);
         m_buf.size = buffered;
     }
     int n = nbytes < buffered ? nbytes : buffered;
@@ -221,7 +221,7 @@ int hkBufferedStreamReader::skip(int nbytes) {
 // @f4 0x141749bd0
 namespace ns_hkBufferedStreamReader_peek {
 class hkStreamReader;
-int refillBuffer_hkBufferedStreamReader(hkStreamReader* stream, void* buf, int n);   // refillBuffer
+int refillBuffer(hkStreamReader* stream, void* buf, int n);   // refillBuffer
 
 namespace hkMemUtil
 {
@@ -276,7 +276,7 @@ int hkBufferedStreamReader::peek(void* buf, int nbytes)
             hkMemUtil::memMove(m_buf.m_data + newStart, m_buf.m_data + m_buf.m_current, nleft);
         m_buf.m_current = newStart;
         m_buf.m_valid = newStart + nleft;
-        m_buf.m_valid += refillBuffer_hkBufferedStreamReader(m_stream, m_buf.m_data + m_buf.m_valid, m_buf.m_capacity - m_buf.m_valid);
+        m_buf.m_valid += refillBuffer(m_stream, m_buf.m_data + m_buf.m_valid, m_buf.m_capacity - m_buf.m_valid);
     }
 
     int n = m_buf.m_valid - m_buf.m_current;
@@ -557,7 +557,7 @@ struct Object2
 };
 
 
-int refillBuffer_hkBufferedStreamReader(Object* apArg1, void* apArg2, int apArg3)
+int refillBuffer(Object* apArg1, void* apArg2, int apArg3)
 {
     __int64 tmp;
     Object2* result = (Object2*)(apArg1->vf4(&tmp, apArg3));

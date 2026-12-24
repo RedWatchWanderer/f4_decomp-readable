@@ -419,7 +419,7 @@ void BSLODTriShape_IsEqual(void)
 // @f4 0x141bd8a10
 namespace ns_BSLODTriShape_CreateObject {
 // The per-thread allocation context id.  src: reasoned name
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // The engine's heap.  src: reasoned name
 struct MemoryManager {
@@ -437,7 +437,7 @@ struct ObjectBase {
     char unknown008[0x158];
 };
 
-void NiTriShape_ctor_void(ObjectBase* base) throw();
+void NiTriShape_ctor(ObjectBase* base) throw();
 
 // src: RTTI BSLODTriShape
 extern void* BSLODTriShape_vftable[];
@@ -446,7 +446,7 @@ extern void* BSLODTriShape_vftable[];
 struct BSLODTriShape : ObjectBase {
     BSLODTriShape()
     {
-        NiTriShape_ctor_void(this);
+        NiTriShape_ctor(this);
         vtable = BSLODTriShape_vftable;
     }
 };
@@ -454,8 +454,8 @@ struct BSLODTriShape : ObjectBase {
 // Sets the thread's allocation context for a scope.  src: reasoned name
 struct ContextScope {
     uint32_t saved;
-    explicit ContextScope(uint32_t id) : saved(etMemContextS_2) { etMemContextS_2 = id; }
-    ~ContextScope() { etMemContextS_2 = saved; }
+    explicit ContextScope(uint32_t id) : saved(etMemContextS) { etMemContextS = id; }
+    ~ContextScope() { etMemContextS = saved; }
 };
 
 // Creates a BSLODTriShape (16-byte aligned) with the thread context set to 0x3b.
@@ -472,7 +472,7 @@ BSLODTriShape* BSLODTriShape_CreateObject()
 }   // namespace ns_BSLODTriShape_CreateObject
 
 // @f4 0x141bd8ac0
-namespace ns_BSLODTriShape_ctor_NiTriShapeData_u_int {
+namespace ns_BSLODTriShape_ctor_NiTriShapeData {
 extern "C" void NiTriShape_ctor_NiTriShapeData(void* self);
 extern "C" void* BSLODTriShape_vftable;
 
@@ -484,7 +484,7 @@ struct BSLODTriShape {
     uint32_t unk158;
 };
 
-extern "C" BSLODTriShape* BSLODTriShape_ctor_NiTriShapeData_u_int(BSLODTriShape* self, uint32_t* unused, uint32_t* src)
+extern "C" BSLODTriShape* BSLODTriShape_ctor_NiTriShapeData(BSLODTriShape* self, uint32_t* unused, uint32_t* src)
 {
     NiTriShape_ctor_NiTriShapeData(self);
     self->vtable = &BSLODTriShape_vftable;
@@ -493,29 +493,29 @@ extern "C" BSLODTriShape* BSLODTriShape_ctor_NiTriShapeData_u_int(BSLODTriShape*
     self->unk158 = src[2];
     return self;
 }
-}   // namespace ns_BSLODTriShape_ctor_NiTriShapeData_u_int
+}   // namespace ns_BSLODTriShape_ctor_NiTriShapeData
 
 // @f4 0x141bd8b10
-namespace ns_BSLODTriShape_ctor_void {
+namespace ns_BSLODTriShape_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const BSLODTriShape_vftable[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* BSLODTriShape_ctor_void();
+    CombatInventoryItem* BSLODTriShape_ctor();
 };
 // Base class constructor.
-void NiTriShape_ctor_void(CombatInventoryItem* item);
+void NiTriShape_ctor(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::BSLODTriShape_ctor_void()
+CombatInventoryItem* CombatInventoryItem::BSLODTriShape_ctor()
 {
-    NiTriShape_ctor_void(this);
+    NiTriShape_ctor(this);
     vftable = BSLODTriShape_vftable;
     return this;
 }
-}   // namespace ns_BSLODTriShape_ctor_void
+}   // namespace ns_BSLODTriShape_ctor
 
 // @f4 0x141bd8b40
 namespace ns_BSLODTriShape_GetStartIndex {

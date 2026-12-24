@@ -30,7 +30,7 @@ enum CHUNK_ID {
 };
 
 // A record header of a plugin file.  src: PC_PDB_2019 (FORM, 24 bytes)
-struct Unknown1401e31b0Form {
+struct Unknown_Form {
     uint32_t form;
     uint32_t length;
     uint32_t flags;
@@ -40,7 +40,7 @@ struct Unknown1401e31b0Form {
 };
 
 // The thread-safe file map of a plugin file: a BSTHashMap<unsigned int, TESFile*>.  src: PC_PDB_2019 (48 bytes)
-struct Unknown1401e31b0FileMap {
+struct Unknown_FileMap {
     uint64_t unk00;
     uint32_t unk08;
     uint32_t unk0c;
@@ -60,7 +60,7 @@ public:
 
     uint32_t m_lastError;
     TESFile* pThreadSafeParent;
-    Unknown1401e31b0FileMap ThreadSafeFileMap;
+    Unknown_FileMap ThreadSafeFileMap;
     void* spPageCache;
     void* m_pLockedFile;
     void* m_pFile;
@@ -75,7 +75,7 @@ public:
     uint32_t m_currCellOffset;
     void* m_pCurrCell;
     uint32_t m_currRefOffset;
-    Unknown1401e31b0Form m_currentform;
+    Unknown_Form m_currentform;
     uint32_t m_currentchunkID;
     uint32_t m_actualChunkSize;
 };

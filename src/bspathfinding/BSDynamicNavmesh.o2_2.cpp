@@ -16,9 +16,8 @@ namespace ns_DynamicNavmesh_BuildThread_GetOrCreateNavmeshReplacementRecord {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 class NavMeshInfo;
-#define QNavmeshInfo QNavmeshInfo
 class BSNavmesh {
 public:
   virtual ~BSNavmesh();
@@ -121,8 +120,8 @@ public:
 class AutoMemoryContext {
 public:
   unsigned previous;
-  AutoMemoryContext(unsigned n) : previous(etMemContextS_2) { etMemContextS_2 = n; }
-  void Restore() { etMemContextS_2 = previous; }
+  AutoMemoryContext(unsigned n) : previous(etMemContextS) { etMemContextS = n; }
+  void Restore() { etMemContextS = previous; }
 };
 class DynamicNavmesh {
 public:

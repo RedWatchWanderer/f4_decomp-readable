@@ -55,7 +55,7 @@ public:
 }
 
 // The thread's memory-context id.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // One group of the manager's per-stage arrays.
 struct BSMTAStageArrays
@@ -81,8 +81,8 @@ extern BSTArray<void*, BSTArrayHeapAllocator> BSMTAManager_Data_RegisterGeometry
 // Sets the thread's memory-context id for a scope.
 struct ScrapMemoryContext
 {
-    explicit ScrapMemoryContext(uint32_t id) : saved(etMemContextS_2) { etMemContextS_2 = id; }
-    ~ScrapMemoryContext() { etMemContextS_2 = saved; }
+    explicit ScrapMemoryContext(uint32_t id) : saved(etMemContextS) { etMemContextS = id; }
+    ~ScrapMemoryContext() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -112,13 +112,13 @@ void BSMTAManager::KillSDM()
 
 // @f4 0x142860ca0
 namespace ns_BSMTAManager_RegisterObjects {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
 struct ScopedMemoryContext
 {
     uint32_t saved;
-    ScopedMemoryContext(uint32_t v) throw() { saved = etMemContextS_2; etMemContextS_2 = v; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    ScopedMemoryContext(uint32_t v) throw() { saved = etMemContextS; etMemContextS = v; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 };
 
 struct BSMTAManager
@@ -210,12 +210,12 @@ namespace BSMTAManager {
 }
 
 // BSTArray<BSMTAManager::RegisterObjectTask>::DestructItems
-void BSTArray_DestructItems_BSMTAManager_3(BSTArray<BSMTAManager::RegisterObjectTask>* array, unsigned uiStart, unsigned uiCount);
+void BSTArray_DestructItems_RegisterGeometryGroupPassTask(BSTArray<BSMTAManager::RegisterObjectTask>* array, unsigned uiStart, unsigned uiCount);
 
 template <>
 inline void BSTArray<BSMTAManager::RegisterObjectTask>::DestructItems(unsigned uiStart, unsigned uiCount)
 {
-    BSTArray_DestructItems_BSMTAManager_3(this, uiStart, uiCount);
+    BSTArray_DestructItems_RegisterGeometryGroupPassTask(this, uiStart, uiCount);
 }
 
 // An event object that wakes a waiting thread.

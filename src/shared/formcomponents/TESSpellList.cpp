@@ -9,23 +9,23 @@
 #include <intrin.h>
 
 // @f4 0x140166730
-namespace ns_lambda_3917b636_operator_call_TESSpellList {
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+namespace ns_TESSpellList_lambda_3917b636_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_3917b636_operator_call_TESSpellList(const uint32_t& key, void* const& item)
+bool TESSpellList_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_TESSpellList
+}   // namespace ns_TESSpellList_lambda_3917b636_operator_call
 
 // @f4 0x140166780
-namespace ns_lambda_4b841932_operator_call_TESSpellList {
+namespace ns_TESSpellList_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -33,23 +33,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_TESSpellList(void* context, ManagedObject* const& object)
+bool TESSpellList_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_TESSpellList
+}   // namespace ns_TESSpellList_lambda_4b841932_operator_call
 
 // @f4 0x1401667d0
 namespace ns_TESSpellList_ctor {
@@ -227,7 +227,7 @@ bool TESSpellList::AddSpell(TESForm* apSpellIn)
 }   // namespace ns_TESSpellList_AddSpell_TESForm
 
 // @f4 0x140167930
-namespace ns_TESSpellList_RemoveSpell_SpellItem_bool {
+namespace ns_TESSpellList_RemoveSpell_SpellItem {
 class SpellItem;
 class TESLevSpell;
 class TESShout;
@@ -281,10 +281,10 @@ void TESSpellList::RemoveSpell(SpellItem* apSpell, bool abMaintainOrder)
 		}
 	}
 }
-}   // namespace ns_TESSpellList_RemoveSpell_SpellItem_bool
+}   // namespace ns_TESSpellList_RemoveSpell_SpellItem
 
 // @f4 0x1401679d0
-namespace ns_TESSpellList_RemoveSpell_TESLevSpell_bool {
+namespace ns_TESSpellList_RemoveSpell_TESLevSpell {
 // addr: 0x1401679d0
 // src: reasoned from disassembly shape
 
@@ -308,7 +308,7 @@ public:
     SpellData* pSpellData;
 };
 
-void TESSpellList_RemoveSpell_TESLevSpell_bool(TESSpellList* self, TESLevSpell* apSpell, bool abMaintainOrder)
+void TESSpellList_RemoveSpell_TESLevSpell(TESSpellList* self, TESLevSpell* apSpell, bool abMaintainOrder)
 {
     if (!self->pSpellData)
         return;
@@ -334,23 +334,23 @@ void TESSpellList_RemoveSpell_TESLevSpell_bool(TESSpellList* self, TESLevSpell* 
         }
     }
 }
-}   // namespace ns_TESSpellList_RemoveSpell_TESLevSpell_bool
+}   // namespace ns_TESSpellList_RemoveSpell_TESLevSpell
 
 // @f4 0x140167a80
-namespace ns_TESSpellList_RemoveSpell_TESShout_bool {
+namespace ns_TESSpellList_RemoveSpell_TESShout {
 // addr: 0x140167a80
 // src: PC_PDB_2019 0x140167a80
 // src: public symbol name, PC_PDB_2019 0x140167a80
 // TESSpellList::RemoveSpell(TESShout*, bool)
 
-class TESShout_140167a80;
+class LocalTESShout;
 
 // TESSpellList::SpellData
-struct SpellData_140167a80
+struct LocalSpellData
 {
     void** pSpellItems;                  // 0x00
     void** pLevSpells;                   // 0x08
-    TESShout_140167a80** pShouts;        // 0x10
+    LocalTESShout** pShouts;        // 0x10
     uint32_t uiSpellItemCount;           // 0x18
     uint32_t uiLevSpellCount;            // 0x1C
     uint32_t uiShoutCount;               // 0x20
@@ -358,15 +358,15 @@ struct SpellData_140167a80
 };
 
 // TESSpellList
-struct TESSpellList_140167a80
+struct LocalTESSpellList
 {
     void* pVtable;                       // 0x00
-    SpellData_140167a80* pSpellData;     // 0x08
+    LocalSpellData* pSpellData;     // 0x08
 
-    void TESSpellList_RemoveSpell_TESShout_bool(TESShout_140167a80* apSpell, bool abMaintainOrder);
+    void TESSpellList_RemoveSpell_TESShout(LocalTESShout* apSpell, bool abMaintainOrder);
 };
 
-void TESSpellList_140167a80::TESSpellList_RemoveSpell_TESShout_bool(TESShout_140167a80* apSpell, bool abMaintainOrder)
+void LocalTESSpellList::TESSpellList_RemoveSpell_TESShout(LocalTESShout* apSpell, bool abMaintainOrder)
 {
     if (!pSpellData)
         return;
@@ -389,10 +389,10 @@ void TESSpellList_140167a80::TESSpellList_RemoveSpell_TESShout_bool(TESShout_140
         }
     }
 }
-}   // namespace ns_TESSpellList_RemoveSpell_TESShout_bool
+}   // namespace ns_TESSpellList_RemoveSpell_TESShout
 
 // @f4 0x140167b30
-namespace ns_TESSpellList_RemoveSpell_TESForm_bool {
+namespace ns_TESSpellList_RemoveSpell_TESForm {
 struct TESForm;
 
 struct TESForm
@@ -405,12 +405,12 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 extern unsigned char SpellItem_RTTI_Type_Descriptor[];
 extern unsigned char TESLevSpell_RTTI_Type_Descriptor[];
 extern unsigned char TESShout_RTTI_Type_Descriptor[];
-void TESSpellList_RemoveSpell_SpellItem_bool(void*, void*, unsigned char);
-void TESSpellList_RemoveSpell_TESLevSpell_bool(void*, void*, unsigned char);
-void TESSpellList_RemoveSpell_TESShout_bool(void*, void*, unsigned char);
+void TESSpellList_RemoveSpell_SpellItem(void*, void*, unsigned char);
+void TESSpellList_RemoveSpell_TESLevSpell(void*, void*, unsigned char);
+void TESSpellList_RemoveSpell_TESShout(void*, void*, unsigned char);
 void* RTDynamicCast(void*, int, void*, void*, int);
 
-void TESSpellList_RemoveSpell_TESForm_bool(void* apThis, TESForm* apSpell, unsigned char abMaintainOrder)
+void TESSpellList_RemoveSpell_TESForm(void* apThis, TESForm* apSpell, unsigned char abMaintainOrder)
 {
     uint32_t type = apSpell->m1a;
     unsigned char maintain = abMaintainOrder;
@@ -425,17 +425,17 @@ void TESSpellList_RemoveSpell_TESForm_bool(void* apThis, TESForm* apSpell, unsig
                 return;
             }
             void* spell = RTDynamicCast(form, 0, TESForm_RTTI_Type_Descriptor, TESShout_RTTI_Type_Descriptor, 0);
-            TESSpellList_RemoveSpell_TESShout_bool(self, spell, maintain);
+            TESSpellList_RemoveSpell_TESShout(self, spell, maintain);
             return;
         }
         void* spell = RTDynamicCast(form, 0, TESForm_RTTI_Type_Descriptor, TESLevSpell_RTTI_Type_Descriptor, 0);
-        TESSpellList_RemoveSpell_TESLevSpell_bool(self, spell, maintain);
+        TESSpellList_RemoveSpell_TESLevSpell(self, spell, maintain);
         return;
     }
     void* spell = RTDynamicCast(form, 0, TESForm_RTTI_Type_Descriptor, SpellItem_RTTI_Type_Descriptor, 0);
-    TESSpellList_RemoveSpell_SpellItem_bool(self, spell, maintain);
+    TESSpellList_RemoveSpell_SpellItem(self, spell, maintain);
 }
-}   // namespace ns_TESSpellList_RemoveSpell_TESForm_bool
+}   // namespace ns_TESSpellList_RemoveSpell_TESForm
 
 // @f4 0x140167ce0
 namespace ns_TESSpellList_SaveGame {
@@ -578,80 +578,80 @@ void TESSpellList::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 }   // namespace ns_TESSpellList_SaveGame
 
 // @f4 0x140168230
-namespace ns_lambda_86f5d01f_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESSpellList_lambda_86f5d01f_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_86f5d01f_operator_call(const uint32_t& key, void* const& item)
+bool TESSpellList_lambda_86f5d01f_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_86f5d01f_operator_call
+}   // namespace ns_TESSpellList_lambda_86f5d01f_operator_call
 
 // @f4 0x1401682b0
-namespace ns_lambda_4359255a_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+namespace ns_TESSpellList_lambda_4359255a_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_4359255a_operator_call(const uint32_t& key, void* const& item)
+bool TESSpellList_lambda_4359255a_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_4359255a_operator_call
+}   // namespace ns_TESSpellList_lambda_4359255a_operator_call
 
 // @f4 0x140168330
-namespace ns_lambda_33749727_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS;
+namespace ns_TESSpellList_lambda_33749727_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_33749727_operator_call(const uint32_t& key, void* const& item)
+bool TESSpellList_lambda_33749727_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(static_cast<char*>(BSTSingletonSDMBase_pinstanceS) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_33749727_operator_call
+}   // namespace ns_TESSpellList_lambda_33749727_operator_call
 
 // @f4 0x1401683c0
-namespace ns_lambda_9899621b_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESSpellList_lambda_9899621b_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_9899621b_operator_call(void*, void* entry)
+bool TESSpellList_lambda_9899621b_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_9899621b_operator_call
+}   // namespace ns_TESSpellList_lambda_9899621b_operator_call
 
 // @f4 0x1401683e0
-namespace ns_lambda_9899621b_helper_func_cdecl {
+namespace ns_TESSpellList_lambda_9899621b_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_9899621b_helper_func_cdecl(void** handle)
+bool TESSpellList_lambda_9899621b_helper_func_cdecl(void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_9899621b_helper_func_cdecl
+}   // namespace ns_TESSpellList_lambda_9899621b_helper_func_cdecl
 
 // @f4 0x140168410
-namespace ns_lambda_8ee254ca_operator_call {
+namespace ns_TESSpellList_lambda_8ee254ca_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -659,26 +659,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_8ee254ca_operator_call(void* context, ManagedObject* const& object)
+bool TESSpellList_lambda_8ee254ca_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_8ee254ca_operator_call
+}   // namespace ns_TESSpellList_lambda_8ee254ca_operator_call
 
 // @f4 0x140168460
-namespace ns_lambda_8ee254ca_helper_func_cdecl {
+namespace ns_TESSpellList_lambda_8ee254ca_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -686,26 +686,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_8ee254ca_helper_func_cdecl(ManagedObject* const& object)
+bool TESSpellList_lambda_8ee254ca_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_8ee254ca_helper_func_cdecl
+}   // namespace ns_TESSpellList_lambda_8ee254ca_helper_func_cdecl
 
 // @f4 0x1401684e0
-namespace ns_lambda_9b9f2dcd_operator_call {
+namespace ns_TESSpellList_lambda_9b9f2dcd_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -713,26 +713,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_9b9f2dcd_operator_call(void* context, ManagedObject* const& object)
+bool TESSpellList_lambda_9b9f2dcd_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_9b9f2dcd_operator_call
+}   // namespace ns_TESSpellList_lambda_9b9f2dcd_operator_call
 
 // @f4 0x140168530
-namespace ns_lambda_9b9f2dcd_helper_func_cdecl {
+namespace ns_TESSpellList_lambda_9b9f2dcd_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -740,23 +740,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_9b9f2dcd_helper_func_cdecl(ManagedObject* const& object)
+bool TESSpellList_lambda_9b9f2dcd_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_9b9f2dcd_helper_func_cdecl
+}   // namespace ns_TESSpellList_lambda_9b9f2dcd_helper_func_cdecl
 
 // @f4 0x140168620
 namespace ns_BGSLoadGameBuffer_LoadFormID_SpellItem {
@@ -1617,34 +1617,34 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESSpellList
 
 // @f4 0x1429acd40
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESSpellList {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_TESSpellList;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESSpellList {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESSpellList;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_TESSpellList(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_TESSpellList);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESSpellList(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESSpellList);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESSpellList
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESSpellList
 
 // @f4 0x1429acd50
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESSpellList_2 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_TESSpellList_2;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESSpellList {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESSpellList;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_TESSpellList_2(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_TESSpellList_2);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESSpellList(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESSpellList);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESSpellList_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESSpellList
 
 // @f4 0x1429acd60
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESSpellList_3 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_TESSpellList_3;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESSpellList {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESSpellList;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_TESSpellList_3(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_TESSpellList_3);
+void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESSpellList(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESSpellList);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESSpellList_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESSpellList
 
 // @f4 0x1429acd70
 namespace ns_init_DEG_15_TESSpellList {
@@ -1672,11 +1672,11 @@ void init_DEG_1_TESSpellList()
 // @f4 0x1429acdb0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESSpellList {
 extern unsigned char EmptyIdentifierSC_TESSpellList[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_TESSpellList()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_TESSpellList, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESSpellList, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESSpellList
 
@@ -1791,28 +1791,28 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESSpellList
 
 // @f4 0x142b58480
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESSpellList {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESSpellList {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESSpellList()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESSpellList()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESSpellList
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESSpellList
 
 // @f4 0x142b58490
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESSpellList_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESSpellList {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESSpellList_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESSpellList()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESSpellList_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESSpellList
 
 // @f4 0x142b584a0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESSpellList_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESSpellList {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESSpellList_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESSpellList()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESSpellList_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESSpellList

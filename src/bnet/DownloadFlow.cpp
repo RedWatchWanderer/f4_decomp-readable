@@ -51,15 +51,15 @@ template <class T> class IProducerConsumerQueue {
 public:
   virtual ~IProducerConsumerQueue() {}
 };
-class QueueBuffer_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor {
+class QueueBuffer_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor_Job {
   char elements[0x40];
 
 public:
-  ~QueueBuffer_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor();
+  ~QueueBuffer_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor_Job();
 };
 class JobQueue : public IProducerConsumerQueue<UniquePtr<Job>> {
   size_t cursor;
-  QueueBuffer_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor buffers[2];
+  QueueBuffer_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor_Job buffers[2];
 };
 enum BNetError { success };
 namespace _impl {
@@ -235,7 +235,7 @@ struct Owned {
     }
 };
 
-void bnet_impl_detail_FixedString_Append_14(FixedString* target, const char* source, uint64_t count);
+void bnet_impl_detail_FixedString_Append_char_512_0_uint64(FixedString* target, const char* source, uint64_t count);
 // The same handle, seen through its base type.
 struct OwnedBase {
     void* object;
@@ -245,7 +245,7 @@ struct OwnedBase {
             destroy(object);
     }
 };
-OwnedBase bnet_impl_UniquePtrFactory_StaticCast_21(Owned& source);
+OwnedBase bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_FileChunk(Owned& source);
 
 struct Provider {
     virtual void slot0() = 0;
@@ -312,15 +312,15 @@ void Context::bnet_DownloadFlow_CompleteWithError(void* key, const Source* sourc
         record->secondValue = source->secondValue;
 
         record->primary.Clear();
-        bnet_impl_detail_FixedString_Append_14(&record->primary, source->primary.chars, source->primary.length);
+        bnet_impl_detail_FixedString_Append_char_512_0_uint64(&record->primary, source->primary.chars, source->primary.length);
 
         record->secondary.Clear();
-        bnet_impl_detail_FixedString_Append_14(&record->secondary, source->secondary.chars, source->secondary.length);
+        bnet_impl_detail_FixedString_Append_char_512_0_uint64(&record->secondary, source->secondary.chars, source->secondary.length);
 
         Register(key);
         state = 3;
 
-        Deliver(hook, bnet_impl_UniquePtrFactory_StaticCast_21(owned));
+        Deliver(hook, bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_FileChunk(owned));
 }
 }   // namespace ns_bnet_DownloadFlow_CompleteWithError
 
@@ -377,13 +377,13 @@ namespace bnet {
     };
 }
 
-extern void bnet_impl_FixedVector_resize_2(void* vector, size_t newSize); // src: PDB 1.10.155 bnet::_impl::FixedVector<uchar,1049600,1,bnet::_impl::StdAllocator<uchar>>::resize
+extern void bnet_impl_FixedVector_resize_uchar_1049600(void* vector, size_t newSize); // src: PDB 1.10.155 bnet::_impl::FixedVector<uchar,1049600,1,bnet::_impl::StdAllocator<uchar>>::resize
 
 // bnet::DownloadFlow::CopyToOverflow // src: PDB 1.10.155
 errno_t bnet::DownloadFlow::CopyToOverflow(const void* buffer, size_t count)
 {
     size_t oldSize = m_overflow.m_size;
-    bnet_impl_FixedVector_resize_2(&m_overflow, oldSize + count);
+    bnet_impl_FixedVector_resize_uchar_1049600(&m_overflow, oldSize + count);
     return memcpy_s(m_overflow.data() + oldSize, count, buffer, count);
 }
 }   // namespace ns_bnet_DownloadFlow_CopyToOverflow
@@ -859,14 +859,14 @@ void bnet_DownloadFlow_OnChunkDestruction(StateObject* object, void* handle)
 
 // @f4 0x14261db70
 namespace ns_bnet_DownloadFlow_OnDownloadStatIncremented {
-extern unsigned char string_2817[];
+extern unsigned char str_Download_stat_increment_failed_Server_me[];
 extern unsigned char bnet_Logger_s_minSeverity[];
 extern unsigned char bnet_Logger_s_maxDetail[];
 extern bool bnet_Logger_s_logFct[];
 void bnet_Logger_Log_bnet_BdkTestLogT(int, __int64, __int64, __int64) throw();
 __forceinline void Help_1(__int64& v1002, unsigned int& v1003, __int64& v1004, __int64 v1001)
 {
-    v1002 = (__int64)((__int64)string_2817);
+    v1002 = (__int64)((__int64)str_Download_stat_increment_failed_Server_me);
     v1003 = (unsigned int)((int)1);
     v1004 = (__int64)(v1001 + (__int64)552);
 }
@@ -929,7 +929,7 @@ struct Range1508 {
     uint64_t length;
 };
 
-struct Owner_14261df40 {
+struct Owner {
     uint8_t unk0000[0x1508];
     Range1508 range;
     uint8_t unk1528[0x101928 - 0x1528];
@@ -938,7 +938,7 @@ struct Owner_14261df40 {
 
 void std_vector_unsigned_char_bnet_impl_StdAllocator_unsigned_char_resize(Range1508* range, int flags);
 
-void bnet_DownloadFlow_ResetOverflow(Owner_14261df40* owner)
+void bnet_DownloadFlow_ResetOverflow(Owner* owner)
 {
     Range1508* range = &owner->range;
 

@@ -9,7 +9,7 @@
 namespace ns_BGSTransform_ctor {
 extern "C" {
 extern const unsigned char BGSTransform_vftable[];
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 void TESForm_ctor(void* self);   // TESForm base constructor  // src: PDB 1.10.155
@@ -40,10 +40,10 @@ BGSTransform::BGSTransform()   // src: PDB 1.10.155
 {
     TESForm_ctor(this);
     vftable = BGSTransform_vftable;
-    Data.Position.x = NiPoint3_ZERO_2;
+    Data.Position.x = NiPoint3_ZERO;
     Data.Position.y = NiPoint3_ZERO_y;
     Data.Position.z = NiPoint3_ZERO_z;
-    Data.Rotation.x = NiPoint3_ZERO_2;
+    Data.Rotation.x = NiPoint3_ZERO;
     Data.Rotation.y = NiPoint3_ZERO_y;
     Data.Rotation.z = NiPoint3_ZERO_z;
     float* zoom = &Data.fScale;
@@ -57,7 +57,7 @@ BGSTransform::BGSTransform()   // src: PDB 1.10.155
 
 // @f4 0x1402e0a30
 namespace ns_BGSTransform_InitializeData {
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
@@ -87,10 +87,10 @@ void BGSTransform_InitializeData(Container* object)
         return;
 
     float* fields = &values->unknown000;
-    fields[0] = NiPoint3_ZERO_2;
+    fields[0] = NiPoint3_ZERO;
     fields[1] = NiPoint3_ZERO_y;
     fields[2] = NiPoint3_ZERO_z;
-    fields[3] = NiPoint3_ZERO_2;
+    fields[3] = NiPoint3_ZERO;
     fields[4] = NiPoint3_ZERO_y;
     fields[5] = NiPoint3_ZERO_z;
     values->unknown018 = 1.0f;
@@ -100,45 +100,45 @@ void BGSTransform_InitializeData(Container* object)
 }   // namespace ns_BGSTransform_InitializeData
 
 // @f4 0x1402e0db0
-namespace ns_lambda_ae0c2dea_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSTransform_lambda_ae0c2dea_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_ae0c2dea_operator_call(const uint32_t& key, void* const& item)
+bool BGSTransform_lambda_ae0c2dea_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_ae0c2dea_operator_call
+}   // namespace ns_BGSTransform_lambda_ae0c2dea_operator_call
 
 // @f4 0x1402e0e40
-namespace ns_lambda_ba6c15d3_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSTransform_lambda_ba6c15d3_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_ba6c15d3_operator_call(void*, void* entry)
+bool BGSTransform_lambda_ba6c15d3_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_ba6c15d3_operator_call
+}   // namespace ns_BGSTransform_lambda_ba6c15d3_operator_call
 
 // @f4 0x1402e0e60
-namespace ns_lambda_ba6c15d3_helper_func_cdecl {
+namespace ns_BGSTransform_lambda_ba6c15d3_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_ba6c15d3_helper_func_cdecl(void** handle)
+bool BGSTransform_lambda_ba6c15d3_helper_func_cdecl(void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_ba6c15d3_helper_func_cdecl
+}   // namespace ns_BGSTransform_lambda_ba6c15d3_helper_func_cdecl
 
 // @f4 0x1402e0ea0
 namespace ns_ConcreteFormFactory_BGSTransform_7_ctor {

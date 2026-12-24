@@ -720,7 +720,7 @@ namespace Scaleform
 }   // namespace ns_Scaleform_Render_GlowFilter_Clone
 
 // @f4 0x142328ba0
-namespace ns_Scaleform_ArrayBase_InsertAt_u_int64_Scaleform_Ptr_Scaleform_Render_Filter {
+namespace ns_Scaleform_ArrayBase_InsertAt_Filter {
 // Scaleform is built against the static C runtime: memmove is called directly, not through the import table, so this
 // unit declares it itself instead of including the CRT headers (f4_common.h includes <string.h>, whose dllimport
 // declaration gives the import-table call). Placement new is declared here for the same reason.
@@ -1075,7 +1075,7 @@ class Filter : public RefCountVImpl
 template void ArrayBase<ArrayData<Ptr<Render::Filter>, AllocatorGH<Ptr<Render::Filter>, 2>, ArrayDefaultPolicy> >::InsertAt(UPInt index, const ValueType& val);
 
 }
-}   // namespace ns_Scaleform_ArrayBase_InsertAt_u_int64_Scaleform_Ptr_Scaleform_Render_Filter
+}   // namespace ns_Scaleform_ArrayBase_InsertAt_Filter
 
 // @f4 0x142328fa0
 namespace ns_Scaleform_Render_FilterSet_RemoveFilter {

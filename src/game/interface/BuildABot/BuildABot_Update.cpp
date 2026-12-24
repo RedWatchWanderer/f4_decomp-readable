@@ -169,7 +169,7 @@ extern void Actor_UpdateMagic(Actor *self, float afDelta);
 extern bool AIProcess_AreInitialSubGraphsLoaded(AIProcess *self, const Actor &arActor, int aePriority);
 extern void BSAnimationGraphManager_ForEachAnimationGraph_BuildABot(BSAnimationGraphManager *self, VisithkbGraphFunctor &arFunctor);
 // PDB: LoadAnimationGraphManager(IAnimationStreamRead &); takes the stand-in above (same object, same register).
-extern bool IAnimationGraphManagerHolder_LoadAnimationGraphManager_IAnimationStreamRead(IAnimationGraphManagerHolder *self, AnimationStreamLoadGame &arReadFrom);
+extern bool IAnimationGraphManagerHolder_LoadAnimationGraphManager(IAnimationGraphManagerHolder *self, AnimationStreamLoadGame &arReadFrom);
 extern bool IAnimationGraphManagerHolder_UpdateAnimationGraphManager_BSAnimationUpdateData(IAnimationGraphManagerHolder *self, const BSAnimationUpdateData &arUpdateData);
 extern bool BuildABot_InitializeToIdleAnimation(Actor &arActor, bool abInstant);
 extern void NiAVObject_Update(NiAVObject *apObject, ForwardableRequest *apRequest);
@@ -187,7 +187,7 @@ extern void BuildABot_UpdateRobot3D(Actor &arRobot);
 extern void BuildABot_PreviewMod(void *apNewMod);
 
 extern bool BuildABot_bEnabled;
-extern BSInputEventQueue *BSTSingletonSDMBase_pinstanceS_120;
+extern BSInputEventQueue *BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
 extern BSInputEventReceiver BuildABot_inputHandler;
 extern ObjectRefHandle BuildABot_hBuildRobot;
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
@@ -215,7 +215,7 @@ namespace BuildABot {
 // src: PC_PDB_2019 0x1409e79a0
 void Update() {
   if (BuildABot_bEnabled)
-    BSInputEventQueue_StartInputProcessing(BSTSingletonSDMBase_pinstanceS_120, BuildABot_inputHandler);
+    BSInputEventQueue_StartInputProcessing(BSTSingletonSDMBase_pinstanceS_BSInputEventQueue, BuildABot_inputHandler);
   NiPointer<TESObjectREFR> sprobot;
   BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(ObjectRefHandle(BuildABot_hBuildRobot), sprobot);
   if (BuildABot_hBuildRobot.iBits != BSUntypedPointerHandle_21_5_hNull) {
@@ -251,7 +251,7 @@ void Update() {
           robot = sprobot.m_pObject;
           if (BuildABot_AnimLoadFormBuffer_Buffer_pBuffer) {
             AnimationStreamLoadGame loadStream(&BuildABot_AnimLoadFormBuffer);
-            IAnimationGraphManagerHolder_LoadAnimationGraphManager_IAnimationStreamRead(&AnimHolder(*robot), loadStream);
+            IAnimationGraphManagerHolder_LoadAnimationGraphManager(&AnimHolder(*robot), loadStream);
           } else {
             BSAnimationUpdateData updateData(appTimer_fDelta);
             IAnimationGraphManagerHolder_UpdateAnimationGraphManager_BSAnimationUpdateData(&AnimHolder(*robot), updateData);

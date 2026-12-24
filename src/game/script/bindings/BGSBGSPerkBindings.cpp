@@ -46,7 +46,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSBGSPerkBindings()
 
 // @f4 0x142ad7810
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSPerkBindings {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSBGSPerkBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -54,7 +54,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSPerkBindings();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSBGSPerkBindings()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSBGSPerkBindings, string_2);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSBGSPerkBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSPerkBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSPerkBindings
@@ -93,7 +93,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSBGSPerkBindings()
 
 // @f4 0x142ad78a0
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSPerkBindings {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSBGSPerkBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -101,7 +101,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSPerkBindings()
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSPerkBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSBGSPerkBindings, string_2);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSBGSPerkBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSPerkBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSPerkBindings

@@ -519,9 +519,9 @@ namespace GFx {
 
 class ResourceKey { public: void* pKeyInterface; void* hKeyData; };
 
-struct ResourceSet_1421283d0
+struct LocalResourceSet
 {
-    void Scaleform_HashSetBase_RemoveAlt_Scaleform_GFx_ResourceKey(const ResourceKey& key); // HashSetBase<ResourceNode,...>::RemoveAlt<ResourceKey>
+    void Scaleform_HashSetBase_RemoveAlt_ResourceWeakLib(const ResourceKey& key); // HashSetBase<ResourceNode,...>::RemoveAlt<ResourceKey>
 };
 
 class ResourceWeakLib
@@ -529,7 +529,7 @@ class ResourceWeakLib
 public:
     char pad[0x18];
     Mutex ResourceLock;            // 0x18
-    ResourceSet_1421283d0 ResourceSet; // 0x40
+    LocalResourceSet ResourceSet; // 0x40
 };
 
 class ResourceLib
@@ -555,7 +555,7 @@ void ResourceLib::ResourceSlot::CancelResolve(const char* perrorMessage)
     Mutex::Locker lock(&pLib->ResourceLock);
     State = Resolve_Fail;
     ErrorMessage = perrorMessage;
-    pLib->ResourceSet.Scaleform_HashSetBase_RemoveAlt_Scaleform_GFx_ResourceKey(Key);
+    pLib->ResourceSet.Scaleform_HashSetBase_RemoveAlt_ResourceWeakLib(Key);
     ResolveComplete.SetEvent();
 }
 

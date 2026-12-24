@@ -5,25 +5,27 @@
 #include <new>
 #include "MemoryManager.h"
 #include "BSScrapArray.h"
+#include "BSTEventSource.h"
+#include <windows.h>
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <stddef.h>
 
 // @f4 0x140c3ada0
-namespace ns_lambda_3917b636_operator_call_PipboyPlayerInfoData {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_PipboyPlayerInfoData_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_PipboyPlayerInfoData(unsigned int* apValue, void** appObject)
+bool PipboyPlayerInfoData_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_PipboyPlayerInfoData
+}   // namespace ns_PipboyPlayerInfoData_lambda_3917b636_operator_call
 
 // @f4 0x140c3adf0
-namespace ns_lambda_4b841932_operator_call_PipboyPlayerInfoData {
+namespace ns_PipboyPlayerInfoData_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -35,24 +37,24 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b841932_operator_call_PipboyPlayerInfoData(void* context, Entry** item)
+bool PipboyPlayerInfoData_lambda_4b841932_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_PipboyPlayerInfoData
+}   // namespace ns_PipboyPlayerInfoData_lambda_4b841932_operator_call
 
 // @f4 0x140c3ae40
 namespace ns_PipboyPlayerInfoData_ctor {
@@ -719,9 +721,9 @@ struct PlayerUpdateEventSourceHolder
 };
 
 extern PlayerReference* pPlayer_2;
-extern EquipManager* BSTSingletonSDMBase_pinstanceS_71;
-extern PerkPointEventSourceHolder* BSTSingletonSDMBase_pinstanceS_260;
-extern PlayerUpdateEventSourceHolder* BSTSingletonSDMBase_pinstanceS_259;
+extern EquipManager* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
+extern PerkPointEventSourceHolder* BSTSingletonSDMBase_pinstanceS_PerkPointIncreaseEvent;
+extern PlayerUpdateEventSourceHolder* BSTSingletonSDMBase_pinstanceS_PlayerUpdateEvent;
 
 void PlayerCharacterQuestEvent_UnregisterSink(BSTEventSink<PlayerCharacterQuestEvent::Event>* sink);
 void SPECIALMenuEvent_UnregisterSink(BSTEventSink<SPECIALMenuEvent::NameChangedEvent>* sink);
@@ -796,18 +798,18 @@ void PipboyPlayerInfoData::DoClearSink()
     }
     PlayerCharacterQuestEvent_UnregisterSink(this);
     SPECIALMenuEvent_UnregisterSink(this);
-    BSTSingletonSDMBase_pinstanceS_71->equipEventSource.UnregisterSink(this);
+    BSTSingletonSDMBase_pinstanceS_ActorEquipManager->equipEventSource.UnregisterSink(this);
     BSTEventSink<PerkPointIncreaseEvent>* perkPointSink = this;
-    if (BSTSingletonSDMBase_pinstanceS_260)
+    if (BSTSingletonSDMBase_pinstanceS_PerkPointIncreaseEvent)
     {
-        BSTSingletonSDMBase_pinstanceS_260->perkPointIncreaseEventSource.UnregisterSink(perkPointSink);
+        BSTSingletonSDMBase_pinstanceS_PerkPointIncreaseEvent->perkPointIncreaseEventSource.UnregisterSink(perkPointSink);
     }
     LevelIncrease_UnregisterSink(this);
     HourPassed_UnregisterSink(this);
     BSTEventSink<PlayerUpdateEvent>* playerUpdateSink = this;
-    if (BSTSingletonSDMBase_pinstanceS_259)
+    if (BSTSingletonSDMBase_pinstanceS_PlayerUpdateEvent)
     {
-        BSTSingletonSDMBase_pinstanceS_259->playerUpdateEventSource.UnregisterSink(playerUpdateSink);
+        BSTSingletonSDMBase_pinstanceS_PlayerUpdateEvent->playerUpdateEventSource.UnregisterSink(playerUpdateSink);
     }
     BGSInventoryItemEvent_UnregisterSink(this);
     PlayerActiveEffectChanged_UnregisterSink(this);
@@ -826,7 +828,7 @@ void* PipboyPlayerInfoData_QDataObject(Obj* self) { return self->m_value; }
 }   // namespace ns_PipboyPlayerInfoData_QDataObject
 
 // @f4 0x140c3bd10
-namespace ns_PipboyPlayerInfoData_ProcessEvent_LevelIncrease_Event_BSTEventSource_LevelIncrease_Event {
+namespace ns_PipboyPlayerInfoData_ProcessEvent_LevelIncrease {
 // What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
 enum BSEventNotifyControl {
     BSEventNotify_Continue = 0,
@@ -1063,10 +1065,10 @@ BSEventNotifyControl PipboyPlayerInfoData::ProcessEvent(const LevelIncrease::Eve
     UnlockDataGroup();
     return BSEventNotify_Continue;
 }
-}   // namespace ns_PipboyPlayerInfoData_ProcessEvent_LevelIncrease_Event_BSTEventSource_LevelIncrease_Event
+}   // namespace ns_PipboyPlayerInfoData_ProcessEvent_LevelIncrease
 
 // @f4 0x140c3bde0
-namespace ns_PipboyPlayerInfoData_ProcessEvent_PerkPointIncreaseEvent_BSTEventSource_PerkPointIncreaseEvent {
+namespace ns_PipboyPlayerInfoData_ProcessEvent_PerkPointIncreaseEvent {
 // What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
 enum BSEventNotifyControl {
     BSEventNotify_Continue = 0,
@@ -1298,10 +1300,10 @@ BSEventNotifyControl PipboyPlayerInfoData::ProcessEvent(const PerkPointIncreaseE
     UnlockDataGroup();
     return BSEventNotify_Continue;
 }
-}   // namespace ns_PipboyPlayerInfoData_ProcessEvent_PerkPointIncreaseEvent_BSTEventSource_PerkPointIncreaseEvent
+}   // namespace ns_PipboyPlayerInfoData_ProcessEvent_PerkPointIncreaseEvent
 
 // @f4 0x140c3c130
-namespace ns_PipboyPlayerInfoData_ProcessEvent_PipboyPlayerInfoData_2 {
+namespace ns_PipboyPlayerInfoData_ProcessEvent_BGSInventoryListEvent {
 template <unsigned IndexBits, unsigned AgeShift>
 class BSUntypedPointerHandle {
 protected:
@@ -1423,17 +1425,17 @@ BSEventNotifyControl PipboyPlayerInfoData::ProcessEvent(const BGSInventoryListEv
     }
     return kContinue;
 }
-}   // namespace ns_PipboyPlayerInfoData_ProcessEvent_PipboyPlayerInfoData_2
+}   // namespace ns_PipboyPlayerInfoData_ProcessEvent_BGSInventoryListEvent
 
 // @f4 0x140c3c260
-namespace ns_PipboyPlayerInfoData_ProcessEvent_PipboyPlayerInfoData_3 {
+namespace ns_PipboyPlayerInfoData_ProcessEvent_ActorEquipManagerEvent {
 uint64_t PipboyPlayerInfoData_FillArmorData(uint64_t, uint64_t);
 uint64_t PipboyPlayerInfoData_UpdateCarryWeightData(uint64_t);
 uint64_t PipboyPlayerInfoData_FillWeaponData(uint64_t, uint64_t);
 
 extern uint64_t pPlayer_2;
 
-uint32_t PipboyPlayerInfoData_ProcessEvent_PipboyPlayerInfoData(uint64_t arg1, uint64_t arg2)
+uint32_t PipboyPlayerInfoData_ProcessEvent_ActorEquipManagerEvent(uint64_t arg1, uint64_t arg2)
 {
     uint32_t result;
     const uint64_t value41 = pPlayer_2;
@@ -1454,10 +1456,10 @@ uint32_t PipboyPlayerInfoData_ProcessEvent_PipboyPlayerInfoData(uint64_t arg1, u
     result = 0;
     return result;
 }
-}   // namespace ns_PipboyPlayerInfoData_ProcessEvent_PipboyPlayerInfoData_3
+}   // namespace ns_PipboyPlayerInfoData_ProcessEvent_ActorEquipManagerEvent
 
 // @f4 0x140c3c2d0
-namespace ns_PipboyPlayerInfoData_ProcessEvent_PipboyPlayerInfoData_4 {
+namespace ns_PipboyPlayerInfoData_ProcessEvent_PerkValueEvents {
 uint64_t PipboyDataGroup_LockDataGroup(uint64_t);
 uint64_t PipboyPlayerInfoData_UpdateCarryWeightData(uint64_t);
 uint64_t PipboyPlayerInfoData_FillArmorData(uint64_t);
@@ -1466,7 +1468,7 @@ uint64_t PipboyDataGroup_UnlockDataGroup(uint64_t);
 
 extern uint32_t hPlayer_2;
 
-uint32_t PipboyPlayerInfoData_ProcessEvent_PipboyPlayerInfoData_2(uint64_t arg1, uint64_t arg2)
+uint32_t PipboyPlayerInfoData_ProcessEvent_PerkValueEvents(uint64_t arg1, uint64_t arg2)
 {
     const uint32_t value41 = hPlayer_2;
     const uint32_t value101 = *reinterpret_cast<const uint32_t*>(arg2);
@@ -1479,10 +1481,10 @@ uint32_t PipboyPlayerInfoData_ProcessEvent_PipboyPlayerInfoData_2(uint64_t arg1,
     }
     return 0;
 }
-}   // namespace ns_PipboyPlayerInfoData_ProcessEvent_PipboyPlayerInfoData_4
+}   // namespace ns_PipboyPlayerInfoData_ProcessEvent_PerkValueEvents
 
 // @f4 0x140c3c580
-namespace ns_PipboyPlayerInfoData_ProcessEvent_PipboyPlayerInfoData_5 {
+namespace ns_PipboyPlayerInfoData_ProcessEvent_SPECIALMenuEvent {
 // addr: 0x140c3c580
 // src: PC_PDB_2019 0x140c3c580
 // src: public symbol name, PC_PDB_2019 0x140c3c580
@@ -1495,17 +1497,17 @@ namespace BSCRC32
 }
 
 // BSFixedStringCS
-class BSFixedStringCS_140c3c580
+class LocalBSFixedStringCS
 {
 public:
     const char* pData;
-    BSFixedStringCS_140c3c580* BSFixedStringCS_ctor_char(const char* apString) throw();                 // constructor
+    LocalBSFixedStringCS* BSFixedStringCS_ctor_char(const char* apString) throw();                 // constructor
     void BSFixedStringCS_dtor() throw();                                                            // destructor
-    BSFixedStringCS_140c3c580* BSFixedStringCS_operator_assign_BSFixedString(const BSFixedStringCS_140c3c580& arRhs) throw(); // assignment
+    LocalBSFixedStringCS* BSFixedStringCS_operator_assign(const LocalBSFixedStringCS& arRhs) throw(); // assignment
 };
 
 // TESObjectREFR
-struct TESObjectREFR_140c3c580
+struct LocalTESObjectREFR
 {
     const char* TESObjectREFR_GetBaseFullName() const throw();  // GetBaseFullName
 };
@@ -1519,13 +1521,13 @@ struct PipboyValue
     virtual void v4();
     virtual void SetDirty() throw();  // +0x28
     char pad08[0x18 - 0x08];
-    BSFixedStringCS_140c3c580 kValue;           // +0x18
+    LocalBSFixedStringCS kValue;           // +0x18
 
-    void SetString(const BSFixedStringCS_140c3c580& arValue) throw()
+    void SetString(const LocalBSFixedStringCS& arValue) throw()
     {
         if (kValue.pData != arValue.pData)
         {
-            kValue.BSFixedStringCS_operator_assign_BSFixedString(arValue);
+            kValue.BSFixedStringCS_operator_assign(arValue);
             SetDirty();
         }
     }
@@ -1545,7 +1547,7 @@ struct Entry
     Entry* pNext;
 };
 
-struct PipboyObject_140c3c580
+struct LocalPipboyObject
 {
     char pad00[0x24];
     uint32_t uiCapacity;              // +0x24
@@ -1580,51 +1582,51 @@ struct PipboyObject_140c3c580
 };
 
 // PipboyPlayerInfoData, seen through its event sink base
-struct PipboyPlayerInfoData_140c3c580
+struct LocalPipboyPlayerInfoData
 {
     char pad00[0x30];
-    PipboyObject_140c3c580* pPlayerInfoObject;  // +0x30
+    LocalPipboyObject* pPlayerInfoObject;  // +0x30
 
-    int PipboyPlayerInfoData_ProcessEvent_PipboyPlayerInfoData_3(const void* apEvent, void* apSource);
+    int PipboyPlayerInfoData_ProcessEvent_SPECIALMenuEvent(const void* apEvent, void* apSource);
 };
 
 extern Key PipboyPlayerInfoData_PlayerNameKeySC;
-extern TESObjectREFR_140c3c580* pPlayer_2;
+extern LocalTESObjectREFR* pPlayer_2;
 
-int PipboyPlayerInfoData_140c3c580::PipboyPlayerInfoData_ProcessEvent_PipboyPlayerInfoData_3(const void* apEvent, void* apSource)
+int LocalPipboyPlayerInfoData::PipboyPlayerInfoData_ProcessEvent_SPECIALMenuEvent(const void* apEvent, void* apSource)
 {
-    PipboyObject_140c3c580* pObject = pPlayerInfoObject;
-    TESObjectREFR_140c3c580* pPlayer = pPlayer_2;
+    LocalPipboyObject* pObject = pPlayerInfoObject;
+    LocalTESObjectREFR* pPlayer = pPlayer_2;
     PipboyValue* pValue = 0;
     Entry* pEntry = pObject->Find(PipboyPlayerInfoData_PlayerNameKeySC);
     if (pEntry)
         pValue = pEntry->pValue;
-    BSFixedStringCS_140c3c580 kStorage;
-    BSFixedStringCS_140c3c580& kName = *kStorage.BSFixedStringCS_ctor_char(pPlayer->TESObjectREFR_GetBaseFullName());
+    LocalBSFixedStringCS kStorage;
+    LocalBSFixedStringCS& kName = *kStorage.BSFixedStringCS_ctor_char(pPlayer->TESObjectREFR_GetBaseFullName());
     pValue->SetString(kName);
     kName.BSFixedStringCS_dtor();
     return 0;
 }
-}   // namespace ns_PipboyPlayerInfoData_ProcessEvent_PipboyPlayerInfoData_5
+}   // namespace ns_PipboyPlayerInfoData_ProcessEvent_SPECIALMenuEvent
 
 // @f4 0x140c3c660
-namespace ns_PipboyPlayerInfoData_ProcessEvent_PlayerUpdateEvent_BSTEventSource_PlayerUpdateEvent {
+namespace ns_PipboyPlayerInfoData_ProcessEvent_PlayerUpdateEvent {
 void PipboyDataGroup_LockDataGroup(char*);
 void PipboyDataGroup_UnlockDataGroup(char*);
 void PipboyPlayerInfoData_UpdateHPGain(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint32_t PipboyPlayerInfoData_ProcessEvent_PlayerUpdateEvent_BSTEventSource_PlayerUpdateEvent(char* arg0)
+uint32_t PipboyPlayerInfoData_ProcessEvent_PlayerUpdateEvent(char* arg0)
 {
     PipboyDataGroup_LockDataGroup((arg0 - 0xD8));
     PipboyPlayerInfoData_UpdateHPGain((arg0 - 0xD8));
     PipboyDataGroup_UnlockDataGroup((arg0 - 0xD8));
     return 0;
 }
-}   // namespace ns_PipboyPlayerInfoData_ProcessEvent_PlayerUpdateEvent_BSTEventSource_PlayerUpdateEvent
+}   // namespace ns_PipboyPlayerInfoData_ProcessEvent_PlayerUpdateEvent
 
 // @f4 0x140c3c6a0
-namespace ns_PipboyPlayerInfoData_ProcessEvent_PipboyPlayerInfoData_6 {
+namespace ns_PipboyPlayerInfoData_ProcessEvent_BGSInventoryItemEvent {
 class PipboyPlayerInfoData;
 class PipboyFormList;
 
@@ -1646,7 +1648,7 @@ struct PipboyInfoEvent {
 };
 
 extern uint32_t hPlayer_2;              // the player's form ID
-extern PipboyFormList* BSTSingletonSDMBase_pinstanceS_49;       // the list the entry is looked up in
+extern PipboyFormList* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;       // the list the entry is looked up in
 PipboyInfoEntry* BGSInventoryInterface_RequestInventoryItem(PipboyFormList* list, const void* key);    // finds the entry
 bool TESContainer_IsGold(PipboyInfoForm* form);                                 // whether the form is a special item
 void PipboyPlayerInfoData_UpdateGoldData(PipboyPlayerInfoData* data);                           // updates for a special item
@@ -1656,10 +1658,10 @@ void PipboyPlayerInfoData_UpdateCarryWeightData(PipboyPlayerInfoData* data);    
 
 // src: RTTI (slot 1 of PipboyPlayerInfoData's vtable for its event sink at +0xE0); the function's name is not known.
 // For the player's events, runs the update for the entry's kind, then the common update. Continues the chain (0).
-uint32_t PipboyPlayerInfoData_ProcessEvent_PipboyPlayerInfoData_4(void* sink, const PipboyInfoEvent* event)
+uint32_t PipboyPlayerInfoData_ProcessEvent_BGSInventoryItemEvent(void* sink, const PipboyInfoEvent* event)
 {
     if (event->ownerID == hPlayer_2) {
-        PipboyInfoEntry* entry = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_49, event->key);
+        PipboyInfoEntry* entry = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, event->key);
         if (entry) {
             if (TESContainer_IsGold(entry->form)) {
                 PipboyPlayerInfoData_UpdateGoldData(reinterpret_cast<PipboyPlayerInfoData*>(reinterpret_cast<char*>(sink) - 0xe0));
@@ -1676,37 +1678,37 @@ uint32_t PipboyPlayerInfoData_ProcessEvent_PipboyPlayerInfoData_4(void* sink, co
     }
     return 0;
 }
-}   // namespace ns_PipboyPlayerInfoData_ProcessEvent_PipboyPlayerInfoData_6
+}   // namespace ns_PipboyPlayerInfoData_ProcessEvent_BGSInventoryItemEvent
 
 // @f4 0x140c3c7f0
-namespace ns_PipboyPlayerInfoData_ProcessEvent_PipboyPlayerInfoData_8 {
+namespace ns_PipboyPlayerInfoData_ProcessEvent_PlayerCharacterQuestEvent {
 uint64_t PipboyDataGroup_LockDataGroup(uint64_t);
 uint64_t PipboyPlayerInfoData_UpdateCarryWeightData(uint64_t);
 uint64_t PipboyDataGroup_UnlockDataGroup(uint64_t);
 
-uint32_t PipboyPlayerInfoData_ProcessEvent_PipboyPlayerInfoData_5(uint64_t arg1)
+uint32_t PipboyPlayerInfoData_ProcessEvent_PlayerCharacterQuestEvent(uint64_t arg1)
 {
     PipboyDataGroup_LockDataGroup(arg1 - 0xf0);
     PipboyPlayerInfoData_UpdateCarryWeightData(arg1 - 0xf0);
     PipboyDataGroup_UnlockDataGroup(arg1 - 0xf0);
     return 0;
 }
-}   // namespace ns_PipboyPlayerInfoData_ProcessEvent_PipboyPlayerInfoData_8
+}   // namespace ns_PipboyPlayerInfoData_ProcessEvent_PlayerCharacterQuestEvent
 
 // @f4 0x140c3c830
-namespace ns_PipboyPlayerInfoData_ProcessEvent_PipboyPlayerInfoData_9 {
+namespace ns_PipboyPlayerInfoData_ProcessEvent_PlayerDifficultySettingChanged {
 uint64_t PipboyDataGroup_LockDataGroup(uint64_t);
 uint64_t PipboyPlayerInfoData_UpdateCarryWeightData(uint64_t);
 uint64_t PipboyDataGroup_UnlockDataGroup(uint64_t);
 
-uint32_t PipboyPlayerInfoData_ProcessEvent_PipboyPlayerInfoData_6(uint64_t arg1)
+uint32_t PipboyPlayerInfoData_ProcessEvent_PlayerDifficultySettingChanged(uint64_t arg1)
 {
     PipboyDataGroup_LockDataGroup(arg1 - 0xf8);
     PipboyPlayerInfoData_UpdateCarryWeightData(arg1 - 0xf8);
     PipboyDataGroup_UnlockDataGroup(arg1 - 0xf8);
     return 0;
 }
-}   // namespace ns_PipboyPlayerInfoData_ProcessEvent_PipboyPlayerInfoData_9
+}   // namespace ns_PipboyPlayerInfoData_ProcessEvent_PlayerDifficultySettingChanged
 
 // @f4 0x140c3d450
 namespace ns_PipboyPlayerInfoData_UpdateGoldData {
@@ -1785,7 +1787,7 @@ void PipboyPlayerInfoData::UpdateGoldData()
 }   // namespace ns_PipboyPlayerInfoData_UpdateGoldData
 
 // @f4 0x140c3d600
-namespace ns_lambda_f660576b_operator_call {
+namespace ns_PipboyPlayerInfoData_lambda_f660576b_operator_call {
 namespace BSContainer
 {
     enum ForEachResult
@@ -1875,10 +1877,10 @@ BSContainer::ForEachResult lambda_f660576b5ebea5e87e1331fefea895a5::operator()(c
     }
     return BSContainer::Continue;
 }
-}   // namespace ns_lambda_f660576b_operator_call
+}   // namespace ns_PipboyPlayerInfoData_lambda_f660576b_operator_call
 
 // @f4 0x140c3d890
-namespace ns_lambda_5cbc311f_operator_call {
+namespace ns_PipboyPlayerInfoData_lambda_5cbc311f_operator_call {
 struct Handle {
     void* entry;
 };
@@ -1888,7 +1890,7 @@ void* BGSInventoryItem_GetStackAt(void* h, int x);
 int PipboyInventoryData_GetItemIconID(void* e, void* y);
 void PipboyInventoryUtils_FillDamageTypeInfo(void* h, void* y, void* arr);
 
-int lambda_5cbc311f_operator_call(void** a, void* b)
+int PipboyPlayerInfoData_lambda_5cbc311f_operator_call(void** a, void* b)
 {
     Handle* hb = (Handle*)b;
     int x = BGSInventoryItem_GetEquippedStackID(b);
@@ -1905,65 +1907,65 @@ int lambda_5cbc311f_operator_call(void** a, void* b)
     }
     return 1;
 }
-}   // namespace ns_lambda_5cbc311f_operator_call
+}   // namespace ns_PipboyPlayerInfoData_lambda_5cbc311f_operator_call
 
 // @f4 0x140c3d920
-namespace ns_lambda_5e6b698f_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_PipboyPlayerInfoData_lambda_5e6b698f_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_5e6b698f_operator_call(unsigned int* apValue, void** appObject)
+bool PipboyPlayerInfoData_lambda_5e6b698f_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_5e6b698f_operator_call
+}   // namespace ns_PipboyPlayerInfoData_lambda_5e6b698f_operator_call
 
 // @f4 0x140c3d9a0
-namespace ns_lambda_0ff3f178_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_PipboyPlayerInfoData_lambda_0ff3f178_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_0ff3f178_operator_call(unsigned int* apValue, void** appObject)
+bool PipboyPlayerInfoData_lambda_0ff3f178_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_0ff3f178_operator_call
+}   // namespace ns_PipboyPlayerInfoData_lambda_0ff3f178_operator_call
 
 // @f4 0x140c3da30
-namespace ns_lambda_03146513_operator_call {
+namespace ns_PipboyPlayerInfoData_lambda_03146513_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_03146513_operator_call(void*, void** handle)
+bool PipboyPlayerInfoData_lambda_03146513_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_03146513_operator_call
+}   // namespace ns_PipboyPlayerInfoData_lambda_03146513_operator_call
 
 // @f4 0x140c3da50
-namespace ns_lambda_03146513_helper_func_cdecl {
+namespace ns_PipboyPlayerInfoData_lambda_03146513_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
 
-extern EventSource* BSTSingletonSDMBase_pinstanceS_2;
+extern EventSource* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool lambda_03146513_helper_func_cdecl(EventSink* sink)
+bool PipboyPlayerInfoData_lambda_03146513_helper_func_cdecl(EventSink* sink)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, sink);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
     return true;
 }
-}   // namespace ns_lambda_03146513_helper_func_cdecl
+}   // namespace ns_PipboyPlayerInfoData_lambda_03146513_helper_func_cdecl
 
 // @f4 0x140c3daa0
-namespace ns_lambda_ff2012ea_operator_call {
+namespace ns_PipboyPlayerInfoData_lambda_ff2012ea_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -1975,27 +1977,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_ff2012ea_operator_call(void* context, Entry** item)
+bool PipboyPlayerInfoData_lambda_ff2012ea_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_ff2012ea_operator_call
+}   // namespace ns_PipboyPlayerInfoData_lambda_ff2012ea_operator_call
 
 // @f4 0x140c3daf0
-namespace ns_lambda_ff2012ea_helper_func_cdecl {
+namespace ns_PipboyPlayerInfoData_lambda_ff2012ea_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -2003,47 +2005,47 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_ff2012ea_helper_func_cdecl(ManagedObject* const& object)
+bool PipboyPlayerInfoData_lambda_ff2012ea_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_ff2012ea_helper_func_cdecl
+}   // namespace ns_PipboyPlayerInfoData_lambda_ff2012ea_helper_func_cdecl
 
 // @f4 0x140c3db60
-namespace ns_lambda_091428da_operator_call {
-extern "C" bool BGSInventoryItem_IsEquipped_u_int(void*, int);
-extern "C" int lambda_f660576b_operator_call(void*, void*);
-int lambda_091428da_operator_call(void** self, void* arg2) {
-    if (BGSInventoryItem_IsEquipped_u_int(arg2, 0)) {
-        return lambda_f660576b_operator_call(*self, arg2);
+namespace ns_PipboyPlayerInfoData_lambda_091428da_operator_call {
+extern "C" bool BGSInventoryItem_IsEquipped_uint(void*, int);
+extern "C" int PipboyPlayerInfoData_lambda_f660576b_operator_call(void*, void*);
+int PipboyPlayerInfoData_lambda_091428da_operator_call(void** self, void* arg2) {
+    if (BGSInventoryItem_IsEquipped_uint(arg2, 0)) {
+        return PipboyPlayerInfoData_lambda_f660576b_operator_call(*self, arg2);
     }
     return 1;
 }
-}   // namespace ns_lambda_091428da_operator_call
+}   // namespace ns_PipboyPlayerInfoData_lambda_091428da_operator_call
 
 // @f4 0x140c3dc20
-namespace ns_lambda_b416b61a_operator_call {
-extern "C" bool BGSInventoryItem_IsEquipped_u_int(void*, int);
-extern "C" int lambda_5cbc311f_operator_call(void*, void*);
-int lambda_b416b61a_operator_call(void** self, void* arg2) {
-    if (BGSInventoryItem_IsEquipped_u_int(arg2, 0)) {
-        return lambda_5cbc311f_operator_call(*self, arg2);
+namespace ns_PipboyPlayerInfoData_lambda_b416b61a_operator_call {
+extern "C" bool BGSInventoryItem_IsEquipped_uint(void*, int);
+extern "C" int PipboyPlayerInfoData_lambda_5cbc311f_operator_call(void*, void*);
+int PipboyPlayerInfoData_lambda_b416b61a_operator_call(void** self, void* arg2) {
+    if (BGSInventoryItem_IsEquipped_uint(arg2, 0)) {
+        return PipboyPlayerInfoData_lambda_5cbc311f_operator_call(*self, arg2);
     }
     return 1;
 }
-}   // namespace ns_lambda_b416b61a_operator_call
+}   // namespace ns_PipboyPlayerInfoData_lambda_b416b61a_operator_call
 
 // @f4 0x140c3dc70
 namespace ns_BSTArray_BSTTuple_unsigned_int_float_BSScrapArrayAllocator_Add_int_float {
@@ -2161,13 +2163,13 @@ Result1* PipboyObject_CreateMember_char(unsigned __int64 auiArg0, unsigned __int
 }   // namespace ns_PipboyObject_CreateMember_char
 
 // @f4 0x140c3de60
-namespace ns_Find_PipboyPlayerInfoData {
+namespace ns_Find_PerkPointIncreaseEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-int32_t Find_PipboyPlayerInfoData(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_PerkPointIncreaseEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -2176,17 +2178,17 @@ int32_t Find_PipboyPlayerInfoData(BSTPointerArray* array, void* const* key, uint
     }
     return index;
 }
-}   // namespace ns_Find_PipboyPlayerInfoData
+}   // namespace ns_Find_PerkPointIncreaseEvent_ArrayEqualFunctor
 
 // @f4 0x140c3deb0
-namespace ns_Find_PipboyPlayerInfoData_2 {
+namespace ns_Find_BSTEventSink_PerkPointIncreaseEvent {
 struct PointerArray {
     void** elements;
     uint32_t capacity;
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_PipboyPlayerInfoData_2(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_PerkPointIncreaseEvent(PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -2196,7 +2198,7 @@ int32_t Find_PipboyPlayerInfoData_2(PointerArray* array, void* const& item)
     }
     return index;
 }
-}   // namespace ns_Find_PipboyPlayerInfoData_2
+}   // namespace ns_Find_BSTEventSink_PerkPointIncreaseEvent
 
 // @f4 0x140c3df00
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_091428da {
@@ -2213,12 +2215,12 @@ struct ElementList {
     Element* end() const { return base.size == 0 ? 0 : static_cast<Element*>(allocator.data) + base.size; }
 };
 
-extern bool BGSInventoryItem_IsEquipped_u_int(Element* element, int flags);
-extern int lambda_f660576b_operator_call(void* context, Element* element);
+extern bool BGSInventoryItem_IsEquipped_uint(Element* element, int flags);
+extern int PipboyPlayerInfoData_lambda_f660576b_operator_call(void* context, Element* element);
 
 inline int Visit(Element* element, void** context) {
-    if (BGSInventoryItem_IsEquipped_u_int(element, 0)) {
-        return lambda_f660576b_operator_call(*context, element);
+    if (BGSInventoryItem_IsEquipped_uint(element, 0)) {
+        return PipboyPlayerInfoData_lambda_f660576b_operator_call(*context, element);
     }
     return 1;
 }
@@ -2395,11 +2397,1424 @@ BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::Fo
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b416b61a
 
+// @f4 0x140c3e0a0
+namespace ns_BGSInventoryList_ForEach_lambda_b416b61a {
+// The engine's read/write lock (BSReadWriteLock).
+struct ReadWriteLock {
+    uint32_t writerThread;
+    uint32_t lockCount;
+};
+void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
+void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
+
+// Holds a read lock for the lifetime of the scope.
+struct ReadLockGuard {
+    explicit ReadLockGuard(ReadWriteLock* lock) : lock(lock) { BSReadWriteLock_LockForRead(lock); }
+    ~ReadLockGuard() { if (lock) BSReadWriteLock_UnlockRead(lock); }
+    ReadWriteLock* lock;
+};
+
+struct Collection {
+    char pad00[0x58];
+    char items[0x20];             // 58
+    ReadWriteLock lock;  // 78
+
+    void BGSInventoryList_ForEach_lambda_b416b61a(void* argument);
+};
+// Work on the items with `argument`.
+void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b416b61a(void* items, void* argument) throw();
+
+// Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b416b61a on the items under the read lock.
+void Collection::BGSInventoryList_ForEach_lambda_b416b61a(void* argument)
+{
+    ReadLockGuard guard(&lock);
+    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b416b61a(items, argument);
+}
+}   // namespace ns_BGSInventoryList_ForEach_lambda_b416b61a
+
+// @f4 0x140c3e0f0
+namespace ns_ActorValue_ForEachActorValue_lambda_bb1b755a {
+// addr: 0x140bb2c10
+// src: public symbol name, PC_PDB_2019 0x140bb2c10
+// ActorValue::ForEachActorValue<lambda>(arFunctor, aeType)
+
+struct ActorValueInfo
+{
+    char pad000[0x16c];
+    unsigned int flags;
+    int type;
+};
+
+struct AVInfoArray
+{
+    ActorValueInfo** data;
+    unsigned int capacity;
+    unsigned int pad;
+    unsigned int size;
+};
+
+struct LocalActorValue
+{
+    char pad000[0x438];
+    AVInfoArray avList;
+};
+
+struct ActorValueOwnerList
+{
+    char pad000[0x998];
+    AVInfoArray avList;
+};
+
+struct Lambda;
+
+// BSTSingletonImplicit<ActorValue>::QInstance
+LocalActorValue& BSTSingletonImplicit_ActorValue_QInstance();
+// lambda operator()
+int PipboyPlayerInfoData_lambda_bb1b755a_operator_call(const Lambda* functor, ActorValueInfo* info);
+extern ActorValueOwnerList* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+
+void ActorValue_ForEachActorValue_lambda_bb1b755a(const Lambda& arFunctor, int aeType)
+{
+    if (aeType == 5)
+    {
+        AVInfoArray& arr = BSTSingletonImplicit_ActorValue_QInstance().avList;
+        ActorValueInfo** it = 0;
+        if (arr.size)
+            it = arr.data;
+        ActorValueInfo** end = 0;
+        if (arr.size)
+            end = arr.data + arr.size;
+        for (; it != end; ++it)
+        {
+            ActorValueInfo* info = *it;
+            if (info)
+            {
+                if (!PipboyPlayerInfoData_lambda_bb1b755a_operator_call(&arFunctor, info))
+                    return;
+            }
+        }
+    }
+    else
+    {
+        AVInfoArray& arr = BSTSingletonSDMBase_pinstanceS_TESDataHandler->avList;
+        ActorValueInfo** it = 0;
+        if (arr.size)
+            it = arr.data;
+        ActorValueInfo** end = 0;
+        if (arr.size)
+            end = arr.data + arr.size;
+        for (; it != end; ++it)
+        {
+            ActorValueInfo* info = *it;
+            if (info && (aeType == 10 || info->type == aeType) && !(bool)((info->flags >> 1) & 1))
+            {
+                if (!PipboyPlayerInfoData_lambda_bb1b755a_operator_call(&arFunctor, info))
+                    return;
+            }
+        }
+    }
+}
+}   // namespace ns_ActorValue_ForEachActorValue_lambda_bb1b755a
+
+// @f4 0x140c3e220
+namespace ns_TESObjectREFR_ForEachEquippedItem_lambda_f660576b {
+// Read lock taken around the walk.  src: reasoned (lock/unlock pair on +0x78)
+struct EntryLock {
+    uint32_t words[2];
+};
+
+void BSReadWriteLock_LockForRead(EntryLock* lock) throw();
+void BSReadWriteLock_UnlockRead(EntryLock* lock) throw();
+
+struct ReadLockGuard {
+    EntryLock* lock;
+    ReadLockGuard(EntryLock* target) : lock(target) { BSReadWriteLock_LockForRead(lock); }
+    ~ReadLockGuard()
+    {
+        if (lock)
+            BSReadWriteLock_UnlockRead(lock);
+    }
+};
+
+// 16-byte entry.  src: reasoned layout
+struct LocalEntry {
+    void* first;
+    void* second;
+};
+
+// Entry list: array data at +0x58, count at +0x68, lock at +0x78.  src: reasoned layout
+struct EntryList {
+    uint8_t unk00[0x58];
+    LocalEntry* entries;
+    uint32_t capacity;
+    uint32_t pad64;
+    uint32_t count;
+    uint8_t unk6C[0xc];
+    EntryLock lock;
+
+    inline LocalEntry* Begin() { return !count ? 0 : entries; }
+    inline LocalEntry* End() { return !count ? 0 : entries + count; }
+};
+
+struct EntryOwner {
+    uint8_t unk00[0xf8];
+    EntryList* list;
+};
+
+struct EntryVisitor;
+
+bool BGSInventoryItem_IsEquipped_uint(LocalEntry* entry, void* filter) throw();
+uint32_t PipboyPlayerInfoData_lambda_f660576b_operator_call(EntryVisitor* visitor, LocalEntry* entry) throw();
+
+// src: reasoned name (under the list's read lock, passes every accepted entry to the visitor until it stops)
+void EntryOwner_VisitEntries(EntryOwner* owner, EntryVisitor* visitor)
+{
+    EntryList* list = owner->list;
+    if (!list)
+        return;
+    ReadLockGuard guard(&list->lock);
+    struct { LocalEntry* p; } it;
+    it.p = list->Begin();
+    LocalEntry* end = list->End();
+    for (; it.p != end; ++it.p) {
+        if (BGSInventoryItem_IsEquipped_uint(it.p, 0)) {
+            if (PipboyPlayerInfoData_lambda_f660576b_operator_call(visitor, it.p) != 1)
+                break;
+        }
+    }
+}
+}   // namespace ns_TESObjectREFR_ForEachEquippedItem_lambda_f660576b
+
+// @f4 0x140c3e2d0
+namespace ns_TESDataHandler_ForEachFormOfType_lambda_29995e81 {
+struct Item {
+    uint8_t field_000[0x16c];
+    uint32_t flags;
+    uint32_t kind;
+};
+
+struct ItemList {
+    Item** begin() const { return base.size == 0 ? 0 : static_cast<Item**>(allocator.data); }
+    Item** end() const { return base.size == 0 ? 0 : static_cast<Item**>(allocator.data) + base.size; }
+
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+};
+
+struct Owner {
+    uint64_t field_00;
+    uint64_t field_08;
+    uint64_t field_10;
+    uint64_t field_18;
+    uint64_t field_20;
+    uint64_t field_28;
+    uint64_t field_30;
+    uint64_t field_38;
+    uint64_t field_40;
+    uint64_t field_48;
+    uint64_t field_50;
+    uint64_t field_58;
+    uint64_t field_60;
+    ItemList lists[1];
+};
+
+struct Query {
+    const int* wanted;
+    void* target;
+};
+
+int PipboyPlayerInfoData_lambda_bb1b755a_operator_call(void* target, Item* item);
+
+// Walks one list and stops at the first matching item the target rejects.
+void TESDataHandler_ForEachFormOfType_lambda_29995e81(Owner* owner, int index, Query* query) {
+    for (Item* item : owner->lists[index]) {
+        if (item) {
+            int kind = *query->wanted;
+            if (kind == 10 || item->kind == kind) {
+                bool disabled = ((item->flags >> 1) & 1) != 0;
+                if (!disabled) {
+                    if (PipboyPlayerInfoData_lambda_bb1b755a_operator_call(query->target, item) == 0)
+                        break;
+                }
+            }
+        }
+    }
+}
+}   // namespace ns_TESDataHandler_ForEachFormOfType_lambda_29995e81
+
+// @f4 0x140c3e360
+namespace ns_PipboyObject_GetMember_PipboyPrimitiveValue_char {
+extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
+
+struct ScatterEntry { uint64_t key; void* value; ScatterEntry* next; };
+
+struct ScatterTable {
+    uint32_t pad0;
+    uint32_t capacity;
+    uint8_t pad8[8];
+    ScatterEntry* sentinel;
+    uint8_t pad18[8];
+    ScatterEntry* entries;
+
+    __forceinline ScatterEntry* find(const uint64_t& key)
+    {
+        uint32_t hash;
+        BSCRC32_GenerateCRC_uint64(&hash, key, 0);
+        ScatterEntry* result = 0;
+        if (entries) {
+            ScatterEntry* e = &entries[hash & (capacity - 1)];
+            if (e && e->next) {
+                do {
+                    if (e->key == key) { result = e; break; }
+                    e = e->next;
+                } while (e && e != sentinel);
+            }
+        }
+        return result;
+    }
+};
+
+struct Owner {
+    uint8_t pad0[0x20];
+    ScatterTable table;
+};
+
+// src: reasoned name (hash-table find returning the mapped value, or 0)
+void* ScatterTableFindValue(Owner* self, const uint64_t& key)
+{
+    void* value = 0;
+    ScatterEntry* e = self->table.find(key);
+    if (e)
+        value = e->value;
+    return value;
+}
+}   // namespace ns_PipboyObject_GetMember_PipboyPrimitiveValue_char
+
+// @f4 0x140c3e3f0
+namespace ns_BSTSingletonSDM_InitSDM_PerkPointIncreaseEvent {
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_PerkPointIncreaseEvent[];
+extern void* BSTSingletonSDMBase_pinstanceS_PerkPointIncreaseEvent;
+void* BSTGlobalEvent_EventSource_PerkPointIncreaseEvent_ctor(void*, void*);
+
+void BSTSingletonSDM_InitSDM_PerkPointIncreaseEvent(void* apArg1)
+{
+    if (BSTSingletonSDMBase_pinstanceS_PerkPointIncreaseEvent == 0)
+    {
+        BSTSingletonSDMBase_pinstanceS_PerkPointIncreaseEvent = BSTGlobalEvent_EventSource_PerkPointIncreaseEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_PerkPointIncreaseEvent, apArg1);
+    }
+}
+}   // namespace ns_BSTSingletonSDM_InitSDM_PerkPointIncreaseEvent
+
+// @f4 0x140c3e420
+namespace ns_BSTSingletonSDMBase_InitSDM_PerkPointIncreaseEvent {
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_PerkPointIncreaseEvent[];
+extern void* BSTSingletonSDMBase_pinstanceS_PerkPointIncreaseEvent;
+void* BSTGlobalEvent_EventSource_PerkPointIncreaseEvent_ctor(void*, void*);
+
+void BSTSingletonSDMBase_InitSDM_PerkPointIncreaseEvent(void* apArg1)
+{
+    if (BSTSingletonSDMBase_pinstanceS_PerkPointIncreaseEvent == 0)
+    {
+        BSTSingletonSDMBase_pinstanceS_PerkPointIncreaseEvent = BSTGlobalEvent_EventSource_PerkPointIncreaseEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_PerkPointIncreaseEvent, apArg1);
+    }
+}
+}   // namespace ns_BSTSingletonSDMBase_InitSDM_PerkPointIncreaseEvent
+
+// @f4 0x140c3e450
+namespace ns_IsInArray_PerkPointIncreaseEvent_ArrayEqualFunctor {
+struct BSTEventSinkPerkPointIncreaseEvent;  // BSTEventSink<PerkPointIncreaseEvent>
+
+// BSTArray<BSTEventSink<PerkPointIncreaseEvent>*, BSTArrayHeapAllocator>
+struct BSTEventSinkPerkPointIncreaseEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
+};
+
+// ArrayEqualFunctor<BSTEventSink<PerkPointIncreaseEvent>*, BSTEventSink<PerkPointIncreaseEvent>*>: tells whether two items are the same.
+struct BSTEventSinkPerkPointIncreaseEventEqualFunctor {
+    bool operator()(const BSTEventSinkPerkPointIncreaseEvent* a, const BSTEventSinkPerkPointIncreaseEvent* b) const { return a == b; }
+};
+
+// IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
+// Tells whether equal() matches any item with key.
+bool IsInArray(BSTEventSinkPerkPointIncreaseEventPtrArray& array, BSTEventSinkPerkPointIncreaseEvent*& key, BSTEventSinkPerkPointIncreaseEventEqualFunctor& equal)
+{
+    uint32_t index = (uint32_t)-1;
+    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
+        if (equal(static_cast<BSTEventSinkPerkPointIncreaseEvent**>(array.data)[i], key)) {
+            index = i;
+        }
+    }
+    return index != (uint32_t)-1;
+}
+}   // namespace ns_IsInArray_PerkPointIncreaseEvent_ArrayEqualFunctor
+
+// @f4 0x140c3e4b0
+namespace ns_IsInArray_BSTEventSink_PerkPointIncreaseEvent {
+struct BSTEventSinkPerkPointIncreaseEvent;  // BSTEventSink<PerkPointIncreaseEvent>
+
+// BSTArray<BSTEventSink<PerkPointIncreaseEvent>*, BSTArrayHeapAllocator>
+struct BSTEventSinkPerkPointIncreaseEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
+};
+
+// IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
+// Tells whether any item equals key.
+bool IsInArray(BSTEventSinkPerkPointIncreaseEventPtrArray& array, BSTEventSinkPerkPointIncreaseEvent*& key)
+{
+    uint32_t index = (uint32_t)-1;
+    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkPerkPointIncreaseEvent**>(array.data)[i] == key) {
+            index = i;
+        }
+    }
+    return index != (uint32_t)-1;
+}
+}   // namespace ns_IsInArray_BSTEventSink_PerkPointIncreaseEvent
+
+// @f4 0x140c3e560
+namespace ns_BSBinarySerializer_Serialize_char {
+void BSByteBuffer_Write(void* target, void* argument, uint32_t mode);
+
+// src: reasoned name (passes the object held at offset 0 and its argument to BSByteBuffer_Write with mode 1, then answers 1).
+uint32_t BSBinarySerializer_Serialize_char(void** holder, void* argument)
+{
+    BSByteBuffer_Write(*holder, argument, 1);
+    return 1;
+}
+}   // namespace ns_BSBinarySerializer_Serialize_char
+
+// @f4 0x140c3e5a0
+namespace ns_BSTArray_BSTEventSink_PerkPointIncreaseEvent_BSTArrayHeapAllocator_ctor {
+void BSTArrayHeapAllocator_ctor(void* alloc);
+void BSTArrayBase_ctor(void* base);
+struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
+// Constructs the array's allocator and base.
+Obj* BSTArray_BSTEventSink_PerkPointIncreaseEvent_BSTArrayHeapAllocator_ctor(Obj* self)
+{
+    BSTArrayHeapAllocator_ctor(self);
+    BSTArrayBase_ctor(&self->base);
+    return self;
+}
+}   // namespace ns_BSTArray_BSTEventSink_PerkPointIncreaseEvent_BSTArrayHeapAllocator_ctor
+
+// @f4 0x140c3e600
+namespace ns_BSTEventSource_PerkPointIncreaseEvent_ctor {
+// The array halves' constructors.  src: BSTArray.h note
+void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
+void BSTArrayBase_ctor(BSTArrayBase* base);
+
+// A heap array: the block, then the count.  src: modding community (BSTArray layout)
+struct Array {
+    BSTArrayHeapAllocator heap;
+    BSTArrayBase base;
+
+    Array()
+    {
+        BSTArrayHeapAllocator_ctor(&heap);
+        BSTArrayBase_ctor(&base);
+    }
+};
+
+// A spin lock whose fields are shared between threads.  src: modding community (BSSpinLock)
+struct Lock {
+    volatile uint32_t owningThread;
+    volatile uint32_t lockCount;
+
+    Lock() : owningThread(0), lockCount(0) {}
+};
+
+// Three lists behind one lock.  src: reasoned name
+struct LockedLists140C3E600 {
+    Lock lock;
+    Array first;
+    Array second;
+    Array third;
+    bool flag;
+
+    LockedLists140C3E600();
+};
+
+// Starts unlocked with empty lists.
+LockedLists140C3E600::LockedLists140C3E600() : flag(false)
+{
+}
+}   // namespace ns_BSTEventSource_PerkPointIncreaseEvent_ctor
+
+// @f4 0x140c3e790
+namespace ns_PipboyPrimitiveValue_char_ctor {
+void PipboyValue_ctor(char*, void*);
+extern char PipboyPrimitiveValue_char_vftable[];
+
+// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+char* PipboyPrimitiveValue_char_ctor(char* arg0, uint8_t arg1, void* arg2)
+{
+    PipboyValue_ctor(arg0, arg2);
+    *reinterpret_cast<uint8_t*>((arg0 + 0x18)) = arg1;
+    *reinterpret_cast<char**>(arg0) = PipboyPrimitiveValue_char_vftable;
+    return arg0;
+}
+}   // namespace ns_PipboyPrimitiveValue_char_ctor
+
+// @f4 0x140c3e7d0
+namespace ns_BSTArray_BSTEventSink_PerkPointIncreaseEvent_BSTArrayHeapAllocator_dtor {
+struct BSTEventSinkPerkPointIncreaseEvent;  // BSTEventSink<PerkPointIncreaseEvent>
+// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
+void BSTArrayBase_dtor(BSTArrayBase* array);
+// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
+void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
+
+// BSTArray<BSTEventSink<PerkPointIncreaseEvent>*, BSTArrayHeapAllocator>
+struct BSTEventSinkPerkPointIncreaseEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
+    void BSTArray_BSTEventSink_PerkPointIncreaseEvent_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+};
+
+// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
+void BSTEventSinkPerkPointIncreaseEventPtrArray::BSTArray_BSTEventSink_PerkPointIncreaseEvent_BSTArrayHeapAllocator_dtor()
+{
+    if (data) {
+        Deallocate();
+        size = 0;
+    }
+    BSTArrayBase_dtor(this);
+    BSTArrayHeapAllocator_dtor(this);
+}
+}   // namespace ns_BSTArray_BSTEventSink_PerkPointIncreaseEvent_BSTArrayHeapAllocator_dtor
+
+// @f4 0x140c3e810
+namespace ns_BSTEventSource_PerkPointIncreaseEvent_dtor {
+struct ArrayStorage {
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+};
+
+struct Object {
+    void* vtable;
+    ArrayStorage first;
+    ArrayStorage second;
+    ArrayStorage third;
+};
+
+void BSTArrayBase_dtor(BSTArrayBase* base);
+void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
+
+// Destroys the three arrays of the object, last member first.
+void BSTEventSource_PerkPointIncreaseEvent_dtor(Object* object) {
+    {
+        ArrayStorage& array = object->third;
+        if (array.allocator.data) {
+            array.allocator.Deallocate();
+            array.base.size = 0;
+        }
+        BSTArrayBase_dtor(&array.base);
+        BSTArrayHeapAllocator_dtor(&array.allocator);
+    }
+
+    {
+        ArrayStorage& array = object->second;
+        if (array.allocator.data) {
+            array.allocator.Deallocate();
+            array.base.size = 0;
+        }
+        BSTArrayBase_dtor(&array.base);
+        BSTArrayHeapAllocator_dtor(&array.allocator);
+    }
+
+    {
+        ArrayStorage& array = object->first;
+        if (array.allocator.data) {
+            array.allocator.Deallocate();
+            array.base.size = 0;
+        }
+        BSTArrayBase_dtor(&array.base);
+        BSTArrayHeapAllocator_dtor(&array.allocator);
+    }
+}
+}   // namespace ns_BSTEventSource_PerkPointIncreaseEvent_dtor
+
+// @f4 0x140c3e8e0
+namespace ns_BSTGlobalEvent_EventSource_PerkPointIncreaseEvent_dtor {
+struct RegisteredObject { const void* dispatch; void* state; unsigned char cleanupMember; };
+void BSTEventSource_PerkPointIncreaseEvent_dtor(void* member);
+extern const char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
+extern void* BSTSingletonSDMBase_pinstanceS_PerkPointIncreaseEvent;
+
+void BSTGlobalEvent_EventSource_PerkPointIncreaseEvent_dtor(RegisteredObject* self)
+{
+    BSTEventSource_PerkPointIncreaseEvent_dtor(&self->cleanupMember);
+    self->dispatch = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
+    BSTSingletonSDMBase_pinstanceS_PerkPointIncreaseEvent = nullptr;
+}
+}   // namespace ns_BSTGlobalEvent_EventSource_PerkPointIncreaseEvent_dtor
+
+// @f4 0x140c3e920
+namespace ns_PipboyPrimitiveValue_char_operator_assign {
+// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+char* PipboyPrimitiveValue_char_operator_assign(char* arg0, uint8_t arg1)
+{
+    uint8_t value1 = *reinterpret_cast<uint8_t*>((arg0 + 0x18));
+    if (value1 != arg1) {
+        char* value2 = *reinterpret_cast<char**>(arg0);
+        *reinterpret_cast<uint8_t*>((arg0 + 0x18)) = arg1;
+        (*reinterpret_cast<void (***)(char*)>(arg0))[5](arg0);
+    }
+    return arg0;
+}
+}   // namespace ns_PipboyPrimitiveValue_char_operator_assign
+
+// @f4 0x140c3e95c
+namespace ns_PipboyPlayerInfoData_vector_deleting_dtor {
+struct PipboyPlayerInfoDataPrimaryBase {
+    virtual ~PipboyPlayerInfoDataPrimaryBase();
+    char pad[0x90];
+};
+
+struct PipboyPlayerInfoDataSecondaryBase {
+    virtual ~PipboyPlayerInfoDataSecondaryBase();
+};
+
+class PipboyPlayerInfoData : public PipboyPlayerInfoDataPrimaryBase, public PipboyPlayerInfoDataSecondaryBase {
+public:
+    // src: RTTI 0x140c3e95c
+    virtual ~PipboyPlayerInfoData();
+};
+
+
+template <class T>
+void InstantiateVtable() {
+    T obj;
+    (void)&obj;
+}
+
+template void InstantiateVtable<PipboyPlayerInfoData>();
+}   // namespace ns_PipboyPlayerInfoData_vector_deleting_dtor
+
+// @f4 0x140c3e968
+namespace ns_PipboyPlayerInfoData_vector_deleting_dtor_2 {
+struct PipboyPlayerInfoDataPrimaryBase {
+    virtual ~PipboyPlayerInfoDataPrimaryBase();
+    char pad[0x98];
+};
+
+struct PipboyPlayerInfoDataSecondaryBase {
+    virtual ~PipboyPlayerInfoDataSecondaryBase();
+};
+
+class PipboyPlayerInfoData : public PipboyPlayerInfoDataPrimaryBase, public PipboyPlayerInfoDataSecondaryBase {
+public:
+    // src: RTTI 0x140c3e968
+    virtual ~PipboyPlayerInfoData();
+};
+
+
+template <class T>
+void InstantiateVtable() {
+    T obj;
+    (void)&obj;
+}
+
+template void InstantiateVtable<PipboyPlayerInfoData>();
+}   // namespace ns_PipboyPlayerInfoData_vector_deleting_dtor_2
+
+// @f4 0x140c3e974
+namespace ns_PipboyPlayerInfoData_vector_deleting_dtor_3 {
+struct PipboyPlayerInfoDataPrimaryBase {
+    virtual ~PipboyPlayerInfoDataPrimaryBase();
+    char pad[0xa0];
+};
+
+struct PipboyPlayerInfoDataSecondaryBase {
+    virtual ~PipboyPlayerInfoDataSecondaryBase();
+};
+
+class PipboyPlayerInfoData : public PipboyPlayerInfoDataPrimaryBase, public PipboyPlayerInfoDataSecondaryBase {
+public:
+    // src: RTTI 0x140c3e974
+    virtual ~PipboyPlayerInfoData();
+};
+
+
+template <class T>
+void InstantiateVtable() {
+    T obj;
+    (void)&obj;
+}
+
+template void InstantiateVtable<PipboyPlayerInfoData>();
+}   // namespace ns_PipboyPlayerInfoData_vector_deleting_dtor_3
+
+// @f4 0x140c3e980
+namespace ns_PipboyPlayerInfoData_vector_deleting_dtor_4 {
+struct PipboyPlayerInfoDataPrimaryBase {
+    virtual ~PipboyPlayerInfoDataPrimaryBase();
+    char pad[0xa8];
+};
+
+struct PipboyPlayerInfoDataSecondaryBase {
+    virtual ~PipboyPlayerInfoDataSecondaryBase();
+};
+
+class PipboyPlayerInfoData : public PipboyPlayerInfoDataPrimaryBase, public PipboyPlayerInfoDataSecondaryBase {
+public:
+    // src: RTTI 0x140c3e980
+    virtual ~PipboyPlayerInfoData();
+};
+
+
+template <class T>
+void InstantiateVtable() {
+    T obj;
+    (void)&obj;
+}
+
+template void InstantiateVtable<PipboyPlayerInfoData>();
+}   // namespace ns_PipboyPlayerInfoData_vector_deleting_dtor_4
+
+// @f4 0x140c3e98c
+namespace ns_PipboyPlayerInfoData_vector_deleting_dtor_5 {
+struct PipboyPlayerInfoDataPrimaryBase {
+    virtual ~PipboyPlayerInfoDataPrimaryBase();
+    char pad[0xb0];
+};
+
+struct PipboyPlayerInfoDataSecondaryBase {
+    virtual ~PipboyPlayerInfoDataSecondaryBase();
+};
+
+class PipboyPlayerInfoData : public PipboyPlayerInfoDataPrimaryBase, public PipboyPlayerInfoDataSecondaryBase {
+public:
+    // src: RTTI 0x140c3e98c
+    virtual ~PipboyPlayerInfoData();
+};
+
+
+template <class T>
+void InstantiateVtable() {
+    T obj;
+    (void)&obj;
+}
+
+template void InstantiateVtable<PipboyPlayerInfoData>();
+}   // namespace ns_PipboyPlayerInfoData_vector_deleting_dtor_5
+
+// @f4 0x140c3e998
+namespace ns_PipboyPlayerInfoData_vector_deleting_dtor_6 {
+// src: RTTI PipboyPlayerInfoData base classes in virtual table order
+namespace ActorValueEvents { struct ActorValueChangedEvent; }
+namespace BGSInventoryListEvent { struct Event; }
+namespace ActorEquipManagerEvent { struct Event; }
+namespace LevelIncrease { struct Event; }
+struct PerkPointIncreaseEvent;
+namespace PerkValueEvents { struct PerkEntryUpdatedEvent; }
+namespace HourPassed { struct Event; }
+
+class PipboyThrottleManager;
+class PipboyValue {};
+class PipboyObject : public PipboyValue {};
+struct PipboyValueChangedEvent;
+
+// src: reasoned layout of the data group and the six sinks preceding HourPassed.
+// Only the sink whose destructor adjusts the object pointer needs a separate base.
+class PlayerInfoPrefix
+{
+public:
+    virtual ~PlayerInfoPrefix();
+
+    BSTEventSource<PipboyValueChangedEvent> valueChanges;
+    PipboyThrottleManager* throttleManager;
+    PipboyValue* root;
+    BSSpinLock lock;
+    BSTArray<PipboyValue*, BSTArrayHeapAllocator> changedValues;
+
+    BSTEventSink<ActorValueEvents::ActorValueChangedEvent> actorValueSink;
+    BSTEventSink<BGSInventoryListEvent::Event> inventorySink;
+    BSTEventSink<ActorEquipManagerEvent::Event> equipSink;
+    BSTEventSink<LevelIncrease::Event> levelSink;
+    BSTEventSink<PerkPointIncreaseEvent> perkPointSink;
+    BSTEventSink<PerkValueEvents::PerkEntryUpdatedEvent> perkEntrySink;
+};
+
+// src: PC_PDB_2019 0x140c3e998
+// RTTI and the deleting destructor identify the HourPassed base adjustment.
+class PipboyPlayerInfoData : public PlayerInfoPrefix, public BSTEventSink<HourPassed::Event>
+{
+public:
+    PipboyPlayerInfoData(PipboyThrottleManager& manager, PipboyObject& object);
+    virtual ~PipboyPlayerInfoData();
+};
+
+PipboyPlayerInfoData::PipboyPlayerInfoData(PipboyThrottleManager& manager, PipboyObject& object)
+{
+    throttleManager = &manager;
+    root = &object;
+}
+}   // namespace ns_PipboyPlayerInfoData_vector_deleting_dtor_6
+
+// @f4 0x140c3e9a4
+namespace ns_PipboyPlayerInfoData_vector_deleting_dtor_7 {
+struct PipboyPlayerInfoDataPrimaryBase {
+    virtual ~PipboyPlayerInfoDataPrimaryBase();
+    char pad[0xc0];
+};
+
+struct PipboyPlayerInfoDataSecondaryBase {
+    virtual ~PipboyPlayerInfoDataSecondaryBase();
+};
+
+class PipboyPlayerInfoData : public PipboyPlayerInfoDataPrimaryBase, public PipboyPlayerInfoDataSecondaryBase {
+public:
+    // src: RTTI 0x140c3e9a4
+    virtual ~PipboyPlayerInfoData();
+};
+
+
+template <class T>
+void InstantiateVtable() {
+    T obj;
+    (void)&obj;
+}
+
+template void InstantiateVtable<PipboyPlayerInfoData>();
+}   // namespace ns_PipboyPlayerInfoData_vector_deleting_dtor_7
+
+// @f4 0x140c3e9b0
+namespace ns_PipboyPlayerInfoData_vector_deleting_dtor_8 {
+struct PipboyPlayerInfoDataPrimaryBase {
+    virtual ~PipboyPlayerInfoDataPrimaryBase();
+    char pad[0xc8];
+};
+
+struct PipboyPlayerInfoDataSecondaryBase {
+    virtual ~PipboyPlayerInfoDataSecondaryBase();
+};
+
+class PipboyPlayerInfoData : public PipboyPlayerInfoDataPrimaryBase, public PipboyPlayerInfoDataSecondaryBase {
+public:
+    // src: RTTI 0x140c3e9b0
+    virtual ~PipboyPlayerInfoData();
+};
+
+
+template <class T>
+void InstantiateVtable() {
+    T obj;
+    (void)&obj;
+}
+
+template void InstantiateVtable<PipboyPlayerInfoData>();
+}   // namespace ns_PipboyPlayerInfoData_vector_deleting_dtor_8
+
+// @f4 0x140c3e9bc
+namespace ns_PipboyPlayerInfoData_vector_deleting_dtor_9 {
+struct PipboyPlayerInfoDataPrimaryBase {
+    virtual ~PipboyPlayerInfoDataPrimaryBase();
+    char pad[0xd0];
+};
+
+struct PipboyPlayerInfoDataSecondaryBase {
+    virtual ~PipboyPlayerInfoDataSecondaryBase();
+};
+
+class PipboyPlayerInfoData : public PipboyPlayerInfoDataPrimaryBase, public PipboyPlayerInfoDataSecondaryBase {
+public:
+    // src: RTTI 0x140c3e9bc
+    virtual ~PipboyPlayerInfoData();
+};
+
+
+template <class T>
+void InstantiateVtable() {
+    T obj;
+    (void)&obj;
+}
+
+template void InstantiateVtable<PipboyPlayerInfoData>();
+}   // namespace ns_PipboyPlayerInfoData_vector_deleting_dtor_9
+
+// @f4 0x140c3e9c8
+namespace ns_PipboyPlayerInfoData_vector_deleting_dtor_10 {
+struct PipboyPlayerInfoDataPrimaryBase {
+    virtual ~PipboyPlayerInfoDataPrimaryBase();
+    char pad[0xd8];
+};
+
+struct PipboyPlayerInfoDataSecondaryBase {
+    virtual ~PipboyPlayerInfoDataSecondaryBase();
+};
+
+class PipboyPlayerInfoData : public PipboyPlayerInfoDataPrimaryBase, public PipboyPlayerInfoDataSecondaryBase {
+public:
+    // src: RTTI 0x140c3e9c8
+    virtual ~PipboyPlayerInfoData();
+};
+
+
+template <class T>
+void InstantiateVtable() {
+    T obj;
+    (void)&obj;
+}
+
+template void InstantiateVtable<PipboyPlayerInfoData>();
+}   // namespace ns_PipboyPlayerInfoData_vector_deleting_dtor_10
+
+// @f4 0x140c3e9d4
+namespace ns_PipboyPlayerInfoData_vector_deleting_dtor_11 {
+// src: RTTI for the event sinks in PipboyPlayerInfoData
+namespace ActorValueEvents { struct ActorValueChangedEvent; }
+namespace BGSInventoryListEvent { struct Event; }
+namespace ActorEquipManagerEvent { struct Event; }
+namespace LevelIncrease { struct Event; }
+struct PerkPointIncreaseEvent;
+namespace PerkValueEvents { struct PerkEntryUpdatedEvent; }
+namespace HourPassed { struct Event; }
+namespace SPECIALMenuEvent { struct NameChangedEvent; }
+struct PlayerUpdateEvent;
+namespace BGSInventoryItemEvent { struct Event; }
+namespace PlayerActiveEffectChanged { struct Event; }
+struct PipboyValueChangedEvent;
+class PipboyThrottleManager;
+class PipboyValue;
+
+// src: reasoned layout of the primary group and preceding sink subobjects
+class PipboyPlayerInfoPrefix
+{
+public:
+    virtual ~PipboyPlayerInfoPrefix();
+
+    CRITICAL_SECTION lock;
+    PipboyThrottleManager* throttleManager;
+    PipboyValue* root;
+    BSTEventSource<PipboyValueChangedEvent> valueChanged;
+    BSTEventSink<ActorValueEvents::ActorValueChangedEvent> actorValue;
+    BSTEventSink<BGSInventoryListEvent::Event> inventoryList;
+    BSTEventSink<ActorEquipManagerEvent::Event> equipment;
+    BSTEventSink<LevelIncrease::Event> level;
+    BSTEventSink<PerkPointIncreaseEvent> perkPoints;
+    BSTEventSink<PerkValueEvents::PerkEntryUpdatedEvent> perkEntry;
+    BSTEventSink<HourPassed::Event> hour;
+    BSTEventSink<SPECIALMenuEvent::NameChangedEvent> name;
+    BSTEventSink<PlayerUpdateEvent> playerUpdate;
+    BSTEventSink<BGSInventoryItemEvent::Event> inventoryItem;
+};
+
+// src: RTTI, PC_PDB_2019 0x140c3e9d4 (singleton attribution unverified)
+class PipboyPlayerInfoData : public PipboyPlayerInfoPrefix,
+                             public BSTEventSink<PlayerActiveEffectChanged::Event>
+{
+public:
+    virtual ~PipboyPlayerInfoData();
+};
+
+PipboyPlayerInfoData::~PipboyPlayerInfoData()
+{
+}
+}   // namespace ns_PipboyPlayerInfoData_vector_deleting_dtor_11
+
+// @f4 0x140c3e9e0
+namespace ns_PipboyPlayerInfoData_vector_deleting_dtor_12 {
+struct PipboyPlayerInfoDataPrimaryBase {
+    virtual ~PipboyPlayerInfoDataPrimaryBase();
+    char pad[0xe8];
+};
+
+struct PipboyPlayerInfoDataSecondaryBase {
+    virtual ~PipboyPlayerInfoDataSecondaryBase();
+};
+
+class PipboyPlayerInfoData : public PipboyPlayerInfoDataPrimaryBase, public PipboyPlayerInfoDataSecondaryBase {
+public:
+    // src: RTTI 0x140c3e9e0
+    virtual ~PipboyPlayerInfoData();
+};
+
+
+template <class T>
+void InstantiateVtable() {
+    T obj;
+    (void)&obj;
+}
+
+template void InstantiateVtable<PipboyPlayerInfoData>();
+}   // namespace ns_PipboyPlayerInfoData_vector_deleting_dtor_12
+
+// @f4 0x140c3e9ec
+namespace ns_PipboyPlayerInfoData_vector_deleting_dtor_13 {
+struct PipboyPlayerInfoDataPrimaryBase {
+    virtual ~PipboyPlayerInfoDataPrimaryBase();
+    char pad[0xf0];
+};
+
+struct PipboyPlayerInfoDataSecondaryBase {
+    virtual ~PipboyPlayerInfoDataSecondaryBase();
+};
+
+class PipboyPlayerInfoData : public PipboyPlayerInfoDataPrimaryBase, public PipboyPlayerInfoDataSecondaryBase {
+public:
+    // src: RTTI 0x140c3e9ec
+    virtual ~PipboyPlayerInfoData();
+};
+
+
+template <class T>
+void InstantiateVtable() {
+    T obj;
+    (void)&obj;
+}
+
+template void InstantiateVtable<PipboyPlayerInfoData>();
+}   // namespace ns_PipboyPlayerInfoData_vector_deleting_dtor_13
+
+// @f4 0x140c3ea00
+namespace ns_BSTGlobalEvent_EventSource_PerkPointIncreaseEvent_scalar_deleting_dtor {
+// vftable of BSTEventSink<BSTGlobalEvent::KillSDMEvent>.  src: RTTI
+extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
+
+// The global heap and its singleton state (2 = initialised).
+extern char MemoryManager_Instance_cbuffer[];
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(void* heap, int* state);
+void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
+
+// The event source's singleton pointer.
+extern void* BSTSingletonSDMBase_pinstanceS_PerkPointIncreaseEvent;
+
+struct LocalEventSource {
+    const void* const* vftable;  // 00
+    char pad08[8];
+    char source[0x50];           // 10 (BSTEventSource)
+
+    LocalEventSource* BSTGlobalEvent_EventSource_PerkPointIncreaseEvent_scalar_deleting_dtor(uint32_t flags);
+};
+// BSTEventSource destructor.
+void BSTEventSource_PerkPointIncreaseEvent_dtor(void* source);
+
+// src: RTTI - BSTGlobalEvent::EventSource<BSTValueRequestEvent<ExperienceMeterDisplayEvent> >, virtual function
+// slot 0: scalar deleting destructor; clears the singleton.
+LocalEventSource* LocalEventSource::BSTGlobalEvent_EventSource_PerkPointIncreaseEvent_scalar_deleting_dtor(uint32_t flags)
+{
+    BSTEventSource_PerkPointIncreaseEvent_dtor(source);
+    vftable = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
+    BSTSingletonSDMBase_pinstanceS_PerkPointIncreaseEvent = NULL;
+    if (flags & 1)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+    }
+    return this;
+}
+}   // namespace ns_BSTGlobalEvent_EventSource_PerkPointIncreaseEvent_scalar_deleting_dtor
+
+// @f4 0x140c3ea70
+namespace ns_PipboyPrimitiveValue_char_scalar_deleting_dtor {
+extern const void* const PipboyPrimitiveValue_char_vftable[];
+void PipboyValue_dtor(void* object);
+extern unsigned char MemoryManager_Instance_cbuffer[];
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
+void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
+
+// src: RTTI PipboyPrimitiveValueChar; REASONED destroys the object and conditionally releases its storage.
+void* DeletePipboyPrimitiveValueChar(void* object, uint32_t flags) {
+    *static_cast<const void* const**>(object) = PipboyPrimitiveValue_char_vftable;
+    PipboyValue_dtor(object);
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+    }
+    return object;
+}
+}   // namespace ns_PipboyPrimitiveValue_char_scalar_deleting_dtor
+
+// @f4 0x140c3ead0
+namespace ns_PipboyPlayerInfoData_scalar_deleting_dtor {
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
+class PipboyPlayerInfoData;
+
+void PipboyPlayerInfoData_dtor(PipboyPlayerInfoData* object);  // PipboyPlayerInfoData's destructor
+
+// src: RTTI (slot 0 of PipboyPlayerInfoData's vtable, .?AVPipboyPlayerInfoData@@: its scalar deleting destructor, written out). Destroys the object and
+// returns its memory to the engine heap when bit 0 of flags is set.
+void* ScalarDeletingDestructor(PipboyPlayerInfoData* object, unsigned int flags)
+{
+    PipboyPlayerInfoData_dtor(object);
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+    }
+    return object;
+}
+}   // namespace ns_PipboyPlayerInfoData_scalar_deleting_dtor
+
+// @f4 0x140c3eb30
+namespace ns_BSTArray_BSTEventSink_PerkPointIncreaseEvent_BSTArrayHeapAllocator_Add {
+// Array object: the heap block (data and capacity) followed by the element count.
+struct PointerArray {
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+};
+
+// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
+uint32_t BSTArray_BSTEventSink_PerkPointIncreaseEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
+    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (index != 0xffffffff) {
+        void** elements = static_cast<void**>(array->allocator.data);
+        void** slot = &elements[index];
+        if (slot) {
+            *slot = item;
+        }
+    }
+    return index;
+}
+}   // namespace ns_BSTArray_BSTEventSink_PerkPointIncreaseEvent_BSTArrayHeapAllocator_Add
+
+// @f4 0x140c3eb90
+namespace ns_BSTArray_AddUninitialized_PerkPointIncreaseEvent {
+struct BSTEventSinkPerkPointIncreaseEvent;  // BSTEventSink<PerkPointIncreaseEvent>
+
+// BSTArray<BSTEventSink<PerkPointIncreaseEvent>*, BSTArrayHeapAllocator>
+struct BSTEventSinkPerkPointIncreaseEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
+    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+};
+
+// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
+uint32_t BSTEventSinkPerkPointIncreaseEventPtrArray::AddUninitialized()
+{
+    uint32_t currentCapacity = capacity;
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
+    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkPerkPointIncreaseEvent*));
+}
+}   // namespace ns_BSTArray_AddUninitialized_PerkPointIncreaseEvent
+
+// @f4 0x140c3ebd0
+namespace ns_BSTArray_BSTEventSink_PerkPointIncreaseEvent_BSTArrayHeapAllocator_Clear {
+struct BSTEventSinkPerkPointIncreaseEvent;  // BSTEventSink<PerkPointIncreaseEvent>
+
+// BSTArray<BSTEventSink<PerkPointIncreaseEvent>*, BSTArrayHeapAllocator>
+struct BSTEventSinkPerkPointIncreaseEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
+    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+};
+
+// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
+void BSTEventSinkPerkPointIncreaseEventPtrArray::Clear(bool freeMemory)
+{
+    if (data) {
+        if (freeMemory) {
+            Deallocate();
+        }
+        size = 0;
+    }
+}
+}   // namespace ns_BSTArray_BSTEventSink_PerkPointIncreaseEvent_BSTArrayHeapAllocator_Clear
+
+// @f4 0x140c3ec20
+namespace ns_PipboyPrimitiveValue_char_GetType {
+template <class T>
+class PipboyPrimitiveValue;
+
+template <>
+class PipboyPrimitiveValue<char> {
+public:
+    virtual bool GetType() const;
+};
+
+bool PipboyPrimitiveValue<char>::GetType() const
+{
+    return true;
+}
+}   // namespace ns_PipboyPrimitiveValue_char_GetType
+
+// @f4 0x140c3ec30
+namespace ns_BSTSingletonSDM_KillSDM_PerkPointIncreaseEvent {
+// BSTGlobalEvent::EventSource<PerkPointIncreaseEvent>: the singleton object (destroyed through its virtual destructor).
+class BSTGlobalEvent_EventSourcePerkPointIncreaseEvent {
+public:
+    virtual ~BSTGlobalEvent_EventSourcePerkPointIncreaseEvent();
+};
+
+extern BSTGlobalEvent_EventSourcePerkPointIncreaseEvent* BSTSingletonSDMBase_pinstanceS_PerkPointIncreaseEvent_global;  // the singleton, constructed in a static buffer
+
+// BSTSingletonSDM<BSTGlobalEvent::EventSource<PerkPointIncreaseEvent>,BSTSingletonSDMOpStaticBuffer>
+struct BSTGlobalEvent_EventSourcePerkPointIncreaseEventSDM {
+    // BSTSingletonSDM::KillSDM  // src: modding community (Buffout 4 PDB)
+    static void KillSDM();
+};
+
+// Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
+void BSTGlobalEvent_EventSourcePerkPointIncreaseEventSDM::KillSDM()
+{
+    if (BSTSingletonSDMBase_pinstanceS_PerkPointIncreaseEvent_global) {
+        BSTSingletonSDMBase_pinstanceS_PerkPointIncreaseEvent_global->~BSTGlobalEvent_EventSourcePerkPointIncreaseEvent();
+        BSTSingletonSDMBase_pinstanceS_PerkPointIncreaseEvent_global = nullptr;
+    }
+}
+}   // namespace ns_BSTSingletonSDM_KillSDM_PerkPointIncreaseEvent
+
+// @f4 0x140c3ec60
+namespace ns_BSTSingletonSDMBase_KillSDM_PerkPointIncreaseEvent {
+// BSTGlobalEvent::EventSource<PerkPointIncreaseEvent>: the singleton object (destroyed through its virtual destructor).
+class BSTGlobalEvent_EventSourcePerkPointIncreaseEvent {
+public:
+    virtual ~BSTGlobalEvent_EventSourcePerkPointIncreaseEvent();
+};
+
+extern BSTGlobalEvent_EventSourcePerkPointIncreaseEvent* BSTSingletonSDMBase_pinstanceS_PerkPointIncreaseEvent_global;  // the singleton, constructed in a static buffer
+
+// BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<PerkPointIncreaseEvent>,BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<PerkPointIncreaseEvent>>>>
+struct BSTGlobalEvent_EventSourcePerkPointIncreaseEventSDMBase {
+    // BSTSingletonSDMBase::KillSDM  // src: modding community (Buffout 4 PDB)
+    static void KillSDM();
+};
+
+// Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
+void BSTGlobalEvent_EventSourcePerkPointIncreaseEventSDMBase::KillSDM()
+{
+    if (BSTSingletonSDMBase_pinstanceS_PerkPointIncreaseEvent_global) {
+        BSTSingletonSDMBase_pinstanceS_PerkPointIncreaseEvent_global->~BSTGlobalEvent_EventSourcePerkPointIncreaseEvent();
+        BSTSingletonSDMBase_pinstanceS_PerkPointIncreaseEvent_global = nullptr;
+    }
+}
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_PerkPointIncreaseEvent
+
+// @f4 0x140c3ec90
+namespace ns_BSTArray_MoveItems_PerkPointIncreaseEvent {
+struct BSTEventSinkPerkPointIncreaseEvent;  // BSTEventSink<PerkPointIncreaseEvent>
+
+// BSTArray<BSTEventSink<PerkPointIncreaseEvent>*, BSTArrayHeapAllocator>
+struct BSTEventSinkPerkPointIncreaseEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
+    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+};
+
+// Moves count items from srcIndex to destIndex inside the block.
+void BSTEventSinkPerkPointIncreaseEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+{
+    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkPerkPointIncreaseEvent*));
+}
+}   // namespace ns_BSTArray_MoveItems_PerkPointIncreaseEvent
+
+// @f4 0x140c3ecc0
+namespace ns_PipboyPrimitiveValue_char_OnValueChanged {
+void PipboyValue_SetDirty();
+
+void PipboyPrimitiveValue_char_OnValueChanged(void)
+{
+    PipboyValue_SetDirty();
+    return;
+}
+}   // namespace ns_PipboyPrimitiveValue_char_OnValueChanged
+
+// @f4 0x140c3ecd0
+namespace ns_BSTGlobalEvent_EventSource_PerkPointIncreaseEvent_ProcessEvent {
+// What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
+enum BSEventNotifyControl {
+    BSEventNotifyControl_Continue = 0,
+    BSEventNotifyControl_Stop = 1
+};
+
+template <class Event>
+class BSTEventSource;
+
+// Receives events of one type.  src: RTTI
+template <class Event>
+class BSTEventSink {
+public:
+    virtual ~BSTEventSink() {}
+    virtual BSEventNotifyControl ProcessEvent(Event& event, BSTEventSource<Event>* source) = 0;
+};
+
+struct PerkPointIncreaseEvent;
+
+namespace BSTGlobalEvent {
+// Sent when the singletons are torn down.  src: RTTI
+struct KillSDMEvent;
+}
+
+// The source of KillSDM events.  src: RTTI
+template <>
+class BSTEventSource<BSTGlobalEvent::KillSDMEvent> {
+public:
+    // BSTEventSource<BSTGlobalEvent::KillSDMEvent>::UnregisterSink  // src: modding community (Buffout 4 PDB)
+    void UnregisterSink(BSTEventSink<BSTGlobalEvent::KillSDMEvent>* sink);
+};
+
+namespace BSTGlobalEvent {
+// The global source of one event type: a singleton that removes itself when the singletons are torn down.
+// src: RTTI
+template <class Event>
+class EventSource : public BSTEventSink<KillSDMEvent> {
+public:
+    BSEventNotifyControl ProcessEvent(KillSDMEvent& event, BSTEventSource<KillSDMEvent>* source);
+};
+}
+
+extern BSTGlobalEvent::EventSource<PerkPointIncreaseEvent >* BSTSingletonSDMBase_pinstanceS_PerkPointIncreaseEvent_global;  // the singleton, in a static buffer
+
+// src: modding community (Buffout 4 PDB)
+template <>
+BSEventNotifyControl BSTGlobalEvent::EventSource<PerkPointIncreaseEvent >::ProcessEvent(KillSDMEvent& event,
+                                                                     BSTEventSource<KillSDMEvent>* source)
+{
+    source->UnregisterSink(this);
+    if (BSTSingletonSDMBase_pinstanceS_PerkPointIncreaseEvent_global) {
+        BSTSingletonSDMBase_pinstanceS_PerkPointIncreaseEvent_global->~EventSource();
+        BSTSingletonSDMBase_pinstanceS_PerkPointIncreaseEvent_global = nullptr;
+    }
+    return BSEventNotifyControl_Continue;
+}
+}   // namespace ns_BSTGlobalEvent_EventSource_PerkPointIncreaseEvent_ProcessEvent
+
+// @f4 0x140c3ed60
+namespace ns_BSTEventSource_PerkPointIncreaseEvent_RegisterSink {
+void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
+
+// A BSTArray of pointers: heap block, then the count.
+struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
+{
+    uint32_t Find(void* item) const
+    {
+        uint32_t index = 0xFFFFFFFF;
+        for (uint32_t i = 0; i < size && index == 0xFFFFFFFF; ++i)
+        {
+            if (static_cast<void**>(data)[i] == item)
+                index = i;
+        }
+        return index;
+    }
+
+    void RemoveAt(uint32_t index)
+    {
+        uint32_t after = size - index - 1;
+        uint32_t count = after < 1 ? after : 1;
+        MoveItems(data, index, size - count, count, sizeof(void*));
+        --size;
+    }
+};
+
+// Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
+struct EventSinkLists
+{
+    BSSpinLock lock;
+    SinkArray sinks;
+    SinkArray pendingRegisters;
+    SinkArray pendingUnregisters;
+    uint8_t notifying;
+};
+
+// Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
+void BSTEventSource_PerkPointIncreaseEvent_RegisterSink(EventSinkLists* source, void* sink)
+{
+    if (!sink)
+        return;
+    BSSpinLock_Lock(&source->lock, 0);
+    if (source->notifying > 0)
+    {
+        SinkArray* list = &source->pendingRegisters;
+        if (list->Find(sink) == 0xFFFFFFFF)
+        {
+            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
+            uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
+            if (slotIndex != 0xFFFFFFFF)
+            {
+                void** slot = &static_cast<void**>(list->data)[slotIndex];
+                if (slot)
+                    *slot = sink;
+            }
+        }
+    }
+    else
+    {
+        SinkArray* list = &source->sinks;
+        if (list->Find(sink) == 0xFFFFFFFF)
+        {
+            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
+            uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
+            if (slotIndex != 0xFFFFFFFF)
+            {
+                void** slot = &static_cast<void**>(list->data)[slotIndex];
+                if (slot)
+                    *slot = sink;
+            }
+        }
+    }
+    uint32_t index = source->pendingUnregisters.Find(sink);
+    if (index != 0xFFFFFFFF)
+        source->pendingUnregisters.RemoveAt(index);
+    source->lock.Unlock();
+}
+}   // namespace ns_BSTEventSource_PerkPointIncreaseEvent_RegisterSink
+
+// @f4 0x140c3ef10
+namespace ns_BSTArray_RemoveFast_PerkPointIncreaseEvent {
+void BSTArray_RemoveFast_PerkPointIncreaseEvent(void* storage, uint32_t first, uint32_t count)
+{
+    struct ArrayStorage {
+        BSTArrayHeapAllocator allocator;
+        BSTArrayBase elements;
+    };
+    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
+    const uint32_t remaining = array->elements.size - first - count;
+    const uint32_t moved = remaining < count ? remaining : count;
+    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+                              moved, 8);
+    array->elements.size -= count;
+}
+}   // namespace ns_BSTArray_RemoveFast_PerkPointIncreaseEvent
+
+// @f4 0x140c3ef90
+namespace ns_PipboyPrimitiveValue_char_Serialize {
+struct Object;
+struct Localm38;
+
+struct Object
+{
+	char pad00[0x18];
+	signed char u18;
+};
+
+struct Localm38
+{
+	char pad00[0x30];
+};
+
+unsigned __int64 Json_Value_ctor_int(void*, unsigned int);
+void Json_Value_operator_assign(unsigned __int64, unsigned __int64);
+
+void PipboyPrimitiveValue_char_Serialize(Object* apThis, unsigned __int64 auiArg1)
+{
+	Localm38 kLocalm38;
+	unsigned __int64 r0 = Json_Value_ctor_int(&kLocalm38, apThis->u18);
+	Json_Value_operator_assign(auiArg1, r0);
+}
+}   // namespace ns_PipboyPrimitiveValue_char_Serialize
+
+// @f4 0x140c3efc0
+namespace ns_PipboyPrimitiveValue_char_SerializeChanges {
+void PipboyValue_SerializeChanges(char*);
+void BSByteBuffer_Write(void* target, void* argument, uint32_t mode);
+
+// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+void PipboyPrimitiveValue_char_SerializeChanges(char* arg0, char* arg1)
+{
+    PipboyValue_SerializeChanges(arg0);
+    char* value2 = *reinterpret_cast<char**>(arg1);
+    BSByteBuffer_Write(value2, (arg0 + 0x18), 1);
+}
+}   // namespace ns_PipboyPrimitiveValue_char_SerializeChanges
+
 // @f4 0x140c3f000
 namespace ns_BSTEventSource_PerkPointIncreaseEvent_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_PipboyPlayerInfoData(void* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_PerkPointIncreaseEvent(void* array, uint32_t index, uint32_t count);
 }
 
 static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
@@ -2484,7 +3899,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
     } else {
         uint32_t sinkIdx = sinks.Find(sink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_PipboyPlayerInfoData(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_PerkPointIncreaseEvent(&sinks, sinkIdx, 1);
         }
     }
 
@@ -2877,11 +4292,11 @@ void init_DEG_1_PipboyPlayerInfoData()
 // @f4 0x142a929e0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyPlayerInfoData {
 extern unsigned char EmptyIdentifierSC_PipboyPlayerInfoData[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_PipboyPlayerInfoData()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_PipboyPlayerInfoData, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PipboyPlayerInfoData, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyPlayerInfoData
 
@@ -3053,12 +4468,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

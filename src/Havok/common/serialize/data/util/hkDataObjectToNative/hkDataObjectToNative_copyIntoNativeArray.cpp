@@ -264,7 +264,7 @@ inline const hkDataArray_Value hkDataArray::operator[](int index) const
 	return hkDataArray_Value(m_impl, index);
 }
 
-unsigned int canFastCopy_hkDataObjectToNative(hkClassMember::Type type); // canFastCopy (src: PDB 1.10.155 0x14193b3f0)
+unsigned int canFastCopy(hkClassMember::Type type); // canFastCopy (src: PDB 1.10.155 0x14193b3f0)
 
 class hkDataObjectToNative
 {
@@ -399,7 +399,7 @@ hkResult hkDataObjectToNative::copyIntoNativeArray(void* address, const hkClassM
 
 	{
 		hkStridedBasicArray srcStrided;
-		if (elementProps.m_size > 0 && canFastCopy_hkDataObjectToNative(elementType) && srcArray.asStridedBasicArray(srcStrided) == HK_SUCCESS)
+		if (elementProps.m_size > 0 && canFastCopy(elementType) && srcArray.asStridedBasicArray(srcStrided) == HK_SUCCESS)
 		{
 			const int dstElemBytes = elementProps.m_size;
 

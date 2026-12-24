@@ -40,7 +40,7 @@ public:
 };
 
 extern uint8_t BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-uint8_t BSFixedString_ctor_void(uint8_t *);
+uint8_t BSFixedString_ctor(uint8_t *);
 void BSFixedString_dtor(uint8_t *);
 
 uint8_t BSScript_ICachedErrorMessage_ctor(uint8_t *);
@@ -67,7 +67,7 @@ bool BSScript::CompiledScriptLoader::ReadFunction(::BSFixedString & arsName, ::B
         BSScript_ICachedErrorMessage_ctor((uint8_t *)&m_s28.f0);
         m_s28.f0 = (uint8_t **)(&BSScript_Internal_CachedErrorMessageImpl_char_vftable);
         m_s28.f1 = "Error reading function name from store.";
-        BSFixedString_ctor_void(s18);
+        BSFixedString_ctor(s18);
         ((::BSScript::ErrorLogger *)(this_00))->PostCachedError(*(::BSScript::ICachedErrorMessage const *)((uint8_t *)&m_s28.f0), (char const *)(v2), (::BSScript::ErrorLogger::Severity)(3));
         BSFixedString_dtor(s18);
         BSScript_ICachedErrorMessage_dtor((uint8_t *)&m_s28.f0);

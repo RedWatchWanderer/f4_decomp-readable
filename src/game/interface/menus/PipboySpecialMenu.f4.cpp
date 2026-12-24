@@ -97,15 +97,15 @@ struct UpdateSpecialEntry {
     Value& list;
     unsigned& index;
     Value& item;
-    void lambda_6d65ffce_operator_call(const PipboyObject* entry) const;  // Copy one SPECIAL entry to the movie.
+    void PipboySpecialMenu_lambda_6d65ffce_operator_call(const PipboyObject* entry) const;  // Copy one SPECIAL entry to the movie.
 };
 
-extern PipboyDataManager* BSTSingletonSDMBase_pinstanceS_40;
+extern PipboyDataManager* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
 
 class ScopedSpecialHeap {
 public:
-    ScopedSpecialHeap() : previousHeap(etMemContextS_2) { etMemContextS_2 = kPipboyHeap; }
-    ~ScopedSpecialHeap() { etMemContextS_2 = previousHeap; }
+    ScopedSpecialHeap() : previousHeap(etMemContextS) { etMemContextS = kPipboyHeap; }
+    ~ScopedSpecialHeap() { etMemContextS = previousHeap; }
 
 private:
     enum { kPipboyHeap = 0x42 };
@@ -115,7 +115,7 @@ private:
 // src: PC_PDB_2019 0x140b9dbc0
 void PipboySpecialMenu::UpdateData()
 {
-    PipboyDataManager* const manager = BSTSingletonSDMBase_pinstanceS_40;
+    PipboyDataManager* const manager = BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
     ScopedSpecialHeap heap;
     Value list;
     Value entry;
@@ -124,19 +124,19 @@ void PipboySpecialMenu::UpdateData()
         unsigned movieIndex = 0;
         UpdateSpecialEntry update = {list, movieIndex, entry};
         for (unsigned index = 0; index < manager->special.entries->GetSize(); ++index) {
-            update.lambda_6d65ffce_operator_call((*manager->special.entries)[index]);
+            update.PipboySpecialMenu_lambda_6d65ffce_operator_call((*manager->special.entries)[index]);
         }
     }
 }
 }   // namespace ns_PipboySpecialMenu_UpdateData
 
 // @f4 0x140b9dd50
-namespace ns_lambda_6d65ffce_operator_call {
+namespace ns_PipboySpecialMenu_lambda_6d65ffce_operator_call {
 // Fills the next element of a Scaleform array from one Pipboy entry
 // (text, value, modifier, description) and advances the element index.
 
 struct GFxValue;
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, const char* key, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const char* key, uint32_t seed);
 
 struct FixedText
 {
@@ -193,7 +193,7 @@ struct PipboyObject
     {
         MemberValue* result = 0;
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, name.data, 0);
+        BSCRC32_GenerateCRC_uint64(&hash, name.data, 0);
         if (entries) {
             MemberEntry* entry = FindEntry(name.data, hash);
             if (entry)
@@ -210,13 +210,13 @@ struct ObjectWithValue28
 };
 
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, const char* key, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const char* key, uint32_t seed);
 const char* BSFixedStringCS_QString(const FixedText* text);
 extern FixedText PipboySpecialData_SpecialNameKeySC;
 extern FixedText PipboySpecialData_SpecialValueKeySC;
 extern FixedText PipboySpecialData_SpecialModifierKeySC;
 extern FixedText PipboySpecialData_SpecialDescriptionKeySC;
-extern const char string_2[];
+extern const char str_empty[];
 extern char MemoryManager_Instance_cbuffer[];
 extern int MemoryManager_Instance_uiinitFence;
 
@@ -238,7 +238,7 @@ struct TextBuffer
     uint16_t length;             // 08
     uint16_t capacity;           // 0A
 
-    const char* c_str() const { return data ? data : string_2; }
+    const char* c_str() const { return data ? data : str_empty; }
 };
 
 struct OwnedText
@@ -262,7 +262,7 @@ struct OwnedText
             HeapFree(data);
     }
 
-    const char* c_str() const { return data ? data : string_2; }
+    const char* c_str() const { return data ? data : str_empty; }
 };
 
 
@@ -271,14 +271,14 @@ struct TextBase_BSFixedStringCS_dtor : FixedText
     ~TextBase_BSFixedStringCS_dtor();
 };
 
-struct TextCopy_BSFixedStringCS_ctor_BSFixedString : TextBase_BSFixedStringCS_dtor
+struct TextCopy_BSFixedStringCS_ctor_2 : TextBase_BSFixedStringCS_dtor
 {
-    TextCopy_BSFixedStringCS_ctor_BSFixedString(const TextCopy_BSFixedStringCS_ctor_BSFixedString& source);
+    TextCopy_BSFixedStringCS_ctor_2(const TextCopy_BSFixedStringCS_ctor_2& source);
 };
 
-struct TextRef_BSFixedStringCS_ctor_BSFixedString_2 : TextBase_BSFixedStringCS_dtor
+struct TextRef_BSFixedStringCS_ctor_3 : TextBase_BSFixedStringCS_dtor
 {
-    TextRef_BSFixedStringCS_ctor_BSFixedString_2(const FixedText& source);
+    TextRef_BSFixedStringCS_ctor_3(const FixedText& source);
     const char* c_str() const { return BSFixedStringCS_QString(this); }
 };
 void Scaleform_GFx_Movie_CreateObject(void* movie, GFxValue* out, const char* className, const GFxValue* args, uint32_t argCount);
@@ -346,14 +346,14 @@ struct ElementContext
     GFxValue* element;           // 10
 };
 
-int lambda_6d65ffce_operator_call(ElementContext* ctx, PipboyObject* object)
+int PipboySpecialMenu_lambda_6d65ffce_operator_call(ElementContext* ctx, PipboyObject* object)
 {
     Scaleform_GFx_Value_ObjectInterface_GetElement(ctx->list->pObjectInterface, ctx->list->value.pData, *ctx->index, ctx->element);
-    ctx->element->SetMember("text", TextRef_BSFixedStringCS_ctor_BSFixedString_2(FindMember<TextCopy_BSFixedStringCS_ctor_BSFixedString>(object, PipboySpecialData_SpecialNameKeySC)->GetValue()).c_str());
+    ctx->element->SetMember("text", TextRef_BSFixedStringCS_ctor_3(FindMember<TextCopy_BSFixedStringCS_ctor_2>(object, PipboySpecialData_SpecialNameKeySC)->GetValue()).c_str());
     ctx->element->SetMember("value", FindMember<int32_t>(object, PipboySpecialData_SpecialValueKeySC)->value);
     ctx->element->SetMember("modifier", FindMember<int32_t>(object, PipboySpecialData_SpecialModifierKeySC)->value);
     ctx->element->SetMember("description", OwnedText(FindMember<TextBuffer>(object, PipboySpecialData_SpecialDescriptionKeySC)->value).c_str());
     ++*ctx->index;
     return 1;
 }
-}   // namespace ns_lambda_6d65ffce_operator_call
+}   // namespace ns_PipboySpecialMenu_lambda_6d65ffce_operator_call

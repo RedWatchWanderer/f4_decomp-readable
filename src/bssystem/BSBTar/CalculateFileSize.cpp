@@ -8,7 +8,7 @@ public:
     unsigned int QLength() const;
 };
 
-uint8_t BSSystemFile_ctor_BSSystemFile(uint8_t *, char *, uint32_t, uint32_t, bool, uint64_t, bool);
+uint8_t BSSystemFile_ctor_char(uint8_t *, char *, uint32_t, uint32_t, bool, uint64_t, bool);
 void BSSystemFile_dtor(uint8_t *);
 uint32_t BSSystemFile_DoGetSize(uint8_t *, uint64_t *);
 
@@ -25,7 +25,7 @@ int64_t CalculateFileSize(uint8_t *a1)
     v4 = (uint64_t)v1 + 10;
     home_8 = 0;
     v2 = ((char *)(((::BSFixedString *)(a1))->QString()));
-    BSSystemFile_ctor_BSSystemFile((uint8_t *)s18,v2,0,0,false,0,false);
+    BSSystemFile_ctor_char((uint8_t *)s18,v2,0,0,false,0,false);
     EVar3 = s18[0] & 0x3fffffff;
     if (EVar3 == 0) {
         EVar3 = BSSystemFile_DoGetSize((uint8_t *)s18,&home_8);

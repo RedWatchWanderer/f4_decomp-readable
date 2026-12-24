@@ -44,7 +44,7 @@ struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
-extern __declspec(thread) int32_t etMemContextS_2; // allocation context of the current thread
+extern __declspec(thread) int32_t etMemContextS; // allocation context of the current thread
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
@@ -63,10 +63,10 @@ struct AllocationContext
 
     void Enter(int32_t context)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = context;
+        previous = etMemContextS;
+        etMemContextS = context;
     }
-    void Leave() { etMemContextS_2 = previous; }
+    void Leave() { etMemContextS = previous; }
 };
 
 // Type descriptor of a script value: a primitive kind, or a pointer to a complex type.
@@ -166,7 +166,7 @@ struct VirtualMachine
 
 extern const void* const BSScript_NativeFunction1_BSScript_StaticFunctionTag_float_float_vftable[]; // float(float)
 extern const void* const BSScript_NativeFunction1_BSScript_StaticFunctionTag_int_float_vftable[]; // int(float)
-extern const void* const BSScript_NativeFunction2_vftable_7[]; // float(float, float)
+extern const void* const BSScript_NativeFunction2_vftable_StaticFunctionTag_float[]; // float(float, float)
 
 void GameScript_BindMathToScript_st_Math_abs_Math_abs();
 void GameScript_st_Math_acos();
@@ -182,14 +182,14 @@ void GameScript_st_Math_sin();
 void GameScript_BindMathToScript_st_Math_sqrt_Math_sqrt();
 void GameScript_st_Math_tan();
 
-NativeFunction* BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(NativeFunction* function, const char* name, const char* scriptClass, bool isStatic,
+NativeFunction* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(NativeFunction* function, const char* name, const char* scriptClass, bool isStatic,
                               uint32_t parameterCount);
 
 inline NativeFunction* ConstructFunction1(NativeFunction* function, const char* name, const char* scriptClass,
                                           NativeCallback callback, const void* dispatch, ScriptType::Kind result,
                                           ScriptType::Kind first)
 {
-    BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(function, name, scriptClass, true, 1);
+    BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(function, name, scriptClass, true, 1);
     function->dispatch = dispatch;
     function->callback = callback;
     AllocationContext context;
@@ -204,7 +204,7 @@ inline NativeFunction* ConstructFunction2(NativeFunction* function, const char* 
                                           NativeCallback callback, const void* dispatch, ScriptType::Kind result,
                                           ScriptType::Kind first, ScriptType::Kind second)
 {
-    BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(function, name, scriptClass, true, 2);
+    BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(function, name, scriptClass, true, 2);
     function->dispatch = dispatch;
     function->callback = callback;
     AllocationContext context;
@@ -261,7 +261,7 @@ void GameScript_BindMathToScript(VirtualMachine*& machine)
     machine->BindNativeMethod(NewFunction1("Floor", "Math", GameScript_st_Math_Floor, BSScript_NativeFunction1_BSScript_StaticFunctionTag_int_float_vftable,
                                            ScriptType::kInteger, ScriptType::kFloat));
     machine->SetCallableFromTasklets("Math", "Floor", true);
-    machine->BindNativeMethod(NewFunction2("pow", "Math", GameScript_st_Math_pow, BSScript_NativeFunction2_vftable_7,
+    machine->BindNativeMethod(NewFunction2("pow", "Math", GameScript_st_Math_pow, BSScript_NativeFunction2_vftable_StaticFunctionTag_float,
                                            ScriptType::kFloat, ScriptType::kFloat, ScriptType::kFloat));
     machine->SetCallableFromTasklets("Math", "pow", true);
     machine->BindNativeMethod(NewFunction1("RadiansToDegrees", "Math", GameScript_st_Math_RadiansToDegrees_address, BSScript_NativeFunction1_BSScript_StaticFunctionTag_float_float_vftable,
@@ -286,10 +286,10 @@ class TESFaction;
 typedef void (*StaticFloatCallback)(TESFaction*, uint32_t);
 
 extern void* BSScript_NativeFunction1_BSScript_StaticFunctionTag_int_float_vftable;
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 
 struct NativeFloatFunction;
-void BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(NativeFloatFunction* function, const char* name,
+void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(NativeFloatFunction* function, const char* name,
                     const char* scriptClass, bool isStatic, uint32_t parameterCount);
 
 struct ScriptType
@@ -332,13 +332,13 @@ struct AllocationContextScope
 
     void Enter(int32_t context)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = context;
+        previous = etMemContextS;
+        etMemContextS = context;
     }
 
     void Leave()
     {
-        etMemContextS_2 = previous;
+        etMemContextS = previous;
     }
 };
 
@@ -364,7 +364,7 @@ struct NativeFloatFunction
 NativeFloatFunction* NativeFloatFunction::BSScript_NativeFunction1_BSScript_StaticFunctionTag_int_float_ctor(const char* name, const char* scriptClass,
                                                             StaticFloatCallback function)
 {
-    BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(this, name, scriptClass, true, 1);
+    BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(this, name, scriptClass, true, 1);
     callback = function;
     dispatch = &BSScript_NativeFunction1_BSScript_StaticFunctionTag_int_float_vftable;
 
@@ -379,8 +379,8 @@ NativeFloatFunction* NativeFloatFunction::BSScript_NativeFunction1_BSScript_Stat
 
 // @f4 0x1413d5e90
 namespace ns_BSScript_NativeFunction1_BSScript_StaticFunctionTag_float_float_ctor {
-extern __declspec(thread) unsigned int etMemContextS_2;
-void BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
+extern __declspec(thread) unsigned int etMemContextS;
+void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
 extern void* BSScript_NativeFunction1_BSScript_StaticFunctionTag_float_float_vftable[];
 struct TypeInfo
 {
@@ -395,8 +395,8 @@ struct Param
 struct ContextScope
 {
 	unsigned int uiSaved;
-	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS_2; etMemContextS_2 = auiContext; }
-	~ContextScope() { etMemContextS_2 = uiSaved; }
+	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS; etMemContextS = auiContext; }
+	~ContextScope() { etMemContextS = uiSaved; }
 };
 struct ParamArray
 {
@@ -415,7 +415,7 @@ struct NativeFunction
 
 NativeFunction* BSScript_NativeFunction1_BSScript_StaticFunctionTag_float_float_ctor(NativeFunction* apThis, const char* apName, const char* apObject, void* apCallback)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(apThis, apName, apObject, true, 1);
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, apName, apObject, true, 1);
 	apThis->pCallback = apCallback;
 	apThis->vptr = BSScript_NativeFunction1_BSScript_StaticFunctionTag_float_float_vftable;
 	{
@@ -430,9 +430,9 @@ NativeFunction* BSScript_NativeFunction1_BSScript_StaticFunctionTag_float_float_
 
 // @f4 0x1413d5f30
 namespace ns_BSScript_NativeFunction2_ctor_BGSMathBindings {
-extern __declspec(thread) unsigned int etMemContextS_2;
-void BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
-extern void* BSScript_NativeFunction2_vftable_7[];
+extern __declspec(thread) unsigned int etMemContextS;
+void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
+extern void* BSScript_NativeFunction2_vftable_StaticFunctionTag_float[];
 struct TypeInfo
 {
 	unsigned __int64 uiRaw;
@@ -446,8 +446,8 @@ struct Param
 struct ContextScope
 {
 	unsigned int uiSaved;
-	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS_2; etMemContextS_2 = auiContext; }
-	~ContextScope() { etMemContextS_2 = uiSaved; }
+	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS; etMemContextS = auiContext; }
+	~ContextScope() { etMemContextS = uiSaved; }
 };
 struct ParamArray
 {
@@ -466,9 +466,9 @@ struct NativeFunction
 
 NativeFunction* BSScript_NativeFunction2_ctor_BGSMathBindings(NativeFunction* apThis, const char* apName, const char* apObject, void* apCallback)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(apThis, apName, apObject, true, 2);
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, apName, apObject, true, 2);
 	apThis->pCallback = apCallback;
-	apThis->vptr = BSScript_NativeFunction2_vftable_7;
+	apThis->vptr = BSScript_NativeFunction2_vftable_StaticFunctionTag_float;
 	{
 		ContextScope kScope(0x12);
 		apThis->kReturn = TypeInfo(4);
@@ -481,14 +481,14 @@ NativeFunction* BSScript_NativeFunction2_ctor_BGSMathBindings(NativeFunction* ap
 }   // namespace ns_BSScript_NativeFunction2_ctor_BGSMathBindings
 
 // @f4 0x1413d6020
-namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSMathBindings {
+namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_int_float {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
-void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSMathBindings(void* apArg1, int apArg2)
+void* BSScript_NativeFunction1_scalar_deleting_dtor_int_float(void* apArg1, int apArg2)
 {
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
@@ -501,11 +501,11 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSMathBindings(void* apArg1
     }
     return apArg1;
 }
-}   // namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSMathBindings
+}   // namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_int_float
 
 // @f4 0x1413d6080
-namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSMathBindings_2 {
-// BSScript_NativeFunction1_scalar_deleting_dtor_BGSMathBindings_2: deleting destructor. Runs the destructor body, then returns the object to its pool when bit 0 of
+namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSMathBindings {
+// BSScript_NativeFunction1_scalar_deleting_dtor_BGSMathBindings: deleting destructor. Runs the destructor body, then returns the object to its pool when bit 0 of
 // a_flags asks for it, setting the pool up first if that has not happened yet.
 
 struct PoolState
@@ -527,12 +527,12 @@ void MemoryManager_Deallocate(InstancePool* a_pool, void* a_block, int a_unk);
 class CombatValueNode
 {
 public:
-    virtual CombatValueNode* BSScript_NativeFunction1_scalar_deleting_dtor_BGSMathBindings_2(unsigned int a_flags);
+    virtual CombatValueNode* BSScript_NativeFunction1_scalar_deleting_dtor_BGSMathBindings(unsigned int a_flags);
 
     void BSScript_NF_util_NativeFunctionBase_dtor();
 };
 
-CombatValueNode* CombatValueNode::BSScript_NativeFunction1_scalar_deleting_dtor_BGSMathBindings_2(unsigned int a_flags)
+CombatValueNode* CombatValueNode::BSScript_NativeFunction1_scalar_deleting_dtor_BGSMathBindings(unsigned int a_flags)
 {
     BSScript_NF_util_NativeFunctionBase_dtor();
     if (a_flags & 1) {
@@ -543,7 +543,7 @@ CombatValueNode* CombatValueNode::BSScript_NativeFunction1_scalar_deleting_dtor_
     }
     return this;
 }
-}   // namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSMathBindings_2
+}   // namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSMathBindings
 
 // @f4 0x1413d60e0
 namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_BGSMathBindings {
@@ -569,7 +569,7 @@ void* BSScript_NativeFunction2_scalar_deleting_dtor_BGSMathBindings(void* apArg1
 }   // namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_BGSMathBindings
 
 // @f4 0x1413d6140
-namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSMathBindings {
+namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_int_float {
 // src: PC_PDB_2019 BSScript::Variable
 struct Variable;
 
@@ -583,7 +583,7 @@ union TypeInfo {
     TypeFields fields;
 };
 
-struct Variable_1413d6140 {
+struct LocalVariable {
     TypeInfo type;
     uint64_t value;
 };
@@ -594,19 +594,19 @@ void BSScript_Variable_Cleanup(Variable*);
 typedef int (*StubProc)(void* vm, uint32_t stackId, void* unused, float arg);
 
 // src: PC_PDB_2019 0x1413d6140
-bool BSScript_NativeFunction1_StubHandler_CallStub_BGSMathBindings(
+bool BSScript_NativeFunction1_StubHandler_CallStub_int_float(
     void* formal,
     StubProc stub,
     float p1,
     void* vm,
     uint32_t stackId,
-    Variable_1413d6140* retValue)
+    LocalVariable* retValue)
 {
     int result = stub(vm, stackId, 0, p1);
 
     TypeInfo info = {};
     info.fields.rawType = 3;
-    Variable_1413d6140 local;
+    LocalVariable local;
     local.type = info;
     (&local.value)[0] = 0;
 
@@ -626,7 +626,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_BGSMathBindings(
 
     return true;
 }
-}   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSMathBindings
+}   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_int_float
 
 // @f4 0x1413d6300
 namespace ns_BSScript_NativeFunction1_BSScript_StaticFunctionTag_int_float_HasStub {
@@ -659,7 +659,7 @@ bool BSScript_NativeFunction1_BSScript_StaticFunctionTag_float_float_HasStub(Att
 }   // namespace ns_BSScript_NativeFunction1_BSScript_StaticFunctionTag_float_float_HasStub
 
 // @f4 0x1413d6320
-namespace ns_BSScript_NativeFunction2_HasStub_BGSMathBindings {
+namespace ns_BSScript_NativeFunction2_HasStub_StaticFunctionTag_float {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
     unsigned long long f0000[10];
@@ -667,13 +667,102 @@ struct Attached12ed {
 };
 
 // True while the attached resource is live.
-bool BSScript_NativeFunction2_HasStub_BGSMathBindings(Attached12ed* self)
+bool BSScript_NativeFunction2_HasStub_StaticFunctionTag_float(Attached12ed* self)
 {
     return self->attached != NULL;
 }
-}   // namespace ns_BSScript_NativeFunction2_HasStub_BGSMathBindings
+}   // namespace ns_BSScript_NativeFunction2_HasStub_StaticFunctionTag_float
 
 // @f4 0x1413d6330
+namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_int_float {
+namespace BSScript {
+struct StaticFunctionTag;
+}
+
+namespace BSScript {
+
+// A script value: its raw type, then the value.  src: modding community (CommonLibF4 BSScript::Variable layout)
+class Variable {
+public:
+    uint64_t type;
+    union {
+        int32_t i;
+        uint32_t u;
+        float f;
+        uint64_t raw;
+    } value;
+};
+
+class IVirtualMachine;
+class Stack;
+
+// One call's frame on a script stack.  src: modding community (CommonLibF4 BSScript::StackFrame layout)
+struct StackFrame {
+    Stack* parent;
+    StackFrame* previousFrame;
+    void* owningFunction;
+    void* owningObjectType;
+    uint32_t ip;
+    uint64_t selfType;
+    uint64_t selfValue;
+    uint32_t size;
+};
+
+// A native Papyrus function with 1 argument.  src: RTTI (BSScript::NativeFunction1<Base, R, A1>)
+template <class Base, class R, class A1>
+class NativeFunction1 {
+public:
+    typedef R (*Callback)(IVirtualMachine&, uint32_t, Base*, A1);
+
+    bool MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID, Variable& result,
+                             const StackFrame& frame) const;
+
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint64_t unk38;
+    uint64_t unk40;
+    uint64_t unk48;
+    Callback callback;
+};
+
+}  // namespace BSScript
+
+uint32_t BSScript_Stack_GetPageForFrame(BSScript::Stack* stack, const BSScript::StackFrame* frame);
+BSScript::Variable* BSScript_Stack_GetStackFrameVariable(BSScript::Stack* stack, const BSScript::StackFrame* frame, uint32_t index, uint32_t page);
+uint32_t BSScript_TypeInfo_GetRawType(const BSScript::Variable* variable);
+
+inline float UnpackFloat(BSScript::Variable* variable)
+{
+    return BSScript_TypeInfo_GetRawType(variable) == 4 ? variable->value.f : 0.0f;
+}
+
+bool BSScript_NativeFunction1_StubHandler_CallStub_int_float(BSScript::Variable& baseValue, BSScript::NativeFunction1<BSScript::StaticFunctionTag, int, float>::Callback callback, float arg1,
+                   BSScript::IVirtualMachine& vm, uint32_t stackID, BSScript::Variable& result);
+
+namespace BSScript {
+
+// Reads the arguments from the caller's stack frame and calls the native function with them.  src: modding community
+template <class Base, class R, class A1>
+bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID,
+                                                       Variable& result, const StackFrame& frame) const
+{
+    uint32_t page = BSScript_Stack_GetPageForFrame(frame.parent, &frame);
+    A1 arg1 = 0 < frame.size ? UnpackFloat(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 0, page)) : A1();
+    return BSScript_NativeFunction1_StubHandler_CallStub_int_float(baseValue, callback, arg1, vm, stackID, result);
+}
+
+template bool NativeFunction1<BSScript::StaticFunctionTag, int, float>::MarshallAndDispatch(
+    Variable& baseValue, IVirtualMachine& vm, uint32_t stackID, Variable& result, const StackFrame& frame) const;
+
+}  // namespace BSScript
+}   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_int_float
+
+// @f4 0x1413d63d0
 namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSMathBindings {
 namespace BSScript {
 struct StaticFunctionTag;
@@ -741,7 +830,7 @@ inline float UnpackFloat(BSScript::Variable* variable)
     return BSScript_TypeInfo_GetRawType(variable) == 4 ? variable->value.f : 0.0f;
 }
 
-bool BSScript_NativeFunction1_StubHandler_CallStub_BGSMathBindings(BSScript::Variable& baseValue, BSScript::NativeFunction1<BSScript::StaticFunctionTag, int, float>::Callback callback, float arg1,
+bool BSScript_NativeFunction1_StubHandler_CallStub_BGSMathBindings(BSScript::Variable& baseValue, BSScript::NativeFunction1<BSScript::StaticFunctionTag, float, float>::Callback callback, float arg1,
                    BSScript::IVirtualMachine& vm, uint32_t stackID, BSScript::Variable& result);
 
 namespace BSScript {
@@ -756,100 +845,11 @@ bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& baseValue, IVir
     return BSScript_NativeFunction1_StubHandler_CallStub_BGSMathBindings(baseValue, callback, arg1, vm, stackID, result);
 }
 
-template bool NativeFunction1<BSScript::StaticFunctionTag, int, float>::MarshallAndDispatch(
-    Variable& baseValue, IVirtualMachine& vm, uint32_t stackID, Variable& result, const StackFrame& frame) const;
-
-}  // namespace BSScript
-}   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSMathBindings
-
-// @f4 0x1413d63d0
-namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSMathBindings_2 {
-namespace BSScript {
-struct StaticFunctionTag;
-}
-
-namespace BSScript {
-
-// A script value: its raw type, then the value.  src: modding community (CommonLibF4 BSScript::Variable layout)
-class Variable {
-public:
-    uint64_t type;
-    union {
-        int32_t i;
-        uint32_t u;
-        float f;
-        uint64_t raw;
-    } value;
-};
-
-class IVirtualMachine;
-class Stack;
-
-// One call's frame on a script stack.  src: modding community (CommonLibF4 BSScript::StackFrame layout)
-struct StackFrame {
-    Stack* parent;
-    StackFrame* previousFrame;
-    void* owningFunction;
-    void* owningObjectType;
-    uint32_t ip;
-    uint64_t selfType;
-    uint64_t selfValue;
-    uint32_t size;
-};
-
-// A native Papyrus function with 1 argument.  src: RTTI (BSScript::NativeFunction1<Base, R, A1>)
-template <class Base, class R, class A1>
-class NativeFunction1 {
-public:
-    typedef R (*Callback)(IVirtualMachine&, uint32_t, Base*, A1);
-
-    bool MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID, Variable& result,
-                             const StackFrame& frame) const;
-
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    Callback callback;
-};
-
-}  // namespace BSScript
-
-uint32_t BSScript_Stack_GetPageForFrame(BSScript::Stack* stack, const BSScript::StackFrame* frame);
-BSScript::Variable* BSScript_Stack_GetStackFrameVariable(BSScript::Stack* stack, const BSScript::StackFrame* frame, uint32_t index, uint32_t page);
-uint32_t BSScript_TypeInfo_GetRawType(const BSScript::Variable* variable);
-
-inline float UnpackFloat(BSScript::Variable* variable)
-{
-    return BSScript_TypeInfo_GetRawType(variable) == 4 ? variable->value.f : 0.0f;
-}
-
-bool BSScript_NativeFunction1_StubHandler_CallStub_BGSMathBindings_2(BSScript::Variable& baseValue, BSScript::NativeFunction1<BSScript::StaticFunctionTag, float, float>::Callback callback, float arg1,
-                   BSScript::IVirtualMachine& vm, uint32_t stackID, BSScript::Variable& result);
-
-namespace BSScript {
-
-// Reads the arguments from the caller's stack frame and calls the native function with them.  src: modding community
-template <class Base, class R, class A1>
-bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID,
-                                                       Variable& result, const StackFrame& frame) const
-{
-    uint32_t page = BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    A1 arg1 = 0 < frame.size ? UnpackFloat(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 0, page)) : A1();
-    return BSScript_NativeFunction1_StubHandler_CallStub_BGSMathBindings_2(baseValue, callback, arg1, vm, stackID, result);
-}
-
 template bool NativeFunction1<BSScript::StaticFunctionTag, float, float>::MarshallAndDispatch(
     Variable& baseValue, IVirtualMachine& vm, uint32_t stackID, Variable& result, const StackFrame& frame) const;
 
 }  // namespace BSScript
-}   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSMathBindings_2
+}   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSMathBindings
 
 // @f4 0x1413d6470
 namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BGSMathBindings {
@@ -1078,7 +1078,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSMathBindings()
 
 // @f4 0x142ad9550
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSMathBindings {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSMathBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -1086,7 +1086,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSMathBindings();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSMathBindings()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSMathBindings, string_2);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSMathBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSMathBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSMathBindings
@@ -1125,7 +1125,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSMathBindings()
 
 // @f4 0x142ad95e0
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSMathBindings {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSMathBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -1133,7 +1133,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSMathBindings();
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSMathBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSMathBindings, string_2);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSMathBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSMathBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSMathBindings

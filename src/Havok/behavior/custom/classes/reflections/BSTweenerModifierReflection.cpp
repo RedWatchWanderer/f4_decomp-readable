@@ -62,14 +62,14 @@ void* getVtableBSTweenerModifier()
 namespace ns_init_BSTweenerModifierClass {
 extern unsigned char BSTweenerModifierClass_Members[];
 extern const char BSTweenerModifier_Default[];
-extern unsigned char hkbModifierClass_2[];
+extern unsigned char hkbModifierClass[];
 extern unsigned char BSTweenerModifierClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, const char*, int64_t, int, uint32_t);
 
 void init_BSTweenerModifierClass()
 {
-    hkClass_ctor(BSTweenerModifierClass, "BSTweenerModifier", hkbModifierClass_2, 208, 0, 0, 0, 0, BSTweenerModifierClass_Members, 9, BSTweenerModifier_Default, 0, 0, 1);
+    hkClass_ctor(BSTweenerModifierClass, "BSTweenerModifier", hkbModifierClass, 208, 0, 0, 0, 0, BSTweenerModifierClass_Members, 9, BSTweenerModifier_Default, 0, 0, 1);
 }
 }   // namespace ns_init_BSTweenerModifierClass
 
@@ -81,17 +81,17 @@ extern void (*BSTweenerModifierTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*BSTweenerModifierTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* BSTweenerModifierTypeInfo_m_vtable;
 extern unsigned __int64 BSTweenerModifierTypeInfo_m_size;
-extern char string_2175[];
-extern char string_2176[];
-void* getVtableBSTweenerModifier_BSTweenerModifierReflection();
+extern char str_BSTweenerModifier[];
+extern char str_BSTweenerModifier_2[];
+void* getVtableBSTweenerModifier();
 void finishLoadedObjectBSTweenerModifier();
 void cleanupLoadedObjectBSTweenerModifier();
 
 void init_BSTweenerModifierTypeInfo()
 {
-	void* pResult = getVtableBSTweenerModifier_BSTweenerModifierReflection();
-	BSTweenerModifierTypeInfo = string_2175;
-	BSTweenerModifierTypeInfo_m_scopedName = string_2176;
+	void* pResult = getVtableBSTweenerModifier();
+	BSTweenerModifierTypeInfo = str_BSTweenerModifier;
+	BSTweenerModifierTypeInfo_m_scopedName = str_BSTweenerModifier_2;
 	BSTweenerModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjectBSTweenerModifier;
 	BSTweenerModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjectBSTweenerModifier;
 	BSTweenerModifierTypeInfo_m_vtable = pResult;

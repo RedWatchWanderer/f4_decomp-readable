@@ -6,10 +6,10 @@
 #include <intrin.h>
 #include <new>
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern TESForm* pPlayer_2;
 extern const BSFixedString sOnDifficultyChangedEventC;
-extern const void* std_Func_impl_vftable_152[];
+extern const void* std_Func_impl_vftable_lambda_de53ae05[];
 
 enum BSEventNotifyControl
 {
@@ -98,7 +98,7 @@ struct FuncBase
 struct FuncImplBase
 {
     const void** vtable;
-    FuncImplBase() : vtable(std_Func_impl_vftable_152) {}
+    FuncImplBase() : vtable(std_Func_impl_vftable_lambda_de53ae05) {}
 };
 
 struct DifficultyPackCapture
@@ -177,14 +177,14 @@ struct AllocationContextScope
     uint32_t uiPrevContext;
 
     AllocationContextScope(uint32_t auiContext)
-        : uiPrevContext(etMemContextS_2)
+        : uiPrevContext(etMemContextS)
     {
-        etMemContextS_2 = auiContext;
+        etMemContextS = auiContext;
     }
 
     ~AllocationContextScope()
     {
-        etMemContextS_2 = uiPrevContext;
+        etMemContextS = uiPrevContext;
     }
 };
 

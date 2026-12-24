@@ -9,7 +9,7 @@
 #include <new>
 
 // @f4 0x141cc3820
-namespace ns_BSMultiStreamInstanceTriShape_AddGroup_u_int_u_short_u_int_float {
+namespace ns_BSMultiStreamInstanceTriShape_AddGroup_uint {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 
 extern float
@@ -186,4 +186,4 @@ unsigned BSMultiStreamInstanceTriShape::AddGroup(
   ++uiActiveGroupCount;
   return index;
 }
-}   // namespace ns_BSMultiStreamInstanceTriShape_AddGroup_u_int_u_short_u_int_float
+}   // namespace ns_BSMultiStreamInstanceTriShape_AddGroup_uint

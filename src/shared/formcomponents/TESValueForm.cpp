@@ -8,6 +8,8 @@
 #include <stddef.h>
 #include <typeinfo>
 #include "BSTArray.h"
+#include <intrin.h>
+#include <atomic>
 
 // @f4 0x140169a30
 namespace ns_TESValueForm_ctor {
@@ -354,82 +356,82 @@ void TESValueForm_LoadGame(uint64_t arg1, uint64_t arg2)
 }   // namespace ns_TESValueForm_LoadGame
 
 // @f4 0x140169d50
-namespace ns_lambda_829165e5_ctor {
-void* lambda_829165e5_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_lambda_829165e5_ctor
+namespace ns_TESValueForm_lambda_829165e5_ctor {
+void* TESValueForm_lambda_829165e5_ctor(void** self, void* value) { *self = value; return self; }
+}   // namespace ns_TESValueForm_lambda_829165e5_ctor
 
 // @f4 0x140169d60
-namespace ns_lambda_829165e5_operator_call {
+namespace ns_TESValueForm_lambda_829165e5_operator_call {
 extern "C" uint32_t TESValueForm_GetFormValue(void* self, uint32_t arg);
 
-extern "C" uint32_t lambda_829165e5_operator_call(uint32_t** self, void* arg, uint32_t count)
+extern "C" uint32_t TESValueForm_lambda_829165e5_operator_call(uint32_t** self, void* arg, uint32_t count)
 {
     uint32_t* counter = *self;
     uint32_t value = TESValueForm_GetFormValue(arg, 0);
     counter[0] += value * count;
     return 1;
 }
-}   // namespace ns_lambda_829165e5_operator_call
+}   // namespace ns_TESValueForm_lambda_829165e5_operator_call
 
 // @f4 0x140169db0
-namespace ns_lambda_5005d6f1_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESValueForm_lambda_5005d6f1_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_5005d6f1_operator_call(const uint32_t& key, void* const& item)
+bool TESValueForm_lambda_5005d6f1_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_5005d6f1_operator_call
+}   // namespace ns_TESValueForm_lambda_5005d6f1_operator_call
 
 // @f4 0x140169e30
-namespace ns_lambda_e6f4af5b_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+namespace ns_TESValueForm_lambda_e6f4af5b_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_e6f4af5b_operator_call(const uint32_t& key, void* const& item)
+bool TESValueForm_lambda_e6f4af5b_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_e6f4af5b_operator_call
+}   // namespace ns_TESValueForm_lambda_e6f4af5b_operator_call
 
 // @f4 0x140169ec0
-namespace ns_lambda_63bf4ea8_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESValueForm_lambda_63bf4ea8_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_63bf4ea8_operator_call(void*, void* entry)
+bool TESValueForm_lambda_63bf4ea8_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_63bf4ea8_operator_call
+}   // namespace ns_TESValueForm_lambda_63bf4ea8_operator_call
 
 // @f4 0x140169ee0
-namespace ns_lambda_63bf4ea8_helper_func_cdecl {
+namespace ns_TESValueForm_lambda_63bf4ea8_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_63bf4ea8_helper_func_cdecl(void** handle)
+bool TESValueForm_lambda_63bf4ea8_helper_func_cdecl(void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_63bf4ea8_helper_func_cdecl
+}   // namespace ns_TESValueForm_lambda_63bf4ea8_helper_func_cdecl
 
 // @f4 0x140169f10
-namespace ns_lambda_4257305c_operator_call {
+namespace ns_TESValueForm_lambda_4257305c_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -437,26 +439,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4257305c_operator_call(void* context, ManagedObject* const& object)
+bool TESValueForm_lambda_4257305c_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4257305c_operator_call
+}   // namespace ns_TESValueForm_lambda_4257305c_operator_call
 
 // @f4 0x140169f60
-namespace ns_lambda_4257305c_helper_func_cdecl {
+namespace ns_TESValueForm_lambda_4257305c_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -464,23 +466,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4257305c_helper_func_cdecl(ManagedObject* const& object)
+bool TESValueForm_lambda_4257305c_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4257305c_helper_func_cdecl
+}   // namespace ns_TESValueForm_lambda_4257305c_helper_func_cdecl
 
 // @f4 0x140169fc0
 namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_829165e5 {
@@ -530,3 +532,72 @@ void Sum::BGSTypedFormValuePair_ForEachPair_lambda_829165e5(Entries* entries)
     }
 }
 }   // namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_829165e5
+
+// @f4 0x14016a050
+namespace ns_TESValueForm_scalar_deleting_dtor {
+struct BaseFormComponent
+{
+    const void* vtable;
+};
+
+struct MemoryManager;
+
+extern const void* BaseFormComponent_vftable[];
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int32_t MemoryManager_Instance_uiinitFence;
+
+void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
+
+BaseFormComponent* TESValueForm_scalar_deleting_dtor(BaseFormComponent* component, uint8_t deletionFlags)
+{
+    component->vtable = BaseFormComponent_vftable;
+    if (deletionFlags & 1)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, component, false);
+    }
+    return component;
+}
+}   // namespace ns_TESValueForm_scalar_deleting_dtor
+
+// @f4 0x1429aced0
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESValueForm {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESValueForm;
+void* atexit_atonexit(void*);
+
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESValueForm(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESValueForm);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESValueForm
+
+// @f4 0x1429acee0
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESValueForm {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESValueForm;
+void* atexit_atonexit(void*);
+
+void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESValueForm(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESValueForm);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESValueForm
+
+// @f4 0x142b584d0
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESValueForm {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESValueForm()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESValueForm
+
+// @f4 0x142b584e0
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESValueForm {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESValueForm()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESValueForm

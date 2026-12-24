@@ -6,6 +6,8 @@
 #include <stdint.h>
 #include <intrin.h>
 #include <windows.h>
+#include <algorithm>
+#include <atomic>
 
 // @f4 0x1425ad960
 namespace ns_bnet_impl_Observer_ctor {
@@ -232,7 +234,7 @@ struct SharedLockGuard
 };
 
 // bnet::_impl::Observer of an asynchronous operation.
-struct Observer_1425add00
+struct LocalObserver
 {
     TargetObject* m_target;
     uint64_t m_reserved08;
@@ -252,7 +254,7 @@ struct Observer_1425add00
 };
 
 // src: PDB 1.10.155 0x1425add00
-bnet_impl_LockedPtr_bnet_impl_AsyncOperation_bnet_impl_SharedMutex_dtor Observer_1425add00::Get()
+bnet_impl_LockedPtr_bnet_impl_AsyncOperation_bnet_impl_SharedMutex_dtor LocalObserver::Get()
 {
     if (!m_shared)
     {
@@ -330,7 +332,7 @@ struct SharedLockGuard
 };
 
 // bnet::_impl::Observer of an asynchronous operation.
-struct Observer_1425addc0
+struct LocalObserver
 {
     TargetObject* m_target;
     uint64_t m_reserved08;
@@ -350,7 +352,7 @@ struct Observer_1425addc0
 };
 
 // src: PDB 1.10.155 0x1425addc0
-bnet_impl_ConstLockedPtr_dtor Observer_1425addc0::Get() const
+bnet_impl_ConstLockedPtr_dtor LocalObserver::Get() const
 {
     if (!m_shared)
     {
@@ -481,3 +483,28 @@ bool ObservableObserver::bnet_impl_Observer_IsAlive() const
     return attached;
 }
 }   // namespace ns_bnet_impl_Observer_IsAlive
+
+// @f4 0x1425fcc60
+namespace ns_bnet_impl_Observer_OnObservableDestruction {
+extern "C" void bnet_impl_Mutex_lock(void* self);
+extern "C" void bnet_impl_Mutex_unlock(void* self);
+
+struct Cls {
+    void* unk00;
+    void* unk08;
+};
+
+extern "C" void bnet_impl_Observer_OnObservableDestruction(Cls* self, void** src)
+{
+    void* rbx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x10);
+    if (rbx != nullptr) {
+        bnet_impl_Mutex_lock(reinterpret_cast<uint8_t*>(rbx) + 0x10);
+    }
+    void* rax = *src;
+    self->unk00 = nullptr;
+    self->unk08 = rax;
+    if (rbx != nullptr) {
+        bnet_impl_Mutex_unlock(reinterpret_cast<uint8_t*>(rbx) + 0x10);
+    }
+}
+}   // namespace ns_bnet_impl_Observer_OnObservableDestruction

@@ -1,4 +1,6 @@
 // Functions of bsaudio/xaudio2/BSXAudio2GameSound in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -6,21 +8,26 @@
 #include <new>
 #include <stdint.h>
 #include <string.h>
+#include <windows.h>
+#include <x3daudio.h>
+#include <xaudio2.h>
 #include <cstring>
 #include "MemoryManager.h"
-#include <xaudio2.h>
+#include "BSScrapArray.h"
 #include "BSTEventSink.h"
 #include <type_traits>
+#include <xmmintrin.h>
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141afab40
 namespace ns_BSXAudio2GameSound_ctor {
 // src: PC_PDB_2019 0x141afab40
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct MemoryContextScope {
-    MemoryContextScope(uint32_t c) : uiPrevious(etMemContextS_2) { etMemContextS_2 = c; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t c) : uiPrevious(etMemContextS) { etMemContextS = c; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 
@@ -158,6 +165,585 @@ BSXAudio2GameSound::BSXAudio2GameSound(const BSResource::ID& arFile)
     memset(&DSPSettings, 0, sizeof(DSPSettings));
 }
 }   // namespace ns_BSXAudio2GameSound_ctor
+
+// @f4 0x141afb130
+namespace ns_BSXAudio2GameSound_TestAsyncOpenReady {
+bool BSXAudio2DataSrc_DoTestAsyncOpenReady(void* format);
+
+struct Voice {
+    char unk00[0x68];
+    void* format;  // 68
+};
+
+// src: reasoned; true when the voice has a format and BSXAudio2DataSrc_DoTestAsyncOpenReady accepts it. Name unknown.
+bool BSXAudio2GameSound_TestAsyncOpenReady(const Voice* voice)
+{
+    void* format = voice->format;
+    return format && BSXAudio2DataSrc_DoTestAsyncOpenReady(format);
+}
+}   // namespace ns_BSXAudio2GameSound_TestAsyncOpenReady
+
+// @f4 0x141afb160
+namespace ns_BSXAudio2GameSound_FinishAsyncOpen {
+// BSXAudio2GameSound, virtual function slot 8.  src: RTTI
+struct BSXAudio2GameSound {
+    void* vftable;                  // +0x00
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint64_t unk38;
+    uint64_t unk40;
+    uint64_t unk48;
+    uint64_t unk50;
+    uint64_t unk58;
+    uint64_t unk60;
+    void* soundSource;              // +0x68
+    uint64_t unk70;
+    uint64_t unk78;
+    uint64_t unk80;
+    uint64_t unk88;
+    uint64_t unk90;
+    uint32_t flags;                 // +0x98
+    uint32_t unk9C;
+
+    void FinishAsyncOpen();
+};
+
+extern __declspec(thread) int etMemContextS;   // thread slot at SECREL 0x9c0
+bool BSXAudio2DataSrc_DoFinishAsyncOpen(void* sound);
+void BSGameSound_OpenResult(BSXAudio2GameSound* self, int stopped);
+
+struct TlsSave { int value; };
+
+void BSXAudio2GameSound::FinishAsyncOpen() {
+    TlsSave saved;
+    saved.value = etMemContextS;
+    etMemContextS = 0x2f;
+    bool stopped = false;
+    void* sound = soundSource;
+    if (sound && BSXAudio2DataSrc_DoFinishAsyncOpen(sound)) {
+        flags &= ~2u;
+        stopped = true;
+    }
+    BSGameSound_OpenResult(this, stopped);
+    etMemContextS = saved.value;
+}
+}   // namespace ns_BSXAudio2GameSound_FinishAsyncOpen
+
+// @f4 0x141afb550
+namespace ns_BSXAudio2GameSound_Copy {
+// src: PC_PDB_2019 0x141afb550
+// BSXAudio2GameSound::Copy(BSGameSound* apToCopy, bool abPlayable), BSAudio/XAudio2/BSXAudio2GameSound.cpp
+
+extern __declspec(thread) int32_t etMemContextS;     // the thread's memory-context id (.tls+0x9c0)
+extern float BSXAudio2GameSound_EmitterAzimuths[6];                       // BSXAudio2GameSound::EmitterAzimuths
+
+void BSGameSound_Copy(void* apThis, void* apToCopy, bool abPlayable) throw();    // BSGameSound::Copy
+void BSTSmartPointer_operator_assign_BSXAudio2GameSound(void* apThis, const void* apRhs) throw();                  // BSTSmartPointer<BSXAudio2StreamState>::operator=
+
+struct MemoryContextScope {
+    int32_t iPrevious;
+    MemoryContextScope(int32_t aiContext) throw() {
+        iPrevious = etMemContextS;
+        etMemContextS = aiContext;
+    }
+    ~MemoryContextScope() throw() {
+        etMemContextS = iPrevious;
+    }
+};
+
+struct AudioData {
+    virtual void DeleteThis(uint32_t auiFlags);
+    long iRefCount;
+    uint32_t uiFlags;
+};
+
+template <class T> struct SmartPtr {
+    T* pObject;
+    operator T*() const { return pObject; }
+    T* operator->() const { return pObject; }
+    SmartPtr& operator=(const SmartPtr& arRhs) {
+        T* pNew = arRhs.pObject;
+        T* pOld = pObject;
+        if (pNew != pOld) {
+            if (pNew) {
+                _InterlockedIncrement(&pNew->iRefCount);
+            }
+            pObject = pNew;
+            if (pOld) {
+                if (_InterlockedDecrement(&pOld->iRefCount) == 0) {
+                    pOld->DeleteThis(1);
+                }
+            }
+        }
+        return *this;
+    }
+};
+
+class GameSound {
+public:
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+
+    uint8_t pad08[0x60];
+    SmartPtr<AudioData> spAudioData;
+    uint8_t pad70[0x28];
+    uint32_t uiFlags;
+    uint8_t pad9c[0x2c];
+    void* pVoiceCallbackVtbl;
+    void* pStreamEventSinkVtbl;
+    X3DAUDIO_DISTANCE_CURVE Curve;
+    X3DAUDIO_DISTANCE_CURVE_POINT pCurvePointsA[12];
+    X3DAUDIO_DSP_SETTINGS DSPSettings;
+    X3DAUDIO_EMITTER Emitter;
+    X3DAUDIO_CONE Cone;
+    void* pSourceVoice;
+    void* spStreamState;
+    uint64_t uiLastPositionUpdate;
+    int32_t iNetSamplesAtStart;
+    int32_t iSeekSampleOffset;
+    uint32_t uiPacketsSubmitted;
+    uint16_t usPacketsInQueue;
+
+    void SetFlag(uint32_t auiFlag, bool abSet) { uiFlags = abSet ? (uiFlags | auiFlag) : (uiFlags & ~auiFlag); }
+
+    void BSXAudio2GameSound_Copy(GameSound* apToCopy, bool abPlayable) throw();
+};
+
+void GameSound::BSXAudio2GameSound_Copy(GameSound* apToCopy, bool abPlayable) throw()
+{
+    MemoryContextScope scope(0x2f);
+
+    BSGameSound_Copy(this, apToCopy, true);
+
+    pSourceVoice = 0;
+
+    Curve.PointCount = apToCopy->Curve.PointCount;
+    memcpy_s(Curve.pPoints, Curve.PointCount * sizeof(X3DAUDIO_DISTANCE_CURVE_POINT), apToCopy->Curve.pPoints,
+             Curve.PointCount * sizeof(X3DAUDIO_DISTANCE_CURVE_POINT));
+    Emitter.pVolumeCurve = &Curve;
+
+    Emitter.CurveDistanceScaler = apToCopy->Emitter.CurveDistanceScaler;
+    Emitter.DopplerScaler = apToCopy->Emitter.DopplerScaler;
+    Emitter.InnerRadius = apToCopy->Emitter.InnerRadius;
+    Emitter.InnerRadiusAngle = apToCopy->Emitter.InnerRadiusAngle;
+    Emitter.ChannelCount = apToCopy->Emitter.ChannelCount;
+    Emitter.ChannelRadius = apToCopy->Emitter.ChannelRadius;
+    Emitter.pChannelAzimuths = BSXAudio2GameSound_EmitterAzimuths;
+
+    DSPSettings = apToCopy->DSPSettings;
+    DSPSettings.pMatrixCoefficients = 0;
+
+    spAudioData = apToCopy->spAudioData;
+
+    if (spAudioData && (spAudioData->uiFlags & 0x3000000) != 0) {
+        usPacketsInQueue = 0;
+        if (abPlayable) {
+            BSTSmartPointer_operator_assign_BSXAudio2GameSound(&spStreamState, &apToCopy->spStreamState);
+            vf10();
+            vf12();
+            SetFlag(0x400, !abPlayable);
+            SetFlag(0x800, !abPlayable);
+            uiFlags &= ~0x100u;
+        }
+        uiFlags |= 0xc;
+    }
+}
+}   // namespace ns_BSXAudio2GameSound_Copy
+
+// @f4 0x141afbb60
+namespace ns_BSXAudio2GameSound_Update {
+class BSXAudio2DataSrc {
+public:
+    char sourceState[0xc];
+    enum Flag { kKeepVoiceRunning = 25 };
+    unsigned int flags;
+};
+
+class BSXAudio2StreamState {
+public:
+    void Update();
+    unsigned int GetActivePacketCount() const;
+
+    char streamState[0x95];
+    int8_t pendingReadPacket;
+};
+
+// XAudio2 2.7 predates the Flags parameter added to GetState in 2.8.
+struct IXAudio2SourceVoice27 : IXAudio2Voice {
+    virtual HRESULT Start(UINT32 flags, UINT32 operationSet) = 0;
+    virtual HRESULT Stop(UINT32 flags, UINT32 operationSet) = 0;
+    virtual HRESULT SubmitSourceBuffer(const XAUDIO2_BUFFER* buffer, const XAUDIO2_BUFFER_WMA* wma) = 0;
+    virtual HRESULT FlushSourceBuffers() = 0;
+    virtual HRESULT Discontinuity() = 0;
+    virtual HRESULT ExitLoop(UINT32 operationSet) = 0;
+    virtual void GetState(XAUDIO2_VOICE_STATE* state) = 0;
+};
+
+class BSGameSound {
+public:
+    virtual void OutputModelChangedImpl();
+    virtual ~BSGameSound();
+    virtual bool HasCachedPlaybackSample() const;
+    virtual uint32_t GetCurrentPlaybackMilliseconds() const;
+    virtual bool HasHigherPriority(const BSGameSound& other) const;
+    virtual bool Open();
+    virtual bool StartAsyncOpen();
+    virtual bool IsAsyncOpenReady();
+    virtual bool FinishAsyncOpen();
+    virtual bool HandleExternalOpen();
+    virtual bool Prepare();
+    virtual void Copy(BSGameSound* source, bool clone);
+    virtual void UpdateEmitterPosition();
+    virtual bool Update();
+    virtual void UpdateFrequency();
+
+protected:
+    char soundState[0x60];
+    BSXAudio2DataSrc* dataSource;
+    char emitterState[0x28];
+    enum PlaybackFlag {
+        kPlaying = 7,
+        kResumeFromCursor = 9,
+        kPastLoopEnd = 12,
+        kHasStreamBuffers = 17,
+        kPumpsStreamBuffers = 18
+    };
+
+    unsigned int playbackFlags;
+    char playbackState[0x220 - 0x9c];
+};
+
+class BSXAudio2GameSound : public BSGameSound {
+public:
+    bool Update() override;
+
+private:
+    IXAudio2SourceVoice27* voice;
+    BSXAudio2StreamState* stream;
+    uint64_t lastVoiceUpdate;
+    int32_t samplesPlayedOffset;
+    int32_t cachedPlaybackSample;
+    uint32_t seekSample;
+    uint16_t buffersQueued;
+};
+
+// src: PC_PDB_2019 0x141afbb60
+bool BSXAudio2GameSound::Update()
+{
+    const uint64_t now = GetTickCount64();
+    if (now - lastVoiceUpdate >= 66) {
+        lastVoiceUpdate = now;
+        UpdateEmitterPosition();
+        XAUDIO2_VOICE_STATE state;
+        voice->GetState(&state);
+        buffersQueued = static_cast<uint16_t>(state.BuffersQueued);
+        if (dataSource && !static_cast<bool>((dataSource->flags >> BSXAudio2DataSrc::kKeepVoiceRunning) & 1) &&
+            (static_cast<uint8_t>((playbackFlags >> kPlaying) & 1) ||
+             static_cast<uint8_t>((playbackFlags >> kResumeFromCursor) & 1)) &&
+            uint16_t() == buffersQueued) {
+            const bool hasQueuedBuffers = buffersQueued != uint16_t();
+            playbackFlags =
+                hasQueuedBuffers ? playbackFlags | (1u << kPlaying) : playbackFlags & ~(1u << kPlaying);
+            cachedPlaybackSample = -1;
+            samplesPlayedOffset = int32_t();
+            playbackFlags &= ~(1u << kResumeFromCursor);
+            playbackFlags &= ~(1u << kPastLoopEnd);
+        }
+    }
+
+    if (stream) {
+        if (static_cast<uint8_t>((playbackFlags >> kPumpsStreamBuffers) & 1))
+            stream->Update();
+
+        const bool pending =
+            (static_cast<uint8_t>((playbackFlags >> kPumpsStreamBuffers) & 1) &&
+             (stream->GetActivePacketCount() || stream->pendingReadPacket >= 0)) ||
+            buffersQueued > 0;
+        playbackFlags = pending ? playbackFlags | (1u << kHasStreamBuffers) : playbackFlags & ~(1u << kHasStreamBuffers);
+    }
+    return BSGameSound::Update();
+}
+}   // namespace ns_BSXAudio2GameSound_Update
+
+// @f4 0x141afbd30
+namespace ns_BSXAudio2GameSound_Seek {
+unsigned int BSXAudio2DataSrc_MillisecondsToSamples(void* format);
+void BSXAudio2GameSound_SeekInSamples(void* voice, unsigned int value);
+
+struct Voice {
+    char unk000[0x68];
+    void* format;      // 68
+    char unk070[0x1b0];
+    void* source;      // 220
+};
+
+// src: reasoned; with a source, BSXAudio2GameSound_SeekInSamples with BSXAudio2DataSrc_MillisecondsToSamples of the format. Name unknown.
+void BSXAudio2GameSound_Seek(Voice* voice)
+{
+    if (voice->source) {
+        BSXAudio2GameSound_SeekInSamples(voice, BSXAudio2DataSrc_MillisecondsToSamples(voice->format));
+    }
+}
+}   // namespace ns_BSXAudio2GameSound_Seek
+
+// @f4 0x141afbd70
+namespace ns_BSXAudio2GameSound_SeekInSamples {
+inline uint32_t MinimumUnsignedInt(uint32_t left, uint32_t right) {
+    return left < right ? left : right;
+}
+
+class BSAudioManager {
+public:
+    void SignalSeekComplete(uint32_t soundID);
+};
+
+extern "C" BSAudioManager* BSAudioManager_QInstance();
+
+class BSXAudio2DataSrc {
+public:
+    void GetLoopPoints(uint32_t& start, uint32_t& end) const;
+    uint32_t GetTotalSamples() const;
+    uint32_t GetDataOffsetForSample(uint32_t sample) const;
+    void AlignForFormat(uint32_t& sample, bool roundUp) const;
+};
+
+class BSXAudio2StreamState {
+public:
+    enum LoopSection : uint8_t { kBeforeLoop, kInLoop, kAfterLoop };
+
+    void Seek(uint32_t offset);
+
+    char streamState[0x94];
+    LoopSection loopSection;
+};
+
+class BSGameSound {
+public:
+    virtual ~BSGameSound();
+
+protected:
+    char soundState[0x60];
+    BSXAudio2DataSrc* dataSource;
+    char emitterState[0x20];
+    uint32_t soundID;
+    struct {
+        uint32_t : 11;
+        uint32_t loopRegion : 1;
+        uint32_t loopWithTail : 1;
+        uint32_t alternateLoop : 1;
+    } soundFlags;
+    enum PlaybackFlag { kPastLoopEnd = 1 << 12 };
+    uint32_t playbackFlags;
+    char playbackState[0x220 - 0x9c];
+};
+
+class BSXAudio2GameSound : public BSGameSound {
+public:
+    void SeekInSamples(uint32_t sample);
+
+private:
+    void InitialSubmit();
+    HRESULT StartXAudio2Voice(uint32_t sample);
+
+    IXAudio2SourceVoice* voice;
+    BSXAudio2StreamState* stream;
+    char voiceState[0xc];
+    uint32_t seekSample;
+};
+
+// src: PC_PDB_2019 0x141afbd70
+void BSXAudio2GameSound::SeekInSamples(uint32_t sample) {
+    if (!voice)
+        return;
+
+    sample = MinimumUnsignedInt(sample, dataSource->GetTotalSamples() - 1);
+    dataSource->AlignForFormat(sample, false);
+    seekSample = sample;
+
+    if (soundFlags.alternateLoop || soundFlags.loopWithTail) {
+        uint32_t loopStart = 0;
+        uint32_t loopEnd = 0;
+        dataSource->GetLoopPoints(loopStart, loopEnd);
+        playbackFlags = sample >= loopEnd ? playbackFlags | kPastLoopEnd
+                                          : playbackFlags & ~static_cast<uint32_t>(kPastLoopEnd);
+    }
+
+    if (stream) {
+        if (soundFlags.loopRegion || soundFlags.alternateLoop || soundFlags.loopWithTail) {
+            uint32_t loopStart;
+            uint32_t loopEnd;
+            dataSource->GetLoopPoints(loopStart, loopEnd);
+            if (sample < loopStart)
+                stream->loopSection = BSXAudio2StreamState::kBeforeLoop;
+            else if (sample < loopEnd)
+                stream->loopSection = BSXAudio2StreamState::kInLoop;
+            else
+                stream->loopSection = BSXAudio2StreamState::kAfterLoop;
+        }
+        stream->Seek(dataSource->GetDataOffsetForSample(sample));
+        voice->FlushSourceBuffers();
+        return;
+    }
+
+    if (FAILED(voice->Stop()) || FAILED(voice->FlushSourceBuffers()))
+        return;
+
+    InitialSubmit();
+    StartXAudio2Voice(sample);
+    BSAudioManager_QInstance()->SignalSeekComplete(soundID);
+}
+}   // namespace ns_BSXAudio2GameSound_SeekInSamples
+
+// @f4 0x141afbf10
+namespace ns_BSXAudio2GameSound_WaitForSyncedSeek {
+class Source {
+public:
+    virtual void Slot00();
+    virtual void Slot01();
+    virtual void Slot02();
+    virtual void Slot03();
+    virtual void Slot04();
+    virtual void Slot05();
+    virtual void Slot06();
+    virtual void Slot07();
+    virtual void Slot08();
+    virtual void Slot09();
+    virtual void Slot10();
+    virtual void Slot11();
+    virtual void Slot12();
+    virtual void Slot13();
+    virtual void Slot14();
+    virtual void Slot15();
+    virtual void Slot16();
+    virtual void Slot17();
+    virtual void Slot18();
+    virtual void Slot19();
+    virtual void Slot20();
+    virtual void Slot21();
+    virtual void Slot22();
+};
+
+class Voice {
+public:
+    virtual void Slot00();
+    virtual void Slot01();
+    virtual void Slot02();
+    virtual void Slot03();
+    virtual void Slot04();
+    virtual void Slot05();
+    virtual void Slot06();
+    virtual void Slot07();
+    virtual void Slot08();
+    virtual void Slot09();
+    virtual void Slot10();
+    virtual void Slot11();
+    virtual void Slot12();
+    virtual void Slot13();
+    virtual void Slot14();
+    virtual void Slot15();
+    virtual void Slot16();
+    virtual void Slot17();
+    virtual void Slot18();
+    virtual void Slot19();
+    char unk008[0x218];
+    Source* source;  // 220
+};
+
+// src: reasoned; vtable slot 19, then slot 22 of the source when there is one. Name unknown.
+void BSXAudio2GameSound_WaitForSyncedSeek(Voice* voice)
+{
+    voice->Slot19();
+    Source* source = voice->source;
+    if (source) {
+        source->Slot22();
+    }
+}
+}   // namespace ns_BSXAudio2GameSound_WaitForSyncedSeek
+
+// @f4 0x141afbf50
+namespace ns_BSXAudio2GameSound_SeekForClone {
+class BSXAudio2DataSrc {
+public:
+    uint32_t GetTotalSamples() const;
+    void GetLoopPoints(uint32_t& start, uint32_t& end) const;
+};
+
+class BSGameSound {
+public:
+    virtual ~BSGameSound();
+    virtual void SeekForClone(const BSGameSound& source);
+
+protected:
+    enum PlaybackFlag { kPlaying = 7, kResumeFromCursor = 9 };
+
+    bool UsesLoopPoints() const {
+        return formatFlags.loopRegion || formatFlags.alternateLoop || formatFlags.loopWithTail;
+    }
+
+    char soundState[0x60];
+    BSXAudio2DataSrc* dataSource;
+    char emitterState[0x24];
+    struct {
+        uint32_t : 11;
+        uint32_t loopRegion : 1;
+        uint32_t loopWithTail : 1;
+        uint32_t alternateLoop : 1;
+    } formatFlags;
+    uint32_t playbackFlags;
+};
+
+class BSXAudio2GameSound : public BSGameSound {
+public:
+    virtual void SeekForClone(const BSGameSound& source);
+
+    uint32_t GetCurrentPlaybackSamples() const;
+    void SeekInSamples(uint32_t sample);
+};
+
+// src: PC_PDB_2019 0x141afbf50
+void BSXAudio2GameSound::SeekForClone(const BSGameSound& source) {
+    const BSXAudio2GameSound& original = static_cast<const BSXAudio2GameSound&>(source);
+    const uint32_t originalSample = original.GetCurrentPlaybackSamples();
+    uint32_t sample = originalSample;
+    if (!originalSample && static_cast<uint8_t>((playbackFlags >> kPlaying) & 1) &&
+        !static_cast<uint8_t>((playbackFlags >> kResumeFromCursor) & 1)) {
+        sample = dataSource->GetTotalSamples();
+    } else if (original.UsesLoopPoints() && UsesLoopPoints() && original.dataSource && dataSource) {
+        uint32_t sourceStart = 0;
+        uint32_t sourceEnd = 0;
+        original.dataSource->GetLoopPoints(sourceStart, sourceEnd);
+        uint32_t cloneStart = 0;
+        uint32_t cloneEnd = 0;
+        dataSource->GetLoopPoints(cloneStart, cloneEnd);
+
+        if (originalSample >= sourceStart && originalSample < sourceEnd) {
+            const uint32_t lastLoopSample = cloneEnd - 2;
+            const uint32_t cloneLoopLength = cloneEnd - cloneStart;
+            const float fraction = static_cast<float>(originalSample - sourceStart) / static_cast<float>(sourceEnd - sourceStart);
+            const uint32_t remapped = cloneStart + static_cast<uint32_t>(fraction * static_cast<float>(cloneLoopLength));
+            sample = remapped < lastLoopSample ? remapped : lastLoopSample;
+        } else if (originalSample >= sourceEnd) {
+            sample += cloneEnd - sourceEnd;
+        }
+    }
+    SeekInSamples(sample);
+}
+}   // namespace ns_BSXAudio2GameSound_SeekForClone
 
 // @f4 0x141afc0a0
 namespace ns_BSXAudio2GameSound_IsSeeking {
@@ -816,6 +1402,213 @@ void BSXAudio2GameSound::StopImpl(bool immediate)
 }
 }   // namespace ns_BSXAudio2GameSound_StopImpl
 
+// @f4 0x141afcd90
+#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BSXAudio2GameSound_StartSyncedPlaybackImpl {
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+
+template <class T>
+class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
+public:
+  bool empty() const { return size == 0; }
+  struct iterator {
+    T *pos;
+    explicit iterator(T *p) : pos(p) {}
+    T &operator*() const { return *pos; }
+    bool operator!=(const iterator &rhs) const { return pos != rhs.pos; }
+    iterator &operator++() {
+      ++pos;
+      return *this;
+    }
+  };
+  iterator begin() { return iterator(empty() ? 0 : static_cast<T *>(data)); }
+  iterator end() {
+    return iterator(empty() ? 0 : static_cast<T *>(data) + size);
+  }
+  T &operator[](unsigned i) { return static_cast<T *>(data)[i]; }
+  ~BSScrapArray() {
+    if (data) {
+      Deallocate();
+      size = 0;
+    }
+  }
+};
+class BSXAudio2DataSrc {
+public:
+  struct StreamPacket {
+    unsigned uiReferences, uiSize, uiOffset;
+  };
+  char resource[12];
+  unsigned uiFlags;
+  bool IsStreaming() const { return (uiFlags >> 25) & 1; }
+  void AlignForFormat(unsigned &, bool) const throw();
+  unsigned GetTotalSamples() const throw();
+  unsigned GetDataOffsetForSample(unsigned) const throw();
+  unsigned GetSampleIndexForDataOffset(unsigned) const throw();
+};
+struct BSXAudio2StreamEvent;
+template <class T> struct BSTEventSink {
+  virtual ~BSTEventSink();
+};
+struct IXAudio2VoiceCallback {
+  virtual void OnVoiceProcessingPassStart(unsigned) = 0;
+};
+class BSXAudio2StreamState {
+public:
+  void GetActivePackets(BSScrapArray<BSXAudio2DataSrc::StreamPacket *> &) const
+      throw();
+};
+extern void BSXAudio2StreamState_RegisterForStreamEvents(BSXAudio2StreamState *,
+                          BSTEventSink<BSXAudio2StreamEvent> *) throw();
+struct XAUDIO2_BUFFER;
+struct XAUDIO2_BUFFER_WMA;
+struct IXAudio2SourceVoice {
+  virtual void GetVoiceDetails(void *) = 0;
+  virtual long __stdcall SetOutputVoices(const void *) = 0;
+  virtual long __stdcall SetEffectChain(const void *) = 0;
+  virtual long __stdcall EnableEffect(unsigned, unsigned) = 0;
+  virtual long __stdcall DisableEffect(unsigned, unsigned) = 0;
+  virtual void __stdcall GetEffectState(unsigned, int *) = 0;
+  virtual long __stdcall SetEffectParameters(unsigned, const void *, unsigned,
+                                             unsigned) = 0;
+  virtual long __stdcall GetEffectParameters(unsigned, void *, unsigned) = 0;
+  virtual long __stdcall SetFilterParameters(const void *, unsigned) = 0;
+  virtual void __stdcall GetFilterParameters(void *) = 0;
+  virtual long __stdcall SetOutputFilterParameters(void *, const void *,
+                                                   unsigned) = 0;
+  virtual void __stdcall GetOutputFilterParameters(void *, void *) = 0;
+  virtual long __stdcall SetVolume(float, unsigned) = 0;
+  virtual void __stdcall GetVolume(float *) = 0;
+  virtual long __stdcall SetChannelVolumes(unsigned, const float *,
+                                           unsigned) = 0;
+  virtual void __stdcall GetChannelVolumes(unsigned, float *) = 0;
+  virtual long __stdcall SetOutputMatrix(void *, unsigned, unsigned,
+                                         const float *, unsigned) = 0;
+  virtual void __stdcall GetOutputMatrix(void *, unsigned, unsigned,
+                                         float *) = 0;
+  virtual void __stdcall DestroyVoice() = 0;
+  virtual long __stdcall Start(unsigned, unsigned) = 0;
+  virtual long __stdcall Stop(unsigned, unsigned) = 0;
+  virtual long __stdcall
+  SubmitSourceBuffer(const XAUDIO2_BUFFER *pBuffer,
+                     const XAUDIO2_BUFFER_WMA *pBufferWMA) = 0;
+  virtual long FlushSourceBuffers() = 0;
+};
+
+class BSGameSound {
+public:
+  virtual void OutputModelChangedImpl() throw();
+  virtual ~BSGameSound() throw();
+  virtual bool IsSeeking() const throw();
+  virtual unsigned int GetCurrentPlaybackPosition() const throw();
+  virtual bool PriorityTest(BSGameSound *) const throw();
+  virtual bool SyncOpen() throw();
+  virtual bool StartAsyncOpen() throw();
+  virtual bool TestAsyncOpenReady() throw();
+  virtual bool FinishAsyncOpen() throw();
+  virtual bool HandleExternalOpen() throw();
+  virtual bool Prepare() throw();
+  virtual void Copy(BSGameSound *, bool) throw();
+  virtual void UpdateEmitterPosition() throw();
+  virtual bool Update() throw();
+  virtual void DoApplyFrequency() throw();
+  virtual void Seek(unsigned int) throw();
+  virtual void WaitForSyncedSeek() throw();
+  virtual void SeekForClone(BSGameSound const &) throw();
+  virtual void PlayImpl() throw();
+  virtual void PauseImpl() throw();
+  virtual void StopImpl(bool) throw();
+  virtual void StartSyncedPlaybackImpl(BSGameSound &) throw();
+  virtual void StopSyncedPlaybackImpl(BSGameSound &) throw();
+  virtual void SetVolumeImpl() throw();
+  virtual void RecalcAttenuationCurveImpl() throw();
+  virtual void DoApplyEffectChain() throw();
+  char MonitorsA[0x28];
+  char positionData[0x68 - 0x30];
+  BSXAudio2DataSrc *spSource;
+  char categoryData[0x94 - 0x70];
+  unsigned uiSoundTypeFlags, uiStateFlags;
+  char volumeData[0xc0 - 0x9c];
+  unsigned char ucReverbIndex;
+  bool OpenResult(bool) throw();
+  bool HasTypeFlag(unsigned bit) const {
+    return ((uiSoundTypeFlags >> bit) & 1) != 0;
+  }
+};
+class BSXAudio2GameSound : public BSGameSound,
+                           public IXAudio2VoiceCallback,
+                           public BSTEventSink<BSXAudio2StreamEvent> {
+  char spatialAudioData[0x220 - 0xd8];
+  IXAudio2SourceVoice *pSourceVoice;
+  BSXAudio2StreamState *spStreamState;
+  unsigned __int64 uiLastPositionUpdate;
+  int iNetSamplesAtStart, iSeekSampleOffset;
+  virtual void StartSyncedPlaybackImpl(BSGameSound &) throw();
+
+public:
+  unsigned GetCurrentPlaybackSamples() const throw();
+
+private:
+  void SubmitStreamPacket(BSXAudio2DataSrc::StreamPacket &) throw();
+  void InitialSubmit() throw();
+  long StartXAudio2Voice(unsigned) throw();
+  void SetState(unsigned bit, bool enabled) {
+    const unsigned mask = 1u << bit;
+    uiStateFlags = enabled ? uiStateFlags | mask : uiStateFlags & ~mask;
+  }
+  bool HasStateFlag(unsigned bit) const { return (uiStateFlags >> bit) & 1; }
+};
+// src: PC_PDB_2019 0x141afcd90
+void BSXAudio2GameSound::StartSyncedPlaybackImpl(
+    BSGameSound &arBossSound) throw() {
+  unsigned uibossPlaybackSamples =
+      static_cast<BSXAudio2GameSound &>(arBossSound)
+          .GetCurrentPlaybackSamples();
+  spSource->AlignForFormat(uibossPlaybackSamples, false);
+  unsigned totalSamples = spSource->GetTotalSamples();
+  if (totalSamples > 11000 && uibossPlaybackSamples < totalSamples - 11000) {
+    iSeekSampleOffset = uibossPlaybackSamples;
+    if (spSource->IsStreaming()) {
+      bool submit = false;
+      unsigned offset = spSource->GetDataOffsetForSample(uibossPlaybackSamples);
+      BSScrapArray<BSXAudio2DataSrc::StreamPacket *> activePacketA;
+      spStreamState->GetActivePackets(activePacketA);
+      if (!activePacketA.empty() && offset < activePacketA[0]->uiOffset) {
+        uibossPlaybackSamples =
+            spSource->GetSampleIndexForDataOffset(activePacketA[0]->uiOffset);
+        spSource->AlignForFormat(uibossPlaybackSamples, false);
+        iSeekSampleOffset = uibossPlaybackSamples;
+        offset = spSource->GetDataOffsetForSample(uibossPlaybackSamples);
+        submit = true;
+      }
+      for (auto packet : activePacketA) {
+        submit = submit || (offset >= packet->uiOffset &&
+                            offset < packet->uiOffset + packet->uiSize);
+        if (submit)
+          SubmitStreamPacket(*packet);
+      }
+      BSXAudio2StreamState_RegisterForStreamEvents(spStreamState, this);
+    } else {
+      if (HasStateFlag(7) || HasStateFlag(9)) {
+        pSourceVoice->Stop(0, 0);
+        pSourceVoice->FlushSourceBuffers();
+      }
+      InitialSubmit();
+      StartXAudio2Voice(uibossPlaybackSamples);
+    }
+    SetState(7, true);
+    SetState(9, false);
+  } else {
+    SetState(7, false);
+    SetState(10, true);
+  }
+}
+}   // namespace ns_BSXAudio2GameSound_StartSyncedPlaybackImpl
+#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
 // @f4 0x141afcfd0
 namespace ns_BSXAudio2GameSound_StopSyncedPlaybackImpl {
 class IXAudio2SourceVoice
@@ -1199,7 +1992,7 @@ void CopyDword0To0And8To4And4To8(const uint32_t* src, uint32_t* dest) {
 
 // @f4 0x141afdc10
 namespace ns_HandleCenterOnlyInput {
-void HandleCenterOnlyInput_float_8_float(const float (&arLevelA)[8], float *apOutLevels)
+void HandleCenterOnlyInput(const float (&arLevelA)[8], float *apOutLevels)
 {
     float center = arLevelA[2];
     float maxLevel = 1.0f;
@@ -1218,7 +2011,7 @@ void HandleCenterOnlyInput_float_8_float(const float (&arLevelA)[8], float *apOu
 }   // namespace ns_HandleCenterOnlyInput
 
 // @f4 0x141afef00
-namespace ns_lambda_f37815d3_operator_call {
+namespace ns_BSXAudio2GameSound_lambda_f37815d3_operator_call {
 extern "C" void* BSXAudio2AudioEffects_GetEffect(uint32_t id);
 extern "C" void* BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_Reserve(void* self);
 
@@ -1226,7 +2019,7 @@ struct Cls {
     uint8_t unk00[8];
 };
 
-extern "C" int lambda_f37815d3_operator_call(Cls* self, void* arg)
+extern "C" int BSXAudio2GameSound_lambda_f37815d3_operator_call(Cls* self, void* arg)
 {
     void** vtbl = *reinterpret_cast<void***>(arg);
     uint32_t id = reinterpret_cast<uint32_t(*)(void*)>(vtbl[1])(arg);
@@ -1247,7 +2040,7 @@ extern "C" int lambda_f37815d3_operator_call(Cls* self, void* arg)
     }
     return 1;
 }
-}   // namespace ns_lambda_f37815d3_operator_call
+}   // namespace ns_BSXAudio2GameSound_lambda_f37815d3_operator_call
 
 // @f4 0x141afefb0
 namespace ns_BSIAudioEffectChain_ForEachEffect_std_reference_wrapper_lambda_f37815d3 {
@@ -1276,7 +2069,7 @@ uint64_t BSIAudioEffectChain_ForEachEffect_std_reference_wrapper_lambda_f37815d3
 }   // namespace ns_BSIAudioEffectChain_ForEachEffect_std_reference_wrapper_lambda_f37815d3
 
 // @f4 0x141aff040
-namespace ns_BSTScatterTableBase_KillTable_BSXAudio2GameSound {
+namespace ns_BSTScatterTableBase_KillTable_uint_float_BSTScatterTableScrapAllocator {
 struct ScatterEntry
 {
     uint32_t key;    // 00
@@ -1299,7 +2092,7 @@ typedef void (*ScatterEntryFunc)(ScatterEntry* entry, uint32_t* value);
 
 void ScrapHeap_Deallocate(void* allocator, void* memory);
 
-void BSTScatterTableBase_KillTable_void_u_int_float_bool(ScatterTable* table, ScatterEntryFunc func, bool release)
+void BSTScatterTableBase_KillTable_uint_float_BSTScatterTableScrapAllocator(ScatterTable* table, ScatterEntryFunc func, bool release)
 {
     ScatterEntry* entry = table->entries;
     if (entry) {
@@ -1322,10 +2115,10 @@ void BSTScatterTableBase_KillTable_void_u_int_float_bool(ScatterTable* table, Sc
     table->freeCount = table->capacity;
     table->freeOffset = table->capacity;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_BSXAudio2GameSound
+}   // namespace ns_BSTScatterTableBase_KillTable_uint_float_BSTScatterTableScrapAllocator
 
 // @f4 0x141aff0e0
-namespace ns_BSTScatterTableKernel_SetAt_BSXAudio2GameSound {
+namespace ns_BSTScatterTableKernel_SetAt_float_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor {
 struct HashEntry
 {
     uint32_t key;
@@ -1342,8 +2135,8 @@ struct HashTable
     HashEntry* chainEnd;
 };
 
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_BSXAudio2GameSound(HashTable* table, HashEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
+extern HashEntry* BSTScatterTableKernel_GetNewEntry_uint_float_BSTScatterTableScrapAllocator(HashTable* table, HashEntry* entries);
+extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 inline void Fill(HashEntry* entry, HashEntry* next, const uint32_t* key, const uint32_t* value)
 {
@@ -1365,7 +2158,7 @@ inline HashEntry* Find(HashTable* table, HashEntry* start, const uint32_t* key)
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BSXAudio2GameSound(HashTable* table, HashEntry* entries, uint32_t hash, const uint32_t* key, const uint32_t* value)
+bool BSTScatterTableKernel_SetAt_float_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, uint32_t hash, const uint32_t* key, const uint32_t* value)
 {
     bool inserted = false;
     if (entries) {
@@ -1380,10 +2173,10 @@ bool BSTScatterTableKernel_SetAt_BSXAudio2GameSound(HashTable* table, HashEntry*
                 found->value = *value;
                 inserted = true;
             } else {
-                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSXAudio2GameSound(table, entries);
+                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_uint_float_BSTScatterTableScrapAllocator(table, entries);
                 if (freeEntry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_u_int_u_int_u_int(&residentHash, bucket->key, 0);
+                    BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
                     if (bucket == home) {
                         Fill(freeEntry, bucket->next, key, value);
@@ -1403,10 +2196,10 @@ bool BSTScatterTableKernel_SetAt_BSXAudio2GameSound(HashTable* table, HashEntry*
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSXAudio2GameSound
+}   // namespace ns_BSTScatterTableKernel_SetAt_float_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor
 
 // @f4 0x141aff250
-namespace ns_BSTScatterTableBase_SetAtImpl_BSXAudio2GameSound {
+namespace ns_BSTScatterTableBase_SetAtImpl_uint_float_BSTScatterTableScrapAllocator_BSTScatterTableKernel {
 struct Key {
     uint32_t value;
 };
@@ -1416,20 +2209,20 @@ struct Object {
     void* field_20;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_BSXAudio2GameSound(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
-void BSTScatterTableBase_Rehash_BSXAudio2GameSound(Object* object);
+void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
+bool BSTScatterTableKernel_SetAt_float_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
+void BSTScatterTableBase_Rehash_uint_float_BSTScatterTableScrapAllocator(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_BSXAudio2GameSound(Object* object, uint32_t* id, void* arg, void* extra)
+void BSTScatterTableBase_SetAtImpl_uint_float_BSTScatterTableScrapAllocator_BSTScatterTableKernel(Object* object, uint32_t* id, void* arg, void* extra)
 {
     Key key;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&key, *id, 0);
+    BSCRC32_GenerateCRC_2(&key, *id, 0);
     uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_BSXAudio2GameSound(object, object->field_20, value, id, arg, extra))
-        BSTScatterTableBase_Rehash_BSXAudio2GameSound(object);
+    while (!BSTScatterTableKernel_SetAt_float_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor(object, object->field_20, value, id, arg, extra))
+        BSTScatterTableBase_Rehash_uint_float_BSTScatterTableScrapAllocator(object);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSXAudio2GameSound
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_float_BSTScatterTableScrapAllocator_BSTScatterTableKernel
 
 // @f4 0x141aff350
 namespace ns_BSScrapArray_BSXAudio2DataSrc_StreamPacket_ctor {
@@ -1463,26 +2256,26 @@ InitializedOwner* BSTArray_BSXAudio2DataSrc_StreamPacket_BSScrapArrayAllocator_c
 
 // @f4 0x141aff3e0
 namespace ns_BSTDefaultScrapScatterTable_unsigned_int_float_ctor {
-void BSTScatterTableBase_ctor_BSXAudio2GameSound(void* apThis);
+void BSTScatterTableBase_ctor_float_BSTScatterTableScrapAllocator(void* apThis);
 
 void* BSTDefaultScrapScatterTable_unsigned_int_float_ctor(void* apThis)
 {
-	BSTScatterTableBase_ctor_BSXAudio2GameSound(apThis);
+	BSTScatterTableBase_ctor_float_BSTScatterTableScrapAllocator(apThis);
 	return apThis;
 }
 }   // namespace ns_BSTDefaultScrapScatterTable_unsigned_int_float_ctor
 
 // @f4 0x141aff410
-namespace ns_BSTHashMapBase_ctor_BSXAudio2GameSound {
-void BSTScatterTableBase_ctor_BSXAudio2GameSound(void*);
+namespace ns_BSTHashMapBase_ctor_float_BSTDefaultScrapScatterTable {
+void BSTScatterTableBase_ctor_float_BSTScatterTableScrapAllocator(void*);
 
-void* BSTHashMapBase_ctor_BSXAudio2GameSound(void* apArg1)
+void* BSTHashMapBase_ctor_float_BSTDefaultScrapScatterTable(void* apArg1)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSXAudio2GameSound(ptr);
+    BSTScatterTableBase_ctor_float_BSTScatterTableScrapAllocator(ptr);
     return apArg1;
 }
-}   // namespace ns_BSTHashMapBase_ctor_BSXAudio2GameSound
+}   // namespace ns_BSTHashMapBase_ctor_float_BSTDefaultScrapScatterTable
 
 // @f4 0x141aff430
 namespace ns_BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_ctor {
@@ -1516,16 +2309,16 @@ void* BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_ctor(void* apArg
 }   // namespace ns_BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_ctor
 
 // @f4 0x141aff470
-namespace ns_BSTScatterTableBase_ctor_BSXAudio2GameSound {
+namespace ns_BSTScatterTableBase_ctor_float_BSTScatterTableScrapAllocator {
 class ScrapHeap;
 struct MemoryManager {
     ScrapHeap* GetThreadScrapHeap();
 };
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
-extern uint32_t BSTScatterTableKernel_deadbeef_357;
+extern uint32_t BSTScatterTableKernel_deadbeef_uint_float_BSTScatterTableScrapAllocator;
 extern void MemoryManager_UpdateInitState(MemoryManager* mgr, int32_t* initFlag);
-extern void* ScrapHeap_Allocate_u_int64_u_int64(ScrapHeap* heap, size_t size, uint32_t align);
+extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t size, uint32_t align);
 
 struct ScrapEntry {
     uint64_t payload[1];
@@ -1582,26 +2375,26 @@ static inline uint32_t CalcPow2Cap(uint32_t initialSize) {
 ScrapTable::ScrapTable(uint32_t initialSize)
     : capacity(CalcPow2Cap(initialSize)),
       freeCount(capacity),
-      sentinel(&BSTScatterTableKernel_deadbeef_357),
+      sentinel(&BSTScatterTableKernel_deadbeef_uint_float_BSTScatterTableScrapAllocator),
       lastFreeIndex(capacity)
 {
     storage.entries = initialSize != 0
-        ? static_cast<ScrapEntry*>(ScrapHeap_Allocate_u_int64_u_int64(storage.heap, static_cast<size_t>(capacity) * sizeof(ScrapEntry), 0x10))
+        ? static_cast<ScrapEntry*>(ScrapHeap_Allocate(storage.heap, static_cast<size_t>(capacity) * sizeof(ScrapEntry), 0x10))
         : 0;
     if (initialSize != 0) {
         ClearEntries();
     }
 }
-}   // namespace ns_BSTScatterTableBase_ctor_BSXAudio2GameSound
+}   // namespace ns_BSTScatterTableBase_ctor_float_BSTScatterTableScrapAllocator
 
 // @f4 0x141aff5b0
-namespace ns_BSTScatterTableScrapAllocator_ctor_BSXAudio2GameSound {
+namespace ns_BSTScatterTableScrapAllocator_ctor_uint_float {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_GetThreadScrapHeap(void*);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTScatterTableScrapAllocator_ctor_BSXAudio2GameSound(void* apArg1)
+void* BSTScatterTableScrapAllocator_ctor_uint_float(void* apArg1)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
@@ -1611,16 +2404,16 @@ void* BSTScatterTableScrapAllocator_ctor_BSXAudio2GameSound(void* apArg1)
     *reinterpret_cast<void**>(apArg1) = result;
     return apArg1;
 }
-}   // namespace ns_BSTScatterTableScrapAllocator_ctor_BSXAudio2GameSound
+}   // namespace ns_BSTScatterTableScrapAllocator_ctor_uint_float
 
 // @f4 0x141aff5f0
 namespace ns_BSTScrapHashMap_unsigned_int_float_ctor {
-void BSTScatterTableBase_ctor_BSXAudio2GameSound(void*);
+void BSTScatterTableBase_ctor_float_BSTScatterTableScrapAllocator(void*);
 
 void* BSTScrapHashMap_unsigned_int_float_ctor(void* apArg1)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSXAudio2GameSound(ptr);
+    BSTScatterTableBase_ctor_float_BSTScatterTableScrapAllocator(ptr);
     return apArg1;
 }
 }   // namespace ns_BSTScrapHashMap_unsigned_int_float_ctor
@@ -1755,7 +2548,7 @@ void BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_dtor(ObjectArena*
 }   // namespace ns_BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_dtor
 
 // @f4 0x141aff8c0
-namespace ns_BSTScatterTableBase_dtor_BSXAudio2GameSound {
+namespace ns_BSTScatterTableBase_dtor_uint_float_BSTScatterTableScrapAllocator {
 struct HashEntry
 {
 	uint32_t key;
@@ -1774,11 +2567,11 @@ struct HashTable
 	HashEntry* entries;
 };
 
-void BSTScatterTableKernel_NoOpFunctor_BSXAudio2GameSound(HashEntry* entry, uint32_t* value);
+void BSTScatterTableKernel_NoOpFunctor_uint_float_BSTScatterTableScrapAllocator(HashEntry* entry, uint32_t* value);
 void ScrapHeap_Deallocate(void* allocator, HashEntry* entries);
 
 // Destroys every used entry, frees the entry block and resets the counts.
-void BSTScatterTableBase_dtor_BSXAudio2GameSound(HashTable* table)
+void BSTScatterTableBase_dtor_uint_float_BSTScatterTableScrapAllocator(HashTable* table)
 {
 	HashEntry* entry = table->entries;
 	if (entry)
@@ -1789,7 +2582,7 @@ void BSTScatterTableBase_dtor_BSXAudio2GameSound(HashTable* table)
 			--remaining;
 			if (entry->next)
 			{
-				BSTScatterTableKernel_NoOpFunctor_BSXAudio2GameSound(entry, &entry->value);
+				BSTScatterTableKernel_NoOpFunctor_uint_float_BSTScatterTableScrapAllocator(entry, &entry->value);
 				entry->next = NULL;
 			}
 			++entry;
@@ -1806,10 +2599,10 @@ void BSTScatterTableBase_dtor_BSXAudio2GameSound(HashTable* table)
 	}
 	table->freeOffset = 0;
 }
-}   // namespace ns_BSTScatterTableBase_dtor_BSXAudio2GameSound
+}   // namespace ns_BSTScatterTableBase_dtor_uint_float_BSTScatterTableScrapAllocator
 
 // @f4 0x141aff990
-namespace ns_BSTSmartPointer_dtor_BSXAudio2GameSound {
+namespace ns_BSTSmartPointer_dtor_BSXAudio2StreamState {
 struct MemoryManager;
 struct AudioResource
 {
@@ -1827,10 +2620,10 @@ struct AudioResourceReference
 {
     AudioResource* resource;
 
-    void BSTSmartPointer_dtor_BSXAudio2GameSound();
+    void BSTSmartPointer_dtor_BSXAudio2StreamState();
 };
 
-void AudioResourceReference::BSTSmartPointer_dtor_BSXAudio2GameSound()
+void AudioResourceReference::BSTSmartPointer_dtor_BSXAudio2StreamState()
 {
     AudioResource* held = resource;
     if (held && !_InterlockedDecrement(&held->references))
@@ -1841,10 +2634,10 @@ void AudioResourceReference::BSTSmartPointer_dtor_BSXAudio2GameSound()
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, held, false);
     }
 }
-}   // namespace ns_BSTSmartPointer_dtor_BSXAudio2GameSound
+}   // namespace ns_BSTSmartPointer_dtor_BSXAudio2StreamState
 
 // @f4 0x141aff9f0
-namespace ns_BSTSmartPointer_operator_assign_BSXAudio2GameSound {
+namespace ns_BSTSmartPointer_operator_assign_BSAudioDataSrcBase_BSXAudio2GameSound {
 // A reference-counted object; slot 0 is its deleting destructor.
 struct RefCounted {
     virtual void DeleteThis(uint32_t flags);
@@ -1855,11 +2648,11 @@ struct RefCounted {
 struct SmartPointer {
     RefCounted* object;
 
-    SmartPointer* BSTSmartPointer_operator_assign_BSXAudio2GameSound(const SmartPointer& other);
+    SmartPointer* BSTSmartPointer_operator_assign_BSAudioDataSrcBase_BSXAudio2GameSound(const SmartPointer& other);
 };
 
 // operator=: take a reference to the other pointer's object and release the old one.
-SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_BSXAudio2GameSound(const SmartPointer& other)
+SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_BSAudioDataSrcBase_BSXAudio2GameSound(const SmartPointer& other)
 {
     RefCounted* newObject = other.object;
     RefCounted* oldObject = object;
@@ -1877,10 +2670,10 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_BSXAudio2GameSound(c
     }
     return this;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_BSXAudio2GameSound
+}   // namespace ns_BSTSmartPointer_operator_assign_BSAudioDataSrcBase_BSXAudio2GameSound
 
 // @f4 0x141affa30
-namespace ns_BSTSmartPointer_operator_assign_BSXAudio2GameSound_2 {
+namespace ns_BSTSmartPointer_operator_assign_BSXAudio2GameSound {
 struct SharedResource
 {
     volatile long references;
@@ -1897,10 +2690,10 @@ struct ResourcePtr
 {
     SharedResource* resource;
 
-    ResourcePtr& BSTSmartPointer_operator_assign_BSXAudio2GameSound_2(const ResourcePtr& source);
+    ResourcePtr& BSTSmartPointer_operator_assign_BSXAudio2GameSound(const ResourcePtr& source);
 };
 
-ResourcePtr& ResourcePtr::BSTSmartPointer_operator_assign_BSXAudio2GameSound_2(const ResourcePtr& source)
+ResourcePtr& ResourcePtr::BSTSmartPointer_operator_assign_BSXAudio2GameSound(const ResourcePtr& source)
 {
     SharedResource* replacement = source.resource;
     SharedResource* previous = resource;
@@ -1919,10 +2712,10 @@ ResourcePtr& ResourcePtr::BSTSmartPointer_operator_assign_BSXAudio2GameSound_2(c
     }
     return *this;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_BSXAudio2GameSound_2
+}   // namespace ns_BSTSmartPointer_operator_assign_BSXAudio2GameSound
 
 // @f4 0x141affab0
-namespace ns_BSTSmartPointer_operator_assign_BSXAudio2StreamState {
+namespace ns_BSTSmartPointer_operator_assign_BSXAudio2GameSound_2 {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* manager, int* state);
@@ -1939,12 +2732,12 @@ struct Shared_BSXAudio2StreamState_dtor {
     }
 };
 
-struct Ptr_BSTSmartPointer_operator_assign_BSXAudio2StreamState {
+struct Ptr_BSTSmartPointer_operator_assign_BSXAudio2GameSound_2 {
     Shared_BSXAudio2StreamState_dtor* object;
-    Ptr_BSTSmartPointer_operator_assign_BSXAudio2StreamState* BSTSmartPointer_operator_assign_BSXAudio2StreamState(Shared_BSXAudio2StreamState_dtor* other);
+    Ptr_BSTSmartPointer_operator_assign_BSXAudio2GameSound_2* BSTSmartPointer_operator_assign_BSXAudio2GameSound_2(Shared_BSXAudio2StreamState_dtor* other);
 };
 
-Ptr_BSTSmartPointer_operator_assign_BSXAudio2StreamState* Ptr_BSTSmartPointer_operator_assign_BSXAudio2StreamState::BSTSmartPointer_operator_assign_BSXAudio2StreamState(Shared_BSXAudio2StreamState_dtor* other)
+Ptr_BSTSmartPointer_operator_assign_BSXAudio2GameSound_2* Ptr_BSTSmartPointer_operator_assign_BSXAudio2GameSound_2::BSTSmartPointer_operator_assign_BSXAudio2GameSound_2(Shared_BSXAudio2StreamState_dtor* other)
 {
     Shared_BSXAudio2StreamState_dtor* old = object;
     if (other != old) {
@@ -1957,17 +2750,17 @@ Ptr_BSTSmartPointer_operator_assign_BSXAudio2StreamState* Ptr_BSTSmartPointer_op
     }
     return this;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_BSXAudio2StreamState
+}   // namespace ns_BSTSmartPointer_operator_assign_BSXAudio2GameSound_2
 
 // @f4 0x141affc70
 namespace ns_BSIAudioEffectVisitor_operator_call {
-uint64_t lambda_f37815d3_operator_call(uint64_t, uint64_t, uint64_t, uint64_t);
+uint64_t BSXAudio2GameSound_lambda_f37815d3_operator_call(uint64_t, uint64_t, uint64_t, uint64_t);
 
 uint64_t BSIAudioEffectVisitor_operator_call(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
-    return lambda_f37815d3_operator_call(value2, arg2, arg3, arg4);
+    return BSXAudio2GameSound_lambda_f37815d3_operator_call(value2, arg2, arg3, arg4);
 }
 }   // namespace ns_BSIAudioEffectVisitor_operator_call
 
@@ -2122,7 +2915,7 @@ extern "C" void BSCXAPOWrapper_ApplyParams(Cls* self, void* arg)
 }   // namespace ns_BSCXAPOWrapper_ApplyParams
 
 // @f4 0x141affe50
-namespace ns_BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_Begin_void {
+namespace ns_BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_Begin {
 struct Cursor {
     char* position;
     void* owner;
@@ -2163,12 +2956,12 @@ inline Cursor FilledCursor(Container* container)
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
-Cursor* BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_Begin_void(Container* container, Cursor* result)
+Cursor* BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_Begin(Container* container, Cursor* result)
 {
     *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
-}   // namespace ns_BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_Begin_void
+}   // namespace ns_BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_Begin
 
 // @f4 0x141affec0
 namespace ns_BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_Clear {
@@ -2303,8 +3096,8 @@ void SlotPool::BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_ClearFr
 }   // namespace ns_BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_ClearFront
 
 // @f4 0x141b00190
-namespace ns_BSTScatterTableBase_GetAtImpl_BSXAudio2GameSound {
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
+namespace ns_BSTScatterTableBase_GetAtImpl_uint_float_BSTScatterTableScrapAllocator {
+extern "C" void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
 struct BSTScatterTableEntry140B00190 {
     uint32_t key;
@@ -2327,7 +3120,7 @@ struct BSTScatterTableBase140B00190 {
 bool BSTScatterTableBase140B00190::GetAtImpl(const uint32_t& aKey, float& aValue) const
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, aKey, 0);
+    BSCRC32_GenerateCRC_2(&hash, aKey, 0);
 
     BSTScatterTableEntry140B00190* result = 0;
     BSTScatterTableEntry140B00190* buckets = pTable;
@@ -2349,10 +3142,10 @@ bool BSTScatterTableBase140B00190::GetAtImpl(const uint32_t& aKey, float& aValue
         aValue = result->value;
     return found;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSXAudio2GameSound
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_uint_float_BSTScatterTableScrapAllocator
 
 // @f4 0x141b00220
-namespace ns_BSTScatterTableKernel_GetNewEntry_BSXAudio2GameSound {
+namespace ns_BSTScatterTableKernel_GetNewEntry_uint_float_BSTScatterTableScrapAllocator {
 struct HashEntry
 {
     uint64_t value;     // 00
@@ -2368,7 +3161,7 @@ struct HashTable
 };
 
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
-HashEntry* BSTScatterTableKernel_GetNewEntry_BSXAudio2GameSound(HashTable* table, HashEntry* entries)
+HashEntry* BSTScatterTableKernel_GetNewEntry_uint_float_BSTScatterTableScrapAllocator(HashTable* table, HashEntry* entries)
 {
     HashEntry* result = 0;
     if (table->freeCount != 0) {
@@ -2384,21 +3177,21 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_BSXAudio2GameSound(HashTable* table
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSXAudio2GameSound
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_uint_float_BSTScatterTableScrapAllocator
 
 // @f4 0x141b00270
-namespace ns_BSTSmartPointer_GetPtr_BSXAudio2GameSound {
+namespace ns_BSTSmartPointer_GetPtr_BSAudioDataSrcBase {
 struct Object
 {
     uint64_t value; // 0x00
 };
 
 // Returns the 64-bit field at offset 0x0.
-uint64_t BSTSmartPointer_GetPtr_BSXAudio2GameSound(const Object* object)
+uint64_t BSTSmartPointer_GetPtr_BSAudioDataSrcBase(const Object* object)
 {
     return object->value;
 }
-}   // namespace ns_BSTSmartPointer_GetPtr_BSXAudio2GameSound
+}   // namespace ns_BSTSmartPointer_GetPtr_BSAudioDataSrcBase
 
 // @f4 0x141b00280
 namespace ns_BSISoundOutputModel_GetReverbSendLevel {
@@ -2518,16 +3311,16 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSXAudio2GameSound_2(void*
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_BSXAudio2GameSound_2
 
 // @f4 0x141b00300
-namespace ns_BSTScatterTableKernel_HashToIndex_BSXAudio2GameSound {
+namespace ns_BSTScatterTableKernel_HashToIndex_float_BSTScatterTableScrapAllocator {
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_BSXAudio2GameSound(unsigned int* ring, unsigned int index)
+unsigned int BSTScatterTableKernel_HashToIndex_float_BSTScatterTableScrapAllocator(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToIndex_BSXAudio2GameSound
+}   // namespace ns_BSTScatterTableKernel_HashToIndex_float_BSTScatterTableScrapAllocator
 
 // @f4 0x141b00310
-namespace ns_BSTScatterTableKernel_InitializeTable_BSXAudio2GameSound {
+namespace ns_BSTScatterTableKernel_InitializeTable_float_BSTScatterTableScrapAllocator {
 // One 0x10-byte slot of a BSTScatterTable: the stored value, then the chain link (null marks a free slot).
 struct ScatterTableSlot16
 {
@@ -2550,7 +3343,7 @@ void ScatterTable_ClearSlots(ScatterTableHeader* table, ScatterTableSlot16* slot
             slots->next = 0;
     }
 }
-}   // namespace ns_BSTScatterTableKernel_InitializeTable_BSXAudio2GameSound
+}   // namespace ns_BSTScatterTableKernel_InitializeTable_float_BSTScatterTableScrapAllocator
 
 // @f4 0x141b00330
 namespace ns_BSGameSound_IsEnvelopeLoop {
@@ -2595,12 +3388,12 @@ uint32_t Flags::BSGameSound_IsMusic() const
 }   // namespace ns_BSGameSound_IsMusic
 
 // @f4 0x141b00370
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BSXAudio2GameSound {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_uint_float_BSTScatterTableScrapAllocator {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_BSXAudio2GameSound()
+void BSTScatterTableKernel_NoOpFunctor_uint_float_BSTScatterTableScrapAllocator()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSXAudio2GameSound
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_uint_float_BSTScatterTableScrapAllocator
 
 // @f4 0x141b00380
 namespace ns_BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_PageEnd {
@@ -2656,7 +3449,7 @@ int BSXAudio2DataSrc_QDPDSPacketCount(Obj* self) { return self->m_value; }
 
 // @f4 0x141b003e0
 namespace ns_BSGameSound_QDebugIDCString {
-extern char string_2;
+extern char str_empty;
 
 class BGSProcedureRangeExecState
 {
@@ -2666,7 +3459,7 @@ public:
 
 const void* BGSProcedureRangeExecState::BSGameSound_QDebugIDCString() const
 {
-    return &string_2;
+    return &str_empty;
 }
 }   // namespace ns_BSGameSound_QDebugIDCString
 
@@ -2800,7 +3593,7 @@ unsigned int BSXAudio2DataSrc_QSourceChannels(UnkObject* self) {
 }   // namespace ns_BSXAudio2DataSrc_QSourceChannels
 
 // @f4 0x141b00480
-namespace ns_BSXAudio2GameSound_QSrc_BSXAudio2GameSound {
+namespace ns_BSXAudio2GameSound_QSrc {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -2818,13 +3611,13 @@ struct UnkObject {
     void* unk68;
 };
 
-void* BSXAudio2GameSound_QSrc_BSXAudio2GameSound(UnkObject* self) {
+void* BSXAudio2GameSound_QSrc(UnkObject* self) {
     return self->unk68;
 }
-}   // namespace ns_BSXAudio2GameSound_QSrc_BSXAudio2GameSound
+}   // namespace ns_BSXAudio2GameSound_QSrc
 
 // @f4 0x141b00490
-namespace ns_BSXAudio2GameSound_QSrc_BSXAudio2GameSound_2 {
+namespace ns_BSXAudio2GameSound_QSrc_2 {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -2842,10 +3635,10 @@ struct UnkObject {
     void* unk68;
 };
 
-void* BSXAudio2GameSound_QSrc_BSXAudio2GameSound_2(UnkObject* self) {
+void* BSXAudio2GameSound_QSrc_2(UnkObject* self) {
     return self->unk68;
 }
-}   // namespace ns_BSXAudio2GameSound_QSrc_BSXAudio2GameSound_2
+}   // namespace ns_BSXAudio2GameSound_QSrc_2
 
 // @f4 0x141b004a0
 namespace ns_BSXAudio2GameSound_QStreamDriver {
@@ -2874,20 +3667,20 @@ unsigned char BSXAudio2GameSound_QStreamDriver(Object* apThis)
 }   // namespace ns_BSXAudio2GameSound_QStreamDriver
 
 // @f4 0x141b004c0
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSXAudio2GameSound {
-extern char BSTScatterTableKernel_deadbeef_357;
+namespace ns_BSTScatterTableKernel_QTerminatorAddr_float_BSTScatterTableScrapAllocator {
+extern char BSTScatterTableKernel_deadbeef_uint_float_BSTScatterTableScrapAllocator;
 
 class BGSProcedureRangeExecState
 {
 public:
-    const void* BSTScatterTableKernel_QTerminatorAddr_BSXAudio2GameSound() const;
+    const void* BSTScatterTableKernel_QTerminatorAddr_float_BSTScatterTableScrapAllocator() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BSXAudio2GameSound() const
+const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_float_BSTScatterTableScrapAllocator() const
 {
-    return &BSTScatterTableKernel_deadbeef_357;
+    return &BSTScatterTableKernel_deadbeef_uint_float_BSTScatterTableScrapAllocator;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSXAudio2GameSound
+}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_float_BSTScatterTableScrapAllocator
 
 // @f4 0x141b004d0
 namespace ns_BSXAudio2Audio_QX3DAudioHandle {
@@ -2934,7 +3727,7 @@ void BSAudioDataSrc_BSXAudio2DataSrc_QueuedSyncOpen(void)
 }   // namespace ns_BSAudioDataSrc_BSXAudio2DataSrc_QueuedSyncOpen
 
 // @f4 0x141b00500
-namespace ns_BSTScatterTableBase_Rehash_BSXAudio2GameSound {
+namespace ns_BSTScatterTableBase_Rehash_uint_float_BSTScatterTableScrapAllocator {
 struct Entry
 {
     uint32_t key;               // 0x00
@@ -2944,8 +3737,8 @@ struct Entry
 
 struct Table
 {
-    void BSTScatterTableBase_Rehash_BSXAudio2GameSound();
-    void BSTScatterTableKernel_SetAt_BSXAudio2GameSound_2(Entry* entries, uint32_t hash, Entry* entry) throw();
+    void BSTScatterTableBase_Rehash_uint_float_BSTScatterTableScrapAllocator();
+    void BSTScatterTableKernel_SetAt_float_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator(Entry* entries, uint32_t hash, Entry* entry) throw();
 
     char pad00[4];
     uint32_t capacity;          // 0x04
@@ -2956,17 +3749,17 @@ struct Table
     Entry* entries;   // 0x20
 };
 
-void* ScrapHeap_Allocate_u_int64_u_int64(void* allocator, size_t size, uint32_t alignment) throw();
+void* ScrapHeap_Allocate(void* allocator, size_t size, uint32_t alignment) throw();
 void ScrapHeap_Deallocate(void* allocator, void* block) throw();
-uint32_t* BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* out, uint32_t id, int flag) throw();
+uint32_t* BSCRC32_GenerateCRC_2(uint32_t* out, uint32_t id, int flag) throw();
 
 // Doubles the entry array (8 entries when empty) and reinserts the existing entries.
-void Table::BSTScatterTableBase_Rehash_BSXAudio2GameSound()
+void Table::BSTScatterTableBase_Rehash_uint_float_BSTScatterTableScrapAllocator()
 {
     uint32_t oldCapacity = capacity;
     Entry* oldEntries = entries;
     uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
-    Entry* newEntries = (Entry*)ScrapHeap_Allocate_u_int64_u_int64(allocator, (size_t)newCapacity << 4, 0x10);
+    Entry* newEntries = (Entry*)ScrapHeap_Allocate(allocator, (size_t)newCapacity << 4, 0x10);
     capacity = newCapacity;
     freeCount = newCapacity;
     entries = newEntries;
@@ -2989,15 +3782,15 @@ void Table::BSTScatterTableBase_Rehash_BSXAudio2GameSound()
             if (e->next)
             {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, e->key, 0);
-                BSTScatterTableKernel_SetAt_BSXAudio2GameSound_2(entries, hash, e);
+                BSCRC32_GenerateCRC_2(&hash, e->key, 0);
+                BSTScatterTableKernel_SetAt_float_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator(entries, hash, e);
             }
             ++e;
         }
         ScrapHeap_Deallocate(allocator, oldEntries);
     }
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_BSXAudio2GameSound
+}   // namespace ns_BSTScatterTableBase_Rehash_uint_float_BSTScatterTableScrapAllocator
 
 // @f4 0x141b005d0
 namespace ns_BSTSmartPointerIntrusiveRefCount_BSXAudio2StreamState_Release {
@@ -3134,7 +3927,7 @@ void** BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_Reserve(BlockPo
 }   // namespace ns_BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_Reserve
 
 // @f4 0x141b00790
-namespace ns_BSTScatterTableKernel_SetAt_BSXAudio2GameSound_2 {
+namespace ns_BSTScatterTableKernel_SetAt_float_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator {
 struct SetEntry
 {
     uint32_t key;
@@ -3150,7 +3943,7 @@ struct SetTable
     SetEntry* chainEnd;
 };
 
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
+extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 {
@@ -3169,7 +3962,7 @@ inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 }
 
 // Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_BSXAudio2GameSound_2(SetTable* table, SetEntry* entries, uint32_t hash, const SetEntry* value)
+bool BSTScatterTableKernel_SetAt_float_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator(SetTable* table, SetEntry* entries, uint32_t hash, const SetEntry* value)
 {
     if (entries) {
     SetEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
@@ -3181,7 +3974,7 @@ bool BSTScatterTableKernel_SetAt_BSXAudio2GameSound_2(SetTable* table, SetEntry*
     }
     SetEntry* freeEntry = GetFreeEntry(table, entries);
     uint32_t residentHash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&residentHash, bucket->key, 0);
+    BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
     SetEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
     if (bucket == home) {
         memcpy_s(freeEntry, sizeof(*freeEntry), value, sizeof(*value));
@@ -3200,10 +3993,10 @@ bool BSTScatterTableKernel_SetAt_BSXAudio2GameSound_2(SetTable* table, SetEntry*
     }
     return false;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSXAudio2GameSound_2
+}   // namespace ns_BSTScatterTableKernel_SetAt_float_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator
 
 // @f4 0x141b00920
-namespace ns_BSTScatterTableBase_SetAtImpl_u_int_float_BSXAudio2GameSound {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_float {
 // A hash map whose entry table sits at +0x20.
 struct HashMap
 {
@@ -3214,30 +4007,30 @@ struct HashMap
     void* entries;  // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BSXAudio2GameSound(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
-void BSTScatterTableBase_Rehash_BSXAudio2GameSound(HashMap* map);
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_float_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
+void BSTScatterTableBase_Rehash_uint_float_BSTScatterTableScrapAllocator(HashMap* map);
 
 inline uint32_t CalcHash(const uint32_t& key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
     return hash;
 }
 
-void BSTScatterTableBase_SetAtImpl_u_int_float_BSXAudio2GameSound(HashMap* map, const uint32_t* key, void* value)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_float(HashMap* map, const uint32_t* key, void* value)
 {
     uint32_t hash = CalcHash(*key);
     bool existed;
-    while (!BSTScatterTableKernel_SetAt_BSXAudio2GameSound(map, map->entries, hash, key, value, &existed))
+    while (!BSTScatterTableKernel_SetAt_float_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor(map, map->entries, hash, key, value, &existed))
     {
-        BSTScatterTableBase_Rehash_BSXAudio2GameSound(map);
+        BSTScatterTableBase_Rehash_uint_float_BSTScatterTableScrapAllocator(map);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_u_int_float_BSXAudio2GameSound
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_float
 
 // @f4 0x141b00b00
-namespace ns_BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_begin_BSXAudio2GameSound {
+namespace ns_BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_begin {
 // Returns the current position as a (pointer, node) iterator: when the read and write positions meet it reports the
 // write position (moved to the next block when it has run past the current block's end), otherwise the read
 // position of the current node.
@@ -3252,7 +4045,7 @@ struct BlockIterator
 
 struct BlockQueue
 {
-	BlockIterator BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_begin_BSXAudio2GameSound() const;
+	BlockIterator BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_begin() const;
 
 	uint8_t* WritePosition() const
 	{
@@ -3274,14 +4067,14 @@ struct BlockQueue
 	uint8_t* read;    // 30
 };
 
-BlockIterator BlockQueue::BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_begin_BSXAudio2GameSound() const
+BlockIterator BlockQueue::BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_begin() const
 {
 	return read == write ? BlockIterator(WritePosition(), 0) : BlockIterator(node ? read : 0, node);
 }
-}   // namespace ns_BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_begin_BSXAudio2GameSound
+}   // namespace ns_BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_begin
 
 // @f4 0x141b00b70
-namespace ns_BSTObjectArena_begin_BSXAudio2GameSound {
+namespace ns_BSTObjectArena_begin_BSISoundOutputModel {
 struct Cursor {
     char* position;
     void* owner;
@@ -3322,9 +4115,70 @@ inline Cursor FilledCursor(Container* container)
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
-Cursor* BSTObjectArena_begin_BSXAudio2GameSound(Container* container, Cursor* result)
+Cursor* BSTObjectArena_begin_BSISoundOutputModel(Container* container, Cursor* result)
 {
     *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
-}   // namespace ns_BSTObjectArena_begin_BSXAudio2GameSound
+}   // namespace ns_BSTObjectArena_begin_BSISoundOutputModel
+
+// @f4 0x142aec1c0
+namespace ns_init_bShowMissingAudioWarnings {
+class Setting;
+
+// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
+class INISettingCollection
+{
+public:
+    virtual ~INISettingCollection();
+    virtual void Add(Setting* apSetting);
+};
+
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
+extern Setting bShowMissingAudioWarnings;   // INISetting "bShowMissingAudioWarnings:MESSAGES"
+void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
+void atexit_bShowMissingAudioWarnings();   // the setting's atexit destructor
+int atexit_atonexit(void (*apFunc)());   // atexit
+
+// Dynamic initializer of the INISetting "bShowMissingAudioWarnings:MESSAGES": registers it with the INISettingCollection.
+// src: STRING "bShowMissingAudioWarnings:MESSAGES" (the key of the setting at bShowMissingAudioWarnings)
+void InitINISetting_bShowMissingAudioWarnings_MESSAGES()
+{
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
+    SettingT_INISettingCollection_InitCollection();
+    SettingT_INISettingCollection_pCollection->Add(&bShowMissingAudioWarnings);
+    etMemContextS = uiSaved;
+    atexit_atonexit(atexit_bShowMissingAudioWarnings);
+}
+}   // namespace ns_init_bShowMissingAudioWarnings
+
+// @f4 0x142bfcfe0
+namespace ns_atexit_bShowMissingAudioWarnings {
+class Setting;
+
+// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
+class INISettingCollection
+{
+public:
+	virtual ~INISettingCollection();
+	virtual void Add(Setting* apSetting);
+	virtual void Remove(Setting* apSetting);
+};
+
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;
+extern void* bShowMissingAudioWarnings;
+extern unsigned char SettingT_INISettingCollection_vftable[];
+void SettingT_INISettingCollection_InitCollection();
+void Setting_dtor(void* apSetting);
+
+// src: STRING "bShowMissingAudioWarnings:MESSAGES" (the key of the setting at bShowMissingAudioWarnings)
+void DestroyINISetting_bShowMissingAudioWarnings_MESSAGES()
+{
+	bShowMissingAudioWarnings = SettingT_INISettingCollection_vftable;
+	SettingT_INISettingCollection_InitCollection();
+	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&bShowMissingAudioWarnings));
+	Setting_dtor(&bShowMissingAudioWarnings);
+}
+}   // namespace ns_atexit_bShowMissingAudioWarnings

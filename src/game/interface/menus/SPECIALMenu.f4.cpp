@@ -139,7 +139,7 @@ public:
         Scaleform::GFx::Movie::ScaleModeType scaleMode, float backgroundAlpha);
 };
 // The Scaleform manager singleton.  src: PC_PDB_2019 (BSScaleformManager* pinstanceS)
-extern BSScaleformManager* BSTSingletonSDMBase_pinstanceS_52;
+extern BSScaleformManager* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
 
 // What a message to a menu asks.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum UI_MESSAGE_TYPE {
@@ -155,7 +155,7 @@ public:
     void AddMessage(const BSFixedString& menu, UI_MESSAGE_TYPE type);
 };
 // The UI message queue.  src: PC_PDB_2019 (UIMessageQueue* pinstanceS)
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 // The alpha of the shaded objects.  src: reasoned
 extern float real_3f800000;
@@ -232,7 +232,7 @@ public:
     void PushInputContext(UserEvents::INPUT_CONTEXT_ID context);
 };
 // The control map.  src: PC_PDB_2019 (ControlMap* pinstanceS)
-extern ControlMap* BSTSingletonSDMBase_pinstanceS_84;
+extern ControlMap* BSTSingletonSDMBase_pinstanceS_ControlMap;
 
 // A handle to a playing sound.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
 struct BSSoundHandle {
@@ -243,7 +243,7 @@ struct BSSoundHandle {
 };
 
 // `anonymous namespace'::LoadValidChars  // src: PC_PDB_2019 0x140bba600 (the characters a name may use)
-void LoadValidChars_void();
+void LoadValidChars();
 
 // The menu that sets the player's S.P.E.C.I.A.L. and name.  src: PC_PDB_2019 (class name and field names)
 class SPECIALMenu : public GameMenuBase {
@@ -265,8 +265,8 @@ SPECIALMenu::SPECIALMenu(const UIMessage&)
     : bVirtualKeyboardPendingEvt(false)
 {
     uiMenuFlags |= 0x84184a9;
-    BSTSingletonSDMBase_pinstanceS_84->PushInputContext(UserEvents::kContext_Menu);
-    BSTSingletonSDMBase_pinstanceS_52->LoadMovie(*this, pUIMovie, "SPECIALMenu", "root1.Menu_mc", Scaleform::GFx::Movie::kNoBorder, 0.0f);
+    BSTSingletonSDMBase_pinstanceS_ControlMap->PushInputContext(UserEvents::kContext_Menu);
+    BSTSingletonSDMBase_pinstanceS_BSScaleformManager->LoadMovie(*this, pUIMovie, "SPECIALMenu", "root1.Menu_mc", Scaleform::GFx::Movie::kNoBorder, 0.0f);
     BSGFxObject::make_unique_ptr(filterHolder, *pUIMovie.pObject, "root1.Menu_mc");
     filterHolder->CreateAndSetFiltersToHUD(kGameplayHUDColor, real_3f800000);
     shaderFXObjects.push_back(filterHolder.get());
@@ -277,14 +277,14 @@ SPECIALMenu::SPECIALMenu(const UIMessage&)
     SendHUDMessage_PushHudMode(HUDMode::QSpecialMode());
     NiRect<float> viewport = { 0.05f, 0.95f, 0.05f, 0.95f };
     SetViewportRect(viewport);
-    LoadValidChars_void();
+    LoadValidChars();
 }
 }   // namespace ns_SPECIALMenu_ctor
 
 // @f4 0x140bb89a0
 namespace ns_SPECIALMenu_dtor {
 struct EventSource;
-extern EventSource* BSTSingletonSDMBase_pinstanceS_84;
+extern EventSource* BSTSingletonSDMBase_pinstanceS_ControlMap;
 void ControlMap_PopInputContext(EventSource* source, uint32_t type);
 struct MenuTimer;
 void BSSoundHandle_Stop(MenuTimer* timer);
@@ -360,7 +360,7 @@ public:
 class SPECIALMenu : public GameMenuBase {
 public:
     __forceinline virtual ~SPECIALMenu() {
-        ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_84, 3);
+        ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 3);
         BSSoundHandle_Stop(reinterpret_cast<MenuTimer*>(&timer));
         SendHUDMessage_PopHudMode(HUDMode_QSpecialMode());
         texture.Clear();
@@ -491,7 +491,7 @@ public:
     void SetTextEntryMode(bool enabled);
 };
 // The control map.  src: PC_PDB_2019 (ControlMap* pinstanceS)
-extern ControlMap* BSTSingletonSDMBase_pinstanceS_84;
+extern ControlMap* BSTSingletonSDMBase_pinstanceS_ControlMap;
 
 // The Scaleform callback side of a menu.  src: PC_PDB_2019 (class name and virtual order)
 class SWFToCodeFunctionHandler {
@@ -534,7 +534,7 @@ void SPECIALMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime)
         args[0].SetString(pPlayer_2->GetNPC()->GetFullName());
         args[1].SetBoolean(true);
         menuObj.Invoke("onVirtualKeyboardResult", 0, args, 2);
-        BSTSingletonSDMBase_pinstanceS_84->SetTextEntryMode(false);
+        BSTSingletonSDMBase_pinstanceS_ControlMap->SetTextEntryMode(false);
         bVirtualKeyboardPendingEvt = false;
     }
     IMenu::AdvanceMovie(afTimeDelta, auiTime);
@@ -683,7 +683,7 @@ struct GFxValue;
 struct TESForm;
 struct BSString;
 
-extern "C" const char string_2[];
+extern "C" const char str_empty[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 
@@ -724,7 +724,7 @@ struct BSString {
     }
 
     const char* c_str() const {
-        return data ? data : string_2;
+        return data ? data : str_empty;
     }
 };
 
@@ -971,7 +971,7 @@ public:
 
 };
 
-extern MessageMenuManager* BSTSingletonSDMBase_pinstanceS_39;
+extern MessageMenuManager* BSTSingletonSDMBase_pinstanceS_MessageMenuManager;
 
 class SWFToCodeFunctionHandler
 {
@@ -1024,7 +1024,7 @@ void SPECIALMenu::ConfirmReset()
     menuObj.GetMember("isDirty", &ret);
     if (ret.GetBool())
     {
-        BSTSingletonSDMBase_pinstanceS_39->Create("", "$SpecialConfirmResetPoints",
+        BSTSingletonSDMBase_pinstanceS_MessageMenuManager->Create("", "$SpecialConfirmResetPoints",
             new nsSPECIALMenu::ConfirmResetPointsCallback(&menuObj), static_cast<WARNING_TYPES>(0x1a), "$OK",
             "$Cancel", 0, 0, false);
     }
@@ -1261,13 +1261,13 @@ class PlayerCamera : public TESCamera // src: PC_PDB_2019 0x14124e7f0
 };
 
 extern Actor* pPlayer_2;
-extern MessageMenuManager* BSTSingletonSDMBase_pinstanceS_39;
-extern const char string_2[];
-extern const char string_624[];
+extern MessageMenuManager* BSTSingletonSDMBase_pinstanceS_MessageMenuManager;
+extern const char str_empty[];
+extern const char str_OK[];
 extern const char pValidChars[];
 extern const char* sSalesmanActorID_uValue_str;
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
-extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_6;
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
+extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 
 // SPECIALMenuEvent::QSource; the symbol map binds this address under another name.
 BSTEventSource<SPECIALMenuEvent::NameChangedEvent>& SPECIALMenuEvent_QSource();
@@ -1280,13 +1280,13 @@ void SPECIALMenu::TryAccept()
 {
     if (pPlayer_2->GetNPC()->GetFullNameLength() == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_39->Create(string_2, "$SpecialNameEmpty", 0, WARNING_SPECIAL_MENU, string_624, 0, 0, 0, false);
+        BSTSingletonSDMBase_pinstanceS_MessageMenuManager->Create(str_empty, "$SpecialNameEmpty", 0, WARNING_SPECIAL_MENU, str_OK, 0, 0, 0, false);
         return;
     }
 
     if (strspn(pPlayer_2->GetNPC()->GetFullName(), pValidChars) != pPlayer_2->GetNPC()->GetFullNameLength())
     {
-        BSTSingletonSDMBase_pinstanceS_39->Create(string_2, "$SpecialNameCharacter", 0, WARNING_SPECIAL_MENU, string_624, 0, 0, 0, false);
+        BSTSingletonSDMBase_pinstanceS_MessageMenuManager->Create(str_empty, "$SpecialNameCharacter", 0, WARNING_SPECIAL_MENU, str_OK, 0, 0, 0, false);
         return;
     }
 
@@ -1294,7 +1294,7 @@ void SPECIALMenu::TryAccept()
     stage.GetMember("pointsRemaining", &ret);
     if (ret.GetInt() > 0)
     {
-        BSTSingletonSDMBase_pinstanceS_39->Create(string_2, "$SpecialPointsRemaining", 0, WARNING_SPECIAL_MENU, string_624, 0, 0, 0, false);
+        BSTSingletonSDMBase_pinstanceS_MessageMenuManager->Create(str_empty, "$SpecialPointsRemaining", 0, WARNING_SPECIAL_MENU, str_OK, 0, 0, 0, false);
     }
     else
     {
@@ -1303,13 +1303,13 @@ void SPECIALMenu::TryAccept()
         event.accepted = true;
         SPECIALMenuEvent_QSource().Notify(event);
 
-        UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_35;
+        UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         queue->AddMessage(InterfaceStrings::QSPECIALMenu(), kHide);
         stage.Invoke("onExitButtonClicked");
 
-        if (BSTSingletonSDMBase_pinstanceS_6->QCameraEquals(kDialogue))
+        if (BSTSingletonSDMBase_pinstanceS_PlayerCamera->QCameraEquals(kDialogue))
         {
-            BSTSmartPointer<TESCameraState> spState(BSTSingletonSDMBase_pinstanceS_6->currentState);
+            BSTSmartPointer<TESCameraState> spState(BSTSingletonSDMBase_pinstanceS_PlayerCamera->currentState);
             if (spState.pPtr && spState.pPtr->stateID == kDialogue)
             {
                 unsigned int speaker = 0;
@@ -1355,12 +1355,12 @@ public:
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 

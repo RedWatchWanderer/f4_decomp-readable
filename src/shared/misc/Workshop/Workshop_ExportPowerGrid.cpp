@@ -84,7 +84,7 @@ class ConsoleLog {
 public:
     void PrintLine(const char *apFormat, ...);
 };
-extern ConsoleLog *BSTSingletonSDMBase_pinstanceS_54;
+extern ConsoleLog *BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 class NiFile {
 public:
@@ -210,13 +210,13 @@ struct ExportGrid {
 };
 
 // The grid visitors take their captures first and return the loop continuation flag.
-extern int lambda_189f0dc7_operator_call(GatherGridItems *self, PowerUtils::PowerGrid *apGrid);
+extern int Workshop_lambda_189f0dc7_operator_call(GatherGridItems *self, PowerUtils::PowerGrid *apGrid);
 extern void ExtraDataList_ForEachLinkedRefChild_lambda_1066354e(ExtraDataList *self, GatherOffGridItems &arFunctor, BGSKeyword *apKeyword);
 extern int BSsprintf(char *apDest, unsigned __int64 auiSize, char const *apFormat, ...);
-extern void WriteReference_BSFile_TESObjectREFR(BSFile &arFile, TESObjectREFR &arRefr);
+extern void WriteReference(BSFile &arFile, TESObjectREFR &arRefr);
 // The link visitor takes the wire list followed by the four captured references.
 extern void ExtraDataList_ForEachPowerLink_lambda_f072903c(ExtraDataList *self, GatherWireEndpoints &arFunctor);
-extern int lambda_94b78796_operator_call(ExportGrid *self, PowerUtils::PowerGrid *apGrid);
+extern int Workshop_lambda_94b78796_operator_call(ExportGrid *self, PowerUtils::PowerGrid *apGrid);
 
 extern BGSKeyword *Workshop_WorkshopKeyword_pForm;
 extern BGSKeyword *Workshop_WorkshopItemKeyword_pForm;
@@ -261,7 +261,7 @@ bool ExportPowerGrid(TESObjectREFR &arRefr, const char *apFileName)
                     GridIterator end = GridEnd(pExtra->PowerGridA);
                     GridIterator *pIt = &it;
                     for (; it != end; ++*pIt) {
-                        if (!lambda_189f0dc7_operator_call(&gather, *it))
+                        if (!Workshop_lambda_189f0dc7_operator_call(&gather, *it))
                             break;
                     }
                 }
@@ -282,25 +282,25 @@ bool ExportPowerGrid(TESObjectREFR &arRefr, const char *apFileName)
                         for (RefArena::Iterator it = gridReferencesA.begin(), end = gridReferencesA.end();
                              it.value != end.value; it.advance()) {
                             TESObjectREFR *pRef = *it.value;
-                            WriteReference_BSFile_TESObjectREFR(exportFile, *pRef);
+                            WriteReference(exportFile, *pRef);
                             uint32_t formID = pRef->GetFormID();
-                            ConsoleLog *pLog = BSTSingletonSDMBase_pinstanceS_54;
+                            ConsoleLog *pLog = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
                             pLog->PrintLine("Exported Reference: %s(%08x)", pRef->GetFormEditorID(), formID);
                         }
                         exportFile << offGridReferencesA.GetSize();
                         for (RefArena::Iterator it = offGridReferencesA.begin(), end = offGridReferencesA.end();
                              it.value != end.value; it.advance()) {
                             TESObjectREFR *pRef = *it.value;
-                            WriteReference_BSFile_TESObjectREFR(exportFile, *pRef);
+                            WriteReference(exportFile, *pRef);
                             uint32_t formID = pRef->GetFormID();
-                            ConsoleLog *pLog = BSTSingletonSDMBase_pinstanceS_54;
+                            ConsoleLog *pLog = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
                             pLog->PrintLine("Exported Reference: %s(%08x)", pRef->GetFormEditorID(), formID);
                         }
                         exportFile << wiresA.GetSize();
                         for (RefArena::Iterator it = wiresA.begin(), end = wiresA.end();
                              it.value != end.value; it.advance()) {
                             TESObjectREFR *pWire = *it.value;
-                            WriteReference_BSFile_TESObjectREFR(exportFile, *pWire);
+                            WriteReference(exportFile, *pWire);
                             RefrHandle hendpoint2;
                             RefrHandle hendpoint1;
                             GatherEndpoints(*pWire, hendpoint2, hendpoint1);
@@ -319,7 +319,7 @@ bool ExportPowerGrid(TESObjectREFR &arRefr, const char *apFileName)
                             exportFile << spendpoint1->GetFormID() << spendpoint2->GetFormID() << thickness << slack;
                             exportFile.Write(&halfExtents, sizeof(halfExtents));
                             exportFile << windSensibility << flexibility << static_cast<uint32_t>(endDetached);
-                            ConsoleLog *pLog = BSTSingletonSDMBase_pinstanceS_54;
+                            ConsoleLog *pLog = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
                             pLog->PrintLine("Exported Wire Reference: %s(%08x)", pWire->GetFormEditorID(), pWire->GetFormID());
                         }
                         exportFile << powerGridCount;
@@ -328,7 +328,7 @@ bool ExportPowerGrid(TESObjectREFR &arRefr, const char *apFileName)
                             GridIterator it = GridBegin(pExtra->PowerGridA);
                             GridIterator end = GridEnd(pExtra->PowerGridA);
                             for (; it != end; ++it) {
-                                if (!lambda_94b78796_operator_call(&exporter, *it))
+                                if (!Workshop_lambda_94b78796_operator_call(&exporter, *it))
                                     break;
                             }
                         }
@@ -340,14 +340,14 @@ bool ExportPowerGrid(TESObjectREFR &arRefr, const char *apFileName)
         }
         if (!bExported) {
             if (invalidName)
-                BSTSingletonSDMBase_pinstanceS_54->PrintLine("Invalid filename provided.");
+                BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Invalid filename provided.");
             else if (bNoItems)
-                BSTSingletonSDMBase_pinstanceS_54->PrintLine("The Workshop has no power grid items to export.");
+                BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("The Workshop has no power grid items to export.");
             else if (bFileError)
-                BSTSingletonSDMBase_pinstanceS_54->PrintLine("Could not create the file '%s'", apFileName);
+                BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Could not create the file '%s'", apFileName);
         }
     } else {
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("Reference is not a Workshop Activator.");
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Reference is not a Workshop Activator.");
     }
     return bExported;
 }

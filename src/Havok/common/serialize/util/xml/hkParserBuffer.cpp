@@ -79,18 +79,18 @@ void* hkParserBuffer_dtor(Object* apArg1)
 }   // namespace ns_hkParserBuffer_dtor
 
 // @f4 0x141941a90
-namespace ns_hkParserBuffer_match_char {
+namespace ns_hkParserBuffer_match {
 uint32_t hkString_strLen(void* arg);
 
-void hkParserBuffer_match_char_int(void* self, void* data, void* context, uint32_t value);
+void hkParserBuffer_match_int(void* self, void* data, void* context, uint32_t value);
 
-void* hkParserBuffer_match_char(void* self, void* data, void* context)
+void* hkParserBuffer_match(void* self, void* data, void* context)
 {
     uint32_t value = hkString_strLen(context);
-    hkParserBuffer_match_char_int(self, data, context, value);
+    hkParserBuffer_match_int(self, data, context, value);
     return data;
 }
-}   // namespace ns_hkParserBuffer_match_char
+}   // namespace ns_hkParserBuffer_match
 
 // @f4 0x141941ae0
 namespace ns_hkParserBuffer_matchAndConsume {
@@ -139,7 +139,7 @@ hkBool hkParserBuffer::matchAndConsume(const char* text)
 }   // namespace ns_hkParserBuffer_matchAndConsume
 
 // @f4 0x141941b60
-namespace ns_hkParserBuffer_match_char_int {
+namespace ns_hkParserBuffer_match_int {
 class hkStreamReader;
 
 // Havok 2014.1 hkParserBuffer.h
@@ -185,7 +185,7 @@ hkBool hkParserBuffer::match(const char* text, int len)
 	}
 	return hkString::strNcmp(m_pos, text, len) == 0;
 }
-}   // namespace ns_hkParserBuffer_match_char_int
+}   // namespace ns_hkParserBuffer_match_int
 
 // @f4 0x141941c00
 namespace ns_hkParserBuffer_read {

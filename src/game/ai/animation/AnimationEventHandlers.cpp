@@ -17,34 +17,34 @@
 #include <new>
 
 // @f4 0x140f673a0
-namespace ns_lambda_3917b636_operator_call_AnimationEventHandlers {
+namespace ns_AnimationEventHandlers_lambda_3917b636_operator_call {
 struct Manager {
     char pad000[0x200];
     char handles[8];  // 200
 };
-extern Manager* BSTSingletonSDMBase_pinstanceS_4;
+extern Manager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Register (id, object) in the manager's handle table.
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* handles, void* object, uint32_t id);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* handles, void* object, uint32_t id);
 
 // Visitor: register each object under the visitor's id; always continue (returns 0 = keep going).
-struct Visitor140f673a0 {
+struct LocalVisitor {
     uint32_t id;
 
-    bool lambda_3917b636_operator_call_AnimationEventHandlers(void* const* object);
+    bool AnimationEventHandlers_lambda_3917b636_operator_call(void* const* object);
 };
 
-bool Visitor140f673a0::lambda_3917b636_operator_call_AnimationEventHandlers(void* const* object)
+bool LocalVisitor::AnimationEventHandlers_lambda_3917b636_operator_call(void* const* object)
 {
     if (*object != NULL)
     {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4->handles, *object, id);
+        BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->handles, *object, id);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_AnimationEventHandlers
+}   // namespace ns_AnimationEventHandlers_lambda_3917b636_operator_call
 
 // @f4 0x140f673f0
-namespace ns_lambda_4b841932_operator_call_AnimationEventHandlers {
+namespace ns_AnimationEventHandlers_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -52,26 +52,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_AnimationEventHandlers(void* context, ManagedObject* const& object)
+bool AnimationEventHandlers_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_AnimationEventHandlers
+}   // namespace ns_AnimationEventHandlers_lambda_4b841932_operator_call
 
 // @f4 0x140f67460
-namespace ns_lambda_b4f61d57_operator_call_AnimationEventHandlers {
+namespace ns_AnimationEventHandlers_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -84,7 +84,7 @@ struct FlagHolder14b5 {
     MaskResponder14b5* consulted;    // 0x08
 };
 
-int lambda_b4f61d57_operator_call_AnimationEventHandlers(FlagHolder14b5* self, void* unused, void* arg)
+int AnimationEventHandlers_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
@@ -95,11 +95,11 @@ int lambda_b4f61d57_operator_call_AnimationEventHandlers(FlagHolder14b5* self, v
     }
     return true;
 }
-}   // namespace ns_lambda_b4f61d57_operator_call_AnimationEventHandlers
+}   // namespace ns_AnimationEventHandlers_lambda_b4f61d57_operator_call
 
 // @f4 0x140f674c0
-namespace ns_lambda_8070c6ed_operator_call_AnimationEventHandlers {
-// lambda_8070c6ed_operator_call_AnimationEventHandlers: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
+namespace ns_AnimationEventHandlers_lambda_8070c6ed_operator_call {
+// AnimationEventHandlers_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
 
@@ -118,17 +118,17 @@ struct Callback {
     bool*              result;   // 00
     Checker* checker;  // 08
 
-    uint32_t lambda_8070c6ed_operator_call_AnimationEventHandlers(void* a_key, Item* a_item);
+    uint32_t AnimationEventHandlers_lambda_8070c6ed_operator_call(void* a_key, Item* a_item);
 };
 
-uint32_t Callback::lambda_8070c6ed_operator_call_AnimationEventHandlers(void* a_key, Item* a_item)
+uint32_t Callback::AnimationEventHandlers_lambda_8070c6ed_operator_call(void* a_key, Item* a_item)
 {
     if (a_item) {
         *result &= checker->Unk04(a_item);
     }
     return 1;
 }
-}   // namespace ns_lambda_8070c6ed_operator_call_AnimationEventHandlers
+}   // namespace ns_AnimationEventHandlers_lambda_8070c6ed_operator_call
 
 // @f4 0x140f67500
 namespace ns_AnimationEventHandlers_InitSDM {
@@ -164,8 +164,8 @@ struct HandlerManager {
 
 HandlerName* BSFixedString_ctor_char(HandlerName* name, const char* text);
 void BSFixedString_dtor(HandlerName* name);
-HandlerManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
-void BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(HandlerRegistry* registry, const HandlerName& name,
+HandlerManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
+void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(HandlerRegistry* registry, const HandlerName& name,
                    HandlerRegistration* const* registration);
 int atexit_atonexit(void (*cleanup)());
 
@@ -204,7 +204,7 @@ extern HandlerRegistration registerPlayerBedEnterHandler;
 extern HandlerRegistration registerPlayerFurnitureExitHandler;
 extern HandlerRegistration registerKillActorHandler;
 extern HandlerRegistration registerFlightTakeOffHandler;
-extern HandlerRegistration registerFlightCruisingHandler_AnimationEventHandlers;
+extern HandlerRegistration registerFlightCruisingHandler;
 extern HandlerRegistration registerFlightHoveringHandler;
 extern HandlerRegistration registerFlightLandingHandler;
 extern HandlerRegistration registerFlightPerchingHandler;
@@ -266,23 +266,23 @@ extern HandlerRegistration registerNPCDetachHandler;
 extern HandlerRegistration registerPitchOverrideStartHandler;
 extern HandlerRegistration registerPitchOverrideEndHandler;
 extern HandlerRegistration registerZeroPitchHandler;
-extern HandlerRegistration weaponFireHandler_AnimationEventHandlers;
-extern HandlerRegistration reloadStateChangeHandler_AnimationEventHandlers;
-extern HandlerRegistration reloadCompleteHandler_AnimationEventHandlers;
-extern HandlerRegistration sightedStateChangeHandler_AnimationEventHandlers;
-extern HandlerRegistration PlayerSightedStateChangeHandler_AnimationEventHandlers;
-extern HandlerRegistration attackStateChangeHandler_AnimationEventHandlers;
-extern HandlerRegistration attackStateChangeHandler0_AnimationEventHandlers;
-extern HandlerRegistration attackStateChangeHandler1_AnimationEventHandlers;
-extern HandlerRegistration attackStateChangeHandler2_AnimationEventHandlers;
-extern HandlerRegistration attackStateChangeHandler3_AnimationEventHandlers;
-extern HandlerRegistration attackStateChangeHandler4_AnimationEventHandlers;
-extern HandlerRegistration relaxedStateChangeHandler_AnimationEventHandlers;
-extern HandlerRegistration alertStateChangeHandler_AnimationEventHandlers;
-extern HandlerRegistration readyStateChangeHandler_AnimationEventHandlers;
-extern HandlerRegistration gunDownStateChangeHandler_AnimationEventHandlers;
-extern HandlerRegistration sneakStateChangeHandler_AnimationEventHandlers;
-extern HandlerRegistration playerSneakStateChangeHandler_AnimationEventHandlers;
+extern HandlerRegistration weaponFireHandler;
+extern HandlerRegistration reloadStateChangeHandler;
+extern HandlerRegistration reloadCompleteHandler;
+extern HandlerRegistration sightedStateChangeHandler;
+extern HandlerRegistration PlayerSightedStateChangeHandler;
+extern HandlerRegistration attackStateChangeHandler;
+extern HandlerRegistration attackStateChangeHandler0;
+extern HandlerRegistration attackStateChangeHandler1;
+extern HandlerRegistration attackStateChangeHandler2;
+extern HandlerRegistration attackStateChangeHandler3;
+extern HandlerRegistration attackStateChangeHandler4;
+extern HandlerRegistration relaxedStateChangeHandler;
+extern HandlerRegistration alertStateChangeHandler;
+extern HandlerRegistration readyStateChangeHandler;
+extern HandlerRegistration gunDownStateChangeHandler;
+extern HandlerRegistration sneakStateChangeHandler;
+extern HandlerRegistration playerSneakStateChangeHandler;
 extern HandlerRegistration registerLoopingActivateHandler;
 extern HandlerRegistration registerReevaluateGraphStateHandler;
 extern HandlerRegistration registerUncullBoneHandler;
@@ -318,251 +318,251 @@ extern HandlerRegistration registerDoNotInterruptAnimationHandler;
 extern HandlerRegistration registerPlayerFastEquipSoundHandler;
 extern HandlerRegistration registerDesyncInteractionHandler;
 extern HandlerRegistration registerUpdateSightedHandler;
-extern const void* const AutoRegisterFactory_vftable_156[];
-extern const void* const AutoRegisterCreator_vftable_95[];
-extern const void* const AutoRegisterFactory_vftable_157[];
-extern const void* const AutoRegisterCreator_vftable_96[];
-extern const void* const AutoRegisterFactory_vftable_158[];
-extern const void* const AutoRegisterCreator_vftable_97[];
-extern const void* const AutoRegisterFactory_vftable_159[];
-extern const void* const AutoRegisterCreator_vftable_98[];
-extern const void* const AutoRegisterFactory_vftable_160[];
-extern const void* const AutoRegisterCreator_vftable_99[];
-extern const void* const AutoRegisterFactory_vftable_161[];
-extern const void* const AutoRegisterCreator_vftable_100[];
-extern const void* const AutoRegisterFactory_vftable_162[];
-extern const void* const AutoRegisterCreator_vftable_101[];
-extern const void* const AutoRegisterFactory_vftable_163[];
-extern const void* const AutoRegisterCreator_vftable_102[];
-extern const void* const AutoRegisterFactory_vftable_164[];
-extern const void* const AutoRegisterCreator_vftable_103[];
-extern const void* const AutoRegisterFactory_vftable_165[];
-extern const void* const AutoRegisterCreator_vftable_104[];
-extern const void* const AutoRegisterFactory_vftable_166[];
-extern const void* const AutoRegisterCreator_vftable_105[];
-extern const void* const AutoRegisterFactory_vftable_167[];
-extern const void* const AutoRegisterCreator_vftable_106[];
-extern const void* const AutoRegisterFactory_vftable_168[];
-extern const void* const AutoRegisterCreator_vftable_107[];
-extern const void* const AutoRegisterFactory_vftable_169[];
-extern const void* const AutoRegisterCreator_vftable_108[];
-extern const void* const AutoRegisterFactory_vftable_170[];
-extern const void* const AutoRegisterCreator_vftable_109[];
-extern const void* const AutoRegisterFactory_vftable_171[];
-extern const void* const AutoRegisterCreator_vftable_110[];
-extern const void* const AutoRegisterFactory_vftable_172[];
-extern const void* const AutoRegisterCreator_vftable_111[];
-extern const void* const AutoRegisterFactory_vftable_173[];
-extern const void* const AutoRegisterCreator_vftable_112[];
-extern const void* const AutoRegisterFactory_vftable_174[];
-extern const void* const AutoRegisterCreator_vftable_113[];
-extern const void* const AutoRegisterFactory_vftable_175[];
-extern const void* const AutoRegisterCreator_vftable_114[];
-extern const void* const AutoRegisterFactory_vftable_176[];
-extern const void* const AutoRegisterCreator_vftable_115[];
-extern const void* const AutoRegisterFactory_vftable_177[];
-extern const void* const AutoRegisterCreator_vftable_116[];
-extern const void* const AutoRegisterFactory_vftable_178[];
-extern const void* const AutoRegisterCreator_vftable_117[];
-extern const void* const AutoRegisterFactory_vftable_179[];
-extern const void* const AutoRegisterCreator_vftable_118[];
-extern const void* const AutoRegisterFactory_vftable_180[];
-extern const void* const AutoRegisterCreator_vftable_119[];
-extern const void* const AutoRegisterFactory_vftable_181[];
-extern const void* const AutoRegisterCreator_vftable_120[];
-extern const void* const AutoRegisterFactory_vftable_182[];
-extern const void* const AutoRegisterCreator_vftable_121[];
-extern const void* const AutoRegisterFactory_vftable_183[];
-extern const void* const AutoRegisterCreator_vftable_122[];
-extern const void* const AutoRegisterFactory_vftable_184[];
-extern const void* const AutoRegisterCreator_vftable_123[];
-extern const void* const AutoRegisterFactory_vftable_185[];
-extern const void* const AutoRegisterCreator_vftable_124[];
-extern const void* const AutoRegisterFactory_vftable_186[];
-extern const void* const AutoRegisterCreator_vftable_125[];
-extern const void* const AutoRegisterFactory_vftable_187[];
-extern const void* const AutoRegisterCreator_vftable_126[];
-extern const void* const AutoRegisterFactory_vftable_188[];
-extern const void* const AutoRegisterCreator_vftable_127[];
-extern const void* const AutoRegisterFactory_vftable_189[];
-extern const void* const AutoRegisterCreator_vftable_128[];
-extern const void* const AutoRegisterFactory_vftable_190[];
-extern const void* const AutoRegisterCreator_vftable_129[];
-extern const void* const AutoRegisterFactory_vftable_191[];
-extern const void* const AutoRegisterCreator_vftable_130[];
-extern const void* const AutoRegisterFactory_vftable_192[];
-extern const void* const AutoRegisterCreator_vftable_131[];
-extern const void* const AutoRegisterFactory_vftable_193[];
-extern const void* const AutoRegisterCreator_vftable_132[];
-extern const void* const AutoRegisterFactory_vftable_194[];
-extern const void* const AutoRegisterCreator_vftable_133[];
-extern const void* const AutoRegisterFactory_vftable_195[];
-extern const void* const AutoRegisterCreator_vftable_134[];
-extern const void* const AutoRegisterFactory_vftable_196[];
-extern const void* const AutoRegisterCreator_vftable_135[];
-extern const void* const AutoRegisterFactory_vftable_197[];
-extern const void* const AutoRegisterCreator_vftable_136[];
-extern const void* const AutoRegisterFactory_vftable_198[];
-extern const void* const AutoRegisterCreator_vftable_137[];
-extern const void* const AutoRegisterFactory_vftable_199[];
-extern const void* const AutoRegisterCreator_vftable_138[];
-extern const void* const AutoRegisterFactory_vftable_200[];
-extern const void* const AutoRegisterCreator_vftable_139[];
-extern const void* const AutoRegisterFactory_vftable_201[];
-extern const void* const AutoRegisterCreator_vftable_140[];
-extern const void* const AutoRegisterFactory_vftable_202[];
-extern const void* const AutoRegisterCreator_vftable_141[];
-extern const void* const AutoRegisterFactory_vftable_203[];
-extern const void* const AutoRegisterCreator_vftable_142[];
-extern const void* const AutoRegisterFactory_vftable_204[];
-extern const void* const AutoRegisterCreator_vftable_143[];
-extern const void* const AutoRegisterFactory_vftable_205[];
-extern const void* const AutoRegisterCreator_vftable_144[];
-extern const void* const AutoRegisterFactory_vftable_206[];
-extern const void* const AutoRegisterCreator_vftable_145[];
-extern const void* const AutoRegisterFactory_vftable_207[];
-extern const void* const AutoRegisterCreator_vftable_146[];
-extern const void* const AutoRegisterFactory_vftable_208[];
-extern const void* const AutoRegisterCreator_vftable_147[];
-extern const void* const AutoRegisterFactory_vftable_209[];
-extern const void* const AutoRegisterCreator_vftable_148[];
-extern const void* const AutoRegisterFactory_vftable_210[];
-extern const void* const AutoRegisterCreator_vftable_149[];
-extern const void* const AutoRegisterFactory_vftable_211[];
-extern const void* const AutoRegisterCreator_vftable_150[];
-extern const void* const AutoRegisterFactory_vftable_212[];
-extern const void* const AutoRegisterCreator_vftable_151[];
-extern const void* const AutoRegisterFactory_vftable_213[];
-extern const void* const AutoRegisterCreator_vftable_152[];
-extern const void* const AutoRegisterFactory_vftable_214[];
-extern const void* const AutoRegisterCreator_vftable_153[];
-extern const void* const AutoRegisterFactory_vftable_215[];
-extern const void* const AutoRegisterCreator_vftable_154[];
-extern const void* const AutoRegisterFactory_vftable_216[];
-extern const void* const AutoRegisterCreator_vftable_155[];
-extern const void* const AutoRegisterFactory_vftable_217[];
-extern const void* const AutoRegisterCreator_vftable_156[];
-extern const void* const AutoRegisterFactory_vftable_218[];
-extern const void* const AutoRegisterCreator_vftable_157[];
-extern const void* const AutoRegisterFactory_vftable_219[];
-extern const void* const AutoRegisterCreator_vftable_158[];
-extern const void* const AutoRegisterFactory_vftable_220[];
-extern const void* const AutoRegisterCreator_vftable_159[];
-extern const void* const AutoRegisterFactory_vftable_221[];
-extern const void* const AutoRegisterCreator_vftable_160[];
-extern const void* const AutoRegisterFactory_vftable_222[];
-extern const void* const AutoRegisterCreator_vftable_161[];
-extern const void* const AutoRegisterFactory_vftable_223[];
-extern const void* const AutoRegisterCreator_vftable_162[];
-extern const void* const AutoRegisterFactory_vftable_224[];
-extern const void* const AutoRegisterCreator_vftable_163[];
-extern const void* const AutoRegisterFactory_vftable_225[];
-extern const void* const AutoRegisterCreator_vftable_164[];
-extern const void* const AutoRegisterFactory_vftable_226[];
-extern const void* const AutoRegisterCreator_vftable_165[];
-extern const void* const AutoRegisterFactory_vftable_227[];
-extern const void* const AutoRegisterCreator_vftable_166[];
-extern const void* const AutoRegisterFactory_vftable_228[];
-extern const void* const AutoRegisterCreator_vftable_167[];
-extern const void* const AutoRegisterFactory_vftable_229[];
-extern const void* const AutoRegisterCreator_vftable_168[];
-extern const void* const AutoRegisterFactory_vftable_230[];
-extern const void* const AutoRegisterCreator_vftable_169[];
-extern const void* const AutoRegisterFactory_vftable_231[];
-extern const void* const AutoRegisterCreator_vftable_170[];
-extern const void* const AutoRegisterFactory_vftable_232[];
-extern const void* const AutoRegisterCreator_vftable_171[];
-extern const void* const AutoRegisterFactory_vftable_233[];
-extern const void* const AutoRegisterCreator_vftable_172[];
-extern const void* const AutoRegisterFactory_vftable_234[];
-extern const void* const AutoRegisterCreator_vftable_173[];
-extern const void* const AutoRegisterFactory_vftable_235[];
-extern const void* const AutoRegisterCreator_vftable_174[];
-extern const void* const AutoRegisterFactory_vftable_236[];
-extern const void* const AutoRegisterCreator_vftable_175[];
-extern const void* const AutoRegisterFactory_vftable_237[];
-extern const void* const AutoRegisterCreator_vftable_176[];
-extern const void* const AutoRegisterFactory_vftable_238[];
-extern const void* const AutoRegisterCreator_vftable_177[];
-extern const void* const AutoRegisterFactory_vftable_239[];
-extern const void* const AutoRegisterCreator_vftable_178[];
-extern const void* const AutoRegisterFactory_vftable_240[];
-extern const void* const AutoRegisterCreator_vftable_179[];
-extern const void* const AutoRegisterFactory_vftable_241[];
-extern const void* const AutoRegisterCreator_vftable_180[];
-extern const void* const AutoRegisterFactory_vftable_242[];
-extern const void* const AutoRegisterCreator_vftable_181[];
-extern const void* const AutoRegisterFactory_vftable_243[];
-extern const void* const AutoRegisterCreator_vftable_182[];
-extern const void* const AutoRegisterFactory_vftable_244[];
-extern const void* const AutoRegisterCreator_vftable_183[];
-extern const void* const AutoRegisterFactory_vftable_245[];
-extern const void* const AutoRegisterCreator_vftable_184[];
-extern const void* const AutoRegisterFactory_vftable_246[];
-extern const void* const AutoRegisterCreator_vftable_185[];
-extern const void* const AutoRegisterFactory_vftable_247[];
-extern const void* const AutoRegisterCreator_vftable_186[];
-extern const void* const AutoRegisterFactory_vftable_248[];
-extern const void* const AutoRegisterCreator_vftable_187[];
-extern const void* const AutoRegisterFactory_vftable_249[];
-extern const void* const AutoRegisterCreator_vftable_188[];
-extern const void* const AutoRegisterFactory_vftable_250[];
-extern const void* const AutoRegisterCreator_vftable_189[];
-extern const void* const AutoRegisterFactory_vftable_251[];
-extern const void* const AutoRegisterCreator_vftable_190[];
-extern const void* const AutoRegisterFactory_vftable_252[];
-extern const void* const AutoRegisterCreator_vftable_191[];
-extern const void* const AutoRegisterFactory_vftable_253[];
-extern const void* const AutoRegisterCreator_vftable_192[];
-extern const void* const AutoRegisterFactory_vftable_254[];
-extern const void* const AutoRegisterCreator_vftable_193[];
-extern const void* const AutoRegisterFactory_vftable_255[];
-extern const void* const AutoRegisterCreator_vftable_194[];
-extern const void* const AutoRegisterFactory_vftable_256[];
-extern const void* const AutoRegisterCreator_vftable_195[];
-HandlerRegistration* AutoRegisterCreator_ctor_AnimationEventHandlers_3(HandlerRegistration* registration, const HandlerName& name);
-HandlerRegistration* AutoRegisterCreator_ctor_AnimationEventHandlers_4(HandlerRegistration* registration, const HandlerName& name);
-HandlerRegistration* AutoRegisterCreator_ctor_AnimationEventHandlers_38(HandlerRegistration* registration, const HandlerName& name);
-HandlerRegistration* AutoRegisterCreator_ctor_AnimationEventHandlers(HandlerRegistration* registration, const HandlerName& name);
-HandlerRegistration* AutoRegisterCreator_ctor_AnimationEventHandlers_36(HandlerRegistration* registration, const HandlerName& name);
-HandlerRegistration* AutoRegisterCreator_ctor_AnimationEventHandlers_21(HandlerRegistration* registration, const HandlerName& name);
-HandlerRegistration* AutoRegisterCreator_ctor_AnimationEventHandlers_40(HandlerRegistration* registration, const HandlerName& name);
-HandlerRegistration* AutoRegisterCreator_ctor_AnimationEventHandlers_34(HandlerRegistration* registration, const HandlerName& name);
-HandlerRegistration* AutoRegisterCreator_ctor_AnimationEventHandlers_28(HandlerRegistration* registration, const HandlerName& name);
-HandlerRegistration* AutoRegisterCreator_ctor_AnimationEventHandlers_37(HandlerRegistration* registration, const HandlerName& name);
-HandlerRegistration* AutoRegisterCreator_ctor_AnimationEventHandlers_45(HandlerRegistration* registration, const HandlerName& name);
-HandlerRegistration* AutoRegisterCreator_ctor_AnimationEventHandlers_12(HandlerRegistration* registration, const HandlerName& name);
-HandlerRegistration* AutoRegisterCreator_ctor_AnimationEventHandlers_46(HandlerRegistration* registration, const HandlerName& name);
-HandlerRegistration* AutoRegisterCreator_ctor_AnimationEventHandlers_13(HandlerRegistration* registration, const HandlerName& name);
-HandlerRegistration* AutoRegisterCreator_ctor_AnimationEventHandlers_47(HandlerRegistration* registration, const HandlerName& name);
-HandlerRegistration* AutoRegisterCreator_ctor_AnimationEventHandlers_23(HandlerRegistration* registration, const HandlerName& name);
-HandlerRegistration* AutoRegisterCreator_ctor_AnimationEventHandlers_22(HandlerRegistration* registration, const HandlerName& name);
-HandlerRegistration* AutoRegisterCreator_ctor_AnimationEventHandlers_25(HandlerRegistration* registration, const HandlerName& name);
-HandlerRegistration* AutoRegisterCreator_ctor_AnimationEventHandlers_31(HandlerRegistration* registration, const HandlerName& name);
-HandlerRegistration* AutoRegisterCreator_ctor_AnimationEventHandlers_2(HandlerRegistration* registration, const HandlerName& name);
-HandlerRegistration* AutoRegisterCreator_ctor_AnimationEventHandlers_32(HandlerRegistration* registration, const HandlerName& name);
-HandlerRegistration* AutoRegisterCreator_ctor_AnimationEventHandlers_24(HandlerRegistration* registration, const HandlerName& name);
-HandlerRegistration* AutoRegisterCreator_ctor_AnimationEventHandlers_18(HandlerRegistration* registration, const HandlerName& name);
-HandlerRegistration* AutoRegisterCreator_ctor_AnimationEventHandlers_50(HandlerRegistration* registration, const HandlerName& name);
-HandlerRegistration* AutoRegisterCreator_ctor_AnimationEventHandlers_49(HandlerRegistration* registration, const HandlerName& name);
-HandlerRegistration* AutoRegisterCreator_ctor_AnimationEventHandlers_6(HandlerRegistration* registration, const HandlerName& name);
-HandlerRegistration* AutoRegisterCreator_ctor_AnimationEventHandlers_9(HandlerRegistration* registration, const HandlerName& name);
-HandlerRegistration* AutoRegisterCreator_ctor_AnimationEventHandlers_7(HandlerRegistration* registration, const HandlerName& name);
-HandlerRegistration* AutoRegisterCreator_ctor_AnimationEventHandlers_8(HandlerRegistration* registration, const HandlerName& name);
-HandlerRegistration* AutoRegisterCreator_ctor_AnimationEventHandlers_29(HandlerRegistration* registration, const HandlerName& name);
-HandlerRegistration* AutoRegisterCreator_ctor_AnimationEventHandlers_51(HandlerRegistration* registration, const HandlerName& name);
-HandlerRegistration* AutoRegisterCreator_ctor_AnimationEventHandlers_52(HandlerRegistration* registration, const HandlerName& name);
-HandlerRegistration* AutoRegisterCreator_ctor_AnimationEventHandlers_42(HandlerRegistration* registration, const HandlerName& name);
-HandlerRegistration* AutoRegisterCreator_ctor_AnimationEventHandlers_16(HandlerRegistration* registration, const HandlerName& name);
-HandlerRegistration* AutoRegisterCreator_ctor_AnimationEventHandlers_39(HandlerRegistration* registration, const HandlerName& name);
-HandlerRegistration* AutoRegisterCreator_ctor_AnimationEventHandlers_26(HandlerRegistration* registration, const HandlerName& name);
-HandlerRegistration* AutoRegisterCreator_ctor_AnimationEventHandlers_27(HandlerRegistration* registration, const HandlerName& name);
-HandlerRegistration* AutoRegisterCreator_ctor_AnimationEventHandlers_43(HandlerRegistration* registration, const HandlerName& name);
-HandlerRegistration* AutoRegisterCreator_ctor_AnimationEventHandlers_44(HandlerRegistration* registration, const HandlerName& name);
-HandlerRegistration* AutoRegisterCreator_ctor_AnimationEventHandlers_15(HandlerRegistration* registration, const HandlerName& name);
-HandlerRegistration* AutoRegisterCreator_ctor_AnimationEventHandlers_33(HandlerRegistration* registration, const HandlerName& name);
-HandlerRegistration* AutoRegisterCreator_ctor_AnimationEventHandlers_14(HandlerRegistration* registration, const HandlerName& name);
-HandlerRegistration* AutoRegisterCreator_ctor_AnimationEventHandlers_48(HandlerRegistration* registration, const HandlerName& name);
+extern const void* const AutoRegisterFactory_vftable_WeaponSwingHandler[];
+extern const void* const AutoRegisterCreator_vftable_WeaponSwingHandler[];
+extern const void* const AutoRegisterFactory_vftable_AttackWinStartHandler[];
+extern const void* const AutoRegisterCreator_vftable_AttackWinStartHandler[];
+extern const void* const AutoRegisterFactory_vftable_AttackWinEndHandler[];
+extern const void* const AutoRegisterCreator_vftable_AttackWinEndHandler[];
+extern const void* const AutoRegisterFactory_vftable_AttackStopHandler[];
+extern const void* const AutoRegisterCreator_vftable_AttackStopHandler[];
+extern const void* const AutoRegisterFactory_vftable_RecoilStopHandler[];
+extern const void* const AutoRegisterCreator_vftable_RecoilStopHandler[];
+extern const void* const AutoRegisterFactory_vftable_LeftHandSpellFireHandler[];
+extern const void* const AutoRegisterCreator_vftable_LeftHandSpellFireHandler[];
+extern const void* const AutoRegisterFactory_vftable_RightHandSpellFireHandler[];
+extern const void* const AutoRegisterCreator_vftable_RightHandSpellFireHandler[];
+extern const void* const AutoRegisterFactory_vftable_VoiceSpellFireHandler[];
+extern const void* const AutoRegisterCreator_vftable_VoiceSpellFireHandler[];
+extern const void* const AutoRegisterFactory_vftable_LeftHandSpellCastHandler[];
+extern const void* const AutoRegisterCreator_vftable_LeftHandSpellCastHandler[];
+extern const void* const AutoRegisterFactory_vftable_RightHandSpellCastHandler[];
+extern const void* const AutoRegisterCreator_vftable_RightHandSpellCastHandler[];
+extern const void* const AutoRegisterFactory_vftable_VoiceSpellCastHandler[];
+extern const void* const AutoRegisterCreator_vftable_VoiceSpellCastHandler[];
+extern const void* const AutoRegisterFactory_vftable_WeaponBeginDrawHandler[];
+extern const void* const AutoRegisterCreator_vftable_WeaponBeginDrawHandler[];
+extern const void* const AutoRegisterFactory_vftable_WeaponBeginSheatheHandler[];
+extern const void* const AutoRegisterCreator_vftable_WeaponBeginSheatheHandler[];
+extern const void* const AutoRegisterFactory_vftable_WeaponDrawHandler[];
+extern const void* const AutoRegisterCreator_vftable_WeaponDrawHandler[];
+extern const void* const AutoRegisterFactory_vftable_WeaponSheatheHandler[];
+extern const void* const AutoRegisterCreator_vftable_WeaponSheatheHandler[];
+extern const void* const AutoRegisterFactory_vftable_CameraOverrideStartHandler[];
+extern const void* const AutoRegisterCreator_vftable_CameraOverrideStartHandler[];
+extern const void* const AutoRegisterFactory_vftable_CameraOverrideStopHandler[];
+extern const void* const AutoRegisterCreator_vftable_CameraOverrideStopHandler[];
+extern const void* const AutoRegisterFactory_vftable_HitFrameHandler[];
+extern const void* const AutoRegisterCreator_vftable_HitFrameHandler[];
+extern const void* const AutoRegisterFactory_vftable_AnticipateAttackHandler[];
+extern const void* const AutoRegisterCreator_vftable_AnticipateAttackHandler[];
+extern const void* const AutoRegisterFactory_vftable_StaggeredStopHandler[];
+extern const void* const AutoRegisterCreator_vftable_StaggeredStopHandler[];
+extern const void* const AutoRegisterFactory_vftable_ChairEnterHandler[];
+extern const void* const AutoRegisterCreator_vftable_ChairEnterHandler[];
+extern const void* const AutoRegisterFactory_vftable_BedEnterHandler[];
+extern const void* const AutoRegisterCreator_vftable_BedEnterHandler[];
+extern const void* const AutoRegisterFactory_vftable_ChairFurnitureExitHandler[];
+extern const void* const AutoRegisterCreator_vftable_ChairFurnitureExitHandler[];
+extern const void* const AutoRegisterFactory_vftable_BedFurnitureExitHandler[];
+extern const void* const AutoRegisterCreator_vftable_BedFurnitureExitHandler[];
+extern const void* const AutoRegisterFactory_vftable_PlayerChairEnterHandler[];
+extern const void* const AutoRegisterCreator_vftable_PlayerChairEnterHandler[];
+extern const void* const AutoRegisterFactory_vftable_PlayerTerminalEnterHandler[];
+extern const void* const AutoRegisterCreator_vftable_PlayerTerminalEnterHandler[];
+extern const void* const AutoRegisterFactory_vftable_PlayerBedEnterHandler[];
+extern const void* const AutoRegisterCreator_vftable_PlayerBedEnterHandler[];
+extern const void* const AutoRegisterFactory_vftable_PlayerFurnitureExitHandler[];
+extern const void* const AutoRegisterCreator_vftable_PlayerFurnitureExitHandler[];
+extern const void* const AutoRegisterFactory_vftable_KillActorHandler[];
+extern const void* const AutoRegisterCreator_vftable_KillActorHandler[];
+extern const void* const AutoRegisterFactory_vftable_FlightTakeOffHandler[];
+extern const void* const AutoRegisterCreator_vftable_FlightTakeOffHandler[];
+extern const void* const AutoRegisterFactory_vftable_FlightCruisingHandler[];
+extern const void* const AutoRegisterCreator_vftable_FlightCruisingHandler[];
+extern const void* const AutoRegisterFactory_vftable_FlightHoveringHandler[];
+extern const void* const AutoRegisterCreator_vftable_FlightHoveringHandler[];
+extern const void* const AutoRegisterFactory_vftable_FlightLandingHandler[];
+extern const void* const AutoRegisterCreator_vftable_FlightLandingHandler[];
+extern const void* const AutoRegisterFactory_vftable_FlightPerchingHandler[];
+extern const void* const AutoRegisterCreator_vftable_FlightPerchingHandler[];
+extern const void* const AutoRegisterFactory_vftable_FlightLandHandler[];
+extern const void* const AutoRegisterCreator_vftable_FlightLandHandler[];
+extern const void* const AutoRegisterFactory_vftable_FlightLandEndHandler[];
+extern const void* const AutoRegisterCreator_vftable_FlightLandEndHandler[];
+extern const void* const AutoRegisterFactory_vftable_FlightActionHandler[];
+extern const void* const AutoRegisterCreator_vftable_FlightActionHandler[];
+extern const void* const AutoRegisterFactory_vftable_FlightActionEntryEndHandler[];
+extern const void* const AutoRegisterCreator_vftable_FlightActionEntryEndHandler[];
+extern const void* const AutoRegisterFactory_vftable_FlightActionEndHandler[];
+extern const void* const AutoRegisterCreator_vftable_FlightActionEndHandler[];
+extern const void* const AutoRegisterFactory_vftable_FlightActionGrabHandler[];
+extern const void* const AutoRegisterCreator_vftable_FlightActionGrabHandler[];
+extern const void* const AutoRegisterFactory_vftable_FlightActionReleaseHandler[];
+extern const void* const AutoRegisterCreator_vftable_FlightActionReleaseHandler[];
+extern const void* const AutoRegisterFactory_vftable_FlightCrashLandStartHandler[];
+extern const void* const AutoRegisterCreator_vftable_FlightCrashLandStartHandler[];
+extern const void* const AutoRegisterFactory_vftable_HeadTrackingOnHandler[];
+extern const void* const AutoRegisterCreator_vftable_HeadTrackingOnHandler[];
+extern const void* const AutoRegisterFactory_vftable_HeadTrackingOffHandler[];
+extern const void* const AutoRegisterCreator_vftable_HeadTrackingOffHandler[];
+extern const void* const AutoRegisterFactory_vftable_BowDrawnHandler[];
+extern const void* const AutoRegisterCreator_vftable_BowDrawnHandler[];
+extern const void* const AutoRegisterFactory_vftable_BowReleaseHandler[];
+extern const void* const AutoRegisterCreator_vftable_BowReleaseHandler[];
+extern const void* const AutoRegisterFactory_vftable_ArrowAttachHandler[];
+extern const void* const AutoRegisterCreator_vftable_ArrowAttachHandler[];
+extern const void* const AutoRegisterFactory_vftable_ArrowDetachHandler[];
+extern const void* const AutoRegisterCreator_vftable_ArrowDetachHandler[];
+extern const void* const AutoRegisterFactory_vftable_BowZoomStartHandler[];
+extern const void* const AutoRegisterCreator_vftable_BowZoomStartHandler[];
+extern const void* const AutoRegisterFactory_vftable_BowZoomStopHandler[];
+extern const void* const AutoRegisterCreator_vftable_BowZoomStopHandler[];
+extern const void* const AutoRegisterFactory_vftable_InterruptCastHandler[];
+extern const void* const AutoRegisterCreator_vftable_InterruptCastHandler[];
+extern const void* const AutoRegisterFactory_vftable_EndSummonAnimationHandler[];
+extern const void* const AutoRegisterCreator_vftable_EndSummonAnimationHandler[];
+extern const void* const AutoRegisterFactory_vftable_PickNewIdleHandler[];
+extern const void* const AutoRegisterCreator_vftable_PickNewIdleHandler[];
+extern const void* const AutoRegisterFactory_vftable_DeathStopHandler[];
+extern const void* const AutoRegisterCreator_vftable_DeathStopHandler[];
+extern const void* const AutoRegisterFactory_vftable_ActionActivateDoneHandler[];
+extern const void* const AutoRegisterCreator_vftable_ActionActivateDoneHandler[];
+extern const void* const AutoRegisterFactory_vftable_StopMountCameraHandler[];
+extern const void* const AutoRegisterCreator_vftable_StopMountCameraHandler[];
+extern const void* const AutoRegisterFactory_vftable_KillMoveStartHandler[];
+extern const void* const AutoRegisterCreator_vftable_KillMoveStartHandler[];
+extern const void* const AutoRegisterFactory_vftable_KillMoveEndHandler[];
+extern const void* const AutoRegisterCreator_vftable_KillMoveEndHandler[];
+extern const void* const AutoRegisterFactory_vftable_PairedStopHandler[];
+extern const void* const AutoRegisterCreator_vftable_PairedStopHandler[];
+extern const void* const AutoRegisterFactory_vftable_CameraShakeHandler[];
+extern const void* const AutoRegisterCreator_vftable_CameraShakeHandler[];
+extern const void* const AutoRegisterFactory_vftable_DeathEmoteHandler[];
+extern const void* const AutoRegisterCreator_vftable_DeathEmoteHandler[];
+extern const void* const AutoRegisterFactory_vftable_MotionDrivenHandler[];
+extern const void* const AutoRegisterCreator_vftable_MotionDrivenHandler[];
+extern const void* const AutoRegisterFactory_vftable_AnimationDrivenHandler[];
+extern const void* const AutoRegisterCreator_vftable_AnimationDrivenHandler[];
+extern const void* const AutoRegisterFactory_vftable_AllowRotationHandler[];
+extern const void* const AutoRegisterCreator_vftable_AllowRotationHandler[];
+extern const void* const AutoRegisterFactory_vftable_AddRagdollHandler[];
+extern const void* const AutoRegisterCreator_vftable_AddRagdollHandler[];
+extern const void* const AutoRegisterFactory_vftable_RemoveRagdollHandler[];
+extern const void* const AutoRegisterCreator_vftable_RemoveRagdollHandler[];
+extern const void* const AutoRegisterFactory_vftable_RagdollStartHandler[];
+extern const void* const AutoRegisterCreator_vftable_RagdollStartHandler[];
+extern const void* const AutoRegisterFactory_vftable_GetUpStartHandler[];
+extern const void* const AutoRegisterCreator_vftable_GetUpStartHandler[];
+extern const void* const AutoRegisterFactory_vftable_GetUpEndHandler[];
+extern const void* const AutoRegisterCreator_vftable_GetUpEndHandler[];
+extern const void* const AutoRegisterFactory_vftable_RagdollAndGetUpHandler[];
+extern const void* const AutoRegisterCreator_vftable_RagdollAndGetUpHandler[];
+extern const void* const AutoRegisterFactory_vftable_MountDismountEndHandler[];
+extern const void* const AutoRegisterCreator_vftable_MountDismountEndHandler[];
+extern const void* const AutoRegisterFactory_vftable_EnableCharacterBumperHandler[];
+extern const void* const AutoRegisterCreator_vftable_EnableCharacterBumperHandler[];
+extern const void* const AutoRegisterFactory_vftable_DisableCharacterBumperHandler[];
+extern const void* const AutoRegisterCreator_vftable_DisableCharacterBumperHandler[];
+extern const void* const AutoRegisterFactory_vftable_EnableCollisionHandler[];
+extern const void* const AutoRegisterCreator_vftable_EnableCollisionHandler[];
+extern const void* const AutoRegisterFactory_vftable_DisableCollisionHandler[];
+extern const void* const AutoRegisterCreator_vftable_DisableCollisionHandler[];
+extern const void* const AutoRegisterFactory_vftable_StartFloatingHandler[];
+extern const void* const AutoRegisterCreator_vftable_StartFloatingHandler[];
+extern const void* const AutoRegisterFactory_vftable_StopFloatingHandler[];
+extern const void* const AutoRegisterCreator_vftable_StopFloatingHandler[];
+extern const void* const AutoRegisterFactory_vftable_AnimationObjectLoadHandler[];
+extern const void* const AutoRegisterCreator_vftable_AnimationObjectLoadHandler[];
+extern const void* const AutoRegisterFactory_vftable_AnimationObjectDrawHandler[];
+extern const void* const AutoRegisterCreator_vftable_AnimationObjectDrawHandler[];
+extern const void* const AutoRegisterFactory_vftable_EnableCharacterPitchHandler[];
+extern const void* const AutoRegisterCreator_vftable_EnableCharacterPitchHandler[];
+extern const void* const AutoRegisterFactory_vftable_DisableCharacterPitchHandler[];
+extern const void* const AutoRegisterCreator_vftable_DisableCharacterPitchHandler[];
+extern const void* const AutoRegisterFactory_vftable_JumpAnimEventHandler[];
+extern const void* const AutoRegisterCreator_vftable_JumpAnimEventHandler[];
+extern const void* const AutoRegisterFactory_vftable_IdleDialogueEnterHandler[];
+extern const void* const AutoRegisterCreator_vftable_IdleDialogueEnterHandler[];
+extern const void* const AutoRegisterFactory_vftable_IdleDialogueExitHandler[];
+extern const void* const AutoRegisterCreator_vftable_IdleDialogueExitHandler[];
+extern const void* const AutoRegisterFactory_vftable_AnimatedCameraStartHandler[];
+extern const void* const AutoRegisterCreator_vftable_AnimatedCameraStartHandler[];
+extern const void* const AutoRegisterFactory_vftable_AnimatedCameraDeltaStartHandler[];
+extern const void* const AutoRegisterCreator_vftable_AnimatedCameraDeltaStartHandler[];
+extern const void* const AutoRegisterFactory_vftable_AnimatedCameraEndHandler[];
+extern const void* const AutoRegisterCreator_vftable_AnimatedCameraEndHandler[];
+extern const void* const AutoRegisterFactory_vftable_NPCAttachHandler[];
+extern const void* const AutoRegisterCreator_vftable_NPCAttachHandler[];
+extern const void* const AutoRegisterFactory_vftable_NPCDetachHandler[];
+extern const void* const AutoRegisterCreator_vftable_NPCDetachHandler[];
+extern const void* const AutoRegisterFactory_vftable_PitchOverrideStartHandler[];
+extern const void* const AutoRegisterCreator_vftable_PitchOverrideStartHandler[];
+extern const void* const AutoRegisterFactory_vftable_PitchOverrideEndHandler[];
+extern const void* const AutoRegisterCreator_vftable_PitchOverrideEndHandler[];
+extern const void* const AutoRegisterFactory_vftable_ZeroPitchHandler[];
+extern const void* const AutoRegisterCreator_vftable_ZeroPitchHandler[];
+extern const void* const AutoRegisterFactory_vftable_WeaponFireHandler[];
+extern const void* const AutoRegisterCreator_vftable_WeaponFireHandler[];
+extern const void* const AutoRegisterFactory_vftable_ReloadStateChangeHandler[];
+extern const void* const AutoRegisterCreator_vftable_ReloadStateChangeHandler[];
+extern const void* const AutoRegisterFactory_vftable_ReloadCompleteHandler[];
+extern const void* const AutoRegisterCreator_vftable_ReloadCompleteHandler[];
+extern const void* const AutoRegisterFactory_vftable_SightedStateChangeHandler[];
+extern const void* const AutoRegisterCreator_vftable_SightedStateChangeHandler[];
+extern const void* const AutoRegisterFactory_vftable_PlayerSightedStateChangeHandler[];
+extern const void* const AutoRegisterCreator_vftable_PlayerSightedStateChangeHandler[];
+extern const void* const AutoRegisterFactory_vftable_AttackStateChangeHandler[];
+extern const void* const AutoRegisterCreator_vftable_AttackStateChangeHandler[];
+extern const void* const AutoRegisterFactory_vftable_AttackStateChangeHandler0[];
+extern const void* const AutoRegisterCreator_vftable_AttackStateChangeHandler0[];
+extern const void* const AutoRegisterFactory_vftable_AttackStateChangeHandler1[];
+extern const void* const AutoRegisterCreator_vftable_AttackStateChangeHandler1[];
+extern const void* const AutoRegisterFactory_vftable_AttackStateChangeHandler2[];
+extern const void* const AutoRegisterCreator_vftable_AttackStateChangeHandler2[];
+HandlerRegistration* AutoRegisterCreator_ctor_AttackStateChangeHandler3(HandlerRegistration* registration, const HandlerName& name);
+HandlerRegistration* AutoRegisterCreator_ctor_AttackStateChangeHandler4(HandlerRegistration* registration, const HandlerName& name);
+HandlerRegistration* AutoRegisterCreator_ctor_RelaxedStateChangeHandler(HandlerRegistration* registration, const HandlerName& name);
+HandlerRegistration* AutoRegisterCreator_ctor_AlertStateChangeHandler(HandlerRegistration* registration, const HandlerName& name);
+HandlerRegistration* AutoRegisterCreator_ctor_ReadyStateChangeHandler(HandlerRegistration* registration, const HandlerName& name);
+HandlerRegistration* AutoRegisterCreator_ctor_GunDownStateChangeHandler(HandlerRegistration* registration, const HandlerName& name);
+HandlerRegistration* AutoRegisterCreator_ctor_SneakStateChangeHandler(HandlerRegistration* registration, const HandlerName& name);
+HandlerRegistration* AutoRegisterCreator_ctor_PlayerSneakStateChangeHandler(HandlerRegistration* registration, const HandlerName& name);
+HandlerRegistration* AutoRegisterCreator_ctor_LoopingActivateHandler(HandlerRegistration* registration, const HandlerName& name);
+HandlerRegistration* AutoRegisterCreator_ctor_ReevaluateGraphStateHandler(HandlerRegistration* registration, const HandlerName& name);
+HandlerRegistration* AutoRegisterCreator_ctor_UncullBoneHandler(HandlerRegistration* registration, const HandlerName& name);
+HandlerRegistration* AutoRegisterCreator_ctor_CullFurnitureBoneHandler(HandlerRegistration* registration, const HandlerName& name);
+HandlerRegistration* AutoRegisterCreator_ctor_UncullFurnitureBoneHandler(HandlerRegistration* registration, const HandlerName& name);
+HandlerRegistration* AutoRegisterCreator_ctor_CullWeaponsHandler(HandlerRegistration* registration, const HandlerName& name);
+HandlerRegistration* AutoRegisterCreator_ctor_UncullWeaponsHandler(HandlerRegistration* registration, const HandlerName& name);
+HandlerRegistration* AutoRegisterCreator_ctor_HeadTrackingRotationOnHandler(HandlerRegistration* registration, const HandlerName& name);
+HandlerRegistration* AutoRegisterCreator_ctor_HeadTrackingRotationOffHandler(HandlerRegistration* registration, const HandlerName& name);
+HandlerRegistration* AutoRegisterCreator_ctor_IdleFlavorHandler(HandlerRegistration* registration, const HandlerName& name);
+HandlerRegistration* AutoRegisterCreator_ctor_PerformActivationHandler(HandlerRegistration* registration, const HandlerName& name);
+HandlerRegistration* AutoRegisterCreator_ctor_AttachReferenceHandler(HandlerRegistration* registration, const HandlerName& name);
+HandlerRegistration* AutoRegisterCreator_ctor_PipboyBootSequenceHandler(HandlerRegistration* registration, const HandlerName& name);
+HandlerRegistration* AutoRegisterCreator_ctor_HolotapeLoadedHandler(HandlerRegistration* registration, const HandlerName& name);
+HandlerRegistration* AutoRegisterCreator_ctor_FaceEmotionalIdleHandler(HandlerRegistration* registration, const HandlerName& name);
+HandlerRegistration* AutoRegisterCreator_ctor_UseStimpakHandler(HandlerRegistration* registration, const HandlerName& name);
+HandlerRegistration* AutoRegisterCreator_ctor_UseStealthBoyHandler(HandlerRegistration* registration, const HandlerName& name);
+HandlerRegistration* AutoRegisterCreator_ctor_AwakeSoundFadeHandler(HandlerRegistration* registration, const HandlerName& name);
+HandlerRegistration* AutoRegisterCreator_ctor_AwakeSoundStopHandler(HandlerRegistration* registration, const HandlerName& name);
+HandlerRegistration* AutoRegisterCreator_ctor_AwakeSoundPauseHandler(HandlerRegistration* registration, const HandlerName& name);
+HandlerRegistration* AutoRegisterCreator_ctor_AwakeSoundResumeHandler(HandlerRegistration* registration, const HandlerName& name);
+HandlerRegistration* AutoRegisterCreator_ctor_PairedAttackDialogueHandler(HandlerRegistration* registration, const HandlerName& name);
+HandlerRegistration* AutoRegisterCreator_ctor_WeaponAttachHandler(HandlerRegistration* registration, const HandlerName& name);
+HandlerRegistration* AutoRegisterCreator_ctor_WeaponDetachHandler(HandlerRegistration* registration, const HandlerName& name);
+HandlerRegistration* AutoRegisterCreator_ctor_StartPCapVoiceHandler(HandlerRegistration* registration, const HandlerName& name);
+HandlerRegistration* AutoRegisterCreator_ctor_EjectShellCasingHandler(HandlerRegistration* registration, const HandlerName& name);
+HandlerRegistration* AutoRegisterCreator_ctor_SandManKillHandler(HandlerRegistration* registration, const HandlerName& name);
+HandlerRegistration* AutoRegisterCreator_ctor_KnockdownHandler(HandlerRegistration* registration, const HandlerName& name);
+HandlerRegistration* AutoRegisterCreator_ctor_KnockdownTargetHandler(HandlerRegistration* registration, const HandlerName& name);
+HandlerRegistration* AutoRegisterCreator_ctor_SyncDeferDeathHandler(HandlerRegistration* registration, const HandlerName& name);
+HandlerRegistration* AutoRegisterCreator_ctor_SyncEarlyExitHandler(HandlerRegistration* registration, const HandlerName& name);
+HandlerRegistration* AutoRegisterCreator_ctor_DoNotInterruptAnimationHandler(HandlerRegistration* registration, const HandlerName& name);
+HandlerRegistration* AutoRegisterCreator_ctor_PlayerFastEquipSoundHandler(HandlerRegistration* registration, const HandlerName& name);
+HandlerRegistration* AutoRegisterCreator_ctor_DesyncInteractionHandler(HandlerRegistration* registration, const HandlerName& name);
+HandlerRegistration* AutoRegisterCreator_ctor_UpdateSightedHandler(HandlerRegistration* registration, const HandlerName& name);
 void atexit_AnimationEventHandlers_InitSDM_registerWeaponSwingHandler();
 void atexit_AnimationEventHandlers_InitSDM_registerAttackWinStartHandler();
 void atexit_AnimationEventHandlers_InitSDM_registerAttackWinEndHandler();
@@ -720,8 +720,8 @@ inline void RegisterHandler(uint32_t& flags, HandlerRegistration& storage, const
         const HandlerName& handlerName = *BSFixedString_ctor_char(&name, text);
         storage.dispatch = factoryDispatch;
         HandlerRegistration* registration = &storage;
-        HandlerRegistry* registry = &BSTSingletonImplicit_QInstance_ActorEventSystem()->handlers;
-        BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(registry, handlerName, &registration);
+        HandlerRegistry* registry = &BSTSingletonImplicit_QInstance_IHandlerFunctor()->handlers;
+        BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(registry, handlerName, &registration);
         storage.dispatch = creatorDispatch;
         BSFixedString_dtor(&name);
         atexit_atonexit(cleanup);
@@ -750,430 +750,430 @@ void AnimationEventHandlers_InitSDM()
 {
     RegisterHandler<0x1u>(
         S6_AnimationEventHandlers, registerWeaponSwingHandler, "WeaponSwingHandler",
-        AutoRegisterFactory_vftable_156, AutoRegisterCreator_vftable_95, atexit_AnimationEventHandlers_InitSDM_registerWeaponSwingHandler);
+        AutoRegisterFactory_vftable_WeaponSwingHandler, AutoRegisterCreator_vftable_WeaponSwingHandler, atexit_AnimationEventHandlers_InitSDM_registerWeaponSwingHandler);
     RegisterHandler<0x2u>(
         S6_AnimationEventHandlers, registerAttackWinStartHandler, "AttackWinStartHandler",
-        AutoRegisterFactory_vftable_157, AutoRegisterCreator_vftable_96, atexit_AnimationEventHandlers_InitSDM_registerAttackWinStartHandler);
+        AutoRegisterFactory_vftable_AttackWinStartHandler, AutoRegisterCreator_vftable_AttackWinStartHandler, atexit_AnimationEventHandlers_InitSDM_registerAttackWinStartHandler);
     RegisterHandler<0x4u>(
         S6_AnimationEventHandlers, registerAttackWinEndHandler, "AttackWinEndHandler",
-        AutoRegisterFactory_vftable_158, AutoRegisterCreator_vftable_97, atexit_AnimationEventHandlers_InitSDM_registerAttackWinEndHandler);
+        AutoRegisterFactory_vftable_AttackWinEndHandler, AutoRegisterCreator_vftable_AttackWinEndHandler, atexit_AnimationEventHandlers_InitSDM_registerAttackWinEndHandler);
     RegisterHandler<0x8u>(
         S6_AnimationEventHandlers, registerAttackStopHandler, "AttackStopHandler",
-        AutoRegisterFactory_vftable_159, AutoRegisterCreator_vftable_98, atexit_AnimationEventHandlers_InitSDM_registerAttackStopHandler);
+        AutoRegisterFactory_vftable_AttackStopHandler, AutoRegisterCreator_vftable_AttackStopHandler, atexit_AnimationEventHandlers_InitSDM_registerAttackStopHandler);
     RegisterHandler<0x10u>(
         S6_AnimationEventHandlers, registerRecoilStopHandler, "RecoilStopHandler",
-        AutoRegisterFactory_vftable_160, AutoRegisterCreator_vftable_99, atexit_AnimationEventHandlers_InitSDM_registerRecoilStopHandler);
+        AutoRegisterFactory_vftable_RecoilStopHandler, AutoRegisterCreator_vftable_RecoilStopHandler, atexit_AnimationEventHandlers_InitSDM_registerRecoilStopHandler);
     RegisterHandler<0x20u>(
         S6_AnimationEventHandlers, registerLeftHandSpellFireHandler, "LeftHandSpellFireHandler",
-        AutoRegisterFactory_vftable_161, AutoRegisterCreator_vftable_100, atexit_AnimationEventHandlers_InitSDM_registerLeftHandSpellFireHandler);
+        AutoRegisterFactory_vftable_LeftHandSpellFireHandler, AutoRegisterCreator_vftable_LeftHandSpellFireHandler, atexit_AnimationEventHandlers_InitSDM_registerLeftHandSpellFireHandler);
     RegisterHandler<0x40u>(
         S6_AnimationEventHandlers, registerRightHandSpellFireHandler, "RightHandSpellFireHandler",
-        AutoRegisterFactory_vftable_162, AutoRegisterCreator_vftable_101, atexit_AnimationEventHandlers_InitSDM_registerRightHandSpellFireHandler);
+        AutoRegisterFactory_vftable_RightHandSpellFireHandler, AutoRegisterCreator_vftable_RightHandSpellFireHandler, atexit_AnimationEventHandlers_InitSDM_registerRightHandSpellFireHandler);
     RegisterHandler<0x80u>(
         S6_AnimationEventHandlers, registerVoiceSpellFireHandler, "VoiceSpellFireHandler",
-        AutoRegisterFactory_vftable_163, AutoRegisterCreator_vftable_102, atexit_AnimationEventHandlers_InitSDM_registerVoiceSpellFireHandler);
+        AutoRegisterFactory_vftable_VoiceSpellFireHandler, AutoRegisterCreator_vftable_VoiceSpellFireHandler, atexit_AnimationEventHandlers_InitSDM_registerVoiceSpellFireHandler);
     RegisterHandler<0x100u>(
         S6_AnimationEventHandlers, registerLeftHandSpellCastHandler, "LeftHandSpellCastHandler",
-        AutoRegisterFactory_vftable_164, AutoRegisterCreator_vftable_103, atexit_AnimationEventHandlers_InitSDM_registerLeftHandSpellCastHandler);
+        AutoRegisterFactory_vftable_LeftHandSpellCastHandler, AutoRegisterCreator_vftable_LeftHandSpellCastHandler, atexit_AnimationEventHandlers_InitSDM_registerLeftHandSpellCastHandler);
     RegisterHandler<0x200u>(
         S6_AnimationEventHandlers, registerRightHandSpellCastHandler, "RightHandSpellCastHandler",
-        AutoRegisterFactory_vftable_165, AutoRegisterCreator_vftable_104, atexit_AnimationEventHandlers_InitSDM_registerRightHandSpellCastHandler);
+        AutoRegisterFactory_vftable_RightHandSpellCastHandler, AutoRegisterCreator_vftable_RightHandSpellCastHandler, atexit_AnimationEventHandlers_InitSDM_registerRightHandSpellCastHandler);
     RegisterHandler<0x400u>(
         S6_AnimationEventHandlers, registerVoiceSpellCastHandler, "VoiceSpellCastHandler",
-        AutoRegisterFactory_vftable_166, AutoRegisterCreator_vftable_105, atexit_AnimationEventHandlers_InitSDM_registerVoiceSpellCastHandler);
+        AutoRegisterFactory_vftable_VoiceSpellCastHandler, AutoRegisterCreator_vftable_VoiceSpellCastHandler, atexit_AnimationEventHandlers_InitSDM_registerVoiceSpellCastHandler);
     RegisterHandler<0x800u>(
         S6_AnimationEventHandlers, registerWeaponBeginDrawHandler, "WeaponBeginDrawHandler",
-        AutoRegisterFactory_vftable_167, AutoRegisterCreator_vftable_106, atexit_AnimationEventHandlers_InitSDM_registerWeaponBeginDrawHandler);
+        AutoRegisterFactory_vftable_WeaponBeginDrawHandler, AutoRegisterCreator_vftable_WeaponBeginDrawHandler, atexit_AnimationEventHandlers_InitSDM_registerWeaponBeginDrawHandler);
     RegisterHandler<0x1000u>(
         S6_AnimationEventHandlers, registerWeaponBeginSheatheHandler, "WeaponBeginSheatheHandler",
-        AutoRegisterFactory_vftable_168, AutoRegisterCreator_vftable_107, atexit_AnimationEventHandlers_InitSDM_registerWeaponBeginSheatheHandler);
+        AutoRegisterFactory_vftable_WeaponBeginSheatheHandler, AutoRegisterCreator_vftable_WeaponBeginSheatheHandler, atexit_AnimationEventHandlers_InitSDM_registerWeaponBeginSheatheHandler);
     RegisterHandler<0x2000u>(
         S6_AnimationEventHandlers, registerWeaponDrawHandler, "WeaponDrawHandler",
-        AutoRegisterFactory_vftable_169, AutoRegisterCreator_vftable_108, atexit_AnimationEventHandlers_InitSDM_registerWeaponDrawHandler);
+        AutoRegisterFactory_vftable_WeaponDrawHandler, AutoRegisterCreator_vftable_WeaponDrawHandler, atexit_AnimationEventHandlers_InitSDM_registerWeaponDrawHandler);
     RegisterHandler<0x4000u>(
         S6_AnimationEventHandlers, registerWeaponSheatheHandler, "WeaponSheatheHandler",
-        AutoRegisterFactory_vftable_170, AutoRegisterCreator_vftable_109, atexit_AnimationEventHandlers_InitSDM_registerWeaponSheatheHandler);
+        AutoRegisterFactory_vftable_WeaponSheatheHandler, AutoRegisterCreator_vftable_WeaponSheatheHandler, atexit_AnimationEventHandlers_InitSDM_registerWeaponSheatheHandler);
     RegisterHandler<0x8000u>(
         S6_AnimationEventHandlers, registerCameraOverrideStartHandler, "CameraOverrideStartHandler",
-        AutoRegisterFactory_vftable_171, AutoRegisterCreator_vftable_110, atexit_AnimationEventHandlers_InitSDM_registerCameraOverrideStartHandler);
+        AutoRegisterFactory_vftable_CameraOverrideStartHandler, AutoRegisterCreator_vftable_CameraOverrideStartHandler, atexit_AnimationEventHandlers_InitSDM_registerCameraOverrideStartHandler);
     RegisterHandler<0x10000u>(
         S6_AnimationEventHandlers, registerCameraOverrideStopHandler, "CameraOverrideStopHandler",
-        AutoRegisterFactory_vftable_172, AutoRegisterCreator_vftable_111, atexit_AnimationEventHandlers_InitSDM_registerCameraOverrideStopHandler);
+        AutoRegisterFactory_vftable_CameraOverrideStopHandler, AutoRegisterCreator_vftable_CameraOverrideStopHandler, atexit_AnimationEventHandlers_InitSDM_registerCameraOverrideStopHandler);
     RegisterHandler<0x20000u>(
         S6_AnimationEventHandlers, registerHitFrameHandler, "HitFrameHandler",
-        AutoRegisterFactory_vftable_173, AutoRegisterCreator_vftable_112, atexit_AnimationEventHandlers_InitSDM_registerHitFrameHandler);
+        AutoRegisterFactory_vftable_HitFrameHandler, AutoRegisterCreator_vftable_HitFrameHandler, atexit_AnimationEventHandlers_InitSDM_registerHitFrameHandler);
     RegisterHandler<0x40000u>(
         S6_AnimationEventHandlers, registerAnticipateAttackHandler, "AnticipateAttackHandler",
-        AutoRegisterFactory_vftable_174, AutoRegisterCreator_vftable_113, atexit_AnimationEventHandlers_InitSDM_registerAnticipateAttackHandler);
+        AutoRegisterFactory_vftable_AnticipateAttackHandler, AutoRegisterCreator_vftable_AnticipateAttackHandler, atexit_AnimationEventHandlers_InitSDM_registerAnticipateAttackHandler);
     RegisterHandler<0x80000u>(
         S6_AnimationEventHandlers, registerStaggeredStopHandler, "StaggeredStopHandler",
-        AutoRegisterFactory_vftable_175, AutoRegisterCreator_vftable_114, atexit_AnimationEventHandlers_InitSDM_registerStaggeredStopHandler);
+        AutoRegisterFactory_vftable_StaggeredStopHandler, AutoRegisterCreator_vftable_StaggeredStopHandler, atexit_AnimationEventHandlers_InitSDM_registerStaggeredStopHandler);
     RegisterHandler<0x100000u>(
         S6_AnimationEventHandlers, registerChairEnterHandler, "ChairEnterHandler",
-        AutoRegisterFactory_vftable_176, AutoRegisterCreator_vftable_115, atexit_AnimationEventHandlers_InitSDM_registerChairEnterHandler);
+        AutoRegisterFactory_vftable_ChairEnterHandler, AutoRegisterCreator_vftable_ChairEnterHandler, atexit_AnimationEventHandlers_InitSDM_registerChairEnterHandler);
     RegisterHandler<0x200000u>(
         S6_AnimationEventHandlers, registerBedEnterHandler, "BedEnterHandler",
-        AutoRegisterFactory_vftable_177, AutoRegisterCreator_vftable_116, atexit_AnimationEventHandlers_InitSDM_registerBedEnterHandler);
+        AutoRegisterFactory_vftable_BedEnterHandler, AutoRegisterCreator_vftable_BedEnterHandler, atexit_AnimationEventHandlers_InitSDM_registerBedEnterHandler);
     RegisterHandler<0x400000u>(
         S6_AnimationEventHandlers, registerChairFurnitureExitHandler, "ChairFurnitureExitHandler",
-        AutoRegisterFactory_vftable_178, AutoRegisterCreator_vftable_117, atexit_AnimationEventHandlers_InitSDM_registerChairFurnitureExitHandler);
+        AutoRegisterFactory_vftable_ChairFurnitureExitHandler, AutoRegisterCreator_vftable_ChairFurnitureExitHandler, atexit_AnimationEventHandlers_InitSDM_registerChairFurnitureExitHandler);
     RegisterHandler<0x800000u>(
         S6_AnimationEventHandlers, registerBedFurnitureExitHandler, "BedFurnitureExitHandler",
-        AutoRegisterFactory_vftable_179, AutoRegisterCreator_vftable_118, atexit_AnimationEventHandlers_InitSDM_registerBedFurnitureExitHandler);
+        AutoRegisterFactory_vftable_BedFurnitureExitHandler, AutoRegisterCreator_vftable_BedFurnitureExitHandler, atexit_AnimationEventHandlers_InitSDM_registerBedFurnitureExitHandler);
     RegisterHandler<0x1000000u>(
         S6_AnimationEventHandlers, registerPlayerChairEnterHandler, "PlayerChairEnterHandler",
-        AutoRegisterFactory_vftable_180, AutoRegisterCreator_vftable_119, atexit_AnimationEventHandlers_InitSDM_registerPlayerChairEnterHandler);
+        AutoRegisterFactory_vftable_PlayerChairEnterHandler, AutoRegisterCreator_vftable_PlayerChairEnterHandler, atexit_AnimationEventHandlers_InitSDM_registerPlayerChairEnterHandler);
     RegisterHandler<0x2000000u>(
         S6_AnimationEventHandlers, registerPlayerTerminalEnterHandler, "PlayerTerminalEnterHandler",
-        AutoRegisterFactory_vftable_181, AutoRegisterCreator_vftable_120, atexit_AnimationEventHandlers_InitSDM_registerPlayerTerminalEnterHandler);
+        AutoRegisterFactory_vftable_PlayerTerminalEnterHandler, AutoRegisterCreator_vftable_PlayerTerminalEnterHandler, atexit_AnimationEventHandlers_InitSDM_registerPlayerTerminalEnterHandler);
     RegisterHandler<0x4000000u>(
         S6_AnimationEventHandlers, registerPlayerBedEnterHandler, "PlayerBedEnterHandler",
-        AutoRegisterFactory_vftable_182, AutoRegisterCreator_vftable_121, atexit_AnimationEventHandlers_InitSDM_registerPlayerBedEnterHandler);
+        AutoRegisterFactory_vftable_PlayerBedEnterHandler, AutoRegisterCreator_vftable_PlayerBedEnterHandler, atexit_AnimationEventHandlers_InitSDM_registerPlayerBedEnterHandler);
     RegisterHandler<0x8000000u>(
         S6_AnimationEventHandlers, registerPlayerFurnitureExitHandler, "PlayerFurnitureExitHandler",
-        AutoRegisterFactory_vftable_183, AutoRegisterCreator_vftable_122, atexit_AnimationEventHandlers_InitSDM_registerPlayerFurnitureExitHandler);
+        AutoRegisterFactory_vftable_PlayerFurnitureExitHandler, AutoRegisterCreator_vftable_PlayerFurnitureExitHandler, atexit_AnimationEventHandlers_InitSDM_registerPlayerFurnitureExitHandler);
     RegisterHandler<0x10000000u>(
         S6_AnimationEventHandlers, registerKillActorHandler, "KillActorHandler",
-        AutoRegisterFactory_vftable_184, AutoRegisterCreator_vftable_123, atexit_AnimationEventHandlers_InitSDM_registerKillActorHandler);
+        AutoRegisterFactory_vftable_KillActorHandler, AutoRegisterCreator_vftable_KillActorHandler, atexit_AnimationEventHandlers_InitSDM_registerKillActorHandler);
     RegisterHandler<0x20000000u>(
         S6_AnimationEventHandlers, registerFlightTakeOffHandler, "FlightTakeOffHandler",
-        AutoRegisterFactory_vftable_185, AutoRegisterCreator_vftable_124, atexit_AnimationEventHandlers_InitSDM_registerFlightTakeOffHandler);
+        AutoRegisterFactory_vftable_FlightTakeOffHandler, AutoRegisterCreator_vftable_FlightTakeOffHandler, atexit_AnimationEventHandlers_InitSDM_registerFlightTakeOffHandler);
     RegisterHandler<0x40000000u>(
-        S6_AnimationEventHandlers, registerFlightCruisingHandler_AnimationEventHandlers, "FlightCruisingHandler",
-        AutoRegisterFactory_vftable_186, AutoRegisterCreator_vftable_125, atexit_AnimationEventHandlers_InitSDM_registerFlightCruisingHandler);
+        S6_AnimationEventHandlers, registerFlightCruisingHandler, "FlightCruisingHandler",
+        AutoRegisterFactory_vftable_FlightCruisingHandler, AutoRegisterCreator_vftable_FlightCruisingHandler, atexit_AnimationEventHandlers_InitSDM_registerFlightCruisingHandler);
     RegisterHandler<0x80000000u>(
         S6_AnimationEventHandlers, registerFlightHoveringHandler, "FlightHoveringHandler",
-        AutoRegisterFactory_vftable_187, AutoRegisterCreator_vftable_126, atexit_AnimationEventHandlers_InitSDM_registerFlightHoveringHandler);
+        AutoRegisterFactory_vftable_FlightHoveringHandler, AutoRegisterCreator_vftable_FlightHoveringHandler, atexit_AnimationEventHandlers_InitSDM_registerFlightHoveringHandler);
     RegisterHandler<0x1u>(
         S7_AnimationEventHandlers, registerFlightLandingHandler, "FlightLandingHandler",
-        AutoRegisterFactory_vftable_188, AutoRegisterCreator_vftable_127, atexit_AnimationEventHandlers_InitSDM_registerFlightLandingHandler);
+        AutoRegisterFactory_vftable_FlightLandingHandler, AutoRegisterCreator_vftable_FlightLandingHandler, atexit_AnimationEventHandlers_InitSDM_registerFlightLandingHandler);
     RegisterHandler<0x2u>(
         S7_AnimationEventHandlers, registerFlightPerchingHandler, "FlightPerchingHandler",
-        AutoRegisterFactory_vftable_189, AutoRegisterCreator_vftable_128, atexit_AnimationEventHandlers_InitSDM_registerFlightPerchingHandler);
+        AutoRegisterFactory_vftable_FlightPerchingHandler, AutoRegisterCreator_vftable_FlightPerchingHandler, atexit_AnimationEventHandlers_InitSDM_registerFlightPerchingHandler);
     RegisterHandler<0x4u>(
         S7_AnimationEventHandlers, registerFlightLandHandler, "FlightLandHandler",
-        AutoRegisterFactory_vftable_190, AutoRegisterCreator_vftable_129, atexit_AnimationEventHandlers_InitSDM_registerFlightLandHandler);
+        AutoRegisterFactory_vftable_FlightLandHandler, AutoRegisterCreator_vftable_FlightLandHandler, atexit_AnimationEventHandlers_InitSDM_registerFlightLandHandler);
     RegisterHandler<0x8u>(
         S7_AnimationEventHandlers, registerFlightLandEndHandler, "FlightLandEndHandler",
-        AutoRegisterFactory_vftable_191, AutoRegisterCreator_vftable_130, atexit_AnimationEventHandlers_InitSDM_registerFlightLandEndHandler);
+        AutoRegisterFactory_vftable_FlightLandEndHandler, AutoRegisterCreator_vftable_FlightLandEndHandler, atexit_AnimationEventHandlers_InitSDM_registerFlightLandEndHandler);
     RegisterHandler<0x10u>(
         S7_AnimationEventHandlers, registerFlightActionHandler, "FlightActionHandler",
-        AutoRegisterFactory_vftable_192, AutoRegisterCreator_vftable_131, atexit_AnimationEventHandlers_InitSDM_registerFlightActionHandler);
+        AutoRegisterFactory_vftable_FlightActionHandler, AutoRegisterCreator_vftable_FlightActionHandler, atexit_AnimationEventHandlers_InitSDM_registerFlightActionHandler);
     RegisterHandler<0x20u>(
         S7_AnimationEventHandlers, registerFlightActionEntryEndHandler, "FlightActionEntryEndHandler",
-        AutoRegisterFactory_vftable_193, AutoRegisterCreator_vftable_132, atexit_AnimationEventHandlers_InitSDM_registerFlightActionEntryEndHandler);
+        AutoRegisterFactory_vftable_FlightActionEntryEndHandler, AutoRegisterCreator_vftable_FlightActionEntryEndHandler, atexit_AnimationEventHandlers_InitSDM_registerFlightActionEntryEndHandler);
     RegisterHandler<0x40u>(
         S7_AnimationEventHandlers, registerFlightActionEndHandler, "FlightActionEndHandler",
-        AutoRegisterFactory_vftable_194, AutoRegisterCreator_vftable_133, atexit_AnimationEventHandlers_InitSDM_registerFlightActionEndHandler);
+        AutoRegisterFactory_vftable_FlightActionEndHandler, AutoRegisterCreator_vftable_FlightActionEndHandler, atexit_AnimationEventHandlers_InitSDM_registerFlightActionEndHandler);
     RegisterHandler<0x80u>(
         S7_AnimationEventHandlers, registerFlightActionGrabHandler, "FlightActionGrabHandler",
-        AutoRegisterFactory_vftable_195, AutoRegisterCreator_vftable_134, atexit_AnimationEventHandlers_InitSDM_registerFlightActionGrabHandler);
+        AutoRegisterFactory_vftable_FlightActionGrabHandler, AutoRegisterCreator_vftable_FlightActionGrabHandler, atexit_AnimationEventHandlers_InitSDM_registerFlightActionGrabHandler);
     RegisterHandler<0x100u>(
         S7_AnimationEventHandlers, registerFlightActionReleaseHandler, "FlightActionReleaseHandler",
-        AutoRegisterFactory_vftable_196, AutoRegisterCreator_vftable_135, atexit_AnimationEventHandlers_InitSDM_registerFlightActionReleaseHandler);
+        AutoRegisterFactory_vftable_FlightActionReleaseHandler, AutoRegisterCreator_vftable_FlightActionReleaseHandler, atexit_AnimationEventHandlers_InitSDM_registerFlightActionReleaseHandler);
     RegisterHandler<0x200u>(
         S7_AnimationEventHandlers, registerFlightCrashLandStartHandler, "FlightCrashLandStartHandler",
-        AutoRegisterFactory_vftable_197, AutoRegisterCreator_vftable_136, atexit_AnimationEventHandlers_InitSDM_registerFlightCrashLandStartHandler);
+        AutoRegisterFactory_vftable_FlightCrashLandStartHandler, AutoRegisterCreator_vftable_FlightCrashLandStartHandler, atexit_AnimationEventHandlers_InitSDM_registerFlightCrashLandStartHandler);
     RegisterHandler<0x400u>(
         S7_AnimationEventHandlers, registerHeadTrackingOnHandler, "HeadTrackingOnHandler",
-        AutoRegisterFactory_vftable_198, AutoRegisterCreator_vftable_137, atexit_AnimationEventHandlers_InitSDM_registerHeadTrackingOnHandler);
+        AutoRegisterFactory_vftable_HeadTrackingOnHandler, AutoRegisterCreator_vftable_HeadTrackingOnHandler, atexit_AnimationEventHandlers_InitSDM_registerHeadTrackingOnHandler);
     RegisterHandler<0x800u>(
         S7_AnimationEventHandlers, registerHeadTrackingOffHandler, "HeadTrackingOffHandler",
-        AutoRegisterFactory_vftable_199, AutoRegisterCreator_vftable_138, atexit_AnimationEventHandlers_InitSDM_registerHeadTrackingOffHandler);
+        AutoRegisterFactory_vftable_HeadTrackingOffHandler, AutoRegisterCreator_vftable_HeadTrackingOffHandler, atexit_AnimationEventHandlers_InitSDM_registerHeadTrackingOffHandler);
     RegisterHandler<0x1000u>(
         S7_AnimationEventHandlers, registerBowDrawnHandler, "BowDrawnHandler",
-        AutoRegisterFactory_vftable_200, AutoRegisterCreator_vftable_139, atexit_AnimationEventHandlers_InitSDM_registerBowDrawnHandler);
+        AutoRegisterFactory_vftable_BowDrawnHandler, AutoRegisterCreator_vftable_BowDrawnHandler, atexit_AnimationEventHandlers_InitSDM_registerBowDrawnHandler);
     RegisterHandler<0x2000u>(
         S7_AnimationEventHandlers, registerBowReleaseHandler, "BowReleaseHandler",
-        AutoRegisterFactory_vftable_201, AutoRegisterCreator_vftable_140, atexit_AnimationEventHandlers_InitSDM_registerBowReleaseHandler);
+        AutoRegisterFactory_vftable_BowReleaseHandler, AutoRegisterCreator_vftable_BowReleaseHandler, atexit_AnimationEventHandlers_InitSDM_registerBowReleaseHandler);
     RegisterHandler<0x4000u>(
         S7_AnimationEventHandlers, registerArrowAttachHandler, "arrowAttachHandler",
-        AutoRegisterFactory_vftable_202, AutoRegisterCreator_vftable_141, atexit_AnimationEventHandlers_InitSDM_registerArrowAttachHandler);
+        AutoRegisterFactory_vftable_ArrowAttachHandler, AutoRegisterCreator_vftable_ArrowAttachHandler, atexit_AnimationEventHandlers_InitSDM_registerArrowAttachHandler);
     RegisterHandler<0x8000u>(
         S7_AnimationEventHandlers, registerArrowDetachHandler, "arrowDetachHandler",
-        AutoRegisterFactory_vftable_203, AutoRegisterCreator_vftable_142, atexit_AnimationEventHandlers_InitSDM_registerArrowDetachHandler);
+        AutoRegisterFactory_vftable_ArrowDetachHandler, AutoRegisterCreator_vftable_ArrowDetachHandler, atexit_AnimationEventHandlers_InitSDM_registerArrowDetachHandler);
     RegisterHandler<0x10000u>(
         S7_AnimationEventHandlers, registerBowZoomStartHandler, "BowZoomStartHandler",
-        AutoRegisterFactory_vftable_204, AutoRegisterCreator_vftable_143, atexit_AnimationEventHandlers_InitSDM_registerBowZoomStartHandler);
+        AutoRegisterFactory_vftable_BowZoomStartHandler, AutoRegisterCreator_vftable_BowZoomStartHandler, atexit_AnimationEventHandlers_InitSDM_registerBowZoomStartHandler);
     RegisterHandler<0x20000u>(
         S7_AnimationEventHandlers, registerBowZoomStopHandler, "BowZoomStopHandler",
-        AutoRegisterFactory_vftable_205, AutoRegisterCreator_vftable_144, atexit_AnimationEventHandlers_InitSDM_registerBowZoomStopHandler);
+        AutoRegisterFactory_vftable_BowZoomStopHandler, AutoRegisterCreator_vftable_BowZoomStopHandler, atexit_AnimationEventHandlers_InitSDM_registerBowZoomStopHandler);
     RegisterHandler<0x40000u>(
         S7_AnimationEventHandlers, registerInterruptCastHandler, "InterruptCastHandler",
-        AutoRegisterFactory_vftable_206, AutoRegisterCreator_vftable_145, atexit_AnimationEventHandlers_InitSDM_registerInterruptCastHandler);
+        AutoRegisterFactory_vftable_InterruptCastHandler, AutoRegisterCreator_vftable_InterruptCastHandler, atexit_AnimationEventHandlers_InitSDM_registerInterruptCastHandler);
     RegisterHandler<0x80000u>(
         S7_AnimationEventHandlers, registerEndSummonAnimationHandler, "EndSummonAnimationHandler",
-        AutoRegisterFactory_vftable_207, AutoRegisterCreator_vftable_146, atexit_AnimationEventHandlers_InitSDM_registerEndSummonAnimationHandler);
+        AutoRegisterFactory_vftable_EndSummonAnimationHandler, AutoRegisterCreator_vftable_EndSummonAnimationHandler, atexit_AnimationEventHandlers_InitSDM_registerEndSummonAnimationHandler);
     RegisterHandler<0x100000u>(
         S7_AnimationEventHandlers, registerPickNewIdleHandler, "PickNewIdleHandler",
-        AutoRegisterFactory_vftable_208, AutoRegisterCreator_vftable_147, atexit_AnimationEventHandlers_InitSDM_registerPickNewIdleHandler);
+        AutoRegisterFactory_vftable_PickNewIdleHandler, AutoRegisterCreator_vftable_PickNewIdleHandler, atexit_AnimationEventHandlers_InitSDM_registerPickNewIdleHandler);
     RegisterHandler<0x200000u>(
         S7_AnimationEventHandlers, registerDeathStopHandler, "DeathStopHandler",
-        AutoRegisterFactory_vftable_209, AutoRegisterCreator_vftable_148, atexit_AnimationEventHandlers_InitSDM_registerDeathStopHandler);
+        AutoRegisterFactory_vftable_DeathStopHandler, AutoRegisterCreator_vftable_DeathStopHandler, atexit_AnimationEventHandlers_InitSDM_registerDeathStopHandler);
     RegisterHandler<0x400000u>(
         S7_AnimationEventHandlers, registerActionActivateDoneHandler, "ActionActivateDoneHandler",
-        AutoRegisterFactory_vftable_210, AutoRegisterCreator_vftable_149, atexit_AnimationEventHandlers_InitSDM_registerActionActivateDoneHandler);
+        AutoRegisterFactory_vftable_ActionActivateDoneHandler, AutoRegisterCreator_vftable_ActionActivateDoneHandler, atexit_AnimationEventHandlers_InitSDM_registerActionActivateDoneHandler);
     RegisterHandler<0x800000u>(
         S7_AnimationEventHandlers, registerStopMountCameraHandler, "StopHorseCameraHandler",
-        AutoRegisterFactory_vftable_211, AutoRegisterCreator_vftable_150, atexit_AnimationEventHandlers_InitSDM_registerStopMountCameraHandler);
+        AutoRegisterFactory_vftable_StopMountCameraHandler, AutoRegisterCreator_vftable_StopMountCameraHandler, atexit_AnimationEventHandlers_InitSDM_registerStopMountCameraHandler);
     RegisterHandler<0x1000000u>(
         S7_AnimationEventHandlers, registerKillMoveStartHandler, "KillMoveStartHandler",
-        AutoRegisterFactory_vftable_212, AutoRegisterCreator_vftable_151, atexit_AnimationEventHandlers_InitSDM_registerKillMoveStartHandler);
+        AutoRegisterFactory_vftable_KillMoveStartHandler, AutoRegisterCreator_vftable_KillMoveStartHandler, atexit_AnimationEventHandlers_InitSDM_registerKillMoveStartHandler);
     RegisterHandler<0x2000000u>(
         S7_AnimationEventHandlers, registerKillMoveEndHandler, "KillMoveEndHandler",
-        AutoRegisterFactory_vftable_213, AutoRegisterCreator_vftable_152, atexit_AnimationEventHandlers_InitSDM_registerKillMoveEndHandler);
+        AutoRegisterFactory_vftable_KillMoveEndHandler, AutoRegisterCreator_vftable_KillMoveEndHandler, atexit_AnimationEventHandlers_InitSDM_registerKillMoveEndHandler);
     RegisterHandler<0x4000000u>(
         S7_AnimationEventHandlers, registerPairedStopHandler, "PairedStopHandler",
-        AutoRegisterFactory_vftable_214, AutoRegisterCreator_vftable_153, atexit_AnimationEventHandlers_InitSDM_registerPairedStopHandler);
+        AutoRegisterFactory_vftable_PairedStopHandler, AutoRegisterCreator_vftable_PairedStopHandler, atexit_AnimationEventHandlers_InitSDM_registerPairedStopHandler);
     RegisterHandler<0x8000000u>(
         S7_AnimationEventHandlers, registerCameraShakeHandler, "CameraShakeHandler",
-        AutoRegisterFactory_vftable_215, AutoRegisterCreator_vftable_154, atexit_AnimationEventHandlers_InitSDM_registerCameraShakeHandler);
+        AutoRegisterFactory_vftable_CameraShakeHandler, AutoRegisterCreator_vftable_CameraShakeHandler, atexit_AnimationEventHandlers_InitSDM_registerCameraShakeHandler);
     RegisterHandler<0x10000000u>(
         S7_AnimationEventHandlers, registerDeathEmoteHandler, "DeathEmoteHandler",
-        AutoRegisterFactory_vftable_216, AutoRegisterCreator_vftable_155, atexit_AnimationEventHandlers_InitSDM_registerDeathEmoteHandler);
+        AutoRegisterFactory_vftable_DeathEmoteHandler, AutoRegisterCreator_vftable_DeathEmoteHandler, atexit_AnimationEventHandlers_InitSDM_registerDeathEmoteHandler);
     RegisterHandler<0x20000000u>(
         S7_AnimationEventHandlers, registerMotionDrivenHandler, "MotionDrivenHandler",
-        AutoRegisterFactory_vftable_217, AutoRegisterCreator_vftable_156, atexit_AnimationEventHandlers_InitSDM_registerMotionDrivenHandler);
+        AutoRegisterFactory_vftable_MotionDrivenHandler, AutoRegisterCreator_vftable_MotionDrivenHandler, atexit_AnimationEventHandlers_InitSDM_registerMotionDrivenHandler);
     RegisterHandler<0x40000000u>(
         S7_AnimationEventHandlers, registerAnimationDrivenHandler, "AnimationDrivenHandler",
-        AutoRegisterFactory_vftable_218, AutoRegisterCreator_vftable_157, atexit_AnimationEventHandlers_InitSDM_registerAnimationDrivenHandler);
+        AutoRegisterFactory_vftable_AnimationDrivenHandler, AutoRegisterCreator_vftable_AnimationDrivenHandler, atexit_AnimationEventHandlers_InitSDM_registerAnimationDrivenHandler);
     RegisterHandler<0x80000000u>(
         S7_AnimationEventHandlers, registerAllowRotationHandler, "AllowRotationHandler",
-        AutoRegisterFactory_vftable_219, AutoRegisterCreator_vftable_158, atexit_AnimationEventHandlers_InitSDM_registerAllowRotationHandler);
+        AutoRegisterFactory_vftable_AllowRotationHandler, AutoRegisterCreator_vftable_AllowRotationHandler, atexit_AnimationEventHandlers_InitSDM_registerAllowRotationHandler);
     RegisterHandler<0x1u>(
         S8_AnimationEventHandlers, registerAddRagdollHandler, "AddRagdollHandler",
-        AutoRegisterFactory_vftable_220, AutoRegisterCreator_vftable_159, atexit_AnimationEventHandlers_InitSDM_registerAddRagdollHandler);
+        AutoRegisterFactory_vftable_AddRagdollHandler, AutoRegisterCreator_vftable_AddRagdollHandler, atexit_AnimationEventHandlers_InitSDM_registerAddRagdollHandler);
     RegisterHandler<0x2u>(
         S8_AnimationEventHandlers, registerRemRagdollHandler, "RemoveRagdollHandler",
-        AutoRegisterFactory_vftable_221, AutoRegisterCreator_vftable_160, atexit_AnimationEventHandlers_InitSDM_registerRemRagdollHandler);
+        AutoRegisterFactory_vftable_RemoveRagdollHandler, AutoRegisterCreator_vftable_RemoveRagdollHandler, atexit_AnimationEventHandlers_InitSDM_registerRemRagdollHandler);
     RegisterHandler<0x4u>(
         S8_AnimationEventHandlers, registerRemCharConHandler, "RemoveCharacterControllerHandler",
-        AutoRegisterFactory_vftable_222, AutoRegisterCreator_vftable_161, atexit_AnimationEventHandlers_InitSDM_registerRemCharConHandler);
+        AutoRegisterFactory_vftable_RagdollStartHandler, AutoRegisterCreator_vftable_RagdollStartHandler, atexit_AnimationEventHandlers_InitSDM_registerRemCharConHandler);
     RegisterHandler<0x8u>(
         S8_AnimationEventHandlers, registerGetUpStartHandler, "GetUpStartHandler",
-        AutoRegisterFactory_vftable_223, AutoRegisterCreator_vftable_162, atexit_AnimationEventHandlers_InitSDM_registerGetUpStartHandler);
+        AutoRegisterFactory_vftable_GetUpStartHandler, AutoRegisterCreator_vftable_GetUpStartHandler, atexit_AnimationEventHandlers_InitSDM_registerGetUpStartHandler);
     RegisterHandler<0x10u>(
         S8_AnimationEventHandlers, registerGetUpEndHandler, "GetUpEndHandler",
-        AutoRegisterFactory_vftable_224, AutoRegisterCreator_vftable_163, atexit_AnimationEventHandlers_InitSDM_registerGetUpEndHandler);
+        AutoRegisterFactory_vftable_GetUpEndHandler, AutoRegisterCreator_vftable_GetUpEndHandler, atexit_AnimationEventHandlers_InitSDM_registerGetUpEndHandler);
     RegisterHandler<0x20u>(
         S8_AnimationEventHandlers, registerRagdollAndGetUpHandler, "RagdollAndGetUpHandler",
-        AutoRegisterFactory_vftable_225, AutoRegisterCreator_vftable_164, atexit_AnimationEventHandlers_InitSDM_registerRagdollAndGetUpHandler);
+        AutoRegisterFactory_vftable_RagdollAndGetUpHandler, AutoRegisterCreator_vftable_RagdollAndGetUpHandler, atexit_AnimationEventHandlers_InitSDM_registerRagdollAndGetUpHandler);
     RegisterHandler<0x40u>(
         S8_AnimationEventHandlers, registerMountDismountEndHandler, "MountDismountEndHandler",
-        AutoRegisterFactory_vftable_226, AutoRegisterCreator_vftable_165, atexit_AnimationEventHandlers_InitSDM_registerMountDismountEndHandler);
+        AutoRegisterFactory_vftable_MountDismountEndHandler, AutoRegisterCreator_vftable_MountDismountEndHandler, atexit_AnimationEventHandlers_InitSDM_registerMountDismountEndHandler);
     RegisterHandler<0x80u>(
         S8_AnimationEventHandlers, registerEnableCharacterBumperHandler, "EnableCharacterBumperHandler",
-        AutoRegisterFactory_vftable_227, AutoRegisterCreator_vftable_166, atexit_AnimationEventHandlers_InitSDM_registerEnableCharacterBumperHandler);
+        AutoRegisterFactory_vftable_EnableCharacterBumperHandler, AutoRegisterCreator_vftable_EnableCharacterBumperHandler, atexit_AnimationEventHandlers_InitSDM_registerEnableCharacterBumperHandler);
     RegisterHandler<0x100u>(
         S8_AnimationEventHandlers, registerDisableCharacterBumperHandler, "DisableCharacterBumperHandler",
-        AutoRegisterFactory_vftable_228, AutoRegisterCreator_vftable_167, atexit_AnimationEventHandlers_InitSDM_registerDisableCharacterBumperHandler);
+        AutoRegisterFactory_vftable_DisableCharacterBumperHandler, AutoRegisterCreator_vftable_DisableCharacterBumperHandler, atexit_AnimationEventHandlers_InitSDM_registerDisableCharacterBumperHandler);
     RegisterHandler<0x200u>(
         S8_AnimationEventHandlers, registerEnableCollisionHandler, "EnableCollisionHandler",
-        AutoRegisterFactory_vftable_229, AutoRegisterCreator_vftable_168, atexit_AnimationEventHandlers_InitSDM_registerEnableCollisionHandler);
+        AutoRegisterFactory_vftable_EnableCollisionHandler, AutoRegisterCreator_vftable_EnableCollisionHandler, atexit_AnimationEventHandlers_InitSDM_registerEnableCollisionHandler);
     RegisterHandler<0x400u>(
         S8_AnimationEventHandlers, registerDisableCollisionHandler, "DisableCollisionHandler",
-        AutoRegisterFactory_vftable_230, AutoRegisterCreator_vftable_169, atexit_AnimationEventHandlers_InitSDM_registerDisableCollisionHandler);
+        AutoRegisterFactory_vftable_DisableCollisionHandler, AutoRegisterCreator_vftable_DisableCollisionHandler, atexit_AnimationEventHandlers_InitSDM_registerDisableCollisionHandler);
     RegisterHandler<0x800u>(
         S8_AnimationEventHandlers, registerStartFloatingHandler, "StartFloatingHandler",
-        AutoRegisterFactory_vftable_231, AutoRegisterCreator_vftable_170, atexit_AnimationEventHandlers_InitSDM_registerStartFloatingHandler);
+        AutoRegisterFactory_vftable_StartFloatingHandler, AutoRegisterCreator_vftable_StartFloatingHandler, atexit_AnimationEventHandlers_InitSDM_registerStartFloatingHandler);
     RegisterHandler<0x1000u>(
         S8_AnimationEventHandlers, registerStopFloatingHandler, "StopFloatingHandler",
-        AutoRegisterFactory_vftable_232, AutoRegisterCreator_vftable_171, atexit_AnimationEventHandlers_InitSDM_registerStopFloatingHandler);
+        AutoRegisterFactory_vftable_StopFloatingHandler, AutoRegisterCreator_vftable_StopFloatingHandler, atexit_AnimationEventHandlers_InitSDM_registerStopFloatingHandler);
     RegisterHandler<0x2000u>(
         S8_AnimationEventHandlers, registerAnimationObjectLoadHandler, "AnimationObjectLoadHandler",
-        AutoRegisterFactory_vftable_233, AutoRegisterCreator_vftable_172, atexit_AnimationEventHandlers_InitSDM_registerAnimationObjectLoadHandler);
+        AutoRegisterFactory_vftable_AnimationObjectLoadHandler, AutoRegisterCreator_vftable_AnimationObjectLoadHandler, atexit_AnimationEventHandlers_InitSDM_registerAnimationObjectLoadHandler);
     RegisterHandler<0x4000u>(
         S8_AnimationEventHandlers, registerAnimationObjectDrawHandler, "AnimationObjectDrawHandler",
-        AutoRegisterFactory_vftable_234, AutoRegisterCreator_vftable_173, atexit_AnimationEventHandlers_InitSDM_registerAnimationObjectDrawHandler);
+        AutoRegisterFactory_vftable_AnimationObjectDrawHandler, AutoRegisterCreator_vftable_AnimationObjectDrawHandler, atexit_AnimationEventHandlers_InitSDM_registerAnimationObjectDrawHandler);
     RegisterHandler<0x8000u>(
         S8_AnimationEventHandlers, registerEnableCharacterPitchHandlerr, "EnableCharacterPitchHandler",
-        AutoRegisterFactory_vftable_235, AutoRegisterCreator_vftable_174, atexit_AnimationEventHandlers_InitSDM_registerEnableCharacterPitchHandlerr);
+        AutoRegisterFactory_vftable_EnableCharacterPitchHandler, AutoRegisterCreator_vftable_EnableCharacterPitchHandler, atexit_AnimationEventHandlers_InitSDM_registerEnableCharacterPitchHandlerr);
     RegisterHandler<0x10000u>(
         S8_AnimationEventHandlers, registerDisableCharacterPitchHandlerr, "DisableCharacterPitchHandler",
-        AutoRegisterFactory_vftable_236, AutoRegisterCreator_vftable_175, atexit_AnimationEventHandlers_InitSDM_registerDisableCharacterPitchHandlerr);
+        AutoRegisterFactory_vftable_DisableCharacterPitchHandler, AutoRegisterCreator_vftable_DisableCharacterPitchHandler, atexit_AnimationEventHandlers_InitSDM_registerDisableCharacterPitchHandlerr);
     RegisterHandler<0x20000u>(
         S8_AnimationEventHandlers, registerJumpHandler, "JumpAnimEventHandler",
-        AutoRegisterFactory_vftable_237, AutoRegisterCreator_vftable_176, atexit_AnimationEventHandlers_InitSDM_registerJumpHandler);
+        AutoRegisterFactory_vftable_JumpAnimEventHandler, AutoRegisterCreator_vftable_JumpAnimEventHandler, atexit_AnimationEventHandlers_InitSDM_registerJumpHandler);
     RegisterHandler<0x40000u>(
         S8_AnimationEventHandlers, registerIdleDialogueEnterHandler, "IdleDialogueEnterHandler",
-        AutoRegisterFactory_vftable_238, AutoRegisterCreator_vftable_177, atexit_AnimationEventHandlers_InitSDM_registerIdleDialogueEnterHandler);
+        AutoRegisterFactory_vftable_IdleDialogueEnterHandler, AutoRegisterCreator_vftable_IdleDialogueEnterHandler, atexit_AnimationEventHandlers_InitSDM_registerIdleDialogueEnterHandler);
     RegisterHandler<0x80000u>(
         S8_AnimationEventHandlers, registerDialogueExitHandler, "IdleDialogueExitHandler",
-        AutoRegisterFactory_vftable_239, AutoRegisterCreator_vftable_178, atexit_AnimationEventHandlers_InitSDM_registerDialogueExitHandler);
+        AutoRegisterFactory_vftable_IdleDialogueExitHandler, AutoRegisterCreator_vftable_IdleDialogueExitHandler, atexit_AnimationEventHandlers_InitSDM_registerDialogueExitHandler);
     RegisterHandler<0x100000u>(
         S8_AnimationEventHandlers, registerAnimatedCameraStartHandler, "AnimatedCameraStartHandler",
-        AutoRegisterFactory_vftable_240, AutoRegisterCreator_vftable_179, atexit_AnimationEventHandlers_InitSDM_registerAnimatedCameraStartHandler);
+        AutoRegisterFactory_vftable_AnimatedCameraStartHandler, AutoRegisterCreator_vftable_AnimatedCameraStartHandler, atexit_AnimationEventHandlers_InitSDM_registerAnimatedCameraStartHandler);
     RegisterHandler<0x200000u>(
         S8_AnimationEventHandlers, registerAnimatedCameraDeltaStartHandler, "AnimatedCameraDeltaStartHandler",
-        AutoRegisterFactory_vftable_241, AutoRegisterCreator_vftable_180, atexit_AnimationEventHandlers_InitSDM_registerAnimatedCameraDeltaStartHandler);
+        AutoRegisterFactory_vftable_AnimatedCameraDeltaStartHandler, AutoRegisterCreator_vftable_AnimatedCameraDeltaStartHandler, atexit_AnimationEventHandlers_InitSDM_registerAnimatedCameraDeltaStartHandler);
     RegisterHandler<0x400000u>(
         S8_AnimationEventHandlers, registerAnimatedCameraEndHandler, "AnimatedCameraEndHandler",
-        AutoRegisterFactory_vftable_242, AutoRegisterCreator_vftable_181, atexit_AnimationEventHandlers_InitSDM_registerAnimatedCameraEndHandler);
+        AutoRegisterFactory_vftable_AnimatedCameraEndHandler, AutoRegisterCreator_vftable_AnimatedCameraEndHandler, atexit_AnimationEventHandlers_InitSDM_registerAnimatedCameraEndHandler);
     RegisterHandler<0x800000u>(
         S8_AnimationEventHandlers, registerNPCAttachHandler, "NPCAttachHandler",
-        AutoRegisterFactory_vftable_243, AutoRegisterCreator_vftable_182, atexit_AnimationEventHandlers_InitSDM_registerNPCAttachHandler);
+        AutoRegisterFactory_vftable_NPCAttachHandler, AutoRegisterCreator_vftable_NPCAttachHandler, atexit_AnimationEventHandlers_InitSDM_registerNPCAttachHandler);
     RegisterHandler<0x1000000u>(
         S8_AnimationEventHandlers, registerNPCDetachHandler, "NPCDetachHandler",
-        AutoRegisterFactory_vftable_244, AutoRegisterCreator_vftable_183, atexit_AnimationEventHandlers_InitSDM_registerNPCDetachHandler);
+        AutoRegisterFactory_vftable_NPCDetachHandler, AutoRegisterCreator_vftable_NPCDetachHandler, atexit_AnimationEventHandlers_InitSDM_registerNPCDetachHandler);
     RegisterHandler<0x2000000u>(
         S8_AnimationEventHandlers, registerPitchOverrideStartHandler, "PitchOverrideStartHandler",
-        AutoRegisterFactory_vftable_245, AutoRegisterCreator_vftable_184, atexit_AnimationEventHandlers_InitSDM_registerPitchOverrideStartHandler);
+        AutoRegisterFactory_vftable_PitchOverrideStartHandler, AutoRegisterCreator_vftable_PitchOverrideStartHandler, atexit_AnimationEventHandlers_InitSDM_registerPitchOverrideStartHandler);
     RegisterHandler<0x4000000u>(
         S8_AnimationEventHandlers, registerPitchOverrideEndHandler, "PitchOverrideEndHandler",
-        AutoRegisterFactory_vftable_246, AutoRegisterCreator_vftable_185, atexit_AnimationEventHandlers_InitSDM_registerPitchOverrideEndHandler);
+        AutoRegisterFactory_vftable_PitchOverrideEndHandler, AutoRegisterCreator_vftable_PitchOverrideEndHandler, atexit_AnimationEventHandlers_InitSDM_registerPitchOverrideEndHandler);
     RegisterHandler<0x8000000u>(
         S8_AnimationEventHandlers, registerZeroPitchHandler, "ZeroPitchHandler",
-        AutoRegisterFactory_vftable_247, AutoRegisterCreator_vftable_186, atexit_AnimationEventHandlers_InitSDM_registerZeroPitchHandler);
+        AutoRegisterFactory_vftable_ZeroPitchHandler, AutoRegisterCreator_vftable_ZeroPitchHandler, atexit_AnimationEventHandlers_InitSDM_registerZeroPitchHandler);
     RegisterHandler<0x10000000u>(
-        S8_AnimationEventHandlers, weaponFireHandler_AnimationEventHandlers, "WeaponFireHandler",
-        AutoRegisterFactory_vftable_248, AutoRegisterCreator_vftable_187, atexit_AnimationEventHandlers_InitSDM_weaponFireHandler);
+        S8_AnimationEventHandlers, weaponFireHandler, "WeaponFireHandler",
+        AutoRegisterFactory_vftable_WeaponFireHandler, AutoRegisterCreator_vftable_WeaponFireHandler, atexit_AnimationEventHandlers_InitSDM_weaponFireHandler);
     RegisterHandler<0x20000000u>(
-        S8_AnimationEventHandlers, reloadStateChangeHandler_AnimationEventHandlers, "ReloadStateChangeHandler",
-        AutoRegisterFactory_vftable_249, AutoRegisterCreator_vftable_188, atexit_AnimationEventHandlers_InitSDM_reloadStateChangeHandler);
+        S8_AnimationEventHandlers, reloadStateChangeHandler, "ReloadStateChangeHandler",
+        AutoRegisterFactory_vftable_ReloadStateChangeHandler, AutoRegisterCreator_vftable_ReloadStateChangeHandler, atexit_AnimationEventHandlers_InitSDM_reloadStateChangeHandler);
     RegisterHandler<0x40000000u>(
-        S8_AnimationEventHandlers, reloadCompleteHandler_AnimationEventHandlers, "ReloadCompleteHandler",
-        AutoRegisterFactory_vftable_250, AutoRegisterCreator_vftable_189, atexit_AnimationEventHandlers_InitSDM_reloadCompleteHandler);
+        S8_AnimationEventHandlers, reloadCompleteHandler, "ReloadCompleteHandler",
+        AutoRegisterFactory_vftable_ReloadCompleteHandler, AutoRegisterCreator_vftable_ReloadCompleteHandler, atexit_AnimationEventHandlers_InitSDM_reloadCompleteHandler);
     RegisterHandler<0x80000000u>(
-        S8_AnimationEventHandlers, sightedStateChangeHandler_AnimationEventHandlers, "SightedStateChangeHandler",
-        AutoRegisterFactory_vftable_251, AutoRegisterCreator_vftable_190, atexit_AnimationEventHandlers_InitSDM_sightedStateChangeHandler);
+        S8_AnimationEventHandlers, sightedStateChangeHandler, "SightedStateChangeHandler",
+        AutoRegisterFactory_vftable_SightedStateChangeHandler, AutoRegisterCreator_vftable_SightedStateChangeHandler, atexit_AnimationEventHandlers_InitSDM_sightedStateChangeHandler);
     RegisterHandler<0x1u>(
-        S9_AnimationEventHandlers, PlayerSightedStateChangeHandler_AnimationEventHandlers, "PlayerSightedStateChangeHandler",
-        AutoRegisterFactory_vftable_252, AutoRegisterCreator_vftable_191, atexit_AnimationEventHandlers_InitSDM_PlayerSightedStateChangeHandler);
+        S9_AnimationEventHandlers, PlayerSightedStateChangeHandler, "PlayerSightedStateChangeHandler",
+        AutoRegisterFactory_vftable_PlayerSightedStateChangeHandler, AutoRegisterCreator_vftable_PlayerSightedStateChangeHandler, atexit_AnimationEventHandlers_InitSDM_PlayerSightedStateChangeHandler);
     RegisterHandler<0x2u>(
-        S9_AnimationEventHandlers, attackStateChangeHandler_AnimationEventHandlers, "AttackStateHandler",
-        AutoRegisterFactory_vftable_253, AutoRegisterCreator_vftable_192, atexit_AnimationEventHandlers_InitSDM_attackStateChangeHandler);
+        S9_AnimationEventHandlers, attackStateChangeHandler, "AttackStateHandler",
+        AutoRegisterFactory_vftable_AttackStateChangeHandler, AutoRegisterCreator_vftable_AttackStateChangeHandler, atexit_AnimationEventHandlers_InitSDM_attackStateChangeHandler);
     RegisterHandler<0x4u>(
-        S9_AnimationEventHandlers, attackStateChangeHandler0_AnimationEventHandlers, "AttackStateHandler0",
-        AutoRegisterFactory_vftable_254, AutoRegisterCreator_vftable_193, atexit_AnimationEventHandlers_InitSDM_attackStateChangeHandler0);
+        S9_AnimationEventHandlers, attackStateChangeHandler0, "AttackStateHandler0",
+        AutoRegisterFactory_vftable_AttackStateChangeHandler0, AutoRegisterCreator_vftable_AttackStateChangeHandler0, atexit_AnimationEventHandlers_InitSDM_attackStateChangeHandler0);
     RegisterHandler<0x8u>(
-        S9_AnimationEventHandlers, attackStateChangeHandler1_AnimationEventHandlers, "AttackStateHandler1",
-        AutoRegisterFactory_vftable_255, AutoRegisterCreator_vftable_194, atexit_AnimationEventHandlers_InitSDM_attackStateChangeHandler1);
+        S9_AnimationEventHandlers, attackStateChangeHandler1, "AttackStateHandler1",
+        AutoRegisterFactory_vftable_AttackStateChangeHandler1, AutoRegisterCreator_vftable_AttackStateChangeHandler1, atexit_AnimationEventHandlers_InitSDM_attackStateChangeHandler1);
     RegisterHandler<0x10u>(
-        S9_AnimationEventHandlers, attackStateChangeHandler2_AnimationEventHandlers, "AttackStateHandler2",
-        AutoRegisterFactory_vftable_256, AutoRegisterCreator_vftable_195, atexit_AnimationEventHandlers_InitSDM_attackStateChangeHandler2);
-    RegisterHandler<0x20u, AutoRegisterCreator_ctor_AnimationEventHandlers_3>(
-        S9_AnimationEventHandlers, attackStateChangeHandler3_AnimationEventHandlers, "AttackStateHandler3", atexit_AnimationEventHandlers_InitSDM_attackStateChangeHandler3);
-    RegisterHandler<0x40u, AutoRegisterCreator_ctor_AnimationEventHandlers_4>(
-        S9_AnimationEventHandlers, attackStateChangeHandler4_AnimationEventHandlers, "AttackStateHandler4", atexit_AnimationEventHandlers_InitSDM_attackStateChangeHandler4);
-    RegisterHandler<0x80u, AutoRegisterCreator_ctor_AnimationEventHandlers_38>(
-        S9_AnimationEventHandlers, relaxedStateChangeHandler_AnimationEventHandlers, "RelaxedStateChangeHandler", atexit_AnimationEventHandlers_InitSDM_relaxedStateChangeHandler);
-    RegisterHandler<0x100u, AutoRegisterCreator_ctor_AnimationEventHandlers>(
-        S9_AnimationEventHandlers, alertStateChangeHandler_AnimationEventHandlers, "AlertStateChangeHandler", atexit_AnimationEventHandlers_InitSDM_alertStateChangeHandler);
-    RegisterHandler<0x200u, AutoRegisterCreator_ctor_AnimationEventHandlers_36>(
-        S9_AnimationEventHandlers, readyStateChangeHandler_AnimationEventHandlers, "ReadyStateChangeHandler", atexit_AnimationEventHandlers_InitSDM_readyStateChangeHandler);
-    RegisterHandler<0x400u, AutoRegisterCreator_ctor_AnimationEventHandlers_21>(
-        S9_AnimationEventHandlers, gunDownStateChangeHandler_AnimationEventHandlers, "GunDownStateChangeHandler", atexit_AnimationEventHandlers_InitSDM_gunDownStateChangeHandler);
-    RegisterHandler<0x800u, AutoRegisterCreator_ctor_AnimationEventHandlers_40>(
-        S9_AnimationEventHandlers, sneakStateChangeHandler_AnimationEventHandlers, "SneakStateChangeHandler", atexit_AnimationEventHandlers_InitSDM_sneakStateChangeHandler);
-    RegisterHandler<0x1000u, AutoRegisterCreator_ctor_AnimationEventHandlers_34>(
-        S9_AnimationEventHandlers, playerSneakStateChangeHandler_AnimationEventHandlers, "PlayerSneakStateChangeHandler", atexit_AnimationEventHandlers_InitSDM_playerSneakStateChangeHandler);
-    RegisterHandler<0x2000u, AutoRegisterCreator_ctor_AnimationEventHandlers_28>(
+        S9_AnimationEventHandlers, attackStateChangeHandler2, "AttackStateHandler2",
+        AutoRegisterFactory_vftable_AttackStateChangeHandler2, AutoRegisterCreator_vftable_AttackStateChangeHandler2, atexit_AnimationEventHandlers_InitSDM_attackStateChangeHandler2);
+    RegisterHandler<0x20u, AutoRegisterCreator_ctor_AttackStateChangeHandler3>(
+        S9_AnimationEventHandlers, attackStateChangeHandler3, "AttackStateHandler3", atexit_AnimationEventHandlers_InitSDM_attackStateChangeHandler3);
+    RegisterHandler<0x40u, AutoRegisterCreator_ctor_AttackStateChangeHandler4>(
+        S9_AnimationEventHandlers, attackStateChangeHandler4, "AttackStateHandler4", atexit_AnimationEventHandlers_InitSDM_attackStateChangeHandler4);
+    RegisterHandler<0x80u, AutoRegisterCreator_ctor_RelaxedStateChangeHandler>(
+        S9_AnimationEventHandlers, relaxedStateChangeHandler, "RelaxedStateChangeHandler", atexit_AnimationEventHandlers_InitSDM_relaxedStateChangeHandler);
+    RegisterHandler<0x100u, AutoRegisterCreator_ctor_AlertStateChangeHandler>(
+        S9_AnimationEventHandlers, alertStateChangeHandler, "AlertStateChangeHandler", atexit_AnimationEventHandlers_InitSDM_alertStateChangeHandler);
+    RegisterHandler<0x200u, AutoRegisterCreator_ctor_ReadyStateChangeHandler>(
+        S9_AnimationEventHandlers, readyStateChangeHandler, "ReadyStateChangeHandler", atexit_AnimationEventHandlers_InitSDM_readyStateChangeHandler);
+    RegisterHandler<0x400u, AutoRegisterCreator_ctor_GunDownStateChangeHandler>(
+        S9_AnimationEventHandlers, gunDownStateChangeHandler, "GunDownStateChangeHandler", atexit_AnimationEventHandlers_InitSDM_gunDownStateChangeHandler);
+    RegisterHandler<0x800u, AutoRegisterCreator_ctor_SneakStateChangeHandler>(
+        S9_AnimationEventHandlers, sneakStateChangeHandler, "SneakStateChangeHandler", atexit_AnimationEventHandlers_InitSDM_sneakStateChangeHandler);
+    RegisterHandler<0x1000u, AutoRegisterCreator_ctor_PlayerSneakStateChangeHandler>(
+        S9_AnimationEventHandlers, playerSneakStateChangeHandler, "PlayerSneakStateChangeHandler", atexit_AnimationEventHandlers_InitSDM_playerSneakStateChangeHandler);
+    RegisterHandler<0x2000u, AutoRegisterCreator_ctor_LoopingActivateHandler>(
         S9_AnimationEventHandlers, registerLoopingActivateHandler, "LoopingActivateHandler", atexit_AnimationEventHandlers_InitSDM_registerLoopingActivateHandler);
-    RegisterHandler<0x4000u, AutoRegisterCreator_ctor_AnimationEventHandlers_37>(
+    RegisterHandler<0x4000u, AutoRegisterCreator_ctor_ReevaluateGraphStateHandler>(
         S9_AnimationEventHandlers, registerReevaluateGraphStateHandler, "ReevaluateGraphStateHandler", atexit_AnimationEventHandlers_InitSDM_registerReevaluateGraphStateHandler);
-    RegisterHandler<0x8000u, AutoRegisterCreator_ctor_AnimationEventHandlers_45>(
+    RegisterHandler<0x8000u, AutoRegisterCreator_ctor_UncullBoneHandler>(
         S9_AnimationEventHandlers, registerUncullBoneHandler, "UncullBoneHandler", atexit_AnimationEventHandlers_InitSDM_registerUncullBoneHandler);
-    RegisterHandler<0x10000u, AutoRegisterCreator_ctor_AnimationEventHandlers_12>(
+    RegisterHandler<0x10000u, AutoRegisterCreator_ctor_CullFurnitureBoneHandler>(
         S9_AnimationEventHandlers, registerCullFurnitureBoneHandler, "CullFurnitureBoneHandler", atexit_AnimationEventHandlers_InitSDM_registerCullFurnitureBoneHandler);
-    RegisterHandler<0x20000u, AutoRegisterCreator_ctor_AnimationEventHandlers_46>(
+    RegisterHandler<0x20000u, AutoRegisterCreator_ctor_UncullFurnitureBoneHandler>(
         S9_AnimationEventHandlers, registerUncullFurnitureBoneHandler, "UncullFurnitureBoneHandler", atexit_AnimationEventHandlers_InitSDM_registerUncullFurnitureBoneHandler);
-    RegisterHandler<0x40000u, AutoRegisterCreator_ctor_AnimationEventHandlers_13>(
+    RegisterHandler<0x40000u, AutoRegisterCreator_ctor_CullWeaponsHandler>(
         S9_AnimationEventHandlers, registerCullWeaponsHandler, "CullWeaponsHandler", atexit_AnimationEventHandlers_InitSDM_registerCullWeaponsHandler);
-    RegisterHandler<0x80000u, AutoRegisterCreator_ctor_AnimationEventHandlers_47>(
+    RegisterHandler<0x80000u, AutoRegisterCreator_ctor_UncullWeaponsHandler>(
         S9_AnimationEventHandlers, registerUncullWeaponsHandler, "UncullWeaponsHandler", atexit_AnimationEventHandlers_InitSDM_registerUncullWeaponsHandler);
-    RegisterHandler<0x100000u, AutoRegisterCreator_ctor_AnimationEventHandlers_23>(
+    RegisterHandler<0x100000u, AutoRegisterCreator_ctor_HeadTrackingRotationOnHandler>(
         S9_AnimationEventHandlers, registerHeadTrackingRotationOnHandler, "HeadTrackingRotationOnHandler", atexit_AnimationEventHandlers_InitSDM_registerHeadTrackingRotationOnHandler);
-    RegisterHandler<0x200000u, AutoRegisterCreator_ctor_AnimationEventHandlers_22>(
+    RegisterHandler<0x200000u, AutoRegisterCreator_ctor_HeadTrackingRotationOffHandler>(
         S9_AnimationEventHandlers, registerHeadTrackingRotationOffHandler, "HeadTrackingRotationOffHandler", atexit_AnimationEventHandlers_InitSDM_registerHeadTrackingRotationOffHandler);
-    RegisterHandler<0x400000u, AutoRegisterCreator_ctor_AnimationEventHandlers_25>(
+    RegisterHandler<0x400000u, AutoRegisterCreator_ctor_IdleFlavorHandler>(
         S9_AnimationEventHandlers, registerIdleFlavorHandler, "IdleFlavorHandler", atexit_AnimationEventHandlers_InitSDM_registerIdleFlavorHandler);
-    RegisterHandler<0x800000u, AutoRegisterCreator_ctor_AnimationEventHandlers_31>(
+    RegisterHandler<0x800000u, AutoRegisterCreator_ctor_PerformActivationHandler>(
         S9_AnimationEventHandlers, registerPerformActivationHandler, "PerformActivationHandler", atexit_AnimationEventHandlers_InitSDM_registerPerformActivationHandler);
-    RegisterHandler<0x1000000u, AutoRegisterCreator_ctor_AnimationEventHandlers_2>(
+    RegisterHandler<0x1000000u, AutoRegisterCreator_ctor_AttachReferenceHandler>(
         S9_AnimationEventHandlers, registerAttachReferenceHandler, "AttachReferenceHandler", atexit_AnimationEventHandlers_InitSDM_registerAttachReferenceHandler);
-    RegisterHandler<0x2000000u, AutoRegisterCreator_ctor_AnimationEventHandlers_32>(
+    RegisterHandler<0x2000000u, AutoRegisterCreator_ctor_PipboyBootSequenceHandler>(
         S9_AnimationEventHandlers, registerPipboyBootSequenceHandler, "PipboyBootSequenceHandler", atexit_AnimationEventHandlers_InitSDM_registerPipboyBootSequenceHandler);
-    RegisterHandler<0x4000000u, AutoRegisterCreator_ctor_AnimationEventHandlers_24>(
+    RegisterHandler<0x4000000u, AutoRegisterCreator_ctor_HolotapeLoadedHandler>(
         S9_AnimationEventHandlers, registerHolotapeLoadedHandler, "HolotapeLoadedHandler", atexit_AnimationEventHandlers_InitSDM_registerHolotapeLoadedHandler);
-    RegisterHandler<0x8000000u, AutoRegisterCreator_ctor_AnimationEventHandlers_18>(
+    RegisterHandler<0x8000000u, AutoRegisterCreator_ctor_FaceEmotionalIdleHandler>(
         S9_AnimationEventHandlers, registerFaceEmotionalIdleHandler, "FaceEmotionalIdleHandler", atexit_AnimationEventHandlers_InitSDM_registerFaceEmotionalIdleHandler);
-    RegisterHandler<0x10000000u, AutoRegisterCreator_ctor_AnimationEventHandlers_50>(
+    RegisterHandler<0x10000000u, AutoRegisterCreator_ctor_UseStimpakHandler>(
         S9_AnimationEventHandlers, registerUseStimpakHandler, "UseStimpakHandler", atexit_AnimationEventHandlers_InitSDM_registerUseStimpakHandler);
-    RegisterHandler<0x20000000u, AutoRegisterCreator_ctor_AnimationEventHandlers_49>(
+    RegisterHandler<0x20000000u, AutoRegisterCreator_ctor_UseStealthBoyHandler>(
         S9_AnimationEventHandlers, registerUseStealthBoyHandler, "UseStealthBoyHandler", atexit_AnimationEventHandlers_InitSDM_registerUseStealthBoyHandler);
-    RegisterHandler<0x40000000u, AutoRegisterCreator_ctor_AnimationEventHandlers_6>(
+    RegisterHandler<0x40000000u, AutoRegisterCreator_ctor_AwakeSoundFadeHandler>(
         S9_AnimationEventHandlers, registerAwakeSoundFadeHandler, "AwakeSoundFadeHandler", atexit_AnimationEventHandlers_InitSDM_registerAwakeSoundFadeHandler);
-    RegisterHandler<0x80000000u, AutoRegisterCreator_ctor_AnimationEventHandlers_9>(
+    RegisterHandler<0x80000000u, AutoRegisterCreator_ctor_AwakeSoundStopHandler>(
         S9_AnimationEventHandlers, registerAwakeSoundStopHandler, "AwakeSoundStopHandler", atexit_AnimationEventHandlers_InitSDM_registerAwakeSoundStopHandler);
-    RegisterHandler<0x1u, AutoRegisterCreator_ctor_AnimationEventHandlers_7>(
+    RegisterHandler<0x1u, AutoRegisterCreator_ctor_AwakeSoundPauseHandler>(
         S10_AnimationEventHandlers, registerAwakeSoundPauseHandler, "AwakeSoundPauseHandler", atexit_AnimationEventHandlers_InitSDM_registerAwakeSoundPauseHandler);
-    RegisterHandler<0x2u, AutoRegisterCreator_ctor_AnimationEventHandlers_8>(
+    RegisterHandler<0x2u, AutoRegisterCreator_ctor_AwakeSoundResumeHandler>(
         S10_AnimationEventHandlers, registerAwakeSoundResumeHandler, "AwakeSoundResumeHandler", atexit_AnimationEventHandlers_InitSDM_registerAwakeSoundResumeHandler);
-    RegisterHandler<0x4u, AutoRegisterCreator_ctor_AnimationEventHandlers_29>(
+    RegisterHandler<0x4u, AutoRegisterCreator_ctor_PairedAttackDialogueHandler>(
         S10_AnimationEventHandlers, registerPairedAttackDialogueHandler, "PairedAttackDialogueHandler", atexit_AnimationEventHandlers_InitSDM_registerPairedAttackDialogueHandler);
-    RegisterHandler<0x8u, AutoRegisterCreator_ctor_AnimationEventHandlers_51>(
+    RegisterHandler<0x8u, AutoRegisterCreator_ctor_WeaponAttachHandler>(
         S10_AnimationEventHandlers, registerWeaponAttachHandler, "WeaponAttachHandler", atexit_AnimationEventHandlers_InitSDM_registerWeaponAttachHandler);
-    RegisterHandler<0x10u, AutoRegisterCreator_ctor_AnimationEventHandlers_52>(
+    RegisterHandler<0x10u, AutoRegisterCreator_ctor_WeaponDetachHandler>(
         S10_AnimationEventHandlers, registerWeaponDetachHandler, "WeaponDetachHandler", atexit_AnimationEventHandlers_InitSDM_registerWeaponDetachHandler);
-    RegisterHandler<0x20u, AutoRegisterCreator_ctor_AnimationEventHandlers_42>(
+    RegisterHandler<0x20u, AutoRegisterCreator_ctor_StartPCapVoiceHandler>(
         S10_AnimationEventHandlers, registerStartPCapVoiceHandler, "StartPCapVoiceHandler", atexit_AnimationEventHandlers_InitSDM_registerStartPCapVoiceHandler);
-    RegisterHandler<0x40u, AutoRegisterCreator_ctor_AnimationEventHandlers_16>(
+    RegisterHandler<0x40u, AutoRegisterCreator_ctor_EjectShellCasingHandler>(
         S10_AnimationEventHandlers, registerEjectShellCasingHandler, "EjectShellCasingHandler", atexit_AnimationEventHandlers_InitSDM_registerEjectShellCasingHandler);
-    RegisterHandler<0x80u, AutoRegisterCreator_ctor_AnimationEventHandlers_39>(
+    RegisterHandler<0x80u, AutoRegisterCreator_ctor_SandManKillHandler>(
         S10_AnimationEventHandlers, registerSandManKillHandler, "SandManKillHandler", atexit_AnimationEventHandlers_InitSDM_registerSandManKillHandler);
-    RegisterHandler<0x100u, AutoRegisterCreator_ctor_AnimationEventHandlers_26>(
+    RegisterHandler<0x100u, AutoRegisterCreator_ctor_KnockdownHandler>(
         S10_AnimationEventHandlers, registerKnockdownHandler, "KnockdownHandler", atexit_AnimationEventHandlers_InitSDM_registerKnockdownHandler);
-    RegisterHandler<0x200u, AutoRegisterCreator_ctor_AnimationEventHandlers_27>(
+    RegisterHandler<0x200u, AutoRegisterCreator_ctor_KnockdownTargetHandler>(
         S10_AnimationEventHandlers, registerKnockdownTargetHandler, "KnockdownTargetHandler", atexit_AnimationEventHandlers_InitSDM_registerKnockdownTargetHandler);
-    RegisterHandler<0x400u, AutoRegisterCreator_ctor_AnimationEventHandlers_43>(
+    RegisterHandler<0x400u, AutoRegisterCreator_ctor_SyncDeferDeathHandler>(
         S10_AnimationEventHandlers, registerSyncDeferDeathHandler, "SyncDeferDeathHandler", atexit_AnimationEventHandlers_InitSDM_registerSyncDeferDeathHandler);
-    RegisterHandler<0x800u, AutoRegisterCreator_ctor_AnimationEventHandlers_44>(
+    RegisterHandler<0x800u, AutoRegisterCreator_ctor_SyncEarlyExitHandler>(
         S10_AnimationEventHandlers, registerSyncEarlyExitHandler, "SyncEarlyExitHandler", atexit_AnimationEventHandlers_InitSDM_registerSyncEarlyExitHandler);
-    RegisterHandler<0x1000u, AutoRegisterCreator_ctor_AnimationEventHandlers_15>(
+    RegisterHandler<0x1000u, AutoRegisterCreator_ctor_DoNotInterruptAnimationHandler>(
         S10_AnimationEventHandlers, registerDoNotInterruptAnimationHandler, "DoNotInterruptAnimationHandler", atexit_AnimationEventHandlers_InitSDM_registerDoNotInterruptAnimationHandler);
-    RegisterHandler<0x2000u, AutoRegisterCreator_ctor_AnimationEventHandlers_33>(
+    RegisterHandler<0x2000u, AutoRegisterCreator_ctor_PlayerFastEquipSoundHandler>(
         S10_AnimationEventHandlers, registerPlayerFastEquipSoundHandler, "PlayerFastEquipSoundHandler", atexit_AnimationEventHandlers_InitSDM_registerPlayerFastEquipSoundHandler);
-    RegisterHandler<0x4000u, AutoRegisterCreator_ctor_AnimationEventHandlers_14>(
+    RegisterHandler<0x4000u, AutoRegisterCreator_ctor_DesyncInteractionHandler>(
         S10_AnimationEventHandlers, registerDesyncInteractionHandler, "DesyncInteractionHandler", atexit_AnimationEventHandlers_InitSDM_registerDesyncInteractionHandler);
-    RegisterHandler<0x8000u, AutoRegisterCreator_ctor_AnimationEventHandlers_48>(
+    RegisterHandler<0x8000u, AutoRegisterCreator_ctor_UpdateSightedHandler>(
         S10_AnimationEventHandlers, registerUpdateSightedHandler, "UpdateSightedHandler", atexit_AnimationEventHandlers_InitSDM_registerUpdateSightedHandler);
 }
 }   // namespace ns_AnimationEventHandlers_InitSDM
 
 // @f4 0x140f6b180
-namespace ns_lambda_f1e2f6dd_operator_call {
+namespace ns_AnimationEventHandlers_lambda_f1e2f6dd_operator_call {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* target);
 
-int32_t lambda_f1e2f6dd_operator_call(void** owner)
+int32_t AnimationEventHandlers_lambda_f1e2f6dd_operator_call(void** owner)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*owner);
     return true;
 }
-}   // namespace ns_lambda_f1e2f6dd_operator_call
+}   // namespace ns_AnimationEventHandlers_lambda_f1e2f6dd_operator_call
 
 // @f4 0x140f6b1b0
-namespace ns_lambda_dd3e9cc0_operator_call {
+namespace ns_AnimationEventHandlers_lambda_dd3e9cc0_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* target);
 
-int32_t lambda_dd3e9cc0_operator_call(void** owner)
+int32_t AnimationEventHandlers_lambda_dd3e9cc0_operator_call(void** owner)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*owner);
     return true;
 }
-}   // namespace ns_lambda_dd3e9cc0_operator_call
+}   // namespace ns_AnimationEventHandlers_lambda_dd3e9cc0_operator_call
 
 // @f4 0x140f6b2b0
 namespace ns_AttackWinStartHandler_executeHandler {
 struct Tag {};
 
-void GetMeleeEquipIndexFromPayload_AnimationEventHandlers(void*, void*);
+void GetMeleeEquipIndexFromPayload(void*, void*);
 extern "C" __declspec(noalias) int Actor_GetAttackState(void*, int);
 __declspec(noalias) void* Actor_SetAttackState(void*, int32_t, int);
 
 uint8_t AttackWinStartHandler_executeHandler(void* apThis, void* arActor, Tag)
 {
     int equipIndex;
-    GetMeleeEquipIndexFromPayload_AnimationEventHandlers(&equipIndex, arActor);
+    GetMeleeEquipIndexFromPayload(&equipIndex, arActor);
     Actor_SetAttackState(arActor, equipIndex, Actor_GetAttackState(arActor, equipIndex) > 8 ? 0xd : 4);
     return true;
 }
@@ -1201,7 +1201,7 @@ enum ATTACK_STATE_ENUM
     ATTACK_STATE_BOW_FOLLOW_THROUGH = 14
 };
 
-__declspec(noalias) BGSEquipIndex GetMeleeEquipIndexFromPayload_AnimationEventHandlers();
+__declspec(noalias) BGSEquipIndex GetMeleeEquipIndexFromPayload();
 
 // src: PC_PDB_2019 (Actor: its attack state functions)
 class Actor
@@ -1222,7 +1222,7 @@ protected:
 // src: PC_PDB_2019 0x140f6b300
 bool AttackWinEndHandler::executeHandler(Actor& arActor, const BSFixedString& arPayload)
 {
-    const BGSEquipIndex equipIndex = GetMeleeEquipIndexFromPayload_AnimationEventHandlers();
+    const BGSEquipIndex equipIndex = GetMeleeEquipIndexFromPayload();
     const ATTACK_STATE_ENUM eState = arActor.GetAttackState(equipIndex);
     if (eState != ATTACK_STATE_NONE)
         arActor.SetAttackState(equipIndex, eState > ATTACK_STATE_BOW_DRAW ? ATTACK_STATE_BOW_FOLLOW_THROUGH : ATTACK_STATE_FOLLOW_THROUGH);
@@ -1249,7 +1249,7 @@ struct Actor { // src: PDB 1.10.155
 
 /* Callee declarations */
 void __fastcall AIProcess_ClearAttackData(AIProcess *pCurrentProcess); // AIProcess::ClearAttackData // src: PDB 1.10.155
-BGSEquipIndex* __fastcall GetMeleeEquipIndexFromPayload_AnimationEventHandlers(BGSEquipIndex *outResult, Actor *arActor, const BSFixedString *arPayload); // GetMeleeEquipIndexFromPayload // src: PDB 1.10.155
+BGSEquipIndex* __fastcall GetMeleeEquipIndexFromPayload(BGSEquipIndex *outResult, Actor *arActor, const BSFixedString *arPayload); // GetMeleeEquipIndexFromPayload // src: PDB 1.10.155
 void __fastcall Actor_SetAttackState(Actor *arActor, unsigned int uiIndex, int zero); // Actor::SetAttackState // src: PDB 1.10.155
 
 char __fastcall AttackStopHandler_executeHandler(AttackStopHandler *pHandler, Actor *arActor, const BSFixedString *arPayload)
@@ -1259,7 +1259,7 @@ char __fastcall AttackStopHandler_executeHandler(AttackStopHandler *pHandler, Ac
         AIProcess_ClearAttackData(pCurrentProcess);
     }
     BGSEquipIndex meleeEquipIndex;
-    BGSEquipIndex *pResult = GetMeleeEquipIndexFromPayload_AnimationEventHandlers(&meleeEquipIndex, arActor, arPayload);
+    BGSEquipIndex *pResult = GetMeleeEquipIndexFromPayload(&meleeEquipIndex, arActor, arPayload);
     Actor_SetAttackState(arActor, pResult->uiIndex, 0);
     return 1;
 }
@@ -1830,7 +1830,7 @@ public:
 };
 
 extern Actor* TESObjectREFR_pPlayerRefr;
-extern const char string_861[];
+extern const char str_VoiceSpellFireHandler_executeHandler_Mag[];
 
 class VoiceSpellFireHandler {
 protected:
@@ -1847,7 +1847,7 @@ bool VoiceSpellFireHandler::executeHandler(Actor& arActor, BSFixedString const&)
 
     MagicCaster* pCaster = arActor.GetMagicCaster(2);
     if (!pCaster || !pCaster->pCurrentSpell || !pCaster->ReleaseCast(nullptr, true)) {
-        pProcess->FinishCurrentShout(false, string_861);
+        pProcess->FinishCurrentShout(false, str_VoiceSpellFireHandler_executeHandler_Mag);
         return false;
     }
 
@@ -2255,7 +2255,7 @@ struct Result {
 };
 
 extern "C" {
-extern Manager* BSTSingletonSDMBase_pinstanceS_6;
+extern Manager* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 BSSpinLock* AIProcess_GetEquippedItemArrayLock(Source* source, Object* obj);
 void* AIProcess_GetEquippedItemArray(Source* source);
 void BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_fd55d80e(void* receiver, void** values);
@@ -2290,10 +2290,10 @@ bool WeaponBeginDrawHandler_executeHandler(void* unused, Object* obj, void* unus
     uint32_t masked = (obj->flags >> 1) & 7u;
     if ((int32_t)masked < 3) {
         uint64_t output;
-        Manager* manager = BSTSingletonSDMBase_pinstanceS_6;
+        Manager* manager = BSTSingletonSDMBase_pinstanceS_PlayerCamera;
         Result* result = Actor_GetActorHandle(obj, &output);
         if (result->value == manager->field64 || Actor_IsOnMount(obj))
-            PlayerCamera_ProcessWeaponDrawnChange(BSTSingletonSDMBase_pinstanceS_6, true);
+            PlayerCamera_ProcessWeaponDrawnChange(BSTSingletonSDMBase_pinstanceS_PlayerCamera, true);
     }
 
     return true;
@@ -2346,16 +2346,16 @@ struct CameraOverrideState {
 };
 
 struct CameraStartEvent;
-extern CameraOverrideState* BSTSingletonSDMBase_pinstanceS_6;
+extern CameraOverrideState* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern const unsigned int* Actor_GetActorHandle(const CameraStartEvent*, unsigned int*);
 extern void UpdateManagedByteProperty(void*, unsigned char);
 
 bool CameraOverrideStartHandler_executeHandler(void*, const CameraStartEvent* event, void*)
 {
-    CameraOverrideState* state = BSTSingletonSDMBase_pinstanceS_6;
+    CameraOverrideState* state = BSTSingletonSDMBase_pinstanceS_PlayerCamera;
     unsigned int id;
     if (*Actor_GetActorHandle(event, &id) == state->trackedId)
-        UpdateManagedByteProperty(BSTSingletonSDMBase_pinstanceS_6, 1);
+        UpdateManagedByteProperty(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 1);
 
     return true;
 }
@@ -2370,7 +2370,7 @@ struct CameraOverride
     uint32_t ownerID; // 0x64
 };
 
-extern CameraOverride* BSTSingletonSDMBase_pinstanceS_6; // the active camera override
+extern CameraOverride* BSTSingletonSDMBase_pinstanceS_PlayerCamera; // the active camera override
 
 const uint32_t* Actor_GetActorHandle(void* event, uint32_t* buffer); // the event's owner id
 void            PlayerCamera_SetCameraOverride(CameraOverride* override, void* unused);
@@ -2385,10 +2385,10 @@ public:
 // Virtual slot 1: stops the camera override when the event comes from its owner. Always handled.
 bool CameraOverrideStopHandler::executeHandler(void* event, void* source)
 {
-    CameraOverride* active = BSTSingletonSDMBase_pinstanceS_6;
+    CameraOverride* active = BSTSingletonSDMBase_pinstanceS_PlayerCamera;
     uint32_t buffer;
     if (*Actor_GetActorHandle(event, &buffer) == active->ownerID)
-        PlayerCamera_SetCameraOverride(BSTSingletonSDMBase_pinstanceS_6, NULL);
+        PlayerCamera_SetCameraOverride(BSTSingletonSDMBase_pinstanceS_PlayerCamera, NULL);
     return true;
 }
 }   // namespace ns_CameraOverrideStopHandler_executeHandler
@@ -2670,7 +2670,7 @@ public:
 };
 
 // The equip index an animation event's payload names (a helper of the handlers' unit, not in the symbol map).
-BGSEquipIndex GetMeleeEquipIndexFromPayload_AnimationEventHandlers(Actor& arActor, const BSFixedString& arPayload);
+BGSEquipIndex GetMeleeEquipIndexFromPayload(Actor& arActor, const BSFixedString& arPayload);
 
 class HitFrameHandler
 {
@@ -2683,7 +2683,7 @@ bool HitFrameHandler::executeHandler(Actor& arActor, const BSFixedString& arPayl
 {
     if (!arActor.IsDead(false))
     {
-        const BGSEquipIndex kPayloadIndex = GetMeleeEquipIndexFromPayload_AnimationEventHandlers(arActor, arPayload);
+        const BGSEquipIndex kPayloadIndex = GetMeleeEquipIndexFromPayload(arActor, arPayload);
         BGSEquipIndex equipIndex(kPayloadIndex);
         arActor.MeleeAttack(equipIndex, true);
         if (arActor.GetAttackState(equipIndex) == ATTACK_STATE_SWING)
@@ -2704,7 +2704,7 @@ struct AttackInfo {
 };
 
 // Fills the result block and returns it.  src: traced callee
-extern "C" AttackInfo* GetMeleeEquipIndexFromPayload_AnimationEventHandlers(AttackInfo* pResult, void* pArg1,
+extern "C" AttackInfo* GetMeleeEquipIndexFromPayload(AttackInfo* pResult, void* pArg1,
                                      void* pArg2);
 // Applies the value to the handler's target.  src: traced callee
 extern "C" void Actor_AnticipateMeleeAttack(void* pTarget, uint32_t uValue);
@@ -2716,7 +2716,7 @@ bool AnticipateAttackHandler_executeHandler(void* self, void* pTarget, void* pAr
     (void)self;
 
     AttackInfo info;
-    AttackInfo* pInfo = GetMeleeEquipIndexFromPayload_AnimationEventHandlers(&info, pTarget, pArg);
+    AttackInfo* pInfo = GetMeleeEquipIndexFromPayload(&info, pTarget, pArg);
     Actor_AnticipateMeleeAttack(pTarget, *(uint32_t*)pInfo);
     return true;
 }
@@ -2912,8 +2912,8 @@ public:
 extern BGSKeyword *PowerArmor_GetFurnitureKeyword() throw();
 
 extern BGSKeyword *FurnitureAllowPerspectiveSwitchAfterSitting_DO_pForm;
-extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_6;
-extern BSInputEnableManager *BSTSingletonSDMBase_pinstanceS_20;
+extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_PlayerCamera;
+extern BSInputEnableManager *BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 extern void PlayerCamera_StopFurnitureMode(PlayerCamera *, bool) throw();
 extern void ExtraDataList_GetInputEnableLayer(const ExtraDataList *, BSInputEnableLayer *&) throw();
 extern void BSInputEnableManager_EnableUserEvent(BSInputEnableManager *, unsigned, unsigned, bool,
@@ -2968,7 +2968,7 @@ bool PlayerChairEnterHandler::executeHandler(
       hasKeyword = spfurptr->HasKeyword(keyword, 0);
     }
     if (!hasKeyword)
-      PlayerCamera_StopFurnitureMode(BSTSingletonSDMBase_pinstanceS_6, true);
+      PlayerCamera_StopFurnitureMode(BSTSingletonSDMBase_pinstanceS_PlayerCamera, true);
     const ObjectRefHandle occupied = arActor.GetOccupiedFurniture();
     NiPointer<TESObjectREFR> spfurniture;
     RefManager::GetSmartPointer(occupied, spfurniture);
@@ -2983,7 +2983,7 @@ bool PlayerChairEnterHandler::executeHandler(
         if ((!TESFurniture_IsFirstOnly(*spfurptr) && !TESFurniture_IsThirdOnly(*spfurptr)) ||
             (keyword && spfurniture->HasKeyword(keyword, 0)))
           flags |= 0x20;
-        BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_20, penableLayer.ptr->uiLayer, flags, true, 1);
+        BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, penableLayer.ptr->uiLayer, flags, true, 1);
       }
       if (!TESFurniture_CanUseForCombat(*spfurniture))
         TESObjectREFR_DisableInputForPlayer(spfurniture, "ChairEnterHandler", 0x40);
@@ -3109,7 +3109,7 @@ struct Arg1
 	unsigned int u134;
 };
 
-extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_6;
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 void PlayerCamera_StopFurnitureMode(unsigned __int64, unsigned char);
 void BedEnterHandler_executeHandler(unsigned __int64, Arg1*, unsigned __int64);
 
@@ -3117,7 +3117,7 @@ void PlayerBedEnterHandler_executeHandler(unsigned __int64 auiArg0, Arg1* apArg1
 {
 	if ((apArg1->u134 & 0xc0000) == 0x40000)
 	{
-	PlayerCamera_StopFurnitureMode(BSTSingletonSDMBase_pinstanceS_6, 1);
+	PlayerCamera_StopFurnitureMode(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 1);
 	}
 	BedEnterHandler_executeHandler(auiArg0, apArg1, auiArg2);
 }
@@ -3174,14 +3174,14 @@ struct Actor {
 	Owner* owner; // 300
 };
 
-uint32_t FurnitureExitHelper_Actor(Actor* actor);
+uint32_t FurnitureExitHelper(Actor* actor);
 int Actor_GetProcessLevel(Actor* actor);
 void AIProcess_SetSitSleepState(Owner* owner, Actor* actor, uint32_t flags);
 
 bool ChairFurnitureExitHandler_executeHandler(void* handler, Actor* actor)
 {
 	uint32_t mode = actor->source.Unk24();
-	FurnitureExitHelper_Actor(actor);
+	FurnitureExitHelper(actor);
 	if (mode - 1 <= 7) {
 		bool result = true;
 		Owner* owner = actor->owner;
@@ -3306,28 +3306,28 @@ bool BedFurnitureExitHandler::executeHandler(Actor& arActor, const BSFixedString
 namespace ns_PlayerFurnitureExitHandler_executeHandler {
 struct BSPointerHandle;
 struct HandleSource;
-struct TESObjectREFR_140f6c250;
-struct UI_140f6c250;
+struct LocalTESObjectREFR;
+struct LocalUI;
 struct BSFixedString;
 struct PlayerCamera;
 struct TESCameraState;
 struct Actor;
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
-extern UI_140f6c250* BSTSingletonSDMBase_pinstanceS_26;
-extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_6;
+extern LocalUI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
+extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 
 uint32_t* AIProcess_GetOccupiedFurniture(HandleSource* source, uint32_t* out);
-bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const BSPointerHandle& handle, TESObjectREFR_140f6c250*& pointer);
-void TESObjectREFR_ReenableInputForPlayer(TESObjectREFR_140f6c250* object);
-bool TESFurniture_IsFirstOnly(TESObjectREFR_140f6c250* object);
+bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const BSPointerHandle& handle, LocalTESObjectREFR*& pointer);
+void TESObjectREFR_ReenableInputForPlayer(LocalTESObjectREFR* object);
+bool TESFurniture_IsFirstOnly(LocalTESObjectREFR* object);
 const BSFixedString& InterfaceStrings_QPipboyOpeningSequenceMenu();
-bool UI_GetMenuOpen_BSFixedString(UI_140f6c250* ui, const BSFixedString& name);
+bool UI_GetMenuOpen_BSFixedString(LocalUI* ui, const BSFixedString& name);
 TESCameraState* PlayerCamera_PopState(PlayerCamera* camera);
-void TESCamera_SetState_TESCameraState(PlayerCamera* camera, TESCameraState* state);
+void TESCamera_SetState(PlayerCamera* camera, TESCameraState* state);
 void PlayerCamera_StopFurnitureMode(PlayerCamera* camera, bool flag);
-void UIUtils_ShowCraftingMenu(TESObjectREFR_140f6c250* ref);
-void FurnitureExitHelper_Actor(Actor* actor);
+void UIUtils_ShowCraftingMenu(LocalTESObjectREFR* ref);
+void FurnitureExitHelper(Actor* actor);
 int Actor_GetProcessLevel(Actor* actor);
 void AIProcess_SetSitSleepState(HandleSource* source, Actor* actor, int mode);
 
@@ -3355,7 +3355,7 @@ struct HandleRef {
     long refCount;
 };
 
-struct TESObjectREFR_140f6c250 {
+struct LocalTESObjectREFR {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -3363,7 +3363,7 @@ struct TESObjectREFR_140f6c250 {
     HandleRef refObj;
 };
 
-struct UI_140f6c250 {
+struct LocalUI {
     uint64_t unk00;
 };
 
@@ -3571,7 +3571,7 @@ struct Actor {
 };
 
 
-struct RefWrap { TESObjectREFR_140f6c250* p; };
+struct RefWrap { LocalTESObjectREFR* p; };
 // src: PC_PDB_2019 0x140f6c250
 bool PlayerFurnitureExitHandler::executeHandler(Actor& actor, const BSFixedString& unused)
 {
@@ -3590,27 +3590,27 @@ bool PlayerFurnitureExitHandler::executeHandler(Actor& actor, const BSFixedStrin
     BSPointerHandle pointerHandle;
     pointerHandle.handle = *selectedHandle;
     RefWrap refrOut = { 0 };
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(pointerHandle, (TESObjectREFR_140f6c250*&)refrOut.p);
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(pointerHandle, (LocalTESObjectREFR*&)refrOut.p);
     RefWrap refr = refrOut;
 
     if (refr.p != 0) {
         TESObjectREFR_ReenableInputForPlayer(refr.p);
         if (TESFurniture_IsFirstOnly(refr.p)) {
-            UI_140f6c250* ui = BSTSingletonSDMBase_pinstanceS_26;
+            LocalUI* ui = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
             const BSFixedString& menuName = InterfaceStrings_QPipboyOpeningSequenceMenu();
             if (!UI_GetMenuOpen_BSFixedString(ui, menuName)) {
-                PlayerCamera* camera = BSTSingletonSDMBase_pinstanceS_6;
+                PlayerCamera* camera = BSTSingletonSDMBase_pinstanceS_PlayerCamera;
                 TESCameraState* state = PlayerCamera_PopState(camera);
-                TESCamera_SetState_TESCameraState(camera, state);
+                TESCamera_SetState(camera, state);
             } else {
-                BSTSingletonSDMBase_pinstanceS_6->flag1ab = 1;
+                BSTSingletonSDMBase_pinstanceS_PlayerCamera->flag1ab = 1;
             }
         }
     }
-    PlayerCamera_StopFurnitureMode(BSTSingletonSDMBase_pinstanceS_6, false);
+    PlayerCamera_StopFurnitureMode(BSTSingletonSDMBase_pinstanceS_PlayerCamera, false);
     UIUtils_ShowCraftingMenu(0);
 
-    FurnitureExitHelper_Actor(&actor);
+    FurnitureExitHelper(&actor);
     HandleSource* source = actor.unk300;
     bool result = true;
     if (source != 0 && Actor_GetProcessLevel(&actor) <= 1)
@@ -4065,7 +4065,7 @@ struct TBO_InstanceData {
 struct Actor;
 
 extern "C" {
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(BGSObjectInstance* aInstance, void* aForm, void* aExtra); // BGSObjectInstance constructor
+void BGSObjectInstance_ctor_TESForm(BGSObjectInstance* aInstance, void* aForm, void* aExtra); // BGSObjectInstance constructor
 BGSEquipIndex* Actor_GetWeaponEquipIndex(Actor* aActor, BGSEquipIndex* aOut, const BGSObjectInstance* aInstance); // Actor::GetWeaponEquipIndex
 void Actor_SetAttackState(Actor* aActor, BGSEquipIndex aState, unsigned int aAttackState); // Actor::SetAttackState
 }
@@ -4080,7 +4080,7 @@ char BowReleaseHandler_executeHandler(void* aThis, Actor* arActor, void* arPaylo
 
     if (BSFixedString_QLength(arPayload) == 0)
     {
-        BGSObjectInstance_ctor_TESForm_TBO_InstanceData(&defaultInstance, nullptr, nullptr);
+        BGSObjectInstance_ctor_TESForm(&defaultInstance, nullptr, nullptr);
         fromPayload = 1;
         weaponEquipIndex = Actor_GetWeaponEquipIndex(arActor, &defaultEquipIndex, &defaultInstance);
     }
@@ -4870,7 +4870,7 @@ struct AnimationEventSource {
     AnimationState* state;
 };
 
-extern AnimationManager* BSTSingletonSDMBase_pinstanceS_7;
+extern AnimationManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 void AIProcess_ToggleDonotInterruptAnimation(AnimationState*);
 bool AIProcess_GetDonotInterruptAnimation(AnimationState*);
 bool AIProcess_IsQueueDialogueInterrupt(AnimationState*);
@@ -4885,7 +4885,7 @@ bool DoNotInterruptAnimationHandler::executeHandler(const AnimationEventSource& 
     if (source.state) {
         AIProcess_ToggleDonotInterruptAnimation(source.state);
         if (!AIProcess_GetDonotInterruptAnimation(source.state) && AIProcess_IsQueueDialogueInterrupt(source.state)) {
-            MenuTopicManager_TryToInterruptDialogueLine(BSTSingletonSDMBase_pinstanceS_7, 0x71);
+            MenuTopicManager_TryToInterruptDialogueLine(BSTSingletonSDMBase_pinstanceS_MenuTopicManager, 0x71);
         }
     }
     return true;
@@ -5211,7 +5211,7 @@ public:
     static void BeginInteractionFinalize(TESObjectREFR &);
 };
 
-extern uint8_t * BSTSingletonSDMBase_pinstanceS_73;
+extern uint8_t * BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
 uint8_t * TESObjectREFR_GetHandle(uint8_t *, uint8_t *);
 void BGSSynchronizedAnimationManager_RemoveScenesContainingReference(uint8_t *, uint8_t);
 int Actor_GetProcessLevel(uint8_t *);
@@ -5224,20 +5224,20 @@ bool PairedStopHandler_executeHandler(uint8_t *self,uint8_t *a1,uint8_t *a2)
     uint64_t home_10;
 
     v2 = (*(int (**)(uint8_t *))(*(int64_t *)(a1 + 0x128) + 0x120))(a1 + 0x128);
-    if (v2 != 2) goto LAB_140f6d218;
+    if (v2 != 2) goto LocalLAB;
     this_00 = *(uint8_t **)(a1 + 0x300);
     if (this_00 != (uint8_t *)0x0) {
         v2 = Actor_GetProcessLevel(a1);
-        if (1 < v2) goto LAB_140f6d1f7;
+        if (1 < v2) goto LAB;
         ((AIProcess *)(this_00))->SetSitSleepState((Actor *)(a1), (SIT_SLEEP_STATE)(3));
     }
     else {
-LAB_140f6d1f7:
+LAB:
         (*(void (**)(uint8_t *, uint64_t))(*(int64_t *)(a1 + 0x128) + 0x118))(a1 + 0x128,3);
     }
     RefrInteraction::BeginInteractionFinalize(*(TESObjectREFR *)((uint8_t *)a1));
-LAB_140f6d218:
-    v1 = BSTSingletonSDMBase_pinstanceS_73;
+LocalLAB:
+    v1 = BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
     BGSSynchronizedAnimationManager_RemoveScenesContainingReference(v1,(uint8_t)((TESObjectREFR_GetHandle((uint8_t *)a1,(uint8_t *)(&home_10)))));
     return true;
 }
@@ -5400,13 +5400,13 @@ class BSFixedString;
 
 class GetUpStartHandler;
 
-bool GetUpStartImpl_Actor(Actor* actor);
+bool GetUpStartImpl(Actor* actor);
 
 // src: modding community (IHandlerFunctor<Actor, BSFixedString>::ExecuteHandler, vtable slot 1) and RTTI
-// (GetUpStartHandler). The animation-event handler returns what GetUpStartImpl_Actor reports for the actor.
+// (GetUpStartHandler). The animation-event handler returns what GetUpStartImpl reports for the actor.
 bool ExecuteHandler(GetUpStartHandler* handler, Actor& actor, const BSFixedString& tag)
 {
-    return GetUpStartImpl_Actor(&actor);
+    return GetUpStartImpl(&actor);
 }
 }   // namespace ns_GetUpStartHandler_executeHandler
 
@@ -5813,7 +5813,7 @@ uint32_t* TESObjectREFR_GetHandle(void* actor, uint32_t* id);
 void AnimationObjects_QueueAnimationObject(void* database, uint32_t* id, AnimObjectEntry* entry);
 void BSFixedString_QLength(void* name);
 
-extern void* BSTSingletonSDMBase_pinstanceS_70;
+extern void* BSTSingletonSDMBase_pinstanceS_AnimationObjects;
 
 // AnimationObjectLoadHandler, virtual function slot 1.  src: RTTI
 class AnimationObjectLoadHandler {
@@ -5828,7 +5828,7 @@ bool AnimationObjectLoadHandler::executeHandler(void* actor, void* name)
     AnimObjectEntry* entry = TESForm_GetFormByEditorID_BSFixedString(name);
     if (entry && entry->type == 0x56) {
         uint32_t id;
-        void* database = BSTSingletonSDMBase_pinstanceS_70;
+        void* database = BSTSingletonSDMBase_pinstanceS_AnimationObjects;
         AnimationObjects_QueueAnimationObject(database, TESObjectREFR_GetHandle(actor, &id), entry);
         return true;
     }
@@ -5868,7 +5868,7 @@ public:
     void AnimationObjects_DrawAnimationObject(const AnimObjectRefHandle& actor, AnimObjectForm* object);  // draws the object for the actor
 };
 
-extern AnimObjectManager* BSTSingletonSDMBase_pinstanceS_70;
+extern AnimObjectManager* BSTSingletonSDMBase_pinstanceS_AnimationObjects;
 
 AnimObjectForm* TESForm_GetFormByEditorID_BSFixedString(const BSFixedString& editorID);  // the form with that editor ID
 void BSFixedString_QLength(const BSFixedString& text);                // reports an unknown animation object
@@ -5879,7 +5879,7 @@ bool ExecuteHandler(AnimationObjectDrawHandler* handler, Actor& actor, const BSF
 {
     AnimObjectForm* object = TESForm_GetFormByEditorID_BSFixedString(tag);
     if (object && object->formType == 0x56) {
-        AnimObjectManager* manager = BSTSingletonSDMBase_pinstanceS_70;
+        AnimObjectManager* manager = BSTSingletonSDMBase_pinstanceS_AnimationObjects;
         manager->AnimationObjects_DrawAnimationObject(reinterpret_cast<AnimObjectActorView&>(actor).TESObjectREFR_GetHandle(), object);
     } else {
         BSFixedString_QLength(tag);
@@ -6165,29 +6165,29 @@ bool AnimatedCameraDeltaStartHandler_executeHandler(void*, void*, void* object)
 
 // @f4 0x140f6e2b0
 namespace ns_AnimatedCameraEndHandler_executeHandler {
-extern void* BSTSingletonSDMBase_pinstanceS_6;
+extern void* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 
 void PlayerCamera_StopAnimatedMode(void* manager, void* const& item);
 
 // Hands the item to the global manager (the first argument is not used); always returns true.
 bool AnimatedCameraEndHandler_executeHandler(void* context, void* const& item)
 {
-    PlayerCamera_StopAnimatedMode(BSTSingletonSDMBase_pinstanceS_6, item);
+    PlayerCamera_StopAnimatedMode(BSTSingletonSDMBase_pinstanceS_PlayerCamera, item);
     return true;
 }
 }   // namespace ns_AnimatedCameraEndHandler_executeHandler
 
 // @f4 0x140f6e2d0
 namespace ns_PitchOverrideStartHandler_executeHandler {
-extern void* BSTSingletonSDMBase_pinstanceS_6;
+extern void* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 
 void PlayerCamera_Set1stPersonCameraPitchOverride(void*, bool);
 uint8_t PlayerCamera_QCameraEquals(void*, int);
 
 bool PitchOverrideStartHandler_executeHandler()
 {
-    if (PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_6, 0) != 0) {
-        PlayerCamera_Set1stPersonCameraPitchOverride(BSTSingletonSDMBase_pinstanceS_6, true);
+    if (PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 0) != 0) {
+        PlayerCamera_Set1stPersonCameraPitchOverride(BSTSingletonSDMBase_pinstanceS_PlayerCamera, true);
     }
     return true;
 }
@@ -6195,15 +6195,15 @@ bool PitchOverrideStartHandler_executeHandler()
 
 // @f4 0x140f6e310
 namespace ns_PitchOverrideEndHandler_executeHandler {
-extern void* BSTSingletonSDMBase_pinstanceS_6;
+extern void* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 
 void PlayerCamera_Set1stPersonCameraPitchOverride(void*, int);
 uint8_t PlayerCamera_QCameraEquals(void*, int);
 
 bool PitchOverrideEndHandler_executeHandler()
 {
-    if (PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_6, 0) != 0) {
-        PlayerCamera_Set1stPersonCameraPitchOverride(BSTSingletonSDMBase_pinstanceS_6, 0);
+    if (PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 0) != 0) {
+        PlayerCamera_Set1stPersonCameraPitchOverride(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 0);
     }
     return true;
 }
@@ -6211,13 +6211,13 @@ bool PitchOverrideEndHandler_executeHandler()
 
 // @f4 0x140f6e350
 namespace ns_ZeroPitchHandler_executeHandler {
-extern void* BSTSingletonSDMBase_pinstanceS_6;
+extern void* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 
 void PlayerCamera_SetZeroOutPitch(void*, bool);
 
 bool ZeroPitchHandler_executeHandler()
 {
-    PlayerCamera_SetZeroOutPitch(BSTSingletonSDMBase_pinstanceS_6, true);
+    PlayerCamera_SetZeroOutPitch(BSTSingletonSDMBase_pinstanceS_PlayerCamera, true);
     return true;
 }
 }   // namespace ns_ZeroPitchHandler_executeHandler
@@ -6808,11 +6808,11 @@ bool ReloadCompleteHandler::executeHandler(Actor& arActor, const BSFixedString& 
 
 // @f4 0x140f6e640
 namespace ns_SightedStateChangeHandler_executeHandler {
-void HandleSightedStageChangeEvent_Actor_BSFixedString(void*, void*);
+void HandleSightedStageChangeEvent(void*, void*);
 
 bool SightedStateChangeHandler_executeHandler(void*, void* object, void* object2)
 {
-    HandleSightedStageChangeEvent_Actor_BSFixedString(object, object2);
+    HandleSightedStageChangeEvent(object, object2);
     return true;
 }
 }   // namespace ns_SightedStateChangeHandler_executeHandler
@@ -6975,7 +6975,7 @@ struct TESForm;
 TESForm** BSAnimationGraphEventUtils_QStateExitPayload();
 
 struct TargetList;
-void HandleSightedStageChangeEvent_Actor_BSFixedString(TargetList* list, TESForm** form);
+void HandleSightedStageChangeEvent(TargetList* list, TESForm** form);
 
 struct TargetFilter {
     bool PlayerSightedStateChangeHandler_executeHandler(TargetList* list, TESForm** form);
@@ -6985,7 +6985,7 @@ struct TargetFilter {
 bool TargetFilter::PlayerSightedStateChangeHandler_executeHandler(TargetList* list, TESForm** form) {
     PlayerCharacter* player = pPlayer_2;
     if (!(player->playerFlags & 2) || player->IsInCombatState() || *form != *BSAnimationGraphEventUtils_QStateExitPayload()) {
-        HandleSightedStageChangeEvent_Actor_BSFixedString(list, form);
+        HandleSightedStageChangeEvent(list, form);
     }
     return true;
 }
@@ -7098,13 +7098,13 @@ public:
     volatile long refCount;  // 08
 };
 
-// src: reasoned layout from BGSObjectInstance_ctor_TESForm_TBO_InstanceData: a value and a reference held on its owner
+// src: reasoned layout from BGSObjectInstance_ctor_TESForm: a value and a reference held on its owner
 struct AttackStateValue {
     void* unk00;                       // 00
     AttackStateRefCounted* owner;      // 08 (holds a reference)
 };
 
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(AttackStateValue* value, void* object, uint32_t flags);                         // builds an empty value
+void BGSObjectInstance_ctor_TESForm(AttackStateValue* value, void* object, uint32_t flags);                         // builds an empty value
 uint32_t* Actor_GetWeaponEquipIndex(Actor* actor, uint32_t* result, AttackStateValue* value);                  // the actor's attack state for it
 void AttackStateChangeHandler_HandleAttackStateChange(AttackStateChangeHandler* handler, Actor* actor, const BSFixedString& tag, uint32_t state);  // the change itself
 
@@ -7114,7 +7114,7 @@ void AttackStateChangeHandler_HandleAttackStateChange(AttackStateChangeHandler* 
 bool ExecuteHandler(AttackStateChangeHandler* handler, Actor& actor, const BSFixedString& tag)
 {
     AttackStateValue value;
-    BGSObjectInstance_ctor_TESForm_TBO_InstanceData(&value, 0, 0);
+    BGSObjectInstance_ctor_TESForm(&value, 0, 0);
     uint32_t state;
     AttackStateChangeHandler_HandleAttackStateChange(handler, &actor, tag, *Actor_GetWeaponEquipIndex(&actor, &state, &value));
     AttackStateRefCounted* owner = value.owner;
@@ -7619,12 +7619,12 @@ extern Player* pPlayer_2;
 struct Event {
     uint64_t id;
 };
-struct Id_140f6ea60 {
+struct LocalId {
     uint64_t value;
 };
 
-Id_140f6ea60* BSAnimationGraphEventUtils_QStateEnterPayload();
-Id_140f6ea60* BSAnimationGraphEventUtils_QStateExitPayload();
+LocalId* BSAnimationGraphEventUtils_QStateEnterPayload();
+LocalId* BSAnimationGraphEventUtils_QStateExitPayload();
 
 struct PlayerSneakStateChangeHandler {
     virtual void Reserved0();
@@ -7873,11 +7873,11 @@ extern unsigned char FlavorIdleFilterIndexStrSC[];
 int BSFixedString_QLength(void* aPayload);                       // BSFixedString::QLength  // src: PDB 1.10.155
 const char* BSFixedString_QString(void* aPayload);               // BSFixedString::QString  // src: PDB 1.10.155
 __declspec(dllimport) int atoi(const char* aString);
-void IAnimationGraphManagerHolder_SetGraphVariable_BSFixedString_int(void* pMgr, const BSFixedString* pName, int aValue); // IAnimationGraphManagerHolder::SetGraphVariable  // src: PDB 1.10.155
+void IAnimationGraphManagerHolder_SetGraphVariable_int(void* pMgr, const BSFixedString* pName, int aValue); // IAnimationGraphManagerHolder::SetGraphVariable  // src: PDB 1.10.155
 void* AnimationSystemUtils_GetDefaultObjectForActionIdleFlavor();                                   // AnimationSystemUtils::GetDefaultObjectForActionIdleFlavor  // src: PDB 1.10.155
 void ActionInput_ctor(ActionInput* pInput, int ePriority, Actor* arRef, BGSAction* pAction, void* pTargetRef, ActionInputData actionData); // ActionInput::ActionInput  // src: PDB 1.10.155
-void BSFixedString_ctor_void(BSFixedString* pString);              // BSFixedString::BSFixedString  // src: PDB 1.10.155
-bool BGSAnimationSystemUtils_RunActionOnActor_Actor_TESActionData_bool(Actor* arActor, TESActionData* pData, bool bForce); // BGSAnimationSystemUtils::RunActionOnActor  // src: PDB 1.10.155
+void BSFixedString_ctor(BSFixedString* pString);              // BSFixedString::BSFixedString  // src: PDB 1.10.155
+bool BGSAnimationSystemUtils_RunActionOnActor_bool(Actor* arActor, TESActionData* pData, bool bForce); // BGSAnimationSystemUtils::RunActionOnActor  // src: PDB 1.10.155
 void BSFixedString_dtor(BSFixedString* pString);              // BSFixedString::~BSFixedString  // src: PDB 1.10.155
 void ActionInput_dtor(ActionInput* pInput);                 // ActionInput::~ActionInput  // src: PDB 1.10.155
 }
@@ -7888,7 +7888,7 @@ bool IdleFlavorHandler_executeHandler(void* aThis, Actor* arActor, void* arPaylo
     {
         const char* payloadString = BSFixedString_QString(arPayload);
         int flavorIndex = atoi(payloadString);
-        IAnimationGraphManagerHolder_SetGraphVariable_BSFixedString_int(&arActor->IAnimationGraphManagerHolder, (const BSFixedString*)FlavorIdleFilterIndexStrSC, flavorIndex);
+        IAnimationGraphManagerHolder_SetGraphVariable_int(&arActor->IAnimationGraphManagerHolder, (const BSFixedString*)FlavorIdleFilterIndexStrSC, flavorIndex);
     }
 
     ActionInputData actionInputData;
@@ -7897,8 +7897,8 @@ bool IdleFlavorHandler_executeHandler(void* aThis, Actor* arActor, void* arPaylo
 
     TESActionData actionData;
     ActionInput_ctor(&actionData, 2, arActor, action, nullptr, actionInputData);
-    BSFixedString_ctor_void(&actionData.AnimEvent);
-    BSFixedString_ctor_void(&actionData.TargetAnimEvent);
+    BSFixedString_ctor(&actionData.AnimEvent);
+    BSFixedString_ctor(&actionData.TargetAnimEvent);
     actionData.pSequence = nullptr;
     actionData.pAnimObjIdle = nullptr;
     actionData.vftable = (void**)TESActionData_vftable;
@@ -7906,8 +7906,8 @@ bool IdleFlavorHandler_executeHandler(void* aThis, Actor* arActor, void* arPaylo
     actionData.uiSequenceIndex = 0;
     actionData.uiFlags = 0;
 
-    bool result = BGSAnimationSystemUtils_RunActionOnActor_Actor_TESActionData_bool(arActor, &actionData, false);
-    IAnimationGraphManagerHolder_SetGraphVariable_BSFixedString_int(&arActor->IAnimationGraphManagerHolder, (const BSFixedString*)FlavorIdleFilterIndexStrSC, -1);
+    bool result = BGSAnimationSystemUtils_RunActionOnActor_bool(arActor, &actionData, false);
+    IAnimationGraphManagerHolder_SetGraphVariable_int(&arActor->IAnimationGraphManagerHolder, (const BSFixedString*)FlavorIdleFilterIndexStrSC, -1);
     actionData.vftable = (void**)BGSActionData_vftable;
     BSFixedString_dtor(&actionData.TargetAnimEvent);
     BSFixedString_dtor(&actionData.AnimEvent);
@@ -7939,7 +7939,7 @@ bool PerformActivationHandler_executeHandler(void* pUnused, Holder* pHolder)
 
 // @f4 0x140f6f0d0
 namespace ns_PipboyBootSequenceHandler_executeHandler {
-extern const char string_2[];
+extern const char str_empty[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 
@@ -7952,7 +7952,7 @@ bool PipboyBootSequenceHandler_executeHandler()
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, string_2);
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     GenericMenu_ShowPipboyBootSequence(BSFixedString_QEmptyString_empty);
@@ -7986,14 +7986,14 @@ struct VObject2 {
 typedef unsigned char (*Callback)(__int64);
 
 extern __int64 TESObjectREFR_pPlayerRefr;
-extern __int64 BSTSingletonSDMBase_pinstanceS_71;
-extern __int64 BSTSingletonSDMBase_pinstanceS_76;
+extern __int64 BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
+extern __int64 BSTSingletonSDMBase_pinstanceS_PipboyManager;
 extern __int64 StealthBoyObject_pForm;
 extern __int64 pPlayer_2;
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(__int64, __int64, int);
+void BGSObjectInstance_ctor_TESForm(__int64, __int64, int);
 unsigned char TESObjectREFR_HasObjectId(__int64, int, int);
 int ActorEquipManager_EquipObject(__int64, __int64, __int64, int, int, __int64, unsigned char, unsigned char, unsigned char, unsigned char, unsigned char);
-__int64 PlayerCharacter_GetActorDoingPlayerCommand_PlayerCharacter(__int64);
+__int64 PlayerCharacter_GetActorDoingPlayerCommand(__int64);
 unsigned char PlayerCharacter_SetActorDoingPlayerCommand(__int64, int);
 
 unsigned char UseStealthBoyHandler_executeHandler(__int64 unused, __int64 value)
@@ -8014,7 +8014,7 @@ unsigned char UseStealthBoyHandler_executeHandler(__int64 unused, __int64 value)
     __int64 ptr4;
     ptr = StealthBoyObject_pForm;
     if (value == TESObjectREFR_pPlayerRefr) {
-        value2 = PlayerCharacter_GetActorDoingPlayerCommand_PlayerCharacter(pPlayer_2);
+        value2 = PlayerCharacter_GetActorDoingPlayerCommand(pPlayer_2);
         value3 = value2;
     } else {
         value3 = 0;
@@ -8024,8 +8024,8 @@ unsigned char UseStealthBoyHandler_executeHandler(__int64 unused, __int64 value)
         if ((unsigned char)value2 != 0) {
             if (value3 != 0) {
                 if (TESObjectREFR_HasObjectId(value3, (unsigned int)*(int*)((char*)ptr + 0x14), 0) != 0) {
-                    BGSObjectInstance_ctor_TESForm_TBO_InstanceData((__int64)&locals, ptr, 0);
-                    value4 = ActorEquipManager_EquipObject(BSTSingletonSDMBase_pinstanceS_71, value3, (__int64)&locals, 0, 1, 0, 0, 1, 1, 0, 0);
+                    BGSObjectInstance_ctor_TESForm((__int64)&locals, ptr, 0);
+                    value4 = ActorEquipManager_EquipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, value3, (__int64)&locals, 0, 1, 0, 0, 1, 1, 0, 0);
                     ptr2 = locals.second;
                     if (ptr2 != 0) {
                         if ((unsigned int)(int)_InterlockedExchangeAdd((long*)((char*)ptr2 + 8), (long)(int)(value4 | -1)) - 1 == 0) {
@@ -8039,8 +8039,8 @@ unsigned char UseStealthBoyHandler_executeHandler(__int64 unused, __int64 value)
             }
             ptr3 = TESObjectREFR_HasObjectId(value, (unsigned int)*(int*)((char*)ptr + 0x14), 0);
             if ((unsigned char)ptr3 != 0) {
-                BGSObjectInstance_ctor_TESForm_TBO_InstanceData((__int64)&locals.third, ptr, 0);
-                ptr3 = ActorEquipManager_EquipObject(BSTSingletonSDMBase_pinstanceS_71, value, (__int64)&locals.third, 0, 1, 0, 0, 1, 1, 0, 0);
+                BGSObjectInstance_ctor_TESForm((__int64)&locals.third, ptr, 0);
+                ptr3 = ActorEquipManager_EquipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, value, (__int64)&locals.third, 0, 1, 0, 0, 1, 1, 0, 0);
                 ptr4 = locals.fourth;
                 if (ptr4 != 0) {
                     ptr3 = (unsigned int)(int)_InterlockedExchangeAdd((long*)((char*)ptr4 + 8), (long)(int)((unsigned int)ptr3 | -1)) - 1;
@@ -8050,7 +8050,7 @@ unsigned char UseStealthBoyHandler_executeHandler(__int64 unused, __int64 value)
                 }
             }
             if (value == TESObjectREFR_pPlayerRefr) {
-                ptr3 = BSTSingletonSDMBase_pinstanceS_76;
+                ptr3 = BSTSingletonSDMBase_pinstanceS_PipboyManager;
                 *(__int64*)((char*)ptr3 + 0x1b0) = 0;
             }
             result = 1;
@@ -8208,7 +8208,7 @@ bool ExecuteHandler(AwakeSoundResumeHandler* handler, Actor& actor, const BSFixe
 
 // @f4 0x140f6f5f0
 namespace ns_PairedAttackDialogueHandler_executeHandler {
-struct BSFixedString_140f6f5f0 {
+struct LocalBSFixedString {
     const char* data;
 };
 
@@ -8252,7 +8252,7 @@ void TESObjectREFR_GetHandle(Actor* actor, BSPointerHandle* handle);
 struct BGSSynchronizedAnimationManager;
 
 extern "C" {
-    extern BGSSynchronizedAnimationManager* BSTSingletonSDMBase_pinstanceS_73;
+    extern BGSSynchronizedAnimationManager* BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
 }
 
 struct BSScrapArray;
@@ -8267,7 +8267,7 @@ struct RefCounted {
     long refCount;
 };
 
-struct TESObjectREFR_140f6f5f0 {
+struct LocalTESObjectREFR {
     uint8_t unk00[0x1a];
     uint8_t type;
     uint8_t unk1b[5];
@@ -8279,10 +8279,10 @@ void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSScrapArrayAllocator_Deallocate(BSScrapArray* array);
 
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(BSPointerHandle* handle,
-                   TESObjectREFR_140f6f5f0** target);
+                   LocalTESObjectREFR** target);
 
-void AIProcess_ProcessGreet_AIProcess_High(void* aiProcess, Actor* actor, int type,
-                   int subtype, TESObjectREFR_140f6f5f0* greeter,
+void AIProcess_ProcessGreet_DIALOGUE_TYPE(void* aiProcess, Actor* actor, int type,
+                   int subtype, LocalTESObjectREFR* greeter,
                    void* branch, bool b1, bool b2, bool b3, bool b4);
 
 struct BSScrapArray {
@@ -8294,7 +8294,7 @@ struct BSScrapArray {
 };
 
 bool PairedAttackDialogueHandler_executeHandler(void* self, Actor& actor,
-                   const BSFixedString_140f6f5f0* unused)
+                   const LocalBSFixedString* unused)
 {
     actor.unk308(0);
     BSPointerHandle actorHandle;
@@ -8307,15 +8307,15 @@ bool PairedAttackDialogueHandler_executeHandler(void* self, Actor& actor,
     BSTArrayBase_ctor(&array.base);
 
     BSPointerHandle handleCopy = actorHandle;
-    TESObjectREFR_140f6f5f0* greeter = 0;
-    if (BGSSynchronizedAnimationManager_FindSceneCharacters(BSTSingletonSDMBase_pinstanceS_73, &handleCopy, &array)) {
+    LocalTESObjectREFR* greeter = 0;
+    if (BGSSynchronizedAnimationManager_FindSceneCharacters(BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager, &handleCopy, &array)) {
         for (uint32_t index = 0; index < array.base.size; ++index) {
             if (greeter) break;
             BSPointerHandle& handle = array.data[index];
             if (handle.value == actorHandle.value) continue;
-            TESObjectREFR_140f6f5f0* smartPointer = 0;
+            LocalTESObjectREFR* smartPointer = 0;
             BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&handle, &smartPointer);
-            TESObjectREFR_140f6f5f0* target = smartPointer;
+            LocalTESObjectREFR* target = smartPointer;
             if (!target) continue;
             RefCounted* refObj = &target->refObj;
             greeter = (target->type == 0x41) ? target : 0;
@@ -8324,7 +8324,7 @@ bool PairedAttackDialogueHandler_executeHandler(void* self, Actor& actor,
         }
     }
 
-    AIProcess_ProcessGreet_AIProcess_High(actor.aiProcess, &actor, 3, 45, greeter, 0, false, false, false, false);
+    AIProcess_ProcessGreet_DIALOGUE_TYPE(actor.aiProcess, &actor, 3, 45, greeter, 0, false, false, false, false);
 
     if (array.data) {
         BSScrapArrayAllocator_Deallocate(&array);
@@ -8750,7 +8750,7 @@ struct Actor { // src: PDB 1.10.155
 extern "C" {
 extern const unsigned char BGSActionData_vftable[];
 extern const unsigned char TESActionData_vftable[];
-extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_73;
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
 
 bool Actor_CanKnockDown(Actor* arActor, bool abArg);                    // Actor::CanKnockDown  // src: PDB 1.10.155
 unsigned int Actor_GetProcessLevel(Actor* arActor);                        // Actor::GetProcessLevel  // src: PDB 1.10.155
@@ -8759,7 +8759,7 @@ void* TESObjectREFR_GetHandle(Actor* arRef, void* pOut);                     // 
 void BGSSynchronizedAnimationManager_DisableSynchronizationForReference(void* pManager, void* pHandle);                 // BGSSynchronizedAnimationManager::DisableSynchronizationForReference  // src: PDB 1.10.155
 void* AnimationSystemUtils_GetDefaultObjectForActionInitializeToBaseState();                                             // AnimationSystemUtils::GetDefaultObjectForActionInitializeToBaseState  // src: PDB 1.10.155
 void ActionInput_ctor(ActionInput* pInput, int ePriority, Actor* arRef, BGSAction* pAction, void* pTargetRef, ActionInputData actionData); // ActionInput::ActionInput  // src: PDB 1.10.155
-void BSFixedString_ctor_void(BSFixedString* pString);                        // BSFixedString::BSFixedString  // src: PDB 1.10.155
+void BSFixedString_ctor(BSFixedString* pString);                        // BSFixedString::BSFixedString  // src: PDB 1.10.155
 void BSFixedString_dtor(BSFixedString* pString);                        // BSFixedString::~BSFixedString  // src: PDB 1.10.155
 void TESActionData_DoIt(TESActionData* pData);                          // TESActionData::DoIt  // src: PDB 1.10.155
 void ActionInput_dtor(ActionInput* pInput);                           // ActionInput::~ActionInput  // src: PDB 1.10.155
@@ -8773,7 +8773,7 @@ char KnockdownHandler_executeHandler(void* aThis, Actor* arActor, const void* ar
         if (currentProcess != nullptr && Actor_GetProcessLevel(arActor) == 0)
         {
             AIProcess_KnockExplosion(currentProcess, arActor, &arActor->data.Location, 0.0f);
-            void* syncManager = (void*)BSTSingletonSDMBase_pinstanceS_73;
+            void* syncManager = (void*)BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
             unsigned __int64 handleOut;
             void* handle = TESObjectREFR_GetHandle(arActor, &handleOut);
             BGSSynchronizedAnimationManager_DisableSynchronizationForReference(syncManager, handle);
@@ -8786,8 +8786,8 @@ char KnockdownHandler_executeHandler(void* aThis, Actor* arActor, const void* ar
         BGSAction* action = (BGSAction*)AnimationSystemUtils_GetDefaultObjectForActionInitializeToBaseState();
         TESActionData actionData;
         ActionInput_ctor(&actionData, 2, arActor, action, nullptr, actionInputData);
-        BSFixedString_ctor_void(&actionData.AnimEvent);
-        BSFixedString_ctor_void(&actionData.TargetAnimEvent);
+        BSFixedString_ctor(&actionData.AnimEvent);
+        BSFixedString_ctor(&actionData.TargetAnimEvent);
         actionData.pSequence = nullptr;
         actionData.pAnimObjIdle = nullptr;
         actionData.vftable = (void**)TESActionData_vftable;
@@ -8869,7 +8869,7 @@ public:
     bool DisableSynchronizationForReference(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef) throw();
 };
 
-extern BGSSynchronizedAnimationManager* BSTSingletonSDMBase_pinstanceS_73;      // pinstanceS
+extern BGSSynchronizedAnimationManager* BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;      // pinstanceS
 extern const float fKnockdownTargetMagnitude_uValue_str;
 
 class Actor : public TESObjectREFR
@@ -8919,7 +8919,7 @@ bool KnockdownTargetHandler::executeHandler(Actor& arActor, const BSFixedString&
             if (process && Actor_GetProcessLevel(target) == 0)
             {
                 process->KnockExplosion(target, *(const NiPoint3*)((char*)&arActor + 0xd0), fKnockdownTargetMagnitude_uValue_str);
-                BGSSynchronizedAnimationManager* pManager = BSTSingletonSDMBase_pinstanceS_73;
+                BGSSynchronizedAnimationManager* pManager = BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
                 pManager->DisableSynchronizationForReference(target->GetHandle());
             }
         }
@@ -8964,14 +8964,14 @@ bool SyncDeferDeathHandler::executeHandler(Actor* actor, const FixedString* even
 
 // @f4 0x140f6fe40
 namespace ns_SyncEarlyExitHandler_executeHandler {
-extern void* BSTSingletonSDMBase_pinstanceS_73;
+extern void* BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
 
 void BGSSynchronizedAnimationManager_FlagActorForEarlyExit(void* manager, void* const& item);
 
 // Hands the item to the global manager (the first argument is not used); always returns true.
 bool SyncEarlyExitHandler_executeHandler(void* context, void* const& item)
 {
-    BGSSynchronizedAnimationManager_FlagActorForEarlyExit(BSTSingletonSDMBase_pinstanceS_73, item);
+    BGSSynchronizedAnimationManager_FlagActorForEarlyExit(BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager, item);
     return true;
 }
 }   // namespace ns_SyncEarlyExitHandler_executeHandler
@@ -9158,7 +9158,7 @@ public:
 
 extern uint32_t BGSEquipIndex_DEFAULT;   // the key the query uses
 void Actor_GetCurrentWeapon(Actor* actor, FastEquipResult* result, uint32_t key);                  // finds the equipped item
-void BGSAudio_PlayOneShot_BGSSoundDescriptorForm_u_int_NiPoint3_NiAVObject(void* sound, uint32_t flags, void* position, NiAVObject* node);       // plays the sound
+void BGSAudio_PlayOneShot_BGSSoundDescriptorForm(void* sound, uint32_t flags, void* position, NiAVObject* node);       // plays the sound
 
 // src: modding community (IHandlerFunctor<Actor, BSFixedString>::ExecuteHandler, vtable slot 1) and RTTI
 // (PlayerFastEquipSoundHandler). Plays the equipped item's sound (the owner's, else the item's own) at the actor and
@@ -9171,7 +9171,7 @@ bool ExecuteHandler(PlayerFastEquipSoundHandler* handler, Actor& actor, const BS
         void* sound = result.owner ? result.owner->sound : result.item->sound;
         if (sound) {
             FastEquipActorView* view = reinterpret_cast<FastEquipActorView*>(&actor);
-            BGSAudio_PlayOneShot_BGSSoundDescriptorForm_u_int_NiPoint3_NiAVObject(sound, 0, view->unk0D0, view->v140());
+            BGSAudio_PlayOneShot_BGSSoundDescriptorForm(sound, 0, view->unk0D0, view->v140());
         }
     }
     FastEquipRefCounted* owner = result.owner;
@@ -9256,7 +9256,7 @@ inline bool IsSighted(const ActorSightedView* view)
     return view->stateBits == 6 || view->stateBits == 8;
 }
 
-void Actor_PerformAction_u_int_TESObjectREFR(Actor* actor, int state, int unused);  // moves the actor to the given sighted state (0x6E / 0x6F)
+void Actor_PerformAction_uint(Actor* actor, int state, int unused);  // moves the actor to the given sighted state (0x6E / 0x6F)
 
 // src: modding community (IHandlerFunctor<Actor, BSFixedString>::ExecuteHandler, vtable slot 1) and RTTI
 // (UpdateSightedHandler). Reads the graph's sighted variable and, when it disagrees with the actor's state
@@ -9268,9 +9268,9 @@ bool ExecuteHandler(UpdateSightedHandler* handler, Actor& actor, const BSFixedSt
     if (view->graphHolder.GetGraphVariableImplBool(FixedStrings_strSyncSightedState, sighted)) {
         if (IsSighted(view) != sighted) {
             if (sighted) {
-                Actor_PerformAction_u_int_TESObjectREFR(&actor, 0x6E, 0);
+                Actor_PerformAction_uint(&actor, 0x6E, 0);
             } else {
-                Actor_PerformAction_u_int_TESObjectREFR(&actor, 0x6F, 0);
+                Actor_PerformAction_uint(&actor, 0x6F, 0);
             }
         }
     }
@@ -9307,7 +9307,7 @@ struct StackObj20
 };
 
 
-extern "C" void* BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void*, int, int);
+extern "C" void* BGSObjectInstance_ctor_TESForm(void*, int, int);
 extern "C" void* Actor_GetWeaponEquipIndex(void*, void*, void*);
 extern "C" void* BSFixedString_QString(void*);
 extern "C" int BSFixedString_QLength(void*, void*, void*);
@@ -9324,7 +9324,7 @@ void* GetEquipIndexFromPayload(Object2* apArg1, void* apArg2, void* apArg3)
     int value7;
     if (result == 0)
     {
-        BGSObjectInstance_ctor_TESForm_TBO_InstanceData(&tmp2, 0, 0);
+        BGSObjectInstance_ctor_TESForm(&tmp2, 0, 0);
         value7 = 1;
         value6 = Actor_GetWeaponEquipIndex(apArg2, &tmp3, &tmp2);
     }
@@ -9376,10 +9376,10 @@ struct Result
 extern "C" int BSFixedString_QLength(const char* text);
 extern "C" const char* BSFixedString_QString(const char* text);
 extern "C" int* Actor_GetCurrentMeleeAttackEquipIndex(void* context, int* out);
-extern "C" void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(Temporary* object, int first, int second);
+extern "C" void BGSObjectInstance_ctor_TESForm(Temporary* object, int first, int second);
 extern "C" int* Actor_GetWeaponEquipIndex(void* context, int* out, Temporary* object);
 
-Result* GetMeleeEquipIndexFromPayload_AnimationEventHandlers(Result* result, void* context, const char* text)
+Result* GetMeleeEquipIndexFromPayload(Result* result, void* context, const char* text)
 {
     int flag = 0;
     int numeric = flag;
@@ -9401,7 +9401,7 @@ Result* GetMeleeEquipIndexFromPayload_AnimationEventHandlers(Result* result, voi
         fallback = current;
         valuePtr = &fallback;
     } else {
-        BGSObjectInstance_ctor_TESForm_TBO_InstanceData(&temp, 0, 0);
+        BGSObjectInstance_ctor_TESForm(&temp, 0, 0);
         flag = 1;
         valuePtr = Actor_GetWeaponEquipIndex(context, &parseOut, &temp);
     }
@@ -9740,7 +9740,7 @@ bool Owner::MagicEventHelper_StartCastForActor(const uint32_t* id)
 }   // namespace ns_MagicEventHelper_StartCastForActor
 
 // @f4 0x140f701c0
-namespace ns_lambda_88f31714_operator_call {
+namespace ns_AnimationEventHandlers_lambda_88f31714_operator_call {
 struct Sub {
     uint64_t unk00;
 };
@@ -9997,7 +9997,7 @@ struct Pair {
     Target* target;
 };
 
-void BGSAudio_PlayOneShot_BGSSoundDescriptorForm_u_int_NiPoint3_NiAVObject(void* handle, uint32_t a, Sub* sub, void* context);
+void BGSAudio_PlayOneShot_BGSSoundDescriptorForm(void* handle, uint32_t a, Sub* sub, void* context);
 
 static inline void* GetHandle(Pair* pair)
 {
@@ -10006,22 +10006,22 @@ static inline void* GetHandle(Pair* pair)
     return pair->actor->handle;
 }
 
-int32_t lambda_88f31714_operator_call(Holder* self, Pair* pair)
+int32_t AnimationEventHandlers_lambda_88f31714_operator_call(Holder* self, Pair* pair)
 {
     if (pair->actor) {
         if (GetHandle(pair)) {
             Owner* owner = self->owner;
             Sub* sub = &owner->sub;
-            BGSAudio_PlayOneShot_BGSSoundDescriptorForm_u_int_NiPoint3_NiAVObject(GetHandle(pair), 0, sub, owner->GetContext());
+            BGSAudio_PlayOneShot_BGSSoundDescriptorForm(GetHandle(pair), 0, sub, owner->GetContext());
         }
     }
     return 1;
 }
-}   // namespace ns_lambda_88f31714_operator_call
+}   // namespace ns_AnimationEventHandlers_lambda_88f31714_operator_call
 
 // @f4 0x140f70250
-namespace ns_lambda_4ba64de5_operator_call {
-extern "C" void BGSAudio_PlayOneShot_BGSSoundDescriptorForm_u_int_NiPoint3_NiAVObject(void* a, int b, void* c, void* d);
+namespace ns_AnimationEventHandlers_lambda_4ba64de5_operator_call {
+extern "C" void BGSAudio_PlayOneShot_BGSSoundDescriptorForm(void* a, int b, void* c, void* d);
 
 struct Cls_outer {
     void* unk00;
@@ -10046,7 +10046,7 @@ struct Cls_obj {
     Cls_vtbl* vtable;
 };
 
-extern "C" int lambda_4ba64de5_operator_call(Cls_outer* self, Cls_arg* arg)
+extern "C" int AnimationEventHandlers_lambda_4ba64de5_operator_call(Cls_outer* self, Cls_arg* arg)
 {
     Cls_inner* r8 = arg->unk00;
     if (r8 != nullptr) {
@@ -10067,12 +10067,12 @@ extern "C" int lambda_4ba64de5_operator_call(Cls_outer* self, Cls_arg* arg)
                 rbx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(r8) + 0x1d8);
             }
             void* rax2 = rcx->vtable->unk460(rcx);
-            BGSAudio_PlayOneShot_BGSSoundDescriptorForm_u_int_NiPoint3_NiAVObject(rbx, 0, rdi, rax2);
+            BGSAudio_PlayOneShot_BGSSoundDescriptorForm(rbx, 0, rdi, rax2);
         }
     }
     return 1;
 }
-}   // namespace ns_lambda_4ba64de5_operator_call
+}   // namespace ns_AnimationEventHandlers_lambda_4ba64de5_operator_call
 
 // @f4 0x140f702d0
 namespace ns_SitSleepIdleHandlerHelper_SetActorSitSleepState {
@@ -10169,7 +10169,7 @@ void TaskQueueInterface_QueueHavokRemove(uint64_t, uint8_t*);
 void TaskQueueInterface_QueueHavokMotionChange(uint64_t, uint8_t*, uint32_t, uint32_t);
 void TaskQueueInterface_QueueHavokCollisionLayerChange(uint64_t, uint8_t*, uint32_t);
 void Actor_PostReanimate(uint8_t*);
-void GetUpStartImpl_Actor(uint64_t);
+void GetUpStartImpl(uint64_t);
 void bhkCharacterController_SetPosition_NiPoint3A(uint8_t*, uint8_t*);
 
 bool GetUpEndImpl(uint64_t a0)
@@ -10182,7 +10182,7 @@ bool GetUpEndImpl(uint64_t a0)
     if (((uint8_t)((uint8_t)(BGSSaveLoadGame_iThreadSpecificFlags >> (uint8_t)0x3) & (uint8_t)0x1) == (uint8_t)0x0)) {
         if (((*(uint32_t*)((uint8_t*)(uint8_t*)a0 + 0x130) & 0x1e00000) != 0xc00000)) {
             if (((uint8_t)(*(uint8_t*)((uint8_t*)(uint8_t*)a0 + 0x134) & (uint8_t)0x1) == (uint8_t)0x0)) {
-                GetUpStartImpl_Actor(a0);
+                GetUpStartImpl(a0);
             }
         }
         ((void (*)(uint64_t, uint8_t*, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x48) + 0xa0))((a0 + (uint64_t)0x48), FixedStrings_strGetUpType, (uint8_t*)&h10);
@@ -10217,13 +10217,13 @@ bool GetUpEndImpl(uint64_t a0)
 
 // @f4 0x140f70d90
 namespace ns_HandleSneakingEvent {
-struct Id_140f70d90
+struct LocalId
 {
     uint64_t value;
 };
 
-Id_140f70d90* BSAnimationGraphEventUtils_QStateEnterPayload();
-Id_140f70d90* BSAnimationGraphEventUtils_QStateExitPayload();
+LocalId* BSAnimationGraphEventUtils_QStateEnterPayload();
+LocalId* BSAnimationGraphEventUtils_QStateExitPayload();
 
 class Object
 {
@@ -10518,10 +10518,10 @@ public:
     virtual void v11f();
     virtual void SetFlag(bool value);   // 0x900
 
-    void HandleSneakingEvent(Id_140f70d90* id);
+    void HandleSneakingEvent(LocalId* id);
 };
 
-void Object::HandleSneakingEvent(Id_140f70d90* id)
+void Object::HandleSneakingEvent(LocalId* id)
 {
     if (id->value == BSAnimationGraphEventUtils_QStateEnterPayload()->value)
         SetFlag(true);
@@ -10531,7 +10531,7 @@ void Object::HandleSneakingEvent(Id_140f70d90* id)
 }   // namespace ns_HandleSneakingEvent
 
 // @f4 0x140f70df0
-namespace ns_lambda_4357d07f_operator_call {
+namespace ns_AnimationEventHandlers_lambda_4357d07f_operator_call {
 // Object whose first word keys the handle it owns.
 struct HandleOwner
 {
@@ -10542,101 +10542,101 @@ struct HandleOwner
 struct HandleEntry;
 
 // The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* BSTSingletonSDMBase_pinstanceS_2;
+extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* table, void* entry, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool lambda_4357d07f_operator_call(HandleOwner* owner, void** handle)
+bool AnimationEventHandlers_lambda_4357d07f_operator_call(HandleOwner* owner, void** handle)
 {
     void* entry = *handle;
     if (entry)
     {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation((char*)BSTSingletonSDMBase_pinstanceS_2 + 0x200, entry, owner->key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
     }
     return false;
 }
-}   // namespace ns_lambda_4357d07f_operator_call
+}   // namespace ns_AnimationEventHandlers_lambda_4357d07f_operator_call
 
 // @f4 0x140f70e70
-namespace ns_lambda_a2367a4c_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_AnimationEventHandlers_lambda_a2367a4c_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_a2367a4c_operator_call(unsigned int* apValue, void** appObject)
+bool AnimationEventHandlers_lambda_a2367a4c_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_a2367a4c_operator_call
+}   // namespace ns_AnimationEventHandlers_lambda_a2367a4c_operator_call
 
 // @f4 0x140f70ef0
-namespace ns_lambda_bf6f3ed7_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_AnimationEventHandlers_lambda_bf6f3ed7_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_bf6f3ed7_operator_call(unsigned int* apValue, void** appObject)
+bool AnimationEventHandlers_lambda_bf6f3ed7_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_bf6f3ed7_operator_call
+}   // namespace ns_AnimationEventHandlers_lambda_bf6f3ed7_operator_call
 
 // @f4 0x140f70f70
-namespace ns_lambda_0d46dc28_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
-void BSResource_Streamer_RescheduleEntry_TES_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_AnimationEventHandlers_lambda_0d46dc28_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_0d46dc28_operator_call(unsigned int* apValue, void** appObject)
+bool AnimationEventHandlers_lambda_0d46dc28_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_TES_2(BSTSingletonSDMBase_pinstanceS_23 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_0d46dc28_operator_call
+}   // namespace ns_AnimationEventHandlers_lambda_0d46dc28_operator_call
 
 // @f4 0x140f70ff0
-namespace ns_lambda_37bc8f00_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_16;
-void BSResource_Streamer_RescheduleEntry_TES(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_AnimationEventHandlers_lambda_37bc8f00_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
+void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_37bc8f00_operator_call(unsigned int* apValue, void** appObject)
+bool AnimationEventHandlers_lambda_37bc8f00_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_TES(BSTSingletonSDMBase_pinstanceS_16 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_37bc8f00_operator_call
+}   // namespace ns_AnimationEventHandlers_lambda_37bc8f00_operator_call
 
 // @f4 0x140f710c0
-namespace ns_lambda_4a618095_operator_call {
+namespace ns_AnimationEventHandlers_lambda_4a618095_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_4a618095_operator_call(void*, void** handle)
+bool AnimationEventHandlers_lambda_4a618095_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_4a618095_operator_call
+}   // namespace ns_AnimationEventHandlers_lambda_4a618095_operator_call
 
 // @f4 0x140f710e0
-namespace ns_lambda_4a618095_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_AnimationEventHandlers_lambda_4a618095_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool lambda_4a618095_helper_func_cdecl(void* entry)
+bool AnimationEventHandlers_lambda_4a618095_helper_func_cdecl(void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_4a618095_helper_func_cdecl
+}   // namespace ns_AnimationEventHandlers_lambda_4a618095_helper_func_cdecl
 
 // @f4 0x140f71110
-namespace ns_lambda_ec7c26de_operator_call {
+namespace ns_AnimationEventHandlers_lambda_ec7c26de_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -10644,26 +10644,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_ec7c26de_operator_call(void* context, ManagedObject* const& object)
+bool AnimationEventHandlers_lambda_ec7c26de_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_ec7c26de_operator_call
+}   // namespace ns_AnimationEventHandlers_lambda_ec7c26de_operator_call
 
 // @f4 0x140f71160
-namespace ns_lambda_ec7c26de_helper_func_cdecl {
+namespace ns_AnimationEventHandlers_lambda_ec7c26de_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -10671,26 +10671,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_ec7c26de_helper_func_cdecl(ManagedObject* const& object)
+bool AnimationEventHandlers_lambda_ec7c26de_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_ec7c26de_helper_func_cdecl
+}   // namespace ns_AnimationEventHandlers_lambda_ec7c26de_helper_func_cdecl
 
 // @f4 0x140f71200
-namespace ns_lambda_b9970e79_operator_call {
+namespace ns_AnimationEventHandlers_lambda_b9970e79_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -10698,26 +10698,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_b9970e79_operator_call(void* context, ManagedObject* const& object)
+bool AnimationEventHandlers_lambda_b9970e79_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_b9970e79_operator_call
+}   // namespace ns_AnimationEventHandlers_lambda_b9970e79_operator_call
 
 // @f4 0x140f71250
-namespace ns_lambda_b9970e79_helper_func_cdecl {
+namespace ns_AnimationEventHandlers_lambda_b9970e79_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -10725,76 +10725,76 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_b9970e79_helper_func_cdecl(ManagedObject* const& object)
+bool AnimationEventHandlers_lambda_b9970e79_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_b9970e79_helper_func_cdecl
+}   // namespace ns_AnimationEventHandlers_lambda_b9970e79_helper_func_cdecl
 
 // @f4 0x140f712b0
-namespace ns_lambda_78f95ca7_operator_call {
+namespace ns_AnimationEventHandlers_lambda_78f95ca7_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_78f95ca7_operator_call(void*, void** handle)
+bool AnimationEventHandlers_lambda_78f95ca7_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_lambda_78f95ca7_operator_call
+}   // namespace ns_AnimationEventHandlers_lambda_78f95ca7_operator_call
 
 // @f4 0x140f712d0
-namespace ns_lambda_78f95ca7_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_23;
+namespace ns_AnimationEventHandlers_lambda_78f95ca7_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* owner, void* entry);
 
-bool lambda_78f95ca7_helper_func_cdecl(void* entry)
+bool AnimationEventHandlers_lambda_78f95ca7_helper_func_cdecl(void* entry)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, entry);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, entry);
     return true;
 }
-}   // namespace ns_lambda_78f95ca7_helper_func_cdecl
+}   // namespace ns_AnimationEventHandlers_lambda_78f95ca7_helper_func_cdecl
 
 // @f4 0x140f71300
-namespace ns_lambda_dbfea667_operator_call {
+namespace ns_AnimationEventHandlers_lambda_dbfea667_operator_call {
 // The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_16;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_dbfea667_operator_call(void*, void** handle)
+bool AnimationEventHandlers_lambda_dbfea667_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_16, handle);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, handle);
     return true;
 }
-}   // namespace ns_lambda_dbfea667_operator_call
+}   // namespace ns_AnimationEventHandlers_lambda_dbfea667_operator_call
 
 // @f4 0x140f71320
-namespace ns_lambda_dbfea667_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_16;
+namespace ns_AnimationEventHandlers_lambda_dbfea667_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* owner, void* entry);
 
-bool lambda_dbfea667_helper_func_cdecl(void* entry)
+bool AnimationEventHandlers_lambda_dbfea667_helper_func_cdecl(void* entry)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_16, entry);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, entry);
     return true;
 }
-}   // namespace ns_lambda_dbfea667_helper_func_cdecl
+}   // namespace ns_AnimationEventHandlers_lambda_dbfea667_helper_func_cdecl
 
 // @f4 0x140f713c0
-namespace ns_lambda_3428d281_operator_call {
+namespace ns_AnimationEventHandlers_lambda_3428d281_operator_call {
 // The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
 struct Form {
     char unknown000[0x1a];
@@ -10812,28 +10812,28 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int lambda_3428d281_operator_call(TypeMatcher* matcher, Form** slot)
+int AnimationEventHandlers_lambda_3428d281_operator_call(TypeMatcher* matcher, Form** slot)
 {
     if ((*slot)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
     return 1;
 }
-}   // namespace ns_lambda_3428d281_operator_call
+}   // namespace ns_AnimationEventHandlers_lambda_3428d281_operator_call
 
 // @f4 0x140f71400
-namespace ns_lambda_e14575f6_operator_call {
+namespace ns_AnimationEventHandlers_lambda_e14575f6_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
-int lambda_e14575f6_operator_call(void* apArg1)
+int AnimationEventHandlers_lambda_e14575f6_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
     return 1;
 }
-}   // namespace ns_lambda_e14575f6_operator_call
+}   // namespace ns_AnimationEventHandlers_lambda_e14575f6_operator_call
 
 // @f4 0x140f71530
-namespace ns_lambda_8edccceb_operator_call {
+namespace ns_AnimationEventHandlers_lambda_8edccceb_operator_call {
 struct Form
 {
     uint64_t unk00;
@@ -10863,11 +10863,11 @@ struct Functor
     }
 };
 
-uint32_t lambda_8edccceb_operator_call(Functor* self, Form** form)
+uint32_t AnimationEventHandlers_lambda_8edccceb_operator_call(Functor* self, Form** form)
 {
     return (*self)(form);
 }
-}   // namespace ns_lambda_8edccceb_operator_call
+}   // namespace ns_AnimationEventHandlers_lambda_8edccceb_operator_call
 
 // @f4 0x140f71790
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_1dd05823 {
@@ -10943,7 +10943,7 @@ struct EntryArray
     int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_1dd05823(const Context& context) const;
 };
 
-void BGSAudio_PlayOneShot_BGSSoundDescriptorForm_u_int_NiPoint3_NiAVObject(Resource* resource, uint32_t flags, uint64_t* state, void* result);
+void BGSAudio_PlayOneShot_BGSSoundDescriptorForm(Resource* resource, uint32_t flags, uint64_t* state, void* result);
 
 int EntryArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_1dd05823(const Context& context) const
 {
@@ -10966,7 +10966,7 @@ int EntryArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_1dd05
         uint64_t* state = &worker->unkD0;
         Resource* target = secondary ? secondary->target : it->primary->fallback;
         void* res = worker->vtable->unk460(worker);
-        BGSAudio_PlayOneShot_BGSSoundDescriptorForm_u_int_NiPoint3_NiAVObject(target, 0, state, res);
+        BGSAudio_PlayOneShot_BGSSoundDescriptorForm(target, 0, state, res);
     }
     return 1;
 }
@@ -11099,8 +11099,8 @@ template BSContainer::ForEachResult Array<EquippedItem, BSTArrayHeapAllocator>::
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_fd55d80e
 
 // @f4 0x140f719d0
-namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_EaseInRagdollConstraints {
-extern __declspec(thread) int32_t etMemContextS_2;
+namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_EaseInRagdollConstraints {
+extern __declspec(thread) int32_t etMemContextS;
 
 struct AllocationContextScope
 {
@@ -11108,10 +11108,10 @@ struct AllocationContextScope
 
     void Enter(int32_t context)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = context;
+        previous = etMemContextS;
+        etMemContextS = context;
     }
-    void Leave() { etMemContextS_2 = previous; }
+    void Leave() { etMemContextS = previous; }
 };
 
 struct VisitLock
@@ -11184,7 +11184,7 @@ struct EntryCollection
 struct Visitor;
 uint32_t RagdollSystemUtils_EaseInRagdollConstraints_operator_call(Visitor* visitor, Entry* const& entry);
 
-void BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_EaseInRagdollConstraints(EntryCollection* collection, Visitor* visitor)
+void BSAnimationGraphManager_ForEachAnimationGraph_EaseInRagdollConstraints(EntryCollection* collection, Visitor* visitor)
 {
     AllocationContextScope context;
     context.Enter(0x73);
@@ -11202,12 +11202,12 @@ void BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_EaseInRagd
     hold.Leave();
     context.Leave();
 }
-}   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_EaseInRagdollConstraints
+}   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_EaseInRagdollConstraints
 
 // @f4 0x140f71ab0
-namespace ns_IAnimationGraphManagerHolder_ForEachAnimationGraph_RagdollSystemUtils_EaseInRagdollConstraints {
-// IAnimationGraphManagerHolder_ForEachAnimationGraph_RagdollSystemUtils_EaseInRagdollConstraints: asks the object for a reference-counted result (its virtual function 4 fills a pointer); when it
-// gives one, hands it with a_arg to BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_EaseInRagdollConstraints, then drops the reference (deleting the result at zero).
+namespace ns_IAnimationGraphManagerHolder_ForEachAnimationGraph_EaseInRagdollConstraints {
+// IAnimationGraphManagerHolder_ForEachAnimationGraph_EaseInRagdollConstraints: asks the object for a reference-counted result (its virtual function 4 fills a pointer); when it
+// gives one, hands it with a_arg to BSAnimationGraphManager_ForEachAnimationGraph_EaseInRagdollConstraints, then drops the reference (deleting the result at zero).
 // src: reasoned (the shape of a smart pointer local; name unknown)
 
 class Result {
@@ -11217,7 +11217,7 @@ public:
     volatile long refCount;  // 08
 };
 
-void BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_EaseInRagdollConstraints(Result* a_result, void* a_arg);
+void BSAnimationGraphManager_ForEachAnimationGraph_EaseInRagdollConstraints(Result* a_result, void* a_arg);
 
 class Object {
 public:
@@ -11227,26 +11227,26 @@ public:
     virtual void Unk03();
     virtual bool Unk04(Result** a_result);  // 20
 
-    void IAnimationGraphManagerHolder_ForEachAnimationGraph_RagdollSystemUtils_EaseInRagdollConstraints(void* a_arg);
+    void IAnimationGraphManagerHolder_ForEachAnimationGraph_EaseInRagdollConstraints(void* a_arg);
 };
 
-void Object::IAnimationGraphManagerHolder_ForEachAnimationGraph_RagdollSystemUtils_EaseInRagdollConstraints(void* a_arg)
+void Object::IAnimationGraphManagerHolder_ForEachAnimationGraph_EaseInRagdollConstraints(void* a_arg)
 {
     Result* result = 0;
     if (Unk04(&result)) {
-        BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_EaseInRagdollConstraints(result, a_arg);
+        BSAnimationGraphManager_ForEachAnimationGraph_EaseInRagdollConstraints(result, a_arg);
     }
     Result* held = result;
     if (held && _InterlockedDecrement(&held->refCount) == 0) {
         delete held;
     }
 }
-}   // namespace ns_IAnimationGraphManagerHolder_ForEachAnimationGraph_RagdollSystemUtils_EaseInRagdollConstraints
+}   // namespace ns_IAnimationGraphManagerHolder_ForEachAnimationGraph_EaseInRagdollConstraints
 
 // @f4 0x140f71be0
-namespace ns_IAnimationGraphManagerHolder_ForEachAnimationGraph_RagdollSystemUtils_GetRagdollPhysicsWorldFunctor {
-// IAnimationGraphManagerHolder_ForEachAnimationGraph_RagdollSystemUtils_GetRagdollPhysicsWorldFunctor: asks the object for a reference-counted result (its virtual function 4 fills a pointer); when it
-// gives one, hands it with a_arg to BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_GetRagdollPhysicsWorldFunctor, then drops the reference (deleting the result at zero).
+namespace ns_IAnimationGraphManagerHolder_ForEachAnimationGraph_GetRagdollPhysicsWorldFunctor {
+// IAnimationGraphManagerHolder_ForEachAnimationGraph_GetRagdollPhysicsWorldFunctor: asks the object for a reference-counted result (its virtual function 4 fills a pointer); when it
+// gives one, hands it with a_arg to BSAnimationGraphManager_ForEachAnimationGraph_GetRagdollPhysicsWorldFunctor, then drops the reference (deleting the result at zero).
 // src: reasoned (the shape of a smart pointer local; name unknown)
 
 class Result {
@@ -11256,7 +11256,7 @@ public:
     volatile long refCount;  // 08
 };
 
-void BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_GetRagdollPhysicsWorldFunctor(Result* a_result, void* a_arg);
+void BSAnimationGraphManager_ForEachAnimationGraph_GetRagdollPhysicsWorldFunctor(Result* a_result, void* a_arg);
 
 class Object {
 public:
@@ -11266,21 +11266,21 @@ public:
     virtual void Unk03();
     virtual bool Unk04(Result** a_result);  // 20
 
-    void IAnimationGraphManagerHolder_ForEachAnimationGraph_RagdollSystemUtils_GetRagdollPhysicsWorldFunctor(void* a_arg);
+    void IAnimationGraphManagerHolder_ForEachAnimationGraph_GetRagdollPhysicsWorldFunctor(void* a_arg);
 };
 
-void Object::IAnimationGraphManagerHolder_ForEachAnimationGraph_RagdollSystemUtils_GetRagdollPhysicsWorldFunctor(void* a_arg)
+void Object::IAnimationGraphManagerHolder_ForEachAnimationGraph_GetRagdollPhysicsWorldFunctor(void* a_arg)
 {
     Result* result = 0;
     if (Unk04(&result)) {
-        BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_GetRagdollPhysicsWorldFunctor(result, a_arg);
+        BSAnimationGraphManager_ForEachAnimationGraph_GetRagdollPhysicsWorldFunctor(result, a_arg);
     }
     Result* held = result;
     if (held && _InterlockedDecrement(&held->refCount) == 0) {
         delete held;
     }
 }
-}   // namespace ns_IAnimationGraphManagerHolder_ForEachAnimationGraph_RagdollSystemUtils_GetRagdollPhysicsWorldFunctor
+}   // namespace ns_IAnimationGraphManagerHolder_ForEachAnimationGraph_GetRagdollPhysicsWorldFunctor
 
 // @f4 0x140f71c30
 namespace ns_Actor_ForEachAttackState_lambda_7a2acddf {
@@ -11406,7 +11406,7 @@ struct GameObject
 };
 
 int AIProcess_ForEachEquippedItem_lambda_75e11f0a(void* parser, uint8_t op, ParseContext* context);
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(uint64_t* subobject, int first, int second);
+void BGSObjectInstance_ctor_TESForm(uint64_t* subobject, int first, int second);
 
 inline int NotRange(uint32_t k) { switch (k) { case 15: case 16: case 17: return 0; } return 1; }
 int Actor_ForEachAttackState_lambda_7a2acddf(GameObject* object, void* value)
@@ -11422,7 +11422,7 @@ int Actor_ForEachAttackState_lambda_7a2acddf(GameObject* object, void* value)
     if (status != 1 || flag || (object->flags & 0xe000000) == 0)
         return status;
 
-    BGSObjectInstance_ctor_TESForm_TBO_InstanceData(&result.unk10, 0, 0);
+    BGSObjectInstance_ctor_TESForm(&result.unk10, 0, 0);
 
     uint32_t kind = (object->flags >> 25) & 7;
     int special = NotRange(kind);
@@ -11703,7 +11703,7 @@ int AIProcess_ForEachEquippedWeapon_lambda_88f31714(Registry* registry, VisitorC
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_88f31714
 
 // @f4 0x140f72470
-namespace ns_BSTScatterTableKernel_SetAt_AnimationEventHandlers {
+namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationEventHandlers {
 // BSFixedString: a pooled engine string, one pointer wide; the copy constructor is bound by name.
 class BSFixedString
 {
@@ -11728,10 +11728,10 @@ struct ScatterEntry
 };
 
 // CRC-32 of a 64-bit value into a_result.
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned int* a_result, unsigned long long a_value, unsigned int a_seed);
+void BSCRC32_GenerateCRC_uint64(unsigned int* a_result, unsigned long long a_value, unsigned int a_seed);
 
 // Builds an entry in place (null-tested) from its next link, key and value.
-void BSTScatterTableKernel_ConstructEntry_AnimationEventHandlers(ScatterEntry* a_entry, ScatterEntry* a_next, const BSFixedString& a_key, void* const& a_value);
+void BSTScatterTableKernel_ConstructEntry_IHandlerFunctor_256(ScatterEntry* a_entry, ScatterEntry* a_next, const BSFixedString& a_key, void* const& a_value);
 
 struct ScatterTable
 {
@@ -11741,7 +11741,7 @@ struct ScatterTable
 	uint32_t m_lastFree;           // 0C
 	ScatterEntry* m_eolPtr;   // 10
 
-	ScatterEntry* BSTScatterTableKernel_GetNewEntry_AnimationEventHandlers(ScatterEntry* a_entries);
+	ScatterEntry* BSTScatterTableKernel_GetNewEntry_IHandlerFunctor_256(ScatterEntry* a_entries);
 
 	// The entry holding the key in the chain that starts at a_start, or null.
 	ScatterEntry* Find(ScatterEntry* a_start, const BSFixedString& a_key) const
@@ -11755,11 +11755,11 @@ struct ScatterTable
 		} while (iter != m_eolPtr);
 		return 0;
 	}
-	bool BSTScatterTableKernel_SetAt_AnimationEventHandlers(ScatterEntry* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value);
+	bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationEventHandlers(ScatterEntry* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value);
 };
 
 // Inserts or overwrites the value for a key whose hash is given; moves an entry that sits outside its own chain.
-bool ScatterTable::BSTScatterTableKernel_SetAt_AnimationEventHandlers(ScatterEntry* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value)
+bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationEventHandlers(ScatterEntry* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value)
 {
 	bool inserted = false;
 	if (a_entries) {
@@ -11774,13 +11774,13 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_AnimationEventHandlers(ScatterEnt
 				found->m_value = a_value;
 				inserted = true;
 			} else {
-				ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_AnimationEventHandlers(a_entries);
+				ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_IHandlerFunctor_256(a_entries);
 				if (freeEntry) {
 					unsigned int hash;
-					BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, (unsigned long long)entry->m_key.m_data, 0);
+					BSCRC32_GenerateCRC_uint64(&hash, (unsigned long long)entry->m_key.m_data, 0);
 					ScatterEntry* home = &a_entries[hash & (m_size - 1)];
 					if (entry == home) {
-						BSTScatterTableKernel_ConstructEntry_AnimationEventHandlers(freeEntry, entry->m_next, a_key, a_value);
+						BSTScatterTableKernel_ConstructEntry_IHandlerFunctor_256(freeEntry, entry->m_next, a_key, a_value);
 						entry->m_next = freeEntry;
 					} else {
 						ScatterEntry* prev = home;
@@ -11789,7 +11789,7 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_AnimationEventHandlers(ScatterEnt
 						}
 						memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
 						prev->m_next = freeEntry;
-						BSTScatterTableKernel_ConstructEntry_AnimationEventHandlers(entry, m_eolPtr, a_key, a_value);
+						BSTScatterTableKernel_ConstructEntry_IHandlerFunctor_256(entry, m_eolPtr, a_key, a_value);
 					}
 					inserted = true;
 				}
@@ -11798,14 +11798,14 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_AnimationEventHandlers(ScatterEnt
 	}
 	return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_AnimationEventHandlers
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationEventHandlers
 
 // @f4 0x140f725e0
-namespace ns_BSTScatterTableBase_SetAtImpl_AnimationEventHandlers {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationEventHandlers {
 extern "C" {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned int* outSlot, void*, unsigned int);
-unsigned char BSTScatterTableKernel_SetAt_AnimationEventHandlers(void* self, void* list, unsigned int index, void* item, void* arg5, void* arg6);
-void BSTScatterTableBase_Rehash_AnimationEventHandlers(void* self);
+void BSCRC32_GenerateCRC_uint64(unsigned int* outSlot, void*, unsigned int);
+unsigned char BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationEventHandlers(void* self, void* list, unsigned int index, void* item, void* arg5, void* arg6);
+void BSTScatterTableBase_Rehash_IHandlerFunctor_256(void* self);
 }
 
 struct EntryOwner
@@ -11821,20 +11821,20 @@ unsigned char ResolveEntryAndInvoke(EntryOwner* self, void** item, void* arg3, v
     unsigned int index;
     unsigned char result;
 
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&slot, *item, 0);
+    BSCRC32_GenerateCRC_uint64(&slot, *item, 0);
     index = slot;
-    result = BSTScatterTableKernel_SetAt_AnimationEventHandlers(self, self->entryList_1818, index, item, arg3, arg4);
+    result = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationEventHandlers(self, self->entryList_1818, index, item, arg3, arg4);
     while (result == 0)
     {
-        BSTScatterTableBase_Rehash_AnimationEventHandlers(self);
-        result = BSTScatterTableKernel_SetAt_AnimationEventHandlers(self, self->entryList_1818, index, item, arg3, arg4);
+        BSTScatterTableBase_Rehash_IHandlerFunctor_256(self);
+        result = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationEventHandlers(self, self->entryList_1818, index, item, arg3, arg4);
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_AnimationEventHandlers
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationEventHandlers
 
 // @f4 0x140f72680
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers {
+namespace ns_AutoRegisterCreator_ctor_ActionActivateDoneHandler {
 class ActionActivateDoneHandler;
 class Actor;
 class BSFixedString;
@@ -11860,7 +11860,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -11870,7 +11870,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -11885,7 +11885,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -11904,10 +11904,10 @@ AutoRegisterCreator<ActionActivateDoneHandler, BSTCreateFactoryManager<BSFixedSt
     : AutoRegisterFactory<BSTDerivedCreator<ActionActivateDoneHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers
+}   // namespace ns_AutoRegisterCreator_ctor_ActionActivateDoneHandler
 
 // @f4 0x140f726d0
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_2 {
+namespace ns_AutoRegisterCreator_ctor_AddRagdollHandler {
 class Actor;
 class AddRagdollHandler;
 class BSFixedString;
@@ -11933,7 +11933,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -11943,7 +11943,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -11958,7 +11958,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -11977,10 +11977,10 @@ AutoRegisterCreator<AddRagdollHandler, BSTCreateFactoryManager<BSFixedString, IH
     : AutoRegisterFactory<BSTDerivedCreator<AddRagdollHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_2
+}   // namespace ns_AutoRegisterCreator_ctor_AddRagdollHandler
 
 // @f4 0x140f72720
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_3 {
+namespace ns_AutoRegisterCreator_ctor_AlertStateChangeHandler {
 struct FixedString
 {
     const char* text;
@@ -11997,28 +11997,28 @@ struct AlertStateChangeRegistration
 {
     const void* vtable;
 
-    AlertStateChangeRegistration* AutoRegisterCreator_ctor_AnimationEventHandlers(const FixedString& name);
+    AlertStateChangeRegistration* AutoRegisterCreator_ctor_AlertStateChangeHandler(const FixedString& name);
 };
 
-extern const void* const AutoRegisterFactory_vftable_258[];
-extern const void* const AutoRegisterCreator_vftable_196[];
+extern const void* const AutoRegisterFactory_vftable_AlertStateChangeHandler[];
+extern const void* const AutoRegisterCreator_vftable_AlertStateChangeHandler[];
 
-HandlerFactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
-void BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(HandlerRegistry* registry, const FixedString& name,
+HandlerFactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
+void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(HandlerRegistry* registry, const FixedString& name,
                    AlertStateChangeRegistration* const* creator);
 
-AlertStateChangeRegistration* AlertStateChangeRegistration::AutoRegisterCreator_ctor_AnimationEventHandlers(const FixedString& name)
+AlertStateChangeRegistration* AlertStateChangeRegistration::AutoRegisterCreator_ctor_AlertStateChangeHandler(const FixedString& name)
 {
-    vtable = AutoRegisterFactory_vftable_258;
+    vtable = AutoRegisterFactory_vftable_AlertStateChangeHandler;
     AlertStateChangeRegistration* creator = this;
-    BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(&BSTSingletonImplicit_QInstance_ActorEventSystem()->handlers, name, &creator);
-    vtable = AutoRegisterCreator_vftable_196;
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(&BSTSingletonImplicit_QInstance_IHandlerFunctor()->handlers, name, &creator);
+    vtable = AutoRegisterCreator_vftable_AlertStateChangeHandler;
     return this;
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_3
+}   // namespace ns_AutoRegisterCreator_ctor_AlertStateChangeHandler
 
 // @f4 0x140f72770
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_4 {
+namespace ns_AutoRegisterCreator_ctor_AllowRotationHandler {
 class Actor;
 class AllowRotationHandler;
 class BSFixedString;
@@ -12044,7 +12044,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -12054,7 +12054,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -12069,7 +12069,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -12088,10 +12088,10 @@ AutoRegisterCreator<AllowRotationHandler, BSTCreateFactoryManager<BSFixedString,
     : AutoRegisterFactory<BSTDerivedCreator<AllowRotationHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_4
+}   // namespace ns_AutoRegisterCreator_ctor_AllowRotationHandler
 
 // @f4 0x140f727c0
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_5 {
+namespace ns_AutoRegisterCreator_ctor_AnimatedCameraDeltaStartHandler {
 class Actor;
 class AnimatedCameraDeltaStartHandler;
 class BSFixedString;
@@ -12117,7 +12117,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -12127,7 +12127,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -12142,7 +12142,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -12161,10 +12161,10 @@ AutoRegisterCreator<AnimatedCameraDeltaStartHandler, BSTCreateFactoryManager<BSF
     : AutoRegisterFactory<BSTDerivedCreator<AnimatedCameraDeltaStartHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_5
+}   // namespace ns_AutoRegisterCreator_ctor_AnimatedCameraDeltaStartHandler
 
 // @f4 0x140f72810
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_6 {
+namespace ns_AutoRegisterCreator_ctor_AnimatedCameraEndHandler {
 class Actor;
 class AnimatedCameraEndHandler;
 class BSFixedString;
@@ -12190,7 +12190,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -12200,7 +12200,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -12215,7 +12215,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -12234,10 +12234,10 @@ AutoRegisterCreator<AnimatedCameraEndHandler, BSTCreateFactoryManager<BSFixedStr
     : AutoRegisterFactory<BSTDerivedCreator<AnimatedCameraEndHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_6
+}   // namespace ns_AutoRegisterCreator_ctor_AnimatedCameraEndHandler
 
 // @f4 0x140f72860
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_7 {
+namespace ns_AutoRegisterCreator_ctor_AnimatedCameraStartHandler {
 class Actor;
 class AnimatedCameraStartHandler;
 class BSFixedString;
@@ -12263,7 +12263,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -12273,7 +12273,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -12288,7 +12288,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -12307,10 +12307,10 @@ AutoRegisterCreator<AnimatedCameraStartHandler, BSTCreateFactoryManager<BSFixedS
     : AutoRegisterFactory<BSTDerivedCreator<AnimatedCameraStartHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_7
+}   // namespace ns_AutoRegisterCreator_ctor_AnimatedCameraStartHandler
 
 // @f4 0x140f728b0
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_8 {
+namespace ns_AutoRegisterCreator_ctor_AnimationDrivenHandler {
 class Actor;
 class AnimationDrivenHandler;
 class BSFixedString;
@@ -12336,7 +12336,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -12346,7 +12346,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -12361,7 +12361,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -12380,10 +12380,10 @@ AutoRegisterCreator<AnimationDrivenHandler, BSTCreateFactoryManager<BSFixedStrin
     : AutoRegisterFactory<BSTDerivedCreator<AnimationDrivenHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_8
+}   // namespace ns_AutoRegisterCreator_ctor_AnimationDrivenHandler
 
 // @f4 0x140f72900
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_9 {
+namespace ns_AutoRegisterCreator_ctor_AnimationObjectDrawHandler {
 class Actor;
 class AnimationObjectDrawHandler;
 class BSFixedString;
@@ -12409,7 +12409,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -12419,7 +12419,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -12434,7 +12434,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -12453,10 +12453,10 @@ AutoRegisterCreator<AnimationObjectDrawHandler, BSTCreateFactoryManager<BSFixedS
     : AutoRegisterFactory<BSTDerivedCreator<AnimationObjectDrawHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_9
+}   // namespace ns_AutoRegisterCreator_ctor_AnimationObjectDrawHandler
 
 // @f4 0x140f72950
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_10 {
+namespace ns_AutoRegisterCreator_ctor_AnimationObjectLoadHandler {
 class Actor;
 class AnimationObjectLoadHandler;
 class BSFixedString;
@@ -12482,7 +12482,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -12492,7 +12492,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -12507,7 +12507,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -12526,10 +12526,10 @@ AutoRegisterCreator<AnimationObjectLoadHandler, BSTCreateFactoryManager<BSFixedS
     : AutoRegisterFactory<BSTDerivedCreator<AnimationObjectLoadHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_10
+}   // namespace ns_AutoRegisterCreator_ctor_AnimationObjectLoadHandler
 
 // @f4 0x140f729a0
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_11 {
+namespace ns_AutoRegisterCreator_ctor_AnticipateAttackHandler {
 class Actor;
 class AnticipateAttackHandler;
 class BSFixedString;
@@ -12555,7 +12555,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -12565,7 +12565,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -12580,7 +12580,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -12599,10 +12599,10 @@ AutoRegisterCreator<AnticipateAttackHandler, BSTCreateFactoryManager<BSFixedStri
     : AutoRegisterFactory<BSTDerivedCreator<AnticipateAttackHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_11
+}   // namespace ns_AutoRegisterCreator_ctor_AnticipateAttackHandler
 
 // @f4 0x140f729f0
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_12 {
+namespace ns_AutoRegisterCreator_ctor_ArrowAttachHandler {
 class Actor;
 class ArrowAttachHandler;
 class BSFixedString;
@@ -12628,7 +12628,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -12638,7 +12638,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -12653,7 +12653,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -12672,10 +12672,10 @@ AutoRegisterCreator<ArrowAttachHandler, BSTCreateFactoryManager<BSFixedString, I
     : AutoRegisterFactory<BSTDerivedCreator<ArrowAttachHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_12
+}   // namespace ns_AutoRegisterCreator_ctor_ArrowAttachHandler
 
 // @f4 0x140f72a40
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_13 {
+namespace ns_AutoRegisterCreator_ctor_ArrowDetachHandler {
 class Actor;
 class ArrowDetachHandler;
 class BSFixedString;
@@ -12701,7 +12701,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -12711,7 +12711,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -12726,7 +12726,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -12745,10 +12745,10 @@ AutoRegisterCreator<ArrowDetachHandler, BSTCreateFactoryManager<BSFixedString, I
     : AutoRegisterFactory<BSTDerivedCreator<ArrowDetachHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_13
+}   // namespace ns_AutoRegisterCreator_ctor_ArrowDetachHandler
 
 // @f4 0x140f72a90
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_14 {
+namespace ns_AutoRegisterCreator_ctor_AttachReferenceHandler {
 class Actor;
 class AttachReferenceHandler;
 class BSFixedString;
@@ -12774,7 +12774,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -12784,7 +12784,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -12799,7 +12799,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -12818,10 +12818,10 @@ AutoRegisterCreator<AttachReferenceHandler, BSTCreateFactoryManager<BSFixedStrin
     : AutoRegisterFactory<BSTDerivedCreator<AttachReferenceHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_14
+}   // namespace ns_AutoRegisterCreator_ctor_AttachReferenceHandler
 
 // @f4 0x140f72ae0
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_15 {
+namespace ns_AutoRegisterCreator_ctor_AttackStateChangeHandler0 {
 class Actor;
 class AttackStateChangeHandler0;
 class BSFixedString;
@@ -12847,7 +12847,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -12857,7 +12857,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -12872,7 +12872,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -12891,10 +12891,10 @@ AutoRegisterCreator<AttackStateChangeHandler0, BSTCreateFactoryManager<BSFixedSt
     : AutoRegisterFactory<BSTDerivedCreator<AttackStateChangeHandler0, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_15
+}   // namespace ns_AutoRegisterCreator_ctor_AttackStateChangeHandler0
 
 // @f4 0x140f72b30
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_16 {
+namespace ns_AutoRegisterCreator_ctor_AttackStateChangeHandler1 {
 class Actor;
 class AttackStateChangeHandler1;
 class BSFixedString;
@@ -12920,7 +12920,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -12930,7 +12930,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -12945,7 +12945,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -12964,10 +12964,10 @@ AutoRegisterCreator<AttackStateChangeHandler1, BSTCreateFactoryManager<BSFixedSt
     : AutoRegisterFactory<BSTDerivedCreator<AttackStateChangeHandler1, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_16
+}   // namespace ns_AutoRegisterCreator_ctor_AttackStateChangeHandler1
 
 // @f4 0x140f72b80
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_17 {
+namespace ns_AutoRegisterCreator_ctor_AttackStateChangeHandler2 {
 class Actor;
 class AttackStateChangeHandler2;
 class BSFixedString;
@@ -12993,7 +12993,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -13003,7 +13003,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -13018,7 +13018,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -13037,10 +13037,10 @@ AutoRegisterCreator<AttackStateChangeHandler2, BSTCreateFactoryManager<BSFixedSt
     : AutoRegisterFactory<BSTDerivedCreator<AttackStateChangeHandler2, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_17
+}   // namespace ns_AutoRegisterCreator_ctor_AttackStateChangeHandler2
 
 // @f4 0x140f72bd0
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_18 {
+namespace ns_AutoRegisterCreator_ctor_AttackStateChangeHandler3 {
 class Actor;
 class AttackStateChangeHandler3;
 class BSFixedString;
@@ -13066,7 +13066,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -13076,7 +13076,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -13091,7 +13091,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -13110,10 +13110,10 @@ AutoRegisterCreator<AttackStateChangeHandler3, BSTCreateFactoryManager<BSFixedSt
     : AutoRegisterFactory<BSTDerivedCreator<AttackStateChangeHandler3, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_18
+}   // namespace ns_AutoRegisterCreator_ctor_AttackStateChangeHandler3
 
 // @f4 0x140f72c20
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_19 {
+namespace ns_AutoRegisterCreator_ctor_AttackStateChangeHandler4 {
 class Actor;
 class AttackStateChangeHandler4;
 class BSFixedString;
@@ -13139,7 +13139,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -13149,7 +13149,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -13164,7 +13164,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -13183,10 +13183,10 @@ AutoRegisterCreator<AttackStateChangeHandler4, BSTCreateFactoryManager<BSFixedSt
     : AutoRegisterFactory<BSTDerivedCreator<AttackStateChangeHandler4, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_19
+}   // namespace ns_AutoRegisterCreator_ctor_AttackStateChangeHandler4
 
 // @f4 0x140f72c70
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_20 {
+namespace ns_AutoRegisterCreator_ctor_AttackStateChangeHandler {
 class Actor;
 class AttackStateChangeHandler;
 class BSFixedString;
@@ -13212,7 +13212,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -13222,7 +13222,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -13237,7 +13237,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -13256,10 +13256,10 @@ AutoRegisterCreator<AttackStateChangeHandler, BSTCreateFactoryManager<BSFixedStr
     : AutoRegisterFactory<BSTDerivedCreator<AttackStateChangeHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_20
+}   // namespace ns_AutoRegisterCreator_ctor_AttackStateChangeHandler
 
 // @f4 0x140f72cc0
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_21 {
+namespace ns_AutoRegisterCreator_ctor_AttackStopHandler {
 class Actor;
 class AttackStopHandler;
 class BSFixedString;
@@ -13285,7 +13285,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -13295,7 +13295,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -13310,7 +13310,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -13329,10 +13329,10 @@ AutoRegisterCreator<AttackStopHandler, BSTCreateFactoryManager<BSFixedString, IH
     : AutoRegisterFactory<BSTDerivedCreator<AttackStopHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_21
+}   // namespace ns_AutoRegisterCreator_ctor_AttackStopHandler
 
 // @f4 0x140f72d10
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_22 {
+namespace ns_AutoRegisterCreator_ctor_AttackWinEndHandler {
 class Actor;
 class AttackWinEndHandler;
 class BSFixedString;
@@ -13358,7 +13358,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -13368,7 +13368,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -13383,7 +13383,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -13402,14 +13402,14 @@ AutoRegisterCreator<AttackWinEndHandler, BSTCreateFactoryManager<BSFixedString, 
     : AutoRegisterFactory<BSTDerivedCreator<AttackWinEndHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_22
+}   // namespace ns_AutoRegisterCreator_ctor_AttackWinEndHandler
 
 // @f4 0x140f72d60
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_23 {
+namespace ns_AutoRegisterCreator_ctor_AttackWinStartHandler {
 // vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
-extern const void* const AutoRegisterFactory_vftable_157[];
-extern const void* const AutoRegisterCreator_vftable_96[];
+extern const void* const AutoRegisterFactory_vftable_AttackWinStartHandler[];
+extern const void* const AutoRegisterCreator_vftable_AttackWinStartHandler[];
 
 struct FixedString {
     const char* data;
@@ -13420,30 +13420,30 @@ struct FactoryManager {
     char factories[1];   // 08 (map name -> creator)
 };
 // BSTCreateFactoryManager singleton.
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 // Register a creator under a name.
-void BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(void* factories, const FixedString& name, void* const& creator);
+void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(void* factories, const FixedString& name, void* const& creator);
 
 // Stand-in for AutoRegisterCreator<ZeroPitchHandler, ...>.
-struct AutoRegisterCreator140f72d60 {
+struct LocalAutoRegisterCreator {
     const void* const* vftable;
 
-    AutoRegisterCreator140f72d60* AutoRegisterCreator_ctor_AnimationEventHandlers_5(const FixedString& name);
+    LocalAutoRegisterCreator* AutoRegisterCreator_ctor_AttackWinStartHandler(const FixedString& name);
 };
 
 // src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-AutoRegisterCreator140f72d60* AutoRegisterCreator140f72d60::AutoRegisterCreator_ctor_AnimationEventHandlers_5(const FixedString& name)
+LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_AttackWinStartHandler(const FixedString& name)
 {
-    vftable = AutoRegisterFactory_vftable_157;
+    vftable = AutoRegisterFactory_vftable_AttackWinStartHandler;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSTSingletonImplicit_QInstance_ActorEventSystem()->factories, name, self);
-    vftable = AutoRegisterCreator_vftable_96;
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSTSingletonImplicit_QInstance_IHandlerFunctor()->factories, name, self);
+    vftable = AutoRegisterCreator_vftable_AttackWinStartHandler;
     return this;
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_23
+}   // namespace ns_AutoRegisterCreator_ctor_AttackWinStartHandler
 
 // @f4 0x140f72db0
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_24 {
+namespace ns_AutoRegisterCreator_ctor_AwakeSoundFadeHandler {
 class Actor;
 class AwakeSoundFadeHandler;
 class BSFixedString;
@@ -13469,7 +13469,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -13479,7 +13479,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -13494,7 +13494,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -13513,10 +13513,10 @@ AutoRegisterCreator<AwakeSoundFadeHandler, BSTCreateFactoryManager<BSFixedString
     : AutoRegisterFactory<BSTDerivedCreator<AwakeSoundFadeHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_24
+}   // namespace ns_AutoRegisterCreator_ctor_AwakeSoundFadeHandler
 
 // @f4 0x140f72e00
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_25 {
+namespace ns_AutoRegisterCreator_ctor_AwakeSoundPauseHandler {
 class Actor;
 class AwakeSoundPauseHandler;
 class BSFixedString;
@@ -13542,7 +13542,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -13552,7 +13552,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -13567,7 +13567,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -13586,10 +13586,10 @@ AutoRegisterCreator<AwakeSoundPauseHandler, BSTCreateFactoryManager<BSFixedStrin
     : AutoRegisterFactory<BSTDerivedCreator<AwakeSoundPauseHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_25
+}   // namespace ns_AutoRegisterCreator_ctor_AwakeSoundPauseHandler
 
 // @f4 0x140f72e50
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_26 {
+namespace ns_AutoRegisterCreator_ctor_AwakeSoundResumeHandler {
 class Actor;
 class AwakeSoundResumeHandler;
 class BSFixedString;
@@ -13615,7 +13615,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -13625,7 +13625,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -13640,7 +13640,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -13659,10 +13659,10 @@ AutoRegisterCreator<AwakeSoundResumeHandler, BSTCreateFactoryManager<BSFixedStri
     : AutoRegisterFactory<BSTDerivedCreator<AwakeSoundResumeHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_26
+}   // namespace ns_AutoRegisterCreator_ctor_AwakeSoundResumeHandler
 
 // @f4 0x140f72ea0
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_27 {
+namespace ns_AutoRegisterCreator_ctor_AwakeSoundStopHandler {
 class BSFixedString;
 class Actor;
 class AwakeSoundStopHandler;
@@ -13686,8 +13686,8 @@ struct CreatorBase
     virtual void Create() {}
 };
 
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
-void BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(CreatorTable* table, const BSFixedString* name, CreatorBase** creator);
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
+void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(CreatorTable* table, const BSFixedString* name, CreatorBase** creator);
 
 template <class THandler, class TArg>
 class IHandlerFunctor
@@ -13712,8 +13712,8 @@ public:
     AutoRegisterFactory(const BSFixedString* name)
     {
         CreatorBase* creator = this;
-        FactoryManager* manager = BSTSingletonImplicit_QInstance_ActorEventSystem();
-        BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(&manager->table, name, &creator);
+        FactoryManager* manager = BSTSingletonImplicit_QInstance_IHandlerFunctor();
+        BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(&manager->table, name, &creator);
     }
 };
 
@@ -13736,10 +13736,10 @@ AutoRegisterCreator<THandler, TManager>::AutoRegisterCreator(const BSFixedString
 }
 
 template class AutoRegisterCreator<AwakeSoundStopHandler, SoundStopFactoryManager>;
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_27
+}   // namespace ns_AutoRegisterCreator_ctor_AwakeSoundStopHandler
 
 // @f4 0x140f72ef0
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_28 {
+namespace ns_AutoRegisterCreator_ctor_BedEnterHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -13765,7 +13765,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -13775,7 +13775,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -13790,7 +13790,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -13809,10 +13809,10 @@ AutoRegisterCreator<BedEnterHandler, BSTCreateFactoryManager<BSFixedString, IHan
     : AutoRegisterFactory<BSTDerivedCreator<BedEnterHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_28
+}   // namespace ns_AutoRegisterCreator_ctor_BedEnterHandler
 
 // @f4 0x140f72f40
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_29 {
+namespace ns_AutoRegisterCreator_ctor_BedFurnitureExitHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -13838,7 +13838,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -13848,7 +13848,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -13863,7 +13863,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -13882,10 +13882,10 @@ AutoRegisterCreator<BedFurnitureExitHandler, BSTCreateFactoryManager<BSFixedStri
     : AutoRegisterFactory<BSTDerivedCreator<BedFurnitureExitHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_29
+}   // namespace ns_AutoRegisterCreator_ctor_BedFurnitureExitHandler
 
 // @f4 0x140f72f90
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_30 {
+namespace ns_AutoRegisterCreator_ctor_BowDrawnHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -13911,7 +13911,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -13921,7 +13921,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -13936,7 +13936,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -13955,14 +13955,14 @@ AutoRegisterCreator<BowDrawnHandler, BSTCreateFactoryManager<BSFixedString, IHan
     : AutoRegisterFactory<BSTDerivedCreator<BowDrawnHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_30
+}   // namespace ns_AutoRegisterCreator_ctor_BowDrawnHandler
 
 // @f4 0x140f72fe0
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_31 {
+namespace ns_AutoRegisterCreator_ctor_BowReleaseHandler {
 // vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
-extern const void* const AutoRegisterFactory_vftable_201[];
-extern const void* const AutoRegisterCreator_vftable_140[];
+extern const void* const AutoRegisterFactory_vftable_BowReleaseHandler[];
+extern const void* const AutoRegisterCreator_vftable_BowReleaseHandler[];
 
 struct FixedString {
     const char* data;
@@ -13973,30 +13973,30 @@ struct FactoryManager {
     char factories[1];   // 08 (map name -> creator)
 };
 // BSTCreateFactoryManager singleton.
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 // Register a creator under a name.
-void BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(void* factories, const FixedString& name, void* const& creator);
+void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(void* factories, const FixedString& name, void* const& creator);
 
 // Stand-in for AutoRegisterCreator<ZeroPitchHandler, ...>.
-struct AutoRegisterCreator140f72fe0 {
+struct LocalAutoRegisterCreator {
     const void* const* vftable;
 
-    AutoRegisterCreator140f72fe0* AutoRegisterCreator_ctor_AnimationEventHandlers_10(const FixedString& name);
+    LocalAutoRegisterCreator* AutoRegisterCreator_ctor_BowReleaseHandler(const FixedString& name);
 };
 
 // src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-AutoRegisterCreator140f72fe0* AutoRegisterCreator140f72fe0::AutoRegisterCreator_ctor_AnimationEventHandlers_10(const FixedString& name)
+LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_BowReleaseHandler(const FixedString& name)
 {
-    vftable = AutoRegisterFactory_vftable_201;
+    vftable = AutoRegisterFactory_vftable_BowReleaseHandler;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSTSingletonImplicit_QInstance_ActorEventSystem()->factories, name, self);
-    vftable = AutoRegisterCreator_vftable_140;
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSTSingletonImplicit_QInstance_IHandlerFunctor()->factories, name, self);
+    vftable = AutoRegisterCreator_vftable_BowReleaseHandler;
     return this;
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_31
+}   // namespace ns_AutoRegisterCreator_ctor_BowReleaseHandler
 
 // @f4 0x140f73030
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_32 {
+namespace ns_AutoRegisterCreator_ctor_BowZoomStartHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -14022,7 +14022,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -14032,7 +14032,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -14047,7 +14047,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -14066,10 +14066,10 @@ AutoRegisterCreator<BowZoomStartHandler, BSTCreateFactoryManager<BSFixedString, 
     : AutoRegisterFactory<BSTDerivedCreator<BowZoomStartHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_32
+}   // namespace ns_AutoRegisterCreator_ctor_BowZoomStartHandler
 
 // @f4 0x140f73080
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_33 {
+namespace ns_AutoRegisterCreator_ctor_BowZoomStopHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -14095,7 +14095,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -14105,7 +14105,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -14120,7 +14120,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -14139,10 +14139,10 @@ AutoRegisterCreator<BowZoomStopHandler, BSTCreateFactoryManager<BSFixedString, I
     : AutoRegisterFactory<BSTDerivedCreator<BowZoomStopHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_33
+}   // namespace ns_AutoRegisterCreator_ctor_BowZoomStopHandler
 
 // @f4 0x140f730d0
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_34 {
+namespace ns_AutoRegisterCreator_ctor_CameraOverrideStartHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -14168,7 +14168,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -14178,7 +14178,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -14193,7 +14193,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -14212,10 +14212,10 @@ AutoRegisterCreator<CameraOverrideStartHandler, BSTCreateFactoryManager<BSFixedS
     : AutoRegisterFactory<BSTDerivedCreator<CameraOverrideStartHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_34
+}   // namespace ns_AutoRegisterCreator_ctor_CameraOverrideStartHandler
 
 // @f4 0x140f73120
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_35 {
+namespace ns_AutoRegisterCreator_ctor_CameraOverrideStopHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -14241,7 +14241,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -14251,7 +14251,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -14266,7 +14266,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -14285,10 +14285,10 @@ AutoRegisterCreator<CameraOverrideStopHandler, BSTCreateFactoryManager<BSFixedSt
     : AutoRegisterFactory<BSTDerivedCreator<CameraOverrideStopHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_35
+}   // namespace ns_AutoRegisterCreator_ctor_CameraOverrideStopHandler
 
 // @f4 0x140f73170
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_36 {
+namespace ns_AutoRegisterCreator_ctor_CameraShakeHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -14314,7 +14314,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -14324,7 +14324,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -14339,7 +14339,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -14358,10 +14358,10 @@ AutoRegisterCreator<CameraShakeHandler, BSTCreateFactoryManager<BSFixedString, I
     : AutoRegisterFactory<BSTDerivedCreator<CameraShakeHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_36
+}   // namespace ns_AutoRegisterCreator_ctor_CameraShakeHandler
 
 // @f4 0x140f731c0
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_37 {
+namespace ns_AutoRegisterCreator_ctor_ChairEnterHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -14387,7 +14387,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -14397,7 +14397,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -14412,7 +14412,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -14431,10 +14431,10 @@ AutoRegisterCreator<ChairEnterHandler, BSTCreateFactoryManager<BSFixedString, IH
     : AutoRegisterFactory<BSTDerivedCreator<ChairEnterHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_37
+}   // namespace ns_AutoRegisterCreator_ctor_ChairEnterHandler
 
 // @f4 0x140f73210
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_38 {
+namespace ns_AutoRegisterCreator_ctor_ChairFurnitureExitHandler {
 class BSFixedString;
 struct HandlerRegistry;
 struct HandlerFactoryManager
@@ -14450,28 +14450,28 @@ struct ChairExitRegistration
 {
     const void* const* dispatch;
 
-    ChairExitRegistration* AutoRegisterCreator_ctor_AnimationEventHandlers_11(const BSFixedString& name);
+    ChairExitRegistration* AutoRegisterCreator_ctor_ChairFurnitureExitHandler(const BSFixedString& name);
 };
 
-extern const void* const AutoRegisterFactory_vftable_178[];
-extern const void* const AutoRegisterCreator_vftable_117[];
+extern const void* const AutoRegisterFactory_vftable_ChairFurnitureExitHandler[];
+extern const void* const AutoRegisterCreator_vftable_ChairFurnitureExitHandler[];
 
-HandlerFactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
-void BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(HandlerRegistry* registry, const BSFixedString& name,
+HandlerFactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
+void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(HandlerRegistry* registry, const BSFixedString& name,
                    ChairExitRegistration* const& creator);
 
-ChairExitRegistration* ChairExitRegistration::AutoRegisterCreator_ctor_AnimationEventHandlers_11(const BSFixedString& name)
+ChairExitRegistration* ChairExitRegistration::AutoRegisterCreator_ctor_ChairFurnitureExitHandler(const BSFixedString& name)
 {
-    dispatch = AutoRegisterFactory_vftable_178;
+    dispatch = AutoRegisterFactory_vftable_ChairFurnitureExitHandler;
     ChairExitRegistration* creator = this;
-    BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSTSingletonImplicit_QInstance_ActorEventSystem()->Registry(), name, creator);
-    dispatch = AutoRegisterCreator_vftable_117;
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSTSingletonImplicit_QInstance_IHandlerFunctor()->Registry(), name, creator);
+    dispatch = AutoRegisterCreator_vftable_ChairFurnitureExitHandler;
     return this;
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_38
+}   // namespace ns_AutoRegisterCreator_ctor_ChairFurnitureExitHandler
 
 // @f4 0x140f73260
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_39 {
+namespace ns_AutoRegisterCreator_ctor_CullFurnitureBoneHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -14497,7 +14497,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -14507,7 +14507,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -14522,7 +14522,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -14541,10 +14541,10 @@ AutoRegisterCreator<CullFurnitureBoneHandler, BSTCreateFactoryManager<BSFixedStr
     : AutoRegisterFactory<BSTDerivedCreator<CullFurnitureBoneHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_39
+}   // namespace ns_AutoRegisterCreator_ctor_CullFurnitureBoneHandler
 
 // @f4 0x140f732b0
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_40 {
+namespace ns_AutoRegisterCreator_ctor_CullWeaponsHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -14570,7 +14570,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -14580,7 +14580,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -14595,7 +14595,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -14614,10 +14614,10 @@ AutoRegisterCreator<CullWeaponsHandler, BSTCreateFactoryManager<BSFixedString, I
     : AutoRegisterFactory<BSTDerivedCreator<CullWeaponsHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_40
+}   // namespace ns_AutoRegisterCreator_ctor_CullWeaponsHandler
 
 // @f4 0x140f73300
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_41 {
+namespace ns_AutoRegisterCreator_ctor_DeathEmoteHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -14643,7 +14643,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -14653,7 +14653,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -14668,7 +14668,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -14687,10 +14687,10 @@ AutoRegisterCreator<DeathEmoteHandler, BSTCreateFactoryManager<BSFixedString, IH
     : AutoRegisterFactory<BSTDerivedCreator<DeathEmoteHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_41
+}   // namespace ns_AutoRegisterCreator_ctor_DeathEmoteHandler
 
 // @f4 0x140f73350
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_42 {
+namespace ns_AutoRegisterCreator_ctor_DeathStopHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -14716,7 +14716,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -14726,7 +14726,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -14741,7 +14741,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -14760,10 +14760,10 @@ AutoRegisterCreator<DeathStopHandler, BSTCreateFactoryManager<BSFixedString, IHa
     : AutoRegisterFactory<BSTDerivedCreator<DeathStopHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_42
+}   // namespace ns_AutoRegisterCreator_ctor_DeathStopHandler
 
 // @f4 0x140f733a0
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_43 {
+namespace ns_AutoRegisterCreator_ctor_DesyncInteractionHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -14789,7 +14789,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -14799,7 +14799,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -14814,7 +14814,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -14833,10 +14833,10 @@ AutoRegisterCreator<DesyncInteractionHandler, BSTCreateFactoryManager<BSFixedStr
     : AutoRegisterFactory<BSTDerivedCreator<DesyncInteractionHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_43
+}   // namespace ns_AutoRegisterCreator_ctor_DesyncInteractionHandler
 
 // @f4 0x140f733f0
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_44 {
+namespace ns_AutoRegisterCreator_ctor_DisableCharacterBumperHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -14862,7 +14862,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -14872,7 +14872,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -14887,7 +14887,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -14906,10 +14906,10 @@ AutoRegisterCreator<DisableCharacterBumperHandler, BSTCreateFactoryManager<BSFix
     : AutoRegisterFactory<BSTDerivedCreator<DisableCharacterBumperHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_44
+}   // namespace ns_AutoRegisterCreator_ctor_DisableCharacterBumperHandler
 
 // @f4 0x140f73440
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_45 {
+namespace ns_AutoRegisterCreator_ctor_DisableCharacterPitchHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -14935,7 +14935,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -14945,7 +14945,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -14960,7 +14960,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -14979,10 +14979,10 @@ AutoRegisterCreator<DisableCharacterPitchHandler, BSTCreateFactoryManager<BSFixe
     : AutoRegisterFactory<BSTDerivedCreator<DisableCharacterPitchHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_45
+}   // namespace ns_AutoRegisterCreator_ctor_DisableCharacterPitchHandler
 
 // @f4 0x140f73490
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_46 {
+namespace ns_AutoRegisterCreator_ctor_DisableCollisionHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -15008,7 +15008,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -15018,7 +15018,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -15033,7 +15033,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -15052,10 +15052,10 @@ AutoRegisterCreator<DisableCollisionHandler, BSTCreateFactoryManager<BSFixedStri
     : AutoRegisterFactory<BSTDerivedCreator<DisableCollisionHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_46
+}   // namespace ns_AutoRegisterCreator_ctor_DisableCollisionHandler
 
 // @f4 0x140f734e0
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_47 {
+namespace ns_AutoRegisterCreator_ctor_DoNotInterruptAnimationHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -15081,7 +15081,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -15091,7 +15091,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -15106,7 +15106,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -15125,10 +15125,10 @@ AutoRegisterCreator<DoNotInterruptAnimationHandler, BSTCreateFactoryManager<BSFi
     : AutoRegisterFactory<BSTDerivedCreator<DoNotInterruptAnimationHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_47
+}   // namespace ns_AutoRegisterCreator_ctor_DoNotInterruptAnimationHandler
 
 // @f4 0x140f73530
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_48 {
+namespace ns_AutoRegisterCreator_ctor_EjectShellCasingHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -15154,7 +15154,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -15164,7 +15164,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -15179,7 +15179,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -15198,10 +15198,10 @@ AutoRegisterCreator<EjectShellCasingHandler, BSTCreateFactoryManager<BSFixedStri
     : AutoRegisterFactory<BSTDerivedCreator<EjectShellCasingHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_48
+}   // namespace ns_AutoRegisterCreator_ctor_EjectShellCasingHandler
 
 // @f4 0x140f73580
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_49 {
+namespace ns_AutoRegisterCreator_ctor_EnableCharacterBumperHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -15227,7 +15227,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -15237,7 +15237,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -15252,7 +15252,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -15271,10 +15271,10 @@ AutoRegisterCreator<EnableCharacterBumperHandler, BSTCreateFactoryManager<BSFixe
     : AutoRegisterFactory<BSTDerivedCreator<EnableCharacterBumperHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_49
+}   // namespace ns_AutoRegisterCreator_ctor_EnableCharacterBumperHandler
 
 // @f4 0x140f735d0
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_50 {
+namespace ns_AutoRegisterCreator_ctor_EnableCharacterPitchHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -15300,7 +15300,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -15310,7 +15310,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -15325,7 +15325,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -15344,15 +15344,15 @@ AutoRegisterCreator<EnableCharacterPitchHandler, BSTCreateFactoryManager<BSFixed
     : AutoRegisterFactory<BSTDerivedCreator<EnableCharacterPitchHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_50
+}   // namespace ns_AutoRegisterCreator_ctor_EnableCharacterPitchHandler
 
 // @f4 0x140f73620
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_51 {
+namespace ns_AutoRegisterCreator_ctor_EnableCollisionHandler {
 class BSFixedString;
 
 // BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>: the creator map sits at +8.
 struct HandlerCreatorMap {
-    void BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(const BSFixedString& name, const void* const& creator);
+    void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(const BSFixedString& name, const void* const& creator);
 };
 
 struct HandlerFactoryManager {
@@ -15360,30 +15360,30 @@ struct HandlerFactoryManager {
     HandlerCreatorMap creators;
 };
 
-HandlerFactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+HandlerFactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // AutoRegisterFactory<BSTDerivedCreator<EnableCollisionHandler, IHandlerFunctor<Actor, BSFixedString>>, ...>
-extern const void* AutoRegisterFactory_vftable_229[];
+extern const void* AutoRegisterFactory_vftable_EnableCollisionHandler[];
 // AutoRegisterCreator<EnableCollisionHandler, BSTCreateFactoryManager<...>>
-extern const void* AutoRegisterCreator_vftable_168[];
+extern const void* AutoRegisterCreator_vftable_EnableCollisionHandler[];
 
 // Registers the EnableCollisionHandler creator under its name with the actor handler factory manager.
 const void** AutoRegisterCreator_EnableCollisionHandler(const void** self, const BSFixedString& name)  // src: RTTI
 {
-    *self = AutoRegisterFactory_vftable_229;
+    *self = AutoRegisterFactory_vftable_EnableCollisionHandler;
     const void* creator = self;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(name, creator);
-    *self = AutoRegisterCreator_vftable_168;
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(name, creator);
+    *self = AutoRegisterCreator_vftable_EnableCollisionHandler;
     return self;
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_51
+}   // namespace ns_AutoRegisterCreator_ctor_EnableCollisionHandler
 
 // @f4 0x140f73670
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_52 {
+namespace ns_AutoRegisterCreator_ctor_EndSummonAnimationHandler {
 // vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
-extern const void* const AutoRegisterFactory_vftable_207[];
-extern const void* const AutoRegisterCreator_vftable_146[];
+extern const void* const AutoRegisterFactory_vftable_EndSummonAnimationHandler[];
+extern const void* const AutoRegisterCreator_vftable_EndSummonAnimationHandler[];
 
 struct FixedString {
     const char* data;
@@ -15394,52 +15394,52 @@ struct FactoryManager {
     char factories[1];   // 08 (map name -> creator)
 };
 // BSTCreateFactoryManager singleton.
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 // Register a creator under a name.
-void BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(void* factories, const FixedString& name, void* const& creator);
+void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(void* factories, const FixedString& name, void* const& creator);
 
 // Stand-in for AutoRegisterCreator<ZeroPitchHandler, ...>.
-struct AutoRegisterCreator140f73670 {
+struct LocalAutoRegisterCreator {
     const void* const* vftable;
 
-    AutoRegisterCreator140f73670* AutoRegisterCreator_ctor_AnimationEventHandlers_17(const FixedString& name);
+    LocalAutoRegisterCreator* AutoRegisterCreator_ctor_EndSummonAnimationHandler(const FixedString& name);
 };
 
 // src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-AutoRegisterCreator140f73670* AutoRegisterCreator140f73670::AutoRegisterCreator_ctor_AnimationEventHandlers_17(const FixedString& name)
+LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_EndSummonAnimationHandler(const FixedString& name)
 {
-    vftable = AutoRegisterFactory_vftable_207;
+    vftable = AutoRegisterFactory_vftable_EndSummonAnimationHandler;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSTSingletonImplicit_QInstance_ActorEventSystem()->factories, name, self);
-    vftable = AutoRegisterCreator_vftable_146;
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSTSingletonImplicit_QInstance_IHandlerFunctor()->factories, name, self);
+    vftable = AutoRegisterCreator_vftable_EndSummonAnimationHandler;
     return this;
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_52
+}   // namespace ns_AutoRegisterCreator_ctor_EndSummonAnimationHandler
 
 // @f4 0x140f736c0
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_53 {
+namespace ns_AutoRegisterCreator_ctor_FaceEmotionalIdleHandler {
 // src: RTTI (vtable symbols of AutoRegisterCreator<FaceEmotionalIdleHandler, BSTCreateFactoryManager<...>>
 // and of its AutoRegisterFactory base). Constructor: sets the base vtable, registers the object with the
 // factory manager under the key, then sets the derived vtable and returns the object.
 
-extern char AutoRegisterFactory_vftable_266[];  // vtable of AutoRegisterFactory<BSTDerivedCreator<FaceEmotionalIdleHandler, ...>>
-extern char AutoRegisterCreator_vftable_201[];  // vtable of AutoRegisterCreator<FaceEmotionalIdleHandler, ...>
+extern char AutoRegisterFactory_vftable_FaceEmotionalIdleHandler[];  // vtable of AutoRegisterFactory<BSTDerivedCreator<FaceEmotionalIdleHandler, ...>>
+extern char AutoRegisterCreator_vftable_FaceEmotionalIdleHandler[];  // vtable of AutoRegisterCreator<FaceEmotionalIdleHandler, ...>
 
-void* BSTSingletonImplicit_QInstance_ActorEventSystem(void* self);
-void BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(void* registry, const void* key, void** slot);
+void* BSTSingletonImplicit_QInstance_IHandlerFunctor(void* self);
+void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(void* registry, const void* key, void** slot);
 
 void* AutoRegisterCreator_FaceEmotionalIdleHandler_Init(void* self, const void* key) {
-    *static_cast<void**>(self) = AutoRegisterFactory_vftable_266;
+    *static_cast<void**>(self) = AutoRegisterFactory_vftable_FaceEmotionalIdleHandler;
     void* owner = self;
-    char* registry = static_cast<char*>(BSTSingletonImplicit_QInstance_ActorEventSystem(self));
-    BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(registry + 8, key, &owner);
-    *static_cast<void**>(self) = AutoRegisterCreator_vftable_201;
+    char* registry = static_cast<char*>(BSTSingletonImplicit_QInstance_IHandlerFunctor(self));
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(registry + 8, key, &owner);
+    *static_cast<void**>(self) = AutoRegisterCreator_vftable_FaceEmotionalIdleHandler;
     return self;
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_53
+}   // namespace ns_AutoRegisterCreator_ctor_FaceEmotionalIdleHandler
 
 // @f4 0x140f73710
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_54 {
+namespace ns_AutoRegisterCreator_ctor_FlightActionEndHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -15465,7 +15465,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -15475,7 +15475,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -15490,7 +15490,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -15509,10 +15509,10 @@ AutoRegisterCreator<FlightActionEndHandler, BSTCreateFactoryManager<BSFixedStrin
     : AutoRegisterFactory<BSTDerivedCreator<FlightActionEndHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_54
+}   // namespace ns_AutoRegisterCreator_ctor_FlightActionEndHandler
 
 // @f4 0x140f73760
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_55 {
+namespace ns_AutoRegisterCreator_ctor_FlightActionEntryEndHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -15538,7 +15538,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -15548,7 +15548,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -15563,7 +15563,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -15582,10 +15582,10 @@ AutoRegisterCreator<FlightActionEntryEndHandler, BSTCreateFactoryManager<BSFixed
     : AutoRegisterFactory<BSTDerivedCreator<FlightActionEntryEndHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_55
+}   // namespace ns_AutoRegisterCreator_ctor_FlightActionEntryEndHandler
 
 // @f4 0x140f737b0
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_56 {
+namespace ns_AutoRegisterCreator_ctor_FlightActionGrabHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -15611,7 +15611,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -15621,7 +15621,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -15636,7 +15636,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -15655,10 +15655,10 @@ AutoRegisterCreator<FlightActionGrabHandler, BSTCreateFactoryManager<BSFixedStri
     : AutoRegisterFactory<BSTDerivedCreator<FlightActionGrabHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_56
+}   // namespace ns_AutoRegisterCreator_ctor_FlightActionGrabHandler
 
 // @f4 0x140f73800
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_57 {
+namespace ns_AutoRegisterCreator_ctor_FlightActionHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -15684,7 +15684,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -15694,7 +15694,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -15709,7 +15709,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -15728,10 +15728,10 @@ AutoRegisterCreator<FlightActionHandler, BSTCreateFactoryManager<BSFixedString, 
     : AutoRegisterFactory<BSTDerivedCreator<FlightActionHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_57
+}   // namespace ns_AutoRegisterCreator_ctor_FlightActionHandler
 
 // @f4 0x140f73850
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_58 {
+namespace ns_AutoRegisterCreator_ctor_FlightActionReleaseHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -15757,7 +15757,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -15767,7 +15767,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -15782,7 +15782,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -15801,10 +15801,10 @@ AutoRegisterCreator<FlightActionReleaseHandler, BSTCreateFactoryManager<BSFixedS
     : AutoRegisterFactory<BSTDerivedCreator<FlightActionReleaseHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_58
+}   // namespace ns_AutoRegisterCreator_ctor_FlightActionReleaseHandler
 
 // @f4 0x140f738a0
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_59 {
+namespace ns_AutoRegisterCreator_ctor_FlightCrashLandStartHandler {
 struct BSFixedString;   // src: PDB 1.10.155
 
 // BSTCreateFactoryManager<BSFixedString,IHandlerFunctor<Actor,BSFixedString>,256> // src: PDB 1.10.155
@@ -15820,61 +15820,61 @@ struct Creator
     const unsigned char* vftable;   // +0
 };
 
-extern const unsigned char AutoRegisterFactory_vftable_197[];   // src: PDB 1.10.155 — AutoRegisterFactory vftable
-extern const unsigned char AutoRegisterCreator_vftable_136[];   // src: PDB 1.10.155 — AutoRegisterCreator vftable
+extern const unsigned char AutoRegisterFactory_vftable_FlightCrashLandStartHandler[];   // src: PDB 1.10.155 — AutoRegisterFactory vftable
+extern const unsigned char AutoRegisterCreator_vftable_FlightCrashLandStartHandler[];   // src: PDB 1.10.155 — AutoRegisterCreator vftable
 
-extern "C" FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();   // src: PDB 1.10.155 — QInstance
-extern "C" void BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(void* table, const BSFixedString* id, Creator** outCreator);   // src: PDB 1.10.155 — SetAtImpl
+extern "C" FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();   // src: PDB 1.10.155 — QInstance
+extern "C" void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(void* table, const BSFixedString* id, Creator** outCreator);   // src: PDB 1.10.155 — SetAtImpl
 
 // AutoRegisterCreator<FlightCrashLandStartHandler,...>::AutoRegisterCreator // src: PDB 1.10.155
 // Registers the crash-land-start handler with the shared factory manager.
-Creator* AutoRegisterCreator_ctor_AnimationEventHandlers_19(Creator* thisObj, const BSFixedString* arIdentifier)
+Creator* AutoRegisterCreator_ctor_FlightCrashLandStartHandler(Creator* thisObj, const BSFixedString* arIdentifier)
 {
-    thisObj->vftable = AutoRegisterFactory_vftable_197;
+    thisObj->vftable = AutoRegisterFactory_vftable_FlightCrashLandStartHandler;
     Creator* registeredCreator = thisObj;
 
-    FactoryManager* instance = BSTSingletonImplicit_QInstance_ActorEventSystem();
-    BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(&instance->factories, arIdentifier, &registeredCreator);
+    FactoryManager* instance = BSTSingletonImplicit_QInstance_IHandlerFunctor();
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(&instance->factories, arIdentifier, &registeredCreator);
 
-    thisObj->vftable = AutoRegisterCreator_vftable_136;
+    thisObj->vftable = AutoRegisterCreator_vftable_FlightCrashLandStartHandler;
     return thisObj;
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_59
+}   // namespace ns_AutoRegisterCreator_ctor_FlightCrashLandStartHandler
 
 // @f4 0x140f738f0
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_60 {
+namespace ns_AutoRegisterCreator_ctor_FlightCruisingHandler {
 // The registering object: a vtable, then the factory it registers with.
 // src: reasoned name (RTTI: AutoRegisterFactory / AutoRegisterCreator)
 struct AutoRegister {
     void* vtbl;  // 0x00
 };
 
-extern "C" void* AutoRegisterFactory_vftable_186;  // ??_7AutoRegisterFactory...
-extern "C" void* AutoRegisterCreator_vftable_125;  // ??_7AutoRegisterCreator...
+extern "C" void* AutoRegisterFactory_vftable_FlightCruisingHandler;  // ??_7AutoRegisterFactory...
+extern "C" void* AutoRegisterCreator_vftable_FlightCruisingHandler;  // ??_7AutoRegisterCreator...
 // The factory manager singleton: an unknown word, then the factory.  src: reasoned name
 struct FactoryManager {
     void* unknown00;  // 0x00
     void* factory;    // 0x08
 };
 
-extern "C" FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
-extern "C" void BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(void* factory, void* name, void** owner);
+extern "C" FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
+extern "C" void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(void* factory, void* name, void** owner);
 
 // Installs the factory vtable, registers the creator with the factory manager and
 // then switches to the creator vtable.  src: reasoned name
 AutoRegister* RegisterFlightCruisingHandler(AutoRegister* self, void* name)
 {
-    self->vtbl = &AutoRegisterFactory_vftable_186;
+    self->vtbl = &AutoRegisterFactory_vftable_FlightCruisingHandler;
     AutoRegister* owner = self;
-    FactoryManager* manager = BSTSingletonImplicit_QInstance_ActorEventSystem();
-    BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(&manager->factory, name, (void**)&owner);
-    self->vtbl = &AutoRegisterCreator_vftable_125;
+    FactoryManager* manager = BSTSingletonImplicit_QInstance_IHandlerFunctor();
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(&manager->factory, name, (void**)&owner);
+    self->vtbl = &AutoRegisterCreator_vftable_FlightCruisingHandler;
     return self;
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_60
+}   // namespace ns_AutoRegisterCreator_ctor_FlightCruisingHandler
 
 // @f4 0x140f73940
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_61 {
+namespace ns_AutoRegisterCreator_ctor_FlightHoveringHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -15900,7 +15900,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -15910,7 +15910,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -15925,7 +15925,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -15944,10 +15944,10 @@ AutoRegisterCreator<FlightHoveringHandler, BSTCreateFactoryManager<BSFixedString
     : AutoRegisterFactory<BSTDerivedCreator<FlightHoveringHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_61
+}   // namespace ns_AutoRegisterCreator_ctor_FlightHoveringHandler
 
 // @f4 0x140f73990
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_62 {
+namespace ns_AutoRegisterCreator_ctor_FlightLandEndHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -15973,7 +15973,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -15983,7 +15983,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -15998,7 +15998,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -16017,10 +16017,10 @@ AutoRegisterCreator<FlightLandEndHandler, BSTCreateFactoryManager<BSFixedString,
     : AutoRegisterFactory<BSTDerivedCreator<FlightLandEndHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_62
+}   // namespace ns_AutoRegisterCreator_ctor_FlightLandEndHandler
 
 // @f4 0x140f739e0
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_63 {
+namespace ns_AutoRegisterCreator_ctor_FlightLandHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -16046,7 +16046,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -16056,7 +16056,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -16071,7 +16071,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -16090,10 +16090,10 @@ AutoRegisterCreator<FlightLandHandler, BSTCreateFactoryManager<BSFixedString, IH
     : AutoRegisterFactory<BSTDerivedCreator<FlightLandHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_63
+}   // namespace ns_AutoRegisterCreator_ctor_FlightLandHandler
 
 // @f4 0x140f73a30
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_64 {
+namespace ns_AutoRegisterCreator_ctor_FlightLandingHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -16119,7 +16119,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -16129,7 +16129,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -16144,7 +16144,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -16163,10 +16163,10 @@ AutoRegisterCreator<FlightLandingHandler, BSTCreateFactoryManager<BSFixedString,
     : AutoRegisterFactory<BSTDerivedCreator<FlightLandingHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_64
+}   // namespace ns_AutoRegisterCreator_ctor_FlightLandingHandler
 
 // @f4 0x140f73a80
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_65 {
+namespace ns_AutoRegisterCreator_ctor_FlightPerchingHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -16192,7 +16192,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -16202,7 +16202,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -16217,7 +16217,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -16236,10 +16236,10 @@ AutoRegisterCreator<FlightPerchingHandler, BSTCreateFactoryManager<BSFixedString
     : AutoRegisterFactory<BSTDerivedCreator<FlightPerchingHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_65
+}   // namespace ns_AutoRegisterCreator_ctor_FlightPerchingHandler
 
 // @f4 0x140f73ad0
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_66 {
+namespace ns_AutoRegisterCreator_ctor_FlightTakeOffHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -16265,7 +16265,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -16275,7 +16275,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -16290,7 +16290,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -16309,10 +16309,10 @@ AutoRegisterCreator<FlightTakeOffHandler, BSTCreateFactoryManager<BSFixedString,
     : AutoRegisterFactory<BSTDerivedCreator<FlightTakeOffHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_66
+}   // namespace ns_AutoRegisterCreator_ctor_FlightTakeOffHandler
 
 // @f4 0x140f73b20
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_67 {
+namespace ns_AutoRegisterCreator_ctor_GetUpEndHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -16338,7 +16338,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -16348,7 +16348,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -16363,7 +16363,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -16382,10 +16382,10 @@ AutoRegisterCreator<GetUpEndHandler, BSTCreateFactoryManager<BSFixedString, IHan
     : AutoRegisterFactory<BSTDerivedCreator<GetUpEndHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_67
+}   // namespace ns_AutoRegisterCreator_ctor_GetUpEndHandler
 
 // @f4 0x140f73b70
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_68 {
+namespace ns_AutoRegisterCreator_ctor_GetUpStartHandler {
 class Actor;
 class BSFixedString;
 class GetUpStartHandler;
@@ -16405,10 +16405,10 @@ public:
     class FactoryMap
     {
     public:
-        void BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(const Key& key, void* const& factory);
+        void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(const Key& key, void* const& factory);
     };
 
-    static BSTCreateFactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+    static BSTCreateFactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
     void* vtable;
     FactoryMap factories;
@@ -16422,7 +16422,7 @@ public:
 
     explicit AutoRegisterFactory(const BSFixedString& key)
     {
-        Manager::BSTSingletonImplicit_QInstance_ActorEventSystem()->factories.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, this);
+        Manager::BSTSingletonImplicit_QInstance_IHandlerFunctor()->factories.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, this);
     }
 };
 
@@ -16437,49 +16437,49 @@ public:
     explicit AutoRegisterCreator(const BSFixedString& key)
         : AutoRegisterFactory<BSTDerivedCreator<Product, ActorHandler>, Manager>(key) {}
 
-    AutoRegisterCreator* AutoRegisterCreator_ctor_AnimationEventHandlers_20(const BSFixedString& key);
+    AutoRegisterCreator* AutoRegisterCreator_ctor_GetUpStartHandler(const BSFixedString& key);
 };
 
 typedef AutoRegisterCreator<GetUpStartHandler, BSTCreateFactoryManager<BSFixedString, ActorHandler, 256> >
     GetUpStartCreator;
 
 template <>
-GetUpStartCreator* GetUpStartCreator::AutoRegisterCreator_ctor_AnimationEventHandlers_20(const BSFixedString& key)
+GetUpStartCreator* GetUpStartCreator::AutoRegisterCreator_ctor_GetUpStartHandler(const BSFixedString& key)
 {
     this->AutoRegisterCreator::AutoRegisterCreator(key);
     return this;
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_68
+}   // namespace ns_AutoRegisterCreator_ctor_GetUpStartHandler
 
 // @f4 0x140f73bc0
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_69 {
+namespace ns_AutoRegisterCreator_ctor_GunDownStateChangeHandler {
 // Vtables
-extern const unsigned char AutoRegisterFactory_vftable_259[];
-extern const unsigned char AutoRegisterCreator_vftable_197[];
+extern const unsigned char AutoRegisterFactory_vftable_GunDownStateChangeHandler[];
+extern const unsigned char AutoRegisterCreator_vftable_GunDownStateChangeHandler[];
 
 // Callees
-void * __fastcall BSTSingletonImplicit_QInstance_ActorEventSystem(void);
-void __fastcall BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(void *factories, const void *identifier, const void **creator);
+void * __fastcall BSTSingletonImplicit_QInstance_IHandlerFunctor(void);
+void __fastcall BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(void *factories, const void *identifier, const void **creator);
 
 struct AutoRegisterCreator {
     const void *vftable;
 };
 
-AutoRegisterCreator * __fastcall AutoRegisterCreator_ctor_AnimationEventHandlers_21(
+AutoRegisterCreator * __fastcall AutoRegisterCreator_ctor_GunDownStateChangeHandler(
     AutoRegisterCreator *pThis,
     const void *arIdentifier)
 {
-    *(const void **)pThis = AutoRegisterFactory_vftable_259;
+    *(const void **)pThis = AutoRegisterFactory_vftable_GunDownStateChangeHandler;
     AutoRegisterCreator *thisa = pThis;
-    void *v4 = BSTSingletonImplicit_QInstance_ActorEventSystem();
-    BSTScatterTableBase_SetAtImpl_AnimationEventHandlers((void *)((uint64_t)v4 + 8), arIdentifier, (const void **)&thisa);
-    *(const void **)pThis = AutoRegisterCreator_vftable_197;
+    void *v4 = BSTSingletonImplicit_QInstance_IHandlerFunctor();
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256((void *)((uint64_t)v4 + 8), arIdentifier, (const void **)&thisa);
+    *(const void **)pThis = AutoRegisterCreator_vftable_GunDownStateChangeHandler;
     return pThis;
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_69
+}   // namespace ns_AutoRegisterCreator_ctor_GunDownStateChangeHandler
 
 // @f4 0x140f73c10
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_70 {
+namespace ns_AutoRegisterCreator_ctor_HeadTrackingOffHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -16505,7 +16505,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -16515,7 +16515,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -16530,7 +16530,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -16549,10 +16549,10 @@ AutoRegisterCreator<HeadTrackingOffHandler, BSTCreateFactoryManager<BSFixedStrin
     : AutoRegisterFactory<BSTDerivedCreator<HeadTrackingOffHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_70
+}   // namespace ns_AutoRegisterCreator_ctor_HeadTrackingOffHandler
 
 // @f4 0x140f73c60
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_71 {
+namespace ns_AutoRegisterCreator_ctor_HeadTrackingOnHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -16578,7 +16578,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -16588,7 +16588,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -16603,7 +16603,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -16622,14 +16622,14 @@ AutoRegisterCreator<HeadTrackingOnHandler, BSTCreateFactoryManager<BSFixedString
     : AutoRegisterFactory<BSTDerivedCreator<HeadTrackingOnHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_71
+}   // namespace ns_AutoRegisterCreator_ctor_HeadTrackingOnHandler
 
 // @f4 0x140f73cb0
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_72 {
+namespace ns_AutoRegisterCreator_ctor_HeadTrackingRotationOffHandler {
 // vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
-extern const void* const AutoRegisterFactory_vftable_264[];
-extern const void* const AutoRegisterCreator_vftable_200[];
+extern const void* const AutoRegisterFactory_vftable_HeadTrackingRotationOffHandler[];
+extern const void* const AutoRegisterCreator_vftable_HeadTrackingRotationOffHandler[];
 
 struct FixedString {
     const char* data;
@@ -16640,30 +16640,30 @@ struct FactoryManager {
     char factories[1];   // 08 (map name -> creator)
 };
 // BSTCreateFactoryManager singleton.
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 // Register a creator under a name.
-void BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(void* factories, const FixedString& name, void* const& creator);
+void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(void* factories, const FixedString& name, void* const& creator);
 
 // Stand-in for AutoRegisterCreator<ZeroPitchHandler, ...>.
-struct AutoRegisterCreator140f73cb0 {
+struct LocalAutoRegisterCreator {
     const void* const* vftable;
 
-    AutoRegisterCreator140f73cb0* AutoRegisterCreator_ctor_AnimationEventHandlers_22(const FixedString& name);
+    LocalAutoRegisterCreator* AutoRegisterCreator_ctor_HeadTrackingRotationOffHandler(const FixedString& name);
 };
 
 // src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-AutoRegisterCreator140f73cb0* AutoRegisterCreator140f73cb0::AutoRegisterCreator_ctor_AnimationEventHandlers_22(const FixedString& name)
+LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_HeadTrackingRotationOffHandler(const FixedString& name)
 {
-    vftable = AutoRegisterFactory_vftable_264;
+    vftable = AutoRegisterFactory_vftable_HeadTrackingRotationOffHandler;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSTSingletonImplicit_QInstance_ActorEventSystem()->factories, name, self);
-    vftable = AutoRegisterCreator_vftable_200;
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSTSingletonImplicit_QInstance_IHandlerFunctor()->factories, name, self);
+    vftable = AutoRegisterCreator_vftable_HeadTrackingRotationOffHandler;
     return this;
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_72
+}   // namespace ns_AutoRegisterCreator_ctor_HeadTrackingRotationOffHandler
 
 // @f4 0x140f73d00
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_73 {
+namespace ns_AutoRegisterCreator_ctor_HeadTrackingRotationOnHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -16689,7 +16689,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -16699,7 +16699,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -16714,7 +16714,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -16733,10 +16733,10 @@ AutoRegisterCreator<HeadTrackingRotationOnHandler, BSTCreateFactoryManager<BSFix
     : AutoRegisterFactory<BSTDerivedCreator<HeadTrackingRotationOnHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_73
+}   // namespace ns_AutoRegisterCreator_ctor_HeadTrackingRotationOnHandler
 
 // @f4 0x140f73d50
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_74 {
+namespace ns_AutoRegisterCreator_ctor_HitFrameHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -16762,7 +16762,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -16772,7 +16772,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -16787,7 +16787,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -16806,10 +16806,10 @@ AutoRegisterCreator<HitFrameHandler, BSTCreateFactoryManager<BSFixedString, IHan
     : AutoRegisterFactory<BSTDerivedCreator<HitFrameHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_74
+}   // namespace ns_AutoRegisterCreator_ctor_HitFrameHandler
 
 // @f4 0x140f73da0
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_75 {
+namespace ns_AutoRegisterCreator_ctor_HolotapeLoadedHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -16835,7 +16835,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -16845,7 +16845,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -16860,7 +16860,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -16879,10 +16879,10 @@ AutoRegisterCreator<HolotapeLoadedHandler, BSTCreateFactoryManager<BSFixedString
     : AutoRegisterFactory<BSTDerivedCreator<HolotapeLoadedHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_75
+}   // namespace ns_AutoRegisterCreator_ctor_HolotapeLoadedHandler
 
 // @f4 0x140f73df0
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_76 {
+namespace ns_AutoRegisterCreator_ctor_IdleDialogueEnterHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -16908,7 +16908,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -16918,7 +16918,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -16933,7 +16933,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -16952,10 +16952,10 @@ AutoRegisterCreator<IdleDialogueEnterHandler, BSTCreateFactoryManager<BSFixedStr
     : AutoRegisterFactory<BSTDerivedCreator<IdleDialogueEnterHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_76
+}   // namespace ns_AutoRegisterCreator_ctor_IdleDialogueEnterHandler
 
 // @f4 0x140f73e40
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_77 {
+namespace ns_AutoRegisterCreator_ctor_IdleDialogueExitHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -16981,7 +16981,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -16991,7 +16991,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -17006,7 +17006,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -17025,10 +17025,10 @@ AutoRegisterCreator<IdleDialogueExitHandler, BSTCreateFactoryManager<BSFixedStri
     : AutoRegisterFactory<BSTDerivedCreator<IdleDialogueExitHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_77
+}   // namespace ns_AutoRegisterCreator_ctor_IdleDialogueExitHandler
 
 // @f4 0x140f73e90
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_78 {
+namespace ns_AutoRegisterCreator_ctor_IdleFlavorHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -17054,7 +17054,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -17064,7 +17064,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -17079,7 +17079,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -17098,10 +17098,10 @@ AutoRegisterCreator<IdleFlavorHandler, BSTCreateFactoryManager<BSFixedString, IH
     : AutoRegisterFactory<BSTDerivedCreator<IdleFlavorHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_78
+}   // namespace ns_AutoRegisterCreator_ctor_IdleFlavorHandler
 
 // @f4 0x140f73ee0
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_79 {
+namespace ns_AutoRegisterCreator_ctor_InterruptCastHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -17127,7 +17127,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -17137,7 +17137,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -17152,7 +17152,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -17171,10 +17171,10 @@ AutoRegisterCreator<InterruptCastHandler, BSTCreateFactoryManager<BSFixedString,
     : AutoRegisterFactory<BSTDerivedCreator<InterruptCastHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_79
+}   // namespace ns_AutoRegisterCreator_ctor_InterruptCastHandler
 
 // @f4 0x140f73f30
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_80 {
+namespace ns_AutoRegisterCreator_ctor_JumpAnimEventHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -17200,7 +17200,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -17210,7 +17210,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -17225,7 +17225,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -17244,10 +17244,10 @@ AutoRegisterCreator<JumpAnimEventHandler, BSTCreateFactoryManager<BSFixedString,
     : AutoRegisterFactory<BSTDerivedCreator<JumpAnimEventHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_80
+}   // namespace ns_AutoRegisterCreator_ctor_JumpAnimEventHandler
 
 // @f4 0x140f73f80
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_81 {
+namespace ns_AutoRegisterCreator_ctor_KillActorHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -17273,7 +17273,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -17283,7 +17283,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -17298,7 +17298,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -17317,10 +17317,10 @@ AutoRegisterCreator<KillActorHandler, BSTCreateFactoryManager<BSFixedString, IHa
     : AutoRegisterFactory<BSTDerivedCreator<KillActorHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_81
+}   // namespace ns_AutoRegisterCreator_ctor_KillActorHandler
 
 // @f4 0x140f73fd0
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_82 {
+namespace ns_AutoRegisterCreator_ctor_KillMoveEndHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -17346,7 +17346,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -17356,7 +17356,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -17371,7 +17371,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -17390,10 +17390,10 @@ AutoRegisterCreator<KillMoveEndHandler, BSTCreateFactoryManager<BSFixedString, I
     : AutoRegisterFactory<BSTDerivedCreator<KillMoveEndHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_82
+}   // namespace ns_AutoRegisterCreator_ctor_KillMoveEndHandler
 
 // @f4 0x140f74020
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_83 {
+namespace ns_AutoRegisterCreator_ctor_KillMoveStartHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -17419,7 +17419,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -17429,7 +17429,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -17444,7 +17444,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -17463,10 +17463,10 @@ AutoRegisterCreator<KillMoveStartHandler, BSTCreateFactoryManager<BSFixedString,
     : AutoRegisterFactory<BSTDerivedCreator<KillMoveStartHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_83
+}   // namespace ns_AutoRegisterCreator_ctor_KillMoveStartHandler
 
 // @f4 0x140f74070
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_84 {
+namespace ns_AutoRegisterCreator_ctor_KnockdownHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -17492,7 +17492,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -17502,7 +17502,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -17517,7 +17517,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -17536,10 +17536,10 @@ AutoRegisterCreator<KnockdownHandler, BSTCreateFactoryManager<BSFixedString, IHa
     : AutoRegisterFactory<BSTDerivedCreator<KnockdownHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_84
+}   // namespace ns_AutoRegisterCreator_ctor_KnockdownHandler
 
 // @f4 0x140f740c0
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_85 {
+namespace ns_AutoRegisterCreator_ctor_KnockdownTargetHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -17565,7 +17565,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -17575,7 +17575,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -17590,7 +17590,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -17609,10 +17609,10 @@ AutoRegisterCreator<KnockdownTargetHandler, BSTCreateFactoryManager<BSFixedStrin
     : AutoRegisterFactory<BSTDerivedCreator<KnockdownTargetHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_85
+}   // namespace ns_AutoRegisterCreator_ctor_KnockdownTargetHandler
 
 // @f4 0x140f74110
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_86 {
+namespace ns_AutoRegisterCreator_ctor_LeftHandSpellCastHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -17638,7 +17638,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -17648,7 +17648,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -17663,7 +17663,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -17682,10 +17682,10 @@ AutoRegisterCreator<LeftHandSpellCastHandler, BSTCreateFactoryManager<BSFixedStr
     : AutoRegisterFactory<BSTDerivedCreator<LeftHandSpellCastHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_86
+}   // namespace ns_AutoRegisterCreator_ctor_LeftHandSpellCastHandler
 
 // @f4 0x140f74160
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_87 {
+namespace ns_AutoRegisterCreator_ctor_LeftHandSpellFireHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -17711,7 +17711,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -17721,7 +17721,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -17736,7 +17736,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -17755,10 +17755,10 @@ AutoRegisterCreator<LeftHandSpellFireHandler, BSTCreateFactoryManager<BSFixedStr
     : AutoRegisterFactory<BSTDerivedCreator<LeftHandSpellFireHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_87
+}   // namespace ns_AutoRegisterCreator_ctor_LeftHandSpellFireHandler
 
 // @f4 0x140f741b0
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_88 {
+namespace ns_AutoRegisterCreator_ctor_LoopingActivateHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -17784,7 +17784,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -17794,7 +17794,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -17809,7 +17809,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -17828,10 +17828,10 @@ AutoRegisterCreator<LoopingActivateHandler, BSTCreateFactoryManager<BSFixedStrin
     : AutoRegisterFactory<BSTDerivedCreator<LoopingActivateHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_88
+}   // namespace ns_AutoRegisterCreator_ctor_LoopingActivateHandler
 
 // @f4 0x140f74200
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_89 {
+namespace ns_AutoRegisterCreator_ctor_MotionDrivenHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -17857,7 +17857,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -17867,7 +17867,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -17882,7 +17882,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -17901,10 +17901,10 @@ AutoRegisterCreator<MotionDrivenHandler, BSTCreateFactoryManager<BSFixedString, 
     : AutoRegisterFactory<BSTDerivedCreator<MotionDrivenHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_89
+}   // namespace ns_AutoRegisterCreator_ctor_MotionDrivenHandler
 
 // @f4 0x140f74250
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_90 {
+namespace ns_AutoRegisterCreator_ctor_MountDismountEndHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -17930,7 +17930,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -17940,7 +17940,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -17955,7 +17955,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -17974,10 +17974,10 @@ AutoRegisterCreator<MountDismountEndHandler, BSTCreateFactoryManager<BSFixedStri
     : AutoRegisterFactory<BSTDerivedCreator<MountDismountEndHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_90
+}   // namespace ns_AutoRegisterCreator_ctor_MountDismountEndHandler
 
 // @f4 0x140f742a0
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_91 {
+namespace ns_AutoRegisterCreator_ctor_NPCAttachHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -18003,7 +18003,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -18013,7 +18013,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -18028,7 +18028,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -18047,10 +18047,10 @@ AutoRegisterCreator<NPCAttachHandler, BSTCreateFactoryManager<BSFixedString, IHa
     : AutoRegisterFactory<BSTDerivedCreator<NPCAttachHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_91
+}   // namespace ns_AutoRegisterCreator_ctor_NPCAttachHandler
 
 // @f4 0x140f742f0
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_92 {
+namespace ns_AutoRegisterCreator_ctor_NPCDetachHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -18076,7 +18076,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -18086,7 +18086,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -18101,7 +18101,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -18120,10 +18120,10 @@ AutoRegisterCreator<NPCDetachHandler, BSTCreateFactoryManager<BSFixedString, IHa
     : AutoRegisterFactory<BSTDerivedCreator<NPCDetachHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_92
+}   // namespace ns_AutoRegisterCreator_ctor_NPCDetachHandler
 
 // @f4 0x140f74340
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_93 {
+namespace ns_AutoRegisterCreator_ctor_PairedAttackDialogueHandler {
 class BSFixedString;
 class Actor;
 template <class Receiver, class Event>
@@ -18141,10 +18141,10 @@ public:
     class FactoryMap
     {
     public:
-        void BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(const Key& key, void* const& factory);
+        void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(const Key& key, void* const& factory);
     };
 
-    static BSTCreateFactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+    static BSTCreateFactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
     void* vtable;
     FactoryMap factories;
@@ -18159,7 +18159,7 @@ public:
     AutoRegisterFactory(const BSFixedString& key)
     {
         void* factory = this;
-        Manager::BSTSingletonImplicit_QInstance_ActorEventSystem()->factories.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, factory);
+        Manager::BSTSingletonImplicit_QInstance_IHandlerFunctor()->factories.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, factory);
     }
 };
 
@@ -18172,22 +18172,22 @@ public:
     {
     }
 
-    AutoRegisterCreator* AutoRegisterCreator_ctor_AnimationEventHandlers_29(const BSFixedString& key);
+    AutoRegisterCreator* AutoRegisterCreator_ctor_PairedAttackDialogueHandler(const BSFixedString& key);
 };
 
 typedef AutoRegisterCreator<PairedAttackDialogueHandler,
     BSTCreateFactoryManager<BSFixedString, Handler, 256> > PairedAttackDialogueCreator;
 
 template <>
-PairedAttackDialogueCreator* PairedAttackDialogueCreator::AutoRegisterCreator_ctor_AnimationEventHandlers_29(const BSFixedString& key)
+PairedAttackDialogueCreator* PairedAttackDialogueCreator::AutoRegisterCreator_ctor_PairedAttackDialogueHandler(const BSFixedString& key)
 {
     this->AutoRegisterCreator::AutoRegisterCreator(key);
     return this;
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_93
+}   // namespace ns_AutoRegisterCreator_ctor_PairedAttackDialogueHandler
 
 // @f4 0x140f74390
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_94 {
+namespace ns_AutoRegisterCreator_ctor_PairedStopHandler {
 class Actor;
 class BSFixedString;
 class PairedStopHandler;
@@ -18207,10 +18207,10 @@ public:
     class FactoryMap
     {
     public:
-        void BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(const Key& key, void* const& factory);
+        void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(const Key& key, void* const& factory);
     };
 
-    static BSTCreateFactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+    static BSTCreateFactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
     void* vtable;
     FactoryMap factories;
@@ -18224,7 +18224,7 @@ public:
 
     explicit AutoRegisterFactory(const BSFixedString& key)
     {
-        Manager::BSTSingletonImplicit_QInstance_ActorEventSystem()->factories.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, this);
+        Manager::BSTSingletonImplicit_QInstance_IHandlerFunctor()->factories.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, this);
     }
 };
 
@@ -18239,22 +18239,22 @@ public:
     explicit AutoRegisterCreator(const BSFixedString& key)
         : AutoRegisterFactory<BSTDerivedCreator<Product, ActorHandler>, Manager>(key) {}
 
-    AutoRegisterCreator* AutoRegisterCreator_ctor_AnimationEventHandlers_30(const BSFixedString& key);
+    AutoRegisterCreator* AutoRegisterCreator_ctor_PairedStopHandler(const BSFixedString& key);
 };
 
 typedef AutoRegisterCreator<PairedStopHandler, BSTCreateFactoryManager<BSFixedString, ActorHandler, 256> >
     PairedStopCreator;
 
 template <>
-PairedStopCreator* PairedStopCreator::AutoRegisterCreator_ctor_AnimationEventHandlers_30(const BSFixedString& key)
+PairedStopCreator* PairedStopCreator::AutoRegisterCreator_ctor_PairedStopHandler(const BSFixedString& key)
 {
     this->AutoRegisterCreator::AutoRegisterCreator(key);
     return this;
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_94
+}   // namespace ns_AutoRegisterCreator_ctor_PairedStopHandler
 
 // @f4 0x140f743e0
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_95 {
+namespace ns_AutoRegisterCreator_ctor_PerformActivationHandler {
 class Actor;
 class BSFixedString;
 class PerformActivationHandler;
@@ -18284,7 +18284,7 @@ public:
 
 typedef BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256> HandlerFactory;
 
-HandlerFactory* BSTSingletonImplicit_QInstance_ActorEventSystem(); // the handler factory
+HandlerFactory* BSTSingletonImplicit_QInstance_IHandlerFunctor(); // the handler factory
 
 // src: RTTI
 template <class Creator, class Factory>
@@ -18295,7 +18295,7 @@ public:
     AutoRegisterFactory(const BSFixedString& name)
     {
         AutoRegisterFactory* self = this;
-        BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(&BSTSingletonImplicit_QInstance_ActorEventSystem()->creators, name, &self);
+        BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(&BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators, name, &self);
     }
     virtual ~AutoRegisterFactory() {}
 };
@@ -18303,7 +18303,7 @@ public:
 typedef AutoRegisterFactory<BSTDerivedCreator<PerformActivationHandler, IHandlerFunctor<Actor, BSFixedString> >, HandlerFactory>
     HandlerRegisterFactory;
 
-void BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(CreatorMap* creators, const BSFixedString& name, HandlerRegisterFactory** creator);
+void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(CreatorMap* creators, const BSFixedString& name, HandlerRegisterFactory** creator);
 
 // src: RTTI
 template <class Derived, class Factory>
@@ -18320,10 +18320,10 @@ AutoRegisterCreator<PerformActivationHandler, HandlerFactory>::AutoRegisterCreat
     HandlerRegisterFactory(name)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_95
+}   // namespace ns_AutoRegisterCreator_ctor_PerformActivationHandler
 
 // @f4 0x140f74430
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_96 {
+namespace ns_AutoRegisterCreator_ctor_PickNewIdleHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -18349,7 +18349,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -18359,7 +18359,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -18374,7 +18374,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -18393,10 +18393,10 @@ AutoRegisterCreator<PickNewIdleHandler, BSTCreateFactoryManager<BSFixedString, I
     : AutoRegisterFactory<BSTDerivedCreator<PickNewIdleHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_96
+}   // namespace ns_AutoRegisterCreator_ctor_PickNewIdleHandler
 
 // @f4 0x140f74480
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_97 {
+namespace ns_AutoRegisterCreator_ctor_PipboyBootSequenceHandler {
 // AutoRegisterCreator<PipboyBootSequenceHandler, ...>'s constructor: the AutoRegisterFactory base registers the
 // object under its key in the factory manager's creator map, then the derived vtable is installed.
 // src: RTTI (??_7?$AutoRegisterCreator@VPipboyBootSequenceHandler@@V?$BSTCreateFactoryManager@VBSFixedString@@V?$IHandlerFunctor@VActor@@VBSFixedString@@@@$0BAA@@@@@6B@)
@@ -18414,15 +18414,15 @@ class BSTCreateFactoryManager;
 template <class T, class Base>
 struct BSTDerivedCreator;
 
-void* BSTSingletonImplicit_QInstance_ActorEventSystem();   // the factory manager singleton
-void BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(void* map, const BSFixedString& key, const void* const& creator);   // map insert
+void* BSTSingletonImplicit_QInstance_IHandlerFunctor();   // the factory manager singleton
+void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(void* map, const BSFixedString& key, const void* const& creator);   // map insert
 
 template <class Creator, class Manager>
 class AutoRegisterFactory {
 public:
     AutoRegisterFactory(const BSFixedString& key)
     {
-        BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(static_cast<char*>(BSTSingletonImplicit_QInstance_ActorEventSystem()) + 8, key, this);
+        BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(static_cast<char*>(BSTSingletonImplicit_QInstance_IHandlerFunctor()) + 8, key, this);
     }
     virtual ~AutoRegisterFactory();
     virtual void* Create();
@@ -18441,10 +18441,10 @@ struct AutoRegisterCreator
 template AutoRegisterCreator<PipboyBootSequenceHandler,
                              BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256> >::
     AutoRegisterCreator(const BSFixedString& key);
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_97
+}   // namespace ns_AutoRegisterCreator_ctor_PipboyBootSequenceHandler
 
 // @f4 0x140f744d0
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_98 {
+namespace ns_AutoRegisterCreator_ctor_PitchOverrideEndHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -18470,7 +18470,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -18480,7 +18480,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -18495,7 +18495,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -18514,10 +18514,10 @@ AutoRegisterCreator<PitchOverrideEndHandler, BSTCreateFactoryManager<BSFixedStri
     : AutoRegisterFactory<BSTDerivedCreator<PitchOverrideEndHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_98
+}   // namespace ns_AutoRegisterCreator_ctor_PitchOverrideEndHandler
 
 // @f4 0x140f74520
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_99 {
+namespace ns_AutoRegisterCreator_ctor_PitchOverrideStartHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -18543,7 +18543,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -18553,7 +18553,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -18568,7 +18568,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -18587,10 +18587,10 @@ AutoRegisterCreator<PitchOverrideStartHandler, BSTCreateFactoryManager<BSFixedSt
     : AutoRegisterFactory<BSTDerivedCreator<PitchOverrideStartHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_99
+}   // namespace ns_AutoRegisterCreator_ctor_PitchOverrideStartHandler
 
 // @f4 0x140f74570
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_100 {
+namespace ns_AutoRegisterCreator_ctor_PlayerBedEnterHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -18616,7 +18616,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -18626,7 +18626,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -18641,7 +18641,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -18660,10 +18660,10 @@ AutoRegisterCreator<PlayerBedEnterHandler, BSTCreateFactoryManager<BSFixedString
     : AutoRegisterFactory<BSTDerivedCreator<PlayerBedEnterHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_100
+}   // namespace ns_AutoRegisterCreator_ctor_PlayerBedEnterHandler
 
 // @f4 0x140f745c0
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_101 {
+namespace ns_AutoRegisterCreator_ctor_PlayerChairEnterHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -18689,7 +18689,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -18699,7 +18699,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -18714,7 +18714,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -18733,10 +18733,10 @@ AutoRegisterCreator<PlayerChairEnterHandler, BSTCreateFactoryManager<BSFixedStri
     : AutoRegisterFactory<BSTDerivedCreator<PlayerChairEnterHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_101
+}   // namespace ns_AutoRegisterCreator_ctor_PlayerChairEnterHandler
 
 // @f4 0x140f74610
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_102 {
+namespace ns_AutoRegisterCreator_ctor_PlayerFastEquipSoundHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -18762,7 +18762,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -18772,7 +18772,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -18787,7 +18787,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -18806,10 +18806,10 @@ AutoRegisterCreator<PlayerFastEquipSoundHandler, BSTCreateFactoryManager<BSFixed
     : AutoRegisterFactory<BSTDerivedCreator<PlayerFastEquipSoundHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_102
+}   // namespace ns_AutoRegisterCreator_ctor_PlayerFastEquipSoundHandler
 
 // @f4 0x140f74660
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_103 {
+namespace ns_AutoRegisterCreator_ctor_PlayerFurnitureExitHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -18835,7 +18835,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -18845,7 +18845,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -18860,7 +18860,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -18879,10 +18879,10 @@ AutoRegisterCreator<PlayerFurnitureExitHandler, BSTCreateFactoryManager<BSFixedS
     : AutoRegisterFactory<BSTDerivedCreator<PlayerFurnitureExitHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_103
+}   // namespace ns_AutoRegisterCreator_ctor_PlayerFurnitureExitHandler
 
 // @f4 0x140f746b0
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_104 {
+namespace ns_AutoRegisterCreator_ctor_PlayerSightedStateChangeHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -18908,7 +18908,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -18918,7 +18918,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -18933,7 +18933,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -18952,10 +18952,10 @@ AutoRegisterCreator<PlayerSightedStateChangeHandler, BSTCreateFactoryManager<BSF
     : AutoRegisterFactory<BSTDerivedCreator<PlayerSightedStateChangeHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_104
+}   // namespace ns_AutoRegisterCreator_ctor_PlayerSightedStateChangeHandler
 
 // @f4 0x140f74700
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_105 {
+namespace ns_AutoRegisterCreator_ctor_PlayerSneakStateChangeHandler {
 struct BSFixedString;   // src: PDB 1.10.155
 
 // BSTCreateFactoryManager<BSFixedString,IHandlerFunctor<Actor,BSFixedString>,256> // src: PDB 1.10.155
@@ -18972,28 +18972,28 @@ struct Creator
 };
 
 // Vftables of the temporary AutoRegisterFactory and the final AutoRegisterCreator. // src: PDB 1.10.155
-extern char AutoRegisterFactory_vftable_260[];
-extern char AutoRegisterCreator_vftable_198[];
+extern char AutoRegisterFactory_vftable_PlayerSneakStateChangeHandler[];
+extern char AutoRegisterCreator_vftable_PlayerSneakStateChangeHandler[];
 
-extern "C" FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();                                          // src: PDB 1.10.155 - QInstance
-extern "C" void BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(void* table, const BSFixedString* id, Creator** outCreator); // src: PDB 1.10.155 - SetAtImpl
+extern "C" FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();                                          // src: PDB 1.10.155 - QInstance
+extern "C" void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(void* table, const BSFixedString* id, Creator** outCreator); // src: PDB 1.10.155 - SetAtImpl
 
 // AutoRegisterCreator<PlayerSneakStateChangeHandler,...>::AutoRegisterCreator // src: PDB 1.10.155
-Creator* AutoRegisterCreator_ctor_AnimationEventHandlers_34(Creator* thisObj, const BSFixedString* arIdentifier)
+Creator* AutoRegisterCreator_ctor_PlayerSneakStateChangeHandler(Creator* thisObj, const BSFixedString* arIdentifier)
 {
-    thisObj->vftable = &AutoRegisterFactory_vftable_260;
+    thisObj->vftable = &AutoRegisterFactory_vftable_PlayerSneakStateChangeHandler;
     Creator* registeredCreator = thisObj;
 
-    FactoryManager* instance = BSTSingletonImplicit_QInstance_ActorEventSystem();
-    BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(&instance->factories, arIdentifier, &registeredCreator);
+    FactoryManager* instance = BSTSingletonImplicit_QInstance_IHandlerFunctor();
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(&instance->factories, arIdentifier, &registeredCreator);
 
-    thisObj->vftable = &AutoRegisterCreator_vftable_198;
+    thisObj->vftable = &AutoRegisterCreator_vftable_PlayerSneakStateChangeHandler;
     return thisObj;
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_105
+}   // namespace ns_AutoRegisterCreator_ctor_PlayerSneakStateChangeHandler
 
 // @f4 0x140f74750
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_106 {
+namespace ns_AutoRegisterCreator_ctor_PlayerTerminalEnterHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -19019,7 +19019,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -19029,7 +19029,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -19044,7 +19044,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -19063,10 +19063,10 @@ AutoRegisterCreator<PlayerTerminalEnterHandler, BSTCreateFactoryManager<BSFixedS
     : AutoRegisterFactory<BSTDerivedCreator<PlayerTerminalEnterHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_106
+}   // namespace ns_AutoRegisterCreator_ctor_PlayerTerminalEnterHandler
 
 // @f4 0x140f747a0
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_107 {
+namespace ns_AutoRegisterCreator_ctor_RagdollAndGetUpHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -19092,7 +19092,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -19102,7 +19102,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -19117,7 +19117,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -19136,14 +19136,14 @@ AutoRegisterCreator<RagdollAndGetUpHandler, BSTCreateFactoryManager<BSFixedStrin
     : AutoRegisterFactory<BSTDerivedCreator<RagdollAndGetUpHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_107
+}   // namespace ns_AutoRegisterCreator_ctor_RagdollAndGetUpHandler
 
 // @f4 0x140f747f0
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_108 {
+namespace ns_AutoRegisterCreator_ctor_RagdollStartHandler {
 // vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
-extern const void* const AutoRegisterFactory_vftable_222[];
-extern const void* const AutoRegisterCreator_vftable_161[];
+extern const void* const AutoRegisterFactory_vftable_RagdollStartHandler[];
+extern const void* const AutoRegisterCreator_vftable_RagdollStartHandler[];
 
 struct FixedString {
     const char* data;
@@ -19154,30 +19154,30 @@ struct FactoryManager {
     char factories[1];   // 08 (map name -> creator)
 };
 // BSTCreateFactoryManager singleton.
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 // Register a creator under a name.
-void BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(void* factories, const FixedString& name, void* const& creator);
+void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(void* factories, const FixedString& name, void* const& creator);
 
 // Stand-in for AutoRegisterCreator<ZeroPitchHandler, ...>.
-struct AutoRegisterCreator140f747f0 {
+struct LocalAutoRegisterCreator {
     const void* const* vftable;
 
-    AutoRegisterCreator140f747f0* AutoRegisterCreator_ctor_AnimationEventHandlers_35(const FixedString& name);
+    LocalAutoRegisterCreator* AutoRegisterCreator_ctor_RagdollStartHandler(const FixedString& name);
 };
 
 // src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-AutoRegisterCreator140f747f0* AutoRegisterCreator140f747f0::AutoRegisterCreator_ctor_AnimationEventHandlers_35(const FixedString& name)
+LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_RagdollStartHandler(const FixedString& name)
 {
-    vftable = AutoRegisterFactory_vftable_222;
+    vftable = AutoRegisterFactory_vftable_RagdollStartHandler;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSTSingletonImplicit_QInstance_ActorEventSystem()->factories, name, self);
-    vftable = AutoRegisterCreator_vftable_161;
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSTSingletonImplicit_QInstance_IHandlerFunctor()->factories, name, self);
+    vftable = AutoRegisterCreator_vftable_RagdollStartHandler;
     return this;
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_108
+}   // namespace ns_AutoRegisterCreator_ctor_RagdollStartHandler
 
 // @f4 0x140f74840
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_109 {
+namespace ns_AutoRegisterCreator_ctor_ReadyStateChangeHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -19203,7 +19203,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -19213,7 +19213,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -19228,7 +19228,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -19247,10 +19247,10 @@ AutoRegisterCreator<ReadyStateChangeHandler, BSTCreateFactoryManager<BSFixedStri
     : AutoRegisterFactory<BSTDerivedCreator<ReadyStateChangeHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_109
+}   // namespace ns_AutoRegisterCreator_ctor_ReadyStateChangeHandler
 
 // @f4 0x140f74890
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_110 {
+namespace ns_AutoRegisterCreator_ctor_RecoilStopHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -19276,7 +19276,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -19286,7 +19286,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -19301,7 +19301,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -19320,10 +19320,10 @@ AutoRegisterCreator<RecoilStopHandler, BSTCreateFactoryManager<BSFixedString, IH
     : AutoRegisterFactory<BSTDerivedCreator<RecoilStopHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_110
+}   // namespace ns_AutoRegisterCreator_ctor_RecoilStopHandler
 
 // @f4 0x140f748e0
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_111 {
+namespace ns_AutoRegisterCreator_ctor_ReevaluateGraphStateHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -19349,7 +19349,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -19359,7 +19359,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -19374,7 +19374,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -19393,10 +19393,10 @@ AutoRegisterCreator<ReevaluateGraphStateHandler, BSTCreateFactoryManager<BSFixed
     : AutoRegisterFactory<BSTDerivedCreator<ReevaluateGraphStateHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_111
+}   // namespace ns_AutoRegisterCreator_ctor_ReevaluateGraphStateHandler
 
 // @f4 0x140f74930
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_112 {
+namespace ns_AutoRegisterCreator_ctor_RelaxedStateChangeHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -19422,7 +19422,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -19432,7 +19432,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -19447,7 +19447,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -19466,10 +19466,10 @@ AutoRegisterCreator<RelaxedStateChangeHandler, BSTCreateFactoryManager<BSFixedSt
     : AutoRegisterFactory<BSTDerivedCreator<RelaxedStateChangeHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_112
+}   // namespace ns_AutoRegisterCreator_ctor_RelaxedStateChangeHandler
 
 // @f4 0x140f74980
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_113 {
+namespace ns_AutoRegisterCreator_ctor_ReloadCompleteHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -19495,7 +19495,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -19505,7 +19505,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -19520,7 +19520,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -19539,10 +19539,10 @@ AutoRegisterCreator<ReloadCompleteHandler, BSTCreateFactoryManager<BSFixedString
     : AutoRegisterFactory<BSTDerivedCreator<ReloadCompleteHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_113
+}   // namespace ns_AutoRegisterCreator_ctor_ReloadCompleteHandler
 
 // @f4 0x140f749d0
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_114 {
+namespace ns_AutoRegisterCreator_ctor_ReloadStateChangeHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -19568,7 +19568,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -19578,7 +19578,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -19593,7 +19593,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -19612,10 +19612,10 @@ AutoRegisterCreator<ReloadStateChangeHandler, BSTCreateFactoryManager<BSFixedStr
     : AutoRegisterFactory<BSTDerivedCreator<ReloadStateChangeHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_114
+}   // namespace ns_AutoRegisterCreator_ctor_ReloadStateChangeHandler
 
 // @f4 0x140f74a20
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_115 {
+namespace ns_AutoRegisterCreator_ctor_RemoveRagdollHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -19641,7 +19641,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -19651,7 +19651,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -19666,7 +19666,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -19685,10 +19685,10 @@ AutoRegisterCreator<RemoveRagdollHandler, BSTCreateFactoryManager<BSFixedString,
     : AutoRegisterFactory<BSTDerivedCreator<RemoveRagdollHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_115
+}   // namespace ns_AutoRegisterCreator_ctor_RemoveRagdollHandler
 
 // @f4 0x140f74a70
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_116 {
+namespace ns_AutoRegisterCreator_ctor_RightHandSpellCastHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -19714,7 +19714,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -19724,7 +19724,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -19739,7 +19739,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -19758,10 +19758,10 @@ AutoRegisterCreator<RightHandSpellCastHandler, BSTCreateFactoryManager<BSFixedSt
     : AutoRegisterFactory<BSTDerivedCreator<RightHandSpellCastHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_116
+}   // namespace ns_AutoRegisterCreator_ctor_RightHandSpellCastHandler
 
 // @f4 0x140f74ac0
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_117 {
+namespace ns_AutoRegisterCreator_ctor_RightHandSpellFireHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -19787,7 +19787,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -19797,7 +19797,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -19812,7 +19812,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -19831,10 +19831,10 @@ AutoRegisterCreator<RightHandSpellFireHandler, BSTCreateFactoryManager<BSFixedSt
     : AutoRegisterFactory<BSTDerivedCreator<RightHandSpellFireHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_117
+}   // namespace ns_AutoRegisterCreator_ctor_RightHandSpellFireHandler
 
 // @f4 0x140f74b10
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_118 {
+namespace ns_AutoRegisterCreator_ctor_SandManKillHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -19860,7 +19860,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -19870,7 +19870,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -19885,7 +19885,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -19904,10 +19904,10 @@ AutoRegisterCreator<SandManKillHandler, BSTCreateFactoryManager<BSFixedString, I
     : AutoRegisterFactory<BSTDerivedCreator<SandManKillHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_118
+}   // namespace ns_AutoRegisterCreator_ctor_SandManKillHandler
 
 // @f4 0x140f74b60
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_119 {
+namespace ns_AutoRegisterCreator_ctor_SightedStateChangeHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -19933,7 +19933,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -19943,7 +19943,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -19958,7 +19958,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -19977,10 +19977,10 @@ AutoRegisterCreator<SightedStateChangeHandler, BSTCreateFactoryManager<BSFixedSt
     : AutoRegisterFactory<BSTDerivedCreator<SightedStateChangeHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_119
+}   // namespace ns_AutoRegisterCreator_ctor_SightedStateChangeHandler
 
 // @f4 0x140f74bb0
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_120 {
+namespace ns_AutoRegisterCreator_ctor_SneakStateChangeHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -20006,7 +20006,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -20016,7 +20016,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -20031,7 +20031,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -20050,10 +20050,10 @@ AutoRegisterCreator<SneakStateChangeHandler, BSTCreateFactoryManager<BSFixedStri
     : AutoRegisterFactory<BSTDerivedCreator<SneakStateChangeHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_120
+}   // namespace ns_AutoRegisterCreator_ctor_SneakStateChangeHandler
 
 // @f4 0x140f74c00
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_121 {
+namespace ns_AutoRegisterCreator_ctor_StaggeredStopHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -20079,7 +20079,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -20089,7 +20089,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -20104,7 +20104,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -20123,14 +20123,14 @@ AutoRegisterCreator<StaggeredStopHandler, BSTCreateFactoryManager<BSFixedString,
     : AutoRegisterFactory<BSTDerivedCreator<StaggeredStopHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_121
+}   // namespace ns_AutoRegisterCreator_ctor_StaggeredStopHandler
 
 // @f4 0x140f74c50
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_122 {
+namespace ns_AutoRegisterCreator_ctor_StartFloatingHandler {
 // vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
-extern const void* const AutoRegisterFactory_vftable_231[];
-extern const void* const AutoRegisterCreator_vftable_170[];
+extern const void* const AutoRegisterFactory_vftable_StartFloatingHandler[];
+extern const void* const AutoRegisterCreator_vftable_StartFloatingHandler[];
 
 struct FixedString {
     const char* data;
@@ -20141,30 +20141,30 @@ struct FactoryManager {
     char factories[1];   // 08 (map name -> creator)
 };
 // BSTCreateFactoryManager singleton.
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 // Register a creator under a name.
-void BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(void* factories, const FixedString& name, void* const& creator);
+void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(void* factories, const FixedString& name, void* const& creator);
 
 // Stand-in for AutoRegisterCreator<ZeroPitchHandler, ...>.
-struct AutoRegisterCreator140f74c50 {
+struct LocalAutoRegisterCreator {
     const void* const* vftable;
 
-    AutoRegisterCreator140f74c50* AutoRegisterCreator_ctor_AnimationEventHandlers_41(const FixedString& name);
+    LocalAutoRegisterCreator* AutoRegisterCreator_ctor_StartFloatingHandler(const FixedString& name);
 };
 
 // src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-AutoRegisterCreator140f74c50* AutoRegisterCreator140f74c50::AutoRegisterCreator_ctor_AnimationEventHandlers_41(const FixedString& name)
+LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_StartFloatingHandler(const FixedString& name)
 {
-    vftable = AutoRegisterFactory_vftable_231;
+    vftable = AutoRegisterFactory_vftable_StartFloatingHandler;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSTSingletonImplicit_QInstance_ActorEventSystem()->factories, name, self);
-    vftable = AutoRegisterCreator_vftable_170;
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSTSingletonImplicit_QInstance_IHandlerFunctor()->factories, name, self);
+    vftable = AutoRegisterCreator_vftable_StartFloatingHandler;
     return this;
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_122
+}   // namespace ns_AutoRegisterCreator_ctor_StartFloatingHandler
 
 // @f4 0x140f74ca0
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_123 {
+namespace ns_AutoRegisterCreator_ctor_StartPCapVoiceHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -20190,7 +20190,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -20200,7 +20200,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -20215,7 +20215,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -20234,10 +20234,10 @@ AutoRegisterCreator<StartPCapVoiceHandler, BSTCreateFactoryManager<BSFixedString
     : AutoRegisterFactory<BSTDerivedCreator<StartPCapVoiceHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_123
+}   // namespace ns_AutoRegisterCreator_ctor_StartPCapVoiceHandler
 
 // @f4 0x140f74cf0
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_124 {
+namespace ns_AutoRegisterCreator_ctor_StopFloatingHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -20263,7 +20263,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -20273,7 +20273,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -20288,7 +20288,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -20307,10 +20307,10 @@ AutoRegisterCreator<StopFloatingHandler, BSTCreateFactoryManager<BSFixedString, 
     : AutoRegisterFactory<BSTDerivedCreator<StopFloatingHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_124
+}   // namespace ns_AutoRegisterCreator_ctor_StopFloatingHandler
 
 // @f4 0x140f74d40
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_125 {
+namespace ns_AutoRegisterCreator_ctor_StopMountCameraHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -20336,7 +20336,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -20346,7 +20346,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -20361,7 +20361,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -20380,10 +20380,10 @@ AutoRegisterCreator<StopMountCameraHandler, BSTCreateFactoryManager<BSFixedStrin
     : AutoRegisterFactory<BSTDerivedCreator<StopMountCameraHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_125
+}   // namespace ns_AutoRegisterCreator_ctor_StopMountCameraHandler
 
 // @f4 0x140f74d90
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_126 {
+namespace ns_AutoRegisterCreator_ctor_SyncDeferDeathHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -20409,7 +20409,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -20419,7 +20419,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -20434,7 +20434,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -20453,10 +20453,10 @@ AutoRegisterCreator<SyncDeferDeathHandler, BSTCreateFactoryManager<BSFixedString
     : AutoRegisterFactory<BSTDerivedCreator<SyncDeferDeathHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_126
+}   // namespace ns_AutoRegisterCreator_ctor_SyncDeferDeathHandler
 
 // @f4 0x140f74de0
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_127 {
+namespace ns_AutoRegisterCreator_ctor_SyncEarlyExitHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -20482,7 +20482,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -20492,7 +20492,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -20507,7 +20507,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -20526,10 +20526,10 @@ AutoRegisterCreator<SyncEarlyExitHandler, BSTCreateFactoryManager<BSFixedString,
     : AutoRegisterFactory<BSTDerivedCreator<SyncEarlyExitHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_127
+}   // namespace ns_AutoRegisterCreator_ctor_SyncEarlyExitHandler
 
 // @f4 0x140f74e30
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_128 {
+namespace ns_AutoRegisterCreator_ctor_UncullBoneHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -20555,7 +20555,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -20565,7 +20565,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -20580,7 +20580,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -20599,14 +20599,14 @@ AutoRegisterCreator<UncullBoneHandler, BSTCreateFactoryManager<BSFixedString, IH
     : AutoRegisterFactory<BSTDerivedCreator<UncullBoneHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_128
+}   // namespace ns_AutoRegisterCreator_ctor_UncullBoneHandler
 
 // @f4 0x140f74e80
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_129 {
+namespace ns_AutoRegisterCreator_ctor_UncullFurnitureBoneHandler {
 // vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
-extern const void* const AutoRegisterFactory_vftable_262[];
-extern const void* const AutoRegisterCreator_vftable_199[];
+extern const void* const AutoRegisterFactory_vftable_UncullFurnitureBoneHandler[];
+extern const void* const AutoRegisterCreator_vftable_UncullFurnitureBoneHandler[];
 
 struct FixedString {
     const char* data;
@@ -20617,30 +20617,30 @@ struct FactoryManager {
     char factories[1];   // 08 (map name -> creator)
 };
 // BSTCreateFactoryManager singleton.
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 // Register a creator under a name.
-void BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(void* factories, const FixedString& name, void* const& creator);
+void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(void* factories, const FixedString& name, void* const& creator);
 
 // Stand-in for AutoRegisterCreator<ZeroPitchHandler, ...>.
-struct AutoRegisterCreator140f74e80 {
+struct LocalAutoRegisterCreator {
     const void* const* vftable;
 
-    AutoRegisterCreator140f74e80* AutoRegisterCreator_ctor_AnimationEventHandlers_46(const FixedString& name);
+    LocalAutoRegisterCreator* AutoRegisterCreator_ctor_UncullFurnitureBoneHandler(const FixedString& name);
 };
 
 // src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-AutoRegisterCreator140f74e80* AutoRegisterCreator140f74e80::AutoRegisterCreator_ctor_AnimationEventHandlers_46(const FixedString& name)
+LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_UncullFurnitureBoneHandler(const FixedString& name)
 {
-    vftable = AutoRegisterFactory_vftable_262;
+    vftable = AutoRegisterFactory_vftable_UncullFurnitureBoneHandler;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSTSingletonImplicit_QInstance_ActorEventSystem()->factories, name, self);
-    vftable = AutoRegisterCreator_vftable_199;
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSTSingletonImplicit_QInstance_IHandlerFunctor()->factories, name, self);
+    vftable = AutoRegisterCreator_vftable_UncullFurnitureBoneHandler;
     return this;
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_129
+}   // namespace ns_AutoRegisterCreator_ctor_UncullFurnitureBoneHandler
 
 // @f4 0x140f74ed0
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_130 {
+namespace ns_AutoRegisterCreator_ctor_UncullWeaponsHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -20666,7 +20666,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -20676,7 +20676,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -20691,7 +20691,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -20710,10 +20710,10 @@ AutoRegisterCreator<UncullWeaponsHandler, BSTCreateFactoryManager<BSFixedString,
     : AutoRegisterFactory<BSTDerivedCreator<UncullWeaponsHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_130
+}   // namespace ns_AutoRegisterCreator_ctor_UncullWeaponsHandler
 
 // @f4 0x140f74f20
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_131 {
+namespace ns_AutoRegisterCreator_ctor_UpdateSightedHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -20739,7 +20739,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -20749,7 +20749,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -20764,7 +20764,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -20783,10 +20783,10 @@ AutoRegisterCreator<UpdateSightedHandler, BSTCreateFactoryManager<BSFixedString,
     : AutoRegisterFactory<BSTDerivedCreator<UpdateSightedHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_131
+}   // namespace ns_AutoRegisterCreator_ctor_UpdateSightedHandler
 
 // @f4 0x140f74f70
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_132 {
+namespace ns_AutoRegisterCreator_ctor_UseStealthBoyHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -20812,7 +20812,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -20822,7 +20822,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -20837,7 +20837,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -20856,10 +20856,10 @@ AutoRegisterCreator<UseStealthBoyHandler, BSTCreateFactoryManager<BSFixedString,
     : AutoRegisterFactory<BSTDerivedCreator<UseStealthBoyHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_132
+}   // namespace ns_AutoRegisterCreator_ctor_UseStealthBoyHandler
 
 // @f4 0x140f74fc0
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_133 {
+namespace ns_AutoRegisterCreator_ctor_UseStimpakHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -20885,7 +20885,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -20895,7 +20895,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -20910,7 +20910,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -20929,10 +20929,10 @@ AutoRegisterCreator<UseStimpakHandler, BSTCreateFactoryManager<BSFixedString, IH
     : AutoRegisterFactory<BSTDerivedCreator<UseStimpakHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_133
+}   // namespace ns_AutoRegisterCreator_ctor_UseStimpakHandler
 
 // @f4 0x140f75010
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_134 {
+namespace ns_AutoRegisterCreator_ctor_VoiceSpellCastHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -20958,7 +20958,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -20968,7 +20968,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -20983,7 +20983,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -21002,10 +21002,10 @@ AutoRegisterCreator<VoiceSpellCastHandler, BSTCreateFactoryManager<BSFixedString
     : AutoRegisterFactory<BSTDerivedCreator<VoiceSpellCastHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_134
+}   // namespace ns_AutoRegisterCreator_ctor_VoiceSpellCastHandler
 
 // @f4 0x140f75060
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_135 {
+namespace ns_AutoRegisterCreator_ctor_VoiceSpellFireHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -21031,7 +21031,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -21041,7 +21041,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -21056,7 +21056,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -21075,10 +21075,10 @@ AutoRegisterCreator<VoiceSpellFireHandler, BSTCreateFactoryManager<BSFixedString
     : AutoRegisterFactory<BSTDerivedCreator<VoiceSpellFireHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_135
+}   // namespace ns_AutoRegisterCreator_ctor_VoiceSpellFireHandler
 
 // @f4 0x140f750b0
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_136 {
+namespace ns_AutoRegisterCreator_ctor_WeaponAttachHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -21104,7 +21104,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -21114,7 +21114,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -21129,7 +21129,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -21148,10 +21148,10 @@ AutoRegisterCreator<WeaponAttachHandler, BSTCreateFactoryManager<BSFixedString, 
     : AutoRegisterFactory<BSTDerivedCreator<WeaponAttachHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_136
+}   // namespace ns_AutoRegisterCreator_ctor_WeaponAttachHandler
 
 // @f4 0x140f75100
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_137 {
+namespace ns_AutoRegisterCreator_ctor_WeaponBeginDrawHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -21177,7 +21177,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -21187,7 +21187,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -21202,7 +21202,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -21221,10 +21221,10 @@ AutoRegisterCreator<WeaponBeginDrawHandler, BSTCreateFactoryManager<BSFixedStrin
     : AutoRegisterFactory<BSTDerivedCreator<WeaponBeginDrawHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_137
+}   // namespace ns_AutoRegisterCreator_ctor_WeaponBeginDrawHandler
 
 // @f4 0x140f75150
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_138 {
+namespace ns_AutoRegisterCreator_ctor_WeaponBeginSheatheHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -21250,7 +21250,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -21260,7 +21260,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -21275,7 +21275,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -21294,10 +21294,10 @@ AutoRegisterCreator<WeaponBeginSheatheHandler, BSTCreateFactoryManager<BSFixedSt
     : AutoRegisterFactory<BSTDerivedCreator<WeaponBeginSheatheHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_138
+}   // namespace ns_AutoRegisterCreator_ctor_WeaponBeginSheatheHandler
 
 // @f4 0x140f751a0
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_139 {
+namespace ns_AutoRegisterCreator_ctor_WeaponDetachHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -21323,7 +21323,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -21333,7 +21333,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -21348,7 +21348,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -21367,10 +21367,10 @@ AutoRegisterCreator<WeaponDetachHandler, BSTCreateFactoryManager<BSFixedString, 
     : AutoRegisterFactory<BSTDerivedCreator<WeaponDetachHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_139
+}   // namespace ns_AutoRegisterCreator_ctor_WeaponDetachHandler
 
 // @f4 0x140f751f0
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_140 {
+namespace ns_AutoRegisterCreator_ctor_WeaponDrawHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -21396,7 +21396,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -21406,7 +21406,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -21421,7 +21421,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -21440,14 +21440,14 @@ AutoRegisterCreator<WeaponDrawHandler, BSTCreateFactoryManager<BSFixedString, IH
     : AutoRegisterFactory<BSTDerivedCreator<WeaponDrawHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_140
+}   // namespace ns_AutoRegisterCreator_ctor_WeaponDrawHandler
 
 // @f4 0x140f75240
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_141 {
+namespace ns_AutoRegisterCreator_ctor_WeaponFireHandler {
 // vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
-extern const void* const AutoRegisterFactory_vftable_248[];
-extern const void* const AutoRegisterCreator_vftable_187[];
+extern const void* const AutoRegisterFactory_vftable_WeaponFireHandler[];
+extern const void* const AutoRegisterCreator_vftable_WeaponFireHandler[];
 
 struct FixedString {
     const char* data;
@@ -21458,30 +21458,30 @@ struct FactoryManager {
     char factories[1];   // 08 (map name -> creator)
 };
 // BSTCreateFactoryManager singleton.
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 // Register a creator under a name.
-void BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(void* factories, const FixedString& name, void* const& creator);
+void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(void* factories, const FixedString& name, void* const& creator);
 
 // Stand-in for AutoRegisterCreator<ZeroPitchHandler, ...>.
-struct AutoRegisterCreator140f75240 {
+struct LocalAutoRegisterCreator {
     const void* const* vftable;
 
-    AutoRegisterCreator140f75240* AutoRegisterCreator_ctor_AnimationEventHandlers_53(const FixedString& name);
+    LocalAutoRegisterCreator* AutoRegisterCreator_ctor_WeaponFireHandler(const FixedString& name);
 };
 
 // src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-AutoRegisterCreator140f75240* AutoRegisterCreator140f75240::AutoRegisterCreator_ctor_AnimationEventHandlers_53(const FixedString& name)
+LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_WeaponFireHandler(const FixedString& name)
 {
-    vftable = AutoRegisterFactory_vftable_248;
+    vftable = AutoRegisterFactory_vftable_WeaponFireHandler;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSTSingletonImplicit_QInstance_ActorEventSystem()->factories, name, self);
-    vftable = AutoRegisterCreator_vftable_187;
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSTSingletonImplicit_QInstance_IHandlerFunctor()->factories, name, self);
+    vftable = AutoRegisterCreator_vftable_WeaponFireHandler;
     return this;
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_141
+}   // namespace ns_AutoRegisterCreator_ctor_WeaponFireHandler
 
 // @f4 0x140f75290
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_142 {
+namespace ns_AutoRegisterCreator_ctor_WeaponSheatheHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -21507,7 +21507,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -21517,7 +21517,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -21532,7 +21532,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 };
 
@@ -21551,14 +21551,14 @@ AutoRegisterCreator<WeaponSheatheHandler, BSTCreateFactoryManager<BSFixedString,
     : AutoRegisterFactory<BSTDerivedCreator<WeaponSheatheHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_142
+}   // namespace ns_AutoRegisterCreator_ctor_WeaponSheatheHandler
 
 // @f4 0x140f752e0
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_143 {
+namespace ns_AutoRegisterCreator_ctor_WeaponSwingHandler {
 // vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
-extern const void* const AutoRegisterFactory_vftable_156[];
-extern const void* const AutoRegisterCreator_vftable_95[];
+extern const void* const AutoRegisterFactory_vftable_WeaponSwingHandler[];
+extern const void* const AutoRegisterCreator_vftable_WeaponSwingHandler[];
 
 struct FixedString {
     const char* data;
@@ -21569,34 +21569,34 @@ struct FactoryManager {
     char factories[1];   // 08 (map name -> creator)
 };
 // BSTCreateFactoryManager singleton.
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 // Register a creator under a name.
-void BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(void* factories, const FixedString& name, void* const& creator);
+void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(void* factories, const FixedString& name, void* const& creator);
 
 // Stand-in for AutoRegisterCreator<ZeroPitchHandler, ...>.
-struct AutoRegisterCreator140f752e0 {
+struct LocalAutoRegisterCreator {
     const void* const* vftable;
 
-    AutoRegisterCreator140f752e0* AutoRegisterCreator_ctor_AnimationEventHandlers_54(const FixedString& name);
+    LocalAutoRegisterCreator* AutoRegisterCreator_ctor_WeaponSwingHandler(const FixedString& name);
 };
 
 // src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-AutoRegisterCreator140f752e0* AutoRegisterCreator140f752e0::AutoRegisterCreator_ctor_AnimationEventHandlers_54(const FixedString& name)
+LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_WeaponSwingHandler(const FixedString& name)
 {
-    vftable = AutoRegisterFactory_vftable_156;
+    vftable = AutoRegisterFactory_vftable_WeaponSwingHandler;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSTSingletonImplicit_QInstance_ActorEventSystem()->factories, name, self);
-    vftable = AutoRegisterCreator_vftable_95;
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSTSingletonImplicit_QInstance_IHandlerFunctor()->factories, name, self);
+    vftable = AutoRegisterCreator_vftable_WeaponSwingHandler;
     return this;
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_143
+}   // namespace ns_AutoRegisterCreator_ctor_WeaponSwingHandler
 
 // @f4 0x140f75330
-namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_144 {
+namespace ns_AutoRegisterCreator_ctor_ZeroPitchHandler {
 // vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
-extern const void* const AutoRegisterFactory_vftable_247[];
-extern const void* const AutoRegisterCreator_vftable_186[];
+extern const void* const AutoRegisterFactory_vftable_ZeroPitchHandler[];
+extern const void* const AutoRegisterCreator_vftable_ZeroPitchHandler[];
 
 struct FixedString {
     const char* data;
@@ -21607,30 +21607,30 @@ struct FactoryManager {
     char factories[1];   // 08 (map name -> creator)
 };
 // BSTCreateFactoryManager singleton.
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 // Register a creator under a name.
-void BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(void* factories, const FixedString& name, void* const& creator);
+void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(void* factories, const FixedString& name, void* const& creator);
 
 // Stand-in for AutoRegisterCreator<ZeroPitchHandler, ...>.
-struct AutoRegisterCreator140f75330 {
+struct LocalAutoRegisterCreator {
     const void* const* vftable;
 
-    AutoRegisterCreator140f75330* AutoRegisterCreator_ctor_AnimationEventHandlers_55(const FixedString& name);
+    LocalAutoRegisterCreator* AutoRegisterCreator_ctor_ZeroPitchHandler(const FixedString& name);
 };
 
 // src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-AutoRegisterCreator140f75330* AutoRegisterCreator140f75330::AutoRegisterCreator_ctor_AnimationEventHandlers_55(const FixedString& name)
+LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_ZeroPitchHandler(const FixedString& name)
 {
-    vftable = AutoRegisterFactory_vftable_247;
+    vftable = AutoRegisterFactory_vftable_ZeroPitchHandler;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSTSingletonImplicit_QInstance_ActorEventSystem()->factories, name, self);
-    vftable = AutoRegisterCreator_vftable_186;
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSTSingletonImplicit_QInstance_IHandlerFunctor()->factories, name, self);
+    vftable = AutoRegisterCreator_vftable_ZeroPitchHandler;
     return this;
 }
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationEventHandlers_144
+}   // namespace ns_AutoRegisterCreator_ctor_ZeroPitchHandler
 
 // @f4 0x140f75380
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers {
+namespace ns_AutoRegisterFactory_ctor_ActionActivateDoneHandler {
 class ActionActivateDoneHandler;
 class Actor;
 class BSFixedString;
@@ -21656,7 +21656,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -21666,7 +21666,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -21680,14 +21680,14 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<ActionActivateDoneHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers
+}   // namespace ns_AutoRegisterFactory_ctor_ActionActivateDoneHandler
 
 // @f4 0x140f753d0
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_2 {
+namespace ns_AutoRegisterFactory_ctor_AddRagdollHandler {
 // vftable (src: RTTI): the AutoRegisterFactory.
-extern const void* const AutoRegisterFactory_vftable_220[];
+extern const void* const AutoRegisterFactory_vftable_AddRagdollHandler[];
 
 struct Key {
     const void* data;
@@ -21698,29 +21698,29 @@ struct FactoryManager {
     char factories[1];   // 08 (map key -> creator)
 };
 // The factory manager singleton.
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 // Register a creator under a key.
-void BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(void* factories, const Key& key, void* const& creator);
+void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(void* factories, const Key& key, void* const& creator);
 
 // Stand-in for the AutoRegisterFactory.
-struct AutoRegisterFactory140f753d0 {
+struct LocalAutoRegisterFactory {
     const void* const* vftable;
 
-    AutoRegisterFactory140f753d0* AutoRegisterFactory_ctor_AnimationEventHandlers(const Key& key);
+    LocalAutoRegisterFactory* AutoRegisterFactory_ctor_AddRagdollHandler(const Key& key);
 };
 
 // src: RTTI - AutoRegisterFactory constructor: register this factory under `key`.
-AutoRegisterFactory140f753d0* AutoRegisterFactory140f753d0::AutoRegisterFactory_ctor_AnimationEventHandlers(const Key& key)
+LocalAutoRegisterFactory* LocalAutoRegisterFactory::AutoRegisterFactory_ctor_AddRagdollHandler(const Key& key)
 {
-    vftable = AutoRegisterFactory_vftable_220;
+    vftable = AutoRegisterFactory_vftable_AddRagdollHandler;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSTSingletonImplicit_QInstance_ActorEventSystem()->factories, key, self);
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSTSingletonImplicit_QInstance_IHandlerFunctor()->factories, key, self);
     return this;
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_2
+}   // namespace ns_AutoRegisterFactory_ctor_AddRagdollHandler
 
 // @f4 0x140f75420
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_3 {
+namespace ns_AutoRegisterFactory_ctor_AlertStateChangeHandler {
 class Actor;
 class AlertStateChangeHandler;
 class BSFixedString;
@@ -21746,7 +21746,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -21756,7 +21756,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -21770,12 +21770,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<AlertStateChangeHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_3
+}   // namespace ns_AutoRegisterFactory_ctor_AlertStateChangeHandler
 
 // @f4 0x140f75470
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_4 {
+namespace ns_AutoRegisterFactory_ctor_AllowRotationHandler {
 class Actor;
 class AllowRotationHandler;
 class BSFixedString;
@@ -21801,7 +21801,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -21811,7 +21811,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -21825,12 +21825,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<AllowRotationHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_4
+}   // namespace ns_AutoRegisterFactory_ctor_AllowRotationHandler
 
 // @f4 0x140f754c0
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_5 {
+namespace ns_AutoRegisterFactory_ctor_AnimatedCameraDeltaStartHandler {
 class Actor;
 class AnimatedCameraDeltaStartHandler;
 class BSFixedString;
@@ -21856,7 +21856,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -21866,7 +21866,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -21880,12 +21880,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<AnimatedCameraDeltaStartHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_5
+}   // namespace ns_AutoRegisterFactory_ctor_AnimatedCameraDeltaStartHandler
 
 // @f4 0x140f75510
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_6 {
+namespace ns_AutoRegisterFactory_ctor_AnimatedCameraEndHandler {
 class Actor;
 class AnimatedCameraEndHandler;
 class BSFixedString;
@@ -21911,7 +21911,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -21921,7 +21921,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -21935,12 +21935,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<AnimatedCameraEndHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_6
+}   // namespace ns_AutoRegisterFactory_ctor_AnimatedCameraEndHandler
 
 // @f4 0x140f75560
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_7 {
+namespace ns_AutoRegisterFactory_ctor_AnimatedCameraStartHandler {
 class Actor;
 class AnimatedCameraStartHandler;
 class BSFixedString;
@@ -21966,7 +21966,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -21976,7 +21976,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -21990,12 +21990,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<AnimatedCameraStartHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_7
+}   // namespace ns_AutoRegisterFactory_ctor_AnimatedCameraStartHandler
 
 // @f4 0x140f755b0
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_8 {
+namespace ns_AutoRegisterFactory_ctor_AnimationDrivenHandler {
 class Actor;
 class AnimationDrivenHandler;
 class BSFixedString;
@@ -22021,7 +22021,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -22031,7 +22031,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -22045,12 +22045,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<AnimationDrivenHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_8
+}   // namespace ns_AutoRegisterFactory_ctor_AnimationDrivenHandler
 
 // @f4 0x140f75600
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_9 {
+namespace ns_AutoRegisterFactory_ctor_AnimationObjectDrawHandler {
 class Actor;
 class AnimationObjectDrawHandler;
 class BSFixedString;
@@ -22076,7 +22076,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -22086,7 +22086,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -22100,12 +22100,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<AnimationObjectDrawHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_9
+}   // namespace ns_AutoRegisterFactory_ctor_AnimationObjectDrawHandler
 
 // @f4 0x140f75650
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_10 {
+namespace ns_AutoRegisterFactory_ctor_AnimationObjectLoadHandler {
 class Actor;
 class AnimationObjectLoadHandler;
 class BSFixedString;
@@ -22131,7 +22131,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -22141,7 +22141,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -22155,12 +22155,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<AnimationObjectLoadHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_10
+}   // namespace ns_AutoRegisterFactory_ctor_AnimationObjectLoadHandler
 
 // @f4 0x140f756a0
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_11 {
+namespace ns_AutoRegisterFactory_ctor_AnticipateAttackHandler {
 class Actor;
 class AnticipateAttackHandler;
 class BSFixedString;
@@ -22186,7 +22186,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -22196,7 +22196,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -22210,12 +22210,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<AnticipateAttackHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_11
+}   // namespace ns_AutoRegisterFactory_ctor_AnticipateAttackHandler
 
 // @f4 0x140f756f0
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_12 {
+namespace ns_AutoRegisterFactory_ctor_ArrowAttachHandler {
 class Actor;
 class ArrowAttachHandler;
 class BSFixedString;
@@ -22241,7 +22241,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -22251,7 +22251,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -22265,12 +22265,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<ArrowAttachHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_12
+}   // namespace ns_AutoRegisterFactory_ctor_ArrowAttachHandler
 
 // @f4 0x140f75740
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_13 {
+namespace ns_AutoRegisterFactory_ctor_ArrowDetachHandler {
 class Actor;
 class ArrowDetachHandler;
 class BSFixedString;
@@ -22296,7 +22296,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -22306,7 +22306,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -22320,12 +22320,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<ArrowDetachHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_13
+}   // namespace ns_AutoRegisterFactory_ctor_ArrowDetachHandler
 
 // @f4 0x140f75790
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_14 {
+namespace ns_AutoRegisterFactory_ctor_AttachReferenceHandler {
 class Actor;
 class AttachReferenceHandler;
 class BSFixedString;
@@ -22351,7 +22351,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -22361,7 +22361,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -22375,12 +22375,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<AttachReferenceHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_14
+}   // namespace ns_AutoRegisterFactory_ctor_AttachReferenceHandler
 
 // @f4 0x140f757e0
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_15 {
+namespace ns_AutoRegisterFactory_ctor_AttackStateChangeHandler0 {
 class Actor;
 class AttackStateChangeHandler0;
 class BSFixedString;
@@ -22406,7 +22406,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -22416,7 +22416,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -22430,12 +22430,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<AttackStateChangeHandler0, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_15
+}   // namespace ns_AutoRegisterFactory_ctor_AttackStateChangeHandler0
 
 // @f4 0x140f75830
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_16 {
+namespace ns_AutoRegisterFactory_ctor_AttackStateChangeHandler1 {
 class Actor;
 class AttackStateChangeHandler1;
 class BSFixedString;
@@ -22461,7 +22461,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -22471,7 +22471,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -22485,12 +22485,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<AttackStateChangeHandler1, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_16
+}   // namespace ns_AutoRegisterFactory_ctor_AttackStateChangeHandler1
 
 // @f4 0x140f75880
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_17 {
+namespace ns_AutoRegisterFactory_ctor_AttackStateChangeHandler2 {
 class Actor;
 class AttackStateChangeHandler2;
 class BSFixedString;
@@ -22516,7 +22516,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -22526,7 +22526,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -22540,12 +22540,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<AttackStateChangeHandler2, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_17
+}   // namespace ns_AutoRegisterFactory_ctor_AttackStateChangeHandler2
 
 // @f4 0x140f758d0
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_18 {
+namespace ns_AutoRegisterFactory_ctor_AttackStateChangeHandler3 {
 struct HandlerFactoryRegistration
 {
     const void* vtable;
@@ -22575,23 +22575,23 @@ struct HandlerFactoryManager
 };
 
 struct BSFixedString;
-extern const char AutoRegisterFactory_vftable_257;
-HandlerFactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
-void BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(HandlerFactoryTable* table, const BSFixedString& name,
+extern const char AutoRegisterFactory_vftable_AttackStateChangeHandler3;
+HandlerFactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
+void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(HandlerFactoryTable* table, const BSFixedString& name,
                    HandlerFactoryRegistration* const& creator);
 
-HandlerFactoryRegistration* AutoRegisterFactory_ctor_AnimationEventHandlers_2(HandlerFactoryRegistration* registration, const BSFixedString& name)
+HandlerFactoryRegistration* AutoRegisterFactory_ctor_AttackStateChangeHandler3(HandlerFactoryRegistration* registration, const BSFixedString& name)
 {
-    registration->vtable = &AutoRegisterFactory_vftable_257;
+    registration->vtable = &AutoRegisterFactory_vftable_AttackStateChangeHandler3;
     HandlerFactoryRegistration* creator = registration;
-    HandlerFactoryManager* manager = BSTSingletonImplicit_QInstance_ActorEventSystem();
-    BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(&manager->table, name, creator);
+    HandlerFactoryManager* manager = BSTSingletonImplicit_QInstance_IHandlerFunctor();
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(&manager->table, name, creator);
     return registration;
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_18
+}   // namespace ns_AutoRegisterFactory_ctor_AttackStateChangeHandler3
 
 // @f4 0x140f75920
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_19 {
+namespace ns_AutoRegisterFactory_ctor_AttackStateChangeHandler4 {
 class Actor;
 class AttackStateChangeHandler4;
 class BSFixedString;
@@ -22617,7 +22617,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -22627,7 +22627,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -22641,12 +22641,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<AttackStateChangeHandler4, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_19
+}   // namespace ns_AutoRegisterFactory_ctor_AttackStateChangeHandler4
 
 // @f4 0x140f75970
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_20 {
+namespace ns_AutoRegisterFactory_ctor_AttackStateChangeHandler {
 class Actor;
 class AttackStateChangeHandler;
 class BSFixedString;
@@ -22672,7 +22672,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -22682,7 +22682,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -22696,12 +22696,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<AttackStateChangeHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_20
+}   // namespace ns_AutoRegisterFactory_ctor_AttackStateChangeHandler
 
 // @f4 0x140f759c0
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_21 {
+namespace ns_AutoRegisterFactory_ctor_AttackStopHandler {
 class Actor;
 class AttackStopHandler;
 class BSFixedString;
@@ -22727,7 +22727,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -22737,7 +22737,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -22751,12 +22751,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<AttackStopHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_21
+}   // namespace ns_AutoRegisterFactory_ctor_AttackStopHandler
 
 // @f4 0x140f75a10
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_22 {
+namespace ns_AutoRegisterFactory_ctor_AttackWinEndHandler {
 class Actor;
 class AttackWinEndHandler;
 class BSFixedString;
@@ -22782,7 +22782,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -22792,7 +22792,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -22806,12 +22806,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<AttackWinEndHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_22
+}   // namespace ns_AutoRegisterFactory_ctor_AttackWinEndHandler
 
 // @f4 0x140f75a60
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_23 {
+namespace ns_AutoRegisterFactory_ctor_AttackWinStartHandler {
 class Actor;
 class AttackWinStartHandler;
 class BSFixedString;
@@ -22837,7 +22837,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -22847,7 +22847,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -22861,12 +22861,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<AttackWinStartHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_23
+}   // namespace ns_AutoRegisterFactory_ctor_AttackWinStartHandler
 
 // @f4 0x140f75ab0
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_24 {
+namespace ns_AutoRegisterFactory_ctor_AwakeSoundFadeHandler {
 class Actor;
 class BSFixedString;
 class AwakeSoundFadeHandler;
@@ -22896,7 +22896,7 @@ public:
 
 typedef BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256> HandlerFactory;
 
-HandlerFactory* BSTSingletonImplicit_QInstance_ActorEventSystem(); // the handler factory
+HandlerFactory* BSTSingletonImplicit_QInstance_IHandlerFunctor(); // the handler factory
 
 // src: RTTI
 template <class Creator, class Factory>
@@ -22910,19 +22910,19 @@ public:
 typedef AutoRegisterFactory<BSTDerivedCreator<AwakeSoundFadeHandler, IHandlerFunctor<Actor, BSFixedString> >, HandlerFactory>
     HandlerRegisterFactory;
 
-void BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(CreatorMap* creators, const BSFixedString& name, HandlerRegisterFactory** creator);
+void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(CreatorMap* creators, const BSFixedString& name, HandlerRegisterFactory** creator);
 
 // Registers this creator with the handler factory under the given name.
 template <>
 HandlerRegisterFactory::AutoRegisterFactory(const BSFixedString& name)
 {
     AutoRegisterFactory* self = this;
-    BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(&BSTSingletonImplicit_QInstance_ActorEventSystem()->creators, name, &self);
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(&BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators, name, &self);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_24
+}   // namespace ns_AutoRegisterFactory_ctor_AwakeSoundFadeHandler
 
 // @f4 0x140f75b00
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_25 {
+namespace ns_AutoRegisterFactory_ctor_AwakeSoundPauseHandler {
 class Actor;
 class AwakeSoundPauseHandler;
 class BSFixedString;
@@ -22948,7 +22948,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -22958,7 +22958,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -22972,12 +22972,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<AwakeSoundPauseHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_25
+}   // namespace ns_AutoRegisterFactory_ctor_AwakeSoundPauseHandler
 
 // @f4 0x140f75b50
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_26 {
+namespace ns_AutoRegisterFactory_ctor_AwakeSoundResumeHandler {
 class AwakeSoundResumeHandler;
 class Actor;
 class BSFixedString;
@@ -23008,7 +23008,7 @@ struct ActorHandlerRegistry
     CreatorTable table;
 };
 
-ActorHandlerRegistry* BSTSingletonImplicit_QInstance_ActorEventSystem();
+ActorHandlerRegistry* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 template<class Creator, class Manager>
 class AutoRegisterFactory;
@@ -23016,7 +23016,7 @@ class AutoRegisterFactory;
 typedef AutoRegisterFactory<BSTDerivedCreator<AwakeSoundResumeHandler, ActorHandler>,
                             ActorHandlerManager> AwakeSoundResumeFactory;
 
-void BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(CreatorTable* table, const BSFixedString& name,
+void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(CreatorTable* table, const BSFixedString& name,
                   AwakeSoundResumeFactory* const* creator);
 
 template<class Creator, class Manager>
@@ -23026,25 +23026,25 @@ public:
     AutoRegisterFactory(const BSFixedString& name)
     {
         AutoRegisterFactory* creator = this;
-        ActorHandlerRegistry* registry = BSTSingletonImplicit_QInstance_ActorEventSystem();
-        BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(&registry->table, name, &creator);
+        ActorHandlerRegistry* registry = BSTSingletonImplicit_QInstance_IHandlerFunctor();
+        BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(&registry->table, name, &creator);
     }
 
     virtual ~AutoRegisterFactory();
 
-    AutoRegisterFactory* AutoRegisterFactory_ctor_AnimationEventHandlers_3(const BSFixedString& name);
+    AutoRegisterFactory* AutoRegisterFactory_ctor_AwakeSoundResumeHandler(const BSFixedString& name);
 };
 
 template<>
-AwakeSoundResumeFactory* AwakeSoundResumeFactory::AutoRegisterFactory_ctor_AnimationEventHandlers_3(const BSFixedString& name)
+AwakeSoundResumeFactory* AwakeSoundResumeFactory::AutoRegisterFactory_ctor_AwakeSoundResumeHandler(const BSFixedString& name)
 {
     this->AutoRegisterFactory::AutoRegisterFactory(name);
     return this;
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_26
+}   // namespace ns_AutoRegisterFactory_ctor_AwakeSoundResumeHandler
 
 // @f4 0x140f75ba0
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_27 {
+namespace ns_AutoRegisterFactory_ctor_AwakeSoundStopHandler {
 struct BSFixedString;
 struct HandlerRegistry {};
 struct HandlerFactoryManager
@@ -23057,22 +23057,22 @@ struct AwakeSoundStopRegistration
     const void* vtable;
 };
 
-extern const void* const AutoRegisterFactory_vftable_268[];
-HandlerFactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
-void BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(HandlerRegistry* registry, const BSFixedString& name,
+extern const void* const AutoRegisterFactory_vftable_AwakeSoundStopHandler[];
+HandlerFactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
+void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(HandlerRegistry* registry, const BSFixedString& name,
                    AwakeSoundStopRegistration* const& creator);
 
-AwakeSoundStopRegistration* AutoRegisterFactory_ctor_AnimationEventHandlers_4(AwakeSoundStopRegistration* registration, const BSFixedString& name)
+AwakeSoundStopRegistration* AutoRegisterFactory_ctor_AwakeSoundStopHandler(AwakeSoundStopRegistration* registration, const BSFixedString& name)
 {
-    registration->vtable = AutoRegisterFactory_vftable_268;
+    registration->vtable = AutoRegisterFactory_vftable_AwakeSoundStopHandler;
     AwakeSoundStopRegistration* creator = registration;
-    BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(&BSTSingletonImplicit_QInstance_ActorEventSystem()->handlers, name, creator);
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(&BSTSingletonImplicit_QInstance_IHandlerFunctor()->handlers, name, creator);
     return registration;
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_27
+}   // namespace ns_AutoRegisterFactory_ctor_AwakeSoundStopHandler
 
 // @f4 0x140f75bf0
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_28 {
+namespace ns_AutoRegisterFactory_ctor_BedEnterHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -23098,7 +23098,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -23108,7 +23108,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -23122,12 +23122,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<BedEnterHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_28
+}   // namespace ns_AutoRegisterFactory_ctor_BedEnterHandler
 
 // @f4 0x140f75c40
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_29 {
+namespace ns_AutoRegisterFactory_ctor_BedFurnitureExitHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -23153,7 +23153,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -23163,7 +23163,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -23177,12 +23177,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<BedFurnitureExitHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_29
+}   // namespace ns_AutoRegisterFactory_ctor_BedFurnitureExitHandler
 
 // @f4 0x140f75c90
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_30 {
+namespace ns_AutoRegisterFactory_ctor_BowDrawnHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -23208,7 +23208,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -23218,7 +23218,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -23232,12 +23232,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<BowDrawnHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_30
+}   // namespace ns_AutoRegisterFactory_ctor_BowDrawnHandler
 
 // @f4 0x140f75ce0
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_31 {
+namespace ns_AutoRegisterFactory_ctor_BowReleaseHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -23263,7 +23263,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -23273,7 +23273,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -23287,12 +23287,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<BowReleaseHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_31
+}   // namespace ns_AutoRegisterFactory_ctor_BowReleaseHandler
 
 // @f4 0x140f75d30
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_32 {
+namespace ns_AutoRegisterFactory_ctor_BowZoomStartHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -23318,7 +23318,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -23328,7 +23328,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -23342,13 +23342,13 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<BowZoomStartHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_32
+}   // namespace ns_AutoRegisterFactory_ctor_BowZoomStartHandler
 
 // @f4 0x140f75d80
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_33 {
-extern const void* AutoRegisterFactory_vftable_205[];
+namespace ns_AutoRegisterFactory_ctor_BowZoomStopHandler {
+extern const void* AutoRegisterFactory_vftable_BowZoomStopHandler[];
 
 struct BowZoomStopFactoryStorage
 {
@@ -23361,23 +23361,23 @@ struct HandlerFactoryManagerStorage
     void* registry;
 };
 
-extern HandlerFactoryManagerStorage* BSTSingletonImplicit_QInstance_ActorEventSystem();
-extern void BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(void* registry, void* name, BowZoomStopFactoryStorage** factory);
+extern HandlerFactoryManagerStorage* BSTSingletonImplicit_QInstance_IHandlerFunctor();
+extern void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(void* registry, void* name, BowZoomStopFactoryStorage** factory);
 
 // src: RTTI AutoRegisterFactory for BowZoomStopHandler; reasoned registration name.
 BowZoomStopFactoryStorage* RegisterBowZoomStopHandlerFactory(
     BowZoomStopFactoryStorage* factory, void* name)
 {
-    factory->vtable = AutoRegisterFactory_vftable_205;
+    factory->vtable = AutoRegisterFactory_vftable_BowZoomStopHandler;
     BowZoomStopFactoryStorage* registeredFactory = factory;
-    HandlerFactoryManagerStorage* manager = BSTSingletonImplicit_QInstance_ActorEventSystem();
-    BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(&manager->registry, name, &registeredFactory);
+    HandlerFactoryManagerStorage* manager = BSTSingletonImplicit_QInstance_IHandlerFunctor();
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(&manager->registry, name, &registeredFactory);
     return factory;
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_33
+}   // namespace ns_AutoRegisterFactory_ctor_BowZoomStopHandler
 
 // @f4 0x140f75dd0
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_34 {
+namespace ns_AutoRegisterFactory_ctor_CameraOverrideStartHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -23403,7 +23403,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -23413,7 +23413,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -23427,12 +23427,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CameraOverrideStartHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_34
+}   // namespace ns_AutoRegisterFactory_ctor_CameraOverrideStartHandler
 
 // @f4 0x140f75e20
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_35 {
+namespace ns_AutoRegisterFactory_ctor_CameraOverrideStopHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -23458,7 +23458,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -23468,7 +23468,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -23482,12 +23482,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CameraOverrideStopHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_35
+}   // namespace ns_AutoRegisterFactory_ctor_CameraOverrideStopHandler
 
 // @f4 0x140f75e70
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_36 {
+namespace ns_AutoRegisterFactory_ctor_CameraShakeHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -23513,7 +23513,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -23523,7 +23523,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -23537,30 +23537,30 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CameraShakeHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_36
+}   // namespace ns_AutoRegisterFactory_ctor_CameraShakeHandler
 
 // @f4 0x140f75ec0
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_37 {
+namespace ns_AutoRegisterFactory_ctor_ChairEnterHandler {
 // Vtable of the factory registrant; its address is taken, not read.
-extern char AutoRegisterFactory_vftable_176[];
+extern char AutoRegisterFactory_vftable_ChairEnterHandler[];
 
-extern void* BSTSingletonImplicit_QInstance_ActorEventSystem(void* self);
-extern void BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(void* registry, void* key, void** owner);
+extern void* BSTSingletonImplicit_QInstance_IHandlerFunctor(void* self);
+extern void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(void* registry, void* key, void** owner);
 
 // Installs the vtable, runs the base initializer and registers the instance.
-void* AutoRegisterFactory_ctor_AnimationEventHandlers_5(void* self, void* key) {
-    *(void**)self = (void*)AutoRegisterFactory_vftable_176;
+void* AutoRegisterFactory_ctor_ChairEnterHandler(void* self, void* key) {
+    *(void**)self = (void*)AutoRegisterFactory_vftable_ChairEnterHandler;
     void* owner = self;
-    void* base = BSTSingletonImplicit_QInstance_ActorEventSystem(self);
-    BSTScatterTableBase_SetAtImpl_AnimationEventHandlers((char*)base + 8, key, &owner);
+    void* base = BSTSingletonImplicit_QInstance_IHandlerFunctor(self);
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256((char*)base + 8, key, &owner);
     return self;
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_37
+}   // namespace ns_AutoRegisterFactory_ctor_ChairEnterHandler
 
 // @f4 0x140f75f10
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_38 {
+namespace ns_AutoRegisterFactory_ctor_ChairFurnitureExitHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -23586,7 +23586,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -23596,7 +23596,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -23610,12 +23610,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<ChairFurnitureExitHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_38
+}   // namespace ns_AutoRegisterFactory_ctor_ChairFurnitureExitHandler
 
 // @f4 0x140f75f60
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_39 {
+namespace ns_AutoRegisterFactory_ctor_CullFurnitureBoneHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -23641,7 +23641,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -23651,7 +23651,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -23665,14 +23665,14 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CullFurnitureBoneHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_39
+}   // namespace ns_AutoRegisterFactory_ctor_CullFurnitureBoneHandler
 
 // @f4 0x140f75fb0
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_40 {
+namespace ns_AutoRegisterFactory_ctor_CullWeaponsHandler {
 // vftable (src: RTTI): the AutoRegisterFactory.
-extern const void* const AutoRegisterFactory_vftable_263[];
+extern const void* const AutoRegisterFactory_vftable_CullWeaponsHandler[];
 
 struct Key {
     const void* data;
@@ -23683,29 +23683,29 @@ struct FactoryManager {
     char factories[1];   // 08 (map key -> creator)
 };
 // The factory manager singleton.
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 // Register a creator under a key.
-void BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(void* factories, const Key& key, void* const& creator);
+void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(void* factories, const Key& key, void* const& creator);
 
 // Stand-in for the AutoRegisterFactory.
-struct AutoRegisterFactory140f75fb0 {
+struct LocalAutoRegisterFactory {
     const void* const* vftable;
 
-    AutoRegisterFactory140f75fb0* AutoRegisterFactory_ctor_AnimationEventHandlers_6(const Key& key);
+    LocalAutoRegisterFactory* AutoRegisterFactory_ctor_CullWeaponsHandler(const Key& key);
 };
 
 // src: RTTI - AutoRegisterFactory constructor: register this factory under `key`.
-AutoRegisterFactory140f75fb0* AutoRegisterFactory140f75fb0::AutoRegisterFactory_ctor_AnimationEventHandlers_6(const Key& key)
+LocalAutoRegisterFactory* LocalAutoRegisterFactory::AutoRegisterFactory_ctor_CullWeaponsHandler(const Key& key)
 {
-    vftable = AutoRegisterFactory_vftable_263;
+    vftable = AutoRegisterFactory_vftable_CullWeaponsHandler;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSTSingletonImplicit_QInstance_ActorEventSystem()->factories, key, self);
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSTSingletonImplicit_QInstance_IHandlerFunctor()->factories, key, self);
     return this;
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_40
+}   // namespace ns_AutoRegisterFactory_ctor_CullWeaponsHandler
 
 // @f4 0x140f76000
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_41 {
+namespace ns_AutoRegisterFactory_ctor_DeathEmoteHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -23731,7 +23731,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -23741,7 +23741,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -23755,12 +23755,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<DeathEmoteHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_41
+}   // namespace ns_AutoRegisterFactory_ctor_DeathEmoteHandler
 
 // @f4 0x140f76050
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_42 {
+namespace ns_AutoRegisterFactory_ctor_DeathStopHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -23786,7 +23786,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -23796,7 +23796,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -23810,13 +23810,13 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<DeathStopHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_42
+}   // namespace ns_AutoRegisterFactory_ctor_DeathStopHandler
 
 // @f4 0x140f760a0
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_43 {
-extern const void* AutoRegisterFactory_vftable_272[];
+namespace ns_AutoRegisterFactory_ctor_DesyncInteractionHandler {
+extern const void* AutoRegisterFactory_vftable_DesyncInteractionHandler[];
 
 struct DesyncInteractionFactoryStorage
 {
@@ -23829,23 +23829,23 @@ struct HandlerFactoryManagerStorage
     void* registry;
 };
 
-extern HandlerFactoryManagerStorage* BSTSingletonImplicit_QInstance_ActorEventSystem();
-extern void BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(void* registry, void* name, DesyncInteractionFactoryStorage** factory);
+extern HandlerFactoryManagerStorage* BSTSingletonImplicit_QInstance_IHandlerFunctor();
+extern void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(void* registry, void* name, DesyncInteractionFactoryStorage** factory);
 
 // src: RTTI AutoRegisterFactory for DesyncInteractionHandler; reasoned registration name.
 DesyncInteractionFactoryStorage* RegisterDesyncInteractionHandlerFactory(
     DesyncInteractionFactoryStorage* factory, void* name)
 {
-    factory->vtable = AutoRegisterFactory_vftable_272;
+    factory->vtable = AutoRegisterFactory_vftable_DesyncInteractionHandler;
     DesyncInteractionFactoryStorage* registeredFactory = factory;
-    HandlerFactoryManagerStorage* manager = BSTSingletonImplicit_QInstance_ActorEventSystem();
-    BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(&manager->registry, name, &registeredFactory);
+    HandlerFactoryManagerStorage* manager = BSTSingletonImplicit_QInstance_IHandlerFunctor();
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(&manager->registry, name, &registeredFactory);
     return factory;
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_43
+}   // namespace ns_AutoRegisterFactory_ctor_DesyncInteractionHandler
 
 // @f4 0x140f760f0
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_44 {
+namespace ns_AutoRegisterFactory_ctor_DisableCharacterBumperHandler {
 // Constructor of the auto-registering factory for the DisableCharacterBumper animation handler: registers the
 // creator with the actor handler factory manager under its name.  src: RTTI (vtable name)
 
@@ -23874,10 +23874,10 @@ class BSTCreateFactoryManager  // src: RTTI
 public:
 	struct CreatorMap
 	{
-		void BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(const Key& a_key, IBSTCreator<Base>* const& a_creator);  // insert
+		void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(const Key& a_key, IBSTCreator<Base>* const& a_creator);  // insert
 	};
 
-	static BSTCreateFactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();  // the singleton
+	static BSTCreateFactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();  // the singleton
 
 	uint64_t unk00;       // 00
 	CreatorMap creators;  // 08
@@ -23899,12 +23899,12 @@ AutoRegisterFactory<BSTDerivedCreator<DisableCharacterBumperHandler, ActorHandle
 	AutoRegisterFactory(const BSFixedString& a_name)
 {
 	IBSTCreator<ActorHandler>* creator = this;
-	ActorHandlerFactoryManager::BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(a_name, creator);
+	ActorHandlerFactoryManager::BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(a_name, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_44
+}   // namespace ns_AutoRegisterFactory_ctor_DisableCharacterBumperHandler
 
 // @f4 0x140f76140
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_45 {
+namespace ns_AutoRegisterFactory_ctor_DisableCharacterPitchHandler {
 class Actor;
 class BSFixedString;
 class DisableCharacterPitchHandler;
@@ -23921,7 +23921,7 @@ class BSTCreateFactoryManager
 public:
     struct FactoryMap
     {
-        void BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(const Key& key, void* const& creator);
+        void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(const Key& key, void* const& creator);
     };
 
     void* dispatch;
@@ -23930,7 +23930,7 @@ public:
 
 typedef IHandlerFunctor<Actor, BSFixedString> ActorHandler;
 typedef BSTCreateFactoryManager<BSFixedString, ActorHandler, 256> ActorHandlerRegistry;
-ActorHandlerRegistry* BSTSingletonImplicit_QInstance_ActorEventSystem();
+ActorHandlerRegistry* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 template <class Creator, class Registry>
 class AutoRegisterFactory
@@ -23941,25 +23941,25 @@ public:
     explicit AutoRegisterFactory(const BSFixedString& key)
     {
         void* creator = this;
-        BSTSingletonImplicit_QInstance_ActorEventSystem()->factories.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+        BSTSingletonImplicit_QInstance_IHandlerFunctor()->factories.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
     }
 
-    AutoRegisterFactory* AutoRegisterFactory_ctor_AnimationEventHandlers_7(const BSFixedString& key);
+    AutoRegisterFactory* AutoRegisterFactory_ctor_DisableCharacterPitchHandler(const BSFixedString& key);
 };
 
 typedef AutoRegisterFactory<BSTDerivedCreator<DisableCharacterPitchHandler, ActorHandler>,
                             ActorHandlerRegistry> DisablePitchFactory;
 
 template <>
-DisablePitchFactory* DisablePitchFactory::AutoRegisterFactory_ctor_AnimationEventHandlers_7(const BSFixedString& key)
+DisablePitchFactory* DisablePitchFactory::AutoRegisterFactory_ctor_DisableCharacterPitchHandler(const BSFixedString& key)
 {
     this->AutoRegisterFactory::AutoRegisterFactory(key);
     return this;
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_45
+}   // namespace ns_AutoRegisterFactory_ctor_DisableCharacterPitchHandler
 
 // @f4 0x140f76190
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_46 {
+namespace ns_AutoRegisterFactory_ctor_DisableCollisionHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -23985,7 +23985,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -23995,7 +23995,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -24009,16 +24009,16 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<DisableCollisionHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_46
+}   // namespace ns_AutoRegisterFactory_ctor_DisableCollisionHandler
 
 // @f4 0x140f761e0
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_47 {
+namespace ns_AutoRegisterFactory_ctor_DoNotInterruptAnimationHandler {
 extern "C" {
-char AutoRegisterFactory_vftable_271[];
-void* BSTSingletonImplicit_QInstance_ActorEventSystem();
-void BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(void* manager, const void* name, void** factory);
+char AutoRegisterFactory_vftable_DoNotInterruptAnimationHandler[];
+void* BSTSingletonImplicit_QInstance_IHandlerFunctor();
+void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(void* manager, const void* name, void** factory);
 }
 
 struct BSFixedString {
@@ -24034,16 +24034,16 @@ struct AutoRegisterFactoryDoNotInterrupt {
 // Registers the factory with the handler manager.  // src: RTTI (AutoRegisterFactory DoNotInterruptAnimationHandler vftable)
 AutoRegisterFactoryDoNotInterrupt* AutoRegisterFactoryDoNotInterrupt::initialize(const BSFixedString& name)
 {
-    vftable = AutoRegisterFactory_vftable_271;
+    vftable = AutoRegisterFactory_vftable_DoNotInterruptAnimationHandler;
     AutoRegisterFactoryDoNotInterrupt* factory = this;
-    void* singleton = BSTSingletonImplicit_QInstance_ActorEventSystem();
-    BSTScatterTableBase_SetAtImpl_AnimationEventHandlers((char*)singleton + 8, &name, (void**)&factory);
+    void* singleton = BSTSingletonImplicit_QInstance_IHandlerFunctor();
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256((char*)singleton + 8, &name, (void**)&factory);
     return this;
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_47
+}   // namespace ns_AutoRegisterFactory_ctor_DoNotInterruptAnimationHandler
 
 // @f4 0x140f76230
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_48 {
+namespace ns_AutoRegisterFactory_ctor_EjectShellCasingHandler {
 // Constructor of AutoRegisterFactory<BSTDerivedCreator<EjectShellCasingHandler,
 // IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>.
@@ -24067,59 +24067,59 @@ struct EjectShellCasingCreator {
     const void* vftable;
 };
 
-extern const unsigned char AutoRegisterFactory_vftable_270[]; // vftable // src: PDB 1.10.155
+extern const unsigned char AutoRegisterFactory_vftable_EjectShellCasingHandler[]; // vftable // src: PDB 1.10.155
 
 extern "C" {
 
 // BSTSingletonImplicit<BSTFactoryManager<BSFixedString, IBSTCreator<
 // IHandlerFunctor<Actor, BSFixedString>>, 256, BSTSingletonImplicit>>::QInstance()
 // src: PDB 1.10.155
-AnimationEventFactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+AnimationEventFactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, const IBSTCreator<...>*,
 // ...>>::SetAtImpl(table, key, value) // src: PDB 1.10.155
-void BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(void* factories, const BSFixedString* identifier,
+void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(void* factories, const BSFixedString* identifier,
                    EjectShellCasingCreator** creator);
 
-EjectShellCasingCreator* AutoRegisterFactory_ctor_AnimationEventHandlers_8(EjectShellCasingCreator* creator,
+EjectShellCasingCreator* AutoRegisterFactory_ctor_EjectShellCasingHandler(EjectShellCasingCreator* creator,
                                        const BSFixedString* identifier)
 {
-    creator->vftable = (const void*)AutoRegisterFactory_vftable_270;
+    creator->vftable = (const void*)AutoRegisterFactory_vftable_EjectShellCasingHandler;
 
     EjectShellCasingCreator* registered = creator;
-    AnimationEventFactoryManager* manager = BSTSingletonImplicit_QInstance_ActorEventSystem();
-    BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(&manager->Factories, identifier, &registered);
+    AnimationEventFactoryManager* manager = BSTSingletonImplicit_QInstance_IHandlerFunctor();
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(&manager->Factories, identifier, &registered);
     return creator;
 }
 
 } // extern "C"
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_48
+}   // namespace ns_AutoRegisterFactory_ctor_EjectShellCasingHandler
 
 // @f4 0x140f76280
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_49 {
+namespace ns_AutoRegisterFactory_ctor_EnableCharacterBumperHandler {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<EnableCharacterBumperHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>
-extern const void* const AutoRegisterFactory_vftable_227;
+extern const void* const AutoRegisterFactory_vftable_EnableCharacterBumperHandler;
 
 class BSFixedString;
 
-void* BSTSingletonImplicit_QInstance_ActorEventSystem();
-void BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(void* creators, const BSFixedString* name, const void* const* creator);
+void* BSTSingletonImplicit_QInstance_IHandlerFunctor();
+void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(void* creators, const BSFixedString* name, const void* const* creator);
 
 // src: RTTI AutoRegisterFactory<BSTDerivedCreator<EnableCharacterBumperHandler, ...>, ...> (constructor):
 // registers the creator under its name with the handler factory manager.
 const void** AutoRegisterFactory_EnableCharacterBumperHandler(const void** creator, const BSFixedString* name)
 {
-    *creator = &AutoRegisterFactory_vftable_227;
+    *creator = &AutoRegisterFactory_vftable_EnableCharacterBumperHandler;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(static_cast<char*>(BSTSingletonImplicit_QInstance_ActorEventSystem()) + 8, name, &self);
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(static_cast<char*>(BSTSingletonImplicit_QInstance_IHandlerFunctor()) + 8, name, &self);
     return creator;
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_49
+}   // namespace ns_AutoRegisterFactory_ctor_EnableCharacterBumperHandler
 
 // @f4 0x140f762d0
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_50 {
-extern const void* AutoRegisterFactory_vftable_235[];
+namespace ns_AutoRegisterFactory_ctor_EnableCharacterPitchHandler {
+extern const void* AutoRegisterFactory_vftable_EnableCharacterPitchHandler[];
 
 struct PitchHandlerFactoryStorage
 {
@@ -24132,23 +24132,23 @@ struct HandlerFactoryManagerStorage
     void* registry;
 };
 
-extern HandlerFactoryManagerStorage* BSTSingletonImplicit_QInstance_ActorEventSystem();
-extern void BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(void* registry, void* name, PitchHandlerFactoryStorage** factory);
+extern HandlerFactoryManagerStorage* BSTSingletonImplicit_QInstance_IHandlerFunctor();
+extern void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(void* registry, void* name, PitchHandlerFactoryStorage** factory);
 
 // src: RTTI AutoRegisterFactory for EnableCharacterPitchHandler; reasoned registration name.
 PitchHandlerFactoryStorage* RegisterCharacterPitchHandlerFactory(
     PitchHandlerFactoryStorage* factory, void* name)
 {
-    factory->vtable = AutoRegisterFactory_vftable_235;
+    factory->vtable = AutoRegisterFactory_vftable_EnableCharacterPitchHandler;
     PitchHandlerFactoryStorage* registeredFactory = factory;
-    HandlerFactoryManagerStorage* manager = BSTSingletonImplicit_QInstance_ActorEventSystem();
-    BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(&manager->registry, name, &registeredFactory);
+    HandlerFactoryManagerStorage* manager = BSTSingletonImplicit_QInstance_IHandlerFunctor();
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(&manager->registry, name, &registeredFactory);
     return factory;
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_50
+}   // namespace ns_AutoRegisterFactory_ctor_EnableCharacterPitchHandler
 
 // @f4 0x140f76320
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_51 {
+namespace ns_AutoRegisterFactory_ctor_EnableCollisionHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -24174,7 +24174,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -24184,7 +24184,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -24198,12 +24198,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<EnableCollisionHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_51
+}   // namespace ns_AutoRegisterFactory_ctor_EnableCollisionHandler
 
 // @f4 0x140f76370
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_52 {
+namespace ns_AutoRegisterFactory_ctor_EndSummonAnimationHandler {
 // Class names, their nesting and the handler factory vtable are read from the
 // executable's RTTI.  src: RTTI
 class Actor;
@@ -24217,8 +24217,8 @@ template <class K, class V, unsigned int Id> class BSTCreateFactoryManager;
 typedef BSTDerivedCreator<EndSummonAnimationHandler, IHandlerFunctor<Actor, BSFixedString> > EndSummonAnimationCreator;
 typedef BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 0x100> AnimationFactoryManager;
 
-void* BSTSingletonImplicit_QInstance_ActorEventSystem();
-void BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(char* manager, BSFixedString* name, void* const& factory);
+void* BSTSingletonImplicit_QInstance_IHandlerFunctor();
+void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(char* manager, BSFixedString* name, void* const& factory);
 
 // Registers a creator in a handler factory manager under a name.
 template <class Creator, class Manager>
@@ -24227,17 +24227,17 @@ public:
     AutoRegisterFactory(BSFixedString& name)
     {
         void* self = this;
-        BSTScatterTableBase_SetAtImpl_AnimationEventHandlers((char*)BSTSingletonImplicit_QInstance_ActorEventSystem() + 8, &name, self);
+        BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256((char*)BSTSingletonImplicit_QInstance_IHandlerFunctor() + 8, &name, self);
     }
 
     virtual void Unregister() {}
 };
 
 template class AutoRegisterFactory<EndSummonAnimationCreator, AnimationFactoryManager>;
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_52
+}   // namespace ns_AutoRegisterFactory_ctor_EndSummonAnimationHandler
 
 // @f4 0x140f763c0
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_53 {
+namespace ns_AutoRegisterFactory_ctor_FaceEmotionalIdleHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -24263,7 +24263,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -24273,7 +24273,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -24287,12 +24287,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<FaceEmotionalIdleHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_53
+}   // namespace ns_AutoRegisterFactory_ctor_FaceEmotionalIdleHandler
 
 // @f4 0x140f76410
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_54 {
+namespace ns_AutoRegisterFactory_ctor_FlightActionEndHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -24318,7 +24318,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -24328,7 +24328,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -24342,12 +24342,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<FlightActionEndHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_54
+}   // namespace ns_AutoRegisterFactory_ctor_FlightActionEndHandler
 
 // @f4 0x140f76460
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_55 {
+namespace ns_AutoRegisterFactory_ctor_FlightActionEntryEndHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -24373,7 +24373,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -24383,7 +24383,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -24397,12 +24397,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<FlightActionEntryEndHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_55
+}   // namespace ns_AutoRegisterFactory_ctor_FlightActionEntryEndHandler
 
 // @f4 0x140f764b0
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_56 {
+namespace ns_AutoRegisterFactory_ctor_FlightActionGrabHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -24428,7 +24428,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -24438,7 +24438,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -24452,12 +24452,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<FlightActionGrabHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_56
+}   // namespace ns_AutoRegisterFactory_ctor_FlightActionGrabHandler
 
 // @f4 0x140f76500
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_57 {
+namespace ns_AutoRegisterFactory_ctor_FlightActionHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -24483,7 +24483,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -24493,7 +24493,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -24507,12 +24507,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<FlightActionHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_57
+}   // namespace ns_AutoRegisterFactory_ctor_FlightActionHandler
 
 // @f4 0x140f76550
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_58 {
+namespace ns_AutoRegisterFactory_ctor_FlightActionReleaseHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -24538,7 +24538,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -24548,7 +24548,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -24562,14 +24562,14 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<FlightActionReleaseHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_58
+}   // namespace ns_AutoRegisterFactory_ctor_FlightActionReleaseHandler
 
 // @f4 0x140f765a0
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_59 {
+namespace ns_AutoRegisterFactory_ctor_FlightCrashLandStartHandler {
 // vftable (src: RTTI): the AutoRegisterFactory.
-extern const void* const AutoRegisterFactory_vftable_197[];
+extern const void* const AutoRegisterFactory_vftable_FlightCrashLandStartHandler[];
 
 struct Key {
     const void* data;
@@ -24580,29 +24580,29 @@ struct FactoryManager {
     char factories[1];   // 08 (map key -> creator)
 };
 // The factory manager singleton.
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 // Register a creator under a key.
-void BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(void* factories, const Key& key, void* const& creator);
+void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(void* factories, const Key& key, void* const& creator);
 
 // Stand-in for the AutoRegisterFactory.
-struct AutoRegisterFactory140f765a0 {
+struct LocalAutoRegisterFactory {
     const void* const* vftable;
 
-    AutoRegisterFactory140f765a0* AutoRegisterFactory_ctor_AnimationEventHandlers_9(const Key& key);
+    LocalAutoRegisterFactory* AutoRegisterFactory_ctor_FlightCrashLandStartHandler(const Key& key);
 };
 
 // src: RTTI - AutoRegisterFactory constructor: register this factory under `key`.
-AutoRegisterFactory140f765a0* AutoRegisterFactory140f765a0::AutoRegisterFactory_ctor_AnimationEventHandlers_9(const Key& key)
+LocalAutoRegisterFactory* LocalAutoRegisterFactory::AutoRegisterFactory_ctor_FlightCrashLandStartHandler(const Key& key)
 {
-    vftable = AutoRegisterFactory_vftable_197;
+    vftable = AutoRegisterFactory_vftable_FlightCrashLandStartHandler;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSTSingletonImplicit_QInstance_ActorEventSystem()->factories, key, self);
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSTSingletonImplicit_QInstance_IHandlerFunctor()->factories, key, self);
     return this;
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_59
+}   // namespace ns_AutoRegisterFactory_ctor_FlightCrashLandStartHandler
 
 // @f4 0x140f765f0
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_60 {
+namespace ns_AutoRegisterFactory_ctor_FlightCruisingHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -24628,7 +24628,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -24638,7 +24638,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -24652,12 +24652,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<FlightCruisingHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_60
+}   // namespace ns_AutoRegisterFactory_ctor_FlightCruisingHandler
 
 // @f4 0x140f76640
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_61 {
+namespace ns_AutoRegisterFactory_ctor_FlightHoveringHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -24683,7 +24683,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -24693,7 +24693,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -24707,12 +24707,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<FlightHoveringHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_61
+}   // namespace ns_AutoRegisterFactory_ctor_FlightHoveringHandler
 
 // @f4 0x140f76690
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_62 {
+namespace ns_AutoRegisterFactory_ctor_FlightLandEndHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -24738,7 +24738,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -24748,7 +24748,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -24762,12 +24762,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<FlightLandEndHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_62
+}   // namespace ns_AutoRegisterFactory_ctor_FlightLandEndHandler
 
 // @f4 0x140f766e0
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_63 {
+namespace ns_AutoRegisterFactory_ctor_FlightLandHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -24793,7 +24793,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -24803,7 +24803,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -24817,14 +24817,14 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<FlightLandHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_63
+}   // namespace ns_AutoRegisterFactory_ctor_FlightLandHandler
 
 // @f4 0x140f76730
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_64 {
+namespace ns_AutoRegisterFactory_ctor_FlightLandingHandler {
 // vftable (src: RTTI): the AutoRegisterFactory.
-extern const void* const AutoRegisterFactory_vftable_188[];
+extern const void* const AutoRegisterFactory_vftable_FlightLandingHandler[];
 
 struct Key {
     const void* data;
@@ -24835,29 +24835,29 @@ struct FactoryManager {
     char factories[1];   // 08 (map key -> creator)
 };
 // The factory manager singleton.
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 // Register a creator under a key.
-void BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(void* factories, const Key& key, void* const& creator);
+void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(void* factories, const Key& key, void* const& creator);
 
 // Stand-in for the AutoRegisterFactory.
-struct AutoRegisterFactory140f76730 {
+struct LocalAutoRegisterFactory {
     const void* const* vftable;
 
-    AutoRegisterFactory140f76730* AutoRegisterFactory_ctor_AnimationEventHandlers_10(const Key& key);
+    LocalAutoRegisterFactory* AutoRegisterFactory_ctor_FlightLandingHandler(const Key& key);
 };
 
 // src: RTTI - AutoRegisterFactory constructor: register this factory under `key`.
-AutoRegisterFactory140f76730* AutoRegisterFactory140f76730::AutoRegisterFactory_ctor_AnimationEventHandlers_10(const Key& key)
+LocalAutoRegisterFactory* LocalAutoRegisterFactory::AutoRegisterFactory_ctor_FlightLandingHandler(const Key& key)
 {
-    vftable = AutoRegisterFactory_vftable_188;
+    vftable = AutoRegisterFactory_vftable_FlightLandingHandler;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSTSingletonImplicit_QInstance_ActorEventSystem()->factories, key, self);
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSTSingletonImplicit_QInstance_IHandlerFunctor()->factories, key, self);
     return this;
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_64
+}   // namespace ns_AutoRegisterFactory_ctor_FlightLandingHandler
 
 // @f4 0x140f76780
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_65 {
+namespace ns_AutoRegisterFactory_ctor_FlightPerchingHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -24883,7 +24883,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -24893,7 +24893,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -24907,12 +24907,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<FlightPerchingHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_65
+}   // namespace ns_AutoRegisterFactory_ctor_FlightPerchingHandler
 
 // @f4 0x140f767d0
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_66 {
+namespace ns_AutoRegisterFactory_ctor_FlightTakeOffHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -24938,7 +24938,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -24948,7 +24948,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -24962,12 +24962,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<FlightTakeOffHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_66
+}   // namespace ns_AutoRegisterFactory_ctor_FlightTakeOffHandler
 
 // @f4 0x140f76820
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_67 {
+namespace ns_AutoRegisterFactory_ctor_GetUpEndHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -24993,7 +24993,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -25003,7 +25003,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -25017,12 +25017,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<GetUpEndHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_67
+}   // namespace ns_AutoRegisterFactory_ctor_GetUpEndHandler
 
 // @f4 0x140f76870
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_68 {
+namespace ns_AutoRegisterFactory_ctor_GetUpStartHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -25048,7 +25048,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -25058,7 +25058,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -25072,12 +25072,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<GetUpStartHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_68
+}   // namespace ns_AutoRegisterFactory_ctor_GetUpStartHandler
 
 // @f4 0x140f768c0
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_69 {
+namespace ns_AutoRegisterFactory_ctor_GunDownStateChangeHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -25103,7 +25103,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -25113,7 +25113,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -25127,12 +25127,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<GunDownStateChangeHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_69
+}   // namespace ns_AutoRegisterFactory_ctor_GunDownStateChangeHandler
 
 // @f4 0x140f76910
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_70 {
+namespace ns_AutoRegisterFactory_ctor_HeadTrackingOffHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -25158,7 +25158,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -25168,7 +25168,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -25182,12 +25182,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<HeadTrackingOffHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_70
+}   // namespace ns_AutoRegisterFactory_ctor_HeadTrackingOffHandler
 
 // @f4 0x140f76960
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_71 {
+namespace ns_AutoRegisterFactory_ctor_HeadTrackingOnHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -25213,7 +25213,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -25223,7 +25223,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -25237,12 +25237,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<HeadTrackingOnHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_71
+}   // namespace ns_AutoRegisterFactory_ctor_HeadTrackingOnHandler
 
 // @f4 0x140f769b0
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_72 {
+namespace ns_AutoRegisterFactory_ctor_HeadTrackingRotationOffHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -25268,7 +25268,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -25278,7 +25278,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -25292,12 +25292,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<HeadTrackingRotationOffHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_72
+}   // namespace ns_AutoRegisterFactory_ctor_HeadTrackingRotationOffHandler
 
 // @f4 0x140f76a00
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_73 {
+namespace ns_AutoRegisterFactory_ctor_HeadTrackingRotationOnHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -25323,7 +25323,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -25333,7 +25333,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -25347,12 +25347,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<HeadTrackingRotationOnHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_73
+}   // namespace ns_AutoRegisterFactory_ctor_HeadTrackingRotationOnHandler
 
 // @f4 0x140f76a50
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_74 {
+namespace ns_AutoRegisterFactory_ctor_HitFrameHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -25378,7 +25378,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -25388,7 +25388,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -25402,12 +25402,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<HitFrameHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_74
+}   // namespace ns_AutoRegisterFactory_ctor_HitFrameHandler
 
 // @f4 0x140f76aa0
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_75 {
+namespace ns_AutoRegisterFactory_ctor_HolotapeLoadedHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -25433,7 +25433,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -25443,7 +25443,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -25457,12 +25457,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<HolotapeLoadedHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_75
+}   // namespace ns_AutoRegisterFactory_ctor_HolotapeLoadedHandler
 
 // @f4 0x140f76af0
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_76 {
+namespace ns_AutoRegisterFactory_ctor_IdleDialogueEnterHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -25488,7 +25488,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -25498,7 +25498,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -25512,12 +25512,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<IdleDialogueEnterHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_76
+}   // namespace ns_AutoRegisterFactory_ctor_IdleDialogueEnterHandler
 
 // @f4 0x140f76b40
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_77 {
+namespace ns_AutoRegisterFactory_ctor_IdleDialogueExitHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -25543,7 +25543,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -25553,7 +25553,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -25567,12 +25567,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<IdleDialogueExitHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_77
+}   // namespace ns_AutoRegisterFactory_ctor_IdleDialogueExitHandler
 
 // @f4 0x140f76b90
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_78 {
+namespace ns_AutoRegisterFactory_ctor_IdleFlavorHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -25598,7 +25598,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -25608,7 +25608,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -25622,12 +25622,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<IdleFlavorHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_78
+}   // namespace ns_AutoRegisterFactory_ctor_IdleFlavorHandler
 
 // @f4 0x140f76be0
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_79 {
+namespace ns_AutoRegisterFactory_ctor_InterruptCastHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -25653,7 +25653,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -25663,7 +25663,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -25677,12 +25677,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<InterruptCastHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_79
+}   // namespace ns_AutoRegisterFactory_ctor_InterruptCastHandler
 
 // @f4 0x140f76c30
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_80 {
+namespace ns_AutoRegisterFactory_ctor_JumpAnimEventHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -25708,7 +25708,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -25718,7 +25718,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -25732,12 +25732,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<JumpAnimEventHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_80
+}   // namespace ns_AutoRegisterFactory_ctor_JumpAnimEventHandler
 
 // @f4 0x140f76c80
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_81 {
+namespace ns_AutoRegisterFactory_ctor_KillActorHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -25763,7 +25763,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -25773,7 +25773,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -25787,6 +25787,6 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<KillActorHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_81
+}   // namespace ns_AutoRegisterFactory_ctor_KillActorHandler

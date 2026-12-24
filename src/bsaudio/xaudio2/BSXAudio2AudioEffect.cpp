@@ -6,6 +6,10 @@
 #include <atomic>
 #include <stdint.h>
 #include <math.h>
+#include <xapobase.h>
+#include <emmintrin.h>
+#include <xmmintrin.h>
+#include <windows.h>
 #include <intrin.h>
 
 // @f4 0x141b037f0
@@ -171,13 +175,13 @@ namespace BSXAudio2AudioEffects
 }
 
 // the registered effect factories, by effect ID
-extern BSTHashMap<unsigned int, BSXAudio2AudioEffects::CreateEffectFunc, BSTDefaultScatterTable> BSCXAPOFactory_2;
+extern BSTHashMap<unsigned int, BSXAudio2AudioEffects::CreateEffectFunc, BSTDefaultScatterTable> BSCXAPOFactory;
 
 BSCXAPOWrapper* BSXAudio2AudioEffects::GetEffect(unsigned int auiID)
 {
     BSCXAPOWrapper* pEffect = 0;
     CreateEffectFunc pfnCreate;
-    if (BSCXAPOFactory_2.GetValue(auiID, pfnCreate))
+    if (BSCXAPOFactory.GetValue(auiID, pfnCreate))
         pEffect = pfnCreate();
     return pEffect;
 }
@@ -190,7 +194,7 @@ namespace ns_GetBSOverdrive_XAPOInstance {
 extern char BSOverdrive_XAPOCache;
 void BSCXAPOCache_BSOverdrive_XAPO_16_QFreeObject(void *object);
 
-void GetBSOverdrive_XAPOInstance_void() { BSCXAPOCache_BSOverdrive_XAPO_16_QFreeObject(&BSOverdrive_XAPOCache); }
+void GetBSOverdrive_XAPOInstance() { BSCXAPOCache_BSOverdrive_XAPO_16_QFreeObject(&BSOverdrive_XAPOCache); }
 }   // namespace ns_GetBSOverdrive_XAPOInstance
 
 // @f4 0x141b038a0
@@ -258,7 +262,7 @@ bool BSTScatterTableKernel_GetAt_BSXAudio2AudioEffect(TableHeader* table, TableE
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSXAudio2AudioEffect
 
 // @f4 0x141b03940
-namespace ns_BSTScatterTableBase_KillTable_void_u_int_BSCXAPOWrapper_void_bool {
+namespace ns_BSTScatterTableBase_KillTable_BSCXAPOWrapper {
 struct PoolEntry {
     char field_00[8];
     char payload[8];
@@ -282,7 +286,7 @@ extern PoolAllocator MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
 void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
-void BSTScatterTableBase_KillTable_void_u_int_BSCXAPOWrapper_void_bool(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
+void BSTScatterTableBase_KillTable_BSCXAPOWrapper(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
@@ -310,7 +314,7 @@ void BSTScatterTableBase_KillTable_void_u_int_BSCXAPOWrapper_void_bool(PoolOwner
     owner->field_08 = owner->count;
     owner->field_0C = owner->count;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_void_u_int_BSCXAPOWrapper_void_bool
+}   // namespace ns_BSTScatterTableBase_KillTable_BSCXAPOWrapper
 
 // @f4 0x141b03a00
 namespace ns_BSTScatterTableKernel_SetAt_BSXAudio2AudioEffect {
@@ -327,8 +331,8 @@ struct ScatterEntry {
 };
 
 struct ScatterTable;
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSXAudio2AudioEffect(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* outHash, uint32_t key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSCXAPOWrapper(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
 struct ScatterTable {
     uint32_t flagsOrReserved;
@@ -362,10 +366,10 @@ bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t hash, const uint3
             } while (cur != sentinel);
 
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSXAudio2AudioEffect(this, entries);
+                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSCXAPOWrapper(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_u_int_u_int_u_int(&existingHash, entry->key, 0);
+                    BSCRC32_GenerateCRC_2(&existingHash, entry->key, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
                         freeEntry->Set(*key, *value, entry->next);
@@ -388,7 +392,7 @@ bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t hash, const uint3
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSXAudio2AudioEffect
 
 // @f4 0x141b03b80
-namespace ns_BSTScatterTableBase_SetAtImpl_u_int_BSCXAPOWrapper_void_BSCXAPOWrapper_void {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSCXAPOWrapper {
 struct Key {
     uint32_t value;
 };
@@ -398,20 +402,20 @@ struct Object {
     void* field_20;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(Key* key, uint32_t id, uint32_t flag);
+void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
 bool BSTScatterTableKernel_SetAt_BSXAudio2AudioEffect(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
-void BSTScatterTableBase_Rehash_BSXAudio2AudioEffect(Object* object);
+void BSTScatterTableBase_Rehash_BSCXAPOWrapper(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_u_int_BSCXAPOWrapper_void_BSCXAPOWrapper_void(Object* object, uint32_t* id, void* arg, void* extra)
+void BSTScatterTableBase_SetAtImpl_BSCXAPOWrapper(Object* object, uint32_t* id, void* arg, void* extra)
 {
     Key key;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&key, *id, 0);
+    BSCRC32_GenerateCRC_2(&key, *id, 0);
     uint32_t value = key.value;
     while (!BSTScatterTableKernel_SetAt_BSXAudio2AudioEffect(object, object->field_20, value, id, arg, extra))
-        BSTScatterTableBase_Rehash_BSXAudio2AudioEffect(object);
+        BSTScatterTableBase_Rehash_BSCXAPOWrapper(object);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_u_int_BSCXAPOWrapper_void_BSCXAPOWrapper_void
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSCXAPOWrapper
 
 // @f4 0x141b03c10
 namespace ns_BSCXAPOCache_BSDelayEffect_XAPO_8_ctor {
@@ -536,20 +540,20 @@ namespace ns_AutoRegisterBSCXAPOCreator_ctor {
 extern unsigned char BSCXAPOFactory_at_8[];
 extern void* BSCXAPOFactory_pTable;
 unsigned char BSTScatterTableKernel_SetAt_BSXAudio2AudioEffect(void*, void*, int, void*, void*, void*);
-void BSTScatterTableBase_Rehash_BSXAudio2AudioEffect(void*);
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(void*, int, int);
+void BSTScatterTableBase_Rehash_BSCXAPOWrapper(void*);
+void BSCRC32_GenerateCRC_2(void*, int, int);
 
 void* AutoRegisterBSCXAPOCreator_ctor(void* apArg1, int apArg2, void* apArg3)
 {
     int tmp;
     unsigned char tmp2[16];
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&tmp, apArg2, 0);
+    BSCRC32_GenerateCRC_2(&tmp, apArg2, 0);
     int value = tmp;
     if ((BSTScatterTableKernel_SetAt_BSXAudio2AudioEffect(BSCXAPOFactory_at_8, BSCXAPOFactory_pTable, tmp, &apArg2, &apArg3, tmp2)) == 0)
     {
         do
         {
-            BSTScatterTableBase_Rehash_BSXAudio2AudioEffect(BSCXAPOFactory_at_8);
+            BSTScatterTableBase_Rehash_BSCXAPOWrapper(BSCXAPOFactory_at_8);
         } while ((BSTScatterTableKernel_SetAt_BSXAudio2AudioEffect(BSCXAPOFactory_at_8, BSCXAPOFactory_pTable, value, &apArg2, &apArg3, tmp2)) == 0);
     }
     return apArg1;
@@ -758,7 +762,7 @@ extern "C" void BSCXAPOCache_BSStateVariableFilter_XAPO_16_dtor(void* self)
 }   // namespace ns_BSCXAPOCache_BSStateVariableFilter_XAPO_16_dtor
 
 // @f4 0x141b042b0
-namespace ns_BSTScatterTableBase_dtor_BSXAudio2AudioEffect {
+namespace ns_BSTScatterTableBase_dtor_BSCXAPOWrapper {
 struct Entry {
     void* value;
     void* owner;
@@ -775,21 +779,21 @@ struct Collection {
     Entry* entries;
 };
 
-void BSTScatterTableKernel_NoOpFunctor_u_int_BSCXAPOWrapper_void(Entry* entry, void** owner);
+void BSTScatterTableKernel_NoOpFunctor_BSCXAPOWrapper(Entry* entry, void** owner);
 extern char MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* heap, uint32_t* flags);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
 
 // Releases every entry that still holds data, frees the entry storage and resets the collection.
-void BSTScatterTableBase_dtor_BSXAudio2AudioEffect(Collection* object)
+void BSTScatterTableBase_dtor_BSCXAPOWrapper(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
         uint32_t count = object->size;
         while (count-- != 0) {
             if (entry->data) {
-                BSTScatterTableKernel_NoOpFunctor_u_int_BSCXAPOWrapper_void(entry, &entry->owner);
+                BSTScatterTableKernel_NoOpFunctor_BSCXAPOWrapper(entry, &entry->owner);
                 entry->data = 0;
             }
             ++entry;
@@ -808,10 +812,10 @@ void BSTScatterTableBase_dtor_BSXAudio2AudioEffect(Collection* object)
     object->capacity = 0;
     object->flags = 0;
 }
-}   // namespace ns_BSTScatterTableBase_dtor_BSXAudio2AudioEffect
+}   // namespace ns_BSTScatterTableBase_dtor_BSCXAPOWrapper
 
 // @f4 0x141b043e0
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSXAudio2AudioEffect {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSCXAPOWrapper {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
@@ -825,7 +829,7 @@ struct OwnedObject
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_BSXAudio2AudioEffect(OwnedObject* object, uint32_t flags)
+void* BSTScatterTableEntry_scalar_deleting_dtor_BSCXAPOWrapper(OwnedObject* object, uint32_t flags)
 {
     object->payload = 0;
 
@@ -837,7 +841,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSXAudio2AudioEffect(OwnedObject
     }
     return object;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSXAudio2AudioEffect
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSCXAPOWrapper
 
 // @f4 0x141b04430
 namespace ns_BSCXAPOWrapper_scalar_deleting_dtor {
@@ -974,7 +978,7 @@ void* BSCXAPOWrapper::BSStateVariableFilter_XAPO_scalar_deleting_dtor(unsigned i
 }   // namespace ns_BSStateVariableFilter_XAPO_scalar_deleting_dtor
 
 // @f4 0x141b045b0
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BSXAudio2AudioEffect {
+namespace ns_BSTScatterTableHeapAllocator_Allocate_BSCXAPOWrapper {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -984,7 +988,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_BSXAudio2AudioEffect(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_BSCXAPOWrapper(ArrayAllocator*, uint32_t count)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -992,10 +996,10 @@ void* BSTScatterTableHeapAllocator_Allocate_BSXAudio2AudioEffect(ArrayAllocator*
     const size_t elementSize = 24;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSXAudio2AudioEffect
+}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSCXAPOWrapper
 
 // @f4 0x141b04620
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSXAudio2AudioEffect {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSCXAPOWrapper {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1004,14 +1008,14 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BSXAudio2AudioEffect(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_BSCXAPOWrapper(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSXAudio2AudioEffect
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSCXAPOWrapper
 
 // @f4 0x141b04670
 namespace ns_BSDelayEffect_XAPO_DoApplyParams {
@@ -1108,7 +1112,7 @@ void BSStateVariableFilter_XAPO_DoApplyParams(Object* apThis, Arg1* apArg1)
 }   // namespace ns_BSStateVariableFilter_XAPO_DoApplyParams
 
 // @f4 0x141b04710
-namespace ns_BSTHashMapBase_GetAt_u_int_BSCXAPOWrapper_void {
+namespace ns_BSTHashMapBase_GetAt_BSCXAPOWrapper {
 struct Object;
 
 struct Object
@@ -1117,13 +1121,13 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_GetAtImpl_u_int_BSCXAPOWrapper_void(void*);
+void BSTScatterTableBase_GetAtImpl_BSCXAPOWrapper(void*);
 
-void BSTHashMapBase_GetAt_u_int_BSCXAPOWrapper_void(Object* apArg1)
+void BSTHashMapBase_GetAt_BSCXAPOWrapper(Object* apArg1)
 {
-    BSTScatterTableBase_GetAtImpl_u_int_BSCXAPOWrapper_void(&apArg1->m8);
+    BSTScatterTableBase_GetAtImpl_BSCXAPOWrapper(&apArg1->m8);
 }
-}   // namespace ns_BSTHashMapBase_GetAt_u_int_BSCXAPOWrapper_void
+}   // namespace ns_BSTHashMapBase_GetAt_BSCXAPOWrapper
 
 // @f4 0x141b04720
 namespace ns_BSTScatterTableKernel_GetAt_BSXAudio2AudioEffect_2 {
@@ -1163,7 +1167,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSXAudio2AudioEffect_2(TableE
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSXAudio2AudioEffect_2
 
 // @f4 0x141b04780
-namespace ns_BSTScatterTableBase_GetAtImpl_u_int_BSCXAPOWrapper_void {
+namespace ns_BSTScatterTableBase_GetAtImpl_BSCXAPOWrapper {
 // One 24-byte slot of the table's bucket array, also used as the node of a
 // collision chain.
 struct TableBucket
@@ -1185,13 +1189,13 @@ struct HashTable
 };
 
 // Hashes a key into the table's bucket index space.
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
 // Looks a key up in the hash table and reports its stored value.
-bool BSTScatterTableBase_GetAtImpl_u_int_BSCXAPOWrapper_void(HashTable* table, const uint32_t* key, uint64_t* out)
+bool BSTScatterTableBase_GetAtImpl_BSCXAPOWrapper(HashTable* table, const uint32_t* key, uint64_t* out)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_2(&hash, *key, 0);
 
     TableBucket* found = nullptr;
     if (table->buckets != nullptr)
@@ -1216,7 +1220,7 @@ bool BSTScatterTableBase_GetAtImpl_u_int_BSCXAPOWrapper_void(HashTable* table, c
         *out = found->value;
     return any;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_u_int_BSCXAPOWrapper_void
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSCXAPOWrapper
 
 // @f4 0x141b04810
 namespace ns_BSDelayEffect_XAPO_GetKey {
@@ -1285,7 +1289,7 @@ void BSStateVariableFilter_XAPO_GetName(void)
 }   // namespace ns_BSStateVariableFilter_XAPO_GetName
 
 // @f4 0x141b04870
-namespace ns_BSTScatterTableKernel_GetNewEntry_BSXAudio2AudioEffect {
+namespace ns_BSTScatterTableKernel_GetNewEntry_BSCXAPOWrapper {
 struct BSCXAPOWrapper;   // src: PDB 1.10.155
 
 // BSCXAPOWrapper* (__cdecl*)(void): creates one of the engine's XAPO wrappers. // src: PDB 1.10.155
@@ -1314,12 +1318,12 @@ struct BSCXFactoryMapKernel
     unsigned int uiLastFree;  // 0x0C  src: PDB 1.10.155
 
     // BSTScatterTableKernel<...>::GetNewEntry // src: PDB 1.10.155
-    BSCXFactoryMapEntry* BSTScatterTableKernel_GetNewEntry_BSXAudio2AudioEffect(BSCXFactoryMapEntry* apTable);
+    BSCXFactoryMapEntry* BSTScatterTableKernel_GetNewEntry_BSCXAPOWrapper(BSCXFactoryMapEntry* apTable);
 };
 
 // Takes a free bucket from the table, walking backwards from uiLastFree and wrapping through the whole
 // table; caller stores the entry's key and value and links it.
-BSCXFactoryMapEntry* BSCXFactoryMapKernel::BSTScatterTableKernel_GetNewEntry_BSXAudio2AudioEffect(BSCXFactoryMapEntry* apTable)
+BSCXFactoryMapEntry* BSCXFactoryMapKernel::BSTScatterTableKernel_GetNewEntry_BSCXAPOWrapper(BSCXFactoryMapEntry* apTable)
 {
     unsigned int freeCount = uiFree;
     BSCXFactoryMapEntry* result = nullptr;
@@ -1336,7 +1340,7 @@ BSCXFactoryMapEntry* BSCXFactoryMapKernel::BSTScatterTableKernel_GetNewEntry_BSX
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSXAudio2AudioEffect
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSCXAPOWrapper
 
 // @f4 0x141b04940
 namespace ns_BSDelayEffect_XAPO_LockForProcess {
@@ -1470,12 +1474,12 @@ namespace
 }   // namespace ns_BSStateVariableFilter_XAPO_LockForProcess
 
 // @f4 0x141b04ae0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_u_int_BSCXAPOWrapper_void {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_BSCXAPOWrapper {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_u_int_BSCXAPOWrapper_void()
+void BSTScatterTableKernel_NoOpFunctor_BSCXAPOWrapper()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_u_int_BSCXAPOWrapper_void
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSCXAPOWrapper
 
 // @f4 0x141b04af0
 namespace ns_BSDelayEffect_XAPO_Process {
@@ -1519,14 +1523,803 @@ void BSDelayEffect_XAPO_Process(EchoEffect* effect, unsigned inputCount, const A
 }
 }   // namespace ns_BSDelayEffect_XAPO_Process
 
+// @f4 0x141b05090
+namespace ns_BSStateVariableFilter_XAPO_Process {
+namespace
+{
+// src: RTTI
+class BSStateVariableFilter_XAPO : public CXAPOBase
+{
+public:
+    virtual void Process(unsigned int auiInputParamCount,
+                         const XAPO_PROCESS_BUFFER_PARAMETERS* apInputParams,
+                         unsigned int auiOutputParamCount,
+                         XAPO_PROCESS_BUFFER_PARAMETERS* apOutputParams,
+                         int abIsEnabled);
+
+private:
+    // src: reasoned from the per-channel state-variable filter and its coefficients.
+    float lowPass[8];
+    float bandPass[8];
+    float sampleRate;
+    float frequencyCoefficient;
+    float damping;
+    unsigned int channelCount;
+    int outputMode;
+};
+
+// src: PC_PDB_2019 0x141b05090
+void BSStateVariableFilter_XAPO::Process(unsigned int auiInputParamCount,
+                                         const XAPO_PROCESS_BUFFER_PARAMETERS* apInputParams,
+                                         unsigned int,
+                                         XAPO_PROCESS_BUFFER_PARAMETERS*,
+                                         int abIsEnabled)
+{
+    if (abIsEnabled == 0 || auiInputParamCount == 0 || apInputParams == nullptr
+        || apInputParams->BufferFlags != XAPO_BUFFER_VALID)
+        return;
+
+    float* pBuffer = static_cast<float*>(apInputParams->pBuffer);
+    float fpassOutputA[4];
+
+    for (unsigned int frame = 0; frame < apInputParams->ValidFrameCount; frame++)
+    {
+        for (unsigned int i = 0; i < channelCount; i++)
+        {
+            const float fInput = *pBuffer++;
+            const float residual = fInput - lowPass[i];
+            const float dampedBand = bandPass[i] * damping;
+            const float highPassOutput = residual - dampedBand;
+            fpassOutputA[0] = highPassOutput;
+            // Q14: Retain the order of state updates and response calculations.
+            const float fBandpassOutput = frequencyCoefficient * highPassOutput + bandPass[i];
+            const float lowPassOutput = frequencyCoefficient * fBandpassOutput + lowPass[i];
+            fpassOutputA[2] = fBandpassOutput;
+            fpassOutputA[3] = lowPassOutput + highPassOutput;
+            bandPass[i] = fBandpassOutput;
+            lowPass[i] = lowPassOutput;
+            fpassOutputA[1] = lowPassOutput;
+            *(pBuffer - 1) = fpassOutputA[outputMode];
+        }
+    }
+}
+}
+}   // namespace ns_BSStateVariableFilter_XAPO_Process
+
+// @f4 0x141b052a0
+namespace ns_BSCXAPOCache_BSOverdrive_XAPO_16_QFreeObject {
+// src: PC_PDB_2019 0x141b052a0
+namespace
+{
+// Cache entry of BSCXAPOCache<BSOverdrive_XAPO,16>: an XAPO effect object with a
+// COM-style reference count at 0x2c and the overdrive gain/threshold settings at
+// 0x30..0x48 (total size 0x50).
+struct BSOverdrive_XAPO
+{
+    virtual void vf00();
+    virtual int AddRef();
+    virtual void Release();
+    virtual void vf03();
+    virtual void vf04();
+    virtual void vf05();
+    virtual void vf06();
+    virtual void vf07();
+    virtual void vf08();
+    virtual void vf09();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
+    virtual void ResetState();
+
+    char gap08[0x24];
+    int m_lReferenceCount;
+    unsigned int uiChannelCount;
+    float fInputGain;
+    float fOutputGain;
+    float fLowThreshold;
+    float fHighThreshold;
+    float fInverseThresholdDelta;
+    float fThresholdRatio;
+    char gap4c[4];
+};
+
+// Fixed-size pool of XAPO effects; QFreeObject hands out a slot whose reference
+// count is one, raising it for the caller, or allocates a fresh effect.
+template <class T, unsigned int N>
+struct BSCXAPOCache
+{
+    T ObjectCacheA[N];
+
+    T* QFreeObject();
+};
+}
+
+extern unsigned int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+extern unsigned char BSOverdrive_XAPO_RegPropC[];
+extern unsigned char BSOverdrive_XAPO_vftable[];
+
+void MemoryManager_UpdateInitState(void* cbuffer, unsigned int* initFence);
+void* MemoryManager_Allocate(void* cbuffer, unsigned int size, unsigned int alignment, bool zero);
+void CXAPOBase_ctor(void* object, const void* registrationProperties);
+
+BSOverdrive_XAPO* BSCXAPOCache<BSOverdrive_XAPO, 16>::QFreeObject()
+{
+    BSOverdrive_XAPO* found = 0;
+    unsigned int index = 0;
+    while (index < 16)
+    {
+        BSOverdrive_XAPO* object = &ObjectCacheA[index];
+        if (object->m_lReferenceCount == 1)
+        {
+            if (object->AddRef() == 2)
+            {
+                found = object;
+                object->ResetState();
+            }
+            else
+            {
+                object->Release();
+            }
+        }
+        ++index;
+        if (!found)
+            continue;
+        return found;
+    }
+    if (!found)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+        found = (BSOverdrive_XAPO*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x50, 0, false);
+        if (!found)
+            return found;
+
+        CXAPOBase_ctor(found, BSOverdrive_XAPO_RegPropC);
+        found->uiChannelCount = 0;
+        *(void**)found = BSOverdrive_XAPO_vftable;
+        found->fInputGain = 1.0f;
+        found->fOutputGain = 1.0f;
+        found->fLowThreshold = 0.25f;
+        found->fHighThreshold = 0.75f;
+        found->fInverseThresholdDelta = 2.0f;
+        found->fThresholdRatio = 3.0f;
+        return found;
+    }
+    return found;
+}
+}   // namespace ns_BSCXAPOCache_BSOverdrive_XAPO_16_QFreeObject
+
+// @f4 0x141b053b0
+namespace ns_BSCXAPOCache_BSStateVariableFilter_XAPO_16_QFreeObject {
+struct BSCXAPOWrapperVtbl
+{
+    virtual void s0();
+    virtual int s1();
+    virtual void s2();
+    virtual void s3();
+    virtual void s4();
+    virtual void s5();
+    virtual void s6();
+    virtual void s7();
+    virtual void s8();
+    virtual void s9();
+    virtual void s10();
+    virtual void s11();
+    virtual void s12();
+    virtual void s13();
+    virtual void s14();
+    virtual void s15();
+    virtual void s16();
+    virtual void s17();
+};
+
+struct BSCXAPOWrapper : BSCXAPOWrapperVtbl
+{
+    uint8_t pad0[0x24];
+    int m_state;
+    uint8_t pad30[0x58];
+};
+
+struct BSCXAPOCache
+{
+    BSCXAPOWrapper m_objects[16];
+};
+
+extern unsigned char MemoryManager_Instance_cbuffer[];
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(void*, void*);
+void* MemoryManager_Allocate(void*, int, int, int);
+void* BSStateVariableFilter_XAPO_ctor(void* p);
+
+BSCXAPOWrapper* BSCXAPOCache_BSStateVariableFilter_XAPO_16_QFreeObject(BSCXAPOCache* self)
+{
+    BSCXAPOWrapper* p = 0;
+    unsigned int i = 0;
+    do
+    {
+        if (i >= 16)
+            break;
+        BSCXAPOWrapper* e = &self->m_objects[i];
+        if (e->m_state == 1)
+        {
+            int r = e->s1();
+            if (r == 2)
+            {
+                p = e;
+                e->s17();
+            }
+            else
+            {
+                e->s2();
+            }
+        }
+        ++i;
+    } while (p == 0);
+
+    if (p == 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x88, 0, 0);
+        p = mem != 0 ? (BSCXAPOWrapper*)BSStateVariableFilter_XAPO_ctor(mem) : (BSCXAPOWrapper*)0;
+    }
+    return p;
+}
+}   // namespace ns_BSCXAPOCache_BSStateVariableFilter_XAPO_16_QFreeObject
+
+// @f4 0x141b054e0
+namespace ns_BSTScatterTableBase_Rehash_BSCXAPOWrapper {
+// Hash table grow: doubles the slot count (8 when empty), makes a new slot
+// array, marks every slot empty, then re-inserts each used old slot and frees
+// the old array.
+
+extern int MemoryManager_Instance_uiinitFence;
+extern char MemoryManager_Instance_cbuffer;
+
+void MemoryManager_UpdateInitState(void* heap, void* initState);
+void* MemoryManager_Allocate(void* heap, size_t size, unsigned int alignment, bool aligned);
+void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
+void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, unsigned int seed);
+
+struct Entry_BSTScatterTableBase_Rehash_BSCXAPOWrapper
+{
+    unsigned int key;
+    unsigned int pad04;
+    void* value;
+    Entry_BSTScatterTableBase_Rehash_BSCXAPOWrapper* next;
+};
+
+struct Table_BSTScatterTableBase_Rehash_BSCXAPOWrapper
+{
+    unsigned int pad00;
+    unsigned int capacity;
+    unsigned int freeCount;
+    unsigned int freeIndex;
+    void* pad10;
+    void* sentinel;
+    Entry_BSTScatterTableBase_Rehash_BSCXAPOWrapper* entries;
+};
+
+void BSTScatterTableKernel_SetAt_BSXAudio2AudioEffect_2(Table_BSTScatterTableBase_Rehash_BSCXAPOWrapper* table, Entry_BSTScatterTableBase_Rehash_BSCXAPOWrapper* entries, unsigned int hash, Entry_BSTScatterTableBase_Rehash_BSCXAPOWrapper* source);
+
+void BSTScatterTableBase_Rehash_BSCXAPOWrapper(Table_BSTScatterTableBase_Rehash_BSCXAPOWrapper* table)
+{
+    unsigned int oldCapacity = table->capacity;
+    Entry_BSTScatterTableBase_Rehash_BSCXAPOWrapper* oldEntries = table->entries;
+    unsigned int newCapacity = oldCapacity ? oldCapacity * 2 : 8;
+
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    Entry_BSTScatterTableBase_Rehash_BSCXAPOWrapper* entries = (Entry_BSTScatterTableBase_Rehash_BSCXAPOWrapper*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(Entry_BSTScatterTableBase_Rehash_BSCXAPOWrapper), 0, false);
+    table->capacity = newCapacity;
+    table->freeCount = newCapacity;
+    table->entries = entries;
+    table->freeIndex = newCapacity;
+
+    if (entries)
+    {
+        for (unsigned int n = newCapacity; n; --n)
+        {
+            entries->next = 0;
+            ++entries;
+        }
+    }
+
+    if (oldEntries)
+    {
+        Entry_BSTScatterTableBase_Rehash_BSCXAPOWrapper* e = oldEntries;
+        while (oldCapacity)
+        {
+            --oldCapacity;
+            if (e->next)
+            {
+                unsigned int hash;
+                BSCRC32_GenerateCRC_2(&hash, e->key, 0);
+                BSTScatterTableKernel_SetAt_BSXAudio2AudioEffect_2(table, table->entries, hash, e);
+            }
+            ++e;
+        }
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
+    }
+}
+}   // namespace ns_BSTScatterTableBase_Rehash_BSCXAPOWrapper
+
+// @f4 0x141b055f0
+namespace ns_BSDelayEffect_XAPO_ResetState {
+extern "C" void* __cdecl memset(void* destination, int value, unsigned long long size);
+
+struct Pool {
+    char unk0000[0x30];
+    char storage[0x9600];  // 30
+    char unk9630[8];
+    char* next;            // 9638
+    char unk9640[0xc];
+    unsigned int used;     // 964c
+};
+
+// src: reasoned; clears the pool storage and resets the allocation cursor. Name unknown.
+void BSDelayEffect_XAPO_ResetState(Pool* pool)
+{
+    memset(pool->storage, 0, 0x9600);
+    pool->next = pool->storage;
+    pool->used = 0;
+}
+}   // namespace ns_BSDelayEffect_XAPO_ResetState
+
+// @f4 0x141b05630
+namespace ns_BSOverdrive_XAPO_ResetState {
+// Does nothing (an empty override or callback).
+void BSOverdrive_XAPO_ResetState()
+{
+}
+}   // namespace ns_BSOverdrive_XAPO_ResetState
+
+// @f4 0x141b05640
+namespace ns_BSStateVariableFilter_XAPO_ResetState {
+// src: REASONED initializes the selected object fields to their observed default values.
+void InitializeFields30And38And40And48And50And58And60And68(uint8_t* fields) {
+    *reinterpret_cast<uint64_t*>(fields + 48) = 0;
+    *reinterpret_cast<uint64_t*>(fields + 56) = 0;
+    *reinterpret_cast<uint64_t*>(fields + 64) = 0;
+    *reinterpret_cast<uint64_t*>(fields + 72) = 0;
+    *reinterpret_cast<uint64_t*>(fields + 80) = 0;
+    *reinterpret_cast<uint64_t*>(fields + 88) = 0;
+    *reinterpret_cast<uint64_t*>(fields + 96) = 0;
+    *reinterpret_cast<uint64_t*>(fields + 104) = 0;
+}
+}   // namespace ns_BSStateVariableFilter_XAPO_ResetState
+
+// @f4 0x141b05670
+namespace ns_BSTHashMapBase_SetAt_BSCXAPOWrapper {
+struct Object;
+
+struct Object
+{
+    uint8_t pad0[0x8];
+    unsigned char m8; // +0x8
+};
+
+void BSTScatterTableBase_SetAtImpl_BSCXAPOWrapper(void*);
+
+void BSTHashMapBase_SetAt_BSCXAPOWrapper(Object* apArg1)
+{
+    BSTScatterTableBase_SetAtImpl_BSCXAPOWrapper(&apArg1->m8);
+}
+}   // namespace ns_BSTHashMapBase_SetAt_BSCXAPOWrapper
+
+// @f4 0x141b05680
+namespace ns_BSTScatterTableKernel_SetAt_BSXAudio2AudioEffect_2 {
+struct ScatterEntry
+{
+    uint32_t key;
+    uint64_t value;
+    ScatterEntry* next;
+};
+
+struct ScatterTable
+{
+    uint32_t unknown;
+    uint32_t capacity;
+    uint32_t freeCount;
+    uint32_t freeCursor;
+    ScatterEntry* chainEnd;
+};
+
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSCXAPOWrapper(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
+
+// Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
+bool BSTScatterTableKernel_SetAt_BSXAudio2AudioEffect_2(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+{
+    bool inserted = false;
+    if (entries) {
+        ScatterEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        if (!bucket->next) {
+            memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+            bucket->next = table->chainEnd;
+            --table->freeCount;
+            inserted = true;
+        } else {
+            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSCXAPOWrapper(table, entries);
+            uint32_t residentHash;
+            BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
+            ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (bucket == home) {
+                memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
+                freeEntry->next = bucket->next;
+                bucket->next = freeEntry;
+            } else {
+                while (home->next != bucket) {
+                    home = home->next;
+                }
+                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
+                home->next = freeEntry;
+                memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+                bucket->next = table->chainEnd;
+            }
+            inserted = true;
+        }
+    }
+    return inserted;
+}
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSXAudio2AudioEffect_2
+
+// @f4 0x141b057d0
+namespace ns_BSStateVariableFilter_XAPO_SetFrequencyControl {
+// The sine function.  src: reasoned name
+extern "C" float sinf(float aValue);
+
+// The object being updated.  src: reasoned name
+struct Self
+{
+    char pad000[0x74];
+    float m_f74;  // 0x74
+};
+
+// Stores the scaled sine of the ratio.
+// src: reasoned name
+void BSStateVariableFilter_XAPO_SetFrequencyControl(Self* self, float a2, float a3)
+{
+    self->m_f74 = sinf(a2 * 3.14159274f / a3) * 2.0f;
+}
+}   // namespace ns_BSStateVariableFilter_XAPO_SetFrequencyControl
+
+// @f4 0x142aec220
+namespace ns_init_BSCXAPOFactory {
+void atexit_BSCXAPOFactory();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSCXAPOFactory()
+{
+    atexit_atonexit(atexit_BSCXAPOFactory);
+}
+}   // namespace ns_init_BSCXAPOFactory
+
+// @f4 0x142aec230
+namespace ns_init_BSDelayEffect_XAPOCache {
+struct GlobalObject;
+extern GlobalObject BSDelayEffect_XAPOCache;
+void BSCXAPOCache_BSDelayEffect_XAPO_8_ctor(GlobalObject* object);
+void atexit_BSDelayEffect_XAPOCache();
+int atexit_atonexit(void (*function)());
+
+// Constructs a global object and schedules its destruction.
+int init_BSDelayEffect_XAPOCache()
+{
+    BSCXAPOCache_BSDelayEffect_XAPO_8_ctor(&BSDelayEffect_XAPOCache);
+    return atexit_atonexit(atexit_BSDelayEffect_XAPOCache);
+}
+}   // namespace ns_init_BSDelayEffect_XAPOCache
+
+// @f4 0x142aec250
+namespace ns_init_BSDelayEffect_XAPOCreator {
+// The dynamic initializer of a static object, written out as the function the compiler generates, because the checker
+// binds only placeholders.
+// init_BSDelayEffect_XAPOCreator: after BSAudioEffects_BSDelayEffectParams_GetNameS, registers GetBSDelayEffect_XAPOInstance under the key BSAudioEffects_BSDelayEffectParams_GetKeyS gives in the global scatter
+// table BSCXAPOFactory_at_8, growing the table until the insertion succeeds. The table (a BSTScatterTable, field names after
+// CommonLibF4) and its entries are private stand-ins in own words.
+
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);  // the engine's hash of a 32-bit key
+
+inline uint32_t HashKey(const uint32_t& key)
+{
+    uint32_t hash;
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
+    return hash;
+}
+
+struct Registered;
+
+class ScatterTable
+{
+public:
+    struct Entry
+    {
+        uint32_t key;
+        Registered* value;
+        Entry* next;
+    };
+
+    // Inserts into a table with room; false when it has none. The last argument starts null.
+    bool BSTScatterTableKernel_SetAt_BSXAudio2AudioEffect(Entry* table, uint32_t hash, const uint32_t& key, Registered* const& value, Entry*& entry);
+    void BSTScatterTableBase_Rehash_BSCXAPOWrapper();  // grows the table
+
+    void Insert(const uint32_t& key, Registered* const& value)
+    {
+        Entry* entry = 0;
+        uint32_t hash = HashKey(key);
+        while (!BSTScatterTableKernel_SetAt_BSXAudio2AudioEffect(entries, hash, key, value, entry))
+            BSTScatterTableBase_Rehash_BSCXAPOWrapper();
+    }
+
+    unsigned char unknown000[0x20];
+    Entry* entries;
+};
+
+extern ScatterTable BSCXAPOFactory_at_8;
+extern Registered GetBSDelayEffect_XAPOInstance;
+
+void BSAudioEffects_BSDelayEffectParams_GetNameS();
+uint32_t BSAudioEffects_BSDelayEffectParams_GetKeyS();
+
+void init_BSDelayEffect_XAPOCreator()
+{
+    BSAudioEffects_BSDelayEffectParams_GetNameS();
+    BSCXAPOFactory_at_8.Insert(BSAudioEffects_BSDelayEffectParams_GetKeyS(), &GetBSDelayEffect_XAPOInstance);
+}
+}   // namespace ns_init_BSDelayEffect_XAPOCreator
+
+// @f4 0x142aec310
+namespace ns_init_BSDelayEffect_XAPO_RegPropC {
+// src: PC_PDB_2019 0x142aec310 (declaration types; members are read and written at byte offsets)
+
+extern __m128 str_Copyright_c_2013_ZeniMax_Media;
+extern __m128 init_BSOverdrive_XAPO_RegPropC_data;
+extern __m128 init_BSOverdrive_XAPO_RegPropC_data_2;
+extern __m128 init_BSOverdrive_XAPO_RegPropC_data_3;
+extern __m128 init_BSOverdrive_XAPO_RegPropC_data_4;
+extern __m128 BSDelayEffect_XAPO_RegPropC_CopyrightInfo_0;
+extern __m128 BSDelayEffect_XAPO_RegPropC_CopyrightInfo_8;
+extern __m128 BSDelayEffect_XAPO_RegPropC_CopyrightInfo_16;
+extern __m128 BSDelayEffect_XAPO_RegPropC_CopyrightInfo_24;
+extern __m128 BSDelayEffect_XAPO_RegPropC_CopyrightInfo_32;
+extern double init_BSOverdrive_XAPO_RegPropC_data_5;
+extern double BSDelayEffect_XAPO_RegPropC_CopyrightInfo_40;
+extern uint16_t init_BSOverdrive_XAPO_RegPropC_data_7;
+extern uint16_t BSDelayEffect_XAPO_RegPropC_CopyrightInfo_46;
+extern uint32_t init_BSOverdrive_XAPO_RegPropC_data_6;
+extern uint32_t BSDelayEffect_XAPO_RegPropC_CopyrightInfo_44;
+extern uint32_t BSDelayEffect_XAPO_RegPropC_Flags;
+extern uint32_t BSDelayEffect_XAPO_RegPropC_MinInputBufferCount;
+extern uint32_t BSDelayEffect_XAPO_RegPropC_MaxInputBufferCount;
+extern uint32_t BSDelayEffect_XAPO_RegPropC_MinOutputBufferCount;
+extern uint32_t BSDelayEffect_XAPO_RegPropC_MaxOutputBufferCount;
+extern uint64_t BSDelayEffect_XAPO_RegPropC_MajorVersion;
+extern uint8_t BSDelayEffect_XAPO_RegPropC_FriendlyName_14[];
+extern uint8_t BSDelayEffect_XAPO_RegPropC_CopyrightInfo_47[];
+void memset_2(uint8_t*, uint32_t, uint32_t);
+
+void init_BSDelayEffect_XAPO_RegPropC()
+{
+    __m128 t0;
+    __m128 t1;
+    uint16_t t2;
+    __m128 t3;
+    __m128 t4;
+    __m128 t5;
+    memset_2(BSDelayEffect_XAPO_RegPropC_FriendlyName_14, 0, 0x1e4);
+    t0 = str_Copyright_c_2013_ZeniMax_Media;
+    t1 = init_BSOverdrive_XAPO_RegPropC_data;
+    BSDelayEffect_XAPO_RegPropC_CopyrightInfo_44 = init_BSOverdrive_XAPO_RegPropC_data_6;
+    t2 = init_BSOverdrive_XAPO_RegPropC_data_7;
+    BSDelayEffect_XAPO_RegPropC_CopyrightInfo_0 = t0;
+    t3 = init_BSOverdrive_XAPO_RegPropC_data_2;
+    BSDelayEffect_XAPO_RegPropC_CopyrightInfo_8 = t1;
+    BSDelayEffect_XAPO_RegPropC_CopyrightInfo_46 = (uint16_t)t2;
+    t4 = init_BSOverdrive_XAPO_RegPropC_data_3;
+    BSDelayEffect_XAPO_RegPropC_CopyrightInfo_16 = t3;
+    t5 = init_BSOverdrive_XAPO_RegPropC_data_4;
+    BSDelayEffect_XAPO_RegPropC_CopyrightInfo_24 = t4;
+    BSDelayEffect_XAPO_RegPropC_CopyrightInfo_32 = t5;
+    BSDelayEffect_XAPO_RegPropC_CopyrightInfo_40 = init_BSOverdrive_XAPO_RegPropC_data_5;
+    memset_2(BSDelayEffect_XAPO_RegPropC_CopyrightInfo_47, 0, 0x1a2);
+    BSDelayEffect_XAPO_RegPropC_MajorVersion = (uint64_t)1;
+    BSDelayEffect_XAPO_RegPropC_Flags = 0x3f;
+    BSDelayEffect_XAPO_RegPropC_MinInputBufferCount = 1;
+    BSDelayEffect_XAPO_RegPropC_MaxInputBufferCount = 1;
+    BSDelayEffect_XAPO_RegPropC_MinOutputBufferCount = 1;
+    BSDelayEffect_XAPO_RegPropC_MaxOutputBufferCount = 1;
+}
+}   // namespace ns_init_BSDelayEffect_XAPO_RegPropC
+
+// @f4 0x142aec3f0
+namespace ns_init_BSOverdrive_XAPOCache {
+// Dynamic initializer: constructs a global object in place, then schedules its destructor at exit.
+// src: reasoned name unknown; kept as the placeholder.
+
+extern uint8_t BSOverdrive_XAPOCache[];
+
+void BSCXAPOCache_BSOverdrive_XAPO_16_ctor(void* object);   // the object's constructor
+void atexit_BSOverdrive_XAPOCache();               // its exit-time destructor
+int atexit_atonexit(void (*function)());   // atexit
+
+int init_BSOverdrive_XAPOCache()
+{
+    BSCXAPOCache_BSOverdrive_XAPO_16_ctor(BSOverdrive_XAPOCache);
+    return atexit_atonexit(atexit_BSOverdrive_XAPOCache);
+}
+}   // namespace ns_init_BSOverdrive_XAPOCache
+
+// @f4 0x142aec410
+namespace ns_init_BSOverdrive_XAPOCreator {
+// `anonymous namespace'::`dynamic initializer for 'BSOverdrive_XAPOCreator''  // src: PDB 1.10.155
+
+extern unsigned char BSCXAPOFactory_at_8[];       // BSCXAPOFactory scatter table
+extern unsigned __int64 BSCXAPOFactory_pTable;      // BSCXAPOFactory table entries
+
+void BSAudioEffects_BSOverdriveParams_GetNameS();                                       // GetNameS
+unsigned int BSAudioEffects_BSOverdriveParams_GetKeyS();                               // GetKeyS
+void* GetBSOverdrive_XAPOInstance();                                      // GetBSOverdrive_XAPOInstance
+void BSCRC32_GenerateCRC_2(unsigned* crc, unsigned key, unsigned seed); // GenerateCRC
+void BSTScatterTableBase_Rehash_BSCXAPOWrapper(void* table);                            // Rehash
+
+typedef void* (*XapoFactory)();
+bool BSTScatterTableKernel_SetAt_BSXAudio2AudioEffect(void* table, unsigned __int64 entries, unsigned crc,
+                   unsigned* key, XapoFactory* value, XapoFactory* previous); // SetAt
+
+bool init_BSOverdrive_XAPOCreator()
+{
+    unsigned int aKey;
+    unsigned int aiCRC;
+    XapoFactory previousValueHandler;
+    XapoFactory value;
+
+    BSAudioEffects_BSOverdriveParams_GetNameS();
+    value = GetBSOverdrive_XAPOInstance;
+    unsigned int keyS = BSAudioEffects_BSOverdriveParams_GetKeyS();
+    previousValueHandler = nullptr;
+    aKey = keyS;
+    BSCRC32_GenerateCRC_2(&aiCRC, keyS, 0);
+    unsigned int crc = aiCRC;
+
+    bool result = BSTScatterTableKernel_SetAt_BSXAudio2AudioEffect(BSCXAPOFactory_at_8, BSCXAPOFactory_pTable, crc, &aKey, &value, &previousValueHandler);
+    while (!result)
+    {
+        BSTScatterTableBase_Rehash_BSCXAPOWrapper(BSCXAPOFactory_at_8);
+        result = BSTScatterTableKernel_SetAt_BSXAudio2AudioEffect(BSCXAPOFactory_at_8, BSCXAPOFactory_pTable, crc, &aKey, &value, &previousValueHandler);
+    }
+    return result;
+}
+}   // namespace ns_init_BSOverdrive_XAPOCreator
+
+// @f4 0x142aec4d0
+namespace ns_init_BSOverdrive_XAPO_RegPropC {
+extern char BSOverdrive_XAPO_RegPropC_FriendlyName_12[0x1e8];
+extern __declspec(align(16)) char BSOverdrive_XAPO_RegPropC_CopyrightInfo_0[0x5e];
+extern const __declspec(align(16)) char str_Copyright_c_2013_ZeniMax_Media[0x5e];
+extern char BSOverdrive_XAPO_RegPropC_CopyrightInfo_47[0x1a2];
+extern uint64_t BSOverdrive_XAPO_RegPropC_MajorVersion;
+extern uint32_t BSOverdrive_XAPO_RegPropC_Flags;
+extern uint32_t BSOverdrive_XAPO_RegPropC_MinInputBufferCount;
+extern uint32_t BSOverdrive_XAPO_RegPropC_MaxInputBufferCount;
+extern uint32_t BSOverdrive_XAPO_RegPropC_MinOutputBufferCount;
+extern uint32_t BSOverdrive_XAPO_RegPropC_MaxOutputBufferCount;
+
+void init_BSOverdrive_XAPO_RegPropC()
+{
+    memset(BSOverdrive_XAPO_RegPropC_FriendlyName_12, 0, sizeof(BSOverdrive_XAPO_RegPropC_FriendlyName_12));
+    memcpy(BSOverdrive_XAPO_RegPropC_CopyrightInfo_0, str_Copyright_c_2013_ZeniMax_Media, sizeof(BSOverdrive_XAPO_RegPropC_CopyrightInfo_0));
+    memset(BSOverdrive_XAPO_RegPropC_CopyrightInfo_47, 0, sizeof(BSOverdrive_XAPO_RegPropC_CopyrightInfo_47));
+    BSOverdrive_XAPO_RegPropC_MajorVersion = 1;
+    BSOverdrive_XAPO_RegPropC_Flags = 0x3f;
+    BSOverdrive_XAPO_RegPropC_MinInputBufferCount = 1;
+    BSOverdrive_XAPO_RegPropC_MaxInputBufferCount = 1;
+    BSOverdrive_XAPO_RegPropC_MinOutputBufferCount = 1;
+    BSOverdrive_XAPO_RegPropC_MaxOutputBufferCount = 1;
+}
+}   // namespace ns_init_BSOverdrive_XAPO_RegPropC
+
+// @f4 0x142aec5b0
+namespace ns_init_BSStateVariableFilter_XAPOCache {
+struct GlobalObject;
+extern GlobalObject BSStateVariableFilter_XAPOCache;
+void BSCXAPOCache_BSStateVariableFilter_XAPO_16_ctor(GlobalObject* object);
+void atexit_BSStateVariableFilter_XAPOCache();
+int atexit_atonexit(void (*function)());
+
+// Constructs a global object and schedules its destruction.
+int init_BSStateVariableFilter_XAPOCache()
+{
+    BSCXAPOCache_BSStateVariableFilter_XAPO_16_ctor(&BSStateVariableFilter_XAPOCache);
+    return atexit_atonexit(atexit_BSStateVariableFilter_XAPOCache);
+}
+}   // namespace ns_init_BSStateVariableFilter_XAPOCache
+
+// @f4 0x142aec5d0
+namespace ns_init_BSStateVariableFilter_XAPOCreator {
+struct Map { char data[0x20]; void* entries; };
+extern Map BSCXAPOFactory_at_8;
+void GetBSStateVariableFilter_XAPOInstance();
+void BSAudioEffects_BSStateVariableFilterParams_GetNameS();
+unsigned int BSAudioEffects_BSStateVariableFilterParams_GetKeyS();
+void BSCRC32_GenerateCRC_2(unsigned int* out, unsigned int key, int seed);
+bool BSTScatterTableKernel_SetAt_BSXAudio2AudioEffect(Map*, void*, unsigned int, unsigned int*, void (**)(), void**);
+void BSTScatterTableBase_Rehash_BSCXAPOWrapper(Map*);
+void init_BSStateVariableFilter_XAPOCreator() {
+    BSAudioEffects_BSStateVariableFilterParams_GetNameS();
+    void (*fn)() = GetBSStateVariableFilter_XAPOInstance;
+    unsigned int key = BSAudioEffects_BSStateVariableFilterParams_GetKeyS();
+    void* extra = 0;
+    unsigned int hashOut;
+    BSCRC32_GenerateCRC_2(&hashOut, key, 0);
+    unsigned int hash = hashOut;
+    while (!BSTScatterTableKernel_SetAt_BSXAudio2AudioEffect(&BSCXAPOFactory_at_8, BSCXAPOFactory_at_8.entries, hash, &key, &fn, &extra)) {
+        BSTScatterTableBase_Rehash_BSCXAPOWrapper(&BSCXAPOFactory_at_8);
+    }
+}
+}   // namespace ns_init_BSStateVariableFilter_XAPOCreator
+
+// @f4 0x142aec690
+namespace ns_init_BSStateVariableFilter_XAPO_RegPropC {
+// XAPO registration properties of the state variable filter effect: class id,
+// friendly name, copyright text, then the version and buffer-count limits.
+struct CopyrightText  // src: PDB 1.10.155
+{
+    wchar_t text[47];
+};
+
+struct __declspec(align(16)) XAPO_REGISTRATION_PROPERTIES  // src: PDB 1.10.155
+{
+    unsigned char clsid[16];
+    wchar_t FriendlyName[256];
+    wchar_t CopyrightInfo[256];
+    unsigned int MajorVersion;
+    unsigned int MinorVersion;
+    unsigned int Flags;
+    unsigned int MinInputBufferCount;
+    unsigned int MaxInputBufferCount;
+    unsigned int MinOutputBufferCount;
+    unsigned int MaxOutputBufferCount;
+};
+
+extern XAPO_REGISTRATION_PROPERTIES BSStateVariableFilter_XAPO_RegPropC;
+extern const __declspec(align(16)) CopyrightText str_Copyright_c_2013_ZeniMax_Media;
+
+// Dynamic initializer of the state variable filter's registration properties:
+// blanks the tail of the friendly name above the first 22 characters, writes
+// the copyright notice and its blank tail, then the version and limits.
+void init_BSStateVariableFilter_XAPO_RegPropC()  // src: PDB 1.10.155
+{
+    memset(&BSStateVariableFilter_XAPO_RegPropC.FriendlyName[22], 0, 0x1D4);
+    *(CopyrightText*)BSStateVariableFilter_XAPO_RegPropC.CopyrightInfo = str_Copyright_c_2013_ZeniMax_Media;
+    memset(&BSStateVariableFilter_XAPO_RegPropC.CopyrightInfo[47], 0, 0x1A2);
+    BSStateVariableFilter_XAPO_RegPropC.MajorVersion = 1;
+    BSStateVariableFilter_XAPO_RegPropC.MinorVersion = 0;
+    BSStateVariableFilter_XAPO_RegPropC.Flags = 63;
+    BSStateVariableFilter_XAPO_RegPropC.MinInputBufferCount = 1;
+    BSStateVariableFilter_XAPO_RegPropC.MaxInputBufferCount = 1;
+    BSStateVariableFilter_XAPO_RegPropC.MinOutputBufferCount = 1;
+    BSStateVariableFilter_XAPO_RegPropC.MaxOutputBufferCount = 1;
+}
+}   // namespace ns_init_BSStateVariableFilter_XAPO_RegPropC
+
 // @f4 0x142bfd020
 namespace ns_atexit_BSCXAPOFactory {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char BSCXAPOFactory_at_8;
-void BSTScatterTableBase_dtor_BSXAudio2AudioEffect(void *object);
+void BSTScatterTableBase_dtor_BSCXAPOWrapper(void *object);
 
-void atexit_BSCXAPOFactory() { BSTScatterTableBase_dtor_BSXAudio2AudioEffect(&BSCXAPOFactory_at_8); }
+void atexit_BSCXAPOFactory() { BSTScatterTableBase_dtor_BSCXAPOWrapper(&BSCXAPOFactory_at_8); }
 }   // namespace ns_atexit_BSCXAPOFactory
 
 // @f4 0x142bfd030
@@ -1565,14 +2358,14 @@ struct Object
 };
 
 extern "C" {
-    extern Object BSOverdrive_XAPOCreator_2;
+    extern Object BSOverdrive_XAPOCreator;
     extern void* BSCXAPOWrapper_vftable;
 }
 void CXAPOBase_dtor(void*);
 
 void atexit_BSOverdrive_XAPOCache()
 {
-    Object* object = &BSOverdrive_XAPOCreator_2;
+    Object* object = &BSOverdrive_XAPOCreator;
     int count = 0xf;
     void* vtable = &BSCXAPOWrapper_vftable;
     do {

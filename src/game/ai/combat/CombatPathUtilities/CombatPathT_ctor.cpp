@@ -31,19 +31,19 @@ public:
     uint64_t destinations;         // +0x80
 };
 
-void CombatCoveredPath_ctor_Actor_CombatFlagsT_int64(CombatPathT<CombatCoveredPath, CombatPathRequestMultiGoal, CombatPathDestinationLocations>* self, void* a2, void* a4);
-void BSTArray_BSTTuple_BGSWorldLocation_float_BSTArrayHeapAllocator_ctor_CombatPathUtilities_2(void* self, void* source);
+void CombatCoveredPath_ctor_Actor(CombatPathT<CombatCoveredPath, CombatPathRequestMultiGoal, CombatPathDestinationLocations>* self, void* a2, void* a4);
+void BSTArray_BSTTuple_BGSWorldLocation_float_BSTArrayHeapAllocator_ctor_CombatPathUtilities(void* self, void* source);
 
 inline void* operator new(size_t, void* place) { return place; }
 
 // Constructs a multi-goal covered path over a set of destination locations.  src: RTTI (vtable of CombatPathT)
 typedef CombatPathT<CombatCoveredPath, CombatPathRequestMultiGoal, CombatPathDestinationLocations> MultiGoalCoveredPath;
 
-MultiGoalCoveredPath* CombatPathT_ctor_CombatPathUtilities_82(MultiGoalCoveredPath* self, void* a2, void* a3, void* a4)
+MultiGoalCoveredPath* CombatPathT_ctor_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations(MultiGoalCoveredPath* self, void* a2, void* a3, void* a4)
 {
-    CombatCoveredPath_ctor_Actor_CombatFlagsT_int64(self, a2, a4);
+    CombatCoveredPath_ctor_Actor(self, a2, a4);
     self->destinationsVftable = 0;
-    BSTArray_BSTTuple_BGSWorldLocation_float_BSTArrayHeapAllocator_ctor_CombatPathUtilities_2(&self->destinations, a3);
+    BSTArray_BSTTuple_BGSWorldLocation_float_BSTArrayHeapAllocator_ctor_CombatPathUtilities(&self->destinations, a3);
     new (self) MultiGoalCoveredPath();
     return self;
 }

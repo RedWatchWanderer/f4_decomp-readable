@@ -9,8 +9,8 @@ namespace ns_Json_StyledWriter_unindent {
 // src: PC_PDB_2019 0x1414a1000
 // src: jsoncpp 1.6.2 src/lib_json/json_writer.cpp (StyledWriter::unindent)
 
-extern wchar_t string_1345[];
-extern wchar_t string_1365[];
+extern wchar_t str_src_lib_json_jsoncpp_cpp[];
+extern wchar_t str_int_indentString_size_ind[];
 extern void (__cdecl* imp_wassert)(const wchar_t*, const wchar_t*, unsigned int);
 
 namespace Json {
@@ -31,7 +31,7 @@ private:
 };
 
 void StyledWriter::unindent() {
-  if (!(int(indentString_.size()) >= indentSize_)) imp_wassert(string_1365, string_1345, 4469);
+  if (!(int(indentString_.size()) >= indentSize_)) imp_wassert(str_int_indentString_size_ind, str_src_lib_json_jsoncpp_cpp, 4469);
   indentString_.resize(indentString_.size() - indentSize_);
 }
 }

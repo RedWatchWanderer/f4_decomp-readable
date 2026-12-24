@@ -55,14 +55,14 @@ void* getVtableBSGetTimeStepModifier()
 namespace ns_init_BSGetTimeStepModifierClass {
 extern unsigned char BSGetTimeStepModifierClass_Members[];
 extern unsigned char BSGetTimeStepModifier_Default[];
-extern unsigned char hkbModifierClass_2[];
+extern unsigned char hkbModifierClass[];
 extern unsigned char BSGetTimeStepModifierClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, void*, int64_t, int, int);
 
 void init_BSGetTimeStepModifierClass()
 {
-    hkClass_ctor(BSGetTimeStepModifierClass, "BSGetTimeStepModifier", hkbModifierClass_2, 96, 0, 0, 0, 0, BSGetTimeStepModifierClass_Members, 1, BSGetTimeStepModifier_Default, 0, 0, 0);
+    hkClass_ctor(BSGetTimeStepModifierClass, "BSGetTimeStepModifier", hkbModifierClass, 96, 0, 0, 0, 0, BSGetTimeStepModifierClass_Members, 1, BSGetTimeStepModifier_Default, 0, 0, 0);
 }
 }   // namespace ns_init_BSGetTimeStepModifierClass
 

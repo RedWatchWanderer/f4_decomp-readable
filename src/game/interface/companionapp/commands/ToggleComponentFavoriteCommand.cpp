@@ -5,7 +5,7 @@
 #include <intrin.h>
 
 // @f4 0x1409fb1c0
-namespace ns_lambda_3917b636_operator_call_ToggleComponentFavoriteCommand {
+namespace ns_ToggleComponentFavoriteCommand_lambda_3917b636_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -19,24 +19,24 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS_4;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BSModelDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_NiNode(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_3917b636_operator_call_ToggleComponentFavoriteCommand(const RegistryKey* key, RegistryItem* const& item)
+bool ToggleComponentFavoriteCommand_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_ToggleComponentFavoriteCommand
+}   // namespace ns_ToggleComponentFavoriteCommand_lambda_3917b636_operator_call
 
 // @f4 0x1409fb210
-namespace ns_lambda_4b841932_operator_call_ToggleComponentFavoriteCommand {
+namespace ns_ToggleComponentFavoriteCommand_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -44,23 +44,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_ToggleComponentFavoriteCommand(void* context, ManagedObject* const& object)
+bool ToggleComponentFavoriteCommand_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_ToggleComponentFavoriteCommand
+}   // namespace ns_ToggleComponentFavoriteCommand_lambda_4b841932_operator_call
 
 // @f4 0x1409fb260
 namespace ns_ToggleComponentFavoriteCommand_ctor {
@@ -100,17 +100,17 @@ struct Object
 	unsigned int u2c;
 };
 
-unsigned __int64 Json_Value_operator_index_jsoncpp(unsigned __int64, unsigned int);
+unsigned __int64 Json_Value_operator_index_uint_jsoncpp(unsigned __int64, unsigned int);
 unsigned int Json_Value_asUInt(unsigned __int64);
 
 void ToggleComponentFavoriteCommand_Init(Object* apThis, unsigned __int64 auiArg1)
 {
-	unsigned __int64 r0 = Json_Value_operator_index_jsoncpp(auiArg1, 0);
+	unsigned __int64 r0 = Json_Value_operator_index_uint_jsoncpp(auiArg1, 0);
 	unsigned __int64 v0 = r0;
 	unsigned int r1 = Json_Value_asUInt(v0);
 	apThis->u2c = (unsigned int)r1;
 	unsigned __int64 v1 = r1;
-	unsigned __int64 r2 = Json_Value_operator_index_jsoncpp(auiArg1, 1);
+	unsigned __int64 r2 = Json_Value_operator_index_uint_jsoncpp(auiArg1, 1);
 	unsigned __int64 v2 = r2;
 	unsigned int r3 = Json_Value_asUInt(v2);
 	unsigned __int64 v3 = r3;
@@ -120,13 +120,13 @@ void ToggleComponentFavoriteCommand_Init(Object* apThis, unsigned __int64 auiArg
 
 // @f4 0x1409fb2e0
 namespace ns_ToggleComponentFavoriteCommand_DoValidate {
-struct MemoryManager_1409f8070;
+struct LocalMemoryManager;
 
-struct MemoryManager_1409fb2e0;
-extern MemoryManager_1409f8070 MemoryManager_Instance_cbuffer;
+struct MemoryManagerCopy;
+extern LocalMemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager_1409f8070*,int32_t*);
-void* MemoryManager_Allocate(MemoryManager_1409f8070*,size_t,uint32_t,bool);
+void MemoryManager_UpdateInitState(LocalMemoryManager*,int32_t*);
+void* MemoryManager_Allocate(LocalMemoryManager*,size_t,uint32_t,bool);
 
 struct Request {
     uint8_t unk00[8];
@@ -135,17 +135,17 @@ struct Request {
     uint32_t expected;
 };
 
-extern uint8_t* BSTSingletonSDMBase_pinstanceS_40;
+extern uint8_t* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
 
 uint32_t PipboyInventoryData_QInventoryVersion(void* source);
 void* PipboyCommandResult_ctor(void* object, uint32_t id, bool satisfied, uint32_t flags);
 
 void* ToggleComponentFavoriteCommand_DoValidate(Request* request)
 {
-    bool satisfied = request->expected == PipboyInventoryData_QInventoryVersion(BSTSingletonSDMBase_pinstanceS_40 + 0x358);
+    bool satisfied = request->expected == PipboyInventoryData_QInventoryVersion(BSTSingletonSDMBase_pinstanceS_PipboyDataManager + 0x358);
     if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState((MemoryManager_1409f8070*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate((MemoryManager_1409f8070*)&MemoryManager_Instance_cbuffer, 0x10, 0, false);
+        MemoryManager_UpdateInitState((LocalMemoryManager*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    void* memory = MemoryManager_Allocate((LocalMemoryManager*)&MemoryManager_Instance_cbuffer, 0x10, 0, false);
     if (memory)
         return PipboyCommandResult_ctor(memory, request->id, satisfied, 0);
     return 0;
@@ -187,7 +187,7 @@ void ToggleComponentFavoriteCommand_DoExecute(Object* apThis)
 }   // namespace ns_ToggleComponentFavoriteCommand_DoExecute
 
 // @f4 0x1409fb3f0
-namespace ns_lambda_ae548c16_operator_call {
+namespace ns_ToggleComponentFavoriteCommand_lambda_ae548c16_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -201,24 +201,24 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS_2;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_ae548c16_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool ToggleComponentFavoriteCommand_lambda_ae548c16_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_ae548c16_operator_call
+}   // namespace ns_ToggleComponentFavoriteCommand_lambda_ae548c16_operator_call
 
 // @f4 0x1409fb470
-namespace ns_lambda_9acd2f15_operator_call {
+namespace ns_ToggleComponentFavoriteCommand_lambda_9acd2f15_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -232,53 +232,53 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_9acd2f15_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool ToggleComponentFavoriteCommand_lambda_9acd2f15_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_9acd2f15_operator_call
+}   // namespace ns_ToggleComponentFavoriteCommand_lambda_9acd2f15_operator_call
 
 // @f4 0x1409fb500
-namespace ns_lambda_ac8b09ed_operator_call {
+namespace ns_ToggleComponentFavoriteCommand_lambda_ac8b09ed_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_ac8b09ed_operator_call(void*, void** handle)
+bool ToggleComponentFavoriteCommand_lambda_ac8b09ed_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_ac8b09ed_operator_call
+}   // namespace ns_ToggleComponentFavoriteCommand_lambda_ac8b09ed_operator_call
 
 // @f4 0x1409fb520
-namespace ns_lambda_ac8b09ed_helper_func_cdecl {
+namespace ns_ToggleComponentFavoriteCommand_lambda_ac8b09ed_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
 
-extern EventSource* BSTSingletonSDMBase_pinstanceS_2;
+extern EventSource* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool lambda_ac8b09ed_helper_func_cdecl(EventSink* sink)
+bool ToggleComponentFavoriteCommand_lambda_ac8b09ed_helper_func_cdecl(EventSink* sink)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, sink);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
     return true;
 }
-}   // namespace ns_lambda_ac8b09ed_helper_func_cdecl
+}   // namespace ns_ToggleComponentFavoriteCommand_lambda_ac8b09ed_helper_func_cdecl
 
 // @f4 0x1409fb570
-namespace ns_lambda_349e365c_operator_call {
+namespace ns_ToggleComponentFavoriteCommand_lambda_349e365c_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -286,26 +286,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_349e365c_operator_call(void* context, ManagedObject* const& object)
+bool ToggleComponentFavoriteCommand_lambda_349e365c_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_349e365c_operator_call
+}   // namespace ns_ToggleComponentFavoriteCommand_lambda_349e365c_operator_call
 
 // @f4 0x1409fb5c0
-namespace ns_lambda_349e365c_helper_func_cdecl {
+namespace ns_ToggleComponentFavoriteCommand_lambda_349e365c_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -313,23 +313,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_349e365c_helper_func_cdecl(ManagedObject* const& object)
+bool ToggleComponentFavoriteCommand_lambda_349e365c_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_349e365c_helper_func_cdecl
+}   // namespace ns_ToggleComponentFavoriteCommand_lambda_349e365c_helper_func_cdecl
 
 // @f4 0x1409fb630
 namespace ns_ToggleComponentFavoriteCommand_scalar_deleting_dtor {
@@ -402,37 +402,37 @@ void InitIdentityMatrix()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_ToggleComponentFavoriteCommand
 
 // @f4 0x142a76cf0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ToggleComponentFavoriteCommand {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ToggleComponentFavoriteCommand {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_ToggleComponentFavoriteCommand;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ToggleComponentFavoriteCommand;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_ToggleComponentFavoriteCommand()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ToggleComponentFavoriteCommand()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_ToggleComponentFavoriteCommand);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ToggleComponentFavoriteCommand);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ToggleComponentFavoriteCommand
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ToggleComponentFavoriteCommand
 
 // @f4 0x142a76d00
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ToggleComponentFavoriteCommand_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ToggleComponentFavoriteCommand {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_ToggleComponentFavoriteCommand_2;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ToggleComponentFavoriteCommand;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_ToggleComponentFavoriteCommand_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ToggleComponentFavoriteCommand()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_ToggleComponentFavoriteCommand_2);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ToggleComponentFavoriteCommand);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ToggleComponentFavoriteCommand_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ToggleComponentFavoriteCommand
 
 // @f4 0x142a76d10
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ToggleComponentFavoriteCommand_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ToggleComponentFavoriteCommand {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_ToggleComponentFavoriteCommand_3;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ToggleComponentFavoriteCommand;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_ToggleComponentFavoriteCommand_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ToggleComponentFavoriteCommand()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_ToggleComponentFavoriteCommand_3);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ToggleComponentFavoriteCommand);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ToggleComponentFavoriteCommand_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ToggleComponentFavoriteCommand
 
 // @f4 0x142a76d20
 namespace ns_init_DEG_15_ToggleComponentFavoriteCommand {
@@ -460,11 +460,11 @@ void init_DEG_1_ToggleComponentFavoriteCommand()
 // @f4 0x142a76d60
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ToggleComponentFavoriteCommand {
 extern unsigned char EmptyIdentifierSC_ToggleComponentFavoriteCommand[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_ToggleComponentFavoriteCommand()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_ToggleComponentFavoriteCommand, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ToggleComponentFavoriteCommand, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ToggleComponentFavoriteCommand
 
@@ -556,12 +556,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -573,28 +573,28 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ToggleComponentFavoriteCommand
 
 // @f4 0x142bc77c0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ToggleComponentFavoriteCommand {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ToggleComponentFavoriteCommand {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ToggleComponentFavoriteCommand()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ToggleComponentFavoriteCommand()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ToggleComponentFavoriteCommand
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ToggleComponentFavoriteCommand
 
 // @f4 0x142bc77d0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ToggleComponentFavoriteCommand_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ToggleComponentFavoriteCommand {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ToggleComponentFavoriteCommand_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ToggleComponentFavoriteCommand()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ToggleComponentFavoriteCommand_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ToggleComponentFavoriteCommand
 
 // @f4 0x142bc77e0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ToggleComponentFavoriteCommand_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ToggleComponentFavoriteCommand {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ToggleComponentFavoriteCommand_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ToggleComponentFavoriteCommand()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ToggleComponentFavoriteCommand_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ToggleComponentFavoriteCommand

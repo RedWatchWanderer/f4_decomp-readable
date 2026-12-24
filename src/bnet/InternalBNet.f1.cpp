@@ -9,25 +9,25 @@
 
 // @f4 0x1425f9730
 namespace ns_bnet_InternalBNet_ctor {
-extern const char string_2[];               // empty string
-extern const unsigned char bnet_UserProcessorCollection_vftable[];      // UserProcessorCollection vftable (Job)
-extern const unsigned char bnet_UserProcessorCollection_vftable_2[];      // UserProcessorCollection vftable (IJobCollection)
-extern const unsigned char bnet_JobProcessorCollection_vftable[];      // JobProcessorCollection vftable (Job)
-extern const unsigned char bnet_JobProcessorCollection_vftable_2[];      // JobProcessorCollection vftable (IJobCollection)
-extern const char string_2804[];               // "User Processor thread creation failed"
+extern const char str_empty[];               // empty string
+extern const unsigned char bnet_UserProcessorCollection_vftable_Job[];      // UserProcessorCollection vftable (Job)
+extern const unsigned char bnet_UserProcessorCollection_vftable_IJobCollection[];      // UserProcessorCollection vftable (IJobCollection)
+extern const unsigned char bnet_JobProcessorCollection_vftable_Job[];      // JobProcessorCollection vftable (Job)
+extern const unsigned char bnet_JobProcessorCollection_vftable_IJobCollection[];      // JobProcessorCollection vftable (IJobCollection)
+extern const char str_User_Processor_thread_creation_failed[];               // "User Processor thread creation failed"
 extern void* (*bnet_impl_Memory_s_allocator)(unsigned __int64); // operator new
 
-void bnet_impl_detail_FixedString_Append_BSBethesdaPlatform_3(void* string, const char* text, unsigned __int64 length);
+void bnet_impl_detail_FixedString_Append_char_256_0_uint64(void* string, const char* text, unsigned __int64 length);
 unsigned __int64 bnet_impl_StringUtil_CodePointLength_char(const char* text);
-void* bnet_Thread_Create_void(void* thread);
+void* bnet_Thread_Create(void* thread);
 void bnet_Network_ctor(void* network, void* connectionInfo, void* option, void* internalErrorCB, void* terminatedCB);
 void bnet_ConnectionInfo_Server_dtor(void* element);
 void bnet_Network_PushInternalError(void* network, void* errorResult);
 void bnet_Composite_bnet_ta_ThreadSafe_ctor(void* composite);
 void bnet_Product_ctor(void* product, void* source);
-void bnet_impl_detail_FixedString_Append_9(void* string, const char* text);
-void bnet_impl_detail_FixedString_Append_12(void* string, const char* text);
-void bnet_Fingerprint_ctor_void(void* fingerprint);
+void bnet_impl_detail_FixedString_Append_char_4(void* string, const char* text);
+void bnet_impl_detail_FixedString_Append_char_65(void* string, const char* text);
+void bnet_Fingerprint_ctor_2(void* fingerprint);
 void bnet_Utilities_GenerateUUID(void* guid);
 void eh_vector_destructor_iterator(void* array, unsigned __int64 elementSize, int count, void (*destructor)(void*));
 
@@ -84,7 +84,7 @@ public:
     {
         m_buffer[0] = 0;
         Clear();
-        bnet_impl_detail_FixedString_Append_9(this, text);
+        bnet_impl_detail_FixedString_Append_char_4(this, text);
     }
 
     FixedString40() : m_length(0)
@@ -116,7 +116,7 @@ public:
     {
         m_buffer[0] = 0;
         Clear();
-        bnet_impl_detail_FixedString_Append_12(this, text);
+        bnet_impl_detail_FixedString_Append_char_65(this, text);
     }
 
     ~FixedString104();
@@ -209,7 +209,7 @@ struct ConnectionInfoArray
 };
 
 struct ServerInfoData;
-ConnectionInfoArray bnet_ConnectionInfo_ctor_bnet_ServerInfo(ServerInfoData* serverInfo);   // the server's connection list
+ConnectionInfoArray bnet_ConnectionInfo_ctor_ServerInfo(ServerInfoData* serverInfo);   // the server's connection list
 
 // src: reasoned
 class NetworkSubobject
@@ -234,8 +234,8 @@ public:
     UserProcessorCollection()
     {
         bnet_Composite_bnet_ta_ThreadSafe_ctor(this);
-        m_vftableJob = bnet_UserProcessorCollection_vftable;
-        m_vftableCollection = bnet_UserProcessorCollection_vftable_2;
+        m_vftableJob = bnet_UserProcessorCollection_vftable_Job;
+        m_vftableCollection = bnet_UserProcessorCollection_vftable_IJobCollection;
     }
 
     ~UserProcessorCollection();
@@ -254,8 +254,8 @@ public:
     JobProcessorCollection()
     {
         bnet_Composite_bnet_ta_ThreadSafe_ctor(this);
-        m_vftableJob = bnet_JobProcessorCollection_vftable;
-        m_vftableCollection = bnet_JobProcessorCollection_vftable_2;
+        m_vftableJob = bnet_JobProcessorCollection_vftable_Job;
+        m_vftableCollection = bnet_JobProcessorCollection_vftable_IJobCollection;
     }
 
     ~JobProcessorCollection();
@@ -287,7 +287,7 @@ class Fingerprint
 public:
     Fingerprint()
     {
-        bnet_Fingerprint_ctor_void(this);
+        bnet_Fingerprint_ctor_2(this);
     }
 
     ~Fingerprint();
@@ -353,7 +353,7 @@ public:
 
     void* Start()
     {
-        return bnet_Thread_Create_void(this);
+        return bnet_Thread_Create(this);
     }
 
 private:
@@ -440,7 +440,7 @@ private:
 
 InternalBNet::InternalBNet(ProductData* product, int language, ServerInfoData* serverInfo, BNetOptionValues* option,
                            void* serverOption, void* internalErrorCB, void* terminatedCB)
-    : m_network(bnet_ConnectionInfo_ctor_bnet_ServerInfo(serverInfo), option, internalErrorCB, terminatedCB)
+    : m_network(bnet_ConnectionInfo_ctor_ServerInfo(serverInfo), option, internalErrorCB, terminatedCB)
     , m_userActivationSettings(option->m_userActivationSettings)
     , m_systemActivationSettings(option->m_systemActivationSettings)
     , m_userProcessors()
@@ -448,7 +448,7 @@ InternalBNet::InternalBNet(ProductData* product, int language, ServerInfoData* s
     , m_product(product)
     , m_language(language)
     , m_jobThreadCount(option->m_jobThreadCount)
-    , m_processorName(option->m_consoleLogLength > 0 ? option->m_consoleLog : string_2)
+    , m_processorName(option->m_consoleLogLength > 0 ? option->m_consoleLog : str_empty)
     , m_hostName(product->m_nameString.m_buffer)
     , m_fingerprint()
     , m_buildNumber(0)
@@ -468,9 +468,9 @@ InternalBNet::InternalBNet(ProductData* product, int language, ServerInfoData* s
         result.m_message.m_length = 0;
         result.m_message.m_buffer[0] = 0;
 
-        unsigned __int64 length = bnet_impl_StringUtil_CodePointLength_char(string_2804);
+        unsigned __int64 length = bnet_impl_StringUtil_CodePointLength_char(str_User_Processor_thread_creation_failed);
 
-        bnet_impl_detail_FixedString_Append_BSBethesdaPlatform_3(&result.m_message, string_2804, length);
+        bnet_impl_detail_FixedString_Append_char_256_0_uint64(&result.m_message, str_User_Processor_thread_creation_failed, length);
         bnet_Network_PushInternalError(this, &result);
     }
 }

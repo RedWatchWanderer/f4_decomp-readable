@@ -1,6 +1,6 @@
 #include "hkPlanarPrelude.h"
 extern void hkgpTriangulatorBase_SparseEdgeDataPolicy_reset(void *);
-extern void *hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpMesh_4(void *);
+extern void *hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpMesh_2(void *);
 extern void *hkgpAbstractMeshDefinitions_List_allocate_hkgpMesh(void *);
 struct hkgpTriangulatorBase : hkReferencedObject {
   struct VertexBase;
@@ -43,7 +43,7 @@ class hkgpTriangulatorType : public hkgpTriangulatorBase {
     __forceinline DomainVertex *newVertex(int x, int y, unsigned constraint) {
       VertexPool *pool = m_pool;
       if (!pool || !pool->m_free)
-        pool = static_cast<VertexPool *>(hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpMesh_4(this));
+        pool = static_cast<VertexPool *>(hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpMesh_2(this));
       if (pool) {
         Item *v = pool->m_free;
         pool->m_free = static_cast<Item *>(v->m_next);

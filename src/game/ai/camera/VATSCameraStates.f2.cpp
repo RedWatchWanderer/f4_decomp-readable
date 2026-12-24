@@ -1,11 +1,11 @@
 // Functions of game/ai/camera/VATSCameraStates in the original source (src: PDB 1.10.155).
 #define HKMASKALIGN_SPECIAL_MEMBERS
-#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_VATSCameraStates
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_VATSCameraStates
 #include "f4_common.h"
 #include "Actor.h"
 #include "hkPlanarPrelude.h"
@@ -92,7 +92,7 @@ public:
   void Get1stPersonCameraPosition(NiPoint3 &);
 };
 extern Actor *pPlayer_2;
-extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_6;
+extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern unsigned BSGraphics_gState_uiBackBufferWidth, BSGraphics_gState_uiBackBufferHeight;
 extern const float RAD_TO_DEG_VATSCameraStates, fDefaultFOV_uValue_str, fVATSTargetSelectMinFOVDegrees_uValue_str;
 namespace MovementUtils {
@@ -167,7 +167,7 @@ void ModFuncLookAtRefr::Execute(StateOutput &arOutput, Data &arInput) {
     fov = fVATSTargetSelectMinFOVDegrees_uValue_str;
   arOutput.fFOV = fov;
   if (Actor_IsOnMovingObject(pPlayer_2, false)) {
-    BSTSingletonSDMBase_pinstanceS_6->Get1stPersonCameraPosition(arOutput.Translation);
+    BSTSingletonSDMBase_pinstanceS_PlayerCamera->Get1stPersonCameraPosition(arOutput.Translation);
     NiPoint3 &position = arOutput.Translation;
     position += pPlayer_2->data.Location;
   }

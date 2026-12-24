@@ -585,7 +585,7 @@ public:
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > GetCommandingActor() const;
     bool IsRunningRunOnce() const;
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > AIProcess_GetTarget() const;   // GetIdleTarget
-    TESPackage* AIProcess_GetPackageThatIsRunning_AIProcess_2() const;   // GetPackageThatIsRunning
+    TESPackage* AIProcess_GetPackageThatIsRunning_2() const;   // GetPackageThatIsRunning
     bool AIProcess_GetCommandState() const;   // GetCommandWorkShopState
     ActorPackage* GetActorPackageThatIsRunning();
     void SetCurrentPackage(TESPackage* apPackage, Actor* apActor);

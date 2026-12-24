@@ -98,14 +98,14 @@ struct Object2
     virtual void* vf8(void*, float);
 };
 
-void* Scaleform_Render_Matrix2x4_float_EncloseTransform_Scaleform_Render_Rect_float_Scaleform_Render_Rect_float(void*, void*, void*);
+void* Scaleform_Render_Matrix2x4_float_EncloseTransform(void*, void*, void*);
 
 void* Scaleform_GFx_StaticTextCharacter_GetRectBounds(Object* apArg1, void* apArg2, void* apArg3)
 {
     // /GS: the game's function checks a stack cookie at [rsp + 0x30]: a local array sits below it
     unsigned char tmp[16];
     void* result = apArg1->m90->vf8(tmp, 0.0f);
-    Scaleform_Render_Matrix2x4_float_EncloseTransform_Scaleform_Render_Rect_float_Scaleform_Render_Rect_float(apArg3, apArg2, result);
+    Scaleform_Render_Matrix2x4_float_EncloseTransform(apArg3, apArg2, result);
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_StaticTextCharacter_GetRectBounds

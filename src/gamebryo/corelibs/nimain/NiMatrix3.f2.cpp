@@ -229,7 +229,7 @@ extern float NI_HALF_PI_NiMatrix3;		// half pi
 extern float real_bf800000;		// -1
 extern float real_3f800000;		// 1
 
-float NiFastATan2_float_float(float y, float x);
+float NiFastATan2_float(float y, float x);
 
 static inline float ClampedASin(float value, float halfPi)
 {
@@ -251,16 +251,16 @@ bool NiMatrix3_ToEulerAnglesYZX(const Mat3* m, float* a, float* b, float* c)
 	{
 		if (y > -halfPi)
 		{
-			*a = -NiFastATan2_float_float(-m->m02, m->m00);
-			*c = -NiFastATan2_float_float(-m->m21, m->m11);
+			*a = -NiFastATan2_float(-m->m02, m->m00);
+			*c = -NiFastATan2_float(-m->m21, m->m11);
 			return true;
 		}
-		float r = NiFastATan2_float_float(m->m12, m->m22);
+		float r = NiFastATan2_float(m->m12, m->m22);
 		*c = 0;
 		*a = r;
 		return false;
 	}
-	float r = -NiFastATan2_float_float(m->m12, m->m22);
+	float r = -NiFastATan2_float(m->m12, m->m22);
 	*c = 0;
 	*a = r;
 	return false;

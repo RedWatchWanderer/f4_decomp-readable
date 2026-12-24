@@ -17,12 +17,12 @@ extern void BSTArray_BSScript_Variable_BSTArrayHeapAllocator_ctor(void *self, co
 // Cached error message table for the closure that captures the name and type.
 extern const void *BSScript_Internal_CachedErrorMessageImpl_lambda_19622272_vftable;
 
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 
 struct MemoryContext {
     unsigned previous;
-    explicit MemoryContext(unsigned auiContext) : previous(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContext() { etMemContextS_2 = previous; }
+    explicit MemoryContext(unsigned auiContext) : previous(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContext() { etMemContextS = previous; }
 };
 template <class T> struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, template<class> class P = BSTSmartPointerIntrusiveRefCount>

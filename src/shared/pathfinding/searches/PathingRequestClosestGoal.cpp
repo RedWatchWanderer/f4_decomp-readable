@@ -76,14 +76,14 @@ PathingRequestClosestGoal::PathingRequestClosestGoal() : closestGoalIndex(-1) {}
 // @f4 0x14078efa0
 namespace ns_PathingRequestClosestGoal_CopyTo {
 extern "C" void BSPathingRequest_CopyTo(void* self, void* other);
-extern "C" void BSTArray_CopyTo_BSTArray_BSPathingLocation_BSTArrayHeapAllocator(void* self, void* other);
+extern "C" void BSTArray_CopyTo_BSPathingLocation(void* self, void* other);
 
 extern "C" void PathingRequestClosestGoal_CopyTo(void* self, void* other)
 {
     uint8_t* rbx = reinterpret_cast<uint8_t*>(self);
     uint8_t* rdi = reinterpret_cast<uint8_t*>(other);
     BSPathingRequest_CopyTo(rbx, rdi);
-    BSTArray_CopyTo_BSTArray_BSPathingLocation_BSTArrayHeapAllocator(rbx + 0x140, rdi + 0x140);
+    BSTArray_CopyTo_BSPathingLocation(rbx + 0x140, rdi + 0x140);
     *reinterpret_cast<uint32_t*>(rdi + 0x158) = *reinterpret_cast<uint32_t*>(rbx + 0x158);
 }
 }   // namespace ns_PathingRequestClosestGoal_CopyTo
@@ -91,13 +91,13 @@ extern "C" void PathingRequestClosestGoal_CopyTo(void* self, void* other)
 // @f4 0x14078eff0
 namespace ns_PathingRequestClosestGoal_GetType {
 extern int icrc_PathingRequestClosestGoal;
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
 int PathingRequestClosestGoal_GetType()
 {
     if (icrc_PathingRequestClosestGoal == 0)
     {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&icrc_PathingRequestClosestGoal, "PathingRequestClosestGoal", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestClosestGoal, "PathingRequestClosestGoal", 0, 0);
     }
     return icrc_PathingRequestClosestGoal;
 }
@@ -106,13 +106,13 @@ int PathingRequestClosestGoal_GetType()
 // @f4 0x14078f030
 namespace ns_PathingRequestClosestGoal_GetClassType {
 extern int icrc_PathingRequestClosestGoal;
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
 int PathingRequestClosestGoal_GetClassType()
 {
     if (icrc_PathingRequestClosestGoal == 0)
     {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&icrc_PathingRequestClosestGoal, "PathingRequestClosestGoal", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestClosestGoal, "PathingRequestClosestGoal", 0, 0);
     }
     return icrc_PathingRequestClosestGoal;
 }
@@ -201,19 +201,19 @@ public:
 };
 
 void PathingRequest_Read();
-void BSPathingStream_Trait_Read_PathingRequestClosestGoal(Arg1*, void*);
+void BSPathingStream_Trait_Read_BSPathingLocation(Arg1*, void*);
 
 void PathingRequestClosestGoal_Read(Object* apThis, Arg1* apArg1)
 {
 	PathingRequest_Read();
-	BSPathingStream_Trait_Read_PathingRequestClosestGoal(apArg1, &apThis->k140);
+	BSPathingStream_Trait_Read_BSPathingLocation(apArg1, &apThis->k140);
 	apArg1->V4(&apThis->k158);
 }
 }   // namespace ns_PathingRequestClosestGoal_Read
 
 // @f4 0x14078f7a0
-namespace ns_BSTArray_ConstructItems_PathingRequestClosestGoal {
-void BSPathingLocation_ctor_BSPathingLocation(void* entry, void* context);
+namespace ns_BSTArray_ConstructItems_BSPathingLocation {
+void BSPathingLocation_ctor_2(void* entry, void* context);
 
 struct Slot
 {
@@ -230,20 +230,20 @@ struct SlotTable
     Slot* slots;
 };
 
-void BSTArray_ConstructItems_PathingRequestClosestGoal(SlotTable* table, uint32_t startIndex, uint32_t count, void* context)
+void BSTArray_ConstructItems_BSPathingLocation(SlotTable* table, uint32_t startIndex, uint32_t count, void* context)
 {
     Slot* slot = &table->slots[startIndex];
     for (uint32_t i = 0; i < count; ++i)
     {
         if (slot)
-            BSPathingLocation_ctor_BSPathingLocation(slot, context);
+            BSPathingLocation_ctor_2(slot, context);
         ++slot;
     }
 }
-}   // namespace ns_BSTArray_ConstructItems_PathingRequestClosestGoal
+}   // namespace ns_BSTArray_ConstructItems_BSPathingLocation
 
 // @f4 0x14078f800
-namespace ns_BSTArray_CopyTo_PathingRequestClosestGoal {
+namespace ns_BSTArray_CopyTo_BSPathingLocation_BSScrapArrayAllocator {
 class BSPathingLocation
 {
 public:
@@ -307,10 +307,10 @@ bool BSTArray<BSPathingLocation, BSScrapArrayAllocator>::CopyTo<BSPathingLocatio
     }
     return bResult;
 }
-}   // namespace ns_BSTArray_CopyTo_PathingRequestClosestGoal
+}   // namespace ns_BSTArray_CopyTo_BSPathingLocation_BSScrapArrayAllocator
 
 // @f4 0x14078f940
-namespace ns_BSTArray_CopyTo_PathingRequestClosestGoal_2 {
+namespace ns_BSTArray_CopyTo_BSPathingLocation {
 class BSPathingLocation
 {
 public:
@@ -374,13 +374,13 @@ bool BSTArray<BSPathingLocation, BSTArrayHeapAllocator>::CopyTo<BSPathingLocatio
     }
     return bResult;
 }
-}   // namespace ns_BSTArray_CopyTo_PathingRequestClosestGoal_2
+}   // namespace ns_BSTArray_CopyTo_BSPathingLocation
 
 // @f4 0x14078fa80
-namespace ns_BSPathingStreamWrite_Write_BSTArray_BSPathingLocation_BSTArrayHeapAllocator {
+namespace ns_BSPathingStreamWrite_Write_BSTArray_BSPathingLocation {
 extern "C" void BSPathingLocation_Write(void* elem, void* dst);
 
-uint8_t BSPathingStreamWrite_Write_BSTArray_BSPathingLocation_BSTArrayHeapAllocator(void* dst, uint8_t* arr)
+uint8_t BSPathingStreamWrite_Write_BSTArray_BSPathingLocation(void* dst, uint8_t* arr)
 {
     uint32_t count = *reinterpret_cast<uint32_t*>(arr + 0x10);
     typedef void (*ReserveFn)(void*, uint32_t);
@@ -396,14 +396,14 @@ uint8_t BSPathingStreamWrite_Write_BSTArray_BSPathingLocation_BSTArrayHeapAlloca
     }
     return 1;
 }
-}   // namespace ns_BSPathingStreamWrite_Write_BSTArray_BSPathingLocation_BSTArrayHeapAllocator
+}   // namespace ns_BSPathingStreamWrite_Write_BSTArray_BSPathingLocation
 
 // @f4 0x14078fae0
 namespace ns_AutoRegisterCreator_ctor_PathingRequestClosestGoal {
 // vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
-extern const void* const AutoRegisterFactory_vftable_106[];
-extern const void* const AutoRegisterCreator_vftable_81[];
+extern const void* const AutoRegisterFactory_vftable_PathingRequestClosestGoal[];
+extern const void* const AutoRegisterCreator_vftable_PathingRequestClosestGoal[];
 
 struct FixedString {
     const char* data;
@@ -414,24 +414,24 @@ struct FactoryManager {
     char factories[1];   // 08 (map name -> creator)
 };
 // BSTCreateFactoryManager singleton.
-FactoryManager* BSTSingletonImplicit_QInstance_QuestPathingRequest();
+FactoryManager* BSTSingletonImplicit_QInstance_BSPathingRequest();
 // Register a creator under a name.
-void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSPathingRequest(void* factories, const FixedString& name, void* const& creator);
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(void* factories, const FixedString& name, void* const& creator);
 
 // Stand-in for AutoRegisterCreator<ZeroPitchHandler, ...>.
-struct AutoRegisterCreator14078fae0 {
+struct LocalAutoRegisterCreator {
     const void* const* vftable;
 
-    AutoRegisterCreator14078fae0* AutoRegisterCreator_ctor_PathingRequestClosestGoal(const FixedString& name);
+    LocalAutoRegisterCreator* AutoRegisterCreator_ctor_PathingRequestClosestGoal(const FixedString& name);
 };
 
 // src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-AutoRegisterCreator14078fae0* AutoRegisterCreator14078fae0::AutoRegisterCreator_ctor_PathingRequestClosestGoal(const FixedString& name)
+LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_PathingRequestClosestGoal(const FixedString& name)
 {
-    vftable = AutoRegisterFactory_vftable_106;
+    vftable = AutoRegisterFactory_vftable_PathingRequestClosestGoal;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSPathingRequest(BSTSingletonImplicit_QInstance_QuestPathingRequest()->factories, name, self);
-    vftable = AutoRegisterCreator_vftable_81;
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(BSTSingletonImplicit_QInstance_BSPathingRequest()->factories, name, self);
+    vftable = AutoRegisterCreator_vftable_PathingRequestClosestGoal;
     return this;
 }
 }   // namespace ns_AutoRegisterCreator_ctor_PathingRequestClosestGoal
@@ -460,7 +460,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSPathingRequest(uint32_t& key, IBSTCreator<BSPathingRequest>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(uint32_t& key, IBSTCreator<BSPathingRequest>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -470,7 +470,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_QuestPathingRequest();
+FactoryManager* BSTSingletonImplicit_QInstance_BSPathingRequest();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -484,7 +484,7 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<PathingRequestClosestGoal, BSPathingRequest >, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<BSPathingRequest>* creator = this;
-    BSTSingletonImplicit_QInstance_QuestPathingRequest()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSPathingRequest(key, creator);
+    BSTSingletonImplicit_QInstance_BSPathingRequest()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(key, creator);
 }
 }   // namespace ns_AutoRegisterFactory_ctor_PathingRequestClosestGoal
 
@@ -496,10 +496,10 @@ public:
     struct PathBuilder;
 };
 
-char* BSTSingletonImplicit_QInstance_QuestPathingRequest_2();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* hash, unsigned int key, unsigned int seed);
+char* BSTSingletonImplicit_QInstance_IPathBuilderFactoryBase();
+void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, unsigned int seed);
 bool BSTScatterTableKernel_SetAt_QuestPathingRequest_2(char* registry, void* entries, unsigned int hash, unsigned int* key, void** factory, bool* inserted);
-void BSTScatterTableBase_Rehash_QuestPathingRequest_2(char* registry);
+void BSTScatterTableBase_Rehash_IPathBuilderFactoryBase(char* registry);
 
 // src: RTTI (AutoRegisterPathBuilderFactory<PathingRequestClosestGoal, PathingRequestClosestGoal::PathBuilder>)
 template <class Request, class Builder>
@@ -518,14 +518,14 @@ AutoRegisterPathBuilderFactory<Request, Builder>::AutoRegisterPathBuilderFactory
 {
     const unsigned int key = typeId;
     void* factory = this;
-    char* registry = BSTSingletonImplicit_QInstance_QuestPathingRequest_2() + 8;
+    char* registry = BSTSingletonImplicit_QInstance_IPathBuilderFactoryBase() + 8;
     unsigned int hashOut;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hashOut, key, 0);
+    BSCRC32_GenerateCRC_2(&hashOut, key, 0);
     const unsigned int hash = hashOut;
     bool inserted;
     while (!BSTScatterTableKernel_SetAt_QuestPathingRequest_2(registry, *(void**)(registry + 0x618), hash, &typeId, &factory, &inserted))
     {
-        BSTScatterTableBase_Rehash_QuestPathingRequest_2(registry);
+        BSTScatterTableBase_Rehash_IPathBuilderFactoryBase(registry);
     }
 }
 
@@ -534,8 +534,8 @@ template AutoRegisterPathBuilderFactory<PathingRequestClosestGoal, PathingReques
 
 // @f4 0x14078fc40
 namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestClosestGoal {
-extern const uint8_t AutoRegisterFactory_vftable_106;
-extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_4;
+extern const uint8_t AutoRegisterFactory_vftable_PathingRequestClosestGoal;
+extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequestClosestGoal;
 
 struct Factory {
     const void* vtable;
@@ -551,11 +551,11 @@ struct FactoryInstance {
     FactoryManager manager;
 };
 
-FactoryInstance* BSTSingletonImplicit_QInstance_QuestPathingRequest();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
+FactoryInstance* BSTSingletonImplicit_QInstance_BSPathingRequest();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
 bool BSTScatterTableKernel_SetAt_QuestPathingRequest(FactoryManager* manager, void* registry, uint32_t hash, uint32_t* key,
                    Factory** owner, bool* inserted);
-void BSTScatterTableBase_Rehash_QuestPathingRequest(FactoryManager* manager);
+void BSTScatterTableBase_Rehash_BSPathingRequest_64(FactoryManager* manager);
 
 // Registers the factory with the factory manager, retrying until the registration is accepted.
 Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestClosestGoal(Factory* factory, uint32_t id)
@@ -566,20 +566,20 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestClosestGoal(F
 
     owner = factory;
     uint32_t key = id;
-    factory->vtable = &AutoRegisterFactory_vftable_106;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_QuestPathingRequest()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    factory->vtable = &AutoRegisterFactory_vftable_PathingRequestClosestGoal;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
     while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->registry, bucket, &id, &owner, &inserted)) {
-        BSTScatterTableBase_Rehash_QuestPathingRequest(manager);
+        BSTScatterTableBase_Rehash_BSPathingRequest_64(manager);
     }
-    factory->vtable = &AutoRegisterSmartPtrDerivedPathingType_vftable_4;
+    factory->vtable = &AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequestClosestGoal;
     return factory;
 }
 }   // namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestClosestGoal
 
 // @f4 0x14078fd00
-namespace ns_BSScrapArray_BSFastNavmeshEdgeHandle_ctor_u_int {
+namespace ns_BSScrapArray_BSFastNavmeshEdgeHandle_ctor_PathingRequestClosestGoal {
 class ScrapHeap;
 
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -605,10 +605,10 @@ BSFastNavmeshEdgeHandleScrapArray* BSFastNavmeshEdgeHandleScrapArray::BSScrapArr
     BSTArrayBase_InitialReserve(this, functor, count, 24  /* sizeof(BSFastNavmeshEdgeHandle) */);
     return this;
 }
-}   // namespace ns_BSScrapArray_BSFastNavmeshEdgeHandle_ctor_u_int
+}   // namespace ns_BSScrapArray_BSFastNavmeshEdgeHandle_ctor_PathingRequestClosestGoal
 
 // @f4 0x14078fd70
-namespace ns_BSScrapArray_BSFastNavmeshTriLocation_ctor_u_int {
+namespace ns_BSScrapArray_BSFastNavmeshTriLocation_ctor_PathingRequestClosestGoal {
 // Not a PairOfUInt32: the PDB (PC_PDB_2019) shows BSScrapArray<BSFastNavmeshTriLocation> here. A plain pair until the real type is written.
 struct PairOfUInt32 {
     uint32_t first;
@@ -643,7 +643,7 @@ BSScrapArray::BSScrapArray(uint32_t capacity) {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
     BSTArrayBase_InitialReserve(&array, &functor, capacity, 0x20);
 }
-}   // namespace ns_BSScrapArray_BSFastNavmeshTriLocation_ctor_u_int
+}   // namespace ns_BSScrapArray_BSFastNavmeshTriLocation_ctor_PathingRequestClosestGoal
 
 // @f4 0x14078fde0
 namespace ns_BSScrapArray_BSPathingSolution_ctor {
@@ -672,8 +672,8 @@ Object* BSScrapArray_BSPathingSolution_ctor(Object* object, uint32_t count, uint
 }   // namespace ns_BSScrapArray_BSPathingSolution_ctor
 
 // @f4 0x14078fe30
-namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_ctor_u_int {
-struct BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_ctor_u_int_Array {
+namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_ctor_PathingRequestClosestGoal {
+struct BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_ctor_PathingRequestClosestGoal_Array {
     BSScrapArrayAllocator allocator;
     BSTArrayBase base;
 };
@@ -682,7 +682,7 @@ void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
 
 // Constructor: clears the scrap allocator, initialises the array base and reserves room for the requested count of 24-byte items.
-BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_ctor_u_int_Array* BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_ctor_u_int(BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_ctor_u_int_Array* array, uint32_t reserve)
+BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_ctor_PathingRequestClosestGoal_Array* BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_ctor_PathingRequestClosestGoal(BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_ctor_PathingRequestClosestGoal_Array* array, uint32_t reserve)
 {
     array->allocator.heap = 0;
     array->allocator.data = 0;
@@ -692,10 +692,10 @@ BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_ctor_u_int_Array* BSTArra
     BSTArrayBase_InitialReserve(&array->base, functor, reserve, 0x18);
     return array;
 }
-}   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_ctor_u_int
+}   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_ctor_PathingRequestClosestGoal
 
 // @f4 0x14078fea0
-namespace ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_ctor_u_int {
+namespace ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_ctor_PathingRequestClosestGoal {
 class ScrapHeap;
 
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -721,7 +721,7 @@ BSFastNavmeshTriLocationScrapBSTArray* BSFastNavmeshTriLocationScrapBSTArray::BS
     BSTArrayBase_InitialReserve(this, functor, count, 32  /* sizeof(BSFastNavmeshTriLocation) */);
     return this;
 }
-}   // namespace ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_ctor_u_int
+}   // namespace ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_ctor_PathingRequestClosestGoal
 
 // @f4 0x14078ff10
 namespace ns_BSTArray_BSPathingLocation_BSTArrayHeapAllocator_ctor {
@@ -1250,7 +1250,7 @@ namespace ns_BSTArray_BSPathingLocation_BSTArrayHeapAllocator_ConstructDefaultIt
 // BSPathingLocation (48 bytes)
 struct BSPathingLocation {
     // BSPathingLocation::BSPathingLocation  // src: modding community (Buffout 4 PDB)
-    void BSPathingLocation_ctor_void();
+    void BSPathingLocation_ctor();
 
     uint8_t bytes[48];
 };
@@ -1266,7 +1266,7 @@ void BSPathingLocationArray::ConstructDefaultItems(uint32_t start, uint32_t coun
     BSPathingLocation* item = &static_cast<BSPathingLocation*>(data)[start];
     for (uint32_t i = 0; i < count; i++) {
         if (item) {
-            item->BSPathingLocation_ctor_void();
+            item->BSPathingLocation_ctor();
         }
         ++item;
     }
@@ -1451,7 +1451,7 @@ void Array::BSTArray_BSPathingSolution_BSScrapArrayAllocator_InitialReserve(uint
 }   // namespace ns_BSTArray_BSPathingSolution_BSScrapArrayAllocator_InitialReserve
 
 // @f4 0x140790a00
-namespace ns_BSPathingStream_Trait_Read_PathingRequestClosestGoal {
+namespace ns_BSPathingStream_Trait_Read_BSPathingLocation {
 // The object that reports the entry count.  src: reasoned name
 struct CountSource {
     virtual void slot0();                     // +0x00
@@ -1477,7 +1477,7 @@ extern "C" void BSTArray_BSPathingLocation_BSTArrayHeapAllocator_SetSize(EntryAr
 extern "C" void BSPathingLocation_Read(Entry* pEntry, CountSource* pSource);
 
 // Rebuilds every entry from the source.  src: reasoned name
-bool BSPathingStream_Trait_Read_PathingRequestClosestGoal(CountSource* pSource, EntryArray* pArray)
+bool BSPathingStream_Trait_Read_BSPathingLocation(CountSource* pSource, EntryArray* pArray)
 {
     uint32_t uiCount;
     pSource->GetCount(&uiCount);
@@ -1489,7 +1489,7 @@ bool BSPathingStream_Trait_Read_PathingRequestClosestGoal(CountSource* pSource, 
 
     return true;
 }
-}   // namespace ns_BSPathingStream_Trait_Read_PathingRequestClosestGoal
+}   // namespace ns_BSPathingStream_Trait_Read_BSPathingLocation
 
 // @f4 0x140790ad0
 namespace ns_BSTArray_BSPathingLocation_BSTArrayHeapAllocator_SetAllocSize {
@@ -1585,10 +1585,10 @@ bool BSPathingLocationArray::BSTArray_BSPathingLocation_BSTArrayHeapAllocator_Se
 }   // namespace ns_BSTArray_BSPathingLocation_BSTArrayHeapAllocator_SetSize
 
 // @f4 0x140790c00
-namespace ns_BSPathingStream_Trait_Write_PathingRequestClosestGoal {
+namespace ns_BSPathingStream_Trait_Write_BSPathingLocation {
 extern "C" void BSPathingLocation_Write(void* elem, void* dst);
 
-uint8_t BSPathingStream_Trait_Write_PathingRequestClosestGoal(void* dst, uint8_t* arr)
+uint8_t BSPathingStream_Trait_Write_BSPathingLocation(void* dst, uint8_t* arr)
 {
     uint32_t count = *reinterpret_cast<uint32_t*>(arr + 16);
     typedef void (*ReserveFn)(void*, uint32_t);
@@ -1604,7 +1604,7 @@ uint8_t BSPathingStream_Trait_Write_PathingRequestClosestGoal(void* dst, uint8_t
     }
     return 1;
 }
-}   // namespace ns_BSPathingStream_Trait_Write_PathingRequestClosestGoal
+}   // namespace ns_BSPathingStream_Trait_Write_BSPathingLocation
 
 // @f4 0x142a65ea0
 namespace ns_init_DEG_15_PathingRequestClosestGoal {
@@ -1634,7 +1634,7 @@ namespace ns_init_autoRegisterPathBuilderClosestGoal {
 extern int icrc_PathingRequestClosestGoal;
 extern unsigned char autoRegisterPathBuilderClosestGoal[];
 void AutoRegisterPathBuilderFactory_ctor_PathingRequestClosestGoal(void*, int);
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 void atexit_atonexit(void (*)());
 void atexit_autoRegisterPathBuilderClosestGoal();
 
@@ -1642,7 +1642,7 @@ void init_autoRegisterPathBuilderClosestGoal()
 {
     if (icrc_PathingRequestClosestGoal == 0)
     {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&icrc_PathingRequestClosestGoal, "PathingRequestClosestGoal", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestClosestGoal, "PathingRequestClosestGoal", 0, 0);
     }
     AutoRegisterPathBuilderFactory_ctor_PathingRequestClosestGoal(autoRegisterPathBuilderClosestGoal, icrc_PathingRequestClosestGoal);
     atexit_atonexit(atexit_autoRegisterPathBuilderClosestGoal);
@@ -1654,7 +1654,7 @@ namespace ns_init_autoRegisterPathingRequestClosestGoal {
 extern int icrc_PathingRequestClosestGoal;
 extern unsigned char autoRegisterPathingRequestClosestGoal[];
 void AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestClosestGoal(void*, int);
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 void atexit_atonexit(void (*)());
 void atexit_autoRegisterPathingRequestClosestGoal();
 
@@ -1662,7 +1662,7 @@ void init_autoRegisterPathingRequestClosestGoal()
 {
     if (icrc_PathingRequestClosestGoal == 0)
     {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&icrc_PathingRequestClosestGoal, "PathingRequestClosestGoal", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestClosestGoal, "PathingRequestClosestGoal", 0, 0);
     }
     AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestClosestGoal(autoRegisterPathingRequestClosestGoal, icrc_PathingRequestClosestGoal);
     atexit_atonexit(atexit_autoRegisterPathingRequestClosestGoal);

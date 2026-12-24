@@ -41,15 +41,15 @@
 #include <cstdint>
 
 // @f4 0x141483090
-namespace ns_std_Tree_Buynode_if_nil_Nil_basic_string_char_char_traits_char_allocator_char {
+namespace ns_std_Tree_Buynode_if_nil_char {
 struct Reference { void *value; };
-void std_Tree_buy_Buynode_basic_string_char_char_traits_char_allocator_char(void *a, void *source);
+void std_Tree_buy_Buynode_char(void *a, void *source);
 
-void std_Tree_Buynode_if_nil_Nil_basic_string_char_char_traits_char_allocator_char(void *a, Reference unused, void *source)
+void std_Tree_Buynode_if_nil_char(void *a, Reference unused, void *source)
 {
-    std_Tree_buy_Buynode_basic_string_char_char_traits_char_allocator_char(a, source);
+    std_Tree_buy_Buynode_char(a, source);
 }
-}   // namespace ns_std_Tree_Buynode_if_nil_Nil_basic_string_char_char_traits_char_allocator_char
+}   // namespace ns_std_Tree_Buynode_if_nil_char
 
 // @f4 0x1414830b0
 namespace ns_std_Tree_Copy {
@@ -124,8 +124,8 @@ typedef struct {
     char  _Myval[8]; // +0x20
 } TreeNode;
 
-extern "C" void* std_Tree_buy_Buynode_jsoncpp(void* self, void* value);
-extern "C" void  std_Tree_Erase_Tree_node_pair_Json_Value_CZString_Json_Value_void(void* self, void* root);
+extern "C" void* std_Tree_buy_Buynode_pair_Json_Value_jsoncpp(void* self, void* value);
+extern "C" void  std_Tree_Erase_Json(void* self, void* root);
 
 void* std_Tree_Copy_nodes(void* self, void* rootnode, void* wherenode, char movefl)
 {
@@ -133,7 +133,7 @@ void* std_Tree_Copy_nodes(void* self, void* rootnode, void* wherenode, char move
     TreeNode* root = (TreeNode*)rootnode;
     if (root->_Isnil == 0)
     {
-        void* pnode = std_Tree_buy_Buynode_jsoncpp(self, &root->_Myval);
+        void* pnode = std_Tree_buy_Buynode_pair_Json_Value_jsoncpp(self, &root->_Myval);
         TreeNode* pn = (TreeNode*)pnode;
         pn->_Parent = wherenode;
         pn->_Color = root->_Color;
@@ -146,7 +146,7 @@ void* std_Tree_Copy_nodes(void* self, void* rootnode, void* wherenode, char move
         }
         catch (...)
         {
-            std_Tree_Erase_Tree_node_pair_Json_Value_CZString_Json_Value_void(self, newroot);
+            std_Tree_Erase_Json(self, newroot);
             throw;
         }
     }
@@ -159,17 +159,17 @@ namespace ns_std_Tree_Copy_or_move {
 struct Source { void *value; };
 struct Owner { void *slot[4]; Source source; };
 struct Handle { Owner *owner; };
-void std_Tree_buy_Buynode_jsoncpp(void *a, Source *source);
+void std_Tree_buy_Buynode_pair_Json_Value_jsoncpp(void *a, Source *source);
 
 void std_Tree_Copy_or_move(void *a, Handle handle)
 {
-    std_Tree_buy_Buynode_jsoncpp(a, &handle.owner->source);
+    std_Tree_buy_Buynode_pair_Json_Value_jsoncpp(a, &handle.owner->source);
 }
 }   // namespace ns_std_Tree_Copy_or_move
 
 // @f4 0x1414832a0
-namespace ns_std_Destroy_range_jsoncpp {
-extern "C" void operator_delete_void(void* ptr);
+namespace ns_std_Destroy_range_Json_OurReader {
+extern "C" void operator_delete_BGSAIWorldLocation(void* ptr);
 
 struct Element {
     uint64_t unk00;
@@ -186,7 +186,7 @@ struct Element {
     uint64_t unk58;
 };
 
-extern "C" void std_Destroy_range_jsoncpp(uint8_t* self, uint8_t* end)
+extern "C" void std_Destroy_range_Json_OurReader(uint8_t* self, uint8_t* end)
 {
     if (self == end) {
         return;
@@ -194,7 +194,7 @@ extern "C" void std_Destroy_range_jsoncpp(uint8_t* self, uint8_t* end)
     uint8_t* p = self + 0x28;
     do {
         if (*reinterpret_cast<uint64_t*>(p) >= 0x10) {
-            operator_delete_void(*reinterpret_cast<void**>(p - 0x18));
+            operator_delete_BGSAIWorldLocation(*reinterpret_cast<void**>(p - 0x18));
         }
         *reinterpret_cast<uint64_t*>(p) = 0xF;
         *reinterpret_cast<uint64_t*>(p - 8) = 0;
@@ -202,11 +202,11 @@ extern "C" void std_Destroy_range_jsoncpp(uint8_t* self, uint8_t* end)
         p += 0x30;
     } while (p - 0x28 != end);
 }
-}   // namespace ns_std_Destroy_range_jsoncpp
+}   // namespace ns_std_Destroy_range_Json_OurReader
 
 // @f4 0x141483300
-namespace ns_std_Destroy_range_jsoncpp_2 {
-extern "C" void operator_delete_void(void* ptr);
+namespace ns_std_Destroy_range_Json_OurReader_StructuredError_Nonscalar_ptr_iterator_tag {
+extern "C" void operator_delete_BGSAIWorldLocation(void* ptr);
 
 struct Element {
     uint64_t unk00;
@@ -223,7 +223,7 @@ struct Element {
     uint64_t unk58;
 };
 
-extern "C" void std_Destroy_range_jsoncpp_2(uint8_t* self, uint8_t* end)
+extern "C" void std_Destroy_range_Json_OurReader_StructuredError_Nonscalar_ptr_iterator_tag(uint8_t* self, uint8_t* end)
 {
     if (self == end) {
         return;
@@ -231,7 +231,7 @@ extern "C" void std_Destroy_range_jsoncpp_2(uint8_t* self, uint8_t* end)
     uint8_t* p = self + 0x28;
     do {
         if (*reinterpret_cast<uint64_t*>(p) >= 0x10) {
-            operator_delete_void(*reinterpret_cast<void**>(p - 0x18));
+            operator_delete_BGSAIWorldLocation(*reinterpret_cast<void**>(p - 0x18));
         }
         *reinterpret_cast<uint64_t*>(p) = 0xF;
         *reinterpret_cast<uint64_t*>(p - 8) = 0;
@@ -239,11 +239,11 @@ extern "C" void std_Destroy_range_jsoncpp_2(uint8_t* self, uint8_t* end)
         p += 0x30;
     } while (p - 0x28 != end);
 }
-}   // namespace ns_std_Destroy_range_jsoncpp_2
+}   // namespace ns_std_Destroy_range_Json_OurReader_StructuredError_Nonscalar_ptr_iterator_tag
 
 // @f4 0x141483360
-namespace ns_std_Destroy_range_jsoncpp_3 {
-extern "C" void operator_delete_void(void* ptr);
+namespace ns_std_Destroy_range_Json_Reader {
+extern "C" void operator_delete_BGSAIWorldLocation(void* ptr);
 
 struct Element {
     uint64_t unk00;
@@ -260,7 +260,7 @@ struct Element {
     uint64_t unk58;
 };
 
-extern "C" void std_Destroy_range_jsoncpp_3(uint8_t* self, uint8_t* end)
+extern "C" void std_Destroy_range_Json_Reader(uint8_t* self, uint8_t* end)
 {
     if (self == end) {
         return;
@@ -268,7 +268,7 @@ extern "C" void std_Destroy_range_jsoncpp_3(uint8_t* self, uint8_t* end)
     uint8_t* p = self + 0x28;
     do {
         if (*reinterpret_cast<uint64_t*>(p) >= 0x10) {
-            operator_delete_void(*reinterpret_cast<void**>(p - 0x18));
+            operator_delete_BGSAIWorldLocation(*reinterpret_cast<void**>(p - 0x18));
         }
         *reinterpret_cast<uint64_t*>(p) = 0xF;
         *reinterpret_cast<uint64_t*>(p - 8) = 0;
@@ -276,11 +276,11 @@ extern "C" void std_Destroy_range_jsoncpp_3(uint8_t* self, uint8_t* end)
         p += 0x30;
     } while (p - 0x28 != end);
 }
-}   // namespace ns_std_Destroy_range_jsoncpp_3
+}   // namespace ns_std_Destroy_range_Json_Reader
 
 // @f4 0x1414833c0
-namespace ns_std_Destroy_range_jsoncpp_4 {
-extern "C" void operator_delete_void(void* ptr);
+namespace ns_std_Destroy_range_Json_Reader_StructuredError_Nonscalar_ptr_iterator_tag {
+extern "C" void operator_delete_BGSAIWorldLocation(void* ptr);
 
 struct Element {
     uint64_t unk00;
@@ -297,7 +297,7 @@ struct Element {
     uint64_t unk58;
 };
 
-extern "C" void std_Destroy_range_jsoncpp_4(uint8_t* self, uint8_t* end)
+extern "C" void std_Destroy_range_Json_Reader_StructuredError_Nonscalar_ptr_iterator_tag(uint8_t* self, uint8_t* end)
 {
     if (self == end) {
         return;
@@ -305,7 +305,7 @@ extern "C" void std_Destroy_range_jsoncpp_4(uint8_t* self, uint8_t* end)
     uint8_t* p = self + 0x28;
     do {
         if (*reinterpret_cast<uint64_t*>(p) >= 0x10) {
-            operator_delete_void(*reinterpret_cast<void**>(p - 0x18));
+            operator_delete_BGSAIWorldLocation(*reinterpret_cast<void**>(p - 0x18));
         }
         *reinterpret_cast<uint64_t*>(p) = 0xF;
         *reinterpret_cast<uint64_t*>(p - 8) = 0;
@@ -313,10 +313,10 @@ extern "C" void std_Destroy_range_jsoncpp_4(uint8_t* self, uint8_t* end)
         p += 0x30;
     } while (p - 0x28 != end);
 }
-}   // namespace ns_std_Destroy_range_jsoncpp_4
+}   // namespace ns_std_Destroy_range_Json_Reader_StructuredError_Nonscalar_ptr_iterator_tag
 
 // @f4 0x141483420
-namespace ns_std_Destroy_range_jsoncpp_5 {
+namespace ns_std_Destroy_range_basic_string {
 void FreeDefaultAlignedAllocation(void* memory);
 
 // A std::string-like value with 16-byte inline storage.
@@ -339,15 +339,15 @@ struct InlineString {
 };
 
 // Destroys the strings in [first, last).
-void std_Destroy_range_jsoncpp_5(InlineString* first, InlineString* last) {
+void std_Destroy_range_basic_string(InlineString* first, InlineString* last) {
     for (; first != last; ++first) {
         first->~InlineString();
     }
 }
-}   // namespace ns_std_Destroy_range_jsoncpp_5
+}   // namespace ns_std_Destroy_range_basic_string
 
 // @f4 0x141483480
-namespace ns_std_Destroy_range_jsoncpp_6 {
+namespace ns_std_Destroy_range_basic_string_char_char_traits_Nonscalar_ptr_iterator_tag {
 void FreeDefaultAlignedAllocation(void* p);
 
 struct String
@@ -370,16 +370,16 @@ struct String
     }
 };
 
-void std_Destroy_range_jsoncpp_6(String* first, String* last)
+void std_Destroy_range_basic_string_char_char_traits_Nonscalar_ptr_iterator_tag(String* first, String* last)
 {
     for (; first != last; ++first)
         first->Tidy();
 }
-}   // namespace ns_std_Destroy_range_jsoncpp_6
+}   // namespace ns_std_Destroy_range_basic_string_char_char_traits_Nonscalar_ptr_iterator_tag
 
 // @f4 0x1414834e0
 namespace ns_std_Destroy_range_std_Wrap_alloc_std_allocator_Json_PathArgument_jsoncpp {
-extern "C" void operator_delete_void(void* ptr);
+extern "C" void operator_delete_BGSAIWorldLocation(void* ptr);
 
 struct Str {
     void* data;
@@ -395,7 +395,7 @@ extern "C" void std_Destroy_range_std_Wrap_alloc_std_allocator_Json_PathArgument
     }
     do {
         if (begin->capacity >= 0x10) {
-            operator_delete_void(begin->data);
+            operator_delete_BGSAIWorldLocation(begin->data);
         }
         begin->capacity = 0xF;
         begin->size = 0;
@@ -406,8 +406,8 @@ extern "C" void std_Destroy_range_std_Wrap_alloc_std_allocator_Json_PathArgument
 }   // namespace ns_std_Destroy_range_std_Wrap_alloc_std_allocator_Json_PathArgument_jsoncpp
 
 // @f4 0x141483540
-namespace ns_std_Destroy_range_std_Wrap_alloc_std_allocator_Json_PathArgument_jsoncpp_2 {
-extern "C" void operator_delete_void(void* ptr);
+namespace ns_std_Destroy_range_std_Wrap_alloc_std_allocator_Json_PathArgument_Nonscalar_ptr_iterator_tag {
+extern "C" void operator_delete_BGSAIWorldLocation(void* ptr);
 
 struct Str {
     void* data;
@@ -416,14 +416,14 @@ struct Str {
     uint64_t capacity;
 };
 
-extern "C" void std_Destroy_range_std_Wrap_alloc_std_allocator_Json_PathArgument_jsoncpp_2(Str* begin, Str* end)
+extern "C" void std_Destroy_range_std_Wrap_alloc_std_allocator_Json_PathArgument_Nonscalar_ptr_iterator_tag(Str* begin, Str* end)
 {
     if (begin == end) {
         return;
     }
     do {
         if (begin->capacity >= 0x10) {
-            operator_delete_void(begin->data);
+            operator_delete_BGSAIWorldLocation(begin->data);
         }
         begin->capacity = 0xF;
         begin->size = 0;
@@ -431,7 +431,7 @@ extern "C" void std_Destroy_range_std_Wrap_alloc_std_allocator_Json_PathArgument
         begin = reinterpret_cast<Str*>(reinterpret_cast<uint8_t*>(begin) + 0x28);
     } while (begin != end);
 }
-}   // namespace ns_std_Destroy_range_std_Wrap_alloc_std_allocator_Json_PathArgument_jsoncpp_2
+}   // namespace ns_std_Destroy_range_std_Wrap_alloc_std_allocator_Json_PathArgument_Nonscalar_ptr_iterator_tag
 
 // @f4 0x1414835a0
 namespace ns_std_Distance2 {
@@ -499,7 +499,7 @@ template void std::_Distance<ObjectIterator, unsigned __int64>(ObjectIterator _F
 }   // namespace ns_std_Distance
 
 // @f4 0x141483640
-namespace ns_std_Equal_jsoncpp {
+namespace ns_std_Equal {
 // Node of the map that backs a JSON object. Only the fields the comparison
 // touches are named; the mapped value is passed around by address.
 struct JsonMapNode {
@@ -560,7 +560,7 @@ static inline void advance(JsonMapNode*& cur)
 
 // std::_Equal over the JSON object map's key/value pairs.
 // src: PC_PDB_2019 0x141483640
-bool std_Equal_jsoncpp(TreeIter first1, TreeIter last1, TreeIter first2)
+bool std_Equal(TreeIter first1, TreeIter last1, TreeIter first2)
 {
     while (first1.ptr != last1.ptr)
     {
@@ -591,12 +591,12 @@ bool std_Equal_jsoncpp(TreeIter first1, TreeIter last1, TreeIter first2)
     }
     return true;
 }
-}   // namespace ns_std_Equal_jsoncpp
+}   // namespace ns_std_Equal
 
 // @f4 0x1414844d0
 #pragma push_macro("JSON_ASSERT_MESSAGE")
 #pragma push_macro("JSON_FAIL_MESSAGE")
-namespace ns_std_Lexicographical_compare_jsoncpp {
+namespace ns_std_Lexicographical_compare {
 void FreeDefaultAlignedAllocation(void* memory);
 
 // The engine routes the global delete through its own heap.
@@ -828,12 +828,12 @@ typedef std::_Tree_unchecked_const_iterator<
 template bool std::_Lexicographical_compare<ObjectValuesUncheckedIterator, ObjectValuesUncheckedIterator>(
     ObjectValuesUncheckedIterator _First1, ObjectValuesUncheckedIterator _Last1,
     ObjectValuesUncheckedIterator _First2, ObjectValuesUncheckedIterator _Last2);
-}   // namespace ns_std_Lexicographical_compare_jsoncpp
+}   // namespace ns_std_Lexicographical_compare
 #pragma pop_macro("JSON_ASSERT_MESSAGE")
 #pragma pop_macro("JSON_FAIL_MESSAGE")
 
 // @f4 0x141484820
-namespace ns_std_Move_jsoncpp_2 {
+namespace ns_std_Move_Deque_iterator_Deque_val_Deque_simple_types_Json_OurReader_ErrorInfo_Nonscalar_ptr_iterator_tag {
 namespace Json {
 
 // src: PC_PDB_2019 (jsoncpp)
@@ -857,11 +857,11 @@ public:
         Message& operator=(const Message& right)
         {
             if (this != &right)
-                std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(right, 0, (size_t)-1);
+                std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(right, 0, (size_t)-1);
             return *this;
         }
         // src: std::basic_string::assign(const basic_string&, size_type, size_type)
-        Message& std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(const Message& right, size_t offset, size_t count);
+        Message& std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(const Message& right, size_t offset, size_t count);
 
         char* buffer[2];
         size_t size;
@@ -882,9 +882,9 @@ public:
 class ErrorIterator : public std::_Iterator_base12 {
 public:
     // src: std::_Deque_iterator::operator*
-    Json::OurReader::ErrorInfo& std_Deque_iterator_operator_mul_jsoncpp() const;
+    Json::OurReader::ErrorInfo& std_Deque_iterator_operator_mul_OurReader() const;
 
-    Json::OurReader::ErrorInfo& operator*() const { return std_Deque_iterator_operator_mul_jsoncpp(); }
+    Json::OurReader::ErrorInfo& operator*() const { return std_Deque_iterator_operator_mul_OurReader(); }
     ErrorIterator& operator++()
     {
         ++_Myoff;
@@ -898,33 +898,33 @@ public:
 // Moves the errors of [first, last) onto dest one by one and returns the end of the copy (std::_Move for
 // deque iterators of Json::OurReader::ErrorInfo).
 // src: PC_PDB_2019 0x141484820
-ErrorIterator std_Move_jsoncpp(ErrorIterator first, ErrorIterator last, ErrorIterator dest, std::_Nonscalar_ptr_iterator_tag)
+ErrorIterator std_Move_OurReader(ErrorIterator first, ErrorIterator last, ErrorIterator dest, std::_Nonscalar_ptr_iterator_tag)
 {
     for (; first != last; ++dest, ++first)
         *dest = std::move(*first);
     return dest;
 }
-}   // namespace ns_std_Move_jsoncpp_2
+}   // namespace ns_std_Move_Deque_iterator_Deque_val_Deque_simple_types_Json_OurReader_ErrorInfo_Nonscalar_ptr_iterator_tag
 
 // @f4 0x141484a60
-namespace ns_std_Move_jsoncpp_4 {
-uint8_t * std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(uint8_t *, uint8_t *, uint64_t, uint64_t);
-uint64_t std_Deque_iterator_operator_mul_jsoncpp_2(int64_t);
+namespace ns_std_Move_Deque_iterator_Deque_val_Deque_simple_types_Json_Reader_ErrorInfo_Nonscalar_ptr_iterator_tag {
+uint8_t * std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(uint8_t *, uint8_t *, uint64_t, uint64_t);
+uint64_t std_Deque_iterator_operator_mul_Reader(int64_t);
 
-uint64_t * std_Move_jsoncpp_2(uint64_t *a1,int64_t a2,int64_t a3,int64_t *a4)
+uint64_t * std_Move_Reader(uint64_t *a1,int64_t a2,int64_t a3,int64_t *a4)
 {
     uint64_t *v1;
     uint64_t *v2;
 
     if (*(int64_t *)(a2 + 0x10) != *(int64_t *)(a3 + 0x10)) {
         do {
-            v1 = (uint64_t *)std_Deque_iterator_operator_mul_jsoncpp_2(a2);
-            v2 = (uint64_t *)std_Deque_iterator_operator_mul_jsoncpp_2((int64_t)(a4));
+            v1 = (uint64_t *)std_Deque_iterator_operator_mul_Reader(a2);
+            v2 = (uint64_t *)std_Deque_iterator_operator_mul_Reader((int64_t)(a4));
             *v2 = *v1;
             v2[1] = v1[1];
             v2[2] = v1[2];
             if ((uint8_t *)(v2 + 3) != (uint8_t *)(v1 + 3)) {
-                std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris((uint8_t *)(v2 + 3), (uint8_t *)(v1 + 3),0,0xffffffffffffffff);
+                std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string((uint8_t *)(v2 + 3), (uint8_t *)(v1 + 3),0,0xffffffffffffffff);
             }
             v2[7] = v1[7];
             a4[2] = a4[2] + 1;
@@ -947,16 +947,16 @@ uint64_t * std_Move_jsoncpp_2(uint64_t *a1,int64_t a2,int64_t a3,int64_t *a4)
     a1[2] = a4[2];
     return a1;
 }
-}   // namespace ns_std_Move_jsoncpp_4
+}   // namespace ns_std_Move_Deque_iterator_Deque_val_Deque_simple_types_Json_Reader_ErrorInfo_Nonscalar_ptr_iterator_tag
 
 // @f4 0x141484ee0
-namespace ns_std_Move_backward_jsoncpp_4 {
+namespace ns_std_Move_backward_Reader_Nonscalar_ptr_iterator_tag {
 // Task: reproduce std::_Move_backward for std::deque<Json::Reader::ErrorInfo>.
 // src: PDB 1.10.155 (std::_Move_backward<...deque<Json::Reader::ErrorInfo>...>)
 //
 // Same instantiated element/iterator types as the library text, but the loop
 // body is written out and the element fetch goes through the game's own
-// out-of-line iterator dereference (std_Deque_iterator_operator_mul_jsoncpp_2) instead of a second local
+// out-of-line iterator dereference (std_Deque_iterator_operator_mul_Reader) instead of a second local
 // instantiation of that member.
 
 
@@ -1008,77 +1008,77 @@ typedef std::deque<Json::Reader::ErrorInfo> ErrorInfoDeque;
 typedef ErrorInfoDeque::iterator ErrorInfoIterator;
 
 // src: PDB 1.10.155 (std::_Deque_iterator<...>::operator*)
-extern Json::Reader::ErrorInfo& std_Deque_iterator_operator_mul_jsoncpp_2(const ErrorInfoIterator& _Iter);
+extern Json::Reader::ErrorInfo& std_Deque_iterator_operator_mul_Reader(const ErrorInfoIterator& _Iter);
 
-ErrorInfoIterator std_Move_backward_jsoncpp(ErrorInfoIterator _First, ErrorInfoIterator _Last, ErrorInfoIterator _Dest) {
+ErrorInfoIterator std_Move_backward_Deque_iterator(ErrorInfoIterator _First, ErrorInfoIterator _Last, ErrorInfoIterator _Dest) {
     while (!(_First == _Last)) {
         --_Last;
-        Json::Reader::ErrorInfo& source = std_Deque_iterator_operator_mul_jsoncpp_2(_Last);
+        Json::Reader::ErrorInfo& source = std_Deque_iterator_operator_mul_Reader(_Last);
         --_Dest;
-        Json::Reader::ErrorInfo& target = std_Deque_iterator_operator_mul_jsoncpp_2(_Dest);
+        Json::Reader::ErrorInfo& target = std_Deque_iterator_operator_mul_Reader(_Dest);
         target = source;
     }
     return _Dest;
 }
-}   // namespace ns_std_Move_backward_jsoncpp_4
+}   // namespace ns_std_Move_backward_Reader_Nonscalar_ptr_iterator_tag
 
 // @f4 0x1414850e0
-namespace ns_std_vector_Umove_jsoncpp_2 {
+namespace ns_std_vector_Umove_OurReader {
 struct Tag
 {
 };
 
-void* std_Uninit_move_jsoncpp(void* first, void* second, void* third, Tag* tagAddress, void* extra, Tag tag);
+void* std_Uninit_move_OurReader(void* first, void* second, void* third, Tag* tagAddress, void* extra, Tag tag);
 
-// Forwards the three arguments to std_Uninit_move_jsoncpp with an empty tag object.
-void* std_vector_Umove_jsoncpp(void* self, void* first, void* second, void* third)
+// Forwards the three arguments to std_Uninit_move_OurReader with an empty tag object.
+void* std_vector_Umove_OurReader(void* self, void* first, void* second, void* third)
 {
     Tag tag;
-    return std_Uninit_move_jsoncpp(first, second, third, &tag, 0, tag);
+    return std_Uninit_move_OurReader(first, second, third, &tag, 0, tag);
 }
-}   // namespace ns_std_vector_Umove_jsoncpp_2
+}   // namespace ns_std_vector_Umove_OurReader
 
 // @f4 0x141485120
-namespace ns_std_vector_Umove_jsoncpp_3 {
+namespace ns_std_vector_Umove_Reader {
 struct Tag
 {
 };
-void std_Uninit_move_jsoncpp_2(void* apA, void* apB, void* apC, Tag* apD, void* apE, Tag aTag);
+void std_Uninit_move_Reader(void* apA, void* apB, void* apC, Tag* apD, void* apE, Tag aTag);
 
-void std_vector_Umove_jsoncpp_2(void* apThis, void* apA, void* apB, void* apC)
+void std_vector_Umove_Reader(void* apThis, void* apA, void* apB, void* apC)
 {
 	Tag kTag;
-	std_Uninit_move_jsoncpp_2(apA, apB, apC, &kTag, 0, kTag);
+	std_Uninit_move_Reader(apA, apB, apC, &kTag, 0, kTag);
 }
-}   // namespace ns_std_vector_Umove_jsoncpp_3
+}   // namespace ns_std_vector_Umove_Reader
 
 // @f4 0x141485160
-namespace ns_std_vector_Umove_jsoncpp_4 {
+namespace ns_std_vector_Umove_basic_string {
 struct Tag
 {
 };
-void std_Uninit_move_jsoncpp_3(void* apA, void* apB, void* apC, Tag* apD, void* apE, Tag aTag);
+void std_Uninit_move_basic_string(void* apA, void* apB, void* apC, Tag* apD, void* apE, Tag aTag);
 
-void std_vector_Umove_jsoncpp_3(void* apThis, void* apA, void* apB, void* apC)
+void std_vector_Umove_basic_string(void* apThis, void* apA, void* apB, void* apC)
 {
 	Tag kTag;
-	std_Uninit_move_jsoncpp_3(apA, apB, apC, &kTag, 0, kTag);
+	std_Uninit_move_basic_string(apA, apB, apC, &kTag, 0, kTag);
 }
-}   // namespace ns_std_vector_Umove_jsoncpp_4
+}   // namespace ns_std_vector_Umove_basic_string
 
 // @f4 0x1414851a0
-namespace ns_std_vector_Umove_jsoncpp_5 {
+namespace ns_std_vector_Umove_Json_PathArgument_jsoncpp_2 {
 struct Tag
 {
 };
-void std_Uninit_move_jsoncpp_4(void* apA, void* apB, void* apC, Tag* apD, void* apE, Tag aTag);
+void std_Uninit_move_PathArgument(void* apA, void* apB, void* apC, Tag* apD, void* apE, Tag aTag);
 
-void std_vector_Umove_Json_PathArgument_Json_PathArgument_Json_PathArgument(void* apThis, void* apA, void* apB, void* apC)
+void std_vector_Umove_PathArgument(void* apThis, void* apA, void* apB, void* apC)
 {
 	Tag kTag;
-	std_Uninit_move_jsoncpp_4(apA, apB, apC, &kTag, 0, kTag);
+	std_Uninit_move_PathArgument(apA, apB, apC, &kTag, 0, kTag);
 }
-}   // namespace ns_std_vector_Umove_jsoncpp_5
+}   // namespace ns_std_vector_Umove_Json_PathArgument_jsoncpp_2
 
 // @f4 0x1414851f0
 namespace ns_std_Uninit_copy_Json_Value_Json_Value {
@@ -1119,18 +1119,18 @@ void std_Uninit_def_fill_n_Json_Value_unsigned_int64_Json_Value(uint64_t* destin
 }   // namespace ns_std_Uninit_def_fill_n_Json_Value_unsigned_int64_Json_Value
 
 // @f4 0x141485310
-namespace ns_std_Uninit_def_fill_n_jsoncpp_2 {
-void std_Uninit_def_fill_n_jsoncpp_2(uint64_t* destination, uint64_t count)
+namespace ns_std_Uninit_def_fill_n_Json_OurReader {
+void std_Uninit_def_fill_n_Json_OurReader(uint64_t* destination, uint64_t count)
 {
     for (uint64_t index = 0; index < count; ++index)
     {
         destination[index] = 0;
     }
 }
-}   // namespace ns_std_Uninit_def_fill_n_jsoncpp_2
+}   // namespace ns_std_Uninit_def_fill_n_Json_OurReader
 
 // @f4 0x141485340
-namespace ns_std_Uninit_def_fill_n_jsoncpp_3 {
+namespace ns_std_Uninit_def_fill_n_Reader_int {
 namespace Json {
 namespace Reader {
 
@@ -1148,14 +1148,14 @@ public:
 }
 }
 
-void std_Wrap_alloc_destroy_GlobalFunc_2(void*, Json::Reader::ErrorInfo*);
+void std_Wrap_alloc_destroy_Json_Reader_ErrorInfo_GlobalFunc_2(void*, Json::Reader::ErrorInfo*);
 
 struct Allocator {
     void construct(Json::Reader::ErrorInfo* p) { ::new ((void*)p) Json::Reader::ErrorInfo(); }
-    void destroy(Json::Reader::ErrorInfo* p) { std_Wrap_alloc_destroy_GlobalFunc_2(this, p); }
+    void destroy(Json::Reader::ErrorInfo* p) { std_Wrap_alloc_destroy_Json_Reader_ErrorInfo_GlobalFunc_2(this, p); }
 };
 
-void std_Uninit_def_fill_n_jsoncpp_3(Json::Reader::ErrorInfo* first, int count,
+void std_Uninit_def_fill_n_Reader_int(Json::Reader::ErrorInfo* first, int count,
                    Allocator& alloc, Json::Reader::ErrorInfo*,
                    std::_Nonscalar_ptr_iterator_tag)
 {
@@ -1169,21 +1169,21 @@ void std_Uninit_def_fill_n_jsoncpp_3(Json::Reader::ErrorInfo* first, int count,
         throw;
     }
 }
-}   // namespace ns_std_Uninit_def_fill_n_jsoncpp_3
+}   // namespace ns_std_Uninit_def_fill_n_Reader_int
 
 // @f4 0x1414853a0
-namespace ns_std_Uninit_def_fill_n_jsoncpp_4 {
-void std_Uninit_def_fill_n_jsoncpp_4(uint64_t* destination, uint64_t count)
+namespace ns_std_Uninit_def_fill_n_Json_Reader {
+void std_Uninit_def_fill_n_Json_Reader(uint64_t* destination, uint64_t count)
 {
     for (uint64_t index = 0; index < count; ++index)
     {
         destination[index] = 0;
     }
 }
-}   // namespace ns_std_Uninit_def_fill_n_jsoncpp_4
+}   // namespace ns_std_Uninit_def_fill_n_Json_Reader
 
 // @f4 0x1414853d0
-namespace ns_std_Uninit_move_jsoncpp {
+namespace ns_std_Uninit_move_OurReader {
 namespace Json { namespace OurReader {
 struct StructuredError {
     unsigned __int64 a;
@@ -1196,10 +1196,10 @@ struct StructuredError {
 }}
 // src: PC_PDB_2019 0x1414853d0
 template Json::OurReader::StructuredError* std::_Uninit_move<Json::OurReader::StructuredError*, Json::OurReader::StructuredError*, std::allocator<Json::OurReader::StructuredError>, Json::OurReader::StructuredError>(Json::OurReader::StructuredError*, Json::OurReader::StructuredError*, Json::OurReader::StructuredError*, std::_Wrap_alloc<std::allocator<Json::OurReader::StructuredError> >&, Json::OurReader::StructuredError*, std::_Nonscalar_ptr_iterator_tag);
-}   // namespace ns_std_Uninit_move_jsoncpp
+}   // namespace ns_std_Uninit_move_OurReader
 
 // @f4 0x141485460
-namespace ns_std_Uninit_move_jsoncpp_2 {
+namespace ns_std_Uninit_move_Reader {
 namespace Json { namespace Reader {
 struct StructuredError {
     unsigned __int64 a;
@@ -1212,10 +1212,10 @@ struct StructuredError {
 }}
 // src: PC_PDB_2019 0x141485460
 template Json::Reader::StructuredError* std::_Uninit_move<Json::Reader::StructuredError*, Json::Reader::StructuredError*, std::allocator<Json::Reader::StructuredError>, Json::Reader::StructuredError>(Json::Reader::StructuredError*, Json::Reader::StructuredError*, Json::Reader::StructuredError*, std::_Wrap_alloc<std::allocator<Json::Reader::StructuredError> >&, Json::Reader::StructuredError*, std::_Nonscalar_ptr_iterator_tag);
-}   // namespace ns_std_Uninit_move_jsoncpp_2
+}   // namespace ns_std_Uninit_move_Reader
 
 // @f4 0x1414855b0
-namespace ns_std_Uninit_move_jsoncpp_4 {
+namespace ns_std_Uninit_move_PathArgument {
 namespace Json {
 class PathArgument {
 public:
@@ -1228,7 +1228,7 @@ public:
 }
 // src: PC_PDB_2019 0x1414855b0
 template Json::PathArgument* std::_Uninit_move<Json::PathArgument*, Json::PathArgument*, std::allocator<Json::PathArgument>, Json::PathArgument>(Json::PathArgument*, Json::PathArgument*, Json::PathArgument*, std::_Wrap_alloc<std::allocator<Json::PathArgument> >&, Json::PathArgument*, std::_Nonscalar_ptr_iterator_tag);
-}   // namespace ns_std_Uninit_move_jsoncpp_4
+}   // namespace ns_std_Uninit_move_PathArgument
 
 // @f4 0x141485640
 namespace ns_std_Uninit_move_Json_PathArgument_Json_PathArgument_Json_PathArgument {
@@ -1240,35 +1240,35 @@ uint64_t* std_Uninit_move_Json_PathArgument_Json_PathArgument_Json_PathArgument(
 }   // namespace ns_std_Uninit_move_Json_PathArgument_Json_PathArgument_Json_PathArgument
 
 // @f4 0x141485670
-namespace ns_std_Uninitialized_copy_jsoncpp {
-uint64_t* std_Uninitialized_copy_jsoncpp(uint64_t* sourceBegin, uint64_t* sourceEnd, uint64_t* destination)
+namespace ns_std_Uninitialized_copy_Value {
+uint64_t* std_Uninitialized_copy_Value(uint64_t* sourceBegin, uint64_t* sourceEnd, uint64_t* destination)
 {
     size_t count = sourceEnd - sourceBegin;
     return (uint64_t*)memmove(destination, sourceBegin, count * sizeof(uint64_t)) + count;
 }
-}   // namespace ns_std_Uninitialized_copy_jsoncpp
+}   // namespace ns_std_Uninitialized_copy_Value
 
 // @f4 0x1414856a0
-namespace ns_std_Uninitialized_copy_jsoncpp_2 {
-uint64_t* std_Uninitialized_copy_jsoncpp_2(uint64_t* sourceBegin, uint64_t* sourceEnd, uint64_t* destination)
+namespace ns_std_Uninitialized_copy_OurReader {
+uint64_t* std_Uninitialized_copy_OurReader(uint64_t* sourceBegin, uint64_t* sourceEnd, uint64_t* destination)
 {
     size_t count = sourceEnd - sourceBegin;
     return (uint64_t*)memmove(destination, sourceBegin, count * sizeof(uint64_t)) + count;
 }
-}   // namespace ns_std_Uninitialized_copy_jsoncpp_2
+}   // namespace ns_std_Uninitialized_copy_OurReader
 
 // @f4 0x1414856d0
-namespace ns_std_Uninitialized_copy_jsoncpp_3 {
-uint64_t* std_Uninitialized_copy_jsoncpp_3(uint64_t* sourceBegin, uint64_t* sourceEnd, uint64_t* destination)
+namespace ns_std_Uninitialized_copy_Reader {
+uint64_t* std_Uninitialized_copy_Reader(uint64_t* sourceBegin, uint64_t* sourceEnd, uint64_t* destination)
 {
     size_t count = sourceEnd - sourceBegin;
     return (uint64_t*)memmove(destination, sourceBegin, count * sizeof(uint64_t)) + count;
 }
-}   // namespace ns_std_Uninitialized_copy_jsoncpp_3
+}   // namespace ns_std_Uninitialized_copy_Reader
 
 // @f4 0x141485700
-namespace ns_std_Uninitialized_default_fill_n_Json_Value_u_int64_Wrap_alloc_allocator_Json_Value {
-void std_Uninitialized_default_fill_n_Json_Value_u_int64_Wrap_alloc_allocator_Json_Value(uint64_t* dest, uint64_t count)
+namespace ns_std_Uninitialized_default_fill_n_Value {
+void std_Uninitialized_default_fill_n_Value(uint64_t* dest, uint64_t count)
 {
     while (count != 0) {
         *dest = 0;
@@ -1276,137 +1276,137 @@ void std_Uninitialized_default_fill_n_Json_Value_u_int64_Wrap_alloc_allocator_Js
         --count;
     }
 }
-}   // namespace ns_std_Uninitialized_default_fill_n_Json_Value_u_int64_Wrap_alloc_allocator_Json_Value
+}   // namespace ns_std_Uninitialized_default_fill_n_Value
 
 // @f4 0x141485730
-namespace ns_std_Uninitialized_default_fill_n_jsoncpp {
-void std_Uninitialized_default_fill_n_jsoncpp(uint64_t* destination, uint64_t count)
+namespace ns_std_Uninitialized_default_fill_n_OurReader_ErrorInfo {
+void std_Uninitialized_default_fill_n_OurReader_ErrorInfo(uint64_t* destination, uint64_t count)
 {
     for (uint64_t index = 0; index < count; ++index)
     {
         destination[index] = 0;
     }
 }
-}   // namespace ns_std_Uninitialized_default_fill_n_jsoncpp
+}   // namespace ns_std_Uninitialized_default_fill_n_OurReader_ErrorInfo
 
 // @f4 0x141485760
-namespace ns_std_Uninitialized_default_fill_n_jsoncpp_2 {
-void std_Uninitialized_default_fill_n_jsoncpp_2(uint64_t* destination, uint64_t count)
+namespace ns_std_Uninitialized_default_fill_n_Reader_ErrorInfo {
+void std_Uninitialized_default_fill_n_Reader_ErrorInfo(uint64_t* destination, uint64_t count)
 {
     for (uint64_t index = 0; index < count; ++index)
     {
         destination[index] = 0;
     }
 }
-}   // namespace ns_std_Uninitialized_default_fill_n_jsoncpp_2
+}   // namespace ns_std_Uninitialized_default_fill_n_Reader_ErrorInfo
 
 // @f4 0x141485790
-namespace ns_std_Uninitialized_default_fill_n_jsoncpp_3 {
+namespace ns_std_Uninitialized_default_fill_n_OurReader_int {
 struct Tag
 {
 };
-void std_Uninit_def_fill_n_jsoncpp(void* apA, void* apB, void* apC, void* apD, Tag aTag);
+void std_Uninit_def_fill_n_OurReader_int(void* apA, void* apB, void* apC, void* apD, Tag aTag);
 
-void std_Uninitialized_default_fill_n_jsoncpp_3(void* apA, void* apB, void* apC)
+void std_Uninitialized_default_fill_n_OurReader_int(void* apA, void* apB, void* apC)
 {
 	Tag kTag;
-	std_Uninit_def_fill_n_jsoncpp(apA, apB, apC, 0, kTag);
+	std_Uninit_def_fill_n_OurReader_int(apA, apB, apC, 0, kTag);
 }
-}   // namespace ns_std_Uninitialized_default_fill_n_jsoncpp_3
+}   // namespace ns_std_Uninitialized_default_fill_n_OurReader_int
 
 // @f4 0x1414857b0
-namespace ns_std_Uninitialized_default_fill_n_jsoncpp_4 {
+namespace ns_std_Uninitialized_default_fill_n_Reader_int {
 struct Tag
 {
 };
-void std_Uninit_def_fill_n_jsoncpp_3(void* apA, void* apB, void* apC, void* apD, Tag aTag);
+void std_Uninit_def_fill_n_Reader_int(void* apA, void* apB, void* apC, void* apD, Tag aTag);
 
-void std_Uninitialized_default_fill_n_jsoncpp_4(void* apA, void* apB, void* apC)
+void std_Uninitialized_default_fill_n_Reader_int(void* apA, void* apB, void* apC)
 {
 	Tag kTag;
-	std_Uninit_def_fill_n_jsoncpp_3(apA, apB, apC, 0, kTag);
+	std_Uninit_def_fill_n_Reader_int(apA, apB, apC, 0, kTag);
 }
-}   // namespace ns_std_Uninitialized_default_fill_n_jsoncpp_4
+}   // namespace ns_std_Uninitialized_default_fill_n_Reader_int
 
 // @f4 0x1414857d0
-namespace ns_std_Uninitialized_move_jsoncpp {
-uint64_t* std_Uninitialized_move_jsoncpp(uint64_t* sourceBegin, uint64_t* sourceEnd, uint64_t* destination)
+namespace ns_std_Uninitialized_move_Json_PathArgument_jsoncpp {
+uint64_t* std_Uninitialized_move_Json_PathArgument_jsoncpp(uint64_t* sourceBegin, uint64_t* sourceEnd, uint64_t* destination)
 {
     size_t count = sourceEnd - sourceBegin;
     return (uint64_t*)memmove(destination, sourceBegin, count * sizeof(uint64_t)) + count;
 }
-}   // namespace ns_std_Uninitialized_move_jsoncpp
+}   // namespace ns_std_Uninitialized_move_Json_PathArgument_jsoncpp
 
 // @f4 0x141485800
-namespace ns_std_Uninitialized_move_jsoncpp_2 {
+namespace ns_std_Uninitialized_move_OurReader {
 struct Tag
 {
 };
-void std_Uninit_move_jsoncpp(void* apA, void* apB, void* apC, void* apD, void* apE, Tag aTag);
+void std_Uninit_move_OurReader(void* apA, void* apB, void* apC, void* apD, void* apE, Tag aTag);
 
-void std_Uninitialized_move_jsoncpp_2(void* apA, void* apB, void* apC, void* apD)
+void std_Uninitialized_move_OurReader(void* apA, void* apB, void* apC, void* apD)
 {
 	Tag kTag;
-	std_Uninit_move_jsoncpp(apA, apB, apC, apD, 0, kTag);
+	std_Uninit_move_OurReader(apA, apB, apC, apD, 0, kTag);
 }
-}   // namespace ns_std_Uninitialized_move_jsoncpp_2
+}   // namespace ns_std_Uninitialized_move_OurReader
 
 // @f4 0x141485820
-namespace ns_std_Uninitialized_move_jsoncpp_3 {
-// std_Uninitialized_move_jsoncpp_3: passes its four arguments on to std_Uninit_move_jsoncpp_2 with a null fifth argument and an empty tag object
+namespace ns_std_Uninitialized_move_Reader {
+// std_Uninitialized_move_Reader: passes its four arguments on to std_Uninit_move_Reader with a null fifth argument and an empty tag object
 // (passed by value, which is why the call is not a tail jump).
 // src: reasoned (name unknown)
 
 struct Tag {
 };
 
-void std_Uninit_move_jsoncpp_2(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, void* a_extra, Tag a_tag);
+void std_Uninit_move_Reader(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, void* a_extra, Tag a_tag);
 
-void std_Uninitialized_move_jsoncpp_3(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4)
+void std_Uninitialized_move_Reader(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4)
 {
     Tag tag;
-    std_Uninit_move_jsoncpp_2(a_arg1, a_arg2, a_arg3, a_arg4, 0, tag);
+    std_Uninit_move_Reader(a_arg1, a_arg2, a_arg3, a_arg4, 0, tag);
 }
-}   // namespace ns_std_Uninitialized_move_jsoncpp_3
+}   // namespace ns_std_Uninitialized_move_Reader
 
 // @f4 0x141485840
-namespace ns_std_Uninitialized_move_jsoncpp_4 {
-// std_Uninitialized_move_jsoncpp_4: passes its four arguments on to std_Uninit_move_jsoncpp_3 with a null fifth argument and an empty tag object
+namespace ns_std_Uninitialized_move_basic_string {
+// std_Uninitialized_move_basic_string: passes its four arguments on to std_Uninit_move_basic_string with a null fifth argument and an empty tag object
 // (passed by value, which is why the call is not a tail jump).
 // src: reasoned (name unknown)
 
 struct Tag {
 };
 
-void std_Uninit_move_jsoncpp_3(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, void* a_extra, Tag a_tag);
+void std_Uninit_move_basic_string(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, void* a_extra, Tag a_tag);
 
-void std_Uninitialized_move_jsoncpp_4(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4)
+void std_Uninitialized_move_basic_string(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4)
 {
     Tag tag;
-    std_Uninit_move_jsoncpp_3(a_arg1, a_arg2, a_arg3, a_arg4, 0, tag);
+    std_Uninit_move_basic_string(a_arg1, a_arg2, a_arg3, a_arg4, 0, tag);
 }
-}   // namespace ns_std_Uninitialized_move_jsoncpp_4
+}   // namespace ns_std_Uninitialized_move_basic_string
 
 // @f4 0x141485860
-namespace ns_std_Uninitialized_move_jsoncpp_5 {
-// std_Uninitialized_move_jsoncpp_5: passes its four arguments on to std_Uninit_move_jsoncpp_4 with a null fifth argument and an empty tag object
+namespace ns_std_Uninitialized_move_Json_PathArgument_jsoncpp_2 {
+// std_Uninitialized_move_Json_PathArgument_jsoncpp_2: passes its four arguments on to std_Uninit_move_PathArgument with a null fifth argument and an empty tag object
 // (passed by value, which is why the call is not a tail jump).
 // src: reasoned (name unknown)
 
 struct Tag {
 };
 
-void std_Uninit_move_jsoncpp_4(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, void* a_extra, Tag a_tag);
+void std_Uninit_move_PathArgument(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, void* a_extra, Tag a_tag);
 
-void std_Uninitialized_move_jsoncpp_5(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4)
+void std_Uninitialized_move_Json_PathArgument_jsoncpp_2(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4)
 {
     Tag tag;
-    std_Uninit_move_jsoncpp_4(a_arg1, a_arg2, a_arg3, a_arg4, 0, tag);
+    std_Uninit_move_PathArgument(a_arg1, a_arg2, a_arg3, a_arg4, 0, tag);
 }
-}   // namespace ns_std_Uninitialized_move_jsoncpp_5
+}   // namespace ns_std_Uninitialized_move_Json_PathArgument_jsoncpp_2
 
 // @f4 0x141485a80
-namespace ns_std_Wrap_alloc_construct_jsoncpp {
+namespace ns_std_Wrap_alloc_construct_Tree_node_pair_Json_jsoncpp {
 namespace Json
 {
     class Value
@@ -1436,14 +1436,14 @@ typedef std::pair<const Json::Value::CZString, Json::Value> JsonPair;
 
 // src: PC_PDB_2019 0x141485a80 (std::_Wrap_alloc<...>::construct).
 // Placement-constructs a JSON map node's key and value from an existing pair.
-void std_Wrap_alloc_construct_jsoncpp(void* /*this*/, JsonPair* _Ptr, JsonPair& _V0)
+void std_Wrap_alloc_construct_pair(void* /*this*/, JsonPair* _Ptr, JsonPair& _V0)
 {
     ::new ((void*)_Ptr) JsonPair(_V0);
 }
-}   // namespace ns_std_Wrap_alloc_construct_jsoncpp
+}   // namespace ns_std_Wrap_alloc_construct_Tree_node_pair_Json_jsoncpp
 
 // @f4 0x141485b20
-namespace ns_std_allocator_traits_construct_jsoncpp {
+namespace ns_std_allocator_traits_construct_Tree_node_pair_Json_jsoncpp {
 namespace Json
 {
     class Value
@@ -1473,14 +1473,14 @@ typedef std::pair<const Json::Value::CZString, Json::Value> JsonPair;
 
 // Placement-constructs a JSON map node's key and value from an existing pair.
 // src: PC_PDB_2019 0x141485b20
-void std_allocator_traits_construct_jsoncpp(void* /*allocator*/, JsonPair* _Ptr, JsonPair& _V0)
+void std_allocator_traits_construct_pair(void* /*allocator*/, JsonPair* _Ptr, JsonPair& _V0)
 {
     ::new ((void*)_Ptr) JsonPair(_V0);
 }
-}   // namespace ns_std_allocator_traits_construct_jsoncpp
+}   // namespace ns_std_allocator_traits_construct_Tree_node_pair_Json_jsoncpp
 
 // @f4 0x141485c10
-namespace ns_std_allocator_traits_construct_jsoncpp_2 {
+namespace ns_std_allocator_traits_construct_Tree_node_pair_Json_jsoncpp_2 {
 namespace Json
 {
     class Value
@@ -1522,10 +1522,10 @@ namespace std
         ::new ((void*)_Ptr) ObjectPair(_V0.first, _V0.second);
     }
 }
-}   // namespace ns_std_allocator_traits_construct_jsoncpp_2
+}   // namespace ns_std_allocator_traits_construct_Tree_node_pair_Json_jsoncpp_2
 
 // @f4 0x141485c60
-namespace ns_std_Wrap_alloc_construct_jsoncpp_3 {
+namespace ns_std_Wrap_alloc_construct_Json_OurReader_StructuredError_jsoncpp {
 struct JsonStructuredError {
     long long offset_start;   // 00
     long long offset_limit;   // 08
@@ -1534,14 +1534,14 @@ struct JsonStructuredError {
 
 // src: PC_PDB_2019 0x141485c60 (std::_Wrap_alloc<allocator<Json::OurReader::StructuredError> >::construct<Json::OurReader::StructuredError,Json::OurReader::StructuredError & __ptr64>)
 // Copy-constructs the error in place (placement new).
-void std_Wrap_alloc_construct_jsoncpp_2(void* allocator, JsonStructuredError* _Ptr, const JsonStructuredError& _V0)
+void std_Wrap_alloc_construct_Json_OurReader_StructuredError_jsoncpp(void* allocator, JsonStructuredError* _Ptr, const JsonStructuredError& _V0)
 {
     ::new ((void*)_Ptr) JsonStructuredError(_V0);
 }
-}   // namespace ns_std_Wrap_alloc_construct_jsoncpp_3
+}   // namespace ns_std_Wrap_alloc_construct_Json_OurReader_StructuredError_jsoncpp
 
 // @f4 0x141485cc0
-namespace ns_std_allocator_construct_jsoncpp_3 {
+namespace ns_std_allocator_construct_Json_OurReader_StructuredError_jsoncpp {
 struct JsonStructuredError {
     long long offset_start;   // 00
     long long offset_limit;   // 08
@@ -1554,10 +1554,10 @@ void std_allocator_construct_jsoncpp(void* allocator, JsonStructuredError* _Ptr,
 {
     ::new ((void*)_Ptr) JsonStructuredError(_V0);
 }
-}   // namespace ns_std_allocator_construct_jsoncpp_3
+}   // namespace ns_std_allocator_construct_Json_OurReader_StructuredError_jsoncpp
 
 // @f4 0x141485d20
-namespace ns_std_allocator_traits_construct_jsoncpp_3 {
+namespace ns_std_allocator_traits_construct_Json_OurReader_StructuredError_jsoncpp {
 struct JsonStructuredError {
     long long offset_start;   // 00
     long long offset_limit;   // 08
@@ -1566,14 +1566,14 @@ struct JsonStructuredError {
 
 // src: PC_PDB_2019 0x141485d20 (std::allocator_traits<allocator<Json::OurReader::StructuredError> >::construct<Json::OurReader::StructuredError,Json::OurReader::StructuredError & __ptr64>)
 // Copy-constructs the error in place (placement new).
-void std_allocator_traits_construct_jsoncpp_2(void* _Al, JsonStructuredError* _Ptr, const JsonStructuredError& _V0)
+void std_allocator_traits_construct_Json_OurReader_StructuredError_jsoncpp(void* _Al, JsonStructuredError* _Ptr, const JsonStructuredError& _V0)
 {
     ::new ((void*)_Ptr) JsonStructuredError(_V0);
 }
-}   // namespace ns_std_allocator_traits_construct_jsoncpp_3
+}   // namespace ns_std_allocator_traits_construct_Json_OurReader_StructuredError_jsoncpp
 
 // @f4 0x141485d80
-namespace ns_std_Wrap_alloc_construct_jsoncpp_4 {
+namespace ns_std_Wrap_alloc_construct_Json_OurReader_StructuredError_jsoncpp_2 {
 struct JsonStructuredError {
     long long offset_start;   // 00
     long long offset_limit;   // 08
@@ -1582,14 +1582,14 @@ struct JsonStructuredError {
 
 // src: PC_PDB_2019 0x141485d80 (std::_Wrap_alloc<allocator<Json::OurReader::StructuredError> >::construct<Json::OurReader::StructuredError,Json::OurReader::StructuredError const & __ptr64>)
 // Copy-constructs the error in place (placement new).
-void std_Wrap_alloc_construct_jsoncpp_3(void* allocator, JsonStructuredError* _Ptr, const JsonStructuredError& _V0)
+void std_Wrap_alloc_construct_Json_OurReader_StructuredError_jsoncpp_2(void* allocator, JsonStructuredError* _Ptr, const JsonStructuredError& _V0)
 {
     ::new ((void*)_Ptr) JsonStructuredError(_V0);
 }
-}   // namespace ns_std_Wrap_alloc_construct_jsoncpp_4
+}   // namespace ns_std_Wrap_alloc_construct_Json_OurReader_StructuredError_jsoncpp_2
 
 // @f4 0x141485de0
-namespace ns_std_allocator_traits_construct_jsoncpp_4 {
+namespace ns_std_allocator_traits_construct_Json_OurReader_StructuredError_jsoncpp_2 {
 struct JsonStructuredError {
     long long offset_start;   // 00
     long long offset_limit;   // 08
@@ -1598,14 +1598,14 @@ struct JsonStructuredError {
 
 // src: PC_PDB_2019 0x141485de0 (std::allocator_traits<allocator<Json::OurReader::StructuredError> >::construct<Json::OurReader::StructuredError,Json::OurReader::StructuredError const & __ptr64>)
 // Copy-constructs the error in place (placement new).
-void std_allocator_traits_construct_jsoncpp_3(void* _Al, JsonStructuredError* _Ptr, const JsonStructuredError& _V0)
+void std_allocator_traits_construct_Json_OurReader_StructuredError_jsoncpp_2(void* _Al, JsonStructuredError* _Ptr, const JsonStructuredError& _V0)
 {
     ::new ((void*)_Ptr) JsonStructuredError(_V0);
 }
-}   // namespace ns_std_allocator_traits_construct_jsoncpp_4
+}   // namespace ns_std_allocator_traits_construct_Json_OurReader_StructuredError_jsoncpp_2
 
 // @f4 0x141485e40
-namespace ns_std_Wrap_alloc_construct_jsoncpp_5 {
+namespace ns_std_Wrap_alloc_construct_Json_OurReader_StructuredError_jsoncpp_3 {
 struct JsonStructuredError {
     long long offset_start;   // 00
     long long offset_limit;   // 08
@@ -1614,14 +1614,14 @@ struct JsonStructuredError {
 
 // src: PC_PDB_2019 0x141485e40 (std::_Wrap_alloc<allocator<Json::OurReader::StructuredError> >::construct<Json::OurReader::StructuredError,Json::OurReader::StructuredError>)
 // Copy-constructs the error in place (placement new).
-void std_Wrap_alloc_construct_jsoncpp_4(void* allocator, JsonStructuredError* _Ptr, const JsonStructuredError& _V0)
+void std_Wrap_alloc_construct_Json_OurReader_StructuredError_jsoncpp_3(void* allocator, JsonStructuredError* _Ptr, const JsonStructuredError& _V0)
 {
     ::new ((void*)_Ptr) JsonStructuredError(_V0);
 }
-}   // namespace ns_std_Wrap_alloc_construct_jsoncpp_5
+}   // namespace ns_std_Wrap_alloc_construct_Json_OurReader_StructuredError_jsoncpp_3
 
 // @f4 0x141485ea0
-namespace ns_std_allocator_construct_jsoncpp_4 {
+namespace ns_std_allocator_construct_Json_OurReader_StructuredError_jsoncpp_2 {
 struct JsonStructuredError {
     long long offset_start;   // 00
     long long offset_limit;   // 08
@@ -1634,10 +1634,10 @@ void std_allocator_construct_jsoncpp_2(void* allocator, JsonStructuredError* _Pt
 {
     ::new ((void*)_Ptr) JsonStructuredError(_V0);
 }
-}   // namespace ns_std_allocator_construct_jsoncpp_4
+}   // namespace ns_std_allocator_construct_Json_OurReader_StructuredError_jsoncpp_2
 
 // @f4 0x141485f00
-namespace ns_std_allocator_traits_construct_jsoncpp_5 {
+namespace ns_std_allocator_traits_construct_Json_OurReader_StructuredError_jsoncpp_3 {
 struct JsonStructuredError {
     long long offset_start;   // 00
     long long offset_limit;   // 08
@@ -1646,14 +1646,14 @@ struct JsonStructuredError {
 
 // src: PC_PDB_2019 0x141485f00 (std::allocator_traits<allocator<Json::OurReader::StructuredError> >::construct<Json::OurReader::StructuredError,Json::OurReader::StructuredError>)
 // Copy-constructs the error in place (placement new).
-void std_allocator_traits_construct_jsoncpp_4(void* _Al, JsonStructuredError* _Ptr, const JsonStructuredError& _V0)
+void std_allocator_traits_construct_Json_OurReader_StructuredError_jsoncpp_3(void* _Al, JsonStructuredError* _Ptr, const JsonStructuredError& _V0)
 {
     ::new ((void*)_Ptr) JsonStructuredError(_V0);
 }
-}   // namespace ns_std_allocator_traits_construct_jsoncpp_5
+}   // namespace ns_std_allocator_traits_construct_Json_OurReader_StructuredError_jsoncpp_3
 
 // @f4 0x141485f60
-namespace ns_std_Wrap_alloc_construct_jsoncpp_6 {
+namespace ns_std_Wrap_alloc_construct_Json_Reader_StructuredError_jsoncpp {
 struct JsonStructuredError {
     long long offset_start;   // 00
     long long offset_limit;   // 08
@@ -1662,14 +1662,14 @@ struct JsonStructuredError {
 
 // src: PC_PDB_2019 0x141485f60 (std::_Wrap_alloc<allocator<Json::Reader::StructuredError> >::construct<Json::Reader::StructuredError,Json::Reader::StructuredError & __ptr64>)
 // Copy-constructs the error in place (placement new).
-void std_Wrap_alloc_construct_jsoncpp_5(void* allocator, JsonStructuredError* _Ptr, const JsonStructuredError& _V0)
+void std_Wrap_alloc_construct_Json_Reader_StructuredError_jsoncpp(void* allocator, JsonStructuredError* _Ptr, const JsonStructuredError& _V0)
 {
     ::new ((void*)_Ptr) JsonStructuredError(_V0);
 }
-}   // namespace ns_std_Wrap_alloc_construct_jsoncpp_6
+}   // namespace ns_std_Wrap_alloc_construct_Json_Reader_StructuredError_jsoncpp
 
 // @f4 0x141486020
-namespace ns_std_allocator_traits_construct_jsoncpp_6 {
+namespace ns_std_allocator_traits_construct_Json_Reader_StructuredError_jsoncpp {
 struct JsonStructuredError {
     long long offset_start;   // 00
     long long offset_limit;   // 08
@@ -1678,14 +1678,14 @@ struct JsonStructuredError {
 
 // src: PC_PDB_2019 0x141486020 (std::allocator_traits<allocator<Json::Reader::StructuredError> >::construct<Json::Reader::StructuredError,Json::Reader::StructuredError & __ptr64>)
 // Copy-constructs the error in place (placement new).
-void std_allocator_traits_construct_jsoncpp_5(void* _Al, JsonStructuredError* _Ptr, const JsonStructuredError& _V0)
+void std_allocator_traits_construct_Json_Reader_StructuredError_jsoncpp(void* _Al, JsonStructuredError* _Ptr, const JsonStructuredError& _V0)
 {
     ::new ((void*)_Ptr) JsonStructuredError(_V0);
 }
-}   // namespace ns_std_allocator_traits_construct_jsoncpp_6
+}   // namespace ns_std_allocator_traits_construct_Json_Reader_StructuredError_jsoncpp
 
 // @f4 0x141486080
-namespace ns_std_Wrap_alloc_construct_jsoncpp_7 {
+namespace ns_std_Wrap_alloc_construct_Json_Reader_StructuredError_jsoncpp_2 {
 struct JsonStructuredError {
     long long offset_start;   // 00
     long long offset_limit;   // 08
@@ -1694,14 +1694,14 @@ struct JsonStructuredError {
 
 // src: PC_PDB_2019 0x141486080 (std::_Wrap_alloc<allocator<Json::Reader::StructuredError> >::construct<Json::Reader::StructuredError,Json::Reader::StructuredError const & __ptr64>)
 // Copy-constructs the error in place (placement new).
-void std_Wrap_alloc_construct_jsoncpp_6(void* allocator, JsonStructuredError* _Ptr, const JsonStructuredError& _V0)
+void std_Wrap_alloc_construct_Json_Reader_StructuredError_jsoncpp_2(void* allocator, JsonStructuredError* _Ptr, const JsonStructuredError& _V0)
 {
     ::new ((void*)_Ptr) JsonStructuredError(_V0);
 }
-}   // namespace ns_std_Wrap_alloc_construct_jsoncpp_7
+}   // namespace ns_std_Wrap_alloc_construct_Json_Reader_StructuredError_jsoncpp_2
 
 // @f4 0x141486200
-namespace ns_std_allocator_traits_construct_jsoncpp_8 {
+namespace ns_std_allocator_traits_construct_Json_Reader_StructuredError_jsoncpp_3 {
 struct JsonStructuredError {
     long long offset_start;   // 00
     long long offset_limit;   // 08
@@ -1710,34 +1710,34 @@ struct JsonStructuredError {
 
 // src: PC_PDB_2019 0x141486200 (std::allocator_traits<allocator<Json::Reader::StructuredError> >::construct<Json::Reader::StructuredError,Json::Reader::StructuredError>)
 // Copy-constructs the error in place (placement new).
-void std_allocator_traits_construct_jsoncpp_6(void* _Al, JsonStructuredError* _Ptr, const JsonStructuredError& _V0)
+void std_allocator_traits_construct_Json_Reader_StructuredError_jsoncpp_2(void* _Al, JsonStructuredError* _Ptr, const JsonStructuredError& _V0)
 {
     ::new ((void*)_Ptr) JsonStructuredError(_V0);
 }
-}   // namespace ns_std_allocator_traits_construct_jsoncpp_8
+}   // namespace ns_std_allocator_traits_construct_Json_Reader_StructuredError_jsoncpp_3
 
 // @f4 0x141486360
-namespace ns_std_allocator_traits_construct_jsoncpp_9 {
+namespace ns_std_allocator_traits_construct_basic_string_char_char_traits_jsoncpp {
 // src: PC_PDB_2019 0x141486360 (std::allocator_traits<std::allocator<std::string> >::construct<std::string, std::string&>)
 // Copy-constructs a string in place (placement new).
-void std_allocator_traits_construct_jsoncpp_7(void* _Al, std::string* _Ptr, std::string& _V0)
+void std_allocator_traits_construct_basic_string_char_traits(void* _Al, std::string* _Ptr, std::string& _V0)
 {
     ::new ((void*)_Ptr) std::string(_V0);
 }
-}   // namespace ns_std_allocator_traits_construct_jsoncpp_9
+}   // namespace ns_std_allocator_traits_construct_basic_string_char_char_traits_jsoncpp
 
 // @f4 0x1414863b0
-namespace ns_std_Wrap_alloc_construct_jsoncpp_10 {
+namespace ns_std_Wrap_alloc_construct_basic_string_char_char_traits_jsoncpp_2 {
 // src: PC_PDB_2019 0x1414863b0 (std::_Wrap_alloc<std::allocator<std::string> >::construct<std::string, std::string const&>)
 // Copy-constructs a string in place (placement new).
-void std_Wrap_alloc_construct_jsoncpp_7(void* allocator, std::string* _Ptr, const std::string& _V0)
+void std_Wrap_alloc_construct_basic_string_char_traits(void* allocator, std::string* _Ptr, const std::string& _V0)
 {
     ::new ((void*)_Ptr) std::string(_V0);
 }
-}   // namespace ns_std_Wrap_alloc_construct_jsoncpp_10
+}   // namespace ns_std_Wrap_alloc_construct_basic_string_char_char_traits_jsoncpp_2
 
 // @f4 0x141486450
-namespace ns_std_Wrap_alloc_construct_jsoncpp_11 {
+namespace ns_std_Wrap_alloc_construct_Tree_node_basic_string {
 struct StringBuffer {
     union {
         char buf[16];
@@ -1772,10 +1772,10 @@ void StringAllocator::Construct(StringBuffer* dst, StringBuffer* src)
         src->buf[0] = 0;
     }
 }
-}   // namespace ns_std_Wrap_alloc_construct_jsoncpp_11
+}   // namespace ns_std_Wrap_alloc_construct_Tree_node_basic_string
 
 // @f4 0x1414864e0
-namespace ns_std_Wrap_alloc_construct_jsoncpp_12 {
+namespace ns_std_Wrap_alloc_construct_basic_string_char_char_traits_jsoncpp_3 {
 struct StringBuffer {
     union {
         char buf[16];
@@ -1810,10 +1810,10 @@ void StringAllocator::Construct(StringBuffer* dst, StringBuffer* src)
         src->buf[0] = 0;
     }
 }
-}   // namespace ns_std_Wrap_alloc_construct_jsoncpp_12
+}   // namespace ns_std_Wrap_alloc_construct_basic_string_char_char_traits_jsoncpp_3
 
 // @f4 0x141486570
-namespace ns_std_allocator_construct_jsoncpp_8 {
+namespace ns_std_allocator_construct_Tree_node_basic_string {
 struct StringBuffer {
     union {
         char buf[16];
@@ -1848,10 +1848,10 @@ void StringAllocator::Construct(StringBuffer* dst, StringBuffer* src)
         src->buf[0] = 0;
     }
 }
-}   // namespace ns_std_allocator_construct_jsoncpp_8
+}   // namespace ns_std_allocator_construct_Tree_node_basic_string
 
 // @f4 0x141486600
-namespace ns_std_allocator_construct_jsoncpp_9 {
+namespace ns_std_allocator_construct_basic_string_char_char_traits_jsoncpp_2 {
 struct StringBuffer {
     union {
         char buf[16];
@@ -1886,10 +1886,10 @@ void StringAllocator::Construct(StringBuffer* dst, StringBuffer* src)
         src->buf[0] = 0;
     }
 }
-}   // namespace ns_std_allocator_construct_jsoncpp_9
+}   // namespace ns_std_allocator_construct_basic_string_char_char_traits_jsoncpp_2
 
 // @f4 0x141486690
-namespace ns_std_allocator_traits_construct_jsoncpp_11 {
+namespace ns_std_allocator_traits_construct_Tree_node_basic_string {
 struct StringBuffer {
     union {
         char buf[16];
@@ -1924,10 +1924,10 @@ void StringAllocator::Construct(StringBuffer* dst, StringBuffer* src)
         src->buf[0] = 0;
     }
 }
-}   // namespace ns_std_allocator_traits_construct_jsoncpp_11
+}   // namespace ns_std_allocator_traits_construct_Tree_node_basic_string
 
 // @f4 0x141486720
-namespace ns_std_allocator_traits_construct_jsoncpp_12 {
+namespace ns_std_allocator_traits_construct_basic_string_char_char_traits_jsoncpp_3 {
 struct StringBuffer {
     union {
         char buf[16];
@@ -1962,10 +1962,10 @@ void StringAllocator::Construct(StringBuffer* dst, StringBuffer* src)
         src->buf[0] = 0;
     }
 }
-}   // namespace ns_std_allocator_traits_construct_jsoncpp_12
+}   // namespace ns_std_allocator_traits_construct_basic_string_char_char_traits_jsoncpp_3
 
 // @f4 0x1414867d0
-namespace ns_std_Wrap_alloc_construct_Json_OurReader_ErrorInfo_Json_OurReader_ErrorInfo {
+namespace ns_std_Wrap_alloc_construct_OurReader_ErrorInfo {
 // src: PC_PDB_2019 0x1414867d0
 
 namespace Json { namespace OurReader {
@@ -1974,13 +1974,13 @@ class ErrorInfo { public: ErrorInfo(const ErrorInfo& other); };
 
 typedef Json::OurReader::ErrorInfo ErrorInfo;
 
-void std_Wrap_alloc_construct_Json_OurReader_ErrorInfo_Json_OurReader_ErrorInfo(std::allocator<ErrorInfo>& alloc, ErrorInfo* dest, const ErrorInfo& src) {
+void std_Wrap_alloc_construct_OurReader_ErrorInfo(std::allocator<ErrorInfo>& alloc, ErrorInfo* dest, const ErrorInfo& src) {
     std::allocator_traits<std::allocator<ErrorInfo> >::construct<ErrorInfo, const ErrorInfo&>(alloc, dest, src);
 }
-}   // namespace ns_std_Wrap_alloc_construct_Json_OurReader_ErrorInfo_Json_OurReader_ErrorInfo
+}   // namespace ns_std_Wrap_alloc_construct_OurReader_ErrorInfo
 
 // @f4 0x141486800
-namespace ns_std_allocator_traits_construct_jsoncpp_13 {
+namespace ns_std_allocator_traits_construct_OurReader_ErrorInfo {
 // src: PC_PDB_2019 0x141486800
 
 namespace Json { namespace OurReader {
@@ -1989,13 +1989,13 @@ class ErrorInfo { public: ErrorInfo(const ErrorInfo& other); };
 
 typedef Json::OurReader::ErrorInfo ErrorInfo;
 
-void std_allocator_traits_construct_jsoncpp_8(std::allocator<ErrorInfo>& alloc, ErrorInfo* dest, const ErrorInfo& src) {
+void std_allocator_traits_construct_OurReader_ErrorInfo(std::allocator<ErrorInfo>& alloc, ErrorInfo* dest, const ErrorInfo& src) {
     std::allocator_traits<std::allocator<ErrorInfo> >::construct<ErrorInfo, const ErrorInfo&>(alloc, dest, src);
 }
-}   // namespace ns_std_allocator_traits_construct_jsoncpp_13
+}   // namespace ns_std_allocator_traits_construct_OurReader_ErrorInfo
 
 // @f4 0x141486850
-namespace ns_std_Wrap_alloc_construct_Json_Reader_ErrorInfo_Json_Reader_ErrorInfo {
+namespace ns_std_Wrap_alloc_construct_Reader_ErrorInfo {
 // src: PC_PDB_2019 0x141486850
 
 namespace Json { namespace Reader {
@@ -2004,13 +2004,13 @@ class ErrorInfo { public: ErrorInfo(const ErrorInfo& other); };
 
 typedef Json::Reader::ErrorInfo ErrorInfo;
 
-void std_Wrap_alloc_construct_Json_Reader_ErrorInfo_Json_Reader_ErrorInfo(std::allocator<ErrorInfo>& alloc, ErrorInfo* dest, const ErrorInfo& src) {
+void std_Wrap_alloc_construct_Reader_ErrorInfo(std::allocator<ErrorInfo>& alloc, ErrorInfo* dest, const ErrorInfo& src) {
     std::allocator_traits<std::allocator<ErrorInfo> >::construct<ErrorInfo, const ErrorInfo&>(alloc, dest, src);
 }
-}   // namespace ns_std_Wrap_alloc_construct_Json_Reader_ErrorInfo_Json_Reader_ErrorInfo
+}   // namespace ns_std_Wrap_alloc_construct_Reader_ErrorInfo
 
 // @f4 0x141486880
-namespace ns_std_allocator_traits_construct_jsoncpp_14 {
+namespace ns_std_allocator_traits_construct_Reader_ErrorInfo {
 // src: PC_PDB_2019 0x141486880
 
 namespace Json { namespace Reader {
@@ -2019,13 +2019,13 @@ class ErrorInfo { public: ErrorInfo(const ErrorInfo& other); };
 
 typedef Json::Reader::ErrorInfo ErrorInfo;
 
-void std_allocator_traits_construct_jsoncpp_9(std::allocator<ErrorInfo>& alloc, ErrorInfo* dest, const ErrorInfo& src) {
+void std_allocator_traits_construct_Reader_ErrorInfo(std::allocator<ErrorInfo>& alloc, ErrorInfo* dest, const ErrorInfo& src) {
     std::allocator_traits<std::allocator<ErrorInfo> >::construct<ErrorInfo, const ErrorInfo&>(alloc, dest, src);
 }
-}   // namespace ns_std_allocator_traits_construct_jsoncpp_14
+}   // namespace ns_std_allocator_traits_construct_Reader_ErrorInfo
 
 // @f4 0x141486cc0
-namespace ns_std_Wrap_alloc_destroy_pair_Json_Value_CZString_Json_Value {
+namespace ns_std_Wrap_alloc_destroy_Value {
 namespace Json {
 class Value {
 public:
@@ -2040,15 +2040,15 @@ public:
 }
 typedef std::pair<const Json::Value::CZString, Json::Value> JP;
 // src: PC_PDB_2019 0x141486cc0
-void std_Wrap_alloc_destroy_pair_Json_Value_CZString_Json_Value(void* al, JP* p)
+void std_Wrap_alloc_destroy_Value(void* al, JP* p)
 {
     (void)al;
     p->~JP();
 }
-}   // namespace ns_std_Wrap_alloc_destroy_pair_Json_Value_CZString_Json_Value
+}   // namespace ns_std_Wrap_alloc_destroy_Value
 
 // @f4 0x141486d10
-namespace ns_std_allocator_destroy_pair_Json_Value_CZString_Json_Value {
+namespace ns_std_allocator_destroy_Value {
 namespace Json {
 class Value {
 public:
@@ -2063,15 +2063,15 @@ public:
 }
 typedef std::pair<const Json::Value::CZString, Json::Value> JP;
 // src: PC_PDB_2019 0x141486d10
-void std_allocator_destroy_pair_Json_Value_CZString_Json_Value(void* al, JP* p)
+void std_allocator_destroy_Value(void* al, JP* p)
 {
     (void)al;
     p->~JP();
 }
-}   // namespace ns_std_allocator_destroy_pair_Json_Value_CZString_Json_Value
+}   // namespace ns_std_allocator_destroy_Value
 
 // @f4 0x141486d60
-namespace ns_std_allocator_traits_destroy_jsoncpp {
+namespace ns_std_allocator_traits_destroy_Value {
 namespace Json {
 class Value {
 public:
@@ -2086,16 +2086,16 @@ public:
 }
 typedef std::pair<const Json::Value::CZString, Json::Value> JP;
 // src: PC_PDB_2019 0x141486d60
-void std_allocator_traits_destroy_jsoncpp(void* al, JP* p)
+void std_allocator_traits_destroy_Value(void* al, JP* p)
 {
     (void)al;
     p->~JP();
 }
-}   // namespace ns_std_allocator_traits_destroy_jsoncpp
+}   // namespace ns_std_allocator_traits_destroy_Value
 
 // @f4 0x141486db0
-namespace ns_std_Wrap_alloc_destroy_Json_OurReader_StructuredError {
-extern "C" void operator_delete_void(void* ptr);
+namespace ns_std_Wrap_alloc_destroy_OurReader_StructuredError {
+extern "C" void operator_delete_BGSAIWorldLocation(void* ptr);
 
 struct String {
     uint64_t unk00;
@@ -2106,19 +2106,19 @@ struct String {
     uint64_t capacity;
 };
 
-extern "C" void std_Wrap_alloc_destroy_Json_OurReader_StructuredError(void* unused, String* self)
+extern "C" void std_Wrap_alloc_destroy_OurReader(void* unused, String* self)
 {
     if (self->capacity >= 0x10) {
-        operator_delete_void(self->data);
+        operator_delete_BGSAIWorldLocation(self->data);
     }
     self->capacity = 0xF;
     self->size = 0;
     *reinterpret_cast<char*>(&self->data) = 0;
 }
-}   // namespace ns_std_Wrap_alloc_destroy_Json_OurReader_StructuredError
+}   // namespace ns_std_Wrap_alloc_destroy_OurReader_StructuredError
 
 // @f4 0x141486df0
-namespace ns_std_allocator_destroy_Json_OurReader_StructuredError {
+namespace ns_std_allocator_destroy_OurReader {
 extern void FreeDefaultAlignedAllocation(void*);
 
 // src: REASONED frees heap-backed string storage and restores the inline empty-string state.
@@ -2130,11 +2130,11 @@ void ClearInlineStringAt10(void*, uintptr_t* fields) {
     fields[4] = 0;
     reinterpret_cast<char*>(fields)[0x10] = 0;
 }
-}   // namespace ns_std_allocator_destroy_Json_OurReader_StructuredError
+}   // namespace ns_std_allocator_destroy_OurReader
 
 // @f4 0x141486e30
-namespace ns_std_allocator_traits_destroy_jsoncpp_2 {
-extern "C" void operator_delete_void(void* ptr);
+namespace ns_std_allocator_traits_destroy_OurReader_StructuredError {
+extern "C" void operator_delete_BGSAIWorldLocation(void* ptr);
 
 struct String {
     uint64_t unk00;
@@ -2145,20 +2145,20 @@ struct String {
     uint64_t capacity;
 };
 
-extern "C" void std_allocator_traits_destroy_jsoncpp_2(void* unused, String* self)
+extern "C" void std_allocator_traits_destroy_OurReader(void* unused, String* self)
 {
     if (self->capacity >= 0x10) {
-        operator_delete_void(self->data);
+        operator_delete_BGSAIWorldLocation(self->data);
     }
     self->capacity = 0xF;
     self->size = 0;
     *reinterpret_cast<char*>(&self->data) = 0;
 }
-}   // namespace ns_std_allocator_traits_destroy_jsoncpp_2
+}   // namespace ns_std_allocator_traits_destroy_OurReader_StructuredError
 
 // @f4 0x141486e70
-namespace ns_std_Wrap_alloc_destroy_Json_Reader_StructuredError {
-extern "C" void operator_delete_void(void* ptr);
+namespace ns_std_Wrap_alloc_destroy_Reader_StructuredError {
+extern "C" void operator_delete_BGSAIWorldLocation(void* ptr);
 
 struct String {
     uint64_t unk00;
@@ -2169,20 +2169,20 @@ struct String {
     uint64_t capacity;
 };
 
-extern "C" void std_Wrap_alloc_destroy_Json_Reader_StructuredError(void* unused, String* self)
+extern "C" void std_Wrap_alloc_destroy_Reader_StructuredError(void* unused, String* self)
 {
     if (self->capacity >= 0x10) {
-        operator_delete_void(self->data);
+        operator_delete_BGSAIWorldLocation(self->data);
     }
     self->capacity = 0xF;
     self->size = 0;
     *reinterpret_cast<char*>(&self->data) = 0;
 }
-}   // namespace ns_std_Wrap_alloc_destroy_Json_Reader_StructuredError
+}   // namespace ns_std_Wrap_alloc_destroy_Reader_StructuredError
 
 // @f4 0x141486eb0
-namespace ns_std_allocator_destroy_Json_Reader_StructuredError {
-extern "C" void operator_delete_void(void* ptr);
+namespace ns_std_allocator_destroy_Reader {
+extern "C" void operator_delete_BGSAIWorldLocation(void* ptr);
 
 struct String {
     uint64_t unk00;
@@ -2193,20 +2193,20 @@ struct String {
     uint64_t capacity;
 };
 
-extern "C" void std_allocator_destroy_Json_Reader_StructuredError(void* unused, String* self)
+extern "C" void std_allocator_destroy_Reader(void* unused, String* self)
 {
     if (self->capacity >= 0x10) {
-        operator_delete_void(self->data);
+        operator_delete_BGSAIWorldLocation(self->data);
     }
     self->capacity = 0xF;
     self->size = 0;
     *reinterpret_cast<char*>(&self->data) = 0;
 }
-}   // namespace ns_std_allocator_destroy_Json_Reader_StructuredError
+}   // namespace ns_std_allocator_destroy_Reader
 
 // @f4 0x141486ef0
-namespace ns_std_allocator_traits_destroy_jsoncpp_3 {
-extern "C" void operator_delete_void(void* ptr);
+namespace ns_std_allocator_traits_destroy_Reader_StructuredError {
+extern "C" void operator_delete_BGSAIWorldLocation(void* ptr);
 
 struct String {
     uint64_t unk00;
@@ -2217,19 +2217,19 @@ struct String {
     uint64_t capacity;
 };
 
-extern "C" void std_allocator_traits_destroy_jsoncpp_3(void* unused, String* self)
+extern "C" void std_allocator_traits_destroy_Reader_StructuredError(void* unused, String* self)
 {
     if (self->capacity >= 0x10) {
-        operator_delete_void(self->data);
+        operator_delete_BGSAIWorldLocation(self->data);
     }
     self->capacity = 0xF;
     self->size = 0;
     *reinterpret_cast<char*>(&self->data) = 0;
 }
-}   // namespace ns_std_allocator_traits_destroy_jsoncpp_3
+}   // namespace ns_std_allocator_traits_destroy_Reader_StructuredError
 
 // @f4 0x141486f30
-namespace ns_std_Wrap_alloc_destroy_jsoncpp {
+namespace ns_std_Wrap_alloc_destroy_Tree_node_basic_string_char_traits {
 void FreeDefaultAlignedAllocation(void* apMemory);
 struct String
 {
@@ -2239,7 +2239,7 @@ struct String
 	unsigned __int64 uiReserved;
 };
 
-void std_Wrap_alloc_destroy_jsoncpp(void* apThis, String* apString)
+void std_Wrap_alloc_destroy_Tree_node_basic_string_char_traits(void* apThis, String* apString)
 {
 	if (apString->uiReserved >= 0x10)
 		FreeDefaultAlignedAllocation(apString->pData);
@@ -2247,10 +2247,10 @@ void std_Wrap_alloc_destroy_jsoncpp(void* apThis, String* apString)
 	apString->uiSize = 0;
 	*reinterpret_cast<char*>(apString) = 0;
 }
-}   // namespace ns_std_Wrap_alloc_destroy_jsoncpp
+}   // namespace ns_std_Wrap_alloc_destroy_Tree_node_basic_string_char_traits
 
 // @f4 0x141486f70
-namespace ns_std_Wrap_alloc_destroy_jsoncpp_2 {
+namespace ns_std_Wrap_alloc_destroy_basic_string_char_char_traits {
 void FreeDefaultAlignedAllocation(void* apMemory);
 struct String
 {
@@ -2260,7 +2260,7 @@ struct String
 	unsigned __int64 uiReserved;
 };
 
-void std_Wrap_alloc_destroy_jsoncpp_2(void* apThis, String* apString)
+void std_Wrap_alloc_destroy_basic_string_char_char_traits(void* apThis, String* apString)
 {
 	if (apString->uiReserved >= 0x10)
 		FreeDefaultAlignedAllocation(apString->pData);
@@ -2268,10 +2268,10 @@ void std_Wrap_alloc_destroy_jsoncpp_2(void* apThis, String* apString)
 	apString->uiSize = 0;
 	*reinterpret_cast<char*>(apString) = 0;
 }
-}   // namespace ns_std_Wrap_alloc_destroy_jsoncpp_2
+}   // namespace ns_std_Wrap_alloc_destroy_basic_string_char_char_traits
 
 // @f4 0x141486fb0
-namespace ns_std_allocator_destroy_jsoncpp {
+namespace ns_std_allocator_destroy_Tree_node_basic_string_char_char_traits {
 void FreeDefaultAlignedAllocation(void* apMemory);
 struct String
 {
@@ -2281,7 +2281,7 @@ struct String
 	unsigned __int64 uiReserved;
 };
 
-void std_allocator_destroy_jsoncpp(void* apThis, String* apString)
+void std_allocator_destroy_Tree_node_basic_string_char_char_traits(void* apThis, String* apString)
 {
 	if (apString->uiReserved >= 0x10)
 		FreeDefaultAlignedAllocation(apString->pData);
@@ -2289,10 +2289,10 @@ void std_allocator_destroy_jsoncpp(void* apThis, String* apString)
 	apString->uiSize = 0;
 	*reinterpret_cast<char*>(apString) = 0;
 }
-}   // namespace ns_std_allocator_destroy_jsoncpp
+}   // namespace ns_std_allocator_destroy_Tree_node_basic_string_char_char_traits
 
 // @f4 0x141486ff0
-namespace ns_std_allocator_destroy_jsoncpp_2 {
+namespace ns_std_allocator_destroy_basic_string {
 void FreeDefaultAlignedAllocation(void* apMemory);
 struct String
 {
@@ -2302,7 +2302,7 @@ struct String
 	unsigned __int64 uiReserved;
 };
 
-void std_allocator_destroy_jsoncpp_2(void* apThis, String* apString)
+void std_allocator_destroy_basic_string(void* apThis, String* apString)
 {
 	if (apString->uiReserved >= 0x10)
 		FreeDefaultAlignedAllocation(apString->pData);
@@ -2310,10 +2310,10 @@ void std_allocator_destroy_jsoncpp_2(void* apThis, String* apString)
 	apString->uiSize = 0;
 	*reinterpret_cast<char*>(apString) = 0;
 }
-}   // namespace ns_std_allocator_destroy_jsoncpp_2
+}   // namespace ns_std_allocator_destroy_basic_string
 
 // @f4 0x141487030
-namespace ns_std_allocator_traits_destroy_jsoncpp_4 {
+namespace ns_std_allocator_traits_destroy_Tree_node_basic_string_char_traits {
 void FreeDefaultAlignedAllocation(void* apMemory);
 struct String
 {
@@ -2323,7 +2323,7 @@ struct String
 	unsigned __int64 uiReserved;
 };
 
-void std_allocator_traits_destroy_jsoncpp_4(void* apThis, String* apString)
+void std_allocator_traits_destroy_Tree_node_basic_string_char_traits(void* apThis, String* apString)
 {
 	if (apString->uiReserved >= 0x10)
 		FreeDefaultAlignedAllocation(apString->pData);
@@ -2331,10 +2331,10 @@ void std_allocator_traits_destroy_jsoncpp_4(void* apThis, String* apString)
 	apString->uiSize = 0;
 	*reinterpret_cast<char*>(apString) = 0;
 }
-}   // namespace ns_std_allocator_traits_destroy_jsoncpp_4
+}   // namespace ns_std_allocator_traits_destroy_Tree_node_basic_string_char_traits
 
 // @f4 0x141487070
-namespace ns_std_allocator_traits_destroy_jsoncpp_5 {
+namespace ns_std_allocator_traits_destroy_basic_string_char_char_traits {
 void FreeDefaultAlignedAllocation(void* apMemory);
 struct String
 {
@@ -2344,7 +2344,7 @@ struct String
 	unsigned __int64 uiReserved;
 };
 
-void std_allocator_traits_destroy_jsoncpp_5(void* apThis, String* apString)
+void std_allocator_traits_destroy_basic_string_char_char_traits(void* apThis, String* apString)
 {
 	if (apString->uiReserved >= 0x10)
 		FreeDefaultAlignedAllocation(apString->pData);
@@ -2352,10 +2352,10 @@ void std_allocator_traits_destroy_jsoncpp_5(void* apThis, String* apString)
 	apString->uiSize = 0;
 	*reinterpret_cast<char*>(apString) = 0;
 }
-}   // namespace ns_std_allocator_traits_destroy_jsoncpp_5
+}   // namespace ns_std_allocator_traits_destroy_basic_string_char_char_traits
 
 // @f4 0x1414870b0
-namespace ns_std_Wrap_alloc_destroy_Json_OurReader_ErrorInfo {
+namespace ns_std_Wrap_alloc_destroy_OurReader_ErrorInfo {
 extern void FreeDefaultAlignedAllocation(void*);
 
 // src: REASONED frees heap-backed string storage and restores the inline empty-string state.
@@ -2367,7 +2367,7 @@ void ClearInlineStringAt18(void*, uintptr_t* fields) {
     fields[5] = 0;
     reinterpret_cast<char*>(fields)[0x18] = 0;
 }
-}   // namespace ns_std_Wrap_alloc_destroy_Json_OurReader_ErrorInfo
+}   // namespace ns_std_Wrap_alloc_destroy_OurReader_ErrorInfo
 
 // @f4 0x1414870f0
 namespace ns_std_allocator_Json_OurReader_ErrorInfo_destroy_Json_OurReader_ErrorInfo {
@@ -2385,7 +2385,7 @@ void ClearInlineStringAt18(void*, uintptr_t* fields) {
 }   // namespace ns_std_allocator_Json_OurReader_ErrorInfo_destroy_Json_OurReader_ErrorInfo
 
 // @f4 0x141487130
-namespace ns_std_allocator_traits_destroy_allocator_Json_OurReader_ErrorInfo_Json_OurReader_ErrorInfo {
+namespace ns_std_allocator_traits_destroy_OurReader_ErrorInfo {
 extern void FreeDefaultAlignedAllocation(void*);
 
 // src: REASONED frees heap-backed string storage and restores the inline empty-string state.
@@ -2397,7 +2397,7 @@ void ClearInlineStringAt18(void*, uintptr_t* fields) {
     fields[5] = 0;
     reinterpret_cast<char*>(fields)[0x18] = 0;
 }
-}   // namespace ns_std_allocator_traits_destroy_allocator_Json_OurReader_ErrorInfo_Json_OurReader_ErrorInfo
+}   // namespace ns_std_allocator_traits_destroy_OurReader_ErrorInfo
 
 // @f4 0x141487170
 namespace ns_std_Wrap_alloc_std_allocator_Json_PathArgument_destroy_Json_PathArgument {
@@ -2442,7 +2442,7 @@ void std_allocator_Json_PathArgument_destroy_Json_PathArgument(void* apThis, Str
 }   // namespace ns_std_allocator_Json_PathArgument_destroy_Json_PathArgument
 
 // @f4 0x1414871f0
-namespace ns_std_allocator_traits_destroy_allocator_Json_PathArgument_Json_PathArgument {
+namespace ns_std_allocator_traits_destroy_PathArgument {
 void FreeDefaultAlignedAllocation(void* apMemory);
 struct String
 {
@@ -2452,7 +2452,7 @@ struct String
 	unsigned __int64 uiReserved;
 };
 
-void std_allocator_traits_destroy_allocator_Json_PathArgument_Json_PathArgument(void* apThis, String* apString)
+void std_allocator_traits_destroy_PathArgument(void* apThis, String* apString)
 {
 	if (apString->uiReserved >= 0x10)
 		FreeDefaultAlignedAllocation(apString->pData);
@@ -2460,32 +2460,32 @@ void std_allocator_traits_destroy_allocator_Json_PathArgument_Json_PathArgument(
 	apString->uiSize = 0;
 	*reinterpret_cast<char*>(apString) = 0;
 }
-}   // namespace ns_std_allocator_traits_destroy_allocator_Json_PathArgument_Json_PathArgument
+}   // namespace ns_std_allocator_traits_destroy_PathArgument
 
 // @f4 0x141487230
-namespace ns_std_equal_jsoncpp_2 {
-// std_equal_jsoncpp_2: a sort entry point: passes the range and the (empty) comparison object on to std_Equal_jsoncpp. The
+namespace ns_std_equal {
+// std_equal: a sort entry point: passes the range and the (empty) comparison object on to std_Equal. The
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
 
 struct Less {
 };
 
-void std_Equal_jsoncpp(void* a_first, void* a_last, Less a_pred);
+void std_Equal(void* a_first, void* a_last, Less a_pred);
 
-void std_equal_jsoncpp_2(void* a_first, void* a_last, Less a_pred)
+void std_equal(void* a_first, void* a_last, Less a_pred)
 {
-    std_Equal_jsoncpp(a_first, a_last, a_pred);
+    std_Equal(a_first, a_last, a_pred);
 }
-}   // namespace ns_std_equal_jsoncpp_2
+}   // namespace ns_std_equal
 
 // @f4 0x1414875c0
-namespace ns_std_Tree_insert_jsoncpp {
+namespace ns_std_Tree_insert_Tmap_traits_Json_Value_jsoncpp {
 // The range constructor.  src: traced callee
-extern "C" void* std_Tree_buy_Buynode_jsoncpp(void* self, void* a4);
+extern "C" void* std_Tree_buy_Buynode_pair_Json_Value_jsoncpp(void* self, void* a4);
 
 // The range filler.  src: traced callee
-extern "C" void std_Tree_Insert_hint_jsoncpp(void* self, void* a2, void* a3, void* a4, void* a5);
+extern "C" void std_Tree_Insert_hint_Json(void* self, void* a2, void* a3, void* a4, void* a5);
 
 // The owner.  src: reasoned name
 struct Owner {
@@ -2493,16 +2493,16 @@ struct Owner {
 };
 
 // Builds the range and returns the first argument.  src: reasoned name
-void* std_Tree_insert_jsoncpp(Owner* self, void* a2, void* volatile a3, void* a4)
+void* std_Tree_insert_Tmap_traits_Json_Value_jsoncpp(Owner* self, void* a2, void* volatile a3, void* a4)
 {
-    void* result = std_Tree_buy_Buynode_jsoncpp(self, a4);
-    std_Tree_Insert_hint_jsoncpp(self, a2, a3, (char*)result + 0x20, result);
+    void* result = std_Tree_buy_Buynode_pair_Json_Value_jsoncpp(self, a4);
+    std_Tree_Insert_hint_Json(self, a2, a3, (char*)result + 0x20, result);
     return a2;
 }
-}   // namespace ns_std_Tree_insert_jsoncpp
+}   // namespace ns_std_Tree_insert_Tmap_traits_Json_Value_jsoncpp
 
 // @f4 0x141487610
-namespace ns_std_Tree_insert_jsoncpp_2 {
+namespace ns_std_Tree_insert_Tmap_traits_Json_Value_jsoncpp_2 {
 // std::map<Json::Value::CZString, Json::Value>::insert with a hint, jsoncpp's
 // value map.  src: PDB 1.10.155
 //
@@ -2532,39 +2532,39 @@ struct TreeIterator {
 };
 
 // Allocates a node and copies the value into it.  src: PDB 1.10.155 (_Buynode)
-TreeNode* std_Tree_buy_Buynode_jsoncpp_2(JsonMap* map, const JsonMapPair* value);
+TreeNode* std_Tree_buy_Buynode_pair_Json_Value_jsoncpp_2(JsonMap* map, const JsonMapPair* value);
 
 // Links the new node at the hinted position.  src: PDB 1.10.155 (_Insert_hint)
-void std_Tree_Insert_hint_jsoncpp(JsonMap* map, TreeIterator* result, const TreeNode* where, const JsonMapPair* value, TreeNode* node);
+void std_Tree_Insert_hint_Json(JsonMap* map, TreeIterator* result, const TreeNode* where, const JsonMapPair* value, TreeNode* node);
 
 // src: PDB 1.10.155 std::_Tree<std::_Tmap_traits<Json::Value::CZString,Json::Value,...>>::insert
-TreeIterator* std_Tree_insert_jsoncpp_2(JsonMap* map, TreeIterator* result, TreeIterator where, const JsonMapPair* value)
+TreeIterator* std_Tree_insert_Tmap_traits_Json_Value_jsoncpp_2(JsonMap* map, TreeIterator* result, TreeIterator where, const JsonMapPair* value)
 {
-    TreeNode* node = std_Tree_buy_Buynode_jsoncpp_2(map, value);
-    std_Tree_Insert_hint_jsoncpp(map, result, where.node, &node->pair, node);
+    TreeNode* node = std_Tree_buy_Buynode_pair_Json_Value_jsoncpp_2(map, value);
+    std_Tree_Insert_hint_Json(map, result, where.node, &node->pair, node);
     return result;
 }
-}   // namespace ns_std_Tree_insert_jsoncpp_2
+}   // namespace ns_std_Tree_insert_Tmap_traits_Json_Value_jsoncpp_2
 
 // @f4 0x141487660
-namespace ns_std_lexicographical_compare_jsoncpp_2 {
-// std_lexicographical_compare_jsoncpp_2: a sort entry point: passes the range and the (empty) comparison object on to std_Lexicographical_compare_jsoncpp. The
+namespace ns_std_lexicographical_compare {
+// std_lexicographical_compare: a sort entry point: passes the range and the (empty) comparison object on to std_Lexicographical_compare. The
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
 
 struct Less {
 };
 
-void std_Lexicographical_compare_jsoncpp(void* a_first, void* a_last, Less a_pred);
+void std_Lexicographical_compare(void* a_first, void* a_last, Less a_pred);
 
-void std_lexicographical_compare_jsoncpp_2(void* a_first, void* a_last, Less a_pred)
+void std_lexicographical_compare(void* a_first, void* a_last, Less a_pred)
 {
-    std_Lexicographical_compare_jsoncpp(a_first, a_last, a_pred);
+    std_Lexicographical_compare(a_first, a_last, a_pred);
 }
-}   // namespace ns_std_lexicographical_compare_jsoncpp_2
+}   // namespace ns_std_lexicographical_compare
 
 // @f4 0x141487720
-namespace ns_std_Deque_alloc_ctor_allocator_Json_Value {
+namespace ns_std_Deque_alloc_ctor_Value {
 void* AllocateDefaultAlignedBytes(uint64_t size);
 
 // The runtime's out-of-memory throw helper.
@@ -2618,13 +2618,13 @@ LinkList* InitLinkList(LinkList* self)
     self->head->next = self;
     return self;
 }
-}   // namespace ns_std_Deque_alloc_ctor_allocator_Json_Value
+}   // namespace ns_std_Deque_alloc_ctor_Value
 
 // @f4 0x141487780
-namespace ns_std_Deque_alloc_ctor_allocator_Json_OurReader_ErrorInfo {
+namespace ns_std_Deque_alloc_ctor_OurReader {
 uint64_t operator_new(uint32_t);
 
-uint64_t std_Deque_alloc_ctor_allocator_Json_OurReader_ErrorInfo(uint64_t arg1)
+uint64_t std_Deque_alloc_ctor_OurReader(uint64_t arg1)
 {
     *reinterpret_cast<uint64_t*>(arg1) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(arg1 + 0x8) = static_cast<uint64_t>(0);
@@ -2642,13 +2642,13 @@ uint64_t std_Deque_alloc_ctor_allocator_Json_OurReader_ErrorInfo(uint64_t arg1)
     *reinterpret_cast<uint64_t*>(value10) = arg1;
     return arg1;
 }
-}   // namespace ns_std_Deque_alloc_ctor_allocator_Json_OurReader_ErrorInfo
+}   // namespace ns_std_Deque_alloc_ctor_OurReader
 
 // @f4 0x1414877e0
-namespace ns_std_Deque_alloc_ctor_allocator_Json_Reader_ErrorInfo {
+namespace ns_std_Deque_alloc_ctor_Reader {
 uint64_t operator_new(uint32_t);
 
-uint64_t std_Deque_alloc_ctor_allocator_Json_Reader_ErrorInfo(uint64_t arg1)
+uint64_t std_Deque_alloc_ctor_Reader(uint64_t arg1)
 {
     *reinterpret_cast<uint64_t*>(arg1) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(arg1 + 0x8) = static_cast<uint64_t>(0);
@@ -2666,39 +2666,39 @@ uint64_t std_Deque_alloc_ctor_allocator_Json_Reader_ErrorInfo(uint64_t arg1)
     *reinterpret_cast<uint64_t*>(value10) = arg1;
     return arg1;
 }
-}   // namespace ns_std_Deque_alloc_ctor_allocator_Json_Reader_ErrorInfo
+}   // namespace ns_std_Deque_alloc_ctor_Reader
 
 // @f4 0x141487840
-namespace ns_std_Deque_const_iterator_ctor_jsoncpp {
+namespace ns_std_Deque_const_iterator_ctor_Value_Deque_const_iterator {
 extern "C" {
     extern void* imp_0_Lockit_std_QEAA_H_Z;
     extern void* imp_1_Lockit_std_QEAA_XZ;
 }
 
-struct std_Deque_const_iterator_ctor_jsoncpp_Node {
-    std_Deque_const_iterator_ctor_jsoncpp_Node* next;
+struct std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Node {
+    std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Node* next;
 };
 
-struct std_Deque_const_iterator_ctor_jsoncpp_Source {
-    std_Deque_const_iterator_ctor_jsoncpp_Node* head;
+struct std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Source {
+    std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Node* head;
     uint64_t unk08;
     uint64_t unk10;
 };
 
-struct std_Deque_const_iterator_ctor_jsoncpp_Result {
-    std_Deque_const_iterator_ctor_jsoncpp_Node* first;
+struct std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Result {
+    std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Node* first;
     uint64_t unk08;
     uint64_t unk10;
 };
 
-extern "C" std_Deque_const_iterator_ctor_jsoncpp_Result* std_Deque_const_iterator_ctor_jsoncpp(std_Deque_const_iterator_ctor_jsoncpp_Result* self, std_Deque_const_iterator_ctor_jsoncpp_Source* src)
+extern "C" std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Result* std_Deque_const_iterator_ctor_Value_Deque_const_iterator(std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Result* self, std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Source* src)
 {
     self->first = nullptr;
     self->unk08 = 0;
 
-    std_Deque_const_iterator_ctor_jsoncpp_Node* node = src->head;
+    std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Node* node = src->head;
     if (node != nullptr) {
-        std_Deque_const_iterator_ctor_jsoncpp_Node* inner = node->next;
+        std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Node* inner = node->next;
         if (inner == nullptr) {
             char lockit[8];
             reinterpret_cast<void(*)(void*, int)>(imp_0_Lockit_std_QEAA_H_Z)(lockit, 3);
@@ -2711,10 +2711,10 @@ extern "C" std_Deque_const_iterator_ctor_jsoncpp_Result* std_Deque_const_iterato
     self->unk10 = src->unk10;
     return self;
 }
-}   // namespace ns_std_Deque_const_iterator_ctor_jsoncpp
+}   // namespace ns_std_Deque_const_iterator_ctor_Value_Deque_const_iterator
 
 // @f4 0x1414878a0
-namespace ns_std_Deque_const_iterator_ctor_jsoncpp_2 {
+namespace ns_std_Deque_const_iterator_ctor_Value_uint64 {
 namespace std
 {
     class __declspec(dllimport) _Lockit
@@ -2738,10 +2738,10 @@ struct Iterator
     void* nextIter;                 // 0x08
     void* ptr;                      // 0x10
 
-    Iterator* std_Deque_const_iterator_ctor_jsoncpp_2(void* node, const Container* container);
+    Iterator* std_Deque_const_iterator_ctor_Value_uint64(void* node, const Container* container);
 };
 
-Iterator* Iterator::std_Deque_const_iterator_ctor_jsoncpp_2(void* node, const Container* container)
+Iterator* Iterator::std_Deque_const_iterator_ctor_Value_uint64(void* node, const Container* container)
 {
     proxy = 0;
     nextIter = 0;
@@ -2756,39 +2756,39 @@ Iterator* Iterator::std_Deque_const_iterator_ctor_jsoncpp_2(void* node, const Co
     ptr = node;
     return this;
 }
-}   // namespace ns_std_Deque_const_iterator_ctor_jsoncpp_2
+}   // namespace ns_std_Deque_const_iterator_ctor_Value_uint64
 
 // @f4 0x141487910
-namespace ns_std_Deque_const_iterator_ctor_jsoncpp_3 {
+namespace ns_std_Deque_const_iterator_ctor_OurReader_Deque_const_iterator {
 extern "C" {
     extern void* imp_0_Lockit_std_QEAA_H_Z;
     extern void* imp_1_Lockit_std_QEAA_XZ;
 }
 
-struct std_Deque_const_iterator_ctor_jsoncpp_Node {
-    std_Deque_const_iterator_ctor_jsoncpp_Node* next;
+struct std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Node {
+    std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Node* next;
 };
 
-struct std_Deque_const_iterator_ctor_jsoncpp_Source {
-    std_Deque_const_iterator_ctor_jsoncpp_Node* head;
+struct std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Source {
+    std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Node* head;
     uint64_t unk08;
     uint64_t unk10;
 };
 
-struct std_Deque_const_iterator_ctor_jsoncpp_Result {
-    std_Deque_const_iterator_ctor_jsoncpp_Node* first;
+struct std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Result {
+    std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Node* first;
     uint64_t unk08;
     uint64_t unk10;
 };
 
-extern "C" std_Deque_const_iterator_ctor_jsoncpp_Result* std_Deque_const_iterator_ctor_jsoncpp_3(std_Deque_const_iterator_ctor_jsoncpp_Result* self, std_Deque_const_iterator_ctor_jsoncpp_Source* src)
+extern "C" std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Result* std_Deque_const_iterator_ctor_OurReader_Deque_const_iterator(std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Result* self, std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Source* src)
 {
     self->first = nullptr;
     self->unk08 = 0;
 
-    std_Deque_const_iterator_ctor_jsoncpp_Node* node = src->head;
+    std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Node* node = src->head;
     if (node != nullptr) {
-        std_Deque_const_iterator_ctor_jsoncpp_Node* inner = node->next;
+        std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Node* inner = node->next;
         if (inner == nullptr) {
             char lockit[8];
             reinterpret_cast<void(*)(void*, int)>(imp_0_Lockit_std_QEAA_H_Z)(lockit, 3);
@@ -2801,10 +2801,10 @@ extern "C" std_Deque_const_iterator_ctor_jsoncpp_Result* std_Deque_const_iterato
     self->unk10 = src->unk10;
     return self;
 }
-}   // namespace ns_std_Deque_const_iterator_ctor_jsoncpp_3
+}   // namespace ns_std_Deque_const_iterator_ctor_OurReader_Deque_const_iterator
 
 // @f4 0x141487970
-namespace ns_std_Deque_const_iterator_ctor_jsoncpp_4 {
+namespace ns_std_Deque_const_iterator_ctor_OurReader_uint64 {
 // Checked container iterator constructor: adopts the owner's proxy, then stores the element pointer.
 
 struct ContainerProxy;
@@ -2830,7 +2830,7 @@ struct CheckedIterator
     }
 };
 
-CheckedIterator* std_Deque_const_iterator_ctor_jsoncpp_4(CheckedIterator* self, void* ptr, const ContainerBase* parent)
+CheckedIterator* std_Deque_const_iterator_ctor_OurReader_uint64(CheckedIterator* self, void* ptr, const ContainerBase* parent)
 {
     self->proxy = 0;
     self->nextIter = 0;
@@ -2838,39 +2838,39 @@ CheckedIterator* std_Deque_const_iterator_ctor_jsoncpp_4(CheckedIterator* self, 
     self->ptr = ptr;
     return self;
 }
-}   // namespace ns_std_Deque_const_iterator_ctor_jsoncpp_4
+}   // namespace ns_std_Deque_const_iterator_ctor_OurReader_uint64
 
 // @f4 0x1414879e0
-namespace ns_std_Deque_const_iterator_ctor_jsoncpp_5 {
+namespace ns_std_Deque_const_iterator_ctor_Reader_Deque_const_iterator {
 extern "C" {
     extern void* imp_0_Lockit_std_QEAA_H_Z;
     extern void* imp_1_Lockit_std_QEAA_XZ;
 }
 
-struct std_Deque_const_iterator_ctor_jsoncpp_Node {
-    std_Deque_const_iterator_ctor_jsoncpp_Node* next;
+struct std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Node {
+    std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Node* next;
 };
 
-struct std_Deque_const_iterator_ctor_jsoncpp_Source {
-    std_Deque_const_iterator_ctor_jsoncpp_Node* head;
+struct std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Source {
+    std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Node* head;
     uint64_t unk08;
     uint64_t unk10;
 };
 
-struct std_Deque_const_iterator_ctor_jsoncpp_Result {
-    std_Deque_const_iterator_ctor_jsoncpp_Node* first;
+struct std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Result {
+    std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Node* first;
     uint64_t unk08;
     uint64_t unk10;
 };
 
-extern "C" std_Deque_const_iterator_ctor_jsoncpp_Result* std_Deque_const_iterator_ctor_jsoncpp_5(std_Deque_const_iterator_ctor_jsoncpp_Result* self, std_Deque_const_iterator_ctor_jsoncpp_Source* src)
+extern "C" std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Result* std_Deque_const_iterator_ctor_Reader_Deque_const_iterator(std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Result* self, std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Source* src)
 {
     self->first = nullptr;
     self->unk08 = 0;
 
-    std_Deque_const_iterator_ctor_jsoncpp_Node* node = src->head;
+    std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Node* node = src->head;
     if (node != nullptr) {
-        std_Deque_const_iterator_ctor_jsoncpp_Node* inner = node->next;
+        std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Node* inner = node->next;
         if (inner == nullptr) {
             char lockit[8];
             reinterpret_cast<void(*)(void*, int)>(imp_0_Lockit_std_QEAA_H_Z)(lockit, 3);
@@ -2883,10 +2883,10 @@ extern "C" std_Deque_const_iterator_ctor_jsoncpp_Result* std_Deque_const_iterato
     self->unk10 = src->unk10;
     return self;
 }
-}   // namespace ns_std_Deque_const_iterator_ctor_jsoncpp_5
+}   // namespace ns_std_Deque_const_iterator_ctor_Reader_Deque_const_iterator
 
 // @f4 0x141487a40
-namespace ns_std_Deque_const_iterator_ctor_jsoncpp_6 {
+namespace ns_std_Deque_const_iterator_ctor_Reader_uint64 {
 // Checked container iterator constructor: adopts the owner's proxy, then stores the element pointer.
 
 struct ContainerProxy;
@@ -2912,7 +2912,7 @@ struct CheckedIterator
     }
 };
 
-CheckedIterator* std_Deque_const_iterator_ctor_jsoncpp_6(CheckedIterator* self, void* ptr, const ContainerBase* parent)
+CheckedIterator* std_Deque_const_iterator_ctor_Reader_uint64(CheckedIterator* self, void* ptr, const ContainerBase* parent)
 {
     self->proxy = 0;
     self->nextIter = 0;
@@ -2920,39 +2920,39 @@ CheckedIterator* std_Deque_const_iterator_ctor_jsoncpp_6(CheckedIterator* self, 
     self->ptr = ptr;
     return self;
 }
-}   // namespace ns_std_Deque_const_iterator_ctor_jsoncpp_6
+}   // namespace ns_std_Deque_const_iterator_ctor_Reader_uint64
 
 // @f4 0x141487ab0
-namespace ns_std_Deque_iterator_std_Deque_val_std_Deque_simple_types_Json_Value_ctor_Deque_iterator_Deque_val_Deque_simple_types_Json_Value {
+namespace ns_std_Deque_iterator_std_Deque_val_std_Deque_simple_types_Json_Value_ctor_Deque_iterator {
 extern "C" {
     extern void* imp_0_Lockit_std_QEAA_H_Z;
     extern void* imp_1_Lockit_std_QEAA_XZ;
 }
 
-struct std_Deque_const_iterator_ctor_jsoncpp_Node {
-    std_Deque_const_iterator_ctor_jsoncpp_Node* next;
+struct std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Node {
+    std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Node* next;
 };
 
-struct std_Deque_const_iterator_ctor_jsoncpp_Source {
-    std_Deque_const_iterator_ctor_jsoncpp_Node* head;
+struct std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Source {
+    std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Node* head;
     uint64_t unk08;
     uint64_t unk10;
 };
 
-struct std_Deque_const_iterator_ctor_jsoncpp_Result {
-    std_Deque_const_iterator_ctor_jsoncpp_Node* first;
+struct std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Result {
+    std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Node* first;
     uint64_t unk08;
     uint64_t unk10;
 };
 
-extern "C" std_Deque_const_iterator_ctor_jsoncpp_Result* std_Deque_iterator_std_Deque_val_std_Deque_simple_types_Json_Value_ctor_Deque_iterator_Deque_val_Deque_simple_types_Json_Value(std_Deque_const_iterator_ctor_jsoncpp_Result* self, std_Deque_const_iterator_ctor_jsoncpp_Source* src)
+extern "C" std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Result* std_Deque_iterator_std_Deque_val_std_Deque_simple_types_Json_Value_ctor_Deque_iterator(std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Result* self, std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Source* src)
 {
     self->first = nullptr;
     self->unk08 = 0;
 
-    std_Deque_const_iterator_ctor_jsoncpp_Node* node = src->head;
+    std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Node* node = src->head;
     if (node != nullptr) {
-        std_Deque_const_iterator_ctor_jsoncpp_Node* inner = node->next;
+        std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Node* inner = node->next;
         if (inner == nullptr) {
             char lockit[8];
             reinterpret_cast<void(*)(void*, int)>(imp_0_Lockit_std_QEAA_H_Z)(lockit, 3);
@@ -2965,10 +2965,10 @@ extern "C" std_Deque_const_iterator_ctor_jsoncpp_Result* std_Deque_iterator_std_
     self->unk10 = src->unk10;
     return self;
 }
-}   // namespace ns_std_Deque_iterator_std_Deque_val_std_Deque_simple_types_Json_Value_ctor_Deque_iterator_Deque_val_Deque_simple_types_Json_Value
+}   // namespace ns_std_Deque_iterator_std_Deque_val_std_Deque_simple_types_Json_Value_ctor_Deque_iterator
 
 // @f4 0x141487b10
-namespace ns_std_Deque_iterator_std_Deque_val_std_Deque_simple_types_Json_Value_ctor_u_int64_Container_base12 {
+namespace ns_std_Deque_iterator_std_Deque_val_std_Deque_simple_types_Json_Value_ctor_uint64 {
 // Checked container iterator constructor: adopts the owner's proxy, then stores the element pointer.
 
 struct ContainerProxy;
@@ -2994,7 +2994,7 @@ struct CheckedIterator
     }
 };
 
-CheckedIterator* std_Deque_iterator_std_Deque_val_std_Deque_simple_types_Json_Value_ctor_u_int64_Container_base12(CheckedIterator* self, void* ptr, const ContainerBase* parent)
+CheckedIterator* std_Deque_iterator_std_Deque_val_std_Deque_simple_types_Json_Value_ctor_uint64(CheckedIterator* self, void* ptr, const ContainerBase* parent)
 {
     self->proxy = 0;
     self->nextIter = 0;
@@ -3002,10 +3002,10 @@ CheckedIterator* std_Deque_iterator_std_Deque_val_std_Deque_simple_types_Json_Va
     self->ptr = ptr;
     return self;
 }
-}   // namespace ns_std_Deque_iterator_std_Deque_val_std_Deque_simple_types_Json_Value_ctor_u_int64_Container_base12
+}   // namespace ns_std_Deque_iterator_std_Deque_val_std_Deque_simple_types_Json_Value_ctor_uint64
 
 // @f4 0x141487b80
-namespace ns_std_Deque_iterator_ctor_jsoncpp {
+namespace ns_std_Deque_iterator_ctor_OurReader_Deque_iterator {
 struct IteratorNode
 {
     IteratorNode *next;
@@ -3018,7 +3018,7 @@ struct IteratorState
     void *value;
 };
 
-IteratorState *std_Deque_iterator_ctor_jsoncpp(IteratorState *result, const IteratorState *source)
+IteratorState *std_Deque_iterator_ctor_OurReader_Deque_iterator(IteratorState *result, const IteratorState *source)
 {
     result->node = 0;
     result->owner = 0;
@@ -3032,10 +3032,10 @@ IteratorState *std_Deque_iterator_ctor_jsoncpp(IteratorState *result, const Iter
     result->value = source->value;
     return result;
 }
-}   // namespace ns_std_Deque_iterator_ctor_jsoncpp
+}   // namespace ns_std_Deque_iterator_ctor_OurReader_Deque_iterator
 
 // @f4 0x141487be0
-namespace ns_std_Deque_iterator_ctor_jsoncpp_2 {
+namespace ns_std_Deque_iterator_ctor_OurReader_uint64 {
 struct StreamRegistration
 {
     void* sharedState;
@@ -3043,7 +3043,7 @@ struct StreamRegistration
     void* stream;
 };
 
-StreamRegistration* std_Deque_iterator_ctor_jsoncpp_2(StreamRegistration* registration, void* stream, const StreamRegistration* source)
+StreamRegistration* std_Deque_iterator_ctor_OurReader_uint64(StreamRegistration* registration, void* stream, const StreamRegistration* source)
 {
     registration->sharedState = 0;
     registration->next = 0;
@@ -3062,39 +3062,39 @@ StreamRegistration* std_Deque_iterator_ctor_jsoncpp_2(StreamRegistration* regist
     }
     return registration;
 }
-}   // namespace ns_std_Deque_iterator_ctor_jsoncpp_2
+}   // namespace ns_std_Deque_iterator_ctor_OurReader_uint64
 
 // @f4 0x141487c50
-namespace ns_std_Deque_iterator_ctor_jsoncpp_3 {
+namespace ns_std_Deque_iterator_ctor_Reader_Deque_iterator {
 extern "C" {
     extern void* imp_0_Lockit_std_QEAA_H_Z;
     extern void* imp_1_Lockit_std_QEAA_XZ;
 }
 
-struct std_Deque_const_iterator_ctor_jsoncpp_Node {
-    std_Deque_const_iterator_ctor_jsoncpp_Node* next;
+struct std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Node {
+    std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Node* next;
 };
 
-struct std_Deque_const_iterator_ctor_jsoncpp_Source {
-    std_Deque_const_iterator_ctor_jsoncpp_Node* head;
+struct std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Source {
+    std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Node* head;
     uint64_t unk08;
     uint64_t unk10;
 };
 
-struct std_Deque_const_iterator_ctor_jsoncpp_Result {
-    std_Deque_const_iterator_ctor_jsoncpp_Node* first;
+struct std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Result {
+    std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Node* first;
     uint64_t unk08;
     uint64_t unk10;
 };
 
-extern "C" std_Deque_const_iterator_ctor_jsoncpp_Result* std_Deque_iterator_ctor_jsoncpp_3(std_Deque_const_iterator_ctor_jsoncpp_Result* self, std_Deque_const_iterator_ctor_jsoncpp_Source* src)
+extern "C" std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Result* std_Deque_iterator_ctor_Reader_Deque_iterator(std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Result* self, std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Source* src)
 {
     self->first = nullptr;
     self->unk08 = 0;
 
-    std_Deque_const_iterator_ctor_jsoncpp_Node* node = src->head;
+    std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Node* node = src->head;
     if (node != nullptr) {
-        std_Deque_const_iterator_ctor_jsoncpp_Node* inner = node->next;
+        std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Node* inner = node->next;
         if (inner == nullptr) {
             char lockit[8];
             reinterpret_cast<void(*)(void*, int)>(imp_0_Lockit_std_QEAA_H_Z)(lockit, 3);
@@ -3107,10 +3107,10 @@ extern "C" std_Deque_const_iterator_ctor_jsoncpp_Result* std_Deque_iterator_ctor
     self->unk10 = src->unk10;
     return self;
 }
-}   // namespace ns_std_Deque_iterator_ctor_jsoncpp_3
+}   // namespace ns_std_Deque_iterator_ctor_Reader_Deque_iterator
 
 // @f4 0x141487cb0
-namespace ns_std_Deque_iterator_ctor_jsoncpp_4 {
+namespace ns_std_Deque_iterator_ctor_Reader_uint64 {
 // Checked container iterator constructor: adopts the owner's proxy, then stores the element pointer.
 
 struct ContainerProxy;
@@ -3136,7 +3136,7 @@ struct CheckedIterator
     }
 };
 
-CheckedIterator* std_Deque_iterator_ctor_jsoncpp_4(CheckedIterator* self, void* ptr, const ContainerBase* parent)
+CheckedIterator* std_Deque_iterator_ctor_Reader_uint64(CheckedIterator* self, void* ptr, const ContainerBase* parent)
 {
     self->proxy = 0;
     self->nextIter = 0;
@@ -3144,122 +3144,122 @@ CheckedIterator* std_Deque_iterator_ctor_jsoncpp_4(CheckedIterator* self, void* 
     self->ptr = ptr;
     return self;
 }
-}   // namespace ns_std_Deque_iterator_ctor_jsoncpp_4
+}   // namespace ns_std_Deque_iterator_ctor_Reader_uint64
 
 // @f4 0x141487d90
-namespace ns_std_Tree_ctor_jsoncpp {
-void* std_Tree_alloc_Buyheadnode_jsoncpp(void*);
+namespace ns_std_Tree_ctor_Tmap_traits_Json_Value_jsoncpp {
+void* std_Tree_alloc_Buyheadnode_Json(void*);
 
-void* std_Tree_ctor_jsoncpp(void* apArg1)
+void* std_Tree_ctor_Tmap_traits_Json_Value_jsoncpp(void* apArg1)
 {
     *(void**)((uint8_t*)apArg1 + 0) = nullptr;
     *(void**)((uint8_t*)apArg1 + 8) = nullptr;
-    void* result = std_Tree_alloc_Buyheadnode_jsoncpp(apArg1);
+    void* result = std_Tree_alloc_Buyheadnode_Json(apArg1);
     *(void**)apArg1 = result;
     return apArg1;
 }
-}   // namespace ns_std_Tree_ctor_jsoncpp
+}   // namespace ns_std_Tree_ctor_Tmap_traits_Json_Value_jsoncpp
 
 // @f4 0x141487e10
-namespace ns_std_Tree_ctor_jsoncpp_3 {
-void* std_Tree_alloc_Buyheadnode_jsoncpp_2(void*);
+namespace ns_std_Tree_ctor_Tset_traits_basic_string {
+void* std_Tree_alloc_Buyheadnode_basic_string_char_traits(void*);
 
-void* std_Tree_ctor_jsoncpp_3(void* apArg1)
+void* std_Tree_ctor_Tset_traits_basic_string(void* apArg1)
 {
     *(void**)((uint8_t*)apArg1 + 0) = nullptr;
     *(void**)((uint8_t*)apArg1 + 8) = nullptr;
-    void* result = std_Tree_alloc_Buyheadnode_jsoncpp_2(apArg1);
+    void* result = std_Tree_alloc_Buyheadnode_basic_string_char_traits(apArg1);
     *(void**)apArg1 = result;
     return apArg1;
 }
-}   // namespace ns_std_Tree_ctor_jsoncpp_3
+}   // namespace ns_std_Tree_ctor_Tset_traits_basic_string
 
 // @f4 0x141487e40
-namespace ns_std_Tree_alloc_ctor_allocator_pair_Json_Value_CZString_Json_Value {
-void* std_Tree_alloc_Buyheadnode_jsoncpp(void*);
+namespace ns_std_Tree_alloc_ctor_Json {
+void* std_Tree_alloc_Buyheadnode_Json(void*);
 
-void* std_Tree_alloc_ctor_allocator_pair_Json_Value_CZString_Json_Value(void* apArg1)
+void* std_Tree_alloc_ctor_Json(void* apArg1)
 {
     *(void**)((uint8_t*)apArg1 + 0) = nullptr;
     *(void**)((uint8_t*)apArg1 + 8) = nullptr;
-    void* result = std_Tree_alloc_Buyheadnode_jsoncpp(apArg1);
+    void* result = std_Tree_alloc_Buyheadnode_Json(apArg1);
     *(void**)apArg1 = result;
     return apArg1;
 }
-}   // namespace ns_std_Tree_alloc_ctor_allocator_pair_Json_Value_CZString_Json_Value
+}   // namespace ns_std_Tree_alloc_ctor_Json
 
 // @f4 0x141487e70
-namespace ns_std_Tree_alloc_ctor_allocator_basic_string_char_char_traits_char_allocator_char {
-void* std_Tree_alloc_Buyheadnode_jsoncpp_2(void*);
+namespace ns_std_Tree_alloc_ctor_basic_string_char_traits {
+void* std_Tree_alloc_Buyheadnode_basic_string_char_traits(void*);
 
-void* std_Tree_alloc_ctor_allocator_basic_string_char_char_traits_char_allocator_char(void* apArg1)
+void* std_Tree_alloc_ctor_basic_string_char_traits(void* apArg1)
 {
     *(void**)((uint8_t*)apArg1 + 0) = nullptr;
     *(void**)((uint8_t*)apArg1 + 8) = nullptr;
-    void* result = std_Tree_alloc_Buyheadnode_jsoncpp_2(apArg1);
+    void* result = std_Tree_alloc_Buyheadnode_basic_string_char_traits(apArg1);
     *(void**)apArg1 = result;
     return apArg1;
 }
-}   // namespace ns_std_Tree_alloc_ctor_allocator_basic_string_char_char_traits_char_allocator_char
+}   // namespace ns_std_Tree_alloc_ctor_basic_string_char_traits
 
 // @f4 0x141487ea0
-namespace ns_std_Tree_buy_ctor_allocator_pair_Json_Value_CZString_Json_Value {
-void* std_Tree_alloc_Buyheadnode_jsoncpp(void*);
+namespace ns_std_Tree_buy_ctor_Json {
+void* std_Tree_alloc_Buyheadnode_Json(void*);
 
-void* std_Tree_buy_ctor_allocator_pair_Json_Value_CZString_Json_Value(void* apArg1)
+void* std_Tree_buy_ctor_Json(void* apArg1)
 {
     *(void**)((uint8_t*)apArg1 + 0) = nullptr;
     *(void**)((uint8_t*)apArg1 + 8) = nullptr;
-    void* result = std_Tree_alloc_Buyheadnode_jsoncpp(apArg1);
+    void* result = std_Tree_alloc_Buyheadnode_Json(apArg1);
     *(void**)apArg1 = result;
     return apArg1;
 }
-}   // namespace ns_std_Tree_buy_ctor_allocator_pair_Json_Value_CZString_Json_Value
+}   // namespace ns_std_Tree_buy_ctor_Json
 
 // @f4 0x141487ed0
-namespace ns_std_Tree_buy_ctor_allocator_basic_string_char_char_traits_char_allocator_char {
-void* std_Tree_alloc_Buyheadnode_jsoncpp_2(void*);
+namespace ns_std_Tree_buy_ctor_basic_string_char_traits {
+void* std_Tree_alloc_Buyheadnode_basic_string_char_traits(void*);
 
-void* std_Tree_buy_ctor_allocator_basic_string_char_char_traits_char_allocator_char(void* apArg1)
+void* std_Tree_buy_ctor_basic_string_char_traits(void* apArg1)
 {
     *(void**)((uint8_t*)apArg1 + 0) = nullptr;
     *(void**)((uint8_t*)apArg1 + 8) = nullptr;
-    void* result = std_Tree_alloc_Buyheadnode_jsoncpp_2(apArg1);
+    void* result = std_Tree_alloc_Buyheadnode_basic_string_char_traits(apArg1);
     *(void**)apArg1 = result;
     return apArg1;
 }
-}   // namespace ns_std_Tree_buy_ctor_allocator_basic_string_char_char_traits_char_allocator_char
+}   // namespace ns_std_Tree_buy_ctor_basic_string_char_traits
 
 // @f4 0x141487f00
-namespace ns_std_Tree_comp_ctor_jsoncpp {
-void* std_Tree_alloc_Buyheadnode_jsoncpp(void*);
+namespace ns_std_Tree_comp_ctor_Json {
+void* std_Tree_alloc_Buyheadnode_Json(void*);
 
-void* std_Tree_comp_ctor_jsoncpp(void* apArg1)
+void* std_Tree_comp_ctor_Json(void* apArg1)
 {
     *(void**)((uint8_t*)apArg1 + 0) = nullptr;
     *(void**)((uint8_t*)apArg1 + 8) = nullptr;
-    void* result = std_Tree_alloc_Buyheadnode_jsoncpp(apArg1);
+    void* result = std_Tree_alloc_Buyheadnode_Json(apArg1);
     *(void**)apArg1 = result;
     return apArg1;
 }
-}   // namespace ns_std_Tree_comp_ctor_jsoncpp
+}   // namespace ns_std_Tree_comp_ctor_Json
 
 // @f4 0x141487f30
-namespace ns_std_Tree_comp_ctor_jsoncpp_2 {
-void* std_Tree_alloc_Buyheadnode_jsoncpp_2(void*);
+namespace ns_std_Tree_comp_ctor_Tset_traits_basic_string {
+void* std_Tree_alloc_Buyheadnode_basic_string_char_traits(void*);
 
-void* std_Tree_comp_ctor_jsoncpp_2(void* apArg1)
+void* std_Tree_comp_ctor_Tset_traits_basic_string(void* apArg1)
 {
     *(void**)((uint8_t*)apArg1 + 0) = nullptr;
     *(void**)((uint8_t*)apArg1 + 8) = nullptr;
-    void* result = std_Tree_alloc_Buyheadnode_jsoncpp_2(apArg1);
+    void* result = std_Tree_alloc_Buyheadnode_basic_string_char_traits(apArg1);
     *(void**)apArg1 = result;
     return apArg1;
 }
-}   // namespace ns_std_Tree_comp_ctor_jsoncpp_2
+}   // namespace ns_std_Tree_comp_ctor_Tset_traits_basic_string
 
 // @f4 0x141488390
-namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_jsoncpp {
+namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_basic_string_jsoncpp {
 // The string keeps its characters either inline (up to 15) or in a heap buffer.  // src: PDB 1.10.155
 struct StringObj {
     union {
@@ -3271,7 +3271,7 @@ struct StringObj {
 };
 
 // std::basic_string<char,std::char_traits<char>,std::allocator<char> >::basic_string(basic_string&&)  // src: PDB 1.10.155
-StringObj* std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_jsoncpp(StringObj* self, StringObj* other)
+StringObj* std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_basic_string_jsoncpp(StringObj* self, StringObj* other)
 {
     self->capacity = 15;
     self->length = 0;
@@ -3291,11 +3291,11 @@ StringObj* std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_js
     other->data.buffer[0] = 0;
     return self;
 }
-}   // namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_jsoncpp
+}   // namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_basic_string_jsoncpp
 
 // @f4 0x141488410
-namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_char_char {
-void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_char_u_int64(void* text, const char* source, unsigned long long count);
+namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_jsoncpp {
+void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(void* text, const char* source, unsigned long long count);
 
 // src: reasoned (std::string layout: 16-byte buffer or pointer, size, reserve)
 struct String {
@@ -3308,20 +3308,20 @@ struct String {
 };
 
 // src: reasoned (std::string range constructor); empty string, then assigns [begin, end) when not empty. Name unknown.
-String* std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_char_char(String* text, const char* begin, const char* end)
+String* std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_jsoncpp(String* text, const char* begin, const char* end)
 {
     text->reserve = 15;
     text->size = 0;
     text->buffer[0] = 0;
     if (begin != end) {
-        std_basic_string_char_std_char_traits_char_std_allocator_char_assign_char_u_int64(text, begin, end - begin);
+        std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(text, begin, end - begin);
     }
     return text;
 }
-}   // namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_char_char
+}   // namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_jsoncpp
 
 // @f4 0x141488450
-namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_char_u_int64 {
+namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_uint64_jsoncpp {
 struct StringStorage
 {
     union
@@ -3332,20 +3332,20 @@ struct StringStorage
     size_t length;
     size_t capacity;
 
-    StringStorage* std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_char_u_int64(const char* text, size_t textLength);
+    StringStorage* std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_uint64_jsoncpp(const char* text, size_t textLength);
 };
 
-StringStorage* std_basic_string_char_std_char_traits_char_std_allocator_char_assign_char_u_int64(StringStorage* string, const char* text, size_t length);
+StringStorage* std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(StringStorage* string, const char* text, size_t length);
 
-StringStorage* StringStorage::std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_char_u_int64(const char* text, size_t textLength)
+StringStorage* StringStorage::std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_uint64_jsoncpp(const char* text, size_t textLength)
 {
     capacity = sizeof(inlineBuffer) - 1;
     length = 0;
     inlineBuffer[0] = '\0';
-    std_basic_string_char_std_char_traits_char_std_allocator_char_assign_char_u_int64(this, text, textLength);
+    std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(this, text, textLength);
     return this;
 }
-}   // namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_char_u_int64
+}   // namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_uint64_jsoncpp
 
 // @f4 0x141488480
 namespace ns_std_deque_Json_Value_std_allocator_Json_Value_ctor {
@@ -3420,7 +3420,7 @@ uint64_t std_deque_Json_Reader_ErrorInfo_std_allocator_Json_Reader_ErrorInfo_cto
 }   // namespace ns_std_deque_Json_Reader_ErrorInfo_std_allocator_Json_Reader_ErrorInfo_ctor
 
 // @f4 0x1414885a0
-namespace ns_std_map_ctor_jsoncpp {
+namespace ns_std_map_ctor_Json_Value_CZString_jsoncpp {
 // src: reasoned (an empty tag passed by address)
 struct Tag
 {
@@ -3429,36 +3429,36 @@ struct Tag
 // src: reasoned
 struct Object
 {
-    Object* std_map_ctor_jsoncpp(void* source);
+    Object* std_map_ctor_Json_Value_CZString_jsoncpp(void* source);
 };
 
-void std_Tree_ctor_jsoncpp_2(Object* object, void* source, Tag* tag);
+void std_Tree_ctor_Tmap_traits_Json_Value_jsoncpp_2(Object* object, void* source, Tag* tag);
 
 // Initialises the object from the source and returns it.
-Object* Object::std_map_ctor_jsoncpp(void* source)
+Object* Object::std_map_ctor_Json_Value_CZString_jsoncpp(void* source)
 {
     Tag tag;
-    std_Tree_ctor_jsoncpp_2(this, source, &tag);
+    std_Tree_ctor_Tmap_traits_Json_Value_jsoncpp_2(this, source, &tag);
     return this;
 }
-}   // namespace ns_std_map_ctor_jsoncpp
+}   // namespace ns_std_map_ctor_Json_Value_CZString_jsoncpp
 
 // @f4 0x1414885c0
-namespace ns_std_map_ctor_void_jsoncpp {
-void* std_Tree_alloc_Buyheadnode_jsoncpp(void*);
+namespace ns_std_map_ctor_Json_Value_CZString_jsoncpp_2 {
+void* std_Tree_alloc_Buyheadnode_Json(void*);
 
-void* std_map_ctor_void_jsoncpp(void* apArg1)
+void* std_map_ctor_Json_Value_CZString_jsoncpp_2(void* apArg1)
 {
     *(void**)((uint8_t*)apArg1 + 0) = nullptr;
     *(void**)((uint8_t*)apArg1 + 8) = nullptr;
-    void* result = std_Tree_alloc_Buyheadnode_jsoncpp(apArg1);
+    void* result = std_Tree_alloc_Buyheadnode_Json(apArg1);
     *(void**)apArg1 = result;
     return apArg1;
 }
-}   // namespace ns_std_map_ctor_void_jsoncpp
+}   // namespace ns_std_map_ctor_Json_Value_CZString_jsoncpp_2
 
 // @f4 0x1414885f0
-namespace ns_std_pair_Json_Value_CZString_Json_Value_ctor_pair_Json_Value_CZString_Json_Value {
+namespace ns_std_pair_Json_Value_CZString_Json_Value_ctor_jsoncpp_4 {
 namespace Json
 {
 class Value
@@ -3498,21 +3498,21 @@ struct pair
 template struct std::pair<const Json::Value::CZString, Json::Value>;
 
 // src: PC_PDB_2019 0x1414885f0
-}   // namespace ns_std_pair_Json_Value_CZString_Json_Value_ctor_pair_Json_Value_CZString_Json_Value
+}   // namespace ns_std_pair_Json_Value_CZString_Json_Value_ctor_jsoncpp_4
 
 // @f4 0x141488630
-namespace ns_std_set_ctor_jsoncpp {
-void* std_Tree_alloc_Buyheadnode_jsoncpp_2(void*);
+namespace ns_std_set_ctor_char {
+void* std_Tree_alloc_Buyheadnode_basic_string_char_traits(void*);
 
-void* std_set_ctor_jsoncpp(void* apArg1)
+void* std_set_ctor_char(void* apArg1)
 {
     *(void**)((uint8_t*)apArg1 + 0) = nullptr;
     *(void**)((uint8_t*)apArg1 + 8) = nullptr;
-    void* result = std_Tree_alloc_Buyheadnode_jsoncpp_2(apArg1);
+    void* result = std_Tree_alloc_Buyheadnode_basic_string_char_traits(apArg1);
     *(void**)apArg1 = result;
     return apArg1;
 }
-}   // namespace ns_std_set_ctor_jsoncpp
+}   // namespace ns_std_set_ctor_char
 
 // @f4 0x141488660
 namespace ns_std_stack_Json_Value_std_deque_Json_Value_std_allocator_Json_Value_ctor {
@@ -4545,7 +4545,7 @@ OurReader::ErrorInfo::ErrorInfo(const ErrorInfo& other) : token_(other.token_), 
 // @f4 0x141488af0
 namespace ns_Json_Reader_ErrorInfo_ctor {
 struct SmallString;
-void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(SmallString* target, const SmallString& source, size_t position, size_t count);
+void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(SmallString* target, const SmallString& source, size_t position, size_t count);
 
 // A short-buffer string (16 inline bytes).
 struct SmallString {
@@ -4553,7 +4553,7 @@ struct SmallString {
         capacity = 15;
         size = 0;
         buffer[0] = 0;
-        std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(this, other, 0, static_cast<size_t>(-1));
+        std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(this, other, 0, static_cast<size_t>(-1));
     }
 
     char buffer[16];
@@ -4768,7 +4768,7 @@ namespace Json
 }   // namespace ns_Json_Path_ctor
 
 // @f4 0x1414893c0
-namespace ns_Json_PathArgument_ctor_Json_PathArgument {
+namespace ns_Json_PathArgument_ctor_jsoncpp {
 // src: PC_PDB_2019 0x1414893c0
 // src: jsoncpp 1.6.2 include/json/path.h (Json::PathArgument, implicit copy constructor)
 
@@ -4785,10 +4785,10 @@ private:
 
 PathArgument::PathArgument(const PathArgument& other) : key_(other.key_), index_(other.index_), kind_(other.kind_) {}
 }
-}   // namespace ns_Json_PathArgument_ctor_Json_PathArgument
+}   // namespace ns_Json_PathArgument_ctor_jsoncpp
 
 // @f4 0x141489410
-namespace ns_Json_PathArgument_ctor_basic_string_char_char_traits_char_allocator_char {
+namespace ns_Json_PathArgument_ctor_basic_string {
 struct StrRep {
     union { char buf[16]; char* ptr; };
     uint64_t size;
@@ -4801,7 +4801,7 @@ struct Entry : StrRep {
     uint32_t b;
 };
 
-void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_char_u_int64(void* self, const char* s, uint64_t n);
+void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(void* self, const char* s, uint64_t n);
 
 Entry* Json_PathArgument_ctor(Entry* self, const StrRep* src)
 {
@@ -4811,12 +4811,12 @@ Entry* Json_PathArgument_ctor(Entry* self, const StrRep* src)
     self->buf[0] = 0;
     uint64_t n;
     if (!*s) n = 0; else n = strlen(s);
-    std_basic_string_char_std_char_traits_char_std_allocator_char_assign_char_u_int64(self, s, n);
+    std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(self, s, n);
     self->a = 0;
     self->b = 2;
     return self;
 }
-}   // namespace ns_Json_PathArgument_ctor_basic_string_char_char_traits_char_allocator_char
+}   // namespace ns_Json_PathArgument_ctor_basic_string
 
 // @f4 0x1414894a0
 namespace ns_Json_PathArgument_ctor_char {
@@ -4839,7 +4839,7 @@ PathArgument::PathArgument(const char* key) : key_(key), index_(), kind_(kindKey
 }   // namespace ns_Json_PathArgument_ctor_char
 
 // @f4 0x141489630
-namespace ns_Json_Reader_ctor_void {
+namespace ns_Json_Reader_ctor_jsoncpp {
 namespace Json {
 
 class Value;
@@ -4916,7 +4916,7 @@ Reader::Reader()
       collectComments_(false) {}
 
 } // namespace Json
-}   // namespace ns_Json_Reader_ctor_void
+}   // namespace ns_Json_Reader_ctor_jsoncpp
 
 // @f4 0x141489730
 namespace ns_Json_RuntimeError_ctor {
@@ -4950,7 +4950,7 @@ namespace Json
 namespace ns_Json_OurReader_StructuredError_ctor {
 struct TextString;
 // Replaces the text with count characters of another string starting at offset.
-void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(TextString* string, const TextString* source, size_t offset, size_t count);
+void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(TextString* string, const TextString* source, size_t offset, size_t count);
 
 // A string laid out like the standard library's: a 16-byte buffer that holds short text in place, the length
 // and the capacity.
@@ -4960,7 +4960,7 @@ struct TextString {
         capacity = 15;
         size = 0;
         buffer[0] = 0;
-        std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(this, &other, 0, static_cast<size_t>(-1));
+        std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(this, &other, 0, static_cast<size_t>(-1));
     }
 
     char buffer[16];
@@ -4992,14 +4992,14 @@ struct StandInString {
     StandInString(const StandInString& from);
 };
 
-extern "C" void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(StandInString* self, const StandInString* from, size_t pos, size_t count);
+extern "C" void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(StandInString* self, const StandInString* from, size_t pos, size_t count);
 
 StandInString::StandInString(const StandInString& from)
 {
     capacity = 15;
     length = 0;
     data[0] = 0;
-    std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(this, &from, 0, (size_t)-1);
+    std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(this, &from, 0, (size_t)-1);
 }
 
 namespace Json {
@@ -5065,8 +5065,8 @@ Object* Json_StyledWriter_ctor(Object* apThis)
 }   // namespace ns_Json_StyledWriter_ctor
 
 // @f4 0x141489a10
-namespace ns_Json_Value_ctor_Json_Value {
-extern const wchar_t string_1345[], string_1352[];
+namespace ns_Json_Value_ctor_jsoncpp {
+extern const wchar_t str_src_lib_json_jsoncpp_cpp[], str_false_2[];
 namespace Json {
 enum ValueType {nullValue, intValue, uintValue, realValue, stringValue, booleanValue, arrayValue, objectValue};
 class Value {
@@ -5108,7 +5108,7 @@ Value::Value(const Value& other) : type_(other.type_), allocated_(false), commen
         break;
     case arrayValue: case objectValue:
         value_.map_ = new ObjectValues(*other.value_.map_); break;
-    default: _wassert(string_1352, string_1345, 2818);
+    default: _wassert(str_false_2, str_src_lib_json_jsoncpp_cpp, 2818);
     }
     if (other.comments_) {
         comments_ = new CommentInfo[3];
@@ -5119,10 +5119,10 @@ Value::Value(const Value& other) : type_(other.type_), allocated_(false), commen
     }
 }
 }
-}   // namespace ns_Json_Value_ctor_Json_Value
+}   // namespace ns_Json_Value_ctor_jsoncpp
 
 // @f4 0x141489be0
-namespace ns_Json_Value_ctor_basic_string_char_char_traits_char_allocator_char {
+namespace ns_Json_Value_ctor_basic_string {
 // A small string with an inline buffer.  src: reasoned name
 struct Str
 {
@@ -5153,7 +5153,7 @@ extern "C" void* Json_duplicateAndPrefixStringValue(const char* a1, int a2);
 
 // Initializes the object from the string.
 // src: reasoned name
-Self* Json_Value_ctor_basic_string_char_char_traits_char_allocator_char(Self* self, Str* a2)
+Self* Json_Value_ctor_basic_string(Self* self, Str* a2)
 {
     self->m_kind = 4;
     self->m_flag = 1;
@@ -5166,12 +5166,12 @@ Self* Json_Value_ctor_basic_string_char_char_traits_char_allocator_char(Self* se
     self->m_p0 = Json_duplicateAndPrefixStringValue(data, (int)n);
     return self;
 }
-}   // namespace ns_Json_Value_ctor_basic_string_char_char_traits_char_allocator_char
+}   // namespace ns_Json_Value_ctor_basic_string
 
 // @f4 0x141489c30
-namespace ns_Json_Value_ctor_Json_StaticString {
+namespace ns_Json_Value_ctor_StaticString {
 // src: modding community (jsoncpp Json::Value: value union, type byte, allocated bit, comments, start, limit)
-struct Value_141489c30 {
+struct LocalValue {
     void* value;             // 00
     unsigned int type : 8;   // 08
     unsigned int allocated : 1;
@@ -5181,7 +5181,7 @@ struct Value_141489c30 {
 };
 
 // src: modding community (Json::Value constructor taking a const char* string; type 4); returns the value. Name unknown.
-Value_141489c30* Json_Value_ctor_Json_StaticString(Value_141489c30* json, void* const* source)
+LocalValue* Json_Value_ctor_StaticString(LocalValue* json, void* const* source)
 {
     json->type = 4;
     json->allocated = 0;
@@ -5191,12 +5191,12 @@ Value_141489c30* Json_Value_ctor_Json_StaticString(Value_141489c30* json, void* 
     json->value = *source;
     return json;
 }
-}   // namespace ns_Json_Value_ctor_Json_StaticString
+}   // namespace ns_Json_Value_ctor_StaticString
 
 // @f4 0x141489c60
 namespace ns_Json_Value_ctor_int {
 // src: modding community (jsoncpp Json::Value layout)
-struct Value_141489c60 {
+struct LocalValue {
     long long value;         // 00
     unsigned int type : 8;   // 08
     unsigned int allocated : 1;
@@ -5206,7 +5206,7 @@ struct Value_141489c60 {
 };
 
 // src: modding community (Json::Value constructor taking an int; type 1, intValue); returns the value. Name unknown.
-Value_141489c60* Json_Value_ctor_int(Value_141489c60* json, int number)
+LocalValue* Json_Value_ctor_int(LocalValue* json, int number)
 {
     json->type = 1;
     json->allocated = 0;
@@ -5219,9 +5219,9 @@ Value_141489c60* Json_Value_ctor_int(Value_141489c60* json, int number)
 }   // namespace ns_Json_Value_ctor_int
 
 // @f4 0x141489c90
-namespace ns_Json_Value_ctor_u_int {
+namespace ns_Json_Value_ctor_uint {
 // src: modding community (jsoncpp Json::Value layout)
-struct Value_141489c90 {
+struct LocalValue {
     unsigned long long value;  // 00
     unsigned int type : 8;     // 08
     unsigned int allocated : 1;
@@ -5231,7 +5231,7 @@ struct Value_141489c90 {
 };
 
 // src: modding community (Json::Value constructor taking an unsigned int; type 2, uintValue); returns the value. Name unknown.
-Value_141489c90* Json_Value_ctor_u_int(Value_141489c90* json, unsigned int number)
+LocalValue* Json_Value_ctor_uint(LocalValue* json, unsigned int number)
 {
     json->type = 2;
     json->allocated = 0;
@@ -5241,12 +5241,12 @@ Value_141489c90* Json_Value_ctor_u_int(Value_141489c90* json, unsigned int numbe
     json->value = number;
     return json;
 }
-}   // namespace ns_Json_Value_ctor_u_int
+}   // namespace ns_Json_Value_ctor_uint
 
 // @f4 0x141489cc0
 namespace ns_Json_Value_ctor_double {
 // src: modding community (jsoncpp Json::Value layout)
-struct Value_141489cc0 {
+struct LocalValue {
     double value;              // 00
     unsigned int type : 8;     // 08
     unsigned int allocated : 1;
@@ -5256,7 +5256,7 @@ struct Value_141489cc0 {
 };
 
 // src: modding community (Json::Value constructor taking a double; type 3, realValue); returns the value. Name unknown.
-Value_141489cc0* Json_Value_ctor_double(Value_141489cc0* json, double number)
+LocalValue* Json_Value_ctor_double(LocalValue* json, double number)
 {
     json->type = 3;
     json->allocated = 0;
@@ -5269,7 +5269,7 @@ Value_141489cc0* Json_Value_ctor_double(Value_141489cc0* json, double number)
 }   // namespace ns_Json_Value_ctor_double
 
 // @f4 0x141489cf0
-namespace ns_Json_Value_ctor_char_char {
+namespace ns_Json_Value_ctor_char_jsoncpp {
 void* Json_duplicateAndPrefixStringValue(const char* text, int length);
 
 struct Value
@@ -5286,7 +5286,7 @@ struct Value
     uint64_t c;             // 0x20
 };
 
-Value* Json_Value_ctor_char_char(Value* self, const char* begin, const char* end)
+Value* Json_Value_ctor_char_jsoncpp(Value* self, const char* begin, const char* end)
 {
     self->type = 4;
     self->flags |= 0x100;
@@ -5296,10 +5296,10 @@ Value* Json_Value_ctor_char_char(Value* self, const char* begin, const char* end
     self->handle = Json_duplicateAndPrefixStringValue(begin, (int)(end - begin));
     return self;
 }
-}   // namespace ns_Json_Value_ctor_char_char
+}   // namespace ns_Json_Value_ctor_char_jsoncpp
 
 // @f4 0x141489d30
-namespace ns_Json_Value_ctor_char {
+namespace ns_Json_Value_ctor_char_jsoncpp_2 {
 extern void* Json_duplicateAndPrefixStringValue(const char* text, size_t length);
 
 struct StringToken {
@@ -5326,7 +5326,7 @@ StringToken* StringToken::InitFromString(const char* str)
     text = Json_duplicateAndPrefixStringValue(str, strlen(str));
     return this;
 }
-}   // namespace ns_Json_Value_ctor_char
+}   // namespace ns_Json_Value_ctor_char_jsoncpp_2
 
 // @f4 0x141489ea0
 namespace ns_Json_Value_ctor_bool {
@@ -5355,23 +5355,23 @@ Record* Json_Value_ctor_bool(Record* record, char kind)
 }   // namespace ns_Json_Value_ctor_bool
 
 // @f4 0x141489ec0
-namespace ns_Json_ValueConstIterator_ctor_jsoncpp {
-// Json_ValueConstIterator_ctor_jsoncpp: copies the eight-byte payload from the source and writes a
+namespace ns_Json_ValueConstIterator_ctor_Tree_iterator {
+// Json_ValueConstIterator_ctor_Tree_iterator: copies the eight-byte payload from the source and writes a
 // null terminator just past it, returning the destination.  src: unknown (Q9)
 struct InlineString {
     uint64_t value;    // 0x00
     char terminator;   // 0x08
 };
 
-InlineString* Json_ValueConstIterator_ctor_jsoncpp(InlineString* dest, const InlineString* src) {
+InlineString* Json_ValueConstIterator_ctor_Tree_iterator(InlineString* dest, const InlineString* src) {
     dest->value = src->value;
     dest->terminator = 0;
     return dest;
 }
-}   // namespace ns_Json_ValueConstIterator_ctor_jsoncpp
+}   // namespace ns_Json_ValueConstIterator_ctor_Tree_iterator
 
 // @f4 0x141489ed0
-namespace ns_Json_ValueConstIterator_ctor_void {
+namespace ns_Json_ValueConstIterator_ctor_jsoncpp {
 struct Object
 {
 	volatile unsigned __int64 u0;
@@ -5379,16 +5379,16 @@ struct Object
 };
 
 
-Object* Json_ValueConstIterator_ctor_void(Object* apThis)
+Object* Json_ValueConstIterator_ctor_jsoncpp(Object* apThis)
 {
 	apThis->u0 = 0;
 	apThis->u8 = 1;
 	return apThis;
 }
-}   // namespace ns_Json_ValueConstIterator_ctor_void
+}   // namespace ns_Json_ValueConstIterator_ctor_jsoncpp
 
 // @f4 0x141489ee0
-namespace ns_Json_ValueIterator_ctor_jsoncpp {
+namespace ns_Json_ValueIterator_ctor_Tree_iterator {
 // src: reasoned layout: a pointer and an "empty" flag
 struct Slot {
     void* value;  // 00
@@ -5396,51 +5396,51 @@ struct Slot {
 };
 
 // src: reasoned; returns a filled slot by value. Name unknown.
-Slot Json_ValueIterator_ctor_jsoncpp(void* const& value)
+Slot Json_ValueIterator_ctor_Tree_iterator(void* const& value)
 {
     Slot slot;
     slot.value = value;
     slot.empty = false;
     return slot;
 }
-}   // namespace ns_Json_ValueIterator_ctor_jsoncpp
+}   // namespace ns_Json_ValueIterator_ctor_Tree_iterator
 
 // @f4 0x141489ef0
-namespace ns_Json_ValueIterator_ctor_Json_ValueIterator {
+namespace ns_Json_ValueIterator_ctor_jsoncpp {
 struct TargetStruct
 {
     uint64_t unk00;
     uint64_t unk08;
 };
 
-extern "C" TargetStruct* Json_ValueIterator_ctor_Json_ValueIterator(TargetStruct* self, TargetStruct* source)
+extern "C" TargetStruct* Json_ValueIterator_ctor_jsoncpp(TargetStruct* self, TargetStruct* source)
 {
     self->unk00 = source->unk00;
     self->unk08 = source->unk08;
 
     return self;
 }
-}   // namespace ns_Json_ValueIterator_ctor_Json_ValueIterator
+}   // namespace ns_Json_ValueIterator_ctor_jsoncpp
 
 // @f4 0x141489f10
-namespace ns_Json_ValueIterator_ctor_Json_ValueConstIterator {
+namespace ns_Json_ValueIterator_ctor_ValueConstIterator {
 struct TargetStruct
 {
     uint64_t unk00;
     uint64_t unk08;
 };
 
-extern "C" TargetStruct* Json_ValueIterator_ctor_Json_ValueConstIterator(TargetStruct* self, TargetStruct* source)
+extern "C" TargetStruct* Json_ValueIterator_ctor_ValueConstIterator(TargetStruct* self, TargetStruct* source)
 {
     self->unk00 = source->unk00;
     self->unk08 = source->unk08;
 
     return self;
 }
-}   // namespace ns_Json_ValueIterator_ctor_Json_ValueConstIterator
+}   // namespace ns_Json_ValueIterator_ctor_ValueConstIterator
 
 // @f4 0x141489f30
-namespace ns_Json_ValueIterator_ctor_void {
+namespace ns_Json_ValueIterator_ctor_jsoncpp_2 {
 struct Object
 {
 	volatile unsigned __int64 u0;
@@ -5448,16 +5448,16 @@ struct Object
 };
 
 
-Object* Json_ValueIterator_ctor_void(Object* apThis)
+Object* Json_ValueIterator_ctor_jsoncpp_2(Object* apThis)
 {
 	apThis->u0 = 0;
 	apThis->u8 = 1;
 	return apThis;
 }
-}   // namespace ns_Json_ValueIterator_ctor_void
+}   // namespace ns_Json_ValueIterator_ctor_jsoncpp_2
 
 // @f4 0x141489f40
-namespace ns_Json_ValueIteratorBase_ctor_jsoncpp {
+namespace ns_Json_ValueIteratorBase_ctor_Tree_iterator {
 // src: reasoned layout: a pointer and an "empty" flag
 struct Slot {
     void* value;  // 00
@@ -5465,17 +5465,17 @@ struct Slot {
 };
 
 // src: reasoned; returns a filled slot by value (a second instantiation). Name unknown.
-Slot Json_ValueIteratorBase_ctor_jsoncpp(void* const& value)
+Slot Json_ValueIteratorBase_ctor_Tree_iterator(void* const& value)
 {
     Slot slot;
     slot.value = value;
     slot.empty = false;
     return slot;
 }
-}   // namespace ns_Json_ValueIteratorBase_ctor_jsoncpp
+}   // namespace ns_Json_ValueIteratorBase_ctor_Tree_iterator
 
 // @f4 0x141489f50
-namespace ns_Json_ValueIteratorBase_ctor_void {
+namespace ns_Json_ValueIteratorBase_ctor_jsoncpp {
 struct Object
 {
 	volatile unsigned __int64 u0;
@@ -5483,13 +5483,13 @@ struct Object
 };
 
 
-Object* Json_ValueIteratorBase_ctor_void(Object* apThis)
+Object* Json_ValueIteratorBase_ctor_jsoncpp(Object* apThis)
 {
 	apThis->u0 = 0;
 	apThis->u8 = 1;
 	return apThis;
 }
-}   // namespace ns_Json_ValueIteratorBase_ctor_void
+}   // namespace ns_Json_ValueIteratorBase_ctor_jsoncpp
 
 // @f4 0x141489f60
 namespace ns_Json_Writer_ctor {
@@ -5548,33 +5548,33 @@ extern "C" Cls* std_Iterator_base12_ctor(Cls* self, void** src)
 }   // namespace ns_std_Iterator_base12_ctor
 
 // @f4 0x141489ff0
-namespace ns_std_Deque_alloc_dtor_jsoncpp {
+namespace ns_std_Deque_alloc_dtor_OurReader {
 extern "C" {
-    void operator_delete_void(void* param);
+    void operator_delete_BGSAIWorldLocation(void* param);
 }
 
-void std_Deque_alloc_dtor_jsoncpp(void** param) {
+void std_Deque_alloc_dtor_OurReader(void** param) {
     void* ptr = param[0];
-    operator_delete_void(ptr);
+    operator_delete_BGSAIWorldLocation(ptr);
     param[0] = nullptr;
 }
-}   // namespace ns_std_Deque_alloc_dtor_jsoncpp
+}   // namespace ns_std_Deque_alloc_dtor_OurReader
 
 // @f4 0x14148a020
-namespace ns_std_Deque_const_iterator_dtor_jsoncpp {
+namespace ns_std_Deque_const_iterator_dtor_OurReader {
 // Does nothing (an empty override or callback).
-void std_Deque_const_iterator_dtor_jsoncpp()
+void std_Deque_const_iterator_dtor_OurReader()
 {
 }
-}   // namespace ns_std_Deque_const_iterator_dtor_jsoncpp
+}   // namespace ns_std_Deque_const_iterator_dtor_OurReader
 
 // @f4 0x14148a030
-namespace ns_std_Deque_const_iterator_dtor_jsoncpp_2 {
+namespace ns_std_Deque_const_iterator_dtor_Reader {
 // Does nothing (an empty override or callback).
-void std_Deque_const_iterator_dtor_jsoncpp_2()
+void std_Deque_const_iterator_dtor_Reader()
 {
 }
-}   // namespace ns_std_Deque_const_iterator_dtor_jsoncpp_2
+}   // namespace ns_std_Deque_const_iterator_dtor_Reader
 
 // @f4 0x14148a040
 namespace ns_std_Deque_iterator_std_Deque_val_std_Deque_simple_types_Json_Value_dtor {
@@ -5585,20 +5585,20 @@ void std_Deque_iterator_std_Deque_val_std_Deque_simple_types_Json_Value_dtor()
 }   // namespace ns_std_Deque_iterator_std_Deque_val_std_Deque_simple_types_Json_Value_dtor
 
 // @f4 0x14148a050
-namespace ns_std_Deque_iterator_dtor_jsoncpp {
+namespace ns_std_Deque_iterator_dtor_OurReader {
 // Does nothing (an empty override or callback).
-void std_Deque_iterator_dtor_jsoncpp()
+void std_Deque_iterator_dtor_OurReader()
 {
 }
-}   // namespace ns_std_Deque_iterator_dtor_jsoncpp
+}   // namespace ns_std_Deque_iterator_dtor_OurReader
 
 // @f4 0x14148a060
-namespace ns_std_Deque_iterator_dtor_jsoncpp_2 {
+namespace ns_std_Deque_iterator_dtor_Reader {
 // Does nothing (an empty override or callback).
-void std_Deque_iterator_dtor_jsoncpp_2()
+void std_Deque_iterator_dtor_Reader()
 {
 }
-}   // namespace ns_std_Deque_iterator_dtor_jsoncpp_2
+}   // namespace ns_std_Deque_iterator_dtor_Reader
 
 // @f4 0x14148a070
 namespace ns_std_Deque_val_std_Deque_simple_types_Json_OurReader_ErrorInfo_dtor {
@@ -5609,7 +5609,7 @@ void std_Deque_val_std_Deque_simple_types_Json_OurReader_ErrorInfo_dtor()
 }   // namespace ns_std_Deque_val_std_Deque_simple_types_Json_OurReader_ErrorInfo_dtor
 
 // @f4 0x14148a080
-namespace ns_std_Tree_dtor_jsoncpp {
+namespace ns_std_Tree_dtor_Json {
 void FreeDefaultAlignedAllocation(void* block); // the engine's default free
 
 // src: reasoned (a list node: next first)
@@ -5628,23 +5628,23 @@ struct Iterator
 // src: reasoned (VS2012 std::list layout on the engine allocator: the head node first)
 struct List
 {
-    void               std_Tree_dtor_jsoncpp();
-    Iterator std_Tree_erase_jsoncpp_2(Node* first, Node* last); // erase
+    void               std_Tree_dtor_Json();
+    Iterator std_Tree_erase_Tmap_traits_Json_Value_jsoncpp(Node* first, Node* last); // erase
 
     Node* head; // 0x00
 };
 
 // Destructor: erases every node, then frees the head node.
-void List::std_Tree_dtor_jsoncpp()
+void List::std_Tree_dtor_Json()
 {
-    std_Tree_erase_jsoncpp_2(head->next, head);
+    std_Tree_erase_Tmap_traits_Json_Value_jsoncpp(head->next, head);
     FreeDefaultAlignedAllocation(head);
 }
-}   // namespace ns_std_Tree_dtor_jsoncpp
+}   // namespace ns_std_Tree_dtor_Json
 
 // @f4 0x14148a0b0
-namespace ns_std_Tree_dtor_jsoncpp_2 {
-void operator_delete_void(void* memory);  // operator delete
+namespace ns_std_Tree_dtor_Tset_traits_basic_string {
+void operator_delete_BGSAIWorldLocation(void* memory);  // operator delete
 
 // src: reasoned layout: a list whose head node starts with its first-node pointer
 struct Node {
@@ -5655,38 +5655,38 @@ struct List {
     Node* head;  // 00
 };
 
-void std_Tree_erase_jsoncpp_4(List* list, void** result, Node* first, Node* last);
+void std_Tree_erase_Tset_traits_basic_string_char_jsoncpp(List* list, void** result, Node* first, Node* last);
 
 // src: reasoned (std::list destructor): erases [head->next, head), then frees the head node. Name unknown.
-void std_Tree_dtor_jsoncpp_2(List* list)
+void std_Tree_dtor_Tset_traits_basic_string(List* list)
 {
     {
         void* result;
-        std_Tree_erase_jsoncpp_4(list, &result, list->head->next, list->head);
+        std_Tree_erase_Tset_traits_basic_string_char_jsoncpp(list, &result, list->head->next, list->head);
     }
-    operator_delete_void(list->head);
+    operator_delete_BGSAIWorldLocation(list->head);
 }
-}   // namespace ns_std_Tree_dtor_jsoncpp_2
+}   // namespace ns_std_Tree_dtor_Tset_traits_basic_string
 
 // @f4 0x14148a120
-namespace ns_std_Tree_comp_dtor_jsoncpp {
-void operator_delete_void(void*);
+namespace ns_std_Tree_comp_dtor_Json {
+void operator_delete_BGSAIWorldLocation(void*);
 
-void std_Tree_comp_dtor_jsoncpp(void* apArg1)
+void std_Tree_comp_dtor_Json(void* apArg1)
 {
-    operator_delete_void(*(void**)apArg1);
+    operator_delete_BGSAIWorldLocation(*(void**)apArg1);
 }
-}   // namespace ns_std_Tree_comp_dtor_jsoncpp
+}   // namespace ns_std_Tree_comp_dtor_Json
 
 // @f4 0x14148a130
-namespace ns_std_Tree_comp_dtor_jsoncpp_2 {
-void operator_delete_void(void*);
+namespace ns_std_Tree_comp_dtor_Tset_traits {
+void operator_delete_BGSAIWorldLocation(void*);
 
-void std_Tree_comp_dtor_jsoncpp_2(void* apArg1)
+void std_Tree_comp_dtor_Tset_traits(void* apArg1)
 {
-    operator_delete_void(*(void**)apArg1);
+    operator_delete_BGSAIWorldLocation(*(void**)apArg1);
 }
-}   // namespace ns_std_Tree_comp_dtor_jsoncpp_2
+}   // namespace ns_std_Tree_comp_dtor_Tset_traits
 
 // @f4 0x14148a140
 namespace ns_std_auto_ptr_Json_CharReader_dtor {
@@ -5753,7 +5753,7 @@ extern "C" void std_basic_ostringstream_dtor(void* self)
 // @f4 0x14148a1d0
 namespace ns_std_deque_dtor {
 void std_deque_Tidy(void* container);
-void operator_delete_void(void* memory);  // operator delete
+void operator_delete_BGSAIWorldLocation(void* memory);  // operator delete
 
 struct Container {
     void* storage;  // 00
@@ -5763,14 +5763,14 @@ struct Container {
 void std_deque_dtor(Container* container)
 {
     std_deque_Tidy(container);
-    operator_delete_void(container->storage);
+    operator_delete_BGSAIWorldLocation(container->storage);
     container->storage = 0;
 }
 }   // namespace ns_std_deque_dtor
 
 // @f4 0x14148a200
-namespace ns_std_map_dtor_jsoncpp {
-void operator_delete_void(void* memory);  // operator delete
+namespace ns_std_map_dtor_Json {
+void operator_delete_BGSAIWorldLocation(void* memory);  // operator delete
 
 // src: reasoned layout: a list whose head node starts with its first-node pointer
 struct Node {
@@ -5781,18 +5781,18 @@ struct List {
     Node* head;  // 00
 };
 
-void std_Tree_erase_jsoncpp_2(List* list, void** result, Node* first, Node* last);
+void std_Tree_erase_Tmap_traits_Json_Value_jsoncpp(List* list, void** result, Node* first, Node* last);
 
 // src: reasoned (std::list destructor, a second element type): erases [head->next, head), then frees the head. Name unknown.
-void std_map_dtor_jsoncpp(List* list)
+void std_map_dtor_Json(List* list)
 {
     {
         void* result;
-        std_Tree_erase_jsoncpp_2(list, &result, list->head->next, list->head);
+        std_Tree_erase_Tmap_traits_Json_Value_jsoncpp(list, &result, list->head->next, list->head);
     }
-    operator_delete_void(list->head);
+    operator_delete_BGSAIWorldLocation(list->head);
 }
-}   // namespace ns_std_map_dtor_jsoncpp
+}   // namespace ns_std_map_dtor_Json
 
 // @f4 0x14148a230
 namespace ns_std_pair_Json_Value_CZString_Json_Value_dtor_jsoncpp {
@@ -5873,7 +5873,7 @@ void std_pair_Json_Value_CZString_Json_Value_dtor_jsoncpp_2(Pair* object)
 }   // namespace ns_std_pair_Json_Value_CZString_Json_Value_dtor_jsoncpp_2
 
 // @f4 0x14148a2d0
-namespace ns_std_set_dtor_jsoncpp {
+namespace ns_std_set_dtor_char {
 // addr: 0x14148a2d0
 // src: reasoned name — tears down the held object and frees its storage.
 
@@ -5882,24 +5882,24 @@ struct HeldObject
     void* m_pField00;  // +0x00
 };
 
-void std_Tree_erase_jsoncpp_4(void** aHolder, void* aScratch, void* aField00, void* aObject);
+void std_Tree_erase_Tset_traits_basic_string_char_jsoncpp(void** aHolder, void* aScratch, void* aField00, void* aObject);
 void FreeDefaultAlignedAllocation(void* aBlock);
 
-void std_set_dtor_jsoncpp(HeldObject** aHolder)
+void std_set_dtor_char(HeldObject** aHolder)
 {
     {
         HeldObject* object = *aHolder;
         void* scratch;
-        std_Tree_erase_jsoncpp_4((void**)aHolder, &scratch, object->m_pField00, object);
+        std_Tree_erase_Tset_traits_basic_string_char_jsoncpp((void**)aHolder, &scratch, object->m_pField00, object);
     }
     FreeDefaultAlignedAllocation(*aHolder);
 }
-}   // namespace ns_std_set_dtor_jsoncpp
+}   // namespace ns_std_set_dtor_char
 
 // @f4 0x14148a300
 namespace ns_std_vector_Json_PathArgument_std_allocator_Json_PathArgument_dtor_jsoncpp {
 extern "C" {
-    void operator_delete_void(void* param);
+    void operator_delete_BGSAIWorldLocation(void* param);
 }
 
 struct TargetStruct {
@@ -5911,7 +5911,7 @@ struct TargetStruct {
 void std_vector_Json_PathArgument_std_allocator_Json_PathArgument_dtor_jsoncpp(TargetStruct* self) {
     void* sub_ptr = self->ptr_0;
     if (sub_ptr != nullptr) {
-        operator_delete_void(sub_ptr);
+        operator_delete_BGSAIWorldLocation(sub_ptr);
         self->ptr_0 = nullptr;
         self->ptr_8 = nullptr;
         self->ptr_10 = nullptr;
@@ -5920,37 +5920,37 @@ void std_vector_Json_PathArgument_std_allocator_Json_PathArgument_dtor_jsoncpp(T
 }   // namespace ns_std_vector_Json_PathArgument_std_allocator_Json_PathArgument_dtor_jsoncpp
 
 // @f4 0x14148a330
-namespace ns_std_vector_dtor_jsoncpp {
-void std_vector_Tidy_jsoncpp();
+namespace ns_std_vector_dtor_OurReader {
+void std_vector_Tidy_OurReader();
 
-void std_vector_dtor_jsoncpp(void)
+void std_vector_dtor_OurReader(void)
 {
-    std_vector_Tidy_jsoncpp();
+    std_vector_Tidy_OurReader();
     return;
 }
-}   // namespace ns_std_vector_dtor_jsoncpp
+}   // namespace ns_std_vector_dtor_OurReader
 
 // @f4 0x14148a340
-namespace ns_std_vector_dtor_jsoncpp_2 {
-void std_vector_Tidy_jsoncpp_2();
+namespace ns_std_vector_dtor_Reader {
+void std_vector_Tidy_Reader();
 
-void std_vector_dtor_jsoncpp_2(void)
+void std_vector_dtor_Reader(void)
 {
-    std_vector_Tidy_jsoncpp_2();
+    std_vector_Tidy_Reader();
     return;
 }
-}   // namespace ns_std_vector_dtor_jsoncpp_2
+}   // namespace ns_std_vector_dtor_Reader
 
 // @f4 0x14148a350
-namespace ns_std_vector_dtor_jsoncpp_3 {
-void std_vector_Tidy_jsoncpp_3();
+namespace ns_std_vector_dtor_basic_string {
+void std_vector_Tidy_basic_string();
 
-void std_vector_dtor_jsoncpp_3(void)
+void std_vector_dtor_basic_string(void)
 {
-    std_vector_Tidy_jsoncpp_3();
+    std_vector_Tidy_basic_string();
     return;
 }
-}   // namespace ns_std_vector_dtor_jsoncpp_3
+}   // namespace ns_std_vector_dtor_basic_string
 
 // @f4 0x14148a360
 namespace ns_std_vector_Json_PathArgument_std_allocator_Json_PathArgument_dtor_jsoncpp_2 {
@@ -6061,7 +6061,7 @@ Value::CommentInfo::~CommentInfo()
 
 // @f4 0x14148a500
 namespace ns_Json_OurReader_ErrorInfo_dtor {
-void operator_delete_void(void* memory);  // operator delete
+void operator_delete_BGSAIWorldLocation(void* memory);  // operator delete
 
 // src: reasoned (std::string at +0x18 of the object)
 struct Object {
@@ -6078,7 +6078,7 @@ struct Object {
 void Json_OurReader_ErrorInfo_dtor(Object* object)
 {
     if (object->reserve >= 16) {
-        operator_delete_void(object->pointer);
+        operator_delete_BGSAIWorldLocation(object->pointer);
     }
     object->reserve = 15;
     object->size = 0;
@@ -6230,7 +6230,7 @@ struct LargeObject {
 };
 
 // Releases one default-aligned block.  src: reasoned name
-extern "C" void operator_delete_void(void* block);
+extern "C" void operator_delete_BGSAIWorldLocation(void* block);
 
 // Releases the sub-object at +0x28.  src: reasoned name
 extern "C" void std_deque_Tidy(void* member);
@@ -6243,31 +6243,31 @@ extern "C" void std_deque_Json_Value_std_allocator_Json_Value_Tidy(LargeObject* 
 void Json_OurReader_dtor(LargeObject* self)
 {
     if (self->second.capacity >= 0x10)
-        operator_delete_void(*reinterpret_cast<void**>(self->second.buffer));
+        operator_delete_BGSAIWorldLocation(*reinterpret_cast<void**>(self->second.buffer));
     self->second.capacity = 0xF;
     self->second.size = 0;
     self->second.buffer[0] = 0;
 
     if (self->first.capacity >= 0x10)
-        operator_delete_void(*reinterpret_cast<void**>(self->first.buffer));
+        operator_delete_BGSAIWorldLocation(*reinterpret_cast<void**>(self->first.buffer));
     self->first.capacity = 0xF;
     self->first.size = 0;
     self->first.buffer[0] = 0;
 
     std_deque_Tidy(&self->block28);
-    operator_delete_void(self->block28);
+    operator_delete_BGSAIWorldLocation(self->block28);
     self->block28 = NULL;
 
     std_deque_Json_Value_std_allocator_Json_Value_Tidy(self);
 
-    operator_delete_void(self->block00);
+    operator_delete_BGSAIWorldLocation(self->block00);
     self->block00 = NULL;
 }
 }   // namespace ns_Json_OurReader_dtor
 
 // @f4 0x14148a6d0
 namespace ns_Json_PathArgument_dtor {
-void operator_delete_void(void* memory);  // operator delete
+void operator_delete_BGSAIWorldLocation(void* memory);  // operator delete
 
 // src: reasoned (std::string layout)
 struct String {
@@ -6283,7 +6283,7 @@ struct String {
 void Json_PathArgument_dtor(String* text)
 {
     if (text->reserve >= 16) {
-        operator_delete_void(text->pointer);
+        operator_delete_BGSAIWorldLocation(text->pointer);
     }
     text->reserve = 15;
     text->size = 0;
@@ -6340,7 +6340,7 @@ Json::StreamWriter::~StreamWriter()
 
 // @f4 0x14148a7b0
 namespace ns_Json_OurReader_StructuredError_dtor {
-void operator_delete_void(void* memory);  // operator delete
+void operator_delete_BGSAIWorldLocation(void* memory);  // operator delete
 
 // src: reasoned (std::string at +0x10 of the object)
 struct Object {
@@ -6358,7 +6358,7 @@ struct Object {
 void Json_OurReader_StructuredError_dtor(Object* object)
 {
     if (object->reserve >= 16) {
-        operator_delete_void(object->pointer);
+        operator_delete_BGSAIWorldLocation(object->pointer);
     }
     object->reserve = 15;
     object->size = 0;
@@ -6381,13 +6381,13 @@ struct InlineString {
 };
 
 // Releases the heap buffer, if any, and returns the string to its empty inline form.
-extern "C" void operator_delete_void(void* block);
+extern "C" void operator_delete_BGSAIWorldLocation(void* block);
 
 // src: reasoned name
 void Json_Reader_StructuredError_dtor(InlineString* self)
 {
     if (self->capacity >= 0x10)
-        operator_delete_void(self->heap);
+        operator_delete_BGSAIWorldLocation(self->heap);
     self->capacity = 0xf;
     self->size = 0;
     self->buffer[0] = 0;
@@ -6418,9 +6418,9 @@ struct String
     }
 };
 
-struct ChildValues_std_vector_Tidy_jsoncpp_3
+struct ChildValues_std_vector_Tidy_basic_string
 {
-    ~ChildValues_std_vector_Tidy_jsoncpp_3() throw();
+    ~ChildValues_std_vector_Tidy_basic_string() throw();
     void* first;
     void* last;
     void* end;
@@ -6442,7 +6442,7 @@ public:
     virtual void write();
 
 private:
-    ChildValues_std_vector_Tidy_jsoncpp_3 childValues;  // 0x08
+    ChildValues_std_vector_Tidy_basic_string childValues;  // 0x08
     String document;              // 0x20
     String indentString;          // 0x40
 };
@@ -6476,12 +6476,12 @@ struct Variant
     AllocationHeader* owned;
 };
 
-extern const wchar_t string_1352[];
-extern const wchar_t string_1345[];
+extern const wchar_t str_false_2[];
+extern const wchar_t str_src_lib_json_jsoncpp_cpp[];
 extern void Json_Value_CommentInfo_dtor(void*);
 
-extern "C" void std_Tree_erase_jsoncpp_2(void* data, uint32_t* local, void* second, void* first);
-extern "C" void operator_delete_void(void* block);
+extern "C" void std_Tree_erase_Tmap_traits_Json_Value_jsoncpp(void* data, uint32_t* local, void* second, void* first);
+extern "C" void operator_delete_BGSAIWorldLocation(void* block);
 void eh_vector_destructor_iterator(void* object, uint32_t alignment, uint32_t count, void (*callback)(void*));
 void operator_delete_array(void* block);
 
@@ -6508,14 +6508,14 @@ void Json_Value_dtor(Variant* value)
         {
             void* first = *(void**)ptr;
             uint32_t local;
-            std_Tree_erase_jsoncpp_2(ptr, &local, *(void**)first, first);
-            operator_delete_void(*(void**)ptr);
-            operator_delete_void(ptr);
+            std_Tree_erase_Tmap_traits_Json_Value_jsoncpp(ptr, &local, *(void**)first, first);
+            operator_delete_BGSAIWorldLocation(*(void**)ptr);
+            operator_delete_BGSAIWorldLocation(ptr);
         }
         break;
     }
     default:
-        _wassert(string_1352, string_1345, 0xb20);
+        _wassert(str_false_2, str_src_lib_json_jsoncpp_cpp, 0xb20);
         break;
     }
 
@@ -6555,12 +6555,12 @@ void std_Iterator_base12_dtor()
 }   // namespace ns_std_Iterator_base12_dtor
 
 // @f4 0x14148a9c0
-namespace ns_operator_delete_void_void {
+namespace ns_operator_delete_jsoncpp {
 // Does nothing (an empty override or callback).
-void operator_delete_void_void()
+void operator_delete_jsoncpp()
 {
 }
-}   // namespace ns_operator_delete_void_void
+}   // namespace ns_operator_delete_jsoncpp
 
 // @f4 0x14148a9d0
 namespace ns_Json_Value_CZString_operator_assign {
@@ -6583,7 +6583,7 @@ CZStringSwap* Json_Value_CZString_operator_assign(CZStringSwap* self, CZStringSw
 
 // @f4 0x14148aa20
 namespace ns_Json_OurReader_ErrorInfo_operator_assign {
-extern "C" void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(void* dst, void* src, uint64_t count, uint64_t index);
+extern "C" void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(void* dst, void* src, uint64_t count, uint64_t index);
 
 struct Data
 {
@@ -6600,7 +6600,7 @@ Data* Json_OurReader_ErrorInfo_operator_assign(Data* object, Data* source)
     object->unknown008 = source->unknown008;
     object->unknown010 = source->unknown010;
     if (object->unknown018 != source->unknown018)
-        std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(object->unknown018, source->unknown018, 0, -1);
+        std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(object->unknown018, source->unknown018, 0, -1);
     object->unknown038 = source->unknown038;
     return object;
 }
@@ -6608,7 +6608,7 @@ Data* Json_OurReader_ErrorInfo_operator_assign(Data* object, Data* source)
 
 // @f4 0x14148aa80
 namespace ns_Json_Reader_ErrorInfo_operator_assign {
-extern "C" void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(void* dst, void* src, uint64_t count, uint64_t index);
+extern "C" void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(void* dst, void* src, uint64_t count, uint64_t index);
 
 struct Data
 {
@@ -6625,7 +6625,7 @@ Data* Json_Reader_ErrorInfo_operator_assign(Data* object, Data* source)
     object->unknown008 = source->unknown008;
     object->unknown010 = source->unknown010;
     if (object->unknown018 != source->unknown018)
-        std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(object->unknown018, source->unknown018, 0, -1);
+        std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(object->unknown018, source->unknown018, 0, -1);
     object->unknown038 = source->unknown038;
     return object;
 }
@@ -6636,8 +6636,8 @@ namespace ns_Json_Value_operator_assign {
 // src: PC_PDB_2019 0x14148aae0
 // src: jsoncpp 1.6.2 src/lib_json/json_value.cpp (Value::operator=)
 
-extern wchar_t string_1345[];
-extern wchar_t string_1352[];
+extern wchar_t str_src_lib_json_jsoncpp_cpp[];
+extern wchar_t str_false_2[];
 extern void (__cdecl* imp_wassert)(const wchar_t*, const wchar_t*, unsigned int);
 
 namespace Json {
@@ -6748,7 +6748,7 @@ namespace ns_Json_Value_operator_eq {
 // src: PC_PDB_2019 0x14148aef0
 // src: jsoncpp 1.6.2 src/lib_json/json_value.cpp (Value::operator==)
 
-extern wchar_t string_1345[];
+extern wchar_t str_src_lib_json_jsoncpp_cpp[];
 extern void (__cdecl* imp_wassert)(const wchar_t*, const wchar_t*, unsigned int);
 
 namespace Json {
@@ -6783,7 +6783,7 @@ private:
   unsigned long long start_;
   unsigned long long limit_;
 };
-extern wchar_t string_1352[];
+extern wchar_t str_false_2[];
 inline static void decodePrefixedString(bool isPrefixed, char const* prefixed, unsigned* length, char const** value) {
   if (!isPrefixed) {
     *length = unsigned(strlen(prefixed));
@@ -6828,7 +6828,7 @@ bool Value::operator==(const Value& other) const {
     return value_.map_->size() == other.value_.map_->size() &&
            (*value_.map_) == (*other.value_.map_);
   default:
-    if (!(false)) imp_wassert(string_1352, string_1345, 2978);
+    if (!(false)) imp_wassert(str_false_2, str_src_lib_json_jsoncpp_cpp, 2978);
   }
   return false;
 }
@@ -6847,7 +6847,7 @@ bool Json_Value_operator_ne()
 }   // namespace ns_Json_Value_operator_ne
 
 // @f4 0x14148b3a0
-namespace ns_Json_Value_operator_index_jsoncpp {
+namespace ns_Json_Value_operator_index_int_jsoncpp {
 // Json::Value::operator[](int index)
 // src: PC_PDB_2019 0x14148b3a0 (CRT/lib_json/jsoncpp.cpp); body as in jsoncpp (JSON_ASSERT_MESSAGE).
 
@@ -6889,17 +6889,17 @@ namespace Json
         return (*this)[ArrayIndex(index)];
     }
 }
-}   // namespace ns_Json_Value_operator_index_jsoncpp
+}   // namespace ns_Json_Value_operator_index_int_jsoncpp
 
 // @f4 0x14148b470
-namespace ns_Json_Value_operator_index_jsoncpp_2 {
+namespace ns_Json_Value_operator_index_uint_jsoncpp {
 // src: PC_PDB_2019 0x14148b470
 // src: jsoncpp 1.6.2 src/lib_json/json_value.cpp (Value::operator[](ArrayIndex))
 
 namespace Json { class Value; }
 extern const Json::Value* Json_Value_nullRef;
-extern wchar_t string_1345[];
-extern wchar_t string_1350[];
+extern wchar_t str_src_lib_json_jsoncpp_cpp[];
+extern wchar_t str_false_oss_str_c_str[];
 extern void (__cdecl* imp_wassert)(const wchar_t*, const wchar_t*, unsigned int);
 
 namespace Json {
@@ -7012,7 +7012,7 @@ Value& Value::operator[](unsigned int index) {
   if (!(type_ == nullValue || type_ == arrayValue)) {
     std::ostringstream oss;
     oss << "in Json::Value::operator[](ArrayIndex): requires arrayValue";
-    imp_wassert(string_1350, string_1345, 3309);
+    imp_wassert(str_false_oss_str_c_str, str_src_lib_json_jsoncpp_cpp, 3309);
     abort();
   }
   if (type_ == nullValue)
@@ -7027,23 +7027,23 @@ Value& Value::operator[](unsigned int index) {
   return (*it).second;
 }
 }
-}   // namespace ns_Json_Value_operator_index_jsoncpp_2
+}   // namespace ns_Json_Value_operator_index_uint_jsoncpp
 
 // @f4 0x14148b6d0
-namespace ns_Json_Value_operator_index_jsoncpp_3 {
+namespace ns_Json_Value_operator_index_char_jsoncpp {
 extern "C" unsigned long long strlen(const char* text);
 
 void* Json_Value_resolveReference(void* object, const char* begin, const char* end);
 
 // src: reasoned; passes a C string to Json_Value_resolveReference as a begin/end range (inlined strlen). Name unknown.
-void* Json_Value_operator_index_jsoncpp_2(void* object, const char* text)
+void* Json_Value_operator_index_char_jsoncpp(void* object, const char* text)
 {
     return Json_Value_resolveReference(object, text, text + strlen(text));
 }
-}   // namespace ns_Json_Value_operator_index_jsoncpp_3
+}   // namespace ns_Json_Value_operator_index_char_jsoncpp
 
 // @f4 0x14148b6f0
-namespace ns_Json_Value_operator_index_basic_string_char_char_traits_char_allocator_char {
+namespace ns_Json_Value_operator_index_basic_string {
 extern void* Json_Value_nullRef;
 
 void* Json_Value_find(void* object, const char* begin, const char* end);
@@ -7056,7 +7056,7 @@ struct Buffer
     uint64_t capacity;
 };
 
-void* Json_Value_operator_index_basic_string_char_char_traits_char_allocator_char(void* object, const Buffer* buffer)
+void* Json_Value_operator_index_basic_string(void* object, const Buffer* buffer)
 {
     uint64_t capacity = buffer->capacity;
     const char* source;
@@ -7076,12 +7076,12 @@ void* Json_Value_operator_index_basic_string_char_char_traits_char_allocator_cha
         result = Json_Value_nullRef;
     return result;
 }
-}   // namespace ns_Json_Value_operator_index_basic_string_char_char_traits_char_allocator_char
+}   // namespace ns_Json_Value_operator_index_basic_string
 
 // @f4 0x14148b810
 #pragma push_macro("JSON_ASSERT_MESSAGE")
 #pragma push_macro("JSON_FAIL_MESSAGE")
-namespace ns_Json_Value_operator_index_jsoncpp_5 {
+namespace ns_Json_Value_operator_index_uint_jsoncpp_2 {
 void FreeDefaultAlignedAllocation(void* memory);
 
 // The engine routes the global delete through its own heap.
@@ -7243,12 +7243,12 @@ namespace Json
         return (*it).second;
     }
 }
-}   // namespace ns_Json_Value_operator_index_jsoncpp_5
+}   // namespace ns_Json_Value_operator_index_uint_jsoncpp_2
 #pragma pop_macro("JSON_ASSERT_MESSAGE")
 #pragma pop_macro("JSON_FAIL_MESSAGE")
 
 // @f4 0x14148b960
-namespace ns_Json_Value_operator_index_jsoncpp_6 {
+namespace ns_Json_Value_operator_index_char_jsoncpp_2 {
 extern "C" unsigned long long strlen(const char* text);
 
 extern void* Json_Value_nullRef;
@@ -7256,7 +7256,7 @@ extern void* Json_Value_nullRef;
 void* Json_Value_find(void* object, const char* begin, const char* end);
 
 // src: reasoned; looks the C string up (Json_Value_find over its range), falling back to the global default. Name unknown.
-void* Json_Value_operator_index_jsoncpp_4(void* object, const char* text)
+void* Json_Value_operator_index_char_jsoncpp_2(void* object, const char* text)
 {
     void* found = Json_Value_find(object, text, text + strlen(text));
     if (!found) {
@@ -7264,10 +7264,10 @@ void* Json_Value_operator_index_jsoncpp_4(void* object, const char* text)
     }
     return found;
 }
-}   // namespace ns_Json_Value_operator_index_jsoncpp_6
+}   // namespace ns_Json_Value_operator_index_char_jsoncpp_2
 
 // @f4 0x14148bad0
-namespace ns_std_Deque_iterator_operator_mul_jsoncpp {
+namespace ns_std_Deque_iterator_operator_mul_OurReader {
 // A table of buckets whose count is a power of two.
 struct BucketTable {
     uint64_t unk00;
@@ -7277,7 +7277,7 @@ struct BucketTable {
 
 // Refers to a table through its owner and carries the hash to look up.
 struct BucketCursor {
-    void* std_Deque_iterator_operator_mul_jsoncpp() const throw();
+    void* std_Deque_iterator_operator_mul_OurReader() const throw();
 
     BucketTable** owner;
     uint64_t unk08;
@@ -7285,15 +7285,15 @@ struct BucketCursor {
 };
 
 // The bucket the hash falls into.
-void* BucketCursor::std_Deque_iterator_operator_mul_jsoncpp() const throw()
+void* BucketCursor::std_Deque_iterator_operator_mul_OurReader() const throw()
 {
     BucketTable* table = !owner ? 0 : *owner;
     return table->buckets[(table->count - 1) & hash];
 }
-}   // namespace ns_std_Deque_iterator_operator_mul_jsoncpp
+}   // namespace ns_std_Deque_iterator_operator_mul_OurReader
 
 // @f4 0x14148bb10
-namespace ns_std_Deque_iterator_operator_mul_jsoncpp_2 {
+namespace ns_std_Deque_iterator_operator_mul_Reader {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 
 // A table of buckets whose count is a power of two.
@@ -7305,7 +7305,7 @@ struct BucketTable {
 
 // Refers to a table through its owner and carries the hash to look up.
 struct BucketCursor {
-    void* std_Deque_iterator_operator_mul_jsoncpp_2() const throw();
+    void* std_Deque_iterator_operator_mul_Reader() const throw();
 
     BucketTable** owner;
     uint64_t unk08;
@@ -7313,12 +7313,12 @@ struct BucketCursor {
 };
 
 // The bucket the hash falls into.
-void* BucketCursor::std_Deque_iterator_operator_mul_jsoncpp_2() const throw()
+void* BucketCursor::std_Deque_iterator_operator_mul_Reader() const throw()
 {
     BucketTable* table = !owner ? 0 : *owner;
     return table->buckets[(table->count - 1) & hash];
 }
-}   // namespace ns_std_Deque_iterator_operator_mul_jsoncpp_2
+}   // namespace ns_std_Deque_iterator_operator_mul_Reader
 
 // @f4 0x14148bb50
 namespace ns_std_Tree_const_iterator_operator_mul {
@@ -7387,28 +7387,28 @@ uint8_t* Object::std_Tree_unchecked_const_iterator_operator_mul() const
 }   // namespace ns_std_Tree_unchecked_const_iterator_operator_mul
 
 // @f4 0x14148bb80
-namespace ns_std_Vector_const_iterator_operator_mul_jsoncpp {
-__int64 std_Vector_const_iterator_operator_mul_jsoncpp(const __int64* value)
+namespace ns_std_Vector_const_iterator_operator_mul_Json_PathArgument_jsoncpp {
+__int64 std_Vector_const_iterator_operator_mul_Json_PathArgument_jsoncpp(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_std_Vector_const_iterator_operator_mul_jsoncpp
+}   // namespace ns_std_Vector_const_iterator_operator_mul_Json_PathArgument_jsoncpp
 
 // @f4 0x14148bb90
-namespace ns_std_Vector_const_iterator_operator_mul_jsoncpp_2 {
-__int64 std_Vector_const_iterator_operator_mul_jsoncpp_2(const __int64* value)
+namespace ns_std_Vector_const_iterator_operator_mul_basic_string {
+__int64 std_Vector_const_iterator_operator_mul_basic_string(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_std_Vector_const_iterator_operator_mul_jsoncpp_2
+}   // namespace ns_std_Vector_const_iterator_operator_mul_basic_string
 
 // @f4 0x14148bba0
-namespace ns_std_Vector_const_iterator_operator_mul_jsoncpp_3 {
-__int64 std_Vector_const_iterator_operator_mul_jsoncpp_3(const __int64* value)
+namespace ns_std_Vector_const_iterator_operator_mul_Json_PathArgument_jsoncpp_2 {
+__int64 std_Vector_const_iterator_operator_mul_Json_PathArgument_jsoncpp_2(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_std_Vector_const_iterator_operator_mul_jsoncpp_3
+}   // namespace ns_std_Vector_const_iterator_operator_mul_Json_PathArgument_jsoncpp_2
 
 // @f4 0x14148bbb0
 namespace ns_std_Vector_iterator_operator_mul {
@@ -7419,76 +7419,76 @@ __int64 std_Vector_iterator_operator_mul(const __int64* value)
 }   // namespace ns_std_Vector_iterator_operator_mul
 
 // @f4 0x14148bbc0
-namespace ns_std_Deque_const_iterator_operator_inc_jsoncpp {
+namespace ns_std_Deque_const_iterator_operator_inc_OurReader {
 struct Object
 {
-    Object& std_Deque_const_iterator_operator_inc_jsoncpp();
+    Object& std_Deque_const_iterator_operator_inc_OurReader();
 
     uint8_t unk00[0x10];
     uint64_t count; // 0x10
 };
 
 // Increments the count and returns the object.
-Object& Object::std_Deque_const_iterator_operator_inc_jsoncpp()
+Object& Object::std_Deque_const_iterator_operator_inc_OurReader()
 {
     ++count;
     return *this;
 }
-}   // namespace ns_std_Deque_const_iterator_operator_inc_jsoncpp
+}   // namespace ns_std_Deque_const_iterator_operator_inc_OurReader
 
 // @f4 0x14148bbd0
-namespace ns_std_Deque_const_iterator_operator_inc_jsoncpp_2 {
+namespace ns_std_Deque_const_iterator_operator_inc_Reader {
 struct Object
 {
-    Object& std_Deque_const_iterator_operator_inc_jsoncpp_2();
+    Object& std_Deque_const_iterator_operator_inc_Reader();
 
     uint8_t unk00[0x10];
     uint64_t count; // 0x10
 };
 
 // Increments the count and returns the object.
-Object& Object::std_Deque_const_iterator_operator_inc_jsoncpp_2()
+Object& Object::std_Deque_const_iterator_operator_inc_Reader()
 {
     ++count;
     return *this;
 }
-}   // namespace ns_std_Deque_const_iterator_operator_inc_jsoncpp_2
+}   // namespace ns_std_Deque_const_iterator_operator_inc_Reader
 
 // @f4 0x14148bbe0
-namespace ns_std_Deque_iterator_operator_inc_jsoncpp {
+namespace ns_std_Deque_iterator_operator_inc_OurReader {
 struct Object
 {
-    Object& std_Deque_iterator_operator_inc_jsoncpp();
+    Object& std_Deque_iterator_operator_inc_OurReader();
 
     uint8_t unk00[0x10];
     uint64_t count; // 0x10
 };
 
 // Increments the count and returns the object.
-Object& Object::std_Deque_iterator_operator_inc_jsoncpp()
+Object& Object::std_Deque_iterator_operator_inc_OurReader()
 {
     ++count;
     return *this;
 }
-}   // namespace ns_std_Deque_iterator_operator_inc_jsoncpp
+}   // namespace ns_std_Deque_iterator_operator_inc_OurReader
 
 // @f4 0x14148bbf0
-namespace ns_std_Deque_iterator_operator_inc_jsoncpp_2 {
+namespace ns_std_Deque_iterator_operator_inc_Reader {
 struct Object
 {
-    Object& std_Deque_iterator_operator_inc_jsoncpp_2();
+    Object& std_Deque_iterator_operator_inc_Reader();
 
     uint8_t unk00[0x10];
     uint64_t count; // 0x10
 };
 
 // Increments the count and returns the object.
-Object& Object::std_Deque_iterator_operator_inc_jsoncpp_2()
+Object& Object::std_Deque_iterator_operator_inc_Reader()
 {
     ++count;
     return *this;
 }
-}   // namespace ns_std_Deque_iterator_operator_inc_jsoncpp_2
+}   // namespace ns_std_Deque_iterator_operator_inc_Reader
 
 // @f4 0x14148bc00
 namespace ns_std_String_const_iterator_operator_inc {
@@ -7500,7 +7500,7 @@ uint64_t* IncrementAndReturnCounter(uint64_t* counter) {
 }   // namespace ns_std_String_const_iterator_operator_inc
 
 // @f4 0x14148bc10
-namespace ns_std_Tree_const_iterator_operator_inc_jsoncpp {
+namespace ns_std_Tree_const_iterator_operator_inc_pair_Json_Value_CZString_int {
 struct TreeNode
 {
     TreeNode* Left;                         // +0x00
@@ -7547,10 +7547,10 @@ public:
 };
 
 TreeConstIterator (TreeConstIterator::*g_pfnPostIncrement)(int) = &TreeConstIterator::operator++;
-}   // namespace ns_std_Tree_const_iterator_operator_inc_jsoncpp
+}   // namespace ns_std_Tree_const_iterator_operator_inc_pair_Json_Value_CZString_int
 
 // @f4 0x14148bc70
-namespace ns_std_Tree_const_iterator_operator_inc_jsoncpp_2 {
+namespace ns_std_Tree_const_iterator_operator_inc_jsoncpp {
 // Red-black tree node as laid out by the standard library map/set.
 struct TreeNode
 {
@@ -7567,7 +7567,7 @@ struct TreeIterator
 };
 
 // Advances a map/set iterator to the next node in order (operator++).
-TreeIterator* std_Tree_const_iterator_operator_inc_jsoncpp(TreeIterator* it)
+TreeIterator* std_Tree_const_iterator_operator_inc_pair(TreeIterator* it)
 {
     if (it->node->isNil)
     {
@@ -7588,10 +7588,10 @@ TreeIterator* std_Tree_const_iterator_operator_inc_jsoncpp(TreeIterator* it)
     }
     return it;
 }
-}   // namespace ns_std_Tree_const_iterator_operator_inc_jsoncpp_2
+}   // namespace ns_std_Tree_const_iterator_operator_inc_jsoncpp
 
 // @f4 0x14148bcd0
-namespace ns_std_Tree_const_iterator_operator_inc_jsoncpp_3 {
+namespace ns_std_Tree_const_iterator_operator_inc_basic_string_char_char_traits_int {
 typedef std::map<uint32_t, void*> HandleMap;
 
 // Iterator of a std::map<uint32_t, void*>; the member below is its post-increment (VS2012 <xtree>).
@@ -7607,10 +7607,10 @@ HandleMap::iterator HandleMapIterator::std_Tree_const_iterator_operator_inc_int(
     ++*this;
     return previous;
 }
-}   // namespace ns_std_Tree_const_iterator_operator_inc_jsoncpp_3
+}   // namespace ns_std_Tree_const_iterator_operator_inc_basic_string_char_char_traits_int
 
 // @f4 0x14148bd30
-namespace ns_std_Tree_const_iterator_operator_inc_jsoncpp_4 {
+namespace ns_std_Tree_const_iterator_operator_inc_basic_string {
 // Red-black tree node as laid out by the standard library map/set.
 struct TreeNode
 {
@@ -7627,7 +7627,7 @@ struct TreeIterator
 };
 
 // Advances a map/set iterator to the next node in order (operator++).
-TreeIterator* std_Tree_const_iterator_operator_inc_jsoncpp_2(TreeIterator* it)
+TreeIterator* std_Tree_const_iterator_operator_inc_basic_string_char(TreeIterator* it)
 {
     if (it->node->isNil)
     {
@@ -7648,7 +7648,7 @@ TreeIterator* std_Tree_const_iterator_operator_inc_jsoncpp_2(TreeIterator* it)
     }
     return it;
 }
-}   // namespace ns_std_Tree_const_iterator_operator_inc_jsoncpp_4
+}   // namespace ns_std_Tree_const_iterator_operator_inc_basic_string
 
 // @f4 0x14148bd90
 namespace ns_std_Tree_iterator_operator_inc {
@@ -7694,7 +7694,7 @@ TreeIterator& TreeIterator::std_Tree_iterator_operator_inc()
 }   // namespace ns_std_Tree_iterator_operator_inc
 
 // @f4 0x14148bdf0
-namespace ns_std_Tree_unchecked_const_iterator_operator_inc_jsoncpp {
+namespace ns_std_Tree_unchecked_const_iterator_operator_inc_pair {
 struct TreeNode
 {
     TreeNode* left;       // 0x00
@@ -7715,10 +7715,10 @@ struct TreeIterator
 {
     TreeNode* ptr;
 
-    TreeIterator* std_Tree_unchecked_const_iterator_operator_inc_jsoncpp();
+    TreeIterator* std_Tree_unchecked_const_iterator_operator_inc_pair();
 };
 
-TreeIterator* TreeIterator::std_Tree_unchecked_const_iterator_operator_inc_jsoncpp()
+TreeIterator* TreeIterator::std_Tree_unchecked_const_iterator_operator_inc_pair()
 {
     if (!ptr->isnil)
     {
@@ -7736,10 +7736,10 @@ TreeIterator* TreeIterator::std_Tree_unchecked_const_iterator_operator_inc_jsonc
     }
     return this;
 }
-}   // namespace ns_std_Tree_unchecked_const_iterator_operator_inc_jsoncpp
+}   // namespace ns_std_Tree_unchecked_const_iterator_operator_inc_pair
 
 // @f4 0x14148be50
-namespace ns_std_Tree_unchecked_const_iterator_operator_inc_jsoncpp_2 {
+namespace ns_std_Tree_unchecked_const_iterator_operator_inc_basic_string {
 // Stand-in tree node: three child links at 0x00/0x08/0x10 and a flag byte at 0x19.
 struct RebalanceNode {
     RebalanceNode* child0;
@@ -7751,7 +7751,7 @@ struct RebalanceNode {
 };
 
 // src: reasoned name — relinks a node's child link after a tree rebalance.
-RebalanceNode* std_Tree_unchecked_const_iterator_operator_inc_jsoncpp_2(RebalanceNode* self) {
+RebalanceNode* std_Tree_unchecked_const_iterator_operator_inc_basic_string(RebalanceNode* self) {
     RebalanceNode* p = self->child0;
     if (p->flag == 0) {
         RebalanceNode* q = p->child2;
@@ -7777,23 +7777,23 @@ RebalanceNode* std_Tree_unchecked_const_iterator_operator_inc_jsoncpp_2(Rebalanc
     }
     return self;
 }
-}   // namespace ns_std_Tree_unchecked_const_iterator_operator_inc_jsoncpp_2
+}   // namespace ns_std_Tree_unchecked_const_iterator_operator_inc_basic_string
 
 // @f4 0x14148beb0
-namespace ns_std_Vector_const_iterator_operator_inc_jsoncpp {
+namespace ns_std_Vector_const_iterator_operator_inc_basic_string {
 struct Obj {
     unsigned __int64 m_value;
 };
-Obj* std_Vector_const_iterator_operator_inc_jsoncpp(Obj* self) { self->m_value += 0x20; return self; }
-}   // namespace ns_std_Vector_const_iterator_operator_inc_jsoncpp
+Obj* std_Vector_const_iterator_operator_inc_basic_string(Obj* self) { self->m_value += 0x20; return self; }
+}   // namespace ns_std_Vector_const_iterator_operator_inc_basic_string
 
 // @f4 0x14148bec0
-namespace ns_std_Vector_const_iterator_operator_inc_jsoncpp_2 {
+namespace ns_std_Vector_const_iterator_operator_inc_Json {
 struct Obj {
     unsigned __int64 m_value;
 };
-Obj* std_Vector_const_iterator_operator_inc_jsoncpp_2(Obj* self) { self->m_value += 0x28; return self; }
-}   // namespace ns_std_Vector_const_iterator_operator_inc_jsoncpp_2
+Obj* std_Vector_const_iterator_operator_inc_Json(Obj* self) { self->m_value += 0x28; return self; }
+}   // namespace ns_std_Vector_const_iterator_operator_inc_Json
 
 // @f4 0x14148bed0
 namespace ns_std_Vector_iterator_operator_inc {
@@ -7804,112 +7804,112 @@ Obj* std_Vector_iterator_operator_inc(Obj* self) { self->m_value += 0x20; return
 }   // namespace ns_std_Vector_iterator_operator_inc
 
 // @f4 0x14148bee0
-namespace ns_std_Deque_const_iterator_operator_dec_jsoncpp {
+namespace ns_std_Deque_const_iterator_operator_dec_OurReader {
 struct Object
 {
-    Object& std_Deque_const_iterator_operator_dec_jsoncpp();
+    Object& std_Deque_const_iterator_operator_dec_OurReader();
 
     uint8_t unk00[0x10];
     uint64_t count; // 0x10
 };
 
 // Decrements the count and returns the object.
-Object& Object::std_Deque_const_iterator_operator_dec_jsoncpp()
+Object& Object::std_Deque_const_iterator_operator_dec_OurReader()
 {
     --count;
     return *this;
 }
-}   // namespace ns_std_Deque_const_iterator_operator_dec_jsoncpp
+}   // namespace ns_std_Deque_const_iterator_operator_dec_OurReader
 
 // @f4 0x14148bef0
-namespace ns_std_Deque_const_iterator_operator_dec_jsoncpp_2 {
+namespace ns_std_Deque_const_iterator_operator_dec_Reader {
 struct Object
 {
-    Object& std_Deque_const_iterator_operator_dec_jsoncpp_2();
+    Object& std_Deque_const_iterator_operator_dec_Reader();
 
     uint8_t unk00[0x10];
     uint64_t count; // 0x10
 };
 
 // Decrements the count and returns the object.
-Object& Object::std_Deque_const_iterator_operator_dec_jsoncpp_2()
+Object& Object::std_Deque_const_iterator_operator_dec_Reader()
 {
     --count;
     return *this;
 }
-}   // namespace ns_std_Deque_const_iterator_operator_dec_jsoncpp_2
+}   // namespace ns_std_Deque_const_iterator_operator_dec_Reader
 
 // @f4 0x14148bf00
-namespace ns_std_Deque_iterator_operator_dec_jsoncpp {
+namespace ns_std_Deque_iterator_operator_dec_OurReader {
 struct Object
 {
-    Object& std_Deque_iterator_operator_dec_jsoncpp();
+    Object& std_Deque_iterator_operator_dec_OurReader();
 
     uint8_t unk00[0x10];
     uint64_t count; // 0x10
 };
 
 // Decrements the count and returns the object.
-Object& Object::std_Deque_iterator_operator_dec_jsoncpp()
+Object& Object::std_Deque_iterator_operator_dec_OurReader()
 {
     --count;
     return *this;
 }
-}   // namespace ns_std_Deque_iterator_operator_dec_jsoncpp
+}   // namespace ns_std_Deque_iterator_operator_dec_OurReader
 
 // @f4 0x14148bf10
-namespace ns_std_Deque_iterator_operator_dec_jsoncpp_2 {
+namespace ns_std_Deque_iterator_operator_dec_Reader {
 struct Object
 {
-    Object& std_Deque_iterator_operator_dec_jsoncpp_2();
+    Object& std_Deque_iterator_operator_dec_Reader();
 
     uint8_t unk00[0x10];
     uint64_t count; // 0x10
 };
 
 // Decrements the count and returns the object.
-Object& Object::std_Deque_iterator_operator_dec_jsoncpp_2()
+Object& Object::std_Deque_iterator_operator_dec_Reader()
 {
     --count;
     return *this;
 }
-}   // namespace ns_std_Deque_iterator_operator_dec_jsoncpp_2
+}   // namespace ns_std_Deque_iterator_operator_dec_Reader
 
 // @f4 0x14148bf20
-namespace ns_std_Tree_const_iterator_operator_dec_jsoncpp {
-void std_Tree_unchecked_const_iterator_operator_dec_jsoncpp(void* apThis);
+namespace ns_std_Tree_const_iterator_operator_dec_Json {
+void std_Tree_unchecked_const_iterator_operator_dec_Json(void* apThis);
 
-void* std_Tree_const_iterator_operator_dec_jsoncpp(void* apThis)
+void* std_Tree_const_iterator_operator_dec_Json(void* apThis)
 {
-	std_Tree_unchecked_const_iterator_operator_dec_jsoncpp(apThis);
+	std_Tree_unchecked_const_iterator_operator_dec_Json(apThis);
 	return apThis;
 }
-}   // namespace ns_std_Tree_const_iterator_operator_dec_jsoncpp
+}   // namespace ns_std_Tree_const_iterator_operator_dec_Json
 
 // @f4 0x14148bf40
-namespace ns_std_Tree_const_iterator_operator_dec_jsoncpp_2 {
-void std_Tree_unchecked_const_iterator_operator_dec_jsoncpp_2(void* apThis);
+namespace ns_std_Tree_const_iterator_operator_dec_basic_string_char_traits {
+void std_Tree_unchecked_const_iterator_operator_dec_basic_string_char_traits(void* apThis);
 
-void* std_Tree_const_iterator_operator_dec_jsoncpp_2(void* apThis)
+void* std_Tree_const_iterator_operator_dec_basic_string_char_traits(void* apThis)
 {
-	std_Tree_unchecked_const_iterator_operator_dec_jsoncpp_2(apThis);
+	std_Tree_unchecked_const_iterator_operator_dec_basic_string_char_traits(apThis);
 	return apThis;
 }
-}   // namespace ns_std_Tree_const_iterator_operator_dec_jsoncpp_2
+}   // namespace ns_std_Tree_const_iterator_operator_dec_basic_string_char_traits
 
 // @f4 0x14148bf60
-namespace ns_std_Tree_iterator_operator_dec_jsoncpp {
-void std_Tree_unchecked_const_iterator_operator_dec_jsoncpp(void* apThis);
+namespace ns_std_Tree_iterator_operator_dec_Json {
+void std_Tree_unchecked_const_iterator_operator_dec_Json(void* apThis);
 
-void* std_Tree_iterator_operator_dec_jsoncpp(void* apThis)
+void* std_Tree_iterator_operator_dec_Json(void* apThis)
 {
-	std_Tree_unchecked_const_iterator_operator_dec_jsoncpp(apThis);
+	std_Tree_unchecked_const_iterator_operator_dec_Json(apThis);
 	return apThis;
 }
-}   // namespace ns_std_Tree_iterator_operator_dec_jsoncpp
+}   // namespace ns_std_Tree_iterator_operator_dec_Json
 
 // @f4 0x14148bf80
-namespace ns_std_Tree_unchecked_const_iterator_operator_dec_jsoncpp {
+namespace ns_std_Tree_unchecked_const_iterator_operator_dec_Json {
 // A red-black tree node of a std::map (VS2012 layout).
 struct TreeNode {
     TreeNode* left;
@@ -7944,10 +7944,10 @@ TreeIterator& TreeIterator::operator--()
     }
     return *this;
 }
-}   // namespace ns_std_Tree_unchecked_const_iterator_operator_dec_jsoncpp
+}   // namespace ns_std_Tree_unchecked_const_iterator_operator_dec_Json
 
 // @f4 0x14148c000
-namespace ns_std_Tree_unchecked_const_iterator_operator_dec_jsoncpp_2 {
+namespace ns_std_Tree_unchecked_const_iterator_operator_dec_basic_string_char_traits {
 // A red-black tree node of a std::map (VS2012 layout).
 struct TreeNode {
     TreeNode* left;
@@ -7982,11 +7982,11 @@ TreeIterator& TreeIterator::operator--()
     }
     return *this;
 }
-}   // namespace ns_std_Tree_unchecked_const_iterator_operator_dec_jsoncpp_2
+}   // namespace ns_std_Tree_unchecked_const_iterator_operator_dec_basic_string_char_traits
 
 // @f4 0x14148c080
-namespace ns_std_Deque_const_iterator_operator_sub_jsoncpp {
-// std_Deque_const_iterator_operator_sub_jsoncpp: distance between two records, from the 64-bit value each stores at 0x10.
+namespace ns_std_Deque_const_iterator_operator_sub_OurReader {
+// std_Deque_const_iterator_operator_sub_OurReader: distance between two records, from the 64-bit value each stores at 0x10.
 // src: reasoned - the function reads the second record's value, then the first record's,
 // and returns the difference.
 struct Record
@@ -7996,17 +7996,17 @@ struct Record
     volatile unsigned __int64 value10;
 };
 
-unsigned __int64 std_Deque_const_iterator_operator_sub_jsoncpp(const Record* left, const Record* right)
+unsigned __int64 std_Deque_const_iterator_operator_sub_OurReader(const Record* left, const Record* right)
 {
     unsigned __int64 rightValue = right->value10;
     unsigned __int64 leftValue = left->value10;
     return leftValue - rightValue;
 }
-}   // namespace ns_std_Deque_const_iterator_operator_sub_jsoncpp
+}   // namespace ns_std_Deque_const_iterator_operator_sub_OurReader
 
 // @f4 0x14148c090
-namespace ns_std_Deque_const_iterator_operator_sub_jsoncpp_2 {
-// std_Deque_const_iterator_operator_sub_jsoncpp_2: distance between two records, from the 64-bit value each stores at 0x10.
+namespace ns_std_Deque_const_iterator_operator_sub_Reader {
+// std_Deque_const_iterator_operator_sub_Reader: distance between two records, from the 64-bit value each stores at 0x10.
 // src: reasoned - the function reads the second record's value, then the first record's,
 // and returns the difference.
 struct Record
@@ -8016,16 +8016,16 @@ struct Record
     volatile unsigned __int64 value10;
 };
 
-unsigned __int64 std_Deque_const_iterator_operator_sub_jsoncpp_2(const Record* left, const Record* right)
+unsigned __int64 std_Deque_const_iterator_operator_sub_Reader(const Record* left, const Record* right)
 {
     unsigned __int64 rightValue = right->value10;
     unsigned __int64 leftValue = left->value10;
     return leftValue - rightValue;
 }
-}   // namespace ns_std_Deque_const_iterator_operator_sub_jsoncpp_2
+}   // namespace ns_std_Deque_const_iterator_operator_sub_Reader
 
 // @f4 0x14148c170
-namespace ns_std_Deque_iterator_operator_add_jsoncpp {
+namespace ns_std_Deque_iterator_operator_add_OurReader {
 extern "C" void* imp_0_Lockit_std_QEAA_H_Z_address;
 extern "C" void* imp_1_Lockit_std_QEAA_XZ_address;
 
@@ -8046,7 +8046,7 @@ struct Out {
     uint64_t unk10;
 };
 
-extern "C" Out* std_Deque_iterator_operator_add_jsoncpp(Cls* self, Out* out, uint64_t offset)
+extern "C" Out* std_Deque_iterator_operator_add_OurReader(Cls* self, Out* out, uint64_t offset)
 {
     Node* node = self->unk00;
     Node* found = nullptr;
@@ -8076,10 +8076,10 @@ extern "C" Out* std_Deque_iterator_operator_add_jsoncpp(Cls* self, Out* out, uin
     out->unk10 = base;
     return out;
 }
-}   // namespace ns_std_Deque_iterator_operator_add_jsoncpp
+}   // namespace ns_std_Deque_iterator_operator_add_OurReader
 
 // @f4 0x14148c220
-namespace ns_std_Deque_iterator_operator_add_jsoncpp_2 {
+namespace ns_std_Deque_iterator_operator_add_Reader {
 extern "C" void* imp_0_Lockit_std_QEAA_H_Z_address;
 extern "C" void* imp_1_Lockit_std_QEAA_XZ_address;
 
@@ -8100,7 +8100,7 @@ struct Out {
     uint64_t unk10;
 };
 
-extern "C" Out* std_Deque_iterator_operator_add_jsoncpp_2(Cls* self, Out* out, uint64_t offset)
+extern "C" Out* std_Deque_iterator_operator_add_Reader(Cls* self, Out* out, uint64_t offset)
 {
     Node* node = self->unk00;
     Node* found = nullptr;
@@ -8130,7 +8130,7 @@ extern "C" Out* std_Deque_iterator_operator_add_jsoncpp_2(Cls* self, Out* out, u
     out->unk10 = base;
     return out;
 }
-}   // namespace ns_std_Deque_iterator_operator_add_jsoncpp_2
+}   // namespace ns_std_Deque_iterator_operator_add_Reader
 
 // @f4 0x14148c2e0
 namespace ns_Json_Value_CZString_operator_lt {
@@ -8173,7 +8173,7 @@ namespace ns_Json_Value_operator_lt {
 // src: PC_PDB_2019 0x14148c380
 // src: jsoncpp 1.6.2 src/lib_json/json_value.cpp (Value::operator<)
 
-extern wchar_t string_1345[];
+extern wchar_t str_src_lib_json_jsoncpp_cpp[];
 extern void (__cdecl* imp_wassert)(const wchar_t*, const wchar_t*, unsigned int);
 
 namespace Json {
@@ -8208,7 +8208,7 @@ private:
   unsigned long long start_;
   unsigned long long limit_;
 };
-extern wchar_t string_1352[];
+extern wchar_t str_false_2[];
 inline static void decodePrefixedString(bool isPrefixed, char const* prefixed, unsigned* length, char const** value) {
   if (!isPrefixed) {
     *length = unsigned(strlen(prefixed));
@@ -8259,7 +8259,7 @@ bool Value::operator<(const Value& other) const {
     return (*value_.map_) < (*other.value_.map_);
   }
   default:
-    if (!(false)) imp_wassert(string_1352, string_1345, 2928);
+    if (!(false)) imp_wassert(str_false_2, str_src_lib_json_jsoncpp_cpp, 2928);
   }
   return false;
 }
@@ -8288,15 +8288,15 @@ bool Json_Value_operator_ge()
 }   // namespace ns_Json_Value_operator_ge
 
 // @f4 0x14148c5a0
-namespace ns_std_less_operator_call_jsoncpp {
-int std_basic_string_char_std_char_traits_char_std_allocator_char_compare_basic_string_char_char_traits_char_allocator_char(void* a, void* b);
+namespace ns_std_less_operator_call_char {
+int std_basic_string_char_std_char_traits_char_std_allocator_char_compare_basic_string(void* a, void* b);
 
-// src: reasoned; true when std_basic_string_char_std_char_traits_char_std_allocator_char_compare_basic_string_char_char_traits_char_allocator_char on the last two arguments is negative (a less-than functor). Name unknown.
-bool std_less_operator_call_jsoncpp(void* unused, void* a, void* b)
+// src: reasoned; true when std_basic_string_char_std_char_traits_char_std_allocator_char_compare_basic_string on the last two arguments is negative (a less-than functor). Name unknown.
+bool std_less_operator_call_char(void* unused, void* a, void* b)
 {
-    return std_basic_string_char_std_char_traits_char_std_allocator_char_compare_basic_string_char_char_traits_char_allocator_char(a, b) < 0;
+    return std_basic_string_char_std_char_traits_char_std_allocator_char_compare_basic_string(a, b) < 0;
 }
-}   // namespace ns_std_less_operator_call_jsoncpp
+}   // namespace ns_std_less_operator_call_char
 
 // @f4 0x14148c6d4
 namespace ns_std_basic_ostringstream_vector_deleting_dtor {
@@ -8366,21 +8366,21 @@ struct StringOutputStream {
 };
 
 extern void std_basic_ostringstream_vbase_destructor(StringOutputStream* stream);
-extern void operator_delete_void(void* memory);
+extern void operator_delete_BGSAIWorldLocation(void* memory);
 
 StringOutputStream* std_basic_ostringstream_scalar_deleting_dtor(OutputStreamState* state, uint32_t deletionFlags) {
     StringOutputStream* stream = reinterpret_cast<StringOutputStream*>(
         reinterpret_cast<char*>(state) - offsetof(StringOutputStream, ioState));
     std_basic_ostringstream_vbase_destructor(stream);
     if (deletionFlags & 1)
-        operator_delete_void(stream);
+        operator_delete_BGSAIWorldLocation(stream);
     return stream;
 }
 }   // namespace ns_std_basic_ostringstream_scalar_deleting_dtor
 
 // @f4 0x14148c7a0
-namespace ns_std_basic_string_scalar_deleting_dtor_jsoncpp {
-extern "C" void operator_delete_void(void* ptr);
+namespace ns_std_basic_string_scalar_deleting_dtor_char {
+extern "C" void operator_delete_BGSAIWorldLocation(void* ptr);
 
 struct Cls {
     uint8_t unk00[0x10];
@@ -8388,25 +8388,25 @@ struct Cls {
     uint64_t capacity;
 };
 
-extern "C" Cls* std_basic_string_scalar_deleting_dtor_jsoncpp(Cls* self, uint32_t flags)
+extern "C" Cls* std_basic_string_scalar_deleting_dtor_char(Cls* self, uint32_t flags)
 {
     if (self->capacity >= 0x10) {
-        operator_delete_void(*reinterpret_cast<void**>(self));
+        operator_delete_BGSAIWorldLocation(*reinterpret_cast<void**>(self));
     }
     self->capacity = 0xF;
     self->size = 0;
     *reinterpret_cast<uint8_t*>(self) = 0;
     if (flags & 1) {
-        operator_delete_void(self);
+        operator_delete_BGSAIWorldLocation(self);
     }
     return self;
 }
-}   // namespace ns_std_basic_string_scalar_deleting_dtor_jsoncpp
+}   // namespace ns_std_basic_string_scalar_deleting_dtor_char
 
 // @f4 0x14148c7f0
 namespace ns_std_map_scalar_deleting_dtor {
-void std_Tree_erase_jsoncpp_2(uint64_t, uint64_t, uint64_t, uint64_t);
-void operator_delete_void(uint64_t);
+void std_Tree_erase_Tmap_traits_Json_Value_jsoncpp(uint64_t, uint64_t, uint64_t, uint64_t);
+void operator_delete_BGSAIWorldLocation(uint64_t);
 
 uint64_t * std_map_scalar_deleting_dtor(uint64_t *argument1,uint32_t argument2)
 
@@ -8414,13 +8414,13 @@ uint64_t * std_map_scalar_deleting_dtor(uint64_t *argument1,uint32_t argument2)
 
   uint8_t auStackX_8 [8];
 
-  std_Tree_erase_jsoncpp_2((uint64_t)(argument1),(uint64_t)(auStackX_8),(uint64_t)(*(uint64_t *)*argument1),(uint64_t)((uint64_t *)*argument1));
+  std_Tree_erase_Tmap_traits_Json_Value_jsoncpp((uint64_t)(argument1),(uint64_t)(auStackX_8),(uint64_t)(*(uint64_t *)*argument1),(uint64_t)((uint64_t *)*argument1));
 
-  operator_delete_void((uint64_t)(*argument1));
+  operator_delete_BGSAIWorldLocation((uint64_t)(*argument1));
 
   if ((argument2 & 1) != 0) {
 
-    operator_delete_void((uint64_t)(argument1));
+    operator_delete_BGSAIWorldLocation((uint64_t)(argument1));
 
   }
 
@@ -8490,7 +8490,7 @@ namespace ns_Json_CharReader_scalar_deleting_dtor {
 // aligned allocator.
 // src: RTTI
 
-void operator_delete_void(void* p);
+void operator_delete_BGSAIWorldLocation(void* p);
 
 namespace Json {
 
@@ -8498,7 +8498,7 @@ class CharReader {
 public:
     virtual ~CharReader() {}
 
-    static void operator delete(void* p) { operator_delete_void(p); }
+    static void operator delete(void* p) { operator_delete_BGSAIWorldLocation(p); }
 };
 
 }  // namespace Json
@@ -8568,7 +8568,7 @@ NamedRecord* NamedRecord::Json_OurReader_ErrorInfo_scalar_deleting_dtor(uint32_t
 
 // @f4 0x14148c9b0
 namespace ns_Json_Exception_scalar_deleting_dtor {
-void operator_delete_void(void* allocation) throw();
+void operator_delete_BGSAIWorldLocation(void* allocation) throw();
 
 template <class T>
 struct GameAllocator : std::allocator<T>
@@ -8581,7 +8581,7 @@ struct GameAllocator : std::allocator<T>
 
     void deallocate(T* allocation, size_t) throw()
     {
-        operator_delete_void(allocation);
+        operator_delete_BGSAIWorldLocation(allocation);
     }
 };
 
@@ -8601,7 +8601,7 @@ namespace Json
     {
         this->Exception::~Exception();
         if ((flags & 1) != 0)
-            operator_delete_void(this);
+            operator_delete_BGSAIWorldLocation(this);
         return this;
     }
 }
@@ -8610,13 +8610,13 @@ namespace Json
 // @f4 0x14148ca20
 namespace ns_Json_CharReader_Factory_scalar_deleting_dtor {
 extern const void* const Json_CharReader_Factory_vftable[];
-void operator_delete_void(void* storage);
+void operator_delete_BGSAIWorldLocation(void* storage);
 
 // src: RTTI JsonCharReaderFactory; REASONED destroys the object and conditionally releases its storage.
 void* DeleteJsonCharReaderFactory(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = Json_CharReader_Factory_vftable;
     if (flags & 1) {
-        operator_delete_void(object);
+        operator_delete_BGSAIWorldLocation(object);
     }
     return object;
 }
@@ -8625,13 +8625,13 @@ void* DeleteJsonCharReaderFactory(void* object, uint32_t flags) {
 // @f4 0x14148ca50
 namespace ns_Json_StreamWriter_Factory_scalar_deleting_dtor {
 extern const void* const Json_StreamWriter_Factory_vftable[];
-void operator_delete_void(void* storage);
+void operator_delete_BGSAIWorldLocation(void* storage);
 
 // src: RTTI JsonStreamWriterFactory; REASONED destroys the object and conditionally releases its storage.
 void* DeleteJsonStreamWriterFactory(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = Json_StreamWriter_Factory_vftable;
     if (flags & 1) {
-        operator_delete_void(object);
+        operator_delete_BGSAIWorldLocation(object);
     }
     return object;
 }
@@ -8640,7 +8640,7 @@ void* DeleteJsonStreamWriterFactory(void* object, uint32_t flags) {
 // @f4 0x14148caf0
 namespace ns_Json_OurCharReader_scalar_deleting_dtor {
 extern "C" void Json_OurReader_dtor(void* self);
-extern "C" void operator_delete_void(void* ptr);
+extern "C" void operator_delete_BGSAIWorldLocation(void* ptr);
 extern "C" void* Json_CharReader_vftable;
 
 struct Json_CharReader {
@@ -8654,7 +8654,7 @@ extern "C" Json_CharReader* Json_OurCharReader_scalar_deleting_dtor(Json_CharRea
     Json_OurReader_dtor(reinterpret_cast<uint8_t*>(self) + 0x10);
     self->vtable = &Json_CharReader_vftable;
     if (flags & 1) {
-        operator_delete_void(self);
+        operator_delete_BGSAIWorldLocation(self);
     }
     return self;
 }
@@ -8699,7 +8699,7 @@ SmallString* SmallString::Json_PathArgument_scalar_deleting_dtor(uint32_t flags)
 
 // @f4 0x14148cb80
 namespace ns_Json_RuntimeError_scalar_deleting_dtor {
-void operator_delete_void(void* memory) throw();
+void operator_delete_BGSAIWorldLocation(void* memory) throw();
 
 template <class Character>
 struct MessageAllocator : std::allocator<Character>
@@ -8709,7 +8709,7 @@ struct MessageAllocator : std::allocator<Character>
 
     void deallocate(Character* memory, size_t) throw()
     {
-        operator_delete_void(memory);
+        operator_delete_BGSAIWorldLocation(memory);
     }
 };
 
@@ -8734,7 +8734,7 @@ Exception* Exception::Json_RuntimeError_scalar_deleting_dtor(uint32_t flags)
 {
     this->Exception::~Exception();
     if (flags & 1)
-        operator_delete_void(this);
+        operator_delete_BGSAIWorldLocation(this);
     return this;
 }
 }
@@ -8743,13 +8743,13 @@ Exception* Exception::Json_RuntimeError_scalar_deleting_dtor(uint32_t flags)
 // @f4 0x14148cbf0
 namespace ns_Json_StreamWriter_scalar_deleting_dtor {
 extern const void* const Json_StreamWriter_vftable[];
-void operator_delete_void(void* storage);
+void operator_delete_BGSAIWorldLocation(void* storage);
 
 // src: RTTI JsonStreamWriter; REASONED destroys the object and conditionally releases its storage.
 void* DeleteJsonStreamWriter(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = Json_StreamWriter_vftable;
     if (flags & 1) {
-        operator_delete_void(object);
+        operator_delete_BGSAIWorldLocation(object);
     }
     return object;
 }
@@ -8757,7 +8757,7 @@ void* DeleteJsonStreamWriter(void* object, uint32_t flags) {
 
 // @f4 0x14148cc80
 namespace ns_Json_OurReader_StructuredError_scalar_deleting_dtor {
-extern "C" void operator_delete_void(void* ptr);
+extern "C" void operator_delete_BGSAIWorldLocation(void* ptr);
 
 struct Cls {
     uint8_t unk00[0x10];
@@ -8770,13 +8770,13 @@ struct Cls {
 extern "C" Cls* Json_OurReader_StructuredError_scalar_deleting_dtor(Cls* self, uint32_t flags)
 {
     if (self->cap28 >= 0x10) {
-        operator_delete_void(*reinterpret_cast<void**>(&self->buf10));
+        operator_delete_BGSAIWorldLocation(*reinterpret_cast<void**>(&self->buf10));
     }
     self->cap28 = 0xF;
     self->size20 = 0;
     self->buf10 = 0;
     if (flags & 1) {
-        operator_delete_void(self);
+        operator_delete_BGSAIWorldLocation(self);
     }
     return self;
 }
@@ -8784,7 +8784,7 @@ extern "C" Cls* Json_OurReader_StructuredError_scalar_deleting_dtor(Cls* self, u
 
 // @f4 0x14148ccd0
 namespace ns_Json_Reader_StructuredError_scalar_deleting_dtor {
-extern "C" void operator_delete_void(void* ptr);
+extern "C" void operator_delete_BGSAIWorldLocation(void* ptr);
 
 struct Cls {
     uint8_t unk00[0x10];
@@ -8797,13 +8797,13 @@ struct Cls {
 extern "C" Cls* Json_Reader_StructuredError_scalar_deleting_dtor(Cls* self, uint32_t flags)
 {
     if (self->cap28 >= 0x10) {
-        operator_delete_void(*reinterpret_cast<void**>(&self->buf10));
+        operator_delete_BGSAIWorldLocation(*reinterpret_cast<void**>(&self->buf10));
     }
     self->cap28 = 0xF;
     self->size20 = 0;
     self->buf10 = 0;
     if (flags & 1) {
-        operator_delete_void(self);
+        operator_delete_BGSAIWorldLocation(self);
     }
     return self;
 }
@@ -8828,13 +8828,13 @@ void* Json_StyledWriter_scalar_deleting_dtor(void* apArg1, int apArg2)
 // @f4 0x14148cd50
 namespace ns_Json_Writer_scalar_deleting_dtor {
 extern const void* const Json_Writer_vftable[];
-void operator_delete_void(void* storage);
+void operator_delete_BGSAIWorldLocation(void* storage);
 
 // src: RTTI JsonWriter; REASONED destroys the object and conditionally releases its storage.
 void* DeleteJsonWriter(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = Json_Writer_vftable;
     if (flags & 1) {
-        operator_delete_void(object);
+        operator_delete_BGSAIWorldLocation(object);
     }
     return object;
 }
@@ -8870,7 +8870,7 @@ extern "C" void std_Iterator_base12_Adopt(void* self, void* src)
 }   // namespace ns_std_Iterator_base12_Adopt
 
 // @f4 0x14148cdf0
-namespace ns_std_Deque_alloc_Alloc_proxy_jsoncpp {
+namespace ns_std_Deque_alloc_Alloc_proxy_Value {
 namespace std
 {
     __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
@@ -8944,10 +8944,10 @@ namespace std
         this->_Myproxy->_Mycont = this;
     }
 }
-}   // namespace ns_std_Deque_alloc_Alloc_proxy_jsoncpp
+}   // namespace ns_std_Deque_alloc_Alloc_proxy_Value
 
 // @f4 0x14148ce30
-namespace ns_std_Deque_alloc_Alloc_proxy_jsoncpp_2 {
+namespace ns_std_Deque_alloc_Alloc_proxy_OurReader {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 
 
@@ -9013,21 +9013,21 @@ namespace std
         : public _Deque_val<_Deque_simple_types<Json::OurReader::ErrorInfo> >
     {
     public:
-        void _Alloc_proxy_14148ce30();
+        void Alloc_proxy();
     };
 
     // src: PC_PDB_2019 0x14148ce30
-    void _Deque_alloc<0, _Deque_base_types<Json::OurReader::ErrorInfo, allocator<Json::OurReader::ErrorInfo> > >::_Alloc_proxy_14148ce30()
+    void _Deque_alloc<0, _Deque_base_types<Json::OurReader::ErrorInfo, allocator<Json::OurReader::ErrorInfo> > >::Alloc_proxy()
     {
         this->_Myproxy = _Allocate(1, (_Container_proxy*)0);
         _Construct(this->_Myproxy, _Container_proxy());
         this->_Myproxy->_Mycont = this;
     }
 }
-}   // namespace ns_std_Deque_alloc_Alloc_proxy_jsoncpp_2
+}   // namespace ns_std_Deque_alloc_Alloc_proxy_OurReader
 
 // @f4 0x14148d120
-namespace ns_std_vector_Destroy_jsoncpp {
+namespace ns_std_vector_Destroy_OurReader {
 void FreeDefaultAlignedAllocation(void* memory);
 
 // The game's std::string layout (VS2012): small buffer or heap pointer, size, reserved.
@@ -9059,18 +9059,18 @@ struct SettingAllocator {
 };
 
 // Destroys the settings in [first, last).
-void std_vector_Destroy_jsoncpp(SettingAllocator* allocator, NamedSetting* first, NamedSetting* last) {
+void std_vector_Destroy_OurReader(SettingAllocator* allocator, NamedSetting* first, NamedSetting* last) {
     for (; first != last; ++first) {
         first->~NamedSetting();
     }
 }
-}   // namespace ns_std_vector_Destroy_jsoncpp
+}   // namespace ns_std_vector_Destroy_OurReader
 
 // @f4 0x14148d180
-namespace ns_std_vector_Destroy_Json_Reader_StructuredError_Json_Reader_StructuredError {
-uint64_t operator_delete_void(uint64_t);
+namespace ns_std_vector_Destroy_Reader {
+uint64_t operator_delete_BGSAIWorldLocation(uint64_t);
 
-void std_vector_Destroy_Json_Reader_StructuredError_Json_Reader_StructuredError(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+void std_vector_Destroy_Reader(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 {
     if (arg2 == arg3) {
         return;
@@ -9080,7 +9080,7 @@ void std_vector_Destroy_Json_Reader_StructuredError_Json_Reader_StructuredError(
             const uint64_t value321 = *reinterpret_cast<const uint64_t*>(loopValue1);
             if (!(value321 < 16)) {
                 const uint64_t value381 = *reinterpret_cast<const uint64_t*>(loopValue1 - 0x18);
-                operator_delete_void(value381);
+                operator_delete_BGSAIWorldLocation(value381);
             }
             *reinterpret_cast<uint64_t*>(loopValue1) = 15;
             *reinterpret_cast<uint64_t*>(loopValue1 - 0x8) = static_cast<uint64_t>(0);
@@ -9094,13 +9094,13 @@ void std_vector_Destroy_Json_Reader_StructuredError_Json_Reader_StructuredError(
         }
     }
 }
-}   // namespace ns_std_vector_Destroy_Json_Reader_StructuredError_Json_Reader_StructuredError
+}   // namespace ns_std_vector_Destroy_Reader
 
 // @f4 0x14148d1e0
-namespace ns_std_vector_Destroy_jsoncpp_2 {
-uint64_t operator_delete_void(uint64_t);
+namespace ns_std_vector_Destroy_basic_string {
+uint64_t operator_delete_BGSAIWorldLocation(uint64_t);
 
-void std_vector_Destroy_jsoncpp_2(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+void std_vector_Destroy_basic_string(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 {
     if (arg2 == arg3) {
         return;
@@ -9110,7 +9110,7 @@ void std_vector_Destroy_jsoncpp_2(uint64_t arg1, uint64_t arg2, uint64_t arg3)
             const uint64_t value321 = *reinterpret_cast<const uint64_t*>(loopValue1 + 0x18);
             if (!(value321 < 16)) {
                 const uint64_t value391 = *reinterpret_cast<const uint64_t*>(loopValue1);
-                operator_delete_void(value391);
+                operator_delete_BGSAIWorldLocation(value391);
             }
             *reinterpret_cast<uint64_t*>(loopValue1 + 0x18) = 15;
             *reinterpret_cast<uint64_t*>(loopValue1 + 0x10) = static_cast<uint64_t>(0);
@@ -9124,7 +9124,7 @@ void std_vector_Destroy_jsoncpp_2(uint64_t arg1, uint64_t arg2, uint64_t arg3)
         }
     }
 }
-}   // namespace ns_std_vector_Destroy_jsoncpp_2
+}   // namespace ns_std_vector_Destroy_basic_string
 
 // @f4 0x14148d240
 namespace ns_std_vector_Json_PathArgument_std_allocator_Json_PathArgument_Destroy {
@@ -9152,9 +9152,9 @@ void std_vector_Json_PathArgument_std_allocator_Json_PathArgument_Destroy(void* 
 }   // namespace ns_std_vector_Json_PathArgument_std_allocator_Json_PathArgument_Destroy
 
 // @f4 0x14148d510
-namespace ns_std_Tree_Erase_jsoncpp {
+namespace ns_std_Tree_Erase_Tset_traits_basic_string {
 // Frees a block through the default aligned allocator.  src: traced callee
-extern "C" void operator_delete_void(void* block);
+extern "C" void operator_delete_BGSAIWorldLocation(void* block);
 
 // One node of the recursively linked string list.  src: reasoned name
 struct Node {
@@ -9174,42 +9174,42 @@ struct Node {
 
 // Frees the child list, then the node and its string buffer, walking the
 // sibling chain until the stop marker.  src: reasoned name
-extern "C" void std_Tree_Erase_jsoncpp(void* context, Node* node)
+extern "C" void std_Tree_Erase_Tset_traits_basic_string(void* context, Node* node)
 {
     Node* victim = node;
     Node* current = victim;
     while (victim->stop == 0) {
-        std_Tree_Erase_jsoncpp(context, current->child);
+        std_Tree_Erase_Tset_traits_basic_string(context, current->child);
         current = current->next;
 
         if (victim->capacity >= 0x10)
-            operator_delete_void(victim->heap);
+            operator_delete_BGSAIWorldLocation(victim->heap);
 
         victim->capacity = 0xf;
         victim->size = 0;
         victim->buffer[0] = 0;
-        operator_delete_void(victim);
+        operator_delete_BGSAIWorldLocation(victim);
 
         victim = current;
     }
 }
-}   // namespace ns_std_Tree_Erase_jsoncpp
+}   // namespace ns_std_Tree_Erase_Tset_traits_basic_string
 
 // @f4 0x14148d5a0
-namespace ns_std_Deque_alloc_Free_proxy_jsoncpp {
+namespace ns_std_Deque_alloc_Free_proxy_OurReader {
 extern "C" {
-    void operator_delete_void(void* param);
+    void operator_delete_BGSAIWorldLocation(void* param);
 }
 
 void std_Deque_alloc_Free_proxy(void** param) {
     void* ptr = param[0];
-    operator_delete_void(ptr);
+    operator_delete_BGSAIWorldLocation(ptr);
     param[0] = nullptr;
 }
-}   // namespace ns_std_Deque_alloc_Free_proxy_jsoncpp
+}   // namespace ns_std_Deque_alloc_Free_proxy_OurReader
 
 // @f4 0x14148d710
-namespace ns_std_vector_Grow_to_jsoncpp {
+namespace ns_std_vector_Grow_to_OurReader {
 // src: reasoned name — growth helper with an overflow guard.
 struct GrowthArray
 {
@@ -9218,7 +9218,7 @@ struct GrowthArray
     int64_t endOffset;
 };
 
-uint64_t std_vector_Grow_to_jsoncpp(const GrowthArray* a, uint64_t minCount)
+uint64_t std_vector_Grow_to_OurReader(const GrowthArray* a, uint64_t minCount)
 {
     uint64_t count = (uint64_t)((a->endOffset - a->beginOffset) / 48);
     uint64_t half = count / 2;
@@ -9229,10 +9229,10 @@ uint64_t std_vector_Grow_to_jsoncpp(const GrowthArray* a, uint64_t minCount)
     if (count < minCount) count = minCount;
     return count;
 }
-}   // namespace ns_std_vector_Grow_to_jsoncpp
+}   // namespace ns_std_vector_Grow_to_OurReader
 
 // @f4 0x14148d770
-namespace ns_std_vector_Grow_to_jsoncpp_2 {
+namespace ns_std_vector_Grow_to_Reader {
 struct Elem { uint64_t a, b, c, d, e, f; };
 struct Vec {
     Elem* first;
@@ -9249,14 +9249,14 @@ size_t Vec::GrowTo(size_t count) const {
     }
     return cap;
 }
-}   // namespace ns_std_vector_Grow_to_jsoncpp_2
+}   // namespace ns_std_vector_Grow_to_Reader
 
 // @f4 0x14148d7d0
-namespace ns_std_vector_Grow_to_jsoncpp_3 {
+namespace ns_std_vector_Grow_to_basic_string {
 struct Elem { char m_a[0x20]; };
 struct Self { Elem* m_p0; char pad008[0x08]; Elem* m_p10; };
 
-size_t std_vector_Grow_to_jsoncpp_3(Self* self, size_t a2)
+size_t std_vector_Grow_to_basic_string(Self* self, size_t a2)
 {
     size_t size = self->m_p10 - self->m_p0;
     size_t half = size / 2;
@@ -9266,7 +9266,7 @@ size_t std_vector_Grow_to_jsoncpp_3(Self* self, size_t a2)
         size += half;
     return size < a2 ? a2 : size;
 }
-}   // namespace ns_std_vector_Grow_to_jsoncpp_3
+}   // namespace ns_std_vector_Grow_to_basic_string
 
 // @f4 0x14148d810
 namespace ns_std_vector_Json_PathArgument_std_allocator_Json_PathArgument_Grow_to {
@@ -9287,7 +9287,7 @@ size_t std_vector_Json_PathArgument_std_allocator_Json_PathArgument_Grow_to(cons
 }   // namespace ns_std_vector_Json_PathArgument_std_allocator_Json_PathArgument_Grow_to
 
 // @f4 0x14148de90
-namespace ns_std_Tree_Lbound_Json_Value_CZString {
+namespace ns_std_Tree_Lbound_Tmap_traits {
 struct StringKey
 {
     const char* data;       // 0x00
@@ -9330,7 +9330,7 @@ static bool Less(const StringKey* lhs, const StringKey* rhs)
     return a < b;
 }
 
-TreeNode* std_Tree_Lbound_Json_Value_CZString(Tree* tree, const StringKey* key)
+TreeNode* std_Tree_Lbound_Tmap_traits(Tree* tree, const StringKey* key)
 {
     TreeNode* result = tree->head;
     TreeNode* node = result->parent;
@@ -9346,10 +9346,10 @@ TreeNode* std_Tree_Lbound_Json_Value_CZString(Tree* tree, const StringKey* key)
     }
     return result;
 }
-}   // namespace ns_std_Tree_Lbound_Json_Value_CZString
+}   // namespace ns_std_Tree_Lbound_Tmap_traits
 
 // @f4 0x14148df40
-namespace ns_std_Tree_Lbound_basic_string_char_char_traits_char_allocator_char {
+namespace ns_std_Tree_Lbound_char {
 // A short string holds its characters inline; a long one points to them.
 struct StringKey {
     union {
@@ -9415,10 +9415,10 @@ KeyNode* BSTStringMapFindPredecessor(KeyTreeHeader* header, const StringKey* key
     }
     return found;
 }
-}   // namespace ns_std_Tree_Lbound_basic_string_char_char_traits_char_allocator_char
+}   // namespace ns_std_Tree_Lbound_char
 
 // @f4 0x14148e030
-namespace ns_std_Tree_Lrotate_Tree_node_pair_Json_Value_CZString_Json_Value_void {
+namespace ns_std_Tree_Lrotate_Json {
 struct Node {
     Node* left;
     Node* parent;
@@ -9431,7 +9431,7 @@ struct Tree {
     Node* root;
 };
 
-extern "C" void std_Tree_Lrotate_Tree_node_pair_Json_Value_CZString_Json_Value_void(Tree* self, Node* node)
+extern "C" void std_Tree_Lrotate_Json(Tree* self, Node* node)
 {
     Node* successor = node->right;
     node->right = successor->left;
@@ -9458,10 +9458,10 @@ extern "C" void std_Tree_Lrotate_Tree_node_pair_Json_Value_CZString_Json_Value_v
     successor->left = node;
     node->parent = successor;
 }
-}   // namespace ns_std_Tree_Lrotate_Tree_node_pair_Json_Value_CZString_Json_Value_void
+}   // namespace ns_std_Tree_Lrotate_Json
 
 // @f4 0x14148e090
-namespace ns_std_Tree_Lrotate_jsoncpp {
+namespace ns_std_Tree_Lrotate_Tset_traits_basic_string {
 struct MapTreeNode {
     MapTreeNode* left;
     MapTreeNode* parent;
@@ -9475,7 +9475,7 @@ struct MapTree {
 };
 
 // Red-black tree left rotation about the given node (std::_Tree::_Lrotate shape).
-void std_Tree_Lrotate_jsoncpp(MapTree* tree, MapTreeNode* where)
+void std_Tree_Lrotate_Tset_traits_basic_string(MapTree* tree, MapTreeNode* where)
 {
     MapTreeNode* pivot = where->right;
     where->right = pivot->left;
@@ -9491,7 +9491,7 @@ void std_Tree_Lrotate_jsoncpp(MapTree* tree, MapTreeNode* where)
     pivot->left = where;
     where->parent = pivot;
 }
-}   // namespace ns_std_Tree_Lrotate_jsoncpp
+}   // namespace ns_std_Tree_Lrotate_Tset_traits_basic_string
 
 // @f4 0x14148e8f0
 namespace ns_std_vector_Json_PathArgument_std_allocator_Json_PathArgument_Reserve_jsoncpp {
@@ -9516,7 +9516,7 @@ void std_vector_Json_PathArgument_std_allocator_Json_PathArgument_Reserve(std::v
 }   // namespace ns_std_vector_Json_PathArgument_std_allocator_Json_PathArgument_Reserve_jsoncpp
 
 // @f4 0x14148e980
-namespace ns_std_vector_Reserve_jsoncpp_2 {
+namespace ns_std_vector_Reserve_OurReader {
 // std::vector<Json::OurReader::StructuredError>::_Reserve(unsigned___int64)  // src: modding community (Buffout 4 PDB)
 struct Json_OurReader_StructuredError_Vector {
     // Json::OurReader::StructuredError: 48 bytes (from max_size()).  src: modding community (Buffout 4 PDB)
@@ -9531,9 +9531,9 @@ struct Json_OurReader_StructuredError_Vector {
 
     void _Reserve(size_t count);
     // std::vector::_Grow_to  // src: modding community (Buffout 4 PDB)
-    size_t std_vector_Grow_to_jsoncpp(size_t count) const;
+    size_t std_vector_Grow_to_OurReader(size_t count) const;
     // std::vector::_Reallocate  // src: modding community (Buffout 4 PDB)
-    void std_vector_Reallocate_jsoncpp(size_t count);
+    void std_vector_Reallocate_OurReader(size_t count);
 
     Item* _Myfirst;
     Item* _Mylast;
@@ -9546,13 +9546,13 @@ void Json_OurReader_StructuredError_Vector::_Reserve(size_t count)
     if (_Unused_capacity() < count) {
         if (max_size() - size() < count)
             std::_Xlength_error("vector<T> too long");
-        std_vector_Reallocate_jsoncpp(std_vector_Grow_to_jsoncpp(size() + count));
+        std_vector_Reallocate_OurReader(std_vector_Grow_to_OurReader(size() + count));
     }
 }
-}   // namespace ns_std_vector_Reserve_jsoncpp_2
+}   // namespace ns_std_vector_Reserve_OurReader
 
 // @f4 0x14148ea20
-namespace ns_std_vector_Reserve_jsoncpp_3 {
+namespace ns_std_vector_Reserve_Reader {
 // std::vector<Json::Reader::StructuredError>::_Reserve(unsigned___int64)  // src: modding community (Buffout 4 PDB)
 struct Json_Reader_StructuredError_Vector {
     // Json::Reader::StructuredError: 48 bytes (from max_size()).  src: modding community (Buffout 4 PDB)
@@ -9567,9 +9567,9 @@ struct Json_Reader_StructuredError_Vector {
 
     void _Reserve(size_t count);
     // std::vector::_Grow_to  // src: modding community (Buffout 4 PDB)
-    size_t std_vector_Grow_to_jsoncpp_2(size_t count) const;
+    size_t std_vector_Grow_to_Reader(size_t count) const;
     // std::vector::_Reallocate  // src: modding community (Buffout 4 PDB)
-    void std_vector_Reallocate_jsoncpp_2(size_t count);
+    void std_vector_Reallocate_Reader(size_t count);
 
     Item* _Myfirst;
     Item* _Mylast;
@@ -9582,28 +9582,28 @@ void Json_Reader_StructuredError_Vector::_Reserve(size_t count)
     if (_Unused_capacity() < count) {
         if (max_size() - size() < count)
             std::_Xlength_error("vector<T> too long");
-        std_vector_Reallocate_jsoncpp_2(std_vector_Grow_to_jsoncpp_2(size() + count));
+        std_vector_Reallocate_Reader(std_vector_Grow_to_Reader(size() + count));
     }
 }
-}   // namespace ns_std_vector_Reserve_jsoncpp_3
+}   // namespace ns_std_vector_Reserve_Reader
 
 // @f4 0x14148eac0
-namespace ns_std_vector_Reserve_jsoncpp_4 {
-extern "C" void std_vector_Reallocate_jsoncpp_3(void* vec, uint64_t newCap);
+namespace ns_std_vector_Reserve_basic_string {
+extern "C" void std_vector_Reallocate_basic_string(void* vec, uint64_t newCap);
 
-struct _14148eac0_Elem { uint8_t bytes[32]; };
+struct Elem { uint8_t bytes[32]; };
 
-struct _VectorBuffer_14148eac0 {
-    _14148eac0_Elem* first;
-    _14148eac0_Elem* last;
-    _14148eac0_Elem* end;
+struct VectorBuffer {
+    Elem* first;
+    Elem* last;
+    Elem* end;
 
     void ReserveCapacity(uint64_t count);
 };
 
 // Ensures vector buffer has space for at least count additional elements.
 // src: reasoned name
-void _VectorBuffer_14148eac0::ReserveCapacity(uint64_t count) {
+void VectorBuffer::ReserveCapacity(uint64_t count) {
     if ((uint64_t)(end - last) < count) {
         if (0x7ffffffffffffffULL - (uint64_t)(last - first) < count) {
             std::_Xlength_error("vector<T> too long");
@@ -9618,10 +9618,10 @@ void _VectorBuffer_14148eac0::ReserveCapacity(uint64_t count) {
         if (cap < needed) {
             cap = needed;
         }
-        std_vector_Reallocate_jsoncpp_3(this, cap);
+        std_vector_Reallocate_basic_string(this, cap);
     }
 }
-}   // namespace ns_std_vector_Reserve_jsoncpp_4
+}   // namespace ns_std_vector_Reserve_basic_string
 
 // @f4 0x14148eb50
 namespace ns_std_vector_Json_PathArgument_std_allocator_Json_PathArgument_Reserve_jsoncpp_2 {
@@ -9660,7 +9660,7 @@ void Json_PathArgument_Vector::_Reserve(size_t count)
 }   // namespace ns_std_vector_Json_PathArgument_std_allocator_Json_PathArgument_Reserve_jsoncpp_2
 
 // @f4 0x14148ec50
-namespace ns_std_Tree_Rrotate_Tree_node_pair_Json_Value_CZString_Json_Value_void {
+namespace ns_std_Tree_Rrotate_Json {
 struct Node
 {
     Node* unknown000;
@@ -9675,7 +9675,7 @@ struct List
     Node* unknown000;
 };
 
-void std_Tree_Rrotate_Tree_node_pair_Json_Value_CZString_Json_Value_void(List* list, Node* entry)
+void std_Tree_Rrotate_Json(List* list, Node* entry)
 {
     Node* node = entry->unknown000;
     entry->unknown000 = node->unknown010;
@@ -9701,10 +9701,10 @@ void std_Tree_Rrotate_Tree_node_pair_Json_Value_CZString_Json_Value_void(List* l
     node->unknown010 = entry;
     entry->unknown008 = node;
 }
-}   // namespace ns_std_Tree_Rrotate_Tree_node_pair_Json_Value_CZString_Json_Value_void
+}   // namespace ns_std_Tree_Rrotate_Json
 
 // @f4 0x14148ecb0
-namespace ns_std_Tree_Rrotate_jsoncpp {
+namespace ns_std_Tree_Rrotate_Tset_traits_basic_string {
 struct Node
 {
     Node* unknown000;
@@ -9719,7 +9719,7 @@ struct List
     Node* unknown000;
 };
 
-void std_Tree_Rrotate_jsoncpp(List* list, Node* entry)
+void std_Tree_Rrotate_Tset_traits_basic_string(List* list, Node* entry)
 {
     Node* node = entry->unknown000;
     entry->unknown000 = node->unknown010;
@@ -9745,14 +9745,14 @@ void std_Tree_Rrotate_jsoncpp(List* list, Node* entry)
     node->unknown010 = entry;
     entry->unknown008 = node;
 }
-}   // namespace ns_std_Tree_Rrotate_jsoncpp
+}   // namespace ns_std_Tree_Rrotate_Tset_traits_basic_string
 
 // @f4 0x14148ed10
-namespace ns_std_Deque_const_iterator_Setcont_Deque_val_Deque_simple_types_Json_Value {
+namespace ns_std_Deque_const_iterator_Setcont_Value {
 extern "C" __declspec(dllimport) void __stdcall imp_0_Lockit_std_QEAA_H_Z(void* lock, int flag);
 extern "C" __declspec(dllimport) void __stdcall imp_1_Lockit_std_QEAA_XZ(void* lock);
 
-extern "C" void std_Deque_const_iterator_Setcont_Deque_val_Deque_simple_types_Json_Value(void* self, void* src)
+extern "C" void std_Deque_const_iterator_Setcont_Value(void* self, void* src)
 {
     if (src == nullptr) {
         char lock[8];
@@ -9762,14 +9762,14 @@ extern "C" void std_Deque_const_iterator_Setcont_Deque_val_Deque_simple_types_Js
     }
     *reinterpret_cast<uint64_t*>(self) = *reinterpret_cast<uint64_t*>(src);
 }
-}   // namespace ns_std_Deque_const_iterator_Setcont_Deque_val_Deque_simple_types_Json_Value
+}   // namespace ns_std_Deque_const_iterator_Setcont_Value
 
 // @f4 0x14148ed50
-namespace ns_std_Deque_const_iterator_Setcont_Deque_val_Deque_simple_types_Json_OurReader_ErrorInfo {
+namespace ns_std_Deque_const_iterator_Setcont_OurReader {
 extern "C" __declspec(dllimport) void __stdcall imp_0_Lockit_std_QEAA_H_Z(void* lock, int flag);
 extern "C" __declspec(dllimport) void __stdcall imp_1_Lockit_std_QEAA_XZ(void* lock);
 
-extern "C" void std_Deque_const_iterator_Setcont_Deque_val_Deque_simple_types_Json_OurReader_ErrorInfo(void* self, void* src)
+extern "C" void std_Deque_const_iterator_Setcont_OurReader(void* self, void* src)
 {
     if (src == nullptr) {
         char lock[8];
@@ -9779,14 +9779,14 @@ extern "C" void std_Deque_const_iterator_Setcont_Deque_val_Deque_simple_types_Js
     }
     *reinterpret_cast<uint64_t*>(self) = *reinterpret_cast<uint64_t*>(src);
 }
-}   // namespace ns_std_Deque_const_iterator_Setcont_Deque_val_Deque_simple_types_Json_OurReader_ErrorInfo
+}   // namespace ns_std_Deque_const_iterator_Setcont_OurReader
 
 // @f4 0x14148ed90
-namespace ns_std_Deque_const_iterator_Setcont_Deque_val_Deque_simple_types_Json_Reader_ErrorInfo {
+namespace ns_std_Deque_const_iterator_Setcont_Reader {
 extern "C" __declspec(dllimport) void __stdcall imp_0_Lockit_std_QEAA_H_Z(void* lock, int flag);
 extern "C" __declspec(dllimport) void __stdcall imp_1_Lockit_std_QEAA_XZ(void* lock);
 
-extern "C" void std_Deque_const_iterator_Setcont_Deque_val_Deque_simple_types_Json_Reader_ErrorInfo(void* self, void* src)
+extern "C" void std_Deque_const_iterator_Setcont_Reader(void* self, void* src)
 {
     if (src == nullptr) {
         char lock[8];
@@ -9796,10 +9796,10 @@ extern "C" void std_Deque_const_iterator_Setcont_Deque_val_Deque_simple_types_Js
     }
     *reinterpret_cast<uint64_t*>(self) = *reinterpret_cast<uint64_t*>(src);
 }
-}   // namespace ns_std_Deque_const_iterator_Setcont_Deque_val_Deque_simple_types_Json_Reader_ErrorInfo
+}   // namespace ns_std_Deque_const_iterator_Setcont_Reader
 
 // @f4 0x14148edd0
-namespace ns_std_Tree_Tidy_jsoncpp {
+namespace ns_std_Tree_Tidy_Json {
 // src: reasoned layout: a list whose head node starts with its first-node pointer
 struct Node {
     Node* next;  // 00
@@ -9809,18 +9809,18 @@ struct List {
     Node* head;  // 00
 };
 
-void std_Tree_erase_jsoncpp_2(List* list, void** result, Node* first, Node* last);
+void std_Tree_erase_Tmap_traits_Json_Value_jsoncpp(List* list, void** result, Node* first, Node* last);
 
-// src: reasoned; std_Tree_erase_jsoncpp_2 over [head->next, head) into a discarded result (like clear() via erase(begin, end)). Name unknown.
-void std_Tree_Tidy_jsoncpp(List* list)
+// src: reasoned; std_Tree_erase_Tmap_traits_Json_Value_jsoncpp over [head->next, head) into a discarded result (like clear() via erase(begin, end)). Name unknown.
+void std_Tree_Tidy_Json(List* list)
 {
     void* result;
-    std_Tree_erase_jsoncpp_2(list, &result, list->head->next, list->head);
+    std_Tree_erase_Tmap_traits_Json_Value_jsoncpp(list, &result, list->head->next, list->head);
 }
-}   // namespace ns_std_Tree_Tidy_jsoncpp
+}   // namespace ns_std_Tree_Tidy_Json
 
 // @f4 0x14148edf0
-namespace ns_std_Tree_Tidy_jsoncpp_2 {
+namespace ns_std_Tree_Tidy_Tset_traits_basic_string {
 // src: reasoned layout: a list whose head node starts with its first-node pointer
 struct Node {
     Node* next;  // 00
@@ -9830,20 +9830,20 @@ struct List {
     Node* head;  // 00
 };
 
-void std_Tree_erase_jsoncpp_4(List* list, void** result, Node* first, Node* last);
+void std_Tree_erase_Tset_traits_basic_string_char_jsoncpp(List* list, void** result, Node* first, Node* last);
 
-// src: reasoned; std_Tree_erase_jsoncpp_4 over [head->next, head) into a discarded result (a second list type). Name unknown.
-void std_Tree_Tidy_jsoncpp_2(List* list)
+// src: reasoned; std_Tree_erase_Tset_traits_basic_string_char_jsoncpp over [head->next, head) into a discarded result (a second list type). Name unknown.
+void std_Tree_Tidy_Tset_traits_basic_string(List* list)
 {
     void* result;
-    std_Tree_erase_jsoncpp_4(list, &result, list->head->next, list->head);
+    std_Tree_erase_Tset_traits_basic_string_char_jsoncpp(list, &result, list->head->next, list->head);
 }
-}   // namespace ns_std_Tree_Tidy_jsoncpp_2
+}   // namespace ns_std_Tree_Tidy_Tset_traits_basic_string
 
 // @f4 0x14148eed0
 namespace ns_std_vector_Json_PathArgument_std_allocator_Json_PathArgument_Tidy_jsoncpp {
 extern "C" {
-    void operator_delete_void(void* param);
+    void operator_delete_BGSAIWorldLocation(void* param);
 }
 
 struct TargetStruct {
@@ -9855,7 +9855,7 @@ struct TargetStruct {
 void std_vector_Json_PathArgument_std_allocator_Json_PathArgument_Tidy_jsoncpp(TargetStruct* self) {
     void* sub_ptr = self->ptr_0;
     if (sub_ptr != nullptr) {
-        operator_delete_void(sub_ptr);
+        operator_delete_BGSAIWorldLocation(sub_ptr);
         self->ptr_0 = nullptr;
         self->ptr_8 = nullptr;
         self->ptr_10 = nullptr;
@@ -9864,7 +9864,7 @@ void std_vector_Json_PathArgument_std_allocator_Json_PathArgument_Tidy_jsoncpp(T
 }   // namespace ns_std_vector_Json_PathArgument_std_allocator_Json_PathArgument_Tidy_jsoncpp
 
 // @f4 0x14148f020
-namespace ns_std_vector_Tidy_jsoncpp_3 {
+namespace ns_std_vector_Tidy_basic_string {
 void FreeDefaultAlignedAllocation(void* memory);
 
 // The allocator of the engine's standard containers.  src: reasoned name
@@ -9914,7 +9914,7 @@ struct GameStringList {
 };
 
 // Destroys every string and frees the block.
-void std_vector_Tidy_jsoncpp_3(GameStringList* list) {
+void std_vector_Tidy_basic_string(GameStringList* list) {
     if (list->first) {
         GameString* last = list->last;
         for (GameString* string = list->first; string != last; ++string) {
@@ -9926,7 +9926,7 @@ void std_vector_Tidy_jsoncpp_3(GameStringList* list) {
         list->end = 0;
     }
 }
-}   // namespace ns_std_vector_Tidy_jsoncpp_3
+}   // namespace ns_std_vector_Tidy_basic_string
 
 // @f4 0x14148f0a0
 namespace ns_std_vector_Json_PathArgument_std_allocator_Json_PathArgument_Tidy_jsoncpp_2 {
@@ -10025,37 +10025,37 @@ void std_vector_Json_PathArgument_std_allocator_Json_PathArgument_Xlen_jsoncpp()
 }   // namespace ns_std_vector_Json_PathArgument_std_allocator_Json_PathArgument_Xlen_jsoncpp
 
 // @f4 0x14148f260
-namespace ns_std_vector_Xlen_jsoncpp {
-// std_vector_Xlen_jsoncpp: a std::vector growth check that failed: throws length_error("vector<T> too long").
+namespace ns_std_vector_Xlen_OurReader {
+// std_vector_Xlen_OurReader: a std::vector growth check that failed: throws length_error("vector<T> too long").
 // src: the string in the executable; std::vector<T>::_Xlen in the Visual C++ 2012 library
 
-void std_vector_Xlen_jsoncpp()
+void std_vector_Xlen_OurReader()
 {
     std::_Xlength_error("vector<T> too long");
 }
-}   // namespace ns_std_vector_Xlen_jsoncpp
+}   // namespace ns_std_vector_Xlen_OurReader
 
 // @f4 0x14148f280
-namespace ns_std_vector_Xlen_jsoncpp_2 {
-// std_vector_Xlen_jsoncpp_2: a std::vector growth check that failed: throws length_error("vector<T> too long").
+namespace ns_std_vector_Xlen_Reader {
+// std_vector_Xlen_Reader: a std::vector growth check that failed: throws length_error("vector<T> too long").
 // src: the string in the executable; std::vector<T>::_Xlen in the Visual C++ 2012 library
 
-void std_vector_Xlen_jsoncpp_2()
+void std_vector_Xlen_Reader()
 {
     std::_Xlength_error("vector<T> too long");
 }
-}   // namespace ns_std_vector_Xlen_jsoncpp_2
+}   // namespace ns_std_vector_Xlen_Reader
 
 // @f4 0x14148f2a0
-namespace ns_std_vector_Xlen_jsoncpp_3 {
-// std_vector_Xlen_jsoncpp_3: a std::vector growth check that failed: throws length_error("vector<T> too long").
+namespace ns_std_vector_Xlen_basic_string {
+// std_vector_Xlen_basic_string: a std::vector growth check that failed: throws length_error("vector<T> too long").
 // src: the string in the executable; std::vector<T>::_Xlen in the Visual C++ 2012 library
 
-void std_vector_Xlen_jsoncpp_3()
+void std_vector_Xlen_basic_string()
 {
     std::_Xlength_error("vector<T> too long");
 }
-}   // namespace ns_std_vector_Xlen_jsoncpp_3
+}   // namespace ns_std_vector_Xlen_basic_string
 
 // @f4 0x14148f2c0
 namespace ns_std_vector_Json_PathArgument_std_allocator_Json_PathArgument_Xlen_jsoncpp_2 {
@@ -10085,7 +10085,7 @@ struct Queue {
 
 void Json_Reader_addError(Queue* q, void* a, void* b, int zero);
 bool Json_Reader_readToken(Queue* q, Entry* out);
-void std_deque_resize_jsoncpp_2(void* list, int64_t index);
+void std_deque_resize_Reader(void* list, int64_t index);
 
 bool Queue::Json_Reader_addErrorAndRecover(void* a, void* b, uint32_t target)
 {
@@ -10094,9 +10094,9 @@ bool Queue::Json_Reader_addErrorAndRecover(void* a, void* b, uint32_t target)
     Entry value;
     do {
         if (!Json_Reader_readToken(this, &value))
-            std_deque_resize_jsoncpp_2(list, index);
+            std_deque_resize_Reader(list, index);
     } while (value.id != target && value.id != 0);
-    std_deque_resize_jsoncpp_2(list, index);
+    std_deque_resize_Reader(list, index);
     return false;
 }
 }   // namespace ns_Json_Reader_addErrorAndRecover
@@ -10197,7 +10197,7 @@ void* std_Wrap_alloc_std_allocator_Json_PathArgument_allocate_jsoncpp(void* apTh
 }   // namespace ns_std_Wrap_alloc_std_allocator_Json_PathArgument_allocate_jsoncpp
 
 // @f4 0x14148f8a0
-namespace ns_std_Wrap_alloc_allocate_jsoncpp {
+namespace ns_std_Wrap_alloc_allocate_Json {
 void* operator_new(unsigned long long size);  // operator new
 
 namespace std {
@@ -10210,7 +10210,7 @@ struct Element {
 };
 
 // src: reasoned (std::_Allocate<T> for a 88-byte element: null for zero, bad_alloc on overflow or failure). Name unknown.
-Element* std_Wrap_alloc_allocate_jsoncpp(void* allocator, unsigned long long count)
+Element* std_Wrap_alloc_allocate_Json(void* allocator, unsigned long long count)
 {
     void* p = 0;
     if (count == 0) {
@@ -10219,10 +10219,10 @@ Element* std_Wrap_alloc_allocate_jsoncpp(void* allocator, unsigned long long cou
     }
     return static_cast<Element*>(p);
 }
-}   // namespace ns_std_Wrap_alloc_allocate_jsoncpp
+}   // namespace ns_std_Wrap_alloc_allocate_Json
 
 // @f4 0x14148f8e0
-namespace ns_std_Wrap_alloc_allocate_jsoncpp_2 {
+namespace ns_std_Wrap_alloc_allocate_Tree_node_basic_string_char_char_traits {
 void* operator_new(unsigned long long size);  // operator new
 
 namespace std {
@@ -10235,7 +10235,7 @@ struct Element {
 };
 
 // src: reasoned (std::_Allocate<T> for a 64-byte element: null for zero, bad_alloc on overflow or failure). Name unknown.
-Element* std_Wrap_alloc_allocate_jsoncpp_2(void* allocator, unsigned long long count)
+Element* std_Wrap_alloc_allocate_Tree_node_basic_string_char_char_traits(void* allocator, unsigned long long count)
 {
     void* p = 0;
     if (count == 0) {
@@ -10244,7 +10244,7 @@ Element* std_Wrap_alloc_allocate_jsoncpp_2(void* allocator, unsigned long long c
     }
     return static_cast<Element*>(p);
 }
-}   // namespace ns_std_Wrap_alloc_allocate_jsoncpp_2
+}   // namespace ns_std_Wrap_alloc_allocate_Tree_node_basic_string_char_char_traits
 
 // @f4 0x14148f920
 namespace ns_std_Wrap_alloc_std_allocator_Json_OurReader_StructuredError_allocate {
@@ -10322,7 +10322,7 @@ Element* std_Wrap_alloc_std_allocator_std_Container_proxy_allocate(void* allocat
 }   // namespace ns_std_Wrap_alloc_std_allocator_std_Container_proxy_allocate
 
 // @f4 0x14148f9e0
-namespace ns_std_Wrap_alloc_allocate_jsoncpp_3 {
+namespace ns_std_Wrap_alloc_allocate_basic_string {
 void* operator_new(unsigned long long size);  // operator new
 
 namespace std {
@@ -10335,7 +10335,7 @@ struct Element {
 };
 
 // src: reasoned (std::_Allocate<T> for a 32-byte element: null for zero, bad_alloc on overflow or failure). Name unknown.
-Element* std_Wrap_alloc_allocate_jsoncpp_3(void* allocator, unsigned long long count)
+Element* std_Wrap_alloc_allocate_basic_string(void* allocator, unsigned long long count)
 {
     void* p = 0;
     if (count == 0) {
@@ -10344,7 +10344,7 @@ Element* std_Wrap_alloc_allocate_jsoncpp_3(void* allocator, unsigned long long c
     }
     return static_cast<Element*>(p);
 }
-}   // namespace ns_std_Wrap_alloc_allocate_jsoncpp_3
+}   // namespace ns_std_Wrap_alloc_allocate_basic_string
 
 // @f4 0x14148fa20
 namespace ns_std_Wrap_alloc_std_allocator_Json_OurReader_ErrorInfo_allocate_jsoncpp_2 {
@@ -10517,7 +10517,7 @@ void* std_allocator_Json_PathArgument_allocate_jsoncpp(void* apThis, unsigned __
 }   // namespace ns_std_allocator_Json_PathArgument_allocate_jsoncpp
 
 // @f4 0x14148fc20
-namespace ns_std_allocator_allocate_jsoncpp {
+namespace ns_std_allocator_allocate_Json {
 void* AllocateDefaultAlignedBytes(size_t size); // the engine's default allocator
 
 // src: reasoned (an 88-byte element)
@@ -10529,11 +10529,11 @@ struct Element
 // src: reasoned (an STL allocator on the engine heap)
 struct Allocator
 {
-    Element* std_allocator_allocate_jsoncpp(size_t count);
+    Element* std_allocator_allocate_Json(size_t count);
 };
 
 // allocate(count): room for count elements; throws bad_alloc on overflow or failure.
-Element* Allocator::std_allocator_allocate_jsoncpp(size_t count)
+Element* Allocator::std_allocator_allocate_Json(size_t count)
 {
     void* memory = NULL;
     if (count != 0)
@@ -10546,10 +10546,10 @@ Element* Allocator::std_allocator_allocate_jsoncpp(size_t count)
     }
     return static_cast<Element*>(memory);
 }
-}   // namespace ns_std_allocator_allocate_jsoncpp
+}   // namespace ns_std_allocator_allocate_Json
 
 // @f4 0x14148fc60
-namespace ns_std_allocator_allocate_jsoncpp_2 {
+namespace ns_std_allocator_allocate_Tree_node_basic_string_char_traits {
 void* operator_new(unsigned long long size);  // operator new
 
 namespace std {
@@ -10562,7 +10562,7 @@ struct Element {
 };
 
 // src: reasoned (std::_Allocate<T> for a 64-byte element: null for zero, bad_alloc on overflow or failure). Name unknown.
-Element* std_allocator_allocate_jsoncpp_2(void* allocator, unsigned long long count)
+Element* std_allocator_allocate_Tree_node_basic_string_char_traits(void* allocator, unsigned long long count)
 {
     void* p = 0;
     if (count == 0) {
@@ -10571,7 +10571,7 @@ Element* std_allocator_allocate_jsoncpp_2(void* allocator, unsigned long long co
     }
     return static_cast<Element*>(p);
 }
-}   // namespace ns_std_allocator_allocate_jsoncpp_2
+}   // namespace ns_std_allocator_allocate_Tree_node_basic_string_char_traits
 
 // @f4 0x14148fca0
 namespace ns_std_allocator_Json_OurReader_StructuredError_allocate {
@@ -10649,7 +10649,7 @@ Element* std_allocator_std_Container_proxy_allocate(void* allocator, unsigned lo
 }   // namespace ns_std_allocator_std_Container_proxy_allocate
 
 // @f4 0x14148fd60
-namespace ns_std_allocator_allocate_jsoncpp_3 {
+namespace ns_std_allocator_allocate_basic_string_char_char_traits {
 void* operator_new(unsigned long long size);  // operator new
 
 namespace std {
@@ -10662,7 +10662,7 @@ struct Element {
 };
 
 // src: reasoned (std::_Allocate<T> for a 32-byte element: null for zero, bad_alloc on overflow or failure). Name unknown.
-Element* std_allocator_allocate_jsoncpp_3(void* allocator, unsigned long long count)
+Element* std_allocator_allocate_basic_string_char_char_traits(void* allocator, unsigned long long count)
 {
     void* p = 0;
     if (count == 0) {
@@ -10671,7 +10671,7 @@ Element* std_allocator_allocate_jsoncpp_3(void* allocator, unsigned long long co
     }
     return static_cast<Element*>(p);
 }
-}   // namespace ns_std_allocator_allocate_jsoncpp_3
+}   // namespace ns_std_allocator_allocate_basic_string_char_char_traits
 
 // @f4 0x14148fda0
 namespace ns_std_allocator_Json_OurReader_ErrorInfo_allocate_jsoncpp_2 {
@@ -11301,8 +11301,8 @@ namespace ns_Json_Value_asUInt64 {
 // src: PC_PDB_2019 0x141490db0
 // src: jsoncpp 1.6.2 src/lib_json/json_value.cpp (Value::asUInt64)
 
-extern wchar_t string_1345[];
-extern wchar_t string_1350[];
+extern wchar_t str_src_lib_json_jsoncpp_cpp[];
+extern wchar_t str_false_oss_str_c_str[];
 extern void (__cdecl* imp_wassert)(const wchar_t*, const wchar_t*, unsigned int);
 
 namespace Json {
@@ -11356,7 +11356,7 @@ Value::UInt64 Value::asUInt64() const {
     if (!(isUInt64())) {
       std::ostringstream oss;
       oss << "LargestInt out of UInt64 range";
-      imp_wassert(string_1350, string_1345, 3109);
+      imp_wassert(str_false_oss_str_c_str, str_src_lib_json_jsoncpp_cpp, 3109);
       abort();
     }
     return UInt64(value_.int_);
@@ -11366,7 +11366,7 @@ Value::UInt64 Value::asUInt64() const {
     if (!(InRange(value_.real_, 0, maxUInt64))) {
       std::ostringstream oss;
       oss << "double out of UInt64 range";
-      imp_wassert(string_1350, string_1345, 3115);
+      imp_wassert(str_false_oss_str_c_str, str_src_lib_json_jsoncpp_cpp, 3115);
       abort();
     }
     return UInt64(value_.real_);
@@ -11380,7 +11380,7 @@ Value::UInt64 Value::asUInt64() const {
   {
     std::ostringstream oss;
     oss << "Value is not convertible to UInt64.";
-    imp_wassert(string_1350, string_1345, 3124);
+    imp_wassert(str_false_oss_str_c_str, str_src_lib_json_jsoncpp_cpp, 3124);
     abort();
   }
 }
@@ -11528,7 +11528,7 @@ uint64_t* std_deque_Json_Value_std_allocator_Json_Value_back(Deque* self)
 }   // namespace ns_std_deque_Json_Value_std_allocator_Json_Value_back
 
 // @f4 0x141491460
-namespace ns_std_deque_begin_jsoncpp {
+namespace ns_std_deque_begin_OurReader_jsoncpp {
 struct SourceStruct
 {
     uint64_t unk00;
@@ -11544,7 +11544,7 @@ struct DestStruct
     uint64_t unk10;
 };
 
-extern "C" DestStruct* std_deque_begin_jsoncpp(SourceStruct* src, DestStruct* dest)
+extern "C" DestStruct* std_deque_begin_OurReader_jsoncpp(SourceStruct* src, DestStruct* dest)
 {
     uint64_t val0 = src->unk00;
     uint64_t val18 = src->unk18;
@@ -11555,10 +11555,10 @@ extern "C" DestStruct* std_deque_begin_jsoncpp(SourceStruct* src, DestStruct* de
 
     return dest;
 }
-}   // namespace ns_std_deque_begin_jsoncpp
+}   // namespace ns_std_deque_begin_OurReader_jsoncpp
 
 // @f4 0x141491480
-namespace ns_std_deque_begin_jsoncpp_2 {
+namespace ns_std_deque_begin_OurReader_jsoncpp_2 {
 struct SourceStruct
 {
     uint64_t unk00;
@@ -11574,7 +11574,7 @@ struct DestStruct
     uint64_t unk10;
 };
 
-extern "C" DestStruct* std_deque_begin_jsoncpp_2(SourceStruct* src, DestStruct* dest)
+extern "C" DestStruct* std_deque_begin_OurReader_jsoncpp_2(SourceStruct* src, DestStruct* dest)
 {
     uint64_t val0 = src->unk00;
     uint64_t val18 = src->unk18;
@@ -11585,10 +11585,10 @@ extern "C" DestStruct* std_deque_begin_jsoncpp_2(SourceStruct* src, DestStruct* 
 
     return dest;
 }
-}   // namespace ns_std_deque_begin_jsoncpp_2
+}   // namespace ns_std_deque_begin_OurReader_jsoncpp_2
 
 // @f4 0x1414914a0
-namespace ns_std_deque_begin_jsoncpp_3 {
+namespace ns_std_deque_begin_Reader_jsoncpp {
 struct SourceStruct
 {
     uint64_t unk00;
@@ -11604,7 +11604,7 @@ struct DestStruct
     uint64_t unk10;
 };
 
-extern "C" DestStruct* std_deque_begin_jsoncpp_3(SourceStruct* src, DestStruct* dest)
+extern "C" DestStruct* std_deque_begin_Reader_jsoncpp(SourceStruct* src, DestStruct* dest)
 {
     uint64_t val0 = src->unk00;
     uint64_t val18 = src->unk18;
@@ -11615,10 +11615,10 @@ extern "C" DestStruct* std_deque_begin_jsoncpp_3(SourceStruct* src, DestStruct* 
 
     return dest;
 }
-}   // namespace ns_std_deque_begin_jsoncpp_3
+}   // namespace ns_std_deque_begin_Reader_jsoncpp
 
 // @f4 0x1414914c0
-namespace ns_std_deque_begin_jsoncpp_4 {
+namespace ns_std_deque_begin_Reader_jsoncpp_2 {
 struct SourceStruct
 {
     uint64_t unk00;
@@ -11634,7 +11634,7 @@ struct DestStruct
     uint64_t unk10;
 };
 
-extern "C" DestStruct* std_deque_begin_jsoncpp_4(SourceStruct* src, DestStruct* dest)
+extern "C" DestStruct* std_deque_begin_Reader_jsoncpp_2(SourceStruct* src, DestStruct* dest)
 {
     uint64_t val0 = src->unk00;
     uint64_t val18 = src->unk18;
@@ -11645,7 +11645,7 @@ extern "C" DestStruct* std_deque_begin_jsoncpp_4(SourceStruct* src, DestStruct* 
 
     return dest;
 }
-}   // namespace ns_std_deque_begin_jsoncpp_4
+}   // namespace ns_std_deque_begin_Reader_jsoncpp_2
 
 // @f4 0x1414914e0
 namespace ns_std_vector_Json_PathArgument_std_allocator_Json_PathArgument_begin_jsoncpp {
@@ -11657,13 +11657,13 @@ void* std_vector_Json_PathArgument_std_allocator_Json_PathArgument_begin_jsoncpp
 }   // namespace ns_std_vector_Json_PathArgument_std_allocator_Json_PathArgument_begin_jsoncpp
 
 // @f4 0x1414914f0
-namespace ns_std_vector_begin_jsoncpp {
-void* std_vector_begin_jsoncpp(void* src, void* dst)
+namespace ns_std_vector_begin_basic_string {
+void* std_vector_begin_basic_string(void* src, void* dst)
 {
     *(void**)dst = *(void**)src;
     return dst;
 }
-}   // namespace ns_std_vector_begin_jsoncpp
+}   // namespace ns_std_vector_begin_basic_string
 
 // @f4 0x141491500
 namespace ns_std_vector_Json_PathArgument_std_allocator_Json_PathArgument_begin_jsoncpp_2 {
@@ -11785,7 +11785,7 @@ long long std_vector_Json_PathArgument_std_allocator_Json_PathArgument_capacity_
 }   // namespace ns_std_vector_Json_PathArgument_std_allocator_Json_PathArgument_capacity_jsoncpp
 
 // @f4 0x1414915b0
-namespace ns_std_vector_capacity_jsoncpp {
+namespace ns_std_vector_capacity_OurReader {
 struct Element {
     void* unk[6];
 };
@@ -11798,14 +11798,14 @@ struct Vector {
 };
 
 // src: reasoned; the capacity in elements (end of storage minus first). Name unknown.
-long long std_vector_capacity_jsoncpp(const Vector* v)
+long long std_vector_capacity_OurReader(const Vector* v)
 {
     return v->end - v->first;
 }
-}   // namespace ns_std_vector_capacity_jsoncpp
+}   // namespace ns_std_vector_capacity_OurReader
 
 // @f4 0x1414915e0
-namespace ns_std_vector_capacity_jsoncpp_2 {
+namespace ns_std_vector_capacity_Reader {
 struct Element {
     void* unk[6];
 };
@@ -11818,14 +11818,14 @@ struct Vector {
 };
 
 // src: reasoned; the capacity in elements (end of storage minus first), a second instantiation. Name unknown.
-long long std_vector_capacity_jsoncpp_2(const Vector* v)
+long long std_vector_capacity_Reader(const Vector* v)
 {
     return v->end - v->first;
 }
-}   // namespace ns_std_vector_capacity_jsoncpp_2
+}   // namespace ns_std_vector_capacity_Reader
 
 // @f4 0x141491610
-namespace ns_std_vector_capacity_jsoncpp_3 {
+namespace ns_std_vector_capacity_basic_string {
 // src: reasoned; a 32-byte element
 struct Element {
     void* unk[4];
@@ -11839,11 +11839,11 @@ struct Vector {
 };
 
 // src: reasoned; the capacity in elements (end of storage minus first). Name unknown.
-long long std_vector_capacity_jsoncpp_3(const Vector* v)
+long long std_vector_capacity_basic_string(const Vector* v)
 {
     return v->end - v->first;
 }
-}   // namespace ns_std_vector_capacity_jsoncpp_3
+}   // namespace ns_std_vector_capacity_basic_string
 
 // @f4 0x141491620
 namespace ns_std_vector_Json_PathArgument_std_allocator_Json_PathArgument_capacity_jsoncpp_2 {
@@ -11866,18 +11866,18 @@ long long std_vector_Json_PathArgument_std_allocator_Json_PathArgument_capacity_
 }   // namespace ns_std_vector_Json_PathArgument_std_allocator_Json_PathArgument_capacity_jsoncpp_2
 
 // @f4 0x141491650
-namespace ns_std_Tree_clear_jsoncpp {
-extern "C" void std_Tree_Erase_Tree_node_pair_Json_Value_CZString_Json_Value_void(void* self, void* node);
+namespace ns_std_Tree_clear_Json {
+extern "C" void std_Tree_Erase_Json(void* self, void* node);
 
 struct List {
     void* head;
     uint64_t count;
 };
 
-extern "C" void std_Tree_clear_jsoncpp(List* self)
+extern "C" void std_Tree_clear_Json(List* self)
 {
     void* node = self->head;
-    std_Tree_Erase_Tree_node_pair_Json_Value_CZString_Json_Value_void(self, *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(node) + 8));
+    std_Tree_Erase_Json(self, *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(node) + 8));
     void* head = self->head;
     *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(head) + 8) = head;
     head = self->head;
@@ -11886,10 +11886,10 @@ extern "C" void std_Tree_clear_jsoncpp(List* self)
     *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(head) + 0x10) = head;
     self->count = 0;
 }
-}   // namespace ns_std_Tree_clear_jsoncpp
+}   // namespace ns_std_Tree_clear_Json
 
 // @f4 0x141491690
-namespace ns_std_Tree_clear_jsoncpp_2 {
+namespace ns_std_Tree_clear_Tset_traits_basic_string {
 struct TreeNode
 {
     TreeNode* left;
@@ -11903,24 +11903,24 @@ struct OrderedTree
     size_t count;
 };
 
-void std_Tree_Erase_jsoncpp(OrderedTree* tree, TreeNode* subtree);
+void std_Tree_Erase_Tset_traits_basic_string(OrderedTree* tree, TreeNode* subtree);
 
-void std_Tree_clear_jsoncpp_2(OrderedTree* tree)
+void std_Tree_clear_Tset_traits_basic_string(OrderedTree* tree)
 {
-    std_Tree_Erase_jsoncpp(tree, tree->head->parent);
+    std_Tree_Erase_Tset_traits_basic_string(tree, tree->head->parent);
     tree->head->parent = tree->head;
     tree->head->left = tree->head;
     tree->head->right = tree->head;
     tree->count = 0;
 }
-}   // namespace ns_std_Tree_clear_jsoncpp_2
+}   // namespace ns_std_Tree_clear_Tset_traits_basic_string
 
 // @f4 0x141491770
 #pragma push_macro("_ITERATOR_DEBUG_LEVEL")
 namespace ns_Json_Value_clear {
 #define _ITERATOR_DEBUG_LEVEL 0
 
-extern "C" void std_Tree_Erase_Tree_node_pair_Json_Value_CZString_Json_Value_void(void* tree, void* root);
+extern "C" void std_Tree_Erase_Json(void* tree, void* root);
 
 namespace Json {
 
@@ -11992,7 +11992,7 @@ void Value::clear() {
   case arrayValue:
   case objectValue: {
     void** tree = (void**)value_.map_;
-    std_Tree_Erase_Tree_node_pair_Json_Value_CZString_Json_Value_void(tree, ((void**)*tree)[1]);
+    std_Tree_Erase_Json(tree, ((void**)*tree)[1]);
     ((void**)*tree)[1] = *tree;
     ((void**)*tree)[0] = *tree;
     ((void**)*tree)[2] = *tree;
@@ -14006,7 +14006,7 @@ void* Json_Reader_currentValue(void* object)
 }   // namespace ns_Json_Reader_currentValue
 
 // @f4 0x141492c00
-namespace ns_Json_OurReader_decodeNumber_Json_OurReader_Token_Json_Value {
+namespace ns_Json_OurReader_decodeNumber_Value {
 // src: PC_PDB_2019 0x141492c00
 // src: jsoncpp 1.6.2 src/lib_json/json_reader.cpp (OurReader::decodeNumber)
 
@@ -14085,10 +14085,10 @@ bool OurReader::decodeNumber(Token& token, Value& decoded) {
   return true;
 }
 }
-}   // namespace ns_Json_OurReader_decodeNumber_Json_OurReader_Token_Json_Value
+}   // namespace ns_Json_OurReader_decodeNumber_Value
 
 // @f4 0x141492f10
-namespace ns_Json_Reader_decodeNumber_Json_Reader_Token_Json_Value {
+namespace ns_Json_Reader_decodeNumber_Value {
 // src: PC_PDB_2019 0x141492f10
 // src: jsoncpp 1.6.2 src/lib_json/json_reader.cpp (Reader::decodeNumber)
 
@@ -14167,7 +14167,7 @@ bool Reader::decodeNumber(Token& token, Value& decoded) {
   return true;
 }
 }
-}   // namespace ns_Json_Reader_decodeNumber_Json_Reader_Token_Json_Value
+}   // namespace ns_Json_Reader_decodeNumber_Value
 
 // @f4 0x141494d70
 namespace ns_Json_Value_empty {
@@ -14205,18 +14205,18 @@ void* std_vector_Json_PathArgument_std_allocator_Json_PathArgument_end_jsoncpp(P
 }   // namespace ns_std_vector_Json_PathArgument_std_allocator_Json_PathArgument_end_jsoncpp
 
 // @f4 0x141494ec0
-namespace ns_std_vector_end_jsoncpp {
+namespace ns_std_vector_end_basic_string {
 struct PointerStruct {
     void* padding;
     void* data;
 };
 
-void* std_vector_end_jsoncpp(PointerStruct* src, void* dst)
+void* std_vector_end_basic_string(PointerStruct* src, void* dst)
 {
     *(void**)dst = src->data;
     return dst;
 }
-}   // namespace ns_std_vector_end_jsoncpp
+}   // namespace ns_std_vector_end_basic_string
 
 // @f4 0x141494ed0
 namespace ns_std_vector_Json_PathArgument_std_allocator_Json_PathArgument_end_jsoncpp_2 {

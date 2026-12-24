@@ -40,10 +40,10 @@ extern int hkError_messageWarning(int id, const char* description, const char* f
 extern void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_setValue(void* self, Dummy* it, hkUlong val) throw();
 extern void* hkLoadUtil_ctor_char(void* self, const char* fname) throw();
 extern void hkLoadUtil_dtor(void* self) throw();
-extern bool hkLoadUtil_toArray_hkArray_char_hkContainerTempAllocator(void* self, void* out) throw();
+extern bool hkLoadUtil_toArray_hkContainerTempAllocator(void* self, void* out) throw();
 extern void hkErrStream_ctor(void* self, void* buf, int size) throw();
 extern void hkErrStream_dtor(void* self) throw();
-extern void* hkOstream_operator_shl_hkOStream_2(void* self, const char* s) throw();
+extern void* hkOstream_operator_shl_char_2(void* self, const char* s) throw();
 
 struct ScriptTempAllocator
 {
@@ -67,7 +67,7 @@ class ErrOut
 {
 public:
     __forceinline ErrOut(void* stream) throw() : m_stream(stream) {}
-    __forceinline ErrOut operator<<(const char* s) throw() { return ErrOut(hkOstream_operator_shl_hkOStream_2(m_stream, s)); }
+    __forceinline ErrOut operator<<(const char* s) throw() { return ErrOut(hkOstream_operator_shl_char_2(m_stream, s)); }
     void* m_stream;
 };
 
@@ -76,7 +76,7 @@ class ErrBuf
 public:
     __forceinline ErrBuf(void* buf, int size) throw() { hkErrStream_ctor(this, buf, size); }
     __forceinline ~ErrBuf() throw() { hkErrStream_dtor(this); }
-    __forceinline ErrOut operator<<(const char* s) throw() { return ErrOut(hkOstream_operator_shl_hkOStream_2(this, s)); }
+    __forceinline ErrOut operator<<(const char* s) throw() { return ErrOut(hkOstream_operator_shl_char_2(this, s)); }
     char m_data[0x20];
 };
 
@@ -120,7 +120,7 @@ void hkbScriptAssetLoader::loadScript(const char* fullPath, bool forceLoad)
     bool failed;
     {
         char loadUtil[0x20];
-        failed = !hkLoadUtil_toArray_hkArray_char_hkContainerTempAllocator(hkLoadUtil_ctor_char(loadUtil, fullPath), &buffer);
+        failed = !hkLoadUtil_toArray_hkContainerTempAllocator(hkLoadUtil_ctor_char(loadUtil, fullPath), &buffer);
         hkLoadUtil_dtor(loadUtil);
     }
     if (failed)

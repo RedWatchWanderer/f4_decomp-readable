@@ -1,9 +1,16 @@
 // Functions of bsanimation/BSAnimationGraphManager in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
+#include <type_traits>
 #include "BSFixedString.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSTArray_inst.h"
+#include "BSTSmallArray_SpellItem_1.h"
 #include <stdint.h>
 #include <intrin.h>
 #include <new>
@@ -170,127 +177,363 @@ bool BSAnimationGraphManager::SetTargets(const BSScrapArray<NiAVObject*>& arNode
 }
 }   // namespace ns_BSAnimationGraphManager_SetTargets
 
-// @f4 0x141608880
-namespace ns_BSAnimationGraphManager_SetActiveGraph {
-class BSFixedString;
-extern void BSFixedString_dtor(BSFixedString* self) throw();
+// @f4 0x1416086a0
+#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BSAnimationGraphManager_ProcessGraphEvent {
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-class BSFixedString {
+namespace BSStringPool
+{
+    struct Entry;
+}
+
+// src: PC_PDB_2019
+class BSFixedString
+{
 public:
-    ~BSFixedString() { BSFixedString_dtor(this); }
+    ~BSFixedString();
+
 private:
-    const char* data;
+    BSStringPool::Entry* pData;
 };
 
+// src: PC_PDB_2019
 template <class First, class Second>
-struct BSTTuple {
+struct BSTTuple
+{
     First first;
     Second second;
 };
 
-class ScrapHeap;
-class BSScrapArrayAllocator {
+// src: PC_PDB_2019
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : protected Allocator, public BSTArrayBase
+{
 public:
-    void Deallocate() throw();
-
-    ScrapHeap* allocator;
-    void* data;
-    uint32_t capacity;
-};
-
-extern void BSTArrayBase_ctor(BSTArrayBase* self) throw();
-extern void BSTArrayBase_dtor(BSTArrayBase* self) throw();
-extern bool BSTArrayBase_InitialReserve(BSTArrayBase* self, const BSTArrayBase::IAllocatorFunctor& arFunctor, unsigned int auiReserveSize, unsigned int auiElemSize) throw();
-
-template <class T>
-class BSScrapArray {
-public:
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-
-    BSScrapArray(unsigned int auiReserve) {
-        allocator.allocator = 0;
-        allocator.data = 0;
-        allocator.capacity = 0;
-        BSTArrayBase_ctor(&base);
-        BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-        BSTArrayBase_InitialReserve(&base, functor, auiReserve, sizeof(T));
+    bool InitialReserve(unsigned int reserve)
+    {
+        BSTArrayAllocatorFunctor<Allocator> allocator(this);
+        return BSTArrayBase::InitialReserve(allocator, reserve, sizeof(T));
     }
-    ~BSScrapArray() {
-        if (allocator.data) {
-            T* items = static_cast<T*>(allocator.data);
-            const uint32_t count = base.size;
-            for (uint32_t i = 0; i < count; ++i)
-                items[i].~T();
-            allocator.Deallocate();
-            base.size = 0;
+
+    ~BSTArray()
+    {
+        T* item = static_cast<T*>(Allocator::QBuffer());
+        if (item)
+        {
+            // Q14: Test the element count before widening the loop counter.
+            if (size)
+            {
+                size_t remaining = size;
+                do
+                {
+                    item->~T();
+                    ++item;
+                } while (--remaining);
+            }
+            Allocator::Deallocate();
+            size = 0;
         }
-        BSTArrayBase_dtor(&base);
     }
 };
 
-struct BSTSmartPointerIntrusiveRefCount;
+// src: PC_PDB_2019
+template <class T>
+class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
+{};
+
+typedef BSTTuple<BSFixedString, BSFixedString> GraphEvent; // src: reasoned name
+
+// src: PC_PDB_2019
+struct BSIntrusiveRefCounted
+{
+    volatile long uiRefCount;
+};
+
+// src: PC_PDB_2019
+struct BSTSmartPointerIntrusiveRefCount
+{
+    template <class T>
+    static void Acquire(T* object)
+    {
+        _InterlockedIncrement(&object->uiRefCount);
+    }
+
+    template <class T>
+    static void Release(T*& object)
+    {
+        if (_InterlockedDecrement(&object->uiRefCount) == 0)
+            delete object;
+    }
+};
+
+// src: PC_PDB_2019
 template <class T, class RefCount = BSTSmartPointerIntrusiveRefCount>
-class BSTSmartPointer {
+class BSTSmartPointer
+{
 public:
-    T* operator->() const { return pObject; }
-    T* pObject;
-};
+    BSTSmartPointer() : pPtr(nullptr) {}
 
-template <class T, unsigned int N>
-class BSTSmallArray {
-public:
-    T* GetData() { return (flags & 0x80000000) ? reinterpret_cast<T*>(&data) : static_cast<T*>(data); }
-    T& operator[](unsigned int i) { return GetData()[i]; }
+    ~BSTSmartPointer()
+    {
+        if (pPtr)
+            RefCount::Release(pPtr);
+    }
 
-    uint32_t flags;
-    void* data;
-    BSTArrayBase base;
-};
+    BSTSmartPointer& operator=(const BSTSmartPointer& other)
+    {
+        T* object = other.pPtr;
+        if (pPtr != object)
+        {
+            if (object)
+                RefCount::Acquire(object);
+            T* previous = pPtr;
+            pPtr = object;
+            if (previous)
+                RefCount::Release(previous);
+        }
+        return *this;
+    }
 
-struct BSAnimationGraphEvent;
-template <class Event> class BSTEventSink {
-public:
-    virtual ~BSTEventSink() throw();
-};
+    T* operator->() const { return pPtr; }
+    operator bool() const { return pPtr != nullptr; }
 
-template <class Event> class BSTEventSource {
-public:
-    void RegisterSink(BSTEventSink<Event>* pSink) throw();
-    void UnregisterSink(BSTEventSink<Event>* pSink) throw();
+private:
+    T* pPtr;
 };
 
 class BSAnimationGraphManager;
-class BShkbAnimationGraph {
-    friend class BSAnimationGraphManager;
-    bool DeactivateImpl(BSScrapArray<BSTTuple<BSFixedString, BSFixedString> >* apEventQueue) throw();
-    bool ActivateImpl() throw();
-    void BroadcastQueuedEventsImpl(const BSScrapArray<BSTTuple<BSFixedString, BSFixedString> >& arEvents) throw();
+
+// src: PC_PDB_2019
+class BShkbAnimationGraph : public BSIntrusiveRefCounted
+{
 public:
-    char pad0[0x68];
-    BSTEventSource<BSAnimationGraphEvent> eventSource;
+    virtual ~BShkbAnimationGraph();
+
+private:
+    friend class BSAnimationGraphManager;
+    bool ReceiveRequestImpl(const BSFixedString& event, BSScrapArray<GraphEvent>* queue);
+    void BroadcastQueuedEventsImpl(const BSScrapArray<GraphEvent>& queue);
 };
 
+// src: PC_PDB_2019
+template <class T, unsigned int InlineCount>
+class BSTSmallArray
+{
+public:
+    T& operator[](unsigned int index)
+    {
+        return (usingInlineStorage ? reinterpret_cast<T*>(&inlineStorage) : heapStorage)[index];
+    }
+
+private:
+    unsigned int capacity : 31;
+    unsigned int usingInlineStorage : 1;
+    union
+    {
+        T* heapStorage;
+        typename std::aligned_storage<sizeof(T) * InlineCount, __alignof(T)>::type inlineStorage;
+    };
+
+public:
+    unsigned int size;
+};
+
+struct BSAnimationGraphEvent;
+class BSAnimationGraphChannel;
+class hkbVariableValue;
+struct AnimVariableCacheInfo;
+
+// src: PC_PDB_2019
+template <class T>
+class BSTEventSink
+{
+public:
+    virtual ~BSTEventSink();
+};
+
+// src: PC_PDB_2019 layout and cache helper signatures
+class BSAnimationGraphVariableCache
+{
+    BSTArray<AnimVariableCacheInfo> namedVariables;
+    BSTArray<hkbVariableValue*> indexedVariables;
+    BSTSmartPointer<BShkbAnimationGraph> graph;
+    BSSpinLock& lock;
+};
+
+// src: PC_PDB_2019
+class BSAnimationGraphManager : public BSTEventSink<BSAnimationGraphEvent>, public BSIntrusiveRefCounted
+{
+public:
+    unsigned int ProcessGraphEvent(const BSFixedString& arEvt);
+    bool SendEventToSubManagers(const BSFixedString& arEvt);
+
+private:
+    class DependentManagerSmartPtr;
+
+    BSTArray<BSTSmartPointer<BSAnimationGraphChannel> > spBoundChannelA;
+    BSTArray<BSTSmartPointer<BSAnimationGraphChannel> > spBumpedChannelA;
+    BSTSmallArray<BSTSmartPointer<BShkbAnimationGraph>, 1> spGraphA;
+    BSTArray<DependentManagerSmartPtr> spSubManagersA;
+    BSTArray<GraphEvent> EventQueueA;
+    BSAnimationGraphVariableCache VariableCache;
+    BSSpinLock slUpdateLock;
+    BSSpinLock slDependentManagerLock;
+    unsigned int uiActiveGraph;
+    unsigned int uiGenerateDepth;
+};
+
+void MoveTo_BSAnimationGraphManager(BSScrapArray<GraphEvent>& source, BSTArray<GraphEvent>& destination);
+
+// src: PC_PDB_2019 0x1416086a0
+unsigned int BSAnimationGraphManager::ProcessGraphEvent(const BSFixedString& arEvt)
+{
+    unsigned int result = 0;
+    BSScrapArray<GraphEvent> eventQueueA;
+    eventQueueA.InitialReserve(32);
+    BSTSmartPointer<BShkbAnimationGraph> spactiveGraph;
+    {
+        BSAutoLock<BSSpinLock> lock(slUpdateLock);
+        if (uiActiveGraph < spGraphA.size)
+        {
+            const BSTSmartPointer<BShkbAnimationGraph>& activeGraph = spGraphA[uiActiveGraph];
+            if (activeGraph)
+            {
+                spactiveGraph = activeGraph;
+                if (spGraphA[uiActiveGraph]->ReceiveRequestImpl(arEvt, &eventQueueA))
+                    result = 1;
+            }
+        }
+    }
+
+    SendEventToSubManagers(arEvt);
+    if (eventQueueA.size != 0)
+    {
+        if (uiGenerateDepth > 0)
+            MoveTo_BSAnimationGraphManager(eventQueueA, EventQueueA);
+        else if (spactiveGraph)
+            spactiveGraph->BroadcastQueuedEventsImpl(eventQueueA);
+    }
+    return result;
+}
+}   // namespace ns_BSAnimationGraphManager_ProcessGraphEvent
+#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
+// @f4 0x141608a90
+#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BSAnimationGraphManager_AddDependentManager_BSTArray {
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+
+
+// src: PC_PDB_2019, intrusive policy named in the function signature.
+template <class T>
+struct BSTSmartPointerIntrusiveRefCount {
+    static void Acquire(T* ptr)
+    {
+        if (ptr) {
+            _InterlockedIncrement(reinterpret_cast<long*>(&ptr->uiRefCount));
+        }
+    }
+
+    static void Release(T* ptr)
+    {
+        if (ptr && _InterlockedDecrement(reinterpret_cast<long*>(&ptr->uiRefCount)) == 0) {
+            delete ptr;
+        }
+    }
+};
+
+// src: PC_PDB_2019, pointer layout and policy from the function signature.
+template <class T, template<class> class RefCount>
+class BSTSmartPointer {
+public:
+    BSTSmartPointer(const BSTSmartPointer& other) : pPtr(other.pPtr)
+    {
+        RefCount<T>::Acquire(pPtr);
+    }
+
+    ~BSTSmartPointer()
+    {
+        RefCount<T>::Release(pPtr);
+    }
+
+    T* get() const { return pPtr; }
+    T* operator->() const { return pPtr; }
+
+    T* pPtr;
+};
+
+// src: PC_PDB_2019, channel type from the function signature.
+class BSAnimationGraphChannel : public BSIntrusiveRefCounted {
+public:
+    virtual ~BSAnimationGraphChannel();
+};
+
+// src: PC_PDB_2019, graph list element and event sink type.
+class BShkbAnimationGraph;
+struct BSAnimationGraphEvent;
+
+// src: PC_PDB_2019, the event queue stores pairs of fixed strings.
+template <class First, class Second>
+struct BSTTuple;
+
+// src: PC_PDB_2019, single-element graph array layout.
+template <class T>
+class BSTSmallArray<T, 1> : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T)> > {
+};
+
+class BSAnimationGraphManager;
+typedef BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> ManagerPtr;
+typedef BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount> ChannelPtr;
+typedef BSTArray<ChannelPtr, BSTArrayHeapAllocator> ChannelArray;
+typedef BSTArray<ChannelPtr, BSScrapArrayAllocator> ScrapChannelArray;
+
+bool BSTArray_AppendTo_BSAnimationGraphChannel(const ChannelArray* source, ScrapChannelArray& destination);
+
+// src: PC_PDB_2019, animation variable cache layout.
+struct AnimVariableCacheInfo;
+struct hkbVariableValue;
 class BSAnimationGraphVariableCache {
 public:
-    void SetAnimationGraph(const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount>& aspGraphToCacheFor) throw();
-    char pad[0x40];
+    BSTArray<AnimVariableCacheInfo, BSTArrayHeapAllocator> VariableCacheA;
+    BSTArray<hkbVariableValue*, BSTArrayHeapAllocator> VariableQuickLookupA;
+    BSSpinLock& rLock;
+    BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount> spGraphToCacheFor;
 };
 
-class BSIntrusiveRefCounted {
-public:
-    volatile uint32_t uiRefCount;
-};
-
+// src: PC_PDB_2019, manager layout.
 class BSAnimationGraphManager : public BSTEventSink<BSAnimationGraphEvent>, public BSIntrusiveRefCounted {
 public:
-    bool SetActiveGraph(unsigned int auiGraphID);
+    // src: PC_PDB_2019, dependent pointer type. Its low bit stores a flag.
+    class DependentManagerSmartPtr {
+    public:
+        BSAnimationGraphManager* get() const
+        {
+            return reinterpret_cast<BSAnimationGraphManager*>(taggedPtr & ~uintptr_t(1));
+        }
 
-    char spBoundChannelA[0x18];
-    char spBumpedChannelA[0x18];
+    private:
+        uintptr_t taggedPtr;
+    };
+
+    bool AddDependentManager(const ManagerPtr& aspGraphManager,
+                             const ChannelArray& arAdditionalChannelsToLink);
+
+private:
+    template <class Allocator>
+    bool RegisterChannelsHelper(const BSTArray<ChannelPtr, Allocator>& channels,
+                                ChannelArray* bumpedChannels);
+
+    ChannelArray spBoundChannelA;
+    ChannelArray spBumpedChannelA;
     BSTSmallArray<BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount>, 1> spGraphA;
-    char spSubManagersA[0x18];
-    char EventQueueA[0x18];
+    BSTArray<DependentManagerSmartPtr, BSTArrayHeapAllocator> spSubManagersA;
+    BSTArray<BSTTuple<BSFixedString, BSFixedString>, BSTArrayHeapAllocator> EventQueueA;
     BSAnimationGraphVariableCache VariableCache;
     BSSpinLock slUpdateLock;
     BSSpinLock slDependentManagerLock;
@@ -298,28 +541,60 @@ public:
     uint32_t uiGenerateDepth;
 };
 
-// src: PC_PDB_2019 0x141608880
-bool BSAnimationGraphManager::SetActiveGraph(unsigned int auiGraphID)
+typedef BSTArray<BSAnimationGraphManager::DependentManagerSmartPtr, BSTArrayHeapAllocator> DependentManagerArray;
+uint32_t BSTArray_Add_DependentManagerSmartPtr(DependentManagerArray* managers, ManagerPtr manager, bool bindChannels);
+
+
+// src: PC_PDB_2019 0x141608a90
+bool BSAnimationGraphManager::AddDependentManager(const ManagerPtr& aspGraphManager,
+                                                 const ChannelArray& arAdditionalChannelsToLink)
 {
-    BSScrapArray<BSTTuple<BSFixedString, BSFixedString> > eventQueueA(32);
-    const uint32_t uiOldGraph = uiActiveGraph;
-    bool bResult = false;
+    const uint32_t additionalCount = arAdditionalChannelsToLink.size;
+    const uint32_t boundCount = spBoundChannelA.size;
+    ScrapChannelArray channelsToBind;
     {
-        BSAutoLock<BSSpinLock> lock(slUpdateLock);
-        if (auiGraphID < spGraphA.base.size) {
-            bResult = true;
-            spGraphA[uiActiveGraph]->DeactivateImpl(&eventQueueA);
-            spGraphA[uiActiveGraph]->eventSource.UnregisterSink(this);
-            spGraphA[auiGraphID]->eventSource.RegisterSink(this);
-            spGraphA[auiGraphID]->ActivateImpl();
-            VariableCache.SetAnimationGraph(spGraphA[auiGraphID]);
-            uiActiveGraph = auiGraphID;
+        BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&channelsToBind);
+        channelsToBind.InitialReserve(functor, boundCount + additionalCount, sizeof(ChannelPtr));
+    }
+    BSTArray_AppendTo_BSAnimationGraphChannel(&spBoundChannelA, channelsToBind);
+    BSTArray_AppendTo_BSAnimationGraphChannel(&arAdditionalChannelsToLink, channelsToBind);
+
+    bool result;
+    {
+        BSAutoLock<BSSpinLock> lock(slDependentManagerLock);
+        DependentManagerArray& managers = spSubManagersA;  // Q14: Share the array reference across lookup and insertion.
+        const uint32_t noIndex = UINT32_MAX;
+        uint32_t index = noIndex;
+        for (uint32_t i = 0; i < managers.size && index == noIndex; ++i) {
+            if (aspGraphManager.get() == static_cast<DependentManagerSmartPtr*>(managers.data)[i].get()) {
+                index = i;
+            }
+        }
+
+        result = index != noIndex;
+        if (aspGraphManager.get() && !result) {
+            BSTArray_Add_DependentManagerSmartPtr(&managers, aspGraphManager, true);
+            {
+                BSAutoLock<BSSpinLock> updateLock(aspGraphManager->slUpdateLock);
+                aspGraphManager->RegisterChannelsHelper(channelsToBind, &aspGraphManager->spBumpedChannelA);
+            }
+            result = true;
         }
     }
-    spGraphA[uiOldGraph]->BroadcastQueuedEventsImpl(eventQueueA);
-    return bResult;
+    ChannelPtr* items = static_cast<ChannelPtr*>(channelsToBind.data);
+    if (items) {
+        const uint32_t count = channelsToBind.size;
+        for (uint32_t i = 0; i < count; ++i) {
+            items[i].~ChannelPtr();
+        }
+        channelsToBind.Deallocate();
+        channelsToBind.size = 0;
+    }
+    return result;
 }
-}   // namespace ns_BSAnimationGraphManager_SetActiveGraph
+}   // namespace ns_BSAnimationGraphManager_AddDependentManager_BSTArray
+#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x141608e00
 namespace ns_BSAnimationGraphManager_Save {
@@ -366,7 +641,7 @@ extern "C" void* __fastcall BShkbAnimationGraph_GetGraphTypeImpl(void* item);
 extern "C" uint64_t __fastcall BSFixedString_QString(void* p);
 extern "C" uint8_t __fastcall BShkbAnimationGraph_SaveImpl(void* item, Stream_1608e00* s, uint8_t flag);
 
-uint8_t __fastcall target_141608e00(Obj_1608e00* self, Stream_1608e00* s, uint8_t flag) {
+uint8_t __fastcall LocalTarget(Obj_1608e00* self, Stream_1608e00* s, uint8_t flag) {
     uint8_t ok = 1;
     LockGuard guard(&self->lock);
     uint32_t sz = self->size;
@@ -672,6 +947,158 @@ bool __fastcall TargetFunc(Obj* self) {
 }
 }   // namespace ns_BSAnimationGraphManager_RevertManager
 
+// @f4 0x141609910
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BSTArray_Add_DependentManagerSmartPtr {
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+// The shared header's own switch: it declares the allocator functor's virtual destructor and const members, which
+// the game's code uses (the functor's vtable reset after the addition).
+#define BSTARRAY_SPECIAL_MEMBERS
+
+// src: PC_PDB_2019 0x141609910 (function name, parameter names)
+// src: PDB 1.10.155 (class, base, member, method and parameter names, layouts)
+
+// The heap allocator's accessors, which BSTArray.h declares, with the bodies of the game's own copies
+// (0x140011fe0, 0x1400248d0); the game's code inlines them.// src: PDB 1.10.155 (member, IncRef and DecRef)
+struct BSIntrusiveRefCounted
+{
+    unsigned int IncRef() { return _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
+    unsigned int DecRef() { return _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)); }
+
+    unsigned int uiRefCount;
+};
+
+// src: PDB 1.10.155 (the virtual destructor in slot 0)
+template <class EventType>
+class BSTEventSink
+{
+public:
+    virtual ~BSTEventSink();
+};
+
+struct BSAnimationGraphEvent;
+
+// src: PDB 1.10.155 (Acquire and Release and their parameter, with the bodies of the game's own copies 0x1400b07d0 and
+// 0x1400b3f80)
+template <class T>
+struct BSTSmartPointerIntrusiveRefCount
+{
+    static T* Acquire(T* apPtr)
+    {
+        if (apPtr)
+            apPtr->IncRef();
+        return apPtr;
+    }
+
+    static void Release(T* apPtr)
+    {
+        if (apPtr && apPtr->DecRef() == 0)
+            delete apPtr;
+    }
+};
+
+// src: PDB 1.10.155 (member, the copy constructor and its parameter, the destructor); the copy constructor with the
+// body of the game's own copy 0x1400d1f90, the destructor with that of 0x1400ab940
+template <class T, template <class> class RefCountPolicy>
+class BSTSmartPointer
+{
+public:
+    BSTSmartPointer(const BSTSmartPointer& aRhs) : pPtr(aRhs.pPtr) { RefCountPolicy<T>::Acquire(aRhs.pPtr); }
+    ~BSTSmartPointer() { RefCountPolicy<T>::Release(pPtr); }
+
+private:
+    T* pPtr;
+};
+
+// src: PDB 1.10.155 (member, the constructor from a pointer object and SetFlag with their parameters); the constructor
+// with the body of the game's own copy 0x14160be80 (the pointer object is built in the storage), SetFlag with that of
+// 0x14160dc50; a private stand-in until include/ has it
+template <class T, unsigned int FlagCount>
+class BSTPointerAndFlags
+{
+public:
+    BSTPointerAndFlags(const T& arspInitial) { new (&uiPtrAndFlagsStorage) T(arspInitial); }
+
+    void SetFlag(unsigned int auiFlagIndex, bool abValue)
+    {
+        uiPtrAndFlagsStorage = (uiPtrAndFlagsStorage & ~(1ull << auiFlagIndex)) |
+                               (static_cast<unsigned __int64>(abValue) << auiFlagIndex);
+    }
+
+private:
+    unsigned __int64 uiPtrAndFlagsStorage;
+};
+
+// src: PDB 1.10.155 (bases, the nested dependent manager type, the virtual destructor); a private stand-in until
+// include/ has it
+class BSAnimationGraphManager : public BSTEventSink<BSAnimationGraphEvent>, public BSIntrusiveRefCounted
+{
+public:
+    class DependentManagerSmartPtr;
+
+    virtual ~BSAnimationGraphManager();
+};
+
+// src: PDB 1.10.155 (base, the constructor from a manager and a flag); the flag is bit 0, the bit QChannelsLinked reads
+// (its copy 0x14160d740); the parameter names are ours; a private stand-in until include/ has it
+class BSAnimationGraphManager::DependentManagerSmartPtr
+    : public BSTPointerAndFlags<BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>, 1>
+{
+public:
+    DependentManagerSmartPtr(const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>& arspManager,
+                             const bool abChannelsLinked)
+        : BSTPointerAndFlags<BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>, 1>(arspManager)
+    {
+        SetFlag(0, abChannelsLinked);
+    }
+};
+
+// src: PDB 1.10.155 (the array over the shared BSTArray.h base types: QAllocSize, Add and ConstructItems with their
+// parameters); the inline members with their bodies as the template defines them
+template <class T, class BlockAllocator>
+class BSTArray : protected BlockAllocator, public BSTArrayBase
+{
+public:
+    unsigned int QAllocSize() const { return BlockAllocator::QAllocSize(); }
+
+    template <class FirstArgument, class SecondArgument>
+    unsigned int Add(FirstArgument aP0, SecondArgument aP1);
+
+private:
+    template <class FirstArgument, class SecondArgument>
+    void ConstructItems(unsigned int aiStartIndex, unsigned int aiCount, FirstArgument aP0, SecondArgument aP1)
+    {
+        T* item = static_cast<T*>(this->QBuffer()) + aiStartIndex;
+        for (unsigned int i = 0; i < aiCount; ++i)
+        {
+            new (item) T(aP0, aP1);
+            ++item;
+        }
+    }
+};
+
+// The instance is written as its explicit specialization, because the checker binds no explicit instantiation of a
+// class template's member template; the body is the template's for this element and these arguments. A slot is added
+// at the end (growing the block when it is full) and the dependent manager entry is built in it from the given manager
+// and flag; the slot's index is returned, or 0xFFFFFFFF when nothing could be added.
+template <>
+template <>
+unsigned int BSTArray<BSAnimationGraphManager::DependentManagerSmartPtr, BSTArrayHeapAllocator>::Add<
+    BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>, bool>(
+    BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> aP0, bool aP1)
+{
+    unsigned int index = AddUninitialized(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(this), QAllocSize(),
+                                          sizeof(BSAnimationGraphManager::DependentManagerSmartPtr));
+    if (index != 0xFFFFFFFF)
+        ConstructItems<BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>, bool>(index, 1, aP0,
+                                                                                                          aP1);
+    return index;
+}
+}   // namespace ns_BSTArray_Add_DependentManagerSmartPtr
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
 // @f4 0x1416099f0
 namespace ns_BSAnimationGraphManager_AddDependentManagerHelper_BSScrapArrayAllocator {
 class BSAnimationGraphChannel;
@@ -764,6 +1191,107 @@ bool BSAnimationGraphManager::AddDependentManagerHelper<BSScrapArrayAllocator>(
 }
 }   // namespace ns_BSAnimationGraphManager_AddDependentManagerHelper_BSScrapArrayAllocator
 
+// @f4 0x141609cd0
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BSTArray_AppendTo_BSAnimationGraphChannel {
+// src: PC_PDB_2019 0x141609cd0
+#define BSTARRAY_SPECIAL_MEMBERS
+
+class BSAnimationGraphChannel {
+public:
+    virtual ~BSAnimationGraphChannel();
+    volatile long iRefCount;
+};
+
+struct BSTSmartPointerIntrusiveRefCount {};
+
+template <class T, class RefManager>
+class BSTSmartPointer {
+public:
+    BSTSmartPointer(const BSTSmartPointer& arSource) : pObject(arSource.pObject)
+    {
+        if (arSource.pObject)
+            _InterlockedIncrement(&arSource.pObject->iRefCount);
+    }
+
+    T* pObject;
+};
+
+typedef BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount> ChannelPointer;
+
+template <class T>
+class BSTArrayConstIterator {
+public:
+    __forceinline BSTArrayConstIterator(const T* apElement) : pElement(apElement) {}
+    __forceinline bool operator!=(const BSTArrayConstIterator& arOther) const { return pElement != arOther.pElement; }
+    __forceinline BSTArrayConstIterator& operator++()
+    {
+        ++pElement;
+        return *this;
+    }
+    __forceinline const T& operator*() const { return *pElement; }
+
+    const T* pElement;
+};
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    template <class U, class A>
+    bool AppendTo(BSTArray<U, A>& arDestArray) const;
+
+    __forceinline bool Reserve(unsigned int auiCount)
+    {
+        if (this->capacity < auiCount)
+            return SetAllocSize(BSTArrayAllocatorFunctor<Allocator>(this), this->capacity, auiCount, sizeof(T));
+        return true;
+    }
+
+    __forceinline unsigned int Grow()
+    {
+        BSTArrayAllocatorFunctor<Allocator> kFunctor(this);
+        return AddUninitialized(kFunctor, this->capacity, sizeof(T));
+    }
+
+    __forceinline void Add(const T& arValue)
+    {
+        unsigned int uiIndex = Grow();
+        if (uiIndex != 0xffffffff)
+            new (static_cast<T*>(this->Allocator::data) + uiIndex) T(arValue);
+    }
+
+    __forceinline const T* begin() const
+    {
+        if (!size)
+            return 0;
+        return static_cast<const T*>(this->Allocator::data);
+    }
+    __forceinline const T* end() const
+    {
+        if (!size)
+            return 0;
+        return static_cast<const T*>(this->Allocator::data) + size;
+    }
+};
+
+template <class T, class Allocator>
+template <class U, class A>
+bool BSTArray<T, Allocator>::AppendTo(BSTArray<U, A>& arDestArray) const
+{
+    bool bResult = false;
+    if (arDestArray.Reserve(size + arDestArray.size)) {
+        bResult = true;
+        for (BSTArrayConstIterator<T> it = begin(), itEnd = end(); it != itEnd; ++it)
+            arDestArray.Add(*it);
+    }
+    return bResult;
+}
+
+template bool BSTArray<ChannelPointer, BSTArrayHeapAllocator>::AppendTo<ChannelPointer, BSScrapArrayAllocator>(
+    BSTArray<ChannelPointer, BSScrapArrayAllocator>&) const;
+}   // namespace ns_BSTArray_AppendTo_BSAnimationGraphChannel
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
 // @f4 0x14160a4d0
 namespace ns_MoveTo_BSAnimationGraphManager {
 class BSFixedString
@@ -832,374 +1360,6 @@ void MoveTo_BSAnimationGraphManager(BSScrapArray<Tuple>& arSource, BSTArray<Tupl
 }
 }   // namespace ns_MoveTo_BSAnimationGraphManager
 
-// @f4 0x14160b0a0
-namespace ns_BSAnimationGraphManager_RemoveDependentManagerHelper_BSAnimationGraphManager {
-// BSTArrayBase constructor, destructor, and reserve operation.
-extern void BSTArrayBase_ctor(BSTArrayBase* array);
-extern void BSTArrayBase_dtor(BSTArrayBase* array);
-extern bool BSTArrayBase_InitialReserve(BSTArrayBase* array, const BSTArrayBase::IAllocatorFunctor& allocator,
-                         uint32_t capacity, uint32_t elementSize);
-
-class ScrapHeap;
-
-class BSScrapArrayAllocator {
-public:
-    BSScrapArrayAllocator() : scrapHeap(nullptr), data(nullptr), capacity(0) {}
-    void Deallocate();
-
-    ScrapHeap* scrapHeap;
-    void* data;
-    uint32_t capacity;
-};
-
-class BSAnimationGraphChannel {
-public:
-    virtual ~BSAnimationGraphChannel();
-    virtual void Update();
-    virtual void Reset();
-
-    long DecRefCount() { return _InterlockedDecrement(&refCount); }
-
-private:
-    long refCount;
-};
-
-struct BSTSmartPointerIntrusiveRefCount {
-    template <class T>
-    static void Release(T* pointer) {
-        if (pointer && pointer->DecRefCount() == 0)
-            delete pointer;
-    }
-};
-
-template <class T, class RefCount = BSTSmartPointerIntrusiveRefCount>
-class BSTSmartPointer {
-public:
-    ~BSTSmartPointer() { RefCount::Release(pointer); }
-
-    T* get() const { return pointer; }
-    T* operator->() const { return pointer; }
-
-private:
-    T* pointer;
-};
-
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-    const T& operator*() const { return *item; }
-    BSTArrayIterator& operator++() {
-        ++item;
-        return *this;
-    }
-
-private:
-    T* item;
-};
-
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    explicit BSTArray(uint32_t initialCapacity) {
-        BSTArrayBase_ctor(this);
-        const BSTArrayAllocatorFunctor<Allocator> allocator(this);
-        BSTArrayBase_InitialReserve(this, allocator, initialCapacity, sizeof(T));
-    }
-
-    ~BSTArray() {
-        T* item = GetData();
-        if (item) {
-            DestructItems(item, size);
-            Allocator::Deallocate();
-            size = 0;
-        }
-        BSTArrayBase_dtor(this);
-    }
-
-    T* GetData() const { return static_cast<T*>(this->data); }
-    uint32_t GetSize() const { return size; }
-    const T& operator[](uint32_t index) const { return GetData()[index]; }
-    BSTArrayIterator<T> begin() {
-        T* first = GetData();
-        if (size == 0) {
-            first = nullptr;
-        }
-        return BSTArrayIterator<T>(first);
-    }
-    BSTArrayIterator<T> end() {
-        if (size == 0) {
-            return BSTArrayIterator<T>(nullptr);
-        }
-        return BSTArrayIterator<T>(GetData() + size);
-    }
-    void Remove(uint32_t index, uint32_t count);
-
-private:
-    static void DestructItems(T* item, uint32_t count) {
-        if (count != 0) {
-            size_t remaining = count;
-            do {
-                item->~T();
-                ++item;
-            } while (--remaining != 0);
-        }
-    }
-};
-
-template <class T>
-class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {
-public:
-    explicit BSScrapArray(uint32_t initialCapacity) : BSTArray<T, BSScrapArrayAllocator>(initialCapacity) {}
-};
-
-class BSAnimationGraphManager {
-    class DependentManagerSmartPtr {
-    public:
-        BSAnimationGraphManager* GetManager() const {
-            return reinterpret_cast<BSAnimationGraphManager*>(taggedManager & ~uintptr_t(1));
-        }
-
-        bool UsesSharedChannels() const { return (taggedManager & 1) != 0; }
-
-    private:
-        uintptr_t taggedManager;
-    };
-
-    typedef BSTSmartPointer<BSAnimationGraphChannel> ChannelPtr;
-    typedef BSTSmartPointer<BSAnimationGraphManager> ManagerPtr;
-
-    template <class Allocator>
-    bool RemoveDependentManagerHelper(const ManagerPtr& manager, const BSTArray<ChannelPtr, Allocator>& channels);
-
-    template <class Allocator>
-    void UnregisterChannels(const BSTArray<ChannelPtr, Allocator>& channels, BSScrapArray<ChannelPtr>& removedChannels);
-
-    unsigned char beforeDependentManagers[0x58];
-    BSTArray<DependentManagerSmartPtr, BSTArrayHeapAllocator> dependentManagers;
-    unsigned char beforeChannelLock[0x58];
-    BSSpinLock channelLock;
-    BSSpinLock dependentManagersLock;
-
-public:
-    // src: PC_PDB_2019 0x14160b4e0
-    template <class Allocator>
-    void ResetChannelArray(BSTArray<ChannelPtr, Allocator>& channels) {
-        for (auto it = channels.begin(), end = channels.end(); it != end; ++it) {
-            (*it)->Reset();
-        }
-    }
-};
-
-// src: PC_PDB_2019 0x14160b0a0
-template <>
-bool BSAnimationGraphManager::RemoveDependentManagerHelper<BSScrapArrayAllocator>(
-    const ManagerPtr& manager, const BSTArray<ChannelPtr, BSScrapArrayAllocator>& channels) {
-    BSAutoLock<BSSpinLock> guard(dependentManagersLock);
-
-    const uint32_t notFound = uint32_t(-1);
-    typedef BSTArray<DependentManagerSmartPtr, BSTArrayHeapAllocator> ManagerArray;
-    ManagerArray& managers = dependentManagers;
-    uint32_t index = notFound;
-    const uint32_t count = managers.GetSize();
-    for (uint32_t i = 0; i < count && index == notFound; ++i) {
-        if (manager.get() == managers[i].GetManager()) {
-            index = i;
-        }
-    }
-
-    bool removed = false;
-    if (index != notFound) {
-        const bool unregister = managers[index].UsesSharedChannels();
-        managers.Remove(index, 1);
-        if (unregister) {
-            BSAutoLock<BSSpinLock> channelGuard(manager->channelLock);
-            BSScrapArray<ChannelPtr> removedChannels(channels.GetSize());
-            manager->UnregisterChannels(channels, removedChannels);
-            ResetChannelArray(removedChannels);
-        }
-        removed = true;
-    }
-    return removed;
-}
-}   // namespace ns_BSAnimationGraphManager_RemoveDependentManagerHelper_BSAnimationGraphManager
-
-// @f4 0x14160b2c0
-namespace ns_BSAnimationGraphManager_RemoveDependentManagerHelper_BSAnimationGraphManager_2 {
-// src: RTTI (BSAnimationGraphChannel, reference counted through BSIntrusiveRefCounted at +8)
-class BSAnimationGraphChannel
-{
-public:
-    virtual ~BSAnimationGraphChannel();
-    virtual void Unk01();
-    virtual void Unk02();
-
-    volatile long uiRefCount;
-};
-
-// src: PC_PDB_2019 (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>, 8 bytes: pPtr)
-template <class T>
-class BSTSmartPointer
-{
-public:
-    ~BSTSmartPointer()
-    {
-        T* pObject = pPtr;
-        if (pObject && _InterlockedDecrement(&pObject->uiRefCount) == 0) {
-            delete pObject;
-        }
-    }
-
-    T* operator->() const { return pPtr; }
-
-    T* pPtr;
-};
-
-// src: PC_PDB_2019 (BSScrapArrayAllocator::Deallocate)
-class BSScrapArrayAllocator
-{
-public:
-    BSScrapArrayAllocator() : pScrapHeap(0), pData(0), uiCapacity(0) {}
-
-    void Deallocate();
-
-    void* pScrapHeap;
-    void* pData;
-    uint32_t uiCapacity;
-};
-
-void BSTArrayBase_ctor(BSTArrayBase* apArray) throw();                     // BSTArrayBase::BSTArrayBase
-void BSTArrayBase_dtor(BSTArrayBase* apArray) throw();                     // BSTArrayBase::~BSTArrayBase
-bool BSTArrayBase_InitialReserve(BSTArrayBase* apArray, const BSTArrayBase::IAllocatorFunctor& arFunctor,
-                   uint32_t auiCount, uint32_t auiItemSize) throw();   // BSTArrayBase::InitialReserve
-
-// src: PC_PDB_2019 (BSScrapArray<T>: BSScrapArrayAllocator at +0, BSTArrayBase at +0x18)
-template <class T>
-class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase
-{
-public:
-    explicit BSScrapArray(uint32_t auiCount)
-    {
-        BSTArrayBase_ctor(this);
-        BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kFunctor(this);
-        BSTArrayBase_InitialReserve(this, kFunctor, auiCount, sizeof(T));
-    }
-
-    ~BSScrapArray()
-    {
-        T* pItems = static_cast<T*>(pData);
-        if (pItems) {
-            const uint32_t uiCount = size;
-            for (uint32_t i = 0; i < uiCount; ++i) {
-                pItems[i].~T();
-            }
-            Deallocate();
-            size = 0;
-        }
-        BSTArrayBase_dtor(this);
-    }
-
-    class iterator
-    {
-    public:
-        iterator(T* apEntry) : pEntry(apEntry) {}
-        T& operator*() const { return *pEntry; }
-        iterator& operator++() { ++pEntry; return *this; }
-        bool operator!=(const iterator& arOther) const { return pEntry != arOther.pEntry; }
-
-    private:
-        T* pEntry;
-    };
-
-    iterator begin() const { return iterator(!size ? 0 : static_cast<T*>(pData)); }
-    iterator end() const { return iterator(!size ? 0 : static_cast<T*>(pData) + size); }
-};
-
-class BSAnimationGraphManager;
-
-// src: PC_PDB_2019 (BSAnimationGraphManager::DependentManagerSmartPtr: the manager pointer, bit 0 = owned)
-struct DependentManagerSmartPtr
-{
-    BSAnimationGraphManager* Get() const { return reinterpret_cast<BSAnimationGraphManager*>(uiData & ~static_cast<uintptr_t>(1)); }
-    bool IsOwned() const { return (uiData & 1) != 0; }
-    bool operator==(const BSTSmartPointer<BSAnimationGraphManager>& arManager) const { return arManager.pPtr == Get(); }
-
-    uintptr_t uiData;
-};
-
-// BSTArray<BSAnimationGraphManager::DependentManagerSmartPtr, BSTArrayHeapAllocator>
-class DependentManagerArray : public BSTArrayHeapAllocator, public BSTArrayBase
-{
-public:
-    DependentManagerSmartPtr& operator[](uint32_t auiIndex) const { return static_cast<DependentManagerSmartPtr*>(data)[auiIndex]; }
-
-    uint32_t GetItemIndex(const BSTSmartPointer<BSAnimationGraphManager>& arItem) const
-    {
-        uint32_t uiIndex = 0xFFFFFFFF;
-        for (uint32_t i = 0; i < size && uiIndex == 0xFFFFFFFF; ++i) {
-            if (static_cast<DependentManagerSmartPtr*>(data)[i] == arItem) {
-                uiIndex = i;
-            }
-        }
-        return uiIndex;
-    }
-
-    void BSTArray_Remove_BSAnimationGraphManager_2(uint32_t auiIndex, uint32_t auiCount);   // Remove
-};
-
-// BSTArray<BSTSmartPointer<BSAnimationGraphChannel>, BSTArrayHeapAllocator>
-class ChannelArray : public BSTArrayHeapAllocator, public BSTArrayBase
-{
-};
-
-typedef BSScrapArray<BSTSmartPointer<BSAnimationGraphChannel> > ChannelScrapArray;
-
-// src: PC_PDB_2019 (class layout of BSAnimationGraphManager, 0xE0 bytes)
-class BSAnimationGraphManager
-{
-public:
-    bool RemoveDependentManagerHelper(const BSTSmartPointer<BSAnimationGraphManager>& aspGraphManager, const ChannelArray& arChannelsToUnlink);
-    void UnregisterChannels(const ChannelArray& arChannels, ChannelScrapArray& arRestoredChannels);   // UnregisterChannels
-
-    void* pEventSinkVtbl;
-    uint32_t uiRefCount;
-    uint8_t spBoundChannelA[0x18];
-    uint8_t spBumpedChannelA[0x18];
-    uint8_t spGraphA[0x18];
-    DependentManagerArray spSubManagersA;
-    uint8_t EventQueueA[0x18];
-    uint8_t VariableCache[0x40];
-    BSSpinLock slUpdateLock;
-    BSSpinLock slDependentManagerLock;
-    uint32_t uiActiveGraph;
-    uint32_t uiGenerateDepth;
-};
-
-// src: PC_PDB_2019 0x14160b2c0 (BSAnimationGraphManager::RemoveDependentManagerHelper<BSTArrayHeapAllocator>)
-bool BSAnimationGraphManager::RemoveDependentManagerHelper(const BSTSmartPointer<BSAnimationGraphManager>& aspGraphManager, const ChannelArray& arChannelsToUnlink)
-{
-    BSAutoLock<BSSpinLock> kLock(slDependentManagerLock);
-
-    uint32_t uiIndex = spSubManagersA.GetItemIndex(aspGraphManager);
-    bool bResult = false;
-    if (uiIndex != 0xFFFFFFFF) {
-        bool bOwned = spSubManagersA[uiIndex].IsOwned();
-        spSubManagersA.BSTArray_Remove_BSAnimationGraphManager_2(uiIndex, 1);
-        if (bOwned) {
-            BSAutoLock<BSSpinLock> kUpdateLock(aspGraphManager->slUpdateLock);
-            ChannelScrapArray restoredChannelA(arChannelsToUnlink.size);
-            aspGraphManager->UnregisterChannels(arChannelsToUnlink, restoredChannelA);
-            for (BSTSmartPointer<BSAnimationGraphChannel>& spChannel : restoredChannelA) {
-                spChannel->Unk02();
-            }
-        }
-        bResult = true;
-    }
-    return bResult;
-}
-}   // namespace ns_BSAnimationGraphManager_RemoveDependentManagerHelper_BSAnimationGraphManager_2
-
 // @f4 0x14160b600
 namespace ns_BSAnimationGraphManager_UnregisterChannels_BSScrapArrayAllocator {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>, BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and
@@ -1244,7 +1404,7 @@ public:
 };
 
 // `anonymous namespace'::ChannelFindFunctor: whether the channel has the name.  src: PC_PDB_2019 0x141609690
-bool ChannelFindFunctor_BSAnimationGraphManager(Unknown_ChannelPtr aspChannel, const BSFixedString& arName);
+bool ChannelFindFunctor(Unknown_ChannelPtr aspChannel, const BSFixedString& arName);
 
 // A BSTArrayAllocatorFunctor<...>, its vtable set by hand.
 struct Unknown_HeapFunctor {
@@ -1270,7 +1430,7 @@ public:
     Unknown_ChannelPtr& operator[](uint32_t auiIndex) { return static_cast<Unknown_ChannelPtr*>(data)[auiIndex]; }
 
     // src: f4decomp_symbols.json (BSTArray<BSTSmartPointer<BSAnimationGraphChannel,...>,BSTArrayHeapAllocator>::Remove)
-    void BSTArray_Remove_BSAnimationGraphManager(uint32_t auiIndex, uint32_t auiCount);
+    void BSTArray_Remove_BSAnimationGraphChannel(uint32_t auiIndex, uint32_t auiCount);
 
     void Add(const Unknown_ChannelPtr& aItem)
     {
@@ -1350,13 +1510,13 @@ void BSAnimationGraphManager::UnregisterChannels(const Unknown_ScrapArray& aspGr
 {
     for (uint32_t i = 0; i < aspGraphChanA.size; ++i) {
         if (aspGraphChanA[i]) {
-            uint32_t uiIndex = spBoundChannelA.Find(ChannelFindFunctor_BSAnimationGraphManager, aspGraphChanA[i]->ChannelName);
+            uint32_t uiIndex = spBoundChannelA.Find(ChannelFindFunctor, aspGraphChanA[i]->ChannelName);
             if (uiIndex != 0xffffffff) {
-                spBoundChannelA.BSTArray_Remove_BSAnimationGraphManager(uiIndex, 1);
-                uint32_t uiBumped = spBumpedChannelA.ReverseFind(ChannelFindFunctor_BSAnimationGraphManager, aspGraphChanA[i]->ChannelName);
+                spBoundChannelA.BSTArray_Remove_BSAnimationGraphChannel(uiIndex, 1);
+                uint32_t uiBumped = spBumpedChannelA.ReverseFind(ChannelFindFunctor, aspGraphChanA[i]->ChannelName);
                 if (uiBumped != 0xffffffff) {
                     Unknown_ChannelPtr spChannel(spBumpedChannelA[uiBumped]);
-                    spBumpedChannelA.BSTArray_Remove_BSAnimationGraphManager(uiBumped, 1);
+                    spBumpedChannelA.BSTArray_Remove_BSAnimationGraphChannel(uiBumped, 1);
                     spBoundChannelA.Add(spChannel);
                     arRestoredChanA.Add(spChannel);
                 }
@@ -1410,7 +1570,7 @@ public:
 };
 
 // `anonymous namespace'::ChannelFindFunctor: whether the channel has the name.  src: PC_PDB_2019 0x141609690
-bool ChannelFindFunctor_BSAnimationGraphManager(Unknown_ChannelPtr aspChannel, const BSFixedString& arName);
+bool ChannelFindFunctor(Unknown_ChannelPtr aspChannel, const BSFixedString& arName);
 
 // A BSTArrayAllocatorFunctor<...>, its vtable set by hand.
 struct Unknown_HeapFunctor {
@@ -1437,7 +1597,7 @@ public:
     const Unknown_ChannelPtr& operator[](uint32_t auiIndex) const { return static_cast<const Unknown_ChannelPtr*>(data)[auiIndex]; }
 
     // src: f4decomp_symbols.json (BSTArray<BSTSmartPointer<BSAnimationGraphChannel,...>,BSTArrayHeapAllocator>::Remove)
-    void BSTArray_Remove_BSAnimationGraphManager(uint32_t auiIndex, uint32_t auiCount);
+    void BSTArray_Remove_BSAnimationGraphChannel(uint32_t auiIndex, uint32_t auiCount);
 
     void Add(const Unknown_ChannelPtr& aItem)
     {
@@ -1517,13 +1677,13 @@ void BSAnimationGraphManager::UnregisterChannels(const Unknown_HeapArray& aspGra
 {
     for (uint32_t i = 0; i < aspGraphChanA.size; ++i) {
         if (aspGraphChanA[i]) {
-            uint32_t uiIndex = spBoundChannelA.Find(ChannelFindFunctor_BSAnimationGraphManager, aspGraphChanA[i]->ChannelName);
+            uint32_t uiIndex = spBoundChannelA.Find(ChannelFindFunctor, aspGraphChanA[i]->ChannelName);
             if (uiIndex != 0xffffffff) {
-                spBoundChannelA.BSTArray_Remove_BSAnimationGraphManager(uiIndex, 1);
-                uint32_t uiBumped = spBumpedChannelA.ReverseFind(ChannelFindFunctor_BSAnimationGraphManager, aspGraphChanA[i]->ChannelName);
+                spBoundChannelA.BSTArray_Remove_BSAnimationGraphChannel(uiIndex, 1);
+                uint32_t uiBumped = spBumpedChannelA.ReverseFind(ChannelFindFunctor, aspGraphChanA[i]->ChannelName);
                 if (uiBumped != 0xffffffff) {
                     Unknown_ChannelPtr spChannel(spBumpedChannelA[uiBumped]);
-                    spBumpedChannelA.BSTArray_Remove_BSAnimationGraphManager(uiBumped, 1);
+                    spBumpedChannelA.BSTArray_Remove_BSAnimationGraphChannel(uiBumped, 1);
                     spBoundChannelA.Add(spChannel);
                     arRestoredChanA.Add(spChannel);
                 }
@@ -1536,12 +1696,12 @@ void BSAnimationGraphManager::UnregisterChannels(const Unknown_HeapArray& aspGra
 // @f4 0x14160bb00
 namespace ns_BSAnimationGraphManager_VisitActiveGraph_lambda_ef7c0a6e {
 // The thread's current memory context id (a field of the thread-local block).
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for a scope.  Reasoned name.
 struct MemoryContextScope {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 

@@ -299,8 +299,8 @@ public:
 
 typedef BSTScatterTableBase<BGSObjectInstanceSetTraits> BSTScatterTableBase_BGSObjectInstance;
 
-extern BSTScatterTableEntry<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy> BSTScatterTableKernel_deadbeef_258;
-extern const void* const ForEachFunctorAdapter_vftable_2;
+extern BSTScatterTableEntry<BGSObjectInstance, BGSObjectInstance, BSTSetKeyValuePolicy> BSTScatterTableKernel_deadbeef_BGSObjectInstance_BSTSetKeyValuePolicy;
+extern const void* const ForEachFunctorAdapter_vftable_lambda_7f2e9e90;
 extern const void* const Actor_ForEachSpellVisitor_vftable;
 extern const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > BSUntypedPointerHandle_21_5_hNull;
 
@@ -313,7 +313,7 @@ public:
         kTable.uiCapacity = 0;
         kTable.uiFree = 0;
         kTable.uiGood = 0;
-        kTable.pSentinel = &BSTScatterTableKernel_deadbeef_258;
+        kTable.pSentinel = &BSTScatterTableKernel_deadbeef_BGSObjectInstance_BSTSetKeyValuePolicy;
         kTable.pEntryArray = 0;
     }
 
@@ -329,7 +329,7 @@ struct CombatInventoryItemDataEntry
     CombatInventoryItemDataEntry* pNext;        // 0x18
 };
 
-void BSTScatterTableKernel_NoOpFunctor_BGSObjectInstance_u_int(BGSObjectInstance& arKey, void*& arValue);
+void BSTScatterTableKernel_NoOpFunctor_BGSObjectInstance_uint(BGSObjectInstance& arKey, void*& arValue);
 
 // Stand-in: the map from object instance to combat item data (0x30 bytes).
 class CombatInventoryItemDataMap
@@ -347,7 +347,7 @@ public:
                 --uiCount;
                 if (pEntry->pNext)
                 {
-                    BSTScatterTableKernel_NoOpFunctor_BGSObjectInstance_u_int(pEntry->key, pEntry->pValue);
+                    BSTScatterTableKernel_NoOpFunctor_BGSObjectInstance_uint(pEntry->key, pEntry->pValue);
                     TBO_InstanceData* pOld = pEntry->key.spInstanceData.pObject;
                     pEntry->pNext = 0;
                     if (pOld && !pOld->DecRef())
@@ -648,7 +648,7 @@ struct CombatActorReference
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hActor;
 };
 
-void BSTScatterTableKernel_NoOpFunctor_BGSObjectInstance_u_int(BGSObjectInstance& arKey, void*& arValue);
+void BSTScatterTableKernel_NoOpFunctor_BGSObjectInstance_uint(BGSObjectInstance& arKey, void*& arValue);
 
 TESContainer* TESObjectREFR_HasContainer(TESObjectREFR* apRef);
 
@@ -781,7 +781,7 @@ void CombatInventory::UpdateInventory()
     CombatInventoryUpdateSpellFunctor updateSpellFunctor = { &currentItemSet, this };
     struct SpellVisitorHolder
     {
-        SpellVisitorHolder(const CombatInventoryUpdateSpellFunctor& arFunctor) : pVftable(&ForEachFunctorAdapter_vftable_2), kFunctor(arFunctor) {}
+        SpellVisitorHolder(const CombatInventoryUpdateSpellFunctor& arFunctor) : pVftable(&ForEachFunctorAdapter_vftable_lambda_7f2e9e90), kFunctor(arFunctor) {}
         ~SpellVisitorHolder() { pVftable = &Actor_ForEachSpellVisitor_vftable; }
         const void* pVftable;
         CombatInventoryUpdateSpellFunctor kFunctor;

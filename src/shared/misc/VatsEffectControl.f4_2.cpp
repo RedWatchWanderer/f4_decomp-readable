@@ -1,106 +1,194 @@
 // Functions of shared/misc/VatsEffectControl in the original source (src: PDB 1.10.155).
-#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSSpinLock.h"
+#include "BSTArray.h"
 #include "BSScrapArray.h"
-#include <new>
 #include <intrin.h>
 
-// @f4 0x1401eb000
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_BSTArray_AppendTo_VatsEffectControl {
-// src: PC_PDB_2019 0x1401eb000
-#define BSTARRAY_SPECIAL_MEMBERS
+// @f4 0x1401e9a50
+namespace ns_VatsEffectControl_EnableVatsSegments {
+class NiRefObject {
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis() throw();
+    long refCount;
+
+    long DecRefCount() {
+        long remaining = _InterlockedDecrement(&refCount);
+        if (remaining == 0)
+            DeleteThis();
+        return remaining;
+    }
+};
+
+template <class T>
+struct NiPointer {
+    T* ptr;
+    ~NiPointer() throw() {
+        if (ptr)
+            ptr->DecRefCount();
+    }
+};
+
+class NiAVObject : public NiRefObject {
+};
+
+class BSFixedString;
+extern void BSFixedString_dtor(BSFixedString*) throw();
+class BSFixedString {
+    const char* entry;
+public:
+    ~BSFixedString() { BSFixedString_dtor(this); }
+};
+
+class SegmentMap;
+extern void BSTScatterTableBase_dtor_uint_BSFixedString(SegmentMap*) throw();
+class SegmentMap {
+    unsigned char tableState[40];
+public:
+    ~SegmentMap() { BSTScatterTableBase_dtor_uint_BSFixedString(this); }
+};
+
+struct NamedSegment {
+    unsigned char state[8];
+    SegmentMap segment;
+    BSFixedString name;
+};
+
+extern void BSTArrayBase_ctor(BSTArrayBase*) throw();
+extern void BSTArrayBase_dtor(BSTArrayBase*) throw();
+extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, void*, unsigned int, unsigned int) throw();
+extern bool BSTArrayBase_SetAllocSize(BSTArrayBase*, void*, unsigned int, unsigned int, unsigned int) throw();
+extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
+extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
+
+struct ArrayFunctor {
+    const void** vtable;
+    void* allocator;
+};
+
+struct BSTArrayIteratorBase {
+    ~BSTArrayIteratorBase() {}
+};
+
+template <class T>
+struct BSTArrayIterator : BSTArrayIteratorBase {
+    BSTArrayIterator(T* apItem) : pItem(apItem) {}
+    T& operator*() const { return *pItem; }
+    bool operator!=(T* apOther) const { return pItem != apOther; }
+    BSTArrayIterator& operator++() {
+        ++pItem;
+        return *this;
+    }
+    T* pItem;
+};
+
+template <class T>
+class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
+public:
+    BSScrapArray(unsigned int auiReserve) {
+        heap = 0;
+        data = 0;
+        capacity = 0;
+        BSTArrayBase_ctor(this);
+        ArrayFunctor functor = {BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, static_cast<BSScrapArrayAllocator*>(this)};
+        BSTArrayBase_InitialReserve(this, &functor, auiReserve, sizeof(T));
+    }
+    ~BSScrapArray() {
+        if (data) {
+            T* p = static_cast<T*>(data);
+            if (size) {
+                unsigned __int64 n = size;
+                do {
+                    p->~T();
+                    ++p;
+                } while (--n);
+            }
+            Deallocate();
+            size = 0;
+        }
+        BSTArrayBase_dtor(this);
+    }
+    BSTArrayIterator<T> begin() const {
+        T* p = static_cast<T*>(data);
+        if (!size)
+            p = 0;
+        return p;
+    }
+    T* end() const {
+        if (!size)
+            return 0;
+        return static_cast<T*>(data) + size;
+    }
+};
+
+template <class T>
+class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
+public:
+    __forceinline void clear() {
+        if (data) {
+            unsigned int n = size;
+            T* p = static_cast<T*>(data);
+            for (unsigned int i = 0; i < n; ++i, ++p)
+                p->~T();
+            size = 0;
+        }
+    }
+    void SetAllocSize(unsigned int auiNewAllocSize) {
+        ArrayFunctor functor = {BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, static_cast<BSTArrayHeapAllocator*>(this)};
+        BSTArrayBase_SetAllocSize(this, &functor, capacity, auiNewAllocSize, sizeof(T));
+    }
+};
 
 class VatsEffectTarget {
 public:
-    volatile long iRefCount;
+    struct GeometrySegmentState {
+        NiPointer<NiRefObject> spGeometry;
+        NamedSegment segment;
+    };
+
+    volatile long refCount;
+    char pad008[0x70 - 8];
+    BSTArray<GeometrySegmentState> GeometrySegments;
+    char pad088[0xa0 - 0x88];
+    bool bHighlighted;
 };
 
-struct BSTSmartPointerIntrusiveRefCount {};
+typedef BSScrapArray<NiPointer<NiAVObject> > SegmentArray;
 
-template <class T, class RefManager>
-class BSTSmartPointer {
-public:
-    BSTSmartPointer(const BSTSmartPointer& arSource) : pObject(arSource.pObject)
-    {
-        if (arSource.pObject)
-            _InterlockedIncrement(&arSource.pObject->iRefCount);
-    }
+struct CollectSegmentsFunctor {
+    SegmentArray* pTargetSegmentData;
+};
+extern int BSVisit_TraverseScenegraphGeometries_lambda_5eba1d33(NiAVObject* apObject, CollectSegmentsFunctor& arFunctor);
 
-    T* pObject;
+struct EnableSegmentFunctor {
+    VatsEffectTarget* pTarget;
+    BSTArray<VatsEffectTarget::GeometrySegmentState>* pSegments;
+    unsigned int* puidrawCount;
+};
+extern int VatsEffectControl_lambda_8cc7e57c_operator_call(EnableSegmentFunctor* apThis, NiPointer<NiAVObject>& arObject);
+
+class VatsEffectControl {
+    static unsigned int EnableVatsSegments(VatsEffectTarget& arTarget, NiAVObject& arCurrentObject);
 };
 
-typedef BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount> TargetPointer;
-
-template <class T>
-class BSTArrayConstIterator {
-public:
-    __forceinline BSTArrayConstIterator(const T* apElement) : pElement(apElement) {}
-    __forceinline bool operator!=(const BSTArrayConstIterator& arOther) const { return pElement != arOther.pElement; }
-    __forceinline BSTArrayConstIterator& operator++()
-    {
-        ++pElement;
-        return *this;
+// src: PC_PDB_2019 0x1401e9a50
+unsigned int VatsEffectControl::EnableVatsSegments(VatsEffectTarget& arTarget, NiAVObject& arCurrentObject) {
+    unsigned int uidrawCount = 0;
+    SegmentArray targetSegmentData(4);
+    CollectSegmentsFunctor collect = {&targetSegmentData};
+    BSVisit_TraverseScenegraphGeometries_lambda_5eba1d33(&arCurrentObject, collect);
+    BSTArray<VatsEffectTarget::GeometrySegmentState>& segments = arTarget.GeometrySegments;
+    segments.clear();
+    if (arTarget.bHighlighted)
+        segments.SetAllocSize(targetSegmentData.size);
+    EnableSegmentFunctor enable = {&arTarget, &segments, &uidrawCount};
+    BSTArrayIterator<NiPointer<NiAVObject> > it = targetSegmentData.begin();
+    NiPointer<NiAVObject>* end = targetSegmentData.end();
+    for (; it != end; ++it) {
+        if (VatsEffectControl_lambda_8cc7e57c_operator_call(&enable, *it) != 1)
+            break;
     }
-    __forceinline const T& operator*() const { return *pElement; }
-
-    const T* pElement;
-};
-
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    template <class U, class A>
-    bool AppendTo(BSTArray<U, A>& arDestArray) const;
-
-    __forceinline bool Reserve(unsigned int auiCount)
-    {
-        if (this->capacity < auiCount)
-            return SetAllocSize(BSTArrayAllocatorFunctor<Allocator>(this), this->capacity, auiCount, sizeof(T));
-        return true;
-    }
-
-    __forceinline unsigned int Grow()
-    {
-        BSTArrayAllocatorFunctor<Allocator> kFunctor(this);
-        return AddUninitialized(kFunctor, this->capacity, sizeof(T));
-    }
-
-    __forceinline void Add(const T& arValue)
-    {
-        unsigned int uiIndex = Grow();
-        if (uiIndex != 0xffffffff)
-            new (static_cast<T*>(this->Allocator::data) + uiIndex) T(arValue);
-    }
-
-    __forceinline const T* begin() const
-    {
-        if (!size)
-            return 0;
-        return static_cast<const T*>(this->Allocator::data);
-    }
-    __forceinline const T* end() const
-    {
-        if (!size)
-            return 0;
-        return static_cast<const T*>(this->Allocator::data) + size;
-    }
-};
-
-template <class T, class Allocator>
-template <class U, class A>
-bool BSTArray<T, Allocator>::AppendTo(BSTArray<U, A>& arDestArray) const
-{
-    bool bResult = false;
-    if (arDestArray.Reserve(size + arDestArray.size)) {
-        bResult = true;
-        for (BSTArrayConstIterator<T> it = begin(), itEnd = end(); it != itEnd; ++it)
-            arDestArray.Add(*it);
-    }
-    return bResult;
+    return uidrawCount;
 }
-
-template bool BSTArray<TargetPointer, BSTArrayHeapAllocator>::AppendTo<TargetPointer, BSTArrayHeapAllocator>(
-    BSTArray<TargetPointer, BSTArrayHeapAllocator>&) const;
-}   // namespace ns_BSTArray_AppendTo_VatsEffectControl
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+}   // namespace ns_VatsEffectControl_EnableVatsSegments

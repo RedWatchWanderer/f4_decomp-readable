@@ -18,20 +18,20 @@
 #include "Setting.h"
 
 // @f4 0x14104d810
-namespace ns_lambda_3917b636_operator_call_CombatInventoryItem {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_CombatInventoryItem_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_CombatInventoryItem(unsigned int* apValue, void** appObject)
+bool CombatInventoryItem_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_CombatInventoryItem
+}   // namespace ns_CombatInventoryItem_lambda_3917b636_operator_call
 
 // @f4 0x14104d860
-namespace ns_lambda_4b841932_operator_call_CombatInventoryItem {
+namespace ns_CombatInventoryItem_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -43,24 +43,24 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b841932_operator_call_CombatInventoryItem(void* context, Entry** item)
+bool CombatInventoryItem_lambda_4b841932_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_CombatInventoryItem
+}   // namespace ns_CombatInventoryItem_lambda_4b841932_operator_call
 
 // @f4 0x14104d8b0
 namespace ns_CombatInventoryItemSlot_GetSlotCount {
@@ -139,12 +139,12 @@ struct CombatInventoryItemSlot
   void __fastcall SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
 };
 
-void __fastcall BGSSaveGameBuffer_SaveFormID_TESForm_u_int(BGSSaveGameBuffer* apBuffer, const BGSEquipSlot* apEquipSlot, unsigned int uiFormID);
+void __fastcall BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveGameBuffer* apBuffer, const BGSEquipSlot* apEquipSlot, unsigned int uiFormID);
 void __fastcall BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* apBuffer, unsigned int uiSize);
 
 void __fastcall CombatInventoryItemSlot::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
-  BGSSaveGameBuffer_SaveFormID_TESForm_u_int(apSaveGameBuffer, pEquipSlot, 0);
+  BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, pEquipSlot, 0);
 
   unsigned short usUsedSlots = Slot.usUsedSlots;
   unsigned int uiUsedSlotsEnd = apSaveGameBuffer->iBufferPosition + 2;
@@ -198,21 +198,21 @@ void EquipSlotData::CombatInventoryItemSlot_LoadGame(BGSLoadFormBuffer* buffer)
 }   // namespace ns_CombatInventoryItemSlot_LoadGame
 
 // @f4 0x14104da80
-namespace ns_CombatInventoryItem_ctor_CombatInventoryItem {
+namespace ns_CombatInventoryItem_ctor {
 extern uint8_t NiRefObject_vftable[];
 extern uint8_t CombatInventoryItem_vftable[];
 extern uint32_t NiRefObject_ms_uiObjects;
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(uint64_t, uint64_t, uint64_t);
+void BGSObjectInstance_ctor_TESForm(uint64_t, uint64_t, uint64_t);
 void BGSObjectInstance_operator_assign(uint64_t, uint64_t);
 
-uint64_t * CombatInventoryItem_ctor_CombatInventoryItem(uint64_t *argument1,int64_t argument2)
+uint64_t * CombatInventoryItem_ctor(uint64_t *argument1,int64_t argument2)
 
 {
   *argument1 = (uint64_t)NiRefObject_vftable;
   *(uint32_t *)(argument1 + 1) = 0;
   _InterlockedIncrement((long *)(&NiRefObject_ms_uiObjects));
   *argument1 = (uint64_t)CombatInventoryItem_vftable;
-  BGSObjectInstance_ctor_TESForm_TBO_InstanceData((uint64_t)(argument1 + 2),(uint64_t)(0),(uint64_t)(0));
+  BGSObjectInstance_ctor_TESForm((uint64_t)(argument1 + 2),(uint64_t)(0),(uint64_t)(0));
   *(uint32_t *)((int64_t)argument1 + 0x24) = 0;
   argument1[5] = 0;
   *(uint32_t *)(argument1 + 6) = 0;
@@ -222,7 +222,7 @@ uint64_t * CombatInventoryItem_ctor_CombatInventoryItem(uint64_t *argument1,int6
   argument1[6] = *(uint64_t *)(argument2 + 0x30);
   return argument1;
 }
-}   // namespace ns_CombatInventoryItem_ctor_CombatInventoryItem
+}   // namespace ns_CombatInventoryItem_ctor
 
 // @f4 0x14104db20
 namespace ns_CombatInventoryItem_Initialize {
@@ -506,13 +506,13 @@ struct CombatInventoryItemSaveView {
     uint8_t unk28[8];     // 28
 };
 
-void CombatObjectT_SaveGame_BGSSaveFormBuffer(CombatInventoryItemSaveView* item, InventoryItemSaveBuffer* buffer);  // CombatObject's save
+void CombatObjectT_SaveGame_CombatFormObject(CombatInventoryItemSaveView* item, InventoryItemSaveBuffer* buffer);  // CombatObject's save
 
 // src: RTTI (slot 3 of CombatInventoryItem's vtable); the function's name is not known. Saves the base object, the
 // member at +0x10, the float at +0x20, then the members at +0x28 and +0x24.
 void CombatInventoryItem_SaveGame(CombatInventoryItemSaveView* item, InventoryItemSaveBuffer* buffer)
 {
-    CombatObjectT_SaveGame_BGSSaveFormBuffer(item, buffer);
+    CombatObjectT_SaveGame_CombatFormObject(item, buffer);
     BGSObjectInstance_SaveGame_BGSSaveFormBuffer(item->unk10, buffer);
     InventoryItemWrite(buffer, item->unk20);
     CombatInventoryItemSlot_SaveGame(item->unk28, buffer);
@@ -553,7 +553,7 @@ struct Object
 	Member28_Object k28;
 };
 
-void CombatObjectT_LoadGame_BGSLoadFormBuffer();
+void CombatObjectT_LoadGame_CombatFormObject();
 void BGSObjectInstance_LoadGame_BGSLoadFormBuffer(void*, unsigned __int64);
 void BGSLoadGameBuffer_LoadDataEndian(unsigned __int64, void*, unsigned int, unsigned int);
 void CombatInventoryItemSlot_LoadGame(void*, unsigned __int64);
@@ -561,7 +561,7 @@ void CombatFlagsT_int_LoadGame(void*, unsigned __int64);
 
 void CombatInventoryItem_LoadGame(Object* apThis, unsigned __int64 auiArg1)
 {
-	CombatObjectT_LoadGame_BGSLoadFormBuffer();
+	CombatObjectT_LoadGame_CombatFormObject();
 	BGSObjectInstance_LoadGame_BGSLoadFormBuffer(&apThis->k10, auiArg1);
 	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k20, 4, 4);
 	CombatInventoryItemSlot_LoadGame(&apThis->k28, auiArg1);
@@ -785,13 +785,13 @@ public:
     void*   item; // 0x38
 };
 
-void BGSSaveGameBuffer_SaveFormID_TESForm_u_int(void* target, void* item, int flags);
+void BGSSaveGameBuffer_SaveFormID_TESForm(void* target, void* item, int flags);
 
 // Virtual slot 3: updates the composite, then hands its item to the target.
 void CombatInventoryItemComposite::SaveGame(void* target)
 {
     CombatInventoryItem_SaveGame(target);
-    BGSSaveGameBuffer_SaveFormID_TESForm_u_int(target, item, 0);
+    BGSSaveGameBuffer_SaveFormID_TESForm(target, item, 0);
 }
 }   // namespace ns_CombatInventoryItemComposite_SaveGame
 
@@ -816,13 +816,13 @@ struct CombatInventoryItemCompositeLoadView {
     void* unk38;          // 38 (a form)
 };
 
-void CombatObjectT_LoadGame_BGSLoadFormBuffer(CombatInventoryItemCompositeLoadView* item, CompositeLoadBuffer* buffer);  // the base object's load
+void CombatObjectT_LoadGame_CombatFormObject(CombatInventoryItemCompositeLoadView* item, CompositeLoadBuffer* buffer);  // the base object's load
 
 // src: RTTI (slot 4 of CombatInventoryItemComposite's vtable); the function's name is not known. Loads the base object,
 // the member at +0x10, the float at +0x20, the members at +0x28 and +0x24, then the form at +0x38 (read as an ID).
 void CombatInventoryItemComposite_LoadGame(CombatInventoryItemCompositeLoadView* item, CompositeLoadBuffer* buffer)
 {
-    CombatObjectT_LoadGame_BGSLoadFormBuffer(item, buffer);
+    CombatObjectT_LoadGame_CombatFormObject(item, buffer);
     BGSObjectInstance_LoadGame_BGSLoadFormBuffer(item->unk10, buffer);
     BGSLoadGameBuffer_LoadDataEndian(buffer, &item->unk20, 4, 4);
     CombatInventoryItemSlot_LoadGame(item->unk28, buffer);
@@ -835,8 +835,8 @@ void CombatInventoryItemComposite_LoadGame(CombatInventoryItemCompositeLoadView*
 
 // @f4 0x14104ded0
 namespace ns_CombatInventoryItemComposite_GetDescription {
-extern "C" int BSsprintf_char_u_int64_char(char* buffer, size_t size, const char* format, ...);
-extern "C" const char string_700[];
+extern "C" int BSsprintf_char_uint64(char* buffer, size_t size, const char* format, ...);
+extern "C" const char str_s_s_7[];
 extern "C" void* imp_strcpy_s;
 
 struct Cls {
@@ -855,7 +855,7 @@ extern "C" int CombatInventoryItemComposite_GetDescription(Cls* self, char* buff
         const char* s1 = reinterpret_cast<const char*(*)(void*)>(vtbl[0x3a])(r9);
         void** vtbl2 = *reinterpret_cast<void***>(rbx);
         const char* s2 = reinterpret_cast<const char*(*)(void*)>(vtbl2[0x3a])(rbx);
-        return BSsprintf_char_u_int64_char(buffer, size, string_700, s2, s1);
+        return BSsprintf_char_uint64(buffer, size, str_s_s_7, s2, s1);
     }
     void* rcx = self->unk10;
     void** vtbl = *reinterpret_cast<void***>(rcx);
@@ -865,7 +865,7 @@ extern "C" int CombatInventoryItemComposite_GetDescription(Cls* self, char* buff
 }   // namespace ns_CombatInventoryItemComposite_GetDescription
 
 // @f4 0x14104df70
-namespace ns_CombatInventoryItemMelee_ctor_BGSObjectInstance_float_float {
+namespace ns_CombatInventoryItemMelee_ctor_BGSObjectInstance {
 extern volatile long NiRefObject_ms_uiObjects;   // live NiRefObject count
 
 // src: RTTI (vtable ??_7NiRefObject@@6B@)
@@ -878,9 +878,9 @@ public:
     uint32_t refCount;        // 0x08
 };
 
-struct Member_BGSObjectInstance_ctor_BGSObjectInstance
+struct Member_BGSObjectInstance_ctor
 {
-    Member_BGSObjectInstance_ctor_BGSObjectInstance(void* a) throw();
+    Member_BGSObjectInstance_ctor(void* a) throw();
     char pad[0x10];
 };
 
@@ -891,7 +891,7 @@ public:
     CombatInventoryItem(void* a) throw() : member(a) {}
     virtual ~CombatInventoryItem() throw();
 
-    Member_BGSObjectInstance_ctor_BGSObjectInstance member;    // 0x10
+    Member_BGSObjectInstance_ctor member;    // 0x10
 };
 
 struct Count
@@ -924,7 +924,7 @@ CombatInventoryItemMelee::CombatInventoryItemMelee(void* a, float f1, float f2) 
     : CombatInventoryItem(a), MeleeData(f1, f2)
 {
 }
-}   // namespace ns_CombatInventoryItemMelee_ctor_BGSObjectInstance_float_float
+}   // namespace ns_CombatInventoryItemMelee_ctor_BGSObjectInstance
 
 // @f4 0x14104e000
 namespace ns_CombatInventoryItemMelee_GetMaxRange {
@@ -985,7 +985,7 @@ float CombatInventoryItemMelee_GetEquipRange(Obj* self) { return fCombatInventor
 }   // namespace ns_CombatInventoryItemMelee_GetEquipRange
 
 // @f4 0x14104e050
-namespace ns_CombatInventoryItemMelee_CalculateScore_CombatController {
+namespace ns_CombatInventoryItemMelee_CalculateScore {
 class BSHandleRefObject {
 public:
   virtual ~BSHandleRefObject();
@@ -1150,10 +1150,10 @@ float CombatInventoryItemMelee::CalculateScore(CombatController *apCombatControl
                 : 0.0f;
   return fScore;
 }
-}   // namespace ns_CombatInventoryItemMelee_CalculateScore_CombatController
+}   // namespace ns_CombatInventoryItemMelee_CalculateScore
 
 // @f4 0x14104e1a0
-namespace ns_CombatInventoryItemMelee_CalculateScore_CombatController_BGSObjectInstanceT_TESObjectWEAP {
+namespace ns_CombatInventoryItemMelee_CalculateScore_BGSObjectInstanceT {
 class BSHandleRefObject {
 public:
   virtual ~BSHandleRefObject();
@@ -1299,7 +1299,7 @@ float CombatInventoryItemMelee::CalculateScore(CombatController *apCombatControl
   return CombatFormulas::CalcCombatWeaponDPS(spattacker.actor, sptarget.actor, arWeapon, 0,
                                              apCombatController->pCurrentCombatStyle);
 }
-}   // namespace ns_CombatInventoryItemMelee_CalculateScore_CombatController_BGSObjectInstanceT_TESObjectWEAP
+}   // namespace ns_CombatInventoryItemMelee_CalculateScore_BGSObjectInstanceT
 
 // @f4 0x14104e380
 namespace ns_CombatInventoryItemMelee_CheckBusy {
@@ -1522,7 +1522,7 @@ public:
     virtual void Slot3();
     virtual void Slot4();
 
-    void CombatObjectT_LoadGame_BGSLoadFormBuffer(Stream* stream);
+    void CombatObjectT_LoadGame_CombatFormObject(Stream* stream);
 
     char pad08[8];
     Part10 part10;    // 0x10
@@ -1544,7 +1544,7 @@ public:
 
 void CombatInventoryItemMelee::LoadGame(Stream* stream)
 {
-    CombatObjectT_LoadGame_BGSLoadFormBuffer(stream);
+    CombatObjectT_LoadGame_CombatFormObject(stream);
     part10.BGSObjectInstance_LoadGame_BGSLoadFormBuffer(stream);
     stream->BGSLoadGameBuffer_LoadDataEndian(&v20, 4, 4);
     part28.CombatInventoryItemSlot_LoadGame(stream);
@@ -1556,14 +1556,14 @@ void CombatInventoryItemMelee::LoadGame(Stream* stream)
 // @f4 0x14104e530
 namespace ns_CombatInventoryItemMelee_GetObjectType {
 extern uint32_t CombatInventoryItemMelee_GetClassType_local_static_guard, CombatInventoryItemMelee_GetClassType_uiclassType;
-extern const char string_901[];
+extern const char str_CombatInventoryItemMelee[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatInventoryItemMelee; caches the registered type ID.
 uint32_t CombatInventoryItemMelee_GetObjectType() {
     if (!(CombatInventoryItemMelee_GetClassType_local_static_guard & 1)) {
         CombatInventoryItemMelee_GetClassType_local_static_guard |= 1;
-        return CombatInventoryItemMelee_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(string_901);
+        return CombatInventoryItemMelee_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatInventoryItemMelee);
     }
     return CombatInventoryItemMelee_GetClassType_uiclassType;
 }
@@ -1582,7 +1582,7 @@ unsigned int CombatInventoryItemMelee_GetType(const CombatInventoryItemMelee*)
 // @f4 0x14104e580
 namespace ns_CombatInventoryItemMelee_GetEquipType {
 extern void* KeywordCanUnarmedBlock_DO_pForm;
-void BGSObjectInstance_ctor_BGSObjectInstance(void*, void*);
+void BGSObjectInstance_ctor(void*, void*);
 
 struct Object
 {
@@ -1619,7 +1619,7 @@ struct StackObj20
 int CombatInventoryItemMelee_GetEquipType(Object* apArg1, int apArg2)
 {
     StackObj20 tmp;
-    BGSObjectInstance_ctor_BGSObjectInstance(&tmp, &apArg1->m10);
+    BGSObjectInstance_ctor(&tmp, &apArg1->m10);
     Object2* p = tmp.m8;
     if (p != 0)
     {
@@ -1675,13 +1675,13 @@ struct BSTSmartPointer
 };
 
 struct BGSObjectInstance;
-BGSObjectInstance* BGSObjectInstance_ctor_BGSObjectInstance(BGSObjectInstance* instance, const BGSObjectInstance& source) throw();   // copy
+BGSObjectInstance* BGSObjectInstance_ctor(BGSObjectInstance* instance, const BGSObjectInstance& source) throw();   // copy
 bool CombatUtilities_IsSecondaryItem(const BGSObjectInstance& instance) throw();
 
 // src: RTTI/modding community (BGSObjectInstance: object + instance data)
 struct BGSObjectInstance
 {
-    BGSObjectInstance(const BGSObjectInstance& rhs) { BGSObjectInstance_ctor_BGSObjectInstance(this, rhs); }
+    BGSObjectInstance(const BGSObjectInstance& rhs) { BGSObjectInstance_ctor(this, rhs); }
 
     void* object;                                  // 00
     BSTSmartPointer<TBO_InstanceData> instanceData; // 08
@@ -1815,7 +1815,7 @@ float CombatInventoryItemRanged_GetEquipRange(FloatHolder* self)
 }   // namespace ns_CombatInventoryItemRanged_GetEquipRange
 
 // @f4 0x14104e7f0
-namespace ns_CombatInventoryItemRanged_CalculateScore_CombatController {
+namespace ns_CombatInventoryItemRanged_CalculateScore {
 struct ItemForm;
 struct Ammunition;
 struct CombatContext;
@@ -1850,24 +1850,24 @@ struct RangedInventoryItem
     float range;
 };
 
-void BGSObjectInstance_ctor_BGSObjectInstance(ObjectInstance* destination, const ObjectInstance* source);
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(ObjectInstance* destination, ItemForm* form, ItemInstanceData* data);
-float CombatInventoryItemRanged_CalculateScore_CombatInventoryItem(CombatContext* context, ObjectInstance* instance, Ammunition* ammo, float range);
+void BGSObjectInstance_ctor(ObjectInstance* destination, const ObjectInstance* source);
+void BGSObjectInstance_ctor_TESForm(ObjectInstance* destination, ItemForm* form, ItemInstanceData* data);
+float CombatInventoryItemRanged_CalculateScore_BGSObjectInstanceT(CombatContext* context, ObjectInstance* instance, Ammunition* ammo, float range);
 
-float CombatInventoryItemRanged_CalculateScore_CombatController(const RangedInventoryItem* item, CombatContext* context)
+float CombatInventoryItemRanged_CalculateScore(const RangedInventoryItem* item, CombatContext* context)
 {
     Ammunition* ammo = item->ammo;
     const float range = item->range;
     ObjectInstance current;
-    BGSObjectInstance_ctor_BGSObjectInstance(&current, &item->instance);
+    BGSObjectInstance_ctor(&current, &item->instance);
     ObjectInstance argument;
-    BGSObjectInstance_ctor_TESForm_TBO_InstanceData(&argument, current.form, current.data);
-    const float result = CombatInventoryItemRanged_CalculateScore_CombatInventoryItem(context, &argument, ammo, range);
+    BGSObjectInstance_ctor_TESForm(&argument, current.form, current.data);
+    const float result = CombatInventoryItemRanged_CalculateScore_BGSObjectInstanceT(context, &argument, ammo, range);
     argument.Release();
     current.Release();
     return result;
 }
-}   // namespace ns_CombatInventoryItemRanged_CalculateScore_CombatController
+}   // namespace ns_CombatInventoryItemRanged_CalculateScore
 
 // @f4 0x14104eaf0
 namespace ns_CombatInventoryItemRanged_Clone {
@@ -1896,7 +1896,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* CombatInventoryItemComposite_vftable[];
 extern void* CombatInventoryItemRanged_vftable[];
 void MemoryManager_UpdateInitState(void*, void*);
-void CombatInventoryItem_ctor_CombatInventoryItem(Result1*, Object*);
+void CombatInventoryItem_ctor(Result1*, Object*);
 
 Result1* CombatInventoryItemRanged_Clone(Object* apThis)
 {
@@ -1907,7 +1907,7 @@ Result1* CombatInventoryItemRanged_Clone(Object* apThis)
 	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x50, 0, false));
 	if (r1)
 	{
-	CombatInventoryItem_ctor_CombatInventoryItem(r1, apThis);
+	CombatInventoryItem_ctor(r1, apThis);
 	r1->pVtable = CombatInventoryItemComposite_vftable;
 	unsigned __int64 v0 = apThis->u38;
 	r1->pVtable = CombatInventoryItemRanged_vftable;
@@ -2075,7 +2075,7 @@ namespace ns_CombatInventoryItemRanged_SaveGame {
 extern "C" void CombatInventoryItem_SaveGame(void* self);
 
 // Sets the first element of the buffer.  src: reasoned name
-extern "C" void BGSSaveGameBuffer_SaveFormID_TESForm_u_int(void* buffer, void* value, int mode);
+extern "C" void BGSSaveGameBuffer_SaveFormID_TESForm(void* buffer, void* value, int mode);
 
 // Copies the buffer into the target.  src: reasoned name
 extern "C" void CombatRange_SaveGame(void* target, void* buffer);
@@ -2103,7 +2103,7 @@ struct Obj {
 void CombatInventoryItemRanged_SaveGame(Obj* self, GrowBuffer* buffer)
 {
     CombatInventoryItem_SaveGame(self);
-    BGSSaveGameBuffer_SaveFormID_TESForm_u_int(buffer, self->value38, 0);
+    BGSSaveGameBuffer_SaveFormID_TESForm(buffer, self->value38, 0);
     CombatRange_SaveGame(&self->field40, buffer);
 
     float value = self->value48;
@@ -2151,14 +2151,14 @@ void CombatInventoryItemRanged_LoadGame(Object* apThis, unsigned __int64 auiArg1
 // @f4 0x14104ed30
 namespace ns_CombatInventoryItemRanged_GetObjectType {
 extern uint32_t CombatInventoryItemRanged_GetClassType_local_static_guard, CombatInventoryItemRanged_GetClassType_uiclassType;
-extern const char string_902[];
+extern const char str_CombatInventoryItemRanged[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatInventoryItemRanged; caches the registered type ID.
 uint32_t CombatInventoryItemRanged_GetObjectType() {
     if (!(CombatInventoryItemRanged_GetClassType_local_static_guard & 1)) {
         CombatInventoryItemRanged_GetClassType_local_static_guard |= 1;
-        return CombatInventoryItemRanged_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(string_902);
+        return CombatInventoryItemRanged_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatInventoryItemRanged);
     }
     return CombatInventoryItemRanged_GetClassType_uiclassType;
 }
@@ -2214,12 +2214,12 @@ struct CombatInventoryItemRanged
 };
 
 bool CombatUtilities_IsSecondaryItem(const BGSObjectInstance* a_obj);
-void BGSObjectInstance_ctor_BGSObjectInstance(BGSObjectInstance* a_dst, const BGSObjectInstance* a_src);
+void BGSObjectInstance_ctor(BGSObjectInstance* a_dst, const BGSObjectInstance* a_src);
 
 unsigned int CombatInventoryItemRanged_GetCategory(CombatInventoryItemRanged* a_this) // src: PDB 1.10.155
 {
     BGSObjectInstance arItem;
-    BGSObjectInstance_ctor_BGSObjectInstance(&arItem, &a_this->Item);
+    BGSObjectInstance_ctor(&arItem, &a_this->Item);
     bool isSecondary = CombatUtilities_IsSecondaryItem(&arItem);
     TBO_InstanceData* pPtr = arItem.spInstanceData;
     unsigned int category = isSecondary ? 5 : 0;
@@ -2232,7 +2232,7 @@ unsigned int CombatInventoryItemRanged_GetCategory(CombatInventoryItemRanged* a_
 }   // namespace ns_CombatInventoryItemRanged_GetCategory
 
 // @f4 0x14104edf0
-namespace ns_CombatInventoryItemThrown_ctor_BGSObjectInstance_TESForm_float_CombatRange {
+namespace ns_CombatInventoryItemThrown_ctor_BGSObjectInstance {
 struct Object;
 
 struct Object
@@ -2241,15 +2241,15 @@ struct Object
 };
 
 extern void* CombatInventoryItemThrown_vftable[];
-void CombatInventoryItemRanged_ctor_BGSObjectInstance_TESForm_float_CombatRange(Object*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
+void CombatInventoryItemRanged_ctor_BGSObjectInstance(Object*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
 
-Object* CombatInventoryItemThrown_ctor_BGSObjectInstance_TESForm_float_CombatRange(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
+Object* CombatInventoryItemThrown_ctor_BGSObjectInstance(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
 {
-	CombatInventoryItemRanged_ctor_BGSObjectInstance_TESForm_float_CombatRange(apThis, auiArg1, auiArg2, auiArg3, auiArg4);
+	CombatInventoryItemRanged_ctor_BGSObjectInstance(apThis, auiArg1, auiArg2, auiArg3, auiArg4);
 	apThis->pVtable = CombatInventoryItemThrown_vftable;
 	return apThis;
 }
-}   // namespace ns_CombatInventoryItemThrown_ctor_BGSObjectInstance_TESForm_float_CombatRange
+}   // namespace ns_CombatInventoryItemThrown_ctor_BGSObjectInstance
 
 // @f4 0x14104ee30
 namespace ns_CombatInventoryItemThrown_GetEquipRange {
@@ -2290,7 +2290,7 @@ extern void* CombatInventoryItemComposite_vftable[];
 extern void* CombatInventoryItemRanged_vftable[];
 extern void* CombatInventoryItemThrown_vftable[];
 void MemoryManager_UpdateInitState(void*, void*);
-void CombatInventoryItem_ctor_CombatInventoryItem(Result1*, Object*);
+void CombatInventoryItem_ctor(Result1*, Object*);
 
 Result1* CombatInventoryItemThrown_Clone(Object* apThis)
 {
@@ -2301,7 +2301,7 @@ Result1* CombatInventoryItemThrown_Clone(Object* apThis)
 	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x50, 0, false));
 	if (r1)
 	{
-	CombatInventoryItem_ctor_CombatInventoryItem(r1, apThis);
+	CombatInventoryItem_ctor(r1, apThis);
 	r1->pVtable = CombatInventoryItemComposite_vftable;
 	unsigned __int64 v0 = apThis->u38;
 	r1->pVtable = CombatInventoryItemRanged_vftable;
@@ -2318,21 +2318,21 @@ Result1* CombatInventoryItemThrown_Clone(Object* apThis)
 // @f4 0x14104efc0
 namespace ns_CombatInventoryItemThrown_GetObjectType {
 extern uint32_t CombatInventoryItemThrown_GetClassType_local_static_guard, CombatInventoryItemThrown_GetClassType_uiclassType;
-extern const char string_903[];
+extern const char str_CombatInventoryItemThrown[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatInventoryItemThrown; caches the registered type ID.
 uint32_t CombatInventoryItemThrown_GetObjectType() {
     if (!(CombatInventoryItemThrown_GetClassType_local_static_guard & 1)) {
         CombatInventoryItemThrown_GetClassType_local_static_guard |= 1;
-        return CombatInventoryItemThrown_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(string_903);
+        return CombatInventoryItemThrown_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatInventoryItemThrown);
     }
     return CombatInventoryItemThrown_GetClassType_uiclassType;
 }
 }   // namespace ns_CombatInventoryItemThrown_GetObjectType
 
 // @f4 0x14104f000
-namespace ns_CombatInventoryItemGrenade_ctor_BGSObjectInstance_TESForm_float_CombatRange {
+namespace ns_CombatInventoryItemGrenade_ctor_BGSObjectInstance {
 struct Object;
 
 struct Object
@@ -2341,15 +2341,15 @@ struct Object
 };
 
 extern void* CombatInventoryItemGrenade_vftable[];
-void CombatInventoryItemRanged_ctor_BGSObjectInstance_TESForm_float_CombatRange(Object*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
+void CombatInventoryItemRanged_ctor_BGSObjectInstance(Object*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
 
-Object* CombatInventoryItemGrenade_ctor_BGSObjectInstance_TESForm_float_CombatRange(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
+Object* CombatInventoryItemGrenade_ctor_BGSObjectInstance(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
 {
-	CombatInventoryItemRanged_ctor_BGSObjectInstance_TESForm_float_CombatRange(apThis, auiArg1, auiArg2, auiArg3, auiArg4);
+	CombatInventoryItemRanged_ctor_BGSObjectInstance(apThis, auiArg1, auiArg2, auiArg3, auiArg4);
 	apThis->pVtable = CombatInventoryItemGrenade_vftable;
 	return apThis;
 }
-}   // namespace ns_CombatInventoryItemGrenade_ctor_BGSObjectInstance_TESForm_float_CombatRange
+}   // namespace ns_CombatInventoryItemGrenade_ctor_BGSObjectInstance
 
 // @f4 0x14104f040
 namespace ns_CombatInventoryItemGrenade_GetEquipRange {
@@ -2399,7 +2399,7 @@ extern void* CombatInventoryItemComposite_vftable[];
 extern void* CombatInventoryItemRanged_vftable[];
 extern void* CombatInventoryItemGrenade_vftable[];
 void MemoryManager_UpdateInitState(void*, void*);
-void CombatInventoryItem_ctor_CombatInventoryItem(Result1*, Object*);
+void CombatInventoryItem_ctor(Result1*, Object*);
 
 Result1* CombatInventoryItemGrenade_Clone(Object* apThis)
 {
@@ -2410,7 +2410,7 @@ Result1* CombatInventoryItemGrenade_Clone(Object* apThis)
 	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x50, 0, false));
 	if (r1)
 	{
-	CombatInventoryItem_ctor_CombatInventoryItem(r1, apThis);
+	CombatInventoryItem_ctor(r1, apThis);
 	r1->pVtable = CombatInventoryItemComposite_vftable;
 	unsigned __int64 v0 = apThis->u38;
 	r1->pVtable = CombatInventoryItemRanged_vftable;
@@ -2427,14 +2427,14 @@ Result1* CombatInventoryItemGrenade_Clone(Object* apThis)
 // @f4 0x14104f110
 namespace ns_CombatInventoryItemGrenade_GetObjectType {
 extern uint32_t CombatInventoryItemGrenade_GetClassType_local_static_guard, CombatInventoryItemGrenade_GetClassType_uiclassType;
-extern const char string_904[];
+extern const char str_CombatInventoryItemGrenade[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatInventoryItemGrenade; caches the registered type ID.
 uint32_t CombatInventoryItemGrenade_GetObjectType() {
     if (!(CombatInventoryItemGrenade_GetClassType_local_static_guard & 1)) {
         CombatInventoryItemGrenade_GetClassType_local_static_guard |= 1;
-        return CombatInventoryItemGrenade_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(string_904);
+        return CombatInventoryItemGrenade_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatInventoryItemGrenade);
     }
     return CombatInventoryItemGrenade_GetClassType_uiclassType;
 }
@@ -2451,7 +2451,7 @@ unsigned int CombatInventoryItemGrenade_GetCategory(const CombatInventoryItemGre
 }   // namespace ns_CombatInventoryItemGrenade_GetCategory
 
 // @f4 0x14104f160
-namespace ns_CombatInventoryItemShield_ctor_BGSObjectInstance_float_float {
+namespace ns_CombatInventoryItemShield_ctor_BGSObjectInstance {
 struct Object;
 
 struct Object
@@ -2474,15 +2474,15 @@ extern int NiRefObject_ms_uiObjects;
 extern unsigned char NiRefObject_vftable[];
 extern unsigned char CombatInventoryItem_vftable[];
 extern unsigned char CombatInventoryItemShield_vftable[];
-void BGSObjectInstance_ctor_BGSObjectInstance(void*);
+void BGSObjectInstance_ctor(void*);
 
-void* CombatInventoryItemShield_ctor_BGSObjectInstance_float_float(Object* apArg1, void* apArg2, float apArg3, float apArg4)
+void* CombatInventoryItemShield_ctor_BGSObjectInstance(Object* apArg1, void* apArg2, float apArg3, float apArg4)
 {
     apArg1->m0 = NiRefObject_vftable;
     apArg1->m8 = 0;
     _InterlockedIncrement((long*)&NiRefObject_ms_uiObjects);
     apArg1->m0 = CombatInventoryItem_vftable;
-    BGSObjectInstance_ctor_BGSObjectInstance(&apArg1->m10);
+    BGSObjectInstance_ctor(&apArg1->m10);
     apArg1->m20 = apArg3;
     apArg1->m24 = 0;
     apArg1->m28 = 0;
@@ -2491,7 +2491,7 @@ void* CombatInventoryItemShield_ctor_BGSObjectInstance_float_float(Object* apArg
     apArg1->m0 = CombatInventoryItemShield_vftable;
     return apArg1;
 }
-}   // namespace ns_CombatInventoryItemShield_ctor_BGSObjectInstance_float_float
+}   // namespace ns_CombatInventoryItemShield_ctor_BGSObjectInstance
 
 // @f4 0x14104f1f0
 namespace ns_CombatInventoryItemShield_GetMaxRange {
@@ -2535,7 +2535,7 @@ float CombatInventoryItemShield_GetEquipRange(Obj* self) { return fCombatInvento
 }   // namespace ns_CombatInventoryItemShield_GetEquipRange
 
 // @f4 0x14104f240
-namespace ns_CombatInventoryItemShield_CalculateScore_CombatController {
+namespace ns_CombatInventoryItemShield_CalculateScore {
 // addr: 0x14104f240
 // src: public symbol name, PC_PDB_2019 0x14104f240
 // CombatInventoryItemShield_14104f240::CombatInventoryItemShield_CalculateScore: the score this shield adds in a
@@ -2632,10 +2632,10 @@ public:
 class BGSObjectInstance_14104f240
 {
 public:
-    BGSObjectInstance_14104f240(const BGSObjectInstance_14104f240& arOther) throw() { BGSObjectInstance_ctor_BGSObjectInstance(arOther); }
-    BGSObjectInstance_14104f240(class TESForm_14104f240* apForm, class TBO_InstanceData_14104f240* apData) throw() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(apForm, apData); }
-    void BGSObjectInstance_ctor_BGSObjectInstance(const BGSObjectInstance_14104f240& arOther) throw();
-    void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(class TESForm_14104f240* apForm, class TBO_InstanceData_14104f240* apData) throw();
+    BGSObjectInstance_14104f240(const BGSObjectInstance_14104f240& arOther) throw() { BGSObjectInstance_ctor(arOther); }
+    BGSObjectInstance_14104f240(class TESForm_14104f240* apForm, class TBO_InstanceData_14104f240* apData) throw() { BGSObjectInstance_ctor_TESForm(apForm, apData); }
+    void BGSObjectInstance_ctor(const BGSObjectInstance_14104f240& arOther) throw();
+    void BGSObjectInstance_ctor_TESForm(class TESForm_14104f240* apForm, class TBO_InstanceData_14104f240* apData) throw();
     ~BGSObjectInstance_14104f240() throw() { if (pData) pData->DecRefCount(); }
 
     class TESForm_14104f240* pForm;                  // 0x00
@@ -2682,7 +2682,7 @@ float CombatInventoryItemShield_14104f240::CombatInventoryItemShield_CalculateSc
 
     return score;
 }
-}   // namespace ns_CombatInventoryItemShield_CalculateScore_CombatController
+}   // namespace ns_CombatInventoryItemShield_CalculateScore
 
 // @f4 0x14104f420
 namespace ns_CombatInventoryItemShield_Clone {
@@ -2692,7 +2692,7 @@ extern uint8_t CombatInventoryItemShield_vftable[];
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t MemoryManager_Instance_uiinitFence[];
 uint8_t* MemoryManager_Allocate(uint8_t*, uint64_t, uint32_t, bool);
-void CombatInventoryItem_ctor_CombatInventoryItem(uint8_t*, uint8_t*);
+void CombatInventoryItem_ctor(uint8_t*, uint8_t*);
 void MemoryManager_UpdateInitState(uint8_t*, uint8_t*);
 
 uint8_t* CombatInventoryItemShield_Clone(uint8_t* self)
@@ -2702,7 +2702,7 @@ uint8_t* CombatInventoryItemShield_Clone(uint8_t* self)
     }
     uint8_t* r0 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, (uint64_t)(0 + 0x40), 0, false);
     if (((uint64_t)r0 != (uint64_t)0)) {
-        CombatInventoryItem_ctor_CombatInventoryItem(r0, self);
+        CombatInventoryItem_ctor(r0, self);
         *(uint64_t*)(r0) = (uint64_t)CombatInventoryItemShield_vftable;
         *(uint32_t*)(r0 + 0x38) = *(uint32_t*)(self + 0x38);
         return r0;
@@ -2957,7 +2957,7 @@ struct Object
 	Member38_Object k38;
 };
 
-void CombatObjectT_LoadGame_BGSLoadFormBuffer();
+void CombatObjectT_LoadGame_CombatFormObject();
 void BGSObjectInstance_LoadGame_BGSLoadFormBuffer(void*, unsigned __int64);
 void BGSLoadGameBuffer_LoadDataEndian(unsigned __int64, void*, unsigned int, unsigned int);
 void CombatInventoryItemSlot_LoadGame(void*, unsigned __int64);
@@ -2965,7 +2965,7 @@ void CombatFlagsT_int_LoadGame(void*, unsigned __int64);
 
 void CombatInventoryItemShield_LoadGame(Object* apThis, unsigned __int64 auiArg1)
 {
-	CombatObjectT_LoadGame_BGSLoadFormBuffer();
+	CombatObjectT_LoadGame_CombatFormObject();
 	BGSObjectInstance_LoadGame_BGSLoadFormBuffer(&apThis->k10, auiArg1);
 	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k20, 4, 4);
 	CombatInventoryItemSlot_LoadGame(&apThis->k28, auiArg1);
@@ -2977,14 +2977,14 @@ void CombatInventoryItemShield_LoadGame(Object* apThis, unsigned __int64 auiArg1
 // @f4 0x14104f640
 namespace ns_CombatInventoryItemShield_GetObjectType {
 extern uint32_t CombatInventoryItemShield_GetClassType_local_static_guard, CombatInventoryItemShield_GetClassType_uiclassType;
-extern const char string_905[];
+extern const char str_CombatInventoryItemShield[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatInventoryItemShield; caches the registered type ID.
 uint32_t CombatInventoryItemShield_GetObjectType() {
     if (!(CombatInventoryItemShield_GetClassType_local_static_guard & 1)) {
         CombatInventoryItemShield_GetClassType_local_static_guard |= 1;
-        return CombatInventoryItemShield_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(string_905);
+        return CombatInventoryItemShield_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatInventoryItemShield);
     }
     return CombatInventoryItemShield_GetClassType_uiclassType;
 }
@@ -3011,7 +3011,7 @@ unsigned int CombatInventoryItemShield_GetCategory(const CombatInventoryItemShie
 }   // namespace ns_CombatInventoryItemShield_GetCategory
 
 // @f4 0x14104f6a0
-namespace ns_CombatInventoryItemOneHandedBlock_ctor_TESForm_float_float {
+namespace ns_CombatInventoryItemOneHandedBlock_ctor_TESForm {
 struct Object;
 struct Object2;
 
@@ -3047,18 +3047,18 @@ extern unsigned char NiRefObject_vftable[];
 extern unsigned char CombatInventoryItem_vftable[];
 extern unsigned char CombatInventoryItemShield_vftable[];
 extern unsigned char CombatInventoryItemOneHandedBlock_vftable[];
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void*, void*, int);
-void BGSObjectInstance_ctor_BGSObjectInstance(void*, void*);
+void BGSObjectInstance_ctor_TESForm(void*, void*, int);
+void BGSObjectInstance_ctor(void*, void*);
 
-void* CombatInventoryItemOneHandedBlock_ctor_TESForm_float_float(Object* apArg1, void* apArg2, float apArg3, float apArg4)
+void* CombatInventoryItemOneHandedBlock_ctor_TESForm(Object* apArg1, void* apArg2, float apArg3, float apArg4)
 {
     StackObj20 tmp;
-    BGSObjectInstance_ctor_TESForm_TBO_InstanceData(&tmp, apArg2, 0);
+    BGSObjectInstance_ctor_TESForm(&tmp, apArg2, 0);
     apArg1->m0 = NiRefObject_vftable;
     apArg1->m8 = 0;
     _InterlockedIncrement((long*)&NiRefObject_ms_uiObjects);
     apArg1->m0 = CombatInventoryItem_vftable;
-    BGSObjectInstance_ctor_BGSObjectInstance(&apArg1->m10, &tmp);
+    BGSObjectInstance_ctor(&apArg1->m10, &tmp);
     Object2* refCount = tmp.m8;
     apArg1->m20 = apArg3;
     apArg1->m24 = 0;
@@ -3078,7 +3078,7 @@ void* CombatInventoryItemOneHandedBlock_ctor_TESForm_float_float(Object* apArg1,
     apArg1->m0 = CombatInventoryItemOneHandedBlock_vftable;
     return apArg1;
 }
-}   // namespace ns_CombatInventoryItemOneHandedBlock_ctor_TESForm_float_float
+}   // namespace ns_CombatInventoryItemOneHandedBlock_ctor_TESForm
 
 // @f4 0x14104f760
 namespace ns_CombatInventoryItemOneHandedBlock_CalculateScore {
@@ -3112,7 +3112,7 @@ struct CombatInventoryItemOneHandedBlock
 
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void* MemoryManager_Allocate(uint64_t* heap, size_t size, int alignment, int flags);
-void CombatInventoryItem_ctor_CombatInventoryItem(CombatInventoryItemOneHandedBlock* item, const void* source);
+void CombatInventoryItem_ctor(CombatInventoryItemOneHandedBlock* item, const void* source);
 
 CombatInventoryItemOneHandedBlock* CombatInventoryItemOneHandedBlock_Clone(const void* source)
 {
@@ -3122,7 +3122,7 @@ CombatInventoryItemOneHandedBlock* CombatInventoryItemOneHandedBlock_Clone(const
     CombatInventoryItemOneHandedBlock* item = (CombatInventoryItemOneHandedBlock*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x40, 0, 0);
     if (item)
     {
-        CombatInventoryItem_ctor_CombatInventoryItem(item, source);
+        CombatInventoryItem_ctor(item, source);
         item->vtable = CombatInventoryItemShield_vftable;
         int value = *(const int*)((const uint8_t*)source + 0x38);
         item->vtable = CombatInventoryItemOneHandedBlock_vftable;
@@ -3138,14 +3138,14 @@ CombatInventoryItemOneHandedBlock* CombatInventoryItemOneHandedBlock_Clone(const
 // @f4 0x14104f970
 namespace ns_CombatInventoryItemOneHandedBlock_GetObjectType {
 extern uint32_t CombatInventoryItemOneHandedBlock_GetClassType_local_static_guard, CombatInventoryItemOneHandedBlock_GetClassType_uiclassType;
-extern const char string_906[];
+extern const char str_CombatInventoryItemOneHandedBlock[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatInventoryItemOneHandedBlock; caches the registered type ID.
 uint32_t CombatInventoryItemOneHandedBlock_GetObjectType() {
     if (!(CombatInventoryItemOneHandedBlock_GetClassType_local_static_guard & 1)) {
         CombatInventoryItemOneHandedBlock_GetClassType_local_static_guard |= 1;
-        return CombatInventoryItemOneHandedBlock_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(string_906);
+        return CombatInventoryItemOneHandedBlock_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatInventoryItemOneHandedBlock);
     }
     return CombatInventoryItemOneHandedBlock_GetClassType_uiclassType;
 }
@@ -3162,9 +3162,9 @@ unsigned int CombatInventoryItemOneHandedBlock_GetCategory(const CombatInventory
 }   // namespace ns_CombatInventoryItemOneHandedBlock_GetCategory
 
 // @f4 0x14104f9c0
-namespace ns_CombatInventoryItemTorch_ctor_TESForm_float_float {
-uint64_t BGSObjectInstance_ctor_TESForm_TBO_InstanceData(uint64_t, uint64_t, uint32_t);
-uint64_t BGSObjectInstance_ctor_BGSObjectInstance(uint64_t, uint64_t);
+namespace ns_CombatInventoryItemTorch_ctor_TESForm {
+uint64_t BGSObjectInstance_ctor_TESForm(uint64_t, uint64_t, uint32_t);
+uint64_t BGSObjectInstance_ctor(uint64_t, uint64_t);
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
@@ -3180,19 +3180,19 @@ extern volatile long NiRefObject_ms_uiObjects;
 extern unsigned char CombatInventoryItem_vftable[];
 extern unsigned char CombatInventoryItemTorch_vftable[];
 
-uint64_t CombatInventoryItemTorch_ctor_TESForm_float_float(uint64_t arg1, uint64_t arg2, float arg3, float arg4)
+uint64_t CombatInventoryItemTorch_ctor_TESForm(uint64_t arg1, uint64_t arg2, float arg3, float arg4)
 {
     struct LocalRecord1 {
         uint8_t unusedData0[8];
         uint64_t value8;
     };
     LocalRecord1 localRecord1;
-    BGSObjectInstance_ctor_TESForm_TBO_InstanceData(reinterpret_cast<uintptr_t>(&localRecord1), arg2, 0);
+    BGSObjectInstance_ctor_TESForm(reinterpret_cast<uintptr_t>(&localRecord1), arg2, 0);
     *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(NiRefObject_vftable);
     *reinterpret_cast<uint32_t*>(arg1 + 0x8) = 0;
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
     *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(CombatInventoryItem_vftable);
-    BGSObjectInstance_ctor_BGSObjectInstance(arg1 + 0x10, reinterpret_cast<uintptr_t>(&localRecord1));
+    BGSObjectInstance_ctor(arg1 + 0x10, reinterpret_cast<uintptr_t>(&localRecord1));
     const uint64_t value881 = localRecord1.value8;
     *reinterpret_cast<float*>(arg1 + 0x20) = arg3;
     *reinterpret_cast<uint32_t*>(arg1 + 0x24) = 0;
@@ -3209,7 +3209,7 @@ uint64_t CombatInventoryItemTorch_ctor_TESForm_float_float(uint64_t arg1, uint64
     *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(CombatInventoryItemTorch_vftable);
     return arg1;
 }
-}   // namespace ns_CombatInventoryItemTorch_ctor_TESForm_float_float
+}   // namespace ns_CombatInventoryItemTorch_ctor_TESForm
 
 // @f4 0x14104fa70
 namespace ns_CombatInventoryItemTorch_GetMaxRange {
@@ -3266,9 +3266,9 @@ float CombatInventoryItemTorch_GetEquipRange(Obj* self) { return fCombatInventor
 }   // namespace ns_CombatInventoryItemTorch_GetEquipRange
 
 // @f4 0x14104fac0
-namespace ns_CombatInventoryItemTorch_CalculateScore_CombatController {
-extern "C" void BGSObjectInstance_ctor_BGSObjectInstance(void* self, void* src);
-extern "C" float CombatInventoryItemTorch_CalculateScore_CombatController_TESObjectLIGH(void* self, void* ptr);
+namespace ns_CombatInventoryItemTorch_CalculateScore {
+extern "C" void BGSObjectInstance_ctor(void* self, void* src);
+extern "C" float CombatInventoryItemTorch_CalculateScore_TESObjectLIGH(void* self, void* ptr);
 
 struct RefCounted_14104fac0 {
     void* vtable;
@@ -3280,11 +3280,11 @@ struct Holder_14104fac0 {
     RefCounted_14104fac0* ref;
 };
 
-extern "C" float CombatInventoryItemTorch_CalculateScore_CombatController(void* self, void* out)
+extern "C" float CombatInventoryItemTorch_CalculateScore(void* self, void* out)
 {
     Holder_14104fac0 holder;
-    BGSObjectInstance_ctor_BGSObjectInstance(&holder, reinterpret_cast<uint8_t*>(self) + 0x10);
-    float result = CombatInventoryItemTorch_CalculateScore_CombatController_TESObjectLIGH(out, holder.ptr);
+    BGSObjectInstance_ctor(&holder, reinterpret_cast<uint8_t*>(self) + 0x10);
+    float result = CombatInventoryItemTorch_CalculateScore_TESObjectLIGH(out, holder.ptr);
     RefCounted_14104fac0* ref = holder.ref;
     if (ref != nullptr) {
         if (_InterlockedDecrement(&ref->refCount) == 0) {
@@ -3296,7 +3296,7 @@ extern "C" float CombatInventoryItemTorch_CalculateScore_CombatController(void* 
     }
     return result;
 }
-}   // namespace ns_CombatInventoryItemTorch_CalculateScore_CombatController
+}   // namespace ns_CombatInventoryItemTorch_CalculateScore
 
 // @f4 0x14104fbe0
 namespace ns_CombatInventoryItemTorch_Clone {
@@ -3312,7 +3312,7 @@ void MemoryManager_UpdateInitState(unsigned char *state, unsigned int *initFence
 // MemoryManager::Allocate
 void *MemoryManager_Allocate(unsigned char *state, unsigned int size, unsigned int align, bool zeroed);
 // CombatInventoryItem copy constructor
-void CombatInventoryItem_ctor_CombatInventoryItem(void *dest, void *source);
+void CombatInventoryItem_ctor(void *dest, void *source);
 
 // CombatInventoryItemTorch // src: RTTI
 struct CombatInventoryItemTorch // src: PDB 1.10.155
@@ -3334,7 +3334,7 @@ CombatInventoryItemTorch *CombatInventoryItemTorch::Clone()
         (CombatInventoryItemTorch *)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x40, 0, false);
     if (result != nullptr)
     {
-        CombatInventoryItem_ctor_CombatInventoryItem(result, this);
+        CombatInventoryItem_ctor(result, this);
         result->__vftable = (void *)CombatInventoryItemTorch_vftable;
         result->fMaxRange = this->fMaxRange;
         return result;
@@ -3570,13 +3570,13 @@ struct CombatInventoryItemTorchLoadView {
     float unk38;          // 38
 };
 
-void CombatObjectT_LoadGame_BGSLoadFormBuffer(CombatInventoryItemTorchLoadView* item, TorchLoadBuffer* buffer);  // the base object's load
+void CombatObjectT_LoadGame_CombatFormObject(CombatInventoryItemTorchLoadView* item, TorchLoadBuffer* buffer);  // the base object's load
 
 // src: RTTI (slot 4 of CombatInventoryItemTorch's vtable); the function's name is not known. Loads the base object,
 // the member at +0x10, the float at +0x20, the members at +0x28 and +0x24, then the float at +0x38.
 void CombatInventoryItemTorch_LoadGame(CombatInventoryItemTorchLoadView* item, TorchLoadBuffer* buffer)
 {
-    CombatObjectT_LoadGame_BGSLoadFormBuffer(item, buffer);
+    CombatObjectT_LoadGame_CombatFormObject(item, buffer);
     BGSObjectInstance_LoadGame_BGSLoadFormBuffer(item->unk10, buffer);
     BGSLoadGameBuffer_LoadDataEndian(buffer, &item->unk20, 4, 4);
     CombatInventoryItemSlot_LoadGame(item->unk28, buffer);
@@ -3588,14 +3588,14 @@ void CombatInventoryItemTorch_LoadGame(CombatInventoryItemTorchLoadView* item, T
 // @f4 0x14104ff70
 namespace ns_CombatInventoryItemTorch_GetObjectType {
 extern uint32_t CombatInventoryItemTorch_GetClassType_local_static_guard, CombatInventoryItemTorch_GetClassType_uiclassType;
-extern const char string_907[];
+extern const char str_CombatInventoryItemTorch[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatInventoryItemTorch; caches the registered type ID.
 uint32_t CombatInventoryItemTorch_GetObjectType() {
     if (!(CombatInventoryItemTorch_GetClassType_local_static_guard & 1)) {
         CombatInventoryItemTorch_GetClassType_local_static_guard |= 1;
-        return CombatInventoryItemTorch_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(string_907);
+        return CombatInventoryItemTorch_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatInventoryItemTorch);
     }
     return CombatInventoryItemTorch_GetClassType_uiclassType;
 }
@@ -3732,8 +3732,8 @@ float CombatInventoryItemMagic::GetEquipRange()
 }   // namespace ns_CombatInventoryItemMagic_GetEquipRange
 
 // @f4 0x141050220
-namespace ns_CombatInventoryItemMagic_CalculateScore_CombatController {
-extern "C" void CombatInventoryItemMagic_CalculateScore_CombatController_MagicItem_CombatInventoryItem_TYPE_float(void* self, void* a, uint32_t b, float c);
+namespace ns_CombatInventoryItemMagic_CalculateScore {
+extern "C" void CombatInventoryItemMagic_CalculateScore_float(void* self, void* a, uint32_t b, float c);
 
 struct Cls {
     void* vtable;
@@ -3741,29 +3741,29 @@ struct Cls {
     int32_t unk24;
 };
 
-extern "C" void CombatInventoryItemMagic_CalculateScore_CombatController(Cls* self, void* a)
+extern "C" void CombatInventoryItemMagic_CalculateScore(Cls* self, void* a)
 {
     uint32_t edi = static_cast<uint32_t>((self->unk24 >> 4) & 0xf);
     float xmm6 = reinterpret_cast<float(__fastcall*)(Cls*)>(
         reinterpret_cast<void**>(self->vtable)[6])(self);
     void* rax = reinterpret_cast<void*(__fastcall*)(Cls*)>(
         reinterpret_cast<void**>(self->vtable)[0x16])(self);
-    CombatInventoryItemMagic_CalculateScore_CombatController_MagicItem_CombatInventoryItem_TYPE_float(a, rax, edi, xmm6);
+    CombatInventoryItemMagic_CalculateScore_float(a, rax, edi, xmm6);
 }
-}   // namespace ns_CombatInventoryItemMagic_CalculateScore_CombatController
+}   // namespace ns_CombatInventoryItemMagic_CalculateScore
 
 // @f4 0x141050290
-namespace ns_CombatInventoryItemMagic_CalculateScore_CombatController_MagicItem_CombatInventoryItem_TYPE {
+namespace ns_CombatInventoryItemMagic_CalculateScore_MagicItem_CombatInventoryItem {
 // addr: 0x141050290
 // src: Fallout 4 PC_PDB_2019 0x141050290 (CombatInventoryItemMagic::CalculateScore)
 
-class TESForm_141050290;
+class LocalTESForm;
 class MagicItem;
 
-class NiRefObject_141050290
+class LocalNiRefObject
 {
 public:
-    virtual ~NiRefObject_141050290();
+    virtual ~LocalNiRefObject();
     virtual void DeleteThis() throw();
 
     void DecRefCount()
@@ -3785,7 +3785,7 @@ public:
     unsigned char pad08[0x18];
 };
 
-class Actor_141050290 : public TESFormBase, public NiRefObject_141050290
+class LocalActor : public TESFormBase, public LocalNiRefObject
 {
 public:
 };
@@ -3828,10 +3828,10 @@ public:
 };
 
 // BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer
-bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(const BSPointerHandle<Actor_141050290>& arHandle, NiPointer<Actor_141050290>& arSmartPointer) throw();
+bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(const BSPointerHandle<LocalActor>& arHandle, NiPointer<LocalActor>& arSmartPointer) throw();
 
 // The invalid (null) actor handle.
-extern const BSPointerHandle<Actor_141050290> BSUntypedPointerHandle_21_5_hNull_global;
+extern const BSPointerHandle<LocalActor> BSUntypedPointerHandle_21_5_hNull_global;
 
 class TBO_InstanceData
 {
@@ -3847,29 +3847,29 @@ public:
     volatile long iRefCount;
 };
 
-class BGSObjectInstance_141050290
+class LocalBGSObjectInstance
 {
 public:
-    ~BGSObjectInstance_141050290() throw()
+    ~LocalBGSObjectInstance() throw()
     {
         if (pInstanceData)
             pInstanceData->DecRef();
     }
 
-    TESForm_141050290* pObject;
+    LocalTESForm* pObject;
     TBO_InstanceData* pInstanceData;
 };
 
 // BGSObjectInstance::BGSObjectInstance
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(BGSObjectInstance_141050290* apInstance, TESForm_141050290* apObject, TBO_InstanceData* apInstanceData) throw();
+void BGSObjectInstance_ctor_TESForm(LocalBGSObjectInstance* apInstance, LocalTESForm* apObject, TBO_InstanceData* apInstanceData) throw();
 
 class CombatController
 {
 public:
     unsigned char pad00[0x68];
-    BSPointerHandle<Actor_141050290> hAttacker;
+    BSPointerHandle<LocalActor> hAttacker;
     unsigned char pad6c[0x178 - 0x6c];
-    NiPointer<Actor_141050290> spCachedAttacker;
+    NiPointer<LocalActor> spCachedAttacker;
 };
 
 struct CombatInventoryItem
@@ -3883,14 +3883,14 @@ struct CombatInventoryItem
 // A combat actor reference: its cached pointer, or its handle when there is none.
 struct CombatActorRef
 {
-    CombatActorRef(BSPointerHandle<Actor_141050290> aHandle, Actor_141050290* apCachedActor) throw() :
+    CombatActorRef(BSPointerHandle<LocalActor> aHandle, LocalActor* apCachedActor) throw() :
         pCachedActor(apCachedActor),
         hActor(apCachedActor ? BSUntypedPointerHandle_21_5_hNull_global : aHandle)
     {
     }
 
-    Actor_141050290* pCachedActor;
-    BSPointerHandle<Actor_141050290> hActor;
+    LocalActor* pCachedActor;
+    BSPointerHandle<LocalActor> hActor;
 };
 
 // A combat actor resolved from its reference, keeping a reference while it lives.
@@ -3909,46 +3909,46 @@ struct CombatActorLookup
         }
     }
 
-    NiPointer<Actor_141050290> spActor;
-    Actor_141050290* pActor;
+    NiPointer<LocalActor> spActor;
+    LocalActor* pActor;
 };
 
 struct CombatActorPointer
 {
     CombatActorPointer(CombatActorLookup&& arLookup) throw() :
-        spActor(static_cast<NiPointer<Actor_141050290>&&>(arLookup.spActor)),
+        spActor(static_cast<NiPointer<LocalActor>&&>(arLookup.spActor)),
         pActor(arLookup.pActor)
     {
     }
 
-    NiPointer<Actor_141050290> spActor;
-    Actor_141050290* pActor;
+    NiPointer<LocalActor> spActor;
+    LocalActor* pActor;
 };
 
 // CombatUtilities::CalculateItemMaxRange
-float CombatUtilities_CalculateItemMaxRange(Actor_141050290* apActor, const BGSObjectInstance_141050290& arInstance, TESForm_141050290* apAmmo) throw();
+float CombatUtilities_CalculateItemMaxRange(LocalActor* apActor, const LocalBGSObjectInstance& arInstance, LocalTESForm* apAmmo) throw();
 
 // CombatInventoryItemMagic::CalculateScore (with a known maximum range)
-float CombatInventoryItemMagic_CalculateScore_CombatController_MagicItem_CombatInventoryItem_TYPE_float(CombatController* apCombatController, MagicItem* apMagic, CombatInventoryItem::TYPE aeType, float afMaxRange) throw();
+float CombatInventoryItemMagic_CalculateScore_float(CombatController* apCombatController, MagicItem* apMagic, CombatInventoryItem::TYPE aeType, float afMaxRange) throw();
 
-class CombatInventoryItemMagic_141050290
+class LocalCombatInventoryItemMagic
 {
 public:
-    static float CombatInventoryItemMagic_CalculateScore_CombatController_MagicItem_CombatInventoryItem_TYPE(CombatController* apCombatController, MagicItem* apMagic, CombatInventoryItem::TYPE aeType);
+    static float CombatInventoryItemMagic_CalculateScore_MagicItem_CombatInventoryItem(CombatController* apCombatController, MagicItem* apMagic, CombatInventoryItem::TYPE aeType);
 };
 
 // CombatInventoryItemMagic::CalculateScore
-float CombatInventoryItemMagic_141050290::CombatInventoryItemMagic_CalculateScore_CombatController_MagicItem_CombatInventoryItem_TYPE(CombatController* apCombatController, MagicItem* apMagic, CombatInventoryItem::TYPE aeType)
+float LocalCombatInventoryItemMagic::CombatInventoryItemMagic_CalculateScore_MagicItem_CombatInventoryItem(CombatController* apCombatController, MagicItem* apMagic, CombatInventoryItem::TYPE aeType)
 {
     CombatActorPointer spattacker(CombatActorLookup(CombatActorRef(apCombatController->hAttacker, apCombatController->spCachedAttacker)));
-    BGSObjectInstance_141050290 kInstance;
-    BGSObjectInstance_ctor_TESForm_TBO_InstanceData(&kInstance, (TESForm_141050290*)apMagic, 0);
-    return CombatInventoryItemMagic_CalculateScore_CombatController_MagicItem_CombatInventoryItem_TYPE_float(apCombatController, apMagic, aeType, CombatUtilities_CalculateItemMaxRange(spattacker.pActor, kInstance, 0));
+    LocalBGSObjectInstance kInstance;
+    BGSObjectInstance_ctor_TESForm(&kInstance, (LocalTESForm*)apMagic, 0);
+    return CombatInventoryItemMagic_CalculateScore_float(apCombatController, apMagic, aeType, CombatUtilities_CalculateItemMaxRange(spattacker.pActor, kInstance, 0));
 }
-}   // namespace ns_CombatInventoryItemMagic_CalculateScore_CombatController_MagicItem_CombatInventoryItem_TYPE
+}   // namespace ns_CombatInventoryItemMagic_CalculateScore_MagicItem_CombatInventoryItem
 
 // @f4 0x1410503a0
-namespace ns_CombatInventoryItemMagic_CalculateScore_CombatController_MagicItem_CombatInventoryItem_TYPE_float {
+namespace ns_CombatInventoryItemMagic_CalculateScore_float {
 // src: modding community (NiPointer<T>)
 template <class T>
 class NiPointer
@@ -4056,7 +4056,7 @@ float CombatInventoryItemMagic::CalculateScore(CombatController* apCombatControl
     }
     return fScore;
 }
-}   // namespace ns_CombatInventoryItemMagic_CalculateScore_CombatController_MagicItem_CombatInventoryItem_TYPE_float
+}   // namespace ns_CombatInventoryItemMagic_CalculateScore_float
 
 // @f4 0x1410504a0
 namespace ns_CombatInventoryItemMagic_CalculateScoreMult {
@@ -4102,11 +4102,11 @@ struct Owner { char pad00[0x10]; };
 struct RefCountedRef;
 struct LookupResult { void* value; RefCountedRef* keeper; };
 struct RefCountedRef { virtual void DeleteThis(uint32_t flags); int32_t refCount; };
-extern "C" void BGSObjectInstance_ctor_BGSObjectInstance(LookupResult* result, void* source);
+extern "C" void BGSObjectInstance_ctor(LookupResult* result, void* source);
 void* CombatInventoryItemMagic_GetMagic(Owner* self)
 {
     LookupResult result;
-    BGSObjectInstance_ctor_BGSObjectInstance(&result, (char*)self + 0x10);
+    BGSObjectInstance_ctor(&result, (char*)self + 0x10);
 
     RefCountedRef* keeper = result.keeper;
     void* value = result.value;
@@ -4304,7 +4304,7 @@ void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProc
 bool Actor_GetIsDualCasting(const Actor* actor) throw();
 unsigned Actor_GetMagicCastingSource_BGSEquipSlot(Actor* actor, void* source) throw();
 
-struct CombatInventoryItemMagic_141050540
+struct LocalCombatInventoryItemMagic
 {
     virtual void b0() {}
     virtual void b1() {}
@@ -4324,7 +4324,7 @@ struct CombatInventoryItemMagic_141050540
 
 // addr: 0x141050540
 // src: Fallout 4 PC_PDB_2019 0x141050540 (CombatInventoryItemMagic::CheckBusy)
-bool CombatInventoryItemMagic_141050540::CombatInventoryItemMagic_CheckBusy(CombatController* apCombatController) const throw()
+bool LocalCombatInventoryItemMagic::CombatInventoryItemMagic_CheckBusy(CombatController* apCombatController) const throw()
 {
     CombatHandlePtr spattacker;
     ActorLookup attackerLookup;
@@ -4531,7 +4531,7 @@ void CombatInventoryItemMagic::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) con
 
 // @f4 0x141050760
 namespace ns_CombatInventoryItemMagic_LoadGame {
-uint64_t CombatObjectT_LoadGame_BGSLoadFormBuffer();
+uint64_t CombatObjectT_LoadGame_CombatFormObject();
 uint64_t BGSObjectInstance_LoadGame_BGSLoadFormBuffer(uint64_t, uint64_t);
 uint64_t BGSLoadGameBuffer_LoadDataEndian(uint64_t, uint64_t, uint32_t, uint32_t);
 uint64_t CombatInventoryItemSlot_LoadGame(uint64_t, uint64_t);
@@ -4567,7 +4567,7 @@ public:
 void CombatInventoryItemMagic_LoadGame(uint64_t arg1, uint64_t arg2)
 {
     uint32_t outputValue1;
-    CombatObjectT_LoadGame_BGSLoadFormBuffer();
+    CombatObjectT_LoadGame_CombatFormObject();
     BGSObjectInstance_LoadGame_BGSLoadFormBuffer(arg1 + 0x10, arg2);
     BGSLoadGameBuffer_LoadDataEndian(arg2, arg1 + 0x20, 4, 4);
     CombatInventoryItemSlot_LoadGame(arg1 + 0x28, arg2);
@@ -4626,7 +4626,7 @@ uint32_t CombatInventoryItemMagic_GetEquipType(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x1410508b0
 namespace ns_CombatInventoryItemStaff_GetMagic {
-uint64_t BGSObjectInstance_ctor_BGSObjectInstance(uint64_t, uint64_t);
+uint64_t BGSObjectInstance_ctor(uint64_t, uint64_t);
 class DispatchInterface_31 {
 public:
 
@@ -4641,7 +4641,7 @@ uint64_t CombatInventoryItemStaff_GetMagic(uint64_t arg1)
     };
     LocalHelperState1 localState1;
     uint64_t result;
-    BGSObjectInstance_ctor_BGSObjectInstance(reinterpret_cast<uintptr_t>(&localState1), arg1 + 0x10);
+    BGSObjectInstance_ctor(reinterpret_cast<uintptr_t>(&localState1), arg1 + 0x10);
     const uint64_t value201 = localState1.value2;
     const uint64_t value251 = localState1.value1;
     if (!(value201 == 0)) {
@@ -4709,38 +4709,38 @@ CombatInventoryItemType GetType(const CombatInventoryItemScroll*)
 }   // namespace ns_CombatInventoryItemScroll_GetType
 
 // @f4 0x141050950
-namespace ns_lambda_8c7ba30d_ctor {
-unsigned __int64* lambda_8c7ba30d_ctor(unsigned __int64* destination, unsigned __int64 value)
+namespace ns_CombatInventoryItem_lambda_8c7ba30d_ctor {
+unsigned __int64* CombatInventoryItem_lambda_8c7ba30d_ctor(unsigned __int64* destination, unsigned __int64 value)
 {
     *destination = value;
     return destination;
 }
-}   // namespace ns_lambda_8c7ba30d_ctor
+}   // namespace ns_CombatInventoryItem_lambda_8c7ba30d_ctor
 
 // @f4 0x141050960
-namespace ns_lambda_8c7ba30d_operator_call {
+namespace ns_CombatInventoryItem_lambda_8c7ba30d_operator_call {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* target);
 
-int32_t lambda_8c7ba30d_operator_call(void** owner)
+int32_t CombatInventoryItem_lambda_8c7ba30d_operator_call(void** owner)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*owner);
     return true;
 }
-}   // namespace ns_lambda_8c7ba30d_operator_call
+}   // namespace ns_CombatInventoryItem_lambda_8c7ba30d_operator_call
 
 // @f4 0x141050990
-namespace ns_lambda_dd021312_operator_call {
+namespace ns_CombatInventoryItem_lambda_dd021312_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* target);
 
-int32_t lambda_dd021312_operator_call(void** owner)
+int32_t CombatInventoryItem_lambda_dd021312_operator_call(void** owner)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*owner);
     return true;
 }
-}   // namespace ns_lambda_dd021312_operator_call
+}   // namespace ns_CombatInventoryItem_lambda_dd021312_operator_call
 
 // @f4 0x1410509f0
-namespace ns_lambda_22098a7e_operator_call {
+namespace ns_CombatInventoryItem_lambda_22098a7e_operator_call {
 // Object whose first word keys the handle it owns.
 struct HandleOwner
 {
@@ -4751,75 +4751,75 @@ struct HandleOwner
 struct HandleEntry;
 
 // The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* BSTSingletonSDMBase_pinstanceS_2;
+extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* table, void* entry, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool lambda_22098a7e_operator_call(HandleOwner* owner, void** handle)
+bool CombatInventoryItem_lambda_22098a7e_operator_call(HandleOwner* owner, void** handle)
 {
     void* entry = *handle;
     if (entry)
     {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation((char*)BSTSingletonSDMBase_pinstanceS_2 + 0x200, entry, owner->key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
     }
     return false;
 }
-}   // namespace ns_lambda_22098a7e_operator_call
+}   // namespace ns_CombatInventoryItem_lambda_22098a7e_operator_call
 
 // @f4 0x141050a70
-namespace ns_lambda_84462304_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_CombatInventoryItem_lambda_84462304_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_84462304_operator_call(unsigned int* apValue, void** appObject)
+bool CombatInventoryItem_lambda_84462304_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_84462304_operator_call
+}   // namespace ns_CombatInventoryItem_lambda_84462304_operator_call
 
 // @f4 0x141050af0
-namespace ns_lambda_3a27307f_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_CombatInventoryItem_lambda_3a27307f_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3a27307f_operator_call(unsigned int* apValue, void** appObject)
+bool CombatInventoryItem_lambda_3a27307f_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3a27307f_operator_call
+}   // namespace ns_CombatInventoryItem_lambda_3a27307f_operator_call
 
 // @f4 0x141050b80
-namespace ns_lambda_0b068864_operator_call {
+namespace ns_CombatInventoryItem_lambda_0b068864_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_0b068864_operator_call(void*, void** handle)
+bool CombatInventoryItem_lambda_0b068864_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_0b068864_operator_call
+}   // namespace ns_CombatInventoryItem_lambda_0b068864_operator_call
 
 // @f4 0x141050ba0
-namespace ns_lambda_0b068864_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_CombatInventoryItem_lambda_0b068864_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_0b068864_helper_func_cdecl(void* apArg)
+bool CombatInventoryItem_lambda_0b068864_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_0b068864_helper_func_cdecl
+}   // namespace ns_CombatInventoryItem_lambda_0b068864_helper_func_cdecl
 
 // @f4 0x141050bf0
-namespace ns_lambda_38fb29f9_operator_call {
+namespace ns_CombatInventoryItem_lambda_38fb29f9_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -4827,26 +4827,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_38fb29f9_operator_call(void* context, ManagedObject* const& object)
+bool CombatInventoryItem_lambda_38fb29f9_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_38fb29f9_operator_call
+}   // namespace ns_CombatInventoryItem_lambda_38fb29f9_operator_call
 
 // @f4 0x141050c40
-namespace ns_lambda_38fb29f9_helper_func_cdecl {
+namespace ns_CombatInventoryItem_lambda_38fb29f9_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -4854,26 +4854,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_38fb29f9_helper_func_cdecl(ManagedObject* const& object)
+bool CombatInventoryItem_lambda_38fb29f9_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_38fb29f9_helper_func_cdecl
+}   // namespace ns_CombatInventoryItem_lambda_38fb29f9_helper_func_cdecl
 
 // @f4 0x141050cc0
-namespace ns_lambda_1954d151_operator_call {
+namespace ns_CombatInventoryItem_lambda_1954d151_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -4881,26 +4881,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_1954d151_operator_call(void* context, ManagedObject* const& object)
+bool CombatInventoryItem_lambda_1954d151_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_1954d151_operator_call
+}   // namespace ns_CombatInventoryItem_lambda_1954d151_operator_call
 
 // @f4 0x141050d10
-namespace ns_lambda_1954d151_helper_func_cdecl {
+namespace ns_CombatInventoryItem_lambda_1954d151_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -4908,28 +4908,28 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_1954d151_helper_func_cdecl(ManagedObject* const& object)
+bool CombatInventoryItem_lambda_1954d151_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_1954d151_helper_func_cdecl
+}   // namespace ns_CombatInventoryItem_lambda_1954d151_helper_func_cdecl
 
 // @f4 0x141050d90
-namespace ns_lambda_3b7719f9_operator_call {
-// src: modding community (TESForm_141050d90, formType at 0x1A)
-struct TESForm_141050d90
+namespace ns_CombatInventoryItem_lambda_3b7719f9_operator_call {
+// src: modding community (LocalTESForm, formType at 0x1A)
+struct LocalTESForm
 {
     uint64_t vtable;
     uint64_t unk08;
@@ -4939,7 +4939,7 @@ struct TESForm_141050d90
     uint8_t formType;
 };
 
-void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* array, TESForm_141050d90* const& form);
+void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* array, LocalTESForm* const& form);
 
 struct FormTypeFilter
 {
@@ -4947,7 +4947,7 @@ struct FormTypeFilter
     void** array;
 };
 
-uint32_t lambda_3b7719f9_operator_call(const FormTypeFilter* filter, TESForm_141050d90* const& form)
+uint32_t CombatInventoryItem_lambda_3b7719f9_operator_call(const FormTypeFilter* filter, LocalTESForm* const& form)
 {
     if (form->formType == *filter->formType)
     {
@@ -4955,22 +4955,22 @@ uint32_t lambda_3b7719f9_operator_call(const FormTypeFilter* filter, TESForm_141
     }
     return 1;
 }
-}   // namespace ns_lambda_3b7719f9_operator_call
+}   // namespace ns_CombatInventoryItem_lambda_3b7719f9_operator_call
 
 // @f4 0x141050dd0
-namespace ns_lambda_574c384f_operator_call {
+namespace ns_CombatInventoryItem_lambda_574c384f_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
-int lambda_574c384f_operator_call(void* apArg1)
+int CombatInventoryItem_lambda_574c384f_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
     return 1;
 }
-}   // namespace ns_lambda_574c384f_operator_call
+}   // namespace ns_CombatInventoryItem_lambda_574c384f_operator_call
 
 // @f4 0x141050e60
-namespace ns_lambda_e60a71fa_operator_call {
+namespace ns_CombatInventoryItem_lambda_e60a71fa_operator_call {
 struct Form
 {
     uint64_t unk00;
@@ -5000,11 +5000,11 @@ struct Functor
     }
 };
 
-uint32_t lambda_e60a71fa_operator_call(Functor* self, Form** form)
+uint32_t CombatInventoryItem_lambda_e60a71fa_operator_call(Functor* self, Form** form)
 {
     return (*self)(form);
 }
-}   // namespace ns_lambda_e60a71fa_operator_call
+}   // namespace ns_CombatInventoryItem_lambda_e60a71fa_operator_call
 
 // @f4 0x141050ee0
 namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_60978a96 {
@@ -5108,16 +5108,16 @@ struct Registrant {
     void* vtable;
 };
 
-extern char AutoRegisterFactory_vftable_298;
+extern char AutoRegisterFactory_vftable_CombatInventoryItemGrenade;
 extern char AutoRegisterCombatObject_CombatInventoryItemGrenade_vftable;
 extern unsigned int CombatInventoryItemGrenade_GetClassType_uiclassType;
 extern unsigned int CombatInventoryItemGrenade_GetClassType_local_static_guard;
 
 unsigned int CombatObjectBase_GenerateClassType(const char* name);
-Holder* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* result, unsigned int key, int flag);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(Manager* manager);
+Holder* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(unsigned int* result, unsigned int key, int flag);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(Manager* manager);
 
 // Registers the object with the factory manager, retrying until it is accepted.
 Registrant* AutoRegisterCombatObject_CombatInventoryItemGrenade_ctor(Registrant* object)
@@ -5131,12 +5131,12 @@ Registrant* AutoRegisterCombatObject_CombatInventoryItemGrenade_ctor(Registrant*
     unsigned int key = id;
     char extra;
     Registrant* target = object;
-    object->vtable = &AutoRegisterFactory_vftable_298;
-    Manager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&handle, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemGrenade;
+    Manager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&handle, id, 0);
     id = handle;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, id, &key, &target, &extra)) {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, id, &key, &target, &extra)) {
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
     object->vtable = &AutoRegisterCombatObject_CombatInventoryItemGrenade_vftable;
     return object;
@@ -5159,16 +5159,16 @@ struct Registrant {
     void* vtable;
 };
 
-extern char AutoRegisterFactory_vftable_296;
+extern char AutoRegisterFactory_vftable_CombatInventoryItemMelee;
 extern char AutoRegisterCombatObject_CombatInventoryItemMelee_vftable;
 extern unsigned int CombatInventoryItemMelee_GetClassType_uiclassType;
 extern unsigned int CombatInventoryItemMelee_GetClassType_local_static_guard;
 
 unsigned int CombatObjectBase_GenerateClassType(const char* name);
-Holder* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* result, unsigned int key, int flag);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(Manager* manager);
+Holder* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(unsigned int* result, unsigned int key, int flag);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(Manager* manager);
 
 // Registers the object with the factory manager, retrying until it is accepted.
 Registrant* AutoRegisterCombatObject_CombatInventoryItemMelee_ctor(Registrant* object)
@@ -5182,12 +5182,12 @@ Registrant* AutoRegisterCombatObject_CombatInventoryItemMelee_ctor(Registrant* o
     unsigned int key = id;
     char extra;
     Registrant* target = object;
-    object->vtable = &AutoRegisterFactory_vftable_296;
-    Manager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&handle, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemMelee;
+    Manager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&handle, id, 0);
     id = handle;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, id, &key, &target, &extra)) {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, id, &key, &target, &extra)) {
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
     object->vtable = &AutoRegisterCombatObject_CombatInventoryItemMelee_vftable;
     return object;
@@ -5210,16 +5210,16 @@ struct Registrant {
     void* vtable;
 };
 
-extern char AutoRegisterFactory_vftable_301;
+extern char AutoRegisterFactory_vftable_CombatInventoryItemOneHandedBlock;
 extern char AutoRegisterCombatObject_CombatInventoryItemOneHandedBlock_vftable;
 extern unsigned int CombatInventoryItemOneHandedBlock_GetClassType_uiclassType;
 extern unsigned int CombatInventoryItemOneHandedBlock_GetClassType_local_static_guard;
 
 unsigned int CombatObjectBase_GenerateClassType(const char* name);
-Holder* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* result, unsigned int key, int flag);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(Manager* manager);
+Holder* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(unsigned int* result, unsigned int key, int flag);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(Manager* manager);
 
 // Registers the object with the factory manager, retrying until it is accepted.
 Registrant* AutoRegisterCombatObject_CombatInventoryItemOneHandedBlock_ctor(Registrant* object)
@@ -5233,12 +5233,12 @@ Registrant* AutoRegisterCombatObject_CombatInventoryItemOneHandedBlock_ctor(Regi
     unsigned int key = id;
     char extra;
     Registrant* target = object;
-    object->vtable = &AutoRegisterFactory_vftable_301;
-    Manager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&handle, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemOneHandedBlock;
+    Manager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&handle, id, 0);
     id = handle;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, id, &key, &target, &extra)) {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, id, &key, &target, &extra)) {
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
     object->vtable = &AutoRegisterCombatObject_CombatInventoryItemOneHandedBlock_vftable;
     return object;
@@ -5261,16 +5261,16 @@ struct Registrant {
     void* vtable;
 };
 
-extern char AutoRegisterFactory_vftable_297;
+extern char AutoRegisterFactory_vftable_CombatInventoryItemRanged;
 extern char AutoRegisterCombatObject_CombatInventoryItemRanged_vftable;
 extern unsigned int CombatInventoryItemRanged_GetClassType_uiclassType;
 extern unsigned int CombatInventoryItemRanged_GetClassType_local_static_guard;
 
 unsigned int CombatObjectBase_GenerateClassType(const char* name);
-Holder* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* result, unsigned int key, int flag);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(Manager* manager);
+Holder* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(unsigned int* result, unsigned int key, int flag);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(Manager* manager);
 
 // Registers the object with the factory manager, retrying until it is accepted.
 Registrant* AutoRegisterCombatObject_CombatInventoryItemRanged_ctor(Registrant* object)
@@ -5284,12 +5284,12 @@ Registrant* AutoRegisterCombatObject_CombatInventoryItemRanged_ctor(Registrant* 
     unsigned int key = id;
     char extra;
     Registrant* target = object;
-    object->vtable = &AutoRegisterFactory_vftable_297;
-    Manager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&handle, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemRanged;
+    Manager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&handle, id, 0);
     id = handle;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, id, &key, &target, &extra)) {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, id, &key, &target, &extra)) {
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
     object->vtable = &AutoRegisterCombatObject_CombatInventoryItemRanged_vftable;
     return object;
@@ -5312,16 +5312,16 @@ struct Registrant {
     void* vtable;
 };
 
-extern char AutoRegisterFactory_vftable_300;
+extern char AutoRegisterFactory_vftable_CombatInventoryItemShield;
 extern char AutoRegisterCombatObject_CombatInventoryItemShield_vftable;
 extern unsigned int CombatInventoryItemShield_GetClassType_uiclassType;
 extern unsigned int CombatInventoryItemShield_GetClassType_local_static_guard;
 
 unsigned int CombatObjectBase_GenerateClassType(const char* name);
-Holder* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* result, unsigned int key, int flag);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(Manager* manager);
+Holder* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(unsigned int* result, unsigned int key, int flag);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(Manager* manager);
 
 // Registers the object with the factory manager, retrying until it is accepted.
 Registrant* AutoRegisterCombatObject_CombatInventoryItemShield_ctor(Registrant* object)
@@ -5335,12 +5335,12 @@ Registrant* AutoRegisterCombatObject_CombatInventoryItemShield_ctor(Registrant* 
     unsigned int key = id;
     char extra;
     Registrant* target = object;
-    object->vtable = &AutoRegisterFactory_vftable_300;
-    Manager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&handle, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemShield;
+    Manager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&handle, id, 0);
     id = handle;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, id, &key, &target, &extra)) {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, id, &key, &target, &extra)) {
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
     object->vtable = &AutoRegisterCombatObject_CombatInventoryItemShield_vftable;
     return object;
@@ -5363,16 +5363,16 @@ struct Registrant {
     void* vtable;
 };
 
-extern char AutoRegisterFactory_vftable_299;
+extern char AutoRegisterFactory_vftable_CombatInventoryItemThrown;
 extern char AutoRegisterCombatObject_CombatInventoryItemThrown_vftable;
 extern unsigned int CombatInventoryItemThrown_GetClassType_uiclassType;
 extern unsigned int CombatInventoryItemThrown_GetClassType_local_static_guard;
 
 unsigned int CombatObjectBase_GenerateClassType(const char* name);
-Holder* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* result, unsigned int key, int flag);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(Manager* manager);
+Holder* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(unsigned int* result, unsigned int key, int flag);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(Manager* manager);
 
 // Registers the object with the factory manager, retrying until it is accepted.
 Registrant* AutoRegisterCombatObject_CombatInventoryItemThrown_ctor(Registrant* object)
@@ -5386,12 +5386,12 @@ Registrant* AutoRegisterCombatObject_CombatInventoryItemThrown_ctor(Registrant* 
     unsigned int key = id;
     char extra;
     Registrant* target = object;
-    object->vtable = &AutoRegisterFactory_vftable_299;
-    Manager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&handle, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemThrown;
+    Manager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&handle, id, 0);
     id = handle;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, id, &key, &target, &extra)) {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, id, &key, &target, &extra)) {
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
     object->vtable = &AutoRegisterCombatObject_CombatInventoryItemThrown_vftable;
     return object;
@@ -5414,16 +5414,16 @@ struct Registrant {
     void* vtable;
 };
 
-extern char AutoRegisterFactory_vftable_302;
+extern char AutoRegisterFactory_vftable_CombatInventoryItemTorch;
 extern char AutoRegisterCombatObject_CombatInventoryItemTorch_vftable;
 extern unsigned int CombatInventoryItemTorch_GetClassType_uiclassType;
 extern unsigned int CombatInventoryItemTorch_GetClassType_local_static_guard;
 
 unsigned int CombatObjectBase_GenerateClassType(const char* name);
-Holder* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* result, unsigned int key, int flag);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(Manager* manager);
+Holder* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(unsigned int* result, unsigned int key, int flag);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(Manager* manager);
 
 // Registers the object with the factory manager, retrying until it is accepted.
 Registrant* AutoRegisterCombatObject_CombatInventoryItemTorch_ctor(Registrant* object)
@@ -5437,12 +5437,12 @@ Registrant* AutoRegisterCombatObject_CombatInventoryItemTorch_ctor(Registrant* o
     unsigned int key = id;
     char extra;
     Registrant* target = object;
-    object->vtable = &AutoRegisterFactory_vftable_302;
-    Manager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&handle, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemTorch;
+    Manager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&handle, id, 0);
     id = handle;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, id, &key, &target, &extra)) {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, id, &key, &target, &extra)) {
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
     object->vtable = &AutoRegisterCombatObject_CombatInventoryItemTorch_vftable;
     return object;
@@ -5450,7 +5450,7 @@ Registrant* AutoRegisterCombatObject_CombatInventoryItemTorch_ctor(Registrant* o
 }   // namespace ns_AutoRegisterCombatObject_CombatInventoryItemTorch_ctor
 
 // @f4 0x1410516c0
-namespace ns_AutoRegisterCreator_ctor_CombatInventoryItem {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemGrenade {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatInventoryItemGrenade;
@@ -5473,7 +5473,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -5483,7 +5483,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -5498,7 +5498,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -5517,10 +5517,10 @@ AutoRegisterCreator<CombatInventoryItemGrenade, BSTCreateFactoryManager<uint32_t
     : AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemGrenade, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItem
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemGrenade
 
 // @f4 0x141051710
-namespace ns_AutoRegisterCreator_ctor_CombatInventoryItem_2 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemMelee {
 class CombatObjectBase;
 class CombatInventoryItemMelee;
 
@@ -5545,7 +5545,7 @@ public:
 
 typedef BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512> CombatFactory;
 
-CombatFactory* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+CombatFactory* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // src: RTTI
 template <class Creator, class Factory>
@@ -5556,14 +5556,14 @@ public:
     AutoRegisterFactory(const uint32_t& id)
     {
         AutoRegisterFactory* self = this;
-        BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(&BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators, id, &self);
+        BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(&BSTSingletonImplicit_QInstance_CombatObjectBase()->creators, id, &self);
     }
     virtual ~AutoRegisterFactory() {}
 };
 
 typedef AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMelee, CombatObjectBase>, CombatFactory> MeleeRegisterFactory;
 
-void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(CreatorMap* creators, const uint32_t& id, MeleeRegisterFactory** creator);
+void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(CreatorMap* creators, const uint32_t& id, MeleeRegisterFactory** creator);
 
 // src: RTTI
 template <class Derived, class Factory>
@@ -5580,10 +5580,10 @@ AutoRegisterCreator<CombatInventoryItemMelee, CombatFactory>::AutoRegisterCreato
     MeleeRegisterFactory(id)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItem_2
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemMelee
 
 // @f4 0x141051760
-namespace ns_AutoRegisterCreator_ctor_CombatInventoryItem_3 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemOneHandedBlock {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatInventoryItemOneHandedBlock;
@@ -5606,7 +5606,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -5616,7 +5616,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -5631,7 +5631,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -5650,14 +5650,14 @@ AutoRegisterCreator<CombatInventoryItemOneHandedBlock, BSTCreateFactoryManager<u
     : AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemOneHandedBlock, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItem_3
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemOneHandedBlock
 
 // @f4 0x1410517b0
-namespace ns_AutoRegisterCreator_ctor_CombatInventoryItem_4 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemRanged {
 // vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
-extern const void* const AutoRegisterFactory_vftable_297[];
-extern const void* const AutoRegisterCreator_vftable_204[];
+extern const void* const AutoRegisterFactory_vftable_CombatInventoryItemRanged[];
+extern const void* const AutoRegisterCreator_vftable_CombatInventoryItemRanged[];
 
 struct FixedString {
     const char* data;
@@ -5668,30 +5668,30 @@ struct FactoryManager {
     char factories[1];   // 08 (map name -> creator)
 };
 // BSTCreateFactoryManager singleton.
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 // Register a creator under a name.
-void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(void* factories, const FixedString& name, void* const& creator);
+void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(void* factories, const FixedString& name, void* const& creator);
 
 // Stand-in for AutoRegisterCreator<ZeroPitchHandler, ...>.
-struct AutoRegisterCreator1410517b0 {
+struct LocalAutoRegisterCreator {
     const void* const* vftable;
 
-    AutoRegisterCreator1410517b0* AutoRegisterCreator_ctor_CombatInventoryItem(const FixedString& name);
+    LocalAutoRegisterCreator* AutoRegisterCreator_ctor_CombatInventoryItemRanged(const FixedString& name);
 };
 
 // src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-AutoRegisterCreator1410517b0* AutoRegisterCreator1410517b0::AutoRegisterCreator_ctor_CombatInventoryItem(const FixedString& name)
+LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_CombatInventoryItemRanged(const FixedString& name)
 {
-    vftable = AutoRegisterFactory_vftable_297;
+    vftable = AutoRegisterFactory_vftable_CombatInventoryItemRanged;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->factories, name, self);
-    vftable = AutoRegisterCreator_vftable_204;
+    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(BSTSingletonImplicit_QInstance_CombatObjectBase()->factories, name, self);
+    vftable = AutoRegisterCreator_vftable_CombatInventoryItemRanged;
     return this;
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItem_4
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemRanged
 
 // @f4 0x141051800
-namespace ns_AutoRegisterCreator_ctor_CombatInventoryItem_5 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemShield {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatInventoryItemShield;
@@ -5714,7 +5714,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -5724,7 +5724,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -5739,7 +5739,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -5758,32 +5758,32 @@ AutoRegisterCreator<CombatInventoryItemShield, BSTCreateFactoryManager<uint32_t,
     : AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemShield, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItem_5
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemShield
 
 // @f4 0x141051850
-namespace ns_AutoRegisterCreator_ctor_CombatInventoryItem_6 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemThrown {
 // vtables of AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemThrown, CombatObjectBase>, ...> and
 // AutoRegisterCreator<CombatInventoryItemThrown, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>
-extern const void* const AutoRegisterFactory_vftable_299;
-extern const void* const AutoRegisterCreator_vftable_205;
+extern const void* const AutoRegisterFactory_vftable_CombatInventoryItemThrown;
+extern const void* const AutoRegisterCreator_vftable_CombatInventoryItemThrown;
 
-void* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(void* creators, const unsigned int& key, const void* const* creator);
+void* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(void* creators, const unsigned int& key, const void* const* creator);
 
 // src: RTTI AutoRegisterCreator<CombatInventoryItemThrown, BSTCreateFactoryManager<...>> (constructor): registers
 // the creator under its key with the combat object factory manager.
 const void** AutoRegisterCreator_CombatInventoryItemThrown(const void** creator, const unsigned int& key)
 {
-    *creator = &AutoRegisterFactory_vftable_299;
+    *creator = &AutoRegisterFactory_vftable_CombatInventoryItemThrown;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(static_cast<char*>(BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()) + 8, key, &self);
-    *creator = &AutoRegisterCreator_vftable_205;
+    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(static_cast<char*>(BSTSingletonImplicit_QInstance_CombatObjectBase()) + 8, key, &self);
+    *creator = &AutoRegisterCreator_vftable_CombatInventoryItemThrown;
     return creator;
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItem_6
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemThrown
 
 // @f4 0x1410518a0
-namespace ns_AutoRegisterCreator_ctor_CombatInventoryItem_7 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemTorch {
 class CombatObjectBase;
 class CombatInventoryItemTorch;
 
@@ -5797,10 +5797,10 @@ public:
     class FactoryMap
     {
     public:
-        void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(const Key& key, void* const& factory);
+        void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(const Key& key, void* const& factory);
     };
 
-    static BSTCreateFactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+    static BSTCreateFactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
     void* dispatchTable;
     FactoryMap factories;
@@ -5814,7 +5814,7 @@ public:
 
     AutoRegisterFactory(const uint32_t& key)
     {
-        Manager::BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->factories.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, this);
+        Manager::BSTSingletonImplicit_QInstance_CombatObjectBase()->factories.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, this);
     }
 };
 
@@ -5830,22 +5830,22 @@ public:
     {
     }
 
-    AutoRegisterCreator* AutoRegisterCreator_ctor_CombatInventoryItem_2(const uint32_t& key);
+    AutoRegisterCreator* AutoRegisterCreator_ctor_CombatInventoryItemTorch(const uint32_t& key);
 };
 
 typedef AutoRegisterCreator<CombatInventoryItemTorch,
     BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512> > TorchCreator;
 
 template <>
-TorchCreator* TorchCreator::AutoRegisterCreator_ctor_CombatInventoryItem_2(const uint32_t& key)
+TorchCreator* TorchCreator::AutoRegisterCreator_ctor_CombatInventoryItemTorch(const uint32_t& key)
 {
     this->AutoRegisterCreator::AutoRegisterCreator(key);
     return this;
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItem_7
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemTorch
 
 // @f4 0x1410518f0
-namespace ns_AutoRegisterFactory_ctor_CombatInventoryItem {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemGrenade {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatInventoryItemGrenade;
@@ -5868,7 +5868,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -5878,7 +5878,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -5892,12 +5892,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemGrenade, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItem
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemGrenade
 
 // @f4 0x141051940
-namespace ns_AutoRegisterFactory_ctor_CombatInventoryItem_2 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemMelee {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatInventoryItemMelee;
@@ -5920,7 +5920,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -5930,7 +5930,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -5944,12 +5944,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMelee, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItem_2
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemMelee
 
 // @f4 0x141051990
-namespace ns_AutoRegisterFactory_ctor_CombatInventoryItem_3 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemOneHandedBlock {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatInventoryItemOneHandedBlock;
@@ -5972,7 +5972,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -5982,7 +5982,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -5996,12 +5996,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemOneHandedBlock, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItem_3
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemOneHandedBlock
 
 // @f4 0x1410519e0
-namespace ns_AutoRegisterFactory_ctor_CombatInventoryItem_4 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemRanged {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatInventoryItemRanged;
@@ -6024,7 +6024,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -6034,7 +6034,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -6048,12 +6048,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemRanged, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItem_4
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemRanged
 
 // @f4 0x141051a30
-namespace ns_AutoRegisterFactory_ctor_CombatInventoryItem_5 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemShield {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatInventoryItemShield;
@@ -6076,7 +6076,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -6086,7 +6086,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -6100,12 +6100,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemShield, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItem_5
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemShield
 
 // @f4 0x141051a80
-namespace ns_AutoRegisterFactory_ctor_CombatInventoryItem_6 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemThrown {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatInventoryItemThrown;
@@ -6128,7 +6128,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -6138,7 +6138,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -6152,12 +6152,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemThrown, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItem_6
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemThrown
 
 // @f4 0x141051ad0
-namespace ns_AutoRegisterFactory_ctor_CombatInventoryItem_7 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemTorch {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatInventoryItemTorch;
@@ -6180,7 +6180,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -6190,7 +6190,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -6204,34 +6204,34 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemTorch, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItem_7
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemTorch
 
 // @f4 0x141051bf0
-namespace ns_CombatInventoryItem_ctor_void {
-uint64_t BGSObjectInstance_ctor_TESForm_TBO_InstanceData(uint64_t, uint32_t, uint32_t);
+namespace ns_CombatInventoryItem_ctor_2 {
+uint64_t BGSObjectInstance_ctor_TESForm(uint64_t, uint32_t, uint32_t);
 
 extern unsigned char NiRefObject_vftable[];
 extern volatile long NiRefObject_ms_uiObjects;
 extern unsigned char CombatInventoryItem_vftable[];
 
-uint64_t CombatInventoryItem_ctor_void(uint64_t arg1)
+uint64_t CombatInventoryItem_ctor_2(uint64_t arg1)
 {
     *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(NiRefObject_vftable);
     *reinterpret_cast<uint32_t*>(arg1 + 0x8) = 0;
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
     *reinterpret_cast<uint64_t*>((arg1 + 16) - 0x10) = reinterpret_cast<uintptr_t>(CombatInventoryItem_vftable);
-    BGSObjectInstance_ctor_TESForm_TBO_InstanceData((arg1 + 16), 0, 0);
+    BGSObjectInstance_ctor_TESForm((arg1 + 16), 0, 0);
     *reinterpret_cast<uint32_t*>(arg1 + 0x24) = 0;
     *reinterpret_cast<uint64_t*>(arg1 + 0x28) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint32_t*>(arg1 + 0x30) = 0;
     return arg1;
 }
-}   // namespace ns_CombatInventoryItem_ctor_void
+}   // namespace ns_CombatInventoryItem_ctor_2
 
 // @f4 0x141051c50
-namespace ns_CombatInventoryItemComposite_ctor_CombatInventoryItemComposite {
+namespace ns_CombatInventoryItemComposite_ctor {
 struct Object
 {
 	void** pVtable;
@@ -6245,20 +6245,20 @@ struct Source
 	unsigned __int64 u38;
 };
 
-void CombatInventoryItem_ctor_CombatInventoryItem(Object* apThis, Source* apOther);
+void CombatInventoryItem_ctor(Object* apThis, Source* apOther);
 extern void* CombatInventoryItemComposite_vftable[];
 
-Object* CombatInventoryItemComposite_ctor_CombatInventoryItemComposite(Object* apThis, Source* apOther)
+Object* CombatInventoryItemComposite_ctor(Object* apThis, Source* apOther)
 {
-	CombatInventoryItem_ctor_CombatInventoryItem(apThis, apOther);
+	CombatInventoryItem_ctor(apThis, apOther);
 	apThis->pVtable = CombatInventoryItemComposite_vftable;
 	apThis->u38 = apOther->u38;
 	return apThis;
 }
-}   // namespace ns_CombatInventoryItemComposite_ctor_CombatInventoryItemComposite
+}   // namespace ns_CombatInventoryItemComposite_ctor
 
 // @f4 0x141051c90
-namespace ns_CombatInventoryItemComposite_ctor_BGSObjectInstance_TESForm_float {
+namespace ns_CombatInventoryItemComposite_ctor_BGSObjectInstance {
 struct Object;
 
 struct Object
@@ -6281,15 +6281,15 @@ extern int NiRefObject_ms_uiObjects;
 extern unsigned char NiRefObject_vftable[];
 extern unsigned char CombatInventoryItem_vftable[];
 extern unsigned char CombatInventoryItemComposite_vftable[];
-void BGSObjectInstance_ctor_BGSObjectInstance(void*, void*, void*);
+void BGSObjectInstance_ctor(void*, void*, void*);
 
-void* CombatInventoryItemComposite_ctor_BGSObjectInstance_TESForm_float(Object* apArg1, void* apArg2, void* apArg3, float apArg4)
+void* CombatInventoryItemComposite_ctor_BGSObjectInstance(Object* apArg1, void* apArg2, void* apArg3, float apArg4)
 {
     apArg1->m0 = NiRefObject_vftable;
     apArg1->m8 = 0;
     _InterlockedIncrement((long*)&NiRefObject_ms_uiObjects);
     apArg1->m0 = CombatInventoryItem_vftable;
-    BGSObjectInstance_ctor_BGSObjectInstance(&apArg1->m10, apArg2, apArg3);
+    BGSObjectInstance_ctor(&apArg1->m10, apArg2, apArg3);
     apArg1->m20 = apArg4;
     (&apArg1->m24)[0] = 0;
     apArg1->m28 = 0;
@@ -6298,15 +6298,15 @@ void* CombatInventoryItemComposite_ctor_BGSObjectInstance_TESForm_float(Object* 
     apArg1->m38 = apArg3;
     return apArg1;
 }
-}   // namespace ns_CombatInventoryItemComposite_ctor_BGSObjectInstance_TESForm_float
+}   // namespace ns_CombatInventoryItemComposite_ctor_BGSObjectInstance
 
 // @f4 0x141051d10
-namespace ns_CombatInventoryItemComposite_ctor_void {
+namespace ns_CombatInventoryItemComposite_ctor_2 {
 // Object instance counter shared by the engine's reference-counted objects.
 extern "C" volatile long NiRefObject_ms_uiObjects;
 
 // Constructs the reference-holding subobject embedded at +0x10.
-extern "C" void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* self, void* first, void* second);
+extern "C" void BGSObjectInstance_ctor_TESForm(void* self, void* first, void* second);
 
 // Reference-counted root of the hierarchy.  // src: RTTI (??_7NiRefObject@@6B@)
 struct NiRefObject {
@@ -6327,7 +6327,7 @@ struct RefHolder {
 };
 inline RefHolder::RefHolder()
 {
-    BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0);
+    BGSObjectInstance_ctor_TESForm(this, 0, 0);
 }
 
 // Base inventory item.  // src: RTTI (??_7CombatInventoryItem@@6B@)
@@ -6355,10 +6355,10 @@ struct CombatInventoryItemComposite : CombatInventoryItem, ExtraFields {
 };
 
 CombatInventoryItemComposite::CombatInventoryItemComposite() : flags(0) {}
-}   // namespace ns_CombatInventoryItemComposite_ctor_void
+}   // namespace ns_CombatInventoryItemComposite_ctor_2
 
 // @f4 0x141051d70
-namespace ns_CombatInventoryItemGrenade_ctor_CombatInventoryItemGrenade {
+namespace ns_CombatInventoryItemGrenade_ctor {
 struct Object;
 struct Arg1;
 
@@ -6382,11 +6382,11 @@ struct Arg1
 extern void* CombatInventoryItemComposite_vftable[];
 extern void* CombatInventoryItemRanged_vftable[];
 extern void* CombatInventoryItemGrenade_vftable[];
-void CombatInventoryItem_ctor_CombatInventoryItem();
+void CombatInventoryItem_ctor();
 
-Object* CombatInventoryItemGrenade_ctor_CombatInventoryItemGrenade(Object* apThis, Arg1* apArg1)
+Object* CombatInventoryItemGrenade_ctor(Object* apThis, Arg1* apArg1)
 {
-	CombatInventoryItem_ctor_CombatInventoryItem();
+	CombatInventoryItem_ctor();
 	apThis->pVtable = CombatInventoryItemComposite_vftable;
 	apThis->u38 = apArg1->u38;
 	apThis->pVtable = CombatInventoryItemRanged_vftable;
@@ -6395,10 +6395,10 @@ Object* CombatInventoryItemGrenade_ctor_CombatInventoryItemGrenade(Object* apThi
 	apThis->pVtable = CombatInventoryItemGrenade_vftable;
 	return apThis;
 }
-}   // namespace ns_CombatInventoryItemGrenade_ctor_CombatInventoryItemGrenade
+}   // namespace ns_CombatInventoryItemGrenade_ctor
 
 // @f4 0x141051dd0
-namespace ns_CombatInventoryItemGrenade_ctor_void {
+namespace ns_CombatInventoryItemGrenade_ctor_2 {
 // Live NiRefObject count.
 extern long NiRefObject_ms_uiObjects;
 
@@ -6408,8 +6408,8 @@ class TBO_InstanceData;
 // A form plus its instance data; the instance data is reference counted.
 struct ObjectInstance
 {
-    ObjectInstance(TESForm* form, TBO_InstanceData* data) { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(form, data); }
-    void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(TESForm* form, TBO_InstanceData* data);
+    ObjectInstance(TESForm* form, TBO_InstanceData* data) { BGSObjectInstance_ctor_TESForm(form, data); }
+    void BGSObjectInstance_ctor_TESForm(TESForm* form, TBO_InstanceData* data);
 
     TESForm* object;
     TBO_InstanceData* instanceData;
@@ -6512,10 +6512,10 @@ public:
 CombatInventoryItemGrenade::CombatInventoryItemGrenade()
 {
 }
-}   // namespace ns_CombatInventoryItemGrenade_ctor_void
+}   // namespace ns_CombatInventoryItemGrenade_ctor_2
 
 // @f4 0x141051e40
-namespace ns_CombatInventoryItemMelee_ctor_CombatInventoryItemMelee {
+namespace ns_CombatInventoryItemMelee_ctor {
 struct Object
 {
 	void** pVtable;
@@ -6529,20 +6529,20 @@ struct Source
 	unsigned int u38;
 };
 
-void CombatInventoryItem_ctor_CombatInventoryItem(Object* apThis, Source* apOther);
+void CombatInventoryItem_ctor(Object* apThis, Source* apOther);
 extern void* CombatInventoryItemMelee_vftable[];
 
-Object* CombatInventoryItemMelee_ctor_CombatInventoryItemMelee(Object* apThis, Source* apOther)
+Object* CombatInventoryItemMelee_ctor(Object* apThis, Source* apOther)
 {
-	CombatInventoryItem_ctor_CombatInventoryItem(apThis, apOther);
+	CombatInventoryItem_ctor(apThis, apOther);
 	apThis->pVtable = CombatInventoryItemMelee_vftable;
 	apThis->u38 = apOther->u38;
 	return apThis;
 }
-}   // namespace ns_CombatInventoryItemMelee_ctor_CombatInventoryItemMelee
+}   // namespace ns_CombatInventoryItemMelee_ctor
 
 // @f4 0x141051e80
-namespace ns_CombatInventoryItemMelee_ctor_void {
+namespace ns_CombatInventoryItemMelee_ctor_2 {
 // CombatInventoryItemMelee default constructor (src: RTTI)
 
 extern long NiRefObject_ms_uiObjects;  // live NiRefObject count
@@ -6551,7 +6551,7 @@ class NiRefObject;
 class TESObjectREFR;
 
 // Sets up the owner/caster reference pair at the start of a combat inventory item.
-void* BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* a_pair, TESObjectREFR* a_owner, NiRefObject* a_caster) throw();
+void* BGSObjectInstance_ctor_TESForm(void* a_pair, TESObjectREFR* a_owner, NiRefObject* a_caster) throw();
 
 class NiRefObject
 {
@@ -6564,7 +6564,7 @@ public:
 
 struct CombatItemOwner
 {
-    CombatItemOwner() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0); }
+    CombatItemOwner() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 
     TESObjectREFR* owner;  // 00
     NiRefObject* caster;   // 08
@@ -6601,10 +6601,10 @@ public:
 CombatInventoryItemMelee::CombatInventoryItemMelee()
 {
 }
-}   // namespace ns_CombatInventoryItemMelee_ctor_void
+}   // namespace ns_CombatInventoryItemMelee_ctor_2
 
 // @f4 0x141051ee0
-namespace ns_CombatInventoryItemOneHandedBlock_ctor_CombatInventoryItemOneHandedBlock {
+namespace ns_CombatInventoryItemOneHandedBlock_ctor {
 struct Object;
 struct Arg1;
 
@@ -6623,20 +6623,20 @@ struct Arg1
 
 extern void* CombatInventoryItemShield_vftable[];
 extern void* CombatInventoryItemOneHandedBlock_vftable[];
-void CombatInventoryItem_ctor_CombatInventoryItem();
+void CombatInventoryItem_ctor();
 
-Object* CombatInventoryItemOneHandedBlock_ctor_CombatInventoryItemOneHandedBlock(Object* apThis, Arg1* apArg1)
+Object* CombatInventoryItemOneHandedBlock_ctor(Object* apThis, Arg1* apArg1)
 {
-	CombatInventoryItem_ctor_CombatInventoryItem();
+	CombatInventoryItem_ctor();
 	apThis->pVtable = CombatInventoryItemShield_vftable;
 	apThis->u38 = apArg1->u38;
 	apThis->pVtable = CombatInventoryItemOneHandedBlock_vftable;
 	return apThis;
 }
-}   // namespace ns_CombatInventoryItemOneHandedBlock_ctor_CombatInventoryItemOneHandedBlock
+}   // namespace ns_CombatInventoryItemOneHandedBlock_ctor
 
 // @f4 0x141051f20
-namespace ns_CombatInventoryItemOneHandedBlock_ctor_void {
+namespace ns_CombatInventoryItemOneHandedBlock_ctor_2 {
 // CombatInventoryItemOneHandedBlock default constructor (src: RTTI)
 
 extern long NiRefObject_ms_uiObjects;  // live NiRefObject count
@@ -6645,7 +6645,7 @@ class NiRefObject;
 class TESObjectREFR;
 
 // Sets up the owner/caster reference pair at the start of a combat inventory item.
-void* BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* a_pair, TESObjectREFR* a_owner, NiRefObject* a_caster) throw();
+void* BGSObjectInstance_ctor_TESForm(void* a_pair, TESObjectREFR* a_owner, NiRefObject* a_caster) throw();
 
 class NiRefObject
 {
@@ -6658,7 +6658,7 @@ public:
 
 struct CombatItemOwner
 {
-    CombatItemOwner() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0); }
+    CombatItemOwner() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 
     TESObjectREFR* owner;  // 00
     NiRefObject* caster;   // 08
@@ -6695,10 +6695,10 @@ public:
 CombatInventoryItemOneHandedBlock::CombatInventoryItemOneHandedBlock()
 {
 }
-}   // namespace ns_CombatInventoryItemOneHandedBlock_ctor_void
+}   // namespace ns_CombatInventoryItemOneHandedBlock_ctor_2
 
 // @f4 0x141051f80
-namespace ns_CombatInventoryItemRanged_ctor_CombatInventoryItemRanged {
+namespace ns_CombatInventoryItemRanged_ctor {
 struct Object;
 struct Arg1;
 
@@ -6721,11 +6721,11 @@ struct Arg1
 
 extern void* CombatInventoryItemComposite_vftable[];
 extern void* CombatInventoryItemRanged_vftable[];
-void CombatInventoryItem_ctor_CombatInventoryItem();
+void CombatInventoryItem_ctor();
 
-Object* CombatInventoryItemRanged_ctor_CombatInventoryItemRanged(Object* apThis, Arg1* apArg1)
+Object* CombatInventoryItemRanged_ctor(Object* apThis, Arg1* apArg1)
 {
-	CombatInventoryItem_ctor_CombatInventoryItem();
+	CombatInventoryItem_ctor();
 	apThis->pVtable = CombatInventoryItemComposite_vftable;
 	apThis->u38 = apArg1->u38;
 	apThis->pVtable = CombatInventoryItemRanged_vftable;
@@ -6733,15 +6733,15 @@ Object* CombatInventoryItemRanged_ctor_CombatInventoryItemRanged(Object* apThis,
 	apThis->u48 = apArg1->u48;
 	return apThis;
 }
-}   // namespace ns_CombatInventoryItemRanged_ctor_CombatInventoryItemRanged
+}   // namespace ns_CombatInventoryItemRanged_ctor
 
 // @f4 0x141051fd0
-namespace ns_CombatInventoryItemRanged_ctor_void {
+namespace ns_CombatInventoryItemRanged_ctor_2 {
 extern "C" uint8_t NiRefObject_vftable[];
 extern "C" uint8_t CombatInventoryItem_vftable[];
 extern "C" uint8_t CombatInventoryItemRanged_vftable[];
 extern "C" volatile long NiRefObject_ms_uiObjects;
-extern "C" void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* self, uint32_t a, uint32_t b);
+extern "C" void BGSObjectInstance_ctor_TESForm(void* self, uint32_t a, uint32_t b);
 
 struct Cls {
     void* vtable;
@@ -6756,13 +6756,13 @@ struct Cls {
     void* unk40;
 };
 
-extern "C" Cls* CombatInventoryItemRanged_ctor_void(Cls* self)
+extern "C" Cls* CombatInventoryItemRanged_ctor_2(Cls* self)
 {
     self->vtable = NiRefObject_vftable;
     self->unk08 = 0;
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
     self->vtable = CombatInventoryItem_vftable;
-    BGSObjectInstance_ctor_TESForm_TBO_InstanceData(&self->unk10, 0, 0);
+    BGSObjectInstance_ctor_TESForm(&self->unk10, 0, 0);
     self->unk24 = 0;
     self->unk28 = nullptr;
     self->unk30 = 0;
@@ -6771,10 +6771,10 @@ extern "C" Cls* CombatInventoryItemRanged_ctor_void(Cls* self)
     self->unk40 = nullptr;
     return self;
 }
-}   // namespace ns_CombatInventoryItemRanged_ctor_void
+}   // namespace ns_CombatInventoryItemRanged_ctor_2
 
 // @f4 0x141052050
-namespace ns_CombatInventoryItemShield_ctor_CombatInventoryItemShield {
+namespace ns_CombatInventoryItemShield_ctor {
 struct Object
 {
 	void** pVtable;
@@ -6788,20 +6788,20 @@ struct Source
 	unsigned int u38;
 };
 
-void CombatInventoryItem_ctor_CombatInventoryItem(Object* apThis, Source* apOther);
+void CombatInventoryItem_ctor(Object* apThis, Source* apOther);
 extern void* CombatInventoryItemShield_vftable[];
 
-Object* CombatInventoryItemShield_ctor_CombatInventoryItemShield(Object* apThis, Source* apOther)
+Object* CombatInventoryItemShield_ctor(Object* apThis, Source* apOther)
 {
-	CombatInventoryItem_ctor_CombatInventoryItem(apThis, apOther);
+	CombatInventoryItem_ctor(apThis, apOther);
 	apThis->pVtable = CombatInventoryItemShield_vftable;
 	apThis->u38 = apOther->u38;
 	return apThis;
 }
-}   // namespace ns_CombatInventoryItemShield_ctor_CombatInventoryItemShield
+}   // namespace ns_CombatInventoryItemShield_ctor
 
 // @f4 0x141052090
-namespace ns_CombatInventoryItemShield_ctor_void {
+namespace ns_CombatInventoryItemShield_ctor_2 {
 // CombatInventoryItemShield default constructor (src: RTTI)
 
 extern long NiRefObject_ms_uiObjects;  // live NiRefObject count
@@ -6810,7 +6810,7 @@ class NiRefObject;
 class TESObjectREFR;
 
 // Sets up the owner/caster reference pair at the start of a combat inventory item.
-void* BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* a_pair, TESObjectREFR* a_owner, NiRefObject* a_caster) throw();
+void* BGSObjectInstance_ctor_TESForm(void* a_pair, TESObjectREFR* a_owner, NiRefObject* a_caster) throw();
 
 class NiRefObject
 {
@@ -6823,7 +6823,7 @@ public:
 
 struct CombatItemOwner
 {
-    CombatItemOwner() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0); }
+    CombatItemOwner() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 
     TESObjectREFR* owner;  // 00
     NiRefObject* caster;   // 08
@@ -6860,22 +6860,22 @@ public:
 CombatInventoryItemShield::CombatInventoryItemShield()
 {
 }
-}   // namespace ns_CombatInventoryItemShield_ctor_void
+}   // namespace ns_CombatInventoryItemShield_ctor_2
 
 // @f4 0x1410520f0
-namespace ns_CombatInventoryItemThrown_ctor_CombatInventoryItemThrown {
+namespace ns_CombatInventoryItemThrown_ctor {
 // The three base-class vtables this constructor re-tags.  src: RTTI
 extern "C" char CombatInventoryItemComposite_vftable[];   // ??_7CombatInventoryItemComposite@@6B@
 extern "C" char CombatInventoryItemRanged_vftable[];   // ??_7CombatInventoryItemRanged@@6B@
 extern "C" char CombatInventoryItemThrown_vftable[];   // ??_7CombatInventoryItemThrown@@6B@
 
 // The base constructor this chains to.  src: reasoned name
-extern "C" void CombatInventoryItem_ctor_CombatInventoryItem(void* self, const void* pSrc);
+extern "C" void CombatInventoryItem_ctor(void* self, const void* pSrc);
 
 // Builds a thrown item from another combat inventory item.  src: reasoned name
-void* CombatInventoryItemThrown_ctor_CombatInventoryItemThrown(void* self, const void* pSrc)
+void* CombatInventoryItemThrown_ctor(void* self, const void* pSrc)
 {
-    CombatInventoryItem_ctor_CombatInventoryItem(self, pSrc);
+    CombatInventoryItem_ctor(self, pSrc);
 
     *(void**)self = CombatInventoryItemComposite_vftable;
     *(void**)((char*)self + 0x38) = *(void**)((char*)pSrc + 0x38);
@@ -6886,10 +6886,10 @@ void* CombatInventoryItemThrown_ctor_CombatInventoryItemThrown(void* self, const
 
     return self;
 }
-}   // namespace ns_CombatInventoryItemThrown_ctor_CombatInventoryItemThrown
+}   // namespace ns_CombatInventoryItemThrown_ctor
 
 // @f4 0x141052150
-namespace ns_CombatInventoryItemThrown_ctor_void {
+namespace ns_CombatInventoryItemThrown_ctor_2 {
 // addr: 0x141052150
 // src: RTTI CombatInventoryItemThrown, PC_PDB_2019 0x141052150
 // CombatInventoryItemThrown::CombatInventoryItemThrown()
@@ -6899,19 +6899,19 @@ extern void* NiRefObject_vftable[];       // NiRefObject vftable
 extern void* CombatInventoryItem_vftable[];       // CombatInventoryItem vftable
 extern void* CombatInventoryItemThrown_vftable[];       // CombatInventoryItemThrown vftable
 
-class TESForm_141052150;
-class TBO_InstanceData_141052150;
+class LocalTESForm;
+class LocalTBO_InstanceData;
 
-struct BGSObjectInstance_141052150;
+struct LocalBGSObjectInstance;
 
 // BGSObjectInstance::BGSObjectInstance(TESForm*, TBO_InstanceData*)
-extern void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(BGSObjectInstance_141052150* self, TESForm_141052150* apObject, TBO_InstanceData_141052150* apInstanceData);
+extern void BGSObjectInstance_ctor_TESForm(LocalBGSObjectInstance* self, LocalTESForm* apObject, LocalTBO_InstanceData* apInstanceData);
 
-struct BGSObjectInstance_141052150
+struct LocalBGSObjectInstance
 {
-    __forceinline BGSObjectInstance_141052150(TESForm_141052150* apObject, TBO_InstanceData_141052150* apInstanceData) { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, apObject, apInstanceData); }
-    TESForm_141052150* pObject;
-    TBO_InstanceData_141052150* pInstanceData;
+    __forceinline LocalBGSObjectInstance(LocalTESForm* apObject, LocalTBO_InstanceData* apInstanceData) { BGSObjectInstance_ctor_TESForm(this, apObject, apInstanceData); }
+    LocalTESForm* pObject;
+    LocalTBO_InstanceData* pInstanceData;
 };
 
 struct ZeroInt
@@ -6926,9 +6926,9 @@ struct ZeroPtr
     void* p;
 };
 
-struct NiRefObject_141052150
+struct LocalNiRefObject
 {
-    __forceinline NiRefObject_141052150(void** apVtbl) : vftable(NiRefObject_vftable), m_uiRefCount(0)
+    __forceinline LocalNiRefObject(void** apVtbl) : vftable(NiRefObject_vftable), m_uiRefCount(0)
     {
         _InterlockedIncrement(&NiRefObject_ms_uiObjects);
         vftable = apVtbl;
@@ -6937,10 +6937,10 @@ struct NiRefObject_141052150
     unsigned int m_uiRefCount;           // 0x08
 };
 
-struct CombatInventoryItem_141052150 : NiRefObject_141052150
+struct LocalCombatInventoryItem : LocalNiRefObject
 {
-    __forceinline CombatInventoryItem_141052150() : NiRefObject_141052150(CombatInventoryItem_vftable), kItem(0, 0) {}
-    BGSObjectInstance_141052150 kItem;   // 0x10
+    __forceinline LocalCombatInventoryItem() : LocalNiRefObject(CombatInventoryItem_vftable), kItem(0, 0) {}
+    LocalBGSObjectInstance kItem;   // 0x10
     float fValue;                        // 0x20
     ZeroInt iSlot;             // 0x24
     ZeroPtr pSource;           // 0x28
@@ -6951,19 +6951,19 @@ struct CombatInventoryItem_141052150 : NiRefObject_141052150
     void* pad48;
 };
 
-struct CombatInventoryItemThrown_141052150 : CombatInventoryItem_141052150
+struct LocalCombatInventoryItemThrown : LocalCombatInventoryItem
 {
-    CombatInventoryItemThrown_141052150();
+    LocalCombatInventoryItemThrown();
 };
 
-CombatInventoryItemThrown_141052150::CombatInventoryItemThrown_141052150()
+LocalCombatInventoryItemThrown::LocalCombatInventoryItemThrown()
 {
     vftable = CombatInventoryItemThrown_vftable;
 }
-}   // namespace ns_CombatInventoryItemThrown_ctor_void
+}   // namespace ns_CombatInventoryItemThrown_ctor_2
 
 // @f4 0x1410521c0
-namespace ns_CombatInventoryItemTorch_ctor_CombatInventoryItemTorch {
+namespace ns_CombatInventoryItemTorch_ctor {
 struct Object
 {
 	void** pVtable;
@@ -6977,20 +6977,20 @@ struct Source
 	unsigned int u38;
 };
 
-void CombatInventoryItem_ctor_CombatInventoryItem(Object* apThis, Source* apOther);
+void CombatInventoryItem_ctor(Object* apThis, Source* apOther);
 extern void* CombatInventoryItemTorch_vftable[];
 
-Object* CombatInventoryItemTorch_ctor_CombatInventoryItemTorch(Object* apThis, Source* apOther)
+Object* CombatInventoryItemTorch_ctor(Object* apThis, Source* apOther)
 {
-	CombatInventoryItem_ctor_CombatInventoryItem(apThis, apOther);
+	CombatInventoryItem_ctor(apThis, apOther);
 	apThis->pVtable = CombatInventoryItemTorch_vftable;
 	apThis->u38 = apOther->u38;
 	return apThis;
 }
-}   // namespace ns_CombatInventoryItemTorch_ctor_CombatInventoryItemTorch
+}   // namespace ns_CombatInventoryItemTorch_ctor
 
 // @f4 0x141052200
-namespace ns_CombatInventoryItemTorch_ctor_void {
+namespace ns_CombatInventoryItemTorch_ctor_2 {
 // CombatInventoryItemTorch default constructor (src: RTTI)
 
 extern long NiRefObject_ms_uiObjects;  // live NiRefObject count
@@ -6999,7 +6999,7 @@ class NiRefObject;
 class TESObjectREFR;
 
 // Sets up the owner/caster reference pair at the start of a combat inventory item.
-void* BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* a_pair, TESObjectREFR* a_owner, NiRefObject* a_caster) throw();
+void* BGSObjectInstance_ctor_TESForm(void* a_pair, TESObjectREFR* a_owner, NiRefObject* a_caster) throw();
 
 class NiRefObject
 {
@@ -7012,7 +7012,7 @@ public:
 
 struct CombatItemOwner
 {
-    CombatItemOwner() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0); }
+    CombatItemOwner() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 
     TESObjectREFR* owner;  // 00
     NiRefObject* caster;   // 08
@@ -7049,7 +7049,7 @@ public:
 CombatInventoryItemTorch::CombatInventoryItemTorch()
 {
 }
-}   // namespace ns_CombatInventoryItemTorch_ctor_void
+}   // namespace ns_CombatInventoryItemTorch_ctor_2
 
 // @f4 0x141052440
 namespace ns_CombatInventoryItem_dtor {
@@ -7520,7 +7520,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMelee
 }   // namespace ns_AutoRegisterCombatObject_CombatInventoryItemMelee_scalar_deleting_dtor
 
 // @f4 0x1410526c0
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItem {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemOneHandedBlock {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -7590,7 +7590,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemOneHa
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItem
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemOneHandedBlock
 
 // @f4 0x141052710
 namespace ns_AutoRegisterCombatObject_CombatInventoryItemRanged_scalar_deleting_dtor {
@@ -7885,7 +7885,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemTorch
 }   // namespace ns_AutoRegisterCombatObject_CombatInventoryItemTorch_scalar_deleting_dtor
 
 // @f4 0x141052850
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItem {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemGrenade {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -7946,10 +7946,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemGrenade, B
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItem
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemGrenade
 
 // @f4 0x1410528a0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItem_2 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemMelee {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -8010,10 +8010,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMelee, BST
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItem_2
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemMelee
 
 // @f4 0x1410528f0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItem_3 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemOneHandedBlock {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -8074,10 +8074,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemOneHandedB
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItem_3
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemOneHandedBlock
 
 // @f4 0x141052940
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItem_4 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemRanged {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -8138,10 +8138,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemRanged, BS
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItem_4
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemRanged
 
 // @f4 0x141052990
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItem_5 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemShield {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -8202,10 +8202,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemShield, BS
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItem_5
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemShield
 
 // @f4 0x1410529e0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItem_6 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemThrown {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -8266,10 +8266,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemThrown, BS
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItem_6
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemThrown
 
 // @f4 0x141052a30
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItem_7 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemTorch {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -8330,10 +8330,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemTorch, BST
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItem_7
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemTorch
 
 // @f4 0x141052a80
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItem {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemGrenade {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -8385,10 +8385,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatInven
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItem
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemGrenade
 
 // @f4 0x141052ad0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItem_2 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMelee {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -8440,10 +8440,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatInven
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItem_2
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMelee
 
 // @f4 0x141052b20
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItem_3 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemOneHandedBlock {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -8495,10 +8495,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatInven
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItem_3
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemOneHandedBlock
 
 // @f4 0x141052b70
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItem_4 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemRanged {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -8550,10 +8550,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatInven
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItem_4
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemRanged
 
 // @f4 0x141052bc0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItem_5 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemShield {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -8605,10 +8605,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatInven
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItem_5
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemShield
 
 // @f4 0x141052c10
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItem_6 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemThrown {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -8660,10 +8660,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatInven
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItem_6
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemThrown
 
 // @f4 0x141052c60
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItem_7 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemTorch {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -8715,10 +8715,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatInven
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItem_7
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemTorch
 
 // @f4 0x141052cb0
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItem {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemGrenade {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -8759,10 +8759,10 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemGrenade, Com
     }
     return object;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItem
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemGrenade
 
 // @f4 0x141052d00
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItem_2 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemMelee {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -8803,10 +8803,10 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMelee, Comba
     }
     return object;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItem_2
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemMelee
 
 // @f4 0x141052d50
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItem_3 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemOneHandedBlock {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -8847,10 +8847,10 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemOneHandedBlo
     }
     return object;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItem_3
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemOneHandedBlock
 
 // @f4 0x141052da0
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItem_4 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemRanged {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -8891,10 +8891,10 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemRanged, Comb
     }
     return object;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItem_4
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemRanged
 
 // @f4 0x141052df0
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItem_5 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemShield {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -8935,10 +8935,10 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemShield, Comb
     }
     return object;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItem_5
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemShield
 
 // @f4 0x141052e40
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItem_6 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemThrown {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -8979,10 +8979,10 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemThrown, Comb
     }
     return object;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItem_6
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemThrown
 
 // @f4 0x141052e90
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItem_7 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemTorch {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -9023,10 +9023,10 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemTorch, Comba
     }
     return object;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItem_7
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemTorch
 
 // @f4 0x141052ee0
-namespace ns_CombatObjectT_scalar_deleting_dtor_CombatInventoryItem {
+namespace ns_CombatObjectT_scalar_deleting_dtor_CombatFormObject {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -9057,7 +9057,7 @@ void* ScalarDeletingDestructor(CombatObjectT<CombatFormObject, CombatObjectSaveL
     }
     return object;
 }
-}   // namespace ns_CombatObjectT_scalar_deleting_dtor_CombatInventoryItem
+}   // namespace ns_CombatObjectT_scalar_deleting_dtor_CombatFormObject
 
 // @f4 0x141052f40
 namespace ns_CombatFormObject_scalar_deleting_dtor {
@@ -9597,7 +9597,7 @@ class CombatObjectBase;
 template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
-CombatObjectBase* CombatInventoryItemGrenade_ctor_void(void* memory);  // CombatInventoryItemGrenade's constructor; returns the new object
+CombatObjectBase* CombatInventoryItemGrenade_ctor_2(void* memory);  // CombatInventoryItemGrenade's constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemGrenade, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemGrenade on the
 // engine heap for this creator.
@@ -9608,7 +9608,7 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemGrenade, CombatObj
     }
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x50, 0, false);
     if (memory) {
-        return CombatInventoryItemGrenade_ctor_void(memory);
+        return CombatInventoryItemGrenade_ctor_2(memory);
     }
     return 0;
 }
@@ -9633,7 +9633,7 @@ class CombatObjectBase;
 template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
-CombatObjectBase* CombatInventoryItemMelee_ctor_void(void* memory);  // CombatInventoryItemMelee's constructor; returns the new object
+CombatObjectBase* CombatInventoryItemMelee_ctor_2(void* memory);  // CombatInventoryItemMelee's constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMelee, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMelee on the
 // engine heap for this creator.
@@ -9644,14 +9644,14 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMelee, CombatObjec
     }
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x40, 0, false);
     if (memory) {
-        return CombatInventoryItemMelee_ctor_void(memory);
+        return CombatInventoryItemMelee_ctor_2(memory);
     }
     return 0;
 }
 }   // namespace ns_BSTDerivedCreator_CombatInventoryItemMelee_CombatObjectBase_Create
 
 // @f4 0x141053560
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItem {
+namespace ns_BSTDerivedCreator_Create_CombatInventoryItemOneHandedBlock {
 class MemoryManager {
 public:
     void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
@@ -9669,7 +9669,7 @@ class CombatObjectBase;
 template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
-CombatObjectBase* CombatInventoryItemOneHandedBlock_ctor_void(void* memory);  // CombatInventoryItemOneHandedBlock's constructor; returns the new object
+CombatObjectBase* CombatInventoryItemOneHandedBlock_ctor_2(void* memory);  // CombatInventoryItemOneHandedBlock's constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemOneHandedBlock, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemOneHandedBlock on the
 // engine heap for this creator.
@@ -9680,11 +9680,11 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemOneHandedBlock, Co
     }
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x40, 0, false);
     if (memory) {
-        return CombatInventoryItemOneHandedBlock_ctor_void(memory);
+        return CombatInventoryItemOneHandedBlock_ctor_2(memory);
     }
     return 0;
 }
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItem
+}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemOneHandedBlock
 
 // @f4 0x1410535b0
 namespace ns_BSTDerivedCreator_CombatInventoryItemRanged_CombatObjectBase_Create {
@@ -9705,7 +9705,7 @@ class CombatObjectBase;
 template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
-CombatObjectBase* CombatInventoryItemRanged_ctor_void(void* memory);  // CombatInventoryItemRanged's constructor; returns the new object
+CombatObjectBase* CombatInventoryItemRanged_ctor_2(void* memory);  // CombatInventoryItemRanged's constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemRanged, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemRanged on the
 // engine heap for this creator.
@@ -9716,7 +9716,7 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemRanged, CombatObje
     }
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x50, 0, false);
     if (memory) {
-        return CombatInventoryItemRanged_ctor_void(memory);
+        return CombatInventoryItemRanged_ctor_2(memory);
     }
     return 0;
 }
@@ -9741,7 +9741,7 @@ class CombatObjectBase;
 template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
-CombatObjectBase* CombatInventoryItemShield_ctor_void(void* memory);  // CombatInventoryItemShield's constructor; returns the new object
+CombatObjectBase* CombatInventoryItemShield_ctor_2(void* memory);  // CombatInventoryItemShield's constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemShield, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemShield on the
 // engine heap for this creator.
@@ -9752,7 +9752,7 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemShield, CombatObje
     }
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x40, 0, false);
     if (memory) {
-        return CombatInventoryItemShield_ctor_void(memory);
+        return CombatInventoryItemShield_ctor_2(memory);
     }
     return 0;
 }
@@ -9777,7 +9777,7 @@ class CombatObjectBase;
 template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
-CombatObjectBase* CombatInventoryItemThrown_ctor_void(void* memory);  // CombatInventoryItemThrown's constructor; returns the new object
+CombatObjectBase* CombatInventoryItemThrown_ctor_2(void* memory);  // CombatInventoryItemThrown's constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemThrown, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemThrown on the
 // engine heap for this creator.
@@ -9788,7 +9788,7 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemThrown, CombatObje
     }
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x50, 0, false);
     if (memory) {
-        return CombatInventoryItemThrown_ctor_void(memory);
+        return CombatInventoryItemThrown_ctor_2(memory);
     }
     return 0;
 }
@@ -9813,7 +9813,7 @@ class CombatObjectBase;
 template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
-CombatObjectBase* CombatInventoryItemTorch_ctor_void(void* memory);  // CombatInventoryItemTorch's constructor; returns the new object
+CombatObjectBase* CombatInventoryItemTorch_ctor_2(void* memory);  // CombatInventoryItemTorch's constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemTorch, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemTorch on the
 // engine heap for this creator.
@@ -9824,7 +9824,7 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemTorch, CombatObjec
     }
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x40, 0, false);
     if (memory) {
-        return CombatInventoryItemTorch_ctor_void(memory);
+        return CombatInventoryItemTorch_ctor_2(memory);
     }
     return 0;
 }
@@ -9872,7 +9872,7 @@ void BSTDerivedCreator_CombatInventoryItemMelee_CombatObjectBase_Destroy(void*, 
 
 // @f4 0x141053730
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItem {
+namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemOneHandedBlock {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -9883,11 +9883,11 @@ public:
 };
 #endif
 
-void BSTDerivedCreator_Destroy_CombatInventoryItem(void*, CombatObjectBase* product)
+void BSTDerivedCreator_Destroy_CombatInventoryItemOneHandedBlock(void*, CombatObjectBase* product)
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItem
+}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemOneHandedBlock
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x141053750
@@ -9973,14 +9973,14 @@ void BSTDerivedCreator_CombatInventoryItemTorch_CombatObjectBase_Destroy(void*, 
 // @f4 0x1410537d0
 namespace ns_CombatInventoryItemGrenade_GetClassType {
 extern uint32_t CombatInventoryItemGrenade_GetClassType_local_static_guard, CombatInventoryItemGrenade_GetClassType_uiclassType;
-extern const char string_904[];
+extern const char str_CombatInventoryItemGrenade[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatInventoryItemGrenade; caches the registered type ID.
 uint32_t CombatInventoryItemGrenade_GetClassType() {
     if (!(CombatInventoryItemGrenade_GetClassType_local_static_guard & 1)) {
         CombatInventoryItemGrenade_GetClassType_local_static_guard |= 1;
-        return CombatInventoryItemGrenade_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(string_904);
+        return CombatInventoryItemGrenade_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatInventoryItemGrenade);
     }
     return CombatInventoryItemGrenade_GetClassType_uiclassType;
 }
@@ -9989,14 +9989,14 @@ uint32_t CombatInventoryItemGrenade_GetClassType() {
 // @f4 0x141053810
 namespace ns_CombatInventoryItemMelee_GetClassType {
 extern uint32_t CombatInventoryItemMelee_GetClassType_local_static_guard, CombatInventoryItemMelee_GetClassType_uiclassType;
-extern const char string_901[];
+extern const char str_CombatInventoryItemMelee[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatInventoryItemMelee; caches the registered type ID.
 uint32_t CombatInventoryItemMelee_GetClassType() {
     if (!(CombatInventoryItemMelee_GetClassType_local_static_guard & 1)) {
         CombatInventoryItemMelee_GetClassType_local_static_guard |= 1;
-        return CombatInventoryItemMelee_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(string_901);
+        return CombatInventoryItemMelee_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatInventoryItemMelee);
     }
     return CombatInventoryItemMelee_GetClassType_uiclassType;
 }
@@ -10005,14 +10005,14 @@ uint32_t CombatInventoryItemMelee_GetClassType() {
 // @f4 0x141053850
 namespace ns_CombatInventoryItemOneHandedBlock_GetClassType {
 extern uint32_t CombatInventoryItemOneHandedBlock_GetClassType_local_static_guard, CombatInventoryItemOneHandedBlock_GetClassType_uiclassType;
-extern const char string_906[];
+extern const char str_CombatInventoryItemOneHandedBlock[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatInventoryItemOneHandedBlock; caches the registered type ID.
 uint32_t CombatInventoryItemOneHandedBlock_GetClassType() {
     if (!(CombatInventoryItemOneHandedBlock_GetClassType_local_static_guard & 1)) {
         CombatInventoryItemOneHandedBlock_GetClassType_local_static_guard |= 1;
-        return CombatInventoryItemOneHandedBlock_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(string_906);
+        return CombatInventoryItemOneHandedBlock_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatInventoryItemOneHandedBlock);
     }
     return CombatInventoryItemOneHandedBlock_GetClassType_uiclassType;
 }
@@ -10021,14 +10021,14 @@ uint32_t CombatInventoryItemOneHandedBlock_GetClassType() {
 // @f4 0x141053890
 namespace ns_CombatInventoryItemRanged_GetClassType {
 extern uint32_t CombatInventoryItemRanged_GetClassType_local_static_guard, CombatInventoryItemRanged_GetClassType_uiclassType;
-extern const char string_902[];
+extern const char str_CombatInventoryItemRanged[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatInventoryItemRanged; caches the registered type ID.
 uint32_t CombatInventoryItemRanged_GetClassType() {
     if (!(CombatInventoryItemRanged_GetClassType_local_static_guard & 1)) {
         CombatInventoryItemRanged_GetClassType_local_static_guard |= 1;
-        return CombatInventoryItemRanged_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(string_902);
+        return CombatInventoryItemRanged_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatInventoryItemRanged);
     }
     return CombatInventoryItemRanged_GetClassType_uiclassType;
 }
@@ -10037,14 +10037,14 @@ uint32_t CombatInventoryItemRanged_GetClassType() {
 // @f4 0x1410538d0
 namespace ns_CombatInventoryItemShield_GetClassType {
 extern uint32_t CombatInventoryItemShield_GetClassType_local_static_guard, CombatInventoryItemShield_GetClassType_uiclassType;
-extern const char string_905[];
+extern const char str_CombatInventoryItemShield[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatInventoryItemShield; caches the registered type ID.
 uint32_t CombatInventoryItemShield_GetClassType() {
     if (!(CombatInventoryItemShield_GetClassType_local_static_guard & 1)) {
         CombatInventoryItemShield_GetClassType_local_static_guard |= 1;
-        return CombatInventoryItemShield_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(string_905);
+        return CombatInventoryItemShield_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatInventoryItemShield);
     }
     return CombatInventoryItemShield_GetClassType_uiclassType;
 }
@@ -10053,14 +10053,14 @@ uint32_t CombatInventoryItemShield_GetClassType() {
 // @f4 0x141053910
 namespace ns_CombatInventoryItemThrown_GetClassType {
 extern uint32_t CombatInventoryItemThrown_GetClassType_local_static_guard, CombatInventoryItemThrown_GetClassType_uiclassType;
-extern const char string_903[];
+extern const char str_CombatInventoryItemThrown[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatInventoryItemThrown; caches the registered type ID.
 uint32_t CombatInventoryItemThrown_GetClassType() {
     if (!(CombatInventoryItemThrown_GetClassType_local_static_guard & 1)) {
         CombatInventoryItemThrown_GetClassType_local_static_guard |= 1;
-        return CombatInventoryItemThrown_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(string_903);
+        return CombatInventoryItemThrown_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatInventoryItemThrown);
     }
     return CombatInventoryItemThrown_GetClassType_uiclassType;
 }
@@ -10069,14 +10069,14 @@ uint32_t CombatInventoryItemThrown_GetClassType() {
 // @f4 0x141053950
 namespace ns_CombatInventoryItemTorch_GetClassType {
 extern uint32_t CombatInventoryItemTorch_GetClassType_local_static_guard, CombatInventoryItemTorch_GetClassType_uiclassType;
-extern const char string_907[];
+extern const char str_CombatInventoryItemTorch[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatInventoryItemTorch; caches the registered type ID.
 uint32_t CombatInventoryItemTorch_GetClassType() {
     if (!(CombatInventoryItemTorch_GetClassType_local_static_guard & 1)) {
         CombatInventoryItemTorch_GetClassType_local_static_guard |= 1;
-        return CombatInventoryItemTorch_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(string_907);
+        return CombatInventoryItemTorch_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatInventoryItemTorch);
     }
     return CombatInventoryItemTorch_GetClassType_uiclassType;
 }
@@ -10114,48 +10114,48 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatInventoryItem
 
 // @f4 0x142ab9220
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatInventoryItem {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatInventoryItem {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatInventoryItem();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatInventoryItem();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CombatInventoryItem()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatInventoryItem()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_CombatInventoryItem);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatInventoryItem);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatInventoryItem
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatInventoryItem
 
 // @f4 0x142ab9230
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatInventoryItem_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatInventoryItem {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatInventoryItem_2();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatInventoryItem();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CombatInventoryItem_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatInventoryItem()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_CombatInventoryItem_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatInventoryItem);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatInventoryItem_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatInventoryItem
 
 // @f4 0x142ab9240
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatInventoryItem_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatInventoryItem {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatInventoryItem_3();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatInventoryItem();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CombatInventoryItem_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatInventoryItem()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_CombatInventoryItem_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatInventoryItem);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatInventoryItem_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatInventoryItem
 
 // @f4 0x142ab9250
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatInventoryItem_4 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatInventoryItem {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatInventoryItem_4();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatInventoryItem();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CombatInventoryItem_4()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatInventoryItem()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_CombatInventoryItem_4);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatInventoryItem);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatInventoryItem_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatInventoryItem
 
 // @f4 0x142ab9260
 namespace ns_init_BSAttachTechniques_AttachTechniqueM_CombatInventoryItem {
@@ -10194,11 +10194,11 @@ void init_DEG_1_CombatInventoryItem()
 // @f4 0x142ab92b0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatInventoryItem {
 extern unsigned char EmptyIdentifierSC_CombatInventoryItem[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_CombatInventoryItem()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_CombatInventoryItem, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatInventoryItem, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatInventoryItem
 
@@ -10413,12 +10413,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -10430,49 +10430,49 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatInventoryItem
 
 // @f4 0x142bea610
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatInventoryItem {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatInventoryItem {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatInventoryItem()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatInventoryItem()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatInventoryItem
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatInventoryItem
 
 // @f4 0x142bea620
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatInventoryItem_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatInventoryItem {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatInventoryItem_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatInventoryItem()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatInventoryItem_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatInventoryItem
 
 // @f4 0x142bea630
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatInventoryItem_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatInventoryItem {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatInventoryItem_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatInventoryItem()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatInventoryItem_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatInventoryItem
 
 // @f4 0x142bea640
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatInventoryItem_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatInventoryItem {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatInventoryItem_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatInventoryItem()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatInventoryItem_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatInventoryItem
 
 // @f4 0x142bea650
 namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_CombatInventoryItem {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char AttachTechniqueM_at_8_CombatInventoryItem;
-void BSTScatterTableBase_dtor_BGSAttachTechniques_2(void *object);
+void BSTScatterTableBase_dtor_BSAttachTechniques(void *object);
 
-void atexit_BSAttachTechniques_AttachTechniqueM_CombatInventoryItem() { BSTScatterTableBase_dtor_BGSAttachTechniques_2(&AttachTechniqueM_at_8_CombatInventoryItem); }
+void atexit_BSAttachTechniques_AttachTechniqueM_CombatInventoryItem() { BSTScatterTableBase_dtor_BSAttachTechniques(&AttachTechniqueM_at_8_CombatInventoryItem); }
 }   // namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_CombatInventoryItem
 
 // @f4 0x142bea660

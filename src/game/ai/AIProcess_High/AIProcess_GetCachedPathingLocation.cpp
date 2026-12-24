@@ -89,18 +89,18 @@ public:
     BSNavmesh* pPtr;
 };
 bool BSPathingLocation_GetNavMeshZRange(const BSPathingLocation* apThis, NiPoint2* arOutTriangleRange);
-bool BSPathingLocation_GetNavMesh_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount(const BSPathingLocation* apThis, BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>* arRetNavMesh);
+bool BSPathingLocation_GetNavMesh_BSTSmartPointer(const BSPathingLocation* apThis, BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>* arRetNavMesh);
 bool BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter(BSPathingLocation* apThis, FindTriangleForLocationFilter* arFilter);
-BSPathingLocation* BSPathingLocation_ctor_BSPathingLocation_2(BSPathingLocation* apThis, const NiPoint3* arLocation, const BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount>* aspCell);
+BSPathingLocation* BSPathingLocation_ctor_BSTSmartPointer(BSPathingLocation* apThis, const NiPoint3* arLocation, const BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount>* aspCell);
 void BSPathingLocation_dtor(BSPathingLocation* apThis);
 BSPathingLocation* BSPathingLocation_operator_assign(BSPathingLocation* apThis, const BSPathingLocation* arLocation);
-bool BSNavmesh_IsPointInsideTriangle_u_short_NiPoint3_float(const BSNavmesh* apThis, unsigned __int16 asTriangleIndex, const NiPoint3* arLocation, float* arfRetZDiff);
-bool Pathing_GetPathingCell_Pathfind(void* apThis, const TESObjectREFR* apRef, BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount>* aspRetCell);
+bool BSNavmesh_IsPointInsideTriangle(const BSNavmesh* apThis, unsigned __int16 asTriangleIndex, const NiPoint3* arLocation, float* arfRetZDiff);
+bool Pathing_GetPathingCell_TESObjectREFR(void* apThis, const TESObjectREFR* apRef, BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount>* aspRetCell);
 float TESObjectREFR_GetRelevantWaterHeight(const TESObjectREFR* apThis);
 unsigned __int8 Actor_GetTraversalFlags(const Actor* apThis);
 void FindTriangleForLocationTraversableFilter_ctor(FindTriangleForLocationTraversableFilter* apThis, unsigned __int8 aucTraversalFlags, float afMaxDistAbove, float afMaxDistBelow);
 void FindTriangleForLocationWaterFilter_ctor(FindTriangleForLocationWaterFilter* apThis, float afWaterHeight, unsigned __int8 aucTraversalFlags, float afMaxDistAbove, float afMaxDistBelow);
-extern void* BSTSingletonSDMBase_pinstanceS_3;
+extern void* BSTSingletonSDMBase_pinstanceS_Pathing;
 // src: PC_PDB_2019 0x140e48eb0
 // AIProcess::GetCachedPathingLocation: returns the actor's pathing location from the high-process cache,
 // refreshing the cache first when the actor has moved off the cached triangle or the navmesh changed.
@@ -141,13 +141,13 @@ bool AIProcess_GetCachedPathingLocation(AIProcess* apThis, const Actor& arActor,
             spMesh.pPtr = nullptr;
             // Still above the cached triangle: only the stored position needs updating.
             if (!bZRangeFailed
-                && BSPathingLocation_GetNavMesh_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount(&apThis->pHigh->CachedPathingLocation, &spMesh))
+                && BSPathingLocation_GetNavMesh_BSTSmartPointer(&apThis->pHigh->CachedPathingLocation, &spMesh))
             {
                 fzdiff = 0.0f;
                 unsigned __int16 usTriangle = apThis->pHigh->CachedPathingLocation.usTriangle;
                 if (usTriangle < spMesh.pPtr->Triangles.size
                     && !static_cast<const BSNavmeshTriangle*>(spMesh.pPtr->Triangles.data)[usTriangle].IsFlagSet(5)
-                    && BSNavmesh_IsPointInsideTriangle_u_short_NiPoint3_float(spMesh.pPtr, usTriangle, &rLocation, &fzdiff))
+                    && BSNavmesh_IsPointInsideTriangle(spMesh.pPtr, usTriangle, &rLocation, &fzdiff))
                 {
                     if (fzdiff <= 0.0f && fzdiff >= -64.0f)
                     {
@@ -160,9 +160,9 @@ bool AIProcess_GetCachedPathingLocation(AIProcess* apThis, const Actor& arActor,
             {
                 // Rebuild the cached location from the actor's pathing cell and resolve its triangle.
                 spcell.pPtr = nullptr;
-                Pathing_GetPathingCell_Pathfind(BSTSingletonSDMBase_pinstanceS_3, &arActor, &spcell);
+                Pathing_GetPathingCell_TESObjectREFR(BSTSingletonSDMBase_pinstanceS_Pathing, &arActor, &spcell);
                 BSPathingLocation newLocation;
-                const BSPathingLocation* pNewLocation = BSPathingLocation_ctor_BSPathingLocation_2(&newLocation, &rLocation, &spcell);
+                const BSPathingLocation* pNewLocation = BSPathingLocation_ctor_BSTSmartPointer(&newLocation, &rLocation, &spcell);
                 BSPathingLocation_operator_assign(&apThis->pHigh->CachedPathingLocation, pNewLocation);
                 BSPathingLocation_dtor(&newLocation);
                 if (TESObjectREFR_GetRelevantWaterHeight(&arActor) > arActor.data.Location.z)

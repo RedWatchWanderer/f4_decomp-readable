@@ -94,8 +94,8 @@ public:
     void bnet_AuthenticationFlow_OnSessionAuthenticated();
 };
 
-struct AuthCallbackBind_bnet_MakeCallback_8 : AuthCallback {
-    AuthCallbackBind_bnet_MakeCallback_8(GameAccountLinkConflictResolveFlow* flow,
+struct AuthCallbackBind_bnet_MakeCallback_GameAccountLinkConflictResolveFlow : AuthCallback {
+    AuthCallbackBind_bnet_MakeCallback_GameAccountLinkConflictResolveFlow(GameAccountLinkConflictResolveFlow* flow,
                                    GameAccountLinkConflictResolveFlow::Method method);
     GameAccountLinkConflictResolveFlow* flow;
     GameAccountLinkConflictResolveFlow::Method method;
@@ -130,7 +130,7 @@ struct JobHandle_bnet_impl_UniquePtrFactory_StaticCast_bnet_Job_bnet_HttpTranspo
     void (*destroy)(void*);
 };
 
-extern void* bnet_impl_Memory_New_225(GlobalInfo*, User*, User*, const AuthCallback&);
+extern void* bnet_impl_Memory_New_GameAccountLinkConflictResolveRequest(GlobalInfo*, User*, User*, const AuthCallback&);
 extern OwnedRequest bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest(void* request);
 extern OwnedJob bnet_TransportFactory_Create(OwnedRequest&&, JobOptions);
 extern void bnet_detail_Composite_Push(IJobCollection*, const JobHandle_bnet_impl_UniquePtrFactory_StaticCast_bnet_Job_bnet_HttpTransport&);
@@ -145,9 +145,9 @@ GameAccountLinkConflictResolveFlow::GameAccountLinkConflictResolveFlow(
         Fail(0x1000000000001ULL);
     } else {
         bnet_detail_Composite_Push(this, JobHandle_bnet_impl_UniquePtrFactory_StaticCast_bnet_Job_bnet_HttpTransport(bnet_TransportFactory_Create(
-                                bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest(bnet_impl_Memory_New_225(
+                                bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest(bnet_impl_Memory_New_GameAccountLinkConflictResolveRequest(
                                     globalInfo, &user, &otherUser,
-                                    AuthCallbackBind_bnet_MakeCallback_8(
+                                    AuthCallbackBind_bnet_MakeCallback_GameAccountLinkConflictResolveFlow(
                                         this, &GameAccountLinkConflictResolveFlow::bnet_AuthenticationFlow_OnSessionAuthenticated))),
                                 JobOptions())));
     }

@@ -84,9 +84,9 @@ extern void ImageSpaceEffect_SetTexture(ImageSpaceEffect *self, int aiIndex, cla
 extern void ImageSpaceTexture_SetTextureDepthBuffer(ImageSpaceTexture *self, int aiDepthBuffer);
 extern void ImageSpaceTexture_SetClampMode(ImageSpaceTexture *self, int aiMode);
 extern void ImageSpaceTexture_SetTextureRenderTarget(ImageSpaceTexture *self, int aiRenderTarget);
-extern void ImageSpaceEffect_SetEffectInputs_int_int_BSGraphics_TextureFilterMode(ImageSpaceEffect *self, int aiEffectIndex, int aiInput1, int aiFilterMode1);
-extern void ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(ImageSpaceEffect *self, int aiEffectIndex, class ImageSpaceEffect * apEffect, class ImageSpaceEffectParam * apParam, int aiOutput);
-extern void ImageSpaceEffect_SetEffectInputs_ImageSpaceEffect(ImageSpaceEffect *self, int aiEffectIndex, int aiInput1, int aiInput2, int aiFilterMode1, int aiFilterMode2);
+extern void ImageSpaceEffect_SetEffectInputs(ImageSpaceEffect *self, int aiEffectIndex, int aiInput1, int aiFilterMode1);
+extern void ImageSpaceEffect_SetEffect(ImageSpaceEffect *self, int aiEffectIndex, class ImageSpaceEffect * apEffect, class ImageSpaceEffectParam * apParam, int aiOutput);
+extern void ImageSpaceEffect_SetEffectInputs_2(ImageSpaceEffect *self, int aiEffectIndex, int aiInput1, int aiInput2, int aiFilterMode1, int aiFilterMode2);
 class ImageSpaceEffectSunbeams : public ImageSpaceEffect {
 public:
     virtual void Setup(ImageSpaceManager*, ImageSpaceEffectParam*);
@@ -110,15 +110,15 @@ void ImageSpaceEffectSunbeams::Setup(ImageSpaceManager* apManager, ImageSpaceEff
     shader->bIsActive = true;
     param->ResizeConstantGroup(shader->VertexConstantNamesA.size - 1, shader->PixelConstantNamesA.size);
     pEffectParamList.SetAt(0, param);
-    ImageSpaceEffect_SetEffectInputs_int_int_BSGraphics_TextureFilterMode(this, 0, 2, 0);
-    ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(this, 0, shader, param, 3);
+    ImageSpaceEffect_SetEffectInputs(this, 0, 2, 0);
+    ImageSpaceEffect_SetEffect(this, 0, shader, param, 3);
 
     param = new ImageSpaceShaderParam;
     shader = static_cast<BSImagespaceShader*>(apManager->pEffectList.data[194]);
     shader->bIsActive = true;
     param->ResizeConstantGroup(shader->VertexConstantNamesA.size - 1, shader->PixelConstantNamesA.size);
     pEffectParamList.SetAt(1, param);
-    ImageSpaceEffect_SetEffectInputs_ImageSpaceEffect(this, 1, 1, 3, 0, 0);
-    ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(this, 1, shader, param, 0);
+    ImageSpaceEffect_SetEffectInputs_2(this, 1, 1, 3, 0, 0);
+    ImageSpaceEffect_SetEffect(this, 1, shader, param, 0);
 }
 }   // namespace ns_ImageSpaceEffectSunbeams_Setup

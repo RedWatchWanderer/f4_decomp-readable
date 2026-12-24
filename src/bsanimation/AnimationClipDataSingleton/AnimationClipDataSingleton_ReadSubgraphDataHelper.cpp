@@ -287,7 +287,7 @@ struct BSTScatterTableTraits
     typedef BSTScatterTableEntry<K, V, S> entry_type;
 };
 
-extern char BSTScatterTableKernel_deadbeef_223;   // the scatter tables' end-of-chain sentinel
+extern char BSTScatterTableKernel_deadbeef_BSFixedString_BSTScatterTableHeapAllocator;   // the scatter tables' end-of-chain sentinel
 
 template <class Traits>
 class BSTScatterTableKernel
@@ -307,7 +307,7 @@ public:
     typedef typename Traits::value_type V;
     typedef typename Traits::entry_type Entry;
 
-    BSTScatterTableBase() : uiCapacity(0), uiFree(0), uiLastFree(0), pSentinel(reinterpret_cast<Entry*>(&BSTScatterTableKernel_deadbeef_223)), pEntries(0) {}
+    BSTScatterTableBase() : uiCapacity(0), uiFree(0), uiLastFree(0), pSentinel(reinterpret_cast<Entry*>(&BSTScatterTableKernel_deadbeef_BSFixedString_BSTScatterTableHeapAllocator)), pEntries(0) {}
     // Q14: inlined into the owner's scope in the game
     __forceinline ~BSTScatterTableBase()
     {

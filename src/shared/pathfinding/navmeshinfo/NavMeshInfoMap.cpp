@@ -11,12 +11,12 @@
 
 // @f4 0x14074da80
 namespace ns_NavMeshInfoMap_dtor {
-extern uint8_t NavMeshInfoMap_vftable[];
-extern uint8_t NavMeshInfoMap_vftable_2[];
+extern uint8_t NavMeshInfoMap_vftable_TESForm[];
+extern uint8_t NavMeshInfoMap_vftable_BSNavmeshInfoMap[];
 extern void TESForm_dtor(uint64_t);
 extern void NavMeshInfoMap_Clear(void);
-extern void BSTScatterTableBase_dtor_NavMeshInfoMap(uint64_t);
-extern void BSTScatterTableBase_dtor_NavMeshInfoMap_2(uint64_t);
+extern void BSTScatterTableBase_dtor_NavMeshInfo(uint64_t);
+extern void BSTScatterTableBase_dtor_uint64_BSNavmeshInfo(uint64_t);
 extern void PrecomputedNavmeshInfoPathMap_dtor(uint64_t);
 extern void BSTArrayBase_dtor(uint64_t);
 extern void BSTArrayHeapAllocator_Deallocate(uint64_t);
@@ -25,11 +25,11 @@ extern void BSNavmeshInfoMap_dtor(uint64_t);
 
 void NavMeshInfoMap_dtor(uint64_t *argument1)
 {
-  *argument1 = reinterpret_cast<uint64_t>(NavMeshInfoMap_vftable);
-  argument1[4] = reinterpret_cast<uint64_t>(NavMeshInfoMap_vftable_2);
+  *argument1 = reinterpret_cast<uint64_t>(NavMeshInfoMap_vftable_TESForm);
+  argument1[4] = reinterpret_cast<uint64_t>(NavMeshInfoMap_vftable_BSNavmeshInfoMap);
   NavMeshInfoMap_Clear();
-  BSTScatterTableBase_dtor_NavMeshInfoMap_2((uint64_t)(argument1 + 0x1a));
-  BSTScatterTableBase_dtor_NavMeshInfoMap((uint64_t)(argument1 + 0x14));
+  BSTScatterTableBase_dtor_uint64_BSNavmeshInfo((uint64_t)(argument1 + 0x1a));
+  BSTScatterTableBase_dtor_NavMeshInfo((uint64_t)(argument1 + 0x14));
   if (argument1[0x10] != 0) {
     BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1 + 0x10));
     *(uint32_t *)(argument1 + 0x12) = 0;
@@ -263,7 +263,7 @@ BSNavmeshInfo* NavMeshInfoMap::GetNavMeshInfoFixID(unsigned int auiNavMeshID)
 }   // namespace ns_NavMeshInfoMap_GetNavMeshInfoFixID
 
 // @f4 0x14074ed20
-namespace ns_NavMeshInfoMap_GetNavmeshInfo_u_int {
+namespace ns_NavMeshInfoMap_GetNavmeshInfo {
 class NavMeshInfo;
 
 struct BSReadWriteLock {
@@ -273,7 +273,7 @@ struct BSReadWriteLock {
     void BSReadWriteLock_UnlockRead();
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t& crc, uint32_t key, uint32_t seed);
+void BSCRC32_GenerateCRC_2(uint32_t& crc, uint32_t key, uint32_t seed);
 
 struct NavMeshInfoEntry {
     uint32_t key;
@@ -298,7 +298,7 @@ struct NavMeshInfoTable {
     NavMeshInfoIterator Find(const uint32_t& key)
     {
         uint32_t crc;
-        BSCRC32_GenerateCRC_u_int_u_int_u_int(crc, key, 0);
+        BSCRC32_GenerateCRC_2(crc, key, 0);
         NavMeshInfoEntry* found = 0;
         if (entries) {
             NavMeshInfoEntry* entry = &entries[crc & (capacity - 1)];
@@ -361,10 +361,10 @@ NavMeshInfo* NavMeshInfoMap::GetNavmeshInfo(uint32_t formID)
         scope.lock->BSReadWriteLock_UnlockRead();
     return result;
 }
-}   // namespace ns_NavMeshInfoMap_GetNavmeshInfo_u_int
+}   // namespace ns_NavMeshInfoMap_GetNavmeshInfo
 
 // @f4 0x14074ede0
-namespace ns_NavMeshInfoMap_GetNavmeshInfo_u_int_NavMeshInfo {
+namespace ns_NavMeshInfoMap_GetNavmeshInfo_NavMeshInfo {
 // Key-to-value map (contents opaque here).
 struct HandleMap
 {
@@ -373,7 +373,7 @@ struct HandleMap
 
 void BSReadWriteLock_LockForRead(BSSpinLock* lock);
 void BSReadWriteLock_UnlockRead(BSSpinLock* lock);
-bool BSTScatterTableBase_GetAtImpl_u_int_NavMeshInfo(HandleMap* map, const uint32_t* key, void* result) throw();
+bool BSTScatterTableBase_GetAtImpl_NavMeshInfo(HandleMap* map, const uint32_t* key, void* result) throw();
 
 // Holds a spin lock for the lifetime of the scope.
 struct BSAutoLock
@@ -395,16 +395,16 @@ struct LockedMapOwner
     HandleMap map;      // 0xa0
     BSSpinLock lock;    // 0xf8
 
-    bool NavMeshInfoMap_GetNavmeshInfo_u_int_NavMeshInfo(uint32_t key, void* result);
+    bool NavMeshInfoMap_GetNavmeshInfo_NavMeshInfo(uint32_t key, void* result);
 };
 
 // Looks up key under the lock.
-bool LockedMapOwner::NavMeshInfoMap_GetNavmeshInfo_u_int_NavMeshInfo(uint32_t key, void* result)
+bool LockedMapOwner::NavMeshInfoMap_GetNavmeshInfo_NavMeshInfo(uint32_t key, void* result)
 {
     BSAutoLock locker(&lock);
-    return BSTScatterTableBase_GetAtImpl_u_int_NavMeshInfo(&map, &key, result);
+    return BSTScatterTableBase_GetAtImpl_NavMeshInfo(&map, &key, result);
 }
-}   // namespace ns_NavMeshInfoMap_GetNavmeshInfo_u_int_NavMeshInfo
+}   // namespace ns_NavMeshInfoMap_GetNavmeshInfo_NavMeshInfo
 
 // @f4 0x14074fa40
 namespace ns_NavMeshInfoMap_OnNavmeshDeleted {
@@ -881,47 +881,47 @@ BSTArray<BSNavmeshInfo*, BSTArrayHeapAllocator> const* NavMeshInfoMap::FindNavMe
 }   // namespace ns_NavMeshInfoMap_FindNavMeshInfoForInteriorCell
 
 // @f4 0x1407511c0
-namespace ns_lambda_dbe78581_operator_call {
+namespace ns_NavMeshInfoMap_lambda_dbe78581_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_dbe78581_operator_call(uint32_t* key, uint64_t* value) {
+bool NavMeshInfoMap_lambda_dbe78581_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_dbe78581_operator_call
+}   // namespace ns_NavMeshInfoMap_lambda_dbe78581_operator_call
 
 // @f4 0x140751240
-namespace ns_lambda_03ce4f7b_operator_call {
+namespace ns_NavMeshInfoMap_lambda_03ce4f7b_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_03ce4f7b_operator_call(uint32_t* key, uint64_t* value) {
+bool NavMeshInfoMap_lambda_03ce4f7b_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(&BSTSingletonSDMBase_pinstanceS_2->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_03ce4f7b_operator_call
+}   // namespace ns_NavMeshInfoMap_lambda_03ce4f7b_operator_call
 
 // @f4 0x1407512f0
-namespace ns_lambda_a0bb5061_operator_call {
+namespace ns_NavMeshInfoMap_lambda_a0bb5061_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -929,26 +929,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_a0bb5061_operator_call(void* context, ManagedObject* const& object)
+bool NavMeshInfoMap_lambda_a0bb5061_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_a0bb5061_operator_call
+}   // namespace ns_NavMeshInfoMap_lambda_a0bb5061_operator_call
 
 // @f4 0x140751340
-namespace ns_lambda_a0bb5061_helper_func_cdecl {
+namespace ns_NavMeshInfoMap_lambda_a0bb5061_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -956,50 +956,50 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_a0bb5061_helper_func_cdecl(ManagedObject* const& object)
+bool NavMeshInfoMap_lambda_a0bb5061_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_a0bb5061_helper_func_cdecl
+}   // namespace ns_NavMeshInfoMap_lambda_a0bb5061_helper_func_cdecl
 
 // @f4 0x1407513c0
-namespace ns_lambda_dcb0157e_operator_call {
+namespace ns_NavMeshInfoMap_lambda_dcb0157e_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_dcb0157e_operator_call(void*, void** handle)
+bool NavMeshInfoMap_lambda_dcb0157e_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_dcb0157e_operator_call
+}   // namespace ns_NavMeshInfoMap_lambda_dcb0157e_operator_call
 
 // @f4 0x1407513e0
-namespace ns_lambda_dcb0157e_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_NavMeshInfoMap_lambda_dcb0157e_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_dcb0157e_helper_func_cdecl(void* const& item)
+bool NavMeshInfoMap_lambda_dcb0157e_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_dcb0157e_helper_func_cdecl
+}   // namespace ns_NavMeshInfoMap_lambda_dcb0157e_helper_func_cdecl
 
 // @f4 0x140751470
 namespace ns_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Add_NavMeshInfo {
@@ -1096,7 +1096,7 @@ void ClearArray_BSNavmeshInfo_BSTArrayHeapAllocator(ElementList* list, bool free
 }   // namespace ns_ClearArray_BSNavmeshInfo_BSTArrayHeapAllocator
 
 // @f4 0x140751650
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_NavMeshInfoMap {
+namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_NavMeshInfo {
 struct ScatterTableEntry
 {
     uint32_t key;
@@ -1145,10 +1145,10 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_NavMeshInfoMap
+}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_NavMeshInfo
 
 // @f4 0x140751720
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_NavMeshInfoMap_2 {
+namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSTArray_BSNavmeshInfo {
 struct ScatterTableEntry
 {
     uint64_t key;
@@ -1197,11 +1197,11 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_NavMeshInfoMap_2
+}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSTArray_BSNavmeshInfo
 
 // @f4 0x140751920
-namespace ns_Find_NavMeshInfoMap {
-int32_t Find_NavMeshInfoMap(const void* self, const uint64_t* val, uint32_t startIdx) {
+namespace ns_Find_BSNavmeshInfo_ArrayEqualFunctor_BSScrapArrayAllocator_NavMeshInfoMap {
+int32_t Find_BSNavmeshInfo_ArrayEqualFunctor_BSScrapArrayAllocator_NavMeshInfoMap(const void* self, const uint64_t* val, uint32_t startIdx) {
     const uint32_t size = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
     int32_t idx = -1;
@@ -1214,16 +1214,16 @@ int32_t Find_NavMeshInfoMap(const void* self, const uint64_t* val, uint32_t star
     }
     return idx;
 }
-}   // namespace ns_Find_NavMeshInfoMap
+}   // namespace ns_Find_BSNavmeshInfo_ArrayEqualFunctor_BSScrapArrayAllocator_NavMeshInfoMap
 
 // @f4 0x140751970
-namespace ns_Find_NavMeshInfoMap_2 {
+namespace ns_Find_BSNavmeshInfo_ArrayEqualFunctor_BSTArray_NavMeshInfoMap {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-int32_t Find_NavMeshInfoMap_2(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BSNavmeshInfo_ArrayEqualFunctor_BSTArray_NavMeshInfoMap(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -1232,7 +1232,7 @@ int32_t Find_NavMeshInfoMap_2(BSTPointerArray* array, void* const* key, uint32_t
     }
     return index;
 }
-}   // namespace ns_Find_NavMeshInfoMap_2
+}   // namespace ns_Find_BSNavmeshInfo_ArrayEqualFunctor_BSTArray_NavMeshInfoMap
 
 // @f4 0x1407519c0
 namespace ns_Find_BSNavmeshInfo_BSScrapArrayAllocator_BSNavmeshInfo_NavMeshInfoMap {
@@ -1288,8 +1288,8 @@ int32_t ResourceArray::Find_BSNavmeshInfo_BSTArrayHeapAllocator_BSNavmeshInfo_Na
 }   // namespace ns_Find_BSNavmeshInfo_BSTArrayHeapAllocator_BSNavmeshInfo_NavMeshInfoMap
 
 // @f4 0x140751a60
-namespace ns_BSTArray_ForEach_BSContainer_ArrayElementDeleter_BSNavmeshInfo {
-// BSTArray_ForEach_BSContainer_ArrayElementDeleter_BSNavmeshInfo: destroys every item an array points to with BSNavmeshInfo_dtor and returns its memory to the heap;
+namespace ns_BSTArray_ForEach_NavMeshInfoMap {
+// BSTArray_ForEach_NavMeshInfoMap: destroys every item an array points to with BSNavmeshInfo_dtor and returns its memory to the heap;
 // empty slots are passed over. Returns 1. The array and its items are private stand-ins; MemoryManager::Deallocate is
 // bound by name.
 
@@ -1319,7 +1319,7 @@ struct ItemArray
     BSTArrayBase base;
 };
 
-uint32_t BSTArray_ForEach_BSContainer_ArrayElementDeleter_BSNavmeshInfo(ItemArray* items)
+uint32_t BSTArray_ForEach_NavMeshInfoMap(ItemArray* items)
 {
     for (Item* item : *items)
     {
@@ -1331,10 +1331,10 @@ uint32_t BSTArray_ForEach_BSContainer_ArrayElementDeleter_BSNavmeshInfo(ItemArra
     }
     return 1;
 }
-}   // namespace ns_BSTArray_ForEach_BSContainer_ArrayElementDeleter_BSNavmeshInfo
+}   // namespace ns_BSTArray_ForEach_NavMeshInfoMap
 
 // @f4 0x140751af0
-namespace ns_BSTScatterTableKernel_GetAt_NavMeshInfoMap {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTArray_NavMeshInfoMap {
 struct Node {
     uint64_t key;
     uint64_t val;
@@ -1347,10 +1347,10 @@ struct Map {
     uint64_t unk08;
     Node* end;
 
-    bool BSTScatterTableKernel_GetAt_NavMeshInfoMap(Node* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal);
+    bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTArray_NavMeshInfoMap(Node* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal);
 };
 
-bool Map::BSTScatterTableKernel_GetAt_NavMeshInfoMap(Node* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal) {
+bool Map::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTArray_NavMeshInfoMap(Node* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal) {
     Node* found = 0;
     if (buckets) {
         Node* nd = &buckets[(capacity - 1) & hash];
@@ -1370,10 +1370,10 @@ bool Map::BSTScatterTableKernel_GetAt_NavMeshInfoMap(Node* buckets, uint32_t has
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_NavMeshInfoMap
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTArray_NavMeshInfoMap
 
 // @f4 0x140751b60
-namespace ns_BSTScatterTableKernel_GetAt_NavMeshInfoMap_2 {
+namespace ns_BSTScatterTableKernel_GetAt_NavMeshInfoMap {
 struct TableEntry
 {
 	uint32_t key;
@@ -1390,7 +1390,7 @@ struct TableHeader
 };
 
 // Finds the entry for key in the bucket chain and copies its value out.
-bool BSTScatterTableKernel_GetAt_NavMeshInfoMap_2(TableHeader* table, TableEntry* entries, uint32_t hash, const uint32_t* key, void** value)
+bool BSTScatterTableKernel_GetAt_NavMeshInfoMap(TableHeader* table, TableEntry* entries, uint32_t hash, const uint32_t* key, void** value)
 {
 	TableEntry* found = NULL;
 	if (entries)
@@ -1414,10 +1414,10 @@ bool BSTScatterTableKernel_GetAt_NavMeshInfoMap_2(TableHeader* table, TableEntry
 		*value = found->value;
 	return ok;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_NavMeshInfoMap_2
+}   // namespace ns_BSTScatterTableKernel_GetAt_NavMeshInfoMap
 
 // @f4 0x140751bd0
-namespace ns_BSTScatterTableBase_KillTable_void_u_int_NavMeshInfo_bool {
+namespace ns_BSTScatterTableBase_KillTable_NavMeshInfo {
 // Releases one tracked element and, when requested, frees the element array.
 extern "C" void MemoryManager_UpdateInitState(void* a1, void* a2);
 extern "C" void MemoryManager_Deallocate(void* a1, void* a2, uint32_t a3);
@@ -1442,7 +1442,7 @@ struct ElementContainer {
     TrackedElement* elements;
 };
 
-void BSTScatterTableBase_KillTable_void_u_int_NavMeshInfo_bool(ElementContainer* self, void (*release)(TrackedElement*, void*), bool clearAll)
+void BSTScatterTableBase_KillTable_NavMeshInfo(ElementContainer* self, void (*release)(TrackedElement*, void*), bool clearAll)
 {
     TrackedElement* elements = self->elements;
     if (elements) {
@@ -1476,10 +1476,10 @@ void BSTScatterTableBase_KillTable_void_u_int_NavMeshInfo_bool(ElementContainer*
     self->field08 = count;
     self->field0c = count;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_void_u_int_NavMeshInfo_bool
+}   // namespace ns_BSTScatterTableBase_KillTable_NavMeshInfo
 
 // @f4 0x140751c90
-namespace ns_BSTScatterTableBase_KillTable_NavMeshInfoMap {
+namespace ns_BSTScatterTableBase_KillTable_uint64_BSNavmeshInfo {
 struct PoolEntry {
     char field_00[8];
     char payload[8];
@@ -1503,7 +1503,7 @@ extern PoolAllocator MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
 void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
-void BSTScatterTableBase_KillTable_NavMeshInfoMap(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
+void BSTScatterTableBase_KillTable_uint64_BSNavmeshInfo(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
@@ -1531,10 +1531,10 @@ void BSTScatterTableBase_KillTable_NavMeshInfoMap(PoolOwner* owner, void (*relea
     owner->field_08 = owner->count;
     owner->field_0C = owner->count;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_NavMeshInfoMap
+}   // namespace ns_BSTScatterTableBase_KillTable_uint64_BSNavmeshInfo
 
 // @f4 0x140751d50
-namespace ns_BSTScatterTableKernel_SetAt_NavMeshInfoMap {
+namespace ns_BSTScatterTableKernel_SetAt_NavMeshInfo_NoOpPreviousValueFunctor {
 struct HashEntry
 {
     uint32_t key;
@@ -1551,8 +1551,8 @@ struct HashTable
     HashEntry* chainEnd;
 };
 
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_NavMeshInfoMap(HashTable* table, HashEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
+extern HashEntry* BSTScatterTableKernel_GetNewEntry_NavMeshInfo(HashTable* table, HashEntry* entries);
+extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 inline void Fill(HashEntry* entry, HashEntry* next, const uint32_t* key, const uintptr_t* value)
 {
@@ -1574,7 +1574,7 @@ inline HashEntry* Find(HashTable* table, HashEntry* start, const uint32_t* key)
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_NavMeshInfoMap(HashTable* table, HashEntry* entries, uint32_t hash, const uint32_t* key, const uintptr_t* value)
+bool BSTScatterTableKernel_SetAt_NavMeshInfo_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, uint32_t hash, const uint32_t* key, const uintptr_t* value)
 {
     bool inserted = false;
     if (entries) {
@@ -1589,10 +1589,10 @@ bool BSTScatterTableKernel_SetAt_NavMeshInfoMap(HashTable* table, HashEntry* ent
                 found->value = *value;
                 inserted = true;
             } else {
-                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_NavMeshInfoMap(table, entries);
+                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_NavMeshInfo(table, entries);
                 if (freeEntry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_u_int_u_int_u_int(&residentHash, bucket->key, 0);
+                    BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
                     if (bucket == home) {
                         Fill(freeEntry, bucket->next, key, value);
@@ -1612,10 +1612,10 @@ bool BSTScatterTableKernel_SetAt_NavMeshInfoMap(HashTable* table, HashEntry* ent
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_NavMeshInfoMap
+}   // namespace ns_BSTScatterTableKernel_SetAt_NavMeshInfo_NoOpPreviousValueFunctor
 
 // @f4 0x140751ec0
-namespace ns_BSTScatterTableKernel_SetAt_NavMeshInfoMap_2 {
+namespace ns_BSTScatterTableKernel_SetAt_uint64_BSTArray_BSNavmeshInfo_NoOpPreviousValueFunctor {
 // BSTScatterTable<uint64_t, uint64_t>  // src: modding community
 struct ScatterTableEntry {
     uint64_t           key;
@@ -1631,8 +1631,8 @@ struct ScatterTableEntry {
 
 struct BSTScatterTable;
 
-extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_NavMeshInfoMap_2(BSTScatterTable* table, ScatterTableEntry* entries);
-extern "C" void               BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
+extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BSTArray_BSNavmeshInfo(BSTScatterTable* table, ScatterTableEntry* entries);
+extern "C" void               BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 
 struct BSTScatterTable {
     uint32_t           flagsOrReserved;
@@ -1642,14 +1642,14 @@ struct BSTScatterTable {
     ScatterTableEntry* sentinel;
 
     // BSTScatterTable<uint64_t, uint64_t>::InsertEntry instantiation; exact owner unverified
-    bool BSTScatterTableKernel_SetAt_NavMeshInfoMap_2(
+    bool BSTScatterTableKernel_SetAt_uint64_BSTArray_BSNavmeshInfo_NoOpPreviousValueFunctor(
         ScatterTableEntry* entries,
         uint32_t           hash,
         const uint64_t*    key,
         const uint64_t*    value);
 };
 
-bool BSTScatterTable::BSTScatterTableKernel_SetAt_NavMeshInfoMap_2(
+bool BSTScatterTable::BSTScatterTableKernel_SetAt_uint64_BSTArray_BSNavmeshInfo_NoOpPreviousValueFunctor(
     ScatterTableEntry* entries,
     uint32_t           hash,
     const uint64_t*    key,
@@ -1673,10 +1673,10 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_NavMeshInfoMap_2(
             } while (cur != sentinel);
 
             if (!result) {
-                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_NavMeshInfoMap_2(this, entries);
+                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSTArray_BSNavmeshInfo(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&existingHash, entry->key, 0);
+                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
                     ScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
                         freeEntry->Set(*key, *value, entry->next);
@@ -1700,10 +1700,10 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_NavMeshInfoMap_2(
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_NavMeshInfoMap_2
+}   // namespace ns_BSTScatterTableKernel_SetAt_uint64_BSTArray_BSNavmeshInfo_NoOpPreviousValueFunctor
 
 // @f4 0x140752030
-namespace ns_BSTScatterTableBase_SetAtImpl_NavMeshInfoMap {
+namespace ns_BSTScatterTableBase_SetAtImpl_uint_NavMeshInfo_BSTScatterTableKernel {
 struct Key {
     uint32_t value;
 };
@@ -1713,85 +1713,85 @@ struct Object {
     void* field_20;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_NavMeshInfoMap(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
-void BSTScatterTableBase_Rehash_NavMeshInfoMap(Object* object);
+void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
+bool BSTScatterTableKernel_SetAt_NavMeshInfo_NoOpPreviousValueFunctor(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
+void BSTScatterTableBase_Rehash_NavMeshInfo(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_NavMeshInfoMap(Object* object, uint32_t* id, void* arg, void* extra)
+void BSTScatterTableBase_SetAtImpl_uint_NavMeshInfo_BSTScatterTableKernel(Object* object, uint32_t* id, void* arg, void* extra)
 {
     Key key;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&key, *id, 0);
+    BSCRC32_GenerateCRC_2(&key, *id, 0);
     uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_NavMeshInfoMap(object, object->field_20, value, id, arg, extra))
-        BSTScatterTableBase_Rehash_NavMeshInfoMap(object);
+    while (!BSTScatterTableKernel_SetAt_NavMeshInfo_NoOpPreviousValueFunctor(object, object->field_20, value, id, arg, extra))
+        BSTScatterTableBase_Rehash_NavMeshInfo(object);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_NavMeshInfoMap
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_NavMeshInfo_BSTScatterTableKernel
 
 // @f4 0x1407520c0
-namespace ns_BSTScatterTableBase_SetAtImpl_NavMeshInfoMap_2 {
+namespace ns_BSTScatterTableBase_SetAtImpl_uint64_BSTArray_BSNavmeshInfo_BSTScatterTableKernel {
 struct ScatterTableEntry;
 
-struct BSTScatterTableBase_SetAtImpl_NavMeshInfoMap_2_Table {
+struct BSTScatterTableBase_SetAtImpl_uint64_BSTArray_BSNavmeshInfo_BSTScatterTableKernel_Table {
     uint8_t base[0x20];
     ScatterTableEntry* entries;
 };
 
-struct BSTScatterTableBase_SetAtImpl_NavMeshInfoMap_2_Hash {
+struct BSTScatterTableBase_SetAtImpl_uint64_BSTArray_BSNavmeshInfo_BSTScatterTableKernel_Hash {
     uint32_t value;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(BSTScatterTableBase_SetAtImpl_NavMeshInfoMap_2_Hash* result, uint64_t key, int seed);
-bool BSTScatterTableKernel_SetAt_NavMeshInfoMap_2(BSTScatterTableBase_SetAtImpl_NavMeshInfoMap_2_Table* table, ScatterTableEntry* entries, uint32_t hash, const uint64_t* key, const uint64_t* value, const uint64_t* extra);
-void BSTScatterTableBase_Rehash_NavMeshInfoMap_2(BSTScatterTableBase_SetAtImpl_NavMeshInfoMap_2_Table* table);
+void BSCRC32_GenerateCRC_uint64(BSTScatterTableBase_SetAtImpl_uint64_BSTArray_BSNavmeshInfo_BSTScatterTableKernel_Hash* result, uint64_t key, int seed);
+bool BSTScatterTableKernel_SetAt_uint64_BSTArray_BSNavmeshInfo_NoOpPreviousValueFunctor(BSTScatterTableBase_SetAtImpl_uint64_BSTArray_BSNavmeshInfo_BSTScatterTableKernel_Table* table, ScatterTableEntry* entries, uint32_t hash, const uint64_t* key, const uint64_t* value, const uint64_t* extra);
+void BSTScatterTableBase_Rehash_BSTArray_BSNavmeshInfo(BSTScatterTableBase_SetAtImpl_uint64_BSTArray_BSNavmeshInfo_BSTScatterTableKernel_Table* table);
 
 // Hashes the key and inserts it into the scatter table, growing the table until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_NavMeshInfoMap_2(BSTScatterTableBase_SetAtImpl_NavMeshInfoMap_2_Table* table, const uint64_t* key, const uint64_t* value, const uint64_t* extra)
+void BSTScatterTableBase_SetAtImpl_uint64_BSTArray_BSNavmeshInfo_BSTScatterTableKernel(BSTScatterTableBase_SetAtImpl_uint64_BSTArray_BSNavmeshInfo_BSTScatterTableKernel_Table* table, const uint64_t* key, const uint64_t* value, const uint64_t* extra)
 {
-    BSTScatterTableBase_SetAtImpl_NavMeshInfoMap_2_Hash result;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&result, *key, 0);
+    BSTScatterTableBase_SetAtImpl_uint64_BSTArray_BSNavmeshInfo_BSTScatterTableKernel_Hash result;
+    BSCRC32_GenerateCRC_uint64(&result, *key, 0);
     uint32_t hash = result.value;
-    while (!BSTScatterTableKernel_SetAt_NavMeshInfoMap_2(table, table->entries, hash, key, value, extra)) {
-        BSTScatterTableBase_Rehash_NavMeshInfoMap_2(table);
+    while (!BSTScatterTableKernel_SetAt_uint64_BSTArray_BSNavmeshInfo_NoOpPreviousValueFunctor(table, table->entries, hash, key, value, extra)) {
+        BSTScatterTableBase_Rehash_BSTArray_BSNavmeshInfo(table);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_NavMeshInfoMap_2
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint64_BSTArray_BSNavmeshInfo_BSTScatterTableKernel
 
 // @f4 0x140752160
 namespace ns_BSScrapArray_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_ctor {
-void BSTArray_ctor_NavMeshInfoMap(void*);
+void BSTArray_ctor_BSNavmeshInfo_uint(void*);
 
 void* BSScrapArray_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_ctor(void* apArg1)
 {
-    BSTArray_ctor_NavMeshInfoMap(apArg1);
+    BSTArray_ctor_BSNavmeshInfo_uint(apArg1);
     return apArg1;
 }
 }   // namespace ns_BSScrapArray_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_ctor
 
 // @f4 0x140752180
-namespace ns_BSScrapArray_BSNavmeshInfo_ctor_u_int_u_int {
-void BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_ctor_u_int_u_int(void* apThis);
+namespace ns_BSScrapArray_BSNavmeshInfo_ctor_NavMeshInfoMap {
+void BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_ctor_uint(void* apThis);
 
-void* BSScrapArray_BSNavmeshInfo_ctor_u_int_u_int(void* apThis)
+void* BSScrapArray_BSNavmeshInfo_ctor_uint(void* apThis)
 {
-	BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_ctor_u_int_u_int(apThis);
+	BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_ctor_uint(apThis);
 	return apThis;
 }
-}   // namespace ns_BSScrapArray_BSNavmeshInfo_ctor_u_int_u_int
+}   // namespace ns_BSScrapArray_BSNavmeshInfo_ctor_NavMeshInfoMap
 
 // @f4 0x1407521a0
-namespace ns_BSScrapArray_NavMeshInfo_ctor_u_int_u_int {
-void BSTArray_NavMeshInfo_BSScrapArrayAllocator_ctor_u_int_u_int(void* apThis);
+namespace ns_BSScrapArray_NavMeshInfo_ctor_uint {
+void BSTArray_NavMeshInfo_BSScrapArrayAllocator_ctor_uint(void* apThis);
 
-void* BSScrapArray_NavMeshInfo_ctor_u_int_u_int(void* apThis)
+void* BSScrapArray_NavMeshInfo_ctor_uint(void* apThis)
 {
-	BSTArray_NavMeshInfo_BSScrapArrayAllocator_ctor_u_int_u_int(apThis);
+	BSTArray_NavMeshInfo_BSScrapArrayAllocator_ctor_uint(apThis);
 	return apThis;
 }
-}   // namespace ns_BSScrapArray_NavMeshInfo_ctor_u_int_u_int
+}   // namespace ns_BSScrapArray_NavMeshInfo_ctor_uint
 
 // @f4 0x1407521c0
-namespace ns_BSScrapArray_NavMeshInfo_ctor_void {
+namespace ns_BSScrapArray_NavMeshInfo_ctor_NavMeshInfoMap {
 // Stand-in (Q5 flagged until include/ has the class).
 class Cls {
 public:
@@ -1801,12 +1801,12 @@ public:
     char pad[4];        // +0x14 .. +0x17 (Q4 debt)
     void* f18;          // +0x18
 
-    Cls* BSScrapArray_NavMeshInfo_ctor_void();
+    Cls* BSScrapArray_NavMeshInfo_ctor_NavMeshInfoMap();
 };
 
 extern void BSTArrayBase_ctor(void*);
 
-Cls* Cls::BSScrapArray_NavMeshInfo_ctor_void()
+Cls* Cls::BSScrapArray_NavMeshInfo_ctor_NavMeshInfoMap()
 {
     f00 = 0;
     f08 = 0;
@@ -1814,7 +1814,7 @@ Cls* Cls::BSScrapArray_NavMeshInfo_ctor_void()
     BSTArrayBase_ctor(&f18);
     return this;
 }
-}   // namespace ns_BSScrapArray_NavMeshInfo_ctor_void
+}   // namespace ns_BSScrapArray_NavMeshInfo_ctor_NavMeshInfoMap
 
 // @f4 0x1407521f0
 namespace ns_BSScrapArray_unsigned_int64_ctor {
@@ -1828,7 +1828,7 @@ void* BSScrapArray_unsigned_int64_ctor(void* apThis)
 }   // namespace ns_BSScrapArray_unsigned_int64_ctor
 
 // @f4 0x140752210
-namespace ns_BSTArray_ctor_NavMeshInfoMap {
+namespace ns_BSTArray_ctor_BSNavmeshInfo_BSScrapArrayAllocator {
 // The scrap-heap block of a BSScrapArray.  src: RTTI (BSTArrayAllocatorFunctor<BSScrapArrayAllocator>)
 class BSScrapArrayAllocator {
 public:
@@ -1864,10 +1864,10 @@ ScrapPointerArray::ScrapPointerArray(uint32_t capacity, uint32_t count)
         base.size = count;
     }
 }
-}   // namespace ns_BSTArray_ctor_NavMeshInfoMap
+}   // namespace ns_BSTArray_ctor_BSNavmeshInfo_BSScrapArrayAllocator
 
 // @f4 0x1407522a0
-namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_ctor_u_int_u_int {
+namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_ctor_NavMeshInfoMap {
 struct ArrayCount
 {
     uint32_t size;
@@ -1895,12 +1895,12 @@ struct ScrapPointerArray : BSScrapArrayAllocator
 {
     ArrayCount count;
 
-    ScrapPointerArray* BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_ctor_u_int_u_int(uint32_t capacity, uint32_t size);
+    ScrapPointerArray* BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_ctor_uint(uint32_t capacity, uint32_t size);
 };
 
 extern const char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 
-ScrapPointerArray* ScrapPointerArray::BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_ctor_u_int_u_int(uint32_t capacity, uint32_t size)
+ScrapPointerArray* ScrapPointerArray::BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_ctor_uint(uint32_t capacity, uint32_t size)
 {
     this->BSScrapArrayAllocator::BSScrapArrayAllocator();
     BSTArrayBase_ctor(&count);
@@ -1914,10 +1914,10 @@ ScrapPointerArray* ScrapPointerArray::BSTArray_BSNavmeshInfo_BSScrapArrayAllocat
     }
     return this;
 }
-}   // namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_ctor_u_int_u_int
+}   // namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_ctor_NavMeshInfoMap
 
 // @f4 0x140752330
-namespace ns_BSTArray_NavMeshInfo_BSScrapArrayAllocator_ctor_u_int_u_int {
+namespace ns_BSTArray_NavMeshInfo_BSScrapArrayAllocator_ctor_uint {
 void BSTArrayBase_ctor(BSTArrayBase* base);
 bool BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
 
@@ -1942,10 +1942,10 @@ ScrapPointerArray* ScrapPointerArray::Construct(uint32_t capacity, uint32_t coun
     }
     return this;
 }
-}   // namespace ns_BSTArray_NavMeshInfo_BSScrapArrayAllocator_ctor_u_int_u_int
+}   // namespace ns_BSTArray_NavMeshInfo_BSScrapArrayAllocator_ctor_uint
 
 // @f4 0x1407523c0
-namespace ns_BSTArray_NavMeshInfo_BSScrapArrayAllocator_ctor_void {
+namespace ns_BSTArray_NavMeshInfo_BSScrapArrayAllocator_ctor_NavMeshInfoMap {
 // Stand-in (Q5 flagged until include/ has the class).
 class Cls {
 public:
@@ -1955,12 +1955,12 @@ public:
     char pad[4];        // +0x14 .. +0x17 (Q4 debt)
     void* f18;          // +0x18
 
-    Cls* BSTArray_NavMeshInfo_BSScrapArrayAllocator_ctor_void();
+    Cls* BSTArray_NavMeshInfo_BSScrapArrayAllocator_ctor_NavMeshInfoMap();
 };
 
 extern void BSTArrayBase_ctor(void*);
 
-Cls* Cls::BSTArray_NavMeshInfo_BSScrapArrayAllocator_ctor_void()
+Cls* Cls::BSTArray_NavMeshInfo_BSScrapArrayAllocator_ctor_NavMeshInfoMap()
 {
     f00 = 0;
     f08 = 0;
@@ -1968,7 +1968,7 @@ Cls* Cls::BSTArray_NavMeshInfo_BSScrapArrayAllocator_ctor_void()
     BSTArrayBase_ctor(&f18);
     return this;
 }
-}   // namespace ns_BSTArray_NavMeshInfo_BSScrapArrayAllocator_ctor_void
+}   // namespace ns_BSTArray_NavMeshInfo_BSScrapArrayAllocator_ctor_NavMeshInfoMap
 
 // @f4 0x1407523f0
 namespace ns_BSTArray_unsigned_int64_BSScrapArrayAllocator_ctor {
@@ -2095,7 +2095,7 @@ void UInt64ArrayScrap::BSScrapArray_unsigned_int64_dtor()
 }   // namespace ns_BSScrapArray_unsigned_int64_dtor
 
 // @f4 0x140752810
-namespace ns_BSTArray_dtor_NavMeshInfoMap {
+namespace ns_BSTArray_dtor_BSNavmeshInfo_BSScrapArrayAllocator {
 // An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
 struct ArrayCount {
     uint32_t size;
@@ -2108,14 +2108,14 @@ struct AllocatorArray {
     uint32_t unknown014;
     ArrayCount count;
 
-    void BSTArray_dtor_NavMeshInfoMap();
+    void BSTArray_dtor_BSNavmeshInfo_BSScrapArrayAllocator();
 };
 
 void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
 void BSTArrayBase_dtor(ArrayCount* count);
 
 // Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSTArray_dtor_NavMeshInfoMap()
+void AllocatorArray::BSTArray_dtor_BSNavmeshInfo_BSScrapArrayAllocator()
 {
     if (data) {
         BSScrapArrayAllocator_Deallocate(this);
@@ -2123,7 +2123,7 @@ void AllocatorArray::BSTArray_dtor_NavMeshInfoMap()
     }
     BSTArrayBase_dtor(&count);
 }
-}   // namespace ns_BSTArray_dtor_NavMeshInfoMap
+}   // namespace ns_BSTArray_dtor_BSNavmeshInfo_BSScrapArrayAllocator
 
 // @f4 0x140752840
 namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_dtor_NavMeshInfoMap {
@@ -2204,7 +2204,7 @@ void AllocatorArray::BSTArray_unsigned_int64_BSScrapArrayAllocator_dtor()
 }   // namespace ns_BSTArray_unsigned_int64_BSScrapArrayAllocator_dtor
 
 // @f4 0x140752970
-namespace ns_BSTScatterTableBase_dtor_NavMeshInfoMap {
+namespace ns_BSTScatterTableBase_dtor_NavMeshInfo {
 struct Entry {
     void* value;
     void* owner;
@@ -2221,21 +2221,21 @@ struct Collection {
     Entry* entries;
 };
 
-void BSTScatterTableKernel_NoOpFunctor_u_int_NavMeshInfo(Entry* entry, void** owner);
+void BSTScatterTableKernel_NoOpFunctor_NavMeshInfo(Entry* entry, void** owner);
 extern char MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* heap, uint32_t* flags);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
 
 // Releases every entry that still holds data, frees the entry storage and resets the collection.
-void BSTScatterTableBase_dtor_NavMeshInfoMap(Collection* object)
+void BSTScatterTableBase_dtor_NavMeshInfo(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
         uint32_t count = object->size;
         while (count-- != 0) {
             if (entry->data) {
-                BSTScatterTableKernel_NoOpFunctor_u_int_NavMeshInfo(entry, &entry->owner);
+                BSTScatterTableKernel_NoOpFunctor_NavMeshInfo(entry, &entry->owner);
                 entry->data = 0;
             }
             ++entry;
@@ -2254,10 +2254,10 @@ void BSTScatterTableBase_dtor_NavMeshInfoMap(Collection* object)
     object->capacity = 0;
     object->flags = 0;
 }
-}   // namespace ns_BSTScatterTableBase_dtor_NavMeshInfoMap
+}   // namespace ns_BSTScatterTableBase_dtor_NavMeshInfo
 
 // @f4 0x140752a30
-namespace ns_BSTScatterTableBase_dtor_NavMeshInfoMap_2 {
+namespace ns_BSTScatterTableBase_dtor_uint64_BSNavmeshInfo {
 struct Entry {
     void* value;
     void* owner;
@@ -2274,21 +2274,21 @@ struct Collection {
     Entry* entries;
 };
 
-void BSTScatterTableKernel_NoOpFunctor_u_int64_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator(Entry* entry, void** owner);
+void BSTScatterTableKernel_NoOpFunctor_BSTArray_BSNavmeshInfo(Entry* entry, void** owner);
 extern char MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* heap, uint32_t* flags);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
 
 // Releases every entry that still holds data, frees the entry storage and resets the collection.
-void BSTScatterTableBase_dtor_NavMeshInfoMap_2(Collection* object)
+void BSTScatterTableBase_dtor_uint64_BSNavmeshInfo(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
         uint32_t count = object->size;
         while (count-- != 0) {
             if (entry->data) {
-                BSTScatterTableKernel_NoOpFunctor_u_int64_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator(entry, &entry->owner);
+                BSTScatterTableKernel_NoOpFunctor_BSTArray_BSNavmeshInfo(entry, &entry->owner);
                 entry->data = 0;
             }
             ++entry;
@@ -2307,7 +2307,7 @@ void BSTScatterTableBase_dtor_NavMeshInfoMap_2(Collection* object)
     object->capacity = 0;
     object->flags = 0;
 }
-}   // namespace ns_BSTScatterTableBase_dtor_NavMeshInfoMap_2
+}   // namespace ns_BSTScatterTableBase_dtor_uint64_BSNavmeshInfo
 
 // @f4 0x140752d60
 namespace ns_BSContainer_ArrayElementDeleter_BSNavmeshInfo_operator_call {
@@ -2368,7 +2368,7 @@ void* BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_scalar_deleting_dtor_NavMeshI
 }   // namespace ns_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_scalar_deleting_dtor_NavMeshInfoMap
 
 // @f4 0x140752e70
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_NavMeshInfoMap {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_NavMeshInfo {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -2383,17 +2383,17 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_NavMeshInfoMap(void** self, uint32_t flags) {
+void* BSTScatterTableEntry_scalar_deleting_dtor_NavMeshInfo(void** self, uint32_t flags) {
     self[2] = nullptr;
     if (flags & 1) {
         HeapFree(self);
     }
     return self;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_NavMeshInfoMap
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_NavMeshInfo
 
 // @f4 0x140752ec0
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_NavMeshInfoMap_2 {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSTArray_BSNavmeshInfo {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
@@ -2407,7 +2407,7 @@ struct OwnedObject
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_NavMeshInfoMap_2(OwnedObject* object, uint32_t flags)
+void* BSTScatterTableEntry_scalar_deleting_dtor_BSTArray_BSNavmeshInfo(OwnedObject* object, uint32_t flags)
 {
     object->payload = 0;
 
@@ -2419,7 +2419,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_NavMeshInfoMap_2(OwnedObject* ob
     }
     return object;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_NavMeshInfoMap_2
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSTArray_BSNavmeshInfo
 
 // @f4 0x140752f10
 namespace ns_BSNavmeshInfo_scalar_deleting_dtor {
@@ -2559,7 +2559,7 @@ void* NavMeshInfoMap_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_NavMeshInfoMap_scalar_deleting_dtor
 
 // @f4 0x1407530d0
-namespace ns_BSTArray_Add_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator {
+namespace ns_BSTArray_Add_BSNavmeshInfo_BSScrapArrayAllocator {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
 class BSScrapArrayAllocator
 {
@@ -2577,7 +2577,7 @@ struct ScrapPointerArray : BSScrapArrayAllocator, BSTArrayBase
 };
 
 // Appends one element and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_Add_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator(ScrapPointerArray* array, void* const& value)
+uint32_t BSTArray_Add_BSNavmeshInfo_BSScrapArrayAllocator(ScrapPointerArray* array, void* const& value)
 {
     const uint32_t available = array->capacity;
     ScrapAllocatorFunctor allocator(array);
@@ -2588,7 +2588,7 @@ uint32_t BSTArray_Add_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator(ScrapPointerA
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator
+}   // namespace ns_BSTArray_Add_BSNavmeshInfo_BSScrapArrayAllocator
 
 // @f4 0x140753130
 namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_Add_NavMeshInfoMap {
@@ -2710,7 +2710,7 @@ uint32_t BSTArray_unsigned_int64_BSScrapArrayAllocator_Add(ScrapArray* array, vo
 }   // namespace ns_BSTArray_unsigned_int64_BSScrapArrayAllocator_Add
 
 // @f4 0x1407532b0
-namespace ns_BSTArray_AddUninitialized_NavMeshInfoMap {
+namespace ns_BSTArray_AddUninitialized_BSNavmeshInfo_BSScrapArrayAllocator {
 // The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
 class BSScrapArrayAllocator {
 public:
@@ -2723,17 +2723,17 @@ public:
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSScrapArrayAllocator, public BSTArrayBase {
 public:
-    uint32_t BSTArray_AddUninitialized_NavMeshInfoMap();
+    uint32_t BSTArray_AddUninitialized_BSNavmeshInfo_BSScrapArrayAllocator();
 };
 
 // Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_AddUninitialized_NavMeshInfoMap()
+uint32_t Array::BSTArray_AddUninitialized_BSNavmeshInfo_BSScrapArrayAllocator()
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
     return AddUninitialized(functor, oldCapacity, 8);
 }
-}   // namespace ns_BSTArray_AddUninitialized_NavMeshInfoMap
+}   // namespace ns_BSTArray_AddUninitialized_BSNavmeshInfo_BSScrapArrayAllocator
 
 // @f4 0x1407532f0
 namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_AddUninitialized_NavMeshInfoMap {
@@ -2811,7 +2811,7 @@ uint32_t UInt64ArrayScrap::AddUninitialized()
 }   // namespace ns_BSTArray_unsigned_int64_BSScrapArrayAllocator_AddUninitialized
 
 // @f4 0x1407533f0
-namespace ns_BSTScatterTableHeapAllocator_Allocate_NavMeshInfoMap {
+namespace ns_BSTScatterTableHeapAllocator_Allocate_NavMeshInfo {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -2821,7 +2821,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_NavMeshInfoMap(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_NavMeshInfo(ArrayAllocator*, uint32_t count)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2829,10 +2829,10 @@ void* BSTScatterTableHeapAllocator_Allocate_NavMeshInfoMap(ArrayAllocator*, uint
     const size_t elementSize = 24;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_NavMeshInfoMap
+}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_NavMeshInfo
 
 // @f4 0x140753440
-namespace ns_BSTScatterTableHeapAllocator_Allocate_NavMeshInfoMap_2 {
+namespace ns_BSTScatterTableHeapAllocator_Allocate_BSTArray_BSNavmeshInfo {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -2842,7 +2842,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_NavMeshInfoMap_2(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_BSTArray_BSNavmeshInfo(ArrayAllocator*, uint32_t count)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2850,10 +2850,10 @@ void* BSTScatterTableHeapAllocator_Allocate_NavMeshInfoMap_2(ArrayAllocator*, ui
     const size_t elementSize = 24;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_NavMeshInfoMap_2
+}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSTArray_BSNavmeshInfo
 
 // @f4 0x140753590
-namespace ns_BSTArray_Clear_NavMeshInfoMap {
+namespace ns_BSTArray_Clear_BSNavmeshInfo_BSScrapArrayAllocator {
 class NiAVObject {
 public:
     uint8_t pad0[0x8];
@@ -2864,10 +2864,10 @@ void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
 
 class NiCamera : public NiAVObject {
 public:
-    void BSTArray_Clear_NavMeshInfoMap(bool enable);
+    void BSTArray_Clear_BSNavmeshInfo_BSScrapArrayAllocator(bool enable);
 };
 
-void NiCamera::BSTArray_Clear_NavMeshInfoMap(bool enable)
+void NiCamera::BSTArray_Clear_BSNavmeshInfo_BSScrapArrayAllocator(bool enable)
 {
     if (unk08) {
         if (enable) {
@@ -2876,7 +2876,7 @@ void NiCamera::BSTArray_Clear_NavMeshInfoMap(bool enable)
         *((uint32_t*)this + 6) = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_NavMeshInfoMap
+}   // namespace ns_BSTArray_Clear_BSNavmeshInfo_BSScrapArrayAllocator
 
 // @f4 0x1407535c0
 namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_Clear_NavMeshInfoMap {
@@ -2957,7 +2957,7 @@ void NiCamera::BSTArray_unsigned_int64_BSScrapArrayAllocator_Clear(bool enable)
 }   // namespace ns_BSTArray_unsigned_int64_BSScrapArrayAllocator_Clear
 
 // @f4 0x140753740
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_NavMeshInfoMap {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_NavMeshInfo {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2966,17 +2966,17 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_NavMeshInfoMap(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_NavMeshInfo(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_NavMeshInfoMap
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_NavMeshInfo
 
 // @f4 0x140753780
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_NavMeshInfoMap_2 {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSTArray_BSNavmeshInfo {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2985,17 +2985,17 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_NavMeshInfoMap_2(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_BSTArray_BSNavmeshInfo(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_NavMeshInfoMap_2
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSTArray_BSNavmeshInfo
 
 // @f4 0x140753960
-namespace ns_BSTScatterTableKernel_GetAt_NavMeshInfoMap_3 {
+namespace ns_BSTScatterTableKernel_GetAt_NavMeshInfoMap_2 {
 // One entry of the hash map: key, value, chain link.
 struct Entry {
     uint32_t key;            // 00
@@ -3010,11 +3010,11 @@ struct ScatterTable {
     char pad08[8];
     Entry* sentinel;   // 10 (end of chain)
 
-    Entry* BSTScatterTableKernel_GetAt_NavMeshInfoMap_3(Entry* entries, uint32_t hash, const uint32_t& key);
+    Entry* BSTScatterTableKernel_GetAt_NavMeshInfoMap_2(Entry* entries, uint32_t hash, const uint32_t& key);
 };
 
 // BSTScatterTable::find: the entry for `key` in the chain of its bucket, or null.
-Entry* ScatterTable::BSTScatterTableKernel_GetAt_NavMeshInfoMap_3(Entry* entries, uint32_t hash, const uint32_t& key)
+Entry* ScatterTable::BSTScatterTableKernel_GetAt_NavMeshInfoMap_2(Entry* entries, uint32_t hash, const uint32_t& key)
 {
     Entry* result = NULL;
     if (entries != NULL)
@@ -3035,10 +3035,10 @@ Entry* ScatterTable::BSTScatterTableKernel_GetAt_NavMeshInfoMap_3(Entry* entries
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_NavMeshInfoMap_3
+}   // namespace ns_BSTScatterTableKernel_GetAt_NavMeshInfoMap_2
 
 // @f4 0x1407539c0
-namespace ns_BSTScatterTableKernel_GetAt_NavMeshInfoMap_4 {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTArray_NavMeshInfoMap_2 {
 // One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
 struct ScatterEntry24 {
     uint64_t key;          // 00
@@ -3062,7 +3062,7 @@ inline ScatterEntry24* SlotFor(const ScatterTable24* table, ScatterEntry24* entr
 }
 
 // src: reasoned name. Looks up key in the chain for hash; returns its entry, or NULL.
-ScatterEntry24* BSTScatterTableKernel_GetAt_NavMeshInfoMap_4(ScatterTable24* table, ScatterEntry24* entries, uint32_t hash, const uint64_t* key)
+ScatterEntry24* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTArray_NavMeshInfoMap_2(ScatterTable24* table, ScatterEntry24* entries, uint32_t hash, const uint64_t* key)
 {
     ScatterEntry24* result = NULL;
     if (entries) {
@@ -3079,11 +3079,11 @@ ScatterEntry24* BSTScatterTableKernel_GetAt_NavMeshInfoMap_4(ScatterTable24* tab
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_NavMeshInfoMap_4
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTArray_NavMeshInfoMap_2
 
 // @f4 0x140753a40
-namespace ns_BSTScatterTableBase_GetAtImpl_u_int_NavMeshInfo {
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* a_result, uint32_t a_key, uint32_t a_seed);
+namespace ns_BSTScatterTableBase_GetAtImpl_NavMeshInfo {
+void BSCRC32_GenerateCRC_2(uint32_t* a_result, uint32_t a_key, uint32_t a_seed);
 
 struct HashMapEntry
 {
@@ -3104,10 +3104,10 @@ struct HashMap
     HashMapEntry* entries;
 };
 
-bool BSTScatterTableBase_GetAtImpl_u_int_NavMeshInfo(const HashMap* a_map, const uint32_t& a_key, void*& a_value)
+bool BSTScatterTableBase_GetAtImpl_NavMeshInfo(const HashMap* a_map, const uint32_t& a_key, void*& a_value)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, a_key, 0);
+    BSCRC32_GenerateCRC_2(&hash, a_key, 0);
 
     const HashMapEntry* found = 0;
     if (a_map->entries) {
@@ -3129,11 +3129,11 @@ bool BSTScatterTableBase_GetAtImpl_u_int_NavMeshInfo(const HashMap* a_map, const
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_u_int_NavMeshInfo
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_NavMeshInfo
 
 // @f4 0x140753af0
-namespace ns_BSTScatterTableBase_GetAtImpl_u_int64_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t *hash, const void *key, uint32_t unk);
+namespace ns_BSTScatterTableBase_GetAtImpl_BSTArray_BSNavmeshInfo {
+void BSCRC32_GenerateCRC_uint64(uint32_t *hash, const void *key, uint32_t unk);
 
 // One chained entry of the map: the key, the value and the next entry.
 struct HashEntry {
@@ -3153,10 +3153,10 @@ struct HashTable {
     HashEntry *buckets;   // +0x20
 };
 
-bool BSTScatterTableBase_GetAtImpl_u_int64_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator(HashTable *table, const void **key, uint64_t *out)
+bool BSTScatterTableBase_GetAtImpl_BSTArray_BSNavmeshInfo(HashTable *table, const void **key, uint64_t *out)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
 
     HashEntry *found = 0;
     HashEntry *buckets = table->buckets;
@@ -3182,7 +3182,7 @@ bool BSTScatterTableBase_GetAtImpl_u_int64_BSTArray_BSNavmeshInfo_BSTArrayHeapAl
 
     return result;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_u_int64_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSTArray_BSNavmeshInfo
 
 // @f4 0x140753ba0
 namespace ns_GetKeyForNavMeshInfo {
@@ -3203,7 +3203,7 @@ uint32_t GetKeyForNavMeshInfo(uint64_t arg1)
 }   // namespace ns_GetKeyForNavMeshInfo
 
 // @f4 0x140753bd0
-namespace ns_BSTScatterTableKernel_GetNewEntry_NavMeshInfoMap {
+namespace ns_BSTScatterTableKernel_GetNewEntry_NavMeshInfo {
 // One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
 struct ScatterEntry24 {
     uint64_t key;          // 00
@@ -3221,7 +3221,7 @@ struct ScatterTable24 {
 };
 
 // src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
-ScatterEntry24* BSTScatterTableKernel_GetNewEntry_NavMeshInfoMap(ScatterTable24* table, ScatterEntry24* entries)
+ScatterEntry24* BSTScatterTableKernel_GetNewEntry_NavMeshInfo(ScatterTable24* table, ScatterEntry24* entries)
 {
     ScatterEntry24* result = NULL;
     const uint32_t freeCount = table->freeCount;
@@ -3238,10 +3238,10 @@ ScatterEntry24* BSTScatterTableKernel_GetNewEntry_NavMeshInfoMap(ScatterTable24*
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_NavMeshInfoMap
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_NavMeshInfo
 
 // @f4 0x140753c30
-namespace ns_BSTScatterTableKernel_GetNewEntry_NavMeshInfoMap_2 {
+namespace ns_BSTScatterTableKernel_GetNewEntry_BSTArray_BSNavmeshInfo {
 // One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
 struct ScatterEntry24 {
     uint64_t key;          // 00
@@ -3259,7 +3259,7 @@ struct ScatterTable24 {
 };
 
 // src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
-ScatterEntry24* BSTScatterTableKernel_GetNewEntry_NavMeshInfoMap_2(ScatterTable24* table, ScatterEntry24* entries)
+ScatterEntry24* BSTScatterTableKernel_GetNewEntry_BSTArray_BSNavmeshInfo(ScatterTable24* table, ScatterEntry24* entries)
 {
     ScatterEntry24* result = NULL;
     const uint32_t freeCount = table->freeCount;
@@ -3276,20 +3276,20 @@ ScatterEntry24* BSTScatterTableKernel_GetNewEntry_NavMeshInfoMap_2(ScatterTable2
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_NavMeshInfoMap_2
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSTArray_BSNavmeshInfo
 
 // @f4 0x140753da0
-namespace ns_BSTArray_InitialReserve_NavMeshInfoMap {
+namespace ns_BSTArray_InitialReserve_BSNavmeshInfo {
 struct DispatchView { const void* dispatch; void* receiver; };
 extern const char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
 
-void BSTArray_InitialReserve_NavMeshInfoMap(void* self, uint32_t index)
+void BSTArray_InitialReserve_BSNavmeshInfo(void* self, uint32_t index)
 {
     DispatchView view = { BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, self };
     BSTArrayBase_InitialReserve(static_cast<unsigned char*>(self) + 0x18, &view, index, 8);
 }
-}   // namespace ns_BSTArray_InitialReserve_NavMeshInfoMap
+}   // namespace ns_BSTArray_InitialReserve_BSNavmeshInfo
 
 // @f4 0x140753de0
 namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_InitialReserve_NavMeshInfoMap {
@@ -3347,7 +3347,7 @@ bool ScrapPointerArray::BSTArray_unsigned_int64_BSScrapArrayAllocator_InitialRes
 }   // namespace ns_BSTArray_unsigned_int64_BSScrapArrayAllocator_InitialReserve
 
 // @f4 0x140753ea0
-namespace ns_BSTArray_InitialSetup_NavMeshInfoMap {
+namespace ns_BSTArray_InitialSetup_BSNavmeshInfo {
 class ScrapHeap;
 
 // src: PDB 1.10.155
@@ -3371,7 +3371,7 @@ struct BSTArray_NavmeshInfoArray_BSScrapArrayAllocator
 };
 
 // BSTArray<BSTArray<BSNavmeshInfo *,BSTArrayHeapAllocator> *,BSScrapArrayAllocator>::InitialSetup  // src: PDB 1.10.155
-bool BSTArray_InitialSetup_NavMeshInfoMap(BSTArray_NavmeshInfoArray_BSScrapArrayAllocator* this_, unsigned int aiReserveSize, unsigned int aiInitialSize)
+bool BSTArray_InitialSetup_BSNavmeshInfo(BSTArray_NavmeshInfoArray_BSScrapArrayAllocator* this_, unsigned int aiReserveSize, unsigned int aiInitialSize)
 {
     BSTArrayBase* base = &this_->base;
     unsigned int initialSize = aiInitialSize;
@@ -3388,7 +3388,7 @@ bool BSTArray_InitialSetup_NavMeshInfoMap(BSTArray_NavmeshInfoArray_BSScrapArray
         base->size = initialSize;
     return result;
 }
-}   // namespace ns_BSTArray_InitialSetup_NavMeshInfoMap
+}   // namespace ns_BSTArray_InitialSetup_BSNavmeshInfo
 
 // @f4 0x140753f00
 namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_InitialSetup {
@@ -3460,20 +3460,20 @@ void BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_MoveItems(CharPtrArray* array,
 }   // namespace ns_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x140754090
-namespace ns_BSTScatterTableKernel_NoOpFunctor_u_int_NavMeshInfo {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_NavMeshInfo {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_u_int_NavMeshInfo()
+void BSTScatterTableKernel_NoOpFunctor_NavMeshInfo()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_u_int_NavMeshInfo
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_NavMeshInfo
 
 // @f4 0x1407540a0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_u_int64_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_BSTArray_BSNavmeshInfo {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_u_int64_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator()
+void BSTScatterTableKernel_NoOpFunctor_BSTArray_BSNavmeshInfo()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_u_int64_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSTArray_BSNavmeshInfo
 
 // @f4 0x1407540b0
 namespace ns_BSNavmeshInfo_QCell {
@@ -3586,52 +3586,52 @@ void* BSTScatterTableDefaultKVStorage_unsigned_int_NavMeshInfo_QKey(void* self)
 }   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_NavMeshInfo_QKey
 
 // @f4 0x140754110
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_NavMeshInfoMap {
+namespace ns_BSTScatterTableDefaultKVStorage_QKey_BSNavmeshInfo {
 // Returns the object it was given.
-void* BSTScatterTableDefaultKVStorage_QKey_NavMeshInfoMap(void* self)
+void* BSTScatterTableDefaultKVStorage_QKey_BSNavmeshInfo(void* self)
 {
     return self;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_NavMeshInfoMap
+}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_BSNavmeshInfo
 
 // @f4 0x140754120
-namespace ns_BSTScatterTableEntry_QKey_NavMeshInfoMap {
+namespace ns_BSTScatterTableEntry_QKey_NavMeshInfo {
 // Returns the object it was given.
-void* BSTScatterTableEntry_QKey_NavMeshInfoMap(void* self)
+void* BSTScatterTableEntry_QKey_NavMeshInfo(void* self)
 {
     return self;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_NavMeshInfoMap
+}   // namespace ns_BSTScatterTableEntry_QKey_NavMeshInfo
 
 // @f4 0x140754130
-namespace ns_BSTScatterTableEntry_QKey_NavMeshInfoMap_2 {
+namespace ns_BSTScatterTableEntry_QKey_BSTArray_BSNavmeshInfo {
 // Returns the object it was given.
-void* BSTScatterTableEntry_QKey_NavMeshInfoMap_2(void* self)
+void* BSTScatterTableEntry_QKey_BSTArray_BSNavmeshInfo(void* self)
 {
     return self;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_NavMeshInfoMap_2
+}   // namespace ns_BSTScatterTableEntry_QKey_BSTArray_BSNavmeshInfo
 
 // @f4 0x140754140
-namespace ns_BSTHashMapBase_QSize_NavMeshInfoMap {
+namespace ns_BSTHashMapBase_QSize_NavMeshInfo {
 // Answers the span between the two boundary fields (+0x0C raised, +0x10 lowered).
-int BSTHashMapBase_QSize_NavMeshInfoMap(const int* bounds)
+int BSTHashMapBase_QSize_NavMeshInfo(const int* bounds)
 {
     return bounds[3] - bounds[4];
 }
-}   // namespace ns_BSTHashMapBase_QSize_NavMeshInfoMap
+}   // namespace ns_BSTHashMapBase_QSize_NavMeshInfo
 
 // @f4 0x140754150
-namespace ns_BSTHashMapBase_QSize_NavMeshInfoMap_2 {
+namespace ns_BSTHashMapBase_QSize_BSTArray_BSNavmeshInfo {
 // Answers the span between the two boundary fields (+0x0C raised, +0x10 lowered).
-int BSTHashMapBase_QSize_NavMeshInfoMap_2(const int* bounds)
+int BSTHashMapBase_QSize_BSTArray_BSNavmeshInfo(const int* bounds)
 {
     return bounds[3] - bounds[4];
 }
-}   // namespace ns_BSTHashMapBase_QSize_NavMeshInfoMap_2
+}   // namespace ns_BSTHashMapBase_QSize_BSTArray_BSNavmeshInfo
 
 // @f4 0x140754160
-namespace ns_BSTScatterTableBase_QSizeImpl_NavMeshInfoMap {
+namespace ns_BSTScatterTableBase_QSizeImpl_NavMeshInfo {
 // Stand-in for the pair of counters whose difference is reported.
 struct CounterPair
 {
@@ -3641,14 +3641,14 @@ struct CounterPair
 };
 
 // Returns the difference between the two counters.
-int32_t BSTScatterTableBase_QSizeImpl_NavMeshInfoMap(const CounterPair* self)
+int32_t BSTScatterTableBase_QSizeImpl_NavMeshInfo(const CounterPair* self)
 {
     return self->unk04 - self->unk08;
 }
-}   // namespace ns_BSTScatterTableBase_QSizeImpl_NavMeshInfoMap
+}   // namespace ns_BSTScatterTableBase_QSizeImpl_NavMeshInfo
 
 // @f4 0x140754170
-namespace ns_BSTScatterTableBase_QSizeImpl_NavMeshInfoMap_2 {
+namespace ns_BSTScatterTableBase_QSizeImpl_BSTArray_BSNavmeshInfo {
 // Stand-in for the pair of counters whose difference is reported.
 struct CounterPair
 {
@@ -3658,35 +3658,35 @@ struct CounterPair
 };
 
 // Returns the difference between the two counters.
-int32_t BSTScatterTableBase_QSizeImpl_NavMeshInfoMap_2(const CounterPair* self)
+int32_t BSTScatterTableBase_QSizeImpl_BSNavmeshInfo(const CounterPair* self)
 {
     return self->unk04 - self->unk08;
 }
-}   // namespace ns_BSTScatterTableBase_QSizeImpl_NavMeshInfoMap_2
+}   // namespace ns_BSTScatterTableBase_QSizeImpl_BSTArray_BSNavmeshInfo
 
 // @f4 0x140754180
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_NavMeshInfoMap {
+namespace ns_BSTScatterTableKernel_QTerminatorAddr_NavMeshInfo {
 // src: reasoned name
 
-extern unsigned char BSTScatterTableKernel_deadbeef_151[];
+extern unsigned char BSTScatterTableKernel_deadbeef_NavMeshInfo[];
 
-void* BSTScatterTableKernel_QTerminatorAddr_NavMeshInfoMap()
+void* BSTScatterTableKernel_QTerminatorAddr_NavMeshInfo()
 {
-    return BSTScatterTableKernel_deadbeef_151;
+    return BSTScatterTableKernel_deadbeef_NavMeshInfo;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_NavMeshInfoMap
+}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_NavMeshInfo
 
 // @f4 0x140754190
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_NavMeshInfoMap_2 {
+namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSTArray_BSNavmeshInfo {
 // src: reasoned name
 
-extern unsigned char BSTScatterTableKernel_deadbeef_152[];
+extern unsigned char BSTScatterTableKernel_deadbeef_BSTArray_BSNavmeshInfo[];
 
-void* BSTScatterTableKernel_QTerminatorAddr_NavMeshInfoMap_2()
+void* BSTScatterTableKernel_QTerminatorAddr_BSTArray_BSNavmeshInfo()
 {
-    return BSTScatterTableKernel_deadbeef_152;
+    return BSTScatterTableKernel_deadbeef_BSTArray_BSNavmeshInfo;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_NavMeshInfoMap_2
+}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSTArray_BSNavmeshInfo
 
 // @f4 0x1407541a0
 namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_NavMeshInfo_QValue {
@@ -3701,48 +3701,48 @@ void* BSTScatterTableDefaultKVStorage_unsigned_int_NavMeshInfo_QValue(UnkObject*
 }   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_NavMeshInfo_QValue
 
 // @f4 0x1407541b0
-namespace ns_BSTScatterTableDefaultKVStorage_QValue_NavMeshInfoMap {
+namespace ns_BSTScatterTableDefaultKVStorage_QValue_BSNavmeshInfo {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* BSTScatterTableDefaultKVStorage_QValue_NavMeshInfoMap(UnkObject* self) {
+void* BSTScatterTableDefaultKVStorage_QValue_BSNavmeshInfo(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_NavMeshInfoMap
+}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_BSNavmeshInfo
 
 // @f4 0x1407541c0
-namespace ns_BSTScatterTableEntry_QValue_NavMeshInfoMap {
+namespace ns_BSTScatterTableEntry_QValue_NavMeshInfo {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* BSTScatterTableEntry_QValue_NavMeshInfoMap(UnkObject* self) {
+void* BSTScatterTableEntry_QValue_NavMeshInfo(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_BSTScatterTableEntry_QValue_NavMeshInfoMap
+}   // namespace ns_BSTScatterTableEntry_QValue_NavMeshInfo
 
 // @f4 0x1407541d0
-namespace ns_BSTScatterTableEntry_QValue_NavMeshInfoMap_2 {
+namespace ns_BSTScatterTableEntry_QValue_BSTArray_BSNavmeshInfo {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* BSTScatterTableEntry_QValue_NavMeshInfoMap_2(UnkObject* self) {
+void* BSTScatterTableEntry_QValue_BSTArray_BSNavmeshInfo(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_BSTScatterTableEntry_QValue_NavMeshInfoMap_2
+}   // namespace ns_BSTScatterTableEntry_QValue_BSTArray_BSNavmeshInfo
 
 // @f4 0x1407541e0
-namespace ns_BSTScatterTableBase_Rehash_NavMeshInfoMap {
+namespace ns_BSTScatterTableBase_Rehash_NavMeshInfo {
 struct MemoryManager;
 extern "C" void  MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 extern "C" void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 extern "C" void  MemoryManager_Deallocate(MemoryManager* manager, void* ptr, bool aligned);
-extern "C" void  BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* outHash, uint32_t key, uint32_t seed);
+extern "C" void  BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
 extern "C" uint32_t      MemoryManager_Instance_uiinitFence;
@@ -3764,7 +3764,7 @@ struct ScatterTableEntry {
 };
 
 struct BSTScatterTable;
-extern "C" void BSTScatterTableKernel_SetAt_NavMeshInfoMap_3(
+extern "C" void BSTScatterTableKernel_SetAt_NavMeshInfo_BSTScatterTableHeapAllocator(
     BSTScatterTable*   table,
     ScatterTableEntry* entries,
     uint32_t           hash,
@@ -3780,10 +3780,10 @@ struct BSTScatterTable {
     ScatterTableEntry*       entries;
 
     // BSTScatterTable<uint32_t, uint64_t>::Grow instantiation; exact owner unverified
-    void BSTScatterTableBase_Rehash_NavMeshInfoMap();
+    void BSTScatterTableBase_Rehash_NavMeshInfo();
 };
 
-void BSTScatterTable::BSTScatterTableBase_Rehash_NavMeshInfoMap() {
+void BSTScatterTable::BSTScatterTableBase_Rehash_NavMeshInfo() {
     uint32_t           oldCapacity = capacity;
     ScatterTableEntry* oldEntries  = entries;
     uint32_t           newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
@@ -3813,18 +3813,18 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_NavMeshInfoMap() {
             --remaining;
             if (entry->next != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, entry->key, 0);
-                BSTScatterTableKernel_SetAt_NavMeshInfoMap_3(this, entries, hash, entry);
+                BSCRC32_GenerateCRC_2(&hash, entry->key, 0);
+                BSTScatterTableKernel_SetAt_NavMeshInfo_BSTScatterTableHeapAllocator(this, entries, hash, entry);
             }
             ++entry;
         }
         MemoryManager_Deallocate(MemoryManager::GetSingleton(), oldEntries, false);
     }
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_NavMeshInfoMap
+}   // namespace ns_BSTScatterTableBase_Rehash_NavMeshInfo
 
 // @f4 0x1407542f0
-namespace ns_BSTScatterTableBase_Rehash_NavMeshInfoMap_2 {
+namespace ns_BSTScatterTableBase_Rehash_BSTArray_BSNavmeshInfo {
 // src: modding community
 struct MemoryManager;
 // src: reasoned
@@ -3834,7 +3834,7 @@ extern "C" void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uin
 // src: reasoned
 extern "C" void MemoryManager_Deallocate(MemoryManager* manager, void* ptr, bool aligned);
 // src: reasoned
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
+extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 
 // src: reasoned
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
@@ -3861,7 +3861,7 @@ struct ScatterEntry {
 // src: modding community
 struct BSTScatterTable;
 // src: reasoned
-extern "C" void BSTScatterTableKernel_SetAt_NavMeshInfoMap_4(
+extern "C" void BSTScatterTableKernel_SetAt_uint64_BSTArray_BSNavmeshInfo_BSTScatterTableHeapAllocator(
     BSTScatterTable* table,
     ScatterEntry* entries,
     uint32_t hash,
@@ -3878,10 +3878,10 @@ struct BSTScatterTable {
     ScatterEntry* entries;
 
     // BSTScatterTable<uint64_t, uint64_t>::Grow instantiation; exact owner unverified
-    void BSTScatterTableBase_Rehash_NavMeshInfoMap_2();
+    void BSTScatterTableBase_Rehash_BSTArray_BSNavmeshInfo();
 };
 
-void BSTScatterTable::BSTScatterTableBase_Rehash_NavMeshInfoMap_2() {
+void BSTScatterTable::BSTScatterTableBase_Rehash_BSTArray_BSNavmeshInfo() {
     uint32_t oldCapacity = capacity;
     ScatterEntry* oldEntries = entries;
     uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
@@ -3912,15 +3912,15 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_NavMeshInfoMap_2() {
             --remaining;
             if (entry->next != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, entry->key, 0);
-                BSTScatterTableKernel_SetAt_NavMeshInfoMap_4(this, entries, hash, entry);
+                BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
+                BSTScatterTableKernel_SetAt_uint64_BSTArray_BSNavmeshInfo_BSTScatterTableHeapAllocator(this, entries, hash, entry);
             }
             ++entry;
         }
         MemoryManager_Deallocate(MemoryManager::GetSingleton(), oldEntries, false);
     }
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_NavMeshInfoMap_2
+}   // namespace ns_BSTScatterTableBase_Rehash_BSTArray_BSNavmeshInfo
 
 // @f4 0x140754400
 namespace ns_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Remove {
@@ -3944,22 +3944,22 @@ void BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Remove(void* storage, uint32_t
 }   // namespace ns_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Remove
 
 // @f4 0x140754460
-namespace ns_BSTHashMapBase_RemoveAt_NavMeshInfoMap {
-void BSTScatterTableBase_RemoveAtImpl_NavMeshInfoMap(void*, void*);
+namespace ns_BSTHashMapBase_RemoveAt_NavMeshInfo_BSTScatterTableBase {
+void BSTScatterTableBase_RemoveAtImpl_NavMeshInfo_Iterator(void*, void*);
 
-void* BSTHashMapBase_RemoveAt_NavMeshInfoMap(void* apArg1, void* apArg2)
+void* BSTHashMapBase_RemoveAt_NavMeshInfo_BSTScatterTableBase(void* apArg1, void* apArg2)
 {
-    BSTScatterTableBase_RemoveAtImpl_NavMeshInfoMap(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) + 8), apArg2);
+    BSTScatterTableBase_RemoveAtImpl_NavMeshInfo_Iterator(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) + 8), apArg2);
     return apArg2;
 }
-}   // namespace ns_BSTHashMapBase_RemoveAt_NavMeshInfoMap
+}   // namespace ns_BSTHashMapBase_RemoveAt_NavMeshInfo_BSTScatterTableBase
 
 // @f4 0x140754480
-namespace ns_BSTHashMapBase_RemoveAt_u_int_NavMeshInfo {
-// BSTHashMapBase_RemoveAt_u_int_NavMeshInfo: hashes a 32-bit key and inserts (key, value) into the hash table at +0x08.
+namespace ns_BSTHashMapBase_RemoveAt_uint_NavMeshInfo {
+// BSTHashMapBase_RemoveAt_uint_NavMeshInfo: hashes a 32-bit key and inserts (key, value) into the hash table at +0x08.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* a_out, uint32_t a_data, uint32_t a_seed);
+void BSCRC32_GenerateCRC_2(uint32_t* a_out, uint32_t a_data, uint32_t a_seed);
 
 struct Table
 {
@@ -3969,7 +3969,7 @@ struct Table
 	uint64_t unk18;
 	void*    entries;  // 20
 
-	void BSTScatterTableKernel_ConditionalRemoveAt_NavMeshInfoMap(void* a_entries, uint32_t a_hash, const uint32_t& a_key, void* const& a_value);
+	void BSTScatterTableKernel_ConditionalRemoveAt_NavMeshInfo(void* a_entries, uint32_t a_hash, const uint32_t& a_key, void* const& a_value);
 };
 
 struct Owner
@@ -3977,35 +3977,35 @@ struct Owner
 	void*           vtbl;   // 00
 	Table table;  // 08
 
-	void BSTHashMapBase_RemoveAt_u_int_NavMeshInfo(const uint32_t& a_key, void* a_value);
+	void BSTHashMapBase_RemoveAt_uint_NavMeshInfo(const uint32_t& a_key, void* a_value);
 };
-void Owner::BSTHashMapBase_RemoveAt_u_int_NavMeshInfo(const uint32_t& a_key, void* a_value)
+void Owner::BSTHashMapBase_RemoveAt_uint_NavMeshInfo(const uint32_t& a_key, void* a_value)
 {
 	Table* t = &table;
 	uint32_t hash;
-	BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, a_key, 0);
+	BSCRC32_GenerateCRC_2(&hash, a_key, 0);
 	void* value = a_value;
-	t->BSTScatterTableKernel_ConditionalRemoveAt_NavMeshInfoMap(t->entries, hash, a_key, value);
+	t->BSTScatterTableKernel_ConditionalRemoveAt_NavMeshInfo(t->entries, hash, a_key, value);
 }
-}   // namespace ns_BSTHashMapBase_RemoveAt_u_int_NavMeshInfo
+}   // namespace ns_BSTHashMapBase_RemoveAt_uint_NavMeshInfo
 
 // @f4 0x1407544e0
-namespace ns_BSTHashMapBase_RemoveAt_NavMeshInfoMap_2 {
-void BSTScatterTableBase_RemoveAtImpl_NavMeshInfoMap_2(void*, void*);
+namespace ns_BSTHashMapBase_RemoveAt_uint64_BSTArray_BSNavmeshInfo_BSTScatterTableBase {
+void BSTScatterTableBase_RemoveAtImpl_uint64_BSTArray_BSNavmeshInfo_Iterator(void*, void*);
 
-void* BSTHashMapBase_RemoveAt_NavMeshInfoMap_2(void* apArg1, void* apArg2)
+void* BSTHashMapBase_RemoveAt_uint64_BSTArray_BSNavmeshInfo_BSTScatterTableBase(void* apArg1, void* apArg2)
 {
-    BSTScatterTableBase_RemoveAtImpl_NavMeshInfoMap_2(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) + 8), apArg2);
+    BSTScatterTableBase_RemoveAtImpl_uint64_BSTArray_BSNavmeshInfo_Iterator(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) + 8), apArg2);
     return apArg2;
 }
-}   // namespace ns_BSTHashMapBase_RemoveAt_NavMeshInfoMap_2
+}   // namespace ns_BSTHashMapBase_RemoveAt_uint64_BSTArray_BSNavmeshInfo_BSTScatterTableBase
 
 // @f4 0x140754500
-namespace ns_BSTHashMapBase_RemoveAt_u_int64_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator {
-// BSTHashMapBase_RemoveAt_u_int64_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator: hashes a pointer key and inserts (key, value) into the hash table at +0x08.
+namespace ns_BSTHashMapBase_RemoveAt_uint64_BSTArray_BSNavmeshInfo_BSTDefaultScatterTable {
+// BSTHashMapBase_RemoveAt_uint64_BSTArray_BSNavmeshInfo_BSTDefaultScatterTable: hashes a pointer key and inserts (key, value) into the hash table at +0x08.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* a_out, void* a_data, uint32_t a_seed);  // hashes a pointer-sized key
+void BSCRC32_GenerateCRC_uint64(uint32_t* a_out, void* a_data, uint32_t a_seed);  // hashes a pointer-sized key
 
 struct Table
 {
@@ -4015,7 +4015,7 @@ struct Table
 	uint64_t unk18;
 	void*    entries;  // 20
 
-	void BSTScatterTableKernel_ConditionalRemoveAt_NavMeshInfoMap_2(void* a_entries, uint32_t a_hash, void* const& a_key, void* const& a_value);
+	void BSTScatterTableKernel_ConditionalRemoveAt_BSTArray_BSNavmeshInfo(void* a_entries, uint32_t a_hash, void* const& a_key, void* const& a_value);
 };
 
 struct Owner
@@ -4023,20 +4023,20 @@ struct Owner
 	void*           vtbl;   // 00
 	Table table;  // 08
 
-	void BSTHashMapBase_RemoveAt_u_int64_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator(void* const& a_key, void* a_value);
+	void BSTHashMapBase_RemoveAt_uint64_BSTArray_BSNavmeshInfo_BSTDefaultScatterTable(void* const& a_key, void* a_value);
 };
-void Owner::BSTHashMapBase_RemoveAt_u_int64_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator(void* const& a_key, void* a_value)
+void Owner::BSTHashMapBase_RemoveAt_uint64_BSTArray_BSNavmeshInfo_BSTDefaultScatterTable(void* const& a_key, void* a_value)
 {
 	Table* t = &table;
 	uint32_t hash;
-	BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, a_key, 0);
+	BSCRC32_GenerateCRC_uint64(&hash, a_key, 0);
 	void* value = a_value;
-	t->BSTScatterTableKernel_ConditionalRemoveAt_NavMeshInfoMap_2(t->entries, hash, a_key, value);
+	t->BSTScatterTableKernel_ConditionalRemoveAt_BSTArray_BSNavmeshInfo(t->entries, hash, a_key, value);
 }
-}   // namespace ns_BSTHashMapBase_RemoveAt_u_int64_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator
+}   // namespace ns_BSTHashMapBase_RemoveAt_uint64_BSTArray_BSNavmeshInfo_BSTDefaultScatterTable
 
 // @f4 0x140754560
-namespace ns_BSTScatterTableKernel_RemoveAt_NavMeshInfoMap {
+namespace ns_BSTScatterTableKernel_RemoveAt_NavMeshInfo {
 struct Arg;
 
 // An 8-byte value passed by copy.  src: reasoned name
@@ -4044,19 +4044,19 @@ struct Value {
     void* data;
 };
 
-void BSTScatterTableKernel_ConditionalRemoveAt_NavMeshInfoMap(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
+void BSTScatterTableKernel_ConditionalRemoveAt_NavMeshInfo(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_NavMeshInfoMap(Arg* a, Arg* b, Arg* c, Arg* d, void* data)
+void BSTScatterTableKernel_RemoveAt_NavMeshInfo(Arg* a, Arg* b, Arg* c, Arg* d, void* data)
 {
     Value value;
     value.data = data;
-    BSTScatterTableKernel_ConditionalRemoveAt_NavMeshInfoMap(a, b, c, d, &value);
+    BSTScatterTableKernel_ConditionalRemoveAt_NavMeshInfo(a, b, c, d, &value);
 }
-}   // namespace ns_BSTScatterTableKernel_RemoveAt_NavMeshInfoMap
+}   // namespace ns_BSTScatterTableKernel_RemoveAt_NavMeshInfo
 
 // @f4 0x140754590
-namespace ns_BSTScatterTableKernel_RemoveAt_NavMeshInfoMap_2 {
+namespace ns_BSTScatterTableKernel_RemoveAt_BSTArray_BSNavmeshInfo {
 struct Arg;
 
 // An 8-byte value passed by copy.  src: reasoned name
@@ -4064,19 +4064,19 @@ struct Value {
     void* data;
 };
 
-void BSTScatterTableKernel_ConditionalRemoveAt_NavMeshInfoMap_2(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
+void BSTScatterTableKernel_ConditionalRemoveAt_BSTArray_BSNavmeshInfo(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_NavMeshInfoMap_2(Arg* a, Arg* b, Arg* c, Arg* d, void* data)
+void BSTScatterTableKernel_RemoveAt_BSTArray_BSNavmeshInfo(Arg* a, Arg* b, Arg* c, Arg* d, void* data)
 {
     Value value;
     value.data = data;
-    BSTScatterTableKernel_ConditionalRemoveAt_NavMeshInfoMap_2(a, b, c, d, &value);
+    BSTScatterTableKernel_ConditionalRemoveAt_BSTArray_BSNavmeshInfo(a, b, c, d, &value);
 }
-}   // namespace ns_BSTScatterTableKernel_RemoveAt_NavMeshInfoMap_2
+}   // namespace ns_BSTScatterTableKernel_RemoveAt_BSTArray_BSNavmeshInfo
 
 // @f4 0x1407545c0
-namespace ns_BSTScatterTableBase_RemoveAtImpl_NavMeshInfoMap {
+namespace ns_BSTScatterTableBase_RemoveAtImpl_uint_NavMeshInfo_Iterator {
 struct HashEntry {
     uint32_t key;
     uint64_t value;
@@ -4098,7 +4098,7 @@ struct HashIterator {
     HashEntry* end;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, int flags);
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, int flags);
 
 static bool IsEmpty(const HashEntry* current, const HashEntry* end)
 {
@@ -4106,7 +4106,7 @@ static bool IsEmpty(const HashEntry* current, const HashEntry* end)
 }
 
 // Removes the entry at a position of a chained hash table and returns the next occupied position.
-HashIterator* BSTScatterTableBase_RemoveAtImpl_NavMeshInfoMap(HashTable* table, HashIterator* result, HashIterator* position)
+HashIterator* BSTScatterTableBase_RemoveAtImpl_NavMeshInfo_Iterator(HashTable* table, HashIterator* result, HashIterator* position)
 {
     HashEntry* entry = position->current;
     if (entry) {
@@ -4114,7 +4114,7 @@ HashIterator* BSTScatterTableBase_RemoveAtImpl_NavMeshInfoMap(HashTable* table, 
         if (link) {
             if (link == table->sentinel) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, entry->key, 0);
+                BSCRC32_GenerateCRC_2(&hash, entry->key, 0);
                 HashEntry* slot = &table->entries[(table->capacity - 1) & hash];
                 if (slot != entry) {
                     while (slot->next != entry)
@@ -4141,14 +4141,14 @@ HashIterator* BSTScatterTableBase_RemoveAtImpl_NavMeshInfoMap(HashTable* table, 
     result->end = end;
     return result;
 }
-}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_NavMeshInfoMap
+}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_uint_NavMeshInfo_Iterator
 
 // @f4 0x1407546c0
-namespace ns_BSTScatterTableBase_RemoveAtImpl_u_int_NavMeshInfo {
-// BSTScatterTableBase_RemoveAtImpl_u_int_NavMeshInfo: hashes a 32-bit key and inserts (key, value) into this hash table.
+namespace ns_BSTScatterTableBase_RemoveAtImpl_uint_NavMeshInfo_BSTScatterTableHeapAllocator {
+// BSTScatterTableBase_RemoveAtImpl_uint_NavMeshInfo: hashes a 32-bit key and inserts (key, value) into this hash table.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* a_out, uint32_t a_data, uint32_t a_seed);  // hashes a 32-bit key
+void BSCRC32_GenerateCRC_2(uint32_t* a_out, uint32_t a_data, uint32_t a_seed);  // hashes a 32-bit key
 
 struct Table
 {
@@ -4158,23 +4158,23 @@ struct Table
 	uint64_t unk18;
 	void*    entries;  // 20
 
-	void BSTScatterTableKernel_ConditionalRemoveAt_NavMeshInfoMap(void* a_entries, uint32_t a_hash, const uint32_t& a_key, void* const& a_value);
-	void BSTScatterTableBase_RemoveAtImpl_u_int_NavMeshInfo(const uint32_t& a_key, void* a_value);
+	void BSTScatterTableKernel_ConditionalRemoveAt_NavMeshInfo(void* a_entries, uint32_t a_hash, const uint32_t& a_key, void* const& a_value);
+	void BSTScatterTableBase_RemoveAtImpl_uint_NavMeshInfo(const uint32_t& a_key, void* a_value);
 };
 
-void Table::BSTScatterTableBase_RemoveAtImpl_u_int_NavMeshInfo(const uint32_t& a_key, void* a_value)
+void Table::BSTScatterTableBase_RemoveAtImpl_uint_NavMeshInfo(const uint32_t& a_key, void* a_value)
 {
 	Table* t = this;
 	uint32_t hash;
-	BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, a_key, 0);
+	BSCRC32_GenerateCRC_2(&hash, a_key, 0);
 	void* value = a_value;
-	t->BSTScatterTableKernel_ConditionalRemoveAt_NavMeshInfoMap(t->entries, hash, a_key, value);
+	t->BSTScatterTableKernel_ConditionalRemoveAt_NavMeshInfo(t->entries, hash, a_key, value);
 }
-}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_u_int_NavMeshInfo
+}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_uint_NavMeshInfo_BSTScatterTableHeapAllocator
 
 // @f4 0x140754720
-namespace ns_BSTScatterTableBase_RemoveAtImpl_NavMeshInfoMap_2 {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
+namespace ns_BSTScatterTableBase_RemoveAtImpl_uint64_BSTArray_BSNavmeshInfo_Iterator {
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
 struct Entry
 {
@@ -4206,10 +4206,10 @@ struct ScatterTable
     void* allocator;
     Entry* entries;
 
-    Iterator BSTScatterTableBase_RemoveAtImpl_NavMeshInfoMap_2(const Iterator& position);
+    Iterator BSTScatterTableBase_RemoveAtImpl_uint64_BSTArray_BSNavmeshInfo_Iterator(const Iterator& position);
 };
 
-Iterator ScatterTable::BSTScatterTableBase_RemoveAtImpl_NavMeshInfoMap_2(const Iterator& position) // src: PC_PDB_2019 0x140754720
+Iterator ScatterTable::BSTScatterTableBase_RemoveAtImpl_uint64_BSTArray_BSNavmeshInfo_Iterator(const Iterator& position) // src: PC_PDB_2019 0x140754720
 {
     Entry* current = position.current;
     if (current)
@@ -4220,7 +4220,7 @@ Iterator ScatterTable::BSTScatterTableBase_RemoveAtImpl_NavMeshInfoMap_2(const I
             if (successor == chainEnd)
             {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, current->key, 0);
+                BSCRC32_GenerateCRC_uint64(&hash, current->key, 0);
                 Entry* bucket = &entries[(capacity - 1) & hash];
                 if (bucket != current)
                 {
@@ -4248,14 +4248,14 @@ Iterator ScatterTable::BSTScatterTableBase_RemoveAtImpl_NavMeshInfoMap_2(const I
     }
     return Iterator(current, position.end);
 }
-}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_NavMeshInfoMap_2
+}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_uint64_BSTArray_BSNavmeshInfo_Iterator
 
 // @f4 0x140754820
-namespace ns_BSTScatterTableBase_RemoveAtImpl_u_int64_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator {
-// BSTScatterTableBase_RemoveAtImpl_u_int64_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator: hashes a pointer key and inserts (key, value) into this hash table.
+namespace ns_BSTScatterTableBase_RemoveAtImpl_uint64_BSTArray_BSNavmeshInfo_BSTScatterTableHeapAllocator {
+// BSTScatterTableBase_RemoveAtImpl_uint64_BSTArray_BSNavmeshInfo_BSTScatterTableHeapAllocator: hashes a pointer key and inserts (key, value) into this hash table.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* a_out, void* a_data, uint32_t a_seed);  // hashes a pointer-sized key
+void BSCRC32_GenerateCRC_uint64(uint32_t* a_out, void* a_data, uint32_t a_seed);  // hashes a pointer-sized key
 
 struct Table
 {
@@ -4265,19 +4265,19 @@ struct Table
 	uint64_t unk18;
 	void*    entries;  // 20
 
-	void BSTScatterTableKernel_ConditionalRemoveAt_NavMeshInfoMap_2(void* a_entries, uint32_t a_hash, void* const& a_key, void* const& a_value);
-	void BSTScatterTableBase_RemoveAtImpl_u_int64_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator(void* const& a_key, void* a_value);
+	void BSTScatterTableKernel_ConditionalRemoveAt_BSTArray_BSNavmeshInfo(void* a_entries, uint32_t a_hash, void* const& a_key, void* const& a_value);
+	void BSTScatterTableBase_RemoveAtImpl_uint64_BSTArray_BSNavmeshInfo_BSTScatterTableHeapAllocator(void* const& a_key, void* a_value);
 };
 
-void Table::BSTScatterTableBase_RemoveAtImpl_u_int64_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator(void* const& a_key, void* a_value)
+void Table::BSTScatterTableBase_RemoveAtImpl_uint64_BSTArray_BSNavmeshInfo_BSTScatterTableHeapAllocator(void* const& a_key, void* a_value)
 {
 	Table* t = this;
 	uint32_t hash;
-	BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, a_key, 0);
+	BSCRC32_GenerateCRC_uint64(&hash, a_key, 0);
 	void* value = a_value;
-	t->BSTScatterTableKernel_ConditionalRemoveAt_NavMeshInfoMap_2(t->entries, hash, a_key, value);
+	t->BSTScatterTableKernel_ConditionalRemoveAt_BSTArray_BSNavmeshInfo(t->entries, hash, a_key, value);
 }
-}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_u_int64_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator
+}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_uint64_BSTArray_BSNavmeshInfo_BSTScatterTableHeapAllocator
 
 // @f4 0x1407548c0
 namespace ns_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_SetAllocSize_NavMeshInfoMap {
@@ -4299,7 +4299,7 @@ void Array::BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_SetAllocSize_NavMeshInf
 }   // namespace ns_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_SetAllocSize_NavMeshInfoMap
 
 // @f4 0x140754920
-namespace ns_BSTScatterTableKernel_SetAt_NavMeshInfoMap_3 {
+namespace ns_BSTScatterTableKernel_SetAt_NavMeshInfo_BSTScatterTableHeapAllocator {
 struct ScatterEntry
 {
     uint32_t key;
@@ -4316,11 +4316,11 @@ struct ScatterTable
     ScatterEntry* chainEnd;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_NavMeshInfoMap(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_NavMeshInfo(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_NavMeshInfoMap_3(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_NavMeshInfo_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
 {
     bool inserted = false;
     if (entries) {
@@ -4331,9 +4331,9 @@ bool BSTScatterTableKernel_SetAt_NavMeshInfoMap_3(ScatterTable* table, ScatterEn
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_NavMeshInfoMap(table, entries);
+            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_NavMeshInfo(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
@@ -4353,10 +4353,10 @@ bool BSTScatterTableKernel_SetAt_NavMeshInfoMap_3(ScatterTable* table, ScatterEn
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_NavMeshInfoMap_3
+}   // namespace ns_BSTScatterTableKernel_SetAt_NavMeshInfo_BSTScatterTableHeapAllocator
 
 // @f4 0x140754a70
-namespace ns_BSTScatterTableKernel_SetAt_NavMeshInfoMap_4 {
+namespace ns_BSTScatterTableKernel_SetAt_uint64_BSTArray_BSNavmeshInfo_BSTScatterTableHeapAllocator {
 struct HashEntry
 {
     uint64_t key;
@@ -4373,10 +4373,10 @@ struct HashTable
     HashEntry* chainEnd;
 };
 
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_NavMeshInfoMap_2(HashTable* table, HashEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t key, uint32_t seed);
+extern HashEntry* BSTScatterTableKernel_GetNewEntry_BSTArray_BSNavmeshInfo(HashTable* table, HashEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-bool BSTScatterTableKernel_SetAt_NavMeshInfoMap_4(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
+bool BSTScatterTableKernel_SetAt_uint64_BSTArray_BSNavmeshInfo_BSTScatterTableHeapAllocator(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
 {
     bool inserted = false;
     if (entries) {
@@ -4386,9 +4386,9 @@ bool BSTScatterTableKernel_SetAt_NavMeshInfoMap_4(HashTable* table, HashEntry* e
             bucket->next = table->chainEnd;
             --table->freeCount;
         } else {
-            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_NavMeshInfoMap_2(table, entries);
+            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSTArray_BSNavmeshInfo(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), entry, sizeof(*entry));
@@ -4407,10 +4407,10 @@ bool BSTScatterTableKernel_SetAt_NavMeshInfoMap_4(HashTable* table, HashEntry* e
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_NavMeshInfoMap_4
+}   // namespace ns_BSTScatterTableKernel_SetAt_uint64_BSTArray_BSNavmeshInfo_BSTScatterTableHeapAllocator
 
 // @f4 0x140754bc0
-namespace ns_BSTScatterTableBase_SetAtImpl_u_int_NavMeshInfo {
+namespace ns_BSTScatterTableBase_SetAtImpl_uint_NavMeshInfo_BSTScatterTableHeapAllocator {
 // A hash map whose entry table sits at +0x20.
 struct HashMap
 {
@@ -4421,30 +4421,30 @@ struct HashMap
     void* entries;  // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_NavMeshInfoMap(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
-void BSTScatterTableBase_Rehash_NavMeshInfoMap(HashMap* map);
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_NavMeshInfo_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
+void BSTScatterTableBase_Rehash_NavMeshInfo(HashMap* map);
 
 inline uint32_t CalcHash(const uint32_t& key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
     return hash;
 }
 
-void BSTScatterTableBase_SetAtImpl_u_int_NavMeshInfo(HashMap* map, const uint32_t* key, void* value)
+void BSTScatterTableBase_SetAtImpl_uint_NavMeshInfo_BSTScatterTableHeapAllocator(HashMap* map, const uint32_t* key, void* value)
 {
     uint32_t hash = CalcHash(*key);
     bool existed;
-    while (!BSTScatterTableKernel_SetAt_NavMeshInfoMap(map, map->entries, hash, key, value, &existed))
+    while (!BSTScatterTableKernel_SetAt_NavMeshInfo_NoOpPreviousValueFunctor(map, map->entries, hash, key, value, &existed))
     {
-        BSTScatterTableBase_Rehash_NavMeshInfoMap(map);
+        BSTScatterTableBase_Rehash_NavMeshInfo(map);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_u_int_NavMeshInfo
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_NavMeshInfo_BSTScatterTableHeapAllocator
 
 // @f4 0x140754c50
-namespace ns_BSTScatterTableBase_SetAtImpl_u_int64_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator {
+namespace ns_BSTScatterTableBase_SetAtImpl_uint64_BSTArray_BSNavmeshInfo_BSTScatterTableHeapAllocator {
 struct HashMap
 {
     uint64_t unk00;
@@ -4454,20 +4454,20 @@ struct HashMap
     void* entries;  // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_NavMeshInfoMap_2(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_NavMeshInfoMap_2(HashMap* map);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_uint64_BSTArray_BSNavmeshInfo_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
+void BSTScatterTableBase_Rehash_BSTArray_BSNavmeshInfo(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_u_int64_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_uint64_BSTArray_BSNavmeshInfo_BSTScatterTableHeapAllocator(HashMap* map, void** key, void** value)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_NavMeshInfoMap_2(map, map->entries, keyHash, key, value, &result))
-        BSTScatterTableBase_Rehash_NavMeshInfoMap_2(map);
+    while (!BSTScatterTableKernel_SetAt_uint64_BSTArray_BSNavmeshInfo_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
+        BSTScatterTableBase_Rehash_BSTArray_BSNavmeshInfo(map);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_u_int64_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint64_BSTArray_BSNavmeshInfo_BSTScatterTableHeapAllocator
 
 // @f4 0x140754cf0
 namespace ns_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_SetSize_NavMeshInfoMap {
@@ -4555,73 +4555,73 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_N
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_NavMeshInfoMap
 
 // @f4 0x142a64bd0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NavMeshInfoMap {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshInfoMap();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshInfoMap {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshInfoMap();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_NavMeshInfoMap()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshInfoMap()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshInfoMap);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshInfoMap);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NavMeshInfoMap
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshInfoMap
 
 // @f4 0x142a64be0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NavMeshInfoMap_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshInfoMap_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NavMeshInfoMap {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NavMeshInfoMap();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_NavMeshInfoMap_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NavMeshInfoMap()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshInfoMap_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NavMeshInfoMap);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NavMeshInfoMap_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NavMeshInfoMap
 
 // @f4 0x142a64bf0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NavMeshInfoMap_3 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshInfoMap_3();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshInfoMap {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshInfoMap();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_NavMeshInfoMap_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshInfoMap()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshInfoMap_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshInfoMap);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NavMeshInfoMap_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshInfoMap
 
 // @f4 0x142a64c00
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NavMeshInfoMap_4 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshInfoMap_4();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_NavMeshInfoMap {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_NavMeshInfoMap();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_NavMeshInfoMap_4()
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_NavMeshInfoMap()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshInfoMap_4);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_NavMeshInfoMap);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NavMeshInfoMap_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_NavMeshInfoMap
 
 // @f4 0x142a64c10
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NavMeshInfoMap_5 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshInfoMap_5();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NavMeshInfoMap {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NavMeshInfoMap();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_NavMeshInfoMap_5()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NavMeshInfoMap()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshInfoMap_5);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NavMeshInfoMap);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NavMeshInfoMap_5
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NavMeshInfoMap
 
 // @f4 0x142a64c20
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_NavMeshInfoMap {
 extern unsigned char EmptyIdentifierSC_NavMeshInfoMap[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_NavMeshInfoMap()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_NavMeshInfoMap, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_NavMeshInfoMap, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_NavMeshInfoMap
 
@@ -4637,7 +4637,7 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
 extern Setting bFixNavmeshInfosOnLoadSC;   // INISetting "bFixNavmeshInfosOnLoad:Pathfinding"
 void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
@@ -4648,11 +4648,11 @@ int atexit_atonexit(void (*apFunc)());   // atexit
 // src: STRING "bFixNavmeshInfosOnLoad:Pathfinding" (the key of the setting at bFixNavmeshInfosOnLoadSC)
 void InitINISetting_bFixNavmeshInfosOnLoad_Pathfinding()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(&bFixNavmeshInfosOnLoadSC);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_bFixNavmeshInfosOnLoadSC);
 }
 }   // namespace ns_init_bFixNavmeshInfosOnLoadSC
@@ -4669,7 +4669,7 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
 extern Setting bUseTaskletsToRecomputeBoundsSC;   // INISetting "bUseTaskletsToRecomputeBounds:Pathfinding"
 void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
@@ -4680,11 +4680,11 @@ int atexit_atonexit(void (*apFunc)());   // atexit
 // src: STRING "bUseTaskletsToRecomputeBounds:Pathfinding" (the key of the setting at bUseTaskletsToRecomputeBoundsSC)
 void InitINISetting_bUseTaskletsToRecomputeBounds_Pathfinding()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(&bUseTaskletsToRecomputeBoundsSC);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_bUseTaskletsToRecomputeBoundsSC);
 }
 }   // namespace ns_init_bUseTaskletsToRecomputeBoundsSC
@@ -4725,49 +4725,49 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Nav
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMeshInfoMap
 
 // @f4 0x142bbdbc0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshInfoMap {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshInfoMap {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshInfoMap()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshInfoMap()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshInfoMap
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshInfoMap
 
 // @f4 0x142bbdbd0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshInfoMap_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NavMeshInfoMap {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshInfoMap_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NavMeshInfoMap()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshInfoMap_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NavMeshInfoMap
 
 // @f4 0x142bbdbe0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshInfoMap_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshInfoMap {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshInfoMap_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshInfoMap()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshInfoMap_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshInfoMap
 
 // @f4 0x142bbdbf0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshInfoMap_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_NavMeshInfoMap {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshInfoMap_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_NavMeshInfoMap()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshInfoMap_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_NavMeshInfoMap
 
 // @f4 0x142bbdc00
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshInfoMap_5 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NavMeshInfoMap {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshInfoMap_5()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NavMeshInfoMap()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshInfoMap_5
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NavMeshInfoMap
 
 // @f4 0x142bbdc10
 namespace ns_atexit_bFixNavmeshInfosOnLoadSC {

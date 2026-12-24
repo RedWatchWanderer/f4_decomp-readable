@@ -11,11 +11,11 @@ namespace ns_NiPSysModifierActiveCtlr_CreateClone {
 // NiPSysModifierActiveCtlr::CreateClone (vtable slot 26): makes a new object on the game
 // heap (memory context 0x3E) and copies the base members into it.
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 void MemoryManager_UpdateInitState(void* heap, void* initState);
 void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
-void NiPSysModifierBoolCtlr_ctor_void(void* self);
+void NiPSysModifierBoolCtlr_ctor(void* self);
 void NiPSysModifierBoolCtlr_CopyMembers(void* self, void* clone, void* cloning);
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -27,8 +27,8 @@ struct NiCloningProcess;
 
 struct ContextSave_NiPSysModifierActiveCtlr_CreateClone
 {
-	explicit ContextSave_NiPSysModifierActiveCtlr_CreateClone(uint32_t a_context) : old(etMemContextS_2) { etMemContextS_2 = a_context; }
-	void Restore() { etMemContextS_2 = old; }
+	explicit ContextSave_NiPSysModifierActiveCtlr_CreateClone(uint32_t a_context) : old(etMemContextS) { etMemContextS = a_context; }
+	void Restore() { etMemContextS = old; }
 	uint32_t old;
 };
 
@@ -46,7 +46,7 @@ NiObject* NiPSysModifierActiveCtlr_CreateClone(NiPSysModifierActiveCtlr* self, N
 	void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiPSysModifierActiveCtlr), 0, false);
 	NiPSysModifierActiveCtlr* clone;
 	if (memory) {
-		NiPSysModifierBoolCtlr_ctor_void(memory);
+		NiPSysModifierBoolCtlr_ctor(memory);
 		clone = (NiPSysModifierActiveCtlr*)memory;
 		clone->vtbl = &NiPSysModifierActiveCtlr_vftable;
 	} else
@@ -150,26 +150,26 @@ NiPSysModifierActiveCtlr* NiPSysModifierActiveCtlr::NiPSysModifierActiveCtlr_cto
 }   // namespace ns_NiPSysModifierActiveCtlr_ctor_char
 
 // @f4 0x141c75010
-namespace ns_NiPSysModifierActiveCtlr_ctor_void {
+namespace ns_NiPSysModifierActiveCtlr_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const NiPSysModifierActiveCtlr_vftable[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* NiPSysModifierActiveCtlr_ctor_void();
+    CombatInventoryItem* NiPSysModifierActiveCtlr_ctor();
 };
 // Base class constructor.
-void NiPSysModifierBoolCtlr_ctor_void(CombatInventoryItem* item);
+void NiPSysModifierBoolCtlr_ctor(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiPSysModifierActiveCtlr_ctor_void()
+CombatInventoryItem* CombatInventoryItem::NiPSysModifierActiveCtlr_ctor()
 {
-    NiPSysModifierBoolCtlr_ctor_void(this);
+    NiPSysModifierBoolCtlr_ctor(this);
     vftable = NiPSysModifierActiveCtlr_vftable;
     return this;
 }
-}   // namespace ns_NiPSysModifierActiveCtlr_ctor_void
+}   // namespace ns_NiPSysModifierActiveCtlr_ctor
 
 // @f4 0x141c75040
 namespace ns_NiPSysModifierActiveCtlr_InterpTargetIsCorrectType {

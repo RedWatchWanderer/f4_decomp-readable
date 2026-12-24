@@ -5,9 +5,9 @@
 namespace ns_png_write_chunk_header {
 struct Stream
 {
-    void png_reset_crc_2() throw();
-    void png_calculate_crc_2(const void* data, uint32_t size) throw();
-    void png_write_data_2(const void* data, uint32_t size) throw();
+    void png_reset_crc() throw();
+    void png_calculate_crc(const void* data, uint32_t size) throw();
+    void png_write_data(const void* data, uint32_t size) throw();
     void Write(uint32_t a, uint32_t b);
 
     char pad00[0x210];
@@ -16,7 +16,7 @@ struct Stream
     uint32_t state;             // 0x4b0
 };
 
-void png_write_chunk_header_2(Stream* s, uint32_t a, uint32_t b)
+void png_write_chunk_header(Stream* s, uint32_t a, uint32_t b)
 {
     if (!s)
         return;
@@ -30,10 +30,10 @@ void png_write_chunk_header_2(Stream* s, uint32_t a, uint32_t b)
     buf[6] = (uint8_t)(a >> 8);
     buf[7] = (uint8_t)a;
     s->state = 0x22;
-    s->png_write_data_2(buf, 8);
+    s->png_write_data(buf, 8);
     s->value = a;
-    s->png_reset_crc_2();
-    s->png_calculate_crc_2(buf + 4, 4);
+    s->png_reset_crc();
+    s->png_calculate_crc(buf + 4, 4);
     s->state = 0x42;
 }
 }   // namespace ns_png_write_chunk_header
@@ -79,24 +79,24 @@ struct DeflateCompressor {
 
 int deflateEnd_2(ZStream* stream);
 int deflateInit2_2(ZStream* stream, int level, int method, int windowBits, int memLevel, int strategy, const char* version, int streamSize);
-char* png_safecat_2(char* buffer, size_t capacity, char* end, const char* text);
-void __declspec(noreturn) png_error_2(DeflateCompressor* compressor, const char* message);
-extern const char string_1059[];
+char* png_safecat(char* buffer, size_t capacity, char* end, const char* text);
+void __declspec(noreturn) png_error(DeflateCompressor* compressor, const char* message);
+extern const char str_end[];
 namespace alt {
-void png_error_2(DeflateCompressor*, const char*);
+void png_error(DeflateCompressor*, const char*);
 }
 
-void png_zlib_claim_2(DeflateCompressor* compressor, int mode) {
+void png_zlib_claim(DeflateCompressor* compressor, int mode) {
     const uint32_t state = compressor->state;
     if (state & 4)
-        png_error_2(compressor, "zstream already in use (internal error)");
+        png_error(compressor, "zstream already in use (internal error)");
 
     int result = 0;
     const char* context;
     if (state != static_cast<uint32_t>(mode)) {
         if (state != 0) {
             result = deflateEnd_2(&compressor->stream);
-            context = string_1059;
+            context = str_end;
             compressor->state = 0;
         }
         if (result == 0) {
@@ -112,7 +112,7 @@ void png_zlib_claim_2(DeflateCompressor* compressor, int mode) {
                 context = "text";
                 break;
             default:
-                alt::png_error_2(compressor, "invalid zlib state");
+                alt::png_error(compressor, "invalid zlib state");
                 __assume(0);
             }
         }
@@ -120,23 +120,23 @@ void png_zlib_claim_2(DeflateCompressor* compressor, int mode) {
             compressor->state = mode;
         } else {
         char message[0x40];
-        char* end = png_safecat_2(message, sizeof(message), 0, "zlib failed to initialize compressor (");
-        end = png_safecat_2(message, sizeof(message), end, context);
+        char* end = png_safecat(message, sizeof(message), 0, "zlib failed to initialize compressor (");
+        end = png_safecat(message, sizeof(message), end, context);
         switch (result) {
         case -6:
-            end = png_safecat_2(message, sizeof(message), end, ") version error");
+            end = png_safecat(message, sizeof(message), end, ") version error");
             break;
         case -4:
-            end = png_safecat_2(message, sizeof(message), end, ") memory error");
+            end = png_safecat(message, sizeof(message), end, ") memory error");
             break;
         case -2:
-            end = png_safecat_2(message, sizeof(message), end, ") stream error");
+            end = png_safecat(message, sizeof(message), end, ") stream error");
             break;
         default:
-            end = png_safecat_2(message, sizeof(message), end, ") unknown error");
+            end = png_safecat(message, sizeof(message), end, ") unknown error");
             break;
         }
-        alt::png_error_2(compressor, message);
+        alt::png_error(compressor, message);
         __assume(0);
         }
     }

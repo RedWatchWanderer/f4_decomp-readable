@@ -244,9 +244,9 @@ private:
 
 extern Actor* TESObjectREFR_pPlayerRefr;
 extern Actor* pPlayer_2;
-extern VATS* BSTSingletonSDMBase_pinstanceS_57;
+extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;
 extern float appTimer_fDelta;
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 extern float real_457a0000;
@@ -256,7 +256,7 @@ extern BSFixedString FixedStrings_strWeapon;
 extern __m128 DirectX_g_XMMask3;
 
 // Frame time step accessor.
-inline float GetFrameDelta_140f9ac50() { return appTimer_fDelta; }
+inline float GetFrameDelta() { return appTimer_fDelta; }
 
 // src: PC_PDB_2019 0x140f9ac50
 // Finds what the character should direct at: the head track target, the look-at point (for the
@@ -281,10 +281,10 @@ void BSDirectAtModifierInterface::GetTargetInfoImpl(const hkbContext& arContext,
     if (actor) {
         if (aContext != BSDirectAtModifier::CONTEXT_HEADTRACK) {
             if (aContext >= BSDirectAtModifier::CONTEXT_LOOK_A && aContext <= BSDirectAtModifier::CONTEXT_LOOK_C) {
-                NiPoint3 target(NiPoint3_ZERO_2, NiPoint3_ZERO_y, NiPoint3_ZERO_z);
+                NiPoint3 target(NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z);
                 if (actor == TESObjectREFR_pPlayerRefr) {
                     Actor* player = pPlayer_2;
-                    NiPoint3 dir(NiPoint3_ZERO_2, NiPoint3_ZERO_y, NiPoint3_ZERO_z);
+                    NiPoint3 dir(NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z);
                     float heading = ((float (*)(Actor*))player->vtable[0x638 / 8])(player);
                     NiPoint3 angles;
                     angles.x = player->GetLooking();
@@ -294,7 +294,7 @@ void BSDirectAtModifierInterface::GetTargetInfoImpl(const hkbContext& arContext,
                         ActorMovementData moveData;
                         if (pPlayer_2->currentProcess != 0) {
                             pPlayer_2->currentProcess->GetMovementOutputData(moveData);
-                            angles.z += BSTSingletonSDMBase_pinstanceS_57->GetPlayerUpdateMult() * (GetFrameDelta_140f9ac50() * moveData.unk18);
+                            angles.z += BSTSingletonSDMBase_pinstanceS_VATS->GetPlayerUpdateMult() * (GetFrameDelta() * moveData.unk18);
                         }
                     }
                     MovementUtils::ComputeDirectionFromEulerAngles(angles, dir);

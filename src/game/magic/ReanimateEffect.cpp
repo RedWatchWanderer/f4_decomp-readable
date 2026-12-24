@@ -11,20 +11,20 @@
 #include <type_traits>
 
 // @f4 0x140c7ab00
-namespace ns_lambda_3917b636_operator_call_ReanimateEffect {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_ReanimateEffect_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_ReanimateEffect(unsigned int* apValue, void** appObject)
+bool ReanimateEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_ReanimateEffect
+}   // namespace ns_ReanimateEffect_lambda_3917b636_operator_call
 
 // @f4 0x140c7ab50
-namespace ns_lambda_4b841932_operator_call_ReanimateEffect {
+namespace ns_ReanimateEffect_lambda_4b841932_operator_call {
 // An item whose word at +0xC carries a three-bit state in bits 28 to 30; the word is shared with other threads.
 struct StatefulItem
 {
@@ -76,96 +76,96 @@ struct ItemManager
 	ItemList m_list;
 };
 
-extern ItemManager* BSTSingletonSDMBase_pinstanceS_4;
+extern ItemManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(ItemList* a_list, StatefulItem* a_item);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(ItemList* a_list, StatefulItem* a_item);
 
 struct ItemVisitor
 {
-	bool lambda_4b841932_operator_call_ReanimateEffect(StatefulItem*& a_item);
+	bool ReanimateEffect_lambda_4b841932_operator_call(StatefulItem*& a_item);
 };
 
-bool ItemVisitor::lambda_4b841932_operator_call_ReanimateEffect(StatefulItem*& a_item)
+bool ItemVisitor::ReanimateEffect_lambda_4b841932_operator_call(StatefulItem*& a_item)
 {
 	StatefulItem* item = a_item;
-	ItemManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+	ItemManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
 	unsigned int state = item->m_flags0C & 0x70000000;
 	if (state == 0x10000000 || state == 0x20000000)
 	{
-		BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(&manager->m_list, item);
+		BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&manager->m_list, item);
 		state = item->m_flags0C;
 	}
 	return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_ReanimateEffect
+}   // namespace ns_ReanimateEffect_lambda_4b841932_operator_call
 
 // @f4 0x140c7abb0
-namespace ns_lambda_cad31c96_operator_call {
+namespace ns_ReanimateEffect_lambda_cad31c96_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_cad31c96_operator_call(Target** slot)
+int ReanimateEffect_lambda_cad31c96_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_cad31c96_operator_call
+}   // namespace ns_ReanimateEffect_lambda_cad31c96_operator_call
 
 // @f4 0x140c7abe0
-namespace ns_lambda_85aee578_operator_call {
+namespace ns_ReanimateEffect_lambda_85aee578_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_85aee578_operator_call(Target** slot)
+int ReanimateEffect_lambda_85aee578_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_85aee578_operator_call
+}   // namespace ns_ReanimateEffect_lambda_85aee578_operator_call
 
 // @f4 0x140c7ac10
-namespace ns_lambda_347ff46a_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_ReanimateEffect_lambda_347ff46a_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_347ff46a_operator_call(unsigned int* apValue, void** appObject)
+bool ReanimateEffect_lambda_347ff46a_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_347ff46a_operator_call
+}   // namespace ns_ReanimateEffect_lambda_347ff46a_operator_call
 
 // @f4 0x140c7ac90
-namespace ns_lambda_8cb51f91_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_ReanimateEffect_lambda_8cb51f91_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_8cb51f91_operator_call(unsigned int* apValue, void** appObject)
+bool ReanimateEffect_lambda_8cb51f91_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_8cb51f91_operator_call
+}   // namespace ns_ReanimateEffect_lambda_8cb51f91_operator_call
 
 // @f4 0x140c7ad10
-namespace ns_lambda_cc1d1b7e_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_ReanimateEffect_lambda_cc1d1b7e_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_cc1d1b7e_operator_call(unsigned int* apValue, void** appObject)
+bool ReanimateEffect_lambda_cc1d1b7e_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_cc1d1b7e_operator_call
+}   // namespace ns_ReanimateEffect_lambda_cc1d1b7e_operator_call
 
 // @f4 0x140c7ada0
-namespace ns_lambda_d9a4ba23_operator_call {
+namespace ns_ReanimateEffect_lambda_d9a4ba23_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -177,27 +177,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_d9a4ba23_operator_call(void* context, Entry** item)
+bool ReanimateEffect_lambda_d9a4ba23_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_d9a4ba23_operator_call
+}   // namespace ns_ReanimateEffect_lambda_d9a4ba23_operator_call
 
 // @f4 0x140c7adf0
-namespace ns_lambda_d9a4ba23_helper_func_cdecl {
+namespace ns_ReanimateEffect_lambda_d9a4ba23_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -205,55 +205,55 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_d9a4ba23_helper_func_cdecl(ManagedObject* const& object)
+bool ReanimateEffect_lambda_d9a4ba23_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_d9a4ba23_helper_func_cdecl
+}   // namespace ns_ReanimateEffect_lambda_d9a4ba23_helper_func_cdecl
 
 // @f4 0x140c7ae70
-namespace ns_lambda_3aaa7fdf_operator_call {
+namespace ns_ReanimateEffect_lambda_3aaa7fdf_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_3aaa7fdf_operator_call(void*, void** handle)
+bool ReanimateEffect_lambda_3aaa7fdf_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_3aaa7fdf_operator_call
+}   // namespace ns_ReanimateEffect_lambda_3aaa7fdf_operator_call
 
 // @f4 0x140c7ae90
-namespace ns_lambda_3aaa7fdf_helper_func_cdecl {
+namespace ns_ReanimateEffect_lambda_3aaa7fdf_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
 
-extern EventSource* BSTSingletonSDMBase_pinstanceS_2;
+extern EventSource* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool lambda_3aaa7fdf_helper_func_cdecl(EventSink* sink)
+bool ReanimateEffect_lambda_3aaa7fdf_helper_func_cdecl(EventSink* sink)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, sink);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
     return true;
 }
-}   // namespace ns_lambda_3aaa7fdf_helper_func_cdecl
+}   // namespace ns_ReanimateEffect_lambda_3aaa7fdf_helper_func_cdecl
 
 // @f4 0x140c7aee0
-namespace ns_lambda_264cb8b7_operator_call {
+namespace ns_ReanimateEffect_lambda_264cb8b7_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -265,27 +265,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_264cb8b7_operator_call(void* context, Entry** item)
+bool ReanimateEffect_lambda_264cb8b7_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_264cb8b7_operator_call
+}   // namespace ns_ReanimateEffect_lambda_264cb8b7_operator_call
 
 // @f4 0x140c7af30
-namespace ns_lambda_264cb8b7_helper_func_cdecl {
+namespace ns_ReanimateEffect_lambda_264cb8b7_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -293,26 +293,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_264cb8b7_helper_func_cdecl(ManagedObject* const& object)
+bool ReanimateEffect_lambda_264cb8b7_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_264cb8b7_helper_func_cdecl
+}   // namespace ns_ReanimateEffect_lambda_264cb8b7_helper_func_cdecl
 
 // @f4 0x140c7afb0
-namespace ns_lambda_a1af1317_operator_call {
+namespace ns_ReanimateEffect_lambda_a1af1317_operator_call {
 // The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
 struct Form {
     char unknown000[0x1a];
@@ -330,28 +330,28 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int lambda_a1af1317_operator_call(TypeMatcher* matcher, Form** slot)
+int ReanimateEffect_lambda_a1af1317_operator_call(TypeMatcher* matcher, Form** slot)
 {
     if ((*slot)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
     return 1;
 }
-}   // namespace ns_lambda_a1af1317_operator_call
+}   // namespace ns_ReanimateEffect_lambda_a1af1317_operator_call
 
 // @f4 0x140c7aff0
-namespace ns_lambda_6f7da447_operator_call {
+namespace ns_ReanimateEffect_lambda_6f7da447_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
-int lambda_6f7da447_operator_call(void* apArg1)
+int ReanimateEffect_lambda_6f7da447_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
     return 1;
 }
-}   // namespace ns_lambda_6f7da447_operator_call
+}   // namespace ns_ReanimateEffect_lambda_6f7da447_operator_call
 
 // @f4 0x140c7b030
-namespace ns_lambda_3384d8be_operator_call {
+namespace ns_ReanimateEffect_lambda_3384d8be_operator_call {
 struct Form
 {
     uint64_t unk00;
@@ -381,11 +381,11 @@ struct Functor
     }
 };
 
-uint32_t lambda_3384d8be_operator_call(Functor* self, Form** form)
+uint32_t ReanimateEffect_lambda_3384d8be_operator_call(Functor* self, Form** form)
 {
     return (*self)(form);
 }
-}   // namespace ns_lambda_3384d8be_operator_call
+}   // namespace ns_ReanimateEffect_lambda_3384d8be_operator_call
 
 // @f4 0x140c7b080
 namespace ns_ReanimateEffect_ctor {
@@ -552,7 +552,7 @@ struct TESDataHandler
 
 extern "C"
 {
-    extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+    extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
     void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(unsigned int* apHandle, Actor** appObject);
     void CommandEffect_Finish(ReanimateEffect* pEffect);
     void Actor_RagdollInstant(Actor* apActor, RagdollInstantData* apData);
@@ -564,7 +564,7 @@ void ReanimateEffect::Finish()
 {
     if (bPermanent)
         return;
-    if (BSTSingletonSDMBase_pinstanceS_17->bClearingData)
+    if (BSTSingletonSDMBase_pinstanceS_TESDataHandler->bClearingData)
         return;
 
     Actor* pPrevAttacker = nullptr;
@@ -633,7 +633,7 @@ extern char MemoryManager_Instance_cbuffer[];          // the memory manager's s
 extern unsigned int MemoryManager_Instance_uiinitFence;    // its initialisation fence
 
 // The thread's current memory context id (a field of the thread-local block).
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // src: PC_PDB_2019 (MemoryManager)
 class MemoryManager
@@ -655,8 +655,8 @@ protected:
 // Sets the thread's memory context for a scope.  Reasoned name.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -709,14 +709,14 @@ ActiveEffect* ReanimateEffect::Instantiate(Actor* apCaster, MagicItem* apSpell, 
 
 // @f4 0x140c7b3e0
 namespace ns_ReanimateEffect_InstantiatePermanent {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -938,11 +938,11 @@ void init_DEG_1_ReanimateEffect()
 // @f4 0x142a97b50
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ReanimateEffect {
 extern unsigned char EmptyIdentifierSC_ReanimateEffect[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_ReanimateEffect()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_ReanimateEffect, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ReanimateEffect, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ReanimateEffect
 
@@ -1073,12 +1073,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

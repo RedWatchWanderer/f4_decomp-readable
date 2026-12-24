@@ -7,7 +7,7 @@
 #include "BSTArray.h"
 
 // @f4 0x141720420
-namespace ns_hkbContext_ctor_hkbContext {
+namespace ns_hkbContext_ctor {
 // Shared object with a 16-bit use count in the low half of its counter word; the high half
 // is nonzero while the object takes part in counting.
 struct CountedShared
@@ -69,9 +69,9 @@ struct Owner;
 void hkbAttachmentManager_setPhysicsInterface(Owner* owner, CountedShared* object);
 
 // Record with a counted shared object and an owner that is told about it.
-struct Record141720420
+struct LocalRecord
 {
-    Record141720420* hkbContext_ctor_hkbContext(const Record141720420& other);
+    LocalRecord* hkbContext_ctor(const LocalRecord& other);
 
     uint64_t unk00;
     uint64_t unk08;
@@ -89,7 +89,7 @@ struct Record141720420
 
 // Copy-constructs this record from another: copies the plain fields, takes a use on the
 // shared object and registers it with the owner when there is one.
-Record141720420* Record141720420::hkbContext_ctor_hkbContext(const Record141720420& other)
+LocalRecord* LocalRecord::hkbContext_ctor(const LocalRecord& other)
 {
     shared.object = 0;
     unk00 = other.unk00;
@@ -109,10 +109,10 @@ Record141720420* Record141720420::hkbContext_ctor_hkbContext(const Record1417204
     }
     return this;
 }
-}   // namespace ns_hkbContext_ctor_hkbContext
+}   // namespace ns_hkbContext_ctor
 
 // @f4 0x141720530
-namespace ns_hkbContext_ctor_hkbCharacter_hkbPhysicsInterface_hkbAttachmentManager {
+namespace ns_hkbContext_ctor_hkbCharacter {
 class hkbCharacter;
 class hkbAttachmentManager;
 class hkbBehaviorGraph;
@@ -212,7 +212,7 @@ hkbContext::hkbContext(
         hkbAttachmentManager_setPhysicsInterface(pAttachmentManager, spPhysicsInterface.pPtr);
     }
 }
-}   // namespace ns_hkbContext_ctor_hkbCharacter_hkbPhysicsInterface_hkbAttachmentManager
+}   // namespace ns_hkbContext_ctor_hkbCharacter
 
 // @f4 0x1417205b0
 namespace ns_hkbContext_dtor {
@@ -663,7 +663,7 @@ char* hkAddByteOffsetConst_hkbSharedEventQueue_QueueEntry(char* a, size_t b) {
 }   // namespace ns_hkAddByteOffsetConst_hkbSharedEventQueue_QueueEntry
 
 // @f4 0x1417209b0
-namespace ns_hkRefPtr_hkbPhysicsInterface_ctor_hkbPhysicsInterface {
+namespace ns_hkRefPtr_hkbPhysicsInterface_ctor_hkbContext {
 // src: reasoned (Havok hkReferencedObject: the low 16 bits of the word count references, the high 16 bits hold the
 // memory size, 0 for objects that are not reference counted)
 class hkReferencedObject {
@@ -707,37 +707,37 @@ public:
 };
 
 // An hkRefPtr<T> (one reference-counted Havok object pointer).  src: reasoned
-struct hkRefPtr_1417209b0 {
-    hkRefPtr_1417209b0(hkReferencedObject* pointer);
+struct LocalHkRefPtr {
+    LocalHkRefPtr(hkReferencedObject* pointer);
 
     hkReferencedObject* object;
 };
 
 // src: reasoned (hkRefPtr constructor from a pointer: takes a reference)
-hkRefPtr_1417209b0::hkRefPtr_1417209b0(hkReferencedObject* pointer)
+LocalHkRefPtr::LocalHkRefPtr(hkReferencedObject* pointer)
 {
     if (pointer)
         pointer->addReference();
     object = pointer;
 }
-}   // namespace ns_hkRefPtr_hkbPhysicsInterface_ctor_hkbPhysicsInterface
+}   // namespace ns_hkRefPtr_hkbPhysicsInterface_ctor_hkbContext
 
 // @f4 0x141720a00
-namespace ns_hkRefPtr_hkbPhysicsInterface_ctor_void {
-struct C141720a00 {
+namespace ns_hkRefPtr_hkbPhysicsInterface_ctor_hkbContext_2 {
+struct LocalC {
     char* vptr;               // 0x00
 };
 
 // src: reasoned - constructor step that clears the vtable and returns the object
-C141720a00* hkRefPtr_hkbPhysicsInterface_ctor(C141720a00* self)
+LocalC* hkRefPtr_hkbPhysicsInterface_ctor(LocalC* self)
 {
     self->vptr = 0;
     return self;
 }
-}   // namespace ns_hkRefPtr_hkbPhysicsInterface_ctor_void
+}   // namespace ns_hkRefPtr_hkbPhysicsInterface_ctor_hkbContext_2
 
 // @f4 0x141720a10
-namespace ns_hkbSharedEventQueue_QueueEntry_ctor_hkbSharedEventQueue_QueueEntry {
+namespace ns_hkbSharedEventQueue_QueueEntry_ctor_hkbContext {
 // Record of a 32-bit key, three pointer-sized values and a trailing 32-bit value.
 struct KeyedRecord {
     uint32_t key;
@@ -746,11 +746,11 @@ struct KeyedRecord {
     void* third;
     uint32_t extra;
 
-    KeyedRecord& hkbSharedEventQueue_QueueEntry_ctor_hkbSharedEventQueue_QueueEntry(const KeyedRecord& other);
+    KeyedRecord& hkbSharedEventQueue_QueueEntry_ctor_hkbContext(const KeyedRecord& other);
 };
 
 // Copies every field from the other record and returns this one.
-KeyedRecord& KeyedRecord::hkbSharedEventQueue_QueueEntry_ctor_hkbSharedEventQueue_QueueEntry(const KeyedRecord& other)
+KeyedRecord& KeyedRecord::hkbSharedEventQueue_QueueEntry_ctor_hkbContext(const KeyedRecord& other)
 {
     key = other.key;
     first = other.first;
@@ -759,10 +759,10 @@ KeyedRecord& KeyedRecord::hkbSharedEventQueue_QueueEntry_ctor_hkbSharedEventQueu
     extra = other.extra;
     return *this;
 }
-}   // namespace ns_hkbSharedEventQueue_QueueEntry_ctor_hkbSharedEventQueue_QueueEntry
+}   // namespace ns_hkbSharedEventQueue_QueueEntry_ctor_hkbContext
 
 // @f4 0x141720a40
-namespace ns_hkbSharedEventQueue_QueueEntry_ctor_void {
+namespace ns_hkbSharedEventQueue_QueueEntry_ctor_hkbContext_2 {
 struct TargetStruct
 {
     int32_t unk00;
@@ -770,7 +770,7 @@ struct TargetStruct
     uint64_t unk10;
 };
 
-extern "C" TargetStruct* hkbSharedEventQueue_QueueEntry_ctor_void(TargetStruct* self)
+extern "C" TargetStruct* hkbSharedEventQueue_QueueEntry_ctor_hkbContext_2(TargetStruct* self)
 {
     self->unk00 = -1;
     self->unk08 = 0;
@@ -778,7 +778,7 @@ extern "C" TargetStruct* hkbSharedEventQueue_QueueEntry_ctor_void(TargetStruct* 
 
     return self;
 }
-}   // namespace ns_hkbSharedEventQueue_QueueEntry_ctor_void
+}   // namespace ns_hkbSharedEventQueue_QueueEntry_ctor_hkbContext_2
 
 // @f4 0x141720a60
 namespace ns_hkRefPtr_hkbPhysicsInterface_dtor {
@@ -813,7 +813,7 @@ void hkRefPtr_hkbPhysicsInterface_dtor(SharedObject** slot)
 }   // namespace ns_hkRefPtr_hkbPhysicsInterface_dtor
 
 // @f4 0x141720ac0
-namespace ns_hkRefPtr_hkbPhysicsInterface_operator_assign_hkRefPtr_hkbPhysicsInterface {
+namespace ns_hkRefPtr_hkbPhysicsInterface_operator_assign_hkbContext {
 struct RefCountedObject {
     virtual void Unk_00();
     virtual void Unk_01();
@@ -851,7 +851,7 @@ struct RefPtr {
     RefCountedObject* object;
 };
 
-void hkRefPtr_hkbPhysicsInterface_operator_assign_hkRefPtr_hkbPhysicsInterface(RefPtr* self, RefPtr* other)
+void hkRefPtr_hkbPhysicsInterface_operator_assign_hkbContext(RefPtr* self, RefPtr* other)
 {
     RefCountedObject* incoming = other->object;
     if (incoming && incoming->flags) {
@@ -865,10 +865,10 @@ void hkRefPtr_hkbPhysicsInterface_operator_assign_hkRefPtr_hkbPhysicsInterface(R
     }
     self->object = other->object;
 }
-}   // namespace ns_hkRefPtr_hkbPhysicsInterface_operator_assign_hkRefPtr_hkbPhysicsInterface
+}   // namespace ns_hkRefPtr_hkbPhysicsInterface_operator_assign_hkbContext
 
 // @f4 0x141720b60
-namespace ns_hkRefPtr_hkbPhysicsInterface_operator_assign_hkbPhysicsInterface {
+namespace ns_hkRefPtr_hkbPhysicsInterface_operator_assign_hkbContext_2 {
 struct SharedObject {
     void (**vtable)(SharedObject*);
     union {
@@ -880,7 +880,7 @@ struct SharedObject {
     };
 };
 
-void hkRefPtr_hkbPhysicsInterface_operator_assign_hkbPhysicsInterface(SharedObject** slot, SharedObject* object)
+void hkRefPtr_hkbPhysicsInterface_operator_assign_hkbContext_2(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {
         long old;
@@ -903,7 +903,7 @@ void hkRefPtr_hkbPhysicsInterface_operator_assign_hkbPhysicsInterface(SharedObje
     }
     *slot = object;
 }
-}   // namespace ns_hkRefPtr_hkbPhysicsInterface_operator_assign_hkbPhysicsInterface
+}   // namespace ns_hkRefPtr_hkbPhysicsInterface_operator_assign_hkbContext_2
 
 // @f4 0x141720c10
 namespace ns_hkArrayBase_hkbSharedEventQueue_QueueEntry_pushBack {
@@ -993,7 +993,7 @@ extern "C" void hkbSharedEventQueue_enqueue(Cls* self, const uint64_t* key, void
 }   // namespace ns_hkbSharedEventQueue_enqueue
 
 // @f4 0x141720d50
-namespace ns_hkbEventQueue_enqueueWithInternalId_hkbEvent_hkbSymbolIdMap {
+namespace ns_hkbEventQueue_enqueueWithInternalId_hkbEvent {
 extern "C" void hkQueue_hkbEvent_enqueue(void* self, void* value);
 
 struct VTable {
@@ -1005,7 +1005,7 @@ struct Object {
     VTable* vtable;
 };
 
-extern "C" void hkbEventQueue_enqueueWithInternalId_hkbEvent_hkbSymbolIdMap(void* self, uint32_t* value, Object* obj)
+extern "C" void hkbEventQueue_enqueueWithInternalId_hkbEvent(void* self, uint32_t* value, Object* obj)
 {
     if (obj != nullptr) {
         uint32_t result = obj->vtable->func20(obj, *value);
@@ -1013,21 +1013,21 @@ extern "C" void hkbEventQueue_enqueueWithInternalId_hkbEvent_hkbSymbolIdMap(void
     }
     hkQueue_hkbEvent_enqueue(self, value);
 }
-}   // namespace ns_hkbEventQueue_enqueueWithInternalId_hkbEvent_hkbSymbolIdMap
+}   // namespace ns_hkbEventQueue_enqueueWithInternalId_hkbEvent
 
 // @f4 0x141720df0
 namespace ns_hkPointerMap_hkbNode_int_hkContainerHeapAllocator_hasKey {
-int hkMapBase_findKey_u_int64(void* object, long long key);
+int hkMapBase_findKey_uint64(void* object, long long key);
 
 struct Object {
     char unk00[0xc];
     int limit;  // 0c
 };
 
-// src: reasoned; writes whether hkMapBase_findKey_u_int64's value stays within the limit to *result and returns result. Name unknown.
+// src: reasoned; writes whether hkMapBase_findKey_uint64's value stays within the limit to *result and returns result. Name unknown.
 bool* hkPointerMap_hkbNode_int_hkContainerHeapAllocator_hasKey(Object* object, bool* result, long long key)
 {
-    *result = hkMapBase_findKey_u_int64(object, key) <= object->limit;
+    *result = hkMapBase_findKey_uint64(object, key) <= object->limit;
     return result;
 }
 }   // namespace ns_hkPointerMap_hkbNode_int_hkContainerHeapAllocator_hasKey

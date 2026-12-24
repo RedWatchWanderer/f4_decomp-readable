@@ -121,7 +121,7 @@ int bnet_ElementNode_GetNode(void* apObject, const char* apKey, void** appValue)
 void bnet_UgcConverter_ConvertReleaseNoteArray(void* apValue, InlineVector<ReleaseNote, 10>* apNotes, ErrorCode* apError, ParseInfo* apInfo);
 
 struct ReleaseNoteData;
-Result bnet_impl_UniquePtrFactory_StaticCast_36(ReleaseNoteData* const& apData);
+Result bnet_impl_UniquePtrFactory_StaticCast_UgcReleaseNote(ReleaseNoteData* const& apData);
 
 class UgcAddReleaseNoteRequest
 {
@@ -134,7 +134,7 @@ public:
     virtual void Unk_05();
     virtual void Log(const char* apMessage);  // 30
 
-    void bnet_HttpRequest_SetResponseInfo_8(JsonValue* apJson);
+    void bnet_HttpRequest_SetResponseInfo_UgcReleaseNote(JsonValue* apJson);
 
     char pad8[0x22648 - 0x8];
     ReleaseNoteData* pData;  // 22648
@@ -142,7 +142,7 @@ public:
 
 Result UgcAddReleaseNoteRequest::ApplyResponse(JsonValue* apJson)
 {
-    bnet_HttpRequest_SetResponseInfo_8(apJson);
+    bnet_HttpRequest_SetResponseInfo_UgcReleaseNote(apJson);
     unsigned int uiCode = apJson->uiCode;
     ErrorCode kRequestError = StatusCodeToUslError(uiCode, bnet_HttpResponse_GetCode(apJson));
     if (bnet_HttpResponse_HasError(apJson))
@@ -177,7 +177,7 @@ Result UgcAddReleaseNoteRequest::ApplyResponse(JsonValue* apJson)
     pReleaseData->bValid = true;
     bnet_UgcReleaseNote_operator_assign(&pReleaseData->kNote, pNote);
     pData->kRequestError = kRequestError;
-    return bnet_impl_UniquePtrFactory_StaticCast_36(pData);
+    return bnet_impl_UniquePtrFactory_StaticCast_UgcReleaseNote(pData);
 }
 }  // namespace bnet
 }   // namespace ns_bnet_UgcAddReleaseNoteRequest_ApplyResponse

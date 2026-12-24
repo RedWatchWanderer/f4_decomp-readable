@@ -484,7 +484,7 @@ struct CombatBehaviorThread {
 };
 extern __declspec(thread) CombatBehaviorThread *CombatBehaviorController_pCurrentThread;
 extern void CombatBehaviorThread_SetFailed(CombatBehaviorThread *self, bool abFailed) throw();
-extern void CombatBehaviorThread_Ascend_void(CombatBehaviorThread *self) throw();
+extern void CombatBehaviorThread_Ascend(CombatBehaviorThread *self) throw();
 extern void CombatBehaviorAccessors_Fail() throw();
 extern void *operator_new(unsigned __int64 aSize) throw();
 extern bool Actor_EnterFurniture(Actor *self) throw();
@@ -561,10 +561,10 @@ struct CombatFlags {
   CombatFlags(const Flags &arFlags) : iFlags(arFlags.iFlags) {}
   __int64 iFlags;
 };
-extern CombatPath *CombatPathUtilities_CreatePath_Actor_NiPoint3_float_CombatFlagsT_int64(Actor *apActor, const NiPoint3 &arDestination,
+extern CombatPath *CombatPathUtilities_CreatePath_NiPoint3(Actor *apActor, const NiPoint3 &arDestination,
                                  float afRadius,
                                  CombatFlags aParameters) throw();
-extern void NiPointer_CombatPath_operator_assign_CombatPath(void *self, CombatPath *apObject) throw();
+extern void NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement_2(void *self, CombatPath *apObject) throw();
 
 struct CommandFlag {
   CommandFlag(unsigned auiFlags) : uiFlags(auiFlags) {}
@@ -591,7 +591,7 @@ public:
 struct CombatAimControllerPointer {
   CombatAimController *ptr;
 };
-extern void NiPointer_CombatAimController_operator_assign_CombatAimController(CombatAimControllerPointer *self,
+extern void NiPointer_CombatAimController_operator_assign_CombatBehaviorChargingMovement(CombatAimControllerPointer *self,
                           CombatAimController *apObject) throw();
 struct CombatPathPointer {
   CombatPath *ptr;
@@ -746,17 +746,17 @@ void CombatBehaviorAcquireFurniture::Update() {
     if (spPath.ptr->eState == 6) {
       CombatBehaviorThread *pThread = CombatBehaviorController_pCurrentThread;
       CombatBehaviorThread_SetFailed(pThread, true);
-      CombatBehaviorThread_Ascend_void(pThread);
+      CombatBehaviorThread_Ascend(pThread);
     } else if (!spPath.ptr->Running()) {
       if (!spAimController.ptr) {
-        NiPointer_CombatAimController_operator_assign_CombatAimController(&spAimController, new CombatDisableAimController(
+        NiPointer_CombatAimController_operator_assign_CombatBehaviorChargingMovement(&spAimController, new CombatDisableAimController(
                                             GetCombatController(),
                                             CombatAimController::DisableAim,
                                             CommandFlag(0x80000000)));
         CombatController *pController = GetCombatController();
         ActorRef spattacker(ActorSource(pController->spCachedAttacker,
                                         ActorHandle(pController->hAttacker)));
-        NiPointer_CombatPath_operator_assign_CombatPath(&spPath, CombatPathUtilities_CreatePath_Actor_NiPoint3_float_CombatFlagsT_int64(spattacker, Furniture.Position,
+        NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement_2(&spPath, CombatPathUtilities_CreatePath_NiPoint3(spattacker, Furniture.Position,
                                              -1.0f, CombatPathFlag(5)));
         spPath.ptr->SetGoalHeading(Furniture.fHeading);
         spPath.ptr->Start();
@@ -808,7 +808,7 @@ void CombatBehaviorAcquireFurniture::Update() {
     ActorRef spattacker(ActorSource(pController->spCachedAttacker,
                                     ActorHandle(pController->hAttacker)));
     if (!Actor_IsMovementAnimationDriven(spattacker))
-      CombatBehaviorThread_Ascend_void(CombatBehaviorController_pCurrentThread);
+      CombatBehaviorThread_Ascend(CombatBehaviorController_pCurrentThread);
   }
 }
 }   // namespace ns_CombatBehaviorAcquireFurniture_Update
@@ -839,38 +839,38 @@ public:
     uint32_t iBits;
 };
 
-class Actor_1410d2130 {
+class LocalActor {
 public:
     // Actor::GetActorHandle
     BSPointerHandle Actor_GetActorHandle();
 };
 
-class CombatPositionMap_1410d2130 {
+class LocalCombatPositionMap {
 public:
     // CombatPositionMap::CheckPosition
-    bool CombatPositionMap_CheckPosition(Actor_1410d2130* apActor, const NiPoint3& arPoint) const;
+    bool CombatPositionMap_CheckPosition(LocalActor* apActor, const NiPoint3& arPoint) const;
 };
 
-class CombatThreatMap_1410d2130 {
+class LocalCombatThreatMap {
 public:
     // CombatThreatMap::CheckLocationForThreats
     bool CombatThreatMap_CheckLocationForThreats(BSPointerHandle ahActor, const NiPoint3& arPoint, float afRadius, float afTime) const;
 };
 
 // CombatUtilities::CalculateDistanceSquared
-extern float CombatUtilities_CalculateDistanceSquared_BGSWorldLocation_BGSWorldLocation(const BGSWorldLocation& arLocationA, const BGSWorldLocation& arLocationB);
+extern float CombatUtilities_CalculateDistanceSquared_BGSWorldLocation(const BGSWorldLocation& arLocationA, const BGSWorldLocation& arLocationB);
 // CombatUtilities::CheckLocationBetween
 extern bool CombatUtilities_CheckLocationBetween(const NiPoint3& arPointA, const NiPoint3& arPointB, const NiPoint3& arPoint);
-extern bool CombatController_CheckMovement_BGSWorldLocation_float(CombatController* apController, const BGSWorldLocation& arLocation, float afRadius);
+extern bool CombatController_CheckMovement_BGSWorldLocation(CombatController* apController, const BGSWorldLocation& arLocation, float afRadius);
 
 extern float fCombatAcquireObjectTargetDistanceCheck_uValue_str;
-extern CombatPositionMap_1410d2130* BSTSingletonSDMBase_pinstanceS_114;
-extern CombatThreatMap_1410d2130* BSTSingletonSDMBase_pinstanceS_46;
+extern LocalCombatPositionMap* BSTSingletonSDMBase_pinstanceS_CombatPositionMap;
+extern LocalCombatThreatMap* BSTSingletonSDMBase_pinstanceS_CombatThreatMap;
 
-class SearchData_1410d2130 {
+class LocalSearchData {
 public:
     CombatController* pCombatController;
-    Actor_1410d2130* pAttacker;
+    LocalActor* pAttacker;
     float fAttackerRadius;
     float fAttackerSpeed;
     BGSWorldLocation AttackerWorldLocation;
@@ -881,24 +881,24 @@ public:
     int CombatBehaviorFindObject_SearchData_CheckLocation(const BGSWorldLocation& arWorldLocation, float afDistanceSquared);
 };
 
-int SearchData_1410d2130::CombatBehaviorFindObject_SearchData_CheckLocation(const BGSWorldLocation& arWorldLocation, float afDistanceSquared)
+int LocalSearchData::CombatBehaviorFindObject_SearchData_CheckLocation(const BGSWorldLocation& arWorldLocation, float afDistanceSquared)
 {
     int eResult = 13;
     float fRange = fCombatAcquireObjectTargetDistanceCheck_uValue_str;
     float fMinRange = fCombatAcquireObjectTargetDistanceCheck_uValue_str;
     if ((afDistanceSquared > fMinRange * fMinRange
-            && CombatUtilities_CalculateDistanceSquared_BGSWorldLocation_BGSWorldLocation(TargetWorldLocation, arWorldLocation) < fRange * fRange)
+            && CombatUtilities_CalculateDistanceSquared_BGSWorldLocation(TargetWorldLocation, arWorldLocation) < fRange * fRange)
         || CombatUtilities_CheckLocationBetween(TargetWorldLocation.Point, AttackerWorldLocation.Point, arWorldLocation.Point)) {
         return 6;
     }
-    if (!CombatController_CheckMovement_BGSWorldLocation_float(pCombatController, arWorldLocation, 0.0f)) {
+    if (!CombatController_CheckMovement_BGSWorldLocation(pCombatController, arWorldLocation, 0.0f)) {
         return 7;
     }
-    if (!BSTSingletonSDMBase_pinstanceS_114->CombatPositionMap_CheckPosition(pAttacker, arWorldLocation.Point)) {
+    if (!BSTSingletonSDMBase_pinstanceS_CombatPositionMap->CombatPositionMap_CheckPosition(pAttacker, arWorldLocation.Point)) {
         return 8;
     }
     float fTime = sqrtf(afDistanceSquared) / fAttackerSpeed;
-    CombatThreatMap_1410d2130* pThreatMap = BSTSingletonSDMBase_pinstanceS_46;
+    LocalCombatThreatMap* pThreatMap = BSTSingletonSDMBase_pinstanceS_CombatThreatMap;
     if (pThreatMap->CombatThreatMap_CheckLocationForThreats(pAttacker->Actor_GetActorHandle(), arWorldLocation.Point, fAttackerRadius, fTime)) {
         eResult = 9;
     }

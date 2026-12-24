@@ -1801,7 +1801,7 @@ template <class T, class A, class P> struct ArrayData {
   typedef T ValueType;
   T *Buffer;
   unsigned __int64 Size, Capacity;
-  void Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_DisplayList(const void *, unsigned __int64);
+  void Scaleform_ArrayDataBase_ResizeNoConstruct_DisplayList(const void *, unsigned __int64);
 };
 template <class D> class ArrayBase {
   typedef typename D::ValueType T;
@@ -1813,7 +1813,7 @@ public:
   void RemoveAt(Index);
   void InsertAt(Index i, const T &v) {
     const Index old = Data.Size;
-    Data.Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_DisplayList(this, old + 1);
+    Data.Scaleform_ArrayDataBase_ResizeNoConstruct_DisplayList(this, old + 1);
     for (Index n = old; n < old + 1; ++n)
       new (Data.Buffer + n) T;
     if (i < Data.Size - 1)

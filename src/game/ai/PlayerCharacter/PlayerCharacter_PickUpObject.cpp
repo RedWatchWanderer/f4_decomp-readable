@@ -187,12 +187,12 @@ extern void TaskQueueInterface_QueuePickedUpObjectRemoval(TaskQueueInterface *, 
 extern TaskQueueInterface *TaskQueueInterface_pInstance;
 extern BGSEquipIndex BGSEquipIndex_DEFAULT;
 extern __declspec(thread) unsigned PlayerCharacter_ScopedInventoryChangeMessageContext_SuppressMessageCounter;
-extern class BGSDynamicPersistenceManager *BSTSingletonExplicit_pInstanceS;
-extern ProcessLists *BSTSingletonSDMBase_pinstanceS_15;
+extern class BGSDynamicPersistenceManager *BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;
+extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern unsigned BGSAddToPlayerInventoryEvent_uiIndex;
 extern BGSKeyword *FeaturedItem_DO_pForm;
 extern PlayerCharacter *pPlayer_2;
-extern NiPointer<Actor> spContainerOwner_PlayerCharacter;
+extern NiPointer<Actor> spContainerOwner;
 struct ScopedPickup {
     ScopedPickup() { ++PlayerCharacter_ScopedInventoryChangeMessageContext_SuppressMessageCounter; }
     ~ScopedPickup() { --PlayerCharacter_ScopedInventoryChangeMessageContext_SuppressMessageCounter; }
@@ -225,7 +225,7 @@ extern class BGSStoryEventManager &BSTSingletonImplicit_BGSStoryEventManager_QIn
 extern unsigned int BGSStoryEventManager_AddEvent(BGSStoryEventManager *self, unsigned int auiIndex, void const *apEvent);
 extern bool ExtraDataList_GetExtraFlag(ExtraDataList const *self, EXTRA_FLAGS_ENUM aeFlag);
 extern class TESNPC *Actor_GetNPC(Actor const *self);
-extern bool AIProcess_ProcessGreet_AIProcess_High(AIProcess *self, class Actor *apActor, DIALOGUE_TYPE aeType, DIALOGUE_SUBTYPE aeSubtype,
+extern bool AIProcess_ProcessGreet_DIALOGUE_TYPE(AIProcess *self, class Actor *apActor, DIALOGUE_TYPE aeType, DIALOGUE_SUBTYPE aeSubtype,
                           class TESObjectREFR *apTarget, class BGSDialogueBranch *apBranch, bool abForceSub,
                           bool abStop, bool abQue, bool abSayCallBack);
 extern bool TESObjectREFR_GetRefPersists(TESObjectREFR const *self);
@@ -254,12 +254,12 @@ void PlayerCharacter::PickUpObject(TESObjectREFR *apObjREFR, int aiCount, bool a
                 break;
         }
         if (TestFlag(apObjREFR->sInGameFormFlags, 3))
-            BGSDynamicPersistenceManager_PromoteReference(BSTSingletonExplicit_pInstanceS, apObjREFR, TESForm_GetFormByNumericID(0x28b));
+            BGSDynamicPersistenceManager_PromoteReference(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager, apObjREFR, TESForm_GetFormByNumericID(0x28b));
         if (abPlayPickUpSounds)
             Methods(this)->PlayPickUpSound(this, object, true, false);
         Workshop_UnstackItem(*apObjREFR);
         BSScrapArray<ActorHandle> targetingObjectA;
-        ProcessLists_GetActorTargetinganObject(BSTSingletonSDMBase_pinstanceS_15, apObjREFR->iFormID, this, targetingObjectA);
+        ProcessLists_GetActorTargetinganObject(BSTSingletonSDMBase_pinstanceS_ProcessLists, apObjREFR->iFormID, this, targetingObjectA);
         for (unsigned i = 0, count = targetingObjectA.size; i < count; ++i) {
             NiPointer<Actor> spactor;
             BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(static_cast<ActorHandle *>(targetingObjectA.data)[i], spactor);
@@ -280,12 +280,12 @@ void PlayerCharacter::PickUpObject(TESObjectREFR *apObjREFR, int aiCount, bool a
         if (owner && !TESObjectREFR_IsAnOwner(apObjREFR, this, true, false) && !ExtraDataList_GetOwnedNoCrime(apObjREFR->spExtraList.pPtr)) {
             {
                 ActorHandle seller;
-                spContainerOwner_PlayerCharacter = NiPointer<Actor>(*ProcessLists_FindOwnerSellsObject(BSTSingletonSDMBase_pinstanceS_15, &seller, apObjREFR));
+                spContainerOwner = NiPointer<Actor>(*ProcessLists_FindOwnerSellsObject(BSTSingletonSDMBase_pinstanceS_ProcessLists, &seller, apObjREFR));
             }
             if ((apObjREFR->iFormFlags & 1) || file || TESObjectREFR_GetAction(apObjREFR, static_cast<OBJECT_ACTION>(2)))
                 Actor_StealAlarm(this, apObjREFR, &objInstance, aiCount, 0, owner, true);
-            else if (spContainerOwner_PlayerCharacter.ptr)
-                Actor_StealAlarm(this, spContainerOwner_PlayerCharacter.ptr, &objInstance, aiCount, 0, owner, true);
+            else if (spContainerOwner.ptr)
+                Actor_StealAlarm(this, spContainerOwner.ptr, &objInstance, aiCount, 0, owner, true);
             ExtraDataList_SetOwnership(apObjREFR->spExtraList.pPtr, owner, false);
             PlayerCharacter_AddPlayerAddItemEvent(this, object, owner, 0, kSteal);
             ItemSteal::Event event = {aiCount};
@@ -300,7 +300,7 @@ void PlayerCharacter::PickUpObject(TESObjectREFR *apObjREFR, int aiCount, bool a
         bool flagged =
             hasKeyword && ExtraDataList_GetExtraFlag(apObjREFR->spExtraList.pPtr, static_cast<EXTRA_FLAGS_ENUM>(0x20));
         if (hasKeyword && !flagged && TESObjectREFR_GetOwner(apObjREFR) != Actor_GetNPC(pPlayer_2)) {
-            AIProcess_ProcessGreet_AIProcess_High(pCurrentProcess, pPlayer_2, static_cast<DIALOGUE_TYPE>(7),
+            AIProcess_ProcessGreet_DIALOGUE_TYPE(pCurrentProcess, pPlayer_2, static_cast<DIALOGUE_TYPE>(7),
                           static_cast<DIALOGUE_SUBTYPE>(0x7c), apObjREFR, 0, false, false, false, false);
             ExtraDataList *extra = apObjREFR->spExtraList.pPtr;
             ExtraDataList_SetOwnership(extra, Actor_GetNPC(pPlayer_2), false);

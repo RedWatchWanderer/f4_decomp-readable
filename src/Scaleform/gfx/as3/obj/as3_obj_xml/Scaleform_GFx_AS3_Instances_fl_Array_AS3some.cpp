@@ -280,7 +280,7 @@ private:
 // Q14: the library declares `explicit Value(Object* v)` (AS3_Value.h) and defines it in AS3_Value.cpp; the game
 // calls it out of line at 0x142065d50, which the kit does not bind by name, so it is reached by its address here
 // (the result is constructed in place, as the constructor does).
-Value Scaleform_GFx_AS3_Value_ctor_Scaleform_GFx_AS3_Object(Object* v);
+Value Scaleform_GFx_AS3_Value_ctor_Object(Object* v);
 
 // src: Scaleform GFx 4.3.28 Src/GFx/AS3/AS3_Traits.h
 class Traits
@@ -420,7 +420,7 @@ void Array::AS3some(bool& result, const Value& callback, const Value& thisObject
 
         for (UPInt i = 0; i < GetSize(); ++i)
         {
-            const Value argv[3] = {At(i), Value(i), Scaleform_GFx_AS3_Value_ctor_Scaleform_GFx_AS3_Object(this)};
+            const Value argv[3] = {At(i), Value(i), Scaleform_GFx_AS3_Value_ctor_Object(this)};
 
             if (!callback.IsCallable())
                 break;

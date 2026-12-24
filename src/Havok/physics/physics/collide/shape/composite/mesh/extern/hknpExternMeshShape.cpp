@@ -1,4 +1,5 @@
 // Functions of Havok/physics/physics/collide/shape/composite/mesh/extern/hknpExternMeshShape in the original source (src: PDB 1.10.155).
+#define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include <stdint.h>
 #include <xmmintrin.h>
@@ -16,7 +17,7 @@ int hkMath_min2_int_int_hknpExternMeshShape(int apArg1, int apArg2)
 }   // namespace ns_hkMath_min2_int_int_hknpExternMeshShape
 
 // @f4 0x141e25480
-namespace ns_hknpExternMeshShape_ctor_hknpExternMeshShapeGeometry_hknpExternMeshShapeData {
+namespace ns_hknpExternMeshShape_ctor_hknpExternMeshShapeData {
 struct Object;
 
 struct Object
@@ -28,14 +29,14 @@ extern unsigned char hknpExternMeshShape_vftable[];
 void hknpCompositeShape_ctor(void*, void*, void*);
 void hknpExternMeshShape_init(void*, void*, void*);
 
-void* hknpExternMeshShape_ctor_hknpExternMeshShapeGeometry_hknpExternMeshShapeData(Object* apArg1, void* apArg2, void* apArg3)
+void* hknpExternMeshShape_ctor_hknpExternMeshShapeGeometry(Object* apArg1, void* apArg2, void* apArg3)
 {
     hknpCompositeShape_ctor(apArg1, apArg2, apArg3);
     apArg1->m0 = hknpExternMeshShape_vftable;
     hknpExternMeshShape_init(apArg1, apArg2, apArg3);
     return apArg1;
 }
-}   // namespace ns_hknpExternMeshShape_ctor_hknpExternMeshShapeGeometry_hknpExternMeshShapeData
+}   // namespace ns_hknpExternMeshShape_ctor_hknpExternMeshShapeData
 
 // @f4 0x141e254d0
 namespace ns_hknpExternMeshShape_ctor_hkFinishLoadedObjectFlag {
@@ -194,14 +195,14 @@ bool hknpExternMeshShape::isEmpty() const
 // @f4 0x141e25630
 namespace ns_hknpExternMeshShape_calcAabb {
 extern void hknpExternMeshShape_getAabb(uint64_t, uint64_t);
-extern void hkAabbUtil_calcAabb_hkTransformf_hkAabb_hkAabb(uint64_t, uint64_t, uint64_t);
+extern void hkAabbUtil_calcAabb_hkTransformf(uint64_t, uint64_t, uint64_t);
 
 void hknpExternMeshShape_calcAabb(uint64_t argument1,uint64_t argument2,uint64_t argument3)
 {
   uint8_t buffer28 [32];
 
   hknpExternMeshShape_getAabb((uint64_t)(argument1), (uint64_t)(buffer28));
-  hkAabbUtil_calcAabb_hkTransformf_hkAabb_hkAabb((uint64_t)(argument2), (uint64_t)(buffer28), (uint64_t)(argument3));
+  hkAabbUtil_calcAabb_hkTransformf((uint64_t)(argument2), (uint64_t)(buffer28), (uint64_t)(argument3));
   return;
 }
 }   // namespace ns_hknpExternMeshShape_calcAabb
@@ -220,6 +221,157 @@ int hknpExternMeshShape::calcSize() const {
     return 0x70; // sizeof(hknpExternMeshShape) in the original build
 }
 }   // namespace ns_hknpExternMeshShape_calcSize
+
+// @f4 0x141e25680
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+namespace ns_hknpExternMeshShape_getLeafShapes {
+#define HK_DISABLE_MATH_CONSTRUCTORS
+
+// src: PC_PDB_2019, Havok shape hierarchy and collector layouts
+class hknpShape : public hkReferencedObject
+{
+protected:
+    hkUint16 m_flags;
+    hkUint8 m_numShapeKeyBits;
+    hkUint8 m_dispatchType;
+    hkReal m_convexRadius;
+    hkUint64 m_userData;
+    const hkReferencedObject* m_properties;
+};
+
+class hknpCompositeShape : public hknpShape
+{
+protected:
+    hkUint32 m_shapeTagCodecInfo;
+    hkArray<hkUint8> m_edgeWeldingMap;
+    hkAabb m_aabb;
+};
+
+class hknpExternMeshShapeGeometry : public hkReferencedObject
+{
+public:
+    virtual int getNumTriangles() const = 0;
+    virtual void getTriangleVertices(int triangleIndex, hkVector4f* vertices) const = 0;
+    virtual hkUint16 getTriangleShapeTag(int triangleIndex) const = 0;
+};
+
+struct hknpExternMeshShapeData;
+class hknpTriangleShape;
+
+// src: reasoned fields for shape key path and tag path entries
+struct hknpShapeKeyPath
+{
+    hkUint32 m_key;
+    int m_numKeyBits;
+};
+
+struct __declspec(align(16)) hknpShapeTagPathEntry
+{
+    const hknpShape* m_parentShape;
+    const hknpShape* m_shape;
+    hkUint32 m_shapeKey;
+    hkUint16 m_shapeTag;
+};
+
+template <typename T, int Capacity>
+struct hkFixedInplaceArray
+{
+    T m_elements[Capacity];
+    int m_size;
+};
+
+struct hknpShapeCollector
+{
+    hkTransformf m_transformOut;
+    hkVector4f m_scaleOut;
+    hkUint32 m_flags;
+    const hknpShape* m_shapeOut;
+    hkUint16 m_shapeTagOut;
+    hknpTriangleShape* m_triangleShapePrototype;
+    const hknpShape* m_parentShape;
+    hknpShapeKeyPath m_parentShapeKeyPath;
+    hkFixedInplaceArray<hknpShapeTagPathEntry, 8> m_shapeTagPath;
+    hkVector4f m_vertices[40];
+    hkUint16 m_shapeTags[10];
+    hkUint16 m_trianglesFlags[10];
+    hkReal m_convexRadius;
+    __declspec(align(16)) hkUint8 m_shapeBuffer[2048];
+    int m_debugNumShapesStored;
+};
+
+class hknpExternMeshShape : public hknpCompositeShape
+{
+public:
+    virtual int getLeafShapes(const unsigned int* keys, int numKeys, hknpShapeCollector* collector) const;
+
+private:
+    const hknpExternMeshShapeGeometry* m_geometry;
+    const hknpExternMeshShapeData* m_boundingVolumeData;
+};
+
+// src: PC_PDB_2019 0x141e25680
+int hknpExternMeshShape::getLeafShapes(const unsigned int* keys, int numKeys, hknpShapeCollector* collector) const
+{
+    const hkUint32 SCALE_OUTPUT = 8;
+    const hkUint32 TRIANGLE_OUTPUT = 16;
+    const hkUint16 TRIANGLE_SHAPE_FLAGS = 0x9c3;
+    const int MAX_TRIANGLES = 10;
+
+    // Q14: __restrict alias lets the scale reset load hoist above the collector flag and scalar stores.
+    hknpShapeCollector* __restrict collectorOut = collector;
+    collectorOut->m_flags &= ~SCALE_OUTPUT;
+    collectorOut->m_flags |= TRIANGLE_OUTPUT;
+
+    int triangle = 0;
+    hkBool flipWinding = false;
+    const hkVector4f scale = collector->m_scaleOut;
+    collectorOut->m_parentShape = this;
+    collectorOut->m_convexRadius = 0.0f;
+    collectorOut->m_scaleOut = hkVector4f::getConstant<HK_QUADREAL_1>();
+
+    const hkVector4f identityScale = hkVector4f::getConstant<HK_QUADREAL_1>();
+    if (identityScale.notEqual(scale).anyIsSet<hkVector4ComparisonMask::MASK_XYZ>())
+    {
+        if (scale.horizontalMul<3>().isSignBitSet())
+        {
+            flipWinding = true;
+        }
+    }
+
+    // Q14: __restrict alias separates the mesh geometry from the collector output buffer.
+    const hknpExternMeshShapeGeometry* __restrict geometry = m_geometry;
+    const int count = numKeys < MAX_TRIANGLES ? numKeys : MAX_TRIANGLES;
+    for (; triangle < count; ++triangle)
+    {
+        const int triangleIndex = static_cast<int>(keys[triangle] >> static_cast<hkUint8>(32 - m_numShapeKeyBits));
+        hkVector4f rawVertices[4];
+        geometry->getTriangleVertices(triangleIndex, rawVertices);
+        rawVertices[0].mul(scale);
+        rawVertices[1].mul(scale);
+        rawVertices[2].mul(scale);
+
+        hkVector4f* vertices = &collector->m_vertices[4 * triangle];
+        vertices[0] = rawVertices[0];
+        vertices[3] = rawVertices[0];
+        if (!flipWinding)
+        {
+            vertices[1] = rawVertices[1];
+            vertices[2] = rawVertices[2];
+        }
+        else
+        {
+            vertices[1] = rawVertices[2];
+            vertices[2] = rawVertices[1];
+        }
+
+        collector->m_trianglesFlags[triangle] = TRIANGLE_SHAPE_FLAGS;
+        collector->m_shapeTags[triangle] = geometry->getTriangleShapeTag(triangleIndex);
+    }
+
+    return count;
+}
+}   // namespace ns_hknpExternMeshShape_getLeafShapes
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141e25830
 namespace ns_hknpExternMeshShape_buildSurfaceGeometry {

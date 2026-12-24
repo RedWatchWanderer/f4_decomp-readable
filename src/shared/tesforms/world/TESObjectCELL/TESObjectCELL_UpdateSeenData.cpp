@@ -14,7 +14,7 @@ public:
   void SetSeenData(SeenData* apData);
 };
 
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 extern float TESObjectCELL_fSeenDataUpdateRadius_uValue_str;
 
 class SeenData {
@@ -62,8 +62,8 @@ static inline void updateSections(IntSeenData *(&pdata)[N],
 }
 struct MemoryContext {
   unsigned previous;
-  explicit MemoryContext(unsigned id) : previous(etMemContextS_2) { etMemContextS_2 = id; }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  explicit MemoryContext(unsigned id) : previous(etMemContextS) { etMemContextS = id; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 
 // src: PC_PDB_2019 0x1403c13f0

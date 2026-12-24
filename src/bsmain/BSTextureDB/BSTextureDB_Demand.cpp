@@ -327,7 +327,7 @@ namespace BSResource
 
 // The texture database instance pointer the code loads the database through (the shared map has no name
 // for it, so it is read through its placeholder)
-extern BSResource::EntryDB<BSTextureDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_23;
+extern BSResource::EntryDB<BSTextureDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
 // src: PDB 1.10.155 (class template, member, the default constructor, the destructor, the assignment
 // and the static Release and Acquire declarations)
@@ -355,7 +355,7 @@ public:
     static void Release(TEntry* apEntry)
     {
         if (apEntry)
-            BSTSingletonSDMBase_pinstanceS_23->Release(apEntry);
+            BSTSingletonSDMBase_pinstanceS_BSTextureDB->Release(apEntry);
     }
 
     TEntry* pEntry;         // 00
@@ -439,9 +439,9 @@ namespace BSTextureStreamer
 // this callee, so it is called through its placeholder)
 BSResource::ErrorCode BSTextureStreamer_WaitForStreamedHandle(const BSResource::TextureHandle& arHandle);
 
-// BSResource_REntryCache_NoOpFunctor_ChargenUtils (the cache functor in the PDB; the shared map has no name for it): the functor passed
+// BSResource_REntryCache_NoOpFunctor_NiTexture (the cache functor in the PDB; the shared map has no name for it): the functor passed
 // to Acquire
-void BSResource_REntryCache_NoOpFunctor_ChargenUtils(const BSResource::TextureEntry& arEntry);
+void BSResource_REntryCache_NoOpFunctor_NiTexture(const BSResource::TextureEntry& arEntry);
 
 namespace BSTextureDB
 {
@@ -479,7 +479,7 @@ BSResource::ErrorCode Demand(const char* apNameText, NiPointer<NiTexture>& arRes
         if (BSTextureStreamer::GetDesc(id, desc))
         {
             eResult = BSResource::EC_UNSUPPORTED;
-            BSResource::TextureEntry* pEntry = BSTSingletonSDMBase_pinstanceS_23->ECache.Acquire(id, BSResource_REntryCache_NoOpFunctor_ChargenUtils);
+            BSResource::TextureEntry* pEntry = BSTSingletonSDMBase_pinstanceS_BSTextureDB->ECache.Acquire(id, BSResource_REntryCache_NoOpFunctor_NiTexture);
             if (pEntry)
             {
                 if (handle.GetPtr() == pEntry)
@@ -495,7 +495,7 @@ BSResource::ErrorCode Demand(const char* apNameText, NiPointer<NiTexture>& arRes
         else
         {
             DBTraits::ArgsType userArgs(auiLoadLevel, abIsCubeMap, abReplicateCubeMap, false, abIsSRGB, aAllowDegrade);
-            BSResource::EntryDB<BSTextureDB::DBTraits>* pDatabase = BSTSingletonSDMBase_pinstanceS_23; // Q14: kept for the bytes (the PDB lists no such local); 935 B with it (exact), 935 B without it with 74 bytes differing
+            BSResource::EntryDB<BSTextureDB::DBTraits>* pDatabase = BSTSingletonSDMBase_pinstanceS_BSTextureDB; // Q14: kept for the bytes (the PDB lists no such local); 935 B with it (exact), 935 B without it with 74 bytes differing
             eResult = pDatabase->Demand(ctx.QName(), BSResource::ID(ctx.QName()), handle, abAllowSearch, userArgs);
         }
     }

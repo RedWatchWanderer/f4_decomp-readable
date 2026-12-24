@@ -4,7 +4,7 @@
 #include <vector>
 
 // @f4 0x142684ef0
-namespace ns_bnet_VCCS_Wallet_BalanceRequest_ctor {
+namespace ns_bnet_VCCS_Wallet_BalanceRequest_ctor_char {
 extern "C" {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 }
@@ -32,9 +32,9 @@ struct VccsUrlString {
 
 VccsUrlString bnet_VCCS_Wallet_BuildUrl(const void* a1);
 
-struct _bnet_HttpRequest_ctor_7 {
-    _bnet_HttpRequest_ctor_7(int method, const void* a2, const char* url, int a4, const void* a5, bool a6);
-    virtual ~_bnet_HttpRequest_ctor_7();
+struct _bnet_HttpRequest_ctor_Balance {
+    _bnet_HttpRequest_ctor_Balance(int method, const void* a2, const char* url, int a4, const void* a5, bool a6);
+    virtual ~_bnet_HttpRequest_ctor_Balance();
 };
 
 class BaseHttpRequest {
@@ -43,7 +43,7 @@ public:
 };
 
 void bnet_BaseHttpRequest_AddBNETKey(void* self);
-void bnet_BaseHttpRequest_AddUserToken_bnet_User(void* self, const void* a1);
+void bnet_BaseHttpRequest_AddUserToken_User(void* self, const void* a1);
 void bnet_BaseHttpRequest_AddFingerprint(void* self);
 
 namespace bnet {
@@ -51,18 +51,18 @@ namespace VCCS {
 namespace Wallet {
 
 // src: RTTI 0x142684ef0
-class BalanceRequest : public _bnet_HttpRequest_ctor_7 {
+class BalanceRequest : public _bnet_HttpRequest_ctor_Balance {
 public:
     virtual ~BalanceRequest();
     BalanceRequest(const void* a1, const void* a2, const void* a3, const void* a4, const void* a5);
 };
 
 BalanceRequest::BalanceRequest(const void* a1, const void* a2, const void* a3, const void* a4, const void* a5)
-    : _bnet_HttpRequest_ctor_7(10, a2, bnet_VCCS_Wallet_BuildUrl(a4).c_str(), 0, a5, false)
+    : _bnet_HttpRequest_ctor_Balance(10, a2, bnet_VCCS_Wallet_BuildUrl(a4).c_str(), 0, a5, false)
 {
     (void)a3;
     bnet_BaseHttpRequest_AddBNETKey(this);
-    bnet_BaseHttpRequest_AddUserToken_bnet_User(this, a1);
+    bnet_BaseHttpRequest_AddUserToken_User(this, a1);
     reinterpret_cast<BaseHttpRequest*>(this)->AddVCCSPlatform();
     bnet_BaseHttpRequest_AddFingerprint(this);
 }
@@ -70,10 +70,10 @@ BalanceRequest::BalanceRequest(const void* a1, const void* a2, const void* a3, c
 }
 }
 }
-}   // namespace ns_bnet_VCCS_Wallet_BalanceRequest_ctor
+}   // namespace ns_bnet_VCCS_Wallet_BalanceRequest_ctor_char
 
 // @f4 0x142684ff0
-namespace ns_bnet_VCCS_Wallet_BalanceRequest_ctor_2 {
+namespace ns_bnet_VCCS_Wallet_BalanceRequest_ctor_Currency {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* memory);
 
 // src: BuildWalletBalancePath return type and the layout of its path storage.
@@ -164,7 +164,7 @@ public:
 }
 
 void bnet_BaseHttpRequest_AddBNETKey(BaseHttpRequest* request);
-void bnet_BaseHttpRequest_AddUserToken_bnet_User(BaseHttpRequest* request, const void* requestOptions);
+void bnet_BaseHttpRequest_AddUserToken_User(BaseHttpRequest* request, const void* requestOptions);
 void bnet_BaseHttpRequest_AddFingerprint(BaseHttpRequest* request);
 
 // src: RTTI and the wallet balance constructor overload.
@@ -174,11 +174,11 @@ bnet::VCCS::Wallet::BalanceRequest::BalanceRequest(const void* requestOptions, c
     : BalanceHttpRequest(10, context, BuildWalletBalancePath(walletId).c_str(), 0, callback, false)
 {
     bnet_BaseHttpRequest_AddBNETKey(this);
-    bnet_BaseHttpRequest_AddUserToken_bnet_User(this, requestOptions);
+    bnet_BaseHttpRequest_AddUserToken_User(this, requestOptions);
     AddVCCSPlatform();
     bnet_BaseHttpRequest_AddFingerprint(this);
 }
-}   // namespace ns_bnet_VCCS_Wallet_BalanceRequest_ctor_2
+}   // namespace ns_bnet_VCCS_Wallet_BalanceRequest_ctor_Currency
 
 // @f4 0x142685430
 namespace ns_bnet_VCCS_Wallet_BalanceRequest_ApplyResponse {
@@ -270,7 +270,7 @@ struct BNetHandler {
 
 extern "C" {
 extern void* (*bnet_impl_Memory_s_allocator)(size_t size);
-void bnet_HttpRequest_SetResponseInfo_16(BNetHandler* self, BNetHttpResponse* resp);
+void bnet_HttpRequest_SetResponseInfo_Balance(BNetHandler* self, BNetHttpResponse* resp);
 uint32_t bnet_HttpResponse_GetCode(BNetHttpResponse* resp);
 uint64_t bnet_StatusCodeToVCCSError(uint32_t status, uint32_t sub);
 bool bnet_HttpResponse_HasError(BNetHttpResponse* resp);
@@ -278,11 +278,11 @@ void* bnet_HttpResponse_GetData(BNetHttpResponse* resp);
 int bnet_ElementNode_GetNode(void* json, const char* key, void** outNode);
 __declspec(noalias) void bnet_impl_UniquePtrFactory_Create_bnet_VCCS_Wallet_Balance(BNetScopedData* self, void* ptr) throw(...);
 void bnet_VCCS_Wallet_Converter_ConvertBalance(void* node, void* dst, uint64_t* errCode, BNetErrorBuf* errBuf);
-void bnet_impl_UniquePtrFactory_StaticCast_74(bnet::UniquePtr<bnet::BaseCallback>* out, BNetResponseData** src) throw(...);
+void bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_VCCS_Wallet_Balance(bnet::UniquePtr<bnet::BaseCallback>* out, BNetResponseData** src) throw(...);
 }
 template <class T>
 inline bnet::UniquePtr<T>::UniquePtr(const bnet::UniquePtr<T>& other) {
-    bnet_impl_UniquePtrFactory_StaticCast_74(this, (BNetResponseData**)&other);
+    bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_VCCS_Wallet_Balance(this, (BNetResponseData**)&other);
 }
 
 
@@ -301,7 +301,7 @@ static __forceinline BNetPayload* AllocPayload() {
 // Parses a BNet JSON response payload, logs errors on failure, and stores the parsed object in the result holder.
 // src: reasoned name
 bnet::UniquePtr<bnet::BaseCallback> BNetHandler::HandleResponse(BNetHttpResponse* resp) {
-    bnet_HttpRequest_SetResponseInfo_16(this, resp);
+    bnet_HttpRequest_SetResponseInfo_Balance(this, resp);
     uint32_t status = resp->statusCode;
     uint32_t sub = bnet_HttpResponse_GetCode(resp);
     uint64_t errCode = bnet_StatusCodeToVCCSError(status, sub);

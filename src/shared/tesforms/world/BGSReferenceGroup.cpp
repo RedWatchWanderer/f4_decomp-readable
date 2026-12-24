@@ -7,7 +7,7 @@
 #include "BSTArray.h"
 
 // @f4 0x14038e040
-namespace ns_lambda_3763db3e_ctor_BGSReferenceGroup {
+namespace ns_BGSReferenceGroup_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -15,16 +15,16 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* lambda_3763db3e_ctor_BGSReferenceGroup(PairB220* self, void* first, void* second)
+PairB220* BGSReferenceGroup_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
 {
     self->first = first;
     self->second = second;
     return self;
 }
-}   // namespace ns_lambda_3763db3e_ctor_BGSReferenceGroup
+}   // namespace ns_BGSReferenceGroup_lambda_3763db3e_ctor
 
 // @f4 0x14038e060
-namespace ns_lambda_3763db3e_operator_call_BGSReferenceGroup {
+namespace ns_BGSReferenceGroup_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -34,10 +34,10 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool lambda_3763db3e_operator_call_BGSReferenceGroup(void **item);
+    bool BGSReferenceGroup_lambda_3763db3e_operator_call(void **item);
 };
 
-bool HolderStub::lambda_3763db3e_operator_call_BGSReferenceGroup(void **item)
+bool HolderStub::BGSReferenceGroup_lambda_3763db3e_operator_call(void **item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
     void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
@@ -47,7 +47,7 @@ bool HolderStub::lambda_3763db3e_operator_call_BGSReferenceGroup(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_lambda_3763db3e_operator_call_BGSReferenceGroup
+}   // namespace ns_BGSReferenceGroup_lambda_3763db3e_operator_call
 
 // @f4 0x14038e0a0
 namespace ns_BGSReferenceGroup_ctor {
@@ -116,18 +116,18 @@ public:
 
 struct ScrapBuffer
 {
-    void MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(size_t size, size_t alignment);       // constructor: allocates the buffer
+    void MemoryManager_AutoScrapBuffer_ctor_uint64(size_t size, size_t alignment);       // constructor: allocates the buffer
     void MemoryManager_AutoScrapBuffer_dtor();                                         // destructor: frees it
 
     char* m_data;
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;  // memory context of this thread
+extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
 struct FormTypeScope
 {
-    FormTypeScope(uint32_t type) : m_saved(etMemContextS_2) { etMemContextS_2 = type; }
-    void Restore() { etMemContextS_2 = m_saved; }
+    FormTypeScope(uint32_t type) : m_saved(etMemContextS) { etMemContextS = type; }
+    void Restore() { etMemContextS = m_saved; }
     uint32_t m_saved;
 };
 
@@ -242,7 +242,7 @@ bool BGSReferenceGroup::Load(TESFile* file)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(file->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
             char* editorID = buffer.m_data;
             file->GetChunkData(editorID, file->m_chunkSize);
             SetFormEditorID(editorID);
@@ -299,49 +299,49 @@ int BGSReferenceGroup::InitItemImpl() {
 }   // namespace ns_BGSReferenceGroup_InitItemImpl
 
 // @f4 0x14038e2d0
-namespace ns_lambda_88395aee_ctor {
+namespace ns_BGSReferenceGroup_lambda_88395aee_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_88395aee_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BGSReferenceGroup_lambda_88395aee_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_88395aee_ctor
+}   // namespace ns_BGSReferenceGroup_lambda_88395aee_ctor
 
 // @f4 0x14038e2e0
-namespace ns_lambda_88395aee_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS;
+namespace ns_BGSReferenceGroup_lambda_88395aee_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_88395aee_operator_call(const uint32_t& key, void* const& item)
+bool BGSReferenceGroup_lambda_88395aee_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(static_cast<char*>(BSTSingletonSDMBase_pinstanceS) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_88395aee_operator_call
+}   // namespace ns_BGSReferenceGroup_lambda_88395aee_operator_call
 
 // @f4 0x14038e360
-namespace ns_lambda_3a8eca26_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSReferenceGroup_lambda_3a8eca26_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_3a8eca26_operator_call(const uint32_t& key, void* const& item)
+bool BGSReferenceGroup_lambda_3a8eca26_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_3a8eca26_operator_call
+}   // namespace ns_BGSReferenceGroup_lambda_3a8eca26_operator_call
 
 // @f4 0x14038e3f0
-namespace ns_lambda_5e5eb0bb_operator_call {
+namespace ns_BGSReferenceGroup_lambda_5e5eb0bb_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -361,24 +361,24 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool lambda_5e5eb0bb_operator_call(void* unused, Record** recordSlot) {
+bool BGSReferenceGroup_lambda_5e5eb0bb_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_5e5eb0bb_operator_call
+}   // namespace ns_BGSReferenceGroup_lambda_5e5eb0bb_operator_call
 
 // @f4 0x14038e440
-namespace ns_lambda_5e5eb0bb_helper_func_cdecl {
+namespace ns_BGSReferenceGroup_lambda_5e5eb0bb_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -386,49 +386,49 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_5e5eb0bb_helper_func_cdecl(ManagedObject* const& object)
+bool BGSReferenceGroup_lambda_5e5eb0bb_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_5e5eb0bb_helper_func_cdecl
+}   // namespace ns_BGSReferenceGroup_lambda_5e5eb0bb_helper_func_cdecl
 
 // @f4 0x14038e4c0
-namespace ns_lambda_8e2cf827_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSReferenceGroup_lambda_8e2cf827_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_8e2cf827_operator_call(void*, void* entry)
+bool BGSReferenceGroup_lambda_8e2cf827_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_8e2cf827_operator_call
+}   // namespace ns_BGSReferenceGroup_lambda_8e2cf827_operator_call
 
 // @f4 0x14038e4e0
-namespace ns_lambda_8e2cf827_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSReferenceGroup_lambda_8e2cf827_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_8e2cf827_helper_func_cdecl(void* const& item)
+bool BGSReferenceGroup_lambda_8e2cf827_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_8e2cf827_helper_func_cdecl
+}   // namespace ns_BGSReferenceGroup_lambda_8e2cf827_helper_func_cdecl
 
 // @f4 0x14038e510
 namespace ns_ConcreteFormFactory_BGSReferenceGroup_140_ctor {
@@ -728,11 +728,11 @@ OBJECT_TYPE GetBGSReferenceGroupFactoryObjectType(const IFormFactory*)
 // @f4 0x1429cb090
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSReferenceGroup {
 extern unsigned char EmptyIdentifierSC_BGSReferenceGroup[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_BGSReferenceGroup()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BGSReferenceGroup, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSReferenceGroup, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSReferenceGroup
 

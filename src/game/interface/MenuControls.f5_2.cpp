@@ -121,16 +121,16 @@ public:
 
 class AutoMemContext {
 public:
-    AutoMemContext(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~AutoMemContext() { etMemContextS_2 = uiPrevious; }
+    AutoMemContext(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~AutoMemContext() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 
-extern BSInputDeviceManager* BSTSingletonSDMBase_pinstanceS_116;
-extern MenuCursor* BSTSingletonSDMBase_pinstanceS_254;
-extern BSGFxEventBuffer* BSTSingletonSDMBase_pinstanceS_284;
-extern ControlMap* BSTSingletonSDMBase_pinstanceS_84;
-extern UI* BSTSingletonSDMBase_pinstanceS_26;
+extern BSInputDeviceManager* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
+extern MenuCursor* BSTSingletonSDMBase_pinstanceS_MenuCursor;
+extern BSGFxEventBuffer* BSTSingletonSDMBase_pinstanceS_BSGFxEventBuffer;
+extern ControlMap* BSTSingletonSDMBase_pinstanceS_ControlMap;
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern float GFxConvertHandler_GetGFxKeyboardEvent_flastRepeatTime;
 
 class BSInputEventUser {
@@ -147,31 +147,31 @@ public:
 
 static inline Scaleform::GFx::Event* GetMouse(int t, unsigned int b, float d)
 {
-    int iX = BSTSingletonSDMBase_pinstanceS_254->iCursorX;
-    int iY = BSTSingletonSDMBase_pinstanceS_254->iCursorY;
-    return (Scaleform::GFx::Event*)BSTSingletonSDMBase_pinstanceS_284->GetMouseEvent((Scaleform::GFx::Event::EventType)t, b, iX, iY, d, 0);
+    int iX = BSTSingletonSDMBase_pinstanceS_MenuCursor->iCursorX;
+    int iY = BSTSingletonSDMBase_pinstanceS_MenuCursor->iCursorY;
+    return (Scaleform::GFx::Event*)BSTSingletonSDMBase_pinstanceS_BSGFxEventBuffer->GetMouseEvent((Scaleform::GFx::Event::EventType)t, b, iX, iY, d, 0);
 }
 
 inline Scaleform::GFx::Event* GFxConvertHandler::GetGFxKeyboardEvent(unsigned int auiCode, const ButtonEvent* apEvent)
 {
     if (auiCode == 0) {
-        BSTSingletonSDMBase_pinstanceS_116->GetKeyCodeFromID(INPUT_DEVICE_KEYBOARD, apEvent->uiIDCode, auiCode);
+        BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager->GetKeyCodeFromID(INPUT_DEVICE_KEYBOARD, apEvent->uiIDCode, auiCode);
         if (auiCode == 0)
             return 0;
     }
     if (auiCode > 0xE5)
         return 0;
     if (apEvent->IsDown())
-        return (Scaleform::GFx::Event*)BSTSingletonSDMBase_pinstanceS_284->GetKeyEvent((Scaleform::GFx::Event::EventType)5, (Scaleform::Key::Code)auiCode, 0, 0, 0);
+        return (Scaleform::GFx::Event*)BSTSingletonSDMBase_pinstanceS_BSGFxEventBuffer->GetKeyEvent((Scaleform::GFx::Event::EventType)5, (Scaleform::Key::Code)auiCode, 0, 0, 0);
     if (apEvent->IsUp()) {
-        Scaleform::GFx::Event* pKey = (Scaleform::GFx::Event*)BSTSingletonSDMBase_pinstanceS_284->GetKeyEvent((Scaleform::GFx::Event::EventType)6, (Scaleform::Key::Code)auiCode, 0, 0, 0);
+        Scaleform::GFx::Event* pKey = (Scaleform::GFx::Event*)BSTSingletonSDMBase_pinstanceS_BSGFxEventBuffer->GetKeyEvent((Scaleform::GFx::Event::EventType)6, (Scaleform::Key::Code)auiCode, 0, 0, 0);
         GFxConvertHandler_GetGFxKeyboardEvent_flastRepeatTime = 0.0f;
         return pKey;
     }
     float fNext = GFxConvertHandler_GetGFxKeyboardEvent_flastRepeatTime == 0.0f ? fKeyboardRepeatDelay_G.uValue.f : fKeyboardRepeatRate_G.uValue.f + GFxConvertHandler_GetGFxKeyboardEvent_flastRepeatTime;
     if (fNext > apEvent->fHeldDownSecs)
         return 0;
-    Scaleform::GFx::Event* pKey = (Scaleform::GFx::Event*)BSTSingletonSDMBase_pinstanceS_284->GetKeyEvent((Scaleform::GFx::Event::EventType)5, (Scaleform::Key::Code)auiCode, 0, 0, 0);
+    Scaleform::GFx::Event* pKey = (Scaleform::GFx::Event*)BSTSingletonSDMBase_pinstanceS_BSGFxEventBuffer->GetKeyEvent((Scaleform::GFx::Event::EventType)5, (Scaleform::Key::Code)auiCode, 0, 0, 0);
     GFxConvertHandler_GetGFxKeyboardEvent_flastRepeatTime = apEvent->fHeldDownSecs;
     return pKey;
 }
@@ -182,7 +182,7 @@ void GFxConvertHandler::HandleEvent(const ButtonEvent* apEvent)
     AutoMemContext kContext(0x42);
     Scaleform::GFx::Event* pEvent = 0;
 
-    if (apEvent->eType == 1 && !BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_116)) {
+    if (apEvent->eType == 1 && !BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)) {
         if (apEvent->IsDown()) {
             unsigned int uiButton = apEvent->uiIDCode;
             if (uiButton - 1 <= 1) {
@@ -194,7 +194,7 @@ void GFxConvertHandler::HandleEvent(const ButtonEvent* apEvent)
         } else if (apEvent->IsUp() && apEvent->uiIDCode - 1 <= 1) {
             pEvent = (Scaleform::GFx::Event*)GetMouse(3, apEvent->uiIDCode, 0.0f);
         }
-    } else if ((apEvent->eType == 0 && (!BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_116) || BSTSingletonSDMBase_pinstanceS_84->ucTextEntryCount > 0)) || apEvent->eType == 2) {
+    } else if ((apEvent->eType == 0 && (!BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) || BSTSingletonSDMBase_pinstanceS_ControlMap->ucTextEntryCount > 0)) || apEvent->eType == 2) {
         unsigned int uiCode = 0;
         if (apEvent->QUserEvent() == BSShaderDataEmptyPath()) {
         } else if (apEvent->QUserEvent() == UserEvents::QAccept() || apEvent->QUserEvent() == UserEvents::QLand()) {
@@ -219,7 +219,7 @@ void GFxConvertHandler::HandleEvent(const ButtonEvent* apEvent)
             uiCode = 0x27;
         }
 
-        if (BSTSingletonSDMBase_pinstanceS_26->uiMenuCount > 0 && apEvent->eType == 0 && !(apEvent->strUserEvent == BSFixedString::QEmptyString()) && !(BSTSingletonSDMBase_pinstanceS_84->ucTextEntryCount > 0)) {
+        if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->uiMenuCount > 0 && apEvent->eType == 0 && !(apEvent->strUserEvent == BSFixedString::QEmptyString()) && !(BSTSingletonSDMBase_pinstanceS_ControlMap->ucTextEntryCount > 0)) {
             if (apEvent->strUserEvent == UserEvents::QForward())
                 uiCode = 0x26;
             else if (apEvent->strUserEvent == UserEvents::QBack())
@@ -230,7 +230,7 @@ void GFxConvertHandler::HandleEvent(const ButtonEvent* apEvent)
                 uiCode = 0x27;
         }
 
-        if (!(BSTSingletonSDMBase_pinstanceS_84->ucTextEntryCount > 0) && apEvent->strUserEvent == UserEvents::QActivate()) {
+        if (!(BSTSingletonSDMBase_pinstanceS_ControlMap->ucTextEntryCount > 0) && apEvent->strUserEvent == UserEvents::QActivate()) {
             Scaleform::GFx::Event* pKey = GetGFxKeyboardEvent(0xD, apEvent);
             if (pKey)
                 BSUIScaleformData::SendUIScaleformEvent(InterfaceStrings::QTopMenu(), pKey);
@@ -263,10 +263,10 @@ class AutoMemContext
 public:
     AutoMemContext(MEM_CONTEXT memContext, bool overridable, const char* apFile, int aiLine)
     {
-        iOldMemContext = static_cast<MEM_CONTEXT>(etMemContextS_2);
-        etMemContextS_2 = memContext;
+        iOldMemContext = static_cast<MEM_CONTEXT>(etMemContextS);
+        etMemContextS = memContext;
     }
-    ~AutoMemContext() { etMemContextS_2 = iOldMemContext; }
+    ~AutoMemContext() { etMemContextS = iOldMemContext; }
 
     MEM_CONTEXT iOldMemContext;
 };
@@ -387,11 +387,11 @@ public:
     bool OtherEventEnabled(unsigned int auiOtherEventFlags) const;
 };
 
-extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_20;   // the input enable manager's singleton
+extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;   // the input enable manager's singleton
 
 inline BSInputEnableManager& BSInputEnableManager::QInstance()
 {
-    return *BSTSingletonSDMBase_pinstanceS_20;
+    return *BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 }
 
 // src: PDB 1.10.155 (member at 0x40, its enumeration and the enumerator used here, BSTSingletonSDM's QInstance)
@@ -409,11 +409,11 @@ public:
     VATS_MODE_ENUM eMode;
 };
 
-extern VATS* BSTSingletonSDMBase_pinstanceS_57;   // the VATS singleton
+extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;   // the VATS singleton
 
 inline VATS& VATS::QInstance()
 {
-    return *BSTSingletonSDMBase_pinstanceS_57;
+    return *BSTSingletonSDMBase_pinstanceS_VATS;
 }
 
 // src: PDB 1.10.155 (member, BSTAtomicValue)
@@ -439,11 +439,11 @@ public:
     BSTAtomicValue<unsigned int> _PauseMenuDisableCt;
 };
 
-extern UI* BSTSingletonSDMBase_pinstanceS_26;   // the UI singleton
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;   // the UI singleton
 
 inline UI& UI::QInstance()
 {
-    return *BSTSingletonSDMBase_pinstanceS_26;
+    return *BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 }
 
 // src: PDB 1.10.155 (member at 0x1c6, BSTSingletonSDM's QInstance)
@@ -456,11 +456,11 @@ public:
     bool bPipboyOpening;
 };
 
-extern PipboyManager* BSTSingletonSDMBase_pinstanceS_76;   // the Pip-Boy manager's singleton
+extern PipboyManager* BSTSingletonSDMBase_pinstanceS_PipboyManager;   // the Pip-Boy manager's singleton
 
 inline PipboyManager& PipboyManager::QInstance()
 {
-    return *BSTSingletonSDMBase_pinstanceS_76;
+    return *BSTSingletonSDMBase_pinstanceS_PipboyManager;
 }
 
 // src: PDB 1.10.155 (QInstance, slots 1 to 5)
@@ -586,7 +586,7 @@ public:
     void BufferSceneScreenShot();
 };
 
-extern BGSSaveLoadManager* pSaveLoadManager_2;   // pSaveLoadManager (src: PDB 1.10.155)
+extern BGSSaveLoadManager* pSaveLoadManager;   // pSaveLoadManager (src: PDB 1.10.155)
 
 // src: PDB 1.10.155 (namespace and function names)
 namespace SettingHandlerMap
@@ -660,7 +660,7 @@ void MenuOpenHandler::HandleEvent(const ButtonEvent* apEvent)
         else if (apEvent->QUserEvent() == UserEvents::QPause() && !UI::QInstance().QPauseMenuDisabled() &&
             !PipboyManager::QInstance().bPipboyOpening && !MainMenu_bNewGameSelected)
         {
-            pSaveLoadManager_2->BufferSceneScreenShot();
+            pSaveLoadManager->BufferSceneScreenShot();
             PauseMenu::TogglePauseMenu();
             MenuOpenHandler_bMenuOpenedThisFrame = true;
         }
@@ -728,7 +728,7 @@ public:
 };
 
 // The thread's memory context.
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 extern unsigned int UserEvents_QScreenshot_local_static_guard;      // guard of ScreenshotStr
 extern BSFixedString UserEvents_QScreenshot_ScreenshotStr;     // ScreenshotStr
 extern void atexit_UserEvents_QScreenshot_ScreenshotStr();            // destructor of ScreenshotStr
@@ -738,14 +738,14 @@ class ScopedMemoryContext
 {
 public:
     ScopedMemoryContext(unsigned int a_context)
-        : m_oldContext(etMemContextS_2)
+        : m_oldContext(etMemContextS)
     {
-        etMemContextS_2 = a_context;
+        etMemContextS = a_context;
     }
 
     ~ScopedMemoryContext()
     {
-        etMemContextS_2 = m_oldContext;
+        etMemContextS = m_oldContext;
     }
 
 private:

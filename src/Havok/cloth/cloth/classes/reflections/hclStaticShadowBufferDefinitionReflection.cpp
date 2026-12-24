@@ -170,3 +170,43 @@ void* DeletehclStaticShadowBufferDefinition(void* object, uint32_t flags) {
     return object;
 }
 }   // namespace ns_hclStaticShadowBufferDefinition_scalar_deleting_dtor
+
+// @f4 0x142b0f070
+namespace ns_init_hclStaticShadowBufferDefinitionClass {
+extern unsigned char hclStaticShadowBufferDefinitionClass_Members[];
+extern unsigned char hclBufferDefinitionClass[];
+extern unsigned char hclStaticShadowBufferDefinitionClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
+
+void init_hclStaticShadowBufferDefinitionClass()
+{
+    hkClass_ctor(hclStaticShadowBufferDefinitionClass, "hclStaticShadowBufferDefinition", hclBufferDefinitionClass, 152, 0, 0, 0, 0, hclStaticShadowBufferDefinitionClass_Members, 5, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hclStaticShadowBufferDefinitionClass
+
+// @f4 0x142b0f0e0
+namespace ns_init_hclStaticShadowBufferDefinitionTypeInfo {
+extern const void* hclStaticShadowBufferDefinitionTypeInfo;
+extern const void* hclStaticShadowBufferDefinitionTypeInfo_m_scopedName;
+extern void (*hclStaticShadowBufferDefinitionTypeInfo_m_finishLoadedObjectFunction)();
+extern void (*hclStaticShadowBufferDefinitionTypeInfo_m_cleanupLoadedObjectFunction)();
+extern void* hclStaticShadowBufferDefinitionTypeInfo_m_vtable;
+extern unsigned __int64 hclStaticShadowBufferDefinitionTypeInfo_m_size;
+extern char str_hclStaticShadowBufferDefinition[];
+extern char str_hclStaticShadowBufferDefinition_2[];
+void* getVtablehclStaticShadowBufferDefinition();
+void finishLoadedObjecthclStaticShadowBufferDefinition();
+void cleanupLoadedObjecthclStaticShadowBufferDefinition();
+
+void init_hclStaticShadowBufferDefinitionTypeInfo()
+{
+	void* pResult = getVtablehclStaticShadowBufferDefinition();
+	hclStaticShadowBufferDefinitionTypeInfo = str_hclStaticShadowBufferDefinition;
+	hclStaticShadowBufferDefinitionTypeInfo_m_scopedName = str_hclStaticShadowBufferDefinition_2;
+	hclStaticShadowBufferDefinitionTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthclStaticShadowBufferDefinition;
+	hclStaticShadowBufferDefinitionTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthclStaticShadowBufferDefinition;
+	hclStaticShadowBufferDefinitionTypeInfo_m_vtable = pResult;
+	hclStaticShadowBufferDefinitionTypeInfo_m_size = 0x98;
+}
+}   // namespace ns_init_hclStaticShadowBufferDefinitionTypeInfo

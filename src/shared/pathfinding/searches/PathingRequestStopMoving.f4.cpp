@@ -65,11 +65,11 @@ struct BSPathingRequest {
 };
 
 class PathingRequest;
-extern void PathingRequest_ctor_void(PathingRequest*);
+extern void PathingRequest_ctor(PathingRequest*);
 
 class PathingRequest : public BSPathingRequest {
 protected:
-    PathingRequest() { PathingRequest_ctor_void(this); }
+    PathingRequest() { PathingRequest_ctor(this); }
     ~PathingRequest();
 };
 extern const void* const PathingRequestStopMoving_vftable[];

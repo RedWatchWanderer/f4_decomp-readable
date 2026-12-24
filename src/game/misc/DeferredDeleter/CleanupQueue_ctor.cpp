@@ -13,7 +13,7 @@ public:
     T* m_pObject;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_278;                       // BSTSingletonSDM<CleanupQueue<TempEffect...>>::pinstanceS
+extern void* BSTSingletonSDMBase_pinstanceS_TempEffectQueuePolicy;                       // BSTSingletonSDM<CleanupQueue<TempEffect...>>::pinstanceS
 extern IDDQueueCollection* BSTSingletonExplicit_IDDQueueCollection_QinstancePtr_pInstanceS;         // IDDQueueCollection::pInstanceS
 
 void IDDQueueCollection_RegisterQueue(IDDQueueCollection* collection, void* queue);   // IDDQueueCollection::RegisterQueue
@@ -107,7 +107,7 @@ struct BSTSingletonSDMOpStaticBuffer
 template <class T, template <class> class OP>
 struct BSTSingletonSDM
 {
-    BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_278 = static_cast<T*>(this); }
+    BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_TempEffectQueuePolicy = static_cast<T*>(this); }
 };
 
 // The shared symbol map names the process policy base constructor with the policy at global scope.

@@ -4,7 +4,7 @@
 #include <intrin.h>
 
 // @f4 0x141045770
-namespace ns_lambda_26edd084_operator_call {
+namespace ns_CombatInventory_lambda_26edd084_operator_call {
 class TBO_InstanceData
 {
 public:
@@ -89,12 +89,12 @@ struct ScatterEntry;
 struct AlwaysMatchFunctor {};
 struct NoOpPreviousValueFunctor {};
 
-bool BSTScatterTableKernel_ConditionalRemoveAt_CombatInventory(void* apKernel, ScatterEntry* apEntries, unsigned int auiHash,
+bool BSTScatterTableKernel_ConditionalRemoveAt_BGSObjectInstance(void* apKernel, ScatterEntry* apEntries, unsigned int auiHash,
                    const BGSObjectInstance& arKey, AlwaysMatchFunctor& arFunctor);
-bool BSTScatterTableKernel_SetAt_CombatInventory(void* apKernel, ScatterEntry* apEntries, unsigned int auiHash,
+bool BSTScatterTableKernel_SetAt_BGSObjectInstance_NoOpPreviousValueFunctor(void* apKernel, ScatterEntry* apEntries, unsigned int auiHash,
                    const BGSObjectInstance& arKey, const unsigned int& arValue,
                    NoOpPreviousValueFunctor& arFunctor);
-void BSTScatterTableBase_Rehash_CombatInventory(void* apKernel);
+void BSTScatterTableBase_Rehash_BGSObjectInstance_uint(void* apKernel);
 
 // The set of object instances still to visit.
 struct ObjectInstanceSet
@@ -113,7 +113,7 @@ struct ObjectInstanceSet
         unsigned int uiHash;
         BSCRC32::GenerateCRC(uiHash, &arKey, sizeof(arKey), 0);
         AlwaysMatchFunctor functor;
-        return BSTScatterTableKernel_ConditionalRemoveAt_CombatInventory(&uiSize, pEntries, uiHash, arKey, functor);
+        return BSTScatterTableKernel_ConditionalRemoveAt_BGSObjectInstance(&uiSize, pEntries, uiHash, arKey, functor);
     }
 };
 
@@ -139,8 +139,8 @@ struct ObjectInstanceCountMap
     {
         unsigned int uiHash = CalculateHash(arKey);
         NoOpPreviousValueFunctor functor;
-        while (!BSTScatterTableKernel_SetAt_CombatInventory(this, pEntries, uiHash, arKey, auiValue, functor))
-            BSTScatterTableBase_Rehash_CombatInventory(this);
+        while (!BSTScatterTableKernel_SetAt_BGSObjectInstance_NoOpPreviousValueFunctor(this, pEntries, uiHash, arKey, auiValue, functor))
+            BSTScatterTableBase_Rehash_BGSObjectInstance_uint(this);
     }
 };
 
@@ -203,7 +203,7 @@ struct AddItemFunctor
 // The per-item stack visitor of CombatInventory::Init.
 struct AddStacksFunctor
 {
-    BSContainer::ForEachResult lambda_26edd084_operator_call(BGSInventoryItem::Stack& arStack) const;
+    BSContainer::ForEachResult CombatInventory_lambda_26edd084_operator_call(BGSInventoryItem::Stack& arStack) const;
 
     bool* pbFound;
     BGSInventoryItem* pItem;
@@ -212,7 +212,7 @@ struct AddStacksFunctor
 
 
 // src: PC_PDB_2019 0x141045770
-BSContainer::ForEachResult AddStacksFunctor::lambda_26edd084_operator_call(BGSInventoryItem::Stack& arStack) const
+BSContainer::ForEachResult AddStacksFunctor::CombatInventory_lambda_26edd084_operator_call(BGSInventoryItem::Stack& arStack) const
 {
     TBO_InstanceData* pInstanceData = arStack.spExtra->GetInstanceData();
     if (pInstanceData || !*pbFound)
@@ -223,10 +223,10 @@ BSContainer::ForEachResult AddStacksFunctor::lambda_26edd084_operator_call(BGSIn
     *pbFound = *pbFound || !pInstanceData;
     return BSContainer::Continue;
 }
-}   // namespace ns_lambda_26edd084_operator_call
+}   // namespace ns_CombatInventory_lambda_26edd084_operator_call
 
 // @f4 0x141045e10
-namespace ns_lambda_be1f6e86_operator_call {
+namespace ns_CombatInventory_lambda_be1f6e86_operator_call {
 class TBO_InstanceData
 {
 public:
@@ -309,12 +309,12 @@ struct ScatterEntry_141045e10;
 struct AlwaysMatchFunctor_141045e10 {};
 struct NoOpPreviousValueFunctor_141045e10 {};
 
-bool BSTScatterTableKernel_ConditionalRemoveAt_CombatInventory(void* apKernel, ScatterEntry_141045e10* apEntries, unsigned int auiHash,
+bool BSTScatterTableKernel_ConditionalRemoveAt_BGSObjectInstance(void* apKernel, ScatterEntry_141045e10* apEntries, unsigned int auiHash,
                    const BGSObjectInstance& arKey, AlwaysMatchFunctor_141045e10& arFunctor);
-bool BSTScatterTableKernel_SetAt_CombatInventory(void* apKernel, ScatterEntry_141045e10* apEntries, unsigned int auiHash,
+bool BSTScatterTableKernel_SetAt_BGSObjectInstance_NoOpPreviousValueFunctor(void* apKernel, ScatterEntry_141045e10* apEntries, unsigned int auiHash,
                    const BGSObjectInstance& arKey, const unsigned int& arValue,
                    NoOpPreviousValueFunctor_141045e10& arFunctor);
-void BSTScatterTableBase_Rehash_CombatInventory(void* apKernel);
+void BSTScatterTableBase_Rehash_BGSObjectInstance_uint(void* apKernel);
 
 // The kernel of the set of object instances still to visit.
 struct ObjectInstanceSetKernel_141045e10
@@ -333,7 +333,7 @@ struct ObjectInstanceSetKernel_141045e10
         unsigned int uiHash;
         BSCRC32::GenerateCRC(uiHash, &arKey, sizeof(arKey), 0);
         AlwaysMatchFunctor_141045e10 functor;
-        return BSTScatterTableKernel_ConditionalRemoveAt_CombatInventory(this, pEntries, uiHash, arKey, functor);
+        return BSTScatterTableKernel_ConditionalRemoveAt_BGSObjectInstance(this, pEntries, uiHash, arKey, functor);
     }
 };
 
@@ -368,8 +368,8 @@ struct ObjectInstanceCountMap_141045e10
     {
         unsigned int uiHash = CalculateHash(arKey);
         NoOpPreviousValueFunctor_141045e10 functor;
-        while (!BSTScatterTableKernel_SetAt_CombatInventory(this, pEntries, uiHash, arKey, arValue, functor))
-            BSTScatterTableBase_Rehash_CombatInventory(this);
+        while (!BSTScatterTableKernel_SetAt_BGSObjectInstance_NoOpPreviousValueFunctor(this, pEntries, uiHash, arKey, arValue, functor))
+            BSTScatterTableBase_Rehash_BGSObjectInstance_uint(this);
     }
 };
 
@@ -454,7 +454,7 @@ BSContainer::ForEachResult lambda_be1f6e86120b40297901aae7a89ec023::operator()(B
     *pbFound = *pbFound || !pInstanceData;
     return BSContainer::Continue;
 }
-}   // namespace ns_lambda_be1f6e86_operator_call
+}   // namespace ns_CombatInventory_lambda_be1f6e86_operator_call
 
 // @f4 0x141048620
 namespace ns_BGSInventoryItem_ForEachStack_lambda_26edd084 {
@@ -542,12 +542,12 @@ struct ScatterEntry;
 struct AlwaysMatchFunctor {};
 struct NoOpPreviousValueFunctor {};
 
-bool BSTScatterTableKernel_ConditionalRemoveAt_CombatInventory(void* apKernel, ScatterEntry* apEntries, unsigned int auiHash,
+bool BSTScatterTableKernel_ConditionalRemoveAt_BGSObjectInstance(void* apKernel, ScatterEntry* apEntries, unsigned int auiHash,
                    const BGSObjectInstance& arKey, AlwaysMatchFunctor& arFunctor);
-bool BSTScatterTableKernel_SetAt_CombatInventory(void* apKernel, ScatterEntry* apEntries, unsigned int auiHash,
+bool BSTScatterTableKernel_SetAt_BGSObjectInstance_NoOpPreviousValueFunctor(void* apKernel, ScatterEntry* apEntries, unsigned int auiHash,
                    const BGSObjectInstance& arKey, const unsigned int& arValue,
                    NoOpPreviousValueFunctor& arFunctor);
-void BSTScatterTableBase_Rehash_CombatInventory(void* apKernel);
+void BSTScatterTableBase_Rehash_BGSObjectInstance_uint(void* apKernel);
 
 // The set of object instances still to visit.
 struct ObjectInstanceSet
@@ -566,7 +566,7 @@ struct ObjectInstanceSet
         unsigned int uiHash;
         BSCRC32::GenerateCRC(uiHash, &arKey, sizeof(arKey), 0);
         AlwaysMatchFunctor functor;
-        return BSTScatterTableKernel_ConditionalRemoveAt_CombatInventory(&uiSize, pEntries, uiHash, arKey, functor);
+        return BSTScatterTableKernel_ConditionalRemoveAt_BGSObjectInstance(&uiSize, pEntries, uiHash, arKey, functor);
     }
 };
 
@@ -592,8 +592,8 @@ struct ObjectInstanceCountMap
     {
         unsigned int uiHash = CalculateHash(arKey);
         NoOpPreviousValueFunctor functor;
-        while (!BSTScatterTableKernel_SetAt_CombatInventory(this, pEntries, uiHash, arKey, auiValue, functor))
-            BSTScatterTableBase_Rehash_CombatInventory(this);
+        while (!BSTScatterTableKernel_SetAt_BGSObjectInstance_NoOpPreviousValueFunctor(this, pEntries, uiHash, arKey, auiValue, functor))
+            BSTScatterTableBase_Rehash_BGSObjectInstance_uint(this);
     }
 };
 
@@ -769,12 +769,12 @@ struct ScatterEntry;
 struct AlwaysMatchFunctor {};
 struct NoOpPreviousValueFunctor {};
 
-bool BSTScatterTableKernel_ConditionalRemoveAt_CombatInventory(void* apKernel, ScatterEntry* apEntries, unsigned int auiHash,
+bool BSTScatterTableKernel_ConditionalRemoveAt_BGSObjectInstance(void* apKernel, ScatterEntry* apEntries, unsigned int auiHash,
                    const BGSObjectInstance& arKey, AlwaysMatchFunctor& arFunctor);
-bool BSTScatterTableKernel_SetAt_CombatInventory(void* apKernel, ScatterEntry* apEntries, unsigned int auiHash,
+bool BSTScatterTableKernel_SetAt_BGSObjectInstance_NoOpPreviousValueFunctor(void* apKernel, ScatterEntry* apEntries, unsigned int auiHash,
                    const BGSObjectInstance& arKey, const unsigned int& arValue,
                    NoOpPreviousValueFunctor& arFunctor);
-void BSTScatterTableBase_Rehash_CombatInventory(void* apKernel);
+void BSTScatterTableBase_Rehash_BGSObjectInstance_uint(void* apKernel);
 
 // The set of object instances still to visit.
 struct ObjectInstanceSetTable
@@ -791,7 +791,7 @@ struct ObjectInstanceSetTable
         unsigned int uiHash;
         BSCRC32::GenerateCRC(uiHash, &arKey, sizeof(arKey), 0);
         AlwaysMatchFunctor functor;
-        return BSTScatterTableKernel_ConditionalRemoveAt_CombatInventory(this, pEntries, uiHash, arKey, functor);
+        return BSTScatterTableKernel_ConditionalRemoveAt_BGSObjectInstance(this, pEntries, uiHash, arKey, functor);
     }
 };
 struct ObjectInstanceSetBase
@@ -823,8 +823,8 @@ struct ObjectInstanceCountMap
     {
         unsigned int uiHash = CalculateHash(arKey);
         NoOpPreviousValueFunctor functor;
-        while (!BSTScatterTableKernel_SetAt_CombatInventory(this, pEntries, uiHash, arKey, auiValue, functor))
-            BSTScatterTableBase_Rehash_CombatInventory(this);
+        while (!BSTScatterTableKernel_SetAt_BGSObjectInstance_NoOpPreviousValueFunctor(this, pEntries, uiHash, arKey, auiValue, functor))
+            BSTScatterTableBase_Rehash_BGSObjectInstance_uint(this);
     }
 };
 

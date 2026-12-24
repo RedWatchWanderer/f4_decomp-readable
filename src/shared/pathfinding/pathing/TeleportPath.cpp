@@ -11,7 +11,7 @@
 #include <cstdint>
 
 // @f4 0x14077ff40
-namespace ns_TeleportPath_ctor_void {
+namespace ns_TeleportPath_ctor {
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(void* array);
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
@@ -40,14 +40,14 @@ public:
 TeleportPath::TeleportPath() : valid(false)
 {
 }
-}   // namespace ns_TeleportPath_ctor_void
+}   // namespace ns_TeleportPath_ctor
 
 // @f4 0x14077ff90
-namespace ns_TeleportPath_ctor_TeleportPath {
+namespace ns_TeleportPath_ctor_2 {
 extern "C" void BSTArrayHeapAllocator_ctor(void* self);
 extern "C" void BSTArrayBase_ctor(void* self);
-extern "C" void BSTArray_CopyTo_BSTArray_ParentSpaceNode_BSTArrayHeapAllocator(void* self, void* src);
-extern "C" void BSTArray_CopyTo_BSTArray_TeleportLink_BSTArrayHeapAllocator(void* self, void* src);
+extern "C" void BSTArray_CopyTo_ParentSpaceNode(void* self, void* src);
+extern "C" void BSTArray_CopyTo_TeleportLink(void* self, void* src);
 
 struct Cls {
     uint8_t unk00[0x10];
@@ -63,14 +63,14 @@ struct Cls {
     uint8_t unk48;
 };
 
-extern "C" Cls* TeleportPath_ctor_TeleportPath(Cls* self, Cls* src)
+extern "C" Cls* TeleportPath_ctor_2(Cls* self, Cls* src)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->unk10);
     BSTArrayHeapAllocator_ctor(&self->unk18);
     BSTArrayBase_ctor(&self->unk28);
-    BSTArray_CopyTo_BSTArray_ParentSpaceNode_BSTArrayHeapAllocator(src, self);
-    BSTArray_CopyTo_BSTArray_TeleportLink_BSTArrayHeapAllocator(&src->unk18, &self->unk18);
+    BSTArray_CopyTo_ParentSpaceNode(src, self);
+    BSTArray_CopyTo_TeleportLink(&src->unk18, &self->unk18);
     self->unk30 = src->unk30;
     self->unk34 = src->unk34;
     self->unk38 = src->unk38;
@@ -80,7 +80,7 @@ extern "C" Cls* TeleportPath_ctor_TeleportPath(Cls* self, Cls* src)
     self->unk48 = src->unk48;
     return self;
 }
-}   // namespace ns_TeleportPath_ctor_TeleportPath
+}   // namespace ns_TeleportPath_ctor_2
 
 // @f4 0x140780030
 namespace ns_TeleportPath_dtor {
@@ -88,8 +88,8 @@ void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // A BSTArray whose element type needs no destruction.
-struct TeleportPath_dtor_Array_140780030 {
-    ~TeleportPath_dtor_Array_140780030()
+struct TeleportPath_dtor_Array {
+    ~TeleportPath_dtor_Array()
     {
         if (allocator.data) {
             allocator.Deallocate();
@@ -104,15 +104,15 @@ struct TeleportPath_dtor_Array_140780030 {
 };
 
 // Two BSTArrays side by side.
-struct TeleportPath_dtor_ArrayPair_140780030 {
-    TeleportPath_dtor_Array_140780030 first;
-    TeleportPath_dtor_Array_140780030 second;
+struct TeleportPath_dtor_ArrayPair {
+    TeleportPath_dtor_Array first;
+    TeleportPath_dtor_Array second;
 };
 
-void TeleportPath_dtor(TeleportPath_dtor_ArrayPair_140780030* pair)
+void TeleportPath_dtor(TeleportPath_dtor_ArrayPair* pair)
 {
-    pair->second.~TeleportPath_dtor_Array_140780030();
-    pair->first.~TeleportPath_dtor_Array_140780030();
+    pair->second.~TeleportPath_dtor_Array();
+    pair->first.~TeleportPath_dtor_Array();
 }
 }   // namespace ns_TeleportPath_dtor
 
@@ -120,7 +120,7 @@ void TeleportPath_dtor(TeleportPath_dtor_ArrayPair_140780030* pair)
 namespace ns_TeleportPath_operator_assign {
 struct Part
 {
-    void BSTArray_CopyTo_BSTArray_TeleportLink_BSTArrayHeapAllocator(Part* target) const; // copies into the target
+    void BSTArray_CopyTo_TeleportLink(Part* target) const; // copies into the target
 
     uint64_t unk00;
     uint64_t unk08;
@@ -129,7 +129,7 @@ struct Part
 
 struct Record
 {
-    void              BSTArray_CopyTo_BSTArray_ParentSpaceNode_BSTArrayHeapAllocator(Record* target) const; // copies the first part into the target
+    void              BSTArray_CopyTo_ParentSpaceNode(Record* target) const; // copies the first part into the target
     Record* TeleportPath_operator_assign(const Record* source);
 
     uint64_t       unk00;
@@ -143,8 +143,8 @@ struct Record
 // Copies the source record into this one.
 Record* Record::TeleportPath_operator_assign(const Record* source)
 {
-    source->BSTArray_CopyTo_BSTArray_ParentSpaceNode_BSTArrayHeapAllocator(this);
-    source->part.BSTArray_CopyTo_BSTArray_TeleportLink_BSTArrayHeapAllocator(&part);
+    source->BSTArray_CopyTo_ParentSpaceNode(this);
+    source->part.BSTArray_CopyTo_TeleportLink(&part);
     values[0] = source->values[0];
     values[1] = source->values[1];
     values[2] = source->values[2];
@@ -185,47 +185,47 @@ void Object::TeleportPath_Clear()
 }   // namespace ns_TeleportPath_Clear
 
 // @f4 0x140780300
-namespace ns_lambda_c140cca9_operator_call {
+namespace ns_TeleportPath_lambda_c140cca9_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_c140cca9_operator_call(uint32_t* key, uint64_t* value) {
+bool TeleportPath_lambda_c140cca9_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_c140cca9_operator_call
+}   // namespace ns_TeleportPath_lambda_c140cca9_operator_call
 
 // @f4 0x140780380
-namespace ns_lambda_41ef18d4_operator_call {
+namespace ns_TeleportPath_lambda_41ef18d4_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_41ef18d4_operator_call(uint32_t* key, uint64_t* value) {
+bool TeleportPath_lambda_41ef18d4_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(&BSTSingletonSDMBase_pinstanceS_2->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_41ef18d4_operator_call
+}   // namespace ns_TeleportPath_lambda_41ef18d4_operator_call
 
 // @f4 0x140780410
-namespace ns_lambda_ad5c88d4_operator_call {
+namespace ns_TeleportPath_lambda_ad5c88d4_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -233,26 +233,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_ad5c88d4_operator_call(void* context, ManagedObject* const& object)
+bool TeleportPath_lambda_ad5c88d4_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_ad5c88d4_operator_call
+}   // namespace ns_TeleportPath_lambda_ad5c88d4_operator_call
 
 // @f4 0x140780460
-namespace ns_lambda_ad5c88d4_helper_func_cdecl {
+namespace ns_TeleportPath_lambda_ad5c88d4_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -260,53 +260,53 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_ad5c88d4_helper_func_cdecl(ManagedObject* const& object)
+bool TeleportPath_lambda_ad5c88d4_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_ad5c88d4_helper_func_cdecl
+}   // namespace ns_TeleportPath_lambda_ad5c88d4_helper_func_cdecl
 
 // @f4 0x1407804e0
-namespace ns_lambda_878b6190_operator_call {
+namespace ns_TeleportPath_lambda_878b6190_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_878b6190_operator_call(void*, void** handle)
+bool TeleportPath_lambda_878b6190_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_878b6190_operator_call
+}   // namespace ns_TeleportPath_lambda_878b6190_operator_call
 
 // @f4 0x140780500
-namespace ns_lambda_878b6190_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TeleportPath_lambda_878b6190_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_878b6190_helper_func_cdecl(void* const& item)
+bool TeleportPath_lambda_878b6190_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_878b6190_helper_func_cdecl
+}   // namespace ns_TeleportPath_lambda_878b6190_helper_func_cdecl
 
 // @f4 0x140780530
-namespace ns_BSTArray_CopyTo_BSTArray_ParentSpaceNode_BSTArrayHeapAllocator {
+namespace ns_BSTArray_CopyTo_ParentSpaceNode {
 struct ParentSpaceNode
 {
     void* pNode;
@@ -393,10 +393,10 @@ bool BSTArray<ParentSpaceNode, BSTArrayHeapAllocator>::CopyTo<ParentSpaceNode, B
     }
     return bResult;
 }
-}   // namespace ns_BSTArray_CopyTo_BSTArray_ParentSpaceNode_BSTArrayHeapAllocator
+}   // namespace ns_BSTArray_CopyTo_ParentSpaceNode
 
 // @f4 0x140780690
-namespace ns_BSTArray_CopyTo_BSTArray_TeleportLink_BSTArrayHeapAllocator {
+namespace ns_BSTArray_CopyTo_TeleportLink {
 class TESObjectREFR;
 
 // The game's NiPoint3 has its own copy assignment; the shared header leaves it out, so it is written here.
@@ -497,7 +497,7 @@ bool BSTArray<TeleportLink, BSTArrayHeapAllocator>::CopyTo<TeleportLink, BSTArra
     }
     return bResult;
 }
-}   // namespace ns_BSTArray_CopyTo_BSTArray_TeleportLink_BSTArrayHeapAllocator
+}   // namespace ns_BSTArray_CopyTo_TeleportLink
 
 // @f4 0x140780800
 namespace ns_BSTArray_ParentSpaceNode_BSTArrayHeapAllocator_ctor {
@@ -664,54 +664,54 @@ bool TeleportLinkArray::SetSize(uint32_t newSize)
 }   // namespace ns_BSTArray_TeleportLink_BSTArrayHeapAllocator_SetSize
 
 // @f4 0x142a65ba0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TeleportPath {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TeleportPath();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TeleportPath {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TeleportPath();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_TeleportPath()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TeleportPath()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_TeleportPath);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TeleportPath);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TeleportPath
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TeleportPath
 
 // @f4 0x142a65bb0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TeleportPath_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TeleportPath_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TeleportPath {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TeleportPath();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_TeleportPath_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TeleportPath()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_TeleportPath_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TeleportPath);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TeleportPath_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TeleportPath
 
 // @f4 0x142a65bc0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TeleportPath {
 extern unsigned char EmptyIdentifierSC_TeleportPath[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_TeleportPath()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_TeleportPath, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TeleportPath, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TeleportPath
 
 // @f4 0x142bbe320
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TeleportPath {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TeleportPath {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TeleportPath()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TeleportPath()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TeleportPath
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TeleportPath
 
 // @f4 0x142bbe330
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TeleportPath_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TeleportPath {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TeleportPath_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TeleportPath()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TeleportPath_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TeleportPath

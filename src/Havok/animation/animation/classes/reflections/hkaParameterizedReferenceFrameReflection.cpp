@@ -15,3 +15,16 @@ void* hkaParameterizedReferenceFrame_staticClass()
     return hkaParameterizedReferenceFrameClass;
 }
 }   // namespace ns_hkaParameterizedReferenceFrame_staticClass
+
+// @f4 0x142b13be0
+namespace ns_init_hkaParameterizedReferenceFrameClass {
+extern unsigned char hkaParameterizedReferenceFrameClass[];
+extern unsigned char hkaDefaultAnimatedReferenceFrameClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, int64_t, int, int64_t, int64_t, int, int);
+
+void init_hkaParameterizedReferenceFrameClass()
+{
+    hkClass_ctor(hkaParameterizedReferenceFrameClass, "hkaParameterizedReferenceFrame", hkaDefaultAnimatedReferenceFrameClass, 96, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hkaParameterizedReferenceFrameClass

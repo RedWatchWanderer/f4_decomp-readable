@@ -46,11 +46,11 @@ struct Unknown_Array : public BSTArrayHeapAllocator, public BSTArrayBase {
 extern Unknown_Array BGSKillActorEvent_MemberArray;
 
 // Second strings of the members.
-extern const char string_494[];
-extern const char string_495[];
-extern const char string_496[];
-extern const char string_497[];
-extern const char string_498[];
+extern const char str_R1[];
+extern const char str_R2[];
+extern const char str_L1[];
+extern const char str_V1[];
+extern const char str_V2[];
 
 // src: PC_PDB_2019 0x1407e6de0
 class BGSKillActorEvent {
@@ -62,11 +62,11 @@ protected:
 // src: PC_PDB_2019 0x1407e6de0
 void BGSKillActorEvent::CreateMembers()
 {
-    BGSKillActorEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(0), "Victim", string_494);
-    BGSKillActorEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(0), "Killer", string_495);
-    BGSKillActorEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(2), "Location", string_496);
-    BGSKillActorEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(3), "Crime Status", string_497);
-    BGSKillActorEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(3), "Relationship Rank to Killer Before Death", string_498);
+    BGSKillActorEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(0), "Victim", str_R1);
+    BGSKillActorEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(0), "Killer", str_R2);
+    BGSKillActorEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(2), "Location", str_L1);
+    BGSKillActorEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(3), "Crime Status", str_V1);
+    BGSKillActorEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(3), "Relationship Rank to Killer Before Death", str_V2);
 }
 
 }   // namespace ns_BGSKillActorEvent_CreateMembers
@@ -114,8 +114,8 @@ struct Unknown_Array : public BSTArrayHeapAllocator, public BSTArrayBase {
 extern Unknown_Array BGSTriggerMineExplosionEvent_MemberArray;
 
 // Second strings of the members.
-extern const char string_494[];
-extern const char string_495[];
+extern const char str_R1[];
+extern const char str_R2[];
 
 // The event raised when a mine is triggered.  src: PC_PDB_2019 0x1407e6ff0
 class BGSTriggerMineExplosionEvent {
@@ -127,7 +127,7 @@ protected:
 // src: PC_PDB_2019 0x1407e6ff0
 void BGSTriggerMineExplosionEvent::CreateMembers()
 {
-    BGSTriggerMineExplosionEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(0), "Victim", string_494);
-    BGSTriggerMineExplosionEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(0), "Mine", string_495);
+    BGSTriggerMineExplosionEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(0), "Victim", str_R1);
+    BGSTriggerMineExplosionEvent_MemberArray.Add(static_cast<BGSStoryEventMember::DATA_TYPE>(0), "Mine", str_R2);
 }
 }   // namespace ns_BGSTriggerMineExplosionEvent_CreateMembers

@@ -284,7 +284,7 @@ inline void hclPinchedContactHandlerCPU::handle1Contact(
 }
 
 // src: PC_PDB_2019 0x142029fc0
-void collideAndSolveSingleCollidable_hclCollideAndSolveTaskCpu_8(
+void collideAndSolveSingleCollidable_hclPlaneShape(
     const hclCollidable* pCollidable,
     const hkArrayBase<unsigned short>& particles,
     const hkArrayBase<float>& radii,

@@ -8,14 +8,14 @@
 namespace ns_NiPSysColliderManager_CreateClone {
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
 void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -76,16 +76,16 @@ public:
     T* m_pObject;
 };
 
-class NiPSysModifier_ctor_void_ : public NiObject
+class NiPSysModifier_ctor_ : public NiObject
 {
 public:
-    NiPSysModifier_ctor_void_() throw();
-    void NiPSysModifier_CopyMembers(NiPSysModifier_ctor_void_* clone, NiCloningProcess& cloning) throw();   // CopyMembers
+    NiPSysModifier_ctor_() throw();
+    void NiPSysModifier_CopyMembers(NiPSysModifier_ctor_* clone, NiCloningProcess& cloning) throw();   // CopyMembers
 
     char data[0x30 - 0x10];
 };
 
-class NiPSysColliderManager : public NiPSysModifier_ctor_void_
+class NiPSysColliderManager : public NiPSysModifier_ctor_
 {
 public:
     NiPSysColliderManager() throw() { m_spColliders.m_pObject = 0; }

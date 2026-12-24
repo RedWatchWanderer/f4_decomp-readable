@@ -22,14 +22,14 @@ extern unsigned char BSGraphics_gRenderer[];
 extern void* BSShadowDirectionalLight_Compute_pSBPartition;
 extern void* BSShadowDirectionalLight_Compute_pSBBound;
 extern void* BSShadowDirectionalLight_Compute_pSDSMCS;
-void BSGraphics_Renderer_DecRef_BSGraphics_StructuredBuffer(void*, void*);
+void BSGraphics_Renderer_DecRef_StructuredBuffer(void*, void*);
 void BSComputeShader_FreeComputeShaders(void*);
 
 int BSShadowDirectionalLight_Compute_Free()
 {
     BSComputeShader_FreeComputeShaders(BSShadowDirectionalLight_Compute_pSDSMCS);
-    BSGraphics_Renderer_DecRef_BSGraphics_StructuredBuffer(BSGraphics_gRenderer, BSShadowDirectionalLight_Compute_pSBPartition);
-    BSGraphics_Renderer_DecRef_BSGraphics_StructuredBuffer(BSGraphics_gRenderer, BSShadowDirectionalLight_Compute_pSBBound);
+    BSGraphics_Renderer_DecRef_StructuredBuffer(BSGraphics_gRenderer, BSShadowDirectionalLight_Compute_pSBPartition);
+    BSGraphics_Renderer_DecRef_StructuredBuffer(BSGraphics_gRenderer, BSShadowDirectionalLight_Compute_pSBBound);
     BSShadowDirectionalLight_Compute_pSBPartition = 0;
     BSShadowDirectionalLight_Compute_pSBBound = 0;
     BSShadowDirectionalLight_Compute_pSDSMCS = 0;
@@ -49,7 +49,7 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;   // the INIPrefSettingCollection singleton
 extern Setting BSShadowDirectionalLight_Compute_iDirShadowSplits;   // INIPrefSetting "iDirShadowSplits:Display"
 void SettingT_INIPrefSettingCollection_InitCollection();   // creates the INIPrefSettingCollection singleton on first use
@@ -60,11 +60,11 @@ int atexit_atonexit(void (*apFunc)());   // atexit
 // src: STRING "iDirShadowSplits:Display" (the key of the setting at BSShadowDirectionalLight_Compute_iDirShadowSplits)
 void InitINIPrefSetting_iDirShadowSplits_Display()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INIPrefSettingCollection_InitCollection();
     SettingT_INIPrefSettingCollection_pCollection->Add(&BSShadowDirectionalLight_Compute_iDirShadowSplits);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_BSShadowDirectionalLight_Compute_iDirShadowSplits);
 }
 }   // namespace ns_init_BSShadowDirectionalLight_Compute_iDirShadowSplits

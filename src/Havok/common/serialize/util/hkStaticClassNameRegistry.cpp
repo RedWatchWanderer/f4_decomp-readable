@@ -38,7 +38,7 @@ Object* hkStaticClassNameRegistry_ctor(Object* apArg1, void* apArg2, int apArg3,
 // @f4 0x1417fb430
 namespace ns_hkStaticClassNameRegistry_getName {
 // hkStaticClassNameRegistry_getName: returns the 64-bit value stored at offset 0x10 of its object.
-struct Scaleform_ArrayDataBase_GetCapacity_GFx_ButtonDef_Object
+struct Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object
 {
     int unk00;
     int unk04;
@@ -47,7 +47,7 @@ struct Scaleform_ArrayDataBase_GetCapacity_GFx_ButtonDef_Object
     uint64_t unk10;
 };
 
-uint64_t hkStaticClassNameRegistry_getName(Scaleform_ArrayDataBase_GetCapacity_GFx_ButtonDef_Object *object)
+uint64_t hkStaticClassNameRegistry_getName(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
 }
@@ -289,24 +289,24 @@ uint64_t* hkArrayBase_hkClass_expandBy(Buffer* object, void* source, uint32_t co
 
 // @f4 0x1417fb6f0
 namespace ns_hkArrayBase_hkClass_reserve_hkStaticClassNameRegistry {
-struct HashSlot_1417f2490;
-struct HashTable_1417f2490;
+struct HashSlot;
+struct HashTable;
 
-struct HashSlot_1417fb6f0
+struct LocalHashSlot
 {
     uint32_t value;
 };
 
-struct HashTable_1417fb6f0
+struct LocalHashTable
 {
     int unk00;
     int unk04;
     int unk08;
     uint32_t count;
 };
-void hkArrayUtil_reserve(HashSlot_1417f2490*,void*,HashTable_1417f2490*,int,int);
+void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-HashSlot_1417fb6f0* hkArrayBase_hkClass_reserve_hkStaticClassNameRegistry(HashTable_1417fb6f0* table, HashSlot_1417fb6f0* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_hkClass_reserve_hkStaticClassNameRegistry(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
 {
     const int count = table->count & 0x3FFFFFFF;
     if (count < capacity)
@@ -314,7 +314,7 @@ HashSlot_1417fb6f0* hkArrayBase_hkClass_reserve_hkStaticClassNameRegistry(HashTa
         const int doubled = count * 2;
         if (capacity < doubled)
             capacity = doubled;
-        hkArrayUtil_reserve((HashSlot_1417f2490*)slot, key, (HashTable_1417f2490*)table, capacity, 8);
+        hkArrayUtil_reserve((HashSlot*)slot, key, (HashTable*)table, capacity, 8);
     }
     else
     {

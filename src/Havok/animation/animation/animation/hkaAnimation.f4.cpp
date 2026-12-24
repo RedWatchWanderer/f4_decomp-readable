@@ -62,7 +62,7 @@ void hkaAnimation::samplePartialTracks(hkReal time, hkUint32 maxNumTransformTrac
 
 // @f4 0x141a61680
 #pragma push_macro("HK_FORCE_INLINE")
-namespace ns_hkaAnimation_ctor_hkaAnimation {
+namespace ns_hkaAnimation_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
 #define HK_FORCE_INLINE __forceinline
 
@@ -345,7 +345,7 @@ hkaAnimation::hkaAnimation(const hkaAnimation& that) : hkReferencedObject(that)
     m_extractedMotion = that.m_extractedMotion;
     m_annotationTracks = that.m_annotationTracks;
 }
-}   // namespace ns_hkaAnimation_ctor_hkaAnimation
+}   // namespace ns_hkaAnimation_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
 // @f4 0x141a61860
@@ -411,7 +411,7 @@ template void hkArrayUtil::constructWithArray<hkaAnnotationTrack::Annotation>(hk
 }   // namespace ns_hkArrayUtil_constructWithArray_hkaAnnotationTrack_Annotation
 
 // @f4 0x141a61950
-namespace ns_hkArray_operator_assign_hkaAnimation {
+namespace ns_hkArray_operator_assign_hkaAnnotationTrack {
 typedef uint8_t hkUint8;
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
@@ -705,7 +705,7 @@ public:
 };
 
 template hkArray<hkaAnnotationTrack::Annotation, hkContainerHeapAllocator>& hkArray<hkaAnnotationTrack::Annotation, hkContainerHeapAllocator>::operator=(const hkArray<hkaAnnotationTrack::Annotation, hkContainerHeapAllocator>& a);
-}   // namespace ns_hkArray_operator_assign_hkaAnimation
+}   // namespace ns_hkArray_operator_assign_hkaAnnotationTrack
 
 // @f4 0x141a61a90
 namespace ns_hkArray_hkaAnnotationTrack_hkContainerHeapAllocator_operator_assign {
@@ -1190,3 +1190,207 @@ public:
 
 template void hkArrayBase<hkaAnnotationTrack>::copy(hkaAnnotationTrack* dst, const hkaAnnotationTrack* src, int n);
 }   // namespace ns_hkArrayBase_hkaAnnotationTrack_copy
+
+// @f4 0x141a62080
+namespace ns_hkArrayBase_hkaAnnotationTrack_Annotation_copyFromArray {
+class hkMemoryAllocator {
+public:
+    virtual ~hkMemoryAllocator() {}
+    virtual void* blockAlloc(int32_t numBytes) = 0;
+    virtual void blockFree(void* p, int32_t numBytes) = 0;
+    virtual void* bufAlloc(int32_t& reqNumBytesInOut) = 0;
+    virtual void bufFree(void* p, int32_t numBytes) = 0;
+};
+
+struct hkResult {
+    int32_t m_enum;
+    hkResult() {}
+};
+
+struct hkArrayUtil {
+    static hkResult __cdecl _reserve(hkMemoryAllocator& a, void* array, int32_t reqElem, int32_t sizeElem);
+};
+
+class hkStringPtr {
+public:
+    const char* m_stringAndFlag;
+    hkStringPtr();
+    hkStringPtr(const hkStringPtr& other);
+    ~hkStringPtr();
+    hkStringPtr& operator=(const hkStringPtr& other);
+};
+
+namespace hkTrait {
+template <bool B>
+struct TraitBool {};
+}
+
+template <typename T>
+class hkArrayBase {
+public:
+    T* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
+
+    __forceinline hkArrayBase() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
+
+    static __forceinline void destruct(T* p, int32_t n)
+    {
+        for (int32_t i = n - 1; i >= 0; --i) {
+            p[i].~T();
+        }
+    }
+
+    static __forceinline void copy(T* dst, const T* src, int32_t n)
+    {
+        for (int32_t i = 0; i < n; ++i) {
+            dst[i] = src[i];
+        }
+    }
+
+    static __forceinline void construct(T* dst, const T* src, int32_t n)
+    {
+        for (int32_t i = 0; i < n; ++i) {
+            new (&dst[i]) T(src[i]);
+        }
+    }
+
+protected:
+    hkArrayBase& copyFromArray(hkMemoryAllocator& a, const hkArrayBase& other, hkTrait::TraitBool<false>);
+    hkArrayBase& copyFromArray(hkMemoryAllocator& a, const hkArrayBase& other, hkTrait::TraitBool<true>);
+};
+
+class hkaAnnotationTrack {
+public:
+    struct Annotation {
+        float m_time;
+        hkStringPtr m_text;
+    };
+};
+
+// src: PC_PDB_2019 0x141a62080
+template <>
+hkArrayBase<hkaAnnotationTrack::Annotation>&
+hkArrayBase<hkaAnnotationTrack::Annotation>::copyFromArray(
+    hkMemoryAllocator& a,
+    const hkArrayBase<hkaAnnotationTrack::Annotation>& other,
+    hkTrait::TraitBool<false>)
+{
+    int32_t oldSize = m_size;
+    int32_t newSize = other.m_size;
+    int32_t common = (newSize > oldSize) ? oldSize : newSize;
+    int32_t cap = m_capacityAndFlags & 0x3fffffff;
+    if (cap < newSize) {
+        int32_t cap2 = 2 * cap;
+        int32_t nextCap = (newSize < cap2) ? cap2 : newSize;
+        hkArrayUtil::_reserve(a, this, nextCap, sizeof(hkaAnnotationTrack::Annotation));
+    }
+    destruct(m_data + newSize, oldSize - newSize);
+    copy(m_data, other.m_data, common);
+    construct(m_data + common, other.m_data + common, newSize - common);
+    m_size = newSize;
+    return *this;
+}
+}   // namespace ns_hkArrayBase_hkaAnnotationTrack_Annotation_copyFromArray
+
+// @f4 0x141a621c0
+namespace ns_hkArrayBase_hkaAnnotationTrack_copyFromArray {
+class hkMemoryAllocator {
+public:
+    virtual ~hkMemoryAllocator() {}
+    virtual void* blockAlloc(int32_t numBytes) = 0;
+    virtual void blockFree(void* p, int32_t numBytes) = 0;
+    virtual void* bufAlloc(int32_t& reqNumBytesInOut) = 0;
+    virtual void bufFree(void* p, int32_t numBytes) = 0;
+};
+
+struct hkResult {
+    int32_t m_enum;
+    hkResult() {}
+};
+
+struct hkArrayUtil {
+    static hkResult __cdecl _reserve(hkMemoryAllocator& a, void* array, int32_t reqElem, int32_t sizeElem);
+};
+
+class hkStringPtr {
+public:
+    const char* m_stringAndFlag;
+    hkStringPtr();
+    hkStringPtr(const hkStringPtr& other);
+    ~hkStringPtr();
+    hkStringPtr& operator=(const hkStringPtr& other);
+};
+
+namespace hkTrait {
+template <bool B>
+struct TraitBool {};
+}
+
+template <typename T>
+class hkArrayBase {
+public:
+    T* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
+
+    __forceinline hkArrayBase() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
+
+    static __forceinline void destruct(T* p, int32_t n)
+    {
+        for (int32_t i = n - 1; i >= 0; --i) {
+            p[i].~T();
+        }
+    }
+
+    static __forceinline void copy(T* dst, const T* src, int32_t n)
+    {
+        for (int32_t i = 0; i < n; ++i) {
+            dst[i] = src[i];
+        }
+    }
+
+    static __forceinline void construct(T* dst, const T* src, int32_t n)
+    {
+        for (int32_t i = 0; i < n; ++i) {
+            new (&dst[i]) T(src[i]);
+        }
+    }
+
+protected:
+    hkArrayBase& copyFromArray(hkMemoryAllocator& a, const hkArrayBase& other, hkTrait::TraitBool<false>);
+    hkArrayBase& copyFromArray(hkMemoryAllocator& a, const hkArrayBase& other, hkTrait::TraitBool<true>);
+};
+
+class hkaAnnotationTrack {
+public:
+    uint8_t unk00[0x18];
+    hkaAnnotationTrack(const hkaAnnotationTrack& other);
+    ~hkaAnnotationTrack();
+    hkaAnnotationTrack& operator=(const hkaAnnotationTrack& other);
+};
+
+// src: PC_PDB_2019 0x141a621c0
+template <>
+hkArrayBase<hkaAnnotationTrack>&
+hkArrayBase<hkaAnnotationTrack>::copyFromArray(
+    hkMemoryAllocator& a,
+    const hkArrayBase<hkaAnnotationTrack>& other,
+    hkTrait::TraitBool<false>)
+{
+    int32_t oldSize = m_size;
+    int32_t newSize = other.m_size;
+    int32_t common = (newSize > oldSize) ? oldSize : newSize;
+    int32_t cap = m_capacityAndFlags & 0x3fffffff;
+    if (cap < newSize) {
+        int32_t cap2 = 2 * cap;
+        int32_t nextCap = (newSize < cap2) ? cap2 : newSize;
+        hkArrayUtil::_reserve(a, this, nextCap, sizeof(hkaAnnotationTrack));
+    }
+    destruct(m_data + newSize, oldSize - newSize);
+    copy(m_data, other.m_data, common);
+    construct(m_data + common, other.m_data + common, newSize - common);
+    m_size = newSize;
+    return *this;
+}
+}   // namespace ns_hkArrayBase_hkaAnnotationTrack_copyFromArray

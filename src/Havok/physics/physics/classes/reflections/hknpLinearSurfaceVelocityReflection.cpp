@@ -73,7 +73,7 @@ Object* hknpLinearSurfaceVelocity_ctor(Object* apArg1)
 }   // namespace ns_hknpLinearSurfaceVelocity_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141e06410
-namespace ns_hknpLinearSurfaceVelocity_operator_new_u_int64_void {
+namespace ns_hknpLinearSurfaceVelocity_operator_new_hknpLinearSurfaceVelocityReflection {
 // src: PC_PDB_2019 0x141e06410
 class hknpLinearSurfaceVelocity {
 public:
@@ -84,7 +84,7 @@ void * hknpLinearSurfaceVelocity::operator new(unsigned __int64, void * arg1)
 {
     return arg1;
 }
-}   // namespace ns_hknpLinearSurfaceVelocity_operator_new_u_int64_void
+}   // namespace ns_hknpLinearSurfaceVelocity_operator_new_hknpLinearSurfaceVelocityReflection
 
 // @f4 0x142b10ed0
 namespace ns_init_hknpLinearSurfaceVelocityClass {

@@ -57,12 +57,12 @@ struct NoOpFunctor
     NoOpFunctor() throw() {}
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t& crc, uint64_t value, uint32_t initial) throw();
+void BSCRC32_GenerateCRC_uint64(uint32_t& crc, uint64_t value, uint32_t initial) throw();
 
 inline uint32_t HashKey(const uint64_t& key) throw()
 {
     uint32_t crc;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(crc, key, 0);
+    BSCRC32_GenerateCRC_uint64(crc, key, 0);
     return crc;
 }
 
@@ -72,14 +72,14 @@ struct ScatterTable
     void* entries;
 
     __declspec(noalias) bool BSTScatterTableKernel_SetAt_Actor_2(void* apEntries, uint32_t hash, const uint64_t& key, const ResponsePtr& value, NoOpFunctor& functor) throw();
-    void BSTScatterTableBase_Rehash_Actor_2() throw();
+    void BSTScatterTableBase_Rehash_BSResponse() throw();
 
     bool Insert(const uint64_t& key, const ResponsePtr& value) throw()
     {
         uint32_t hash = HashKey(key);
         NoOpFunctor functor;
         while (!BSTScatterTableKernel_SetAt_Actor_2(entries, hash, key, value, functor))
-            BSTScatterTableBase_Rehash_Actor_2();
+            BSTScatterTableBase_Rehash_BSResponse();
         return true;
     }
 };
@@ -164,19 +164,19 @@ public:
 
 struct CreatorRegistry
 {
-    ObjectCreator* BSTFactoryManager_GetFactory_ActorEventSystem(void* a_kind);
+    ObjectCreator* BSTFactoryManager_GetFactory_IHandlerFunctor(void* a_kind);
 };
 
 struct ObjectFactory
 {
     bool HandlerCreationMissPolicy_OnMiss(void* a_kind, CreatedPtr* a_out);
-    CreatorRegistry* BSTSingletonImplicit_QInstance_ActorEventSystem();
+    CreatorRegistry* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 };
 
 bool ObjectFactory::HandlerCreationMissPolicy_OnMiss(void* a_kind, CreatedPtr* a_out)
 {
     CreatedObject* created = 0;
-    ObjectCreator* creator = BSTSingletonImplicit_QInstance_ActorEventSystem()->BSTFactoryManager_GetFactory_ActorEventSystem(a_kind);
+    ObjectCreator* creator = BSTSingletonImplicit_QInstance_IHandlerFunctor()->BSTFactoryManager_GetFactory_IHandlerFunctor(a_kind);
     if (creator) {
         created = creator->Create();
     }
@@ -186,7 +186,7 @@ bool ObjectFactory::HandlerCreationMissPolicy_OnMiss(void* a_kind, CreatedPtr* a
 }   // namespace ns_HandlerCreationMissPolicy_OnMiss
 
 // @f4 0x140f64960
-namespace ns_BSTScatterTableBase_ForEachImpl_ActorEventSystem {
+namespace ns_BSTScatterTableBase_ForEachImpl_IHandlerFunctor {
 struct HashKey {
     uint32_t value;
 };
@@ -219,9 +219,9 @@ struct VisitOwner {
     VisitState state;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(HashKey* hash, uint64_t key, uint32_t flags);
+void BSCRC32_GenerateCRC_uint64(HashKey* hash, uint64_t key, uint32_t flags);
 bool BSTScatterTableKernel_SetAt_ActorEventSystem(VisitState* state, void* context, uint32_t hash, HashEntry* entry, uint64_t* value, void* out);
-void BSTScatterTableBase_Rehash_ActorEventSystem(VisitState* state);
+void BSTScatterTableBase_Rehash_IHandlerFunctor_Actor(VisitState* state);
 
 static inline bool IsEmpty(const HashEntry* current, const HashEntry* end) {
     return current < end && current->link == 0;
@@ -229,18 +229,18 @@ static inline bool IsEmpty(const HashEntry* current, const HashEntry* end) {
 
 static inline void VisitEntry(VisitState* state, HashEntry* current, uint64_t* value) {
     HashKey hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, current->key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, current->key, 0);
     uint32_t hashValue = hash.value;
     uint8_t discarded;
     if (!BSTScatterTableKernel_SetAt_ActorEventSystem(state, state->field_20, hashValue, current, value, &discarded)) {
         do {
-            BSTScatterTableBase_Rehash_ActorEventSystem(state);
+            BSTScatterTableBase_Rehash_IHandlerFunctor_Actor(state);
         } while (!BSTScatterTableKernel_SetAt_ActorEventSystem(state, state->field_20, hashValue, current, value, &discarded));
     }
 }
 
 // Walks the occupied entries of a table, visiting each one.
-void BSTScatterTableBase_ForEachImpl_ActorEventSystem(HashTable* table, VisitOwner** ownerRef) {
+void BSTScatterTableBase_ForEachImpl_IHandlerFunctor(HashTable* table, VisitOwner** ownerRef) {
     HashEntry* last = 0;
     HashEntry* current = 0;
     HashEntry* end = 0;
@@ -261,10 +261,10 @@ void BSTScatterTableBase_ForEachImpl_ActorEventSystem(HashTable* table, VisitOwn
         } while (current < end && current->link == 0);
     }
 }
-}   // namespace ns_BSTScatterTableBase_ForEachImpl_ActorEventSystem
+}   // namespace ns_BSTScatterTableBase_ForEachImpl_IHandlerFunctor
 
 // @f4 0x140f64a80
-namespace ns_BSTScatterTableKernel_GetAt_ActorEventSystem {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_ActorEventSystem {
 // Hash lookup: walks one bucket chain of 24-byte entries and hands back the
 // value of the entry whose key matches.
 // src: reasoned name (hash bucket lookup)
@@ -283,7 +283,7 @@ struct HashTable {
     HashEntry* end;       // 0x10
 };
 
-bool BSTScatterTableKernel_GetAt_ActorEventSystem(HashTable* table, HashEntry* buckets, uint32_t hash, void** key, void** out)
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_ActorEventSystem(HashTable* table, HashEntry* buckets, uint32_t hash, void** key, void** out)
 {
     HashEntry* found = 0;
     if (buckets != 0) {
@@ -304,11 +304,11 @@ bool BSTScatterTableKernel_GetAt_ActorEventSystem(HashTable* table, HashEntry* b
         *out = found->value;
     return ok;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_ActorEventSystem
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_ActorEventSystem
 
 // @f4 0x140f64af0
-namespace ns_BSTScatterTableBase_KillTable_ActorEventSystem {
-// BSTScatterTableBase_KillTable_ActorEventSystem: empties a scatter table keyed by fixed strings that keeps its entries in a fixed block inside the
+namespace ns_BSTScatterTableBase_KillTable_IHandlerFunctor_256 {
+// BSTScatterTableBase_KillTable_IHandlerFunctor_256: empties a scatter table keyed by fixed strings that keeps its entries in a fixed block inside the
 // table: hands each entry in use (its key and value) to the callback, marks it free and destroys its key; when asked,
 // also lets go of the entry block. Every slot is free afterwards. The table is a private stand-in of BSTScatterTable
 // (field names after CommonLibF4 BSTHashMap.h); BSFixedString's destructor is bound by name.
@@ -338,7 +338,7 @@ public:
 
     typedef void (*EntryCallback)(BSFixedString* key, void** value);
 
-    void BSTScatterTableBase_KillTable_ActorEventSystem(EntryCallback callback, bool release);
+    void BSTScatterTableBase_KillTable_IHandlerFunctor_256(EntryCallback callback, bool release);
 
     unsigned char unknown000[4];
     uint32_t capacity;
@@ -348,7 +348,7 @@ public:
     Entry* entries;
 };
 
-void ScatterTable::BSTScatterTableBase_KillTable_ActorEventSystem(EntryCallback callback, bool release)
+void ScatterTable::BSTScatterTableBase_KillTable_IHandlerFunctor_256(EntryCallback callback, bool release)
 {
     if (entries)
     {
@@ -377,10 +377,10 @@ void ScatterTable::BSTScatterTableBase_KillTable_ActorEventSystem(EntryCallback 
     freeCount = capacity;
     freeIndex = capacity;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_ActorEventSystem
+}   // namespace ns_BSTScatterTableBase_KillTable_IHandlerFunctor_256
 
 // @f4 0x140f64b90
-namespace ns_BSTScatterTableBase_KillTable_ActorEventSystem_2 {
+namespace ns_BSTScatterTableBase_KillTable_IHandlerFunctor_Actor {
 class BSFixedString
 {
 public:
@@ -447,7 +447,7 @@ struct HashTable
 };
 
 // Destroys every used slot (after handing it to the visitor) and optionally releases the slot storage.
-void BSTScatterTableBase_KillTable_ActorEventSystem_2(HashTable* table, HashEntryVisitor visitor, bool release)
+void BSTScatterTableBase_KillTable_IHandlerFunctor_Actor(HashTable* table, HashEntryVisitor visitor, bool release)
 {
     HashEntry* entry = table->entries;
     if (entry) {
@@ -477,7 +477,7 @@ void BSTScatterTableBase_KillTable_ActorEventSystem_2(HashTable* table, HashEntr
     table->free = table->capacity;
     table->good = table->capacity;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_ActorEventSystem_2
+}   // namespace ns_BSTScatterTableBase_KillTable_IHandlerFunctor_Actor
 
 // @f4 0x140f65af0
 namespace ns_BSTScatterTableKernel_SetAt_ActorEventSystem {
@@ -485,7 +485,7 @@ struct FixedStr {
     const void* pData;
 };
 
-extern "C" void BSFixedString_ctor_BSFixedString(FixedStr* dst, const FixedStr* src);
+extern "C" void BSFixedString_ctor_2(FixedStr* dst, const FixedStr* src);
 
 struct RefObj {
     virtual ~RefObj();
@@ -520,9 +520,9 @@ struct SmartPtr {
 struct ScatterEntry;
 struct ScatterTable;
 
-extern "C" void BSTScatterTableKernel_ConstructEntry_ActorEventSystem(ScatterEntry* dst, ScatterEntry* next, const FixedStr* key, const SmartPtr* value);
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_ActorEventSystem(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, const void* key, uint32_t seed);
+extern "C" void BSTScatterTableKernel_ConstructEntry_IHandlerFunctor_Actor(ScatterEntry* dst, ScatterEntry* next, const FixedStr* key, const SmartPtr* value);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_IHandlerFunctor_Actor(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, const void* key, uint32_t seed);
 
 struct ScatterEntry {
     FixedStr key;
@@ -530,7 +530,7 @@ struct ScatterEntry {
     ScatterEntry* next;
 
     __forceinline ScatterEntry(ScatterEntry* nextEntry, const FixedStr& newKey, const SmartPtr& newValue) {
-        BSFixedString_ctor_BSFixedString(&key, &newKey);
+        BSFixedString_ctor_2(&key, &newKey);
         value.InitFrom(newValue);
         next = nextEntry;
     }
@@ -566,13 +566,13 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* k
                 cur = cur->next;
             } while (cur != sentinel);
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_ActorEventSystem(this, entries);
+                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_IHandlerFunctor_Actor(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&existingHash, entry->key.pData, 0);
+                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key.pData, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        BSTScatterTableKernel_ConstructEntry_ActorEventSystem(freeEntry, entry->next, key, value);
+                        BSTScatterTableKernel_ConstructEntry_IHandlerFunctor_Actor(freeEntry, entry->next, key, value);
                         entry->next = freeEntry;
                     } else {
                         while (home->next != entry) {
@@ -580,7 +580,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* k
                         }
                         memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
                         home->next = freeEntry;
-                        BSTScatterTableKernel_ConstructEntry_ActorEventSystem(entry, sentinel, key, value);
+                        BSTScatterTableKernel_ConstructEntry_IHandlerFunctor_Actor(entry, sentinel, key, value);
                     }
                     result = true;
                 }
@@ -601,18 +601,18 @@ struct ScatterTable {
     void* entries;
 };
 
-void BSTScatterTableBase_Rehash_ActorEventSystem(ScatterTable* table);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t mode);
+void BSTScatterTableBase_Rehash_IHandlerFunctor_Actor(ScatterTable* table);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_ActorEventSystem(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
 void BSTScatterTableBase_SetAtImpl_ActorEventSystem(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
     while (!BSTScatterTableKernel_SetAt_ActorEventSystem(table, table->entries, keyHash, key, value, extra)) {
-        BSTScatterTableBase_Rehash_ActorEventSystem(table);
+        BSTScatterTableBase_Rehash_IHandlerFunctor_Actor(table);
     }
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_ActorEventSystem
@@ -638,8 +638,8 @@ struct Object {
     RefCounted* unk40;
 };
 
-void BSTScatterTableBase_ctor_ActorEventSystem(void* dest, uint32_t count);
-void BSTScatterTableBase_ForEachImpl_ActorEventSystem(void* source, void** out);
+void BSTScatterTableBase_ctor_IHandlerFunctor(void* dest, uint32_t count);
+void BSTScatterTableBase_ForEachImpl_IHandlerFunctor(void* source, void** out);
 
 Object* BSResponse_ctor(Object* self, uint8_t* source, RefCounted** ref)
 {
@@ -648,9 +648,9 @@ Object* BSResponse_ctor(Object* self, uint8_t* source, RefCounted** ref)
     self->vtable = &BSResponse_vftable;
     uint32_t count = *(uint32_t*)(src + 4) - *(uint32_t*)(src + 8);
     uint8_t* dest = (uint8_t*)self + 0x10;
-    BSTScatterTableBase_ctor_ActorEventSystem(dest + 8, count);
+    BSTScatterTableBase_ctor_IHandlerFunctor(dest + 8, count);
     void* local = dest;
-    BSTScatterTableBase_ForEachImpl_ActorEventSystem(src, &local);
+    BSTScatterTableBase_ForEachImpl_IHandlerFunctor(src, &local);
     RefCounted* r = *ref;
     self->unk40 = r;
     r = *ref;
@@ -661,18 +661,18 @@ Object* BSResponse_ctor(Object* self, uint8_t* source, RefCounted** ref)
 }   // namespace ns_BSResponse_ctor
 
 // @f4 0x140f65dc0
-namespace ns_BSTDefaultScatterTable_ctor_ActorEventSystem {
-void BSTScatterTableBase_ctor_ActorEventSystem(void* apThis);
+namespace ns_BSTDefaultScatterTable_ctor_IHandlerFunctor {
+void BSTScatterTableBase_ctor_IHandlerFunctor(void* apThis);
 
-void* BSTDefaultScatterTable_ctor_ActorEventSystem(void* apThis)
+void* BSTDefaultScatterTable_ctor_IHandlerFunctor(void* apThis)
 {
-	BSTScatterTableBase_ctor_ActorEventSystem(apThis);
+	BSTScatterTableBase_ctor_IHandlerFunctor(apThis);
 	return apThis;
 }
-}   // namespace ns_BSTDefaultScatterTable_ctor_ActorEventSystem
+}   // namespace ns_BSTDefaultScatterTable_ctor_IHandlerFunctor
 
 // @f4 0x140f65e40
-namespace ns_BSTHashMap_ctor_ActorEventSystem {
+namespace ns_BSTHashMap_ctor_IHandlerFunctor {
 struct Object {
     uint8_t unknown000[8];
     uint8_t unknown008;
@@ -693,22 +693,22 @@ struct Context {
     Object* object;
 };
 
-void BSTScatterTableBase_ctor_ActorEventSystem(void* detail, int32_t amount);
-void BSTScatterTableBase_ForEachImpl_ActorEventSystem(void* detail, Context* context);
+void BSTScatterTableBase_ctor_IHandlerFunctor(void* detail, int32_t amount);
+void BSTScatterTableBase_ForEachImpl_IHandlerFunctor(void* detail, Context* context);
 
-Object* BSTHashMap_ctor_ActorEventSystem(Object* object, Source* source)
+Object* BSTHashMap_ctor_IHandlerFunctor(Object* object, Source* source)
 {
     SourceDetail* detail = &source->unknown008;
-    BSTScatterTableBase_ctor_ActorEventSystem(&object->unknown008, detail->unknown004 - detail->unknown008);
+    BSTScatterTableBase_ctor_IHandlerFunctor(&object->unknown008, detail->unknown004 - detail->unknown008);
     Context context;
     context.object = object;
-    BSTScatterTableBase_ForEachImpl_ActorEventSystem(detail, &context);
+    BSTScatterTableBase_ForEachImpl_IHandlerFunctor(detail, &context);
     return object;
 }
-}   // namespace ns_BSTHashMap_ctor_ActorEventSystem
+}   // namespace ns_BSTHashMap_ctor_IHandlerFunctor
 
 // @f4 0x140f65ec0
-namespace ns_BSTHashMapBase_ctor_ActorEventSystem {
+namespace ns_BSTHashMapBase_ctor_IHandlerFunctor {
 // A slot of the scatter table (key + value + chain link); only its addresses
 // are handled here.
 struct BSTScatterTableEntry;
@@ -740,37 +740,37 @@ struct CopyKV
 };
 
 // Builds the empty table for aCopy->uiSize - aCopy->uiFree slots.
-void BSTScatterTableBase_ctor_ActorEventSystem(BSTScatterTableBase* aTable, uint32_t aCount);
+void BSTScatterTableBase_ctor_IHandlerFunctor(BSTScatterTableBase* aTable, uint32_t aCount);
 // Copies every entry of aSource into aCopy->pMap.
-void BSTScatterTableBase_ForEachImpl_ActorEventSystem(BSTScatterTableBase* aSource, const CopyKV* aCopy);
+void BSTScatterTableBase_ForEachImpl_IHandlerFunctor(BSTScatterTableBase* aSource, const CopyKV* aCopy);
 
 // BSTHashMapBase copy constructor  // src: PDB 1.10.155
-BSTHashMapBase* BSTHashMapBase_ctor_ActorEventSystem(BSTHashMapBase* aThis, const BSTHashMapBase* aRhs)
+BSTHashMapBase* BSTHashMapBase_ctor_IHandlerFunctor(BSTHashMapBase* aThis, const BSTHashMapBase* aRhs)
 {
     BSTScatterTableBase* src = const_cast<BSTScatterTableBase*>(&aRhs->m_table);
-    BSTScatterTableBase_ctor_ActorEventSystem(&aThis->m_table, src->uiSize - src->uiFree);
+    BSTScatterTableBase_ctor_IHandlerFunctor(&aThis->m_table, src->uiSize - src->uiFree);
 
     CopyKV copy;
     copy.pMap = aThis;
-    BSTScatterTableBase_ForEachImpl_ActorEventSystem(src, &copy);
+    BSTScatterTableBase_ForEachImpl_IHandlerFunctor(src, &copy);
     return aThis;
 }
-}   // namespace ns_BSTHashMapBase_ctor_ActorEventSystem
+}   // namespace ns_BSTHashMapBase_ctor_IHandlerFunctor
 
 // @f4 0x140f65f40
-namespace ns_BSTScatterTable_ctor_ActorEventSystem {
-void BSTScatterTableBase_ctor_ActorEventSystem(void* apThis);
+namespace ns_BSTScatterTable_ctor_IHandlerFunctor {
+void BSTScatterTableBase_ctor_IHandlerFunctor(void* apThis);
 
-void* BSTScatterTable_ctor_ActorEventSystem(void* apThis)
+void* BSTScatterTable_ctor_IHandlerFunctor(void* apThis)
 {
-	BSTScatterTableBase_ctor_ActorEventSystem(apThis);
+	BSTScatterTableBase_ctor_IHandlerFunctor(apThis);
 	return apThis;
 }
-}   // namespace ns_BSTScatterTable_ctor_ActorEventSystem
+}   // namespace ns_BSTScatterTable_ctor_IHandlerFunctor
 
 // @f4 0x140f65fa0
-namespace ns_BSTScatterTableBase_ctor_ActorEventSystem {
-extern char BSTScatterTableKernel_deadbeef_252;
+namespace ns_BSTScatterTableBase_ctor_IHandlerFunctor {
+extern char BSTScatterTableKernel_deadbeef_IHandlerFunctor_Actor;
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* manager, void* state);
@@ -793,7 +793,7 @@ struct Table {
 };
 
 // Constructs a table with a power-of-two capacity and an entry array.
-Table* BSTScatterTableBase_ctor_ActorEventSystem(Table* table, uint32_t requested)
+Table* BSTScatterTableBase_ctor_IHandlerFunctor(Table* table, uint32_t requested)
 {
     uint32_t capacity;
     if (requested != 0) {
@@ -810,7 +810,7 @@ Table* BSTScatterTableBase_ctor_ActorEventSystem(Table* table, uint32_t requeste
     table->count = capacity;
     table->capacity = capacity;
     table->mask = capacity;
-    table->field_10 = &BSTScatterTableKernel_deadbeef_252;
+    table->field_10 = &BSTScatterTableKernel_deadbeef_IHandlerFunctor_Actor;
     Entry* entries;
     if (requested != 0) {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -833,10 +833,10 @@ Table* BSTScatterTableBase_ctor_ActorEventSystem(Table* table, uint32_t requeste
     }
     return table;
 }
-}   // namespace ns_BSTScatterTableBase_ctor_ActorEventSystem
+}   // namespace ns_BSTScatterTableBase_ctor_IHandlerFunctor
 
 // @f4 0x140f660a0
-namespace ns_BSTScatterTableDefaultKVStorage_ctor_ActorEventSystem {
+namespace ns_BSTScatterTableDefaultKVStorage_ctor_IHandlerFunctor_Actor_BSTSmartPointerIntrusiveRefCount {
 class BSFixedString
 {
 public:
@@ -867,19 +867,19 @@ NamedRef::NamedRef(const BSFixedString& n, RefCounted* const* source) : name(n)
     if (p)
         _InterlockedIncrement(&p->refCount);
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_ActorEventSystem
+}   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_IHandlerFunctor_Actor_BSTSmartPointerIntrusiveRefCount
 
 // @f4 0x140f660e0
-namespace ns_BSTScatterTableEntry_ctor_ActorEventSystem {
-uint64_t BSFixedString_ctor_BSFixedString(uint64_t, uint64_t);
+namespace ns_BSTScatterTableEntry_ctor_IHandlerFunctor_Actor_BSTSmartPointerIntrusiveRefCount {
+uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
 };
 
-uint64_t BSTScatterTableEntry_ctor_ActorEventSystem(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint64_t BSTScatterTableEntry_ctor_IHandlerFunctor_Actor_BSTSmartPointerIntrusiveRefCount(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
-    BSFixedString_ctor_BSFixedString(arg1, arg3);
+    BSFixedString_ctor_2(arg1, arg3);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg4);
     *reinterpret_cast<uint64_t*>(arg1 + 0x8) = value2;
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg4);
@@ -891,7 +891,7 @@ uint64_t BSTScatterTableEntry_ctor_ActorEventSystem(uint64_t arg1, uint64_t arg2
     *reinterpret_cast<uint64_t*>(arg1 + 0x10) = arg2;
     return arg1;
 }
-}   // namespace ns_BSTScatterTableEntry_ctor_ActorEventSystem
+}   // namespace ns_BSTScatterTableEntry_ctor_IHandlerFunctor_Actor_BSTSmartPointerIntrusiveRefCount
 
 // @f4 0x140f66280
 namespace ns_BSResponse_dtor {
@@ -933,8 +933,8 @@ struct ActorResponse
 extern const char BSResponse_vftable;
 extern const char DoNothingUnhandledPolicy_BSFixedString_vftable;
 
-void BSTScatterTableKernel_NoOpFunctor_ActorEventSystem_2(ResponseKey* key, ResponseAction** action);
-void BSTScatterTableBase_KillTable_ActorEventSystem_2(ResponseTable* table, void (*onRemove)(ResponseKey*, ResponseAction**), bool releaseStorage);
+void BSTScatterTableKernel_NoOpFunctor_IHandlerFunctor_Actor(ResponseKey* key, ResponseAction** action);
+void BSTScatterTableBase_KillTable_IHandlerFunctor_Actor(ResponseTable* table, void (*onRemove)(ResponseKey*, ResponseAction**), bool releaseStorage);
 
 void BSResponse_dtor(ActorResponse* response)
 {
@@ -943,13 +943,13 @@ void BSResponse_dtor(ActorResponse* response)
     if (action && !_InterlockedDecrement(&action->references))
         action->dispatch->destroy(action, 1);
 
-    BSTScatterTableBase_KillTable_ActorEventSystem_2(&response->responses, BSTScatterTableKernel_NoOpFunctor_ActorEventSystem_2, true);
+    BSTScatterTableBase_KillTable_IHandlerFunctor_Actor(&response->responses, BSTScatterTableKernel_NoOpFunctor_IHandlerFunctor_Actor, true);
     response->dispatch = &DoNothingUnhandledPolicy_BSFixedString_vftable;
 }
 }   // namespace ns_BSResponse_dtor
 
 // @f4 0x140f66370
-namespace ns_BSTScatterTableBase_dtor_ActorEventSystem {
+namespace ns_BSTScatterTableBase_dtor_IHandlerFunctor {
 struct InternedString
 {
     const char* entry;
@@ -963,7 +963,7 @@ struct ResourceEntry
     ResourceEntry* next;
 };
 
-void BSTScatterTableKernel_NoOpFunctor_ActorEventSystem(InternedString* key, Resource** value);
+void BSTScatterTableKernel_NoOpFunctor_IHandlerFunctor_256(InternedString* key, Resource** value);
 void BSFixedString_dtor(InternedString* key);
 
 struct ResourceTable
@@ -981,10 +981,10 @@ struct ResourceTable
     ResourceEntry inlineEntries[256];
     ResourceEntry* entries;
 
-    void BSTScatterTableBase_dtor_ActorEventSystem();
+    void BSTScatterTableBase_dtor_IHandlerFunctor();
 };
 
-void ResourceTable::BSTScatterTableBase_dtor_ActorEventSystem()
+void ResourceTable::BSTScatterTableBase_dtor_IHandlerFunctor()
 {
     ResourceEntry* entry = entries;
     if (entry)
@@ -994,7 +994,7 @@ void ResourceTable::BSTScatterTableBase_dtor_ActorEventSystem()
             --remaining;
             if (entry->next)
             {
-                BSTScatterTableKernel_NoOpFunctor_ActorEventSystem(&entry->key, &entry->value);
+                BSTScatterTableKernel_NoOpFunctor_IHandlerFunctor_256(&entry->key, &entry->value);
                 entry->next = 0;
                 BSFixedString_dtor(&entry->key);
             }
@@ -1011,10 +1011,10 @@ void ResourceTable::BSTScatterTableBase_dtor_ActorEventSystem()
         freeHint = 0;
     }
 }
-}   // namespace ns_BSTScatterTableBase_dtor_ActorEventSystem
+}   // namespace ns_BSTScatterTableBase_dtor_IHandlerFunctor
 
 // @f4 0x140f66430
-namespace ns_BSTScatterTableDefaultKVStorage_dtor_ActorEventSystem {
+namespace ns_BSTScatterTableDefaultKVStorage_dtor_IHandlerFunctor {
 uint64_t BSFixedString_dtor(uint64_t);
 class DispatchInterface_20 {
 public:
@@ -1022,7 +1022,7 @@ public:
     virtual uint64_t Invoke(uint32_t) = 0;
 };
 
-uint64_t BSTScatterTableDefaultKVStorage_dtor_ActorEventSystem(uint64_t arg1)
+uint64_t BSTScatterTableDefaultKVStorage_dtor_IHandlerFunctor(uint64_t arg1)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
     if (value1 == 0) {
@@ -1035,10 +1035,10 @@ uint64_t BSTScatterTableDefaultKVStorage_dtor_ActorEventSystem(uint64_t arg1)
     reinterpret_cast<DispatchInterface_20*>(value1)->Invoke(1);
     return BSFixedString_dtor(arg1);
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_dtor_ActorEventSystem
+}   // namespace ns_BSTScatterTableDefaultKVStorage_dtor_IHandlerFunctor
 
 // @f4 0x140f66470
-namespace ns_BSTScatterTableEntry_dtor_ActorEventSystem {
+namespace ns_BSTScatterTableEntry_dtor_IHandlerFunctor {
 extern "C" long _InterlockedDecrement(long* value);
 
 struct RefCounted
@@ -1056,7 +1056,7 @@ struct Owner
 
 void BSFixedString_dtor(Owner* object);
 
-void BSTScatterTableEntry_dtor_ActorEventSystem(Owner* object)
+void BSTScatterTableEntry_dtor_IHandlerFunctor(Owner* object)
 {
     object->unknown010 = 0;
     RefCounted* refCounted = object->refCounted;
@@ -1064,17 +1064,17 @@ void BSTScatterTableEntry_dtor_ActorEventSystem(Owner* object)
         refCounted->unknown000(1);
     BSFixedString_dtor(object);
 }
-}   // namespace ns_BSTScatterTableEntry_dtor_ActorEventSystem
+}   // namespace ns_BSTScatterTableEntry_dtor_IHandlerFunctor
 
 // @f4 0x140f66530
-namespace ns_BSTSmartPointer_operator_assign_ActorEventSystem {
+namespace ns_BSTSmartPointer_operator_assign_BSResponse_ActorEventSystem {
 struct RefCounted
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	long iRefCount;
 };
 
-RefCounted** BSTSmartPointer_operator_assign_ActorEventSystem(RefCounted** apThis, RefCounted* apObject)
+RefCounted** BSTSmartPointer_operator_assign_BSResponse_ActorEventSystem(RefCounted** apThis, RefCounted* apObject)
 {
 	RefCounted* pOld = *apThis;
 	if (apObject != pOld)
@@ -1087,17 +1087,17 @@ RefCounted** BSTSmartPointer_operator_assign_ActorEventSystem(RefCounted** apThi
 	}
 	return apThis;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_ActorEventSystem
+}   // namespace ns_BSTSmartPointer_operator_assign_BSResponse_ActorEventSystem
 
 // @f4 0x140f66570
-namespace ns_BSTSmartPointer_operator_assign_IHandlerFunctor_Actor_BSFixedString {
+namespace ns_BSTSmartPointer_operator_assign_IHandlerFunctor_ActorEventSystem {
 struct RefCounted
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	long iRefCount;
 };
 
-RefCounted** BSTSmartPointer_operator_assign_IHandlerFunctor_Actor_BSFixedString(RefCounted** apThis, RefCounted* apObject)
+RefCounted** BSTSmartPointer_operator_assign_IHandlerFunctor_ActorEventSystem(RefCounted** apThis, RefCounted* apObject)
 {
 	RefCounted* pOld = *apThis;
 	if (apObject != pOld)
@@ -1110,20 +1110,20 @@ RefCounted** BSTSmartPointer_operator_assign_IHandlerFunctor_Actor_BSFixedString
 	}
 	return apThis;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_IHandlerFunctor_Actor_BSFixedString
+}   // namespace ns_BSTSmartPointer_operator_assign_IHandlerFunctor_ActorEventSystem
 
 // @f4 0x140f66610
-namespace ns_BSTHashMapBase_CopyKV_operator_call_ActorEventSystem {
+namespace ns_BSTHashMapBase_CopyKV_operator_call_IHandlerFunctor {
 void BSTScatterTableBase_SetAtImpl_ActorEventSystem_2(void*);
 
-int BSTHashMapBase_CopyKV_operator_call_ActorEventSystem(void* apArg1)
+int BSTHashMapBase_CopyKV_operator_call_IHandlerFunctor(void* apArg1)
 {
     void* v1 = *(void**)apArg1;
     v1 = (void*)((uintptr_t)v1 + 8);
     BSTScatterTableBase_SetAtImpl_ActorEventSystem_2(v1);
     return 1;
 }
-}   // namespace ns_BSTHashMapBase_CopyKV_operator_call_ActorEventSystem
+}   // namespace ns_BSTHashMapBase_CopyKV_operator_call_IHandlerFunctor
 
 // @f4 0x140f66640
 namespace ns_MapResponseLookup_operator_call {
@@ -1142,14 +1142,14 @@ struct HashMapOwner
     HashTable table;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned int* out, void* value, unsigned int seed);
+void BSCRC32_GenerateCRC_uint64(unsigned int* out, void* value, unsigned int seed);
 bool BSTScatterTableKernel_GetAt_Actor_3(HashTable* table, void* entries, unsigned int hash, void** key, void** valueCell);
 
 // Hashes the pointer stored at *key (seed 0) and forwards the pair to the table op.
 inline bool InsertEntry(HashTable* table, void** key, void** valueCell)
 {
     unsigned int hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     return BSTScatterTableKernel_GetAt_Actor_3(table, table->entries, hash, key, valueCell);
 }
 
@@ -1185,8 +1185,8 @@ extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char DoNothingUnhandledPolicy_BSFixedString_vftable[];
 extern unsigned char BSResponse_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void* BSTScatterTableBase_KillTable_ActorEventSystem_2(void*, void (*)(), unsigned char);
-void BSTScatterTableKernel_NoOpFunctor_ActorEventSystem_2();
+void* BSTScatterTableBase_KillTable_IHandlerFunctor_Actor(void*, void (*)(), unsigned char);
+void BSTScatterTableKernel_NoOpFunctor_IHandlerFunctor_Actor();
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
@@ -1201,7 +1201,7 @@ void* BSResponse_scalar_deleting_dtor(Object* apArg1, int apArg2)
             value->vf0(1);
         }
     }
-    BSTScatterTableBase_KillTable_ActorEventSystem_2(&apArg1->m18, BSTScatterTableKernel_NoOpFunctor_ActorEventSystem_2, 1);
+    BSTScatterTableBase_KillTable_IHandlerFunctor_Actor(&apArg1->m18, BSTScatterTableKernel_NoOpFunctor_IHandlerFunctor_Actor, 1);
     apArg1->m0 = DoNothingUnhandledPolicy_BSFixedString_vftable;
     if ((apArg2 & 1) != 0)
     {
@@ -1216,14 +1216,14 @@ void* BSResponse_scalar_deleting_dtor(Object* apArg1, int apArg2)
 }   // namespace ns_BSResponse_scalar_deleting_dtor
 
 // @f4 0x140f66740
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_ActorEventSystem {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_IBSTCreator_IHandlerFunctor_Actor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*, int);
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_ActorEventSystem(void* apArg1, int apArg2)
+void* BSTScatterTableEntry_scalar_deleting_dtor_IBSTCreator_IHandlerFunctor_Actor(void* apArg1, int apArg2)
 {
     *(void**)((char*)apArg1 + 0x10) = 0;
     BSFixedString_dtor(apArg1, apArg2);
@@ -1237,10 +1237,10 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_ActorEventSystem(void* apArg1, i
     }
     return apArg1;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_ActorEventSystem
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_IBSTCreator_IHandlerFunctor_Actor
 
 // @f4 0x140f667a0
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_ActorEventSystem_2 {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_IHandlerFunctor_Actor_BSTSmartPointerIntrusiveRefCount {
 struct Object;
 struct Object2;
 
@@ -1264,7 +1264,7 @@ void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*);
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_ActorEventSystem_2(Object* apArg1, int apArg2)
+void* BSTScatterTableEntry_scalar_deleting_dtor_IHandlerFunctor_Actor_BSTSmartPointerIntrusiveRefCount(Object* apArg1, int apArg2)
 {
     apArg1->m10 = 0;
     if (apArg1->m8 != 0)
@@ -1286,7 +1286,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_ActorEventSystem_2(Object* apArg
     }
     return apArg1;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_ActorEventSystem_2
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_IHandlerFunctor_Actor_BSTSmartPointerIntrusiveRefCount
 
 // @f4 0x140f66820
 namespace ns_DoNothingUnhandledPolicy_BSFixedString_scalar_deleting_dtor {
@@ -1322,7 +1322,7 @@ void* ScalarDeletingDestructor(DoNothingUnhandledPolicy<BSFixedString>* object, 
 }   // namespace ns_DoNothingUnhandledPolicy_BSFixedString_scalar_deleting_dtor
 
 // @f4 0x140f66870
-namespace ns_BSTScatterTableHeapAllocator_Allocate_ActorEventSystem {
+namespace ns_BSTScatterTableHeapAllocator_Allocate_IHandlerFunctor {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -1332,7 +1332,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_ActorEventSystem(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_IHandlerFunctor(ArrayAllocator*, uint32_t count)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1340,10 +1340,10 @@ void* BSTScatterTableHeapAllocator_Allocate_ActorEventSystem(ArrayAllocator*, ui
     const size_t elementSize = 24;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_ActorEventSystem
+}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_IHandlerFunctor
 
 // @f4 0x140f66900
-namespace ns_BSTScatterTableKernel_ConstructEntry_ActorEventSystem {
+namespace ns_BSTScatterTableKernel_ConstructEntry_IHandlerFunctor_Actor {
 struct RefCounted
 {
     uint8_t unknown000[8];
@@ -1357,24 +1357,24 @@ struct TargetObject
     void* unknown010;
 };
 
-void BSFixedString_ctor_BSFixedString(TargetObject* object, void* context);
+void BSFixedString_ctor_2(TargetObject* object, void* context);
 
 extern "C" long _InterlockedIncrement(long* addend);
 
-void BSTScatterTableKernel_ConstructEntry_ActorEventSystem(TargetObject* object, void* value, void* context, RefCounted** source)
+void BSTScatterTableKernel_ConstructEntry_IHandlerFunctor_Actor(TargetObject* object, void* value, void* context, RefCounted** source)
 {
     if (object == NULL)
         return;
-    BSFixedString_ctor_BSFixedString(object, context);
+    BSFixedString_ctor_2(object, context);
     object->unknown008 = *source;
     if (*source != NULL)
         _InterlockedIncrement(&(*source)->refCount);
     object->unknown010 = value;
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_ActorEventSystem
+}   // namespace ns_BSTScatterTableKernel_ConstructEntry_IHandlerFunctor_Actor
 
 // @f4 0x140f66950
-namespace ns_BSTCreateFactoryManager_Create_ActorEventSystem {
+namespace ns_BSTCreateFactoryManager_Create_IHandlerFunctor {
 class BSFixedString;
 class FactoryManager;
 
@@ -1385,22 +1385,22 @@ public:
     virtual void* Create();
 };
 
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
-FactoryCreator* BSTFactoryManager_GetFactory_ActorEventSystem(FactoryManager* manager, const BSFixedString& name);
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
+FactoryCreator* BSTFactoryManager_GetFactory_IHandlerFunctor(FactoryManager* manager, const BSFixedString& name);
 
 // src: reasoned name (singleton creator table lookup by name, then the creator's Create slot)
 void* CreateByName(const BSFixedString& name)
 {
     void* result = 0;
-    FactoryCreator* creator = BSTFactoryManager_GetFactory_ActorEventSystem(BSTSingletonImplicit_QInstance_ActorEventSystem(), name);
+    FactoryCreator* creator = BSTFactoryManager_GetFactory_IHandlerFunctor(BSTSingletonImplicit_QInstance_IHandlerFunctor(), name);
     if (creator)
         result = creator->Create();
     return result;
 }
-}   // namespace ns_BSTCreateFactoryManager_Create_ActorEventSystem
+}   // namespace ns_BSTCreateFactoryManager_Create_IHandlerFunctor
 
 // @f4 0x140f66990
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_ActorEventSystem {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_IHandlerFunctor {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1409,17 +1409,17 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_ActorEventSystem(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_IHandlerFunctor(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_ActorEventSystem
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_IHandlerFunctor
 
 // @f4 0x140f669f0
-namespace ns_BSTScatterTableKernel_DestructEntry_ActorEventSystem {
+namespace ns_BSTScatterTableKernel_DestructEntry_IHandlerFunctor {
 struct RefCounted
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -1438,7 +1438,7 @@ inline void* operator new(unsigned __int64, void* apWhere) throw()
 	return apWhere;
 }
 
-void BSTScatterTableKernel_DestructEntry_ActorEventSystem(void** apThis)
+void BSTScatterTableKernel_DestructEntry_IHandlerFunctor(void** apThis)
 {
 	apThis[2] = 0;
 	RefCounted* pObject = static_cast<RefCounted*>(apThis[1]);
@@ -1446,10 +1446,10 @@ void BSTScatterTableKernel_DestructEntry_ActorEventSystem(void** apThis)
 		pObject->Dtor(1);
 	reinterpret_cast<BSFixedString*>(apThis)->~BSFixedString();
 }
-}   // namespace ns_BSTScatterTableKernel_DestructEntry_ActorEventSystem
+}   // namespace ns_BSTScatterTableKernel_DestructEntry_IHandlerFunctor
 
 // @f4 0x140f66a70
-namespace ns_BSTScatterTableKernel_GetAt_ActorEventSystem_2 {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_ActorEventSystem_2 {
 struct HashNode
 {
     void* key;
@@ -1470,7 +1470,7 @@ struct KeyReference
     void* pointer;
 };
 
-HashNode* BSTScatterTableKernel_GetAt_ActorEventSystem_2(HashTable* table, HashNode* buckets, uint32_t hash, KeyReference* key)
+HashNode* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_ActorEventSystem_2(HashTable* table, HashNode* buckets, uint32_t hash, KeyReference* key)
 {
     HashNode* found = NULL;
     if (buckets != NULL)
@@ -1493,22 +1493,22 @@ HashNode* BSTScatterTableKernel_GetAt_ActorEventSystem_2(HashTable* table, HashN
     }
     return found;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_ActorEventSystem_2
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_ActorEventSystem_2
 
 // @f4 0x140f66ad0
-namespace ns_BSTScatterTableBase_GetAtImpl_ActorEventSystem {
-// BSTScatterTableBase_GetAtImpl_ActorEventSystem: looks a 64-bit key up in a scatter table that keeps its entries in a fixed block inside the table;
+namespace ns_BSTScatterTableBase_GetAtImpl_IHandlerFunctor_256 {
+// BSTScatterTableBase_GetAtImpl_IHandlerFunctor_256: looks a 64-bit key up in a scatter table that keeps its entries in a fixed block inside the table;
 // when it is there, copies its value out. Returns whether it was found.
 
 typedef unsigned int uint32_t;
 typedef unsigned long long uint64_t;
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);  // the engine's hash of a 64-bit key
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);  // the engine's hash of a 64-bit key
 
 inline uint32_t HashKey(const uint64_t& key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, key, 0);
     return hash;
 }
 
@@ -1524,7 +1524,7 @@ public:
         Entry* next;
     };
 
-    bool BSTScatterTableBase_GetAtImpl_ActorEventSystem(const uint64_t& key, uint64_t& value) const;
+    bool BSTScatterTableBase_GetAtImpl_IHandlerFunctor_256(const uint64_t& key, uint64_t& value) const;
 
     unsigned char unknown000[4];
     uint32_t capacity;
@@ -1535,7 +1535,7 @@ public:
     Entry* entries;
 };
 
-bool ScatterTable::BSTScatterTableBase_GetAtImpl_ActorEventSystem(const uint64_t& key, uint64_t& value) const
+bool ScatterTable::BSTScatterTableBase_GetAtImpl_IHandlerFunctor_256(const uint64_t& key, uint64_t& value) const
 {
     uint32_t hash = HashKey(key);
     Entry* result = 0;
@@ -1561,11 +1561,11 @@ bool ScatterTable::BSTScatterTableBase_GetAtImpl_ActorEventSystem(const uint64_t
         value = result->value;
     return found;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_ActorEventSystem
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_IHandlerFunctor_256
 
 // @f4 0x140f66b70
-namespace ns_BSTFactoryManager_GetFactory_ActorEventSystem {
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
+namespace ns_BSTFactoryManager_GetFactory_IHandlerFunctor {
+extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
 struct Entry { uint64_t key; void* value; Entry* next; };
 
@@ -1580,7 +1580,7 @@ struct Table {
     __forceinline Entry* find(const uint64_t& key)
     {
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key, 0);
+        BSCRC32_GenerateCRC_uint64(&hash, key, 0);
         Entry* result = 0;
         if (entries) {
             Entry* e = &entries[hash & (capacity - 1)];
@@ -1609,10 +1609,10 @@ void* ScatterTableFindValue(Owner* table, const uint64_t& key)
         value = e->value;
     return value;
 }
-}   // namespace ns_BSTFactoryManager_GetFactory_ActorEventSystem
+}   // namespace ns_BSTFactoryManager_GetFactory_IHandlerFunctor
 
 // @f4 0x140f66c00
-namespace ns_BSTScatterTableKernel_GetNewEntry_ActorEventSystem {
+namespace ns_BSTScatterTableKernel_GetNewEntry_IHandlerFunctor_Actor {
 // BSTScatterTableEntry<BSFixedString, BSTSmartPointer<IHandlerFunctor<Actor,BSFixedString>,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
 struct BSFixedStringBSTSmartPointerIHandlerFunctorActorBSFixedStringBSTSmartPointerIntrusiveRefCountEntry {
     void* key;
@@ -1647,26 +1647,26 @@ BSFixedStringBSTSmartPointerIHandlerFunctorActorBSFixedStringBSTSmartPointerIntr
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_ActorEventSystem
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_IHandlerFunctor_Actor
 
 // @f4 0x140f66cf0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_ActorEventSystem {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_IHandlerFunctor_256 {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_ActorEventSystem()
+void BSTScatterTableKernel_NoOpFunctor_IHandlerFunctor_256()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_ActorEventSystem
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_IHandlerFunctor_256
 
 // @f4 0x140f66d00
-namespace ns_BSTScatterTableKernel_NoOpFunctor_ActorEventSystem_2 {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_IHandlerFunctor_Actor {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_ActorEventSystem_2()
+void BSTScatterTableKernel_NoOpFunctor_IHandlerFunctor_Actor()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_ActorEventSystem_2
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_IHandlerFunctor_Actor
 
 // @f4 0x140f66d10
-namespace ns_BSTSingletonImplicit_QInstance_ActorEventSystem {
+namespace ns_BSTSingletonImplicit_QInstance_IHandlerFunctor {
 // src: PC_PDB_2019 0x140f66d10
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<IHandlerFunctor<Actor,BSFixedString> >,64,BSTSingletonImplicit> >::QInstance
 
@@ -1694,7 +1694,7 @@ struct FactoryMapEntry
 };
 
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
-extern char BSTScatterTableKernel_deadbeef_251;
+extern char BSTScatterTableKernel_deadbeef_IHandlerFunctor_256;
 
 // src: PC_PDB_2019 (BSTFactoryManager: a BSTStaticHashMap<Key, const Creator*, N>, reduced)
 template <class Key, class Creator, int N, template <class> class Singleton>
@@ -1703,7 +1703,7 @@ class BSTFactoryManager
 public:
     typedef FactoryMapEntry<Key, Creator> Entry;
 
-    BSTFactoryManager() : uiCapacity(0), uiFree(0), uiGood(0), pSentinel((Entry*)&BSTScatterTableKernel_deadbeef_251), pEntries(0) {}
+    BSTFactoryManager() : uiCapacity(0), uiFree(0), uiGood(0), pSentinel((Entry*)&BSTScatterTableKernel_deadbeef_IHandlerFunctor_256), pEntries(0) {}
     ~BSTFactoryManager();
 
     uint64_t uiHashPad;                 // 00
@@ -1725,19 +1725,19 @@ public:
 
 typedef BSTFactoryManager<BSFixedString, IBSTCreator<IHandlerFunctor<Actor,BSFixedString> >, 256, BSTSingletonImplicit> HandlerFactory;
 
-extern unsigned int BSTSingletonImplicit_initBarrier_29;
-extern uint32_t BSTSingletonImplicit_local_static_guard_35;
-extern HandlerFactory BSTSingletonImplicit_instance_29;
-void atexit_BSTSingletonImplicit_instance_ActorEventSystem();
+extern unsigned int BSTSingletonImplicit_initBarrier_IHandlerFunctor;
+extern uint32_t BSTSingletonImplicit_local_static_guard_IHandlerFunctor;
+extern HandlerFactory BSTSingletonImplicit_instance_IHandlerFunctor;
+void atexit_BSTSingletonImplicit_instance_IHandlerFunctor();
 
 template <>
 HandlerFactory& BSTSingletonImplicit<HandlerFactory>::QInstance()
 {
     struct SpinCounter { unsigned int uiCount; };
-    unsigned int uiBarrier = BSTSingletonImplicit_initBarrier_29;
+    unsigned int uiBarrier = BSTSingletonImplicit_initBarrier_IHandlerFunctor;
     if (uiBarrier != 2)
     {
-        uiBarrier = (unsigned int)_InterlockedCompareExchange((long*)&BSTSingletonImplicit_initBarrier_29, 1, 0);
+        uiBarrier = (unsigned int)_InterlockedCompareExchange((long*)&BSTSingletonImplicit_initBarrier_IHandlerFunctor, 1, 0);
         if (uiBarrier == 1)
         {
             SpinCounter spin = { 0 };
@@ -1752,29 +1752,29 @@ HandlerFactory& BSTSingletonImplicit<HandlerFactory>::QInstance()
                 {
                     Sleep(1);
                 }
-                uiBarrier = BSTSingletonImplicit_initBarrier_29;
+                uiBarrier = BSTSingletonImplicit_initBarrier_IHandlerFunctor;
             } while (uiBarrier == 1);
         }
     }
 
-    if (!(BSTSingletonImplicit_local_static_guard_35 & 1))
+    if (!(BSTSingletonImplicit_local_static_guard_IHandlerFunctor & 1))
     {
-        BSTSingletonImplicit_local_static_guard_35 |= 1;
-        new (&BSTSingletonImplicit_instance_29) HandlerFactory;
-        atexit(atexit_BSTSingletonImplicit_instance_ActorEventSystem);
+        BSTSingletonImplicit_local_static_guard_IHandlerFunctor |= 1;
+        new (&BSTSingletonImplicit_instance_IHandlerFunctor) HandlerFactory;
+        atexit(atexit_BSTSingletonImplicit_instance_IHandlerFunctor);
     }
 
     if (uiBarrier == 0)
     {
         _mm_mfence();
-        BSTSingletonImplicit_initBarrier_29 = 2;
+        BSTSingletonImplicit_initBarrier_IHandlerFunctor = 2;
     }
-    return BSTSingletonImplicit_instance_29;
+    return BSTSingletonImplicit_instance_IHandlerFunctor;
 }
-}   // namespace ns_BSTSingletonImplicit_QInstance_ActorEventSystem
+}   // namespace ns_BSTSingletonImplicit_QInstance_IHandlerFunctor
 
 // @f4 0x140f66ea0
-namespace ns_BSTScatterTableBase_Rehash_ActorEventSystem {
+namespace ns_BSTScatterTableBase_Rehash_IHandlerFunctor_Actor {
 // src: modding community
 struct MemoryManager;
 // src: reasoned
@@ -1784,7 +1784,7 @@ extern "C" void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uin
 // src: reasoned
 extern "C" void MemoryManager_Deallocate(MemoryManager* manager, void* ptr, bool aligned);
 // src: reasoned
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
+extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 
 // src: reasoned
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
@@ -1828,10 +1828,10 @@ struct BSTScatterTable {
     ScatterEntry* entries;
 
     // BSTScatterTable<uint64_t, uint64_t>::Grow instantiation; exact owner unverified
-    void BSTScatterTableBase_Rehash_ActorEventSystem();
+    void BSTScatterTableBase_Rehash_IHandlerFunctor_Actor();
 };
 
-void BSTScatterTable::BSTScatterTableBase_Rehash_ActorEventSystem() {
+void BSTScatterTable::BSTScatterTableBase_Rehash_IHandlerFunctor_Actor() {
     uint32_t oldCapacity = capacity;
     ScatterEntry* oldEntries = entries;
     uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
@@ -1862,7 +1862,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_ActorEventSystem() {
             --remaining;
             if (entry->next != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, entry->key, 0);
+                BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
                 BSTScatterTableKernel_SetAt_ActorEventSystem_2(this, entries, hash, entry);
             }
             ++entry;
@@ -1870,7 +1870,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_ActorEventSystem() {
         MemoryManager_Deallocate(MemoryManager::GetSingleton(), oldEntries, false);
     }
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_ActorEventSystem
+}   // namespace ns_BSTScatterTableBase_Rehash_IHandlerFunctor_Actor
 
 // @f4 0x140f66ff0
 namespace ns_BSTScatterTableKernel_SetAt_ActorEventSystem_2 {
@@ -1890,8 +1890,8 @@ struct HashTable
     HashEntry* chainEnd;
 };
 
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_ActorEventSystem(HashTable* table, HashEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t key, uint32_t seed);
+extern HashEntry* BSTScatterTableKernel_GetNewEntry_IHandlerFunctor_Actor(HashTable* table, HashEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 bool BSTScatterTableKernel_SetAt_ActorEventSystem_2(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
 {
@@ -1903,9 +1903,9 @@ bool BSTScatterTableKernel_SetAt_ActorEventSystem_2(HashTable* table, HashEntry*
             bucket->next = table->chainEnd;
             --table->freeCount;
         } else {
-            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_ActorEventSystem(table, entries);
+            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_IHandlerFunctor_Actor(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), entry, sizeof(*entry));
@@ -1937,23 +1937,23 @@ struct HashMap
     void* entries;  // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, void* key, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_ActorEventSystem(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_ActorEventSystem(HashMap* map);
+void BSTScatterTableBase_Rehash_IHandlerFunctor_Actor(HashMap* map);
 
 void BSTScatterTableBase_SetAtImpl_ActorEventSystem_2(HashMap* map, void** key, void** value)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
     while (!BSTScatterTableKernel_SetAt_ActorEventSystem(map, map->entries, keyHash, key, value, &result))
-        BSTScatterTableBase_Rehash_ActorEventSystem(map);
+        BSTScatterTableBase_Rehash_IHandlerFunctor_Actor(map);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_ActorEventSystem_2
 
 // @f4 0x140f67260
-namespace ns_BSTObjectDictionary_getObjectDefinition_ActorEventSystem {
+namespace ns_BSTObjectDictionary_getObjectDefinition_IHandlerFunctor {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);     // BSSpinLock::Lock
 
 // Holds the spin lock for its scope.
@@ -1982,12 +1982,12 @@ struct BSAutoLock
     BSSpinLock* lock;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t& crc, uint64_t data, uint32_t seed) throw();    // CRC32 of a 64-bit value
+void BSCRC32_GenerateCRC_uint64(uint32_t& crc, uint64_t data, uint32_t seed) throw();    // CRC32 of a 64-bit value
 
 class Registry
 {
 public:
-    bool BSTObjectDictionary_getObjectDefinition_ActorEventSystem(const uint64_t* key, void* value);
+    bool BSTObjectDictionary_getObjectDefinition_IHandlerFunctor(const uint64_t* key, void* value);
     bool HandlerCreationMissPolicy_OnMiss(const uint64_t* key, void* value) throw();
 
     char pad00[0x20];
@@ -2003,12 +2003,12 @@ public:
 };
 
 // Adds the key's value under the lock: an existing entry is updated in place; otherwise HandlerCreationMissPolicy_OnMiss decides whether to insert.
-bool Registry::BSTObjectDictionary_getObjectDefinition_ActorEventSystem(const uint64_t* key, void* value)
+bool Registry::BSTObjectDictionary_getObjectDefinition_IHandlerFunctor(const uint64_t* key, void* value)
 {
     bool result = true;
     BSAutoLock guard(&lock);
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(hash, *key, 0);
     Map& table = map;
     if (!table.BSTScatterTableKernel_GetAt_Actor_4(table.entries, hash, key, value))
     {
@@ -2019,7 +2019,7 @@ bool Registry::BSTObjectDictionary_getObjectDefinition_ActorEventSystem(const ui
     }
     return result;
 }
-}   // namespace ns_BSTObjectDictionary_getObjectDefinition_ActorEventSystem
+}   // namespace ns_BSTObjectDictionary_getObjectDefinition_IHandlerFunctor
 
 // @f4 0x142ab3360
 namespace ns_init_ResponseDefinitionRootDirSC {
@@ -2048,11 +2048,11 @@ void atexit_ResponseDefinitionRootDirSC() { BSFixedString_dtor(&ResponseDefiniti
 }   // namespace ns_atexit_ResponseDefinitionRootDirSC
 
 // @f4 0x142be72f0
-namespace ns_atexit_BSTSingletonImplicit_instance_ActorEventSystem {
+namespace ns_atexit_BSTSingletonImplicit_instance_IHandlerFunctor {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char instance_at_8_ActorEventSystem;
-void BSTScatterTableBase_dtor_ActorEventSystem(void *object);
+void BSTScatterTableBase_dtor_IHandlerFunctor(void *object);
 
-void atexit_BSTSingletonImplicit_instance_ActorEventSystem() { BSTScatterTableBase_dtor_ActorEventSystem(&instance_at_8_ActorEventSystem); }
-}   // namespace ns_atexit_BSTSingletonImplicit_instance_ActorEventSystem
+void atexit_BSTSingletonImplicit_instance_IHandlerFunctor() { BSTScatterTableBase_dtor_IHandlerFunctor(&instance_at_8_ActorEventSystem); }
+}   // namespace ns_atexit_BSTSingletonImplicit_instance_IHandlerFunctor

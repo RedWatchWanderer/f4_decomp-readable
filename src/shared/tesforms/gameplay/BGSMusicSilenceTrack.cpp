@@ -13,13 +13,13 @@
 // @f4 0x1404b88d0
 namespace ns_BGSMusicSilenceTrack_GetTrackTypeS {
 extern int uiSilenceClassKey;
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
 int BGSMusicSilenceTrack_GetTrackTypeS()
 {
     if (uiSilenceClassKey == 0)
     {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&uiSilenceClassKey, "BGSMusicSilenceTrack", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&uiSilenceClassKey, "BGSMusicSilenceTrack", 0, 0);
     }
     return uiSilenceClassKey;
 }
@@ -38,7 +38,7 @@ class TESFile
 public:
     uint32_t TESFile_GetTESChunk();            // TESFile::GetTESChunk (src: CommonLibF4 TESFile.h, id 641361)
     bool TESFile_NextChunk();                // moves to the next subrecord
-    void TESFile_GetChunkData_void_u_int(void* data, uint32_t size);
+    void TESFile_GetChunkData_uint(void* data, uint32_t size);
 };
 
 // src: RTTI (BGSMusicTrack)
@@ -68,7 +68,7 @@ void BGSMusicSilenceTrack::BGSMusicSilenceTrack_Load(TESFile* file)
         if (BGSMusicTrack_IsConditionChunk(type))
             BGSMusicTrack_LoadConditions(file);
         else if (type == 0x56544C46)     // 'FLTV'
-            file->TESFile_GetChunkData_void_u_int(&duration, sizeof(duration));
+            file->TESFile_GetChunkData_uint(&duration, sizeof(duration));
         if (!file->TESFile_NextChunk())
             break;
         type = file->TESFile_GetTESChunk();
@@ -228,22 +228,22 @@ void Object_1404b8a90::BGSMusicSilenceTrack_DoFinish()
 // @f4 0x1404b8aa0
 namespace ns_AutoRegisterCreator_ctor_BGSMusicSilenceTrack {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSMusicSilenceTrack, BSIMusicTrack>, BSTCreateFactoryManager<unsigned int, BSIMusicTrack, 8>>
-extern const void* const AutoRegisterFactory_vftable_14;
+extern const void* const AutoRegisterFactory_vftable_BGSMusicSilenceTrack;
 // vtable of AutoRegisterCreator<BGSMusicSilenceTrack, BSTCreateFactoryManager<unsigned int, BSIMusicTrack, 8>>
-extern const void* const AutoRegisterCreator_vftable_13;
+extern const void* const AutoRegisterCreator_vftable_BGSMusicSilenceTrack;
 
-void* BSTSingletonImplicit_QInstance_BGSMusicPaletteTrack();
-void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSIMusicTrack(void* creators, const unsigned int& key, const void* const* creator);
+void* BSTSingletonImplicit_QInstance_BSIMusicTrack();
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSMusicPaletteTrack_2(void* creators, const unsigned int& key, const void* const* creator);
 
 // src: RTTI AutoRegisterCreator<BGSMusicSilenceTrack, BSTCreateFactoryManager<unsigned int, BSIMusicTrack, 8>>
 // (constructor): the AutoRegisterFactory base registers the creator under its key with the BSIMusicTrack
 // factory manager, then the derived vtable is installed.
 const void** AutoRegisterCreator_BGSMusicSilenceTrack(const void** creator, const unsigned int& key)
 {
-    *creator = &AutoRegisterFactory_vftable_14;
+    *creator = &AutoRegisterFactory_vftable_BGSMusicSilenceTrack;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSIMusicTrack(static_cast<char*>(BSTSingletonImplicit_QInstance_BGSMusicPaletteTrack()) + 8, key, &self);
-    *creator = &AutoRegisterCreator_vftable_13;
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSMusicPaletteTrack_2(static_cast<char*>(BSTSingletonImplicit_QInstance_BSIMusicTrack()) + 8, key, &self);
+    *creator = &AutoRegisterCreator_vftable_BGSMusicSilenceTrack;
     return creator;
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGSMusicSilenceTrack
@@ -251,18 +251,18 @@ const void** AutoRegisterCreator_BGSMusicSilenceTrack(const void** creator, cons
 // @f4 0x1404b8af0
 namespace ns_AutoRegisterFactory_ctor_BGSMusicSilenceTrack {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSMusicSilenceTrack, BSIMusicTrack>, BSTCreateFactoryManager<unsigned int, BSIMusicTrack, 8>>
-extern const void* const AutoRegisterFactory_vftable_14;
+extern const void* const AutoRegisterFactory_vftable_BGSMusicSilenceTrack;
 
-void* BSTSingletonImplicit_QInstance_BGSMusicPaletteTrack();
-void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSIMusicTrack(void* creators, const unsigned int& key, const void* const* creator);
+void* BSTSingletonImplicit_QInstance_BSIMusicTrack();
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSMusicPaletteTrack_2(void* creators, const unsigned int& key, const void* const* creator);
 
 // src: RTTI AutoRegisterFactory<BSTDerivedCreator<BGSMusicSilenceTrack, BSIMusicTrack>, BSTCreateFactoryManager<unsigned int, BSIMusicTrack, 8>>
 // (constructor): registers the creator under its key with the BSIMusicTrack factory manager.
 const void** AutoRegisterFactory_BGSMusicSilenceTrack(const void** creator, const unsigned int& key)
 {
-    *creator = &AutoRegisterFactory_vftable_14;
+    *creator = &AutoRegisterFactory_vftable_BGSMusicSilenceTrack;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSIMusicTrack(static_cast<char*>(BSTSingletonImplicit_QInstance_BGSMusicPaletteTrack()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSMusicPaletteTrack_2(static_cast<char*>(BSTSingletonImplicit_QInstance_BSIMusicTrack()) + 8, key, &self);
     return creator;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSMusicSilenceTrack
@@ -511,14 +511,70 @@ float BGSMusicSilenceTrack_GetDurationImpl(C* self)
 // @f4 0x1404b8db0
 namespace ns_BGSMusicSilenceTrack_GetType {
 extern int uiSilenceClassKey;
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
 int BGSMusicSilenceTrack_GetType()
 {
     if (uiSilenceClassKey == 0)
     {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&uiSilenceClassKey, "BGSMusicSilenceTrack", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&uiSilenceClassKey, "BGSMusicSilenceTrack", 0, 0);
     }
     return uiSilenceClassKey;
 }
 }   // namespace ns_BGSMusicSilenceTrack_GetType
+
+// @f4 0x1429d00d0
+namespace ns_init_registerBGSMusicSilenceTrack {
+extern uint32_t uiSilenceClassKey;
+extern void* registerBGSMusicSilenceTrack;
+extern char AutoRegisterFactory_vftable_BGSMusicSilenceTrack;
+extern char AutoRegisterCreator_vftable_BGSMusicSilenceTrack;
+extern char atexit_registerBGSMusicSilenceTrack;
+
+struct Registry {
+    uint8_t pad_00[0xd8];
+    void* table;
+};
+
+void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* id, const char* name, int flag_a, int flag_b);
+void* BSTSingletonImplicit_QInstance_BSIMusicTrack();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flag);
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack_BGSMusicPaletteTrack(Registry* registry, void* table, uint32_t key, uint32_t* id, void** factory, void* result);
+void BSTScatterTableBase_Rehash_BSIMusicTrack(Registry* registry);
+int atexit_atonexit(void* function);
+
+// Registers a creator with the factory manager during static initialisation.
+int init_registerBGSMusicSilenceTrack() {
+    if (uiSilenceClassKey == 0) {
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&uiSilenceClassKey, "BGSMusicSilenceTrack", 0, 0);
+    }
+    {
+        uint8_t result;
+        uint32_t id = uiSilenceClassKey;
+        registerBGSMusicSilenceTrack = &AutoRegisterFactory_vftable_BGSMusicSilenceTrack;
+        void* factory = &registerBGSMusicSilenceTrack;
+        Registry* registry = reinterpret_cast<Registry*>(static_cast<char*>(BSTSingletonImplicit_QInstance_BSIMusicTrack()) + 8);
+        uint32_t key;
+        BSCRC32_GenerateCRC_2(&key, id, 0);
+        uint32_t hash = key;
+        while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack_BGSMusicPaletteTrack(registry, registry->table, hash, &id, &factory, &result)) {
+            BSTScatterTableBase_Rehash_BSIMusicTrack(registry);
+        }
+    }
+    registerBGSMusicSilenceTrack = &AutoRegisterCreator_vftable_BGSMusicSilenceTrack;
+    return atexit_atonexit(&atexit_registerBGSMusicSilenceTrack);
+}
+}   // namespace ns_init_registerBGSMusicSilenceTrack
+
+// @f4 0x142b6bc70
+namespace ns_atexit_registerBGSMusicSilenceTrack {
+// Same code as 0x141b0f540 (matched). Original name unknown.
+
+extern char IBSTCreator_BSIMusicTrack_vftable;
+extern void* registerBGSMusicSilenceTrack;
+
+void atexit_registerBGSMusicSilenceTrack()
+{
+    registerBGSMusicSilenceTrack = &IBSTCreator_BSIMusicTrack_vftable;
+}
+}   // namespace ns_atexit_registerBGSMusicSilenceTrack

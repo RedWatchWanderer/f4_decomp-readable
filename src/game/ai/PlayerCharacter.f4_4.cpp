@@ -50,7 +50,7 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);   // src: symbol map (MemoryManager::Allocate)
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);                        // src: symbol map (MemoryManager::Deallocate)
-void* NiMalloc_u_int64(size_t size);
+void* NiMalloc_uint64(size_t size);
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
 void BSTArrayBase_ctor(BSTArrayBase*);
 bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
@@ -259,10 +259,10 @@ public:
 void Actor_ctor(Actor* actor, bool backgroundActor);
 
 struct ProcessLists;
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
 struct ProcessLists {
-    static ProcessLists* GetSingleton() { return BSTSingletonSDMBase_pinstanceS_15; }
+    static ProcessLists* GetSingleton() { return BSTSingletonSDMBase_pinstanceS_ProcessLists; }
 
     void RemoveReference(const BSPointerHandle& handle, uint32_t level);
 };
@@ -319,7 +319,7 @@ struct NiPoint3A : NiPoint3 {
     NiPoint3A(const NiPoint3& point) : NiPoint3(point) {}
 };
 
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 extern const NiPoint3 NiPoint3_INFINITY_POINT3;
 
 extern const BSPointerHandle BSUntypedPointerHandle_21_5_hNull;
@@ -357,11 +357,11 @@ struct BSTHashMap {
     explicit BSTHashMap(const uint32_t* endSentinel) : capacity(0), freeCount(0), freeIndex(0), sentinel(endSentinel), entries(nullptr) {}
 };
 
-extern const uint32_t BSTScatterTableKernel_deadbeef_240;
-extern const uint32_t BSTScatterTableKernel_deadbeef_241;
-extern const uint32_t BSTScatterTableKernel_deadbeef_242;
-extern const uint32_t BSTScatterTableKernel_deadbeef_243;
-extern const uint32_t BSTScatterTableKernel_deadbeef_244;
+extern const uint32_t BSTScatterTableKernel_deadbeef_CrimeGoldStruct;
+extern const uint32_t BSTScatterTableKernel_deadbeef_StolenItemValueStruct;
+extern const uint32_t BSTScatterTableKernel_deadbeef_FriendshipFactionsStruct;
+extern const uint32_t BSTScatterTableKernel_deadbeef_QuestTargetArray;
+extern const uint32_t BSTScatterTableKernel_deadbeef_SayOnceTimeStampStruct;
 
 // src: PC_PDB_2019 PlayerCharacter
 struct PlayerCoverData {
@@ -373,7 +373,7 @@ struct PlayerCoverData {
     uint32_t unk24;
     bool unk28;
 
-    PlayerCoverData() : coverLocation(NiPoint3_ZERO_2), peekLocation(NiPoint3_ZERO_2), unk1c(0.0f), unk20(0.0f), unk24(0), unk28(false) {}
+    PlayerCoverData() : coverLocation(NiPoint3_ZERO), peekLocation(NiPoint3_ZERO), unk1c(0.0f), unk20(0.0f), unk24(0), unk28(false) {}
 };
 
 // A list head as its constructor leaves it.
@@ -408,7 +408,7 @@ public:
         m_uiHashSize = hashSize;
         m_uiCount = 0;
         const size_t size = sizeof(NiTMapItem<TKey, TVal>*) * hashSize;
-        m_ppkHashTable = static_cast<NiTMapItem<TKey, TVal>**>(NiMalloc_u_int64(size));
+        m_ppkHashTable = static_cast<NiTMapItem<TKey, TVal>**>(NiMalloc_uint64(size));
         memset(m_ppkHashTable, 0, m_uiHashSize * sizeof(NiTMapItem<TKey, TVal>*));
     }
 
@@ -456,7 +456,7 @@ struct PLAYER_TARGET_LOC {
     bool unk58;
 
     PLAYER_TARGET_LOC()
-        : unk00(nullptr), unk08(nullptr), unk10(nullptr), location(NiPoint3_ZERO_2), angle(NiPoint3_ZERO_2), unk30(nullptr),
+        : unk00(nullptr), unk08(nullptr), unk10(nullptr), location(NiPoint3_ZERO), angle(NiPoint3_ZERO), unk30(nullptr),
           unk38(nullptr), unk40(nullptr), unk48(BSUntypedPointerHandle_21_5_hNull), unk4c(BSUntypedPointerHandle_21_5_hNull), unk50(0), unk54(false),
           unk55(true), unk56(false), unk57(false), unk58(true)
     {
@@ -504,7 +504,7 @@ struct GlobalEventOwner {
     uint64_t unk10;
 };
 
-extern GlobalEventOwner* BSTSingletonSDMBase_pinstanceS_8;
+extern GlobalEventOwner* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 
 struct GlobalValueEventSource {
     uint64_t unk00;
@@ -519,9 +519,9 @@ class BSTValueEventSource;
 template <class Event>
 struct BSTValueRequestEvent;
 
-extern GlobalValueEventSource* BSTSingletonSDMBase_pinstanceS_239;
-extern GlobalValueEventSource BSTSingletonSDMOpStaticBuffer_cBuffer_137;
-GlobalValueEventSource* BSTGlobalEvent_EventSource_ctor_HUDRolloverModel_7(GlobalValueEventSource* source, void* owner);
+extern GlobalValueEventSource* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCommandTypeEvent;
+extern GlobalValueEventSource BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerCommandTypeEvent;
+GlobalValueEventSource* BSTGlobalEvent_EventSource_ctor_PlayerCommandTypeEvent(GlobalValueEventSource* source, void* owner);
 void BSTEventSource_BSTValueRequestEvent_PlayerCommandTypeEvent_RegisterSink(void* registrations, BSTValueEventSource<PlayerCommandTypeEvent>* sink);
 void BSTValueEventSource_PlayerCommandTypeEvent_BroadcastEvent(BSTValueEventSource<PlayerCommandTypeEvent>* source);
 
@@ -530,10 +530,10 @@ class BSTValueEventSource<PlayerCommandTypeEvent> : public BSTEventSink<BSTValue
 public:
     __forceinline BSTValueEventSource() : value(0), valid(true), lock(InitializedSpinLock())
     {
-        GlobalValueEventSource* source = BSTSingletonSDMBase_pinstanceS_239;
+        GlobalValueEventSource* source = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCommandTypeEvent;
         if (!source) {
-            source = BSTGlobalEvent_EventSource_ctor_HUDRolloverModel_7(&BSTSingletonSDMOpStaticBuffer_cBuffer_137, &BSTSingletonSDMBase_pinstanceS_8->unk10);
-            BSTSingletonSDMBase_pinstanceS_239 = source;
+            source = BSTGlobalEvent_EventSource_ctor_PlayerCommandTypeEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerCommandTypeEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->unk10);
+            BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCommandTypeEvent = source;
         }
         BSTEventSource_BSTValueRequestEvent_PlayerCommandTypeEvent_RegisterSink(&source->unk10, this);
         BSTValueEventSource_PlayerCommandTypeEvent_BroadcastEvent(this);
@@ -546,9 +546,9 @@ public:
     InitializedSpinLock lock;
 };
 
-extern GlobalValueEventSource* BSTSingletonSDMBase_pinstanceS_178;
-extern GlobalValueEventSource BSTSingletonSDMOpStaticBuffer_cBuffer_77;
-GlobalValueEventSource* BSTGlobalEvent_EventSource_ctor_HUDDataModel_3(GlobalValueEventSource* source, void* owner);
+extern GlobalValueEventSource* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAutoAimActorEvent;
+extern GlobalValueEventSource BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerAutoAimActorEvent;
+GlobalValueEventSource* BSTGlobalEvent_EventSource_ctor_PlayerAutoAimActorEvent(GlobalValueEventSource* source, void* owner);
 void BSTEventSource_BSTValueRequestEvent_PlayerAutoAimActorEvent_RegisterSink(void* registrations, BSTValueEventSource<PlayerAutoAimActorEvent>* sink);
 void BSTValueEventSource_PlayerAutoAimActorEvent_BroadcastEvent(BSTValueEventSource<PlayerAutoAimActorEvent>* source);
 
@@ -557,10 +557,10 @@ class BSTValueEventSource<PlayerAutoAimActorEvent> : public BSTEventSink<BSTValu
 public:
     __forceinline explicit BSTValueEventSource(uint32_t initialValue) : value(initialValue), valid(true), lock(InitializedSpinLock())
     {
-        GlobalValueEventSource* source = BSTSingletonSDMBase_pinstanceS_178;
+        GlobalValueEventSource* source = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAutoAimActorEvent;
         if (!source) {
-            source = BSTGlobalEvent_EventSource_ctor_HUDDataModel_3(&BSTSingletonSDMOpStaticBuffer_cBuffer_77, &BSTSingletonSDMBase_pinstanceS_8->unk10);
-            BSTSingletonSDMBase_pinstanceS_178 = source;
+            source = BSTGlobalEvent_EventSource_ctor_PlayerAutoAimActorEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerAutoAimActorEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->unk10);
+            BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAutoAimActorEvent = source;
         }
         BSTEventSource_BSTValueRequestEvent_PlayerAutoAimActorEvent_RegisterSink(&source->unk10, this);
         BSTValueEventSource_PlayerAutoAimActorEvent_BroadcastEvent(this);
@@ -614,11 +614,11 @@ struct UserInterface {
 };
 
 extern float fAiControlTimer;
-extern AuxiliaryManager* BSTSingletonSDMBase_pinstanceS_6;
+extern AuxiliaryManager* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern AuxiliaryManager BSTSingletonSDMOpStaticBuffer_PlayerCamera_QBuffer_cBuffer;
 AuxiliaryManager* PlayerCamera_ctor(AuxiliaryManager* manager);
 void PlayerCamera_SetCameraTarget(AuxiliaryManager* manager, PlayerCharacter* player);
-extern WorldManager* BSTSingletonSDMBase_pinstanceS_58;
+extern WorldManager* BSTSingletonSDMBase_pinstanceS_ViewCaster;
 extern WorldManager BSTSingletonSDMOpStaticBuffer_ViewCaster_QBuffer_cBuffer;
 WorldManager* ViewCaster_ctor(WorldManager* manager);
 void AIProcess_MoveToHigh(void* process, Actor* actor);
@@ -629,17 +629,17 @@ void SettingHandlerMap_SettingUpdated(Setting* setting);
 void Actor_CreateActorMover(PlayerCharacter* player);
 void TESObjectREFR_SetEncounterZone(PlayerCharacter* player, void* group);
 extern void* BGSEncounterZone_pNoZone;
-extern UserInterface* BSTSingletonSDMBase_pinstanceS_26;
+extern UserInterface* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 void BSTEventSource_MenuOpenCloseEvent_RegisterSink(void* source, BSTEventSink<MenuOpenCloseEvent>* sink);
 void BSTEventSource_MenuModeChangeEvent_RegisterSink(void* source, BSTEventSink<MenuModeChangeEvent>* sink);
 void BSTEventSource_PerkValueEvents_PerkEntryUpdatedEvent_RegisterSink(void* source, BSTEventSink<PerkValueEvents::PerkEntryUpdatedEvent>* sink);
-extern InputEnableManager* BSTSingletonSDMBase_pinstanceS_20;
+extern InputEnableManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 void BSInputEnableManager_RegisterForUserEventEnabled(InputEnableManager* manager, BSTEventSink<UserEventEnabledEvent>* sink);     // src: symbol map (BSInputEnableManager::RegisterForUserEventEnabled)
 void BSInputEnableManager_RegisterForOtherEventEnabled(InputEnableManager* manager, BSTEventSink<OtherEventEnabledEvent>* sink);    // src: symbol map (BSInputEnableManager::RegisterForOtherEventEnabled)
 extern PlayerCharacter* TESObjectREFR_pPlayerRefr;
-extern SettingT<GameSettingCollection> fSortActorDistanceListTimer_2;   // src: symbol map (fSortActorDistanceListTimer)
-extern SettingT<GameSettingCollection> fDialogueChangeRateFOV_2;   // src: symbol map (fDialogueChangeRateFOV)
-extern SettingT<INISettingCollection> iPlayerCharacterImagespaceModifierAnimCount_2;    // src: symbol map (iPlayerCharacterImagespaceModifierAnimCount)
+extern SettingT<GameSettingCollection> fSortActorDistanceListTimer;   // src: symbol map (fSortActorDistanceListTimer)
+extern SettingT<GameSettingCollection> fDialogueChangeRateFOV;   // src: symbol map (fDialogueChangeRateFOV)
+extern SettingT<INISettingCollection> iPlayerCharacterImagespaceModifierAnimCount;    // src: symbol map (iPlayerCharacterImagespaceModifierAnimCount)
 
 // src: PC_PDB_2019 PlayerCharacter
 class PlayerCharacter : public Actor,
@@ -909,19 +909,19 @@ PlayerCharacter::PlayerCharacter()
     : Actor(false),
       ActorToDisplayOnHUDLock(InitializedSpinLock()),
       QuestTargetLock(InitializedSpinLock()),
-      CrimeGoldMap(&BSTScatterTableKernel_deadbeef_240),
-      StolenItemValueMap(&BSTScatterTableKernel_deadbeef_241),
+      CrimeGoldMap(&BSTScatterTableKernel_deadbeef_CrimeGoldStruct),
+      StolenItemValueMap(&BSTScatterTableKernel_deadbeef_StolenItemValueStruct),
       hCommandWaitMarker(),
-      FactionOwnerFriendsMap(&BSTScatterTableKernel_deadbeef_242),
-      LastKnownGoodPosition(NiPoint3_ZERO_2),
-      LastKnownGoodNavmeshPosition(NiPoint3_ZERO_2),
-      BulletAutoAim(NiPoint3_ZERO_2),
-      QuestTargets(&BSTScatterTableKernel_deadbeef_243),
-      CurrentSayOnceInfosMap(&BSTScatterTableKernel_deadbeef_244),
-      CurrentSpeechRepeatMap(&BSTScatterTableKernel_deadbeef_244),
+      FactionOwnerFriendsMap(&BSTScatterTableKernel_deadbeef_FriendshipFactionsStruct),
+      LastKnownGoodPosition(NiPoint3_ZERO),
+      LastKnownGoodNavmeshPosition(NiPoint3_ZERO),
+      BulletAutoAim(NiPoint3_ZERO),
+      QuestTargets(&BSTScatterTableKernel_deadbeef_QuestTargetArray),
+      CurrentSayOnceInfosMap(&BSTScatterTableKernel_deadbeef_SayOnceTimeStampStruct),
+      CurrentSpeechRepeatMap(&BSTScatterTableKernel_deadbeef_SayOnceTimeStampStruct),
       pCachedWorldspace(nullptr),
       ExteriorPosition(NiPoint3_INFINITY_POINT3),
-      FlightGridCenter(NiPoint3_ZERO_2),
+      FlightGridCenter(NiPoint3_ZERO),
       pFlightMountPathingSolution(nullptr),
       pFlightMountPreloadCell(nullptr),
       TestChallangeInfoID(0),
@@ -935,7 +935,7 @@ PlayerCharacter::PlayerCharacter()
       uiDialogueCameraLastSceneID(0),
       eMostRecentAction(15),
       hActorDoingPlayerCommand(),
-      GrabUserRotation(NiPoint3_ZERO_2),
+      GrabUserRotation(NiPoint3_ZERO),
       hGrabbedObject(BSUntypedPointerHandle_21_5_hNull),
       fGrabObjectWeight(0.0f),
       fGrabDistance(0.0f),
@@ -965,7 +965,7 @@ PlayerCharacter::PlayerCharacter()
       fHomingTargetTimer(0.0f),
       fDrawSheatheSafetyTimer(-FLT_MAX),
       fTelekinesisDistance(0.0f),
-      fDialogueCameraChangeRate(fDialogueChangeRateFOV_2.uValue.f),
+      fDialogueCameraChangeRate(fDialogueChangeRateFOV.uValue.f),
       fFireWeaponEventTimer(0.0f),
       eGrabType(0),
       hAssumedIdentity(),
@@ -985,7 +985,7 @@ PlayerCharacter::PlayerCharacter()
       uiMaxVATSCriticalCount(0),
       fTimeBlendingOutFirstPersonOffset(0.0f),
       hLastMagnetismActor(BSUntypedPointerHandle_21_5_hNull),
-      MagnetismActorPos(NiPoint3_ZERO_2),
+      MagnetismActorPos(NiPoint3_ZERO),
       hWorkstationBeingLeft(),
       hActorLeavingWorkstation(),
       pAllowDialogueCameraScene(nullptr),
@@ -1042,15 +1042,15 @@ PlayerCharacter::PlayerCharacter()
     TESObjectREFR_Events_RegisterForHit(this);
     TESForm_SetInitialized(this, false);
 
-    AuxiliaryManager* auxiliaryManager = BSTSingletonSDMBase_pinstanceS_6;
+    AuxiliaryManager* auxiliaryManager = BSTSingletonSDMBase_pinstanceS_PlayerCamera;
     if (!auxiliaryManager) {
         auxiliaryManager = PlayerCamera_ctor(&BSTSingletonSDMOpStaticBuffer_PlayerCamera_QBuffer_cBuffer);
-        BSTSingletonSDMBase_pinstanceS_6 = auxiliaryManager;
+        BSTSingletonSDMBase_pinstanceS_PlayerCamera = auxiliaryManager;
     }
     PlayerCamera_SetCameraTarget(auxiliaryManager, this);
 
-    if (!BSTSingletonSDMBase_pinstanceS_58)
-        BSTSingletonSDMBase_pinstanceS_58 = ViewCaster_ctor(&BSTSingletonSDMOpStaticBuffer_ViewCaster_QBuffer_cBuffer);
+    if (!BSTSingletonSDMBase_pinstanceS_ViewCaster)
+        BSTSingletonSDMBase_pinstanceS_ViewCaster = ViewCaster_ctor(&BSTSingletonSDMOpStaticBuffer_ViewCaster_QBuffer_cBuffer);
 
     ProcessLists::GetSingleton()->RemoveReference(GetActorHandle(), GetCurrentProcessType());
     AIProcess_MoveToHigh(unk300, this);
@@ -1089,8 +1089,8 @@ PlayerCharacter::PlayerCharacter()
 
     bInsufficientChargeMessageShownL = false;
     bInsufficientChargeMessageShownR = false;
-    fSortActorDistanceListTimer_2.uValue.f = 0.0f;
-    SettingHandlerMap_SettingUpdated(&fSortActorDistanceListTimer_2);
+    fSortActorDistanceListTimer.uValue.f = 0.0f;
+    SettingHandlerMap_SettingUpdated(&fSortActorDistanceListTimer);
     formFlags |= 0x400;
     fDropAngleMod = 0.0f;
     fLastDropAngleMod = 0.0f;
@@ -1103,9 +1103,9 @@ PlayerCharacter::PlayerCharacter()
     WarnToLeaveTimeStamp.time = -FLT_MAX;
     UsingTeleportDoorTimeStamp.time = -FLT_MAX;
 
-    pAnimationImageSpaceModifierA.SetSize(iPlayerCharacterImagespaceModifierAnimCount_2.uValue.u);
-    pAnimationImageSpaceInstanceA.SetSize(iPlayerCharacterImagespaceModifierAnimCount_2.uValue.u);
-    for (int index = 0; index < iPlayerCharacterImagespaceModifierAnimCount_2.uValue.i; ++index) {
+    pAnimationImageSpaceModifierA.SetSize(iPlayerCharacterImagespaceModifierAnimCount.uValue.u);
+    pAnimationImageSpaceInstanceA.SetSize(iPlayerCharacterImagespaceModifierAnimCount.uValue.u);
+    for (int index = 0; index < iPlayerCharacterImagespaceModifierAnimCount.uValue.i; ++index) {
         pAnimationImageSpaceModifierA[index] = nullptr;
         pAnimationImageSpaceInstanceA[index] = nullptr;
     }
@@ -1131,15 +1131,15 @@ PlayerCharacter::PlayerCharacter()
     pPlayerMarkerPath = new TeleportPath;
     pLastUsedPowerArmorMarkerPath = new TeleportPath;
 
-    BSTEventSource_MenuOpenCloseEvent_RegisterSink(&BSTSingletonSDMBase_pinstanceS_26->menuOpenCloseSource, this);
-    BSTEventSource_MenuModeChangeEvent_RegisterSink(&BSTSingletonSDMBase_pinstanceS_26->menuModeChangeSource, this);
+    BSTEventSource_MenuOpenCloseEvent_RegisterSink(&BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->menuOpenCloseSource, this);
+    BSTEventSource_MenuModeChangeEvent_RegisterSink(&BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->menuModeChangeSource, this);
     BSTEventSource_PerkValueEvents_PerkEntryUpdatedEvent_RegisterSink(&unk220Storage, this);
-    BSInputEnableManager_RegisterForUserEventEnabled(BSTSingletonSDMBase_pinstanceS_20, this);
-    BSInputEnableManager_RegisterForOtherEventEnabled(BSTSingletonSDMBase_pinstanceS_20, this);
+    BSInputEnableManager_RegisterForUserEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, this);
+    BSInputEnableManager_RegisterForOtherEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, this);
 
     hActorDoingPlayerCommand = BSUntypedPointerHandle_21_5_hNull;
     aeAnimationObjectAction = 0x35;
-    CachedVelocity = NiPoint3_ZERO_2;
+    CachedVelocity = NiPoint3_ZERO;
     hLastRiddenMount = BSUntypedPointerHandle_21_5_hNull;
     hLightTarget = BSUntypedPointerHandle_21_5_hNull;
     pResistArrestCrime = nullptr;

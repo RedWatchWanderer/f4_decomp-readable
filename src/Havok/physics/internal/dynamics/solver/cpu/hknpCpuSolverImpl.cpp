@@ -24,7 +24,7 @@ __m128 hkMath_quadReciprocalSquareRoot_hknpCpuSolverImpl(const Vector4* vector)
 // @f4 0x141a7b480
 namespace ns_hknpSubIntegrateProcess {
 extern unsigned long hkMonitorStream_m_instance;
-extern const char string_92[];
+extern const char str_Et[];
 
 struct TimerRecord
 {
@@ -230,7 +230,7 @@ void hknpSubIntegrateProcess(const hknpSimulationThreadContext &tl, int iStep, i
     tl.range.begin(tl.commands->writer);
     char *cursor = monitorStream->end;
     char *cap = monitorStream->limit;
-    monitorStream->timerAt(string_92, cursor, cap);
-    monitorStream->timerAt(string_92, monitorStream->end, cap);
+    monitorStream->timerAt(str_Et, cursor, cap);
+    monitorStream->timerAt(str_Et, monitorStream->end, cap);
 }
 }   // namespace ns_hknpSubIntegrateProcess

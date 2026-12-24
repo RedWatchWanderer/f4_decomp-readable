@@ -28,14 +28,14 @@ public:
 };
 
 extern void *AllocateDefaultAlignedBytes(unsigned __int64 aSize);
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 
 // Scoped thread-local memory tag: the listing saves the slot, writes 0x62 and
 // restores it after the scrap buffer is released.
 struct FormMemoryScope {
   unsigned previous;
-  FormMemoryScope() : previous(etMemContextS_2) { etMemContextS_2 = 0x62; }
-  ~FormMemoryScope() { etMemContextS_2 = previous; }
+  FormMemoryScope() : previous(etMemContextS) { etMemContextS = 0x62; }
+  ~FormMemoryScope() { etMemContextS = previous; }
 };
 
 // A fixed-size chunk image read field by field. The listing shows a 16-byte

@@ -3,6 +3,8 @@
 #include <stdint.h>
 #include <limits.h>
 #include <xmmintrin.h>
+#include "hkPlanarPrelude.h"
+#include <new>
 
 // @f4 0x141dfaca0
 namespace ns_finishLoadedObjecthclConvexGeometryShape {
@@ -254,3 +256,54 @@ void hclConvexGeometryShape_getClosestPoint4Virtual(Context* context, const __m1
     *result = _mm_movelh_ps(_mm_unpacklo_ps(output[0], output[1]), _mm_unpacklo_ps(output[2], output[3]));
 }
 }   // namespace ns_hclConvexGeometryShape_getClosestPoint4Virtual
+
+// @f4 0x141dfb0b0
+namespace ns_hclConvexGeometryShape_getClosestPointVirtual {
+void hclConvexGeometryShape_getClosestPoint();
+
+void hclConvexGeometryShape_getClosestPointVirtual(void)
+{
+    hclConvexGeometryShape_getClosestPoint();
+    return;
+}
+}   // namespace ns_hclConvexGeometryShape_getClosestPointVirtual
+
+// @f4 0x142b0c2f0
+namespace ns_init_hclConvexGeometryShapeClass {
+extern unsigned char hclConvexGeometryShape_Members[];
+extern unsigned char hclShapeClass[];
+extern unsigned char hclConvexGeometryShapeClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
+
+void init_hclConvexGeometryShapeClass()
+{
+    hkClass_ctor(hclConvexGeometryShapeClass, "hclConvexGeometryShape", hclShapeClass, 288, 0, 0, 0, 0, hclConvexGeometryShape_Members, 9, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hclConvexGeometryShapeClass
+
+// @f4 0x142b0c360
+namespace ns_init_hclConvexGeometryShapeTypeInfo {
+extern const void* hclConvexGeometryShapeTypeInfo;
+extern const void* hclConvexGeometryShapeTypeInfo_m_scopedName;
+extern void (*hclConvexGeometryShapeTypeInfo_m_finishLoadedObjectFunction)();
+extern void (*hclConvexGeometryShapeTypeInfo_m_cleanupLoadedObjectFunction)();
+extern void* hclConvexGeometryShapeTypeInfo_m_vtable;
+extern unsigned __int64 hclConvexGeometryShapeTypeInfo_m_size;
+extern char str_hclConvexGeometryShape[];
+extern char str_hclConvexGeometryShape_2[];
+void* getVtablehclConvexGeometryShape();
+void finishLoadedObjecthclConvexGeometryShape();
+void cleanupLoadedObjecthclConvexGeometryShape();
+
+void init_hclConvexGeometryShapeTypeInfo()
+{
+	void* pResult = getVtablehclConvexGeometryShape();
+	hclConvexGeometryShapeTypeInfo = str_hclConvexGeometryShape;
+	hclConvexGeometryShapeTypeInfo_m_scopedName = str_hclConvexGeometryShape_2;
+	hclConvexGeometryShapeTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthclConvexGeometryShape;
+	hclConvexGeometryShapeTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthclConvexGeometryShape;
+	hclConvexGeometryShapeTypeInfo_m_vtable = pResult;
+	hclConvexGeometryShapeTypeInfo_m_size = 0x120;
+}
+}   // namespace ns_init_hclConvexGeometryShapeTypeInfo

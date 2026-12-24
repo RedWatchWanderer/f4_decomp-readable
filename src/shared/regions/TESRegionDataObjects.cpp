@@ -6,7 +6,7 @@
 #include "BSSpinLock.h"
 
 // @f4 0x14028eaa0
-namespace ns_TESRegionDataObjects_ctor_void {
+namespace ns_TESRegionDataObjects_ctor {
 // src: RTTI (TESRegionDataObjects : TESRegionData). Constructor: base part, then a new (owning) object list and the
 // flag at +0x18 cleared.
 
@@ -41,13 +41,13 @@ public:
 };
 
 class TESRegionData;
-void TESRegionData_ctor_void(TESRegionData* data) throw();
+void TESRegionData_ctor(TESRegionData* data) throw();
 
 // src: RTTI (TESRegionData)
 class __declspec(novtable) TESRegionData
 {
 public:
-    TESRegionData() { TESRegionData_ctor_void(this); }
+    TESRegionData() { TESRegionData_ctor(this); }
     virtual ~TESRegionData();
 
     char unk08[0x10 - 0x08];
@@ -70,11 +70,11 @@ TESRegionDataObjects::TESRegionDataObjects()
     objects = block ? TESRegionObjectList_ctor((RegionObjectList*)block, true) : 0;
     unk18 = false;
 }
-}   // namespace ns_TESRegionDataObjects_ctor_void
+}   // namespace ns_TESRegionDataObjects_ctor
 
 // @f4 0x14028eb30
-namespace ns_TESRegionDataObjects_ctor_TESRegionDataObjects {
-extern "C" void TESRegionData_ctor_TESRegionData(void* self);
+namespace ns_TESRegionDataObjects_ctor_2 {
+extern "C" void TESRegionData_ctor_2(void* self);
 extern "C" void* TESRegionObjectList_Copy(void* self, uint32_t flags);
 extern "C" void* TESRegionDataObjects_vftable;
 
@@ -85,15 +85,15 @@ struct TESRegionDataObjects {
     uint8_t unk18;
 };
 
-extern "C" TESRegionDataObjects* TESRegionDataObjects_ctor_TESRegionDataObjects(TESRegionDataObjects* self, TESRegionDataObjects* src)
+extern "C" TESRegionDataObjects* TESRegionDataObjects_ctor(TESRegionDataObjects* self, TESRegionDataObjects* src)
 {
-    TESRegionData_ctor_TESRegionData(self);
+    TESRegionData_ctor_2(self);
     self->vtable = &TESRegionDataObjects_vftable;
     self->unk10 = TESRegionObjectList_Copy(src->unk10, 0);
     self->unk18 = src->unk18;
     return self;
 }
-}   // namespace ns_TESRegionDataObjects_ctor_TESRegionDataObjects
+}   // namespace ns_TESRegionDataObjects_ctor_2
 
 // @f4 0x14028eb80
 namespace ns_TESRegionDataObjects_ctor_TESRegionData {
@@ -118,7 +118,7 @@ public:
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 
-void TESRegionData_ctor_TESRegionData(TESRegionDataObjects*);
+void TESRegionData_ctor_2(TESRegionDataObjects*);
 void* TESRegionObjectList_Copy(void*, uint32_t);
 void MemoryManager_UpdateInitState(void*, void*);
 void* MemoryManager_Allocate(void*, uint32_t, uint32_t, uint32_t);
@@ -126,7 +126,7 @@ void* TESRegionObjectList_ctor(void*, uint8_t);
 
 TESRegionDataObjects* TESRegionDataObjects_ctor_TESRegionData(TESRegionDataObjects* self, Source* arg)
 {
-    TESRegionData_ctor_TESRegionData(self);
+    TESRegionData_ctor_2(self);
     self->TESRegionDataObjects::TESRegionDataObjects();
     if (arg->kind() == 2) {
         self->ptr10 = TESRegionObjectList_Copy(arg->ptr10, 0);
@@ -187,12 +187,12 @@ void MemoryManager_UpdateInitState(void* manager, int* state);
 void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
 void* TESRegionObjectList_Copy(void* source, int flags);
 
-// Stand-in for TESRegionData (src: RTTI); its copy constructor is TESRegionData_ctor_TESRegionData.
-class TESRegionData_ctor_TESRegionData_
+// Stand-in for TESRegionData (src: RTTI); its copy constructor is TESRegionData_ctor_2.
+class TESRegionData_ctor_2_
 {
 public:
-    TESRegionData_ctor_TESRegionData_(const TESRegionData_ctor_TESRegionData_& other) throw();
-    virtual ~TESRegionData_ctor_TESRegionData_();
+    TESRegionData_ctor_2_(const TESRegionData_ctor_2_& other) throw();
+    virtual ~TESRegionData_ctor_2_();
 
     static void* operator new(size_t size)
     {
@@ -205,23 +205,23 @@ public:
     char pad08[0x10 - 0x8];
 };
 
-class TESRegionDataObjects : public TESRegionData_ctor_TESRegionData_
+class TESRegionDataObjects : public TESRegionData_ctor_2_
 {
 public:
-    TESRegionDataObjects(const TESRegionDataObjects& other) throw() : TESRegionData_ctor_TESRegionData_(other)
+    TESRegionDataObjects(const TESRegionDataObjects& other) throw() : TESRegionData_ctor_2_(other)
     {
         objects = TESRegionObjectList_Copy(other.objects, 0);
         flag = other.flag;
     }
     virtual ~TESRegionDataObjects();
 
-    TESRegionData_ctor_TESRegionData_* Copy() const;
+    TESRegionData_ctor_2_* Copy() const;
 
     void* objects;      // 0x10
     uint8_t flag;       // 0x18
 };
 
-TESRegionData_ctor_TESRegionData_* TESRegionDataObjects::Copy() const
+TESRegionData_ctor_2_* TESRegionDataObjects::Copy() const
 {
     TESRegionDataObjects* copy = new TESRegionDataObjects(*this);
     return copy;
@@ -269,55 +269,55 @@ bool TESRegionDataObjects_Validate(const TESRegionDataObjects*)
 }   // namespace ns_TESRegionDataObjects_Validate
 
 // @f4 0x14028f4f0
-namespace ns_lambda_16d23c2d_ctor {
+namespace ns_TESRegionDataObjects_lambda_16d23c2d_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_16d23c2d_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* TESRegionDataObjects_lambda_16d23c2d_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_16d23c2d_ctor
+}   // namespace ns_TESRegionDataObjects_lambda_16d23c2d_ctor
 
 // @f4 0x14028f500
-namespace ns_lambda_16d23c2d_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESRegionDataObjects_lambda_16d23c2d_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_16d23c2d_operator_call(const uint32_t& key, void* const& item)
+bool TESRegionDataObjects_lambda_16d23c2d_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_16d23c2d_operator_call
+}   // namespace ns_TESRegionDataObjects_lambda_16d23c2d_operator_call
 
 // @f4 0x14028f590
-namespace ns_lambda_53a00842_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESRegionDataObjects_lambda_53a00842_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_53a00842_operator_call(void*, void* entry)
+bool TESRegionDataObjects_lambda_53a00842_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_53a00842_operator_call
+}   // namespace ns_TESRegionDataObjects_lambda_53a00842_operator_call
 
 // @f4 0x14028f5b0
-namespace ns_lambda_53a00842_helper_func_cdecl {
+namespace ns_TESRegionDataObjects_lambda_53a00842_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_53a00842_helper_func_cdecl(void** handle)
+bool TESRegionDataObjects_lambda_53a00842_helper_func_cdecl(void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_53a00842_helper_func_cdecl
+}   // namespace ns_TESRegionDataObjects_lambda_53a00842_helper_func_cdecl
 
 // @f4 0x14028f5e0
 namespace ns_TESRegionDataObjects_scalar_deleting_dtor {

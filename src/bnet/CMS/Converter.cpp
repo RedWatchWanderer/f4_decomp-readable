@@ -44,20 +44,20 @@ struct Conversion {
   bool bnet_ConversionUtil_ConvertIntegerT_operator_call(const char *, unsigned &, bool) const;
 };
 int bnet_ElementNode_GetString(const JsonObject *, const char *, EscapedStringView *);
-void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_10_1_1_bnet_impl_StdAllocator_char(const EscapedStringView *, MessageString<16> *);
-void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char(const EscapedStringView *, MessageString<64> *);
-void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_500_1_1_bnet_impl_StdAllocator_char(const EscapedStringView *, MessageString<504> *);
+void bnet_JsonSubString_CopyTo_10_1(const EscapedStringView *, MessageString<16> *);
+void bnet_JsonSubString_CopyTo_64_1(const EscapedStringView *, MessageString<64> *);
+void bnet_JsonSubString_CopyTo_500_1(const EscapedStringView *, MessageString<504> *);
 void UnescapeString(const EscapedStringView *, void *);
-void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_33_1_1_bnet_impl_StdAllocator_char(const EscapedStringView *, MessageString<40> *);
+void bnet_JsonSubString_CopyTo_33_1(const EscapedStringView *, MessageString<40> *);
 unsigned bnet_LanguageStringToEnum(const char *);
-ErrorMessage *bnet_impl_detail_FixedString_format_8(ErrorMessage *, const char *, ...);
+ErrorMessage *bnet_impl_detail_FixedString_format_512_0(ErrorMessage *, const char *, ...);
 
 // src: STRING "ConvertBalance"
 bool ConvertBalance(const JsonObject *object, BalanceMessage *output,
                     unsigned __int64 *status, ErrorMessage *message) {
   Conversion conversion = {"ConvertBalance", object, status, message};
   auto missing = [message, status](const char *key) {
-    bnet_impl_detail_FixedString_format_8(message, "%s: \"%s\" not found in JSON", "ConvertBalance",
+    bnet_impl_detail_FixedString_format_512_0(message, "%s: \"%s\" not found in JSON", "ConvertBalance",
                   key);
     *status = missingJsonField;
     return false;
@@ -74,7 +74,7 @@ bool ConvertBalance(const JsonObject *object, BalanceMessage *output,
   {
     EscapedStringView value;
     if (bnet_ElementNode_GetString(object, "lang", &value) == 0) {
-      bnet_JsonSubString_CopyTo_bnet_impl_FixedString_10_1_1_bnet_impl_StdAllocator_char(&value, &output->languageName);
+      bnet_JsonSubString_CopyTo_10_1(&value, &output->languageName);
       output->language = bnet_LanguageStringToEnum(output->languageName.text());
     } else {
       return missing("lang");
@@ -83,7 +83,7 @@ bool ConvertBalance(const JsonObject *object, BalanceMessage *output,
   {
     EscapedStringView value;
     if (bnet_ElementNode_GetString(object, "title", &value) == 0) {
-      bnet_JsonSubString_CopyTo_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char(&value, &output->title);
+      bnet_JsonSubString_CopyTo_64_1(&value, &output->title);
     } else {
       return missing("title");
     }
@@ -91,7 +91,7 @@ bool ConvertBalance(const JsonObject *object, BalanceMessage *output,
   {
     EscapedStringView value;
     if (bnet_ElementNode_GetString(object, "content", &value) == 0) {
-      bnet_JsonSubString_CopyTo_bnet_impl_FixedString_500_1_1_bnet_impl_StdAllocator_char(&value, &output->content);
+      bnet_JsonSubString_CopyTo_500_1(&value, &output->content);
     } else {
       return missing("content");
     }
@@ -107,7 +107,7 @@ bool ConvertBalance(const JsonObject *object, BalanceMessage *output,
   {
     EscapedStringView value;
     if (bnet_ElementNode_GetString(object, "ctime", &value) == 0) {
-      bnet_JsonSubString_CopyTo_bnet_impl_FixedString_33_1_1_bnet_impl_StdAllocator_char(&value, &output->creationTime);
+      bnet_JsonSubString_CopyTo_33_1(&value, &output->creationTime);
     } else {
       return missing("ctime");
     }
@@ -115,7 +115,7 @@ bool ConvertBalance(const JsonObject *object, BalanceMessage *output,
   {
     EscapedStringView value;
     if (bnet_ElementNode_GetString(object, "cauthor", &value) == 0) {
-      bnet_JsonSubString_CopyTo_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char(&value, &output->creationAuthor);
+      bnet_JsonSubString_CopyTo_64_1(&value, &output->creationAuthor);
     } else {
       return missing("cauthor");
     }
@@ -123,7 +123,7 @@ bool ConvertBalance(const JsonObject *object, BalanceMessage *output,
   {
     EscapedStringView value;
     if (bnet_ElementNode_GetString(object, "utime", &value) == 0) {
-      bnet_JsonSubString_CopyTo_bnet_impl_FixedString_33_1_1_bnet_impl_StdAllocator_char(&value, &output->updateTime);
+      bnet_JsonSubString_CopyTo_33_1(&value, &output->updateTime);
     } else {
       return missing("utime");
     }
@@ -131,7 +131,7 @@ bool ConvertBalance(const JsonObject *object, BalanceMessage *output,
   {
     EscapedStringView value;
     if (bnet_ElementNode_GetString(object, "uauthor", &value) == 0) {
-      bnet_JsonSubString_CopyTo_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char(&value, &output->updateAuthor);
+      bnet_JsonSubString_CopyTo_64_1(&value, &output->updateAuthor);
     } else {
       return missing("uauthor");
     }

@@ -32,19 +32,19 @@ enum MEM_CONTEXT : int
     kCamera = 0x3b
 };
 
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 class AutoMemContext
 {
 public:
-    explicit AutoMemContext(MEM_CONTEXT context) : previousContext(etMemContextS_2)
+    explicit AutoMemContext(MEM_CONTEXT context) : previousContext(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
 
     ~AutoMemContext()
     {
-        etMemContextS_2 = previousContext;
+        etMemContextS = previousContext;
     }
 
 private:
@@ -261,26 +261,26 @@ public:
     BSMultiIndexTriShape(BSTriShape* apTriShape);
 };
 
-extern const uint8_t BSTScatterTableKernel_deadbeef_38;
-extern const uint8_t BSTScatterTableKernel_deadbeef_39;
+extern const uint8_t BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256;
+extern const uint8_t BSTScatterTableKernel_deadbeef_NiObject_bool_256;
 extern const uint32_t NiObjectNET_ms_eCopyType;
 extern const uint8_t NiObjectNET_ms_cAppendCharacter;
 extern const float NiPoint3_UNIT_ALL;
 extern const float NiPoint3_UNIT_ALL_y;
 extern const float NiPoint3_UNIT_ALL_z;
 
-void BSTScatterTableBase_dtor_BGSGrassManager(CloneScatterTable* apTable);
+void BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(CloneScatterTable* apTable);
 
 // The thread's memory-context guard (the name is a guess): files the allocations made in its scope under one context.
 class MemoryContextScope
 {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 
     uint32_t uiPrevious;
 };
-void BSTScatterTableBase_dtor_BGSGrassManager_2(CloneScatterTable* apTable);
+void BSTScatterTableBase_dtor_NiObject_bool_256(CloneScatterTable* apTable);
 
 BSMultiIndexTriShape::BSMultiIndexTriShape(BSTriShape* apTriShape)
     : pAltIndexBuffer(0), bUseAdditionalTriList(false), fMaterialParams(0.0f, 0.0f, 0.0f, 0.0f)
@@ -291,12 +291,12 @@ BSMultiIndexTriShape::BSMultiIndexTriShape(BSTriShape* apTriShape)
     kclone.kCloneMap.uiCapacity = 0;
     kclone.kCloneMap.uiFreeCount = 0;
     kclone.kCloneMap.uiFreeIdx = 0;
-    kclone.kCloneMap.pEndOfList = &BSTScatterTableKernel_deadbeef_38;
+    kclone.kCloneMap.pEndOfList = &BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256;
     kclone.kCloneMap.pStorage = 0;
     kclone.kProcessedMap.uiCapacity = 0;
     kclone.kProcessedMap.uiFreeCount = 0;
     kclone.kProcessedMap.uiFreeIdx = 0;
-    kclone.kProcessedMap.pEndOfList = &BSTScatterTableKernel_deadbeef_39;
+    kclone.kProcessedMap.pEndOfList = &BSTScatterTableKernel_deadbeef_NiObject_bool_256;
     kclone.kProcessedMap.pStorage = 0;
     kclone.uiCopyType = NiObjectNET_ms_eCopyType;
     kclone.ucCloneBehavior = NiObjectNET_ms_cAppendCharacter;
@@ -305,7 +305,7 @@ BSMultiIndexTriShape::BSMultiIndexTriShape(BSTriShape* apTriShape)
     apTriShape->CopyMembers(this, kclone);
     spAdditionalShaderProperty = 0;
     ucType = 7;
-    BSTScatterTableBase_dtor_BGSGrassManager_2(&kclone.kProcessedMap);
-    BSTScatterTableBase_dtor_BGSGrassManager(&kclone.kCloneMap);
+    BSTScatterTableBase_dtor_NiObject_bool_256(&kclone.kProcessedMap);
+    BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(&kclone.kCloneMap);
 }
 }   // namespace ns_BSMultiIndexTriShape_ctor_BSTriShape

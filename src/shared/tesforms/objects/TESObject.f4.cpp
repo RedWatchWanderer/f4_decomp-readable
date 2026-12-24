@@ -78,13 +78,13 @@ TESBoundObject::TESBoundObject() {
 
 // @f4 0x1403252b0
 namespace ns_TESBoundObject_Clone3DMarker {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 class MemoryContextScope
 {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 
@@ -127,8 +127,8 @@ template<class K, class V, class S> struct BSTScatterTableEntry;
 template<class E> struct BSTScatterTableHeapAllocator;
 template<class K, class V, class S, class H, class A, int N> struct BSTScatterTableTraits;
 
-extern char BSTScatterTableKernel_deadbeef_38;
-extern char BSTScatterTableKernel_deadbeef_39;
+extern char BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256;
+extern char BSTScatterTableKernel_deadbeef_NiObject_bool_256;
 
 template<class Traits> class BSTScatterTableBase
 {
@@ -171,7 +171,7 @@ class NiCloningProcess
 {
 public:
     NiCloningProcess(float afScale)
-        : m_kCloneMap(&BSTScatterTableKernel_deadbeef_38), m_kProcessMap(&BSTScatterTableKernel_deadbeef_39),
+        : m_kCloneMap(&BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256), m_kProcessMap(&BSTScatterTableKernel_deadbeef_NiObject_bool_256),
           m_eCopyType(NiObjectNET_ms_eCopyType), m_cAppendChar(NiObjectNET_ms_cAppendCharacter) { m_kScale.z = afScale; m_kScale.y = afScale; m_kScale.x = afScale; }
     BSTHashMap<CloneMapTraits> m_kCloneMap;
     BSTHashMap<ProcessMapTraits> m_kProcessMap;
@@ -196,9 +196,9 @@ public:
 class NiObjectNET : public NiObject
 {
 public:
-    void NiObjectNET_SetName_NiObjectNET(const BSFixedString& arName);
-    void NiObjectNET_SetName_NiObjectNET_2(const BSFixedString& arName);
-    void SetName(const BSFixedString& arName) { NiObjectNET_SetName_NiObjectNET_2(arName); }
+    void NiObjectNET_SetName(const BSFixedString& arName);
+    void NiObjectNET_SetName_2(const BSFixedString& arName);
+    void SetName(const BSFixedString& arName) { NiObjectNET_SetName_2(arName); }
     uint8_t unk10[0xf8];
 };
 
@@ -312,7 +312,7 @@ namespace BSModelDB
     BSResource::ErrorCode Demand(const char* apName, NiPointer<NiNode>& arspModel, const DBTraits::ArgsType& arArgs);
 }
 
-extern const char string_57[8];
+extern const char str_Meshes[8];
 
 class TESObjectREFR;
 
@@ -388,7 +388,7 @@ void TESBoundObject::Clone3DMarker(TESObjectREFR*, NiPointer<NiAVObject>& arps3d
     arps3d = 0;
     NiPointer<NiNode> spmodel = 0;
     char pmessage[0x104];
-    strcpy_s(pmessage, 0x104, string_57);
+    strcpy_s(pmessage, 0x104, str_Meshes);
     strcat_s(pmessage, 0x104, apMarkerFileName);
     BSModelDB::Demand(pmessage, spmodel, BSModelDB::DBTraits::ArgsType());
     if (spmodel)
@@ -396,7 +396,7 @@ void TESBoundObject::Clone3DMarker(TESObjectREFR*, NiPointer<NiAVObject>& arps3d
         NiCloningProcess cloneData(afScale);
         NiObject* pclone = spmodel->Clone(cloneData);
         if (arMarkerName.QString())
-            static_cast<NiObjectNET*>(pclone)->NiObjectNET_SetName_NiObjectNET(arMarkerName);
+            static_cast<NiObjectNET*>(pclone)->NiObjectNET_SetName(arMarkerName);
         arps3d = pclone->IsNode();
         if (!arps3d)
         {

@@ -120,7 +120,7 @@ public:
     void OnButtonRelease(BUTTON_INDEX aeButtonIndex);
 };
 
-extern MultiActivateManager* BSTSingletonSDMBase_pinstanceS_221;
+extern MultiActivateManager* BSTSingletonSDMBase_pinstanceS_MultiActivateManager;
 
 template <class Event>
 class BSTEventSink
@@ -196,7 +196,7 @@ bool HUDRolloverModel::TryToHandleButtonEvent(const ButtonEvent* apEvent, const 
         }
         if (ButtonPressRegistered.GetValue() == rUserEvent)
         {
-            BSTSingletonSDMBase_pinstanceS_221->OnButtonRelease(aeButtonIndex);
+            BSTSingletonSDMBase_pinstanceS_MultiActivateManager->OnButtonRelease(aeButtonIndex);
         }
         ButtonPressRegistered.Reset();
     } while (false);
@@ -206,7 +206,7 @@ bool HUDRolloverModel::TryToHandleButtonEvent(const ButtonEvent* apEvent, const 
 }   // namespace ns_HUDRolloverModel_TryToHandleButtonEvent
 
 // @f4 0x140aba4b0
-namespace ns_lambda_235c8588_operator_call {
+namespace ns_HUDRolloverModel_lambda_235c8588_operator_call {
 extern void* pPlayer_2;
 
 void* BSTCachedCalculation_lambda_d824e8ea_operator_call(void* arg);
@@ -223,7 +223,7 @@ struct Holder {
     Cache* cache;
 };
 
-bool lambda_235c8588_operator_call(Holder* holder)
+bool HUDRolloverModel_lambda_235c8588_operator_call(Holder* holder)
 {
     Cache* cache = holder->cache;
     if (!cache->valid)
@@ -237,4 +237,4 @@ bool lambda_235c8588_operator_call(Holder* holder)
     }
     return 0.0f == cache->value;
 }
-}   // namespace ns_lambda_235c8588_operator_call
+}   // namespace ns_HUDRolloverModel_lambda_235c8588_operator_call

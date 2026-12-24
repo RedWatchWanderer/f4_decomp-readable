@@ -13,17 +13,17 @@
 
 // @f4 0x141b10450
 namespace ns_BSCRC32_GetCRCTable {
-extern void* uiCRCTable_BSCRC32[];
+extern void* uiCRCTable[];
 
 void BSCRC32_GetCRCTable(void** apObject)
 {
-	*apObject = uiCRCTable_BSCRC32;
+	*apObject = uiCRCTable;
 }
 }   // namespace ns_BSCRC32_GetCRCTable
 
 // @f4 0x141b10470
-namespace ns_BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int {
-extern "C" const unsigned int uiCRCTable_BSCRC32[256];
+namespace ns_BSCRC32_GenerateCRC_char_ForceCaseMode {
+extern "C" const unsigned int uiCRCTable[256];
 
 // src: PC_PDB_2019 0x141b10470
 namespace BSCRC32
@@ -51,7 +51,7 @@ unsigned int GenerateCRC(unsigned int& aiCRC, const char* __restrict apString, F
                 ++apString;
                 int ch = tolower(c);
                 ++len;
-                crc = uiCRCTable_BSCRC32[(ch ^ crc) & 0xff] ^ (crc >> 8);
+                crc = uiCRCTable[(ch ^ crc) & 0xff] ^ (crc >> 8);
             }
             break;
         case FORCE_CASE_UPPER:
@@ -60,7 +60,7 @@ unsigned int GenerateCRC(unsigned int& aiCRC, const char* __restrict apString, F
                 ++apString;
                 int ch = toupper(c);
                 ++len;
-                crc = uiCRCTable_BSCRC32[(ch ^ crc) & 0xff] ^ (crc >> 8);
+                crc = uiCRCTable[(ch ^ crc) & 0xff] ^ (crc >> 8);
             }
             break;
         default:
@@ -68,7 +68,7 @@ unsigned int GenerateCRC(unsigned int& aiCRC, const char* __restrict apString, F
             {
                 ++apString;
                 ++len;
-                crc = uiCRCTable_BSCRC32[(c ^ crc) & 0xff] ^ (crc >> 8);
+                crc = uiCRCTable[(c ^ crc) & 0xff] ^ (crc >> 8);
             }
             break;
         }
@@ -78,11 +78,11 @@ unsigned int GenerateCRC(unsigned int& aiCRC, const char* __restrict apString, F
     return len;
 }
 }
-}   // namespace ns_BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int
+}   // namespace ns_BSCRC32_GenerateCRC_char_ForceCaseMode
 
 // @f4 0x141b10580
-namespace ns_BSCRC32_GenerateCRC_u_int_char_u_int64_BSCRC32_ForceCaseMode_u_int {
-extern "C" unsigned int uiCRCTable_BSCRC32[256];   // uiCRCTable
+namespace ns_BSCRC32_GenerateCRC_char_uint64_ForceCaseMode {
+extern "C" unsigned int uiCRCTable[256];   // uiCRCTable
 
 namespace BSCRC32 {
 enum ForceCaseMode {
@@ -109,7 +109,7 @@ unsigned int GenerateCRC(unsigned int& aiCRC, const char* __restrict apString, u
                 break;
             c = tolower(c);
             ++uiCount;
-            uiCRC = uiCRCTable_BSCRC32[(c ^ uiCRC) & 0xFF] ^ (uiCRC >> 8);
+            uiCRC = uiCRCTable[(c ^ uiCRC) & 0xFF] ^ (uiCRC >> 8);
         }
         break;
     case kForceCaseUpper:
@@ -120,7 +120,7 @@ unsigned int GenerateCRC(unsigned int& aiCRC, const char* __restrict apString, u
                 break;
             c = toupper(c);
             ++uiCount;
-            uiCRC = uiCRCTable_BSCRC32[(c ^ uiCRC) & 0xFF] ^ (uiCRC >> 8);
+            uiCRC = uiCRCTable[(c ^ uiCRC) & 0xFF] ^ (uiCRC >> 8);
         }
         break;
     default:
@@ -130,7 +130,7 @@ unsigned int GenerateCRC(unsigned int& aiCRC, const char* __restrict apString, u
             if (!c)
                 break;
             ++uiCount;
-            uiCRC = uiCRCTable_BSCRC32[(c ^ uiCRC) & 0xFF] ^ (uiCRC >> 8);
+            uiCRC = uiCRCTable[(c ^ uiCRC) & 0xFF] ^ (uiCRC >> 8);
         }
         break;
     }
@@ -138,11 +138,11 @@ unsigned int GenerateCRC(unsigned int& aiCRC, const char* __restrict apString, u
     return uiCount;
 }
 }  // namespace BSCRC32
-}   // namespace ns_BSCRC32_GenerateCRC_u_int_char_u_int64_BSCRC32_ForceCaseMode_u_int
+}   // namespace ns_BSCRC32_GenerateCRC_char_uint64_ForceCaseMode
 
 // @f4 0x141b106b0
-namespace ns_BSCRC32_GenerateCRC_u_int_char_u_int64_char_u_int {
-extern unsigned int uiCRCTable_BSCRC32[];
+namespace ns_BSCRC32_GenerateCRC_char_uint64 {
+extern unsigned int uiCRCTable[];
 namespace BSCRC32 {
     unsigned int GenerateCRC(unsigned int&,const char*,uint64_t,const char*,unsigned int);
 }
@@ -160,17 +160,17 @@ unsigned int BSCRC32::GenerateCRC(unsigned int& crc,const char* text,uint64_t le
             size_t tableIndex=mapped;
             tableIndex^=currentCRC;
             ++count;
-            currentCRC=uiCRCTable_BSCRC32[tableIndex & 0xff]^shifted;
+            currentCRC=uiCRCTable[tableIndex & 0xff]^shifted;
         } while(length);
     }
     crc=currentCRC;
     return count;
 }
-}   // namespace ns_BSCRC32_GenerateCRC_u_int_char_u_int64_char_u_int
+}   // namespace ns_BSCRC32_GenerateCRC_char_uint64
 
 // @f4 0x141b10740
-namespace ns_BSCRC32_GenerateCRC_u_int_void_u_int_u_int {
-extern const unsigned int uiCRCTable_BSCRC32[256];   // uiCRCTable
+namespace ns_BSCRC32_GenerateCRC {
+extern const unsigned int uiCRCTable[256];   // uiCRCTable
 
 // src: PC_PDB_2019
 class BSCRC32 {
@@ -185,32 +185,32 @@ void BSCRC32::GenerateCRC(unsigned int& aiCRC, const void* apData, unsigned int 
     unsigned int crc = aInitialValue;
     while (aiByteCount--) {
         char byte = *data++;
-        crc = uiCRCTable_BSCRC32[(crc ^ byte) & 0xff] ^ (crc >> 8);
+        crc = uiCRCTable[(crc ^ byte) & 0xff] ^ (crc >> 8);
     }
     aiCRC = crc;
 }
-}   // namespace ns_BSCRC32_GenerateCRC_u_int_void_u_int_u_int
+}   // namespace ns_BSCRC32_GenerateCRC
 
 // @f4 0x141b107a0
-namespace ns_BSCRC32_GenerateCRC_u_int_u_int_u_int {
+namespace ns_BSCRC32_GenerateCRC_2 {
 // src: PC_PDB_2019 0x141b107a0
 
-extern "C" extern const uint32_t uiCRCTable_BSCRC32[];
+extern "C" extern const uint32_t uiCRCTable[];
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t& out, uint32_t val, uint32_t seed) {
+void BSCRC32_GenerateCRC_2(uint32_t& out, uint32_t val, uint32_t seed) {
     uint32_t c = seed;
     for (int i = 0; i < 4; ++i) {
-        c = uiCRCTable_BSCRC32[(c ^ val) & 0xff] ^ (c >> 8);
+        c = uiCRCTable[(c ^ val) & 0xff] ^ (c >> 8);
         val >>= 8;
     }
     out = c;
 }
-}   // namespace ns_BSCRC32_GenerateCRC_u_int_u_int_u_int
+}   // namespace ns_BSCRC32_GenerateCRC_2
 
 // @f4 0x141b10830
-namespace ns_BSCRC32_GenerateCRC_u_int_u_int64_u_int {
+namespace ns_BSCRC32_GenerateCRC_uint64 {
 namespace BSCRC32 {
-extern const uint32_t uiCRCTable_BSCRC32[256];   // uiCRCTable
+extern const uint32_t uiCRCTable[256];   // uiCRCTable
 void GenerateCRC(unsigned int& aiCRC, unsigned __int64 auiData, unsigned int aInitialValue);
 }
 
@@ -220,10 +220,10 @@ void BSCRC32::GenerateCRC(unsigned int& aiCRC, unsigned __int64 auiData, unsigne
 {
     uint64_t crc = aInitialValue;
     for (int i = 0; i < 7; ++i) {
-        crc = uiCRCTable_BSCRC32[(crc ^ auiData) & 0xff] ^ (crc >> 8);
+        crc = uiCRCTable[(crc ^ auiData) & 0xff] ^ (crc >> 8);
         auiData >>= 8;
     }
     uint32_t index = static_cast<uint32_t>((crc ^ auiData) & 0xff);
-    aiCRC = uiCRCTable_BSCRC32[index] ^ static_cast<uint32_t>(crc >> 8);
+    aiCRC = uiCRCTable[index] ^ static_cast<uint32_t>(crc >> 8);
 }
-}   // namespace ns_BSCRC32_GenerateCRC_u_int_u_int64_u_int
+}   // namespace ns_BSCRC32_GenerateCRC_uint64

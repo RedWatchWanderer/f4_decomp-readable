@@ -17,7 +17,7 @@ namespace ns_BSDistTriggerModifier_modify {
 
 extern "C" unsigned long hkMonitorStream_m_instance;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-extern "C" char string_92[];
+extern "C" char str_Et[];
 
 class hkbEventPayload;
 class hkbNode;
@@ -214,7 +214,7 @@ void BSDistTriggerModifier::modify(const hkbContext& context, hkbGeneratorOutput
         if (stream.memoryAvailable())
         {
             hkMonitorStreamLocal::TimerCommand* h = reinterpret_cast<hkMonitorStreamLocal::TimerCommand*>(stream.getEnd());
-            h->m_commandAndMonitor = string_92;
+            h->m_commandAndMonitor = str_Et;
             h->setTime();
             stream.setEnd(reinterpret_cast<char*>(h + 1));
         }

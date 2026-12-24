@@ -142,7 +142,7 @@ const hknpCsJacRange* hknpConstraintSolver_solveJacobians(hknpConstraintSolver* 
 }   // namespace ns_hknpConstraintSolver_solveJacobians
 
 // @f4 0x141764c90
-namespace ns_hknpConstraintSolver_iterateAllocateTemps_void_void_void_hknpCsJacRange_hknpCsUint8Writer {
+namespace ns_hknpConstraintSolver_iterateAllocateTemps {
 struct Node
 {
     uint64_t unk00;
@@ -154,7 +154,7 @@ struct Node
 
 typedef void (*Callback)(Node* node, void* arg);
 
-Node* hknpConstraintSolver_iterateAllocateTemps_void_void_void_hknpCsJacRange_hknpCsUint8Writer(Callback callback, Node* node, void* arg)
+Node* hknpConstraintSolver_iterateAllocateTemps(Callback callback, Node* node, void* arg)
 {
     uint8_t key = node->key;
 
@@ -170,13 +170,13 @@ Node* hknpConstraintSolver_iterateAllocateTemps_void_void_void_hknpCsJacRange_hk
 
     return node;
 }
-}   // namespace ns_hknpConstraintSolver_iterateAllocateTemps_void_void_void_hknpCsJacRange_hknpCsUint8Writer
+}   // namespace ns_hknpConstraintSolver_iterateAllocateTemps
 
 // @f4 0x141764cf0
-namespace ns_hknpConstraintSolver_iterateSolveJacobians_hknpConstraintSolver {
+namespace ns_hknpConstraintSolver_iterateSolveJacobians {
 typedef uint64_t vfunc_t(...);
 
-uint8_t * hknpConstraintSolver_iterateSolveJacobians_hknpConstraintSolver(vfunc_t *a1,uint8_t *a2,uint8_t *a3, uint8_t *a4,uint8_t *a5,uint8_t *a6, uint8_t *a7,uint8_t *a8,uint8_t *a9)
+uint8_t * hknpConstraintSolver_iterateSolveJacobians(vfunc_t *a1,uint8_t *a2,uint8_t *a3, uint8_t *a4,uint8_t *a5,uint8_t *a6, uint8_t *a7,uint8_t *a8,uint8_t *a9)
 {
     uint8_t v1;
 
@@ -189,4 +189,4 @@ uint8_t * hknpConstraintSolver_iterateSolveJacobians_hknpConstraintSolver(vfunc_
     } while ((a5 != (uint8_t *)0x0) && (a5[0x20] == v1));
     return a5;
 }
-}   // namespace ns_hknpConstraintSolver_iterateSolveJacobians_hknpConstraintSolver
+}   // namespace ns_hknpConstraintSolver_iterateSolveJacobians

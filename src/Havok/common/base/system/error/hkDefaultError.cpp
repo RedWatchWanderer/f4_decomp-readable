@@ -91,18 +91,18 @@ struct Object
 };
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
-void hkMapBase_insert_hkMemoryAllocator_u_int64_u_int64(void*, void*, __int64, int);
-void hkMapBase_remove_u_int64(void*, void*, __int64);
+void hkMapBase_insert_uint64(void*, void*, __int64, int);
+void hkMapBase_remove_uint64_hkMapOperations(void*, void*, __int64);
 
 void hkDefaultError_setEnabled(Object* apArg1, int apArg2, unsigned char apArg3)
 {
     __int64 tmp;
     if (apArg3 != 0)
     {
-        hkMapBase_remove_u_int64(&apArg1->m10, &tmp, (__int64)apArg2);
+        hkMapBase_remove_uint64_hkMapOperations(&apArg1->m10, &tmp, (__int64)apArg2);
         return;
     }
-    hkMapBase_insert_hkMemoryAllocator_u_int64_u_int64(&apArg1->m10, hkContainerHeapAllocator_s_alloc, (__int64)apArg2, 1);
+    hkMapBase_insert_uint64(&apArg1->m10, hkContainerHeapAllocator_s_alloc, (__int64)apArg2, 1);
 }
 }   // namespace ns_hkDefaultError_setEnabled
 
@@ -112,7 +112,7 @@ struct hkBool {
     unsigned char value;
 };
 
-extern "C" int hkMapBase_getWithDefault_u_int64_u_int64(void* map, __int64 key, int flags);
+extern "C" int hkMapBase_getWithDefault_uint64(void* map, __int64 key, int flags);
 
 // src: PC_PDB_2019 0x141997280
 class hkDefaultError {
@@ -127,7 +127,7 @@ private:
 hkBool hkDefaultError::isEnabled(int id)
 {
     hkBool result;
-    result.value = hkMapBase_getWithDefault_u_int64_u_int64(&m_disabledAssertIds, id, 0) == 0;
+    result.value = hkMapBase_getWithDefault_uint64(&m_disabledAssertIds, id, 0) == 0;
     return result;
 }
 }   // namespace ns_hkDefaultError_isEnabled
@@ -144,12 +144,12 @@ struct Object
     int m40; // +0x40
 };
 
-void hkMapBase_clear_hkMap(void*);
+void hkMapBase_clear_uint64(void*);
 
 void hkDefaultError_enableAll(Object* apArg1)
 {
     apArg1->m40 = 0;
-    hkMapBase_clear_hkMap(&apArg1->m10);
+    hkMapBase_clear_uint64(&apArg1->m10);
 }
 }   // namespace ns_hkDefaultError_enableAll
 
@@ -355,8 +355,8 @@ struct Object2
 
 extern unsigned char hkBaseObject_vftable[];
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
-void hkMapBase_dtor_hkMap(void*);
-void hkMapBase_clearAndDeallocate_hkMap(void*, void*);
+void hkMapBase_dtor_uint64(void*);
+void hkMapBase_clearAndDeallocate_uint64(void*, void*);
 
 void* hkDefaultError_dtor(Object* apArg1)
 {
@@ -368,8 +368,8 @@ void* hkDefaultError_dtor(Object* apArg1)
     }
     apArg1->m20 = 0;
     apArg1->m2c = 0x80000000;
-    hkMapBase_clearAndDeallocate_hkMap(&apArg1->m10, &hkContainerHeapAllocator_s_alloc);
-    hkMapBase_dtor_hkMap(&apArg1->m10);
+    hkMapBase_clearAndDeallocate_uint64(&apArg1->m10, &hkContainerHeapAllocator_s_alloc);
+    hkMapBase_dtor_uint64(&apArg1->m10);
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }

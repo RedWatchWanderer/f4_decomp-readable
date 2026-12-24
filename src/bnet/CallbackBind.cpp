@@ -20,35 +20,35 @@
 #include <xutility>
 
 // @f4 0x142616b30
-namespace ns_bnet_CallbackBind_dtor {
+namespace ns_bnet_CallbackBind_dtor_bnet_std_ChunkedUploadFlow {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
     extern char bnet_BaseCallback_vftable[];
 }
 
-void bnet_CallbackBind_dtor(void* self)
+void bnet_CallbackBind_dtor_bnet_std_ChunkedUploadFlow(void* self)
 {
     *(void**)self = bnet_BaseCallback_vftable;
 }
-}   // namespace ns_bnet_CallbackBind_dtor
+}   // namespace ns_bnet_CallbackBind_dtor_bnet_std_ChunkedUploadFlow
 
 // @f4 0x142616b40
-namespace ns_bnet_CallbackBind_dtor_2 {
+namespace ns_bnet_CallbackBind_dtor_uint64 {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
     extern char bnet_BaseCallback_vftable[];
 }
 
-void bnet_CallbackBind_dtor_2(void* self)
+void bnet_CallbackBind_dtor_uint64(void* self)
 {
     *(void**)self = bnet_BaseCallback_vftable;
 }
-}   // namespace ns_bnet_CallbackBind_dtor_2
+}   // namespace ns_bnet_CallbackBind_dtor_uint64
 
 // @f4 0x1426170f0
-namespace ns_bnet_CallbackBind_Call {
+namespace ns_bnet_CallbackBind_Call_bnet_std_ChunkedUploadFlow {
 typedef void (*Callback)(uint8_t*, uint64_t, uint8_t*, uint64_t, uint8_t*);
 
 struct Object
@@ -66,7 +66,7 @@ struct Object
     int32_t index458;
 };
 
-void bnet_CallbackBind_Call(Object* object)
+void bnet_CallbackBind_Call_bnet_std_ChunkedUploadFlow(Object* object)
 {
     object->callback450(
         object->base448 + object->index458,
@@ -75,11 +75,11 @@ void bnet_CallbackBind_Call(Object* object)
         object->unknown018,
         &object->unknown020);
 }
-}   // namespace ns_bnet_CallbackBind_Call
+}   // namespace ns_bnet_CallbackBind_Call_bnet_std_ChunkedUploadFlow
 
 // @f4 0x142617130
-namespace ns_bnet_CallbackBind_Call_2 {
-struct bnet_CallbackBind_Call_2_Struct {
+namespace ns_bnet_CallbackBind_Call_uint64 {
+struct bnet_CallbackBind_Call_uint64_Struct {
     uint64_t unk00;
     uint64_t unk08;
     uint8_t unk10;
@@ -92,9 +92,9 @@ struct bnet_CallbackBind_Call_2_Struct {
     int32_t unk460;
 };
 
-extern "C" void bnet_CallbackBind_Call_2(bnet_CallbackBind_Call_2_Struct* self)
+extern "C" void bnet_CallbackBind_Call_uint64(bnet_CallbackBind_Call_uint64_Struct* self)
 {
-    bnet_CallbackBind_Call_2_Struct* r10 = self;
+    bnet_CallbackBind_Call_uint64_Struct* r10 = self;
     if (self->unk10 == 0) {
         self->unk18 = 0;
     }
@@ -108,10 +108,10 @@ extern "C" void bnet_CallbackBind_Call_2(bnet_CallbackBind_Call_2_Struct* self)
     Func func = reinterpret_cast<Func>(r10->unk458);
     func(rcx, rdx, r8, r9, rax);
 }
-}   // namespace ns_bnet_CallbackBind_Call_2
+}   // namespace ns_bnet_CallbackBind_Call_uint64
 
 // @f4 0x142617340
-namespace ns_bnet_CallbackBind_Clone {
+namespace ns_bnet_CallbackBind_Clone_bnet_std_ChunkedUploadFlow {
 class CallbackBind_142617340;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
@@ -138,8 +138,8 @@ public:
     void (*m_deleter)(CallbackBind_142617340*);
 };
 
-CallbackBind_142617340Ptr bnet_CallbackFactory_Create_27(const CallbackBind_142617340& source);
-bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor bnet_impl_UniquePtrFactory_StaticCast_14(CallbackBind_142617340Ptr&& source);
+CallbackBind_142617340Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std(const CallbackBind_142617340& source);
+bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor bnet_impl_UniquePtrFactory_StaticCast_bnet_std_ChunkedUploadFlow(CallbackBind_142617340Ptr&& source);
 
 // bnet::CallbackBind, the instance whose Clone is at 0x142617340.
 class CallbackBind_142617340
@@ -151,12 +151,12 @@ public:
 // src: PDB 1.10.155 0x142617340
 bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor CallbackBind_142617340::Clone() const
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_14(bnet_CallbackFactory_Create_27(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_bnet_std_ChunkedUploadFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std(*this));
 }
-}   // namespace ns_bnet_CallbackBind_Clone
+}   // namespace ns_bnet_CallbackBind_Clone_bnet_std_ChunkedUploadFlow
 
 // @f4 0x1426173a0
-namespace ns_bnet_CallbackBind_Clone_2 {
+namespace ns_bnet_CallbackBind_Clone_uint64 {
 class CallbackBind_1426173a0;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
@@ -183,8 +183,8 @@ public:
     void (*m_deleter)(CallbackBind_1426173a0*);
 };
 
-CallbackBind_1426173a0Ptr bnet_CallbackFactory_Create_29(const CallbackBind_1426173a0& source);
-bnet_UniquePtr_bnet_Callback_unsigned_int64_bnet_HttpResponseInfo_dtor bnet_impl_UniquePtrFactory_StaticCast_15(CallbackBind_1426173a0Ptr&& source);
+CallbackBind_1426173a0Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_uint64(const CallbackBind_1426173a0& source);
+bnet_UniquePtr_bnet_Callback_unsigned_int64_bnet_HttpResponseInfo_dtor bnet_impl_UniquePtrFactory_StaticCast_uint64_ChunkedUploadFlow(CallbackBind_1426173a0Ptr&& source);
 
 // bnet::CallbackBind, the instance whose Clone is at 0x1426173a0.
 class CallbackBind_1426173a0
@@ -196,12 +196,12 @@ public:
 // src: PDB 1.10.155 0x1426173a0
 bnet_UniquePtr_bnet_Callback_unsigned_int64_bnet_HttpResponseInfo_dtor CallbackBind_1426173a0::Clone() const
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_15(bnet_CallbackFactory_Create_29(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_uint64_ChunkedUploadFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_uint64(*this));
 }
-}   // namespace ns_bnet_CallbackBind_Clone_2
+}   // namespace ns_bnet_CallbackBind_Clone_uint64
 
 // @f4 0x142617b00
-namespace ns_bnet_CallbackBind_MakePtr {
+namespace ns_bnet_CallbackBind_MakePtr_bnet_std_ChunkedUploadFlow {
 namespace BSPlatform { class BSCreationClubManager; }
 namespace bnet_std { struct void_t {}; }
 namespace bnet {
@@ -390,18 +390,18 @@ public:
 typedef bnet::Callback<bnet_std::void_t, bnet::HttpResponseInfo> LegalCallback;
 typedef bnet::CallbackBind<LegalCallback, BSPlatform::BSCreationClubManager> LegalCallbackBind;
 
-bnet::UniquePtr<LegalCallbackBind> bnet_CallbackFactory_Create_28(LegalCallbackBind&& arBind);              // CallbackFactory::Create<...>
-bnet::UniquePtr<LegalCallback> bnet_impl_UniquePtrFactory_StaticCast_14(bnet::UniquePtr<LegalCallbackBind>&& arPtr);   // UniquePtrFactory::StaticCast<...>
+bnet::UniquePtr<LegalCallbackBind> bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_2(LegalCallbackBind&& arBind);              // CallbackFactory::Create<...>
+bnet::UniquePtr<LegalCallback> bnet_impl_UniquePtrFactory_StaticCast_bnet_std_ChunkedUploadFlow(bnet::UniquePtr<LegalCallbackBind>&& arPtr);   // UniquePtrFactory::StaticCast<...>
 
 // unnamed CallbackBind<...>::MakePtr instantiation (same shape as 0x1425d6380)
 template <>
 bnet::UniquePtr<LegalCallback> LegalCallbackBind::bnet_CallbackBind_MakePtr() {
-    return bnet_impl_UniquePtrFactory_StaticCast_14(bnet_CallbackFactory_Create_28(std::move(*this)));
+    return bnet_impl_UniquePtrFactory_StaticCast_bnet_std_ChunkedUploadFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_2(std::move(*this)));
 }
-}   // namespace ns_bnet_CallbackBind_MakePtr
+}   // namespace ns_bnet_CallbackBind_MakePtr_bnet_std_ChunkedUploadFlow
 
 // @f4 0x142617b60
-namespace ns_bnet_CallbackBind_MakePtr_2 {
+namespace ns_bnet_CallbackBind_MakePtr_uint64 {
 class CallbackBind_142617b60;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
@@ -428,8 +428,8 @@ public:
     void (*m_deleter)(CallbackBind_142617b60*);
 };
 
-CallbackBind_142617b60Ptr bnet_CallbackFactory_Create_30(CallbackBind_142617b60& source);
-bnet_UniquePtr_bnet_Callback_unsigned_int64_bnet_HttpResponseInfo_dtor bnet_impl_UniquePtrFactory_StaticCast_15(CallbackBind_142617b60Ptr&& source);
+CallbackBind_142617b60Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_uint64_2(CallbackBind_142617b60& source);
+bnet_UniquePtr_bnet_Callback_unsigned_int64_bnet_HttpResponseInfo_dtor bnet_impl_UniquePtrFactory_StaticCast_uint64_ChunkedUploadFlow(CallbackBind_142617b60Ptr&& source);
 
 // bnet::CallbackBind, the instance whose MakePtr is at 0x142617b60.
 class CallbackBind_142617b60
@@ -441,26 +441,26 @@ public:
 // src: PDB 1.10.155 0x142617b60
 bnet_UniquePtr_bnet_Callback_unsigned_int64_bnet_HttpResponseInfo_dtor CallbackBind_142617b60::MakePtr()
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_15(bnet_CallbackFactory_Create_30(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_uint64_ChunkedUploadFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_uint64_2(*this));
 }
-}   // namespace ns_bnet_CallbackBind_MakePtr_2
+}   // namespace ns_bnet_CallbackBind_MakePtr_uint64
 
 // @f4 0x14261b610
-namespace ns_bnet_CallbackBind_dtor_3 {
+namespace ns_bnet_CallbackBind_dtor_bnet_std_DownloadFlow {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
     extern char bnet_BaseCallback_vftable[];
 }
 
-void bnet_CallbackBind_dtor_3(void* self)
+void bnet_CallbackBind_dtor_DownloadFlow(void* self)
 {
     *(void**)self = bnet_BaseCallback_vftable;
 }
-}   // namespace ns_bnet_CallbackBind_dtor_3
+}   // namespace ns_bnet_CallbackBind_dtor_bnet_std_DownloadFlow
 
 // @f4 0x14261b620
-namespace ns_bnet_CallbackBind_dtor_4 {
+namespace ns_bnet_CallbackBind_dtor_CdpFileInfoResult {
 struct CallbackBase {
     char unk08[0x10];
     void* m_ctx;
@@ -480,10 +480,10 @@ Callback::~Callback() {
     }
     m_ctx = 0;
 }
-}   // namespace ns_bnet_CallbackBind_dtor_4
+}   // namespace ns_bnet_CallbackBind_dtor_CdpFileInfoResult
 
 // @f4 0x14261b670
-namespace ns_bnet_CallbackBind_dtor_5 {
+namespace ns_bnet_CallbackBind_dtor_CdpKeyResult {
 struct CallbackBase {
     char unk08[0x10];
     void* m_ctx;
@@ -503,10 +503,10 @@ Callback::~Callback() {
     }
     m_ctx = 0;
 }
-}   // namespace ns_bnet_CallbackBind_dtor_5
+}   // namespace ns_bnet_CallbackBind_dtor_CdpKeyResult
 
 // @f4 0x14261b6c0
-namespace ns_bnet_CallbackBind_dtor_6 {
+namespace ns_bnet_CallbackBind_dtor_FileChunk_DownloadFlow {
 struct CallbackBase {
     char unk08[0x10];
     void* m_ctx;
@@ -526,10 +526,10 @@ Callback::~Callback() {
     }
     m_ctx = 0;
 }
-}   // namespace ns_bnet_CallbackBind_dtor_6
+}   // namespace ns_bnet_CallbackBind_dtor_FileChunk_DownloadFlow
 
 // @f4 0x14261c370
-namespace ns_bnet_CallbackBind_Call_3 {
+namespace ns_bnet_CallbackBind_Call_bnet_std_DownloadFlow {
 typedef void (*Callback)(uint8_t*, uint64_t, uint8_t*, uint64_t, uint8_t*);
 
 struct Object
@@ -547,7 +547,7 @@ struct Object
     int32_t index458;
 };
 
-void bnet_CallbackBind_Call_3(Object* object)
+void bnet_CallbackBind_Call_DownloadFlow(Object* object)
 {
     object->callback450(
         object->base448 + object->index458,
@@ -556,10 +556,10 @@ void bnet_CallbackBind_Call_3(Object* object)
         object->unknown018,
         &object->unknown020);
 }
-}   // namespace ns_bnet_CallbackBind_Call_3
+}   // namespace ns_bnet_CallbackBind_Call_bnet_std_DownloadFlow
 
 // @f4 0x14261c3b0
-namespace ns_bnet_CallbackBind_Call_4 {
+namespace ns_bnet_CallbackBind_Call_CdpFileInfoResult {
 // src: PDB 1.10.155
 
 struct UniquePtr {
@@ -619,10 +619,10 @@ void CallbackBind::Call()
     }
     (obj->*fn)(arg0, up, a2, arg3);
 }
-}   // namespace ns_bnet_CallbackBind_Call_4
+}   // namespace ns_bnet_CallbackBind_Call_CdpFileInfoResult
 
 // @f4 0x14261c440
-namespace ns_bnet_CallbackBind_Call_5 {
+namespace ns_bnet_CallbackBind_Call_CdpKeyResult {
 // src: PDB 1.10.155
 
 struct UniquePtr {
@@ -682,10 +682,10 @@ void CallbackBind::Call()
     }
     (obj->*fn)(arg0, up, a2, arg3);
 }
-}   // namespace ns_bnet_CallbackBind_Call_5
+}   // namespace ns_bnet_CallbackBind_Call_CdpKeyResult
 
 // @f4 0x14261c4d0
-namespace ns_bnet_CallbackBind_Call_6 {
+namespace ns_bnet_CallbackBind_Call_FileChunk_DownloadFlow {
 // src: PDB 1.10.155
 
 struct UniquePtr {
@@ -745,11 +745,11 @@ void CallbackBind::Call()
     }
     (obj->*fn)(arg0, up, a2, arg3);
 }
-}   // namespace ns_bnet_CallbackBind_Call_6
+}   // namespace ns_bnet_CallbackBind_Call_FileChunk_DownloadFlow
 
 // @f4 0x14261c600
-namespace ns_bnet_CallbackBind_Clone_3 {
-class CallbackBind_14261c600;
+namespace ns_bnet_CallbackBind_Clone_bnet_std_DownloadFlow {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
 class bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor
@@ -771,36 +771,36 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_14261c600* m_ptr;
-    void (*m_deleter)(CallbackBind_14261c600*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_31(const CallbackBind_14261c600& source);
-bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor bnet_impl_UniquePtrFactory_StaticCast_17(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_3(const LocalCallbackBind& source);
+bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor bnet_impl_UniquePtrFactory_StaticCast_bnet_std_DownloadFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose Clone is at 0x14261c600.
-class CallbackBind_14261c600
+class LocalCallbackBind
 {
 public:
     virtual bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor Clone() const;
 };
 
 // src: PDB 1.10.155 0x14261c600
-bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor CallbackBind_14261c600::Clone() const
+bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor LocalCallbackBind::Clone() const
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_17(bnet_CallbackFactory_Create_31(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_bnet_std_DownloadFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_3(*this));
 }
-}   // namespace ns_bnet_CallbackBind_Clone_3
+}   // namespace ns_bnet_CallbackBind_Clone_bnet_std_DownloadFlow
 
 // @f4 0x14261c660
-namespace ns_bnet_CallbackBind_Clone_4 {
-class CallbackBind_14261c660;
+namespace ns_bnet_CallbackBind_Clone_CdpFileInfoResult {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_17
+class bnet_UniquePtr_dtor_CdpFileInfoResult_HttpResponseInfo
 {
 public:
-    ~bnet_UniquePtr_dtor_17();
+    ~bnet_UniquePtr_dtor_CdpFileInfoResult_HttpResponseInfo();
 
     void* m_ptr;
     void (*m_deleter)(void*);
@@ -816,36 +816,36 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_14261c660* m_ptr;
-    void (*m_deleter)(CallbackBind_14261c660*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_33(const CallbackBind_14261c660& source);
-bnet_UniquePtr_dtor_17 bnet_impl_UniquePtrFactory_StaticCast_18(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr(const LocalCallbackBind& source);
+bnet_UniquePtr_dtor_CdpFileInfoResult_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_CdpFileInfoResult_DownloadFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose Clone is at 0x14261c660.
-class CallbackBind_14261c660
+class LocalCallbackBind
 {
 public:
-    virtual bnet_UniquePtr_dtor_17 Clone() const;
+    virtual bnet_UniquePtr_dtor_CdpFileInfoResult_HttpResponseInfo Clone() const;
 };
 
 // src: PDB 1.10.155 0x14261c660
-bnet_UniquePtr_dtor_17 CallbackBind_14261c660::Clone() const
+bnet_UniquePtr_dtor_CdpFileInfoResult_HttpResponseInfo LocalCallbackBind::Clone() const
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_18(bnet_CallbackFactory_Create_33(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_CdpFileInfoResult_DownloadFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr(*this));
 }
-}   // namespace ns_bnet_CallbackBind_Clone_4
+}   // namespace ns_bnet_CallbackBind_Clone_CdpFileInfoResult
 
 // @f4 0x14261c6c0
-namespace ns_bnet_CallbackBind_Clone_5 {
-class CallbackBind_14261c6c0;
+namespace ns_bnet_CallbackBind_Clone_CdpKeyResult {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_18
+class bnet_UniquePtr_dtor_CdpKeyResult_HttpResponseInfo
 {
 public:
-    ~bnet_UniquePtr_dtor_18();
+    ~bnet_UniquePtr_dtor_CdpKeyResult_HttpResponseInfo();
 
     void* m_ptr;
     void (*m_deleter)(void*);
@@ -861,36 +861,36 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_14261c6c0* m_ptr;
-    void (*m_deleter)(CallbackBind_14261c6c0*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_35(const CallbackBind_14261c6c0& source);
-bnet_UniquePtr_dtor_18 bnet_impl_UniquePtrFactory_StaticCast_19(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_3(const LocalCallbackBind& source);
+bnet_UniquePtr_dtor_CdpKeyResult_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_CdpKeyResult_DownloadFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose Clone is at 0x14261c6c0.
-class CallbackBind_14261c6c0
+class LocalCallbackBind
 {
 public:
-    virtual bnet_UniquePtr_dtor_18 Clone() const;
+    virtual bnet_UniquePtr_dtor_CdpKeyResult_HttpResponseInfo Clone() const;
 };
 
 // src: PDB 1.10.155 0x14261c6c0
-bnet_UniquePtr_dtor_18 CallbackBind_14261c6c0::Clone() const
+bnet_UniquePtr_dtor_CdpKeyResult_HttpResponseInfo LocalCallbackBind::Clone() const
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_19(bnet_CallbackFactory_Create_35(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_CdpKeyResult_DownloadFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_3(*this));
 }
-}   // namespace ns_bnet_CallbackBind_Clone_5
+}   // namespace ns_bnet_CallbackBind_Clone_CdpKeyResult
 
 // @f4 0x14261c720
-namespace ns_bnet_CallbackBind_Clone_6 {
-class CallbackBind_14261c720;
+namespace ns_bnet_CallbackBind_Clone_FileChunk_DownloadFlow {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_BSModsManager_4
+class bnet_UniquePtr_dtor_FileChunk_HttpResponseInfo
 {
 public:
-    ~bnet_UniquePtr_dtor_BSModsManager_4();
+    ~bnet_UniquePtr_dtor_FileChunk_HttpResponseInfo();
 
     void* m_ptr;
     void (*m_deleter)(void*);
@@ -906,30 +906,30 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_14261c720* m_ptr;
-    void (*m_deleter)(CallbackBind_14261c720*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_37(const CallbackBind_14261c720& source);
-bnet_UniquePtr_dtor_BSModsManager_4 bnet_impl_UniquePtrFactory_StaticCast_20(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_5(const LocalCallbackBind& source);
+bnet_UniquePtr_dtor_FileChunk_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_FileChunk_DownloadFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose Clone is at 0x14261c720.
-class CallbackBind_14261c720
+class LocalCallbackBind
 {
 public:
-    virtual bnet_UniquePtr_dtor_BSModsManager_4 Clone() const;
+    virtual bnet_UniquePtr_dtor_FileChunk_HttpResponseInfo Clone() const;
 };
 
 // src: PDB 1.10.155 0x14261c720
-bnet_UniquePtr_dtor_BSModsManager_4 CallbackBind_14261c720::Clone() const
+bnet_UniquePtr_dtor_FileChunk_HttpResponseInfo LocalCallbackBind::Clone() const
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_20(bnet_CallbackFactory_Create_37(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_FileChunk_DownloadFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_5(*this));
 }
-}   // namespace ns_bnet_CallbackBind_Clone_6
+}   // namespace ns_bnet_CallbackBind_Clone_FileChunk_DownloadFlow
 
 // @f4 0x14261d6f0
-namespace ns_bnet_CallbackBind_MakePtr_3 {
-class CallbackBind_14261d6f0;
+namespace ns_bnet_CallbackBind_MakePtr_bnet_std_DownloadFlow {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
 class bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor
@@ -951,36 +951,36 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_14261d6f0* m_ptr;
-    void (*m_deleter)(CallbackBind_14261d6f0*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_32(CallbackBind_14261d6f0& source);
-bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor bnet_impl_UniquePtrFactory_StaticCast_17(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_4(LocalCallbackBind& source);
+bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor bnet_impl_UniquePtrFactory_StaticCast_bnet_std_DownloadFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose MakePtr is at 0x14261d6f0.
-class CallbackBind_14261d6f0
+class LocalCallbackBind
 {
 public:
     virtual bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor MakePtr();
 };
 
 // src: PDB 1.10.155 0x14261d6f0
-bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor CallbackBind_14261d6f0::MakePtr()
+bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor LocalCallbackBind::MakePtr()
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_17(bnet_CallbackFactory_Create_32(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_bnet_std_DownloadFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_4(*this));
 }
-}   // namespace ns_bnet_CallbackBind_MakePtr_3
+}   // namespace ns_bnet_CallbackBind_MakePtr_bnet_std_DownloadFlow
 
 // @f4 0x14261d750
-namespace ns_bnet_CallbackBind_MakePtr_4 {
-class CallbackBind_14261d750;
+namespace ns_bnet_CallbackBind_MakePtr_CdpFileInfoResult {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_17
+class bnet_UniquePtr_dtor_CdpFileInfoResult_HttpResponseInfo
 {
 public:
-    ~bnet_UniquePtr_dtor_17();
+    ~bnet_UniquePtr_dtor_CdpFileInfoResult_HttpResponseInfo();
 
     void* m_ptr;
     void (*m_deleter)(void*);
@@ -996,41 +996,41 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_14261d750* m_ptr;
-    void (*m_deleter)(CallbackBind_14261d750*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_34(CallbackBind_14261d750& source);
-bnet_UniquePtr_dtor_17 bnet_impl_UniquePtrFactory_StaticCast_18(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_2(LocalCallbackBind& source);
+bnet_UniquePtr_dtor_CdpFileInfoResult_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_CdpFileInfoResult_DownloadFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose MakePtr is at 0x14261d750.
-class CallbackBind_14261d750
+class LocalCallbackBind
 {
 public:
-    virtual bnet_UniquePtr_dtor_17 MakePtr();
+    virtual bnet_UniquePtr_dtor_CdpFileInfoResult_HttpResponseInfo MakePtr();
 };
 
 // src: PDB 1.10.155 0x14261d750
-bnet_UniquePtr_dtor_17 CallbackBind_14261d750::MakePtr()
+bnet_UniquePtr_dtor_CdpFileInfoResult_HttpResponseInfo LocalCallbackBind::MakePtr()
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_18(bnet_CallbackFactory_Create_34(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_CdpFileInfoResult_DownloadFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_2(*this));
 }
-}   // namespace ns_bnet_CallbackBind_MakePtr_4
+}   // namespace ns_bnet_CallbackBind_MakePtr_CdpFileInfoResult
 
 // @f4 0x14261d7b0
-namespace ns_bnet_CallbackBind_MakePtr_5 {
+namespace ns_bnet_CallbackBind_MakePtr_CdpKeyResult {
 class CallbackBind;
 
 // bnet::UniquePtr<bnet::Callback<...>>, named after its destructor.
-class bnet_UniquePtr_dtor_18
+class bnet_UniquePtr_dtor_CdpKeyResult_HttpResponseInfo
 {
 public:
-    ~bnet_UniquePtr_dtor_18();
+    ~bnet_UniquePtr_dtor_CdpKeyResult_HttpResponseInfo();
 
     void* ptr;
     void (*deleter)(void*);
 };
-typedef bnet_UniquePtr_dtor_18 CallbackPtr;
+typedef bnet_UniquePtr_dtor_CdpKeyResult_HttpResponseInfo CallbackPtr;
 
 // bnet::UniquePtr of the concrete callback.
 class BindPtr
@@ -1046,8 +1046,8 @@ public:
     void (*deleter)(CallbackBind*);
 };
 
-BindPtr bnet_CallbackFactory_Create_36(CallbackBind& source);
-CallbackPtr bnet_impl_UniquePtrFactory_StaticCast_19(BindPtr&& source);
+BindPtr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_4(CallbackBind& source);
+CallbackPtr bnet_impl_UniquePtrFactory_StaticCast_CdpKeyResult_DownloadFlow(BindPtr&& source);
 
 // bnet::CallbackBind<bnet::Callback<bnet::UniquePtr<bnet::CdpKeyResult>, bnet::HttpResponseInfo>, bnet::DownloadFlow>
 class CallbackBind
@@ -1059,19 +1059,19 @@ public:
 // src: PDB 1.10.155 0x14261d7b0
 CallbackPtr CallbackBind::MakePtr()
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_19(bnet_CallbackFactory_Create_36(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_CdpKeyResult_DownloadFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_4(*this));
 }
-}   // namespace ns_bnet_CallbackBind_MakePtr_5
+}   // namespace ns_bnet_CallbackBind_MakePtr_CdpKeyResult
 
 // @f4 0x14261d810
-namespace ns_bnet_CallbackBind_MakePtr_6 {
-class CallbackBind_14261d810;
+namespace ns_bnet_CallbackBind_MakePtr_FileChunk_DownloadFlow {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_BSModsManager_4
+class bnet_UniquePtr_dtor_FileChunk_HttpResponseInfo
 {
 public:
-    ~bnet_UniquePtr_dtor_BSModsManager_4();
+    ~bnet_UniquePtr_dtor_FileChunk_HttpResponseInfo();
 
     void* m_ptr;
     void (*m_deleter)(void*);
@@ -1087,43 +1087,43 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_14261d810* m_ptr;
-    void (*m_deleter)(CallbackBind_14261d810*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_38(CallbackBind_14261d810& source);
-bnet_UniquePtr_dtor_BSModsManager_4 bnet_impl_UniquePtrFactory_StaticCast_20(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_6(LocalCallbackBind& source);
+bnet_UniquePtr_dtor_FileChunk_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_FileChunk_DownloadFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose MakePtr is at 0x14261d810.
-class CallbackBind_14261d810
+class LocalCallbackBind
 {
 public:
-    virtual bnet_UniquePtr_dtor_BSModsManager_4 MakePtr();
+    virtual bnet_UniquePtr_dtor_FileChunk_HttpResponseInfo MakePtr();
 };
 
 // src: PDB 1.10.155 0x14261d810
-bnet_UniquePtr_dtor_BSModsManager_4 CallbackBind_14261d810::MakePtr()
+bnet_UniquePtr_dtor_FileChunk_HttpResponseInfo LocalCallbackBind::MakePtr()
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_20(bnet_CallbackFactory_Create_38(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_FileChunk_DownloadFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_6(*this));
 }
-}   // namespace ns_bnet_CallbackBind_MakePtr_6
+}   // namespace ns_bnet_CallbackBind_MakePtr_FileChunk_DownloadFlow
 
 // @f4 0x14264ece0
-namespace ns_bnet_CallbackBind_dtor_7 {
+namespace ns_bnet_CallbackBind_dtor_bnet_std_ListLegalDocumentsFlow {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
     extern char bnet_BaseCallback_vftable[];
 }
 
-void bnet_CallbackBind_dtor_4(void* self)
+void bnet_CallbackBind_dtor_bnet_std_ListLegalDocumentsFlow(void* self)
 {
     *(void**)self = bnet_BaseCallback_vftable;
 }
-}   // namespace ns_bnet_CallbackBind_dtor_7
+}   // namespace ns_bnet_CallbackBind_dtor_bnet_std_ListLegalDocumentsFlow
 
 // @f4 0x14264ecf0
-namespace ns_bnet_CallbackBind_dtor_8 {
+namespace ns_bnet_CallbackBind_dtor_LegalDocument_ListLegalDocumentsFlow {
 // bnet::CallbackBind<bnet::Callback<bnet::UniquePtr<bnet::_impl::FixedVector<bnet::LegalDocument, 5, 1,
 // bnet::_impl::StdAllocator<bnet::LegalDocument> > >, bnet::HttpResponseInfo>,
 // bnet::ListLegalDocumentsFlow>::~CallbackBind  // src: PDB 1.10.155
@@ -1191,14 +1191,14 @@ typedef Callback<LegalDocsPayload, HttpResponseInfo> LegalDocsCallback;
 }  // namespace bnet
 
 // src: PDB 1.10.155
-void bnet_CallbackBind_dtor_5(bnet::LegalDocsCallback* self)
+void bnet_CallbackBind_dtor_UniquePtr_FixedVector(bnet::LegalDocsCallback* self)
 {
     self->bnet::Callback<bnet::LegalDocsPayload, bnet::HttpResponseInfo>::~Callback();
 }
-}   // namespace ns_bnet_CallbackBind_dtor_8
+}   // namespace ns_bnet_CallbackBind_dtor_LegalDocument_ListLegalDocumentsFlow
 
 // @f4 0x14264f020
-namespace ns_bnet_CallbackBind_Call_7 {
+namespace ns_bnet_CallbackBind_Call_bnet_std_ListLegalDocumentsFlow {
 typedef void (*Callback)(uint8_t*, uint64_t, uint8_t*, uint64_t, uint8_t*);
 
 struct Object
@@ -1216,7 +1216,7 @@ struct Object
     int32_t index458;
 };
 
-void bnet_CallbackBind_Call_4(Object* object)
+void bnet_CallbackBind_Call_bnet_std_ListLegalDocumentsFlow(Object* object)
 {
     object->callback450(
         object->base448 + object->index458,
@@ -1225,10 +1225,10 @@ void bnet_CallbackBind_Call_4(Object* object)
         object->unknown018,
         &object->unknown020);
 }
-}   // namespace ns_bnet_CallbackBind_Call_7
+}   // namespace ns_bnet_CallbackBind_Call_bnet_std_ListLegalDocumentsFlow
 
 // @f4 0x14264f060
-namespace ns_bnet_CallbackBind_Call_8 {
+namespace ns_bnet_CallbackBind_Call_LegalDocument_ListLegalDocumentsFlow {
 namespace {
 
 struct UniquePtr {
@@ -1290,7 +1290,7 @@ struct CallbackBind {
 
 } // namespace
 
-void bnet_CallbackBind_Call_5(CallbackBind* self) {
+void bnet_CallbackBind_Call_FixedVector(CallbackBind* self) {
     uint64_t arg3 = self->arg3;
     if (!self->hasResult) {
         UniquePtr tmp;
@@ -1300,11 +1300,11 @@ void bnet_CallbackBind_Call_5(CallbackBind* self) {
     UniquePtr& res = self->result;
     (self->target->*self->method)(self->arg1, res, arg3, self->response);
 }
-}   // namespace ns_bnet_CallbackBind_Call_8
+}   // namespace ns_bnet_CallbackBind_Call_LegalDocument_ListLegalDocumentsFlow
 
 // @f4 0x14264f100
-namespace ns_bnet_CallbackBind_Clone_7 {
-class CallbackBind_14264f100;
+namespace ns_bnet_CallbackBind_Clone_bnet_std_ListLegalDocumentsFlow {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
 class bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor
@@ -1326,36 +1326,36 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_14264f100* m_ptr;
-    void (*m_deleter)(CallbackBind_14264f100*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_41(const CallbackBind_14264f100& source);
-bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor bnet_impl_UniquePtrFactory_StaticCast_38(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_5(const LocalCallbackBind& source);
+bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor bnet_impl_UniquePtrFactory_StaticCast_bnet_std_ListLegalDocumentsFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose Clone is at 0x14264f100.
-class CallbackBind_14264f100
+class LocalCallbackBind
 {
 public:
     virtual bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor Clone() const;
 };
 
 // src: PDB 1.10.155 0x14264f100
-bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor CallbackBind_14264f100::Clone() const
+bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor LocalCallbackBind::Clone() const
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_38(bnet_CallbackFactory_Create_41(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_bnet_std_ListLegalDocumentsFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_5(*this));
 }
-}   // namespace ns_bnet_CallbackBind_Clone_7
+}   // namespace ns_bnet_CallbackBind_Clone_bnet_std_ListLegalDocumentsFlow
 
 // @f4 0x14264f160
-namespace ns_bnet_CallbackBind_Clone_8 {
-class CallbackBind_14264f160;
+namespace ns_bnet_CallbackBind_Clone_LegalDocument_ListLegalDocumentsFlow {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_BSBNetAccountManager
+class bnet_UniquePtr_dtor_Callback_FixedVector_LegalDocument
 {
 public:
-    ~bnet_UniquePtr_dtor_BSBNetAccountManager();
+    ~bnet_UniquePtr_dtor_Callback_FixedVector_LegalDocument();
 
     void* m_ptr;
     void (*m_deleter)(void*);
@@ -1371,30 +1371,30 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_14264f160* m_ptr;
-    void (*m_deleter)(CallbackBind_14264f160*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_43(const CallbackBind_14264f160& source);
-bnet_UniquePtr_dtor_BSBNetAccountManager bnet_impl_UniquePtrFactory_StaticCast_39(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_7(const LocalCallbackBind& source);
+bnet_UniquePtr_dtor_Callback_FixedVector_LegalDocument bnet_impl_UniquePtrFactory_StaticCast_LegalDocument_ListLegalDocumentsFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose Clone is at 0x14264f160.
-class CallbackBind_14264f160
+class LocalCallbackBind
 {
 public:
-    virtual bnet_UniquePtr_dtor_BSBNetAccountManager Clone() const;
+    virtual bnet_UniquePtr_dtor_Callback_FixedVector_LegalDocument Clone() const;
 };
 
 // src: PDB 1.10.155 0x14264f160
-bnet_UniquePtr_dtor_BSBNetAccountManager CallbackBind_14264f160::Clone() const
+bnet_UniquePtr_dtor_Callback_FixedVector_LegalDocument LocalCallbackBind::Clone() const
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_39(bnet_CallbackFactory_Create_43(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_LegalDocument_ListLegalDocumentsFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_7(*this));
 }
-}   // namespace ns_bnet_CallbackBind_Clone_8
+}   // namespace ns_bnet_CallbackBind_Clone_LegalDocument_ListLegalDocumentsFlow
 
 // @f4 0x14264f2b0
-namespace ns_bnet_CallbackBind_MakePtr_7 {
-class CallbackBind_14264f2b0;
+namespace ns_bnet_CallbackBind_MakePtr_bnet_std_ListLegalDocumentsFlow {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
 class bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor
@@ -1416,36 +1416,36 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_14264f2b0* m_ptr;
-    void (*m_deleter)(CallbackBind_14264f2b0*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_42(CallbackBind_14264f2b0& source);
-bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor bnet_impl_UniquePtrFactory_StaticCast_38(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_6(LocalCallbackBind& source);
+bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor bnet_impl_UniquePtrFactory_StaticCast_bnet_std_ListLegalDocumentsFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose MakePtr is at 0x14264f2b0.
-class CallbackBind_14264f2b0
+class LocalCallbackBind
 {
 public:
     virtual bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor MakePtr();
 };
 
 // src: PDB 1.10.155 0x14264f2b0
-bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor CallbackBind_14264f2b0::MakePtr()
+bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor LocalCallbackBind::MakePtr()
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_38(bnet_CallbackFactory_Create_42(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_bnet_std_ListLegalDocumentsFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_6(*this));
 }
-}   // namespace ns_bnet_CallbackBind_MakePtr_7
+}   // namespace ns_bnet_CallbackBind_MakePtr_bnet_std_ListLegalDocumentsFlow
 
 // @f4 0x14264f310
-namespace ns_bnet_CallbackBind_MakePtr_8 {
-class CallbackBind_14264f310;
+namespace ns_bnet_CallbackBind_MakePtr_LegalDocument_ListLegalDocumentsFlow {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_BSBNetAccountManager
+class bnet_UniquePtr_dtor_Callback_FixedVector_LegalDocument
 {
 public:
-    ~bnet_UniquePtr_dtor_BSBNetAccountManager();
+    ~bnet_UniquePtr_dtor_Callback_FixedVector_LegalDocument();
 
     void* m_ptr;
     void (*m_deleter)(void*);
@@ -1461,29 +1461,29 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_14264f310* m_ptr;
-    void (*m_deleter)(CallbackBind_14264f310*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_44(CallbackBind_14264f310& source);
-bnet_UniquePtr_dtor_BSBNetAccountManager bnet_impl_UniquePtrFactory_StaticCast_39(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_8(LocalCallbackBind& source);
+bnet_UniquePtr_dtor_Callback_FixedVector_LegalDocument bnet_impl_UniquePtrFactory_StaticCast_LegalDocument_ListLegalDocumentsFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose MakePtr is at 0x14264f310.
-class CallbackBind_14264f310
+class LocalCallbackBind
 {
 public:
-    virtual bnet_UniquePtr_dtor_BSBNetAccountManager MakePtr();
+    virtual bnet_UniquePtr_dtor_Callback_FixedVector_LegalDocument MakePtr();
 };
 
 // src: PDB 1.10.155 0x14264f310
-bnet_UniquePtr_dtor_BSBNetAccountManager CallbackBind_14264f310::MakePtr()
+bnet_UniquePtr_dtor_Callback_FixedVector_LegalDocument LocalCallbackBind::MakePtr()
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_39(bnet_CallbackFactory_Create_44(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_LegalDocument_ListLegalDocumentsFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_8(*this));
 }
-}   // namespace ns_bnet_CallbackBind_MakePtr_8
+}   // namespace ns_bnet_CallbackBind_MakePtr_LegalDocument_ListLegalDocumentsFlow
 
 // @f4 0x1426527f0
-namespace ns_bnet_CallbackBind_dtor_9 {
+namespace ns_bnet_CallbackBind_dtor_LegalDocument_AccountQuickCreateFlow {
 
 struct BaseCallbackStub {
     virtual ~BaseCallbackStub() {}
@@ -1492,23 +1492,23 @@ struct BaseCallbackStub {
     uint64_t m_unk10;
 };
 
-struct bnet_CallbackBind_dtor_6 : public BaseCallbackStub {
+struct bnet_CallbackBind_dtor_AccountQuickCreateFlow : public BaseCallbackStub {
     void* m_context;
     void (*m_cleanup)(void*);
 
-    virtual ~bnet_CallbackBind_dtor_6();
+    virtual ~bnet_CallbackBind_dtor_AccountQuickCreateFlow();
 };
 
-bnet_CallbackBind_dtor_6::~bnet_CallbackBind_dtor_6() {
+bnet_CallbackBind_dtor_AccountQuickCreateFlow::~bnet_CallbackBind_dtor_AccountQuickCreateFlow() {
     if (m_cleanup) {
         m_cleanup(m_context);
     }
     m_context = nullptr;
 }
-}   // namespace ns_bnet_CallbackBind_dtor_9
+}   // namespace ns_bnet_CallbackBind_dtor_LegalDocument_AccountQuickCreateFlow
 
 // @f4 0x142652840
-namespace ns_bnet_CallbackBind_dtor_10 {
+namespace ns_bnet_CallbackBind_dtor_BeamUserData {
 struct CallbackBase {
     char unk08[0x10];
     void* m_ctx;
@@ -1528,10 +1528,10 @@ Callback::~Callback() {
     }
     m_ctx = 0;
 }
-}   // namespace ns_bnet_CallbackBind_dtor_10
+}   // namespace ns_bnet_CallbackBind_dtor_BeamUserData
 
 // @f4 0x142653000
-namespace ns_bnet_CallbackBind_Call_9 {
+namespace ns_bnet_CallbackBind_Call_LegalDocument_AccountQuickCreateFlow {
 // src: PDB 1.10.155
 
 struct UniquePtr {
@@ -1591,10 +1591,10 @@ void CallbackBind::Call()
     }
     (obj->*fn)(arg0, up, a2, arg3);
 }
-}   // namespace ns_bnet_CallbackBind_Call_9
+}   // namespace ns_bnet_CallbackBind_Call_LegalDocument_AccountQuickCreateFlow
 
 // @f4 0x142653090
-namespace ns_bnet_CallbackBind_Call_10 {
+namespace ns_bnet_CallbackBind_Call_BeamUserData {
 // src: PDB 1.10.155
 
 struct UniquePtr {
@@ -1654,17 +1654,17 @@ void CallbackBind::Call()
     }
     (obj->*fn)(arg0, up, a2, arg3);
 }
-}   // namespace ns_bnet_CallbackBind_Call_10
+}   // namespace ns_bnet_CallbackBind_Call_BeamUserData
 
 // @f4 0x142653170
-namespace ns_bnet_CallbackBind_Clone_9 {
-class CallbackBind_142653170;
+namespace ns_bnet_CallbackBind_Clone_LegalDocument_AccountQuickCreateFlow {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_BSBNetAccountManager
+class bnet_UniquePtr_dtor_Callback_FixedVector_LegalDocument
 {
 public:
-    ~bnet_UniquePtr_dtor_BSBNetAccountManager();
+    ~bnet_UniquePtr_dtor_Callback_FixedVector_LegalDocument();
 
     void* m_ptr;
     void (*m_deleter)(void*);
@@ -1680,36 +1680,36 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_142653170* m_ptr;
-    void (*m_deleter)(CallbackBind_142653170*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_45(const CallbackBind_142653170& source);
-bnet_UniquePtr_dtor_BSBNetAccountManager bnet_impl_UniquePtrFactory_StaticCast_42(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_9(const LocalCallbackBind& source);
+bnet_UniquePtr_dtor_Callback_FixedVector_LegalDocument bnet_impl_UniquePtrFactory_StaticCast_LegalDocument_AccountQuickCreateFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose Clone is at 0x142653170.
-class CallbackBind_142653170
+class LocalCallbackBind
 {
 public:
-    virtual bnet_UniquePtr_dtor_BSBNetAccountManager Clone() const;
+    virtual bnet_UniquePtr_dtor_Callback_FixedVector_LegalDocument Clone() const;
 };
 
 // src: PDB 1.10.155 0x142653170
-bnet_UniquePtr_dtor_BSBNetAccountManager CallbackBind_142653170::Clone() const
+bnet_UniquePtr_dtor_Callback_FixedVector_LegalDocument LocalCallbackBind::Clone() const
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_42(bnet_CallbackFactory_Create_45(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_LegalDocument_AccountQuickCreateFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_9(*this));
 }
-}   // namespace ns_bnet_CallbackBind_Clone_9
+}   // namespace ns_bnet_CallbackBind_Clone_LegalDocument_AccountQuickCreateFlow
 
 // @f4 0x1426531d0
-namespace ns_bnet_CallbackBind_Clone_10 {
-class CallbackBind_1426531d0;
+namespace ns_bnet_CallbackBind_Clone_BeamUserData {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_42
+class bnet_UniquePtr_dtor_BeamUserData_HttpResponseInfo
 {
 public:
-    ~bnet_UniquePtr_dtor_42();
+    ~bnet_UniquePtr_dtor_BeamUserData_HttpResponseInfo();
 
     void* m_ptr;
     void (*m_deleter)(void*);
@@ -1725,36 +1725,36 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_1426531d0* m_ptr;
-    void (*m_deleter)(CallbackBind_1426531d0*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_47(const CallbackBind_1426531d0& source);
-bnet_UniquePtr_dtor_42 bnet_impl_UniquePtrFactory_StaticCast_43(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_11(const LocalCallbackBind& source);
+bnet_UniquePtr_dtor_BeamUserData_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_BeamUserData_AccountQuickCreateFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose Clone is at 0x1426531d0.
-class CallbackBind_1426531d0
+class LocalCallbackBind
 {
 public:
-    virtual bnet_UniquePtr_dtor_42 Clone() const;
+    virtual bnet_UniquePtr_dtor_BeamUserData_HttpResponseInfo Clone() const;
 };
 
 // src: PDB 1.10.155 0x1426531d0
-bnet_UniquePtr_dtor_42 CallbackBind_1426531d0::Clone() const
+bnet_UniquePtr_dtor_BeamUserData_HttpResponseInfo LocalCallbackBind::Clone() const
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_43(bnet_CallbackFactory_Create_47(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_BeamUserData_AccountQuickCreateFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_11(*this));
 }
-}   // namespace ns_bnet_CallbackBind_Clone_10
+}   // namespace ns_bnet_CallbackBind_Clone_BeamUserData
 
 // @f4 0x142653330
-namespace ns_bnet_CallbackBind_MakePtr_9 {
-class CallbackBind_142653330;
+namespace ns_bnet_CallbackBind_MakePtr_LegalDocument_AccountQuickCreateFlow {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_BSBNetAccountManager
+class bnet_UniquePtr_dtor_Callback_FixedVector_LegalDocument
 {
 public:
-    ~bnet_UniquePtr_dtor_BSBNetAccountManager();
+    ~bnet_UniquePtr_dtor_Callback_FixedVector_LegalDocument();
 
     void* m_ptr;
     void (*m_deleter)(void*);
@@ -1770,36 +1770,36 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_142653330* m_ptr;
-    void (*m_deleter)(CallbackBind_142653330*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_46(CallbackBind_142653330& source);
-bnet_UniquePtr_dtor_BSBNetAccountManager bnet_impl_UniquePtrFactory_StaticCast_42(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_10(LocalCallbackBind& source);
+bnet_UniquePtr_dtor_Callback_FixedVector_LegalDocument bnet_impl_UniquePtrFactory_StaticCast_LegalDocument_AccountQuickCreateFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose MakePtr is at 0x142653330.
-class CallbackBind_142653330
+class LocalCallbackBind
 {
 public:
-    virtual bnet_UniquePtr_dtor_BSBNetAccountManager MakePtr();
+    virtual bnet_UniquePtr_dtor_Callback_FixedVector_LegalDocument MakePtr();
 };
 
 // src: PDB 1.10.155 0x142653330
-bnet_UniquePtr_dtor_BSBNetAccountManager CallbackBind_142653330::MakePtr()
+bnet_UniquePtr_dtor_Callback_FixedVector_LegalDocument LocalCallbackBind::MakePtr()
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_42(bnet_CallbackFactory_Create_46(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_LegalDocument_AccountQuickCreateFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_10(*this));
 }
-}   // namespace ns_bnet_CallbackBind_MakePtr_9
+}   // namespace ns_bnet_CallbackBind_MakePtr_LegalDocument_AccountQuickCreateFlow
 
 // @f4 0x142653390
-namespace ns_bnet_CallbackBind_MakePtr_10 {
-class CallbackBind_142653390;
+namespace ns_bnet_CallbackBind_MakePtr_BeamUserData {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_42
+class bnet_UniquePtr_dtor_BeamUserData_HttpResponseInfo
 {
 public:
-    ~bnet_UniquePtr_dtor_42();
+    ~bnet_UniquePtr_dtor_BeamUserData_HttpResponseInfo();
 
     void* m_ptr;
     void (*m_deleter)(void*);
@@ -1815,36 +1815,36 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_142653390* m_ptr;
-    void (*m_deleter)(CallbackBind_142653390*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_48(CallbackBind_142653390& source);
-bnet_UniquePtr_dtor_42 bnet_impl_UniquePtrFactory_StaticCast_43(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_12(LocalCallbackBind& source);
+bnet_UniquePtr_dtor_BeamUserData_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_BeamUserData_AccountQuickCreateFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose MakePtr is at 0x142653390.
-class CallbackBind_142653390
+class LocalCallbackBind
 {
 public:
-    virtual bnet_UniquePtr_dtor_42 MakePtr();
+    virtual bnet_UniquePtr_dtor_BeamUserData_HttpResponseInfo MakePtr();
 };
 
 // src: PDB 1.10.155 0x142653390
-bnet_UniquePtr_dtor_42 CallbackBind_142653390::MakePtr()
+bnet_UniquePtr_dtor_BeamUserData_HttpResponseInfo LocalCallbackBind::MakePtr()
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_43(bnet_CallbackFactory_Create_48(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_BeamUserData_AccountQuickCreateFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_12(*this));
 }
-}   // namespace ns_bnet_CallbackBind_MakePtr_10
+}   // namespace ns_bnet_CallbackBind_MakePtr_BeamUserData
 
 // @f4 0x142654080
 namespace ns_bnet_CallbackBind_ctor {
-extern const void* const bnet_CallbackBind_vftable_37[];
+extern const void* const bnet_CallbackBind_vftable_AnonymousAuthenticationFlow[];
 extern uint8_t* bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_ctor(uint8_t*, const uint8_t*);
 
 // src: REASONED copy-constructs the base callback, installs its derived table, and copies the three captured words.
 uint8_t* CopyBoundCallback(uint8_t* dest, const uint8_t* source) {
     bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_ctor(dest, source);
-    *reinterpret_cast<const void* const**>(dest) = bnet_CallbackBind_vftable_37;
+    *reinterpret_cast<const void* const**>(dest) = bnet_CallbackBind_vftable_AnonymousAuthenticationFlow;
     *reinterpret_cast<uint64_t*>(dest + 0xe70) = *reinterpret_cast<const uint64_t*>(source + 0xe70);
     *reinterpret_cast<uint64_t*>(dest + 0xe78) = *reinterpret_cast<const uint64_t*>(source + 0xe78);
     *reinterpret_cast<uint64_t*>(dest + 0xe80) = *reinterpret_cast<const uint64_t*>(source + 0xe80);
@@ -1853,143 +1853,143 @@ uint8_t* CopyBoundCallback(uint8_t* dest, const uint8_t* source) {
 }   // namespace ns_bnet_CallbackBind_ctor
 
 // @f4 0x1426540e0
-namespace ns_bnet_CallbackBind_ctor_2 {
+namespace ns_bnet_CallbackBind_ctor_AnonymousAuthenticationFlow_uint64 {
 extern "C" {
     extern void* bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable[];
-    extern void* bnet_CallbackBind_vftable_37[];
-    void __fastcall bnet_SessionAuthResult_ctor_void(void* p);
+    extern void* bnet_CallbackBind_vftable_AnonymousAuthenticationFlow[];
+    void __fastcall bnet_SessionAuthResult_ctor_2(void* p);
 }
 
-struct _1426540e0_Pair {
+struct Pair {
     uint64_t a;
     uint64_t b;
 };
 
-struct _1426540e0_Sub1 {
+struct Sub1 {
     uint64_t m00;
-    _1426540e0_Sub1() : m00((uint64_t)-1) {}
+    Sub1() : m00((uint64_t)-1) {}
 };
 
-struct _1426540e0_Sub2 {
+struct Sub2 {
     uint64_t m00;
     uint8_t m08;
-    _1426540e0_Sub2() : m00(0), m08(0) {}
+    Sub2() : m00(0), m08(0) {}
 };
 
-struct _1426540e0_Base {
+struct Base {
     void* vtbl;
     uint64_t m08;
     uint8_t m10;
     uint8_t pad11[7];
     uint8_t inner18[0xa28];
 
-    _1426540e0_Base() {
+    Base() {
         vtbl = bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable;
         m08 = (uint64_t)-1;
         m10 = 0;
-        bnet_SessionAuthResult_ctor_void(inner18);
+        bnet_SessionAuthResult_ctor_2(inner18);
     }
 };
 
-struct _1426540e0_CallbackBind : public _1426540e0_Base {
+struct CallbackBind : public Base {
     uint64_t a40;
-    _1426540e0_Sub1 s1;
+    Sub1 s1;
     uint8_t padA50[8];
-    _1426540e0_Sub2 s2;
+    Sub2 s2;
     uint8_t padA68[0x200];
-    _1426540e0_Sub2 s3;
+    Sub2 s3;
     uint8_t padC78[0x1f8];
     void* target;
-    _1426540e0_Pair fn;
+    Pair fn;
 
-    _1426540e0_CallbackBind(void* tgt, const _1426540e0_Pair* method);
+    CallbackBind(void* tgt, const Pair* method);
 };
 
 // src: reasoned name
-_1426540e0_CallbackBind::_1426540e0_CallbackBind(void* tgt, const _1426540e0_Pair* method)
-    : _1426540e0_Base()
+CallbackBind::CallbackBind(void* tgt, const Pair* method)
+    : Base()
     , a40(0)
     , target(tgt)
 {
-    vtbl = bnet_CallbackBind_vftable_37;
+    vtbl = bnet_CallbackBind_vftable_AnonymousAuthenticationFlow;
     fn = *method;
 }
-}   // namespace ns_bnet_CallbackBind_ctor_2
+}   // namespace ns_bnet_CallbackBind_ctor_AnonymousAuthenticationFlow_uint64
 
 // @f4 0x142654180
-namespace ns_bnet_CallbackBind_ctor_3 {
+namespace ns_bnet_CallbackBind_ctor_2 {
 extern "C" {
     extern void* bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable[];
-    extern void* bnet_CallbackBind_vftable_37[];
-    void __fastcall bnet_SessionAuthResult_ctor_void(void* p);
+    extern void* bnet_CallbackBind_vftable_AnonymousAuthenticationFlow[];
+    void __fastcall bnet_SessionAuthResult_ctor_2(void* p);
 }
 
-struct _142654180_Sub1 {
+struct Sub1 {
     uint64_t m00;
-    _142654180_Sub1() : m00((uint64_t)-1) {}
+    Sub1() : m00((uint64_t)-1) {}
 };
 
-struct _142654180_Sub2 {
+struct Sub2 {
     uint64_t m00;
     uint8_t m08;
-    _142654180_Sub2() : m00(0), m08(0) {}
+    Sub2() : m00(0), m08(0) {}
 };
 
-struct _142654180_Base {
+struct Base {
     void* vtbl;
     uint64_t m08;
     uint8_t m10;
     uint8_t pad11[7];
     uint8_t inner18[0xa28];
 
-    _142654180_Base(const _142654180_Base& o) {
+    Base(const Base& o) {
         vtbl = bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable;
         m08 = o.m08;
         m10 = o.m10;
-        bnet_SessionAuthResult_ctor_void(inner18);
+        bnet_SessionAuthResult_ctor_2(inner18);
     }
 };
 
-struct _142654180_Tail {
+struct Tail {
     uint64_t q0;
     uint64_t q1;
     uint64_t q2;
 };
 
-struct _142654180_CallbackWrapper : public _142654180_Base {
+struct CallbackWrapper : public Base {
     uint64_t a40;
-    _142654180_Sub1 s1;
+    Sub1 s1;
     uint8_t padA50[8];
-    _142654180_Sub2 s2;
+    Sub2 s2;
     uint8_t padA68[0x200];
-    _142654180_Sub2 s3;
+    Sub2 s3;
     uint8_t padC78[0x1f8];
-    _142654180_Tail tail;
+    Tail tail;
 
-    _142654180_CallbackWrapper(const _142654180_CallbackWrapper& o);
+    CallbackWrapper(const CallbackWrapper& o);
 };
 
 // Copies callback wrapper base state, default-constructs slots, and copies trailing handle data.
 // src: reasoned name
-_142654180_CallbackWrapper::_142654180_CallbackWrapper(const _142654180_CallbackWrapper& o)
-    : _142654180_Base(o)
+CallbackWrapper::CallbackWrapper(const CallbackWrapper& o)
+    : Base(o)
     , a40(0)
 {
-    vtbl = bnet_CallbackBind_vftable_37;
+    vtbl = bnet_CallbackBind_vftable_AnonymousAuthenticationFlow;
     tail = o.tail;
 }
-}   // namespace ns_bnet_CallbackBind_ctor_3
+}   // namespace ns_bnet_CallbackBind_ctor_2
 
 // @f4 0x142654460
-namespace ns_bnet_CallbackBind_dtor_11 {
+namespace ns_bnet_CallbackBind_dtor_AnonymousAuthenticationFlow {
 struct Base { virtual ~Base() {} };
 struct Member { ~Member(); };
 struct Obj : Base { unsigned __int64 m_f00; unsigned __int64 m_f08; Member m_f10; unsigned __int64 m_f18; ~Obj() {} };
-void bnet_CallbackBind_dtor_7(Obj* self) { self->Obj::~Obj(); }
-}   // namespace ns_bnet_CallbackBind_dtor_11
+void bnet_CallbackBind_dtor_AnonymousAuthenticationFlow(Obj* self) { self->Obj::~Obj(); }
+}   // namespace ns_bnet_CallbackBind_dtor_AnonymousAuthenticationFlow
 
 // @f4 0x142654590
-namespace ns_bnet_CallbackBind_Call_11 {
+namespace ns_bnet_CallbackBind_Call_AnonymousAuthenticationFlow {
 struct Object
 {
     uint8_t unknown000[0x8];
@@ -2004,26 +2004,26 @@ struct Object
     int32_t unknowne80;
 };
 
-void bnet_Callback_DefaultData(Object* object);
+void bnet_Callback_DefaultData_SessionAuthResult(Object* object);
 
-void bnet_CallbackBind_Call_6(Object* object)
+void bnet_CallbackBind_Call_AnonymousAuthenticationFlow(Object* object)
 {
     void* field = object->unknowna40;
     if (object->unknown010 == 0)
-        bnet_Callback_DefaultData(object);
+        bnet_Callback_DefaultData_SessionAuthResult(object);
     object->unknowne78(object->unknowne80 + object->unknowne70, object->unknown008, object->unknown018, field, object->unknowna48);
 }
-}   // namespace ns_bnet_CallbackBind_Call_11
+}   // namespace ns_bnet_CallbackBind_Call_AnonymousAuthenticationFlow
 
 // @f4 0x1426545f0
-namespace ns_bnet_CallbackBind_Clone_11 {
-class CallbackBind_1426545f0;
+namespace ns_bnet_CallbackBind_Clone_AnonymousAuthenticationFlow {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_6
+class bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo
 {
 public:
-    ~bnet_UniquePtr_dtor_6();
+    ~bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo();
 
     void* m_ptr;
     void (*m_deleter)(void*);
@@ -2039,36 +2039,36 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_1426545f0* m_ptr;
-    void (*m_deleter)(CallbackBind_1426545f0*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_49(const CallbackBind_1426545f0& source);
-bnet_UniquePtr_dtor_6 bnet_impl_UniquePtrFactory_StaticCast_44(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult(const LocalCallbackBind& source);
+bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_AnonymousAuthenticationFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose Clone is at 0x1426545f0.
-class CallbackBind_1426545f0
+class LocalCallbackBind
 {
 public:
-    virtual bnet_UniquePtr_dtor_6 Clone() const;
+    virtual bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo Clone() const;
 };
 
 // src: PDB 1.10.155 0x1426545f0
-bnet_UniquePtr_dtor_6 CallbackBind_1426545f0::Clone() const
+bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo LocalCallbackBind::Clone() const
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_44(bnet_CallbackFactory_Create_49(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_AnonymousAuthenticationFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult(*this));
 }
-}   // namespace ns_bnet_CallbackBind_Clone_11
+}   // namespace ns_bnet_CallbackBind_Clone_AnonymousAuthenticationFlow
 
 // @f4 0x142654650
-namespace ns_bnet_CallbackBind_MakePtr_11 {
-class CallbackBind_142654650;
+namespace ns_bnet_CallbackBind_MakePtr_AnonymousAuthenticationFlow {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_6
+class bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo
 {
 public:
-    ~bnet_UniquePtr_dtor_6();
+    ~bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo();
 
     void* m_ptr;
     void (*m_deleter)(void*);
@@ -2084,31 +2084,31 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_142654650* m_ptr;
-    void (*m_deleter)(CallbackBind_142654650*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_50(CallbackBind_142654650& source);
-bnet_UniquePtr_dtor_6 bnet_impl_UniquePtrFactory_StaticCast_44(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_2(LocalCallbackBind& source);
+bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_AnonymousAuthenticationFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose MakePtr is at 0x142654650.
-class CallbackBind_142654650
+class LocalCallbackBind
 {
 public:
-    virtual bnet_UniquePtr_dtor_6 MakePtr();
+    virtual bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo MakePtr();
 };
 
 // src: PDB 1.10.155 0x142654650
-bnet_UniquePtr_dtor_6 CallbackBind_142654650::MakePtr()
+bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo LocalCallbackBind::MakePtr()
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_44(bnet_CallbackFactory_Create_50(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_AnonymousAuthenticationFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_2(*this));
 }
-}   // namespace ns_bnet_CallbackBind_MakePtr_11
+}   // namespace ns_bnet_CallbackBind_MakePtr_AnonymousAuthenticationFlow
 
 // @f4 0x142654a80
-namespace ns_bnet_CallbackBind_ctor_4 {
+namespace ns_bnet_CallbackBind_ctor_3 {
 extern "C" void bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_ctor(void* self, const void* other);
-extern "C" uint8_t bnet_CallbackBind_vftable_38[];
+extern "C" uint8_t bnet_CallbackBind_vftable_SessionAnonymousCreateFlow[];
 
 // A callback binding: the shared base has its own copy step, and this class
 // keeps three pointers above it.  src: RTTI (class key
@@ -2125,154 +2125,154 @@ struct CallbackBind
 CallbackBind* CopyCallbackBind(CallbackBind* self, const CallbackBind* other)
 {
     bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_ctor(self, other);
-    self->m_pVtable = bnet_CallbackBind_vftable_38;
+    self->m_pVtable = bnet_CallbackBind_vftable_SessionAnonymousCreateFlow;
     self->m_uiFieldE70 = other->m_uiFieldE70;
     self->m_uiFieldE78 = other->m_uiFieldE78;
     self->m_uiFieldE80 = other->m_uiFieldE80;
     return self;
 }
-}   // namespace ns_bnet_CallbackBind_ctor_4
+}   // namespace ns_bnet_CallbackBind_ctor_3
 
 // @f4 0x142654ae0
-namespace ns_bnet_CallbackBind_ctor_5 {
+namespace ns_bnet_CallbackBind_ctor_SessionAnonymousCreateFlow_uint64 {
 extern "C" {
     extern void* bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable[];
-    extern void* bnet_CallbackBind_vftable_38[];
-    void __fastcall bnet_SessionAuthResult_ctor_void(void* p);
+    extern void* bnet_CallbackBind_vftable_SessionAnonymousCreateFlow[];
+    void __fastcall bnet_SessionAuthResult_ctor_2(void* p);
 }
 
-struct _142654ae0_Pair {
+struct Pair {
     uint64_t a;
     uint64_t b;
 };
 
-struct _142654ae0_Sub1 {
+struct Sub1 {
     uint64_t m00;
-    _142654ae0_Sub1() : m00((uint64_t)-1) {}
+    Sub1() : m00((uint64_t)-1) {}
 };
 
-struct _142654ae0_Sub2 {
+struct Sub2 {
     uint64_t m00;
     uint8_t m08;
-    _142654ae0_Sub2() : m00(0), m08(0) {}
+    Sub2() : m00(0), m08(0) {}
 };
 
-struct _142654ae0_Base {
+struct Base {
     void* vtbl;
     uint64_t m08;
     uint8_t m10;
     uint8_t pad11[7];
     uint8_t inner18[0xa28];
 
-    _142654ae0_Base() {
+    Base() {
         vtbl = bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable;
         m08 = (uint64_t)-1;
         m10 = 0;
-        bnet_SessionAuthResult_ctor_void(inner18);
+        bnet_SessionAuthResult_ctor_2(inner18);
     }
 };
 
-struct _142654ae0_CallbackBind : public _142654ae0_Base {
+struct CallbackBind : public Base {
     uint64_t a40;
-    _142654ae0_Sub1 s1;
+    Sub1 s1;
     uint8_t padA50[8];
-    _142654ae0_Sub2 s2;
+    Sub2 s2;
     uint8_t padA68[0x200];
-    _142654ae0_Sub2 s3;
+    Sub2 s3;
     uint8_t padC78[0x1f8];
     void* target;
-    _142654ae0_Pair fn;
+    Pair fn;
 
-    _142654ae0_CallbackBind(void* tgt, const _142654ae0_Pair* method);
+    CallbackBind(void* tgt, const Pair* method);
 };
 
 // Initializes callback wrapper binding target and member pointer pair.
 // src: reasoned name
-_142654ae0_CallbackBind::_142654ae0_CallbackBind(void* tgt, const _142654ae0_Pair* method)
-    : _142654ae0_Base()
+CallbackBind::CallbackBind(void* tgt, const Pair* method)
+    : Base()
     , a40(0)
     , target(tgt)
 {
-    vtbl = bnet_CallbackBind_vftable_38;
+    vtbl = bnet_CallbackBind_vftable_SessionAnonymousCreateFlow;
     fn = *method;
 }
-}   // namespace ns_bnet_CallbackBind_ctor_5
+}   // namespace ns_bnet_CallbackBind_ctor_SessionAnonymousCreateFlow_uint64
 
 // @f4 0x142654b80
-namespace ns_bnet_CallbackBind_ctor_6 {
+namespace ns_bnet_CallbackBind_ctor_4 {
 extern "C" {
     extern void* bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable[];
-    extern void* bnet_CallbackBind_vftable_38[];
-    void __fastcall bnet_SessionAuthResult_ctor_void(void* p);
+    extern void* bnet_CallbackBind_vftable_SessionAnonymousCreateFlow[];
+    void __fastcall bnet_SessionAuthResult_ctor_2(void* p);
 }
 
-struct _142654b80_Sub1 {
+struct Sub1 {
     uint64_t m00;
-    _142654b80_Sub1() : m00((uint64_t)-1) {}
+    Sub1() : m00((uint64_t)-1) {}
 };
 
-struct _142654b80_Sub2 {
+struct Sub2 {
     uint64_t m00;
     uint8_t m08;
-    _142654b80_Sub2() : m00(0), m08(0) {}
+    Sub2() : m00(0), m08(0) {}
 };
 
-struct _142654b80_Base {
+struct Base {
     void* vtbl;
     uint64_t m08;
     uint8_t m10;
     uint8_t pad11[7];
     uint8_t inner18[0xa28];
 
-    _142654b80_Base(const _142654b80_Base& o) {
+    Base(const Base& o) {
         vtbl = bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable;
         m08 = o.m08;
         m10 = o.m10;
-        bnet_SessionAuthResult_ctor_void(inner18);
+        bnet_SessionAuthResult_ctor_2(inner18);
     }
 };
 
-struct _142654b80_Tail {
+struct Tail {
     uint64_t q0;
     uint64_t q1;
     uint64_t q2;
 };
 
-struct _142654b80_CallbackWrapper : public _142654b80_Base {
+struct CallbackWrapper : public Base {
     uint64_t a40;
-    _142654b80_Sub1 s1;
+    Sub1 s1;
     uint8_t padA50[8];
-    _142654b80_Sub2 s2;
+    Sub2 s2;
     uint8_t padA68[0x200];
-    _142654b80_Sub2 s3;
+    Sub2 s3;
     uint8_t padC78[0x1f8];
-    _142654b80_Tail tail;
+    Tail tail;
 
-    _142654b80_CallbackWrapper(const _142654b80_CallbackWrapper& o);
+    CallbackWrapper(const CallbackWrapper& o);
 };
 
 // Copies callback wrapper base state, default-constructs slots, and copies trailing handle data.
 // src: reasoned name
-_142654b80_CallbackWrapper::_142654b80_CallbackWrapper(const _142654b80_CallbackWrapper& o)
-    : _142654b80_Base(o)
+CallbackWrapper::CallbackWrapper(const CallbackWrapper& o)
+    : Base(o)
     , a40(0)
 {
-    vtbl = bnet_CallbackBind_vftable_38;
+    vtbl = bnet_CallbackBind_vftable_SessionAnonymousCreateFlow;
     tail = o.tail;
 }
-}   // namespace ns_bnet_CallbackBind_ctor_6
+}   // namespace ns_bnet_CallbackBind_ctor_4
 
 // @f4 0x142654e50
-namespace ns_bnet_CallbackBind_dtor_12 {
+namespace ns_bnet_CallbackBind_dtor_SessionAnonymousCreateFlow {
 struct Base { virtual ~Base() {} };
 struct Member { ~Member(); };
 struct Obj : Base { unsigned __int64 m_f00; unsigned __int64 m_f08; Member m_f10; unsigned __int64 m_f18; ~Obj() {} };
-void bnet_CallbackBind_dtor_8(Obj* self) { self->Obj::~Obj(); }
-}   // namespace ns_bnet_CallbackBind_dtor_12
+void bnet_CallbackBind_dtor_SessionAnonymousCreateFlow(Obj* self) { self->Obj::~Obj(); }
+}   // namespace ns_bnet_CallbackBind_dtor_SessionAnonymousCreateFlow
 
 // @f4 0x142654f80
-namespace ns_bnet_CallbackBind_Call_12 {
-extern "C" void bnet_Callback_DefaultData(void*);
+namespace ns_bnet_CallbackBind_Call_SessionAnonymousCreateFlow {
+extern "C" void bnet_Callback_DefaultData_SessionAuthResult(void*);
 typedef void (*Fn)(void*, void*, void*, void*, void*);
 struct Obj {
     uint64_t unk0;
@@ -2287,24 +2287,24 @@ struct Obj {
     Fn fn;
     int offE80;
 };
-void bnet_CallbackBind_Call_7(Obj* self) {
+void bnet_CallbackBind_Call_SessionAnonymousCreateFlow(Obj* self) {
     void* r9 = self->pA40;
     if (!self->flag10) {
-        bnet_Callback_DefaultData(self);
+        bnet_Callback_DefaultData_SessionAuthResult(self);
     }
     self->fn(self->pE70 + self->offE80, self->p08, &self->u18, r9, &self->uA48);
 }
-}   // namespace ns_bnet_CallbackBind_Call_12
+}   // namespace ns_bnet_CallbackBind_Call_SessionAnonymousCreateFlow
 
 // @f4 0x142654fe0
-namespace ns_bnet_CallbackBind_Clone_12 {
-class CallbackBind_142654fe0;
+namespace ns_bnet_CallbackBind_Clone_SessionAnonymousCreateFlow {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_6
+class bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo
 {
 public:
-    ~bnet_UniquePtr_dtor_6();
+    ~bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo();
 
     void* m_ptr;
     void (*m_deleter)(void*);
@@ -2320,36 +2320,36 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_142654fe0* m_ptr;
-    void (*m_deleter)(CallbackBind_142654fe0*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_51(const CallbackBind_142654fe0& source);
-bnet_UniquePtr_dtor_6 bnet_impl_UniquePtrFactory_StaticCast_45(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_3(const LocalCallbackBind& source);
+bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_SessionAnonymousCreateFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose Clone is at 0x142654fe0.
-class CallbackBind_142654fe0
+class LocalCallbackBind
 {
 public:
-    virtual bnet_UniquePtr_dtor_6 Clone() const;
+    virtual bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo Clone() const;
 };
 
 // src: PDB 1.10.155 0x142654fe0
-bnet_UniquePtr_dtor_6 CallbackBind_142654fe0::Clone() const
+bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo LocalCallbackBind::Clone() const
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_45(bnet_CallbackFactory_Create_51(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_SessionAnonymousCreateFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_3(*this));
 }
-}   // namespace ns_bnet_CallbackBind_Clone_12
+}   // namespace ns_bnet_CallbackBind_Clone_SessionAnonymousCreateFlow
 
 // @f4 0x142655040
-namespace ns_bnet_CallbackBind_MakePtr_12 {
-class CallbackBind_142655040;
+namespace ns_bnet_CallbackBind_MakePtr_SessionAnonymousCreateFlow {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_6
+class bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo
 {
 public:
-    ~bnet_UniquePtr_dtor_6();
+    ~bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo();
 
     void* m_ptr;
     void (*m_deleter)(void*);
@@ -2365,36 +2365,305 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_142655040* m_ptr;
-    void (*m_deleter)(CallbackBind_142655040*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_52(CallbackBind_142655040& source);
-bnet_UniquePtr_dtor_6 bnet_impl_UniquePtrFactory_StaticCast_45(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_4(LocalCallbackBind& source);
+bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_SessionAnonymousCreateFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose MakePtr is at 0x142655040.
-class CallbackBind_142655040
+class LocalCallbackBind
 {
 public:
-    virtual bnet_UniquePtr_dtor_6 MakePtr();
+    virtual bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo MakePtr();
 };
 
 // src: PDB 1.10.155 0x142655040
-bnet_UniquePtr_dtor_6 CallbackBind_142655040::MakePtr()
+bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo LocalCallbackBind::MakePtr()
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_45(bnet_CallbackFactory_Create_52(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_SessionAnonymousCreateFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_4(*this));
 }
-}   // namespace ns_bnet_CallbackBind_MakePtr_12
+}   // namespace ns_bnet_CallbackBind_MakePtr_SessionAnonymousCreateFlow
 
 // @f4 0x142655490
-namespace ns_bnet_CallbackBind_ctor_7 {
-extern const void* const bnet_CallbackBind_vftable_39[];
+namespace ns_bnet_CallbackBind_ctor_5 {
+extern const void* const bnet_CallbackBind_vftable_SessionQuickCreateFlow[];
 extern uint8_t* bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_ctor(uint8_t*, const uint8_t*);
 
 // src: REASONED copy-constructs the base callback, installs its derived table, and copies the three captured words.
 uint8_t* CopyBoundCallback(uint8_t* dest, const uint8_t* source) {
     bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_ctor(dest, source);
-    *reinterpret_cast<const void* const**>(dest) = bnet_CallbackBind_vftable_39;
+    *reinterpret_cast<const void* const**>(dest) = bnet_CallbackBind_vftable_SessionQuickCreateFlow;
+    *reinterpret_cast<uint64_t*>(dest + 0xe70) = *reinterpret_cast<const uint64_t*>(source + 0xe70);
+    *reinterpret_cast<uint64_t*>(dest + 0xe78) = *reinterpret_cast<const uint64_t*>(source + 0xe78);
+    *reinterpret_cast<uint64_t*>(dest + 0xe80) = *reinterpret_cast<const uint64_t*>(source + 0xe80);
+    return dest;
+}
+}   // namespace ns_bnet_CallbackBind_ctor_5
+
+// @f4 0x1426554f0
+namespace ns_bnet_CallbackBind_ctor_SessionQuickCreateFlow_uint64 {
+extern "C" {
+    extern void* bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable[];
+    extern void* bnet_CallbackBind_vftable_SessionQuickCreateFlow[];
+    void __fastcall bnet_SessionAuthResult_ctor_2(void* p);
+}
+
+struct Pair {
+    uint64_t a;
+    uint64_t b;
+};
+
+struct Sub1 {
+    uint64_t m00;
+    Sub1() : m00((uint64_t)-1) {}
+};
+
+struct Sub2 {
+    uint64_t m00;
+    uint8_t m08;
+    Sub2() : m00(0), m08(0) {}
+};
+
+struct Base {
+    void* vtbl;
+    uint64_t m08;
+    uint8_t m10;
+    uint8_t pad11[7];
+    uint8_t inner18[0xa28];
+
+    Base() {
+        vtbl = bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable;
+        m08 = (uint64_t)-1;
+        m10 = 0;
+        bnet_SessionAuthResult_ctor_2(inner18);
+    }
+};
+
+struct CallbackBind : public Base {
+    uint64_t a40;
+    Sub1 s1;
+    uint8_t padA50[8];
+    Sub2 s2;
+    uint8_t padA68[0x200];
+    Sub2 s3;
+    uint8_t padC78[0x1f8];
+    void* target;
+    Pair fn;
+
+    CallbackBind(void* tgt, const Pair* method);
+};
+
+// Initializes callback wrapper binding target and member pointer pair.
+// src: reasoned name
+CallbackBind::CallbackBind(void* tgt, const Pair* method)
+    : Base()
+    , a40(0)
+    , target(tgt)
+{
+    vtbl = bnet_CallbackBind_vftable_SessionQuickCreateFlow;
+    fn = *method;
+}
+}   // namespace ns_bnet_CallbackBind_ctor_SessionQuickCreateFlow_uint64
+
+// @f4 0x142655590
+namespace ns_bnet_CallbackBind_ctor_6 {
+extern "C" {
+    extern void* bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable[];
+    extern void* bnet_CallbackBind_vftable_SessionQuickCreateFlow[];
+    void __fastcall bnet_SessionAuthResult_ctor_2(void* p);
+}
+
+struct Sub1 {
+    uint64_t m00;
+    Sub1() : m00((uint64_t)-1) {}
+};
+
+struct Sub2 {
+    uint64_t m00;
+    uint8_t m08;
+    Sub2() : m00(0), m08(0) {}
+};
+
+struct Base {
+    void* vtbl;
+    uint64_t m08;
+    uint8_t m10;
+    uint8_t pad11[7];
+    uint8_t inner18[0xa28];
+
+    Base(const Base& o) {
+        vtbl = bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable;
+        m08 = o.m08;
+        m10 = o.m10;
+        bnet_SessionAuthResult_ctor_2(inner18);
+    }
+};
+
+struct Tail {
+    uint64_t q0;
+    uint64_t q1;
+    uint64_t q2;
+};
+
+struct CallbackWrapper : public Base {
+    uint64_t a40;
+    Sub1 s1;
+    uint8_t padA50[8];
+    Sub2 s2;
+    uint8_t padA68[0x200];
+    Sub2 s3;
+    uint8_t padC78[0x1f8];
+    Tail tail;
+
+    CallbackWrapper(const CallbackWrapper& o);
+};
+
+// Copies callback wrapper base state, default-constructs slots, and copies trailing handle data.
+// src: reasoned name
+CallbackWrapper::CallbackWrapper(const CallbackWrapper& o)
+    : Base(o)
+    , a40(0)
+{
+    vtbl = bnet_CallbackBind_vftable_SessionQuickCreateFlow;
+    tail = o.tail;
+}
+}   // namespace ns_bnet_CallbackBind_ctor_6
+
+// @f4 0x1426558c0
+namespace ns_bnet_CallbackBind_dtor_SessionQuickCreateFlow {
+struct Base { virtual ~Base() {} };
+struct Member { ~Member(); };
+struct Obj : Base { unsigned __int64 m_f00; unsigned __int64 m_f08; Member m_f10; unsigned __int64 m_f18; ~Obj() {} };
+void bnet_CallbackBind_dtor_SessionQuickCreateFlow(Obj* self) { self->Obj::~Obj(); }
+}   // namespace ns_bnet_CallbackBind_dtor_SessionQuickCreateFlow
+
+// @f4 0x1426559f0
+namespace ns_bnet_CallbackBind_Call_SessionQuickCreateFlow {
+extern "C" void bnet_Callback_DefaultData_SessionAuthResult(void*);
+typedef void (*Fn)(void*, void*, void*, void*, void*);
+struct Obj {
+    uint64_t unk0;
+    void* p08;
+    uint8_t flag10;
+    uint64_t u18;
+    uint64_t pad20[(0xa40 - 0x20) / 8];
+    void* pA40;
+    uint64_t uA48;
+    uint64_t padA50[(0xe70 - 0xa50) / 8];
+    char* pE70;
+    Fn fn;
+    int offE80;
+};
+void bnet_CallbackBind_Call_SessionQuickCreateFlow(Obj* self) {
+    void* r9 = self->pA40;
+    if (!self->flag10) {
+        bnet_Callback_DefaultData_SessionAuthResult(self);
+    }
+    self->fn(self->pE70 + self->offE80, self->p08, &self->u18, r9, &self->uA48);
+}
+}   // namespace ns_bnet_CallbackBind_Call_SessionQuickCreateFlow
+
+// @f4 0x142655a50
+namespace ns_bnet_CallbackBind_Clone_SessionQuickCreateFlow {
+class LocalCallbackBind;
+
+// bnet::UniquePtr of the callback interface, named after its destructor.
+class bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo
+{
+public:
+    ~bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo();
+
+    void* m_ptr;
+    void (*m_deleter)(void*);
+};
+
+// bnet::UniquePtr of the concrete callback.
+class CallbackBind_Ptr
+{
+public:
+    ~CallbackBind_Ptr()
+    {
+        if (m_deleter)
+            m_deleter(m_ptr);
+    }
+
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
+};
+
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_5(const LocalCallbackBind& source);
+bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_SessionQuickCreateFlow(CallbackBind_Ptr&& source);
+
+// bnet::CallbackBind, the instance whose Clone is at 0x142655a50.
+class LocalCallbackBind
+{
+public:
+    virtual bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo Clone() const;
+};
+
+// src: PDB 1.10.155 0x142655a50
+bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo LocalCallbackBind::Clone() const
+{
+    return bnet_impl_UniquePtrFactory_StaticCast_SessionQuickCreateFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_5(*this));
+}
+}   // namespace ns_bnet_CallbackBind_Clone_SessionQuickCreateFlow
+
+// @f4 0x142655ac0
+namespace ns_bnet_CallbackBind_MakePtr_SessionQuickCreateFlow {
+class LocalCallbackBind;
+
+// bnet::UniquePtr of the callback interface, named after its destructor.
+class bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo
+{
+public:
+    ~bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo();
+
+    void* m_ptr;
+    void (*m_deleter)(void*);
+};
+
+// bnet::UniquePtr of the concrete callback.
+class CallbackBind_Ptr
+{
+public:
+    ~CallbackBind_Ptr()
+    {
+        if (m_deleter)
+            m_deleter(m_ptr);
+    }
+
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
+};
+
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_6(LocalCallbackBind& source);
+bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_SessionQuickCreateFlow(CallbackBind_Ptr&& source);
+
+// bnet::CallbackBind, the instance whose MakePtr is at 0x142655ac0.
+class LocalCallbackBind
+{
+public:
+    virtual bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo MakePtr();
+};
+
+// src: PDB 1.10.155 0x142655ac0
+bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo LocalCallbackBind::MakePtr()
+{
+    return bnet_impl_UniquePtrFactory_StaticCast_SessionQuickCreateFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_6(*this));
+}
+}   // namespace ns_bnet_CallbackBind_MakePtr_SessionQuickCreateFlow
+
+// @f4 0x142657070
+namespace ns_bnet_CallbackBind_ctor_7 {
+extern const void* const bnet_CallbackBind_vftable_SessionAuthResult_UserCredentialsAuthenticationFlow[];
+extern uint8_t* bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_ctor(uint8_t*, const uint8_t*);
+
+// src: REASONED copy-constructs the base callback, installs its derived table, and copies the three captured words.
+uint8_t* CopyBoundCallback(uint8_t* dest, const uint8_t* source) {
+    bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_ctor(dest, source);
+    *reinterpret_cast<const void* const**>(dest) = bnet_CallbackBind_vftable_SessionAuthResult_UserCredentialsAuthenticationFlow;
     *reinterpret_cast<uint64_t*>(dest + 0xe70) = *reinterpret_cast<const uint64_t*>(source + 0xe70);
     *reinterpret_cast<uint64_t*>(dest + 0xe78) = *reinterpret_cast<const uint64_t*>(source + 0xe78);
     *reinterpret_cast<uint64_t*>(dest + 0xe80) = *reinterpret_cast<const uint64_t*>(source + 0xe80);
@@ -2402,406 +2671,137 @@ uint8_t* CopyBoundCallback(uint8_t* dest, const uint8_t* source) {
 }
 }   // namespace ns_bnet_CallbackBind_ctor_7
 
-// @f4 0x1426554f0
+// @f4 0x1426570d0
+namespace ns_bnet_CallbackBind_ctor_UserCredentialsAuthenticationFlow_uint64 {
+extern "C" {
+    extern void* bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable[];
+    extern void* bnet_CallbackBind_vftable_SessionAuthResult_UserCredentialsAuthenticationFlow[];
+    void __fastcall bnet_SessionAuthResult_ctor_2(void* p);
+}
+
+struct Pair {
+    uint64_t a;
+    uint64_t b;
+};
+
+struct Sub1 {
+    uint64_t m00;
+    Sub1() : m00((uint64_t)-1) {}
+};
+
+struct Sub2 {
+    uint64_t m00;
+    uint8_t m08;
+    Sub2() : m00(0), m08(0) {}
+};
+
+struct Base {
+    void* vtbl;
+    uint64_t m08;
+    uint8_t m10;
+    uint8_t pad11[7];
+    uint8_t inner18[0xa28];
+
+    Base() {
+        vtbl = bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable;
+        m08 = (uint64_t)-1;
+        m10 = 0;
+        bnet_SessionAuthResult_ctor_2(inner18);
+    }
+};
+
+struct CallbackBind : public Base {
+    uint64_t a40;
+    Sub1 s1;
+    uint8_t padA50[8];
+    Sub2 s2;
+    uint8_t padA68[0x200];
+    Sub2 s3;
+    uint8_t padC78[0x1f8];
+    void* target;
+    Pair fn;
+
+    CallbackBind(void* tgt, const Pair* method);
+};
+
+// Initializes callback wrapper binding target and member pointer pair.
+// src: reasoned name
+CallbackBind::CallbackBind(void* tgt, const Pair* method)
+    : Base()
+    , a40(0)
+    , target(tgt)
+{
+    vtbl = bnet_CallbackBind_vftable_SessionAuthResult_UserCredentialsAuthenticationFlow;
+    fn = *method;
+}
+}   // namespace ns_bnet_CallbackBind_ctor_UserCredentialsAuthenticationFlow_uint64
+
+// @f4 0x142657170
 namespace ns_bnet_CallbackBind_ctor_8 {
 extern "C" {
     extern void* bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable[];
-    extern void* bnet_CallbackBind_vftable_39[];
-    void __fastcall bnet_SessionAuthResult_ctor_void(void* p);
+    extern void* bnet_CallbackBind_vftable_SessionAuthResult_UserCredentialsAuthenticationFlow[];
+    void __fastcall bnet_SessionAuthResult_ctor_2(void* p);
 }
 
-struct _1426554f0_Pair {
-    uint64_t a;
-    uint64_t b;
-};
-
-struct _1426554f0_Sub1 {
+struct Sub1 {
     uint64_t m00;
-    _1426554f0_Sub1() : m00((uint64_t)-1) {}
+    Sub1() : m00((uint64_t)-1) {}
 };
 
-struct _1426554f0_Sub2 {
+struct Sub2 {
     uint64_t m00;
     uint8_t m08;
-    _1426554f0_Sub2() : m00(0), m08(0) {}
+    Sub2() : m00(0), m08(0) {}
 };
 
-struct _1426554f0_Base {
+struct Base {
     void* vtbl;
     uint64_t m08;
     uint8_t m10;
     uint8_t pad11[7];
     uint8_t inner18[0xa28];
 
-    _1426554f0_Base() {
+    Base(const Base& o) {
         vtbl = bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable;
-        m08 = (uint64_t)-1;
-        m10 = 0;
-        bnet_SessionAuthResult_ctor_void(inner18);
+        m08 = o.m08;
+        m10 = o.m10;
+        bnet_SessionAuthResult_ctor_2(inner18);
     }
 };
 
-struct _1426554f0_CallbackBind : public _1426554f0_Base {
-    uint64_t a40;
-    _1426554f0_Sub1 s1;
-    uint8_t padA50[8];
-    _1426554f0_Sub2 s2;
-    uint8_t padA68[0x200];
-    _1426554f0_Sub2 s3;
-    uint8_t padC78[0x1f8];
-    void* target;
-    _1426554f0_Pair fn;
-
-    _1426554f0_CallbackBind(void* tgt, const _1426554f0_Pair* method);
+struct Tail {
+    uint64_t q0;
+    uint64_t q1;
+    uint64_t q2;
 };
 
-// Initializes callback wrapper binding target and member pointer pair.
+struct CallbackWrapper : public Base {
+    uint64_t a40;
+    Sub1 s1;
+    uint8_t padA50[8];
+    Sub2 s2;
+    uint8_t padA68[0x200];
+    Sub2 s3;
+    uint8_t padC78[0x1f8];
+    Tail tail;
+
+    CallbackWrapper(const CallbackWrapper& o);
+};
+
+// Copies callback wrapper base state, default-constructs slots, and copies trailing handle data.
 // src: reasoned name
-_1426554f0_CallbackBind::_1426554f0_CallbackBind(void* tgt, const _1426554f0_Pair* method)
-    : _1426554f0_Base()
+CallbackWrapper::CallbackWrapper(const CallbackWrapper& o)
+    : Base(o)
     , a40(0)
-    , target(tgt)
 {
-    vtbl = bnet_CallbackBind_vftable_39;
-    fn = *method;
+    vtbl = bnet_CallbackBind_vftable_SessionAuthResult_UserCredentialsAuthenticationFlow;
+    tail = o.tail;
 }
 }   // namespace ns_bnet_CallbackBind_ctor_8
 
-// @f4 0x142655590
-namespace ns_bnet_CallbackBind_ctor_9 {
-extern "C" {
-    extern void* bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable[];
-    extern void* bnet_CallbackBind_vftable_39[];
-    void __fastcall bnet_SessionAuthResult_ctor_void(void* p);
-}
-
-struct _142655590_Sub1 {
-    uint64_t m00;
-    _142655590_Sub1() : m00((uint64_t)-1) {}
-};
-
-struct _142655590_Sub2 {
-    uint64_t m00;
-    uint8_t m08;
-    _142655590_Sub2() : m00(0), m08(0) {}
-};
-
-struct _142655590_Base {
-    void* vtbl;
-    uint64_t m08;
-    uint8_t m10;
-    uint8_t pad11[7];
-    uint8_t inner18[0xa28];
-
-    _142655590_Base(const _142655590_Base& o) {
-        vtbl = bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable;
-        m08 = o.m08;
-        m10 = o.m10;
-        bnet_SessionAuthResult_ctor_void(inner18);
-    }
-};
-
-struct _142655590_Tail {
-    uint64_t q0;
-    uint64_t q1;
-    uint64_t q2;
-};
-
-struct _142655590_CallbackWrapper : public _142655590_Base {
-    uint64_t a40;
-    _142655590_Sub1 s1;
-    uint8_t padA50[8];
-    _142655590_Sub2 s2;
-    uint8_t padA68[0x200];
-    _142655590_Sub2 s3;
-    uint8_t padC78[0x1f8];
-    _142655590_Tail tail;
-
-    _142655590_CallbackWrapper(const _142655590_CallbackWrapper& o);
-};
-
-// Copies callback wrapper base state, default-constructs slots, and copies trailing handle data.
-// src: reasoned name
-_142655590_CallbackWrapper::_142655590_CallbackWrapper(const _142655590_CallbackWrapper& o)
-    : _142655590_Base(o)
-    , a40(0)
-{
-    vtbl = bnet_CallbackBind_vftable_39;
-    tail = o.tail;
-}
-}   // namespace ns_bnet_CallbackBind_ctor_9
-
-// @f4 0x1426558c0
-namespace ns_bnet_CallbackBind_dtor_13 {
-struct Base { virtual ~Base() {} };
-struct Member { ~Member(); };
-struct Obj : Base { unsigned __int64 m_f00; unsigned __int64 m_f08; Member m_f10; unsigned __int64 m_f18; ~Obj() {} };
-void bnet_CallbackBind_dtor_9(Obj* self) { self->Obj::~Obj(); }
-}   // namespace ns_bnet_CallbackBind_dtor_13
-
-// @f4 0x1426559f0
-namespace ns_bnet_CallbackBind_Call_13 {
-extern "C" void bnet_Callback_DefaultData(void*);
-typedef void (*Fn)(void*, void*, void*, void*, void*);
-struct Obj {
-    uint64_t unk0;
-    void* p08;
-    uint8_t flag10;
-    uint64_t u18;
-    uint64_t pad20[(0xa40 - 0x20) / 8];
-    void* pA40;
-    uint64_t uA48;
-    uint64_t padA50[(0xe70 - 0xa50) / 8];
-    char* pE70;
-    Fn fn;
-    int offE80;
-};
-void bnet_CallbackBind_Call_8(Obj* self) {
-    void* r9 = self->pA40;
-    if (!self->flag10) {
-        bnet_Callback_DefaultData(self);
-    }
-    self->fn(self->pE70 + self->offE80, self->p08, &self->u18, r9, &self->uA48);
-}
-}   // namespace ns_bnet_CallbackBind_Call_13
-
-// @f4 0x142655a50
-namespace ns_bnet_CallbackBind_Clone_13 {
-class CallbackBind_142655a50;
-
-// bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_6
-{
-public:
-    ~bnet_UniquePtr_dtor_6();
-
-    void* m_ptr;
-    void (*m_deleter)(void*);
-};
-
-// bnet::UniquePtr of the concrete callback.
-class CallbackBind_Ptr
-{
-public:
-    ~CallbackBind_Ptr()
-    {
-        if (m_deleter)
-            m_deleter(m_ptr);
-    }
-
-    CallbackBind_142655a50* m_ptr;
-    void (*m_deleter)(CallbackBind_142655a50*);
-};
-
-CallbackBind_Ptr bnet_CallbackFactory_Create_53(const CallbackBind_142655a50& source);
-bnet_UniquePtr_dtor_6 bnet_impl_UniquePtrFactory_StaticCast_46(CallbackBind_Ptr&& source);
-
-// bnet::CallbackBind, the instance whose Clone is at 0x142655a50.
-class CallbackBind_142655a50
-{
-public:
-    virtual bnet_UniquePtr_dtor_6 Clone() const;
-};
-
-// src: PDB 1.10.155 0x142655a50
-bnet_UniquePtr_dtor_6 CallbackBind_142655a50::Clone() const
-{
-    return bnet_impl_UniquePtrFactory_StaticCast_46(bnet_CallbackFactory_Create_53(*this));
-}
-}   // namespace ns_bnet_CallbackBind_Clone_13
-
-// @f4 0x142655ac0
-namespace ns_bnet_CallbackBind_MakePtr_13 {
-class CallbackBind_142655ac0;
-
-// bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_6
-{
-public:
-    ~bnet_UniquePtr_dtor_6();
-
-    void* m_ptr;
-    void (*m_deleter)(void*);
-};
-
-// bnet::UniquePtr of the concrete callback.
-class CallbackBind_Ptr
-{
-public:
-    ~CallbackBind_Ptr()
-    {
-        if (m_deleter)
-            m_deleter(m_ptr);
-    }
-
-    CallbackBind_142655ac0* m_ptr;
-    void (*m_deleter)(CallbackBind_142655ac0*);
-};
-
-CallbackBind_Ptr bnet_CallbackFactory_Create_54(CallbackBind_142655ac0& source);
-bnet_UniquePtr_dtor_6 bnet_impl_UniquePtrFactory_StaticCast_46(CallbackBind_Ptr&& source);
-
-// bnet::CallbackBind, the instance whose MakePtr is at 0x142655ac0.
-class CallbackBind_142655ac0
-{
-public:
-    virtual bnet_UniquePtr_dtor_6 MakePtr();
-};
-
-// src: PDB 1.10.155 0x142655ac0
-bnet_UniquePtr_dtor_6 CallbackBind_142655ac0::MakePtr()
-{
-    return bnet_impl_UniquePtrFactory_StaticCast_46(bnet_CallbackFactory_Create_54(*this));
-}
-}   // namespace ns_bnet_CallbackBind_MakePtr_13
-
-// @f4 0x142657070
-namespace ns_bnet_CallbackBind_ctor_10 {
-extern const void* const bnet_CallbackBind_vftable_41[];
-extern uint8_t* bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_ctor(uint8_t*, const uint8_t*);
-
-// src: REASONED copy-constructs the base callback, installs its derived table, and copies the three captured words.
-uint8_t* CopyBoundCallback(uint8_t* dest, const uint8_t* source) {
-    bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_ctor(dest, source);
-    *reinterpret_cast<const void* const**>(dest) = bnet_CallbackBind_vftable_41;
-    *reinterpret_cast<uint64_t*>(dest + 0xe70) = *reinterpret_cast<const uint64_t*>(source + 0xe70);
-    *reinterpret_cast<uint64_t*>(dest + 0xe78) = *reinterpret_cast<const uint64_t*>(source + 0xe78);
-    *reinterpret_cast<uint64_t*>(dest + 0xe80) = *reinterpret_cast<const uint64_t*>(source + 0xe80);
-    return dest;
-}
-}   // namespace ns_bnet_CallbackBind_ctor_10
-
-// @f4 0x1426570d0
-namespace ns_bnet_CallbackBind_ctor_11 {
-extern "C" {
-    extern void* bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable[];
-    extern void* bnet_CallbackBind_vftable_41[];
-    void __fastcall bnet_SessionAuthResult_ctor_void(void* p);
-}
-
-struct _1426570d0_Pair {
-    uint64_t a;
-    uint64_t b;
-};
-
-struct _1426570d0_Sub1 {
-    uint64_t m00;
-    _1426570d0_Sub1() : m00((uint64_t)-1) {}
-};
-
-struct _1426570d0_Sub2 {
-    uint64_t m00;
-    uint8_t m08;
-    _1426570d0_Sub2() : m00(0), m08(0) {}
-};
-
-struct _1426570d0_Base {
-    void* vtbl;
-    uint64_t m08;
-    uint8_t m10;
-    uint8_t pad11[7];
-    uint8_t inner18[0xa28];
-
-    _1426570d0_Base() {
-        vtbl = bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable;
-        m08 = (uint64_t)-1;
-        m10 = 0;
-        bnet_SessionAuthResult_ctor_void(inner18);
-    }
-};
-
-struct _1426570d0_CallbackBind : public _1426570d0_Base {
-    uint64_t a40;
-    _1426570d0_Sub1 s1;
-    uint8_t padA50[8];
-    _1426570d0_Sub2 s2;
-    uint8_t padA68[0x200];
-    _1426570d0_Sub2 s3;
-    uint8_t padC78[0x1f8];
-    void* target;
-    _1426570d0_Pair fn;
-
-    _1426570d0_CallbackBind(void* tgt, const _1426570d0_Pair* method);
-};
-
-// Initializes callback wrapper binding target and member pointer pair.
-// src: reasoned name
-_1426570d0_CallbackBind::_1426570d0_CallbackBind(void* tgt, const _1426570d0_Pair* method)
-    : _1426570d0_Base()
-    , a40(0)
-    , target(tgt)
-{
-    vtbl = bnet_CallbackBind_vftable_41;
-    fn = *method;
-}
-}   // namespace ns_bnet_CallbackBind_ctor_11
-
-// @f4 0x142657170
-namespace ns_bnet_CallbackBind_ctor_12 {
-extern "C" {
-    extern void* bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable[];
-    extern void* bnet_CallbackBind_vftable_41[];
-    void __fastcall bnet_SessionAuthResult_ctor_void(void* p);
-}
-
-struct _142657170_Sub1 {
-    uint64_t m00;
-    _142657170_Sub1() : m00((uint64_t)-1) {}
-};
-
-struct _142657170_Sub2 {
-    uint64_t m00;
-    uint8_t m08;
-    _142657170_Sub2() : m00(0), m08(0) {}
-};
-
-struct _142657170_Base {
-    void* vtbl;
-    uint64_t m08;
-    uint8_t m10;
-    uint8_t pad11[7];
-    uint8_t inner18[0xa28];
-
-    _142657170_Base(const _142657170_Base& o) {
-        vtbl = bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable;
-        m08 = o.m08;
-        m10 = o.m10;
-        bnet_SessionAuthResult_ctor_void(inner18);
-    }
-};
-
-struct _142657170_Tail {
-    uint64_t q0;
-    uint64_t q1;
-    uint64_t q2;
-};
-
-struct _142657170_CallbackWrapper : public _142657170_Base {
-    uint64_t a40;
-    _142657170_Sub1 s1;
-    uint8_t padA50[8];
-    _142657170_Sub2 s2;
-    uint8_t padA68[0x200];
-    _142657170_Sub2 s3;
-    uint8_t padC78[0x1f8];
-    _142657170_Tail tail;
-
-    _142657170_CallbackWrapper(const _142657170_CallbackWrapper& o);
-};
-
-// Copies callback wrapper base state, default-constructs slots, and copies trailing handle data.
-// src: reasoned name
-_142657170_CallbackWrapper::_142657170_CallbackWrapper(const _142657170_CallbackWrapper& o)
-    : _142657170_Base(o)
-    , a40(0)
-{
-    vtbl = bnet_CallbackBind_vftable_41;
-    tail = o.tail;
-}
-}   // namespace ns_bnet_CallbackBind_ctor_12
-
 // @f4 0x142657660
-namespace ns_bnet_CallbackBind_dtor_14 {
+namespace ns_bnet_CallbackBind_dtor_BeamAuthResult_UserCredentialsAuthenticationFlow {
 struct CallbackBase {
     char unk08[0x10];
     void* m_ctx;
@@ -2821,18 +2821,18 @@ Callback::~Callback() {
     }
     m_ctx = 0;
 }
-}   // namespace ns_bnet_CallbackBind_dtor_14
+}   // namespace ns_bnet_CallbackBind_dtor_BeamAuthResult_UserCredentialsAuthenticationFlow
 
 // @f4 0x1426576b0
-namespace ns_bnet_CallbackBind_dtor_15 {
+namespace ns_bnet_CallbackBind_dtor_SessionAuthResult_UserCredentialsAuthenticationFlow {
 struct Base { virtual ~Base() {} };
 struct Member { ~Member(); };
 struct Obj : Base { unsigned __int64 m_f00; unsigned __int64 m_f08; Member m_f10; unsigned __int64 m_f18; ~Obj() {} };
-void bnet_CallbackBind_dtor_10(Obj* self) { self->Obj::~Obj(); }
-}   // namespace ns_bnet_CallbackBind_dtor_15
+void bnet_CallbackBind_dtor_UserCredentialsAuthenticationFlow(Obj* self) { self->Obj::~Obj(); }
+}   // namespace ns_bnet_CallbackBind_dtor_SessionAuthResult_UserCredentialsAuthenticationFlow
 
 // @f4 0x142657a10
-namespace ns_bnet_CallbackBind_Call_14 {
+namespace ns_bnet_CallbackBind_Call_BeamAuthResult_UserCredentialsAuthenticationFlow {
 // src: PDB 1.10.155
 
 struct UniquePtr {
@@ -2892,11 +2892,11 @@ void CallbackBind::Call()
     }
     (obj->*fn)(arg0, up, a2, arg3);
 }
-}   // namespace ns_bnet_CallbackBind_Call_14
+}   // namespace ns_bnet_CallbackBind_Call_BeamAuthResult_UserCredentialsAuthenticationFlow
 
 // @f4 0x142657aa0
-namespace ns_bnet_CallbackBind_Call_15 {
-extern "C" void bnet_Callback_DefaultData(void*);
+namespace ns_bnet_CallbackBind_Call_SessionAuthResult_UserCredentialsAuthenticationFlow {
+extern "C" void bnet_Callback_DefaultData_SessionAuthResult(void*);
 typedef void (*Fn)(void*, void*, void*, void*, void*);
 struct Obj {
     uint64_t unk0;
@@ -2911,24 +2911,24 @@ struct Obj {
     Fn fn;
     int offE80;
 };
-void bnet_CallbackBind_Call_9(Obj* self) {
+void bnet_CallbackBind_Call_UserCredentialsAuthenticationFlow(Obj* self) {
     void* r9 = self->pA40;
     if (!self->flag10) {
-        bnet_Callback_DefaultData(self);
+        bnet_Callback_DefaultData_SessionAuthResult(self);
     }
     self->fn(self->pE70 + self->offE80, self->p08, &self->u18, r9, &self->uA48);
 }
-}   // namespace ns_bnet_CallbackBind_Call_15
+}   // namespace ns_bnet_CallbackBind_Call_SessionAuthResult_UserCredentialsAuthenticationFlow
 
 // @f4 0x142657b00
-namespace ns_bnet_CallbackBind_Clone_14 {
-class CallbackBind_142657b00;
+namespace ns_bnet_CallbackBind_Clone_BeamAuthResult_UserCredentialsAuthenticationFlow {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_48
+class bnet_UniquePtr_dtor_BeamAuthResult_HttpResponseInfo
 {
 public:
-    ~bnet_UniquePtr_dtor_48();
+    ~bnet_UniquePtr_dtor_BeamAuthResult_HttpResponseInfo();
 
     void* m_ptr;
     void (*m_deleter)(void*);
@@ -2944,36 +2944,36 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_142657b00* m_ptr;
-    void (*m_deleter)(CallbackBind_142657b00*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_55(const CallbackBind_142657b00& source);
-bnet_UniquePtr_dtor_48 bnet_impl_UniquePtrFactory_StaticCast_47(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_13(const LocalCallbackBind& source);
+bnet_UniquePtr_dtor_BeamAuthResult_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_BeamAuthResult_UserCredentialsAuthenticationFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose Clone is at 0x142657b00.
-class CallbackBind_142657b00
+class LocalCallbackBind
 {
 public:
-    virtual bnet_UniquePtr_dtor_48 Clone() const;
+    virtual bnet_UniquePtr_dtor_BeamAuthResult_HttpResponseInfo Clone() const;
 };
 
 // src: PDB 1.10.155 0x142657b00
-bnet_UniquePtr_dtor_48 CallbackBind_142657b00::Clone() const
+bnet_UniquePtr_dtor_BeamAuthResult_HttpResponseInfo LocalCallbackBind::Clone() const
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_47(bnet_CallbackFactory_Create_55(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_BeamAuthResult_UserCredentialsAuthenticationFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_13(*this));
 }
-}   // namespace ns_bnet_CallbackBind_Clone_14
+}   // namespace ns_bnet_CallbackBind_Clone_BeamAuthResult_UserCredentialsAuthenticationFlow
 
 // @f4 0x142657b60
-namespace ns_bnet_CallbackBind_Clone_15 {
-class CallbackBind_142657b60;
+namespace ns_bnet_CallbackBind_Clone_SessionAuthResult_UserCredentialsAuthenticationFlow {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_6
+class bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo
 {
 public:
-    ~bnet_UniquePtr_dtor_6();
+    ~bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo();
 
     void* m_ptr;
     void (*m_deleter)(void*);
@@ -2989,36 +2989,36 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_142657b60* m_ptr;
-    void (*m_deleter)(CallbackBind_142657b60*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_57(const CallbackBind_142657b60& source);
-bnet_UniquePtr_dtor_6 bnet_impl_UniquePtrFactory_StaticCast_48(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_7(const LocalCallbackBind& source);
+bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_SessionAuthResult_UserCredentialsAuthenticationFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose Clone is at 0x142657b60.
-class CallbackBind_142657b60
+class LocalCallbackBind
 {
 public:
-    virtual bnet_UniquePtr_dtor_6 Clone() const;
+    virtual bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo Clone() const;
 };
 
 // src: PDB 1.10.155 0x142657b60
-bnet_UniquePtr_dtor_6 CallbackBind_142657b60::Clone() const
+bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo LocalCallbackBind::Clone() const
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_48(bnet_CallbackFactory_Create_57(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_SessionAuthResult_UserCredentialsAuthenticationFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_7(*this));
 }
-}   // namespace ns_bnet_CallbackBind_Clone_15
+}   // namespace ns_bnet_CallbackBind_Clone_SessionAuthResult_UserCredentialsAuthenticationFlow
 
 // @f4 0x142657c10
-namespace ns_bnet_CallbackBind_MakePtr_14 {
-class CallbackBind_142657c10;
+namespace ns_bnet_CallbackBind_MakePtr_BeamAuthResult_UserCredentialsAuthenticationFlow {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_48
+class bnet_UniquePtr_dtor_BeamAuthResult_HttpResponseInfo
 {
 public:
-    ~bnet_UniquePtr_dtor_48();
+    ~bnet_UniquePtr_dtor_BeamAuthResult_HttpResponseInfo();
 
     void* m_ptr;
     void (*m_deleter)(void*);
@@ -3034,36 +3034,36 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_142657c10* m_ptr;
-    void (*m_deleter)(CallbackBind_142657c10*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_56(CallbackBind_142657c10& source);
-bnet_UniquePtr_dtor_48 bnet_impl_UniquePtrFactory_StaticCast_47(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_14(LocalCallbackBind& source);
+bnet_UniquePtr_dtor_BeamAuthResult_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_BeamAuthResult_UserCredentialsAuthenticationFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose MakePtr is at 0x142657c10.
-class CallbackBind_142657c10
+class LocalCallbackBind
 {
 public:
-    virtual bnet_UniquePtr_dtor_48 MakePtr();
+    virtual bnet_UniquePtr_dtor_BeamAuthResult_HttpResponseInfo MakePtr();
 };
 
 // src: PDB 1.10.155 0x142657c10
-bnet_UniquePtr_dtor_48 CallbackBind_142657c10::MakePtr()
+bnet_UniquePtr_dtor_BeamAuthResult_HttpResponseInfo LocalCallbackBind::MakePtr()
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_47(bnet_CallbackFactory_Create_56(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_BeamAuthResult_UserCredentialsAuthenticationFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_14(*this));
 }
-}   // namespace ns_bnet_CallbackBind_MakePtr_14
+}   // namespace ns_bnet_CallbackBind_MakePtr_BeamAuthResult_UserCredentialsAuthenticationFlow
 
 // @f4 0x142657c70
-namespace ns_bnet_CallbackBind_MakePtr_15 {
-class CallbackBind_142657c70;
+namespace ns_bnet_CallbackBind_MakePtr_SessionAuthResult_UserCredentialsAuthenticationFlow {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_6
+class bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo
 {
 public:
-    ~bnet_UniquePtr_dtor_6();
+    ~bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo();
 
     void* m_ptr;
     void (*m_deleter)(void*);
@@ -3079,188 +3079,188 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_142657c70* m_ptr;
-    void (*m_deleter)(CallbackBind_142657c70*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_58(CallbackBind_142657c70& source);
-bnet_UniquePtr_dtor_6 bnet_impl_UniquePtrFactory_StaticCast_48(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_8(LocalCallbackBind& source);
+bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_SessionAuthResult_UserCredentialsAuthenticationFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose MakePtr is at 0x142657c70.
-class CallbackBind_142657c70
+class LocalCallbackBind
 {
 public:
-    virtual bnet_UniquePtr_dtor_6 MakePtr();
+    virtual bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo MakePtr();
 };
 
 // src: PDB 1.10.155 0x142657c70
-bnet_UniquePtr_dtor_6 CallbackBind_142657c70::MakePtr()
+bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo LocalCallbackBind::MakePtr()
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_48(bnet_CallbackFactory_Create_58(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_SessionAuthResult_UserCredentialsAuthenticationFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_8(*this));
 }
-}   // namespace ns_bnet_CallbackBind_MakePtr_15
+}   // namespace ns_bnet_CallbackBind_MakePtr_SessionAuthResult_UserCredentialsAuthenticationFlow
 
 // @f4 0x142658e10
-namespace ns_bnet_CallbackBind_ctor_13 {
-extern const void* const bnet_CallbackBind_vftable_43[];
+namespace ns_bnet_CallbackBind_ctor_9 {
+extern const void* const bnet_CallbackBind_vftable_SessionAuthResult_ExternalAuthenticationFlow[];
 extern uint8_t* bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_ctor(uint8_t*, const uint8_t*);
 
 // src: REASONED copy-constructs the base callback, installs its derived table, and copies the three captured words.
 uint8_t* CopyBoundCallback(uint8_t* dest, const uint8_t* source) {
     bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_ctor(dest, source);
-    *reinterpret_cast<const void* const**>(dest) = bnet_CallbackBind_vftable_43;
+    *reinterpret_cast<const void* const**>(dest) = bnet_CallbackBind_vftable_SessionAuthResult_ExternalAuthenticationFlow;
     *reinterpret_cast<uint64_t*>(dest + 0xe70) = *reinterpret_cast<const uint64_t*>(source + 0xe70);
     *reinterpret_cast<uint64_t*>(dest + 0xe78) = *reinterpret_cast<const uint64_t*>(source + 0xe78);
     *reinterpret_cast<uint64_t*>(dest + 0xe80) = *reinterpret_cast<const uint64_t*>(source + 0xe80);
     return dest;
 }
-}   // namespace ns_bnet_CallbackBind_ctor_13
+}   // namespace ns_bnet_CallbackBind_ctor_9
 
 // @f4 0x142658e70
-namespace ns_bnet_CallbackBind_ctor_14 {
+namespace ns_bnet_CallbackBind_ctor_ExternalAuthenticationFlow_uint64 {
 extern "C" {
     extern void* bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable[];
-    extern void* bnet_CallbackBind_vftable_43[];
-    void __fastcall bnet_SessionAuthResult_ctor_void(void* p);
+    extern void* bnet_CallbackBind_vftable_SessionAuthResult_ExternalAuthenticationFlow[];
+    void __fastcall bnet_SessionAuthResult_ctor_2(void* p);
 }
 
-struct _142658e70_Pair {
+struct Pair {
     uint64_t a;
     uint64_t b;
 };
 
-struct _142658e70_Sub1 {
+struct Sub1 {
     uint64_t m00;
-    _142658e70_Sub1() : m00((uint64_t)-1) {}
+    Sub1() : m00((uint64_t)-1) {}
 };
 
-struct _142658e70_Sub2 {
+struct Sub2 {
     uint64_t m00;
     uint8_t m08;
-    _142658e70_Sub2() : m00(0), m08(0) {}
+    Sub2() : m00(0), m08(0) {}
 };
 
-struct _142658e70_Base {
+struct Base {
     void* vtbl;
     uint64_t m08;
     uint8_t m10;
     uint8_t pad11[7];
     uint8_t inner18[0xa28];
 
-    _142658e70_Base() {
+    Base() {
         vtbl = bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable;
         m08 = (uint64_t)-1;
         m10 = 0;
-        bnet_SessionAuthResult_ctor_void(inner18);
+        bnet_SessionAuthResult_ctor_2(inner18);
     }
 };
 
-struct _142658e70_CallbackBind : public _142658e70_Base {
+struct CallbackBind : public Base {
     uint64_t a40;
-    _142658e70_Sub1 s1;
+    Sub1 s1;
     uint8_t padA50[8];
-    _142658e70_Sub2 s2;
+    Sub2 s2;
     uint8_t padA68[0x200];
-    _142658e70_Sub2 s3;
+    Sub2 s3;
     uint8_t padC78[0x1f8];
     void* target;
-    _142658e70_Pair fn;
+    Pair fn;
 
-    _142658e70_CallbackBind(void* tgt, const _142658e70_Pair* method);
+    CallbackBind(void* tgt, const Pair* method);
 };
 
 // Initializes callback wrapper binding target and member pointer pair.
 // src: reasoned name
-_142658e70_CallbackBind::_142658e70_CallbackBind(void* tgt, const _142658e70_Pair* method)
-    : _142658e70_Base()
+CallbackBind::CallbackBind(void* tgt, const Pair* method)
+    : Base()
     , a40(0)
     , target(tgt)
 {
-    vtbl = bnet_CallbackBind_vftable_43;
+    vtbl = bnet_CallbackBind_vftable_SessionAuthResult_ExternalAuthenticationFlow;
     fn = *method;
 }
-}   // namespace ns_bnet_CallbackBind_ctor_14
+}   // namespace ns_bnet_CallbackBind_ctor_ExternalAuthenticationFlow_uint64
 
 // @f4 0x142658f10
-namespace ns_bnet_CallbackBind_ctor_15 {
+namespace ns_bnet_CallbackBind_ctor_10 {
 extern "C" {
     extern void* bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable[];
-    extern void* bnet_CallbackBind_vftable_43[];
-    void __fastcall bnet_SessionAuthResult_ctor_void(void* p);
+    extern void* bnet_CallbackBind_vftable_SessionAuthResult_ExternalAuthenticationFlow[];
+    void __fastcall bnet_SessionAuthResult_ctor_2(void* p);
 }
 
-struct _142658f10_Sub1 {
+struct Sub1 {
     uint64_t m00;
-    _142658f10_Sub1() : m00((uint64_t)-1) {}
+    Sub1() : m00((uint64_t)-1) {}
 };
 
-struct _142658f10_Sub2 {
+struct Sub2 {
     uint64_t m00;
     uint8_t m08;
-    _142658f10_Sub2() : m00(0), m08(0) {}
+    Sub2() : m00(0), m08(0) {}
 };
 
-struct _142658f10_Base {
+struct Base {
     void* vtbl;
     uint64_t m08;
     uint8_t m10;
     uint8_t pad11[7];
     uint8_t inner18[0xa28];
 
-    _142658f10_Base(const _142658f10_Base& o) {
+    Base(const Base& o) {
         vtbl = bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable;
         m08 = o.m08;
         m10 = o.m10;
-        bnet_SessionAuthResult_ctor_void(inner18);
+        bnet_SessionAuthResult_ctor_2(inner18);
     }
 };
 
-struct _142658f10_Tail {
+struct Tail {
     uint64_t q0;
     uint64_t q1;
     uint64_t q2;
 };
 
-struct _142658f10_CallbackWrapper : public _142658f10_Base {
+struct CallbackWrapper : public Base {
     uint64_t a40;
-    _142658f10_Sub1 s1;
+    Sub1 s1;
     uint8_t padA50[8];
-    _142658f10_Sub2 s2;
+    Sub2 s2;
     uint8_t padA68[0x200];
-    _142658f10_Sub2 s3;
+    Sub2 s3;
     uint8_t padC78[0x1f8];
-    _142658f10_Tail tail;
+    Tail tail;
 
-    _142658f10_CallbackWrapper(const _142658f10_CallbackWrapper& o);
+    CallbackWrapper(const CallbackWrapper& o);
 };
 
 // Copies callback wrapper base state, default-constructs slots, and copies trailing handle data.
 // src: reasoned name
-_142658f10_CallbackWrapper::_142658f10_CallbackWrapper(const _142658f10_CallbackWrapper& o)
-    : _142658f10_Base(o)
+CallbackWrapper::CallbackWrapper(const CallbackWrapper& o)
+    : Base(o)
     , a40(0)
 {
-    vtbl = bnet_CallbackBind_vftable_43;
+    vtbl = bnet_CallbackBind_vftable_SessionAuthResult_ExternalAuthenticationFlow;
     tail = o.tail;
 }
-}   // namespace ns_bnet_CallbackBind_ctor_15
+}   // namespace ns_bnet_CallbackBind_ctor_10
 
 // @f4 0x142659720
-namespace ns_bnet_CallbackBind_dtor_16 {
+namespace ns_bnet_CallbackBind_dtor_bnet_std_ExternalAuthenticationFlow {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
     extern char bnet_BaseCallback_vftable[];
 }
 
-void bnet_CallbackBind_dtor_11(void* self)
+void bnet_CallbackBind_dtor_bnet_std_ExternalAuthenticationFlow(void* self)
 {
     *(void**)self = bnet_BaseCallback_vftable;
 }
-}   // namespace ns_bnet_CallbackBind_dtor_16
+}   // namespace ns_bnet_CallbackBind_dtor_bnet_std_ExternalAuthenticationFlow
 
 // @f4 0x142659730
-namespace ns_bnet_CallbackBind_dtor_17 {
+namespace ns_bnet_CallbackBind_dtor_BeamAuthResult_ExternalAuthenticationFlow {
 struct CallbackBase {
     char unk08[0x10];
     void* m_ctx;
@@ -3280,18 +3280,18 @@ Callback::~Callback() {
     }
     m_ctx = 0;
 }
-}   // namespace ns_bnet_CallbackBind_dtor_17
+}   // namespace ns_bnet_CallbackBind_dtor_BeamAuthResult_ExternalAuthenticationFlow
 
 // @f4 0x142659780
-namespace ns_bnet_CallbackBind_dtor_18 {
+namespace ns_bnet_CallbackBind_dtor_SessionAuthResult_ExternalAuthenticationFlow {
 struct Base { virtual ~Base() {} };
 struct Member { ~Member(); };
 struct Obj : Base { unsigned __int64 m_f00; unsigned __int64 m_f08; Member m_f10; unsigned __int64 m_f18; ~Obj() {} };
-void bnet_CallbackBind_dtor_12(Obj* self) { self->Obj::~Obj(); }
-}   // namespace ns_bnet_CallbackBind_dtor_18
+void bnet_CallbackBind_dtor_SessionAuthResult_ExternalAuthenticationFlow(Obj* self) { self->Obj::~Obj(); }
+}   // namespace ns_bnet_CallbackBind_dtor_SessionAuthResult_ExternalAuthenticationFlow
 
 // @f4 0x142659a90
-namespace ns_bnet_CallbackBind_Call_16 {
+namespace ns_bnet_CallbackBind_Call_bnet_std_ExternalAuthenticationFlow {
 typedef void (*Callback)(uint8_t*, uint64_t, uint8_t*, uint64_t, uint8_t*);
 
 struct Object
@@ -3309,7 +3309,7 @@ struct Object
     int32_t index458;
 };
 
-void bnet_CallbackBind_Call_10(Object* object)
+void bnet_CallbackBind_Call_bnet_std_ExternalAuthenticationFlow(Object* object)
 {
     object->callback450(
         object->base448 + object->index458,
@@ -3318,10 +3318,10 @@ void bnet_CallbackBind_Call_10(Object* object)
         object->unknown018,
         &object->unknown020);
 }
-}   // namespace ns_bnet_CallbackBind_Call_16
+}   // namespace ns_bnet_CallbackBind_Call_bnet_std_ExternalAuthenticationFlow
 
 // @f4 0x142659ad0
-namespace ns_bnet_CallbackBind_Call_17 {
+namespace ns_bnet_CallbackBind_Call_BeamAuthResult_ExternalAuthenticationFlow {
 // src: PDB 1.10.155
 
 struct UniquePtr {
@@ -3381,11 +3381,11 @@ void CallbackBind::Call()
     }
     (obj->*fn)(arg0, up, a2, arg3);
 }
-}   // namespace ns_bnet_CallbackBind_Call_17
+}   // namespace ns_bnet_CallbackBind_Call_BeamAuthResult_ExternalAuthenticationFlow
 
 // @f4 0x142659b60
-namespace ns_bnet_CallbackBind_Call_18 {
-extern "C" void bnet_Callback_DefaultData(void*);
+namespace ns_bnet_CallbackBind_Call_SessionAuthResult_ExternalAuthenticationFlow {
+extern "C" void bnet_Callback_DefaultData_SessionAuthResult(void*);
 typedef void (*Fn)(void*, void*, void*, void*, void*);
 struct Obj {
     uint64_t unk0;
@@ -3400,18 +3400,18 @@ struct Obj {
     Fn fn;
     int offE80;
 };
-void bnet_CallbackBind_Call_11(Obj* self) {
+void bnet_CallbackBind_Call_SessionAuthResult_ExternalAuthenticationFlow(Obj* self) {
     void* r9 = self->pA40;
     if (!self->flag10) {
-        bnet_Callback_DefaultData(self);
+        bnet_Callback_DefaultData_SessionAuthResult(self);
     }
     self->fn(self->pE70 + self->offE80, self->p08, &self->u18, r9, &self->uA48);
 }
-}   // namespace ns_bnet_CallbackBind_Call_18
+}   // namespace ns_bnet_CallbackBind_Call_SessionAuthResult_ExternalAuthenticationFlow
 
 // @f4 0x142659bc0
-namespace ns_bnet_CallbackBind_Clone_16 {
-class CallbackBind_142659bc0;
+namespace ns_bnet_CallbackBind_Clone_bnet_std_ExternalAuthenticationFlow {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
 class bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor
@@ -3433,36 +3433,36 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_142659bc0* m_ptr;
-    void (*m_deleter)(CallbackBind_142659bc0*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_59(const CallbackBind_142659bc0& source);
-bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor bnet_impl_UniquePtrFactory_StaticCast_49(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_7(const LocalCallbackBind& source);
+bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor bnet_impl_UniquePtrFactory_StaticCast_bnet_std_ExternalAuthenticationFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose Clone is at 0x142659bc0.
-class CallbackBind_142659bc0
+class LocalCallbackBind
 {
 public:
     virtual bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor Clone() const;
 };
 
 // src: PDB 1.10.155 0x142659bc0
-bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor CallbackBind_142659bc0::Clone() const
+bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor LocalCallbackBind::Clone() const
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_49(bnet_CallbackFactory_Create_59(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_bnet_std_ExternalAuthenticationFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_7(*this));
 }
-}   // namespace ns_bnet_CallbackBind_Clone_16
+}   // namespace ns_bnet_CallbackBind_Clone_bnet_std_ExternalAuthenticationFlow
 
 // @f4 0x142659c20
-namespace ns_bnet_CallbackBind_Clone_17 {
-class CallbackBind_142659c20;
+namespace ns_bnet_CallbackBind_Clone_BeamAuthResult_ExternalAuthenticationFlow {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_48
+class bnet_UniquePtr_dtor_BeamAuthResult_HttpResponseInfo
 {
 public:
-    ~bnet_UniquePtr_dtor_48();
+    ~bnet_UniquePtr_dtor_BeamAuthResult_HttpResponseInfo();
 
     void* m_ptr;
     void (*m_deleter)(void*);
@@ -3478,36 +3478,36 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_142659c20* m_ptr;
-    void (*m_deleter)(CallbackBind_142659c20*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_61(const CallbackBind_142659c20& source);
-bnet_UniquePtr_dtor_48 bnet_impl_UniquePtrFactory_StaticCast_50(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_15(const LocalCallbackBind& source);
+bnet_UniquePtr_dtor_BeamAuthResult_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_BeamAuthResult_ExternalAuthenticationFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose Clone is at 0x142659c20.
-class CallbackBind_142659c20
+class LocalCallbackBind
 {
 public:
-    virtual bnet_UniquePtr_dtor_48 Clone() const;
+    virtual bnet_UniquePtr_dtor_BeamAuthResult_HttpResponseInfo Clone() const;
 };
 
 // src: PDB 1.10.155 0x142659c20
-bnet_UniquePtr_dtor_48 CallbackBind_142659c20::Clone() const
+bnet_UniquePtr_dtor_BeamAuthResult_HttpResponseInfo LocalCallbackBind::Clone() const
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_50(bnet_CallbackFactory_Create_61(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_BeamAuthResult_ExternalAuthenticationFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_15(*this));
 }
-}   // namespace ns_bnet_CallbackBind_Clone_17
+}   // namespace ns_bnet_CallbackBind_Clone_BeamAuthResult_ExternalAuthenticationFlow
 
 // @f4 0x142659c80
-namespace ns_bnet_CallbackBind_Clone_18 {
-class CallbackBind_142659c80;
+namespace ns_bnet_CallbackBind_Clone_SessionAuthResult_ExternalAuthenticationFlow {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_6
+class bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo
 {
 public:
-    ~bnet_UniquePtr_dtor_6();
+    ~bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo();
 
     void* m_ptr;
     void (*m_deleter)(void*);
@@ -3523,30 +3523,30 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_142659c80* m_ptr;
-    void (*m_deleter)(CallbackBind_142659c80*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_63(const CallbackBind_142659c80& source);
-bnet_UniquePtr_dtor_6 bnet_impl_UniquePtrFactory_StaticCast_51(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_9(const LocalCallbackBind& source);
+bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_SessionAuthResult_ExternalAuthenticationFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose Clone is at 0x142659c80.
-class CallbackBind_142659c80
+class LocalCallbackBind
 {
 public:
-    virtual bnet_UniquePtr_dtor_6 Clone() const;
+    virtual bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo Clone() const;
 };
 
 // src: PDB 1.10.155 0x142659c80
-bnet_UniquePtr_dtor_6 CallbackBind_142659c80::Clone() const
+bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo LocalCallbackBind::Clone() const
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_51(bnet_CallbackFactory_Create_63(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_SessionAuthResult_ExternalAuthenticationFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_9(*this));
 }
-}   // namespace ns_bnet_CallbackBind_Clone_18
+}   // namespace ns_bnet_CallbackBind_Clone_SessionAuthResult_ExternalAuthenticationFlow
 
 // @f4 0x142659d70
-namespace ns_bnet_CallbackBind_MakePtr_16 {
-class CallbackBind_142659d70;
+namespace ns_bnet_CallbackBind_MakePtr_bnet_std_ExternalAuthenticationFlow {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
 class bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor
@@ -3568,36 +3568,36 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_142659d70* m_ptr;
-    void (*m_deleter)(CallbackBind_142659d70*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_60(CallbackBind_142659d70& source);
-bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor bnet_impl_UniquePtrFactory_StaticCast_49(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_8(LocalCallbackBind& source);
+bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor bnet_impl_UniquePtrFactory_StaticCast_bnet_std_ExternalAuthenticationFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose MakePtr is at 0x142659d70.
-class CallbackBind_142659d70
+class LocalCallbackBind
 {
 public:
     virtual bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor MakePtr();
 };
 
 // src: PDB 1.10.155 0x142659d70
-bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor CallbackBind_142659d70::MakePtr()
+bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor LocalCallbackBind::MakePtr()
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_49(bnet_CallbackFactory_Create_60(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_bnet_std_ExternalAuthenticationFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_8(*this));
 }
-}   // namespace ns_bnet_CallbackBind_MakePtr_16
+}   // namespace ns_bnet_CallbackBind_MakePtr_bnet_std_ExternalAuthenticationFlow
 
 // @f4 0x142659dd0
-namespace ns_bnet_CallbackBind_MakePtr_17 {
-class CallbackBind_142659dd0;
+namespace ns_bnet_CallbackBind_MakePtr_BeamAuthResult_ExternalAuthenticationFlow {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_48
+class bnet_UniquePtr_dtor_BeamAuthResult_HttpResponseInfo
 {
 public:
-    ~bnet_UniquePtr_dtor_48();
+    ~bnet_UniquePtr_dtor_BeamAuthResult_HttpResponseInfo();
 
     void* m_ptr;
     void (*m_deleter)(void*);
@@ -3613,36 +3613,36 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_142659dd0* m_ptr;
-    void (*m_deleter)(CallbackBind_142659dd0*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_62(CallbackBind_142659dd0& source);
-bnet_UniquePtr_dtor_48 bnet_impl_UniquePtrFactory_StaticCast_50(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_16(LocalCallbackBind& source);
+bnet_UniquePtr_dtor_BeamAuthResult_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_BeamAuthResult_ExternalAuthenticationFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose MakePtr is at 0x142659dd0.
-class CallbackBind_142659dd0
+class LocalCallbackBind
 {
 public:
-    virtual bnet_UniquePtr_dtor_48 MakePtr();
+    virtual bnet_UniquePtr_dtor_BeamAuthResult_HttpResponseInfo MakePtr();
 };
 
 // src: PDB 1.10.155 0x142659dd0
-bnet_UniquePtr_dtor_48 CallbackBind_142659dd0::MakePtr()
+bnet_UniquePtr_dtor_BeamAuthResult_HttpResponseInfo LocalCallbackBind::MakePtr()
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_50(bnet_CallbackFactory_Create_62(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_BeamAuthResult_ExternalAuthenticationFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_16(*this));
 }
-}   // namespace ns_bnet_CallbackBind_MakePtr_17
+}   // namespace ns_bnet_CallbackBind_MakePtr_BeamAuthResult_ExternalAuthenticationFlow
 
 // @f4 0x142659e30
-namespace ns_bnet_CallbackBind_MakePtr_18 {
-class CallbackBind_142659e30;
+namespace ns_bnet_CallbackBind_MakePtr_SessionAuthResult_ExternalAuthenticationFlow {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_6
+class bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo
 {
 public:
-    ~bnet_UniquePtr_dtor_6();
+    ~bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo();
 
     void* m_ptr;
     void (*m_deleter)(void*);
@@ -3658,174 +3658,174 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_142659e30* m_ptr;
-    void (*m_deleter)(CallbackBind_142659e30*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_64(CallbackBind_142659e30& source);
-bnet_UniquePtr_dtor_6 bnet_impl_UniquePtrFactory_StaticCast_51(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_10(LocalCallbackBind& source);
+bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_SessionAuthResult_ExternalAuthenticationFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose MakePtr is at 0x142659e30.
-class CallbackBind_142659e30
+class LocalCallbackBind
 {
 public:
-    virtual bnet_UniquePtr_dtor_6 MakePtr();
+    virtual bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo MakePtr();
 };
 
 // src: PDB 1.10.155 0x142659e30
-bnet_UniquePtr_dtor_6 CallbackBind_142659e30::MakePtr()
+bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo LocalCallbackBind::MakePtr()
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_51(bnet_CallbackFactory_Create_64(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_SessionAuthResult_ExternalAuthenticationFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_10(*this));
 }
-}   // namespace ns_bnet_CallbackBind_MakePtr_18
+}   // namespace ns_bnet_CallbackBind_MakePtr_SessionAuthResult_ExternalAuthenticationFlow
 
 // @f4 0x14265a5d0
-namespace ns_bnet_CallbackBind_ctor_16 {
-extern const void* const bnet_CallbackBind_vftable_45[];
+namespace ns_bnet_CallbackBind_ctor_11 {
+extern const void* const bnet_CallbackBind_vftable_GameCodeAuthenticationFlow[];
 extern uint8_t* bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_ctor(uint8_t*, const uint8_t*);
 
 // src: REASONED copy-constructs the base callback, installs its derived table, and copies the three captured words.
 uint8_t* CopyBoundCallback(uint8_t* dest, const uint8_t* source) {
     bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_ctor(dest, source);
-    *reinterpret_cast<const void* const**>(dest) = bnet_CallbackBind_vftable_45;
+    *reinterpret_cast<const void* const**>(dest) = bnet_CallbackBind_vftable_GameCodeAuthenticationFlow;
     *reinterpret_cast<uint64_t*>(dest + 0xe70) = *reinterpret_cast<const uint64_t*>(source + 0xe70);
     *reinterpret_cast<uint64_t*>(dest + 0xe78) = *reinterpret_cast<const uint64_t*>(source + 0xe78);
     *reinterpret_cast<uint64_t*>(dest + 0xe80) = *reinterpret_cast<const uint64_t*>(source + 0xe80);
     return dest;
 }
-}   // namespace ns_bnet_CallbackBind_ctor_16
+}   // namespace ns_bnet_CallbackBind_ctor_11
 
 // @f4 0x14265a630
-namespace ns_bnet_CallbackBind_ctor_17 {
+namespace ns_bnet_CallbackBind_ctor_GameCodeAuthenticationFlow_uint64 {
 extern "C" {
     extern void* bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable[];
-    extern void* bnet_CallbackBind_vftable_45[];
-    void __fastcall bnet_SessionAuthResult_ctor_void(void* p);
+    extern void* bnet_CallbackBind_vftable_GameCodeAuthenticationFlow[];
+    void __fastcall bnet_SessionAuthResult_ctor_2(void* p);
 }
 
-struct _14265a630_Pair {
+struct Pair {
     uint64_t a;
     uint64_t b;
 };
 
-struct _14265a630_Sub1 {
+struct Sub1 {
     uint64_t m00;
-    _14265a630_Sub1() : m00((uint64_t)-1) {}
+    Sub1() : m00((uint64_t)-1) {}
 };
 
-struct _14265a630_Sub2 {
+struct Sub2 {
     uint64_t m00;
     uint8_t m08;
-    _14265a630_Sub2() : m00(0), m08(0) {}
+    Sub2() : m00(0), m08(0) {}
 };
 
-struct _14265a630_Base {
+struct Base {
     void* vtbl;
     uint64_t m08;
     uint8_t m10;
     uint8_t pad11[7];
     uint8_t inner18[0xa28];
 
-    _14265a630_Base() {
+    Base() {
         vtbl = bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable;
         m08 = (uint64_t)-1;
         m10 = 0;
-        bnet_SessionAuthResult_ctor_void(inner18);
+        bnet_SessionAuthResult_ctor_2(inner18);
     }
 };
 
-struct _14265a630_CallbackBind : public _14265a630_Base {
+struct CallbackBind : public Base {
     uint64_t a40;
-    _14265a630_Sub1 s1;
+    Sub1 s1;
     uint8_t padA50[8];
-    _14265a630_Sub2 s2;
+    Sub2 s2;
     uint8_t padA68[0x200];
-    _14265a630_Sub2 s3;
+    Sub2 s3;
     uint8_t padC78[0x1f8];
     void* target;
-    _14265a630_Pair fn;
+    Pair fn;
 
-    _14265a630_CallbackBind(void* tgt, const _14265a630_Pair* method);
+    CallbackBind(void* tgt, const Pair* method);
 };
 
 // Initializes callback wrapper binding target and member pointer pair.
 // src: reasoned name
-_14265a630_CallbackBind::_14265a630_CallbackBind(void* tgt, const _14265a630_Pair* method)
-    : _14265a630_Base()
+CallbackBind::CallbackBind(void* tgt, const Pair* method)
+    : Base()
     , a40(0)
     , target(tgt)
 {
-    vtbl = bnet_CallbackBind_vftable_45;
+    vtbl = bnet_CallbackBind_vftable_GameCodeAuthenticationFlow;
     fn = *method;
 }
-}   // namespace ns_bnet_CallbackBind_ctor_17
+}   // namespace ns_bnet_CallbackBind_ctor_GameCodeAuthenticationFlow_uint64
 
 // @f4 0x14265a6d0
-namespace ns_bnet_CallbackBind_ctor_18 {
+namespace ns_bnet_CallbackBind_ctor_12 {
 extern "C" {
     extern void* bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable[];
-    extern void* bnet_CallbackBind_vftable_45[];
-    void __fastcall bnet_SessionAuthResult_ctor_void(void* p);
+    extern void* bnet_CallbackBind_vftable_GameCodeAuthenticationFlow[];
+    void __fastcall bnet_SessionAuthResult_ctor_2(void* p);
 }
 
-struct _14265a6d0_Sub1 {
+struct Sub1 {
     uint64_t m00;
-    _14265a6d0_Sub1() : m00((uint64_t)-1) {}
+    Sub1() : m00((uint64_t)-1) {}
 };
 
-struct _14265a6d0_Sub2 {
+struct Sub2 {
     uint64_t m00;
     uint8_t m08;
-    _14265a6d0_Sub2() : m00(0), m08(0) {}
+    Sub2() : m00(0), m08(0) {}
 };
 
-struct _14265a6d0_Base {
+struct Base {
     void* vtbl;
     uint64_t m08;
     uint8_t m10;
     uint8_t pad11[7];
     uint8_t inner18[0xa28];
 
-    _14265a6d0_Base(const _14265a6d0_Base& o) {
+    Base(const Base& o) {
         vtbl = bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable;
         m08 = o.m08;
         m10 = o.m10;
-        bnet_SessionAuthResult_ctor_void(inner18);
+        bnet_SessionAuthResult_ctor_2(inner18);
     }
 };
 
-struct _14265a6d0_Tail {
+struct Tail {
     uint64_t q0;
     uint64_t q1;
     uint64_t q2;
 };
 
-struct _14265a6d0_CallbackWrapper : public _14265a6d0_Base {
+struct CallbackWrapper : public Base {
     uint64_t a40;
-    _14265a6d0_Sub1 s1;
+    Sub1 s1;
     uint8_t padA50[8];
-    _14265a6d0_Sub2 s2;
+    Sub2 s2;
     uint8_t padA68[0x200];
-    _14265a6d0_Sub2 s3;
+    Sub2 s3;
     uint8_t padC78[0x1f8];
-    _14265a6d0_Tail tail;
+    Tail tail;
 
-    _14265a6d0_CallbackWrapper(const _14265a6d0_CallbackWrapper& o);
+    CallbackWrapper(const CallbackWrapper& o);
 };
 
 // Copies callback wrapper base state, default-constructs slots, and copies trailing handle data.
 // src: reasoned name
-_14265a6d0_CallbackWrapper::_14265a6d0_CallbackWrapper(const _14265a6d0_CallbackWrapper& o)
-    : _14265a6d0_Base(o)
+CallbackWrapper::CallbackWrapper(const CallbackWrapper& o)
+    : Base(o)
     , a40(0)
 {
-    vtbl = bnet_CallbackBind_vftable_45;
+    vtbl = bnet_CallbackBind_vftable_GameCodeAuthenticationFlow;
     tail = o.tail;
 }
-}   // namespace ns_bnet_CallbackBind_ctor_18
+}   // namespace ns_bnet_CallbackBind_ctor_12
 
 // @f4 0x14265a980
-namespace ns_bnet_CallbackBind_dtor_19 {
+namespace ns_bnet_CallbackBind_dtor_GameCodeAuthenticationFlow {
 
 void bnet_SessionAuthResult_dtor(void*);
 
@@ -3847,16 +3847,16 @@ struct Obj : BaseCallback {
 };
 
 // src: PC_PDB_2019 0x14265a980
-void bnet_CallbackBind_dtor_13(Obj* self)
+void bnet_CallbackBind_dtor_GameCodeAuthenticationFlow(Obj* self)
 {
     self->Obj::~Obj();
 }
 
-}   // namespace ns_bnet_CallbackBind_dtor_19
+}   // namespace ns_bnet_CallbackBind_dtor_GameCodeAuthenticationFlow
 
 // @f4 0x14265aab0
-namespace ns_bnet_CallbackBind_Call_19 {
-extern "C" void bnet_Callback_DefaultData(void*);
+namespace ns_bnet_CallbackBind_Call_GameCodeAuthenticationFlow {
+extern "C" void bnet_Callback_DefaultData_SessionAuthResult(void*);
 typedef void (*Fn)(void*, void*, void*, void*, void*);
 struct Obj {
     uint64_t unk0;
@@ -3871,24 +3871,24 @@ struct Obj {
     Fn fn;
     int offE80;
 };
-void bnet_CallbackBind_Call_12(Obj* self) {
+void bnet_CallbackBind_Call_GameCodeAuthenticationFlow(Obj* self) {
     void* r9 = self->pA40;
     if (!self->flag10) {
-        bnet_Callback_DefaultData(self);
+        bnet_Callback_DefaultData_SessionAuthResult(self);
     }
     self->fn(self->pE70 + self->offE80, self->p08, &self->u18, r9, &self->uA48);
 }
-}   // namespace ns_bnet_CallbackBind_Call_19
+}   // namespace ns_bnet_CallbackBind_Call_GameCodeAuthenticationFlow
 
 // @f4 0x14265ab10
-namespace ns_bnet_CallbackBind_Clone_19 {
-class CallbackBind_14265ab10;
+namespace ns_bnet_CallbackBind_Clone_GameCodeAuthenticationFlow {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_6
+class bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo
 {
 public:
-    ~bnet_UniquePtr_dtor_6();
+    ~bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo();
 
     void* m_ptr;
     void (*m_deleter)(void*);
@@ -3904,36 +3904,36 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_14265ab10* m_ptr;
-    void (*m_deleter)(CallbackBind_14265ab10*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_65(const CallbackBind_14265ab10& source);
-bnet_UniquePtr_dtor_6 bnet_impl_UniquePtrFactory_StaticCast_52(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_11(const LocalCallbackBind& source);
+bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_GameCodeAuthenticationFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose Clone is at 0x14265ab10.
-class CallbackBind_14265ab10
+class LocalCallbackBind
 {
 public:
-    virtual bnet_UniquePtr_dtor_6 Clone() const;
+    virtual bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo Clone() const;
 };
 
 // src: PDB 1.10.155 0x14265ab10
-bnet_UniquePtr_dtor_6 CallbackBind_14265ab10::Clone() const
+bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo LocalCallbackBind::Clone() const
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_52(bnet_CallbackFactory_Create_65(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_GameCodeAuthenticationFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_11(*this));
 }
-}   // namespace ns_bnet_CallbackBind_Clone_19
+}   // namespace ns_bnet_CallbackBind_Clone_GameCodeAuthenticationFlow
 
 // @f4 0x14265ab70
-namespace ns_bnet_CallbackBind_MakePtr_19 {
-class CallbackBind_14265ab70;
+namespace ns_bnet_CallbackBind_MakePtr_GameCodeAuthenticationFlow {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_6
+class bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo
 {
 public:
-    ~bnet_UniquePtr_dtor_6();
+    ~bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo();
 
     void* m_ptr;
     void (*m_deleter)(void*);
@@ -3949,43 +3949,43 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_14265ab70* m_ptr;
-    void (*m_deleter)(CallbackBind_14265ab70*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_66(CallbackBind_14265ab70& source);
-bnet_UniquePtr_dtor_6 bnet_impl_UniquePtrFactory_StaticCast_52(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_12(LocalCallbackBind& source);
+bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_GameCodeAuthenticationFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose MakePtr is at 0x14265ab70.
-class CallbackBind_14265ab70
+class LocalCallbackBind
 {
 public:
-    virtual bnet_UniquePtr_dtor_6 MakePtr();
+    virtual bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo MakePtr();
 };
 
 // src: PDB 1.10.155 0x14265ab70
-bnet_UniquePtr_dtor_6 CallbackBind_14265ab70::MakePtr()
+bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo LocalCallbackBind::MakePtr()
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_52(bnet_CallbackFactory_Create_66(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_GameCodeAuthenticationFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_12(*this));
 }
-}   // namespace ns_bnet_CallbackBind_MakePtr_19
+}   // namespace ns_bnet_CallbackBind_MakePtr_GameCodeAuthenticationFlow
 
 // @f4 0x14265bf00
-namespace ns_bnet_CallbackBind_dtor_20 {
+namespace ns_bnet_CallbackBind_dtor_bnet_std_UnlinkAccountFlow {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
     extern char bnet_BaseCallback_vftable[];
 }
 
-void bnet_CallbackBind_dtor_14(void* self)
+void bnet_CallbackBind_dtor_UnlinkAccountFlow(void* self)
 {
     *(void**)self = bnet_BaseCallback_vftable;
 }
-}   // namespace ns_bnet_CallbackBind_dtor_20
+}   // namespace ns_bnet_CallbackBind_dtor_bnet_std_UnlinkAccountFlow
 
 // @f4 0x14265bf10
-namespace ns_bnet_CallbackBind_dtor_21 {
+namespace ns_bnet_CallbackBind_dtor_UpgradeTokenResult {
 struct CallbackBase {
     char unk08[0x10];
     void* m_ctx;
@@ -4005,10 +4005,10 @@ Callback::~Callback() {
     }
     m_ctx = 0;
 }
-}   // namespace ns_bnet_CallbackBind_dtor_21
+}   // namespace ns_bnet_CallbackBind_dtor_UpgradeTokenResult
 
 // @f4 0x14265c380
-namespace ns_bnet_CallbackBind_Call_20 {
+namespace ns_bnet_CallbackBind_Call_bnet_std_UnlinkAccountFlow {
 typedef void (*Callback)(uint8_t*, uint64_t, uint8_t*, uint64_t, uint8_t*);
 
 struct Object
@@ -4026,7 +4026,7 @@ struct Object
     int32_t index458;
 };
 
-void bnet_CallbackBind_Call_13(Object* object)
+void bnet_CallbackBind_Call_UnlinkAccountFlow(Object* object)
 {
     object->callback450(
         object->base448 + object->index458,
@@ -4035,10 +4035,10 @@ void bnet_CallbackBind_Call_13(Object* object)
         object->unknown018,
         &object->unknown020);
 }
-}   // namespace ns_bnet_CallbackBind_Call_20
+}   // namespace ns_bnet_CallbackBind_Call_bnet_std_UnlinkAccountFlow
 
 // @f4 0x14265c3c0
-namespace ns_bnet_CallbackBind_Call_21 {
+namespace ns_bnet_CallbackBind_Call_UpgradeTokenResult {
 // src: PDB 1.10.155
 
 struct UniquePtr {
@@ -4098,11 +4098,11 @@ void CallbackBind::Call()
     }
     (obj->*fn)(arg0, up, a2, arg3);
 }
-}   // namespace ns_bnet_CallbackBind_Call_21
+}   // namespace ns_bnet_CallbackBind_Call_UpgradeTokenResult
 
 // @f4 0x14265c460
-namespace ns_bnet_CallbackBind_Clone_20 {
-class CallbackBind_14265c460;
+namespace ns_bnet_CallbackBind_Clone_bnet_std_UnlinkAccountFlow {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
 class bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor
@@ -4124,36 +4124,36 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_14265c460* m_ptr;
-    void (*m_deleter)(CallbackBind_14265c460*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_67(const CallbackBind_14265c460& source);
-bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor bnet_impl_UniquePtrFactory_StaticCast_53(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_9(const LocalCallbackBind& source);
+bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor bnet_impl_UniquePtrFactory_StaticCast_bnet_std_UnlinkAccountFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose Clone is at 0x14265c460.
-class CallbackBind_14265c460
+class LocalCallbackBind
 {
 public:
     virtual bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor Clone() const;
 };
 
 // src: PDB 1.10.155 0x14265c460
-bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor CallbackBind_14265c460::Clone() const
+bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor LocalCallbackBind::Clone() const
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_53(bnet_CallbackFactory_Create_67(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_bnet_std_UnlinkAccountFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_9(*this));
 }
-}   // namespace ns_bnet_CallbackBind_Clone_20
+}   // namespace ns_bnet_CallbackBind_Clone_bnet_std_UnlinkAccountFlow
 
 // @f4 0x14265c4c0
-namespace ns_bnet_CallbackBind_Clone_21 {
-class CallbackBind_14265c4c0;
+namespace ns_bnet_CallbackBind_Clone_UpgradeTokenResult {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_55
+class bnet_UniquePtr_dtor_UpgradeTokenResult_HttpResponseInfo
 {
 public:
-    ~bnet_UniquePtr_dtor_55();
+    ~bnet_UniquePtr_dtor_UpgradeTokenResult_HttpResponseInfo();
 
     void* m_ptr;
     void (*m_deleter)(void*);
@@ -4169,30 +4169,30 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_14265c4c0* m_ptr;
-    void (*m_deleter)(CallbackBind_14265c4c0*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_69(const CallbackBind_14265c4c0& source);
-bnet_UniquePtr_dtor_55 bnet_impl_UniquePtrFactory_StaticCast_54(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_17(const LocalCallbackBind& source);
+bnet_UniquePtr_dtor_UpgradeTokenResult_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_UpgradeTokenResult_UnlinkAccountFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose Clone is at 0x14265c4c0.
-class CallbackBind_14265c4c0
+class LocalCallbackBind
 {
 public:
-    virtual bnet_UniquePtr_dtor_55 Clone() const;
+    virtual bnet_UniquePtr_dtor_UpgradeTokenResult_HttpResponseInfo Clone() const;
 };
 
 // src: PDB 1.10.155 0x14265c4c0
-bnet_UniquePtr_dtor_55 CallbackBind_14265c4c0::Clone() const
+bnet_UniquePtr_dtor_UpgradeTokenResult_HttpResponseInfo LocalCallbackBind::Clone() const
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_54(bnet_CallbackFactory_Create_69(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_UpgradeTokenResult_UnlinkAccountFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_17(*this));
 }
-}   // namespace ns_bnet_CallbackBind_Clone_21
+}   // namespace ns_bnet_CallbackBind_Clone_UpgradeTokenResult
 
 // @f4 0x14265c5f0
-namespace ns_bnet_CallbackBind_MakePtr_20 {
-class CallbackBind_14265c5f0;
+namespace ns_bnet_CallbackBind_MakePtr_bnet_std_UnlinkAccountFlow {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
 class bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor
@@ -4214,36 +4214,36 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_14265c5f0* m_ptr;
-    void (*m_deleter)(CallbackBind_14265c5f0*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_68(CallbackBind_14265c5f0& source);
-bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor bnet_impl_UniquePtrFactory_StaticCast_53(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_10(LocalCallbackBind& source);
+bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor bnet_impl_UniquePtrFactory_StaticCast_bnet_std_UnlinkAccountFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose MakePtr is at 0x14265c5f0.
-class CallbackBind_14265c5f0
+class LocalCallbackBind
 {
 public:
     virtual bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor MakePtr();
 };
 
 // src: PDB 1.10.155 0x14265c5f0
-bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor CallbackBind_14265c5f0::MakePtr()
+bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor LocalCallbackBind::MakePtr()
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_53(bnet_CallbackFactory_Create_68(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_bnet_std_UnlinkAccountFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_10(*this));
 }
-}   // namespace ns_bnet_CallbackBind_MakePtr_20
+}   // namespace ns_bnet_CallbackBind_MakePtr_bnet_std_UnlinkAccountFlow
 
 // @f4 0x14265c650
-namespace ns_bnet_CallbackBind_MakePtr_21 {
-class CallbackBind_14265c650;
+namespace ns_bnet_CallbackBind_MakePtr_UpgradeTokenResult {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_55
+class bnet_UniquePtr_dtor_UpgradeTokenResult_HttpResponseInfo
 {
 public:
-    ~bnet_UniquePtr_dtor_55();
+    ~bnet_UniquePtr_dtor_UpgradeTokenResult_HttpResponseInfo();
 
     void* m_ptr;
     void (*m_deleter)(void*);
@@ -4259,29 +4259,29 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_14265c650* m_ptr;
-    void (*m_deleter)(CallbackBind_14265c650*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_70(CallbackBind_14265c650& source);
-bnet_UniquePtr_dtor_55 bnet_impl_UniquePtrFactory_StaticCast_54(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_18(LocalCallbackBind& source);
+bnet_UniquePtr_dtor_UpgradeTokenResult_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_UpgradeTokenResult_UnlinkAccountFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose MakePtr is at 0x14265c650.
-class CallbackBind_14265c650
+class LocalCallbackBind
 {
 public:
-    virtual bnet_UniquePtr_dtor_55 MakePtr();
+    virtual bnet_UniquePtr_dtor_UpgradeTokenResult_HttpResponseInfo MakePtr();
 };
 
 // src: PDB 1.10.155 0x14265c650
-bnet_UniquePtr_dtor_55 CallbackBind_14265c650::MakePtr()
+bnet_UniquePtr_dtor_UpgradeTokenResult_HttpResponseInfo LocalCallbackBind::MakePtr()
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_54(bnet_CallbackFactory_Create_70(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_UpgradeTokenResult_UnlinkAccountFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_18(*this));
 }
-}   // namespace ns_bnet_CallbackBind_MakePtr_21
+}   // namespace ns_bnet_CallbackBind_MakePtr_UpgradeTokenResult
 
 // @f4 0x142661cd0
-namespace ns_bnet_CallbackBind_dtor_22 {
+namespace ns_bnet_CallbackBind_dtor_ExternalAccountInfo {
 struct CallbackBase {
     char unk08[0x10];
     void* m_ctx;
@@ -4301,10 +4301,10 @@ Callback::~Callback() {
     }
     m_ctx = 0;
 }
-}   // namespace ns_bnet_CallbackBind_dtor_22
+}   // namespace ns_bnet_CallbackBind_dtor_ExternalAccountInfo
 
 // @f4 0x142662150
-namespace ns_bnet_CallbackBind_Call_22 {
+namespace ns_bnet_CallbackBind_Call_ExternalAccountInfo {
 // src: PDB 1.10.155
 
 struct UniquePtr {
@@ -4364,17 +4364,17 @@ void CallbackBind::Call()
     }
     (obj->*fn)(arg0, up, a2, arg3);
 }
-}   // namespace ns_bnet_CallbackBind_Call_22
+}   // namespace ns_bnet_CallbackBind_Call_ExternalAccountInfo
 
 // @f4 0x142662200
-namespace ns_bnet_CallbackBind_Clone_22 {
-class CallbackBind_142662200;
+namespace ns_bnet_CallbackBind_Clone_ExternalAccountInfo {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_61
+class bnet_UniquePtr_dtor_ExternalAccountInfo_HttpResponseInfo
 {
 public:
-    ~bnet_UniquePtr_dtor_61();
+    ~bnet_UniquePtr_dtor_ExternalAccountInfo_HttpResponseInfo();
 
     void* m_ptr;
     void (*m_deleter)(void*);
@@ -4390,36 +4390,36 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_142662200* m_ptr;
-    void (*m_deleter)(CallbackBind_142662200*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_71(const CallbackBind_142662200& source);
-bnet_UniquePtr_dtor_61 bnet_impl_UniquePtrFactory_StaticCast_58(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_19(const LocalCallbackBind& source);
+bnet_UniquePtr_dtor_ExternalAccountInfo_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_RetrieveExternalAccountJob(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose Clone is at 0x142662200.
-class CallbackBind_142662200
+class LocalCallbackBind
 {
 public:
-    virtual bnet_UniquePtr_dtor_61 Clone() const;
+    virtual bnet_UniquePtr_dtor_ExternalAccountInfo_HttpResponseInfo Clone() const;
 };
 
 // src: PDB 1.10.155 0x142662200
-bnet_UniquePtr_dtor_61 CallbackBind_142662200::Clone() const
+bnet_UniquePtr_dtor_ExternalAccountInfo_HttpResponseInfo LocalCallbackBind::Clone() const
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_58(bnet_CallbackFactory_Create_71(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_RetrieveExternalAccountJob(bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_19(*this));
 }
-}   // namespace ns_bnet_CallbackBind_Clone_22
+}   // namespace ns_bnet_CallbackBind_Clone_ExternalAccountInfo
 
 // @f4 0x142662560
-namespace ns_bnet_CallbackBind_MakePtr_22 {
-class CallbackBind_142662560;
+namespace ns_bnet_CallbackBind_MakePtr_ExternalAccountInfo {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_61
+class bnet_UniquePtr_dtor_ExternalAccountInfo_HttpResponseInfo
 {
 public:
-    ~bnet_UniquePtr_dtor_61();
+    ~bnet_UniquePtr_dtor_ExternalAccountInfo_HttpResponseInfo();
 
     void* m_ptr;
     void (*m_deleter)(void*);
@@ -4435,183 +4435,183 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_142662560* m_ptr;
-    void (*m_deleter)(CallbackBind_142662560*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_72(CallbackBind_142662560& source);
-bnet_UniquePtr_dtor_61 bnet_impl_UniquePtrFactory_StaticCast_58(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_20(LocalCallbackBind& source);
+bnet_UniquePtr_dtor_ExternalAccountInfo_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_RetrieveExternalAccountJob(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose MakePtr is at 0x142662560.
-class CallbackBind_142662560
+class LocalCallbackBind
 {
 public:
-    virtual bnet_UniquePtr_dtor_61 MakePtr();
+    virtual bnet_UniquePtr_dtor_ExternalAccountInfo_HttpResponseInfo MakePtr();
 };
 
 // src: PDB 1.10.155 0x142662560
-bnet_UniquePtr_dtor_61 CallbackBind_142662560::MakePtr()
+bnet_UniquePtr_dtor_ExternalAccountInfo_HttpResponseInfo LocalCallbackBind::MakePtr()
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_58(bnet_CallbackFactory_Create_72(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_RetrieveExternalAccountJob(bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_20(*this));
 }
-}   // namespace ns_bnet_CallbackBind_MakePtr_22
+}   // namespace ns_bnet_CallbackBind_MakePtr_ExternalAccountInfo
 
 // @f4 0x142668af0
-namespace ns_bnet_CallbackBind_ctor_19 {
-extern const void* const bnet_CallbackBind_vftable_49[];
+namespace ns_bnet_CallbackBind_ctor_13 {
+extern const void* const bnet_CallbackBind_vftable_GameAccountLinkFlow[];
 extern uint8_t* bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_ctor(uint8_t*, const uint8_t*);
 
 // src: REASONED copy-constructs the base callback, installs its derived table, and copies the three captured words.
 uint8_t* CopyBoundCallback(uint8_t* dest, const uint8_t* source) {
     bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_ctor(dest, source);
-    *reinterpret_cast<const void* const**>(dest) = bnet_CallbackBind_vftable_49;
+    *reinterpret_cast<const void* const**>(dest) = bnet_CallbackBind_vftable_GameAccountLinkFlow;
     *reinterpret_cast<uint64_t*>(dest + 0xe70) = *reinterpret_cast<const uint64_t*>(source + 0xe70);
     *reinterpret_cast<uint64_t*>(dest + 0xe78) = *reinterpret_cast<const uint64_t*>(source + 0xe78);
     *reinterpret_cast<uint64_t*>(dest + 0xe80) = *reinterpret_cast<const uint64_t*>(source + 0xe80);
     return dest;
 }
-}   // namespace ns_bnet_CallbackBind_ctor_19
+}   // namespace ns_bnet_CallbackBind_ctor_13
 
 // @f4 0x142668b50
-namespace ns_bnet_CallbackBind_ctor_20 {
+namespace ns_bnet_CallbackBind_ctor_GameAccountLinkFlow_uint64 {
 extern "C" {
     extern void* bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable[];
-    extern void* bnet_CallbackBind_vftable_49[];
-    void __fastcall bnet_SessionAuthResult_ctor_void(void* p);
+    extern void* bnet_CallbackBind_vftable_GameAccountLinkFlow[];
+    void __fastcall bnet_SessionAuthResult_ctor_2(void* p);
 }
 
-struct _142668b50_Pair {
+struct Pair {
     uint64_t a;
     uint64_t b;
 };
 
-struct _142668b50_Sub1 {
+struct Sub1 {
     uint64_t m00;
-    _142668b50_Sub1() : m00((uint64_t)-1) {}
+    Sub1() : m00((uint64_t)-1) {}
 };
 
-struct _142668b50_Sub2 {
+struct Sub2 {
     uint64_t m00;
     uint8_t m08;
-    _142668b50_Sub2() : m00(0), m08(0) {}
+    Sub2() : m00(0), m08(0) {}
 };
 
-struct _142668b50_Base {
+struct Base {
     void* vtbl;
     uint64_t m08;
     uint8_t m10;
     uint8_t pad11[7];
     uint8_t inner18[0xa28];
 
-    _142668b50_Base() {
+    Base() {
         vtbl = bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable;
         m08 = (uint64_t)-1;
         m10 = 0;
-        bnet_SessionAuthResult_ctor_void(inner18);
+        bnet_SessionAuthResult_ctor_2(inner18);
     }
 };
 
-struct _142668b50_CallbackBind : public _142668b50_Base {
+struct CallbackBind : public Base {
     uint64_t a40;
-    _142668b50_Sub1 s1;
+    Sub1 s1;
     uint8_t padA50[8];
-    _142668b50_Sub2 s2;
+    Sub2 s2;
     uint8_t padA68[0x200];
-    _142668b50_Sub2 s3;
+    Sub2 s3;
     uint8_t padC78[0x1f8];
     void* target;
-    _142668b50_Pair fn;
+    Pair fn;
 
-    _142668b50_CallbackBind(void* tgt, const _142668b50_Pair* method);
+    CallbackBind(void* tgt, const Pair* method);
 };
 
 // Initializes callback wrapper binding target and member pointer pair.
 // src: reasoned name
-_142668b50_CallbackBind::_142668b50_CallbackBind(void* tgt, const _142668b50_Pair* method)
-    : _142668b50_Base()
+CallbackBind::CallbackBind(void* tgt, const Pair* method)
+    : Base()
     , a40(0)
     , target(tgt)
 {
-    vtbl = bnet_CallbackBind_vftable_49;
+    vtbl = bnet_CallbackBind_vftable_GameAccountLinkFlow;
     fn = *method;
 }
-}   // namespace ns_bnet_CallbackBind_ctor_20
+}   // namespace ns_bnet_CallbackBind_ctor_GameAccountLinkFlow_uint64
 
 // @f4 0x142668bf0
-namespace ns_bnet_CallbackBind_ctor_21 {
+namespace ns_bnet_CallbackBind_ctor_14 {
 extern "C" {
     extern void* bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable[];
-    extern void* bnet_CallbackBind_vftable_49[];
-    void __fastcall bnet_SessionAuthResult_ctor_void(void* p);
+    extern void* bnet_CallbackBind_vftable_GameAccountLinkFlow[];
+    void __fastcall bnet_SessionAuthResult_ctor_2(void* p);
 }
 
-struct _142668bf0_Sub1 {
+struct Sub1 {
     uint64_t m00;
-    _142668bf0_Sub1() : m00((uint64_t)-1) {}
+    Sub1() : m00((uint64_t)-1) {}
 };
 
-struct _142668bf0_Sub2 {
+struct Sub2 {
     uint64_t m00;
     uint8_t m08;
-    _142668bf0_Sub2() : m00(0), m08(0) {}
+    Sub2() : m00(0), m08(0) {}
 };
 
-struct _142668bf0_Base {
+struct Base {
     void* vtbl;
     uint64_t m08;
     uint8_t m10;
     uint8_t pad11[7];
     uint8_t inner18[0xa28];
 
-    _142668bf0_Base(const _142668bf0_Base& o) {
+    Base(const Base& o) {
         vtbl = bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable;
         m08 = o.m08;
         m10 = o.m10;
-        bnet_SessionAuthResult_ctor_void(inner18);
+        bnet_SessionAuthResult_ctor_2(inner18);
     }
 };
 
-struct _142668bf0_Tail {
+struct Tail {
     uint64_t q0;
     uint64_t q1;
     uint64_t q2;
 };
 
-struct _142668bf0_CallbackWrapper : public _142668bf0_Base {
+struct CallbackWrapper : public Base {
     uint64_t a40;
-    _142668bf0_Sub1 s1;
+    Sub1 s1;
     uint8_t padA50[8];
-    _142668bf0_Sub2 s2;
+    Sub2 s2;
     uint8_t padA68[0x200];
-    _142668bf0_Sub2 s3;
+    Sub2 s3;
     uint8_t padC78[0x1f8];
-    _142668bf0_Tail tail;
+    Tail tail;
 
-    _142668bf0_CallbackWrapper(const _142668bf0_CallbackWrapper& o);
+    CallbackWrapper(const CallbackWrapper& o);
 };
 
 // Copies callback wrapper base state, default-constructs slots, and copies trailing handle data.
 // src: reasoned name
-_142668bf0_CallbackWrapper::_142668bf0_CallbackWrapper(const _142668bf0_CallbackWrapper& o)
-    : _142668bf0_Base(o)
+CallbackWrapper::CallbackWrapper(const CallbackWrapper& o)
+    : Base(o)
     , a40(0)
 {
-    vtbl = bnet_CallbackBind_vftable_49;
+    vtbl = bnet_CallbackBind_vftable_GameAccountLinkFlow;
     tail = o.tail;
 }
-}   // namespace ns_bnet_CallbackBind_ctor_21
+}   // namespace ns_bnet_CallbackBind_ctor_14
 
 // @f4 0x142668eb0
-namespace ns_bnet_CallbackBind_dtor_23 {
+namespace ns_bnet_CallbackBind_dtor_GameAccountLinkFlow {
 struct Base { virtual ~Base() {} };
 struct Member { ~Member(); };
 struct Obj : Base { unsigned __int64 m_f00; unsigned __int64 m_f08; Member m_f10; unsigned __int64 m_f18; ~Obj() {} };
-void bnet_CallbackBind_dtor_15(Obj* self) { self->Obj::~Obj(); }
-}   // namespace ns_bnet_CallbackBind_dtor_23
+void bnet_CallbackBind_dtor_GameAccountLinkFlow(Obj* self) { self->Obj::~Obj(); }
+}   // namespace ns_bnet_CallbackBind_dtor_GameAccountLinkFlow
 
 // @f4 0x142668fe0
-namespace ns_bnet_CallbackBind_Call_23 {
-extern "C" void bnet_Callback_DefaultData(void*);
+namespace ns_bnet_CallbackBind_Call_GameAccountLinkFlow {
+extern "C" void bnet_Callback_DefaultData_SessionAuthResult(void*);
 typedef void (*Fn)(void*, void*, void*, void*, void*);
 struct Obj {
     uint64_t unk0;
@@ -4626,24 +4626,24 @@ struct Obj {
     Fn fn;
     int offE80;
 };
-void bnet_CallbackBind_Call_14(Obj* self) {
+void bnet_CallbackBind_Call_GameAccountLinkFlow(Obj* self) {
     void* r9 = self->pA40;
     if (!self->flag10) {
-        bnet_Callback_DefaultData(self);
+        bnet_Callback_DefaultData_SessionAuthResult(self);
     }
     self->fn(self->pE70 + self->offE80, self->p08, &self->u18, r9, &self->uA48);
 }
-}   // namespace ns_bnet_CallbackBind_Call_23
+}   // namespace ns_bnet_CallbackBind_Call_GameAccountLinkFlow
 
 // @f4 0x142669040
-namespace ns_bnet_CallbackBind_Clone_23 {
-class CallbackBind_142669040;
+namespace ns_bnet_CallbackBind_Clone_GameAccountLinkFlow {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_6
+class bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo
 {
 public:
-    ~bnet_UniquePtr_dtor_6();
+    ~bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo();
 
     void* m_ptr;
     void (*m_deleter)(void*);
@@ -4659,36 +4659,36 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_142669040* m_ptr;
-    void (*m_deleter)(CallbackBind_142669040*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_73(const CallbackBind_142669040& source);
-bnet_UniquePtr_dtor_6 bnet_impl_UniquePtrFactory_StaticCast_61(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_13(const LocalCallbackBind& source);
+bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_GameAccountLinkFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose Clone is at 0x142669040.
-class CallbackBind_142669040
+class LocalCallbackBind
 {
 public:
-    virtual bnet_UniquePtr_dtor_6 Clone() const;
+    virtual bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo Clone() const;
 };
 
 // src: PDB 1.10.155 0x142669040
-bnet_UniquePtr_dtor_6 CallbackBind_142669040::Clone() const
+bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo LocalCallbackBind::Clone() const
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_61(bnet_CallbackFactory_Create_73(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_GameAccountLinkFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_13(*this));
 }
-}   // namespace ns_bnet_CallbackBind_Clone_23
+}   // namespace ns_bnet_CallbackBind_Clone_GameAccountLinkFlow
 
 // @f4 0x1426690a0
-namespace ns_bnet_CallbackBind_MakePtr_23 {
-class CallbackBind_1426690a0;
+namespace ns_bnet_CallbackBind_MakePtr_GameAccountLinkFlow {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_6
+class bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo
 {
 public:
-    ~bnet_UniquePtr_dtor_6();
+    ~bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo();
 
     void* m_ptr;
     void (*m_deleter)(void*);
@@ -4704,183 +4704,183 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_1426690a0* m_ptr;
-    void (*m_deleter)(CallbackBind_1426690a0*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_74(CallbackBind_1426690a0& source);
-bnet_UniquePtr_dtor_6 bnet_impl_UniquePtrFactory_StaticCast_61(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_14(LocalCallbackBind& source);
+bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_GameAccountLinkFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose MakePtr is at 0x1426690a0.
-class CallbackBind_1426690a0
+class LocalCallbackBind
 {
 public:
-    virtual bnet_UniquePtr_dtor_6 MakePtr();
+    virtual bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo MakePtr();
 };
 
 // src: PDB 1.10.155 0x1426690a0
-bnet_UniquePtr_dtor_6 CallbackBind_1426690a0::MakePtr()
+bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo LocalCallbackBind::MakePtr()
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_61(bnet_CallbackFactory_Create_74(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_GameAccountLinkFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_14(*this));
 }
-}   // namespace ns_bnet_CallbackBind_MakePtr_23
+}   // namespace ns_bnet_CallbackBind_MakePtr_GameAccountLinkFlow
 
 // @f4 0x1426695a0
-namespace ns_bnet_CallbackBind_ctor_22 {
-extern const void* const bnet_CallbackBind_vftable_50[];
+namespace ns_bnet_CallbackBind_ctor_15 {
+extern const void* const bnet_CallbackBind_vftable_GameAccountLinkConflictResolveFlow[];
 extern uint8_t* bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_ctor(uint8_t*, const uint8_t*);
 
 // src: REASONED copy-constructs the base callback, installs its derived table, and copies the three captured words.
 uint8_t* CopyBoundCallback(uint8_t* dest, const uint8_t* source) {
     bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_ctor(dest, source);
-    *reinterpret_cast<const void* const**>(dest) = bnet_CallbackBind_vftable_50;
+    *reinterpret_cast<const void* const**>(dest) = bnet_CallbackBind_vftable_GameAccountLinkConflictResolveFlow;
     *reinterpret_cast<uint64_t*>(dest + 0xe70) = *reinterpret_cast<const uint64_t*>(source + 0xe70);
     *reinterpret_cast<uint64_t*>(dest + 0xe78) = *reinterpret_cast<const uint64_t*>(source + 0xe78);
     *reinterpret_cast<uint64_t*>(dest + 0xe80) = *reinterpret_cast<const uint64_t*>(source + 0xe80);
     return dest;
 }
-}   // namespace ns_bnet_CallbackBind_ctor_22
+}   // namespace ns_bnet_CallbackBind_ctor_15
 
 // @f4 0x142669600
-namespace ns_bnet_CallbackBind_ctor_23 {
+namespace ns_bnet_CallbackBind_ctor_GameAccountLinkConflictResolveFlow_uint64 {
 extern "C" {
     extern void* bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable[];
-    extern void* bnet_CallbackBind_vftable_50[];
-    void __fastcall bnet_SessionAuthResult_ctor_void(void* p);
+    extern void* bnet_CallbackBind_vftable_GameAccountLinkConflictResolveFlow[];
+    void __fastcall bnet_SessionAuthResult_ctor_2(void* p);
 }
 
-struct _142669600_Pair {
+struct Pair {
     uint64_t a;
     uint64_t b;
 };
 
-struct _142669600_Sub1 {
+struct Sub1 {
     uint64_t m00;
-    _142669600_Sub1() : m00((uint64_t)-1) {}
+    Sub1() : m00((uint64_t)-1) {}
 };
 
-struct _142669600_Sub2 {
+struct Sub2 {
     uint64_t m00;
     uint8_t m08;
-    _142669600_Sub2() : m00(0), m08(0) {}
+    Sub2() : m00(0), m08(0) {}
 };
 
-struct _142669600_Base {
+struct Base {
     void* vtbl;
     uint64_t m08;
     uint8_t m10;
     uint8_t pad11[7];
     uint8_t inner18[0xa28];
 
-    _142669600_Base() {
+    Base() {
         vtbl = bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable;
         m08 = (uint64_t)-1;
         m10 = 0;
-        bnet_SessionAuthResult_ctor_void(inner18);
+        bnet_SessionAuthResult_ctor_2(inner18);
     }
 };
 
-struct _142669600_CallbackBind : public _142669600_Base {
+struct CallbackBind : public Base {
     uint64_t a40;
-    _142669600_Sub1 s1;
+    Sub1 s1;
     uint8_t padA50[8];
-    _142669600_Sub2 s2;
+    Sub2 s2;
     uint8_t padA68[0x200];
-    _142669600_Sub2 s3;
+    Sub2 s3;
     uint8_t padC78[0x1f8];
     void* target;
-    _142669600_Pair fn;
+    Pair fn;
 
-    _142669600_CallbackBind(void* tgt, const _142669600_Pair* method);
+    CallbackBind(void* tgt, const Pair* method);
 };
 
 // Initializes callback wrapper binding target and member pointer pair.
 // src: reasoned name
-_142669600_CallbackBind::_142669600_CallbackBind(void* tgt, const _142669600_Pair* method)
-    : _142669600_Base()
+CallbackBind::CallbackBind(void* tgt, const Pair* method)
+    : Base()
     , a40(0)
     , target(tgt)
 {
-    vtbl = bnet_CallbackBind_vftable_50;
+    vtbl = bnet_CallbackBind_vftable_GameAccountLinkConflictResolveFlow;
     fn = *method;
 }
-}   // namespace ns_bnet_CallbackBind_ctor_23
+}   // namespace ns_bnet_CallbackBind_ctor_GameAccountLinkConflictResolveFlow_uint64
 
 // @f4 0x1426696a0
-namespace ns_bnet_CallbackBind_ctor_24 {
+namespace ns_bnet_CallbackBind_ctor_16 {
 extern "C" {
     extern void* bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable[];
-    extern void* bnet_CallbackBind_vftable_50[];
-    void __fastcall bnet_SessionAuthResult_ctor_void(void* p);
+    extern void* bnet_CallbackBind_vftable_GameAccountLinkConflictResolveFlow[];
+    void __fastcall bnet_SessionAuthResult_ctor_2(void* p);
 }
 
-struct _1426696a0_Sub1 {
+struct Sub1 {
     uint64_t m00;
-    _1426696a0_Sub1() : m00((uint64_t)-1) {}
+    Sub1() : m00((uint64_t)-1) {}
 };
 
-struct _1426696a0_Sub2 {
+struct Sub2 {
     uint64_t m00;
     uint8_t m08;
-    _1426696a0_Sub2() : m00(0), m08(0) {}
+    Sub2() : m00(0), m08(0) {}
 };
 
-struct _1426696a0_Base {
+struct Base {
     void* vtbl;
     uint64_t m08;
     uint8_t m10;
     uint8_t pad11[7];
     uint8_t inner18[0xa28];
 
-    _1426696a0_Base(const _1426696a0_Base& o) {
+    Base(const Base& o) {
         vtbl = bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable;
         m08 = o.m08;
         m10 = o.m10;
-        bnet_SessionAuthResult_ctor_void(inner18);
+        bnet_SessionAuthResult_ctor_2(inner18);
     }
 };
 
-struct _1426696a0_Tail {
+struct Tail {
     uint64_t q0;
     uint64_t q1;
     uint64_t q2;
 };
 
-struct _1426696a0_CallbackWrapper : public _1426696a0_Base {
+struct CallbackWrapper : public Base {
     uint64_t a40;
-    _1426696a0_Sub1 s1;
+    Sub1 s1;
     uint8_t padA50[8];
-    _1426696a0_Sub2 s2;
+    Sub2 s2;
     uint8_t padA68[0x200];
-    _1426696a0_Sub2 s3;
+    Sub2 s3;
     uint8_t padC78[0x1f8];
-    _1426696a0_Tail tail;
+    Tail tail;
 
-    _1426696a0_CallbackWrapper(const _1426696a0_CallbackWrapper& o);
+    CallbackWrapper(const CallbackWrapper& o);
 };
 
 // Copies callback wrapper base state, default-constructs slots, and copies trailing handle data.
 // src: reasoned name
-_1426696a0_CallbackWrapper::_1426696a0_CallbackWrapper(const _1426696a0_CallbackWrapper& o)
-    : _1426696a0_Base(o)
+CallbackWrapper::CallbackWrapper(const CallbackWrapper& o)
+    : Base(o)
     , a40(0)
 {
-    vtbl = bnet_CallbackBind_vftable_50;
+    vtbl = bnet_CallbackBind_vftable_GameAccountLinkConflictResolveFlow;
     tail = o.tail;
 }
-}   // namespace ns_bnet_CallbackBind_ctor_24
+}   // namespace ns_bnet_CallbackBind_ctor_16
 
 // @f4 0x142669920
-namespace ns_bnet_CallbackBind_dtor_24 {
+namespace ns_bnet_CallbackBind_dtor_GameAccountLinkConflictResolveFlow {
 struct Base { virtual ~Base() {} };
 struct Member { ~Member(); };
 struct Obj : Base { unsigned __int64 m_f00; unsigned __int64 m_f08; Member m_f10; unsigned __int64 m_f18; ~Obj() {} };
-void bnet_CallbackBind_dtor_16(Obj* self) { self->Obj::~Obj(); }
-}   // namespace ns_bnet_CallbackBind_dtor_24
+void bnet_CallbackBind_dtor_GameAccountLinkConflictResolveFlow(Obj* self) { self->Obj::~Obj(); }
+}   // namespace ns_bnet_CallbackBind_dtor_GameAccountLinkConflictResolveFlow
 
 // @f4 0x142669a50
-namespace ns_bnet_CallbackBind_Call_24 {
-extern "C" void bnet_Callback_DefaultData(void*);
+namespace ns_bnet_CallbackBind_Call_GameAccountLinkConflictResolveFlow {
+extern "C" void bnet_Callback_DefaultData_SessionAuthResult(void*);
 typedef void (*Fn)(void*, void*, void*, void*, void*);
 struct Obj {
     uint64_t unk0;
@@ -4895,24 +4895,24 @@ struct Obj {
     Fn fn;
     int offE80;
 };
-void bnet_CallbackBind_Call_15(Obj* self) {
+void bnet_CallbackBind_Call_GameAccountLinkConflictResolveFlow(Obj* self) {
     void* r9 = self->pA40;
     if (!self->flag10) {
-        bnet_Callback_DefaultData(self);
+        bnet_Callback_DefaultData_SessionAuthResult(self);
     }
     self->fn(self->pE70 + self->offE80, self->p08, &self->u18, r9, &self->uA48);
 }
-}   // namespace ns_bnet_CallbackBind_Call_24
+}   // namespace ns_bnet_CallbackBind_Call_GameAccountLinkConflictResolveFlow
 
 // @f4 0x142669ab0
-namespace ns_bnet_CallbackBind_Clone_24 {
-class CallbackBind_142669ab0;
+namespace ns_bnet_CallbackBind_Clone_GameAccountLinkConflictResolveFlow {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_6
+class bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo
 {
 public:
-    ~bnet_UniquePtr_dtor_6();
+    ~bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo();
 
     void* m_ptr;
     void (*m_deleter)(void*);
@@ -4928,36 +4928,36 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_142669ab0* m_ptr;
-    void (*m_deleter)(CallbackBind_142669ab0*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_75(const CallbackBind_142669ab0& source);
-bnet_UniquePtr_dtor_6 bnet_impl_UniquePtrFactory_StaticCast_62(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_15(const LocalCallbackBind& source);
+bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_GameAccountLinkConflictResolveFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose Clone is at 0x142669ab0.
-class CallbackBind_142669ab0
+class LocalCallbackBind
 {
 public:
-    virtual bnet_UniquePtr_dtor_6 Clone() const;
+    virtual bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo Clone() const;
 };
 
 // src: PDB 1.10.155 0x142669ab0
-bnet_UniquePtr_dtor_6 CallbackBind_142669ab0::Clone() const
+bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo LocalCallbackBind::Clone() const
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_62(bnet_CallbackFactory_Create_75(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_GameAccountLinkConflictResolveFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_15(*this));
 }
-}   // namespace ns_bnet_CallbackBind_Clone_24
+}   // namespace ns_bnet_CallbackBind_Clone_GameAccountLinkConflictResolveFlow
 
 // @f4 0x142669b10
-namespace ns_bnet_CallbackBind_MakePtr_24 {
-class CallbackBind_142669b10;
+namespace ns_bnet_CallbackBind_MakePtr_GameAccountLinkConflictResolveFlow {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_6
+class bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo
 {
 public:
-    ~bnet_UniquePtr_dtor_6();
+    ~bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo();
 
     void* m_ptr;
     void (*m_deleter)(void*);
@@ -4973,45 +4973,45 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_142669b10* m_ptr;
-    void (*m_deleter)(CallbackBind_142669b10*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_76(CallbackBind_142669b10& source);
-bnet_UniquePtr_dtor_6 bnet_impl_UniquePtrFactory_StaticCast_62(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_16(LocalCallbackBind& source);
+bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_GameAccountLinkConflictResolveFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose MakePtr is at 0x142669b10.
-class CallbackBind_142669b10
+class LocalCallbackBind
 {
 public:
-    virtual bnet_UniquePtr_dtor_6 MakePtr();
+    virtual bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo MakePtr();
 };
 
 // src: PDB 1.10.155 0x142669b10
-bnet_UniquePtr_dtor_6 CallbackBind_142669b10::MakePtr()
+bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo LocalCallbackBind::MakePtr()
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_62(bnet_CallbackFactory_Create_76(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_GameAccountLinkConflictResolveFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_16(*this));
 }
-}   // namespace ns_bnet_CallbackBind_MakePtr_24
+}   // namespace ns_bnet_CallbackBind_MakePtr_GameAccountLinkConflictResolveFlow
 
 // @f4 0x14266a010
-namespace ns_bnet_CallbackBind_ctor_25 {
-extern const void* const bnet_CallbackBind_vftable_51[];
+namespace ns_bnet_CallbackBind_ctor_17 {
+extern const void* const bnet_CallbackBind_vftable_GameAccountExternalLinkConflictResolveFlow[];
 extern uint8_t* bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_ctor(uint8_t*, const uint8_t*);
 
 // src: REASONED copy-constructs the base callback, installs its derived table, and copies the three captured words.
 uint8_t* CopyBoundCallback(uint8_t* dest, const uint8_t* source) {
     bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_ctor(dest, source);
-    *reinterpret_cast<const void* const**>(dest) = bnet_CallbackBind_vftable_51;
+    *reinterpret_cast<const void* const**>(dest) = bnet_CallbackBind_vftable_GameAccountExternalLinkConflictResolveFlow;
     *reinterpret_cast<uint64_t*>(dest + 0xe70) = *reinterpret_cast<const uint64_t*>(source + 0xe70);
     *reinterpret_cast<uint64_t*>(dest + 0xe78) = *reinterpret_cast<const uint64_t*>(source + 0xe78);
     *reinterpret_cast<uint64_t*>(dest + 0xe80) = *reinterpret_cast<const uint64_t*>(source + 0xe80);
     return dest;
 }
-}   // namespace ns_bnet_CallbackBind_ctor_25
+}   // namespace ns_bnet_CallbackBind_ctor_17
 
 // @f4 0x14266a070
-namespace ns_bnet_CallbackBind_ctor_26 {
+namespace ns_bnet_CallbackBind_ctor_GameAccountExternalLinkConflictResolveFlow_uint64 {
 // Constructor of the callback bind that owns a GameAccountExternalLinkConflictResolveFlow result.
 // Its object starts with the bnet::Callback<bnet::SessionAuthResult, bnet::HttpResponseInfo> base and ends with
 // the bnet::CallbackBind<Callback<...>, bnet::GameAccountExternalLinkConflictResolveFlow> vtable the constructor
@@ -5020,12 +5020,12 @@ namespace ns_bnet_CallbackBind_ctor_26 {
 
 // Vtables written by the constructor.
 extern char bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable[];   // the Callback base's vtable
-extern char bnet_CallbackBind_vftable_51[];   // this CallbackBind's vtable
+extern char bnet_CallbackBind_vftable_GameAccountExternalLinkConflictResolveFlow[];   // this CallbackBind's vtable
 
 // Builds the callback state subobject at offset 0x18.
-void bnet_SessionAuthResult_ctor_void(void* state);
+void bnet_SessionAuthResult_ctor_2(void* state);
 
-// The state subobject at 0x18. The constructor only hands its address to bnet_SessionAuthResult_ctor_void; nothing else is
+// The state subobject at 0x18. The constructor only hands its address to bnet_SessionAuthResult_ctor_2; nothing else is
 // modelled because this function never reads or writes it directly.
 struct GaeLinkCallbackState {
     uint8_t storage[0xa28];
@@ -5072,7 +5072,7 @@ struct GaeLinkCallbackHead {
         requestId = -1;
         bound = false;
         vtable = bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable;
-        bnet_SessionAuthResult_ctor_void(&state);
+        bnet_SessionAuthResult_ctor_2(&state);
     }
 };
 
@@ -5100,87 +5100,87 @@ struct GaeLinkCallbackBind : GaeLinkCallbackHead, GaeLinkCallbackFields {
 GaeLinkCallbackBind::GaeLinkCallbackBind(void* owner_, const GaeLinkCapturedValues* captured)
     : owner(owner_)
 {
-    vtable = bnet_CallbackBind_vftable_51;
+    vtable = bnet_CallbackBind_vftable_GameAccountExternalLinkConflictResolveFlow;
     captured0 = captured->first;
     captured1 = captured->second;
 }
-}   // namespace ns_bnet_CallbackBind_ctor_26
+}   // namespace ns_bnet_CallbackBind_ctor_GameAccountExternalLinkConflictResolveFlow_uint64
 
 // @f4 0x14266a110
-namespace ns_bnet_CallbackBind_ctor_27 {
+namespace ns_bnet_CallbackBind_ctor_18 {
 extern "C" {
     extern void* bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable[];
-    extern void* bnet_CallbackBind_vftable_51[];
-    void __fastcall bnet_SessionAuthResult_ctor_void(void* p);
+    extern void* bnet_CallbackBind_vftable_GameAccountExternalLinkConflictResolveFlow[];
+    void __fastcall bnet_SessionAuthResult_ctor_2(void* p);
 }
 
-struct _14266a110_Sub1 {
+struct Sub1 {
     uint64_t m00;
-    _14266a110_Sub1() : m00((uint64_t)-1) {}
+    Sub1() : m00((uint64_t)-1) {}
 };
 
-struct _14266a110_Sub2 {
+struct Sub2 {
     uint64_t m00;
     uint8_t m08;
-    _14266a110_Sub2() : m00(0), m08(0) {}
+    Sub2() : m00(0), m08(0) {}
 };
 
-struct _14266a110_Base {
+struct Base {
     void* vtbl;
     uint64_t m08;
     uint8_t m10;
     uint8_t pad11[7];
     uint8_t inner18[0xa28];
 
-    _14266a110_Base(const _14266a110_Base& o) {
+    Base(const Base& o) {
         vtbl = bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable;
         m08 = o.m08;
         m10 = o.m10;
-        bnet_SessionAuthResult_ctor_void(inner18);
+        bnet_SessionAuthResult_ctor_2(inner18);
     }
 };
 
-struct _14266a110_Tail {
+struct Tail {
     uint64_t q0;
     uint64_t q1;
     uint64_t q2;
 };
 
-struct _14266a110_CallbackWrapper : public _14266a110_Base {
+struct CallbackWrapper : public Base {
     uint64_t a40;
-    _14266a110_Sub1 s1;
+    Sub1 s1;
     uint8_t padA50[8];
-    _14266a110_Sub2 s2;
+    Sub2 s2;
     uint8_t padA68[0x200];
-    _14266a110_Sub2 s3;
+    Sub2 s3;
     uint8_t padC78[0x1f8];
-    _14266a110_Tail tail;
+    Tail tail;
 
-    _14266a110_CallbackWrapper(const _14266a110_CallbackWrapper& o);
+    CallbackWrapper(const CallbackWrapper& o);
 };
 
 // Copies callback wrapper base state, default-constructs slots, and copies trailing handle data.
 // src: reasoned name
-_14266a110_CallbackWrapper::_14266a110_CallbackWrapper(const _14266a110_CallbackWrapper& o)
-    : _14266a110_Base(o)
+CallbackWrapper::CallbackWrapper(const CallbackWrapper& o)
+    : Base(o)
     , a40(0)
 {
-    vtbl = bnet_CallbackBind_vftable_51;
+    vtbl = bnet_CallbackBind_vftable_GameAccountExternalLinkConflictResolveFlow;
     tail = o.tail;
 }
-}   // namespace ns_bnet_CallbackBind_ctor_27
+}   // namespace ns_bnet_CallbackBind_ctor_18
 
 // @f4 0x14266a390
-namespace ns_bnet_CallbackBind_dtor_25 {
+namespace ns_bnet_CallbackBind_dtor_GameAccountExternalLinkConflictResolveFlow {
 struct Base { virtual ~Base() {} };
 struct Member { ~Member(); };
 struct Obj : Base { unsigned __int64 m_f00; unsigned __int64 m_f08; Member m_f10; unsigned __int64 m_f18; ~Obj() {} };
-void bnet_CallbackBind_dtor_17(Obj* self) { self->Obj::~Obj(); }
-}   // namespace ns_bnet_CallbackBind_dtor_25
+void bnet_CallbackBind_dtor_GameAccountExternalLinkConflictResolveFlow(Obj* self) { self->Obj::~Obj(); }
+}   // namespace ns_bnet_CallbackBind_dtor_GameAccountExternalLinkConflictResolveFlow
 
 // @f4 0x14266a4c0
-namespace ns_bnet_CallbackBind_Call_25 {
-extern "C" void bnet_Callback_DefaultData(void*);
+namespace ns_bnet_CallbackBind_Call_GameAccountExternalLinkConflictResolveFlow {
+extern "C" void bnet_Callback_DefaultData_SessionAuthResult(void*);
 typedef void (*Fn)(void*, void*, void*, void*, void*);
 struct Obj {
     uint64_t unk0;
@@ -5195,24 +5195,24 @@ struct Obj {
     Fn fn;
     int offE80;
 };
-void bnet_CallbackBind_Call_16(Obj* self) {
+void bnet_CallbackBind_Call_GameAccountExternalLinkConflictResolveFlow(Obj* self) {
     void* r9 = self->pA40;
     if (!self->flag10) {
-        bnet_Callback_DefaultData(self);
+        bnet_Callback_DefaultData_SessionAuthResult(self);
     }
     self->fn(self->pE70 + self->offE80, self->p08, &self->u18, r9, &self->uA48);
 }
-}   // namespace ns_bnet_CallbackBind_Call_25
+}   // namespace ns_bnet_CallbackBind_Call_GameAccountExternalLinkConflictResolveFlow
 
 // @f4 0x14266a520
-namespace ns_bnet_CallbackBind_Clone_25 {
-class CallbackBind_14266a520;
+namespace ns_bnet_CallbackBind_Clone_GameAccountExternalLinkConflictResolveFlow {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_6
+class bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo
 {
 public:
-    ~bnet_UniquePtr_dtor_6();
+    ~bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo();
 
     void* m_ptr;
     void (*m_deleter)(void*);
@@ -5228,36 +5228,36 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_14266a520* m_ptr;
-    void (*m_deleter)(CallbackBind_14266a520*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_77(const CallbackBind_14266a520& source);
-bnet_UniquePtr_dtor_6 bnet_impl_UniquePtrFactory_StaticCast_63(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_17(const LocalCallbackBind& source);
+bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_GameAccountExternalLinkConflictResolveFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose Clone is at 0x14266a520.
-class CallbackBind_14266a520
+class LocalCallbackBind
 {
 public:
-    virtual bnet_UniquePtr_dtor_6 Clone() const;
+    virtual bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo Clone() const;
 };
 
 // src: PDB 1.10.155 0x14266a520
-bnet_UniquePtr_dtor_6 CallbackBind_14266a520::Clone() const
+bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo LocalCallbackBind::Clone() const
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_63(bnet_CallbackFactory_Create_77(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_GameAccountExternalLinkConflictResolveFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_17(*this));
 }
-}   // namespace ns_bnet_CallbackBind_Clone_25
+}   // namespace ns_bnet_CallbackBind_Clone_GameAccountExternalLinkConflictResolveFlow
 
 // @f4 0x14266a580
-namespace ns_bnet_CallbackBind_MakePtr_25 {
-class CallbackBind_14266a580;
+namespace ns_bnet_CallbackBind_MakePtr_GameAccountExternalLinkConflictResolveFlow {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_6
+class bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo
 {
 public:
-    ~bnet_UniquePtr_dtor_6();
+    ~bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo();
 
     void* m_ptr;
     void (*m_deleter)(void*);
@@ -5273,45 +5273,45 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_14266a580* m_ptr;
-    void (*m_deleter)(CallbackBind_14266a580*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_78(CallbackBind_14266a580& source);
-bnet_UniquePtr_dtor_6 bnet_impl_UniquePtrFactory_StaticCast_63(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_18(LocalCallbackBind& source);
+bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_GameAccountExternalLinkConflictResolveFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose MakePtr is at 0x14266a580.
-class CallbackBind_14266a580
+class LocalCallbackBind
 {
 public:
-    virtual bnet_UniquePtr_dtor_6 MakePtr();
+    virtual bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo MakePtr();
 };
 
 // src: PDB 1.10.155 0x14266a580
-bnet_UniquePtr_dtor_6 CallbackBind_14266a580::MakePtr()
+bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo LocalCallbackBind::MakePtr()
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_63(bnet_CallbackFactory_Create_78(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_GameAccountExternalLinkConflictResolveFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_18(*this));
 }
-}   // namespace ns_bnet_CallbackBind_MakePtr_25
+}   // namespace ns_bnet_CallbackBind_MakePtr_GameAccountExternalLinkConflictResolveFlow
 
 // @f4 0x14266afc0
-namespace ns_bnet_CallbackBind_ctor_28 {
-extern const void* const bnet_CallbackBind_vftable_53[];
+namespace ns_bnet_CallbackBind_ctor_19 {
+extern const void* const bnet_CallbackBind_vftable_SessionAuthResult_GameAccountUserCredentialsAuthenticationFlow[];
 extern uint8_t* bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_ctor(uint8_t*, const uint8_t*);
 
 // src: REASONED copy-constructs the base callback, installs its derived table, and copies the three captured words.
 uint8_t* CopyBoundCallback(uint8_t* dest, const uint8_t* source) {
     bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_ctor(dest, source);
-    *reinterpret_cast<const void* const**>(dest) = bnet_CallbackBind_vftable_53;
+    *reinterpret_cast<const void* const**>(dest) = bnet_CallbackBind_vftable_SessionAuthResult_GameAccountUserCredentialsAuthenticationFlow;
     *reinterpret_cast<uint64_t*>(dest + 0xe70) = *reinterpret_cast<const uint64_t*>(source + 0xe70);
     *reinterpret_cast<uint64_t*>(dest + 0xe78) = *reinterpret_cast<const uint64_t*>(source + 0xe78);
     *reinterpret_cast<uint64_t*>(dest + 0xe80) = *reinterpret_cast<const uint64_t*>(source + 0xe80);
     return dest;
 }
-}   // namespace ns_bnet_CallbackBind_ctor_28
+}   // namespace ns_bnet_CallbackBind_ctor_19
 
 // @f4 0x14266b020
-namespace ns_bnet_CallbackBind_ctor_29 {
+namespace ns_bnet_CallbackBind_ctor_GameAccountUserCredentialsAuthenticationFlow_uint64 {
 struct AuthenticationFlow;
 
 struct CallbackHeader
@@ -5370,94 +5370,94 @@ struct AuthenticationCallback
 };
 
 extern const void* bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable[];
-extern const void* bnet_CallbackBind_vftable_53[];
-void bnet_SessionAuthResult_ctor_void(ResponseState* response);
+extern const void* bnet_CallbackBind_vftable_SessionAuthResult_GameAccountUserCredentialsAuthenticationFlow[];
+void bnet_SessionAuthResult_ctor_2(ResponseState* response);
 
-AuthenticationCallback* bnet_CallbackBind_ctor_10(AuthenticationCallback* callback, AuthenticationFlow* receiver,
+AuthenticationCallback* bnet_CallbackBind_ctor_GameAccountUserCredentialsAuthenticationFlow_uint64(AuthenticationCallback* callback, AuthenticationFlow* receiver,
                                       const CallbackMethod& method)
 {
     callback->header.requestId = -1;
     callback->header.cancelled = false;
     callback->header.vtable = bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable;
-    bnet_SessionAuthResult_ctor_void(&callback->response);
+    bnet_SessionAuthResult_ctor_2(&callback->response);
 
     callback->metadata.Reset();
     callback->responseText.Clear();
     callback->diagnosticText.Clear();
 
     callback->receiver = receiver;
-    callback->header.vtable = bnet_CallbackBind_vftable_53;
+    callback->header.vtable = bnet_CallbackBind_vftable_SessionAuthResult_GameAccountUserCredentialsAuthenticationFlow;
     callback->method = method;
     return callback;
 }
-}   // namespace ns_bnet_CallbackBind_ctor_29
+}   // namespace ns_bnet_CallbackBind_ctor_GameAccountUserCredentialsAuthenticationFlow_uint64
 
 // @f4 0x14266b0c0
-namespace ns_bnet_CallbackBind_ctor_30 {
+namespace ns_bnet_CallbackBind_ctor_20 {
 extern "C" {
     extern void* bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable[];
-    extern void* bnet_CallbackBind_vftable_53[];
-    void __fastcall bnet_SessionAuthResult_ctor_void(void* p);
+    extern void* bnet_CallbackBind_vftable_SessionAuthResult_GameAccountUserCredentialsAuthenticationFlow[];
+    void __fastcall bnet_SessionAuthResult_ctor_2(void* p);
 }
 
-struct _14266b0c0_Sub1 {
+struct Sub1 {
     uint64_t m00;
-    _14266b0c0_Sub1() : m00((uint64_t)-1) {}
+    Sub1() : m00((uint64_t)-1) {}
 };
 
-struct _14266b0c0_Sub2 {
+struct Sub2 {
     uint64_t m00;
     uint8_t m08;
-    _14266b0c0_Sub2() : m00(0), m08(0) {}
+    Sub2() : m00(0), m08(0) {}
 };
 
-struct _14266b0c0_Base {
+struct Base {
     void* vtbl;
     uint64_t m08;
     uint8_t m10;
     uint8_t pad11[7];
     uint8_t inner18[0xa28];
 
-    _14266b0c0_Base(const _14266b0c0_Base& o) {
+    Base(const Base& o) {
         vtbl = bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable;
         m08 = o.m08;
         m10 = o.m10;
-        bnet_SessionAuthResult_ctor_void(inner18);
+        bnet_SessionAuthResult_ctor_2(inner18);
     }
 };
 
-struct _14266b0c0_Tail {
+struct Tail {
     uint64_t q0;
     uint64_t q1;
     uint64_t q2;
 };
 
-struct _14266b0c0_CallbackWrapper : public _14266b0c0_Base {
+struct CallbackWrapper : public Base {
     uint64_t a40;
-    _14266b0c0_Sub1 s1;
+    Sub1 s1;
     uint8_t padA50[8];
-    _14266b0c0_Sub2 s2;
+    Sub2 s2;
     uint8_t padA68[0x200];
-    _14266b0c0_Sub2 s3;
+    Sub2 s3;
     uint8_t padC78[0x1f8];
-    _14266b0c0_Tail tail;
+    Tail tail;
 
-    _14266b0c0_CallbackWrapper(const _14266b0c0_CallbackWrapper& o);
+    CallbackWrapper(const CallbackWrapper& o);
 };
 
 // Copies callback wrapper base state, default-constructs slots, and copies trailing handle data.
 // src: reasoned name
-_14266b0c0_CallbackWrapper::_14266b0c0_CallbackWrapper(const _14266b0c0_CallbackWrapper& o)
-    : _14266b0c0_Base(o)
+CallbackWrapper::CallbackWrapper(const CallbackWrapper& o)
+    : Base(o)
     , a40(0)
 {
-    vtbl = bnet_CallbackBind_vftable_53;
+    vtbl = bnet_CallbackBind_vftable_SessionAuthResult_GameAccountUserCredentialsAuthenticationFlow;
     tail = o.tail;
 }
-}   // namespace ns_bnet_CallbackBind_ctor_30
+}   // namespace ns_bnet_CallbackBind_ctor_20
 
 // @f4 0x14266b4e0
-namespace ns_bnet_CallbackBind_dtor_26 {
+namespace ns_bnet_CallbackBind_dtor_BeamAuthResult_GameAccountUserCredentialsAuthenticationFlow {
 struct CallbackBase {
     char unk08[0x10];
     void* m_ctx;
@@ -5477,18 +5477,18 @@ Callback::~Callback() {
     }
     m_ctx = 0;
 }
-}   // namespace ns_bnet_CallbackBind_dtor_26
+}   // namespace ns_bnet_CallbackBind_dtor_BeamAuthResult_GameAccountUserCredentialsAuthenticationFlow
 
 // @f4 0x14266b530
-namespace ns_bnet_CallbackBind_dtor_27 {
+namespace ns_bnet_CallbackBind_dtor_SessionAuthResult_GameAccountUserCredentialsAuthenticationFlow {
 struct Base { virtual ~Base() {} };
 struct Member { ~Member(); };
 struct Obj : Base { unsigned __int64 m_f00; unsigned __int64 m_f08; Member m_f10; unsigned __int64 m_f18; ~Obj() {} };
-void bnet_CallbackBind_dtor_18(Obj* self) { self->Obj::~Obj(); }
-}   // namespace ns_bnet_CallbackBind_dtor_27
+void bnet_CallbackBind_dtor_GameAccountUserCredentialsAuthenticationFlow(Obj* self) { self->Obj::~Obj(); }
+}   // namespace ns_bnet_CallbackBind_dtor_SessionAuthResult_GameAccountUserCredentialsAuthenticationFlow
 
 // @f4 0x14266b710
-namespace ns_bnet_CallbackBind_Call_26 {
+namespace ns_bnet_CallbackBind_Call_BeamAuthResult_GameAccountUserCredentialsAuthenticationFlow {
 // src: PDB 1.10.155
 
 struct UniquePtr {
@@ -5548,11 +5548,11 @@ void CallbackBind::Call()
     }
     (obj->*fn)(arg0, up, a2, arg3);
 }
-}   // namespace ns_bnet_CallbackBind_Call_26
+}   // namespace ns_bnet_CallbackBind_Call_BeamAuthResult_GameAccountUserCredentialsAuthenticationFlow
 
 // @f4 0x14266b7a0
-namespace ns_bnet_CallbackBind_Call_27 {
-extern "C" void bnet_Callback_DefaultData(void*);
+namespace ns_bnet_CallbackBind_Call_SessionAuthResult_GameAccountUserCredentialsAuthenticationFlow {
+extern "C" void bnet_Callback_DefaultData_SessionAuthResult(void*);
 typedef void (*Fn)(void*, void*, void*, void*, void*);
 struct Obj {
     uint64_t unk0;
@@ -5567,24 +5567,24 @@ struct Obj {
     Fn fn;
     int offE80;
 };
-void bnet_CallbackBind_Call_17(Obj* self) {
+void bnet_CallbackBind_Call_GameAccountUserCredentialsAuthenticationFlow(Obj* self) {
     void* r9 = self->pA40;
     if (!self->flag10) {
-        bnet_Callback_DefaultData(self);
+        bnet_Callback_DefaultData_SessionAuthResult(self);
     }
     self->fn(self->pE70 + self->offE80, self->p08, &self->u18, r9, &self->uA48);
 }
-}   // namespace ns_bnet_CallbackBind_Call_27
+}   // namespace ns_bnet_CallbackBind_Call_SessionAuthResult_GameAccountUserCredentialsAuthenticationFlow
 
 // @f4 0x14266b800
-namespace ns_bnet_CallbackBind_Clone_26 {
-class CallbackBind_14266b800;
+namespace ns_bnet_CallbackBind_Clone_BeamAuthResult_GameAccountUserCredentialsAuthenticationFlow {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_48
+class bnet_UniquePtr_dtor_BeamAuthResult_HttpResponseInfo
 {
 public:
-    ~bnet_UniquePtr_dtor_48();
+    ~bnet_UniquePtr_dtor_BeamAuthResult_HttpResponseInfo();
 
     void* m_ptr;
     void (*m_deleter)(void*);
@@ -5600,36 +5600,36 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_14266b800* m_ptr;
-    void (*m_deleter)(CallbackBind_14266b800*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_79(const CallbackBind_14266b800& source);
-bnet_UniquePtr_dtor_48 bnet_impl_UniquePtrFactory_StaticCast_64(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_21(const LocalCallbackBind& source);
+bnet_UniquePtr_dtor_BeamAuthResult_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_BeamAuthResult_GameAccountUserCredentialsAuthenticationFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose Clone is at 0x14266b800.
-class CallbackBind_14266b800
+class LocalCallbackBind
 {
 public:
-    virtual bnet_UniquePtr_dtor_48 Clone() const;
+    virtual bnet_UniquePtr_dtor_BeamAuthResult_HttpResponseInfo Clone() const;
 };
 
 // src: PDB 1.10.155 0x14266b800
-bnet_UniquePtr_dtor_48 CallbackBind_14266b800::Clone() const
+bnet_UniquePtr_dtor_BeamAuthResult_HttpResponseInfo LocalCallbackBind::Clone() const
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_64(bnet_CallbackFactory_Create_79(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_BeamAuthResult_GameAccountUserCredentialsAuthenticationFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_21(*this));
 }
-}   // namespace ns_bnet_CallbackBind_Clone_26
+}   // namespace ns_bnet_CallbackBind_Clone_BeamAuthResult_GameAccountUserCredentialsAuthenticationFlow
 
 // @f4 0x14266b860
-namespace ns_bnet_CallbackBind_Clone_27 {
-class CallbackBind_14266b860;
+namespace ns_bnet_CallbackBind_Clone_SessionAuthResult_GameAccountUserCredentialsAuthenticationFlow {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_6
+class bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo
 {
 public:
-    ~bnet_UniquePtr_dtor_6();
+    ~bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo();
 
     void* m_ptr;
     void (*m_deleter)(void*);
@@ -5645,36 +5645,36 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_14266b860* m_ptr;
-    void (*m_deleter)(CallbackBind_14266b860*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_81(const CallbackBind_14266b860& source);
-bnet_UniquePtr_dtor_6 bnet_impl_UniquePtrFactory_StaticCast_65(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_19(const LocalCallbackBind& source);
+bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_SessionAuthResult_GameAccountUserCredentialsAuthenticationFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose Clone is at 0x14266b860.
-class CallbackBind_14266b860
+class LocalCallbackBind
 {
 public:
-    virtual bnet_UniquePtr_dtor_6 Clone() const;
+    virtual bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo Clone() const;
 };
 
 // src: PDB 1.10.155 0x14266b860
-bnet_UniquePtr_dtor_6 CallbackBind_14266b860::Clone() const
+bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo LocalCallbackBind::Clone() const
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_65(bnet_CallbackFactory_Create_81(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_SessionAuthResult_GameAccountUserCredentialsAuthenticationFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_19(*this));
 }
-}   // namespace ns_bnet_CallbackBind_Clone_27
+}   // namespace ns_bnet_CallbackBind_Clone_SessionAuthResult_GameAccountUserCredentialsAuthenticationFlow
 
 // @f4 0x14266b8c0
-namespace ns_bnet_CallbackBind_MakePtr_26 {
-class CallbackBind_14266b8c0;
+namespace ns_bnet_CallbackBind_MakePtr_BeamAuthResult_GameAccountUserCredentialsAuthenticationFlow {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_48
+class bnet_UniquePtr_dtor_BeamAuthResult_HttpResponseInfo
 {
 public:
-    ~bnet_UniquePtr_dtor_48();
+    ~bnet_UniquePtr_dtor_BeamAuthResult_HttpResponseInfo();
 
     void* m_ptr;
     void (*m_deleter)(void*);
@@ -5690,36 +5690,36 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_14266b8c0* m_ptr;
-    void (*m_deleter)(CallbackBind_14266b8c0*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_80(CallbackBind_14266b8c0& source);
-bnet_UniquePtr_dtor_48 bnet_impl_UniquePtrFactory_StaticCast_64(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_22(LocalCallbackBind& source);
+bnet_UniquePtr_dtor_BeamAuthResult_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_BeamAuthResult_GameAccountUserCredentialsAuthenticationFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose MakePtr is at 0x14266b8c0.
-class CallbackBind_14266b8c0
+class LocalCallbackBind
 {
 public:
-    virtual bnet_UniquePtr_dtor_48 MakePtr();
+    virtual bnet_UniquePtr_dtor_BeamAuthResult_HttpResponseInfo MakePtr();
 };
 
 // src: PDB 1.10.155 0x14266b8c0
-bnet_UniquePtr_dtor_48 CallbackBind_14266b8c0::MakePtr()
+bnet_UniquePtr_dtor_BeamAuthResult_HttpResponseInfo LocalCallbackBind::MakePtr()
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_64(bnet_CallbackFactory_Create_80(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_BeamAuthResult_GameAccountUserCredentialsAuthenticationFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_22(*this));
 }
-}   // namespace ns_bnet_CallbackBind_MakePtr_26
+}   // namespace ns_bnet_CallbackBind_MakePtr_BeamAuthResult_GameAccountUserCredentialsAuthenticationFlow
 
 // @f4 0x14266b920
-namespace ns_bnet_CallbackBind_MakePtr_27 {
-class CallbackBind_14266b920;
+namespace ns_bnet_CallbackBind_MakePtr_SessionAuthResult_GameAccountUserCredentialsAuthenticationFlow {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_6
+class bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo
 {
 public:
-    ~bnet_UniquePtr_dtor_6();
+    ~bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo();
 
     void* m_ptr;
     void (*m_deleter)(void*);
@@ -5735,196 +5735,196 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_14266b920* m_ptr;
-    void (*m_deleter)(CallbackBind_14266b920*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_82(CallbackBind_14266b920& source);
-bnet_UniquePtr_dtor_6 bnet_impl_UniquePtrFactory_StaticCast_65(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_20(LocalCallbackBind& source);
+bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_SessionAuthResult_GameAccountUserCredentialsAuthenticationFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose MakePtr is at 0x14266b920.
-class CallbackBind_14266b920
+class LocalCallbackBind
 {
 public:
-    virtual bnet_UniquePtr_dtor_6 MakePtr();
+    virtual bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo MakePtr();
 };
 
 // src: PDB 1.10.155 0x14266b920
-bnet_UniquePtr_dtor_6 CallbackBind_14266b920::MakePtr()
+bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo LocalCallbackBind::MakePtr()
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_65(bnet_CallbackFactory_Create_82(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_SessionAuthResult_GameAccountUserCredentialsAuthenticationFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_20(*this));
 }
-}   // namespace ns_bnet_CallbackBind_MakePtr_27
+}   // namespace ns_bnet_CallbackBind_MakePtr_SessionAuthResult_GameAccountUserCredentialsAuthenticationFlow
 
 // @f4 0x14266c480
-namespace ns_bnet_CallbackBind_ctor_31 {
-extern const void* const bnet_CallbackBind_vftable_54[];
+namespace ns_bnet_CallbackBind_ctor_21 {
+extern const void* const bnet_CallbackBind_vftable_SessionAuthResult_GameAccountExternalAuthenticationFlow[];
 extern uint8_t* bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_ctor(uint8_t*, const uint8_t*);
 
 // src: REASONED copy-constructs the base callback, installs its derived table, and copies the three captured words.
 uint8_t* CopyBoundCallback(uint8_t* dest, const uint8_t* source) {
     bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_ctor(dest, source);
-    *reinterpret_cast<const void* const**>(dest) = bnet_CallbackBind_vftable_54;
+    *reinterpret_cast<const void* const**>(dest) = bnet_CallbackBind_vftable_SessionAuthResult_GameAccountExternalAuthenticationFlow;
     *reinterpret_cast<uint64_t*>(dest + 0xe70) = *reinterpret_cast<const uint64_t*>(source + 0xe70);
     *reinterpret_cast<uint64_t*>(dest + 0xe78) = *reinterpret_cast<const uint64_t*>(source + 0xe78);
     *reinterpret_cast<uint64_t*>(dest + 0xe80) = *reinterpret_cast<const uint64_t*>(source + 0xe80);
     return dest;
 }
-}   // namespace ns_bnet_CallbackBind_ctor_31
+}   // namespace ns_bnet_CallbackBind_ctor_21
 
 // @f4 0x14266c4e0
-namespace ns_bnet_CallbackBind_ctor_32 {
+namespace ns_bnet_CallbackBind_ctor_GameAccountExternalAuthenticationFlow_uint64 {
 extern "C" {
     extern void* bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable[];
-    extern void* bnet_CallbackBind_vftable_54[];
-    void __fastcall bnet_SessionAuthResult_ctor_void(void* p);
+    extern void* bnet_CallbackBind_vftable_SessionAuthResult_GameAccountExternalAuthenticationFlow[];
+    void __fastcall bnet_SessionAuthResult_ctor_2(void* p);
 }
 
-struct _14266c4e0_Pair {
+struct Pair {
     uint64_t a;
     uint64_t b;
 };
 
-struct _14266c4e0_Sub1 {
+struct Sub1 {
     uint64_t m00;
-    _14266c4e0_Sub1() : m00((uint64_t)-1) {}
+    Sub1() : m00((uint64_t)-1) {}
 };
 
-struct _14266c4e0_Sub2 {
+struct Sub2 {
     uint64_t m00;
     uint8_t m08;
-    _14266c4e0_Sub2() : m00(0), m08(0) {}
+    Sub2() : m00(0), m08(0) {}
 };
 
-struct _14266c4e0_Base {
+struct Base {
     void* vtbl;
     uint64_t m08;
     uint8_t m10;
     uint8_t pad11[7];
     uint8_t inner18[0xa28];
 
-    _14266c4e0_Base() {
+    Base() {
         vtbl = bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable;
         m08 = (uint64_t)-1;
         m10 = 0;
-        bnet_SessionAuthResult_ctor_void(inner18);
+        bnet_SessionAuthResult_ctor_2(inner18);
     }
 };
 
-struct _14266c4e0_CallbackBind : public _14266c4e0_Base {
+struct CallbackBind : public Base {
     uint64_t a40;
-    _14266c4e0_Sub1 s1;
+    Sub1 s1;
     uint8_t padA50[8];
-    _14266c4e0_Sub2 s2;
+    Sub2 s2;
     uint8_t padA68[0x200];
-    _14266c4e0_Sub2 s3;
+    Sub2 s3;
     uint8_t padC78[0x1f8];
     void* target;
-    _14266c4e0_Pair fn;
+    Pair fn;
 
-    _14266c4e0_CallbackBind(void* tgt, const _14266c4e0_Pair* method);
+    CallbackBind(void* tgt, const Pair* method);
 };
 
 // Initializes callback wrapper binding target and member pointer pair.
 // src: reasoned name
-_14266c4e0_CallbackBind::_14266c4e0_CallbackBind(void* tgt, const _14266c4e0_Pair* method)
-    : _14266c4e0_Base()
+CallbackBind::CallbackBind(void* tgt, const Pair* method)
+    : Base()
     , a40(0)
     , target(tgt)
 {
-    vtbl = bnet_CallbackBind_vftable_54;
+    vtbl = bnet_CallbackBind_vftable_SessionAuthResult_GameAccountExternalAuthenticationFlow;
     fn = *method;
 }
-}   // namespace ns_bnet_CallbackBind_ctor_32
+}   // namespace ns_bnet_CallbackBind_ctor_GameAccountExternalAuthenticationFlow_uint64
 
 // @f4 0x14266c580
-namespace ns_bnet_CallbackBind_ctor_33 {
+namespace ns_bnet_CallbackBind_ctor_22 {
 extern "C" {
     extern void* bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable[];
-    extern void* bnet_CallbackBind_vftable_54[];
-    void __fastcall bnet_SessionAuthResult_ctor_void(void* p);
+    extern void* bnet_CallbackBind_vftable_SessionAuthResult_GameAccountExternalAuthenticationFlow[];
+    void __fastcall bnet_SessionAuthResult_ctor_2(void* p);
 }
 
-struct _14266c580_Sub1 {
+struct Sub1 {
     uint64_t m00;
-    _14266c580_Sub1() : m00((uint64_t)-1) {}
+    Sub1() : m00((uint64_t)-1) {}
 };
 
-struct _14266c580_Sub2 {
+struct Sub2 {
     uint64_t m00;
     uint8_t m08;
-    _14266c580_Sub2() : m00(0), m08(0) {}
+    Sub2() : m00(0), m08(0) {}
 };
 
-struct _14266c580_Base {
+struct Base {
     void* vtbl;
     uint64_t m08;
     uint8_t m10;
     uint8_t pad11[7];
     uint8_t inner18[0xa28];
 
-    _14266c580_Base(const _14266c580_Base& o) {
+    Base(const Base& o) {
         vtbl = bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable;
         m08 = o.m08;
         m10 = o.m10;
-        bnet_SessionAuthResult_ctor_void(inner18);
+        bnet_SessionAuthResult_ctor_2(inner18);
     }
 };
 
-struct _14266c580_Tail {
+struct Tail {
     uint64_t q0;
     uint64_t q1;
     uint64_t q2;
 };
 
-struct _14266c580_CallbackWrapper : public _14266c580_Base {
+struct CallbackWrapper : public Base {
     uint64_t a40;
-    _14266c580_Sub1 s1;
+    Sub1 s1;
     uint8_t padA50[8];
-    _14266c580_Sub2 s2;
+    Sub2 s2;
     uint8_t padA68[0x200];
-    _14266c580_Sub2 s3;
+    Sub2 s3;
     uint8_t padC78[0x1f8];
-    _14266c580_Tail tail;
+    Tail tail;
 
-    _14266c580_CallbackWrapper(const _14266c580_CallbackWrapper& o);
+    CallbackWrapper(const CallbackWrapper& o);
 };
 
 // Copies callback wrapper base state, default-constructs slots, and copies trailing handle data.
 // src: reasoned name
-_14266c580_CallbackWrapper::_14266c580_CallbackWrapper(const _14266c580_CallbackWrapper& o)
-    : _14266c580_Base(o)
+CallbackWrapper::CallbackWrapper(const CallbackWrapper& o)
+    : Base(o)
     , a40(0)
 {
-    vtbl = bnet_CallbackBind_vftable_54;
+    vtbl = bnet_CallbackBind_vftable_SessionAuthResult_GameAccountExternalAuthenticationFlow;
     tail = o.tail;
 }
-}   // namespace ns_bnet_CallbackBind_ctor_33
+}   // namespace ns_bnet_CallbackBind_ctor_22
 
 // @f4 0x14266c890
-namespace ns_bnet_CallbackBind_dtor_28 {
+namespace ns_bnet_CallbackBind_dtor_bnet_std_GameAccountExternalAuthenticationFlow {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
     extern char bnet_BaseCallback_vftable[];
 }
 
-void bnet_CallbackBind_dtor_19(void* self)
+void bnet_CallbackBind_dtor_bnet_std_GameAccountExternalAuthenticationFlow(void* self)
 {
     *(void**)self = bnet_BaseCallback_vftable;
 }
-}   // namespace ns_bnet_CallbackBind_dtor_28
+}   // namespace ns_bnet_CallbackBind_dtor_bnet_std_GameAccountExternalAuthenticationFlow
 
 // @f4 0x14266c8a0
-namespace ns_bnet_CallbackBind_dtor_29 {
+namespace ns_bnet_CallbackBind_dtor_SessionAuthResult_GameAccountExternalAuthenticationFlow {
 struct Base { virtual ~Base() {} };
 struct Member { ~Member(); };
 struct Obj : Base { unsigned __int64 m_f00; unsigned __int64 m_f08; Member m_f10; unsigned __int64 m_f18; ~Obj() {} };
-void bnet_CallbackBind_dtor_20(Obj* self) { self->Obj::~Obj(); }
-}   // namespace ns_bnet_CallbackBind_dtor_29
+void bnet_CallbackBind_dtor_SessionAuthResult_GameAccountExternalAuthenticationFlow(Obj* self) { self->Obj::~Obj(); }
+}   // namespace ns_bnet_CallbackBind_dtor_SessionAuthResult_GameAccountExternalAuthenticationFlow
 
 // @f4 0x14266cae0
-namespace ns_bnet_CallbackBind_Call_28 {
+namespace ns_bnet_CallbackBind_Call_bnet_std_GameAccountExternalAuthenticationFlow {
 typedef void (*Callback)(uint8_t*, uint64_t, uint8_t*, uint64_t, uint8_t*);
 
 struct Object
@@ -5942,7 +5942,7 @@ struct Object
     int32_t index458;
 };
 
-void bnet_CallbackBind_Call_18(Object* object)
+void bnet_CallbackBind_Call_bnet_std_GameAccountExternalAuthenticationFlow(Object* object)
 {
     object->callback450(
         object->base448 + object->index458,
@@ -5951,11 +5951,11 @@ void bnet_CallbackBind_Call_18(Object* object)
         object->unknown018,
         &object->unknown020);
 }
-}   // namespace ns_bnet_CallbackBind_Call_28
+}   // namespace ns_bnet_CallbackBind_Call_bnet_std_GameAccountExternalAuthenticationFlow
 
 // @f4 0x14266cb20
-namespace ns_bnet_CallbackBind_Call_29 {
-extern "C" void bnet_Callback_DefaultData(void*);
+namespace ns_bnet_CallbackBind_Call_SessionAuthResult_GameAccountExternalAuthenticationFlow {
+extern "C" void bnet_Callback_DefaultData_SessionAuthResult(void*);
 typedef void (*Fn)(void*, void*, void*, void*, void*);
 struct Obj {
     uint64_t unk0;
@@ -5970,18 +5970,18 @@ struct Obj {
     Fn fn;
     int offE80;
 };
-void bnet_CallbackBind_Call_19(Obj* self) {
+void bnet_CallbackBind_Call_SessionAuthResult_GameAccountExternalAuthenticationFlow(Obj* self) {
     void* r9 = self->pA40;
     if (!self->flag10) {
-        bnet_Callback_DefaultData(self);
+        bnet_Callback_DefaultData_SessionAuthResult(self);
     }
     self->fn(self->pE70 + self->offE80, self->p08, &self->u18, r9, &self->uA48);
 }
-}   // namespace ns_bnet_CallbackBind_Call_29
+}   // namespace ns_bnet_CallbackBind_Call_SessionAuthResult_GameAccountExternalAuthenticationFlow
 
 // @f4 0x14266cb80
-namespace ns_bnet_CallbackBind_Clone_28 {
-class CallbackBind_14266cb80;
+namespace ns_bnet_CallbackBind_Clone_bnet_std_GameAccountExternalAuthenticationFlow {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
 class bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor
@@ -6003,36 +6003,36 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_14266cb80* m_ptr;
-    void (*m_deleter)(CallbackBind_14266cb80*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_83(const CallbackBind_14266cb80& source);
-bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor bnet_impl_UniquePtrFactory_StaticCast_66(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_11(const LocalCallbackBind& source);
+bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor bnet_impl_UniquePtrFactory_StaticCast_bnet_std_GameAccountExternalAuthenticationFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose Clone is at 0x14266cb80.
-class CallbackBind_14266cb80
+class LocalCallbackBind
 {
 public:
     virtual bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor Clone() const;
 };
 
 // src: PDB 1.10.155 0x14266cb80
-bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor CallbackBind_14266cb80::Clone() const
+bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor LocalCallbackBind::Clone() const
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_66(bnet_CallbackFactory_Create_83(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_bnet_std_GameAccountExternalAuthenticationFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_11(*this));
 }
-}   // namespace ns_bnet_CallbackBind_Clone_28
+}   // namespace ns_bnet_CallbackBind_Clone_bnet_std_GameAccountExternalAuthenticationFlow
 
 // @f4 0x14266cbe0
-namespace ns_bnet_CallbackBind_Clone_29 {
-class CallbackBind_14266cbe0;
+namespace ns_bnet_CallbackBind_Clone_SessionAuthResult_GameAccountExternalAuthenticationFlow {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_6
+class bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo
 {
 public:
-    ~bnet_UniquePtr_dtor_6();
+    ~bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo();
 
     void* m_ptr;
     void (*m_deleter)(void*);
@@ -6048,30 +6048,30 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_14266cbe0* m_ptr;
-    void (*m_deleter)(CallbackBind_14266cbe0*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_85(const CallbackBind_14266cbe0& source);
-bnet_UniquePtr_dtor_6 bnet_impl_UniquePtrFactory_StaticCast_67(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_21(const LocalCallbackBind& source);
+bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_SessionAuthResult_GameAccountExternalAuthenticationFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose Clone is at 0x14266cbe0.
-class CallbackBind_14266cbe0
+class LocalCallbackBind
 {
 public:
-    virtual bnet_UniquePtr_dtor_6 Clone() const;
+    virtual bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo Clone() const;
 };
 
 // src: PDB 1.10.155 0x14266cbe0
-bnet_UniquePtr_dtor_6 CallbackBind_14266cbe0::Clone() const
+bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo LocalCallbackBind::Clone() const
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_67(bnet_CallbackFactory_Create_85(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_SessionAuthResult_GameAccountExternalAuthenticationFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_21(*this));
 }
-}   // namespace ns_bnet_CallbackBind_Clone_29
+}   // namespace ns_bnet_CallbackBind_Clone_SessionAuthResult_GameAccountExternalAuthenticationFlow
 
 // @f4 0x14266cc40
-namespace ns_bnet_CallbackBind_MakePtr_28 {
-class CallbackBind_14266cc40;
+namespace ns_bnet_CallbackBind_MakePtr_bnet_std_GameAccountExternalAuthenticationFlow {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
 class bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor
@@ -6093,36 +6093,36 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_14266cc40* m_ptr;
-    void (*m_deleter)(CallbackBind_14266cc40*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_84(CallbackBind_14266cc40& source);
-bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor bnet_impl_UniquePtrFactory_StaticCast_66(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_12(LocalCallbackBind& source);
+bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor bnet_impl_UniquePtrFactory_StaticCast_bnet_std_GameAccountExternalAuthenticationFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose MakePtr is at 0x14266cc40.
-class CallbackBind_14266cc40
+class LocalCallbackBind
 {
 public:
     virtual bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor MakePtr();
 };
 
 // src: PDB 1.10.155 0x14266cc40
-bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor CallbackBind_14266cc40::MakePtr()
+bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor LocalCallbackBind::MakePtr()
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_66(bnet_CallbackFactory_Create_84(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_bnet_std_GameAccountExternalAuthenticationFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_12(*this));
 }
-}   // namespace ns_bnet_CallbackBind_MakePtr_28
+}   // namespace ns_bnet_CallbackBind_MakePtr_bnet_std_GameAccountExternalAuthenticationFlow
 
 // @f4 0x14266cca0
-namespace ns_bnet_CallbackBind_MakePtr_29 {
-class CallbackBind_14266cca0;
+namespace ns_bnet_CallbackBind_MakePtr_SessionAuthResult_GameAccountExternalAuthenticationFlow {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_6
+class bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo
 {
 public:
-    ~bnet_UniquePtr_dtor_6();
+    ~bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo();
 
     void* m_ptr;
     void (*m_deleter)(void*);
@@ -6138,174 +6138,174 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_14266cca0* m_ptr;
-    void (*m_deleter)(CallbackBind_14266cca0*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_86(CallbackBind_14266cca0& source);
-bnet_UniquePtr_dtor_6 bnet_impl_UniquePtrFactory_StaticCast_67(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_22(LocalCallbackBind& source);
+bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_SessionAuthResult_GameAccountExternalAuthenticationFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose MakePtr is at 0x14266cca0.
-class CallbackBind_14266cca0
+class LocalCallbackBind
 {
 public:
-    virtual bnet_UniquePtr_dtor_6 MakePtr();
+    virtual bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo MakePtr();
 };
 
 // src: PDB 1.10.155 0x14266cca0
-bnet_UniquePtr_dtor_6 CallbackBind_14266cca0::MakePtr()
+bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo LocalCallbackBind::MakePtr()
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_67(bnet_CallbackFactory_Create_86(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_SessionAuthResult_GameAccountExternalAuthenticationFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_22(*this));
 }
-}   // namespace ns_bnet_CallbackBind_MakePtr_29
+}   // namespace ns_bnet_CallbackBind_MakePtr_SessionAuthResult_GameAccountExternalAuthenticationFlow
 
 // @f4 0x14266d420
-namespace ns_bnet_CallbackBind_ctor_34 {
-extern const void* const bnet_CallbackBind_vftable_56[];
+namespace ns_bnet_CallbackBind_ctor_23 {
+extern const void* const bnet_CallbackBind_vftable_GameAccountExternalLinkFlow[];
 extern uint8_t* bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_ctor(uint8_t*, const uint8_t*);
 
 // src: REASONED copy-constructs the base callback, installs its derived table, and copies the three captured words.
 uint8_t* CopyBoundCallback(uint8_t* dest, const uint8_t* source) {
     bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_ctor(dest, source);
-    *reinterpret_cast<const void* const**>(dest) = bnet_CallbackBind_vftable_56;
+    *reinterpret_cast<const void* const**>(dest) = bnet_CallbackBind_vftable_GameAccountExternalLinkFlow;
     *reinterpret_cast<uint64_t*>(dest + 0xe70) = *reinterpret_cast<const uint64_t*>(source + 0xe70);
     *reinterpret_cast<uint64_t*>(dest + 0xe78) = *reinterpret_cast<const uint64_t*>(source + 0xe78);
     *reinterpret_cast<uint64_t*>(dest + 0xe80) = *reinterpret_cast<const uint64_t*>(source + 0xe80);
     return dest;
 }
-}   // namespace ns_bnet_CallbackBind_ctor_34
+}   // namespace ns_bnet_CallbackBind_ctor_23
 
 // @f4 0x14266d480
-namespace ns_bnet_CallbackBind_ctor_35 {
+namespace ns_bnet_CallbackBind_ctor_GameAccountExternalLinkFlow_uint64 {
 extern "C" {
     extern void* bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable[];
-    extern void* bnet_CallbackBind_vftable_56[];
-    void __fastcall bnet_SessionAuthResult_ctor_void(void* p);
+    extern void* bnet_CallbackBind_vftable_GameAccountExternalLinkFlow[];
+    void __fastcall bnet_SessionAuthResult_ctor_2(void* p);
 }
 
-struct _14266d480_Pair {
+struct Pair {
     uint64_t a;
     uint64_t b;
 };
 
-struct _14266d480_Sub1 {
+struct Sub1 {
     uint64_t m00;
-    _14266d480_Sub1() : m00((uint64_t)-1) {}
+    Sub1() : m00((uint64_t)-1) {}
 };
 
-struct _14266d480_Sub2 {
+struct Sub2 {
     uint64_t m00;
     uint8_t m08;
-    _14266d480_Sub2() : m00(0), m08(0) {}
+    Sub2() : m00(0), m08(0) {}
 };
 
-struct _14266d480_Base {
+struct Base {
     void* vtbl;
     uint64_t m08;
     uint8_t m10;
     uint8_t pad11[7];
     uint8_t inner18[0xa28];
 
-    _14266d480_Base() {
+    Base() {
         vtbl = bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable;
         m08 = (uint64_t)-1;
         m10 = 0;
-        bnet_SessionAuthResult_ctor_void(inner18);
+        bnet_SessionAuthResult_ctor_2(inner18);
     }
 };
 
-struct _14266d480_CallbackBind : public _14266d480_Base {
+struct CallbackBind : public Base {
     uint64_t a40;
-    _14266d480_Sub1 s1;
+    Sub1 s1;
     uint8_t padA50[8];
-    _14266d480_Sub2 s2;
+    Sub2 s2;
     uint8_t padA68[0x200];
-    _14266d480_Sub2 s3;
+    Sub2 s3;
     uint8_t padC78[0x1f8];
     void* target;
-    _14266d480_Pair fn;
+    Pair fn;
 
-    _14266d480_CallbackBind(void* tgt, const _14266d480_Pair* method);
+    CallbackBind(void* tgt, const Pair* method);
 };
 
 // Initializes callback wrapper binding target and member pointer pair.
 // src: reasoned name
-_14266d480_CallbackBind::_14266d480_CallbackBind(void* tgt, const _14266d480_Pair* method)
-    : _14266d480_Base()
+CallbackBind::CallbackBind(void* tgt, const Pair* method)
+    : Base()
     , a40(0)
     , target(tgt)
 {
-    vtbl = bnet_CallbackBind_vftable_56;
+    vtbl = bnet_CallbackBind_vftable_GameAccountExternalLinkFlow;
     fn = *method;
 }
-}   // namespace ns_bnet_CallbackBind_ctor_35
+}   // namespace ns_bnet_CallbackBind_ctor_GameAccountExternalLinkFlow_uint64
 
 // @f4 0x14266d520
-namespace ns_bnet_CallbackBind_ctor_36 {
+namespace ns_bnet_CallbackBind_ctor_24 {
 extern "C" {
     extern void* bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable[];
-    extern void* bnet_CallbackBind_vftable_56[];
-    void __fastcall bnet_SessionAuthResult_ctor_void(void* p);
+    extern void* bnet_CallbackBind_vftable_GameAccountExternalLinkFlow[];
+    void __fastcall bnet_SessionAuthResult_ctor_2(void* p);
 }
 
-struct _14266d520_Sub1 {
+struct Sub1 {
     uint64_t m00;
-    _14266d520_Sub1() : m00((uint64_t)-1) {}
+    Sub1() : m00((uint64_t)-1) {}
 };
 
-struct _14266d520_Sub2 {
+struct Sub2 {
     uint64_t m00;
     uint8_t m08;
-    _14266d520_Sub2() : m00(0), m08(0) {}
+    Sub2() : m00(0), m08(0) {}
 };
 
-struct _14266d520_Base {
+struct Base {
     void* vtbl;
     uint64_t m08;
     uint8_t m10;
     uint8_t pad11[7];
     uint8_t inner18[0xa28];
 
-    _14266d520_Base(const _14266d520_Base& o) {
+    Base(const Base& o) {
         vtbl = bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable;
         m08 = o.m08;
         m10 = o.m10;
-        bnet_SessionAuthResult_ctor_void(inner18);
+        bnet_SessionAuthResult_ctor_2(inner18);
     }
 };
 
-struct _14266d520_Tail {
+struct Tail {
     uint64_t q0;
     uint64_t q1;
     uint64_t q2;
 };
 
-struct _14266d520_CallbackWrapper : public _14266d520_Base {
+struct CallbackWrapper : public Base {
     uint64_t a40;
-    _14266d520_Sub1 s1;
+    Sub1 s1;
     uint8_t padA50[8];
-    _14266d520_Sub2 s2;
+    Sub2 s2;
     uint8_t padA68[0x200];
-    _14266d520_Sub2 s3;
+    Sub2 s3;
     uint8_t padC78[0x1f8];
-    _14266d520_Tail tail;
+    Tail tail;
 
-    _14266d520_CallbackWrapper(const _14266d520_CallbackWrapper& o);
+    CallbackWrapper(const CallbackWrapper& o);
 };
 
 // Copies callback wrapper base state, default-constructs slots, and copies trailing handle data.
 // src: reasoned name
-_14266d520_CallbackWrapper::_14266d520_CallbackWrapper(const _14266d520_CallbackWrapper& o)
-    : _14266d520_Base(o)
+CallbackWrapper::CallbackWrapper(const CallbackWrapper& o)
+    : Base(o)
     , a40(0)
 {
-    vtbl = bnet_CallbackBind_vftable_56;
+    vtbl = bnet_CallbackBind_vftable_GameAccountExternalLinkFlow;
     tail = o.tail;
 }
-}   // namespace ns_bnet_CallbackBind_ctor_36
+}   // namespace ns_bnet_CallbackBind_ctor_24
 
 // @f4 0x14266d7f0
-namespace ns_bnet_CallbackBind_dtor_30 {
+namespace ns_bnet_CallbackBind_dtor_GameAccountExternalLinkFlow {
 namespace bnet {
 
 class SessionAuthResult;
@@ -6346,11 +6346,11 @@ Callback<SessionAuthResult, HttpResponseInfo>::~Callback()
 }
 
 } // namespace bnet
-}   // namespace ns_bnet_CallbackBind_dtor_30
+}   // namespace ns_bnet_CallbackBind_dtor_GameAccountExternalLinkFlow
 
 // @f4 0x14266d920
-namespace ns_bnet_CallbackBind_Call_30 {
-extern "C" void bnet_Callback_DefaultData(void*);
+namespace ns_bnet_CallbackBind_Call_GameAccountExternalLinkFlow {
+extern "C" void bnet_Callback_DefaultData_SessionAuthResult(void*);
 typedef void (*Fn)(void*, void*, void*, void*, void*);
 struct Obj {
     uint64_t unk0;
@@ -6365,24 +6365,24 @@ struct Obj {
     Fn fn;
     int offE80;
 };
-void bnet_CallbackBind_Call_20(Obj* self) {
+void bnet_CallbackBind_Call_GameAccountExternalLinkFlow(Obj* self) {
     void* r9 = self->pA40;
     if (!self->flag10) {
-        bnet_Callback_DefaultData(self);
+        bnet_Callback_DefaultData_SessionAuthResult(self);
     }
     self->fn(self->pE70 + self->offE80, self->p08, &self->u18, r9, &self->uA48);
 }
-}   // namespace ns_bnet_CallbackBind_Call_30
+}   // namespace ns_bnet_CallbackBind_Call_GameAccountExternalLinkFlow
 
 // @f4 0x14266d980
-namespace ns_bnet_CallbackBind_Clone_30 {
-class CallbackBind_14266d980;
+namespace ns_bnet_CallbackBind_Clone_GameAccountExternalLinkFlow {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_6
+class bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo
 {
 public:
-    ~bnet_UniquePtr_dtor_6();
+    ~bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo();
 
     void* m_ptr;
     void (*m_deleter)(void*);
@@ -6398,36 +6398,36 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_14266d980* m_ptr;
-    void (*m_deleter)(CallbackBind_14266d980*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_87(const CallbackBind_14266d980& source);
-bnet_UniquePtr_dtor_6 bnet_impl_UniquePtrFactory_StaticCast_68(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_23(const LocalCallbackBind& source);
+bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_GameAccountExternalLinkFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose Clone is at 0x14266d980.
-class CallbackBind_14266d980
+class LocalCallbackBind
 {
 public:
-    virtual bnet_UniquePtr_dtor_6 Clone() const;
+    virtual bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo Clone() const;
 };
 
 // src: PDB 1.10.155 0x14266d980
-bnet_UniquePtr_dtor_6 CallbackBind_14266d980::Clone() const
+bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo LocalCallbackBind::Clone() const
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_68(bnet_CallbackFactory_Create_87(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_GameAccountExternalLinkFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_23(*this));
 }
-}   // namespace ns_bnet_CallbackBind_Clone_30
+}   // namespace ns_bnet_CallbackBind_Clone_GameAccountExternalLinkFlow
 
 // @f4 0x14266d9e0
-namespace ns_bnet_CallbackBind_MakePtr_30 {
-class CallbackBind_14266d9e0;
+namespace ns_bnet_CallbackBind_MakePtr_GameAccountExternalLinkFlow {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_6
+class bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo
 {
 public:
-    ~bnet_UniquePtr_dtor_6();
+    ~bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo();
 
     void* m_ptr;
     void (*m_deleter)(void*);
@@ -6443,183 +6443,183 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_14266d9e0* m_ptr;
-    void (*m_deleter)(CallbackBind_14266d9e0*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_88(CallbackBind_14266d9e0& source);
-bnet_UniquePtr_dtor_6 bnet_impl_UniquePtrFactory_StaticCast_68(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_24(LocalCallbackBind& source);
+bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_GameAccountExternalLinkFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose MakePtr is at 0x14266d9e0.
-class CallbackBind_14266d9e0
+class LocalCallbackBind
 {
 public:
-    virtual bnet_UniquePtr_dtor_6 MakePtr();
+    virtual bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo MakePtr();
 };
 
 // src: PDB 1.10.155 0x14266d9e0
-bnet_UniquePtr_dtor_6 CallbackBind_14266d9e0::MakePtr()
+bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo LocalCallbackBind::MakePtr()
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_68(bnet_CallbackFactory_Create_88(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_GameAccountExternalLinkFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_24(*this));
 }
-}   // namespace ns_bnet_CallbackBind_MakePtr_30
+}   // namespace ns_bnet_CallbackBind_MakePtr_GameAccountExternalLinkFlow
 
 // @f4 0x14266dee0
-namespace ns_bnet_CallbackBind_ctor_37 {
-extern const void* const bnet_CallbackBind_vftable_57[];
+namespace ns_bnet_CallbackBind_ctor_25 {
+extern const void* const bnet_CallbackBind_vftable_GameAccountGameCodeAuthenticationFlow[];
 extern uint8_t* bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_ctor(uint8_t*, const uint8_t*);
 
 // src: REASONED copy-constructs the base callback, installs its derived table, and copies the three captured words.
 uint8_t* CopyBoundCallback(uint8_t* dest, const uint8_t* source) {
     bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_ctor(dest, source);
-    *reinterpret_cast<const void* const**>(dest) = bnet_CallbackBind_vftable_57;
+    *reinterpret_cast<const void* const**>(dest) = bnet_CallbackBind_vftable_GameAccountGameCodeAuthenticationFlow;
     *reinterpret_cast<uint64_t*>(dest + 0xe70) = *reinterpret_cast<const uint64_t*>(source + 0xe70);
     *reinterpret_cast<uint64_t*>(dest + 0xe78) = *reinterpret_cast<const uint64_t*>(source + 0xe78);
     *reinterpret_cast<uint64_t*>(dest + 0xe80) = *reinterpret_cast<const uint64_t*>(source + 0xe80);
     return dest;
 }
-}   // namespace ns_bnet_CallbackBind_ctor_37
+}   // namespace ns_bnet_CallbackBind_ctor_25
 
 // @f4 0x14266df40
-namespace ns_bnet_CallbackBind_ctor_38 {
+namespace ns_bnet_CallbackBind_ctor_GameAccountGameCodeAuthenticationFlow_uint64 {
 extern "C" {
     extern void* bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable[];
-    extern void* bnet_CallbackBind_vftable_57[];
-    void __fastcall bnet_SessionAuthResult_ctor_void(void* p);
+    extern void* bnet_CallbackBind_vftable_GameAccountGameCodeAuthenticationFlow[];
+    void __fastcall bnet_SessionAuthResult_ctor_2(void* p);
 }
 
-struct _14266df40_Pair {
+struct Pair {
     uint64_t a;
     uint64_t b;
 };
 
-struct _14266df40_Sub1 {
+struct Sub1 {
     uint64_t m00;
-    _14266df40_Sub1() : m00((uint64_t)-1) {}
+    Sub1() : m00((uint64_t)-1) {}
 };
 
-struct _14266df40_Sub2 {
+struct Sub2 {
     uint64_t m00;
     uint8_t m08;
-    _14266df40_Sub2() : m00(0), m08(0) {}
+    Sub2() : m00(0), m08(0) {}
 };
 
-struct _14266df40_Base {
+struct Base {
     void* vtbl;
     uint64_t m08;
     uint8_t m10;
     uint8_t pad11[7];
     uint8_t inner18[0xa28];
 
-    _14266df40_Base() {
+    Base() {
         vtbl = bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable;
         m08 = (uint64_t)-1;
         m10 = 0;
-        bnet_SessionAuthResult_ctor_void(inner18);
+        bnet_SessionAuthResult_ctor_2(inner18);
     }
 };
 
-struct _14266df40_CallbackBind : public _14266df40_Base {
+struct CallbackBind : public Base {
     uint64_t a40;
-    _14266df40_Sub1 s1;
+    Sub1 s1;
     uint8_t padA50[8];
-    _14266df40_Sub2 s2;
+    Sub2 s2;
     uint8_t padA68[0x200];
-    _14266df40_Sub2 s3;
+    Sub2 s3;
     uint8_t padC78[0x1f8];
     void* target;
-    _14266df40_Pair fn;
+    Pair fn;
 
-    _14266df40_CallbackBind(void* tgt, const _14266df40_Pair* method);
+    CallbackBind(void* tgt, const Pair* method);
 };
 
 // Initializes callback wrapper binding target and member pointer pair.
 // src: reasoned name
-_14266df40_CallbackBind::_14266df40_CallbackBind(void* tgt, const _14266df40_Pair* method)
-    : _14266df40_Base()
+CallbackBind::CallbackBind(void* tgt, const Pair* method)
+    : Base()
     , a40(0)
     , target(tgt)
 {
-    vtbl = bnet_CallbackBind_vftable_57;
+    vtbl = bnet_CallbackBind_vftable_GameAccountGameCodeAuthenticationFlow;
     fn = *method;
 }
-}   // namespace ns_bnet_CallbackBind_ctor_38
+}   // namespace ns_bnet_CallbackBind_ctor_GameAccountGameCodeAuthenticationFlow_uint64
 
 // @f4 0x14266dfe0
-namespace ns_bnet_CallbackBind_ctor_39 {
+namespace ns_bnet_CallbackBind_ctor_26 {
 extern "C" {
     extern void* bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable[];
-    extern void* bnet_CallbackBind_vftable_57[];
-    void __fastcall bnet_SessionAuthResult_ctor_void(void* p);
+    extern void* bnet_CallbackBind_vftable_GameAccountGameCodeAuthenticationFlow[];
+    void __fastcall bnet_SessionAuthResult_ctor_2(void* p);
 }
 
-struct _14266dfe0_Sub1 {
+struct Sub1 {
     uint64_t m00;
-    _14266dfe0_Sub1() : m00((uint64_t)-1) {}
+    Sub1() : m00((uint64_t)-1) {}
 };
 
-struct _14266dfe0_Sub2 {
+struct Sub2 {
     uint64_t m00;
     uint8_t m08;
-    _14266dfe0_Sub2() : m00(0), m08(0) {}
+    Sub2() : m00(0), m08(0) {}
 };
 
-struct _14266dfe0_Base {
+struct Base {
     void* vtbl;
     uint64_t m08;
     uint8_t m10;
     uint8_t pad11[7];
     uint8_t inner18[0xa28];
 
-    _14266dfe0_Base(const _14266dfe0_Base& o) {
+    Base(const Base& o) {
         vtbl = bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable;
         m08 = o.m08;
         m10 = o.m10;
-        bnet_SessionAuthResult_ctor_void(inner18);
+        bnet_SessionAuthResult_ctor_2(inner18);
     }
 };
 
-struct _14266dfe0_Tail {
+struct Tail {
     uint64_t q0;
     uint64_t q1;
     uint64_t q2;
 };
 
-struct _14266dfe0_CallbackWrapper : public _14266dfe0_Base {
+struct CallbackWrapper : public Base {
     uint64_t a40;
-    _14266dfe0_Sub1 s1;
+    Sub1 s1;
     uint8_t padA50[8];
-    _14266dfe0_Sub2 s2;
+    Sub2 s2;
     uint8_t padA68[0x200];
-    _14266dfe0_Sub2 s3;
+    Sub2 s3;
     uint8_t padC78[0x1f8];
-    _14266dfe0_Tail tail;
+    Tail tail;
 
-    _14266dfe0_CallbackWrapper(const _14266dfe0_CallbackWrapper& o);
+    CallbackWrapper(const CallbackWrapper& o);
 };
 
 // Copies callback wrapper base state, default-constructs slots, and copies trailing handle data.
 // src: reasoned name
-_14266dfe0_CallbackWrapper::_14266dfe0_CallbackWrapper(const _14266dfe0_CallbackWrapper& o)
-    : _14266dfe0_Base(o)
+CallbackWrapper::CallbackWrapper(const CallbackWrapper& o)
+    : Base(o)
     , a40(0)
 {
-    vtbl = bnet_CallbackBind_vftable_57;
+    vtbl = bnet_CallbackBind_vftable_GameAccountGameCodeAuthenticationFlow;
     tail = o.tail;
 }
-}   // namespace ns_bnet_CallbackBind_ctor_39
+}   // namespace ns_bnet_CallbackBind_ctor_26
 
 // @f4 0x14266e290
-namespace ns_bnet_CallbackBind_dtor_31 {
+namespace ns_bnet_CallbackBind_dtor_GameAccountGameCodeAuthenticationFlow {
 struct Base { virtual ~Base() {} };
 struct Member { ~Member(); };
 struct Obj : Base { unsigned __int64 m_f00; unsigned __int64 m_f08; Member m_f10; unsigned __int64 m_f18; ~Obj() {} };
-void bnet_CallbackBind_dtor_21(Obj* self) { self->Obj::~Obj(); }
-}   // namespace ns_bnet_CallbackBind_dtor_31
+void bnet_CallbackBind_dtor_GameAccountGameCodeAuthenticationFlow(Obj* self) { self->Obj::~Obj(); }
+}   // namespace ns_bnet_CallbackBind_dtor_GameAccountGameCodeAuthenticationFlow
 
 // @f4 0x14266e3c0
-namespace ns_bnet_CallbackBind_Call_31 {
-extern "C" void bnet_Callback_DefaultData(void*);
+namespace ns_bnet_CallbackBind_Call_GameAccountGameCodeAuthenticationFlow {
+extern "C" void bnet_Callback_DefaultData_SessionAuthResult(void*);
 typedef void (*Fn)(void*, void*, void*, void*, void*);
 struct Obj {
     uint64_t unk0;
@@ -6634,24 +6634,24 @@ struct Obj {
     Fn fn;
     int offE80;
 };
-void bnet_CallbackBind_Call_21(Obj* self) {
+void bnet_CallbackBind_Call_GameAccountGameCodeAuthenticationFlow(Obj* self) {
     void* r9 = self->pA40;
     if (!self->flag10) {
-        bnet_Callback_DefaultData(self);
+        bnet_Callback_DefaultData_SessionAuthResult(self);
     }
     self->fn(self->pE70 + self->offE80, self->p08, &self->u18, r9, &self->uA48);
 }
-}   // namespace ns_bnet_CallbackBind_Call_31
+}   // namespace ns_bnet_CallbackBind_Call_GameAccountGameCodeAuthenticationFlow
 
 // @f4 0x14266e420
-namespace ns_bnet_CallbackBind_Clone_31 {
-class CallbackBind_14266e420;
+namespace ns_bnet_CallbackBind_Clone_GameAccountGameCodeAuthenticationFlow {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_6
+class bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo
 {
 public:
-    ~bnet_UniquePtr_dtor_6();
+    ~bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo();
 
     void* m_ptr;
     void (*m_deleter)(void*);
@@ -6667,36 +6667,36 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_14266e420* m_ptr;
-    void (*m_deleter)(CallbackBind_14266e420*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_89(const CallbackBind_14266e420& source);
-bnet_UniquePtr_dtor_6 bnet_impl_UniquePtrFactory_StaticCast_69(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_25(const LocalCallbackBind& source);
+bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_GameAccountGameCodeAuthenticationFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose Clone is at 0x14266e420.
-class CallbackBind_14266e420
+class LocalCallbackBind
 {
 public:
-    virtual bnet_UniquePtr_dtor_6 Clone() const;
+    virtual bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo Clone() const;
 };
 
 // src: PDB 1.10.155 0x14266e420
-bnet_UniquePtr_dtor_6 CallbackBind_14266e420::Clone() const
+bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo LocalCallbackBind::Clone() const
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_69(bnet_CallbackFactory_Create_89(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_GameAccountGameCodeAuthenticationFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_25(*this));
 }
-}   // namespace ns_bnet_CallbackBind_Clone_31
+}   // namespace ns_bnet_CallbackBind_Clone_GameAccountGameCodeAuthenticationFlow
 
 // @f4 0x14266e480
-namespace ns_bnet_CallbackBind_MakePtr_31 {
-class CallbackBind_14266e480;
+namespace ns_bnet_CallbackBind_MakePtr_GameAccountGameCodeAuthenticationFlow {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_6
+class bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo
 {
 public:
-    ~bnet_UniquePtr_dtor_6();
+    ~bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo();
 
     void* m_ptr;
     void (*m_deleter)(void*);
@@ -6712,183 +6712,183 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_14266e480* m_ptr;
-    void (*m_deleter)(CallbackBind_14266e480*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_90(CallbackBind_14266e480& source);
-bnet_UniquePtr_dtor_6 bnet_impl_UniquePtrFactory_StaticCast_69(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_26(LocalCallbackBind& source);
+bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_GameAccountGameCodeAuthenticationFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose MakePtr is at 0x14266e480.
-class CallbackBind_14266e480
+class LocalCallbackBind
 {
 public:
-    virtual bnet_UniquePtr_dtor_6 MakePtr();
+    virtual bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo MakePtr();
 };
 
 // src: PDB 1.10.155 0x14266e480
-bnet_UniquePtr_dtor_6 CallbackBind_14266e480::MakePtr()
+bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo LocalCallbackBind::MakePtr()
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_69(bnet_CallbackFactory_Create_90(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_GameAccountGameCodeAuthenticationFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_26(*this));
 }
-}   // namespace ns_bnet_CallbackBind_MakePtr_31
+}   // namespace ns_bnet_CallbackBind_MakePtr_GameAccountGameCodeAuthenticationFlow
 
 // @f4 0x14266e960
-namespace ns_bnet_CallbackBind_ctor_40 {
-extern const void* const bnet_CallbackBind_vftable_58[];
+namespace ns_bnet_CallbackBind_ctor_27 {
+extern const void* const bnet_CallbackBind_vftable_SessionResumeFlow[];
 extern uint8_t* bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_ctor(uint8_t*, const uint8_t*);
 
 // src: REASONED copy-constructs the base callback, installs its derived table, and copies the three captured words.
 uint8_t* CopyBoundCallback(uint8_t* dest, const uint8_t* source) {
     bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_ctor(dest, source);
-    *reinterpret_cast<const void* const**>(dest) = bnet_CallbackBind_vftable_58;
+    *reinterpret_cast<const void* const**>(dest) = bnet_CallbackBind_vftable_SessionResumeFlow;
     *reinterpret_cast<uint64_t*>(dest + 0xe70) = *reinterpret_cast<const uint64_t*>(source + 0xe70);
     *reinterpret_cast<uint64_t*>(dest + 0xe78) = *reinterpret_cast<const uint64_t*>(source + 0xe78);
     *reinterpret_cast<uint64_t*>(dest + 0xe80) = *reinterpret_cast<const uint64_t*>(source + 0xe80);
     return dest;
 }
-}   // namespace ns_bnet_CallbackBind_ctor_40
+}   // namespace ns_bnet_CallbackBind_ctor_27
 
 // @f4 0x14266e9c0
-namespace ns_bnet_CallbackBind_ctor_41 {
+namespace ns_bnet_CallbackBind_ctor_SessionResumeFlow_uint64 {
 extern "C" {
     extern void* bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable[];
-    extern void* bnet_CallbackBind_vftable_58[];
-    void __fastcall bnet_SessionAuthResult_ctor_void(void* p);
+    extern void* bnet_CallbackBind_vftable_SessionResumeFlow[];
+    void __fastcall bnet_SessionAuthResult_ctor_2(void* p);
 }
 
-struct _14266e9c0_Pair {
+struct Pair {
     uint64_t a;
     uint64_t b;
 };
 
-struct _14266e9c0_Sub1 {
+struct Sub1 {
     uint64_t m00;
-    _14266e9c0_Sub1() : m00((uint64_t)-1) {}
+    Sub1() : m00((uint64_t)-1) {}
 };
 
-struct _14266e9c0_Sub2 {
+struct Sub2 {
     uint64_t m00;
     uint8_t m08;
-    _14266e9c0_Sub2() : m00(0), m08(0) {}
+    Sub2() : m00(0), m08(0) {}
 };
 
-struct _14266e9c0_Base {
+struct Base {
     void* vtbl;
     uint64_t m08;
     uint8_t m10;
     uint8_t pad11[7];
     uint8_t inner18[0xa28];
 
-    _14266e9c0_Base() {
+    Base() {
         vtbl = bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable;
         m08 = (uint64_t)-1;
         m10 = 0;
-        bnet_SessionAuthResult_ctor_void(inner18);
+        bnet_SessionAuthResult_ctor_2(inner18);
     }
 };
 
-struct _14266e9c0_CallbackBind : public _14266e9c0_Base {
+struct CallbackBind : public Base {
     uint64_t a40;
-    _14266e9c0_Sub1 s1;
+    Sub1 s1;
     uint8_t padA50[8];
-    _14266e9c0_Sub2 s2;
+    Sub2 s2;
     uint8_t padA68[0x200];
-    _14266e9c0_Sub2 s3;
+    Sub2 s3;
     uint8_t padC78[0x1f8];
     void* target;
-    _14266e9c0_Pair fn;
+    Pair fn;
 
-    _14266e9c0_CallbackBind(void* tgt, const _14266e9c0_Pair* method);
+    CallbackBind(void* tgt, const Pair* method);
 };
 
 // Initializes callback wrapper binding target and member pointer pair.
 // src: reasoned name
-_14266e9c0_CallbackBind::_14266e9c0_CallbackBind(void* tgt, const _14266e9c0_Pair* method)
-    : _14266e9c0_Base()
+CallbackBind::CallbackBind(void* tgt, const Pair* method)
+    : Base()
     , a40(0)
     , target(tgt)
 {
-    vtbl = bnet_CallbackBind_vftable_58;
+    vtbl = bnet_CallbackBind_vftable_SessionResumeFlow;
     fn = *method;
 }
-}   // namespace ns_bnet_CallbackBind_ctor_41
+}   // namespace ns_bnet_CallbackBind_ctor_SessionResumeFlow_uint64
 
 // @f4 0x14266ea60
-namespace ns_bnet_CallbackBind_ctor_42 {
+namespace ns_bnet_CallbackBind_ctor_28 {
 extern "C" {
     extern void* bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable[];
-    extern void* bnet_CallbackBind_vftable_58[];
-    void __fastcall bnet_SessionAuthResult_ctor_void(void* p);
+    extern void* bnet_CallbackBind_vftable_SessionResumeFlow[];
+    void __fastcall bnet_SessionAuthResult_ctor_2(void* p);
 }
 
-struct _14266ea60_Sub1 {
+struct Sub1 {
     uint64_t m00;
-    _14266ea60_Sub1() : m00((uint64_t)-1) {}
+    Sub1() : m00((uint64_t)-1) {}
 };
 
-struct _14266ea60_Sub2 {
+struct Sub2 {
     uint64_t m00;
     uint8_t m08;
-    _14266ea60_Sub2() : m00(0), m08(0) {}
+    Sub2() : m00(0), m08(0) {}
 };
 
-struct _14266ea60_Base {
+struct Base {
     void* vtbl;
     uint64_t m08;
     uint8_t m10;
     uint8_t pad11[7];
     uint8_t inner18[0xa28];
 
-    _14266ea60_Base(const _14266ea60_Base& o) {
+    Base(const Base& o) {
         vtbl = bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable;
         m08 = o.m08;
         m10 = o.m10;
-        bnet_SessionAuthResult_ctor_void(inner18);
+        bnet_SessionAuthResult_ctor_2(inner18);
     }
 };
 
-struct _14266ea60_Tail {
+struct Tail {
     uint64_t q0;
     uint64_t q1;
     uint64_t q2;
 };
 
-struct _14266ea60_CallbackWrapper : public _14266ea60_Base {
+struct CallbackWrapper : public Base {
     uint64_t a40;
-    _14266ea60_Sub1 s1;
+    Sub1 s1;
     uint8_t padA50[8];
-    _14266ea60_Sub2 s2;
+    Sub2 s2;
     uint8_t padA68[0x200];
-    _14266ea60_Sub2 s3;
+    Sub2 s3;
     uint8_t padC78[0x1f8];
-    _14266ea60_Tail tail;
+    Tail tail;
 
-    _14266ea60_CallbackWrapper(const _14266ea60_CallbackWrapper& o);
+    CallbackWrapper(const CallbackWrapper& o);
 };
 
 // Copies callback wrapper base state, default-constructs slots, and copies trailing handle data.
 // src: reasoned name
-_14266ea60_CallbackWrapper::_14266ea60_CallbackWrapper(const _14266ea60_CallbackWrapper& o)
-    : _14266ea60_Base(o)
+CallbackWrapper::CallbackWrapper(const CallbackWrapper& o)
+    : Base(o)
     , a40(0)
 {
-    vtbl = bnet_CallbackBind_vftable_58;
+    vtbl = bnet_CallbackBind_vftable_SessionResumeFlow;
     tail = o.tail;
 }
-}   // namespace ns_bnet_CallbackBind_ctor_42
+}   // namespace ns_bnet_CallbackBind_ctor_28
 
 // @f4 0x14266ed10
-namespace ns_bnet_CallbackBind_dtor_32 {
+namespace ns_bnet_CallbackBind_dtor_SessionResumeFlow {
 struct Base { virtual ~Base() {} };
 struct Member { ~Member(); };
 struct Obj : Base { unsigned __int64 m_f00; unsigned __int64 m_f08; Member m_f10; unsigned __int64 m_f18; ~Obj() {} };
-void bnet_CallbackBind_dtor_22(Obj* self) { self->Obj::~Obj(); }
-}   // namespace ns_bnet_CallbackBind_dtor_32
+void bnet_CallbackBind_dtor_SessionResumeFlow(Obj* self) { self->Obj::~Obj(); }
+}   // namespace ns_bnet_CallbackBind_dtor_SessionResumeFlow
 
 // @f4 0x14266ee40
-namespace ns_bnet_CallbackBind_Call_32 {
-extern "C" void bnet_Callback_DefaultData(void*);
+namespace ns_bnet_CallbackBind_Call_SessionResumeFlow {
+extern "C" void bnet_Callback_DefaultData_SessionAuthResult(void*);
 typedef void (*Fn)(void*, void*, void*, void*, void*);
 struct Obj {
     uint64_t unk0;
@@ -6903,24 +6903,24 @@ struct Obj {
     Fn fn;
     int offE80;
 };
-void bnet_CallbackBind_Call_22(Obj* self) {
+void bnet_CallbackBind_Call_SessionResumeFlow(Obj* self) {
     void* r9 = self->pA40;
     if (!self->flag10) {
-        bnet_Callback_DefaultData(self);
+        bnet_Callback_DefaultData_SessionAuthResult(self);
     }
     self->fn(self->pE70 + self->offE80, self->p08, &self->u18, r9, &self->uA48);
 }
-}   // namespace ns_bnet_CallbackBind_Call_32
+}   // namespace ns_bnet_CallbackBind_Call_SessionResumeFlow
 
 // @f4 0x14266eea0
-namespace ns_bnet_CallbackBind_Clone_32 {
-class CallbackBind_14266eea0;
+namespace ns_bnet_CallbackBind_Clone_SessionResumeFlow {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_6
+class bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo
 {
 public:
-    ~bnet_UniquePtr_dtor_6();
+    ~bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo();
 
     void* m_ptr;
     void (*m_deleter)(void*);
@@ -6936,36 +6936,36 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_14266eea0* m_ptr;
-    void (*m_deleter)(CallbackBind_14266eea0*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_91(const CallbackBind_14266eea0& source);
-bnet_UniquePtr_dtor_6 bnet_impl_UniquePtrFactory_StaticCast_70(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_27(const LocalCallbackBind& source);
+bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_SessionResumeFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose Clone is at 0x14266eea0.
-class CallbackBind_14266eea0
+class LocalCallbackBind
 {
 public:
-    virtual bnet_UniquePtr_dtor_6 Clone() const;
+    virtual bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo Clone() const;
 };
 
 // src: PDB 1.10.155 0x14266eea0
-bnet_UniquePtr_dtor_6 CallbackBind_14266eea0::Clone() const
+bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo LocalCallbackBind::Clone() const
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_70(bnet_CallbackFactory_Create_91(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_SessionResumeFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_27(*this));
 }
-}   // namespace ns_bnet_CallbackBind_Clone_32
+}   // namespace ns_bnet_CallbackBind_Clone_SessionResumeFlow
 
 // @f4 0x14266ef00
-namespace ns_bnet_CallbackBind_MakePtr_32 {
-class CallbackBind_14266ef00;
+namespace ns_bnet_CallbackBind_MakePtr_SessionResumeFlow {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_6
+class bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo
 {
 public:
-    ~bnet_UniquePtr_dtor_6();
+    ~bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo();
 
     void* m_ptr;
     void (*m_deleter)(void*);
@@ -6981,43 +6981,43 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_14266ef00* m_ptr;
-    void (*m_deleter)(CallbackBind_14266ef00*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_92(CallbackBind_14266ef00& source);
-bnet_UniquePtr_dtor_6 bnet_impl_UniquePtrFactory_StaticCast_70(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_28(LocalCallbackBind& source);
+bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_SessionResumeFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose MakePtr is at 0x14266ef00.
-class CallbackBind_14266ef00
+class LocalCallbackBind
 {
 public:
-    virtual bnet_UniquePtr_dtor_6 MakePtr();
+    virtual bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo MakePtr();
 };
 
 // src: PDB 1.10.155 0x14266ef00
-bnet_UniquePtr_dtor_6 CallbackBind_14266ef00::MakePtr()
+bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo LocalCallbackBind::MakePtr()
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_70(bnet_CallbackFactory_Create_92(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_SessionResumeFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_28(*this));
 }
-}   // namespace ns_bnet_CallbackBind_MakePtr_32
+}   // namespace ns_bnet_CallbackBind_MakePtr_SessionResumeFlow
 
 // @f4 0x14266f960
-namespace ns_bnet_CallbackBind_dtor_33 {
+namespace ns_bnet_CallbackBind_dtor_NewGameSessionFlow {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
     extern char bnet_BaseCallback_vftable[];
 }
 
-void bnet_CallbackBind_dtor_23(void* self)
+void bnet_CallbackBind_dtor_NewGameSessionFlow(void* self)
 {
     *(void**)self = bnet_BaseCallback_vftable;
 }
-}   // namespace ns_bnet_CallbackBind_dtor_33
+}   // namespace ns_bnet_CallbackBind_dtor_NewGameSessionFlow
 
 // @f4 0x14266fb10
-namespace ns_bnet_CallbackBind_Call_33 {
+namespace ns_bnet_CallbackBind_Call_NewGameSessionFlow {
 typedef void (*Callback)(uint8_t*, uint64_t, uint8_t*, uint64_t, uint8_t*);
 
 struct Object
@@ -7035,7 +7035,7 @@ struct Object
     int32_t index458;
 };
 
-void bnet_CallbackBind_Call_23(Object* object)
+void bnet_CallbackBind_Call_NewGameSessionFlow(Object* object)
 {
     object->callback450(
         object->base448 + object->index458,
@@ -7044,11 +7044,11 @@ void bnet_CallbackBind_Call_23(Object* object)
         object->unknown018,
         &object->unknown020);
 }
-}   // namespace ns_bnet_CallbackBind_Call_33
+}   // namespace ns_bnet_CallbackBind_Call_NewGameSessionFlow
 
 // @f4 0x14266fb70
-namespace ns_bnet_CallbackBind_Clone_33 {
-class CallbackBind_14266fb70;
+namespace ns_bnet_CallbackBind_Clone_NewGameSessionFlow {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
 class bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor
@@ -7070,30 +7070,30 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_14266fb70* m_ptr;
-    void (*m_deleter)(CallbackBind_14266fb70*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_93(const CallbackBind_14266fb70& source);
-bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor bnet_impl_UniquePtrFactory_StaticCast_71(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_13(const LocalCallbackBind& source);
+bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor bnet_impl_UniquePtrFactory_StaticCast_NewGameSessionFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose Clone is at 0x14266fb70.
-class CallbackBind_14266fb70
+class LocalCallbackBind
 {
 public:
     virtual bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor Clone() const;
 };
 
 // src: PDB 1.10.155 0x14266fb70
-bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor CallbackBind_14266fb70::Clone() const
+bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor LocalCallbackBind::Clone() const
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_71(bnet_CallbackFactory_Create_93(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_NewGameSessionFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_13(*this));
 }
-}   // namespace ns_bnet_CallbackBind_Clone_33
+}   // namespace ns_bnet_CallbackBind_Clone_NewGameSessionFlow
 
 // @f4 0x14266fd10
-namespace ns_bnet_CallbackBind_MakePtr_33 {
-class CallbackBind_14266fd10;
+namespace ns_bnet_CallbackBind_MakePtr_NewGameSessionFlow {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
 class bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor
@@ -7115,43 +7115,43 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_14266fd10* m_ptr;
-    void (*m_deleter)(CallbackBind_14266fd10*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_94(CallbackBind_14266fd10& source);
-bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor bnet_impl_UniquePtrFactory_StaticCast_71(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_14(LocalCallbackBind& source);
+bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor bnet_impl_UniquePtrFactory_StaticCast_NewGameSessionFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose MakePtr is at 0x14266fd10.
-class CallbackBind_14266fd10
+class LocalCallbackBind
 {
 public:
     virtual bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor MakePtr();
 };
 
 // src: PDB 1.10.155 0x14266fd10
-bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor CallbackBind_14266fd10::MakePtr()
+bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor LocalCallbackBind::MakePtr()
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_71(bnet_CallbackFactory_Create_94(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_NewGameSessionFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_14(*this));
 }
-}   // namespace ns_bnet_CallbackBind_MakePtr_33
+}   // namespace ns_bnet_CallbackBind_MakePtr_NewGameSessionFlow
 
 // @f4 0x142688bb0
-namespace ns_bnet_CallbackBind_dtor_34 {
+namespace ns_bnet_CallbackBind_dtor_bnet_std_UgcMtxPurchaseFlow {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
     extern char bnet_BaseCallback_vftable[];
 }
 
-void bnet_CallbackBind_dtor_24(void* self)
+void bnet_CallbackBind_dtor_UgcMtxPurchaseFlow(void* self)
 {
     *(void**)self = bnet_BaseCallback_vftable;
 }
-}   // namespace ns_bnet_CallbackBind_dtor_34
+}   // namespace ns_bnet_CallbackBind_dtor_bnet_std_UgcMtxPurchaseFlow
 
 // @f4 0x142688bc0
-namespace ns_bnet_CallbackBind_dtor_35 {
+namespace ns_bnet_CallbackBind_dtor_PurchaseResult_UgcMtxPurchaseFlow {
 struct CallbackBase {
     char unk08[0x10];
     void* m_ctx;
@@ -7171,10 +7171,10 @@ Callback::~Callback() {
     }
     m_ctx = 0;
 }
-}   // namespace ns_bnet_CallbackBind_dtor_35
+}   // namespace ns_bnet_CallbackBind_dtor_PurchaseResult_UgcMtxPurchaseFlow
 
 // @f4 0x1426893a0
-namespace ns_bnet_CallbackBind_Call_34 {
+namespace ns_bnet_CallbackBind_Call_bnet_std_UgcMtxPurchaseFlow {
 typedef void (*Callback)(uint8_t*, uint64_t, uint8_t*, uint64_t, uint8_t*);
 
 struct Object
@@ -7192,7 +7192,7 @@ struct Object
     int32_t index458;
 };
 
-void bnet_CallbackBind_Call_24(Object* object)
+void bnet_CallbackBind_Call_bnet_std_UgcMtxPurchaseFlow(Object* object)
 {
     object->callback450(
         object->base448 + object->index458,
@@ -7201,11 +7201,11 @@ void bnet_CallbackBind_Call_24(Object* object)
         object->unknown018,
         &object->unknown020);
 }
-}   // namespace ns_bnet_CallbackBind_Call_34
+}   // namespace ns_bnet_CallbackBind_Call_bnet_std_UgcMtxPurchaseFlow
 
 // @f4 0x1426893e0
-namespace ns_bnet_CallbackBind_Call_35 {
-// bnet_CallbackBind_Call_25: virtual slot 1 of CallbackBind<Callback<UniquePtr<PurchaseResult>, HttpResponseInfo>, UgcMtxPurchaseFlow>.
+namespace ns_bnet_CallbackBind_Call_PurchaseResult_UgcMtxPurchaseFlow {
+// bnet_CallbackBind_Call_VCCS: virtual slot 1 of CallbackBind<Callback<UniquePtr<PurchaseResult>, HttpResponseInfo>, UgcMtxPurchaseFlow>.
 // // src: RTTI (owner string in pack.json)
 
 namespace bnet {
@@ -7252,11 +7252,11 @@ void CallbackBind::Invoke()
     m_vfn460(target, p8, s.arg, ptr28, s.out);
 }
 }
-}   // namespace ns_bnet_CallbackBind_Call_35
+}   // namespace ns_bnet_CallbackBind_Call_PurchaseResult_UgcMtxPurchaseFlow
 
 // @f4 0x1426894f0
-namespace ns_bnet_CallbackBind_Clone_34 {
-class CallbackBind_1426894f0;
+namespace ns_bnet_CallbackBind_Clone_bnet_std_UgcMtxPurchaseFlow {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
 class bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor
@@ -7278,36 +7278,36 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_1426894f0* m_ptr;
-    void (*m_deleter)(CallbackBind_1426894f0*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_95(const CallbackBind_1426894f0& source);
-bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor bnet_impl_UniquePtrFactory_StaticCast_76(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_15(const LocalCallbackBind& source);
+bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor bnet_impl_UniquePtrFactory_StaticCast_bnet_std_UgcMtxPurchaseFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose Clone is at 0x1426894f0.
-class CallbackBind_1426894f0
+class LocalCallbackBind
 {
 public:
     virtual bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor Clone() const;
 };
 
 // src: PDB 1.10.155 0x1426894f0
-bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor CallbackBind_1426894f0::Clone() const
+bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor LocalCallbackBind::Clone() const
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_76(bnet_CallbackFactory_Create_95(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_bnet_std_UgcMtxPurchaseFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_15(*this));
 }
-}   // namespace ns_bnet_CallbackBind_Clone_34
+}   // namespace ns_bnet_CallbackBind_Clone_bnet_std_UgcMtxPurchaseFlow
 
 // @f4 0x142689550
-namespace ns_bnet_CallbackBind_Clone_35 {
-class CallbackBind_142689550;
+namespace ns_bnet_CallbackBind_Clone_PurchaseResult_UgcMtxPurchaseFlow {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_BSCreationClubManager_3
+class bnet_UniquePtr_dtor_VCCS_Wallet_PurchaseResult_HttpResponseInfo
 {
 public:
-    ~bnet_UniquePtr_dtor_BSCreationClubManager_3();
+    ~bnet_UniquePtr_dtor_VCCS_Wallet_PurchaseResult_HttpResponseInfo();
 
     void* m_ptr;
     void (*m_deleter)(void*);
@@ -7323,30 +7323,30 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_142689550* m_ptr;
-    void (*m_deleter)(CallbackBind_142689550*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_97(const CallbackBind_142689550& source);
-bnet_UniquePtr_dtor_BSCreationClubManager_3 bnet_impl_UniquePtrFactory_StaticCast_77(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_23(const LocalCallbackBind& source);
+bnet_UniquePtr_dtor_VCCS_Wallet_PurchaseResult_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_PurchaseResult_UgcMtxPurchaseFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose Clone is at 0x142689550.
-class CallbackBind_142689550
+class LocalCallbackBind
 {
 public:
-    virtual bnet_UniquePtr_dtor_BSCreationClubManager_3 Clone() const;
+    virtual bnet_UniquePtr_dtor_VCCS_Wallet_PurchaseResult_HttpResponseInfo Clone() const;
 };
 
 // src: PDB 1.10.155 0x142689550
-bnet_UniquePtr_dtor_BSCreationClubManager_3 CallbackBind_142689550::Clone() const
+bnet_UniquePtr_dtor_VCCS_Wallet_PurchaseResult_HttpResponseInfo LocalCallbackBind::Clone() const
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_77(bnet_CallbackFactory_Create_97(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_PurchaseResult_UgcMtxPurchaseFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_23(*this));
 }
-}   // namespace ns_bnet_CallbackBind_Clone_35
+}   // namespace ns_bnet_CallbackBind_Clone_PurchaseResult_UgcMtxPurchaseFlow
 
 // @f4 0x142689790
-namespace ns_bnet_CallbackBind_MakePtr_34 {
-class CallbackBind_142689790;
+namespace ns_bnet_CallbackBind_MakePtr_bnet_std_UgcMtxPurchaseFlow {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
 class bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor
@@ -7368,36 +7368,36 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_142689790* m_ptr;
-    void (*m_deleter)(CallbackBind_142689790*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_96(CallbackBind_142689790& source);
-bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor bnet_impl_UniquePtrFactory_StaticCast_76(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_16(LocalCallbackBind& source);
+bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor bnet_impl_UniquePtrFactory_StaticCast_bnet_std_UgcMtxPurchaseFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose MakePtr is at 0x142689790.
-class CallbackBind_142689790
+class LocalCallbackBind
 {
 public:
     virtual bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor MakePtr();
 };
 
 // src: PDB 1.10.155 0x142689790
-bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor CallbackBind_142689790::MakePtr()
+bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor LocalCallbackBind::MakePtr()
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_76(bnet_CallbackFactory_Create_96(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_bnet_std_UgcMtxPurchaseFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_16(*this));
 }
-}   // namespace ns_bnet_CallbackBind_MakePtr_34
+}   // namespace ns_bnet_CallbackBind_MakePtr_bnet_std_UgcMtxPurchaseFlow
 
 // @f4 0x1426897f0
-namespace ns_bnet_CallbackBind_MakePtr_35 {
-class CallbackBind_1426897f0;
+namespace ns_bnet_CallbackBind_MakePtr_PurchaseResult_UgcMtxPurchaseFlow {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_BSCreationClubManager_3
+class bnet_UniquePtr_dtor_VCCS_Wallet_PurchaseResult_HttpResponseInfo
 {
 public:
-    ~bnet_UniquePtr_dtor_BSCreationClubManager_3();
+    ~bnet_UniquePtr_dtor_VCCS_Wallet_PurchaseResult_HttpResponseInfo();
 
     void* m_ptr;
     void (*m_deleter)(void*);
@@ -7413,29 +7413,29 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_1426897f0* m_ptr;
-    void (*m_deleter)(CallbackBind_1426897f0*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_98(CallbackBind_1426897f0& source);
-bnet_UniquePtr_dtor_BSCreationClubManager_3 bnet_impl_UniquePtrFactory_StaticCast_77(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_24(LocalCallbackBind& source);
+bnet_UniquePtr_dtor_VCCS_Wallet_PurchaseResult_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_PurchaseResult_UgcMtxPurchaseFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose MakePtr is at 0x1426897f0.
-class CallbackBind_1426897f0
+class LocalCallbackBind
 {
 public:
-    virtual bnet_UniquePtr_dtor_BSCreationClubManager_3 MakePtr();
+    virtual bnet_UniquePtr_dtor_VCCS_Wallet_PurchaseResult_HttpResponseInfo MakePtr();
 };
 
 // src: PDB 1.10.155 0x1426897f0
-bnet_UniquePtr_dtor_BSCreationClubManager_3 CallbackBind_1426897f0::MakePtr()
+bnet_UniquePtr_dtor_VCCS_Wallet_PurchaseResult_HttpResponseInfo LocalCallbackBind::MakePtr()
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_77(bnet_CallbackFactory_Create_98(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_PurchaseResult_UgcMtxPurchaseFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_24(*this));
 }
-}   // namespace ns_bnet_CallbackBind_MakePtr_35
+}   // namespace ns_bnet_CallbackBind_MakePtr_PurchaseResult_UgcMtxPurchaseFlow
 
 // @f4 0x1426bac20
-namespace ns_bnet_CallbackBind_dtor_36 {
+namespace ns_bnet_CallbackBind_dtor_FileChunk_LegalDocument {
 struct CallbackBase {
     char unk08[0x10];
     void* m_ctx;
@@ -7455,10 +7455,10 @@ Callback::~Callback() {
     }
     m_ctx = 0;
 }
-}   // namespace ns_bnet_CallbackBind_dtor_36
+}   // namespace ns_bnet_CallbackBind_dtor_FileChunk_LegalDocument
 
 // @f4 0x1426bae60
-namespace ns_bnet_CallbackBind_Call_36 {
+namespace ns_bnet_CallbackBind_Call_FileChunk_LegalDocument {
 typedef void (*ChunkDeleter)(void* chunk);
 
 struct FileChunkPtr
@@ -7502,10 +7502,10 @@ struct LegalDocumentCallbackBind
     void* handlerContext;
     ResultHandler handler;
 
-    void bnet_CallbackBind_Call_26();
+    void bnet_CallbackBind_Call_FileChunk();
 };
 
-void LegalDocumentCallbackBind::bnet_CallbackBind_Call_26()
+void LegalDocumentCallbackBind::bnet_CallbackBind_Call_FileChunk()
 {
     void* info = responseInfo;
     if (!cancelled)
@@ -7516,17 +7516,17 @@ void LegalDocumentCallbackBind::bnet_CallbackBind_Call_26()
     }
     handler(handlerContext, request, &chunk, info, document);
 }
-}   // namespace ns_bnet_CallbackBind_Call_36
+}   // namespace ns_bnet_CallbackBind_Call_FileChunk_LegalDocument
 
 // @f4 0x1426baef0
-namespace ns_bnet_CallbackBind_Clone_36 {
-class CallbackBind_1426baef0;
+namespace ns_bnet_CallbackBind_Clone_FileChunk_LegalDocument {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_BSModsManager_4
+class bnet_UniquePtr_dtor_FileChunk_HttpResponseInfo
 {
 public:
-    ~bnet_UniquePtr_dtor_BSModsManager_4();
+    ~bnet_UniquePtr_dtor_FileChunk_HttpResponseInfo();
 
     void* m_ptr;
     void (*m_deleter)(void*);
@@ -7542,36 +7542,36 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_1426baef0* m_ptr;
-    void (*m_deleter)(CallbackBind_1426baef0*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_99(const CallbackBind_1426baef0& source);
-bnet_UniquePtr_dtor_BSModsManager_4 bnet_impl_UniquePtrFactory_StaticCast_85(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_25(const LocalCallbackBind& source);
+bnet_UniquePtr_dtor_FileChunk_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_FileChunk_LegalDocument(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose Clone is at 0x1426baef0.
-class CallbackBind_1426baef0
+class LocalCallbackBind
 {
 public:
-    virtual bnet_UniquePtr_dtor_BSModsManager_4 Clone() const;
+    virtual bnet_UniquePtr_dtor_FileChunk_HttpResponseInfo Clone() const;
 };
 
 // src: PDB 1.10.155 0x1426baef0
-bnet_UniquePtr_dtor_BSModsManager_4 CallbackBind_1426baef0::Clone() const
+bnet_UniquePtr_dtor_FileChunk_HttpResponseInfo LocalCallbackBind::Clone() const
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_85(bnet_CallbackFactory_Create_99(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_FileChunk_LegalDocument(bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_25(*this));
 }
-}   // namespace ns_bnet_CallbackBind_Clone_36
+}   // namespace ns_bnet_CallbackBind_Clone_FileChunk_LegalDocument
 
 // @f4 0x1426bb260
-namespace ns_bnet_CallbackBind_MakePtr_36 {
-class CallbackBind_1426bb260;
+namespace ns_bnet_CallbackBind_MakePtr_FileChunk_LegalDocument {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_BSModsManager_4
+class bnet_UniquePtr_dtor_FileChunk_HttpResponseInfo
 {
 public:
-    ~bnet_UniquePtr_dtor_BSModsManager_4();
+    ~bnet_UniquePtr_dtor_FileChunk_HttpResponseInfo();
 
     void* m_ptr;
     void (*m_deleter)(void*);
@@ -7587,29 +7587,29 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_1426bb260* m_ptr;
-    void (*m_deleter)(CallbackBind_1426bb260*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_100(CallbackBind_1426bb260& source);
-bnet_UniquePtr_dtor_BSModsManager_4 bnet_impl_UniquePtrFactory_StaticCast_85(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_26(LocalCallbackBind& source);
+bnet_UniquePtr_dtor_FileChunk_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_FileChunk_LegalDocument(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose MakePtr is at 0x1426bb260.
-class CallbackBind_1426bb260
+class LocalCallbackBind
 {
 public:
-    virtual bnet_UniquePtr_dtor_BSModsManager_4 MakePtr();
+    virtual bnet_UniquePtr_dtor_FileChunk_HttpResponseInfo MakePtr();
 };
 
 // src: PDB 1.10.155 0x1426bb260
-bnet_UniquePtr_dtor_BSModsManager_4 CallbackBind_1426bb260::MakePtr()
+bnet_UniquePtr_dtor_FileChunk_HttpResponseInfo LocalCallbackBind::MakePtr()
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_85(bnet_CallbackFactory_Create_100(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_FileChunk_LegalDocument(bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_26(*this));
 }
-}   // namespace ns_bnet_CallbackBind_MakePtr_36
+}   // namespace ns_bnet_CallbackBind_MakePtr_FileChunk_LegalDocument
 
 // @f4 0x1426be260
-namespace ns_bnet_CallbackBind_ctor_43 {
+namespace ns_bnet_CallbackBind_ctor_AuthenticationFlow {
 struct Object
 {
 	void** pVtable;
@@ -7627,22 +7627,22 @@ struct Source
 	unsigned __int64 u4a0;
 };
 
-void bnet_Callback_ctor(Object* apThis, Source* apOther);
-extern void* bnet_CallbackBind_vftable_65[];
+void bnet_Callback_ctor_FixedString_40(Object* apThis, Source* apOther);
+extern void* bnet_CallbackBind_vftable_FixedString_40[];
 
-Object* bnet_CallbackBind_ctor_16(Object* apThis, Source* apOther)
+Object* bnet_CallbackBind_ctor_AuthenticationFlow(Object* apThis, Source* apOther)
 {
-	bnet_Callback_ctor(apThis, apOther);
-	apThis->pVtable = bnet_CallbackBind_vftable_65;
+	bnet_Callback_ctor_FixedString_40(apThis, apOther);
+	apThis->pVtable = bnet_CallbackBind_vftable_FixedString_40;
 	apThis->u490 = apOther->u490;
 	apThis->u498 = apOther->u498;
 	apThis->u4a0 = apOther->u4a0;
 	return apThis;
 }
-}   // namespace ns_bnet_CallbackBind_ctor_43
+}   // namespace ns_bnet_CallbackBind_ctor_AuthenticationFlow
 
 // @f4 0x1426bec50
-namespace ns_bnet_CallbackBind_dtor_37 {
+namespace ns_bnet_CallbackBind_dtor_FixedString_40 {
 // bnet::Callback<bnet::_impl::FixedString<40,1,1,bnet::_impl::StdAllocator<char> >, bnet::HttpResponseInfo>::~Callback
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* p); // bnet free
 
@@ -7689,16 +7689,16 @@ public:
 
 }
 
-typedef bnet::Callback<bnet::_impl::FixedString<40, 1, 1, bnet::_impl::StdAllocator<char> >, bnet::HttpResponseInfo> Callback_1426bec50;
+typedef bnet::Callback<bnet::_impl::FixedString<40, 1, 1, bnet::_impl::StdAllocator<char> >, bnet::HttpResponseInfo> LocalCallback;
 
-void bnet_CallbackBind_dtor_25(Callback_1426bec50* p)
+void bnet_CallbackBind_dtor_FixedString(LocalCallback* p)
 {
-    p->Callback_1426bec50::~Callback();
+    p->LocalCallback::~Callback();
 }
-}   // namespace ns_bnet_CallbackBind_dtor_37
+}   // namespace ns_bnet_CallbackBind_dtor_FixedString_40
 
 // @f4 0x1426beca0
-namespace ns_bnet_CallbackBind_dtor_38 {
+namespace ns_bnet_CallbackBind_dtor_LegalDocument_AuthenticationFlow {
 struct CallbackBase {
     char unk08[0x10];
     void* m_ctx;
@@ -7718,10 +7718,10 @@ Callback::~Callback() {
     }
     m_ctx = 0;
 }
-}   // namespace ns_bnet_CallbackBind_dtor_38
+}   // namespace ns_bnet_CallbackBind_dtor_LegalDocument_AuthenticationFlow
 
 // @f4 0x1426becf0
-namespace ns_bnet_CallbackBind_dtor_39 {
+namespace ns_bnet_CallbackBind_dtor_CdpAuthenticationResult {
 struct CallbackBase {
     char unk08[0x10];
     void* m_ctx;
@@ -7741,10 +7741,10 @@ Callback::~Callback() {
     }
     m_ctx = 0;
 }
-}   // namespace ns_bnet_CallbackBind_dtor_39
+}   // namespace ns_bnet_CallbackBind_dtor_CdpAuthenticationResult
 
 // @f4 0x1426bfb10
-namespace ns_bnet_CallbackBind_Call_37 {
+namespace ns_bnet_CallbackBind_Call_FixedString_40 {
 struct HttpResponseInfo
 {
     uint8_t data[0x48];
@@ -7783,7 +7783,7 @@ class BoundResponseCallback
 {
 public:
     virtual ~BoundResponseCallback();
-    virtual void bnet_CallbackBind_Call_27();
+    virtual void bnet_CallbackBind_Call_FixedString();
 
     RequestHandle* request;    // 0x08
     bool prepared;             // 0x10
@@ -7795,20 +7795,20 @@ public:
     ResponseHandler handler;   // 0x498
 };
 
-void bnet_Callback_DefaultData_8(BoundResponseCallback* callback);
+void bnet_Callback_DefaultData_FixedString_40(BoundResponseCallback* callback);
 
 // Prepares the stored response if needed, then calls the bound member of the flow with it.
-void BoundResponseCallback::bnet_CallbackBind_Call_27()
+void BoundResponseCallback::bnet_CallbackBind_Call_FixedString()
 {
     ResponseText* responseText = text;
     if (!prepared)
-        bnet_Callback_DefaultData_8(this);
+        bnet_Callback_DefaultData_FixedString_40(this);
     (flow->*handler)(request, &info, responseText, &body);
 }
-}   // namespace ns_bnet_CallbackBind_Call_37
+}   // namespace ns_bnet_CallbackBind_Call_FixedString_40
 
 // @f4 0x1426bfb60
-namespace ns_bnet_CallbackBind_Call_38 {
+namespace ns_bnet_CallbackBind_Call_LegalDocument_AuthenticationFlow {
 // src: PDB 1.10.155
 
 struct UniquePtr {
@@ -7868,10 +7868,10 @@ void CallbackBind::Call()
     }
     (obj->*fn)(arg0, up, a2, arg3);
 }
-}   // namespace ns_bnet_CallbackBind_Call_38
+}   // namespace ns_bnet_CallbackBind_Call_LegalDocument_AuthenticationFlow
 
 // @f4 0x1426bfbf0
-namespace ns_bnet_CallbackBind_Call_39 {
+namespace ns_bnet_CallbackBind_Call_CdpAuthenticationResult {
 // src: PDB 1.10.155
 
 struct UniquePtr {
@@ -7931,17 +7931,17 @@ void CallbackBind::Call()
     }
     (obj->*fn)(arg0, up, a2, arg3);
 }
-}   // namespace ns_bnet_CallbackBind_Call_39
+}   // namespace ns_bnet_CallbackBind_Call_CdpAuthenticationResult
 
 // @f4 0x1426bfca0
-namespace ns_bnet_CallbackBind_Clone_37 {
-class CallbackBind_1426bfca0;
+namespace ns_bnet_CallbackBind_Clone_FixedString_40 {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_83
+class bnet_UniquePtr_dtor_FixedString_40
 {
 public:
-    ~bnet_UniquePtr_dtor_83();
+    ~bnet_UniquePtr_dtor_FixedString_40();
 
     void* m_ptr;
     void (*m_deleter)(void*);
@@ -7957,36 +7957,36 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_1426bfca0* m_ptr;
-    void (*m_deleter)(CallbackBind_1426bfca0*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_101(const CallbackBind_1426bfca0& source);
-bnet_UniquePtr_dtor_83 bnet_impl_UniquePtrFactory_StaticCast_87(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_FixedString(const LocalCallbackBind& source);
+bnet_UniquePtr_dtor_FixedString_40 bnet_impl_UniquePtrFactory_StaticCast_40_AuthenticationFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose Clone is at 0x1426bfca0.
-class CallbackBind_1426bfca0
+class LocalCallbackBind
 {
 public:
-    virtual bnet_UniquePtr_dtor_83 Clone() const;
+    virtual bnet_UniquePtr_dtor_FixedString_40 Clone() const;
 };
 
 // src: PDB 1.10.155 0x1426bfca0
-bnet_UniquePtr_dtor_83 CallbackBind_1426bfca0::Clone() const
+bnet_UniquePtr_dtor_FixedString_40 LocalCallbackBind::Clone() const
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_87(bnet_CallbackFactory_Create_101(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_40_AuthenticationFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_FixedString(*this));
 }
-}   // namespace ns_bnet_CallbackBind_Clone_37
+}   // namespace ns_bnet_CallbackBind_Clone_FixedString_40
 
 // @f4 0x1426bfd00
-namespace ns_bnet_CallbackBind_Clone_38 {
-class CallbackBind_1426bfd00;
+namespace ns_bnet_CallbackBind_Clone_LegalDocument_AuthenticationFlow {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_BSBNetAccountManager
+class bnet_UniquePtr_dtor_Callback_FixedVector_LegalDocument
 {
 public:
-    ~bnet_UniquePtr_dtor_BSBNetAccountManager();
+    ~bnet_UniquePtr_dtor_Callback_FixedVector_LegalDocument();
 
     void* m_ptr;
     void (*m_deleter)(void*);
@@ -8002,36 +8002,36 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_1426bfd00* m_ptr;
-    void (*m_deleter)(CallbackBind_1426bfd00*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_103(const CallbackBind_1426bfd00& source);
-bnet_UniquePtr_dtor_BSBNetAccountManager bnet_impl_UniquePtrFactory_StaticCast_88(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_27(const LocalCallbackBind& source);
+bnet_UniquePtr_dtor_Callback_FixedVector_LegalDocument bnet_impl_UniquePtrFactory_StaticCast_LegalDocument_AuthenticationFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose Clone is at 0x1426bfd00.
-class CallbackBind_1426bfd00
+class LocalCallbackBind
 {
 public:
-    virtual bnet_UniquePtr_dtor_BSBNetAccountManager Clone() const;
+    virtual bnet_UniquePtr_dtor_Callback_FixedVector_LegalDocument Clone() const;
 };
 
 // src: PDB 1.10.155 0x1426bfd00
-bnet_UniquePtr_dtor_BSBNetAccountManager CallbackBind_1426bfd00::Clone() const
+bnet_UniquePtr_dtor_Callback_FixedVector_LegalDocument LocalCallbackBind::Clone() const
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_88(bnet_CallbackFactory_Create_103(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_LegalDocument_AuthenticationFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_27(*this));
 }
-}   // namespace ns_bnet_CallbackBind_Clone_38
+}   // namespace ns_bnet_CallbackBind_Clone_LegalDocument_AuthenticationFlow
 
 // @f4 0x1426bfd60
-namespace ns_bnet_CallbackBind_Clone_39 {
-class CallbackBind_1426bfd60;
+namespace ns_bnet_CallbackBind_Clone_CdpAuthenticationResult {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_84
+class bnet_UniquePtr_dtor_CdpAuthenticationResult_HttpResponseInfo
 {
 public:
-    ~bnet_UniquePtr_dtor_84();
+    ~bnet_UniquePtr_dtor_CdpAuthenticationResult_HttpResponseInfo();
 
     void* m_ptr;
     void (*m_deleter)(void*);
@@ -8047,36 +8047,36 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_1426bfd60* m_ptr;
-    void (*m_deleter)(CallbackBind_1426bfd60*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_105(const CallbackBind_1426bfd60& source);
-bnet_UniquePtr_dtor_84 bnet_impl_UniquePtrFactory_StaticCast_89(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_29(const LocalCallbackBind& source);
+bnet_UniquePtr_dtor_CdpAuthenticationResult_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_CdpAuthenticationResult_AuthenticationFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose Clone is at 0x1426bfd60.
-class CallbackBind_1426bfd60
+class LocalCallbackBind
 {
 public:
-    virtual bnet_UniquePtr_dtor_84 Clone() const;
+    virtual bnet_UniquePtr_dtor_CdpAuthenticationResult_HttpResponseInfo Clone() const;
 };
 
 // src: PDB 1.10.155 0x1426bfd60
-bnet_UniquePtr_dtor_84 CallbackBind_1426bfd60::Clone() const
+bnet_UniquePtr_dtor_CdpAuthenticationResult_HttpResponseInfo LocalCallbackBind::Clone() const
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_89(bnet_CallbackFactory_Create_105(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_CdpAuthenticationResult_AuthenticationFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_29(*this));
 }
-}   // namespace ns_bnet_CallbackBind_Clone_39
+}   // namespace ns_bnet_CallbackBind_Clone_CdpAuthenticationResult
 
 // @f4 0x1426c0120
-namespace ns_bnet_CallbackBind_MakePtr_37 {
-class CallbackBind_1426c0120;
+namespace ns_bnet_CallbackBind_MakePtr_FixedString_40 {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_83
+class bnet_UniquePtr_dtor_FixedString_40
 {
 public:
-    ~bnet_UniquePtr_dtor_83();
+    ~bnet_UniquePtr_dtor_FixedString_40();
 
     void* m_ptr;
     void (*m_deleter)(void*);
@@ -8092,36 +8092,36 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_1426c0120* m_ptr;
-    void (*m_deleter)(CallbackBind_1426c0120*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_102(CallbackBind_1426c0120& source);
-bnet_UniquePtr_dtor_83 bnet_impl_UniquePtrFactory_StaticCast_87(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_FixedString_2(LocalCallbackBind& source);
+bnet_UniquePtr_dtor_FixedString_40 bnet_impl_UniquePtrFactory_StaticCast_40_AuthenticationFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose MakePtr is at 0x1426c0120.
-class CallbackBind_1426c0120
+class LocalCallbackBind
 {
 public:
-    virtual bnet_UniquePtr_dtor_83 MakePtr();
+    virtual bnet_UniquePtr_dtor_FixedString_40 MakePtr();
 };
 
 // src: PDB 1.10.155 0x1426c0120
-bnet_UniquePtr_dtor_83 CallbackBind_1426c0120::MakePtr()
+bnet_UniquePtr_dtor_FixedString_40 LocalCallbackBind::MakePtr()
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_87(bnet_CallbackFactory_Create_102(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_40_AuthenticationFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_FixedString_2(*this));
 }
-}   // namespace ns_bnet_CallbackBind_MakePtr_37
+}   // namespace ns_bnet_CallbackBind_MakePtr_FixedString_40
 
 // @f4 0x1426c0180
-namespace ns_bnet_CallbackBind_MakePtr_38 {
-class CallbackBind_1426c0180;
+namespace ns_bnet_CallbackBind_MakePtr_LegalDocument_AuthenticationFlow {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_BSBNetAccountManager
+class bnet_UniquePtr_dtor_Callback_FixedVector_LegalDocument
 {
 public:
-    ~bnet_UniquePtr_dtor_BSBNetAccountManager();
+    ~bnet_UniquePtr_dtor_Callback_FixedVector_LegalDocument();
 
     void* m_ptr;
     void (*m_deleter)(void*);
@@ -8137,36 +8137,36 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_1426c0180* m_ptr;
-    void (*m_deleter)(CallbackBind_1426c0180*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_104(CallbackBind_1426c0180& source);
-bnet_UniquePtr_dtor_BSBNetAccountManager bnet_impl_UniquePtrFactory_StaticCast_88(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_28(LocalCallbackBind& source);
+bnet_UniquePtr_dtor_Callback_FixedVector_LegalDocument bnet_impl_UniquePtrFactory_StaticCast_LegalDocument_AuthenticationFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose MakePtr is at 0x1426c0180.
-class CallbackBind_1426c0180
+class LocalCallbackBind
 {
 public:
-    virtual bnet_UniquePtr_dtor_BSBNetAccountManager MakePtr();
+    virtual bnet_UniquePtr_dtor_Callback_FixedVector_LegalDocument MakePtr();
 };
 
 // src: PDB 1.10.155 0x1426c0180
-bnet_UniquePtr_dtor_BSBNetAccountManager CallbackBind_1426c0180::MakePtr()
+bnet_UniquePtr_dtor_Callback_FixedVector_LegalDocument LocalCallbackBind::MakePtr()
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_88(bnet_CallbackFactory_Create_104(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_LegalDocument_AuthenticationFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_28(*this));
 }
-}   // namespace ns_bnet_CallbackBind_MakePtr_38
+}   // namespace ns_bnet_CallbackBind_MakePtr_LegalDocument_AuthenticationFlow
 
 // @f4 0x1426c01e0
-namespace ns_bnet_CallbackBind_MakePtr_39 {
-class CallbackBind_1426c01e0;
+namespace ns_bnet_CallbackBind_MakePtr_CdpAuthenticationResult {
+class LocalCallbackBind;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_84
+class bnet_UniquePtr_dtor_CdpAuthenticationResult_HttpResponseInfo
 {
 public:
-    ~bnet_UniquePtr_dtor_84();
+    ~bnet_UniquePtr_dtor_CdpAuthenticationResult_HttpResponseInfo();
 
     void* m_ptr;
     void (*m_deleter)(void*);
@@ -8182,23 +8182,23 @@ public:
             m_deleter(m_ptr);
     }
 
-    CallbackBind_1426c01e0* m_ptr;
-    void (*m_deleter)(CallbackBind_1426c01e0*);
+    LocalCallbackBind* m_ptr;
+    void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_106(CallbackBind_1426c01e0& source);
-bnet_UniquePtr_dtor_84 bnet_impl_UniquePtrFactory_StaticCast_89(CallbackBind_Ptr&& source);
+CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_30(LocalCallbackBind& source);
+bnet_UniquePtr_dtor_CdpAuthenticationResult_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_CdpAuthenticationResult_AuthenticationFlow(CallbackBind_Ptr&& source);
 
 // bnet::CallbackBind, the instance whose MakePtr is at 0x1426c01e0.
-class CallbackBind_1426c01e0
+class LocalCallbackBind
 {
 public:
-    virtual bnet_UniquePtr_dtor_84 MakePtr();
+    virtual bnet_UniquePtr_dtor_CdpAuthenticationResult_HttpResponseInfo MakePtr();
 };
 
 // src: PDB 1.10.155 0x1426c01e0
-bnet_UniquePtr_dtor_84 CallbackBind_1426c01e0::MakePtr()
+bnet_UniquePtr_dtor_CdpAuthenticationResult_HttpResponseInfo LocalCallbackBind::MakePtr()
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_89(bnet_CallbackFactory_Create_106(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_CdpAuthenticationResult_AuthenticationFlow(bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_30(*this));
 }
-}   // namespace ns_bnet_CallbackBind_MakePtr_39
+}   // namespace ns_bnet_CallbackBind_MakePtr_CdpAuthenticationResult

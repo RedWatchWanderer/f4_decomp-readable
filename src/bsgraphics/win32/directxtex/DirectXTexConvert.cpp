@@ -1,11 +1,790 @@
 // Functions of bsgraphics/win32/directxtex/DirectXTexConvert in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include <xmmintrin.h>
-#include <algorithm>
 #include "MemoryManager.h"
+#include <stdlib.h>
+#include <windows.h>
+#include <dxgiformat.h>
+#include <algorithm>
+#include <xmmintrin.h>
 #include <intrin.h>
 #include <memory>
 #include <emmintrin.h>
+
+// @f4 0x141d3ff50
+#pragma push_macro("E_INVALIDARG")
+#pragma push_macro("E_POINTER")
+#pragma push_macro("HRESULT_FROM_WIN32_ERROR_NOT_SUPPORTED")
+namespace ns_DirectX_Convert_Image_DXGI_FORMAT {
+// src: PC_PDB_2019 0x141d3ff50, DirectXTex (DirectXTexConvert.cpp), DirectX::Convert
+
+enum DXGI_FORMAT
+{
+    DXGI_FORMAT_UNKNOWN = 0,
+    DXGI_FORMAT_BC1_TYPELESS = 70,
+    DXGI_FORMAT_BC1_UNORM = 71,
+    DXGI_FORMAT_BC1_UNORM_SRGB = 72,
+    DXGI_FORMAT_BC2_TYPELESS = 73,
+    DXGI_FORMAT_BC2_UNORM = 74,
+    DXGI_FORMAT_BC2_UNORM_SRGB = 75,
+    DXGI_FORMAT_BC3_TYPELESS = 76,
+    DXGI_FORMAT_BC3_UNORM = 77,
+    DXGI_FORMAT_BC3_UNORM_SRGB = 78,
+    DXGI_FORMAT_BC4_TYPELESS = 79,
+    DXGI_FORMAT_BC4_UNORM = 80,
+    DXGI_FORMAT_BC4_SNORM = 81,
+    DXGI_FORMAT_BC5_TYPELESS = 82,
+    DXGI_FORMAT_BC5_UNORM = 83,
+    DXGI_FORMAT_BC5_SNORM = 84,
+    DXGI_FORMAT_BC6H_TYPELESS = 94,
+    DXGI_FORMAT_BC6H_UF16 = 95,
+    DXGI_FORMAT_BC6H_SF16 = 96,
+    DXGI_FORMAT_BC7_TYPELESS = 97,
+    DXGI_FORMAT_BC7_UNORM = 98,
+    DXGI_FORMAT_BC7_UNORM_SRGB = 99,
+    DXGI_FORMAT_FORCE_UINT = 0xffffffff
+};
+
+struct _GUID
+{
+    unsigned long Data1;
+    unsigned short Data2;
+    unsigned short Data3;
+    unsigned char Data4[8];
+};
+typedef _GUID WICPixelFormatGUID;
+
+#define E_POINTER ((long)0x80004003L)
+#define E_INVALIDARG ((long)0x80070057L)
+#define HRESULT_FROM_WIN32_ERROR_NOT_SUPPORTED ((long)0x80070032L)
+
+namespace DirectX
+{
+    struct Image
+    {
+        unsigned __int64 width;
+        unsigned __int64 height;
+        DXGI_FORMAT format;
+        unsigned __int64 rowPitch;
+        unsigned __int64 slicePitch;
+        unsigned char* pixels;
+    };
+
+    class ScratchImage
+    {
+    public:
+        long Initialize2D(DXGI_FORMAT fmt, unsigned __int64 width, unsigned __int64 height, unsigned __int64 arraySize, unsigned __int64 mipLevels);
+        void Release();
+        const Image* GetImage(unsigned __int64 mip, unsigned __int64 item, unsigned __int64 slice) const;
+    };
+
+    bool IsTypeless(DXGI_FORMAT fmt);
+    bool _DXGIToWIC(DXGI_FORMAT format, _GUID& guid);
+
+    inline bool IsValid(DXGI_FORMAT fmt)
+    {
+        return (static_cast<unsigned __int64>(fmt) >= 1 && static_cast<unsigned __int64>(fmt) <= 99);
+    }
+
+    inline bool IsCompressed(DXGI_FORMAT fmt)
+    {
+        switch (fmt)
+        {
+        case DXGI_FORMAT_BC1_TYPELESS:
+        case DXGI_FORMAT_BC1_UNORM:
+        case DXGI_FORMAT_BC1_UNORM_SRGB:
+        case DXGI_FORMAT_BC2_TYPELESS:
+        case DXGI_FORMAT_BC2_UNORM:
+        case DXGI_FORMAT_BC2_UNORM_SRGB:
+        case DXGI_FORMAT_BC3_TYPELESS:
+        case DXGI_FORMAT_BC3_UNORM:
+        case DXGI_FORMAT_BC3_UNORM_SRGB:
+        case DXGI_FORMAT_BC4_TYPELESS:
+        case DXGI_FORMAT_BC4_UNORM:
+        case DXGI_FORMAT_BC4_SNORM:
+        case DXGI_FORMAT_BC5_TYPELESS:
+        case DXGI_FORMAT_BC5_UNORM:
+        case DXGI_FORMAT_BC5_SNORM:
+        case DXGI_FORMAT_BC6H_TYPELESS:
+        case DXGI_FORMAT_BC6H_UF16:
+        case DXGI_FORMAT_BC6H_SF16:
+        case DXGI_FORMAT_BC7_TYPELESS:
+        case DXGI_FORMAT_BC7_UNORM:
+        case DXGI_FORMAT_BC7_UNORM_SRGB:
+            return true;
+        default:
+            return false;
+        }
+    }
+}
+
+// file-local converters of DirectXTexConvert.cpp
+long DirectX_ConvertUsingWIC(const DirectX::Image& srcImage, const WICPixelFormatGUID& pfGUID, const WICPixelFormatGUID& targetGUID, unsigned long filter, float threshold, const DirectX::Image& destImage);   // _ConvertUsingWIC
+long DirectX_ConvertFromWIC(const DirectX::Image& srcImage, const WICPixelFormatGUID& pfGUID, unsigned long filter, float threshold, const DirectX::Image& destImage);   // _ConvertFromWIC
+long DirectX_ConvertToWIC(const DirectX::Image& srcImage, const WICPixelFormatGUID& targetGUID, unsigned long filter, float threshold, const DirectX::Image& destImage);   // _ConvertToWIC
+long DirectX_Convert(const DirectX::Image& srcImage, unsigned long filter, const DirectX::Image& destImage);   // _Convert
+
+namespace DirectX
+{
+    long Convert(const Image& srcImage, DXGI_FORMAT format, unsigned long filter, float threshold, ScratchImage& image)
+    {
+        if ((srcImage.format == format) || !IsValid(format))
+            return E_INVALIDARG;
+
+        if (!srcImage.pixels)
+            return E_POINTER;
+
+        if (IsCompressed(srcImage.format) || IsCompressed(format)
+            || IsTypeless(srcImage.format) || IsTypeless(format))
+            return HRESULT_FROM_WIN32_ERROR_NOT_SUPPORTED;
+
+        if ((srcImage.width > 0xFFFFFFFF) || (srcImage.height > 0xFFFFFFFF))
+            return E_INVALIDARG;
+
+        long hr = image.Initialize2D(format, srcImage.width, srcImage.height, 1, 1);
+        if (hr < 0)
+            return hr;
+
+        const Image* rimage = image.GetImage(0, 0, 0);
+        if (!rimage)
+        {
+            image.Release();
+            return E_POINTER;
+        }
+
+        WICPixelFormatGUID pfGUID;
+        if (_DXGIToWIC(srcImage.format, pfGUID))
+        {
+            WICPixelFormatGUID targetGUID;
+            if (_DXGIToWIC(format, targetGUID))
+            {
+                // both formats are WIC supported
+                hr = DirectX_ConvertUsingWIC(srcImage, pfGUID, targetGUID, filter, threshold, *rimage);
+            }
+            else
+            {
+                // only the source format is WIC supported
+                hr = DirectX_ConvertFromWIC(srcImage, pfGUID, filter, threshold, *rimage);
+            }
+        }
+        else
+        {
+            WICPixelFormatGUID targetGUID;
+            if (_DXGIToWIC(format, targetGUID))
+            {
+                // only the target format is WIC supported
+                hr = DirectX_ConvertToWIC(srcImage, targetGUID, filter, threshold, *rimage);
+            }
+            else
+            {
+                // neither format is WIC supported
+                hr = DirectX_Convert(srcImage, filter, *rimage);
+            }
+        }
+
+        if (hr < 0)
+        {
+            image.Release();
+            return hr;
+        }
+
+        return 0;
+    }
+}
+}   // namespace ns_DirectX_Convert_Image_DXGI_FORMAT
+#pragma pop_macro("E_INVALIDARG")
+#pragma pop_macro("E_POINTER")
+#pragma pop_macro("HRESULT_FROM_WIN32_ERROR_NOT_SUPPORTED")
+
+// @f4 0x141d40140
+namespace ns_DirectX_Convert_uint64 {
+typedef unsigned long long size_t_;
+struct _GUID {
+  unsigned Data1;
+  unsigned short Data2, Data3;
+  unsigned char Data4[8];
+};
+enum DXGI_FORMAT { DXGI_FORMAT_UNKNOWN };
+
+namespace DirectX {
+struct TexMetadata {
+  size_t_ width;
+  size_t_ height;
+  size_t_ depth;
+  size_t_ arraySize;
+  size_t_ mipLevels;
+  unsigned miscFlags;
+  DXGI_FORMAT format;
+  int dimension;
+};
+struct Image {
+  size_t_ width;
+  size_t_ height;
+  DXGI_FORMAT format;
+  size_t_ rowPitch;
+  size_t_ slicePitch;
+  unsigned char *pixels;
+};
+class ScratchImage {
+public:
+  size_t_ m_nimages;
+  size_t_ m_size;
+  TexMetadata m_metadata;
+  Image *m_image;
+  unsigned char *m_memory;
+};
+}  // namespace DirectX
+
+extern bool DirectX_IsTypeless(int fmt);
+extern long DirectX_ScratchImage_Initialize(void *self, const DirectX::TexMetadata &mdata);
+extern void DirectX_ScratchImage_Release(void *self);
+extern bool DirectX_DXGIToWIC(int format, _GUID &guid);
+extern long DirectX_ConvertUsingWIC(const DirectX::Image &srcImage, const _GUID &pfGUID, const _GUID &targetGUID, unsigned filter, float threshold, const DirectX::Image &destImage);
+extern long DirectX_ConvertFromWIC(const DirectX::Image &srcImage, const _GUID &pfGUID, unsigned filter, float threshold, const DirectX::Image &destImage);
+extern long DirectX_ConvertToWIC(const DirectX::Image &srcImage, const _GUID &targetGUID, unsigned filter, float threshold, const DirectX::Image &destImage);
+extern long DirectX_Convert(const DirectX::Image &srcImage, unsigned filter, const DirectX::Image &destImage);
+
+static inline bool IsCompressed(DXGI_FORMAT fmt) {
+  switch (fmt) {
+  case 70:
+  case 71:
+  case 72:
+  case 73:
+  case 74:
+  case 75:
+  case 76:
+  case 77:
+  case 78:
+  case 79:
+  case 80:
+  case 81:
+  case 82:
+  case 83:
+  case 84:
+  case 94:
+  case 95:
+  case 96:
+  case 97:
+  case 98:
+  case 99:
+    return true;
+  default:
+    return false;
+  }
+}
+
+// src: PC_PDB_2019 0x141d40140
+namespace DirectX {
+long Convert(const Image *srcImages, size_t_ nimages, const TexMetadata &metadata, DXGI_FORMAT format, unsigned long filter, float threshold, ScratchImage &result) {
+  if (!srcImages || !nimages || metadata.format == format || (size_t_)format - 1 > 98)
+    return 0x80070057;
+  if (IsCompressed(metadata.format) || IsCompressed(format) ||
+      DirectX_IsTypeless(metadata.format) || DirectX_IsTypeless(format))
+    return 0x80070032;
+  if (metadata.width > 0xFFFFFFFF || metadata.height > 0xFFFFFFFF)
+    return 0x80070057;
+
+  TexMetadata mdata2 = metadata;
+  mdata2.format = format;
+  long hr = DirectX_ScratchImage_Initialize(&result, mdata2);
+  if (hr < 0)
+    return hr;
+  if (nimages != result.m_nimages) {
+    DirectX_ScratchImage_Release(&result);
+    return 0x80004005;
+  }
+  const Image *dest = result.m_image;
+  if (!dest) {
+    DirectX_ScratchImage_Release(&result);
+    return 0x80004003;
+  }
+
+  _GUID pfGUID, targetGUID;
+  bool wicpf = DirectX_DXGIToWIC(metadata.format, pfGUID);
+  bool wictargetpf = DirectX_DXGIToWIC(format, targetGUID);
+  for (size_t_ index = 0; index < nimages; ++index) {
+    const Image *img = &srcImages[index];
+    if (img->format != metadata.format) {
+      DirectX_ScratchImage_Release(&result);
+      return 0x80004005;
+    }
+    if (img->width > 0xFFFFFFFF || img->height > 0xFFFFFFFF)
+      return 0x80004005;
+    const Image *dst = &dest[index];
+    if (img->width != dst->width || img->height != dst->height) {
+      DirectX_ScratchImage_Release(&result);
+      return 0x80004005;
+    }
+    if (wicpf) {
+      if (wictargetpf)
+        hr = DirectX_ConvertUsingWIC(*img, pfGUID, targetGUID, filter, threshold, *dst);
+      else
+        hr = DirectX_ConvertFromWIC(*img, pfGUID, filter, threshold, *dst);
+    } else {
+      if (wictargetpf)
+        hr = DirectX_ConvertToWIC(*img, targetGUID, filter, threshold, *dst);
+      else
+        hr = DirectX_Convert(*img, filter, *dst);
+    }
+    if (hr < 0) {
+      DirectX_ScratchImage_Release(&result);
+      return hr;
+    }
+  }
+  return 0;
+}
+}  // namespace DirectX
+}   // namespace ns_DirectX_Convert_uint64
+
+// @f4 0x141d40460
+#pragma push_macro("NDEBUG")
+namespace ns_DirectX_GetConvertFlags {
+#define NDEBUG 1
+
+namespace DirectX
+{
+    struct ConvertData
+    {
+        DXGI_FORMAT format;
+        size_t datasize;
+        DWORD flags;
+    };
+
+    extern "C" const ConvertData g_ConvertTable[73];
+    int __cdecl _ConvertCompare( void* context, const void* ptr1, const void* ptr2 );
+
+    // src: PC_PDB_2019 0x141d40460
+    DWORD _GetConvertFlags( DXGI_FORMAT format )
+    {
+        ConvertData key = { format, 0 };
+        const ConvertData* in = (const ConvertData*) bsearch_s( &key, g_ConvertTable, 73, sizeof(ConvertData), _ConvertCompare, 0 );
+        return (in) ? in->flags : 0;
+    }
+}
+}   // namespace ns_DirectX_GetConvertFlags
+#pragma pop_macro("NDEBUG")
+
+// @f4 0x141d404c0
+namespace ns_DirectX_CopyScanline {
+// src: PC_PDB_2019 0x141d404c0
+// src: DirectXTex jan2013 DirectXTexConvert.cpp
+
+enum DXGI_FORMAT
+{
+    DXGI_FORMAT_R32G32B32A32_TYPELESS = 1,
+    DXGI_FORMAT_R32G32B32A32_FLOAT = 2,
+    DXGI_FORMAT_R32G32B32A32_UINT = 3,
+    DXGI_FORMAT_R32G32B32A32_SINT = 4,
+    DXGI_FORMAT_R16G16B16A16_TYPELESS = 9,
+    DXGI_FORMAT_R16G16B16A16_FLOAT = 10,
+    DXGI_FORMAT_R16G16B16A16_UNORM = 11,
+    DXGI_FORMAT_R16G16B16A16_UINT = 12,
+    DXGI_FORMAT_R16G16B16A16_SNORM = 13,
+    DXGI_FORMAT_R16G16B16A16_SINT = 14,
+    DXGI_FORMAT_R10G10B10A2_TYPELESS = 23,
+    DXGI_FORMAT_R10G10B10A2_UNORM = 24,
+    DXGI_FORMAT_R10G10B10A2_UINT = 25,
+    DXGI_FORMAT_R8G8B8A8_TYPELESS = 27,
+    DXGI_FORMAT_R8G8B8A8_UNORM = 28,
+    DXGI_FORMAT_R8G8B8A8_UNORM_SRGB = 29,
+    DXGI_FORMAT_R8G8B8A8_UINT = 30,
+    DXGI_FORMAT_R8G8B8A8_SNORM = 31,
+    DXGI_FORMAT_R8G8B8A8_SINT = 32,
+    DXGI_FORMAT_A8_UNORM = 65,
+    DXGI_FORMAT_B5G5R5A1_UNORM = 86,
+    DXGI_FORMAT_B8G8R8A8_UNORM = 87,
+    DXGI_FORMAT_R10G10B10_XR_BIAS_A2_UNORM = 89,
+    DXGI_FORMAT_B8G8R8A8_TYPELESS = 90,
+    DXGI_FORMAT_B8G8R8A8_UNORM_SRGB = 91
+};
+
+namespace DirectX
+{
+
+enum
+{
+    TEXP_SCANLINE_SETALPHA = 0x1
+};
+
+void _CopyScanline(void* pDestination, size_t outSize, const void* pSource, size_t inSize, DXGI_FORMAT format, uint32_t flags)
+{
+    if ( flags & TEXP_SCANLINE_SETALPHA )
+    {
+        switch( format )
+        {
+        case DXGI_FORMAT_R32G32B32A32_TYPELESS:
+        case DXGI_FORMAT_R32G32B32A32_FLOAT:
+        case DXGI_FORMAT_R32G32B32A32_UINT:
+        case DXGI_FORMAT_R32G32B32A32_SINT:
+            {
+                uint32_t alpha;
+                if ( format == DXGI_FORMAT_R32G32B32A32_FLOAT )
+                    alpha = 0x3f800000;
+                else if ( format == DXGI_FORMAT_R32G32B32A32_SINT )
+                    alpha = 0x7fffffff;
+                else
+                    alpha = 0xffffffff;
+                if ( pDestination == pSource )
+                {
+                    uint32_t *dPtr = reinterpret_cast<uint32_t*>(pDestination);
+                    for( size_t count = 0; count < outSize; count += 16 )
+                    {
+                        dPtr += 3;
+                        *(dPtr++) = alpha;
+                    }
+                }
+                else
+                {
+                    const uint32_t * __restrict sPtr = reinterpret_cast<const uint32_t*>(pSource);
+                    uint32_t * __restrict dPtr = reinterpret_cast<uint32_t*>(pDestination);
+                    size_t size = std::min<size_t>( outSize, inSize );
+                    for( size_t count = 0; count < size; count += 16 )
+                    {
+                        *(dPtr++) = *(sPtr++);
+                        *(dPtr++) = *(sPtr++);
+                        *(dPtr++) = *(sPtr++);
+                        *(dPtr++) = alpha;
+                        sPtr++;
+                    }
+                }
+            }
+            return;
+        case DXGI_FORMAT_R16G16B16A16_TYPELESS:
+        case DXGI_FORMAT_R16G16B16A16_FLOAT:
+        case DXGI_FORMAT_R16G16B16A16_UNORM:
+        case DXGI_FORMAT_R16G16B16A16_UINT:
+        case DXGI_FORMAT_R16G16B16A16_SNORM:
+        case DXGI_FORMAT_R16G16B16A16_SINT:
+            {
+                uint16_t alpha;
+                if ( format == DXGI_FORMAT_R16G16B16A16_FLOAT )
+                    alpha = 0x3c00;
+                else if ( format == DXGI_FORMAT_R16G16B16A16_SNORM || format == DXGI_FORMAT_R16G16B16A16_SINT )
+                    alpha = 0x7fff;
+                else
+                    alpha = 0xffff;
+                if ( pDestination == pSource )
+                {
+                    uint16_t *dPtr = reinterpret_cast<uint16_t*>(pDestination);
+                    for( size_t count = 0; count < outSize; count += 8 )
+                    {
+                        dPtr += 3;
+                        *(dPtr++) = alpha;
+                    }
+                }
+                else
+                {
+                    const uint16_t * __restrict sPtr = reinterpret_cast<const uint16_t*>(pSource);
+                    uint16_t * __restrict dPtr = reinterpret_cast<uint16_t*>(pDestination);
+                    size_t size = std::min<size_t>( outSize, inSize );
+                    for( size_t count = 0; count < size; count += 8 )
+                    {
+                        *(dPtr++) = *(sPtr++);
+                        *(dPtr++) = *(sPtr++);
+                        *(dPtr++) = *(sPtr++);
+                        *(dPtr++) = alpha;
+                        sPtr++;
+                    }
+                }
+            }
+            return;
+        case DXGI_FORMAT_R10G10B10A2_TYPELESS:
+        case DXGI_FORMAT_R10G10B10A2_UNORM:
+        case DXGI_FORMAT_R10G10B10A2_UINT:
+        case DXGI_FORMAT_R10G10B10_XR_BIAS_A2_UNORM:
+            if ( pDestination == pSource )
+            {
+                uint32_t *dPtr = reinterpret_cast<uint32_t*>(pDestination);
+                for( size_t count = 0; count < outSize; count += 4 )
+                {
+                    *dPtr |= 0xC0000000;
+                    ++dPtr;
+                }
+            }
+            else
+            {
+                const uint32_t * __restrict sPtr = reinterpret_cast<const uint32_t*>(pSource);
+                uint32_t * __restrict dPtr = reinterpret_cast<uint32_t*>(pDestination);
+                size_t size = std::min<size_t>( outSize, inSize );
+                for( size_t count = 0; count < size; count += 4 )
+                {
+                    *(dPtr++) = *(sPtr++) | 0xC0000000;
+                }
+            }
+            return;
+        case DXGI_FORMAT_R8G8B8A8_TYPELESS:
+        case DXGI_FORMAT_R8G8B8A8_UNORM:
+        case DXGI_FORMAT_R8G8B8A8_UNORM_SRGB:
+        case DXGI_FORMAT_R8G8B8A8_UINT:
+        case DXGI_FORMAT_R8G8B8A8_SNORM:
+        case DXGI_FORMAT_R8G8B8A8_SINT:
+        case DXGI_FORMAT_B8G8R8A8_UNORM:
+        case DXGI_FORMAT_B8G8R8A8_TYPELESS:
+        case DXGI_FORMAT_B8G8R8A8_UNORM_SRGB:
+            {
+                const uint32_t alpha = ( format == DXGI_FORMAT_R8G8B8A8_SNORM || format == DXGI_FORMAT_R8G8B8A8_SINT ) ? 0x7f000000 : 0xff000000;
+                if ( pDestination == pSource )
+                {
+                    uint32_t *dPtr = reinterpret_cast<uint32_t*>(pDestination);
+                    for( size_t count = 0; count < outSize; count += 4 )
+                    {
+                        uint32_t t = *dPtr & 0xFFFFFF;
+                        t |= alpha;
+                        *(dPtr++) = t;
+                    }
+                }
+                else
+                {
+                    const uint32_t * __restrict sPtr = reinterpret_cast<const uint32_t*>(pSource);
+                    uint32_t * __restrict dPtr = reinterpret_cast<uint32_t*>(pDestination);
+                    size_t size = std::min<size_t>( outSize, inSize );
+                    for( size_t count = 0; count < size; count += 4 )
+                    {
+                        uint32_t t = *(sPtr++) & 0xFFFFFF;
+                        t |= alpha;
+                        *(dPtr++) = t;
+                    }
+                }
+            }
+            return;
+        case DXGI_FORMAT_B5G5R5A1_UNORM:
+            if ( pDestination == pSource )
+            {
+                uint16_t *dPtr = reinterpret_cast<uint16_t*>(pDestination);
+                for( size_t count = 0; count < outSize; count += 2 )
+                {
+                    *(dPtr++) |= 0x8000;
+                }
+            }
+            else
+            {
+                const uint16_t * __restrict sPtr = reinterpret_cast<const uint16_t*>(pSource);
+                uint16_t * __restrict dPtr = reinterpret_cast<uint16_t*>(pDestination);
+                size_t size = std::min<size_t>( outSize, inSize );
+                for( size_t count = 0; count < size; count += 2 )
+                {
+                    *(dPtr++) = *(sPtr++) | 0x8000;
+                }
+            }
+            return;
+        case DXGI_FORMAT_A8_UNORM:
+            memset( pDestination, 0xff, outSize );
+            return;
+        }
+    }
+    if ( pDestination == pSource )
+        return;
+    size_t size = std::min<size_t>( outSize, inSize );
+    memcpy_s( pDestination, outSize, pSource, size );
+}
+
+}
+}   // namespace ns_DirectX_CopyScanline
+
+// @f4 0x141d408b0
+namespace ns_DirectX_SwizzleScanline {
+// src: PC_PDB_2019 0x141d408b0
+// src: DirectXTex jan2013 DirectXTexConvert.cpp
+
+enum DXGI_FORMAT
+{
+    DXGI_FORMAT_R10G10B10A2_TYPELESS = 23,
+    DXGI_FORMAT_R10G10B10A2_UNORM = 24,
+    DXGI_FORMAT_R10G10B10A2_UINT = 25,
+    DXGI_FORMAT_R8G8B8A8_TYPELESS = 27,
+    DXGI_FORMAT_R8G8B8A8_UNORM = 28,
+    DXGI_FORMAT_R8G8B8A8_UNORM_SRGB = 29,
+    DXGI_FORMAT_B8G8R8A8_UNORM = 87,
+    DXGI_FORMAT_B8G8R8X8_UNORM = 88,
+    DXGI_FORMAT_R10G10B10_XR_BIAS_A2_UNORM = 89,
+    DXGI_FORMAT_B8G8R8A8_TYPELESS = 90,
+    DXGI_FORMAT_B8G8R8A8_UNORM_SRGB = 91,
+    DXGI_FORMAT_B8G8R8X8_TYPELESS = 92,
+    DXGI_FORMAT_B8G8R8X8_UNORM_SRGB = 93
+};
+
+namespace DirectX
+{
+
+enum
+{
+    TEXP_SCANLINE_SETALPHA = 0x1,
+    TEXP_SCANLINE_LEGACY = 0x2
+};
+
+void _SwizzleScanline(void* pDestination, size_t outSize, const void* pSource, size_t inSize, DXGI_FORMAT format, uint32_t flags)
+{
+    switch (format)
+    {
+    case DXGI_FORMAT_R10G10B10A2_TYPELESS:
+    case DXGI_FORMAT_R10G10B10A2_UNORM:
+    case DXGI_FORMAT_R10G10B10A2_UINT:
+    case DXGI_FORMAT_R10G10B10_XR_BIAS_A2_UNORM:
+        if (flags & TEXP_SCANLINE_LEGACY)
+        {
+            if (pDestination == pSource)
+            {
+                uint32_t* dPtr = reinterpret_cast<uint32_t*>(pDestination);
+                for (size_t count = 0; count < outSize; count += 4)
+                {
+                    uint32_t t = *dPtr;
+
+                    uint32_t t1 = (t & 0x3ff00000) >> 20;
+                    uint32_t t2 = (t & 0x000003ff) << 20;
+                    uint32_t t3 = (t & 0x000ffc00);
+                    uint32_t ta = (flags & TEXP_SCANLINE_SETALPHA) ? 0xC0000000 : (t & 0xC0000000);
+
+                    *(dPtr++) = t1 | t2 | t3 | ta;
+                }
+            }
+            else
+            {
+                const uint32_t* __restrict sPtr = reinterpret_cast<const uint32_t*>(pSource);
+                uint32_t* __restrict dPtr = reinterpret_cast<uint32_t*>(pDestination);
+                size_t size = std::min<size_t>(outSize, inSize);
+                for (size_t count = 0; count < size; count += 4)
+                {
+                    uint32_t t = *(sPtr++);
+
+                    uint32_t t1 = (t & 0x3ff00000) >> 20;
+                    uint32_t t2 = (t & 0x000003ff) << 20;
+                    uint32_t t3 = (t & 0x000ffc00);
+                    uint32_t ta = (flags & TEXP_SCANLINE_SETALPHA) ? 0xC0000000 : (t & 0xC0000000);
+
+                    *(dPtr++) = t1 | t2 | t3 | ta;
+                }
+            }
+            return;
+        }
+        break;
+
+    case DXGI_FORMAT_R8G8B8A8_TYPELESS:
+    case DXGI_FORMAT_R8G8B8A8_UNORM:
+    case DXGI_FORMAT_R8G8B8A8_UNORM_SRGB:
+    case DXGI_FORMAT_B8G8R8A8_UNORM:
+    case DXGI_FORMAT_B8G8R8X8_UNORM:
+    case DXGI_FORMAT_B8G8R8A8_TYPELESS:
+    case DXGI_FORMAT_B8G8R8A8_UNORM_SRGB:
+    case DXGI_FORMAT_B8G8R8X8_TYPELESS:
+    case DXGI_FORMAT_B8G8R8X8_UNORM_SRGB:
+        if (pDestination == pSource)
+        {
+            uint32_t* dPtr = reinterpret_cast<uint32_t*>(pDestination);
+            for (size_t count = 0; count < outSize; count += 4)
+            {
+                uint32_t t = *dPtr;
+
+                uint32_t t1 = (t & 0x00ff0000) >> 16;
+                uint32_t t2 = (t & 0x000000ff) << 16;
+                uint32_t t3 = (t & 0x0000ff00);
+                uint32_t ta = (flags & TEXP_SCANLINE_SETALPHA) ? 0xff000000 : (t & 0xFF000000);
+
+                *(dPtr++) = t1 | t2 | t3 | ta;
+            }
+        }
+        else
+        {
+            const uint32_t* __restrict sPtr = reinterpret_cast<const uint32_t*>(pSource);
+            uint32_t* __restrict dPtr = reinterpret_cast<uint32_t*>(pDestination);
+            size_t size = std::min<size_t>(outSize, inSize);
+            for (size_t count = 0; count < size; count += 4)
+            {
+                uint32_t t = *(sPtr++);
+
+                uint32_t t1 = (t & 0x00ff0000) >> 16;
+                uint32_t t2 = (t & 0x000000ff) << 16;
+                uint32_t t3 = (t & 0x0000ff00);
+                uint32_t ta = (flags & TEXP_SCANLINE_SETALPHA) ? 0xff000000 : (t & 0xFF000000);
+
+                *(dPtr++) = t1 | t2 | t3 | ta;
+            }
+        }
+        return;
+    }
+
+    if (pDestination == pSource)
+        return;
+
+    size_t size = std::min<size_t>(outSize, inSize);
+    memcpy_s(pDestination, outSize, pSource, size);
+}
+
+}
+}   // namespace ns_DirectX_SwizzleScanline
+
+// @f4 0x141d40b80
+namespace ns_DirectX_ExpandScanline {
+// src: PC_PDB_2019 0x141d40b80
+// src: DirectXTex jan2013 DirectXTexConvert.cpp
+
+enum DXGI_FORMAT
+{
+    DXGI_FORMAT_R8G8B8A8_UNORM = 28,
+    DXGI_FORMAT_B5G6R5_UNORM = 85,
+    DXGI_FORMAT_B5G5R5A1_UNORM = 86
+};
+
+namespace DirectX
+{
+
+enum
+{
+    TEXP_SCANLINE_SETALPHA = 0x1
+};
+
+bool _ExpandScanline(void* pDestination, size_t outSize, DXGI_FORMAT outFormat, const void* pSource, size_t inSize, DXGI_FORMAT inFormat, uint32_t flags)
+{
+    switch (inFormat)
+    {
+    case DXGI_FORMAT_B5G6R5_UNORM:
+        if (outFormat != DXGI_FORMAT_R8G8B8A8_UNORM)
+            return false;
+
+        {
+            const uint16_t* __restrict sPtr = reinterpret_cast<const uint16_t*>(pSource);
+            uint32_t* __restrict dPtr = reinterpret_cast<uint32_t*>(pDestination);
+
+            for (size_t ocount = 0, icount = 0; ((icount < inSize) && (ocount < outSize)); icount += 2, ocount += 4)
+            {
+                uint16_t t = *(sPtr++);
+
+                uint32_t t1 = ((t & 0xf800) >> 8) | ((t & 0xe000) >> 13);
+                uint32_t t2 = ((t & 0x07e0) << 5) | ((t & 0x0600) >> 5);
+                uint32_t t3 = ((t & 0x001f) << 19) | ((t & 0x001c) << 14);
+
+                *(dPtr++) = t1 | t2 | t3 | 0xff000000;
+            }
+        }
+        return true;
+
+    case DXGI_FORMAT_B5G5R5A1_UNORM:
+        if (outFormat != DXGI_FORMAT_R8G8B8A8_UNORM)
+            return false;
+
+        {
+            const uint16_t* __restrict sPtr = reinterpret_cast<const uint16_t*>(pSource);
+            uint32_t* __restrict dPtr = reinterpret_cast<uint32_t*>(pDestination);
+
+            for (size_t ocount = 0, icount = 0; ((icount < inSize) && (ocount < outSize)); icount += 2, ocount += 4)
+            {
+                uint16_t t = *(sPtr++);
+
+                uint32_t t1 = ((t & 0x7c00) >> 7) | ((t & 0x7000) >> 12);
+                uint32_t t2 = ((t & 0x03e0) << 6) | ((t & 0x0380) << 1);
+                uint32_t t3 = ((t & 0x001f) << 19) | ((t & 0x001c) << 14);
+                uint32_t ta = (flags & TEXP_SCANLINE_SETALPHA) ? 0xff000000 : ((t & 0x8000) ? 0xff000000 : 0);
+
+                *(dPtr++) = t1 | t2 | t3 | ta;
+            }
+        }
+        return true;
+
+    default:
+        return false;
+    }
+}
+
+}
+}   // namespace ns_DirectX_ExpandScanline
 
 // @f4 0x141d44370
 namespace ns_DirectX_ConvertToR32G32B32A32 {
@@ -68,7 +847,7 @@ extern "C" int DirectX_ConvertToR32G32B32A32(Cls* self, void* arg)
 }   // namespace ns_DirectX_ConvertToR32G32B32A32
 
 // @f4 0x141d444b0
-namespace ns_DirectX_ConvertFromR32G32B32A32_DirectX_Image_DirectX_Image {
+namespace ns_DirectX_ConvertFromR32G32B32A32_DirectXTexConvert {
 // src: PC_PDB_2019 0x141d444b0
 // src: DirectXTex jan2013 DirectXTexConvert.cpp
 
@@ -116,10 +895,10 @@ long _ConvertFromR32G32B32A32(const Image& srcImage, const Image& destImage)
 }
 
 }
-}   // namespace ns_DirectX_ConvertFromR32G32B32A32_DirectX_Image_DirectX_Image
+}   // namespace ns_DirectX_ConvertFromR32G32B32A32_DirectXTexConvert
 
 // @f4 0x141d44570
-namespace ns_DirectX_ConvertFromR32G32B32A32_DirectX_Image_DXGI_FORMAT_DirectX_ScratchImage {
+namespace ns_DirectX_ConvertFromR32G32B32A32_DXGI_FORMAT_ScratchImage {
 // src: PC_PDB_2019 0x141d44570
 // src: DirectXTex jan2013 DirectXTexConvert.cpp
 
@@ -178,10 +957,10 @@ long _ConvertFromR32G32B32A32(const Image& srcImage, DXGI_FORMAT format, Scratch
 }
 
 }
-}   // namespace ns_DirectX_ConvertFromR32G32B32A32_DirectX_Image_DXGI_FORMAT_DirectX_ScratchImage
+}   // namespace ns_DirectX_ConvertFromR32G32B32A32_DXGI_FORMAT_ScratchImage
 
 // @f4 0x141d44620
-namespace ns_DirectX_ConvertFromR32G32B32A32_DirectXTexConvert {
+namespace ns_DirectX_ConvertFromR32G32B32A32_uint64 {
 // src: PC_PDB_2019 0x141d44620
 // src: DirectXTex jan2013 DirectXTexConvert.cpp
 
@@ -295,31 +1074,7 @@ long _ConvertFromR32G32B32A32(const Image* srcImages, size_t nimages, const TexM
 }
 
 }
-}   // namespace ns_DirectX_ConvertFromR32G32B32A32_DirectXTexConvert
-
-// @f4 0x141d44d50
-namespace ns_DirectX_TableDecodeGamma22 {
-// Scale applied to the squared component before the table lookup.
-extern float real_437e0000;
-// Lookup table of 256 values, linearly interpolated.
-extern float g_fDecodeGamma22_DirectXTexConvert[];
-
-// Maps each of the four components through the lookup table, indexed by the scaled square of
-// the component and linearly interpolated between neighbouring entries.
-__m128 DirectX_TableDecodeGamma22(const float* color)
-{
-    float result[4];
-    _mm_storeu_ps(result, _mm_loadu_ps(color));
-    for (int i = 0; i < 4; ++i) {
-        float x = result[i] * result[i] * real_437e0000;
-        uint32_t index = static_cast<uint32_t>(x);
-        index = std::min(index, 254u);
-        float frac = x - static_cast<float>(index);
-        result[i] = (g_fDecodeGamma22_DirectXTexConvert[index + 1] - g_fDecodeGamma22_DirectXTexConvert[index]) * frac + g_fDecodeGamma22_DirectXTexConvert[index];
-    }
-    return _mm_loadu_ps(result);
-}
-}   // namespace ns_DirectX_TableDecodeGamma22
+}   // namespace ns_DirectX_ConvertFromR32G32B32A32_uint64
 
 // @f4 0x141d44ef0
 namespace ns_DirectX_ConvertCompare {
@@ -1425,3 +2180,391 @@ XMVECTOR XMLoadFloat3SE(const XMFLOAT3SE* pSource)
 }
 }
 }   // namespace ns_DirectX_PackedVector_XMLoadFloat3SE
+
+// @f4 0x141d46000
+namespace ns_DirectX_PackedVector_XMLoadUByte2 {
+struct Color
+{
+    uint8_t red;
+    uint8_t green;
+};
+
+__m128 DirectX_PackedVector_XMLoadUByte2(const Color* color)
+{
+    __m128 result;
+    result.m128_f32[0] = (float)color->red;
+    result.m128_f32[1] = (float)color->green;
+    result.m128_f32[2] = 0.0f;
+    result.m128_f32[3] = 0.0f;
+    return result;
+}
+}   // namespace ns_DirectX_PackedVector_XMLoadUByte2
+
+// @f4 0x141d46070
+namespace ns_DirectX_PackedVector_XMLoadUByteN2 {
+// The floating point view of a four-byte colour.  src: reasoned name
+union ColorVector
+{
+    struct
+    {
+        float x;  // 0x00
+        float y;  // 0x04
+        float z;  // 0x08
+        float w;  // 0x0c
+    } f;
+    __m128 v;
+};
+
+// Converts a colour byte to the 0..1 range.  src: reasoned name
+extern "C" float real_3b808081;
+
+// Converts the first two colour bytes to floats and clears the other two
+// components.  src: reasoned name
+__m128 DirectX_PackedVector_XMLoadUByteN2(const uint8_t* bytes)
+{
+    ColorVector result;
+    result.f.z = 0.0f;
+    result.f.w = 0.0f;
+    result.f.x = bytes[0] * real_3b808081;
+    result.f.y = bytes[1] * real_3b808081;
+    return result.v;
+}
+}   // namespace ns_DirectX_PackedVector_XMLoadUByteN2
+
+// @f4 0x141d463e0
+namespace ns_DirectX_PackedVector_XMStoreFloat3PK {
+namespace DirectX
+{
+typedef __m128 XMVECTOR;
+typedef const XMVECTOR& FXMVECTOR;
+
+__declspec(align(16)) struct XMFLOAT3A
+{
+    float x;
+    float y;
+    float z;
+};
+
+inline void XMStoreFloat3A(XMFLOAT3A* pDestination, FXMVECTOR V)
+{
+    XMVECTOR T = _mm_shuffle_ps(V, V, _MM_SHUFFLE(2, 2, 2, 2));
+    _mm_storel_epi64(reinterpret_cast<__m128i*>(pDestination), _mm_castps_si128(V));
+    _mm_store_ss(&pDestination->z, T);
+}
+
+template <class T>
+inline T XMMax(T a, T b)
+{
+    return (a > b) ? a : b;
+}
+
+namespace PackedVector
+{
+struct XMFLOAT3PK
+{
+    union
+    {
+        struct
+        {
+            uint32_t xm : 6;
+            uint32_t xe : 5;
+            uint32_t ym : 6;
+            uint32_t ye : 5;
+            uint32_t zm : 5;
+            uint32_t ze : 5;
+        };
+        uint32_t v;
+    };
+};
+
+void XMStoreFloat3PK(XMFLOAT3PK* pDestination, FXMVECTOR V);
+
+// src: PC_PDB_2019 0x141d463e0
+void XMStoreFloat3PK(XMFLOAT3PK* pDestination, FXMVECTOR V)
+{
+    __declspec(align(16)) uint32_t IValue[4];
+    XMStoreFloat3A(reinterpret_cast<XMFLOAT3A*>(&IValue), V);
+
+    uint32_t Result[3];
+
+    // X & Y Channels (5-bit exponent, 6-bit mantissa)
+    for (uint32_t j = 0; j < 2; ++j)
+    {
+        uint32_t Sign = IValue[j] & 0x80000000;
+        uint32_t I = IValue[j] & 0x7FFFFFFF;
+
+        if ((I & 0x7F800000) == 0x7F800000)
+        {
+            // INF or NAN
+            Result[j] = 0x7c0;
+            if ((I & 0x7FFFFF) != 0)
+            {
+                Result[j] = 0x7c0 | (((I >> 17) | (I > 11) | (I >> 6) | (I)) & 0x3f);
+            }
+            else if (Sign)
+            {
+                // -INF is clamped to 0 since 3PK is positive only
+                Result[j] = 0;
+            }
+        }
+        else if (Sign)
+        {
+            // 3PK is positive only, so clamp to zero
+            Result[j] = 0;
+        }
+        else if (I > 0x477E0000U)
+        {
+            // The number is too large to be represented as a float11, set to max
+            Result[j] = 0x7BF;
+        }
+        else
+        {
+            if (I < 0x38800000U)
+            {
+                // Too small for a normalized float11: convert it to a denormalized value
+                uint32_t Shift = 113U - (I >> 23U);
+                I = (0x800000U | (I & 0x7FFFFFU)) >> Shift;
+            }
+            else
+            {
+                // Rebias the exponent to represent the value as a normalized float11
+                I += 0xC8000000U;
+            }
+
+            Result[j] = ((I + 0xFFFFU + ((I >> 17U) & 1U)) >> 17U) & 0x7ff;
+        }
+    }
+
+    // Z Channel (5-bit exponent, 5-bit mantissa)
+    uint32_t Sign = IValue[2] & 0x80000000;
+    uint32_t I = IValue[2] & 0x7FFFFFFF;
+
+    if ((I & 0x7F800000) == 0x7F800000)
+    {
+        // INF or NAN
+        Result[2] = 0x3e0;
+        if (I & 0x7FFFFF)
+        {
+            Result[2] = 0x3e0 | (((I >> 18) | (I > 13) | (I >> 3) | (I)) & 0x1f);
+        }
+        else if (Sign)
+        {
+            // -INF is clamped to 0 since 3PK is positive only
+            Result[2] = 0;
+        }
+    }
+    else if (Sign)
+    {
+        // 3PK is positive only, so clamp to zero
+        Result[2] = 0;
+    }
+    else if (I > 0x477C0000U)
+    {
+        // The number is too large to be represented as a float10, set to max
+        Result[2] = 0x3df;
+    }
+    else
+    {
+        if (I < 0x38800000U)
+        {
+            // Too small for a normalized float10: convert it to a denormalized value
+            uint32_t Shift = 113U - (I >> 23U);
+            I = (0x800000U | (I & 0x7FFFFFU)) >> Shift;
+        }
+        else
+        {
+            // Rebias the exponent to represent the value as a normalized float10
+            I += 0xC8000000U;
+        }
+
+        Result[2] = ((I + 0x1FFFFU + ((I >> 18U) & 1U)) >> 18U) & 0x3ff;
+    }
+
+    // Pack Result into memory
+    pDestination->v = (Result[0] & 0x7ff) | ((Result[1] & 0x7ff) << 11) | ((Result[2] & 0x3ff) << 22);
+}
+}
+}
+}   // namespace ns_DirectX_PackedVector_XMStoreFloat3PK
+
+// @f4 0x141d465b0
+namespace ns_DirectX_PackedVector_XMStoreFloat3SE {
+namespace DirectX
+{
+typedef __m128 XMVECTOR;
+typedef const XMVECTOR& FXMVECTOR;
+
+__declspec(align(16)) struct XMFLOAT3A
+{
+    float x;
+    float y;
+    float z;
+};
+
+inline void XMStoreFloat3A(XMFLOAT3A* pDestination, FXMVECTOR V)
+{
+    XMVECTOR T = _mm_shuffle_ps(V, V, _MM_SHUFFLE(2, 2, 2, 2));
+    _mm_storel_epi64(reinterpret_cast<__m128i*>(pDestination), _mm_castps_si128(V));
+    _mm_store_ss(&pDestination->z, T);
+}
+
+template <class T>
+inline T XMMax(T a, T b)
+{
+    return (a > b) ? a : b;
+}
+
+namespace PackedVector
+{
+struct XMFLOAT3SE
+{
+    union
+    {
+        struct
+        {
+            uint32_t xm : 9;
+            uint32_t ym : 9;
+            uint32_t zm : 9;
+            uint32_t e : 5;
+        };
+        uint32_t v;
+    };
+};
+
+void XMStoreFloat3SE(XMFLOAT3SE* pDestination, FXMVECTOR V);
+
+// src: PC_PDB_2019 0x141d465b0
+void XMStoreFloat3SE(XMFLOAT3SE* pDestination, FXMVECTOR V)
+{
+    __declspec(align(16)) uint32_t IValue[4];
+    XMStoreFloat3A(reinterpret_cast<XMFLOAT3A*>(&IValue), V);
+
+    uint32_t Frac[3];
+    uint32_t Exp[3];
+
+    for (uint32_t j = 0; j < 3; ++j)
+    {
+        uint32_t Sign = IValue[j] & 0x80000000;
+        uint32_t I = IValue[j] & 0x7FFFFFFF;
+
+        if ((I & 0x7F800000) == 0x7F800000)
+        {
+            Exp[j] = 0x1f;
+            if ((I & 0x7FFFFF) != 0)
+            {
+                Frac[j] = ((I >> 14) | (I > 5) | (I)) & 0x1ff;
+            }
+            else if (Sign)
+            {
+                Exp[j] = Frac[j] = 0;
+            }
+        }
+        else if (Sign)
+        {
+            Exp[j] = Frac[j] = 0;
+        }
+        else if (I > 0x477FC000U)
+        {
+            Exp[j] = 0x1e;
+            Frac[j] = 0x1ff;
+        }
+        else
+        {
+            if (I < 0x38800000U)
+            {
+                uint32_t Shift = 113U - (I >> 23U);
+                I = (0x800000U | (I & 0x7FFFFFU)) >> Shift;
+            }
+            else
+            {
+                I += 0xC8000000U;
+            }
+
+            uint32_t T = ((I + 0x1FFFU + ((I >> 14U) & 1U)) >> 14U) & 0x3fff;
+
+            Exp[j] = (T & 0x3E00) >> 9;
+            Frac[j] = T & 0x1ff;
+        }
+    }
+
+    uint32_t T = XMMax(Exp[0], XMMax(Exp[1], Exp[2]));
+
+    Frac[0] = Frac[0] >> (T - Exp[0]);
+    Frac[1] = Frac[1] >> (T - Exp[1]);
+    Frac[2] = Frac[2] >> (T - Exp[2]);
+
+    pDestination->xm = Frac[0];
+    pDestination->ym = Frac[1];
+    pDestination->zm = Frac[2];
+    pDestination->e = T;
+}
+}
+}
+}   // namespace ns_DirectX_PackedVector_XMStoreFloat3SE
+
+// @f4 0x141d46740
+namespace ns_DirectX_PackedVector_XMStoreHalf4 {
+// src: PC_PDB_2019 0x141d46740
+// src: DirectXMath mar2013 DirectXPackedVector.inl
+
+namespace DirectX
+{
+
+typedef __m128 XMVECTOR;
+typedef const XMVECTOR& FXMVECTOR;
+
+__declspec(align(16)) struct XMFLOAT4A
+{
+    float x;
+    float y;
+    float z;
+    float w;
+};
+
+namespace PackedVector
+{
+
+struct XMHALF4
+{
+    uint16_t x;
+    uint16_t y;
+    uint16_t z;
+    uint16_t w;
+};
+
+uint16_t XMConvertFloatToHalf(float Value);
+
+void XMStoreHalf4(XMHALF4* pDestination, FXMVECTOR V)
+{
+    XMFLOAT4A t;
+    _mm_store_ps(&t.x, V);
+
+    pDestination->x = XMConvertFloatToHalf(t.x);
+    pDestination->y = XMConvertFloatToHalf(t.y);
+    pDestination->z = XMConvertFloatToHalf(t.z);
+    pDestination->w = XMConvertFloatToHalf(t.w);
+}
+
+}
+
+}
+}   // namespace ns_DirectX_PackedVector_XMStoreHalf4
+
+// @f4 0x141d46d30
+namespace ns_std_unique_ptr_m128_aligned_deleter_Delete {
+extern "C" void MemoryManager_UpdateInitState(void* self, void* arg);
+extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
+extern "C" uint32_t MemoryManager_Instance_uiinitFence;
+extern "C" uint8_t MemoryManager_Instance_cbuffer;
+
+extern "C" void std_unique_ptr_m128_aligned_deleter_Delete(void** self)
+{
+    void* ptr = *self;
+    if (ptr != nullptr) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, true);
+    }
+}
+}   // namespace ns_std_unique_ptr_m128_aligned_deleter_Delete

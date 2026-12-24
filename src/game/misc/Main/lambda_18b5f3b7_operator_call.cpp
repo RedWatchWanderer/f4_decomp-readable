@@ -8,23 +8,23 @@ typedef uint64_t vfunc_t(...);
 class BSFixedString;
 int BSsprintf(char *, unsigned __int64, char const *, ...);
 char * BSstristr(char *, char const *);
-uint64_t lambda_18b5f3b7_operator_call(uint64_t a1,uint8_t *a2);
+uint64_t Main_lambda_18b5f3b7_operator_call(uint64_t a1,uint8_t *a2);
 class BSFixedString {
 public:
     char const * QString() const;
 };
 
 extern uint8_t * SettingT_INISettingCollection_pCollection;
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
 
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
-uint64_t lambda_18b5f3b7_operator_call(uint64_t a1,uint8_t *a2)
+uint64_t Main_lambda_18b5f3b7_operator_call(uint64_t a1,uint8_t *a2)
 {
     uint8_t *_Dst;
     uint8_t *v2;

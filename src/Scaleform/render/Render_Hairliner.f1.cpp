@@ -2,7 +2,7 @@
 #include "f4_common.h"
 
 // @f4 0x14238e490
-namespace ns_Scaleform_Alg_QuickSortSliced_Render_Hairliner {
+namespace ns_Scaleform_Alg_QuickSortSliced_uint_Hairliner_CmpScanbeams {
 namespace Scaleform {
 namespace Alg {
 
@@ -140,10 +140,10 @@ void QuickSortSliced(
 
 }  // namespace Alg
 }  // namespace Scaleform
-}   // namespace ns_Scaleform_Alg_QuickSortSliced_Render_Hairliner
+}   // namespace ns_Scaleform_Alg_QuickSortSliced_uint_Hairliner_CmpScanbeams
 
 // @f4 0x14238e9a0
-namespace ns_Scaleform_Alg_QuickSortSliced_Render_Hairliner_2 {
+namespace ns_Scaleform_Alg_QuickSortSliced_MonoChainType_8 {
 namespace Scaleform {
 namespace Alg {
 struct MonoChainType;
@@ -267,10 +267,10 @@ void QuickSortSliced(
 
 }  // namespace Alg
 }  // namespace Scaleform
-}   // namespace ns_Scaleform_Alg_QuickSortSliced_Render_Hairliner_2
+}   // namespace ns_Scaleform_Alg_QuickSortSliced_MonoChainType_8
 
 // @f4 0x14238ee20
-namespace ns_Scaleform_Alg_QuickSortSliced_Render_Hairliner_3 {
+namespace ns_Scaleform_Alg_QuickSortSliced_FanEdgeType {
 namespace Scaleform {
 namespace Alg {
 struct FanEdgeType { uint32_t a, b, c; };
@@ -394,10 +394,10 @@ void QuickSortSliced(
 
 }  // namespace Alg
 }  // namespace Scaleform
-}   // namespace ns_Scaleform_Alg_QuickSortSliced_Render_Hairliner_3
+}   // namespace ns_Scaleform_Alg_QuickSortSliced_FanEdgeType
 
 // @f4 0x14238f390
-namespace ns_Scaleform_Alg_QuickSortSliced_Render_Hairliner_4 {
+namespace ns_Scaleform_Alg_QuickSortSliced_HorizontalEdgeType {
 namespace Scaleform {
 namespace Alg {
 struct HorizontalEdgeType { uint32_t a, b, c, d, e; };
@@ -521,4 +521,4 @@ void QuickSortSliced(
 
 }  // namespace Alg
 }  // namespace Scaleform
-}   // namespace ns_Scaleform_Alg_QuickSortSliced_Render_Hairliner_4
+}   // namespace ns_Scaleform_Alg_QuickSortSliced_HorizontalEdgeType

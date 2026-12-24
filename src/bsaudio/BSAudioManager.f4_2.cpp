@@ -1,770 +1,513 @@
 // Functions of bsaudio/BSAudioManager in the original source (src: PDB 1.10.155).
-#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "BSTArray.h"
+#include <stdint.h>
 #include <intrin.h>
+#include "BSSpinLock.h"
+#include "BSTArray.h"
+#include "BSFixedString.h"
 #include <new>
-#include <stdlib.h>
-#include "NiRefObject.h"
-#include "MemoryManager.h"
-#include "BSTArray_inst.h"
 
-// @f4 0x141aca190
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_BSAudioManager_Shutdown {
-#define BSTARRAY_SPECIAL_MEMBERS
+// @f4 0x141aca5d0
+namespace ns_BSAudioManager_GetSoundHandle {
+struct BSAudioManager;
 
-extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
-
-extern __declspec(thread) int32_t etMemContextS_2; // current allocation context of this thread
-
-// Remembers the thread's allocation context while another one is active.
-struct AllocationContextScope {
-    int32_t previous;
-
-    void Enter(int32_t context)
-    {
-        previous = etMemContextS_2;
-        etMemContextS_2 = context;
-    }
-    void Leave() { etMemContextS_2 = previous; }
+struct BSSoundHandle
+{
+    uint32_t iSoundID;
+    bool bAssumeSuccess;
+    unsigned char eState;
 };
 
-// The block of a small array: the items live inside the object until they outgrow it.
+struct BSISoundDescriptor
+{
+    struct ExtraResolutionData
+    {
+        uint32_t uiTypeID;
+        unsigned char pad04[4];
+        void* pPayload;
+    };
+
+    struct Resolution;
+
+    virtual ~BSISoundDescriptor();
+    virtual bool Resolve(Resolution& resolution, float distance, ExtraResolutionData* data) const = 0;
+    virtual void FUN_10() const = 0;
+    virtual void FUN_18() const = 0;
+    virtual bool IsMultisound() const = 0;
+};
+
+struct SoundResourceID
+{
+    uint32_t file;
+    uint32_t directory;
+    uint32_t extension;
+};
+
+struct SmallArrayStorage
+{
+    uint32_t capacity : 31;
+    uint32_t localStorage : 1;
+    uint32_t allocationSize;
+    void* allocation;
+    uint64_t inlineItems[2];
+};
+
+void BSResource_ID_ctor_char_BSResourceID(SoundResourceID* id, const char* path);
+void BSTArrayBase_ctor(BSTArrayBase* array);
+void BSTArrayBase_dtor(BSTArrayBase* array);
+void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallArrayStorage* allocator);
+
+struct BSISoundDescriptor::Resolution
+{
+    SoundResourceID resource;
+    uint32_t playbackFlags;
+    uint32_t volume;
+    uint32_t frequency;
+    uint64_t distanceRange;
+    __m128i outputCharacteristics;
+    SmallArrayStorage storage;
+    BSTArrayBase array;
+
+    void Init(const char* path)
+    {
+        BSResource_ID_ctor_char_BSResourceID(&resource, path);
+        storage.capacity = 0;
+        playbackFlags = 0;
+        volume = 0;
+        frequency = 0;
+        distanceRange = 0;
+        outputCharacteristics = _mm_setzero_si128();
+        storage.localStorage = 1;
+        BSTArrayBase_ctor(&array);
+    }
+
+    void Clear()
+    {
+        if (storage.localStorage || storage.allocation)
+        {
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&storage);
+            array.size = 0;
+        }
+        BSTArrayBase_dtor(&array);
+    }
+};
+
+extern BSFixedString BSFixedString_QEmptyString_empty;
+extern unsigned int BSFixedString_QEmptyString_local_static_guard;
+extern const char str_empty[];
+extern __declspec(thread) unsigned int etMemContextS;
+struct AutoCtx { unsigned int prev; AutoCtx() : prev(etMemContextS) { etMemContextS = 0x2f; } ~AutoCtx() { etMemContextS = prev; } };
+void atexit_BSFixedString_QEmptyString_empty();
+extern "C" int atexit_atonexit(void (*func)());
+void BSFixedString_ctor_char(BSFixedString* string, const char* text);
+const char* BSFixedString_QString(const BSFixedString* string);
+bool BSAudioManager_GetMultisoundHandle(BSAudioManager* manager, BSSoundHandle& handle, const BSISoundDescriptor& descriptor,
+                   float distance, uint32_t flags, BSISoundDescriptor::ExtraResolutionData* data);
+bool BSAudioManager_GetSoundHandleFromResolution(BSAudioManager* manager, BSSoundHandle& handle, const BSISoundDescriptor::Resolution& resolution, uint32_t flags);
+
+struct BSAudioManager
+{
+    bool GetSoundHandle(BSSoundHandle& arHandle, const BSISoundDescriptor& arDescriptor, float afDistance,
+                        unsigned int auiUsageFlags, BSISoundDescriptor::ExtraResolutionData* apData);
+};
+
+// src: PC_PDB_2019 0x141aca5d0
+bool BSAudioManager::GetSoundHandle(BSSoundHandle& arHandle, const BSISoundDescriptor& arDescriptor, float afDistance,
+                                    unsigned int auiUsageFlags, BSISoundDescriptor::ExtraResolutionData* apData)
+{
+    AutoCtx ctx;
+    bool res = false;
+
+    unsigned int initFlags = BSFixedString_QEmptyString_local_static_guard;
+    if ((initFlags & 1) == 0)
+    {
+        BSFixedString_QEmptyString_local_static_guard = initFlags | 1;
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
+        atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
+    }
+
+    BSISoundDescriptor::Resolution resolution;
+    resolution.Init(BSFixedString_QString(&BSFixedString_QEmptyString_empty));
+
+    arHandle.iSoundID = static_cast<uint32_t>(-1);
+    *reinterpret_cast<uint16_t*>(reinterpret_cast<char*>(&arHandle) + 4) = 0;
+
+    if (arDescriptor.IsMultisound())
+    {
+        res = BSAudioManager_GetMultisoundHandle(this, arHandle, arDescriptor, afDistance, auiUsageFlags, apData);
+    }
+    else if (arDescriptor.Resolve(resolution, afDistance, apData))
+    {
+        res = BSAudioManager_GetSoundHandleFromResolution(this, arHandle, resolution, auiUsageFlags);
+    }
+
+    resolution.Clear();
+    return res;
+}
+}   // namespace ns_BSAudioManager_GetSoundHandle
+
+// @f4 0x141ad37a0
+namespace ns_TrackPendingIO {
 class BSTSmallArrayHeapAllocatorCore {
 public:
-    void Deallocate();
+  unsigned uiAllocSize : 31;
+  unsigned uiUsingInternalBuffer : 1;
+  union {
+    void *heap;
+    unsigned char local[sizeof(void *)];
+  } Buffer;
 
-    uint32_t capacity : 31;
-    uint32_t isLocal : 1;
-    union {
-        void* heapItems;
-        void* localItems[4];
-    };
+  void Deallocate();
+  void *GetBuffer() {
+    return uiUsingInternalBuffer ? Buffer.local : Buffer.heap;
+  }
 };
 
-template <class T>
-class BSTSmallArray : public BSTSmallArrayHeapAllocatorCore, public BSTArrayBase {
+template <unsigned N> class BSTSmallArrayHeapAllocator {
 public:
-    ~BSTSmallArray() { Clear(); }
+  union {
+    BSTSmallArrayHeapAllocatorCore allocator;
+    unsigned char storage[N + sizeof(void *)];
+  } ExtendedBuffer;
 
-    T* Items() { return static_cast<T*>(isLocal ? static_cast<void*>(localItems) : heapItems); }
+  void *GetData() { return ExtendedBuffer.allocator.GetBuffer(); }
+  BSTSmallArrayHeapAllocator() {
+    ExtendedBuffer.allocator.uiAllocSize = 0;
+    ExtendedBuffer.allocator.uiUsingInternalBuffer = 1;
+  }
+};
 
-    void Clear()
+extern void BSTSmallArrayHeapAllocatorCore_Deallocate(void *) throw();
+extern void BSTArrayBase_dtor(BSTArrayBase *) throw();
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+  __forceinline T *beginN(unsigned n) {
+    if (!n)
+      return 0;
+    return (T *)this->GetData();
+  }
+  __forceinline T *endN(unsigned n) {
+    if (!n)
+      return 0;
+    return (T *)this->GetData() + n;
+  }
+  ~BSTArray() {
+    if (this->GetData()) {
+      BSTSmallArrayHeapAllocatorCore_Deallocate(this);
+      size = 0;
+    }
+    BSTArrayBase_dtor(this);
+  }
+};
+
+class BSGameSound {
+public:
+  unsigned char prefix[0x48];
+  struct FileID {
+    unsigned uiFile, uiExt, uiDir;
+  } File;
+  unsigned char playback[0x48];
+  unsigned uiSourceID;
+};
+
+extern void BSTArrayBase_ctor(BSTArrayBase *) throw();
+extern bool BSTArrayBase_InitialReserve(BSTArrayBase *, const void *, unsigned,
+                          unsigned) throw();
+extern void BSTArray_BSGameSound_BSTSmallArrayHeapAllocator_32_ctor(void *, const void *) throw();
+extern char BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32_vftable[], BSTArrayBase_IAllocatorFunctor_vftable[], BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
+struct AllocatorRef {
+  const void *table;
+  void *allocator;
+  BSTArrayBase::IAllocatorFunctor &get() {
+    return *reinterpret_cast<BSTArrayBase::IAllocatorFunctor *>(this);
+  }
+};
+namespace {
+struct PendingAudioIO {
+  unsigned long long key;
+  unsigned handle;
+  unsigned pad;
+  PendingAudioIO(unsigned long long id, unsigned source)
+      : key(id), handle(source) {}
+  BSTArray<BSGameSound *, BSTSmallArrayHeapAllocator<32>> sounds;
+};
+} // namespace
+
+class PendingIterBase {
+public:
+  ~PendingIterBase() {}
+};
+
+struct PendingIter : PendingIterBase {
+  PendingAudioIO *ptr;
+  PendingIter(PendingAudioIO *p) : ptr(p) {}
+  PendingAudioIO *operator->() const { return ptr; }
+  PendingIter &operator++() {
+    ++ptr;
+    return *this;
+  }
+  bool operator!=(const PendingIter &o) const { return ptr != o.ptr; }
+};
+
+struct PendingList : public BSTArrayHeapAllocator, public BSTArrayBase {
+  __forceinline PendingIter begin() {
+    if (!size)
+      return PendingIter(0);
+    return PendingIter(static_cast<PendingAudioIO *>(data));
+  }
+  __forceinline PendingIter end() {
+    return PendingIter(!size ? 0 : static_cast<PendingAudioIO *>(data) + size);
+  }
+};
+
+extern PendingList PendingIOA;
+
+// src: PC_PDB_2019 0x141ad37a0
+bool TrackPendingIO(BSGameSound *apSound) {
+  PendingList &list = PendingIOA;
+  unsigned handle = apSound->uiSourceID;
+  unsigned idHigh = apSound->File.uiDir;
+  unsigned idLow = apSound->File.uiFile;
+  bool found = false;
+  PendingIter it = list.begin();
+  while (!found && it != list.end()) {
+    if ((((unsigned long long)idHigh << 32) | idLow) == it->key ||
+        (handle && it->handle == handle))
+      found = true;
+    else
+      ++it;
+  }
+  if (found) {
+    BSTArray<BSGameSound *, BSTSmallArrayHeapAllocator<32>> &sounds =
+        it->sounds;
+    const unsigned capacity = it->sounds.ExtendedBuffer.allocator.uiAllocSize;
+    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<32>> functor(&sounds);
+    unsigned index =
+        sounds.AddUninitialized(functor, capacity, sizeof(apSound));
+    if (index != ~0u)
+      new (static_cast<BSGameSound **>(sounds.GetData()) + index)
+          BSGameSound *(apSound);
+  } else {
+    PendingAudioIO entry(
+        (static_cast<unsigned long long>(idHigh) << 32) | idLow, handle);
+
+    BSTArrayBase_ctor(&entry.sounds);
+    AllocatorRef initial = {BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32_vftable, &entry.sounds};
+    BSTArrayBase_InitialReserve(&entry.sounds, &initial, 4, sizeof(apSound));
+    initial.table = BSTArrayBase_IAllocatorFunctor_vftable;
+    unsigned index;
     {
-        if (Items()) {
-            Deallocate();
-            size = 0;
-        }
+      AllocatorRef outer = {BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, &list};
+      index = list.AddUninitialized(outer.get(), list.capacity, sizeof(entry));
+      outer.table = BSTArrayBase_IAllocatorFunctor_vftable;
     }
-};
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void DestructItems(uint32_t first, uint32_t count)
-    {
-        T* items = static_cast<T*>(data) + first;
-        for (uint32_t index = 0; index < count; ++index) {
-            items[index].~T();
-        }
+    PendingAudioIO *dest = static_cast<PendingAudioIO *>(list.data) + index;
+    if (dest) {
+      dest->key = entry.key;
+      dest->handle = entry.handle;
+      BSTArray_BSGameSound_BSTSmallArrayHeapAllocator_32_ctor(&dest->sounds, &entry.sounds);
     }
-
-    void Clear()
-    {
-        if (data) {
-            DestructItems(0, size);
-            Deallocate();
-            size = 0;
-        }
-    }
-};
-
-class BSGameSound;
-
-// The sounds waiting on one loading request.
-struct PendingSoundRequest {
-    uint64_t requestKey;
-    uint64_t requestData;
-    BSTSmallArray<BSGameSound*> sounds;
-};
-
-extern int32_t AudioLoadTask_uiTaskCount;                         // audio requests still being served
-extern BSTArray<PendingSoundRequest> PendingIOA;   // requests waiting for their sounds
-
-class SoundMessageList {
-public:
-    void Clear();
-};
-
-class SoundMessageStack {
-public:
-    void Clear();
-};
-
-class BSAudioManagerThread {
-public:
-    virtual ~BSAudioManagerThread();
-};
-
-// A hash map's table header.
-struct SoundHashMap {
-    uint64_t hashPolicy;
-    uint32_t reserved;
-    uint32_t tableSize;
-    uint32_t freeCount;
-    uint32_t freeIndex;
-    void* sentinel;
-    uint64_t allocatorPad;
-    void* entries;
-};
-
-struct SyncedPlaybackManager {
-    void* families;
-    uint32_t familyCapacity;
-    uint32_t familyCount;
-    uint64_t lock;
-};
-
-class BSAudioManager {
-public:
-    void Shutdown();
-
-    int32_t iMessageListIndex;
-    int32_t iMessageProcessingListIndex;
-    SoundMessageList* pMessages[2];
-    SoundMessageStack* pFreeMessages;
-    SoundMessageStack* pGarbageMessages;
-    SoundHashMap SoundMap;
-    SoundHashMap SoundStateMap;
-    SoundHashMap MovingRefrMap;
-    SoundHashMap OutputOverrideMap;
-    SoundHashMap OPMFrequencyOverrideMap;
-    SoundHashMap MultisoundMap;
-    SoundHashMap LocationOverrideMap;
-    SyncedPlaybackManager SyncManager;
-    void* CachedSoundList;
-    uint32_t uiCurrentCacheSize;
-    uint32_t uiAudioThreadID;
-    BSAudioManagerThread* pUpdateThread;
-    uint32_t uiAudioThreadSleepTime;
-    uint32_t uiAudioHWThread;
-    uint64_t InitSettings[10];
-    uint32_t uiAudioCacheSize;
-    uint32_t uiMaxAudioCacheSize;
-    uint32_t uiMaxSizeForCachedSound;
-    uint32_t uiStateFlags;
-
-protected:
-    void StopAudioThread();
-};
-
-// Stops the audio system: waits for requests in flight, drops the pending ones, stops and frees the update
-// thread and empties the message queues.
-// src: PC_PDB_2019 0x141aca190
-void BSAudioManager::Shutdown()
-{
-    AllocationContextScope scope;
-    scope.Enter(0x2e);
-
-    uiStateFlags &= ~1u;
-    while (AudioLoadTask_uiTaskCount != 0) {
-        Sleep(1);
-    }
-    PendingIOA.Clear();
-
-    StopAudioThread();
-    delete pUpdateThread;
-    pUpdateThread = 0;
-
-    for (uint32_t index = 0; index < 2; ++index) {
-        pMessages[index]->Clear();
-    }
-    pFreeMessages->Clear();
-    pGarbageMessages->Clear();
-
-    scope.Leave();
+  }
+  return found;
 }
-}   // namespace ns_BSAudioManager_Shutdown
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+}   // namespace ns_TrackPendingIO
 
-// @f4 0x141acd290
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_BSAudioManager_PrecacheDescriptor {
-#define BSTARRAY_SPECIAL_MEMBERS
-
-// src: PC_PDB_2019 (BSFixedString: the interned string and its out-of-line members)
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-    const char* QString() const;
-
-    void* pData;
-};
-
-extern unsigned int BSFixedString_QEmptyString_local_static_guard;      // guard of the shared empty string
-extern BSFixedString BSFixedString_QEmptyString_empty;     // the shared empty string
-extern const char string_2[];      // ""
-void atexit_BSFixedString_QEmptyString_empty();                   // destroys the shared empty string at exit
-
-// The shared empty string, made on first use.
-inline const BSFixedString& QEmptyString()
-{
-    if (!(BSFixedString_QEmptyString_local_static_guard & 1))
-    {
-        BSFixedString_QEmptyString_local_static_guard |= 1;
-        new (&BSFixedString_QEmptyString_empty) BSFixedString(string_2);
-        atexit(atexit_BSFixedString_QEmptyString_empty);
-    }
-    return BSFixedString_QEmptyString_empty;
-}
-
-namespace BSResource
-{
-    // src: PC_PDB_2019 (BSResource::ID: the hashed file, extension and directory)
-    struct ID
-    {
-        ID(const char* apPath);
-
-        unsigned int uiFile;
-        unsigned int uiExt;
-        unsigned int uiDir;
-    };
-}
-
-// src: PC_PDB_2019 (BSTSmallArrayHeapAllocatorCore: the allocated size and whether the local buffer is in use)
+// @f4 0x141ad39d0
+namespace ns_PendingIOComplete {
+// The small-buffer block of a BSTSmallArray; bit 31 of the capacity marks the local buffer.
 class BSTSmallArrayHeapAllocatorCore
 {
 public:
     void Deallocate();
 
-    unsigned int uiAllocSize : 31;
-    unsigned int bLocal : 1;
+    uint32_t capacity;  // 00
 };
 
-// src: PC_PDB_2019 (BSTSmallArrayHeapAllocator<N>: N bytes of local storage)
-template <unsigned int N>
+template <uint32_t BUFFER_SIZE>
 class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore
 {
 public:
-    BSTSmallArrayHeapAllocator()
+    void* GetData() { return (capacity & 0x80000000) ? static_cast<void*>(local) : heap; }
+
+    union {
+        void* heap;
+        char local[BUFFER_SIZE];
+    };  // 08
+};
+
+template <class T>
+class BSTArrayIterator
+{
+public:
+    BSTArrayIterator(T* item) : item(item) {}
+    ~BSTArrayIterator() {}
+
+    T& operator*() const { return *item; }
+    T* operator->() const { return item; }
+    BSTArrayIterator& operator++()
     {
-        uiAllocSize = 0;
-        bLocal = 1;
-    }
-
-    void* QBuffer() { return bLocal ? static_cast<void*>(cLocal) : pHeap; }
-
-    union
-    {
-        void* pHeap;
-        char cLocal[N];
-    };
-};
-
-// src: modding community (BSTArray over an allocator and the shared base)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    BSTArray() {}
-    ~BSTArray()
-    {
-        if (Allocator::QBuffer())
-        {
-            Allocator::Deallocate();
-            size = 0;
-        }
-    }
-};
-
-namespace BSAudioMonitor
-{
-    class Request;
-}
-
-class BSGameSound;
-
-// src: PC_PDB_2019 (BSISoundDescriptor)
-class BSISoundDescriptor
-{
-public:
-    struct ExtraResolutionData;
-
-    // The sound a descriptor resolves to.  src: PC_PDB_2019 (BSISoundDescriptor::Resolution, 88 bytes)
-    struct Resolution
-    {
-        Resolution() : kID(QEmptyString().QString()), uiValue0C(0), uiValue10(0), uiFlags(0), pData18(0), pData20(0), pData28(0) {}
-
-        BSResource::ID kID;                                                                   // 0x00
-        unsigned int uiValue0C;                                                               // 0x0c
-        unsigned int uiValue10;                                                               // 0x10
-        unsigned int uiFlags;                                                                 // 0x14
-        void* pData18;                                                                        // 0x18
-        void* pData20;                                                                        // 0x20
-        void* pData28;                                                                        // 0x28
-        BSTArray<BSAudioMonitor::Request, BSTSmallArrayHeapAllocator<24> > kRequests;          // 0x30
-    };
-
-    virtual ~BSISoundDescriptor();
-
-    bool Resolve(Resolution& arResolution, float afDistance, ExtraResolutionData* apData) const { return DoResolve(arResolution, afDistance, apData); }
-
-protected:
-    virtual bool DoResolve(Resolution& arResolution, float afDistance, ExtraResolutionData* apData) const;   // slot 1
-};
-
-// src: PC_PDB_2019 (BSGameSound: its handle ID at 0x90 and flags at 0x94)
-class BSGameSound
-{
-public:
-    char cData00[0x90];
-    unsigned int uiID;      // 0x90
-    unsigned int uiFlags;   // 0x94
-};
-
-// src: PC_PDB_2019 (BSAudio: the platform audio; slots 3 and 4 make and free a game sound)
-class BSAudio
-{
-public:
-    virtual ~BSAudio();
-    virtual void Unknown08();
-    virtual void Unknown10();
-    virtual BSGameSound* CreateSound(const BSISoundDescriptor::Resolution& arResolution);   // slot 3
-    virtual void DestroySound(BSGameSound* apSound);                                       // slot 4
-};
-
-extern BSAudio* tPlatformInstanceS;   // BSAudio::_tPlatformInstanceS, the platform audio
-extern long uiNextID_2;       // uiNextID, the last sound ID handed out
-
-void ApplyResolutionToGameSound_BSGameSound_BSISoundDescriptor_Resolution(BSGameSound* apSound, const BSISoundDescriptor::Resolution& arResolution);   // (anon)::ApplyResolutionToGameSound
-
-// src: PC_PDB_2019 (BSAudioManager)
-class BSAudioManager
-{
-public:
-    void PrecacheDescriptor(const BSISoundDescriptor& arDescriptor, float afDistance, unsigned int auiUsageFlags, BSISoundDescriptor::ExtraResolutionData* apData);
-
-protected:
-    bool Precache(BSGameSound* apSound);
-};
-
-// Resolves the descriptor at the distance and precaches the sound it resolves to.
-// src: PC_PDB_2019 0x141acd290
-void BSAudioManager::PrecacheDescriptor(const BSISoundDescriptor& arDescriptor, float afDistance, unsigned int auiUsageFlags, BSISoundDescriptor::ExtraResolutionData* apData)
-{
-    BSISoundDescriptor::Resolution res;
-    if (arDescriptor.Resolve(res, afDistance, apData))
-    {
-        const unsigned int uiID = _InterlockedIncrement(&uiNextID_2);
-        BSGameSound* pSound = tPlatformInstanceS->CreateSound(res);
-        if (pSound)
-        {
-            unsigned int uiFlags = res.uiFlags;
-            if (auiUsageFlags & 7)
-                uiFlags &= ~7u;
-            if (auiUsageFlags & 0x3800)
-                uiFlags &= ~0x3800u;
-            pSound->uiID = uiID;
-            pSound->uiFlags = uiFlags | auiUsageFlags;
-            ApplyResolutionToGameSound_BSGameSound_BSISoundDescriptor_Resolution(pSound, res);
-            if (!Precache(pSound))
-                tPlatformInstanceS->DestroySound(pSound);
-        }
-    }
-}
-}   // namespace ns_BSAudioManager_PrecacheDescriptor
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
-
-// @f4 0x141ad1380
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_BSAudioManager_DeleteSound {
-#define BSTARRAY_SPECIAL_MEMBERS
-
-class BSSoundMessage;
-class SoundMessageList {
-public:
-    BSSoundMessage *head;
-    BSSoundMessage *tail;
-    bool IsEmpty() const;
-    BSSoundMessage *RemoveHead();
-};
-class BSGameSound {
-public:
-    char state[0x58];
-    SoundMessageList QueuedMessages;
-    char outputState[0x30];
-    unsigned uiStateFlags;
-};
-class SoundReleaser {
-public:
-    virtual ~SoundReleaser();
-    virtual void Init();
-    virtual void Update();
-    virtual void Shutdown();
-    virtual void Release(BSGameSound *);
-};
-extern SoundReleaser *tPlatformInstanceS;
-class NiAVObject : public NiRefObject {};
-template <class T> class NiPointer {
-public:
-    T *ptr;
-    NiPointer() : ptr(0) {}
-    NiPointer(T *p) : ptr(p) {
-        if (p)
-            p->IncRefCount();
-    }
-    ~NiPointer() {
-        if (ptr)
-            ptr->DecRefCount();
-    }
-    void reset() {
-        T *old = ptr;
-        if (old) {
-            ptr = 0;
-            old->DecRefCount();
-        }
-    }
-};
-class NiObjectGarbage {
-public:
-    static bool Add(const NiPointer<NiRefObject> &);
-};
-extern __declspec(thread) unsigned etMemContextS_2;
-struct AudioContext {
-    unsigned previous;
-    AudioContext() : previous(etMemContextS_2) { etMemContextS_2 = 46; }
-    ~AudioContext() { etMemContextS_2 = previous; }
-};
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned &, unsigned, unsigned);
-static __forceinline unsigned Hash(unsigned key) {
-    unsigned crc;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(crc, key, 0);
-    return crc;
-}
-template <class T> struct Entry {
-    unsigned key;
-    T value;
-    Entry *next;
-};
-template <class T> struct TableKernel {
-    unsigned state, capacity, freeCount, freeIndex;
-    Entry<T> *sentinel;
-    void *allocator;
-    Entry<T> *entries;
-    __forceinline bool Remove(const unsigned &key, T *value) {
-        unsigned crc = Hash(key);
-        if (!entries)
-            return false;
-        Entry<T> *p = &entries[size_t(capacity - 1) & crc];
-        if (!p->next)
-            return false;
-        Entry<T> *previous = 0;
-        do {
-            if (p->key == key) {
-                if (value)
-                    *value = p->value;
-                Entry<T> *next = p->next;
-                if (next == sentinel) {
-                    if (previous)
-                        previous->next = sentinel;
-                    p->next = 0;
-                } else {
-                    p->next = 0;
-                    memcpy_s(p, sizeof(*p), next, sizeof(*p));
-                    next->next = 0;
-                }
-                ++freeCount;
-                return true;
-            }
-            previous = p;
-            p = p->next;
-        } while (p != sentinel);
-        return false;
-    }
-    __forceinline bool Find(unsigned key, Entry<T> *&result) {
-        unsigned crc = Hash(key);
-        result = 0;
-        if (entries) {
-            Entry<T> *p = &entries[size_t(capacity - 1) & crc];
-            if (p && p->next) {
-                do {
-                    if (p->key == key) {
-                        result = p;
-                        return true;
-                    }
-                    p = p->next;
-                } while (p && p != sentinel);
-            }
-        }
-        return false;
-    }
-    bool Get(unsigned key, T &out) {
-        Entry<T> *item;
-        Find(key, item);
-        bool found = item != 0;
-        if (found)
-            out = item->value;
-        return found;
-    }
-};
-template <class T> struct SoundMapTable {
-    void *allocator;
-    TableKernel<T> kernel;
-};
-struct Callback {
-    void (*function)(void *, bool);
-    void *context;
-};
-extern SoundMapTable<Callback> CallBackMap_2;
-struct BSTArrayIteratorBase {
-    ~BSTArrayIteratorBase() {}
-};
-struct KeyIterator : BSTArrayIteratorBase {
-    unsigned *current;
-    KeyIterator(unsigned *p) : current(p) {}
-    KeyIterator(const KeyIterator &r) : current(r.current) {}
-    unsigned &operator*() const { return *current; }
-    KeyIterator &operator++() {
-        ++current;
+        ++item;
         return *this;
     }
-};
-struct SoundKeys : BSTArray<unsigned, BSTArrayHeapAllocator> {
-    ~SoundKeys() {
-        if (data) {
-            Deallocate();
-            size = 0;
-        }
-    }
-};
-struct SyncedSeekInfo {
-    long refCount;
-    SoundKeys keys;
-    static void operator delete(void *p) { MemoryManager::Instance().Deallocate(p, false); }
-};
-template <class T> struct ExtractValue {
-    T &value;
-    ExtractValue(T &v) : value(v) {}
-};
-struct SeekPtr {
-    SyncedSeekInfo *ptr;
-    SeekPtr() : ptr(0) {}
-    ~SeekPtr() {
-        SyncedSeekInfo *old = ptr;
-        if (old && !_InterlockedDecrement(&old->refCount))
-            delete old;
-    }
-};
-extern TableKernel<SeekPtr> SyncedSeeksM_at_8;
-// Both removals pass the table, entries and extraction functor by address.
-extern bool BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_4(void *, void *, unsigned, const unsigned &, void *);
-extern bool BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_6(void *, void *, unsigned, const unsigned &, void *);
-// The receiver is the embedded playback manager at the start of SyncManager.
-extern void BSAudioManager_SyncedPlaybackManager_Remove(void *, BSGameSound &);
-class BSAudioManager {
-    char messageState[0x28];
-    SoundMapTable<BSGameSound *> SoundMap;
-    char SoundStateMap[48];
-    SoundMapTable<NiPointer<NiAVObject>> MovingRefrMap;
-    char outputMaps[192];
-    char SyncManager[24];
+    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
 
-public:
-    void Release(unsigned, bool);
-
-protected:
-    void FreeMessage(BSSoundMessage *);
-    void DeleteSound(unsigned);
+    T* item;
 };
-// src: PC_PDB_2019 0x141ad1380
-void BSAudioManager::DeleteSound(unsigned auiSoundKey) {
-    AudioContext context;
-    const size_t lookupKey = auiSoundKey;
-    BSGameSound *plookup;
-    if (!SoundMap.kernel.Remove(static_cast<unsigned>(lookupKey), &plookup))
-        return;
-    const unsigned soundID = static_cast<unsigned>(lookupKey);
-    Callback finished;
-    if (CallBackMap_2.kernel.Get(soundID, finished)) {
-        if (finished.function)
-            finished.function(finished.context, (plookup->uiStateFlags & 8) != 0);
-        CallBackMap_2.kernel.Remove(soundID, 0);
-    }
-    BSAudioManager_SyncedPlaybackManager_Remove(SyncManager, *plookup);
-    SeekPtr info;
-    unsigned hash = Hash(soundID);
-    ExtractValue<SeekPtr> extract(info);
-    if (BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_4(&SyncedSeeksM_at_8, SyncedSeeksM_at_8.entries, hash, auiSoundKey, &extract)) {
-        const SoundKeys &keys = info.ptr->keys;
-        unsigned n = keys.size;
-        unsigned *start = 0;
-        if (n)
-            start = static_cast<unsigned *>(keys.data);
-        KeyIterator it(start);
-        unsigned *end;
-        if (!n)
-            end = 0;
-        else
-            end = static_cast<unsigned *>(keys.data) + n;
-        for (; it.current != end; ++it)
-            Release(*it, true);
-    }
-    NiPointer<NiAVObject> spobj;
-    TableKernel<NiPointer<NiAVObject>> &moving = MovingRefrMap.kernel;
-    unsigned movingHash = Hash(soundID);
-    ExtractValue<NiPointer<NiAVObject>> extractObject(spobj);
-    if (BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_6(&moving, moving.entries, movingHash, auiSoundKey, &extractObject)) {
-        NiObjectGarbage::Add(NiPointer<NiRefObject>(spobj.ptr));
-        spobj.reset();
-    }
-    SoundMessageList &list = plookup->QueuedMessages;
-    if (list.head || list.tail)
-        while (!list.IsEmpty())
-            FreeMessage(list.RemoveHead());
-    tPlatformInstanceS->Release(plookup);
-}
-}   // namespace ns_BSAudioManager_DeleteSound
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x141ad8dd0
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_BSTScatterTableBase_KillTable_BSAudioManager_2 {
-#define BSTARRAY_SPECIAL_MEMBERS
+void BSTArrayBase_dtor(BSTArrayBase* base);
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
+template <class T, uint32_t N>
+class BSTSmallArray : public BSTSmallArrayHeapAllocator<N * sizeof(T)>, public BSTArrayBase
 {
 public:
-    ~BSTArray()
+    ~BSTSmallArray()
     {
-        if (this->data)
-        {
+        if (this->GetData()) {
             this->Deallocate();
             size = 0;
         }
+        BSTArrayBase_dtor(this);
     }
+
+    typedef BSTArrayIterator<T> iterator;
+
+    T* GetItems() { return static_cast<T*>(this->GetData()); }
+    iterator begin() { return iterator(!size ? nullptr : GetItems()); }
+    iterator end() { return iterator(!size ? nullptr : GetItems() + size); }
 };
 
-struct BSIntrusiveRefCounted
-{
-    long uiRefCount;
-};
-
-struct BSTSmartPointerIntrusiveRefCount;
-
-template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
-class BSTSmartPointer
+template <class T>
+class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 {
 public:
-    ~BSTSmartPointer()
+    typedef BSTArrayIterator<T> iterator;
+
+    T* GetItems() const { return static_cast<T*>(data); }
+    iterator begin() { return iterator(!size ? nullptr : GetItems()); }
+    iterator end() { return iterator(!size ? nullptr : GetItems() + size); }
+
+    void RemoveFast(uint32_t index, uint32_t count)
     {
-        T* pObject = pPtr;
-        if (pObject && _InterlockedDecrement(&pObject->uiRefCount) == 0)
-            delete pObject;
-    }
-    T* pPtr;
-};
-
-namespace
-{
-    // Only the parts this function touches: the ref count and one array (element type unknown, guess).
-    class SyncedSeekInfo : public BSIntrusiveRefCounted
-    {
-    public:
-        static void operator delete(void* pMemory) { MemoryManager::Instance().Deallocate(pMemory, false); }
-
-        BSTArray<uint32_t, BSTArrayHeapAllocator> SeekA;   // name guessed
-    };
-}
-
-template <class K, class V> struct BSTScatterTableDefaultKVStorage
-{
-    K key;
-    V value;
-};
-
-template <class K, class V, template <class, class> class S>
-struct BSTScatterTableEntry : S<K, V>
-{
-    BSTScatterTableEntry* pNext;
-};
-template <class K> struct BSTScatterTableDefaultHashPolicy {};
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
-    void Deallocate(Entry* memory) const
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
+        uint32_t tail = size - index - count;
+        uint32_t moveCount = tail < count ? tail : count;
+        T* items = GetItems();
+        for (uint32_t i = 0; i < count; ++i) {
+            items[index + i].~T();
+        }
+        MoveItems(data, index, size - moveCount, moveCount, sizeof(T));
+        size -= count;
     }
 };
 
-template <class K, class V, template <class, class> class S, class Hash, class Alloc, unsigned int N>
-struct BSTScatterTableTraits
-{
-    typedef BSTScatterTableEntry<K, V, S> entry_type;
-    typedef Hash hash_policy_type;
-    typedef Alloc allocator_type;
-};
-
-template <class Traits>
-class BSTScatterTableKernel : public Traits, public Traits::hash_policy_type
+class SoundParams
 {
 public:
-    unsigned int uiSize;                       // +04
-    unsigned int uiFree;                       // +08
-    unsigned int uiLastFree;                   // +0C
-    typename Traits::entry_type* pTerminator;  // +10
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Apply(void* source, bool immediate);  // 58
 };
 
-template <class Traits>
-class BSTScatterTableBase : public BSTScatterTableKernel<Traits>, public Traits::allocator_type
-{
-    typename Traits::entry_type* pTable;      // +20
+struct SoundRequest;
 
-    template <class Functor> void KillTable(Functor& aFunctor, bool abFreeMemory);
+class BSGameSound
+{
+public:
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Apply(SoundParams* params, bool immediate);  // 58
+
+protected:
+    bool OpenResult(bool success);
+
+    friend void PendingIOComplete(SoundRequest* request, bool apply);
 };
 
-// src: PC_PDB_2019 0x141ad8dd0
-template <class Traits>
-template <class Functor>
-void BSTScatterTableBase<Traits>::KillTable(Functor& aFunctor, bool abFreeMemory)
+struct SoundPoolKey;
+
+class SoundParamsPool
 {
-    typedef typename Traits::entry_type Entry;
-    Entry* entry = pTable;
-    if (entry)
-    {
-        unsigned remaining = this->uiSize;
-        while (remaining--)
-        {
-            if (entry->pNext)
-            {
-                aFunctor(entry->key, entry->value);
-                entry->pNext = 0;
-                entry->~Entry();
+public:
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual SoundParams* Acquire(SoundPoolKey* key);  // 18
+    virtual void Release(SoundParams* params);        // 20
+};
+
+struct SoundEntry
+{
+    uint64_t key;                           // 00
+    uint32_t id;                            // 08
+    BSTSmallArray<BSGameSound*, 4> sounds;  // 10
+};
+
+struct SoundRequest
+{
+    char pad00[0x48];
+    uint32_t keyLow;  // 48
+    uint32_t pad4C;
+    uint32_t keyHigh;  // 50
+    char pad54[0x9C - 0x54];
+    uint32_t id;  // 9C
+};
+
+extern SoundParamsPool* tPlatformInstanceS;
+extern SoundPoolKey NullID;
+extern BSTArray<SoundEntry> PendingIOA;
+
+void OverrideCacheValues(BSGameSound* sound, SoundParams* params);
+
+void PendingIOComplete(SoundRequest* request, bool apply)
+{
+    BSTArray<SoundEntry>& entries = PendingIOA;
+    uint32_t id = request->id;
+    uint32_t keyHigh = request->keyHigh;
+    uint32_t keyLow = request->keyLow;
+    bool found = false;
+    BSTArray<SoundEntry>::iterator it = entries.begin();
+    while (!found && it != entries.end()) {
+        if (((static_cast<uint64_t>(keyHigh) << 32) | keyLow) == it->key || (id && it->id == id)) {
+            found = true;
+        } else {
+            ++it;
+        }
+    }
+    if (found) {
+        SoundEntry& entry = *it;
+        if (apply) {
+            for (BSGameSound* sound : entry.sounds) {
+                SoundParams* params = tPlatformInstanceS->Acquire(&NullID);
+                params->Apply(request, false);
+                OverrideCacheValues(sound, params);
+                sound->Apply(params, false);
+                tPlatformInstanceS->Release(params);
             }
-            ++entry;
+        } else {
+            for (BSGameSound* sound : entry.sounds) {
+                sound->OpenResult(false);
+            }
         }
-        if (abFreeMemory)
-        {
-            this->Deallocate(pTable);
-            this->uiSize = 0;
-            pTable = 0;
-        }
+        entries.RemoveFast(static_cast<uint32_t>(it.item - entries.GetItems()), 1);
     }
-    else
-        this->uiSize = 0;
-    this->uiFree = this->uiSize;
-    this->uiLastFree = this->uiSize;
 }
-
-typedef BSTSmartPointer<SyncedSeekInfo, BSTSmartPointerIntrusiveRefCount> SeekInfoPointer;
-typedef BSTScatterTableEntry<unsigned int, SeekInfoPointer, BSTScatterTableDefaultKVStorage> SeekEntry;
-typedef BSTScatterTableTraits<unsigned int, SeekInfoPointer, BSTScatterTableDefaultKVStorage,
-    BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<SeekEntry>, 8> SeekTraits;
-typedef void SeekFunction(const unsigned int&, const SeekInfoPointer&);
-template void BSTScatterTableBase<SeekTraits>::KillTable<SeekFunction>(SeekFunction&, bool);
-}   // namespace ns_BSTScatterTableBase_KillTable_BSAudioManager_2
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+}   // namespace ns_PendingIOComplete

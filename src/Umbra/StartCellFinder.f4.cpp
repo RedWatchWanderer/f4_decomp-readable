@@ -85,7 +85,7 @@ struct UmbraQueryTarget
     uint32_t uiCellIndex;
 };
 
-void Umbra_QueryContext_mapTile_Umbra_MappedTile_int(void* apTome, UmbraCellInfo* apCellInfo, uint32_t auiCellIndex);
+void Umbra_QueryContext_mapTile_MappedTile(void* apTome, UmbraCellInfo* apCellInfo, uint32_t auiCellIndex);
 bool Umbra_StartCellFinder_findStartCellsForObject(UmbraQueryRunner* apRunner, UmbraQueryTarget akTarget, UmbraCellInfo* apCellInfo);
 bool Umbra_StartCellFinder_findStartCells(UmbraQueryRunner* apRunner, UmbraQueryTarget akTarget, UmbraKDTreeData* apTree);
 
@@ -115,7 +115,7 @@ bool UmbraQueryRunner::QueryKDTree(uint32_t auiCellIndex, uint32_t auiObjectInde
     kTarget.uiCellIndex = auiCellIndex;
 
     UmbraCellInfo kCellInfo;
-    Umbra_QueryContext_mapTile_Umbra_MappedTile_int(pScratch->pContext, &kCellInfo, auiCellIndex);
+    Umbra_QueryContext_mapTile_MappedTile(pScratch->pContext, &kCellInfo, auiCellIndex);
 
     UmbraErrorGuard kErrorGuard(this);
     UmbraKDTreeData* pTree = kCellInfo.pTree;

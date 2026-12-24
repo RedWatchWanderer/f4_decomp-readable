@@ -6,11 +6,11 @@
 
 // @f4 0x141a82af0
 namespace ns_hkcdDynamicTree_DynamicStoragePtr_staticClass {
-extern unsigned char hkcdDynamicTreeDynamicStoragePtrClass_2[];
+extern unsigned char hkcdDynamicTreeDynamicStoragePtrClass[];
 
 void* hkcdDynamicTree_DynamicStoragePtr_staticClass()
 {
-    return hkcdDynamicTreeDynamicStoragePtrClass_2;
+    return hkcdDynamicTreeDynamicStoragePtrClass;
 }
 }   // namespace ns_hkcdDynamicTree_DynamicStoragePtr_staticClass
 
@@ -606,7 +606,7 @@ template struct hkArray<Elem>;
 }   // namespace ns_cleanupLoadedObjecthkcdDynamicTreeDynamicStoragePtr
 
 // @f4 0x141a831e0
-namespace ns_hkcdDynamicTree_DefaultDynamicStorage_operator_delete_InternalhkcdDynamicTreeStoragesReflectio {
+namespace ns_hkcdDynamicTree_DefaultDynamicStorage_operator_delete_Codec32 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 template<typename T>
@@ -645,7 +645,7 @@ protected:
     uint32_t m_refObjLocalStore;
 };
 
-void hkcdDynamicTree_DefaultDynamicStorage_operator_delete_InternalhkcdDynamicTreeStoragesReflectio(void* p)
+void hkcdDynamicTree_DefaultDynamicStorage_operator_delete_Codec32(void* p)
 {
     if (p)
     {
@@ -653,10 +653,10 @@ void hkcdDynamicTree_DefaultDynamicStorage_operator_delete_InternalhkcdDynamicTr
         router.heap().blockFree(p, 0x18);
     }
 }
-}   // namespace ns_hkcdDynamicTree_DefaultDynamicStorage_operator_delete_InternalhkcdDynamicTreeStoragesReflectio
+}   // namespace ns_hkcdDynamicTree_DefaultDynamicStorage_operator_delete_Codec32
 
 // @f4 0x141a83220
-namespace ns_hkcdDynamicTree_DefaultDynamicStorage_operator_delete_InternalhkcdDynamicTreeStoragesReflectio_2 {
+namespace ns_hkcdDynamicTree_DefaultDynamicStorage_operator_delete_CodecInt16 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 template<typename T>
@@ -695,7 +695,7 @@ protected:
     uint32_t m_refObjLocalStore;
 };
 
-void hkcdDynamicTree_DefaultDynamicStorage_operator_delete_InternalhkcdDynamicTreeStoragesReflectio_2(void* p)
+void hkcdDynamicTree_DefaultDynamicStorage_operator_delete_CodecInt16(void* p)
 {
     if (p)
     {
@@ -703,10 +703,10 @@ void hkcdDynamicTree_DefaultDynamicStorage_operator_delete_InternalhkcdDynamicTr
         router.heap().blockFree(p, 0x18);
     }
 }
-}   // namespace ns_hkcdDynamicTree_DefaultDynamicStorage_operator_delete_InternalhkcdDynamicTreeStoragesReflectio_2
+}   // namespace ns_hkcdDynamicTree_DefaultDynamicStorage_operator_delete_CodecInt16
 
 // @f4 0x141a83260
-namespace ns_hkcdDynamicTree_DefaultDynamicStorage_operator_delete_InternalhkcdDynamicTreeStoragesReflectio_3 {
+namespace ns_hkcdDynamicTree_DefaultDynamicStorage_operator_delete_CodecRawUint {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 template<typename T>
@@ -745,7 +745,7 @@ protected:
     uint32_t m_refObjLocalStore;
 };
 
-void hkcdDynamicTree_DefaultDynamicStorage_operator_delete_InternalhkcdDynamicTreeStoragesReflectio_3(void* p)
+void hkcdDynamicTree_DefaultDynamicStorage_operator_delete_CodecRawUint(void* p)
 {
     if (p)
     {
@@ -753,10 +753,10 @@ void hkcdDynamicTree_DefaultDynamicStorage_operator_delete_InternalhkcdDynamicTr
         router.heap().blockFree(p, 0x18);
     }
 }
-}   // namespace ns_hkcdDynamicTree_DefaultDynamicStorage_operator_delete_InternalhkcdDynamicTreeStoragesReflectio_3
+}   // namespace ns_hkcdDynamicTree_DefaultDynamicStorage_operator_delete_CodecRawUint
 
 // @f4 0x141a832a0
-namespace ns_hkcdDynamicTree_DefaultDynamicStorage_operator_delete_InternalhkcdDynamicTreeStoragesReflectio_4 {
+namespace ns_hkcdDynamicTree_DefaultDynamicStorage_operator_delete_CodecRawUlong {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 template<typename T>
@@ -795,7 +795,7 @@ protected:
     uint32_t m_refObjLocalStore;
 };
 
-void hkcdDynamicTree_DefaultDynamicStorage_operator_delete_InternalhkcdDynamicTreeStoragesReflectio_4(void* p)
+void hkcdDynamicTree_DefaultDynamicStorage_operator_delete_CodecRawUlong(void* p)
 {
     if (p)
     {
@@ -803,10 +803,10 @@ void hkcdDynamicTree_DefaultDynamicStorage_operator_delete_InternalhkcdDynamicTr
         router.heap().blockFree(p, 0x18);
     }
 }
-}   // namespace ns_hkcdDynamicTree_DefaultDynamicStorage_operator_delete_InternalhkcdDynamicTreeStoragesReflectio_4
+}   // namespace ns_hkcdDynamicTree_DefaultDynamicStorage_operator_delete_CodecRawUlong
 
 // @f4 0x141a832e0
-namespace ns_hkcdDynamicTree_DynamicStorage_operator_delete_InternalhkcdDynamicTreeStoragesReflectio {
+namespace ns_hkcdDynamicTree_DynamicStorage_operator_delete_Codec32 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 template<typename T>
@@ -845,7 +845,7 @@ protected:
     uint32_t m_refObjLocalStore;
 };
 
-void hkcdDynamicTree_DynamicStorage_operator_delete_InternalhkcdDynamicTreeStoragesReflectio(void* p)
+void hkcdDynamicTree_DynamicStorage_operator_delete_Codec32(void* p)
 {
     if (p)
     {
@@ -853,10 +853,10 @@ void hkcdDynamicTree_DynamicStorage_operator_delete_InternalhkcdDynamicTreeStora
         router.heap().blockFree(p, 0x18);
     }
 }
-}   // namespace ns_hkcdDynamicTree_DynamicStorage_operator_delete_InternalhkcdDynamicTreeStoragesReflectio
+}   // namespace ns_hkcdDynamicTree_DynamicStorage_operator_delete_Codec32
 
 // @f4 0x141a83320
-namespace ns_hkcdDynamicTree_DynamicStorage_operator_delete_InternalhkcdDynamicTreeStoragesReflectio_2 {
+namespace ns_hkcdDynamicTree_DynamicStorage_operator_delete_CodecInt16 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 template<typename T>
@@ -895,7 +895,7 @@ protected:
     uint32_t m_refObjLocalStore;
 };
 
-void hkcdDynamicTree_DynamicStorage_operator_delete_InternalhkcdDynamicTreeStoragesReflectio_2(void* p)
+void hkcdDynamicTree_DynamicStorage_operator_delete_CodecInt16(void* p)
 {
     if (p)
     {
@@ -903,10 +903,10 @@ void hkcdDynamicTree_DynamicStorage_operator_delete_InternalhkcdDynamicTreeStora
         router.heap().blockFree(p, 0x18);
     }
 }
-}   // namespace ns_hkcdDynamicTree_DynamicStorage_operator_delete_InternalhkcdDynamicTreeStoragesReflectio_2
+}   // namespace ns_hkcdDynamicTree_DynamicStorage_operator_delete_CodecInt16
 
 // @f4 0x141a83360
-namespace ns_hkcdDynamicTree_DynamicStorage_operator_delete_InternalhkcdDynamicTreeStoragesReflectio_3 {
+namespace ns_hkcdDynamicTree_DynamicStorage_operator_delete_CodecRawUint {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 template<typename T>
@@ -945,7 +945,7 @@ protected:
     uint32_t m_refObjLocalStore;
 };
 
-void hkcdDynamicTree_DynamicStorage_operator_delete_InternalhkcdDynamicTreeStoragesReflectio_3(void* p)
+void hkcdDynamicTree_DynamicStorage_operator_delete_CodecRawUint(void* p)
 {
     if (p)
     {
@@ -953,10 +953,10 @@ void hkcdDynamicTree_DynamicStorage_operator_delete_InternalhkcdDynamicTreeStora
         router.heap().blockFree(p, 0x18);
     }
 }
-}   // namespace ns_hkcdDynamicTree_DynamicStorage_operator_delete_InternalhkcdDynamicTreeStoragesReflectio_3
+}   // namespace ns_hkcdDynamicTree_DynamicStorage_operator_delete_CodecRawUint
 
 // @f4 0x141a833a0
-namespace ns_hkcdDynamicTree_DynamicStorage_operator_delete_InternalhkcdDynamicTreeStoragesReflectio_4 {
+namespace ns_hkcdDynamicTree_DynamicStorage_operator_delete_CodecRawUlong {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 template<typename T>
@@ -995,7 +995,7 @@ protected:
     uint32_t m_refObjLocalStore;
 };
 
-void hkcdDynamicTree_DynamicStorage_operator_delete_InternalhkcdDynamicTreeStoragesReflectio_4(void* p)
+void hkcdDynamicTree_DynamicStorage_operator_delete_CodecRawUlong(void* p)
 {
     if (p)
     {
@@ -1003,7 +1003,7 @@ void hkcdDynamicTree_DynamicStorage_operator_delete_InternalhkcdDynamicTreeStora
         router.heap().blockFree(p, 0x18);
     }
 }
-}   // namespace ns_hkcdDynamicTree_DynamicStorage_operator_delete_InternalhkcdDynamicTreeStoragesReflectio_4
+}   // namespace ns_hkcdDynamicTree_DynamicStorage_operator_delete_CodecRawUlong
 
 // @f4 0x141a833e0
 namespace ns_hkcdDynamicTree_DynamicStorage16_operator_delete {
@@ -1206,7 +1206,7 @@ void hkcdDynamicTree_DynamicStoragePtr_operator_delete(void* p)
 }   // namespace ns_hkcdDynamicTree_DynamicStoragePtr_operator_delete
 
 // @f4 0x141a834e0
-namespace ns_hkcdDynamicTree_DefaultDynamicStorage_scalar_deleting_dtor_InternalhkcdDynamicTreeStoragesReflectio {
+namespace ns_hkcdDynamicTree_DefaultDynamicStorage_scalar_deleting_dtor_Codec32 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -1251,10 +1251,10 @@ hkArr* target(hkArr* self, uint32_t flags) {
     }
     return self;
 }
-}   // namespace ns_hkcdDynamicTree_DefaultDynamicStorage_scalar_deleting_dtor_InternalhkcdDynamicTreeStoragesReflectio
+}   // namespace ns_hkcdDynamicTree_DefaultDynamicStorage_scalar_deleting_dtor_Codec32
 
 // @f4 0x141a83560
-namespace ns_hkcdDynamicTree_DefaultDynamicStorage_scalar_deleting_dtor_InternalhkcdDynamicTreeStoragesReflectio_2 {
+namespace ns_hkcdDynamicTree_DefaultDynamicStorage_scalar_deleting_dtor_CodecInt16 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -1299,10 +1299,10 @@ hkArr* target(hkArr* self, uint32_t flags) {
     }
     return self;
 }
-}   // namespace ns_hkcdDynamicTree_DefaultDynamicStorage_scalar_deleting_dtor_InternalhkcdDynamicTreeStoragesReflectio_2
+}   // namespace ns_hkcdDynamicTree_DefaultDynamicStorage_scalar_deleting_dtor_CodecInt16
 
 // @f4 0x141a835e0
-namespace ns_hkcdDynamicTree_DefaultDynamicStorage_scalar_deleting_dtor_InternalhkcdDynamicTreeStoragesReflectio_3 {
+namespace ns_hkcdDynamicTree_DefaultDynamicStorage_scalar_deleting_dtor_CodecRawUint {
 struct Object;
 struct Object2;
 struct Object3;
@@ -1358,10 +1358,10 @@ Object* hkcdDynamicTree_DefaultDynamicStorage_scalar_deleting_dtor(Object* apArg
     }
     return apArg1;
 }
-}   // namespace ns_hkcdDynamicTree_DefaultDynamicStorage_scalar_deleting_dtor_InternalhkcdDynamicTreeStoragesReflectio_3
+}   // namespace ns_hkcdDynamicTree_DefaultDynamicStorage_scalar_deleting_dtor_CodecRawUint
 
 // @f4 0x141a83660
-namespace ns_hkcdDynamicTree_DefaultDynamicStorage_scalar_deleting_dtor_InternalhkcdDynamicTreeStoragesReflectio_4 {
+namespace ns_hkcdDynamicTree_DefaultDynamicStorage_scalar_deleting_dtor_CodecRawUlong {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -1406,10 +1406,10 @@ hkArr* target(hkArr* self, uint32_t flags) {
     }
     return self;
 }
-}   // namespace ns_hkcdDynamicTree_DefaultDynamicStorage_scalar_deleting_dtor_InternalhkcdDynamicTreeStoragesReflectio_4
+}   // namespace ns_hkcdDynamicTree_DefaultDynamicStorage_scalar_deleting_dtor_CodecRawUlong
 
 // @f4 0x141a836e0
-namespace ns_hkcdDynamicTree_DynamicStorage_scalar_deleting_dtor_InternalhkcdDynamicTreeStoragesReflectio {
+namespace ns_hkcdDynamicTree_DynamicStorage_scalar_deleting_dtor_Codec32 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -1454,10 +1454,10 @@ hkArr* target(hkArr* self, uint32_t flags) {
     }
     return self;
 }
-}   // namespace ns_hkcdDynamicTree_DynamicStorage_scalar_deleting_dtor_InternalhkcdDynamicTreeStoragesReflectio
+}   // namespace ns_hkcdDynamicTree_DynamicStorage_scalar_deleting_dtor_Codec32
 
 // @f4 0x141a83760
-namespace ns_hkcdDynamicTree_DynamicStorage_scalar_deleting_dtor_InternalhkcdDynamicTreeStoragesReflectio_2 {
+namespace ns_hkcdDynamicTree_DynamicStorage_scalar_deleting_dtor_CodecInt16 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -1502,10 +1502,10 @@ hkArr* target(hkArr* self, uint32_t flags) {
     }
     return self;
 }
-}   // namespace ns_hkcdDynamicTree_DynamicStorage_scalar_deleting_dtor_InternalhkcdDynamicTreeStoragesReflectio_2
+}   // namespace ns_hkcdDynamicTree_DynamicStorage_scalar_deleting_dtor_CodecInt16
 
 // @f4 0x141a837e0
-namespace ns_hkcdDynamicTree_DynamicStorage_scalar_deleting_dtor_InternalhkcdDynamicTreeStoragesReflectio_3 {
+namespace ns_hkcdDynamicTree_DynamicStorage_scalar_deleting_dtor_CodecRawUint {
 // hkcdDynamicTree::DynamicStorage<0,hkcdDynamicTree::AnisotropicMetric,hkcdDynamicTree::CodecRawUint>::`scalar deleting destructor'  // src: PC_PDB_2019 0x141a837e0
 
 // hkContainerHeapAllocator::s_alloc: the fifth vtable entry frees a block.
@@ -1568,10 +1568,10 @@ DynamicStorage* hkcdDynamicTree_DynamicStorage_scalar_deleting_dtor(DynamicStora
     }
     return self;
 }
-}   // namespace ns_hkcdDynamicTree_DynamicStorage_scalar_deleting_dtor_InternalhkcdDynamicTreeStoragesReflectio_3
+}   // namespace ns_hkcdDynamicTree_DynamicStorage_scalar_deleting_dtor_CodecRawUint
 
 // @f4 0x141a83860
-namespace ns_hkcdDynamicTree_DynamicStorage_scalar_deleting_dtor_InternalhkcdDynamicTreeStoragesReflectio_4 {
+namespace ns_hkcdDynamicTree_DynamicStorage_scalar_deleting_dtor_CodecRawUlong {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -1616,7 +1616,7 @@ hkArr* target(hkArr* self, uint32_t flags) {
     }
     return self;
 }
-}   // namespace ns_hkcdDynamicTree_DynamicStorage_scalar_deleting_dtor_InternalhkcdDynamicTreeStoragesReflectio_4
+}   // namespace ns_hkcdDynamicTree_DynamicStorage_scalar_deleting_dtor_CodecRawUlong
 
 // @f4 0x141a838e0
 namespace ns_hkcdDynamicTree_DynamicStorage16_scalar_deleting_dtor {
@@ -1830,7 +1830,7 @@ namespace ns_init_hkcdDynamicTreeDefaultDynamicStoragehkcdDynamicTreeCodec32Clas
 // checker binds only placeholders.
 
 extern unsigned char hkcdDynamicTreeDefaultDynamicStoragehkcdDynamicTreeCodec32Class[];
-extern const char string_1875[];
+extern const char str_hkcdDynamicTreeDefaultDynamicStoragehkcd[];
 extern unsigned char hkcdDynamicTreeDynamicStorage0hkcdDynamicTreeAnisotropicMetrichkcdDynamicTreeCodec32Class[];
 
 void hkClass_ctor(void* registry, const char* name, void* typeInfo, int typeSize,
@@ -1840,7 +1840,7 @@ void hkClass_ctor(void* registry, const char* name, void* typeInfo, int typeSize
 
 void init_hkcdDynamicTreeDefaultDynamicStoragehkcdDynamicTreeCodec32Class()
 {
-    hkClass_ctor(hkcdDynamicTreeDefaultDynamicStoragehkcdDynamicTreeCodec32Class, string_1875, hkcdDynamicTreeDynamicStorage0hkcdDynamicTreeAnisotropicMetrichkcdDynamicTreeCodec32Class, 0x18,
+    hkClass_ctor(hkcdDynamicTreeDefaultDynamicStoragehkcdDynamicTreeCodec32Class, str_hkcdDynamicTreeDefaultDynamicStoragehkcd, hkcdDynamicTreeDynamicStorage0hkcdDynamicTreeAnisotropicMetrichkcdDynamicTreeCodec32Class, 0x18,
                   0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 }   // namespace ns_init_hkcdDynamicTreeDefaultDynamicStoragehkcdDynamicTreeCodec32Class
@@ -1890,7 +1890,7 @@ namespace ns_init_hkcdDynamicTreeDynamicStorage0hkcdDynamicTreeAnisotropicMetric
 // checker binds only placeholders.
 
 extern unsigned char hkcdDynamicTreeDynamicStorage0hkcdDynamicTreeAnisotropicMetrichkcdDynamicTreeCodec32_typenameClass_M[];
-extern unsigned char string_1876[];
+extern unsigned char str_hkcdDynamicTreeDynamicStorage0hkcdDynami[];
 extern unsigned char hkcdDynamicTreeDynamicStorage0hkcdDynamicTreeAnisotropicMetrichkcdDynamicTreeCodec32Class[];
 extern unsigned char hkcdDynamicTreeAnisotropicMetricClass[];
 
@@ -1901,7 +1901,7 @@ void hkClass_ctor(void* registry, void* name, void* typeInfo, int typeSize,
 
 void init_hkcdDynamicTreeDynamicStorage0hkcdDynamicTreeAnisotropicMetrichkcdDynamicTreeCodec32Class()
 {
-    hkClass_ctor(hkcdDynamicTreeDynamicStorage0hkcdDynamicTreeAnisotropicMetrichkcdDynamicTreeCodec32Class, string_1876, hkcdDynamicTreeAnisotropicMetricClass, 24,
+    hkClass_ctor(hkcdDynamicTreeDynamicStorage0hkcdDynamicTreeAnisotropicMetrichkcdDynamicTreeCodec32Class, str_hkcdDynamicTreeDynamicStorage0hkcdDynami, hkcdDynamicTreeAnisotropicMetricClass, 24,
                   0, 0, 0, 0, hkcdDynamicTreeDynamicStorage0hkcdDynamicTreeAnisotropicMetrichkcdDynamicTreeCodec32_typenameClass_M, 2, 0, 0, 0, 0);
 }
 }   // namespace ns_init_hkcdDynamicTreeDynamicStorage0hkcdDynamicTreeAnisotropicMetrichkcdDynamicTreeCodec32Class
@@ -2057,13 +2057,13 @@ void hkClass_ctor(hkClass* klass, const char* className, const hkClass* parentCl
                    int numDeclaredMembers, const void* defaults, const hkCustomAttributes* attributes,
                    uint32_t flags, uint32_t version);
 
-extern hkClass hkcdDynamicTreeDynamicStoragePtrClass_2; // hkcdDynamicTreeDynamicStoragePtrClass
+extern hkClass hkcdDynamicTreeDynamicStoragePtrClass; // hkcdDynamicTreeDynamicStoragePtrClass
 extern hkClass hkcdDynamicTreeDefaultDynamicStoragehkcdDynamicTreeCodecRawUlongClass; // its parent class
 
 // src: STRING "hkcdDynamicTreeDynamicStoragePtr" (static construction of its reflection class)
 void InitHkcdDynamicTreeDynamicStoragePtrClass()
 {
-    hkClass_ctor(&hkcdDynamicTreeDynamicStoragePtrClass_2, "hkcdDynamicTreeDynamicStoragePtr", &hkcdDynamicTreeDefaultDynamicStoragehkcdDynamicTreeCodecRawUlongClass, 0x18, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    hkClass_ctor(&hkcdDynamicTreeDynamicStoragePtrClass, "hkcdDynamicTreeDynamicStoragePtr", &hkcdDynamicTreeDefaultDynamicStoragehkcdDynamicTreeCodecRawUlongClass, 0x18, 0, 0, 0, 0, 0, 0, 0, 0, 0,
                   0);
 }
 }   // namespace ns_init_hkcdDynamicTreeDynamicStoragePtrClass

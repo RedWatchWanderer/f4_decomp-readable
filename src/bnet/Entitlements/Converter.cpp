@@ -39,18 +39,18 @@ struct Conversion {
     BNetError* result;
     ErrorMessage* errors;
 };
-extern bool bnet_ConversionUtil_ConvertEnumT_operator_call_2(const Conversion*, const char*, Optional<EntitlementsType::Status,1> (*)(const char*), EntitlementsType::Status&, bool);
+extern bool bnet_ConversionUtil_ConvertEnumT_operator_call_EntitlementsType_Status_bool(const Conversion*, const char*, Optional<EntitlementsType::Status,1> (*)(const char*), EntitlementsType::Status&, bool);
 extern int bnet_ElementNode_GetNode(const ElementNode*, const char*, const ElementNode**);
 extern bool bnet_Entitlements_Converter_ConvertData(const ElementNode*, Publisher*, const char*, BNetError*, ErrorMessage*);
 extern int bnet_ElementNode_GetString(const ElementNode*, const char*, JsonSubString*);
-extern void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_33_1_1_bnet_impl_StdAllocator_char(const JsonSubString*, MappingString<40>*);
-extern void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char(const JsonSubString*, MappingString<40>*);
+extern void bnet_JsonSubString_CopyTo_33_1(const JsonSubString*, MappingString<40>*);
+extern void bnet_JsonSubString_CopyTo_40_1(const JsonSubString*, MappingString<40>*);
 extern bool bnet_ConversionUtil_ConvertIntegerT_operator_call(const Conversion*, const char*, unsigned&, bool);
-extern void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_256_0_1_bnet_impl_StdAllocator_char(const JsonSubString*, MappingString<240>*);
+extern void bnet_JsonSubString_CopyTo_256_0(const JsonSubString*, MappingString<240>*);
 extern bool bnet_Entitlements_Converter_ConvertEntitlement(const ElementNode*, Entitlement*, BNetError*, ErrorMessage*);
-extern ErrorMessage* bnet_impl_detail_FixedString_format_8(ErrorMessage*, const char*, ...);
+extern ErrorMessage* bnet_impl_detail_FixedString_format_512_0(ErrorMessage*, const char*, ...);
 static inline bool missing(ErrorMessage& errors, BNetError& result, const char* name, const char* key) {
-    bnet_impl_detail_FixedString_format_8(&errors, "%s: \"%s\" not found in JSON", name, key);
+    bnet_impl_detail_FixedString_format_512_0(&errors, "%s: \"%s\" not found in JSON", name, key);
     result = kMissingField;
     return false;
 }
@@ -62,7 +62,7 @@ bool ConvertBaseMapping(const ElementNode* node, BaseMapping& mapping, BNetError
     {
         Conversion convertEnum = {name, node, &result, &errors};
         convertID = convertEnum;
-        if (!bnet_ConversionUtil_ConvertEnumT_operator_call_2(&convertEnum, "status", bnet_EntitlementsType_StatusStringToEnum, mapping.status, false))
+        if (!bnet_ConversionUtil_ConvertEnumT_operator_call_EntitlementsType_Status_bool(&convertEnum, "status", bnet_EntitlementsType_StatusStringToEnum, mapping.status, false))
             return false;
     }
     const ElementNode* child;
@@ -77,19 +77,19 @@ bool ConvertBaseMapping(const ElementNode* node, BaseMapping& mapping, BNetError
     {
         JsonSubString value;
         if (!bnet_ElementNode_GetString(node, "creationDate", &value))
-            bnet_JsonSubString_CopyTo_bnet_impl_FixedString_33_1_1_bnet_impl_StdAllocator_char(&value, &mapping.creationDate);
+            bnet_JsonSubString_CopyTo_33_1(&value, &mapping.creationDate);
         else
             return missing(errors, result, name, "creationDate");
     }
     {
         JsonSubString value;
         if (!bnet_ElementNode_GetString(node, "modifyDate", &value))
-            bnet_JsonSubString_CopyTo_bnet_impl_FixedString_33_1_1_bnet_impl_StdAllocator_char(&value, &mapping.modifyDate);
+            bnet_JsonSubString_CopyTo_33_1(&value, &mapping.modifyDate);
     }
     {
         JsonSubString value;
         if (!bnet_ElementNode_GetString(node, "buid", &value))
-            bnet_JsonSubString_CopyTo_bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char(&value, &mapping.buid);
+            bnet_JsonSubString_CopyTo_40_1(&value, &mapping.buid);
         else
             return missing(errors, result, name, "buid");
     }
@@ -98,7 +98,7 @@ bool ConvertBaseMapping(const ElementNode* node, BaseMapping& mapping, BNetError
     {
         JsonSubString value;
         if (!bnet_ElementNode_GetString(node, "annotation", &value))
-            bnet_JsonSubString_CopyTo_bnet_impl_FixedString_256_0_1_bnet_impl_StdAllocator_char(&value, &mapping.annotation);
+            bnet_JsonSubString_CopyTo_256_0(&value, &mapping.annotation);
     }
     if (!bnet_ElementNode_GetNode(node, "entitlement", &child))
         bnet_Entitlements_Converter_ConvertEntitlement(child, &mapping.entitlement, &result, &errors);
@@ -155,12 +155,12 @@ struct StackObj30
     void* m18;
 };
 
-void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char(void*, void*);
-void bnet_impl_detail_FixedString_format_8(void*, const char*, const char*, const char*);
+void bnet_JsonSubString_CopyTo_40_1(void*, void*);
+void bnet_impl_detail_FixedString_format_512_0(void*, const char*, const char*, const char*);
 int bnet_ElementNode_GetString(void*, const char*, void*);
-void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_33_1_1_bnet_impl_StdAllocator_char(void*, void*);
+void bnet_JsonSubString_CopyTo_33_1(void*, void*);
 unsigned char bnet_Entitlements_Converter_ConvertBaseMapping(void*, void*, void*, void*);
-unsigned char bnet_ConversionUtil_ConvertBoolT_operator_call_char_bool_bool(void*, const char*, void*, int);
+unsigned char bnet_ConversionUtil_ConvertBoolT_operator_call(void*, const char*, void*, int);
 
 void bnet_Entitlements_Converter_ConvertConsumeResponse(void* apArg1, Object* apArg2, Object2* apArg3, void* apArg4, unsigned char apArg5)
 {
@@ -178,27 +178,27 @@ void bnet_Entitlements_Converter_ConvertConsumeResponse(void* apArg1, Object* ap
             tmp2.m8 = 0;
             if ((bnet_ElementNode_GetString(apArg1, "consumptionDate", &tmp2)) == 0)
             {
-                bnet_JsonSubString_CopyTo_bnet_impl_FixedString_33_1_1_bnet_impl_StdAllocator_char(&tmp2, &apArg2->m730);
+                bnet_JsonSubString_CopyTo_33_1(&tmp2, &apArg2->m730);
             }
             else
             {
-                bnet_impl_detail_FixedString_format_8(apArg4, "%s: \"%s\" not found in JSON", "ConvertConsumeResponse", "consumptionDate");
+                bnet_impl_detail_FixedString_format_512_0(apArg4, "%s: \"%s\" not found in JSON", "ConvertConsumeResponse", "consumptionDate");
                 apArg3->m0 = (void*)0x2000000000005;
                 return;
             }
         }
-        if ((bnet_ConversionUtil_ConvertBoolT_operator_call_char_bool_bool(&tmp, "consumed", &apArg2->m728, 0)) != 0)
+        if ((bnet_ConversionUtil_ConvertBoolT_operator_call(&tmp, "consumed", &apArg2->m728, 0)) != 0)
         {
             tmp2.m0 = 0;
             tmp2.m8 = 0;
             if ((bnet_ElementNode_GetString(apArg1, "consumptionSource", &tmp2)) == 0)
             {
-                bnet_JsonSubString_CopyTo_bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char(&tmp2, &apArg2->m778);
+                bnet_JsonSubString_CopyTo_40_1(&tmp2, &apArg2->m778);
                 apArg3->m0 = 0;
             }
             else
             {
-                bnet_impl_detail_FixedString_format_8(apArg4, "%s: \"%s\" not found in JSON", "ConvertConsumeResponse", "consumptionSource");
+                bnet_impl_detail_FixedString_format_512_0(apArg4, "%s: \"%s\" not found in JSON", "ConvertConsumeResponse", "consumptionSource");
                 apArg3->m0 = (void*)0x2000000000005;
             }
         }
@@ -228,22 +228,22 @@ struct ConvertContext {
 
 typedef void (*ConvertCallback)();
 
-extern const char string_3119[];
-extern const char string_1715[];
-extern const char string_681[];
-extern const char string_2967[];
+extern const char str_ConvertData[];
+extern const char str_status[];
+extern const char str_name[];
+extern const char str_s_s_not_found_in_JSON[];
 extern "C" char bnet_EntitlementsType_StatusStringToEnum_address;
 
-extern "C" bool bnet_ConversionUtil_ConvertEnumT_operator_call_2(ConvertPair* context, const char* key, ConvertCallback callback, InputData* input, bool flag);
+extern "C" bool bnet_ConversionUtil_ConvertEnumT_operator_call_EntitlementsType_Status_bool(ConvertPair* context, const char* key, ConvertCallback callback, InputData* input, bool flag);
 extern "C" bool bnet_ConversionUtil_ConvertIntegerT_operator_call(ConvertPair* context, void* value, InputData* input, int flag);
 extern "C" int bnet_ElementNode_GetString(void* object, const char* key, ConvertPair* context);
-extern "C" void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_50_1_0_bnet_impl_StdAllocator_char(ConvertPair* context, InputData* input);
-extern "C" void bnet_impl_detail_FixedString_format_8(void* reporter, const char* format, const char* first, const char* second);
+extern "C" void bnet_JsonSubString_CopyTo_50_0(ConvertPair* context, InputData* input);
+extern "C" void bnet_impl_detail_FixedString_format_512_0(void* reporter, const char* format, const char* first, const char* second);
 
 bool bnet_Entitlements_Converter_ConvertData(void* object, InputData* input, void* value, uint64_t* result, void* reporter)
 {
     ConvertContext context;
-    const char* convertData = string_3119;
+    const char* convertData = str_ConvertData;
 
     context.second.unk00 = (uint64_t)convertData;
     context.first.unk00 = (uint64_t)convertData;
@@ -254,19 +254,19 @@ bool bnet_Entitlements_Converter_ConvertData(void* object, InputData* input, voi
     context.second.unk18 = reporter;
     context.first.unk18 = reporter;
 
-    if (!bnet_ConversionUtil_ConvertEnumT_operator_call_2(&context.first, string_1715, (ConvertCallback)&bnet_EntitlementsType_StatusStringToEnum_address, input, false))
+    if (!bnet_ConversionUtil_ConvertEnumT_operator_call_EntitlementsType_Status_bool(&context.first, str_status, (ConvertCallback)&bnet_EntitlementsType_StatusStringToEnum_address, input, false))
         return false;
 
     if (!bnet_ConversionUtil_ConvertIntegerT_operator_call(&context.second, value, (InputData *)(&input->unk04), 0))
         return false;
 
     memset(&context.first, 0, 16);
-    if (bnet_ElementNode_GetString(object, string_681, &context.first) == 0) {
-        bnet_JsonSubString_CopyTo_bnet_impl_FixedString_50_1_0_bnet_impl_StdAllocator_char(&context.first, (InputData *)(&input->unk08));
+    if (bnet_ElementNode_GetString(object, str_name, &context.first) == 0) {
+        bnet_JsonSubString_CopyTo_50_0(&context.first, (InputData *)(&input->unk08));
         return true;
     }
 
-    bnet_impl_detail_FixedString_format_8(reporter, string_2967, convertData, string_681);
+    bnet_impl_detail_FixedString_format_512_0(reporter, str_s_s_not_found_in_JSON, convertData, str_name);
     *result = 0x2000000000005ull;
     return false;
 }
@@ -355,29 +355,29 @@ struct EntitlementConversion
     uint64_t* error;
     ConversionLogger* logger;
 
-    bool bnet_ConversionUtil_ConvertEnumT_operator_call_2(const char* key, void (*converter)(), uint32_t& status, bool required) const;
-    bool bnet_ConversionUtil_ConvertBoolT_operator_call_char_bool_bool(const char* key, bool* value, bool required) const;
-    bool bnet_ConversionUtil_ConvertArrayT_operator_call_4(const char* key, void (*converter)(), EntitlementPlatformIDs* ids, bool required) const;
+    bool bnet_ConversionUtil_ConvertEnumT_operator_call_EntitlementsType_Status_bool(const char* key, void (*converter)(), uint32_t& status, bool required) const;
+    bool bnet_ConversionUtil_ConvertBoolT_operator_call(const char* key, bool* value, bool required) const;
+    bool bnet_ConversionUtil_ConvertArrayT_operator_call_int_8(const char* key, void (*converter)(), EntitlementPlatformIDs* ids, bool required) const;
 };
 
 void bnet_EntitlementsType_StatusStringToEnum();
 void bnet_Entitlements_ConvertPlatformId();
 
-void bnet_impl_detail_FixedString_format_8(ConversionLogger* logger, const char* format, const char* functionName, const char* key);
+void bnet_impl_detail_FixedString_format_512_0(ConversionLogger* logger, const char* format, const char* functionName, const char* key);
 bool bnet_Entitlements_Converter_ConvertData(const JsonNode* json, EntitlementText<64>* id, const char* key, uint64_t* error,
                    ConversionLogger* logger);
 int bnet_ElementNode_GetNode(const JsonNode* json, const char* key, const JsonNode** child);
 int bnet_ElementNode_GetString(const JsonNode* json, const char* key, JsonText* text);
-void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_200_1_1_bnet_impl_StdAllocator_char(const JsonText* text, EntitlementText<200>* description);
-void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_80_1_1_bnet_impl_StdAllocator_char(const JsonText* text, EntitlementText<80>* id);
-void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_256_0_1_bnet_impl_StdAllocator_char(const JsonText* text, EntitlementText<240>* id);
+void bnet_JsonSubString_CopyTo_200_1(const JsonText* text, EntitlementText<200>* description);
+void bnet_JsonSubString_CopyTo_80_1(const JsonText* text, EntitlementText<80>* id);
+void bnet_JsonSubString_CopyTo_256_0(const JsonText* text, EntitlementText<240>* id);
 void bnet_Entitlements_ParsePlatformsOld_8(const JsonText* text, EntitlementPlatforms* platforms);
 
 // src: Reasoned name from the diagnostic and error assignment.
 static inline void ReportMissingEntitlementField(ConversionLogger* logger, const char* functionName,
                                                   const char* key, uint64_t* error)
 {
-    bnet_impl_detail_FixedString_format_8(logger, "%s: \"%s\" not found in JSON", functionName, key);
+    bnet_impl_detail_FixedString_format_512_0(logger, "%s: \"%s\" not found in JSON", functionName, key);
     *error = 0x2000000000005ULL;
 }
 
@@ -443,7 +443,7 @@ void bnet_Entitlements_Converter_ConvertEntitlement(const JsonNode* json, Entitl
     field.text.data = nullptr;
     field.text.length = success;
     if (bnet_ElementNode_GetString(json, "description", &field.text) == 0) {
-        bnet_JsonSubString_CopyTo_bnet_impl_FixedString_200_1_1_bnet_impl_StdAllocator_char(&field.text, &result->description);
+        bnet_JsonSubString_CopyTo_200_1(&field.text, &result->description);
     } else {
         ReportMissingEntitlementField(logger, functionName, "description", error);
         return;
@@ -452,23 +452,23 @@ void bnet_Entitlements_Converter_ConvertEntitlement(const JsonNode* json, Entitl
     field.text.data = nullptr;
     field.text.length = success;
     if (bnet_ElementNode_GetString(json, "businessID", &field.text) == 0)
-        bnet_JsonSubString_CopyTo_bnet_impl_FixedString_80_1_1_bnet_impl_StdAllocator_char(&field.text, &result->businessID);
+        bnet_JsonSubString_CopyTo_80_1(&field.text, &result->businessID);
 
     field.text.data = nullptr;
     field.text.length = success;
     if (bnet_ElementNode_GetString(json, "inGameID", &field.text) == 0)
-        bnet_JsonSubString_CopyTo_bnet_impl_FixedString_256_0_1_bnet_impl_StdAllocator_char(&field.text, &result->inGameID);
+        bnet_JsonSubString_CopyTo_256_0(&field.text, &result->inGameID);
 
-    if (!statusConversion.bnet_ConversionUtil_ConvertEnumT_operator_call_2("consolidatedStatus", &bnet_EntitlementsType_StatusStringToEnum, result->consolidatedStatus, false))
+    if (!statusConversion.bnet_ConversionUtil_ConvertEnumT_operator_call_EntitlementsType_Status_bool("consolidatedStatus", &bnet_EntitlementsType_StatusStringToEnum, result->consolidatedStatus, false))
         return;
-    if (!boolConversion.bnet_ConversionUtil_ConvertBoolT_operator_call_char_bool_bool("stackable", &result->stackable, false))
+    if (!boolConversion.bnet_ConversionUtil_ConvertBoolT_operator_call("stackable", &result->stackable, false))
         return;
-    if (!boolConversion.bnet_ConversionUtil_ConvertBoolT_operator_call_char_bool_bool("consumable", &result->consumable, false))
+    if (!boolConversion.bnet_ConversionUtil_ConvertBoolT_operator_call("consumable", &result->consumable, false))
         return;
-    if (!boolConversion.bnet_ConversionUtil_ConvertBoolT_operator_call_char_bool_bool("expired", &result->expired, false))
+    if (!boolConversion.bnet_ConversionUtil_ConvertBoolT_operator_call("expired", &result->expired, false))
         return;
 
-    platformIDConversion.bnet_ConversionUtil_ConvertArrayT_operator_call_4("platformIDs", &bnet_Entitlements_ConvertPlatformId, &result->platformIDs, true);
+    platformIDConversion.bnet_ConversionUtil_ConvertArrayT_operator_call_int_8("platformIDs", &bnet_Entitlements_ConvertPlatformId, &result->platformIDs, true);
 
     field.text.data = nullptr;
     field.text.length = success;
@@ -495,10 +495,10 @@ void bnet_Entitlements_Converter_ConvertFranchise(void* object, void* data, void
 // @f4 0x1426cbdd0
 namespace ns_bnet_Entitlements_Converter_ConvertMapping {
 uint64_t bnet_Entitlements_Converter_ConvertBaseMapping();
-uint64_t bnet_ConversionUtil_ConvertInteger64T_operator_call_char_int64_bool(uint64_t, uint64_t, uint64_t, uint32_t);
+uint64_t bnet_ConversionUtil_ConvertInteger64T_operator_call_bool(uint64_t, uint64_t, uint64_t, uint32_t);
 
-extern unsigned char string_3104[];
-extern unsigned char string_3116[];
+extern unsigned char str_ConvertItem[];
+extern unsigned char str_quantity[];
 
 uint64_t bnet_Entitlements_Converter_ConvertMapping(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
@@ -512,24 +512,24 @@ uint64_t bnet_Entitlements_Converter_ConvertMapping(uint64_t arg1, uint64_t arg2
     localState1.value2 = arg1;
     localState1.value3 = arg3;
     localState1.value4 = arg4;
-    localState1.value1 = reinterpret_cast<uintptr_t>(string_3104);
+    localState1.value1 = reinterpret_cast<uintptr_t>(str_ConvertItem);
     const uint64_t callResult1 = bnet_Entitlements_Converter_ConvertBaseMapping();
     if (static_cast<uint8_t>(callResult1) == 0) {
         return callResult1;
     }
-    const uint64_t callResult2 = bnet_ConversionUtil_ConvertInteger64T_operator_call_char_int64_bool(reinterpret_cast<uintptr_t>(&localState1), reinterpret_cast<uintptr_t>(string_3116), arg2 + 0x728, 0);
+    const uint64_t callResult2 = bnet_ConversionUtil_ConvertInteger64T_operator_call_bool(reinterpret_cast<uintptr_t>(&localState1), reinterpret_cast<uintptr_t>(str_quantity), arg2 + 0x728, 0);
     return callResult2;
 }
 }   // namespace ns_bnet_Entitlements_Converter_ConvertMapping
 
 // @f4 0x1426cbe70
 namespace ns_bnet_Entitlements_Converter_ConvertProduct {
-extern char string_3102[];
+extern char str_productID[];
 void bnet_Entitlements_Converter_ConvertData(unsigned __int64, unsigned __int64, void*, unsigned __int64, unsigned __int64);
 
 void bnet_Entitlements_Converter_ConvertProduct(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
 {
-	bnet_Entitlements_Converter_ConvertData(auiArg0, auiArg1, string_3102, auiArg2, auiArg3);
+	bnet_Entitlements_Converter_ConvertData(auiArg0, auiArg1, str_productID, auiArg2, auiArg3);
 }
 }   // namespace ns_bnet_Entitlements_Converter_ConvertProduct
 

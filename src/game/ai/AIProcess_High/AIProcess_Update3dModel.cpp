@@ -24,15 +24,15 @@ public:
     void QueueActorUpdateModel(::Actor &, unsigned short);
 };
 
-extern uint8_t * BSTSingletonSDMBase_pinstanceS_14;
-extern int64_t appMain_2;
+extern uint8_t * BSTSingletonSDMBase_pinstanceS_ModelLoader;
+extern int64_t appMain;
 extern uint8_t * TaskQueueInterface_pInstance;
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 // src: PC_PDB_2019 0x140e3c9c0
@@ -53,8 +53,8 @@ void AIProcess::Update3dModel(::Actor * apActor, bool abQueueUpdate)
             return;
         }
     }
-    v2 = ((::ModelLoader *)(BSTSingletonSDMBase_pinstanceS_14))->IsReferenceQueued((::TESObjectREFR const *)((uint8_t *)a1));
-    if ((v2) && (*(char *)(appMain_2 + 0x1d0) == '\0')) {
+    v2 = ((::ModelLoader *)(BSTSingletonSDMBase_pinstanceS_ModelLoader))->IsReferenceQueued((::TESObjectREFR const *)((uint8_t *)a1));
+    if ((v2) && (*(char *)(appMain + 0x1d0) == '\0')) {
         return;
     }
     MemoryContextScope ctx0(0x65);

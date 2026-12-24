@@ -661,8 +661,8 @@ struct png_struct_def
 
 PNG_EXTERN void png_info_destroy PNGARG((png_structp png_ptr,
     png_infop info_ptr));
-// png_zfree (src: libpng 1.5.13 pngpriv.h), declared and called through its placeholder png_zfree_2: the shared symbol map calls this address gmtime
-PNG_EXTERN void png_zfree_2 PNGARG((voidpf png_ptr, voidpf ptr));
+// png_zfree (src: libpng 1.5.13 pngpriv.h), declared and called through its placeholder png_zfree: the shared symbol map calls this address gmtime
+PNG_EXTERN void png_zfree PNGARG((voidpf png_ptr, voidpf ptr));
 PNG_EXTERN void png_destroy_gamma_table(png_structp png_ptr);
 
 // src: libpng 1.5.13 pngdebug.h
@@ -709,7 +709,7 @@ png_read_destroy(png_structp png_ptr, png_infop info_ptr,
 #endif
 
    if (png_ptr->free_me & PNG_FREE_PLTE)
-      png_zfree_2(png_ptr, png_ptr->palette);
+      png_zfree(png_ptr, png_ptr->palette);
    png_ptr->free_me &= ~PNG_FREE_PLTE;
 
 #if defined(PNG_tRNS_SUPPORTED) || defined(PNG_READ_EXPAND_SUPPORTED) || defined(PNG_READ_BACKGROUND_SUPPORTED)

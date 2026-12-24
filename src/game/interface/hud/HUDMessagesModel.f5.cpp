@@ -116,7 +116,7 @@ public:
   void UpdateHUDModel();
 };
 struct UI;
-extern UI *BSTSingletonSDMBase_pinstanceS_26;
+extern UI *BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern const BSFixedString &InterfaceStrings_QConsole();
 extern bool UI_GetMenuOpen_BSFixedString(UI *, const BSFixedString &);
 extern float appTimer_fRealTimeDelta;
@@ -133,7 +133,7 @@ void HUDMessagesModel::UpdateHUDModel() {
   }
   if (hasQuest || featured || !MessagesHUDModes.bCanBeVisible)
     return;
-  UI *ui = BSTSingletonSDMBase_pinstanceS_26;
+  UI *ui = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
   if (UI_GetMenuOpen_BSFixedString(ui, InterfaceStrings_QConsole()))
     return;
   {

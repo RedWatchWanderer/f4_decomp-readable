@@ -506,7 +506,7 @@ namespace ns_hkcdStaticTree_DefaultTreeStorage6_scalar_deleting_dtor {
 // src: RTTI
 class Allocator;
 
-class Allocator_141a60380 {
+class LocalAllocator {
 public:
     virtual void unk00();
     virtual void unk08();
@@ -553,7 +553,7 @@ TripleBuffer* hkcdStaticTree_DefaultTreeStorage6_scalar_deleting_dtor(TripleBuff
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 6;
-        Allocator_141a60380* allocator = reinterpret_cast<Allocator_141a60380*>(reinterpret_cast<uint32_t*>(&hkContainerHeapAllocator_s_alloc));
+        LocalAllocator* allocator = reinterpret_cast<LocalAllocator*>(reinterpret_cast<uint32_t*>(&hkContainerHeapAllocator_s_alloc));
         allocator->unk20(buffer->data, bytes);
     }
     buffer->data = 0;
@@ -606,7 +606,7 @@ template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hkcdStaticTree_CodecRaw_clearAndDeallocate
 
 // @f4 0x141a60470
-namespace ns_hkArray_clearAndDeallocate_InternalhkcdStaticTreeReflection {
+namespace ns_hkArray_clearAndDeallocate_CodecRaw {
 // src: PC_PDB_2019 0x140060630 (twin 0x141a60470)
 
 struct hkMemoryAllocator {
@@ -641,4 +641,4 @@ struct hkArray {
 };
 
 template struct hkArray<Elem>;
-}   // namespace ns_hkArray_clearAndDeallocate_InternalhkcdStaticTreeReflection
+}   // namespace ns_hkArray_clearAndDeallocate_CodecRaw

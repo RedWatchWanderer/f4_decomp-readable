@@ -14,7 +14,7 @@ typedef uint64_t (*StoredCallback2)(uint64_t, uint64_t, uint64_t);
 typedef uint64_t (*StoredCallback3)(uint64_t, uint64_t, uint64_t);
 typedef uint64_t (*StoredCallback4)(uint64_t, uint64_t, uint64_t);
 void NiObject_LoadBinary();
-uint64_t NiMalloc_u_int64(uint64_t);
+uint64_t NiMalloc_uint64(uint64_t);
 
 void NiBSplineData_LoadBinary(int64_t argument1,int64_t argument2)
 
@@ -28,7 +28,7 @@ void NiBSplineData_LoadBinary(int64_t argument1,int64_t argument2)
   value2 = (*reinterpret_cast<const StoredCallback1*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(argument1 + 0x20), (uint64_t)(4));
   value1[1] = value1[1] + value2;
   if (*(uint32_t *)(argument1 + 0x20) != 0) {
-    value3 = NiMalloc_u_int64((uint64_t)((uint64_t)*(uint32_t *)(argument1 + 0x20) << 2));
+    value3 = NiMalloc_uint64((uint64_t)((uint64_t)*(uint32_t *)(argument1 + 0x20) << 2));
     *(uint64_t *)(argument1 + 0x10) = value3;
     value1 = *(int64_t **)(argument2 + 0x398);
     value2 = (*reinterpret_cast<const StoredCallback2*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(value3), (uint64_t)((uint64_t)*(uint32_t *)(argument1 + 0x20) << 2));
@@ -38,7 +38,7 @@ void NiBSplineData_LoadBinary(int64_t argument1,int64_t argument2)
   value2 = (*reinterpret_cast<const StoredCallback3*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(argument1 + 0x24), (uint64_t)(4));
   value1[1] = value1[1] + value2;
   if (*(uint32_t *)(argument1 + 0x24) != 0) {
-    value3 = NiMalloc_u_int64((uint64_t)((uint64_t)*(uint32_t *)(argument1 + 0x24) * 2));
+    value3 = NiMalloc_uint64((uint64_t)((uint64_t)*(uint32_t *)(argument1 + 0x24) * 2));
     *(uint64_t *)(argument1 + 0x18) = value3;
     value1 = *(int64_t **)(argument2 + 0x398);
     value2 = (*reinterpret_cast<const StoredCallback4*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(value3), (uint64_t)((uint64_t)*(uint32_t *)(argument1 + 0x24) * 2));
@@ -194,7 +194,7 @@ Object* NiBSplineData_ctor(Object* apThis)
 namespace ns_NiBSplineData_dtor {
 extern "C" void* NiBSplineData_vftable;
 extern "C" void* NiRefObject_vftable;
-extern "C" void NiFree_void(void* ptr);
+extern "C" void NiFree_NiMemoryDefines(void* ptr);
 extern "C" volatile long NiRefObject_ms_uiObjects;
 
 struct NiBSplineData {
@@ -207,8 +207,8 @@ struct NiBSplineData {
 extern "C" void NiBSplineData_dtor(NiBSplineData* self)
 {
     self->vtable = &NiBSplineData_vftable;
-    NiFree_void(self->ptr10);
-    NiFree_void(self->ptr18);
+    NiFree_NiMemoryDefines(self->ptr10);
+    NiFree_NiMemoryDefines(self->ptr18);
     self->vtable = &NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
 }
@@ -216,8 +216,8 @@ extern "C" void NiBSplineData_dtor(NiBSplineData* self)
 
 // @f4 0x141c355b0
 namespace ns_NiBSplineData_InsertControlPoints {
-extern "C" void* NiMalloc_u_int64(uint64_t size);
-extern "C" void NiFree_void(void* ptr);
+extern "C" void* NiMalloc_uint64(uint64_t size);
+extern "C" void NiFree_NiMemoryDefines(void* ptr);
 extern "C" int (__stdcall* imp_memcpy_s)(void* dest, uint64_t destSize, const void* src, uint64_t count);
 
 struct Cls {
@@ -230,7 +230,7 @@ struct Cls {
 extern "C" uint32_t NiBSplineData_InsertControlPoints(Cls* self, const void* src, uint32_t a, uint32_t b)
 {
     uint32_t newCount = a * b + self->count;
-    void* buf = NiMalloc_u_int64(static_cast<uint64_t>(newCount) * 4);
+    void* buf = NiMalloc_uint64(static_cast<uint64_t>(newCount) * 4);
     uint32_t oldCount = self->count;
     void* oldData = self->data;
     uint32_t newBytes = newCount * 4;
@@ -243,7 +243,7 @@ extern "C" uint32_t NiBSplineData_InsertControlPoints(Cls* self, const void* src
     imp_memcpy_s(rsi, remain, src, remain);
     void* old = self->data;
     self->count = newCount;
-    NiFree_void(old);
+    NiFree_NiMemoryDefines(old);
     uint32_t result = static_cast<uint32_t>((rsi - static_cast<uint8_t*>(r14)) >> 2);
     self->data = r14;
     return result;
@@ -261,8 +261,8 @@ struct ConvertedBlock
 	void* extra;
 };
 
-void* NiMalloc_u_int64(size_t size);
-void NiFree_void(void* memory);
+void* NiMalloc_uint64(size_t size);
+void NiFree_NiMemoryDefines(void* memory);
 ConvertedBlock NiCompUtility_CompressFloatArray(const void* source, unsigned int count);
 
 // Owner of a growable buffer of 16-bit values.
@@ -281,7 +281,7 @@ struct ShortBufferOwner
 unsigned int ShortBufferOwner::NiBSplineData_InsertAndCompactControlPoints(const void* source, unsigned int rows, unsigned int columns, float* widthOut, float* heightOut)
 {
 	unsigned int newCount = count + rows * columns;
-	unsigned short* newBuffer = (unsigned short*)NiMalloc_u_int64((size_t)newCount * sizeof(unsigned short));
+	unsigned short* newBuffer = (unsigned short*)NiMalloc_uint64((size_t)newCount * sizeof(unsigned short));
 	ConvertedBlock block = NiCompUtility_CompressFloatArray(source, rows * columns);
 	*heightOut = block.height;
 	*widthOut = block.width;
@@ -292,9 +292,9 @@ unsigned int ShortBufferOwner::NiBSplineData_InsertAndCompactControlPoints(const
 	memcpy_s(appended, newBytes - oldBytes, block.data, newBytes - oldBytes);
 	unsigned short* oldBuffer = buffer;
 	count = newCount;
-	NiFree_void(oldBuffer);
+	NiFree_NiMemoryDefines(oldBuffer);
 	buffer = newBuffer;
-	NiFree_void(block.data);
+	NiFree_NiMemoryDefines(block.data);
 	return (unsigned int)(appended - newBuffer);
 }
 }   // namespace ns_NiBSplineData_InsertAndCompactControlPoints
@@ -626,7 +626,7 @@ void CreateNS_NiBSplineData_Create(void)
 }   // namespace ns_CreateNS_NiBSplineData_Create
 
 // @f4 0x141c35c60
-namespace ns_NiStreamLoadBinary_short_NiStream_short_u_int {
+namespace ns_NiStreamLoadBinary_short_uint {
 // A Gamebryo byte stream.  src: RTTI
 class NiBinaryStream {
 public:
@@ -709,10 +709,10 @@ void NiStreamLoadBinary<short>(NiStream& stream, short* values, uint32_t count)
 {
     NiBinaryStreamLoad(*stream.input, values, count);
 }
-}   // namespace ns_NiStreamLoadBinary_short_NiStream_short_u_int
+}   // namespace ns_NiStreamLoadBinary_short_uint
 
 // @f4 0x141c35c90
-namespace ns_NiStreamSaveBinary_short_NiStream_short_u_int {
+namespace ns_NiStreamSaveBinary_short_uint {
 // A Gamebryo byte stream.  src: RTTI
 class NiBinaryStream {
 public:
@@ -795,7 +795,7 @@ void NiStreamSaveBinary<short>(NiStream& stream, short* values, uint32_t count)
 {
     NiBinaryStreamSave(*stream.output, values, count);
 }
-}   // namespace ns_NiStreamSaveBinary_short_NiStream_short_u_int
+}   // namespace ns_NiStreamSaveBinary_short_uint
 
 // @f4 0x141c35cc0
 namespace ns_NiBSplineData_scalar_deleting_dtor {
@@ -804,7 +804,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern long NiRefObject_ms_uiObjects;
 
-void NiFree_void(void* buffer) throw();
+void NiFree_NiMemoryDefines(void* buffer) throw();
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
@@ -824,8 +824,8 @@ class NiBSplineData : public NiRefObject
 public:
     virtual __forceinline ~NiBSplineData() throw()
     {
-        NiFree_void(controlPoints);
-        NiFree_void(compactControlPoints);
+        NiFree_NiMemoryDefines(controlPoints);
+        NiFree_NiMemoryDefines(compactControlPoints);
     }
 
     NiBSplineData* NiBSplineData_scalar_deleting_dtor(uint32_t flags);

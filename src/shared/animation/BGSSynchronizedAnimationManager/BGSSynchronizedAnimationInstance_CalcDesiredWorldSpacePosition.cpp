@@ -173,7 +173,7 @@ public:
     unsigned int uiDisableCounter;
     bool bUseGlobalTimeMultiplierTarget;
 };
-extern BSTimer appTimer_2; // appTimer
+extern BSTimer appTimer; // appTimer
 
 class bhkNPCollisionObject;
 
@@ -396,7 +396,7 @@ void BGSSynchronizedAnimationInstance::CalcDesiredWorldSpacePosition()
                     if (pLeadController && pController && !pLeadController->GetSupportBody() && !pController->GetSupportBody())
                     {
                         const hkVector4f& gravity = spleadRef->pParentCell->GetbhkWorld()->GetGravity();
-                        fZDelta += gravity.getComponent(2).getReal() * fHk2BSScaleSC_BGSSynchronizedAnimationManager * 0.5f * appTimer_2.QDeltaSeconds() * appTimer_2.QDeltaSeconds();
+                        fZDelta += gravity.getComponent(2).getReal() * fHk2BSScaleSC_BGSSynchronizedAnimationManager * 0.5f * appTimer.QDeltaSeconds() * appTimer.QDeltaSeconds();
                     }
                 }
             }

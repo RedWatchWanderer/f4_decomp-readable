@@ -232,7 +232,7 @@ public:
 
 // The closure of the lambda in this function (lambda_930cba5d84e5ab0d55e2fed36d85771f); its body is the game's
 // function at 0x14274d110.
-struct lambda_930cba5d84e5ab0d55e2fed36d85771f_lambda_930cba5d_operator_call
+struct lambda_930cba5d84e5ab0d55e2fed36d85771f_BSScriptInternalVirtualMachine_lambda_930cba5d_operator_call
 {
     BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>* parAttachedObj;
     BSFixedString* pstypeName;
@@ -277,7 +277,7 @@ namespace BSScript
                 BSFixedString stypeName(asObjectTypeName);
                 BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount> pconstObj;
                 BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> pconstObjType;
-                lambda_930cba5d84e5ab0d55e2fed36d85771f_lambda_930cba5d_operator_call kFunctor = { &arAttachedObj, &stypeName,
+                lambda_930cba5d84e5ab0d55e2fed36d85771f_BSScriptInternalVirtualMachine_lambda_930cba5d_operator_call kFunctor = { &arAttachedObj, &stypeName,
                                                                                    &abMatchExactType, &pconstObj,
                                                                                    &pconstObjType };
                 attachedList.ForEach(kFunctor);

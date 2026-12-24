@@ -1,43 +1,14 @@
 // Functions of bnet/detail/FixedString in the original source (src: PDB 1.10.155).
+#define _VARIADIC_MAX 10
 #include "f4_common.h"
-#include <windows.h>
-#include <intrin.h>
-#include <atomic>
-#include <vector>
-#include <new>
-#include <utility>
-#include <memory>
-#include <type_traits>
-#include <stdint.h>
-#include <winhttp.h>
-#include <assert.h>
+#include <algorithm>
+#include <stdarg.h>
 #include <string.h>
-#include <stddef.h>
-#include <thr/xtimec.h>
-#include <random>
-#include <stdexcept>
-#include <stdlib.h>
-#include <stdio.h>
 
-// @f4 0x1425f0a70
-namespace ns_bnet_impl_detail_FixedString_ctor_5 {
-void bnet_impl_detail_FixedString_Append_BSBethesdaPlatform_3(void*, void*, void*);
-
-void* bnet_impl_detail_FixedString_ctor(void* apArg1, void* apArg2)
-{
-    *(uintptr_t*)((uint8_t*)apArg1 + 8) = 0;
-    *(uint8_t*)((uint8_t*)apArg1 + 0x10) = 0;
-    void* r8 = *(void**)((uint8_t*)apArg2 + 8);
-    void* rdx = (uint8_t*)apArg2 + 0x10;
-    bnet_impl_detail_FixedString_Append_BSBethesdaPlatform_3(apArg1, rdx, r8);
-    return apArg1;
-}
-}   // namespace ns_bnet_impl_detail_FixedString_ctor_5
-
-// @f4 0x1425f0aa0
-namespace ns_bnet_impl_detail_FixedString_ctor_6 {
-struct bnet_impl_detail_FixedString_ctor_2;
-void bnet_impl_detail_FixedString_Append_6(bnet_impl_detail_FixedString_ctor_2* apThis);
+// @f4 0x1425a70d0
+namespace ns_bnet_impl_detail_FixedString_ctor_40_0_uint64 {
+struct bnet_impl_detail_FixedString_ctor_uint64;
+void bnet_impl_detail_FixedString_Append_40_0(bnet_impl_detail_FixedString_ctor_uint64* apThis);
 
 struct Ptr
 {
@@ -45,315 +16,313 @@ struct Ptr
 	Ptr() : p(0) {}
 };
 
-struct bnet_impl_detail_FixedString_ctor_2
+struct bnet_impl_detail_FixedString_ctor_uint64
 {
 	char pad00[8];
 	Ptr kData;
 	bool bFlag;
-	bnet_impl_detail_FixedString_ctor_2();
+	bnet_impl_detail_FixedString_ctor_uint64();
 };
 
-bnet_impl_detail_FixedString_ctor_2::bnet_impl_detail_FixedString_ctor_2() :
+bnet_impl_detail_FixedString_ctor_uint64::bnet_impl_detail_FixedString_ctor_uint64() :
 	bFlag(false)
 {
-	bnet_impl_detail_FixedString_Append_6(this);
+	bnet_impl_detail_FixedString_Append_40_0(this);
 }
-}   // namespace ns_bnet_impl_detail_FixedString_ctor_6
+}   // namespace ns_bnet_impl_detail_FixedString_ctor_40_0_uint64
 
-// @f4 0x1425f0ad0
-namespace ns_bnet_impl_detail_FixedString_ctor_7 {
-struct bnet_impl_detail_FixedString_ctor_3;
-void bnet_impl_detail_FixedString_Append_7(bnet_impl_detail_FixedString_ctor_3* apThis);
+// @f4 0x1425a71c0
+#pragma push_macro("_VARIADIC_MAX")
+namespace ns_bnet_impl_detail_FixedString_Append_40_0 {
+#define _VARIADIC_MAX 10
 
-struct Ptr
-{
-	void* p;
-	Ptr() : p(0) {}
-};
+// src: REASONED 0x1425a71c0
+//
+// FixedString::Append appends a bounded C string to a 40-byte fixed string: the copy is
+// clamped to the space left before the terminating NUL, and a null source is reported
+// through the fixed-string warning channel instead (the diagnostics string in the image
+// names the message this function logs).
 
-struct bnet_impl_detail_FixedString_ctor_3
-{
-	char pad00[8];
-	Ptr kData;
-	bool bFlag;
-	bnet_impl_detail_FixedString_ctor_3();
-};
+extern void* bnet_Logger_s_logFct;
+extern int bnet_Logger_s_minSeverity;
+extern int bnet_Logger_s_maxDetail;
+extern const char str_FixedString_Warning_s_Add_BNET_FIXED_STR[];
 
-bnet_impl_detail_FixedString_ctor_3::bnet_impl_detail_FixedString_ctor_3() :
-	bFlag(false)
-{
-	bnet_impl_detail_FixedString_Append_7(this);
-}
-}   // namespace ns_bnet_impl_detail_FixedString_ctor_7
+void bnet_Logger_Log_bnet_BdkMemoryLogT(int aeSeverity, const char* apFormat, const char* apMessage);
 
-// @f4 0x1425f1d60
-namespace ns_bnet_impl_detail_FixedString_dtor_8 {
-extern "C" __declspec(dllimport) void __stdcall bnet_impl_detail_ToValue_ctor_helper(void*);
-
-struct Object
-{
-    void* field1;
-    void* field2;
-    void* field3;
-};
-
-void bnet_impl_detail_FixedString_dtor_8(Object* apArg1)
-{
-    void* ptr = apArg1->field1;
-    if (ptr) {
-        bnet_impl_detail_ToValue_ctor_helper(ptr);
-        apArg1->field1 = nullptr;
-        apArg1->field2 = nullptr;
-        apArg1->field3 = nullptr;
-    }
-}
-}   // namespace ns_bnet_impl_detail_FixedString_dtor_8
-
-// @f4 0x1425f1d90
-namespace ns_bnet_impl_detail_FixedString_dtor_9 {
-extern "C" __declspec(dllimport) void __stdcall bnet_impl_detail_ToValue_ctor_helper(void*);
-
-struct Object
-{
-    void* field1;
-    void* field2;
-    void* field3;
-};
-
-void bnet_impl_detail_FixedString_dtor_9(Object* apArg1)
-{
-    void* ptr = apArg1->field1;
-    if (ptr) {
-        bnet_impl_detail_ToValue_ctor_helper(ptr);
-        apArg1->field1 = nullptr;
-        apArg1->field2 = nullptr;
-        apArg1->field3 = nullptr;
-    }
-}
-}   // namespace ns_bnet_impl_detail_FixedString_dtor_9
-
-// @f4 0x1425f4aa0
-namespace ns_bnet_impl_detail_FixedString_IsUsingDynamicBuffer_2 {
-// Always false (a trivial override).
-bool bnet_impl_detail_FixedString_IsUsingDynamicBuffer_2()
-{
-    return false;
-}
-}   // namespace ns_bnet_impl_detail_FixedString_IsUsingDynamicBuffer_2
-
-// @f4 0x142620160
-namespace ns_bnet_impl_detail_FixedString_IsOverflowEnabled_4 {
-// Always true (a trivial override).
-bool bnet_impl_detail_FixedString_IsOverflowEnabled_4()
-{
-    return true;
-}
-}   // namespace ns_bnet_impl_detail_FixedString_IsOverflowEnabled_4
-
-// @f4 0x142620b30
-namespace ns_bnet_impl_detail_FixedString_resize_5 {
-extern "C" void* memcpy(void* dst, const void* src, size_t n);
-extern "C" void* memset(void* dst, int value, size_t n);
-
-namespace bnet { namespace _impl { template <class T> class StdAllocator {}; } }
-
-namespace std {
-template <class T, class Allocator>
-class vector
+class LocalFixedString
 {
 public:
-    void resize(size_t newSize);
-    size_t capacity() const { return end - first; }
+	char pad_0000[8];
+	size_t m_uiLength;       // 0x08
+	char m_szBuffer[0x28];   // 0x10
 
-    T* first;           // 0x00
-    T* last;            // 0x08
-    T* end;             // 0x10
+	void Append(const char* apData, size_t aSize);
 };
+
+void LocalFixedString::Append(const char* apData, size_t aSize)
+{
+	if (apData)
+	{
+		if (aSize == 0)
+			return;
+
+		size_t uiAvailable = 0x27 - m_uiLength;
+		size_t uiCount = std::min(uiAvailable, aSize);
+		memcpy(m_szBuffer + m_uiLength, apData, uiCount);
+		m_uiLength += uiCount;
+		m_szBuffer[m_uiLength] = 0;
+		return;
+	}
+
+	if (aSize != 0 && bnet_Logger_s_logFct != 0 && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0)
+		return bnet_Logger_Log_bnet_BdkMemoryLogT(4, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Appending FixedString with nullptr");
 }
+}   // namespace ns_bnet_impl_detail_FixedString_Append_40_0
+#pragma pop_macro("_VARIADIC_MAX")
 
-// A byte string that keeps its first 0xff characters in an inline buffer until it outgrows it.
-class SmallString
-{
-public:
-    void bnet_impl_detail_FixedString_resize_5(size_t length);
-
-    std::vector<char, bnet::_impl::StdAllocator<char> > heap;   // 0x00
-    size_t length;                                              // 0x18
-    char buffer[0x100];                                         // 0x20
+// @f4 0x1425a7780
+namespace ns_bnet_impl_detail_FixedString_c_str_40_0 {
+// A block whose second pointer slot sits at offset 0x10.
+struct OwnedBlockB {
+    void* unk00;
+    void* unk08;
+    void* unk10;
 };
 
-void SmallString::bnet_impl_detail_FixedString_resize_5(size_t newLength)
+// Returns the address of the block's pointer slot at 0x10.
+void** bnet_impl_detail_FixedString_c_str_40_0(OwnedBlockB* self)
 {
-    if (heap.capacity())
-    {
-        heap.resize(newLength + 1);
-        length = newLength;
-        return;
-    }
-    if (newLength > 0xff)
-    {
-        heap.resize(newLength + 1);
-        memcpy(heap.first, buffer, length + 1);
-        length = newLength;
-        return;
-    }
-    if (newLength > length)
-    {
-        memset(buffer + length, 0, newLength - length + 1);
-        length = newLength;
-        return;
-    }
-    buffer[newLength] = 0;
-    length = newLength;
+    return &self->unk10;
 }
-}   // namespace ns_bnet_impl_detail_FixedString_resize_5
+}   // namespace ns_bnet_impl_detail_FixedString_c_str_40_0
 
-// @f4 0x1426439f0
-namespace ns_bnet_impl_detail_FixedString_ctor_33 {
-// bnet-style fixed string (same shape as bnet::_impl::_detail::FixedString, PC_PDB_2019 0x1425dc310):
-// std::vector<char> storage + length + inline buffer. Neutral stand-in name: this instantiation's
-// Append (bnet_impl_detail_FixedString_Append_41) is not in the symbol map, so the buffer size is unknown.
-class FixedString_1426439f0
-{
-public:
-    FixedString_1426439f0(const FixedString_1426439f0& that);
+// @f4 0x1425a7790
+namespace ns_bnet_impl_detail_FixedString_c_str_100_0 {
+// src: reasoned name: accessor returning the address of the member at offset 0x10.
 
-private:
-    void bnet_impl_detail_FixedString_Append_41(const char* ptr, size_t len);     // Append
-    const char* c_str() const { return m_data.capacity() ? &m_data[0] : m_buffer; }
-    size_t length() const { return m_length; }
-
-    std::vector<char> m_data;       // 0x00
-    size_t m_length;                // 0x18
-    char m_buffer[1];               // 0x20
+struct Accessor {
+    void* m_vftable;  // 0x00
+    void* m_field08;  // 0x08
+    void* m_state;  // 0x10
 };
 
-FixedString_1426439f0::FixedString_1426439f0(const FixedString_1426439f0& that) : m_length(0)
-{
-    m_buffer[0] = 0;
-    m_data.clear();
-    bnet_impl_detail_FixedString_Append_41(that.c_str(), that.length());
+void** bnet_impl_detail_FixedString_c_str_100_0(Accessor* self) {
+    return &self->m_state;
 }
-}   // namespace ns_bnet_impl_detail_FixedString_ctor_33
+}   // namespace ns_bnet_impl_detail_FixedString_c_str_100_0
 
-// @f4 0x142643a70
-namespace ns_bnet_impl_detail_FixedString_ctor_34 {
-void std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_operator_assign(void* dst, void* src);
-void bnet_impl_detail_FixedString_Append_42(void* self, const wchar_t* str, size_t len);
+// @f4 0x1425a77a0
+namespace ns_bnet_impl_detail_FixedString_c_str_wchar_t_40 {
+// src: reasoned name: accessor returning the address of the member at offset 0x10.
 
-namespace bnet {
-
-struct WCharVec {
-    wchar_t* first;
-    wchar_t* last;
-    wchar_t* end;
-
-    WCharVec() : first(0), last(0), end(0) {}
-    ~WCharVec();
-    void clear() { last = first; }
-    size_t capacity() const { return end - first; }
+struct Accessor {
+    void* m_vftable;  // 0x00
+    void* m_field08;  // 0x08
+    void* m_state;  // 0x10
 };
 
-struct FixedStringW128 {
-    WCharVec vec;
+void** bnet_impl_detail_FixedString_c_str_wchar_t_40(Accessor* self) {
+    return &self->m_state;
+}
+}   // namespace ns_bnet_impl_detail_FixedString_c_str_wchar_t_40
+
+// @f4 0x1425a77b0
+namespace ns_bnet_impl_detail_FixedString_c_str_wchar_t_100 {
+// bnet_impl_detail_FixedString_c_str_wchar_t_100: returns address of the sub-object at offset 0x10.
+// src: reasoned name from the field-address-return shape.
+struct Self {
+    void* f00;
+    void* f08;
+    char  value10;
+};
+
+void* bnet_impl_detail_FixedString_c_str_wchar_t_100(Self* self) {
+    return &self->value10;
+}
+}   // namespace ns_bnet_impl_detail_FixedString_c_str_wchar_t_100
+
+// @f4 0x1425a77c0
+namespace ns_bnet_impl_detail_FixedString_capacity_40_0 {
+int bnet_impl_detail_FixedString_capacity_char_40(void* self) { return 39; }
+}   // namespace ns_bnet_impl_detail_FixedString_capacity_40_0
+
+// @f4 0x1425a77d0
+namespace ns_bnet_impl_detail_FixedString_capacity_100_0 {
+// Returns a fixed constant.
+int bnet_impl_detail_FixedString_capacity_char_100()
+{
+    return 0x63;
+}
+}   // namespace ns_bnet_impl_detail_FixedString_capacity_100_0
+
+// @f4 0x1425a77e0
+namespace ns_bnet_impl_detail_FixedString_capacity_wchar_t_40 {
+int bnet_impl_detail_FixedString_capacity_wchar_t_40(void* self) { return 39; }
+}   // namespace ns_bnet_impl_detail_FixedString_capacity_wchar_t_40
+
+// @f4 0x1425a77f0
+namespace ns_bnet_impl_detail_FixedString_capacity_wchar_t_100 {
+int bnet_impl_detail_FixedString_capacity_wchar_t_100()
+{
+    return 99;
+}
+}   // namespace ns_bnet_impl_detail_FixedString_capacity_wchar_t_100
+
+// @f4 0x1425a7880
+namespace ns_bnet_impl_detail_FixedString_data_100_0 {
+struct C {
+    long long unk00;
+    long long unk08;
+    char unk10;
+};
+
+void* bnet_impl_detail_FixedString_data_100_0(C* self)
+{
+    return &self->unk10;
+}
+}   // namespace ns_bnet_impl_detail_FixedString_data_100_0
+
+// @f4 0x1425a7890
+namespace ns_bnet_impl_detail_FixedString_data_wchar_t_40 {
+// A block whose third pointer slot sits at offset 0x10.
+struct OwnedBlockD {
+    void* unk00;
+    void* unk08;
+    void* unk10;
+};
+
+// Returns the address of the block's pointer slot at 0x10.
+void** bnet_impl_detail_FixedString_data_wchar_t_40(OwnedBlockD* self)
+{
+    return &self->unk10;
+}
+}   // namespace ns_bnet_impl_detail_FixedString_data_wchar_t_40
+
+// @f4 0x1425a78a0
+namespace ns_bnet_impl_detail_FixedString_data_wchar_t_100 {
+// A block whose third pointer slot sits at offset 0x10.
+struct OwnedBlockE {
+    void* unk00;
+    void* unk08;
+    void* unk10;
+};
+
+// Returns the address of the block's pointer slot at 0x10.
+void** bnet_impl_detail_FixedString_data_wchar_t_100(OwnedBlockE* self)
+{
+    return &self->unk10;
+}
+}   // namespace ns_bnet_impl_detail_FixedString_data_wchar_t_100
+
+// @f4 0x1425a7930
+namespace ns_bnet_impl_detail_FixedString_format_100_0 {
+void bnet_impl_detail_FixedString_vFormat_100_0(void* apThis, const char* apFormat, va_list aArgs);
+
+void* bnet_impl_detail_FixedString_format_100_0(void* apThis, const char* apFormat, ...)
+{
+	va_list kArgs;
+	va_start(kArgs, apFormat);
+	bnet_impl_detail_FixedString_vFormat_100_0(apThis, apFormat, kArgs);
+	return apThis;
+}
+}   // namespace ns_bnet_impl_detail_FixedString_format_100_0
+
+// @f4 0x1425a7960
+namespace ns_bnet_impl_detail_FixedString_format_wchar_t_100 {
+void bnet_impl_detail_FixedString_vFormat_wchar_t_100(void* apThis, const char* apFormat, va_list aArgs);
+
+void* bnet_impl_detail_FixedString_format_wchar_t_100(void* apThis, const char* apFormat, ...)
+{
+	va_list kArgs;
+	va_start(kArgs, apFormat);
+	bnet_impl_detail_FixedString_vFormat_wchar_t_100(apThis, apFormat, kArgs);
+	return apThis;
+}
+}   // namespace ns_bnet_impl_detail_FixedString_format_wchar_t_100
+
+// @f4 0x1425a7a00
+namespace ns_bnet_impl_detail_FixedString_resize_40_0 {
+// A wide string with a fixed inline buffer of 39 characters plus the terminator.
+struct FixedWideString {
+    void* pHeap;
     size_t length;
-    wchar_t buffer[128];
-
-    FixedStringW128(FixedStringW128&& other);
+    wchar_t buffer[40];
 };
 
-FixedStringW128::FixedStringW128(FixedStringW128&& other)
-    : vec(), length(0) {
-    buffer[0] = 0;
-    vec.clear();
-    if (other.vec.capacity() > 0) {
-        std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_operator_assign(this, &other);
-        length = other.length;
+// Sets the length, clamped to the buffer: growing clears the new characters, shrinking terminates early.
+void bnet_impl_detail_FixedString_resize_40_0(FixedWideString* self, size_t newLength)
+{
+    const size_t clamped = std::min(newLength, size_t(39));
+    if (clamped > 39) {
+        memcpy(0, self->buffer, self->length + 1);
+    } else if (clamped > self->length) {
+        memset(&self->buffer[self->length], 0, clamped - self->length + 1);
     } else {
-        bnet_impl_detail_FixedString_Append_42(this, other.buffer, other.length);
+        self->buffer[clamped] = 0;
     }
-    other.length = 0;
-    other.buffer[0] = 0;
-    other.vec.clear();
+    self->length = clamped;
 }
+}   // namespace ns_bnet_impl_detail_FixedString_resize_40_0
 
-}
-}   // namespace ns_bnet_impl_detail_FixedString_ctor_34
+// @f4 0x1425a7b50
+namespace ns_bnet_impl_detail_FixedString_vFormat_100_0 {
+int bnet_impl_StringUtil_vsnprintf(void* object, int count, void* source, void* extra);
 
-// @f4 0x142643b00
-namespace ns_bnet_impl_detail_FixedString_ctor_35 {
-// bnet-style fixed wide string (same shape as bnet::_impl::_detail::FixedString, PC_PDB_2019 0x1425dc310,
-// instantiated for wchar_t): std::vector<wchar_t> storage + length + inline buffer. Neutral stand-in
-// name: this instantiation's Append (bnet_impl_detail_FixedString_Append_42) is not in the symbol map, so the buffer size is unknown.
-class FixedWString_142643b00
+struct Result
 {
-public:
-    FixedWString_142643b00(const FixedWString_142643b00& that);
-
-private:
-    void bnet_impl_detail_FixedString_Append_42(const wchar_t* ptr, size_t len);     // Append
-    const wchar_t* c_str() const { return m_data.capacity() > 0 ? &m_data[0] : m_buffer; }
-    size_t length() const { return m_length; }
-
-    std::vector<wchar_t> m_data;    // 0x00
-    size_t m_length;                // 0x18
-    wchar_t m_buffer[1];            // 0x20
+    uint8_t unknown000[8];
+    uint64_t value;
+    uint8_t unknown010;
 };
 
-FixedWString_142643b00::FixedWString_142643b00(const FixedWString_142643b00& that) : m_length(0)
+int bnet_impl_detail_FixedString_vFormat_100_0(Result* result, void* source, void* extra)
 {
-    m_buffer[0] = 0;
-    m_data.clear();
-    bnet_impl_detail_FixedString_Append_42(that.c_str(), that.length());
+    int status = bnet_impl_StringUtil_vsnprintf(0, 0, source, extra);
+    if (status < 0)
+    {
+        return status;
+    }
+
+    int index = bnet_impl_StringUtil_vsnprintf(&result->unknown010, 0x64, source, extra);
+    if (index < 0 || (uint64_t)index > 0x63)
+    {
+        result->value = 0x63;
+        return -1;
+    }
+
+    result->value = index;
+    return index;
 }
-}   // namespace ns_bnet_impl_detail_FixedString_ctor_35
+}   // namespace ns_bnet_impl_detail_FixedString_vFormat_100_0
 
-// @f4 0x14267ff70
-namespace ns_bnet_impl_detail_FixedString_resize_9 {
-// Heap storage used once the text outgrows the inline buffer.
-struct ByteVector
+// @f4 0x1425a7bd0
+namespace ns_bnet_impl_detail_FixedString_vFormat_wchar_t_100 {
+int bnet_impl_StringUtil_vsnwprintf(void* object, int count, void* source, void* extra);
+
+struct Result
 {
-    char* first;
-    char* last;
-    char* end;
-
-    size_t Capacity() const { return end - first; }
-    void std_vector_char_bnet_impl_StdAllocator_char_resize(size_t count);
+    uint8_t unknown000[8];
+    uint64_t value;
+    uint8_t unknown010;
 };
 
-// Text buffer with 1500 inline bytes and a heap fallback.
-struct InlineTextBuffer
+int bnet_impl_detail_FixedString_vFormat_wchar_t_100(Result* result, void* source, void* extra)
 {
-    ByteVector heap;
-    size_t length;
-    char local[1500];
+    int status = bnet_impl_StringUtil_vsnwprintf(0, 0, source, extra);
+    if (status < 0)
+    {
+        return status;
+    }
 
-    void bnet_impl_detail_FixedString_resize_9(size_t newLength);
-};
+    int index = bnet_impl_StringUtil_vsnwprintf(&result->unknown010, 0x64, source, extra);
+    if (index < 0 || (uint64_t)index > 0x63)
+    {
+        result->value = 0x63;
+        return -1;
+    }
 
-// Sets the text length, zero-filling new bytes and moving to the heap when the inline buffer is too small.
-void InlineTextBuffer::bnet_impl_detail_FixedString_resize_9(size_t newLength)
-{
-    if (heap.Capacity() != 0)
-    {
-        heap.std_vector_char_bnet_impl_StdAllocator_char_resize(newLength + 1);
-        length = newLength;
-    }
-    else if (newLength > sizeof(local) - 1)
-    {
-        heap.std_vector_char_bnet_impl_StdAllocator_char_resize(newLength + 1);
-        memcpy(heap.first, local, length + 1);
-        length = newLength;
-    }
-    else if (newLength > length)
-    {
-        memset(local + length, 0, newLength - length + 1);
-        length = newLength;
-    }
-    else
-    {
-        local[newLength] = 0;
-        length = newLength;
-    }
+    result->value = index;
+    return index;
 }
-}   // namespace ns_bnet_impl_detail_FixedString_resize_9
+}   // namespace ns_bnet_impl_detail_FixedString_vFormat_wchar_t_100

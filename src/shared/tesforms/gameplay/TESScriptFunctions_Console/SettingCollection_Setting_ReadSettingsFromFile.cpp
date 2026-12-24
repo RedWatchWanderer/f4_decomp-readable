@@ -4,8 +4,8 @@
 // Saves the thread's allocation tag while loading settings.
 struct SettingsTagScope {
     int saved;
-    SettingsTagScope() : saved(etMemContextS_2) { etMemContextS_2 = 99; }
-    ~SettingsTagScope() { etMemContextS_2 = saved; }
+    SettingsTagScope() : saved(etMemContextS) { etMemContextS = 99; }
+    ~SettingsTagScope() { etMemContextS = saved; }
 };
 
 // src: PC_PDB_2019 0x140550400

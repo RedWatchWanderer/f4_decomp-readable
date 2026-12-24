@@ -48,9 +48,9 @@ extern SettingT<GameSettingCollection> fAutoAimMaxDegreesMelee;
 extern NiPointer<PlayerCharacter> pPlayer;
 
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
-extern void* BSTSingletonSDMBase_pinstanceS_6;
+extern void* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern unsigned int BGSEquipIndex_DEFAULT;
-extern VATS* BSTSingletonSDMBase_pinstanceS_57;
+extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;
 static const float DEG_180_PlayerCharacter_Combat = acosf(-1.0f);
 static const float DEG_360_PlayerCharacter_Combat = DEG_180_PlayerCharacter_Combat * 2.0f;
 static const float DEG_1_PlayerCharacter_Combat = DEG_180_PlayerCharacter_Combat / 180.0f;
@@ -521,7 +521,7 @@ struct PlayerCamera {
     uint8_t pad000[0x28];
     BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount> spCurrentState;
     bool GetIsIn3rdPerson() const { return spCurrentState ? spCurrentState->eStateID >= 8 : false; }
-    static PlayerCamera* QInstance() { return static_cast<PlayerCamera*>(BSTSingletonSDMBase_pinstanceS_6); }
+    static PlayerCamera* QInstance() { return static_cast<PlayerCamera*>(BSTSingletonSDMBase_pinstanceS_PlayerCamera); }
 };
 
 
@@ -560,9 +560,9 @@ void PlayerCharacter::ApplyAutoAimActor(Projectile* apProjectile, NiAVObject* ap
     BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spvatsTargetRef(static_cast<const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >&>(hNull));
 
     BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount> spcurrentVATSAction;
-    BSTSingletonSDMBase_pinstanceS_57->GetCurrentAction(spcurrentVATSAction);
+    BSTSingletonSDMBase_pinstanceS_VATS->GetCurrentAction(spcurrentVATSAction);
 
-    if (BSTSingletonSDMBase_pinstanceS_57->eMode == 1 && spcurrentVATSAction && spcurrentVATSAction->hTarget.iBits != BSUntypedPointerHandle_21_5_hNull) {
+    if (BSTSingletonSDMBase_pinstanceS_VATS->eMode == 1 && spcurrentVATSAction && spcurrentVATSAction->hTarget.iBits != BSUntypedPointerHandle_21_5_hNull) {
         spvatsTargetRef = spcurrentVATSAction->hTarget;
     }
 

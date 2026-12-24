@@ -30,19 +30,19 @@ enum MEM_CONTEXT : int
     kCamera = 0x3b
 };
 
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 class AutoMemContext
 {
 public:
-    explicit AutoMemContext(MEM_CONTEXT context) : previousContext(etMemContextS_2)
+    explicit AutoMemContext(MEM_CONTEXT context) : previousContext(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
 
     ~AutoMemContext()
     {
-        etMemContextS_2 = previousContext;
+        etMemContextS = previousContext;
     }
 
 private:
@@ -119,7 +119,7 @@ NiObject* BSLODMultiIndexTriShape::CreateClone(NiCloningProcess& kCloning)
 namespace ns_BSLODMultiIndexTriShape_OnVisible {
 // src: PC_PDB_2019 0x1428dd480
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 class NiCullingProcess {
     char data[288];
@@ -160,8 +160,8 @@ void BSLODMultiIndexTriShape::OnVisible(NiCullingProcess& kCuller)
     // Allocate under a short-lived memory context while this shape is tested.
     struct Guard {
         uint32_t saved;
-        Guard() : saved(etMemContextS_2) { etMemContextS_2 = 0x3f; }
-        ~Guard() { etMemContextS_2 = saved; }
+        Guard() : saved(etMemContextS) { etMemContextS = 0x3f; }
+        ~Guard() { etMemContextS = saved; }
     } guard;
 
     LodInfo* info = mesh->info;

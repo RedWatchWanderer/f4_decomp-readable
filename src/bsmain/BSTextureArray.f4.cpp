@@ -1,14 +1,15 @@
 // Functions of bsmain/BSTextureArray in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "BSFixedString.h"
 #include <intrin.h>
 #include "BSTArray.h"
-#include "BSSpinLock.h"
 #include <new>
+#include "BSSpinLock.h"
 #include <stdint.h>
 #include "BSReadWriteLock.h"
-#include "BSScrapArray.h"
 
 // @f4 0x141ce6100
 namespace ns_BSTextureArray_StaticTexture_ctor {
@@ -161,10 +162,10 @@ public:
 };
 } // namespace BSGraphics
 extern BSGraphics::Renderer BSGraphics_gRenderer;
-extern void BSFixedString_ctor_void(BSFixedString *);
+extern void BSFixedString_ctor(BSFixedString *);
 extern void BSFixedString_dtor(BSFixedString *);
 struct TextureName : BSFixedString {
-  TextureName() { BSFixedString_ctor_void(this); }
+  TextureName() { BSFixedString_ctor(this); }
   ~TextureName() { BSFixedString_dtor(this); }
 };
 class NiTexture {
@@ -378,10 +379,10 @@ public:
 };
 } // namespace BSGraphics
 extern BSGraphics::Renderer BSGraphics_gRenderer;
-extern void BSFixedString_ctor_void(BSFixedString *);
+extern void BSFixedString_ctor(BSFixedString *);
 extern void BSFixedString_dtor(BSFixedString *);
 struct TextureName : BSFixedString {
-  TextureName() { BSFixedString_ctor_void(this); }
+  TextureName() { BSFixedString_ctor(this); }
   ~TextureName() { BSFixedString_dtor(this); }
 };
 class NiTexture {
@@ -498,8 +499,354 @@ bool BSTextureArray::StaticTexture::LoadSliceFromDesc(LoadDesc &arToLoad) {
 }
 }   // namespace ns_BSTextureArray_StaticTexture_LoadSliceFromDesc
 
+// @f4 0x141ce7580
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BSTArray_AppendTo_BSResource {
+// src: PC_PDB_2019 0x141ce7580
+#define BSTARRAY_SPECIAL_MEMBERS
+
+namespace BSResource {
+struct ID {
+    uint32_t uiFile;
+    uint32_t uiExt;
+    uint32_t uiDir;
+};
+}
+
+template <class T>
+class BSTArrayConstIterator {
+public:
+    __forceinline BSTArrayConstIterator(const T* apElement) : pElement(apElement) {}
+    __forceinline bool operator!=(const BSTArrayConstIterator& arOther) const { return pElement != arOther.pElement; }
+    __forceinline BSTArrayConstIterator& operator++()
+    {
+        ++pElement;
+        return *this;
+    }
+    __forceinline const T& operator*() const { return *pElement; }
+
+    const T* pElement;
+};
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    template <class U, class A>
+    bool AppendTo(BSTArray<U, A>& arDestArray) const;
+
+    __forceinline bool Reserve(unsigned int auiCount)
+    {
+        if (this->capacity < auiCount)
+            return SetAllocSize(BSTArrayAllocatorFunctor<Allocator>(this), this->capacity, auiCount, sizeof(T));
+        return true;
+    }
+
+    __forceinline unsigned int Grow()
+    {
+        BSTArrayAllocatorFunctor<Allocator> kFunctor(this);
+        return AddUninitialized(kFunctor, this->capacity, sizeof(T));
+    }
+
+    __forceinline void Add(const T& arValue)
+    {
+        unsigned int uiIndex = Grow();
+        if (uiIndex != 0xffffffff)
+            new (static_cast<T*>(this->Allocator::data) + uiIndex) T(arValue);
+    }
+
+    __forceinline const T* begin() const
+    {
+        if (!size)
+            return 0;
+        return static_cast<const T*>(this->Allocator::data);
+    }
+    __forceinline const T* end() const
+    {
+        if (!size)
+            return 0;
+        return static_cast<const T*>(this->Allocator::data) + size;
+    }
+};
+
+template <class T, class Allocator>
+template <class U, class A>
+bool BSTArray<T, Allocator>::AppendTo(BSTArray<U, A>& arDestArray) const
+{
+    bool bResult = false;
+    if (arDestArray.Reserve(size + arDestArray.size)) {
+        bResult = true;
+        for (BSTArrayConstIterator<T> it = begin(), itEnd = end(); it != itEnd; ++it)
+            arDestArray.Add(*it);
+    }
+    return bResult;
+}
+
+template bool BSTArray<BSResource::ID, BSTArrayHeapAllocator>::AppendTo<BSResource::ID, BSTArrayHeapAllocator>(
+    BSTArray<BSResource::ID, BSTArrayHeapAllocator>&) const;
+}   // namespace ns_BSTArray_AppendTo_BSResource
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
+// @f4 0x141ce81c0
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BSTextureArray_MasterTextureDB_ctor {
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+
+// src: PC_PDB_2019 0x141ce81c0 (function name)
+// src: PDB 1.10.155 (namespace, class, struct, member, method and template argument names, the layouts of the
+// stand-in types; untouched ranges are gaps named by their offset)
+
+namespace BSTextureArray
+{
+    class MasterTextureDB;
+    class MasterTexture;
+    class PagerType;
+}
+
+// src: PDB 1.10.155 (the singleton instance pointer of MasterTextureDB)
+extern BSTextureArray::MasterTextureDB* BSTSingletonSDMBase_pinstanceS_BSTextureArray;
+
+template <class T>
+class NiPointer;
+
+namespace BSTextureArray
+{
+    struct Info
+    {
+        unsigned int uiWidth;    // 00
+        unsigned int uiHeight;   // 04
+        unsigned int uiFormat;   // 08
+        unsigned int uiUserKey;  // 0c
+    };
+
+    class MasterTexture
+    {
+    public:
+        unsigned char unknown000[0x188];
+        MasterTexture* pNext;     // 188
+        unsigned char unknown190[0x18];
+    };
+}
+
+template <class T, class TAllocator>
+class BSTArray : protected TAllocator, public BSTArrayBase
+{
+public:
+    BSTArray() {}
+    ~BSTArray() {}
+};
+
+template <class T0, class T1>
+struct BSTSDMTraits
+{
+    unsigned char unknown000[0x1];
+};
+
+template <class T0>
+struct BSTSingletonSDMOpStaticBuffer
+{
+    BSTSingletonSDMOpStaticBuffer(const BSTSingletonSDMOpStaticBuffer<T0>&);
+    BSTSingletonSDMOpStaticBuffer() {}
+    ~BSTSingletonSDMOpStaticBuffer();
+    const BSTSingletonSDMOpStaticBuffer<T0>& operator=(const BSTSingletonSDMOpStaticBuffer<T0>&);
+
+    unsigned char unknown000[0x1];
+};
+
+template <class T0>
+struct BSTSingletonSDMBase : public T0, private BSTSingletonSDMOpStaticBuffer<BSTextureArray::MasterTextureDB>
+{
+    BSTSingletonSDMBase(const BSTSingletonSDMBase<T0>&);
+    BSTSingletonSDMBase() { BSTSingletonSDMBase_pinstanceS_BSTextureArray = reinterpret_cast<BSTextureArray::MasterTextureDB*>(this); }
+    ~BSTSingletonSDMBase();
+    const BSTSingletonSDMBase<T0>& operator=(const BSTSingletonSDMBase<T0>&);
+
+    unsigned char unknown000[0x1];
+};
+
+template <class T0, template <class> class T1>
+struct BSTSingletonSDM : public BSTSingletonSDMBase<BSTSDMTraits<T0, T1<T0> > >
+{
+    BSTSingletonSDM() {}
+    BSTSingletonSDM(const BSTSingletonSDM<T0, T1>&);
+    ~BSTSingletonSDM();
+
+    unsigned char unknown000[0x1];
+};
+
+namespace BSBTreeFile
+{
+    class MemoryPager
+    {
+    protected:
+        MemoryPager(unsigned int auiPageCount, unsigned int auiPageSize);
+        ~MemoryPager();
+
+    public:
+        bool AcquireRoot(void*& apPage, unsigned __int64& auiPageIndex, unsigned int& auiCount);
+
+        unsigned int uiPageSize;  // 00
+    };
+
+    template <class TKey, int PageSizeC>
+    struct PageBasics
+    {
+        struct InteriorNode
+        {
+            TKey KeyA[84];                      // 000
+            unsigned __int64 uiPageIndexA[85];  // 540
+        };
+
+        static unsigned int* QFlagsAddr(void* apPage) { return reinterpret_cast<unsigned int*>(static_cast<char*>(apPage) + PageSizeC - 4); }
+        static const unsigned int* QFlagsAddr(const void* apPage) { return reinterpret_cast<const unsigned int*>(static_cast<const char*>(apPage) + PageSizeC - 4); }
+
+        static unsigned int QActiveCount(const InteriorNode* apNode) { return *QFlagsAddr(apNode); }
+        static void SetActiveCount(InteriorNode* apNode, unsigned int auiCount) { *QFlagsAddr(apNode) = auiCount; }
+    };
+
+    template <class TEntry, class TKey, int PageSizeC>
+    struct PGFSEDL : public PageBasics<TKey, PageSizeC>
+    {
+        struct LeafNode
+        {
+            TEntry EntryA[84];  // 000
+        };
+
+        static unsigned int QActiveCount(const LeafNode* apNode) { return *PageBasics<TKey, PageSizeC>::QFlagsAddr(apNode) & 0x7fffffff; }
+        static void SetActiveCount(LeafNode* apNode, unsigned int auiCount) { *PageBasics<TKey, PageSizeC>::QFlagsAddr(apNode) = auiCount | 0x80000000; }
+
+        typedef TEntry EntryType;
+        typedef TKey KeyType;
+    };
+
+    template <class TPager, class TPolicy, int DepthC>
+    class BPTree : public TPolicy
+    {
+    public:
+        class PagePtr
+        {
+        public:
+            PagePtr() : pV(0) {}
+            PagePtr(void* apPage) : pV(apPage) {}
+            PagePtr(const PagePtr& arOther) : pV(arOther.pV) {}
+            ~PagePtr() {}
+
+            operator void*() const { return pV; }
+            operator const void*() const { return pV; }
+            operator bool() const { return pV != 0; }
+            bool operator!() const { return pV == 0; }
+            bool operator==(const void* apOther) const { return pV == apOther; }
+            bool operator!=(const void* apOther) const { return pV != apOther; }
+            bool operator==(const PagePtr& arOther) const { return pV == arOther.pV; }
+            bool operator!=(const PagePtr& arOther) const { return pV != arOther.pV; }
+            PagePtr& operator=(void* apPage) { pV = apPage; return *this; }
+            PagePtr& operator=(const PagePtr& arOther) { pV = arOther.pV; return *this; }
+
+            void* pV;  // 00
+        };
+
+        struct Cursor
+        {
+            struct PageEntry
+            {
+                PageEntry() : pPage(0), uiPageIndex(0) {}
+                PageEntry(const PageEntry& arOther) : pPage(arOther.pPage), uiPageIndex(arOther.uiPageIndex) {}
+                ~PageEntry() {}
+
+                PagePtr pPage;               // 00
+                unsigned __int64 uiPageIndex;  // 08
+            };
+
+            Cursor() : uiDepth(0)
+            {
+                memset(uiPosA, 0, sizeof(uiPosA));
+            }
+            ~Cursor() {}
+
+            PageEntry PageA[DepthC];    // 000
+            unsigned int uiPosA[DepthC];  // 070
+            unsigned int uiDepth;         // 08c
+        };
+
+        BPTree(TPager* apPager) : pFPol(apPager), pRoot(nullptr), uiRootPageIndex(0), uiActive(0), uiDepth(0)
+        {
+            void* pPage = nullptr;
+            unsigned int uiCount = 0;
+            bool bAcquired = pFPol->AcquireRoot(pPage, uiRootPageIndex, uiCount);
+            pRoot = pPage;
+            if (uiCount != 0)
+                *TPolicy::QFlagsAddr(pPage) = 0x80000000;
+            uiDepth += bAcquired;
+        }
+        ~BPTree();
+
+        bool CursorGoto(Cursor& arCursor, const typename TPolicy::KeyType& arKey) const;
+        bool CursorGetAt(const Cursor& arCursor, typename TPolicy::EntryType& arEntry) const;
+        bool CursorRemoveAt(Cursor& arCursor, typename TPolicy::EntryType& arEntry);
+
+        TPager* pFPol;                // 00
+        PagePtr pRoot;                // 08
+        unsigned __int64 uiRootPageIndex;  // 10
+        unsigned int uiActive;        // 18
+        unsigned int uiDepth;         // 1c
+    };
+}
+
+namespace BSTextureArray
+{
+    class PagerType : public BSBTreeFile::MemoryPager
+    {
+    public:
+        PagerType() : MemoryPager(0, 2048) {}
+        ~PagerType();
+    };
+
+    class MasterTextureDB : public BSTSingletonSDM<MasterTextureDB, BSTSingletonSDMOpStaticBuffer>
+    {
+    public:
+        struct Entry
+        {
+            Entry() { pValue = nullptr; memset(&Key, 0, sizeof(Key)); }
+
+            const Entry& operator=(const Entry& arOther)
+            {
+                Key = arOther.Key;
+                pValue = arOther.pValue;
+                return *this;
+            }
+
+            Info Key;               // 00
+            MasterTexture* pValue;  // 10
+        };
+
+        MasterTextureDB();
+        ~MasterTextureDB();
+
+        BSBTreeFile::BPTree<PagerType, BSBTreeFile::PGFSEDL<Entry, Info, 2048>, 7>::Cursor Cursor;                                  // 008
+        Entry LocalEntry;                                                                                                            // 098
+        PagerType Pg;                                                                                                                // 0b0
+        BSBTreeFile::BPTree<PagerType, BSBTreeFile::PGFSEDL<Entry, Info, 2048>, 7> Tr;                                              // 0b8
+        BSTArray<NiPointer<MasterTexture>, BSTArrayHeapAllocator> PermanentMasterA;                                                  // 0d8
+        BSTArray<MasterTexture*, BSTArrayHeapAllocator> PendingMappingsA;                                                          // 0f0
+        BSSpinLock Lock;                                                                                                             // 108
+        unsigned int uiTotalTextures;                                                                                                // 110
+    };
+}
+
+BSTextureArray::MasterTextureDB::MasterTextureDB() : Tr(&Pg)
+{
+    Lock.owningThread = 0;
+    Lock.lockCount = 0;
+    Lock;
+    uiTotalTextures = 0;
+}
+}   // namespace ns_BSTextureArray_MasterTextureDB_ctor
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
 // @f4 0x141ce8fe0
-namespace ns_BSTextureArray_MasterTexture_AddDataFromTexture_BSResource_ID {
+namespace ns_BSTextureArray_MasterTexture_AddDataFromTexture {
 void BSReadWriteLock_LockForWrite(void* object);
 void BSReadWriteLock_UnlockWrite(void* object);
 int BSTextureArray_MasterTexture_AddDataFromTexture_lambda_465e89f1(void* self, void* key, void* keyCopy);
@@ -535,7 +882,7 @@ struct Owner
     void* lock;
 };
 
-int BSTextureArray_MasterTexture_AddDataFromTexture_BSResource_ID(Owner* self, uint32_t* key)
+int BSTextureArray_MasterTexture_AddDataFromTexture(Owner* self, uint32_t* key)
 {
     ScopedLock lock(&self->lock);
 
@@ -547,7 +894,7 @@ int BSTextureArray_MasterTexture_AddDataFromTexture_BSResource_ID(Owner* self, u
 
     return BSTextureArray_MasterTexture_AddDataFromTexture_lambda_465e89f1(self, key, &keyCopy);
 }
-}   // namespace ns_BSTextureArray_MasterTexture_AddDataFromTexture_BSResource_ID
+}   // namespace ns_BSTextureArray_MasterTexture_AddDataFromTexture
 
 // @f4 0x141ce92a0
 namespace ns_BSTextureArray_MasterTextureDB_AddToPendingMappings {
@@ -741,9 +1088,9 @@ MasterTexture *MasterTextureDB::Create(const Info &arInfo, unsigned auiRequiredS
 
 // @f4 0x141cebb20
 namespace ns_BSTextureArray_MasterTextureDB_DumpContents {
-extern const char string_1953[];
-extern int BSprintf_char(const char* fmt, ...);
-extern bool BSBTreeFile_BPTree_CursorGoto_BSTextureArray(const void* tree, void* cursor, const void* info);
+extern const char str_Texture_Array_u_u_u_u_u[];
+extern int BSprintf(const char* fmt, ...);
+extern bool BSBTreeFile_BPTree_CursorGoto_MasterTextureDB(const void* tree, void* cursor, const void* info);
 extern bool BSBTreeFile_BPTree_CursorNext_BSTextureArray(const void* tree, void* cursor, void* entry);
 
 namespace BSTextureArray {
@@ -790,11 +1137,11 @@ struct MasterTextureDB {
 void MasterTextureDB::DumpContents() {
     Info start;
     BSAutoLock<BSSpinLock> lock(Lock);
-    BSBTreeFile_BPTree_CursorGoto_BSTextureArray(Tr, Cursor, &start);
+    BSBTreeFile_BPTree_CursorGoto_MasterTextureDB(Tr, Cursor, &start);
     const Info& info = LocalEntry.info;
     while (BSBTreeFile_BPTree_CursorNext_BSTextureArray(Tr, Cursor, &LocalEntry)) {
-        BSprintf_char(
-            string_1953,
+        BSprintf(
+            str_Texture_Array_u_u_u_u_u,
             info.field0,
             info.field4,
             info.field8,
@@ -1067,170 +1414,3 @@ void MasterTexture::ReleaseVirtualIndexes(const uint32_t* apIndexArray, uint32_t
 
 }
 }   // namespace ns_BSTextureArray_MasterTexture_ReleaseVirtualIndexes
-
-// @f4 0x141cf0400
-namespace ns_BSTextureArray_MasterTextureDB_UpdateMappings {
-// Takes the textures whose mappings are waiting for an update out of the pending list (under its lock) and
-// updates the mapping of each one.
-
-// The out-of-line destructor of the array base (see BSTArray.h).
-void BSTArrayBase_dtor(BSTArrayBase* base);
-
-// src: PC_PDB_2019 (class name)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    // Copies the entries of an array with another allocator.
-    template <class U, class OtherAllocator>
-    BSTArray(const BSTArray<U, OtherAllocator>& other);
-
-    ~BSTArray()
-    {
-        if (this->data) {
-            Allocator::Deallocate();
-            size = 0;
-        }
-        BSTArrayBase_dtor(this);
-    }
-
-    T* begin()
-    {
-        if (!size) {
-            return 0;
-        }
-        return static_cast<T*>(this->data);
-    }
-
-    T* end()
-    {
-        T* result = 0;
-        if (size) {
-            result = static_cast<T*>(this->data) + size;
-        }
-        return result;
-    }
-
-    void clear()
-    {
-        if (this->data) {
-            size = 0;
-        }
-    }
-};
-
-namespace BSTextureArray {
-    // src: PC_PDB_2019 (class name)
-    class MasterTexture {
-    public:
-        // Stand-ins for the virtual functions before UpdateMapping; not identified yet.
-        virtual void Unk00();
-        virtual void Unk01();
-        virtual void Unk02();
-        virtual void Unk03();
-        virtual void Unk04();
-        virtual void Unk05();
-        virtual void Unk06();
-        virtual void Unk07();
-        virtual void Unk08();
-        virtual void Unk09();
-        virtual void Unk0A();
-        virtual void Unk0B();
-        virtual void Unk0C();
-        virtual void Unk0D();
-        virtual void Unk0E();
-        virtual void Unk0F();
-        virtual void Unk10();
-        virtual void Unk11();
-        virtual void Unk12();
-        virtual void Unk13();
-        virtual void Unk14();
-        virtual void Unk15();
-        virtual void Unk16();
-        virtual void Unk17();
-        virtual void Unk18();
-        virtual void Unk19();
-        virtual void Unk1A();
-        virtual void Unk1B();
-        virtual void Unk1C();
-        virtual void Unk1D();
-        virtual void Unk1E();
-        virtual void Unk1F();
-        virtual void Unk20();
-        virtual void Unk21();
-        virtual void Unk22();
-        virtual void Unk23();
-        virtual void Unk24();
-        virtual void Unk25();
-        virtual void Unk26();
-        virtual void Unk27();
-        virtual void Unk28();
-        virtual void Unk29();
-        virtual void Unk2A();
-        virtual void Unk2B();
-        virtual void Unk2C();
-        virtual void Unk2D();
-        virtual void Unk2E();
-        virtual void Unk2F();
-        virtual void Unk30();
-
-
-        // src: PC_PDB_2019 0x141cf0030
-        virtual void UpdateMapping();
-    };
-
-    // src: PC_PDB_2019 (class name)
-    class MasterTextureDB {
-    public:
-        void UpdateMappings();
-
-        uint64_t unk000;
-        uint64_t unk008;
-        uint64_t unk010;
-        uint64_t unk018;
-        uint64_t unk020;
-        uint64_t unk028;
-        uint64_t unk030;
-        uint64_t unk038;
-        uint64_t unk040;
-        uint64_t unk048;
-        uint64_t unk050;
-        uint64_t unk058;
-        uint64_t unk060;
-        uint64_t unk068;
-        uint64_t unk070;
-        uint64_t unk078;
-        uint64_t unk080;
-        uint64_t unk088;
-        uint64_t unk090;
-        uint64_t unk098;
-        uint64_t unk0A0;
-        uint64_t unk0A8;
-        uint64_t unk0B0;
-        uint64_t unk0B8;
-        uint64_t unk0C0;
-        uint64_t unk0C8;
-        uint64_t unk0D0;
-        uint64_t unk0D8;
-        uint64_t unk0E0;
-        uint64_t unk0E8;
-
-        BSTArray<MasterTexture*, BSTArrayHeapAllocator> pendingMappings;  // src: reasoned name
-        BSSpinLock pendingMappingsLock;                                     // src: reasoned name
-    };
-
-    // src: PC_PDB_2019 0x141cf0400
-    void MasterTextureDB::UpdateMappings()
-    {
-        pendingMappingsLock.Lock();
-        BSTArray<MasterTexture*, BSScrapArrayAllocator> textures(pendingMappings);
-        pendingMappings.clear();
-        pendingMappingsLock.Unlock();
-
-        MasterTexture** it = textures.begin();
-        MasterTexture** last = textures.end();
-        for (; it != last; ++it) {
-            (*it)->UpdateMapping();
-        }
-    }
-}
-}   // namespace ns_BSTextureArray_MasterTextureDB_UpdateMappings

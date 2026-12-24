@@ -1,9 +1,334 @@
 // Functions of Havok/behavior/behavior/modifier/eventsfromrange/hkbEventsFromRangeModifier in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
+#include <new>
+#include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
-#include <new>
+
+// @f4 0x141ed3f10
+namespace ns_hkbEventsFromRangeModifier_ctor {
+extern uint8_t hkbEventsFromRangeModifier_vftable[];
+extern void hkbNode_ctor_hkbNodeType(uint64_t, uint64_t);
+
+uint64_t * hkbEventsFromRangeModifier_ctor(uint64_t *argument1)
+{
+  hkbNode_ctor_hkbNodeType((uint64_t)(argument1), (uint64_t)(0x4a));
+  *(uint8_t *)(argument1 + 10) = 1;
+  *argument1 = reinterpret_cast<uint64_t>(hkbEventsFromRangeModifier_vftable);
+  argument1[0xb] = 0;
+  argument1[0xc] = 0;
+  argument1[0xd] = 0;
+  *(uint32_t *)(argument1 + 0xe) = 0;
+  *(uint32_t *)((int64_t)argument1 + 0x74) = 0x80000000;
+  return argument1;
+}
+}   // namespace ns_hkbEventsFromRangeModifier_ctor
+
+// @f4 0x141ed3f60
+#pragma push_macro("HK_FORCE_INLINE")
+namespace ns_hkbEventsFromRangeModifier_ctor_2 {
+// Havok's forced inlining.  src: modding community (Havok headers)
+#define HK_FORCE_INLINE __forceinline
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
+
+// Havok's allocator interface.  src: modding community (Buffout 4 PDB)
+class hkMemoryAllocator {
+public:
+    // Slot order: src: reasoned (blockAlloc is slot 1)
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* block, int numBytes);
+    virtual void* bufAlloc(int& reqNumBytesInOut);
+    virtual void bufFree(void* buffer, int numBytes);
+};
+// hkContainerHeapAllocator::s_alloc  // src: reasoned (the allocator hkArray grows through)
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
+// The allocator Havok containers use.  src: modding community (Buffout 4 PDB)
+struct hkContainerHeapAllocator {
+    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
+};
+// The result of a Havok operation.  src: modding community (Buffout 4 PDB)
+enum hkResultEnum { HK_SUCCESS = 0, HK_FAILURE = 1 };
+struct hkResult {
+    hkResult(hkResultEnum b) : m_enum(b) {}
+    hkResultEnum m_enum;
+};
+// Havok's untyped array helpers.  src: modding community (Buffout 4 PDB)
+struct hkArrayUtil {
+    // src: PC_PDB_2019 (bound name)
+    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
+    // src: PC_PDB_2019 (bound name)
+    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
+};
+// The thread-local slot of the thread's memory router.  src: reasoned
+extern unsigned long hkMemoryRouter_s_memoryRouter;
+// The allocators of one thread.  src: modding community (Buffout 4 PDB)
+class hkMemoryRouter {
+public:
+    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
+    hkMemoryAllocator& heap() { return *m_heap; }
+    // The stack, temp and solver allocators before the heap.  src: reasoned
+    uint8_t pad00[0x58];
+    hkMemoryAllocator* m_heap;
+};
+
+// The base of Havok's reference-counted objects.  src: modding community (Buffout 4 PDB)
+class hkReferencedObject {
+public:
+    // Slot order: src: reasoned (deleteThisReferencedObject is slot 3)
+    virtual ~hkReferencedObject();
+    virtual void* getClassType();
+    virtual void* __first_virtual_table_function__();
+    virtual void deleteThisReferencedObject() const;
+
+    hkReferencedObject(const hkReferencedObject&) : m_memSizeAndRefCount(0xffff0001) {}
+
+    // Havok objects come from the thread's heap.  src: reasoned
+    void* operator new(size_t numBytes) { return hkMemoryRouter::getInstance().heap().blockAlloc((int)numBytes); }
+
+    // Adds one reference (the count is the low 16 bits; objects with no size are static and never counted).
+    // src: reasoned
+    HK_FORCE_INLINE void addReference() const
+    {
+        if (m_memSize != 0) {
+            long oldValue;
+            long newValue;
+            do {
+                oldValue = m_memSizeAndRefCount;
+                newValue = oldValue ^ ((oldValue ^ (oldValue + 1)) & 0xFFFF);
+            } while (_InterlockedCompareExchange(const_cast<long*>(&m_memSizeAndRefCount), newValue, oldValue) != oldValue);
+        }
+    }
+    // Drops one reference.  src: reasoned
+    HK_FORCE_INLINE void removeReference() const
+    {
+        if (m_memSize != 0) {
+            long oldValue;
+            long newValue;
+            do {
+                oldValue = m_memSizeAndRefCount;
+                newValue = oldValue ^ ((oldValue ^ (oldValue - 1)) & 0xFFFF);
+            } while (_InterlockedCompareExchange(const_cast<long*>(&m_memSizeAndRefCount), newValue, oldValue) != oldValue);
+            if ((newValue & 0xFFFF) == 0) {
+                deleteThisReferencedObject();
+            }
+        }
+    }
+
+    union {
+        long m_memSizeAndRefCount;
+        struct {
+            uint16_t m_referenceCount;
+            uint16_t m_memSize;
+        };
+    };
+};
+
+// A counted reference to a Havok object.  src: modding community (Buffout 4 PDB)
+template <class T>
+class hkRefPtr {
+public:
+    hkRefPtr() : m_pntr(0) {}
+    HK_FORCE_INLINE hkRefPtr(const hkRefPtr& rp)
+    {
+        if (rp.m_pntr)
+            rp.m_pntr->addReference();
+        m_pntr = rp.m_pntr;
+    }
+    HK_FORCE_INLINE hkRefPtr& operator=(T* e)
+    {
+        if (e)
+            e->addReference();
+        if (m_pntr)
+            m_pntr->removeReference();
+        m_pntr = e;
+        return *this;
+    }
+    HK_FORCE_INLINE hkRefPtr& operator=(const hkRefPtr& rp)
+    {
+        if (rp.m_pntr)
+            rp.m_pntr->addReference();
+        if (m_pntr)
+            m_pntr->removeReference();
+        m_pntr = rp.m_pntr;
+        return *this;
+    }
+    HK_FORCE_INLINE void setAndDontIncrementRefCount(T* e)
+    {
+        if (m_pntr && m_pntr != e)
+            m_pntr->removeReference();
+        m_pntr = e;
+    }
+    HK_FORCE_INLINE ~hkRefPtr()
+    {
+        if (m_pntr)
+            m_pntr->removeReference();
+        m_pntr = 0;
+    }
+    T* val() const { return m_pntr; }
+    T* operator->() const { return m_pntr; }
+    operator T*() const { return m_pntr; }
+    T* m_pntr;
+};
+
+class hkbVariableBindingSet : public hkReferencedObject {
+};
+// An object whose properties can be bound to behavior variables.  src: modding community (Buffout 4 PDB)
+class hkbBindable : public hkReferencedObject {
+public:
+    hkRefPtr<hkbVariableBindingSet> m_variableBindingSet;  // +10
+    uint8_t m_cachedBindables[0x10];                       // +18
+    bool m_areBindablesCached;                             // +28
+    bool m_hasEnableChanges;                               // +29
+};
+// A node of a behavior graph.  src: modding community (Buffout 4 PDB)
+class hkbNode : public hkbBindable {
+protected:
+    // src: PC_PDB_2019 (bound name)
+    hkbNode(const hkbNode& other);
+public:
+    uint64_t m_userData;    // +30
+    const char* m_name;     // +38
+    uint8_t pad40[0x10];
+};
+// A node that changes the pose or the character.  src: modding community (Buffout 4 PDB)
+class hkbModifier : public hkbNode {
+protected:
+    hkbModifier(const hkbModifier& other) : hkbNode(other), m_enable(other.m_enable) {}
+public:
+    bool m_enable;          // +50
+};
+// Havok's four-float vector.  src: modding community (Buffout 4 PDB)
+class hkVector4f {
+public:
+    HK_FORCE_INLINE hkVector4f() {}
+    HK_FORCE_INLINE hkVector4f(const hkVector4f& v) { m_quad = v.m_quad; }
+    HK_FORCE_INLINE void operator=(const hkVector4f& v) { m_quad = v.m_quad; }
+    __m128 m_quad;
+};
+// Havok's one-byte boolean.  src: modding community (Buffout 4 PDB)
+class hkBool {
+public:
+    HK_FORCE_INLINE hkBool() {}
+    HK_FORCE_INLINE hkBool(bool b) { m_bool = static_cast<char>(b); }
+    HK_FORCE_INLINE operator bool() const { return m_bool != 0; }
+    char m_bool;
+};
+// A rotation.  src: modding community (Buffout 4 PDB)
+class hkQuaternionf {
+public:
+    hkVector4f m_vec;
+};
+// A translation, rotation and scale.  src: modding community (Buffout 4 PDB)
+class hkQsTransformf {
+public:
+    hkVector4f m_translation;
+    hkQuaternionf m_rotation;
+    hkVector4f m_scale;
+};
+// Whether Havok copies a type as plain memory.  src: modding community (Havok headers)
+struct hkTypeIsPod {};
+struct hkTypeIsClass {};
+template <class T> struct hkIsPodType { typedef hkTypeIsClass type; };
+template <class T> struct hkIsPodType<T*> { typedef hkTypeIsPod type; };
+template <> struct hkIsPodType<bool> { typedef hkTypeIsPod type; };
+template <> struct hkIsPodType<hkBool> { typedef hkTypeIsPod type; };
+template <> struct hkIsPodType<signed char> { typedef hkTypeIsPod type; };
+template <> struct hkIsPodType<unsigned char> { typedef hkTypeIsPod type; };
+template <> struct hkIsPodType<short> { typedef hkTypeIsPod type; };
+template <> struct hkIsPodType<unsigned short> { typedef hkTypeIsPod type; };
+template <> struct hkIsPodType<int> { typedef hkTypeIsPod type; };
+template <> struct hkIsPodType<unsigned int> { typedef hkTypeIsPod type; };
+template <> struct hkIsPodType<float> { typedef hkTypeIsPod type; };
+template <> struct hkIsPodType<hkQsTransformf> { typedef hkTypeIsPod type; };
+template <> struct hkIsPodType<hkVector4f> { typedef hkTypeIsPod type; };
+
+// Havok's dynamic array.  src: modding community (Buffout 4 PDB)
+template <class T, class Allocator = hkContainerHeapAllocator>
+class hkArray {
+public:
+    enum { CAPACITY_MASK = 0x3FFFFFFF, DONT_DEALLOCATE_FLAG = 0x80000000 };
+    hkArray() : m_data(0), m_size(0), m_capacityAndFlags(DONT_DEALLOCATE_FLAG) {}
+    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
+    int getSize() const { return m_size; }
+    HK_FORCE_INLINE hkArray& operator=(const hkArray& a)
+    {
+        copyFromArray(a, typename hkIsPodType<T>::type());
+        return *this;
+    }
+    // Plain elements: a new buffer when the old one is too small, then a plain copy.  src: reasoned
+    HK_FORCE_INLINE void copyFromArray(const hkArray& a, hkTypeIsPod)
+    {
+        if (getCapacity() < a.m_size) {
+            if (m_capacityAndFlags >= 0)
+                Allocator::get().bufFree(m_data, getCapacity() * (int)sizeof(T));
+            int n = a.m_size * (int)sizeof(T);
+            m_data = static_cast<T*>(Allocator::get().bufAlloc(n));
+            m_capacityAndFlags = n / (int)sizeof(T);
+        }
+        m_size = a.m_size;
+        copy(m_data, a.m_data, m_size);
+    }
+    // Elements with their own copy code: assign the overlap, construct the rest.  src: reasoned
+    HK_FORCE_INLINE void copyFromArray(const hkArray& a, hkTypeIsClass)
+    {
+        const int n = a.m_size;
+        const int oldSize = m_size;
+        const int numAssigned = n > oldSize ? oldSize : n;
+        if (getCapacity() < n) {
+            int capacity = 2 * getCapacity();
+            hkArrayUtil::_reserve(Allocator::get(), &m_data, n < capacity ? capacity : n, sizeof(T));
+        }
+        destruct(m_data + n, oldSize - n);
+        copy(m_data, a.m_data, numAssigned);
+        copyConstruct(m_data + numAssigned, a.m_data + numAssigned, n - numAssigned);
+        m_size = n;
+    }
+    static HK_FORCE_INLINE void destruct(T* p, int n)
+    {
+        for (int i = n - 1; i >= 0; --i)
+            p[i].~T();
+    }
+    static HK_FORCE_INLINE void copy(T* dst, const T* src, int n)
+    {
+        for (int i = 0; i < n; ++i)
+            dst[i] = src[i];
+    }
+    static HK_FORCE_INLINE void copyConstruct(T* dst, const T* src, int n)
+    {
+        for (int i = 0; i < n; ++i)
+            new (dst + i) T(src[i]);
+    }
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+// The ranges of an event-driven modifier.  src: PC_PDB_2019 (class name)
+class hkbEventRangeDataArray : public hkReferencedObject {
+};
+
+// Sends events when a value enters ranges.  src: PC_PDB_2019 (class name)
+class hkbEventsFromRangeModifier : public hkbModifier {
+public:
+    // src: PC_PDB_2019 0x141ed3f60
+    hkbEventsFromRangeModifier(const hkbEventsFromRangeModifier& eventsFromRangeModifier);
+
+    float m_inputValue;                                               // +58
+    float m_lowerBound;                                               // +5C
+    hkRefPtr<hkbEventRangeDataArray> m_eventRanges;                   // +60
+    hkArray<hkBool, hkContainerHeapAllocator> m_wasActiveInPreviousFrame;  // +68
+};
+
+// src: PC_PDB_2019 0x141ed3f60
+hkbEventsFromRangeModifier::hkbEventsFromRangeModifier(const hkbEventsFromRangeModifier& eventsFromRangeModifier) :
+    hkbModifier(eventsFromRangeModifier), m_inputValue(eventsFromRangeModifier.m_inputValue), m_lowerBound(eventsFromRangeModifier.m_lowerBound), m_eventRanges(eventsFromRangeModifier.m_eventRanges)
+{
+}
+}   // namespace ns_hkbEventsFromRangeModifier_ctor_2
+#pragma pop_macro("HK_FORCE_INLINE")
 
 // @f4 0x141ed4000
 namespace ns_hkbEventsFromRangeModifier_dtor {
@@ -361,8 +686,8 @@ void hkbEventsFromRangeModifier::update(const hkbContext &context, float timeste
 
 // @f4 0x141ed4350
 namespace ns_hkbEventsFromRangeModifier_isValid {
-extern const char string_2334[];   // error: first upper bound below lower bound
-extern const char string_2335[];   // error: upper bounds not increasing
+extern const char str_The_first_range_s_upper_bound_must_be_la[];   // error: first upper bound below lower bound
+extern const char str_Each_range_s_upper_bound_must_be_larger[];   // error: upper bounds not increasing
 class hkStringPtr { public: hkStringPtr& operator=(const char* s); const char* m_stringAndFlag; };
 class hkbCharacter;
 struct hkbEventRangeData { float m_upperBound; uint32_t unk04; uint64_t unk08; uint64_t unk10; uint64_t unk18; };
@@ -398,11 +723,11 @@ bool hkbEventsFromRangeModifier::isValid(const hkbCharacter* character, hkString
         for (int i = 0; i < m_eventRanges->m_size; i++) {
             if (i == 0) {
                 if (m_lowerBound >= m_eventRanges->m_eventData[0].m_upperBound) {
-                    errorString = string_2334;
+                    errorString = str_The_first_range_s_upper_bound_must_be_la;
                     return false;
                 }
             } else if (m_eventRanges->m_eventData[i].m_upperBound <= m_eventRanges->m_eventData[i - 1].m_upperBound) {
-                errorString = string_2335;
+                errorString = str_Each_range_s_upper_bound_must_be_larger;
                 return false;
             }
         }
@@ -416,7 +741,7 @@ namespace ns_hkbEventsFromRangeModifier_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkbEventsFromRangeModifier_ctor_hkbEventsFromRangeModifier(uint64_t, uint64_t);
+extern void hkbEventsFromRangeModifier_ctor_2(uint64_t, uint64_t);
 
 void hkbEventsFromRangeModifier_cloneNode(uint64_t argument1)
 {
@@ -427,7 +752,7 @@ void hkbEventsFromRangeModifier_cloneNode(uint64_t argument1)
   if (value1 == 0) {
     return;
   }
-  hkbEventsFromRangeModifier_ctor_hkbEventsFromRangeModifier((uint64_t)(value1), (uint64_t)(argument1));
+  hkbEventsFromRangeModifier_ctor_2((uint64_t)(value1), (uint64_t)(argument1));
   return;
 }
 }   // namespace ns_hkbEventsFromRangeModifier_cloneNode
@@ -947,24 +1272,24 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x141ed4a60
 namespace ns_hkArrayBase_hkbEventRangeData_reserve {
-struct HashSlot_141ed2640;
-struct HashTable_141ed2640;
+struct HashSlot;
+struct HashTable;
 
-struct HashSlot_141ed4a60
+struct LocalHashSlot
 {
     uint32_t value;
 };
 
-struct HashTable_141ed4a60
+struct LocalHashTable
 {
     int unk00;
     int unk04;
     int unk08;
     uint32_t count;
 };
-void hkArrayUtil_reserve(HashSlot_141ed2640*,void*,HashTable_141ed2640*,int,int);
+void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-HashSlot_141ed4a60* hkArrayBase_hkbEventRangeData_reserve(HashTable_141ed4a60* table, HashSlot_141ed4a60* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_hkbEventRangeData_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
 {
     const int count = table->count & 0x3FFFFFFF;
     if (count < capacity)
@@ -972,7 +1297,7 @@ HashSlot_141ed4a60* hkArrayBase_hkbEventRangeData_reserve(HashTable_141ed4a60* t
         const int doubled = count * 2;
         if (capacity < doubled)
             capacity = doubled;
-        hkArrayUtil_reserve((HashSlot_141ed2640*)slot, key, (HashTable_141ed2640*)table, capacity, 0x20);
+        hkArrayUtil_reserve((HashSlot*)slot, key, (HashTable*)table, capacity, 0x20);
     }
     else
     {
@@ -1001,7 +1326,7 @@ hkResult hkArrayStub::hkArrayBase_hkBool_reserveExactly(hkMemoryAllocator &alloc
 }   // namespace ns_hkArrayBase_hkBool_reserveExactly
 
 // @f4 0x141ed4b00
-namespace ns_hkArrayBase_hkBool_setSize_hkMemoryAllocator_int {
+namespace ns_hkArrayBase_hkBool_setSize_hkbEventsFromRangeModifier {
 class hkMemoryAllocator {};
 struct hkResult {
     int m_enum;
@@ -1033,7 +1358,7 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
     }
     m_size = n;
 }
-}   // namespace ns_hkArrayBase_hkBool_setSize_hkMemoryAllocator_int
+}   // namespace ns_hkArrayBase_hkBool_setSize_hkbEventsFromRangeModifier
 
 // @f4 0x141ed4da0
 namespace ns_hkArray_hkBool_hkContainerHeapAllocator_reserveExactly {
@@ -1104,7 +1429,7 @@ hkResult hkArray<hkBool, hkContainerHeapAllocator>::reserveExactly(int n) {
 }   // namespace ns_hkArray_hkBool_hkContainerHeapAllocator_reserveExactly
 
 // @f4 0x141ed4df0
-namespace ns_hkArray_hkBool_hkContainerHeapAllocator_setSize_int {
+namespace ns_hkArray_hkBool_hkContainerHeapAllocator_setSize_hkbEventsFromRangeModifier {
 class hkMemoryAllocator {};
 struct hkResult {
     int m_enum;
@@ -1114,7 +1439,7 @@ struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
 extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct Alloc_141ed4df0 {
+struct LocalAlloc {
     static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
 };
 struct Elem {
@@ -1135,13 +1460,13 @@ public:
 
 // src: PC_PDB_2019 0x141ed4df0
 template <>
-void hkArray<Elem, Alloc_141ed4df0>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int n) {
     int cap = m_capacityAndFlags & 0x3fffffff;
     if (cap < n) {
         int cap2 = 2 * cap;
         int newCap = (n < cap2) ? cap2 : n;
-        hkArrayUtil::_reserve(Alloc_141ed4df0::get(), this, newCap, static_cast<int>(sizeof(Elem)));
+        hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
     m_size = n;
 }
-}   // namespace ns_hkArray_hkBool_hkContainerHeapAllocator_setSize_int
+}   // namespace ns_hkArray_hkBool_hkContainerHeapAllocator_setSize_hkbEventsFromRangeModifier

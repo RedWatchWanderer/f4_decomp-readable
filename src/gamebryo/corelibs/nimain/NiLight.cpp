@@ -6,6 +6,7 @@
 #include "NiObject.h"
 #include <stddef.h>
 #include <new>
+#include <xmmintrin.h>
 #include <intrin.h>
 #include "Setting.h"
 
@@ -132,7 +133,7 @@ struct NiLightStreamView {
 };
 
 void NiAVObject_LoadBinary(NiLightStreamView* light, PairStream& stream);   // NiAVObject::LoadBinary
-void NiColor_LoadBinary_NiStream(NiLightColor* color, PairStream& stream);      // NiColor::LoadBinary
+void NiColor_LoadBinary(NiLightColor* color, PairStream& stream);      // NiColor::LoadBinary
 
 // src: RTTI (slot 27 of NiLight's vtable) and Gamebryo (NiLight::LoadBinary); the base object, the dimmer, then the
 // ambient, diffuse and specular colors.
@@ -140,9 +141,9 @@ void LoadBinary(NiLightStreamView* light, PairStream& stream)
 {
     NiAVObject_LoadBinary(light, stream);
     PairLoadBinary(stream, light->dimmer);
-    NiColor_LoadBinary_NiStream(&light->ambient, stream);
-    NiColor_LoadBinary_NiStream(&light->diffuse, stream);
-    NiColor_LoadBinary_NiStream(&light->specular, stream);
+    NiColor_LoadBinary(&light->ambient, stream);
+    NiColor_LoadBinary(&light->diffuse, stream);
+    NiColor_LoadBinary(&light->specular, stream);
 }
 }   // namespace ns_NiLight_LoadBinary
 
@@ -262,12 +263,12 @@ struct NiPoint3 {
     }
 };
 
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 
 struct NiBound {
     NiPoint3 center;
     float radius;
-    NiBound() : center(NiPoint3_ZERO_2), radius(0.0f) {}
+    NiBound() : center(NiPoint3_ZERO), radius(0.0f) {}
 };
 
 class NiLight : public NiAVObject {
@@ -293,7 +294,7 @@ NiLight::NiLight()
     m_kSpec.r = 1.0f;
     m_kSpec.g = 1.0f;
     m_kSpec.b = 1.0f;
-    ModelBound.center = NiPoint3_ZERO_2;
+    ModelBound.center = NiPoint3_ZERO;
     ModelBound.radius = -1.0f;
 }
 }   // namespace ns_NiLight_ctor
@@ -320,57 +321,57 @@ NiPointLight* NiLight_IsLight(NiPointLight* self)
 }   // namespace ns_NiLight_IsLight
 
 // @f4 0x141bb5e40
-namespace ns_lambda_fde51393_ctor {
+namespace ns_NiLight_lambda_fde51393_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_fde51393_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* NiLight_lambda_fde51393_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_fde51393_ctor
+}   // namespace ns_NiLight_lambda_fde51393_ctor
 
 // @f4 0x141bb5e50
-namespace ns_lambda_fde51393_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_23;
+namespace ns_NiLight_lambda_fde51393_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
-void BSResource_Streamer_RescheduleEntry_TES_2(void* self, void* target, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* self, void* target, uint32_t key);
 
-// Forwards the key and the target pointer to BSResource_Streamer_RescheduleEntry_TES_2 when the target is set.
-bool lambda_fde51393_operator_call(uint32_t* key, void** target) {
+// Forwards the key and the target pointer to BSResource_Streamer_RescheduleEntry_NiTexture when the target is set.
+bool NiLight_lambda_fde51393_operator_call(uint32_t* key, void** target) {
     if (*target) {
-        BSResource_Streamer_RescheduleEntry_TES_2((char*)BSTSingletonSDMBase_pinstanceS_23 + 0x200, *target, *key);
+        BSResource_Streamer_RescheduleEntry_NiTexture((char*)BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *target, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_fde51393_operator_call
+}   // namespace ns_NiLight_lambda_fde51393_operator_call
 
 // @f4 0x141bb5ee0
-namespace ns_lambda_515eba8c_operator_call {
+namespace ns_NiLight_lambda_515eba8c_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_515eba8c_operator_call(void*, void** handle)
+bool NiLight_lambda_515eba8c_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_lambda_515eba8c_operator_call
+}   // namespace ns_NiLight_lambda_515eba8c_operator_call
 
 // @f4 0x141bb5f00
-namespace ns_lambda_515eba8c_helper_func_cdecl {
+namespace ns_NiLight_lambda_515eba8c_helper_func_cdecl {
 // The engine-wide object the registration is sent to.
-extern void* BSTSingletonSDMBase_pinstanceS_23;
+extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* registry, void* item);
 
 // Registers the caller's object with the engine-wide registry and reports success.
-bool lambda_515eba8c_helper_func_cdecl(void* item)
+bool NiLight_lambda_515eba8c_helper_func_cdecl(void* item)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, item);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, item);
     return true;
 }
-}   // namespace ns_lambda_515eba8c_helper_func_cdecl
+}   // namespace ns_NiLight_lambda_515eba8c_helper_func_cdecl
 
 // @f4 0x141bb5f30
 namespace ns_NiLight_scalar_deleting_dtor {
@@ -420,6 +421,33 @@ const NiRTTI* NiLight::GetRTTI() const
     return &NiLight_ms_RTTI;
 }
 }   // namespace ns_NiLight_GetRTTI
+
+// @f4 0x142aef240
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiLight {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiLight();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_NiLight()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiLight);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiLight
+
+// @f4 0x142aef250
+namespace ns_init_NiLight_ms_RTTI {
+struct TypeRegistration;
+struct TypeInfo;
+extern TypeRegistration NiLight_ms_RTTI;
+extern TypeInfo NiAVObject_ms_RTTI;
+void NiRTTI_ctor(TypeRegistration* registration, const char* name, TypeInfo* info);
+
+// Registers the NiLight type by name.  src: STRING "NiLight"
+void init_NiLight_ms_RTTI()
+{
+    NiRTTI_ctor(&NiLight_ms_RTTI, "NiLight", &NiAVObject_ms_RTTI);
+}
+}   // namespace ns_init_NiLight_ms_RTTI
 
 // @f4 0x142bfe080
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiLight {

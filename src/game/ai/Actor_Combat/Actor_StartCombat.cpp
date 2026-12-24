@@ -35,7 +35,7 @@ extern bool Actor_GetShouldAttackActor(Actor *self, class Actor *apActor, char a
 extern bool AIProcess_GetIsAggressor(AIProcess const *self);
 extern void AIProcess_SetIsAggressor(AIProcess *self, bool abFlag);
 extern void Actor_EquipBestWeapon(Actor *self);
-extern class Actor *PlayerCharacter_GetActorDoingPlayerCommand_PlayerCharacter(PlayerCharacter *self);
+extern class Actor *PlayerCharacter_GetActorDoingPlayerCommand(PlayerCharacter *self);
 extern void Actor_SetCommandState(Actor *self, bool abFlag, bool abWorkShopCommandMode);
 extern void PlayerCharacter_SetActorDoingPlayerCommand(PlayerCharacter *self, class Actor *apActor);
 extern ACTOR_ASSISTANCE Actor_GetActorAggression(Actor *self);
@@ -54,7 +54,7 @@ extern void MenuTopicManager_SpeakerShutMenu(MenuTopicManager *self, class TESOb
                           bool abShutMenu);
 extern void AIProcess_ClearProcedureHeadTrackTarget(AIProcess *self, class Actor *apForActor, bool abHoldDefault);
 extern class BGSDefaultObjectManager &BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-extern bool Actor_PerformAction_BGSAction_TESObjectREFR(Actor *self, class BGSAction *apAction, class TESObjectREFR *apTarget);
+extern bool Actor_PerformAction_BGSAction(Actor *self, class BGSAction *apAction, class TESObjectREFR *apTarget);
 extern void CombatController_AddTarget(CombatController *self, class Actor *apTarget);
 extern void Actor_DropDogItems(Actor *self);
 
@@ -110,11 +110,11 @@ public:
 };
 extern Actor *TESObjectREFR_pPlayerRefr;
 extern PlayerCharacter *pPlayer_2;
-extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_6;
-extern CombatManager *BSTSingletonSDMBase_pinstanceS_75;
-extern MenuTopicManager *BSTSingletonSDMBase_pinstanceS_7;
+extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_PlayerCamera;
+extern CombatManager *BSTSingletonSDMBase_pinstanceS_CombatManager;
+extern MenuTopicManager *BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 extern BSSpinLock StartCombatSpinLock;
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 
 static inline ActorPackage *ActivePackage(AIProcess *p) {
     return p->CurrentPackage.pPackage ? &p->CurrentPackage : 0;
@@ -126,8 +126,8 @@ static inline bool IsNewTarget(Actor *target, RefHandle current) {
 
 struct MemoryContext {
     unsigned saved;
-    explicit MemoryContext(unsigned id) : saved(etMemContextS_2) { etMemContextS_2 = id; }
-    ~MemoryContext() { etMemContextS_2 = saved; }
+    explicit MemoryContext(unsigned id) : saved(etMemContextS) { etMemContextS = id; }
+    ~MemoryContext() { etMemContextS = saved; }
 };
 
 // Actor::StartCombat receives the actor first. The shared class lacks this member.
@@ -147,7 +147,7 @@ bool StartCombat(Actor *actor, Actor *apTarget, Actor *apAlly) {
         }
     }
     BSAutoLock<BSSpinLock> lock(StartCombatSpinLock);
-    if (apTarget && apTarget == TESObjectREFR_pPlayerRefr && PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_6, 12))
+    if (apTarget && apTarget == TESObjectREFR_pPlayerRefr && PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 12))
         PlayerCharacter_StopDialogueCamera(pPlayer_2, false, false);
     bool success = true;
     CombatGroup *group = apAlly ? Methods(apAlly)->GetCombatGroup(apAlly) : 0;
@@ -169,7 +169,7 @@ bool StartCombat(Actor *actor, Actor *apTarget, Actor *apAlly) {
                 !GetFlag(package->iModifiedPackageFlag, 20))
                 Actor_EquipBestWeapon(actor);
         }
-        if (apTarget && apTarget == TESObjectREFR_pPlayerRefr && PlayerCharacter_GetActorDoingPlayerCommand_PlayerCharacter(pPlayer_2) == actor) {
+        if (apTarget && apTarget == TESObjectREFR_pPlayerRefr && PlayerCharacter_GetActorDoingPlayerCommand(pPlayer_2) == actor) {
             Actor_SetCommandState(actor, false, false);
             PlayerCharacter_SetActorDoingPlayerCommand(pPlayer_2, 0);
         }
@@ -184,9 +184,9 @@ bool StartCombat(Actor *actor, Actor *apTarget, Actor *apAlly) {
             if (!Actor_IsIgnoringCombat(actor) && type != 39)
                 AIProcess_ClearFurniture(actor->pCurrentProcess, *actor, SIT_SLEEP_STATE(9));
             if (group)
-                success = CombatManager_AddGroupMember(BSTSingletonSDMBase_pinstanceS_75, actor, group);
+                success = CombatManager_AddGroupMember(BSTSingletonSDMBase_pinstanceS_CombatManager, actor, group);
             else if (apTarget)
-                success = CombatManager_AddCombatant(BSTSingletonSDMBase_pinstanceS_75, actor, apTarget);
+                success = CombatManager_AddCombatant(BSTSingletonSDMBase_pinstanceS_CombatManager, actor, apTarget);
             if (Methods(actor)->IsInCombat(actor) && !Actor_IsIgnoringCombat(actor)) {
                 BGSScene *scene = Methods(actor)->GetCurrentScene(actor);
                 if (scene) {
@@ -194,16 +194,16 @@ bool StartCombat(Actor *actor, Actor *apTarget, Actor *apAlly) {
                     if ((scene->pTemplateScene ? BGSScene_QPlayerDialogueScene(scene->pTemplateScene)
                                                : GetFlag(scene->runtimeFlags, 5)) &&
                         GetFlag(scene->flags, 2))
-                        MenuTopicManager_SpeakerShutMenu(BSTSingletonSDMBase_pinstanceS_7, actor, scene, true);
+                        MenuTopicManager_SpeakerShutMenu(BSTSingletonSDMBase_pinstanceS_MenuTopicManager, actor, scene, true);
                 }
                 AIProcess_ClearProcedureHeadTrackTarget(actor->pCurrentProcess, actor, false);
-                Actor_PerformAction_BGSAction_TESObjectREFR(actor, BSTSingletonImplicit_BGSDefaultObjectManager_QInstance().combatAction, 0);
+                Actor_PerformAction_BGSAction(actor, BSTSingletonImplicit_BGSDefaultObjectManager_QInstance().combatAction, 0);
             }
         }
     } else if (apTarget && IsNewTarget(apTarget, actor->pCombatController->hTarget)) {
         CombatController_AddTarget(actor->pCombatController, apTarget);
     } else if (group)
-        CombatManager_AddGroupMember(BSTSingletonSDMBase_pinstanceS_75, actor, group);
+        CombatManager_AddGroupMember(BSTSingletonSDMBase_pinstanceS_CombatManager, actor, group);
     if (success)
         Actor_DropDogItems(actor);
     return success;

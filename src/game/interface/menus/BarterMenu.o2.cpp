@@ -1,176 +1,48 @@
 // Functions of game/interface/menus/BarterMenu in the original source (src: PDB 1.10.155).
-#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "MemoryManager.h"
 #include "BSTArray.h"
-#include <new>
 
-// @f4 0x140af9820
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_BarterMenuTentativeInventoryUIInterface_AddEntry {
-#define BSTARRAY_SPECIAL_MEMBERS
-class TESObjectREFR;
-class TESBoundObject;
-template <int I, int A> class BSUntypedPointerHandle {
-public:
-  unsigned iBits;
-};
-template <class T, class H> class BSPointerHandle : public H {
-public:
-  BSPointerHandle(const BSPointerHandle &rhs) { iBits = rhs.iBits; }
-};
-typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
-    ObjectHandle;
-class ExtraDataList {
-public:
-  bool CompareListForUI(const ExtraDataList &) const;
-};
-class BGSInventoryItem {
-public:
-  class Stack {
-  public:
-    char stackState[0x18];
-    ExtraDataList *spExtra;
-  };
-  const Stack *GetStackAt(unsigned) const;
-};
-class BGSInventoryInterface {
-public:
-  const BGSInventoryItem *RequestInventoryItem(const unsigned &) const;
-};
-extern BGSInventoryInterface *BSTSingletonSDMBase_pinstanceS_49;
-class InventoryInterface {
-public:
-  class Handle {
-  public:
-    Handle(ObjectHandle, TESBoundObject *);
-    Handle(const Handle &rhs) { InventoryInterface_Handle_ctor_InventoryInterface_Handle(rhs); }
-    ~Handle() { InventoryInterface_Handle_dtor(); }
-    void InventoryInterface_Handle_ctor_InventoryInterface_Handle(const Handle &);
-    void InventoryInterface_Handle_dtor();
-    unsigned uiID;
-  };
-};
-class BSTSmallArrayHeapAllocatorCore {
-public:
-  unsigned uiAllocSize : 31;
-  unsigned uiUsingInternalBuffer : 1;
-  union {
-    unsigned short internal[4];
-    unsigned short *heap;
-  } Buffer;
-  void Deallocate();
-  unsigned short *GetData() {
-    return uiUsingInternalBuffer ? Buffer.internal : Buffer.heap;
-  }
-  BSTSmallArrayHeapAllocatorCore() {
-    uiAllocSize = 0;
-    uiUsingInternalBuffer = 1;
-  }
-};
-class StackIndices : public BSTSmallArrayHeapAllocatorCore,
-                     public BSTArrayBase {
-public:
-  StackIndices() {}
-  StackIndices(const StackIndices &rhs) { rhs.BSTArray_CopyTo_BSTArray_u_short_BSTSmallArrayHeapAllocator_8(*this); }
-  bool BSTArray_CopyTo_BSTArray_u_short_BSTSmallArrayHeapAllocator_8(StackIndices &) const;
-  ~StackIndices() {
-    if (GetData()) {
-      Deallocate();
-      size = 0;
-    }
-  }
-};
-class InventoryUserUIInterfaceEntry {
-public:
-  InventoryInterface::Handle hInvHandle;
-  StackIndices usStackIndexA;
-  void AddStackID(unsigned);
-  InventoryUserUIInterfaceEntry(ObjectHandle &owner, TESBoundObject *object,
-                                unsigned stackID)
-      : hInvHandle(owner, object) {
-    AddStackID(stackID);
-  }
-};
-class ContainerMenuBase {
-public:
-  class ItemSorter {
-  public:
-    int operator()(const InventoryUserUIInterfaceEntry &,
-                   const InventoryUserUIInterfaceEntry &) const;
-  };
-};
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-  T *begin() { return !size ? 0 : static_cast<T *>(data); }
-  T *end() { return !size ? 0 : static_cast<T *>(data) + size; }
-  T &operator[](unsigned i) { return static_cast<T *>(data)[i]; }
-  __forceinline void SortedInsert(const T &newEntry,
-                                  ContainerMenuBase::ItemSorter &arSorter) {
-    unsigned index = ~0u;
-    if (size == 0) {
-      index = 0;
-    } else {
-      int low = 0, high = int(size) - 1;
-      while (low <= high && index == ~0u) {
-        int mid = low + ((high - low) >> 1);
-        int cmp = arSorter(newEntry, (*this)[unsigned(mid)]);
-        if (cmp > 0)
-          low = mid + 1;
-        else if (cmp < 0)
-          high = mid - 1;
-        else
-          index = mid;
-      }
-      if (index == ~0u)
-        index = low;
-    }
-    if (index != ~0u)
-      Insert(index, newEntry);
-  }
-  void Insert(unsigned index, const T &value) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    if (InsertUninitialized(functor, data, capacity, index, sizeof(T)))
-      new (&(*this)[index]) T(value);
-  }
-};
-class InventoryUserUIInterface {
-public:
-  char interfaceState[0x60];
-  BSTArray<InventoryUserUIInterfaceEntry, BSTArrayHeapAllocator>
-      StackedEntriesA;
-  bool bEntriesInvalid;
-};
-class BarterMenuTentativeInventoryUIInterface
-    : public InventoryUserUIInterface {
-public:
-  void AddEntry(const BGSInventoryItem &, ObjectHandle, TESBoundObject *,
-                unsigned, ContainerMenuBase::ItemSorter &) throw();
+// @f4 0x140b03c00
+namespace ns_BSTArray_TESBoundObject_BSTArrayHeapAllocator_Insert {
+// Array object: the allocator (block pointer and capacity) followed by the element count.
+struct ItemArray {
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
 };
 
-// src: PC_PDB_2019 0x140af9820
-void BarterMenuTentativeInventoryUIInterface::AddEntry(
-    const BGSInventoryItem &arItem, ObjectHandle ahRealOwnerRef,
-    TESBoundObject *apObj, unsigned aStackID,
-    ContainerMenuBase::ItemSorter &arSorter) throw() {
-  bool found = false;
-  const BGSInventoryItem::Stack *stack = arItem.GetStackAt(aStackID);
-  for (InventoryUserUIInterfaceEntry &entry : StackedEntriesA) {
-    const BGSInventoryItem *item =
-        BSTSingletonSDMBase_pinstanceS_49->RequestInventoryItem(entry.hInvHandle.uiID);
-    const BGSInventoryItem::Stack *existing =
-        item->GetStackAt(entry.usStackIndexA.GetData()[0]);
-    if (existing && item == &arItem &&
-        !existing->spExtra->CompareListForUI(*stack->spExtra)) {
-      found = true;
-      entry.AddStackID(aStackID);
+bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, void* block, uint32_t capacity, uint32_t index, uint32_t itemSize);
+
+bool BSTArray_TESBoundObject_BSTArrayHeapAllocator_Insert(ItemArray* array, uint32_t index, void* const* value)
+{
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
+    bool grown = BSTArrayBase_InsertUninitialized(&array->base, functor, array->allocator.data, array->allocator.capacity, index, sizeof(void*));
+    if (grown) {
+        void** element = static_cast<void**>(array->allocator.data) + index;
+        if (element != nullptr) {
+            *element = *value;
+        }
     }
-  }
-  if (!found) {
-    InventoryUserUIInterfaceEntry newEntry(ahRealOwnerRef, apObj, aStackID);
-    StackedEntriesA.SortedInsert(newEntry, arSorter);
-  }
-  bEntriesInvalid = false;
+    return grown;
 }
-}   // namespace ns_BarterMenuTentativeInventoryUIInterface_AddEntry
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+}   // namespace ns_BSTArray_TESBoundObject_BSTArrayHeapAllocator_Insert
+
+// @f4 0x140b03c70
+namespace ns_BSTArray_TESBoundObject_BSTArrayHeapAllocator_InsertUninitialized {
+// An array: the allocator, then the count.  src: modding community (BSTArray layout)
+class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
+public:
+    void BSTArray_TESBoundObject_BSTArrayHeapAllocator_InsertUninitialized(uint32_t count);
+};
+
+void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* data, uint32_t capacity, uint32_t count, uint32_t itemSize);
+
+// Changes the array to the count, growing through the allocator.
+void Array::BSTArray_TESBoundObject_BSTArrayHeapAllocator_InsertUninitialized(uint32_t count)
+{
+    uint32_t oldCapacity = capacity;
+    void* oldData = data;
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
+    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, count, 8);
+}
+}   // namespace ns_BSTArray_TESBoundObject_BSTArrayHeapAllocator_InsertUninitialized

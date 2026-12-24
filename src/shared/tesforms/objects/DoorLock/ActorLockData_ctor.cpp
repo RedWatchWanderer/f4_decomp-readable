@@ -29,11 +29,11 @@ struct ValueTableData
     uint8_t priority;
     uint8_t flags;
 
-    ValueTableData* ActorLockData_ctor_ActorLockData(const ValueTableData& other);
+    ValueTableData* ActorLockData_ctor_DoorLock_2(const ValueTableData& other);
 };
 
 // Copies other into this object, giving it its own copy of the value table.
-ValueTableData* ValueTableData::ActorLockData_ctor_ActorLockData(const ValueTableData& other)
+ValueTableData* ValueTableData::ActorLockData_ctor_DoorLock_2(const ValueTableData& other)
 {
     header = other.header;
     source = other.source;

@@ -92,7 +92,7 @@ hclBonePlanesConstraintSet::hclBonePlanesConstraintSet()
 }   // namespace ns_hclBonePlanesConstraintSet_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141df5c20
-namespace ns_hkArray_dtor_hclBonePlanesConstraintSetReflection {
+namespace ns_hkArray_dtor_hclBonePlanesConstraintSet {
 struct PhysicsArrayStorage {
     void* data;
     int32_t size;
@@ -102,7 +102,7 @@ typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
 extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
 
 // src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_dtor_hclBonePlanesConstraintSetReflection(PhysicsArrayStorage* array) {
+void hkArray_dtor_hclBonePlanesConstraintSet(PhysicsArrayStorage* array) {
     const int32_t capacityAndFlags = array->capacityAndFlags;
     array->size = 0;
     if (capacityAndFlags >= 0) {
@@ -111,7 +111,7 @@ void hkArray_dtor_hclBonePlanesConstraintSetReflection(PhysicsArrayStorage* arra
     array->data = nullptr;
     array->capacityAndFlags = INT32_MIN;
 }
-}   // namespace ns_hkArray_dtor_hclBonePlanesConstraintSetReflection
+}   // namespace ns_hkArray_dtor_hclBonePlanesConstraintSet
 
 // @f4 0x141df5ca0
 namespace ns_hclBonePlanesConstraintSet_operator_delete {
@@ -252,7 +252,7 @@ void Array::hkArrayBase_hclBonePlanesConstraintSet_BonePlane_clearAndDeallocate(
 }   // namespace ns_hkArrayBase_hclBonePlanesConstraintSet_BonePlane_clearAndDeallocate
 
 // @f4 0x141df5dc0
-namespace ns_hkArray_clearAndDeallocate_hclBonePlanesConstraintSetReflection {
+namespace ns_hkArray_clearAndDeallocate_hclBonePlanesConstraintSet {
 struct PhysicsArrayStorage {
     void* data;
     int32_t size;
@@ -262,7 +262,7 @@ typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
 extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
 
 // src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_clearAndDeallocate_hclBonePlanesConstraintSetReflection(PhysicsArrayStorage* array) {
+void hkArray_clearAndDeallocate_hclBonePlanesConstraintSet(PhysicsArrayStorage* array) {
     const int32_t capacityAndFlags = array->capacityAndFlags;
     array->size = 0;
     if (capacityAndFlags >= 0) {
@@ -271,7 +271,7 @@ void hkArray_clearAndDeallocate_hclBonePlanesConstraintSetReflection(PhysicsArra
     array->data = nullptr;
     array->capacityAndFlags = INT32_MIN;
 }
-}   // namespace ns_hkArray_clearAndDeallocate_hclBonePlanesConstraintSetReflection
+}   // namespace ns_hkArray_clearAndDeallocate_hclBonePlanesConstraintSet
 
 // @f4 0x142b0b2b0
 namespace ns_init_hclBonePlanesConstraintSetBonePlaneClass {
@@ -308,8 +308,8 @@ extern void (*hclBonePlanesConstraintSetTypeInfo_m_finishLoadedObjectFunction)()
 extern void (*hclBonePlanesConstraintSetTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hclBonePlanesConstraintSetTypeInfo_m_vtable;
 extern unsigned __int64 hclBonePlanesConstraintSetTypeInfo_m_size;
-extern char string_1604[];
-extern char string_2191[];
+extern char str_hclBonePlanesConstraintSet[];
+extern char str_hclBonePlanesConstraintSet_2[];
 void* getVtablehclBonePlanesConstraintSet();
 void finishLoadedObjecthclBonePlanesConstraintSet();
 void cleanupLoadedObjecthclBonePlanesConstraintSet();
@@ -317,8 +317,8 @@ void cleanupLoadedObjecthclBonePlanesConstraintSet();
 void init_hclBonePlanesConstraintSetTypeInfo()
 {
 	void* pResult = getVtablehclBonePlanesConstraintSet();
-	hclBonePlanesConstraintSetTypeInfo = string_1604;
-	hclBonePlanesConstraintSetTypeInfo_m_scopedName = string_2191;
+	hclBonePlanesConstraintSetTypeInfo = str_hclBonePlanesConstraintSet;
+	hclBonePlanesConstraintSetTypeInfo_m_scopedName = str_hclBonePlanesConstraintSet_2;
 	hclBonePlanesConstraintSetTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthclBonePlanesConstraintSet;
 	hclBonePlanesConstraintSetTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthclBonePlanesConstraintSet;
 	hclBonePlanesConstraintSetTypeInfo_m_vtable = pResult;

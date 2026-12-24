@@ -358,7 +358,7 @@ public:
 };
 
 template <class T>
-void hkDeallocateStack1416a5bb0(T* p, int n)
+void LocalHkDeallocateStack(T* p, int n)
 {
     hkMemoryRouter::getInstance().stack().fastBlockFree(p, (n * (int)sizeof(T) + 127) & ~127);
 }
@@ -383,12 +383,12 @@ struct Element
 
 // src: Havok (hkArrayBase<T> / hkArray<T, hkContainerHeapAllocator>)
 template <class T>
-class hkArray1416a5bb0
+class LocalHkArray
 {
 public:
     enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
 
-    ~hkArray1416a5bb0() { _clearAndDeallocate(hkContainerHeapAllocator_s_alloc); }
+    ~LocalHkArray() { _clearAndDeallocate(hkContainerHeapAllocator_s_alloc); }
 
     int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
     void clear() { m_size = 0; }
@@ -409,21 +409,21 @@ public:
 
 // src: Havok (hkLocalArray<T>: an hkArray whose first buffer comes from the thread's LIFO allocator)
 template <class T>
-class hkLocalArray1416a5bb0 : public hkArray1416a5bb0<T>
+class LocalHkLocalArray : public LocalHkArray<T>
 {
 public:
-    ~hkLocalArray1416a5bb0()
+    ~LocalHkLocalArray()
     {
         if (m_localMemory == this->m_data)
             this->m_size = 0;
-        hkDeallocateStack1416a5bb0(m_localMemory, m_initialCapacity);
+        LocalHkDeallocateStack(m_localMemory, m_initialCapacity);
     }
 
     T* m_localMemory;          // 10
     int m_initialCapacity;     // 18
 };
 
-template class hkLocalArray1416a5bb0<Element>;
+template class LocalHkLocalArray<Element>;
 }   // namespace ns_hkLocalArray_hkbNodeChildInfo_dtor
 
 // @f4 0x1416a5c90

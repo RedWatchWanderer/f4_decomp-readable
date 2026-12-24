@@ -7,7 +7,7 @@
 #include "Setting.h"
 
 // @f4 0x140f1ee00
-namespace ns_ActorMover_SetGoal_ActorMover_2 {
+namespace ns_ActorMover_SetGoal_NiPoint3 {
 class TESObjectCELL;
 class TESWorldSpace;
 class BSPathingAvoidNodeArray;
@@ -151,7 +151,7 @@ public:
     BSPathingLocation MakePathingLocation(const NiPoint3& arLocation, TESObjectCELL* apCell, TESWorldSpace* apWorldSpace);
 };
 
-extern Pathing* BSTSingletonSDMBase_pinstanceS_3;
+extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
 
 class IMovementPlannerAgent
 {
@@ -209,7 +209,7 @@ public:
 inline void BuildRequestTo(Actor* apActor, const BSTSmartPointer<BSPathingRequest>& arspRequest, const NiPoint3& aGoalLocation,
                            TESObjectCELL* apCell, TESWorldSpace* apWorldSpace, float afTargetRadius, BSPathingAvoidNodeArray* apAvoidNodes)
 {
-    BSPathingLocation location(BSTSingletonSDMBase_pinstanceS_3->MakePathingLocation(aGoalLocation, apCell, apWorldSpace));
+    BSPathingLocation location(BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(aGoalLocation, apCell, apWorldSpace));
     ActorMover::BuildRequest(apActor, arspRequest, location, afTargetRadius, apAvoidNodes, false);
 }
 
@@ -247,7 +247,7 @@ bool ActorMover::SetGoal(const NiPoint3& aGoalLocation, TESObjectCELL* apCell, T
 
     return SubmitRequest(pActor, sprequest);
 }
-}   // namespace ns_ActorMover_SetGoal_ActorMover_2
+}   // namespace ns_ActorMover_SetGoal_NiPoint3
 
 // @f4 0x140f1f300
 namespace ns_ActorMover_SetStaticPath {

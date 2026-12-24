@@ -338,7 +338,7 @@ bool BSLoadGameAVObject(BGSLoadGameBuffer* apLoadGameBuffer, NiAVObject*& aprObj
 namespace ns_BSSaveGameAVObject {
 class BGSSaveGameBuffer;
 extern void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer *self, unsigned int auiMinSize);
-extern void BGSSaveGameBuffer_SaveFormID_TESForm_u_int(BGSSaveGameBuffer *self, const TESForm *apForm,
+extern void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveGameBuffer *self, const TESForm *apForm,
                           unsigned int aiUnusuedMetaDataArg);
 extern void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer *self, const void *apData,
                           unsigned auiSize, unsigned auiElementSize,
@@ -393,12 +393,12 @@ public:
 extern TESObjectREFR *TESObjectREFR_FindReferenceFor3D(NiAVObject *);
 extern bool TESObjectREFR_IsCellAttached(const TESObjectREFR *);
 extern int GetObjectIndexInSceneGraph(NiAVObject *, const NiAVObject *, bool, bool);
-extern int GetObjectCountInSceneGraph_NiAVObject_bool_bool(NiAVObject *, bool, bool);
+extern int GetObjectCountInSceneGraph_NiAVObject_bool(NiAVObject *, bool, bool);
 extern const char *BSFixedString_QString(const BSFixedString *) throw();
 extern void BSFixedString_ctor_char(BSFixedString *, const char *) throw();
 extern void BSFixedString_dtor(BSFixedString *) throw();
 extern void BGSSaveGameBuffer_SaveString(BGSSaveGameBuffer *, const char *, unsigned);
-extern const char string_2[];
+extern const char str_empty[];
 static inline bool ValidReference(const TESObjectREFR *ref) {
   struct State {
     bool attached, enabled;
@@ -441,7 +441,7 @@ void BSSaveGameAVObject(BGSSaveGameBuffer *apSaveGameBuffer,
       first = parent;
     }
     if (first) {
-      itemCount = GetObjectCountInSceneGraph_NiAVObject_bool_bool(first, aIgnoreDecal, aIgnoreSkinnedDecal);
+      itemCount = GetObjectCountInSceneGraph_NiAVObject_bool(first, aIgnoreDecal, aIgnoreSkinnedDecal);
       index = GetObjectIndexInSceneGraph(first, apObject, aIgnoreDecal, aIgnoreSkinnedDecal);
     }
     valid &= itemCount >= 0 && index >= 0;
@@ -450,8 +450,8 @@ void BSSaveGameAVObject(BGSSaveGameBuffer *apSaveGameBuffer,
   }
   apSaveGameBuffer->Save(&valid, sizeof(valid), aiUnusuedMetaDataArg);
   if (valid) {
-    BGSSaveGameBuffer_SaveFormID_TESForm_u_int(apSaveGameBuffer, ref, aiUnusuedMetaDataArg);
-    SceneName str(first ? BSFixedString_QString(&first->m_kName) : string_2);
+    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, ref, aiUnusuedMetaDataArg);
+    SceneName str(first ? BSFixedString_QString(&first->m_kName) : str_empty);
     BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(&str), aiUnusuedMetaDataArg);
     apSaveGameBuffer->Save(&itemCount, sizeof(itemCount), aiUnusuedMetaDataArg);
     apSaveGameBuffer->Save(&index, sizeof(index), aiUnusuedMetaDataArg);

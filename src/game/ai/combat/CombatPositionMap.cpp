@@ -9,9 +9,10 @@
 #include "BSTArray.h"
 #include <new>
 #include <cstdint>
+#include <xmmintrin.h>
 
 // @f4 0x1408bf7b0
-namespace ns_lambda_3917b636_operator_call_CombatPositionMap {
+namespace ns_CombatPositionMap_lambda_3917b636_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -25,24 +26,24 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS_4;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BSModelDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_NiNode(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_3917b636_operator_call_CombatPositionMap(const RegistryKey* key, RegistryItem* const& item)
+bool CombatPositionMap_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_CombatPositionMap
+}   // namespace ns_CombatPositionMap_lambda_3917b636_operator_call
 
 // @f4 0x1408bf800
-namespace ns_lambda_4b841932_operator_call_CombatPositionMap {
+namespace ns_CombatPositionMap_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -50,23 +51,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_CombatPositionMap(void* context, ManagedObject* const& object)
+bool CombatPositionMap_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_CombatPositionMap
+}   // namespace ns_CombatPositionMap_lambda_4b841932_operator_call
 
 // @f4 0x1408bf8a0
 namespace ns_CombatPosition_SaveGame {
@@ -128,7 +129,7 @@ extern "C" void CombatPosition_LoadGame(void* self, void* writer)
 namespace ns_CombatPositionMap_ctor {
 class CombatPosition;
 class CombatPositionMap;
-extern "C" CombatPositionMap* BSTSingletonSDMBase_pinstanceS_114;
+extern "C" CombatPositionMap* BSTSingletonSDMBase_pinstanceS_CombatPositionMap;
 
 template <class T> struct BSTSingletonSDMOpStaticBuffer {};
 template <class T, class Policy> struct BSTSDMTraits { typedef Policy Storage; };
@@ -144,7 +145,7 @@ private:
 
 template <> inline CombatPositionMap*& BSTSingletonSDM<CombatPositionMap>::Instance()
 {
-    return BSTSingletonSDMBase_pinstanceS_114;
+    return BSTSingletonSDMBase_pinstanceS_CombatPositionMap;
 }
 
 class BSReadWriteLock {
@@ -201,11 +202,11 @@ private:
     BSReadWriteLock lock;
 };
 
-extern "C" const BSTScatterTableEntry<CombatPositionMap::Key, CombatPosition> BSTScatterTableKernel_deadbeef_179;
+extern "C" const BSTScatterTableEntry<CombatPositionMap::Key, CombatPosition> BSTScatterTableKernel_deadbeef_CombatPositionMap;
 
 // src: PC_PDB_2019 0x1408bf9a0
 CombatPositionMap::CombatPositionMap()
-    : positions(&BSTScatterTableKernel_deadbeef_179), lock(BSReadWriteLock())
+    : positions(&BSTScatterTableKernel_deadbeef_CombatPositionMap), lock(BSReadWriteLock())
 {
     static_assert(offsetof(CombatPositionMap, lock) == 0x38, "position map lock layout");
 }
@@ -215,14 +216,14 @@ CombatPositionMap::CombatPositionMap()
 namespace ns_CombatPositionMap_dtor {
 extern "C" {
     void BSTScatterTableBase_dtor_CombatPositionMap(void* param_rcx);
-    extern uint64_t BSTSingletonSDMBase_pinstanceS_114;
+    extern uint64_t BSTSingletonSDMBase_pinstanceS_CombatPositionMap;
 }
 
 void CombatPositionMap_dtor(void* param_rcx)
 {
     void* param_rcx_adj = (void*)((uint8_t*)param_rcx + 0x10);
     BSTScatterTableBase_dtor_CombatPositionMap(param_rcx_adj);
-    BSTSingletonSDMBase_pinstanceS_114 = 0;
+    BSTSingletonSDMBase_pinstanceS_CombatPositionMap = 0;
 }
 }   // namespace ns_CombatPositionMap_dtor
 
@@ -438,22 +439,22 @@ void CombatPositionMap::ReservePosition(Actor* apActor, NiPoint3 const& arLocati
 }   // namespace ns_CombatPositionMap_ReservePosition
 
 // @f4 0x1408c0890
-namespace ns_CombatPositionMap_UnreservePosition_Actor_CombatPositionMap_POSITION {
+namespace ns_CombatPositionMap_UnreservePosition {
 // src: reasoned name. What the lookup fills in.
 struct LookupScratch {
     void* value;  // 00
 };
 
 void* Actor_GetActorHandle(void* key, LookupScratch* scratch);           // looks the key up
-void* CombatPositionMap_UnreservePosition_CombatPositionMap(void* owner, void* found, uint32_t flags);    // handles what was found
+void* CombatPositionMap_UnreservePosition_BSPointerHandle(void* owner, void* found, uint32_t flags);    // handles what was found
 
 // src: reasoned name. Looks the key up and hands the result to the owner with the flags.
-void* CombatPositionMap_UnreservePosition_Actor_CombatPositionMap_POSITION(void* owner, void* key, uint32_t flags)
+void* CombatPositionMap_UnreservePosition(void* owner, void* key, uint32_t flags)
 {
     LookupScratch scratch;
-    return CombatPositionMap_UnreservePosition_CombatPositionMap(owner, Actor_GetActorHandle(key, &scratch), flags);
+    return CombatPositionMap_UnreservePosition_BSPointerHandle(owner, Actor_GetActorHandle(key, &scratch), flags);
 }
-}   // namespace ns_CombatPositionMap_UnreservePosition_Actor_CombatPositionMap_POSITION
+}   // namespace ns_CombatPositionMap_UnreservePosition
 
 // @f4 0x1408c1790
 namespace ns_CombatPositionMap_LoadGame {
@@ -850,7 +851,7 @@ struct SaveWriter;
 struct PositionTracker;
 
 bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(const ActorHandle* handle, Actor** actor);
-void BGSSaveGameBuffer_SaveFormID_TESForm_u_int(SaveWriter* writer, Actor* actor, unsigned flags);
+void BGSSaveGameBuffer_SaveFormID_TESForm(SaveWriter* writer, Actor* actor, unsigned flags);
 void CombatObjectT_SaveGame_CombatObject(PositionTracker* tracker, SaveWriter* writer);
 
 struct PositionTracker
@@ -870,7 +871,7 @@ void PositionTracker::CombatPositionTracker_SaveGame(SaveWriter* writer)
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&handle, &resolvedActor);
 
     Actor* actor = resolvedActor;
-    BGSSaveGameBuffer_SaveFormID_TESForm_u_int(writer, actor, 0);
+    BGSSaveGameBuffer_SaveFormID_TESForm(writer, actor, 0);
     if (actor)
         actor->handleObject.Release();
 }
@@ -960,7 +961,7 @@ public:
 class CombatPtr
 {
 public:
-    CombatPtr* CombatPtr_ctor_void(void* apObject);
+    CombatPtr* CombatPtr_ctor(void* apObject);
 
     void* pThread;
     void* pObject;
@@ -1087,12 +1088,12 @@ void CombatPositionTracker::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer) throw(
     if (spactor.pActor && spactor.pActor->pCombatController)
     {
         CombatDelegate<CombatPathStateChangeEvent> pathDelegate;
-        pathDelegate.Ptr.CombatPtr_ctor_void(this);
+        pathDelegate.Ptr.CombatPtr_ctor(this);
         pathDelegate.pFunction = &CombatDelegateUtilities::CombatDelegateFactory1<CombatPositionTracker, void, const CombatPathStateChangeEvent&>::EvaluateFunction<&CombatPositionTracker::ProcessEvent>;
         spactor.pActor->pCombatController->Register(CombatEventT_CombatPathStateChangeEvent_uiEventID, pathDelegate);
 
         CombatDelegate<CombatMovementEvent> movementDelegate;
-        movementDelegate.Ptr.CombatPtr_ctor_void(this);
+        movementDelegate.Ptr.CombatPtr_ctor(this);
         movementDelegate.pFunction = &CombatDelegateUtilities::CombatDelegateFactory1<CombatPositionTracker, void, const CombatMovementEvent&>::EvaluateFunction<&CombatPositionTracker::ProcessEvent>;
         spactor.pActor->pCombatController->Register(CombatEventT_CombatMovementEvent_uiEventID, movementDelegate);
     }
@@ -1102,7 +1103,7 @@ void CombatPositionTracker::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer) throw(
 // @f4 0x1408c2210
 namespace ns_CombatPositionTracker_GetObjectType {
 extern uint32_t CombatPositionTracker_GetClassType_local_static_guard;
-extern const char string_539[];
+extern const char str_CombatPositionTracker[];
 extern uint32_t CombatPositionTracker_GetClassType_uiclassType;
 uint32_t CombatObjectBase_GenerateClassType(const void* argument);
 
@@ -1110,14 +1111,14 @@ uint32_t CombatPositionTracker_GetObjectType()
 {
     if ((CombatPositionTracker_GetClassType_local_static_guard & 1) == 0) {
         CombatPositionTracker_GetClassType_local_static_guard |= 1;
-        CombatPositionTracker_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(string_539);
+        CombatPositionTracker_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatPositionTracker);
     }
     return CombatPositionTracker_GetClassType_uiclassType;
 }
 }   // namespace ns_CombatPositionTracker_GetObjectType
 
 // @f4 0x1408c2290
-namespace ns_lambda_183adfb8_operator_call {
+namespace ns_CombatPositionMap_lambda_183adfb8_operator_call {
 struct Node
 {
     uint8_t unk00;
@@ -1135,7 +1136,7 @@ struct NodeRef
     Node* node;
 };
 
-uint32_t lambda_183adfb8_operator_call(NodeRef* a_this, Node* a_node)
+uint32_t CombatPositionMap_lambda_183adfb8_operator_call(NodeRef* a_this, Node* a_node)
 {
     if ((a_node->flags & 0x80) ||
         CombatMathUtilities_pCheckIntersectionFunctionArray[a_node->type][a_this->node->type](a_node, a_this->node) != (bool)(a_node->flags & 1))
@@ -1144,10 +1145,10 @@ uint32_t lambda_183adfb8_operator_call(NodeRef* a_this, Node* a_node)
     }
     return 0;
 }
-}   // namespace ns_lambda_183adfb8_operator_call
+}   // namespace ns_CombatPositionMap_lambda_183adfb8_operator_call
 
 // @f4 0x1408c2300
-namespace ns_lambda_ed91ea8f_operator_call {
+namespace ns_CombatPositionMap_lambda_ed91ea8f_operator_call {
 struct Node
 {
     uint8_t unk00;
@@ -1165,7 +1166,7 @@ struct NodeRef
     Node* node;
 };
 
-uint32_t lambda_ed91ea8f_operator_call(NodeRef* a_this, Node* a_node)
+uint32_t CombatPositionMap_lambda_ed91ea8f_operator_call(NodeRef* a_this, Node* a_node)
 {
     if ((a_node->flags & 0x80) ||
         CombatMathUtilities_pCheckIntersectionFunctionArray[a_node->type][a_this->node->type](a_node, a_this->node) != (bool)(a_node->flags & 1))
@@ -1174,10 +1175,10 @@ uint32_t lambda_ed91ea8f_operator_call(NodeRef* a_this, Node* a_node)
     }
     return 0;
 }
-}   // namespace ns_lambda_ed91ea8f_operator_call
+}   // namespace ns_CombatPositionMap_lambda_ed91ea8f_operator_call
 
 // @f4 0x1408c2370
-namespace ns_lambda_84a3d0a8_operator_call {
+namespace ns_CombatPositionMap_lambda_84a3d0a8_operator_call {
 // src: reasoned name. A collision pair handler (the dispatch tables hold one per pair of shape types).
 typedef void (*CollisionPairHandler)();
 
@@ -1203,7 +1204,7 @@ inline bool Handle(CollisionShapeHeader* shape, CollisionShapeHeader* other)
 }
 
 // src: reasoned name (one instance of a collision filter template). 1 unless the shape takes part (flag 0x80) and the pair handler disagrees with its expected answer (flag bit 0).
-uint32_t lambda_84a3d0a8_operator_call(CollisionPairQuery* query, CollisionShapeHeader* shape)
+uint32_t CombatPositionMap_lambda_84a3d0a8_operator_call(CollisionPairQuery* query, CollisionShapeHeader* shape)
 {
     if (shape->flags & 0x80) {
         if (Handle(shape, query->other) != (shape->flags & 1)) {
@@ -1212,14 +1213,14 @@ uint32_t lambda_84a3d0a8_operator_call(CollisionPairQuery* query, CollisionShape
     }
     return 1;
 }
-}   // namespace ns_lambda_84a3d0a8_operator_call
+}   // namespace ns_CombatPositionMap_lambda_84a3d0a8_operator_call
 
 // @f4 0x1408c23e0
-namespace ns_lambda_522c9eb8_operator_call {
+namespace ns_CombatPositionMap_lambda_522c9eb8_operator_call {
 class BGSSaveGameBuffer;
 class CombatPosition;
 class TESForm;
-uint64_t lambda_522c9eb8_operator_call(uint64_t *a1,uint32_t *a2,uint8_t *a3);
+uint64_t CombatPositionMap_lambda_522c9eb8_operator_call(uint64_t *a1,uint32_t *a2,uint8_t *a3);
 class BGSSaveGameBuffer {
 public:
     void SaveFormID(TESForm const *, unsigned int);
@@ -1240,7 +1241,7 @@ static __forceinline void DecRefCount(uint8_t *obj)
     }
 }
 
-uint64_t lambda_522c9eb8_operator_call(uint64_t *a1,uint32_t *a2,uint8_t *a3)
+uint64_t CombatPositionMap_lambda_522c9eb8_operator_call(uint64_t *a1,uint32_t *a2,uint8_t *a3)
 {
     uint8_t *self;
     struct { uint8_t *v; } w_v3;
@@ -1260,10 +1261,10 @@ uint64_t lambda_522c9eb8_operator_call(uint64_t *a1,uint32_t *a2,uint8_t *a3)
     ((CombatPosition *)(a3))->SaveGame((BGSSaveGameBuffer *)(*(uint8_t **)*a1));
     return 1;
 }
-}   // namespace ns_lambda_522c9eb8_operator_call
+}   // namespace ns_CombatPositionMap_lambda_522c9eb8_operator_call
 
 // @f4 0x1408c24b0
-namespace ns_lambda_6450b810_operator_call {
+namespace ns_CombatPositionMap_lambda_6450b810_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -1277,24 +1278,24 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS_2;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_6450b810_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool CombatPositionMap_lambda_6450b810_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_6450b810_operator_call
+}   // namespace ns_CombatPositionMap_lambda_6450b810_operator_call
 
 // @f4 0x1408c2530
-namespace ns_lambda_62b0af7d_operator_call {
+namespace ns_CombatPositionMap_lambda_62b0af7d_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -1308,48 +1309,48 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_62b0af7d_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool CombatPositionMap_lambda_62b0af7d_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_62b0af7d_operator_call
+}   // namespace ns_CombatPositionMap_lambda_62b0af7d_operator_call
 
 // @f4 0x1408c25c0
-namespace ns_lambda_aa1eb00c_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_CombatPositionMap_lambda_aa1eb00c_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_aa1eb00c_operator_call(void*, void* entry)
+bool CombatPositionMap_lambda_aa1eb00c_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_aa1eb00c_operator_call
+}   // namespace ns_CombatPositionMap_lambda_aa1eb00c_operator_call
 
 // @f4 0x1408c25e0
-namespace ns_lambda_aa1eb00c_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_CombatPositionMap_lambda_aa1eb00c_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
 // Hands the object to the global manager and reports success.
-bool lambda_aa1eb00c_helper_func_cdecl(void* object) {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, object);
+bool CombatPositionMap_lambda_aa1eb00c_helper_func_cdecl(void* object) {
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, object);
     return true;
 }
-}   // namespace ns_lambda_aa1eb00c_helper_func_cdecl
+}   // namespace ns_CombatPositionMap_lambda_aa1eb00c_helper_func_cdecl
 
 // @f4 0x1408c2630
-namespace ns_lambda_b0cc8873_operator_call {
+namespace ns_CombatPositionMap_lambda_b0cc8873_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1357,26 +1358,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_b0cc8873_operator_call(void* context, ManagedObject* const& object)
+bool CombatPositionMap_lambda_b0cc8873_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_b0cc8873_operator_call
+}   // namespace ns_CombatPositionMap_lambda_b0cc8873_operator_call
 
 // @f4 0x1408c2680
-namespace ns_lambda_b0cc8873_helper_func_cdecl {
+namespace ns_CombatPositionMap_lambda_b0cc8873_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1384,50 +1385,50 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_b0cc8873_helper_func_cdecl(ManagedObject* const& object)
+bool CombatPositionMap_lambda_b0cc8873_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_b0cc8873_helper_func_cdecl
+}   // namespace ns_CombatPositionMap_lambda_b0cc8873_helper_func_cdecl
 
 // @f4 0x1408c2740
-namespace ns_BSCRC32_CRC_CombatPositionMap_Key_CombatPositionMap_Key_u_int {
+namespace ns_BSCRC32_CRC_CombatPositionMap_Key {
 extern "C" {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* out, uint64_t value, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
-// BSCRC32_CRC_CombatPositionMap_Key_CombatPositionMap_Key_u_int: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_CombatPositionMap_Key_CombatPositionMap_Key_u_int(uint64_t* value, uint32_t seed)
+// BSCRC32_CRC_CombatPositionMap_Key: hash a 64-bit value with the supplied seed.
+uint32_t BSCRC32_CRC_CombatPositionMap_Key(uint64_t* value, uint32_t seed)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_CombatPositionMap_Key_CombatPositionMap_Key_u_int
+}   // namespace ns_BSCRC32_CRC_CombatPositionMap_Key
 
 // @f4 0x1408c2760
-namespace ns_BSCRC32_CRC_CombatPositionMap_Key_CombatPositionMap_Key_u_int_BSIntToType_8 {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t*, uint64_t, uint32_t);
+namespace ns_BSCRC32_CRC_CombatPositionMap_Key_BSIntToType {
+void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
-uint32_t BSCRC32_CRC_CombatPositionMap_Key_CombatPositionMap_Key_u_int_BSIntToType_8(uint64_t* source, uint32_t scale, uint32_t count)
+uint32_t BSCRC32_CRC_CombatPositionMap_Key_BSIntToType(uint64_t* source, uint32_t scale, uint32_t count)
 {
     uint32_t value;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&value, *source, scale);
+    BSCRC32_GenerateCRC_uint64(&value, *source, scale);
     return value;
 }
-}   // namespace ns_BSCRC32_CRC_CombatPositionMap_Key_CombatPositionMap_Key_u_int_BSIntToType_8
+}   // namespace ns_BSCRC32_CRC_CombatPositionMap_Key_BSIntToType
 
 // @f4 0x1408c2780
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_CombatPositionMap {
@@ -1491,45 +1492,45 @@ bool ScatterTable::BSTScatterTableKernel_ConditionalRemoveAt_CombatPositionMap(S
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_CombatPositionMap
 
 // @f4 0x1408c2850
-namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_CreateDelegate_CombatPositionMap {
-void CombatPtr_ctor_void(void*);
-void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatPtr_CombatMovementEvent(void);
+namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_CreateDelegate_CombatMovementEvent {
+void CombatPtr_ctor(void*);
+void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatMovementEvent(void);
 
 struct Object {
     uint8_t pad0[0x10];
     void* vtable;
 };
 
-void* CombatDelegateUtilities_CombatDelegateFactory1_CreateDelegate_CombatPositionMap(void* apArg1)
+void* CombatDelegateUtilities_CombatDelegateFactory1_CreateDelegate_CombatMovementEvent(void* apArg1)
 {
-    CombatPtr_ctor_void(apArg1);
+    CombatPtr_ctor(apArg1);
     Object* obj = static_cast<Object*>(apArg1);
-    obj->vtable = &CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatPtr_CombatMovementEvent;
+    obj->vtable = &CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatMovementEvent;
     return apArg1;
 }
-}   // namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_CreateDelegate_CombatPositionMap
+}   // namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_CreateDelegate_CombatMovementEvent
 
 // @f4 0x1408c2880
-namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_CreateDelegate_CombatPositionMap_2 {
-void CombatPtr_ctor_void(void*);
-void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatPositionMap(void);
+namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_CreateDelegate_CombatPositionTracker {
+void CombatPtr_ctor(void*);
+void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatPositionTracker(void);
 
 struct Object {
     uint8_t pad0[0x10];
     void* vtable;
 };
 
-void* CombatDelegateUtilities_CombatDelegateFactory1_CreateDelegate_CombatPositionMap_2(void* apArg1)
+void* CombatDelegateUtilities_CombatDelegateFactory1_CreateDelegate_CombatPositionTracker(void* apArg1)
 {
-    CombatPtr_ctor_void(apArg1);
+    CombatPtr_ctor(apArg1);
     Object* obj = static_cast<Object*>(apArg1);
-    obj->vtable = &CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatPositionMap;
+    obj->vtable = &CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatPositionTracker;
     return apArg1;
 }
-}   // namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_CreateDelegate_CombatPositionMap_2
+}   // namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_CreateDelegate_CombatPositionTracker
 
 // @f4 0x1408c28b0
-namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatPtr_CombatMovementEvent {
+namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatMovementEvent {
 struct Arg1;
 
 struct Member8_Arg1
@@ -1543,31 +1544,31 @@ struct Arg1
 	Member8_Arg1 k8;
 };
 
-extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_114;
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_CombatPositionMap;
 void CombatPtr_GetObjectA();
 void CombatPositionMap_ReservePosition(unsigned __int64, unsigned __int64, void*, unsigned int);
 
-void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatPtr_CombatMovementEvent(void*, Arg1* apArg1)
+void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatMovementEvent(void*, Arg1* apArg1)
 {
 	CombatPtr_GetObjectA();
-	CombatPositionMap_ReservePosition(BSTSingletonSDMBase_pinstanceS_114, apArg1->u0, &apArg1->k8, 0);
+	CombatPositionMap_ReservePosition(BSTSingletonSDMBase_pinstanceS_CombatPositionMap, apArg1->u0, &apArg1->k8, 0);
 }
-}   // namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatPtr_CombatMovementEvent
+}   // namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatMovementEvent
 
 // @f4 0x1408c28e0
-namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatPositionMap {
+namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatPositionTracker {
 void CombatPositionTracker_ProcessEvent(void*, void*);
 void* CombatPtr_GetObjectA(void*, void*);
 
-void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatPositionMap(void* apArg1, void* apArg2)
+void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatPositionTracker(void* apArg1, void* apArg2)
 {
     void* result = CombatPtr_GetObjectA(apArg1, apArg2);
     CombatPositionTracker_ProcessEvent(result, apArg2);
 }
-}   // namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatPositionMap
+}   // namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatPositionTracker
 
 // @f4 0x1408c2910
-namespace ns_BSTScatterTableBase_ForEachImpl_lambda_522c9eb8 {
+namespace ns_BSTScatterTableBase_ForEachImpl_CombatPositionMap {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
 public:
@@ -1647,7 +1648,7 @@ public:
 
     // BSTScatterTableBase<...>::ForEachImpl<_lambda_522c9eb88a9daa13a9fb81cd1238e5b2_>  // src: modding community (Buffout 4 PDB)
     template <class F>
-    void BSTScatterTableBase_ForEachImpl_lambda_522c9eb8(F& functor);
+    void BSTScatterTableBase_ForEachImpl_CombatPositionMap(F& functor);
 
     uint32_t pad00;
     uint32_t capacity;
@@ -1658,14 +1659,14 @@ public:
 // _lambda_522c9eb88a9daa13a9fb81cd1238e5b2_: the work done on each position (its type has no name in C++).
 struct Work522c9eb8 {
     // _lambda_522c9eb88a9daa13a9fb81cd1238e5b2_::operator()  // src: modding community (Buffout 4 PDB)
-    BSContainer::ForEachResult lambda_522c9eb8_operator_call(CombatPositionMap::Key& key, CombatPosition& value);
+    BSContainer::ForEachResult CombatPositionMap_lambda_522c9eb8_operator_call(CombatPositionMap::Key& key, CombatPosition& value);
 
-    BSContainer::ForEachResult operator()(CombatPositionMap::Key& key, CombatPosition& value) { return lambda_522c9eb8_operator_call(key, value); }
+    BSContainer::ForEachResult operator()(CombatPositionMap::Key& key, CombatPosition& value) { return CombatPositionMap_lambda_522c9eb8_operator_call(key, value); }
 };
 
 // Calls the functor on each used entry until it says to stop.
 template <>
-void PositionTable::BSTScatterTableBase_ForEachImpl_lambda_522c9eb8<Work522c9eb8>(Work522c9eb8& functor)
+void PositionTable::BSTScatterTableBase_ForEachImpl_CombatPositionMap<Work522c9eb8>(Work522c9eb8& functor)
 {
     Entry* entry = 0;
     Entry* last = 0;
@@ -1690,7 +1691,7 @@ void PositionTable::BSTScatterTableBase_ForEachImpl_lambda_522c9eb8<Work522c9eb8
         } while (entry < last && !entry->next);
     }
 }
-}   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_522c9eb8
+}   // namespace ns_BSTScatterTableBase_ForEachImpl_CombatPositionMap
 
 // @f4 0x1408c2a00
 namespace ns_BSTScatterTableKernel_GetAt_CombatPositionMap {
@@ -1753,7 +1754,7 @@ bool BSTScatterTableKernel_GetAt_CombatPositionMap(Table* table, Entry* entries,
 }   // namespace ns_BSTScatterTableKernel_GetAt_CombatPositionMap
 
 // @f4 0x1408c2ac0
-namespace ns_BSTScatterTableBase_KillTable_void_CombatPositionMap_Key_CombatPosition_bool {
+namespace ns_BSTScatterTableBase_KillTable_CombatPositionMap {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -1768,7 +1769,7 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void BSTScatterTableBase_KillTable_void_CombatPositionMap_Key_CombatPosition_bool(uint8_t* self, void (*fn)(void*, void*), bool freeTable) {
+void BSTScatterTableBase_KillTable_CombatPositionMap(uint8_t* self, void (*fn)(void*, void*), bool freeTable) {
     uint8_t* table = *reinterpret_cast<uint8_t**>(self + 0x20);
     if (table != nullptr) {
         uint32_t i = *reinterpret_cast<const uint32_t*>(self + 4);
@@ -1792,10 +1793,10 @@ void BSTScatterTableBase_KillTable_void_CombatPositionMap_Key_CombatPosition_boo
     *reinterpret_cast<uint32_t*>(self + 8) = cap;
     *reinterpret_cast<uint32_t*>(self + 0xc) = cap;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_void_CombatPositionMap_Key_CombatPosition_bool
+}   // namespace ns_BSTScatterTableBase_KillTable_CombatPositionMap
 
 // @f4 0x1408c2d70
-namespace ns_BSTScatterTableBase_SetAtImpl_CombatPositionMap {
+namespace ns_BSTScatterTableBase_SetAtImpl_CombatPositionMap_Key_CombatPosition_BSTScatterTableKernel {
 struct ScatterTable {
     uint64_t state;
     uint64_t count;
@@ -1805,20 +1806,20 @@ struct ScatterTable {
 };
 
 void BSTScatterTableBase_Rehash_CombatPositionMap(ScatterTable* table);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt_CombatPositionMap(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
+bool BSTScatterTableKernel_SetAt_CombatPositionMap_Key_CombatPosition_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_CombatPositionMap(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+void BSTScatterTableBase_SetAtImpl_CombatPositionMap_Key_CombatPosition_BSTScatterTableKernel(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatPositionMap(table, table->entries, keyHash, key, value, extra)) {
+    while (!BSTScatterTableKernel_SetAt_CombatPositionMap_Key_CombatPosition_NoOpPreviousValueFunctor(table, table->entries, keyHash, key, value, extra)) {
         BSTScatterTableBase_Rehash_CombatPositionMap(table);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_CombatPositionMap
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_CombatPositionMap_Key_CombatPosition_BSTScatterTableKernel
 
 // @f4 0x1408c2e10
 namespace ns_AutoRegisterCombatObject_CombatPositionTracker_ctor {
@@ -1836,16 +1837,16 @@ struct Registrant {
     void* vtable;
 };
 
-extern char AutoRegisterFactory_vftable_136;
+extern char AutoRegisterFactory_vftable_CombatPositionTracker;
 extern char AutoRegisterCombatObject_CombatPositionTracker_vftable;
 extern unsigned int CombatPositionTracker_GetClassType_uiclassType;
 extern unsigned int CombatPositionTracker_GetClassType_local_static_guard;
 
 unsigned int CombatObjectBase_GenerateClassType(const char* name);
-Holder* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* result, unsigned int key, int flag);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(Manager* manager);
+Holder* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(unsigned int* result, unsigned int key, int flag);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(Manager* manager);
 
 // Registers the object with the factory manager, retrying until it is accepted.
 Registrant* AutoRegisterCombatObject_CombatPositionTracker_ctor(Registrant* object)
@@ -1859,12 +1860,12 @@ Registrant* AutoRegisterCombatObject_CombatPositionTracker_ctor(Registrant* obje
     unsigned int key = id;
     char extra;
     Registrant* target = object;
-    object->vtable = &AutoRegisterFactory_vftable_136;
-    Manager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&handle, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatPositionTracker;
+    Manager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&handle, id, 0);
     id = handle;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, id, &key, &target, &extra)) {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, id, &key, &target, &extra)) {
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
     object->vtable = &AutoRegisterCombatObject_CombatPositionTracker_vftable;
     return object;
@@ -1872,7 +1873,7 @@ Registrant* AutoRegisterCombatObject_CombatPositionTracker_ctor(Registrant* obje
 }   // namespace ns_AutoRegisterCombatObject_CombatPositionTracker_ctor
 
 // @f4 0x1408c2f00
-namespace ns_AutoRegisterCreator_ctor_CombatPositionMap {
+namespace ns_AutoRegisterCreator_ctor_CombatPositionTracker {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatObjectBase;
@@ -1895,7 +1896,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -1905,7 +1906,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -1920,7 +1921,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -1939,10 +1940,10 @@ AutoRegisterCreator<CombatPositionTracker, BSTCreateFactoryManager<uint32_t, Com
     : AutoRegisterFactory<BSTDerivedCreator<CombatPositionTracker, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatPositionMap
+}   // namespace ns_AutoRegisterCreator_ctor_CombatPositionTracker
 
 // @f4 0x1408c2f50
-namespace ns_AutoRegisterFactory_ctor_CombatPositionMap {
+namespace ns_AutoRegisterFactory_ctor_CombatPositionTracker {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatObjectBase;
@@ -1965,7 +1966,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -1975,7 +1976,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -1989,14 +1990,14 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatPositionTracker, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatPositionMap
+}   // namespace ns_AutoRegisterFactory_ctor_CombatPositionTracker
 
 // @f4 0x1408c3140
 namespace ns_CombatDelegate_void_cdecl_CombatMovementEvent_ctor {
 extern "C" {
-    void CombatPtr_ctor_void(void* param);
+    void CombatPtr_ctor(void* param);
 }
 
 struct TargetObject {
@@ -2007,7 +2008,7 @@ struct TargetObject {
 };
 
 TargetObject* CombatDelegate_void_cdecl_CombatMovementEvent_ctor(TargetObject* self, void* unk_arg1, void* unk_arg2) {
-    CombatPtr_ctor_void(self);
+    CombatPtr_ctor(self);
     ((TargetObject*)self)->unk_field_2 = unk_arg2;
     return self;
 }
@@ -2016,7 +2017,7 @@ TargetObject* CombatDelegate_void_cdecl_CombatMovementEvent_ctor(TargetObject* s
 // @f4 0x1408c3410
 namespace ns_BSTScatterTableBase_dtor_CombatPositionMap {
 extern "C" {
-void BSTScatterTableKernel_NoOpFunctor_CombatPositionMap_Key_CombatPosition(void* entry, void* val);
+void BSTScatterTableKernel_NoOpFunctor_CombatPositionMap(void* entry, void* val);
 void MemoryManager_UpdateInitState(void* a, void* b);
 void MemoryManager_Deallocate(void* a, void* b, uint64_t c);
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -2031,7 +2032,7 @@ void BSTScatterTableBase_dtor_CombatPositionMap(uint8_t* self)
         while (count) {
             --count;
             if (*reinterpret_cast<void**>(entries + 24)) {
-                BSTScatterTableKernel_NoOpFunctor_CombatPositionMap_Key_CombatPosition(entries, entries + 8);
+                BSTScatterTableKernel_NoOpFunctor_CombatPositionMap(entries, entries + 8);
                 *reinterpret_cast<void**>(entries + 24) = nullptr;
             }
             entries += 32;
@@ -2085,7 +2086,7 @@ void* AutoRegisterCombatObject_CombatPositionTracker_scalar_deleting_dtor(Polymo
 }   // namespace ns_AutoRegisterCombatObject_CombatPositionTracker_scalar_deleting_dtor
 
 // @f4 0x1408c36c0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatPositionMap {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatPositionTracker {
 class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
@@ -2116,10 +2117,10 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatPositionTracker_ScalarD
     }
     return creator;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatPositionMap
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatPositionTracker
 
 // @f4 0x1408c3710
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatPositionMap {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatPositionTracker {
 class CombatObjectBase;
 struct MemoryManager;
 
@@ -2135,7 +2136,7 @@ class IBSTCreator
 public:
     virtual ~IBSTCreator() {}
 
-    IBSTCreator* AutoRegisterFactory_scalar_deleting_dtor_CombatPositionMap(uint8_t flags)
+    IBSTCreator* AutoRegisterFactory_scalar_deleting_dtor_CombatPositionTracker(uint8_t flags)
     {
         this->IBSTCreator::~IBSTCreator();
         if (flags & 1)
@@ -2149,10 +2150,10 @@ public:
 };
 
 template class IBSTCreator<CombatObjectBase>;
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatPositionMap
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatPositionTracker
 
 // @f4 0x1408c3760
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatPositionMap {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatPositionTracker {
 class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
@@ -2183,7 +2184,7 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatPositionTracker_ScalarDel
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatPositionMap
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatPositionTracker
 
 // @f4 0x1408c37b0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_CombatPositionMap {
@@ -2488,7 +2489,7 @@ ScatterIterator20 ScatterTable20Ends::BSTScatterTableBase_EndImpl_CombatPosition
 }   // namespace ns_BSTScatterTableBase_EndImpl_CombatPositionMap
 
 // @f4 0x1408c3ad0
-namespace ns_BSTHashMapBase_GetAt_CombatPositionMap {
+namespace ns_BSTHashMapBase_GetAt_CombatPositionMap_Key_CombatPosition_BSTScatterTableHeapAllocator {
 struct Vec2 {
     uint32_t x;
     uint32_t y;
@@ -2506,7 +2507,7 @@ struct Src {
     Vec4 b;
 };
 
-extern "C" void BSTHashMapBase_GetAt_CombatPositionMap(void* unused, Src** srcPtr, Vec2* outA, Vec4* outB)
+extern "C" void BSTHashMapBase_GetAt_CombatPositionMap_Key_CombatPosition_BSTScatterTableHeapAllocator(void* unused, Src** srcPtr, Vec2* outA, Vec4* outB)
 {
     Src* src = *srcPtr;
     if (src == nullptr) {
@@ -2522,13 +2523,13 @@ extern "C" void BSTHashMapBase_GetAt_CombatPositionMap(void* unused, Src** srcPt
     outB->z = src2->b.z;
     outB->w = src2->b.w;
 }
-}   // namespace ns_BSTHashMapBase_GetAt_CombatPositionMap
+}   // namespace ns_BSTHashMapBase_GetAt_CombatPositionMap_Key_CombatPosition_BSTScatterTableHeapAllocator
 
 // @f4 0x1408c3b10
-namespace ns_BSTHashMapBase_GetAt_CombatPositionMap_Key_CombatPosition {
+namespace ns_BSTHashMapBase_GetAt_CombatPositionMap_Key_CombatPosition_BSTDefaultScatterTable {
 struct HashTable;
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t& hash, void* key, uint32_t seed);  // CalculateCRC32_64 (src: F4SE 0.6.23 GameUtilities.cpp)
+void BSCRC32_GenerateCRC_uint64(uint32_t& hash, void* key, uint32_t seed);  // CalculateCRC32_64 (src: F4SE 0.6.23 GameUtilities.cpp)
 bool BSTScatterTableKernel_GetAt_CombatPositionMap(HashTable* table, void* entries, uint32_t hash, void* const& key, void*& value);
 
 struct HashTable
@@ -2536,7 +2537,7 @@ struct HashTable
     bool Lookup(void* const& key, void*& value)
     {
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, key, 0);
+        BSCRC32_GenerateCRC_uint64(hash, key, 0);
         return BSTScatterTableKernel_GetAt_CombatPositionMap(this, entries, hash, key, value);
     }
 
@@ -2551,18 +2552,18 @@ struct TableOwner
 };
 
 // Looks a key up in the owner's table and returns whether it was found.
-bool BSTHashMapBase_GetAt_CombatPositionMap_Key_CombatPosition(TableOwner* owner, void* const& key, void*& value)
+bool BSTHashMapBase_GetAt_CombatPositionMap_Key_CombatPosition_BSTDefaultScatterTable(TableOwner* owner, void* const& key, void*& value)
 {
     return owner->table.Lookup(key, value);
 }
-}   // namespace ns_BSTHashMapBase_GetAt_CombatPositionMap_Key_CombatPosition
+}   // namespace ns_BSTHashMapBase_GetAt_CombatPositionMap_Key_CombatPosition_BSTDefaultScatterTable
 
 // @f4 0x1408c3c00
-namespace ns_BSTScatterTableBase_GetAtImpl_CombatPositionMap_Key_CombatPosition {
-// BSTScatterTableBase_GetAtImpl_CombatPositionMap_Key_CombatPosition: hashes a pointer key and inserts (key, value) into this hash table.
+namespace ns_BSTScatterTableBase_GetAtImpl_CombatPositionMap {
+// BSTScatterTableBase_GetAtImpl_CombatPositionMap: hashes a pointer key and inserts (key, value) into this hash table.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* a_out, void* a_data, uint32_t a_seed);  // hashes a pointer-sized key
+void BSCRC32_GenerateCRC_uint64(uint32_t* a_out, void* a_data, uint32_t a_seed);  // hashes a pointer-sized key
 
 struct Table
 {
@@ -2573,22 +2574,22 @@ struct Table
 	void*    entries;  // 20
 
 	void BSTScatterTableKernel_GetAt_CombatPositionMap(void* a_entries, uint32_t a_hash, void* const& a_key, void* a_value);
-	void BSTScatterTableBase_GetAtImpl_CombatPositionMap_Key_CombatPosition(void* const& a_key, void* a_value);
+	void BSTScatterTableBase_GetAtImpl_CombatPositionMap(void* const& a_key, void* a_value);
 };
 
-void Table::BSTScatterTableBase_GetAtImpl_CombatPositionMap_Key_CombatPosition(void* const& a_key, void* a_value)
+void Table::BSTScatterTableBase_GetAtImpl_CombatPositionMap(void* const& a_key, void* a_value)
 {
 	Table* t = this;
 	uint32_t hash;
-	BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, a_key, 0);
+	BSCRC32_GenerateCRC_uint64(&hash, a_key, 0);
 	t->BSTScatterTableKernel_GetAt_CombatPositionMap(t->entries, hash, a_key, a_value);
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_CombatPositionMap_Key_CombatPosition
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_CombatPositionMap
 
 // @f4 0x1408c3c60
 namespace ns_CombatPositionTracker_GetClassType {
 extern uint32_t CombatPositionTracker_GetClassType_local_static_guard;
-extern const char string_539[];
+extern const char str_CombatPositionTracker[];
 extern uint32_t CombatPositionTracker_GetClassType_uiclassType;
 uint32_t CombatObjectBase_GenerateClassType(const void* argument);
 
@@ -2596,7 +2597,7 @@ uint32_t CombatPositionTracker_GetClassType()
 {
     if ((CombatPositionTracker_GetClassType_local_static_guard & 1) == 0) {
         CombatPositionTracker_GetClassType_local_static_guard |= 1;
-        CombatPositionTracker_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(string_539);
+        CombatPositionTracker_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatPositionTracker);
     }
     return CombatPositionTracker_GetClassType_uiclassType;
 }
@@ -2660,24 +2661,24 @@ Entry* BSTScatterTableKernel_GetOccupied_CombatPositionMap(Entry* a_begin, Entry
 // @f4 0x1408c3d10
 namespace ns_BSTScatterTableDefaultHashPolicy_CombatPositionMap_Key_Hash {
 // Hashes one 64-bit value and stores the result through the first pointer.
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t value, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
 
 // Hashes the value the caller points at, starting from a zero seed.
 uint32_t BSTScatterTableDefaultHashPolicy_CombatPositionMap_Key_Hash(void* unused, const uint64_t* value)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *value, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *value, 0);
     return hash;
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_CombatPositionMap_Key_Hash
 
 // @f4 0x1408c3da0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_CombatPositionMap_Key_CombatPosition {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_CombatPositionMap {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_CombatPositionMap_Key_CombatPosition()
+void BSTScatterTableKernel_NoOpFunctor_CombatPositionMap()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_CombatPositionMap_Key_CombatPosition
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_CombatPositionMap
 
 // @f4 0x1408c3db0
 namespace ns_CombatMovementEvent_QActor {
@@ -2733,7 +2734,7 @@ void* PlayerCharacter_QBulletAutoAim(MemberOwner720* owner)
 }   // namespace ns_PlayerCharacter_QBulletAutoAim
 
 // @f4 0x1408c3de0
-namespace ns_BSTHashMapBase_QContainsKey_CombatPositionMap_Key {
+namespace ns_BSTHashMapBase_QContainsKey_CombatPositionMap {
 struct Object;
 
 struct Object
@@ -2742,13 +2743,13 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_QContainsKeyImpl_CombatPositionMap_Key(void*);
+void BSTScatterTableBase_QContainsKeyImpl_CombatPositionMap(void*);
 
-void BSTHashMapBase_QContainsKey_CombatPositionMap_Key(Object* apArg1)
+void BSTHashMapBase_QContainsKey_CombatPositionMap(Object* apArg1)
 {
-    BSTScatterTableBase_QContainsKeyImpl_CombatPositionMap_Key(&apArg1->m8);
+    BSTScatterTableBase_QContainsKeyImpl_CombatPositionMap(&apArg1->m8);
 }
-}   // namespace ns_BSTHashMapBase_QContainsKey_CombatPositionMap_Key
+}   // namespace ns_BSTHashMapBase_QContainsKey_CombatPositionMap
 
 // @f4 0x1408c3df0
 namespace ns_BSTScatterTableKernel_QContainsKey_CombatPositionMap {
@@ -2782,7 +2783,7 @@ unsigned char BSTScatterTableKernel_QContainsKey_CombatPositionMap(__int64 obj, 
 }   // namespace ns_BSTScatterTableKernel_QContainsKey_CombatPositionMap
 
 // @f4 0x1408c3e40
-namespace ns_BSTScatterTableBase_QContainsKeyImpl_CombatPositionMap_Key {
+namespace ns_BSTScatterTableBase_QContainsKeyImpl_CombatPositionMap {
 struct Key {
     uint32_t a;
     uint32_t b;
@@ -2805,12 +2806,12 @@ struct HashMap {
     uint8_t* table;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* out, uint64_t key, int flag);
+void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t key, int flag);
 
-char BSTScatterTableBase_QContainsKeyImpl_CombatPositionMap_Key(HashMap* map, Key* key)
+char BSTScatterTableBase_QContainsKeyImpl_CombatPositionMap(HashMap* map, Key* key)
 {
     uint32_t hash[2];
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, *(uint64_t*)key, 0);
+    BSCRC32_GenerateCRC_uint64(hash, *(uint64_t*)key, 0);
     Entry* found;
     found = nullptr;
     if (map->table)
@@ -2835,7 +2836,7 @@ char BSTScatterTableBase_QContainsKeyImpl_CombatPositionMap_Key(HashMap* map, Ke
     }
     return found != nullptr;
 }
-}   // namespace ns_BSTScatterTableBase_QContainsKeyImpl_CombatPositionMap_Key
+}   // namespace ns_BSTScatterTableBase_QContainsKeyImpl_CombatPositionMap
 
 // @f4 0x1408c3f30
 namespace ns_CombatInventory_QRawMaxRange {
@@ -2859,7 +2860,7 @@ extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* initState);
 void* MemoryManager_Allocate(void* heap, size_t size, unsigned int alignment, bool aligned);
 void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned int* hash, unsigned __int64 key, unsigned int seed);
+void BSCRC32_GenerateCRC_uint64(unsigned int* hash, unsigned __int64 key, unsigned int seed);
 
 struct Entry_BSTScatterTableBase_Rehash_CombatPositionMap
 {
@@ -2880,7 +2881,7 @@ struct Table_BSTScatterTableBase_Rehash_CombatPositionMap
     Entry_BSTScatterTableBase_Rehash_CombatPositionMap* entries;
 };
 
-void BSTScatterTableKernel_SetAt_CombatPositionMap_2(Table_BSTScatterTableBase_Rehash_CombatPositionMap* table, Entry_BSTScatterTableBase_Rehash_CombatPositionMap* entries, unsigned int hash, Entry_BSTScatterTableBase_Rehash_CombatPositionMap* source);
+void BSTScatterTableKernel_SetAt_CombatPositionMap_Key_CombatPosition_BSTScatterTableHeapAllocator(Table_BSTScatterTableBase_Rehash_CombatPositionMap* table, Entry_BSTScatterTableBase_Rehash_CombatPositionMap* entries, unsigned int hash, Entry_BSTScatterTableBase_Rehash_CombatPositionMap* source);
 
 void BSTScatterTableBase_Rehash_CombatPositionMap(Table_BSTScatterTableBase_Rehash_CombatPositionMap* table)
 {
@@ -2914,8 +2915,8 @@ void BSTScatterTableBase_Rehash_CombatPositionMap(Table_BSTScatterTableBase_Reha
             if (e->next)
             {
                 unsigned int hash;
-                BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, e->key, 0);
-                BSTScatterTableKernel_SetAt_CombatPositionMap_2(table, table->entries, hash, e);
+                BSCRC32_GenerateCRC_uint64(&hash, e->key, 0);
+                BSTScatterTableKernel_SetAt_CombatPositionMap_Key_CombatPosition_BSTScatterTableHeapAllocator(table, table->entries, hash, e);
             }
             ++e;
         }
@@ -2925,6 +2926,176 @@ void BSTScatterTableBase_Rehash_CombatPositionMap(Table_BSTScatterTableBase_Reha
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_CombatPositionMap
+
+// @f4 0x1408c40b0
+namespace ns_BSTHashMapBase_Remove_CombatPositionMap {
+struct UnkTable
+{
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    void* unk20;
+};
+
+struct UnkOwner
+{
+    uint64_t unk00;
+    UnkTable table;
+};
+
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
+void BSTScatterTableKernel_ConditionalRemoveAt_CombatPositionMap(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
+
+void BSTHashMapBase_Remove_CombatPositionMap(UnkOwner* owner, uint64_t* key)
+{
+    UnkTable* table = &owner->table;
+    uint32_t hash;
+    bool result;
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSTScatterTableKernel_ConditionalRemoveAt_CombatPositionMap(table, table->unk20, hash, key, &result);
+}
+}   // namespace ns_BSTHashMapBase_Remove_CombatPositionMap
+
+// @f4 0x1408c4100
+namespace ns_BSTScatterTableKernel_Remove_CombatPositionMap {
+struct ScatterTable64;
+struct ScatterTableEntry64;
+
+// The removed entry's copy.  src: reasoned name
+struct RemovedEntry {
+    uint64_t key;
+    uint64_t value;
+};
+
+bool BSTScatterTableKernel_ConditionalRemoveAt_CombatPositionMap(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
+
+// Removes the key, discarding the removed entry.
+bool BSTScatterTableKernel_Remove_CombatPositionMap(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key)
+{
+    RemovedEntry removed;
+    return BSTScatterTableKernel_ConditionalRemoveAt_CombatPositionMap(table, entries, count, key, &removed);
+}
+}   // namespace ns_BSTScatterTableKernel_Remove_CombatPositionMap
+
+// @f4 0x1408c4120
+namespace ns_BSTScatterTableBase_RemoveImpl_CombatPositionMap {
+struct HashMap
+{
+	uint64_t unk00;  // 00
+	uint64_t unk08;  // 08
+	uint64_t unk10;  // 10
+	uint64_t unk18;  // 18
+	void* entries;   // 20
+};
+
+void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
+bool BSTScatterTableKernel_ConditionalRemoveAt_CombatPositionMap(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
+
+bool BSTScatterTableBase_RemoveImpl_CombatPositionMap(HashMap* a_map, void** a_key)
+{
+	uint32_t hash;
+	bool result;
+	BSCRC32_GenerateCRC_uint64(&hash, *a_key, 0);
+	return BSTScatterTableKernel_ConditionalRemoveAt_CombatPositionMap(a_map, a_map->entries, hash, a_key, &result);
+}
+}   // namespace ns_BSTScatterTableBase_RemoveImpl_CombatPositionMap
+
+// @f4 0x1408c4190
+namespace ns_BSTScatterTableKernel_SetAt_CombatPositionMap_Key_CombatPosition_BSTScatterTableHeapAllocator {
+struct SetEntry
+{
+    uint64_t key;
+    uint64_t data[2];
+    SetEntry* next;
+};
+
+struct SetTable
+{
+    uint32_t unknown;
+    uint32_t capacity;
+    uint32_t freeCount;
+    uint32_t freeCursor;
+    SetEntry* chainEnd;
+};
+
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
+
+inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
+{
+    SetEntry* result = 0;
+    if (table->freeCount) {
+        do {
+            table->freeCursor = (table->freeCursor - 1) & (table->capacity - 1);
+            SetEntry* entry = &entries[table->freeCursor];
+            if (!entry->next) {
+                result = entry;
+            }
+        } while (!result);
+        --table->freeCount;
+    }
+    return result;
+}
+
+// Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
+bool BSTScatterTableKernel_SetAt_CombatPositionMap_Key_CombatPosition_BSTScatterTableHeapAllocator(SetTable* table, SetEntry* entries, uint32_t hash, const SetEntry* value)
+{
+    if (entries) {
+    SetEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+    if (!bucket->next) {
+        memcpy_s(bucket, sizeof(*bucket), value, sizeof(*value));
+        bucket->next = table->chainEnd;
+        --table->freeCount;
+        return true;
+    }
+    SetEntry* freeEntry = GetFreeEntry(table, entries);
+    uint32_t residentHash;
+    BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
+    SetEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
+    if (bucket == home) {
+        memcpy_s(freeEntry, sizeof(*freeEntry), value, sizeof(*value));
+        freeEntry->next = bucket->next;
+        bucket->next = freeEntry;
+    } else {
+        while (home->next != bucket) {
+            home = home->next;
+        }
+        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
+        home->next = freeEntry;
+        memcpy_s(bucket, sizeof(*bucket), value, sizeof(*value));
+        bucket->next = table->chainEnd;
+    }
+    return true;
+    }
+    return false;
+}
+}   // namespace ns_BSTScatterTableKernel_SetAt_CombatPositionMap_Key_CombatPosition_BSTScatterTableHeapAllocator
+
+// @f4 0x1408c4330
+namespace ns_BSTScatterTableBase_SetAtImpl_CombatPositionMap_Key_CombatPosition_BSTScatterTableHeapAllocator {
+struct HashMap
+{
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    void* entries;  // 20
+};
+
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_CombatPositionMap_Key_CombatPosition_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
+void BSTScatterTableBase_Rehash_CombatPositionMap(HashMap* map);
+
+void BSTScatterTableBase_SetAtImpl_CombatPositionMap_Key_CombatPosition_BSTScatterTableHeapAllocator(HashMap* map, void** key, void** value)
+{
+    bool result;
+    uint32_t hash;
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    const uint32_t keyHash = hash;
+    while (!BSTScatterTableKernel_SetAt_CombatPositionMap_Key_CombatPosition_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
+        BSTScatterTableBase_Rehash_CombatPositionMap(map);
+}
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_CombatPositionMap_Key_CombatPosition_BSTScatterTableHeapAllocator
 
 // @f4 0x142a727f0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatPositionMap {
@@ -2958,37 +3129,37 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatPositionMap
 
 // @f4 0x142a72830
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatPositionMap {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPositionMap {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_CombatPositionMap;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPositionMap;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CombatPositionMap()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPositionMap()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_CombatPositionMap);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPositionMap);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatPositionMap
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPositionMap
 
 // @f4 0x142a72840
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatPositionMap_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPositionMap {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_CombatPositionMap_2;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPositionMap;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CombatPositionMap_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPositionMap()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_CombatPositionMap_2);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPositionMap);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatPositionMap_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPositionMap
 
 // @f4 0x142a72850
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatPositionMap_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPositionMap {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_CombatPositionMap_3;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPositionMap;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CombatPositionMap_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPositionMap()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_CombatPositionMap_3);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPositionMap);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatPositionMap_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPositionMap
 
 // @f4 0x142a72860
 namespace ns_init_CombatEventT_CombatMovementEvent_uiEventID_CombatPositionMap {
@@ -3078,11 +3249,11 @@ void init_DEG_90_CombatPositionMap()
 // @f4 0x142a72940
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatPositionMap {
 extern unsigned char EmptyIdentifierSC_CombatPositionMap[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_CombatPositionMap()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_CombatPositionMap, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatPositionMap, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatPositionMap
 
@@ -3188,12 +3359,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -3205,31 +3376,31 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatPositionMap
 
 // @f4 0x142bc5b90
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatPositionMap {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPositionMap {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatPositionMap()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPositionMap()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatPositionMap
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPositionMap
 
 // @f4 0x142bc5ba0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatPositionMap_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPositionMap {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatPositionMap_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPositionMap()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatPositionMap_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPositionMap
 
 // @f4 0x142bc5bb0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatPositionMap_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPositionMap {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatPositionMap_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPositionMap()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatPositionMap_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPositionMap
 
 // @f4 0x142bc5c00
 namespace ns_atexit_registerCombatPositionTracker {

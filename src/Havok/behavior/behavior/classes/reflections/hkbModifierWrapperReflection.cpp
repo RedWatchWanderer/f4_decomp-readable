@@ -240,14 +240,14 @@ hkObj* target(hkObj* self, uint32_t flags) {
 // @f4 0x142afdfb0
 namespace ns_init_hkbModifierWrapperClass {
 extern unsigned char hkbModifierWrapperClass_Members[];
-extern unsigned char hkbModifierClass_2[];
+extern unsigned char hkbModifierClass[];
 extern unsigned char hkbModifierWrapperClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
 
 void init_hkbModifierWrapperClass()
 {
-    hkClass_ctor(hkbModifierWrapperClass, "hkbModifierWrapper", hkbModifierClass_2, 96, 0, 0, 0, 0, hkbModifierWrapperClass_Members, 1, 0, 0, 0, 0);
+    hkClass_ctor(hkbModifierWrapperClass, "hkbModifierWrapper", hkbModifierClass, 96, 0, 0, 0, 0, hkbModifierWrapperClass_Members, 1, 0, 0, 0, 0);
 }
 }   // namespace ns_init_hkbModifierWrapperClass
 

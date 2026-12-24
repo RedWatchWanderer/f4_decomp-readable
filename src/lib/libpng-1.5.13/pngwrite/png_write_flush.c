@@ -116,8 +116,8 @@ typedef PNG_CALLBACK(png_voidp, *png_malloc_ptr, (png_structp,
 typedef PNG_CALLBACK(void, *png_free_ptr, (png_structp, png_voidp));
 #define PNG_FILTER_VALUE_LAST  5
 
-// png_error (src: libpng 1.5.13 png.h), declared and called through its placeholder png_error_2: the shared symbol map does not name it
-PNG_EXPORTA(102, void, png_error_2,
+// png_error (src: libpng 1.5.13 png.h), declared and called through its placeholder png_error: the shared symbol map does not name it
+PNG_EXPORTA(102, void, png_error,
     (png_structp png_ptr, png_const_charp error_message),
     PNG_NORETURN);
 
@@ -415,17 +415,17 @@ struct png_struct_def
 #  define PNG_EXTERN extern
 PNG_EXTERN void png_flush PNGARG((png_structp png_ptr));
 
-// png_write_IDAT (src: libpng 1.5.13 pngpriv.h), declared and called through its placeholder png_write_IDAT_2: the shared symbol map does not name it
-PNG_EXTERN void png_write_IDAT_2 PNGARG((png_structp png_ptr, png_bytep data,
+// png_write_IDAT (src: libpng 1.5.13 pngpriv.h), declared and called through its placeholder png_write_IDAT: the shared symbol map does not name it
+PNG_EXTERN void png_write_IDAT PNGARG((png_structp png_ptr, png_bytep data,
     png_size_t length));
 
 // src: libpng 1.5.13 pngdebug.h
 #  define png_debug(l, m) ((void)0)
 
-// png_write_flush (src: libpng 1.5.13 pngwrite.c): the shared symbol map does not name this function, so it is written under its placeholder png_write_flush_2
+// png_write_flush (src: libpng 1.5.13 pngwrite.c): the shared symbol map does not name this function, so it is written under its placeholder png_write_flush
 /* Flush the current output buffers now */
 void PNGAPI
-png_write_flush_2(png_structp png_ptr)
+png_write_flush(png_structp png_ptr)
 {
    int wrote_IDAT;
 
@@ -450,16 +450,16 @@ png_write_flush_2(png_structp png_ptr)
       if (ret != Z_OK)
       {
          if (png_ptr->zstream.msg != NULL)
-            png_error_2(png_ptr, png_ptr->zstream.msg);
+            png_error(png_ptr, png_ptr->zstream.msg);
 
          else
-            png_error_2(png_ptr, "zlib error");
+            png_error(png_ptr, "zlib error");
       }
 
       if (!(png_ptr->zstream.avail_out))
       {
          /* Write the IDAT and reset the zlib output buffer */
-         png_write_IDAT_2(png_ptr, png_ptr->zbuf, png_ptr->zbuf_size);
+         png_write_IDAT(png_ptr, png_ptr->zbuf, png_ptr->zbuf_size);
          wrote_IDAT = 1;
       }
    } while (wrote_IDAT == 1);
@@ -468,7 +468,7 @@ png_write_flush_2(png_structp png_ptr)
    if (png_ptr->zbuf_size != png_ptr->zstream.avail_out)
    {
       /* Write the IDAT and reset the zlib output buffer */
-      png_write_IDAT_2(png_ptr, png_ptr->zbuf,
+      png_write_IDAT(png_ptr, png_ptr->zbuf,
           png_ptr->zbuf_size - png_ptr->zstream.avail_out);
    }
    png_ptr->flush_rows = 0;

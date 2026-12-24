@@ -6,7 +6,7 @@
 #include "BSTArray.h"
 
 // @f4 0x1421ffd80
-namespace ns_Scaleform_Ptr_Scaleform_GFx_Resource_operator_assign_Scaleform_Ptr_Scaleform_GFx_ImageResource {
+namespace ns_Scaleform_Ptr_Scaleform_GFx_Resource_operator_assign_ImageResource {
 struct Object;
 struct Object2;
 
@@ -23,7 +23,7 @@ struct Object2
 void Scaleform_GFx_Resource_AddRef(void*, Object*);
 void Scaleform_GFx_Resource_Release(void*);
 
-void* Scaleform_Ptr_Scaleform_GFx_Resource_operator_assign_Scaleform_Ptr_Scaleform_GFx_ImageResource(Object2* apArg1, Object* apArg2)
+void* Scaleform_Ptr_Scaleform_GFx_Resource_operator_assign_ImageResource(Object2* apArg1, Object* apArg2)
 {
     if (apArg2->m0 != 0)
     {
@@ -36,10 +36,10 @@ void* Scaleform_Ptr_Scaleform_GFx_Resource_operator_assign_Scaleform_Ptr_Scalefo
     apArg1->m0 = apArg2->m0;
     return apArg1;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_Resource_operator_assign_Scaleform_Ptr_Scaleform_GFx_ImageResource
+}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_Resource_operator_assign_ImageResource
 
 // @f4 0x1421ffdc0
-namespace ns_Scaleform_GFx_MovieDataDef_LoadTaskData_AllocMovieDefClass_GFx_LoadProcess {
+namespace ns_Scaleform_GFx_MovieDataDef_LoadTaskData_AllocMovieDefClass_FontDataUseNode {
 namespace Scaleform
 {
 template <class T>
@@ -144,10 +144,10 @@ FontDataUseNode* MovieDataDef::LoadTaskData::AllocMovieDefClass<FontDataUseNode>
 
 }
 }
-}   // namespace ns_Scaleform_GFx_MovieDataDef_LoadTaskData_AllocMovieDefClass_GFx_LoadProcess
+}   // namespace ns_Scaleform_GFx_MovieDataDef_LoadTaskData_AllocMovieDefClass_FontDataUseNode
 
 // @f4 0x1421ffe20
-namespace ns_Scaleform_GFx_MovieDataDef_LoadTaskData_AllocMovieDefClass_GFx_LoadProcess_2 {
+namespace ns_Scaleform_GFx_MovieDataDef_LoadTaskData_AllocMovieDefClass_FrameBindData {
 // src: PC_PDB_2019 0x1421ffe20
 
 namespace Scaleform {
@@ -224,10 +224,10 @@ namespace Scaleform {
         }
     }
 }
-}   // namespace ns_Scaleform_GFx_MovieDataDef_LoadTaskData_AllocMovieDefClass_GFx_LoadProcess_2
+}   // namespace ns_Scaleform_GFx_MovieDataDef_LoadTaskData_AllocMovieDefClass_FrameBindData
 
 // @f4 0x1421ffe90
-namespace ns_Scaleform_GFx_MovieDataDef_LoadTaskData_AllocMovieDefClass_GFx_LoadProcess_3 {
+namespace ns_Scaleform_GFx_MovieDataDef_LoadTaskData_AllocMovieDefClass_ResourceDataNode {
 namespace Scaleform {
 namespace GFx {
 
@@ -322,10 +322,10 @@ template ResourceDataNode* LoadTaskData::AllocMovieDefClass<ResourceDataNode>();
 } // namespace MovieDataDef
 } // namespace GFx
 } // namespace Scaleform
-}   // namespace ns_Scaleform_GFx_MovieDataDef_LoadTaskData_AllocMovieDefClass_GFx_LoadProcess_3
+}   // namespace ns_Scaleform_GFx_MovieDataDef_LoadTaskData_AllocMovieDefClass_ResourceDataNode
 
 // @f4 0x142200250
-namespace ns_Scaleform_GFx_ImageFileInfo_ctor_Scaleform_GFx_ImageFileInfo {
+namespace ns_Scaleform_GFx_ImageFileInfo_ctor_GFx_LoadProcess {
 struct Object;
 struct Object2;
 
@@ -348,23 +348,23 @@ struct Object2
 };
 
 extern unsigned char Scaleform_GFx_ImageFileInfo_vftable[];
-void Scaleform_String_ctor_void(void*);
-void Scaleform_GFx_ResourceFileInfo_ctor_Scaleform_GFx_ResourceFileInfo(void*, void*);
+void Scaleform_String_ctor_SF_String_2(void*);
+void Scaleform_GFx_ResourceFileInfo_ctor(void*, void*);
 
-void* Scaleform_GFx_ImageFileInfo_ctor_Scaleform_GFx_ImageFileInfo(Object* apArg1, Object2* apArg2)
+void* Scaleform_GFx_ImageFileInfo_ctor_GFx_LoadProcess(Object* apArg1, Object2* apArg2)
 {
-    Scaleform_GFx_ResourceFileInfo_ctor_Scaleform_GFx_ResourceFileInfo(apArg1, apArg2);
+    Scaleform_GFx_ResourceFileInfo_ctor(apArg1, apArg2);
     apArg1->m0 = Scaleform_GFx_ImageFileInfo_vftable;
-    Scaleform_String_ctor_void(&apArg1->m30);
+    Scaleform_String_ctor_SF_String_2(&apArg1->m30);
     apArg1->m28 = apArg2->m28;
     apArg1->m2a = apArg2->m2a;
     apArg1->m2c = apArg2->m2c;
     return apArg1;
 }
-}   // namespace ns_Scaleform_GFx_ImageFileInfo_ctor_Scaleform_GFx_ImageFileInfo
+}   // namespace ns_Scaleform_GFx_ImageFileInfo_ctor_GFx_LoadProcess
 
 // @f4 0x142200900
-namespace ns_Scaleform_GFx_MovieDefBindStates_ctor_Scaleform_GFx_MovieDefBindStates {
+namespace ns_Scaleform_GFx_MovieDefBindStates_ctor_GFx_LoadProcess {
 struct Object;
 struct Object2;
 
@@ -481,7 +481,7 @@ void* Scaleform_GFx_MovieDefBindStates_ctor(Object* apArg1, Object2* apArg2)
     pThis->m48 = src->m48;
     return apArg1;
 }
-}   // namespace ns_Scaleform_GFx_MovieDefBindStates_ctor_Scaleform_GFx_MovieDefBindStates
+}   // namespace ns_Scaleform_GFx_MovieDefBindStates_ctor_GFx_LoadProcess
 
 // @f4 0x142200ba0
 namespace ns_Scaleform_GFx_ResourceData_ctor {
@@ -583,7 +583,7 @@ struct Object6
 
 extern Object* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_GFx_SubImageResource_vftable[];
-void* Scaleform_GFx_ImageResource_ctor_Scaleform_Render_Image_Scaleform_GFx_Resource_ResourceUse(void*, Object3*, int);
+void* Scaleform_GFx_ImageResource_ctor_Image(void*, Object3*, int);
 Object3* Scaleform_Render_SubImage_ctor(void*, void*, void*);
 
 // src: PC_PDB_2019 0x142200c20
@@ -602,7 +602,7 @@ SubImageResource::SubImageResource(Object2* pbase, Object6* baseid, Object5* rec
     {
         value4 = 0;
     }
-    Scaleform_GFx_ImageResource_ctor_Scaleform_Render_Image_Scaleform_GFx_Resource_ResourceUse(this, value4, 1);
+    Scaleform_GFx_ImageResource_ctor_Image(this, value4, 1);
     if (value4 != 0)
     {
         value4->vf2();
@@ -620,7 +620,7 @@ SubImageResource::SubImageResource(Object2* pbase, Object6* baseid, Object5* rec
 }   // namespace ns_Scaleform_GFx_SubImageResource_ctor
 
 // @f4 0x142200d80
-namespace ns_Scaleform_Array_dtor_GFx_LoadProcess {
+namespace ns_Scaleform_Array_dtor_Ptr_MovieDefImpl {
 void Scaleform_GFx_Resource_Release(void* element);
 
 struct PointerArray
@@ -648,7 +648,7 @@ struct VirtualObject
 
 extern VirtualObject* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_Array_dtor_GFx_LoadProcess(PointerArray* array)
+void Scaleform_Array_dtor_Ptr_MovieDefImpl(PointerArray* array)
 {
     uint64_t remaining = array->count;
     void** current = array->elements + (remaining - 1);
@@ -663,10 +663,10 @@ void Scaleform_Array_dtor_GFx_LoadProcess(PointerArray* array)
     if (array->elements)
         Scaleform_Memory_pGlobalHeap->unknown060(array->elements);
 }
-}   // namespace ns_Scaleform_Array_dtor_GFx_LoadProcess
+}   // namespace ns_Scaleform_Array_dtor_Ptr_MovieDefImpl
 
 // @f4 0x142200e10
-namespace ns_Scaleform_ArrayBase_dtor_GFx_LoadProcess {
+namespace ns_Scaleform_ArrayBase_dtor_MovieDefImpl_AllocatorGH {
 void Scaleform_GFx_Resource_Release(void* element);
 
 struct PointerArray
@@ -694,7 +694,7 @@ struct VirtualObject
 
 extern VirtualObject* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_ArrayBase_dtor_GFx_LoadProcess(PointerArray* array)
+void Scaleform_ArrayBase_dtor_MovieDefImpl_AllocatorGH(PointerArray* array)
 {
     uint64_t remaining = array->count;
     void** current = array->elements + (remaining - 1);
@@ -709,10 +709,10 @@ void Scaleform_ArrayBase_dtor_GFx_LoadProcess(PointerArray* array)
     if (array->elements)
         Scaleform_Memory_pGlobalHeap->unknown060(array->elements);
 }
-}   // namespace ns_Scaleform_ArrayBase_dtor_GFx_LoadProcess
+}   // namespace ns_Scaleform_ArrayBase_dtor_MovieDefImpl_AllocatorGH
 
 // @f4 0x142200ea0
-namespace ns_Scaleform_ArrayData_dtor_GFx_LoadProcess {
+namespace ns_Scaleform_ArrayData_dtor_MovieDefImpl_AllocatorGH {
 void Scaleform_GFx_Resource_Release(void* element);
 
 struct PointerArray
@@ -740,7 +740,7 @@ struct VirtualObject
 
 extern VirtualObject* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_ArrayData_dtor_GFx_LoadProcess(PointerArray* array)
+void Scaleform_ArrayData_dtor_Ptr_MovieDefImpl(PointerArray* array)
 {
     uint64_t remaining = array->count;
     void** current = array->elements + (remaining - 1);
@@ -755,10 +755,10 @@ void Scaleform_ArrayData_dtor_GFx_LoadProcess(PointerArray* array)
     if (array->elements)
         Scaleform_Memory_pGlobalHeap->unknown060(array->elements);
 }
-}   // namespace ns_Scaleform_ArrayData_dtor_GFx_LoadProcess
+}   // namespace ns_Scaleform_ArrayData_dtor_MovieDefImpl_AllocatorGH
 
 // @f4 0x142200f30
-namespace ns_Scaleform_ArrayDataBase_dtor_GFx_LoadProcess {
+namespace ns_Scaleform_ArrayDataBase_dtor_MovieDefImpl_AllocatorGH {
 void Scaleform_GFx_Resource_Release(void* element);
 
 struct PointerArray
@@ -786,7 +786,7 @@ struct VirtualObject
 
 extern VirtualObject* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_ArrayDataBase_dtor_GFx_LoadProcess(PointerArray* array)
+void Scaleform_ArrayDataBase_dtor_MovieDefImpl_AllocatorGH(PointerArray* array)
 {
     uint64_t remaining = array->count;
     void** current = array->elements + (remaining - 1);
@@ -801,7 +801,7 @@ void Scaleform_ArrayDataBase_dtor_GFx_LoadProcess(PointerArray* array)
     if (array->elements)
         Scaleform_Memory_pGlobalHeap->unknown060(array->elements);
 }
-}   // namespace ns_Scaleform_ArrayDataBase_dtor_GFx_LoadProcess
+}   // namespace ns_Scaleform_ArrayDataBase_dtor_MovieDefImpl_AllocatorGH
 
 // @f4 0x142201070
 namespace ns_Scaleform_GFx_ImageCreator_dtor {
@@ -832,8 +832,8 @@ void Scaleform_GFx_ImageCreator_dtor(Object* apArg1)
 // @f4 0x1422010d0
 namespace ns_Scaleform_GFx_LoadProcess_dtor {
 extern const unsigned char Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_vftable[];
-extern const unsigned char Scaleform_GFx_LoadProcess_vftable[];
-extern const unsigned char Scaleform_GFx_LoadProcess_vftable_2[];
+extern const unsigned char Scaleform_GFx_LoadProcess_vftable_LoaderTask[];
+extern const unsigned char Scaleform_GFx_LoadProcess_vftable_LogBase[];
 extern unsigned __int64 Scaleform_Memory_pGlobalHeap;
 
 extern "C" void Scaleform_RefCountImpl_Release(void* p);
@@ -917,8 +917,8 @@ struct LoadProcessObj {
 
 void Scaleform_GFx_LoadProcess_dtor(LoadProcessObj* self)
 {
-    self->loaderTaskVftable = (void*)Scaleform_GFx_LoadProcess_vftable;
-    self->logBaseVftable = (void*)Scaleform_GFx_LoadProcess_vftable_2;
+    self->loaderTaskVftable = (void*)Scaleform_GFx_LoadProcess_vftable_LoaderTask;
+    self->logBaseVftable = (void*)Scaleform_GFx_LoadProcess_vftable_LogBase;
 
     {
         self->pJpegTables.Release();
@@ -1280,7 +1280,7 @@ namespace Scaleform
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_FileOpener_operator_assign_GFx_LoadProcess
 
 // @f4 0x142201520
-namespace ns_Scaleform_Ptr_Scaleform_GFx_FileOpener_operator_assign_Scaleform_Ptr_Scaleform_GFx_FileOpener {
+namespace ns_Scaleform_Ptr_Scaleform_GFx_FileOpener_operator_assign_GFx_LoadProcess_2 {
 struct Object;
 struct Object2;
 
@@ -1297,7 +1297,7 @@ struct Object2
 void Scaleform_RefCountImpl_AddRef(void*, Object*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void* Scaleform_Ptr_Scaleform_GFx_FileOpener_operator_assign_Scaleform_Ptr_Scaleform_GFx_FileOpener(Object2* apArg1, Object* apArg2)
+void* Scaleform_Ptr_Scaleform_GFx_FileOpener_operator_assign_GFx_LoadProcess(Object2* apArg1, Object* apArg2)
 {
     if (apArg2->m0 != 0)
     {
@@ -1310,10 +1310,10 @@ void* Scaleform_Ptr_Scaleform_GFx_FileOpener_operator_assign_Scaleform_Ptr_Scale
     apArg1->m0 = apArg2->m0;
     return apArg1;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_FileOpener_operator_assign_Scaleform_Ptr_Scaleform_GFx_FileOpener
+}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_FileOpener_operator_assign_GFx_LoadProcess_2
 
 // @f4 0x142201560
-namespace ns_Scaleform_Ptr_Scaleform_GFx_FontCompactorParams_operator_assign_Scaleform_GFx_FontCompactorParams {
+namespace ns_Scaleform_Ptr_Scaleform_GFx_FontCompactorParams_operator_assign_GFx_LoadProcess {
 // src: PC_PDB_2019 0x142201560
 
 namespace Scaleform
@@ -1344,10 +1344,10 @@ public:
 
 template class Ptr<GFx::FontCompactorParams>;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_FontCompactorParams_operator_assign_Scaleform_GFx_FontCompactorParams
+}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_FontCompactorParams_operator_assign_GFx_LoadProcess
 
 // @f4 0x1422015a0
-namespace ns_Scaleform_Ptr_Scaleform_GFx_FontCompactorParams_operator_assign_Scaleform_Ptr_Scaleform_GFx_FontCompactorParams {
+namespace ns_Scaleform_Ptr_Scaleform_GFx_FontCompactorParams_operator_assign_GFx_LoadProcess_2 {
 struct Object;
 struct Object2;
 
@@ -1377,10 +1377,10 @@ void* Scaleform_Ptr_Scaleform_GFx_FontCompactorParams_operator_assign(Object2* a
     apArg1->m0 = apArg2->m0;
     return apArg1;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_FontCompactorParams_operator_assign_Scaleform_Ptr_Scaleform_GFx_FontCompactorParams
+}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_FontCompactorParams_operator_assign_GFx_LoadProcess_2
 
 // @f4 0x1422015e0
-namespace ns_Scaleform_Ptr_Scaleform_GFx_FontPackParams_operator_assign_Scaleform_GFx_FontPackParams {
+namespace ns_Scaleform_Ptr_Scaleform_GFx_FontPackParams_operator_assign_GFx_LoadProcess {
 // src: PC_PDB_2019 0x1422015e0
 namespace Scaleform
 {
@@ -1410,10 +1410,10 @@ namespace Scaleform
 
 	template class Ptr<GFx::FontPackParams>;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_FontPackParams_operator_assign_Scaleform_GFx_FontPackParams
+}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_FontPackParams_operator_assign_GFx_LoadProcess
 
 // @f4 0x142201620
-namespace ns_Scaleform_Ptr_Scaleform_GFx_FontPackParams_operator_assign_Scaleform_Ptr_Scaleform_GFx_FontPackParams {
+namespace ns_Scaleform_Ptr_Scaleform_GFx_FontPackParams_operator_assign_GFx_LoadProcess_2 {
 struct Object;
 struct Object2;
 
@@ -1443,7 +1443,7 @@ void* Scaleform_Ptr_Scaleform_GFx_FontPackParams_operator_assign(Object2* apArg1
     apArg1->m0 = apArg2->m0;
     return apArg1;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_FontPackParams_operator_assign_Scaleform_Ptr_Scaleform_GFx_FontPackParams
+}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_FontPackParams_operator_assign_GFx_LoadProcess_2
 
 // @f4 0x142201660
 namespace ns_Scaleform_Ptr_Scaleform_GFx_ImageCreator_operator_assign_GFx_LoadProcess {
@@ -1479,7 +1479,7 @@ namespace Scaleform
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_ImageCreator_operator_assign_GFx_LoadProcess
 
 // @f4 0x1422016a0
-namespace ns_Scaleform_Ptr_Scaleform_GFx_ImageCreator_operator_assign_Scaleform_Ptr_Scaleform_GFx_ImageCreator {
+namespace ns_Scaleform_Ptr_Scaleform_GFx_ImageCreator_operator_assign_GFx_LoadProcess_2 {
 struct Object;
 struct Object2;
 
@@ -1496,7 +1496,7 @@ struct Object2
 void Scaleform_RefCountImpl_AddRef(void*, Object*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void* Scaleform_Ptr_Scaleform_GFx_ImageCreator_operator_assign_Scaleform_Ptr_Scaleform_GFx_ImageCreator(Object2* apArg1, Object* apArg2)
+void* Scaleform_Ptr_Scaleform_GFx_ImageCreator_operator_assign_GFx_LoadProcess(Object2* apArg1, Object* apArg2)
 {
     if (apArg2->m0 != 0)
     {
@@ -1509,7 +1509,7 @@ void* Scaleform_Ptr_Scaleform_GFx_ImageCreator_operator_assign_Scaleform_Ptr_Sca
     apArg1->m0 = apArg2->m0;
     return apArg1;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_ImageCreator_operator_assign_Scaleform_Ptr_Scaleform_GFx_ImageCreator
+}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_ImageCreator_operator_assign_GFx_LoadProcess_2
 
 // @f4 0x1422016e0
 namespace ns_Scaleform_Ptr_Scaleform_GFx_ImageFileHandlerRegistry_operator_assign {
@@ -1545,7 +1545,7 @@ void* Scaleform_Ptr_Scaleform_GFx_ImageFileHandlerRegistry_operator_assign(Objec
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_ImageFileHandlerRegistry_operator_assign
 
 // @f4 0x142201720
-namespace ns_Scaleform_Ptr_Scaleform_GFx_ImagePackParamsBase_operator_assign_Scaleform_GFx_ImagePackParamsBase {
+namespace ns_Scaleform_Ptr_Scaleform_GFx_ImagePackParamsBase_operator_assign_GFx_LoadProcess {
 // src: PC_PDB_2019 0x142201720
 namespace Scaleform
 {
@@ -1575,10 +1575,10 @@ namespace Scaleform
 
 	template class Ptr<GFx::ImagePackParamsBase>;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_ImagePackParamsBase_operator_assign_Scaleform_GFx_ImagePackParamsBase
+}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_ImagePackParamsBase_operator_assign_GFx_LoadProcess
 
 // @f4 0x142201760
-namespace ns_Scaleform_Ptr_Scaleform_GFx_ImagePackParamsBase_operator_assign_Scaleform_Ptr_Scaleform_GFx_ImagePackParamsBase {
+namespace ns_Scaleform_Ptr_Scaleform_GFx_ImagePackParamsBase_operator_assign_GFx_LoadProcess_2 {
 struct Object;
 struct Object2;
 
@@ -1608,10 +1608,10 @@ void* Scaleform_Ptr_Scaleform_GFx_ImagePackParamsBase_operator_assign(Object2* a
     apArg1->m0 = apArg2->m0;
     return apArg1;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_ImagePackParamsBase_operator_assign_Scaleform_Ptr_Scaleform_GFx_ImagePackParamsBase
+}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_ImagePackParamsBase_operator_assign_GFx_LoadProcess_2
 
 // @f4 0x1422017a0
-namespace ns_Scaleform_Ptr_Scaleform_GFx_ImportVisitor_operator_assign_Scaleform_GFx_ImportVisitor {
+namespace ns_Scaleform_Ptr_Scaleform_GFx_ImportVisitor_operator_assign_GFx_LoadProcess {
 // src: PC_PDB_2019 0x1422017a0
 namespace Scaleform
 {
@@ -1641,10 +1641,10 @@ namespace Scaleform
 
 	template class Ptr<GFx::ImportVisitor>;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_ImportVisitor_operator_assign_Scaleform_GFx_ImportVisitor
+}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_ImportVisitor_operator_assign_GFx_LoadProcess
 
 // @f4 0x1422017e0
-namespace ns_Scaleform_Ptr_Scaleform_GFx_ImportVisitor_operator_assign_Scaleform_Ptr_Scaleform_GFx_ImportVisitor {
+namespace ns_Scaleform_Ptr_Scaleform_GFx_ImportVisitor_operator_assign_GFx_LoadProcess_2 {
 struct Object;
 struct Object2;
 
@@ -1674,10 +1674,10 @@ void* Scaleform_Ptr_Scaleform_GFx_ImportVisitor_operator_assign(Object2* apArg1,
     apArg1->m0 = apArg2->m0;
     return apArg1;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_ImportVisitor_operator_assign_Scaleform_Ptr_Scaleform_GFx_ImportVisitor
+}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_ImportVisitor_operator_assign_GFx_LoadProcess_2
 
 // @f4 0x142201820
-namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieDataDef_LoadTaskData_operator_assign_Scaleform_Ptr_Scaleform_GFx_MovieDataDef_LoadTaskData {
+namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieDataDef_LoadTaskData_operator_assign_GFx_LoadProcess {
 struct Object;
 struct Object2;
 
@@ -1707,10 +1707,10 @@ void* Scaleform_Ptr_Scaleform_GFx_MovieDataDef_LoadTaskData_operator_assign(Obje
     apArg1->m0 = apArg2->m0;
     return apArg1;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieDataDef_LoadTaskData_operator_assign_Scaleform_Ptr_Scaleform_GFx_MovieDataDef_LoadTaskData
+}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieDataDef_LoadTaskData_operator_assign_GFx_LoadProcess
 
 // @f4 0x142201860
-namespace ns_Scaleform_Ptr_Scaleform_GFx_LoaderImpl_operator_assign_Scaleform_Ptr_Scaleform_GFx_LoaderImpl {
+namespace ns_Scaleform_Ptr_Scaleform_GFx_LoaderImpl_operator_assign_GFx_LoadProcess {
 struct Object;
 struct Object2;
 
@@ -1727,7 +1727,7 @@ struct Object2
 void Scaleform_RefCountImpl_AddRef(void*, Object*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void* Scaleform_Ptr_Scaleform_GFx_LoaderImpl_operator_assign_Scaleform_Ptr_Scaleform_GFx_LoaderImpl(Object2* apArg1, Object* apArg2)
+void* Scaleform_Ptr_Scaleform_GFx_LoaderImpl_operator_assign_GFx_LoadProcess(Object2* apArg1, Object* apArg2)
 {
     if (apArg2->m0 != 0)
     {
@@ -1740,10 +1740,10 @@ void* Scaleform_Ptr_Scaleform_GFx_LoaderImpl_operator_assign_Scaleform_Ptr_Scale
     apArg1->m0 = apArg2->m0;
     return apArg1;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_LoaderImpl_operator_assign_Scaleform_Ptr_Scaleform_GFx_LoaderImpl
+}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_LoaderImpl_operator_assign_GFx_LoadProcess
 
 // @f4 0x1422018a0
-namespace ns_Scaleform_Ptr_Scaleform_GFx_LogState_operator_assign_Scaleform_Ptr_Scaleform_GFx_LogState {
+namespace ns_Scaleform_Ptr_Scaleform_GFx_LogState_operator_assign_GFx_LoadProcess {
 struct Object;
 struct Object2;
 
@@ -1760,7 +1760,7 @@ struct Object2
 void Scaleform_RefCountImpl_AddRef(void*, Object*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void* Scaleform_Ptr_Scaleform_GFx_LogState_operator_assign_Scaleform_Ptr_Scaleform_GFx_LogState(Object2* apArg1, Object* apArg2)
+void* Scaleform_Ptr_Scaleform_GFx_LogState_operator_assign_GFx_LoadProcess(Object2* apArg1, Object* apArg2)
 {
     if (apArg2->m0 != 0)
     {
@@ -1773,7 +1773,7 @@ void* Scaleform_Ptr_Scaleform_GFx_LogState_operator_assign_Scaleform_Ptr_Scalefo
     apArg1->m0 = apArg2->m0;
     return apArg1;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_LogState_operator_assign_Scaleform_Ptr_Scaleform_GFx_LogState
+}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_LogState_operator_assign_GFx_LoadProcess
 
 // @f4 0x1422018e0
 namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieDefBindStates_operator_assign_GFx_LoadProcess {
@@ -1801,7 +1801,7 @@ const Scaleform::Ptr<Scaleform::GFx::MovieDefBindStates>& Scaleform::Ptr<Scalefo
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieDefBindStates_operator_assign_GFx_LoadProcess
 
 // @f4 0x142201920
-namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieDefBindStates_operator_assign_Scaleform_Ptr_Scaleform_GFx_MovieDefBindStates {
+namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieDefBindStates_operator_assign_GFx_LoadProcess_2 {
 struct Object;
 struct Object2;
 
@@ -1818,7 +1818,7 @@ struct Object2
 void Scaleform_RefCountImpl_AddRef(void*, Object*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void* Scaleform_Ptr_Scaleform_GFx_MovieDefBindStates_operator_assign_Scaleform_Ptr_Scaleform_GFx_MovieDefBindStates(Object2* apArg1, Object* apArg2)
+void* Scaleform_Ptr_Scaleform_GFx_MovieDefBindStates_operator_assign_GFx_LoadProcess(Object2* apArg1, Object* apArg2)
 {
     if (apArg2->m0 != 0)
     {
@@ -1831,7 +1831,7 @@ void* Scaleform_Ptr_Scaleform_GFx_MovieDefBindStates_operator_assign_Scaleform_P
     apArg1->m0 = apArg2->m0;
     return apArg1;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieDefBindStates_operator_assign_Scaleform_Ptr_Scaleform_GFx_MovieDefBindStates
+}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieDefBindStates_operator_assign_GFx_LoadProcess_2
 
 // @f4 0x142201960
 namespace ns_Scaleform_Ptr_Scaleform_GFx_ParseControl_operator_assign {
@@ -1900,7 +1900,7 @@ void* Scaleform_Ptr_Scaleform_GFx_ProgressHandler_operator_assign(Object2* apArg
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_ProgressHandler_operator_assign
 
 // @f4 0x1422019e0
-namespace ns_Scaleform_Ptr_Scaleform_GFx_ResourceWeakLib_operator_assign_Scaleform_Ptr_Scaleform_GFx_ResourceWeakLib {
+namespace ns_Scaleform_Ptr_Scaleform_GFx_ResourceWeakLib_operator_assign_GFx_LoadProcess {
 struct Object;
 struct Object2;
 
@@ -1917,7 +1917,7 @@ struct Object2
 void Scaleform_RefCountImpl_AddRef(void*, Object*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void* Scaleform_Ptr_Scaleform_GFx_ResourceWeakLib_operator_assign_Scaleform_Ptr_Scaleform_GFx_ResourceWeakLib(Object2* apArg1, Object* apArg2)
+void* Scaleform_Ptr_Scaleform_GFx_ResourceWeakLib_operator_assign_GFx_LoadProcess(Object2* apArg1, Object* apArg2)
 {
     if (apArg2->m0 != 0)
     {
@@ -1930,7 +1930,7 @@ void* Scaleform_Ptr_Scaleform_GFx_ResourceWeakLib_operator_assign_Scaleform_Ptr_
     apArg1->m0 = apArg2->m0;
     return apArg1;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_ResourceWeakLib_operator_assign_Scaleform_Ptr_Scaleform_GFx_ResourceWeakLib
+}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_ResourceWeakLib_operator_assign_GFx_LoadProcess
 
 // @f4 0x142201a20
 namespace ns_Scaleform_Ptr_Scaleform_GFx_TaskManager_operator_assign {
@@ -1966,7 +1966,7 @@ void* Scaleform_Ptr_Scaleform_GFx_TaskManager_operator_assign(Object2* apArg1, O
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_TaskManager_operator_assign
 
 // @f4 0x142201a60
-namespace ns_Scaleform_Ptr_Scaleform_GFx_URLBuilder_operator_assign_Scaleform_GFx_URLBuilder {
+namespace ns_Scaleform_Ptr_Scaleform_GFx_URLBuilder_operator_assign_GFx_LoadProcess {
 // src: PC_PDB_2019 0x142201a60
 namespace Scaleform
 {
@@ -1996,10 +1996,10 @@ namespace Scaleform
 
 	template class Ptr<GFx::URLBuilder>;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_URLBuilder_operator_assign_Scaleform_GFx_URLBuilder
+}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_URLBuilder_operator_assign_GFx_LoadProcess
 
 // @f4 0x142201aa0
-namespace ns_Scaleform_Ptr_Scaleform_GFx_URLBuilder_operator_assign_Scaleform_Ptr_Scaleform_GFx_URLBuilder {
+namespace ns_Scaleform_Ptr_Scaleform_GFx_URLBuilder_operator_assign_GFx_LoadProcess_2 {
 struct Object;
 struct Object2;
 
@@ -2029,7 +2029,7 @@ void* Scaleform_Ptr_Scaleform_GFx_URLBuilder_operator_assign(Object2* apArg1, Ob
     apArg1->m0 = apArg2->m0;
     return apArg1;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_URLBuilder_operator_assign_Scaleform_Ptr_Scaleform_GFx_URLBuilder
+}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_URLBuilder_operator_assign_GFx_LoadProcess_2
 
 // @f4 0x142201ae0
 namespace ns_Scaleform_Ptr_Scaleform_GFx_ZlibSupportBase_operator_assign {
@@ -2115,7 +2115,7 @@ void* Scaleform_GFx_ResourceData_operator_assign(Object3* apArg1, Object* apArg2
 
 // @f4 0x142201c30
 namespace ns_Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_scalar_deleting_dtor {
-void operator_delete_void(void *object);
+void operator_delete_BGSAIWorldLocation(void *object);
 
 extern void *Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_vftable;
 
@@ -2128,7 +2128,7 @@ UnkObject *Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_scalar_deleting_dtor(
 {
     object->vftable = &Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_vftable;
     if (flags & 1)
-        operator_delete_void(object);
+        operator_delete_BGSAIWorldLocation(object);
     return object;
 }
 }   // namespace ns_Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_scalar_deleting_dtor
@@ -2169,7 +2169,7 @@ void* Scaleform_RefCountBase_Scaleform_GFx_LoadStates_2_scalar_deleting_dtor(voi
 }   // namespace ns_Scaleform_RefCountBase_Scaleform_GFx_LoadStates_2_scalar_deleting_dtor
 
 // @f4 0x142201ca0
-namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_GFx_LoadProcess {
+namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_MovieDefBindStates {
 struct Object;
 
 struct Object
@@ -2192,7 +2192,7 @@ struct Object
 extern Object* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*, int);
 
-void* Scaleform_RefCountBase_scalar_deleting_dtor_GFx_LoadProcess(void* apArg1, int apArg2)
+void* Scaleform_RefCountBase_scalar_deleting_dtor_MovieDefBindStates(void* apArg1, int apArg2)
 {
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
@@ -2201,7 +2201,7 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_GFx_LoadProcess(void* apArg1, 
     }
     return apArg1;
 }
-}   // namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_GFx_LoadProcess
+}   // namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_MovieDefBindStates
 
 // @f4 0x142201ce0
 namespace ns_Scaleform_GFx_ResourceData_DataInterface_scalar_deleting_dtor {
@@ -2213,14 +2213,14 @@ struct Object
 };
 
 extern unsigned char Scaleform_GFx_ResourceData_DataInterface_vftable[];
-void operator_delete_void(Object*, unsigned char);
+void operator_delete_BGSAIWorldLocation(Object*, unsigned char);
 
 void* Scaleform_GFx_ResourceData_DataInterface_scalar_deleting_dtor(Object* apArg1, unsigned char apArg2)
 {
     apArg1->m0 = Scaleform_GFx_ResourceData_DataInterface_vftable;
     if ((apArg2 & 1) != 0)
     {
-        operator_delete_void(apArg1, apArg2);
+        operator_delete_BGSAIWorldLocation(apArg1, apArg2);
     }
     return apArg1;
 }
@@ -2236,14 +2236,14 @@ struct Object
 };
 
 extern unsigned char Scaleform_GFx_ResourceData_DataInterface_vftable[];
-void operator_delete_void(Object*, unsigned char);
+void operator_delete_BGSAIWorldLocation(Object*, unsigned char);
 
 void* Scaleform_GFx_FontResourceCreator_scalar_deleting_dtor(Object* apArg1, unsigned char apArg2)
 {
     apArg1->m0 = Scaleform_GFx_ResourceData_DataInterface_vftable;
     if ((apArg2 & 1) != 0)
     {
-        operator_delete_void(apArg1, apArg2);
+        operator_delete_BGSAIWorldLocation(apArg1, apArg2);
     }
     return apArg1;
 }
@@ -2259,14 +2259,14 @@ struct Object
 };
 
 extern unsigned char Scaleform_GFx_ResourceData_DataInterface_vftable[];
-void operator_delete_void(Object*, unsigned char);
+void operator_delete_BGSAIWorldLocation(Object*, unsigned char);
 
 void* Scaleform_GFx_ImageFileResourceCreator_scalar_deleting_dtor(Object* apArg1, unsigned char apArg2)
 {
     apArg1->m0 = Scaleform_GFx_ResourceData_DataInterface_vftable;
     if ((apArg2 & 1) != 0)
     {
-        operator_delete_void(apArg1, apArg2);
+        operator_delete_BGSAIWorldLocation(apArg1, apArg2);
     }
     return apArg1;
 }
@@ -2282,14 +2282,14 @@ struct Object
 };
 
 extern unsigned char Scaleform_GFx_ResourceData_DataInterface_vftable[];
-void operator_delete_void(Object*, unsigned char);
+void operator_delete_BGSAIWorldLocation(Object*, unsigned char);
 
 void* Scaleform_GFx_ImageResourceCreator_scalar_deleting_dtor(Object* apArg1, unsigned char apArg2)
 {
     apArg1->m0 = Scaleform_GFx_ResourceData_DataInterface_vftable;
     if ((apArg2 & 1) != 0)
     {
-        operator_delete_void(apArg1, apArg2);
+        operator_delete_BGSAIWorldLocation(apArg1, apArg2);
     }
     return apArg1;
 }
@@ -2480,14 +2480,14 @@ struct Object
 };
 
 extern unsigned char Scaleform_GFx_ResourceData_DataInterface_vftable[];
-void operator_delete_void(Object*, unsigned char);
+void operator_delete_BGSAIWorldLocation(Object*, unsigned char);
 
 void* Scaleform_GFx_SubImageResourceCreator_scalar_deleting_dtor(Object* apArg1, unsigned char apArg2)
 {
     apArg1->m0 = Scaleform_GFx_ResourceData_DataInterface_vftable;
     if ((apArg2 & 1) != 0)
     {
-        operator_delete_void(apArg1, apArg2);
+        operator_delete_BGSAIWorldLocation(apArg1, apArg2);
     }
     return apArg1;
 }
@@ -2622,7 +2622,7 @@ void Scaleform_GFx_ResourceData_DataInterface_AddRef(void* apArg1, void* apArg2)
 
 // @f4 0x1422024c0
 namespace ns_Scaleform_GFx_LoadProcess_BeginSWFLoading {
-struct EventContext_1422024c0
+struct EventContext
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -2636,7 +2636,7 @@ struct EventContext_1422024c0
     uint64_t unk48;
 };
 
-struct ConditionObject_1422024c0
+struct ConditionObject
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -2651,7 +2651,7 @@ struct ConditionObject_1422024c0
     uint8_t unk50[0x280];
 };
 
-struct TargetComponent_1422024c0
+struct TargetComponent
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -2682,16 +2682,16 @@ struct TargetComponent_1422024c0
     uint32_t configValue;
 };
 
-struct Object_1422024c0
+struct Object
 {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    EventContext_1422024c0* context;
+    EventContext* context;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    TargetComponent_1422024c0* component;
+    TargetComponent* component;
     uint64_t unk40;
     uint64_t unk48;
     uint8_t unk50[0x280];
@@ -2699,18 +2699,18 @@ struct Object_1422024c0
     uint16_t sourceValue;
 };
 
-bool Scaleform_GFx_SWFProcessInfo_Initialize(ConditionObject_1422024c0* condition, void* passthrough, void* data18, void* data40, void* data20, bool flag);
-void Scaleform_GFx_MovieDataDef_LoadTaskData_BeginSWFLoading(TargetComponent_1422024c0* component, void* dataBuffer);
+bool Scaleform_GFx_SWFProcessInfo_Initialize(ConditionObject* condition, void* passthrough, void* data18, void* data40, void* data20, bool flag);
+void Scaleform_GFx_MovieDataDef_LoadTaskData_BeginSWFLoading(TargetComponent* component, void* dataBuffer);
 
-bool Scaleform_GFx_LoadProcess_BeginSWFLoading(Object_1422024c0* object, void* passthrough)
+bool Scaleform_GFx_LoadProcess_BeginSWFLoading(Object* object, void* passthrough)
 {
-    EventContext_1422024c0* context = object->context;
+    EventContext* context = object->context;
 
     void* data18 = context->data18;
     void* data20 = context->data20;
     void* data40 = context->data40;
 
-    if (!Scaleform_GFx_SWFProcessInfo_Initialize((ConditionObject_1422024c0*)((char*)object + 0x50), passthrough, data18, data40, data20, true))
+    if (!Scaleform_GFx_SWFProcessInfo_Initialize((ConditionObject*)((char*)object + 0x50), passthrough, data18, data40, data20, true))
         return false;
 
     object->component->configValue = object->sourceValue;
@@ -2966,7 +2966,7 @@ namespace Scaleform
 }   // namespace ns_Scaleform_GFx_LoadProcess_CleanupFrameTags
 
 // @f4 0x142202740
-namespace ns_Scaleform_ArrayBase_Clear_GFx_LoadProcess {
+namespace ns_Scaleform_ArrayBase_Clear_ExecuteTag {
 // Scaleform array (SF_Array.h): clearing an array (resize to zero; the buffer shrinks to the policy minimum).
 
 namespace Scaleform {
@@ -3270,7 +3270,7 @@ namespace GFx { class ExecuteTag; }
 template void ArrayBase<ArrayData<GFx::ExecuteTag*, AllocatorGH<GFx::ExecuteTag*, 2>, ArrayConstPolicy<32, 16, 0> > >::Clear();
 
 }
-}   // namespace ns_Scaleform_ArrayBase_Clear_GFx_LoadProcess
+}   // namespace ns_Scaleform_ArrayBase_Clear_ExecuteTag
 
 // @f4 0x1422027c0
 namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieDataDef_LoadTaskData_Clear {
@@ -3404,7 +3404,7 @@ TransferObject* Scaleform_GFx_LoadStates_CloneForImport(TransferObject* source)
 // @f4 0x142202a40
 namespace ns_Scaleform_GFx_LoadProcess_CommitFrameTags {
 extern void *Scaleform_GFx_DataAllocator_OverflowAlloc(void *, size_t);
-extern void Scaleform_ArrayBase_Clear_GFx_LoadProcess(void *);
+extern void Scaleform_ArrayBase_Clear_ExecuteTag(void *);
 namespace Scaleform { namespace GFx {
 class ExecuteTag;
 class LogState;
@@ -3463,7 +3463,7 @@ class LoadProcess {
                 memcpy(frame.pTagPtrList, tags.Data, bytes);
                 frame.TagCount = static_cast<unsigned>(tags.Size);
             }
-            Scaleform_ArrayBase_Clear_GFx_LoadProcess(&tags);
+            Scaleform_ArrayBase_Clear_ExecuteTag(&tags);
         }
         return frame;
     }
@@ -3761,7 +3761,7 @@ void Scaleform_GFx_LoadProcess_Execute(Object* apArg1)
 // @f4 0x1422038b0
 namespace ns_Scaleform_Render_WrapperImageSource_GetAsImage {
 // Scaleform_Render_WrapperImageSource_GetAsImage: returns the 64-bit value stored at offset 0x10 of its object.
-struct Scaleform_ArrayDataBase_GetCapacity_GFx_ButtonDef_Object
+struct Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object
 {
     int unk00;
     int unk04;
@@ -3770,7 +3770,7 @@ struct Scaleform_ArrayDataBase_GetCapacity_GFx_ButtonDef_Object
     uint64_t unk10;
 };
 
-uint64_t Scaleform_Render_WrapperImageSource_GetAsImage(Scaleform_ArrayDataBase_GetCapacity_GFx_ButtonDef_Object *object)
+uint64_t Scaleform_Render_WrapperImageSource_GetAsImage(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
 }
@@ -4278,7 +4278,7 @@ void Scaleform_GFx_ResourceData_DataInterface_Release(void* apArg1, void* apArg2
 }   // namespace ns_Scaleform_GFx_ResourceData_DataInterface_Release
 
 // @f4 0x142203b40
-namespace ns_Scaleform_ArrayData_Resize_GFx_LoadProcess {
+namespace ns_Scaleform_ArrayData_Resize_ExecuteTag {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
 
@@ -4425,7 +4425,7 @@ void ArrayData<Scaleform::GFx::ExecuteTag*, AllocatorGH<Scaleform::GFx::ExecuteT
         AllocatorType::ConstructArray(this->Data + oldSize, newSize - oldSize);
 }
 }
-}   // namespace ns_Scaleform_ArrayData_Resize_GFx_LoadProcess
+}   // namespace ns_Scaleform_ArrayData_Resize_ExecuteTag
 
 // @f4 0x142203bc0
 namespace ns_Scaleform_GFx_LoadStates_SetRelativePathForDataDef {
@@ -4646,10 +4646,10 @@ namespace ns_atexit_Scaleform_GFx_static_inst {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char Scaleform_GFx_ResourceData_DataInterface_vftable;
-extern void* static_inst_GFx_LoadProcess;
+extern void* static_inst;
 
 void atexit_Scaleform_GFx_static_inst()
 {
-    static_inst_GFx_LoadProcess = &Scaleform_GFx_ResourceData_DataInterface_vftable;
+    static_inst = &Scaleform_GFx_ResourceData_DataInterface_vftable;
 }
 }   // namespace ns_atexit_Scaleform_GFx_static_inst

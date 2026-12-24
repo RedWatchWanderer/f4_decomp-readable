@@ -24,14 +24,14 @@ struct KeyedValueOwner {
     KeyedValueEntry* entries;     // B8
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, const void* key, uint32_t seed);  // hashes a key
+void BSCRC32_GenerateCRC_uint64(uint32_t* result, const void* key, uint32_t seed);  // hashes a key
 
 // The map entry filed under a key, or NULL.
 __forceinline KeyedValueEntry* KeyedValueFind(KeyedValueOwner* owner, const void* key)
 {
     KeyedValueEntry* found = NULL;
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, key, 0);
     KeyedValueEntry* entries = owner->entries;
     if (entries) {
         KeyedValueEntry* entry = &entries[hash & (owner->capacity - 1)];
@@ -321,7 +321,7 @@ public:
     float GetDaysPassedExact() const;
 };
 
-extern Calendar* BSTSingletonSDMBase_pinstanceS_34;           // the calendar
+extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;           // the calendar
 
 
 class BGSStoryManagerQuestNode : public BGSStoryManagerTreeForm
@@ -347,7 +347,7 @@ unsigned int BGSStoryManagerQuestNode::ResetRunStateForAllChildren(unsigned int 
             if (GetQuestHoursUntilReset(QChildren()[i]) != 0.0f)
             {
                 TESQuest* pQuest = QChildren()[i];
-                Calendar* pCalendar = BSTSingletonSDMBase_pinstanceS_34;
+                Calendar* pCalendar = BSTSingletonSDMBase_pinstanceS_Calendar;
                 const float fResetDays = GetQuestHoursUntilReset(pQuest) * (1.0f / 24.0f);
                 if (!(pCalendar->GetDaysPassedExact() - fLastRun >= fResetDays))
                     continue;
@@ -441,9 +441,9 @@ struct UnkFilter;
 struct UnkTimer;
 struct UnkEventQueue;
 
-extern UnkFilter* BSTSingletonSDMBase_pinstanceS_19;
-extern UnkTimer* BSTSingletonSDMBase_pinstanceS_34;
-extern UnkEventQueue* BSTSingletonSDMBase_pinstanceS_43;
+extern UnkFilter* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
+extern UnkTimer* BSTSingletonSDMBase_pinstanceS_Calendar;
+extern UnkEventQueue* BSTSingletonSDMBase_pinstanceS_BGSStoryManager;
 extern const float real_3d2aaaab;
 
 bool BGSStoryTeller_GetIsQuestStarted(UnkFilter* filter, UnkSlotEntry* entry);
@@ -459,7 +459,7 @@ bool BGSStoryManagerQuestNode_ShouldRunQuest(UnkSlotOwner* owner, int32_t value,
     {
         return false;
     }
-    if (BGSStoryTeller_GetIsQuestStarted(BSTSingletonSDMBase_pinstanceS_19, entry))
+    if (BGSStoryTeller_GetIsQuestStarted(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, entry))
     {
         return false;
     }
@@ -469,12 +469,12 @@ bool BGSStoryManagerQuestNode_ShouldRunQuest(UnkSlotOwner* owner, int32_t value,
         float startTime = owner->slotTimes[slot];
         if (startTime != 0.0f)
         {
-            UnkTimer* timer = BSTSingletonSDMBase_pinstanceS_34;
+            UnkTimer* timer = BSTSingletonSDMBase_pinstanceS_Calendar;
             float limit = BGSStoryManagerQuestNode_GetQuestHoursUntilReset(owner, entry) * real_3d2aaaab;
             if (Calendar_GetDaysPassedExact(timer) - startTime < limit)
             {
-                UnkTimer* clock = BSTSingletonSDMBase_pinstanceS_34;
-                UnkEventQueue* queue = BSTSingletonSDMBase_pinstanceS_43;
+                UnkTimer* clock = BSTSingletonSDMBase_pinstanceS_Calendar;
+                UnkEventQueue* queue = BSTSingletonSDMBase_pinstanceS_BGSStoryManager;
                 float duration = BGSStoryManagerQuestNode_GetQuestHoursUntilReset(owner, entry);
                 BGSStoryManager_AddLogEntry(queue, 7, 0, entry, owner, false, Calendar_GetDaysPassedExact(clock) - startTime, duration);
                 return false;
@@ -483,7 +483,7 @@ bool BGSStoryManagerQuestNode_ShouldRunQuest(UnkSlotOwner* owner, int32_t value,
     }
     else if ((entry->unkF5 & 1) != 0 && owner->slotTimes[slot] > 0.0f)
     {
-        BGSStoryManager_AddLogEntry(BSTSingletonSDMBase_pinstanceS_43, 8, 0, entry, owner, false, 0.0f, 0.0f);
+        BGSStoryManager_AddLogEntry(BSTSingletonSDMBase_pinstanceS_BGSStoryManager, 8, 0, entry, owner, false, 0.0f, 0.0f);
         return false;
     }
 
@@ -492,8 +492,8 @@ bool BGSStoryManagerQuestNode_ShouldRunQuest(UnkSlotOwner* owner, int32_t value,
         float startTime = owner->slotTimes[slot];
         if (startTime > 0.0f)
         {
-            UnkTimer* clock = BSTSingletonSDMBase_pinstanceS_34;
-            UnkEventQueue* queue = BSTSingletonSDMBase_pinstanceS_43;
+            UnkTimer* clock = BSTSingletonSDMBase_pinstanceS_Calendar;
+            UnkEventQueue* queue = BSTSingletonSDMBase_pinstanceS_BGSStoryManager;
             float duration = BGSStoryManagerQuestNode_GetQuestHoursUntilReset(owner, entry);
             BGSStoryManager_AddLogEntry(queue, 9, 0, entry, owner, false, Calendar_GetDaysPassedExact(clock) - startTime, duration);
             return false;

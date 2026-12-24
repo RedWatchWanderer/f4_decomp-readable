@@ -1,8 +1,8 @@
 #include <intrin.h>
 #include <string.h>
 
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned int &aiCRC, unsigned __int64 auiData, unsigned int aInitialValue);
-extern void BSTScatterTableBase_Rehash_TESObjectCELL_3(void *self);
+extern void BSCRC32_GenerateCRC_uint64(unsigned int &aiCRC, unsigned __int64 auiData, unsigned int aInitialValue);
+extern void BSTScatterTableBase_Rehash_BGSWaterCollisionManager(void *self);
 
 class BGSWaterUpdateI {
 public:
@@ -52,7 +52,7 @@ public:
 
   static unsigned Hash(unsigned __int64 key) {
     unsigned hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, key, 0);
+    BSCRC32_GenerateCRC_uint64(hash, key, 0);
     return hash;
   }
   __forceinline WaterEntry *GetNewEntry(WaterEntry *table, unsigned mask, WaterEntry *fresh) {
@@ -103,7 +103,7 @@ public:
     unsigned hash = Hash(reinterpret_cast<unsigned __int64>(key.ptr));
     WaterEntry *fresh = 0;
     while (!SetAt(entries, hash, key, fresh))
-      BSTScatterTableBase_Rehash_TESObjectCELL_3(this);
+      BSTScatterTableBase_Rehash_BGSWaterCollisionManager(this);
   }
 };
 

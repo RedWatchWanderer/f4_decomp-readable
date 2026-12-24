@@ -34,7 +34,7 @@ struct BC6H_ModeInfo
 }
 // D3DX_BC6H::ms_aInfo, g_aPartitionTable
 extern "C" const DirectX::BC6H_ModeInfo DirectX_D3DX_BC6H_ms_aInfo[];
-extern "C" const uint8_t g_aPartitionTable_BC6HBC7[3][64][16];
+extern "C" const uint8_t g_aPartitionTable[3][64][16];
 namespace DirectX {
 const size_t NUM_PIXELS_PER_BLOCK = 16;
 class D3DX_BC6H {
@@ -65,7 +65,7 @@ void D3DX_BC6H::OptimizeEndPoints(const EncodeParams* pEP, const float aOrgErr[]
         // collect the pixels in the region
         size_t np = 0;
         for(size_t i = 0; i < NUM_PIXELS_PER_BLOCK; ++i)
-            if(g_aPartitionTable_BC6HBC7[p][pEP->uShape][i] == p)
+            if(g_aPartitionTable[p][pEP->uShape][i] == p)
                 aPixels[np++] = pEP->aIPixels[i];
 
         OptimizeOne(pEP, aPixels, np, aOrgErr[p], aOrgEndPts[p], aOptEndPts[p]);

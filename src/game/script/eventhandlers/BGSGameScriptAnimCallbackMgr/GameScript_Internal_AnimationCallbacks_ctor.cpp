@@ -78,14 +78,14 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 };
 
 // the sentinel entry every empty scatter table points to, a global the shared map does not name
-extern unsigned char BSTScatterTableKernel_deadbeef_274;
+extern unsigned char BSTScatterTableKernel_deadbeef_CallbackList;
 
 // src: PDB 1.10.155 (the callback list map's members, as one stand-in: uiSize, uiAvail, uiLastFree, pTerminator, pTable;
 // the name is ours)
 class CallbackListMap
 {
 public:
-    CallbackListMap() : uiSize(0), uiAvail(0), uiLastFree(0), pTerminator(&BSTScatterTableKernel_deadbeef_274), pTable(0) {}
+    CallbackListMap() : uiSize(0), uiAvail(0), uiLastFree(0), pTerminator(&BSTScatterTableKernel_deadbeef_CallbackList), pTable(0) {}
 
     uint8_t unknown000[4];
     unsigned int uiSize;

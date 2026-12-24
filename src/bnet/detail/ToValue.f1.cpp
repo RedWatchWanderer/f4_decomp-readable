@@ -5,7 +5,7 @@
 #include <utility>
 
 // @f4 0x1426068e0
-namespace ns_bnet_impl_detail_ToValue_ctor_bnet_Product_BILoggingPlatform_void {
+namespace ns_bnet_impl_detail_ToValue_ctor_Product {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
 struct FixedFormatBuffer
@@ -46,7 +46,7 @@ class DynamicTextBuffer : private TextBytes
 {
 public:
     DynamicTextBuffer(int value);
-    void bnet_impl_detail_FixedString_Append_18(const char* text, size_t length);
+    void bnet_impl_detail_FixedString_Append_1800_0_uint64(const char* text, size_t length);
 
 private:
     void Clear()
@@ -61,7 +61,7 @@ private:
         Clear();
         const size_t textLength = text.length;
         const char* contents = text.GetText();
-        bnet_impl_detail_FixedString_Append_18(contents, textLength);
+        bnet_impl_detail_FixedString_Append_1800_0_uint64(contents, textLength);
     }
 };
 
@@ -70,16 +70,16 @@ DynamicTextBuffer::DynamicTextBuffer(int value)
 {
     Assign(bnet_impl_detail_ToValue_ctor_int(value));
 }
-}   // namespace ns_bnet_impl_detail_ToValue_ctor_bnet_Product_BILoggingPlatform_void
+}   // namespace ns_bnet_impl_detail_ToValue_ctor_Product
 
 // @f4 0x142674f30
 namespace ns_bnet_impl_detail_ToValue_ctor_char {
-extern const char string_1357[];
+extern const char str_empty_42[];
 extern void (__cdecl* bnet_impl_detail_ToValue_ctor_helper)(void* pBlock);   // allocator's deallocate entry
 
 unsigned __int64 bnet_impl_StringUtil_CodePointLength_char(const char*);
-void bnet_impl_detail_FixedString_Append_18(void*, const char*, unsigned __int64);
-void bnet_impl_detail_FixedString_Append_55(void*, const char*, unsigned __int64);
+void bnet_impl_detail_FixedString_Append_1800_0_uint64(void*, const char*, unsigned __int64);
+void bnet_impl_detail_FixedString_Append_4000_uint64(void*, const char*, unsigned __int64);
 void bnet_impl_detail_ToValue_GetJsonChar(const char*, char**, unsigned __int64*);
 
 namespace bnet {
@@ -142,7 +142,7 @@ bnet::_impl::_detail::ToValue::ToValue(char* text)
         char* token = text;
         unsigned __int64 tokenLength = 1;
         bnet_impl_detail_ToValue_GetJsonChar(text, &token, &tokenLength);
-        bnet_impl_detail_FixedString_Append_55(&tmp, token, tokenLength);
+        bnet_impl_detail_FixedString_Append_4000_uint64(&tmp, token, tokenLength);
         ++text;
     }
 
@@ -150,14 +150,14 @@ bnet::_impl::_detail::ToValue::ToValue(char* text)
     char* end = tmp.m_dynamicBuffer._Myend;
     unsigned __int64 length = tmp.m_length;
 
-    bnet_impl_detail_FixedString_Append_18(this, string_1357, bnet_impl_StringUtil_CodePointLength_char(string_1357));
-    bnet_impl_detail_FixedString_Append_18(this, end - data ? data : tmp.m_buffer, length);
-    bnet_impl_detail_FixedString_Append_18(this, string_1357, bnet_impl_StringUtil_CodePointLength_char(string_1357));
+    bnet_impl_detail_FixedString_Append_1800_0_uint64(this, str_empty_42, bnet_impl_StringUtil_CodePointLength_char(str_empty_42));
+    bnet_impl_detail_FixedString_Append_1800_0_uint64(this, end - data ? data : tmp.m_buffer, length);
+    bnet_impl_detail_FixedString_Append_1800_0_uint64(this, str_empty_42, bnet_impl_StringUtil_CodePointLength_char(str_empty_42));
 }
 }   // namespace ns_bnet_impl_detail_ToValue_ctor_char
 
 // @f4 0x142685a00
-namespace ns_bnet_impl_detail_ToValue_ctor_bnet_VCCS_Price_Id_void {
+namespace ns_bnet_impl_detail_ToValue_ctor_VCCS {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
 struct Obj
@@ -198,7 +198,7 @@ class DynamicTextBuffer : private TextBytes
 {
 public:
     DynamicTextBuffer(int value);
-    void bnet_impl_detail_FixedString_Append_18(const char* text, size_t length);
+    void bnet_impl_detail_FixedString_Append_1800_0_uint64(const char* text, size_t length);
 
 private:
     void Clear()
@@ -213,7 +213,7 @@ private:
         Clear();
         const size_t textLength = text.length;
         const char* contents = text.GetText();
-        bnet_impl_detail_FixedString_Append_18(contents, textLength);
+        bnet_impl_detail_FixedString_Append_1800_0_uint64(contents, textLength);
     }
 };
 
@@ -222,10 +222,10 @@ DynamicTextBuffer::DynamicTextBuffer(int value)
 {
     Assign(Obj(value));
 }
-}   // namespace ns_bnet_impl_detail_ToValue_ctor_bnet_VCCS_Price_Id_void
+}   // namespace ns_bnet_impl_detail_ToValue_ctor_VCCS
 
 // @f4 0x1426c3a90
-namespace ns_bnet_impl_detail_ToValue_ctor_bnet_SecretQuestion_void {
+namespace ns_bnet_impl_detail_ToValue_ctor_SecretQuestion {
 extern void (__cdecl* bnet_impl_detail_ToValue_ctor_helper)(void*);
 
 namespace bnet
@@ -289,14 +289,14 @@ namespace bnet
 // N = 0x708: the append callee caps inline text at 0x707 chars. The two bool arguments are a guess.
 typedef bnet::_impl::FixedString<0x708, true, true, bnet::_impl::StdAllocator<char> > String;
 
-void bnet_impl_detail_FixedString_Append_18(bnet::_impl::TextStorage<0x708>* apString, const char* apText, uint64_t auiLength);   // append
+void bnet_impl_detail_FixedString_Append_1800_0_uint64(bnet::_impl::TextStorage<0x708>* apString, const char* apText, uint64_t auiLength);   // append
 String bnet_impl_detail_ToValue_ctor_int(unsigned int auiValue);                                   // format the value
 
 template <unsigned N, bool B1, bool B2, class A>
 inline bnet::_impl::FixedString<N, B1, B2, A>& bnet::_impl::FixedString<N, B1, B2, A>::operator=(const FixedString& arOther)
 {
     clear();
-    bnet_impl_detail_FixedString_Append_18(this, arOther.c_str(), arOther.size());
+    bnet_impl_detail_FixedString_Append_1800_0_uint64(this, arOther.c_str(), arOther.size());
     return *this;
 }
 
@@ -313,7 +313,7 @@ struct ResultText : bnet::_impl::TextStorage<0x708>
         uiSize = 0;
         aStorage[0] = 0;
         kHeap.clear();
-        bnet_impl_detail_FixedString_Append_18(this, arOther.c_str(), arOther.size());
+        bnet_impl_detail_FixedString_Append_1800_0_uint64(this, arOther.c_str(), arOther.size());
         return *this;
     }
 };
@@ -329,4 +329,4 @@ Result::Result(unsigned int auiValue)
 {
     kText = bnet_impl_detail_ToValue_ctor_int(auiValue);
 }
-}   // namespace ns_bnet_impl_detail_ToValue_ctor_bnet_SecretQuestion_void
+}   // namespace ns_bnet_impl_detail_ToValue_ctor_SecretQuestion

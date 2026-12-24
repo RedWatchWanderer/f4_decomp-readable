@@ -1,71 +1,80 @@
 // Functions of game/interface/hud/HUDActiveEffectsModel in the original source (src: PDB 1.10.155).
-#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
-#include "BSScrapArray.h"
+#include "BSSpinLock.h"
 
-// @f4 0x140a0a030
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_PlayerActiveEffectIcons_GetIconArray {
-#define BSTARRAY_SPECIAL_MEMBERS
+// @f4 0x140a0ba50
+namespace ns_BSTGlobalEvent_EventSource_EndLoadGameEvent_ctor {
+void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
+void BSTArrayBase_ctor(BSTArrayBase* base);
+void BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(void* manager, void* source);
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    uint32_t Add(const T& arItem)
-    {
-        uint32_t uiIndex = AddUninitialized(BSTArrayAllocatorFunctor<Allocator>(this), Allocator::capacity, sizeof(T));
-        if (uiIndex != 0xFFFFFFFF)
-        {
-            T* pItem = static_cast<T*>(Allocator::data) + uiIndex;
-            if (pItem)
-                *pItem = arItem;
-        }
-        return uiIndex;
-    }
-};
-
-template <class T>
-class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
-{
-};
-
-struct ActiveEffectIcon
-{
-    uint32_t uiIcon;     // the icon's bit index
-    uint32_t eSource;    // which of the four icon sets holds it
-};
-
-class PlayerActiveEffectIcons
-{
-public:
-    void GetIconArray(BSScrapArray<ActiveEffectIcon>& arIcons) const;
-
-    uint64_t uiIconFlags[4];
-};
-
-// src: PC_PDB_2019 0x140a0a030
-void PlayerActiveEffectIcons::GetIconArray(BSScrapArray<ActiveEffectIcon>& arIcons) const
-{
-    uint64_t uiAll = 0;
-    for (uint32_t i = 0; i < 4; ++i)
-        uiAll |= uiIconFlags[i];
-    ActiveEffectIcon kIcon;
-    for (uint32_t i = 0; i < 64; ++i)
-    {
-        uint64_t uiBit = 1ull << i;
-        if (uiAll & uiBit)
-        {
-            kIcon.uiIcon = i;
-            for (uint32_t j = 0; j < 4; ++j)
-            {
-                if (uiIconFlags[j] & uiBit)
-                    kIcon.eSource = j;
-            }
-            arIcons.Add(kIcon);
-        }
-    }
+namespace BSTGlobalEvent {
+    struct KillSDMEvent;
+    template <class T> class EventSource;
 }
-}   // namespace ns_PlayerActiveEffectIcons_GetIconArray
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+struct EndLoadGameEvent;
+
+template <class Event>
+class BSTEventSink {
+public:
+    virtual ~BSTEventSink();
+    virtual int ProcessEvent(const Event& event, void* source);
+};
+
+struct EventSourceSingleton {
+    EventSourceSingleton();
+
+    uint8_t unk08;
+};
+
+extern BSTGlobalEvent::EventSource<EndLoadGameEvent>* BSTSingletonSDMBase_pinstanceS_EndLoadGameEvent;
+
+struct EventSinkArray {
+    EventSinkArray() {
+        BSTArrayHeapAllocator_ctor(&allocator);
+        BSTArrayBase_ctor(&base);
+    }
+
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+};
+
+struct EventSourceLock {
+    EventSourceLock() {
+        lock.owningThread = 0;
+        lock.lockCount = 0;
+    }
+
+    volatile BSSpinLock lock;
+};
+
+template <class Event>
+struct BSTEventSource {
+    BSTEventSource() : notifying(false) {}
+
+    EventSourceLock lock;
+    EventSinkArray sinks;
+    EventSinkArray pendingRegisters;
+    EventSinkArray pendingUnregisters;
+    bool notifying;
+};
+
+namespace BSTGlobalEvent {
+    template <>
+    class EventSource<EndLoadGameEvent> : public EventSourceSingleton, public BSTEventSink<KillSDMEvent>, public BSTEventSource<EndLoadGameEvent> {
+    public:
+        EventSource(void* manager);
+        virtual ~EventSource();
+    };
+}
+
+inline EventSourceSingleton::EventSourceSingleton() {
+    BSTSingletonSDMBase_pinstanceS_EndLoadGameEvent = static_cast<BSTGlobalEvent::EventSource<EndLoadGameEvent>*>(this);
+}
+
+// src: RTTI (vtable)
+BSTGlobalEvent::EventSource<EndLoadGameEvent>::EventSource(void* manager) {
+    BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(manager, this);
+}
+}   // namespace ns_BSTGlobalEvent_EventSource_EndLoadGameEvent_ctor

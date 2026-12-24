@@ -205,7 +205,7 @@ extern TESCombatStyle* TESCombatStyle_GetDefaultCombatStyle();
 extern bool TESActorBaseData_GetUsesTemplate(const TESActorBaseData* self);
 extern void CreatureSounds_InitCreatureSounds(CreatureSounds* self, TESNPC* apOwner);
 extern void TESNPC_GenerateFlattenedHeadPartArray(const TESNPC* self, BSScrapArray<BGSHeadPart*>& arScrapHeadPartA);
-extern void TESNPC_CopyHeadPartsFrom_BGSHeadPart_u_int_BGSHeadPart_u_int(TESNPC* self, BGSHeadPart* const* apFromHeadPartsA, unsigned int auiFromNumHeadParts,
+extern void TESNPC_CopyHeadPartsFrom_uint(TESNPC* self, BGSHeadPart* const* apFromHeadPartsA, unsigned int auiFromNumHeadParts,
                           BGSHeadPart**& apToHeadPartsA, unsigned int& auiToNumHeadParts);
 extern BGSCharacterTint::Template::Entry* TESRace_GetTintingTemplateEntryByID(const TESRace* self, unsigned short ausID);
 extern unsigned int BGSCharacterTint_Template_Palette_GetTintingSwatchIndex(const BGSCharacterTint::Template::Palette* self, unsigned short usSwatchID);
@@ -414,7 +414,7 @@ soundDone:;
     uiNumHeadParts = static_cast<unsigned char>(ucNumParts);
     if (flattenedHeadPartsA.QSize()) {
         unsigned int uitempint = static_cast<unsigned char>(ucNumParts);
-        TESNPC_CopyHeadPartsFrom_BGSHeadPart_u_int_BGSHeadPart_u_int(this, static_cast<BGSHeadPart**>(flattenedHeadPartsA.QBuffer()), flattenedHeadPartsA.QSize(),
+        TESNPC_CopyHeadPartsFrom_uint(this, static_cast<BGSHeadPart**>(flattenedHeadPartsA.QBuffer()), flattenedHeadPartsA.QSize(),
                       pHeadPartsA, uitempint);
         uiNumHeadParts = static_cast<unsigned char>(uitempint);
     }

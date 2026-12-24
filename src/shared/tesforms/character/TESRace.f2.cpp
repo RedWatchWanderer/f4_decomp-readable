@@ -71,19 +71,19 @@ struct IdleChatterTimeEntry {
   IdleChatterTimeEntry *next;
 };
 struct OverwriteExisting {};
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned *result, TESRace *key, unsigned seed);
+extern void BSCRC32_GenerateCRC_uint64(unsigned *result, TESRace *key, unsigned seed);
 struct IdleChatterTimeMap {
   unsigned state, capacity, freeCount, lastFree;
   IdleChatterTimeEntry *end;
   void *allocator;
   IdleChatterTimeEntry *entries;
-  bool BSTScatterTableKernel_SetAt_TESRace_2(IdleChatterTimeEntry *, unsigned, TESRace *const &,
+  bool BSTScatterTableKernel_SetAt_TESRace_IDLE_CHATTER_VALUE_NoOpPreviousValueFunctor(IdleChatterTimeEntry *, unsigned, TESRace *const &,
                      const IdleChatterTime &, const OverwriteExisting &);
-  void BSTScatterTableBase_Rehash_TESRace_2();
+  void BSTScatterTableBase_Rehash_TESRace();
 
   static unsigned hash(TESRace *key) {
     unsigned result;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&result, key, 0);
+    BSCRC32_GenerateCRC_uint64(&result, key, 0);
     return result;
   }
   bool find(TESRace *const &key, IdleChatterTime &result) const {
@@ -111,8 +111,8 @@ struct IdleChatterTimeMap {
   void insert(TESRace *key, const IdleChatterTime &value) {
     unsigned index = hash(key);
     OverwriteExisting overwrite;
-    while (!BSTScatterTableKernel_SetAt_TESRace_2(entries, index, key, value, overwrite))
-      BSTScatterTableBase_Rehash_TESRace_2();
+    while (!BSTScatterTableKernel_SetAt_TESRace_IDLE_CHATTER_VALUE_NoOpPreviousValueFunctor(entries, index, key, value, overwrite))
+      BSTScatterTableBase_Rehash_TESRace();
   }
 };
 extern IdleChatterTimeMap TESRace_AllIdleChatterMinMaxMap_at_8;
@@ -168,19 +168,19 @@ struct IdleChatterTimeEntry {
   IdleChatterTimeEntry *next;
 };
 struct OverwriteExisting {};
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned *result, TESRace *key, unsigned seed);
+extern void BSCRC32_GenerateCRC_uint64(unsigned *result, TESRace *key, unsigned seed);
 struct IdleChatterTimeMap {
   unsigned state, capacity, freeCount, lastFree;
   IdleChatterTimeEntry *end;
   void *allocator;
   IdleChatterTimeEntry *entries;
-  bool BSTScatterTableKernel_SetAt_TESRace_2(IdleChatterTimeEntry *, unsigned, TESRace *const &,
+  bool BSTScatterTableKernel_SetAt_TESRace_IDLE_CHATTER_VALUE_NoOpPreviousValueFunctor(IdleChatterTimeEntry *, unsigned, TESRace *const &,
                      const IdleChatterTime &, const OverwriteExisting &);
-  void BSTScatterTableBase_Rehash_TESRace_2();
+  void BSTScatterTableBase_Rehash_TESRace();
 
   static unsigned hash(TESRace *key) {
     unsigned result;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&result, key, 0);
+    BSCRC32_GenerateCRC_uint64(&result, key, 0);
     return result;
   }
   bool find(TESRace *const &key, IdleChatterTime &result) const {
@@ -208,8 +208,8 @@ struct IdleChatterTimeMap {
   void insert(TESRace *key, const IdleChatterTime &value) {
     unsigned index = hash(key);
     OverwriteExisting overwrite;
-    while (!BSTScatterTableKernel_SetAt_TESRace_2(entries, index, key, value, overwrite))
-      BSTScatterTableBase_Rehash_TESRace_2();
+    while (!BSTScatterTableKernel_SetAt_TESRace_IDLE_CHATTER_VALUE_NoOpPreviousValueFunctor(entries, index, key, value, overwrite))
+      BSTScatterTableBase_Rehash_TESRace();
   }
 };
 extern IdleChatterTimeMap TESRace_AllIdleChatterMinMaxMap_at_8;

@@ -16,13 +16,13 @@ public:
     }
     float x, y, z;
 };
-extern "C" const NiPoint3 NiPoint3_ZERO_2;
+extern "C" const NiPoint3 NiPoint3_ZERO;
 
 class NiTransform { float data[16]; };
 class NiBound
 {
 public:
-    NiBound() : center(NiPoint3_ZERO_2), iRadius(0) {}
+    NiBound() : center(NiPoint3_ZERO), iRadius(0) {}
     void Update(const NiBound&, const NiTransform&);
     bool operator==(const NiBound& rhs) const
     {

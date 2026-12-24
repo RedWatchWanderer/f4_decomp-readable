@@ -32,7 +32,7 @@ public:
 }
 }
 
-uint8_t * * Scaleform_GFx_AS3_MultinameHash_Get_AS3_All(uint8_t *, uint8_t *, uint8_t *);
+uint8_t * * Scaleform_GFx_AS3_MultinameHash_Get_ASString(uint8_t *, uint8_t *, uint8_t *);
 
 // src: PC_PDB_2019 0x1420a34e0
 ::Scaleform::GFx::AS3::ClassTraits::Traits * Scaleform::GFx::AS3::VM::GetClassTraits(::Scaleform::GFx::ASString const & name, ::Scaleform::GFx::AS3::Instances::fl::Namespace const & ns, ::Scaleform::GFx::AS3::VMAppDomain & appDomain)
@@ -45,12 +45,12 @@ uint8_t * * Scaleform_GFx_AS3_MultinameHash_Get_AS3_All(uint8_t *, uint8_t *, ui
 
     if (*(uint8_t **)(a3 + 0x28) != (uint8_t *)0x0) {
         v1 = ((uint8_t * *)(((::Scaleform::GFx::AS3::VMAppDomain *)(*(uint8_t **)(a3 + 0x28)))->GetClassTrait(*(::Scaleform::GFx::ASString const *)(a1), *(::Scaleform::GFx::AS3::Instances::fl::Namespace const *)(a2))));
-        if (v1 != (uint8_t **)0x0) goto LAB_1420a352f;
+        if (v1 != (uint8_t **)0x0) goto LAB;
     }
-    v1 = Scaleform_GFx_AS3_MultinameHash_Get_AS3_All((uint8_t *)(a3 + 0x30),a1,a2);
+    v1 = Scaleform_GFx_AS3_MultinameHash_Get_ASString((uint8_t *)(a3 + 0x30),a1,a2);
     if (v1 == (uint8_t **)0x0) {
         return (::Scaleform::GFx::AS3::ClassTraits::Traits *)((uint8_t *)0x0);
     }
-LAB_1420a352f:
+LAB:
     return (::Scaleform::GFx::AS3::ClassTraits::Traits *)(*v1);
 }

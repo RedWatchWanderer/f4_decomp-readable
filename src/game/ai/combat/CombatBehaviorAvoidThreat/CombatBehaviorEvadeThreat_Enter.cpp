@@ -62,7 +62,7 @@ struct ActorRef {
 
 class CombatAimController;
 // The aim pointer assignment stays out of line and returns the destination.
-extern void *NiPointer_CombatAimController_operator_assign_CombatAimController(void *self, CombatAimController *apObject);
+extern void *NiPointer_CombatAimController_operator_assign_CombatBehaviorChargingMovement(void *self, CombatAimController *apObject);
 extern bool Actor_IsPathing(Actor const *self);
 // The actor fills the path pointer through the second argument.
 extern bool Actor_GetCurrentPathingRequest(Actor const *self, void *aspRetPathingSolution);
@@ -111,17 +111,17 @@ public:
 };
 void CreateMovingCapsule(Actor *apActor, const NiPoint3 &arVector, SweptShape<Capsule> &arMovingCapsule);
 }
-extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_5, CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
-extern NiPoint3 NiPoint3_ZERO_2;
-inline CombatMathUtilities::Capsule::Capsule() : Shape(CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType), p0(NiPoint3_ZERO_2), p1(NiPoint3_ZERO_2), r0(0), r1(0) {}
-template <class T> inline CombatMathUtilities::SweptShape<T>::SweptShape() : Shape(CombatMathUtilities_ShapeT_uiShapeType_5), sweep(NiPoint3_ZERO_2) {}
+extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Capsule, CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+extern NiPoint3 NiPoint3_ZERO;
+inline CombatMathUtilities::Capsule::Capsule() : Shape(CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType), p0(NiPoint3_ZERO), p1(NiPoint3_ZERO), r0(0), r1(0) {}
+template <class T> inline CombatMathUtilities::SweptShape<T>::SweptShape() : Shape(CombatMathUtilities_ShapeT_uiShapeType_Capsule), sweep(NiPoint3_ZERO) {}
 
 class CombatThreatMap {
 public:
   float CalculateThreatScore(Actor *apActor, const CombatMathUtilities::Shape &arShape, float afStartTime,
                              float afEndTime, const CombatThreat *apIgnoreThreat) const;
 };
-extern CombatThreatMap *BSTSingletonSDMBase_pinstanceS_46;
+extern CombatThreatMap *BSTSingletonSDMBase_pinstanceS_CombatThreatMap;
 
 class CombatUtilities {
 public:
@@ -189,7 +189,7 @@ public:
 };
 class CombatTargetLocation;
 // NiPointer<CombatPath>::operator= is folded with the CombatTargetLocation instance at this address
-extern void *NiPointer_CombatPath_operator_assign_CombatPath(void *self, CombatTargetLocation *apObject);
+extern void *NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement_2(void *self, CombatTargetLocation *apObject);
 
 struct CombatState {
   char targetInformation[0x7c];
@@ -330,9 +330,9 @@ public:
 };
 extern const BSFixedString IMovementQueryPathFollowing_TypeString;
 
-extern Setting fCombatEvadeDistance_2;
-extern Setting fCombatEvadeThreatAngle_2;
-extern Setting fCombatEvadeMinDistanceMult_2;
+extern Setting fCombatEvadeDistance;
+extern Setting fCombatEvadeThreatAngle;
+extern Setting fCombatEvadeMinDistanceMult;
 extern float fCombatEvadeMinPathDistance_uValue_str;
 extern float fCombatEvadeReactionTime_uValue_str;
 extern float fCombatEvadeAnimationDistanceOffset_uValue_str;
@@ -400,7 +400,7 @@ void CombatBehaviorEvadeThreat::Enter() {
               movementVector.z = 0.0f;
             }
             float fDot = threatHeading.Dot(movementVector);
-            if (fabsf(fDot) > cosf(fCombatEvadeThreatAngle_2.Float() * DEG_1_CombatBehaviorAvoidThreat)) {
+            if (fabsf(fDot) > cosf(fCombatEvadeThreatAngle.Float() * DEG_1_CombatBehaviorAvoidThreat)) {
               bool bTowards = fDot > 0.0f;
               CombatThreat *threat = context->spThreat;
               if ((threat->flags & 1) || threat->fStartTime - AITimer_fTimer > fCombatEvadeReactionTime_uValue_str ||
@@ -409,14 +409,14 @@ void CombatBehaviorEvadeThreat::Enter() {
                 int iSide = Cross(threatHeading, NiPoint3_UNIT_Z).Dot(attacker->data.Location - context->spThreat->location) > 0.0f;
                 int iBest = 2;
                 NiPoint3 leftMovementVector;
-                BSUtilities::RotateVector(movementVector, -(fCombatEvadeThreatAngle_2.Float() * DEG_1_CombatBehaviorAvoidThreat), leftMovementVector, 2);
+                BSUtilities::RotateVector(movementVector, -(fCombatEvadeThreatAngle.Float() * DEG_1_CombatBehaviorAvoidThreat), leftMovementVector, 2);
                 NiPoint3 rightMovementVector;
-                BSUtilities::RotateVector(movementVector, fCombatEvadeThreatAngle_2.Float() * DEG_1_CombatBehaviorAvoidThreat, rightMovementVector, 2);
+                BSUtilities::RotateVector(movementVector, fCombatEvadeThreatAngle.Float() * DEG_1_CombatBehaviorAvoidThreat, rightMovementVector, 2);
                 const NiPoint3 &location = attacker->data.Location;
-                NiPoint3 evadeLocationArray[2] = {fCombatEvadeDistance_2.Float() * leftMovementVector + location,
-                                                  fCombatEvadeDistance_2.Float() * rightMovementVector + location};
-                float fminDistanceArray[2] = {fCombatEvadeMinDistanceMult_2.Float() * fCombatEvadeDistance_2.Float(),
-                                              fCombatEvadeMinDistanceMult_2.Float() * fCombatEvadeDistance_2.Float()};
+                NiPoint3 evadeLocationArray[2] = {fCombatEvadeDistance.Float() * leftMovementVector + location,
+                                                  fCombatEvadeDistance.Float() * rightMovementVector + location};
+                float fminDistanceArray[2] = {fCombatEvadeMinDistanceMult.Float() * fCombatEvadeDistance.Float(),
+                                              fCombatEvadeMinDistanceMult.Float() * fCombatEvadeDistance.Float()};
                 CombatAnimation evadeAnimationArray[2] = {
                     CombatAnimation(attacker, CombatAnimation::ANIM_EVADE, 0),
                     CombatAnimation(attacker, CombatAnimation::ANIM_EVADE, 1)};
@@ -446,7 +446,7 @@ void CombatBehaviorEvadeThreat::Enter() {
                                                          iIndex == 1 ? CombatPath::DIRECTION_2 : CombatPath::DIRECTION_3);
                     CombatMathUtilities::SweptShape<CombatMathUtilities::Capsule> movingActorCapsule;
                     CombatMathUtilities::CreateMovingCapsule(attacker, vec, movingActorCapsule);
-                    float fScore = BSTSingletonSDMBase_pinstanceS_46->CalculateThreatScore(
+                    float fScore = BSTSingletonSDMBase_pinstanceS_CombatThreatMap->CalculateThreatScore(
                         attacker, movingActorCapsule, 0.0f, fTime,
                         (context->spThreat->flags & 1) ? context->spThreat : NiPointer<CombatThreat>(0));
                     if (fScore < fBestScore && fScore <= fCombatEvadeAcceptableThreatScoreMult_uValue_str * fThreatScore) {
@@ -459,19 +459,19 @@ void CombatBehaviorEvadeThreat::Enter() {
                 }
                 if (iBest < 2) {
                   if (fminDistanceArray[iBest] >= 0.0f) {
-                    NiPointer_CombatPath_operator_assign_CombatPath(&spPath,
+                    NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement_2(&spPath,
                                   reinterpret_cast<CombatTargetLocation *>(CombatPathUtilities::CreateStraightPath(
                                       attacker, evadeLocationArray[iBest], CombatPath_DEFAULT_RADIUS, 5)));
                     spPath->SetSpeeds(fCombatEvadeAccelerationMult_uValue_str, fCombatEvadeDecelerationMult_uValue_str);
                     spPath->SetSpeed(CombatPath::GetNormalizedSpeed(CombatPath::SPEED_5));
                     spPath->Start();
                   } else if (evadeAnimationArray[iBest].Execute()) {
-                    NiPointer_CombatPath_operator_assign_CombatPath(&spPath,
+                    NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement_2(&spPath,
                                   reinterpret_cast<CombatTargetLocation *>(CombatPathUtilities::CreateAnimatedPath(
                                       attacker, evadeLocationArray[iBest], 0)));
                   }
                   if (spPath) {
-                    NiPointer_CombatAimController_operator_assign_CombatAimController(&spAimController, new CombatAimController(CombatBehaviorController_pCurrentThread->pController->pCombatController,
+                    NiPointer_CombatAimController_operator_assign_CombatBehaviorChargingMovement(&spAimController, new CombatAimController(CombatBehaviorController_pCurrentThread->pController->pCombatController,
                                                               CombatAimController::PRIORITY_1));
                     spAimController->SetAim(context->spThreat->location);
                     spInterruptedPath = spcurrentPath;

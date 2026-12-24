@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
+#include <new>
 
 // @f4 0x141fcf200
 namespace ns_doBlendAddMul4 {
@@ -231,3 +232,25 @@ void addInPartitions(const hkQsTransformf *partitionPose, short numBones,
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
+
+// @f4 0x141fd19c0
+namespace ns_hkaSkeleton_Partition_ctor_short {
+struct Object;
+
+struct Object
+{
+    uint8_t pad0[0x8];
+    unsigned short m8; // +0x8
+    unsigned short ma; // +0xa
+};
+
+void hkStringPtr_ctor_char(void*, int, unsigned short);
+
+void* hkaSkeleton_Partition_ctor_short(Object* apArg1, unsigned short apArg2, unsigned short apArg3)
+{
+    hkStringPtr_ctor_char(apArg1, 0, apArg3);
+    apArg1->m8 = apArg2;
+    apArg1->ma = apArg3;
+    return apArg1;
+}
+}   // namespace ns_hkaSkeleton_Partition_ctor_short

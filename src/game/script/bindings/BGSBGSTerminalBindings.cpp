@@ -8,22 +8,22 @@
 #include <intrin.h>
 
 // @f4 0x1413b84d0
-namespace ns_lambda_3763db3e_ctor_BGSBGSTerminalBindings {
+namespace ns_BGSBGSTerminalBindings_lambda_3763db3e_ctor {
 struct TwoPointers {
     void* first;
     void* second;
 };
 
-TwoPointers* lambda_3763db3e_ctor_BGSBGSTerminalBindings(TwoPointers* ptr, void* first, void* second)
+TwoPointers* BGSBGSTerminalBindings_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
 {
     ptr->first = first;
     ptr->second = second;
     return ptr;
 }
-}   // namespace ns_lambda_3763db3e_ctor_BGSBGSTerminalBindings
+}   // namespace ns_BGSBGSTerminalBindings_lambda_3763db3e_ctor
 
 // @f4 0x1413b84f0
-namespace ns_lambda_3763db3e_operator_call_BGSBGSTerminalBindings {
+namespace ns_BGSBGSTerminalBindings_lambda_3763db3e_operator_call {
 void BSTSmartPointerPrivate_IfHelperDummy();
 
 typedef void (*BoolType)();
@@ -33,23 +33,23 @@ static inline BoolType ToBool(void* const* handle)
     return *handle == 0 ? 0 : &BSTSmartPointerPrivate_IfHelperDummy;
 }
 
-bool lambda_3763db3e_operator_call_BGSBGSTerminalBindings(void*** self, void** other)
+bool BGSBGSTerminalBindings_lambda_3763db3e_operator_call(void*** self, void** other)
 {
     if (ToBool(other) == ToBool(self[0])) {
         *self[1] = other;
     }
     return *self[1] == 0;
 }
-}   // namespace ns_lambda_3763db3e_operator_call_BGSBGSTerminalBindings
+}   // namespace ns_BGSBGSTerminalBindings_lambda_3763db3e_operator_call
 
 // @f4 0x1413b8530
 namespace ns_GameScript_mem_Terminal_ShowOnPipboy {
-extern void* BSTSingletonSDMBase_pinstanceS_76;
+extern void* BSTSingletonSDMBase_pinstanceS_PipboyManager;
 void PipboyManager_PlayPipboyOpenTerminalAnim(void*, void*, void*);
 
 void GameScript_mem_Terminal_ShowOnPipboy(void* apArg1, void* apArg2, void* apArg3)
 {
-    PipboyManager_PlayPipboyOpenTerminalAnim(BSTSingletonSDMBase_pinstanceS_76, apArg3, apArg3);
+    PipboyManager_PlayPipboyOpenTerminalAnim(BSTSingletonSDMBase_pinstanceS_PipboyManager, apArg3, apArg3);
 }
 }   // namespace ns_GameScript_mem_Terminal_ShowOnPipboy
 
@@ -66,72 +66,72 @@ void GameScript_BindBGSTerminalTypeToScript(void** owner)
 }   // namespace ns_GameScript_BindBGSTerminalTypeToScript
 
 // @f4 0x1413b8680
-namespace ns_lambda_945513ed_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BGSBGSTerminalBindings_lambda_945513ed_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_945513ed_operator_call(unsigned int* apValue, void** appObject)
+bool BGSBGSTerminalBindings_lambda_945513ed_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_945513ed_operator_call
+}   // namespace ns_BGSBGSTerminalBindings_lambda_945513ed_operator_call
 
 // @f4 0x1413b8700
-namespace ns_lambda_69a3c76d_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
-void BSResource_Streamer_RescheduleEntry_TES_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BGSBGSTerminalBindings_lambda_69a3c76d_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_69a3c76d_operator_call(unsigned int* apValue, void** appObject)
+bool BGSBGSTerminalBindings_lambda_69a3c76d_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_TES_2(BSTSingletonSDMBase_pinstanceS_23 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_69a3c76d_operator_call
+}   // namespace ns_BGSBGSTerminalBindings_lambda_69a3c76d_operator_call
 
 // @f4 0x1413b8780
-namespace ns_lambda_d6e678bb_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_16;
-void BSResource_Streamer_RescheduleEntry_TES(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BGSBGSTerminalBindings_lambda_d6e678bb_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
+void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_d6e678bb_operator_call(unsigned int* apValue, void** appObject)
+bool BGSBGSTerminalBindings_lambda_d6e678bb_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_TES(BSTSingletonSDMBase_pinstanceS_16 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_d6e678bb_operator_call
+}   // namespace ns_BGSBGSTerminalBindings_lambda_d6e678bb_operator_call
 
 // @f4 0x1413b8800
-namespace ns_lambda_1ed15f1a_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BGSBGSTerminalBindings_lambda_1ed15f1a_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_1ed15f1a_operator_call(unsigned int* apValue, void** appObject)
+bool BGSBGSTerminalBindings_lambda_1ed15f1a_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_1ed15f1a_operator_call
+}   // namespace ns_BGSBGSTerminalBindings_lambda_1ed15f1a_operator_call
 
 // @f4 0x1413b8880
-namespace ns_lambda_13efb577_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BGSBGSTerminalBindings_lambda_13efb577_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_13efb577_operator_call(unsigned int* apValue, void** appObject)
+bool BGSBGSTerminalBindings_lambda_13efb577_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_13efb577_operator_call
+}   // namespace ns_BGSBGSTerminalBindings_lambda_13efb577_operator_call
 
 // @f4 0x1413b88f0
-namespace ns_lambda_6255d550_operator_call {
+namespace ns_BGSBGSTerminalBindings_lambda_6255d550_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -139,26 +139,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_6255d550_operator_call(void* context, ManagedObject* const& object)
+bool BGSBGSTerminalBindings_lambda_6255d550_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_6255d550_operator_call
+}   // namespace ns_BGSBGSTerminalBindings_lambda_6255d550_operator_call
 
 // @f4 0x1413b8940
-namespace ns_lambda_6255d550_helper_func_cdecl {
+namespace ns_BGSBGSTerminalBindings_lambda_6255d550_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -166,82 +166,82 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_6255d550_helper_func_cdecl(ManagedObject* const& object)
+bool BGSBGSTerminalBindings_lambda_6255d550_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_6255d550_helper_func_cdecl
+}   // namespace ns_BGSBGSTerminalBindings_lambda_6255d550_helper_func_cdecl
 
 // @f4 0x1413b89a0
-namespace ns_lambda_dd4e0f8a_operator_call {
+namespace ns_BGSBGSTerminalBindings_lambda_dd4e0f8a_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_dd4e0f8a_operator_call(void*, void** handle)
+bool BGSBGSTerminalBindings_lambda_dd4e0f8a_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_lambda_dd4e0f8a_operator_call
+}   // namespace ns_BGSBGSTerminalBindings_lambda_dd4e0f8a_operator_call
 
 // @f4 0x1413b89c0
-namespace ns_lambda_dd4e0f8a_helper_func_cdecl {
+namespace ns_BGSBGSTerminalBindings_lambda_dd4e0f8a_helper_func_cdecl {
 // The engine-wide object the registration is sent to.
-extern void* BSTSingletonSDMBase_pinstanceS_23;
+extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* registry, void* item);
 
 // Registers the caller's object with the engine-wide registry and reports success.
-bool lambda_dd4e0f8a_helper_func_cdecl(void* item)
+bool BGSBGSTerminalBindings_lambda_dd4e0f8a_helper_func_cdecl(void* item)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, item);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, item);
     return true;
 }
-}   // namespace ns_lambda_dd4e0f8a_helper_func_cdecl
+}   // namespace ns_BGSBGSTerminalBindings_lambda_dd4e0f8a_helper_func_cdecl
 
 // @f4 0x1413b89f0
-namespace ns_lambda_7b7ed15f_operator_call {
+namespace ns_BGSBGSTerminalBindings_lambda_7b7ed15f_operator_call {
 // The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_16;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_7b7ed15f_operator_call(void*, void** handle)
+bool BGSBGSTerminalBindings_lambda_7b7ed15f_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_16, handle);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, handle);
     return true;
 }
-}   // namespace ns_lambda_7b7ed15f_operator_call
+}   // namespace ns_BGSBGSTerminalBindings_lambda_7b7ed15f_operator_call
 
 // @f4 0x1413b8a10
-namespace ns_lambda_7b7ed15f_helper_func_cdecl {
+namespace ns_BGSBGSTerminalBindings_lambda_7b7ed15f_helper_func_cdecl {
 // The engine-wide object the registration is sent to.
-extern void* BSTSingletonSDMBase_pinstanceS_16;
+extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* registry, void* item);
 
 // Registers the caller's object with the engine-wide registry and reports success.
-bool lambda_7b7ed15f_helper_func_cdecl(void* item)
+bool BGSBGSTerminalBindings_lambda_7b7ed15f_helper_func_cdecl(void* item)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_16, item);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, item);
     return true;
 }
-}   // namespace ns_lambda_7b7ed15f_helper_func_cdecl
+}   // namespace ns_BGSBGSTerminalBindings_lambda_7b7ed15f_helper_func_cdecl
 
 // @f4 0x1413b8a60
-namespace ns_lambda_6f9d85a0_operator_call {
+namespace ns_BGSBGSTerminalBindings_lambda_6f9d85a0_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -249,26 +249,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_6f9d85a0_operator_call(void* context, ManagedObject* const& object)
+bool BGSBGSTerminalBindings_lambda_6f9d85a0_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_6f9d85a0_operator_call
+}   // namespace ns_BGSBGSTerminalBindings_lambda_6f9d85a0_operator_call
 
 // @f4 0x1413b8ab0
-namespace ns_lambda_6f9d85a0_helper_func_cdecl {
+namespace ns_BGSBGSTerminalBindings_lambda_6f9d85a0_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -276,53 +276,53 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_6f9d85a0_helper_func_cdecl(ManagedObject* const& object)
+bool BGSBGSTerminalBindings_lambda_6f9d85a0_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_6f9d85a0_helper_func_cdecl
+}   // namespace ns_BGSBGSTerminalBindings_lambda_6f9d85a0_helper_func_cdecl
 
 // @f4 0x1413b8b30
-namespace ns_lambda_4afb12c0_operator_call {
+namespace ns_BGSBGSTerminalBindings_lambda_4afb12c0_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_4afb12c0_operator_call(void*, void** handle)
+bool BGSBGSTerminalBindings_lambda_4afb12c0_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_4afb12c0_operator_call
+}   // namespace ns_BGSBGSTerminalBindings_lambda_4afb12c0_operator_call
 
 // @f4 0x1413b8b50
-namespace ns_lambda_4afb12c0_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSBGSTerminalBindings_lambda_4afb12c0_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_4afb12c0_helper_func_cdecl(void* apArg)
+bool BGSBGSTerminalBindings_lambda_4afb12c0_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_4afb12c0_helper_func_cdecl
+}   // namespace ns_BGSBGSTerminalBindings_lambda_4afb12c0_helper_func_cdecl
 
 // @f4 0x1413b8ba0
 namespace ns_BSScript_NativeFunction0_BGSTerminal_void_ctor {
-extern __declspec(thread) unsigned int etMemContextS_2;
-void BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
+extern __declspec(thread) unsigned int etMemContextS;
+void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
 extern void* BSScript_NativeFunction0_BGSTerminal_void_vftable[];
 struct TypeInfo
 {
@@ -337,8 +337,8 @@ struct Param
 struct ContextScope
 {
 	unsigned int uiSaved;
-	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS_2; etMemContextS_2 = auiContext; }
-	~ContextScope() { etMemContextS_2 = uiSaved; }
+	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS; etMemContextS = auiContext; }
+	~ContextScope() { etMemContextS = uiSaved; }
 };
 struct ParamArray
 {
@@ -357,7 +357,7 @@ struct NativeFunction
 
 NativeFunction* BSScript_NativeFunction0_BGSTerminal_void_ctor(NativeFunction* apThis, const char* apName, const char* apObject, void* apCallback)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(apThis, apName, apObject, false, 0);
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, apName, apObject, false, 0);
 	apThis->pCallback = apCallback;
 	apThis->vptr = BSScript_NativeFunction0_BGSTerminal_void_vftable;
 	{
@@ -392,7 +392,7 @@ void* BSScript_NativeFunction0_BGSTerminal_void_scalar_deleting_dtor(void* apArg
 }   // namespace ns_BSScript_NativeFunction0_BGSTerminal_void_scalar_deleting_dtor
 
 // @f4 0x1413b8c90
-namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSBGSTerminalBindings {
+namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSTerminal {
 // BSScript::Variable: 16-byte Papyrus VM value, raw type word at +0 and the
 // payload at +8. The destructor is BSScript_Variable_Cleanup (src: modding community,
 // F4SE/CommonLibF4 BSScript::Variable).
@@ -425,7 +425,7 @@ extern int atexit_atonexit(void (*callback)());
 
 // src: reasoned name (static-function dispatch helper; callback lookup and
 // default-result copy, no RTTI provenance)
-bool BSScript_NativeFunction0_StubHandler_CallStub_BGSBGSTerminalBindings(void* base, void (*callback)(void*, unsigned int, void*), void* key, unsigned int flags, Variable* result)
+bool BSScript_NativeFunction0_StubHandler_CallStub_BGSTerminal(void* base, void (*callback)(void*, unsigned int, void*), void* key, unsigned int flags, Variable* result)
 {
     bool done = true;
     void* found = BSScript_TypeTraits_BGSTerminal_ExtractFromVariable(base, key);
@@ -455,7 +455,7 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_BGSBGSTerminalBindings(void* 
     BSScript_Variable_Cleanup(&packed);
     return done;
 }
-}   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSBGSTerminalBindings
+}   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSTerminal
 
 // @f4 0x1413b8d70
 namespace ns_BSScript_TypeTraits_BGSTerminal_ExtractFromVariable {
@@ -590,7 +590,7 @@ public:
 }  // namespace BSScript
 
 uint32_t BSScript_Stack_GetPageForFrame(BSScript::Stack* stack, const BSScript::StackFrame* frame);
-bool BSScript_NativeFunction0_StubHandler_CallStub_BGSBGSTerminalBindings(BSScript::Variable& baseValue, BSScript::NativeFunction0<BGSTerminal, void>::Callback callback,
+bool BSScript_NativeFunction0_StubHandler_CallStub_BGSTerminal(BSScript::Variable& baseValue, BSScript::NativeFunction0<BGSTerminal, void>::Callback callback,
                    BSScript::IVirtualMachine& vm, uint32_t stackID, BSScript::Variable& result);
 
 namespace BSScript {
@@ -601,7 +601,7 @@ bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& baseValue, IVirtual
                                                    Variable& result, const StackFrame& frame) const
 {
     BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    return BSScript_NativeFunction0_StubHandler_CallStub_BGSBGSTerminalBindings(baseValue, callback, vm, stackID, result);
+    return BSScript_NativeFunction0_StubHandler_CallStub_BGSTerminal(baseValue, callback, vm, stackID, result);
 }
 
 template bool NativeFunction0<BGSTerminal, void>::MarshallAndDispatch(
@@ -618,12 +618,12 @@ extern "C" {
     void* __fastcall BSScript_Object_GetHandle(void* sub);
 }
 
-struct _1413b8eb0_Mgr {
+struct Mgr {
     virtual void v0();
     virtual bool __fastcall Check(uint32_t id, void* val);
 };
 
-extern "C" _1413b8eb0_Mgr* BSScript_Object_pHandlePolicy;
+extern "C" Mgr* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
@@ -643,11 +643,11 @@ bool __fastcall CheckSlot(void* obj) {
 // @f4 0x142ad8430
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSBGSTerminalBindings {
 extern unsigned char EmptyIdentifierSC_BGSBGSTerminalBindings[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_BGSBGSTerminalBindings()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BGSBGSTerminalBindings, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSBGSTerminalBindings, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSBGSTerminalBindings
 
@@ -669,7 +669,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSBGSTerminalBindings()
 
 // @f4 0x142ad8470
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSTerminalBindings {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSBGSTerminalBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -677,7 +677,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSTerminalBindings();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSBGSTerminalBindings()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSBGSTerminalBindings, string_2);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSBGSTerminalBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSTerminalBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSTerminalBindings
@@ -716,7 +716,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSBGSTerminalBindings()
 
 // @f4 0x142ad8500
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSTerminalBindings {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSBGSTerminalBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -724,7 +724,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSTerminalBindin
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSTerminalBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSBGSTerminalBindings, string_2);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSBGSTerminalBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSTerminalBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSTerminalBindings
@@ -742,12 +742,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

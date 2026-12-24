@@ -1,8 +1,11 @@
 // Functions of bsshader/shaders/BSDFCompositeShader in the original source (src: PDB 1.10.155).
+#define NIPOINT3A_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <atomic>
 #include <intrin.h>
 #include <stdint.h>
+#include "NiTransform.h"
 
 // @f4 0x142876370
 namespace ns_BSDFCompositeShader_dtor {
@@ -13,14 +16,14 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-extern unsigned char BSDFCompositeShader_vftable[];
-extern unsigned char BSDFCompositeShader_vftable_2[];
+extern unsigned char BSDFCompositeShader_vftable_NiRefObject[];
+extern unsigned char BSDFCompositeShader_vftable_BSReloadShaderI[];
 extern uint64_t BSDFCompositeShader_pInstance;
 
 uint64_t BSDFCompositeShader_dtor(uint64_t arg1)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BSDFCompositeShader_vftable);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = reinterpret_cast<uintptr_t>(BSDFCompositeShader_vftable_2);
+    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BSDFCompositeShader_vftable_NiRefObject);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = reinterpret_cast<uintptr_t>(BSDFCompositeShader_vftable_BSReloadShaderI);
     BSDFCompositeShader_pInstance = 0;
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x120);
     if (value4 == 0) {
@@ -302,10 +305,10 @@ extern float fSSSSS1stPersonDepthMultiplier_uValue_str;
 uint32_t BSDFCompositeShaderMacros_GetVertexShaderID(uint32_t technique);
 uint32_t BSDFCompositeShaderMacros_GetPixelShaderID(uint32_t technique);
 bool BSShader_BeginTechnique(BSDFCompositeShader* owner, uint32_t vertexShader, uint32_t a, uint32_t b, uint32_t pixelShader);
-void BSGraphics_RenderTargetManager_SetTextureRenderTarget_u_int_int_bool(RendererState* state, uint32_t slot, uint32_t value, uint32_t flags);
-void BSGraphics_RenderTargetManager_SetTextureDepth_u_int_int(RendererState* state, uint32_t slot, uint32_t value);
+void BSGraphics_RenderTargetManager_SetTextureRenderTarget_BSGraphicsRenderTargetManager(RendererState* state, uint32_t slot, uint32_t value, uint32_t flags);
+void BSGraphics_RenderTargetManager_SetTextureDepth_BSGraphicsRenderTargetManager(RendererState* state, uint32_t slot, uint32_t value);
 void BSGraphics_Renderer_SetTextureMode(RendererData* renderer, uint32_t slot, uint32_t a, uint32_t b);
-ShaderBufferSlot* BSGraphics_Renderer_GetShaderConstantGroup_BSGraphics_PixelShader_BSGraphics_ConstantGroupLevel(RendererData* renderer, const ShaderBufferLayout* layout, uint32_t bank);
+ShaderBufferSlot* BSGraphics_Renderer_GetShaderConstantGroup_PixelShader(RendererData* renderer, const ShaderBufferLayout* layout, uint32_t bank);
 TextureBinding* BSDFCompositeShaderEnvmapAccumulator_GetTextureArray();
 bool NVHBAO_QEnabled();
 void BSGraphics_CheckCurrentThread();
@@ -352,42 +355,42 @@ bool BSDFCompositeShader::SetupTechnique(uint32_t technique)
             s->SetStencilMode(0);
         }
 
-        BSGraphics_RenderTargetManager_SetTextureRenderTarget_u_int_int_bool(&BSGraphics_gRenderTargetManager, 0, 0x1a, 0);
-        BSGraphics_RenderTargetManager_SetTextureRenderTarget_u_int_int_bool(&BSGraphics_gRenderTargetManager, 1, 0x1b, 0);
-        BSGraphics_RenderTargetManager_SetTextureRenderTarget_u_int_int_bool(&BSGraphics_gRenderTargetManager, 2, 0x1d, 0);
-        BSGraphics_RenderTargetManager_SetTextureRenderTarget_u_int_int_bool(&BSGraphics_gRenderTargetManager, 3, 0x1e, 0);
+        BSGraphics_RenderTargetManager_SetTextureRenderTarget_BSGraphicsRenderTargetManager(&BSGraphics_gRenderTargetManager, 0, 0x1a, 0);
+        BSGraphics_RenderTargetManager_SetTextureRenderTarget_BSGraphicsRenderTargetManager(&BSGraphics_gRenderTargetManager, 1, 0x1b, 0);
+        BSGraphics_RenderTargetManager_SetTextureRenderTarget_BSGraphicsRenderTargetManager(&BSGraphics_gRenderTargetManager, 2, 0x1d, 0);
+        BSGraphics_RenderTargetManager_SetTextureRenderTarget_BSGraphicsRenderTargetManager(&BSGraphics_gRenderTargetManager, 3, 0x1e, 0);
         if (BSShaderManager_St_bDeferredRGBEmit) {
-            BSGraphics_RenderTargetManager_SetTextureRenderTarget_u_int_int_bool(&BSGraphics_gRenderTargetManager, 4, 0x1f, 0);
+            BSGraphics_RenderTargetManager_SetTextureRenderTarget_BSGraphicsRenderTargetManager(&BSGraphics_gRenderTargetManager, 4, 0x1f, 0);
             CURRENT_STAGE(s);
             s->SetSampler(4, 0, 0);
         }
-        BSGraphics_RenderTargetManager_SetTextureRenderTarget_u_int_int_bool(&BSGraphics_gRenderTargetManager, 5, 0x21, 0);
+        BSGraphics_RenderTargetManager_SetTextureRenderTarget_BSGraphicsRenderTargetManager(&BSGraphics_gRenderTargetManager, 5, 0x21, 0);
         uint32_t fog = pixelShader & 0x10000;
         if (fog && !(pixelShader & 0x800))
-            BSGraphics_RenderTargetManager_SetTextureRenderTarget_u_int_int_bool(&BSGraphics_gRenderTargetManager, 0xb, 0x23, 0);
+            BSGraphics_RenderTargetManager_SetTextureRenderTarget_BSGraphicsRenderTargetManager(&BSGraphics_gRenderTargetManager, 0xb, 0x23, 0);
         if (BSShaderManager_St_bDeferredRGBSpec) {
-            BSGraphics_RenderTargetManager_SetTextureRenderTarget_u_int_int_bool(&BSGraphics_gRenderTargetManager, 6, 0x22, 0);
+            BSGraphics_RenderTargetManager_SetTextureRenderTarget_BSGraphicsRenderTargetManager(&BSGraphics_gRenderTargetManager, 6, 0x22, 0);
             {
                 CURRENT_STAGE(s);
                 s->SetSampler(6, 0, 0);
             }
             if (fog && !(pixelShader & 0x800)) {
-                BSGraphics_RenderTargetManager_SetTextureRenderTarget_u_int_int_bool(&BSGraphics_gRenderTargetManager, 0xc, 0x24, 0);
+                BSGraphics_RenderTargetManager_SetTextureRenderTarget_BSGraphicsRenderTargetManager(&BSGraphics_gRenderTargetManager, 0xc, 0x24, 0);
                 BSGraphics_Renderer_SetTextureMode(&BSGraphics_gRenderer, 0xc, 0, 0);
             }
         }
 
-        ShaderBufferSlot* slot = BSGraphics_Renderer_GetShaderConstantGroup_BSGraphics_PixelShader_BSGraphics_ConstantGroupLevel(&BSGraphics_gRenderer, BSShader_pCurrentPixelShader, 0);
+        ShaderBufferSlot* slot = BSGraphics_Renderer_GetShaderConstantGroup_PixelShader(&BSGraphics_gRenderer, BSShader_pCurrentPixelShader, 0);
         if ((technique & 0x800) || (technique & 0x100)) {
-            BSGraphics_RenderTargetManager_SetTextureRenderTarget_u_int_int_bool(&BSGraphics_gRenderTargetManager, 0xa, 2, 0);
+            BSGraphics_RenderTargetManager_SetTextureRenderTarget_BSGraphicsRenderTargetManager(&BSGraphics_gRenderTargetManager, 0xa, 2, 0);
             {
                 CURRENT_STAGE(s);
                 s->SetSampler(10, 0, 0);
             }
             if (fog)
-                BSGraphics_RenderTargetManager_SetTextureRenderTarget_u_int_int_bool(&BSGraphics_gRenderTargetManager, 0xb, 0x23, 0);
+                BSGraphics_RenderTargetManager_SetTextureRenderTarget_BSGraphicsRenderTargetManager(&BSGraphics_gRenderTargetManager, 0xb, 0x23, 0);
         }
-        BSGraphics_RenderTargetManager_SetTextureDepth_u_int_int(&BSGraphics_gRenderTargetManager, 7, 1);
+        BSGraphics_RenderTargetManager_SetTextureDepth_BSGraphicsRenderTargetManager(&BSGraphics_gRenderTargetManager, 7, 1);
         {
             CURRENT_STAGE(s);
             s->SetSampler(7, 0, 0);
@@ -466,14 +469,14 @@ bool BSDFCompositeShader::SetupTechnique(uint32_t technique)
                 s->SetFilterMode(8, 3);
             }
             if (RenderField<uint32_t>(this, 0x118) & 0x800) {
-                BSGraphics_RenderTargetManager_SetTextureRenderTarget_u_int_int_bool(&BSGraphics_gRenderTargetManager, 0xe, 7, 0);
+                BSGraphics_RenderTargetManager_SetTextureRenderTarget_BSGraphicsRenderTargetManager(&BSGraphics_gRenderTargetManager, 0xe, 7, 0);
                 CURRENT_STAGE(s);
                 s->SetSampler(14, 0, 2);
             }
         }
         if (technique & 0x200) {
             uint32_t mode = (!ImageSpaceEffectScalableAmbientObscuranceCS_IsDownscaled || NVHBAO_QEnabled()) ? 0x25 : 0x27;
-            BSGraphics_RenderTargetManager_SetTextureRenderTarget_u_int_int_bool(&BSGraphics_gRenderTargetManager, 9, mode, 0);
+            BSGraphics_RenderTargetManager_SetTextureRenderTarget_BSGraphicsRenderTargetManager(&BSGraphics_gRenderTargetManager, 9, mode, 0);
             CURRENT_STAGE(s);
             s->SetSampler(9, 0, 1);
         }
@@ -525,6 +528,351 @@ void BSDFCompositeShader::RestoreMaterial(const BSShaderMaterial* material)
 {
 }
 }   // namespace ns_BSDFCompositeShader_RestoreMaterial
+
+// @f4 0x1428770a0
+#pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+namespace ns_BSDFCompositeShader_SetupGeometry {
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3A_SPECIAL_MEMBERS
+extern "C" float powf(float, float);
+extern const __m128 DirectX_g_XMMask3;
+extern const __m128i DirectX_g_XMIdentityR3;
+struct ShaderMatrix {
+  __m128 row[4];
+  void storeTransposed(__m128 *dst) const {
+    __m128 loXY = _mm_shuffle_ps(row[0], row[1], 0x44);
+    __m128 hiXY = _mm_shuffle_ps(row[0], row[1], 0xee);
+    __m128 loZW = _mm_shuffle_ps(row[2], row[3], 0x44);
+    __m128 hiZW = _mm_shuffle_ps(row[2], row[3], 0xee);
+    ShaderMatrix m;
+    m.row[0] = _mm_shuffle_ps(loXY, loZW, 0x88);
+    m.row[1] = _mm_shuffle_ps(loXY, loZW, 0xdd);
+    m.row[2] = _mm_shuffle_ps(hiXY, hiZW, 0x88);
+    _mm_store_ps(dst[0].m128_f32, m.row[0]);
+    m.row[3] = _mm_shuffle_ps(hiXY, hiZW, 0xdd);
+    _mm_store_ps(dst[1].m128_f32, m.row[1]);
+    _mm_store_ps(dst[2].m128_f32, m.row[2]);
+    _mm_store_ps(dst[3].m128_f32, m.row[3]);
+  }
+};
+
+class NiColor {
+public:
+  float r, g, b;
+  NiColor Linearize() const {
+    return NiColor(powf(r, 2.2f), powf(g, 2.2f), powf(b, 2.2f));
+  }
+  NiColor() {}
+  NiColor(float red, float green, float blue) : r(red), g(green), b(blue) {}
+  NiColor operator*(float scale) const {
+    NiColor result = *this;
+    result *= scale;
+    return result;
+  }
+  NiColor &operator*=(float scale) {
+    r *= scale;
+    g *= scale;
+    b *= scale;
+    return *this;
+  }
+};
+
+static inline ShaderMatrix AsMatrix(const NiTransform &world) {
+  const NiPoint4 *row = world.m_Rotate.m_pEntry;
+  __m128 posScale = _mm_load_ps(&world.m_Translate.x);
+  __m128 scale = _mm_shuffle_ps(posScale, posScale, 0xff);
+  ShaderMatrix result;
+  result.row[3] = _mm_castsi128_ps(_mm_or_si128(
+      _mm_castps_si128(_mm_and_ps(posScale, DirectX_g_XMMask3)), DirectX_g_XMIdentityR3));
+  result.row[0] = _mm_mul_ps(_mm_load_ps(&row[0].v.x), scale);
+  result.row[1] = _mm_mul_ps(_mm_load_ps(&row[1].v.x), scale);
+  result.row[2] = _mm_mul_ps(_mm_load_ps(&row[2].v.x), scale);
+  return result;
+}
+struct BSGeometry;
+struct GeometryMethods {
+  void *inherited[62];
+  void *(*QueryGeometry)(BSGeometry *);
+};
+struct BSGeometry {
+  GeometryMethods *methods;
+  char scene[0x70 - 8];
+  NiTransform world;
+};
+struct RendererTexture {
+  void *resource;
+  char streamState[0x3c - 8];
+  unsigned char minLod;
+};
+struct NiTexture {
+  char textureState[0x38];
+  RendererTexture *rendererTexture;
+};
+struct Material {
+  char state[0x48];
+  NiTexture *diffuse;
+  char properties[0x70 - 0x50];
+  unsigned addressMode;
+};
+struct BSShaderProperty {
+  char propertyState[0x58];
+  Material *material;
+};
+class BSRenderPass {
+public:
+  char renderState[0x10];
+  BSShaderProperty *pShaderProperty;
+  BSGeometry *pGeometry;
+};
+class BSShader {
+public:
+  virtual void SetupGeometry(BSRenderPass *);
+  char shaderState[0x118 - 8];
+};
+class BSDFCompositeShader : public BSShader {
+public:
+  unsigned uiCurrentTechniqueID, uiCurrentDecl;
+  void *spScreenTriShape;
+  virtual void SetupGeometry(BSRenderPass *);
+};
+struct RendererShadowState {
+  unsigned uiDirty;
+  char dirtyBits[0x14 - 4];
+  unsigned uiPSTextureDirty, uiPSTextureStateDirty;
+  char renderTargets[0xa8 - 0x1c];
+  unsigned depthMode;
+  char rasterSetup[0xc0 - 0xac];
+  unsigned depthBias;
+  char stateModes[0x360 - 0xc4];
+  unsigned ePSTextureAddressMode[16], ePSTextureFilterMode[16];
+  void *pPSTexture[16];
+  unsigned uiPSTextureMinLodMode[16];
+  void SetMinLod(unsigned stage, unsigned mode) {
+    if (uiPSTextureMinLodMode[stage] != mode) {
+      uiPSTextureMinLodMode[stage] = mode;
+      uiPSTextureStateDirty |= 1 << stage;
+    }
+  }
+  char otherStages[0x630 - 0x4a0];
+  void *vertexConstants, *otherBuffers[2], *pixelConstants;
+  char cameraState[0x720 - 0x650];
+  ShaderMatrix view;
+};
+struct NiDirectionalLight {
+  char lightData[0x12c];
+  NiColor m_kDiff;
+  char lightState[0x144 - 0x138];
+  float m_fDimmer;
+  char directionState[0x170 - 0x148];
+  NiPoint3 m_kWorldDir;
+};
+struct BSLight {
+  char state[0xb8];
+  NiDirectionalLight *spLight;
+};
+struct ShadowSceneNode {
+  char sceneData[0x1f8];
+  BSLight *sun;
+};
+extern ShadowSceneNode *BSShaderManager_St;
+extern float BSImagespaceShaderLensFlare_SunColor_a, BSDFCompositeShader_DirectionalFogPower;
+extern float BSGraphics_Renderer_GetShaderConstantPointer_tmp[], BSGraphics_Renderer_GetShaderConstantPointer_tmp_2[];
+
+struct NiAlphaProperty {
+  char state[0x28];
+  unsigned short flags;
+  unsigned char threshold;
+};
+// The pass is the only argument to the alpha property lookup.
+extern NiAlphaProperty *BSRenderPass_GetAlphaProperty(const BSRenderPass *);
+extern unsigned BSDFCompositeShaderPixelConstants_GetSize(unsigned, unsigned);
+struct RenderTargetManager;
+extern RenderTargetManager BSGraphics_gRenderTargetManager;
+// Both dimension queries receive the render target manager as their object.
+extern unsigned BSGraphics_RenderTargetManager_QCurrentRenderTargetWidth(RenderTargetManager *);
+extern unsigned BSGraphics_RenderTargetManager_QCurrentRenderTargetHeight(RenderTargetManager *);
+struct Renderer {
+  char deviceData[0x1b70];
+  RendererShadowState state;
+};
+struct ShaderLayout {
+  unsigned char slots[0x80];
+};
+struct ConstantGroup {
+  void *buffer;
+  float *data;
+};
+struct MappedResource {
+  void *data;
+  unsigned rowPitch, depthPitch;
+};
+struct DeviceContext;
+typedef void (*BindConstants)(DeviceContext *, unsigned, unsigned,
+                              void *const *);
+struct DeviceContextMethods {
+  void *baseMethods[7];
+  BindConstants VSSetConstantBuffers;
+  void *drawMethods[6];
+  long (*Map)(DeviceContext *, void *, unsigned, unsigned, unsigned,
+              MappedResource *);
+  void (*Unmap)(DeviceContext *, void *, unsigned);
+  BindConstants PSSetConstantBuffers;
+};
+struct DeviceContext {
+  DeviceContextMethods *methods;
+};
+extern Renderer *BSGraphics_pDefaultContext;
+extern __declspec(thread) Renderer *BSGraphics_pCurContext;
+extern __declspec(thread) DeviceContext *BSGraphics_pContext;
+extern ShaderLayout *BSShader_pCurrentVertexShader, *BSShader_pCurrentPixelShader;
+extern void BSGraphics_CheckCurrentThread();
+// Both stages pass the context, layout and 32-bit group level.
+// The returned reference is used as a pointer to the buffer and its mapped data.
+extern ConstantGroup *BSGraphics_Context_GetConstantBuffer_VertexShader(Renderer *, ShaderLayout *, unsigned);
+extern ConstantGroup *BSGraphics_Context_GetConstantBuffer_PixelShader(Renderer *, ShaderLayout *, unsigned);
+static inline RendererShadowState &currentState() {
+  return BSGraphics_pCurContext ? BSGraphics_pCurContext->state : BSGraphics_pDefaultContext->state;
+}
+static inline void mapGroup(ConstantGroup *group) {
+  if (group->buffer) {
+    MappedResource mapped;
+    BSGraphics_pContext->methods->Map(BSGraphics_pContext, group->buffer, 0, 4, 0, &mapped);
+    group->data = static_cast<float *>(mapped.data);
+  }
+}
+
+static inline float *pixelConstant(ConstantGroup *group, unsigned slot) {
+  unsigned char offset = BSShader_pCurrentPixelShader->slots[0x58 + slot];
+  return offset != 255 ? group->data + offset : BSGraphics_Renderer_GetShaderConstantPointer_tmp_2;
+}
+static __forceinline void SetTexture(RendererTexture *texture,
+                                     unsigned addressMode) {
+  void *view = texture ? texture->resource : 0;
+  RendererShadowState &resources = currentState();
+  if (resources.pPSTexture[9] != view) {
+    resources.uiPSTextureDirty |= 1 << 9;
+    resources.pPSTexture[9] = view;
+    if (texture)
+      resources.SetMinLod(9, texture->minLod);
+  }
+  RendererShadowState &samplers = currentState();
+  if (samplers.ePSTextureAddressMode[9] != addressMode) {
+    samplers.uiPSTextureStateDirty |= 1 << 9;
+    samplers.ePSTextureAddressMode[9] = addressMode;
+  }
+}
+// src: PC_PDB_2019 0x1428770a0
+void BSDFCompositeShader::SetupGeometry(BSRenderPass *apCurrentPass) {
+  ShaderLayout *layout = BSShader_pCurrentVertexShader;
+  BSGraphics_CheckCurrentThread();
+  ConstantGroup *vertex = BSGraphics_Context_GetConstantBuffer_VertexShader(BSGraphics_pCurContext, layout, 2);
+  mapGroup(vertex);
+  layout = BSShader_pCurrentPixelShader;
+  BSGraphics_CheckCurrentThread();
+  ConstantGroup *pixel = BSGraphics_Context_GetConstantBuffer_PixelShader(BSGraphics_pCurContext, layout, 2);
+  mapGroup(pixel);
+
+  unsigned char offset = BSShader_pCurrentPixelShader->slots[0x58];
+  if (offset != 255) {
+    float *p = pixel->data + offset;
+    p[0] = 1.0f / BSGraphics_RenderTargetManager_QCurrentRenderTargetWidth(&BSGraphics_gRenderTargetManager);
+    p[1] = 1.0f / BSGraphics_RenderTargetManager_QCurrentRenderTargetHeight(&BSGraphics_gRenderTargetManager);
+    p[2] = (float)BSGraphics_RenderTargetManager_QCurrentRenderTargetWidth(&BSGraphics_gRenderTargetManager);
+    p[3] = (float)BSGraphics_RenderTargetManager_QCurrentRenderTargetHeight(&BSGraphics_gRenderTargetManager);
+  }
+  if (uiCurrentTechniqueID & 16) {
+    if (!apCurrentPass->pGeometry->methods->QueryGeometry(
+            apCurrentPass->pGeometry)) {
+      offset = BSShader_pCurrentVertexShader->slots[0x68];
+      float *rows = offset != 255 ? vertex->data + offset : BSGraphics_Renderer_GetShaderConstantPointer_tmp;
+      ShaderMatrix matrix = AsMatrix(apCurrentPass->pGeometry->world);
+      matrix.storeTransposed(reinterpret_cast<__m128 *>(rows));
+    }
+    if (uiCurrentTechniqueID & 1) {
+      float *p = pixelConstant(pixel, 4);
+      Material *material = apCurrentPass->pShaderProperty->material;
+      RendererTexture *texture =
+          material->diffuse ? material->diffuse->rendererTexture : 0;
+      SetTexture(texture, material->addressMode);
+      NiAlphaProperty *alpha = BSRenderPass_GetAlphaProperty(apCurrentPass);
+      if (alpha) {
+        if (alpha->flags & 1)
+          *p = 254.0f / 255.0f;
+        else {
+          float value = alpha->threshold * (1.0f / 255.0f) + 0.00392152928f;
+          if (alpha->threshold == 4)
+            value += 1.0f / 255.0f;
+          *p = value;
+        }
+      }
+    }
+    RendererShadowState &raster = currentState();
+    if (raster.depthBias != 0) {
+      raster.depthBias = 0;
+      raster.uiDirty |= 8;
+    }
+    RendererShadowState &depth = currentState();
+    if (depth.depthMode != 1) {
+      depth.uiDirty |= 4;
+      depth.depthMode = 1;
+    }
+  } else {
+    offset = BSShader_pCurrentVertexShader->slots[0x6a];
+    if (offset != 255) {
+      float *p = vertex->data + offset;
+      p[0] = 1;
+      p[1] = 1;
+      p[2] = 0;
+      p[3] = 0;
+    }
+  }
+  if ((uiCurrentTechniqueID & 64) && BSShader_pCurrentPixelShader->slots[0x5a] != 255) {
+    NiDirectionalLight *light = BSShaderManager_St->sun->spLight;
+    BSDFCompositeShaderPixelConstants_GetSize(2, 0);
+    float *direction = pixelConstant(pixel, 2);
+    __declspec(align(16)) NiPoint3A vect(-light->m_kWorldDir);
+    __m128 v = _mm_load_ps(&vect.x);
+    ShaderMatrix &view = currentState().view;
+    __m128 x = _mm_mul_ps(_mm_shuffle_ps(v, v, 0), view.row[0]);
+    __m128 y = _mm_mul_ps(_mm_shuffle_ps(v, v, 0x55), view.row[1]);
+    __m128 z = _mm_mul_ps(_mm_shuffle_ps(v, v, 0xaa), view.row[2]);
+    __declspec(align(16)) NiPoint3A xy(_mm_add_ps(y, x));
+    __m128 result = _mm_add_ps(z, _mm_load_ps(&xy.x));
+    _mm_store_ss(direction, result);
+    _mm_store_ss(direction + 1, _mm_shuffle_ps(result, result, 0x55));
+    _mm_store_ss(direction + 2, _mm_shuffle_ps(result, result, 0xaa));
+    direction[3] = BSImagespaceShaderLensFlare_SunColor_a;
+    BSDFCompositeShaderPixelConstants_GetSize(3, 0);
+    float *color = pixelConstant(pixel, 3);
+    float dimmer = light->m_fDimmer;
+    NiColor kcolor = light->m_kDiff.Linearize() * dimmer;
+    color[0] = kcolor.r;
+    color[1] = kcolor.g;
+    color[2] = kcolor.b;
+    color[3] = BSDFCompositeShader_DirectionalFogPower;
+  }
+  BSGraphics_CheckCurrentThread();
+  if (vertex->buffer)
+    BSGraphics_pContext->methods->Unmap(BSGraphics_pContext, vertex->buffer, 0);
+  if (pixel->buffer)
+    BSGraphics_pContext->methods->Unmap(BSGraphics_pContext, pixel->buffer, 0);
+  BSGraphics_CheckCurrentThread();
+  RendererShadowState &bindings = currentState();
+  if (vertex->buffer != bindings.vertexConstants) {
+    BSGraphics_pContext->methods->VSSetConstantBuffers(BSGraphics_pContext, 2, 1,
+                                                 &vertex->buffer);
+    bindings.vertexConstants = vertex->buffer;
+  }
+  if (pixel->buffer != bindings.pixelConstants) {
+    BSGraphics_pContext->methods->PSSetConstantBuffers(BSGraphics_pContext, 2, 1,
+                                                 &pixel->buffer);
+    bindings.pixelConstants = pixel->buffer;
+  }
+}
+}   // namespace ns_BSDFCompositeShader_SetupGeometry
+#pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
 // @f4 0x142877750
 namespace ns_BSDFCompositeShader_SetupDecalGeometry {
@@ -730,11 +1078,11 @@ extern float BSGraphics_gRenderTargetManager_fDynamicHeightRatio;
 
 uint32_t BSDFCompositeShaderMacros_GetVertexShaderID(uint32_t technique);
 uint32_t BSDFCompositeShaderMacros_GetPixelShaderID(uint32_t technique);
-ConstantGroup* BSGraphics_Renderer_GetShaderConstantGroup_BSGraphics_VertexShader_BSGraphics_ConstantGroupLevel(void* renderer, Shader* shader, uint32_t mode);
-ConstantGroup* BSGraphics_Renderer_GetShaderConstantGroup_BSGraphics_PixelShader_BSGraphics_ConstantGroupLevel(void* renderer, Shader* shader, uint32_t mode);
+ConstantGroup* BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(void* renderer, Shader* shader, uint32_t mode);
+ConstantGroup* BSGraphics_Renderer_GetShaderConstantGroup_PixelShader(void* renderer, Shader* shader, uint32_t mode);
 uint32_t BSGraphics_RenderTargetManager_QCurrentRenderTargetWidth(void* target);
 uint32_t BSGraphics_RenderTargetManager_QCurrentRenderTargetHeight(void* target);
-void BSGraphics_RenderTargetManager_SetTextureDepth_u_int_int(void* target, uint32_t index, uint32_t count);
+void BSGraphics_RenderTargetManager_SetTextureDepth_BSGraphicsRenderTargetManager(void* target, uint32_t index, uint32_t count);
 void BSGraphics_CheckCurrentThread();
 uint32_t BSDFCompositeShaderEnvmapAccumulator_AssignUsedTexture(RendererTexture* texture);
 void BSResource_RHandleType_operator_assign_TESDataHandler(TextureName* name, const char* value);
@@ -816,8 +1164,8 @@ void ImageSpacePass::BSDFCompositeShader_SetupDecalGeometry(PassMaterial* materi
         if (!BSShader_BeginTechnique(vertexShader, 0, 0, BSDFCompositeShaderMacros_GetPixelShaderID(technique)))
             return;
     }
-    ConstantGroup* vertexGroup = BSGraphics_Renderer_GetShaderConstantGroup_BSGraphics_VertexShader_BSGraphics_ConstantGroupLevel(&BSGraphics_gRenderer, BSShader_pCurrentVertexShader, 2);
-    ConstantGroup* pixelGroup = BSGraphics_Renderer_GetShaderConstantGroup_BSGraphics_PixelShader_BSGraphics_ConstantGroupLevel(&BSGraphics_gRenderer, BSShader_pCurrentPixelShader, 2);
+    ConstantGroup* vertexGroup = BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(&BSGraphics_gRenderer, BSShader_pCurrentVertexShader, 2);
+    ConstantGroup* pixelGroup = BSGraphics_Renderer_GetShaderConstantGroup_PixelShader(&BSGraphics_gRenderer, BSShader_pCurrentPixelShader, 2);
     uint8_t index = BSShader_pCurrentPixelShader->constantIndex[0];
     if (index != 0xff) {
         size_t slot = index;
@@ -841,7 +1189,7 @@ void ImageSpacePass::BSDFCompositeShader_SetupDecalGeometry(PassMaterial* materi
         constants[slot + 2] = BSGraphics_gRenderTargetManager_fDynamicWidthRatio;
         constants[slot + 3] = BSGraphics_gRenderTargetManager_fDynamicHeightRatio;
     }
-    BSGraphics_RenderTargetManager_SetTextureDepth_u_int_int(&BSGraphics_gRenderTargetManager, 7, 1);
+    BSGraphics_RenderTargetManager_SetTextureDepth_BSGraphicsRenderTargetManager(&BSGraphics_gRenderTargetManager, 7, 1);
     GetState().SetSamplerModes(7, 0, 0);
     GetState().SetAlphaBlendWrite(1);
     if (material->additive)
@@ -1085,52 +1433,52 @@ unsigned int BSDFCompositeShader_GetBonesVertexConstant(const BSDFCompositeShade
 }   // namespace ns_BSDFCompositeShader_GetBonesVertexConstant
 
 // @f4 0x142878300
-namespace ns_lambda_6a905d2e_ctor {
+namespace ns_BSDFCompositeShader_lambda_6a905d2e_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_6a905d2e_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BSDFCompositeShader_lambda_6a905d2e_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_6a905d2e_ctor
+}   // namespace ns_BSDFCompositeShader_lambda_6a905d2e_ctor
 
 // @f4 0x142878310
-namespace ns_lambda_6a905d2e_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
-void BSResource_Streamer_RescheduleEntry_TES_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BSDFCompositeShader_lambda_6a905d2e_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_6a905d2e_operator_call(unsigned int* apValue, void** appObject)
+bool BSDFCompositeShader_lambda_6a905d2e_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_TES_2(BSTSingletonSDMBase_pinstanceS_23 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_6a905d2e_operator_call
+}   // namespace ns_BSDFCompositeShader_lambda_6a905d2e_operator_call
 
 // @f4 0x1428783a0
-namespace ns_lambda_dba88a61_operator_call {
+namespace ns_BSDFCompositeShader_lambda_dba88a61_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_dba88a61_operator_call(void*, void** handle)
+bool BSDFCompositeShader_lambda_dba88a61_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_lambda_dba88a61_operator_call
+}   // namespace ns_BSDFCompositeShader_lambda_dba88a61_operator_call
 
 // @f4 0x1428783c0
-namespace ns_lambda_dba88a61_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_23;
+namespace ns_BSDFCompositeShader_lambda_dba88a61_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_dba88a61_helper_func_cdecl(void* apArg)
+bool BSDFCompositeShader_lambda_dba88a61_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_dba88a61_helper_func_cdecl
+}   // namespace ns_BSDFCompositeShader_lambda_dba88a61_helper_func_cdecl
 
 // @f4 0x1428783f0
 namespace ns_BSDFCompositeShader_scalar_deleting_dtor {
@@ -1155,8 +1503,8 @@ struct Object2
 
 
 extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char BSDFCompositeShader_vftable[];
-extern unsigned char BSDFCompositeShader_vftable_2[];
+extern unsigned char BSDFCompositeShader_vftable_NiRefObject[];
+extern unsigned char BSDFCompositeShader_vftable_BSReloadShaderI[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* BSDFCompositeShader_pInstance;
 void* MemoryManager_Deallocate(void*, void*, int);
@@ -1165,8 +1513,8 @@ void* BSShader_dtor(void*);
 
 void* BSDFCompositeShader_scalar_deleting_dtor(Object* apArg1, int apArg2)
 {
-    apArg1->m0 = BSDFCompositeShader_vftable;
-    apArg1->m10 = BSDFCompositeShader_vftable_2;
+    apArg1->m0 = BSDFCompositeShader_vftable_NiRefObject;
+    apArg1->m10 = BSDFCompositeShader_vftable_BSReloadShaderI;
     BSDFCompositeShader_pInstance = 0;
     if (apArg1->m120 != 0)
     {

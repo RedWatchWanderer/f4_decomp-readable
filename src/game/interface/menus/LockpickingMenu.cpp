@@ -12,20 +12,20 @@
 #include "BSFixedString.h"
 
 // @f4 0x14129bef0
-namespace ns_lambda_3917b636_operator_call_LockpickingMenu {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_LockpickingMenu_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_LockpickingMenu(unsigned int* apValue, void** appObject)
+bool LockpickingMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_LockpickingMenu
+}   // namespace ns_LockpickingMenu_lambda_3917b636_operator_call
 
 // @f4 0x14129bf40
-namespace ns_lambda_4b841932_operator_call_LockpickingMenu {
+namespace ns_LockpickingMenu_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -33,26 +33,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_LockpickingMenu(void* context, ManagedObject* const& object)
+bool LockpickingMenu_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_LockpickingMenu
+}   // namespace ns_LockpickingMenu_lambda_4b841932_operator_call
 
 // @f4 0x14129bfb0
-namespace ns_lambda_b4f61d57_operator_call_LockpickingMenu {
+namespace ns_LockpickingMenu_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -65,7 +65,7 @@ struct FlagHolder14b5 {
     MaskResponder14b5* consulted;    // 0x08
 };
 
-int lambda_b4f61d57_operator_call_LockpickingMenu(FlagHolder14b5* self, void* unused, void* arg)
+int LockpickingMenu_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
@@ -76,11 +76,11 @@ int lambda_b4f61d57_operator_call_LockpickingMenu(FlagHolder14b5* self, void* un
     }
     return true;
 }
-}   // namespace ns_lambda_b4f61d57_operator_call_LockpickingMenu
+}   // namespace ns_LockpickingMenu_lambda_b4f61d57_operator_call
 
 // @f4 0x14129c010
-namespace ns_lambda_8070c6ed_operator_call_LockpickingMenu {
-// lambda_8070c6ed_operator_call_LockpickingMenu: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
+namespace ns_LockpickingMenu_lambda_8070c6ed_operator_call {
+// LockpickingMenu_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
 
@@ -99,17 +99,17 @@ struct Callback {
     bool*              result;   // 00
     Checker* checker;  // 08
 
-    uint32_t lambda_8070c6ed_operator_call_LockpickingMenu(void* a_key, Item* a_item);
+    uint32_t LockpickingMenu_lambda_8070c6ed_operator_call(void* a_key, Item* a_item);
 };
 
-uint32_t Callback::lambda_8070c6ed_operator_call_LockpickingMenu(void* a_key, Item* a_item)
+uint32_t Callback::LockpickingMenu_lambda_8070c6ed_operator_call(void* a_key, Item* a_item)
 {
     if (a_item) {
         *result &= checker->Unk04(a_item);
     }
     return 1;
 }
-}   // namespace ns_lambda_8070c6ed_operator_call_LockpickingMenu
+}   // namespace ns_LockpickingMenu_lambda_8070c6ed_operator_call
 
 // @f4 0x14129c050
 namespace ns_LocksPicked_RegisterSink {
@@ -142,10 +142,10 @@ void LocksPicked_UnregisterSink(Object* object)
 // @f4 0x14129c5a0
 namespace ns_LockpickingMenu_dtor {
 extern "C" {
-extern const unsigned char LockpickingMenu_vftable[];
-extern const unsigned char LockpickingMenu_vftable_2[];
-extern struct EntryDB* BSTSingletonSDMBase_pinstanceS_4;
-extern void* BSTSingletonSDMBase_pinstanceS_35;
+extern const unsigned char LockpickingMenu_vftable_SWFToCodeFunctionHandler[];
+extern const unsigned char LockpickingMenu_vftable_BSInputEventUser[];
+extern struct EntryDB* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern void* LockpickingMenu_pLockTarget_S;
 extern struct ImageSpaceManager* ImageSpaceManager_pInstance;
 }
@@ -203,14 +203,14 @@ const char* InterfaceStrings_QVignetteMenu();
 void UIMessageQueue_AddMessage(void* queue, const char* message, int messageType);
 void VatsEffectControl_Enable(bool enable, bool depthMask);
 bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(void* entry);
-void BSResource_EntryQueue_Push_BGSDeferredPathHelper(void* bucket, void* entry);
+void BSResource_EntryQueue_Push_NiNode(void* bucket, void* entry);
 void GameMenuBase_dtor(LockpickingMenu* self);
 }
 
 LockpickingMenu::~LockpickingMenu()
 {
-    this->primaryVftable = LockpickingMenu_vftable;
-    this->inputVftable = LockpickingMenu_vftable_2;
+    this->primaryVftable = LockpickingMenu_vftable_SWFToCodeFunctionHandler;
+    this->inputVftable = LockpickingMenu_vftable_BSInputEventUser;
 
     NiRefObject* lockRoot = this->spLockRoot;
     if (lockRoot != nullptr)
@@ -224,7 +224,7 @@ LockpickingMenu::~LockpickingMenu()
     LockpickingMenu_CleanupMenu(this);
     LockpickingMenu_pLockTarget_S = nullptr;
 
-    void* queue = BSTSingletonSDMBase_pinstanceS_35;
+    void* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     const char* vignette = InterfaceStrings_QVignetteMenu();
     UIMessageQueue_AddMessage(queue, vignette, 3);
 
@@ -244,24 +244,24 @@ LockpickingMenu::~LockpickingMenu()
     void* pickEntry = this->hPickModelEntry;
     if (pickEntry != nullptr)
     {
-        EntryDB* entryDb = BSTSingletonSDMBase_pinstanceS_4;
+        EntryDB* entryDb = BSTSingletonSDMBase_pinstanceS_BSModelDB;
         if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(pickEntry))
         {
             unsigned int bucketIndex = entryDb->uiStep + 511;
             bucketIndex &= 0x1ff;
-            BSResource_EntryQueue_Push_BGSDeferredPathHelper(&entryDb->ReleaseQueueBuckets[bucketIndex], pickEntry);
+            BSResource_EntryQueue_Push_NiNode(&entryDb->ReleaseQueueBuckets[bucketIndex], pickEntry);
         }
     }
 
     void* lockEntry = this->hLockModelEntry;
     if (lockEntry != nullptr)
     {
-        EntryDB* entryDb = BSTSingletonSDMBase_pinstanceS_4;
+        EntryDB* entryDb = BSTSingletonSDMBase_pinstanceS_BSModelDB;
         if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(lockEntry))
         {
             unsigned int bucketIndex = entryDb->uiStep + 511;
             bucketIndex &= 0x1ff;
-            BSResource_EntryQueue_Push_BGSDeferredPathHelper(&entryDb->ReleaseQueueBuckets[bucketIndex], lockEntry);
+            BSResource_EntryQueue_Push_NiNode(&entryDb->ReleaseQueueBuckets[bucketIndex], lockEntry);
         }
     }
 
@@ -271,7 +271,7 @@ LockpickingMenu::~LockpickingMenu()
 
 // @f4 0x14129c700
 namespace ns_LockpickingMenu_ProcessMessage {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct LockMenuMessage {
     char unknown[0x10];
@@ -281,14 +281,14 @@ struct LockMenuMessage {
 struct ScopedLockMenuMemory {
     uint32_t previous;
 
-    ScopedLockMenuMemory() throw() : previous(etMemContextS_2)
+    ScopedLockMenuMemory() throw() : previous(etMemContextS)
     {
-        etMemContextS_2 = 0x42;
+        etMemContextS = 0x42;
     }
 
     ~ScopedLockMenuMemory() throw()
     {
-        etMemContextS_2 = previous;
+        etMemContextS = previous;
     }
 };
 
@@ -521,7 +521,7 @@ void atexit_atonexit(char*);
 char* InterfaceStrings_QLockpickingMenu(char*);
 void UIMessageQueue_AddMessage(char*, char*, uint32_t);
 extern char atexit_UserEvents_QCancel_CancelStr[];
-extern char* BSTSingletonSDMBase_pinstanceS_35;
+extern char* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern char* UserEvents_QCancel_CancelStr;
 extern char* uiUnlockDoorDelayTimer;
 extern uint32_t UserEvents_QCancel_local_static_guard;
@@ -541,7 +541,7 @@ bool LockpickingMenu_OnButtonEventRelease(char* arg0, char* arg1)
     if (value7 == value6) {
         char* value8 = uiUnlockDoorDelayTimer;
         if (value8 == 0) {
-            char* value9 = BSTSingletonSDMBase_pinstanceS_35;
+            char* value9 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
             char* result10 = InterfaceStrings_QLockpickingMenu(value6);
             UIMessageQueue_AddMessage(value9, result10, 3);
             return true;
@@ -592,7 +592,7 @@ void BSSoundHandle_Release(void*, unsigned char);
 unsigned __int64 InterfaceStrings_QLockpickingMenu3D();
 unsigned __int64 Interface3D_Renderer_GetByName(unsigned __int64);
 void Interface3D_Renderer_Release(unsigned __int64);
-void BSResource_RHandleType_operator_assign_BGSGrassManager_2(void*, unsigned int);
+void BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(void*, unsigned int);
 
 void LockpickingMenu_CleanupMenu(Object* apThis)
 {
@@ -610,8 +610,8 @@ void LockpickingMenu_CleanupMenu(Object* apThis)
 	Interface3D_Renderer_Release(r6);
 	}
 	LockpickingMenu_eLockLevel_S = 9;
-	BSResource_RHandleType_operator_assign_BGSGrassManager_2(&apThis->k170, 0);
-	BSResource_RHandleType_operator_assign_BGSGrassManager_2(&apThis->k168, 0);
+	BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(&apThis->k170, 0);
+	BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(&apThis->k168, 0);
 	apThis->u1b0 = 0;
 	apThis->u1b3 = 1;
 	return;
@@ -703,7 +703,7 @@ struct MenuQueue
     void UIMessageQueue_AddMessage(void* a_menu, unsigned int a_action);
 };
 
-extern MenuQueue* BSTSingletonSDMBase_pinstanceS_35;
+extern MenuQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 struct LockpickingMenu
 {
@@ -724,7 +724,7 @@ void LockpickingMenu::LockpickingMenu_PlayPickIntroAnimation()
         return;
     }
     SendHUDMessage_ShowHUDMessage(sOutOfLockpicks_uValue_str, 0, true, true);
-    MenuQueue* queue = BSTSingletonSDMBase_pinstanceS_35;
+    MenuQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     queue->UIMessageQueue_AddMessage(InterfaceStrings_QLockpickingMenu(), 3);
 }
 }   // namespace ns_LockpickingMenu_PlayPickIntroAnimation
@@ -794,7 +794,7 @@ class BSInputDeviceManager
 public:
     bool QUsingGamepad(); // IsGamepadConnected
 };
-extern BSInputDeviceManager* BSTSingletonSDMBase_pinstanceS_116;
+extern BSInputDeviceManager* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
 
 class LockpickingMenu
 {
@@ -818,7 +818,7 @@ void LockpickingMenu::OnAnimationFinished(NiControllerSequence* apAnimComplete)
     if (apAnimComplete == pAnimA)
     {
         pSeqA->Activate(0, true, 1.0f, 0.0f, 0, false);
-        if (BSTSingletonSDMBase_pinstanceS_116->QUsingGamepad())
+        if (BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager->QUsingGamepad())
             TutorialMenu::OpenTutorialMenu(kTutorialPad);
         else
             TutorialMenu::OpenTutorialMenu(kTutorialKbd);
@@ -961,7 +961,7 @@ int FormatTextBuffer(char *apDest, unsigned __int64 auiSize, const char *apForma
 
 extern TESObjectREFR *LockpickingMenu_pLockTarget_S;
 extern PlayerCharacter *pPlayer_2;
-extern ProcessLists *BSTSingletonSDMBase_pinstanceS_15;
+extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
 class LockpickingMenu {
 public:
@@ -985,7 +985,7 @@ bool LockpickingMenu::CheckForLockpickingCrime() {
   }
   if (pOwner) {
     unsigned int uiLOSCount = 1;
-    if (pOwner && BSTSingletonSDMBase_pinstanceS_15->RequestHighestDetectionLevelAgainstActor(pPlayer_2, uiLOSCount) > 0) {
+    if (pOwner && BSTSingletonSDMBase_pinstanceS_ProcessLists->RequestHighestDetectionLevelAgainstActor(pPlayer_2, uiLOSCount) > 0) {
       float fchance = 1.0f;
       BGSObjectInstance lockInstance(LockpickingMenu_pLockTarget_S, 0);
       BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kLockpickingCrimeChance, pPlayer_2, &lockInstance, &fchance);
@@ -1069,33 +1069,33 @@ void LocksPicked_NotifyOfLockPicked()
 }   // namespace ns_LocksPicked_NotifyOfLockPicked
 
 // @f4 0x14129ee30
-namespace ns_lambda_5e52271f_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_LockpickingMenu_lambda_5e52271f_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_5e52271f_operator_call(unsigned int* apValue, void** appObject)
+bool LockpickingMenu_lambda_5e52271f_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_5e52271f_operator_call
+}   // namespace ns_LockpickingMenu_lambda_5e52271f_operator_call
 
 // @f4 0x14129eeb0
-namespace ns_lambda_3e70bee1_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_LockpickingMenu_lambda_3e70bee1_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3e70bee1_operator_call(unsigned int* apValue, void** appObject)
+bool LockpickingMenu_lambda_3e70bee1_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3e70bee1_operator_call
+}   // namespace ns_LockpickingMenu_lambda_3e70bee1_operator_call
 
 // @f4 0x14129ef60
-namespace ns_lambda_cea219aa_operator_call {
+namespace ns_LockpickingMenu_lambda_cea219aa_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -1107,27 +1107,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_cea219aa_operator_call(void* context, Entry** item)
+bool LockpickingMenu_lambda_cea219aa_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_cea219aa_operator_call
+}   // namespace ns_LockpickingMenu_lambda_cea219aa_operator_call
 
 // @f4 0x14129efb0
-namespace ns_lambda_cea219aa_helper_func_cdecl {
+namespace ns_LockpickingMenu_lambda_cea219aa_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1135,57 +1135,57 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_cea219aa_helper_func_cdecl(ManagedObject* const& object)
+bool LockpickingMenu_lambda_cea219aa_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_cea219aa_helper_func_cdecl
+}   // namespace ns_LockpickingMenu_lambda_cea219aa_helper_func_cdecl
 
 // @f4 0x14129f030
-namespace ns_lambda_c16bfc13_operator_call {
+namespace ns_LockpickingMenu_lambda_c16bfc13_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_c16bfc13_operator_call(void*, void** handle)
+bool LockpickingMenu_lambda_c16bfc13_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_c16bfc13_operator_call
+}   // namespace ns_LockpickingMenu_lambda_c16bfc13_operator_call
 
 // @f4 0x14129f050
-namespace ns_lambda_c16bfc13_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_LockpickingMenu_lambda_c16bfc13_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool lambda_c16bfc13_helper_func_cdecl(void* entry)
+bool LockpickingMenu_lambda_c16bfc13_helper_func_cdecl(void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_c16bfc13_helper_func_cdecl
+}   // namespace ns_LockpickingMenu_lambda_c16bfc13_helper_func_cdecl
 
 // @f4 0x14129f100
-namespace ns_Find_LockpickingMenu {
+namespace ns_Find_LocksPicked_Event_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-int32_t Find_LockpickingMenu(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_LocksPicked_Event_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -1194,17 +1194,17 @@ int32_t Find_LockpickingMenu(BSTPointerArray* array, void* const* key, uint32_t 
     }
     return index;
 }
-}   // namespace ns_Find_LockpickingMenu
+}   // namespace ns_Find_LocksPicked_Event_ArrayEqualFunctor
 
 // @f4 0x14129f150
-namespace ns_Find_LockpickingMenu_2 {
+namespace ns_Find_BSTEventSink_LocksPicked_Event {
 struct PointerArray {
     void** elements;
     uint32_t capacity;
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_LockpickingMenu_2(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_LocksPicked_Event(PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -1214,10 +1214,10 @@ int32_t Find_LockpickingMenu_2(PointerArray* array, void* const& item)
     }
     return index;
 }
-}   // namespace ns_Find_LockpickingMenu_2
+}   // namespace ns_Find_BSTEventSink_LocksPicked_Event
 
 // @f4 0x14129f1a0
-namespace ns_IsInArray_LockpickingMenu {
+namespace ns_IsInArray_LocksPicked_Event_ArrayEqualFunctor {
 struct BSTEventSinkLocksPicked_Event;  // BSTEventSink<LocksPicked::Event>
 
 // BSTArray<BSTEventSink<LocksPicked::Event>*, BSTArrayHeapAllocator>
@@ -1241,10 +1241,10 @@ bool IsInArray(BSTEventSinkLocksPicked_EventPtrArray& array, BSTEventSinkLocksPi
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_LockpickingMenu
+}   // namespace ns_IsInArray_LocksPicked_Event_ArrayEqualFunctor
 
 // @f4 0x14129f200
-namespace ns_IsInArray_LockpickingMenu_2 {
+namespace ns_IsInArray_BSTEventSink_LocksPicked_Event {
 struct BSTEventSinkLocksPicked_Event;  // BSTEventSink<LocksPicked::Event>
 
 // BSTArray<BSTEventSink<LocksPicked::Event>*, BSTArrayHeapAllocator>
@@ -1263,7 +1263,7 @@ bool IsInArray(BSTEventSinkLocksPicked_EventPtrArray& array, BSTEventSinkLocksPi
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_LockpickingMenu_2
+}   // namespace ns_IsInArray_BSTEventSink_LocksPicked_Event
 
 // @f4 0x14129f260
 namespace ns_BSTArray_BSTEventSink_LocksPicked_Event_BSTArrayHeapAllocator_ctor {
@@ -1332,7 +1332,7 @@ struct Menu;
 struct Registration;
 struct Argument;
 
-extern UI* BSTSingletonSDMBase_pinstanceS_26;
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern UIPool BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
 UI* UI_ctor(UIPool* pool);
 Menu* TMenuFactory_LockpickingMenu_g_pLockpickingMenuNameA_CreateMenu(Argument* argument);
@@ -1341,9 +1341,9 @@ void UI_RegisterMenu(UI* ui, const char* name, Menu* (*create)(Argument*), Argum
 // Registers the LockpickingMenu creator with the UI, creating the UI on first use.  src: STRING "LockpickingMenu"
 Registration* TMenuFactory_LockpickingMenu_g_pLockpickingMenuNameA_ctor(Registration* registration, Argument* argument)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_26)
-        BSTSingletonSDMBase_pinstanceS_26 = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
-    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_26, "LockpickingMenu", TMenuFactory_LockpickingMenu_g_pLockpickingMenuNameA_CreateMenu, argument);
+    if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
+        BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "LockpickingMenu", TMenuFactory_LockpickingMenu_g_pLockpickingMenuNameA_CreateMenu, argument);
     return registration;
 }
 }   // namespace ns_TMenuFactory_LockpickingMenu_g_pLockpickingMenuNameA_ctor
@@ -1479,7 +1479,7 @@ uint32_t BSTEventSinkLocksPicked_EventPtrArray::Add(BSTEventSinkLocksPicked_Even
 }   // namespace ns_BSTArray_BSTEventSink_LocksPicked_Event_BSTArrayHeapAllocator_Add
 
 // @f4 0x14129f580
-namespace ns_BSTArray_AddUninitialized_LockpickingMenu {
+namespace ns_BSTArray_AddUninitialized_LocksPicked {
 struct BSTEventSinkLocksPicked_Event;  // BSTEventSink<LocksPicked::Event>
 
 // BSTArray<BSTEventSink<LocksPicked::Event>*, BSTArrayHeapAllocator>
@@ -1494,7 +1494,7 @@ uint32_t BSTEventSinkLocksPicked_EventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkLocksPicked_Event*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_LockpickingMenu
+}   // namespace ns_BSTArray_AddUninitialized_LocksPicked
 
 // @f4 0x14129f5c0
 namespace ns_BSTArray_BSTEventSink_LocksPicked_Event_BSTArrayHeapAllocator_Clear {
@@ -1518,12 +1518,12 @@ void BSTEventSinkLocksPicked_EventPtrArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_BSTEventSink_LocksPicked_Event_BSTArrayHeapAllocator_Clear
 
 // @f4 0x14129f670
-namespace ns_BSTArray_DestructItems_LockpickingMenu {
+namespace ns_BSTArray_DestructItems_LocksPicked {
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_LockpickingMenu()
+void BSTArray_DestructItems_LocksPicked()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_LockpickingMenu
+}   // namespace ns_BSTArray_DestructItems_LocksPicked
 
 // @f4 0x14129f680
 namespace ns_BSGraphics_State_GetWideScreen {
@@ -1931,76 +1931,76 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_LockpickingMenu()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_LockpickingMenu
 
 // @f4 0x142accf20
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LockpickingMenu {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_LockpickingMenu();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LockpickingMenu {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LockpickingMenu();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_LockpickingMenu()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LockpickingMenu()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LockpickingMenu);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LockpickingMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LockpickingMenu
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LockpickingMenu
 
 // @f4 0x142accf30
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LockpickingMenu_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_LockpickingMenu_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_LockpickingMenu {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_LockpickingMenu();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_LockpickingMenu_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_LockpickingMenu()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LockpickingMenu_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_LockpickingMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LockpickingMenu_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_LockpickingMenu
 
 // @f4 0x142accf40
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LockpickingMenu_3 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_LockpickingMenu_3();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LockpickingMenu {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LockpickingMenu();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_LockpickingMenu_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LockpickingMenu()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LockpickingMenu_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LockpickingMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LockpickingMenu_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LockpickingMenu
 
 // @f4 0x142accf50
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LockpickingMenu_4 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_LockpickingMenu_4();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_LockpickingMenu {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_LockpickingMenu();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_LockpickingMenu_4()
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_LockpickingMenu()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LockpickingMenu_4);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_LockpickingMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LockpickingMenu_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_LockpickingMenu
 
 // @f4 0x142accf60
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LockpickingMenu_5 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_LockpickingMenu_5();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_LockpickingMenu {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_LockpickingMenu();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_LockpickingMenu_5()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_LockpickingMenu()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LockpickingMenu_5);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_LockpickingMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LockpickingMenu_5
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_LockpickingMenu
 
 // @f4 0x142accf70
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LockpickingMenu_6 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_LockpickingMenu_6();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LockpickingMenu {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LockpickingMenu();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_LockpickingMenu_6()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LockpickingMenu()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LockpickingMenu_6);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LockpickingMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LockpickingMenu_6
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LockpickingMenu
 
 // @f4 0x142accf80
 namespace ns_init_DEG_15_LockpickingMenu {
@@ -2028,11 +2028,11 @@ void init_DEG_1_LockpickingMenu()
 // @f4 0x142accfc0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_LockpickingMenu {
 extern unsigned char EmptyIdentifierSC_LockpickingMenu[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_LockpickingMenu()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_LockpickingMenu, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_LockpickingMenu, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_LockpickingMenu
 
@@ -2083,7 +2083,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_LockpickingMenu()
 
 // @f4 0x142acd980
 namespace ns_init_g_LockpickingMenuFactory {
-extern void* BSTSingletonSDMBase_pinstanceS_26;
+extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
 void* UI_ctor(const char* registry);
 uint64_t UI_RegisterMenu(void* manager, const char* name, void* callback, int flags);
@@ -2091,12 +2091,12 @@ void TMenuFactory_LockpickingMenu_g_pLockpickingMenuNameA_CreateMenu();
 
 uint64_t init_g_LockpickingMenuFactory()
 {
-    if (!BSTSingletonSDMBase_pinstanceS_26)
+    if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
     {
-        BSTSingletonSDMBase_pinstanceS_26 = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
+        BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
     }
 
-    return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_26, "LockpickingMenu", (void*)&TMenuFactory_LockpickingMenu_g_pLockpickingMenuNameA_CreateMenu, 0);
+    return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "LockpickingMenu", (void*)&TMenuFactory_LockpickingMenu_g_pLockpickingMenuNameA_CreateMenu, 0);
 }
 }   // namespace ns_init_g_LockpickingMenuFactory
 
@@ -2207,12 +2207,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -2224,58 +2224,58 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LockpickingMenu
 
 // @f4 0x142bf40f0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LockpickingMenu {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LockpickingMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_LockpickingMenu()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LockpickingMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LockpickingMenu
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LockpickingMenu
 
 // @f4 0x142bf4100
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LockpickingMenu_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_LockpickingMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_LockpickingMenu_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_LockpickingMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LockpickingMenu_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_LockpickingMenu
 
 // @f4 0x142bf4110
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LockpickingMenu_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LockpickingMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_LockpickingMenu_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LockpickingMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LockpickingMenu_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LockpickingMenu
 
 // @f4 0x142bf4120
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LockpickingMenu_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_LockpickingMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_LockpickingMenu_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_LockpickingMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LockpickingMenu_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_LockpickingMenu
 
 // @f4 0x142bf4130
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LockpickingMenu_5 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_LockpickingMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_LockpickingMenu_5()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_LockpickingMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LockpickingMenu_5
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_LockpickingMenu
 
 // @f4 0x142bf4140
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LockpickingMenu_6 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LockpickingMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_LockpickingMenu_6()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LockpickingMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LockpickingMenu_6
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LockpickingMenu
 
 // @f4 0x142bf4150
 namespace ns_atexit_LocksPicked_anonymous_namespace_QEventSource_evtSource {
@@ -2284,7 +2284,7 @@ struct ElementArray {
     BSTArrayBase base;
 };
 
-void BSTArray_DestructItems_LockpickingMenu(BSTArrayHeapAllocator* allocator, uint32_t first, uint32_t count);
+void BSTArray_DestructItems_LocksPicked(BSTArrayHeapAllocator* allocator, uint32_t first, uint32_t count);
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
@@ -2295,7 +2295,7 @@ extern ElementArray evtSource_pSinksA_pBuffer_LockpickingMenu;
 // Releases the elements and storage of an array, then runs its member destructors.
 inline void DestroyArray(ElementArray* array) {
     if (array->allocator.data) {
-        BSTArray_DestructItems_LockpickingMenu(&array->allocator, 0, array->base.size);
+        BSTArray_DestructItems_LocksPicked(&array->allocator, 0, array->base.size);
         array->allocator.Deallocate();
         array->base.size = 0;
     }
@@ -2325,18 +2325,18 @@ public:
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
-extern void* fLockpickingBrightness_2;
+extern void* fLockpickingBrightness;
 extern unsigned char SettingT_INISettingCollection_vftable[];
 void SettingT_INISettingCollection_InitCollection();
 void Setting_dtor(void* apSetting);
 
-// src: STRING "fLockpickingBrightness:Interface" (the key of the setting at fLockpickingBrightness_2)
+// src: STRING "fLockpickingBrightness:Interface" (the key of the setting at fLockpickingBrightness)
 void DestroyINISetting_fLockpickingBrightness_Interface()
 {
-	fLockpickingBrightness_2 = SettingT_INISettingCollection_vftable;
+	fLockpickingBrightness = SettingT_INISettingCollection_vftable;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fLockpickingBrightness_2));
-	Setting_dtor(&fLockpickingBrightness_2);
+	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fLockpickingBrightness));
+	Setting_dtor(&fLockpickingBrightness);
 }
 }   // namespace ns_atexit_fLockpickingBrightness
 

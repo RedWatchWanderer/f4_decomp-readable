@@ -2,7 +2,7 @@
 #include "f4_common.h"
 
 // @f4 0x141becc40
-namespace ns_NiCapsuleBV_ctor_float_float_NiPoint3_NiPoint3 {
+namespace ns_NiCapsuleBV_ctor_float {
 class NiPoint3
 {
 public:
@@ -10,10 +10,10 @@ public:
     NiPoint3& operator=(const NiPoint3& pt) throw() { x = pt.x; y = pt.y; z = pt.z; return *this; }
     float x, y, z;
 };
-extern NiPoint3 NiPoint3_ZERO_2;      // NiPoint3::ZERO
+extern NiPoint3 NiPoint3_ZERO;      // NiPoint3::ZERO
 struct NiSegment
 {
-    NiSegment() throw() { m_kOrigin = NiPoint3_ZERO_2; m_kDirection = NiPoint3_ZERO_2; }
+    NiSegment() throw() { m_kOrigin = NiPoint3_ZERO; m_kDirection = NiPoint3_ZERO; }
     NiPoint3 m_kOrigin;
     NiPoint3 m_kDirection;
 };
@@ -55,7 +55,7 @@ NiCapsuleBV::NiCapsuleBV(float fRadius, float fExtent, NiPoint3 kCenter, NiPoint
     m_kCapsule.m_fRadius = fRadius;
     CalculateCapsule();
 }
-}   // namespace ns_NiCapsuleBV_ctor_float_float_NiPoint3_NiPoint3
+}   // namespace ns_NiCapsuleBV_ctor_float
 
 // @f4 0x141bed5f0
 namespace ns_NiCapsuleBV_CapsuleSphereFindIntersect {

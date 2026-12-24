@@ -116,7 +116,7 @@ class Pathing {
 public:
   BSPathingLocation MakePathingLocation(const Actor *) throw();
 };
-extern Pathing *BSTSingletonSDMBase_pinstanceS_3;
+extern Pathing *BSTSingletonSDMBase_pinstanceS_Pathing;
 
 #include "NiRefObject.h"
 template <int IndexBits, int AgeBits> class BSUntypedPointerHandle {
@@ -347,7 +347,7 @@ public:
 };
 extern bool Actor_IsPathing(const Actor *), Actor_DidPathingFail(const Actor *);
 extern bool Actor_GetCurrentPathingRequest(const Actor *, BSTSmartPointer<BSPathingSolution> &);
-extern bool Actor_SetPathfindingGoal_Actor(Actor *, const BSTSmartPointer<BSPathingRequest> &);
+extern bool Actor_SetPathfindingGoal_BSTSmartPointer(Actor *, const BSTSmartPointer<BSPathingRequest> &);
 struct HighProcessData {
   char highState[0x2d8];
   float fAvoidWaitTimer;
@@ -393,7 +393,7 @@ void AIProcess::ProcessAvoidArea_High(Actor *apActor) {
       BSTSmartPointer<PathingRequestFlee> request(new PathingRequestFlee);
       pHigh->spRequest = request;
       request->ActorAttributes.ucTraversalFlags = apActor->GetTraversalFlags();
-      request->Start.SetLocation(BSTSingletonSDMBase_pinstanceS_3->MakePathingLocation(apActor));
+      request->Start.SetLocation(BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(apActor));
       request->Start.SetHeading(apActor->GetHeading());
       request->ActorAttributes.avoidActors = !apActor->pRace->HasFlag(20);
       request->ActorAttributes.avoidArea = 1;
@@ -402,7 +402,7 @@ void AIProcess::ProcessAvoidArea_High(Actor *apActor) {
       request->Goal.Location.uiFlags |= 2;
       request->spDefaultParameters.Set(0);
       apActor->SetLookAtTarget(apActor->GetHeading(), FLT_MIN, 1.0f, 1.0f);
-      Actor_SetPathfindingGoal_Actor(apActor, pHigh->spRequest);
+      Actor_SetPathfindingGoal_BSTSmartPointer(apActor, pHigh->spRequest);
     } else
       WaitForAvoidance(apActor);
   }

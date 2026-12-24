@@ -63,12 +63,12 @@ public:
   static EntryDB *Instance();
 };
 }
-extern BSResource::BtrDB *BSTSingletonSDMBase_pinstanceS_96;
-extern BSResource::BtoDB *BSTSingletonSDMBase_pinstanceS_94;
-extern BSResource::BttDB *BSTSingletonSDMBase_pinstanceS_95;
-inline BSResource::BtrDB *BSResource::BtrDB::Instance() { return BSTSingletonSDMBase_pinstanceS_96; }
-inline BSResource::BtoDB *BSResource::BtoDB::Instance() { return BSTSingletonSDMBase_pinstanceS_94; }
-inline BSResource::BttDB *BSResource::BttDB::Instance() { return BSTSingletonSDMBase_pinstanceS_95; }
+extern BSResource::BtrDB *BSTSingletonSDMBase_pinstanceS_BGSBtrDB;
+extern BSResource::BtoDB *BSTSingletonSDMBase_pinstanceS_BGSBtoDB;
+extern BSResource::BttDB *BSTSingletonSDMBase_pinstanceS_BGSBttDB;
+inline BSResource::BtrDB *BSResource::BtrDB::Instance() { return BSTSingletonSDMBase_pinstanceS_BGSBtrDB; }
+inline BSResource::BtoDB *BSResource::BtoDB::Instance() { return BSTSingletonSDMBase_pinstanceS_BGSBtoDB; }
+inline BSResource::BttDB *BSResource::BttDB::Instance() { return BSTSingletonSDMBase_pinstanceS_BGSBttDB; }
 namespace BSResource {
 template <class T, class DB> class RHandleType {
   T *pEntry;
@@ -83,11 +83,11 @@ public:
   }
 };
 }
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
   unsigned previous;
-  explicit MemoryContext(unsigned context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  explicit MemoryContext(unsigned context) : previous(etMemContextS) { etMemContextS = context; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 class BGSTerrainManager {
 public:
@@ -1214,8 +1214,8 @@ BSResource::ErrorCode BGSBtrDB_Request(BSResource::EntryBase*& arHandle, BGSTerr
 BSResource::ErrorCode BGSBtoDB_Request(BSResource::EntryBase*& arHandle, BGSTerrainNode* apNode, int aiLevel, short aX,
                                     short aY);
 // BSResource::Replicate for terrain chunks / object blocks (bound in the shared symbol map): share a loaded handle
-void BSResource_Replicate_BGSTerrainNode_2(BSResource::EntryBase*& arTarget, BSResource::EntryBase* const& arSource);
-void BSResource_Replicate_BGSTerrainNode(BSResource::EntryBase*& arTarget, BSResource::EntryBase* const& arSource);
+void BSResource_Replicate_BGSTerrainChunk(BSResource::EntryBase*& arTarget, BSResource::EntryBase* const& arSource);
+void BSResource_Replicate_BGSDistantObjectBlock(BSResource::EntryBase*& arTarget, BSResource::EntryBase* const& arSource);
 
 extern unsigned int BGSTerrainNode_Settings_uLockedTerrainLOD;   // land LOD level shown in map mode
 extern unsigned int BGSTerrainNode_Settings_uLockedObjectMapLOD;   // object LOD level shown in map mode
@@ -1259,7 +1259,7 @@ void BGSTerrainNode::LoadMapData()
     // Map-mode land: share the normal chunk when there is one, otherwise request it.
     if (GetLODCellSize() == BGSTerrainNode_Settings_uLockedTerrainLOD && !IsLandRequested() && !MapChunkHandle) {
         if (ChunkHandle) {
-            BSResource_Replicate_BGSTerrainNode_2(MapChunkHandle, ChunkHandle);
+            BSResource_Replicate_BGSTerrainChunk(MapChunkHandle, ChunkHandle);
         } else if (BGSBtrDB_Request(MapChunkHandle, this, GetLODCellSize(), sBaseCellX, sBaseCellY) == 1) {
             uiNodeState = (uiNodeState & ~0xeu) | 0x10;
         }
@@ -1268,7 +1268,7 @@ void BGSTerrainNode::LoadMapData()
     // Map-mode objects: share the loaded block, otherwise request it.
     if (GetLODCellSize() == BGSTerrainNode_Settings_uLockedObjectMapLOD && !AreObjectsRequested() && !MapBlockHandle) {
         if (BlockHandle && BlockHandle->IsLoaded()) {
-            BSResource_Replicate_BGSTerrainNode(MapBlockHandle, BlockHandle);
+            BSResource_Replicate_BGSDistantObjectBlock(MapBlockHandle, BlockHandle);
         } else if (BGSBtoDB_Request(MapBlockHandle, this, GetLODCellSize(), sBaseCellX, sBaseCellY) == 1) {
             uiNodeState = (uiNodeState & ~0xe0u) | 0x100;
         }
@@ -1726,7 +1726,7 @@ struct TES {
 };
 
 extern "C" TES* tes_2;
-extern "C" PlayerRegionState* BSTSingletonSDMBase_pinstanceS_44;  // PlayerRegionState::QInstancePtr::pinstanceS  // src: PDB 1.10.155
+extern "C" PlayerRegionState* BSTSingletonSDMBase_pinstanceS_PlayerRegionState;  // PlayerRegionState::QInstancePtr::pinstanceS  // src: PDB 1.10.155
 extern "C" TerrainSettings BGSTerrainNode_Settings;     // BGSTerrainNode::Settings  // src: PDB 1.10.155
 
 extern "C" TESWorldSpace* TES_GetWorldSpace(const TES* tes);  // TES::GetWorldSpace  // src: PDB 1.10.155
@@ -1741,7 +1741,7 @@ char BGSTerrainNode::ShouldSplitObjects(const NiPoint3& viewPosition)
         distantLODMult = TES_GetWorldSpace(tes_2)->fDistantLODMult;
     else
         distantLODMult = pManager->pWorld->fDistantLODMult;
-    distantLODMult *= BSTSingletonSDMBase_pinstanceS_44->MyData.LODMult;
+    distantLODMult *= BSTSingletonSDMBase_pinstanceS_PlayerRegionState->MyData.LODMult;
 
     if (level == pManager->iMinLevel)
         return false;
@@ -1964,51 +1964,51 @@ bool BGSTerrainNode::CheckBoxOnPositiveSideOfLine(const NiPoint2& start, const N
 }   // namespace ns_BGSTerrainNode_CheckBoxOnPositiveSideOfLine
 
 // @f4 0x1407c78d0
-namespace ns_lambda_f20c04a7_operator_call {
+namespace ns_BGSTerrainNode_lambda_f20c04a7_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_f20c04a7_operator_call(uint32_t* key, uint64_t* value) {
+bool BGSTerrainNode_lambda_f20c04a7_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(&BSTSingletonSDMBase_pinstanceS_2->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_f20c04a7_operator_call
+}   // namespace ns_BGSTerrainNode_lambda_f20c04a7_operator_call
 
 // @f4 0x1407c79c0
-namespace ns_lambda_0db21b38_operator_call {
+namespace ns_BGSTerrainNode_lambda_0db21b38_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_0db21b38_operator_call(void*, void** handle)
+bool BGSTerrainNode_lambda_0db21b38_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_0db21b38_operator_call
+}   // namespace ns_BGSTerrainNode_lambda_0db21b38_operator_call
 
 // @f4 0x1407c79e0
-namespace ns_lambda_0db21b38_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSTerrainNode_lambda_0db21b38_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_0db21b38_helper_func_cdecl(void* const& item)
+bool BGSTerrainNode_lambda_0db21b38_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_0db21b38_helper_func_cdecl
+}   // namespace ns_BGSTerrainNode_lambda_0db21b38_helper_func_cdecl
 
 // @f4 0x1407c7a80
 namespace ns_BSResource_EntryBucketQueue_Process_lambda_43a7d6e3 {
@@ -2035,7 +2035,7 @@ struct SlotRing {
     uint32_t cursor;
 };
 
-void BSResource_EntryDBBase_ReleaseEntry_TES_3(void* context, QueueNode* node, uint32_t index);
+void BSResource_EntryDBBase_ReleaseEntry_BGSBttDB(void* context, QueueNode* node, uint32_t index);
 
 inline bool TakeHead(QueueSlot* slot, QueueNode*& taken)
 {
@@ -2079,7 +2079,7 @@ void BSResource_EntryBucketQueue_Process_lambda_43a7d6e3(SlotRing* ring, Owner* 
         if (!found) {
             return;
         }
-        BSResource_EntryDBBase_ReleaseEntry_TES_3(owner->context, node, index);
+        BSResource_EntryDBBase_ReleaseEntry_BGSBttDB(owner->context, node, index);
     }
 }
 }   // namespace ns_BSResource_EntryBucketQueue_Process_lambda_43a7d6e3
@@ -2305,64 +2305,64 @@ float BGSTerrainNode::GetRangeSq(const NiPoint3& aViewPosition)
 }   // namespace ns_BGSTerrainNode_GetRangeSq
 
 // @f4 0x142a677e0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainNode {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainNode;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTerrainNode {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTerrainNode;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainNode(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainNode);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTerrainNode(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTerrainNode);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainNode
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTerrainNode
 
 // @f4 0x142a677f0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainNode_2 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainNode_2;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_BGSTerrainNode {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_BGSTerrainNode;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainNode_2(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainNode_2);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_BGSTerrainNode(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_BGSTerrainNode);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainNode_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_BGSTerrainNode
 
 // @f4 0x142a67800
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainNode_3 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainNode_3;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_BGSTerrainNode {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_BGSTerrainNode;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainNode_3(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainNode_3);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_BGSTerrainNode(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_BGSTerrainNode);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainNode_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_BGSTerrainNode
 
 // @f4 0x142a67810
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainNode_4 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainNode_4;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_BGSTerrainNode {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_BGSTerrainNode;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainNode_4(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainNode_4);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_BGSTerrainNode(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_BGSTerrainNode);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainNode_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_BGSTerrainNode
 
 // @f4 0x142a67820
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainNode_5 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainNode_5;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSTerrainNode {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSTerrainNode;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainNode_5(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainNode_5);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSTerrainNode(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSTerrainNode);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainNode_5
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSTerrainNode
 
 // @f4 0x142a67830
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainNode_6 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainNode_6;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSTerrainNode {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSTerrainNode;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainNode_6(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainNode_6);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSTerrainNode(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSTerrainNode);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainNode_6
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSTerrainNode
 
 // @f4 0x142a67840
 namespace ns_init_BGSTerrainNode_fCellWidth {
@@ -2375,58 +2375,58 @@ void init_BGSTerrainNode_fCellWidth()
 }   // namespace ns_init_BGSTerrainNode_fCellWidth
 
 // @f4 0x142bbee90
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainNode {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTerrainNode {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainNode()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTerrainNode()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainNode
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTerrainNode
 
 // @f4 0x142bbeea0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainNode_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_BGSTerrainNode {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainNode_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_BGSTerrainNode()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainNode_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_BGSTerrainNode
 
 // @f4 0x142bbeeb0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainNode_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_BGSTerrainNode {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainNode_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_BGSTerrainNode()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainNode_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_BGSTerrainNode
 
 // @f4 0x142bbeec0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainNode_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_BGSTerrainNode {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainNode_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_BGSTerrainNode()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainNode_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_BGSTerrainNode
 
 // @f4 0x142bbeed0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainNode_5 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSTerrainNode {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainNode_5()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSTerrainNode()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainNode_5
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSTerrainNode
 
 // @f4 0x142bbeee0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainNode_6 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSTerrainNode {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainNode_6()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSTerrainNode()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainNode_6
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSTerrainNode
 
 // @f4 0x142bbf070
 namespace ns_atexit_fFadeSeconds {
@@ -2467,12 +2467,12 @@ public:
 };
 
 // The INI setting "fFadeSeconds:TerrainManager".
-extern SettingT<INISettingCollection> fFadeSeconds_2;
+extern SettingT<INISettingCollection> fFadeSeconds;
 
 // Exit-time destructor of the INI setting "fFadeSeconds:TerrainManager".  src: STRING "fFadeSeconds:TerrainManager" (the setting's key)
 void DestroyINISetting_fFadeSeconds_TerrainManager()
 {
-    fFadeSeconds_2.~SettingT();
+    fFadeSeconds.~SettingT();
 }
 }   // namespace ns_atexit_fFadeSeconds
 
@@ -2492,15 +2492,15 @@ extern "C" SettingCollection *SettingT_INIPrefSettingCollection_pCollection;
 
 // src: STRING "fTreeLoadDistance:TerrainManager" - the setting object's key; resets its vptr, removes it from its collection
 // and tail-calls the setting destructor.
-extern "C" void *fTreeLoadDistance_2;
+extern "C" void *fTreeLoadDistance;
 
 void SettingDestructor_fTreeLoadDistance_TerrainManager()
 {
-    fTreeLoadDistance_2 = &SettingT_INIPrefSettingCollection_vftable;
+    fTreeLoadDistance = &SettingT_INIPrefSettingCollection_vftable;
 
     SettingT_INIPrefSettingCollection_InitCollection();
-    SettingT_INIPrefSettingCollection_pCollection->Remove(&fTreeLoadDistance_2);
+    SettingT_INIPrefSettingCollection_pCollection->Remove(&fTreeLoadDistance);
 
-    Setting_dtor(&fTreeLoadDistance_2);
+    Setting_dtor(&fTreeLoadDistance);
 }
 }   // namespace ns_atexit_fTreeLoadDistance

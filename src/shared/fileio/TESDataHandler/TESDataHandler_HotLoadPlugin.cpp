@@ -407,7 +407,7 @@ public:
     void Deallocate(void* apMem);
 };
 
-extern char BSTScatterTableKernel_deadbeef_18;
+extern char BSTScatterTableKernel_deadbeef_BSPointerHandle_char;
 
 // HandleDetail and AsKeyStorage are our names for handle-key access by value.
 namespace HandleDetail
@@ -550,7 +550,7 @@ public:
 
     static EntryType* QTerminatorAddr()
     {
-        return reinterpret_cast<EntryType*>(&BSTScatterTableKernel_deadbeef_18);
+        return reinterpret_cast<EntryType*>(&BSTScatterTableKernel_deadbeef_BSPointerHandle_char);
     }
 
     unsigned int HashToIndex(unsigned int auiHash) const
@@ -1168,12 +1168,12 @@ public:
 extern NiPointer<PlayerCharacter> pPlayer;
 
 class ModelLoader;
-extern ModelLoader* BSTSingletonSDMBase_pinstanceS_14;
+extern ModelLoader* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 
 class ModelLoader : public BSTSingletonSDM<ModelLoader, BSTSingletonSDMOpStaticBuffer>
 {
 public:
-    static ModelLoader* QInstance() { return BSTSingletonSDMBase_pinstanceS_14; }
+    static ModelLoader* QInstance() { return BSTSingletonSDMBase_pinstanceS_ModelLoader; }
 
     bool IsReferenceQueued(const TESObjectREFR*) const;
     void QueueReference(TESObjectREFR*, IO_TASK_PRIORITY, bool);
@@ -1229,12 +1229,12 @@ public:
 };
 
 class ProcessLists;
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
 class ProcessLists : public BSTEventSink<PositionPlayerEvent>, public BSTSingletonSDM<ProcessLists, BSTSingletonSDMOpStaticBuffer>
 {
 public:
-    static ProcessLists* QInstance() { return BSTSingletonSDMBase_pinstanceS_15; }
+    static ProcessLists* QInstance() { return BSTSingletonSDMBase_pinstanceS_ProcessLists; }
 
     void AddActorToTempChangeList(Actor*);
 
@@ -1485,12 +1485,12 @@ protected:
 };
 
 class NavMeshObstacleManager;
-extern NavMeshObstacleManager* BSTSingletonSDMBase_pinstanceS_41;
+extern NavMeshObstacleManager* BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager;
 
 class NavMeshObstacleManager : public BSTSingletonSDM<NavMeshObstacleManager, BSTSingletonSDMOpStaticBuffer>
 {
 public:
-    static NavMeshObstacleManager* QInstance() { return BSTSingletonSDMBase_pinstanceS_41; }
+    static NavMeshObstacleManager* QInstance() { return BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager; }
 
     void ForceUpdateAllObstacles();
     void ClearAllObstacles();
@@ -1574,12 +1574,12 @@ static_assert(offsetof(TESQuest, bAlreadyRun) == 0x2b6, "TESQuest bAlreadyRun");
 static_assert(offsetof(TESQuest, spPromoteTask) == 0x2d0, "TESQuest spPromoteTask");
 
 class BGSStoryTeller;
-extern BGSStoryTeller* BSTSingletonSDMBase_pinstanceS_19;
+extern BGSStoryTeller* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
 
 class BGSStoryTeller : public BSTSingletonSDM<BGSStoryTeller, BSTSingletonSDMOpStaticBuffer>
 {
 public:
-    static BGSStoryTeller* QInstance() { return BSTSingletonSDMBase_pinstanceS_19; }
+    static BGSStoryTeller* QInstance() { return BSTSingletonSDMBase_pinstanceS_BGSStoryTeller; }
 
     void BeginStartUpQuest(TESQuest*);
 };
@@ -1605,7 +1605,7 @@ public:
 };
 
 extern IOManager* pIOManager_2;
-extern const char string_43[];
+extern const char str_esp[];
 extern const char* sLocalMasterPath_uValue_str;
 
 // Helper, WithOps and Ext suffixes, RefSlot names and obstacle functor names are ours.
@@ -1743,8 +1743,8 @@ void TESDataHandler::HotLoadPlugin(const char* apPluginName)
     tes->CancelMasterFileLoads();
     char szFileName[260];
     BSstrcpy(szFileName, sizeof(szFileName), apPluginName);
-    if (!strstr(szFileName, string_43))
-        BSstrcat(szFileName, sizeof(szFileName), string_43);
+    if (!strstr(szFileName, str_esp))
+        BSstrcat(szFileName, sizeof(szFileName), str_esp);
 
     tes->ForEachLoadedCell(ObstacleRemover());
     NavMeshObstacleManager::QInstance()->ForceUpdateAllObstacles();

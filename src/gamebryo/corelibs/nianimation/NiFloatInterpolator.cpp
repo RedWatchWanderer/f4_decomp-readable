@@ -364,12 +364,12 @@ static inline void* HeapAllocate(size_t size) {
     return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
 }
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern float NiInterpolator_INVALID_FLOAT;
 
 struct ContextSave {
-    explicit ContextSave(uint32_t context) : old(etMemContextS_2) { etMemContextS_2 = context; }
-    void Restore() { etMemContextS_2 = old; }
+    explicit ContextSave(uint32_t context) : old(etMemContextS) { etMemContextS = context; }
+    void Restore() { etMemContextS = old; }
     uint32_t old;
 };
 
@@ -887,7 +887,7 @@ void NiFloatInterpolator_dtor(char* apThis)
 }   // namespace ns_NiFloatInterpolator_dtor
 
 // @f4 0x141c1e360
-namespace ns_NiPointer_NiFloatData_operator_assign_NiFloatData {
+namespace ns_NiPointer_NiFloatData_operator_assign_NiFloatInterpolator {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -903,7 +903,7 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiFloatData_operator_assign_NiFloatData(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_NiFloatData_operator_assign_NiFloatInterpolator(RefCell42a* self, RefCounted42a* next)
 {
     RefCounted42a* prev = self->held;
 
@@ -921,7 +921,7 @@ RefCell42a* NiPointer_NiFloatData_operator_assign_NiFloatData(RefCell42a* self, 
 
     return self;
 }
-}   // namespace ns_NiPointer_NiFloatData_operator_assign_NiFloatData
+}   // namespace ns_NiPointer_NiFloatData_operator_assign_NiFloatInterpolator
 
 // @f4 0x141c1e3b0
 namespace ns_NiFloatInterpolator_scalar_deleting_dtor {
@@ -1033,59 +1033,59 @@ void NiFloatInterpolator_SetFloatData(Holder* holder, RefCounted* object)
 }   // namespace ns_NiFloatInterpolator_SetFloatData
 
 // @f4 0x141c1e4e0
-namespace ns_NiFloatInterpolator_Update_float_NiObjectNET_NiColorA {
-void NiInterpolator_Update_float_NiObjectNET_NiColorA();
+namespace ns_NiFloatInterpolator_Update_NiColorA {
+void NiInterpolator_Update_NiColorA();
 
-void NiFloatInterpolator_Update_float_NiObjectNET_NiColorA(void)
+void NiFloatInterpolator_Update_NiColorA(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_NiColorA();
+    NiInterpolator_Update_NiColorA();
     return;
 }
-}   // namespace ns_NiFloatInterpolator_Update_float_NiObjectNET_NiColorA
+}   // namespace ns_NiFloatInterpolator_Update_NiColorA
 
 // @f4 0x141c1e4f0
-namespace ns_NiFloatInterpolator_Update_float_NiObjectNET_NiPoint3 {
-void NiInterpolator_Update_float_NiObjectNET_NiPoint3();
+namespace ns_NiFloatInterpolator_Update_NiPoint3 {
+void NiInterpolator_Update_NiPoint3();
 
-void NiFloatInterpolator_Update_float_NiObjectNET_NiPoint3(void)
+void NiFloatInterpolator_Update_NiPoint3(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_NiPoint3();
+    NiInterpolator_Update_NiPoint3();
     return;
 }
-}   // namespace ns_NiFloatInterpolator_Update_float_NiObjectNET_NiPoint3
+}   // namespace ns_NiFloatInterpolator_Update_NiPoint3
 
 // @f4 0x141c1e500
-namespace ns_NiFloatInterpolator_Update_float_NiObjectNET_NiQuatTransform {
-void NiInterpolator_Update_float_NiObjectNET_NiQuatTransform();
+namespace ns_NiFloatInterpolator_Update_NiQuatTransform {
+void NiInterpolator_Update_NiQuatTransform();
 
-void NiFloatInterpolator_Update_float_NiObjectNET_NiQuatTransform(void)
+void NiFloatInterpolator_Update_NiQuatTransform(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_NiQuatTransform();
+    NiInterpolator_Update_NiQuatTransform();
     return;
 }
-}   // namespace ns_NiFloatInterpolator_Update_float_NiObjectNET_NiQuatTransform
+}   // namespace ns_NiFloatInterpolator_Update_NiQuatTransform
 
 // @f4 0x141c1e510
-namespace ns_NiFloatInterpolator_Update_float_NiObjectNET_NiQuaternion {
-void NiInterpolator_Update_float_NiObjectNET_NiQuaternion();
+namespace ns_NiFloatInterpolator_Update_NiQuaternion {
+void NiInterpolator_Update_NiQuaternion();
 
-void NiFloatInterpolator_Update_float_NiObjectNET_NiQuaternion(void)
+void NiFloatInterpolator_Update_NiQuaternion(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_NiQuaternion();
+    NiInterpolator_Update_NiQuaternion();
     return;
 }
-}   // namespace ns_NiFloatInterpolator_Update_float_NiObjectNET_NiQuaternion
+}   // namespace ns_NiFloatInterpolator_Update_NiQuaternion
 
 // @f4 0x141c1e520
-namespace ns_NiFloatInterpolator_Update_float_NiObjectNET_bool {
-void NiInterpolator_Update_float_NiObjectNET_bool();
+namespace ns_NiFloatInterpolator_Update_bool {
+void NiInterpolator_Update_bool();
 
-void NiFloatInterpolator_Update_float_NiObjectNET_bool(void)
+void NiFloatInterpolator_Update_bool(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_bool();
+    NiInterpolator_Update_bool();
     return;
 }
-}   // namespace ns_NiFloatInterpolator_Update_float_NiObjectNET_bool
+}   // namespace ns_NiFloatInterpolator_Update_bool
 
 // @f4 0x142af0a40
 namespace ns_init_NiFloatInterpolator_ms_RTTI {

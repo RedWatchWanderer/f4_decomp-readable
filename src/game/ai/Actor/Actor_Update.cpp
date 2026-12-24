@@ -331,13 +331,13 @@ public:
 };
 
 // BSFixedString's constructor and destructor are out of line in the game (the shared header gives the layout only).
-extern "C" void BSFixedString_ctor_void(BSFixedString* apString);              // BSFixedString::BSFixedString
+extern "C" void BSFixedString_ctor(BSFixedString* apString);              // BSFixedString::BSFixedString
 extern "C" void BSFixedString_dtor(BSFixedString* apString);              // BSFixedString::~BSFixedString
 
 // A string whose lifetime the game's out-of-line BSFixedString constructor and destructor manage.
 struct FixedString
 {
-    FixedString() { BSFixedString_ctor_void(&value); }
+    FixedString() { BSFixedString_ctor(&value); }
     ~FixedString() { BSFixedString_dtor(&value); }
 
     BSFixedString value;
@@ -815,7 +815,7 @@ float Actor_IsPointDeepUnderWater(Actor* apActor, const NiPoint3* apPoint, TESOb
 bool ActorState_DoGetMoveModeBits(ActorState* apState, unsigned short ausBits);      // ActorState::DoGetMoveModeBits
 float TESObjectREFR_GetRelevantWaterHeight(TESObjectREFR* apRefr);                          // TESObjectREFR::GetRelevantWaterHeight
 bool TESObjectREFR_HasInteraction(TESObjectREFR* apRefr);                           // TESObjectREFR::HasInteraction
-bool BSPathingLocation_GetNavMeshAndTriangle_BSPathingLocation(BSPathingLocation* apLocation, BSNavmesh** apNavMesh, unsigned short* apusTriangle);   // BSPathingLocation::GetNavMeshAndTriangle
+bool BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(BSPathingLocation* apLocation, BSNavmesh** apNavMesh, unsigned short* apusTriangle);   // BSPathingLocation::GetNavMeshAndTriangle
 
 // AIProcess
 void AIProcess_SetForceNextUpdate(AIProcess* apProcess, bool abValue);              // AIProcess::SetIsSummonedCreature
@@ -842,7 +842,7 @@ bool AIProcess_AreInitialSubGraphsLoaded(AIProcess* apProcess, const Actor* apAc
 bool AIProcess_IsDefaultSubgraphFinishedLoading(AIProcess* apProcess, const Actor* apActor);      // AIProcess::IsDefaultSubgraphFinishedLoading
 bhkCharacterController* AIProcess_GetCharController(AIProcess* apProcess);         // AIProcess::GetCharController
 ActorPackage* AIProcess_GetActorPackageThatIsRunning(AIProcess* apProcess);                   // AIProcess::GetActorPackageThatIsRunning
-TESPackage* AIProcess_GetPackageThatIsRunning_AIProcess_2(AIProcess* apProcess);                     // AIProcess::GetPackageThatIsRunning
+TESPackage* AIProcess_GetPackageThatIsRunning_2(AIProcess* apProcess);                     // AIProcess::GetPackageThatIsRunning
 BSSoundHandle* AIProcess_GetSoundHandle(AIProcess* apProcess, ACTOR_SOUND_HANDLE aeHandle);   // AIProcess::GetSoundHandle
 
 
@@ -868,7 +868,7 @@ BGSAction* AnimationSystemUtils_GetDefaultObjectForActionInitializeToBaseState()
 BGSAction* AnimationSystemUtils_GetDefaultObjectForActionChangeAnimArchetype();                                          // for a flavour change
 BGSAction* AnimationSystemUtils_GetDefaultObjectForActionChangeAnimFlavor();                                          // for an archetype change
 void BGSWaterCollisionManager_PlaySplashEffects(float afSize, const NiPoint3* apPosition);        // BGSWaterCollisionManager::PlaySplashEffects
-BSTempEffectParticle* BSTempEffectParticle_Spawn_BSTempEffectParticle_2(TESObjectCELL* apCell, float afLifetime, const char* apModel, const NiMatrix3* arRotation,
+BSTempEffectParticle* BSTempEffectParticle_Spawn_NiMatrix3(TESObjectCELL* apCell, float afLifetime, const char* apModel, const NiMatrix3* arRotation,
                                     const NiPoint3* arPosition, float afScale, unsigned int auiFlags, NiAVObject* apTarget);   // BSTempEffectParticle::Spawn
 bool BSSoundHandle_IsPlaying(const BSSoundHandle* apHandle);                   // BSSoundHandle::IsPlaying
 void BSSoundHandle_SetPosition(BSSoundHandle* apHandle, const NiPoint3* apPosition);   // BSSoundHandle::SetPosition
@@ -921,31 +921,31 @@ extern float fShouldersUnderwaterThreshold_uValue_str;     // fShouldersUnderwat
 extern float fNecksUnderwaterThreshold_uValue_str;     // fNeckUnderwaterDepth: how deep counts as under water
 extern float fActorLeaveWaterBreathTimer_uValue_str;     // fLeaveWaterBreathTime: time under water before surfacing makes the actor gasp
 extern const char* sSplashParticles_uValue_str;   // sWaterSplashModel
-extern const char string_837[];  // "NPCHumanDrowning"
-extern const char string_838[];  // "CWaterHumanoid"
+extern const char str_NPCHumanDrowning[];  // "NPCHumanDrowning"
+extern const char str_CWaterHumanoid[];  // "CWaterHumanoid"
 extern float fSplashScale1_uValue_str;     // fWaterSplashScale
-extern float fheight_Actor;     // fheight: the swim float height of land creatures
-extern Pathing* BSTSingletonSDMBase_pinstanceS_3;        // Pathing::pinstanceS
+extern float fheight;     // fheight: the swim float height of land creatures
+extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;        // Pathing::pinstanceS
 extern unsigned tls_index;          // the calling thread's slot in the memory manager's thread data
-extern UI* BSTSingletonSDMBase_pinstanceS_26;             // UI::pinstanceS
-extern Calendar* BSTSingletonSDMBase_pinstanceS_34;       // Calendar::pinstanceS
-extern VATS* BSTSingletonSDMBase_pinstanceS_57;           // VATS::pinstanceS
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;             // UI::pinstanceS
+extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;       // Calendar::pinstanceS
+extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;           // VATS::pinstanceS
 extern Actor* TESObjectREFR_pPlayerRefr;          // the player reference
-extern BGSSynchronizedAnimationManager* BSTSingletonSDMBase_pinstanceS_73;   // BGSSynchronizedAnimationManager::pinstanceS
+extern BGSSynchronizedAnimationManager* BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;   // BGSSynchronizedAnimationManager::pinstanceS
 extern TES* tes_2;            // TES::pinstanceS
 extern TaskQueueInterface* TaskQueueInterface_pInstance;   // TaskQueueInterface::pinstanceS
 extern const float fBS2HkScaleSC_Actor;     // fBS2HkScaleSC
-extern BSFixedString ManualGraphChange_Actor;   // ManualGraphChange
+extern BSFixedString ManualGraphChange;   // ManualGraphChange
 extern float appTimer_fDelta;           // the frame's time delta
 extern bool NiBlendTransformInterpolator_bsAlwaysBlend;            // whether the next animation update blends everything
 }
-extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_6;
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern unsigned __int64 pPlayer_2;
 
 // BGSSynchronizedAnimationManager::QInstance
 inline BGSSynchronizedAnimationManager* QSynchronizedAnimationManager()
 {
-    return BSTSingletonSDMBase_pinstanceS_73;
+    return BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
 }
 
 // src: PC_PDB_2019 (PlayerCharacter)
@@ -1031,8 +1031,8 @@ namespace BGSAnimationSystemUtils
 struct PathingMemoryContext
 {
     unsigned int previous;
-    PathingMemoryContext() : previous(etMemContextS_2) { etMemContextS_2 = 0x4a; }
-    ~PathingMemoryContext() { etMemContextS_2 = previous; }
+    PathingMemoryContext() : previous(etMemContextS) { etMemContextS = 0x4a; }
+    ~PathingMemoryContext() { etMemContextS = previous; }
 };
 
 // Runs the per-frame update of a loaded actor: pending animation actions, sneaking, water, breath and drowning, death,
@@ -1080,7 +1080,7 @@ void Actor::Update(float afDelta)
             if (this != reinterpret_cast<PlayerCharacter*>(pPlayer_2))
             {
                 NiPoint3 cameraPos;
-                PlayerCamera_GetCameraPosition(reinterpret_cast<PlayerCamera*>(BSTSingletonSDMBase_pinstanceS_6), &cameraPos, true);
+                PlayerCamera_GetCameraPosition(reinterpret_cast<PlayerCamera*>(BSTSingletonSDMBase_pinstanceS_PlayerCamera), &cameraPos, true);
                 bhkCharacterController_UpdateLODDistance(pcontroller, &cameraPos, p3d);
             }
             if (Actor_IsStartingMeleeAttack(this) && Actor_IsMovementAnimationDriven(this))
@@ -1133,7 +1133,7 @@ void Actor::Update(float afDelta)
             AIProcess_CloseEyes(this->pCurrentProcess, this);
         }
 
-        VATS* pvats = BSTSingletonSDMBase_pinstanceS_57;
+        VATS* pvats = BSTSingletonSDMBase_pinstanceS_VATS;
         if (pvats->eMode == 1 && this == pvats->spVATSTarget)
         {
             float fframeDelta = appTimer_fDelta;
@@ -1148,7 +1148,7 @@ void Actor::Update(float afDelta)
     if (this != reinterpret_cast<PlayerCharacter*>(pPlayer_2) && !Actor_IsInActiveCombat(this))
     {
         if (this->pCurrentProcess)
-            AIProcess_GetPackageThatIsRunning_AIProcess_2(this->pCurrentProcess);
+            AIProcess_GetPackageThatIsRunning_2(this->pCurrentProcess);
         bool bshouldSneak = false;
         ActorPackage* ppackage = AIProcess_GetActorPackageThatIsRunning(this->pCurrentProcess);
         // The flag is read as a bool, as ActorState's bit getters return it (GetTalkingToPlayer, src: PC_PDB_2019 0x140deb800).
@@ -1166,9 +1166,9 @@ void Actor::Update(float afDelta)
     }
 
     NiBlendTransformInterpolator_bsAlwaysBlend = false;
-    if (pcontroller && !BSTSingletonSDMBase_pinstanceS_26->IsMenuMode()
+    if (pcontroller && !BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->IsMenuMode()
         && !((bool (__fastcall*)(Actor*, bool))GetVtable(this)[0x600 / 8])(this, true)
-        && (this != TESObjectREFR_pPlayerRefr || !PlayerCamera_IsInFurnitureMode(reinterpret_cast<PlayerCamera*>(BSTSingletonSDMBase_pinstanceS_6))))
+        && (this != TESObjectREFR_pPlayerRefr || !PlayerCamera_IsInFurnitureMode(reinterpret_cast<PlayerCamera*>(BSTSingletonSDMBase_pinstanceS_PlayerCamera))))
     {
         BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hcollidedWater;
         __declspec(align(16)) NiPoint3A arPoint;   // NiPoint3A is 16-byte aligned in the engine (the shared header omits it)
@@ -1205,11 +1205,11 @@ void Actor::Update(float afDelta)
                     PathingMemoryContext context;
                     BSPathingLocation actorLocation;
 
-                    Pathing_MakePathingLocation_Actor(BSTSingletonSDMBase_pinstanceS_3, &actorLocation, this);
+                    Pathing_MakePathingLocation_Actor(BSTSingletonSDMBase_pinstanceS_Pathing, &actorLocation, this);
                     {
                         RefPointer<BSNavmesh> spmesh;
                         unsigned short triangle;
-                        BSPathingLocation_GetNavMeshAndTriangle_BSPathingLocation(&actorLocation, &spmesh.pObject, &triangle);
+                        BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(&actorLocation, &spmesh.pObject, &triangle);
                         BSNavmesh* pmesh = spmesh.pObject;
                         if (pmesh)
                         {
@@ -1300,7 +1300,7 @@ void Actor::Update(float afDelta)
                     if (!BSSoundHandle_IsValid(&actorHandle))
                     {
                         BSSoundHandle soundHand;
-                        BGSSoundDescriptorForm* pdescriptor = BGSAudio_GetSoundDescriptor_char(string_837);
+                        BGSSoundDescriptorForm* pdescriptor = BGSAudio_GetSoundDescriptor_char(str_NPCHumanDrowning);
                         if (pdescriptor)
                         {
                             bool bhas3D;
@@ -1423,7 +1423,7 @@ void Actor::Update(float afDelta)
             else
             {
                 if (!((bool (__fastcall*)(Actor*))GetVtable(this)[0x470 / 8])(this))
-                    pcontroller->fSwimFloatHeight = fheight_Actor;
+                    pcontroller->fSwimFloatHeight = fheight;
                 else
                     pcontroller->fSwimFloatHeight = 1.6f;
 
@@ -1458,7 +1458,7 @@ void Actor::Update(float afDelta)
                             const NiPoint3& rlocation = this->data.Location;
                             float fdistance = BSAudioManager_GetListenerDistance(BSAudioManager_QInstance(), &rlocation);
                             BSSoundHandle soundHand;
-                            BSAudioManager_GetSoundHandleByName(BSAudioManager_QInstance(), &soundHand, string_838, fdistance, 0x11, 0);
+                            BSAudioManager_GetSoundHandleByName(BSAudioManager_QInstance(), &soundHand, str_CWaterHumanoid, fdistance, 0x11, 0);
                             if (!BSSoundHandle_IsPlaying(&soundHand))
                             {
                                 BSSoundHandle_SetPosition(&soundHand, &rlocation);
@@ -1475,7 +1475,7 @@ void Actor::Update(float afDelta)
                                     _mm_store_ps(rotation.m_pEntry[0].m_pt, M.r[0]);
                                     _mm_store_ps(rotation.m_pEntry[1].m_pt, M.r[1]);
                                     _mm_store_ps(rotation.m_pEntry[2].m_pt, M.r[2]);
-                                    BSTempEffectParticle_Spawn_BSTempEffectParticle_2(pcell, 1.0f, sSplashParticles_uValue_str, &rotation, &location, fSplashScale1_uValue_str, 1, 0);
+                                    BSTempEffectParticle_Spawn_NiMatrix3(pcell, 1.0f, sSplashParticles_uValue_str, &rotation, &location, fSplashScale1_uValue_str, 1, 0);
                                     BGSWaterCollisionManager_PlaySplashEffects(((NiAVObject* (__fastcall*)(Actor*))GetVtable(this)[0x460 / 8])(this)->fWorldBoundRadius,
                                                   &rlocation);
                                 }
@@ -1507,12 +1507,12 @@ void Actor::Update(float afDelta)
     if (this->nLifeState == 1)
     {
         float felapsed = this->pCurrentProcess->fHourLastProcessed;
-        float fhour = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_34);
+        float fhour = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
         if (fhour < felapsed)
             felapsed = felapsed + 23.0f - fhour;
         else
             felapsed = fhour - felapsed;
-        bool bdiedRecently = BSTSingletonSDMBase_pinstanceS_34->GetTimeScale() * 0.0025f > felapsed;
+        bool bdiedRecently = BSTSingletonSDMBase_pinstanceS_Calendar->GetTimeScale() * 0.0025f > felapsed;
         NiAVObject* pbody = ((NiAVObject* (__fastcall*)(Actor*))GetVtable(this)[0x460 / 8])(this);
         if (pbody && pbody->IsNode())
             Actor_ClearPath(this);
@@ -1553,7 +1553,7 @@ void Actor::Update(float afDelta)
             && (!
             ((bool (__fastcall*)(IAnimationGraphManagerHolder*, const BSFixedString*, bool*))GetVtable(
                  static_cast<IAnimationGraphManagerHolder*>(this))[0xa8 / 8])(static_cast<IAnimationGraphManagerHolder*>(this),
-                                                                               &ManualGraphChange_Actor, &bmanualGraphChange)
+                                                                               &ManualGraphChange, &bmanualGraphChange)
             || !bmanualGraphChange))
         {
             ArchetypePendingChangeType etype = static_cast<ArchetypePendingChangeType>(AIProcess_GetArchetypeChangeType(this->pCurrentProcess));

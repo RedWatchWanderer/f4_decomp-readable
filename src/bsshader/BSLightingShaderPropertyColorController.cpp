@@ -1,5 +1,6 @@
 // Functions of bsshader/BSLightingShaderPropertyColorController in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "MemoryManager.h"
 #include <new>
 #include <intrin.h>
 #include <math.h>
@@ -7,7 +8,7 @@
 
 // @f4 0x1428c54b0
 namespace ns_BSLightingShaderPropertyColorController_CreateClone {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
 extern void MemoryManager_UpdateInitState(void* pool, int* initFlag) throw();
@@ -17,8 +18,8 @@ extern const void* const BSLightingShaderPropertyColorController_vftable[];
 
 // Sets the thread's current memory context for the lifetime of the scope.
 struct ScopedMemoryContext {
-    ScopedMemoryContext(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() { etMemContextS_2 = saved; }
+    ScopedMemoryContext(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -207,13 +208,9 @@ bool BSLightingShaderPropertyColorController::IsEqual(NiObject* pkObject)
 // @f4 0x1428c5690
 namespace ns_BSLightingShaderPropertyColorController_CreateObject {
 // The per-thread allocation context id.  src: reasoned name
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // The engine's heap.  src: reasoned name
-struct MemoryManager {
-    char unknown000[1];
-};
-
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state) throw();
@@ -245,8 +242,8 @@ struct BSLightingShaderPropertyColorController : ObjectBase {
 // Sets the thread's allocation context for a scope.  src: reasoned name
 struct ContextScope {
     uint32_t saved;
-    explicit ContextScope(uint32_t id) : saved(etMemContextS_2) { etMemContextS_2 = id; }
-    ~ContextScope() { etMemContextS_2 = saved; }
+    explicit ContextScope(uint32_t id) : saved(etMemContextS) { etMemContextS = id; }
+    ~ContextScope() { etMemContextS = saved; }
 };
 
 // Creates a BSLightingShaderPropertyColorController with the thread context set to 0x3b.
@@ -489,52 +486,52 @@ void CreateNS_BSLightingShaderPropertyColorController_Create(void)
 }   // namespace ns_CreateNS_BSLightingShaderPropertyColorController_Create
 
 // @f4 0x1428c5930
-namespace ns_lambda_147a0f58_ctor {
+namespace ns_BSLightingShaderPropertyColorController_lambda_147a0f58_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_147a0f58_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BSLightingShaderPropertyColorController_lambda_147a0f58_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_147a0f58_ctor
+}   // namespace ns_BSLightingShaderPropertyColorController_lambda_147a0f58_ctor
 
 // @f4 0x1428c5940
-namespace ns_lambda_147a0f58_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
-void BSResource_Streamer_RescheduleEntry_TES_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BSLightingShaderPropertyColorController_lambda_147a0f58_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_147a0f58_operator_call(unsigned int* apValue, void** appObject)
+bool BSLightingShaderPropertyColorController_lambda_147a0f58_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_TES_2(BSTSingletonSDMBase_pinstanceS_23 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_147a0f58_operator_call
+}   // namespace ns_BSLightingShaderPropertyColorController_lambda_147a0f58_operator_call
 
 // @f4 0x1428c59d0
-namespace ns_lambda_8a775754_operator_call {
+namespace ns_BSLightingShaderPropertyColorController_lambda_8a775754_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_8a775754_operator_call(void*, void** handle)
+bool BSLightingShaderPropertyColorController_lambda_8a775754_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_lambda_8a775754_operator_call
+}   // namespace ns_BSLightingShaderPropertyColorController_lambda_8a775754_operator_call
 
 // @f4 0x1428c59f0
-namespace ns_lambda_8a775754_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_23;
+namespace ns_BSLightingShaderPropertyColorController_lambda_8a775754_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_8a775754_helper_func_cdecl(void* apArg)
+bool BSLightingShaderPropertyColorController_lambda_8a775754_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_8a775754_helper_func_cdecl
+}   // namespace ns_BSLightingShaderPropertyColorController_lambda_8a775754_helper_func_cdecl
 
 // @f4 0x1428c5a20
 namespace ns_BSLightingShaderPropertyColorController_dtor {
@@ -632,7 +629,7 @@ class NiRTTI;
 class BSLightingShaderPropertyColorController;
 extern const NiRTTI BSLightingShaderPropertyColorController_ms_RTTI;
 
-// src: RTTI identifies the receiver of BSLightingShaderPropertyColorController_GetRTTI_void. The modding community identifies slot 2 as GetRTTI.
+// src: RTTI identifies the receiver of BSLightingShaderPropertyColorController_GetRTTI_2. The modding community identifies slot 2 as GetRTTI.
 const NiRTTI* BSLightingShaderPropertyColorController_GetRTTI(const BSLightingShaderPropertyColorController*)
 {
     return &BSLightingShaderPropertyColorController_ms_RTTI;

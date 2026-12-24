@@ -3,7 +3,7 @@
 #include <intrin.h>
 
 // @f4 0x141f49290
-namespace ns_hkbComputeWorldFromModelModifier_ctor_void {
+namespace ns_hkbComputeWorldFromModelModifier_ctor {
 enum hkbNodeType { HKB_NODE_TYPE_COMPUTE_WORLD_FROM_MODEL_MODIFIER = 0x67 };
 class hkBool {
 public:
@@ -45,7 +45,7 @@ public:
 // src: PC_PDB_2019 0x141f49290
 hkbComputeWorldFromModelModifier::hkbComputeWorldFromModelModifier()
     : hkbModifier(HKB_NODE_TYPE_COMPUTE_WORLD_FROM_MODEL_MODIFIER), m_poseMatchingRootBoneIndex(-1), m_poseMatchingOtherBoneIndex(-1), m_poseMatchingAnotherBoneIndex(-1) {}
-}   // namespace ns_hkbComputeWorldFromModelModifier_ctor_void
+}   // namespace ns_hkbComputeWorldFromModelModifier_ctor
 
 // @f4 0x141f492d0
 namespace ns_hkbComputeWorldFromModelModifier_cloneNode {

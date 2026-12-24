@@ -7,9 +7,9 @@
 #include "hkbContext.h"
 #include "havok_base.h"
 
-extern const char string_2336[];
+extern const char str_TtHandIkModifier[];
 extern unsigned long hkMonitorStream_m_instance;
-extern const char string_92[];
+extern const char str_Et[];
 // The SDK's hkMonitorStream (Common/Base/Monitor/hkMonitorStream.h) and its HK_TIMER_BEGIN / HK_TIMER_END
 // expansion (hkMonitorStream.inl): the macro's mStream and h are locals of the caller, as in the SDK.
 class hkMonitorStream {
@@ -33,7 +33,7 @@ public:
 };
 #define HK_TIMER_INTERN(STREAM, NAME) { if (STREAM.memoryAvailable()) { hkMonitorStream::TimerCommand* __restrict h = reinterpret_cast<hkMonitorStream::TimerCommand*>(STREAM.getEnd()); h->m_commandAndMonitor = NAME; h->setTime(); STREAM.setEnd((char*)(h + 1)); } }
 #define HK_TIMER_BEGIN(NAME) { hkMonitorStream& mStream = hkMonitorStream::getInstance(); HK_TIMER_INTERN(mStream, NAME); }
-#define HK_TIMER_END() { hkMonitorStream& mStream = hkMonitorStream::getInstance(); HK_TIMER_INTERN(mStream, string_92); }
+#define HK_TIMER_END() { hkMonitorStream& mStream = hkMonitorStream::getInstance(); HK_TIMER_INTERN(mStream, str_Et); }
 
 class hkaBone;
 class hkaSkeleton : public hkReferencedObject {
@@ -286,7 +286,7 @@ extern hkArray<hkQsTransformf>& hkaPose_accessSyncedPoseLocalSpace(hkaPose *self
 
 // src: PC_PDB_2019 0x141ee25e0
 void hkbHandIkModifier::modify(const hkbContext& context, hkbGeneratorOutput& inOut) {
-    HK_TIMER_BEGIN(string_2336);
+    HK_TIMER_BEGIN(str_TtHandIkModifier);
     const int numPoseLocal = inOut.getNumPoseLocal();
     if (numPoseLocal == 0) {
         HK_TIMER_END();

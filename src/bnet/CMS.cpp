@@ -74,7 +74,7 @@ bnet::AsyncOperationProxy bnet_CMS_ListMessages(int a_type, int a_count, void* a
 // @f4 0x142693bf0
 namespace ns_bnet_CMS_ListMessagesRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -104,7 +104,7 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }

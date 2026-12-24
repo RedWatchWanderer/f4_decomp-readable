@@ -105,7 +105,7 @@ public:
     static void AddCompileIndex(uint32_t& formID, TESFile* file);
 };
 
-TESForm* BGSAudio_GetSoundDescriptor_u_int(uint32_t formID);
+TESForm* BGSAudio_GetSoundDescriptor_uint(uint32_t formID);
 
 // A reference to a form: its id as read from a file, replaced by the form itself once resolved.
 union FormReference {
@@ -119,7 +119,7 @@ inline void Resolve(FormReference& reference, TESForm* owner)
     uint32_t formID = reference.formID;
     if (formID && owner) {
         TESForm::AddCompileIndex(formID, owner->GetFile(-1));
-        reference.form = BGSAudio_GetSoundDescriptor_u_int(formID);
+        reference.form = BGSAudio_GetSoundDescriptor_uint(formID);
     }
 }
 

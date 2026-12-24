@@ -27,7 +27,7 @@ struct MenuTopicManager
     unsigned char pad_0000[0x4c];
     bool bMenuOpen;   // 0x4c
 };
-extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_7;
+extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 
 // src: PDB 1.10.155
 struct PACKAGE_DATA
@@ -86,9 +86,9 @@ __declspec(noalias) bool BSPointerHandleManagerInterface_Actor_HandleManager_Get
 float TESObjectREFR_GetDistanceSqFromReference(const TESObjectREFR* apReference, const TESObjectREFR* apOther, bool abA, bool abB, bool abC);                                      // TESObjectREFR::GetDistanceSqFromReference  // src: PDB 1.10.155
 float TESPackage_GetPackageRadiusActorToRefTarget(TESPackage* apPackage, Actor* apActor, bool abA);                                                                                  // TESPackage::GetPackageRadiusActorToRefTarget  // src: PDB 1.10.155
 bool Actor_CanRotate(Actor* apActor);                                                                                                                    // Actor::CanRotate  // src: PDB 1.10.155
-bool Actor_RequestRotate_NiPoint3_float(Actor* apActor, NiPoint3 aTargetPoint, float afRotateSpeed);                                                                         // Actor::RequestRotate  // src: PDB 1.10.155
+bool Actor_RequestRotate_NiPoint3(Actor* apActor, NiPoint3 aTargetPoint, float afRotateSpeed);                                                                         // Actor::RequestRotate  // src: PDB 1.10.155
 bool Actor_DidPathingFail(Actor* apActor);                                                                                                                    // Actor::DidPathingFail  // src: PDB 1.10.155
-TESPackage* AIProcess_GetPackageThatIsRunning_AIProcess_2(AIProcess* apProcess);                                                                                                       // AIProcess::GetPackageThatIsRunning  // src: PDB 1.10.155
+TESPackage* AIProcess_GetPackageThatIsRunning_2(AIProcess* apProcess);                                                                                                       // AIProcess::GetPackageThatIsRunning  // src: PDB 1.10.155
 BSPointerHandle<Actor, BSUntypedPointerHandle<21,5> >* DialoguePackage_GetActorStartedConversation(DialoguePackage* apPackage, BSPointerHandle<Actor, BSUntypedPointerHandle<21,5> >* ahStarted);    // DialoguePackage::GetActorStartedConversation  // src: PDB 1.10.155
 BSPointerHandle<Actor, BSUntypedPointerHandle<21,5> >* DialoguePackage_GetTargetOfConversation(DialoguePackage* apPackage, BSPointerHandle<Actor, BSUntypedPointerHandle<21,5> >* ahTarget);     // DialoguePackage::GetTargetOfConversation  // src: PDB 1.10.155
 
@@ -102,7 +102,7 @@ void AIProcess_ProcessDialogue_MiddleHigh(AIProcess* this_, Actor* apActor)
     {
         // the dialogue target is the player: with the topic menu closed the dialogue is dropped,
         // with it open the actor turns toward the player
-        if (!BSTSingletonSDMBase_pinstanceS_7->bMenuOpen)
+        if (!BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bMenuOpen)
         {
             (*reinterpret_cast<const ActorVtbl* const*>(apActor))->EndDialogue(apActor);
             (*reinterpret_cast<const ActorVtbl* const*>(apActor))->SetDialoguewithPlayer(apActor, true, true, nullptr);
@@ -112,12 +112,12 @@ void AIProcess_ProcessDialogue_MiddleHigh(AIProcess* this_, Actor* apActor)
             if (ptarg.m_pObject == nullptr)
                 return;
 
-            Actor_RequestRotate_NiPoint3_float(apActor, ptarg.m_pObject->data.Location, real_00800000);
+            Actor_RequestRotate_NiPoint3(apActor, ptarg.m_pObject->data.Location, real_00800000);
         }
     }
     else
     {
-        DialoguePackage* pPackage = static_cast<DialoguePackage*>(AIProcess_GetPackageThatIsRunning_AIProcess_2(this_));
+        DialoguePackage* pPackage = static_cast<DialoguePackage*>(AIProcess_GetPackageThatIsRunning_2(this_));
         if (pPackage != nullptr)
         {
             BSPointerHandle<Actor, BSUntypedPointerHandle<21,5> > hTargetOfConversation;

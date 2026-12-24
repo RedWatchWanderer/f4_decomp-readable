@@ -1,135 +1,820 @@
 // Functions of bspathfinding/MovementAgentActorAvoider in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "MemoryManager.h"
+#include "NiPoint3.h"
+#include <new>
 #include <intrin.h>
+#include "BSScrapArray.h"
 #include "Setting.h"
 
-// @f4 0x142543c00
-namespace ns_MovementAgentActorAvoider_dtor {
-// MovementAgentActorAvoider_dtor: 240 bytes.
-// Real name (PC_PDB_2019): MovementAgentActorAvoider::~MovementAgentActorAvoider
-// Declaration: virtual MovementAgentActorAvoider::~MovementAgentActorAvoider()
-// Decorated: ??1MovementAgentActorAvoider@@UEAA@XZ
-// Original source file: BSPathfinding/MovementAgentActorAvoider.cpp
-// Tag it: // src: PC_PDB_2019 0x142543c00   (pack.json "pdb" has the layouts of the classes involved)
-// Read it with `python3 f4check.py --disasm 0x142543c00` (from your own executable),
-// write it below, then check with `python3 f4check.py starter.cpp --pack .`
+// @f4 0x142543b70
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_MovementAgentActorAvoider_ctor {
+// The shared header's own switch: it declares the array base's and the heap allocator's constructors, which the
+// game's code calls.
+#define BSTARRAY_SPECIAL_MEMBERS
 
+// src: PC_PDB_2019 0x142543b70 (function name)
+// src: PDB 1.10.155 (class, base, member and enumerator names, the members' constructors, layouts)
 
-// BSTArrayBase / BSTArrayHeapAllocator destructors (not declared by the shared header yet).
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
+class BSPathingRequest;
+class IMovementControllerRegisterInterface;
+struct BSTSmartPointerIntrusiveRefCount;
 
-// IPipelineStageInterface destructors (two folded copies, not bound yet).
-void IMovementInterface_dtor(void* object);
-void IPipelineStageInterface_dtor(void* object);
-
-extern char IMovementQueryActorAvoidance_TypeString[];   // agent registration key
-
-// src: PC_PDB_2019 (BSTArray<AvoidActorInfo,BSTArrayHeapAllocator>)
-class AvoidActorInfoArray : public BSTArrayHeapAllocator, public BSTArrayBase
+// src: PDB 1.10.155 (member, the default constructor)
+template <class T, class RefCountPolicy>
+class BSTSmartPointer
 {
 public:
-    ~AvoidActorInfoArray()
-    {
-        if (data) {
-            Deallocate();
-            size = 0;
-        }
-        BSTArrayBase_dtor(this);
-        BSTArrayHeapAllocator_dtor(this);
-    }
+    BSTSmartPointer() : pPtr(0) {}
+
+    T* pPtr;
 };
 
-// src: PC_PDB_2019 (BSPathingRequest, BSIntrusiveRefCounted at +08)
+// src: PDB 1.10.155 (the array over the shared BSTArray.h base types and its default constructor)
+template <class T, class BlockAllocator>
+class BSTArray : protected BlockAllocator, public BSTArrayBase
+{
+public:
+    BSTArray() {}
+};
+
+// src: PDB 1.10.155 (the size, 0x40; its members are not used here)
+struct AvoidActorInfo
+{
+    uint8_t unknown000[0x40];
+};
+
+// src: PDB 1.10.155 (members, the default constructor as the game's own copy 0x140f266a0 does it)
+class MovementAvoidancePriority
+{
+public:
+    MovementAvoidancePriority() : iPriority(0xFFFFFFFF), iTieBreaker(0) {}
+
+    unsigned int iPriority;
+    unsigned int iTieBreaker;
+};
+
+// src: PDB 1.10.155 (the default constructor, the virtual destructor; the size, 0x18); a private stand-in until
+// include/ has it
+class MovementAgent
+{
+public:
+    MovementAgent();
+    virtual ~MovementAgent();
+
+private:
+    uint8_t unknown008[0x10];
+};
+
+// src: PDB 1.10.155 (the virtual destructor in slot 0); a private stand-in until include/ has it
+struct IMovementPlannerAgent
+{
+    virtual ~IMovementPlannerAgent();
+};
+
+// src: PDB 1.10.155 (the virtual destructor in slot 0); a private stand-in until include/ has it
+struct IMovementPathManagerAgent
+{
+    virtual ~IMovementPathManagerAgent();
+};
+
+// src: PDB 1.10.155 (the virtual destructor in slot 0); a private stand-in until include/ has it
+class IMovementQueryActorAvoidance
+{
+public:
+    virtual ~IMovementQueryActorAvoidance();
+};
+
+// src: PDB 1.10.155 (bases, members, states, the default constructor and the virtual destructor); a private stand-in
+// until include/ has it
+class MovementAgentActorAvoider : public MovementAgent,
+                                  public IMovementPlannerAgent,
+                                  public IMovementPathManagerAgent,
+                                  public IMovementQueryActorAvoidance
+{
+public:
+    enum STATE
+    {
+        FULL_AVOIDANCE = 0,
+        ADD_AVOID_NODES_ONLY = 1
+    };
+
+    MovementAgentActorAvoider();
+    virtual ~MovementAgentActorAvoider();
+
+private:
+    unsigned int MyID;
+    IMovementControllerRegisterInterface* pRegisterInterface;
+    BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> spRequest;
+    BSTArray<AvoidActorInfo, BSTArrayHeapAllocator> AvoidActorsA;
+    MovementAvoidancePriority Priority;
+    STATE eState;
+};
+
+// An avoider with no id, no controller to register with, no request, no actors to avoid, the lowest priority and full
+// avoidance.
+MovementAgentActorAvoider::MovementAgentActorAvoider()
+    : MyID(0), pRegisterInterface(0), eState(FULL_AVOIDANCE)
+{
+}
+}   // namespace ns_MovementAgentActorAvoider_ctor
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
+// @f4 0x142544200
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+namespace ns_MovementAgentActorAvoider_AddRestrictionsForRepath {
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+
+// src: PDB 1.10.155 (class, member and method names, layouts)
+
+struct BSTSmartPointerIntrusiveRefCount;
+
+// src: PDB 1.10.155 (the member at offset 0 and its intrusive copy, assignment and release forms)
+template <class T, class RefCountPolicy>
+class BSTSmartPointer
+{
+public:
+    BSTSmartPointer() : pPtr(0) {}
+    BSTSmartPointer(T* apPtr) : pPtr(apPtr)
+    {
+        if (pPtr)
+            pPtr->IncRefCount();
+    }
+    BSTSmartPointer(const BSTSmartPointer& arPtr)
+    {
+        T* pObject = arPtr.pPtr;
+        pPtr = pObject;
+        if (arPtr.pPtr)
+            pObject->IncRefCount();
+    }
+    ~BSTSmartPointer()
+    {
+        if (pPtr)
+            pPtr->DecRefCount();
+    }
+    BSTSmartPointer& operator=(const BSTSmartPointer& arPtr)
+    {
+        T* pOld = pPtr;
+        if (pOld != arPtr.pPtr)
+        {
+            if (arPtr.pPtr)
+                arPtr.pPtr->IncRefCount();
+            pPtr = arPtr.pPtr;
+            if (pOld)
+                pOld->DecRefCount();
+        }
+        return *this;
+    }
+    T* operator->() const { return pPtr; }
+    operator T*() const { return pPtr; }
+
+    T* pPtr;
+};
+
+// src: PDB 1.10.155 (the element, its constructor form and member layout)
+class BSPathingAvoidNode
+{
+public:
+    BSPathingAvoidNode(const NiPoint3& arPoint, float afRadius, float afCost, int aeType)
+    {
+        Point1 = arPoint;
+        fRadius = afRadius;
+        fCost = afCost;
+        eType = aeType;
+    }
+
+    NiPoint3 Point1;
+    NiPoint3 Point2;
+    float fRadius;
+    float fCost;
+    int eType;
+};
+
+// src: PDB 1.10.155 (members and the default constructor's values)
+class MovementAvoidancePriority
+{
+public:
+    MovementAvoidancePriority() : iPriority(0xFFFFFFFF), iTieBreaker(0) {}
+
+    unsigned int iPriority;
+    unsigned int iTieBreaker;
+};
+
+// src: PDB 1.10.155 (member layout)
+struct AvoidActorInfo
+{
+    NiPoint3 CurrentLocation;
+    NiPoint3 AvoidNodeLocation;
+    NiPoint3 MovementDirection;
+    MovementAvoidancePriority Priority;
+    unsigned int iActorID;
+    float fActorRadius;
+    float fTimeSinceLastCheck;
+    float fMovementSpeed;
+    bool bTriggerRepath;
+};
+
+// src: PDB 1.10.155 (the shared array base types and its accessors and Add form)
+template <class T, class Allocator>
+class BSTArray : protected Allocator, public BSTArrayBase
+{
+public:
+    unsigned int Add(const T& aItem)
+    {
+        unsigned int index = AddUninitialized(BSTArrayAllocatorFunctor<Allocator>(this), this->QAllocSize(), sizeof(T));
+        T* pSlot = &static_cast<T*>(this->QBuffer())[index];
+        if (pSlot)
+            new (pSlot) T(aItem);
+        return index;
+    }
+    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
+};
+
+// src: PDB 1.10.155 (the refcounted array form; its layout is unproven here)
+template <class T, class Allocator>
+class BSTArrayRefCounted : public BSTArray<T, Allocator>
+{
+public:
+    BSTArrayRefCounted() : uiRefCount(0) {}
+    void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
+    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
+    void DecRefCount();
+
+    long uiRefCount;
+};
+
+class IMovementParameters
+{
+public:
+    virtual ~IMovementParameters();
+    virtual float unknown008() const;
+    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
+    void DecRefCount()
+    {
+        if (_InterlockedDecrement(&uiRefCount) == 0)
+            delete this;
+    }
+
+private:
+    long uiRefCount;
+};
+
+class MovementActorAvoidanceParameters
+{
+public:
+    bool ShouldAvoidActor(unsigned int auiMyID, const MovementAvoidancePriority& arMyPriority, unsigned int auiActorID,
+                          const MovementAvoidancePriority& arActorPriority) const;
+};
+
 class BSPathingRequest
 {
 public:
     virtual ~BSPathingRequest();
+    MovementActorAvoidanceParameters& QActorAvoidanceParameters();
 
-    volatile long uiRefCount;   // 08
+private:
+    uint8_t unknown008[0x90];
+public:
+    BSTSmartPointer<BSTArrayRefCounted<BSPathingAvoidNode, BSTArrayHeapAllocator>, BSTSmartPointerIntrusiveRefCount> spAvoidNodeArray;
+private:
+    uint8_t unknown0A0[0x60];
+public:
+    BSTSmartPointer<IMovementParameters, BSTSmartPointerIntrusiveRefCount> spDefaultParameters;
 };
 
-// src: PC_PDB_2019 (BSTSmartPointer<BSPathingRequest,BSTSmartPointerIntrusiveRefCount>)
-class BSPathingRequestPtr
+class IMovementAvoidanceManager
 {
 public:
-    ~BSPathingRequestPtr()
-    {
-        BSPathingRequest* p = pObject;
-        if (p && _InterlockedDecrement(&p->uiRefCount) == 0)
-            delete p;
-    }
-
-    BSPathingRequest* pObject;
+    virtual ~IMovementAvoidanceManager();
+    virtual unsigned int unknown008(const NiPoint3& arPoint, float afRange, void* apData, unsigned int auiCount) const;
+    virtual void GetAvoidancePriority(unsigned int auiID, float afHeight, float afSpeed, MovementAvoidancePriority& arPriority) const;
 };
 
-// src: PC_PDB_2019 (IMovementControllerRegisterInterface)
+// src: PDB 1.10.155 (the virtual order; the movement-height and velocity-obstacle slots used here, and the speed conversion)
+class IMovementState
+{
+public:
+    virtual ~IMovementState();
+    virtual unsigned int DoGetNumericID() const;
+    virtual void DoGetPathingLocation(void* apLocation) const;
+    virtual void DoGetLocation(NiPoint3& arLocation) const;
+    virtual void DoGetEulerAngles(NiPoint3& arAngles) const;
+    virtual float DoGetMovementSpeed() const;
+    virtual float DoGetAnimationSpeed() const;
+    virtual float DoGetCurrentSpeed() const;
+    virtual void DoGetRotationSpeed(NiPoint3& arSpeed) const;
+    virtual void DoGetMovementRotation(NiPoint3& arRotation) const;
+    virtual void DoGetCurrentMaxSpeeds(void* apMaxSpeeds) const;
+    virtual float DoGetMovementRadius() const;
+    virtual float DoGetMovementWidth() const;
+    virtual float DoGetMovementLength() const;
+    virtual float DoGetMovementHeight() const;
+    virtual float DoGetMovementPitch() const;
+    virtual float DoGetLookingHeight() const;
+    virtual float DoGetPathingRadius() const;
+    virtual bool DoMakeDefaultMovementParameters(void* apParameters) const;
+    virtual const void* DoGetDefaultMovementParameters() const;
+    virtual float DoGetFlightAngleGain() const;
+    virtual unsigned int DoGetCharacterState() const;
+    virtual bool DoGetUseVelocityObstacles() const;
+
+    float GetMovementHeight() const { return DoGetMovementHeight(); }
+    bool GetUseVelocityObstacles() const { return DoGetUseVelocityObstacles(); }
+    float DenormalizeSpeed(float afSpeed) const;
+};
+
+class IMovementQueryPathingState
+{
+public:
+    virtual ~IMovementQueryPathingState();
+    virtual void unknown008();
+    virtual void unknown010();
+    virtual void unknown018();
+    virtual void unknown020();
+    virtual void unknown028();
+    virtual void unknown030();
+    virtual unsigned int unknown038() const;
+};
+
 class IMovementControllerRegisterInterface
 {
 public:
     virtual ~IMovementControllerRegisterInterface();
-    virtual void RegisterAgent0();
-    virtual void RegisterAgent1();
-    virtual void RegisterAgent2();
-    virtual void UnregisterAgent(const void* apKey);   // slot 4
+    virtual void unknown008();
+    virtual void unknown010();
+    virtual IMovementQueryPathingState* unknown018(const void* apID);
 };
 
-// src: PC_PDB_2019 (MovementAgent)
+extern const unsigned char IMovementQueryPathingState_TypeString[];
+extern IMovementAvoidanceManager* BSTSingletonExplicit_IMovementAvoidanceManager_QinstancePtr_pInstanceS;
+extern const float real_3f800000;
+extern const float real_40a00000;
+extern const float fAvoidNodeRadiusAddSC_uValue_str;
+extern const float fAvoidNodeCostSC_uValue_str;
+extern const NiPoint3 NiPoint3_INFINITY_POINT3;
+
+// src: PDB 1.10.155 (the movement-state member at offset 0x10; the rest is not used here)
 class MovementAgent
 {
 public:
     virtual ~MovementAgent();
 
-    void* pUnk08;
-    void* pUnk10;
+private:
+    uint8_t unknown008[0x8];
+public:
+    const IMovementState* pMovementState;
 };
 
-// src: RTTI (IMovementPlannerAgent)
-class __declspec(novtable) IMovementPlannerAgent
+class IMovementPlannerAgent
 {
 public:
-    virtual ~IMovementPlannerAgent() { IPipelineStageInterface_dtor(this); }
+    virtual ~IMovementPlannerAgent();
 };
 
-// src: RTTI (IMovementPathManagerAgent)
-class __declspec(novtable) IMovementPathManagerAgent
+class IMovementPathManagerAgent
 {
 public:
-    virtual ~IMovementPathManagerAgent() { IPipelineStageInterface_dtor(this); }
+    virtual ~IMovementPathManagerAgent();
+    virtual void unknown008();
+    virtual void unknown010();
+    virtual void unknown018();
+    virtual void AddRestrictionsForRepath(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>& aspRequest) = 0;
 };
 
-// src: RTTI (IMovementQueryActorAvoidance)
 class IMovementQueryActorAvoidance
 {
 public:
-    virtual ~IMovementQueryActorAvoidance() { IMovementInterface_dtor(this); }
+    virtual ~IMovementQueryActorAvoidance();
 };
 
-// src: PC_PDB_2019 (MovementAgentActorAvoider)
-class MovementAgentActorAvoider : public MovementAgent, public IMovementPlannerAgent, public IMovementPathManagerAgent,
+// src: PDB 1.10.155 (bases and members)
+class MovementAgentActorAvoider : public MovementAgent,
+                                  public IMovementPlannerAgent,
+                                  public IMovementPathManagerAgent,
                                   public IMovementQueryActorAvoidance
 {
 public:
-    virtual ~MovementAgentActorAvoider();
+    enum STATE
+    {
+        FULL_AVOIDANCE = 0,
+        ADD_AVOID_NODES_ONLY = 1
+    };
 
-    unsigned int MyID;                                          // 30
-    IMovementControllerRegisterInterface* pRegisterInterface;   // 38
-    BSPathingRequestPtr spRequest;                              // 40
-    AvoidActorInfoArray AvoidActorsA;                           // 48
-    int Priority;                                               // 60
-    int eState;                                                 // 68
+    virtual ~MovementAgentActorAvoider();
+    virtual void AddRestrictionsForRepath(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>& aspRequest);
+
+private:
+    void UpdateAvoidActors(float afDelta);
+
+    unsigned int MyID;
+    IMovementControllerRegisterInterface* pRegisterInterface;
+    BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> spRequest;
+    BSTArray<AvoidActorInfo, BSTArrayHeapAllocator> AvoidActorsA;
+    MovementAvoidancePriority Priority;
+    STATE eState;
 };
 
-// src: PC_PDB_2019 0x142543c00
-MovementAgentActorAvoider::~MovementAgentActorAvoider()
+// src: PC_PDB_2019 0x142544200
+void MovementAgentActorAvoider::AddRestrictionsForRepath(
+    const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>& aspRequest)
 {
-    if (pRegisterInterface) {
-        pRegisterInterface->UnregisterAgent(IMovementQueryActorAvoidance_TypeString);
-        pRegisterInterface = 0;
+    IMovementQueryPathingState* pPathingState = pRegisterInterface ? pRegisterInterface->unknown018(IMovementQueryPathingState_TypeString) : 0;
+    if (!pPathingState || pPathingState->unknown038() != 2)
+        UpdateAvoidActors(0.0f);
+
+    if (AvoidActorsA.size == 0)
+        return;
+
+    BSTArrayRefCounted<BSPathingAvoidNode, BSTArrayHeapAllocator>* pAvoidNodes = aspRequest->spAvoidNodeArray;
+    if (!pAvoidNodes)
+    {
+        pAvoidNodes = new BSTArrayRefCounted<BSPathingAvoidNode, BSTArrayHeapAllocator>;
+        aspRequest->spAvoidNodeArray = pAvoidNodes;
+    }
+
+    // Keep the default movement parameters alive while the request is updated.
+    MovementAvoidancePriority pathPriority;
+    BSTSmartPointer<IMovementParameters, BSTSmartPointerIntrusiveRefCount> spParameters(aspRequest->spDefaultParameters);
+    float fSpeed = spParameters ? spParameters->unknown008() : real_3f800000;
+    const IMovementState* pState = pMovementState;
+    IMovementAvoidanceManager* pManager = BSTSingletonExplicit_IMovementAvoidanceManager_QinstancePtr_pInstanceS;
+    float fHeight = pState->GetMovementHeight();
+    pManager->GetAvoidancePriority(MyID, fHeight, pState->DenormalizeSpeed(fSpeed), pathPriority);
+
+    for (unsigned int i = 0; i < AvoidActorsA.size; ++i)
+    {
+        AvoidActorInfo& rInfo = AvoidActorsA[i];
+        bool bAvoid = aspRequest->QActorAvoidanceParameters().ShouldAvoidActor(MyID, pathPriority, rInfo.iActorID, rInfo.Priority);
+        // Moving actors can be handled by velocity obstacles instead of fixed nodes.
+        bool bMoving = pMovementState->GetUseVelocityObstacles() && !(rInfo.fMovementSpeed < real_40a00000);
+        if (bAvoid && !bMoving)
+        {
+            pAvoidNodes->Add(BSPathingAvoidNode(rInfo.CurrentLocation, fAvoidNodeRadiusAddSC_uValue_str + rInfo.fActorRadius, fAvoidNodeCostSC_uValue_str, 2));
+            rInfo.AvoidNodeLocation = rInfo.CurrentLocation;
+        }
+        else
+        {
+            rInfo.AvoidNodeLocation = NiPoint3_INFINITY_POINT3;
+        }
+        rInfo.bTriggerRepath = false;
     }
 }
-}   // namespace ns_MovementAgentActorAvoider_dtor
+}   // namespace ns_MovementAgentActorAvoider_AddRestrictionsForRepath
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+
+// @f4 0x142544920
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_MovementAgentActorAvoider_GetSphereObstacles {
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    T& operator[](uint32_t i) { return ((T*)this->QBuffer())[i]; }
+    const T& operator[](uint32_t i) const { return ((const T*)this->QBuffer())[i]; }
+    uint32_t GetSize() const { return this->size; }
+};
+
+struct BSTObjectArenaScrapAlloc {
+    void* pScrapHeap;
+};
+
+template <class T, class Allocator, unsigned int N>
+class BSTObjectArena : public Allocator {
+public:
+    struct Page {
+        T aObjects[N];
+        Page* pNext;
+    };
+
+    // src: reasoned (the game's Add(const T&) returns an index; its body is inlined here)
+    unsigned int Add(const T& rObject)
+    {
+        void* pMem = Reserve();
+        if (pMem)
+            new (pMem) T(rObject);
+        return Size - 1;
+    }
+
+    void RemoveHeadPage(bool bFree)
+    {
+        Page* pNext = pHead->pNext;
+        if (pHead == pCurr) {
+            pCurrAddPos = 0;
+            pCurrHeadPos = 0;
+            ppTail = &pHead;
+            pCurr = 0;
+        } else {
+            pCurrHeadPos = (char*)pNext;
+        }
+        if (!bFree) {
+            pHead->pNext = pAvail;
+            pAvail = pHead;
+        }
+        pHead = pNext;
+    }
+
+    void ClearFront(bool bFree)
+    {
+        ((T*)pCurrHeadPos)->~T();
+        pCurrHeadPos += sizeof(T);
+        if (pCurrHeadPos >= (char*)&pHead->pNext)
+            RemoveHeadPage(bFree);
+        --Size;
+    }
+
+    void Clear(bool bFree)
+    {
+        while (Size)
+            ClearFront(bFree);
+        while (pHead)
+            RemoveHeadPage(bFree);
+        ppTail = &pHead;
+        pCurr = 0;
+        pCurrAddPos = 0;
+        pCurrHeadPos = 0;
+    }
+
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    Page* pAvail;
+    char* pCurrAddPos;
+    char* pCurrHeadPos;
+    unsigned int Size;
+
+private:
+    void* Reserve();
+};
+
+namespace VelocityObstacle {
+class ObstacleMovingSphere {
+public:
+    ObstacleMovingSphere();
+    ~ObstacleMovingSphere();
+    // src: reasoned (seven floats, copied member-wise; field names guessed)
+    NiPoint3 kApex;
+    NiPoint3 kAxis;
+    float fHalfAngle;
+};
+namespace Utilities {
+bool BuildVOForMovingSphere(float fRadius, const NiPoint3& rkPosition, float fOtherRadius, const NiPoint3& rkVelocity, ObstacleMovingSphere& rObstacle);
+}
+}
+
+
+class MovementAvoidancePriority {
+public:
+    uint32_t uiPriority;
+    uint32_t uiFlags;
+};
+
+class MovementActorAvoidanceParameters {
+public:
+    bool ShouldAvoidActor(unsigned int uiID, const MovementAvoidancePriority& rPriority, unsigned int uiOtherID, const MovementAvoidancePriority& rOtherPriority) const;
+};
+
+class BSPathingRequest {
+public:
+    MovementActorAvoidanceParameters& QActorAvoidanceParameters();
+};
+
+template <class T>
+class BSTSmartPointerIntrusiveRefCount {};
+
+template <class T, template <class> class RefCount>
+class BSTSmartPointer {
+public:
+    T* operator->() const { return pPtr; }
+    operator T*() const { return pPtr; }
+    T* pPtr;
+};
+
+struct AvoidActorInfo {
+    NiPoint3 kPosition;
+    uint32_t unk0c[3];
+    NiPoint3 kDirection;
+    MovementAvoidancePriority Priority;
+    unsigned int uiID;
+    float fRadius;
+    uint32_t unk34;
+    float fSpeed;
+    uint32_t unk3c;
+};
+
+class IMovementAgentState {
+public:
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual void v05();
+    virtual void v06();
+    virtual void v07();
+    virtual void v08();
+    virtual void v09();
+    virtual void v10();
+    virtual float GetRadius() const;
+};
+
+class IMovementControllerRegisterInterface;
+
+class MovementAgent {
+public:
+    virtual ~MovementAgent();
+    uint32_t uiRefCount;
+    IMovementAgentState* pMovementController;
+};
+
+class IMovementPlannerAgent {
+public:
+    virtual ~IMovementPlannerAgent();
+};
+
+class IMovementPathManagerAgent {
+public:
+    virtual ~IMovementPathManagerAgent();
+};
+
+class IMovementQueryActorAvoidance {
+public:
+    virtual ~IMovementQueryActorAvoidance();
+    virtual bool v1() const;
+    virtual bool GetSphereObstacles(BSTObjectArena<VelocityObstacle::ObstacleMovingSphere, BSTObjectArenaScrapAlloc, 32>& arMovingSphereObstacles) const = 0;
+};
+
+class MovementAgentActorAvoider : public MovementAgent, public IMovementPlannerAgent, public IMovementPathManagerAgent, public IMovementQueryActorAvoidance {
+public:
+    virtual bool GetSphereObstacles(BSTObjectArena<VelocityObstacle::ObstacleMovingSphere, BSTObjectArenaScrapAlloc, 32>& arMovingSphereObstacles) const;
+
+    unsigned int MyID;
+    IMovementControllerRegisterInterface* pRegisterInterface;
+    BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> spRequest;
+    BSTArray<AvoidActorInfo, BSTArrayHeapAllocator> AvoidActorsA;
+    MovementAvoidancePriority Priority;
+    uint32_t eState;
+};
+
+// src: PC_PDB_2019 0x142544920
+bool MovementAgentActorAvoider::GetSphereObstacles(BSTObjectArena<VelocityObstacle::ObstacleMovingSphere, BSTObjectArenaScrapAlloc, 32>& arMovingSphereObstacles) const
+{
+    arMovingSphereObstacles.Clear(false);
+    if (spRequest) {
+        float fRadius = pMovementController->GetRadius();
+        for (uint32_t i = 0; i < AvoidActorsA.GetSize(); ++i) {
+            if (spRequest->QActorAvoidanceParameters().ShouldAvoidActor(MyID, Priority, AvoidActorsA[i].uiID, AvoidActorsA[i].Priority)) {
+                VelocityObstacle::ObstacleMovingSphere robstacle;
+                if (VelocityObstacle::Utilities::BuildVOForMovingSphere(fRadius, AvoidActorsA[i].kPosition, AvoidActorsA[i].fRadius, AvoidActorsA[i].kDirection * AvoidActorsA[i].fSpeed, robstacle))
+                    arMovingSphereObstacles.Add(robstacle);
+            }
+        }
+    }
+    return arMovingSphereObstacles.Size != 0;
+}
+}   // namespace ns_MovementAgentActorAvoider_GetSphereObstacles
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
+
+// @f4 0x1425459a0
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BSTArray_CopyTo_AvoidActorInfo {
+#define BSTARRAY_SPECIAL_MEMBERS
+
+struct AvoidActorData
+{
+    AvoidActorData& operator=(const AvoidActorData& arRHS)
+    {
+        fValue0 = arRHS.fValue0;
+        fValue1 = arRHS.fValue1;
+        fValue2 = arRHS.fValue2;
+        fValue3 = arRHS.fValue3;
+        fValue4 = arRHS.fValue4;
+        fValue5 = arRHS.fValue5;
+        fValue6 = arRHS.fValue6;
+        fValue7 = arRHS.fValue7;
+        fValue8 = arRHS.fValue8;
+        fValue9 = arRHS.fValue9;
+        fValue10 = arRHS.fValue10;
+        fValue11 = arRHS.fValue11;
+        return *this;
+    }
+
+    float fValue0;
+    float fValue1;
+    float fValue2;
+    float fValue3;
+    float fValue4;
+    float fValue5;
+    float fValue6;
+    float fValue7;
+    float fValue8;
+    float fValue9;
+    float fValue10;
+    float fValue11;
+};
+
+// One actor that a mover is steering around.
+struct AvoidActorInfo
+{
+    uint32_t uiActorHandle;
+    float fRadius;
+    float fHeight;
+    AvoidActorData kData;
+    bool bValid;
+};
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    struct const_iterator {
+        const_iterator(const T* apCurrent) : pCurrent(apCurrent) {}
+        const T& operator*() const { return *pCurrent; }
+        const_iterator& operator++()
+        {
+            ++pCurrent;
+            return *this;
+        }
+        bool operator!=(const const_iterator& arOther) const { return pCurrent != arOther.pCurrent; }
+        const T* pCurrent;
+    };
+
+    const_iterator begin() const { return const_iterator(size == 0 ? 0 : static_cast<const T*>(Allocator::data)); }
+    const_iterator end() const { return const_iterator(size == 0 ? 0 : static_cast<const T*>(Allocator::data) + size); }
+    T& operator[](uint32_t auiIndex) { return static_cast<T*>(Allocator::data)[auiIndex]; }
+
+    uint32_t Add(const T& arItem)
+    {
+        const uint32_t uiCapacity = Allocator::capacity;
+        const uint32_t uiIndex = AddUninitialized(BSTArrayAllocatorFunctor<Allocator>(this), uiCapacity, sizeof(T));
+        if (uiIndex != 0xFFFFFFFF)
+            ConstructItems<const T&>(uiIndex, 1, arItem);
+        return uiIndex;
+    }
+
+    bool SetSize(uint32_t auiSize);
+
+    template <class T2, class Allocator2>
+    bool CopyTo(BSTArray<T2, Allocator2>& arDestArray) const;
+
+private:
+    template <class Arg>
+    void ConstructItems(uint32_t auiIndex, uint32_t auiCount, Arg aArg);
+};
+
+// src: PC_PDB_2019 0x1425459a0
+template <>
+template <>
+bool BSTArray<AvoidActorInfo, BSTArrayHeapAllocator>::CopyTo<AvoidActorInfo, BSScrapArrayAllocator>(BSTArray<AvoidActorInfo, BSScrapArrayAllocator>& arDestArray) const
+{
+    if (arDestArray.size >= size) {
+        uint32_t uiIndex = 0;
+        for (auto& rItem : *this)
+            arDestArray[uiIndex++] = rItem;
+        arDestArray.SetSize(size);
+        return true;
+    }
+
+    const uint32_t uiCapacity = arDestArray.capacity;
+    if (uiCapacity < size) {
+        if (!arDestArray.SetAllocSize(BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(&arDestArray), uiCapacity, size, sizeof(AvoidActorInfo)))
+            return false;
+    }
+
+    uint32_t uiIndex = 0;
+    const uint32_t uiDestSize = arDestArray.size;
+    for (auto& rItem : *this) {
+        if (uiIndex < uiDestSize)
+            arDestArray[uiIndex++] = rItem;
+        else
+            arDestArray.Add(rItem);
+    }
+    return true;
+}
+}   // namespace ns_BSTArray_CopyTo_AvoidActorInfo
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x142c036c0
 namespace ns_atexit_fAvoidNodeCostSC {

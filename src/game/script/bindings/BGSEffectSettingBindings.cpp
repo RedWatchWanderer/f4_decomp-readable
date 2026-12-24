@@ -1,28 +1,82 @@
 // Functions of game/script/bindings/BGSEffectSettingBindings in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include <utility>
+#include <intrin.h>
+#include <new>
+#include <windows.h>
+#include <cstdlib>
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <stdint.h>
+#include <utility>
 #include <string.h>
 #include "BSFixedString.h"
-#include <intrin.h>
 #include <memory>
 
+// @f4 0x1413bed90
+namespace ns_GameScript_BindEffectSettingTypeToScript {
+// src: STRING "MagicEffect" (the script object type name it passes); reasoned name. It forwards the type id 0x15 and
+// that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
+void GameScript_BindEffectSettingTypeToScript(void** owner)
+{
+    void* vm = *owner;
+    typedef void (*Fn)(void*, uint32_t, const char*);
+    (*reinterpret_cast<Fn**>(vm))[7](vm, 0x15, "MagicEffect");
+}
+}   // namespace ns_GameScript_BindEffectSettingTypeToScript
+
+// @f4 0x1413beee0
+namespace ns_BGSEffectSettingBindings_lambda_9b0357a6_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
+
+bool BGSEffectSettingBindings_lambda_9b0357a6_operator_call(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_BGSEffectSettingBindings_lambda_9b0357a6_operator_call
+
+// @f4 0x1413bef60
+namespace ns_BGSEffectSettingBindings_lambda_50c9617b_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
+
+bool BGSEffectSettingBindings_lambda_50c9617b_operator_call(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_BGSEffectSettingBindings_lambda_50c9617b_operator_call
+
+// @f4 0x1413beff0
+namespace ns_BGSEffectSettingBindings_lambda_30637fa6_operator_call {
+// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
+
+bool BGSEffectSettingBindings_lambda_30637fa6_operator_call(void*, void** handle)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    return true;
+}
+}   // namespace ns_BGSEffectSettingBindings_lambda_30637fa6_operator_call
+
 // @f4 0x1413bf010
-namespace ns_lambda_30637fa6_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSEffectSettingBindings_lambda_30637fa6_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_30637fa6_helper_func_cdecl(void* apArg)
+bool BGSEffectSettingBindings_lambda_30637fa6_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_30637fa6_helper_func_cdecl
+}   // namespace ns_BGSEffectSettingBindings_lambda_30637fa6_helper_func_cdecl
 
 // @f4 0x1413bf040
-namespace ns_lambda_f82799ea_operator_call {
+namespace ns_BGSEffectSettingBindings_lambda_f82799ea_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -30,26 +84,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_f82799ea_operator_call(void* context, ManagedObject* const& object)
+bool BGSEffectSettingBindings_lambda_f82799ea_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_f82799ea_operator_call
+}   // namespace ns_BGSEffectSettingBindings_lambda_f82799ea_operator_call
 
 // @f4 0x1413bf090
-namespace ns_lambda_f82799ea_helper_func_cdecl {
+namespace ns_BGSEffectSettingBindings_lambda_f82799ea_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -57,29 +111,29 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_f82799ea_helper_func_cdecl(ManagedObject* const& object)
+bool BGSEffectSettingBindings_lambda_f82799ea_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_f82799ea_helper_func_cdecl
+}   // namespace ns_BGSEffectSettingBindings_lambda_f82799ea_helper_func_cdecl
 
 // @f4 0x1413bf0f0
 namespace ns_BSScript_NativeFunction0_EffectSetting_bool_ctor {
 extern char BSScript_NativeFunction0_EffectSetting_bool_vftable;
-extern __declspec(thread) int etMemContextS_2;
-void BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(void* object, void* first, void* second, int third, int fourth);
+extern __declspec(thread) int etMemContextS;
+void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* object, void* first, void* second, int third, int fourth);
 
 struct TypeCode {
     struct Fields {
@@ -96,10 +150,10 @@ struct TypeCode {
 struct ScopedTag {
     int previous;
     ScopedTag(int tag) {
-        previous = etMemContextS_2;
-        etMemContextS_2 = tag;
+        previous = etMemContextS;
+        etMemContextS = tag;
     }
-    ~ScopedTag() { etMemContextS_2 = previous; }
+    ~ScopedTag() { etMemContextS = previous; }
 };
 
 struct Function {
@@ -112,7 +166,7 @@ struct Function {
 
 // Constructs a function object: base setup, vtable, callback and return type.
 Function* BSScript_NativeFunction0_EffectSetting_bool_ctor(Function* object, void* first, void* second, void* callback) {
-    BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(object, first, second, 0, 0);
+    BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(object, first, second, 0, 0);
     object->callback = callback;
     object->vtable = &BSScript_NativeFunction0_EffectSetting_bool_vftable;
     TypeCode code;
@@ -205,7 +259,7 @@ void* BSScript_NativeFunction0_EffectSetting_bool_scalar_deleting_dtor(void* apA
 }   // namespace ns_BSScript_NativeFunction0_EffectSetting_bool_scalar_deleting_dtor
 
 // @f4 0x1413bf240
-namespace ns_BSScript_NativeLatentFunction0_scalar_deleting_dtor_BGSEffectSettingBindings {
+namespace ns_BSScript_NativeLatentFunction0_scalar_deleting_dtor_EffectSetting {
 extern unsigned char MemoryManager_Instance_cbuffer[]; // MemoryManager cbuffer
 extern unsigned MemoryManager_Instance_uiinitFence;        // MemoryManager initFence
 
@@ -214,7 +268,7 @@ extern void MemoryManager_UpdateInitState(void *cbuffer, void *initFence);      
 extern void MemoryManager_Deallocate(void *cbuffer, void *ptr, bool zero);  // MemoryManager::Deallocate  // src: PDB 1.10.155
 
 // BSScript::NativeLatentFunction0<EffectSetting, BSFixedString const &>::`scalar deleting destructor'  // src: PDB 1.10.155
-void *BSScript_NativeLatentFunction0_scalar_deleting_dtor_BGSEffectSettingBindings(void *thisPtr, int shouldDeallocate)
+void *BSScript_NativeLatentFunction0_scalar_deleting_dtor_EffectSetting(void *thisPtr, int shouldDeallocate)
 {
     BSScript_NF_util_NativeFunctionBase_dtor(thisPtr);
 
@@ -227,10 +281,10 @@ void *BSScript_NativeLatentFunction0_scalar_deleting_dtor_BGSEffectSettingBindin
 
     return thisPtr;
 }
-}   // namespace ns_BSScript_NativeLatentFunction0_scalar_deleting_dtor_BGSEffectSettingBindings
+}   // namespace ns_BSScript_NativeLatentFunction0_scalar_deleting_dtor_EffectSetting
 
 // @f4 0x1413bf2a0
-namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSEffectSettingBindings {
+namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_EffectSetting_bool {
 // src: RTTI
 class Actor;
 
@@ -244,7 +298,7 @@ void BSScript_Variable_Cleanup(Variable* variable);
 struct IVirtualMachine;
 
 // The script variable as the unit's object lookup takes it; only passed on by reference here.
-struct Variable_14139e0e0;
+struct LocalVariable;
 
 namespace BSScript
 {
@@ -271,19 +325,19 @@ struct TypeInfo
 };
 
 // A script variable: a type word and a value word. Releases its contents when it goes out of scope.
-struct Variable_1413bf2a0
+struct VariableCopy
 {
 	enum { kRawTypeBool = 5 };
 
 	// Builds a boolean variable.
-	explicit Variable_1413bf2a0(int abValue)
+	explicit VariableCopy(int abValue)
 	{
 		uiValue = 0;
 		VarType = TypeInfo(kRawTypeBool);
 		SetBool(static_cast<uint8_t>(abValue));
 	}
 
-	~Variable_1413bf2a0() { BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(this)); }
+	~VariableCopy() { BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(this)); }
 
 	// Stores a boolean when the variable has the boolean type.
 	void SetBool(uint8_t abValue)
@@ -293,7 +347,7 @@ struct Variable_1413bf2a0
 	}
 
 	// Takes over the other variable's contents by exchanging them with its own.
-	Variable_1413bf2a0& operator=(Variable_1413bf2a0&& arOther)
+	VariableCopy& operator=(VariableCopy&& arOther)
 	{
 		std::swap(arOther.VarType, VarType);
 		std::swap(arOther.uiValue, uiValue);
@@ -307,24 +361,24 @@ struct Variable_1413bf2a0
 };
 
 // Resolves the script variable holding the bound object to the native object, or null.
-Actor* BSScript_TypeTraits_EffectSetting_ExtractFromVariable(const Variable_14139e0e0& arVariable, IVirtualMachine& arVM);
+Actor* BSScript_TypeTraits_EffectSetting_ExtractFromVariable(const LocalVariable& arVariable, IVirtualMachine& arVM);
 
 // The native call stub for a no-argument script function on an actor that returns a boolean.
 // Resolves the bound object, calls the native stub on it and stores the boolean result in arRetValue.
 // Returns false when the object cannot be resolved.
-bool BSScript_NativeFunction0_StubHandler_CallStub_BGSEffectSettingBindings(Variable_14139e0e0& arSelf, bool (*apStub)(IVirtualMachine*, unsigned int, Actor*),
-	BSScript::Internal::VirtualMachine* apVM, unsigned int auiStackID, Variable_1413bf2a0& arRetValue)
+bool BSScript_NativeFunction0_StubHandler_CallStub_EffectSetting_bool(LocalVariable& arSelf, bool (*apStub)(IVirtualMachine*, unsigned int, Actor*),
+	BSScript::Internal::VirtualMachine* apVM, unsigned int auiStackID, VariableCopy& arRetValue)
 {
 	Actor* pSelf = BSScript_TypeTraits_EffectSetting_ExtractFromVariable(arSelf, *reinterpret_cast<IVirtualMachine*>(apVM));
 	bool bSuccess = false;
 	if (pSelf) {
 		bSuccess = true;
-		Variable_1413bf2a0 kResult(apStub(reinterpret_cast<IVirtualMachine*>(apVM), auiStackID, pSelf));
+		VariableCopy kResult(apStub(reinterpret_cast<IVirtualMachine*>(apVM), auiStackID, pSelf));
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;
 }
-}   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSEffectSettingBindings
+}   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_EffectSetting_bool
 
 // @f4 0x1413bf360
 namespace ns_BSScript_NativeFunction0_EffectSetting_bool_HasStub {
@@ -403,7 +457,7 @@ public:
 }  // namespace BSScript
 
 uint32_t BSScript_Stack_GetPageForFrame(BSScript::Stack* stack, const BSScript::StackFrame* frame);
-bool BSScript_NativeFunction0_StubHandler_CallStub_BGSEffectSettingBindings(BSScript::Variable& baseValue, BSScript::NativeFunction0<EffectSetting, bool>::Callback callback,
+bool BSScript_NativeFunction0_StubHandler_CallStub_EffectSetting_bool(BSScript::Variable& baseValue, BSScript::NativeFunction0<EffectSetting, bool>::Callback callback,
                    BSScript::IVirtualMachine& vm, uint32_t stackID, BSScript::Variable& result);
 
 namespace BSScript {
@@ -414,7 +468,7 @@ bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& baseValue, IVirtual
                                                    Variable& result, const StackFrame& frame) const
 {
     BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    return BSScript_NativeFunction0_StubHandler_CallStub_BGSEffectSettingBindings(baseValue, callback, vm, stackID, result);
+    return BSScript_NativeFunction0_StubHandler_CallStub_EffectSetting_bool(baseValue, callback, vm, stackID, result);
 }
 
 template bool NativeFunction0<EffectSetting, bool>::MarshallAndDispatch(
@@ -424,26 +478,26 @@ template bool NativeFunction0<EffectSetting, bool>::MarshallAndDispatch(
 }   // namespace ns_BSScript_NativeFunction0_EffectSetting_bool_MarshallAndDispatch
 
 // @f4 0x142ad8ab0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSEffectSettingBindings {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEffectSettingBindings {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEffectSettingBindings();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEffectSettingBindings();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_BGSEffectSettingBindings()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEffectSettingBindings()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEffectSettingBindings);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEffectSettingBindings);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSEffectSettingBindings
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEffectSettingBindings
 
 // @f4 0x142ad8ac0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSEffectSettingBindings_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSEffectSettingBindings {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEffectSettingBindings_2();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSEffectSettingBindings();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_BGSEffectSettingBindings_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSEffectSettingBindings()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEffectSettingBindings_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSEffectSettingBindings);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSEffectSettingBindings_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSEffectSettingBindings
 
 // @f4 0x142ad8ad0
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSEffectSettingBindings {
@@ -463,7 +517,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSEffectSettingBindings()
 
 // @f4 0x142ad8b00
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSEffectSettingBindings {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSEffectSettingBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -471,7 +525,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSEffectSettingBindings();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSEffectSettingBindings()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSEffectSettingBindings, string_2);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSEffectSettingBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSEffectSettingBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSEffectSettingBindings
@@ -510,7 +564,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSEffectSettingBindings()
 
 // @f4 0x142ad8b90
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSEffectSettingBindings {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSEffectSettingBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -518,28 +572,28 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSEffectSettingBind
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSEffectSettingBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSEffectSettingBindings, string_2);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSEffectSettingBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSEffectSettingBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSEffectSettingBindings
 
 // @f4 0x142bf9520
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEffectSettingBindings {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEffectSettingBindings {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEffectSettingBindings()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEffectSettingBindings()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEffectSettingBindings
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEffectSettingBindings
 
 // @f4 0x142bf9530
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEffectSettingBindings_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSEffectSettingBindings {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEffectSettingBindings_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSEffectSettingBindings()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEffectSettingBindings_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSEffectSettingBindings
 
 // @f4 0x142bf9540
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSEffectSettingBindings {

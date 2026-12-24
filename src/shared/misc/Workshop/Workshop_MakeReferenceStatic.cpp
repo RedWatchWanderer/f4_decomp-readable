@@ -284,7 +284,7 @@ void SendObjectLoaded(unsigned, bool);
 namespace SoundUtils {
 void PlaceAcousticSpaceAtRef(TESObjectREFR &);
 }
-extern bhkCollisionFilter *BSTSingletonSDMBase_pinstanceS_53;
+extern bhkCollisionFilter *BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter;
 extern bool Workshop_bEditMode;
 extern TaskQueueInterface *TaskQueueInterface_pInstance;
 extern BGSKeyword *CanBePowered_pForm;
@@ -292,7 +292,7 @@ extern ActorValueInfo *CanBePoweredAV_pForm;
 extern TESForm *WorkshopAcousticSpaceAV_DO_pForm;
 extern RefHandle Workshop_hCurrentWorkshop;
 extern BGSLoadedReferenceCollection *pLoadedReferenceCollection;
-extern NavMeshObstacleManager *BSTSingletonSDMBase_pinstanceS_41;
+extern NavMeshObstacleManager *BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager;
 namespace Workshop {
 void MakeReferenceStatic(TESObjectREFR &arRef);
 }
@@ -311,7 +311,7 @@ void Workshop::MakeReferenceStatic(TESObjectREFR &arRef) {
       if (TESObjectCELL *cell = arRef.pParentCell) {
         if (bhkWorld *physics = cell->GetHavokWorld())
           physics->AddObjects(object, true, true,
-                              BSTSingletonSDMBase_pinstanceS_53->GetNewSystemGroup(), false, 0);
+                              BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter->GetNewSystemGroup(), false, 0);
         NiNode *parent = object->m_pkParent;
         NiNode *root = cell->Get3D();
         NiNode *target = root && 3 < root->m_kChildren.m_usSize
@@ -360,7 +360,7 @@ void Workshop::MakeReferenceStatic(TESObjectREFR &arRef) {
   pLoadedReferenceCollection->AddReference(&arRef);
   if (arRef.data.pObjectReference &&
       arRef.data.pObjectReference->cFormType == 0x20)
-    BSTSingletonSDMBase_pinstanceS_41->OnDoorClose(&arRef);
+    BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager->OnDoorClose(&arRef);
   ActorValueInfo *value = WorkshopAcousticSpaceAV_DO_pForm && WorkshopAcousticSpaceAV_DO_pForm->cFormType == 0x62
                               ? static_cast<ActorValueInfo *>(WorkshopAcousticSpaceAV_DO_pForm)
                               : 0;

@@ -13,7 +13,7 @@
 #include "TESForm.h"
 
 // @f4 0x140843ce0
-namespace ns_lambda_3917b636_operator_call_AimModelPlayerComponent {
+namespace ns_AimModelPlayerComponent_lambda_3917b636_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -27,24 +27,24 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS_4;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BSModelDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_NiNode(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_3917b636_operator_call_AimModelPlayerComponent(const RegistryKey* key, RegistryItem* const& item)
+bool AimModelPlayerComponent_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_AimModelPlayerComponent
+}   // namespace ns_AimModelPlayerComponent_lambda_3917b636_operator_call
 
 // @f4 0x140843d30
-namespace ns_lambda_4b841932_operator_call_AimModelPlayerComponent {
+namespace ns_AimModelPlayerComponent_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -56,24 +56,24 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b841932_operator_call_AimModelPlayerComponent(void* context, Entry** item)
+bool AimModelPlayerComponent_lambda_4b841932_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_AimModelPlayerComponent
+}   // namespace ns_AimModelPlayerComponent_lambda_4b841932_operator_call
 
 // @f4 0x140843d80
 namespace ns_AimModelPlayerComponent_ctor {
@@ -204,7 +204,7 @@ uint64_t BSTArrayBase_ctor(uint64_t);
 uint64_t BSTArrayBase_InitialReserve(uint64_t, uint64_t, uint32_t, uint32_t);
 
 extern unsigned char BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96_vftable[];
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
@@ -220,13 +220,13 @@ uint64_t AimModelPlayerComponent_ActorTargetCollector_ctor(uint64_t arg1)
     localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96_vftable);
     localState1.value2 = arg1;
     BSTArrayBase_InitialReserve(arg1 + 0x68, reinterpret_cast<uintptr_t>(&localState1), static_cast<uint32_t>(static_cast<uint64_t>(0x18) - 0x14), 0x18);
-    const float value6 = NiPoint3_ZERO_2;
+    const float value6 = NiPoint3_ZERO;
     *reinterpret_cast<float*>(arg1 + 0x70) = value6;
     const float value8 = NiPoint3_ZERO_y;
     *reinterpret_cast<float*>(arg1 + 0x74) = value8;
     const float value10 = NiPoint3_ZERO_z;
     *reinterpret_cast<float*>(arg1 + 0x78) = value10;
-    const float value12 = NiPoint3_ZERO_2;
+    const float value12 = NiPoint3_ZERO;
     *reinterpret_cast<float*>(arg1 + 0x80) = value12;
     const float value14 = NiPoint3_ZERO_y;
     *reinterpret_cast<float*>(arg1 + 0x84) = value14;
@@ -237,32 +237,32 @@ uint64_t AimModelPlayerComponent_ActorTargetCollector_ctor(uint64_t arg1)
 }   // namespace ns_AimModelPlayerComponent_ActorTargetCollector_ctor
 
 // @f4 0x140844ec0
-namespace ns_lambda_b984267f_operator_call {
+namespace ns_AimModelPlayerComponent_lambda_b984267f_operator_call {
 class VisitedItem;
 
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(VisitedItem* item);  // handles one item
 
 // src: reasoned name (one instance of a visitor template). Hands the item to its handler and asks for the next.
-uint32_t lambda_b984267f_operator_call(VisitedItem* const& item)
+uint32_t AimModelPlayerComponent_lambda_b984267f_operator_call(VisitedItem* const& item)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(item);
     return 1;
 }
-}   // namespace ns_lambda_b984267f_operator_call
+}   // namespace ns_AimModelPlayerComponent_lambda_b984267f_operator_call
 
 // @f4 0x140844ef0
-namespace ns_lambda_a700f3b2_operator_call {
+namespace ns_AimModelPlayerComponent_lambda_a700f3b2_operator_call {
 class VisitedItem;
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(VisitedItem* item);  // handles one item
 
 // src: reasoned name (one instance of a visitor template). Hands the item to its handler and asks for the next.
-uint32_t lambda_a700f3b2_operator_call(VisitedItem* const& item)
+uint32_t AimModelPlayerComponent_lambda_a700f3b2_operator_call(VisitedItem* const& item)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(item);
     return 1;
 }
-}   // namespace ns_lambda_a700f3b2_operator_call
+}   // namespace ns_AimModelPlayerComponent_lambda_a700f3b2_operator_call
 
 // @f4 0x140844f10
 namespace ns_GetPlayerAimPos {
@@ -291,7 +291,7 @@ struct Position
     __m128 value;
 };
 
-extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_6;
+extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern ZeroVector* pPlayer_2;
 
 bool TESCamera_GetCameraRoot(PlayerCamera*, CameraNode**) throw();
@@ -311,7 +311,7 @@ struct NodeRef
 void GetPlayerAimPos(Position* out, void* unused1)
 {
     NodeRef ref;
-    TESCamera_GetCameraRoot(BSTSingletonSDMBase_pinstanceS_6, &ref.node);
+    TESCamera_GetCameraRoot(BSTSingletonSDMBase_pinstanceS_PlayerCamera, &ref.node);
     CameraNode* node = ref.node;
     if (node)
     {
@@ -326,7 +326,7 @@ void GetPlayerAimPos(Position* out, void* unused1)
 }   // namespace ns_GetPlayerAimPos
 
 // @f4 0x140845060
-namespace ns_lambda_e5abba99_operator_call {
+namespace ns_AimModelPlayerComponent_lambda_e5abba99_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -340,24 +340,24 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS_2;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_e5abba99_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool AimModelPlayerComponent_lambda_e5abba99_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_e5abba99_operator_call
+}   // namespace ns_AimModelPlayerComponent_lambda_e5abba99_operator_call
 
 // @f4 0x1408450e0
-namespace ns_lambda_eb5dec8d_operator_call {
+namespace ns_AimModelPlayerComponent_lambda_eb5dec8d_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -371,50 +371,50 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_eb5dec8d_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool AimModelPlayerComponent_lambda_eb5dec8d_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_eb5dec8d_operator_call
+}   // namespace ns_AimModelPlayerComponent_lambda_eb5dec8d_operator_call
 
 // @f4 0x140845190
-namespace ns_lambda_391b65b3_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_AimModelPlayerComponent_lambda_391b65b3_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_391b65b3_operator_call(void*, void* entry)
+bool AimModelPlayerComponent_lambda_391b65b3_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_391b65b3_operator_call
+}   // namespace ns_AimModelPlayerComponent_lambda_391b65b3_operator_call
 
 // @f4 0x1408451b0
-namespace ns_lambda_391b65b3_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_AimModelPlayerComponent_lambda_391b65b3_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_391b65b3_helper_func_cdecl(void* const& item)
+bool AimModelPlayerComponent_lambda_391b65b3_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_391b65b3_helper_func_cdecl
+}   // namespace ns_AimModelPlayerComponent_lambda_391b65b3_helper_func_cdecl
 
 // @f4 0x140845200
-namespace ns_lambda_71fb27bf_operator_call {
+namespace ns_AimModelPlayerComponent_lambda_71fb27bf_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -422,26 +422,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_71fb27bf_operator_call(void* context, ManagedObject* const& object)
+bool AimModelPlayerComponent_lambda_71fb27bf_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_71fb27bf_operator_call
+}   // namespace ns_AimModelPlayerComponent_lambda_71fb27bf_operator_call
 
 // @f4 0x140845250
-namespace ns_lambda_71fb27bf_helper_func_cdecl {
+namespace ns_AimModelPlayerComponent_lambda_71fb27bf_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -449,26 +449,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_71fb27bf_helper_func_cdecl(ManagedObject* const& object)
+bool AimModelPlayerComponent_lambda_71fb27bf_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_71fb27bf_helper_func_cdecl
+}   // namespace ns_AimModelPlayerComponent_lambda_71fb27bf_helper_func_cdecl
 
 // @f4 0x140845310
-namespace ns_lambda_2791e64a_operator_call {
+namespace ns_AimModelPlayerComponent_lambda_2791e64a_operator_call {
 // The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
 struct Form {
     char unknown000[0x1a];
@@ -486,31 +486,31 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int lambda_2791e64a_operator_call(TypeMatcher* matcher, Form** slot)
+int AimModelPlayerComponent_lambda_2791e64a_operator_call(TypeMatcher* matcher, Form** slot)
 {
     if ((*slot)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
     return 1;
 }
-}   // namespace ns_lambda_2791e64a_operator_call
+}   // namespace ns_AimModelPlayerComponent_lambda_2791e64a_operator_call
 
 // @f4 0x140845350
-namespace ns_lambda_d550d0e2_operator_call {
+namespace ns_AimModelPlayerComponent_lambda_d550d0e2_operator_call {
 class VisitedItem;
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(VisitedItem* item);  // handles one item
 
 // src: reasoned name (one instance of a visitor template). Hands the item its holder points at to the handler and
 // asks for the next.
-uint32_t lambda_d550d0e2_operator_call(VisitedItem* const* const& holder)
+uint32_t AimModelPlayerComponent_lambda_d550d0e2_operator_call(VisitedItem* const* const& holder)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*holder);
     return 1;
 }
-}   // namespace ns_lambda_d550d0e2_operator_call
+}   // namespace ns_AimModelPlayerComponent_lambda_d550d0e2_operator_call
 
 // @f4 0x140845390
-namespace ns_lambda_b2197b2a_operator_call {
+namespace ns_AimModelPlayerComponent_lambda_b2197b2a_operator_call {
 // Appends one equipped weapon to a BSTArray<EquippedWeapon, BSScrapArrayAllocator>.
 extern void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* pArray, const void* pWeapon);
 
@@ -550,14 +550,14 @@ struct WeaponFilterCapture {
 };
 
 // EquippedItem::FilterWeaponsByType::__l::operator()  // src: reasoned
-int lambda_b2197b2a_operator_call(const WeaponFilterCapture* apCapture, const EquippedWeapon* apWeapon)
+int AimModelPlayerComponent_lambda_b2197b2a_operator_call(const WeaponFilterCapture* apCapture, const EquippedWeapon* apWeapon)
 {
     if (apWeapon->pObject->cFormType == apCapture->pFormType->cFormType) {
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apCapture->pInstance->pHolder->pWeapons, apWeapon);
     }
     return 1;
 }
-}   // namespace ns_lambda_b2197b2a_operator_call
+}   // namespace ns_AimModelPlayerComponent_lambda_b2197b2a_operator_call
 
 // @f4 0x140845430
 namespace ns_FindFirstGreaterEqualSorted_AimModelPlayerComponent {
@@ -646,7 +646,7 @@ unsigned int FindFirstGreaterEqualSorted<
 }   // namespace ns_FindFirstGreaterEqualSorted_AimModelPlayerComponent
 
 // @f4 0x1408454e0
-namespace ns_FindFirstGreaterEqualSorted_AimModelPlayerComponent_2 {
+namespace ns_FindFirstGreaterEqualSorted_AimModelPlayerComponent_ActorTarget_int_BSTSmallArrayHeapAllocator_96_bool {
 template <unsigned int N>
 class BSTSmallArrayHeapAllocator {
 public:
@@ -729,10 +729,10 @@ typedef int ActorTargetCompare(const ActorTarget&, const ActorTarget&);
 template unsigned int FindFirstGreaterEqualSorted<ActorTarget, ActorTargetCompare, BSTSmallArrayHeapAllocator<96>,
     ActorTarget>(const BSTArray<ActorTarget, BSTSmallArrayHeapAllocator<96> >&, const ActorTarget&,
     ActorTargetCompare&, bool&);
-}   // namespace ns_FindFirstGreaterEqualSorted_AimModelPlayerComponent_2
+}   // namespace ns_FindFirstGreaterEqualSorted_AimModelPlayerComponent_ActorTarget_int_BSTSmallArrayHeapAllocator_96_bool
 
 // @f4 0x140845590
-namespace ns_ProcessLists_ForHighProcessArray_AimModelPlayerComponent_ActorTargetCollector {
+namespace ns_ProcessLists_ForHighProcessArray_AimModelPlayerComponent {
 struct Object
 {
     uint8_t unknown000[0x40];
@@ -743,13 +743,13 @@ struct Object
 
 bool AimModelPlayerComponent_ActorTargetCollector_operator_call(void* destination, uint32_t* element, uint32_t* items);
 
-void ProcessLists_ForHighProcessArray_AimModelPlayerComponent_ActorTargetCollector(Object* object, void* destination)
+void ProcessLists_ForHighProcessArray_AimModelPlayerComponent(Object* object, void* destination)
 {
     bool keepGoing = true;
     for (uint32_t index = 0; index < object->count && keepGoing; ++index)
         keepGoing = AimModelPlayerComponent_ActorTargetCollector_operator_call(destination, &object->items[index], object->items);
 }
-}   // namespace ns_ProcessLists_ForHighProcessArray_AimModelPlayerComponent_ActorTargetCollector
+}   // namespace ns_ProcessLists_ForHighProcessArray_AimModelPlayerComponent
 
 // @f4 0x1408455e0
 namespace ns_SortedInsert_AimModelPlayerComponent {
@@ -758,13 +758,13 @@ struct ArrayEntry;
 typedef int (*EntryCompare)(const ArrayEntry& left, const ArrayEntry& right);
 
 extern int32_t FindFirstGreaterEqualSorted_AimModelPlayerComponent(const SortedArray* entries, const ArrayEntry& entry, EntryCompare compare);
-extern void BSTArray_Insert_u_int_AimModelPlayerComponent_ActorTarget(SortedArray* entries, uint32_t index, const ArrayEntry& entry);
+extern void BSTArray_Insert_AimModelPlayerComponent(SortedArray* entries, uint32_t index, const ArrayEntry& entry);
 
 int32_t SortedInsert_AimModelPlayerComponent(SortedArray* entries, const ArrayEntry& entry, EntryCompare compare)
 {
     const int32_t index = FindFirstGreaterEqualSorted_AimModelPlayerComponent(entries, entry, compare);
     if (index != -1)
-        BSTArray_Insert_u_int_AimModelPlayerComponent_ActorTarget(entries, index, entry);
+        BSTArray_Insert_AimModelPlayerComponent(entries, index, entry);
     return index;
 }
 }   // namespace ns_SortedInsert_AimModelPlayerComponent
@@ -946,7 +946,7 @@ void AimModelPlayerComponent_dtor(ReferenceKeeperE0* object)
 }   // namespace ns_AimModelPlayerComponent_dtor
 
 // @f4 0x140845940
-namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_AimModelPlayerComponent {
+namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_96 {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -960,7 +960,7 @@ struct PolymorphicObject {
 };
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
-void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_AimModelPlayerComponent(PolymorphicObject* object, uint32_t flags)
+void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_96(PolymorphicObject* object, uint32_t flags)
 {
     object->vtable = &BSTArrayBase_IAllocatorFunctor_vftable;
 
@@ -976,7 +976,7 @@ void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_AimModelPlayerComponent(Poly
 
     return object;
 }
-}   // namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_AimModelPlayerComponent
+}   // namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_96
 
 // @f4 0x140845990
 namespace ns_AimModelPlayerComponent_ActorTarget_scalar_deleting_dtor {
@@ -1267,7 +1267,7 @@ void BSTArray_InitialReserve_AimModelPlayerComponent(SmallArrayParts60* array, u
 }   // namespace ns_BSTArray_InitialReserve_AimModelPlayerComponent
 
 // @f4 0x140845c50
-namespace ns_BSTArray_Insert_u_int_AimModelPlayerComponent_ActorTarget {
+namespace ns_BSTArray_Insert_AimModelPlayerComponent {
 // The block of a BSTSmallArray: up to N bytes stored inline, else on the heap.  src: RTTI (class key)
 template <uint32_t N>
 class BSTSmallArrayHeapAllocator
@@ -1316,12 +1316,12 @@ struct ElementArray : public BSTSmallArrayHeapAllocator<0x60>
 {
     BSTArrayBase base;          // 0x68
 
-    bool BSTArray_Insert_u_int_AimModelPlayerComponent_ActorTarget(uint32_t index, const Element* element);
+    bool BSTArray_Insert_AimModelPlayerComponent(uint32_t index, const Element* element);
 };
 
 bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor* functor, void* data, uint32_t capacity, uint32_t index, uint32_t itemSize);
 
-bool ElementArray::BSTArray_Insert_u_int_AimModelPlayerComponent_ActorTarget(uint32_t index, const Element* element)
+bool ElementArray::BSTArray_Insert_AimModelPlayerComponent(uint32_t index, const Element* element)
 {
     uint32_t capacity = GetCapacity();
     void* data = GetData();
@@ -1335,7 +1335,7 @@ bool ElementArray::BSTArray_Insert_u_int_AimModelPlayerComponent_ActorTarget(uin
     }
     return ok;
 }
-}   // namespace ns_BSTArray_Insert_u_int_AimModelPlayerComponent_ActorTarget
+}   // namespace ns_BSTArray_Insert_AimModelPlayerComponent
 
 // @f4 0x140845d30
 namespace ns_BSTArray_InsertUninitialized_AimModelPlayerComponent {
@@ -1478,76 +1478,76 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_A
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_AimModelPlayerComponent
 
 // @f4 0x142a70b10
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AimModelPlayerComponent {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_AimModelPlayerComponent();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AimModelPlayerComponent {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AimModelPlayerComponent();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_AimModelPlayerComponent()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AimModelPlayerComponent()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_AimModelPlayerComponent);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AimModelPlayerComponent);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AimModelPlayerComponent
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AimModelPlayerComponent
 
 // @f4 0x142a70b20
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AimModelPlayerComponent_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_AimModelPlayerComponent_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_AimModelPlayerComponent {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_AimModelPlayerComponent();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_AimModelPlayerComponent_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_AimModelPlayerComponent()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_AimModelPlayerComponent_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_AimModelPlayerComponent);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AimModelPlayerComponent_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_AimModelPlayerComponent
 
 // @f4 0x142a70b30
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AimModelPlayerComponent_3 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_AimModelPlayerComponent_3();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AimModelPlayerComponent {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AimModelPlayerComponent();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_AimModelPlayerComponent_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AimModelPlayerComponent()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_AimModelPlayerComponent_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AimModelPlayerComponent);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AimModelPlayerComponent_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AimModelPlayerComponent
 
 // @f4 0x142a70b40
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AimModelPlayerComponent_4 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_AimModelPlayerComponent_4();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_AimModelPlayerComponent {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_AimModelPlayerComponent();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_AimModelPlayerComponent_4()
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_AimModelPlayerComponent()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_AimModelPlayerComponent_4);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_AimModelPlayerComponent);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AimModelPlayerComponent_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_AimModelPlayerComponent
 
 // @f4 0x142a70b50
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AimModelPlayerComponent_5 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_AimModelPlayerComponent_5();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_AimModelPlayerComponent {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_AimModelPlayerComponent();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_AimModelPlayerComponent_5()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_AimModelPlayerComponent()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_AimModelPlayerComponent_5);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_AimModelPlayerComponent);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AimModelPlayerComponent_5
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_AimModelPlayerComponent
 
 // @f4 0x142a70b60
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AimModelPlayerComponent_6 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_AimModelPlayerComponent_6();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AimModelPlayerComponent {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AimModelPlayerComponent();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_AimModelPlayerComponent_6()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AimModelPlayerComponent()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_AimModelPlayerComponent_6);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AimModelPlayerComponent);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AimModelPlayerComponent_6
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AimModelPlayerComponent
 
 // @f4 0x142a70b70
 namespace ns_init_DEG_15_AimModelPlayerComponent {
@@ -1575,11 +1575,11 @@ void init_DEG_1_AimModelPlayerComponent()
 // @f4 0x142a70bb0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AimModelPlayerComponent {
 extern unsigned char EmptyIdentifierSC_AimModelPlayerComponent[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_AimModelPlayerComponent()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_AimModelPlayerComponent, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_AimModelPlayerComponent, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AimModelPlayerComponent
 
@@ -1682,12 +1682,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -1699,55 +1699,55 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AimModelPlayerComponent
 
 // @f4 0x142bc4b70
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AimModelPlayerComponent {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AimModelPlayerComponent {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_AimModelPlayerComponent()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AimModelPlayerComponent()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AimModelPlayerComponent
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AimModelPlayerComponent
 
 // @f4 0x142bc4b80
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AimModelPlayerComponent_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_AimModelPlayerComponent {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_AimModelPlayerComponent_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_AimModelPlayerComponent()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AimModelPlayerComponent_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_AimModelPlayerComponent
 
 // @f4 0x142bc4b90
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AimModelPlayerComponent_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AimModelPlayerComponent {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_AimModelPlayerComponent_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AimModelPlayerComponent()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AimModelPlayerComponent_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AimModelPlayerComponent
 
 // @f4 0x142bc4ba0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AimModelPlayerComponent_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_AimModelPlayerComponent {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_AimModelPlayerComponent_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_AimModelPlayerComponent()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AimModelPlayerComponent_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_AimModelPlayerComponent
 
 // @f4 0x142bc4bb0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AimModelPlayerComponent_5 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_AimModelPlayerComponent {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_AimModelPlayerComponent_5()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_AimModelPlayerComponent()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AimModelPlayerComponent_5
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_AimModelPlayerComponent
 
 // @f4 0x142bc4bc0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AimModelPlayerComponent_6 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AimModelPlayerComponent {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_AimModelPlayerComponent_6()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AimModelPlayerComponent()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AimModelPlayerComponent_6
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AimModelPlayerComponent

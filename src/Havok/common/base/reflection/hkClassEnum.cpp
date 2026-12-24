@@ -218,7 +218,7 @@ uint32_t hkClassEnum_getSignature(void* data)
 // @f4 0x1417c5490
 namespace ns_hkClassEnum_writeSignature {
 extern uint64_t hkString_strLen(uint64_t);
-extern void hkOArchive_ctor_hkStreamWriter_hkBool(uint64_t, uint64_t, uint64_t);
+extern void hkOArchive_ctor_hkStreamWriter(uint64_t, uint64_t, uint64_t);
 extern void hkOArchive_dtor(uint64_t);
 extern void hkOArchive_write32(uint64_t, uint32_t);
 extern void hkOArchive_writeRaw(uint64_t, uint64_t, uint32_t);
@@ -233,7 +233,7 @@ void hkClassEnum_writeSignature(uint64_t *argument1,uint64_t argument2)
   int64_t value6;
   uint8_t buffer38 [32];
 
-  hkOArchive_ctor_hkStreamWriter_hkBool((uint64_t)(buffer38), (uint64_t)(argument2), (uint64_t)(0));
+  hkOArchive_ctor_hkStreamWriter((uint64_t)(buffer38), (uint64_t)(argument2), (uint64_t)(0));
   value2 = *argument1;
   value4 = (uint32_t)hkString_strLen((uint64_t)(value2));
   hkOArchive_writeRaw((uint64_t)(buffer38), (uint64_t)(value2), (uint32_t)(value4));

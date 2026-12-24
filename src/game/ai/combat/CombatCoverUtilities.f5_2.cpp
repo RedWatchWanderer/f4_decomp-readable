@@ -10,7 +10,7 @@
 // @f4 0x14100e430
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_CombatCoverUtilities_CheckCoverEdge_CombatNavmeshCoverEdge_CombatCoverSearch {
+namespace ns_CombatCoverUtilities_CheckCoverEdge_CombatNavmeshCoverEdge {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 class BSNavmesh;
@@ -214,14 +214,14 @@ bool CombatCoverUtilities::CheckCoverEdge(
   }
   return result == FoundCover;
 }
-}   // namespace ns_CombatCoverUtilities_CheckCoverEdge_CombatNavmeshCoverEdge_CombatCoverSearch
+}   // namespace ns_CombatCoverUtilities_CheckCoverEdge_CombatNavmeshCoverEdge
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x14100e8e0
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_CombatCoverUtilities_FindConnectedCoverLocations_CombatCoverUtilities_2 {
+namespace ns_CombatCoverUtilities_FindConnectedCoverLocations_CombatNavmeshCoverEdge {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 class BSNavmesh;
@@ -364,7 +364,7 @@ extern void BSTSmallArrayHeapAllocatorCore_Deallocate(BSTSmallArrayHeapAllocator
 // The array base follows each embedded buffer. Its constructor runs after the
 // capacity bits are set.
 extern void BSTArrayBase_ctor(BSTArrayBase *), BSTArrayBase_dtor(BSTArrayBase *);
-extern CombatCoverMap *BSTSingletonSDMBase_pinstanceS_301;
+extern CombatCoverMap *BSTSingletonSDMBase_pinstanceS_CombatCoverMap;
 extern unsigned uioffset_CombatCoverUtilities_3, S29_CombatCoverUtilities, uioffset_CombatCoverUtilities, S27_CombatCoverUtilities;
 extern const void *BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_256_vftable[], *BSTArrayBase_IAllocatorFunctor_vftable[];
 
@@ -496,7 +496,7 @@ unsigned CombatCoverUtilities::FindConnectedCoverLocations(
         height = height < candidate ? height : candidate;
       }
       CombatCoverSegment validSegment;
-      CombatCoverMap_FindUnreservedSegment(BSTSingletonSDMBase_pinstanceS_301, coverEdge,
+      CombatCoverMap_FindUnreservedSegment(BSTSingletonSDMBase_pinstanceS_CombatCoverMap, coverEdge,
                     apCoverSearch->fCurrentCoverOffset, validSegment);
       if (height < aucMinHeight)
         CombatCoverUtilities_ClipCoverSegment(coverEdge, apCoverSearch->fCurrentCoverOffset,
@@ -522,7 +522,7 @@ unsigned CombatCoverUtilities::FindConnectedCoverLocations(
         CombatCoverSegment bounds = {0, segment.fStart, segment.fEnd};
         if (CombatCoverSegment_CheckOverlap(&validSegment, bounds)) {
           BSTSmallArray<float, 32> offsetArray;
-          CombatCoverMap_FindCoverReservations(BSTSingletonSDMBase_pinstanceS_301, coverEdge, segment, apCoverSearch,
+          CombatCoverMap_FindCoverReservations(BSTSingletonSDMBase_pinstanceS_CombatCoverMap, coverEdge, segment, apCoverSearch,
                         offsetArray);
           for (float offset : offsetArray) {
             CoverOffset fcoverOffset = {offset};
@@ -549,6 +549,6 @@ unsigned CombatCoverUtilities::FindConnectedCoverLocations(
   }
   return result;
 }
-}   // namespace ns_CombatCoverUtilities_FindConnectedCoverLocations_CombatCoverUtilities_2
+}   // namespace ns_CombatCoverUtilities_FindConnectedCoverLocations_CombatNavmeshCoverEdge
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

@@ -17,14 +17,14 @@ struct GridAdjacencyMapNode {
 struct Slot : GridAdjacencyMapNode {
   Slot *next;
 };
-extern const unsigned char BSTScatterTableKernel_deadbeef_47;
+extern const unsigned char BSTScatterTableKernel_deadbeef_BSTSet;
 struct GridTable {
   void *policy;
   unsigned flags, capacity, freeCount, freeIndex;
   const void *sentinel;
   void *allocator;
   Slot *slots;
-  GridTable() : capacity(0), freeCount(0), freeIndex(0), sentinel(&BSTScatterTableKernel_deadbeef_47), slots(0) {}
+  GridTable() : capacity(0), freeCount(0), freeIndex(0), sentinel(&BSTScatterTableKernel_deadbeef_BSTSet), slots(0) {}
 };
 struct GridSaveLoadData;
 class PowerGrid {
@@ -93,7 +93,7 @@ struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 extern void *BSTObjectArenaScrapAlloc_Allocate(BSTObjectArenaScrapAlloc const *self, unsigned int auiSize);
 extern class TESForm *TESForm_GetFormByNumericID(unsigned int aiSearchID);
 // Both key and value refer to the same reference in the set.
-extern bool BSTBTreePolicy_SetAtImpl_TESObjectREFR_TESObjectREFR(RefSet *self, class TESObjectREFR *const &arKey,
+extern bool BSTBTreePolicy_SetAtImpl_TESObjectREFR_BSTScrapSet(RefSet *self, class TESObjectREFR *const &arKey,
                           class TESObjectREFR *const &arValue);
 struct Node {
   TESObjectREFR *keys[6];
@@ -102,7 +102,7 @@ struct Node {
 };
 
 // The two trees call the same policy destructor on their headers.
-extern void BSTBTreePolicy_dtor_HeightFieldCaster(RefSet *);
+extern void BSTBTreePolicy_dtor_TESObjectREFR_BSTScrapSet(RefSet *);
 struct RefSet : BSTObjectArenaScrapAlloc {
   unsigned uiActiveEntry, uiAllocatedSize;
   Node *root, *freeNodes;
@@ -116,17 +116,17 @@ struct RefSet : BSTObjectArenaScrapAlloc {
     node->children[0] = 0;
     root = node;
   }
-  ~RefSet() { BSTBTreePolicy_dtor_HeightFieldCaster(this); }
+  ~RefSet() { BSTBTreePolicy_dtor_TESObjectREFR_BSTScrapSet(this); }
 };
 // The second argument points to the powered set header.
 extern bool PowerUtils_PowerGrid_GatherPowered(PowerGrid *, RefSet &, TESObjectREFR const *, bool);
-extern void BSTBTreePolicy_IterateNode_Workshop_8(Node *, PowerUtils::PowerGrid **const &);
+extern void BSTBTreePolicy_IterateNode_lambda_e509066e(Node *, PowerUtils::PowerGrid **const &);
 struct Difference {
   RefSet *set;
   TESObjectREFR **changed;
 };
-extern void BSTBTreePolicy_IterateNode_Workshop_6(Node *, Difference *const &);
-extern void BSTBTreePolicy_IterateNode_Workshop_3(Node *, Difference *const &);
+extern void BSTBTreePolicy_IterateNode_lambda_da5f5823(Node *, Difference *const &);
+extern void BSTBTreePolicy_IterateNode_lambda_7d192be0(Node *, Difference *const &);
 struct Callback;
 struct CallbackTable {
   void *base[2];
@@ -135,8 +135,8 @@ struct CallbackTable {
   void (*destroy)(Callback *, bool);
 };
 // The adjacency visitor stores its callable in the local buffer.
-extern CallbackTable std_Func_impl_vftable_5;
-extern CallbackTable std_Func_impl_vftable_6;
+extern CallbackTable std_Func_impl_vftable_lambda_e0e04721;
+extern CallbackTable std_Func_impl_vftable_lambda_8ecb0e8b;
 struct Callback {
   CallbackTable *table;
   PowerGrid *grid;
@@ -203,7 +203,7 @@ static __forceinline void RecordPowered(PowerGrid *grid, RefSet &powered) {
   for (unsigned id : grid->CurrentlyPoweredA) {
     TESObjectREFR *ref = static_cast<TESObjectREFR *>(TESForm_GetFormByNumericID(id));
     if (ref)
-      BSTBTreePolicy_SetAtImpl_TESObjectREFR_TESObjectREFR(&powered, ref, ref);
+      BSTBTreePolicy_SetAtImpl_TESObjectREFR_BSTScrapSet(&powered, ref, ref);
   }
 }
 
@@ -253,7 +253,7 @@ void Workshop::ExtraData::AddConnection(TESObjectREFR &arRefr0, TESObjectREFR &a
   *capacity = *load = 0.0f;
   {
     Callback callback;
-    callback.table = &std_Func_impl_vftable_6;
+    callback.table = &std_Func_impl_vftable_lambda_8ecb0e8b;
     callback.grid = grid;
     callback.active = &callback;
     ForEachNode(grid, callback);
@@ -261,7 +261,7 @@ void Workshop::ExtraData::AddConnection(TESObjectREFR &arRefr0, TESObjectREFR &a
   RefSet poweredSetAfter;
   {
     Callback callback;
-    callback.table = &std_Func_impl_vftable_5;
+    callback.table = &std_Func_impl_vftable_lambda_e0e04721;
     callback.active = &callback;
     ForEachNode(grid, callback);
   }
@@ -271,7 +271,7 @@ void Workshop::ExtraData::AddConnection(TESObjectREFR &arRefr0, TESObjectREFR &a
     PowerGrid *visited = grid;
     PowerGrid **visitor = &visited;
     if (poweredSetAfter.root)
-      BSTBTreePolicy_IterateNode_Workshop_8(poweredSetAfter.root, visitor);
+      BSTBTreePolicy_IterateNode_lambda_e509066e(poweredSetAfter.root, visitor);
   }
   {
     TESObjectREFR *changed = 0;
@@ -279,13 +279,13 @@ void Workshop::ExtraData::AddConnection(TESObjectREFR &arRefr0, TESObjectREFR &a
       Difference compare = {&poweredSetAfter, &changed};
       Difference *visitor = &compare;
       if (poweredSetBefore.root)
-        BSTBTreePolicy_IterateNode_Workshop_6(poweredSetBefore.root, visitor);
+        BSTBTreePolicy_IterateNode_lambda_da5f5823(poweredSetBefore.root, visitor);
     }
     {
       Difference compare = {&poweredSetBefore, &changed};
       Difference *visitor = &compare;
       if (poweredSetAfter.root)
-        BSTBTreePolicy_IterateNode_Workshop_3(poweredSetAfter.root, visitor);
+        BSTBTreePolicy_IterateNode_lambda_7d192be0(poweredSetAfter.root, visitor);
     }
   }
 }

@@ -234,7 +234,7 @@ static inline void Scale3(NiPoint4& axis, float scale) {
 
 // The inverse takes the matrix as its first argument and writes through the second.
 // @f4-second-body 0x140244840
-bool NiMatrix3_Inverse_NiMatrix3(const NiMatrix3* self, NiMatrix3& inv) {
+bool NiMatrix3_Inverse_Workshop(const NiMatrix3* self, NiMatrix3& inv) {
     inv.m_pEntry[0].v.x = self->m_pEntry[1].v.y * self->m_pEntry[2].v.z - self->m_pEntry[1].v.z * self->m_pEntry[2].v.y;
     inv.m_pEntry[0].v.y = self->m_pEntry[0].v.z * self->m_pEntry[2].v.y - self->m_pEntry[0].v.y * self->m_pEntry[2].v.z;
     inv.m_pEntry[0].v.z = self->m_pEntry[0].v.y * self->m_pEntry[1].v.z - self->m_pEntry[0].v.z * self->m_pEntry[1].v.y;
@@ -297,7 +297,7 @@ void AttachRef3DToParent3D(TESObjectREFR& arParent, NiNode* apAttachNode,
     }
     NiMatrix3 rot, rotparentinv;
     rot.FromEulerAnglesXYZ(angle.x, angle.y, angle.z);
-    NiMatrix3_Inverse_NiMatrix3(&initialtransform.m_Rotate, rotparentinv);
+    NiMatrix3_Inverse_Workshop(&initialtransform.m_Rotate, rotparentinv);
     rot = MultiplyRotation(rotparentinv, rot);
     apChild3D->m_kLocal.m_Rotate = rot;
     float inverseScale = 1.0f / initialtransform.m_fScale;

@@ -57,7 +57,7 @@ class ImageSpaceEffectWaterDisplacement : public ImageSpaceEffect {
 };
 
 extern void ImageSpaceTexture_SetTextureRenderTarget(ImageSpaceTexture* self, int aiStencilBuffer);
-extern void ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(ImageSpaceShaderParam* self, int aiIndex, float afVal0, float afVal1,
+extern void ImageSpaceShaderParam_SetPixelConstant_2(ImageSpaceShaderParam* self, int aiIndex, float afVal0, float afVal1,
                           float afVal2, float afVal3);
 extern void ImageSpaceEffect_SetTexture(ImageSpaceEffect* self, int aiIndex, class ImageSpaceTexture* apTex,
                           int aiFilterMode);
@@ -67,7 +67,7 @@ BSGraphics_Utility_CreateTriShape(unsigned int auiNumTriangles, unsigned short* 
               NiPoint3* apBinormals, NiPoint3* apTangents, NiColorA* apColors,
               NiColorA* apSkinBoneWeights, unsigned char* apSkinBoneIndices, NiColorA* apLandscapeData1,
               NiColorA* apLandscapeData2, float* apEyeData, bool aGeneratePositionData);
-extern void NiObjectNET_SetName_NiObjectNET_2(NiObjectNET* self, class BSFixedString&& amName);
+extern void NiObjectNET_SetName_2(NiObjectNET* self, class BSFixedString&& amName);
 extern void ImageSpaceShaderParam_SetVertexConstant(ImageSpaceShaderParam* self, int aiIndex, float afVal0, float afVal1,
                           float afVal2, float afVal3);
 extern class ImageSpaceTexture& ImageSpaceTexture_operator_assign(ImageSpaceTexture* self, class ImageSpaceTexture& aTex);
@@ -118,11 +118,11 @@ void ImageSpaceEffectWaterDisplacement::Render(BSTriShape* apGeometry, ImageSpac
     if (ImageSpaceEffectWaterDisplacement_bWadingWater) {
         ImageSpaceEffect* effect = pEffectList.data[1];
         ImageSpaceShaderParam* param = static_cast<ImageSpaceShaderParam*>(pEffectParamList.data[1]);
-        ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(param, 0, fTime, 0, 0, 0);
-        ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(param, 1, ImageSpaceEffectWaterDisplacement_fBlendAmount, 0, 0, 0);
-        ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(param, 2, ImageSpaceEffectWaterDisplacement_fTextureOffset.x, ImageSpaceEffectWaterDisplacement_fTextureOffset.y, 0, 0);
-        ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(param, 4, ImageSpaceEffectWaterDisplacement_RainVariables.r, ImageSpaceEffectWaterDisplacement_RainVariables.g, ImageSpaceEffectWaterDisplacement_RainVariables.b, ImageSpaceEffectWaterDisplacement_RainVariables.a);
-        ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(param, 5, ImageSpaceEffectWaterDisplacement_WadingVariables.r, ImageSpaceEffectWaterDisplacement_WadingVariables.g, ImageSpaceEffectWaterDisplacement_WadingVariables.b, ImageSpaceEffectWaterDisplacement_WadingVariables.a);
+        ImageSpaceShaderParam_SetPixelConstant_2(param, 0, fTime, 0, 0, 0);
+        ImageSpaceShaderParam_SetPixelConstant_2(param, 1, ImageSpaceEffectWaterDisplacement_fBlendAmount, 0, 0, 0);
+        ImageSpaceShaderParam_SetPixelConstant_2(param, 2, ImageSpaceEffectWaterDisplacement_fTextureOffset.x, ImageSpaceEffectWaterDisplacement_fTextureOffset.y, 0, 0);
+        ImageSpaceShaderParam_SetPixelConstant_2(param, 4, ImageSpaceEffectWaterDisplacement_RainVariables.r, ImageSpaceEffectWaterDisplacement_RainVariables.g, ImageSpaceEffectWaterDisplacement_RainVariables.b, ImageSpaceEffectWaterDisplacement_RainVariables.a);
+        ImageSpaceShaderParam_SetPixelConstant_2(param, 5, ImageSpaceEffectWaterDisplacement_WadingVariables.r, ImageSpaceEffectWaterDisplacement_WadingVariables.g, ImageSpaceEffectWaterDisplacement_WadingVariables.b, ImageSpaceEffectWaterDisplacement_WadingVariables.a);
         ImageSpaceEffect_SetTexture(effect, 0, &pdst, 0);
         ImageSpaceEffect_SetTexture(effect, 1, &psrc, 0);
         effect->Render(apGeometry, param);
@@ -141,7 +141,7 @@ void ImageSpaceEffectWaterDisplacement::Render(BSTriShape* apGeometry, ImageSpac
                     BSGraphics_Utility_CreateTriShape(2, pindices, 4, pos, texcoord, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, false);
                 spPartialScreenTriShape = shape;
                 BSTriShape* partialShape = spPartialScreenTriShape;
-                NiObjectNET_SetName_NiObjectNET_2(partialShape, BSFixedString("Partial Screen Trishape"));
+                NiObjectNET_SetName_2(partialShape, BSFixedString("Partial Screen Trishape"));
             }
             for (int i = 0; i < ImageSpaceEffectWaterDisplacement_fDisplaceOffset_iSize; ++i) {
                 const NiPoint2 &cur = ImageSpaceEffectWaterDisplacement_fDisplaceOffset[static_cast<unsigned>(i)],
@@ -184,11 +184,11 @@ void ImageSpaceEffectWaterDisplacement::Render(BSTriShape* apGeometry, ImageSpac
         if (ImageSpaceEffectWaterDisplacement_bWadingWater) {
             ImageSpaceEffect* effect = pEffectList.data[4];
             ImageSpaceShaderParam* param = static_cast<ImageSpaceShaderParam*>(pEffectParamList.data[4]);
-            ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(param, 0, fTime, 0, 0, 0);
-            ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(param, 1, ImageSpaceEffectWaterDisplacement_fBlendAmount, 0, 0, 0);
-            ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(param, 2, ImageSpaceEffectWaterDisplacement_fTextureOffset.x, ImageSpaceEffectWaterDisplacement_fTextureOffset.y, 0, 0);
-            ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(param, 4, ImageSpaceEffectWaterDisplacement_RainVariables.r, ImageSpaceEffectWaterDisplacement_RainVariables.g, ImageSpaceEffectWaterDisplacement_RainVariables.b, ImageSpaceEffectWaterDisplacement_RainVariables.a);
-            ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(param, 5, ImageSpaceEffectWaterDisplacement_WadingVariables.r, ImageSpaceEffectWaterDisplacement_WadingVariables.g, ImageSpaceEffectWaterDisplacement_WadingVariables.b, ImageSpaceEffectWaterDisplacement_WadingVariables.a);
+            ImageSpaceShaderParam_SetPixelConstant_2(param, 0, fTime, 0, 0, 0);
+            ImageSpaceShaderParam_SetPixelConstant_2(param, 1, ImageSpaceEffectWaterDisplacement_fBlendAmount, 0, 0, 0);
+            ImageSpaceShaderParam_SetPixelConstant_2(param, 2, ImageSpaceEffectWaterDisplacement_fTextureOffset.x, ImageSpaceEffectWaterDisplacement_fTextureOffset.y, 0, 0);
+            ImageSpaceShaderParam_SetPixelConstant_2(param, 4, ImageSpaceEffectWaterDisplacement_RainVariables.r, ImageSpaceEffectWaterDisplacement_RainVariables.g, ImageSpaceEffectWaterDisplacement_RainVariables.b, ImageSpaceEffectWaterDisplacement_RainVariables.a);
+            ImageSpaceShaderParam_SetPixelConstant_2(param, 5, ImageSpaceEffectWaterDisplacement_WadingVariables.r, ImageSpaceEffectWaterDisplacement_WadingVariables.g, ImageSpaceEffectWaterDisplacement_WadingVariables.b, ImageSpaceEffectWaterDisplacement_WadingVariables.a);
             ImageSpaceEffect_SetTexture(effect, 0, &pdst, 0);
             ImageSpaceEffect_SetTexture(effect, 1, &psrc, 1);
             effect->Render(apGeometry, param);

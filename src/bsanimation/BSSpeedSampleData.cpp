@@ -104,7 +104,7 @@ void BSSpeedSampleStateData::LoadBinary(NiBinaryStream& arStream) {
 }   // namespace ns_BSSpeedSampleStateData_LoadBinary
 
 // @f4 0x141897d10
-namespace ns_BSTArray_ctor_BSSpeedSampleData {
+namespace ns_BSTArray_ctor_BSSpeedSampleStateData {
 // The allocator and the count are built by their own constructors, which the
 // shared headers do not declare yet: they are called by placeholder.
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* self);
@@ -117,16 +117,16 @@ struct RecordArray {
 };
 
 // Builds the allocator and the count of the array inside a record.
-RecordArray* BSTArray_ctor_BSSpeedSampleData(RecordArray* self)
+RecordArray* BSTArray_ctor_BSSpeedSampleStateData(RecordArray* self)
 {
     BSTArrayHeapAllocator_ctor(&self->allocator);
     BSTArrayBase_ctor(&self->count);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_BSSpeedSampleData
+}   // namespace ns_BSTArray_ctor_BSSpeedSampleStateData
 
 // @f4 0x141897d30
-namespace ns_BSTArray_NiPoint2_BSTArrayHeapAllocator_ctor_void {
+namespace ns_BSTArray_NiPoint2_BSTArrayHeapAllocator_ctor_BSSpeedSampleData {
 struct Object;
 
 struct Object
@@ -138,13 +138,13 @@ struct Object
 void BSTArrayBase_ctor(void*);
 void BSTArrayHeapAllocator_ctor(void*);
 
-void* BSTArray_NiPoint2_BSTArrayHeapAllocator_ctor_void(Object* apArg1)
+void* BSTArray_NiPoint2_BSTArrayHeapAllocator_ctor_BSSpeedSampleData(Object* apArg1)
 {
     BSTArrayHeapAllocator_ctor(apArg1);
     BSTArrayBase_ctor(&apArg1->m10);
     return apArg1;
 }
-}   // namespace ns_BSTArray_NiPoint2_BSTArrayHeapAllocator_ctor_void
+}   // namespace ns_BSTArray_NiPoint2_BSTArrayHeapAllocator_ctor_BSSpeedSampleData
 
 // @f4 0x141897d50
 namespace ns_BSSpeedSampleStateData_DirectionSampleData_ctor {
@@ -168,7 +168,7 @@ void* BSSpeedSampleStateData_DirectionSampleData_ctor(Object* apArg1)
 }   // namespace ns_BSSpeedSampleStateData_DirectionSampleData_ctor
 
 // @f4 0x141897d90
-namespace ns_BSTArray_ConstructDefaultItems_BSSpeedSampleData {
+namespace ns_BSTArray_ConstructDefaultItems_BSSpeedSampleStateData {
 void BSTArrayHeapAllocator_ctor(void* object);
 void BSTArrayBase_ctor(void* object);
 
@@ -185,7 +185,7 @@ struct Owner
     Entry* entries;
 };
 
-void BSTArray_ConstructDefaultItems_BSSpeedSampleData(Owner* owner, uint32_t index, uint32_t count)
+void BSTArray_ConstructDefaultItems_BSSpeedSampleStateData(Owner* owner, uint32_t index, uint32_t count)
 {
     Entry* entry = &owner->entries[index];
     for (uint32_t i = 0; i < count; ++i)
@@ -198,17 +198,17 @@ void BSTArray_ConstructDefaultItems_BSSpeedSampleData(Owner* owner, uint32_t ind
         ++entry;
     }
 }
-}   // namespace ns_BSTArray_ConstructDefaultItems_BSSpeedSampleData
+}   // namespace ns_BSTArray_ConstructDefaultItems_BSSpeedSampleStateData
 
 // @f4 0x141897df0
-namespace ns_BSTArray_SetSize_BSSpeedSampleData {
+namespace ns_BSTArray_SetSize_BSSpeedSampleStateData {
 struct DirectionSampleData : public BSTArrayHeapAllocator, public BSTArrayBase
 {
     uint64_t m18;
 };
 
-extern "C" void BSTArray_DestructItems_AnimationSpeedInformationConcreteClasses(void*, uint32_t, uint32_t);
-extern "C" void BSTArray_ConstructDefaultItems_BSSpeedSampleData(void*, uint32_t, uint32_t);
+extern "C" void BSTArray_DestructItems_BSSpeedSampleStateData(void*, uint32_t, uint32_t);
+extern "C" void BSTArray_ConstructDefaultItems_BSSpeedSampleStateData(void*, uint32_t, uint32_t);
 extern "C" void BSTArrayBase_dtor(void*);
 extern "C" bool BSTArrayHeapAllocator_Allocate(void*, uint32_t, uint32_t);
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void*, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t);
@@ -217,10 +217,10 @@ extern "C" void BSTArrayHeapAllocator_dtor(void*);
 class BSTArray_DirectionSampleData : public BSTArrayHeapAllocator, public BSTArrayBase
 {
 public:
-    bool BSTArray_SetSize_BSSpeedSampleData(uint32_t aiNewSize);
+    bool BSTArray_SetSize_BSSpeedSampleStateData(uint32_t aiNewSize);
 };
 
-bool BSTArray_DirectionSampleData::BSTArray_SetSize_BSSpeedSampleData(uint32_t aiNewSize)
+bool BSTArray_DirectionSampleData::BSTArray_SetSize_BSSpeedSampleStateData(uint32_t aiNewSize)
 {
     bool result = true;
     if (aiNewSize == 0)
@@ -266,16 +266,16 @@ bool BSTArray_DirectionSampleData::BSTArray_SetSize_BSSpeedSampleData(uint32_t a
             }
             if (result)
             {
-                BSTArray_ConstructDefaultItems_BSSpeedSampleData(this, size, aiNewSize - size);
+                BSTArray_ConstructDefaultItems_BSSpeedSampleStateData(this, size, aiNewSize - size);
             }
         }
         else if (aiNewSize < oldSize)
         {
-            BSTArray_DestructItems_AnimationSpeedInformationConcreteClasses(this, aiNewSize, oldSize - aiNewSize);
+            BSTArray_DestructItems_BSSpeedSampleStateData(this, aiNewSize, oldSize - aiNewSize);
         }
         else
         {
-            BSTArray_ConstructDefaultItems_BSSpeedSampleData(this, oldSize, aiNewSize - oldSize);
+            BSTArray_ConstructDefaultItems_BSSpeedSampleStateData(this, oldSize, aiNewSize - oldSize);
         }
     }
     if (result)
@@ -284,7 +284,7 @@ bool BSTArray_DirectionSampleData::BSTArray_SetSize_BSSpeedSampleData(uint32_t a
     }
     return result;
 }
-}   // namespace ns_BSTArray_SetSize_BSSpeedSampleData
+}   // namespace ns_BSTArray_SetSize_BSSpeedSampleStateData
 
 // @f4 0x141897ef0
 namespace ns_BSTArray_NiPoint2_BSTArrayHeapAllocator_SetSize {

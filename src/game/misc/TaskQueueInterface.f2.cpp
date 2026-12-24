@@ -174,7 +174,7 @@ public:
 
 extern bool TaskQueueInterface_bActive;          // queueing enabled (meaning guessed)
 extern uint32_t TaskQueueInterface_ThreadID;      // main thread id (meaning guessed)
-extern BSSpinLock ActiveQueueLock_2;    // TaskQueueInterface ActiveQueueLock
+extern BSSpinLock ActiveQueueLock;    // TaskQueueInterface ActiveQueueLock
 
 class TaskQueueInterface {
 public:
@@ -212,9 +212,9 @@ void TaskQueueInterface::QueueActorKill(Actor* __restrict apActor, float afDamag
         if (TaskQueueInterface_bActive) {
             uint32_t uiMainThread = TaskQueueInterface_ThreadID;
             if (uiMainThread != GetCurrentThreadId()) {
-                ActiveQueueLock_2.Lock();
+                ActiveQueueLock.Lock();
                 bQueued = pActiveQueue->Push(task);
-                ActiveQueueLock_2.Unlock();
+                ActiveQueueLock.Unlock();
             }
         }
         if (!bQueued)

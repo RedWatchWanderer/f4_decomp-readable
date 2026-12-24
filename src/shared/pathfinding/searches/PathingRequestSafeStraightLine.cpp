@@ -6,7 +6,7 @@
 #include "MemoryManager.h"
 
 // @f4 0x1407985f0
-namespace ns_PathingRequestSafeStraightLine_ctor_void {
+namespace ns_PathingRequestSafeStraightLine_ctor {
 struct Object
 {
 	void** pVtable;
@@ -14,32 +14,32 @@ struct Object
 	unsigned __int64 uiValue;
 };
 extern void* PathingRequestSafeStraightLine_vftable[];
-void PathingRequestClosePoint_ctor_void(Object* apThis);
+void PathingRequestClosePoint_ctor(Object* apThis);
 
-Object* PathingRequestSafeStraightLine_ctor_void(Object* apThis)
+Object* PathingRequestSafeStraightLine_ctor(Object* apThis)
 {
-	PathingRequestClosePoint_ctor_void(apThis);
+	PathingRequestClosePoint_ctor(apThis);
 	apThis->pVtable = PathingRequestSafeStraightLine_vftable;
 	apThis->uiValue = 0;
 	return apThis;
 }
-}   // namespace ns_PathingRequestSafeStraightLine_ctor_void
+}   // namespace ns_PathingRequestSafeStraightLine_ctor
 
 // @f4 0x140798630
-namespace ns_PathingRequestSafeStraightLine_ctor_PathingRequestSafeStraightLine {
-extern "C" void PathingRequestClosePoint_ctor_PathingRequestClosePoint(void* self);
+namespace ns_PathingRequestSafeStraightLine_ctor_2 {
+extern "C" void PathingRequestClosePoint_ctor_2(void* self);
 extern "C" void* PathingRequestSafeStraightLine_vftable;
 
-extern "C" void* PathingRequestSafeStraightLine_ctor_PathingRequestSafeStraightLine(void* self, void* other)
+extern "C" void* PathingRequestSafeStraightLine_ctor_2(void* self, void* other)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
     uint8_t* q = reinterpret_cast<uint8_t*>(other);
-    PathingRequestClosePoint_ctor_PathingRequestClosePoint(self);
+    PathingRequestClosePoint_ctor_2(self);
     *reinterpret_cast<void**>(p) = &PathingRequestSafeStraightLine_vftable;
     *reinterpret_cast<void**>(p + 0x188) = *reinterpret_cast<void**>(q + 0x188);
     return self;
 }
-}   // namespace ns_PathingRequestSafeStraightLine_ctor_PathingRequestSafeStraightLine
+}   // namespace ns_PathingRequestSafeStraightLine_ctor_2
 
 // @f4 0x140798680
 namespace ns_PathingRequestSafeStraightLine_operator_assign {
@@ -92,13 +92,13 @@ void PathingRequestSafeStraightLine::PathingRequestSafeStraightLine_CopyTo(Pathi
 // @f4 0x1407986f0
 namespace ns_PathingRequestSafeStraightLine_GetType {
 extern int icrc_PathingRequestSafeStraightLine;
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
 int PathingRequestSafeStraightLine_GetType()
 {
     if (icrc_PathingRequestSafeStraightLine == 0)
     {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&icrc_PathingRequestSafeStraightLine, "PathingRequestSafeStraightLine", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestSafeStraightLine, "PathingRequestSafeStraightLine", 0, 0);
     }
     return icrc_PathingRequestSafeStraightLine;
 }
@@ -107,13 +107,13 @@ int PathingRequestSafeStraightLine_GetType()
 // @f4 0x140798730
 namespace ns_PathingRequestSafeStraightLine_GetClassType {
 extern int icrc_PathingRequestSafeStraightLine;
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
 int PathingRequestSafeStraightLine_GetClassType()
 {
     if (icrc_PathingRequestSafeStraightLine == 0)
     {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&icrc_PathingRequestSafeStraightLine, "PathingRequestSafeStraightLine", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestSafeStraightLine, "PathingRequestSafeStraightLine", 0, 0);
     }
     return icrc_PathingRequestSafeStraightLine;
 }
@@ -165,7 +165,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSPathingRequest(uint32_t& key, IBSTCreator<BSPathingRequest>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(uint32_t& key, IBSTCreator<BSPathingRequest>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -175,7 +175,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_QuestPathingRequest();
+FactoryManager* BSTSingletonImplicit_QInstance_BSPathingRequest();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -190,7 +190,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<BSPathingRequest>* creator = this;
-        BSTSingletonImplicit_QInstance_QuestPathingRequest()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSPathingRequest(key, creator);
+        BSTSingletonImplicit_QInstance_BSPathingRequest()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(key, creator);
     }
 };
 
@@ -235,7 +235,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSPathingRequest(uint32_t& key, IBSTCreator<BSPathingRequest>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(uint32_t& key, IBSTCreator<BSPathingRequest>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -245,7 +245,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_QuestPathingRequest();
+FactoryManager* BSTSingletonImplicit_QInstance_BSPathingRequest();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -259,14 +259,14 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<PathingRequestSafeStraightLine, BSPathingRequest >, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<BSPathingRequest>* creator = this;
-    BSTSingletonImplicit_QInstance_QuestPathingRequest()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSPathingRequest(key, creator);
+    BSTSingletonImplicit_QInstance_BSPathingRequest()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(key, creator);
 }
 }   // namespace ns_AutoRegisterFactory_ctor_PathingRequestSafeStraightLine
 
 // @f4 0x140798830
 namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestSafeStraightLine {
-extern const uint8_t AutoRegisterFactory_vftable_119;
-extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_17;
+extern const uint8_t AutoRegisterFactory_vftable_PathingRequestSafeStraightLine;
+extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequestSafeStraightLine;
 
 struct Factory {
     const void* vtable;
@@ -282,11 +282,11 @@ struct FactoryInstance {
     FactoryManager manager;
 };
 
-FactoryInstance* BSTSingletonImplicit_QInstance_QuestPathingRequest();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
+FactoryInstance* BSTSingletonImplicit_QInstance_BSPathingRequest();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
 bool BSTScatterTableKernel_SetAt_QuestPathingRequest(FactoryManager* manager, void* registry, uint32_t hash, uint32_t* key,
                    Factory** owner, bool* inserted);
-void BSTScatterTableBase_Rehash_QuestPathingRequest(FactoryManager* manager);
+void BSTScatterTableBase_Rehash_BSPathingRequest_64(FactoryManager* manager);
 
 // Registers the factory with the factory manager, retrying until the registration is accepted.
 Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestSafeStraightLine(Factory* factory, uint32_t id)
@@ -297,14 +297,14 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestSafeStraightL
 
     owner = factory;
     uint32_t key = id;
-    factory->vtable = &AutoRegisterFactory_vftable_119;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_QuestPathingRequest()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    factory->vtable = &AutoRegisterFactory_vftable_PathingRequestSafeStraightLine;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
     while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->registry, bucket, &id, &owner, &inserted)) {
-        BSTScatterTableBase_Rehash_QuestPathingRequest(manager);
+        BSTScatterTableBase_Rehash_BSPathingRequest_64(manager);
     }
-    factory->vtable = &AutoRegisterSmartPtrDerivedPathingType_vftable_17;
+    factory->vtable = &AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequestSafeStraightLine;
     return factory;
 }
 }   // namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestSafeStraightLine
@@ -498,7 +498,7 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* PathingRequestSafeStraightLine_vftable[];
 void MemoryManager_UpdateInitState(void*, void*);
-void PathingRequestClosePoint_ctor_void(Result1*);
+void PathingRequestClosePoint_ctor(Result1*);
 
 Result1* BSTDerivedCreator_PathingRequestSafeStraightLine_BSPathingRequest_Create()
 {
@@ -509,7 +509,7 @@ Result1* BSTDerivedCreator_PathingRequestSafeStraightLine_BSPathingRequest_Creat
 	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x190, 0, false));
 	if (r1)
 	{
-	PathingRequestClosePoint_ctor_void(r1);
+	PathingRequestClosePoint_ctor(r1);
 	r1->u188 = 0;
 	r1->pVtable = PathingRequestSafeStraightLine_vftable;
 	return r1;
@@ -563,7 +563,7 @@ namespace ns_init_autoRegisterPathingRequestSafeStraightLine {
 extern int icrc_PathingRequestSafeStraightLine;
 extern unsigned char autoRegisterPathingRequestSafeStraightLine[];
 void AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestSafeStraightLine(void*, int);
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 void atexit_atonexit(void (*)());
 void atexit_autoRegisterPathingRequestSafeStraightLine();
 
@@ -571,7 +571,7 @@ void init_autoRegisterPathingRequestSafeStraightLine()
 {
     if (icrc_PathingRequestSafeStraightLine == 0)
     {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&icrc_PathingRequestSafeStraightLine, "PathingRequestSafeStraightLine", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestSafeStraightLine, "PathingRequestSafeStraightLine", 0, 0);
     }
     AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestSafeStraightLine(autoRegisterPathingRequestSafeStraightLine, icrc_PathingRequestSafeStraightLine);
     atexit_atonexit(atexit_autoRegisterPathingRequestSafeStraightLine);

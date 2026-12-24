@@ -59,64 +59,64 @@ extern "C" Cls* NonMorphFaceManagement_InstanceData_operator_assign(Cls* self, C
 
 // @f4 0x1409c43d0
 namespace ns_NonMorphFaceManagement_InitSDM {
-extern BSSpinLock ProtectInternalDataLock_3; // guards the one-time setup
+extern BSSpinLock ProtectInternalDataLock_2; // guards the one-time setup
 extern bool       bInitialized_3; // set once the setup ran
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name); // lock
-void InitializeInternalHandleData_void();                                   // the setup
+void InitializeInternalHandleData();                                   // the setup
 
 // Runs the setup once, under its lock.
 void NonMorphFaceManagement_InitSDM()
 {
-    BSSpinLock_Lock(&ProtectInternalDataLock_3, NULL);
+    BSSpinLock_Lock(&ProtectInternalDataLock_2, NULL);
     if (!bInitialized_3)
     {
-        InitializeInternalHandleData_void();
+        InitializeInternalHandleData();
         bInitialized_3 = true;
     }
-    uint32_t count = ProtectInternalDataLock_3.lockCount;
+    uint32_t count = ProtectInternalDataLock_2.lockCount;
     uint32_t remaining = count - 1;
     if (remaining == 0)
     {
-        ProtectInternalDataLock_3.owningThread = remaining;
+        ProtectInternalDataLock_2.owningThread = remaining;
         _mm_mfence();
-        _InterlockedCompareExchange((long*)&ProtectInternalDataLock_3.lockCount, remaining, count);
+        _InterlockedCompareExchange((long*)&ProtectInternalDataLock_2.lockCount, remaining, count);
     }
     else
     {
-        _InterlockedDecrement((long*)&ProtectInternalDataLock_3.lockCount);
+        _InterlockedDecrement((long*)&ProtectInternalDataLock_2.lockCount);
     }
 }
 }   // namespace ns_NonMorphFaceManagement_InitSDM
 
 // @f4 0x1409c4430
 namespace ns_NonMorphFaceManagement_KillSDM {
-extern BSSpinLock ProtectInternalDataLock_3;
+extern BSSpinLock ProtectInternalDataLock_2;
 extern unsigned char bInitialized_3;
 extern unsigned char InternalStore;
-extern unsigned long long pUpdateList_2;
-extern unsigned long long pFreeList_2;
+extern unsigned long long pUpdateList;
+extern unsigned long long pFreeList;
 
-extern void ReleaseInternalHandleData_void();
+extern void ReleaseInternalHandleData();
 extern void NMFM_InternalInstanceData_dtor(void*);
 
 void NonMorphFaceManagement_KillSDM()
 {
-    ProtectInternalDataLock_3.Lock(0);
+    ProtectInternalDataLock_2.Lock(0);
     if (bInitialized_3)
     {
-        ReleaseInternalHandleData_void();
+        ReleaseInternalHandleData();
         unsigned char* p = &InternalStore;
         for (int i = 0; i < 32; ++i)
         {
             NMFM_InternalInstanceData_dtor(p);
             p += 0x80;
         }
-        pUpdateList_2 = 0;
-        pFreeList_2 = 0;
+        pUpdateList = 0;
+        pFreeList = 0;
         bInitialized_3 = 0;
     }
-    ProtectInternalDataLock_3.Unlock();
+    ProtectInternalDataLock_2.Unlock();
 }
 }   // namespace ns_NonMorphFaceManagement_KillSDM
 
@@ -126,7 +126,7 @@ namespace ns_NonMorphFaceManagement_RequestInstanceHandle {
 extern bool bInitialized_3;   // `anonymous namespace'::bInitialized
 
 void ReleaseInternalHandle_NMFM_InternalInstanceData(void* apInstanceData);   // `anonymous namespace'::ReleaseInternalHandle  // src: PDB 1.10.155
-void BSFixedString_operator_assign_BSFixedString(BSFixedString* apDest, const BSFixedString* apSource);   // BSFixedString::operator=  // src: PDB 1.10.155
+void BSFixedString_operator_assign(BSFixedString* apDest, const BSFixedString* apSource);   // BSFixedString::operator=  // src: PDB 1.10.155
 
 // src: PDB 1.10.155
 class BSAnimationGraphManager
@@ -206,7 +206,7 @@ struct NMFM_InternalInstanceData
     BSFixedString* pChannelNames;                                            // 0x18
 };
 
-NMFM_InternalInstanceData* RetrieveInternalHandle_u_int(unsigned int auiNumChannels);   // `anonymous namespace'::RetrieveInternalHandle  // src: PDB 1.10.155
+NMFM_InternalInstanceData* RetrieveInternalHandle_uint(unsigned int auiNumChannels);   // `anonymous namespace'::RetrieveInternalHandle  // src: PDB 1.10.155
 
 // src: PDB 1.10.155
 class NonMorphFaceManagement
@@ -231,10 +231,10 @@ void NonMorphFaceManagement::RequestInstanceHandle(InstanceData& arResult, unsig
     BSTSmartPointer<BSAnimationGraphManager> spanimGraph;
     if (arGraphHolder.GetAnimationGraphManagerImpl(spanimGraph) && spanimGraph.pPtr)
     {
-        NMFM_InternalInstanceData* pHandle = RetrieveInternalHandle_u_int(auiNumChannels);
+        NMFM_InternalInstanceData* pHandle = RetrieveInternalHandle_uint(auiNumChannels);
         pHandle->spGraphManager = spanimGraph;
         for (unsigned int i = 0; i < auiNumChannels; i++)
-            BSFixedString_operator_assign_BSFixedString(&pHandle->pChannelNames[i], &apChannelNames[i]);
+            BSFixedString_operator_assign(&pHandle->pChannelNames[i], &apChannelNames[i]);
         arResult.pInstanceData = pHandle;
     }
     spanimGraph.Release();
@@ -313,11 +313,11 @@ namespace NonMorphFaceManagement
 
 // @f4 0x1409c4810
 namespace ns_NMFM_InternalInstanceData_ctor {
-// Stand-in for BSFixedString; its default constructor is BSFixedString_ctor_void.
-class BSFixedString_ctor_void_
+// Stand-in for BSFixedString; its default constructor is BSFixedString_ctor.
+class BSFixedString_ctor_
 {
 public:
-    BSFixedString_ctor_void_() throw();
+    BSFixedString_ctor_() throw();
 
     const char* data;
 };
@@ -331,7 +331,7 @@ public:
     void* first;                                // 0x00
     void* second;                               // 0x08
     uint32_t* indices;                          // 0x10
-    BSFixedString_ctor_void_* names;         // 0x18
+    BSFixedString_ctor_* names;         // 0x18
     void* unknown20;                            // 0x20
     struct Selection
     {
@@ -349,9 +349,9 @@ NameTable_NMFM_InternalInstanceData_ctor::NameTable_NMFM_InternalInstanceData_ct
 {
     indices = (uint32_t*)((char*)this + 0x38);
     memset(indices, 0, count * sizeof(uint32_t));
-    names = (BSFixedString_ctor_void_*)(indices + this->count);
+    names = (BSFixedString_ctor_*)(indices + this->count);
     for (uint32_t i = 0; i < this->count; ++i)
-        new (&names[i]) BSFixedString_ctor_void_;
+        new (&names[i]) BSFixedString_ctor_;
 }
 }   // namespace ns_NMFM_InternalInstanceData_ctor
 
@@ -414,14 +414,14 @@ namespace BSResource
             if (entry)
             {
                 pEntry = 0;
-                DB* db = BSTSingletonSDMBase_pinstanceS_22;
+                DB* db = BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB;
                 if (EntryDBBaseUtil::ReleaseEntryAction(entry))
                     db->ReleaseQueue.Push(entry);
             }
         }
 
         T* pEntry;
-        static DB* BSTSingletonSDMBase_pinstanceS_22;
+        static DB* BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB;
     };
 }
 
@@ -468,9 +468,9 @@ namespace
     };
 }
 
-extern BSSpinLock ProtectInternalDataLock_3;
-extern NMFM_InternalInstanceData* pUpdateList_2;
-extern NMFM_InternalInstanceData* pFreeList_2;
+extern BSSpinLock ProtectInternalDataLock_2;
+extern NMFM_InternalInstanceData* pUpdateList;
+extern NMFM_InternalInstanceData* pFreeList;
 extern char InternalStore[0x1000];
 
 namespace
@@ -478,16 +478,16 @@ namespace
     // src: PC_PDB_2019 0x1409c4a10
     void ReleaseInternalHandle(NMFM_InternalInstanceData* apData)
     {
-        ProtectInternalDataLock_3.Lock();
+        ProtectInternalDataLock_2.Lock();
 
-        NMFM_InternalInstanceData* current = pUpdateList_2;
+        NMFM_InternalInstanceData* current = pUpdateList;
         NMFM_InternalInstanceData* previous = 0;
         while (current)
         {
             if (current == apData)
             {
-                if (current == pUpdateList_2)
-                    pUpdateList_2 = pUpdateList_2->pNext;
+                if (current == pUpdateList)
+                    pUpdateList = pUpdateList->pNext;
                 else
                     previous->pNext = current->pNext;
                 break;
@@ -500,22 +500,22 @@ namespace
         if (address >= InternalStore && address < InternalStore + sizeof(InternalStore))
         {
             apData->hAnim.Release();
-            apData->pNext = pFreeList_2;
+            apData->pNext = pFreeList;
             apData->spGraphManager.Reset();
-            pFreeList_2 = apData;
+            pFreeList = apData;
         }
         else
         {
             delete apData;
         }
 
-        ProtectInternalDataLock_3.Unlock();
+        ProtectInternalDataLock_2.Unlock();
     }
 }
 }   // namespace ns_ReleaseInternalHandle_NMFM_InternalInstanceData
 
 // @f4 0x1409c4eb0
-namespace ns_lambda_74b4fbc4_operator_call {
+namespace ns_NonMorphFaceManagement_lambda_74b4fbc4_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -529,24 +529,24 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_74b4fbc4_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool NonMorphFaceManagement_lambda_74b4fbc4_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_74b4fbc4_operator_call
+}   // namespace ns_NonMorphFaceManagement_lambda_74b4fbc4_operator_call
 
 // @f4 0x1409c4f60
-namespace ns_lambda_9d90c14a_operator_call {
+namespace ns_NonMorphFaceManagement_lambda_9d90c14a_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -554,26 +554,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_9d90c14a_operator_call(void* context, ManagedObject* const& object)
+bool NonMorphFaceManagement_lambda_9d90c14a_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_9d90c14a_operator_call
+}   // namespace ns_NonMorphFaceManagement_lambda_9d90c14a_operator_call
 
 // @f4 0x1409c4fb0
-namespace ns_lambda_9d90c14a_helper_func_cdecl {
+namespace ns_NonMorphFaceManagement_lambda_9d90c14a_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -581,23 +581,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_9d90c14a_helper_func_cdecl(ManagedObject* const& object)
+bool NonMorphFaceManagement_lambda_9d90c14a_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_9d90c14a_helper_func_cdecl
+}   // namespace ns_NonMorphFaceManagement_lambda_9d90c14a_helper_func_cdecl
 
 // @f4 0x1409c5210
 namespace ns_NMFM_InternalInstanceData_dtor {
@@ -628,10 +628,10 @@ struct LipSynchAnimEntryQueue
     QueuePair kQueues;
 };
 
-extern "C" LipSynchAnimEntryQueue* BSTSingletonSDMBase_pinstanceS_22;
+extern "C" LipSynchAnimEntryQueue* BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB;
 
 extern "C" bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(LipSynchAnimEntryBase* entry);
-extern "C" void BSResource_EntryQueue_Push_BGSProcedureHeadtrack(EntryQueue* queue, LipSynchAnimEntryBase* entry);
+extern "C" void BSResource_EntryQueue_Push_LipSynchAnim(EntryQueue* queue, LipSynchAnimEntryBase* entry);
 
 struct RefCountedOwner
 {
@@ -673,9 +673,9 @@ NMFM_InternalInstanceData::~NMFM_InternalInstanceData()
 
     LipSynchAnimEntryBase* entry = target;
     if (entry) {
-        LipSynchAnimEntryQueue* queue = BSTSingletonSDMBase_pinstanceS_22;
+        LipSynchAnimEntryQueue* queue = BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB;
         if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(entry)) {
-            BSResource_EntryQueue_Push_BGSProcedureHeadtrack(&queue->kQueues.GetNext(), entry);
+            BSResource_EntryQueue_Push_LipSynchAnim(&queue->kQueues.GetNext(), entry);
         }
     }
 
@@ -692,7 +692,7 @@ namespace ns_EachGraphMgrFunctor_operator_call {
 class VisitedItem;
 class VisitContext;
 
-void BSAnimationGraphManager_ForEachAnimationGraph_AnimationSystemUtils_SetGraphVariableFunctor_float(VisitedItem* item, VisitContext* context);  // handles one item in the context
+void BSAnimationGraphManager_ForEachAnimationGraph_float(VisitedItem* item, VisitContext* context);  // handles one item in the context
 
 // src: reasoned name (one instance of a visitor functor template). Hands the item and its context to the handler
 // and asks for the next item.
@@ -704,13 +704,13 @@ struct ContextVisitor {
 
 uint32_t ContextVisitor::EachGraphMgrFunctor_operator_call(VisitedItem* item)
 {
-    BSAnimationGraphManager_ForEachAnimationGraph_AnimationSystemUtils_SetGraphVariableFunctor_float(item, context);
+    BSAnimationGraphManager_ForEachAnimationGraph_float(item, context);
     return 1;
 }
 }   // namespace ns_EachGraphMgrFunctor_operator_call
 
 // @f4 0x1409c5330
-namespace ns_BSTSmartPointer_scalar_deleting_dtor_NonMorphFaceManagement {
+namespace ns_BSTSmartPointer_scalar_deleting_dtor_BSAnimationGraphManager {
 // src: modding community (BSIntrusiveRefCounted: a reference count at +8 of an object deleted through its virtual
 // destructor when the count reaches zero)
 class IntrusiveCountedObject {
@@ -733,7 +733,7 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 // src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one intrusively counted
 // reference, written out). Drops the reference, deleting the object when it was the last, and returns the holder's
 // memory to the engine heap when bit 0 of flags is set.
-IntrusiveCountedPointer* BSTSmartPointer_scalar_deleting_dtor_NonMorphFaceManagement(IntrusiveCountedPointer* holder, uint32_t flags)
+IntrusiveCountedPointer* BSTSmartPointer_scalar_deleting_dtor_BSAnimationGraphManager(IntrusiveCountedPointer* holder, uint32_t flags)
 {
     IntrusiveCountedObject* object = holder->object;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
@@ -747,7 +747,7 @@ IntrusiveCountedPointer* BSTSmartPointer_scalar_deleting_dtor_NonMorphFaceManage
     }
     return holder;
 }
-}   // namespace ns_BSTSmartPointer_scalar_deleting_dtor_NonMorphFaceManagement
+}   // namespace ns_BSTSmartPointer_scalar_deleting_dtor_BSAnimationGraphManager
 
 // @f4 0x1409c53a0
 namespace ns_NMFM_InternalInstanceData_scalar_deleting_dtor {
@@ -773,35 +773,35 @@ void* NMFM_InternalInstanceData_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_NMFM_InternalInstanceData_scalar_deleting_dtor
 
 // @f4 0x142a73d80
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NonMorphFaceManagement {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NonMorphFaceManagement {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NonMorphFaceManagement;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NonMorphFaceManagement;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_NonMorphFaceManagement()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NonMorphFaceManagement()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NonMorphFaceManagement);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NonMorphFaceManagement);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NonMorphFaceManagement
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NonMorphFaceManagement
 
 // @f4 0x142a73d90
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NonMorphFaceManagement_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_NonMorphFaceManagement {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NonMorphFaceManagement_2;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_NonMorphFaceManagement;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_NonMorphFaceManagement_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_NonMorphFaceManagement()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NonMorphFaceManagement_2);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_NonMorphFaceManagement);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NonMorphFaceManagement_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_NonMorphFaceManagement
 
 // @f4 0x142a73da0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_NonMorphFaceManagement {
 extern unsigned char EmptyIdentifierSC_NonMorphFaceManagement[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_NonMorphFaceManagement()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_NonMorphFaceManagement, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_NonMorphFaceManagement, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_NonMorphFaceManagement
 
@@ -816,19 +816,19 @@ void init_ProtectInternalDataLock_NonMorphFaceManagement()
 }   // namespace ns_init_ProtectInternalDataLock_NonMorphFaceManagement
 
 // @f4 0x142bc6250
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NonMorphFaceManagement {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NonMorphFaceManagement {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_NonMorphFaceManagement()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NonMorphFaceManagement()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NonMorphFaceManagement
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NonMorphFaceManagement
 
 // @f4 0x142bc6260
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NonMorphFaceManagement_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_NonMorphFaceManagement {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_NonMorphFaceManagement_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_NonMorphFaceManagement()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NonMorphFaceManagement_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_NonMorphFaceManagement

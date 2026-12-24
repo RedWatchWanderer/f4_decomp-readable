@@ -304,11 +304,11 @@ void BSSceneGraph::SetViewDistanceBasedOnFrameRate(float afTime)
     if (!bAutoViewDistance.uValue.b)
         return;
 
-    static float fcurrentDist_BSSceneGraph;                 // fcurrentDist
+    static float fcurrentDist;                 // fcurrentDist
     if ((S19_BSSceneGraph & 1) == 0)
     {
         S19_BSSceneGraph |= 1;
-        fcurrentDist_BSSceneGraph = GetFarDistance();
+        fcurrentDist = GetFarDistance();
     }
 
     if (afTime <= 1.0f / iAutoViewLowFrameRate.uValue.i)
@@ -326,12 +326,12 @@ void BSSceneGraph::SetViewDistanceBasedOnFrameRate(float afTime)
             ((1.0f / afTime - iAutoViewLowFrameRate.uValue.i) / iAutoViewHiFrameRate.uValue.i) +
             iAutoViewMinDistance.uValue.i;
 
-    if (NiAbs(fTargetDistance - fcurrentDist_BSSceneGraph) > 10.0f)
+    if (NiAbs(fTargetDistance - fcurrentDist) > 10.0f)
     {
-        fcurrentDist_BSSceneGraph += (fTargetDistance - fcurrentDist_BSSceneGraph) * afTime;
+        fcurrentDist += (fTargetDistance - fcurrentDist) * afTime;
 
         NiFrustum frustum = spCamera->m_kViewFrustum;
-        frustum.m_fFar = fcurrentDist_BSSceneGraph;
+        frustum.m_fFar = fcurrentDist;
         spCamera->SetViewFrustum(frustum);
     }
 }

@@ -12,27 +12,27 @@
 #include "NiPointer.h"
 
 // @f4 0x140588120
-namespace ns_lambda_3917b636_operator_call_BGSRelationship {
+namespace ns_BGSRelationship_lambda_3917b636_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_3917b636_operator_call_BGSRelationship(uint32_t* key, uint64_t* value) {
+bool BGSRelationship_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(&BSTSingletonSDMBase_pinstanceS_4->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_BGSRelationship
+}   // namespace ns_BGSRelationship_lambda_3917b636_operator_call
 
 // @f4 0x140588170
-namespace ns_lambda_4b841932_operator_call_BGSRelationship {
+namespace ns_BGSRelationship_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -52,24 +52,24 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS_4;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool lambda_4b841932_operator_call_BGSRelationship(void* unused, Record** recordSlot) {
+bool BGSRelationship_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_4;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_BGSRelationship
+}   // namespace ns_BGSRelationship_lambda_4b841932_operator_call
 
 // @f4 0x1405881c0
-namespace ns_BGSRelationship_ctor_void {
+namespace ns_BGSRelationship_ctor {
 struct Object
 {
 	void** pVtable;
@@ -84,7 +84,7 @@ struct Object
 extern void* BGSRelationship_vftable[];
 void TESForm_ctor(Object* apThis);
 
-Object* BGSRelationship_ctor_void(Object* apThis)
+Object* BGSRelationship_ctor(Object* apThis)
 {
 	TESForm_ctor(apThis);
 	apThis->pVtable = BGSRelationship_vftable;
@@ -95,7 +95,7 @@ Object* BGSRelationship_ctor_void(Object* apThis)
 	apThis->u38 = 3;
 	return apThis;
 }
-}   // namespace ns_BGSRelationship_ctor_void
+}   // namespace ns_BGSRelationship_ctor
 
 // @f4 0x140588200
 namespace ns_BGSRelationship_ctor_TESNPC {
@@ -152,7 +152,7 @@ struct R8250GameState {
     bool shuttingDown;         // 100D
 };
 
-extern R8250GameState* BSTSingletonSDMBase_pinstanceS_17;    // the game state
+extern R8250GameState* BSTSingletonSDMBase_pinstanceS_TESDataHandler;    // the game state
 extern uint32_t BGSRelationship_RelationshipMap_uiSize;           // the relationship table's capacity
 extern uint32_t BGSRelationship_RelationshipMap_uiFree;           // its free count
 extern R8250Entry* BGSRelationship_RelationshipMap_pTerminator;        // its sentinel
@@ -161,7 +161,7 @@ extern R8250Entry* BGSRelationship_RelationshipMap_pTable;        // its entries
 bool TESForm_IsCreated(BGSRelationship* relationship);  // whether the form was registered
 void TESForm_ClearData(BGSRelationship* relationship);  // clears the form's components
 void TESForm_dtor(BGSRelationship* relationship);  // the base form destructor
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t key, uint32_t seed);  // hashes a key
+void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);  // hashes a key
 
 // src: RTTI .?AVBGSRelationship@@ (a TESForm); the destructor's body.
 class BGSRelationship {
@@ -176,7 +176,7 @@ public:
 // Unfiles the relationship from the pair table (keyed by the two form ids, larger one high), then destroys the form.
 __forceinline BGSRelationship::~BGSRelationship()
 {
-    if (TESForm_IsCreated(this) && !BSTSingletonSDMBase_pinstanceS_17->shuttingDown && parent && child) {
+    if (TESForm_IsCreated(this) && !BSTSingletonSDMBase_pinstanceS_TESDataHandler->shuttingDown && parent && child) {
         uint32_t low = child->formID;
         uint32_t high = parent->formID;
         if (high < low) {
@@ -186,7 +186,7 @@ __forceinline BGSRelationship::~BGSRelationship()
         }
         const uint64_t key = (static_cast<uint64_t>(high) << 32) | low;
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key, 0);
+        BSCRC32_GenerateCRC_uint64(&hash, key, 0);
         R8250Entry* entries = BGSRelationship_RelationshipMap_pTable;
         if (entries) {
             R8250Entry* entry = &entries[hash & (BGSRelationship_RelationshipMap_uiSize - 1)];
@@ -308,18 +308,18 @@ public:
 
 struct ScrapBuffer
 {
-    void MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(size_t size, size_t alignment);       // constructor: allocates the buffer
+    void MemoryManager_AutoScrapBuffer_ctor_uint64(size_t size, size_t alignment);       // constructor: allocates the buffer
     void MemoryManager_AutoScrapBuffer_dtor();                                         // destructor: frees it
 
     char* m_data;
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;  // memory context of this thread
+extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
 struct FormTypeScope
 {
-    FormTypeScope(uint32_t type) : m_saved(etMemContextS_2) { etMemContextS_2 = type; }
-    void Restore() { etMemContextS_2 = m_saved; }
+    FormTypeScope(uint32_t type) : m_saved(etMemContextS) { etMemContextS = type; }
+    void Restore() { etMemContextS = m_saved; }
     uint32_t m_saved;
 };
 
@@ -455,7 +455,7 @@ bool BGSRelationship::Load(TESFile* file)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(file->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
             char* editorID = buffer.m_data;
             file->GetChunkData(editorID, file->m_chunkSize);
             SetFormEditorID(editorID);
@@ -513,7 +513,7 @@ public:
 };
 
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);                           // looks a form up by its form ID
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);   // CRC32 of a 64-bit key
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);   // CRC32 of a 64-bit key
 
 class TESForm
 {
@@ -559,7 +559,7 @@ public:
 inline uint32_t CalcHash(uint64_t key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, key, 0);
     return hash;
 }
 
@@ -567,13 +567,13 @@ inline uint32_t CalcHash(uint64_t key)
 class RelationshipMap : public BSTScatterTable<uint64_t, uint64_t, RegionLocationHandleMapTag>
 {
 public:
-    bool BSTScatterTableKernel_SetAt_BGSRelationship(void* entries, uint32_t hash, uint64_t& key, BGSRelationship*& value, bool& inserted);
+    bool BSTScatterTableKernel_SetAt_uint64_BGSRelationship_NoOpPreviousValueFunctor(void* entries, uint32_t hash, uint64_t& key, BGSRelationship*& value, bool& inserted);
 
     __forceinline void Insert(uint64_t key, BGSRelationship* value)
     {
         const uint32_t hash = CalcHash(key);
         bool inserted;
-        while (!BSTScatterTableKernel_SetAt_BGSRelationship(m_entries, hash, key, value, inserted))
+        while (!BSTScatterTableKernel_SetAt_uint64_BGSRelationship_NoOpPreviousValueFunctor(m_entries, hash, key, value, inserted))
             Grow();
     }
 
@@ -582,12 +582,12 @@ public:
 };
 
 extern RelationshipMap BGSRelationship_RelationshipMap_at_8;
-extern __declspec(thread) uint32_t etMemContextS_2;  // form type being initialized on this thread
+extern __declspec(thread) uint32_t etMemContextS;  // form type being initialized on this thread
 
 struct FormTypeScope
 {
-    FormTypeScope(uint32_t type) : m_saved(etMemContextS_2) { etMemContextS_2 = type; }
-    void Restore() { etMemContextS_2 = m_saved; }
+    FormTypeScope(uint32_t type) : m_saved(etMemContextS) { etMemContextS = type; }
+    void Restore() { etMemContextS = m_saved; }
     uint32_t m_saved;
 };
 
@@ -638,7 +638,7 @@ void BGSRelationship::InitItemImpl()
 }   // namespace ns_BGSRelationship_InitItemImpl
 
 // @f4 0x1405887b0
-namespace ns_BGSRelationship_GetRelationshipLevel_void {
+namespace ns_BGSRelationship_GetRelationshipLevel {
 struct Record
 {
     unsigned __int64 unk00;
@@ -650,14 +650,14 @@ struct Record
     unsigned __int64 unk30;
     unsigned int value;
 };
-unsigned int BGSRelationship_GetRelationshipLevel_void(const Record* record)
+unsigned int BGSRelationship_GetRelationshipLevel(const Record* record)
 {
     return record->value & 0x7fffffffu;
 }
-}   // namespace ns_BGSRelationship_GetRelationshipLevel_void
+}   // namespace ns_BGSRelationship_GetRelationshipLevel
 
 // @f4 0x1405887c0
-namespace ns_BGSRelationship_SetRelationshipLevel_BGSRelationship_RELATIONSHIP_LEVEL {
+namespace ns_BGSRelationship_SetRelationshipLevel {
 class Object;
 
 class Object
@@ -682,13 +682,13 @@ public:
 	unsigned int u38;
 };
 
-void BGSRelationship_SetRelationshipLevel_BGSRelationship_RELATIONSHIP_LEVEL(Object* apThis, unsigned int auiArg1)
+void BGSRelationship_SetRelationshipLevel(Object* apThis, unsigned int auiArg1)
 {
 	apThis->u38 = apThis->u38 & 0x80000000;
 	apThis->u38 = apThis->u38 | (unsigned int)auiArg1;
 	apThis->V13(2);
 }
-}   // namespace ns_BGSRelationship_SetRelationshipLevel_BGSRelationship_RELATIONSHIP_LEVEL
+}   // namespace ns_BGSRelationship_SetRelationshipLevel
 
 // @f4 0x1405887e0
 namespace ns_BGSRelationship_GetSecret {
@@ -843,7 +843,7 @@ uint32_t BGSRelationship_NumericValueToRelationship(uint32_t value)
 }   // namespace ns_BGSRelationship_NumericValueToRelationship
 
 // @f4 0x140588c20
-namespace ns_BGSRelationship_GetRelationshipLevel_TESNPC_TESNPC {
+namespace ns_BGSRelationship_GetRelationshipLevel_TESNPC {
 // The rank of the relationship between two NPCs (its packed data without the top bit), or 4 when they have none.
 // Written after the matched Skyrim SE source of the same function (skyrim_decomp, CC0).
 
@@ -867,14 +867,14 @@ public:
 
 BGSRelationship* BGSRelationship_GetRelationship(TESNPC* first, TESNPC* second);
 
-int32_t BGSRelationship_GetRelationshipLevel_TESNPC_TESNPC(TESNPC* first, TESNPC* second)
+int32_t BGSRelationship_GetRelationshipLevel_TESNPC(TESNPC* first, TESNPC* second)
 {
     BGSRelationship* relationship = BGSRelationship_GetRelationship(first, second);
     if (relationship)
         return relationship->packedData & 0x7FFFFFFF;
     return 4;
 }
-}   // namespace ns_BGSRelationship_GetRelationshipLevel_TESNPC_TESNPC
+}   // namespace ns_BGSRelationship_GetRelationshipLevel_TESNPC
 
 // @f4 0x140588c50
 namespace ns_BGSRelationship_GetRelationshipLevelValue {
@@ -992,7 +992,7 @@ struct Object {
 
 void TESForm_SaveGame(Source* source, Object* array);
 bool TESForm_IsCreated(Source* source);
-void BGSSaveGameBuffer_SaveFormID_TESForm_u_int(Object* array, uint64_t value, int options);
+void BGSSaveGameBuffer_SaveFormID_TESForm(Object* array, uint64_t value, int options);
 void BGSSaveGameBuffer_ExpandBuffer(Object* array, uint32_t capacity);
 
 void BGSRelationship_SaveGame(Source* source, Object* array)
@@ -1001,9 +1001,9 @@ void BGSRelationship_SaveGame(Source* source, Object* array)
 
     if (TESForm_IsCreated(source))
     {
-        BGSSaveGameBuffer_SaveFormID_TESForm_u_int(array, source->value1, 0);
-        BGSSaveGameBuffer_SaveFormID_TESForm_u_int(array, source->value2, 0);
-        BGSSaveGameBuffer_SaveFormID_TESForm_u_int(array, source->value3, 0);
+        BGSSaveGameBuffer_SaveFormID_TESForm(array, source->value1, 0);
+        BGSSaveGameBuffer_SaveFormID_TESForm(array, source->value2, 0);
+        BGSSaveGameBuffer_SaveFormID_TESForm(array, source->value3, 0);
     }
 
     uint32_t flags = *(uint32_t*)array->flagBytes;
@@ -1097,14 +1097,14 @@ struct RelationMap {
 };
 
 extern RelationMap BGSRelationship_RelationshipMap_at_8;
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 
 struct MemoryContext {
   unsigned previous;
-  explicit MemoryContext(unsigned category) throw() : previous(etMemContextS_2) {
-    etMemContextS_2 = category;
+  explicit MemoryContext(unsigned category) throw() : previous(etMemContextS) {
+    etMemContextS = category;
   }
-  ~MemoryContext() throw() { etMemContextS_2 = previous; }
+  ~MemoryContext() throw() { etMemContextS = previous; }
 };
 
 // src: PC_PDB_2019 0x140588fe0
@@ -1154,7 +1154,7 @@ extern Entry* BGSRelationship_RelationshipMap_pTable;
 extern uint32_t BGSRelationship_RelationshipMap_uiSize;
 extern Entry* BGSRelationship_RelationshipMap_pTerminator;
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
 static Entry* Find(uint32_t hash, uint64_t key)
 {
@@ -1194,7 +1194,7 @@ void* BGSRelationship_GetRelationship(Object* a, Object* b)
         }
         uint64_t key = ((uint64_t)hi << 32) | lo;
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key, 0);
+        BSCRC32_GenerateCRC_uint64(&hash, key, 0);
         Entry* found = Find(hash, key);
         if (found)
             result = found->value;
@@ -1204,69 +1204,69 @@ void* BGSRelationship_GetRelationship(Object* a, Object* b)
 }   // namespace ns_BGSRelationship_GetRelationship
 
 // @f4 0x1405892a0
-namespace ns_lambda_255561d0_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSRelationship_lambda_255561d0_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_255561d0_operator_call(const uint32_t& key, void* const& item)
+bool BGSRelationship_lambda_255561d0_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_255561d0_operator_call
+}   // namespace ns_BGSRelationship_lambda_255561d0_operator_call
 
 // @f4 0x140589320
-namespace ns_lambda_d6f5579a_operator_call {
+namespace ns_BGSRelationship_lambda_d6f5579a_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_d6f5579a_operator_call(uint32_t* key, uint64_t* value) {
+bool BGSRelationship_lambda_d6f5579a_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_d6f5579a_operator_call
+}   // namespace ns_BGSRelationship_lambda_d6f5579a_operator_call
 
 // @f4 0x1405893b0
-namespace ns_lambda_a46d01c5_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSRelationship_lambda_a46d01c5_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_a46d01c5_operator_call(void*, void* entry)
+bool BGSRelationship_lambda_a46d01c5_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_a46d01c5_operator_call
+}   // namespace ns_BGSRelationship_lambda_a46d01c5_operator_call
 
 // @f4 0x1405893d0
-namespace ns_lambda_a46d01c5_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSRelationship_lambda_a46d01c5_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_a46d01c5_helper_func_cdecl(void* const& item)
+bool BGSRelationship_lambda_a46d01c5_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_a46d01c5_helper_func_cdecl
+}   // namespace ns_BGSRelationship_lambda_a46d01c5_helper_func_cdecl
 
 // @f4 0x140589420
-namespace ns_lambda_bc5d60b4_operator_call {
+namespace ns_BGSRelationship_lambda_bc5d60b4_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -1286,24 +1286,24 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool lambda_bc5d60b4_operator_call(void* unused, Record** recordSlot) {
+bool BGSRelationship_lambda_bc5d60b4_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_bc5d60b4_operator_call
+}   // namespace ns_BGSRelationship_lambda_bc5d60b4_operator_call
 
 // @f4 0x140589470
-namespace ns_lambda_bc5d60b4_helper_func_cdecl {
+namespace ns_BGSRelationship_lambda_bc5d60b4_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1311,23 +1311,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_bc5d60b4_helper_func_cdecl(ManagedObject* const& object)
+bool BGSRelationship_lambda_bc5d60b4_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_bc5d60b4_helper_func_cdecl
+}   // namespace ns_BGSRelationship_lambda_bc5d60b4_helper_func_cdecl
 
 // @f4 0x1405894d0
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSRelationship {
@@ -1382,7 +1382,7 @@ bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, 
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSRelationship
 
 // @f4 0x1405895a0
-namespace ns_BSTScatterTableKernel_GetAt_BGSRelationship {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BGSRelationship_BGSRelationship {
 struct BucketNode {
     unsigned long long key;                   // +0x00
     unsigned long long value;                 // +0x08
@@ -1397,7 +1397,7 @@ struct HashMapCtl {
     BucketNode* end;                          // +0x10
 };
 
-bool BSTScatterTableKernel_GetAt_BGSRelationship(HashMapCtl* map, BucketNode** table, unsigned int want,
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BGSRelationship_BGSRelationship(HashMapCtl* map, BucketNode** table, unsigned int want,
                    const unsigned long long* keyp, unsigned long long* outValue)
 {
     BucketNode* hit = NULL;
@@ -1422,7 +1422,7 @@ bool BSTScatterTableKernel_GetAt_BGSRelationship(HashMapCtl* map, BucketNode** t
     }
     return found;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSRelationship
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BGSRelationship_BGSRelationship
 
 // @f4 0x140589620
 namespace ns_BGSLoadGameBuffer_LoadFormID_BGSAssociationType {
@@ -1445,7 +1445,7 @@ bool BGSLoadGameBuffer_LoadFormID_BGSAssociationType(Reader* reader, BGSAssociat
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSAssociationType
 
 // @f4 0x140589680
-namespace ns_BSTScatterTableKernel_SetAt_BGSRelationship {
+namespace ns_BSTScatterTableKernel_SetAt_uint64_BGSRelationship_NoOpPreviousValueFunctor {
 // BSTScatterTable<uint64_t, uint64_t>  // src: modding community
 struct ScatterTableEntry {
     uint64_t           key;
@@ -1462,7 +1462,7 @@ struct ScatterTableEntry {
 struct BSTScatterTable;
 
 extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BGSRelationship(BSTScatterTable* table, ScatterTableEntry* entries);
-extern "C" void               BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
+extern "C" void               BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 
 struct BSTScatterTable {
     uint32_t           flagsOrReserved;
@@ -1472,14 +1472,14 @@ struct BSTScatterTable {
     ScatterTableEntry* sentinel;
 
     // BSTScatterTable<uint64_t, uint64_t>::InsertEntry instantiation; exact owner unverified
-    bool BSTScatterTableKernel_SetAt_BGSRelationship(
+    bool BSTScatterTableKernel_SetAt_uint64_BGSRelationship_NoOpPreviousValueFunctor(
         ScatterTableEntry* entries,
         uint32_t           hash,
         const uint64_t*    key,
         const uint64_t*    value);
 };
 
-bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSRelationship(
+bool BSTScatterTable::BSTScatterTableKernel_SetAt_uint64_BGSRelationship_NoOpPreviousValueFunctor(
     ScatterTableEntry* entries,
     uint32_t           hash,
     const uint64_t*    key,
@@ -1506,7 +1506,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSRelationship(
                 ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSRelationship(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&existingHash, entry->key, 0);
+                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
                     ScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
                         freeEntry->Set(*key, *value, entry->next);
@@ -1530,10 +1530,10 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSRelationship(
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSRelationship
+}   // namespace ns_BSTScatterTableKernel_SetAt_uint64_BGSRelationship_NoOpPreviousValueFunctor
 
 // @f4 0x1405897f0
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSRelationship {
+namespace ns_BSTScatterTableBase_SetAtImpl_uint64_BGSRelationship_BSTScatterTableKernel {
 struct ScatterTable {
     uint64_t state;
     uint64_t count;
@@ -1543,20 +1543,20 @@ struct ScatterTable {
 };
 
 void BSTScatterTableBase_Rehash_BGSRelationship(ScatterTable* table);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt_BGSRelationship(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
+bool BSTScatterTableKernel_SetAt_uint64_BGSRelationship_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BGSRelationship(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+void BSTScatterTableBase_SetAtImpl_uint64_BGSRelationship_BSTScatterTableKernel(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BGSRelationship(table, table->entries, keyHash, key, value, extra)) {
+    while (!BSTScatterTableKernel_SetAt_uint64_BGSRelationship_NoOpPreviousValueFunctor(table, table->entries, keyHash, key, value, extra)) {
         BSTScatterTableBase_Rehash_BGSRelationship(table);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSRelationship
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint64_BGSRelationship_BSTScatterTableKernel
 
 // @f4 0x140589990
 namespace ns_ConcreteFormFactory_BGSRelationship_125_ctor {
@@ -1620,7 +1620,7 @@ struct Collection {
     Entry* entries;
 };
 
-void BSTScatterTableKernel_NoOpFunctor_u_int64_BGSRelationship(Entry* entry, void** owner);
+void BSTScatterTableKernel_NoOpFunctor_BGSRelationship(Entry* entry, void** owner);
 extern char MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* heap, uint32_t* flags);
@@ -1634,7 +1634,7 @@ void BSTScatterTableBase_dtor_BGSRelationship(Collection* object)
         uint32_t count = object->size;
         while (count-- != 0) {
             if (entry->data) {
-                BSTScatterTableKernel_NoOpFunctor_u_int64_BGSRelationship(entry, &entry->owner);
+                BSTScatterTableKernel_NoOpFunctor_BGSRelationship(entry, &entry->owner);
                 entry->data = 0;
             }
             ++entry;
@@ -1839,7 +1839,7 @@ Result1* ConcreteFormFactory_BGSRelationship_125_Create()
 }   // namespace ns_ConcreteFormFactory_BGSRelationship_125_Create
 
 // @f4 0x140589de0
-namespace ns_BSTScatterTableKernel_GetAt_BGSRelationship_2 {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BGSRelationship_BGSRelationship_2 {
 // One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
 struct ScatterEntry24 {
     uint64_t key;          // 00
@@ -1863,7 +1863,7 @@ inline ScatterEntry24* SlotFor(const ScatterTable24* table, ScatterEntry24* entr
 }
 
 // src: reasoned name. Looks up key in the chain for hash; returns its entry, or NULL.
-ScatterEntry24* BSTScatterTableKernel_GetAt_BGSRelationship_2(ScatterTable24* table, ScatterEntry24* entries, uint32_t hash, const uint64_t* key)
+ScatterEntry24* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BGSRelationship_BGSRelationship_2(ScatterTable24* table, ScatterEntry24* entries, uint32_t hash, const uint64_t* key)
 {
     ScatterEntry24* result = NULL;
     if (entries) {
@@ -1880,11 +1880,11 @@ ScatterEntry24* BSTScatterTableKernel_GetAt_BGSRelationship_2(ScatterTable24* ta
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSRelationship_2
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BGSRelationship_BGSRelationship_2
 
 // @f4 0x140589e40
-namespace ns_BSTScatterTableBase_GetAtImpl_u_int64_BGSRelationship {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t *hash, const void *key, uint32_t unk);
+namespace ns_BSTScatterTableBase_GetAtImpl_BGSRelationship {
+void BSCRC32_GenerateCRC_uint64(uint32_t *hash, const void *key, uint32_t unk);
 
 // One chained entry of the map: the key, the value and the next entry.
 struct HashEntry {
@@ -1904,10 +1904,10 @@ struct HashTable {
     HashEntry *buckets;   // +0x20
 };
 
-bool BSTScatterTableBase_GetAtImpl_u_int64_BGSRelationship(HashTable *table, const void **key, uint64_t *out)
+bool BSTScatterTableBase_GetAtImpl_BGSRelationship(HashTable *table, const void **key, uint64_t *out)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
 
     HashEntry *found = 0;
     HashEntry *buckets = table->buckets;
@@ -1933,7 +1933,7 @@ bool BSTScatterTableBase_GetAtImpl_u_int64_BGSRelationship(HashTable *table, con
 
     return result;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_u_int64_BGSRelationship
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSRelationship
 
 // @f4 0x140589ee0
 namespace ns_ConcreteFormFactory_BGSRelationship_125_GetFormID {
@@ -2071,8 +2071,8 @@ uint64_t BGSRelationship_GetRelationshipKey(uint32_t a, uint32_t b)
 }   // namespace ns_BGSRelationship_GetRelationshipKey
 
 // @f4 0x140589fb0
-namespace ns_BSTScatterTableKernel_HashToEntry_BGSRelationship {
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSRelationship(void* rcx, uint64_t rdx, uint32_t r8) {
+namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_uint64_BGSRelationship_BGSRelationship {
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_uint64_BGSRelationship_BGSRelationship(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
     uint64_t mask = static_cast<uint64_t>(r8);
@@ -2082,11 +2082,11 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSRelationship(void* rcx,
 
     return rdx + (offset * 8);
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BGSRelationship
+}   // namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_uint64_BGSRelationship_BGSRelationship
 
 // @f4 0x140589fd0
-namespace ns_BSTScatterTableKernel_HashToEntry_BGSRelationship_2 {
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSRelationship_2(void* rcx, uint64_t rdx, uint32_t r8) {
+namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_uint64_BGSRelationship_BGSRelationship_2 {
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_uint64_BGSRelationship_BGSRelationship_2(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
     uint64_t mask = static_cast<uint64_t>(r8);
@@ -2096,7 +2096,7 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSRelationship_2(void* rc
 
     return rdx + (offset * 8);
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BGSRelationship_2
+}   // namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_uint64_BGSRelationship_BGSRelationship_2
 
 // @f4 0x140589ff0
 namespace ns_BSTScatterTableKernel_HashToIndex_BGSRelationship {
@@ -2162,12 +2162,12 @@ unsigned int BGSAssociationType_QFamilyAssociation(const Record* record)
 
 // @f4 0x14058a030
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSRelationship {
-extern void* BSTScatterTableKernel_deadbeef_122;
+extern void* BSTScatterTableKernel_deadbeef_BGSRelationship;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x143714560.
 void* BSTScatterTableKernel_QTerminatorAddr_BGSRelationship()
 {
-    return &BSTScatterTableKernel_deadbeef_122;
+    return &BSTScatterTableKernel_deadbeef_BGSRelationship;
 }
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSRelationship
 
@@ -2182,7 +2182,7 @@ extern "C" void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uin
 // src: reasoned
 extern "C" void MemoryManager_Deallocate(MemoryManager* manager, void* ptr, bool aligned);
 // src: reasoned
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
+extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 
 // src: reasoned
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
@@ -2228,7 +2228,7 @@ struct BSTScatterTable {
 typedef BSTScatterTable<uint64_t, uint64_t, RegionLocationHandleMapTag> RegionLocationScatterTable;
 
 // src: reasoned
-extern "C" void BSTScatterTableKernel_SetAt_BGSRelationship_2(
+extern "C" void BSTScatterTableKernel_SetAt_uint64_BGSRelationship_BSTScatterTableHeapAllocator(
     RegionLocationScatterTable* table,
     RegionLocationScatterTable::Entry* entries,
     uint32_t hash,
@@ -2267,8 +2267,8 @@ void BSTScatterTable<uint64_t, uint64_t, RegionLocationHandleMapTag>::Grow() {
             --remaining;
             if (entry->next != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, entry->key, 0);
-                BSTScatterTableKernel_SetAt_BGSRelationship_2(this, entries, hash, entry);
+                BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
+                BSTScatterTableKernel_SetAt_uint64_BGSRelationship_BSTScatterTableHeapAllocator(this, entries, hash, entry);
             }
             ++entry;
         }
@@ -2294,7 +2294,7 @@ struct UnkOwner
     UnkTable table;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 void BSTScatterTableKernel_ConditionalRemoveAt_BGSRelationship(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
 
 void BSTHashMapBase_Remove_BGSRelationship(UnkOwner* owner, uint64_t* key)
@@ -2302,7 +2302,7 @@ void BSTHashMapBase_Remove_BGSRelationship(UnkOwner* owner, uint64_t* key)
     UnkTable* table = &owner->table;
     uint32_t hash;
     bool result;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     BSTScatterTableKernel_ConditionalRemoveAt_BGSRelationship(table, table->unk20, hash, key, &result);
 }
 }   // namespace ns_BSTHashMapBase_Remove_BGSRelationship
@@ -2326,21 +2326,21 @@ struct HashedNameTable
     void* buckets;
 };
 
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned* hashOut, const char* name, int flags);
+extern void BSCRC32_GenerateCRC_uint64(unsigned* hashOut, const char* name, int flags);
 extern void BSTScatterTableKernel_ConditionalRemoveAt_BGSRelationship(HashedNameTable* table, void* buckets, unsigned hash, const char** name, bool* inserted);
 
 // src: reasoned name, twin of 0x140610a00 (hashes the string, then inserts it into the table's buckets)
 void InsertHashedName(HashedNameTable* table, const char** name)
 {
     unsigned hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *name, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *name, 0);
     bool inserted;
     BSTScatterTableKernel_ConditionalRemoveAt_BGSRelationship(table, table->buckets, hash, name, &inserted);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_BGSRelationship
 
 // @f4 0x14058a220
-namespace ns_BSTScatterTableKernel_SetAt_BGSRelationship_2 {
+namespace ns_BSTScatterTableKernel_SetAt_uint64_BGSRelationship_BSTScatterTableHeapAllocator {
 struct HashEntry
 {
     uint64_t key;
@@ -2358,9 +2358,9 @@ struct HashTable
 };
 
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSRelationship(HashTable* table, HashEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t key, uint32_t seed);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-bool BSTScatterTableKernel_SetAt_BGSRelationship_2(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
+bool BSTScatterTableKernel_SetAt_uint64_BGSRelationship_BSTScatterTableHeapAllocator(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
 {
     bool inserted = false;
     if (entries) {
@@ -2372,7 +2372,7 @@ bool BSTScatterTableKernel_SetAt_BGSRelationship_2(HashTable* table, HashEntry* 
         } else {
             HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSRelationship(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), entry, sizeof(*entry));
@@ -2391,10 +2391,10 @@ bool BSTScatterTableKernel_SetAt_BGSRelationship_2(HashTable* table, HashEntry* 
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSRelationship_2
+}   // namespace ns_BSTScatterTableKernel_SetAt_uint64_BGSRelationship_BSTScatterTableHeapAllocator
 
 // @f4 0x14058a370
-namespace ns_BSTScatterTableBase_SetAtImpl_u_int64_BGSRelationship {
+namespace ns_BSTScatterTableBase_SetAtImpl_uint64_BGSRelationship_BSTScatterTableHeapAllocator {
 struct HashMap
 {
     uint64_t unk00;
@@ -2404,20 +2404,20 @@ struct HashMap
     void* entries;  // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BGSRelationship(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_uint64_BGSRelationship_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BGSRelationship(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_u_int64_BGSRelationship(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_uint64_BGSRelationship_BSTScatterTableHeapAllocator(HashMap* map, void** key, void** value)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BGSRelationship(map, map->entries, keyHash, key, value, &result))
+    while (!BSTScatterTableKernel_SetAt_uint64_BGSRelationship_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
         BSTScatterTableBase_Rehash_BGSRelationship(map);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_u_int64_BGSRelationship
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint64_BGSRelationship_BSTScatterTableHeapAllocator
 
 // @f4 0x1429d4980
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSRelationship {
@@ -2450,34 +2450,34 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSRelationship
 
 // @f4 0x1429d49c0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSRelationship {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSRelationship;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSRelationship {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSRelationship;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSRelationship(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSRelationship);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSRelationship(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSRelationship);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSRelationship
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSRelationship
 
 // @f4 0x1429d49d0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSRelationship_2 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSRelationship_2;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSRelationship {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSRelationship;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSRelationship_2(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSRelationship_2);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSRelationship(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSRelationship);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSRelationship_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSRelationship
 
 // @f4 0x1429d49e0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSRelationship_3 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSRelationship_3;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSRelationship {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSRelationship;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSRelationship_3(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSRelationship_3);
+void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSRelationship(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSRelationship);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSRelationship_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSRelationship
 
 // @f4 0x1429d49f0
 namespace ns_init_BGSRelationship_RelationshipMap {
@@ -2515,11 +2515,11 @@ void init_DEG_1_BGSRelationship()
 // @f4 0x1429d4a40
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSRelationship {
 extern unsigned char EmptyIdentifierSC_BGSRelationship[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_BGSRelationship()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BGSRelationship, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSRelationship, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSRelationship
 
@@ -2627,12 +2627,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -2644,31 +2644,31 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSRelationship
 
 // @f4 0x142b6dc50
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSRelationship {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSRelationship {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSRelationship()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSRelationship()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSRelationship
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSRelationship
 
 // @f4 0x142b6dc60
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSRelationship_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSRelationship {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSRelationship_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSRelationship()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSRelationship_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSRelationship
 
 // @f4 0x142b6dc70
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSRelationship_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSRelationship {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSRelationship_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSRelationship()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSRelationship_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSRelationship
 
 // @f4 0x142b6dc80
 namespace ns_atexit_BGSRelationship_RelationshipMap {

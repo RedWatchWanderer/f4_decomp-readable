@@ -1,3287 +1,3591 @@
 // Functions of shared/misc/Workshop in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include <xmmintrin.h>
-#include "hkPlanarPrelude.h"
-#include <stdint.h>
 #include "BSTArray.h"
-#include <new>
 #include <intrin.h>
+#include "MemoryManager.h"
+#include "BSScrapArray.h"
+#include "BSSpinLock.h"
+#include <stdint.h>
+#include <xmmintrin.h>
+#include <emmintrin.h>
+#include "NiRefObject.h"
 #include "NiPoint3.h"
+#include <string.h>
+#include "BSSimpleList.h"
+#include "TESForm.h"
 
-// @f4 0x14022b0f0
-namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_0ea8e36a {
-struct Node;
-struct Leaf;
+// @f4 0x1401edcb0
+namespace ns_hkMath_quadAsin_Workshop {
+extern __m128 hkMath_hkSse_signMask;
+extern __m128 hkMath_hkSse_floatOne;
+extern __m128 hkMath_hkSse_floatHalf;
+extern __m128 hkMath_hkSse_piOver2;
+extern __m128 linearLimit_Workshop;
+extern __m128 coeff4_Workshop;
+extern __m128 coeff3_Workshop;
+extern __m128 coeff2_Workshop;
+extern __m128 coeff1_Workshop;
+extern __m128 coeff0_Workshop;
 
-// A scene object: either a leaf the visitor handles, or a node whose children are visited in turn.
-class Object {
+// Four-lane arcsine: polynomial on |x| <= 0.5, half-angle identity above it.
+// src: Havok 2014.1.0 SDK (hkSseMathFuncs.inl, quadAsin)
+__m128 hkMath_quadAsin_Workshop(const __m128* input) {
+    __m128 a = _mm_andnot_ps(hkMath_hkSse_signMask, *input);
+    a = _mm_min_ps(hkMath_hkSse_floatOne, a);
+    __m128 sign = _mm_and_ps(hkMath_hkSse_signMask, *input);
+
+    __m128 lessLimit = _mm_cmplt_ps(a, linearLimit_Workshop);
+
+    __m128 zGT = _mm_mul_ps(hkMath_hkSse_floatHalf, _mm_sub_ps(hkMath_hkSse_floatOne, a));
+    __m128 xGT = _mm_sqrt_ps(zGT);
+
+    __m128 xLE = a;
+    __m128 zLE = _mm_mul_ps(xLE, xLE);
+
+    __m128 rangeMask = _mm_cmpgt_ps(a, hkMath_hkSse_floatHalf);
+    __m128 x = _mm_or_ps(_mm_andnot_ps(rangeMask, xLE), _mm_and_ps(rangeMask, xGT));
+    __m128 z = _mm_or_ps(_mm_andnot_ps(rangeMask, zLE), _mm_and_ps(rangeMask, zGT));
+
+    __m128 zz = _mm_mul_ps(coeff4_Workshop, z);
+    zz = _mm_add_ps(coeff3_Workshop, zz);
+    zz = _mm_mul_ps(zz, z);
+    zz = _mm_add_ps(coeff2_Workshop, zz);
+    zz = _mm_mul_ps(zz, z);
+    zz = _mm_add_ps(coeff1_Workshop, zz);
+    zz = _mm_mul_ps(zz, z);
+    zz = _mm_add_ps(coeff0_Workshop, zz);
+    zz = _mm_mul_ps(zz, z);
+    zz = _mm_mul_ps(zz, x);
+    zz = _mm_add_ps(zz, x);
+
+    __m128 zzGT = _mm_add_ps(zz, zz);
+    zzGT = _mm_sub_ps(hkMath_hkSse_piOver2, zzGT);
+    zz = _mm_or_ps(_mm_andnot_ps(rangeMask, zz), _mm_and_ps(rangeMask, zzGT));
+
+    zz = _mm_or_ps(_mm_andnot_ps(lessLimit, zz), _mm_and_ps(lessLimit, a));
+
+    return _mm_xor_ps(zz, sign);
+}
+}   // namespace ns_hkMath_quadAsin_Workshop
+
+// @f4 0x1401eddb0
+namespace ns_hkMath_quadAcos_Workshop {
+extern const __m128 hkMath_hkSse_floatOne;
+extern const __m128 hkMath_hkSse_signMask;
+extern const __m128 coeff4_Workshop;
+extern const __m128 hkMath_hkSse_floatHalf;
+extern const __m128 linearLimit_Workshop;
+extern const __m128 hkMath_hkSse_piOver2;
+extern const __m128 coeff3_Workshop;
+extern const __m128 coeff2_Workshop;
+extern const __m128 coeff1_Workshop;
+extern const __m128 coeff0_Workshop;
+
+// Four-wide polynomial approximation with a half-angle reduction above one half.
+__m128 hkMath_quadAcos_Workshop(__m128 value)
+{
+    __m128 magnitude = _mm_min_ps(hkMath_hkSse_floatOne, _mm_andnot_ps(hkMath_hkSse_signMask, value));
+    __m128 sign = _mm_and_ps(value, hkMath_hkSse_signMask);
+    __m128 reduced = _mm_mul_ps(_mm_sub_ps(hkMath_hkSse_floatOne, magnitude), hkMath_hkSse_floatHalf);
+    __m128 isSmall = _mm_cmplt_ps(magnitude, linearLimit_Workshop);
+    __m128 isLarge = _mm_cmplt_ps(hkMath_hkSse_floatHalf, magnitude);
+    __m128 root = _mm_sqrt_ps(reduced);
+    __m128 x = _mm_or_ps(_mm_and_ps(root, isLarge), _mm_andnot_ps(isLarge, magnitude));
+    __m128 y = _mm_or_ps(_mm_andnot_ps(isLarge, _mm_mul_ps(magnitude, magnitude)), _mm_and_ps(isLarge, reduced));
+    __m128 poly = _mm_mul_ps(coeff4_Workshop, y);
+    poly = _mm_mul_ps(_mm_add_ps(poly, coeff3_Workshop), y);
+    poly = _mm_mul_ps(_mm_add_ps(poly, coeff2_Workshop), y);
+    poly = _mm_mul_ps(_mm_add_ps(poly, coeff1_Workshop), y);
+    poly = _mm_mul_ps(_mm_add_ps(poly, coeff0_Workshop), y);
+    __m128 result = _mm_add_ps(_mm_mul_ps(poly, x), x);
+    __m128 folded = _mm_or_ps(_mm_and_ps(_mm_sub_ps(hkMath_hkSse_piOver2, _mm_add_ps(result, result)), isLarge), _mm_andnot_ps(isLarge, result));
+    __m128 selected = _mm_or_ps(_mm_andnot_ps(isSmall, folded), _mm_and_ps(isSmall, magnitude));
+    return _mm_sub_ps(hkMath_hkSse_piOver2, _mm_xor_ps(selected, sign));
+}
+}   // namespace ns_hkMath_quadAcos_Workshop
+
+// @f4 0x1401eded0
+namespace ns_hkMath_acos_Workshop {
+extern __m128 hkMath_hkSse_signMask;
+extern __m128 hkMath_hkSse_floatOne;
+extern __m128 hkMath_hkSse_floatHalf;
+extern __m128 hkMath_hkSse_piOver2;
+extern __m128 linearLimit_Workshop;
+extern __m128 coeff4_Workshop;
+extern __m128 coeff3_Workshop;
+extern __m128 coeff2_Workshop;
+extern __m128 coeff1_Workshop;
+extern __m128 coeff0_Workshop;
+
+// Scalar inverse-trigonometric approximation computed in vector registers.
+float hkMath_acos_Workshop(float value)
+{
+    __m128 input = _mm_load_ss(&value);
+    __m128 sign = _mm_and_ps(hkMath_hkSse_signMask, input);
+    __m128 magnitude = _mm_andnot_ps(hkMath_hkSse_signMask, input);
+    __m128 clamped = _mm_min_ps(hkMath_hkSse_floatOne, magnitude);
+    __m128 remainder = _mm_sub_ps(hkMath_hkSse_floatOne, clamped);
+    __m128 small = _mm_cmplt_ps(clamped, linearLimit_Workshop);
+    __m128 halved = _mm_mul_ps(remainder, hkMath_hkSse_floatHalf);
+    __m128 large = _mm_cmplt_ps(hkMath_hkSse_floatHalf, clamped);
+    __m128 root = _mm_sqrt_ps(halved);
+    __m128 maskedRoot = _mm_and_ps(root, large);
+    __m128 maskedClamped = _mm_andnot_ps(large, clamped);
+    __m128 base = _mm_or_ps(maskedRoot, maskedClamped);
+    __m128 square = _mm_mul_ps(clamped, clamped);
+    __m128 maskedSquare = _mm_andnot_ps(large, square);
+    __m128 maskedHalved = _mm_and_ps(large, halved);
+    __m128 arg = _mm_or_ps(maskedSquare, maskedHalved);
+    __m128 poly = _mm_mul_ps(arg, coeff4_Workshop);
+    poly = _mm_add_ps(poly, coeff3_Workshop);
+    poly = _mm_mul_ps(poly, arg);
+    poly = _mm_add_ps(poly, coeff2_Workshop);
+    poly = _mm_mul_ps(poly, arg);
+    poly = _mm_add_ps(poly, coeff1_Workshop);
+    poly = _mm_mul_ps(poly, arg);
+    poly = _mm_add_ps(poly, coeff0_Workshop);
+    poly = _mm_mul_ps(poly, arg);
+    __m128 scaled = _mm_mul_ps(poly, base);
+    __m128 biased = _mm_add_ps(scaled, base);
+    __m128 doubled = _mm_add_ps(biased, biased);
+    __m128 reflected = _mm_sub_ps(hkMath_hkSse_piOver2, doubled);
+    __m128 maskedReflected = _mm_and_ps(reflected, large);
+    __m128 maskedBiased = _mm_andnot_ps(large, biased);
+    __m128 result = _mm_or_ps(maskedReflected, maskedBiased);
+    __m128 maskedResult = _mm_andnot_ps(small, result);
+    __m128 maskedClampedSmall = _mm_and_ps(small, clamped);
+    result = _mm_or_ps(maskedResult, maskedClampedSmall);
+    result = _mm_xor_ps(result, sign);
+    result = _mm_sub_ps(hkMath_hkSse_piOver2, result);
+    return _mm_cvtss_f32(result);
+}
+}   // namespace ns_hkMath_acos_Workshop
+
+// @f4 0x1401f4010
+namespace ns_Workshop_RegisterForPowerOff {
+struct Object;
+struct Owner;
+Owner* Workshop_QSource_Workshop_PowerOffEvent(Object* object);
+void BSTEventSource_Workshop_PowerOffEvent_RegisterSink(Owner* owner, Object* object);
+
+// Passes the object to the owner the first helper finds for it.
+void Workshop_RegisterForPowerOff(Object* object)
+{
+    BSTEventSource_Workshop_PowerOffEvent_RegisterSink(Workshop_QSource_Workshop_PowerOffEvent(object), object);
+}
+}   // namespace ns_Workshop_RegisterForPowerOff
+
+// @f4 0x1401f4040
+namespace ns_Workshop_UnregisterForPowerOff {
+struct Object;
+struct Owner;
+Owner* Workshop_QSource_Workshop_PowerOffEvent(Object* object);
+void BSTEventSource_Workshop_PowerOffEvent_UnregisterSink(Owner* owner, Object* object);
+
+// Passes the object to the owner the first helper finds for it.
+void Workshop_UnregisterForPowerOff(Object* object)
+{
+    BSTEventSource_Workshop_PowerOffEvent_UnregisterSink(Workshop_QSource_Workshop_PowerOffEvent(object), object);
+}
+}   // namespace ns_Workshop_UnregisterForPowerOff
+
+// @f4 0x1401f4070
+namespace ns_Workshop_RegisterForBuildableAreaEvent {
+struct Object;
+struct Owner;
+Owner* Workshop_QSource_Workshop_BuildableAreaEvent(Object* object);
+void BSTEventSource_Workshop_BuildableAreaEvent_RegisterSink(Owner* owner, Object* object);
+
+// Passes the object to the owner the first helper finds for it.
+void Workshop_RegisterForBuildableAreaEvent(Object* object)
+{
+    BSTEventSource_Workshop_BuildableAreaEvent_RegisterSink(Workshop_QSource_Workshop_BuildableAreaEvent(object), object);
+}
+}   // namespace ns_Workshop_RegisterForBuildableAreaEvent
+
+// @f4 0x1401f40a0
+namespace ns_Workshop_UnregisterForBuildableAreaEvent {
+struct Object;
+struct Owner;
+Owner* Workshop_QSource_Workshop_BuildableAreaEvent(Object* object);
+void BSTEventSource_Workshop_BuildableAreaEvent_UnregisterSink(Owner* owner, Object* object);
+
+// Passes the object to the owner the first helper finds for it.
+void Workshop_UnregisterForBuildableAreaEvent(Object* object)
+{
+    BSTEventSource_Workshop_BuildableAreaEvent_UnregisterSink(Workshop_QSource_Workshop_BuildableAreaEvent(object), object);
+}
+}   // namespace ns_Workshop_UnregisterForBuildableAreaEvent
+
+// @f4 0x1401f40d0
+namespace ns_Workshop_RegisterForPickRefChangeEvent {
+struct Object;
+struct Owner;
+Owner* Workshop_QSource_PickRefUpdateEvent(Object* object);
+void BSTEventSource_PickRefUpdateEvent_RegisterSink(Owner* owner, Object* object);
+
+// Passes the object to the owner the first helper finds for it.
+void Workshop_RegisterForPickRefChangeEvent(Object* object)
+{
+    BSTEventSource_PickRefUpdateEvent_RegisterSink(Workshop_QSource_PickRefUpdateEvent(object), object);
+}
+}   // namespace ns_Workshop_RegisterForPickRefChangeEvent
+
+// @f4 0x1401f4100
+namespace ns_Workshop_UnregisterForPickRefChangeEvent {
+struct Object;
+struct Owner;
+Owner* Workshop_QSource_PickRefUpdateEvent(Object* object);
+void BSTEventSource_PickRefUpdateEvent_UnregisterSink(Owner* owner, Object* object);
+
+// Passes the object to the owner the first helper finds for it.
+void Workshop_UnregisterForPickRefChangeEvent(Object* object)
+{
+    BSTEventSource_PickRefUpdateEvent_UnregisterSink(Workshop_QSource_PickRefUpdateEvent(object), object);
+}
+}   // namespace ns_Workshop_UnregisterForPickRefChangeEvent
+
+// @f4 0x1401f4130
+namespace ns_Workshop_RegisterForItemScrappedEvent {
+struct Object;
+struct Owner;
+Owner* Workshop_QSource_Workshop_ItemScrappedEvent(Object* object);
+void BSTEventSource_Workshop_ItemScrappedEvent_RegisterSink(Owner* owner, Object* object);
+
+// Passes the object to the owner the first helper finds for it.
+void Workshop_RegisterForItemScrappedEvent(Object* object)
+{
+    BSTEventSource_Workshop_ItemScrappedEvent_RegisterSink(Workshop_QSource_Workshop_ItemScrappedEvent(object), object);
+}
+}   // namespace ns_Workshop_RegisterForItemScrappedEvent
+
+// @f4 0x1401f4160
+namespace ns_Workshop_UnregisterForItemScrappedEvent {
+struct Object;
+struct Owner;
+Owner* Workshop_QSource_Workshop_ItemScrappedEvent(Object* object);
+void BSTEventSource_Workshop_ItemScrappedEvent_UnregisterSink(Owner* owner, Object* object);
+
+// Passes the object to the owner the first helper finds for it.
+void Workshop_UnregisterForItemScrappedEvent(Object* object)
+{
+    BSTEventSource_Workshop_ItemScrappedEvent_UnregisterSink(Workshop_QSource_Workshop_ItemScrappedEvent(object), object);
+}
+}   // namespace ns_Workshop_UnregisterForItemScrappedEvent
+
+// @f4 0x1401f4190
+namespace ns_Workshop_RegisterForWorkshopModeEvent {
+struct Object;
+struct Owner;
+Owner* Workshop_QSource_Workshop_WorkshopModeEvent(Object* object);
+void BSTEventSource_Workshop_WorkshopModeEvent_RegisterSink(Owner* owner, Object* object);
+
+// Passes the object to the owner the first helper finds for it.
+void Workshop_RegisterForWorkshopModeEvent(Object* object)
+{
+    BSTEventSource_Workshop_WorkshopModeEvent_RegisterSink(Workshop_QSource_Workshop_WorkshopModeEvent(object), object);
+}
+}   // namespace ns_Workshop_RegisterForWorkshopModeEvent
+
+// @f4 0x1401f41c0
+namespace ns_Workshop_UnregisterForWorkshopModeEvent {
+struct Object;
+struct Owner;
+Owner* Workshop_QSource_Workshop_WorkshopModeEvent(Object* object);
+void BSTEventSource_Workshop_WorkshopModeEvent_UnregisterSink(Owner* owner, Object* object);
+
+// Passes the object to the owner the first helper finds for it.
+void Workshop_UnregisterForWorkshopModeEvent(Object* object)
+{
+    BSTEventSource_Workshop_WorkshopModeEvent_UnregisterSink(Workshop_QSource_Workshop_WorkshopModeEvent(object), object);
+}
+}   // namespace ns_Workshop_UnregisterForWorkshopModeEvent
+
+// @f4 0x1401f41f0
+namespace ns_Workshop_RegisterForPlacementStatusEvent {
+struct Object;
+struct Owner;
+Owner* Workshop_QSource_Workshop_PlacementStatusEvent(Object* object);
+void BSTEventSource_Workshop_PlacementStatusEvent_RegisterSink(Owner* owner, Object* object);
+
+// Passes the object to the owner the first helper finds for it.
+void Workshop_RegisterForPlacementStatusEvent(Object* object)
+{
+    BSTEventSource_Workshop_PlacementStatusEvent_RegisterSink(Workshop_QSource_Workshop_PlacementStatusEvent(object), object);
+}
+}   // namespace ns_Workshop_RegisterForPlacementStatusEvent
+
+// @f4 0x1401f4220
+namespace ns_Workshop_UnregisterForPlacementStatusEvent {
+struct Object;
+struct Owner;
+Owner* Workshop_QSource_Workshop_PlacementStatusEvent(Object* object);
+void BSTEventSource_Workshop_PlacementStatusEvent_UnregisterSink(Owner* owner, Object* object);
+
+// Passes the object to the owner the first helper finds for it.
+void Workshop_UnregisterForPlacementStatusEvent(Object* object)
+{
+    BSTEventSource_Workshop_PlacementStatusEvent_UnregisterSink(Workshop_QSource_Workshop_PlacementStatusEvent(object), object);
+}
+}   // namespace ns_Workshop_UnregisterForPlacementStatusEvent
+
+// @f4 0x1401f44d0
+#pragma push_macro("LocalBSExtraData")
+#pragma push_macro("LocalBSPointerHandle")
+#pragma push_macro("LocalBSReadWriteLock")
+#pragma push_macro("LocalBSTArray")
+#pragma push_macro("LocalBSUntypedPointerHandle")
+#pragma push_macro("LocalBaseExtraList")
+#pragma push_macro("LocalExtraDataList")
+#pragma push_macro("LocalGridIter")
+#pragma push_macro("LocalPowerGrid")
+#pragma push_macro("LocalReadGuard")
+#pragma push_macro("LocalReferenceHandle")
+#pragma push_macro("LocalTESObjectREFR")
+#pragma push_macro("LocalWorkshopState")
+namespace ns_Workshop_HandleReferenceEvent {
+// addr: 0x1401f44d0
+// src: public symbol, PC_PDB_2019 0x1401f44d0
+
+#define LocalBSReadWriteLock BSReadWriteLock
+#define LocalBaseExtraList BaseExtraList
+#define LocalBSExtraData BSExtraData
+#define LocalPowerGrid PowerGrid
+#define LocalGridIter GridIter
+#define LocalExtraDataList ExtraDataList
+#define LocalWorkshopState WorkshopState
+#define LocalBSUntypedPointerHandle BSUntypedPointerHandle
+#define LocalBSPointerHandle BSPointerHandle
+#define LocalReferenceHandle ReferenceHandle
+#define LocalBSTArray BSTArray
+#define LocalTESObjectREFR TESObjectREFR
+#define LocalReadGuard ReadGuard
+
+class LocalPowerGrid;
+
+class LocalBSReadWriteLock {
 public:
-    virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual Node* AsNode();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
-    virtual Leaf* AsLeaf();
-};
-
-struct Node {
-    uint8_t unk00[0x128];
-    Object** children;    // 0x128
-    uint16_t capacity;              // 0x130
-    uint16_t count;                 // 0x132
-};
-
-// Visits one leaf; 1 stops the walk.
-int lambda_0ea8e36a_operator_call(void* visitor, Leaf* leaf);
-
-// Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_lambda_0ea8e36a(Object* object, void* visitor)
-{
-    int result = 0;
-    if (object) {
-        if (Leaf* leaf = object->AsLeaf()) {
-            result = lambda_0ea8e36a_operator_call(visitor, leaf);
-        } else if (Node* node = object->AsNode()) {
-            uint32_t count = node->count;
-            for (uint32_t i = 0; i < count; ++i) {
-                if (result == 1)
-                    break;
-                Object* child = node->children[i];
-                result = BSVisit_TraverseScenegraphGeometries_lambda_0ea8e36a(child, visitor);
-            }
-        }
-    }
-    return result;
-}
-}   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_0ea8e36a
-
-// @f4 0x14022b1b0
-namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_a927b49a {
-struct Node;
-struct Context;
-
-struct NodeVtable {
-    void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
-    void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
-};
-
-struct Node {
-    NodeVtable* vtable;
-    char pad_08[0xf8];
-    Node* child;
-    char pad_108[0x20];
-    Node** items;
-    char pad_130[2];
-    unsigned short itemCount;
-};
-
-int lambda_a927b49a_operator_call(Context* context, Node* node);
-
-// Visits a node's child, then recurses through the items of its owner.
-int BSVisit_TraverseScenegraphNPCollision_lambda_a927b49a(Node* node, Context* context)
-{
-    unsigned int index = 0;
-    int result = 0;
-    if (node) {
-        Node* child = node->child;
-        if (child && child->vtable->queryChild(child)) {
-            result = lambda_a927b49a_operator_call(context, child);
-        }
-        if (result == 2) {
-            result = 0;
-        } else {
-            Node* owner = node->vtable->getOwner(node);
-            if (owner) {
-                unsigned int count = owner->itemCount;
-                for (; index < count && result != 1; ++index) {
-                    Node* item = owner->items[index];
-                    result = BSVisit_TraverseScenegraphNPCollision_lambda_a927b49a(item, context);
-                }
-            }
-        }
-    }
-    return result;
-}
-}   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_a927b49a
-
-// @f4 0x14022b290
-namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_21945b2c {
-// BSVisit::TraverseScenegraphNPCollision<<lambda_21945b2c6aac364fe12c1c26eb244ac0> >
-// src: PC_PDB_2019 0x14022b290
-class NiNode;
-
-class NiCollisionObject
-{
-public:
-    virtual void vf00(); virtual void vf01(); virtual void vf02(); virtual void vf03();
-    virtual void vf04(); virtual void vf05(); virtual void vf06(); virtual void vf07();
-    virtual void vf08(); virtual void vf09(); virtual void vf10(); virtual void vf11();
-    virtual void vf12(); virtual void vf13(); virtual void vf14(); virtual void vf15();
-    virtual void vf16(); virtual void vf17(); virtual void vf18(); virtual void vf19();
-    virtual void vf20(); virtual void vf21(); virtual void vf22(); virtual void vf23();
-    virtual void vf24();
-    virtual void* IsNPCollisionObject();     // slot 25
-    virtual void vf26(); virtual void vf27(); virtual void vf28(); virtual void vf29();
-    virtual void vf30(); virtual void vf31(); virtual void vf32(); virtual void vf33();
-    virtual void vf34(); virtual void vf35(); virtual void vf36(); virtual void vf37();
-    virtual void vf38(); virtual void vf39(); virtual void vf40(); virtual void vf41();
-    virtual void vf42(); virtual void vf43(); virtual void vf44();
-    virtual void Apply(void* apData);         // slot 45
-};
-
-template <class T> class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* m_pObject;
-};
-
-class NiAVObject
-{
-public:
-    virtual void vf00(); virtual void vf01(); virtual void vf02(); virtual void vf03();
-    virtual NiNode* IsNode();          // slot 4
-    char pad008[0x100 - 0x8];
-    NiPointer<NiCollisionObject> spCollisionObject; // +0x100
-};
-
-template <class T> class NiTObjectArray
-{
-public:
-    T* m_pBase;
-    unsigned short m_usMaxSize;
-    unsigned short m_usSize;
-    unsigned short m_usESize;
-    unsigned short m_usGrowBy;
-    unsigned short GetSize() const { return m_usSize; }
-    T& GetAt(unsigned int i) const { return m_pBase[i]; }
-};
-
-class NiNode : public NiAVObject
-{
-public:
-    char pad108[0x128 - 0x108];
-    NiTObjectArray<NiPointer<NiAVObject> > m_kChildren; // +0x128
-};
-
-namespace BSVisit {
-enum BSVisitControl { kContinue = 0, kStop = 1 };
-
-template <class F> BSVisitControl TraverseScenegraphNPCollision(NiAVObject* apAVObject, const F& visitor)
-{
-    BSVisitControl eResult = kContinue;
-    if (apAVObject)
-    {
-        NiCollisionObject* pCollision = apAVObject->spCollisionObject;
-        if (pCollision && pCollision->IsNPCollisionObject())
-            eResult = visitor(pCollision);
-        NiNode* pNode = apAVObject->IsNode();
-        if (pNode)
-        {
-            unsigned int uiCount = pNode->m_kChildren.GetSize();
-            for (unsigned int i = 0; i < uiCount && eResult != kStop; ++i)
-                eResult = TraverseScenegraphNPCollision(pNode->m_kChildren.GetAt(i), visitor);
-        }
-    }
-    return eResult;
-}
-}
-
-struct Lambda
-{
-    void** ppData;
-    BSVisit::BSVisitControl operator()(NiCollisionObject* apCollision) const
-    {
-        apCollision->Apply(*ppData);
-        return BSVisit::kContinue;
-    }
-};
-
-template BSVisit::BSVisitControl BSVisit::TraverseScenegraphNPCollision<Lambda>(NiAVObject*, const Lambda&);
-}   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_21945b2c
-
-// @f4 0x14022b360
-namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_4a399da0 {
-struct Node;
-struct Context;
-
-struct NodeVtable {
-    void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
-    void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
-};
-
-struct Node {
-    NodeVtable* vtable;
-    char pad_08[0xf8];
-    Node* child;
-    char pad_108[0x20];
-    Node** items;
-    char pad_130[2];
-    unsigned short itemCount;
-};
-
-int lambda_4a399da0_operator_call(Context* context, Node* node);
-
-// Visits a node's child, then recurses through the items of its owner.
-int BSVisit_TraverseScenegraphNPCollision_lambda_4a399da0(Node* node, Context* context)
-{
-    unsigned int index = 0;
-    int result = 0;
-    if (node) {
-        Node* child = node->child;
-        if (child && child->vtable->queryChild(child)) {
-            result = lambda_4a399da0_operator_call(context, child);
-        }
-        if (result == 2) {
-            result = 0;
-        } else {
-            Node* owner = node->vtable->getOwner(node);
-            if (owner) {
-                unsigned int count = owner->itemCount;
-                for (; index < count && result != 1; ++index) {
-                    Node* item = owner->items[index];
-                    result = BSVisit_TraverseScenegraphNPCollision_lambda_4a399da0(item, context);
-                }
-            }
-        }
-    }
-    return result;
-}
-}   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_4a399da0
-
-// @f4 0x14022b440
-namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_c99006e5 {
-struct Node;
-struct Context;
-
-struct NodeVtable {
-    void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
-    void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
-};
-
-struct Node {
-    NodeVtable* vtable;
-    char pad_08[0xf8];
-    Node* child;
-    char pad_108[0x20];
-    Node** items;
-    char pad_130[2];
-    unsigned short itemCount;
-};
-
-int lambda_c99006e5_operator_call(Context* context, Node* node);
-
-// Visits a node's child, then recurses through the items of its owner.
-int BSVisit_TraverseScenegraphNPCollision_lambda_c99006e5(Node* node, Context* context)
-{
-    unsigned int index = 0;
-    int result = 0;
-    if (node) {
-        Node* child = node->child;
-        if (child && child->vtable->queryChild(child)) {
-            result = lambda_c99006e5_operator_call(context, child);
-        }
-        if (result == 2) {
-            result = 0;
-        } else {
-            Node* owner = node->vtable->getOwner(node);
-            if (owner) {
-                unsigned int count = owner->itemCount;
-                for (; index < count && result != 1; ++index) {
-                    Node* item = owner->items[index];
-                    result = BSVisit_TraverseScenegraphNPCollision_lambda_c99006e5(item, context);
-                }
-            }
-        }
-    }
-    return result;
-}
-}   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_c99006e5
-
-// @f4 0x14022b520
-namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_d513ff40 {
-struct NiRTTI;
-struct NiNode;
-struct NiSwitchNode;
-struct NiAVObject;
-struct NiTimeController;
-struct NiExtraDataContainer;
-struct NiCollisionObject;
-struct BhkNPCollisionObject;
-
-struct NiObject
-{
-    virtual ~NiObject();
-    virtual void DeleteThis();
-    virtual const NiRTTI* GetRTTI() const;
-    virtual NiNode* IsNode();
-    virtual const NiNode* IsNode() const;
-    virtual NiSwitchNode* IsSwitchNode();
-    virtual NiAVObject* IsFadeNode();
-    virtual void IsMultiBoundNode();
-    virtual void IsGeometry();
-    virtual void IsTriStrips();
-    virtual void IsTriShape();
-    virtual void IsDynamicTriShape();
-    virtual void IsSegmentedTriShape();
-    virtual void IsSubIndexTriShape();
-    virtual void IsNiGeometry();
-    virtual void IsTriBasedGeom();
-    virtual void IsNiTriShape();
-    virtual void IsParticlesGeom();
-    virtual void IsParticleSystem();
-    virtual void IsLinesGeom();
-    virtual void IsLight();
-    virtual void IsBhkNiCollisionObject();
-    virtual void IsBhkBlendCollisionObject();
-    virtual void IsBhkRigidBody();
-    virtual void IsBhkLimitedHingeConstraint();
-    virtual BhkNPCollisionObject* IsBhkNPCollisionObject();
-    virtual void CreateClone();
-    virtual void LoadBinary();
-    virtual void LinkObject();
-    virtual void RegisterStreamables();
-    virtual void SaveBinary();
-    virtual void IsEqual();
-    virtual void ProcessClone();
-    virtual void PostLinkObject();
-    virtual void StreamCanSkip();
-    virtual void GetStreamableRTTI();
-    virtual void GetBlockAllocationSize();
-    virtual void GetGroup();
-    virtual void SetGroup();
-    virtual void IsNiControllerManager();
-
-    uint32_t referenceCount;
-};
-
-struct NiCollisionObject : NiObject
-{
-    NiAVObject* sceneObject;
-};
-
-struct NiTransform
-{
-    float rotation[3][4];
-    float translation[3];
-    float scale;
-};
-
-struct NiBound
-{
-    float center[3];
-    float radius;
-};
-
-struct NiAVObject : NiObject
-{
-    const void* name;
-    NiTimeController* controllers;
-    NiExtraDataContainer* extraData;
-    NiNode* parent;
-    NiTransform local;
-    NiTransform world;
-    NiBound worldBound;
-    NiTransform previousWorld;
-    NiCollisionObject* collisionObject;
-    uint64_t flags;
-    uintptr_t userData;
-    float fadeAmount;
-    int8_t multType;
-    int8_t meshLodFadeLevel;
-    int8_t currentMeshLod;
-    int8_t previousMeshLod;
-};
-
-struct ChildArray
-{
-    const void* vtable;
-    NiAVObject** entries;
-    uint16_t capacity;
-    uint16_t length;
-};
-
-struct NiNode : NiAVObject
-{
-    ChildArray children;
-};
-
-struct AxisAlignedBox
-{
-    __m128 minimum;
-    __m128 maximum;
-};
-
-struct BoundsAccumulator
-{
-    AxisAlignedBox* bounds;
-};
-
-enum TraversalResult { Continue, Stop };
-
-void bhkNPCollisionObject_GetAabb(NiCollisionObject* collision, AxisAlignedBox* bounds);
-
-TraversalResult BSVisit_TraverseScenegraphNPCollision_lambda_d513ff40(NiAVObject* object, const BoundsAccumulator& accumulator)
-{
-    uint32_t index = 0;
-    TraversalResult result = Continue;
-    if (object)
-    {
-        NiCollisionObject* collision = object->collisionObject;
-        if (collision && collision->IsBhkNPCollisionObject())
-        {
-            AxisAlignedBox bounds;
-            bhkNPCollisionObject_GetAabb(collision, &bounds);
-            AxisAlignedBox* combined = accumulator.bounds;
-            const __m128 minimum = combined->minimum;
-            const __m128 maximum = combined->maximum;
-            combined->minimum = _mm_min_ps(minimum, bounds.minimum);
-            combined->maximum = _mm_max_ps(maximum, bounds.maximum);
-        }
-
-        if (NiNode* node = object->IsNode())
-        {
-            const uint32_t count = node->children.length;
-            for (; index < count; ++index)
-            {
-                if (result == Stop)
-                {
-                    break;
-                }
-                NiAVObject* child = node->children.entries[index];
-                result = BSVisit_TraverseScenegraphNPCollision_lambda_d513ff40(child, accumulator);
-            }
-        }
-    }
-    return result;
-}
-}   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_d513ff40
-
-// @f4 0x14022b600
-namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_df449300 {
-namespace BSVisit {
-enum BSVisitControl { kContinue = 0, kStop = 1 };
-}
-
-class NiAVObject;
-class NiNode;
-
-class bhkNPCollisionObject {
-public:
-    bool GetAabb(hkAabb& aabb) const;
-};
-
-extern hkVector4 Workshop_EditItemAABB;
-extern hkVector4 Workshop_EditItemAABB_m_max_m_quad_m128_f32_0;
-
-typedef void* (*VirtualSlotFn)(void* self);
-
-template <int Slot>
-inline void* CallVirtualSlot(void* self) {
-    VirtualSlotFn* vtable = *reinterpret_cast<VirtualSlotFn**>(self);
-    return vtable[Slot](self);
-}
-
-inline unsigned int NodeChildCount(NiNode* node) {
-    return *reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(node) + 0x132);
-}
-
-inline NiAVObject* NodeChildAt(NiNode* node, unsigned int index) {
-    NiAVObject** children = *reinterpret_cast<NiAVObject***>(reinterpret_cast<char*>(node) + 0x128);
-    return children[index];
-}
-
-BSVisit::BSVisitControl BSVisit_TraverseScenegraphNPCollision_lambda_df449300(NiAVObject* apAVObject, const void* visitor)
-{
-    unsigned int i = 0;
-    BSVisit::BSVisitControl result = BSVisit::kContinue;
-    if (apAVObject != nullptr) {
-        bhkNPCollisionObject* collision =
-            *reinterpret_cast<bhkNPCollisionObject**>(reinterpret_cast<char*>(apAVObject) + 0x100);
-        if (collision != nullptr && CallVirtualSlot<25>(collision) != nullptr) {
-            hkAabb aabb;
-            collision->GetAabb(aabb);
-            Workshop_EditItemAABB.setMin(Workshop_EditItemAABB, aabb.m_min);
-            Workshop_EditItemAABB_m_max_m_quad_m128_f32_0.setMax(Workshop_EditItemAABB_m_max_m_quad_m128_f32_0, aabb.m_max);
-        }
-        NiNode* node = static_cast<NiNode*>(CallVirtualSlot<4>(apAVObject));
-        if (node != nullptr) {
-            unsigned int count = NodeChildCount(node);
-            if (count != 0) {
-                do {
-                    if (result == BSVisit::kStop) {
-                        break;
-                    }
-                    result = BSVisit_TraverseScenegraphNPCollision_lambda_df449300(NodeChildAt(node, i), visitor);
-                    ++i;
-                } while (i < count);
-            }
-        }
-    }
-    return result;
-}
-}   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_df449300
-
-// @f4 0x14022b6f0
-namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_e42b014b {
-struct Node;
-struct Context;
-
-struct NodeVtable {
-    void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
-    void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
-};
-
-struct Node {
-    NodeVtable* vtable;
-    char pad_08[0xf8];
-    Node* child;
-    char pad_108[0x20];
-    Node** items;
-    char pad_130[2];
-    unsigned short itemCount;
-};
-
-int lambda_e42b014b_operator_call(Context* context, Node* node);
-
-// Visits a node's child, then recurses through the items of its owner.
-int BSVisit_TraverseScenegraphNPCollision_lambda_e42b014b(Node* node, Context* context)
-{
-    unsigned int index = 0;
-    int result = 0;
-    if (node) {
-        Node* child = node->child;
-        if (child && child->vtable->queryChild(child)) {
-            result = lambda_e42b014b_operator_call(context, child);
-        }
-        if (result == 2) {
-            result = 0;
-        } else {
-            Node* owner = node->vtable->getOwner(node);
-            if (owner) {
-                unsigned int count = owner->itemCount;
-                for (; index < count && result != 1; ++index) {
-                    Node* item = owner->items[index];
-                    result = BSVisit_TraverseScenegraphNPCollision_lambda_e42b014b(item, context);
-                }
-            }
-        }
-    }
-    return result;
-}
-}   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_e42b014b
-
-// @f4 0x14022b7d0
-namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_f4853aa7 {
-struct Node;
-struct Context;
-
-struct NodeVtable {
-    void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
-    void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
-};
-
-struct Node {
-    NodeVtable* vtable;
-    char pad_08[0xf8];
-    Node* child;
-    char pad_108[0x20];
-    Node** items;
-    char pad_130[2];
-    unsigned short itemCount;
-};
-
-int lambda_f4853aa7_operator_call(Context* context, Node* node);
-
-// Visits a node's child, then recurses through the items of its owner.
-int BSVisit_TraverseScenegraphNPCollision_lambda_f4853aa7(Node* node, Context* context)
-{
-    unsigned int index = 0;
-    int result = 0;
-    if (node) {
-        Node* child = node->child;
-        if (child && child->vtable->queryChild(child)) {
-            result = lambda_f4853aa7_operator_call(context, child);
-        }
-        if (result == 2) {
-            result = 0;
-        } else {
-            Node* owner = node->vtable->getOwner(node);
-            if (owner) {
-                unsigned int count = owner->itemCount;
-                for (; index < count && result != 1; ++index) {
-                    Node* item = owner->items[index];
-                    result = BSVisit_TraverseScenegraphNPCollision_lambda_f4853aa7(item, context);
-                }
-            }
-        }
-    }
-    return result;
-}
-}   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_f4853aa7
-
-// @f4 0x14022b8b0
-namespace ns_BSVisit_TraverseScenegraphNodes_lambda_c4c3ab25 {
-// BSVisit_TraverseScenegraphNodes_lambda_c4c3ab25: walks a scene graph depth first. Each node is handed to lambda_c4c3ab25_operator_call with the visitor; its result 0
-// goes on, 1 stops the whole walk and 2 skips the node's children. Objects that are not nodes are passed over.
-// NiObject's slots follow CommonLibF4 NiObject.h (overloads declared in reverse); NiNode and its child array are
-// private stand-ins with CommonLibF4's field names (NiNode.h, NiTArray.h); the visitor is opaque.
-
-class NiRTTI;
-class NiNode;
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual void DeleteThis();
-    virtual const NiRTTI* GetRTTI() const;
-    virtual NiNode* IsNode();
-    virtual const NiNode* IsNode() const;
-};
-
-class NiAVObject : public NiObject
-{
-};
-
-struct NiTObjectArray
-{
-    uint8_t unknown000[0x8];
-    NiAVObject** _data;
-    uint8_t unknown010[0x2];
-    uint16_t _freeIdx;
-};
-
-class NiNode : public NiAVObject
-{
-public:
-    uint8_t unknown008[0x118];
-    NiTObjectArray children;
-};
-
-class Visitor;
-
-uint32_t lambda_c4c3ab25_operator_call(Visitor* visitor, NiNode* node);
-
-uint32_t BSVisit_TraverseScenegraphNodes_lambda_c4c3ab25(NiAVObject* object, Visitor* visitor)
-{
-    uint32_t result = 0;
-    if (object)
-    {
-        NiNode* node = object->IsNode();
-        if (node)
-        {
-            result = lambda_c4c3ab25_operator_call(visitor, node);
-            if (result == 2)
-            {
-                result = 0;
-            }
-            else
-            {
-                uint32_t count = node->children._freeIdx;
-                for (uint32_t i = 0; i < count && result != 1; ++i)
-                {
-                    NiAVObject* child = node->children._data[i];
-                    if (child)
-                        result = BSVisit_TraverseScenegraphNodes_lambda_c4c3ab25(child, visitor);
-                }
-            }
-        }
-    }
-    return result;
-}
-}   // namespace ns_BSVisit_TraverseScenegraphNodes_lambda_c4c3ab25
-
-// @f4 0x140236010
-namespace ns_Workshop_IsLocationValidPrimitiveVisitor_ctor {
-// src: reasoned name. Copies three words, clears two fields, nudges the float.
-struct S
-{
-    int field00;        // 0x00
-    int field04;        // 0x04
-    float field08;      // 0x08
-    int field0C;        // 0x0C
-    unsigned char field10;  // 0x10
-};
-
-S* Workshop_IsLocationValidPrimitiveVisitor_ctor(S* self, S* src)
-{
-    int* counter = &self->field0C;
-    self->field00 = src->field00;
-    self->field04 = src->field04;
-    self->field08 = src->field08;
-    *counter = 0;
-    self->field10 = 0;
-    self->field08 += 3.0f;
-    return self;
-}
-}   // namespace ns_Workshop_IsLocationValidPrimitiveVisitor_ctor
-
-// @f4 0x140236050
-namespace ns_Workshop_ItemScrappedEvent_ctor {
-// Returns the object it is given, unchanged.
-void* Workshop_ItemScrappedEvent_ctor(void* object)
-{
-    return object;
-}
-}   // namespace ns_Workshop_ItemScrappedEvent_ctor
-
-// @f4 0x140236060
-namespace ns_BSTObjectArena_Iterator_ctor_Workshop {
-// Private stand-in (Q5 debt): a two-pointer record.
-struct PairB220 {
-    void* first;
-    void* second;
-};
-
-// Initializes the record from the two arguments and returns it.
-PairB220* BSTObjectArena_Iterator_ctor_Workshop(PairB220* self, void* first, void* second)
-{
-    self->first = first;
-    self->second = second;
-    return self;
-}
-}   // namespace ns_BSTObjectArena_Iterator_ctor_Workshop
-
-// @f4 0x140236070
-namespace ns_BSTObjectArena_Iterator_ctor_Workshop_2 {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-};
-
-extern "C" TargetStruct* BSTObjectArena_Iterator_ctor_Workshop_2(TargetStruct* self, TargetStruct* source)
-{
-    self->unk00 = source->unk00;
-    self->unk08 = source->unk08;
-
-    return self;
-}
-}   // namespace ns_BSTObjectArena_Iterator_ctor_Workshop_2
-
-// @f4 0x140236090
-namespace ns_BSTObjectArena_Iterator_ctor_Workshop_3 {
-// Private stand-in (Q5 debt): a two-pointer record.
-struct PairB220 {
-    void* first;
-    void* second;
-};
-
-// Initializes the record from the two arguments and returns it.
-PairB220* BSTObjectArena_Iterator_ctor_Workshop_3(PairB220* self, void* first, void* second)
-{
-    self->first = first;
-    self->second = second;
-    return self;
-}
-}   // namespace ns_BSTObjectArena_Iterator_ctor_Workshop_3
-
-// @f4 0x1402360a0
-namespace ns_BSTObjectArena_Iterator_ctor_Workshop_4 {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-};
-
-extern "C" TargetStruct* BSTObjectArena_Iterator_ctor_Workshop_4(TargetStruct* self, TargetStruct* source)
-{
-    self->unk00 = source->unk00;
-    self->unk08 = source->unk08;
-
-    return self;
-}
-}   // namespace ns_BSTObjectArena_Iterator_ctor_Workshop_4
-
-// @f4 0x1402360c0
-namespace ns_BSTObjectArena_Iterator_ctor_Workshop_5 {
-// Private stand-in (Q5 debt): a two-pointer record.
-struct PairB220 {
-    void* first;
-    void* second;
-};
-
-// Initializes the record from the two arguments and returns it.
-PairB220* BSTObjectArena_Iterator_ctor_Workshop_5(PairB220* self, void* first, void* second)
-{
-    self->first = first;
-    self->second = second;
-    return self;
-}
-}   // namespace ns_BSTObjectArena_Iterator_ctor_Workshop_5
-
-// @f4 0x1402360d0
-namespace ns_BSTObjectArena_Iterator_ctor_Workshop_6 {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-};
-
-extern "C" TargetStruct* BSTObjectArena_Iterator_ctor_Workshop_6(TargetStruct* self, TargetStruct* source)
-{
-    self->unk00 = source->unk00;
-    self->unk08 = source->unk08;
-
-    return self;
-}
-}   // namespace ns_BSTObjectArena_Iterator_ctor_Workshop_6
-
-// @f4 0x1402360f0
-namespace ns_BSTObjectArena_Iterator_ctor_Workshop_7 {
-// Private stand-in (Q5 debt): a two-pointer record.
-struct PairB220 {
-    void* first;
-    void* second;
-};
-
-// Initializes the record from the two arguments and returns it.
-PairB220* BSTObjectArena_Iterator_ctor_Workshop_7(PairB220* self, void* first, void* second)
-{
-    self->first = first;
-    self->second = second;
-    return self;
-}
-}   // namespace ns_BSTObjectArena_Iterator_ctor_Workshop_7
-
-// @f4 0x140236100
-namespace ns_BSTObjectArena_Iterator_ctor_Workshop_8 {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-};
-
-extern "C" TargetStruct* BSTObjectArena_Iterator_ctor_Workshop_8(TargetStruct* self, TargetStruct* source)
-{
-    self->unk00 = source->unk00;
-    self->unk08 = source->unk08;
-
-    return self;
-}
-}   // namespace ns_BSTObjectArena_Iterator_ctor_Workshop_8
-
-// @f4 0x140236120
-namespace ns_BSTScatterTableBase_Iterator_ctor_Workshop {
-// Private stand-in (Q5 debt): a two-pointer record.
-struct PairB220 {
-    void* first;
-    void* second;
-};
-
-// Initializes the record from the two arguments and returns it.
-PairB220* BSTScatterTableBase_Iterator_ctor_Workshop(PairB220* self, void* first, void* second)
-{
-    self->first = first;
-    self->second = second;
-    return self;
-}
-}   // namespace ns_BSTScatterTableBase_Iterator_ctor_Workshop
-
-// @f4 0x140236130
-namespace ns_Workshop_MainStatusHandler_ctor {
-namespace Workshop
-{
-    class MainStatusHandler
-    {
-    public:
-        MainStatusHandler() {}
-        virtual void unknown000();
-    };
-}
-
-void MainStatus_RegisterForStageEvents(void* object);
-
-Workshop::MainStatusHandler* Workshop_MainStatusHandler_ctor(Workshop::MainStatusHandler* object)
-{
-    object->MainStatusHandler::MainStatusHandler();
-    MainStatus_RegisterForStageEvents(object);
-    return object;
-}
-}   // namespace ns_Workshop_MainStatusHandler_ctor
-
-// @f4 0x140236160
-namespace ns_Workshop_MatchingConnectPoint_ctor {
-void NiTransform_MakeIdentity(void* bounds);
-
-struct BoundedValue
-{
-    uint32_t unk00;
-    uint8_t unk04[0x1c];
-    uint64_t unk20;
-    uint64_t unk28;
-    uint32_t unk30;
-    uint8_t unk34[0x0c];
-    float unk40;
-    float unk44;
-};
-
-BoundedValue* Workshop_MatchingConnectPoint_ctor(BoundedValue* self)
-{
-    uint8_t* bounds = (uint8_t*)self + 0x20;
-    *(uint32_t*)(bounds - 0x20) = 0;
-    *(uint32_t*)(bounds + 0x3c) = 0x3f800000;
-    *(uint64_t*)(bounds - 0x18) = 0;
-    *(uint64_t*)(bounds - 0x10) = 0;
-    *(uint32_t*)(bounds + 0x40) = 0x7f7fffff;
-    *(uint32_t*)(bounds + 0x44) = 0x7f7fffff;
-    NiTransform_MakeIdentity(bounds);
-    return self;
-}
-}   // namespace ns_Workshop_MatchingConnectPoint_ctor
-
-// @f4 0x140236390
-namespace ns_Workshop_PlacementItemData_ctor_TESObjectREFR {
-struct ArrayStorage
-{
-    void* entries;
-    uint32_t capacity;
-};
-
-void BSTArrayHeapAllocator_ctor(ArrayStorage* storage);
-void BSTArrayBase_ctor(uint32_t* count);
-
-struct RuntimeArray
-{
-    ArrayStorage storage;
-    uint32_t count;
-
-    void Initialize()
-    {
-        BSTArrayHeapAllocator_ctor(&storage);
-        BSTArrayBase_ctor(&count);
-    }
-};
-
-struct Reference;
-struct ReferenceState;
-void Workshop_PlacementItemData_Set(ReferenceState* state, Reference* reference);
-
-struct ReferenceState
-{
-    uint32_t referenceId;
-    RuntimeArray attachedObjects;
-    RuntimeArray activeEffects;
-    RuntimeArray pendingUpdates;
-    void* attachment;
-
-    ReferenceState* Workshop_PlacementItemData_ctor(Reference* reference);
-};
-
-ReferenceState* ReferenceState::Workshop_PlacementItemData_ctor(Reference* reference)
-{
-    referenceId = 0;
-    attachedObjects.Initialize();
-    activeEffects.Initialize();
-    pendingUpdates.Initialize();
-    attachment = 0;
-    Workshop_PlacementItemData_Set(this, reference);
-    return this;
-}
-}   // namespace ns_Workshop_PlacementItemData_ctor_TESObjectREFR
-
-// @f4 0x140236410
-namespace ns_Workshop_PlacementItemData_ctor_void {
-// Workshop::PlacementItemData, from Workshop.cpp.  // src: PDB 1.10.155
-namespace Workshop {
-
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-void Workshop_PlacementItemData_Clear(struct PlacementItemData* self);
-
-// A handle to the workshop object being placed.  src: PDB 1.10.155
-struct PlacementItemHandle {
-    PlacementItemHandle()
-        : iBits(0)
-    {
-    }
-
-    uint32_t iBits;
-};
-
-// One of the item's object arrays: the allocator block, then the element count.
-struct PlacementItemArray {
-    PlacementItemArray()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct PlacementItemData {
-    PlacementItemData();
-
-    PlacementItemHandle hPlacementItem;
-    PlacementItemArray DropProxyA;
-    PlacementItemArray BodyA;
-    PlacementItemArray SnapPointsA;
-    void* spRecenterPoint;
-};
-
-PlacementItemData::PlacementItemData()
-{
-    spRecenterPoint = nullptr;
-    Workshop_PlacementItemData_Clear(this);
-}
-
-}
-}   // namespace ns_Workshop_PlacementItemData_ctor_void
-
-// @f4 0x140236490
-namespace ns_PowerUtils_PowerGrid_ctor {
-// The end marks of the hash maps.  src: reasoned (.data)
-extern uint32_t BSTScatterTableKernel_deadbeef_47;
-
-// A hash map with open chains in one block. Each map type has its own end mark.  src: modding community (Buffout 4
-// PDB, name); layout src: reasoned
-template <uint32_t* Sentinel>
-struct BSTHashMap {
-    BSTHashMap() : capacity(0), free(0), lastFree(0), sentinel(Sentinel), entries(0) {}
-
-    uint64_t unknown00;
-    uint32_t unknown08;
-    uint32_t capacity;
-    uint32_t free;
-    uint32_t lastFree;
-    uint32_t* sentinel;
-    uint64_t unknown20;
-    void* entries;
-};
-
-// BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_ctor(void* array);
-// BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_ctor(void* allocator);
-
-// An array on the heap.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BSTArray {
-    BSTArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-namespace PowerUtils {
-// The objects of a workshop joined by power wires.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-class PowerGrid {
-public:
-    PowerGrid();
-
-    BSTHashMap<&BSTScatterTableKernel_deadbeef_47> nodes;
-    BSTArray generators;
-    void* unknown48;
-    BSTArray consumers;
-    void* workshop;
-};
-
-// src: modding community (Buffout 4 PDB)
-PowerGrid::PowerGrid() : workshop(0)
-{
-}
-}
-}   // namespace ns_PowerUtils_PowerGrid_ctor
-
-// @f4 0x140236510
-namespace ns_TESObjectREFR_RemoveItemData_ctor {
-// The allocator that keeps a bounded array's first elements inside itself.  src: RTTI
-template <unsigned int InlineBytes>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacityAndFlags;
-
-    union {
-        uint32_t inlineEntries[InlineBytes / sizeof(uint32_t)];
-        uint32_t* heapEntries;
-    };
-
-    uint32_t* Data()
-    {
-        return capacityAndFlags & 0x80000000u ? inlineEntries : heapEntries;
-    }
-};
-
-typedef BSTSmallArrayHeapAllocator<16> IndexStorage;
-typedef BSTArrayAllocatorFunctor<IndexStorage> IndexAllocatorFunctor;
-
-void BSTArrayBase_ctor(BSTArrayBase* size);
-
-// A selection over a range of element indices, with its small index array inline.
-struct IndexSelection {
-    IndexStorage storage;
-    BSTArrayBase size;
-    void* source;
-    uint32_t first;
-    uint32_t length;
-    void* owner;
-    void* filter;
-    void* context;
-};
-
-// Fills in a selection and seeds its index array with the initial index.
-IndexSelection* TESObjectREFR_RemoveItemData_ctor(IndexSelection* selection, void* source, uint32_t first, uint32_t length,
-                             uint32_t initialIndex, void* owner, void* filter, void* context)
-{
-    selection->storage.capacityAndFlags = 0x80000000u;
-    BSTArrayBase_ctor(&selection->size);
-    selection->source = source;
-    selection->owner = owner;
-    selection->filter = filter;
-    selection->first = first;
-    selection->length = length;
-    selection->context = context;
-
-    if (initialIndex != UINT32_MAX)
-    {
-        IndexAllocatorFunctor allocator(&selection->storage);
-        uint32_t index = selection->size.AddUninitialized(
-            allocator, selection->storage.capacityAndFlags & 0x7fffffffu, sizeof(initialIndex));
-        if (index != UINT32_MAX)
-            new (selection->storage.Data() + index) uint32_t(initialIndex);
-    }
-    return selection;
-}
-}   // namespace ns_TESObjectREFR_RemoveItemData_ctor
-
-// @f4 0x1402365f0
-namespace ns_Workshop_RequestRepairCallback_ctor {
-class CallbackBase
-{
-public:
-    CallbackBase() throw() : refCount(0) {}
-    virtual ~CallbackBase() throw();
-
-    uint32_t refCount;      // 0x08
-};
-
-struct Handle
-{
-    Handle() throw() : value(0) {}
-    Handle(const Handle& other) throw() : value(other.value) {}
-    Handle& operator=(const Handle& other) throw() { value = other.value; return *this; }
+    void LockForRead();
+    void LockForWrite();
+    void UnlockRead();
+    void UnlockWrite();
     uint32_t value;
 };
-class TESObjectREFR
-{
+
+class LocalBSExtraData;
+
+class LocalBaseExtraList {
 public:
-    Handle TESObjectREFR_GetHandle() throw();
+    // src: PC_PDB_2019 0x140080680
+    LocalBSExtraData* GetExtraData(unsigned char aType) const;
+    char storage[0x18];
 };
+
+// A pointer-like cursor over the power-grid list held by the extra data.
+class LocalGridIter {
+public:
+    LocalPowerGrid** p;
+    LocalGridIter(LocalPowerGrid** ap) : p(ap) {}
+    LocalPowerGrid* operator*() const { return *p; }
+    LocalGridIter& operator++() { ++p; return *this; }
+    bool operator!=(const LocalGridIter& o) const { return p != o.p; }
+};
+
+// src: PC_PDB_2019 0x140080680
+class LocalBSExtraData {
+public:
+    char pad0[0x20];
+    LocalPowerGrid** items;
+    char pad1[8];
+    uint32_t count;
+    LocalGridIter begin() const { LocalPowerGrid** r = 0; if (count) r = items; return LocalGridIter(r); }
+    LocalGridIter end() const { LocalPowerGrid** r = 0; if (count) r = items + count; return LocalGridIter(r); }
+};
+
+class LocalExtraDataList {
+public:
+    char pad0[8];
+    LocalBaseExtraList data;
+    LocalBSReadWriteLock lock;
+};
+
+class LocalWorkshopState {
+public:
+    char pad0[0x360];
+    uint32_t flags;
+};
+
+template <int A, int B>
+class LocalBSUntypedPointerHandle {
+public:
+    uint32_t bits;
+};
+
+class LocalTESObjectREFR;
+
+template <class T, class U>
+class LocalBSPointerHandle {
+public:
+    LocalBSPointerHandle() {}
+    LocalBSPointerHandle(const LocalBSPointerHandle&) {}
+    uint32_t raw;
+    uint32_t salt;
+};
+
+typedef LocalBSPointerHandle<LocalTESObjectREFR, LocalBSUntypedPointerHandle<21, 5> > LocalReferenceHandle;
+
+template <class T, class U>
+class LocalBSTArray {
+public:
+    char storage[32];
+};
+
+template <class T, class U>
+unsigned int AddUnique(LocalBSTArray<T, U>& aArray, const T& aValue);
+
+class LocalTESObjectREFR {
+public:
+    virtual void vf0() = 0;
+    virtual void vf1() = 0;
+    virtual void vf2() = 0;
+    virtual void vf3() = 0;
+    virtual void vf4() = 0;
+    virtual void vf5() = 0;
+    virtual void vf6() = 0;
+    virtual void vf7() = 0;
+    virtual void vf8() = 0;
+    virtual void vf9() = 0;
+    virtual void vf10() = 0;
+    virtual void vf11() = 0;
+    virtual void vf12() = 0;
+    virtual void updateRefs(unsigned int) = 0;
+
+    char pad0[0x100 - 8];
+    LocalExtraDataList* spExtraList;
+
+    // src: PC_PDB_2019 0x140411410
+    LocalReferenceHandle GetHandle();
+};
+
+extern LocalWorkshopState* pSaveLoadGame;
+extern LocalBSReadWriteLock Workshop_RecalculateResourcesALock;
+extern LocalBSTArray<LocalReferenceHandle, BSTArrayHeapAllocator> Workshop_RecalculateResourcesA;
+extern int Workshop_RecalculateResourcesA_iSize;
+extern float Workshop_RecalculateResourcesTimer;
+
+// src: PC_PDB_2019 0x140210480
+extern "C" int Workshop_lambda_9dd53f43_operator_call(LocalTESObjectREFR** aRef, LocalPowerGrid* aGrid);
+
+namespace TerminalUtils {
+// src: PC_PDB_2019 0x140204610
+void EstablishTerminalLinks(LocalTESObjectREFR& aRef);
+}
+
+namespace Workshop {
+
+// Holds the read lock while the extra data is consulted.
+class LocalReadGuard {
+public:
+    LocalBSReadWriteLock* pLock;
+};
+
+// src: public symbol, PC_PDB_2019 0x1401f44d0
+void Workshop_HandleReferenceEvent(LocalTESObjectREFR& arWorkshop, LocalTESObjectREFR& arReference, bool aDeactivated);
+
+}
+
+// src: public symbol, PC_PDB_2019 0x1401f44d0
+void Workshop::Workshop_HandleReferenceEvent(LocalTESObjectREFR& arWorkshop, LocalTESObjectREFR& arReference, bool aDeactivated)
+{
+    LocalExtraDataList* extras = arWorkshop.spExtraList;
+    LocalReadGuard guard = { &extras->lock };
+    guard.pLock->LockForRead();
+    LocalBSExtraData* extra = extras->data.GetExtraData(0xBF);
+    if (guard.pLock)
+        guard.pLock->UnlockRead();
+
+    if (extra && !((static_cast<unsigned char>(pSaveLoadGame->flags >> 1)) & 1)) {
+        LocalTESObjectREFR* ref = &arReference;
+        LocalGridIter it = extra->begin();
+        LocalGridIter end = extra->end();
+        for (; it != end; ++it) {
+            if (!Workshop_lambda_9dd53f43_operator_call(&ref, *it))
+                break;
+        }
+    }
+
+    arWorkshop.updateRefs(0x200);
+
+    Workshop_RecalculateResourcesALock.LockForWrite();
+    if (Workshop_RecalculateResourcesA_iSize == 0)
+        Workshop_RecalculateResourcesTimer = 0.5f;
+    AddUnique(Workshop_RecalculateResourcesA, arWorkshop.GetHandle());
+    Workshop_RecalculateResourcesALock.UnlockWrite();
+
+    TerminalUtils::EstablishTerminalLinks(arWorkshop);
+}
+}   // namespace ns_Workshop_HandleReferenceEvent
+#pragma pop_macro("LocalBSExtraData")
+#pragma pop_macro("LocalBSPointerHandle")
+#pragma pop_macro("LocalBSReadWriteLock")
+#pragma pop_macro("LocalBSTArray")
+#pragma pop_macro("LocalBSUntypedPointerHandle")
+#pragma pop_macro("LocalBaseExtraList")
+#pragma pop_macro("LocalExtraDataList")
+#pragma pop_macro("LocalGridIter")
+#pragma pop_macro("LocalPowerGrid")
+#pragma pop_macro("LocalReadGuard")
+#pragma pop_macro("LocalReferenceHandle")
+#pragma pop_macro("LocalTESObjectREFR")
+#pragma pop_macro("LocalWorkshopState")
+
+// @f4 0x1401f45f0
+namespace ns_Workshop_HandleReferenceDestructionEvent {
+struct ActorValueInfo;
+
+struct ActorValue
+{
+    uint8_t pad00[0x340];
+    ActorValueInfo* powerGenerated; // +0x340
+    ActorValueInfo* powerRequired;  // +0x348
+};
+
+struct ActorValueOwner
+{
+    virtual ~ActorValueOwner();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual float GetValue(const ActorValueInfo* apValue) const; // +0x18
+};
+
+struct ObjectRefHandle
+{
+    uint32_t handle;
+    ObjectRefHandle() : handle(0) {}
+    ObjectRefHandle(const ObjectRefHandle& arOther) : handle(arOther.handle) {}
+};
+
+struct TESObjectREFR
+{
+    uint8_t pad00[0x58];
+    ActorValueOwner avOwner; // +0x58
+
+    float GetActorValue(const ActorValueInfo* apValue) const
+    {
+        return avOwner.GetValue(apValue);
+    }
+
+    ObjectRefHandle GetHandle(); // GetHandle
+};
+
+struct ScriptEventItem
+{
+    uint8_t pad00[0x16c];
+    uint32_t flags; // +0x16c
+    uint32_t state; // +0x170
+
+    bool IsFlag1() const
+    {
+        return (static_cast<uint8_t>(flags >> 1) & 1) != 0;
+    }
+};
+
+template <class T>
+struct HeapAllocator
+{
+    T* data;
+    uint32_t capacity;
+};
+
+template <class T>
+struct SimpleArray
+{
+    HeapAllocator<T> allocator;
+    uint32_t size;
+
+    T* begin()
+    {
+        T* p = 0;
+        if (size)
+            p = allocator.data;
+        return p;
+    }
+
+    T* end()
+    {
+        T* p = 0;
+        if (size)
+            p = allocator.data + size;
+        return p;
+    }
+};
+
+struct DestructionFunctor
+{
+    TESObjectREFR& reference;
+    bool& destroyed;
+    bool& repaired;
+
+    DestructionFunctor(TESObjectREFR& arRef, bool& abDestroyed, bool& abRepaired)
+        : reference(arRef), destroyed(abDestroyed), repaired(abRepaired)
+    {
+    }
+
+    int32_t Workshop_lambda_73807de3_operator_call(ScriptEventItem* apItem) const;
+};
+
+struct DataHandler
+{
+    uint8_t pad00[0x998];
+    SimpleArray<ScriptEventItem*> items; // +0x998, size at +0x9a8
+
+    template <class F>
+    void ForEachItem(const F& func)
+    {
+        for (ScriptEventItem* item : items)
+        {
+            if (item && item->state == 9 && !item->IsFlag1())
+            {
+                if (func.Workshop_lambda_73807de3_operator_call(item) == 0)
+                    break;
+            }
+        }
+    }
+};
+
+struct BSReadWriteLock
+{
+    uint32_t writerThread;
+    volatile uint32_t lockCount;
+
+    void LockForWrite(); // LockForWrite
+    void UnlockWrite(); // UnlockWrite
+};
+
+extern DataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+extern BSReadWriteLock Workshop_RecalculateResourcesALock;
+extern SimpleArray<ObjectRefHandle> Workshop_RecalculateResourcesA;
+extern float Workshop_RecalculateResourcesTimer;
+extern float Workshop_fRecalculateResourcesMaxTime_uValue_str;
+
+extern void Workshop_HandleReferenceEvent(TESObjectREFR& arWorkshop, TESObjectREFR& arReference, bool abDestroyed);
+extern ActorValue& BSTSingletonImplicit_ActorValue_QInstance();
+extern void Workshop_CalculatePowerRating(const TESObjectREFR& arWorkshop);
+extern uint32_t AddUnique_BSPointerHandle_TESObjectREFR(SimpleArray<ObjectRefHandle>& arArray, const ObjectRefHandle& arHandle);
+
 namespace Workshop
 {
-    class RequestRepairCallback : public CallbackBase
+// src: PC_PDB_2019 0x1401f45f0
+void HandleReferenceDestructionEvent(TESObjectREFR& arWorkshop, TESObjectREFR& arReference, bool aDestroyed, bool aRepaired)
+{
+    DataHandler* dh = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+    dh->ForEachItem(DestructionFunctor(arReference, aDestroyed, aRepaired));
+
+    Workshop_HandleReferenceEvent(arWorkshop, arReference, aDestroyed);
+
+    if (arReference.GetActorValue(BSTSingletonImplicit_ActorValue_QInstance().powerGenerated) > 0.0f ||
+        arReference.GetActorValue(BSTSingletonImplicit_ActorValue_QInstance().powerRequired) > 0.0f)
     {
-    public:
-        RequestRepairCallback(TESObjectREFR* object, void* owner) throw();
-        virtual ~RequestRepairCallback() throw();
-        Handle handle;        // 0x10
-        void* owner;            // 0x18
-    };
-    RequestRepairCallback::RequestRepairCallback(TESObjectREFR* object, void* ownerRef) throw()
-    {
-        handle = object->TESObjectREFR_GetHandle();
-        owner = ownerRef;
+        Workshop_CalculatePowerRating(arWorkshop);
+        Workshop_RecalculateResourcesALock.LockForWrite();
+        if (Workshop_RecalculateResourcesA.size == 0)
+        {
+            Workshop_RecalculateResourcesTimer = Workshop_fRecalculateResourcesMaxTime_uValue_str;
+        }
+        AddUnique_BSPointerHandle_TESObjectREFR(Workshop_RecalculateResourcesA, arWorkshop.GetHandle());
+        Workshop_RecalculateResourcesALock.UnlockWrite();
     }
 }
-}   // namespace ns_Workshop_RequestRepairCallback_ctor
+} // namespace Workshop
+}   // namespace ns_Workshop_HandleReferenceDestructionEvent
 
-// @f4 0x140236640
-namespace ns_Workshop_RequestScrapCallback_ctor {
-struct Object;
-struct Arg2;
+// @f4 0x1401f4750
+namespace ns_Workshop_AutoItemRecipeMaps_ctor {
+void Workshop_InitItemRecipeMaps(void* apThis);
 
-struct Member10_Object
+void* Workshop_AutoItemRecipeMaps_ctor(void* apThis)
 {
-	char data[0x8];
+	Workshop_InitItemRecipeMaps(apThis);
+	return apThis;
+}
+}   // namespace ns_Workshop_AutoItemRecipeMaps_ctor
+
+// @f4 0x1401f4780
+namespace ns_Workshop_HasRecipe {
+// Resolves the object for the given owner.  src: traced callee
+extern "C" void* TESObjectREFR_GetOriginalObjectReference(void* self);
+
+// The resolved object's flag byte.  src: reasoned name
+struct Resolved {
+    uint8_t m_pad00[0x18];
+    uint8_t m_ucFlags18;   // +0x18
+};
+
+// The owner object.  src: reasoned name
+struct Owner {
+    uint8_t m_pad00[0x1a];
+    uint8_t m_ucKind1a;   // +0x1a
+    uint8_t m_pad1b[0xc5];
+    Resolved* m_pFieldE0;   // +0xe0
+};
+
+// Returns the low flag bit of the resolved object.  src: reasoned name
+uint8_t Workshop_HasRecipe(Owner* self)
+{
+    Owner* pKind = (self->m_ucKind1a == 0x41) ? self : 0;
+    Resolved* pResolved = pKind ? (Resolved*)TESObjectREFR_GetOriginalObjectReference(self) : self->m_pFieldE0;
+
+    bool bInverse = !(bool)(pResolved->m_ucFlags18 & 1);
+    return (uint8_t)!bInverse;
+}
+}   // namespace ns_Workshop_HasRecipe
+
+// @f4 0x1401f4960
+namespace ns_Workshop_IsReferenceWithinBuildableArea {
+class TESWorldSpace;
+class NiPoint3;
+class TESObjectCELL {
+public:
+    TESWorldSpace* GetWorldSpace() const {
+        const uint16_t flags = *reinterpret_cast<const uint16_t*>(reinterpret_cast<const char*>(this) + 0x40);
+        return flags & 1 ? 0 : *reinterpret_cast<TESWorldSpace* const*>(reinterpret_cast<const char*>(this) + 0xc8);
+    }
+    bool InSameSpace(const TESObjectCELL* other) const {
+        const TESWorldSpace* otherWorld = other ? other->GetWorldSpace() : 0;
+        const TESWorldSpace* world = GetWorldSpace();
+        bool sameSpace = false;
+        if (world)
+            sameSpace = world == otherWorld;
+        else
+            sameSpace = !otherWorld && this == other;
+        return sameSpace;
+    }
+};
+class TESObjectREFR {
+public:
+    const TESObjectCELL* ParentCell() const {
+        return *reinterpret_cast<TESObjectCELL* const*>(reinterpret_cast<const char*>(this) + 0xb8);
+    }
+    const NiPoint3& Position() const {
+        return *reinterpret_cast<const NiPoint3*>(reinterpret_cast<const char*>(this) + 0xd0);
+    }
+};
+namespace Workshop {
+    bool IsLocationWithinBuildableArea(const TESObjectREFR&, const NiPoint3&);
+
+    // src: PC_PDB_2019 0x1401f4960
+    bool IsReferenceWithinBuildableArea(const TESObjectREFR& workshop, const TESObjectREFR& reference)
+    {
+        const TESObjectCELL* cell = reference.ParentCell();
+        bool inArea = false;
+        if (!cell || cell->InSameSpace(workshop.ParentCell()))
+            inArea = IsLocationWithinBuildableArea(workshop, reference.Position());
+        return inArea;
+    }
+}
+}   // namespace ns_Workshop_IsReferenceWithinBuildableArea
+
+// @f4 0x1401f49d0
+namespace ns_Workshop_WorkshopCanSelectRef {
+// Base form fields used here.
+struct BaseForm
+{
+    void* vtable;
+    void* sourceFiles;
+    uint32_t formFlags;
+    uint32_t formID;
+};
+
+struct ObjectReference
+{
+    void* vtable;
+    void* sourceFiles;
+    uint32_t formFlags;
+    uint32_t formID;
+    uint16_t inGameFormFlags;
+    uint8_t formType;
+    uint8_t reserved1b[0xc5];
+    BaseForm* baseForm;
+};
+
+// One slot of the form-ID set; an unused slot has no next pointer.
+struct FormIDEntry
+{
+    uint32_t formID;
+    FormIDEntry* next;
+};
+
+extern uint32_t Workshop_ScrappableItemsMap_uiSize;     // capacity of the excluded form-ID set
+extern FormIDEntry* Workshop_ScrappableItemsMap_pTerminator; // end-of-chain sentinel of the set
+extern FormIDEntry* Workshop_ScrappableItemsMap_pTable; // slots of the set
+
+BaseForm* TESObjectREFR_GetOriginalObjectReference(ObjectReference* reference);
+void BSCRC32_GenerateCRC_2(uint32_t* checksum, uint32_t key, uint32_t seed);
+
+// Returns false when the reference's base form is in the excluded form-ID set.
+bool Workshop_WorkshopCanSelectRef(ObjectReference* reference)
+{
+    ObjectReference* actor = reference->formType == 0x41 ? reference : 0;
+    BaseForm* base;
+    if (actor)
+    {
+        base = TESObjectREFR_GetOriginalObjectReference(reference);
+    }
+    else
+    {
+        base = reference->baseForm;
+    }
+    uint32_t formID = base->formID;
+    uint32_t hash;
+    BSCRC32_GenerateCRC_2(&hash, formID, 0);
+    if (Workshop_ScrappableItemsMap_pTable)
+    {
+        FormIDEntry* entry = &Workshop_ScrappableItemsMap_pTable[hash & (Workshop_ScrappableItemsMap_uiSize - 1)];
+        if (entry && entry->next)
+        {
+            do
+            {
+                if (entry->formID == formID)
+                {
+                    return false;
+                }
+                entry = entry->next;
+            } while (entry && entry != Workshop_ScrappableItemsMap_pTerminator);
+        }
+    }
+    return true;
+}
+}   // namespace ns_Workshop_WorkshopCanSelectRef
+
+// @f4 0x1401f4a60
+namespace ns_Workshop_WorkshopCanScrapRef {
+struct BGSKeyword;
+struct TESBoundObject;
+struct TESObjectREFR;
+
+extern unsigned __int64 WorkshopNoScrapKeyword_DO_pForm;  // WorkshopNoScrapKeyword_DO.pForm  // src: PDB 1.10.155
+
+extern "C"
+{
+    bool TESContainer_ContainerCanHoldForm(TESBoundObject* apForm);   // TESContainer::ContainerCanHoldForm  // src: PDB 1.10.155
+    bool Workshop_HasRecipe(TESObjectREFR* arRef);     // Workshop::HasRecipe  // src: PDB 1.10.155
+    void* ExtraDataList_GetExtraData(void* apExtraList, unsigned char aType);  // ExtraDataList::GetExtraData  // src: PDB 1.10.155
+}
+
+struct IKeywordFormBase  // src: PDB 1.10.155
+{
+    virtual void slot0();
+    virtual bool HasKeyword(const BGSKeyword* apKeyword, void* apArgument);  // src: PDB 1.10.155
+};
+
+struct REFRVtbl  // src: reasoned
+{
+    char pad0[0x5a8];
+    TESBoundObject* (*IsProjectile)(TESObjectREFR* apSelf);  // src: PDB 1.10.155
+};
+
+struct TESBoundObject  // src: PDB 1.10.155
+{
+    char pad0[0x1a];
+    unsigned char cFormType;  // src: PDB 1.10.155
+    char pad1[0x158 - 0x1b];
+    unsigned __int64 unk158;  // src: PDB 1.10.155
+};
+
+struct TESObjectREFR  // src: PDB 1.10.155
+{
+    REFRVtbl* vtbl;                    // 0x00
+    char pad08[0x50 - 0x08];
+    IKeywordFormBase keywordForm;      // 0x50
+    char pad58[0xe0 - 0x58];
+    TESBoundObject* pObjectReference;  // 0xe0
+    char padE8[0x100 - 0xe8];
+    void* pExtraList;                  // 0x100
+};
+
+// Workshop::WorkshopCanScrapRef  // src: PDB 1.10.155
+bool Workshop_WorkshopCanScrapRef(TESObjectREFR* arRef, bool aIgnoreInventory)
+{
+    TESBoundObject* pObject = arRef->pObjectReference;
+    bool hasRecipe = false;
+    if (pObject == nullptr)
+        goto done;
+
+    unsigned char cFormType = pObject->cFormType;
+    bool formAllowed;
+    switch (cFormType)
+    {
+    case 29:
+    case 35:
+    case 43:
+        formAllowed = true;
+        break;
+    default:
+        formAllowed = false;
+        break;
+    }
+
+    bool noProjectile = arRef->vtbl->IsProjectile(arRef) == nullptr;
+    bool canHold = TESContainer_ContainerCanHoldForm(arRef->pObjectReference);
+    bool inventoryOk = canHold && noProjectile;
+
+    if (WorkshopNoScrapKeyword_DO_pForm != 0)
+    {
+        if (arRef->keywordForm.HasKeyword(reinterpret_cast<BGSKeyword*>(WorkshopNoScrapKeyword_DO_pForm), nullptr))
+            goto done;
+    }
+
+    if (aIgnoreInventory)
+    {
+        if (inventoryOk)
+            goto done;
+    }
+    else if (inventoryOk && !formAllowed)
+    {
+        goto done;
+    }
+
+    hasRecipe = Workshop_HasRecipe(arRef);
+    if (!hasRecipe)
+    {
+        TESBoundObject* bound = arRef->pObjectReference;
+        if (bound != nullptr && bound->cFormType == 0x23 && bound->unk158 != 0)
+        {
+            hasRecipe = true;
+            goto done;
+        }
+
+        hasRecipe = false;
+        if (inventoryOk && !aIgnoreInventory)
+            hasRecipe = ExtraDataList_GetExtraData(arRef->pExtraList, 0x35) != nullptr;
+    }
+
+done:
+    return hasRecipe;
+}
+}   // namespace ns_Workshop_WorkshopCanScrapRef
+
+// @f4 0x1401f4b90
+namespace ns_Workshop_CollectScrapRewards {
+uint64_t Workshop_FreeBuild();
+uint64_t Workshop_ForEachScrapRewardItem_lambda_36dd993d(uint64_t, uint32_t, uint64_t);
+
+uint64_t Workshop_CollectScrapRewards(uint64_t arg1, uint64_t arg2)
+{
+    uint64_t outputValue1;
+    const uint64_t callResult1 = Workshop_FreeBuild();
+    if (static_cast<uint8_t>(callResult1) != 0) {
+        return callResult1;
+    }
+    outputValue1 = arg2;
+    const uint64_t callResult2 = Workshop_ForEachScrapRewardItem_lambda_36dd993d(arg1, 0, reinterpret_cast<uintptr_t>(&outputValue1));
+    return callResult2;
+}
+}   // namespace ns_Workshop_CollectScrapRewards
+
+// @f4 0x1401f4bd0
+namespace ns_Workshop_IsScrappingBlocked {
+extern void *WorkshopNoScrapKeyword_DO_pForm;
+// src: reasoned — dispatches the embedded interface to the current global
+// observer.
+bool DispatchToCurrentObserver(void *object) {
+  if (WorkshopNoScrapKeyword_DO_pForm) {
+    void *component = static_cast<uint8_t *>(object) + 0x50;
+    typedef bool (*Dispatch)(void *, void *, uint32_t);
+    Dispatch *methods = *static_cast<Dispatch **>(component);
+    return methods[1](component, WorkshopNoScrapKeyword_DO_pForm, 0);
+  }
+  return false;
+}
+}   // namespace ns_Workshop_IsScrappingBlocked
+
+// @f4 0x1401f4c00
+#pragma push_macro("REFERENCE_VIRTUAL_SLOT")
+#pragma push_macro("REFERENCE_VIRTUAL_TEN")
+namespace ns_Workshop_WorkshopCanCreateRef {
+class Actor;
+class BGSKeyword;
+class TBO_InstanceData;
+
+enum FormType : uint8_t { kActorReference = 0x41, kFormList = 0x5e };
+
+class TESForm {
+public:
+    virtual ~TESForm();
+    bool IsDeleted() const { return (formFlags >> 5) & 1; }
+
+    void* formData;
+    uint32_t formFlags;
+    uint32_t formID;
+    uint16_t inGameFormFlags;
+    FormType formType;
+};
+
+class TESBoundObject : public TESForm {};
+class BSHandleRefObject {
+protected:
+    virtual ~BSHandleRefObject();
+    long refCount;
+};
+
+template <class T> class BSTEventSink {
+public:
+    virtual ~BSTEventSink();
+};
+
+template <class T> class BSTEventSource {
+    BSSpinLock lock;
+    struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase {};
+    SinkArray sinks, pendingRegisters, pendingUnregisters;
+    bool notifying;
+};
+
+struct BSActiveGraphIfInactiveEvent;
+struct BSAnimationGraphEvent;
+namespace BGSInventoryListEvent { struct Event; }
+namespace ActorValueEvents { struct ActorValueChangedEvent; }
+
+class IAnimationGraphManagerHolder {
+protected:
+    virtual ~IAnimationGraphManagerHolder();
+};
+class IKeywordFormBase {
+public:
+    virtual ~IKeywordFormBase();
+    virtual bool HasKeyword(const BGSKeyword*, const TBO_InstanceData*) const;
+};
+
+class ActorValueOwner {
+public:
+    virtual ~ActorValueOwner();
+};
+
+class TESObjectCELL;
+struct OBJ_REFR {
+    __m128 angles;
+    __m128 position;
+    TESBoundObject* objectReference;
+};
+
+#define REFERENCE_VIRTUAL_SLOT(n) virtual void UnmodeledVirtual##n();
+#define REFERENCE_VIRTUAL_TEN(n) REFERENCE_VIRTUAL_SLOT(n##0) REFERENCE_VIRTUAL_SLOT(n##1) REFERENCE_VIRTUAL_SLOT(n##2) REFERENCE_VIRTUAL_SLOT(n##3) REFERENCE_VIRTUAL_SLOT(n##4) REFERENCE_VIRTUAL_SLOT(n##5) REFERENCE_VIRTUAL_SLOT(n##6) REFERENCE_VIRTUAL_SLOT(n##7) REFERENCE_VIRTUAL_SLOT(n##8) REFERENCE_VIRTUAL_SLOT(n##9)
+class TESObjectREFR : public TESForm, public BSHandleRefObject,
+    public BSTEventSink<BSActiveGraphIfInactiveEvent>, public BSTEventSink<BSAnimationGraphEvent>,
+    public BSTEventSink<BGSInventoryListEvent::Event>, public IAnimationGraphManagerHolder,
+    public IKeywordFormBase, public ActorValueOwner, public BSTEventSource<ActorValueEvents::ActorValueChangedEvent> {
+public:
+    REFERENCE_VIRTUAL_TEN(0) REFERENCE_VIRTUAL_TEN(1) REFERENCE_VIRTUAL_TEN(2)
+    REFERENCE_VIRTUAL_TEN(3) REFERENCE_VIRTUAL_TEN(4) REFERENCE_VIRTUAL_TEN(5)
+    REFERENCE_VIRTUAL_TEN(6) REFERENCE_VIRTUAL_TEN(7) REFERENCE_VIRTUAL_TEN(8)
+    REFERENCE_VIRTUAL_TEN(9) REFERENCE_VIRTUAL_TEN(10) REFERENCE_VIRTUAL_TEN(11)
+    REFERENCE_VIRTUAL_TEN(12) REFERENCE_VIRTUAL_TEN(13) REFERENCE_VIRTUAL_TEN(14)
+    REFERENCE_VIRTUAL_TEN(15) REFERENCE_VIRTUAL_TEN(16) REFERENCE_VIRTUAL_TEN(17)
+    virtual const Actor* GetActorReference() const;
+
+    TESBoundObject* GetOriginalObjectReference() const;
+    TESBoundObject* GetWorkshopBase() const {
+        const TESObjectREFR* actorReference = formType == kActorReference ? this : 0;
+        return actorReference ? GetOriginalObjectReference() : data.objectReference;
+    }
+
+    TESObjectCELL* pParentCell;
+    OBJ_REFR data;
+};
+
+#undef REFERENCE_VIRTUAL_TEN
+#undef REFERENCE_VIRTUAL_SLOT
+
+class TESContainer {
+public:
+    static bool ContainerCanHoldForm(const TESForm*);
+};
+class BGSListForm : public TESForm {
+public:
+    int GetItemIndex(const TESForm*) const;
+};
+class TESCondition {
+public:
+    bool IsTrue(TESObjectREFR* actionRef, TESObjectREFR* targetRef) const;
+
+private:
+    void* head;
+};
+class BGSSoundDescriptorForm;
+class BGSPickupPutdownSounds {
+protected:
+    virtual ~BGSPickupPutdownSounds();
+    BGSSoundDescriptorForm* pickupSound;
+    BGSSoundDescriptorForm* putdownSound;
+};
+class TESDescription {
+protected:
+    virtual ~TESDescription();
+    unsigned char descriptionData[0x10];
+};
+class BGSConstructibleObject : public TESForm, public BGSPickupPutdownSounds, public TESDescription {
+public:
+    void* pRequiredItemA;
+    TESCondition Conditions;
+    TESForm* pCreatedItem;
+    BGSKeyword* pBenchKeyword;
+};
+
+extern TESObjectREFR* pPlayer_2;
+
+namespace Workshop {
+BGSConstructibleObject* GetRecipe(unsigned int formID);
+unsigned int GetStoredItemCount(const TESForm& item);
+
+// src: PC_PDB_2019 0x1401f4c00
+bool WorkshopCanCreateRef(const TESObjectREFR* apWorkshop, const TESObjectREFR& arRef) {
+    bool canCreate = false;
+    const bool isNotActor = arRef.GetActorReference() == 0;
+    if (!TESContainer::ContainerCanHoldForm(arRef.data.objectReference) || !isNotActor) {
+        const TESForm* base = arRef.GetWorkshopBase();
+        if (base) {
+            const BGSConstructibleObject* recipe = GetRecipe(arRef.GetWorkshopBase()->formID);
+            if (recipe && !recipe->IsDeleted() && recipe->pCreatedItem &&
+                (!apWorkshop || apWorkshop->HasKeyword(recipe->pBenchKeyword, 0)) &&
+                (GetStoredItemCount(*base) || recipe->Conditions.IsTrue(pPlayer_2, pPlayer_2))) {
+                const TESForm* createdItem = recipe->pCreatedItem;
+                canCreate = base == createdItem;
+                if (!canCreate && createdItem && createdItem->formType == kFormList) {
+                    canCreate = static_cast<const BGSListForm*>(createdItem)->GetItemIndex(base) >= 0;
+                }
+            }
+        }
+    }
+    return canCreate;
+}
+}
+}   // namespace ns_Workshop_WorkshopCanCreateRef
+#pragma pop_macro("REFERENCE_VIRTUAL_SLOT")
+#pragma pop_macro("REFERENCE_VIRTUAL_TEN")
+
+// @f4 0x1401f4dd0
+namespace ns_Workshop_CanSelectPlacementRef {
+struct HandleRefObject
+{
+    virtual void Destroy();
+    virtual void DeleteThis();
+
+    volatile long referenceCount;
+
+    void Release()
+    {
+        uint32_t previous = _InterlockedExchangeAdd(&referenceCount, -1);
+        if (((previous - 1) & 0x3ff) == 0)
+            DeleteThis();
+    }
+};
+
+struct WorldReference
+{
+    const void* vtable;
+    void* sourceFiles;
+    uint32_t formFlags;
+    uint32_t formId;
+    uint16_t loadFlags;
+    uint8_t formType;
+    HandleRefObject handle;
+};
+
+struct ReferenceHandle
+{
+    uint32_t id;
+};
+
+extern ReferenceHandle Workshop_hPlacementItem;
+bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const ReferenceHandle* handle, WorldReference** result);
+bool Workshop_WorkshopCanSelectRef(WorldReference* reference);
+
+struct ResolvedReference
+{
+    WorldReference* pointer;
+
+    ResolvedReference() : pointer(0) {}
+
+    bool Matches() const
+    {
+        return pointer && Workshop_WorkshopCanSelectRef(pointer);
+    }
+
+    void Release() const
+    {
+        if (pointer)
+            pointer->handle.Release();
+    }
+};
+
+bool Workshop_CanSelectPlacementRef()
+{
+    ResolvedReference reference;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&Workshop_hPlacementItem, &reference.pointer);
+    ResolvedReference resolved = reference;
+    bool result = resolved.Matches();
+    resolved.Release();
+    return result;
+}
+}   // namespace ns_Workshop_CanSelectPlacementRef
+
+// @f4 0x1401fa080
+namespace ns_hknpClosestPointFuncs_compoundVsShape_Workshop {
+// stand-in: hkVector4 (Havok SIMD vector)
+struct hkVector4 {
+    hkVector4() {}
+    hkVector4(const hkVector4& v) { m_quad = v.m_quad; }
+    void operator=(const hkVector4& v) { m_quad = v.m_quad; }
+
+    __m128 m_quad;
+};
+
+// stand-in: hkTransform (rotation columns, then the translation)
+struct hkTransform {
+    // sets this to the transform from the query space into the instance space (not bound yet)
+    void hkTransformf_setMul(const hkTransform& a, const hkTransform& b);
+
+    hkVector4 m_col[4];
+};
+
+// aTc = aTb * bTc
+inline void SetMul(hkTransform& out, const hkTransform& aTb, const hkTransform& bTc)
+{
+    const __m128 c0 = aTb.m_col[0].m_quad;
+    const __m128 c1 = aTb.m_col[1].m_quad;
+    const __m128 c2 = aTb.m_col[2].m_quad;
+    for (int i = 3; i >= 0; i--) {
+        const hkVector4& b = bTc.m_col[i];
+        const __m128 b0 = _mm_shuffle_ps(b.m_quad, b.m_quad, _MM_SHUFFLE(0, 0, 0, 0));
+        const __m128 b1 = _mm_shuffle_ps(b.m_quad, b.m_quad, _MM_SHUFFLE(1, 1, 1, 1));
+        const __m128 b2 = _mm_shuffle_ps(b.m_quad, b.m_quad, _MM_SHUFFLE(2, 2, 2, 2));
+        out.m_col[i].m_quad = _mm_add_ps(_mm_add_ps(_mm_mul_ps(c0, b0), _mm_mul_ps(c1, b1)), _mm_mul_ps(c2, b2));
+    }
+    out.m_col[3].m_quad = _mm_add_ps(out.m_col[3].m_quad, aTb.m_col[3].m_quad);
+}
+
+extern const hkVector4 g_vectorfConstants_3_m128_f32_0;   // (1, 1, 1, 1)
+extern const hkVector4 g_vectorfConstants_35_m128_f32_0;   // the scale tolerance
+extern const uint32_t hknpShapeKeyPath_usedBitsMaskTable[];  // key masks by the number of bits used
+
+// stand-in: hknpShape
+struct hknpShape {
+    uint8_t pad00[0x12];
+    uint8_t m_numShapeKeyBits;          // 12
+    uint8_t pad13;
+    float m_convexRadius;               // 14
+};
+
+// stand-in: hknpShapeInstance (0x80 bytes)
+struct hknpShapeInstance {
+    hkTransform m_transform;            // 00 (w of the first column holds flags)
+    hkVector4 m_scale;                  // 40
+    const hknpShape* m_shape;           // 50
+    uint16_t m_shapeTag;                // 58
+    uint8_t pad5a[0x60 - 0x5a];
+    uint8_t m_isFree;                   // 60
+    uint8_t pad61[0x80 - 0x61];
+};
+
+// stand-in: hknpStaticCompoundShape
+struct hknpStaticCompoundShape : hknpShape {
+    uint8_t pad18[0x60 - 0x18];
+    // walks the instances in use (free slots are skipped)
+    struct Iterator {
+        Iterator(const hknpStaticCompoundShape& shape) : m_shape(shape), m_index(-1) { next(); }
+        void next()
+        {
+            while (++m_index < m_shape.m_instanceCount) {
+                if (!m_shape.m_instances[(int16_t)m_index].m_isFree)
+                    return;
+            }
+            m_index = -1;
+        }
+        bool isValid() const { return m_index != -1; }
+        int16_t getIndex() const { return (int16_t)m_index; }
+
+        const hknpStaticCompoundShape& m_shape;
+        int m_index;
+    };
+
+    hknpShapeInstance* m_instances;     // 60
+    int m_instanceCount;                // 68
+};
+
+// stand-in: the shape key path of a query
+struct hknpShapeKeyPath {
+    // appends the key of a child to the path
+    void appendSubKey(uint32_t subKey, uint8_t numBits)
+    {
+        const int newSize = m_size + numBits;
+        m_key = (((subKey + 1) << (sizeof(m_key) * 8 - newSize)) - 1) | (m_key & hknpShapeKeyPath_usedBitsMaskTable[m_size]);
+        m_size += numBits;
+    }
+
+    uint32_t m_key;
+    int m_size;
+};
+
+// stand-in: hkPadSpu<T> (a plain wrapper on PC)
+template <class T>
+class hkPadSpu {
+public:
+    hkPadSpu() {}
+    hkPadSpu(T v) : m_storage(v) {}
+    operator T() const { return m_storage; }
+    T operator->() const { return m_storage; }
+
+private:
+    T m_storage;
+};
+
+// stand-in: hknpShapeQueryInfo
+struct hknpShapeQueryInfo {
+    hknpShapeQueryInfo(const hknpShapeQueryInfo& other)
+    {
+        m_body = other.m_body;
+        m_rootShape = other.m_rootShape;
+        m_parentShape = other.m_parentShape;
+        m_shapeKeyPath = other.m_shapeKeyPath;
+        m_shapeToWorld = other.m_shapeToWorld;
+        m_shapeAabb = other.m_shapeAabb;
+        m_shapeIsScaled = other.m_shapeIsScaled;
+        m_shapeHasFlippedFaces = other.m_shapeHasFlippedFaces;
+        m_shapeConvexRadius = other.m_shapeConvexRadius;
+        m_shapeScale = other.m_shapeScale;
+        m_shapeScaleOffset = other.m_shapeScaleOffset;
+    }
+
+    hkPadSpu<const void*> m_body;                 // 00
+    hkPadSpu<const hknpShape*> m_rootShape;       // 08
+    hkPadSpu<const hknpShape*> m_parentShape;     // 10
+    hknpShapeKeyPath m_shapeKeyPath;    // 18
+    hkPadSpu<const hkTransform*> m_shapeToWorld;  // 20
+    hkPadSpu<const void*> m_shapeAabb;            // 28
+    hkPadSpu<float> m_shapeConvexRadius;          // 30
+    hkPadSpu<int> m_shapeIsScaled;                // 34
+    hkPadSpu<int> m_shapeHasFlippedFaces;         // 38
+    hkVector4 m_shapeScale;             // 40
+    hkVector4 m_shapeScaleOffset;       // 50
+};
+
+// stand-in: the target of the query and its filter data
+struct hknpQueryFilterData {
+    uint64_t q0;
+    uint64_t q1;
+};
+
+struct QueryTarget {
+    uint64_t q00;                       // 00
+    hknpQueryFilterData m_filterData;   // 08
+    uint64_t q18;                       // 18
+    const hknpShape* m_shape;           // 20
+    uint64_t q28;                       // 28
+    uint64_t q30;                       // 30
+};
+
+// stand-in: hknpShapeTagCodec
+struct hknpShapeTagCodec {
+    virtual void vf00();
+    virtual void vf08();
+    virtual void vf10();
+    virtual void vf18();
+    virtual void vf20();
+    virtual void decode(uint16_t shapeTag, int context, const void* body, const hknpShape* rootShape,
+        const hknpShape* parentShape, uint32_t shapeKey, const hknpShape* shape, hknpQueryFilterData* filterData);
+};
+
+struct hknpCollisionQueryContext;
+
+// stand-in: the dispatcher of shape queries
+struct hknpCollisionQueryDispatcher {
+    // runs the query against a shape (not bound yet)
+    void hknpCollisionQueryDispatcherBase_getClosestPoints(hknpCollisionQueryContext* context, const QueryTarget& target, const hknpShapeQueryInfo& targetInfo,
+        const void* query, const void* queryInfo, const void* queryFilterData, const hkTransform& queryToTarget,
+        bool swapped, void* collector);
+};
+
+struct hknpCollisionQueryContext {
+    hknpCollisionQueryDispatcher* m_dispatcher;     // 00
+    hknpShapeTagCodec* m_shapeTagCodec;             // 08
+};
+
+// src: reasoned name (Havok hknp: the shape query of a static compound shape, run against every instance in use)
+void QueryStaticCompoundShapeInstances(hknpCollisionQueryContext* context, const QueryTarget& target, const hknpShapeQueryInfo& targetInfo,
+    const void* query, const void* queryInfo, const void* queryFilterData, const hkTransform& queryToTarget, bool swapped,
+    void* collector)
+{
+    const hknpStaticCompoundShape* shape = (const hknpStaticCompoundShape*)target.m_shape;
+    for (hknpStaticCompoundShape::Iterator it(*shape); it.isValid(); it.next()) {
+        const hknpShapeInstance& instance = shape->m_instances[it.getIndex()];
+
+        hkTransform queryToInstance;
+        queryToInstance.hkTransformf_setMul(queryToTarget, instance.m_transform);
+
+        hkTransform instanceToWorld;
+        SetMul(instanceToWorld, *targetInfo.m_shapeToWorld, instance.m_transform);
+
+        const hknpShape* childShape = instance.m_shape;
+        hknpShapeQueryInfo instanceInfo = targetInfo;
+        instanceInfo.m_shapeKeyPath.appendSubKey(it.getIndex(), shape->m_numShapeKeyBits);
+        instanceInfo.m_shapeToWorld = &instanceToWorld;
+        instanceInfo.m_shapeAabb = 0;
+        instanceInfo.m_shapeConvexRadius = childShape->m_convexRadius;
+
+        __m128 scale = instance.m_scale.m_quad;
+        __m128 diff = _mm_sub_ps(scale, g_vectorfConstants_3_m128_f32_0.m_quad);
+        diff = _mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(diff), 1), 1));
+        if ((_mm_movemask_ps(_mm_cmple_ps(diff, g_vectorfConstants_35_m128_f32_0.m_quad)) & 7) != 7) {
+            instanceInfo.m_shapeIsScaled = 1;
+            instanceInfo.m_shapeHasFlippedFaces = ~(instance.m_transform.m_col[0].m_quad.m128_u32[3] >> 5) & 1;
+            instanceInfo.m_shapeScale.m_quad = scale;
+            instanceInfo.m_shapeScaleOffset.m_quad = _mm_setzero_ps();
+        }
+
+        QueryTarget instanceTarget = target;
+        instanceTarget.m_shape = childShape;
+        if (context->m_shapeTagCodec)
+            context->m_shapeTagCodec->decode(instance.m_shapeTag, 4, targetInfo.m_body, targetInfo.m_rootShape, shape,
+                instanceInfo.m_shapeKeyPath.m_key, childShape, &instanceTarget.m_filterData);
+
+        context->m_dispatcher->hknpCollisionQueryDispatcherBase_getClosestPoints(context, instanceTarget, instanceInfo, query, queryInfo, queryFilterData,
+            queryToInstance, swapped, collector);
+    }
+}
+}   // namespace ns_hknpClosestPointFuncs_compoundVsShape_Workshop
+
+// @f4 0x1401fa3c0
+namespace ns_hknpClosestPointFuncs_compoundVsCompound_Workshop {
+struct DispatchField
+{
+    uint8_t unknown000[0x12];
+    uint8_t unknown012;
+};
+
+struct DispatchSource
+{
+    uint8_t unknown000[0x20];
+    DispatchField* unknown020;
+};
+
+void hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_Workshop(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
+void hknpClosestPointFuncs_compoundVsShape_Workshop(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
+
+void hknpClosestPointFuncs_compoundVsCompound_Workshop(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data)
+{
+    if (source->unknown020->unknown012 > context->unknown012)
+        hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_Workshop(object, source, count, context, value, index, flags, mode, data);
+    else
+        hknpClosestPointFuncs_compoundVsShape_Workshop(object, source, count, context, value, index, flags, mode, data);
+}
+}   // namespace ns_hknpClosestPointFuncs_compoundVsCompound_Workshop
+
+// @f4 0x1401fb040
+namespace ns_Workshop_IsTurret_2 {
+struct Ref
+{
+    uint8_t unk00[0x1a];
+    uint8_t formType;
+};
+
+bool Actor_IsImmobile(Ref* object);
+bool Workshop_IsMannequin(Ref* object);
+
+Ref* Workshop_IsTurret_2(Ref* object)
+{
+    Ref* candidate = 0;
+
+    if (object != 0) {
+        candidate = object->formType == 0x41 ? object : 0;
+        if (candidate != 0 && Actor_IsImmobile(candidate) && !Workshop_IsMannequin(object))
+            return candidate;
+    }
+    return 0;
+}
+}   // namespace ns_Workshop_IsTurret_2
+
+// @f4 0x1401fb0a0
+namespace ns_Workshop_IsDamagedTurret {
+struct Data
+{
+    uint8_t unk00[0xd8];
+    void*   key; // 0xd8
+};
+
+// An embedded evaluator: slot 1 returns a value for a key.
+struct Evaluator
+{
+    virtual void  unk00();
+    virtual float Evaluate(void* key); // slot 1
 };
 
 struct Object
 {
-	void** pVtable;
-	unsigned __int64 u8;
-	Member10_Object k10;
-	unsigned __int64 u18;
-	unsigned int u20;
-	unsigned int u24;
-	unsigned int u28;
-	unsigned int u2c;
-	unsigned int u30;
-	unsigned int u34;
-	unsigned int u38;
-	char pad3c[0x4];
-	unsigned __int64 u40;
-	unsigned __int64 u48;
+    uint8_t             unk00[0x58];
+    Evaluator evaluator; // 0x58
 };
 
-struct Arg2
+Object* Workshop_IsTurret();
+Data*   BSTSingletonImplicit_ActorValue_QInstance();
+
+// True when the current object's evaluated value is not positive.
+bool Workshop_IsDamagedTurret()
 {
-	unsigned int u0;
-	unsigned int u4;
-	unsigned int u8;
-	unsigned int uc;
-	unsigned int u10;
-	unsigned int u14;
-	unsigned int u18;
-	char pad1c[0x4];
-	unsigned __int64 u20;
-	unsigned __int64 u28;
-};
-
-extern void* Workshop_RequestScrapCallback_vftable[];
-void TESObjectREFR_GetHandle(unsigned __int64, void*);
-
-Object* Workshop_RequestScrapCallback_ctor(Object* apThis, unsigned __int64 auiArg1, Arg2* apArg2, unsigned __int64 auiArg3)
-{
-	apThis->u8 = 0;
-	apThis->pVtable = Workshop_RequestScrapCallback_vftable;
-	TESObjectREFR_GetHandle(auiArg1, &apThis->k10);
-	unsigned int v0 = apArg2->u0;
-	apThis->u18 = auiArg3;
-	apThis->u20 = v0;
-	apThis->u24 = apArg2->u4;
-	apThis->u28 = apArg2->u8;
-	apThis->u2c = apArg2->uc;
-	apThis->u30 = apArg2->u10;
-	apThis->u34 = apArg2->u14;
-	apThis->u38 = apArg2->u18;
-	apThis->u40 = apArg2->u20;
-	apThis->u48 = apArg2->u28;
-	return apThis;
-}
-}   // namespace ns_Workshop_RequestScrapCallback_ctor
-
-// @f4 0x1402366d0
-namespace ns_Workshop_RequestStoreCallback_ctor {
-struct Handle {
-  uint64_t value;
-};
-
-struct SmartPtr {
-  uint64_t value;
-};
-
-extern const uint32_t *TESObjectREFR_GetHandle(void *ref, Handle &buffer);
-bool ResolveHandle(const uint32_t *handle, SmartPtr &out);
-
-struct RequestData {
-  uint32_t a;
-  uint32_t b;
-  uint32_t c;
-  uint32_t d;
-  uint32_t e;
-  uint32_t f;
-  uint32_t g;
-  uint64_t h;
-  uint64_t i;
-};
-
-struct RequestStoreBase {
-  uint32_t status;
-  RequestStoreBase() : status(0) {}
-};
-
-namespace Workshop {
-
-// src: RTTI
-class RequestStoreCallback : public RequestStoreBase {
-public:
-  virtual ~RequestStoreCallback();
-
-  RequestStoreCallback(void *ref, const RequestData *source);
-
-private:
-  SmartPtr smart;
-  RequestData data;
-};
-
-RequestStoreCallback::RequestStoreCallback(void *ref, const RequestData *source)
-{
-  Handle buffer;
-  const uint32_t *handle = TESObjectREFR_GetHandle(ref, buffer);
-  smart.value = 0;
-  ResolveHandle(handle, smart);
-  data.a = source->a;
-  data.b = source->b;
-  data.c = source->c;
-  data.d = source->d;
-  data.e = source->e;
-  data.f = source->f;
-  data.g = source->g;
-  data.h = source->h;
-  data.i = source->i;
-}
-
-} // namespace Workshop
-}   // namespace ns_Workshop_RequestStoreCallback_ctor
-
-// @f4 0x1402367f0
-namespace ns_Workshop_WorkshopMenuNode_ctor {
-// BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_ctor(void* array);
-// BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_ctor(void* allocator);
-
-// An array on the heap.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BSTArray {
-    BSTArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-namespace Workshop {
-// One entry of the workshop build menu.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-class WorkshopMenuNode {
-public:
-    WorkshopMenuNode();
-
-    void* form;
-    void* recipe;
-    BSTArray children;
-    void* parent;
-    void* keyword;
-    void* filter;
-    int32_t row;
-    uint32_t column;
-    bool selected;
-};
-
-// src: modding community (Buffout 4 PDB)
-WorkshopMenuNode::WorkshopMenuNode() : form(0), recipe(0), parent(0), keyword(0), filter(0), row(-1), column(0), selected(false)
-{
-}
-}
-}   // namespace ns_Workshop_WorkshopMenuNode_ctor
-
-// @f4 0x140236a60
-#pragma push_macro("HK_FORCE_INLINE")
-namespace ns_hknpBody_ctor {
-// Havok's forced inlining.  src: modding community (Havok headers)
-#define HK_FORCE_INLINE __forceinline
-
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
-
-// Havok's allocator interface.  src: modding community (Buffout 4 PDB)
-class hkMemoryAllocator {
-public:
-    // Slot order: src: reasoned (blockAlloc is slot 1)
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* block, int numBytes);
-};
-// hkContainerHeapAllocator::s_alloc  // src: reasoned (the allocator hkArray grows through)
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-// The allocator Havok containers use.  src: modding community (Buffout 4 PDB)
-struct hkContainerHeapAllocator {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
-// The result of a Havok operation.  src: modding community (Buffout 4 PDB)
-enum hkResultEnum { HK_SUCCESS = 0, HK_FAILURE = 1 };
-struct hkResult {
-    hkResult(hkResultEnum b) : m_enum(b) {}
-    hkResultEnum m_enum;
-};
-// Havok's untyped array helpers.  src: modding community (Buffout 4 PDB)
-struct hkArrayUtil {
-    // src: PC_PDB_2019 (bound name)
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
-    // src: PC_PDB_2019 (bound name)
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-};
-// The thread-local slot of the thread's memory router.  src: reasoned
-extern unsigned long hkMemoryRouter_s_memoryRouter;
-// The allocators of one thread.  src: modding community (Buffout 4 PDB)
-class hkMemoryRouter {
-public:
-    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
-    hkMemoryAllocator& heap() { return *m_heap; }
-    // The stack, temp and solver allocators before the heap.  src: reasoned
-    uint8_t pad00[0x58];
-    hkMemoryAllocator* m_heap;
-};
-
-// The base of Havok's reference-counted objects.  src: modding community (Buffout 4 PDB)
-class hkReferencedObject {
-public:
-    // Slot order: src: reasoned (deleteThisReferencedObject is slot 3)
-    virtual ~hkReferencedObject();
-    virtual void* getClassType();
-    virtual void* __first_virtual_table_function__();
-    virtual void deleteThisReferencedObject();
-
-    hkReferencedObject(const hkReferencedObject&) : m_memSizeAndRefCount(0xffff0001) {}
-
-    // Havok objects come from the thread's heap.  src: reasoned
-    void* operator new(size_t numBytes) { return hkMemoryRouter::getInstance().heap().blockAlloc((int)numBytes); }
-
-    // Adds one reference (the count is the low 16 bits; objects with no size are static and never counted).
-    // src: reasoned
-    HK_FORCE_INLINE void addReference()
+    Object* object = Workshop_IsTurret();
+    if (object)
     {
-        if (m_memSize != 0) {
-            long oldValue;
-            long newValue;
-            do {
-                oldValue = m_memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue + 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, newValue, oldValue) != oldValue);
+        Data* data = BSTSingletonImplicit_ActorValue_QInstance();
+        if (!(object->evaluator.Evaluate(data->key) > 0.0f))
+        {
+            return true;
         }
     }
-    // Drops one reference.  src: reasoned
-    HK_FORCE_INLINE void removeReference()
-    {
-        if (m_memSize != 0) {
-            long oldValue;
-            long newValue;
-            do {
-                oldValue = m_memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue - 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, newValue, oldValue) != oldValue);
-            if ((newValue & 0xFFFF) == 0) {
-                deleteThisReferencedObject();
+    return false;
+}
+}   // namespace ns_Workshop_IsDamagedTurret
+
+// @f4 0x1401fb180
+namespace ns_Workshop_IsDeadActor {
+class BaseFormComponent {
+public:
+    virtual ~BaseFormComponent();
+};
+class TESFileArray;
+class TESForm : public BaseFormComponent {
+public:
+    const TESFileArray* sourceFiles;
+    uint32_t formFlags;
+    uint32_t formID;
+    uint16_t inGameFormFlags;
+    uint8_t formType;
+    template <class T> const T* As() const {
+        return formType == T::FORM_ID ? static_cast<const T*>(this) : 0;
+    }
+};
+class BSHandleRefObject : public NiRefObject {};
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    const T* begin() const { return size ? static_cast<const T*>(data) : 0; }
+    const T* end() const { return size ? static_cast<const T*>(data) + size : 0; }
+};
+template <class Event> class BSTEventSink {
+public:
+    virtual ~BSTEventSink();
+};
+struct BSActiveGraphIfInactiveEvent;
+struct BSAnimationGraphEvent;
+namespace BGSInventoryListEvent { struct Event; }
+class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
+class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
+class ActorValueOwner { public: virtual ~ActorValueOwner(); };
+namespace ActorValueEvents { struct ActorValueChangedEvent; }
+template <class Event> class BSTEventSource {
+    BSSpinLock lock;
+    BSTArray<BSTEventSink<Event>*> sinks;
+    BSTArray<BSTEventSink<Event>*> pendingRegisters;
+    BSTArray<BSTEventSink<Event>*> pendingUnregisters;
+    uint8_t notifying;
+};
+class TESObjectCELL;
+class TESBoundObject;
+struct NiPoint3A { __m128 value; };
+struct OBJ_REFR {
+    NiPoint3A angle;
+    NiPoint3A location;
+    TESBoundObject* objectReference;
+};
+struct LOADED_REF_DATA;
+class BGSInventoryList;
+class ExtraDataList {
+public:
+    bool HasAlias() const;
+};
+struct BSTSmartPointerIntrusiveRefCount;
+template <class T, class Policy> class BSTSmartPointer {
+public:
+    T* operator->() const { return ptr; }
+private:
+    T* ptr;
+};
+class TESObjectREFR : public TESForm, public BSHandleRefObject,
+    public BSTEventSink<BSActiveGraphIfInactiveEvent>, public BSTEventSink<BSAnimationGraphEvent>,
+    public BSTEventSink<BGSInventoryListEvent::Event>, public IAnimationGraphManagerHolder,
+    public IKeywordFormBase, public ActorValueOwner,
+    public BSTEventSource<ActorValueEvents::ActorValueChangedEvent> {
+public:
+    TESObjectCELL* pParentCell;
+    OBJ_REFR data;
+    LOADED_REF_DATA* pLoadedData;
+    BGSInventoryList* pInventoryList;
+    BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> spExtraList;
+
+    bool HasAliasedObject() const;
+    bool IsDead(bool notEssential) const {
+        typedef bool (*IsDeadMethod)(const TESObjectREFR*, bool);
+        enum { kIsDeadSlot = 0xc0 };
+        return (*reinterpret_cast<const IsDeadMethod* const*>(this))[kIsDeadSlot](this, notEssential);
+    }
+};
+class Actor : public TESObjectREFR { public: enum { FORM_ID = 0x41 }; };
+namespace Workshop {
+const Actor* IsTurret(const TESObjectREFR*);
+Actor* GetAshpileActor(TESObjectREFR*);
+
+// src: PC_PDB_2019 0x1401fb180
+bool IsDeadActor(const TESObjectREFR* ref)
+{
+    bool dead = ref && ref->As<Actor>() && ref->IsDead(true) && !IsTurret(ref) &&
+        !ref->spExtraList->HasAlias() && !ref->HasAliasedObject();
+    if (!dead && ref)
+        dead = GetAshpileActor(const_cast<TESObjectREFR*>(ref)) != 0;
+    return dead;
+}
+}
+}   // namespace ns_Workshop_IsDeadActor
+
+// @f4 0x1401fb210
+namespace ns_Workshop_UpdateAttachRefChildrenTransform {
+extern "C" {
+void* ExtraDataList_GetAttachRefChildren(void* aExtraList);
+bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(void* aHandle, void* aSmartPtrOut);
+void* NiObjectNET_GetController(void* aObject, const void* aRTTI);
+void NiMatrix3_ToEulerAnglesXYZ(const void* aMatrix, float* aX, float* aY, float* aZ);
+void TESObjectREFR_SetAngleOnReference(void* aRef, const void* aAngle);
+void TESObjectREFR_SetLocationOnReference(void* aRef, const void* aPos);
+void NiAVObject_Update(void* aObject, void* aUpdateData);
+}
+extern "C" { extern unsigned char BSAttachRefController_ms_RTTI[]; }
+
+struct NiAVObject {
+    unsigned char pad[0x30];
+    float rotation[9];
+    unsigned char pad2[0xc];
+    float position[3];
+};
+
+// src: PDB 1.10.155 (TESObjectREFR: vtable slots before Get3D, then the handle ref object at +0x20)
+struct RefCountBase {
+    virtual void Slot000();
+    virtual void DeleteThis();
+    volatile long refCount;
+
+    long Decrement() { return _InterlockedDecrement(&refCount); }
+};
+
+class TESObjectREFR {
+public:
+    virtual void Slot000(); virtual void Slot001(); virtual void Slot002(); virtual void Slot003(); virtual void Slot004(); virtual void Slot005(); virtual void Slot006(); virtual void Slot007(); virtual void Slot008(); virtual void Slot009();
+    virtual void Slot010(); virtual void Slot011(); virtual void Slot012(); virtual void Slot013(); virtual void Slot014(); virtual void Slot015(); virtual void Slot016(); virtual void Slot017(); virtual void Slot018(); virtual void Slot019();
+    virtual void Slot020(); virtual void Slot021(); virtual void Slot022(); virtual void Slot023(); virtual void Slot024(); virtual void Slot025(); virtual void Slot026(); virtual void Slot027(); virtual void Slot028(); virtual void Slot029();
+    virtual void Slot030(); virtual void Slot031(); virtual void Slot032(); virtual void Slot033(); virtual void Slot034(); virtual void Slot035(); virtual void Slot036(); virtual void Slot037(); virtual void Slot038(); virtual void Slot039();
+    virtual void Slot040(); virtual void Slot041(); virtual void Slot042(); virtual void Slot043(); virtual void Slot044(); virtual void Slot045(); virtual void Slot046(); virtual void Slot047(); virtual void Slot048(); virtual void Slot049();
+    virtual void Slot050(); virtual void Slot051(); virtual void Slot052(); virtual void Slot053(); virtual void Slot054(); virtual void Slot055(); virtual void Slot056(); virtual void Slot057(); virtual void Slot058(); virtual void Slot059();
+    virtual void Slot060(); virtual void Slot061(); virtual void Slot062(); virtual void Slot063(); virtual void Slot064(); virtual void Slot065(); virtual void Slot066(); virtual void Slot067(); virtual void Slot068(); virtual void Slot069();
+    virtual void Slot070(); virtual void Slot071(); virtual void Slot072(); virtual void Slot073(); virtual void Slot074(); virtual void Slot075(); virtual void Slot076(); virtual void Slot077(); virtual void Slot078(); virtual void Slot079();
+    virtual void Slot080(); virtual void Slot081(); virtual void Slot082(); virtual void Slot083(); virtual void Slot084(); virtual void Slot085(); virtual void Slot086(); virtual void Slot087(); virtual void Slot088(); virtual void Slot089();
+    virtual void Slot090(); virtual void Slot091(); virtual void Slot092(); virtual void Slot093(); virtual void Slot094(); virtual void Slot095(); virtual void Slot096(); virtual void Slot097(); virtual void Slot098(); virtual void Slot099();
+    virtual void Slot100(); virtual void Slot101(); virtual void Slot102(); virtual void Slot103(); virtual void Slot104(); virtual void Slot105(); virtual void Slot106(); virtual void Slot107(); virtual void Slot108(); virtual void Slot109();
+    virtual void Slot110(); virtual void Slot111(); virtual void Slot112(); virtual void Slot113(); virtual void Slot114(); virtual void Slot115(); virtual void Slot116(); virtual void Slot117(); virtual void Slot118(); virtual void Slot119();
+    virtual void Slot120(); virtual void Slot121(); virtual void Slot122(); virtual void Slot123(); virtual void Slot124(); virtual void Slot125(); virtual void Slot126(); virtual void Slot127(); virtual void Slot128(); virtual void Slot129();
+    virtual void Slot130(); virtual void Slot131(); virtual void Slot132(); virtual void Slot133(); virtual void Slot134(); virtual void Slot135(); virtual void Slot136(); virtual void Slot137(); virtual void Slot138(); virtual void Slot139();
+    virtual NiAVObject* Get3D();
+
+    unsigned char pad[0x18];
+    RefCountBase handleRef;
+    unsigned char pad2[0xd0];
+    void* spExtraList;
+};
+
+struct RefHandle { void* value; };
+typedef BSSimpleList<RefHandle> RefNode;
+
+struct RefSmartPtr { TESObjectREFR* m_pObject; };
+
+struct NiUpdateData {
+    float fTime;
+    float pad;
+    unsigned long long camA;
+    unsigned long long camB;
+    unsigned int camC;
+};
+
+namespace Workshop {
+void UpdateAttachRefChildrenTransform(TESObjectREFR* apRefr);
+}
+
+// src: PC_PDB_2019 0x1401fb210
+void Workshop::UpdateAttachRefChildrenTransform(TESObjectREFR* apRefr)
+{
+    RefNode* children = (RefNode*)ExtraDataList_GetAttachRefChildren(apRefr->spExtraList);
+    if (children == nullptr)
+        return;
+
+    RefNode* node = children;
+    while (node != nullptr) {
+        RefSmartPtr spchild;
+        spchild.m_pObject = nullptr;
+        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&node->m_item, &spchild);
+        TESObjectREFR* child = spchild.m_pObject;
+        if (child != nullptr) {
+            NiAVObject* av = child->Get3D();
+            if (av != nullptr) {
+                NiUpdateData updateData;
+                updateData.fTime = 0.0f;
+                updateData.camA = 0;
+                updateData.camB = 0;
+                updateData.camC = 0;
+                void* controller = NiObjectNET_GetController(av, BSAttachRefController_ms_RTTI);
+                if (controller != nullptr) {
+                    void** controllerVtable = *(void***)controller;
+                    ((void (*)(void*, NiUpdateData*))controllerVtable[0x150 / 8])(controller, &updateData);
+                }
+                NiAVObject_Update(av, &updateData);
+
+                NiPoint3 newangle;
+                NiMatrix3_ToEulerAnglesXYZ(&av->rotation, &newangle.x, &newangle.y, &newangle.z);
+                TESObjectREFR_SetAngleOnReference(child, &newangle);
+                TESObjectREFR_SetLocationOnReference(child, &av->position);
+                Workshop::UpdateAttachRefChildrenTransform(child);
             }
         }
+        node = node->m_pkNext;
+        if (child != nullptr) {
+            RefCountBase* ref = &child->handleRef;
+            if ((ref->Decrement() & 0x3ff) == 0)
+                ref->DeleteThis();
+        }
     }
+}
+}   // namespace ns_Workshop_UpdateAttachRefChildrenTransform
 
-    union {
-        long m_memSizeAndRefCount;
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSize;
-        };
-    };
+// @f4 0x1401fb340
+namespace ns_Workshop_QueueUpdateItemPosition {
+extern "C" void* TESObjectREFR_GetHandle(void* self, void* out);
+extern "C" void AddUnique_BSPointerHandle_TESObjectREFR(void* a, void* b);
+extern "C" void* Workshop_UpdatePositionAndMakeStaticItemsA;
+extern "C" void* Workshop_UpdatePositionItemsA;
+
+extern "C" void Workshop_QueueUpdateItemPosition(void* self, uint8_t flag)
+{
+    char out;
+    if (flag) {
+        void* r = TESObjectREFR_GetHandle(self, &out);
+        AddUnique_BSPointerHandle_TESObjectREFR(&Workshop_UpdatePositionAndMakeStaticItemsA, r);
+    } else {
+        void* r = TESObjectREFR_GetHandle(self, &out);
+        AddUnique_BSPointerHandle_TESObjectREFR(&Workshop_UpdatePositionItemsA, r);
+    }
+}
+}   // namespace ns_Workshop_QueueUpdateItemPosition
+
+// @f4 0x1401fb730
+namespace ns_Workshop_ItemNeedsRepair {
+struct Actor;
+struct ActorValueInfo;
+
+// ActorValueOwner exposes GetActorValue in virtual slot 1. // src: PDB 1.10.155
+struct ActorValueOwner
+{
+    virtual ~ActorValueOwner() {}
+    virtual float GetActorValue(const ActorValueInfo* apValue) { return 0.0f; }
 };
 
-// A counted reference to a Havok object.  src: modding community (Buffout 4 PDB)
+// ActorValue singleton holds a pointer to each named value. // src: PDB 1.10.155
+struct ActorValue
+{
+    char pad0[0xd8];
+    const ActorValueInfo* pHEALTH;
+};
+
+// IsDead lives at slot 0x600/8 of the Actor vtable. // src: reasoned
+struct ActorVtbl
+{
+    char pad0[0x600];
+    bool (*IsDead)(Actor* apSelf, bool abIncludeDead);
+};
+
+struct Actor
+{
+    ActorVtbl* vtbl;                    // 0x00
+    char pad8[8];                       // 0x08
+    uint32_t iFormFlags;                // 0x10
+    char pad14[0x58 - 0x14];            // 0x14
+    ActorValueOwner actorValueOwner;    // 0x58
+};
+
+extern "C"
+{
+    ActorValue* BSTSingletonImplicit_ActorValue_QInstance(void);
+    Actor* Workshop_IsTurret(Actor* apItem);
+    bool Workshop_WorkshopCanSelectRef(Actor* apItem);
+}
+
+// Workshop::ItemNeedsRepair // src: PDB 1.10.155
+bool Workshop_ItemNeedsRepair(Actor* apItem)
+{
+    Actor* turret = Workshop_IsTurret(apItem);
+    bool needsRepair;
+    if (turret == nullptr)
+        goto notNeeded;
+    ActorValue* values = BSTSingletonImplicit_ActorValue_QInstance();
+    if (turret->actorValueOwner.GetActorValue(values->pHEALTH) > 0.0f)
+        goto notNeeded;
+    needsRepair = true;
+    goto ready;
+notNeeded:
+    needsRepair = false;
+ready:
+
+    return apItem != nullptr
+        && (((unsigned char)(apItem->iFormFlags >> 0x17) & 1) != 0
+            || apItem->vtbl->IsDead(apItem, false)
+            || needsRepair)
+        && Workshop_WorkshopCanSelectRef(apItem) != 0;
+}
+}   // namespace ns_Workshop_ItemNeedsRepair
+
+// @f4 0x14020f640
+namespace ns_Workshop_UpdateMovingStackedItems {
+class BSHandleRefObject : public NiRefObject {
+public:
+  void ReleaseHandleRef() {
+    unsigned remaining =
+        _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
+    if (!(remaining & 0x3ff))
+      DeleteThis();
+  }
+};
+template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
+public:
+  unsigned handle;
+};
+template <class T, class Handle = BSUntypedPointerHandle<21, 5>>
+class BSPointerHandle : public Handle {
+public:
+  BSPointerHandle(const BSPointerHandle &rhs) { handle = rhs.handle; }
+};
+template <class T> class NiPointer {
+public:
+  T *ptr;
+  NiPointer() : ptr(0) {}
+  ~NiPointer() {
+    if (ptr)
+      ptr->ReleaseHandleRef();
+  }
+  NiPointer &operator=(T *other) {
+    if (ptr != other) {
+      T *old = ptr;
+      if (other)
+        other->IncRefCount();
+      ptr = other;
+      if (old)
+        old->ReleaseHandleRef();
+    }
+    return *this;
+  }
+};
+class TESObjectREFR : public TESForm, public BSHandleRefObject {
+public:
+  void SetLocationOnReference(const NiPoint3 &);
+  void SetAngleOnReferenceZ(float);
+  BSPointerHandle<TESObjectREFR> GetHandle();
+};
+template <class T, class Manager> class BSPointerHandleManagerInterface {
+public:
+  static bool GetSmartPointer(BSPointerHandle<T> &, NiPointer<T> &);
+};
+struct HandleEntry {
+  unsigned iHandleEntryBits;
+  BSHandleRefObject *pointer;
+};
+extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
+// @f4-second-body 0x14000ab60
+template <class T, class Manager>
+bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
+    BSPointerHandle<T> &aHandle, NiPointer<T> &spSmartPointerOut) {
+  unsigned bits = aHandle.handle;
+  if (bits) {
+    unsigned index = bits & 0x1fffff;
+    unsigned age = bits & 0x3e00000;
+    HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+    spSmartPointerOut = static_cast<T *>(entry.pointer);
+    if (!(entry.iHandleEntryBits & 0x4000000) ||
+        (entry.iHandleEntryBits & 0x3e00000) != age ||
+        (spSmartPointerOut.ptr->m_uiRefCount >> 11) != index) {
+      aHandle.handle = 0;
+      spSmartPointerOut = 0;
+    }
+  } else {
+    spSmartPointerOut = 0;
+  }
+  return spSmartPointerOut.ptr != 0;
+}
+class HandleManager;
+typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>
+    ReferenceHandles;
+extern const __m128 DirectX_g_XMNegateX, DirectX_g_XMIdentityR2;
+namespace DirectX {
+void XMScalarSinCos(float *, float *, float);
+}
+struct RotationMatrix {
+  __m128 m_pEntry[4];
+  static RotationMatrix MakeZRotation(float angle) {
+    RotationMatrix matrix;
+    float sine, cosine;
+    DirectX::XMScalarSinCos(&sine, &cosine, -angle);
+    __m128 cs = _mm_unpacklo_ps(_mm_set_ss(cosine), _mm_set_ss(sine));
+    matrix.m_pEntry[0] = cs;
+    matrix.m_pEntry[1] =
+        _mm_mul_ps(_mm_shuffle_ps(cs, cs, 0xe1), DirectX_g_XMNegateX);
+    matrix.m_pEntry[2] = DirectX_g_XMIdentityR2;
+    matrix.m_pEntry[3] = _mm_set_ps(1, 0, 0, 0);
+    return matrix;
+  }
+};
+class NiMatrix3 {
+public:
+  struct Row {
+    __m128 v;
+    Row &operator=(__m128 rhs) {
+      v = rhs;
+      return *this;
+    }
+    Row &operator=(const Row &rhs) {
+      v = rhs.v;
+      return *this;
+    }
+  };
+  Row m_pEntry[3];
+  bool ToEulerAnglesZYX(float &, float &, float &) const;
+  void Set(const RotationMatrix &r) {
+    m_pEntry[0] = r.m_pEntry[0];
+    m_pEntry[1] = r.m_pEntry[1];
+    m_pEntry[2] = r.m_pEntry[2];
+  }
+};
+class NiTransform {
+public:
+  NiMatrix3 m_Rotate;
+  NiPoint3 m_Translate;
+  float m_fScale;
+  NiTransform operator*(const NiTransform &) const;
+};
+struct MovingStackedItem {
+  NiPoint3 originalLocation, originalRotation;
+  NiTransform childTransform;
+  BSPointerHandle<TESObjectREFR> handle;
+};
 template <class T>
-class hkRefPtr {
+class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
-    hkRefPtr() : m_pntr(0) {}
-    HK_FORCE_INLINE hkRefPtr(const hkRefPtr& rp)
-    {
-        if (rp.m_pntr)
-            rp.m_pntr->addReference();
-        m_pntr = rp.m_pntr;
+  bool empty() const { return size == 0; }
+  T *begin() { return empty() ? 0 : static_cast<T *>(data); }
+  T *end() { return empty() ? 0 : static_cast<T *>(data) + size; }
+};
+extern BSTArray<MovingStackedItem> Workshop_MovingStackedItemsA;
+extern BSTArray<BSPointerHandle<TESObjectREFR>> Workshop_UpdatePositionItemsA;
+extern bool Workshop_StackLocationsValid;
+extern unsigned AddUnique_BSPointerHandle_TESObjectREFR(BSTArray<BSPointerHandle<TESObjectREFR>> &,
+                              const BSPointerHandle<TESObjectREFR> &);
+namespace Workshop {
+bool IsLocationWithinBuildableArea(const TESObjectREFR &, const NiPoint3 &);
+// src: PC_PDB_2019 0x14020f640
+void UpdateMovingStackedItems(const TESObjectREFR &arWorkshop,
+                              const NiPoint3 &arTransl,
+                              float aZRotation) throw() {
+  auto first = Workshop_MovingStackedItemsA.begin();
+  Workshop_StackLocationsValid = true;
+  auto last = Workshop_MovingStackedItemsA.end();
+  for (; first != last; ++first) {
+    auto &item = *first;
+    NiPointer<TESObjectREFR> sprefr;
+    ReferenceHandles::GetSmartPointer(item.handle, sprefr);
+    if (sprefr.ptr) {
+      NiTransform parentTransformWS;
+      parentTransformWS.m_Translate.x = arTransl.x;
+      parentTransformWS.m_Translate.y = arTransl.y;
+      parentTransformWS.m_Translate.z = arTransl.z;
+      parentTransformWS.m_fScale = 1.0f;
+      parentTransformWS.m_Rotate.Set(RotationMatrix::MakeZRotation(aZRotation));
+      NiTransform childTransformWS = parentTransformWS * item.childTransform;
+      NiPoint3 itemLoc = {childTransformWS.m_Translate.x,
+                          childTransformWS.m_Translate.y,
+                          childTransformWS.m_Translate.z};
+      float itemRot = 0, y = 0, x = 0;
+      childTransformWS.m_Rotate.ToEulerAnglesZYX(itemRot, y, x);
+      float angle = itemRot;
+      sprefr.ptr->SetLocationOnReference(itemLoc);
+      sprefr.ptr->SetAngleOnReferenceZ(angle);
+      AddUnique_BSPointerHandle_TESObjectREFR(Workshop_UpdatePositionItemsA, sprefr.ptr->GetHandle());
+      if (!IsLocationWithinBuildableArea(arWorkshop, itemLoc))
+        Workshop_StackLocationsValid = false;
     }
-    HK_FORCE_INLINE hkRefPtr& operator=(T* e)
-    {
-        if (e)
-            e->addReference();
-        if (m_pntr)
-            m_pntr->removeReference();
-        m_pntr = e;
-        return *this;
-    }
-    HK_FORCE_INLINE hkRefPtr& operator=(const hkRefPtr& rp)
-    {
-        if (rp.m_pntr)
-            rp.m_pntr->addReference();
-        if (m_pntr)
-            m_pntr->removeReference();
-        m_pntr = rp.m_pntr;
-        return *this;
-    }
-    HK_FORCE_INLINE void setAndDontIncrementRefCount(T* e)
-    {
-        if (m_pntr && m_pntr != e)
-            m_pntr->removeReference();
-        m_pntr = e;
-    }
-    T* val() const { return m_pntr; }
-    T* operator->() const { return m_pntr; }
-    operator T*() const { return m_pntr; }
-    T* m_pntr;
-};
-
-// Havok's four-float vector.  src: modding community (Buffout 4 PDB)
-struct hkVector4f {
-    __m128 m_quad;
-};
-// A rotation.  src: modding community (Buffout 4 PDB)
-struct hkQuaternionf {
-    hkVector4f m_vec;
-};
-class hknpShape;
-// A rotation matrix as three columns.  src: modding community (Buffout 4 PDB)
-struct hkRotationf {
-    hkVector4f m_col0;
-    hkVector4f m_col1;
-    hkVector4f m_col2;
-};
-// A rotation and a translation.  src: modding community (Buffout 4 PDB)
-struct hkTransformf {
-    // Loads all four columns before storing them.  src: reasoned
-    HK_FORCE_INLINE hkTransformf(const hkTransformf& t)
-    {
-        const __m128 c0 = t.m_rotation.m_col0.m_quad;
-        const __m128 c1 = t.m_rotation.m_col1.m_quad;
-        const __m128 c2 = t.m_rotation.m_col2.m_quad;
-        const __m128 c3 = t.m_translation.m_quad;
-        m_rotation.m_col0.m_quad = c0;
-        m_rotation.m_col1.m_quad = c1;
-        m_rotation.m_col2.m_quad = c2;
-        m_translation.m_quad = c3;
-    }
-    hkRotationf m_rotation;
-    hkVector4f m_translation;
-};
-// A box in 16-bit integer coordinates.  src: modding community (Havok headers)
-struct hkAabb16 {
-    // Copies the box as one 16-byte block.  src: reasoned
-    HK_FORCE_INLINE hkAabb16(const hkAabb16& other) { _mm_storeu_ps(reinterpret_cast<float*>(this), _mm_load_ps(reinterpret_cast<const float*>(&other))); }
-    unsigned short m_min[3];
-    unsigned short m_key;
-    unsigned short m_max[3];
-    unsigned short m_key1;
-};
-// A 16-bit float.  src: modding community (Havok headers)
-struct hkHalf {
-    short m_value;
-};
-// A unit vector packed into N 16-bit values.  src: modding community (Havok headers)
-template <int N>
-struct hkPackedUnitVector {
-    unsigned short m_vec[N];
-};
-// Havok's bit flags stored in a smaller integer.  src: modding community (Havok headers)
-template <typename BITS, typename STORAGE>
-struct hkFlags {
-    STORAGE m_storage;
-};
-// Small id types of the physics system.  src: PC_PDB_2019 (type names); layouts src: reasoned
-struct hknpCollisionFlags {
-    unsigned int m_storage;
-};
-struct hknpBodyId {
-    unsigned int m_serialAndIndex;
-};
-struct hknpMotionId {
-    unsigned int m_value;
-};
-struct hknpMaterialId {
-    unsigned short m_value;
-};
-struct hknpBodyQualityId {
-    unsigned char m_value;
-};
-
-// A rigid body of the physics world.  src: PC_PDB_2019 (class name, field names and types of 0x140236a60)
-class hknpBody {
-public:
-    enum SpuFlagsEnum { FORCE_NARROW_PHASE_PPU = 1 };
-
-    // The game's copy is the one the compiler writes: every member in order.  src: PC_PDB_2019 0x140236a60
-    hknpBody(const hknpBody& other);
-
-    hkTransformf m_transform;                                  // +00
-    hknpCollisionFlags m_flags;                                // +40
-    unsigned int m_collisionFilterInfo;                        // +44
-    const hknpShape* m_shape;                                  // +48
-    hkAabb16 m_aabb;                                           // +50
-    hknpBodyId m_id;                                           // +60
-    hknpBodyId m_nextAttachedBodyId;                           // +64
-    hknpMotionId m_motionId;                                   // +68
-    unsigned int m_broadPhaseId;                               // +6C
-    hknpMaterialId m_materialId;                               // +70
-    hknpBodyQualityId m_qualityId;                             // +72
-    unsigned char m_timAngle;                                  // +73
-    unsigned short m_maxTimDistance;                           // +74
-    unsigned short m_maxContactDistance;                       // +76
-    unsigned int m_indexIntoActiveListOrDeactivatedIslandId;   // +78
-    hkHalf m_radiusOfComCenteredBoundingSphere;                // +7C
-    hkFlags<SpuFlagsEnum, unsigned char> m_spuFlags;           // +7E
-    unsigned char m_shapeSizeDiv16;                            // +7F
-    hkPackedUnitVector<4> m_motionToBodyRotation;              // +80
-    unsigned __int64 m_userData;                               // +88
-};
-
-// src: PC_PDB_2019 0x140236a60
-hknpBody::hknpBody(const hknpBody& other) :
-    m_transform(other.m_transform), m_flags(other.m_flags), m_collisionFilterInfo(other.m_collisionFilterInfo),
-    m_shape(other.m_shape), m_aabb(other.m_aabb), m_id(other.m_id), m_nextAttachedBodyId(other.m_nextAttachedBodyId),
-    m_motionId(other.m_motionId), m_broadPhaseId(other.m_broadPhaseId), m_materialId(other.m_materialId),
-    m_qualityId(other.m_qualityId), m_timAngle(other.m_timAngle), m_maxTimDistance(other.m_maxTimDistance),
-    m_maxContactDistance(other.m_maxContactDistance),
-    m_indexIntoActiveListOrDeactivatedIslandId(other.m_indexIntoActiveListOrDeactivatedIslandId),
-    m_radiusOfComCenteredBoundingSphere(other.m_radiusOfComCenteredBoundingSphere), m_spuFlags(other.m_spuFlags),
-    m_shapeSizeDiv16(other.m_shapeSizeDiv16), m_motionToBodyRotation(other.m_motionToBodyRotation),
-    m_userData(other.m_userData)
-{
+  }
 }
-}   // namespace ns_hknpBody_ctor
-#pragma pop_macro("HK_FORCE_INLINE")
+} // namespace Workshop
+}   // namespace ns_Workshop_UpdateMovingStackedItems
 
-// @f4 0x140236b20
-namespace ns_hknpCapsuleShape_ctor_hkVector4f_hkVector4f_float {
-// src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
-// target: ??0hknpCapsuleShape@@IEAA@AEBVhkVector4f@@0M@Z
-// unit:   -Zi -Wall -WX -O2 -GF -Gm- -MD -GS- -fp:fast -Zc:wchar_t -Zc:forScope -YuAppPCH.h -Gd -TP
-// source: Shared/misc/Workshop.cpp (submit form: comments, line map and layout checks left out; full header: hklayout.h)
-template<class T0> class hkRelArray;
-class hkRefCountedProperties;
-class hkcdVertex;
-class hknpCapsuleShape;
-struct hknpCollisionDispatchType;
-class hknpConvexPolytopeShape;
-class hknpConvexShape;
-class hknpShape;
-template<class T0> class hkRelArray
-{
-public:
-	unsigned short m_size;
-	unsigned short m_offset;
-};
-class hkcdVertex : public hkVector4f
-{
-public:
-};
-struct hknpCollisionDispatchType
-{
-	enum Enum {};
-};
-class hknpShape : public hkReferencedObject
-{
-public:
-	enum FlagsEnum {};
-	hkFlags<hknpShape::FlagsEnum,unsigned short> m_flags;
-	unsigned char m_numShapeKeyBits;
-	hkEnum<hknpCollisionDispatchType::Enum,unsigned char> m_dispatchType;
-	float m_convexRadius;
-	unsigned __int64 m_userData;
-	hkRefCountedProperties* m_properties;
-	unsigned char pad_0028[0x8];
-};
-class hknpConvexShape : public hknpShape
-{
-public:
-	hkRelArray<hkcdVertex> m_vertices;
-	unsigned char pad_0034[0xc];
-};
-class hknpConvexPolytopeShape : public hknpConvexShape
-{
-public:
-	struct Face;
-	struct Face
-	{
-		unsigned short m_firstIndex;
-		unsigned char m_numIndices;
-		unsigned char m_minHalfAngle;
-	};
-	hkRelArray<hkVector4f> m_planes;
-	hkRelArray<hknpConvexPolytopeShape::Face> m_faces;
-	hknpConvexPolytopeShape(float radius) throw()
-	{
-		m_convexRadius = radius;
-		m_properties = 0;
-		m_userData = 0;
-		m_vertices.m_offset = 64;
-		m_numShapeKeyBits = 0;
-		m_dispatchType = (hknpCollisionDispatchType::Enum)1;
-		m_planes.m_size = 8;
-		m_planes.m_offset = 176;
-		m_flags = 0x103;
-		m_vertices.m_size = 8;
-		m_faces.m_size = 6;
-		m_faces.m_offset = 300;
-		m_indices.m_size = 24;
-		m_indices.m_offset = 328;
-	}
-	hkRelArray<unsigned char> m_indices;
-};
-class hknpCapsuleShape : public hknpConvexPolytopeShape
-{
-public:
-protected:
-	hknpCapsuleShape(hkVector4f const & posA, hkVector4f const & posB, float radius) throw();
-	void init(hkVector4f const & a, hkVector4f const & b);
-public:
-	hkVector4f m_a;
-	hkVector4f m_b;
-};
-hknpCapsuleShape::hknpCapsuleShape(hkVector4f const & posA, hkVector4f const & posB, float radius) throw()
-	: hknpConvexPolytopeShape(radius)
-{
-	init(posA, posB);
-}
-}   // namespace ns_hknpCapsuleShape_ctor_hkVector4f_hkVector4f_float
+// @f4 0x14020f8a0
+namespace ns_Workshop_PrepareToMoveStackedItem {
+extern "C" uint8_t Workshop_StackLocationsValid;
+extern "C" void* Workshop_BuildableItemsMap_pTable;
+extern "C" uint32_t Workshop_BuildableItemsMap_uiSize;
+extern "C" void* Workshop_BuildableItemsMap_pTerminator;
 
-// @f4 0x140236b90
-namespace ns_Workshop_hknpCheckShelterHitsCollector_ctor {
-// addr: 0x140236b90
-// src: public symbol name, PC_PDB_2019 0x140236b90
-
-extern void* hknpCollisionQueryCollector_vftable[];             // hknpCollisionQueryCollector vftable
-extern void* hknpAllHitsCollector_vftable[];             // hknpAllHitsCollector vftable
-extern void* Workshop_hknpCheckShelterHitsCollector_vftable[];             // Workshop::hknpCheckShelterHitsCollector vftable
-extern "C" const __m128 g_vectorfConstants_34_m128_f32_0;    // early out hit fraction reset value
-
-extern "C" void BSTObjectArenaScrapAllocBase_ctor(void* self);
-extern "C" void* BSTObjectArenaScrapAlloc_Allocate(void* self, unsigned int bytes);
-
-struct BodyInfo
+struct FileData
 {
-    uint32_t bodyId;      // 0x00
-    uint16_t shapeTag;    // 0x04
-    uint32_t shapeKey;    // 0x08
-    uint32_t filterInfo;  // 0x0c
-    void* userData;       // 0x10
+    uint8_t unk00[0x14];
+    uint32_t index;
 };
 
-struct Hit
+struct TableEntry
 {
-    __m128 position;                    // 0x00
-    __m128 normal;                      // 0x10
-    float fraction;                     // 0x20
-    BodyInfo queryBodyInfo;   // 0x28
-    BodyInfo hitBodyInfo;     // 0x40
-    void* hitResult;                    // 0x58
+    uint32_t key;
+    uint32_t unk04;
+    TableEntry* next;
 };
 
-struct ScrapSet
+struct Entity
 {
-    void* arena;         // 0x00
-    uint32_t count;      // 0x08
-    uint32_t entrySize;  // 0x0c
-    void* nodes;         // 0x10
-    void* root;          // 0x18
+    void** vtable;
+    uint8_t unk08[0x12];
+    uint8_t tag;
+    uint8_t unk1b[0xc5];
+    FileData* unkE0;
 };
 
-struct Collector
-{
-    void* vftable;                             // 0x000
-    uint32_t hints;                            // 0x008
-    uint8_t pad0c[0x10 - 0x0c];                // 0x00c
-    __m128 earlyOutHitFraction;                // 0x010
-    Hit* hits;                       // 0x020
-    uint32_t hitCount;                         // 0x028
-    uint32_t capacityAndFlags;                 // 0x02c
-    Hit inlineHits[10];              // 0x030
-    ScrapSet visited;                // 0x3f0
-};
+FileData* TESObjectREFR_GetOriginalObjectReference(Entity* object);
+void BSCRC32_GenerateCRC_2(uint32_t* out, uint32_t index, int zero);
+bool Workshop_ItemHasScrapComponents(Entity* object);
+bool TESContainer_ContainerCanHoldForm(FileData* data);
+void Workshop_AddMovingStackedItem(Entity* object, void* arg, float value);
 
-Collector* Workshop_hknpCheckShelterHitsCollector_ctor(Collector* self)
+void Workshop_PrepareToMoveStackedItem(Entity* object, void* arg, float value)
 {
-    self->vftable = hknpCollisionQueryCollector_vftable;
-    ((uint32_t*)self)[2] = 0;
-    self->earlyOutHitFraction = g_vectorfConstants_34_m128_f32_0;
-    self->vftable = hknpAllHitsCollector_vftable;
-    self->hitCount = 0;
-    Hit* hits = self->inlineHits;
-    self->hits = hits;
-    self->capacityAndFlags = 0x8000000a;
-    Hit* hit = hits;
-    for (int i = 9; i >= 0; --i)
+    Workshop_StackLocationsValid = 1;
+
+    Entity* found = object->tag == 0x41 ? object : 0;
+    FileData* data;
+    if (found != 0)
+        data = TESObjectREFR_GetOriginalObjectReference(object);
+    else
+        data = object->unkE0;
+    uint32_t index = data->index;
+
+    uint32_t local;
+    BSCRC32_GenerateCRC_2(&local, index, 0);
+
+    void* table = Workshop_BuildableItemsMap_pTable;
+    if (table != 0)
     {
-        hit->hitResult = 0;
-        hit->position = _mm_setzero_ps();
-        hit->normal = _mm_setzero_ps();
-        hit->fraction = 3.402820018375656e+38f;
-        hit->queryBodyInfo.bodyId = 0x7fffffff;
-        hit->queryBodyInfo.shapeKey = 0xffffffff;
-        hit->queryBodyInfo.shapeTag = 0xffff;
-        hit->queryBodyInfo.filterInfo = 0;
-        hit->queryBodyInfo.userData = 0;
-        hit->hitBodyInfo.bodyId = 0x7fffffff;
-        hit->hitBodyInfo.shapeKey = 0xffffffff;
-        hit->hitBodyInfo.shapeTag = 0xffff;
-        hit->hitBodyInfo.filterInfo = 0;
-        hit->hitBodyInfo.userData = 0;
-        ++hit;
+        uint64_t bucket = (uint64_t)(Workshop_BuildableItemsMap_uiSize - 1) & (uint64_t)local;
+        TableEntry* entry = (TableEntry*)((char*)table + (bucket << 4));
+        if (entry != 0 && entry->next != 0)
+        {
+            void* sentinel = Workshop_BuildableItemsMap_pTerminator;
+            TableEntry* node = entry;
+            do
+            {
+                if (node->key == index)
+                    goto foundPath;
+                node = node->next;
+            } while (node != 0 && node != sentinel);
+        }
     }
-    self->earlyOutHitFraction = g_vectorfConstants_34_m128_f32_0;
-    ((uint32_t*)self)[10] = 0;
-    self->vftable = Workshop_hknpCheckShelterHitsCollector_vftable;
-    ScrapSet* visited = &self->visited;
-    BSTObjectArenaScrapAllocBase_ctor(visited);
-    visited->count = 0;
-    visited->entrySize = 8;
-    visited->nodes = 0;
-    visited->root = 0;
-    void* block = BSTObjectArenaScrapAlloc_Allocate(visited, 0x80);
-    ((uint32_t*)block)[0x68 / 4] = 0;
-    ((uint64_t*)block)[0x20 / 8] = 0;
-    visited->nodes = block;
-    return self;
-}
-}   // namespace ns_Workshop_hknpCheckShelterHitsCollector_ctor
 
-// @f4 0x140236ca0
-namespace ns_Workshop_hknpClosestConnectPointCollector_ctor {
-struct NiMatrix3 {
-    bool ToEulerAnglesZXY(float& z, float& x, float& y) const throw();
-    float entry[3][4];
+    if (Workshop_ItemHasScrapComponents(object))
+        goto foundPath;
+
+    bool isNull = ((void* (*)(Entity*))object->vtable[0x5a8 / 8])(object) == 0;
+    if (TESContainer_ContainerCanHoldForm(object->unkE0) && isNull)
+        goto foundPath;
+
+    ((void (*)(Entity*))object->vtable[0x580 / 8])(object);
+    return;
+
+foundPath:
+    Workshop_AddMovingStackedItem(object, arg, value);
+}
+}   // namespace ns_Workshop_PrepareToMoveStackedItem
+
+// @f4 0x14020f9b0
+namespace ns_Workshop_PrepareMovingStackedWires {
+// src: PDB 1.10.155
+struct NiPoint4
+{
+    float x;
+    float y;
+    float z;
+    float w;
 };
 
-struct NiTransform {
-    NiTransform() throw() : m_fScale(1.0f) {}
-    void MakeIdentity() throw();
+// src: PDB 1.10.155
+struct NiMatrix3
+{
+    NiPoint4 m_pEntry[3];
+};
 
+// src: PDB 1.10.155
+struct NiTransform
+{
     NiMatrix3 m_Rotate;
     NiPoint3 m_Translate;
     float m_fScale;
 };
 
-class TESObjectREFR;
-class bhkWorld;
-
-class hknpUniqueBodyIdHitCollector {
-public:
-    hknpUniqueBodyIdHitCollector() throw();
-    virtual ~hknpUniqueBodyIdHitCollector();
-    char base_data[1016];
+// src: PDB 1.10.155
+template <int Bits, int Shift>
+struct BSUntypedPointerHandle
+{
+    unsigned int m_handle;
 };
 
-extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* self) throw();
-extern void BSTArrayBase_ctor(BSTArrayBase* self) throw();
-extern const float NiPoint3_ZERO_2;
-extern const float NiPoint3_ZERO_y;
-extern const float NiPoint3_ZERO_z;
+// src: PDB 1.10.155
+template <class T, class Handle>
+struct BSPointerHandle : Handle
+{
+};
 
-namespace Workshop {
+// src: PDB 1.10.155
+struct BSHandleRefObject : NiRefObject
+{
+    using NiRefObject::DeleteThis;
+};
 
-struct MatchingConnectPoint;
+// src: PDB 1.10.155
+class TESObjectREFR : public TESForm, public BSHandleRefObject
+{
+};
 
-// Stand-in for BSTArray<MatchingConnectPoint*, BSTArrayHeapAllocator>.
-struct ConnectPointArray {
-    ConnectPointArray() throw()
+namespace Workshop
+{
+    // src: PDB 1.10.155
+    struct MovingStackedItem
     {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-    uint32_t reserved[3];
-};
-
-struct MatchingConnectPoint {
-    MatchingConnectPoint() throw()
-        : uiIndex(0)
-    {
-        (&pConnectPoint)[0] = 0;
-        fDistanceSquared = 3.402823466e+38f;
-        pParent = 0;
-        fZRotateDifference = 3.402823466e+38f;
-        Transform.MakeIdentity();
-    }
-
-    unsigned int uiIndex;
-    void* pConnectPoint;
-    void* pParent;
-    void* pReserved;
-    NiTransform Transform;
-    float fDistanceSquared;
-    float fZRotateDifference;
-    char pad[8];
-};
-
-struct MatchingConnectPointA {
-    MatchingConnectPointA() throw()
-        : uiIndex(0)
-    {
-        (&pConnectPoint)[0] = 0;
-        pParent = 0;
-        fDistanceSquared = 3.402823466e+38f;
-        fZRotateDifference = 3.402823466e+38f;
-        Transform.MakeIdentity();
-    }
-
-    unsigned int uiIndex;
-    void* pConnectPoint;
-    void* pParent;
-    void* pReserved;
-    NiTransform Transform;
-    float fDistanceSquared;
-    float fZRotateDifference;
-    char pad[8];
-};
-
-class hknpClosestConnectPointCollector : public hknpUniqueBodyIdHitCollector {
-public:
-    hknpClosestConnectPointCollector(const TESObjectREFR* apWorkshopItem, float afRadius, const NiTransform& arDetectTransfWS, const bhkWorld& arWorld) throw();
-
-    const NiTransform& DetectTransfWS;
-    NiPoint3 kParentConnectPointLocation;
-    const bhkWorld& rWorld;
-    ConnectPointArray CandidatesA;
-    MatchingConnectPointA ClosestConnectPoint;
-    MatchingConnectPoint SmallestZRotationConnectPoint;
-    NiTransform ClosestSnapPointTransf;
-    void* spParentConnectPoint;
-    const TESObjectREFR* pWorkshopItem;
-    unsigned int uiRejectedReferences;
-    unsigned int uiMatchingReferences;
-    float fRadiusSquared;
-    float fWorkshopItemZRotate;
-};
-
-// src: PC_PDB_2019 0x140236ca0
-hknpClosestConnectPointCollector::hknpClosestConnectPointCollector(const TESObjectREFR* apWorkshopItem, float afRadius, const NiTransform& arDetectTransfWS, const bhkWorld& arWorld) throw()
-    : DetectTransfWS(arDetectTransfWS), rWorld(arWorld), spParentConnectPoint(0), pWorkshopItem(apWorkshopItem),
-      uiRejectedReferences(0), uiMatchingReferences(0), fRadiusSquared(0)
-{
-    (&fRadiusSquared)[0] = afRadius * afRadius;
-    (&kParentConnectPointLocation.x)[0] = NiPoint3_ZERO_2;
-    (&kParentConnectPointLocation.x)[1] = NiPoint3_ZERO_y;
-    (&kParentConnectPointLocation.x)[2] = NiPoint3_ZERO_z;
-    NiPoint3 krefrCurrentRotate;
-    DetectTransfWS.m_Rotate.ToEulerAnglesZXY(krefrCurrentRotate.z, krefrCurrentRotate.x, krefrCurrentRotate.y);
-    fWorkshopItemZRotate = krefrCurrentRotate.z;
-}
-
-}
-}   // namespace ns_Workshop_hknpClosestConnectPointCollector_ctor
-
-// @f4 0x140236e50
-namespace ns_hknpCollisionQueryDispatcher_ctor {
-struct hknpCollisionQueryContext;
-struct hknpClosestPointsQuery;
-struct hknpShapeCastQuery;
-struct hknpShapeQueryInfo;
-struct hknpQueryFilterData;
-class hknpShape;
-class hknpCollisionQueryCollector;
-
-typedef void ClosestPointsFunc(hknpCollisionQueryContext *, const hknpClosestPointsQuery &,
-    const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &,
-    const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *);
-typedef void ShapeCastFunc(hknpCollisionQueryContext *, const hknpShapeCastQuery &,
-    const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &,
-    const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *,
-    hknpCollisionQueryCollector *);
-
-extern ClosestPointsFunc notImplementedClosestPoints_Workshop;
-extern ClosestPointsFunc nopClosestPoints_Workshop;
-extern ClosestPointsFunc hknpClosestPointFuncs_convexVsConvex_Workshop;
-extern ClosestPointsFunc hknpClosestPointFuncs_convexVsCompressedMesh_Workshop;
-extern ClosestPointsFunc hknpClosestPointFuncs_getClosestPointsFlipped_Workshop_2;
-extern ClosestPointsFunc hknpClosestPointFuncs_convexVsExternMesh_Workshop;
-extern ClosestPointsFunc hknpClosestPointFuncs_getClosestPointsFlipped_Workshop_4;
-extern ClosestPointsFunc hknpClosestPointFuncs_convexVsStaticCompound_Workshop;
-extern ClosestPointsFunc hknpClosestPointFuncs_getClosestPointsFlipped_Workshop_6;
-extern ClosestPointsFunc hknpClosestPointFuncs_convexVsDynamicCompound_Workshop;
-extern ClosestPointsFunc hknpClosestPointFuncs_getClosestPointsFlipped_Workshop_3;
-extern ClosestPointsFunc hknpClosestPointFuncs_convexVsHeightField_Workshop;
-extern ClosestPointsFunc hknpClosestPointFuncs_getClosestPointsFlipped_Workshop_5;
-extern ClosestPointsFunc hknpClosestPointFuncs_compressedMeshVsCompressedMesh_Workshop;
-extern ClosestPointsFunc hknpClosestPointFuncs_heightFieldVsCompressedMesh_Workshop;
-extern ClosestPointsFunc hknpClosestPointFuncs_getClosestPointsFlipped_Workshop_8;
-extern ClosestPointsFunc hknpClosestPointFuncs_heightFieldVsHeightfield_Workshop;
-extern ClosestPointsFunc hknpClosestPointFuncs_externMeshVsShape_Workshop;
-extern ClosestPointsFunc hknpClosestPointFuncs_getClosestPointsFlipped_Workshop_7;
-extern ClosestPointsFunc hknpClosestPointFuncs_compoundVsShape_Workshop;
-extern ClosestPointsFunc hknpClosestPointFuncs_getClosestPointsFlipped_Workshop;
-extern ClosestPointsFunc hknpClosestPointFuncs_compoundVsCompound_Workshop;
-extern ClosestPointsFunc unwrapMaskedShapeClosestPointsFunc_0_Workshop;
-extern ClosestPointsFunc unwrapMaskedShapeClosestPointsFunc_1_Workshop;
-extern ClosestPointsFunc unwrapMaskedShapeClosestPointsFunc_2_Workshop;
-extern ClosestPointsFunc unwrapLodShapeClosestPointsFunc_0_Workshop;
-extern ClosestPointsFunc unwrapLodShapeClosestPointsFunc_1_Workshop;
-extern ClosestPointsFunc unwrapLodShapeClosestPointsFunc_2_Workshop;
-extern ClosestPointsFunc unwrapScaledConvexShapeClosestPointsFunc_0_Workshop;
-extern ClosestPointsFunc unwrapScaledConvexShapeClosestPointsFunc_1_Workshop;
-extern ClosestPointsFunc unwrapScaledConvexShapeClosestPointsFunc_2_Workshop;
-
-extern ShapeCastFunc notImplementedShapeCast_Workshop;
-extern ShapeCastFunc nopShapeCast_Workshop;
-extern ShapeCastFunc hknpCastShapeFuncs_castShapeConvex_Workshop;
-extern ShapeCastFunc hknpCastShapeFuncs_castShapeFunc_hknpHeightFieldShape_Workshop;
-extern ShapeCastFunc hknpCastShapeFuncs_shapeCastFlipped_Workshop_4;
-extern ShapeCastFunc hknpCastShapeFuncs_castShapeFunc_hknpCompressedMeshShape_Workshop;
-extern ShapeCastFunc hknpCastShapeFuncs_shapeCastFlipped_Workshop;
-extern ShapeCastFunc hknpCastShapeFuncs_castShapeFunc_hknpExternMeshShape_Workshop;
-extern ShapeCastFunc hknpCastShapeFuncs_shapeCastFlipped_Workshop_3;
-extern ShapeCastFunc hknpCastShapeFuncs_castShapeFunc_hknpStaticCompoundShape_Workshop;
-extern ShapeCastFunc hknpCastShapeFuncs_shapeCastFlipped_Workshop_5;
-extern ShapeCastFunc hknpCastShapeFuncs_castShapeFunc_hknpDynamicCompoundShape_Workshop;
-extern ShapeCastFunc hknpCastShapeFuncs_shapeCastFlipped_Workshop_2;
-extern ShapeCastFunc unwrapMaskedShapeShapeCastFunc_0_Workshop;
-extern ShapeCastFunc unwrapMaskedShapeShapeCastFunc_1_Workshop;
-extern ShapeCastFunc unwrapMaskedShapeShapeCastFunc_2_Workshop;
-extern ShapeCastFunc unwrapLodShapeShapeCastFunc_0_Workshop;
-extern ShapeCastFunc unwrapLodShapeShapeCastFunc_1_Workshop;
-extern ShapeCastFunc unwrapLodShapeShapeCastFunc_2_Workshop;
-extern ShapeCastFunc unwrapScaledConvexShapeShapeCastFunc_0_Workshop;
-extern ShapeCastFunc unwrapScaledConvexShapeShapeCastFunc_1_Workshop;
-extern ShapeCastFunc unwrapScaledConvexShapeShapeCastFunc_2_Workshop;
-
-namespace hknpShapeType {
-enum Enum {
-  CONVEX, CONVEX_POLYTOPE, SPHERE, CAPSULE, TRIANGLE,
-  COMPRESSED_MESH, EXTERN_MESH, STATIC_COMPOUND, DYNAMIC_COMPOUND,
-  HEIGHT_FIELD, COMPRESSED_HEIGHT_FIELD, SCALED_CONVEX,
-  MASKED_FIRST, MASKED_LAST, LOD, EMPTY, USER_FIRST, USER_LAST = 19, COUNT
-};
-}
-
-class hknpCollisionQueryDispatcherBase {
-protected:
-  enum BaseType {
-    EMPTY, CONVEX, MESH, EXTERN, STATIC, DYNAMIC, HEIGHT, LOD, MASKED, SCALED, USER, COUNT
-  };
-
-  static __forceinline BaseType getBaseType(int shapeType) {
-    switch (shapeType) {
-    case hknpShapeType::EMPTY: return EMPTY;
-    case hknpShapeType::CONVEX:
-    case hknpShapeType::CONVEX_POLYTOPE:
-    case hknpShapeType::SPHERE:
-    case hknpShapeType::CAPSULE:
-    case hknpShapeType::TRIANGLE: return CONVEX;
-    case hknpShapeType::COMPRESSED_MESH: return MESH;
-    case hknpShapeType::EXTERN_MESH: return EXTERN;
-    case hknpShapeType::STATIC_COMPOUND: return STATIC;
-    case hknpShapeType::DYNAMIC_COMPOUND: return DYNAMIC;
-    case hknpShapeType::HEIGHT_FIELD:
-    case hknpShapeType::COMPRESSED_HEIGHT_FIELD: return HEIGHT;
-    case hknpShapeType::USER_FIRST:
-    case hknpShapeType::USER_FIRST + 1:
-    case hknpShapeType::USER_FIRST + 2:
-    case hknpShapeType::USER_LAST: return USER;
-    case hknpShapeType::LOD: return LOD;
-    case hknpShapeType::MASKED_FIRST:
-    case hknpShapeType::MASKED_LAST: return MASKED;
-    case hknpShapeType::SCALED_CONVEX: return SCALED;
-    default: return COUNT;
-    }
-  }
-
-  static const unsigned defaultShapeMask = ~0u;
-
-  template <class Func> struct DispatchTable {
-    Func m_functions[COUNT][COUNT];
-
-    void set(int queryType, int targetType, Func func, unsigned mask) {
-      const unsigned required = (1 << queryType) | (1 << targetType);
-      if ((mask & required) == required)
-        m_functions[queryType][targetType] = func;
-    }
-
-    void init(Func unsupported, Func empty) {
-      for (int i = 0; i < COUNT; ++i) {
-        for (int j = 0; j < COUNT; ++j)
-          set(i, j, unsupported, defaultShapeMask);
-        set(i, EMPTY, empty, defaultShapeMask);
-        set(EMPTY, i, empty, defaultShapeMask);
-      }
-    }
-  };
-
-  BaseType m_baseTypeMap[hknpShapeType::COUNT];
-  DispatchTable<ClosestPointsFunc *> m_closestPointsDispatchTable;
-  DispatchTable<ShapeCastFunc *> m_shapeCastDispatchTable;
-};
-
-class hknpCollisionQueryDispatcher : public hknpCollisionQueryDispatcherBase {
-public:
-  explicit hknpCollisionQueryDispatcher(unsigned shapeMask);
-};
-
-// src: PC_PDB_2019 0x140236e50
-hknpCollisionQueryDispatcher::hknpCollisionQueryDispatcher(unsigned shapeMask) {
-  for (int i = 0; i < hknpShapeType::COUNT; ++i)
-    m_baseTypeMap[i] = getBaseType(i);
-
-  DispatchTable<ClosestPointsFunc *> &closest = m_closestPointsDispatchTable;
-  closest.init(notImplementedClosestPoints_Workshop, nopClosestPoints_Workshop);
-  closest.set(CONVEX, CONVEX, hknpClosestPointFuncs_convexVsConvex_Workshop, shapeMask);
-  closest.set(CONVEX, MESH, hknpClosestPointFuncs_convexVsCompressedMesh_Workshop, shapeMask);
-  closest.set(MESH, CONVEX, hknpClosestPointFuncs_getClosestPointsFlipped_Workshop_2, shapeMask);
-  closest.set(CONVEX, EXTERN, hknpClosestPointFuncs_convexVsExternMesh_Workshop, shapeMask);
-  closest.set(EXTERN, CONVEX, hknpClosestPointFuncs_getClosestPointsFlipped_Workshop_4, shapeMask);
-  closest.set(CONVEX, STATIC, hknpClosestPointFuncs_convexVsStaticCompound_Workshop, shapeMask);
-  closest.set(STATIC, CONVEX, hknpClosestPointFuncs_getClosestPointsFlipped_Workshop_6, shapeMask);
-  closest.set(CONVEX, DYNAMIC, hknpClosestPointFuncs_convexVsDynamicCompound_Workshop, shapeMask);
-  closest.set(DYNAMIC, CONVEX, hknpClosestPointFuncs_getClosestPointsFlipped_Workshop_3, shapeMask);
-  closest.set(CONVEX, HEIGHT, hknpClosestPointFuncs_convexVsHeightField_Workshop, shapeMask);
-  closest.set(HEIGHT, CONVEX, hknpClosestPointFuncs_getClosestPointsFlipped_Workshop_5, shapeMask);
-  closest.set(MESH, MESH, hknpClosestPointFuncs_compressedMeshVsCompressedMesh_Workshop, shapeMask);
-  closest.set(HEIGHT, MESH, hknpClosestPointFuncs_heightFieldVsCompressedMesh_Workshop, shapeMask);
-  closest.set(MESH, HEIGHT, hknpClosestPointFuncs_getClosestPointsFlipped_Workshop_8, shapeMask);
-  closest.set(HEIGHT, HEIGHT, hknpClosestPointFuncs_heightFieldVsHeightfield_Workshop, shapeMask);
-  closest.set(EXTERN, EXTERN, hknpClosestPointFuncs_externMeshVsShape_Workshop, shapeMask);
-  closest.set(EXTERN, MESH, hknpClosestPointFuncs_externMeshVsShape_Workshop, shapeMask);
-  closest.set(MESH, EXTERN, hknpClosestPointFuncs_getClosestPointsFlipped_Workshop_7, shapeMask);
-  closest.set(EXTERN, HEIGHT, hknpClosestPointFuncs_externMeshVsShape_Workshop, shapeMask);
-  closest.set(HEIGHT, EXTERN, hknpClosestPointFuncs_getClosestPointsFlipped_Workshop_7, shapeMask);
-  closest.set(STATIC, MESH, hknpClosestPointFuncs_compoundVsShape_Workshop, shapeMask);
-  closest.set(MESH, STATIC, hknpClosestPointFuncs_getClosestPointsFlipped_Workshop, shapeMask);
-  closest.set(STATIC, EXTERN, hknpClosestPointFuncs_compoundVsShape_Workshop, shapeMask);
-  closest.set(EXTERN, STATIC, hknpClosestPointFuncs_getClosestPointsFlipped_Workshop, shapeMask);
-  closest.set(STATIC, HEIGHT, hknpClosestPointFuncs_compoundVsShape_Workshop, shapeMask);
-  closest.set(HEIGHT, STATIC, hknpClosestPointFuncs_getClosestPointsFlipped_Workshop, shapeMask);
-  closest.set(STATIC, STATIC, hknpClosestPointFuncs_compoundVsCompound_Workshop, shapeMask);
-  closest.set(STATIC, DYNAMIC, hknpClosestPointFuncs_compoundVsCompound_Workshop, shapeMask);
-  closest.set(DYNAMIC, MESH, hknpClosestPointFuncs_compoundVsShape_Workshop, shapeMask);
-  closest.set(MESH, DYNAMIC, hknpClosestPointFuncs_getClosestPointsFlipped_Workshop, shapeMask);
-  closest.set(DYNAMIC, EXTERN, hknpClosestPointFuncs_compoundVsShape_Workshop, shapeMask);
-  closest.set(EXTERN, DYNAMIC, hknpClosestPointFuncs_getClosestPointsFlipped_Workshop, shapeMask);
-  closest.set(DYNAMIC, STATIC, hknpClosestPointFuncs_compoundVsCompound_Workshop, shapeMask);
-  closest.set(DYNAMIC, DYNAMIC, hknpClosestPointFuncs_compoundVsCompound_Workshop, shapeMask);
-  closest.set(DYNAMIC, HEIGHT, hknpClosestPointFuncs_compoundVsShape_Workshop, shapeMask);
-  closest.set(HEIGHT, DYNAMIC, hknpClosestPointFuncs_getClosestPointsFlipped_Workshop, shapeMask);
-
-  for (int i = 0; i < COUNT; ++i) {
-    closest.set(MASKED, i, unwrapMaskedShapeClosestPointsFunc_0_Workshop, shapeMask);
-    closest.set(i, MASKED, unwrapMaskedShapeClosestPointsFunc_1_Workshop, shapeMask);
-    closest.set(LOD, i, unwrapLodShapeClosestPointsFunc_0_Workshop, shapeMask);
-    closest.set(i, LOD, unwrapLodShapeClosestPointsFunc_1_Workshop, shapeMask);
-    closest.set(SCALED, i, unwrapScaledConvexShapeClosestPointsFunc_0_Workshop, shapeMask);
-    closest.set(i, SCALED, unwrapScaledConvexShapeClosestPointsFunc_1_Workshop, shapeMask);
-  }
-  closest.set(MASKED, MASKED, unwrapMaskedShapeClosestPointsFunc_2_Workshop, shapeMask);
-  closest.set(LOD, LOD, unwrapLodShapeClosestPointsFunc_2_Workshop, shapeMask);
-  closest.set(SCALED, SCALED, unwrapScaledConvexShapeClosestPointsFunc_2_Workshop, shapeMask);
-
-  DispatchTable<ShapeCastFunc *> &casts = m_shapeCastDispatchTable;
-  casts.init(notImplementedShapeCast_Workshop, nopShapeCast_Workshop);
-  casts.set(CONVEX, CONVEX, hknpCastShapeFuncs_castShapeConvex_Workshop, shapeMask);
-  if (shapeMask & (1 << HEIGHT)) {
-    for (int i = 0; i < USER; ++i) {
-      if (i == CONVEX)
-        casts.set(HEIGHT, CONVEX, hknpCastShapeFuncs_shapeCastFlipped_Workshop_4, shapeMask);
-      casts.set(i, HEIGHT, hknpCastShapeFuncs_castShapeFunc_hknpHeightFieldShape_Workshop, shapeMask);
-    }
-  }
-  if (shapeMask & (1 << MESH)) {
-    for (int i = 0; i < USER; ++i) {
-      if (i == CONVEX)
-        casts.set(MESH, CONVEX, hknpCastShapeFuncs_shapeCastFlipped_Workshop, shapeMask);
-      casts.set(i, MESH, hknpCastShapeFuncs_castShapeFunc_hknpCompressedMeshShape_Workshop, shapeMask);
-    }
-  }
-  if (shapeMask & (1 << EXTERN)) {
-    for (int i = 0; i < USER; ++i) {
-      if (i == CONVEX)
-        casts.set(EXTERN, CONVEX, hknpCastShapeFuncs_shapeCastFlipped_Workshop_3, shapeMask);
-      casts.set(i, EXTERN, hknpCastShapeFuncs_castShapeFunc_hknpExternMeshShape_Workshop, shapeMask);
-    }
-  }
-  if (shapeMask & (1 << STATIC)) {
-    for (int i = 0; i < USER; ++i) {
-      if (i == CONVEX)
-        casts.set(STATIC, CONVEX, hknpCastShapeFuncs_shapeCastFlipped_Workshop_5, shapeMask);
-      casts.set(i, STATIC, hknpCastShapeFuncs_castShapeFunc_hknpStaticCompoundShape_Workshop, shapeMask);
-    }
-  }
-  if (shapeMask & (1 << DYNAMIC)) {
-    for (int i = 0; i < USER; ++i) {
-      if (i == CONVEX)
-        casts.set(DYNAMIC, CONVEX, hknpCastShapeFuncs_shapeCastFlipped_Workshop_2, shapeMask);
-      casts.set(i, DYNAMIC, hknpCastShapeFuncs_castShapeFunc_hknpDynamicCompoundShape_Workshop, shapeMask);
-    }
-  }
-
-  for (int i = 0; i < COUNT; ++i) {
-    casts.set(MASKED, i, unwrapMaskedShapeShapeCastFunc_0_Workshop, shapeMask);
-    casts.set(i, MASKED, unwrapMaskedShapeShapeCastFunc_1_Workshop, shapeMask);
-    casts.set(LOD, i, unwrapLodShapeShapeCastFunc_0_Workshop, shapeMask);
-    casts.set(i, LOD, unwrapLodShapeShapeCastFunc_1_Workshop, shapeMask);
-    casts.set(SCALED, i, unwrapScaledConvexShapeShapeCastFunc_0_Workshop, shapeMask);
-    casts.set(i, SCALED, unwrapScaledConvexShapeShapeCastFunc_1_Workshop, shapeMask);
-  }
-  casts.set(MASKED, MASKED, unwrapMaskedShapeShapeCastFunc_2_Workshop, shapeMask);
-  casts.set(LOD, LOD, unwrapLodShapeShapeCastFunc_2_Workshop, shapeMask);
-  casts.set(SCALED, SCALED, unwrapScaledConvexShapeShapeCastFunc_2_Workshop, shapeMask);
-}
-}   // namespace ns_hknpCollisionQueryDispatcher_ctor
-
-// @f4 0x140250000
-namespace ns_std_Func_impl_Target_type_Workshop_10 {
-// src: reasoned name
-
-extern unsigned char lambda_c29ad068_RTTI_Type_Descriptor[];
-
-void* std_Func_impl_Target_type_Workshop_10()
-{
-    return lambda_c29ad068_RTTI_Type_Descriptor;
-}
-}   // namespace ns_std_Func_impl_Target_type_Workshop_10
-
-// @f4 0x140250010
-namespace ns_std_Func_impl_Target_type_Workshop_11 {
-// src: reasoned name
-
-extern unsigned char lambda_e0e04721_RTTI_Type_Descriptor[];
-
-void* std_Func_impl_Target_type_Workshop_11()
-{
-    return lambda_e0e04721_RTTI_Type_Descriptor;
-}
-}   // namespace ns_std_Func_impl_Target_type_Workshop_11
-
-// @f4 0x140250020
-namespace ns_std_Func_impl_Target_type_Workshop_12 {
-// src: reasoned name
-
-extern unsigned char lambda_f84b8c60_RTTI_Type_Descriptor[];
-
-void* std_Func_impl_Target_type_Workshop_12()
-{
-    return lambda_f84b8c60_RTTI_Type_Descriptor;
-}
-}   // namespace ns_std_Func_impl_Target_type_Workshop_12
-
-// @f4 0x140250030
-namespace ns_std_Func_class_Tidy_Workshop {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct OwnerBlock239D {
-    char pad0000[0x18];
-    OwnedBlock239D* owned;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_Workshop(OwnerBlock239D* self)
-{
-    OwnedBlock239D* block = self->owned;
-
-    if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
-        self->owned = NULL;
-    }
-}
-}   // namespace ns_std_Func_class_Tidy_Workshop
-
-// @f4 0x140250060
-namespace ns_std_Func_class_Tidy_Workshop_2 {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct OwnerBlock239D {
-    char pad0000[0x18];
-    OwnedBlock239D* owned;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_Workshop_2(OwnerBlock239D* self)
-{
-    OwnedBlock239D* block = self->owned;
-
-    if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
-        self->owned = NULL;
-    }
-}
-}   // namespace ns_std_Func_class_Tidy_Workshop_2
-
-// @f4 0x140250090
-namespace ns_hkArrayBase_hknpShapeInstance_clearAndDeallocate {
-typedef uint16_t hkUint16;
-typedef uint32_t hkUint32;
-
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
-
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    virtual void __first_virtual_table_function__();
-    virtual const void* getClassType() const;
-    virtual void deleteThisReferencedObject() const;
-
-    hkUint16 getMemorySizeAndFlags() const { return static_cast<hkUint16>(m_memSizeAndRefCount >> 16); }
-
-    // The low 16 bits are the reference count; objects without a memory size are not counted.
-    // (Havok declares this HK_FORCE_INLINE.)
-    __forceinline void removeReference() const
-    {
-        if (getMemorySizeAndFlags() != 0)
-        {
-            hkUint32 oldValue;
-            hkUint32 newValue;
-            do
-            {
-                oldValue = m_memSizeAndRefCount;
-                newValue = (((oldValue - 1) ^ oldValue) & 0xffff) ^ oldValue;
-            } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&m_memSizeAndRefCount),
-                                                 static_cast<long>(newValue), static_cast<long>(oldValue)) != static_cast<long>(oldValue));
-            if ((newValue & 0xffff) == 0)
-            {
-                deleteThisReferencedObject();
-            }
-        }
-    }
-
-    mutable hkUint32 m_memSizeAndRefCount;
-};
-
-template<typename T>
-class hkRefPtr
-{
-public:
-    __forceinline ~hkRefPtr()
-    {
-        if (m_pntr)
-        {
-            m_pntr->removeReference();
-        }
-        m_pntr = 0;
-    }
-
-    T* m_pntr;
-};
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
-
-namespace hkArrayUtil
-{
-    // (Havok declares this HK_FORCE_INLINE.)
-    template<typename T>
-    __forceinline void destruct(T* t, int n)
-    {
-        for (int i = n - 1; i >= 0; --i)
-        {
-            t[i].~T();
-        }
-    }
-}
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3FFFFFFF,
-        DONT_DEALLOCATE_FLAG = 0x80000000
+        NiPoint3 EditItemLoc;
+        NiPoint3 EditItemRot;
+        __declspec(align(16)) NiTransform ParentOffset;
+        BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hRef;
     };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    // (Havok declares this HK_FORCE_INLINE.)
-    __forceinline void clear()
-    {
-        hkArrayUtil::destruct(m_data, m_size);
-        m_size = 0;
-    }
-
-    // Destroys the elements and frees the buffer (unless it is not owned).
-    // src: PC_PDB_2019 0x140250090
-    void _clearAndDeallocate(hkMemoryAllocator& alloc)
-    {
-        clear();
-        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-        {
-            alloc.bufFree(m_data, getCapacity() * static_cast<int>(sizeof(T)));
-        }
-        m_data = 0;
-        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-};
-
-struct hkBool
-{
-    char m_bool;
-};
-
-class hkbEventPayload : public hkReferencedObject
-{
-};
-
-class hkbEventBase
-{
-public:
-    int                       m_id;
-    hkRefPtr<hkbEventPayload> m_payload;
-};
-
-class hkbEventProperty : public hkbEventBase
-{
-};
-
-class hkMatrix3f
-{
-public:
-    hkVector4f m_col0;
-    hkVector4f m_col1;
-    hkVector4f m_col2;
-};
-
-class hkRotationf : public hkMatrix3f
-{
-};
-
-class hkTransformf
-{
-public:
-    hkRotationf m_rotation;
-    hkVector4f  m_translation;
-};
-
-class hknpShape : public hkReferencedObject
-{
-};
-
-struct hknpShapeInstance
-{
-    hkTransformf              m_transform;
-    hkVector4f                m_scale;
-    hkRefPtr<const hknpShape> m_shape;
-    unsigned short            m_shapeTag;
-    unsigned short            m_destructionTag;
-    unsigned char             m_padding[30];
-};
-
-template void hkArrayBase<hknpShapeInstance>::_clearAndDeallocate(hkMemoryAllocator& alloc);
-}   // namespace ns_hkArrayBase_hknpShapeInstance_clearAndDeallocate
-
-// @f4 0x140250170
-namespace ns_hkArrayBase_hkAabb_clearAndDeallocate {
-// hkArrayBase_hkAabb_clearAndDeallocate: empties an array of 32-byte entries. Unless bit 31 of the capacity word says
-// the storage is not owned, the buffer goes back to a_allocator; the array is then left empty
-// and marked as not owning any storage.
-
-class ScrapAllocator
-{
-public:
-    virtual void Unk_00();
-    virtual void Unk_01();
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void Deallocate(void* a_block, unsigned int a_bytes);
-};
-
-struct Entry32
-{
-    unsigned char pad00[0x20];
-};
-
-struct Entry32Array
-{
-    Entry32* data;
-    unsigned int size;
-    int capacity;
-};
-
-void hkArrayBase_hkAabb_clearAndDeallocate(Entry32Array* a_array, ScrapAllocator* a_allocator)
-{
-    a_array->size = 0;
-    if (a_array->capacity >= 0) {
-        a_allocator->Deallocate(a_array->data, (a_array->capacity & 0x3fffffff) * sizeof(Entry32));
-    }
-    a_array->data = 0;
-    a_array->capacity = 0x80000000;
 }
-}   // namespace ns_hkArrayBase_hkAabb_clearAndDeallocate
 
-// @f4 0x1402501d0
-namespace ns_dispatchClosestPointsQuery_Workshop {
-namespace hknpShapeType { enum Enum : int; }
-namespace hkcdGsk { struct Cache; }
-class hkcdVertex;
-class hknpShapeSignals;
-class hknpCollisionQueryCollector;
-class hkRefCountedProperties;
-struct hknpCdBody;
-struct hknpShapeKeyMask;
-struct hknpShapeCollector;
-struct hknpCollisionQueryContext;
-struct hknpRayCastQuery;
-struct hknpPointQuery;
-struct hknpAabbQuery;
-struct hknpQueryFilterData;
-struct hknpShapeQueryInfo;
-struct hknpSolverInfo;
-struct hkDiagonalizedMassProperties;
-struct hkGeometry;
-template <class T> class hkBlockStream { public: class Writer; };
-
-class __declspec(align(16)) hknpShape : public hkReferencedObject
+// src: PDB 1.10.155
+template <class T>
+struct BSTArrayConstIterator
 {
-public:
-    struct SdfQuery;
-    struct SdfContactPoint;
-    struct GetShapeKeysConfig;
-    struct MassConfig;
-    struct BuildSurfaceGeometryConfig;
-
-    virtual hknpShapeType::Enum getType() const;
-    virtual int calcSize() const;
-    virtual void calcAabb(hkTransformf const&, hkAabb&) const;
-    virtual hknpShapeSignals* getMutationSignals();
-    virtual int getNumberOfSupportVertices() const;
-    virtual hkcdVertex const* getSupportVertices(hkcdVertex*, int) const;
-    virtual void getSupportingVertex(hkVector4f const&, hkcdVertex*) const;
-    virtual void convertVertexIdsToVertices(unsigned char const*, int, hkcdVertex*) const;
-    virtual int getNumberOfFaces() const;
-    virtual void getFaceInfo(int, hkVector4f&, int&) const;
-    virtual int getFaceVertices(int, hkVector4f&, hkcdVertex* const) const;
-    virtual int getSupportingFace(
-        hkVector4f const&,
-        hkVector4f const&,
-        hkcdGsk::Cache const*,
-        bool,
-        unsigned int,
-        hkVector4f&,
-        int&) const;
-    virtual float calcMinAngleBetweenFaces() const;
-    virtual void getSignedDistances(SdfQuery const&, SdfContactPoint*) const;
-    virtual int getSignedDistanceContacts(
-        hknpCdBody const&,
-        float,
-        int,
-        hkBlockStream<SdfContactPoint>::Writer&) const;
-    virtual hknpShapeKeyMask* createShapeKeyMask() const;
-    virtual int getShapeKeys(unsigned int*, int, unsigned int, GetShapeKeysConfig const&) const;
-    virtual int getLeafShapes(unsigned int const*, int, hknpShapeCollector*) const;
-    virtual void castRayImpl(
-        hknpCollisionQueryContext*,
-        hknpRayCastQuery const&,
-        hknpQueryFilterData const&,
-        hknpShapeQueryInfo const&,
-        hknpCollisionQueryCollector*) const;
-    virtual void queryPointImpl(
-        hknpCollisionQueryContext*,
-        hknpPointQuery const&,
-        hknpQueryFilterData const&,
-        hknpShapeQueryInfo const&,
-        hknpCollisionQueryCollector*) const;
-    virtual void queryAabbImpl(
-        hknpCollisionQueryContext*,
-        hknpAabbQuery const&,
-        hknpShapeQueryInfo const&,
-        hknpQueryFilterData const&,
-        hknpShapeQueryInfo const&,
-        hkArray<unsigned int>*,
-        hkAabb*) const;
-    virtual void queryAabbImpl(
-        hknpCollisionQueryContext*,
-        hknpAabbQuery const&,
-        hknpShapeQueryInfo const&,
-        hknpQueryFilterData const&,
-        hknpShapeQueryInfo const&,
-        hknpCollisionQueryCollector*,
-        hkAabb*) const;
-    virtual int selectLevelOfDetail(hknpSolverInfo const&, hknpCdBody const&, int) const;
-    virtual void buildMassProperties(MassConfig const&, hkDiagonalizedMassProperties&) const;
-    virtual hkResult buildSurfaceGeometry(BuildSurfaceGeometryConfig const&, hkGeometry*) const;
-    virtual void checkConsistency() const;
-
-    hkUint16 m_flags;
-    hkUint8 m_numShapeKeyBits;
-    hkUint8 m_dispatchType;
-    hkReal m_convexRadius;
-    hkUint64 m_userData;
-    hkRefPtr<hkRefCountedProperties> m_properties;
+    const T* pCurrent;
 };
 
-struct hknpBody;
-class hknpCollisionQueryCollector;
-typedef hkUint32 hknpShapeKey;
-
-namespace hknpCollisionQueryType { enum Enum { QUERY_GET_CLOSEST_POINTS = 4 }; }
-
-struct hknpMaterialId
+// src: PDB 1.10.155
+template <class T>
+struct BSTArrayIterator : BSTArrayConstIterator<T>
 {
-    hknpMaterialId() {}
-    hknpMaterialId(const hknpMaterialId& other) : m_value(other.m_value) {}
-    hknpMaterialId& operator=(const hknpMaterialId& other)
+};
+
+// src: PDB 1.10.155
+struct HandleManager
+{
+};
+
+// src: PDB 1.10.155
+template <class T, class Manager>
+struct BSPointerHandleManagerInterface
+{
+};
+
+// src: PDB 1.10.155
+template <class T>
+struct NiPointer
+{
+    T* m_pObject;
+};
+
+// src: PDB 1.10.155
+template <class Interface>
+struct BSPointerHandleSmartPointer : NiPointer<TESObjectREFR>
+{
+};
+
+// src: PDB 1.10.155
+struct EmptySplineFunctor
+{
+};
+
+// src: PDB 1.10.155
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+};
+
+extern "C"
+{
+    extern BSTArray<Workshop::MovingStackedItem, BSTArrayHeapAllocator> Workshop_MovingStackedItemsA;
+    extern BSTArray<unsigned __int64, BSTArrayHeapAllocator> Workshop_MovingStackedWiresA;
+
+    // Q14: The lookup writes only its out pointer; its boolean result is independent.
+    __declspec(noalias) bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >* handle,
+        BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> >& object);
+    void SplineUtils_ForEachAttachedSpline_lambda_1f28c847(TESObjectREFR* object, const EmptySplineFunctor& functor);
+}
+
+namespace Workshop
+{
+    void PrepareMovingStackedWires();
+}
+
+// src: PC_PDB_2019 0x14020f9b0
+void Workshop::PrepareMovingStackedWires()
+{
+    // src: PDB 1.10.155
+    const Workshop::MovingStackedItem* v2;
+    TESObjectREFR* m_pObject;
+    EmptySplineFunctor arFunc;
+    BSTArrayIterator<Workshop::MovingStackedItem> _S106;
+    BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spref;
+    // Q14: Use the iterator's current pointer as the live range cursor.
+    const Workshop::MovingStackedItem*& pBuffer = _S106.pCurrent;
+
+    if (Workshop_MovingStackedWiresA.data != nullptr)
     {
-        m_value = other.m_value;
+        Workshop_MovingStackedWiresA.Deallocate();
+        Workshop_MovingStackedWiresA.size = 0;
+    }
+    pBuffer = Workshop_MovingStackedItemsA.size == 0 ? nullptr : static_cast<const Workshop::MovingStackedItem*>(Workshop_MovingStackedItemsA.data);
+    if (Workshop_MovingStackedItemsA.size == 0)
+        v2 = nullptr;
+    else
+        v2 = static_cast<const Workshop::MovingStackedItem*>(Workshop_MovingStackedItemsA.data) + Workshop_MovingStackedItemsA.size;
+    for (; pBuffer != v2; ++pBuffer)
+    {
+        spref.m_pObject = nullptr;
+        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&pBuffer->hRef, spref);
+        m_pObject = spref.m_pObject;
+        SplineUtils_ForEachAttachedSpline_lambda_1f28c847(spref.m_pObject, arFunc);
+        if (m_pObject != nullptr)
+        {
+            BSHandleRefObject* handleRef = static_cast<BSHandleRefObject*>(m_pObject);
+            if ((_InterlockedDecrement(reinterpret_cast<long*>(&handleRef->m_uiRefCount)) & 0x3FF) == 0)
+                handleRef->DeleteThis();
+        }
+    }
+}
+}   // namespace ns_Workshop_PrepareMovingStackedWires
+
+// @f4 0x14020fa80
+namespace ns_Workshop_lambda_1f28c847_operator_call {
+extern "C" void* TESObjectREFR_GetHandle(void* self, void* out);
+extern "C" void AddUnique_BSPointerHandle_TESObjectREFR(void* a, void* b);
+extern "C" char Workshop_MovingStackedWiresA;
+
+struct Cls {
+    void* vtable;
+};
+
+extern "C" uint32_t Workshop_lambda_1f28c847_operator_call(Cls* self, void* arg)
+{
+    void* local;
+    void* result = TESObjectREFR_GetHandle(arg, &local);
+    AddUnique_BSPointerHandle_TESObjectREFR(&Workshop_MovingStackedWiresA, result);
+    void** vtbl = *reinterpret_cast<void***>(arg);
+    typedef void (*Fn)(void*);
+    Fn fn = reinterpret_cast<Fn>(vtbl[0x580 / 8]);
+    fn(arg);
+    return 1;
+}
+}   // namespace ns_Workshop_lambda_1f28c847_operator_call
+
+// @f4 0x14020fad0
+namespace ns_Workshop_lambda_1f28c847_helper_func_cdecl {
+extern "C" void* TESObjectREFR_GetHandle(void* self, void* out);
+extern "C" void AddUnique_BSPointerHandle_TESObjectREFR(void* a, void* b);
+extern "C" char Workshop_MovingStackedWiresA;
+
+struct Cls {
+    void* vtable;
+};
+
+extern "C" uint32_t Workshop_lambda_1f28c847_helper_func_cdecl(Cls* self)
+{
+    void* local;
+    void* result = TESObjectREFR_GetHandle(self, &local);
+    AddUnique_BSPointerHandle_TESObjectREFR(&Workshop_MovingStackedWiresA, result);
+    void** vtable = *reinterpret_cast<void***>(self);
+    typedef void (*Fn)(void*);
+    Fn fn = reinterpret_cast<Fn>(vtable[0xB0]);
+    fn(self);
+    return 1;
+}
+}   // namespace ns_Workshop_lambda_1f28c847_helper_func_cdecl
+
+// @f4 0x14020fb20
+namespace ns_Workshop_CheckStackItem {
+struct RefBase
+{
+    virtual void Reserved();
+    virtual void Destroy();
+    uint32_t refCount;          // 0x08
+};
+
+struct Object
+{
+    char pad00[0x20];
+    RefBase ref;      // 0x20 (embedded, own vptr)
+    char pad30[0xe0 - 0x30];
+    void* component;            // 0xe0
+};
+
+struct Handle;
+struct Manager;
+
+void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(Handle* handle, Object** out);
+bool TESContainer_ContainerCanHoldForm(void* component);
+bool Workshop_ItemCanBeMoved(Object* object);
+bool HasSnapPoints(Manager* self);
+bool TESObjectREFR_IsSpline(Manager* self);
+void TESObjectREFR_SetLinkedRef(Manager* self, Object* object, void* data);
+
+extern void* WorkshopStackedItemParentObject_pForm;
+
+static inline void* QueryTarget(Object* object)
+{
+    // virtual slot 0x5a8 / 8 on the object's primary vtable
+    return (*(void* (***)(Object*))object)[0x5a8 / 8](object);
+}
+
+struct Manager
+{
+    void Workshop_CheckStackItem(Handle* handle, bool force);
+};
+
+void Manager::Workshop_CheckStackItem(Handle* handle, bool force)
+{
+    Object* found = 0;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(handle, &found);
+    Object* object = found;
+    if (object)
+    {
+        bool noTarget = QueryTarget(object) == 0;
+        if ((!TESContainer_ContainerCanHoldForm(object->component) || !noTarget) && Workshop_ItemCanBeMoved(object)
+            && (force || !HasSnapPoints(this)) && !TESObjectREFR_IsSpline(this) && WorkshopStackedItemParentObject_pForm)
+        {
+            TESObjectREFR_SetLinkedRef(this, object, WorkshopStackedItemParentObject_pForm);
+        }
+        RefBase* ref = &object->ref;
+        if ((_InterlockedExchangeAdd((long*)&ref->refCount, -1) - 1 & 0x3ff) == 0)
+            ref->Destroy();
+    }
+}
+}   // namespace ns_Workshop_CheckStackItem
+
+// @f4 0x1402121a0
+namespace ns_Workshop_lambda_251a9a04_operator_call {
+// TESDataHandler::ForEachFormOfType<<lambda_cc0c30fc9b1ae766fd9f33bf5711b2fa>>
+extern "C" void TESDataHandler_ForEachFormOfType_lambda_cc0c30fc(void* aHandler, int aFormType, void* aFunctor);
+// BGSListForm::ForEachInList<<lambda_251a9a0428dea41ea9ddd4e3921f872e>>
+extern "C" void BGSListForm_ForEachInList_lambda_251a9a04(void* aList, void* aFunctor);
+
+extern "C" unsigned __int64 BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+
+struct TESFormLike {
+    void* vftable;
+    void* sourceFiles;
+    char pad_10[0xa];
+    unsigned char formType;  // +0x1a
+};
+
+struct LambdaClosure {
+    unsigned char* retVal;  // +0x0  the outer result flag
+    void* container;        // +0x8  captured array/list container
+};
+
+struct FormFunctor {
+    void* pElements;       // +0x0  first element of the form array
+};
+
+struct RetValFunctor {
+    unsigned char* retVal;  // +0x0  local result slot
+    void* context;         // +0x8  captured context pointer
+};
+
+// <lambda_251a9a0428dea41ea9ddd4e3921f872e>::operator()  // src: PC_PDB_2019 0x1402121a0
+bool Workshop_lambda_251a9a04_operator_call(LambdaClosure* self, TESFormLike* aForm)
+{
+    if (aForm != nullptr)
+    {
+        int cFormType = aForm->formType;
+        switch (cFormType)
+        {
+        case 4:
+        {
+            FormFunctor* container = (FormFunctor*)self->container;
+            if (aForm != (TESFormLike*)container->pElements)
+            {
+                RetValFunctor functor;
+                functor.retVal = reinterpret_cast<unsigned char*>(&aForm);
+                functor.context = self->retVal;
+                TESDataHandler_ForEachFormOfType_lambda_cc0c30fc((void*)BSTSingletonSDMBase_pinstanceS_TESDataHandler, 0x8f, &functor);
+            }
+            break;
+        }
+        case 0x5e:
+        {
+            unsigned char localResult = 0;
+            RetValFunctor functor;
+            functor.retVal = &localResult;
+            functor.context = self->container;
+            BGSListForm_ForEachInList_lambda_251a9a04(aForm, &functor);
+            *self->retVal |= localResult;
+            break;
+        }
+        }
+    }
+
+    return *self->retVal == 0;
+}
+}   // namespace ns_Workshop_lambda_251a9a04_operator_call
+
+// @f4 0x140212270
+namespace ns_Workshop_lambda_cc0c30fc_operator_call {
+// src: reasoned (a form: flag bit 5 at 0x10 marks it deleted)
+struct Form
+{
+    bool IsDeleted() const { return (flags >> 5) & 1; }
+
+    uint8_t  unk00[0x10];
+    uint32_t flags; // 0x10
+};
+
+// src: reasoned (the player data: the current form at 0xC10)
+struct Player
+{
+    uint8_t         unk000[0xC10];
+    Form* current; // 0xC10
+};
+
+Player* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
+bool              Workshop_WorkshopCanShowRecipe(void* reference, Form* form);
+
+// src: reasoned (the search: the form looked for, and where to record a hit)
+struct Search
+{
+    int32_t Workshop_lambda_cc0c30fc_operator_call(void* reference);
+
+    Form** form;  // 0x00
+    bool*            found; // 0x08
+};
+
+// Records a hit when the reference matches the form (or any form, when it is the player's current one). Always continues.
+int32_t Search::Workshop_lambda_cc0c30fc_operator_call(void* reference)
+{
+    if (*form && !(*form)->IsDeleted())
+    {
+        Player* player = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
+        if (Workshop_WorkshopCanShowRecipe(reference, player->current == *form ? NULL : *form))
+            *found = true;
+    }
+    return 1;
+}
+}   // namespace ns_Workshop_lambda_cc0c30fc_operator_call
+
+// @f4 0x140212650
+namespace ns_Workshop_GetWorkshopContainer {
+class BGSKeyword;
+class TESObjectREFR;
+
+struct BaseForm {
+    void* vtable;
+    void* field08;
+    uint32_t formFlags;
+    uint32_t formID;
+    uint16_t inGameFlags;
+    uint8_t formType;
+};
+
+class RefCountedPart {
+public:
+    virtual void Slot0();
+    virtual void DeleteThis();
+    uint32_t refCount;
+};
+
+class TESObjectREFR {
+public:
+    TESObjectREFR* GetLinkedRef(BGSKeyword* keyword);
+
+    void* vtable;
+    void* field08;
+    void* field10;
+    void* field18;
+    RefCountedPart refPart;
+    void* field30;
+    void* field38;
+    void* field40;
+    void* field48;
+    void* field50;
+    void* field58;
+    void* field60;
+    void* field68;
+    void* field70;
+    void* field78;
+    void* field80;
+    void* field88;
+    void* field90;
+    void* field98;
+    void* fielda0;
+    void* fielda8;
+    void* fieldb0;
+    void* fieldb8;
+    void* fieldc0;
+    void* fieldc8;
+    void* fieldd0;
+    void* fieldd8;
+    BaseForm* baseForm;
+};
+
+struct SmartPtr {
+    TESObjectREFR* ptr;
+};
+
+extern BGSKeyword* Workshop_WorkshopContainerLinkKeyword_pForm;
+bool ResolveHandle(const uint32_t* handle, SmartPtr& out);
+const uint32_t* TESObjectREFR_GetHandle(TESObjectREFR* ref, uint32_t* handle);
+
+// Workshop_GetWorkshopContainer: points out at the reference's linked reference, or at its own handle for one form type.
+void Workshop_GetWorkshopContainer(TESObjectREFR* self, SmartPtr& out)
+{
+    if (self->baseForm->formType == 0x1f) {
+        uint32_t handle;
+        const uint32_t* h = TESObjectREFR_GetHandle(self, &handle);
+        ResolveHandle(h, out);
+        return;
+    }
+    TESObjectREFR* linked = self->GetLinkedRef(Workshop_WorkshopContainerLinkKeyword_pForm);
+    TESObjectREFR* old = out.ptr;
+    if (old != linked) {
+        if (linked) _InterlockedIncrement((long*)&linked->refPart.refCount);
+        out.ptr = linked;
+        if (old) {
+            RefCountedPart* part = &old->refPart;
+            if (((uint32_t)_InterlockedExchangeAdd((long*)&part->refCount, -1) - 1 & 0x3ff) == 0)
+                part->DeleteThis();
+        }
+    }
+}
+}   // namespace ns_Workshop_GetWorkshopContainer
+
+// @f4 0x140212850
+namespace ns_Workshop_lambda_9f4fa36a_operator_call {
+class BGSKeyword;
+
+namespace BSContainer
+{
+// src: PC_PDB_2019 (BSContainer::ForEachResult)
+enum ForEachResult
+{
+    kStop = 0,
+    kContinue = 1
+};
+}
+
+namespace BSCRC32
+{
+// src: PC_PDB_2019 0x141b107a0
+void GenerateCRC(unsigned int& aruiCRC, unsigned int auiData, unsigned int auiSeed);
+}
+
+// src: PC_PDB_2019 0x14014f2a0
+class TESContainer
+{
+public:
+    static bool ContainerCanHoldForm(const TESForm* apForm);
+};
+
+// src: PC_PDB_2019 0x140243fc0
+template <unsigned int N>
+class BGSTypedKeywordValueArray
+{
+public:
+    bool HasKeyword(BGSKeyword* apKeyword) const;
+
+    void* pArray;
+    unsigned int uiSize;
+};
+
+template <class T>
+class BSTArrayIterator
+{
+public:
+    explicit BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
+    T& operator*() const { return *pEntry; }
+    BSTArrayIterator& operator++()
+    {
+        ++pEntry;
         return *this;
     }
+    bool operator!=(const BSTArrayIterator& arOther) const { return pEntry != arOther.pEntry; }
 
-    hkUint16 m_value;
+    T* pEntry;
 };
 
-struct hknpQueryFilterData
-{
-    hknpMaterialId m_materialId;
-    hkUint32 m_collisionFilterInfo;
-    hkUint64 m_userData;
-};
-
-struct hknpShapeKeyPath
-{
-    hknpShapeKey m_key;
-    int m_size;
-};
-
-struct hknpShapeQueryInfo
-{
-    const hknpBody* m_body;
-    const hknpShape* m_rootShape;
-    const hknpShape* m_parentShape;
-    hknpShapeKeyPath m_shapeKeyPath;
-    const hkTransformf* m_shapeToWorld;
-    const void* m_shapeKeyMask;
-    float m_shapeConvexRadius;
-    hkUint32 m_shapeIsScaled;
-    hkUint32 m_shapeScaleMode;
-    hkVector4f m_shapeScale;
-    hkVector4f m_shapeScaleOffset;
-};
-
-class hknpCollisionFilter : public hkReferencedObject
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase
 {
 public:
-    struct FilterInput
-    {
-        hknpQueryFilterData m_filterData;
-        const hknpBody* m_body;
-        const hknpShape* m_rootShape;
-        const hknpShape* m_parentShape;
-        hknpShapeKey m_shapeKey;
-        const hknpShape* m_shape;
-    };
+    typedef BSTArrayIterator<T> iterator;
 
-    virtual int filterBodyPairs(void* context, void* pairs, int numPairs) const;
-    virtual bool isCollisionEnabled(hknpCollisionQueryType::Enum queryType, bool targetShapeIsB,
-                                    const FilterInput& shapeInputA, const FilterInput& shapeInputB) const;
+    iterator begin() { return iterator(size == 0 ? 0 : static_cast<T*>(this->data)); }
+    iterator end() { return iterator(size == 0 ? 0 : static_cast<T*>(this->data) + size); }
 };
 
-struct hknpCollisionQuery
-{
-    hknpCollisionFilter* m_filter;
-    hknpQueryFilterData m_filterData;
-    hkUint8 m_levelOfDetail;
-};
-
-struct hknpClosestPointsQuery : public hknpCollisionQuery
-{
-    const hknpShape* m_shape;
-    float m_maxDistance;
-    const hknpBody* m_body;
-};
-
-class hknpCollisionQueryDispatcherBase
+// src: PC_PDB_2019 (class layout: arrayOfForms at +0x20)
+class BGSListForm : public TESForm
 {
 public:
-    template <class FUNC>
-    struct DispatchTable
+    BSTArray<TESForm*> arrayOfForms;
+};
+
+// src: PC_PDB_2019 (class layouts)
+class BGSPickupPutdownSounds : public BaseFormComponent
+{
+public:
+    void* pPickupSound;
+    void* pPutdownSound;
+};
+
+class TESDescription : public BaseFormComponent
+{
+public:
+    unsigned int uiFileOffset;
+    unsigned int uiChunkOffset;
+    unsigned int uiDescriptionID;
+};
+
+struct BGSConstructibleObjectData
+{
+    unsigned short usNumConstructed;
+    unsigned short usWorkshopPriority;
+};
+
+class BGSConstructibleObject : public TESForm, public BGSPickupPutdownSounds, public TESDescription
+{
+public:
+    void* pRequiredItemA;                                  // +0x50
+    void* Conditions;                                      // +0x58
+    TESForm* pCreatedItem;                                 // +0x60
+    BGSKeyword* pBenchKeyword;                             // +0x68
+    BGSConstructibleObjectData Data;                       // +0x70
+    BGSTypedKeywordValueArray<9> FilterKeywordA;           // +0x78
+};
+
+// The scatter table (BSTHashMap<unsigned int, unsigned int>); src: PC_PDB_2019 (callee names)
+struct BSTScatterTableDefaultKVStorage
+{
+};
+
+template <class Key>
+struct BSTScatterTableDefaultHashPolicy
+{
+    unsigned int operator()(const Key& akKey) const
     {
-        FUNC m_dispatchFunctions[11][11];
+        unsigned int uiHash;
+        BSCRC32::GenerateCRC(uiHash, akKey, 0);
+        return uiHash;
+    }
+};
+
+template <class Key, class Value, class Storage>
+struct BSTScatterTableEntry
+{
+    Key key;
+    Value value;
+    BSTScatterTableEntry* pNext;
+};
+
+template <class Entry>
+struct BSTScatterTableHeapAllocator
+{
+    void* pHeap;
+    Entry* pEntries;
+};
+
+template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
+struct BSTScatterTableTraits
+{
+    typedef Key KeyType;
+    typedef Value ValueType;
+    typedef BSTScatterTableEntry<Key, Value, Storage> EntryType;
+    typedef HashPolicy HashPolicyType;
+    typedef Allocator AllocatorType;
+};
+
+template <class Traits>
+class BSTScatterTableKernel
+{
+public:
+    typedef typename Traits::KeyType Key;
+    typedef typename Traits::ValueType Value;
+    typedef typename Traits::EntryType Entry;
+
+    struct NoOpPreviousValueFunctor
+    {
     };
 
-    int m_baseTypeMap[1];
+    template <class PreviousValueFunctor>
+    bool SetAt(Entry* apEntries, unsigned int auiHash, const Key& akKey, const Value& akValue, PreviousValueFunctor& arFunctor);
+
+protected:
+    unsigned int uiPad00;
+    unsigned int uiCapacity;
+    unsigned int uiFree;
+    unsigned int uiGood;
+    const Entry* pSentinel;
+    typename Traits::AllocatorType kAllocator;
 };
 
-struct hknpCollisionQueryContext
+template <class Traits>
+class BSTScatterTableBase : public BSTScatterTableKernel<Traits>
 {
-    const hknpCollisionQueryDispatcherBase* m_dispatcher;
-    const void* m_shapeTagCodec;
-    void* m_queryTriangle;
-    void* m_targetTriangle;
-    hkUint32 m_externallyAllocatedTriangles;
-};
+public:
+    typedef typename Traits::KeyType Key;
+    typedef typename Traits::ValueType Value;
 
-typedef void (*ClosestPointsFunc)(hknpCollisionQueryContext*, const hknpClosestPointsQuery&, const hknpShapeQueryInfo&,
-                                  const hknpShape*, const hknpQueryFilterData&, const hknpShapeQueryInfo&,
-                                  const hkTransformf&, bool, hknpCollisionQueryCollector*);
-
-namespace
-{
-// src: PC_PDB_2019 0x1402501d0
-void _dispatchClosestPointsQuery(const hknpCollisionQueryDispatcherBase::DispatchTable<ClosestPointsFunc>& dispatchTable,
-                                 hknpCollisionQueryContext* queryContext, const hknpClosestPointsQuery& query,
-                                 const hknpShapeQueryInfo& queryShapeInfo, const hknpShape* targetShape,
-                                 const hknpQueryFilterData& targetShapeFilterData,
-                                 const hknpShapeQueryInfo& targetShapeInfo, const hkTransformf& queryToTarget,
-                                 bool queryAndTargetSwapped, hknpCollisionQueryCollector* collector)
-{
-    if (query.m_filter)
+    __forceinline void SetAt(Key akKey, Value akValue)
     {
-        hknpCollisionFilter::FilterInput shapeInputA;
-        shapeInputA.m_filterData = query.m_filterData;
-        shapeInputA.m_body = queryShapeInfo.m_body;
-        shapeInputA.m_rootShape = queryShapeInfo.m_rootShape;
-        shapeInputA.m_parentShape = queryShapeInfo.m_parentShape;
-        shapeInputA.m_shapeKey = queryShapeInfo.m_shapeKeyPath.m_key;
-        shapeInputA.m_shape = query.m_shape;
+        const unsigned int uiHash = typename Traits::HashPolicyType()(akKey);
+        typename BSTScatterTableKernel<Traits>::NoOpPreviousValueFunctor kFunctor;
+        while (!BSTScatterTableKernel<Traits>::SetAt(this->kAllocator.pEntries, uiHash, akKey, akValue, kFunctor))
+            Rehash();
+    }
 
-        hknpCollisionFilter::FilterInput shapeInputB;
-        shapeInputB.m_filterData = targetShapeFilterData;
-        shapeInputB.m_body = targetShapeInfo.m_body;
-        shapeInputB.m_rootShape = targetShapeInfo.m_rootShape;
-        shapeInputB.m_parentShape = targetShapeInfo.m_parentShape;
-        shapeInputB.m_shapeKey = targetShapeInfo.m_shapeKeyPath.m_key;
-        shapeInputB.m_shape = targetShape;
+    __forceinline void Insert(const Key& akKey, Value akValue)
+    {
+        const unsigned int uiHash = typename Traits::HashPolicyType()(akKey);
+        typename BSTScatterTableKernel<Traits>::NoOpPreviousValueFunctor kFunctor;
+        while (!BSTScatterTableKernel<Traits>::SetAt(this->kAllocator.pEntries, uiHash, akKey, akValue, kFunctor))
+            Rehash();
+    }
 
-        if (!query.m_filter->isCollisionEnabled(hknpCollisionQueryType::QUERY_GET_CLOSEST_POINTS,
-                                                !queryAndTargetSwapped, shapeInputA, shapeInputB))
+private:
+    void Rehash();
+};
+
+template <class Key, class Value>
+struct BSTDefaultScatterTable
+{
+    typedef BSTScatterTableBase<BSTScatterTableTraits<Key, Value, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<Key>,
+        BSTScatterTableHeapAllocator<BSTScatterTableEntry<Key, Value, BSTScatterTableDefaultKVStorage> >, 8> > Table;
+};
+
+template <class Key, class Value, template <class, class> class Table>
+class BSTHashMap : public Table<Key, Value>::Table
+{
+};
+
+// The two created-item -> recipe maps the workshop builds (names unknown).
+extern BSTHashMap<unsigned int, unsigned int, BSTDefaultScatterTable> Workshop_ScrappableItemsMap_at_8;
+extern BSTHashMap<unsigned int, unsigned int, BSTDefaultScatterTable> Workshop_BuildableItemsMap_at_8;
+
+// src: reasoned name (form type of BGSListForm)
+const unsigned char kFormType_BGSListForm = 0x5e;
+
+// <lambda_2d05d3c4a723e7b941bfcf93fc91bcfe>: compiled out of line at 0x140212a90.
+struct lambda_2d05d3c4a723e7b941bfcf93fc91bcfe
+{
+    bool& scrappable;
+    BGSConstructibleObject*& precipe;
+
+    BSContainer::ForEachResult Workshop_lambda_2d05d3c4_operator_call(TESForm* apForm) const;
+};
+
+// <lambda_9f4fa36a795b03867aa439c5b8cce08c> (by-reference capture of the filter keyword)
+struct lambda_9f4fa36a795b03867aa439c5b8cce08c
+{
+    BGSKeyword* const& rpFilterKeyword;
+
+    BSContainer::ForEachResult operator()(TESForm* apForm) const;
+};
+
+// src: PC_PDB_2019 0x140212850
+BSContainer::ForEachResult lambda_9f4fa36a795b03867aa439c5b8cce08c::operator()(TESForm* apForm) const
+{
+    BGSConstructibleObject* precipe = static_cast<BGSConstructibleObject*>(apForm);
+    if (precipe && !static_cast<bool>((precipe->iFormFlags >> 5) & 1))
+    {
+        TESForm* pCreatedItem = precipe->pCreatedItem;
+        if (pCreatedItem)
         {
-            return;
-        }
-    }
-
-    const int queryType = queryContext->m_dispatcher->m_baseTypeMap[query.m_shape->getType()];
-    dispatchTable.m_dispatchFunctions[queryType][queryContext->m_dispatcher->m_baseTypeMap[targetShape->getType()]](queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
-}
-}
-}   // namespace ns_dispatchClosestPointsQuery_Workshop
-
-// @f4 0x140250370
-namespace ns_dispatchShapeCastQuery_Workshop {
-class Shape
-{
-public:
-    virtual void V0();
-    virtual void V1();
-    virtual void V2();
-    virtual void V3();
-    virtual unsigned int GetType();
-};
-
-struct Key
-{
-    uint16_t a;
-    uint32_t b;
-    uint64_t c;
-};
-
-struct Transform
-{
-    uint64_t a;
-    uint64_t b;
-    uint64_t c;
-    uint32_t d;
-};
-
-struct Info
-{
-    Info(const Key& k, const Transform& t, Shape* s) throw()
-    {
-        key.a = k.a;
-        key.b = k.b;
-        key.c = k.c;
-        transform.a = t.a;
-        transform.b = t.b;
-        transform.c = t.c;
-        transform.d = t.d;
-        shape = s;
-    }
-
-    Key key;
-    Transform transform;
-    Shape* shape;
-};
-
-class Filter
-{
-public:
-    virtual void V0();
-    virtual void V1();
-    virtual void V2();
-    virtual void V3();
-    virtual void V4();
-    virtual bool Check(int mode, bool flag, const Info* a, const Info* b);
-};
-
-struct Body
-{
-    Filter* filter;
-    Key key;
-    uint64_t pad18;
-    Shape* shape;
-};
-
-struct Context
-{
-    int* typeIndex;
-};
-
-typedef bool (*CollideFn)(Context* ctx, Body* a, const Transform* ta,
-    Shape* shapeB, const Key* keyB, const Transform* tb,
-    void* p8, bool p9, void* p10, void* p11);
-
-struct Dispatcher
-{
-    CollideFn fns[1];
-};
-
-void dispatchShapeCastQuery_Workshop(Dispatcher* dispatchTable, Context* ctx, Body* a,
-    const Transform* ta, Shape* shapeB, const Key* keyB,
-    const Transform* tb, void* p8, bool p9, void* p10, void* p11)
-{
-    if (a->filter)
-    {
-        Info infoA(a->key, *ta, a->shape);
-        Info infoB(*keyB, *tb, shapeB);
-        if (!a->filter->Check(2, !p9, &infoA, &infoB))
-            return;
-    }
-    int typeA = ctx->typeIndex[(int)a->shape->GetType()];
-    dispatchTable->fns[ctx->typeIndex[(int)shapeB->GetType()] + typeA * 11](ctx, a, ta, shapeB, keyB, tb, p8, p9, p10, p11);
-}
-}   // namespace ns_dispatchShapeCastQuery_Workshop
-
-// @f4 0x140250520
-namespace ns_hkArrayBase_hknpBodyCinfo_expandOne {
-// One 0x60-byte record of the array below.  src: reasoned (the record's
-// constructor at hknpBodyCinfo_ctor_void initialises these fields).
-struct Element {
-    void* unk00;
-    uint32_t unk08;
-    uint32_t unk0C;
-    uint32_t unk10;
-    uint32_t unk14;
-    uint32_t unk18;
-    uint32_t unk1C;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-};
-
-// A growable block of Element records.  src: reasoned (the growth helper
-// hkArrayUtil_reserveMore reads the same three fields).
-struct ElementArray {
-    Element* data;
-    int32_t size;
-    uint32_t capacityFlags;
-};
-
-void hkArrayUtil_reserveMore(void* allocator, ElementArray* array, uint32_t itemSize);
-void hknpBodyCinfo_ctor_void(Element* element);
-
-// Appends one default-constructed record and returns it.
-Element* hkArrayBase_hknpBodyCinfo_expandOne(ElementArray* array, void* allocator)
-{
-    if (array->size == (int32_t)(array->capacityFlags & 0x3FFFFFFFu))
-        hkArrayUtil_reserveMore(allocator, array, sizeof(Element));
-
-    Element* element = &array->data[array->size];
-    if (element)
-        hknpBodyCinfo_ctor_void(element);
-
-    return &array->data[array->size++];
-}
-}   // namespace ns_hkArrayBase_hknpBodyCinfo_expandOne
-
-// @f4 0x1402506e0
-namespace ns_initializeGetClosestPoints_Workshop {
-// Fills a square table of handler pointers: defaults first, then entries enabled by the type mask.
-struct HandlerTable {
-    void* entry[11][11];
-};
-
-extern char notImplementedClosestPoints_Workshop;
-extern char hknpClosestPointFuncs_convexVsCompressedMesh_Workshop;
-extern char hknpClosestPointFuncs_convexVsExternMesh_Workshop;
-extern char hknpClosestPointFuncs_convexVsStaticCompound_Workshop;
-extern char hknpClosestPointFuncs_convexVsDynamicCompound_Workshop;
-extern char hknpClosestPointFuncs_convexVsHeightField_Workshop;
-extern char hknpClosestPointFuncs_compressedMeshVsCompressedMesh_Workshop;
-extern char hknpClosestPointFuncs_heightFieldVsCompressedMesh_Workshop;
-extern char hknpClosestPointFuncs_heightFieldVsHeightfield_Workshop;
-extern char nopClosestPoints_Workshop;
-extern char hknpClosestPointFuncs_convexVsConvex_Workshop;
-extern char hknpClosestPointFuncs_getClosestPointsFlipped_Workshop_2;
-extern char hknpClosestPointFuncs_getClosestPointsFlipped_Workshop_4;
-extern char hknpClosestPointFuncs_getClosestPointsFlipped_Workshop_6;
-extern char hknpClosestPointFuncs_getClosestPointsFlipped_Workshop_3;
-extern char hknpClosestPointFuncs_getClosestPointsFlipped_Workshop_5;
-extern char hknpClosestPointFuncs_getClosestPointsFlipped_Workshop_8;
-extern char hknpClosestPointFuncs_externMeshVsShape_Workshop;
-extern char hknpClosestPointFuncs_getClosestPointsFlipped_Workshop_7;
-extern char hknpClosestPointFuncs_compoundVsShape_Workshop;
-extern char hknpClosestPointFuncs_getClosestPointsFlipped_Workshop;
-extern char hknpClosestPointFuncs_compoundVsCompound_Workshop;
-extern char unwrapMaskedShapeClosestPointsFunc_0_Workshop;
-extern char unwrapMaskedShapeClosestPointsFunc_1_Workshop;
-extern char unwrapLodShapeClosestPointsFunc_0_Workshop;
-extern char unwrapLodShapeClosestPointsFunc_1_Workshop;
-extern char unwrapScaledConvexShapeClosestPointsFunc_0_Workshop;
-extern char unwrapScaledConvexShapeClosestPointsFunc_1_Workshop;
-extern char unwrapMaskedShapeClosestPointsFunc_2_Workshop;
-extern char unwrapLodShapeClosestPointsFunc_2_Workshop;
-extern char unwrapScaledConvexShapeClosestPointsFunc_2_Workshop;
-
-inline void RegisterEntry(unsigned int mask, HandlerTable* table, int a, int b, void* fn)
-{
-    int bits = (1 << a) | (1 << b);
-    if ((mask & bits) == bits) {
-        table->entry[a][b] = fn;
-    }
-}
-
-void initializeGetClosestPoints_Workshop(unsigned int mask, HandlerTable* table)
-{
-    for (int row = 0; row < 11; ++row) {
-        for (int column = 0; column < 11; ++column) {
-            RegisterEntry(0xFFFFFFFFu, table, row, column, &notImplementedClosestPoints_Workshop);
-        }
-        table->entry[row][0] = &nopClosestPoints_Workshop;
-        table->entry[0][row] = &nopClosestPoints_Workshop;
-    }
-    RegisterEntry(mask, table, 1, 1, &hknpClosestPointFuncs_convexVsConvex_Workshop);
-    RegisterEntry(mask, table, 1, 2, &hknpClosestPointFuncs_convexVsCompressedMesh_Workshop);
-    RegisterEntry(mask, table, 2, 1, &hknpClosestPointFuncs_getClosestPointsFlipped_Workshop_2);
-    RegisterEntry(mask, table, 1, 3, &hknpClosestPointFuncs_convexVsExternMesh_Workshop);
-    RegisterEntry(mask, table, 3, 1, &hknpClosestPointFuncs_getClosestPointsFlipped_Workshop_4);
-    RegisterEntry(mask, table, 1, 4, &hknpClosestPointFuncs_convexVsStaticCompound_Workshop);
-    RegisterEntry(mask, table, 4, 1, &hknpClosestPointFuncs_getClosestPointsFlipped_Workshop_6);
-    RegisterEntry(mask, table, 1, 5, &hknpClosestPointFuncs_convexVsDynamicCompound_Workshop);
-    RegisterEntry(mask, table, 5, 1, &hknpClosestPointFuncs_getClosestPointsFlipped_Workshop_3);
-    RegisterEntry(mask, table, 1, 6, &hknpClosestPointFuncs_convexVsHeightField_Workshop);
-    RegisterEntry(mask, table, 6, 1, &hknpClosestPointFuncs_getClosestPointsFlipped_Workshop_5);
-    RegisterEntry(mask, table, 2, 2, &hknpClosestPointFuncs_compressedMeshVsCompressedMesh_Workshop);
-    RegisterEntry(mask, table, 6, 2, &hknpClosestPointFuncs_heightFieldVsCompressedMesh_Workshop);
-    RegisterEntry(mask, table, 2, 6, &hknpClosestPointFuncs_getClosestPointsFlipped_Workshop_8);
-    RegisterEntry(mask, table, 6, 6, &hknpClosestPointFuncs_heightFieldVsHeightfield_Workshop);
-    RegisterEntry(mask, table, 3, 3, &hknpClosestPointFuncs_externMeshVsShape_Workshop);
-    RegisterEntry(mask, table, 3, 2, &hknpClosestPointFuncs_externMeshVsShape_Workshop);
-    RegisterEntry(mask, table, 2, 3, &hknpClosestPointFuncs_getClosestPointsFlipped_Workshop_7);
-    RegisterEntry(mask, table, 3, 6, &hknpClosestPointFuncs_externMeshVsShape_Workshop);
-    RegisterEntry(mask, table, 6, 3, &hknpClosestPointFuncs_getClosestPointsFlipped_Workshop_7);
-    RegisterEntry(mask, table, 4, 2, &hknpClosestPointFuncs_compoundVsShape_Workshop);
-    RegisterEntry(mask, table, 2, 4, &hknpClosestPointFuncs_getClosestPointsFlipped_Workshop);
-    RegisterEntry(mask, table, 4, 3, &hknpClosestPointFuncs_compoundVsShape_Workshop);
-    RegisterEntry(mask, table, 3, 4, &hknpClosestPointFuncs_getClosestPointsFlipped_Workshop);
-    RegisterEntry(mask, table, 4, 6, &hknpClosestPointFuncs_compoundVsShape_Workshop);
-    RegisterEntry(mask, table, 6, 4, &hknpClosestPointFuncs_getClosestPointsFlipped_Workshop);
-    RegisterEntry(mask, table, 4, 4, &hknpClosestPointFuncs_compoundVsCompound_Workshop);
-    RegisterEntry(mask, table, 4, 5, &hknpClosestPointFuncs_compoundVsCompound_Workshop);
-    RegisterEntry(mask, table, 5, 2, &hknpClosestPointFuncs_compoundVsShape_Workshop);
-    RegisterEntry(mask, table, 2, 5, &hknpClosestPointFuncs_getClosestPointsFlipped_Workshop);
-    RegisterEntry(mask, table, 5, 3, &hknpClosestPointFuncs_compoundVsShape_Workshop);
-    RegisterEntry(mask, table, 3, 5, &hknpClosestPointFuncs_getClosestPointsFlipped_Workshop);
-    RegisterEntry(mask, table, 5, 4, &hknpClosestPointFuncs_compoundVsCompound_Workshop);
-    RegisterEntry(mask, table, 5, 5, &hknpClosestPointFuncs_compoundVsCompound_Workshop);
-    RegisterEntry(mask, table, 5, 6, &hknpClosestPointFuncs_compoundVsShape_Workshop);
-    RegisterEntry(mask, table, 6, 5, &hknpClosestPointFuncs_getClosestPointsFlipped_Workshop);
-    for (int index = 0; index < 11; ++index) {
-        RegisterEntry(mask, table, 8, index, &unwrapMaskedShapeClosestPointsFunc_0_Workshop);
-        RegisterEntry(mask, table, index, 8, &unwrapMaskedShapeClosestPointsFunc_1_Workshop);
-        RegisterEntry(mask, table, 7, index, &unwrapLodShapeClosestPointsFunc_0_Workshop);
-        RegisterEntry(mask, table, index, 7, &unwrapLodShapeClosestPointsFunc_1_Workshop);
-        RegisterEntry(mask, table, 9, index, &unwrapScaledConvexShapeClosestPointsFunc_0_Workshop);
-        RegisterEntry(mask, table, index, 9, &unwrapScaledConvexShapeClosestPointsFunc_1_Workshop);
-    }
-    RegisterEntry(mask, table, 8, 8, &unwrapMaskedShapeClosestPointsFunc_2_Workshop);
-    RegisterEntry(mask, table, 7, 7, &unwrapLodShapeClosestPointsFunc_2_Workshop);
-    RegisterEntry(mask, table, 9, 9, &unwrapScaledConvexShapeClosestPointsFunc_2_Workshop);
-}
-}   // namespace ns_initializeGetClosestPoints_Workshop
-
-// @f4 0x140250ab0
-namespace ns_initializeShapeCast_Workshop {
-extern "C" {
-void notImplementedShapeCast_Workshop();
-void nopShapeCast_Workshop();
-void hknpCastShapeFuncs_castShapeConvex_Workshop();
-void hknpCastShapeFuncs_shapeCastFlipped_Workshop_4();
-void hknpCastShapeFuncs_castShapeFunc_hknpHeightFieldShape_Workshop();
-void hknpCastShapeFuncs_shapeCastFlipped_Workshop();
-void hknpCastShapeFuncs_castShapeFunc_hknpCompressedMeshShape_Workshop();
-void hknpCastShapeFuncs_shapeCastFlipped_Workshop_3();
-void hknpCastShapeFuncs_castShapeFunc_hknpExternMeshShape_Workshop();
-void hknpCastShapeFuncs_shapeCastFlipped_Workshop_5();
-void hknpCastShapeFuncs_castShapeFunc_hknpStaticCompoundShape_Workshop();
-void hknpCastShapeFuncs_shapeCastFlipped_Workshop_2();
-void hknpCastShapeFuncs_castShapeFunc_hknpDynamicCompoundShape_Workshop();
-void unwrapMaskedShapeShapeCastFunc_0_Workshop();
-void unwrapMaskedShapeShapeCastFunc_1_Workshop();
-void unwrapLodShapeShapeCastFunc_0_Workshop();
-void unwrapLodShapeShapeCastFunc_1_Workshop();
-void unwrapScaledConvexShapeShapeCastFunc_0_Workshop();
-void unwrapScaledConvexShapeShapeCastFunc_1_Workshop();
-void unwrapMaskedShapeShapeCastFunc_2_Workshop();
-void unwrapLodShapeShapeCastFunc_2_Workshop();
-void unwrapScaledConvexShapeShapeCastFunc_2_Workshop();
-}
-
-typedef void (*DispatchFn)();
-
-struct DispatchTable {
-    DispatchFn entries[11][11];
-
-    inline void set(int mask, int a, int b, DispatchFn fn) {
-        int req = (1 << a) | (1 << b);
-        if ((mask & req) == req) {
-            entries[a][b] = fn;
-        }
-    }
-
-    inline void setSymmetric(int mask, int a, int b, DispatchFn fnAB, DispatchFn fnBA) {
-        set(mask, a, b, fnAB);
-        set(mask, b, a, fnBA);
-    }
-};
-
-static __forceinline void SetCastBlock(int shapeMask, DispatchTable& table, int col, DispatchFn fnPair1, DispatchFn fnCol) {
-    int bit = 1 << col;
-    if (shapeMask & bit) {
-        for (int i = 0; i < 10; ++i) {
-            if (i == 1) {
-                table.set(shapeMask, col, 1, fnPair1);
+            bool scrappable = rpFilterKeyword ? precipe->FilterKeywordA.HasKeyword(rpFilterKeyword) : false;
+            if (pCreatedItem->cFormType == kFormType_BGSListForm)
+            {
+                lambda_2d05d3c4a723e7b941bfcf93fc91bcfe kFunctor = { scrappable, precipe };
+                BGSListForm* pList = static_cast<BGSListForm*>(pCreatedItem);
+                for (TESForm* pForm : pList->arrayOfForms)
+                {
+                    if (kFunctor.Workshop_lambda_2d05d3c4_operator_call(pForm) == BSContainer::kStop)
+                        break;
+                }
             }
-            table.set(shapeMask, i, col, fnCol);
+            else if (scrappable)
+            {
+                unsigned int uiRecipeID = precipe->iFormID;
+                unsigned int uiFormID = pCreatedItem->iFormID;
+                Workshop_ScrappableItemsMap_at_8.Insert(uiFormID, uiRecipeID);
+            }
+            else if (!TESContainer::ContainerCanHoldForm(pCreatedItem))
+            {
+                unsigned int uiRecipeID = precipe->iFormID;
+                unsigned int uiFormID = pCreatedItem->iFormID;
+                Workshop_BuildableItemsMap_at_8.Insert(uiFormID, uiRecipeID);
+            }
+        }
+    }
+    return BSContainer::kContinue;
+}
+}   // namespace ns_Workshop_lambda_9f4fa36a_operator_call
+
+// @f4 0x140212a90
+namespace ns_Workshop_lambda_2d05d3c4_operator_call {
+struct Object;
+struct Object2;
+struct Object3;
+struct Object4;
+struct Object5;
+
+struct Object
+{
+    Object2* m0; // +0x0
+    Object4* m8; // +0x8
+};
+
+struct Object2
+{
+    unsigned char m0; // +0x0
+};
+
+struct Object3
+{
+    uint8_t pad0[0x14];
+    int m14; // +0x14
+};
+
+struct Object4
+{
+    Object5* m0; // +0x0
+};
+
+struct Object5
+{
+    uint8_t pad0[0x14];
+    int m14; // +0x14
+};
+
+extern unsigned char Workshop_ScrappableItemsMap_at_8[];
+extern unsigned char Workshop_BuildableItemsMap_at_8[];
+extern void* Workshop_ScrappableItemsMap_pTable;
+extern void* Workshop_BuildableItemsMap_pTable;
+unsigned char BSTScatterTableKernel_SetAt_BGSAnimationSubGraphDataSingleton(void*, void*, int, void*, void*, void*);
+void BSTScatterTableBase_Rehash_BGSAnimationSubGraphDataSingleton(void*);
+unsigned char TESContainer_ContainerCanHoldForm(Object3*);
+void BSCRC32_GenerateCRC_2(void*, int, int);
+
+int Workshop_lambda_2d05d3c4_operator_call(Object* apArg1, Object3* apArg2)
+{
+    int tmp;
+    int tmp2;
+    int tmp3;
+    char tmp4;
+    unsigned __int64 value10 = (unsigned __int64)apArg2;
+    if (apArg2 != 0)
+    {
+        if (apArg1->m0->m0 != 0)
+        {
+            Object5* value2 = apArg1->m8->m0;
+            tmp = apArg2->m14;
+            int value3 = apArg2->m14;
+            tmp3 = value2->m14;
+            BSCRC32_GenerateCRC_2(&tmp2, value3, 0);
+            int value4 = tmp2;
+            if ((BSTScatterTableKernel_SetAt_BGSAnimationSubGraphDataSingleton(Workshop_ScrappableItemsMap_at_8, Workshop_ScrappableItemsMap_pTable, tmp2, &tmp, &tmp3, &tmp4)) != 0)
+            {
+                return 1;
+            }
+            do
+            {
+                BSTScatterTableBase_Rehash_BGSAnimationSubGraphDataSingleton(Workshop_ScrappableItemsMap_at_8);
+            } while ((BSTScatterTableKernel_SetAt_BGSAnimationSubGraphDataSingleton(Workshop_ScrappableItemsMap_at_8, Workshop_ScrappableItemsMap_pTable, value4, &tmp, &tmp3, &tmp4)) == 0);
+            return 1;
+        }
+        unsigned __int64 value9 = (unsigned __int64)apArg2;
+        if (TESContainer_ContainerCanHoldForm(apArg2) == 0)
+        {
+            Object5* value6 = apArg1->m8->m0;
+            tmp = apArg2->m14;
+            int value7 = apArg2->m14;
+            tmp3 = value6->m14;
+            BSCRC32_GenerateCRC_2(&tmp2, value7, 0);
+            int value8 = tmp2;
+            if ((BSTScatterTableKernel_SetAt_BGSAnimationSubGraphDataSingleton(Workshop_BuildableItemsMap_at_8, Workshop_BuildableItemsMap_pTable, tmp2, &tmp, &tmp3, &tmp4)) == 0)
+            {
+                do
+                {
+                    BSTScatterTableBase_Rehash_BGSAnimationSubGraphDataSingleton(Workshop_BuildableItemsMap_at_8);
+                } while ((BSTScatterTableKernel_SetAt_BGSAnimationSubGraphDataSingleton(Workshop_BuildableItemsMap_at_8, Workshop_BuildableItemsMap_pTable, value8, &tmp, &tmp3, &tmp4)) == 0);
+            }
+            value9 = value8;
+        }
+        value10 = value9;
+    }
+    return 1;
+}
+}   // namespace ns_Workshop_lambda_2d05d3c4_operator_call
+
+// @f4 0x140212c30
+namespace ns_Workshop_ClearItemRecipeMaps {
+struct BSTScatterTableDefaultKVStorage;
+template <class Key> struct BSTScatterTableDefaultHashPolicy;
+template <class Key, class Value, class Storage> struct BSTScatterTableEntry;
+template <class Entry> struct BSTScatterTableHeapAllocator;
+template <class Key, class Value, class Storage, class Hash, class Allocator, unsigned int Minimum>
+struct BSTScatterTableTraits {
+    typedef Key KeyType;
+    typedef Value ValueType;
+};
+
+template <class Traits> class BSTScatterTableKernel {
+public:
+    static void NoOpFunctor(const typename Traits::KeyType& key, const typename Traits::ValueType& value);
+};
+
+struct RecipeMapEntry {
+    unsigned int itemID;
+    unsigned int recipeID;
+    RecipeMapEntry* next;
+};
+
+typedef BSTScatterTableKernel<BSTScatterTableTraits<
+    unsigned int, unsigned int, BSTScatterTableDefaultKVStorage,
+    BSTScatterTableDefaultHashPolicy<unsigned int>,
+    BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, BSTScatterTableDefaultKVStorage>>,
+    8>> RecipeMapKernel;
+
+struct RecipeMap {
+    unsigned char allocatorState[12];
+    unsigned int capacity;
+    unsigned int freeCount;
+    unsigned int nextFree;
+    const RecipeMapEntry* endOfChain;
+    unsigned char allocatorPadding[8];
+    RecipeMapEntry* entries;
+
+    void ResetFreeEntries() {
+        freeCount = capacity;
+        nextFree = capacity;
+    }
+};
+
+extern "C" RecipeMap Workshop_ScrappableItemsMap;
+extern "C" RecipeMap Workshop_BuildableItemsMap;
+
+namespace Workshop {
+// src: PC_PDB_2019 0x140212c30
+void ClearItemRecipeMaps() {
+    RecipeMapEntry* entry = Workshop_ScrappableItemsMap.entries;
+    if (entry) {
+        for (unsigned int remaining = Workshop_ScrappableItemsMap.capacity; remaining; ++entry) {
+            --remaining;
+            if (entry->next) {
+                RecipeMapKernel::NoOpFunctor(entry->itemID, entry->recipeID);
+                entry->next = nullptr;
+            }
+        }
+    } else {
+        Workshop_ScrappableItemsMap.capacity = 0;
+    }
+    Workshop_ScrappableItemsMap.ResetFreeEntries();
+
+    entry = Workshop_BuildableItemsMap.entries;
+    if (entry) {
+        for (unsigned int remaining = Workshop_BuildableItemsMap.capacity; remaining; ++entry) {
+            --remaining;
+            if (entry->next) {
+                RecipeMapKernel::NoOpFunctor(entry->itemID, entry->recipeID);
+                entry->next = nullptr;
+            }
+        }
+    } else {
+        Workshop_BuildableItemsMap.capacity = 0;
+    }
+    Workshop_BuildableItemsMap.ResetFreeEntries();
+}
+}
+}   // namespace ns_Workshop_ClearItemRecipeMaps
+
+// @f4 0x140212d50
+namespace ns_Workshop_lambda_1ffa9604_operator_call {
+struct Context;
+
+extern Context* Workshop_WorkshopKeyword_pForm;
+
+struct Filter
+{
+    virtual void unk00();
+    virtual bool Accepts(Context* context, void* unk) throw(); // slot 1
+};
+
+struct Item
+{
+    uint8_t          unk00[0x50];
+    Filter filter; // 0x50
+};
+
+struct List;
+
+Item** BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_Workshop(List* list) throw(); // reserves a slot
+
+struct Collector
+{
+    uint32_t Workshop_lambda_1ffa9604_operator_call(Item* item);
+
+    List* list; // 0x00
+};
+
+// Adds the item to the list when its filter accepts the current context; always returns 1.
+uint32_t Collector::Workshop_lambda_1ffa9604_operator_call(Item* item)
+{
+    if (Workshop_WorkshopKeyword_pForm && item->filter.Accepts(Workshop_WorkshopKeyword_pForm, NULL))
+    {
+        Item** slot = BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_Workshop(list);
+        if (slot)
+        {
+            *slot = item;
+        }
+    }
+    return 1;
+}
+}   // namespace ns_Workshop_lambda_1ffa9604_operator_call
+
+// @f4 0x140212dc0
+namespace ns_Workshop_lambda_d67039b4_operator_call {
+void TESObjectCELL_ForEachReference_lambda_1ffa9604(void*, void*);
+
+int Workshop_lambda_d67039b4_operator_call(void* apArg1, void* apArg2)
+{
+    TESObjectCELL_ForEachReference_lambda_1ffa9604(apArg2, *(void**)apArg1);
+    return 1;
+}
+}   // namespace ns_Workshop_lambda_d67039b4_operator_call
+
+// @f4 0x140212e10
+namespace ns_Workshop_lambda_3f2169cc_operator_call {
+struct Form;
+
+struct Point3
+{
+    float x;
+    float y;
+    float z;
+};
+
+// Four floats on a 16-byte boundary, the last one unused.
+union AlignedPoint
+{
+    __m128 quad;
+    struct
+    {
+        float x;
+        float y;
+        float z;
+        float w;
+    } lanes;
+};
+
+// The interface the reference carries at +0x50.
+struct KeywordHolder
+{
+    virtual ~KeywordHolder();
+    virtual bool HasKeyword(Form* keyword, unsigned int data);
+};
+
+struct Reference
+{
+    void* unk00;
+    void* unk08;
+    void* unk10;
+    void* unk18;
+    void* unk20;
+    void* unk28;
+    void* unk30;
+    void* unk38;
+    void* unk40;
+    void* unk48;
+    KeywordHolder keywords;
+    void* unk58;
+    void* unk60;
+    void* unk68;
+    void* unk70;
+    void* unk78;
+    void* unk80;
+    void* unk88;
+    void* unk90;
+    void* unk98;
+    void* unkA0;
+    void* unkA8;
+    void* unkB0;
+    void* unkB8;
+    void* unkC0;
+    void* unkC8;
+    __m128 position;
+};
+
+extern Form* Workshop_WorkshopKeyword_pForm;
+
+bool Workshop_IsReferenceWithinBuildableArea(Reference* reference, void* filter);
+
+// The state a search for the closest matching reference keeps between calls.
+struct ClosestReferenceSearch
+{
+    const Point3* origin;
+    float* closestDistanceSquared;
+    void* filter;
+    Reference** closest;
+
+    int Workshop_lambda_3f2169cc_operator_call(Reference* reference);
+};
+
+// Keeps the reference if it carries the keyword, is closer than the closest so far and passes the filter.
+int ClosestReferenceSearch::Workshop_lambda_3f2169cc_operator_call(Reference* reference)
+{
+    Form* keyword = Workshop_WorkshopKeyword_pForm;
+    if (keyword && reference->keywords.HasKeyword(keyword, 0))
+    {
+        AlignedPoint point;
+        point.lanes.x = origin->x;
+        point.lanes.y = origin->y;
+        point.lanes.z = origin->z;
+        __m128 offset = _mm_sub_ps(reference->position, point.quad);
+        offset = _mm_mul_ps(offset, offset);
+        __m128 rest = _mm_shuffle_ps(offset, offset, 0x99);
+        offset = _mm_add_ss(offset, rest);
+        rest = _mm_shuffle_ps(rest, rest, 0x55);
+        offset = _mm_add_ss(offset, rest);
+        float distanceSquared = _mm_cvtss_f32(offset);
+        if (!(distanceSquared >= *closestDistanceSquared) && Workshop_IsReferenceWithinBuildableArea(reference, filter))
+        {
+            *closestDistanceSquared = distanceSquared;
+            *closest = reference;
+        }
+    }
+    return 1;
+}
+}   // namespace ns_Workshop_lambda_3f2169cc_operator_call
+
+// @f4 0x140212f10
+namespace ns_Workshop_lambda_1b331e43_operator_call {
+struct PackageForm {
+    void* GetLinked() const { return (flags & 1) ? 0 : linked; }
+
+    uint8_t unk00[0x40];
+    uint8_t flags;
+    uint8_t unk41[0x87];
+    void* linked;
+};
+
+void TESObjectCELL_ForEachReference_lambda_3f2169cc(PackageForm* form, void* data);
+
+struct MatchContext {
+    PackageForm** target;
+    void* data;
+};
+
+// Visitor: handles form when it links to the same thing as the target; always continues.
+uint32_t Workshop_lambda_1b331e43_operator_call(MatchContext* context, PackageForm* form) {
+    if (form->GetLinked() == (*context->target)->GetLinked()) {
+        TESObjectCELL_ForEachReference_lambda_3f2169cc(form, context->data);
+    }
+    return 1;
+}
+}   // namespace ns_Workshop_lambda_1b331e43_operator_call
+
+// @f4 0x140212f80
+namespace ns_Workshop_lambda_36dd993d_operator_call {
+struct Arg;
+struct Target;
+void Workshop_AggregateItemAndCount_TESBoundObject(Target* target);
+
+struct Holder {
+    Target* target;
+};
+
+// Handles the target when the flag is set; always continues.
+int Workshop_lambda_36dd993d_operator_call(Holder* holder, Arg* arg, int flag)
+{
+    if (flag)
+        Workshop_AggregateItemAndCount_TESBoundObject(holder->target);
+    return 1;
+}
+}   // namespace ns_Workshop_lambda_36dd993d_operator_call
+
+// @f4 0x140212fb0
+namespace ns_Workshop_FindAndRemoveHolotapeFromTerminal {
+extern "C" {
+void BSReadWriteLock_LockForRead(void*);
+void BSReadWriteLock_UnlockRead(void*);
+void* TESObjectREFR_HasContainer(void*);
+void* BGSInventoryItem_GetScratchItem();
+void TESContainer_ForEachContainerObject_lambda_36a0db9a(void*, void*);
+void TESObjectREFR_AddInventoryItem(void*, void*, void*, uint32_t, void*, void*, void*);
+extern void* pPlayer_2;
+}
+
+struct ReadLockGuard {
+    void* lock;
+    ReadLockGuard(void* l) : lock(l) { BSReadWriteLock_LockForRead(lock); }
+    ~ReadLockGuard() { if (lock) BSReadWriteLock_UnlockRead(lock); }
+};
+
+struct FormBase {
+    uint8_t pad0[0x1a];
+    uint8_t formType;
+};
+
+struct InvItem {
+    FormBase* object;
+    void* stack;
+};
+
+struct InvArray {
+    InvItem* data;
+    uint32_t cap;
+    uint32_t pad;
+    uint32_t size;
+
+    bool empty() const { return size == 0; }
+    InvItem* begin() const { return empty() ? 0 : data; }
+    InvItem* end() const { return empty() ? 0 : data + size; }
+};
+
+struct InvList {
+    uint8_t pad0[0x58];
+    InvArray items;
+    uint8_t pad70[0x8];
+    uint64_t rwLock;
+};
+
+struct RefrObj {
+    uint8_t pad0[0xe0];
+    FormBase* baseObj;
+    uint8_t padE8[0x10];
+    InvList* invList;
+};
+
+struct ContainerClosure {
+    void* scratch;
+    FormBase*** foundPtr;
+};
+
+struct SmartPtrArg {
+    void* ptr;
+    SmartPtrArg() : ptr(0) {}
+    SmartPtrArg(const SmartPtrArg& o) : ptr(o.ptr) {}
+};
+
+extern "C" void Workshop_FindAndRemoveHolotapeFromTerminal(RefrObj* self) {
+    if (self->baseObj->formType != 0x37) {
+        return;
+    }
+
+    FormBase* found = 0;
+    {
+        FormBase** foundPtr = &found;
+        InvList* inv = self->invList;
+        if (inv) {
+            ReadLockGuard guard(&inv->rwLock);
+            InvItem* it = inv->items.begin();
+            InvItem* end = inv->items.end();
+            if (it != end) {
+                FormBase* obj = it->object;
+                if (obj && obj->formType == 0x32) {
+                    *foundPtr = obj;
+                }
+            }
+        } else {
+            void* cont = TESObjectREFR_HasContainer(self);
+            if (cont) {
+                void* scratch = BGSInventoryItem_GetScratchItem();
+                ContainerClosure closure;
+                closure.scratch = scratch;
+                closure.foundPtr = &foundPtr;
+                TESContainer_ForEachContainerObject_lambda_36a0db9a(cont, &closure);
+            }
+        }
+    }
+
+    if (found) {
+        SmartPtrArg extra;
+        TESObjectREFR_AddInventoryItem(pPlayer_2, found, &extra, 1, 0, 0, 0);
+    }
+}
+}   // namespace ns_Workshop_FindAndRemoveHolotapeFromTerminal
+
+// @f4 0x1402190a0
+namespace ns_Workshop_lambda_e8f54d4d_operator_call {
+struct Target;
+void Workshop_HandleUnsupportedItem(Target* target);
+
+// Visits the target held by an iterator slot; tells the caller to continue.
+int Workshop_lambda_e8f54d4d_operator_call(Target** slot)
+{
+    Workshop_HandleUnsupportedItem(*slot);
+    return 1;
+}
+}   // namespace ns_Workshop_lambda_e8f54d4d_operator_call
+
+// @f4 0x1402190d0
+namespace ns_Workshop_lambda_d513ff40_operator_call {
+extern "C" void bhkNPCollisionObject_GetAabb(void* self, void* out);
+
+struct Bounds {
+    __m128 min;
+    __m128 max;
+};
+
+extern "C" int32_t Workshop_lambda_d513ff40_operator_call(void** self, void* arg)
+{
+    Bounds bounds;
+    bhkNPCollisionObject_GetAabb(arg, &bounds);
+    Bounds* target = reinterpret_cast<Bounds*>(*self);
+    target->min = _mm_min_ps(target->min, bounds.min);
+    target->max = _mm_max_ps(target->max, bounds.max);
+    return 0;
+}
+}   // namespace ns_Workshop_lambda_d513ff40_operator_call
+
+// @f4 0x140219a50
+namespace ns_Workshop_lambda_292d6e88_operator_call {
+uint64_t ExtraDataList_IsPowerLink(uint64_t, uint32_t);
+uint64_t ExtraDataList_AddPowerLink(uint64_t, uint64_t, uint32_t);
+class DispatchInterface_56 {
+public:
+    virtual void ReservedSlot0() = 0;
+    virtual void ReservedSlot1() = 0;
+    virtual void ReservedSlot2() = 0;
+    virtual void ReservedSlot3() = 0;
+    virtual void ReservedSlot4() = 0;
+    virtual void ReservedSlot5() = 0;
+    virtual void ReservedSlot6() = 0;
+    virtual void ReservedSlot7() = 0;
+    virtual void ReservedSlot8() = 0;
+    virtual void ReservedSlot9() = 0;
+    virtual void ReservedSlot10() = 0;
+    virtual void ReservedSlot11() = 0;
+    virtual void ReservedSlot12() = 0;
+    virtual uint64_t Invoke(uint32_t) = 0;
+};
+
+void Workshop_lambda_292d6e88_operator_call(uint64_t arg1, uint64_t arg2)
+{
+    if (!(arg2 == 0)) {
+        const uint64_t value131 = *reinterpret_cast<const uint64_t*>(arg1);
+        const uint32_t value161 = *reinterpret_cast<const uint32_t*>(value131 + 0x14);
+        const uint32_t value191 = *reinterpret_cast<const uint32_t*>(arg2 + 0x14);
+        if (!(value191 != value161)) {
+            const uint64_t value241 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+            const uint64_t value281 = *reinterpret_cast<const uint64_t*>(value131 + 0x100);
+            const uint64_t value351 = *reinterpret_cast<const uint64_t*>(value241);
+            const uint32_t value381 = *reinterpret_cast<const uint32_t*>(value351 + 0x14);
+            const uint64_t callResult411 = ExtraDataList_IsPowerLink(value281, value381);
+            if (!(static_cast<uint8_t>(callResult411) != 0)) {
+                const uint64_t value501 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+                const uint64_t value541 = *reinterpret_cast<const uint64_t*>(arg1);
+                const uint64_t value601 = *reinterpret_cast<const uint64_t*>(value501);
+                const uint64_t value631 = *reinterpret_cast<const uint64_t*>(value541 + 0x100);
+                ExtraDataList_AddPowerLink(value631, value601, 0);
+                const uint64_t value751 = *reinterpret_cast<const uint64_t*>(arg1);
+                const uint64_t value831 = *reinterpret_cast<const uint64_t*>(value751);
+                reinterpret_cast<DispatchInterface_56*>(value751)->Invoke(0x200);
+            }
         }
     }
 }
+}   // namespace ns_Workshop_lambda_292d6e88_operator_call
 
-// Initializes the 11x11 Havok shape-cast dispatch table from the enabled shape type bitmask.
-// src: reasoned name
-void InitializeCastShapeFunctions(int shapeMask, DispatchTable& table) {
-    for (int i = 0; i < 11; ++i) {
-        for (int j = 0; j < 11; ++j) {
-            table.set(-1, i, j, notImplementedShapeCast_Workshop);
-        }
-        table.set(-1, i, 0, nopShapeCast_Workshop);
-        table.set(-1, 0, i, nopShapeCast_Workshop);
-    }
-    table.set(shapeMask, 1, 1, hknpCastShapeFuncs_castShapeConvex_Workshop);
-
-    SetCastBlock(shapeMask, table, 6, hknpCastShapeFuncs_shapeCastFlipped_Workshop_4, hknpCastShapeFuncs_castShapeFunc_hknpHeightFieldShape_Workshop);
-    SetCastBlock(shapeMask, table, 2, hknpCastShapeFuncs_shapeCastFlipped_Workshop, hknpCastShapeFuncs_castShapeFunc_hknpCompressedMeshShape_Workshop);
-    SetCastBlock(shapeMask, table, 3, hknpCastShapeFuncs_shapeCastFlipped_Workshop_3, hknpCastShapeFuncs_castShapeFunc_hknpExternMeshShape_Workshop);
-    SetCastBlock(shapeMask, table, 4, hknpCastShapeFuncs_shapeCastFlipped_Workshop_5, hknpCastShapeFuncs_castShapeFunc_hknpStaticCompoundShape_Workshop);
-    SetCastBlock(shapeMask, table, 5, hknpCastShapeFuncs_shapeCastFlipped_Workshop_2, hknpCastShapeFuncs_castShapeFunc_hknpDynamicCompoundShape_Workshop);
-
-    for (int i = 0; i < 11; ++i) {
-        table.setSymmetric(shapeMask, 8, i, unwrapMaskedShapeShapeCastFunc_0_Workshop, unwrapMaskedShapeShapeCastFunc_1_Workshop);
-        table.setSymmetric(shapeMask, 7, i, unwrapLodShapeShapeCastFunc_0_Workshop, unwrapLodShapeShapeCastFunc_1_Workshop);
-        table.setSymmetric(shapeMask, 9, i, unwrapScaledConvexShapeShapeCastFunc_0_Workshop, unwrapScaledConvexShapeShapeCastFunc_1_Workshop);
-    }
-    table.set(shapeMask, 8, 8, unwrapMaskedShapeShapeCastFunc_2_Workshop);
-    table.set(shapeMask, 7, 7, unwrapLodShapeShapeCastFunc_2_Workshop);
-    table.set(shapeMask, 9, 9, unwrapScaledConvexShapeShapeCastFunc_2_Workshop);
-}
-}   // namespace ns_initializeShapeCast_Workshop
-
-// @f4 0x140250dd0
-namespace ns_initializeUnwrapClosestPointsFunctions_Workshop {
-class hknpCollisionQueryContext;
-struct hknpClosestPointsQuery;
-struct hknpShapeQueryInfo;
-class hknpShape;
-struct hknpQueryFilterData;
-class hkTransformf;
-class hknpCollisionQueryCollector;
-
-class hknpCollisionQueryDispatcherBase
+// @f4 0x140219ae0
+namespace ns_Workshop_lambda_f78f5459_operator_call {
+struct Holder
 {
-public:
-    enum
-    {
-        kShapeTypeCount = 11  // reasoned name: row length of the table
-    };
-
-    template <class FUNC>
-    struct DispatchTable
-    {
-        FUNC aFunctions[kShapeTypeCount][kShapeTypeCount];  // reasoned name; [shape type A][shape type B]
-    };
+    void* first;
+    float* second;
 };
 
-typedef void (*ClosestPointsHandler)(hknpCollisionQueryContext*, const hknpClosestPointsQuery&, const hknpShapeQueryInfo&,
-                              const hknpShape*, const hknpQueryFilterData&, const hknpShapeQueryInfo&,
-                              const hkTransformf&, bool, hknpCollisionQueryCollector*);
+void Workshop_PrepareToMoveStackedItem(void* object, void* source, float value);
 
-void unwrapMaskedShapeClosestPointsFunc_0_Workshop(hknpCollisionQueryContext*, const hknpClosestPointsQuery&, const hknpShapeQueryInfo&, const hknpShape*,
-                   const hknpQueryFilterData&, const hknpShapeQueryInfo&, const hkTransformf&, bool,
-                   hknpCollisionQueryCollector*);
-void unwrapMaskedShapeClosestPointsFunc_1_Workshop(hknpCollisionQueryContext*, const hknpClosestPointsQuery&, const hknpShapeQueryInfo&, const hknpShape*,
-                   const hknpQueryFilterData&, const hknpShapeQueryInfo&, const hkTransformf&, bool,
-                   hknpCollisionQueryCollector*);
-void unwrapLodShapeClosestPointsFunc_0_Workshop(hknpCollisionQueryContext*, const hknpClosestPointsQuery&, const hknpShapeQueryInfo&, const hknpShape*,
-                   const hknpQueryFilterData&, const hknpShapeQueryInfo&, const hkTransformf&, bool,
-                   hknpCollisionQueryCollector*);
-void unwrapLodShapeClosestPointsFunc_1_Workshop(hknpCollisionQueryContext*, const hknpClosestPointsQuery&, const hknpShapeQueryInfo&, const hknpShape*,
-                   const hknpQueryFilterData&, const hknpShapeQueryInfo&, const hkTransformf&, bool,
-                   hknpCollisionQueryCollector*);
-void unwrapScaledConvexShapeClosestPointsFunc_0_Workshop(hknpCollisionQueryContext*, const hknpClosestPointsQuery&, const hknpShapeQueryInfo&, const hknpShape*,
-                   const hknpQueryFilterData&, const hknpShapeQueryInfo&, const hkTransformf&, bool,
-                   hknpCollisionQueryCollector*);
-void unwrapScaledConvexShapeClosestPointsFunc_1_Workshop(hknpCollisionQueryContext*, const hknpClosestPointsQuery&, const hknpShapeQueryInfo&, const hknpShape*,
-                   const hknpQueryFilterData&, const hknpShapeQueryInfo&, const hkTransformf&, bool,
-                   hknpCollisionQueryCollector*);
-void unwrapMaskedShapeClosestPointsFunc_2_Workshop(hknpCollisionQueryContext*, const hknpClosestPointsQuery&, const hknpShapeQueryInfo&, const hknpShape*,
-                   const hknpQueryFilterData&, const hknpShapeQueryInfo&, const hkTransformf&, bool,
-                   hknpCollisionQueryCollector*);
-void unwrapLodShapeClosestPointsFunc_2_Workshop(hknpCollisionQueryContext*, const hknpClosestPointsQuery&, const hknpShapeQueryInfo&, const hknpShape*,
-                   const hknpQueryFilterData&, const hknpShapeQueryInfo&, const hkTransformf&, bool,
-                   hknpCollisionQueryCollector*);
-void unwrapScaledConvexShapeClosestPointsFunc_2_Workshop(hknpCollisionQueryContext*, const hknpClosestPointsQuery&, const hknpShapeQueryInfo&, const hknpShape*,
-                   const hknpQueryFilterData&, const hknpShapeQueryInfo&, const hkTransformf&, bool,
-                   hknpCollisionQueryCollector*);
-
-namespace
+int Workshop_lambda_f78f5459_operator_call(Holder* object, void* source)
 {
-// Sets one table entry when both shape types are in shapeMask (reasoned helper name).
-inline void SetPairFunction(hknpCollisionQueryDispatcherBase::DispatchTable<ClosestPointsHandler>& dispatchTable,
-                         unsigned int shapeMask, int typeA, int typeB, ClosestPointsHandler func)
-{
-    unsigned int pairMask = (1 << typeA) | (1 << typeB);
-    if ((shapeMask & pairMask) == pairMask)
-        dispatchTable.aFunctions[typeA][typeB] = func;
+    float* value = object->second;
+    Workshop_PrepareToMoveStackedItem(source, object->first, *value);
+    return 1;
 }
+}   // namespace ns_Workshop_lambda_f78f5459_operator_call
 
-// Fills the shape cast dispatch table for the shape types 7, 8 and 9 (paired with every type) when both
-// types of a pair are in shapeMask.
-// src: PC_PDB_2019 0x140250dd0
-void _initializeUnwrapClosestPointsHandlertions(
-    unsigned int shapeMask, hknpCollisionQueryDispatcherBase::DispatchTable<ClosestPointsHandler>& dispatchTable)
+// @f4 0x140219b10
+namespace ns_Workshop_lambda_df449300_operator_call {
+// An axis-aligned box.
+struct Box
 {
-    for (int i = 0; i < hknpCollisionQueryDispatcherBase::kShapeTypeCount; ++i)
-    {
-        SetPairFunction(dispatchTable, shapeMask, 8, i, unwrapMaskedShapeClosestPointsFunc_0_Workshop);
-        SetPairFunction(dispatchTable, shapeMask, i, 8, unwrapMaskedShapeClosestPointsFunc_1_Workshop);
-        SetPairFunction(dispatchTable, shapeMask, 7, i, unwrapLodShapeClosestPointsFunc_0_Workshop);
-        SetPairFunction(dispatchTable, shapeMask, i, 7, unwrapLodShapeClosestPointsFunc_1_Workshop);
-        SetPairFunction(dispatchTable, shapeMask, 9, i, unwrapScaledConvexShapeClosestPointsFunc_0_Workshop);
-        SetPairFunction(dispatchTable, shapeMask, i, 9, unwrapScaledConvexShapeClosestPointsFunc_1_Workshop);
-    }
-
-    SetPairFunction(dispatchTable, shapeMask, 8, 8, unwrapMaskedShapeClosestPointsFunc_2_Workshop);
-    SetPairFunction(dispatchTable, shapeMask, 7, 7, unwrapLodShapeClosestPointsFunc_2_Workshop);
-    SetPairFunction(dispatchTable, shapeMask, 9, 9, unwrapScaledConvexShapeClosestPointsFunc_2_Workshop);
-}
-}
-}   // namespace ns_initializeUnwrapClosestPointsFunctions_Workshop
-
-// @f4 0x140250f00
-namespace ns_initializeUnwrapShapeCastFunctions_Workshop {
-class hknpCollisionQueryContext;
-struct hknpShapeCastQuery;
-struct hknpShapeQueryInfo;
-class hknpShape;
-struct hknpQueryFilterData;
-class hkTransformf;
-class hknpCollisionQueryCollector;
-
-class hknpCollisionQueryDispatcherBase
-{
-public:
-    enum
-    {
-        kShapeTypeCount = 11  // reasoned name: row length of the table
-    };
-
-    template <class FUNC>
-    struct DispatchTable
-    {
-        FUNC aFunctions[kShapeTypeCount][kShapeTypeCount];  // reasoned name; [shape type A][shape type B]
-    };
+    __m128 min;
+    __m128 max;
 };
 
-typedef void (*ShapeCastFunc)(hknpCollisionQueryContext*, const hknpShapeCastQuery&, const hknpShapeQueryInfo&,
-                              const hknpShape*, const hknpQueryFilterData&, const hknpShapeQueryInfo&,
-                              const hkTransformf&, bool, hknpCollisionQueryCollector*, hknpCollisionQueryCollector*);
+extern Box Workshop_EditItemAABB; // the accumulated bounds
 
-void unwrapMaskedShapeShapeCastFunc_0_Workshop(hknpCollisionQueryContext*, const hknpShapeCastQuery&, const hknpShapeQueryInfo&, const hknpShape*,
-                   const hknpQueryFilterData&, const hknpShapeQueryInfo&, const hkTransformf&, bool,
-                   hknpCollisionQueryCollector*, hknpCollisionQueryCollector*);
-void unwrapMaskedShapeShapeCastFunc_1_Workshop(hknpCollisionQueryContext*, const hknpShapeCastQuery&, const hknpShapeQueryInfo&, const hknpShape*,
-                   const hknpQueryFilterData&, const hknpShapeQueryInfo&, const hkTransformf&, bool,
-                   hknpCollisionQueryCollector*, hknpCollisionQueryCollector*);
-void unwrapLodShapeShapeCastFunc_0_Workshop(hknpCollisionQueryContext*, const hknpShapeCastQuery&, const hknpShapeQueryInfo&, const hknpShape*,
-                   const hknpQueryFilterData&, const hknpShapeQueryInfo&, const hkTransformf&, bool,
-                   hknpCollisionQueryCollector*, hknpCollisionQueryCollector*);
-void unwrapLodShapeShapeCastFunc_1_Workshop(hknpCollisionQueryContext*, const hknpShapeCastQuery&, const hknpShapeQueryInfo&, const hknpShape*,
-                   const hknpQueryFilterData&, const hknpShapeQueryInfo&, const hkTransformf&, bool,
-                   hknpCollisionQueryCollector*, hknpCollisionQueryCollector*);
-void unwrapScaledConvexShapeShapeCastFunc_0_Workshop(hknpCollisionQueryContext*, const hknpShapeCastQuery&, const hknpShapeQueryInfo&, const hknpShape*,
-                   const hknpQueryFilterData&, const hknpShapeQueryInfo&, const hkTransformf&, bool,
-                   hknpCollisionQueryCollector*, hknpCollisionQueryCollector*);
-void unwrapScaledConvexShapeShapeCastFunc_1_Workshop(hknpCollisionQueryContext*, const hknpShapeCastQuery&, const hknpShapeQueryInfo&, const hknpShape*,
-                   const hknpQueryFilterData&, const hknpShapeQueryInfo&, const hkTransformf&, bool,
-                   hknpCollisionQueryCollector*, hknpCollisionQueryCollector*);
-void unwrapMaskedShapeShapeCastFunc_2_Workshop(hknpCollisionQueryContext*, const hknpShapeCastQuery&, const hknpShapeQueryInfo&, const hknpShape*,
-                   const hknpQueryFilterData&, const hknpShapeQueryInfo&, const hkTransformf&, bool,
-                   hknpCollisionQueryCollector*, hknpCollisionQueryCollector*);
-void unwrapLodShapeShapeCastFunc_2_Workshop(hknpCollisionQueryContext*, const hknpShapeCastQuery&, const hknpShapeQueryInfo&, const hknpShape*,
-                   const hknpQueryFilterData&, const hknpShapeQueryInfo&, const hkTransformf&, bool,
-                   hknpCollisionQueryCollector*, hknpCollisionQueryCollector*);
-void unwrapScaledConvexShapeShapeCastFunc_2_Workshop(hknpCollisionQueryContext*, const hknpShapeCastQuery&, const hknpShapeQueryInfo&, const hknpShape*,
-                   const hknpQueryFilterData&, const hknpShapeQueryInfo&, const hkTransformf&, bool,
-                   hknpCollisionQueryCollector*, hknpCollisionQueryCollector*);
+void bhkNPCollisionObject_GetAabb(void* object, Box* box);
 
-namespace
+struct Visitor
 {
-// Sets one table entry when both shape types are in shapeMask (reasoned helper name).
-inline void SetPairFunction(hknpCollisionQueryDispatcherBase::DispatchTable<ShapeCastFunc>& dispatchTable,
-                         unsigned int shapeMask, int typeA, int typeB, ShapeCastFunc func)
+    int Workshop_lambda_df449300_operator_call(void* object);
+};
+
+// Grows the global bounds by the object's box.
+int Visitor::Workshop_lambda_df449300_operator_call(void* object)
 {
-    unsigned int pairMask = (1 << typeA) | (1 << typeB);
-    if ((shapeMask & pairMask) == pairMask)
-        dispatchTable.aFunctions[typeA][typeB] = func;
+    Box box;
+    bhkNPCollisionObject_GetAabb(object, &box);
+    Workshop_EditItemAABB.min = _mm_min_ps(Workshop_EditItemAABB.min, box.min);
+    Workshop_EditItemAABB.max = _mm_max_ps(Workshop_EditItemAABB.max, box.max);
+    return 0;
 }
+}   // namespace ns_Workshop_lambda_df449300_operator_call
 
-// Fills the shape cast dispatch table for the shape types 7, 8 and 9 (paired with every type) when both
-// types of a pair are in shapeMask.
-// src: PC_PDB_2019 0x140250f00
-void _initializeUnwrapShapeCastFunctions(
-    unsigned int shapeMask, hknpCollisionQueryDispatcherBase::DispatchTable<ShapeCastFunc>& dispatchTable)
+// @f4 0x140219b60
+namespace ns_Workshop_lambda_df449300_helper_func_cdecl {
+// The global lower and upper bounds.  src: reasoned name
+extern "C" __m128 Workshop_EditItemAABB;
+extern "C" __m128 Workshop_EditItemAABB_m_max_m_quad_m128_f32_0;
+
+// The callee that fills the bounds record.  src: traced callee
+extern "C" bool bhkNPCollisionObject_GetAabb(void* self, void* pOut);
+
+// Expands the global bounds with the object's bounds.  src: reasoned name
+uint32_t Workshop_lambda_df449300_helper_func_cdecl(void* self)
 {
-    for (int i = 0; i < hknpCollisionQueryDispatcherBase::kShapeTypeCount; ++i)
-    {
-        SetPairFunction(dispatchTable, shapeMask, 8, i, unwrapMaskedShapeShapeCastFunc_0_Workshop);
-        SetPairFunction(dispatchTable, shapeMask, i, 8, unwrapMaskedShapeShapeCastFunc_1_Workshop);
-        SetPairFunction(dispatchTable, shapeMask, 7, i, unwrapLodShapeShapeCastFunc_0_Workshop);
-        SetPairFunction(dispatchTable, shapeMask, i, 7, unwrapLodShapeShapeCastFunc_1_Workshop);
-        SetPairFunction(dispatchTable, shapeMask, 9, i, unwrapScaledConvexShapeShapeCastFunc_0_Workshop);
-        SetPairFunction(dispatchTable, shapeMask, i, 9, unwrapScaledConvexShapeShapeCastFunc_1_Workshop);
+    __m128 local[2];
+    bhkNPCollisionObject_GetAabb(self, local);
+
+    __m128 lo = Workshop_EditItemAABB;
+    __m128 hi = Workshop_EditItemAABB_m_max_m_quad_m128_f32_0;
+    lo = _mm_min_ps(lo, local[0]);
+    hi = _mm_max_ps(hi, local[1]);
+    Workshop_EditItemAABB = lo;
+    Workshop_EditItemAABB_m_max_m_quad_m128_f32_0 = hi;
+    return 0;
+}
+}   // namespace ns_Workshop_lambda_df449300_helper_func_cdecl
+
+// @f4 0x140219bc0
+namespace ns_Workshop_lambda_fa8d5452_operator_call {
+struct EventSource;
+struct EventTarget
+{
+    const void* dispatch;
+    EventSource* source;
+    uint32_t flags;
+
+    bool NeedsReset() const { return (flags >> 11) & 1; }
+};
+
+void TESObjectREFR_Enable(EventTarget* target, bool enabled);
+
+uint32_t Workshop_lambda_fa8d5452_operator_call(void*, EventTarget* target)
+{
+    if (target->NeedsReset())
+        TESObjectREFR_Enable(target, false);
+    return 1;
+}
+}   // namespace ns_Workshop_lambda_fa8d5452_operator_call
+
+// @f4 0x140219bf0
+namespace ns_Workshop_lambda_fa8d5452_helper_func_cdecl {
+uint64_t TESObjectREFR_Enable(uint64_t, uint32_t);
+
+uint32_t Workshop_lambda_fa8d5452_helper_func_cdecl(uint64_t arg1)
+{
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
+    if ((static_cast<uint8_t>((value1 >> 11)) & 1) == 0) {
+        return 1;
     }
+    TESObjectREFR_Enable(arg1, 0);
+    return 1;
+}
+}   // namespace ns_Workshop_lambda_fa8d5452_helper_func_cdecl
 
-    SetPairFunction(dispatchTable, shapeMask, 8, 8, unwrapMaskedShapeShapeCastFunc_2_Workshop);
-    SetPairFunction(dispatchTable, shapeMask, 7, 7, unwrapLodShapeShapeCastFunc_2_Workshop);
-    SetPairFunction(dispatchTable, shapeMask, 9, 9, unwrapScaledConvexShapeShapeCastFunc_2_Workshop);
+// @f4 0x140219c40
+namespace ns_Workshop_lambda_81d1e7e1_operator_call {
+uint64_t BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_Workshop(uint64_t);
+
+uint32_t Workshop_lambda_81d1e7e1_operator_call(uint64_t arg1, uint64_t arg2)
+{
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2 + 0x10);
+    if ((static_cast<uint8_t>((value1 >> 11)) & 1) == 0) {
+        return 1;
+    }
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t callResult1 = BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_Workshop(value2);
+    if (callResult1 == 0) {
+        return 1;
+    }
+    *reinterpret_cast<uint64_t*>(callResult1) = arg2;
+    return 1;
 }
+}   // namespace ns_Workshop_lambda_81d1e7e1_operator_call
+
+// @f4 0x140219c80
+namespace ns_Workshop_lambda_77b646b0_operator_call {
+struct Workshop_lambda_77b646b0_operator_call_Ref
+{
+    bool IsFlagged() const { return flag ? true : false; }
+    uint8_t  unk00[0x10];
+    uint32_t unkLow : 11;
+    uint32_t flag   : 1;
+    uint32_t unkHigh : 20;
+};
+
+void TESObjectREFR_Enable(Workshop_lambda_77b646b0_operator_call_Ref* ref, void* arg);
+
+// Reasoned: functor; processes flagged references (bit 11 at 0x10); continues.
+struct Workshop_lambda_77b646b0_operator_call_Functor
+{
+    int32_t Workshop_lambda_77b646b0_operator_call(Workshop_lambda_77b646b0_operator_call_Ref* ref);
+};
+
+int32_t Workshop_lambda_77b646b0_operator_call_Functor::Workshop_lambda_77b646b0_operator_call(Workshop_lambda_77b646b0_operator_call_Ref* ref)
+{
+    if (ref->IsFlagged())
+        TESObjectREFR_Enable(ref, NULL);
+    return 1;
 }
-}   // namespace ns_initializeUnwrapShapeCastFunctions_Workshop
+}   // namespace ns_Workshop_lambda_77b646b0_operator_call
+
+// @f4 0x140219cb0
+namespace ns_Workshop_lambda_77b646b0_helper_func_cdecl {
+uint64_t TESObjectREFR_Enable(uint64_t, uint32_t);
+
+uint32_t Workshop_lambda_77b646b0_helper_func_cdecl(uint64_t arg1)
+{
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
+    if ((static_cast<uint8_t>((value1 >> 11)) & 1) == 0) {
+        return 1;
+    }
+    TESObjectREFR_Enable(arg1, 0);
+    return 1;
+}
+}   // namespace ns_Workshop_lambda_77b646b0_helper_func_cdecl
+
+// @f4 0x140219cf0
+namespace ns_Workshop_ExpandActiveEdit {
+extern unsigned char Workshop_ExpandActiveEditRequested;
+
+void Workshop_ExpandActiveEdit()
+{
+    Workshop_ExpandActiveEditRequested = 1;
+}
+}   // namespace ns_Workshop_ExpandActiveEdit

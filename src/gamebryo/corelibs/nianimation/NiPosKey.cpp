@@ -1,5 +1,7 @@
 // Functions of gamebryo/corelibs/nianimation/NiPosKey in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include <stdint.h>
 
 // @f4 0x141c2e480
@@ -109,12 +111,12 @@ struct Object
 };
 
 void NiAnimationKey_LoadBinary();
-void NiPoint3_LoadBinary_NiStream(void*, unsigned __int64);
+void NiPoint3_LoadBinary(void*, unsigned __int64);
 
 void NiPosKey_LoadBinary(Object* apThis, unsigned __int64 auiArg1)
 {
 	NiAnimationKey_LoadBinary();
-	NiPoint3_LoadBinary_NiStream(&apThis->k4, auiArg1);
+	NiPoint3_LoadBinary(&apThis->k4, auiArg1);
 }
 }   // namespace ns_NiPosKey_LoadBinary
 
@@ -143,12 +145,12 @@ struct Arg1
 };
 
 void NiAnimationKey_SaveBinary();
-void NiPoint3_SaveBinary_NiStream(void*, unsigned __int64);
+void NiPoint3_SaveBinary(void*, unsigned __int64);
 
 void NiPosKey_SaveBinary(unsigned __int64 auiArg0, Arg1* apArg1)
 {
 	NiAnimationKey_SaveBinary();
-	NiPoint3_SaveBinary_NiStream(&apArg1->k4, auiArg0);
+	NiPoint3_SaveBinary(&apArg1->k4, auiArg0);
 }
 }   // namespace ns_NiPosKey_SaveBinary
 
@@ -259,6 +261,81 @@ void NiPosKey_FillDerivedVals()
 }
 }   // namespace ns_NiPosKey_FillDerivedVals
 
+// @f4 0x141c2ed70
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+namespace ns_NiPosKey_Interpolate {
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+
+class NiAnimationKey
+{
+protected:
+    float time;         // 0x00
+};
+class NiPosKey : public NiAnimationKey
+{
+protected:
+    NiPoint3 position;  // 0x04
+    static void Interpolate(float fraction, const NiAnimationKey* startKey, const NiAnimationKey* endKey, void* result);
+};
+
+// src: TABLE (Interpolate slot of the interpolation table of the animation keys; the other functions of the class are in the same row)
+void NiPosKey::Interpolate(float /*fraction*/, const NiAnimationKey* /*startKey*/, const NiAnimationKey* /*endKey*/, void* result)
+{
+    *static_cast<NiPoint3*>(result) = NiPoint3::ZERO;
+}
+}   // namespace ns_NiPosKey_Interpolate
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+
+// @f4 0x141c2eda0
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+namespace ns_NiPosKey_InterpolateD1 {
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+
+class NiAnimationKey
+{
+protected:
+    float time;         // 0x00
+};
+class NiPosKey : public NiAnimationKey
+{
+protected:
+    NiPoint3 position;  // 0x04
+    static void InterpolateD1(float fraction, const NiAnimationKey* startKey, const NiAnimationKey* endKey, void* result);
+};
+
+// src: TABLE (InterpolateD1 slot of the interpolation table of the animation keys; the other functions of the class are in the same row)
+void NiPosKey::InterpolateD1(float /*fraction*/, const NiAnimationKey* /*startKey*/, const NiAnimationKey* /*endKey*/, void* result)
+{
+    *static_cast<NiPoint3*>(result) = NiPoint3::ZERO;
+}
+}   // namespace ns_NiPosKey_InterpolateD1
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+
+// @f4 0x141c2edd0
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+namespace ns_NiPosKey_InterpolateD2 {
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+
+class NiAnimationKey
+{
+protected:
+    float time;         // 0x00
+};
+class NiPosKey : public NiAnimationKey
+{
+protected:
+    NiPoint3 position;  // 0x04
+    static void InterpolateD2(float fraction, const NiAnimationKey* startKey, const NiAnimationKey* endKey, void* result);
+};
+
+// src: TABLE (InterpolateD2 slot of the interpolation table of the animation keys; the other functions of the class are in the same row)
+void NiPosKey::InterpolateD2(float /*fraction*/, const NiAnimationKey* /*startKey*/, const NiAnimationKey* /*endKey*/, void* result)
+{
+    *static_cast<NiPoint3*>(result) = NiPoint3::ZERO;
+}
+}   // namespace ns_NiPosKey_InterpolateD2
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+
 // @f4 0x142af1340
 namespace ns_init_NiPosKey_ms_fSampleDelta {
 extern int32_t NiPosKey_ms_iSampleSize;
@@ -274,7 +351,7 @@ void init_NiPosKey_ms_fSampleDelta()
 
 // @f4 0x142af1360
 namespace ns_init_NiPosKey_ms_kDefault {
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 extern float NiPosKey_ms_kDefault;
@@ -283,7 +360,7 @@ extern float NiPosKey_ms_kDefault_z;
 
 void init_NiPosKey_ms_kDefault()
 {
-    NiPosKey_ms_kDefault = NiPoint3_ZERO_2;
+    NiPosKey_ms_kDefault = NiPoint3_ZERO;
     NiPosKey_ms_kDefault_y = NiPoint3_ZERO_y;
     NiPosKey_ms_kDefault_z = NiPoint3_ZERO_z;
 }

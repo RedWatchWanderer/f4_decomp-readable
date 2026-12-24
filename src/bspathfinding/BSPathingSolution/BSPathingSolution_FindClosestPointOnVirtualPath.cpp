@@ -11,8 +11,8 @@ typedef BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount> CellPtr
 
 extern const CellPtr& BSPathingLocation_GetCell(const BSPathingLocation*);
 // The location constructors return the initialized object for the following assignment.
-extern BSPathingLocation* BSPathingLocation_ctor_void(BSPathingLocation*);
-extern BSPathingLocation* BSPathingLocation_ctor_BSPathingLocation_2(BSPathingLocation*, const NiPoint3&, const CellPtr&);
+extern BSPathingLocation* BSPathingLocation_ctor(BSPathingLocation*);
+extern BSPathingLocation* BSPathingLocation_ctor_BSTSmartPointer(BSPathingLocation*, const NiPoint3&, const CellPtr&);
 extern BSPathingLocation& BSPathingLocation_operator_assign(BSPathingLocation*, const BSPathingLocation&);
 extern void BSPathingLocation_dtor(BSPathingLocation*);
 
@@ -124,7 +124,7 @@ struct ScopedCell : CellPtr {
 };
 
 struct ScopedLocation : BSPathingLocation {
-  ScopedLocation() { BSPathingLocation_ctor_void(this); }
+  ScopedLocation() { BSPathingLocation_ctor(this); }
   ~ScopedLocation() { BSPathingLocation_dtor(this); }
 };
 
@@ -174,7 +174,7 @@ bool BSPathingSolution::FindClosestPointOnVirtualPath(
             bestDistance = distance;
             bestParameter = i + fsegmentPercent;
             BSPathingLocation projected;
-            BSPathingLocation_operator_assign(&closestPointLocation, *BSPathingLocation_ctor_BSPathingLocation_2(&projected, retPoint, spcell));
+            BSPathingLocation_operator_assign(&closestPointLocation, *BSPathingLocation_ctor_BSTSmartPointer(&projected, retPoint, spcell));
             BSPathingLocation_dtor(&projected);
           }
         }

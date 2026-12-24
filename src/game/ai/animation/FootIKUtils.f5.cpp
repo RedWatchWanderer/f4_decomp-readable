@@ -129,13 +129,13 @@ extern bhkCharacterController *Actor_GetCharController(const Actor *);
 // The handle result goes through a hidden buffer after the object pointer.
 extern ObjectRefHandle *TESObjectREFR_GetHandle(TESObjectREFR *, ObjectRefHandle *);
 extern void TESObjectREFR_SetLocationOnReference(TESObjectREFR *, const NiPoint3 &);
-extern BGSFootIkRaycastInterfaceDB *BSTSingletonSDMBase_pinstanceS_72;
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern BGSFootIkRaycastInterfaceDB *BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB;
+extern const NiPoint3 NiPoint3_ZERO;
 extern const __m128 g_vectorfConstants_32_m128_f32_0, DirectX_g_XMInfinity, xmm_42000000420000004200000042000000;
 extern float appTimer_fDelta;
 extern bool FootIKUtils_bFootIKFeedback_uValue_str, TES_bCollisionDisable;
 extern Actor *TESObjectREFR_pPlayerRefr;
-extern VATS *BSTSingletonSDMBase_pinstanceS_57;
+extern VATS *BSTSingletonSDMBase_pinstanceS_VATS;
 
 static __forceinline float Clamp(const float &v, const float &lo, const float &hi) {
   return _mm_cvtss_f32(_mm_min_ss(_mm_max_ss(_mm_load_ss(&v), _mm_load_ss(&lo)), _mm_load_ss(&hi)));
@@ -167,17 +167,17 @@ static __forceinline __m128 SquaredLength3(__m128 v) {
 bool ApplyFootIKErrorFeedback(Actor &arActor) {
   bool success = false;
   bool bcastHit = false;
-  if (FootIKUtils_bFootIKFeedback_uValue_str && !TES_bCollisionDisable && BSTSingletonSDMBase_pinstanceS_72->GetCastResults(arActor, bcastHit)) {
+  if (FootIKUtils_bFootIKFeedback_uValue_str && !TES_bCollisionDisable && BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB->GetCastResults(arActor, bcastHit)) {
     bhkCharacterController *pCharCon = Actor_GetCharController(&arActor);
     ManagerPtr spmanager;
     if (pCharCon && arActor.pParentCell && GetAnimationGraphManager(arActor, spmanager)) {
       bool bOnGround = pCharCon->Context.getState() == 0;
-      AlignedPoint charConLoc(NiPoint3_ZERO_2);
+      AlignedPoint charConLoc(NiPoint3_ZERO);
       pCharCon->GetPredictedPosition(charConLoc);
       FootIKUtilFunctor footIKFunc;
-      footIKFunc.FootIKError.x = NiPoint3_ZERO_2.x;
-      footIKFunc.FootIKError.y = NiPoint3_ZERO_2.y;
-      footIKFunc.FootIKError.z = NiPoint3_ZERO_2.z;
+      footIKFunc.FootIKError.x = NiPoint3_ZERO.x;
+      footIKFunc.FootIKError.y = NiPoint3_ZERO.y;
+      footIKFunc.FootIKError.z = NiPoint3_ZERO.z;
       footIKFunc.FootIKAlignment = g_vectorfConstants_32_m128_f32_0;
       footIKFunc.bTranslError = false;
       footIKFunc.bRotError = false;
@@ -197,7 +197,7 @@ bool ApplyFootIKErrorFeedback(Actor &arActor) {
         const ObjectRefHandle &h = *TESObjectREFR_GetHandle(&arActor, &handle);
         NiPointer<TESObjectREFR> hactor;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(h, hactor);
-        VATS *vats = BSTSingletonSDMBase_pinstanceS_57;
+        VATS *vats = BSTSingletonSDMBase_pinstanceS_VATS;
         if (vats->eMode == 1 && hactor == vats->spVATSTarget)
           fRate *= vats->GetUpdateMult(hactor);
         float fScale;

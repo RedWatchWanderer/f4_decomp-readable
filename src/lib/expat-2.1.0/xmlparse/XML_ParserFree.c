@@ -464,9 +464,9 @@ typedef enum XML_Error PTRCALL Processor(XML_Parser parser,
                                          const char **endPtr);
 
 /* expat declares dtdDestroy static (file-local); the game calls it out of line, so it is declared here without static, because C cannot declare a static function without its body. */
-// dtdDestroy (src: expat 2.1.0 xmlparse.c), declared and called through its placeholder dtdDestroy_2: the shared symbol map does not name it
+// dtdDestroy (src: expat 2.1.0 xmlparse.c), declared and called through its placeholder dtdDestroy: the shared symbol map does not name it
 void
-dtdDestroy_2(DTD *p, XML_Bool isDocEntity, const XML_Memory_Handling_Suite *ms);
+dtdDestroy(DTD *p, XML_Bool isDocEntity, const XML_Memory_Handling_Suite *ms);
 /* expat declares poolDestroy static (file-local); the game calls it out of line, so it is declared here without static, because C cannot declare a static function without its body. */
 void FASTCALL poolDestroy(STRING_POOL *);
 
@@ -592,9 +592,9 @@ struct XML_ParserStruct {
 void FASTCALL
 destroyBindings(BINDING *bindings, XML_Parser parser);
 
-// XML_ParserFree (src: expat 2.1.0 xmlparse.c): the shared symbol map does not name this function, so it is written under its placeholder XML_ParserFree_2
+// XML_ParserFree (src: expat 2.1.0 xmlparse.c): the shared symbol map does not name this function, so it is written under its placeholder XML_ParserFree
 void XMLCALL
-XML_ParserFree_2(XML_Parser parser)
+XML_ParserFree(XML_Parser parser)
 {
   TAG *tagList;
   OPEN_INTERNAL_ENTITY *entityList;
@@ -643,7 +643,7 @@ XML_ParserFree_2(XML_Parser parser)
 #else
   if (_dtd)
 #endif /* XML_DTD */
-    dtdDestroy_2(_dtd, (XML_Bool)!parentParser, &parser->m_mem);
+    dtdDestroy(_dtd, (XML_Bool)!parentParser, &parser->m_mem);
   FREE((void *)atts);
 #ifdef XML_ATTR_INFO
   FREE((void *)attInfo);

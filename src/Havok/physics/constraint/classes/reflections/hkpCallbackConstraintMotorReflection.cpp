@@ -82,13 +82,13 @@ hkBaseObject::~hkBaseObject()
 }   // namespace ns_hkpCallbackConstraintMotor_dtor
 
 // @f4 0x141df1ae0
-namespace ns_hkpCallbackConstraintMotor_operator_new_u_int64_void {
+namespace ns_hkpCallbackConstraintMotor_operator_new_hkpCallbackConstraintMotorReflection {
 // Returns its second argument unchanged.
-void* hkpCallbackConstraintMotor_operator_new_u_int64_void(void* object, void* value)
+void* hkpCallbackConstraintMotor_operator_new_hkpCallbackConstraintMotorReflection(void* object, void* value)
 {
     return value;
 }
-}   // namespace ns_hkpCallbackConstraintMotor_operator_new_u_int64_void
+}   // namespace ns_hkpCallbackConstraintMotor_operator_new_hkpCallbackConstraintMotorReflection
 
 // @f4 0x141df1af0
 namespace ns_hkpCallbackConstraintMotor_operator_delete {
@@ -246,8 +246,8 @@ extern void (*hkpCallbackConstraintMotorTypeInfo_m_finishLoadedObjectFunction)()
 extern void (*hkpCallbackConstraintMotorTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkpCallbackConstraintMotorTypeInfo_m_vtable;
 extern unsigned __int64 hkpCallbackConstraintMotorTypeInfo_m_size;
-extern char string_2145[];
-extern char string_2146[];
+extern char str_hkpCallbackConstraintMotor[];
+extern char str_hkpCallbackConstraintMotor_2[];
 void* getVtablehkpCallbackConstraintMotor();
 void finishLoadedObjecthkpCallbackConstraintMotor();
 void cleanupLoadedObjecthkpCallbackConstraintMotor();
@@ -255,8 +255,8 @@ void cleanupLoadedObjecthkpCallbackConstraintMotor();
 void init_hkpCallbackConstraintMotorTypeInfo()
 {
 	void* pResult = getVtablehkpCallbackConstraintMotor();
-	hkpCallbackConstraintMotorTypeInfo = string_2145;
-	hkpCallbackConstraintMotorTypeInfo_m_scopedName = string_2146;
+	hkpCallbackConstraintMotorTypeInfo = str_hkpCallbackConstraintMotor;
+	hkpCallbackConstraintMotorTypeInfo_m_scopedName = str_hkpCallbackConstraintMotor_2;
 	hkpCallbackConstraintMotorTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkpCallbackConstraintMotor;
 	hkpCallbackConstraintMotorTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkpCallbackConstraintMotor;
 	hkpCallbackConstraintMotorTypeInfo_m_vtable = pResult;

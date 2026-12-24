@@ -86,9 +86,9 @@ public:
     Info info;
 };
 typedef Callback<SessionAuthResult, HttpResponseInfo> AuthCallback;
-struct BoundCallback_bnet_MakeCallback : AuthCallback {
+struct BoundCallback_bnet_MakeCallback_AnonymousAuthenticationFlow : AuthCallback {
     typedef void (AnonymousAuthenticationFlow::*Method)();
-    BoundCallback_bnet_MakeCallback(AnonymousAuthenticationFlow*, Method);
+    BoundCallback_bnet_MakeCallback_AnonymousAuthenticationFlow(AnonymousAuthenticationFlow*, Method);
     AnonymousAuthenticationFlow* flow;
     Method method;
 };
@@ -126,7 +126,7 @@ extern OwnedJob bnet_TransportFactory_Create(OwnedRequest&&, JobOptions);
 extern void bnet_detail_Composite_Push(IJobCollection*, const JobHandle_bnet_impl_UniquePtrFactory_StaticCast_bnet_Job_bnet_HttpTransport&);
 
 typedef bnet_AnonymousAuthRequest_ctor_ AnonymousAuthRequest;
-typedef BoundCallback_bnet_MakeCallback BoundCallback;
+typedef BoundCallback_bnet_MakeCallback_AnonymousAuthenticationFlow BoundCallback;
 typedef JobHandle_bnet_impl_UniquePtrFactory_StaticCast_bnet_Job_bnet_HttpTransport JobHandle;
 
 static inline AnonymousAuthRequest* makeRequest(

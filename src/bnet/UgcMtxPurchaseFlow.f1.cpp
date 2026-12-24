@@ -207,7 +207,7 @@ public:
 }
 using bnet_impl_UniquePtrFactory_StaticCast_bnet_Job_bnet_HttpTransport::RequestPtr;
 
-namespace bnet_UserProvider_ctor_bnet_User
+namespace bnet_UserProvider_ctor_User
 {
 class UserContext
 {
@@ -220,7 +220,7 @@ public:
     void* m_token;
 };
 }
-using bnet_UserProvider_ctor_bnet_User::UserContext;
+using bnet_UserProvider_ctor_User::UserContext;
 
 class Job
 {
@@ -334,14 +334,14 @@ public:
     {
         if (!(Inside(&value))) {
             if (this->m_last == this->m_end)
-                std_vector_char_bnet_impl_StdAllocator_char_Reserve_u_int64(1);
+                std_vector_char_bnet_impl_StdAllocator_char_Reserve(1);
             auto t1 = this->m_last;
             Construct(t1, value);
             ++this->m_last;
         } else {
             unsigned __int64 index = &value - this->m_first;
             if (this->m_last == this->m_end)
-                std_vector_char_bnet_impl_StdAllocator_char_Reserve_u_int64(1);
+                std_vector_char_bnet_impl_StdAllocator_char_Reserve(1);
             Construct(this->m_last, this->m_first[index]);
             ++this->m_last;
         }
@@ -371,7 +371,7 @@ public:
 
     void assign(const char* const* first, const char* const* last);
     void CopyStaticToDynamic(unsigned __int64 count);
-    void std_vector_char_bnet_impl_StdAllocator_char_Reserve_u_int64(unsigned __int64 count);
+    void std_vector_char_bnet_impl_StdAllocator_char_Reserve(unsigned __int64 count);
 
     unsigned __int64 m_size;
     T m_static[N];

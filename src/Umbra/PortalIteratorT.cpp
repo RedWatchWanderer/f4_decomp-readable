@@ -6,6 +6,7 @@
 #include <new>
 #include <stdint.h>
 #include <emmintrin.h>
+#include <intrin.h>
 #include <math.h>
 
 // @f4 0x1428a89b0
@@ -15,6 +16,96 @@ void Umbra_PortalIteratorT_1_dtor()
 {
 }
 }   // namespace ns_Umbra_PortalIteratorT_1_dtor
+
+// @f4 0x142907e00
+namespace ns_Umbra_PortalIteratorT_1_init_MappedTile {
+namespace Umbra
+{
+// Type and member names are guesses, inferred from tile mapping and the portal ranges.
+struct Vector3
+{
+    float x, y, z;
+};
+
+struct ImpTile
+{
+    Vector3 boundsMin, boundsMax;
+    uint32_t treeNodeInfo;
+    uint32_t treeDataOffset;
+    uint32_t cellMapOffset;
+    uint32_t uiUnknown24; // meaning unknown
+    uint32_t uiUnknown28; // meaning unknown
+    uint32_t uiUnknown2C; // meaning unknown
+    uint32_t uiUnknown30; // meaning unknown
+    uint16_t cellCount;
+    uint32_t cellOffset;
+    uint32_t portalOffset;
+};
+
+struct ExternalTile
+{
+    int tomeIndex;
+    uint32_t uiUnknown04; // meaning unknown
+    uint32_t cellOffset;
+    uint32_t portalOffset;
+};
+
+struct MappedTile
+{
+    int tomeIndex;
+    const void* mapping;
+    const void* tome;
+    const void* collection;
+    uint32_t uiUnknown20; // meaning unknown
+    uint32_t uiUnknown24; // meaning unknown
+    uint32_t uiUnknown28; // meaning unknown
+    const ImpTile* tile;
+    const ExternalTile* external;
+};
+
+struct PortalRange
+{
+    uint32_t first, count;
+};
+
+struct DataArray
+{
+    const void* base;
+    uint32_t offset, elementSize, count;
+
+    DataArray(const void* base, uint32_t offset, uint32_t elementSize, uint32_t count)
+        : base(base), offset(offset), elementSize(elementSize), count(count) {}
+};
+
+struct PortalIterator
+{
+    uint64_t uiUnknown00; // meaning unknown
+    const char* portals;
+    uint32_t count;
+    DataArray external;
+    bool bUnknown30; // meaning unknown
+};
+
+uint32_t Umbra_PortalIteratorT_1_init_MappedTile(PortalIterator& it, const MappedTile& mapped,
+                       const PortalRange& local, const PortalRange* outside)
+{
+    it.external.count = 0;
+    it.bUnknown30 = false;
+    if (outside && mapped.external && mapped.external->cellOffset) {
+        it.external = DataArray(mapped.collection, mapped.external->portalOffset + outside->first * 16,
+                                16, outside->count);
+    }
+
+    const ImpTile* tile = mapped.tile;
+    uint32_t offset = tile->portalOffset + local.first * 16;
+    uint32_t count = local.count;
+    it.portals = offset == 0 ? 0 : reinterpret_cast<const char*>(tile) + offset;
+    it.count = it.portals ? count : 0;
+    _mm_prefetch(it.portals, _MM_HINT_T0);
+    return it.count + it.external.count;
+}
+}
+}   // namespace ns_Umbra_PortalIteratorT_1_init_MappedTile
 
 // @f4 0x1429084b0
 namespace ns_Umbra_PortalIteratorT_1_next {
@@ -68,7 +159,7 @@ Elem* Iter::Next()
 }   // namespace ns_Umbra_PortalIteratorT_1_next
 
 // @f4 0x14290e190
-namespace ns_Umbra_PortalIteratorT_1_init_Umbra_MappedTome_Umbra_ClusterNode_Umbra_ExtClusterNode {
+namespace ns_Umbra_PortalIteratorT_1_init_MappedTome {
 struct PortalHeader {
     uint32_t field00;
     uint32_t field04;
@@ -149,10 +240,10 @@ struct PortalIterator {
         _mm_prefetch(reinterpret_cast<const char*>(ptr), _MM_HINT_T0);
     }
 
-    uint32_t Umbra_PortalIteratorT_1_init_Umbra_MappedTome_Umbra_ClusterNode_Umbra_ExtClusterNode(MappedTome& tome, ClusterNode& cluster, ExtClusterNode& ext);
+    uint32_t Umbra_PortalIteratorT_1_init_MappedTome(MappedTome& tome, ClusterNode& cluster, ExtClusterNode& ext);
 };
 
-uint32_t PortalIterator::Umbra_PortalIteratorT_1_init_Umbra_MappedTome_Umbra_ClusterNode_Umbra_ExtClusterNode(MappedTome& tome, ClusterNode& cluster, ExtClusterNode& ext)
+uint32_t PortalIterator::Umbra_PortalIteratorT_1_init_MappedTome(MappedTome& tome, ClusterNode& cluster, ExtClusterNode& ext)
 {
     extStream.count = 0;
     done = 0;
@@ -167,7 +258,7 @@ uint32_t PortalIterator::Umbra_PortalIteratorT_1_init_Umbra_MappedTome_Umbra_Clu
     setPortals(portals, clusterCount);
     return extStream.count + count;
 }
-}   // namespace ns_Umbra_PortalIteratorT_1_init_Umbra_MappedTome_Umbra_ClusterNode_Umbra_ExtClusterNode
+}   // namespace ns_Umbra_PortalIteratorT_1_init_MappedTome
 
 // @f4 0x1429159f0
 namespace ns_Umbra_PortalIteratorT_0_init {

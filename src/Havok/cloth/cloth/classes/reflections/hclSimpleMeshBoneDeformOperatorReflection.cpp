@@ -4,6 +4,8 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <atomic>
+#include "hkPlanarPrelude.h"
+#include <xmmintrin.h>
 
 // @f4 0x141e00d30
 namespace ns_cleanupLoadedObjecthclSimpleMeshBoneDeformOperatorTriangleBonePair {
@@ -70,7 +72,7 @@ hclSimpleMeshBoneDeformOperator::hclSimpleMeshBoneDeformOperator()
 }   // namespace ns_hclSimpleMeshBoneDeformOperator_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141e00e30
-namespace ns_hkArray_dtor_hclSimpleMeshBoneDeformOperatorReflectio {
+namespace ns_hkArray_dtor_hclSimpleMeshBoneDeformOperator {
 // The heap every buffer's block comes from: an object with a virtual free entry.
 class Allocator {
 public:
@@ -91,7 +93,7 @@ struct ValueBuffer {
 };
 
 // Frees the buffer's block and marks the buffer empty.
-void hkArray_dtor_hclSimpleMeshBoneDeformOperatorReflectio(ValueBuffer* buffer)
+void hkArray_dtor_hclSimpleMeshBoneDeformOperator(ValueBuffer* buffer)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -104,7 +106,7 @@ void hkArray_dtor_hclSimpleMeshBoneDeformOperatorReflectio(ValueBuffer* buffer)
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
 }
-}   // namespace ns_hkArray_dtor_hclSimpleMeshBoneDeformOperatorReflectio
+}   // namespace ns_hkArray_dtor_hclSimpleMeshBoneDeformOperator
 
 // @f4 0x141e00f60
 namespace ns_hclSimpleMeshBoneDeformOperator_operator_delete {
@@ -214,6 +216,58 @@ void* DeletehclSimpleMeshBoneDeformOperator(void* object, uint32_t flags) {
 }
 }   // namespace ns_hclSimpleMeshBoneDeformOperator_scalar_deleting_dtor
 
+// @f4 0x141e01010
+namespace ns_hkArrayBase_clearAndDeallocate_hclSimpleMeshBoneDeformOperator {
+typedef float Element;
+
+struct Allocator
+{
+    virtual void slot0();
+    virtual void slot1();
+    virtual void slot2();
+    virtual void slot3();
+    virtual void ReturnMemory(void*, int);
+};
+struct Array
+{
+    Element* data;
+    int count;
+    int capacity;
+    void hkArrayBase_clearAndDeallocate_hclSimpleMeshBoneDeformOperator(Allocator& allocator);
+};
+// src: New Vegas Havok array clear and deallocate reference.
+void Array::hkArrayBase_clearAndDeallocate_hclSimpleMeshBoneDeformOperator(Allocator& allocator)
+{
+    count = 0;
+    if ((capacity & 0x80000000) == 0)
+        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+    data = 0;
+    capacity = 0x80000000;
+}
+}   // namespace ns_hkArrayBase_clearAndDeallocate_hclSimpleMeshBoneDeformOperator
+
+// @f4 0x141e01080
+namespace ns_hkArray_clearAndDeallocate_hclSimpleMeshBoneDeformOperator {
+struct PhysicsArrayStorage {
+    void* data;
+    int32_t size;
+    int32_t capacityAndFlags;
+};
+typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
+extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
+
+// src: REASONED; Frees owned physics array storage and resets the header.
+void hkArray_clearAndDeallocate_hclSimpleMeshBoneDeformOperator(PhysicsArrayStorage* array) {
+    const int32_t capacityAndFlags = array->capacityAndFlags;
+    array->size = 0;
+    if (capacityAndFlags >= 0) {
+        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->data, (capacityAndFlags & 0x3fffffffu) * 4);
+    }
+    array->data = nullptr;
+    array->capacityAndFlags = INT32_MIN;
+}
+}   // namespace ns_hkArray_clearAndDeallocate_hclSimpleMeshBoneDeformOperator
+
 // @f4 0x142b0e340
 namespace ns_init_hclSimpleMeshBoneDeformOperatorClass {
 extern unsigned char hclSimpleMeshBoneDeformOperatorClass_Members[];
@@ -249,8 +303,8 @@ extern void (*hclSimpleMeshBoneDeformOperatorTypeInfo_m_finishLoadedObjectFuncti
 extern void (*hclSimpleMeshBoneDeformOperatorTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hclSimpleMeshBoneDeformOperatorTypeInfo_m_vtable;
 extern unsigned __int64 hclSimpleMeshBoneDeformOperatorTypeInfo_m_size;
-extern char string_2237[];
-extern char string_2238[];
+extern char str_hclSimpleMeshBoneDeformOperator[];
+extern char str_hclSimpleMeshBoneDeformOperator_2[];
 void* getVtablehclSimpleMeshBoneDeformOperator();
 void finishLoadedObjecthclSimpleMeshBoneDeformOperator();
 void cleanupLoadedObjecthclSimpleMeshBoneDeformOperator();
@@ -258,8 +312,8 @@ void cleanupLoadedObjecthclSimpleMeshBoneDeformOperator();
 void init_hclSimpleMeshBoneDeformOperatorTypeInfo()
 {
 	void* pResult = getVtablehclSimpleMeshBoneDeformOperator();
-	hclSimpleMeshBoneDeformOperatorTypeInfo = string_2237;
-	hclSimpleMeshBoneDeformOperatorTypeInfo_m_scopedName = string_2238;
+	hclSimpleMeshBoneDeformOperatorTypeInfo = str_hclSimpleMeshBoneDeformOperator;
+	hclSimpleMeshBoneDeformOperatorTypeInfo_m_scopedName = str_hclSimpleMeshBoneDeformOperator_2;
 	hclSimpleMeshBoneDeformOperatorTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthclSimpleMeshBoneDeformOperator;
 	hclSimpleMeshBoneDeformOperatorTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthclSimpleMeshBoneDeformOperator;
 	hclSimpleMeshBoneDeformOperatorTypeInfo_m_vtable = pResult;

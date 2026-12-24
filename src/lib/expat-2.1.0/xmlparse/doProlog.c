@@ -124,11 +124,8 @@ typedef unsigned char XML_Bool;
 
 enum XML_Status {
   XML_STATUS_ERROR = 0,
-#define XML_STATUS_ERROR XML_STATUS_ERROR
   XML_STATUS_OK = 1,
-#define XML_STATUS_OK XML_STATUS_OK
   XML_STATUS_SUSPENDED = 2
-#define XML_STATUS_SUSPENDED XML_STATUS_SUSPENDED
 };
 
 enum XML_Error {
@@ -787,7 +784,6 @@ XML_GetFeatureList(void);
 #define ASCII_PIPE 0x7C
 #define ASCII_COMMA 0x2C
 
-#define doProlog doProlog_2
 extern const XML_Char str_CDATA[]; /* atypeCDATA */
 #define atypeCDATA str_CDATA
 extern const XML_Char str_ENTITIES[]; /* atypeENTITIES */
@@ -812,15 +808,7 @@ extern const XML_Char expat_externalSubsetName[]; /* externalSubsetName */
 #define externalSubsetName expat_externalSubsetName
 extern const XML_Char str_NOTATION[]; /* notationPrefix */
 #define notationPrefix str_NOTATION
-#define getAttributeId getAttributeId_2
-#define getElementType getElementType_2
 #define lookup lookup_2
-#define poolAppend poolAppend_2
-#define poolAppendString poolAppendString_2
-#define processXmlDecl processXmlDecl_2
-#define reportComment reportComment_2
-#define reportProcessingInstruction reportProcessingInstruction_2
-#define storeEntityValue storeEntityValue_2
 
 
 #if defined(__GNUC__) && defined(__i386__) && !defined(__MINGW32__)
@@ -854,7 +842,6 @@ extern const XML_Char str_NOTATION[]; /* notationPrefix */
 #endif 
 
 #ifdef __cplusplus
-#define inline inline
 #else
 #ifndef inline
 #define inline
@@ -1877,7 +1864,7 @@ normalizePublicId(XML_Char *publicId)
   *p = XML_T('\0');
 }
 enum XML_Error
-doProlog_2(XML_Parser parser,
+doProlog(XML_Parser parser,
          const ENCODING *enc,
          const char *s,
          const char *end,

@@ -23,17 +23,17 @@ void init_TutorialMenu_TutorialsShownA()
 // @f4 0x142acf400
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TutorialMenu {
 extern unsigned char EmptyIdentifierSC_TutorialMenu[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_TutorialMenu()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_TutorialMenu, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TutorialMenu, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TutorialMenu
 
 // @f4 0x142acf470
 namespace ns_init_g_TutorialMenuFactory {
-extern void* BSTSingletonSDMBase_pinstanceS_26;
+extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
 void* UI_ctor(const char* registry);
 uint64_t UI_RegisterMenu(void* manager, const char* name, void* callback, int flags);
@@ -41,12 +41,12 @@ void TMenuFactory_TutorialMenu_g_pTutorialMenuNameA_CreateMenu();
 
 uint64_t init_g_TutorialMenuFactory()
 {
-    if (!BSTSingletonSDMBase_pinstanceS_26)
+    if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
     {
-        BSTSingletonSDMBase_pinstanceS_26 = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
+        BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
     }
 
-    return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_26, "TutorialMenu", (void*)&TMenuFactory_TutorialMenu_g_pTutorialMenuNameA_CreateMenu, 0);
+    return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "TutorialMenu", (void*)&TMenuFactory_TutorialMenu_g_pTutorialMenuNameA_CreateMenu, 0);
 }
 }   // namespace ns_init_g_TutorialMenuFactory
 
@@ -63,12 +63,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

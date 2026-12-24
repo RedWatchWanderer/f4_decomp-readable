@@ -7,13 +7,13 @@
 // The engine's global operator new goes through its memory manager.
 inline void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
 
-extern __declspec(thread) uint32_t etMemContextS_2;   // the thread's memory context
+extern __declspec(thread) uint32_t etMemContextS;   // the thread's memory context
 
 // Files the allocations of a scope under one memory context.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 
     uint32_t uiPrevious;
 };
@@ -92,24 +92,24 @@ class BSTSmallArray : public BSTSmallArrayHeapAllocator<sizeof(T) * N>, public B
 };
 
 // the pool of released stream packets (no map name)
-extern BSTSmallArray<BSXAudio2DataSrc::StreamPacket*, 4> PacketPool_2;
-extern BSSpinLock PacketLock_2;   // its lock (no map name)
+extern BSTSmallArray<BSXAudio2DataSrc::StreamPacket*, 4> PacketPool;
+extern BSSpinLock PacketLock;   // its lock (no map name)
 
 // src: PC_PDB_2019 0x141af5950
 BSXAudio2DataSrc::StreamPacket* BSXAudio2DataSrc::GetStreamPacket()
 {
     MemoryContextScope kContext(0x31);
-    BSAutoLock<BSSpinLock> kLock(PacketLock_2);
+    BSAutoLock<BSSpinLock> kLock(PacketLock);
 
     StreamPacket* pPacket;
-    if (PacketPool_2.size == 0)
+    if (PacketPool.size == 0)
     {
         pPacket = new StreamPacket();
     }
     else
     {
-        pPacket = static_cast<StreamPacket**>(PacketPool_2.QBuffer())[PacketPool_2.size - 1];
-        --PacketPool_2.size;
+        pPacket = static_cast<StreamPacket**>(PacketPool.QBuffer())[PacketPool.size - 1];
+        --PacketPool.size;
         if (pPacket)
             ::new (pPacket) StreamPacket();   // a reused packet is constructed afresh
     }

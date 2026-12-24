@@ -1,15 +1,29 @@
 // Functions of game/ai/camera/FirstPersonState in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include <intrin.h>
+#include "NiPoint3.h"
+#include <xmmintrin.h>
 #include <cstring>
 #include "BSFixedString.h"
-#include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "Setting.h"
-#include <intrin.h>
 #include <stdint.h>
 
+// @f4 0x141242ff0
+namespace ns_FirstPersonState_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
+
+bool FirstPersonState_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_FirstPersonState_lambda_3917b636_operator_call
+
 // @f4 0x141243040
-namespace ns_lambda_4b841932_operator_call_FirstPersonState {
+namespace ns_FirstPersonState_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -17,26 +31,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_FirstPersonState(void* context, ManagedObject* const& object)
+bool FirstPersonState_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_FirstPersonState
+}   // namespace ns_FirstPersonState_lambda_4b841932_operator_call
 
 // @f4 0x1412430b0
-namespace ns_lambda_b4f61d57_operator_call_FirstPersonState {
+namespace ns_FirstPersonState_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -49,7 +63,7 @@ struct FlagHolder14b5 {
     MaskResponder14b5* consulted;    // 0x08
 };
 
-int lambda_b4f61d57_operator_call_FirstPersonState(FlagHolder14b5* self, void* unused, void* arg)
+int FirstPersonState_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
@@ -60,11 +74,11 @@ int lambda_b4f61d57_operator_call_FirstPersonState(FlagHolder14b5* self, void* u
     }
     return true;
 }
-}   // namespace ns_lambda_b4f61d57_operator_call_FirstPersonState
+}   // namespace ns_FirstPersonState_lambda_b4f61d57_operator_call
 
 // @f4 0x141243110
-namespace ns_lambda_8070c6ed_operator_call_FirstPersonState {
-// lambda_8070c6ed_operator_call_FirstPersonState: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
+namespace ns_FirstPersonState_lambda_8070c6ed_operator_call {
+// FirstPersonState_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
 
@@ -83,17 +97,17 @@ struct Callback {
     bool*              result;   // 00
     Checker* checker;  // 08
 
-    uint32_t lambda_8070c6ed_operator_call_FirstPersonState(void* a_key, Item* a_item);
+    uint32_t FirstPersonState_lambda_8070c6ed_operator_call(void* a_key, Item* a_item);
 };
 
-uint32_t Callback::lambda_8070c6ed_operator_call_FirstPersonState(void* a_key, Item* a_item)
+uint32_t Callback::FirstPersonState_lambda_8070c6ed_operator_call(void* a_key, Item* a_item)
 {
     if (a_item) {
         *result &= checker->Unk04(a_item);
     }
     return 1;
 }
-}   // namespace ns_lambda_8070c6ed_operator_call_FirstPersonState
+}   // namespace ns_FirstPersonState_lambda_8070c6ed_operator_call
 
 // @f4 0x141243150
 namespace ns_FirstPersonState_dtor {
@@ -136,9 +150,9 @@ struct Player
 };
 
 struct CameraEffects;
-extern CameraEffects* BSTSingletonSDMBase_pinstanceS_6;
+extern CameraEffects* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern Player* pPlayer_2;
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
@@ -160,12 +174,12 @@ struct FreeCameraState
 
 void FreeCameraState::FirstPersonState_Begin()
 {
-    PlayerCamera_RestoreCollidedActorFade(BSTSingletonSDMBase_pinstanceS_6);
+    PlayerCamera_RestoreCollidedActorFade(BSTSingletonSDMBase_pinstanceS_PlayerCamera);
     PlayerCharacter_Show1stPerson(pPlayer_2, true);
     locked = false;
     memcpy(&position, &pPlayer_2->position, sizeof(position));
 
-    rotation.Set(NiPoint3_ZERO_2, NiPoint3_ZERO_y, NiPoint3_ZERO_z);
+    rotation.Set(NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z);
     speedScale = 1.0f;
 }
 }   // namespace ns_FirstPersonState_Begin
@@ -268,10 +282,10 @@ struct NiPoint3 {
     float z;  // 8
 };
 
-extern const NiPoint3 NiPoint3_ZERO_2;  // NiPoint3::ZERO
+extern const NiPoint3 NiPoint3_ZERO;  // NiPoint3::ZERO
 
 // A scene graph object; only its world position is used here.  src: modding community (NiAVObject's world transform)
-struct NiAVObject_141243ba0 {
+struct LocalNiAVObject {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
@@ -311,7 +325,7 @@ public:
     uint64_t              unk38;         // 38
     uint64_t              unk40;         // 40
     uint64_t              unk48;         // 48
-    NiAVObject_141243ba0* cameraNode;    // 50
+    LocalNiAVObject* cameraNode;    // 50
 };
 
 void FirstPersonState::GetTranslation(NiPoint3& a_translation) const
@@ -322,9 +336,9 @@ void FirstPersonState::GetTranslation(NiPoint3& a_translation) const
         GetGeometryOffset(offset);
         a_translation -= offset;
     } else {
-        a_translation.x = NiPoint3_ZERO_2.x;
-        a_translation.y = NiPoint3_ZERO_2.y;
-        a_translation.z = NiPoint3_ZERO_2.z;
+        a_translation.x = NiPoint3_ZERO.x;
+        a_translation.y = NiPoint3_ZERO.y;
+        a_translation.z = NiPoint3_ZERO.z;
     }
 }
 }   // namespace ns_FirstPersonState_GetTranslation
@@ -537,7 +551,7 @@ struct Object3
 };
 
 extern int UserEvents_QTogglePOV_local_static_guard;
-extern void* BSTSingletonSDMBase_pinstanceS_85;
+extern void* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 extern void* UserEvents_QTogglePOV_TogglePOVStr;
 Object3* UserEvents_QZoomOut(void*);
 unsigned char PlayerControls_QAllowChangePOV(void*, void*);
@@ -547,7 +561,7 @@ void atexit_UserEvents_QTogglePOV_TogglePOVStr();
 
 bool FirstPersonState_ShouldHandleEvent(void* apArg1, Object* apArg2)
 {
-    unsigned char result = PlayerControls_QAllowChangePOV(BSTSingletonSDMBase_pinstanceS_85, apArg2);
+    unsigned char result = PlayerControls_QAllowChangePOV(BSTSingletonSDMBase_pinstanceS_PlayerControls, apArg2);
     if (result != 0)
     {
         if ((UserEvents_QTogglePOV_local_static_guard & 1) == 0)
@@ -711,7 +725,7 @@ struct NiPoint3 {
     float z;  // 8
 };
 
-extern const NiPoint3 NiPoint3_ZERO_2;  // NiPoint3::ZERO
+extern const NiPoint3 NiPoint3_ZERO;  // NiPoint3::ZERO
 
 // Copies a point component by component.
 inline void CopyPoint(NiPoint3& a_to, const NiPoint3& a_from)
@@ -722,7 +736,7 @@ inline void CopyPoint(NiPoint3& a_to, const NiPoint3& a_from)
 }
 
 // A scene graph object; only its world position is used here.  src: modding community (NiAVObject's world transform)
-struct NiAVObject_141243ba0;
+struct LocalNiAVObject;
 
 // The first-person camera state (the fields its GetTranslation and Revert use).  src: RTTI
 class FirstPersonState {
@@ -740,7 +754,7 @@ public:
     NiPoint3              offset;        // 34
     uint64_t              unk40;         // 40
     uint64_t              unk48;         // 48
-    NiAVObject_141243ba0* cameraNode;    // 50
+    LocalNiAVObject* cameraNode;    // 50
     uint64_t              unk58;         // 58
     uint64_t              unk60;         // 60
     float                 scale68;       // 68
@@ -761,7 +775,7 @@ void FirstPersonState::Revert(BGSLoadFormBuffer* a_buffer)
     unk70 = 0;
     unk60 = 0;
     unk74 = 0;
-    CopyPoint(offset, NiPoint3_ZERO_2);
+    CopyPoint(offset, NiPoint3_ZERO);
     scale7C = 1.0f;
     lastPosition.x = 3.402823466e+38f;
     lastPosition.y = 3.402823466e+38f;
@@ -865,10 +879,10 @@ public:
     int mode;
 };
 
-extern NiPoint3 NiPoint3_ZERO_2;
+extern NiPoint3 NiPoint3_ZERO;
 extern Actor* pPlayer_2;
 extern BGSEquipIndex BGSEquipIndex_DEFAULT;
-extern VATS* BSTSingletonSDMBase_pinstanceS_57;
+extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;
 extern SettingT<GameSettingCollection> fVATS1stPersonOffset;
 
 class FirstPersonState {
@@ -884,7 +898,7 @@ private:
 
 // src: PC_PDB_2019 0x141244460
 void FirstPersonState::GetGeometryOffset(NiPoint3& offset) const {
-    offset = NiPoint3_ZERO_2;
+    offset = NiPoint3_ZERO;
     if (pPlayer_2->IsWeaponDrawn()) {
         const BGSObjectInstanceT<TESObjectWEAP> weapon = pPlayer_2->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
         if (weapon.object && cameraNode) {
@@ -901,7 +915,7 @@ void FirstPersonState::GetGeometryOffset(NiPoint3& offset) const {
                 offset.y = scaled.m128_f32[1];
                 offset.z = scaled.m128_f32[2];
             }
-            if (BSTSingletonSDMBase_pinstanceS_57->mode)
+            if (BSTSingletonSDMBase_pinstanceS_VATS->mode)
                 offset.z = fVATS1stPersonOffset.uValue.f + offset.z;
         }
     }
@@ -1255,13 +1269,13 @@ public:
 };
 
 extern PlayerCharacter* pPlayer_2;   // PlayerCharacter singleton
-extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_6;      // PlayerCamera singleton
+extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;      // PlayerCamera singleton
 
 // src: PC_PDB_2019 0x1412447c0
 void FirstPersonState::Set3rdPersonSittingValues()
 {
     if (pPlayer_2->GetSitSleepState() == 3) {
-        PlayerCamera* pCamera = BSTSingletonSDMBase_pinstanceS_6;
+        PlayerCamera* pCamera = BSTSingletonSDMBase_pinstanceS_PlayerCamera;
         if (pCamera->IsInThirdPerson()) {
             const float fRotation = pPlayer_2->GetHeading() + fSittingRotation;
             pCamera->SetSittingRotationPitch(fRotation, fSittingPitch);
@@ -1273,123 +1287,123 @@ void FirstPersonState::Set3rdPersonSittingValues()
 }   // namespace ns_FirstPersonState_Set3rdPersonSittingValues
 
 // @f4 0x141244c10
-namespace ns_lambda_e455e94a_operator_call {
+namespace ns_FirstPersonState_lambda_e455e94a_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_e455e94a_operator_call(Target** slot)
+int FirstPersonState_lambda_e455e94a_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_e455e94a_operator_call
+}   // namespace ns_FirstPersonState_lambda_e455e94a_operator_call
 
 // @f4 0x141244c40
-namespace ns_lambda_f896ea49_operator_call {
+namespace ns_FirstPersonState_lambda_f896ea49_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_f896ea49_operator_call(Target** slot)
+int FirstPersonState_lambda_f896ea49_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_f896ea49_operator_call
+}   // namespace ns_FirstPersonState_lambda_f896ea49_operator_call
 
 // @f4 0x141244c70
-namespace ns_lambda_109f17f6_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_FirstPersonState_lambda_109f17f6_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_109f17f6_operator_call(unsigned int* apValue, void** appObject)
+bool FirstPersonState_lambda_109f17f6_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_109f17f6_operator_call
+}   // namespace ns_FirstPersonState_lambda_109f17f6_operator_call
 
 // @f4 0x141244cf0
-namespace ns_lambda_44772406_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_FirstPersonState_lambda_44772406_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_44772406_operator_call(unsigned int* apValue, void** appObject)
+bool FirstPersonState_lambda_44772406_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_44772406_operator_call
+}   // namespace ns_FirstPersonState_lambda_44772406_operator_call
 
 // @f4 0x141244d70
-namespace ns_lambda_3ec4664b_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_FirstPersonState_lambda_3ec4664b_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3ec4664b_operator_call(unsigned int* apValue, void** appObject)
+bool FirstPersonState_lambda_3ec4664b_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3ec4664b_operator_call
+}   // namespace ns_FirstPersonState_lambda_3ec4664b_operator_call
 
 // @f4 0x141244df0
-namespace ns_lambda_8a686edc_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
-void BSResource_Streamer_RescheduleEntry_TES_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_FirstPersonState_lambda_8a686edc_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_8a686edc_operator_call(unsigned int* apValue, void** appObject)
+bool FirstPersonState_lambda_8a686edc_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_TES_2(BSTSingletonSDMBase_pinstanceS_23 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_8a686edc_operator_call
+}   // namespace ns_FirstPersonState_lambda_8a686edc_operator_call
 
 // @f4 0x141244e70
-namespace ns_lambda_810e3d2a_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_16;
-void BSResource_Streamer_RescheduleEntry_TES(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_FirstPersonState_lambda_810e3d2a_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
+void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_810e3d2a_operator_call(unsigned int* apValue, void** appObject)
+bool FirstPersonState_lambda_810e3d2a_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_TES(BSTSingletonSDMBase_pinstanceS_16 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_810e3d2a_operator_call
+}   // namespace ns_FirstPersonState_lambda_810e3d2a_operator_call
 
 // @f4 0x141244f00
-namespace ns_lambda_32235baf_operator_call {
+namespace ns_FirstPersonState_lambda_32235baf_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_32235baf_operator_call(void*, void** handle)
+bool FirstPersonState_lambda_32235baf_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_32235baf_operator_call
+}   // namespace ns_FirstPersonState_lambda_32235baf_operator_call
 
 // @f4 0x141244f20
-namespace ns_lambda_32235baf_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_FirstPersonState_lambda_32235baf_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool lambda_32235baf_helper_func_cdecl(void* entry)
+bool FirstPersonState_lambda_32235baf_helper_func_cdecl(void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_32235baf_helper_func_cdecl
+}   // namespace ns_FirstPersonState_lambda_32235baf_helper_func_cdecl
 
 // @f4 0x141244f70
-namespace ns_lambda_8864f03b_operator_call {
+namespace ns_FirstPersonState_lambda_8864f03b_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1397,26 +1411,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_8864f03b_operator_call(void* context, ManagedObject* const& object)
+bool FirstPersonState_lambda_8864f03b_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_8864f03b_operator_call
+}   // namespace ns_FirstPersonState_lambda_8864f03b_operator_call
 
 // @f4 0x141244fc0
-namespace ns_lambda_8864f03b_helper_func_cdecl {
+namespace ns_FirstPersonState_lambda_8864f03b_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1424,26 +1438,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_8864f03b_helper_func_cdecl(ManagedObject* const& object)
+bool FirstPersonState_lambda_8864f03b_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_8864f03b_helper_func_cdecl
+}   // namespace ns_FirstPersonState_lambda_8864f03b_helper_func_cdecl
 
 // @f4 0x141245040
-namespace ns_lambda_a7d51d10_operator_call {
+namespace ns_FirstPersonState_lambda_a7d51d10_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1451,26 +1465,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_a7d51d10_operator_call(void* context, ManagedObject* const& object)
+bool FirstPersonState_lambda_a7d51d10_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_a7d51d10_operator_call
+}   // namespace ns_FirstPersonState_lambda_a7d51d10_operator_call
 
 // @f4 0x141245090
-namespace ns_lambda_a7d51d10_helper_func_cdecl {
+namespace ns_FirstPersonState_lambda_a7d51d10_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1478,80 +1492,80 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_a7d51d10_helper_func_cdecl(ManagedObject* const& object)
+bool FirstPersonState_lambda_a7d51d10_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_a7d51d10_helper_func_cdecl
+}   // namespace ns_FirstPersonState_lambda_a7d51d10_helper_func_cdecl
 
 // @f4 0x1412450f0
-namespace ns_lambda_99b3be92_operator_call {
+namespace ns_FirstPersonState_lambda_99b3be92_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_99b3be92_operator_call(void*, void** handle)
+bool FirstPersonState_lambda_99b3be92_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_lambda_99b3be92_operator_call
+}   // namespace ns_FirstPersonState_lambda_99b3be92_operator_call
 
 // @f4 0x141245110
-namespace ns_lambda_99b3be92_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_23;
+namespace ns_FirstPersonState_lambda_99b3be92_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* owner, void* entry);
 
-bool lambda_99b3be92_helper_func_cdecl(void* entry)
+bool FirstPersonState_lambda_99b3be92_helper_func_cdecl(void* entry)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, entry);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, entry);
     return true;
 }
-}   // namespace ns_lambda_99b3be92_helper_func_cdecl
+}   // namespace ns_FirstPersonState_lambda_99b3be92_helper_func_cdecl
 
 // @f4 0x141245140
-namespace ns_lambda_739c6263_operator_call {
+namespace ns_FirstPersonState_lambda_739c6263_operator_call {
 // The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_16;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_739c6263_operator_call(void*, void** handle)
+bool FirstPersonState_lambda_739c6263_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_16, handle);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, handle);
     return true;
 }
-}   // namespace ns_lambda_739c6263_operator_call
+}   // namespace ns_FirstPersonState_lambda_739c6263_operator_call
 
 // @f4 0x141245160
-namespace ns_lambda_739c6263_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_16;
+namespace ns_FirstPersonState_lambda_739c6263_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* owner, void* entry);
 
-bool lambda_739c6263_helper_func_cdecl(void* entry)
+bool FirstPersonState_lambda_739c6263_helper_func_cdecl(void* entry)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_16, entry);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, entry);
     return true;
 }
-}   // namespace ns_lambda_739c6263_helper_func_cdecl
+}   // namespace ns_FirstPersonState_lambda_739c6263_helper_func_cdecl
 
 // @f4 0x1412451b0
-namespace ns_lambda_1d6788e1_operator_call {
+namespace ns_FirstPersonState_lambda_1d6788e1_operator_call {
 struct EntryFilter { const uint8_t* acceptedType; void** receiver; };
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* receiver, const void* const* entry);
 
-int lambda_1d6788e1_operator_call(const EntryFilter* self, const void* const* entry)
+int FirstPersonState_lambda_1d6788e1_operator_call(const EntryFilter* self, const void* const* entry)
 {
     const void* incoming = *entry;
     uint8_t expected = *self->acceptedType;
@@ -1561,22 +1575,22 @@ int lambda_1d6788e1_operator_call(const EntryFilter* self, const void* const* en
     }
     return 1;
 }
-}   // namespace ns_lambda_1d6788e1_operator_call
+}   // namespace ns_FirstPersonState_lambda_1d6788e1_operator_call
 
 // @f4 0x1412451f0
-namespace ns_lambda_f0c2c854_operator_call {
+namespace ns_FirstPersonState_lambda_f0c2c854_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
-int lambda_f0c2c854_operator_call(void* apArg1)
+int FirstPersonState_lambda_f0c2c854_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
     return 1;
 }
-}   // namespace ns_lambda_f0c2c854_operator_call
+}   // namespace ns_FirstPersonState_lambda_f0c2c854_operator_call
 
 // @f4 0x141245230
-namespace ns_lambda_1f662d45_operator_call {
+namespace ns_FirstPersonState_lambda_1f662d45_operator_call {
 struct Form
 {
     uint64_t unk00;
@@ -1606,11 +1620,11 @@ struct Functor
     }
 };
 
-uint32_t lambda_1f662d45_operator_call(Functor* self, Form** form)
+uint32_t FirstPersonState_lambda_1f662d45_operator_call(Functor* self, Form** form)
 {
     return (*self)(form);
 }
-}   // namespace ns_lambda_1f662d45_operator_call
+}   // namespace ns_FirstPersonState_lambda_1f662d45_operator_call
 
 // @f4 0x142ac2b60
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FirstPersonState {
@@ -1660,76 +1674,76 @@ void InitIdentityMatrix()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_FirstPersonState
 
 // @f4 0x142ac2bf0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_FirstPersonState {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_FirstPersonState();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FirstPersonState {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FirstPersonState();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_FirstPersonState()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FirstPersonState()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_FirstPersonState);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FirstPersonState);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_FirstPersonState
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FirstPersonState
 
 // @f4 0x142ac2c00
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_FirstPersonState_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_FirstPersonState_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FirstPersonState {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FirstPersonState();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_FirstPersonState_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FirstPersonState()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_FirstPersonState_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FirstPersonState);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_FirstPersonState_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FirstPersonState
 
 // @f4 0x142ac2c10
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_FirstPersonState_3 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_FirstPersonState_3();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_FirstPersonState {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_FirstPersonState();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_FirstPersonState_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_FirstPersonState()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_FirstPersonState_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_FirstPersonState);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_FirstPersonState_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_FirstPersonState
 
 // @f4 0x142ac2c20
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_FirstPersonState_4 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_FirstPersonState_4();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_FirstPersonState {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_FirstPersonState();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_FirstPersonState_4()
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_FirstPersonState()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_FirstPersonState_4);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_FirstPersonState);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_FirstPersonState_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_FirstPersonState
 
 // @f4 0x142ac2c30
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_FirstPersonState_5 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_FirstPersonState_5();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_FirstPersonState {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_FirstPersonState();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_FirstPersonState_5()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_FirstPersonState()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_FirstPersonState_5);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_FirstPersonState);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_FirstPersonState_5
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_FirstPersonState
 
 // @f4 0x142ac2c40
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_FirstPersonState_6 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_FirstPersonState_6();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_FirstPersonState {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_FirstPersonState();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_FirstPersonState_6()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_FirstPersonState()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_FirstPersonState_6);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_FirstPersonState);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_FirstPersonState_6
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_FirstPersonState
 
 // @f4 0x142ac2c50
 namespace ns_init_DEG_15_FirstPersonState {
@@ -1768,11 +1782,11 @@ void init_DEG_90_FirstPersonState()
 // @f4 0x142ac2cb0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_FirstPersonState {
 extern unsigned char EmptyIdentifierSC_FirstPersonState[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_FirstPersonState()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_FirstPersonState, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_FirstPersonState, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_FirstPersonState
 
@@ -1799,7 +1813,7 @@ struct Object
 };
 
 extern Object* SettingT_INISettingCollection_pCollection;
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 extern float fFirstPersonSittingAngleLimit_G_uValue_str;
 extern float DEG_90_FirstPersonState;
 extern unsigned char fFirstPersonSittingAngleLimit_G[];
@@ -1810,11 +1824,11 @@ void atexit_fFirstPersonSittingAngleLimit_G();
 void init_fFirstPersonSittingAngleLimit_G()
 {
     fFirstPersonSittingAngleLimit_G_uValue_str = DEG_90_FirstPersonState;
-    int value = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    int value = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection(DEG_90_FirstPersonState);
     SettingT_INISettingCollection_pCollection->vf1(fFirstPersonSittingAngleLimit_G);
-    etMemContextS_2 = value;
+    etMemContextS = value;
     atexit_atonexit(atexit_fFirstPersonSittingAngleLimit_G);
 }
 }   // namespace ns_init_fFirstPersonSittingAngleLimit_G
@@ -1946,58 +1960,58 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Fir
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FirstPersonState
 
 // @f4 0x142bee6d0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_FirstPersonState {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FirstPersonState {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_FirstPersonState()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FirstPersonState()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_FirstPersonState
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FirstPersonState
 
 // @f4 0x142bee6e0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_FirstPersonState_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FirstPersonState {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_FirstPersonState_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FirstPersonState()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_FirstPersonState_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FirstPersonState
 
 // @f4 0x142bee6f0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_FirstPersonState_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_FirstPersonState {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_FirstPersonState_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_FirstPersonState()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_FirstPersonState_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_FirstPersonState
 
 // @f4 0x142bee700
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_FirstPersonState_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_FirstPersonState {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_FirstPersonState_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_FirstPersonState()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_FirstPersonState_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_FirstPersonState
 
 // @f4 0x142bee710
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_FirstPersonState_5 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_FirstPersonState {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_FirstPersonState_5()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_FirstPersonState()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_FirstPersonState_5
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_FirstPersonState
 
 // @f4 0x142bee720
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_FirstPersonState_6 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_FirstPersonState {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_FirstPersonState_6()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_FirstPersonState()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_FirstPersonState_6
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_FirstPersonState
 
 // @f4 0x142beea70
 namespace ns_atexit_fFirstPersonSittingAngleLimit_G {

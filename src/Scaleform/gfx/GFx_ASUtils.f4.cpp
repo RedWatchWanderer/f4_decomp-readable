@@ -7,7 +7,7 @@ namespace ns_Scaleform_GFx_NumberUtil_StringToInt {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_ASUtils.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
 // Note: __forceinline is the library's own SF_INLINE (Kernel/SF_Types.h:388) on readDigit (GFx/GFx_ASUtils.cpp:953).
-// Note: String::DataDesc / HeapType unions are from the library's Kernel/SF_String.h; Scaleform_Memory_pGlobalHeap = global heap pointer, GFxNaN_Bytes_GFx_ASUtils = GFxNaN_Bytes.
+// Note: String::DataDesc / HeapType unions are from the library's Kernel/SF_String.h; Scaleform_Memory_pGlobalHeap = global heap pointer, GFxNaN_Bytes = GFxNaN_Bytes.
 // src: PC_PDB_2019 0x1421aed80
 namespace Scaleform {
 typedef size_t              UPInt;
@@ -164,7 +164,7 @@ namespace Scaleform {
 namespace GFx {
     typedef Scaleform::Double Double;
 }}
-extern const Scaleform::UByte GFxNaN_Bytes_GFx_ASUtils[8];   // GFxNaN_Bytes, GFx_ASUtils.cpp
+extern const Scaleform::UByte GFxNaN_Bytes[8];   // GFxNaN_Bytes, GFx_ASUtils.cpp
 namespace Scaleform { namespace GFx {
 namespace ASUtils {
 inline bool IsWhiteSpace(UInt32 c)
@@ -188,7 +188,7 @@ inline UInt32 SkipWhiteSpace(const String& str)
 }
 }
 namespace NumberUtil {
-inline GFx::Double __cdecl NaN()               { Double v; memcpy(&v, ns_Scaleform_GFx_NumberUtil_StringToInt::GFxNaN_Bytes_GFx_ASUtils              , sizeof(v)); return v; }
+inline GFx::Double __cdecl NaN()               { Double v; memcpy(&v, ns_Scaleform_GFx_NumberUtil_StringToInt::GFxNaN_Bytes              , sizeof(v)); return v; }
 __forceinline  SInt32 readDigit (char c)
 {
     if (c >= '0' && c <= '9')

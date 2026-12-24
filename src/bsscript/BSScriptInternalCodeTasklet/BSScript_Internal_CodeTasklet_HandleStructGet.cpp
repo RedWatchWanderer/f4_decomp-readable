@@ -164,7 +164,7 @@ public:
 
 }  // namespace ByteCode
 
-struct ScrapArgs_142777030 {
+struct ScrapArgs {
     ByteCode::Argument memberArg;
     ByteCode::Argument structVarArg;
     ByteCode::Argument destVarArg;
@@ -172,7 +172,7 @@ struct ScrapArgs_142777030 {
 
 }  // namespace BSScript
 
-struct CachedMessage_142777030 {
+struct CachedMessage {
     const void* vtable;
     const void* captured;
     char textBuf[8];
@@ -180,14 +180,14 @@ struct CachedMessage_142777030 {
 
 namespace BSScript {
 
-struct ScrapFrame_142777030 {
-    ScrapFrame_142777030()
+struct ScrapFrame {
+    ScrapFrame()
     {
         args.destVarArg.Init();
         args.structVarArg.Init();
         args.memberArg.Init();
     }
-    ~ScrapFrame_142777030()
+    ~ScrapFrame()
     {
         args.memberArg.Destroy();
         args.structVarArg.Destroy();
@@ -197,8 +197,8 @@ struct ScrapFrame_142777030 {
     const char* svarNameBuf;
     Variable* pstructVar;
     const void* pCap;
-    ScrapArgs_142777030 args;
-    CachedMessage_142777030 kMsg;
+    ScrapArgs args;
+    CachedMessage kMsg;
 };
 
 namespace Internal {
@@ -237,7 +237,7 @@ extern const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_3ec8a23
 void BSScript::Internal::CodeTasklet::HandleStructGet(BSBitReader& arArgStream)
 {
     Variable* pmemberVar;
-    ScrapFrame_142777030 f;
+    ScrapFrame f;
 
     bool bRead = (ByteCode::Argument::ReadBitStream(f.args.destVarArg, arArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0);
     bRead = (ByteCode::Argument::ReadBitStream(f.args.structVarArg, arArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0) && bRead;

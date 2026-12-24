@@ -9,7 +9,7 @@
 // @f4 0x141afaf40
 namespace ns_BSXAudio2GameSound_SyncOpen {
 // src: checked FO4 clone template; target reference-counted object creation and assignment. Field defaults, base constructor/copy bindings and TLS category recovered independently.
-extern __declspec(thread) unsigned etMemContextS_2;struct Tag{unsigned old;Tag(unsigned v):old(etMemContextS_2){etMemContextS_2=v;}~Tag(){etMemContextS_2=old;}};extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
+extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned v):old(etMemContextS){etMemContextS=v;}~Tag(){etMemContextS=old;}};extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
 struct Ctor_BSXAudio2DataSrc_ctor{virtual ~Ctor_BSXAudio2DataSrc_ctor();long refs;unsigned fieldC;void* f10;void* f18;void* f20;void* f28;void* f30;void* f38;void* f40;void* f48;void* f50;void* f58;void* f60;void* f68;void* f70;void* f78;void* f80;void* f88;void* f90;void* f98;void* fa0;void* fa8;void* fb0;void* fb8;void* fc0;void* fc8;void* fd0;void* fd8;Ctor_BSXAudio2DataSrc_ctor();bool BSXAudio2DataSrc_DoQueuedSyncOpen(void*);};
 struct Object{void* f0;void* f8;void* f10;void* f18;void* f20;void* f28;void* f30;void* f38;void* f40;void* f48;void* f50;void* f58;void* f60;Ctor_BSXAudio2DataSrc_ctor* item;void* f70;void* f78;void* f80;void* f88;void* f90;unsigned flags;void BSGameSound_OpenResult(unsigned);void BSXAudio2GameSound_SyncOpen();};
 void Object::BSXAudio2GameSound_SyncOpen(){Tag tag(0x2f);flags|=1;if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);void* memory=MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(Ctor_BSXAudio2DataSrc_ctor),0,false);Ctor_BSXAudio2DataSrc_ctor* next=memory?new(memory)Ctor_BSXAudio2DataSrc_ctor:0;Ctor_BSXAudio2DataSrc_ctor*old=item;if(next!=old){if(next)_InterlockedIncrement(&next->refs);item=next;if(old&&_InterlockedDecrement(&old->refs)==0)delete old;}BSGameSound_OpenResult(item->BSXAudio2DataSrc_DoQueuedSyncOpen(&f48));}
@@ -17,13 +17,13 @@ void Object::BSXAudio2GameSound_SyncOpen(){Tag tag(0x2f);flags|=1;if(MemoryManag
 
 // @f4 0x141afb020
 namespace ns_BSXAudio2GameSound_StartAsyncOpen {
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 
 class ScopedAudioMemoryContext {
     unsigned previous;
 public:
-    ScopedAudioMemoryContext() : previous(etMemContextS_2) { etMemContextS_2 = 0x2f; }
-    ~ScopedAudioMemoryContext() { etMemContextS_2 = previous; }
+    ScopedAudioMemoryContext() : previous(etMemContextS) { etMemContextS = 0x2f; }
+    ~ScopedAudioMemoryContext() { etMemContextS = previous; }
 };
 
 namespace BSResource {
@@ -91,8 +91,8 @@ bool BSXAudio2GameSound::StartAsyncOpen()
 
 // @f4 0x141afb1f0
 namespace ns_BSXAudio2GameSound_HandleExternalOpen {
-extern __declspec(thread) int etMemContextS_2;
-struct Context { int previous;Context(int value):previous(etMemContextS_2){etMemContextS_2=value;}~Context(){etMemContextS_2=previous;} };
+extern __declspec(thread) int etMemContextS;
+struct Context { int previous;Context(int value):previous(etMemContextS){etMemContextS=value;}~Context(){etMemContextS=previous;} };
 
 extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
 struct Entry{virtual void Destroy(unsigned);long count;Entry* BSXAudio2DataSrc_ctor();bool BSXAudio2DataSrc_InitWithExternalData(void*);};
@@ -103,11 +103,11 @@ void Object::BSXAudio2GameSound_HandleExternalOpen(){Context context(0x2f);bool 
 
 // @f4 0x141afb310
 namespace ns_BSXAudio2GameSound_Prepare {
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
   unsigned previous;
-  MemoryContext(unsigned context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  MemoryContext(unsigned context) : previous(etMemContextS) { etMemContextS = context; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 
 struct IXAudio2SourceVoice;
@@ -309,7 +309,7 @@ struct BSSpeakerPosition
     float fData[8];
 };
 
-void MixToSpeakerConfig_float_8_u_int_float(const BSSpeakerPosition& arPosition, uint32_t auiChannelMask, float* apLevels);
+void MixToSpeakerConfig(const BSSpeakerPosition& arPosition, uint32_t auiChannelMask, float* apLevels);
 
 class BSISoundOutputModel
 {
@@ -480,7 +480,7 @@ void BSXAudio2GameSound::OutputModelChangedImpl()
         {
             BSSpeakerPosition position;
             pOutputModel->GetSpeakerPosition(DSPSettings.SrcChannelCount, i, position);
-            MixToSpeakerConfig_float_8_u_int_float(position, BSXAudio2GameSound_pAudioImplementation->QChannelMask(), pLevels);
+            MixToSpeakerConfig(position, BSXAudio2GameSound_pAudioImplementation->QChannelMask(), pLevels);
             for (uint32_t j = 0; j < DSPSettings.DstChannelCount; ++j)
                 DSPSettings.pMatrixCoefficients[DSPSettings.SrcChannelCount * j + i] = pLevels[j];
         }
@@ -769,9 +769,9 @@ struct BSIAudioEffectChain {
 };
 struct ScrapBuffer {
   XAUDIO2_EFFECT_DESCRIPTOR *data;
-  void MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(size_t, unsigned);
+  void MemoryManager_AutoScrapBuffer_ctor_uint64(size_t, unsigned);
   void MemoryManager_AutoScrapBuffer_dtor();
-  ScrapBuffer(size_t bytes, unsigned align) { MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(bytes, align); }
+  ScrapBuffer(size_t bytes, unsigned align) { MemoryManager_AutoScrapBuffer_ctor_uint64(bytes, align); }
   ~ScrapBuffer() { MemoryManager_AutoScrapBuffer_dtor(); }
 };
 struct BSAudioDataSrcBase {

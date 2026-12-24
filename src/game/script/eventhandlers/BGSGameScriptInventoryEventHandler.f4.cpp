@@ -11,12 +11,12 @@
 
 // @f4 0x141326bb0
 namespace ns_GameScript_InventoryEventHandler_DropAllRunningData {
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 struct AllocationTagScope {
     int previous;
-    AllocationTagScope(int tag) { previous = etMemContextS_2; etMemContextS_2 = tag; }
-    ~AllocationTagScope() { etMemContextS_2 = previous; }
+    AllocationTagScope(int tag) { previous = etMemContextS; etMemContextS = tag; }
+    ~AllocationTagScope() { etMemContextS = previous; }
 };
 
 struct AutoLock {
@@ -42,8 +42,8 @@ struct InventoryEventHandler {
     FilterEntry* entries;
 };
 
-void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptInventoryEventHandler(FilterEntry* entry, void** value);
-void BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptInventoryEventHandler(FilterEntry* entry);
+void BSTScatterTableKernel_NoOpFunctor_InventoryFilter(FilterEntry* entry, void** value);
+void BSTScatterTableDefaultKVStorage_dtor_InventoryFilter(FilterEntry* entry);
 
 void GameScript_InventoryEventHandler_DropAllRunningData(InventoryEventHandler* handler)
 {
@@ -56,9 +56,9 @@ void GameScript_InventoryEventHandler_DropAllRunningData(InventoryEventHandler* 
             do {
                 remaining--;
                 if (entry->next) {
-                    BSTScatterTableKernel_NoOpFunctor_BGSGameScriptInventoryEventHandler(entry, &entry->value);
+                    BSTScatterTableKernel_NoOpFunctor_InventoryFilter(entry, &entry->value);
                     entry->next = 0;
-                    BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptInventoryEventHandler(entry);
+                    BSTScatterTableDefaultKVStorage_dtor_InventoryFilter(entry);
                 }
                 entry++;
             } while (remaining);
@@ -173,7 +173,7 @@ public:
     const_iterator itEnd = end();
     BSContainer::ForEachResult eResult = BSContainer::kContinue;
     for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
-      eResult = arFunctor.lambda_131d4fd0_operator_call(it.pEntry->kKey, it.pEntry->kValue);
+      eResult = arFunctor.BGSGameScriptInventoryEventHandler_lambda_131d4fd0_operator_call(it.pEntry->kKey, it.pEntry->kValue);
   }
   const_iterator begin() const { return const_iterator(pEntries, uiCapacity); }
   const_iterator end() const { return const_iterator(pEntries ? pEntries + uiCapacity : 0); }
@@ -219,7 +219,7 @@ public:
   typedef BSTHashMap<BSTSmartPointer<BSScript::Object>, BSTSmartPointer<Internal::InventoryFilter> > FilterMap;
   // The SaveGame lambda's captures; its call operator is out of line (a lambda type cannot be named here).
   struct SaveFilterFunctor {
-    BSContainer::ForEachResult lambda_131d4fd0_operator_call(const BSTSmartPointer<BSScript::Object> &arObject,
+    BSContainer::ForEachResult BGSGameScriptInventoryEventHandler_lambda_131d4fd0_operator_call(const BSTSmartPointer<BSScript::Object> &arObject,
                        const BSTSmartPointer<Internal::InventoryFilter> &arFilter) const;
     bool *pbResult;
     BSStorage *pStorage;
@@ -251,17 +251,17 @@ bool InventoryEventHandler::SaveGame(const BSScript::IVMSaveLoadInterface &arInt
 
 // @f4 0x141327160
 namespace ns_GameScript_InventoryEventHandler_AddInventoryEventFilter {
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 
 class AutoMemContext {
 public:
-    AutoMemContext(uint32_t context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~AutoMemContext() { etMemContextS_2 = previous; }
+    AutoMemContext(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
+    ~AutoMemContext() { etMemContextS = previous; }
 
     uint32_t previous;
 };
 
-extern uint32_t BSTScatterTableKernel_deadbeef_12;
+extern uint32_t BSTScatterTableKernel_deadbeef_uint_BSTSetKeyValuePolicy;
 
 class TESForm;
 
@@ -508,7 +508,7 @@ class BSTScatterTableBase : public BSTScatterTableKernel<Traits>, public Traits:
 public:
     typedef BSTScatterTableKernel<Traits> Kernel;
 
-    BSTScatterTableBase() : BSTScatterTableKernel<Traits>(reinterpret_cast<typename Kernel::Entry*>(&BSTScatterTableKernel_deadbeef_12)) { this->entries = 0; }
+    BSTScatterTableBase() : BSTScatterTableKernel<Traits>(reinterpret_cast<typename Kernel::Entry*>(&BSTScatterTableKernel_deadbeef_uint_BSTSetKeyValuePolicy)) { this->entries = 0; }
 protected:
     ~BSTScatterTableBase();
     template <class K, class V, template <class, class> class Table>
@@ -606,13 +606,13 @@ namespace ns_GameScript_InventoryEventHandler_RemoveInventoryEventFilter {
 // GameScript::InventoryEventHandler::RemoveInventoryEventFilter (0x1413273c0): takes one form out of a script
 // object's inventory event filter, and drops the filter once it is empty.
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // the thread's memory context id
+extern __declspec(thread) unsigned int etMemContextS;   // the thread's memory context id
 
 // Files the allocations of a scope under one memory context.
 struct MemoryContextScope
 {
-    MemoryContextScope(unsigned int auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(unsigned int auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 
     unsigned int uiPrevious;
 };
@@ -989,7 +989,7 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
                                                                       8> >
 {
 public:
-    bool BSTHashMapBase_Remove_BGSGameScriptInventoryEventHandler(const Key& akKey);     // BSTHashMapBase<...>::Remove
+    bool BSTHashMapBase_Remove_InventoryFilter(const Key& akKey);     // BSTHashMapBase<...>::Remove
 };
 
 struct BSTSmartPointerIntrusiveRefCount
@@ -1067,8 +1067,8 @@ namespace GameScript
                                                                              BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, BSTSetKeyValuePolicy> >,
                                                                              8> >
             {
-                ~FormSet() { BSTScatterTableBase_dtor_ExtraDataList(); }
-                void BSTScatterTableBase_dtor_ExtraDataList();       // ~BSTScatterTableBase
+                ~FormSet() { BSTScatterTableBase_dtor_uint_BSTSetKeyValuePolicy(); }
+                void BSTScatterTableBase_dtor_uint_BSTSetKeyValuePolicy();       // ~BSTScatterTableBase
             } kForms;                       // 10
         };
     }
@@ -1095,7 +1095,7 @@ void GameScript::InventoryEventHandler::RemoveInventoryEventFilter(const BSTSmar
     {
         pFilter->RemoveFilter(apFilter);
         if (pFilter->Empty())
-            InventoryFilters.BSTHashMapBase_Remove_BGSGameScriptInventoryEventHandler(apObject);
+            InventoryFilters.BSTHashMapBase_Remove_InventoryFilter(apObject);
     }
 }
 }   // namespace ns_GameScript_InventoryEventHandler_RemoveInventoryEventFilter
@@ -1105,13 +1105,13 @@ namespace ns_GameScript_InventoryEventHandler_RemoveAllInventoryEventFilters {
 // GameScript::InventoryEventHandler::RemoveAllInventoryEventFilters (0x141327540): drops every inventory event
 // filter a script object registered.
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // the thread's memory context id
+extern __declspec(thread) unsigned int etMemContextS;   // the thread's memory context id
 
 // Files the allocations of a scope under one memory context.
 struct MemoryContextScope
 {
-    MemoryContextScope(unsigned int auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(unsigned int auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 
     unsigned int uiPrevious;
 };
@@ -1558,7 +1558,7 @@ void GameScript::InventoryEventHandler::RemoveAllInventoryEventFilters(const BST
 }   // namespace ns_GameScript_InventoryEventHandler_RemoveAllInventoryEventFilters
 
 // @f4 0x141327ad0
-namespace ns_GameScript_InventoryEventHandler_ProcessEvent_HolotapePlayEvent_BSTEventSource_HolotapePlayEvent {
+namespace ns_GameScript_InventoryEventHandler_ProcessEvent_HolotapePlayEvent {
 typedef unsigned __int64 VMHandle;
 enum BSEventNotifyControl { kContinue, kStop };
 template <class E> class BSTEventSource;
@@ -1624,11 +1624,11 @@ class SingleObjectRefrHandleArgument;
 }
 using GameScript::SingleObjectRefrHandleArgument;
 typedef std::function<bool(BSScrapArray<BSScript::Variable> &)> ArgFunction;
-extern ArgFunction BSCore_CreateThreadScrapFunction_GameScript_SingleObjectRefrHandleArgument(SingleObjectRefrHandleArgument &&);
+extern ArgFunction BSCore_CreateThreadScrapFunction_SingleObjectRefrHandleArgument(SingleObjectRefrHandleArgument &&);
 struct Arguments {
   ArgFunction fn;
   Arguments(SingleObjectRefrHandleArgument &&a)
-      : fn(BSCore_CreateThreadScrapFunction_GameScript_SingleObjectRefrHandleArgument(static_cast<SingleObjectRefrHandleArgument &&>(a))) {}
+      : fn(BSCore_CreateThreadScrapFunction_SingleObjectRefrHandleArgument(static_cast<SingleObjectRefrHandleArgument &&>(a))) {}
 };
 struct Filter {
   std::function<bool(const ScriptPointer<BSScript::Object> &)> fn;
@@ -1673,19 +1673,19 @@ public:
 } // namespace GameScript
 
 extern SingleObjectRefrHandleArgument
-GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer_TESObjectREFR_BSScript_IVirtualMachine(const NiPointer<TESObjectREFR> &, IVirtualMachine &);
+GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer(const NiPointer<TESObjectREFR> &, IVirtualMachine &);
 extern VMHandle GameScript_HandlePolicy_GetHandleForInventoryID(unsigned short, unsigned);
 extern void GameVM_SendEventToRelated(const GameVM *, VMHandle, const BSFixedString &,
                           const Arguments &, const Filter &, const Callback &);
 extern void GameVM_SendEventToObjectAndRelated(const GameVM *, VMHandle, const BSFixedString &,
                           const Arguments &, const Filter &, const Callback &);
 extern BSFixedString sOnHolotapePlayEventC;
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 
 struct ScriptContext {
   unsigned previous;
-  ScriptContext() : previous(etMemContextS_2) { etMemContextS_2 = 18; }
-  ~ScriptContext() { etMemContextS_2 = previous; }
+  ScriptContext() : previous(etMemContextS) { etMemContextS = 18; }
+  ~ScriptContext() { etMemContextS = previous; }
 };
 namespace GameScript {
 class InventoryEventHandler : public BSTEventSink<HolotapeChatterEvent>,
@@ -1713,7 +1713,7 @@ InventoryEventHandler::ProcessEvent(const HolotapePlayEvent &arEvt,
     if (hasEffect) {
       VMHandle effect = GameScript_HandlePolicy_GetHandleForInventoryID(arEvt.effectID, arEvt.targetFormID);
       Filter filter;
-      pVM->SendEvent(effect, sOnHolotapePlayEventC, GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer_TESObjectREFR_BSScript_IVirtualMachine(arEvt.player, *pVM),
+      pVM->SendEvent(effect, sOnHolotapePlayEventC, GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer(arEvt.player, *pVM),
                      filter, Callback());
     }
     if (arEvt.form) {
@@ -1722,21 +1722,21 @@ InventoryEventHandler::ProcessEvent(const HolotapePlayEvent &arEvt,
       if (hasEffect) {
         Filter filter;
         GameVM_SendEventToRelated(&rGameVM, handle, sOnHolotapePlayEventC,
-                      GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer_TESObjectREFR_BSScript_IVirtualMachine(arEvt.player, *pVM), filter, Callback());
+                      GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer(arEvt.player, *pVM), filter, Callback());
       } else {
         Filter filter;
         GameVM_SendEventToObjectAndRelated(&rGameVM, handle, sOnHolotapePlayEventC,
-                      GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer_TESObjectREFR_BSScript_IVirtualMachine(arEvt.player, *pVM), filter, Callback());
+                      GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer(arEvt.player, *pVM), filter, Callback());
       }
     }
   }
   return kContinue;
 }
 } // namespace GameScript
-}   // namespace ns_GameScript_InventoryEventHandler_ProcessEvent_HolotapePlayEvent_BSTEventSource_HolotapePlayEvent
+}   // namespace ns_GameScript_InventoryEventHandler_ProcessEvent_HolotapePlayEvent
 
 // @f4 0x141328570
-namespace ns_GameScript_InventoryEventHandler_ProcessEvent_TESEquipEvent_BSTEventSource_TESEquipEvent {
+namespace ns_GameScript_InventoryEventHandler_ProcessEvent_TESEquipEvent {
 typedef unsigned __int64 VMHandle;
 enum BSEventNotifyControl { kContinue, kStop };
 template <class E> class BSTEventSource;
@@ -1747,12 +1747,12 @@ public:
 };
 class GameVM;
 class BSFixedString;
-extern BSFixedString *BSFixedString_ctor_BSFixedString(BSFixedString *, const BSFixedString &);
+extern BSFixedString *BSFixedString_ctor_2(BSFixedString *, const BSFixedString &);
 extern void BSFixedString_dtor(BSFixedString *);
 class BSFixedString {
 public:
   const char *data;
-  BSFixedString(const BSFixedString &key) { BSFixedString_ctor_BSFixedString(this, key); }
+  BSFixedString(const BSFixedString &key) { BSFixedString_ctor_2(this, key); }
   ~BSFixedString() { BSFixedString_dtor(this); }
 };
 struct RefCountBase {
@@ -1844,11 +1844,11 @@ struct ArgFunction {
     }
   }
 };
-extern ArgFunction BSCore_CreateThreadScrapFunction_GameScript_SingleActorArgument(SingleActorArgument &&);
+extern ArgFunction BSCore_CreateThreadScrapFunction_SingleActorArgument(SingleActorArgument &&);
 struct Arguments {
   ArgFunction fn;
   Arguments(SingleActorArgument &&a)
-      : fn(BSCore_CreateThreadScrapFunction_GameScript_SingleActorArgument(static_cast<SingleActorArgument &&>(a))) {}
+      : fn(BSCore_CreateThreadScrapFunction_SingleActorArgument(static_cast<SingleActorArgument &&>(a))) {}
   typedef BSTThreadScrapSTLAllocator<void> Alloc;
   template <class C> void Reset(const C &capture, Alloc) {
     fn.impl = new typename C::Impl(capture);
@@ -1897,7 +1897,7 @@ public:
 };
 } // namespace GameScript
 
-extern SingleActorArgument GameScript_SingleActorArgument_ctor_NiPointer_TESObjectREFR_BSScript_IVirtualMachine(const NiPointer<TESObjectREFR> &,
+extern SingleActorArgument GameScript_SingleActorArgument_ctor_NiPointer(const NiPointer<TESObjectREFR> &,
                                          IVirtualMachine &);
 extern VMHandle GameScript_HandlePolicy_GetHandleForInventoryID(unsigned short, unsigned);
 extern TESForm *TESForm_GetFormByNumericID(unsigned);
@@ -1907,19 +1907,19 @@ extern void GameVM_SendEventToObjectAndRelated(const GameVM *, VMHandle, const B
                           const Arguments &, const Filter &, const Callback &);
 extern BSFixedString sOnEquippedEventC, sOnItemEquippedEventC, sOnItemUnequippedEventC,
     sOnUnequippedEventC;
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 
 struct ScriptContext {
   unsigned previous;
-  ScriptContext() : previous(etMemContextS_2) { etMemContextS_2 = 18; }
-  ~ScriptContext() { etMemContextS_2 = previous; }
+  ScriptContext() : previous(etMemContextS) { etMemContextS = 18; }
+  ~ScriptContext() { etMemContextS = previous; }
 };
-extern ArgMethods std_Func_impl_vftable_86;
+extern ArgMethods std_Func_impl_vftable_lambda_0bc23d5b;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *, unsigned *);
 extern void *MemoryManager_GetThreadScrapHeap(void *);
-extern void *ScrapHeap_Allocate_u_int64_u_int64(void *, size_t, size_t);
+extern void *ScrapHeap_Allocate(void *, size_t, size_t);
 namespace GameScript {
 class InventoryEventHandler;
 }
@@ -1935,11 +1935,11 @@ struct ActorArguments : ArgImpl {
   typedef BSTThreadScrapSTLAllocator<ActorArguments> Allocator;
   Allocator allocator;
   ActorArguments(const ActorCapture &c, Allocator a = Allocator())
-      : ArgImpl(&std_Func_impl_vftable_86), capture(c), allocator(a) {}
+      : ArgImpl(&std_Func_impl_vftable_lambda_0bc23d5b), capture(c), allocator(a) {}
   static void *operator new(size_t size) throw() {
     if (MemoryManager_Instance_uiinitFence != 2)
       MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return ScrapHeap_Allocate_u_int64_u_int64(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
+    return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
   }
 };
 namespace GameScript {
@@ -1980,7 +1980,7 @@ InventoryEventHandler::ProcessEvent(const TESEquipEvent &arEvt,
     if (hasUniqueID) {
       VMHandle effect = GameScript_HandlePolicy_GetHandleForInventoryID(arEvt.uniqueID, arEvt.actor.ptr->formID);
       Filter filter;
-      pVM->SendEvent(effect, sobjFuncName, GameScript_SingleActorArgument_ctor_NiPointer_TESObjectREFR_BSScript_IVirtualMachine(arEvt.actor, *pVM),
+      pVM->SendEvent(effect, sobjFuncName, GameScript_SingleActorArgument_ctor_NiPointer(arEvt.actor, *pVM),
                      filter, Callback());
     }
     if (prefr) {
@@ -1988,21 +1988,21 @@ InventoryEventHandler::ProcessEvent(const TESEquipEvent &arEvt,
       if (hasUniqueID) {
         Filter filter;
         GameVM_SendEventToRelated(&rGameVM, handle, sobjFuncName,
-                      GameScript_SingleActorArgument_ctor_NiPointer_TESObjectREFR_BSScript_IVirtualMachine(arEvt.actor, *pVM), filter, Callback());
+                      GameScript_SingleActorArgument_ctor_NiPointer(arEvt.actor, *pVM), filter, Callback());
       } else {
         Filter filter;
         GameVM_SendEventToObjectAndRelated(&rGameVM, handle, sobjFuncName,
-                      GameScript_SingleActorArgument_ctor_NiPointer_TESObjectREFR_BSScript_IVirtualMachine(arEvt.actor, *pVM), filter, Callback());
+                      GameScript_SingleActorArgument_ctor_NiPointer(arEvt.actor, *pVM), filter, Callback());
       }
     }
   }
   return kContinue;
 }
 } // namespace GameScript
-}   // namespace ns_GameScript_InventoryEventHandler_ProcessEvent_TESEquipEvent_BSTEventSource_TESEquipEvent
+}   // namespace ns_GameScript_InventoryEventHandler_ProcessEvent_TESEquipEvent
 
 // @f4 0x141329d60
-namespace ns_lambda_ffd3f523_operator_call {
+namespace ns_BGSGameScriptInventoryEventHandler_lambda_ffd3f523_operator_call {
 // Private stand-in types (no shared BSScript header).
 struct ScriptVariable;
 struct TypeInfo {
@@ -2040,11 +2040,11 @@ extern bool BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(Arguments *
 extern ScriptVariable BSScript_Internal_CreateVarFromValue_TESForm_BGSGameScriptInventoryEventHandler(void *aObject, ScriptVM *aVM);
 extern ScriptVariable BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptInventoryEventHandler(void *aObject, ScriptVM *aVM);
 
-extern __declspec(thread) unsigned etMemContextS_2;  // thread memory context
+extern __declspec(thread) unsigned etMemContextS;  // thread memory context
 struct ScriptContext {
   unsigned previous;
-  ScriptContext() : previous(etMemContextS_2) { etMemContextS_2 = 0x12; }
-  ~ScriptContext() { etMemContextS_2 = previous; }
+  ScriptContext() : previous(etMemContextS) { etMemContextS = 0x12; }
+  ~ScriptContext() { etMemContextS = previous; }
 };
 
 struct EventOwner {
@@ -2077,7 +2077,7 @@ static __forceinline void takeValue(ScriptVariable *output, ScriptVariable &boun
 // src: PC_PDB_2019 0x141329d60 (<lambda_ffd3f5230f1f91b6b2078decebfc8bd4>::operator())
 // The lambda body is the target itself, written as a plain function over its closure (the kit's lambda route):
 // rcx = closure, rdx = arArgs, r8 = apTargetContainerForEvent.
-bool lambda_ffd3f523_operator_call(Closure *self, Arguments &arArgs, void *apTargetContainerForEvent) {
+bool BGSGameScriptInventoryEventHandler_lambda_ffd3f523_operator_call(Closure *self, Arguments &arArgs, void *apTargetContainerForEvent) {
   ScriptContext context;
   BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(&arArgs, 4);
   ScriptVM *vm = self->owner->vm;
@@ -2102,10 +2102,10 @@ bool lambda_ffd3f523_operator_call(Closure *self, Arguments &arArgs, void *apTar
   }
   return true;
 }
-}   // namespace ns_lambda_ffd3f523_operator_call
+}   // namespace ns_BGSGameScriptInventoryEventHandler_lambda_ffd3f523_operator_call
 
 // @f4 0x141329f30
-namespace ns_lambda_fde5815b_operator_call {
+namespace ns_BGSGameScriptInventoryEventHandler_lambda_fde5815b_operator_call {
 class TESForm;
 class TESObjectREFR;
 
@@ -2356,49 +2356,49 @@ bool InventoryEventFilterFunctor::operator()(const unsigned __int64* apObject) c
 
     return bResult;
 }
-}   // namespace ns_lambda_fde5815b_operator_call
+}   // namespace ns_BGSGameScriptInventoryEventHandler_lambda_fde5815b_operator_call
 
 // @f4 0x14132a950
 namespace ns_BSScript_Internal_CreateVarFromValue_TESForm_BGSGameScriptInventoryEventHandler {
-struct _14132a950_TypeInfo {
+struct TypeInfo {
     virtual void DeleteThis(uint32_t flags);
     long refCount;
 };
 
-struct _14132a950_TypePtr {
-    _14132a950_TypeInfo* ptr;
-    _14132a950_TypePtr() : ptr(0) {}
-    ~_14132a950_TypePtr() {
-        _14132a950_TypeInfo* p = ptr;
+struct TypePtr {
+    TypeInfo* ptr;
+    TypePtr() : ptr(0) {}
+    ~TypePtr() {
+        TypeInfo* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             p->DeleteThis(1);
         }
     }
 };
 
-struct _14132a950_VarType {
+struct VarType {
     union {
         uint64_t raw64;
         uint32_t raw;
     };
 };
 
-struct _14132a950_Variable {
-    _14132a950_VarType type;
+struct Variable {
+    VarType type;
     uint64_t value;
 };
 
-struct _14132a950_Policy {
+struct Policy {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6();
     virtual void* GetHandle(uint32_t kind, void* obj);
 };
 
-struct _14132a950_VM {
+struct LocalVM {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8();
-    virtual bool ResolveType(uint32_t kind, _14132a950_TypeInfo** out);
+    virtual bool ResolveType(uint32_t kind, TypeInfo** out);
     virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
     virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
     virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21();
@@ -2412,19 +2412,19 @@ struct _14132a950_VM {
     virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
     virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
     virtual void v48(); virtual void v49(); virtual void v50();
-    virtual _14132a950_Policy* GetPolicy();
+    virtual Policy* GetPolicy();
 };
 
 extern "C" {
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-_14132a950_VarType* BSScript_TypeInfo_ctor_BSScriptTypeInfo(_14132a950_VarType* out, _14132a950_TypePtr* ptr, bool arr);
-uint8_t* BSScript_TypeInfo_GetObjectTypeInfo(_14132a950_VarType* vt);
+VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, TypePtr* ptr, bool arr);
+uint8_t* BSScript_TypeInfo_GetObjectTypeInfo(VarType* vt);
 const char* BSFixedString_QString(void* p);
-void BSScript_Internal_BindCObject_TESForm_BGSGameScriptInventoryEventHandler(void** objPtr, void* obj, _14132a950_Policy* pol, _14132a950_VM* vm);
-_14132a950_VarType* BSScript_TypeInfo_ctor_BSScript_ObjectTypeInfo_bool(_14132a950_VarType* out, uint8_t* info, bool arr);
-void BSScript_Variable_Cleanup(_14132a950_Variable* v);
-void BSScript_Variable_FromObject_BSScriptVariable(_14132a950_Variable* dst, void** objPtr);
+void BSScript_Internal_BindCObject_TESForm_BGSGameScriptInventoryEventHandler(void** objPtr, void* obj, Policy* pol, LocalVM* vm);
+VarType* BSScript_TypeInfo_ctor_ObjectTypeInfo(VarType* out, uint8_t* info, bool arr);
+void BSScript_Variable_Cleanup(Variable* v);
+void BSScript_Variable_FromObject_BSScriptVariable(Variable* dst, void** objPtr);
 int BSScript_Object_DecRef(void* p);
 void BSScript_Object_dtor(void* p);
 void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
@@ -2438,10 +2438,10 @@ static inline void* GetMemMgr() {
     return &MemoryManager_Instance_cbuffer;
 }
 
-struct _14132a950_ObjPtr {
+struct ObjPtr {
     void* ptr;
-    _14132a950_ObjPtr() : ptr(0) {}
-    ~_14132a950_ObjPtr() {
+    ObjPtr() : ptr(0) {}
+    ~ObjPtr() {
         void* p = ptr;
         if (p && BSScript_Object_DecRef(p) == 0) {
             BSScript_Object_dtor(p);
@@ -2450,13 +2450,13 @@ struct _14132a950_ObjPtr {
     }
 };
 
-static inline void InitType(_14132a950_VarType* t) {
+static inline void InitType(VarType* t) {
     t->raw64 = 0;
     t->raw = 0;
 }
 
-static inline void ResetVar(_14132a950_Variable* v, const _14132a950_VarType& t) {
-    _14132a950_Variable old;
+static inline void ResetVar(Variable* v, const VarType& t) {
+    Variable old;
     old.type = v->type;
     v->type = t;
     old.value = v->value;
@@ -2466,18 +2466,18 @@ static inline void ResetVar(_14132a950_Variable* v, const _14132a950_VarType& t)
 
 // Binds a script object of VM type 0x0 and stores it in the output variable.
 // src: reasoned name
-_14132a950_Variable* BindScriptObject(_14132a950_Variable* out, void* obj, _14132a950_VM* vm) {
+Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
     InitType(&out->type);
     out->value = 0;
     if (obj) {
-        _14132a950_VarType vt;
+        VarType vt;
         {
-            _14132a950_TypePtr tp;
-            _14132a950_VarType tmp;
-            _14132a950_VarType def;
-            _14132a950_VarType* p;
+            TypePtr tp;
+            VarType tmp;
+            VarType def;
+            VarType* p;
             if (vm->ResolveType(0x0, &tp.ptr)) {
-                p = BSScript_TypeInfo_ctor_BSScriptTypeInfo(&tmp, &tp, false);
+                p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
             } else {
                 def.raw64 = 0;
                 def.raw = 1;
@@ -2486,7 +2486,7 @@ _14132a950_Variable* BindScriptObject(_14132a950_Variable* out, void* obj, _1413
             vt = *p;
         }
         uint8_t* info = BSScript_TypeInfo_GetObjectTypeInfo(&vt);
-        _14132a950_ObjPtr objPtr;
+        ObjPtr objPtr;
         void* handle = vm->GetPolicy()->GetHandle(0x0, obj);
         const char* clsName = BSFixedString_QString(info + 0x10);
         if (!vm->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
@@ -2495,8 +2495,8 @@ _14132a950_Variable* BindScriptObject(_14132a950_Variable* out, void* obj, _1413
             }
         }
         if (objPtr.ptr) {
-            _14132a950_VarType tmp2;
-            ResetVar(out, *BSScript_TypeInfo_ctor_BSScript_ObjectTypeInfo_bool(&tmp2, info, false));
+            VarType tmp2;
+            ResetVar(out, *BSScript_TypeInfo_ctor_ObjectTypeInfo(&tmp2, info, false));
             BSScript_Variable_FromObject_BSScriptVariable(out, &objPtr.ptr);
         }
     }

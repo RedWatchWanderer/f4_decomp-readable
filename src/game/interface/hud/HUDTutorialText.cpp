@@ -24,8 +24,8 @@ struct Object
 	Memberf8_Object kf8;
 };
 
-extern void* HUDTutorialText_vftable[];
-extern void* HUDTutorialText_vftable_2[];
+extern void* HUDTutorialText_vftable_BSGFxDisplayObject[];
+extern void* HUDTutorialText_vftable_BSTEventSink[];
 unsigned __int64 nsHUDModes_QTutorialTextModesA();
 void HUDComponentBase_ctor(Object*, unsigned __int64, unsigned __int64, unsigned __int64);
 void BSTValueEventSink_HUDTutorialTextEvent_ctor(void*);
@@ -35,51 +35,51 @@ Object* HUDTutorialText_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned 
 	unsigned __int64 r0 = nsHUDModes_QTutorialTextModesA();
 	unsigned __int64 v0 = r0;
 	HUDComponentBase_ctor(apThis, auiArg1, auiArg2, v0);
-	apThis->pVtable = HUDTutorialText_vftable;
-	apThis->pVtable50 = HUDTutorialText_vftable_2;
+	apThis->pVtable = HUDTutorialText_vftable_BSGFxDisplayObject;
+	apThis->pVtable50 = HUDTutorialText_vftable_BSTEventSink;
 	BSTValueEventSink_HUDTutorialTextEvent_ctor(&apThis->kf8);
 	return apThis;
 }
 }   // namespace ns_HUDTutorialText_ctor
 
 // @f4 0x140ae0240
-namespace ns_lambda_4951d418_operator_call {
+namespace ns_HUDTutorialText_lambda_4951d418_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_4951d418_operator_call(uint32_t* key, uint64_t* value) {
+bool HUDTutorialText_lambda_4951d418_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_4951d418_operator_call
+}   // namespace ns_HUDTutorialText_lambda_4951d418_operator_call
 
 // @f4 0x140ae02c0
-namespace ns_lambda_da44cb76_operator_call {
-extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_2;  // pinstanceS
+namespace ns_HUDTutorialText_lambda_da44cb76_operator_call {
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;  // pinstanceS
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(__int64, __int64, int);  // Streamer<...>::RescheduleEntry
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(__int64, __int64, int);  // Streamer<...>::RescheduleEntry
 
 // lambda operator(): reschedule the entry held by the handle, then report handled=false.  // src: PDB 1.10.155
-char lambda_da44cb76_operator_call(const unsigned int* aHandle, __int64* entrySlot)
+char HUDTutorialText_lambda_da44cb76_operator_call(const unsigned int* aHandle, __int64* entrySlot)
 {
     __int64 entry = *entrySlot;
     if (entry)
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation((__int64)BSTSingletonSDMBase_pinstanceS_2 + 0x200, entry, *aHandle);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((__int64)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, *aHandle);
     return 0;
 }
-}   // namespace ns_lambda_da44cb76_operator_call
+}   // namespace ns_HUDTutorialText_lambda_da44cb76_operator_call
 
 // @f4 0x140ae0350
-namespace ns_lambda_69ae872f_operator_call {
+namespace ns_HUDTutorialText_lambda_69ae872f_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -87,26 +87,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_69ae872f_operator_call(void* context, ManagedObject* const& object)
+bool HUDTutorialText_lambda_69ae872f_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_69ae872f_operator_call
+}   // namespace ns_HUDTutorialText_lambda_69ae872f_operator_call
 
 // @f4 0x140ae03a0
-namespace ns_lambda_69ae872f_helper_func_cdecl {
+namespace ns_HUDTutorialText_lambda_69ae872f_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -114,48 +114,48 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_69ae872f_helper_func_cdecl(ManagedObject* const& object)
+bool HUDTutorialText_lambda_69ae872f_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_69ae872f_helper_func_cdecl
+}   // namespace ns_HUDTutorialText_lambda_69ae872f_helper_func_cdecl
 
 // @f4 0x140ae0420
-namespace ns_lambda_925c1a3c_operator_call {
+namespace ns_HUDTutorialText_lambda_925c1a3c_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_925c1a3c_operator_call(void*, void** handle)
+bool HUDTutorialText_lambda_925c1a3c_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_925c1a3c_operator_call
+}   // namespace ns_HUDTutorialText_lambda_925c1a3c_operator_call
 
 // @f4 0x140ae0440
-namespace ns_lambda_925c1a3c_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_HUDTutorialText_lambda_925c1a3c_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
 // Hands the object to the global manager and reports success.
-bool lambda_925c1a3c_helper_func_cdecl(void* object) {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, object);
+bool HUDTutorialText_lambda_925c1a3c_helper_func_cdecl(void* object) {
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, object);
     return true;
 }
-}   // namespace ns_lambda_925c1a3c_helper_func_cdecl
+}   // namespace ns_HUDTutorialText_lambda_925c1a3c_helper_func_cdecl
 
 // @f4 0x140ae0470
 namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_HUDTutorialTextEvent {
@@ -172,18 +172,18 @@ struct Owner {
     Part part;
 };
 
-extern Owner* BSTSingletonSDMBase_pinstanceS_194;
-extern Owner* BSTSingletonSDMBase_pinstanceS_8;
-extern Pool BSTSingletonSDMOpStaticBuffer_cBuffer_93;
-Owner* BSTGlobalEvent_EventSource_ctor_HUDNotificationsModel_4(Pool* pool, Part* part);
+extern Owner* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDTutorialTextEvent;
+extern Owner* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern Pool BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDTutorialTextEvent;
+Owner* BSTGlobalEvent_EventSource_ctor_HUDTutorialTextEvent(Pool* pool, Part* part);
 void BSTEventSource_BSTValueRequestEvent_HUDTutorialTextEvent_Notify(Part* part, Item* item);
 
 // Creates the global on first use, then hands it the item.
 void BSTGlobalEvent_Notify_BSTValueRequestEvent_HUDTutorialTextEvent(Item* item)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_194)
-        BSTSingletonSDMBase_pinstanceS_194 = BSTGlobalEvent_EventSource_ctor_HUDNotificationsModel_4(&BSTSingletonSDMOpStaticBuffer_cBuffer_93, &BSTSingletonSDMBase_pinstanceS_8->part);
-    BSTEventSource_BSTValueRequestEvent_HUDTutorialTextEvent_Notify(&BSTSingletonSDMBase_pinstanceS_194->part, item);
+    if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDTutorialTextEvent)
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDTutorialTextEvent = BSTGlobalEvent_EventSource_ctor_HUDTutorialTextEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDTutorialTextEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->part);
+    BSTEventSource_BSTValueRequestEvent_HUDTutorialTextEvent_Notify(&BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDTutorialTextEvent->part, item);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_HUDTutorialTextEvent
 
@@ -226,13 +226,13 @@ public: // members
 };
 
 // the value event source and the value request source this sink registers with, created on first use
-extern char* BSTSingletonSDMBase_pinstanceS_200;
-extern char* BSTSingletonSDMBase_pinstanceS_194;
-extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_99[];
-extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_93[];
-extern char* BSTSingletonSDMBase_pinstanceS_8;
+extern char* BSTSingletonSDMBase_pinstanceS_EventSource_HUDTutorialTextEvent;
+extern char* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDTutorialTextEvent;
+extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDTutorialTextEvent[];
+extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDTutorialTextEvent[];
+extern char* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 char* BSTGlobalEvent_EventSource_HUDTutorialTextEvent_ctor(void* storage, void* heap);
-char* BSTGlobalEvent_EventSource_ctor_HUDNotificationsModel_4(void* storage, void* heap);
+char* BSTGlobalEvent_EventSource_ctor_HUDTutorialTextEvent(void* storage, void* heap);
 // register the sink with the event source; queue the sink for the current value
 void BSTEventSource_HUDTutorialTextEvent_RegisterSink(void* source, BSTValueEventSink_HUDTutorialTextEvent* sink);
 void BSTEventSource_BSTValueRequestEvent_HUDTutorialTextEvent_Notify(void* source, BSTValueEventSink_HUDTutorialTextEvent** sink);
@@ -240,24 +240,24 @@ void BSTEventSource_BSTValueRequestEvent_HUDTutorialTextEvent_Notify(void* sourc
 // src: RTTI: constructor of BSTValueEventSink<HUDTutorialTextEvent> (registers with the value event source)
 BSTValueEventSink_HUDTutorialTextEvent::BSTValueEventSink_HUDTutorialTextEvent()
 {
-    char* source = BSTSingletonSDMBase_pinstanceS_200;
+    char* source = BSTSingletonSDMBase_pinstanceS_EventSource_HUDTutorialTextEvent;
     if (!source) {
-        source = BSTGlobalEvent_EventSource_HUDTutorialTextEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_99, BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-        BSTSingletonSDMBase_pinstanceS_200 = source;
+        source = BSTGlobalEvent_EventSource_HUDTutorialTextEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDTutorialTextEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+        BSTSingletonSDMBase_pinstanceS_EventSource_HUDTutorialTextEvent = source;
     }
     BSTEventSource_HUDTutorialTextEvent_RegisterSink(source + 0x10, this);
     BSTValueEventSink_HUDTutorialTextEvent* self = this;
-    char* requests = BSTSingletonSDMBase_pinstanceS_194;
+    char* requests = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDTutorialTextEvent;
     if (!requests) {
-        requests = BSTGlobalEvent_EventSource_ctor_HUDNotificationsModel_4(BSTSingletonSDMOpStaticBuffer_cBuffer_93, BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-        BSTSingletonSDMBase_pinstanceS_194 = requests;
+        requests = BSTGlobalEvent_EventSource_ctor_HUDTutorialTextEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDTutorialTextEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDTutorialTextEvent = requests;
     }
     BSTEventSource_BSTValueRequestEvent_HUDTutorialTextEvent_Notify(requests + 0x10, &self);
 }
 }   // namespace ns_BSTValueEventSink_HUDTutorialTextEvent_ctor
 
 // @f4 0x140ae0620
-namespace ns_BSTValueEventSink_BSTEventValueData_ctor_BSTValueEventSink_HUDTutorialTextEvent_BSTEventValueData {
+namespace ns_BSTValueEventSink_BSTEventValueData_ctor_HUDTutorialTextEvent {
 // src: reasoned name. An optional 0x8-byte value (flag at +0x8) followed by a byte at +0x10.
 struct OptionalWithByte_8_10 {
     char value[0x8];      // 00
@@ -266,21 +266,21 @@ struct OptionalWithByte_8_10 {
     uint8_t trailing;       // 10
 };
 
-void BSFixedString_ctor_BSFixedString(OptionalWithByte_8_10* optional, const OptionalWithByte_8_10* other);  // copy-constructs the value
+void BSFixedString_ctor_2(OptionalWithByte_8_10* optional, const OptionalWithByte_8_10* other);  // copy-constructs the value
 
 // src: reasoned name (one instance of a copy constructor, written out as a free function). Copies the optional
 // value when the other has one, then the trailing byte; returns the copy.
-OptionalWithByte_8_10* BSTValueEventSink_BSTEventValueData_ctor_BSTValueEventSink_HUDTutorialTextEvent_BSTEventValueData(OptionalWithByte_8_10* optional, const OptionalWithByte_8_10* other)
+OptionalWithByte_8_10* BSTValueEventSink_BSTEventValueData_ctor_HUDTutorialTextEvent(OptionalWithByte_8_10* optional, const OptionalWithByte_8_10* other)
 {
     optional->present = false;
     if (other->present) {
-        BSFixedString_ctor_BSFixedString(optional, other);
+        BSFixedString_ctor_2(optional, other);
         optional->present = true;
     }
     optional->trailing = other->trailing;
     return optional;
 }
-}   // namespace ns_BSTValueEventSink_BSTEventValueData_ctor_BSTValueEventSink_HUDTutorialTextEvent_BSTEventValueData
+}   // namespace ns_BSTValueEventSink_BSTEventValueData_ctor_HUDTutorialTextEvent
 
 // @f4 0x140ae06a0
 namespace ns_BSTValueEventSink_HUDTutorialTextEvent_dtor {
@@ -304,7 +304,7 @@ public:
 };
 
 class ValueEventSourceOfHUDTutorialTextEvent;
-extern ValueEventSourceOfHUDTutorialTextEvent* BSTSingletonSDMBase_pinstanceS_200;  // the global source of the value, when it exists
+extern ValueEventSourceOfHUDTutorialTextEvent* BSTSingletonSDMBase_pinstanceS_EventSource_HUDTutorialTextEvent;  // the global source of the value, when it exists
 
 void BSTEventSource_HUDTutorialTextEvent_UnregisterSink(void* sinks, void* sink) throw();  // removes the sink
 
@@ -329,8 +329,8 @@ class BSTValueEventSink : public BSTEventSink<Event> {
 public:
     virtual ~BSTValueEventSink()
     {
-        if (BSTSingletonSDMBase_pinstanceS_200) {
-            BSTEventSource_HUDTutorialTextEvent_UnregisterSink(reinterpret_cast<char*>(BSTSingletonSDMBase_pinstanceS_200) + 0x10, this);
+        if (BSTSingletonSDMBase_pinstanceS_EventSource_HUDTutorialTextEvent) {
+            BSTEventSource_HUDTutorialTextEvent_UnregisterSink(reinterpret_cast<char*>(BSTSingletonSDMBase_pinstanceS_EventSource_HUDTutorialTextEvent) + 0x10, this);
         }
     }
     virtual uint32_t ProcessEvent(const Event& event, void* source);
@@ -347,7 +347,7 @@ void BSTValueEventSink_HUDTutorialTextEvent_dtor(BSTValueEventSink<HUDTutorialTe
 }   // namespace ns_BSTValueEventSink_HUDTutorialTextEvent_dtor
 
 // @f4 0x140ae0700
-namespace ns_BSTValueEventSink_BSTEventValueData_dtor_HUDTutorialText {
+namespace ns_BSTValueEventSink_BSTEventValueData_dtor_HUDTutorialTextEvent {
 class NiAVObject {
 public:
     uint8_t pad0[0x8];
@@ -356,19 +356,19 @@ public:
 
 void BSFixedString_dtor(NiAVObject* object);
 
-void BSTValueEventSink_BSTEventValueData_dtor_HUDTutorialText(NiAVObject* apArg1)
+void BSTValueEventSink_BSTEventValueData_dtor_HUDTutorialTextEvent(NiAVObject* apArg1)
 {
     if (apArg1->unk08 != 0) {
         BSFixedString_dtor(apArg1);
         apArg1->unk08 = 0;
     }
 }
-}   // namespace ns_BSTValueEventSink_BSTEventValueData_dtor_HUDTutorialText
+}   // namespace ns_BSTValueEventSink_BSTEventValueData_dtor_HUDTutorialTextEvent
 
 // @f4 0x140ae0720
 namespace ns_HUDTutorialText_dtor {
 // Destructor of a record holding a value event sink for HUDTutorialTextEvent (+0xf8) after another part (+0, destroyed by
-// HUDComponentBase_dtor). The sink unregisters from the global HUDTutorialTextEvent source (BSTSingletonSDMBase_pinstanceS_200, sink list at +0x10,
+// HUDComponentBase_dtor). The sink unregisters from the global HUDTutorialTextEvent source (BSTSingletonSDMBase_pinstanceS_EventSource_HUDTutorialTextEvent, sink list at +0x10,
 // BSTEventSource_HUDTutorialTextEvent_UnregisterSink) and drops its stored value. Record name unknown.
 // src: RTTI (BSTEventSink<HUDTutorialTextEvent>, BSTValueEventSink<HUDTutorialTextEvent>)
 
@@ -394,7 +394,7 @@ struct EventSource
     char sinks[8];   // 10
 };
 
-extern EventSource* BSTSingletonSDMBase_pinstanceS_200;   // the HUDTutorialTextEvent source
+extern EventSource* BSTSingletonSDMBase_pinstanceS_EventSource_HUDTutorialTextEvent;   // the HUDTutorialTextEvent source
 void BSTEventSource_HUDTutorialTextEvent_UnregisterSink(void* sinks, void* sink) throw();   // removes a sink
 
 // src: RTTI (BSTEventSink<T>)
@@ -433,7 +433,7 @@ class BSTValueEventSink : public BSTEventSink<T>
 public:
     virtual ~BSTValueEventSink()
     {
-        EventSource* source = BSTSingletonSDMBase_pinstanceS_200;
+        EventSource* source = BSTSingletonSDMBase_pinstanceS_EventSource_HUDTutorialTextEvent;
         if (source)
             BSTEventSource_HUDTutorialTextEvent_UnregisterSink(source->sinks, this);
     }
@@ -450,15 +450,15 @@ struct FirstPart
     char unk00[0xf8];
 };
 
-struct Record140ae0720
+struct LocalRecord
 {
-    ~Record140ae0720();
+    ~LocalRecord();
 
     FirstPart first;                        // 00
     BSTValueEventSink<HUDTutorialTextEvent> tutorialSink;   // f8
 };
 
-Record140ae0720::~Record140ae0720()
+LocalRecord::~LocalRecord()
 {
 }
 }   // namespace ns_HUDTutorialText_dtor
@@ -721,8 +721,8 @@ struct OneStringSinkFields {
     BSSpinLock lock;          // 20
 };
 
-void BSFixedString_operator_assign_BSFixedString(void* string, const void* other) throw();  // the string's assignment
-void BSFixedString_ctor_BSFixedString(void* string, const void* other) throw();  // the string's copy constructor
+void BSFixedString_operator_assign(void* string, const void* other) throw();  // the string's assignment
+void BSFixedString_ctor_2(void* string, const void* other) throw();  // the string's copy constructor
 void BSFixedString_dtor(void* string) throw();                     // the string's destructor
 
 // src: reasoned name (one instance of the BSTValueEventSink<Event> template; which event is not recorded where it
@@ -735,9 +735,9 @@ void BSTValueEventSink_HUDTutorialTextEvent_OnEventReceived(OneStringSinkFields*
     if (event != held) {
         if (event->present) {
             if (held->present) {
-                BSFixedString_operator_assign_BSFixedString(held, event);
+                BSFixedString_operator_assign(held, event);
             } else {
-                BSFixedString_ctor_BSFixedString(held, event);
+                BSFixedString_ctor_2(held, event);
                 held->present = true;
             }
         } else if (held->present) {
@@ -866,7 +866,7 @@ void BSTEventSource::BSTEventSource_HUDTutorialTextEvent_RegisterSink(BSTEventSi
 namespace ns_BSTEventSource_HUDTutorialTextEvent_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_HUDNotificationsModel_11(void* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_BSTEventSink_HUDTutorialTextEvent(void* array, uint32_t index, uint32_t count);
 }
 
 static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
@@ -958,7 +958,7 @@ void BSTEventSource::BSTEventSource_HUDTutorialTextEvent_UnregisterSink(BSTEvent
     } else {
         uint32_t sinkIdx = sinks.Find(sink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_HUDNotificationsModel_11(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_BSTEventSink_HUDTutorialTextEvent(&sinks, sinkIdx, 1);
         }
     }
 
@@ -1019,35 +1019,35 @@ void InitIdentityMatrix()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDTutorialText
 
 // @f4 0x142a81dd0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDTutorialText {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDTutorialText {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_HUDTutorialText;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDTutorialText;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_HUDTutorialText()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDTutorialText()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_HUDTutorialText);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDTutorialText);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDTutorialText
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDTutorialText
 
 // @f4 0x142a81de0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDTutorialText_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDTutorialText {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_HUDTutorialText_2();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDTutorialText();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_HUDTutorialText_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDTutorialText()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_HUDTutorialText_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDTutorialText);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDTutorialText_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDTutorialText
 
 // @f4 0x142a81df0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDTutorialText {
 extern unsigned char EmptyIdentifierSC_HUDTutorialText[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_HUDTutorialText()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_HUDTutorialText, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDTutorialText, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDTutorialText
 
@@ -1064,12 +1064,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -1081,19 +1081,19 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDTutorialText
 
 // @f4 0x142bcb4a0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDTutorialText {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDTutorialText {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_HUDTutorialText()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDTutorialText()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDTutorialText
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDTutorialText
 
 // @f4 0x142bcb4b0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDTutorialText_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDTutorialText {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_HUDTutorialText_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDTutorialText()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDTutorialText_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDTutorialText

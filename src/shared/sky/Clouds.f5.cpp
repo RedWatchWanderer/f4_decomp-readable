@@ -267,7 +267,7 @@ extern SettingT<GameSettingCollection> fWeatherCloudSpeedMax;
 extern NiRTTI BSSkyShaderProperty_ms_RTTI;
 extern NiPoint2 BSSkyShader_pCloudTexCoordOffset[32];
 extern NiTexture* BSGraphics_gState_pDefaultTextureBlack_m_pObject;
-extern TextureEntryDB* BSTSingletonSDMBase_pinstanceS_23;
+extern TextureEntryDB* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
 class BSSkyShaderProperty : public NiRefObject
 {
@@ -568,7 +568,7 @@ void Clouds::Update(Sky* apSky, float afSecondsPassed)
             if (pEntry)
             {
                 hTransTexture[i].pEntry = 0;
-                TextureEntryDB* pDB = BSTSingletonSDMBase_pinstanceS_23;
+                TextureEntryDB* pDB = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
                 bool bRelease = BSResource::EntryDBBaseUtil::ReleaseEntryAction(pEntry);
                 if (bRelease)
                     pDB->QueueForRelease(pEntry, bRelease); // Q14: match EntryDBBase delayed-release ring index

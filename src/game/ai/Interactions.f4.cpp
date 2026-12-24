@@ -219,7 +219,7 @@ public:
     void AddToSyncQueue(const BSTSmartPointer<SyncQueueObj>& aspObj);
 };
 
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;   // ProcessLists::pinstanceS
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;   // ProcessLists::pinstanceS
 
 class MountInteraction : public RefrInteraction
 {
@@ -244,7 +244,7 @@ SyncQueueObj::SYNC_STATUS MountInteraction::BeginInteractionImpl(TESActionData& 
             BeginMountState();
             if (!GetTargetHas3D())
             {
-                BSTSingletonSDMBase_pinstanceS_15->AddToSyncQueue(BSTSmartPointer<SyncQueueObj>(this));
+                BSTSingletonSDMBase_pinstanceS_ProcessLists->AddToSyncQueue(BSTSmartPointer<SyncQueueObj>(this));
                 eStatus = SYNC_STATUS_1;
             }
             else
@@ -1949,10 +1949,10 @@ public:
     void StopMountMode();
 };
 
-extern NiPoint3 NiPoint3_ZERO_2;              // guess: NiPoint3::ZERO
+extern NiPoint3 NiPoint3_ZERO;              // guess: NiPoint3::ZERO
 extern TaskQueueInterface* TaskQueueInterface_pInstance;   // TaskQueueInterface singleton
 extern Actor* TESObjectREFR_pPlayerRefr;                // guess: the player character
-extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_6;         // PlayerCamera::pinstanceS
+extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;         // PlayerCamera::pinstanceS
 
 class SyncQueueObj
 {
@@ -1989,7 +1989,7 @@ void MountInteraction::EndMountState()
     {
         BGSBodyPartDefs::LIMB_ENUM eLimb = BGSBodyPartDefs::LIMB_19;
         NiAVObject* p3D = ActorUtils::GetBodyPart3D(*spactor, eLimb, false, false);
-        const NiPoint3& kPartPos = p3D ? p3D->m_kWorld.m_Translate : NiPoint3_ZERO_2;
+        const NiPoint3& kPartPos = p3D ? p3D->m_kWorld.m_Translate : NiPoint3_ZERO;
         NiPoint3 pos(spactor->data.Location);
         pos.x = kPartPos.x;
         pos.y = kPartPos.y;
@@ -2006,7 +2006,7 @@ void MountInteraction::EndMountState()
     RefrInteraction::ClearAllInteractions(*spactor);
     spactor->ForceUpdateCachedMovementType();
     if (spactor == TESObjectREFR_pPlayerRefr)
-        BSTSingletonSDMBase_pinstanceS_6->StopMountMode();
+        BSTSingletonSDMBase_pinstanceS_PlayerCamera->StopMountMode();
     spactor->uiFlags02 &= ~0x10;
 }
 }   // namespace ns_MountInteraction_EndMountState

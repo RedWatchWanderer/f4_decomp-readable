@@ -5,13 +5,13 @@
 // The engine's global operator new goes through its memory manager.
 inline void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
 
-extern __declspec(thread) uint32_t etMemContextS_2;   // the thread's memory context
+extern __declspec(thread) uint32_t etMemContextS;   // the thread's memory context
 
 // Files the allocations of a scope under one memory context.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 
     uint32_t uiPrevious;
 };
@@ -77,7 +77,7 @@ public:
     void AddMessage(const BSFixedString& arMenu, UI_MESSAGE_TYPE aeType, std::unique_ptr<T>& arData);
 };
 
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;   // UIMessageQueue singleton (no map name)
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;   // UIMessageQueue singleton (no map name)
 
 namespace
 {
@@ -85,7 +85,7 @@ namespace
 void GenerateHUDMessage(const BSFixedString& arType, bool abFlag, const char* apString, float afValue)
 {
     MemoryContextScope kContext(0x42);
-    if (BSTSingletonSDMBase_pinstanceS_35)
+    if (BSTSingletonSDMBase_pinstanceS_UIMessageQueue)
     {
         std::unique_ptr<HUDData> phudData(new HUDData);
         HUDData* pData = phudData.get();   // Q14: the fields are filled through the raw pointer (kept in a register across the calls)
@@ -93,7 +93,7 @@ void GenerateHUDMessage(const BSFixedString& arType, bool abFlag, const char* ap
         pData->bFlag = abFlag;
         pData->sText << apString;
         pData->fValue = afValue;
-        UIMessageQueue* pQueue = BSTSingletonSDMBase_pinstanceS_35;   // Q14: the queue is read before the menu name is fetched
+        UIMessageQueue* pQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;   // Q14: the queue is read before the menu name is fetched
         pQueue->AddMessage(InterfaceStrings::QHUDMenu(), UI_MESSAGE_UPDATE, phudData);
     }
 }

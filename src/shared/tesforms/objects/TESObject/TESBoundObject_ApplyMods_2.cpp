@@ -3,21 +3,21 @@
 typedef uint64_t vfunc_t(...);
 
 class IFormFactory;
-void TESBoundObject_ApplyMods_TESObject_2(uint8_t *self, uint8_t *a1,uint8_t *a2, uint32_t a3);
+void TESBoundObject_ApplyMods_BGSMod(uint8_t *self, uint8_t *a1,uint8_t *a2, uint32_t a3);
 class IFormFactory {
 public:
     static ::IFormFactory * GetFormFactory(unsigned char);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
-void TESBoundObject_ApplyMods_TESObject_2(uint8_t *self, uint8_t *a1,uint8_t *a2, uint32_t a3)
+void TESBoundObject_ApplyMods_BGSMod(uint8_t *self, uint8_t *a1,uint8_t *a2, uint32_t a3)
 {
     int *v1;
     uint64_t *v3;

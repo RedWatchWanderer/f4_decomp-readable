@@ -4,7 +4,7 @@
 #include "MemoryManager.h"
 
 // @f4 0x140f76cd0
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_82 {
+namespace ns_AutoRegisterFactory_ctor_KillMoveEndHandler {
 struct BSFixedString;
 struct HandlerRegistry {};
 struct HandlerFactoryManager
@@ -17,22 +17,22 @@ struct KillMoveEndRegistration
     const void* vtable;
 };
 
-extern const void* const AutoRegisterFactory_vftable_213[];
-HandlerFactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
-void BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(HandlerRegistry* registry, const BSFixedString& name,
+extern const void* const AutoRegisterFactory_vftable_KillMoveEndHandler[];
+HandlerFactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
+void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(HandlerRegistry* registry, const BSFixedString& name,
                    KillMoveEndRegistration* const& creator);
 
-KillMoveEndRegistration* AutoRegisterFactory_ctor_AnimationEventHandlers_11(KillMoveEndRegistration* registration, const BSFixedString& name)
+KillMoveEndRegistration* AutoRegisterFactory_ctor_KillMoveEndHandler(KillMoveEndRegistration* registration, const BSFixedString& name)
 {
-    registration->vtable = AutoRegisterFactory_vftable_213;
+    registration->vtable = AutoRegisterFactory_vftable_KillMoveEndHandler;
     KillMoveEndRegistration* creator = registration;
-    BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(&BSTSingletonImplicit_QInstance_ActorEventSystem()->handlers, name, creator);
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(&BSTSingletonImplicit_QInstance_IHandlerFunctor()->handlers, name, creator);
     return registration;
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_82
+}   // namespace ns_AutoRegisterFactory_ctor_KillMoveEndHandler
 
 // @f4 0x140f76d20
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_83 {
+namespace ns_AutoRegisterFactory_ctor_KillMoveStartHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -58,7 +58,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -68,7 +68,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -82,12 +82,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<KillMoveStartHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_83
+}   // namespace ns_AutoRegisterFactory_ctor_KillMoveStartHandler
 
 // @f4 0x140f76d70
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_84 {
+namespace ns_AutoRegisterFactory_ctor_KnockdownHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -113,7 +113,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -123,7 +123,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -137,12 +137,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<KnockdownHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_84
+}   // namespace ns_AutoRegisterFactory_ctor_KnockdownHandler
 
 // @f4 0x140f76dc0
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_85 {
+namespace ns_AutoRegisterFactory_ctor_KnockdownTargetHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -168,7 +168,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -178,7 +178,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -192,12 +192,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<KnockdownTargetHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_85
+}   // namespace ns_AutoRegisterFactory_ctor_KnockdownTargetHandler
 
 // @f4 0x140f76e10
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_86 {
+namespace ns_AutoRegisterFactory_ctor_LeftHandSpellCastHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -223,7 +223,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -233,7 +233,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -247,12 +247,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<LeftHandSpellCastHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_86
+}   // namespace ns_AutoRegisterFactory_ctor_LeftHandSpellCastHandler
 
 // @f4 0x140f76e60
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_87 {
+namespace ns_AutoRegisterFactory_ctor_LeftHandSpellFireHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -278,7 +278,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -288,7 +288,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -302,12 +302,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<LeftHandSpellFireHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_87
+}   // namespace ns_AutoRegisterFactory_ctor_LeftHandSpellFireHandler
 
 // @f4 0x140f76eb0
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_88 {
+namespace ns_AutoRegisterFactory_ctor_LoopingActivateHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -333,7 +333,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -343,7 +343,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -357,12 +357,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<LoopingActivateHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_88
+}   // namespace ns_AutoRegisterFactory_ctor_LoopingActivateHandler
 
 // @f4 0x140f76f00
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_89 {
+namespace ns_AutoRegisterFactory_ctor_MotionDrivenHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -388,7 +388,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -398,7 +398,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -412,12 +412,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<MotionDrivenHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_89
+}   // namespace ns_AutoRegisterFactory_ctor_MotionDrivenHandler
 
 // @f4 0x140f76f50
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_90 {
+namespace ns_AutoRegisterFactory_ctor_MountDismountEndHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -443,7 +443,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -453,7 +453,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -467,12 +467,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<MountDismountEndHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_90
+}   // namespace ns_AutoRegisterFactory_ctor_MountDismountEndHandler
 
 // @f4 0x140f76fa0
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_91 {
+namespace ns_AutoRegisterFactory_ctor_NPCAttachHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -498,7 +498,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -508,7 +508,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -522,12 +522,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<NPCAttachHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_91
+}   // namespace ns_AutoRegisterFactory_ctor_NPCAttachHandler
 
 // @f4 0x140f76ff0
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_92 {
+namespace ns_AutoRegisterFactory_ctor_NPCDetachHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -553,7 +553,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -563,7 +563,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -577,12 +577,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<NPCDetachHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_92
+}   // namespace ns_AutoRegisterFactory_ctor_NPCDetachHandler
 
 // @f4 0x140f77040
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_93 {
+namespace ns_AutoRegisterFactory_ctor_PairedAttackDialogueHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -608,7 +608,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -618,7 +618,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -632,12 +632,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<PairedAttackDialogueHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_93
+}   // namespace ns_AutoRegisterFactory_ctor_PairedAttackDialogueHandler
 
 // @f4 0x140f77090
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_94 {
+namespace ns_AutoRegisterFactory_ctor_PairedStopHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -663,7 +663,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -673,7 +673,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -687,12 +687,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<PairedStopHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_94
+}   // namespace ns_AutoRegisterFactory_ctor_PairedStopHandler
 
 // @f4 0x140f770e0
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_95 {
+namespace ns_AutoRegisterFactory_ctor_PerformActivationHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -718,7 +718,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -728,7 +728,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -742,12 +742,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<PerformActivationHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_95
+}   // namespace ns_AutoRegisterFactory_ctor_PerformActivationHandler
 
 // @f4 0x140f77130
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_96 {
+namespace ns_AutoRegisterFactory_ctor_PickNewIdleHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -773,7 +773,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -783,7 +783,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -797,32 +797,32 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<PickNewIdleHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_96
+}   // namespace ns_AutoRegisterFactory_ctor_PickNewIdleHandler
 
 // @f4 0x140f77180
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_97 {
+namespace ns_AutoRegisterFactory_ctor_PipboyBootSequenceHandler {
 // Constructor that registers a Pipboy boot-sequence handler creator with its
 // handler factory manager. Names come from the executable's RTTI (vftable
 // ??_7?$AutoRegisterFactory@...@6B@ at 0x142d50610).  src: RTTI
-extern "C" char AutoRegisterFactory_vftable_265[];
+extern "C" char AutoRegisterFactory_vftable_PipboyBootSequenceHandler[];
 
-extern "C" void* BSTSingletonImplicit_QInstance_ActorEventSystem(void* self);
-extern "C" void BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(void* obj, void* arg, void** selfOut);
+extern "C" void* BSTSingletonImplicit_QInstance_IHandlerFunctor(void* self);
+extern "C" void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(void* obj, void* arg, void** selfOut);
 
 void* PipboyBootFactoryAutoRegisterCtor(void* self, void* arg)
 {
-    *(void**)self = &AutoRegisterFactory_vftable_265;
+    *(void**)self = &AutoRegisterFactory_vftable_PipboyBootSequenceHandler;
     void* local = self;
-    void* p = BSTSingletonImplicit_QInstance_ActorEventSystem(self);
-    BSTScatterTableBase_SetAtImpl_AnimationEventHandlers((void*)((uintptr_t)p + 8), arg, &local);
+    void* p = BSTSingletonImplicit_QInstance_IHandlerFunctor(self);
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256((void*)((uintptr_t)p + 8), arg, &local);
     return self;
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_97
+}   // namespace ns_AutoRegisterFactory_ctor_PipboyBootSequenceHandler
 
 // @f4 0x140f771d0
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_98 {
+namespace ns_AutoRegisterFactory_ctor_PitchOverrideEndHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -848,7 +848,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -858,7 +858,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -872,12 +872,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<PitchOverrideEndHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_98
+}   // namespace ns_AutoRegisterFactory_ctor_PitchOverrideEndHandler
 
 // @f4 0x140f77220
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_99 {
+namespace ns_AutoRegisterFactory_ctor_PitchOverrideStartHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -903,7 +903,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -913,7 +913,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -927,12 +927,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<PitchOverrideStartHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_99
+}   // namespace ns_AutoRegisterFactory_ctor_PitchOverrideStartHandler
 
 // @f4 0x140f77270
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_100 {
+namespace ns_AutoRegisterFactory_ctor_PlayerBedEnterHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -958,7 +958,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -968,7 +968,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -982,12 +982,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<PlayerBedEnterHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_100
+}   // namespace ns_AutoRegisterFactory_ctor_PlayerBedEnterHandler
 
 // @f4 0x140f772c0
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_101 {
+namespace ns_AutoRegisterFactory_ctor_PlayerChairEnterHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -1013,7 +1013,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -1023,7 +1023,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -1037,12 +1037,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<PlayerChairEnterHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_101
+}   // namespace ns_AutoRegisterFactory_ctor_PlayerChairEnterHandler
 
 // @f4 0x140f77310
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_102 {
+namespace ns_AutoRegisterFactory_ctor_PlayerFastEquipSoundHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -1068,7 +1068,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -1078,7 +1078,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -1092,38 +1092,38 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<PlayerFastEquipSoundHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_102
+}   // namespace ns_AutoRegisterFactory_ctor_PlayerFastEquipSoundHandler
 
 // @f4 0x140f77360
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_103 {
-struct AutoRegisterFactory_ctor_AnimationEventHandlers_12_Registrar {
+namespace ns_AutoRegisterFactory_ctor_PlayerFurnitureExitHandler {
+struct AutoRegisterFactory_ctor_PlayerFurnitureExitHandler_Registrar {
     void** vtable;
 };
 
-struct AutoRegisterFactory_ctor_AnimationEventHandlers_12_Manager {
+struct AutoRegisterFactory_ctor_PlayerFurnitureExitHandler_Manager {
     uint8_t base[8];
     uint8_t factories[1];
 };
 
-AutoRegisterFactory_ctor_AnimationEventHandlers_12_Manager* BSTSingletonImplicit_QInstance_ActorEventSystem();
-void BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(void* factories, const char* name, AutoRegisterFactory_ctor_AnimationEventHandlers_12_Registrar** creator);
+AutoRegisterFactory_ctor_PlayerFurnitureExitHandler_Manager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
+void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(void* factories, const char* name, AutoRegisterFactory_ctor_PlayerFurnitureExitHandler_Registrar** creator);
 
-extern void* AutoRegisterFactory_vftable_183[];
+extern void* AutoRegisterFactory_vftable_PlayerFurnitureExitHandler[];
 
 // Constructor: sets the vtable and registers this creator with the factory manager under the given name.
-AutoRegisterFactory_ctor_AnimationEventHandlers_12_Registrar* AutoRegisterFactory_ctor_AnimationEventHandlers_12(AutoRegisterFactory_ctor_AnimationEventHandlers_12_Registrar* self, const char* name)
+AutoRegisterFactory_ctor_PlayerFurnitureExitHandler_Registrar* AutoRegisterFactory_ctor_PlayerFurnitureExitHandler(AutoRegisterFactory_ctor_PlayerFurnitureExitHandler_Registrar* self, const char* name)
 {
-    AutoRegisterFactory_ctor_AnimationEventHandlers_12_Registrar* creator = self;
-    self->vtable = AutoRegisterFactory_vftable_183;
-    BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSTSingletonImplicit_QInstance_ActorEventSystem()->factories, name, &creator);
+    AutoRegisterFactory_ctor_PlayerFurnitureExitHandler_Registrar* creator = self;
+    self->vtable = AutoRegisterFactory_vftable_PlayerFurnitureExitHandler;
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSTSingletonImplicit_QInstance_IHandlerFunctor()->factories, name, &creator);
     return self;
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_103
+}   // namespace ns_AutoRegisterFactory_ctor_PlayerFurnitureExitHandler
 
 // @f4 0x140f773b0
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_104 {
+namespace ns_AutoRegisterFactory_ctor_PlayerSightedStateChangeHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -1149,7 +1149,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -1159,7 +1159,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -1173,12 +1173,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<PlayerSightedStateChangeHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_104
+}   // namespace ns_AutoRegisterFactory_ctor_PlayerSightedStateChangeHandler
 
 // @f4 0x140f77400
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_105 {
+namespace ns_AutoRegisterFactory_ctor_PlayerSneakStateChangeHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -1204,7 +1204,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -1214,7 +1214,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -1228,12 +1228,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<PlayerSneakStateChangeHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_105
+}   // namespace ns_AutoRegisterFactory_ctor_PlayerSneakStateChangeHandler
 
 // @f4 0x140f77450
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_106 {
+namespace ns_AutoRegisterFactory_ctor_PlayerTerminalEnterHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -1259,7 +1259,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -1269,7 +1269,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -1283,12 +1283,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<PlayerTerminalEnterHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_106
+}   // namespace ns_AutoRegisterFactory_ctor_PlayerTerminalEnterHandler
 
 // @f4 0x140f774a0
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_107 {
+namespace ns_AutoRegisterFactory_ctor_RagdollAndGetUpHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -1314,7 +1314,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -1324,7 +1324,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -1338,12 +1338,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<RagdollAndGetUpHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_107
+}   // namespace ns_AutoRegisterFactory_ctor_RagdollAndGetUpHandler
 
 // @f4 0x140f774f0
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_108 {
+namespace ns_AutoRegisterFactory_ctor_RagdollStartHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -1369,7 +1369,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -1379,7 +1379,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -1393,12 +1393,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<RagdollStartHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_108
+}   // namespace ns_AutoRegisterFactory_ctor_RagdollStartHandler
 
 // @f4 0x140f77540
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_109 {
+namespace ns_AutoRegisterFactory_ctor_ReadyStateChangeHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -1424,7 +1424,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -1434,7 +1434,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -1448,12 +1448,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<ReadyStateChangeHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_109
+}   // namespace ns_AutoRegisterFactory_ctor_ReadyStateChangeHandler
 
 // @f4 0x140f77590
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_110 {
+namespace ns_AutoRegisterFactory_ctor_RecoilStopHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -1479,7 +1479,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -1489,7 +1489,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -1503,12 +1503,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<RecoilStopHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_110
+}   // namespace ns_AutoRegisterFactory_ctor_RecoilStopHandler
 
 // @f4 0x140f775e0
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_111 {
+namespace ns_AutoRegisterFactory_ctor_ReevaluateGraphStateHandler {
 struct BSFixedString;   // src: PDB 1.10.155
 
 // BSTCreateFactoryManager<BSFixedString,IHandlerFunctor<Actor,BSFixedString>,256> // src: PDB 1.10.155
@@ -1524,26 +1524,26 @@ struct Creator
     void* vftable;           // +0
 };
 
-extern char AutoRegisterFactory_vftable_261[];   // vftable of the temporary AutoRegisterFactory  src: PDB 1.10.155
+extern char AutoRegisterFactory_vftable_ReevaluateGraphStateHandler[];   // vftable of the temporary AutoRegisterFactory  src: PDB 1.10.155
 
-extern "C" FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();                                          // src: PDB 1.10.155 - QInstance
-extern "C" void BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(void* table, const BSFixedString* id, Creator** outCreator); // src: PDB 1.10.155 - SetAtImpl
+extern "C" FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();                                          // src: PDB 1.10.155 - QInstance
+extern "C" void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(void* table, const BSFixedString* id, Creator** outCreator); // src: PDB 1.10.155 - SetAtImpl
 
 // AutoRegisterFactory<BSTDerivedCreator<ReevaluateGraphStateHandler,...>,...>::AutoRegisterFactory // src: PDB 1.10.155
-Creator* AutoRegisterFactory_ctor_AnimationEventHandlers_13(Creator* thisObj, const BSFixedString* arIdentifier)
+Creator* AutoRegisterFactory_ctor_ReevaluateGraphStateHandler(Creator* thisObj, const BSFixedString* arIdentifier)
 {
-    thisObj->vftable = AutoRegisterFactory_vftable_261;
+    thisObj->vftable = AutoRegisterFactory_vftable_ReevaluateGraphStateHandler;
     Creator* registeredCreator = thisObj;
 
-    FactoryManager* instance = BSTSingletonImplicit_QInstance_ActorEventSystem();
-    BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(&instance->factories, arIdentifier, &registeredCreator);
+    FactoryManager* instance = BSTSingletonImplicit_QInstance_IHandlerFunctor();
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(&instance->factories, arIdentifier, &registeredCreator);
 
     return thisObj;
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_111
+}   // namespace ns_AutoRegisterFactory_ctor_ReevaluateGraphStateHandler
 
 // @f4 0x140f77630
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_112 {
+namespace ns_AutoRegisterFactory_ctor_RelaxedStateChangeHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -1569,7 +1569,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -1579,7 +1579,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -1593,12 +1593,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<RelaxedStateChangeHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_112
+}   // namespace ns_AutoRegisterFactory_ctor_RelaxedStateChangeHandler
 
 // @f4 0x140f77680
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_113 {
+namespace ns_AutoRegisterFactory_ctor_ReloadCompleteHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -1624,7 +1624,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -1634,7 +1634,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -1648,12 +1648,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<ReloadCompleteHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_113
+}   // namespace ns_AutoRegisterFactory_ctor_ReloadCompleteHandler
 
 // @f4 0x140f776d0
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_114 {
+namespace ns_AutoRegisterFactory_ctor_ReloadStateChangeHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -1679,7 +1679,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -1689,7 +1689,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -1703,12 +1703,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<ReloadStateChangeHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_114
+}   // namespace ns_AutoRegisterFactory_ctor_ReloadStateChangeHandler
 
 // @f4 0x140f77720
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_115 {
+namespace ns_AutoRegisterFactory_ctor_RemoveRagdollHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -1734,7 +1734,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -1744,7 +1744,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -1758,12 +1758,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<RemoveRagdollHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_115
+}   // namespace ns_AutoRegisterFactory_ctor_RemoveRagdollHandler
 
 // @f4 0x140f77770
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_116 {
+namespace ns_AutoRegisterFactory_ctor_RightHandSpellCastHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -1789,7 +1789,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -1799,7 +1799,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -1813,12 +1813,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<RightHandSpellCastHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_116
+}   // namespace ns_AutoRegisterFactory_ctor_RightHandSpellCastHandler
 
 // @f4 0x140f777c0
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_117 {
+namespace ns_AutoRegisterFactory_ctor_RightHandSpellFireHandler {
 struct BSFixedString;
 struct HandlerRegistry {};
 struct HandlerFactoryManager
@@ -1831,22 +1831,22 @@ struct RightHandSpellFireRegistration
     const void* vtable;
 };
 
-extern const void* const AutoRegisterFactory_vftable_162[];
-HandlerFactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
-void BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(HandlerRegistry* registry, const BSFixedString& name,
+extern const void* const AutoRegisterFactory_vftable_RightHandSpellFireHandler[];
+HandlerFactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
+void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(HandlerRegistry* registry, const BSFixedString& name,
                    RightHandSpellFireRegistration* const& creator);
 
-RightHandSpellFireRegistration* AutoRegisterFactory_ctor_AnimationEventHandlers_14(RightHandSpellFireRegistration* registration, const BSFixedString& name)
+RightHandSpellFireRegistration* AutoRegisterFactory_ctor_RightHandSpellFireHandler(RightHandSpellFireRegistration* registration, const BSFixedString& name)
 {
-    registration->vtable = AutoRegisterFactory_vftable_162;
+    registration->vtable = AutoRegisterFactory_vftable_RightHandSpellFireHandler;
     RightHandSpellFireRegistration* creator = registration;
-    BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(&BSTSingletonImplicit_QInstance_ActorEventSystem()->handlers, name, creator);
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(&BSTSingletonImplicit_QInstance_IHandlerFunctor()->handlers, name, creator);
     return registration;
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_117
+}   // namespace ns_AutoRegisterFactory_ctor_RightHandSpellFireHandler
 
 // @f4 0x140f77810
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_118 {
+namespace ns_AutoRegisterFactory_ctor_SandManKillHandler {
 class Actor;
 class BSFixedString;
 class SandManKillHandler;
@@ -1867,10 +1867,10 @@ public:
     class FactoryMap
     {
     public:
-        void BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(const Key& key, void* const& factory);
+        void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(const Key& key, void* const& factory);
     };
 
-    static BSTCreateFactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+    static BSTCreateFactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
     void* vtable;
     FactoryMap factories;
@@ -1885,10 +1885,10 @@ public:
 
     AutoRegisterFactory(const BSFixedString& key)
     {
-        Manager::BSTSingletonImplicit_QInstance_ActorEventSystem()->factories.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, this);
+        Manager::BSTSingletonImplicit_QInstance_IHandlerFunctor()->factories.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, this);
     }
 
-    AutoRegisterFactory* AutoRegisterFactory_ctor_AnimationEventHandlers_15(const BSFixedString& key);
+    AutoRegisterFactory* AutoRegisterFactory_ctor_SandManKillHandler(const BSFixedString& key);
 };
 
 typedef AutoRegisterFactory<
@@ -1898,15 +1898,15 @@ typedef AutoRegisterFactory<
 
 // Constructs the factory for the Sandman kill handler and registers it under key.
 template <>
-SandManKillFactory* SandManKillFactory::AutoRegisterFactory_ctor_AnimationEventHandlers_15(const BSFixedString& key)
+SandManKillFactory* SandManKillFactory::AutoRegisterFactory_ctor_SandManKillHandler(const BSFixedString& key)
 {
     this->AutoRegisterFactory::AutoRegisterFactory(key);
     return this;
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_118
+}   // namespace ns_AutoRegisterFactory_ctor_SandManKillHandler
 
 // @f4 0x140f77860
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_119 {
+namespace ns_AutoRegisterFactory_ctor_SightedStateChangeHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -1932,7 +1932,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -1942,7 +1942,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -1956,12 +1956,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<SightedStateChangeHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_119
+}   // namespace ns_AutoRegisterFactory_ctor_SightedStateChangeHandler
 
 // @f4 0x140f778b0
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_120 {
+namespace ns_AutoRegisterFactory_ctor_SneakStateChangeHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -1987,7 +1987,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -1997,7 +1997,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -2011,12 +2011,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<SneakStateChangeHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_120
+}   // namespace ns_AutoRegisterFactory_ctor_SneakStateChangeHandler
 
 // @f4 0x140f77900
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_121 {
+namespace ns_AutoRegisterFactory_ctor_StaggeredStopHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -2042,7 +2042,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -2052,7 +2052,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -2066,12 +2066,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<StaggeredStopHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_121
+}   // namespace ns_AutoRegisterFactory_ctor_StaggeredStopHandler
 
 // @f4 0x140f77950
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_122 {
+namespace ns_AutoRegisterFactory_ctor_StartFloatingHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -2097,7 +2097,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -2107,7 +2107,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -2121,12 +2121,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<StartFloatingHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_122
+}   // namespace ns_AutoRegisterFactory_ctor_StartFloatingHandler
 
 // @f4 0x140f779a0
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_123 {
+namespace ns_AutoRegisterFactory_ctor_StartPCapVoiceHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -2152,7 +2152,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -2162,7 +2162,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -2176,12 +2176,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<StartPCapVoiceHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_123
+}   // namespace ns_AutoRegisterFactory_ctor_StartPCapVoiceHandler
 
 // @f4 0x140f779f0
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_124 {
+namespace ns_AutoRegisterFactory_ctor_StopFloatingHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -2207,7 +2207,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -2217,7 +2217,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -2231,12 +2231,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<StopFloatingHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_124
+}   // namespace ns_AutoRegisterFactory_ctor_StopFloatingHandler
 
 // @f4 0x140f77a40
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_125 {
+namespace ns_AutoRegisterFactory_ctor_StopMountCameraHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -2262,7 +2262,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -2272,7 +2272,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -2286,12 +2286,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<StopMountCameraHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_125
+}   // namespace ns_AutoRegisterFactory_ctor_StopMountCameraHandler
 
 // @f4 0x140f77a90
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_126 {
+namespace ns_AutoRegisterFactory_ctor_SyncDeferDeathHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -2317,7 +2317,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -2327,7 +2327,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -2341,12 +2341,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<SyncDeferDeathHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_126
+}   // namespace ns_AutoRegisterFactory_ctor_SyncDeferDeathHandler
 
 // @f4 0x140f77ae0
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_127 {
+namespace ns_AutoRegisterFactory_ctor_SyncEarlyExitHandler {
 class Actor;                  // src: RTTI
 class SyncEarlyExitHandler;   // src: RTTI
 
@@ -2381,8 +2381,8 @@ public:
     virtual ActorHandler* Create() = 0;
 };
 
-HandlerFactoryManagerData* BSTSingletonImplicit_QInstance_ActorEventSystem();  // the handler factory manager singleton
-void BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(HandlerFactoryMap* factories, const BSFixedString& name, IHandlerFactory* const& factory);  // adds a factory
+HandlerFactoryManagerData* BSTSingletonImplicit_QInstance_IHandlerFunctor();  // the handler factory manager singleton
+void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(HandlerFactoryMap* factories, const BSFixedString& name, IHandlerFactory* const& factory);  // adds a factory
 
 // A factory that registers itself under its name with the manager when it is built.  src: RTTI
 template <class Creator, class Manager>
@@ -2395,15 +2395,15 @@ public:
 template <class Creator, class Manager>
 AutoRegisterFactory<Creator, Manager>::AutoRegisterFactory(const BSFixedString& name)
 {
-    BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(&BSTSingletonImplicit_QInstance_ActorEventSystem()->factories, name, this);
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(&BSTSingletonImplicit_QInstance_IHandlerFunctor()->factories, name, this);
 }
 
 template AutoRegisterFactory<BSTDerivedCreator<SyncEarlyExitHandler, ActorHandler>, HandlerFactoryManager>::AutoRegisterFactory(
     const BSFixedString& name);
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_127
+}   // namespace ns_AutoRegisterFactory_ctor_SyncEarlyExitHandler
 
 // @f4 0x140f77b30
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_128 {
+namespace ns_AutoRegisterFactory_ctor_UncullBoneHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -2429,7 +2429,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -2439,7 +2439,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -2453,12 +2453,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<UncullBoneHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_128
+}   // namespace ns_AutoRegisterFactory_ctor_UncullBoneHandler
 
 // @f4 0x140f77b80
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_129 {
+namespace ns_AutoRegisterFactory_ctor_UncullFurnitureBoneHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -2484,7 +2484,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -2494,7 +2494,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -2508,12 +2508,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<UncullFurnitureBoneHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_129
+}   // namespace ns_AutoRegisterFactory_ctor_UncullFurnitureBoneHandler
 
 // @f4 0x140f77bd0
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_130 {
+namespace ns_AutoRegisterFactory_ctor_UncullWeaponsHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -2539,7 +2539,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -2549,7 +2549,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -2563,12 +2563,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<UncullWeaponsHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_130
+}   // namespace ns_AutoRegisterFactory_ctor_UncullWeaponsHandler
 
 // @f4 0x140f77c20
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_131 {
+namespace ns_AutoRegisterFactory_ctor_UpdateSightedHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -2594,7 +2594,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -2604,7 +2604,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -2618,12 +2618,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<UpdateSightedHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_131
+}   // namespace ns_AutoRegisterFactory_ctor_UpdateSightedHandler
 
 // @f4 0x140f77c70
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_132 {
+namespace ns_AutoRegisterFactory_ctor_UseStealthBoyHandler {
 struct BSFixedString;
 struct HandlerRegistry {};
 struct HandlerFactoryManager
@@ -2636,22 +2636,22 @@ struct StealthBoyRegistration
     const void* vtable;
 };
 
-extern const void* const AutoRegisterFactory_vftable_267[];
-HandlerFactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
-void BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(HandlerRegistry* registry, const BSFixedString& name,
+extern const void* const AutoRegisterFactory_vftable_UseStealthBoyHandler[];
+HandlerFactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
+void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(HandlerRegistry* registry, const BSFixedString& name,
                    StealthBoyRegistration* const& creator);
 
-StealthBoyRegistration* AutoRegisterFactory_ctor_AnimationEventHandlers_16(StealthBoyRegistration* registration, const BSFixedString& name)
+StealthBoyRegistration* AutoRegisterFactory_ctor_UseStealthBoyHandler(StealthBoyRegistration* registration, const BSFixedString& name)
 {
-    registration->vtable = AutoRegisterFactory_vftable_267;
+    registration->vtable = AutoRegisterFactory_vftable_UseStealthBoyHandler;
     StealthBoyRegistration* creator = registration;
-    BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(&BSTSingletonImplicit_QInstance_ActorEventSystem()->handlers, name, creator);
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(&BSTSingletonImplicit_QInstance_IHandlerFunctor()->handlers, name, creator);
     return registration;
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_132
+}   // namespace ns_AutoRegisterFactory_ctor_UseStealthBoyHandler
 
 // @f4 0x140f77cc0
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_133 {
+namespace ns_AutoRegisterFactory_ctor_UseStimpakHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -2677,7 +2677,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -2687,7 +2687,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -2701,12 +2701,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<UseStimpakHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_133
+}   // namespace ns_AutoRegisterFactory_ctor_UseStimpakHandler
 
 // @f4 0x140f77d10
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_134 {
+namespace ns_AutoRegisterFactory_ctor_VoiceSpellCastHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -2732,7 +2732,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -2742,7 +2742,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -2756,12 +2756,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<VoiceSpellCastHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_134
+}   // namespace ns_AutoRegisterFactory_ctor_VoiceSpellCastHandler
 
 // @f4 0x140f77d60
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_135 {
+namespace ns_AutoRegisterFactory_ctor_VoiceSpellFireHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -2787,7 +2787,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -2797,7 +2797,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -2811,12 +2811,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<VoiceSpellFireHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_135
+}   // namespace ns_AutoRegisterFactory_ctor_VoiceSpellFireHandler
 
 // @f4 0x140f77db0
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_136 {
+namespace ns_AutoRegisterFactory_ctor_WeaponAttachHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -2842,7 +2842,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -2852,7 +2852,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -2866,12 +2866,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<WeaponAttachHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_136
+}   // namespace ns_AutoRegisterFactory_ctor_WeaponAttachHandler
 
 // @f4 0x140f77e00
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_137 {
+namespace ns_AutoRegisterFactory_ctor_WeaponBeginDrawHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -2897,7 +2897,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -2907,7 +2907,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -2921,12 +2921,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<WeaponBeginDrawHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_137
+}   // namespace ns_AutoRegisterFactory_ctor_WeaponBeginDrawHandler
 
 // @f4 0x140f77e50
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_138 {
+namespace ns_AutoRegisterFactory_ctor_WeaponBeginSheatheHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -2952,7 +2952,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -2962,7 +2962,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -2976,32 +2976,32 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<WeaponBeginSheatheHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_138
+}   // namespace ns_AutoRegisterFactory_ctor_WeaponBeginSheatheHandler
 
 // @f4 0x140f77ea0
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_139 {
+namespace ns_AutoRegisterFactory_ctor_WeaponDetachHandler {
 // Virtual table of the auto-registered handler factory for WeaponDetachHandler.
-extern uint8_t AutoRegisterFactory_vftable_269[];
+extern uint8_t AutoRegisterFactory_vftable_WeaponDetachHandler[];
 
-uint8_t* BSTSingletonImplicit_QInstance_ActorEventSystem(uint8_t* object);
-void BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(uint8_t* subobject, uint8_t* arg, uint8_t** owner);
+uint8_t* BSTSingletonImplicit_QInstance_IHandlerFunctor(uint8_t* object);
+void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(uint8_t* subobject, uint8_t* arg, uint8_t** owner);
 
 // Installs the factory's vtable, runs the base setup, then registers the object through its subobject at offset 8.
-uint8_t* AutoRegisterFactory_ctor_AnimationEventHandlers_17(uint8_t* self, uint8_t* arg) {
-    *reinterpret_cast<void**>(self) = AutoRegisterFactory_vftable_269;
+uint8_t* AutoRegisterFactory_ctor_WeaponDetachHandler(uint8_t* self, uint8_t* arg) {
+    *reinterpret_cast<void**>(self) = AutoRegisterFactory_vftable_WeaponDetachHandler;
     uint8_t* owner = self;
-    uint8_t* base = BSTSingletonImplicit_QInstance_ActorEventSystem(self);
-    BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(base + 8, arg, &owner);
+    uint8_t* base = BSTSingletonImplicit_QInstance_IHandlerFunctor(self);
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(base + 8, arg, &owner);
     return self;
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_139
+}   // namespace ns_AutoRegisterFactory_ctor_WeaponDetachHandler
 
 // @f4 0x140f77ef0
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_140 {
+namespace ns_AutoRegisterFactory_ctor_WeaponDrawHandler {
 // vftable (src: RTTI): the AutoRegisterFactory.
-extern const void* const AutoRegisterFactory_vftable_169[];
+extern const void* const AutoRegisterFactory_vftable_WeaponDrawHandler[];
 
 struct Key {
     const void* data;
@@ -3012,29 +3012,29 @@ struct FactoryManager {
     char factories[1];   // 08 (map key -> creator)
 };
 // The factory manager singleton.
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 // Register a creator under a key.
-void BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(void* factories, const Key& key, void* const& creator);
+void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(void* factories, const Key& key, void* const& creator);
 
 // Stand-in for the AutoRegisterFactory.
-struct AutoRegisterFactory140f77ef0 {
+struct LocalAutoRegisterFactory {
     const void* const* vftable;
 
-    AutoRegisterFactory140f77ef0* AutoRegisterFactory_ctor_AnimationEventHandlers_18(const Key& key);
+    LocalAutoRegisterFactory* AutoRegisterFactory_ctor_WeaponDrawHandler(const Key& key);
 };
 
 // src: RTTI - AutoRegisterFactory constructor: register this factory under `key`.
-AutoRegisterFactory140f77ef0* AutoRegisterFactory140f77ef0::AutoRegisterFactory_ctor_AnimationEventHandlers_18(const Key& key)
+LocalAutoRegisterFactory* LocalAutoRegisterFactory::AutoRegisterFactory_ctor_WeaponDrawHandler(const Key& key)
 {
-    vftable = AutoRegisterFactory_vftable_169;
+    vftable = AutoRegisterFactory_vftable_WeaponDrawHandler;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSTSingletonImplicit_QInstance_ActorEventSystem()->factories, key, self);
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSTSingletonImplicit_QInstance_IHandlerFunctor()->factories, key, self);
     return this;
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_140
+}   // namespace ns_AutoRegisterFactory_ctor_WeaponDrawHandler
 
 // @f4 0x140f77f40
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_141 {
+namespace ns_AutoRegisterFactory_ctor_WeaponFireHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -3060,7 +3060,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -3070,7 +3070,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -3084,38 +3084,38 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<WeaponFireHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_141
+}   // namespace ns_AutoRegisterFactory_ctor_WeaponFireHandler
 
 // @f4 0x140f77f90
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_142 {
-struct AutoRegisterFactory_ctor_AnimationEventHandlers_19_Registrar {
+namespace ns_AutoRegisterFactory_ctor_WeaponSheatheHandler {
+struct AutoRegisterFactory_ctor_WeaponSheatheHandler_Registrar {
     void** vtable;
 };
 
-struct AutoRegisterFactory_ctor_AnimationEventHandlers_19_Manager {
+struct AutoRegisterFactory_ctor_WeaponSheatheHandler_Manager {
     uint8_t base[8];
     uint8_t factories[1];
 };
 
-AutoRegisterFactory_ctor_AnimationEventHandlers_19_Manager* BSTSingletonImplicit_QInstance_ActorEventSystem();
-void BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(void* factories, const char* name, AutoRegisterFactory_ctor_AnimationEventHandlers_19_Registrar** creator);
+AutoRegisterFactory_ctor_WeaponSheatheHandler_Manager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
+void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(void* factories, const char* name, AutoRegisterFactory_ctor_WeaponSheatheHandler_Registrar** creator);
 
-extern void* AutoRegisterFactory_vftable_170[];
+extern void* AutoRegisterFactory_vftable_WeaponSheatheHandler[];
 
 // Constructor: sets the vtable and registers this creator with the factory manager under the given name.
-AutoRegisterFactory_ctor_AnimationEventHandlers_19_Registrar* AutoRegisterFactory_ctor_AnimationEventHandlers_19(AutoRegisterFactory_ctor_AnimationEventHandlers_19_Registrar* self, const char* name)
+AutoRegisterFactory_ctor_WeaponSheatheHandler_Registrar* AutoRegisterFactory_ctor_WeaponSheatheHandler(AutoRegisterFactory_ctor_WeaponSheatheHandler_Registrar* self, const char* name)
 {
-    AutoRegisterFactory_ctor_AnimationEventHandlers_19_Registrar* creator = self;
-    self->vtable = AutoRegisterFactory_vftable_170;
-    BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSTSingletonImplicit_QInstance_ActorEventSystem()->factories, name, &creator);
+    AutoRegisterFactory_ctor_WeaponSheatheHandler_Registrar* creator = self;
+    self->vtable = AutoRegisterFactory_vftable_WeaponSheatheHandler;
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSTSingletonImplicit_QInstance_IHandlerFunctor()->factories, name, &creator);
     return self;
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_142
+}   // namespace ns_AutoRegisterFactory_ctor_WeaponSheatheHandler
 
 // @f4 0x140f77fe0
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_143 {
+namespace ns_AutoRegisterFactory_ctor_WeaponSwingHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -3141,7 +3141,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -3151,7 +3151,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -3165,12 +3165,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<WeaponSwingHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_143
+}   // namespace ns_AutoRegisterFactory_ctor_WeaponSwingHandler
 
 // @f4 0x140f78030
-namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_144 {
+namespace ns_AutoRegisterFactory_ctor_ZeroPitchHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -3196,7 +3196,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(BSFixedString& key, IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -3206,7 +3206,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorEventSystem();
+FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -3220,26 +3220,26 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString > >, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString >, 256 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<IHandlerFunctor<Actor, BSFixedString >>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorEventSystem()->creators.BSTScatterTableBase_SetAtImpl_AnimationEventHandlers(key, creator);
+    BSTSingletonImplicit_QInstance_IHandlerFunctor()->creators.BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationEventHandlers_144
+}   // namespace ns_AutoRegisterFactory_ctor_ZeroPitchHandler
 
 // @f4 0x140f78980
-namespace ns_BSTScatterTableDefaultKVStorage_ctor_AnimationEventHandlers {
-void BSFixedString_ctor_BSFixedString(void*, void*, void*);
+namespace ns_BSTScatterTableDefaultKVStorage_ctor_IBSTCreator_IHandlerFunctor_Actor {
+void BSFixedString_ctor_2(void*, void*, void*);
 
-void* BSTScatterTableDefaultKVStorage_ctor_AnimationEventHandlers(void* apArg1, void* apArg2, void* apArg3)
+void* BSTScatterTableDefaultKVStorage_ctor_IHandlerFunctor(void* apArg1, void* apArg2, void* apArg3)
 {
-    BSFixedString_ctor_BSFixedString(apArg1, apArg2, apArg3);
+    BSFixedString_ctor_2(apArg1, apArg2, apArg3);
     *(void**)((uint8_t*)apArg1 + 8) = *(void**)(apArg3);
     return apArg1;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_AnimationEventHandlers
+}   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_IBSTCreator_IHandlerFunctor_Actor
 
 // @f4 0x140f789b0
-namespace ns_BSTScatterTableEntry_ctor_AnimationEventHandlers {
+namespace ns_BSTScatterTableEntry_ctor_IBSTCreator_IHandlerFunctor_Actor {
 extern "C" {
-void BSFixedString_ctor_BSFixedString(void* dst, const void* src);
+void BSFixedString_ctor_2(void* dst, const void* src);
 }
 
 struct PairItem {
@@ -3247,19 +3247,19 @@ struct PairItem {
     uint64_t val;
     uint64_t unk10;
 
-    PairItem* BSTScatterTableEntry_ctor_AnimationEventHandlers(uint64_t a, const void* s, const uint64_t& v);
+    PairItem* BSTScatterTableEntry_ctor_IBSTCreator_IHandlerFunctor_Actor(uint64_t a, const void* s, const uint64_t& v);
 };
 
-PairItem* PairItem::BSTScatterTableEntry_ctor_AnimationEventHandlers(uint64_t a, const void* s, const uint64_t& v) {
-    BSFixedString_ctor_BSFixedString(&name, s);
+PairItem* PairItem::BSTScatterTableEntry_ctor_IBSTCreator_IHandlerFunctor_Actor(uint64_t a, const void* s, const uint64_t& v) {
+    BSFixedString_ctor_2(&name, s);
     val = v;
     unk10 = a;
     return this;
 }
-}   // namespace ns_BSTScatterTableEntry_ctor_AnimationEventHandlers
+}   // namespace ns_BSTScatterTableEntry_ctor_IBSTCreator_IHandlerFunctor_Actor
 
 // @f4 0x140f7c0a0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_ActionActivateDoneHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -3324,10 +3324,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<ActionActivateDoneHandler, BS
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_ActionActivateDoneHandler
 
 // @f4 0x140f7c0f0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_2 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AddRagdollHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -3392,10 +3392,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<AddRagdollHandler, BSTCreateF
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_2
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AddRagdollHandler
 
 // @f4 0x140f7c140
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_3 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AlertStateChangeHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -3460,10 +3460,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<AlertStateChangeHandler, BSTC
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_3
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AlertStateChangeHandler
 
 // @f4 0x140f7c190
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_4 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AllowRotationHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -3528,10 +3528,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<AllowRotationHandler, BSTCrea
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_4
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AllowRotationHandler
 
 // @f4 0x140f7c1e0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_5 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimatedCameraDeltaStartHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -3596,10 +3596,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<AnimatedCameraDeltaStartHandl
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_5
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimatedCameraDeltaStartHandler
 
 // @f4 0x140f7c230
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_6 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimatedCameraEndHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -3664,10 +3664,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<AnimatedCameraEndHandler, BST
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_6
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimatedCameraEndHandler
 
 // @f4 0x140f7c280
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_7 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimatedCameraStartHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -3732,10 +3732,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<AnimatedCameraStartHandler, B
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_7
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimatedCameraStartHandler
 
 // @f4 0x140f7c2d0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_8 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationDrivenHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -3800,10 +3800,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<AnimationDrivenHandler, BSTCr
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_8
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationDrivenHandler
 
 // @f4 0x140f7c320
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_9 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationObjectDrawHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -3868,10 +3868,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<AnimationObjectDrawHandler, B
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_9
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationObjectDrawHandler
 
 // @f4 0x140f7c370
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_10 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationObjectLoadHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -3936,10 +3936,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<AnimationObjectLoadHandler, B
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_10
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationObjectLoadHandler
 
 // @f4 0x140f7c3c0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_11 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnticipateAttackHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -4004,10 +4004,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<AnticipateAttackHandler, BSTC
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_11
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnticipateAttackHandler
 
 // @f4 0x140f7c410
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_12 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_ArrowAttachHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -4072,10 +4072,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<ArrowAttachHandler, BSTCreate
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_12
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_ArrowAttachHandler
 
 // @f4 0x140f7c460
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_13 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_ArrowDetachHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -4140,10 +4140,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<ArrowDetachHandler, BSTCreate
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_13
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_ArrowDetachHandler
 
 // @f4 0x140f7c4b0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_14 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AttachReferenceHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -4208,10 +4208,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<AttachReferenceHandler, BSTCr
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_14
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AttachReferenceHandler
 
 // @f4 0x140f7c500
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_15 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AttackStateChangeHandler0 {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -4276,10 +4276,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<AttackStateChangeHandler0, BS
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_15
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AttackStateChangeHandler0
 
 // @f4 0x140f7c550
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_16 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AttackStateChangeHandler1 {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -4344,10 +4344,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<AttackStateChangeHandler1, BS
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_16
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AttackStateChangeHandler1
 
 // @f4 0x140f7c5a0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_17 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AttackStateChangeHandler2 {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -4412,10 +4412,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<AttackStateChangeHandler2, BS
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_17
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AttackStateChangeHandler2
 
 // @f4 0x140f7c5f0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_18 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AttackStateChangeHandler3 {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -4480,10 +4480,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<AttackStateChangeHandler3, BS
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_18
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AttackStateChangeHandler3
 
 // @f4 0x140f7c640
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_19 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AttackStateChangeHandler4 {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -4548,10 +4548,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<AttackStateChangeHandler4, BS
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_19
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AttackStateChangeHandler4
 
 // @f4 0x140f7c690
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_20 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AttackStateChangeHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -4616,10 +4616,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<AttackStateChangeHandler, BST
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_20
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AttackStateChangeHandler
 
 // @f4 0x140f7c6e0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_21 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AttackStopHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -4684,10 +4684,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<AttackStopHandler, BSTCreateF
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_21
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AttackStopHandler
 
 // @f4 0x140f7c730
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_22 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AttackWinEndHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -4752,10 +4752,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<AttackWinEndHandler, BSTCreat
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_22
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AttackWinEndHandler
 
 // @f4 0x140f7c780
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_23 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AttackWinStartHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -4820,10 +4820,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<AttackWinStartHandler, BSTCre
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_23
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AttackWinStartHandler
 
 // @f4 0x140f7c7d0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_24 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AwakeSoundFadeHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -4888,10 +4888,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<AwakeSoundFadeHandler, BSTCre
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_24
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AwakeSoundFadeHandler
 
 // @f4 0x140f7c820
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_25 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AwakeSoundPauseHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -4956,10 +4956,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<AwakeSoundPauseHandler, BSTCr
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_25
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AwakeSoundPauseHandler
 
 // @f4 0x140f7c870
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_26 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AwakeSoundResumeHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -5024,10 +5024,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<AwakeSoundResumeHandler, BSTC
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_26
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AwakeSoundResumeHandler
 
 // @f4 0x140f7c8c0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_27 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AwakeSoundStopHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -5092,10 +5092,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<AwakeSoundStopHandler, BSTCre
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_27
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AwakeSoundStopHandler
 
 // @f4 0x140f7c910
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_28 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BedEnterHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -5160,10 +5160,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<BedEnterHandler, BSTCreateFac
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_28
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BedEnterHandler
 
 // @f4 0x140f7c960
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_29 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BedFurnitureExitHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -5228,10 +5228,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<BedFurnitureExitHandler, BSTC
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_29
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BedFurnitureExitHandler
 
 // @f4 0x140f7c9b0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_30 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BowDrawnHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -5296,10 +5296,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<BowDrawnHandler, BSTCreateFac
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_30
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BowDrawnHandler
 
 // @f4 0x140f7ca00
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_31 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BowReleaseHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -5364,10 +5364,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<BowReleaseHandler, BSTCreateF
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_31
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BowReleaseHandler
 
 // @f4 0x140f7ca50
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_32 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BowZoomStartHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -5432,10 +5432,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<BowZoomStartHandler, BSTCreat
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_32
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BowZoomStartHandler
 
 // @f4 0x140f7caa0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_33 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BowZoomStopHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -5500,10 +5500,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<BowZoomStopHandler, BSTCreate
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_33
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BowZoomStopHandler
 
 // @f4 0x140f7caf0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_34 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CameraOverrideStartHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -5568,10 +5568,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CameraOverrideStartHandler, B
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_34
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CameraOverrideStartHandler
 
 // @f4 0x140f7cb40
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_35 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CameraOverrideStopHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -5636,10 +5636,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CameraOverrideStopHandler, BS
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_35
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CameraOverrideStopHandler
 
 // @f4 0x140f7cb90
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_36 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CameraShakeHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -5704,10 +5704,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CameraShakeHandler, BSTCreate
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_36
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CameraShakeHandler
 
 // @f4 0x140f7cbe0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_37 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_ChairEnterHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -5772,10 +5772,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<ChairEnterHandler, BSTCreateF
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_37
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_ChairEnterHandler
 
 // @f4 0x140f7cc30
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_38 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_ChairFurnitureExitHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -5840,10 +5840,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<ChairFurnitureExitHandler, BS
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_38
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_ChairFurnitureExitHandler
 
 // @f4 0x140f7cc80
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_39 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CullFurnitureBoneHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -5908,10 +5908,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CullFurnitureBoneHandler, BST
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_39
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CullFurnitureBoneHandler
 
 // @f4 0x140f7ccd0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_40 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CullWeaponsHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -5976,10 +5976,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CullWeaponsHandler, BSTCreate
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_40
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CullWeaponsHandler
 
 // @f4 0x140f7cd20
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_41 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_DeathEmoteHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -6044,10 +6044,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<DeathEmoteHandler, BSTCreateF
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_41
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_DeathEmoteHandler
 
 // @f4 0x140f7cd70
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_42 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_DeathStopHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -6112,10 +6112,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<DeathStopHandler, BSTCreateFa
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_42
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_DeathStopHandler
 
 // @f4 0x140f7cdc0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_43 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_DesyncInteractionHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -6180,10 +6180,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<DesyncInteractionHandler, BST
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_43
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_DesyncInteractionHandler
 
 // @f4 0x140f7ce10
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_44 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_DisableCharacterBumperHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -6248,10 +6248,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<DisableCharacterBumperHandler
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_44
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_DisableCharacterBumperHandler
 
 // @f4 0x140f7ce60
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_45 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_DisableCharacterPitchHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -6316,10 +6316,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<DisableCharacterPitchHandler,
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_45
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_DisableCharacterPitchHandler
 
 // @f4 0x140f7ceb0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_46 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_DisableCollisionHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -6384,10 +6384,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<DisableCollisionHandler, BSTC
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_46
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_DisableCollisionHandler
 
 // @f4 0x140f7cf00
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_47 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_DoNotInterruptAnimationHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -6452,10 +6452,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<DoNotInterruptAnimationHandle
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_47
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_DoNotInterruptAnimationHandler
 
 // @f4 0x140f7cf50
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_48 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_EjectShellCasingHandler {
 struct MemoryManager;
 struct CreatorMethods;
 
@@ -6471,7 +6471,7 @@ struct ActorHandlerCreator
     const CreatorMethods* methods;
 };
 
-ActorHandlerCreator* AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers(ActorHandlerCreator* creator, uint32_t flags)
+ActorHandlerCreator* AutoRegisterCreator_scalar_deleting_dtor_EjectShellCasingHandler(ActorHandlerCreator* creator, uint32_t flags)
 {
     creator->methods = &IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
     if (flags & 1)
@@ -6482,10 +6482,10 @@ ActorHandlerCreator* AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHand
     }
     return creator;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_48
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_EjectShellCasingHandler
 
 // @f4 0x140f7cfa0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_49 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_EnableCharacterBumperHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -6550,10 +6550,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<EnableCharacterBumperHandler,
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_49
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_EnableCharacterBumperHandler
 
 // @f4 0x140f7cff0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_50 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_EnableCharacterPitchHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -6618,10 +6618,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<EnableCharacterPitchHandler, 
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_50
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_EnableCharacterPitchHandler
 
 // @f4 0x140f7d040
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_51 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_EnableCollisionHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -6686,10 +6686,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<EnableCollisionHandler, BSTCr
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_51
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_EnableCollisionHandler
 
 // @f4 0x140f7d090
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_52 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_EndSummonAnimationHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -6754,10 +6754,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<EndSummonAnimationHandler, BS
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_52
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_EndSummonAnimationHandler
 
 // @f4 0x140f7d0e0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_53 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_FaceEmotionalIdleHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -6822,10 +6822,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<FaceEmotionalIdleHandler, BST
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_53
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_FaceEmotionalIdleHandler
 
 // @f4 0x140f7d130
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_54 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_FlightActionEndHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -6890,10 +6890,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<FlightActionEndHandler, BSTCr
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_54
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_FlightActionEndHandler
 
 // @f4 0x140f7d180
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_55 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_FlightActionEntryEndHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -6958,10 +6958,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<FlightActionEntryEndHandler, 
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_55
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_FlightActionEntryEndHandler
 
 // @f4 0x140f7d1d0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_56 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_FlightActionGrabHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -7026,10 +7026,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<FlightActionGrabHandler, BSTC
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_56
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_FlightActionGrabHandler
 
 // @f4 0x140f7d220
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_57 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_FlightActionHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -7094,10 +7094,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<FlightActionHandler, BSTCreat
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_57
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_FlightActionHandler
 
 // @f4 0x140f7d270
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_58 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_FlightActionReleaseHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -7162,10 +7162,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<FlightActionReleaseHandler, B
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_58
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_FlightActionReleaseHandler
 
 // @f4 0x140f7d2c0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_59 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_FlightCrashLandStartHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -7230,10 +7230,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<FlightCrashLandStartHandler, 
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_59
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_FlightCrashLandStartHandler
 
 // @f4 0x140f7d310
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_60 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_FlightCruisingHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -7298,10 +7298,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<FlightCruisingHandler, BSTCre
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_60
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_FlightCruisingHandler
 
 // @f4 0x140f7d360
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_61 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_FlightHoveringHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -7366,10 +7366,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<FlightHoveringHandler, BSTCre
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_61
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_FlightHoveringHandler
 
 // @f4 0x140f7d3b0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_62 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_FlightLandEndHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -7434,10 +7434,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<FlightLandEndHandler, BSTCrea
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_62
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_FlightLandEndHandler
 
 // @f4 0x140f7d400
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_63 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_FlightLandHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -7502,10 +7502,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<FlightLandHandler, BSTCreateF
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_63
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_FlightLandHandler
 
 // @f4 0x140f7d450
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_64 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_FlightLandingHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -7570,10 +7570,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<FlightLandingHandler, BSTCrea
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_64
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_FlightLandingHandler
 
 // @f4 0x140f7d4a0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_65 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_FlightPerchingHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -7638,10 +7638,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<FlightPerchingHandler, BSTCre
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_65
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_FlightPerchingHandler
 
 // @f4 0x140f7d4f0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_66 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_FlightTakeOffHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -7706,10 +7706,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<FlightTakeOffHandler, BSTCrea
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_66
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_FlightTakeOffHandler
 
 // @f4 0x140f7d540
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_67 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_GetUpEndHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -7774,10 +7774,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<GetUpEndHandler, BSTCreateFac
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_67
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_GetUpEndHandler
 
 // @f4 0x140f7d590
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_68 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_GetUpStartHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -7842,10 +7842,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<GetUpStartHandler, BSTCreateF
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_68
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_GetUpStartHandler
 
 // @f4 0x140f7d5e0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_69 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_GunDownStateChangeHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -7910,10 +7910,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<GunDownStateChangeHandler, BS
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_69
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_GunDownStateChangeHandler
 
 // @f4 0x140f7d630
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_70 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_HeadTrackingOffHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -7978,10 +7978,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<HeadTrackingOffHandler, BSTCr
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_70
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_HeadTrackingOffHandler
 
 // @f4 0x140f7d680
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_71 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_HeadTrackingOnHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -8046,10 +8046,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<HeadTrackingOnHandler, BSTCre
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_71
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_HeadTrackingOnHandler
 
 // @f4 0x140f7d6d0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_72 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_HeadTrackingRotationOffHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -8114,10 +8114,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<HeadTrackingRotationOffHandle
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_72
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_HeadTrackingRotationOffHandler
 
 // @f4 0x140f7d720
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_73 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_HeadTrackingRotationOnHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -8182,10 +8182,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<HeadTrackingRotationOnHandler
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_73
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_HeadTrackingRotationOnHandler
 
 // @f4 0x140f7d770
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_74 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_HitFrameHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -8250,10 +8250,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<HitFrameHandler, BSTCreateFac
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_74
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_HitFrameHandler
 
 // @f4 0x140f7d7c0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_75 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_HolotapeLoadedHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -8318,10 +8318,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<HolotapeLoadedHandler, BSTCre
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_75
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_HolotapeLoadedHandler
 
 // @f4 0x140f7d810
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_76 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_IdleDialogueEnterHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -8386,10 +8386,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<IdleDialogueEnterHandler, BST
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_76
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_IdleDialogueEnterHandler
 
 // @f4 0x140f7d860
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_77 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_IdleDialogueExitHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -8454,10 +8454,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<IdleDialogueExitHandler, BSTC
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_77
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_IdleDialogueExitHandler
 
 // @f4 0x140f7d8b0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_78 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_IdleFlavorHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -8522,10 +8522,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<IdleFlavorHandler, BSTCreateF
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_78
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_IdleFlavorHandler
 
 // @f4 0x140f7d900
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_79 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_InterruptCastHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -8590,10 +8590,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<InterruptCastHandler, BSTCrea
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_79
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_InterruptCastHandler
 
 // @f4 0x140f7d950
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_80 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_JumpAnimEventHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -8658,10 +8658,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<JumpAnimEventHandler, BSTCrea
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_80
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_JumpAnimEventHandler
 
 // @f4 0x140f7d9a0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_81 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_KillActorHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -8726,10 +8726,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<KillActorHandler, BSTCreateFa
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_81
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_KillActorHandler
 
 // @f4 0x140f7d9f0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_82 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_KillMoveEndHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -8794,10 +8794,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<KillMoveEndHandler, BSTCreate
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_82
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_KillMoveEndHandler
 
 // @f4 0x140f7da40
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_83 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_KillMoveStartHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -8862,10 +8862,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<KillMoveStartHandler, BSTCrea
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_83
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_KillMoveStartHandler
 
 // @f4 0x140f7da90
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_84 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_KnockdownHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -8930,10 +8930,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<KnockdownHandler, BSTCreateFa
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_84
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_KnockdownHandler
 
 // @f4 0x140f7dae0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_85 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_KnockdownTargetHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -8998,10 +8998,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<KnockdownTargetHandler, BSTCr
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_85
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_KnockdownTargetHandler
 
 // @f4 0x140f7db30
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_86 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_LeftHandSpellCastHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -9066,10 +9066,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<LeftHandSpellCastHandler, BST
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_86
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_LeftHandSpellCastHandler
 
 // @f4 0x140f7db80
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_87 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_LeftHandSpellFireHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -9134,10 +9134,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<LeftHandSpellFireHandler, BST
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_87
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_LeftHandSpellFireHandler
 
 // @f4 0x140f7dbd0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_88 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_LoopingActivateHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -9202,10 +9202,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<LoopingActivateHandler, BSTCr
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_88
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_LoopingActivateHandler
 
 // @f4 0x140f7dc20
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_89 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MotionDrivenHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -9270,10 +9270,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<MotionDrivenHandler, BSTCreat
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_89
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MotionDrivenHandler
 
 // @f4 0x140f7dc70
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_90 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MountDismountEndHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -9338,10 +9338,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<MountDismountEndHandler, BSTC
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_90
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MountDismountEndHandler
 
 // @f4 0x140f7dcc0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_91 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_NPCAttachHandler {
 struct HandlerCreator
 {
     const void* vtable;
@@ -9355,7 +9355,7 @@ extern const void* IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable[];
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
-HandlerCreator* AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_2(HandlerCreator* creator, uint32_t deletionFlags)
+HandlerCreator* AutoRegisterCreator_scalar_deleting_dtor_NPCAttachHandler(HandlerCreator* creator, uint32_t deletionFlags)
 {
     creator->vtable = IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
     if (deletionFlags & 1)
@@ -9366,10 +9366,10 @@ HandlerCreator* AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_
     }
     return creator;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_91
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_NPCAttachHandler
 
 // @f4 0x140f7dd10
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_92 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_NPCDetachHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -9434,10 +9434,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<NPCDetachHandler, BSTCreateFa
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_92
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_NPCDetachHandler
 
 // @f4 0x140f7dd60
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_93 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_PairedAttackDialogueHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -9502,10 +9502,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<PairedAttackDialogueHandler, 
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_93
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_PairedAttackDialogueHandler
 
 // @f4 0x140f7ddb0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_94 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_PairedStopHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -9570,10 +9570,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<PairedStopHandler, BSTCreateF
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_94
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_PairedStopHandler
 
 // @f4 0x140f7de00
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_95 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_PerformActivationHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -9638,10 +9638,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<PerformActivationHandler, BST
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_95
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_PerformActivationHandler
 
 // @f4 0x140f7de50
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_96 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_PickNewIdleHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -9706,10 +9706,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<PickNewIdleHandler, BSTCreate
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_96
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_PickNewIdleHandler
 
 // @f4 0x140f7dea0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_97 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_PipboyBootSequenceHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -9774,10 +9774,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<PipboyBootSequenceHandler, BS
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_97
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_PipboyBootSequenceHandler
 
 // @f4 0x140f7def0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_98 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_PitchOverrideEndHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -9842,10 +9842,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<PitchOverrideEndHandler, BSTC
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_98
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_PitchOverrideEndHandler
 
 // @f4 0x140f7df40
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_99 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_PitchOverrideStartHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -9910,10 +9910,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<PitchOverrideStartHandler, BS
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_99
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_PitchOverrideStartHandler
 
 // @f4 0x140f7df90
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_100 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_PlayerBedEnterHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -9978,10 +9978,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<PlayerBedEnterHandler, BSTCre
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_100
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_PlayerBedEnterHandler
 
 // @f4 0x140f7dfe0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_101 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_PlayerChairEnterHandler {
 class Actor;
 class BSFixedString;
 
@@ -10011,7 +10011,7 @@ class IBSTCreator
 public:
     virtual ~IBSTCreator() {}
 
-    IBSTCreator* AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_3(uint8_t deleteFlags)
+    IBSTCreator* AutoRegisterCreator_scalar_deleting_dtor_PlayerChairEnterHandler(uint8_t deleteFlags)
     {
         this->IBSTCreator::~IBSTCreator();
         if (deleteFlags & 1)
@@ -10023,10 +10023,10 @@ public:
 };
 
 template class IBSTCreator<IHandlerFunctor<Actor, BSFixedString> >;
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_101
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_PlayerChairEnterHandler
 
 // @f4 0x140f7e030
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_102 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_PlayerFastEquipSoundHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -10091,10 +10091,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<PlayerFastEquipSoundHandler, 
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_102
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_PlayerFastEquipSoundHandler
 
 // @f4 0x140f7e080
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_103 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_PlayerFurnitureExitHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -10159,10 +10159,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<PlayerFurnitureExitHandler, B
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_103
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_PlayerFurnitureExitHandler
 
 // @f4 0x140f7e0d0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_104 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_PlayerSightedStateChangeHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -10227,10 +10227,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<PlayerSightedStateChangeHandl
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_104
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_PlayerSightedStateChangeHandler
 
 // @f4 0x140f7e120
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_105 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_PlayerSneakStateChangeHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -10295,10 +10295,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<PlayerSneakStateChangeHandler
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_105
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_PlayerSneakStateChangeHandler
 
 // @f4 0x140f7e170
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_106 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_PlayerTerminalEnterHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -10363,10 +10363,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<PlayerTerminalEnterHandler, B
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_106
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_PlayerTerminalEnterHandler
 
 // @f4 0x140f7e1c0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_107 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_RagdollAndGetUpHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -10431,10 +10431,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<RagdollAndGetUpHandler, BSTCr
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_107
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_RagdollAndGetUpHandler
 
 // @f4 0x140f7e210
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_108 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_RagdollStartHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -10499,10 +10499,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<RagdollStartHandler, BSTCreat
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_108
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_RagdollStartHandler
 
 // @f4 0x140f7e260
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_109 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_ReadyStateChangeHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -10567,10 +10567,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<ReadyStateChangeHandler, BSTC
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_109
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_ReadyStateChangeHandler
 
 // @f4 0x140f7e2b0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_110 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_RecoilStopHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -10635,10 +10635,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<RecoilStopHandler, BSTCreateF
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_110
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_RecoilStopHandler
 
 // @f4 0x140f7e300
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_111 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_ReevaluateGraphStateHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -10703,10 +10703,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<ReevaluateGraphStateHandler, 
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_111
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_ReevaluateGraphStateHandler
 
 // @f4 0x140f7e350
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_112 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_RelaxedStateChangeHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -10771,10 +10771,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<RelaxedStateChangeHandler, BS
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_112
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_RelaxedStateChangeHandler
 
 // @f4 0x140f7e3a0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_113 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_ReloadCompleteHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -10839,10 +10839,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<ReloadCompleteHandler, BSTCre
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_113
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_ReloadCompleteHandler
 
 // @f4 0x140f7e3f0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_114 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_ReloadStateChangeHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -10907,10 +10907,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<ReloadStateChangeHandler, BST
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_114
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_ReloadStateChangeHandler
 
 // @f4 0x140f7e440
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_115 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_RemoveRagdollHandler {
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -10930,12 +10930,12 @@ class IBSTCreator
 public:
     virtual ~IBSTCreator() {}
 
-    IBSTCreator* AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_4(uint32_t flags);
+    IBSTCreator* AutoRegisterCreator_scalar_deleting_dtor_RemoveRagdollHandler(uint32_t flags);
 };
 
 template<>
 IBSTCreator<IHandlerFunctor<Actor, BSFixedString> >*
-IBSTCreator<IHandlerFunctor<Actor, BSFixedString> >::AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_4(uint32_t flags)
+IBSTCreator<IHandlerFunctor<Actor, BSFixedString> >::AutoRegisterCreator_scalar_deleting_dtor_RemoveRagdollHandler(uint32_t flags)
 {
     this->IBSTCreator::~IBSTCreator();
     if (flags & 1)
@@ -10946,10 +10946,10 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString> >::AutoRegisterCreator_scalar_
     }
     return this;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_115
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_RemoveRagdollHandler
 
 // @f4 0x140f7e490
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_116 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_RightHandSpellCastHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -11014,10 +11014,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<RightHandSpellCastHandler, BS
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_116
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_RightHandSpellCastHandler
 
 // @f4 0x140f7e4e0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_117 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_RightHandSpellFireHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -11082,10 +11082,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<RightHandSpellFireHandler, BS
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_117
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_RightHandSpellFireHandler
 
 // @f4 0x140f7e530
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_118 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_SandManKillHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -11150,10 +11150,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<SandManKillHandler, BSTCreate
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_118
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_SandManKillHandler
 
 // @f4 0x140f7e580
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_119 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_SightedStateChangeHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -11218,10 +11218,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<SightedStateChangeHandler, BS
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_119
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_SightedStateChangeHandler
 
 // @f4 0x140f7e5d0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_120 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_SneakStateChangeHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -11286,10 +11286,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<SneakStateChangeHandler, BSTC
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_120
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_SneakStateChangeHandler
 
 // @f4 0x140f7e620
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_121 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_StaggeredStopHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -11354,10 +11354,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<StaggeredStopHandler, BSTCrea
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_121
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_StaggeredStopHandler
 
 // @f4 0x140f7e670
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_122 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_StartFloatingHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -11422,10 +11422,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<StartFloatingHandler, BSTCrea
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_122
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_StartFloatingHandler
 
 // @f4 0x140f7e6c0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_123 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_StartPCapVoiceHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -11490,10 +11490,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<StartPCapVoiceHandler, BSTCre
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_123
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_StartPCapVoiceHandler
 
 // @f4 0x140f7e710
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_124 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_StopFloatingHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -11558,10 +11558,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<StopFloatingHandler, BSTCreat
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_124
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_StopFloatingHandler
 
 // @f4 0x140f7e760
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_125 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_StopMountCameraHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -11626,10 +11626,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<StopMountCameraHandler, BSTCr
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_125
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_StopMountCameraHandler
 
 // @f4 0x140f7e7b0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_126 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_SyncDeferDeathHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -11694,10 +11694,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<SyncDeferDeathHandler, BSTCre
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_126
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_SyncDeferDeathHandler
 
 // @f4 0x140f7e800
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_127 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_SyncEarlyExitHandler {
 struct MemoryManager;
 struct ActorStringHandlerCreator;
 
@@ -11715,7 +11715,7 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
-ActorStringHandlerCreator* AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_5(ActorStringHandlerCreator* creator, uint32_t flags)
+ActorStringHandlerCreator* AutoRegisterCreator_scalar_deleting_dtor_SyncEarlyExitHandler(ActorStringHandlerCreator* creator, uint32_t flags)
 {
     creator->vtable = &IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
     if (flags & 1)
@@ -11726,10 +11726,10 @@ ActorStringHandlerCreator* AutoRegisterCreator_scalar_deleting_dtor_AnimationEve
     }
     return creator;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_127
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_SyncEarlyExitHandler
 
 // @f4 0x140f7e850
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_128 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_UncullBoneHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -11794,10 +11794,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<UncullBoneHandler, BSTCreateF
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_128
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_UncullBoneHandler
 
 // @f4 0x140f7e8a0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_129 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_UncullFurnitureBoneHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -11862,10 +11862,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<UncullFurnitureBoneHandler, B
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_129
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_UncullFurnitureBoneHandler
 
 // @f4 0x140f7e8f0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_130 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_UncullWeaponsHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -11930,10 +11930,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<UncullWeaponsHandler, BSTCrea
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_130
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_UncullWeaponsHandler
 
 // @f4 0x140f7e940
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_131 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_UpdateSightedHandler {
 struct MemoryManager;
 class Actor;
 class BSFixedString;
@@ -11964,7 +11964,7 @@ public:
 
 template class IBSTCreator<IHandlerFunctor<Actor, BSFixedString> >;
 
-IBSTCreator<IHandlerFunctor<Actor, BSFixedString> >* AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_6(IBSTCreator<IHandlerFunctor<Actor, BSFixedString> >* creator, uint32_t flags)
+IBSTCreator<IHandlerFunctor<Actor, BSFixedString> >* AutoRegisterCreator_scalar_deleting_dtor_UpdateSightedHandler(IBSTCreator<IHandlerFunctor<Actor, BSFixedString> >* creator, uint32_t flags)
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString> >::~IBSTCreator();
     if (flags & 1)
@@ -11973,10 +11973,10 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString> >* AutoRegisterCreator_scalar_
     }
     return creator;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_131
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_UpdateSightedHandler
 
 // @f4 0x140f7e990
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_132 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_UseStealthBoyHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -12041,10 +12041,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<UseStealthBoyHandler, BSTCrea
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_132
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_UseStealthBoyHandler
 
 // @f4 0x140f7e9e0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_133 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_UseStimpakHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -12109,10 +12109,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<UseStimpakHandler, BSTCreateF
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_133
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_UseStimpakHandler
 
 // @f4 0x140f7ea30
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_134 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_VoiceSpellCastHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -12177,10 +12177,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<VoiceSpellCastHandler, BSTCre
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_134
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_VoiceSpellCastHandler
 
 // @f4 0x140f7ea80
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_135 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_VoiceSpellFireHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -12245,10 +12245,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<VoiceSpellFireHandler, BSTCre
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_135
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_VoiceSpellFireHandler
 
 // @f4 0x140f7ead0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_136 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_WeaponAttachHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -12313,10 +12313,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<WeaponAttachHandler, BSTCreat
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_136
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_WeaponAttachHandler
 
 // @f4 0x140f7eb20
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_137 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_WeaponBeginDrawHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -12381,10 +12381,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<WeaponBeginDrawHandler, BSTCr
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_137
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_WeaponBeginDrawHandler
 
 // @f4 0x140f7eb70
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_138 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_WeaponBeginSheatheHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -12449,10 +12449,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<WeaponBeginSheatheHandler, BS
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_138
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_WeaponBeginSheatheHandler
 
 // @f4 0x140f7ebc0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_139 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_WeaponDetachHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -12517,10 +12517,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<WeaponDetachHandler, BSTCreat
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_139
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_WeaponDetachHandler
 
 // @f4 0x140f7ec10
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_140 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_WeaponDrawHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -12585,10 +12585,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<WeaponDrawHandler, BSTCreateF
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_140
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_WeaponDrawHandler
 
 // @f4 0x140f7ec60
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_141 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_WeaponFireHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -12653,10 +12653,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<WeaponFireHandler, BSTCreateF
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_141
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_WeaponFireHandler
 
 // @f4 0x140f7ecb0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_142 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_WeaponSheatheHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -12721,10 +12721,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<WeaponSheatheHandler, BSTCrea
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_142
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_WeaponSheatheHandler
 
 // @f4 0x140f7ed00
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_143 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_WeaponSwingHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -12789,10 +12789,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<WeaponSwingHandler, BSTCreate
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_143
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_WeaponSwingHandler
 
 // @f4 0x140f7ed50
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_144 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_ZeroPitchHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -12857,10 +12857,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<ZeroPitchHandler, BSTCreateFa
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationEventHandlers_144
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_ZeroPitchHandler
 
 // @f4 0x140f7eda0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_ActionActivateDoneHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -12916,10 +12916,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<ActionActiv
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_ActionActivateDoneHandler
 
 // @f4 0x140f7edf0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_2 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AddRagdollHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -12975,10 +12975,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<AddRagdollH
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_2
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AddRagdollHandler
 
 // @f4 0x140f7ee40
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_3 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AlertStateChangeHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -13034,10 +13034,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<AlertStateC
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_3
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AlertStateChangeHandler
 
 // @f4 0x140f7ee90
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_4 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AllowRotationHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -13093,10 +13093,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<AllowRotati
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_4
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AllowRotationHandler
 
 // @f4 0x140f7eee0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_5 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimatedCameraDeltaStartHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -13152,10 +13152,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<AnimatedCam
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_5
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimatedCameraDeltaStartHandler
 
 // @f4 0x140f7ef30
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_6 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimatedCameraEndHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -13211,10 +13211,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<AnimatedCam
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_6
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimatedCameraEndHandler
 
 // @f4 0x140f7ef80
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_7 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimatedCameraStartHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -13270,10 +13270,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<AnimatedCam
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_7
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimatedCameraStartHandler
 
 // @f4 0x140f7efd0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_8 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationDrivenHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -13329,10 +13329,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<AnimationDr
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_8
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationDrivenHandler
 
 // @f4 0x140f7f020
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_9 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationObjectDrawHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -13388,10 +13388,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<AnimationOb
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_9
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationObjectDrawHandler
 
 // @f4 0x140f7f070
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_10 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationObjectLoadHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -13447,10 +13447,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<AnimationOb
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_10
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationObjectLoadHandler
 
 // @f4 0x140f7f0c0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_11 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnticipateAttackHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -13506,10 +13506,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<AnticipateA
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_11
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnticipateAttackHandler
 
 // @f4 0x140f7f110
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_12 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_ArrowAttachHandler {
 struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -13544,21 +13544,21 @@ public:
 class ArrowAttachHandlerFactory : public IBSTCreator<IHandlerFunctor<Actor, BSFixedString> >
 {
 public:
-    ArrowAttachHandlerFactory* AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers(uint32_t flags);
+    ArrowAttachHandlerFactory* AutoRegisterFactory_scalar_deleting_dtor_ArrowAttachHandler(uint32_t flags);
 };
 
 // Deleting destructor: tears down to the creator interface and frees the object when asked to.
-ArrowAttachHandlerFactory* ArrowAttachHandlerFactory::AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers(uint32_t flags)
+ArrowAttachHandlerFactory* ArrowAttachHandlerFactory::AutoRegisterFactory_scalar_deleting_dtor_ArrowAttachHandler(uint32_t flags)
 {
     this->IBSTCreator<IHandlerFunctor<Actor, BSFixedString> >::~IBSTCreator();
     if (flags & 1)
         GameHeapFree(this);
     return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_12
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_ArrowAttachHandler
 
 // @f4 0x140f7f160
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_13 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_ArrowDetachHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -13614,10 +13614,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<ArrowDetach
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_13
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_ArrowDetachHandler
 
 // @f4 0x140f7f1b0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_14 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AttachReferenceHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -13673,10 +13673,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<AttachRefer
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_14
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AttachReferenceHandler
 
 // @f4 0x140f7f200
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_15 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AttackStateChangeHandler0 {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -13732,10 +13732,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<AttackState
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_15
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AttackStateChangeHandler0
 
 // @f4 0x140f7f250
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_16 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AttackStateChangeHandler1 {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -13791,10 +13791,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<AttackState
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_16
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AttackStateChangeHandler1
 
 // @f4 0x140f7f2a0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_17 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AttackStateChangeHandler2 {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -13850,10 +13850,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<AttackState
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_17
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AttackStateChangeHandler2
 
 // @f4 0x140f7f2f0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_18 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AttackStateChangeHandler3 {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -13909,10 +13909,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<AttackState
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_18
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AttackStateChangeHandler3
 
 // @f4 0x140f7f340
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_19 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AttackStateChangeHandler4 {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -13968,10 +13968,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<AttackState
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_19
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AttackStateChangeHandler4
 
 // @f4 0x140f7f390
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_20 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AttackStateChangeHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -14027,10 +14027,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<AttackState
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_20
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AttackStateChangeHandler
 
 // @f4 0x140f7f3e0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_21 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AttackStopHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -14086,10 +14086,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<AttackStopH
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_21
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AttackStopHandler
 
 // @f4 0x140f7f430
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_22 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AttackWinEndHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -14145,10 +14145,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<AttackWinEn
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_22
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AttackWinEndHandler
 
 // @f4 0x140f7f480
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_23 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AttackWinStartHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -14204,10 +14204,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<AttackWinSt
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_23
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AttackWinStartHandler
 
 // @f4 0x140f7f4d0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_24 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AwakeSoundFadeHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -14263,10 +14263,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<AwakeSoundF
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_24
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AwakeSoundFadeHandler
 
 // @f4 0x140f7f520
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_25 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AwakeSoundPauseHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -14322,10 +14322,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<AwakeSoundP
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_25
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AwakeSoundPauseHandler
 
 // @f4 0x140f7f570
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_26 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AwakeSoundResumeHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -14381,10 +14381,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<AwakeSoundR
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_26
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AwakeSoundResumeHandler
 
 // @f4 0x140f7f5c0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_27 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AwakeSoundStopHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -14440,10 +14440,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<AwakeSoundS
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_27
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AwakeSoundStopHandler
 
 // @f4 0x140f7f610
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_28 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BedEnterHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -14499,10 +14499,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<BedEnterHan
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_28
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BedEnterHandler
 
 // @f4 0x140f7f660
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_29 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BedFurnitureExitHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -14558,10 +14558,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<BedFurnitur
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_29
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BedFurnitureExitHandler
 
 // @f4 0x140f7f6b0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_30 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BowDrawnHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -14617,10 +14617,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<BowDrawnHan
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_30
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BowDrawnHandler
 
 // @f4 0x140f7f700
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_31 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BowReleaseHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -14676,10 +14676,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<BowReleaseH
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_31
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BowReleaseHandler
 
 // @f4 0x140f7f750
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_32 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BowZoomStartHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -14735,10 +14735,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<BowZoomStar
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_32
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BowZoomStartHandler
 
 // @f4 0x140f7f7a0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_33 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BowZoomStopHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -14794,10 +14794,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<BowZoomStop
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_33
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BowZoomStopHandler
 
 // @f4 0x140f7f7f0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_34 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CameraOverrideStartHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -14853,10 +14853,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CameraOverr
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_34
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CameraOverrideStartHandler
 
 // @f4 0x140f7f840
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_35 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CameraOverrideStopHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -14912,10 +14912,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CameraOverr
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_35
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CameraOverrideStopHandler
 
 // @f4 0x140f7f890
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_36 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CameraShakeHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -14971,10 +14971,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CameraShake
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_36
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CameraShakeHandler
 
 // @f4 0x140f7f8e0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_37 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_ChairEnterHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -15030,10 +15030,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<ChairEnterH
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_37
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_ChairEnterHandler
 
 // @f4 0x140f7f930
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_38 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_ChairFurnitureExitHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -15089,10 +15089,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<ChairFurnit
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_38
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_ChairFurnitureExitHandler
 
 // @f4 0x140f7f980
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_39 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CullFurnitureBoneHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -15148,10 +15148,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CullFurnitu
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_39
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CullFurnitureBoneHandler
 
 // @f4 0x140f7f9d0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_40 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CullWeaponsHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -15207,10 +15207,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CullWeapons
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_40
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CullWeaponsHandler
 
 // @f4 0x140f7fa20
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_41 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_DeathEmoteHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -15266,10 +15266,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<DeathEmoteH
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_41
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_DeathEmoteHandler
 
 // @f4 0x140f7fa70
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_42 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_DeathStopHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -15325,10 +15325,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<DeathStopHa
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_42
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_DeathStopHandler
 
 // @f4 0x140f7fac0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_43 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_DesyncInteractionHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -15384,10 +15384,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<DesyncInter
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_43
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_DesyncInteractionHandler
 
 // @f4 0x140f7fb10
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_44 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_DisableCharacterBumperHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -15443,10 +15443,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<DisableChar
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_44
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_DisableCharacterBumperHandler
 
 // @f4 0x140f7fb60
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_45 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_DisableCharacterPitchHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -15502,10 +15502,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<DisableChar
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_45
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_DisableCharacterPitchHandler
 
 // @f4 0x140f7fbb0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_46 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_DisableCollisionHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -15561,10 +15561,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<DisableColl
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_46
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_DisableCollisionHandler
 
 // @f4 0x140f7fc00
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_47 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_DoNotInterruptAnimationHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -15620,10 +15620,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<DoNotInterr
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_47
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_DoNotInterruptAnimationHandler
 
 // @f4 0x140f7fc50
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_48 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_EjectShellCasingHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -15679,10 +15679,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<EjectShellC
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_48
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_EjectShellCasingHandler
 
 // @f4 0x140f7fca0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_49 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_EnableCharacterBumperHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -15738,10 +15738,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<EnableChara
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_49
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_EnableCharacterBumperHandler
 
 // @f4 0x140f7fcf0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_50 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_EnableCharacterPitchHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -15797,10 +15797,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<EnableChara
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_50
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_EnableCharacterPitchHandler
 
 // @f4 0x140f7fd40
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_51 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_EnableCollisionHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -15856,10 +15856,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<EnableColli
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_51
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_EnableCollisionHandler
 
 // @f4 0x140f7fd90
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_52 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_EndSummonAnimationHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -15915,10 +15915,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<EndSummonAn
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_52
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_EndSummonAnimationHandler
 
 // @f4 0x140f7fde0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_53 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_FaceEmotionalIdleHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -15974,10 +15974,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<FaceEmotion
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_53
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_FaceEmotionalIdleHandler
 
 // @f4 0x140f7fe30
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_54 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_FlightActionEndHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -16033,10 +16033,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<FlightActio
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_54
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_FlightActionEndHandler
 
 // @f4 0x140f7fe80
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_55 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_FlightActionEntryEndHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -16092,10 +16092,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<FlightActio
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_55
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_FlightActionEntryEndHandler
 
 // @f4 0x140f7fed0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_56 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_FlightActionGrabHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -16151,10 +16151,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<FlightActio
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_56
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_FlightActionGrabHandler
 
 // @f4 0x140f7ff20
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_57 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_FlightActionHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -16210,10 +16210,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<FlightActio
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_57
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_FlightActionHandler
 
 // @f4 0x140f7ff70
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_58 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_FlightActionReleaseHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -16269,10 +16269,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<FlightActio
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_58
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_FlightActionReleaseHandler
 
 // @f4 0x140f7ffc0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_59 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_FlightCrashLandStartHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -16328,10 +16328,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<FlightCrash
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_59
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_FlightCrashLandStartHandler
 
 // @f4 0x140f80010
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_60 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_FlightCruisingHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -16387,10 +16387,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<FlightCruis
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_60
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_FlightCruisingHandler
 
 // @f4 0x140f80060
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_61 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_FlightHoveringHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -16446,10 +16446,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<FlightHover
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_61
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_FlightHoveringHandler
 
 // @f4 0x140f800b0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_62 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_FlightLandEndHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -16505,10 +16505,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<FlightLandE
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_62
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_FlightLandEndHandler
 
 // @f4 0x140f80100
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_63 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_FlightLandHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -16564,10 +16564,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<FlightLandH
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_63
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_FlightLandHandler
 
 // @f4 0x140f80150
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_64 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_FlightLandingHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -16623,10 +16623,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<FlightLandi
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_64
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_FlightLandingHandler
 
 // @f4 0x140f801a0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_65 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_FlightPerchingHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -16682,10 +16682,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<FlightPerch
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_65
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_FlightPerchingHandler
 
 // @f4 0x140f801f0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_66 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_FlightTakeOffHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -16741,10 +16741,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<FlightTakeO
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_66
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_FlightTakeOffHandler
 
 // @f4 0x140f80240
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_67 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_GetUpEndHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -16800,10 +16800,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<GetUpEndHan
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_67
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_GetUpEndHandler
 
 // @f4 0x140f80290
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_68 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_GetUpStartHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -16859,10 +16859,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<GetUpStartH
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_68
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_GetUpStartHandler
 
 // @f4 0x140f802e0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_69 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_GunDownStateChangeHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -16918,10 +16918,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<GunDownStat
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_69
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_GunDownStateChangeHandler
 
 // @f4 0x140f80330
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_70 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_HeadTrackingOffHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -16977,10 +16977,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<HeadTrackin
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_70
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_HeadTrackingOffHandler
 
 // @f4 0x140f80380
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_71 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_HeadTrackingOnHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -17036,10 +17036,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<HeadTrackin
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_71
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_HeadTrackingOnHandler
 
 // @f4 0x140f803d0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_72 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_HeadTrackingRotationOffHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -17095,10 +17095,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<HeadTrackin
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_72
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_HeadTrackingRotationOffHandler
 
 // @f4 0x140f80420
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_73 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_HeadTrackingRotationOnHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -17154,10 +17154,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<HeadTrackin
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_73
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_HeadTrackingRotationOnHandler
 
 // @f4 0x140f80470
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_74 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_HitFrameHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -17213,10 +17213,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<HitFrameHan
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_74
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_HitFrameHandler
 
 // @f4 0x140f804c0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_75 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_HolotapeLoadedHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -17272,10 +17272,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<HolotapeLoa
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_75
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_HolotapeLoadedHandler
 
 // @f4 0x140f80510
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_76 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_IdleDialogueEnterHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -17331,10 +17331,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<IdleDialogu
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_76
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_IdleDialogueEnterHandler
 
 // @f4 0x140f80560
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_77 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_IdleDialogueExitHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -17390,10 +17390,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<IdleDialogu
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_77
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_IdleDialogueExitHandler
 
 // @f4 0x140f805b0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_78 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_IdleFlavorHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -17449,10 +17449,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<IdleFlavorH
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_78
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_IdleFlavorHandler
 
 // @f4 0x140f80600
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_79 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_InterruptCastHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -17508,10 +17508,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<InterruptCa
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_79
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_InterruptCastHandler
 
 // @f4 0x140f80650
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_80 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_JumpAnimEventHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -17567,10 +17567,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<JumpAnimEve
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_80
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_JumpAnimEventHandler
 
 // @f4 0x140f806a0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_81 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_KillActorHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -17626,10 +17626,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<KillActorHa
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_81
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_KillActorHandler
 
 // @f4 0x140f806f0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_82 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_KillMoveEndHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -17685,10 +17685,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<KillMoveEnd
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_82
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_KillMoveEndHandler
 
 // @f4 0x140f80740
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_83 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_KillMoveStartHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -17744,10 +17744,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<KillMoveSta
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_83
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_KillMoveStartHandler
 
 // @f4 0x140f80790
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_84 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_KnockdownHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -17803,10 +17803,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<KnockdownHa
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_84
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_KnockdownHandler
 
 // @f4 0x140f807e0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_85 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_KnockdownTargetHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -17862,10 +17862,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<KnockdownTa
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_85
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_KnockdownTargetHandler
 
 // @f4 0x140f80830
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_86 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_LeftHandSpellCastHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -17921,10 +17921,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<LeftHandSpe
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_86
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_LeftHandSpellCastHandler
 
 // @f4 0x140f80880
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_87 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_LeftHandSpellFireHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -17980,10 +17980,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<LeftHandSpe
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_87
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_LeftHandSpellFireHandler
 
 // @f4 0x140f808d0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_88 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_LoopingActivateHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -18039,10 +18039,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<LoopingActi
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_88
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_LoopingActivateHandler
 
 // @f4 0x140f80920
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_89 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MotionDrivenHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -18098,10 +18098,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<MotionDrive
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_89
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MotionDrivenHandler
 
 // @f4 0x140f80970
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_90 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MountDismountEndHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -18157,10 +18157,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<MountDismou
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_90
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MountDismountEndHandler
 
 // @f4 0x140f809c0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_91 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_NPCAttachHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -18216,10 +18216,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<NPCAttachHa
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_91
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_NPCAttachHandler
 
 // @f4 0x140f80a10
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_92 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_NPCDetachHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -18275,10 +18275,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<NPCDetachHa
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_92
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_NPCDetachHandler
 
 // @f4 0x140f80a60
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_93 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_PairedAttackDialogueHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -18334,10 +18334,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<PairedAttac
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_93
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_PairedAttackDialogueHandler
 
 // @f4 0x140f80ab0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_94 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_PairedStopHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -18393,10 +18393,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<PairedStopH
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_94
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_PairedStopHandler
 
 // @f4 0x140f80b00
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_95 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_PerformActivationHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -18452,10 +18452,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<PerformActi
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_95
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_PerformActivationHandler
 
 // @f4 0x140f80b50
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_96 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_PickNewIdleHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -18511,10 +18511,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<PickNewIdle
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_96
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_PickNewIdleHandler
 
 // @f4 0x140f80ba0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_97 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_PipboyBootSequenceHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -18570,10 +18570,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<PipboyBootS
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_97
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_PipboyBootSequenceHandler
 
 // @f4 0x140f80bf0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_98 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_PitchOverrideEndHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -18629,10 +18629,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<PitchOverri
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_98
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_PitchOverrideEndHandler
 
 // @f4 0x140f80c40
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_99 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_PitchOverrideStartHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -18688,10 +18688,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<PitchOverri
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_99
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_PitchOverrideStartHandler
 
 // @f4 0x140f80c90
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_100 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_PlayerBedEnterHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -18747,10 +18747,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<PlayerBedEn
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_100
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_PlayerBedEnterHandler
 
 // @f4 0x140f80ce0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_101 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_PlayerChairEnterHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -18806,10 +18806,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<PlayerChair
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_101
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_PlayerChairEnterHandler
 
 // @f4 0x140f80d30
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_102 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_PlayerFastEquipSoundHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -18865,10 +18865,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<PlayerFastE
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_102
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_PlayerFastEquipSoundHandler
 
 // @f4 0x140f80d80
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_103 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_PlayerFurnitureExitHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -18924,10 +18924,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<PlayerFurni
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_103
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_PlayerFurnitureExitHandler
 
 // @f4 0x140f80dd0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_104 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_PlayerSightedStateChangeHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -18983,10 +18983,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<PlayerSight
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_104
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_PlayerSightedStateChangeHandler
 
 // @f4 0x140f80e20
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_105 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_PlayerSneakStateChangeHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -19042,10 +19042,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<PlayerSneak
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_105
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_PlayerSneakStateChangeHandler
 
 // @f4 0x140f80e70
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_106 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_PlayerTerminalEnterHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -19101,10 +19101,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<PlayerTermi
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_106
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_PlayerTerminalEnterHandler
 
 // @f4 0x140f80ec0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_107 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_RagdollAndGetUpHandler {
 class Actor;
 class BSFixedString;
 
@@ -19139,23 +19139,23 @@ struct IBSTCreator
 
     static void operator delete(void* block) { MemoryManager_Deallocate(&MemoryManager::GetSingleton(), block, false); }
 
-    void* AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_2(uint32_t flags);
+    void* AutoRegisterFactory_scalar_deleting_dtor_RagdollAndGetUpHandler(uint32_t flags);
 };
 
 // The deleting destructor (vtable slot 0) of the AutoRegisterFactory that creates RagdollAndGetUpHandler,
 // written out by hand: the derived destructor is empty, so only the base class part remains.
 template <>
-void* IBSTCreator<IHandlerFunctor<Actor, BSFixedString> >::AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_2(uint32_t flags)
+void* IBSTCreator<IHandlerFunctor<Actor, BSFixedString> >::AutoRegisterFactory_scalar_deleting_dtor_RagdollAndGetUpHandler(uint32_t flags)
 {
     this->IBSTCreator<IHandlerFunctor<Actor, BSFixedString> >::~IBSTCreator();
     if (flags & 1)
         operator delete(this);
     return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_107
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_RagdollAndGetUpHandler
 
 // @f4 0x140f80f10
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_108 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_RagdollStartHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -19211,10 +19211,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<RagdollStar
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_108
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_RagdollStartHandler
 
 // @f4 0x140f80f60
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_109 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_ReadyStateChangeHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -19270,10 +19270,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<ReadyStateC
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_109
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_ReadyStateChangeHandler
 
 // @f4 0x140f80fb0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_110 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_RecoilStopHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -19329,10 +19329,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<RecoilStopH
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_110
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_RecoilStopHandler
 
 // @f4 0x140f81000
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_111 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_ReevaluateGraphStateHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -19388,10 +19388,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<ReevaluateG
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_111
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_ReevaluateGraphStateHandler
 
 // @f4 0x140f81050
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_112 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_RelaxedStateChangeHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -19447,10 +19447,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<RelaxedStat
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_112
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_RelaxedStateChangeHandler
 
 // @f4 0x140f810a0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_113 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_ReloadCompleteHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -19506,10 +19506,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<ReloadCompl
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_113
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_ReloadCompleteHandler
 
 // @f4 0x140f810f0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_114 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_ReloadStateChangeHandler {
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -19527,14 +19527,14 @@ class IBSTCreator
 {
 public:
     virtual ~IBSTCreator() {}
-    IBSTCreator* AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_3(uint32_t deletionFlags);
+    IBSTCreator* AutoRegisterFactory_scalar_deleting_dtor_ReloadStateChangeHandler(uint32_t deletionFlags);
 };
 
 typedef IHandlerFunctor<Actor, BSFixedString> ActorStringHandler;
 
 template <>
 IBSTCreator<ActorStringHandler>*
-IBSTCreator<ActorStringHandler>::AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_3(uint32_t deletionFlags)
+IBSTCreator<ActorStringHandler>::AutoRegisterFactory_scalar_deleting_dtor_ReloadStateChangeHandler(uint32_t deletionFlags)
 {
     this->IBSTCreator::~IBSTCreator();
     if (deletionFlags & 1)
@@ -19545,10 +19545,10 @@ IBSTCreator<ActorStringHandler>::AutoRegisterFactory_scalar_deleting_dtor_Animat
     }
     return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_114
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_ReloadStateChangeHandler
 
 // @f4 0x140f81140
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_115 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_RemoveRagdollHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -19604,10 +19604,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<RemoveRagdo
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_115
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_RemoveRagdollHandler
 
 // @f4 0x140f81190
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_116 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_RightHandSpellCastHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -19663,10 +19663,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<RightHandSp
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_116
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_RightHandSpellCastHandler
 
 // @f4 0x140f811e0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_117 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_RightHandSpellFireHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -19722,10 +19722,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<RightHandSp
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_117
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_RightHandSpellFireHandler
 
 // @f4 0x140f81230
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_118 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_SandManKillHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -19781,10 +19781,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<SandManKill
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_118
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_SandManKillHandler
 
 // @f4 0x140f81280
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_119 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_SightedStateChangeHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -19840,10 +19840,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<SightedStat
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_119
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_SightedStateChangeHandler
 
 // @f4 0x140f812d0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_120 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_SneakStateChangeHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -19899,10 +19899,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<SneakStateC
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_120
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_SneakStateChangeHandler
 
 // @f4 0x140f81320
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_121 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_StaggeredStopHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -19958,10 +19958,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<StaggeredSt
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_121
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_StaggeredStopHandler
 
 // @f4 0x140f81370
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_122 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_StartFloatingHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -20017,10 +20017,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<StartFloati
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_122
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_StartFloatingHandler
 
 // @f4 0x140f813c0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_123 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_StartPCapVoiceHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -20076,10 +20076,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<StartPCapVo
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_123
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_StartPCapVoiceHandler
 
 // @f4 0x140f81410
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_124 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_StopFloatingHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -20135,10 +20135,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<StopFloatin
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_124
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_StopFloatingHandler
 
 // @f4 0x140f81460
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_125 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_StopMountCameraHandler {
 struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -20173,21 +20173,21 @@ public:
 class StopMountCameraHandlerCreator : public IBSTCreator<IHandlerFunctor<Actor, BSFixedString> >
 {
 public:
-    StopMountCameraHandlerCreator* AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_4(uint32_t flags);
+    StopMountCameraHandlerCreator* AutoRegisterFactory_scalar_deleting_dtor_StopMountCameraHandler(uint32_t flags);
 };
 
 // Deleting destructor: tears down to the creator interface and frees the object when asked to.
-StopMountCameraHandlerCreator* StopMountCameraHandlerCreator::AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_4(uint32_t flags)
+StopMountCameraHandlerCreator* StopMountCameraHandlerCreator::AutoRegisterFactory_scalar_deleting_dtor_StopMountCameraHandler(uint32_t flags)
 {
     this->IBSTCreator<IHandlerFunctor<Actor, BSFixedString> >::~IBSTCreator();
     if (flags & 1)
         GameHeapFree(this);
     return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_125
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_StopMountCameraHandler
 
 // @f4 0x140f814b0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_126 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_SyncDeferDeathHandler {
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -20200,10 +20200,10 @@ struct SyncDeferDeathHandlerFactory
 {
     const void* dispatch;
 
-    SyncDeferDeathHandlerFactory* AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_5(uint32_t deleteFlags);
+    SyncDeferDeathHandlerFactory* AutoRegisterFactory_scalar_deleting_dtor_SyncDeferDeathHandler(uint32_t deleteFlags);
 };
 
-SyncDeferDeathHandlerFactory* SyncDeferDeathHandlerFactory::AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_5(uint32_t deleteFlags)
+SyncDeferDeathHandlerFactory* SyncDeferDeathHandlerFactory::AutoRegisterFactory_scalar_deleting_dtor_SyncDeferDeathHandler(uint32_t deleteFlags)
 {
     dispatch = IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
     if (deleteFlags & 1)
@@ -20214,10 +20214,10 @@ SyncDeferDeathHandlerFactory* SyncDeferDeathHandlerFactory::AutoRegisterFactory_
     }
     return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_126
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_SyncDeferDeathHandler
 
 // @f4 0x140f81500
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_127 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_SyncEarlyExitHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -20273,10 +20273,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<SyncEarlyEx
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_127
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_SyncEarlyExitHandler
 
 // @f4 0x140f81550
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_128 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_UncullBoneHandler {
 // Deleting destructor of the un-cull-bone handler creator: restores the base creator
 // vtable and, when asked to, releases the instance through the memory manager.
 // src: RTTI
@@ -20294,7 +20294,7 @@ struct UncullBoneHandlerCreator
     void** __vftable;
 };
 
-void* AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_6(UncullBoneHandlerCreator* self, int flags)
+void* AutoRegisterFactory_scalar_deleting_dtor_UncullBoneHandler(UncullBoneHandlerCreator* self, int flags)
 {
     self->__vftable = IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 
@@ -20306,10 +20306,10 @@ void* AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_6(UncullBo
     }
     return self;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_128
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_UncullBoneHandler
 
 // @f4 0x140f815a0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_129 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_UncullFurnitureBoneHandler {
 class Actor;
 class BSFixedString;
 
@@ -20342,17 +20342,17 @@ public:
 
 // Deleting destructor of an auto-registered handler factory: resets it to the creator interface, then frees it when
 // bit 0 of flags is set.
-IBSTCreator<IHandlerFunctor<Actor, BSFixedString> >* AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_7(IBSTCreator<IHandlerFunctor<Actor, BSFixedString> >* creator, uint32_t flags) {
+IBSTCreator<IHandlerFunctor<Actor, BSFixedString> >* AutoRegisterFactory_scalar_deleting_dtor_UncullFurnitureBoneHandler(IBSTCreator<IHandlerFunctor<Actor, BSFixedString> >* creator, uint32_t flags) {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString> >::~IBSTCreator();
     if (flags & 1) {
         MemoryManager_Deallocate(GetMemoryManager(), creator, false);
     }
     return creator;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_129
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_UncullFurnitureBoneHandler
 
 // @f4 0x140f815f0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_130 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_UncullWeaponsHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -20408,10 +20408,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<UncullWeapo
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_130
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_UncullWeaponsHandler
 
 // @f4 0x140f81640
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_131 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_UpdateSightedHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -20467,10 +20467,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<UpdateSight
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_131
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_UpdateSightedHandler
 
 // @f4 0x140f81690
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_132 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_UseStealthBoyHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -20526,10 +20526,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<UseStealthB
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_132
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_UseStealthBoyHandler
 
 // @f4 0x140f816e0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_133 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_UseStimpakHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -20585,10 +20585,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<UseStimpakH
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_133
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_UseStimpakHandler
 
 // @f4 0x140f81730
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_134 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_VoiceSpellCastHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -20644,10 +20644,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<VoiceSpellC
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_134
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_VoiceSpellCastHandler
 
 // @f4 0x140f81780
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_135 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_VoiceSpellFireHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -20703,10 +20703,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<VoiceSpellF
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_135
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_VoiceSpellFireHandler
 
 // @f4 0x140f817d0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_136 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_WeaponAttachHandler {
 class Actor;
 class BSFixedString;
 template <class Receiver, class Argument> class IHandlerFunctor;
@@ -20734,7 +20734,7 @@ class IBSTCreator
 public:
     virtual ~IBSTCreator() {}
 
-    IBSTCreator* AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_8(uint8_t deleteFlags)
+    IBSTCreator* AutoRegisterFactory_scalar_deleting_dtor_WeaponAttachHandler(uint8_t deleteFlags)
     {
         this->IBSTCreator::~IBSTCreator();
         if (deleteFlags & 1)
@@ -20746,10 +20746,10 @@ public:
 };
 
 template class IBSTCreator<IHandlerFunctor<Actor, BSFixedString> >;
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_136
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_WeaponAttachHandler
 
 // @f4 0x140f81820
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_137 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_WeaponBeginDrawHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -20805,10 +20805,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<WeaponBegin
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_137
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_WeaponBeginDrawHandler
 
 // @f4 0x140f81870
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_138 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_WeaponBeginSheatheHandler {
 // Deleting destructor of the weapon-begin-sheathe handler creator: restores the base creator
 // vtable and, when asked to, releases the instance through the memory manager.
 // src: RTTI
@@ -20826,7 +20826,7 @@ struct WeaponBeginSheatheHandlerCreator
     void** __vftable;
 };
 
-void* AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_9(WeaponBeginSheatheHandlerCreator* self, int flags)
+void* AutoRegisterFactory_scalar_deleting_dtor_WeaponBeginSheatheHandler(WeaponBeginSheatheHandlerCreator* self, int flags)
 {
     self->__vftable = IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 
@@ -20838,10 +20838,10 @@ void* AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_9(WeaponBe
     }
     return self;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_138
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_WeaponBeginSheatheHandler
 
 // @f4 0x140f818c0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_139 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_WeaponDetachHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -20897,10 +20897,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<WeaponDetac
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_139
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_WeaponDetachHandler
 
 // @f4 0x140f81910
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_140 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_WeaponDrawHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -20956,10 +20956,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<WeaponDrawH
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_140
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_WeaponDrawHandler
 
 // @f4 0x140f81960
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_141 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_WeaponFireHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -21015,10 +21015,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<WeaponFireH
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_141
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_WeaponFireHandler
 
 // @f4 0x140f819b0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_142 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_WeaponSheatheHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -21074,10 +21074,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<WeaponSheat
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_142
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_WeaponSheatheHandler
 
 // @f4 0x140f81a00
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_143 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_WeaponSwingHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -21133,10 +21133,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<WeaponSwing
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_143
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_WeaponSwingHandler
 
 // @f4 0x140f81a50
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_144 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_ZeroPitchHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -21192,10 +21192,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHa
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationEventHandlers_144
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_ZeroPitchHandler
 
 // @f4 0x140f81aa0
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_ActionActivateDoneHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
@@ -21228,10 +21228,10 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_ActionActi
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_ActionActivateDoneHandler
 
 // @f4 0x140f81af0
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_2 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AddRagdollHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -21276,10 +21276,10 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<AddRagdollHandler, IHandlerFunc
     }
     return object;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_2
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AddRagdollHandler
 
 // @f4 0x140f81b40
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_3 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AlertStateChangeHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
@@ -21312,10 +21312,10 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_AlertState
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_3
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AlertStateChangeHandler
 
 // @f4 0x140f81b90
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_4 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AllowRotationHandler {
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -21329,7 +21329,7 @@ struct ActorStringHandlerCreator
     const void* const* dispatchTable;
 };
 
-ActorStringHandlerCreator* BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers(ActorStringHandlerCreator* object, uint32_t deletionFlags)
+ActorStringHandlerCreator* BSTDerivedCreator_scalar_deleting_dtor_AllowRotationHandler(ActorStringHandlerCreator* object, uint32_t deletionFlags)
 {
     object->dispatchTable = IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 
@@ -21341,10 +21341,10 @@ ActorStringHandlerCreator* BSTDerivedCreator_scalar_deleting_dtor_AnimationEvent
     }
     return object;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_4
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AllowRotationHandler
 
 // @f4 0x140f81be0
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_5 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimatedCameraDeltaStartHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
@@ -21377,10 +21377,10 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_AnimatedCa
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_5
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimatedCameraDeltaStartHandler
 
 // @f4 0x140f81c30
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_6 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimatedCameraEndHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
@@ -21413,10 +21413,10 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_AnimatedCa
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_6
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimatedCameraEndHandler
 
 // @f4 0x140f81c80
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_7 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimatedCameraStartHandler {
 // Deleting destructor of the animated-camera start handler creator: restores the base creator
 // vtable and, when asked to, releases the instance through the memory manager.
 // src: RTTI
@@ -21434,7 +21434,7 @@ struct AnimatedCameraStartHandlerCreator
     void** __vftable;
 };
 
-void* BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_2(AnimatedCameraStartHandlerCreator* self, int flags)
+void* BSTDerivedCreator_scalar_deleting_dtor_AnimatedCameraStartHandler(AnimatedCameraStartHandlerCreator* self, int flags)
 {
     self->__vftable = IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 
@@ -21446,10 +21446,10 @@ void* BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_2(AnimatedCa
     }
     return self;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_7
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimatedCameraStartHandler
 
 // @f4 0x140f81cd0
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_8 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationDrivenHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
@@ -21482,10 +21482,10 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_AnimationD
     }
     return object;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_8
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationDrivenHandler
 
 // @f4 0x140f81d20
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_9 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationObjectDrawHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
@@ -21518,10 +21518,10 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_AnimationO
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_9
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationObjectDrawHandler
 
 // @f4 0x140f81d70
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_10 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationObjectLoadHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
@@ -21554,10 +21554,10 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_AnimationO
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_10
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationObjectLoadHandler
 
 // @f4 0x140f81dc0
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_11 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnticipateAttackHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
@@ -21590,10 +21590,10 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_Anticipate
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_11
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnticipateAttackHandler
 
 // @f4 0x140f81e10
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_12 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_ArrowAttachHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
@@ -21626,10 +21626,10 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_ArrowAttac
     }
     return object;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_12
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_ArrowAttachHandler
 
 // @f4 0x140f81e60
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_13 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_ArrowDetachHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
@@ -21662,10 +21662,10 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_ArrowDetac
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_13
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_ArrowDetachHandler
 
 // @f4 0x140f81eb0
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_14 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AttachReferenceHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
@@ -21698,10 +21698,10 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_AttachRefe
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_14
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AttachReferenceHandler
 
 // @f4 0x140f81f00
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_15 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AttackStateChangeHandler0 {
 class Actor;
 class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
@@ -21734,10 +21734,10 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_AttackStat
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_15
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AttackStateChangeHandler0
 
 // @f4 0x140f81f50
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_16 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AttackStateChangeHandler1 {
 class Actor;
 class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
@@ -21770,10 +21770,10 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_AttackStat
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_16
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AttackStateChangeHandler1
 
 // @f4 0x140f81fa0
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_17 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AttackStateChangeHandler2 {
 class Actor;
 class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
@@ -21806,10 +21806,10 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_AttackStat
     }
     return object;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_17
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AttackStateChangeHandler2
 
 // @f4 0x140f81ff0
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_18 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AttackStateChangeHandler3 {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -21854,10 +21854,10 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<AttackStateChangeHandler3, IHan
     }
     return object;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_18
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AttackStateChangeHandler3
 
 // @f4 0x140f82040
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_19 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AttackStateChangeHandler4 {
 class Actor;
 class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
@@ -21890,10 +21890,10 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_AttackStat
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_19
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AttackStateChangeHandler4
 
 // @f4 0x140f82090
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_20 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AttackStateChangeHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
@@ -21926,10 +21926,10 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_AttackStat
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_20
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AttackStateChangeHandler
 
 // @f4 0x140f820e0
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_21 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AttackStopHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
@@ -21962,10 +21962,10 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_AttackStop
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_21
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AttackStopHandler
 
 // @f4 0x140f82130
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_22 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AttackWinEndHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
@@ -21998,10 +21998,10 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_AttackWinE
     }
     return object;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_22
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AttackWinEndHandler
 
 // @f4 0x140f82180
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_23 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AttackWinStartHandler {
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -22020,13 +22020,13 @@ class IBSTCreator
 {
 public:
     virtual ~IBSTCreator() {}
-    IBSTCreator* BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_3(uint32_t deletionFlags);
+    IBSTCreator* BSTDerivedCreator_scalar_deleting_dtor_AttackWinStartHandler(uint32_t deletionFlags);
 };
 
 typedef IHandlerFunctor<Actor, BSFixedString> ActorEventHandler;
 
 template <>
-IBSTCreator<ActorEventHandler>* IBSTCreator<ActorEventHandler>::BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_3(uint32_t deletionFlags)
+IBSTCreator<ActorEventHandler>* IBSTCreator<ActorEventHandler>::BSTDerivedCreator_scalar_deleting_dtor_AttackWinStartHandler(uint32_t deletionFlags)
 {
     this->IBSTCreator::~IBSTCreator();
     if (deletionFlags & 1)
@@ -22037,10 +22037,10 @@ IBSTCreator<ActorEventHandler>* IBSTCreator<ActorEventHandler>::BSTDerivedCreato
     }
     return this;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_23
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AttackWinStartHandler
 
 // @f4 0x140f821d0
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_24 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AwakeSoundFadeHandler {
 // BSTDerivedCreator<AwakeSoundFadeHandler,IHandlerFunctor<Actor,BSFixedString> >  // src: PDB 1.10.155
 struct AwakeSoundFadeCreator
 {
@@ -22058,7 +22058,7 @@ void MemoryManager_Deallocate(void* cbuffer, void* memory, bool aligned);
 void MemoryManager_UpdateInitState(void* cbuffer, void* initFence);
 
 // BSTDerivedCreator<AwakeSoundFadeHandler,IHandlerFunctor<Actor,BSFixedString> >::`scalar deleting destructor'  // src: PDB 1.10.155
-AwakeSoundFadeCreator* BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_4(AwakeSoundFadeCreator* thisPtr, unsigned int flags)
+AwakeSoundFadeCreator* BSTDerivedCreator_scalar_deleting_dtor_AwakeSoundFadeHandler(AwakeSoundFadeCreator* thisPtr, unsigned int flags)
 {
     thisPtr->vftable = IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
     if (flags & 1)
@@ -22069,10 +22069,10 @@ AwakeSoundFadeCreator* BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHand
     }
     return thisPtr;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_24
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AwakeSoundFadeHandler
 
 // @f4 0x140f82220
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_25 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AwakeSoundPauseHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
@@ -22105,10 +22105,10 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_AwakeSound
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_25
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AwakeSoundPauseHandler
 
 // @f4 0x140f82270
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_26 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AwakeSoundResumeHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
@@ -22141,10 +22141,10 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_AwakeSound
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_26
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AwakeSoundResumeHandler
 
 // @f4 0x140f822c0
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_27 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AwakeSoundStopHandler {
 struct HandlerCreator
 {
     const void* dispatch;
@@ -22159,7 +22159,7 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
-HandlerCreator* BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_5(HandlerCreator* creator, uint32_t deletionFlags)
+HandlerCreator* BSTDerivedCreator_scalar_deleting_dtor_AwakeSoundStopHandler(HandlerCreator* creator, uint32_t deletionFlags)
 {
     creator->dispatch = IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
     if (deletionFlags & 1)
@@ -22170,10 +22170,10 @@ HandlerCreator* BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_5(
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_27
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AwakeSoundStopHandler
 
 // @f4 0x140f82310
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_28 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BedEnterHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
@@ -22206,10 +22206,10 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_BedEnterHa
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_28
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BedEnterHandler
 
 // @f4 0x140f82360
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_29 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BedFurnitureExitHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
@@ -22242,10 +22242,10 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_BedFurnitu
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_29
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BedFurnitureExitHandler
 
 // @f4 0x140f823b0
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_30 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BowDrawnHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
@@ -22278,10 +22278,10 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_BowDrawnHa
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_30
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BowDrawnHandler
 
 // @f4 0x140f82400
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_31 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BowReleaseHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
@@ -22314,10 +22314,10 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_BowRelease
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_31
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BowReleaseHandler
 
 // @f4 0x140f82450
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_32 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BowZoomStartHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
@@ -22350,10 +22350,10 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_BowZoomSta
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_32
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BowZoomStartHandler
 
 // @f4 0x140f824a0
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_33 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BowZoomStopHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
@@ -22386,10 +22386,10 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_BowZoomSto
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_33
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BowZoomStopHandler
 
 // @f4 0x140f824f0
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_34 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CameraOverrideStartHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -22434,10 +22434,10 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CameraOverrideStartHandler, IHa
     }
     return object;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_34
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CameraOverrideStartHandler
 
 // @f4 0x140f82540
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_35 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CameraOverrideStopHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
@@ -22470,10 +22470,10 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_CameraOver
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_35
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CameraOverrideStopHandler
 
 // @f4 0x140f82590
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_36 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CameraShakeHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
@@ -22506,10 +22506,10 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_CameraShak
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_36
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CameraShakeHandler
 
 // @f4 0x140f825e0
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_37 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_ChairEnterHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
@@ -22542,10 +22542,10 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_ChairEnter
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_37
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_ChairEnterHandler
 
 // @f4 0x140f82630
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_38 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_ChairFurnitureExitHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
@@ -22578,10 +22578,10 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_ChairFurni
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_38
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_ChairFurnitureExitHandler
 
 // @f4 0x140f82680
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_39 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CullFurnitureBoneHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
@@ -22614,10 +22614,10 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_CullFurnit
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_39
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CullFurnitureBoneHandler
 
 // @f4 0x140f826d0
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_40 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CullWeaponsHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
@@ -22650,10 +22650,10 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_CullWeapon
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_40
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CullWeaponsHandler
 
 // @f4 0x140f82720
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_41 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_DeathEmoteHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
@@ -22686,10 +22686,10 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_DeathEmote
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_41
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_DeathEmoteHandler
 
 // @f4 0x140f82770
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_42 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_DeathStopHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
@@ -22722,10 +22722,10 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_DeathStopH
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_42
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_DeathStopHandler
 
 // @f4 0x140f827c0
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_43 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_DesyncInteractionHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
@@ -22758,10 +22758,10 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_DesyncInte
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_43
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_DesyncInteractionHandler
 
 // @f4 0x140f82810
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_44 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_DisableCharacterBumperHandler {
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
@@ -22792,7 +22792,7 @@ public:
     virtual IHandlerFunctor<Actor, BSFixedString>* Create() { return 0; }
 };
 
-DisableCharacterBumperHandlerCreator* BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_6(DisableCharacterBumperHandlerCreator* creator, unsigned int flags)
+DisableCharacterBumperHandlerCreator* BSTDerivedCreator_scalar_deleting_dtor_DisableCharacterBumperHandler(DisableCharacterBumperHandlerCreator* creator, unsigned int flags)
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString> >::~IBSTCreator();
     if (flags & 1)
@@ -22803,10 +22803,10 @@ DisableCharacterBumperHandlerCreator* BSTDerivedCreator_scalar_deleting_dtor_Ani
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_44
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_DisableCharacterBumperHandler
 
 // @f4 0x140f82860
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_45 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_DisableCharacterPitchHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
@@ -22839,17 +22839,17 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_DisableCha
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_45
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_DisableCharacterPitchHandler
 
 // @f4 0x140f828b0
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_46 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_DisableCollisionHandler {
 struct MemoryManager;
 
 struct FactoryCreator
 {
     const void* dispatch;
 
-    FactoryCreator* BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_7(uint32_t flags);
+    FactoryCreator* BSTDerivedCreator_scalar_deleting_dtor_DisableCollisionHandler(uint32_t flags);
 };
 
 extern const void* IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable[];
@@ -22859,7 +22859,7 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
-FactoryCreator* FactoryCreator::BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_7(uint32_t flags)
+FactoryCreator* FactoryCreator::BSTDerivedCreator_scalar_deleting_dtor_DisableCollisionHandler(uint32_t flags)
 {
     dispatch = IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
     if (flags & 1)
@@ -22870,10 +22870,10 @@ FactoryCreator* FactoryCreator::BSTDerivedCreator_scalar_deleting_dtor_Animation
     }
     return this;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_46
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_DisableCollisionHandler
 
 // @f4 0x140f82900
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_47 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_DoNotInterruptAnimationHandler {
 class Actor;
 class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
@@ -22906,4 +22906,4 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_DoNotInter
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationEventHandlers_47
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_DoNotInterruptAnimationHandler

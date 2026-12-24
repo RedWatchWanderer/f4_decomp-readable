@@ -7,7 +7,7 @@
 #include <emmintrin.h>
 
 // @f4 0x140454110
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_73 {
+namespace ns_BSTArray_AddUninitialized_TESTopicInfoEvent {
 struct BSTEventSinkTESTopicInfoEvent;  // BSTEventSink<TESTopicInfoEvent>
 
 // BSTArray<BSTEventSink<TESTopicInfoEvent>*, BSTArrayHeapAllocator>
@@ -22,10 +22,10 @@ uint32_t BSTEventSinkTESTopicInfoEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESTopicInfoEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_73
+}   // namespace ns_BSTArray_AddUninitialized_TESTopicInfoEvent
 
 // @f4 0x140454150
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_74 {
+namespace ns_BSTArray_AddUninitialized_TESTrackedStatsEvent {
 struct BSTEventSinkTESTrackedStatsEvent;  // BSTEventSink<TESTrackedStatsEvent>
 
 // BSTArray<BSTEventSink<TESTrackedStatsEvent>*, BSTArrayHeapAllocator>
@@ -40,10 +40,10 @@ uint32_t BSTEventSinkTESTrackedStatsEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESTrackedStatsEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_74
+}   // namespace ns_BSTArray_AddUninitialized_TESTrackedStatsEvent
 
 // @f4 0x140454190
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_75 {
+namespace ns_BSTArray_AddUninitialized_TESTrapHitEvent {
 struct BSTEventSinkTESTrapHitEvent;  // BSTEventSink<TESTrapHitEvent>
 
 // BSTArray<BSTEventSink<TESTrapHitEvent>*, BSTArrayHeapAllocator>
@@ -58,10 +58,10 @@ uint32_t BSTEventSinkTESTrapHitEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESTrapHitEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_75
+}   // namespace ns_BSTArray_AddUninitialized_TESTrapHitEvent
 
 // @f4 0x1404541d0
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_76 {
+namespace ns_BSTArray_AddUninitialized_TESTriggerEnterEvent {
 struct BSTEventSinkTESTriggerEnterEvent;  // BSTEventSink<TESTriggerEnterEvent>
 
 // BSTArray<BSTEventSink<TESTriggerEnterEvent>*, BSTArrayHeapAllocator>
@@ -76,10 +76,10 @@ uint32_t BSTEventSinkTESTriggerEnterEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESTriggerEnterEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_76
+}   // namespace ns_BSTArray_AddUninitialized_TESTriggerEnterEvent
 
 // @f4 0x140454210
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_77 {
+namespace ns_BSTArray_AddUninitialized_TESTriggerEvent {
 struct BSTEventSinkTESTriggerEvent;  // BSTEventSink<TESTriggerEvent>
 
 // BSTArray<BSTEventSink<TESTriggerEvent>*, BSTArrayHeapAllocator>
@@ -94,10 +94,10 @@ uint32_t BSTEventSinkTESTriggerEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESTriggerEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_77
+}   // namespace ns_BSTArray_AddUninitialized_TESTriggerEvent
 
 // @f4 0x140454250
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_78 {
+namespace ns_BSTArray_AddUninitialized_TESTriggerLeaveEvent {
 struct BSTEventSinkTESTriggerLeaveEvent;  // BSTEventSink<TESTriggerLeaveEvent>
 
 // BSTArray<BSTEventSink<TESTriggerLeaveEvent>*, BSTArrayHeapAllocator>
@@ -112,10 +112,10 @@ uint32_t BSTEventSinkTESTriggerLeaveEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESTriggerLeaveEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_78
+}   // namespace ns_BSTArray_AddUninitialized_TESTriggerLeaveEvent
 
 // @f4 0x140454290
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_79 {
+namespace ns_BSTArray_AddUninitialized_TESUniqueIDChangeEvent {
 struct BSTEventSinkTESUniqueIDChangeEvent;  // BSTEventSink<TESUniqueIDChangeEvent>
 
 // BSTArray<BSTEventSink<TESUniqueIDChangeEvent>*, BSTArrayHeapAllocator>
@@ -130,10 +130,10 @@ uint32_t BSTEventSinkTESUniqueIDChangeEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESUniqueIDChangeEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_79
+}   // namespace ns_BSTArray_AddUninitialized_TESUniqueIDChangeEvent
 
 // @f4 0x1404542d0
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_80 {
+namespace ns_BSTArray_AddUninitialized_TESWaitStartEvent {
 struct BSTEventSinkTESWaitStartEvent;  // BSTEventSink<TESWaitStartEvent>
 
 // BSTArray<BSTEventSink<TESWaitStartEvent>*, BSTArrayHeapAllocator>
@@ -148,10 +148,10 @@ uint32_t BSTEventSinkTESWaitStartEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESWaitStartEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_80
+}   // namespace ns_BSTArray_AddUninitialized_TESWaitStartEvent
 
 // @f4 0x140454310
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_81 {
+namespace ns_BSTArray_AddUninitialized_TESWaitStopEvent {
 struct BSTEventSinkTESWaitStopEvent;  // BSTEventSink<TESWaitStopEvent>
 
 // BSTArray<BSTEventSink<TESWaitStopEvent>*, BSTArrayHeapAllocator>
@@ -166,10 +166,10 @@ uint32_t BSTEventSinkTESWaitStopEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESWaitStopEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_81
+}   // namespace ns_BSTArray_AddUninitialized_TESWaitStopEvent
 
 // @f4 0x140454350
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_82 {
+namespace ns_BSTArray_AddUninitialized_TerminalMenuItemRunEvent {
 struct BSTEventSinkTerminalMenuItemRunEvent;  // BSTEventSink<TerminalMenuItemRunEvent>
 
 // BSTArray<BSTEventSink<TerminalMenuItemRunEvent>*, BSTArrayHeapAllocator>
@@ -184,10 +184,10 @@ uint32_t BSTEventSinkTerminalMenuItemRunEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTerminalMenuItemRunEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_82
+}   // namespace ns_BSTArray_AddUninitialized_TerminalMenuItemRunEvent
 
 // @f4 0x140454390
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_83 {
+namespace ns_BSTArray_AddUninitialized_WorkshopNPCTransferEvent {
 struct BSTEventSinkWorkshopNPCTransferEvent;  // BSTEventSink<WorkshopNPCTransferEvent>
 
 // BSTArray<BSTEventSink<WorkshopNPCTransferEvent>*, BSTArrayHeapAllocator>
@@ -202,7 +202,7 @@ uint32_t BSTEventSinkWorkshopNPCTransferEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkWorkshopNPCTransferEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_83
+}   // namespace ns_BSTArray_AddUninitialized_WorkshopNPCTransferEvent
 
 // @f4 0x1404543d0
 namespace ns_BSTArray_BSTEventSink_TESHitEvent_BSTArrayHeapAllocator_AddUninitialized {
@@ -265,7 +265,7 @@ void BSTEventSinkBGSLocationLoadedEventPtrArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_BSTEventSink_BGSLocationLoadedEvent_BSTArrayHeapAllocator_Clear
 
 // @f4 0x140454470
-namespace ns_BSTArray_Clear_TESObjectREFR_Events {
+namespace ns_BSTArray_Clear_BGSOnPlayerCompanionDismiss {
 struct BSTEventSinkBGSOnPlayerCompanionDismiss;  // BSTEventSink<BGSOnPlayerCompanionDismiss>
 
 // BSTArray<BSTEventSink<BGSOnPlayerCompanionDismiss>*, BSTArrayHeapAllocator>
@@ -283,10 +283,10 @@ void BSTEventSinkBGSOnPlayerCompanionDismissPtrArray::Clear(bool freeMemory)
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_TESObjectREFR_Events
+}   // namespace ns_BSTArray_Clear_BGSOnPlayerCompanionDismiss
 
 // @f4 0x1404544a0
-namespace ns_BSTArray_Clear_TESObjectREFR_Events_2 {
+namespace ns_BSTArray_Clear_BGSOnPlayerCreateRobotEvent {
 struct BSTEventSinkBGSOnPlayerCreateRobotEvent;  // BSTEventSink<BGSOnPlayerCreateRobotEvent>
 
 // BSTArray<BSTEventSink<BGSOnPlayerCreateRobotEvent>*, BSTArrayHeapAllocator>
@@ -304,10 +304,10 @@ void BSTEventSinkBGSOnPlayerCreateRobotEventPtrArray::Clear(bool freeMemory)
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_TESObjectREFR_Events_2
+}   // namespace ns_BSTArray_Clear_BGSOnPlayerCreateRobotEvent
 
 // @f4 0x1404544d0
-namespace ns_BSTArray_Clear_TESObjectREFR_Events_3 {
+namespace ns_BSTArray_Clear_BGSOnPlayerEnterVertibirdEvent {
 struct BSTEventSinkBGSOnPlayerEnterVertibirdEvent;  // BSTEventSink<BGSOnPlayerEnterVertibirdEvent>
 
 // BSTArray<BSTEventSink<BGSOnPlayerEnterVertibirdEvent>*, BSTArrayHeapAllocator>
@@ -325,10 +325,10 @@ void BSTEventSinkBGSOnPlayerEnterVertibirdEventPtrArray::Clear(bool freeMemory)
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_TESObjectREFR_Events_3
+}   // namespace ns_BSTArray_Clear_BGSOnPlayerEnterVertibirdEvent
 
 // @f4 0x140454500
-namespace ns_BSTArray_Clear_TESObjectREFR_Events_4 {
+namespace ns_BSTArray_Clear_BGSOnPlayerFallLongDistances {
 struct BSTEventSinkBGSOnPlayerFallLongDistances;  // BSTEventSink<BGSOnPlayerFallLongDistances>
 
 // BSTArray<BSTEventSink<BGSOnPlayerFallLongDistances>*, BSTArrayHeapAllocator>
@@ -346,10 +346,10 @@ void BSTEventSinkBGSOnPlayerFallLongDistancesPtrArray::Clear(bool freeMemory)
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_TESObjectREFR_Events_4
+}   // namespace ns_BSTArray_Clear_BGSOnPlayerFallLongDistances
 
 // @f4 0x140454530
-namespace ns_BSTArray_Clear_TESObjectREFR_Events_5 {
+namespace ns_BSTArray_Clear_BGSOnPlayerFireWeaponEvent {
 struct BSTEventSinkBGSOnPlayerFireWeaponEvent;  // BSTEventSink<BGSOnPlayerFireWeaponEvent>
 
 // BSTArray<BSTEventSink<BGSOnPlayerFireWeaponEvent>*, BSTArrayHeapAllocator>
@@ -367,10 +367,10 @@ void BSTEventSinkBGSOnPlayerFireWeaponEventPtrArray::Clear(bool freeMemory)
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_TESObjectREFR_Events_5
+}   // namespace ns_BSTArray_Clear_BGSOnPlayerFireWeaponEvent
 
 // @f4 0x140454560
-namespace ns_BSTArray_Clear_TESObjectREFR_Events_6 {
+namespace ns_BSTArray_Clear_BGSOnPlayerHealTeammateEvent {
 struct BSTEventSinkBGSOnPlayerHealTeammateEvent;  // BSTEventSink<BGSOnPlayerHealTeammateEvent>
 
 // BSTArray<BSTEventSink<BGSOnPlayerHealTeammateEvent>*, BSTArrayHeapAllocator>
@@ -388,10 +388,10 @@ void BSTEventSinkBGSOnPlayerHealTeammateEventPtrArray::Clear(bool freeMemory)
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_TESObjectREFR_Events_6
+}   // namespace ns_BSTArray_Clear_BGSOnPlayerHealTeammateEvent
 
 // @f4 0x140454590
-namespace ns_BSTArray_Clear_TESObjectREFR_Events_7 {
+namespace ns_BSTArray_Clear_BGSOnPlayerModArmorWeaponEvent {
 struct BSTEventSinkBGSOnPlayerModArmorWeaponEvent;  // BSTEventSink<BGSOnPlayerModArmorWeaponEvent>
 
 // BSTArray<BSTEventSink<BGSOnPlayerModArmorWeaponEvent>*, BSTArrayHeapAllocator>
@@ -409,10 +409,10 @@ void BSTEventSinkBGSOnPlayerModArmorWeaponEventPtrArray::Clear(bool freeMemory)
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_TESObjectREFR_Events_7
+}   // namespace ns_BSTArray_Clear_BGSOnPlayerModArmorWeaponEvent
 
 // @f4 0x1404545c0
-namespace ns_BSTArray_Clear_TESObjectREFR_Events_8 {
+namespace ns_BSTArray_Clear_BGSOnPlayerModRobotEvent {
 struct BSTEventSinkBGSOnPlayerModRobotEvent;  // BSTEventSink<BGSOnPlayerModRobotEvent>
 
 // BSTArray<BSTEventSink<BGSOnPlayerModRobotEvent>*, BSTArrayHeapAllocator>
@@ -430,10 +430,10 @@ void BSTEventSinkBGSOnPlayerModRobotEventPtrArray::Clear(bool freeMemory)
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_TESObjectREFR_Events_8
+}   // namespace ns_BSTArray_Clear_BGSOnPlayerModRobotEvent
 
 // @f4 0x1404545f0
-namespace ns_BSTArray_Clear_TESObjectREFR_Events_9 {
+namespace ns_BSTArray_Clear_BGSOnPlayerSwimmingEvent {
 struct BSTEventSinkBGSOnPlayerSwimmingEvent;  // BSTEventSink<BGSOnPlayerSwimmingEvent>
 
 // BSTArray<BSTEventSink<BGSOnPlayerSwimmingEvent>*, BSTArrayHeapAllocator>
@@ -451,10 +451,10 @@ void BSTEventSinkBGSOnPlayerSwimmingEventPtrArray::Clear(bool freeMemory)
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_TESObjectREFR_Events_9
+}   // namespace ns_BSTArray_Clear_BGSOnPlayerSwimmingEvent
 
 // @f4 0x140454620
-namespace ns_BSTArray_Clear_TESObjectREFR_Events_10 {
+namespace ns_BSTArray_Clear_BGSOnPlayerUseWorkBenchEvent {
 struct BSTEventSinkBGSOnPlayerUseWorkBenchEvent;  // BSTEventSink<BGSOnPlayerUseWorkBenchEvent>
 
 // BSTArray<BSTEventSink<BGSOnPlayerUseWorkBenchEvent>*, BSTArrayHeapAllocator>
@@ -472,10 +472,10 @@ void BSTEventSinkBGSOnPlayerUseWorkBenchEventPtrArray::Clear(bool freeMemory)
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_TESObjectREFR_Events_10
+}   // namespace ns_BSTArray_Clear_BGSOnPlayerUseWorkBenchEvent
 
 // @f4 0x140454650
-namespace ns_BSTArray_Clear_TESObjectREFR_Events_11 {
+namespace ns_BSTArray_Clear_BGSOnSpeechChallengeAvailable {
 struct BSTEventSinkBGSOnSpeechChallengeAvailable;  // BSTEventSink<BGSOnSpeechChallengeAvailable>
 
 // BSTArray<BSTEventSink<BGSOnSpeechChallengeAvailable>*, BSTArrayHeapAllocator>
@@ -493,10 +493,10 @@ void BSTEventSinkBGSOnSpeechChallengeAvailablePtrArray::Clear(bool freeMemory)
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_TESObjectREFR_Events_11
+}   // namespace ns_BSTArray_Clear_BGSOnSpeechChallengeAvailable
 
 // @f4 0x140454680
-namespace ns_BSTArray_Clear_TESObjectREFR_Events_12 {
+namespace ns_BSTArray_Clear_BGSRadiationDamageEvent {
 struct BSTEventSinkBGSRadiationDamageEvent;  // BSTEventSink<BGSRadiationDamageEvent>
 
 // BSTArray<BSTEventSink<BGSRadiationDamageEvent>*, BSTArrayHeapAllocator>
@@ -514,7 +514,7 @@ void BSTEventSinkBGSRadiationDamageEventPtrArray::Clear(bool freeMemory)
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_TESObjectREFR_Events_12
+}   // namespace ns_BSTArray_Clear_BGSRadiationDamageEvent
 
 // @f4 0x1404546b0
 namespace ns_BSTArray_BSTEventSink_HolotapeChatterEvent_BSTArrayHeapAllocator_Clear {
@@ -580,7 +580,7 @@ void BSTEventSinkTESActivateEventPtrArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_BSTEventSink_TESActivateEvent_BSTArrayHeapAllocator_Clear
 
 // @f4 0x140454740
-namespace ns_BSTArray_Clear_TESObjectREFR_Events_13 {
+namespace ns_BSTArray_Clear_TESActiveEffectApplyRemoveEvent {
 struct BSTEventSinkTESActiveEffectApplyRemoveEvent;  // BSTEventSink<TESActiveEffectApplyRemoveEvent>
 
 // BSTArray<BSTEventSink<TESActiveEffectApplyRemoveEvent>*, BSTArrayHeapAllocator>
@@ -598,10 +598,10 @@ void BSTEventSinkTESActiveEffectApplyRemoveEventPtrArray::Clear(bool freeMemory)
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_TESObjectREFR_Events_13
+}   // namespace ns_BSTArray_Clear_TESActiveEffectApplyRemoveEvent
 
 // @f4 0x140454770
-namespace ns_BSTArray_Clear_TESObjectREFR_Events_14 {
+namespace ns_BSTArray_Clear_TESActorLocationChangeEvent {
 struct BSTEventSinkTESActorLocationChangeEvent;  // BSTEventSink<TESActorLocationChangeEvent>
 
 // BSTArray<BSTEventSink<TESActorLocationChangeEvent>*, BSTArrayHeapAllocator>
@@ -619,7 +619,7 @@ void BSTEventSinkTESActorLocationChangeEventPtrArray::Clear(bool freeMemory)
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_TESObjectREFR_Events_14
+}   // namespace ns_BSTArray_Clear_TESActorLocationChangeEvent
 
 // @f4 0x1404547a0
 namespace ns_BSTArray_BSTEventSink_TESBookReadEvent_BSTArrayHeapAllocator_Clear {
@@ -643,7 +643,7 @@ void BSTEventSinkTESBookReadEventPtrArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_BSTEventSink_TESBookReadEvent_BSTArrayHeapAllocator_Clear
 
 // @f4 0x1404547d0
-namespace ns_BSTArray_Clear_TESObjectREFR_Events_15 {
+namespace ns_BSTArray_Clear_TESCellAttachDetachEvent {
 struct BSTEventSinkTESCellAttachDetachEvent;  // BSTEventSink<TESCellAttachDetachEvent>
 
 // BSTArray<BSTEventSink<TESCellAttachDetachEvent>*, BSTArrayHeapAllocator>
@@ -661,10 +661,10 @@ void BSTEventSinkTESCellAttachDetachEventPtrArray::Clear(bool freeMemory)
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_TESObjectREFR_Events_15
+}   // namespace ns_BSTArray_Clear_TESCellAttachDetachEvent
 
 // @f4 0x140454800
-namespace ns_BSTArray_Clear_TESObjectREFR_Events_16 {
+namespace ns_BSTArray_Clear_TESCellFullyLoadedEvent {
 struct BSTEventSinkTESCellFullyLoadedEvent;  // BSTEventSink<TESCellFullyLoadedEvent>
 
 // BSTArray<BSTEventSink<TESCellFullyLoadedEvent>*, BSTArrayHeapAllocator>
@@ -682,10 +682,10 @@ void BSTEventSinkTESCellFullyLoadedEventPtrArray::Clear(bool freeMemory)
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_TESObjectREFR_Events_16
+}   // namespace ns_BSTArray_Clear_TESCellFullyLoadedEvent
 
 // @f4 0x140454830
-namespace ns_BSTArray_Clear_TESObjectREFR_Events_17 {
+namespace ns_BSTArray_Clear_TESCellReadyToApplyDecalsEvent {
 struct BSTEventSinkTESCellReadyToApplyDecalsEvent;  // BSTEventSink<TESCellReadyToApplyDecalsEvent>
 
 // BSTArray<BSTEventSink<TESCellReadyToApplyDecalsEvent>*, BSTArrayHeapAllocator>
@@ -703,7 +703,7 @@ void BSTEventSinkTESCellReadyToApplyDecalsEventPtrArray::Clear(bool freeMemory)
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_TESObjectREFR_Events_17
+}   // namespace ns_BSTArray_Clear_TESCellReadyToApplyDecalsEvent
 
 // @f4 0x140454860
 namespace ns_BSTArray_BSTEventSink_TESCombatEvent_BSTArrayHeapAllocator_Clear {
@@ -727,7 +727,7 @@ void BSTEventSinkTESCombatEventPtrArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_BSTEventSink_TESCombatEvent_BSTArrayHeapAllocator_Clear
 
 // @f4 0x140454890
-namespace ns_BSTArray_Clear_TESObjectREFR_Events_18 {
+namespace ns_BSTArray_Clear_TESCommandModeCompleteCommandEvent {
 struct BSTEventSinkTESCommandModeCompleteCommandEvent;  // BSTEventSink<TESCommandModeCompleteCommandEvent>
 
 // BSTArray<BSTEventSink<TESCommandModeCompleteCommandEvent>*, BSTArrayHeapAllocator>
@@ -745,10 +745,10 @@ void BSTEventSinkTESCommandModeCompleteCommandEventPtrArray::Clear(bool freeMemo
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_TESObjectREFR_Events_18
+}   // namespace ns_BSTArray_Clear_TESCommandModeCompleteCommandEvent
 
 // @f4 0x1404548c0
-namespace ns_BSTArray_Clear_TESObjectREFR_Events_19 {
+namespace ns_BSTArray_Clear_TESCommandModeEnterEvent {
 struct BSTEventSinkTESCommandModeEnterEvent;  // BSTEventSink<TESCommandModeEnterEvent>
 
 // BSTArray<BSTEventSink<TESCommandModeEnterEvent>*, BSTArrayHeapAllocator>
@@ -766,10 +766,10 @@ void BSTEventSinkTESCommandModeEnterEventPtrArray::Clear(bool freeMemory)
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_TESObjectREFR_Events_19
+}   // namespace ns_BSTArray_Clear_TESCommandModeEnterEvent
 
 // @f4 0x1404548f0
-namespace ns_BSTArray_Clear_TESObjectREFR_Events_20 {
+namespace ns_BSTArray_Clear_TESCommandModeExitEvent {
 struct BSTEventSinkTESCommandModeExitEvent;  // BSTEventSink<TESCommandModeExitEvent>
 
 // BSTArray<BSTEventSink<TESCommandModeExitEvent>*, BSTArrayHeapAllocator>
@@ -787,10 +787,10 @@ void BSTEventSinkTESCommandModeExitEventPtrArray::Clear(bool freeMemory)
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_TESObjectREFR_Events_20
+}   // namespace ns_BSTArray_Clear_TESCommandModeExitEvent
 
 // @f4 0x140454920
-namespace ns_BSTArray_Clear_TESObjectREFR_Events_21 {
+namespace ns_BSTArray_Clear_TESCommandModeGiveCommandEvent {
 struct BSTEventSinkTESCommandModeGiveCommandEvent;  // BSTEventSink<TESCommandModeGiveCommandEvent>
 
 // BSTArray<BSTEventSink<TESCommandModeGiveCommandEvent>*, BSTArrayHeapAllocator>
@@ -808,7 +808,7 @@ void BSTEventSinkTESCommandModeGiveCommandEventPtrArray::Clear(bool freeMemory)
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_TESObjectREFR_Events_21
+}   // namespace ns_BSTArray_Clear_TESCommandModeGiveCommandEvent
 
 // @f4 0x140454950
 namespace ns_BSTArray_BSTEventSink_TESConsciousnessEvent_BSTArrayHeapAllocator_Clear {
@@ -832,7 +832,7 @@ void BSTEventSinkTESConsciousnessEventPtrArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_BSTEventSink_TESConsciousnessEvent_BSTArrayHeapAllocator_Clear
 
 // @f4 0x140454980
-namespace ns_BSTArray_Clear_TESObjectREFR_Events_22 {
+namespace ns_BSTArray_Clear_TESContainerChangedEvent {
 struct BSTEventSinkTESContainerChangedEvent;  // BSTEventSink<TESContainerChangedEvent>
 
 // BSTArray<BSTEventSink<TESContainerChangedEvent>*, BSTArrayHeapAllocator>
@@ -850,7 +850,7 @@ void BSTEventSinkTESContainerChangedEventPtrArray::Clear(bool freeMemory)
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_TESObjectREFR_Events_22
+}   // namespace ns_BSTArray_Clear_TESContainerChangedEvent
 
 // @f4 0x1404549b0
 namespace ns_BSTArray_BSTEventSink_TESDeathEvent_BSTArrayHeapAllocator_Clear {
@@ -895,7 +895,7 @@ void BSTEventSinkTESDeferredKillEventPtrArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_BSTEventSink_TESDeferredKillEvent_BSTArrayHeapAllocator_Clear
 
 // @f4 0x140454a10
-namespace ns_BSTArray_Clear_TESObjectREFR_Events_23 {
+namespace ns_BSTArray_Clear_TESDestructionStageChangedEvent {
 struct BSTEventSinkTESDestructionStageChangedEvent;  // BSTEventSink<TESDestructionStageChangedEvent>
 
 // BSTArray<BSTEventSink<TESDestructionStageChangedEvent>*, BSTArrayHeapAllocator>
@@ -913,7 +913,7 @@ void BSTEventSinkTESDestructionStageChangedEventPtrArray::Clear(bool freeMemory)
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_TESObjectREFR_Events_23
+}   // namespace ns_BSTArray_Clear_TESDestructionStageChangedEvent
 
 // @f4 0x140454a40
 namespace ns_BSTArray_BSTEventSink_TESEnterBleedoutEvent_BSTArrayHeapAllocator_Clear {
@@ -979,7 +979,7 @@ void BSTEventSinkTESEquipEventPtrArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_BSTEventSink_TESEquipEvent_BSTArrayHeapAllocator_Clear
 
 // @f4 0x140454ad0
-namespace ns_BSTArray_Clear_TESObjectREFR_Events_24 {
+namespace ns_BSTArray_Clear_TESEscortWaitStartEvent {
 struct BSTEventSinkTESEscortWaitStartEvent;  // BSTEventSink<TESEscortWaitStartEvent>
 
 // BSTArray<BSTEventSink<TESEscortWaitStartEvent>*, BSTArrayHeapAllocator>
@@ -997,7 +997,7 @@ void BSTEventSinkTESEscortWaitStartEventPtrArray::Clear(bool freeMemory)
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_TESObjectREFR_Events_24
+}   // namespace ns_BSTArray_Clear_TESEscortWaitStartEvent
 
 // @f4 0x140454b00
 namespace ns_BSTArray_BSTEventSink_TESEscortWaitStopEvent_BSTArrayHeapAllocator_Clear {
@@ -1189,7 +1189,7 @@ void BSTEventSinkTESLoadGameEventPtrArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_BSTEventSink_TESLoadGameEvent_BSTArrayHeapAllocator_Clear
 
 // @f4 0x140454cb0
-namespace ns_BSTArray_Clear_TESObjectREFR_Events_25 {
+namespace ns_BSTArray_Clear_TESLocationClearedEvent {
 struct BSTEventSinkTESLocationClearedEvent;  // BSTEventSink<TESLocationClearedEvent>
 
 // BSTArray<BSTEventSink<TESLocationClearedEvent>*, BSTArrayHeapAllocator>
@@ -1207,7 +1207,7 @@ void BSTEventSinkTESLocationClearedEventPtrArray::Clear(bool freeMemory)
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_TESObjectREFR_Events_25
+}   // namespace ns_BSTArray_Clear_TESLocationClearedEvent
 
 // @f4 0x140454ce0
 namespace ns_BSTArray_BSTEventSink_TESLockChangedEvent_BSTArrayHeapAllocator_Clear {
@@ -1231,7 +1231,7 @@ void BSTEventSinkTESLockChangedEventPtrArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_BSTEventSink_TESLockChangedEvent_BSTArrayHeapAllocator_Clear
 
 // @f4 0x140454d10
-namespace ns_BSTArray_Clear_TESObjectREFR_Events_26 {
+namespace ns_BSTArray_Clear_TESMagicEffectApplyEvent {
 struct BSTEventSinkTESMagicEffectApplyEvent;  // BSTEventSink<TESMagicEffectApplyEvent>
 
 // BSTArray<BSTEventSink<TESMagicEffectApplyEvent>*, BSTArrayHeapAllocator>
@@ -1249,7 +1249,7 @@ void BSTEventSinkTESMagicEffectApplyEventPtrArray::Clear(bool freeMemory)
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_TESObjectREFR_Events_26
+}   // namespace ns_BSTArray_Clear_TESMagicEffectApplyEvent
 
 // @f4 0x140454d40
 namespace ns_BSTArray_BSTEventSink_TESMagicWardHitEvent_BSTArrayHeapAllocator_Clear {
@@ -1294,7 +1294,7 @@ void BSTEventSinkTESObjectLoadedEventPtrArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_BSTEventSink_TESObjectLoadedEvent_BSTArrayHeapAllocator_Clear
 
 // @f4 0x140454da0
-namespace ns_BSTArray_Clear_TESObjectREFR_Events_27 {
+namespace ns_BSTArray_Clear_TESObjectREFRTranslationEvent {
 struct BSTEventSinkTESObjectREFRTranslationEvent;  // BSTEventSink<TESObjectREFRTranslationEvent>
 
 // BSTArray<BSTEventSink<TESObjectREFRTranslationEvent>*, BSTArrayHeapAllocator>
@@ -1312,10 +1312,10 @@ void BSTEventSinkTESObjectREFRTranslationEventPtrArray::Clear(bool freeMemory)
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_TESObjectREFR_Events_27
+}   // namespace ns_BSTArray_Clear_TESObjectREFRTranslationEvent
 
 // @f4 0x140454dd0
-namespace ns_BSTArray_Clear_TESObjectREFR_Events_28 {
+namespace ns_BSTArray_Clear_TESOnPCDialogueTargetEvent {
 struct BSTEventSinkTESOnPCDialogueTargetEvent;  // BSTEventSink<TESOnPCDialogueTargetEvent>
 
 // BSTArray<BSTEventSink<TESOnPCDialogueTargetEvent>*, BSTArrayHeapAllocator>
@@ -1333,7 +1333,7 @@ void BSTEventSinkTESOnPCDialogueTargetEventPtrArray::Clear(bool freeMemory)
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_TESObjectREFR_Events_28
+}   // namespace ns_BSTArray_Clear_TESOnPCDialogueTargetEvent
 
 // @f4 0x140454e00
 namespace ns_BSTArray_BSTEventSink_TESOpenCloseEvent_BSTArrayHeapAllocator_Clear {
@@ -1420,7 +1420,7 @@ void BSTEventSinkTESPickNewIdleEventPtrArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_BSTEventSink_TESPickNewIdleEvent_BSTArrayHeapAllocator_Clear
 
 // @f4 0x140454ec0
-namespace ns_BSTArray_Clear_TESObjectREFR_Events_29 {
+namespace ns_BSTArray_Clear_TESPickpocketFailedEvent {
 struct BSTEventSinkTESPickpocketFailedEvent;  // BSTEventSink<TESPickpocketFailedEvent>
 
 // BSTArray<BSTEventSink<TESPickpocketFailedEvent>*, BSTArrayHeapAllocator>
@@ -1438,7 +1438,7 @@ void BSTEventSinkTESPickpocketFailedEventPtrArray::Clear(bool freeMemory)
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_TESObjectREFR_Events_29
+}   // namespace ns_BSTArray_Clear_TESPickpocketFailedEvent
 
 // @f4 0x140454ef0
 namespace ns_BSTArray_BSTEventSink_TESQuestInitEvent_BSTArrayHeapAllocator_Clear {
@@ -1483,7 +1483,7 @@ void BSTEventSinkTESQuestStageEventPtrArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_BSTEventSink_TESQuestStageEvent_BSTArrayHeapAllocator_Clear
 
 // @f4 0x140454f50
-namespace ns_BSTArray_Clear_TESObjectREFR_Events_30 {
+namespace ns_BSTArray_Clear_TESQuestStageItemDoneEvent {
 struct BSTEventSinkTESQuestStageItemDoneEvent;  // BSTEventSink<TESQuestStageItemDoneEvent>
 
 // BSTArray<BSTEventSink<TESQuestStageItemDoneEvent>*, BSTArrayHeapAllocator>
@@ -1501,7 +1501,7 @@ void BSTEventSinkTESQuestStageItemDoneEventPtrArray::Clear(bool freeMemory)
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_TESObjectREFR_Events_30
+}   // namespace ns_BSTArray_Clear_TESQuestStageItemDoneEvent
 
 // @f4 0x140454f80
 namespace ns_BSTArray_BSTEventSink_TESQuestStartStopEvent_BSTArrayHeapAllocator_Clear {
@@ -1546,7 +1546,7 @@ void BSTEventSinkTESResetEventPtrArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_BSTEventSink_TESResetEvent_BSTArrayHeapAllocator_Clear
 
 // @f4 0x140454fe0
-namespace ns_BSTArray_Clear_TESObjectREFR_Events_31 {
+namespace ns_BSTArray_Clear_TESResolveNPCTemplatesEvent {
 struct BSTEventSinkTESResolveNPCTemplatesEvent;  // BSTEventSink<TESResolveNPCTemplatesEvent>
 
 // BSTArray<BSTEventSink<TESResolveNPCTemplatesEvent>*, BSTArrayHeapAllocator>
@@ -1564,7 +1564,7 @@ void BSTEventSinkTESResolveNPCTemplatesEventPtrArray::Clear(bool freeMemory)
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_TESObjectREFR_Events_31
+}   // namespace ns_BSTArray_Clear_TESResolveNPCTemplatesEvent
 
 // @f4 0x140455010
 namespace ns_BSTArray_BSTEventSink_TESSceneActionEvent_BSTArrayHeapAllocator_Clear {
@@ -1714,7 +1714,7 @@ void BSTEventSinkTESSpellCastEventPtrArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_BSTEventSink_TESSpellCastEvent_BSTArrayHeapAllocator_Clear
 
 // @f4 0x140455160
-namespace ns_BSTArray_Clear_TESObjectREFR_Events_32 {
+namespace ns_BSTArray_Clear_TESSwitchRaceCompleteEvent {
 struct BSTEventSinkTESSwitchRaceCompleteEvent;  // BSTEventSink<TESSwitchRaceCompleteEvent>
 
 // BSTArray<BSTEventSink<TESSwitchRaceCompleteEvent>*, BSTArrayHeapAllocator>
@@ -1732,7 +1732,7 @@ void BSTEventSinkTESSwitchRaceCompleteEventPtrArray::Clear(bool freeMemory)
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_TESObjectREFR_Events_32
+}   // namespace ns_BSTArray_Clear_TESSwitchRaceCompleteEvent
 
 // @f4 0x140455190
 namespace ns_BSTArray_BSTEventSink_TESTopicInfoEvent_BSTArrayHeapAllocator_Clear {
@@ -1924,7 +1924,7 @@ void BSTEventSinkTESWaitStopEventPtrArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_BSTEventSink_TESWaitStopEvent_BSTArrayHeapAllocator_Clear
 
 // @f4 0x140455340
-namespace ns_BSTArray_Clear_TESObjectREFR_Events_33 {
+namespace ns_BSTArray_Clear_TerminalMenuItemRunEvent {
 struct BSTEventSinkTerminalMenuItemRunEvent;  // BSTEventSink<TerminalMenuItemRunEvent>
 
 // BSTArray<BSTEventSink<TerminalMenuItemRunEvent>*, BSTArrayHeapAllocator>
@@ -1942,10 +1942,10 @@ void BSTEventSinkTerminalMenuItemRunEventPtrArray::Clear(bool freeMemory)
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_TESObjectREFR_Events_33
+}   // namespace ns_BSTArray_Clear_TerminalMenuItemRunEvent
 
 // @f4 0x140455370
-namespace ns_BSTArray_Clear_TESObjectREFR_Events_34 {
+namespace ns_BSTArray_Clear_WorkshopNPCTransferEvent {
 struct BSTEventSinkWorkshopNPCTransferEvent;  // BSTEventSink<WorkshopNPCTransferEvent>
 
 // BSTArray<BSTEventSink<WorkshopNPCTransferEvent>*, BSTArrayHeapAllocator>
@@ -1963,7 +1963,7 @@ void BSTEventSinkWorkshopNPCTransferEventPtrArray::Clear(bool freeMemory)
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_TESObjectREFR_Events_34
+}   // namespace ns_BSTArray_Clear_WorkshopNPCTransferEvent
 
 // @f4 0x1404553a0
 namespace ns_BSTArray_BSTEventSink_TESHitEvent_BSTArrayHeapAllocator_Clear {
@@ -2034,20 +2034,20 @@ ErrorCode BSStorage::BSStorage_FlushStreamBuffer()
 }   // namespace ns_BSStorage_FlushStreamBuffer
 
 // @f4 0x140455960
-namespace ns_BSTArray_MoveItems_TESObjectREFR_Events {
+namespace ns_BSTArray_MoveItems_BGSEventProcessedEvent {
 // BSTArray<char*, BSTArrayHeapAllocator>
 struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTArray_MoveItems_TESObjectREFR_Events(CharPtrArray* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTArray_MoveItems_BGSEventProcessedEvent(CharPtrArray* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
 {
     array->MoveItems(array->data, destIndex, srcIndex, count, sizeof(char*));
 }
-}   // namespace ns_BSTArray_MoveItems_TESObjectREFR_Events
+}   // namespace ns_BSTArray_MoveItems_BGSEventProcessedEvent
 
 // @f4 0x140455990
-namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_2 {
+namespace ns_BSTArray_MoveItems_BGSLocationLoadedEvent {
 struct BSTEventSinkBGSLocationLoadedEvent;  // BSTEventSink<BGSLocationLoadedEvent>
 
 // BSTArray<BSTEventSink<BGSLocationLoadedEvent>*, BSTArrayHeapAllocator>
@@ -2060,10 +2060,10 @@ void BSTEventSinkBGSLocationLoadedEventPtrArray::MoveItems(uint32_t destIndex, u
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBGSLocationLoadedEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_2
+}   // namespace ns_BSTArray_MoveItems_BGSLocationLoadedEvent
 
 // @f4 0x1404559c0
-namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_3 {
+namespace ns_BSTArray_MoveItems_BGSOnPlayerCompanionDismiss {
 struct BSTEventSinkBGSOnPlayerCompanionDismiss;  // BSTEventSink<BGSOnPlayerCompanionDismiss>
 
 // BSTArray<BSTEventSink<BGSOnPlayerCompanionDismiss>*, BSTArrayHeapAllocator>
@@ -2076,10 +2076,10 @@ void BSTEventSinkBGSOnPlayerCompanionDismissPtrArray::MoveItems(uint32_t destInd
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBGSOnPlayerCompanionDismiss*));
 }
-}   // namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_3
+}   // namespace ns_BSTArray_MoveItems_BGSOnPlayerCompanionDismiss
 
 // @f4 0x1404559f0
-namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_4 {
+namespace ns_BSTArray_MoveItems_BGSOnPlayerCreateRobotEvent {
 struct BSTEventSinkBGSOnPlayerCreateRobotEvent;  // BSTEventSink<BGSOnPlayerCreateRobotEvent>
 
 // BSTArray<BSTEventSink<BGSOnPlayerCreateRobotEvent>*, BSTArrayHeapAllocator>
@@ -2092,10 +2092,10 @@ void BSTEventSinkBGSOnPlayerCreateRobotEventPtrArray::MoveItems(uint32_t destInd
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBGSOnPlayerCreateRobotEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_4
+}   // namespace ns_BSTArray_MoveItems_BGSOnPlayerCreateRobotEvent
 
 // @f4 0x140455a20
-namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_5 {
+namespace ns_BSTArray_MoveItems_BGSOnPlayerEnterVertibirdEvent {
 struct BSTEventSinkBGSOnPlayerEnterVertibirdEvent;  // BSTEventSink<BGSOnPlayerEnterVertibirdEvent>
 
 // BSTArray<BSTEventSink<BGSOnPlayerEnterVertibirdEvent>*, BSTArrayHeapAllocator>
@@ -2108,10 +2108,10 @@ void BSTEventSinkBGSOnPlayerEnterVertibirdEventPtrArray::MoveItems(uint32_t dest
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBGSOnPlayerEnterVertibirdEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_5
+}   // namespace ns_BSTArray_MoveItems_BGSOnPlayerEnterVertibirdEvent
 
 // @f4 0x140455a50
-namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_6 {
+namespace ns_BSTArray_MoveItems_BGSOnPlayerFallLongDistances {
 struct BSTEventSinkBGSOnPlayerFallLongDistances;  // BSTEventSink<BGSOnPlayerFallLongDistances>
 
 // BSTArray<BSTEventSink<BGSOnPlayerFallLongDistances>*, BSTArrayHeapAllocator>
@@ -2124,10 +2124,10 @@ void BSTEventSinkBGSOnPlayerFallLongDistancesPtrArray::MoveItems(uint32_t destIn
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBGSOnPlayerFallLongDistances*));
 }
-}   // namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_6
+}   // namespace ns_BSTArray_MoveItems_BGSOnPlayerFallLongDistances
 
 // @f4 0x140455a80
-namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_7 {
+namespace ns_BSTArray_MoveItems_BGSOnPlayerFireWeaponEvent {
 struct BSTEventSinkBGSOnPlayerFireWeaponEvent;  // BSTEventSink<BGSOnPlayerFireWeaponEvent>
 
 // BSTArray<BSTEventSink<BGSOnPlayerFireWeaponEvent>*, BSTArrayHeapAllocator>
@@ -2140,10 +2140,10 @@ void BSTEventSinkBGSOnPlayerFireWeaponEventPtrArray::MoveItems(uint32_t destInde
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBGSOnPlayerFireWeaponEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_7
+}   // namespace ns_BSTArray_MoveItems_BGSOnPlayerFireWeaponEvent
 
 // @f4 0x140455ab0
-namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_8 {
+namespace ns_BSTArray_MoveItems_BGSOnPlayerHealTeammateEvent {
 struct BSTEventSinkBGSOnPlayerHealTeammateEvent;  // BSTEventSink<BGSOnPlayerHealTeammateEvent>
 
 // BSTArray<BSTEventSink<BGSOnPlayerHealTeammateEvent>*, BSTArrayHeapAllocator>
@@ -2156,10 +2156,10 @@ void BSTEventSinkBGSOnPlayerHealTeammateEventPtrArray::MoveItems(uint32_t destIn
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBGSOnPlayerHealTeammateEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_8
+}   // namespace ns_BSTArray_MoveItems_BGSOnPlayerHealTeammateEvent
 
 // @f4 0x140455ae0
-namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_9 {
+namespace ns_BSTArray_MoveItems_BGSOnPlayerModArmorWeaponEvent {
 struct BSTEventSinkBGSOnPlayerModArmorWeaponEvent;  // BSTEventSink<BGSOnPlayerModArmorWeaponEvent>
 
 // BSTArray<BSTEventSink<BGSOnPlayerModArmorWeaponEvent>*, BSTArrayHeapAllocator>
@@ -2172,10 +2172,10 @@ void BSTEventSinkBGSOnPlayerModArmorWeaponEventPtrArray::MoveItems(uint32_t dest
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBGSOnPlayerModArmorWeaponEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_9
+}   // namespace ns_BSTArray_MoveItems_BGSOnPlayerModArmorWeaponEvent
 
 // @f4 0x140455b10
-namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_10 {
+namespace ns_BSTArray_MoveItems_BGSOnPlayerModRobotEvent {
 struct BSTEventSinkBGSOnPlayerModRobotEvent;  // BSTEventSink<BGSOnPlayerModRobotEvent>
 
 // BSTArray<BSTEventSink<BGSOnPlayerModRobotEvent>*, BSTArrayHeapAllocator>
@@ -2188,10 +2188,10 @@ void BSTEventSinkBGSOnPlayerModRobotEventPtrArray::MoveItems(uint32_t destIndex,
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBGSOnPlayerModRobotEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_10
+}   // namespace ns_BSTArray_MoveItems_BGSOnPlayerModRobotEvent
 
 // @f4 0x140455b40
-namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_11 {
+namespace ns_BSTArray_MoveItems_BGSOnPlayerSwimmingEvent {
 struct BSTEventSinkBGSOnPlayerSwimmingEvent;  // BSTEventSink<BGSOnPlayerSwimmingEvent>
 
 // BSTArray<BSTEventSink<BGSOnPlayerSwimmingEvent>*, BSTArrayHeapAllocator>
@@ -2204,10 +2204,10 @@ void BSTEventSinkBGSOnPlayerSwimmingEventPtrArray::MoveItems(uint32_t destIndex,
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBGSOnPlayerSwimmingEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_11
+}   // namespace ns_BSTArray_MoveItems_BGSOnPlayerSwimmingEvent
 
 // @f4 0x140455b70
-namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_12 {
+namespace ns_BSTArray_MoveItems_BGSOnPlayerUseWorkBenchEvent {
 struct BSTEventSinkBGSOnPlayerUseWorkBenchEvent;  // BSTEventSink<BGSOnPlayerUseWorkBenchEvent>
 
 // BSTArray<BSTEventSink<BGSOnPlayerUseWorkBenchEvent>*, BSTArrayHeapAllocator>
@@ -2220,10 +2220,10 @@ void BSTEventSinkBGSOnPlayerUseWorkBenchEventPtrArray::MoveItems(uint32_t destIn
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBGSOnPlayerUseWorkBenchEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_12
+}   // namespace ns_BSTArray_MoveItems_BGSOnPlayerUseWorkBenchEvent
 
 // @f4 0x140455ba0
-namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_13 {
+namespace ns_BSTArray_MoveItems_BGSOnSpeechChallengeAvailable {
 struct BSTEventSinkBGSOnSpeechChallengeAvailable;  // BSTEventSink<BGSOnSpeechChallengeAvailable>
 
 // BSTArray<BSTEventSink<BGSOnSpeechChallengeAvailable>*, BSTArrayHeapAllocator>
@@ -2236,10 +2236,10 @@ void BSTEventSinkBGSOnSpeechChallengeAvailablePtrArray::MoveItems(uint32_t destI
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBGSOnSpeechChallengeAvailable*));
 }
-}   // namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_13
+}   // namespace ns_BSTArray_MoveItems_BGSOnSpeechChallengeAvailable
 
 // @f4 0x140455bd0
-namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_14 {
+namespace ns_BSTArray_MoveItems_BGSRadiationDamageEvent {
 struct BSTEventSinkBGSRadiationDamageEvent;  // BSTEventSink<BGSRadiationDamageEvent>
 
 // BSTArray<BSTEventSink<BGSRadiationDamageEvent>*, BSTArrayHeapAllocator>
@@ -2252,10 +2252,10 @@ void BSTEventSinkBGSRadiationDamageEventPtrArray::MoveItems(uint32_t destIndex, 
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBGSRadiationDamageEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_14
+}   // namespace ns_BSTArray_MoveItems_BGSRadiationDamageEvent
 
 // @f4 0x140455c00
-namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_15 {
+namespace ns_BSTArray_MoveItems_HolotapeChatterEvent {
 struct BSTEventSinkHolotapeChatterEvent;  // BSTEventSink<HolotapeChatterEvent>
 
 // BSTArray<BSTEventSink<HolotapeChatterEvent>*, BSTArrayHeapAllocator>
@@ -2268,7 +2268,7 @@ void BSTEventSinkHolotapeChatterEventPtrArray::MoveItems(uint32_t destIndex, uin
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkHolotapeChatterEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_15
+}   // namespace ns_BSTArray_MoveItems_HolotapeChatterEvent
 
 // @f4 0x140455c30
 namespace ns_BSTArray_BSTEventSink_HolotapePlayEvent_BSTArrayHeapAllocator_MoveItems {
@@ -2303,7 +2303,7 @@ void BSTEventSinkTESActivateEventPtrArray::MoveItems(uint32_t destIndex, uint32_
 }   // namespace ns_BSTArray_BSTEventSink_TESActivateEvent_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x140455c90
-namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_16 {
+namespace ns_BSTArray_MoveItems_TESActiveEffectApplyRemoveEvent {
 struct BSTEventSinkTESActiveEffectApplyRemoveEvent;  // BSTEventSink<TESActiveEffectApplyRemoveEvent>
 
 // BSTArray<BSTEventSink<TESActiveEffectApplyRemoveEvent>*, BSTArrayHeapAllocator>
@@ -2316,10 +2316,10 @@ void BSTEventSinkTESActiveEffectApplyRemoveEventPtrArray::MoveItems(uint32_t des
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESActiveEffectApplyRemoveEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_16
+}   // namespace ns_BSTArray_MoveItems_TESActiveEffectApplyRemoveEvent
 
 // @f4 0x140455cc0
-namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_17 {
+namespace ns_BSTArray_MoveItems_TESActorLocationChangeEvent {
 struct BSTEventSinkTESActorLocationChangeEvent;  // BSTEventSink<TESActorLocationChangeEvent>
 
 // BSTArray<BSTEventSink<TESActorLocationChangeEvent>*, BSTArrayHeapAllocator>
@@ -2332,7 +2332,7 @@ void BSTEventSinkTESActorLocationChangeEventPtrArray::MoveItems(uint32_t destInd
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESActorLocationChangeEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_17
+}   // namespace ns_BSTArray_MoveItems_TESActorLocationChangeEvent
 
 // @f4 0x140455cf0
 namespace ns_BSTArray_BSTEventSink_TESBookReadEvent_BSTArrayHeapAllocator_MoveItems {
@@ -2351,7 +2351,7 @@ void BSTEventSinkTESBookReadEventPtrArray::MoveItems(uint32_t destIndex, uint32_
 }   // namespace ns_BSTArray_BSTEventSink_TESBookReadEvent_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x140455d20
-namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_18 {
+namespace ns_BSTArray_MoveItems_TESCellAttachDetachEvent {
 struct BSTEventSinkTESCellAttachDetachEvent;  // BSTEventSink<TESCellAttachDetachEvent>
 
 // BSTArray<BSTEventSink<TESCellAttachDetachEvent>*, BSTArrayHeapAllocator>
@@ -2364,10 +2364,10 @@ void BSTEventSinkTESCellAttachDetachEventPtrArray::MoveItems(uint32_t destIndex,
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESCellAttachDetachEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_18
+}   // namespace ns_BSTArray_MoveItems_TESCellAttachDetachEvent
 
 // @f4 0x140455d50
-namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_19 {
+namespace ns_BSTArray_MoveItems_TESCellFullyLoadedEvent {
 struct BSTEventSinkTESCellFullyLoadedEvent;  // BSTEventSink<TESCellFullyLoadedEvent>
 
 // BSTArray<BSTEventSink<TESCellFullyLoadedEvent>*, BSTArrayHeapAllocator>
@@ -2380,10 +2380,10 @@ void BSTEventSinkTESCellFullyLoadedEventPtrArray::MoveItems(uint32_t destIndex, 
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESCellFullyLoadedEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_19
+}   // namespace ns_BSTArray_MoveItems_TESCellFullyLoadedEvent
 
 // @f4 0x140455d80
-namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_20 {
+namespace ns_BSTArray_MoveItems_TESCellReadyToApplyDecalsEvent {
 struct BSTEventSinkTESCellReadyToApplyDecalsEvent;  // BSTEventSink<TESCellReadyToApplyDecalsEvent>
 
 // BSTArray<BSTEventSink<TESCellReadyToApplyDecalsEvent>*, BSTArrayHeapAllocator>
@@ -2396,7 +2396,7 @@ void BSTEventSinkTESCellReadyToApplyDecalsEventPtrArray::MoveItems(uint32_t dest
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESCellReadyToApplyDecalsEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_20
+}   // namespace ns_BSTArray_MoveItems_TESCellReadyToApplyDecalsEvent
 
 // @f4 0x140455db0
 namespace ns_BSTArray_BSTEventSink_TESCombatEvent_BSTArrayHeapAllocator_MoveItems {
@@ -2415,7 +2415,7 @@ void BSTEventSinkTESCombatEventPtrArray::MoveItems(uint32_t destIndex, uint32_t 
 }   // namespace ns_BSTArray_BSTEventSink_TESCombatEvent_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x140455de0
-namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_21 {
+namespace ns_BSTArray_MoveItems_TESCommandModeCompleteCommandEvent {
 struct BSTEventSinkTESCommandModeCompleteCommandEvent;  // BSTEventSink<TESCommandModeCompleteCommandEvent>
 
 // BSTArray<BSTEventSink<TESCommandModeCompleteCommandEvent>*, BSTArrayHeapAllocator>
@@ -2428,10 +2428,10 @@ void BSTEventSinkTESCommandModeCompleteCommandEventPtrArray::MoveItems(uint32_t 
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESCommandModeCompleteCommandEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_21
+}   // namespace ns_BSTArray_MoveItems_TESCommandModeCompleteCommandEvent
 
 // @f4 0x140455e10
-namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_22 {
+namespace ns_BSTArray_MoveItems_TESCommandModeEnterEvent {
 struct BSTEventSinkTESCommandModeEnterEvent;  // BSTEventSink<TESCommandModeEnterEvent>
 
 // BSTArray<BSTEventSink<TESCommandModeEnterEvent>*, BSTArrayHeapAllocator>
@@ -2444,10 +2444,10 @@ void BSTEventSinkTESCommandModeEnterEventPtrArray::MoveItems(uint32_t destIndex,
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESCommandModeEnterEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_22
+}   // namespace ns_BSTArray_MoveItems_TESCommandModeEnterEvent
 
 // @f4 0x140455e40
-namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_23 {
+namespace ns_BSTArray_MoveItems_TESCommandModeExitEvent {
 struct BSTEventSinkTESCommandModeExitEvent;  // BSTEventSink<TESCommandModeExitEvent>
 
 // BSTArray<BSTEventSink<TESCommandModeExitEvent>*, BSTArrayHeapAllocator>
@@ -2460,10 +2460,10 @@ void BSTEventSinkTESCommandModeExitEventPtrArray::MoveItems(uint32_t destIndex, 
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESCommandModeExitEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_23
+}   // namespace ns_BSTArray_MoveItems_TESCommandModeExitEvent
 
 // @f4 0x140455e70
-namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_24 {
+namespace ns_BSTArray_MoveItems_TESCommandModeGiveCommandEvent {
 struct BSTEventSinkTESCommandModeGiveCommandEvent;  // BSTEventSink<TESCommandModeGiveCommandEvent>
 
 // BSTArray<BSTEventSink<TESCommandModeGiveCommandEvent>*, BSTArrayHeapAllocator>
@@ -2476,10 +2476,10 @@ void BSTEventSinkTESCommandModeGiveCommandEventPtrArray::MoveItems(uint32_t dest
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESCommandModeGiveCommandEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_24
+}   // namespace ns_BSTArray_MoveItems_TESCommandModeGiveCommandEvent
 
 // @f4 0x140455ea0
-namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_25 {
+namespace ns_BSTArray_MoveItems_TESConsciousnessEvent {
 struct BSTEventSinkTESConsciousnessEvent;  // BSTEventSink<TESConsciousnessEvent>
 
 // BSTArray<BSTEventSink<TESConsciousnessEvent>*, BSTArrayHeapAllocator>
@@ -2492,10 +2492,10 @@ void BSTEventSinkTESConsciousnessEventPtrArray::MoveItems(uint32_t destIndex, ui
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESConsciousnessEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_25
+}   // namespace ns_BSTArray_MoveItems_TESConsciousnessEvent
 
 // @f4 0x140455ed0
-namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_26 {
+namespace ns_BSTArray_MoveItems_TESContainerChangedEvent {
 struct BSTEventSinkTESContainerChangedEvent;  // BSTEventSink<TESContainerChangedEvent>
 
 // BSTArray<BSTEventSink<TESContainerChangedEvent>*, BSTArrayHeapAllocator>
@@ -2508,7 +2508,7 @@ void BSTEventSinkTESContainerChangedEventPtrArray::MoveItems(uint32_t destIndex,
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESContainerChangedEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_26
+}   // namespace ns_BSTArray_MoveItems_TESContainerChangedEvent
 
 // @f4 0x140455f00
 namespace ns_BSTArray_BSTEventSink_TESDeathEvent_BSTArrayHeapAllocator_MoveItems {
@@ -2527,7 +2527,7 @@ void BSTEventSinkTESDeathEventPtrArray::MoveItems(uint32_t destIndex, uint32_t s
 }   // namespace ns_BSTArray_BSTEventSink_TESDeathEvent_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x140455f30
-namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_27 {
+namespace ns_BSTArray_MoveItems_TESDeferredKillEvent {
 struct BSTEventSinkTESDeferredKillEvent;  // BSTEventSink<TESDeferredKillEvent>
 
 // BSTArray<BSTEventSink<TESDeferredKillEvent>*, BSTArrayHeapAllocator>
@@ -2540,10 +2540,10 @@ void BSTEventSinkTESDeferredKillEventPtrArray::MoveItems(uint32_t destIndex, uin
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESDeferredKillEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_27
+}   // namespace ns_BSTArray_MoveItems_TESDeferredKillEvent
 
 // @f4 0x140455f60
-namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_28 {
+namespace ns_BSTArray_MoveItems_TESDestructionStageChangedEvent {
 struct BSTEventSinkTESDestructionStageChangedEvent;  // BSTEventSink<TESDestructionStageChangedEvent>
 
 // BSTArray<BSTEventSink<TESDestructionStageChangedEvent>*, BSTArrayHeapAllocator>
@@ -2556,10 +2556,10 @@ void BSTEventSinkTESDestructionStageChangedEventPtrArray::MoveItems(uint32_t des
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESDestructionStageChangedEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_28
+}   // namespace ns_BSTArray_MoveItems_TESDestructionStageChangedEvent
 
 // @f4 0x140455f90
-namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_29 {
+namespace ns_BSTArray_MoveItems_TESEnterBleedoutEvent {
 struct BSTEventSinkTESEnterBleedoutEvent;  // BSTEventSink<TESEnterBleedoutEvent>
 
 // BSTArray<BSTEventSink<TESEnterBleedoutEvent>*, BSTArrayHeapAllocator>
@@ -2572,10 +2572,10 @@ void BSTEventSinkTESEnterBleedoutEventPtrArray::MoveItems(uint32_t destIndex, ui
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESEnterBleedoutEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_29
+}   // namespace ns_BSTArray_MoveItems_TESEnterBleedoutEvent
 
 // @f4 0x140455fc0
-namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_30 {
+namespace ns_BSTArray_MoveItems_TESEnterSneakingEvent {
 struct BSTEventSinkTESEnterSneakingEvent;  // BSTEventSink<TESEnterSneakingEvent>
 
 // BSTArray<BSTEventSink<TESEnterSneakingEvent>*, BSTArrayHeapAllocator>
@@ -2588,7 +2588,7 @@ void BSTEventSinkTESEnterSneakingEventPtrArray::MoveItems(uint32_t destIndex, ui
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESEnterSneakingEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_30
+}   // namespace ns_BSTArray_MoveItems_TESEnterSneakingEvent
 
 // @f4 0x140455ff0
 namespace ns_BSTArray_BSTEventSink_TESEquipEvent_BSTArrayHeapAllocator_MoveItems {
@@ -2607,7 +2607,7 @@ void BSTEventSinkTESEquipEventPtrArray::MoveItems(uint32_t destIndex, uint32_t s
 }   // namespace ns_BSTArray_BSTEventSink_TESEquipEvent_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x140456020
-namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_31 {
+namespace ns_BSTArray_MoveItems_TESEscortWaitStartEvent {
 struct BSTEventSinkTESEscortWaitStartEvent;  // BSTEventSink<TESEscortWaitStartEvent>
 
 // BSTArray<BSTEventSink<TESEscortWaitStartEvent>*, BSTArrayHeapAllocator>
@@ -2620,10 +2620,10 @@ void BSTEventSinkTESEscortWaitStartEventPtrArray::MoveItems(uint32_t destIndex, 
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESEscortWaitStartEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_31
+}   // namespace ns_BSTArray_MoveItems_TESEscortWaitStartEvent
 
 // @f4 0x140456050
-namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_32 {
+namespace ns_BSTArray_MoveItems_TESEscortWaitStopEvent {
 struct BSTEventSinkTESEscortWaitStopEvent;  // BSTEventSink<TESEscortWaitStopEvent>
 
 // BSTArray<BSTEventSink<TESEscortWaitStopEvent>*, BSTArrayHeapAllocator>
@@ -2636,10 +2636,10 @@ void BSTEventSinkTESEscortWaitStopEventPtrArray::MoveItems(uint32_t destIndex, u
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESEscortWaitStopEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_32
+}   // namespace ns_BSTArray_MoveItems_TESEscortWaitStopEvent
 
 // @f4 0x140456080
-namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_33 {
+namespace ns_BSTArray_MoveItems_TESExitFurnitureEvent {
 struct BSTEventSinkTESExitFurnitureEvent;  // BSTEventSink<TESExitFurnitureEvent>
 
 // BSTArray<BSTEventSink<TESExitFurnitureEvent>*, BSTArrayHeapAllocator>
@@ -2652,7 +2652,7 @@ void BSTEventSinkTESExitFurnitureEventPtrArray::MoveItems(uint32_t destIndex, ui
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESExitFurnitureEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_33
+}   // namespace ns_BSTArray_MoveItems_TESExitFurnitureEvent
 
 // @f4 0x1404560b0
 namespace ns_BSTArray_BSTEventSink_TESFormDeleteEvent_BSTArrayHeapAllocator_MoveItems {
@@ -2671,7 +2671,7 @@ void BSTEventSinkTESFormDeleteEventPtrArray::MoveItems(uint32_t destIndex, uint3
 }   // namespace ns_BSTArray_BSTEventSink_TESFormDeleteEvent_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x1404560e0
-namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_34 {
+namespace ns_BSTArray_MoveItems_TESFormIDRemapEvent {
 struct BSTEventSinkTESFormIDRemapEvent;  // BSTEventSink<TESFormIDRemapEvent>
 
 // BSTArray<BSTEventSink<TESFormIDRemapEvent>*, BSTArrayHeapAllocator>
@@ -2684,7 +2684,7 @@ void BSTEventSinkTESFormIDRemapEventPtrArray::MoveItems(uint32_t destIndex, uint
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESFormIDRemapEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_34
+}   // namespace ns_BSTArray_MoveItems_TESFormIDRemapEvent
 
 // @f4 0x140456110
 namespace ns_BSTArray_BSTEventSink_TESFurnitureEvent_BSTArrayHeapAllocator_MoveItems {
@@ -2703,7 +2703,7 @@ void BSTEventSinkTESFurnitureEventPtrArray::MoveItems(uint32_t destIndex, uint32
 }   // namespace ns_BSTArray_BSTEventSink_TESFurnitureEvent_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x140456140
-namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_35 {
+namespace ns_BSTArray_MoveItems_TESGrabReleaseEvent {
 struct BSTEventSinkTESGrabReleaseEvent;  // BSTEventSink<TESGrabReleaseEvent>
 
 // BSTArray<BSTEventSink<TESGrabReleaseEvent>*, BSTArrayHeapAllocator>
@@ -2716,7 +2716,7 @@ void BSTEventSinkTESGrabReleaseEventPtrArray::MoveItems(uint32_t destIndex, uint
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESGrabReleaseEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_35
+}   // namespace ns_BSTArray_MoveItems_TESGrabReleaseEvent
 
 // @f4 0x140456170
 namespace ns_BSTArray_BSTEventSink_TESInitScriptEvent_BSTArrayHeapAllocator_MoveItems {
@@ -2735,7 +2735,7 @@ void BSTEventSinkTESInitScriptEventPtrArray::MoveItems(uint32_t destIndex, uint3
 }   // namespace ns_BSTArray_BSTEventSink_TESInitScriptEvent_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x1404561a0
-namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_36 {
+namespace ns_BSTArray_MoveItems_TESLimbCrippleEvent {
 struct BSTEventSinkTESLimbCrippleEvent;  // BSTEventSink<TESLimbCrippleEvent>
 
 // BSTArray<BSTEventSink<TESLimbCrippleEvent>*, BSTArrayHeapAllocator>
@@ -2748,7 +2748,7 @@ void BSTEventSinkTESLimbCrippleEventPtrArray::MoveItems(uint32_t destIndex, uint
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESLimbCrippleEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_36
+}   // namespace ns_BSTArray_MoveItems_TESLimbCrippleEvent
 
 // @f4 0x1404561d0
 namespace ns_BSTArray_BSTEventSink_TESLoadGameEvent_BSTArrayHeapAllocator_MoveItems {
@@ -2767,7 +2767,7 @@ void BSTEventSinkTESLoadGameEventPtrArray::MoveItems(uint32_t destIndex, uint32_
 }   // namespace ns_BSTArray_BSTEventSink_TESLoadGameEvent_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x140456200
-namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_37 {
+namespace ns_BSTArray_MoveItems_TESLocationClearedEvent {
 struct BSTEventSinkTESLocationClearedEvent;  // BSTEventSink<TESLocationClearedEvent>
 
 // BSTArray<BSTEventSink<TESLocationClearedEvent>*, BSTArrayHeapAllocator>
@@ -2780,10 +2780,10 @@ void BSTEventSinkTESLocationClearedEventPtrArray::MoveItems(uint32_t destIndex, 
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESLocationClearedEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_37
+}   // namespace ns_BSTArray_MoveItems_TESLocationClearedEvent
 
 // @f4 0x140456230
-namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_38 {
+namespace ns_BSTArray_MoveItems_TESLockChangedEvent {
 struct BSTEventSinkTESLockChangedEvent;  // BSTEventSink<TESLockChangedEvent>
 
 // BSTArray<BSTEventSink<TESLockChangedEvent>*, BSTArrayHeapAllocator>
@@ -2796,10 +2796,10 @@ void BSTEventSinkTESLockChangedEventPtrArray::MoveItems(uint32_t destIndex, uint
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESLockChangedEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_38
+}   // namespace ns_BSTArray_MoveItems_TESLockChangedEvent
 
 // @f4 0x140456260
-namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_39 {
+namespace ns_BSTArray_MoveItems_TESMagicEffectApplyEvent {
 struct BSTEventSinkTESMagicEffectApplyEvent;  // BSTEventSink<TESMagicEffectApplyEvent>
 
 // BSTArray<BSTEventSink<TESMagicEffectApplyEvent>*, BSTArrayHeapAllocator>
@@ -2812,10 +2812,10 @@ void BSTEventSinkTESMagicEffectApplyEventPtrArray::MoveItems(uint32_t destIndex,
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESMagicEffectApplyEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_39
+}   // namespace ns_BSTArray_MoveItems_TESMagicEffectApplyEvent
 
 // @f4 0x140456290
-namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_40 {
+namespace ns_BSTArray_MoveItems_TESMagicWardHitEvent {
 struct BSTEventSinkTESMagicWardHitEvent;  // BSTEventSink<TESMagicWardHitEvent>
 
 // BSTArray<BSTEventSink<TESMagicWardHitEvent>*, BSTArrayHeapAllocator>
@@ -2828,10 +2828,10 @@ void BSTEventSinkTESMagicWardHitEventPtrArray::MoveItems(uint32_t destIndex, uin
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESMagicWardHitEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_40
+}   // namespace ns_BSTArray_MoveItems_TESMagicWardHitEvent
 
 // @f4 0x1404562c0
-namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_41 {
+namespace ns_BSTArray_MoveItems_TESObjectLoadedEvent {
 struct BSTEventSinkTESObjectLoadedEvent;  // BSTEventSink<TESObjectLoadedEvent>
 
 // BSTArray<BSTEventSink<TESObjectLoadedEvent>*, BSTArrayHeapAllocator>
@@ -2844,10 +2844,10 @@ void BSTEventSinkTESObjectLoadedEventPtrArray::MoveItems(uint32_t destIndex, uin
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESObjectLoadedEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_41
+}   // namespace ns_BSTArray_MoveItems_TESObjectLoadedEvent
 
 // @f4 0x1404562f0
-namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_42 {
+namespace ns_BSTArray_MoveItems_TESObjectREFRTranslationEvent {
 struct BSTEventSinkTESObjectREFRTranslationEvent;  // BSTEventSink<TESObjectREFRTranslationEvent>
 
 // BSTArray<BSTEventSink<TESObjectREFRTranslationEvent>*, BSTArrayHeapAllocator>
@@ -2860,10 +2860,10 @@ void BSTEventSinkTESObjectREFRTranslationEventPtrArray::MoveItems(uint32_t destI
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESObjectREFRTranslationEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_42
+}   // namespace ns_BSTArray_MoveItems_TESObjectREFRTranslationEvent
 
 // @f4 0x140456320
-namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_43 {
+namespace ns_BSTArray_MoveItems_TESOnPCDialogueTargetEvent {
 struct BSTEventSinkTESOnPCDialogueTargetEvent;  // BSTEventSink<TESOnPCDialogueTargetEvent>
 
 // BSTArray<BSTEventSink<TESOnPCDialogueTargetEvent>*, BSTArrayHeapAllocator>
@@ -2876,7 +2876,7 @@ void BSTEventSinkTESOnPCDialogueTargetEventPtrArray::MoveItems(uint32_t destInde
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESOnPCDialogueTargetEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_43
+}   // namespace ns_BSTArray_MoveItems_TESOnPCDialogueTargetEvent
 
 // @f4 0x140456350
 namespace ns_BSTArray_BSTEventSink_TESOpenCloseEvent_BSTArrayHeapAllocator_MoveItems {
@@ -2911,7 +2911,7 @@ void BSTEventSinkTESPackageEventPtrArray::MoveItems(uint32_t destIndex, uint32_t
 }   // namespace ns_BSTArray_BSTEventSink_TESPackageEvent_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x1404563b0
-namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_44 {
+namespace ns_BSTArray_MoveItems_TESPerkEntryRunEvent {
 struct BSTEventSinkTESPerkEntryRunEvent;  // BSTEventSink<TESPerkEntryRunEvent>
 
 // BSTArray<BSTEventSink<TESPerkEntryRunEvent>*, BSTArrayHeapAllocator>
@@ -2924,10 +2924,10 @@ void BSTEventSinkTESPerkEntryRunEventPtrArray::MoveItems(uint32_t destIndex, uin
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESPerkEntryRunEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_44
+}   // namespace ns_BSTArray_MoveItems_TESPerkEntryRunEvent
 
 // @f4 0x1404563e0
-namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_45 {
+namespace ns_BSTArray_MoveItems_TESPickNewIdleEvent {
 struct BSTEventSinkTESPickNewIdleEvent;  // BSTEventSink<TESPickNewIdleEvent>
 
 // BSTArray<BSTEventSink<TESPickNewIdleEvent>*, BSTArrayHeapAllocator>
@@ -2940,10 +2940,10 @@ void BSTEventSinkTESPickNewIdleEventPtrArray::MoveItems(uint32_t destIndex, uint
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESPickNewIdleEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_45
+}   // namespace ns_BSTArray_MoveItems_TESPickNewIdleEvent
 
 // @f4 0x140456410
-namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_46 {
+namespace ns_BSTArray_MoveItems_TESPickpocketFailedEvent {
 struct BSTEventSinkTESPickpocketFailedEvent;  // BSTEventSink<TESPickpocketFailedEvent>
 
 // BSTArray<BSTEventSink<TESPickpocketFailedEvent>*, BSTArrayHeapAllocator>
@@ -2956,7 +2956,7 @@ void BSTEventSinkTESPickpocketFailedEventPtrArray::MoveItems(uint32_t destIndex,
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESPickpocketFailedEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_46
+}   // namespace ns_BSTArray_MoveItems_TESPickpocketFailedEvent
 
 // @f4 0x140456440
 namespace ns_BSTArray_BSTEventSink_TESQuestInitEvent_BSTArrayHeapAllocator_MoveItems {
@@ -2991,7 +2991,7 @@ void BSTEventSinkTESQuestStageEventPtrArray::MoveItems(uint32_t destIndex, uint3
 }   // namespace ns_BSTArray_BSTEventSink_TESQuestStageEvent_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x1404564a0
-namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_47 {
+namespace ns_BSTArray_MoveItems_TESQuestStageItemDoneEvent {
 struct BSTEventSinkTESQuestStageItemDoneEvent;  // BSTEventSink<TESQuestStageItemDoneEvent>
 
 // BSTArray<BSTEventSink<TESQuestStageItemDoneEvent>*, BSTArrayHeapAllocator>
@@ -3004,10 +3004,10 @@ void BSTEventSinkTESQuestStageItemDoneEventPtrArray::MoveItems(uint32_t destInde
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESQuestStageItemDoneEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_47
+}   // namespace ns_BSTArray_MoveItems_TESQuestStageItemDoneEvent
 
 // @f4 0x1404564d0
-namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_48 {
+namespace ns_BSTArray_MoveItems_TESQuestStartStopEvent {
 struct BSTEventSinkTESQuestStartStopEvent;  // BSTEventSink<TESQuestStartStopEvent>
 
 // BSTArray<BSTEventSink<TESQuestStartStopEvent>*, BSTArrayHeapAllocator>
@@ -3020,7 +3020,7 @@ void BSTEventSinkTESQuestStartStopEventPtrArray::MoveItems(uint32_t destIndex, u
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESQuestStartStopEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_48
+}   // namespace ns_BSTArray_MoveItems_TESQuestStartStopEvent
 
 // @f4 0x140456500
 namespace ns_BSTArray_BSTEventSink_TESResetEvent_BSTArrayHeapAllocator_MoveItems {
@@ -3039,7 +3039,7 @@ void BSTEventSinkTESResetEventPtrArray::MoveItems(uint32_t destIndex, uint32_t s
 }   // namespace ns_BSTArray_BSTEventSink_TESResetEvent_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x140456530
-namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_49 {
+namespace ns_BSTArray_MoveItems_TESResolveNPCTemplatesEvent {
 struct BSTEventSinkTESResolveNPCTemplatesEvent;  // BSTEventSink<TESResolveNPCTemplatesEvent>
 
 // BSTArray<BSTEventSink<TESResolveNPCTemplatesEvent>*, BSTArrayHeapAllocator>
@@ -3052,10 +3052,10 @@ void BSTEventSinkTESResolveNPCTemplatesEventPtrArray::MoveItems(uint32_t destInd
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESResolveNPCTemplatesEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_49
+}   // namespace ns_BSTArray_MoveItems_TESResolveNPCTemplatesEvent
 
 // @f4 0x140456560
-namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_50 {
+namespace ns_BSTArray_MoveItems_TESSceneActionEvent {
 struct BSTEventSinkTESSceneActionEvent;  // BSTEventSink<TESSceneActionEvent>
 
 // BSTArray<BSTEventSink<TESSceneActionEvent>*, BSTArrayHeapAllocator>
@@ -3068,7 +3068,7 @@ void BSTEventSinkTESSceneActionEventPtrArray::MoveItems(uint32_t destIndex, uint
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESSceneActionEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_50
+}   // namespace ns_BSTArray_MoveItems_TESSceneActionEvent
 
 // @f4 0x140456590
 namespace ns_BSTArray_BSTEventSink_TESSceneEvent_BSTArrayHeapAllocator_MoveItems {
@@ -3167,7 +3167,7 @@ void BSTEventSinkTESSpellCastEventPtrArray::MoveItems(uint32_t destIndex, uint32
 }   // namespace ns_BSTArray_BSTEventSink_TESSpellCastEvent_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x1404566b0
-namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_51 {
+namespace ns_BSTArray_MoveItems_TESSwitchRaceCompleteEvent {
 struct BSTEventSinkTESSwitchRaceCompleteEvent;  // BSTEventSink<TESSwitchRaceCompleteEvent>
 
 // BSTArray<BSTEventSink<TESSwitchRaceCompleteEvent>*, BSTArrayHeapAllocator>
@@ -3180,7 +3180,7 @@ void BSTEventSinkTESSwitchRaceCompleteEventPtrArray::MoveItems(uint32_t destInde
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESSwitchRaceCompleteEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_51
+}   // namespace ns_BSTArray_MoveItems_TESSwitchRaceCompleteEvent
 
 // @f4 0x1404566e0
 namespace ns_BSTArray_BSTEventSink_TESTopicInfoEvent_BSTArrayHeapAllocator_MoveItems {
@@ -3199,7 +3199,7 @@ void BSTEventSinkTESTopicInfoEventPtrArray::MoveItems(uint32_t destIndex, uint32
 }   // namespace ns_BSTArray_BSTEventSink_TESTopicInfoEvent_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x140456710
-namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_52 {
+namespace ns_BSTArray_MoveItems_TESTrackedStatsEvent {
 struct BSTEventSinkTESTrackedStatsEvent;  // BSTEventSink<TESTrackedStatsEvent>
 
 // BSTArray<BSTEventSink<TESTrackedStatsEvent>*, BSTArrayHeapAllocator>
@@ -3212,7 +3212,7 @@ void BSTEventSinkTESTrackedStatsEventPtrArray::MoveItems(uint32_t destIndex, uin
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESTrackedStatsEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_52
+}   // namespace ns_BSTArray_MoveItems_TESTrackedStatsEvent
 
 // @f4 0x140456740
 namespace ns_BSTArray_BSTEventSink_TESTrapHitEvent_BSTArrayHeapAllocator_MoveItems {
@@ -3231,7 +3231,7 @@ void BSTEventSinkTESTrapHitEventPtrArray::MoveItems(uint32_t destIndex, uint32_t
 }   // namespace ns_BSTArray_BSTEventSink_TESTrapHitEvent_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x140456770
-namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_53 {
+namespace ns_BSTArray_MoveItems_TESTriggerEnterEvent {
 struct BSTEventSinkTESTriggerEnterEvent;  // BSTEventSink<TESTriggerEnterEvent>
 
 // BSTArray<BSTEventSink<TESTriggerEnterEvent>*, BSTArrayHeapAllocator>
@@ -3244,7 +3244,7 @@ void BSTEventSinkTESTriggerEnterEventPtrArray::MoveItems(uint32_t destIndex, uin
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESTriggerEnterEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_53
+}   // namespace ns_BSTArray_MoveItems_TESTriggerEnterEvent
 
 // @f4 0x1404567a0
 namespace ns_BSTArray_BSTEventSink_TESTriggerEvent_BSTArrayHeapAllocator_MoveItems {
@@ -3263,7 +3263,7 @@ void BSTEventSinkTESTriggerEventPtrArray::MoveItems(uint32_t destIndex, uint32_t
 }   // namespace ns_BSTArray_BSTEventSink_TESTriggerEvent_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x1404567d0
-namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_54 {
+namespace ns_BSTArray_MoveItems_TESTriggerLeaveEvent {
 struct BSTEventSinkTESTriggerLeaveEvent;  // BSTEventSink<TESTriggerLeaveEvent>
 
 // BSTArray<BSTEventSink<TESTriggerLeaveEvent>*, BSTArrayHeapAllocator>
@@ -3276,10 +3276,10 @@ void BSTEventSinkTESTriggerLeaveEventPtrArray::MoveItems(uint32_t destIndex, uin
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESTriggerLeaveEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_54
+}   // namespace ns_BSTArray_MoveItems_TESTriggerLeaveEvent
 
 // @f4 0x140456800
-namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_55 {
+namespace ns_BSTArray_MoveItems_TESUniqueIDChangeEvent {
 struct BSTEventSinkTESUniqueIDChangeEvent;  // BSTEventSink<TESUniqueIDChangeEvent>
 
 // BSTArray<BSTEventSink<TESUniqueIDChangeEvent>*, BSTArrayHeapAllocator>
@@ -3292,7 +3292,7 @@ void BSTEventSinkTESUniqueIDChangeEventPtrArray::MoveItems(uint32_t destIndex, u
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTESUniqueIDChangeEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_55
+}   // namespace ns_BSTArray_MoveItems_TESUniqueIDChangeEvent
 
 // @f4 0x140456830
 namespace ns_BSTArray_BSTEventSink_TESWaitStartEvent_BSTArrayHeapAllocator_MoveItems {
@@ -3327,7 +3327,7 @@ void BSTEventSinkTESWaitStopEventPtrArray::MoveItems(uint32_t destIndex, uint32_
 }   // namespace ns_BSTArray_BSTEventSink_TESWaitStopEvent_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x140456890
-namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_56 {
+namespace ns_BSTArray_MoveItems_TerminalMenuItemRunEvent {
 struct BSTEventSinkTerminalMenuItemRunEvent;  // BSTEventSink<TerminalMenuItemRunEvent>
 
 // BSTArray<BSTEventSink<TerminalMenuItemRunEvent>*, BSTArrayHeapAllocator>
@@ -3340,10 +3340,10 @@ void BSTEventSinkTerminalMenuItemRunEventPtrArray::MoveItems(uint32_t destIndex,
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkTerminalMenuItemRunEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_56
+}   // namespace ns_BSTArray_MoveItems_TerminalMenuItemRunEvent
 
 // @f4 0x1404568c0
-namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_57 {
+namespace ns_BSTArray_MoveItems_WorkshopNPCTransferEvent {
 struct BSTEventSinkWorkshopNPCTransferEvent;  // BSTEventSink<WorkshopNPCTransferEvent>
 
 // BSTArray<BSTEventSink<WorkshopNPCTransferEvent>*, BSTArrayHeapAllocator>
@@ -3356,7 +3356,7 @@ void BSTEventSinkWorkshopNPCTransferEventPtrArray::MoveItems(uint32_t destIndex,
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkWorkshopNPCTransferEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_TESObjectREFR_Events_57
+}   // namespace ns_BSTArray_MoveItems_WorkshopNPCTransferEvent
 
 // @f4 0x1404568f0
 namespace ns_BSTArray_BSTEventSink_TESHitEvent_BSTArrayHeapAllocator_MoveItems {
@@ -16804,7 +16804,7 @@ BSStorageDefs::ErrorCode BSStorage::PrepareStreamBuffer(unsigned __int64 aSize)
 }   // namespace ns_BSStorage_PrepareStreamBuffer
 
 // @f4 0x140466660
-namespace ns_BSStorage_ReadString_BSFixedString_bool {
+namespace ns_BSStorage_ReadString_BSFixedString {
 struct StringEntry;
 struct BinaryReader;
 
@@ -16818,26 +16818,26 @@ struct WideFixedString
     StringEntry* entry;
 };
 
-void BSFixedStringCS_ctor_void(WideFixedString* string);
-uint32_t BSStorage_ReadString_BSFixedStringCS_bool(BinaryReader* reader, WideFixedString* string, bool wideLength);
+void BSFixedStringCS_ctor(WideFixedString* string);
+uint32_t BSStorage_ReadString_BSFixedStringCS(BinaryReader* reader, WideFixedString* string, bool wideLength);
 FixedString* BSFixedString_ctor_BSFixedStringCS(FixedString* string, const WideFixedString* source);
-void BSFixedString_operator_assign_BSFixedString_2(FixedString* destination, FixedString* source);
+void BSFixedString_operator_assign_2(FixedString* destination, FixedString* source);
 void BSFixedString_dtor(FixedString* string);
 void BSFixedStringCS_dtor(WideFixedString* string);
 
-uint32_t BSStorage_ReadString_BSFixedString_bool(BinaryReader* reader, FixedString* destination, bool wideLength)
+uint32_t BSStorage_ReadString_BSFixedString(BinaryReader* reader, FixedString* destination, bool wideLength)
 {
     WideFixedString wideString;
-    BSFixedStringCS_ctor_void(&wideString);
-    const uint32_t result = BSStorage_ReadString_BSFixedStringCS_bool(reader, &wideString, wideLength);
+    BSFixedStringCS_ctor(&wideString);
+    const uint32_t result = BSStorage_ReadString_BSFixedStringCS(reader, &wideString, wideLength);
 
     FixedString converted;
-    BSFixedString_operator_assign_BSFixedString_2(destination, BSFixedString_ctor_BSFixedStringCS(&converted, &wideString));
+    BSFixedString_operator_assign_2(destination, BSFixedString_ctor_BSFixedStringCS(&converted, &wideString));
     BSFixedString_dtor(&converted);
     BSFixedStringCS_dtor(&wideString);
     return result;
 }
-}   // namespace ns_BSStorage_ReadString_BSFixedString_bool
+}   // namespace ns_BSStorage_ReadString_BSFixedString
 
 // @f4 0x1404667b0
 namespace ns_BSTEventSource_BGSEventProcessedEvent_RegisterSink {
@@ -23511,289 +23511,289 @@ void BSTEventSource_TESHitEvent_RegisterSink(RegistrationLists* lists, void* ite
 }   // namespace ns_BSTEventSource_TESHitEvent_RegisterSink
 
 // @f4 0x14046f590
-namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events {
+namespace ns_BSTArray_RemoveFast_BGSEventProcessedEvent {
 struct BSTEventSinkBGSEventProcessedEvent;  // BSTEventSink<BGSEventProcessedEvent>
 
 // BSTArray<BSTEventSink<BGSEventProcessedEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkBGSEventProcessedEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESObjectREFR_Events(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+    void BSTArray_RemoveFast_BGSEventProcessedEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkBGSEventProcessedEventPtrArray::BSTArray_RemoveFast_TESObjectREFR_Events(uint32_t index, uint32_t count)
+void BSTEventSinkBGSEventProcessedEventPtrArray::BSTArray_RemoveFast_BGSEventProcessedEvent(uint32_t index, uint32_t count)
 {
     uint32_t remaining = size - index - count;
     uint32_t moveCount = remaining < count ? remaining : count;
     MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkBGSEventProcessedEvent*));
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events
+}   // namespace ns_BSTArray_RemoveFast_BGSEventProcessedEvent
 
 // @f4 0x14046f5f0
-namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_2 {
+namespace ns_BSTArray_RemoveFast_BGSLocationLoadedEvent {
 struct BSTEventSinkBGSLocationLoadedEvent;  // BSTEventSink<BGSLocationLoadedEvent>
 
 // BSTArray<BSTEventSink<BGSLocationLoadedEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkBGSLocationLoadedEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESObjectREFR_Events_2(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+    void BSTArray_RemoveFast_BGSLocationLoadedEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkBGSLocationLoadedEventPtrArray::BSTArray_RemoveFast_TESObjectREFR_Events_2(uint32_t index, uint32_t count)
+void BSTEventSinkBGSLocationLoadedEventPtrArray::BSTArray_RemoveFast_BGSLocationLoadedEvent(uint32_t index, uint32_t count)
 {
     uint32_t remaining = size - index - count;
     uint32_t moveCount = remaining < count ? remaining : count;
     MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkBGSLocationLoadedEvent*));
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_2
+}   // namespace ns_BSTArray_RemoveFast_BGSLocationLoadedEvent
 
 // @f4 0x14046f650
-namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_3 {
+namespace ns_BSTArray_RemoveFast_BGSOnPlayerCompanionDismiss {
 struct BSTEventSinkBGSOnPlayerCompanionDismiss;  // BSTEventSink<BGSOnPlayerCompanionDismiss>
 
 // BSTArray<BSTEventSink<BGSOnPlayerCompanionDismiss>*, BSTArrayHeapAllocator>
 struct BSTEventSinkBGSOnPlayerCompanionDismissPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESObjectREFR_Events_3(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+    void BSTArray_RemoveFast_BGSOnPlayerCompanionDismiss(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkBGSOnPlayerCompanionDismissPtrArray::BSTArray_RemoveFast_TESObjectREFR_Events_3(uint32_t index, uint32_t count)
+void BSTEventSinkBGSOnPlayerCompanionDismissPtrArray::BSTArray_RemoveFast_BGSOnPlayerCompanionDismiss(uint32_t index, uint32_t count)
 {
     uint32_t remaining = size - index - count;
     uint32_t moveCount = remaining < count ? remaining : count;
     MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkBGSOnPlayerCompanionDismiss*));
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_3
+}   // namespace ns_BSTArray_RemoveFast_BGSOnPlayerCompanionDismiss
 
 // @f4 0x14046f6b0
-namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_4 {
+namespace ns_BSTArray_RemoveFast_BGSOnPlayerCreateRobotEvent {
 struct BSTEventSinkBGSOnPlayerCreateRobotEvent;  // BSTEventSink<BGSOnPlayerCreateRobotEvent>
 
 // BSTArray<BSTEventSink<BGSOnPlayerCreateRobotEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkBGSOnPlayerCreateRobotEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESObjectREFR_Events_4(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+    void BSTArray_RemoveFast_BGSOnPlayerCreateRobotEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkBGSOnPlayerCreateRobotEventPtrArray::BSTArray_RemoveFast_TESObjectREFR_Events_4(uint32_t index, uint32_t count)
+void BSTEventSinkBGSOnPlayerCreateRobotEventPtrArray::BSTArray_RemoveFast_BGSOnPlayerCreateRobotEvent(uint32_t index, uint32_t count)
 {
     uint32_t remaining = size - index - count;
     uint32_t moveCount = remaining < count ? remaining : count;
     MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkBGSOnPlayerCreateRobotEvent*));
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_4
+}   // namespace ns_BSTArray_RemoveFast_BGSOnPlayerCreateRobotEvent
 
 // @f4 0x14046f710
-namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_5 {
+namespace ns_BSTArray_RemoveFast_BGSOnPlayerEnterVertibirdEvent {
 struct BSTEventSinkBGSOnPlayerEnterVertibirdEvent;  // BSTEventSink<BGSOnPlayerEnterVertibirdEvent>
 
 // BSTArray<BSTEventSink<BGSOnPlayerEnterVertibirdEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkBGSOnPlayerEnterVertibirdEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESObjectREFR_Events_5(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+    void BSTArray_RemoveFast_BGSOnPlayerEnterVertibirdEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkBGSOnPlayerEnterVertibirdEventPtrArray::BSTArray_RemoveFast_TESObjectREFR_Events_5(uint32_t index, uint32_t count)
+void BSTEventSinkBGSOnPlayerEnterVertibirdEventPtrArray::BSTArray_RemoveFast_BGSOnPlayerEnterVertibirdEvent(uint32_t index, uint32_t count)
 {
     uint32_t remaining = size - index - count;
     uint32_t moveCount = remaining < count ? remaining : count;
     MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkBGSOnPlayerEnterVertibirdEvent*));
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_5
+}   // namespace ns_BSTArray_RemoveFast_BGSOnPlayerEnterVertibirdEvent
 
 // @f4 0x14046f770
-namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_6 {
+namespace ns_BSTArray_RemoveFast_BGSOnPlayerFallLongDistances {
 struct BSTEventSinkBGSOnPlayerFallLongDistances;  // BSTEventSink<BGSOnPlayerFallLongDistances>
 
 // BSTArray<BSTEventSink<BGSOnPlayerFallLongDistances>*, BSTArrayHeapAllocator>
 struct BSTEventSinkBGSOnPlayerFallLongDistancesPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESObjectREFR_Events_6(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+    void BSTArray_RemoveFast_BGSOnPlayerFallLongDistances(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkBGSOnPlayerFallLongDistancesPtrArray::BSTArray_RemoveFast_TESObjectREFR_Events_6(uint32_t index, uint32_t count)
+void BSTEventSinkBGSOnPlayerFallLongDistancesPtrArray::BSTArray_RemoveFast_BGSOnPlayerFallLongDistances(uint32_t index, uint32_t count)
 {
     uint32_t remaining = size - index - count;
     uint32_t moveCount = remaining < count ? remaining : count;
     MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkBGSOnPlayerFallLongDistances*));
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_6
+}   // namespace ns_BSTArray_RemoveFast_BGSOnPlayerFallLongDistances
 
 // @f4 0x14046f7d0
-namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_7 {
+namespace ns_BSTArray_RemoveFast_BGSOnPlayerFireWeaponEvent {
 struct BSTEventSinkBGSOnPlayerFireWeaponEvent;  // BSTEventSink<BGSOnPlayerFireWeaponEvent>
 
 // BSTArray<BSTEventSink<BGSOnPlayerFireWeaponEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkBGSOnPlayerFireWeaponEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESObjectREFR_Events_7(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+    void BSTArray_RemoveFast_BGSOnPlayerFireWeaponEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkBGSOnPlayerFireWeaponEventPtrArray::BSTArray_RemoveFast_TESObjectREFR_Events_7(uint32_t index, uint32_t count)
+void BSTEventSinkBGSOnPlayerFireWeaponEventPtrArray::BSTArray_RemoveFast_BGSOnPlayerFireWeaponEvent(uint32_t index, uint32_t count)
 {
     uint32_t remaining = size - index - count;
     uint32_t moveCount = remaining < count ? remaining : count;
     MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkBGSOnPlayerFireWeaponEvent*));
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_7
+}   // namespace ns_BSTArray_RemoveFast_BGSOnPlayerFireWeaponEvent
 
 // @f4 0x14046f830
-namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_8 {
+namespace ns_BSTArray_RemoveFast_BGSOnPlayerHealTeammateEvent {
 struct BSTEventSinkBGSOnPlayerHealTeammateEvent;  // BSTEventSink<BGSOnPlayerHealTeammateEvent>
 
 // BSTArray<BSTEventSink<BGSOnPlayerHealTeammateEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkBGSOnPlayerHealTeammateEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESObjectREFR_Events_8(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+    void BSTArray_RemoveFast_BGSOnPlayerHealTeammateEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkBGSOnPlayerHealTeammateEventPtrArray::BSTArray_RemoveFast_TESObjectREFR_Events_8(uint32_t index, uint32_t count)
+void BSTEventSinkBGSOnPlayerHealTeammateEventPtrArray::BSTArray_RemoveFast_BGSOnPlayerHealTeammateEvent(uint32_t index, uint32_t count)
 {
     uint32_t remaining = size - index - count;
     uint32_t moveCount = remaining < count ? remaining : count;
     MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkBGSOnPlayerHealTeammateEvent*));
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_8
+}   // namespace ns_BSTArray_RemoveFast_BGSOnPlayerHealTeammateEvent
 
 // @f4 0x14046f890
-namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_9 {
+namespace ns_BSTArray_RemoveFast_BGSOnPlayerModArmorWeaponEvent {
 struct BSTEventSinkBGSOnPlayerModArmorWeaponEvent;  // BSTEventSink<BGSOnPlayerModArmorWeaponEvent>
 
 // BSTArray<BSTEventSink<BGSOnPlayerModArmorWeaponEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkBGSOnPlayerModArmorWeaponEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESObjectREFR_Events_9(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+    void BSTArray_RemoveFast_BGSOnPlayerModArmorWeaponEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkBGSOnPlayerModArmorWeaponEventPtrArray::BSTArray_RemoveFast_TESObjectREFR_Events_9(uint32_t index, uint32_t count)
+void BSTEventSinkBGSOnPlayerModArmorWeaponEventPtrArray::BSTArray_RemoveFast_BGSOnPlayerModArmorWeaponEvent(uint32_t index, uint32_t count)
 {
     uint32_t remaining = size - index - count;
     uint32_t moveCount = remaining < count ? remaining : count;
     MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkBGSOnPlayerModArmorWeaponEvent*));
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_9
+}   // namespace ns_BSTArray_RemoveFast_BGSOnPlayerModArmorWeaponEvent
 
 // @f4 0x14046f8f0
-namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_10 {
+namespace ns_BSTArray_RemoveFast_BGSOnPlayerModRobotEvent {
 struct BSTEventSinkBGSOnPlayerModRobotEvent;  // BSTEventSink<BGSOnPlayerModRobotEvent>
 
 // BSTArray<BSTEventSink<BGSOnPlayerModRobotEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkBGSOnPlayerModRobotEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESObjectREFR_Events_10(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+    void BSTArray_RemoveFast_BGSOnPlayerModRobotEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkBGSOnPlayerModRobotEventPtrArray::BSTArray_RemoveFast_TESObjectREFR_Events_10(uint32_t index, uint32_t count)
+void BSTEventSinkBGSOnPlayerModRobotEventPtrArray::BSTArray_RemoveFast_BGSOnPlayerModRobotEvent(uint32_t index, uint32_t count)
 {
     uint32_t remaining = size - index - count;
     uint32_t moveCount = remaining < count ? remaining : count;
     MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkBGSOnPlayerModRobotEvent*));
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_10
+}   // namespace ns_BSTArray_RemoveFast_BGSOnPlayerModRobotEvent
 
 // @f4 0x14046f950
-namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_11 {
+namespace ns_BSTArray_RemoveFast_BGSOnPlayerSwimmingEvent {
 struct BSTEventSinkBGSOnPlayerSwimmingEvent;  // BSTEventSink<BGSOnPlayerSwimmingEvent>
 
 // BSTArray<BSTEventSink<BGSOnPlayerSwimmingEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkBGSOnPlayerSwimmingEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESObjectREFR_Events_11(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+    void BSTArray_RemoveFast_BGSOnPlayerSwimmingEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkBGSOnPlayerSwimmingEventPtrArray::BSTArray_RemoveFast_TESObjectREFR_Events_11(uint32_t index, uint32_t count)
+void BSTEventSinkBGSOnPlayerSwimmingEventPtrArray::BSTArray_RemoveFast_BGSOnPlayerSwimmingEvent(uint32_t index, uint32_t count)
 {
     uint32_t remaining = size - index - count;
     uint32_t moveCount = remaining < count ? remaining : count;
     MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkBGSOnPlayerSwimmingEvent*));
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_11
+}   // namespace ns_BSTArray_RemoveFast_BGSOnPlayerSwimmingEvent
 
 // @f4 0x14046f9b0
-namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_12 {
+namespace ns_BSTArray_RemoveFast_BGSOnPlayerUseWorkBenchEvent {
 struct BSTEventSinkBGSOnPlayerUseWorkBenchEvent;  // BSTEventSink<BGSOnPlayerUseWorkBenchEvent>
 
 // BSTArray<BSTEventSink<BGSOnPlayerUseWorkBenchEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkBGSOnPlayerUseWorkBenchEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESObjectREFR_Events_12(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+    void BSTArray_RemoveFast_BGSOnPlayerUseWorkBenchEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkBGSOnPlayerUseWorkBenchEventPtrArray::BSTArray_RemoveFast_TESObjectREFR_Events_12(uint32_t index, uint32_t count)
+void BSTEventSinkBGSOnPlayerUseWorkBenchEventPtrArray::BSTArray_RemoveFast_BGSOnPlayerUseWorkBenchEvent(uint32_t index, uint32_t count)
 {
     uint32_t remaining = size - index - count;
     uint32_t moveCount = remaining < count ? remaining : count;
     MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkBGSOnPlayerUseWorkBenchEvent*));
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_12
+}   // namespace ns_BSTArray_RemoveFast_BGSOnPlayerUseWorkBenchEvent
 
 // @f4 0x14046fa10
-namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_13 {
+namespace ns_BSTArray_RemoveFast_BGSOnSpeechChallengeAvailable {
 struct BSTEventSinkBGSOnSpeechChallengeAvailable;  // BSTEventSink<BGSOnSpeechChallengeAvailable>
 
 // BSTArray<BSTEventSink<BGSOnSpeechChallengeAvailable>*, BSTArrayHeapAllocator>
 struct BSTEventSinkBGSOnSpeechChallengeAvailablePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESObjectREFR_Events_13(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+    void BSTArray_RemoveFast_BGSOnSpeechChallengeAvailable(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkBGSOnSpeechChallengeAvailablePtrArray::BSTArray_RemoveFast_TESObjectREFR_Events_13(uint32_t index, uint32_t count)
+void BSTEventSinkBGSOnSpeechChallengeAvailablePtrArray::BSTArray_RemoveFast_BGSOnSpeechChallengeAvailable(uint32_t index, uint32_t count)
 {
     uint32_t remaining = size - index - count;
     uint32_t moveCount = remaining < count ? remaining : count;
     MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkBGSOnSpeechChallengeAvailable*));
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_13
+}   // namespace ns_BSTArray_RemoveFast_BGSOnSpeechChallengeAvailable
 
 // @f4 0x14046fa70
-namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_14 {
+namespace ns_BSTArray_RemoveFast_BGSRadiationDamageEvent {
 struct BSTEventSinkBGSRadiationDamageEvent;  // BSTEventSink<BGSRadiationDamageEvent>
 
 // BSTArray<BSTEventSink<BGSRadiationDamageEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkBGSRadiationDamageEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESObjectREFR_Events_14(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+    void BSTArray_RemoveFast_BGSRadiationDamageEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkBGSRadiationDamageEventPtrArray::BSTArray_RemoveFast_TESObjectREFR_Events_14(uint32_t index, uint32_t count)
+void BSTEventSinkBGSRadiationDamageEventPtrArray::BSTArray_RemoveFast_BGSRadiationDamageEvent(uint32_t index, uint32_t count)
 {
     uint32_t remaining = size - index - count;
     uint32_t moveCount = remaining < count ? remaining : count;
     MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkBGSRadiationDamageEvent*));
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_14
+}   // namespace ns_BSTArray_RemoveFast_BGSRadiationDamageEvent
 
 // @f4 0x14046fad0
-namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_15 {
+namespace ns_BSTArray_RemoveFast_HolotapeChatterEvent {
 struct BSTEventSinkHolotapeChatterEvent;  // BSTEventSink<HolotapeChatterEvent>
 
 // BSTArray<BSTEventSink<HolotapeChatterEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkHolotapeChatterEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESObjectREFR_Events_15(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+    void BSTArray_RemoveFast_HolotapeChatterEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkHolotapeChatterEventPtrArray::BSTArray_RemoveFast_TESObjectREFR_Events_15(uint32_t index, uint32_t count)
+void BSTEventSinkHolotapeChatterEventPtrArray::BSTArray_RemoveFast_HolotapeChatterEvent(uint32_t index, uint32_t count)
 {
     uint32_t remaining = size - index - count;
     uint32_t moveCount = remaining < count ? remaining : count;
     MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkHolotapeChatterEvent*));
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_15
+}   // namespace ns_BSTArray_RemoveFast_HolotapeChatterEvent
 
 // @f4 0x14046fb30
 namespace ns_BSTArray_BSTEventSink_HolotapePlayEvent_BSTArrayHeapAllocator_RemoveFast {
@@ -23834,42 +23834,42 @@ void BSTEventSinkTESActivateEventPtrArray::BSTArray_BSTEventSink_TESActivateEven
 }   // namespace ns_BSTArray_BSTEventSink_TESActivateEvent_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x14046fbf0
-namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_16 {
+namespace ns_BSTArray_RemoveFast_TESActiveEffectApplyRemoveEvent {
 struct BSTEventSinkTESActiveEffectApplyRemoveEvent;  // BSTEventSink<TESActiveEffectApplyRemoveEvent>
 
 // BSTArray<BSTEventSink<TESActiveEffectApplyRemoveEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESActiveEffectApplyRemoveEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESObjectREFR_Events_16(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+    void BSTArray_RemoveFast_TESActiveEffectApplyRemoveEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESActiveEffectApplyRemoveEventPtrArray::BSTArray_RemoveFast_TESObjectREFR_Events_16(uint32_t index, uint32_t count)
+void BSTEventSinkTESActiveEffectApplyRemoveEventPtrArray::BSTArray_RemoveFast_TESActiveEffectApplyRemoveEvent(uint32_t index, uint32_t count)
 {
     uint32_t remaining = size - index - count;
     uint32_t moveCount = remaining < count ? remaining : count;
     MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESActiveEffectApplyRemoveEvent*));
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_16
+}   // namespace ns_BSTArray_RemoveFast_TESActiveEffectApplyRemoveEvent
 
 // @f4 0x14046fc50
-namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_17 {
+namespace ns_BSTArray_RemoveFast_TESActorLocationChangeEvent {
 struct BSTEventSinkTESActorLocationChangeEvent;  // BSTEventSink<TESActorLocationChangeEvent>
 
 // BSTArray<BSTEventSink<TESActorLocationChangeEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESActorLocationChangeEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESObjectREFR_Events_17(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+    void BSTArray_RemoveFast_TESActorLocationChangeEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESActorLocationChangeEventPtrArray::BSTArray_RemoveFast_TESObjectREFR_Events_17(uint32_t index, uint32_t count)
+void BSTEventSinkTESActorLocationChangeEventPtrArray::BSTArray_RemoveFast_TESActorLocationChangeEvent(uint32_t index, uint32_t count)
 {
     uint32_t remaining = size - index - count;
     uint32_t moveCount = remaining < count ? remaining : count;
     MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESActorLocationChangeEvent*));
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_17
+}   // namespace ns_BSTArray_RemoveFast_TESActorLocationChangeEvent
 
 // @f4 0x14046fcb0
 namespace ns_BSTArray_BSTEventSink_TESBookReadEvent_BSTArrayHeapAllocator_RemoveFast {
@@ -23891,61 +23891,61 @@ void BSTEventSinkTESBookReadEventPtrArray::BSTArray_BSTEventSink_TESBookReadEven
 }   // namespace ns_BSTArray_BSTEventSink_TESBookReadEvent_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x14046fd10
-namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_18 {
+namespace ns_BSTArray_RemoveFast_TESCellAttachDetachEvent {
 struct BSTEventSinkTESCellAttachDetachEvent;  // BSTEventSink<TESCellAttachDetachEvent>
 
 // BSTArray<BSTEventSink<TESCellAttachDetachEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESCellAttachDetachEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESObjectREFR_Events_18(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+    void BSTArray_RemoveFast_TESCellAttachDetachEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESCellAttachDetachEventPtrArray::BSTArray_RemoveFast_TESObjectREFR_Events_18(uint32_t index, uint32_t count)
+void BSTEventSinkTESCellAttachDetachEventPtrArray::BSTArray_RemoveFast_TESCellAttachDetachEvent(uint32_t index, uint32_t count)
 {
     uint32_t remaining = size - index - count;
     uint32_t moveCount = remaining < count ? remaining : count;
     MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESCellAttachDetachEvent*));
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_18
+}   // namespace ns_BSTArray_RemoveFast_TESCellAttachDetachEvent
 
 // @f4 0x14046fd70
-namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_19 {
+namespace ns_BSTArray_RemoveFast_TESCellFullyLoadedEvent {
 struct BSTEventSinkTESCellFullyLoadedEvent;  // BSTEventSink<TESCellFullyLoadedEvent>
 
 // BSTArray<BSTEventSink<TESCellFullyLoadedEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESCellFullyLoadedEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESObjectREFR_Events_19(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+    void BSTArray_RemoveFast_TESCellFullyLoadedEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESCellFullyLoadedEventPtrArray::BSTArray_RemoveFast_TESObjectREFR_Events_19(uint32_t index, uint32_t count)
+void BSTEventSinkTESCellFullyLoadedEventPtrArray::BSTArray_RemoveFast_TESCellFullyLoadedEvent(uint32_t index, uint32_t count)
 {
     uint32_t remaining = size - index - count;
     uint32_t moveCount = remaining < count ? remaining : count;
     MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESCellFullyLoadedEvent*));
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_19
+}   // namespace ns_BSTArray_RemoveFast_TESCellFullyLoadedEvent
 
 // @f4 0x14046fdd0
-namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_20 {
+namespace ns_BSTArray_RemoveFast_TESCellReadyToApplyDecalsEvent {
 struct BSTEventSinkTESCellReadyToApplyDecalsEvent;  // BSTEventSink<TESCellReadyToApplyDecalsEvent>
 
 // BSTArray<BSTEventSink<TESCellReadyToApplyDecalsEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESCellReadyToApplyDecalsEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESObjectREFR_Events_20(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+    void BSTArray_RemoveFast_TESCellReadyToApplyDecalsEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESCellReadyToApplyDecalsEventPtrArray::BSTArray_RemoveFast_TESObjectREFR_Events_20(uint32_t index, uint32_t count)
+void BSTEventSinkTESCellReadyToApplyDecalsEventPtrArray::BSTArray_RemoveFast_TESCellReadyToApplyDecalsEvent(uint32_t index, uint32_t count)
 {
     uint32_t remaining = size - index - count;
     uint32_t moveCount = remaining < count ? remaining : count;
     MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESCellReadyToApplyDecalsEvent*));
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_20
+}   // namespace ns_BSTArray_RemoveFast_TESCellReadyToApplyDecalsEvent
 
 // @f4 0x14046fe30
 namespace ns_BSTArray_BSTEventSink_TESCombatEvent_BSTArrayHeapAllocator_RemoveFast {
@@ -23967,118 +23967,118 @@ void BSTEventSinkTESCombatEventPtrArray::BSTArray_BSTEventSink_TESCombatEvent_BS
 }   // namespace ns_BSTArray_BSTEventSink_TESCombatEvent_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x14046fe90
-namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_21 {
+namespace ns_BSTArray_RemoveFast_TESCommandModeCompleteCommandEvent {
 struct BSTEventSinkTESCommandModeCompleteCommandEvent;  // BSTEventSink<TESCommandModeCompleteCommandEvent>
 
 // BSTArray<BSTEventSink<TESCommandModeCompleteCommandEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESCommandModeCompleteCommandEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESObjectREFR_Events_21(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+    void BSTArray_RemoveFast_TESCommandModeCompleteCommandEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESCommandModeCompleteCommandEventPtrArray::BSTArray_RemoveFast_TESObjectREFR_Events_21(uint32_t index, uint32_t count)
+void BSTEventSinkTESCommandModeCompleteCommandEventPtrArray::BSTArray_RemoveFast_TESCommandModeCompleteCommandEvent(uint32_t index, uint32_t count)
 {
     uint32_t remaining = size - index - count;
     uint32_t moveCount = remaining < count ? remaining : count;
     MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESCommandModeCompleteCommandEvent*));
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_21
+}   // namespace ns_BSTArray_RemoveFast_TESCommandModeCompleteCommandEvent
 
 // @f4 0x14046fef0
-namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_22 {
+namespace ns_BSTArray_RemoveFast_TESCommandModeEnterEvent {
 struct BSTEventSinkTESCommandModeEnterEvent;  // BSTEventSink<TESCommandModeEnterEvent>
 
 // BSTArray<BSTEventSink<TESCommandModeEnterEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESCommandModeEnterEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESObjectREFR_Events_22(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+    void BSTArray_RemoveFast_TESCommandModeEnterEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESCommandModeEnterEventPtrArray::BSTArray_RemoveFast_TESObjectREFR_Events_22(uint32_t index, uint32_t count)
+void BSTEventSinkTESCommandModeEnterEventPtrArray::BSTArray_RemoveFast_TESCommandModeEnterEvent(uint32_t index, uint32_t count)
 {
     uint32_t remaining = size - index - count;
     uint32_t moveCount = remaining < count ? remaining : count;
     MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESCommandModeEnterEvent*));
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_22
+}   // namespace ns_BSTArray_RemoveFast_TESCommandModeEnterEvent
 
 // @f4 0x14046ff50
-namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_23 {
+namespace ns_BSTArray_RemoveFast_TESCommandModeExitEvent {
 struct BSTEventSinkTESCommandModeExitEvent;  // BSTEventSink<TESCommandModeExitEvent>
 
 // BSTArray<BSTEventSink<TESCommandModeExitEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESCommandModeExitEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESObjectREFR_Events_23(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+    void BSTArray_RemoveFast_TESCommandModeExitEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESCommandModeExitEventPtrArray::BSTArray_RemoveFast_TESObjectREFR_Events_23(uint32_t index, uint32_t count)
+void BSTEventSinkTESCommandModeExitEventPtrArray::BSTArray_RemoveFast_TESCommandModeExitEvent(uint32_t index, uint32_t count)
 {
     uint32_t remaining = size - index - count;
     uint32_t moveCount = remaining < count ? remaining : count;
     MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESCommandModeExitEvent*));
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_23
+}   // namespace ns_BSTArray_RemoveFast_TESCommandModeExitEvent
 
 // @f4 0x14046ffb0
-namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_24 {
+namespace ns_BSTArray_RemoveFast_TESCommandModeGiveCommandEvent {
 struct BSTEventSinkTESCommandModeGiveCommandEvent;  // BSTEventSink<TESCommandModeGiveCommandEvent>
 
 // BSTArray<BSTEventSink<TESCommandModeGiveCommandEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESCommandModeGiveCommandEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESObjectREFR_Events_24(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+    void BSTArray_RemoveFast_TESCommandModeGiveCommandEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESCommandModeGiveCommandEventPtrArray::BSTArray_RemoveFast_TESObjectREFR_Events_24(uint32_t index, uint32_t count)
+void BSTEventSinkTESCommandModeGiveCommandEventPtrArray::BSTArray_RemoveFast_TESCommandModeGiveCommandEvent(uint32_t index, uint32_t count)
 {
     uint32_t remaining = size - index - count;
     uint32_t moveCount = remaining < count ? remaining : count;
     MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESCommandModeGiveCommandEvent*));
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_24
+}   // namespace ns_BSTArray_RemoveFast_TESCommandModeGiveCommandEvent
 
 // @f4 0x140470010
-namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_25 {
+namespace ns_BSTArray_RemoveFast_TESConsciousnessEvent {
 struct BSTEventSinkTESConsciousnessEvent;  // BSTEventSink<TESConsciousnessEvent>
 
 // BSTArray<BSTEventSink<TESConsciousnessEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESConsciousnessEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESObjectREFR_Events_25(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+    void BSTArray_RemoveFast_TESConsciousnessEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESConsciousnessEventPtrArray::BSTArray_RemoveFast_TESObjectREFR_Events_25(uint32_t index, uint32_t count)
+void BSTEventSinkTESConsciousnessEventPtrArray::BSTArray_RemoveFast_TESConsciousnessEvent(uint32_t index, uint32_t count)
 {
     uint32_t remaining = size - index - count;
     uint32_t moveCount = remaining < count ? remaining : count;
     MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESConsciousnessEvent*));
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_25
+}   // namespace ns_BSTArray_RemoveFast_TESConsciousnessEvent
 
 // @f4 0x140470070
-namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_26 {
+namespace ns_BSTArray_RemoveFast_TESContainerChangedEvent {
 struct BSTEventSinkTESContainerChangedEvent;  // BSTEventSink<TESContainerChangedEvent>
 
 // BSTArray<BSTEventSink<TESContainerChangedEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESContainerChangedEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESObjectREFR_Events_26(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+    void BSTArray_RemoveFast_TESContainerChangedEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESContainerChangedEventPtrArray::BSTArray_RemoveFast_TESObjectREFR_Events_26(uint32_t index, uint32_t count)
+void BSTEventSinkTESContainerChangedEventPtrArray::BSTArray_RemoveFast_TESContainerChangedEvent(uint32_t index, uint32_t count)
 {
     uint32_t remaining = size - index - count;
     uint32_t moveCount = remaining < count ? remaining : count;
     MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESContainerChangedEvent*));
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_26
+}   // namespace ns_BSTArray_RemoveFast_TESContainerChangedEvent
 
 // @f4 0x1404700d0
 namespace ns_BSTArray_BSTEventSink_TESDeathEvent_BSTArrayHeapAllocator_RemoveFast {
@@ -24100,80 +24100,80 @@ void BSTEventSinkTESDeathEventPtrArray::BSTArray_BSTEventSink_TESDeathEvent_BSTA
 }   // namespace ns_BSTArray_BSTEventSink_TESDeathEvent_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x140470130
-namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_27 {
+namespace ns_BSTArray_RemoveFast_TESDeferredKillEvent {
 struct BSTEventSinkTESDeferredKillEvent;  // BSTEventSink<TESDeferredKillEvent>
 
 // BSTArray<BSTEventSink<TESDeferredKillEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESDeferredKillEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESObjectREFR_Events_27(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+    void BSTArray_RemoveFast_TESDeferredKillEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESDeferredKillEventPtrArray::BSTArray_RemoveFast_TESObjectREFR_Events_27(uint32_t index, uint32_t count)
+void BSTEventSinkTESDeferredKillEventPtrArray::BSTArray_RemoveFast_TESDeferredKillEvent(uint32_t index, uint32_t count)
 {
     uint32_t remaining = size - index - count;
     uint32_t moveCount = remaining < count ? remaining : count;
     MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESDeferredKillEvent*));
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_27
+}   // namespace ns_BSTArray_RemoveFast_TESDeferredKillEvent
 
 // @f4 0x140470190
-namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_28 {
+namespace ns_BSTArray_RemoveFast_TESDestructionStageChangedEvent {
 struct BSTEventSinkTESDestructionStageChangedEvent;  // BSTEventSink<TESDestructionStageChangedEvent>
 
 // BSTArray<BSTEventSink<TESDestructionStageChangedEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESDestructionStageChangedEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESObjectREFR_Events_28(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+    void BSTArray_RemoveFast_TESDestructionStageChangedEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESDestructionStageChangedEventPtrArray::BSTArray_RemoveFast_TESObjectREFR_Events_28(uint32_t index, uint32_t count)
+void BSTEventSinkTESDestructionStageChangedEventPtrArray::BSTArray_RemoveFast_TESDestructionStageChangedEvent(uint32_t index, uint32_t count)
 {
     uint32_t remaining = size - index - count;
     uint32_t moveCount = remaining < count ? remaining : count;
     MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESDestructionStageChangedEvent*));
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_28
+}   // namespace ns_BSTArray_RemoveFast_TESDestructionStageChangedEvent
 
 // @f4 0x1404701f0
-namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_29 {
+namespace ns_BSTArray_RemoveFast_TESEnterBleedoutEvent {
 struct BSTEventSinkTESEnterBleedoutEvent;  // BSTEventSink<TESEnterBleedoutEvent>
 
 // BSTArray<BSTEventSink<TESEnterBleedoutEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESEnterBleedoutEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESObjectREFR_Events_29(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+    void BSTArray_RemoveFast_TESEnterBleedoutEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESEnterBleedoutEventPtrArray::BSTArray_RemoveFast_TESObjectREFR_Events_29(uint32_t index, uint32_t count)
+void BSTEventSinkTESEnterBleedoutEventPtrArray::BSTArray_RemoveFast_TESEnterBleedoutEvent(uint32_t index, uint32_t count)
 {
     uint32_t remaining = size - index - count;
     uint32_t moveCount = remaining < count ? remaining : count;
     MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESEnterBleedoutEvent*));
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_29
+}   // namespace ns_BSTArray_RemoveFast_TESEnterBleedoutEvent
 
 // @f4 0x140470250
-namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_30 {
+namespace ns_BSTArray_RemoveFast_TESEnterSneakingEvent {
 struct BSTEventSinkTESEnterSneakingEvent;  // BSTEventSink<TESEnterSneakingEvent>
 
 // BSTArray<BSTEventSink<TESEnterSneakingEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESEnterSneakingEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESObjectREFR_Events_30(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+    void BSTArray_RemoveFast_TESEnterSneakingEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESEnterSneakingEventPtrArray::BSTArray_RemoveFast_TESObjectREFR_Events_30(uint32_t index, uint32_t count)
+void BSTEventSinkTESEnterSneakingEventPtrArray::BSTArray_RemoveFast_TESEnterSneakingEvent(uint32_t index, uint32_t count)
 {
     uint32_t remaining = size - index - count;
     uint32_t moveCount = remaining < count ? remaining : count;
     MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESEnterSneakingEvent*));
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_30
+}   // namespace ns_BSTArray_RemoveFast_TESEnterSneakingEvent
 
 // @f4 0x1404702b0
 namespace ns_BSTArray_BSTEventSink_TESEquipEvent_BSTArrayHeapAllocator_RemoveFast {
@@ -24195,99 +24195,99 @@ void BSTEventSinkTESEquipEventPtrArray::BSTArray_BSTEventSink_TESEquipEvent_BSTA
 }   // namespace ns_BSTArray_BSTEventSink_TESEquipEvent_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x140470310
-namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_31 {
+namespace ns_BSTArray_RemoveFast_TESEscortWaitStartEvent {
 struct BSTEventSinkTESEscortWaitStartEvent;  // BSTEventSink<TESEscortWaitStartEvent>
 
 // BSTArray<BSTEventSink<TESEscortWaitStartEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESEscortWaitStartEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESObjectREFR_Events_31(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+    void BSTArray_RemoveFast_TESEscortWaitStartEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESEscortWaitStartEventPtrArray::BSTArray_RemoveFast_TESObjectREFR_Events_31(uint32_t index, uint32_t count)
+void BSTEventSinkTESEscortWaitStartEventPtrArray::BSTArray_RemoveFast_TESEscortWaitStartEvent(uint32_t index, uint32_t count)
 {
     uint32_t remaining = size - index - count;
     uint32_t moveCount = remaining < count ? remaining : count;
     MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESEscortWaitStartEvent*));
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_31
+}   // namespace ns_BSTArray_RemoveFast_TESEscortWaitStartEvent
 
 // @f4 0x140470370
-namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_32 {
+namespace ns_BSTArray_RemoveFast_TESEscortWaitStopEvent {
 struct BSTEventSinkTESEscortWaitStopEvent;  // BSTEventSink<TESEscortWaitStopEvent>
 
 // BSTArray<BSTEventSink<TESEscortWaitStopEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESEscortWaitStopEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESObjectREFR_Events_32(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+    void BSTArray_RemoveFast_TESEscortWaitStopEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESEscortWaitStopEventPtrArray::BSTArray_RemoveFast_TESObjectREFR_Events_32(uint32_t index, uint32_t count)
+void BSTEventSinkTESEscortWaitStopEventPtrArray::BSTArray_RemoveFast_TESEscortWaitStopEvent(uint32_t index, uint32_t count)
 {
     uint32_t remaining = size - index - count;
     uint32_t moveCount = remaining < count ? remaining : count;
     MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESEscortWaitStopEvent*));
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_32
+}   // namespace ns_BSTArray_RemoveFast_TESEscortWaitStopEvent
 
 // @f4 0x1404703d0
-namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_33 {
+namespace ns_BSTArray_RemoveFast_TESExitFurnitureEvent {
 struct BSTEventSinkTESExitFurnitureEvent;  // BSTEventSink<TESExitFurnitureEvent>
 
 // BSTArray<BSTEventSink<TESExitFurnitureEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESExitFurnitureEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESObjectREFR_Events_33(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+    void BSTArray_RemoveFast_TESExitFurnitureEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESExitFurnitureEventPtrArray::BSTArray_RemoveFast_TESObjectREFR_Events_33(uint32_t index, uint32_t count)
+void BSTEventSinkTESExitFurnitureEventPtrArray::BSTArray_RemoveFast_TESExitFurnitureEvent(uint32_t index, uint32_t count)
 {
     uint32_t remaining = size - index - count;
     uint32_t moveCount = remaining < count ? remaining : count;
     MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESExitFurnitureEvent*));
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_33
+}   // namespace ns_BSTArray_RemoveFast_TESExitFurnitureEvent
 
 // @f4 0x140470430
-namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_34 {
+namespace ns_BSTArray_RemoveFast_TESFormDeleteEvent {
 struct BSTEventSinkTESFormDeleteEvent;  // BSTEventSink<TESFormDeleteEvent>
 
 // BSTArray<BSTEventSink<TESFormDeleteEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESFormDeleteEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESObjectREFR_Events_34(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+    void BSTArray_RemoveFast_TESFormDeleteEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESFormDeleteEventPtrArray::BSTArray_RemoveFast_TESObjectREFR_Events_34(uint32_t index, uint32_t count)
+void BSTEventSinkTESFormDeleteEventPtrArray::BSTArray_RemoveFast_TESFormDeleteEvent(uint32_t index, uint32_t count)
 {
     uint32_t remaining = size - index - count;
     uint32_t moveCount = remaining < count ? remaining : count;
     MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESFormDeleteEvent*));
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_34
+}   // namespace ns_BSTArray_RemoveFast_TESFormDeleteEvent
 
 // @f4 0x140470490
-namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_35 {
+namespace ns_BSTArray_RemoveFast_TESFormIDRemapEvent {
 struct BSTEventSinkTESFormIDRemapEvent;  // BSTEventSink<TESFormIDRemapEvent>
 
 // BSTArray<BSTEventSink<TESFormIDRemapEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESFormIDRemapEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESObjectREFR_Events_35(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+    void BSTArray_RemoveFast_TESFormIDRemapEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESFormIDRemapEventPtrArray::BSTArray_RemoveFast_TESObjectREFR_Events_35(uint32_t index, uint32_t count)
+void BSTEventSinkTESFormIDRemapEventPtrArray::BSTArray_RemoveFast_TESFormIDRemapEvent(uint32_t index, uint32_t count)
 {
     uint32_t remaining = size - index - count;
     uint32_t moveCount = remaining < count ? remaining : count;
     MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESFormIDRemapEvent*));
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_35
+}   // namespace ns_BSTArray_RemoveFast_TESFormIDRemapEvent
 
 // @f4 0x1404704f0
 namespace ns_BSTArray_BSTEventSink_TESFurnitureEvent_BSTArrayHeapAllocator_RemoveFast {
@@ -24309,61 +24309,61 @@ void BSTEventSinkTESFurnitureEventPtrArray::BSTArray_BSTEventSink_TESFurnitureEv
 }   // namespace ns_BSTArray_BSTEventSink_TESFurnitureEvent_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x140470550
-namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_36 {
+namespace ns_BSTArray_RemoveFast_TESGrabReleaseEvent {
 struct BSTEventSinkTESGrabReleaseEvent;  // BSTEventSink<TESGrabReleaseEvent>
 
 // BSTArray<BSTEventSink<TESGrabReleaseEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESGrabReleaseEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESObjectREFR_Events_36(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+    void BSTArray_RemoveFast_TESGrabReleaseEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESGrabReleaseEventPtrArray::BSTArray_RemoveFast_TESObjectREFR_Events_36(uint32_t index, uint32_t count)
+void BSTEventSinkTESGrabReleaseEventPtrArray::BSTArray_RemoveFast_TESGrabReleaseEvent(uint32_t index, uint32_t count)
 {
     uint32_t remaining = size - index - count;
     uint32_t moveCount = remaining < count ? remaining : count;
     MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESGrabReleaseEvent*));
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_36
+}   // namespace ns_BSTArray_RemoveFast_TESGrabReleaseEvent
 
 // @f4 0x1404705b0
-namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_37 {
+namespace ns_BSTArray_RemoveFast_TESInitScriptEvent {
 struct BSTEventSinkTESInitScriptEvent;  // BSTEventSink<TESInitScriptEvent>
 
 // BSTArray<BSTEventSink<TESInitScriptEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESInitScriptEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESObjectREFR_Events_37(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+    void BSTArray_RemoveFast_TESInitScriptEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESInitScriptEventPtrArray::BSTArray_RemoveFast_TESObjectREFR_Events_37(uint32_t index, uint32_t count)
+void BSTEventSinkTESInitScriptEventPtrArray::BSTArray_RemoveFast_TESInitScriptEvent(uint32_t index, uint32_t count)
 {
     uint32_t remaining = size - index - count;
     uint32_t moveCount = remaining < count ? remaining : count;
     MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESInitScriptEvent*));
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_37
+}   // namespace ns_BSTArray_RemoveFast_TESInitScriptEvent
 
 // @f4 0x140470610
-namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_38 {
+namespace ns_BSTArray_RemoveFast_TESLimbCrippleEvent {
 struct BSTEventSinkTESLimbCrippleEvent;  // BSTEventSink<TESLimbCrippleEvent>
 
 // BSTArray<BSTEventSink<TESLimbCrippleEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESLimbCrippleEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESObjectREFR_Events_38(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+    void BSTArray_RemoveFast_TESLimbCrippleEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESLimbCrippleEventPtrArray::BSTArray_RemoveFast_TESObjectREFR_Events_38(uint32_t index, uint32_t count)
+void BSTEventSinkTESLimbCrippleEventPtrArray::BSTArray_RemoveFast_TESLimbCrippleEvent(uint32_t index, uint32_t count)
 {
     uint32_t remaining = size - index - count;
     uint32_t moveCount = remaining < count ? remaining : count;
     MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESLimbCrippleEvent*));
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_38
+}   // namespace ns_BSTArray_RemoveFast_TESLimbCrippleEvent
 
 // @f4 0x140470670
 namespace ns_BSTArray_BSTEventSink_TESLoadGameEvent_BSTArrayHeapAllocator_RemoveFast {
@@ -24385,58 +24385,58 @@ void BSTEventSinkTESLoadGameEventPtrArray::BSTArray_BSTEventSink_TESLoadGameEven
 }   // namespace ns_BSTArray_BSTEventSink_TESLoadGameEvent_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x1404706d0
-namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_39 {
+namespace ns_BSTArray_RemoveFast_TESLocationClearedEvent {
 struct BSTEventSinkTESLocationClearedEvent;  // BSTEventSink<TESLocationClearedEvent>
 
 // BSTArray<BSTEventSink<TESLocationClearedEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESLocationClearedEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESObjectREFR_Events_39(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+    void BSTArray_RemoveFast_TESLocationClearedEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESLocationClearedEventPtrArray::BSTArray_RemoveFast_TESObjectREFR_Events_39(uint32_t index, uint32_t count)
+void BSTEventSinkTESLocationClearedEventPtrArray::BSTArray_RemoveFast_TESLocationClearedEvent(uint32_t index, uint32_t count)
 {
     uint32_t remaining = size - index - count;
     uint32_t moveCount = remaining < count ? remaining : count;
     MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESLocationClearedEvent*));
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_39
+}   // namespace ns_BSTArray_RemoveFast_TESLocationClearedEvent
 
 // @f4 0x140470730
-namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_40 {
+namespace ns_BSTArray_RemoveFast_TESLockChangedEvent {
 struct BSTEventSinkTESLockChangedEvent;  // BSTEventSink<TESLockChangedEvent>
 
 // BSTArray<BSTEventSink<TESLockChangedEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESLockChangedEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESObjectREFR_Events_40(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+    void BSTArray_RemoveFast_TESLockChangedEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESLockChangedEventPtrArray::BSTArray_RemoveFast_TESObjectREFR_Events_40(uint32_t index, uint32_t count)
+void BSTEventSinkTESLockChangedEventPtrArray::BSTArray_RemoveFast_TESLockChangedEvent(uint32_t index, uint32_t count)
 {
     uint32_t remaining = size - index - count;
     uint32_t moveCount = remaining < count ? remaining : count;
     MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESLockChangedEvent*));
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_40
+}   // namespace ns_BSTArray_RemoveFast_TESLockChangedEvent
 
 // @f4 0x140470790
-namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_41 {
+namespace ns_BSTArray_RemoveFast_TESMagicEffectApplyEvent {
 struct BSTEventSinkTESMagicEffectApplyEvent;  // BSTEventSink<TESMagicEffectApplyEvent>
 
 // BSTArray<BSTEventSink<TESMagicEffectApplyEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESMagicEffectApplyEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESObjectREFR_Events_41(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+    void BSTArray_RemoveFast_TESMagicEffectApplyEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESMagicEffectApplyEventPtrArray::BSTArray_RemoveFast_TESObjectREFR_Events_41(uint32_t index, uint32_t count)
+void BSTEventSinkTESMagicEffectApplyEventPtrArray::BSTArray_RemoveFast_TESMagicEffectApplyEvent(uint32_t index, uint32_t count)
 {
     uint32_t remaining = size - index - count;
     uint32_t moveCount = remaining < count ? remaining : count;
     MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESMagicEffectApplyEvent*));
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_41
+}   // namespace ns_BSTArray_RemoveFast_TESMagicEffectApplyEvent

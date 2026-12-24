@@ -66,8 +66,8 @@ protected:
 
 // Sets the thread's memory context for a scope; Restore puts the previous one back.
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    void Restore() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    void Restore() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -181,14 +181,14 @@ uint64_t BSDynamicObjectQueryManager_ExecuteQuery_ShadowCullerExt(uint64_t arg1,
 
 // @f4 0x14286e960
 namespace ns_BSDynamicObjectQueryManager_AddFadeNodeToLight {
-uint64_t BSTObjectArena_Reserve_BSDynamicObjectQueryManager(uint64_t);
+uint64_t BSTObjectArena_Reserve_AddFadeNodeToLightTask(uint64_t);
 
 extern __declspec(thread) uint64_t BSDynamicObjectQueryManager_pJobDataTLS;
 
 uint64_t BSDynamicObjectQueryManager_AddFadeNodeToLight(uint64_t arg1, uint64_t arg2)
 {
     const uint64_t value411 = BSDynamicObjectQueryManager_pJobDataTLS;
-    const uint64_t callResult451 = BSTObjectArena_Reserve_BSDynamicObjectQueryManager(value411);
+    const uint64_t callResult451 = BSTObjectArena_Reserve_AddFadeNodeToLightTask(value411);
     if (!(callResult451 == 0)) {
         *reinterpret_cast<uint64_t*>(callResult451) = arg1;
         *reinterpret_cast<uint64_t*>(callResult451 + 0x8) = arg2;
@@ -200,23 +200,23 @@ uint64_t BSDynamicObjectQueryManager_AddFadeNodeToLight(uint64_t arg1, uint64_t 
 // @f4 0x14286e9b0
 namespace ns_BSDynamicObjectQueryManager_RemoveFencedLights {
 // Inside the thread's memory context 0x1e: asks the thread's current context object (thread-local at +0x1558) for
-// a slot in its part at +0x38 (BSTObjectArena_Reserve_BSDynamicObjectQueryManager_2) and, if it gets one, records this object there. Real names unknown.
+// a slot in its part at +0x38 (BSTObjectArena_Reserve_RemoveFencedLightsTask) and, if it gets one, records this object there. Real names unknown.
 
 // The thread's current memory context id (a field of the thread-local block).
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for a scope.  Reasoned name.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
 
     uint32_t saved;
 };
 
 struct ContextPart
 {
-    void** BSTObjectArena_Reserve_BSDynamicObjectQueryManager_2() throw();
+    void** BSTObjectArena_Reserve_RemoveFencedLightsTask() throw();
 };
 
 struct ThreadContext
@@ -236,7 +236,7 @@ struct Owner
 void Owner::Register()
 {
     MemoryContextScope scope(0x1e);
-    if (void** slot = BSDynamicObjectQueryManager_pJobDataTLS->part.BSTObjectArena_Reserve_BSDynamicObjectQueryManager_2())
+    if (void** slot = BSDynamicObjectQueryManager_pJobDataTLS->part.BSTObjectArena_Reserve_RemoveFencedLightsTask())
         *slot = this;
 }
 }   // namespace ns_BSDynamicObjectQueryManager_RemoveFencedLights
@@ -265,7 +265,7 @@ struct Visitor
     Result* result;
 };
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t newCapacity, uint32_t itemSize);
-void BSTScatterTableBase_ForEachImpl_BSDynamicObjectQueryManager(Range* range, Visitor* visitor);
+void BSTScatterTableBase_ForEachImpl_lambda_d6a3a9f1(Range* range, Visitor* visitor);
 
 struct Owner
 {
@@ -284,12 +284,12 @@ void Owner::BSDynamicObjectQueryManager_QueueQueries()
     Result result = {};
     Visitor visitor;
     visitor.result = &result;
-    BSTScatterTableBase_ForEachImpl_BSDynamicObjectQueryManager(r, &visitor);
+    BSTScatterTableBase_ForEachImpl_lambda_d6a3a9f1(r, &visitor);
 }
 }   // namespace ns_BSDynamicObjectQueryManager_QueueQueries
 
 // @f4 0x14286eb00
-namespace ns_lambda_d6a3a9f1_operator_call {
+namespace ns_BSDynamicObjectQueryManager_lambda_d6a3a9f1_operator_call {
 // The lambda's call operator, written out as the closure the compiler generates (an empty closure), because the lambda's operator() is itself the target.
 // src: PDB 1.10.155 (function name; class, member, method, parameter and enumerator names, layouts)
 
@@ -378,7 +378,7 @@ BSContainer::ForEachResult QueueQueriesLambda::operator()(NiAVObject* const ap3d
     BSDynamicObjectQueryManager_QueriesA.Add(BSDynamicObjectQueryManager::QueryData(ap3d));
     return BSContainer::Continue;
 }
-}   // namespace ns_lambda_d6a3a9f1_operator_call
+}   // namespace ns_BSDynamicObjectQueryManager_lambda_d6a3a9f1_operator_call
 
 // @f4 0x14286ebc0
 namespace ns_BSDynamicObjectQueryManager_JobFunc {
@@ -541,7 +541,7 @@ void BSDynamicObjectQueryManager::ProcessDeferredAddFadeNodeToLightTasks()
 }   // namespace ns_BSDynamicObjectQueryManager_ProcessDeferredAddFadeNodeToLightTasks
 
 // @f4 0x14286ed50
-namespace ns_lambda_2672f6ee_operator_call {
+namespace ns_BSDynamicObjectQueryManager_lambda_2672f6ee_operator_call {
 struct Pair {
     void* first;   // 00
     void* second;  // 08
@@ -549,16 +549,16 @@ struct Pair {
 void BSLight_AddFadeNode(void* first, void* second);
 
 // Calls BSLight_AddFadeNode with the pair and answers 1.
-uint32_t lambda_2672f6ee_operator_call(void* unused, Pair* pair)
+uint32_t BSDynamicObjectQueryManager_lambda_2672f6ee_operator_call(void* unused, Pair* pair)
 {
     BSLight_AddFadeNode(pair->first, pair->second);
     return 1;
 }
-}   // namespace ns_lambda_2672f6ee_operator_call
+}   // namespace ns_BSDynamicObjectQueryManager_lambda_2672f6ee_operator_call
 
 // @f4 0x14286ed70
-namespace ns_lambda_2672f6ee_helper_func_cdecl {
-// lambda_2672f6ee_helper_func_cdecl
+namespace ns_BSDynamicObjectQueryManager_lambda_2672f6ee_helper_func_cdecl {
+// BSDynamicObjectQueryManager_lambda_2672f6ee_helper_func_cdecl
 struct Pair {
     void* first;
     void* second;
@@ -566,12 +566,12 @@ struct Pair {
 
 void BSLight_AddFadeNode(void* a, void* b);
 
-int lambda_2672f6ee_helper_func_cdecl(Pair* p)
+int BSDynamicObjectQueryManager_lambda_2672f6ee_helper_func_cdecl(Pair* p)
 {
     BSLight_AddFadeNode(p->first, p->second);
     return 1;
 }
-}   // namespace ns_lambda_2672f6ee_helper_func_cdecl
+}   // namespace ns_BSDynamicObjectQueryManager_lambda_2672f6ee_helper_func_cdecl
 
 // @f4 0x14286eda0
 namespace ns_BSDynamicObjectQueryManager_ProcessRemoveFencedLightsTasks {
@@ -629,7 +629,7 @@ void ElementList::BSDynamicObjectQueryManager_ProcessRemoveFencedLightsTasks()
 }   // namespace ns_BSDynamicObjectQueryManager_ProcessRemoveFencedLightsTasks
 
 // @f4 0x14286ee20
-namespace ns_lambda_3f31a65d_operator_call {
+namespace ns_BSDynamicObjectQueryManager_lambda_3f31a65d_operator_call {
 struct Inner {
     char pad00[0x140];
     char member[1];  // 140
@@ -637,16 +637,16 @@ struct Inner {
 void BSShaderPropertyLightData_RemoveFencedLights(void* member, Inner* inner);
 
 // Calls BSShaderPropertyLightData_RemoveFencedLights for the object the second argument points to; answers 1.
-uint32_t lambda_3f31a65d_operator_call(void* unused, Inner** holder)
+uint32_t BSDynamicObjectQueryManager_lambda_3f31a65d_operator_call(void* unused, Inner** holder)
 {
     Inner* inner = *holder;
     BSShaderPropertyLightData_RemoveFencedLights(inner->member, inner);
     return 1;
 }
-}   // namespace ns_lambda_3f31a65d_operator_call
+}   // namespace ns_BSDynamicObjectQueryManager_lambda_3f31a65d_operator_call
 
 // @f4 0x14286ee50
-namespace ns_lambda_3f31a65d_helper_func_cdecl {
+namespace ns_BSDynamicObjectQueryManager_lambda_3f31a65d_helper_func_cdecl {
 struct Object;
 struct Type1_0;
 
@@ -668,12 +668,12 @@ struct Type1_0
 
 void BSShaderPropertyLightData_RemoveFencedLights(void*, Type1_0*);
 
-unsigned int lambda_3f31a65d_helper_func_cdecl(Object* apThis)
+unsigned int BSDynamicObjectQueryManager_lambda_3f31a65d_helper_func_cdecl(Object* apThis)
 {
 	BSShaderPropertyLightData_RemoveFencedLights(&apThis->p0->k140, apThis->p0);
 	return 1;
 }
-}   // namespace ns_lambda_3f31a65d_helper_func_cdecl
+}   // namespace ns_BSDynamicObjectQueryManager_lambda_3f31a65d_helper_func_cdecl
 
 // @f4 0x14286ee90
 namespace ns_BSDynamicObjectQueryManager_ProcessDeferredTasks {
@@ -1054,55 +1054,55 @@ void BSDynamicObjectQueryManager::Reset()
 }   // namespace ns_BSDynamicObjectQueryManager_Reset
 
 // @f4 0x14286f370
-namespace ns_BSTObjectArena_Add_BSDynamicObjectQueryManager {
+namespace ns_BSTObjectArena_Add_RemoveFencedLightsTask {
 struct Object {
     char pad00[0x30];
     int32_t count;  // 30
 };
-void** BSTObjectArena_Reserve_BSDynamicObjectQueryManager_2(Object* object);
+void** BSTObjectArena_Reserve_RemoveFencedLightsTask(Object* object);
 
-// Adds a slot (BSTObjectArena_Reserve_BSDynamicObjectQueryManager_2), stores the value in it and returns its index.
-int32_t BSTObjectArena_Add_BSDynamicObjectQueryManager(Object* object, void* value)
+// Adds a slot (BSTObjectArena_Reserve_RemoveFencedLightsTask), stores the value in it and returns its index.
+int32_t BSTObjectArena_Add_RemoveFencedLightsTask(Object* object, void* value)
 {
-    void** slot = BSTObjectArena_Reserve_BSDynamicObjectQueryManager_2(object);
+    void** slot = BSTObjectArena_Reserve_RemoveFencedLightsTask(object);
     if (slot) {
         *slot = value;
     }
     return object->count - 1;
 }
-}   // namespace ns_BSTObjectArena_Add_BSDynamicObjectQueryManager
+}   // namespace ns_BSTObjectArena_Add_RemoveFencedLightsTask
 
 // @f4 0x14286f3a0
-namespace ns_BSTObjectArena_Add_BSLight_BSFadeNode {
-extern "C" void* BSTObjectArena_Reserve_BSDynamicObjectQueryManager(void* self);
+namespace ns_BSTObjectArena_Add_AddFadeNodeToLightTask {
+extern "C" void* BSTObjectArena_Reserve_AddFadeNodeToLightTask(void* self);
 
 struct Cls {
     uint8_t unk00[0x30];
     uint32_t count;
 };
 
-extern "C" uint32_t BSTObjectArena_Add_BSLight_BSFadeNode(Cls* self, void* a, void* b)
+extern "C" uint32_t BSTObjectArena_Add_AddFadeNodeToLightTask(Cls* self, void* a, void* b)
 {
-    void* p = BSTObjectArena_Reserve_BSDynamicObjectQueryManager(self);
+    void* p = BSTObjectArena_Reserve_AddFadeNodeToLightTask(self);
     if (p != nullptr) {
         *reinterpret_cast<void**>(p) = a;
         *reinterpret_cast<void**>(static_cast<uint8_t*>(p) + 8) = b;
     }
     return self->count - 1;
 }
-}   // namespace ns_BSTObjectArena_Add_BSLight_BSFadeNode
+}   // namespace ns_BSTObjectArena_Add_AddFadeNodeToLightTask
 
 // @f4 0x14286f660
 namespace ns_BSDynamicObjectQueryManager_ExecuteQuery_Umbra_OcclusionBuffer {
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObjectEx(void* hHandle, unsigned long dwMilliseconds, int bAlertable);
 
-extern __declspec(thread) uint32_t etMemContextS_2;   // this thread's memory context
+extern __declspec(thread) uint32_t etMemContextS;   // this thread's memory context
 
 // Switches the thread's memory context for a scope.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -1179,7 +1179,7 @@ public:
 }
 
 // The visibility data singleton (BSPrecomputedVisibility::MultiCellVisibilityData::pInstance).
-extern BSPrecomputedVisibility::MultiCellVisibilityData* BSTSingletonSDMBase_pinstanceS_31;
+extern BSPrecomputedVisibility::MultiCellVisibilityData* BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
 
 namespace BSDynamicObjectQueryManager
 {
@@ -1305,13 +1305,13 @@ template void ExecuteQuery<Umbra::OcclusionBuffer>(const BSTSet<NiAVObject*, BST
 namespace ns_BSDynamicObjectQueryManager_ExecuteQuery_Umbra_ShadowCullerExt {
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObjectEx(void* hHandle, unsigned long dwMilliseconds, int bAlertable);
 
-extern __declspec(thread) uint32_t etMemContextS_2;   // this thread's memory context
+extern __declspec(thread) uint32_t etMemContextS;   // this thread's memory context
 
 // Switches the thread's memory context for a scope.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -1384,7 +1384,7 @@ public:
 }
 
 // The visibility data singleton (BSPrecomputedVisibility::MultiCellVisibilityData::pInstance).
-extern BSPrecomputedVisibility::MultiCellVisibilityData* BSTSingletonSDMBase_pinstanceS_31;
+extern BSPrecomputedVisibility::MultiCellVisibilityData* BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
 
 namespace BSDynamicObjectQueryManager
 {
@@ -1507,7 +1507,7 @@ template void ExecuteQuery<Umbra::ShadowCullerExt>(const BSTSet<NiAVObject*, BST
 }   // namespace ns_BSDynamicObjectQueryManager_ExecuteQuery_Umbra_ShadowCullerExt
 
 // @f4 0x14286f900
-namespace ns_BSTObjectArena_ForEach_lambda_2672f6ee {
+namespace ns_BSTObjectArena_ForEach_AddFadeNodeToLightTask {
 struct ChunkedQueueEntry
 {
     void* item;
@@ -1527,7 +1527,7 @@ struct ChunkedQueue
 
 void BSLight_AddFadeNode(void* item, uint64_t arg);
 
-int BSTObjectArena_ForEach_lambda_2672f6ee(ChunkedQueue* queue)
+int BSTObjectArena_ForEach_AddFadeNodeToLightTask(ChunkedQueue* queue)
 {
     uint8_t* chunk = queue->chunk;
     ChunkedQueueEntry* cursor = queue->cursor;
@@ -1552,21 +1552,21 @@ int BSTObjectArena_ForEach_lambda_2672f6ee(ChunkedQueue* queue)
 
     return 1;
 }
-}   // namespace ns_BSTObjectArena_ForEach_lambda_2672f6ee
+}   // namespace ns_BSTObjectArena_ForEach_AddFadeNodeToLightTask
 
 // @f4 0x14286fa00
 namespace ns_BSTSetBase_ForEach_lambda_d6a3a9f1 {
-void BSTScatterTableBase_ForEachImpl_BSDynamicObjectQueryManager(void* self, void** value);
+void BSTScatterTableBase_ForEachImpl_lambda_d6a3a9f1(void* self, void** value);
 
-void BSTSetBase_ForEach_lambda_d6a3a9f1(void* self, void* value)
+void BSTSetBase_ForEach_NiAVObject(void* self, void* value)
 {
     void* saved = value;
-    BSTScatterTableBase_ForEachImpl_BSDynamicObjectQueryManager((uint8_t*)self + 8, &saved);
+    BSTScatterTableBase_ForEachImpl_lambda_d6a3a9f1((uint8_t*)self + 8, &saved);
 }
 }   // namespace ns_BSTSetBase_ForEach_lambda_d6a3a9f1
 
 // @f4 0x14286fa20
-namespace ns_BSTScatterTableBase_ForEachImpl_BSDynamicObjectQueryManager {
+namespace ns_BSTScatterTableBase_ForEachImpl_lambda_d6a3a9f1 {
 class NiAVObject;
 
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
@@ -1669,7 +1669,7 @@ public:
         return last;
     }
 
-    void BSTScatterTableBase_ForEachImpl_BSDynamicObjectQueryManager(Unknown_Func& aFunctor);
+    void BSTScatterTableBase_ForEachImpl_lambda_d6a3a9f1(Unknown_Func& aFunctor);
 
     uint32_t traits;
     uint32_t capacity;
@@ -1681,7 +1681,7 @@ public:
 };
 
 // Calls the functor on every object of the set: each one gets a query.  src: PC_PDB_2019 0x14286fa20
-void Unknown::BSTScatterTableBase_ForEachImpl_BSDynamicObjectQueryManager(Unknown_Func& aFunctor)
+void Unknown::BSTScatterTableBase_ForEachImpl_lambda_d6a3a9f1(Unknown_Func& aFunctor)
 {
     Unknown_Iterator it = begin();
     Unknown_Entry* last = end();
@@ -1689,7 +1689,7 @@ void Unknown::BSTScatterTableBase_ForEachImpl_BSDynamicObjectQueryManager(Unknow
         BSDynamicObjectQueryManager_QueriesA.Add(Unknown_QueryData(it.entry->key));
     }
 }
-}   // namespace ns_BSTScatterTableBase_ForEachImpl_BSDynamicObjectQueryManager
+}   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_d6a3a9f1
 
 // @f4 0x14286fb70
 namespace ns_BSScrapArray_BSDynamicObjectQueryManager_QueryData_ctor {
@@ -1964,7 +1964,7 @@ void Umbra_Vector3Array::BSTArray_Umbra_Vector3_BSTArrayHeapAllocator_dtor()
 }   // namespace ns_BSTArray_Umbra_Vector3_BSTArrayHeapAllocator_dtor
 
 // @f4 0x14286fe90
-namespace ns_BSTObjectArena_dtor_BSDynamicObjectQueryManager {
+namespace ns_BSTObjectArena_dtor_AddFadeNodeToLightTask {
 struct Slot {
     uint64_t f0, f1;
 };
@@ -1974,7 +1974,7 @@ struct Block {
     Block* next;
 };
 
-struct BlockQueue_14286fe90 {
+struct LocalBlockQueue {
     Block* head;
     Block** tailPtr;
     Block* tail;
@@ -1984,11 +1984,11 @@ struct BlockQueue_14286fe90 {
     uint32_t count;
 
     void BSTObjectArenaHeapAlloc_Deallocate(Block* blk);
-    void BSTObjectArena_dtor_BSDynamicObjectQueryManager();
+    void BSTObjectArena_dtor_AddFadeNodeToLightTask();
 };
 
 // src: reasoned name (BlockQueue destructor)
-void BlockQueue_14286fe90::BSTObjectArena_dtor_BSDynamicObjectQueryManager() {
+void LocalBlockQueue::BSTObjectArena_dtor_AddFadeNodeToLightTask() {
     while (count != 0) {
         ++readCur;
         Slot* end = reinterpret_cast<Slot*>(&head->next);
@@ -2030,10 +2030,10 @@ void BlockQueue_14286fe90::BSTObjectArena_dtor_BSDynamicObjectQueryManager() {
         freeList = next;
     }
 }
-}   // namespace ns_BSTObjectArena_dtor_BSDynamicObjectQueryManager
+}   // namespace ns_BSTObjectArena_dtor_AddFadeNodeToLightTask
 
 // @f4 0x14286ff90
-namespace ns_BSTObjectArena_dtor_BSDynamicObjectQueryManager_2 {
+namespace ns_BSTObjectArena_dtor_RemoveFencedLightsTask {
 struct Slot {
     uint64_t f0;
 };
@@ -2043,7 +2043,7 @@ struct Block {
     Block* next;
 };
 
-struct BlockQueue_14286ff90 {
+struct LocalBlockQueue {
     Block* head;
     Block** tailPtr;
     Block* tail;
@@ -2053,11 +2053,11 @@ struct BlockQueue_14286ff90 {
     uint32_t count;
 
     void BSTObjectArenaHeapAlloc_Deallocate(Block* blk);
-    void BSTObjectArena_dtor_BSDynamicObjectQueryManager_2();
+    void BSTObjectArena_dtor_RemoveFencedLightsTask();
 };
 
 // src: reasoned name (BlockQueue destructor)
-void BlockQueue_14286ff90::BSTObjectArena_dtor_BSDynamicObjectQueryManager_2() {
+void LocalBlockQueue::BSTObjectArena_dtor_RemoveFencedLightsTask() {
     while (count != 0) {
         ++readCur;
         Slot* end = reinterpret_cast<Slot*>(&head->next);
@@ -2099,16 +2099,16 @@ void BlockQueue_14286ff90::BSTObjectArena_dtor_BSDynamicObjectQueryManager_2() {
         freeList = next;
     }
 }
-}   // namespace ns_BSTObjectArena_dtor_BSDynamicObjectQueryManager_2
+}   // namespace ns_BSTObjectArena_dtor_RemoveFencedLightsTask
 
 // @f4 0x142870090
 namespace ns_BSDynamicObjectQueryManager_DeferredTasks_dtor {
-// BSDynamicObjectQueryManager_DeferredTasks_dtor: runs BSTObjectArena_dtor_BSDynamicObjectQueryManager_2 on its part at +0x38, then BSTObjectArena_dtor_BSDynamicObjectQueryManager on itself.
+// BSDynamicObjectQueryManager_DeferredTasks_dtor: runs BSTObjectArena_dtor_RemoveFencedLightsTask on its part at +0x38, then BSTObjectArena_dtor_AddFadeNodeToLightTask on itself.
 // src: reasoned (name unknown)
 struct Inner {
     uint64_t unk00;  // 00
 
-    void BSTObjectArena_dtor_BSDynamicObjectQueryManager_2();
+    void BSTObjectArena_dtor_RemoveFencedLightsTask();
 };
 
 struct Object {
@@ -2121,14 +2121,14 @@ struct Object {
     uint64_t unk30;  // 30
     Inner part;  // 38
 
-    void BSTObjectArena_dtor_BSDynamicObjectQueryManager();
+    void BSTObjectArena_dtor_AddFadeNodeToLightTask();
     void BSDynamicObjectQueryManager_DeferredTasks_dtor();
 };
 
 void Object::BSDynamicObjectQueryManager_DeferredTasks_dtor()
 {
-    part.BSTObjectArena_dtor_BSDynamicObjectQueryManager_2();
-    BSTObjectArena_dtor_BSDynamicObjectQueryManager();
+    part.BSTObjectArena_dtor_RemoveFencedLightsTask();
+    BSTObjectArena_dtor_AddFadeNodeToLightTask();
 }
 }   // namespace ns_BSDynamicObjectQueryManager_DeferredTasks_dtor
 
@@ -2138,8 +2138,8 @@ struct PtrArray : BSTArrayHeapAllocator, BSTArrayBase {};
 
 void BSTArrayBase_dtor(void* base);
 void BSTArrayHeapAllocator_dtor(void* allocator);
-void BSTObjectArena_dtor_BSDynamicObjectQueryManager_2(void* member);
-void BSTObjectArena_dtor_BSDynamicObjectQueryManager(void* self);
+void BSTObjectArena_dtor_RemoveFencedLightsTask(void* member);
+void BSTObjectArena_dtor_AddFadeNodeToLightTask(void* self);
 
 static inline void ReleaseArray(PtrArray* array)
 {
@@ -2156,8 +2156,8 @@ void BSDynamicObjectQueryManager_JobData_dtor(uint8_t* self)
 {
     ReleaseArray((PtrArray*)(self + 0x88));
     ReleaseArray((PtrArray*)(self + 0x70));
-    BSTObjectArena_dtor_BSDynamicObjectQueryManager_2(self + 0x38);
-    BSTObjectArena_dtor_BSDynamicObjectQueryManager(self);
+    BSTObjectArena_dtor_RemoveFencedLightsTask(self + 0x38);
+    BSTObjectArena_dtor_AddFadeNodeToLightTask(self);
 }
 }   // namespace ns_BSDynamicObjectQueryManager_JobData_dtor
 
@@ -2275,24 +2275,24 @@ void Umbra_Vector3Array::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_Umbra_Vector3_BSTArrayHeapAllocator_Clear
 
 // @f4 0x1428702e0
-namespace ns_BSTObjectArena_Clear_BSDynamicObjectQueryManager {
-struct _1428702e0_Item {
+namespace ns_BSTObjectArena_Clear_AddFadeNodeToLightTask {
+struct Item {
     uint8_t data[0x10];
 };
 
-struct _1428702e0_Page {
-    _1428702e0_Item items[512];
-    _1428702e0_Page* next;
+struct Page {
+    Item items[512];
+    Page* next;
 };
 
 
-struct _1428702e0_ChunkQueue {
-    _1428702e0_Page* head;
-    _1428702e0_Page** tailNext;
-    _1428702e0_Page* tail;
-    _1428702e0_Page* freeList;
-    _1428702e0_Item* headPtr;
-    _1428702e0_Item* tailEnd;
+struct ChunkQueue {
+    Page* head;
+    Page** tailNext;
+    Page* tail;
+    Page* freeList;
+    Item* headPtr;
+    Item* tailEnd;
     uint32_t count;
 
     // src: reasoned name
@@ -2300,21 +2300,21 @@ struct _1428702e0_ChunkQueue {
 };
 
 
-extern "C" void __fastcall BSTObjectArenaHeapAlloc_Deallocate(_1428702e0_ChunkQueue* q, _1428702e0_Page* page);
+extern "C" void __fastcall BSTObjectArenaHeapAlloc_Deallocate(ChunkQueue* q, Page* page);
 
 // Drains remaining items and releases or recycles queued pages.
-void _1428702e0_ChunkQueue::Clear(bool freeChunks) {
+void ChunkQueue::Clear(bool freeChunks) {
     while (count != 0) {
         ++tailEnd;
         if (tailEnd >= head->items + 512) {
-            _1428702e0_Page* nxt = head->next;
+            Page* nxt = head->next;
             if (head == tail) {
                 headPtr = NULL;
                 tailEnd = NULL;
                 tailNext = &head;
                 tail = NULL;
             } else {
-                tailEnd = (_1428702e0_Item*)nxt;
+                tailEnd = (Item*)nxt;
             }
             if (freeChunks) {
                 BSTObjectArenaHeapAlloc_Deallocate(this, head);
@@ -2327,14 +2327,14 @@ void _1428702e0_ChunkQueue::Clear(bool freeChunks) {
         --count;
     }
     while (head) {
-        _1428702e0_Page* nxt = head->next;
+        Page* nxt = head->next;
         if (head == tail) {
             headPtr = NULL;
             tailEnd = NULL;
             tailNext = &head;
             tail = NULL;
         } else {
-            tailEnd = (_1428702e0_Item*)nxt;
+            tailEnd = (Item*)nxt;
         }
         if (freeChunks) {
             BSTObjectArenaHeapAlloc_Deallocate(this, head);
@@ -2350,33 +2350,33 @@ void _1428702e0_ChunkQueue::Clear(bool freeChunks) {
     tailNext = &head;
     if (freeChunks) {
         while (freeList) {
-            _1428702e0_Page* nxt = freeList->next;
+            Page* nxt = freeList->next;
             BSTObjectArenaHeapAlloc_Deallocate(this, freeList);
             freeList = nxt;
         }
     }
 }
-}   // namespace ns_BSTObjectArena_Clear_BSDynamicObjectQueryManager
+}   // namespace ns_BSTObjectArena_Clear_AddFadeNodeToLightTask
 
 // @f4 0x142870410
-namespace ns_BSTObjectArena_Clear_BSDynamicObjectQueryManager_2 {
-struct _142870410_Item {
+namespace ns_BSTObjectArena_Clear_RemoveFencedLightsTask {
+struct Item {
     uint8_t data[0x8];
 };
 
-struct _142870410_Page {
-    _142870410_Item items[512];
-    _142870410_Page* next;
+struct Page {
+    Item items[512];
+    Page* next;
 };
 
 
-struct _142870410_ChunkQueue {
-    _142870410_Page* head;
-    _142870410_Page** tailNext;
-    _142870410_Page* tail;
-    _142870410_Page* freeList;
-    _142870410_Item* headPtr;
-    _142870410_Item* tailEnd;
+struct ChunkQueue {
+    Page* head;
+    Page** tailNext;
+    Page* tail;
+    Page* freeList;
+    Item* headPtr;
+    Item* tailEnd;
     uint32_t count;
 
     // src: reasoned name
@@ -2384,21 +2384,21 @@ struct _142870410_ChunkQueue {
 };
 
 
-extern "C" void __fastcall BSTObjectArenaHeapAlloc_Deallocate(_142870410_ChunkQueue* q, _142870410_Page* page);
+extern "C" void __fastcall BSTObjectArenaHeapAlloc_Deallocate(ChunkQueue* q, Page* page);
 
 // Drains remaining items and releases or recycles queued pages.
-void _142870410_ChunkQueue::Clear(bool freeChunks) {
+void ChunkQueue::Clear(bool freeChunks) {
     while (count != 0) {
         ++tailEnd;
         if (tailEnd >= head->items + 512) {
-            _142870410_Page* nxt = head->next;
+            Page* nxt = head->next;
             if (head == tail) {
                 headPtr = NULL;
                 tailEnd = NULL;
                 tailNext = &head;
                 tail = NULL;
             } else {
-                tailEnd = (_142870410_Item*)nxt;
+                tailEnd = (Item*)nxt;
             }
             if (freeChunks) {
                 BSTObjectArenaHeapAlloc_Deallocate(this, head);
@@ -2411,14 +2411,14 @@ void _142870410_ChunkQueue::Clear(bool freeChunks) {
         --count;
     }
     while (head) {
-        _142870410_Page* nxt = head->next;
+        Page* nxt = head->next;
         if (head == tail) {
             headPtr = NULL;
             tailEnd = NULL;
             tailNext = &head;
             tail = NULL;
         } else {
-            tailEnd = (_142870410_Item*)nxt;
+            tailEnd = (Item*)nxt;
         }
         if (freeChunks) {
             BSTObjectArenaHeapAlloc_Deallocate(this, head);
@@ -2434,16 +2434,16 @@ void _142870410_ChunkQueue::Clear(bool freeChunks) {
     tailNext = &head;
     if (freeChunks) {
         while (freeList) {
-            _142870410_Page* nxt = freeList->next;
+            Page* nxt = freeList->next;
             BSTObjectArenaHeapAlloc_Deallocate(this, freeList);
             freeList = nxt;
         }
     }
 }
-}   // namespace ns_BSTObjectArena_Clear_BSDynamicObjectQueryManager_2
+}   // namespace ns_BSTObjectArena_Clear_RemoveFencedLightsTask
 
 // @f4 0x142870540
-namespace ns_BSTObjectArena_ClearFront_BSDynamicObjectQueryManager {
+namespace ns_BSTObjectArena_ClearFront_AddFadeNodeToLightTask {
 extern "C" void BSTObjectArenaHeapAlloc_Deallocate(void* q, void* page);
 
 struct Item {
@@ -2496,10 +2496,10 @@ void PopFrontPage(ChunkQueue* q, bool freePages)
     }
     q->count -= 1;
 }
-}   // namespace ns_BSTObjectArena_ClearFront_BSDynamicObjectQueryManager
+}   // namespace ns_BSTObjectArena_ClearFront_AddFadeNodeToLightTask
 
 // @f4 0x1428705d0
-namespace ns_BSTObjectArena_ClearFront_BSDynamicObjectQueryManager_2 {
+namespace ns_BSTObjectArena_ClearFront_RemoveFencedLightsTask {
 extern "C" void BSTObjectArenaHeapAlloc_Deallocate(void* q, void* page);
 
 struct Page {
@@ -2548,23 +2548,23 @@ void PopFrontPage(ChunkQueue* q, bool freePages)
     }
     q->count -= 1;
 }
-}   // namespace ns_BSTObjectArena_ClearFront_BSDynamicObjectQueryManager_2
+}   // namespace ns_BSTObjectArena_ClearFront_RemoveFencedLightsTask
 
 // @f4 0x142870660
+namespace ns_BSTArray_DestructItems_BSPreCulledObjects {
+// Does nothing (an empty override or callback).
+void BSTArray_DestructItems_BSPreCulledObjects()
+{
+}
+}   // namespace ns_BSTArray_DestructItems_BSPreCulledObjects
+
+// @f4 0x142870670
 namespace ns_BSTArray_DestructItems_BSDynamicObjectQueryManager {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_BSDynamicObjectQueryManager()
 {
 }
 }   // namespace ns_BSTArray_DestructItems_BSDynamicObjectQueryManager
-
-// @f4 0x142870670
-namespace ns_BSTArray_DestructItems_BSDynamicObjectQueryManager_2 {
-// Does nothing (an empty override or callback).
-void BSTArray_DestructItems_BSDynamicObjectQueryManager_2()
-{
-}
-}   // namespace ns_BSTArray_DestructItems_BSDynamicObjectQueryManager_2
 
 // @f4 0x142870680
 namespace ns_BSTArray_Umbra_Vector3_BSTArrayHeapAllocator_DestructItems {
@@ -2762,7 +2762,7 @@ void BSDynamicObjectQueryManager_JobData_Kill(CleanupObject* self)
 }   // namespace ns_BSDynamicObjectQueryManager_JobData_Kill
 
 // @f4 0x1428709d0
-namespace ns_BSTObjectArena_RemoveHeadPage_BSDynamicObjectQueryManager {
+namespace ns_BSTObjectArena_RemoveHeadPage_AddFadeNodeToLightTask {
 struct PageNode
 {
     uint8_t payload[0x2000];
@@ -2780,13 +2780,13 @@ struct PageList
     uint64_t unk20;
     PageNode* readPage;
 
-    void BSTObjectArena_RemoveHeadPage_BSDynamicObjectQueryManager(bool releasePage);
+    void BSTObjectArena_RemoveHeadPage_AddFadeNodeToLightTask(bool releasePage);
 };
 
 void BSTObjectArenaHeapAlloc_Deallocate(PageList* list, PageNode* page);
 
 // Advances past the current page; the page is freed or kept on the recycled list.
-void PageList::BSTObjectArena_RemoveHeadPage_BSDynamicObjectQueryManager(bool releasePage)
+void PageList::BSTObjectArena_RemoveHeadPage_AddFadeNodeToLightTask(bool releasePage)
 {
     PageNode* page = current;
     PageNode* next = page->next;
@@ -2816,10 +2816,10 @@ void PageList::BSTObjectArena_RemoveHeadPage_BSDynamicObjectQueryManager(bool re
         recycled = removed;
     }
 }
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_BSDynamicObjectQueryManager
+}   // namespace ns_BSTObjectArena_RemoveHeadPage_AddFadeNodeToLightTask
 
 // @f4 0x142870a50
-namespace ns_BSTObjectArena_RemoveHeadPage_BSDynamicObjectQueryManager_2 {
+namespace ns_BSTObjectArena_RemoveHeadPage_RemoveFencedLightsTask {
 struct Page
 {
     char data[0x1000];
@@ -2828,7 +2828,7 @@ struct Page
 
 struct PageList
 {
-    void BSTObjectArena_RemoveHeadPage_BSDynamicObjectQueryManager_2(bool release);
+    void BSTObjectArena_RemoveHeadPage_RemoveFencedLightsTask(bool release);
 
     Page* head;       // 0x00
     PageList* self;   // 0x08
@@ -2840,7 +2840,7 @@ struct PageList
 
 void BSTObjectArenaHeapAlloc_Deallocate(PageList* list, Page* page);
 
-void PageList::BSTObjectArena_RemoveHeadPage_BSDynamicObjectQueryManager_2(bool release)
+void PageList::BSTObjectArena_RemoveHeadPage_RemoveFencedLightsTask(bool release)
 {
     Page* page = head;
     Page* next = page->next;
@@ -2867,10 +2867,10 @@ void PageList::BSTObjectArena_RemoveHeadPage_BSDynamicObjectQueryManager_2(bool 
         head = next;
     }
 }
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_BSDynamicObjectQueryManager_2
+}   // namespace ns_BSTObjectArena_RemoveHeadPage_RemoveFencedLightsTask
 
 // @f4 0x142870ad0
-namespace ns_BSTObjectArena_Reserve_BSDynamicObjectQueryManager {
+namespace ns_BSTObjectArena_Reserve_AddFadeNodeToLightTask {
 struct Pool;
 
 extern "C" void* BSTObjectArenaHeapAlloc_Allocate(Pool* pool, unsigned int size);
@@ -2927,10 +2927,10 @@ void* PoolAlloc(Pool* pool)
     pool->cursor = result + 0x10;
     return result;
 }
-}   // namespace ns_BSTObjectArena_Reserve_BSDynamicObjectQueryManager
+}   // namespace ns_BSTObjectArena_Reserve_AddFadeNodeToLightTask
 
 // @f4 0x142870b60
-namespace ns_BSTObjectArena_Reserve_BSDynamicObjectQueryManager_2 {
+namespace ns_BSTObjectArena_Reserve_RemoveFencedLightsTask {
 struct Pool;
 
 extern "C" void* BSTObjectArenaHeapAlloc_Allocate(Pool* pool, unsigned int size);
@@ -2987,7 +2987,7 @@ void* PoolAlloc(Pool* pool)
     pool->cursor = result + 0x8;
     return result;
 }
-}   // namespace ns_BSTObjectArena_Reserve_BSDynamicObjectQueryManager_2
+}   // namespace ns_BSTObjectArena_Reserve_RemoveFencedLightsTask
 
 // @f4 0x142870bf0
 namespace ns_BSDynamicObjectQueryManager_DeferredTasks_Reset {
@@ -3090,7 +3090,7 @@ void BSDynamicObjectQueryManager_JobData_Reset(Object* object)
 }   // namespace ns_BSDynamicObjectQueryManager_JobData_Reset
 
 // @f4 0x142870da0
-namespace ns_BSTArray_SetAllocSize_BSDynamicObjectQueryManager {
+namespace ns_BSTArray_SetAllocSize_BSPreCulledObjects {
 struct BSPreCulledObjects_ObjectRecord;  // BSPreCulledObjects::ObjectRecord
 // BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_SetAllocSize(BSTArrayBase& array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
@@ -3107,10 +3107,10 @@ void BSPreCulledObjects_ObjectRecordArray::SetAllocSize(uint32_t newSize)
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, newSize, 16  /* sizeof(BSPreCulledObjects::ObjectRecord) */);
 }
-}   // namespace ns_BSTArray_SetAllocSize_BSDynamicObjectQueryManager
+}   // namespace ns_BSTArray_SetAllocSize_BSPreCulledObjects
 
 // @f4 0x142870de0
-namespace ns_BSTArray_SetAllocSize_BSDynamicObjectQueryManager_2 {
+namespace ns_BSTArray_SetAllocSize_BSDynamicObjectQueryManager {
 struct BSDynamicObjectQueryManager_QueryData;  // BSDynamicObjectQueryManager::QueryData
 class ScrapHeap;
 
@@ -3129,7 +3129,7 @@ void BSDynamicObjectQueryManager_QueryDataArrayScrap::SetAllocSize(uint32_t newS
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
     BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, newSize, 40  /* sizeof(BSDynamicObjectQueryManager::QueryData) */);
 }
-}   // namespace ns_BSTArray_SetAllocSize_BSDynamicObjectQueryManager_2
+}   // namespace ns_BSTArray_SetAllocSize_BSDynamicObjectQueryManager
 
 // @f4 0x142870e20
 namespace ns_BSTArray_Umbra_Vector3_BSTArrayHeapAllocator_SetAllocSize {
@@ -3373,10 +3373,10 @@ struct Array
     }
 };
 
-void BSTArray_DestructItems_BSDynamicObjectQueryManager(Array* array, uint32_t first, uint32_t count);
+void BSTArray_DestructItems_BSPreCulledObjects(Array* array, uint32_t first, uint32_t count);
 void BSTArray_Umbra_Vector3_BSTArrayHeapAllocator_DestructItems(Array* array, uint32_t first, uint32_t count);
-void BSTObjectArena_dtor_BSDynamicObjectQueryManager(PagedQueue* queue);
-void BSTObjectArena_dtor_BSDynamicObjectQueryManager_2(PagedQueue* queue);
+void BSTObjectArena_dtor_AddFadeNodeToLightTask(PagedQueue* queue);
+void BSTObjectArena_dtor_RemoveFencedLightsTask(PagedQueue* queue);
 
 struct QueueGroup
 {
@@ -3397,9 +3397,9 @@ void atexit_BSDynamicObjectQueryManager_JobDataA()
     {
         --group;
         group->completed.Dispose<BSTArray_Umbra_Vector3_BSTArrayHeapAllocator_DestructItems>();
-        group->pending.Dispose<BSTArray_DestructItems_BSDynamicObjectQueryManager>();
-        BSTObjectArena_dtor_BSDynamicObjectQueryManager_2(&group->narrowRecords);
-        BSTObjectArena_dtor_BSDynamicObjectQueryManager(&group->wideRecords);
+        group->pending.Dispose<BSTArray_DestructItems_BSPreCulledObjects>();
+        BSTObjectArena_dtor_RemoveFencedLightsTask(&group->narrowRecords);
+        BSTObjectArena_dtor_AddFadeNodeToLightTask(&group->wideRecords);
     } while (--remaining >= 0);
 }
 }   // namespace ns_atexit_BSDynamicObjectQueryManager_JobDataA
@@ -3421,13 +3421,13 @@ extern unsigned char BSDynamicObjectQueryManager_QueriesA[];
 extern void* BSDynamicObjectQueryManager_QueriesA_pBuffer;
 void BSTArrayBase_dtor(void*);
 void BSScrapArrayAllocator_Deallocate(void*);
-void BSTArray_DestructItems_BSDynamicObjectQueryManager_2(void*, int, int);
+void BSTArray_DestructItems_BSDynamicObjectQueryManager(void*, int, int);
 
 void atexit_BSDynamicObjectQueryManager_QueriesA()
 {
     if (BSDynamicObjectQueryManager_QueriesA_pBuffer != 0)
     {
-        BSTArray_DestructItems_BSDynamicObjectQueryManager_2(BSDynamicObjectQueryManager_QueriesA, 0, BSDynamicObjectQueryManager_QueriesA_iSize);
+        BSTArray_DestructItems_BSDynamicObjectQueryManager(BSDynamicObjectQueryManager_QueriesA, 0, BSDynamicObjectQueryManager_QueriesA_iSize);
         BSScrapArrayAllocator_Deallocate(BSDynamicObjectQueryManager_QueriesA);
         BSDynamicObjectQueryManager_QueriesA_iSize = 0;
     }

@@ -189,7 +189,7 @@ public:
 
 class ActiveSetForMotionDrivenFlightActorDescription;
 
-extern ActiveSetForMotionDrivenFlightActorDescription* BSTSingletonExplicit_pInstanceS_8;
+extern ActiveSetForMotionDrivenFlightActorDescription* BSTSingletonExplicit_pInstanceS_ActiveSetForMotionDrivenFlightActorDescription;
 
 // A singleton whose instance is set when it is built.  src: PC_PDB_2019 BSTSingletonExplicit
 template <class T>
@@ -250,7 +250,7 @@ public:
 template <>
 inline BSTSingletonExplicit<ActiveSetForMotionDrivenFlightActorDescription>::BSTSingletonExplicit()
 {
-    BSTSingletonExplicit_pInstanceS_8 = static_cast<ActiveSetForMotionDrivenFlightActorDescription*>(this);
+    BSTSingletonExplicit_pInstanceS_ActiveSetForMotionDrivenFlightActorDescription = static_cast<ActiveSetForMotionDrivenFlightActorDescription*>(this);
 }
 
 // src: PC_PDB_2019 0x140f31840
@@ -467,7 +467,7 @@ public:
 
 class ActiveSetForGraphDrivenAnimationDrivenActorWithControlsDescription;
 
-extern ActiveSetForGraphDrivenAnimationDrivenActorWithControlsDescription* BSTSingletonExplicit_pInstanceS_12;
+extern ActiveSetForGraphDrivenAnimationDrivenActorWithControlsDescription* BSTSingletonExplicit_pInstanceS_ActiveSetForGraphDrivenAnimationDrivenActorWithControlsDescription;
 
 // A singleton whose instance is set when it is built.  src: PC_PDB_2019 BSTSingletonExplicit
 template <class T>
@@ -534,7 +534,7 @@ public:
 template <>
 inline BSTSingletonExplicit<ActiveSetForGraphDrivenAnimationDrivenActorWithControlsDescription>::BSTSingletonExplicit()
 {
-    BSTSingletonExplicit_pInstanceS_12 = static_cast<ActiveSetForGraphDrivenAnimationDrivenActorWithControlsDescription*>(this);
+    BSTSingletonExplicit_pInstanceS_ActiveSetForGraphDrivenAnimationDrivenActorWithControlsDescription = static_cast<ActiveSetForGraphDrivenAnimationDrivenActorWithControlsDescription*>(this);
 }
 
 // src: PC_PDB_2019 0x140f32aa0
@@ -708,12 +708,12 @@ public:
 };
 
 class ActiveSetForNodeFollowingActorDescription;
-extern ActiveSetForNodeFollowingActorDescription* BSTSingletonExplicit_pInstanceS_13;
+extern ActiveSetForNodeFollowingActorDescription* BSTSingletonExplicit_pInstanceS_ActiveSetForNodeFollowingActorDescription;
 
 template <class T>
 class BSTSingletonExplicit {
 public:
-    BSTSingletonExplicit() { BSTSingletonExplicit_pInstanceS_13 = static_cast<T*>(this); }
+    BSTSingletonExplicit() { BSTSingletonExplicit_pInstanceS_ActiveSetForNodeFollowingActorDescription = static_cast<T*>(this); }
 };
 
 class ActiveSetForNodeFollowingActorDescription : public MovementControllerActiveSetDescription, public BSTSingletonExplicit<ActiveSetForNodeFollowingActorDescription> {
@@ -916,7 +916,7 @@ public:
 
 class ActiveSetForDirectControlActorDescription;
 
-extern ActiveSetForDirectControlActorDescription* BSTSingletonExplicit_pInstanceS_14;
+extern ActiveSetForDirectControlActorDescription* BSTSingletonExplicit_pInstanceS_ActiveSetForDirectControlActorDescription;
 
 // A singleton whose instance is set when it is built.  src: PC_PDB_2019 BSTSingletonExplicit
 template <class T>
@@ -965,7 +965,7 @@ public:
 template <>
 inline BSTSingletonExplicit<ActiveSetForDirectControlActorDescription>::BSTSingletonExplicit()
 {
-    BSTSingletonExplicit_pInstanceS_14 = static_cast<ActiveSetForDirectControlActorDescription*>(this);
+    BSTSingletonExplicit_pInstanceS_ActiveSetForDirectControlActorDescription = static_cast<ActiveSetForDirectControlActorDescription*>(this);
 }
 
 // src: PC_PDB_2019 0x140f33090
@@ -1176,7 +1176,7 @@ public:
 
 class ActiveSetForMotionDrivenControlsActorDescription;
 
-extern ActiveSetForMotionDrivenControlsActorDescription* BSTSingletonExplicit_pInstanceS_16;
+extern ActiveSetForMotionDrivenControlsActorDescription* BSTSingletonExplicit_pInstanceS_ActiveSetForMotionDrivenControlsActorDescription;
 
 // A singleton whose instance is set when it is built.  src: PC_PDB_2019 BSTSingletonExplicit
 template <class T>
@@ -1231,7 +1231,7 @@ public:
 template <>
 inline BSTSingletonExplicit<ActiveSetForMotionDrivenControlsActorDescription>::BSTSingletonExplicit()
 {
-    BSTSingletonExplicit_pInstanceS_16 = static_cast<ActiveSetForMotionDrivenControlsActorDescription*>(this);
+    BSTSingletonExplicit_pInstanceS_ActiveSetForMotionDrivenControlsActorDescription = static_cast<ActiveSetForMotionDrivenControlsActorDescription*>(this);
 }
 
 // src: PC_PDB_2019 0x140f33750
@@ -1448,7 +1448,7 @@ public:
 
 class ActiveSetForMotionDrivenControlsWithTweenerActorDescription;
 
-extern ActiveSetForMotionDrivenControlsWithTweenerActorDescription* BSTSingletonExplicit_pInstanceS_17;
+extern ActiveSetForMotionDrivenControlsWithTweenerActorDescription* BSTSingletonExplicit_pInstanceS_ActiveSetForMotionDrivenControlsWithTweenerActorDescription;
 
 // A singleton whose instance is set when it is built.  src: PC_PDB_2019 BSTSingletonExplicit
 template <class T>
@@ -1507,7 +1507,7 @@ public:
 template <>
 inline BSTSingletonExplicit<ActiveSetForMotionDrivenControlsWithTweenerActorDescription>::BSTSingletonExplicit()
 {
-    BSTSingletonExplicit_pInstanceS_17 = static_cast<ActiveSetForMotionDrivenControlsWithTweenerActorDescription*>(this);
+    BSTSingletonExplicit_pInstanceS_ActiveSetForMotionDrivenControlsWithTweenerActorDescription = static_cast<ActiveSetForMotionDrivenControlsWithTweenerActorDescription*>(this);
 }
 
 // src: PC_PDB_2019 0x140f33a60
@@ -1725,7 +1725,7 @@ public:
 
 class ActiveSetForAnimationDrivenAllowControlsRotationActorDescription;
 
-extern ActiveSetForAnimationDrivenAllowControlsRotationActorDescription* BSTSingletonExplicit_pInstanceS_20;
+extern ActiveSetForAnimationDrivenAllowControlsRotationActorDescription* BSTSingletonExplicit_pInstanceS_ActiveSetForAnimationDrivenAllowControlsRotationActorDescription;
 
 // A singleton whose instance is set when it is built.  src: PC_PDB_2019 BSTSingletonExplicit
 template <class T>
@@ -1788,7 +1788,7 @@ public:
 template <>
 inline BSTSingletonExplicit<ActiveSetForAnimationDrivenAllowControlsRotationActorDescription>::BSTSingletonExplicit()
 {
-    BSTSingletonExplicit_pInstanceS_20 = static_cast<ActiveSetForAnimationDrivenAllowControlsRotationActorDescription*>(this);
+    BSTSingletonExplicit_pInstanceS_ActiveSetForAnimationDrivenAllowControlsRotationActorDescription = static_cast<ActiveSetForAnimationDrivenAllowControlsRotationActorDescription*>(this);
 }
 
 // src: PC_PDB_2019 0x140f349f0
@@ -2008,7 +2008,7 @@ public:
 
 class ActiveSetForGraphDrivenAnimationDrivenAllowControlsRotationActorDescription;
 
-extern ActiveSetForGraphDrivenAnimationDrivenAllowControlsRotationActorDescription* BSTSingletonExplicit_pInstanceS_21;
+extern ActiveSetForGraphDrivenAnimationDrivenAllowControlsRotationActorDescription* BSTSingletonExplicit_pInstanceS_ActiveSetForGraphDrivenAnimationDrivenAllowControlsRotationActorDescription;
 
 // A singleton whose instance is set when it is built.  src: PC_PDB_2019 BSTSingletonExplicit
 template <class T>
@@ -2071,7 +2071,7 @@ public:
 template <>
 inline BSTSingletonExplicit<ActiveSetForGraphDrivenAnimationDrivenAllowControlsRotationActorDescription>::BSTSingletonExplicit()
 {
-    BSTSingletonExplicit_pInstanceS_21 = static_cast<ActiveSetForGraphDrivenAnimationDrivenAllowControlsRotationActorDescription*>(this);
+    BSTSingletonExplicit_pInstanceS_ActiveSetForGraphDrivenAnimationDrivenAllowControlsRotationActorDescription = static_cast<ActiveSetForGraphDrivenAnimationDrivenAllowControlsRotationActorDescription*>(this);
 }
 
 // src: PC_PDB_2019 0x140f34da0
@@ -2285,7 +2285,7 @@ public:
 
 class ActiveSetForAnimationDrivenAllowDirectControlRotationActorDescription;
 
-extern ActiveSetForAnimationDrivenAllowDirectControlRotationActorDescription* BSTSingletonExplicit_pInstanceS_22;
+extern ActiveSetForAnimationDrivenAllowDirectControlRotationActorDescription* BSTSingletonExplicit_pInstanceS_ActiveSetForAnimationDrivenAllowDirectControlRotationActorDescription;
 
 // A singleton whose instance is set when it is built.  src: PC_PDB_2019 BSTSingletonExplicit
 template <class T>
@@ -2343,7 +2343,7 @@ public:
 template <>
 inline BSTSingletonExplicit<ActiveSetForAnimationDrivenAllowDirectControlRotationActorDescription>::BSTSingletonExplicit()
 {
-    BSTSingletonExplicit_pInstanceS_22 = static_cast<ActiveSetForAnimationDrivenAllowDirectControlRotationActorDescription*>(this);
+    BSTSingletonExplicit_pInstanceS_ActiveSetForAnimationDrivenAllowDirectControlRotationActorDescription = static_cast<ActiveSetForAnimationDrivenAllowDirectControlRotationActorDescription*>(this);
 }
 
 // src: PC_PDB_2019 0x140f35150
@@ -2551,7 +2551,7 @@ public:
 
 class ActiveSetForGraphDrivenAnimationDrivenAllowDirectControlRotationActorDescription;
 
-extern ActiveSetForGraphDrivenAnimationDrivenAllowDirectControlRotationActorDescription* BSTSingletonExplicit_pInstanceS_23;
+extern ActiveSetForGraphDrivenAnimationDrivenAllowDirectControlRotationActorDescription* BSTSingletonExplicit_pInstanceS_ActiveSetForGraphDrivenAnimationDrivenAllowDirectControlRotationActorDescription;
 
 // A singleton whose instance is set when it is built.  src: PC_PDB_2019 BSTSingletonExplicit
 template <class T>
@@ -2609,7 +2609,7 @@ public:
 template <>
 inline BSTSingletonExplicit<ActiveSetForGraphDrivenAnimationDrivenAllowDirectControlRotationActorDescription>::BSTSingletonExplicit()
 {
-    BSTSingletonExplicit_pInstanceS_23 = static_cast<ActiveSetForGraphDrivenAnimationDrivenAllowDirectControlRotationActorDescription*>(this);
+    BSTSingletonExplicit_pInstanceS_ActiveSetForGraphDrivenAnimationDrivenAllowDirectControlRotationActorDescription = static_cast<ActiveSetForGraphDrivenAnimationDrivenAllowDirectControlRotationActorDescription*>(this);
 }
 
 // src: PC_PDB_2019 0x140f35460
@@ -2827,7 +2827,7 @@ public:
 
 class ActiveSetForStaticPathDescription;
 
-extern ActiveSetForStaticPathDescription* BSTSingletonExplicit_pInstanceS_26;
+extern ActiveSetForStaticPathDescription* BSTSingletonExplicit_pInstanceS_ActiveSetForStaticPathDescription;
 
 // A singleton whose instance is set when it is built.  src: PC_PDB_2019 BSTSingletonExplicit
 template <class T>
@@ -2886,7 +2886,7 @@ public:
 template <>
 inline BSTSingletonExplicit<ActiveSetForStaticPathDescription>::BSTSingletonExplicit()
 {
-    BSTSingletonExplicit_pInstanceS_26 = static_cast<ActiveSetForStaticPathDescription*>(this);
+    BSTSingletonExplicit_pInstanceS_ActiveSetForStaticPathDescription = static_cast<ActiveSetForStaticPathDescription*>(this);
 }
 
 // src: PC_PDB_2019 0x140f358f0
@@ -3217,7 +3217,7 @@ void MovementControllerActiveSetDescription::AddArbiter(const BSFixedString& arI
 }   // namespace ns_MovementControllerActiveSetDescription_AddArbiter_4
 
 // @f4 0x140f36f80
-namespace ns_BSTArray_Add_MovementControllerNPCSetDescriptions {
+namespace ns_BSTArray_Add_MovementControllerActiveSetDescription_Description_256 {
 // The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString copy constructor)
 class BSFixedString {
 public:
@@ -3272,7 +3272,7 @@ public:
     }
 
     // Adds amValue at the end; returns its index.  src: PC_PDB_2019 0x140f36f80
-    uint32_t BSTArray_Add_MovementControllerNPCSetDescriptions(Unknown_Description&& amValue);
+    uint32_t BSTArray_Add_MovementControllerActiveSetDescription_Description_256(Unknown_Description&& amValue);
 
     BSTSmallArrayHeapAllocatorCore allocator;
     union {
@@ -3282,7 +3282,7 @@ public:
     BSTArrayBase base;
 };
 
-uint32_t Unknown_Array::BSTArray_Add_MovementControllerNPCSetDescriptions(Unknown_Description&& amValue)
+uint32_t Unknown_Array::BSTArray_Add_MovementControllerActiveSetDescription_Description_256(Unknown_Description&& amValue)
 {
     Unknown_Functor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_256_vftable;
@@ -3292,10 +3292,10 @@ uint32_t Unknown_Array::BSTArray_Add_MovementControllerNPCSetDescriptions(Unknow
     new (GetData() + index) Unknown_Description(static_cast<Unknown_Description&&>(amValue));
     return index;
 }
-}   // namespace ns_BSTArray_Add_MovementControllerNPCSetDescriptions
+}   // namespace ns_BSTArray_Add_MovementControllerActiveSetDescription_Description_256
 
 // @f4 0x140f37030
-namespace ns_BSTArray_Add_MovementControllerNPCSetDescriptions_2 {
+namespace ns_BSTArray_Add_MovementControllerActiveSetDescription_Description_1024 {
 // The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString copy constructor)
 class BSFixedString {
 public:
@@ -3350,7 +3350,7 @@ public:
     }
 
     // Adds amValue at the end; returns its index.  src: PC_PDB_2019 0x140f37030
-    uint32_t BSTArray_Add_MovementControllerNPCSetDescriptions_2(Unknown_Description&& amValue);
+    uint32_t BSTArray_Add_MovementControllerActiveSetDescription_Description_1024(Unknown_Description&& amValue);
 
     BSTSmallArrayHeapAllocatorCore allocator;
     union {
@@ -3360,7 +3360,7 @@ public:
     BSTArrayBase base;
 };
 
-uint32_t Unknown_Array::BSTArray_Add_MovementControllerNPCSetDescriptions_2(Unknown_Description&& amValue)
+uint32_t Unknown_Array::BSTArray_Add_MovementControllerActiveSetDescription_Description_1024(Unknown_Description&& amValue)
 {
     Unknown_Functor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_1024_vftable;
@@ -3370,7 +3370,7 @@ uint32_t Unknown_Array::BSTArray_Add_MovementControllerNPCSetDescriptions_2(Unkn
     new (GetData() + index) Unknown_Description(static_cast<Unknown_Description&&>(amValue));
     return index;
 }
-}   // namespace ns_BSTArray_Add_MovementControllerNPCSetDescriptions_2
+}   // namespace ns_BSTArray_Add_MovementControllerActiveSetDescription_Description_1024
 
 // @f4 0x140f370e0
 namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_16_Add {

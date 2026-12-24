@@ -14,7 +14,7 @@ extern ObjectPool MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
 // The thread's current memory context.
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 
 class BGSSoundCategory;
 
@@ -35,8 +35,8 @@ inline void* Allocate(size_t size)
 
 // Switches the thread's memory context and remembers the previous one.
 struct ContextSwitch {
-    explicit ContextSwitch(int32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    void Restore() { etMemContextS_2 = saved; }
+    explicit ContextSwitch(int32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    void Restore() { etMemContextS = saved; }
     int32_t saved;
 };
 

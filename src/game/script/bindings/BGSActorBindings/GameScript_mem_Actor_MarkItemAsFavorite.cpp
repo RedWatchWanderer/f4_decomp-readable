@@ -13,9 +13,9 @@ class BGSInventoryInterface;
 class FavoritesManager;
 
 // src: PDB 1.10.155  BGSInventoryInterface singleton
-extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_49;
+extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 // src: PDB 1.10.155  FavoritesManager singleton
-extern FavoritesManager* BSTSingletonSDMBase_pinstanceS_121;
+extern FavoritesManager* BSTSingletonSDMBase_pinstanceS_FavoritesManager;
 // src: PDB 1.10.155  TESObjectREFR::pPlayerRefr - the player reference
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 // src: PDB 1.10.155  pPlayer - the player actor
@@ -23,7 +23,7 @@ extern Actor* pPlayer_2;
 // src: RTTI  vftable of BSScript::Internal::CachedErrorMessageImpl<char const *>
 extern const unsigned char BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
 // the shared empty C string the engine substitutes for a null message
-extern const char string_2[];
+extern const char str_empty[];
 
 class BGSInventoryItem;
 class BSStringT;
@@ -136,23 +136,23 @@ extern void BSScript_ICachedErrorMessage_ctor(void* apThis);
 // src: PDB 1.10.155  BSScript::ICachedErrorMessage::~ICachedErrorMessage
 extern void BSScript_ICachedErrorMessage_dtor(void* apThis);
 // src: PDB 1.10.155  BSFixedString::BSFixedString
-extern void BSFixedString_ctor_void(BSFixedString* apThis);
+extern void BSFixedString_ctor(BSFixedString* apThis);
 // src: PDB 1.10.155  BSFixedString::~BSFixedString
 extern void BSFixedString_dtor(BSFixedString* apThis);
 // src: PDB 1.10.155  BSStringT<char,-1,DynamicMemoryManagementPol>::SPrintF
 extern int BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(BSStringT* apThis, const char* apFormat, ...);
 // src: PDB 1.10.155  BSScript::IVirtualMachine::PostErrorToLogger
-extern void BSScript_IVirtualMachine_PostErrorToLogger_char_24_char_24_u_int_BSScript_ErrorLogger_Severity(BSScript::IVirtualMachine* apVM, const char* apMessage, unsigned int auiStackID, int aeSeverity);
+extern void BSScript_IVirtualMachine_PostErrorToLogger_char_24_uint(BSScript::IVirtualMachine* apVM, const char* apMessage, unsigned int auiStackID, int aeSeverity);
 // src: PDB 1.10.155  TESObjectREFR::GetHandle
 extern RefrHandle* TESObjectREFR_GetHandle(TESObjectREFR* apThis, RefrHandle* apResult);
 // src: PDB 1.10.155  InventoryInterface::Handle::Handle
-extern void InventoryInterface_Handle_ctor_BGSInventoryInterface(InventoryInterface::Handle* apThis, const RefrHandle* apHandle, TESForm* apItem);
+extern void InventoryInterface_Handle_ctor_TESBoundObject(InventoryInterface::Handle* apThis, const RefrHandle* apHandle, TESForm* apItem);
 // src: PDB 1.10.155  InventoryInterface::Handle::~Handle
 extern void InventoryInterface_Handle_dtor(InventoryInterface::Handle* apThis);
 // src: PDB 1.10.155  FavoritesManager::CanFavorite
 extern bool FavoritesManager_CanFavorite(FavoritesManager* apThis, TESForm* apItem);
 // src: PDB 1.10.155  FavoritesManager::SetQuickkeyItem
-extern void FavoritesManager_SetQuickkeyItem_InventoryInterface_Handle_u_int_int(FavoritesManager* apThis, InventoryInterface::Handle* apHandle, int aiUnk, int aiHotkey);
+extern void FavoritesManager_SetQuickkeyItem_FavoritesMenu(FavoritesManager* apThis, InventoryInterface::Handle* apHandle, int aiUnk, int aiHotkey);
 // src: PDB 1.10.155  BGSInventoryInterface::IsFavorite
 extern bool BGSInventoryInterface_IsFavorite(BGSInventoryInterface* apThis, unsigned int* apuiID, int aiUnk);
 // src: PDB 1.10.155  TESObjectREFR::HasContainer
@@ -192,7 +192,7 @@ public:
         BSScript_ICachedErrorMessage_ctor(this);
         pVftable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         pMessage = apMessage;
-        BSFixedString_ctor_void(&cachedMessage);
+        BSFixedString_ctor(&cachedMessage);
     }
 
     // Q14: the destructor is written out as a call because the original's body holds no exception frame
@@ -220,7 +220,7 @@ public:
             MemoryManager::Instance().Deallocate(apString, false);
     }
 
-    const char* c_str() const { return pString != nullptr ? pString : string_2; }
+    const char* c_str() const { return pString != nullptr ? pString : str_empty; }
 
     char* pString;            // 0x0
     unsigned short sLen;      // 0x8
@@ -261,7 +261,7 @@ namespace GameScript
 
             if (!apItem->IsBoundObject())
             {
-                BSScript_IVirtualMachine_PostErrorToLogger_char_24_char_24_u_int_BSScript_ErrorLogger_Severity(apVM, "Invalid Favorite Target", auiStackID, BSScript::kError);
+                BSScript_IVirtualMachine_PostErrorToLogger_char_24_uint(apVM, "Invalid Favorite Target", auiStackID, BSScript::kError);
                 return;
             }
 
@@ -286,10 +286,10 @@ namespace GameScript
             // the handle writes a BSPointerHandle into the byte the loop below reuses for its candidate slot
             char copenHotkey;
             InventoryInterface::Handle invHandle;
-            InventoryInterface_Handle_ctor_BGSInventoryInterface(&invHandle, TESObjectREFR_GetHandle(apSelf, (RefrHandle*)&copenHotkey), apItem);
+            InventoryInterface_Handle_ctor_TESBoundObject(&invHandle, TESObjectREFR_GetHandle(apSelf, (RefrHandle*)&copenHotkey), apItem);
 
-            if (FavoritesManager_CanFavorite(BSTSingletonSDMBase_pinstanceS_121, apItem) &&
-                !BGSInventoryInterface_IsFavorite(BSTSingletonSDMBase_pinstanceS_49, &invHandle.uiID, -1))
+            if (FavoritesManager_CanFavorite(BSTSingletonSDMBase_pinstanceS_FavoritesManager, apItem) &&
+                !BGSInventoryInterface_IsFavorite(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, &invHandle.uiID, -1))
             {
                 copenHotkey = (char)aiHotkey;
                 char iSlot = 0;
@@ -324,7 +324,7 @@ namespace GameScript
                 }
 
                 // -2 stands for "no slot chosen", which the manager takes as slot 0
-                FavoritesManager_SetQuickkeyItem_InventoryInterface_Handle_u_int_int(BSTSingletonSDMBase_pinstanceS_121, &invHandle, -1, copenHotkey != -2 ? copenHotkey : 0);
+                FavoritesManager_SetQuickkeyItem_FavoritesMenu(BSTSingletonSDMBase_pinstanceS_FavoritesManager, &invHandle, -1, copenHotkey != -2 ? copenHotkey : 0);
             }
 
             InventoryInterface_Handle_dtor(&invHandle);

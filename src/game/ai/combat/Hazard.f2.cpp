@@ -47,20 +47,20 @@ class ProcessLists {
 public:
   float GetSystemTimeClock() throw();
 };
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 class MemoryContext {
   unsigned previous;
 
 public:
-  MemoryContext(unsigned context) : previous(etMemContextS_2) {
-    etMemContextS_2 = context;
+  MemoryContext(unsigned context) : previous(etMemContextS) {
+    etMemContextS = context;
   }
-  ~MemoryContext() throw() { etMemContextS_2 = previous; }
+  ~MemoryContext() throw() { etMemContextS = previous; }
 };
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 extern float fLastSpawnTime;
-extern ProcessLists *BSTSingletonSDMBase_pinstanceS_15;
-extern bool PerformRadiusCheck_SpawnData(const SpawnData &) throw();
+extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;
+extern bool PerformRadiusCheck(const SpawnData &) throw();
 extern void BSUtilities_GetRotationZToVectorTranspose(const NiPoint3A &, NiMatrix3 &) throw();
 class TESObjectREFR {
 public:
@@ -82,7 +82,7 @@ public:
   };
   static Hazard *Spawn(const SpawnData &) throw();
 };
-extern Hazard::Manager *BSTSingletonSDMBase_pinstanceS_264;
+extern Hazard::Manager *BSTSingletonSDMBase_pinstanceS_Hazard;
 // src: PC_PDB_2019 0x140fbb520
 Hazard *Hazard::Spawn(const SpawnData &arSpawnData) throw() {
   MemoryContext context(0x5b);
@@ -90,20 +90,20 @@ Hazard *Hazard::Spawn(const SpawnData &arSpawnData) throw() {
   if (arSpawnData.pHazard && arSpawnData.pCell) {
     bool canSpawn = arSpawnData.bMustSpawn;
     if (!canSpawn)
-      canSpawn = BSTSingletonSDMBase_pinstanceS_15->GetSystemTimeClock() - fLastSpawnTime >= 0.1f;
-    if (canSpawn && !PerformRadiusCheck_SpawnData(arSpawnData)) {
-      BSTSingletonSDMBase_pinstanceS_264->CheckHazardLimit(arSpawnData);
+      canSpawn = BSTSingletonSDMBase_pinstanceS_ProcessLists->GetSystemTimeClock() - fLastSpawnTime >= 0.1f;
+    if (canSpawn && !PerformRadiusCheck(arSpawnData)) {
+      BSTSingletonSDMBase_pinstanceS_Hazard->CheckHazardLimit(arSpawnData);
       if (arSpawnData.pHazard)
         result = new Hazard(arSpawnData.pHazard, arSpawnData.pCell,
                             arSpawnData.Location, arSpawnData.pActorCause);
       if (result) {
         if (arSpawnData.pHazard->GetData()->IsFlagSet(2)) {
           const float nx = arSpawnData.ImpactNormal.x;
-          if (!(nx == NiPoint3_ZERO_2.x &&
-                arSpawnData.ImpactNormal.y == NiPoint3_ZERO_2.y &&
-                arSpawnData.ImpactNormal.z == NiPoint3_ZERO_2.z)) {
+          if (!(nx == NiPoint3_ZERO.x &&
+                arSpawnData.ImpactNormal.y == NiPoint3_ZERO.y &&
+                arSpawnData.ImpactNormal.z == NiPoint3_ZERO.z)) {
             NiMatrix3 rotation;
-            if (NiPoint3_ZERO_2 == arSpawnData.ForwardVector)
+            if (NiPoint3_ZERO == arSpawnData.ForwardVector)
               BSUtilities_GetRotationZToVectorTranspose(arSpawnData.ImpactNormal, rotation);
             else {
               NiPoint3 LeftVec =
@@ -127,7 +127,7 @@ Hazard *Hazard::Spawn(const SpawnData &arSpawnData) throw() {
           }
         }
         result->Initialize();
-        float now = BSTSingletonSDMBase_pinstanceS_15->GetSystemTimeClock();
+        float now = BSTSingletonSDMBase_pinstanceS_ProcessLists->GetSystemTimeClock();
         if (arSpawnData.bPersistent) {
           fLastSpawnTime = now;
           result->fLifetime = -1.f;
@@ -140,7 +140,7 @@ Hazard *Hazard::Spawn(const SpawnData &arSpawnData) throw() {
                               ? arSpawnData.fRadius
                               : arSpawnData.pHazard->fRadius;
         result->fMagnitude = arSpawnData.fMagnitude;
-        BSTSingletonSDMBase_pinstanceS_264->Add(result);
+        BSTSingletonSDMBase_pinstanceS_Hazard->Add(result);
       }
     }
   }
@@ -162,14 +162,14 @@ struct Object
 	unsigned int u148;
 };
 
-extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_17;
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern unsigned __int64 TaskQueueInterface_pInstance;
 unsigned char TESDataHandler_IsFormIDCreated(unsigned __int64, unsigned int);
 void TaskQueueInterface_QueueKillHazard(unsigned __int64, Object*);
 
 void Hazard_HandleExpiredReference(Object* apThis)
 {
-	unsigned char r0 = TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_17, apThis->u14);
+	unsigned char r0 = TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, apThis->u14);
 	if ((unsigned char)r0)
 	{
 	if (0.0f <= apThis->f120)

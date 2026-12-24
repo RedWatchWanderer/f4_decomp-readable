@@ -1,4 +1,5 @@
 // Functions of shared/formcomponents/BGSMod_Template in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <string.h>
 #include "BSScrapArray.h"
@@ -765,7 +766,7 @@ extern "C"
 {
     int TESFile_GetTESChunk(TESFile* pFile);
     bool TESFile_NextChunk(TESFile* pFile);
-    bool TESFile_GetChunkData_void_u_int(TESFile* pFile, void* pData, unsigned int uiSize);
+    bool TESFile_GetChunkData_uint(TESFile* pFile, void* pData, unsigned int uiSize);
     void TESFullName_LoadFullNameChunk(void* pFullName, TESFile* pFile);
     void BGSMod_Template_Item_Data_Load(void* pData, BSStreamer::ScrapStreamer* pStream);
     void BGSMod_Container_Set(void* pContainer, const void* pData);
@@ -785,7 +786,7 @@ void BGSMod::Template::Item::Load(TESFile* apFile)
 
     if (uiChunk == 0x4d54424f)
     {
-        TESFile_GetChunkData_void_u_int(apFile, &data.uiUnk10, 8);
+        TESFile_GetChunkData_uint(apFile, &data.uiUnk10, 8);
         TESFile_NextChunk(apFile);
         uiChunk = (unsigned int)TESFile_GetTESChunk(apFile);
     }
@@ -809,7 +810,7 @@ void BGSMod::Template::Item::Load(TESFile* apFile)
     BSStreamer_ScrapAllocator_Allocate(&stream);
     stream.pCursor = (unsigned char*)stream.pBuffer;
     stream.usVersion = apFile->m_currentform.usVersion;
-    TESFile_GetChunkData_void_u_int(apFile, stream.pCursor, stream.uiSize);
+    TESFile_GetChunkData_uint(apFile, stream.pCursor, stream.uiSize);
 
     BGSMod_Template_Item_Data_Load(&data, &stream);
     BGSMod::Container::Set(data);
@@ -1080,12 +1081,12 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 
 class BSFixedString;
-void BGSLocalizedString_ctor_void(BSFixedString*) throw();
+void BGSLocalizedString_ctor(BSFixedString*) throw();
 
 class BSFixedString {
 public:
     struct EmptyName {};
-    BSFixedString(EmptyName) throw() { BGSLocalizedString_ctor_void(this); }
+    BSFixedString(EmptyName) throw() { BGSLocalizedString_ctor(this); }
 private:
     const char* data;
 };
@@ -1184,23 +1185,23 @@ BGSMod::Template::Item* Parent::BGSMod_Template_Items_Add(void* arg)
 }   // namespace ns_BGSMod_Template_Items_Add
 
 // @f4 0x140051be0
-namespace ns_lambda_3917b636_operator_call_BGSMod_Template {
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+namespace ns_BGSMod_Template_lambda_3917b636_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_3917b636_operator_call_BGSMod_Template(const uint32_t& key, void* const& item)
+bool BGSMod_Template_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_BGSMod_Template
+}   // namespace ns_BGSMod_Template_lambda_3917b636_operator_call
 
 // @f4 0x140051c30
-namespace ns_lambda_4b841932_operator_call_BGSMod_Template {
+namespace ns_BGSMod_Template_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1208,26 +1209,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_BGSMod_Template(void* context, ManagedObject* const& object)
+bool BGSMod_Template_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_BGSMod_Template
+}   // namespace ns_BGSMod_Template_lambda_4b841932_operator_call
 
 // @f4 0x140051cb0
-namespace ns_lambda_d914c5b5_operator_call {
+namespace ns_BGSMod_Template_lambda_d914c5b5_operator_call {
 class VisitedOwnedObject {
 public:
     virtual ~VisitedOwnedObject();
@@ -1240,10 +1241,10 @@ int DeleteOwnedObjectVisitor(void* context, VisitedOwnedObject* object)
     delete object;
     return 1;
 }
-}   // namespace ns_lambda_d914c5b5_operator_call
+}   // namespace ns_BGSMod_Template_lambda_d914c5b5_operator_call
 
 // @f4 0x140051ce0
-namespace ns_lambda_d914c5b5_helper_func_cdecl {
+namespace ns_BGSMod_Template_lambda_d914c5b5_helper_func_cdecl {
 class VisitedOwnedObject {
 public:
     virtual ~VisitedOwnedObject();
@@ -1255,10 +1256,10 @@ int DeleteOwnedObjectAndContinue(VisitedOwnedObject* object)
     delete object;
     return 1;
 }
-}   // namespace ns_lambda_d914c5b5_helper_func_cdecl
+}   // namespace ns_BGSMod_Template_lambda_d914c5b5_helper_func_cdecl
 
 // @f4 0x140051d40
-namespace ns_lambda_00bed3d4_operator_call {
+namespace ns_BGSMod_Template_lambda_00bed3d4_operator_call {
 struct StatusQueryContext { uint8_t* result; void* subject; };
 class TESForm {
 public:
@@ -1279,10 +1280,10 @@ uint32_t EvaluateFlaggedFormQuery(StatusQueryContext* context, const TESForm* fo
         *context->result = INSTANCE_FILTER_GetKeywordChance(context->subject) != 0;
     return *context->result != 0;
 }
-}   // namespace ns_lambda_00bed3d4_operator_call
+}   // namespace ns_BGSMod_Template_lambda_00bed3d4_operator_call
 
 // @f4 0x140051db0
-namespace ns_lambda_28742b73_operator_call {
+namespace ns_BGSMod_Template_lambda_28742b73_operator_call {
 struct StatusQueryContext { uint8_t* result; void* subject; };
 extern uint8_t BGSMod_Template_Item_HasNameKeyword(void* subject);
 
@@ -1293,11 +1294,11 @@ uint32_t EvaluateThresholdStatusQuery(StatusQueryContext* context, const void* o
         *context->result = BGSMod_Template_Item_HasNameKeyword(context->subject);
     return *context->result != 0;
 }
-}   // namespace ns_lambda_28742b73_operator_call
+}   // namespace ns_BGSMod_Template_lambda_28742b73_operator_call
 
 // @f4 0x140051e10
-namespace ns_lambda_65b5a54b_operator_call {
-// lambda_65b5a54b_operator_call
+namespace ns_BGSMod_Template_lambda_65b5a54b_operator_call {
+// BGSMod_Template_lambda_65b5a54b_operator_call
 // <lambda_65b5a54b8964b25f612e3b6b1459c04e>::operator()  // src: PDB 1.10.155
 
 namespace BSRandom {
@@ -1320,7 +1321,7 @@ struct ChoiceClosure {
     unsigned int* result;
 };
 
-void lambda_65b5a54b_operator_call(ChoiceClosure* self) {
+void BGSMod_Template_lambda_65b5a54b_operator_call(ChoiceClosure* self) {
     ChoiceData* data = self->data;
     if (self->data->count == 0) {
         *self->result = 0;
@@ -1329,42 +1330,42 @@ void lambda_65b5a54b_operator_call(ChoiceClosure* self) {
     unsigned int index = BSRandom::UnsignedInt(data->countReload);
     *self->result = data->values[index];
 }
-}   // namespace ns_lambda_65b5a54b_operator_call
+}   // namespace ns_BGSMod_Template_lambda_65b5a54b_operator_call
 
 // @f4 0x140051e80
-namespace ns_lambda_eeafc5c1_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS;
+namespace ns_BGSMod_Template_lambda_eeafc5c1_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_eeafc5c1_operator_call(const uint32_t& key, void* const& item)
+bool BGSMod_Template_lambda_eeafc5c1_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(static_cast<char*>(BSTSingletonSDMBase_pinstanceS) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_eeafc5c1_operator_call
+}   // namespace ns_BGSMod_Template_lambda_eeafc5c1_operator_call
 
 // @f4 0x140051f00
-namespace ns_lambda_197e5cb6_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSMod_Template_lambda_197e5cb6_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_197e5cb6_operator_call(const uint32_t& key, void* const& item)
+bool BGSMod_Template_lambda_197e5cb6_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_197e5cb6_operator_call
+}   // namespace ns_BGSMod_Template_lambda_197e5cb6_operator_call
 
 // @f4 0x140051f90
-namespace ns_lambda_cbf8e69c_operator_call {
+namespace ns_BGSMod_Template_lambda_cbf8e69c_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1372,26 +1373,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_cbf8e69c_operator_call(void* context, ManagedObject* const& object)
+bool BGSMod_Template_lambda_cbf8e69c_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_cbf8e69c_operator_call
+}   // namespace ns_BGSMod_Template_lambda_cbf8e69c_operator_call
 
 // @f4 0x140051fe0
-namespace ns_lambda_cbf8e69c_helper_func_cdecl {
+namespace ns_BGSMod_Template_lambda_cbf8e69c_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1399,48 +1400,48 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_cbf8e69c_helper_func_cdecl(ManagedObject* const& object)
+bool BGSMod_Template_lambda_cbf8e69c_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_cbf8e69c_helper_func_cdecl
+}   // namespace ns_BGSMod_Template_lambda_cbf8e69c_helper_func_cdecl
 
 // @f4 0x140052060
-namespace ns_lambda_875ebd44_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSMod_Template_lambda_875ebd44_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_875ebd44_operator_call(void*, void* entry)
+bool BGSMod_Template_lambda_875ebd44_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_875ebd44_operator_call
+}   // namespace ns_BGSMod_Template_lambda_875ebd44_operator_call
 
 // @f4 0x140052080
-namespace ns_lambda_875ebd44_helper_func_cdecl {
+namespace ns_BGSMod_Template_lambda_875ebd44_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_875ebd44_helper_func_cdecl(void** handle)
+bool BGSMod_Template_lambda_875ebd44_helper_func_cdecl(void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_875ebd44_helper_func_cdecl
+}   // namespace ns_BGSMod_Template_lambda_875ebd44_helper_func_cdecl
 
 // @f4 0x140052110
 namespace ns_BSTArray_ForEach_lambda_d914c5b5 {
@@ -1526,16 +1527,176 @@ void INSTANCE_FILTER_ForEachKeywordChance_lambda_28742b73(KeywordList* list, Mat
 }
 }   // namespace ns_INSTANCE_FILTER_ForEachKeywordChance_lambda_28742b73
 
+// @f4 0x1400521e0
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+namespace ns_BGSMod_Template_Item_ForNameKeyword_lambda_00bed3d4 {
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+
+// src: PDB 1.10.155 0x1400521e0 (function name and the parameters)
+// src: PDB 1.10.155 (class, struct, member, method, enumerator and layout of the stand-in types; untouched ranges are gaps named by their offset)
+
+// src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
+namespace BSContainer
+{
+    enum ForEachResult
+    {
+        Stop = 0,
+        Continue = 1,
+        SkipChildren = 2
+    };
+}
+
+// src: PDB 1.10.155 (class template over the kit's allocator and base: the index operator)
+template <class T, class TAllocator>
+class BSTArray : protected TAllocator, public BSTArrayBase
+{
+public:
+    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
+    const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(this->QBuffer())[auiIndex]; }
+};
+
+// src: PDB 1.10.155 (base, member, the restricted-keyword test; the size, 0x28)
+class BGSKeyword : public TESForm
+{
+public:
+    bool QRestrictedKeyword() const { return ((iFormFlags >> 15) & 1) ? true : false; }
+
+    BSFixedString cFormEditorID;  // 20
+};
+
+// src: PDB 1.10.155 (struct, members, GetKeywordChance with its parameter; the size, 0x28)
+struct INSTANCE_FILTER
+{
+    unsigned int GetKeywordChance(BGSKeyword* apKeyword) const;
+
+    unsigned int uiLevelOverride;      // 00
+    unsigned char cTierStartLevel;     // 04
+    unsigned char cAltLevelsPerTier;   // 05
+    bool bEpic;                        // 06
+    unsigned char unknown007;          // 07
+    uint8_t unknown008[0x20];          // 08
+};
+
+// src: PDB 1.10.155 (base, virtual slots 7 and 8, member; the size, 0x10)
+class TESFullName : public BaseFormComponent
+{
+public:
+    virtual unsigned int GetFullNameLength() const;
+    virtual const char* GetFullName() const;
+
+    uint8_t unknown008[0x8];  // 08
+};
+
+class lambda_00bed3d4bc4d503c5df92f8c14dfc872;
+
+namespace BGSMod
+{
+    // src: PDB 1.10.155 (the BSTDataBuffer<2, BSDataBufferHeapAllocator> base's members; the size, 0x10)
+    class Container
+    {
+    public:
+        void* pBuffer;             // 00
+        unsigned int uiSize;       // 08
+        uint8_t unknown00c[0x4];   // 0c
+    };
+
+    namespace Template
+    {
+        class Items;
+
+        // src: PDB 1.10.155 (bases, the destructor, GetParentItem, members at their offsets; the size, 0x38)
+        class Item : public TESFullName, public Container
+        {
+        public:
+            virtual ~Item();
+
+            Item* GetParentItem() const;
+
+            // BGSMod::Template::Item::ForNameKeyword<<lambda_00bed3d4bc4d503c5df92f8c14dfc872> > (src: PDB 1.10.155 0x1400521e0): the
+            // shared map has no name for this template instance, so it is reached through its placeholder.
+            void ForNameKeyword(lambda_00bed3d4bc4d503c5df92f8c14dfc872 aFunctor, bool abRecurse) const;
+
+            Items* pParentTemplate;         // 20
+            BGSKeyword** pNameKeywordA;     // 28
+            unsigned short usParent;        // 30
+            unsigned char cLevelMin;        // 32
+            unsigned char cLevelMax;        // 33
+            unsigned char cKeywords;        // 34
+            unsigned char cTierStartLevel;  // 35
+            unsigned char cAltLevelsPerTier;  // 36
+            bool bDefault : 1;              // 37 bit 0
+            bool bFullNameEditorOnly : 1;   // 37 bit 1
+        };
+
+        // src: PDB 1.10.155 (base, member; the size, 0x20)
+        class Items : public BaseFormComponent
+        {
+        public:
+            BSTArray<Item*, BSTArrayHeapAllocator> ItemA;  // 08
+        };
+    }
+}
+
+// The lambda of this function, written out as the closure the compiler generates (its captures and its call operator), because the checker binds only placeholders.
+// The function is BGSMod::Template::Item::PassesFilter. It records whether the keyword passes the filter and stops the iteration when it does not.
+// src: PDB 1.10.155 (the closure's captures and its call operator with its parameter)
+class lambda_00bed3d4bc4d503c5df92f8c14dfc872
+{
+public:
+    lambda_00bed3d4bc4d503c5df92f8c14dfc872(bool& _Bpasses, const INSTANCE_FILTER& _ArFilter) : bpasses(_Bpasses), arFilter(_ArFilter) {}
+
+    BSContainer::ForEachResult operator()(BGSKeyword* apKey) const
+    {
+        if (apKey && apKey->QRestrictedKeyword())
+            bpasses = arFilter.GetKeywordChance(apKey) != 0;
+        return bpasses ? BSContainer::Continue : BSContainer::Stop;
+    }
+
+    bool& bpasses;                      // 00
+    const INSTANCE_FILTER& arFilter;    // 08
+};
+
+// src: PC_PDB_2019 0x140050bd0
+inline BGSMod::Template::Item* BGSMod::Template::Item::GetParentItem() const
+{
+    if (pParentTemplate && usParent != 0xffff)
+        return pParentTemplate->ItemA[usParent];
+    return 0;
+}
+
+// src: PDB 1.10.155 0x1400521e0
+void BGSMod::Template::Item::ForNameKeyword(lambda_00bed3d4bc4d503c5df92f8c14dfc872 aFunctor, bool abRecurse) const
+{
+    if (cKeywords)  // Q14: a redundant test of the key count (the loop below already ends at zero), kept for the bytes; without it the target DIFFERS (measured)
+    {
+        for (unsigned int uiKeyword = 0; uiKeyword < cKeywords; ++uiKeyword)
+        {
+            if (aFunctor(pNameKeywordA[uiKeyword]) != BSContainer::Continue)
+                return;
+        }
+    }
+
+    Item* pParentItem = 0;
+    if (abRecurse)
+    {
+        pParentItem = abRecurse ? GetParentItem() : 0;  // Q14: abRecurse is already known here, tested again for the bytes; without it the target DIFFERS (measured)
+        if (pParentItem)
+            pParentItem->ForNameKeyword(aFunctor, abRecurse);
+    }
+}
+}   // namespace ns_BGSMod_Template_Item_ForNameKeyword_lambda_00bed3d4
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+
 // @f4 0x1400522d0
 namespace ns_RandomElement_unsigned_int_BSScrapArrayAllocator {
 struct ScrapArrayStorage { void* heap; void* data; uint32_t capacity; };
 struct ScrapValueArray { ScrapArrayStorage allocator; BSTArrayBase elements; };
-extern uint32_t BSRandom_UnsignedInt_u_int(uint32_t count);
+extern uint32_t BSRandom_UnsignedInt_uint(uint32_t count);
 
 // src: reasoned name; returns a randomly selected value slot from the array.
 uint32_t* ChooseScrapValueSlot(ScrapValueArray* array)
 {
-    uint32_t index = BSRandom_UnsignedInt_u_int(array->elements.size);
+    uint32_t index = BSRandom_UnsignedInt_uint(array->elements.size);
     return static_cast<uint32_t*>(array->allocator.data) + index;
 }
 }   // namespace ns_RandomElement_unsigned_int_BSScrapArrayAllocator
@@ -1561,7 +1722,7 @@ ManagedBufferCursor* InitializeManagedBufferCursor(ManagedBufferCursor* buffer, 
 }   // namespace ns_BSStreamer_BaseT_BSStreamer_ScrapAllocator_ctor
 
 // @f4 0x140052390
-namespace ns_BGSMod_Template_Item_ctor_BGSMod_Template_Item_Data {
+namespace ns_BGSMod_Template_Item_ctor_Data_2 {
 class BGSKeyword;
 
 class BGSLocalizedString {
@@ -1641,10 +1802,10 @@ BGSMod::Template::Item::Item(BGSMod::Template::Item::Data& arData)
 {
     Set(arData);
 }
-}   // namespace ns_BGSMod_Template_Item_ctor_BGSMod_Template_Item_Data
+}   // namespace ns_BGSMod_Template_Item_ctor_Data_2
 
 // @f4 0x1400523f0
-namespace ns_BGSMod_Template_Item_ctor_void {
+namespace ns_BGSMod_Template_Item_ctor {
 class BGSLocalizedString { public: BGSLocalizedString(); unsigned long long unk00; };
 class TESFullName { public: TESFullName() {} virtual ~TESFullName() {} BGSLocalizedString fullName; };
 namespace BGSMod
@@ -1686,7 +1847,7 @@ namespace BGSMod
         }
     }
 }
-}   // namespace ns_BGSMod_Template_Item_ctor_void
+}   // namespace ns_BGSMod_Template_Item_ctor
 
 // @f4 0x140052450
 namespace ns_BSStreamer_ScrapAllocator_ctor {
@@ -1725,7 +1886,7 @@ ManagedBufferCursor* BSStreamer_ScrapStreamer_ctor(ManagedBufferCursor* buffer, 
 // @f4 0x1400524a0
 namespace ns_TESFullName_ctor {
 struct BSFixedStringCS { const char* data; };
-extern void BGSLocalizedString_ctor_void(BSFixedStringCS* string);
+extern void BGSLocalizedString_ctor(BSFixedStringCS* string);
 class TESFullName {
 public:
     TESFullName();
@@ -1736,7 +1897,7 @@ public:
 // src: RTTI for TESFullName; initializes its full-name string.
 TESFullName::TESFullName()
 {
-    BGSLocalizedString_ctor_void(&fullName);
+    BGSLocalizedString_ctor(&fullName);
 }
 }   // namespace ns_TESFullName_ctor
 
@@ -2006,12 +2167,12 @@ void BGSMod_Template_ItemPtrArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_BGSMod_Template_Item_BSTArrayHeapAllocator_Clear
 
 // @f4 0x1400528d0
-namespace ns_BGSMod_Template_Items_CopyComponent_BaseFormComponent {
+namespace ns_BGSMod_Template_Items_CopyComponent {
 // Does nothing (an empty override or callback).
 void BGSMod_Template_Items_CopyComponent()
 {
 }
-}   // namespace ns_BGSMod_Template_Items_CopyComponent_BaseFormComponent
+}   // namespace ns_BGSMod_Template_Items_CopyComponent
 
 // @f4 0x1400528e0
 namespace ns_BSTArray_BGSMod_Template_Item_BSTArrayHeapAllocator_DestructItems {
@@ -2081,7 +2242,7 @@ uint16_t Object::TESFile_GetFormVersion()
 }   // namespace ns_TESFile_GetFormVersion
 
 // @f4 0x140052980
-namespace ns_TESFullName_GetFullName_void {
+namespace ns_TESFullName_GetFullName_BGSMod_Template {
 struct Object;
 
 struct Object
@@ -2092,14 +2253,14 @@ struct Object
 
 void BGSLocalizedString_QString(void*);
 
-void TESFullName_GetFullName_void(Object* apArg1)
+void TESFullName_GetFullName_BGSMod_Template(Object* apArg1)
 {
     BGSLocalizedString_QString(&apArg1->m8);
 }
-}   // namespace ns_TESFullName_GetFullName_void
+}   // namespace ns_TESFullName_GetFullName_BGSMod_Template
 
 // @f4 0x140052990
-namespace ns_TESFullName_GetFullNameLength_void {
+namespace ns_TESFullName_GetFullNameLength_BGSMod_Template {
 struct Object;
 
 struct Object
@@ -2110,11 +2271,11 @@ struct Object
 
 extern "C" uint32_t BGSLocalizedString_QLength(void*);
 
-void TESFullName_GetFullNameLength_void(Object* apArg1)
+void TESFullName_GetFullNameLength_BGSMod_Template(Object* apArg1)
 {
     BGSLocalizedString_QLength(&apArg1->m8);
 }
-}   // namespace ns_TESFullName_GetFullNameLength_void
+}   // namespace ns_TESFullName_GetFullNameLength_BGSMod_Template
 
 // @f4 0x1400529a0
 namespace ns_BGSMod_Template_Item_HasNameKeyword {
@@ -2307,10 +2468,10 @@ void BGSMod_Template_ItemPtrArray::SetAllocSize(uint32_t newSize)
 // @f4 0x1429a28e0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSMod_Template {
 extern unsigned char EmptyIdentifierSC_BGSMod_Template[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_BGSMod_Template()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BGSMod_Template, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSMod_Template, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSMod_Template

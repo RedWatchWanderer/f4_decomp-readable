@@ -6,7 +6,7 @@
 #include <memory>
 
 // @f4 0x14043ccb0
-namespace ns_Find_TESObjectREFR_Events_147 {
+namespace ns_Find_TESTrackedStatsEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESTrackedStatsEvent;  // BSTEventSink<TESTrackedStatsEvent>
 
 // BSTArray<BSTEventSink<TESTrackedStatsEvent>*, BSTArrayHeapAllocator>
@@ -20,7 +20,7 @@ struct BSTEventSinkTESTrackedStatsEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESObjectREFR_Events_147(BSTEventSinkTESTrackedStatsEventPtrArray& array, BSTEventSinkTESTrackedStatsEvent*& key, uint32_t start, BSTEventSinkTESTrackedStatsEventEqualFunctor& equal)
+uint32_t Find_TESTrackedStatsEvent_ArrayEqualFunctor(BSTEventSinkTESTrackedStatsEventPtrArray& array, BSTEventSinkTESTrackedStatsEvent*& key, uint32_t start, BSTEventSinkTESTrackedStatsEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
@@ -30,10 +30,10 @@ uint32_t Find_TESObjectREFR_Events_147(BSTEventSinkTESTrackedStatsEventPtrArray&
     }
     return index;
 }
-}   // namespace ns_Find_TESObjectREFR_Events_147
+}   // namespace ns_Find_TESTrackedStatsEvent_ArrayEqualFunctor
 
 // @f4 0x14043cd00
-namespace ns_Find_TESObjectREFR_Events_148 {
+namespace ns_Find_BSTEventSink_TESTrackedStatsEvent {
 struct BSTEventSinkTESTrackedStatsEvent;  // BSTEventSink<TESTrackedStatsEvent>
 
 // BSTArray<BSTEventSink<TESTrackedStatsEvent>*, BSTArrayHeapAllocator>
@@ -42,7 +42,7 @@ struct BSTEventSinkTESTrackedStatsEventPtrArray : BSTArrayHeapAllocator, BSTArra
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_TESObjectREFR_Events_148(BSTEventSinkTESTrackedStatsEventPtrArray& array, BSTEventSinkTESTrackedStatsEvent*& key)
+uint32_t Find_BSTEventSink_TESTrackedStatsEvent(BSTEventSinkTESTrackedStatsEventPtrArray& array, BSTEventSinkTESTrackedStatsEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -52,10 +52,10 @@ uint32_t Find_TESObjectREFR_Events_148(BSTEventSinkTESTrackedStatsEventPtrArray&
     }
     return index;
 }
-}   // namespace ns_Find_TESObjectREFR_Events_148
+}   // namespace ns_Find_BSTEventSink_TESTrackedStatsEvent
 
 // @f4 0x14043cd50
-namespace ns_Find_TESObjectREFR_Events_149 {
+namespace ns_Find_TESTrapHitEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESTrapHitEvent;  // BSTEventSink<TESTrapHitEvent>
 
 // BSTArray<BSTEventSink<TESTrapHitEvent>*, BSTArrayHeapAllocator>
@@ -69,7 +69,7 @@ struct BSTEventSinkTESTrapHitEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESObjectREFR_Events_149(BSTEventSinkTESTrapHitEventPtrArray& array, BSTEventSinkTESTrapHitEvent*& key, uint32_t start, BSTEventSinkTESTrapHitEventEqualFunctor& equal)
+uint32_t Find_TESTrapHitEvent_ArrayEqualFunctor(BSTEventSinkTESTrapHitEventPtrArray& array, BSTEventSinkTESTrapHitEvent*& key, uint32_t start, BSTEventSinkTESTrapHitEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
@@ -79,10 +79,10 @@ uint32_t Find_TESObjectREFR_Events_149(BSTEventSinkTESTrapHitEventPtrArray& arra
     }
     return index;
 }
-}   // namespace ns_Find_TESObjectREFR_Events_149
+}   // namespace ns_Find_TESTrapHitEvent_ArrayEqualFunctor
 
 // @f4 0x14043cda0
-namespace ns_Find_TESObjectREFR_Events_150 {
+namespace ns_Find_BSTEventSink_TESTrapHitEvent {
 struct BSTEventSinkTESTrapHitEvent;  // BSTEventSink<TESTrapHitEvent>
 
 // BSTArray<BSTEventSink<TESTrapHitEvent>*, BSTArrayHeapAllocator>
@@ -91,7 +91,7 @@ struct BSTEventSinkTESTrapHitEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_TESObjectREFR_Events_150(BSTEventSinkTESTrapHitEventPtrArray& array, BSTEventSinkTESTrapHitEvent*& key)
+uint32_t Find_BSTEventSink_TESTrapHitEvent(BSTEventSinkTESTrapHitEventPtrArray& array, BSTEventSinkTESTrapHitEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -101,10 +101,10 @@ uint32_t Find_TESObjectREFR_Events_150(BSTEventSinkTESTrapHitEventPtrArray& arra
     }
     return index;
 }
-}   // namespace ns_Find_TESObjectREFR_Events_150
+}   // namespace ns_Find_BSTEventSink_TESTrapHitEvent
 
 // @f4 0x14043cdf0
-namespace ns_Find_TESObjectREFR_Events_151 {
+namespace ns_Find_TESTriggerEnterEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESTriggerEnterEvent;  // BSTEventSink<TESTriggerEnterEvent>
 
 // BSTArray<BSTEventSink<TESTriggerEnterEvent>*, BSTArrayHeapAllocator>
@@ -118,7 +118,7 @@ struct BSTEventSinkTESTriggerEnterEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESObjectREFR_Events_151(BSTEventSinkTESTriggerEnterEventPtrArray& array, BSTEventSinkTESTriggerEnterEvent*& key, uint32_t start, BSTEventSinkTESTriggerEnterEventEqualFunctor& equal)
+uint32_t Find_TESTriggerEnterEvent_ArrayEqualFunctor(BSTEventSinkTESTriggerEnterEventPtrArray& array, BSTEventSinkTESTriggerEnterEvent*& key, uint32_t start, BSTEventSinkTESTriggerEnterEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
@@ -128,10 +128,10 @@ uint32_t Find_TESObjectREFR_Events_151(BSTEventSinkTESTriggerEnterEventPtrArray&
     }
     return index;
 }
-}   // namespace ns_Find_TESObjectREFR_Events_151
+}   // namespace ns_Find_TESTriggerEnterEvent_ArrayEqualFunctor
 
 // @f4 0x14043ce40
-namespace ns_Find_TESObjectREFR_Events_152 {
+namespace ns_Find_BSTEventSink_TESTriggerEnterEvent {
 struct BSTEventSinkTESTriggerEnterEvent;  // BSTEventSink<TESTriggerEnterEvent>
 
 // BSTArray<BSTEventSink<TESTriggerEnterEvent>*, BSTArrayHeapAllocator>
@@ -140,7 +140,7 @@ struct BSTEventSinkTESTriggerEnterEventPtrArray : BSTArrayHeapAllocator, BSTArra
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_TESObjectREFR_Events_152(BSTEventSinkTESTriggerEnterEventPtrArray& array, BSTEventSinkTESTriggerEnterEvent*& key)
+uint32_t Find_BSTEventSink_TESTriggerEnterEvent(BSTEventSinkTESTriggerEnterEventPtrArray& array, BSTEventSinkTESTriggerEnterEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -150,10 +150,10 @@ uint32_t Find_TESObjectREFR_Events_152(BSTEventSinkTESTriggerEnterEventPtrArray&
     }
     return index;
 }
-}   // namespace ns_Find_TESObjectREFR_Events_152
+}   // namespace ns_Find_BSTEventSink_TESTriggerEnterEvent
 
 // @f4 0x14043ce90
-namespace ns_Find_TESObjectREFR_Events_153 {
+namespace ns_Find_TESTriggerEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESTriggerEvent;  // BSTEventSink<TESTriggerEvent>
 
 // BSTArray<BSTEventSink<TESTriggerEvent>*, BSTArrayHeapAllocator>
@@ -167,7 +167,7 @@ struct BSTEventSinkTESTriggerEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESObjectREFR_Events_153(BSTEventSinkTESTriggerEventPtrArray& array, BSTEventSinkTESTriggerEvent*& key, uint32_t start, BSTEventSinkTESTriggerEventEqualFunctor& equal)
+uint32_t Find_TESTriggerEvent_ArrayEqualFunctor(BSTEventSinkTESTriggerEventPtrArray& array, BSTEventSinkTESTriggerEvent*& key, uint32_t start, BSTEventSinkTESTriggerEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
@@ -177,10 +177,10 @@ uint32_t Find_TESObjectREFR_Events_153(BSTEventSinkTESTriggerEventPtrArray& arra
     }
     return index;
 }
-}   // namespace ns_Find_TESObjectREFR_Events_153
+}   // namespace ns_Find_TESTriggerEvent_ArrayEqualFunctor
 
 // @f4 0x14043cee0
-namespace ns_Find_TESObjectREFR_Events_154 {
+namespace ns_Find_BSTEventSink_TESTriggerEvent {
 struct BSTEventSinkTESTriggerEvent;  // BSTEventSink<TESTriggerEvent>
 
 // BSTArray<BSTEventSink<TESTriggerEvent>*, BSTArrayHeapAllocator>
@@ -189,7 +189,7 @@ struct BSTEventSinkTESTriggerEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_TESObjectREFR_Events_154(BSTEventSinkTESTriggerEventPtrArray& array, BSTEventSinkTESTriggerEvent*& key)
+uint32_t Find_BSTEventSink_TESTriggerEvent(BSTEventSinkTESTriggerEventPtrArray& array, BSTEventSinkTESTriggerEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -199,10 +199,10 @@ uint32_t Find_TESObjectREFR_Events_154(BSTEventSinkTESTriggerEventPtrArray& arra
     }
     return index;
 }
-}   // namespace ns_Find_TESObjectREFR_Events_154
+}   // namespace ns_Find_BSTEventSink_TESTriggerEvent
 
 // @f4 0x14043cf30
-namespace ns_Find_TESObjectREFR_Events_155 {
+namespace ns_Find_TESTriggerLeaveEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESTriggerLeaveEvent;  // BSTEventSink<TESTriggerLeaveEvent>
 
 // BSTArray<BSTEventSink<TESTriggerLeaveEvent>*, BSTArrayHeapAllocator>
@@ -216,7 +216,7 @@ struct BSTEventSinkTESTriggerLeaveEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESObjectREFR_Events_155(BSTEventSinkTESTriggerLeaveEventPtrArray& array, BSTEventSinkTESTriggerLeaveEvent*& key, uint32_t start, BSTEventSinkTESTriggerLeaveEventEqualFunctor& equal)
+uint32_t Find_TESTriggerLeaveEvent_ArrayEqualFunctor(BSTEventSinkTESTriggerLeaveEventPtrArray& array, BSTEventSinkTESTriggerLeaveEvent*& key, uint32_t start, BSTEventSinkTESTriggerLeaveEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
@@ -226,10 +226,10 @@ uint32_t Find_TESObjectREFR_Events_155(BSTEventSinkTESTriggerLeaveEventPtrArray&
     }
     return index;
 }
-}   // namespace ns_Find_TESObjectREFR_Events_155
+}   // namespace ns_Find_TESTriggerLeaveEvent_ArrayEqualFunctor
 
 // @f4 0x14043cf80
-namespace ns_Find_TESObjectREFR_Events_156 {
+namespace ns_Find_BSTEventSink_TESTriggerLeaveEvent {
 struct BSTEventSinkTESTriggerLeaveEvent;  // BSTEventSink<TESTriggerLeaveEvent>
 
 // BSTArray<BSTEventSink<TESTriggerLeaveEvent>*, BSTArrayHeapAllocator>
@@ -238,7 +238,7 @@ struct BSTEventSinkTESTriggerLeaveEventPtrArray : BSTArrayHeapAllocator, BSTArra
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_TESObjectREFR_Events_156(BSTEventSinkTESTriggerLeaveEventPtrArray& array, BSTEventSinkTESTriggerLeaveEvent*& key)
+uint32_t Find_BSTEventSink_TESTriggerLeaveEvent(BSTEventSinkTESTriggerLeaveEventPtrArray& array, BSTEventSinkTESTriggerLeaveEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -248,10 +248,10 @@ uint32_t Find_TESObjectREFR_Events_156(BSTEventSinkTESTriggerLeaveEventPtrArray&
     }
     return index;
 }
-}   // namespace ns_Find_TESObjectREFR_Events_156
+}   // namespace ns_Find_BSTEventSink_TESTriggerLeaveEvent
 
 // @f4 0x14043cfd0
-namespace ns_Find_TESObjectREFR_Events_157 {
+namespace ns_Find_TESUniqueIDChangeEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESUniqueIDChangeEvent;  // BSTEventSink<TESUniqueIDChangeEvent>
 
 // BSTArray<BSTEventSink<TESUniqueIDChangeEvent>*, BSTArrayHeapAllocator>
@@ -265,7 +265,7 @@ struct BSTEventSinkTESUniqueIDChangeEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESObjectREFR_Events_157(BSTEventSinkTESUniqueIDChangeEventPtrArray& array, BSTEventSinkTESUniqueIDChangeEvent*& key, uint32_t start, BSTEventSinkTESUniqueIDChangeEventEqualFunctor& equal)
+uint32_t Find_TESUniqueIDChangeEvent_ArrayEqualFunctor(BSTEventSinkTESUniqueIDChangeEventPtrArray& array, BSTEventSinkTESUniqueIDChangeEvent*& key, uint32_t start, BSTEventSinkTESUniqueIDChangeEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
@@ -275,10 +275,10 @@ uint32_t Find_TESObjectREFR_Events_157(BSTEventSinkTESUniqueIDChangeEventPtrArra
     }
     return index;
 }
-}   // namespace ns_Find_TESObjectREFR_Events_157
+}   // namespace ns_Find_TESUniqueIDChangeEvent_ArrayEqualFunctor
 
 // @f4 0x14043d020
-namespace ns_Find_TESObjectREFR_Events_158 {
+namespace ns_Find_BSTEventSink_TESUniqueIDChangeEvent {
 struct BSTEventSinkTESUniqueIDChangeEvent;  // BSTEventSink<TESUniqueIDChangeEvent>
 
 // BSTArray<BSTEventSink<TESUniqueIDChangeEvent>*, BSTArrayHeapAllocator>
@@ -287,7 +287,7 @@ struct BSTEventSinkTESUniqueIDChangeEventPtrArray : BSTArrayHeapAllocator, BSTAr
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_TESObjectREFR_Events_158(BSTEventSinkTESUniqueIDChangeEventPtrArray& array, BSTEventSinkTESUniqueIDChangeEvent*& key)
+uint32_t Find_BSTEventSink_TESUniqueIDChangeEvent(BSTEventSinkTESUniqueIDChangeEventPtrArray& array, BSTEventSinkTESUniqueIDChangeEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -297,10 +297,10 @@ uint32_t Find_TESObjectREFR_Events_158(BSTEventSinkTESUniqueIDChangeEventPtrArra
     }
     return index;
 }
-}   // namespace ns_Find_TESObjectREFR_Events_158
+}   // namespace ns_Find_BSTEventSink_TESUniqueIDChangeEvent
 
 // @f4 0x14043d070
-namespace ns_Find_TESObjectREFR_Events_159 {
+namespace ns_Find_TESWaitStartEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESWaitStartEvent;  // BSTEventSink<TESWaitStartEvent>
 
 // BSTArray<BSTEventSink<TESWaitStartEvent>*, BSTArrayHeapAllocator>
@@ -314,7 +314,7 @@ struct BSTEventSinkTESWaitStartEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESObjectREFR_Events_159(BSTEventSinkTESWaitStartEventPtrArray& array, BSTEventSinkTESWaitStartEvent*& key, uint32_t start, BSTEventSinkTESWaitStartEventEqualFunctor& equal)
+uint32_t Find_TESWaitStartEvent_ArrayEqualFunctor(BSTEventSinkTESWaitStartEventPtrArray& array, BSTEventSinkTESWaitStartEvent*& key, uint32_t start, BSTEventSinkTESWaitStartEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
@@ -324,10 +324,10 @@ uint32_t Find_TESObjectREFR_Events_159(BSTEventSinkTESWaitStartEventPtrArray& ar
     }
     return index;
 }
-}   // namespace ns_Find_TESObjectREFR_Events_159
+}   // namespace ns_Find_TESWaitStartEvent_ArrayEqualFunctor
 
 // @f4 0x14043d0c0
-namespace ns_Find_TESObjectREFR_Events_160 {
+namespace ns_Find_BSTEventSink_TESWaitStartEvent {
 struct BSTEventSinkTESWaitStartEvent;  // BSTEventSink<TESWaitStartEvent>
 
 // BSTArray<BSTEventSink<TESWaitStartEvent>*, BSTArrayHeapAllocator>
@@ -336,7 +336,7 @@ struct BSTEventSinkTESWaitStartEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_TESObjectREFR_Events_160(BSTEventSinkTESWaitStartEventPtrArray& array, BSTEventSinkTESWaitStartEvent*& key)
+uint32_t Find_BSTEventSink_TESWaitStartEvent(BSTEventSinkTESWaitStartEventPtrArray& array, BSTEventSinkTESWaitStartEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -346,10 +346,10 @@ uint32_t Find_TESObjectREFR_Events_160(BSTEventSinkTESWaitStartEventPtrArray& ar
     }
     return index;
 }
-}   // namespace ns_Find_TESObjectREFR_Events_160
+}   // namespace ns_Find_BSTEventSink_TESWaitStartEvent
 
 // @f4 0x14043d110
-namespace ns_Find_TESObjectREFR_Events_161 {
+namespace ns_Find_TESWaitStopEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESWaitStopEvent;  // BSTEventSink<TESWaitStopEvent>
 
 // BSTArray<BSTEventSink<TESWaitStopEvent>*, BSTArrayHeapAllocator>
@@ -363,7 +363,7 @@ struct BSTEventSinkTESWaitStopEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESObjectREFR_Events_161(BSTEventSinkTESWaitStopEventPtrArray& array, BSTEventSinkTESWaitStopEvent*& key, uint32_t start, BSTEventSinkTESWaitStopEventEqualFunctor& equal)
+uint32_t Find_TESWaitStopEvent_ArrayEqualFunctor(BSTEventSinkTESWaitStopEventPtrArray& array, BSTEventSinkTESWaitStopEvent*& key, uint32_t start, BSTEventSinkTESWaitStopEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
@@ -373,10 +373,10 @@ uint32_t Find_TESObjectREFR_Events_161(BSTEventSinkTESWaitStopEventPtrArray& arr
     }
     return index;
 }
-}   // namespace ns_Find_TESObjectREFR_Events_161
+}   // namespace ns_Find_TESWaitStopEvent_ArrayEqualFunctor
 
 // @f4 0x14043d160
-namespace ns_Find_TESObjectREFR_Events_162 {
+namespace ns_Find_BSTEventSink_TESWaitStopEvent {
 struct BSTEventSinkTESWaitStopEvent;  // BSTEventSink<TESWaitStopEvent>
 
 // BSTArray<BSTEventSink<TESWaitStopEvent>*, BSTArrayHeapAllocator>
@@ -385,7 +385,7 @@ struct BSTEventSinkTESWaitStopEventPtrArray : BSTArrayHeapAllocator, BSTArrayBas
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_TESObjectREFR_Events_162(BSTEventSinkTESWaitStopEventPtrArray& array, BSTEventSinkTESWaitStopEvent*& key)
+uint32_t Find_BSTEventSink_TESWaitStopEvent(BSTEventSinkTESWaitStopEventPtrArray& array, BSTEventSinkTESWaitStopEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -395,10 +395,10 @@ uint32_t Find_TESObjectREFR_Events_162(BSTEventSinkTESWaitStopEventPtrArray& arr
     }
     return index;
 }
-}   // namespace ns_Find_TESObjectREFR_Events_162
+}   // namespace ns_Find_BSTEventSink_TESWaitStopEvent
 
 // @f4 0x14043d1b0
-namespace ns_Find_TESObjectREFR_Events_163 {
+namespace ns_Find_TerminalMenuItemRunEvent_ArrayEqualFunctor {
 struct BSTEventSinkTerminalMenuItemRunEvent;  // BSTEventSink<TerminalMenuItemRunEvent>
 
 // BSTArray<BSTEventSink<TerminalMenuItemRunEvent>*, BSTArrayHeapAllocator>
@@ -412,7 +412,7 @@ struct BSTEventSinkTerminalMenuItemRunEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESObjectREFR_Events_163(BSTEventSinkTerminalMenuItemRunEventPtrArray& array, BSTEventSinkTerminalMenuItemRunEvent*& key, uint32_t start, BSTEventSinkTerminalMenuItemRunEventEqualFunctor& equal)
+uint32_t Find_TerminalMenuItemRunEvent_ArrayEqualFunctor(BSTEventSinkTerminalMenuItemRunEventPtrArray& array, BSTEventSinkTerminalMenuItemRunEvent*& key, uint32_t start, BSTEventSinkTerminalMenuItemRunEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
@@ -422,10 +422,10 @@ uint32_t Find_TESObjectREFR_Events_163(BSTEventSinkTerminalMenuItemRunEventPtrAr
     }
     return index;
 }
-}   // namespace ns_Find_TESObjectREFR_Events_163
+}   // namespace ns_Find_TerminalMenuItemRunEvent_ArrayEqualFunctor
 
 // @f4 0x14043d200
-namespace ns_Find_TESObjectREFR_Events_164 {
+namespace ns_Find_BSTEventSink_TerminalMenuItemRunEvent {
 struct BSTEventSinkTerminalMenuItemRunEvent;  // BSTEventSink<TerminalMenuItemRunEvent>
 
 // BSTArray<BSTEventSink<TerminalMenuItemRunEvent>*, BSTArrayHeapAllocator>
@@ -434,7 +434,7 @@ struct BSTEventSinkTerminalMenuItemRunEventPtrArray : BSTArrayHeapAllocator, BST
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_TESObjectREFR_Events_164(BSTEventSinkTerminalMenuItemRunEventPtrArray& array, BSTEventSinkTerminalMenuItemRunEvent*& key)
+uint32_t Find_BSTEventSink_TerminalMenuItemRunEvent(BSTEventSinkTerminalMenuItemRunEventPtrArray& array, BSTEventSinkTerminalMenuItemRunEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -444,10 +444,10 @@ uint32_t Find_TESObjectREFR_Events_164(BSTEventSinkTerminalMenuItemRunEventPtrAr
     }
     return index;
 }
-}   // namespace ns_Find_TESObjectREFR_Events_164
+}   // namespace ns_Find_BSTEventSink_TerminalMenuItemRunEvent
 
 // @f4 0x14043d250
-namespace ns_Find_TESObjectREFR_Events_165 {
+namespace ns_Find_WorkshopNPCTransferEvent_ArrayEqualFunctor {
 struct BSTEventSinkWorkshopNPCTransferEvent;  // BSTEventSink<WorkshopNPCTransferEvent>
 
 // BSTArray<BSTEventSink<WorkshopNPCTransferEvent>*, BSTArrayHeapAllocator>
@@ -461,7 +461,7 @@ struct BSTEventSinkWorkshopNPCTransferEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESObjectREFR_Events_165(BSTEventSinkWorkshopNPCTransferEventPtrArray& array, BSTEventSinkWorkshopNPCTransferEvent*& key, uint32_t start, BSTEventSinkWorkshopNPCTransferEventEqualFunctor& equal)
+uint32_t Find_WorkshopNPCTransferEvent_ArrayEqualFunctor(BSTEventSinkWorkshopNPCTransferEventPtrArray& array, BSTEventSinkWorkshopNPCTransferEvent*& key, uint32_t start, BSTEventSinkWorkshopNPCTransferEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
@@ -471,10 +471,10 @@ uint32_t Find_TESObjectREFR_Events_165(BSTEventSinkWorkshopNPCTransferEventPtrAr
     }
     return index;
 }
-}   // namespace ns_Find_TESObjectREFR_Events_165
+}   // namespace ns_Find_WorkshopNPCTransferEvent_ArrayEqualFunctor
 
 // @f4 0x14043d2a0
-namespace ns_Find_TESObjectREFR_Events_166 {
+namespace ns_Find_BSTEventSink_WorkshopNPCTransferEvent {
 struct BSTEventSinkWorkshopNPCTransferEvent;  // BSTEventSink<WorkshopNPCTransferEvent>
 
 // BSTArray<BSTEventSink<WorkshopNPCTransferEvent>*, BSTArrayHeapAllocator>
@@ -483,7 +483,7 @@ struct BSTEventSinkWorkshopNPCTransferEventPtrArray : BSTArrayHeapAllocator, BST
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_TESObjectREFR_Events_166(BSTEventSinkWorkshopNPCTransferEventPtrArray& array, BSTEventSinkWorkshopNPCTransferEvent*& key)
+uint32_t Find_BSTEventSink_WorkshopNPCTransferEvent(BSTEventSinkWorkshopNPCTransferEventPtrArray& array, BSTEventSinkWorkshopNPCTransferEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -493,10 +493,10 @@ uint32_t Find_TESObjectREFR_Events_166(BSTEventSinkWorkshopNPCTransferEventPtrAr
     }
     return index;
 }
-}   // namespace ns_Find_TESObjectREFR_Events_166
+}   // namespace ns_Find_BSTEventSink_WorkshopNPCTransferEvent
 
 // @f4 0x14043d2f0
-namespace ns_Find_TESObjectREFR_Events_167 {
+namespace ns_Find_TESHitEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESHitEvent;  // BSTEventSink<TESHitEvent>
 
 // BSTArray<BSTEventSink<TESHitEvent>*, BSTArrayHeapAllocator>
@@ -510,7 +510,7 @@ struct BSTEventSinkTESHitEventEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESObjectREFR_Events_167(BSTEventSinkTESHitEventPtrArray& array, BSTEventSinkTESHitEvent*& key, uint32_t start, BSTEventSinkTESHitEventEqualFunctor& equal)
+uint32_t Find_TESHitEvent_ArrayEqualFunctor(BSTEventSinkTESHitEventPtrArray& array, BSTEventSinkTESHitEvent*& key, uint32_t start, BSTEventSinkTESHitEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
@@ -520,10 +520,10 @@ uint32_t Find_TESObjectREFR_Events_167(BSTEventSinkTESHitEventPtrArray& array, B
     }
     return index;
 }
-}   // namespace ns_Find_TESObjectREFR_Events_167
+}   // namespace ns_Find_TESHitEvent_ArrayEqualFunctor
 
 // @f4 0x14043d340
-namespace ns_Find_TESObjectREFR_Events_168 {
+namespace ns_Find_BSTEventSink_TESHitEvent {
 struct BSTEventSinkTESHitEvent;  // BSTEventSink<TESHitEvent>
 
 // BSTArray<BSTEventSink<TESHitEvent>*, BSTArrayHeapAllocator>
@@ -532,7 +532,7 @@ struct BSTEventSinkTESHitEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item equal to key, or -1 when there is none.
-uint32_t Find_TESObjectREFR_Events_168(BSTEventSinkTESHitEventPtrArray& array, BSTEventSinkTESHitEvent*& key)
+uint32_t Find_BSTEventSink_TESHitEvent(BSTEventSinkTESHitEventPtrArray& array, BSTEventSinkTESHitEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -542,10 +542,10 @@ uint32_t Find_TESObjectREFR_Events_168(BSTEventSinkTESHitEventPtrArray& array, B
     }
     return index;
 }
-}   // namespace ns_Find_TESObjectREFR_Events_168
+}   // namespace ns_Find_BSTEventSink_TESHitEvent
 
 // @f4 0x14043d390
-namespace ns_IsInArray_TESObjectREFR_Events {
+namespace ns_IsInArray_BGSEventProcessedEvent_ArrayEqualFunctor {
 struct BSTEventSinkBGSEventProcessedEvent;  // BSTEventSink<BGSEventProcessedEvent>
 
 // BSTArray<BSTEventSink<BGSEventProcessedEvent>*, BSTArrayHeapAllocator>
@@ -559,7 +559,7 @@ struct BSTEventSinkBGSEventProcessedEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events(BSTEventSinkBGSEventProcessedEventPtrArray& array, BSTEventSinkBGSEventProcessedEvent*& key, BSTEventSinkBGSEventProcessedEventEqualFunctor& equal)
+bool IsInArray_BGSEventProcessedEvent_ArrayEqualFunctor(BSTEventSinkBGSEventProcessedEventPtrArray& array, BSTEventSinkBGSEventProcessedEvent*& key, BSTEventSinkBGSEventProcessedEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -569,10 +569,10 @@ bool IsInArray_TESObjectREFR_Events(BSTEventSinkBGSEventProcessedEventPtrArray& 
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events
+}   // namespace ns_IsInArray_BGSEventProcessedEvent_ArrayEqualFunctor
 
 // @f4 0x14043d3f0
-namespace ns_IsInArray_TESObjectREFR_Events_2 {
+namespace ns_IsInArray_BSTEventSink_BGSEventProcessedEvent {
 struct BSTEventSinkBGSEventProcessedEvent;  // BSTEventSink<BGSEventProcessedEvent>
 
 // BSTArray<BSTEventSink<BGSEventProcessedEvent>*, BSTArrayHeapAllocator>
@@ -581,7 +581,7 @@ struct BSTEventSinkBGSEventProcessedEventPtrArray : BSTArrayHeapAllocator, BSTAr
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_2(BSTEventSinkBGSEventProcessedEventPtrArray& array, BSTEventSinkBGSEventProcessedEvent*& key)
+bool IsInArray_BSTEventSink_BGSEventProcessedEvent(BSTEventSinkBGSEventProcessedEventPtrArray& array, BSTEventSinkBGSEventProcessedEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -591,10 +591,10 @@ bool IsInArray_TESObjectREFR_Events_2(BSTEventSinkBGSEventProcessedEventPtrArray
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_2
+}   // namespace ns_IsInArray_BSTEventSink_BGSEventProcessedEvent
 
 // @f4 0x14043d450
-namespace ns_IsInArray_TESObjectREFR_Events_3 {
+namespace ns_IsInArray_BGSLocationLoadedEvent_ArrayEqualFunctor {
 struct BSTEventSinkBGSLocationLoadedEvent;  // BSTEventSink<BGSLocationLoadedEvent>
 
 // BSTArray<BSTEventSink<BGSLocationLoadedEvent>*, BSTArrayHeapAllocator>
@@ -608,7 +608,7 @@ struct BSTEventSinkBGSLocationLoadedEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_3(BSTEventSinkBGSLocationLoadedEventPtrArray& array, BSTEventSinkBGSLocationLoadedEvent*& key, BSTEventSinkBGSLocationLoadedEventEqualFunctor& equal)
+bool IsInArray_BGSLocationLoadedEvent_ArrayEqualFunctor(BSTEventSinkBGSLocationLoadedEventPtrArray& array, BSTEventSinkBGSLocationLoadedEvent*& key, BSTEventSinkBGSLocationLoadedEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -618,10 +618,10 @@ bool IsInArray_TESObjectREFR_Events_3(BSTEventSinkBGSLocationLoadedEventPtrArray
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_3
+}   // namespace ns_IsInArray_BGSLocationLoadedEvent_ArrayEqualFunctor
 
 // @f4 0x14043d4b0
-namespace ns_IsInArray_TESObjectREFR_Events_4 {
+namespace ns_IsInArray_BSTEventSink_BGSLocationLoadedEvent {
 struct BSTEventSinkBGSLocationLoadedEvent;  // BSTEventSink<BGSLocationLoadedEvent>
 
 // BSTArray<BSTEventSink<BGSLocationLoadedEvent>*, BSTArrayHeapAllocator>
@@ -630,7 +630,7 @@ struct BSTEventSinkBGSLocationLoadedEventPtrArray : BSTArrayHeapAllocator, BSTAr
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_4(BSTEventSinkBGSLocationLoadedEventPtrArray& array, BSTEventSinkBGSLocationLoadedEvent*& key)
+bool IsInArray_BSTEventSink_BGSLocationLoadedEvent(BSTEventSinkBGSLocationLoadedEventPtrArray& array, BSTEventSinkBGSLocationLoadedEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -640,10 +640,10 @@ bool IsInArray_TESObjectREFR_Events_4(BSTEventSinkBGSLocationLoadedEventPtrArray
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_4
+}   // namespace ns_IsInArray_BSTEventSink_BGSLocationLoadedEvent
 
 // @f4 0x14043d510
-namespace ns_IsInArray_TESObjectREFR_Events_5 {
+namespace ns_IsInArray_BGSOnPlayerCompanionDismiss_ArrayEqualFunctor {
 struct BSTEventSinkBGSOnPlayerCompanionDismiss;  // BSTEventSink<BGSOnPlayerCompanionDismiss>
 
 // BSTArray<BSTEventSink<BGSOnPlayerCompanionDismiss>*, BSTArrayHeapAllocator>
@@ -657,7 +657,7 @@ struct BSTEventSinkBGSOnPlayerCompanionDismissEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_5(BSTEventSinkBGSOnPlayerCompanionDismissPtrArray& array, BSTEventSinkBGSOnPlayerCompanionDismiss*& key, BSTEventSinkBGSOnPlayerCompanionDismissEqualFunctor& equal)
+bool IsInArray_BGSOnPlayerCompanionDismiss_ArrayEqualFunctor(BSTEventSinkBGSOnPlayerCompanionDismissPtrArray& array, BSTEventSinkBGSOnPlayerCompanionDismiss*& key, BSTEventSinkBGSOnPlayerCompanionDismissEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -667,10 +667,10 @@ bool IsInArray_TESObjectREFR_Events_5(BSTEventSinkBGSOnPlayerCompanionDismissPtr
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_5
+}   // namespace ns_IsInArray_BGSOnPlayerCompanionDismiss_ArrayEqualFunctor
 
 // @f4 0x14043d570
-namespace ns_IsInArray_TESObjectREFR_Events_6 {
+namespace ns_IsInArray_BSTEventSink_BGSOnPlayerCompanionDismiss {
 struct BSTEventSinkBGSOnPlayerCompanionDismiss;  // BSTEventSink<BGSOnPlayerCompanionDismiss>
 
 // BSTArray<BSTEventSink<BGSOnPlayerCompanionDismiss>*, BSTArrayHeapAllocator>
@@ -679,7 +679,7 @@ struct BSTEventSinkBGSOnPlayerCompanionDismissPtrArray : BSTArrayHeapAllocator, 
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_6(BSTEventSinkBGSOnPlayerCompanionDismissPtrArray& array, BSTEventSinkBGSOnPlayerCompanionDismiss*& key)
+bool IsInArray_BSTEventSink_BGSOnPlayerCompanionDismiss(BSTEventSinkBGSOnPlayerCompanionDismissPtrArray& array, BSTEventSinkBGSOnPlayerCompanionDismiss*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -689,10 +689,10 @@ bool IsInArray_TESObjectREFR_Events_6(BSTEventSinkBGSOnPlayerCompanionDismissPtr
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_6
+}   // namespace ns_IsInArray_BSTEventSink_BGSOnPlayerCompanionDismiss
 
 // @f4 0x14043d5d0
-namespace ns_IsInArray_TESObjectREFR_Events_7 {
+namespace ns_IsInArray_BGSOnPlayerCreateRobotEvent_ArrayEqualFunctor {
 struct BSTEventSinkBGSOnPlayerCreateRobotEvent;  // BSTEventSink<BGSOnPlayerCreateRobotEvent>
 
 // BSTArray<BSTEventSink<BGSOnPlayerCreateRobotEvent>*, BSTArrayHeapAllocator>
@@ -706,7 +706,7 @@ struct BSTEventSinkBGSOnPlayerCreateRobotEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_7(BSTEventSinkBGSOnPlayerCreateRobotEventPtrArray& array, BSTEventSinkBGSOnPlayerCreateRobotEvent*& key, BSTEventSinkBGSOnPlayerCreateRobotEventEqualFunctor& equal)
+bool IsInArray_BGSOnPlayerCreateRobotEvent_ArrayEqualFunctor(BSTEventSinkBGSOnPlayerCreateRobotEventPtrArray& array, BSTEventSinkBGSOnPlayerCreateRobotEvent*& key, BSTEventSinkBGSOnPlayerCreateRobotEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -716,10 +716,10 @@ bool IsInArray_TESObjectREFR_Events_7(BSTEventSinkBGSOnPlayerCreateRobotEventPtr
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_7
+}   // namespace ns_IsInArray_BGSOnPlayerCreateRobotEvent_ArrayEqualFunctor
 
 // @f4 0x14043d630
-namespace ns_IsInArray_TESObjectREFR_Events_8 {
+namespace ns_IsInArray_BSTEventSink_BGSOnPlayerCreateRobotEvent {
 struct BSTEventSinkBGSOnPlayerCreateRobotEvent;  // BSTEventSink<BGSOnPlayerCreateRobotEvent>
 
 // BSTArray<BSTEventSink<BGSOnPlayerCreateRobotEvent>*, BSTArrayHeapAllocator>
@@ -728,7 +728,7 @@ struct BSTEventSinkBGSOnPlayerCreateRobotEventPtrArray : BSTArrayHeapAllocator, 
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_8(BSTEventSinkBGSOnPlayerCreateRobotEventPtrArray& array, BSTEventSinkBGSOnPlayerCreateRobotEvent*& key)
+bool IsInArray_BSTEventSink_BGSOnPlayerCreateRobotEvent(BSTEventSinkBGSOnPlayerCreateRobotEventPtrArray& array, BSTEventSinkBGSOnPlayerCreateRobotEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -738,10 +738,10 @@ bool IsInArray_TESObjectREFR_Events_8(BSTEventSinkBGSOnPlayerCreateRobotEventPtr
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_8
+}   // namespace ns_IsInArray_BSTEventSink_BGSOnPlayerCreateRobotEvent
 
 // @f4 0x14043d690
-namespace ns_IsInArray_TESObjectREFR_Events_9 {
+namespace ns_IsInArray_BGSOnPlayerEnterVertibirdEvent_ArrayEqualFunctor {
 struct BSTEventSinkBGSOnPlayerEnterVertibirdEvent;  // BSTEventSink<BGSOnPlayerEnterVertibirdEvent>
 
 // BSTArray<BSTEventSink<BGSOnPlayerEnterVertibirdEvent>*, BSTArrayHeapAllocator>
@@ -755,7 +755,7 @@ struct BSTEventSinkBGSOnPlayerEnterVertibirdEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_9(BSTEventSinkBGSOnPlayerEnterVertibirdEventPtrArray& array, BSTEventSinkBGSOnPlayerEnterVertibirdEvent*& key, BSTEventSinkBGSOnPlayerEnterVertibirdEventEqualFunctor& equal)
+bool IsInArray_BGSOnPlayerEnterVertibirdEvent_ArrayEqualFunctor(BSTEventSinkBGSOnPlayerEnterVertibirdEventPtrArray& array, BSTEventSinkBGSOnPlayerEnterVertibirdEvent*& key, BSTEventSinkBGSOnPlayerEnterVertibirdEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -765,10 +765,10 @@ bool IsInArray_TESObjectREFR_Events_9(BSTEventSinkBGSOnPlayerEnterVertibirdEvent
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_9
+}   // namespace ns_IsInArray_BGSOnPlayerEnterVertibirdEvent_ArrayEqualFunctor
 
 // @f4 0x14043d6f0
-namespace ns_IsInArray_TESObjectREFR_Events_10 {
+namespace ns_IsInArray_BSTEventSink_BGSOnPlayerEnterVertibirdEvent {
 struct BSTEventSinkBGSOnPlayerEnterVertibirdEvent;  // BSTEventSink<BGSOnPlayerEnterVertibirdEvent>
 
 // BSTArray<BSTEventSink<BGSOnPlayerEnterVertibirdEvent>*, BSTArrayHeapAllocator>
@@ -777,7 +777,7 @@ struct BSTEventSinkBGSOnPlayerEnterVertibirdEventPtrArray : BSTArrayHeapAllocato
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_10(BSTEventSinkBGSOnPlayerEnterVertibirdEventPtrArray& array, BSTEventSinkBGSOnPlayerEnterVertibirdEvent*& key)
+bool IsInArray_BSTEventSink_BGSOnPlayerEnterVertibirdEvent(BSTEventSinkBGSOnPlayerEnterVertibirdEventPtrArray& array, BSTEventSinkBGSOnPlayerEnterVertibirdEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -787,10 +787,10 @@ bool IsInArray_TESObjectREFR_Events_10(BSTEventSinkBGSOnPlayerEnterVertibirdEven
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_10
+}   // namespace ns_IsInArray_BSTEventSink_BGSOnPlayerEnterVertibirdEvent
 
 // @f4 0x14043d750
-namespace ns_IsInArray_TESObjectREFR_Events_11 {
+namespace ns_IsInArray_BGSOnPlayerFallLongDistances_ArrayEqualFunctor {
 struct BSTEventSinkBGSOnPlayerFallLongDistances;  // BSTEventSink<BGSOnPlayerFallLongDistances>
 
 // BSTArray<BSTEventSink<BGSOnPlayerFallLongDistances>*, BSTArrayHeapAllocator>
@@ -804,7 +804,7 @@ struct BSTEventSinkBGSOnPlayerFallLongDistancesEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_11(BSTEventSinkBGSOnPlayerFallLongDistancesPtrArray& array, BSTEventSinkBGSOnPlayerFallLongDistances*& key, BSTEventSinkBGSOnPlayerFallLongDistancesEqualFunctor& equal)
+bool IsInArray_BGSOnPlayerFallLongDistances_ArrayEqualFunctor(BSTEventSinkBGSOnPlayerFallLongDistancesPtrArray& array, BSTEventSinkBGSOnPlayerFallLongDistances*& key, BSTEventSinkBGSOnPlayerFallLongDistancesEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -814,10 +814,10 @@ bool IsInArray_TESObjectREFR_Events_11(BSTEventSinkBGSOnPlayerFallLongDistancesP
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_11
+}   // namespace ns_IsInArray_BGSOnPlayerFallLongDistances_ArrayEqualFunctor
 
 // @f4 0x14043d7b0
-namespace ns_IsInArray_TESObjectREFR_Events_12 {
+namespace ns_IsInArray_BSTEventSink_BGSOnPlayerFallLongDistances {
 struct BSTEventSinkBGSOnPlayerFallLongDistances;  // BSTEventSink<BGSOnPlayerFallLongDistances>
 
 // BSTArray<BSTEventSink<BGSOnPlayerFallLongDistances>*, BSTArrayHeapAllocator>
@@ -826,7 +826,7 @@ struct BSTEventSinkBGSOnPlayerFallLongDistancesPtrArray : BSTArrayHeapAllocator,
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_12(BSTEventSinkBGSOnPlayerFallLongDistancesPtrArray& array, BSTEventSinkBGSOnPlayerFallLongDistances*& key)
+bool IsInArray_BSTEventSink_BGSOnPlayerFallLongDistances(BSTEventSinkBGSOnPlayerFallLongDistancesPtrArray& array, BSTEventSinkBGSOnPlayerFallLongDistances*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -836,10 +836,10 @@ bool IsInArray_TESObjectREFR_Events_12(BSTEventSinkBGSOnPlayerFallLongDistancesP
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_12
+}   // namespace ns_IsInArray_BSTEventSink_BGSOnPlayerFallLongDistances
 
 // @f4 0x14043d810
-namespace ns_IsInArray_TESObjectREFR_Events_13 {
+namespace ns_IsInArray_BGSOnPlayerFireWeaponEvent_ArrayEqualFunctor {
 struct BSTEventSinkBGSOnPlayerFireWeaponEvent;  // BSTEventSink<BGSOnPlayerFireWeaponEvent>
 
 // BSTArray<BSTEventSink<BGSOnPlayerFireWeaponEvent>*, BSTArrayHeapAllocator>
@@ -853,7 +853,7 @@ struct BSTEventSinkBGSOnPlayerFireWeaponEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_13(BSTEventSinkBGSOnPlayerFireWeaponEventPtrArray& array, BSTEventSinkBGSOnPlayerFireWeaponEvent*& key, BSTEventSinkBGSOnPlayerFireWeaponEventEqualFunctor& equal)
+bool IsInArray_BGSOnPlayerFireWeaponEvent_ArrayEqualFunctor(BSTEventSinkBGSOnPlayerFireWeaponEventPtrArray& array, BSTEventSinkBGSOnPlayerFireWeaponEvent*& key, BSTEventSinkBGSOnPlayerFireWeaponEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -863,10 +863,10 @@ bool IsInArray_TESObjectREFR_Events_13(BSTEventSinkBGSOnPlayerFireWeaponEventPtr
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_13
+}   // namespace ns_IsInArray_BGSOnPlayerFireWeaponEvent_ArrayEqualFunctor
 
 // @f4 0x14043d870
-namespace ns_IsInArray_TESObjectREFR_Events_14 {
+namespace ns_IsInArray_BSTEventSink_BGSOnPlayerFireWeaponEvent {
 struct BSTEventSinkBGSOnPlayerFireWeaponEvent;  // BSTEventSink<BGSOnPlayerFireWeaponEvent>
 
 // BSTArray<BSTEventSink<BGSOnPlayerFireWeaponEvent>*, BSTArrayHeapAllocator>
@@ -875,7 +875,7 @@ struct BSTEventSinkBGSOnPlayerFireWeaponEventPtrArray : BSTArrayHeapAllocator, B
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_14(BSTEventSinkBGSOnPlayerFireWeaponEventPtrArray& array, BSTEventSinkBGSOnPlayerFireWeaponEvent*& key)
+bool IsInArray_BSTEventSink_BGSOnPlayerFireWeaponEvent(BSTEventSinkBGSOnPlayerFireWeaponEventPtrArray& array, BSTEventSinkBGSOnPlayerFireWeaponEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -885,10 +885,10 @@ bool IsInArray_TESObjectREFR_Events_14(BSTEventSinkBGSOnPlayerFireWeaponEventPtr
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_14
+}   // namespace ns_IsInArray_BSTEventSink_BGSOnPlayerFireWeaponEvent
 
 // @f4 0x14043d8d0
-namespace ns_IsInArray_TESObjectREFR_Events_15 {
+namespace ns_IsInArray_BGSOnPlayerHealTeammateEvent_ArrayEqualFunctor {
 struct BSTEventSinkBGSOnPlayerHealTeammateEvent;  // BSTEventSink<BGSOnPlayerHealTeammateEvent>
 
 // BSTArray<BSTEventSink<BGSOnPlayerHealTeammateEvent>*, BSTArrayHeapAllocator>
@@ -902,7 +902,7 @@ struct BSTEventSinkBGSOnPlayerHealTeammateEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_15(BSTEventSinkBGSOnPlayerHealTeammateEventPtrArray& array, BSTEventSinkBGSOnPlayerHealTeammateEvent*& key, BSTEventSinkBGSOnPlayerHealTeammateEventEqualFunctor& equal)
+bool IsInArray_BGSOnPlayerHealTeammateEvent_ArrayEqualFunctor(BSTEventSinkBGSOnPlayerHealTeammateEventPtrArray& array, BSTEventSinkBGSOnPlayerHealTeammateEvent*& key, BSTEventSinkBGSOnPlayerHealTeammateEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -912,10 +912,10 @@ bool IsInArray_TESObjectREFR_Events_15(BSTEventSinkBGSOnPlayerHealTeammateEventP
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_15
+}   // namespace ns_IsInArray_BGSOnPlayerHealTeammateEvent_ArrayEqualFunctor
 
 // @f4 0x14043d930
-namespace ns_IsInArray_TESObjectREFR_Events_16 {
+namespace ns_IsInArray_BSTEventSink_BGSOnPlayerHealTeammateEvent {
 struct BSTEventSinkBGSOnPlayerHealTeammateEvent;  // BSTEventSink<BGSOnPlayerHealTeammateEvent>
 
 // BSTArray<BSTEventSink<BGSOnPlayerHealTeammateEvent>*, BSTArrayHeapAllocator>
@@ -924,7 +924,7 @@ struct BSTEventSinkBGSOnPlayerHealTeammateEventPtrArray : BSTArrayHeapAllocator,
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_16(BSTEventSinkBGSOnPlayerHealTeammateEventPtrArray& array, BSTEventSinkBGSOnPlayerHealTeammateEvent*& key)
+bool IsInArray_BSTEventSink_BGSOnPlayerHealTeammateEvent(BSTEventSinkBGSOnPlayerHealTeammateEventPtrArray& array, BSTEventSinkBGSOnPlayerHealTeammateEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -934,10 +934,10 @@ bool IsInArray_TESObjectREFR_Events_16(BSTEventSinkBGSOnPlayerHealTeammateEventP
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_16
+}   // namespace ns_IsInArray_BSTEventSink_BGSOnPlayerHealTeammateEvent
 
 // @f4 0x14043d990
-namespace ns_IsInArray_TESObjectREFR_Events_17 {
+namespace ns_IsInArray_BGSOnPlayerModArmorWeaponEvent_ArrayEqualFunctor {
 struct BSTEventSinkBGSOnPlayerModArmorWeaponEvent;  // BSTEventSink<BGSOnPlayerModArmorWeaponEvent>
 
 // BSTArray<BSTEventSink<BGSOnPlayerModArmorWeaponEvent>*, BSTArrayHeapAllocator>
@@ -951,7 +951,7 @@ struct BSTEventSinkBGSOnPlayerModArmorWeaponEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_17(BSTEventSinkBGSOnPlayerModArmorWeaponEventPtrArray& array, BSTEventSinkBGSOnPlayerModArmorWeaponEvent*& key, BSTEventSinkBGSOnPlayerModArmorWeaponEventEqualFunctor& equal)
+bool IsInArray_BGSOnPlayerModArmorWeaponEvent_ArrayEqualFunctor(BSTEventSinkBGSOnPlayerModArmorWeaponEventPtrArray& array, BSTEventSinkBGSOnPlayerModArmorWeaponEvent*& key, BSTEventSinkBGSOnPlayerModArmorWeaponEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -961,10 +961,10 @@ bool IsInArray_TESObjectREFR_Events_17(BSTEventSinkBGSOnPlayerModArmorWeaponEven
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_17
+}   // namespace ns_IsInArray_BGSOnPlayerModArmorWeaponEvent_ArrayEqualFunctor
 
 // @f4 0x14043d9f0
-namespace ns_IsInArray_TESObjectREFR_Events_18 {
+namespace ns_IsInArray_BSTEventSink_BGSOnPlayerModArmorWeaponEvent {
 struct BSTEventSinkBGSOnPlayerModArmorWeaponEvent;  // BSTEventSink<BGSOnPlayerModArmorWeaponEvent>
 
 // BSTArray<BSTEventSink<BGSOnPlayerModArmorWeaponEvent>*, BSTArrayHeapAllocator>
@@ -973,7 +973,7 @@ struct BSTEventSinkBGSOnPlayerModArmorWeaponEventPtrArray : BSTArrayHeapAllocato
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_18(BSTEventSinkBGSOnPlayerModArmorWeaponEventPtrArray& array, BSTEventSinkBGSOnPlayerModArmorWeaponEvent*& key)
+bool IsInArray_BSTEventSink_BGSOnPlayerModArmorWeaponEvent(BSTEventSinkBGSOnPlayerModArmorWeaponEventPtrArray& array, BSTEventSinkBGSOnPlayerModArmorWeaponEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -983,10 +983,10 @@ bool IsInArray_TESObjectREFR_Events_18(BSTEventSinkBGSOnPlayerModArmorWeaponEven
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_18
+}   // namespace ns_IsInArray_BSTEventSink_BGSOnPlayerModArmorWeaponEvent
 
 // @f4 0x14043da50
-namespace ns_IsInArray_TESObjectREFR_Events_19 {
+namespace ns_IsInArray_BGSOnPlayerModRobotEvent_ArrayEqualFunctor {
 struct BSTEventSinkBGSOnPlayerModRobotEvent;  // BSTEventSink<BGSOnPlayerModRobotEvent>
 
 // BSTArray<BSTEventSink<BGSOnPlayerModRobotEvent>*, BSTArrayHeapAllocator>
@@ -1000,7 +1000,7 @@ struct BSTEventSinkBGSOnPlayerModRobotEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_19(BSTEventSinkBGSOnPlayerModRobotEventPtrArray& array, BSTEventSinkBGSOnPlayerModRobotEvent*& key, BSTEventSinkBGSOnPlayerModRobotEventEqualFunctor& equal)
+bool IsInArray_BGSOnPlayerModRobotEvent_ArrayEqualFunctor(BSTEventSinkBGSOnPlayerModRobotEventPtrArray& array, BSTEventSinkBGSOnPlayerModRobotEvent*& key, BSTEventSinkBGSOnPlayerModRobotEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -1010,10 +1010,10 @@ bool IsInArray_TESObjectREFR_Events_19(BSTEventSinkBGSOnPlayerModRobotEventPtrAr
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_19
+}   // namespace ns_IsInArray_BGSOnPlayerModRobotEvent_ArrayEqualFunctor
 
 // @f4 0x14043dab0
-namespace ns_IsInArray_TESObjectREFR_Events_20 {
+namespace ns_IsInArray_BSTEventSink_BGSOnPlayerModRobotEvent {
 struct BSTEventSinkBGSOnPlayerModRobotEvent;  // BSTEventSink<BGSOnPlayerModRobotEvent>
 
 // BSTArray<BSTEventSink<BGSOnPlayerModRobotEvent>*, BSTArrayHeapAllocator>
@@ -1022,7 +1022,7 @@ struct BSTEventSinkBGSOnPlayerModRobotEventPtrArray : BSTArrayHeapAllocator, BST
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_20(BSTEventSinkBGSOnPlayerModRobotEventPtrArray& array, BSTEventSinkBGSOnPlayerModRobotEvent*& key)
+bool IsInArray_BSTEventSink_BGSOnPlayerModRobotEvent(BSTEventSinkBGSOnPlayerModRobotEventPtrArray& array, BSTEventSinkBGSOnPlayerModRobotEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -1032,10 +1032,10 @@ bool IsInArray_TESObjectREFR_Events_20(BSTEventSinkBGSOnPlayerModRobotEventPtrAr
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_20
+}   // namespace ns_IsInArray_BSTEventSink_BGSOnPlayerModRobotEvent
 
 // @f4 0x14043db10
-namespace ns_IsInArray_TESObjectREFR_Events_21 {
+namespace ns_IsInArray_BGSOnPlayerSwimmingEvent_ArrayEqualFunctor {
 struct BSTEventSinkBGSOnPlayerSwimmingEvent;  // BSTEventSink<BGSOnPlayerSwimmingEvent>
 
 // BSTArray<BSTEventSink<BGSOnPlayerSwimmingEvent>*, BSTArrayHeapAllocator>
@@ -1049,7 +1049,7 @@ struct BSTEventSinkBGSOnPlayerSwimmingEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_21(BSTEventSinkBGSOnPlayerSwimmingEventPtrArray& array, BSTEventSinkBGSOnPlayerSwimmingEvent*& key, BSTEventSinkBGSOnPlayerSwimmingEventEqualFunctor& equal)
+bool IsInArray_BGSOnPlayerSwimmingEvent_ArrayEqualFunctor(BSTEventSinkBGSOnPlayerSwimmingEventPtrArray& array, BSTEventSinkBGSOnPlayerSwimmingEvent*& key, BSTEventSinkBGSOnPlayerSwimmingEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -1059,10 +1059,10 @@ bool IsInArray_TESObjectREFR_Events_21(BSTEventSinkBGSOnPlayerSwimmingEventPtrAr
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_21
+}   // namespace ns_IsInArray_BGSOnPlayerSwimmingEvent_ArrayEqualFunctor
 
 // @f4 0x14043db70
-namespace ns_IsInArray_TESObjectREFR_Events_22 {
+namespace ns_IsInArray_BSTEventSink_BGSOnPlayerSwimmingEvent {
 struct BSTEventSinkBGSOnPlayerSwimmingEvent;  // BSTEventSink<BGSOnPlayerSwimmingEvent>
 
 // BSTArray<BSTEventSink<BGSOnPlayerSwimmingEvent>*, BSTArrayHeapAllocator>
@@ -1071,7 +1071,7 @@ struct BSTEventSinkBGSOnPlayerSwimmingEventPtrArray : BSTArrayHeapAllocator, BST
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_22(BSTEventSinkBGSOnPlayerSwimmingEventPtrArray& array, BSTEventSinkBGSOnPlayerSwimmingEvent*& key)
+bool IsInArray_BSTEventSink_BGSOnPlayerSwimmingEvent(BSTEventSinkBGSOnPlayerSwimmingEventPtrArray& array, BSTEventSinkBGSOnPlayerSwimmingEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -1081,10 +1081,10 @@ bool IsInArray_TESObjectREFR_Events_22(BSTEventSinkBGSOnPlayerSwimmingEventPtrAr
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_22
+}   // namespace ns_IsInArray_BSTEventSink_BGSOnPlayerSwimmingEvent
 
 // @f4 0x14043dbd0
-namespace ns_IsInArray_TESObjectREFR_Events_23 {
+namespace ns_IsInArray_BGSOnPlayerUseWorkBenchEvent_ArrayEqualFunctor {
 struct BSTEventSinkBGSOnPlayerUseWorkBenchEvent;  // BSTEventSink<BGSOnPlayerUseWorkBenchEvent>
 
 // BSTArray<BSTEventSink<BGSOnPlayerUseWorkBenchEvent>*, BSTArrayHeapAllocator>
@@ -1098,7 +1098,7 @@ struct BSTEventSinkBGSOnPlayerUseWorkBenchEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_23(BSTEventSinkBGSOnPlayerUseWorkBenchEventPtrArray& array, BSTEventSinkBGSOnPlayerUseWorkBenchEvent*& key, BSTEventSinkBGSOnPlayerUseWorkBenchEventEqualFunctor& equal)
+bool IsInArray_BGSOnPlayerUseWorkBenchEvent_ArrayEqualFunctor(BSTEventSinkBGSOnPlayerUseWorkBenchEventPtrArray& array, BSTEventSinkBGSOnPlayerUseWorkBenchEvent*& key, BSTEventSinkBGSOnPlayerUseWorkBenchEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -1108,10 +1108,10 @@ bool IsInArray_TESObjectREFR_Events_23(BSTEventSinkBGSOnPlayerUseWorkBenchEventP
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_23
+}   // namespace ns_IsInArray_BGSOnPlayerUseWorkBenchEvent_ArrayEqualFunctor
 
 // @f4 0x14043dc30
-namespace ns_IsInArray_TESObjectREFR_Events_24 {
+namespace ns_IsInArray_BSTEventSink_BGSOnPlayerUseWorkBenchEvent {
 struct BSTEventSinkBGSOnPlayerUseWorkBenchEvent;  // BSTEventSink<BGSOnPlayerUseWorkBenchEvent>
 
 // BSTArray<BSTEventSink<BGSOnPlayerUseWorkBenchEvent>*, BSTArrayHeapAllocator>
@@ -1120,7 +1120,7 @@ struct BSTEventSinkBGSOnPlayerUseWorkBenchEventPtrArray : BSTArrayHeapAllocator,
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_24(BSTEventSinkBGSOnPlayerUseWorkBenchEventPtrArray& array, BSTEventSinkBGSOnPlayerUseWorkBenchEvent*& key)
+bool IsInArray_BSTEventSink_BGSOnPlayerUseWorkBenchEvent(BSTEventSinkBGSOnPlayerUseWorkBenchEventPtrArray& array, BSTEventSinkBGSOnPlayerUseWorkBenchEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -1130,10 +1130,10 @@ bool IsInArray_TESObjectREFR_Events_24(BSTEventSinkBGSOnPlayerUseWorkBenchEventP
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_24
+}   // namespace ns_IsInArray_BSTEventSink_BGSOnPlayerUseWorkBenchEvent
 
 // @f4 0x14043dc90
-namespace ns_IsInArray_TESObjectREFR_Events_25 {
+namespace ns_IsInArray_BGSOnSpeechChallengeAvailable_ArrayEqualFunctor {
 struct BSTEventSinkBGSOnSpeechChallengeAvailable;  // BSTEventSink<BGSOnSpeechChallengeAvailable>
 
 // BSTArray<BSTEventSink<BGSOnSpeechChallengeAvailable>*, BSTArrayHeapAllocator>
@@ -1147,7 +1147,7 @@ struct BSTEventSinkBGSOnSpeechChallengeAvailableEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_25(BSTEventSinkBGSOnSpeechChallengeAvailablePtrArray& array, BSTEventSinkBGSOnSpeechChallengeAvailable*& key, BSTEventSinkBGSOnSpeechChallengeAvailableEqualFunctor& equal)
+bool IsInArray_BGSOnSpeechChallengeAvailable_ArrayEqualFunctor(BSTEventSinkBGSOnSpeechChallengeAvailablePtrArray& array, BSTEventSinkBGSOnSpeechChallengeAvailable*& key, BSTEventSinkBGSOnSpeechChallengeAvailableEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -1157,10 +1157,10 @@ bool IsInArray_TESObjectREFR_Events_25(BSTEventSinkBGSOnSpeechChallengeAvailable
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_25
+}   // namespace ns_IsInArray_BGSOnSpeechChallengeAvailable_ArrayEqualFunctor
 
 // @f4 0x14043dcf0
-namespace ns_IsInArray_TESObjectREFR_Events_26 {
+namespace ns_IsInArray_BSTEventSink_BGSOnSpeechChallengeAvailable {
 struct BSTEventSinkBGSOnSpeechChallengeAvailable;  // BSTEventSink<BGSOnSpeechChallengeAvailable>
 
 // BSTArray<BSTEventSink<BGSOnSpeechChallengeAvailable>*, BSTArrayHeapAllocator>
@@ -1169,7 +1169,7 @@ struct BSTEventSinkBGSOnSpeechChallengeAvailablePtrArray : BSTArrayHeapAllocator
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_26(BSTEventSinkBGSOnSpeechChallengeAvailablePtrArray& array, BSTEventSinkBGSOnSpeechChallengeAvailable*& key)
+bool IsInArray_BSTEventSink_BGSOnSpeechChallengeAvailable(BSTEventSinkBGSOnSpeechChallengeAvailablePtrArray& array, BSTEventSinkBGSOnSpeechChallengeAvailable*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -1179,10 +1179,10 @@ bool IsInArray_TESObjectREFR_Events_26(BSTEventSinkBGSOnSpeechChallengeAvailable
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_26
+}   // namespace ns_IsInArray_BSTEventSink_BGSOnSpeechChallengeAvailable
 
 // @f4 0x14043dd50
-namespace ns_IsInArray_TESObjectREFR_Events_27 {
+namespace ns_IsInArray_BGSRadiationDamageEvent_ArrayEqualFunctor {
 struct BSTEventSinkBGSRadiationDamageEvent;  // BSTEventSink<BGSRadiationDamageEvent>
 
 // BSTArray<BSTEventSink<BGSRadiationDamageEvent>*, BSTArrayHeapAllocator>
@@ -1196,7 +1196,7 @@ struct BSTEventSinkBGSRadiationDamageEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_27(BSTEventSinkBGSRadiationDamageEventPtrArray& array, BSTEventSinkBGSRadiationDamageEvent*& key, BSTEventSinkBGSRadiationDamageEventEqualFunctor& equal)
+bool IsInArray_BGSRadiationDamageEvent_ArrayEqualFunctor(BSTEventSinkBGSRadiationDamageEventPtrArray& array, BSTEventSinkBGSRadiationDamageEvent*& key, BSTEventSinkBGSRadiationDamageEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -1206,10 +1206,10 @@ bool IsInArray_TESObjectREFR_Events_27(BSTEventSinkBGSRadiationDamageEventPtrArr
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_27
+}   // namespace ns_IsInArray_BGSRadiationDamageEvent_ArrayEqualFunctor
 
 // @f4 0x14043ddb0
-namespace ns_IsInArray_TESObjectREFR_Events_28 {
+namespace ns_IsInArray_BSTEventSink_BGSRadiationDamageEvent {
 struct BSTEventSinkBGSRadiationDamageEvent;  // BSTEventSink<BGSRadiationDamageEvent>
 
 // BSTArray<BSTEventSink<BGSRadiationDamageEvent>*, BSTArrayHeapAllocator>
@@ -1218,7 +1218,7 @@ struct BSTEventSinkBGSRadiationDamageEventPtrArray : BSTArrayHeapAllocator, BSTA
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_28(BSTEventSinkBGSRadiationDamageEventPtrArray& array, BSTEventSinkBGSRadiationDamageEvent*& key)
+bool IsInArray_BSTEventSink_BGSRadiationDamageEvent(BSTEventSinkBGSRadiationDamageEventPtrArray& array, BSTEventSinkBGSRadiationDamageEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -1228,10 +1228,10 @@ bool IsInArray_TESObjectREFR_Events_28(BSTEventSinkBGSRadiationDamageEventPtrArr
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_28
+}   // namespace ns_IsInArray_BSTEventSink_BGSRadiationDamageEvent
 
 // @f4 0x14043de10
-namespace ns_IsInArray_TESObjectREFR_Events_29 {
+namespace ns_IsInArray_HolotapeChatterEvent_ArrayEqualFunctor {
 struct BSTEventSinkHolotapeChatterEvent;  // BSTEventSink<HolotapeChatterEvent>
 
 // BSTArray<BSTEventSink<HolotapeChatterEvent>*, BSTArrayHeapAllocator>
@@ -1245,7 +1245,7 @@ struct BSTEventSinkHolotapeChatterEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_29(BSTEventSinkHolotapeChatterEventPtrArray& array, BSTEventSinkHolotapeChatterEvent*& key, BSTEventSinkHolotapeChatterEventEqualFunctor& equal)
+bool IsInArray_HolotapeChatterEvent_ArrayEqualFunctor(BSTEventSinkHolotapeChatterEventPtrArray& array, BSTEventSinkHolotapeChatterEvent*& key, BSTEventSinkHolotapeChatterEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -1255,10 +1255,10 @@ bool IsInArray_TESObjectREFR_Events_29(BSTEventSinkHolotapeChatterEventPtrArray&
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_29
+}   // namespace ns_IsInArray_HolotapeChatterEvent_ArrayEqualFunctor
 
 // @f4 0x14043de70
-namespace ns_IsInArray_TESObjectREFR_Events_30 {
+namespace ns_IsInArray_BSTEventSink_HolotapeChatterEvent {
 struct BSTEventSinkHolotapeChatterEvent;  // BSTEventSink<HolotapeChatterEvent>
 
 // BSTArray<BSTEventSink<HolotapeChatterEvent>*, BSTArrayHeapAllocator>
@@ -1267,7 +1267,7 @@ struct BSTEventSinkHolotapeChatterEventPtrArray : BSTArrayHeapAllocator, BSTArra
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_30(BSTEventSinkHolotapeChatterEventPtrArray& array, BSTEventSinkHolotapeChatterEvent*& key)
+bool IsInArray_BSTEventSink_HolotapeChatterEvent(BSTEventSinkHolotapeChatterEventPtrArray& array, BSTEventSinkHolotapeChatterEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -1277,10 +1277,10 @@ bool IsInArray_TESObjectREFR_Events_30(BSTEventSinkHolotapeChatterEventPtrArray&
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_30
+}   // namespace ns_IsInArray_BSTEventSink_HolotapeChatterEvent
 
 // @f4 0x14043ded0
-namespace ns_IsInArray_TESObjectREFR_Events_31 {
+namespace ns_IsInArray_HolotapePlayEvent_ArrayEqualFunctor {
 struct BSTEventSinkHolotapePlayEvent;  // BSTEventSink<HolotapePlayEvent>
 
 // BSTArray<BSTEventSink<HolotapePlayEvent>*, BSTArrayHeapAllocator>
@@ -1294,7 +1294,7 @@ struct BSTEventSinkHolotapePlayEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_31(BSTEventSinkHolotapePlayEventPtrArray& array, BSTEventSinkHolotapePlayEvent*& key, BSTEventSinkHolotapePlayEventEqualFunctor& equal)
+bool IsInArray_HolotapePlayEvent_ArrayEqualFunctor(BSTEventSinkHolotapePlayEventPtrArray& array, BSTEventSinkHolotapePlayEvent*& key, BSTEventSinkHolotapePlayEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -1304,10 +1304,10 @@ bool IsInArray_TESObjectREFR_Events_31(BSTEventSinkHolotapePlayEventPtrArray& ar
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_31
+}   // namespace ns_IsInArray_HolotapePlayEvent_ArrayEqualFunctor
 
 // @f4 0x14043df30
-namespace ns_IsInArray_TESObjectREFR_Events_32 {
+namespace ns_IsInArray_BSTEventSink_HolotapePlayEvent {
 struct BSTEventSinkHolotapePlayEvent;  // BSTEventSink<HolotapePlayEvent>
 
 // BSTArray<BSTEventSink<HolotapePlayEvent>*, BSTArrayHeapAllocator>
@@ -1316,7 +1316,7 @@ struct BSTEventSinkHolotapePlayEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_32(BSTEventSinkHolotapePlayEventPtrArray& array, BSTEventSinkHolotapePlayEvent*& key)
+bool IsInArray_BSTEventSink_HolotapePlayEvent(BSTEventSinkHolotapePlayEventPtrArray& array, BSTEventSinkHolotapePlayEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -1326,10 +1326,10 @@ bool IsInArray_TESObjectREFR_Events_32(BSTEventSinkHolotapePlayEventPtrArray& ar
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_32
+}   // namespace ns_IsInArray_BSTEventSink_HolotapePlayEvent
 
 // @f4 0x14043df90
-namespace ns_IsInArray_TESObjectREFR_Events_33 {
+namespace ns_IsInArray_TESActivateEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESActivateEvent;  // BSTEventSink<TESActivateEvent>
 
 // BSTArray<BSTEventSink<TESActivateEvent>*, BSTArrayHeapAllocator>
@@ -1343,7 +1343,7 @@ struct BSTEventSinkTESActivateEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_33(BSTEventSinkTESActivateEventPtrArray& array, BSTEventSinkTESActivateEvent*& key, BSTEventSinkTESActivateEventEqualFunctor& equal)
+bool IsInArray_TESActivateEvent_ArrayEqualFunctor(BSTEventSinkTESActivateEventPtrArray& array, BSTEventSinkTESActivateEvent*& key, BSTEventSinkTESActivateEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -1353,10 +1353,10 @@ bool IsInArray_TESObjectREFR_Events_33(BSTEventSinkTESActivateEventPtrArray& arr
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_33
+}   // namespace ns_IsInArray_TESActivateEvent_ArrayEqualFunctor
 
 // @f4 0x14043dff0
-namespace ns_IsInArray_TESObjectREFR_Events_34 {
+namespace ns_IsInArray_BSTEventSink_TESActivateEvent {
 struct BSTEventSinkTESActivateEvent;  // BSTEventSink<TESActivateEvent>
 
 // BSTArray<BSTEventSink<TESActivateEvent>*, BSTArrayHeapAllocator>
@@ -1365,7 +1365,7 @@ struct BSTEventSinkTESActivateEventPtrArray : BSTArrayHeapAllocator, BSTArrayBas
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_34(BSTEventSinkTESActivateEventPtrArray& array, BSTEventSinkTESActivateEvent*& key)
+bool IsInArray_BSTEventSink_TESActivateEvent(BSTEventSinkTESActivateEventPtrArray& array, BSTEventSinkTESActivateEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -1375,10 +1375,10 @@ bool IsInArray_TESObjectREFR_Events_34(BSTEventSinkTESActivateEventPtrArray& arr
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_34
+}   // namespace ns_IsInArray_BSTEventSink_TESActivateEvent
 
 // @f4 0x14043e050
-namespace ns_IsInArray_TESObjectREFR_Events_35 {
+namespace ns_IsInArray_TESActiveEffectApplyRemoveEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESActiveEffectApplyRemoveEvent;  // BSTEventSink<TESActiveEffectApplyRemoveEvent>
 
 // BSTArray<BSTEventSink<TESActiveEffectApplyRemoveEvent>*, BSTArrayHeapAllocator>
@@ -1392,7 +1392,7 @@ struct BSTEventSinkTESActiveEffectApplyRemoveEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_35(BSTEventSinkTESActiveEffectApplyRemoveEventPtrArray& array, BSTEventSinkTESActiveEffectApplyRemoveEvent*& key, BSTEventSinkTESActiveEffectApplyRemoveEventEqualFunctor& equal)
+bool IsInArray_TESActiveEffectApplyRemoveEvent_ArrayEqualFunctor(BSTEventSinkTESActiveEffectApplyRemoveEventPtrArray& array, BSTEventSinkTESActiveEffectApplyRemoveEvent*& key, BSTEventSinkTESActiveEffectApplyRemoveEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -1402,10 +1402,10 @@ bool IsInArray_TESObjectREFR_Events_35(BSTEventSinkTESActiveEffectApplyRemoveEve
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_35
+}   // namespace ns_IsInArray_TESActiveEffectApplyRemoveEvent_ArrayEqualFunctor
 
 // @f4 0x14043e0b0
-namespace ns_IsInArray_TESObjectREFR_Events_36 {
+namespace ns_IsInArray_BSTEventSink_TESActiveEffectApplyRemoveEvent {
 struct BSTEventSinkTESActiveEffectApplyRemoveEvent;  // BSTEventSink<TESActiveEffectApplyRemoveEvent>
 
 // BSTArray<BSTEventSink<TESActiveEffectApplyRemoveEvent>*, BSTArrayHeapAllocator>
@@ -1414,7 +1414,7 @@ struct BSTEventSinkTESActiveEffectApplyRemoveEventPtrArray : BSTArrayHeapAllocat
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_36(BSTEventSinkTESActiveEffectApplyRemoveEventPtrArray& array, BSTEventSinkTESActiveEffectApplyRemoveEvent*& key)
+bool IsInArray_BSTEventSink_TESActiveEffectApplyRemoveEvent(BSTEventSinkTESActiveEffectApplyRemoveEventPtrArray& array, BSTEventSinkTESActiveEffectApplyRemoveEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -1424,10 +1424,10 @@ bool IsInArray_TESObjectREFR_Events_36(BSTEventSinkTESActiveEffectApplyRemoveEve
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_36
+}   // namespace ns_IsInArray_BSTEventSink_TESActiveEffectApplyRemoveEvent
 
 // @f4 0x14043e110
-namespace ns_IsInArray_TESObjectREFR_Events_37 {
+namespace ns_IsInArray_TESActorLocationChangeEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESActorLocationChangeEvent;  // BSTEventSink<TESActorLocationChangeEvent>
 
 // BSTArray<BSTEventSink<TESActorLocationChangeEvent>*, BSTArrayHeapAllocator>
@@ -1441,7 +1441,7 @@ struct BSTEventSinkTESActorLocationChangeEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_37(BSTEventSinkTESActorLocationChangeEventPtrArray& array, BSTEventSinkTESActorLocationChangeEvent*& key, BSTEventSinkTESActorLocationChangeEventEqualFunctor& equal)
+bool IsInArray_TESActorLocationChangeEvent_ArrayEqualFunctor(BSTEventSinkTESActorLocationChangeEventPtrArray& array, BSTEventSinkTESActorLocationChangeEvent*& key, BSTEventSinkTESActorLocationChangeEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -1451,10 +1451,10 @@ bool IsInArray_TESObjectREFR_Events_37(BSTEventSinkTESActorLocationChangeEventPt
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_37
+}   // namespace ns_IsInArray_TESActorLocationChangeEvent_ArrayEqualFunctor
 
 // @f4 0x14043e170
-namespace ns_IsInArray_TESObjectREFR_Events_38 {
+namespace ns_IsInArray_BSTEventSink_TESActorLocationChangeEvent {
 struct BSTEventSinkTESActorLocationChangeEvent;  // BSTEventSink<TESActorLocationChangeEvent>
 
 // BSTArray<BSTEventSink<TESActorLocationChangeEvent>*, BSTArrayHeapAllocator>
@@ -1463,7 +1463,7 @@ struct BSTEventSinkTESActorLocationChangeEventPtrArray : BSTArrayHeapAllocator, 
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_38(BSTEventSinkTESActorLocationChangeEventPtrArray& array, BSTEventSinkTESActorLocationChangeEvent*& key)
+bool IsInArray_BSTEventSink_TESActorLocationChangeEvent(BSTEventSinkTESActorLocationChangeEventPtrArray& array, BSTEventSinkTESActorLocationChangeEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -1473,10 +1473,10 @@ bool IsInArray_TESObjectREFR_Events_38(BSTEventSinkTESActorLocationChangeEventPt
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_38
+}   // namespace ns_IsInArray_BSTEventSink_TESActorLocationChangeEvent
 
 // @f4 0x14043e1d0
-namespace ns_IsInArray_TESObjectREFR_Events_39 {
+namespace ns_IsInArray_TESBookReadEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESBookReadEvent;  // BSTEventSink<TESBookReadEvent>
 
 // BSTArray<BSTEventSink<TESBookReadEvent>*, BSTArrayHeapAllocator>
@@ -1490,7 +1490,7 @@ struct BSTEventSinkTESBookReadEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_39(BSTEventSinkTESBookReadEventPtrArray& array, BSTEventSinkTESBookReadEvent*& key, BSTEventSinkTESBookReadEventEqualFunctor& equal)
+bool IsInArray_TESBookReadEvent_ArrayEqualFunctor(BSTEventSinkTESBookReadEventPtrArray& array, BSTEventSinkTESBookReadEvent*& key, BSTEventSinkTESBookReadEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -1500,10 +1500,10 @@ bool IsInArray_TESObjectREFR_Events_39(BSTEventSinkTESBookReadEventPtrArray& arr
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_39
+}   // namespace ns_IsInArray_TESBookReadEvent_ArrayEqualFunctor
 
 // @f4 0x14043e230
-namespace ns_IsInArray_TESObjectREFR_Events_40 {
+namespace ns_IsInArray_BSTEventSink_TESBookReadEvent {
 struct BSTEventSinkTESBookReadEvent;  // BSTEventSink<TESBookReadEvent>
 
 // BSTArray<BSTEventSink<TESBookReadEvent>*, BSTArrayHeapAllocator>
@@ -1512,7 +1512,7 @@ struct BSTEventSinkTESBookReadEventPtrArray : BSTArrayHeapAllocator, BSTArrayBas
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_40(BSTEventSinkTESBookReadEventPtrArray& array, BSTEventSinkTESBookReadEvent*& key)
+bool IsInArray_BSTEventSink_TESBookReadEvent(BSTEventSinkTESBookReadEventPtrArray& array, BSTEventSinkTESBookReadEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -1522,10 +1522,10 @@ bool IsInArray_TESObjectREFR_Events_40(BSTEventSinkTESBookReadEventPtrArray& arr
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_40
+}   // namespace ns_IsInArray_BSTEventSink_TESBookReadEvent
 
 // @f4 0x14043e290
-namespace ns_IsInArray_TESObjectREFR_Events_41 {
+namespace ns_IsInArray_TESCellAttachDetachEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESCellAttachDetachEvent;  // BSTEventSink<TESCellAttachDetachEvent>
 
 // BSTArray<BSTEventSink<TESCellAttachDetachEvent>*, BSTArrayHeapAllocator>
@@ -1539,7 +1539,7 @@ struct BSTEventSinkTESCellAttachDetachEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_41(BSTEventSinkTESCellAttachDetachEventPtrArray& array, BSTEventSinkTESCellAttachDetachEvent*& key, BSTEventSinkTESCellAttachDetachEventEqualFunctor& equal)
+bool IsInArray_TESCellAttachDetachEvent_ArrayEqualFunctor(BSTEventSinkTESCellAttachDetachEventPtrArray& array, BSTEventSinkTESCellAttachDetachEvent*& key, BSTEventSinkTESCellAttachDetachEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -1549,10 +1549,10 @@ bool IsInArray_TESObjectREFR_Events_41(BSTEventSinkTESCellAttachDetachEventPtrAr
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_41
+}   // namespace ns_IsInArray_TESCellAttachDetachEvent_ArrayEqualFunctor
 
 // @f4 0x14043e2f0
-namespace ns_IsInArray_TESObjectREFR_Events_42 {
+namespace ns_IsInArray_BSTEventSink_TESCellAttachDetachEvent {
 struct BSTEventSinkTESCellAttachDetachEvent;  // BSTEventSink<TESCellAttachDetachEvent>
 
 // BSTArray<BSTEventSink<TESCellAttachDetachEvent>*, BSTArrayHeapAllocator>
@@ -1561,7 +1561,7 @@ struct BSTEventSinkTESCellAttachDetachEventPtrArray : BSTArrayHeapAllocator, BST
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_42(BSTEventSinkTESCellAttachDetachEventPtrArray& array, BSTEventSinkTESCellAttachDetachEvent*& key)
+bool IsInArray_BSTEventSink_TESCellAttachDetachEvent(BSTEventSinkTESCellAttachDetachEventPtrArray& array, BSTEventSinkTESCellAttachDetachEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -1571,10 +1571,10 @@ bool IsInArray_TESObjectREFR_Events_42(BSTEventSinkTESCellAttachDetachEventPtrAr
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_42
+}   // namespace ns_IsInArray_BSTEventSink_TESCellAttachDetachEvent
 
 // @f4 0x14043e350
-namespace ns_IsInArray_TESObjectREFR_Events_43 {
+namespace ns_IsInArray_TESCellFullyLoadedEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESCellFullyLoadedEvent;  // BSTEventSink<TESCellFullyLoadedEvent>
 
 // BSTArray<BSTEventSink<TESCellFullyLoadedEvent>*, BSTArrayHeapAllocator>
@@ -1588,7 +1588,7 @@ struct BSTEventSinkTESCellFullyLoadedEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_43(BSTEventSinkTESCellFullyLoadedEventPtrArray& array, BSTEventSinkTESCellFullyLoadedEvent*& key, BSTEventSinkTESCellFullyLoadedEventEqualFunctor& equal)
+bool IsInArray_TESCellFullyLoadedEvent_ArrayEqualFunctor(BSTEventSinkTESCellFullyLoadedEventPtrArray& array, BSTEventSinkTESCellFullyLoadedEvent*& key, BSTEventSinkTESCellFullyLoadedEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -1598,10 +1598,10 @@ bool IsInArray_TESObjectREFR_Events_43(BSTEventSinkTESCellFullyLoadedEventPtrArr
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_43
+}   // namespace ns_IsInArray_TESCellFullyLoadedEvent_ArrayEqualFunctor
 
 // @f4 0x14043e3b0
-namespace ns_IsInArray_TESObjectREFR_Events_44 {
+namespace ns_IsInArray_BSTEventSink_TESCellFullyLoadedEvent {
 struct BSTEventSinkTESCellFullyLoadedEvent;  // BSTEventSink<TESCellFullyLoadedEvent>
 
 // BSTArray<BSTEventSink<TESCellFullyLoadedEvent>*, BSTArrayHeapAllocator>
@@ -1610,7 +1610,7 @@ struct BSTEventSinkTESCellFullyLoadedEventPtrArray : BSTArrayHeapAllocator, BSTA
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_44(BSTEventSinkTESCellFullyLoadedEventPtrArray& array, BSTEventSinkTESCellFullyLoadedEvent*& key)
+bool IsInArray_BSTEventSink_TESCellFullyLoadedEvent(BSTEventSinkTESCellFullyLoadedEventPtrArray& array, BSTEventSinkTESCellFullyLoadedEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -1620,10 +1620,10 @@ bool IsInArray_TESObjectREFR_Events_44(BSTEventSinkTESCellFullyLoadedEventPtrArr
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_44
+}   // namespace ns_IsInArray_BSTEventSink_TESCellFullyLoadedEvent
 
 // @f4 0x14043e410
-namespace ns_IsInArray_TESObjectREFR_Events_45 {
+namespace ns_IsInArray_TESCellReadyToApplyDecalsEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESCellReadyToApplyDecalsEvent;  // BSTEventSink<TESCellReadyToApplyDecalsEvent>
 
 // BSTArray<BSTEventSink<TESCellReadyToApplyDecalsEvent>*, BSTArrayHeapAllocator>
@@ -1637,7 +1637,7 @@ struct BSTEventSinkTESCellReadyToApplyDecalsEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_45(BSTEventSinkTESCellReadyToApplyDecalsEventPtrArray& array, BSTEventSinkTESCellReadyToApplyDecalsEvent*& key, BSTEventSinkTESCellReadyToApplyDecalsEventEqualFunctor& equal)
+bool IsInArray_TESCellReadyToApplyDecalsEvent_ArrayEqualFunctor(BSTEventSinkTESCellReadyToApplyDecalsEventPtrArray& array, BSTEventSinkTESCellReadyToApplyDecalsEvent*& key, BSTEventSinkTESCellReadyToApplyDecalsEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -1647,10 +1647,10 @@ bool IsInArray_TESObjectREFR_Events_45(BSTEventSinkTESCellReadyToApplyDecalsEven
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_45
+}   // namespace ns_IsInArray_TESCellReadyToApplyDecalsEvent_ArrayEqualFunctor
 
 // @f4 0x14043e470
-namespace ns_IsInArray_TESObjectREFR_Events_46 {
+namespace ns_IsInArray_BSTEventSink_TESCellReadyToApplyDecalsEvent {
 struct BSTEventSinkTESCellReadyToApplyDecalsEvent;  // BSTEventSink<TESCellReadyToApplyDecalsEvent>
 
 // BSTArray<BSTEventSink<TESCellReadyToApplyDecalsEvent>*, BSTArrayHeapAllocator>
@@ -1659,7 +1659,7 @@ struct BSTEventSinkTESCellReadyToApplyDecalsEventPtrArray : BSTArrayHeapAllocato
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_46(BSTEventSinkTESCellReadyToApplyDecalsEventPtrArray& array, BSTEventSinkTESCellReadyToApplyDecalsEvent*& key)
+bool IsInArray_BSTEventSink_TESCellReadyToApplyDecalsEvent(BSTEventSinkTESCellReadyToApplyDecalsEventPtrArray& array, BSTEventSinkTESCellReadyToApplyDecalsEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -1669,10 +1669,10 @@ bool IsInArray_TESObjectREFR_Events_46(BSTEventSinkTESCellReadyToApplyDecalsEven
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_46
+}   // namespace ns_IsInArray_BSTEventSink_TESCellReadyToApplyDecalsEvent
 
 // @f4 0x14043e4d0
-namespace ns_IsInArray_TESObjectREFR_Events_47 {
+namespace ns_IsInArray_TESCombatEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESCombatEvent;  // BSTEventSink<TESCombatEvent>
 
 // BSTArray<BSTEventSink<TESCombatEvent>*, BSTArrayHeapAllocator>
@@ -1686,7 +1686,7 @@ struct BSTEventSinkTESCombatEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_47(BSTEventSinkTESCombatEventPtrArray& array, BSTEventSinkTESCombatEvent*& key, BSTEventSinkTESCombatEventEqualFunctor& equal)
+bool IsInArray_TESCombatEvent_ArrayEqualFunctor(BSTEventSinkTESCombatEventPtrArray& array, BSTEventSinkTESCombatEvent*& key, BSTEventSinkTESCombatEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -1696,10 +1696,10 @@ bool IsInArray_TESObjectREFR_Events_47(BSTEventSinkTESCombatEventPtrArray& array
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_47
+}   // namespace ns_IsInArray_TESCombatEvent_ArrayEqualFunctor
 
 // @f4 0x14043e530
-namespace ns_IsInArray_TESObjectREFR_Events_48 {
+namespace ns_IsInArray_BSTEventSink_TESCombatEvent {
 struct BSTEventSinkTESCombatEvent;  // BSTEventSink<TESCombatEvent>
 
 // BSTArray<BSTEventSink<TESCombatEvent>*, BSTArrayHeapAllocator>
@@ -1708,7 +1708,7 @@ struct BSTEventSinkTESCombatEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase 
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_48(BSTEventSinkTESCombatEventPtrArray& array, BSTEventSinkTESCombatEvent*& key)
+bool IsInArray_BSTEventSink_TESCombatEvent(BSTEventSinkTESCombatEventPtrArray& array, BSTEventSinkTESCombatEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -1718,10 +1718,10 @@ bool IsInArray_TESObjectREFR_Events_48(BSTEventSinkTESCombatEventPtrArray& array
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_48
+}   // namespace ns_IsInArray_BSTEventSink_TESCombatEvent
 
 // @f4 0x14043e590
-namespace ns_IsInArray_TESObjectREFR_Events_49 {
+namespace ns_IsInArray_TESCommandModeCompleteCommandEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESCommandModeCompleteCommandEvent;  // BSTEventSink<TESCommandModeCompleteCommandEvent>
 
 // BSTArray<BSTEventSink<TESCommandModeCompleteCommandEvent>*, BSTArrayHeapAllocator>
@@ -1735,7 +1735,7 @@ struct BSTEventSinkTESCommandModeCompleteCommandEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_49(BSTEventSinkTESCommandModeCompleteCommandEventPtrArray& array, BSTEventSinkTESCommandModeCompleteCommandEvent*& key, BSTEventSinkTESCommandModeCompleteCommandEventEqualFunctor& equal)
+bool IsInArray_TESCommandModeCompleteCommandEvent_ArrayEqualFunctor(BSTEventSinkTESCommandModeCompleteCommandEventPtrArray& array, BSTEventSinkTESCommandModeCompleteCommandEvent*& key, BSTEventSinkTESCommandModeCompleteCommandEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -1745,10 +1745,10 @@ bool IsInArray_TESObjectREFR_Events_49(BSTEventSinkTESCommandModeCompleteCommand
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_49
+}   // namespace ns_IsInArray_TESCommandModeCompleteCommandEvent_ArrayEqualFunctor
 
 // @f4 0x14043e5f0
-namespace ns_IsInArray_TESObjectREFR_Events_50 {
+namespace ns_IsInArray_BSTEventSink_TESCommandModeCompleteCommandEvent {
 struct BSTEventSinkTESCommandModeCompleteCommandEvent;  // BSTEventSink<TESCommandModeCompleteCommandEvent>
 
 // BSTArray<BSTEventSink<TESCommandModeCompleteCommandEvent>*, BSTArrayHeapAllocator>
@@ -1757,7 +1757,7 @@ struct BSTEventSinkTESCommandModeCompleteCommandEventPtrArray : BSTArrayHeapAllo
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_50(BSTEventSinkTESCommandModeCompleteCommandEventPtrArray& array, BSTEventSinkTESCommandModeCompleteCommandEvent*& key)
+bool IsInArray_BSTEventSink_TESCommandModeCompleteCommandEvent(BSTEventSinkTESCommandModeCompleteCommandEventPtrArray& array, BSTEventSinkTESCommandModeCompleteCommandEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -1767,10 +1767,10 @@ bool IsInArray_TESObjectREFR_Events_50(BSTEventSinkTESCommandModeCompleteCommand
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_50
+}   // namespace ns_IsInArray_BSTEventSink_TESCommandModeCompleteCommandEvent
 
 // @f4 0x14043e650
-namespace ns_IsInArray_TESObjectREFR_Events_51 {
+namespace ns_IsInArray_TESCommandModeEnterEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESCommandModeEnterEvent;  // BSTEventSink<TESCommandModeEnterEvent>
 
 // BSTArray<BSTEventSink<TESCommandModeEnterEvent>*, BSTArrayHeapAllocator>
@@ -1784,7 +1784,7 @@ struct BSTEventSinkTESCommandModeEnterEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_51(BSTEventSinkTESCommandModeEnterEventPtrArray& array, BSTEventSinkTESCommandModeEnterEvent*& key, BSTEventSinkTESCommandModeEnterEventEqualFunctor& equal)
+bool IsInArray_TESCommandModeEnterEvent_ArrayEqualFunctor(BSTEventSinkTESCommandModeEnterEventPtrArray& array, BSTEventSinkTESCommandModeEnterEvent*& key, BSTEventSinkTESCommandModeEnterEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -1794,10 +1794,10 @@ bool IsInArray_TESObjectREFR_Events_51(BSTEventSinkTESCommandModeEnterEventPtrAr
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_51
+}   // namespace ns_IsInArray_TESCommandModeEnterEvent_ArrayEqualFunctor
 
 // @f4 0x14043e6b0
-namespace ns_IsInArray_TESObjectREFR_Events_52 {
+namespace ns_IsInArray_BSTEventSink_TESCommandModeEnterEvent {
 struct BSTEventSinkTESCommandModeEnterEvent;  // BSTEventSink<TESCommandModeEnterEvent>
 
 // BSTArray<BSTEventSink<TESCommandModeEnterEvent>*, BSTArrayHeapAllocator>
@@ -1806,7 +1806,7 @@ struct BSTEventSinkTESCommandModeEnterEventPtrArray : BSTArrayHeapAllocator, BST
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_52(BSTEventSinkTESCommandModeEnterEventPtrArray& array, BSTEventSinkTESCommandModeEnterEvent*& key)
+bool IsInArray_BSTEventSink_TESCommandModeEnterEvent(BSTEventSinkTESCommandModeEnterEventPtrArray& array, BSTEventSinkTESCommandModeEnterEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -1816,10 +1816,10 @@ bool IsInArray_TESObjectREFR_Events_52(BSTEventSinkTESCommandModeEnterEventPtrAr
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_52
+}   // namespace ns_IsInArray_BSTEventSink_TESCommandModeEnterEvent
 
 // @f4 0x14043e710
-namespace ns_IsInArray_TESObjectREFR_Events_53 {
+namespace ns_IsInArray_TESCommandModeExitEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESCommandModeExitEvent;  // BSTEventSink<TESCommandModeExitEvent>
 
 // BSTArray<BSTEventSink<TESCommandModeExitEvent>*, BSTArrayHeapAllocator>
@@ -1833,7 +1833,7 @@ struct BSTEventSinkTESCommandModeExitEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_53(BSTEventSinkTESCommandModeExitEventPtrArray& array, BSTEventSinkTESCommandModeExitEvent*& key, BSTEventSinkTESCommandModeExitEventEqualFunctor& equal)
+bool IsInArray_TESCommandModeExitEvent_ArrayEqualFunctor(BSTEventSinkTESCommandModeExitEventPtrArray& array, BSTEventSinkTESCommandModeExitEvent*& key, BSTEventSinkTESCommandModeExitEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -1843,10 +1843,10 @@ bool IsInArray_TESObjectREFR_Events_53(BSTEventSinkTESCommandModeExitEventPtrArr
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_53
+}   // namespace ns_IsInArray_TESCommandModeExitEvent_ArrayEqualFunctor
 
 // @f4 0x14043e770
-namespace ns_IsInArray_TESObjectREFR_Events_54 {
+namespace ns_IsInArray_BSTEventSink_TESCommandModeExitEvent {
 struct BSTEventSinkTESCommandModeExitEvent;  // BSTEventSink<TESCommandModeExitEvent>
 
 // BSTArray<BSTEventSink<TESCommandModeExitEvent>*, BSTArrayHeapAllocator>
@@ -1855,7 +1855,7 @@ struct BSTEventSinkTESCommandModeExitEventPtrArray : BSTArrayHeapAllocator, BSTA
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_54(BSTEventSinkTESCommandModeExitEventPtrArray& array, BSTEventSinkTESCommandModeExitEvent*& key)
+bool IsInArray_BSTEventSink_TESCommandModeExitEvent(BSTEventSinkTESCommandModeExitEventPtrArray& array, BSTEventSinkTESCommandModeExitEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -1865,10 +1865,10 @@ bool IsInArray_TESObjectREFR_Events_54(BSTEventSinkTESCommandModeExitEventPtrArr
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_54
+}   // namespace ns_IsInArray_BSTEventSink_TESCommandModeExitEvent
 
 // @f4 0x14043e7d0
-namespace ns_IsInArray_TESObjectREFR_Events_55 {
+namespace ns_IsInArray_TESCommandModeGiveCommandEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESCommandModeGiveCommandEvent;  // BSTEventSink<TESCommandModeGiveCommandEvent>
 
 // BSTArray<BSTEventSink<TESCommandModeGiveCommandEvent>*, BSTArrayHeapAllocator>
@@ -1882,7 +1882,7 @@ struct BSTEventSinkTESCommandModeGiveCommandEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_55(BSTEventSinkTESCommandModeGiveCommandEventPtrArray& array, BSTEventSinkTESCommandModeGiveCommandEvent*& key, BSTEventSinkTESCommandModeGiveCommandEventEqualFunctor& equal)
+bool IsInArray_TESCommandModeGiveCommandEvent_ArrayEqualFunctor(BSTEventSinkTESCommandModeGiveCommandEventPtrArray& array, BSTEventSinkTESCommandModeGiveCommandEvent*& key, BSTEventSinkTESCommandModeGiveCommandEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -1892,10 +1892,10 @@ bool IsInArray_TESObjectREFR_Events_55(BSTEventSinkTESCommandModeGiveCommandEven
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_55
+}   // namespace ns_IsInArray_TESCommandModeGiveCommandEvent_ArrayEqualFunctor
 
 // @f4 0x14043e830
-namespace ns_IsInArray_TESObjectREFR_Events_56 {
+namespace ns_IsInArray_BSTEventSink_TESCommandModeGiveCommandEvent {
 struct BSTEventSinkTESCommandModeGiveCommandEvent;  // BSTEventSink<TESCommandModeGiveCommandEvent>
 
 // BSTArray<BSTEventSink<TESCommandModeGiveCommandEvent>*, BSTArrayHeapAllocator>
@@ -1904,7 +1904,7 @@ struct BSTEventSinkTESCommandModeGiveCommandEventPtrArray : BSTArrayHeapAllocato
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_56(BSTEventSinkTESCommandModeGiveCommandEventPtrArray& array, BSTEventSinkTESCommandModeGiveCommandEvent*& key)
+bool IsInArray_BSTEventSink_TESCommandModeGiveCommandEvent(BSTEventSinkTESCommandModeGiveCommandEventPtrArray& array, BSTEventSinkTESCommandModeGiveCommandEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -1914,10 +1914,10 @@ bool IsInArray_TESObjectREFR_Events_56(BSTEventSinkTESCommandModeGiveCommandEven
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_56
+}   // namespace ns_IsInArray_BSTEventSink_TESCommandModeGiveCommandEvent
 
 // @f4 0x14043e890
-namespace ns_IsInArray_TESObjectREFR_Events_57 {
+namespace ns_IsInArray_TESConsciousnessEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESConsciousnessEvent;  // BSTEventSink<TESConsciousnessEvent>
 
 // BSTArray<BSTEventSink<TESConsciousnessEvent>*, BSTArrayHeapAllocator>
@@ -1931,7 +1931,7 @@ struct BSTEventSinkTESConsciousnessEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_57(BSTEventSinkTESConsciousnessEventPtrArray& array, BSTEventSinkTESConsciousnessEvent*& key, BSTEventSinkTESConsciousnessEventEqualFunctor& equal)
+bool IsInArray_TESConsciousnessEvent_ArrayEqualFunctor(BSTEventSinkTESConsciousnessEventPtrArray& array, BSTEventSinkTESConsciousnessEvent*& key, BSTEventSinkTESConsciousnessEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -1941,10 +1941,10 @@ bool IsInArray_TESObjectREFR_Events_57(BSTEventSinkTESConsciousnessEventPtrArray
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_57
+}   // namespace ns_IsInArray_TESConsciousnessEvent_ArrayEqualFunctor
 
 // @f4 0x14043e8f0
-namespace ns_IsInArray_TESObjectREFR_Events_58 {
+namespace ns_IsInArray_BSTEventSink_TESConsciousnessEvent {
 struct BSTEventSinkTESConsciousnessEvent;  // BSTEventSink<TESConsciousnessEvent>
 
 // BSTArray<BSTEventSink<TESConsciousnessEvent>*, BSTArrayHeapAllocator>
@@ -1953,7 +1953,7 @@ struct BSTEventSinkTESConsciousnessEventPtrArray : BSTArrayHeapAllocator, BSTArr
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_58(BSTEventSinkTESConsciousnessEventPtrArray& array, BSTEventSinkTESConsciousnessEvent*& key)
+bool IsInArray_BSTEventSink_TESConsciousnessEvent(BSTEventSinkTESConsciousnessEventPtrArray& array, BSTEventSinkTESConsciousnessEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -1963,10 +1963,10 @@ bool IsInArray_TESObjectREFR_Events_58(BSTEventSinkTESConsciousnessEventPtrArray
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_58
+}   // namespace ns_IsInArray_BSTEventSink_TESConsciousnessEvent
 
 // @f4 0x14043e950
-namespace ns_IsInArray_TESObjectREFR_Events_59 {
+namespace ns_IsInArray_TESContainerChangedEvent_ArrayEqualFunctor {
 struct HeapAllocator64 // src: reasoned
 {
     uint64_t* data;
@@ -1978,10 +1978,10 @@ struct SmallSetArray64 // src: reasoned
     HeapAllocator64 allocator;
     uint32_t size;
 
-    bool IsInArray_TESObjectREFR_Events_59( const uint64_t& item ) const;
+    bool IsInArray_TESContainerChangedEvent_ArrayEqualFunctor( const uint64_t& item ) const;
 };
 
-bool SmallSetArray64::IsInArray_TESObjectREFR_Events_59( const uint64_t& item ) const
+bool SmallSetArray64::IsInArray_TESContainerChangedEvent_ArrayEqualFunctor( const uint64_t& item ) const
 {
     int32_t found = -1;
     uint32_t count = size;
@@ -1998,10 +1998,10 @@ bool SmallSetArray64::IsInArray_TESObjectREFR_Events_59( const uint64_t& item ) 
     }
     return found != -1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_59
+}   // namespace ns_IsInArray_TESContainerChangedEvent_ArrayEqualFunctor
 
 // @f4 0x14043e9b0
-namespace ns_IsInArray_TESObjectREFR_Events_60 {
+namespace ns_IsInArray_BSTEventSink_TESContainerChangedEvent {
 struct BSTEventSinkTESContainerChangedEvent;  // BSTEventSink<TESContainerChangedEvent>
 
 // BSTArray<BSTEventSink<TESContainerChangedEvent>*, BSTArrayHeapAllocator>
@@ -2010,7 +2010,7 @@ struct BSTEventSinkTESContainerChangedEventPtrArray : BSTArrayHeapAllocator, BST
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_60(BSTEventSinkTESContainerChangedEventPtrArray& array, BSTEventSinkTESContainerChangedEvent*& key)
+bool IsInArray_BSTEventSink_TESContainerChangedEvent(BSTEventSinkTESContainerChangedEventPtrArray& array, BSTEventSinkTESContainerChangedEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -2020,10 +2020,10 @@ bool IsInArray_TESObjectREFR_Events_60(BSTEventSinkTESContainerChangedEventPtrAr
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_60
+}   // namespace ns_IsInArray_BSTEventSink_TESContainerChangedEvent
 
 // @f4 0x14043ea10
-namespace ns_IsInArray_TESObjectREFR_Events_61 {
+namespace ns_IsInArray_TESDeathEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESDeathEvent;  // BSTEventSink<TESDeathEvent>
 
 // BSTArray<BSTEventSink<TESDeathEvent>*, BSTArrayHeapAllocator>
@@ -2037,7 +2037,7 @@ struct BSTEventSinkTESDeathEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_61(BSTEventSinkTESDeathEventPtrArray& array, BSTEventSinkTESDeathEvent*& key, BSTEventSinkTESDeathEventEqualFunctor& equal)
+bool IsInArray_TESDeathEvent_ArrayEqualFunctor(BSTEventSinkTESDeathEventPtrArray& array, BSTEventSinkTESDeathEvent*& key, BSTEventSinkTESDeathEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -2047,10 +2047,10 @@ bool IsInArray_TESObjectREFR_Events_61(BSTEventSinkTESDeathEventPtrArray& array,
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_61
+}   // namespace ns_IsInArray_TESDeathEvent_ArrayEqualFunctor
 
 // @f4 0x14043ea70
-namespace ns_IsInArray_TESObjectREFR_Events_62 {
+namespace ns_IsInArray_BSTEventSink_TESDeathEvent {
 struct BSTEventSinkTESDeathEvent;  // BSTEventSink<TESDeathEvent>
 
 // BSTArray<BSTEventSink<TESDeathEvent>*, BSTArrayHeapAllocator>
@@ -2059,7 +2059,7 @@ struct BSTEventSinkTESDeathEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_62(BSTEventSinkTESDeathEventPtrArray& array, BSTEventSinkTESDeathEvent*& key)
+bool IsInArray_BSTEventSink_TESDeathEvent(BSTEventSinkTESDeathEventPtrArray& array, BSTEventSinkTESDeathEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -2069,10 +2069,10 @@ bool IsInArray_TESObjectREFR_Events_62(BSTEventSinkTESDeathEventPtrArray& array,
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_62
+}   // namespace ns_IsInArray_BSTEventSink_TESDeathEvent
 
 // @f4 0x14043ead0
-namespace ns_IsInArray_TESObjectREFR_Events_63 {
+namespace ns_IsInArray_TESDeferredKillEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESDeferredKillEvent;  // BSTEventSink<TESDeferredKillEvent>
 
 // BSTArray<BSTEventSink<TESDeferredKillEvent>*, BSTArrayHeapAllocator>
@@ -2086,7 +2086,7 @@ struct BSTEventSinkTESDeferredKillEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_63(BSTEventSinkTESDeferredKillEventPtrArray& array, BSTEventSinkTESDeferredKillEvent*& key, BSTEventSinkTESDeferredKillEventEqualFunctor& equal)
+bool IsInArray_TESDeferredKillEvent_ArrayEqualFunctor(BSTEventSinkTESDeferredKillEventPtrArray& array, BSTEventSinkTESDeferredKillEvent*& key, BSTEventSinkTESDeferredKillEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -2096,10 +2096,10 @@ bool IsInArray_TESObjectREFR_Events_63(BSTEventSinkTESDeferredKillEventPtrArray&
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_63
+}   // namespace ns_IsInArray_TESDeferredKillEvent_ArrayEqualFunctor
 
 // @f4 0x14043eb30
-namespace ns_IsInArray_TESObjectREFR_Events_64 {
+namespace ns_IsInArray_BSTEventSink_TESDeferredKillEvent {
 struct BSTEventSinkTESDeferredKillEvent;  // BSTEventSink<TESDeferredKillEvent>
 
 // BSTArray<BSTEventSink<TESDeferredKillEvent>*, BSTArrayHeapAllocator>
@@ -2108,7 +2108,7 @@ struct BSTEventSinkTESDeferredKillEventPtrArray : BSTArrayHeapAllocator, BSTArra
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_64(BSTEventSinkTESDeferredKillEventPtrArray& array, BSTEventSinkTESDeferredKillEvent*& key)
+bool IsInArray_BSTEventSink_TESDeferredKillEvent(BSTEventSinkTESDeferredKillEventPtrArray& array, BSTEventSinkTESDeferredKillEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -2118,10 +2118,10 @@ bool IsInArray_TESObjectREFR_Events_64(BSTEventSinkTESDeferredKillEventPtrArray&
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_64
+}   // namespace ns_IsInArray_BSTEventSink_TESDeferredKillEvent
 
 // @f4 0x14043eb90
-namespace ns_IsInArray_TESObjectREFR_Events_65 {
+namespace ns_IsInArray_TESDestructionStageChangedEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESDestructionStageChangedEvent;  // BSTEventSink<TESDestructionStageChangedEvent>
 
 // BSTArray<BSTEventSink<TESDestructionStageChangedEvent>*, BSTArrayHeapAllocator>
@@ -2135,7 +2135,7 @@ struct BSTEventSinkTESDestructionStageChangedEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_65(BSTEventSinkTESDestructionStageChangedEventPtrArray& array, BSTEventSinkTESDestructionStageChangedEvent*& key, BSTEventSinkTESDestructionStageChangedEventEqualFunctor& equal)
+bool IsInArray_TESDestructionStageChangedEvent_ArrayEqualFunctor(BSTEventSinkTESDestructionStageChangedEventPtrArray& array, BSTEventSinkTESDestructionStageChangedEvent*& key, BSTEventSinkTESDestructionStageChangedEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -2145,10 +2145,10 @@ bool IsInArray_TESObjectREFR_Events_65(BSTEventSinkTESDestructionStageChangedEve
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_65
+}   // namespace ns_IsInArray_TESDestructionStageChangedEvent_ArrayEqualFunctor
 
 // @f4 0x14043ebf0
-namespace ns_IsInArray_TESObjectREFR_Events_66 {
+namespace ns_IsInArray_BSTEventSink_TESDestructionStageChangedEvent {
 struct BSTEventSinkTESDestructionStageChangedEvent;  // BSTEventSink<TESDestructionStageChangedEvent>
 
 // BSTArray<BSTEventSink<TESDestructionStageChangedEvent>*, BSTArrayHeapAllocator>
@@ -2157,7 +2157,7 @@ struct BSTEventSinkTESDestructionStageChangedEventPtrArray : BSTArrayHeapAllocat
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_66(BSTEventSinkTESDestructionStageChangedEventPtrArray& array, BSTEventSinkTESDestructionStageChangedEvent*& key)
+bool IsInArray_BSTEventSink_TESDestructionStageChangedEvent(BSTEventSinkTESDestructionStageChangedEventPtrArray& array, BSTEventSinkTESDestructionStageChangedEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -2167,10 +2167,10 @@ bool IsInArray_TESObjectREFR_Events_66(BSTEventSinkTESDestructionStageChangedEve
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_66
+}   // namespace ns_IsInArray_BSTEventSink_TESDestructionStageChangedEvent
 
 // @f4 0x14043ec50
-namespace ns_IsInArray_TESObjectREFR_Events_67 {
+namespace ns_IsInArray_TESEnterBleedoutEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESEnterBleedoutEvent;  // BSTEventSink<TESEnterBleedoutEvent>
 
 // BSTArray<BSTEventSink<TESEnterBleedoutEvent>*, BSTArrayHeapAllocator>
@@ -2184,7 +2184,7 @@ struct BSTEventSinkTESEnterBleedoutEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_67(BSTEventSinkTESEnterBleedoutEventPtrArray& array, BSTEventSinkTESEnterBleedoutEvent*& key, BSTEventSinkTESEnterBleedoutEventEqualFunctor& equal)
+bool IsInArray_TESEnterBleedoutEvent_ArrayEqualFunctor(BSTEventSinkTESEnterBleedoutEventPtrArray& array, BSTEventSinkTESEnterBleedoutEvent*& key, BSTEventSinkTESEnterBleedoutEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -2194,10 +2194,10 @@ bool IsInArray_TESObjectREFR_Events_67(BSTEventSinkTESEnterBleedoutEventPtrArray
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_67
+}   // namespace ns_IsInArray_TESEnterBleedoutEvent_ArrayEqualFunctor
 
 // @f4 0x14043ecb0
-namespace ns_IsInArray_TESObjectREFR_Events_68 {
+namespace ns_IsInArray_BSTEventSink_TESEnterBleedoutEvent {
 struct BSTEventSinkTESEnterBleedoutEvent;  // BSTEventSink<TESEnterBleedoutEvent>
 
 // BSTArray<BSTEventSink<TESEnterBleedoutEvent>*, BSTArrayHeapAllocator>
@@ -2206,7 +2206,7 @@ struct BSTEventSinkTESEnterBleedoutEventPtrArray : BSTArrayHeapAllocator, BSTArr
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_68(BSTEventSinkTESEnterBleedoutEventPtrArray& array, BSTEventSinkTESEnterBleedoutEvent*& key)
+bool IsInArray_BSTEventSink_TESEnterBleedoutEvent(BSTEventSinkTESEnterBleedoutEventPtrArray& array, BSTEventSinkTESEnterBleedoutEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -2216,10 +2216,10 @@ bool IsInArray_TESObjectREFR_Events_68(BSTEventSinkTESEnterBleedoutEventPtrArray
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_68
+}   // namespace ns_IsInArray_BSTEventSink_TESEnterBleedoutEvent
 
 // @f4 0x14043ed10
-namespace ns_IsInArray_TESObjectREFR_Events_69 {
+namespace ns_IsInArray_TESEnterSneakingEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESEnterSneakingEvent;  // BSTEventSink<TESEnterSneakingEvent>
 
 // BSTArray<BSTEventSink<TESEnterSneakingEvent>*, BSTArrayHeapAllocator>
@@ -2233,7 +2233,7 @@ struct BSTEventSinkTESEnterSneakingEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_69(BSTEventSinkTESEnterSneakingEventPtrArray& array, BSTEventSinkTESEnterSneakingEvent*& key, BSTEventSinkTESEnterSneakingEventEqualFunctor& equal)
+bool IsInArray_TESEnterSneakingEvent_ArrayEqualFunctor(BSTEventSinkTESEnterSneakingEventPtrArray& array, BSTEventSinkTESEnterSneakingEvent*& key, BSTEventSinkTESEnterSneakingEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -2243,10 +2243,10 @@ bool IsInArray_TESObjectREFR_Events_69(BSTEventSinkTESEnterSneakingEventPtrArray
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_69
+}   // namespace ns_IsInArray_TESEnterSneakingEvent_ArrayEqualFunctor
 
 // @f4 0x14043ed70
-namespace ns_IsInArray_TESObjectREFR_Events_70 {
+namespace ns_IsInArray_BSTEventSink_TESEnterSneakingEvent {
 struct BSTEventSinkTESEnterSneakingEvent;  // BSTEventSink<TESEnterSneakingEvent>
 
 // BSTArray<BSTEventSink<TESEnterSneakingEvent>*, BSTArrayHeapAllocator>
@@ -2255,7 +2255,7 @@ struct BSTEventSinkTESEnterSneakingEventPtrArray : BSTArrayHeapAllocator, BSTArr
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_70(BSTEventSinkTESEnterSneakingEventPtrArray& array, BSTEventSinkTESEnterSneakingEvent*& key)
+bool IsInArray_BSTEventSink_TESEnterSneakingEvent(BSTEventSinkTESEnterSneakingEventPtrArray& array, BSTEventSinkTESEnterSneakingEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -2265,10 +2265,10 @@ bool IsInArray_TESObjectREFR_Events_70(BSTEventSinkTESEnterSneakingEventPtrArray
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_70
+}   // namespace ns_IsInArray_BSTEventSink_TESEnterSneakingEvent
 
 // @f4 0x14043edd0
-namespace ns_IsInArray_TESObjectREFR_Events_71 {
+namespace ns_IsInArray_TESEquipEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESEquipEvent;  // BSTEventSink<TESEquipEvent>
 
 // BSTArray<BSTEventSink<TESEquipEvent>*, BSTArrayHeapAllocator>
@@ -2282,7 +2282,7 @@ struct BSTEventSinkTESEquipEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_71(BSTEventSinkTESEquipEventPtrArray& array, BSTEventSinkTESEquipEvent*& key, BSTEventSinkTESEquipEventEqualFunctor& equal)
+bool IsInArray_TESEquipEvent_ArrayEqualFunctor(BSTEventSinkTESEquipEventPtrArray& array, BSTEventSinkTESEquipEvent*& key, BSTEventSinkTESEquipEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -2292,10 +2292,10 @@ bool IsInArray_TESObjectREFR_Events_71(BSTEventSinkTESEquipEventPtrArray& array,
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_71
+}   // namespace ns_IsInArray_TESEquipEvent_ArrayEqualFunctor
 
 // @f4 0x14043ee30
-namespace ns_IsInArray_TESObjectREFR_Events_72 {
+namespace ns_IsInArray_BSTEventSink_TESEquipEvent {
 struct BSTEventSinkTESEquipEvent;  // BSTEventSink<TESEquipEvent>
 
 // BSTArray<BSTEventSink<TESEquipEvent>*, BSTArrayHeapAllocator>
@@ -2304,7 +2304,7 @@ struct BSTEventSinkTESEquipEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_72(BSTEventSinkTESEquipEventPtrArray& array, BSTEventSinkTESEquipEvent*& key)
+bool IsInArray_BSTEventSink_TESEquipEvent(BSTEventSinkTESEquipEventPtrArray& array, BSTEventSinkTESEquipEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -2314,10 +2314,10 @@ bool IsInArray_TESObjectREFR_Events_72(BSTEventSinkTESEquipEventPtrArray& array,
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_72
+}   // namespace ns_IsInArray_BSTEventSink_TESEquipEvent
 
 // @f4 0x14043ee90
-namespace ns_IsInArray_TESObjectREFR_Events_73 {
+namespace ns_IsInArray_TESEscortWaitStartEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESEscortWaitStartEvent;  // BSTEventSink<TESEscortWaitStartEvent>
 
 // BSTArray<BSTEventSink<TESEscortWaitStartEvent>*, BSTArrayHeapAllocator>
@@ -2331,7 +2331,7 @@ struct BSTEventSinkTESEscortWaitStartEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_73(BSTEventSinkTESEscortWaitStartEventPtrArray& array, BSTEventSinkTESEscortWaitStartEvent*& key, BSTEventSinkTESEscortWaitStartEventEqualFunctor& equal)
+bool IsInArray_TESEscortWaitStartEvent_ArrayEqualFunctor(BSTEventSinkTESEscortWaitStartEventPtrArray& array, BSTEventSinkTESEscortWaitStartEvent*& key, BSTEventSinkTESEscortWaitStartEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -2341,10 +2341,10 @@ bool IsInArray_TESObjectREFR_Events_73(BSTEventSinkTESEscortWaitStartEventPtrArr
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_73
+}   // namespace ns_IsInArray_TESEscortWaitStartEvent_ArrayEqualFunctor
 
 // @f4 0x14043eef0
-namespace ns_IsInArray_TESObjectREFR_Events_74 {
+namespace ns_IsInArray_BSTEventSink_TESEscortWaitStartEvent {
 struct BSTEventSinkTESEscortWaitStartEvent;  // BSTEventSink<TESEscortWaitStartEvent>
 
 // BSTArray<BSTEventSink<TESEscortWaitStartEvent>*, BSTArrayHeapAllocator>
@@ -2353,7 +2353,7 @@ struct BSTEventSinkTESEscortWaitStartEventPtrArray : BSTArrayHeapAllocator, BSTA
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_74(BSTEventSinkTESEscortWaitStartEventPtrArray& array, BSTEventSinkTESEscortWaitStartEvent*& key)
+bool IsInArray_BSTEventSink_TESEscortWaitStartEvent(BSTEventSinkTESEscortWaitStartEventPtrArray& array, BSTEventSinkTESEscortWaitStartEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -2363,10 +2363,10 @@ bool IsInArray_TESObjectREFR_Events_74(BSTEventSinkTESEscortWaitStartEventPtrArr
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_74
+}   // namespace ns_IsInArray_BSTEventSink_TESEscortWaitStartEvent
 
 // @f4 0x14043ef50
-namespace ns_IsInArray_TESObjectREFR_Events_75 {
+namespace ns_IsInArray_TESEscortWaitStopEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESEscortWaitStopEvent;  // BSTEventSink<TESEscortWaitStopEvent>
 
 // BSTArray<BSTEventSink<TESEscortWaitStopEvent>*, BSTArrayHeapAllocator>
@@ -2380,7 +2380,7 @@ struct BSTEventSinkTESEscortWaitStopEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_75(BSTEventSinkTESEscortWaitStopEventPtrArray& array, BSTEventSinkTESEscortWaitStopEvent*& key, BSTEventSinkTESEscortWaitStopEventEqualFunctor& equal)
+bool IsInArray_TESEscortWaitStopEvent_ArrayEqualFunctor(BSTEventSinkTESEscortWaitStopEventPtrArray& array, BSTEventSinkTESEscortWaitStopEvent*& key, BSTEventSinkTESEscortWaitStopEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -2390,10 +2390,10 @@ bool IsInArray_TESObjectREFR_Events_75(BSTEventSinkTESEscortWaitStopEventPtrArra
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_75
+}   // namespace ns_IsInArray_TESEscortWaitStopEvent_ArrayEqualFunctor
 
 // @f4 0x14043efb0
-namespace ns_IsInArray_TESObjectREFR_Events_76 {
+namespace ns_IsInArray_BSTEventSink_TESEscortWaitStopEvent {
 struct BSTEventSinkTESEscortWaitStopEvent;  // BSTEventSink<TESEscortWaitStopEvent>
 
 // BSTArray<BSTEventSink<TESEscortWaitStopEvent>*, BSTArrayHeapAllocator>
@@ -2402,7 +2402,7 @@ struct BSTEventSinkTESEscortWaitStopEventPtrArray : BSTArrayHeapAllocator, BSTAr
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_76(BSTEventSinkTESEscortWaitStopEventPtrArray& array, BSTEventSinkTESEscortWaitStopEvent*& key)
+bool IsInArray_BSTEventSink_TESEscortWaitStopEvent(BSTEventSinkTESEscortWaitStopEventPtrArray& array, BSTEventSinkTESEscortWaitStopEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -2412,10 +2412,10 @@ bool IsInArray_TESObjectREFR_Events_76(BSTEventSinkTESEscortWaitStopEventPtrArra
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_76
+}   // namespace ns_IsInArray_BSTEventSink_TESEscortWaitStopEvent
 
 // @f4 0x14043f010
-namespace ns_IsInArray_TESObjectREFR_Events_77 {
+namespace ns_IsInArray_TESExitFurnitureEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESExitFurnitureEvent;  // BSTEventSink<TESExitFurnitureEvent>
 
 // BSTArray<BSTEventSink<TESExitFurnitureEvent>*, BSTArrayHeapAllocator>
@@ -2429,7 +2429,7 @@ struct BSTEventSinkTESExitFurnitureEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_77(BSTEventSinkTESExitFurnitureEventPtrArray& array, BSTEventSinkTESExitFurnitureEvent*& key, BSTEventSinkTESExitFurnitureEventEqualFunctor& equal)
+bool IsInArray_TESExitFurnitureEvent_ArrayEqualFunctor(BSTEventSinkTESExitFurnitureEventPtrArray& array, BSTEventSinkTESExitFurnitureEvent*& key, BSTEventSinkTESExitFurnitureEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -2439,10 +2439,10 @@ bool IsInArray_TESObjectREFR_Events_77(BSTEventSinkTESExitFurnitureEventPtrArray
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_77
+}   // namespace ns_IsInArray_TESExitFurnitureEvent_ArrayEqualFunctor
 
 // @f4 0x14043f070
-namespace ns_IsInArray_TESObjectREFR_Events_78 {
+namespace ns_IsInArray_BSTEventSink_TESExitFurnitureEvent {
 struct BSTEventSinkTESExitFurnitureEvent;  // BSTEventSink<TESExitFurnitureEvent>
 
 // BSTArray<BSTEventSink<TESExitFurnitureEvent>*, BSTArrayHeapAllocator>
@@ -2451,7 +2451,7 @@ struct BSTEventSinkTESExitFurnitureEventPtrArray : BSTArrayHeapAllocator, BSTArr
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_78(BSTEventSinkTESExitFurnitureEventPtrArray& array, BSTEventSinkTESExitFurnitureEvent*& key)
+bool IsInArray_BSTEventSink_TESExitFurnitureEvent(BSTEventSinkTESExitFurnitureEventPtrArray& array, BSTEventSinkTESExitFurnitureEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -2461,10 +2461,10 @@ bool IsInArray_TESObjectREFR_Events_78(BSTEventSinkTESExitFurnitureEventPtrArray
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_78
+}   // namespace ns_IsInArray_BSTEventSink_TESExitFurnitureEvent
 
 // @f4 0x14043f0d0
-namespace ns_IsInArray_TESObjectREFR_Events_79 {
+namespace ns_IsInArray_TESFormDeleteEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESFormDeleteEvent;  // BSTEventSink<TESFormDeleteEvent>
 
 // BSTArray<BSTEventSink<TESFormDeleteEvent>*, BSTArrayHeapAllocator>
@@ -2478,7 +2478,7 @@ struct BSTEventSinkTESFormDeleteEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_79(BSTEventSinkTESFormDeleteEventPtrArray& array, BSTEventSinkTESFormDeleteEvent*& key, BSTEventSinkTESFormDeleteEventEqualFunctor& equal)
+bool IsInArray_TESFormDeleteEvent_ArrayEqualFunctor(BSTEventSinkTESFormDeleteEventPtrArray& array, BSTEventSinkTESFormDeleteEvent*& key, BSTEventSinkTESFormDeleteEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -2488,10 +2488,10 @@ bool IsInArray_TESObjectREFR_Events_79(BSTEventSinkTESFormDeleteEventPtrArray& a
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_79
+}   // namespace ns_IsInArray_TESFormDeleteEvent_ArrayEqualFunctor
 
 // @f4 0x14043f130
-namespace ns_IsInArray_TESObjectREFR_Events_80 {
+namespace ns_IsInArray_BSTEventSink_TESFormDeleteEvent {
 struct BSTEventSinkTESFormDeleteEvent;  // BSTEventSink<TESFormDeleteEvent>
 
 // BSTArray<BSTEventSink<TESFormDeleteEvent>*, BSTArrayHeapAllocator>
@@ -2500,7 +2500,7 @@ struct BSTEventSinkTESFormDeleteEventPtrArray : BSTArrayHeapAllocator, BSTArrayB
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_80(BSTEventSinkTESFormDeleteEventPtrArray& array, BSTEventSinkTESFormDeleteEvent*& key)
+bool IsInArray_BSTEventSink_TESFormDeleteEvent(BSTEventSinkTESFormDeleteEventPtrArray& array, BSTEventSinkTESFormDeleteEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -2510,10 +2510,10 @@ bool IsInArray_TESObjectREFR_Events_80(BSTEventSinkTESFormDeleteEventPtrArray& a
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_80
+}   // namespace ns_IsInArray_BSTEventSink_TESFormDeleteEvent
 
 // @f4 0x14043f190
-namespace ns_IsInArray_TESObjectREFR_Events_81 {
+namespace ns_IsInArray_TESFormIDRemapEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESFormIDRemapEvent;  // BSTEventSink<TESFormIDRemapEvent>
 
 // BSTArray<BSTEventSink<TESFormIDRemapEvent>*, BSTArrayHeapAllocator>
@@ -2527,7 +2527,7 @@ struct BSTEventSinkTESFormIDRemapEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_81(BSTEventSinkTESFormIDRemapEventPtrArray& array, BSTEventSinkTESFormIDRemapEvent*& key, BSTEventSinkTESFormIDRemapEventEqualFunctor& equal)
+bool IsInArray_TESFormIDRemapEvent_ArrayEqualFunctor(BSTEventSinkTESFormIDRemapEventPtrArray& array, BSTEventSinkTESFormIDRemapEvent*& key, BSTEventSinkTESFormIDRemapEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -2537,10 +2537,10 @@ bool IsInArray_TESObjectREFR_Events_81(BSTEventSinkTESFormIDRemapEventPtrArray& 
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_81
+}   // namespace ns_IsInArray_TESFormIDRemapEvent_ArrayEqualFunctor
 
 // @f4 0x14043f1f0
-namespace ns_IsInArray_TESObjectREFR_Events_82 {
+namespace ns_IsInArray_BSTEventSink_TESFormIDRemapEvent {
 struct BSTEventSinkTESFormIDRemapEvent;  // BSTEventSink<TESFormIDRemapEvent>
 
 // BSTArray<BSTEventSink<TESFormIDRemapEvent>*, BSTArrayHeapAllocator>
@@ -2549,7 +2549,7 @@ struct BSTEventSinkTESFormIDRemapEventPtrArray : BSTArrayHeapAllocator, BSTArray
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_82(BSTEventSinkTESFormIDRemapEventPtrArray& array, BSTEventSinkTESFormIDRemapEvent*& key)
+bool IsInArray_BSTEventSink_TESFormIDRemapEvent(BSTEventSinkTESFormIDRemapEventPtrArray& array, BSTEventSinkTESFormIDRemapEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -2559,10 +2559,10 @@ bool IsInArray_TESObjectREFR_Events_82(BSTEventSinkTESFormIDRemapEventPtrArray& 
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_82
+}   // namespace ns_IsInArray_BSTEventSink_TESFormIDRemapEvent
 
 // @f4 0x14043f250
-namespace ns_IsInArray_TESObjectREFR_Events_83 {
+namespace ns_IsInArray_TESFurnitureEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESFurnitureEvent;  // BSTEventSink<TESFurnitureEvent>
 
 // BSTArray<BSTEventSink<TESFurnitureEvent>*, BSTArrayHeapAllocator>
@@ -2576,7 +2576,7 @@ struct BSTEventSinkTESFurnitureEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_83(BSTEventSinkTESFurnitureEventPtrArray& array, BSTEventSinkTESFurnitureEvent*& key, BSTEventSinkTESFurnitureEventEqualFunctor& equal)
+bool IsInArray_TESFurnitureEvent_ArrayEqualFunctor(BSTEventSinkTESFurnitureEventPtrArray& array, BSTEventSinkTESFurnitureEvent*& key, BSTEventSinkTESFurnitureEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -2586,10 +2586,10 @@ bool IsInArray_TESObjectREFR_Events_83(BSTEventSinkTESFurnitureEventPtrArray& ar
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_83
+}   // namespace ns_IsInArray_TESFurnitureEvent_ArrayEqualFunctor
 
 // @f4 0x14043f2b0
-namespace ns_IsInArray_TESObjectREFR_Events_84 {
+namespace ns_IsInArray_BSTEventSink_TESFurnitureEvent {
 struct BSTEventSinkTESFurnitureEvent;  // BSTEventSink<TESFurnitureEvent>
 
 // BSTArray<BSTEventSink<TESFurnitureEvent>*, BSTArrayHeapAllocator>
@@ -2598,7 +2598,7 @@ struct BSTEventSinkTESFurnitureEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_84(BSTEventSinkTESFurnitureEventPtrArray& array, BSTEventSinkTESFurnitureEvent*& key)
+bool IsInArray_BSTEventSink_TESFurnitureEvent(BSTEventSinkTESFurnitureEventPtrArray& array, BSTEventSinkTESFurnitureEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -2608,10 +2608,10 @@ bool IsInArray_TESObjectREFR_Events_84(BSTEventSinkTESFurnitureEventPtrArray& ar
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_84
+}   // namespace ns_IsInArray_BSTEventSink_TESFurnitureEvent
 
 // @f4 0x14043f310
-namespace ns_IsInArray_TESObjectREFR_Events_85 {
+namespace ns_IsInArray_TESGrabReleaseEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESGrabReleaseEvent;  // BSTEventSink<TESGrabReleaseEvent>
 
 // BSTArray<BSTEventSink<TESGrabReleaseEvent>*, BSTArrayHeapAllocator>
@@ -2625,7 +2625,7 @@ struct BSTEventSinkTESGrabReleaseEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_85(BSTEventSinkTESGrabReleaseEventPtrArray& array, BSTEventSinkTESGrabReleaseEvent*& key, BSTEventSinkTESGrabReleaseEventEqualFunctor& equal)
+bool IsInArray_TESGrabReleaseEvent_ArrayEqualFunctor(BSTEventSinkTESGrabReleaseEventPtrArray& array, BSTEventSinkTESGrabReleaseEvent*& key, BSTEventSinkTESGrabReleaseEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -2635,10 +2635,10 @@ bool IsInArray_TESObjectREFR_Events_85(BSTEventSinkTESGrabReleaseEventPtrArray& 
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_85
+}   // namespace ns_IsInArray_TESGrabReleaseEvent_ArrayEqualFunctor
 
 // @f4 0x14043f370
-namespace ns_IsInArray_TESObjectREFR_Events_86 {
+namespace ns_IsInArray_BSTEventSink_TESGrabReleaseEvent {
 struct BSTEventSinkTESGrabReleaseEvent;  // BSTEventSink<TESGrabReleaseEvent>
 
 // BSTArray<BSTEventSink<TESGrabReleaseEvent>*, BSTArrayHeapAllocator>
@@ -2647,7 +2647,7 @@ struct BSTEventSinkTESGrabReleaseEventPtrArray : BSTArrayHeapAllocator, BSTArray
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_86(BSTEventSinkTESGrabReleaseEventPtrArray& array, BSTEventSinkTESGrabReleaseEvent*& key)
+bool IsInArray_BSTEventSink_TESGrabReleaseEvent(BSTEventSinkTESGrabReleaseEventPtrArray& array, BSTEventSinkTESGrabReleaseEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -2657,10 +2657,10 @@ bool IsInArray_TESObjectREFR_Events_86(BSTEventSinkTESGrabReleaseEventPtrArray& 
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_86
+}   // namespace ns_IsInArray_BSTEventSink_TESGrabReleaseEvent
 
 // @f4 0x14043f3d0
-namespace ns_IsInArray_TESObjectREFR_Events_87 {
+namespace ns_IsInArray_TESInitScriptEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESInitScriptEvent;  // BSTEventSink<TESInitScriptEvent>
 
 // BSTArray<BSTEventSink<TESInitScriptEvent>*, BSTArrayHeapAllocator>
@@ -2674,7 +2674,7 @@ struct BSTEventSinkTESInitScriptEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_87(BSTEventSinkTESInitScriptEventPtrArray& array, BSTEventSinkTESInitScriptEvent*& key, BSTEventSinkTESInitScriptEventEqualFunctor& equal)
+bool IsInArray_TESInitScriptEvent_ArrayEqualFunctor(BSTEventSinkTESInitScriptEventPtrArray& array, BSTEventSinkTESInitScriptEvent*& key, BSTEventSinkTESInitScriptEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -2684,10 +2684,10 @@ bool IsInArray_TESObjectREFR_Events_87(BSTEventSinkTESInitScriptEventPtrArray& a
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_87
+}   // namespace ns_IsInArray_TESInitScriptEvent_ArrayEqualFunctor
 
 // @f4 0x14043f430
-namespace ns_IsInArray_TESObjectREFR_Events_88 {
+namespace ns_IsInArray_BSTEventSink_TESInitScriptEvent {
 struct BSTEventSinkTESInitScriptEvent;  // BSTEventSink<TESInitScriptEvent>
 
 // BSTArray<BSTEventSink<TESInitScriptEvent>*, BSTArrayHeapAllocator>
@@ -2696,7 +2696,7 @@ struct BSTEventSinkTESInitScriptEventPtrArray : BSTArrayHeapAllocator, BSTArrayB
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_88(BSTEventSinkTESInitScriptEventPtrArray& array, BSTEventSinkTESInitScriptEvent*& key)
+bool IsInArray_BSTEventSink_TESInitScriptEvent(BSTEventSinkTESInitScriptEventPtrArray& array, BSTEventSinkTESInitScriptEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -2706,10 +2706,10 @@ bool IsInArray_TESObjectREFR_Events_88(BSTEventSinkTESInitScriptEventPtrArray& a
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_88
+}   // namespace ns_IsInArray_BSTEventSink_TESInitScriptEvent
 
 // @f4 0x14043f490
-namespace ns_IsInArray_TESObjectREFR_Events_89 {
+namespace ns_IsInArray_TESLimbCrippleEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESLimbCrippleEvent;  // BSTEventSink<TESLimbCrippleEvent>
 
 // BSTArray<BSTEventSink<TESLimbCrippleEvent>*, BSTArrayHeapAllocator>
@@ -2723,7 +2723,7 @@ struct BSTEventSinkTESLimbCrippleEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_89(BSTEventSinkTESLimbCrippleEventPtrArray& array, BSTEventSinkTESLimbCrippleEvent*& key, BSTEventSinkTESLimbCrippleEventEqualFunctor& equal)
+bool IsInArray_TESLimbCrippleEvent_ArrayEqualFunctor(BSTEventSinkTESLimbCrippleEventPtrArray& array, BSTEventSinkTESLimbCrippleEvent*& key, BSTEventSinkTESLimbCrippleEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -2733,10 +2733,10 @@ bool IsInArray_TESObjectREFR_Events_89(BSTEventSinkTESLimbCrippleEventPtrArray& 
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_89
+}   // namespace ns_IsInArray_TESLimbCrippleEvent_ArrayEqualFunctor
 
 // @f4 0x14043f4f0
-namespace ns_IsInArray_TESObjectREFR_Events_90 {
+namespace ns_IsInArray_BSTEventSink_TESLimbCrippleEvent {
 struct BSTEventSinkTESLimbCrippleEvent;  // BSTEventSink<TESLimbCrippleEvent>
 
 // BSTArray<BSTEventSink<TESLimbCrippleEvent>*, BSTArrayHeapAllocator>
@@ -2745,7 +2745,7 @@ struct BSTEventSinkTESLimbCrippleEventPtrArray : BSTArrayHeapAllocator, BSTArray
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_90(BSTEventSinkTESLimbCrippleEventPtrArray& array, BSTEventSinkTESLimbCrippleEvent*& key)
+bool IsInArray_BSTEventSink_TESLimbCrippleEvent(BSTEventSinkTESLimbCrippleEventPtrArray& array, BSTEventSinkTESLimbCrippleEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -2755,10 +2755,10 @@ bool IsInArray_TESObjectREFR_Events_90(BSTEventSinkTESLimbCrippleEventPtrArray& 
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_90
+}   // namespace ns_IsInArray_BSTEventSink_TESLimbCrippleEvent
 
 // @f4 0x14043f550
-namespace ns_IsInArray_TESObjectREFR_Events_91 {
+namespace ns_IsInArray_TESLoadGameEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESLoadGameEvent;  // BSTEventSink<TESLoadGameEvent>
 
 // BSTArray<BSTEventSink<TESLoadGameEvent>*, BSTArrayHeapAllocator>
@@ -2772,7 +2772,7 @@ struct BSTEventSinkTESLoadGameEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_91(BSTEventSinkTESLoadGameEventPtrArray& array, BSTEventSinkTESLoadGameEvent*& key, BSTEventSinkTESLoadGameEventEqualFunctor& equal)
+bool IsInArray_TESLoadGameEvent_ArrayEqualFunctor(BSTEventSinkTESLoadGameEventPtrArray& array, BSTEventSinkTESLoadGameEvent*& key, BSTEventSinkTESLoadGameEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -2782,10 +2782,10 @@ bool IsInArray_TESObjectREFR_Events_91(BSTEventSinkTESLoadGameEventPtrArray& arr
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_91
+}   // namespace ns_IsInArray_TESLoadGameEvent_ArrayEqualFunctor
 
 // @f4 0x14043f5b0
-namespace ns_IsInArray_TESObjectREFR_Events_92 {
+namespace ns_IsInArray_BSTEventSink_TESLoadGameEvent {
 struct BSTEventSinkTESLoadGameEvent;  // BSTEventSink<TESLoadGameEvent>
 
 // BSTArray<BSTEventSink<TESLoadGameEvent>*, BSTArrayHeapAllocator>
@@ -2794,7 +2794,7 @@ struct BSTEventSinkTESLoadGameEventPtrArray : BSTArrayHeapAllocator, BSTArrayBas
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_92(BSTEventSinkTESLoadGameEventPtrArray& array, BSTEventSinkTESLoadGameEvent*& key)
+bool IsInArray_BSTEventSink_TESLoadGameEvent(BSTEventSinkTESLoadGameEventPtrArray& array, BSTEventSinkTESLoadGameEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -2804,10 +2804,10 @@ bool IsInArray_TESObjectREFR_Events_92(BSTEventSinkTESLoadGameEventPtrArray& arr
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_92
+}   // namespace ns_IsInArray_BSTEventSink_TESLoadGameEvent
 
 // @f4 0x14043f610
-namespace ns_IsInArray_TESObjectREFR_Events_93 {
+namespace ns_IsInArray_TESLocationClearedEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESLocationClearedEvent;  // BSTEventSink<TESLocationClearedEvent>
 
 // BSTArray<BSTEventSink<TESLocationClearedEvent>*, BSTArrayHeapAllocator>
@@ -2821,7 +2821,7 @@ struct BSTEventSinkTESLocationClearedEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_93(BSTEventSinkTESLocationClearedEventPtrArray& array, BSTEventSinkTESLocationClearedEvent*& key, BSTEventSinkTESLocationClearedEventEqualFunctor& equal)
+bool IsInArray_TESLocationClearedEvent_ArrayEqualFunctor(BSTEventSinkTESLocationClearedEventPtrArray& array, BSTEventSinkTESLocationClearedEvent*& key, BSTEventSinkTESLocationClearedEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -2831,10 +2831,10 @@ bool IsInArray_TESObjectREFR_Events_93(BSTEventSinkTESLocationClearedEventPtrArr
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_93
+}   // namespace ns_IsInArray_TESLocationClearedEvent_ArrayEqualFunctor
 
 // @f4 0x14043f670
-namespace ns_IsInArray_TESObjectREFR_Events_94 {
+namespace ns_IsInArray_BSTEventSink_TESLocationClearedEvent {
 struct BSTEventSinkTESLocationClearedEvent;  // BSTEventSink<TESLocationClearedEvent>
 
 // BSTArray<BSTEventSink<TESLocationClearedEvent>*, BSTArrayHeapAllocator>
@@ -2843,7 +2843,7 @@ struct BSTEventSinkTESLocationClearedEventPtrArray : BSTArrayHeapAllocator, BSTA
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_94(BSTEventSinkTESLocationClearedEventPtrArray& array, BSTEventSinkTESLocationClearedEvent*& key)
+bool IsInArray_BSTEventSink_TESLocationClearedEvent(BSTEventSinkTESLocationClearedEventPtrArray& array, BSTEventSinkTESLocationClearedEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -2853,10 +2853,10 @@ bool IsInArray_TESObjectREFR_Events_94(BSTEventSinkTESLocationClearedEventPtrArr
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_94
+}   // namespace ns_IsInArray_BSTEventSink_TESLocationClearedEvent
 
 // @f4 0x14043f6d0
-namespace ns_IsInArray_TESObjectREFR_Events_95 {
+namespace ns_IsInArray_TESLockChangedEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESLockChangedEvent;  // BSTEventSink<TESLockChangedEvent>
 
 // BSTArray<BSTEventSink<TESLockChangedEvent>*, BSTArrayHeapAllocator>
@@ -2870,7 +2870,7 @@ struct BSTEventSinkTESLockChangedEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_95(BSTEventSinkTESLockChangedEventPtrArray& array, BSTEventSinkTESLockChangedEvent*& key, BSTEventSinkTESLockChangedEventEqualFunctor& equal)
+bool IsInArray_TESLockChangedEvent_ArrayEqualFunctor(BSTEventSinkTESLockChangedEventPtrArray& array, BSTEventSinkTESLockChangedEvent*& key, BSTEventSinkTESLockChangedEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -2880,10 +2880,10 @@ bool IsInArray_TESObjectREFR_Events_95(BSTEventSinkTESLockChangedEventPtrArray& 
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_95
+}   // namespace ns_IsInArray_TESLockChangedEvent_ArrayEqualFunctor
 
 // @f4 0x14043f730
-namespace ns_IsInArray_TESObjectREFR_Events_96 {
+namespace ns_IsInArray_BSTEventSink_TESLockChangedEvent {
 struct BSTEventSinkTESLockChangedEvent;  // BSTEventSink<TESLockChangedEvent>
 
 // BSTArray<BSTEventSink<TESLockChangedEvent>*, BSTArrayHeapAllocator>
@@ -2892,7 +2892,7 @@ struct BSTEventSinkTESLockChangedEventPtrArray : BSTArrayHeapAllocator, BSTArray
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_96(BSTEventSinkTESLockChangedEventPtrArray& array, BSTEventSinkTESLockChangedEvent*& key)
+bool IsInArray_BSTEventSink_TESLockChangedEvent(BSTEventSinkTESLockChangedEventPtrArray& array, BSTEventSinkTESLockChangedEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -2902,10 +2902,10 @@ bool IsInArray_TESObjectREFR_Events_96(BSTEventSinkTESLockChangedEventPtrArray& 
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_96
+}   // namespace ns_IsInArray_BSTEventSink_TESLockChangedEvent
 
 // @f4 0x14043f790
-namespace ns_IsInArray_TESObjectREFR_Events_97 {
+namespace ns_IsInArray_TESMagicEffectApplyEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESMagicEffectApplyEvent;  // BSTEventSink<TESMagicEffectApplyEvent>
 
 // BSTArray<BSTEventSink<TESMagicEffectApplyEvent>*, BSTArrayHeapAllocator>
@@ -2919,7 +2919,7 @@ struct BSTEventSinkTESMagicEffectApplyEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_97(BSTEventSinkTESMagicEffectApplyEventPtrArray& array, BSTEventSinkTESMagicEffectApplyEvent*& key, BSTEventSinkTESMagicEffectApplyEventEqualFunctor& equal)
+bool IsInArray_TESMagicEffectApplyEvent_ArrayEqualFunctor(BSTEventSinkTESMagicEffectApplyEventPtrArray& array, BSTEventSinkTESMagicEffectApplyEvent*& key, BSTEventSinkTESMagicEffectApplyEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -2929,10 +2929,10 @@ bool IsInArray_TESObjectREFR_Events_97(BSTEventSinkTESMagicEffectApplyEventPtrAr
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_97
+}   // namespace ns_IsInArray_TESMagicEffectApplyEvent_ArrayEqualFunctor
 
 // @f4 0x14043f7f0
-namespace ns_IsInArray_TESObjectREFR_Events_98 {
+namespace ns_IsInArray_BSTEventSink_TESMagicEffectApplyEvent {
 struct BSTEventSinkTESMagicEffectApplyEvent;  // BSTEventSink<TESMagicEffectApplyEvent>
 
 // BSTArray<BSTEventSink<TESMagicEffectApplyEvent>*, BSTArrayHeapAllocator>
@@ -2941,7 +2941,7 @@ struct BSTEventSinkTESMagicEffectApplyEventPtrArray : BSTArrayHeapAllocator, BST
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_98(BSTEventSinkTESMagicEffectApplyEventPtrArray& array, BSTEventSinkTESMagicEffectApplyEvent*& key)
+bool IsInArray_BSTEventSink_TESMagicEffectApplyEvent(BSTEventSinkTESMagicEffectApplyEventPtrArray& array, BSTEventSinkTESMagicEffectApplyEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -2951,10 +2951,10 @@ bool IsInArray_TESObjectREFR_Events_98(BSTEventSinkTESMagicEffectApplyEventPtrAr
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_98
+}   // namespace ns_IsInArray_BSTEventSink_TESMagicEffectApplyEvent
 
 // @f4 0x14043f850
-namespace ns_IsInArray_TESObjectREFR_Events_99 {
+namespace ns_IsInArray_TESMagicWardHitEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESMagicWardHitEvent;  // BSTEventSink<TESMagicWardHitEvent>
 
 // BSTArray<BSTEventSink<TESMagicWardHitEvent>*, BSTArrayHeapAllocator>
@@ -2968,7 +2968,7 @@ struct BSTEventSinkTESMagicWardHitEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_99(BSTEventSinkTESMagicWardHitEventPtrArray& array, BSTEventSinkTESMagicWardHitEvent*& key, BSTEventSinkTESMagicWardHitEventEqualFunctor& equal)
+bool IsInArray_TESMagicWardHitEvent_ArrayEqualFunctor(BSTEventSinkTESMagicWardHitEventPtrArray& array, BSTEventSinkTESMagicWardHitEvent*& key, BSTEventSinkTESMagicWardHitEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -2978,10 +2978,10 @@ bool IsInArray_TESObjectREFR_Events_99(BSTEventSinkTESMagicWardHitEventPtrArray&
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_99
+}   // namespace ns_IsInArray_TESMagicWardHitEvent_ArrayEqualFunctor
 
 // @f4 0x14043f8b0
-namespace ns_IsInArray_TESObjectREFR_Events_100 {
+namespace ns_IsInArray_BSTEventSink_TESMagicWardHitEvent {
 struct BSTEventSinkTESMagicWardHitEvent;  // BSTEventSink<TESMagicWardHitEvent>
 
 // BSTArray<BSTEventSink<TESMagicWardHitEvent>*, BSTArrayHeapAllocator>
@@ -2990,7 +2990,7 @@ struct BSTEventSinkTESMagicWardHitEventPtrArray : BSTArrayHeapAllocator, BSTArra
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_100(BSTEventSinkTESMagicWardHitEventPtrArray& array, BSTEventSinkTESMagicWardHitEvent*& key)
+bool IsInArray_BSTEventSink_TESMagicWardHitEvent(BSTEventSinkTESMagicWardHitEventPtrArray& array, BSTEventSinkTESMagicWardHitEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -3000,10 +3000,10 @@ bool IsInArray_TESObjectREFR_Events_100(BSTEventSinkTESMagicWardHitEventPtrArray
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_100
+}   // namespace ns_IsInArray_BSTEventSink_TESMagicWardHitEvent
 
 // @f4 0x14043f910
-namespace ns_IsInArray_TESObjectREFR_Events_101 {
+namespace ns_IsInArray_TESObjectLoadedEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESObjectLoadedEvent;  // BSTEventSink<TESObjectLoadedEvent>
 
 // BSTArray<BSTEventSink<TESObjectLoadedEvent>*, BSTArrayHeapAllocator>
@@ -3017,7 +3017,7 @@ struct BSTEventSinkTESObjectLoadedEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_101(BSTEventSinkTESObjectLoadedEventPtrArray& array, BSTEventSinkTESObjectLoadedEvent*& key, BSTEventSinkTESObjectLoadedEventEqualFunctor& equal)
+bool IsInArray_TESObjectLoadedEvent_ArrayEqualFunctor(BSTEventSinkTESObjectLoadedEventPtrArray& array, BSTEventSinkTESObjectLoadedEvent*& key, BSTEventSinkTESObjectLoadedEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -3027,10 +3027,10 @@ bool IsInArray_TESObjectREFR_Events_101(BSTEventSinkTESObjectLoadedEventPtrArray
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_101
+}   // namespace ns_IsInArray_TESObjectLoadedEvent_ArrayEqualFunctor
 
 // @f4 0x14043f970
-namespace ns_IsInArray_TESObjectREFR_Events_102 {
+namespace ns_IsInArray_BSTEventSink_TESObjectLoadedEvent {
 struct BSTEventSinkTESObjectLoadedEvent;  // BSTEventSink<TESObjectLoadedEvent>
 
 // BSTArray<BSTEventSink<TESObjectLoadedEvent>*, BSTArrayHeapAllocator>
@@ -3039,7 +3039,7 @@ struct BSTEventSinkTESObjectLoadedEventPtrArray : BSTArrayHeapAllocator, BSTArra
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_102(BSTEventSinkTESObjectLoadedEventPtrArray& array, BSTEventSinkTESObjectLoadedEvent*& key)
+bool IsInArray_BSTEventSink_TESObjectLoadedEvent(BSTEventSinkTESObjectLoadedEventPtrArray& array, BSTEventSinkTESObjectLoadedEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -3049,10 +3049,10 @@ bool IsInArray_TESObjectREFR_Events_102(BSTEventSinkTESObjectLoadedEventPtrArray
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_102
+}   // namespace ns_IsInArray_BSTEventSink_TESObjectLoadedEvent
 
 // @f4 0x14043f9d0
-namespace ns_IsInArray_TESObjectREFR_Events_103 {
+namespace ns_IsInArray_TESObjectREFRTranslationEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESObjectREFRTranslationEvent;  // BSTEventSink<TESObjectREFRTranslationEvent>
 
 // BSTArray<BSTEventSink<TESObjectREFRTranslationEvent>*, BSTArrayHeapAllocator>
@@ -3066,7 +3066,7 @@ struct BSTEventSinkTESObjectREFRTranslationEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_103(BSTEventSinkTESObjectREFRTranslationEventPtrArray& array, BSTEventSinkTESObjectREFRTranslationEvent*& key, BSTEventSinkTESObjectREFRTranslationEventEqualFunctor& equal)
+bool IsInArray_TESObjectREFRTranslationEvent_ArrayEqualFunctor(BSTEventSinkTESObjectREFRTranslationEventPtrArray& array, BSTEventSinkTESObjectREFRTranslationEvent*& key, BSTEventSinkTESObjectREFRTranslationEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -3076,10 +3076,10 @@ bool IsInArray_TESObjectREFR_Events_103(BSTEventSinkTESObjectREFRTranslationEven
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_103
+}   // namespace ns_IsInArray_TESObjectREFRTranslationEvent_ArrayEqualFunctor
 
 // @f4 0x14043fa30
-namespace ns_IsInArray_TESObjectREFR_Events_104 {
+namespace ns_IsInArray_BSTEventSink_TESObjectREFRTranslationEvent {
 struct BSTEventSinkTESObjectREFRTranslationEvent;  // BSTEventSink<TESObjectREFRTranslationEvent>
 
 // BSTArray<BSTEventSink<TESObjectREFRTranslationEvent>*, BSTArrayHeapAllocator>
@@ -3088,7 +3088,7 @@ struct BSTEventSinkTESObjectREFRTranslationEventPtrArray : BSTArrayHeapAllocator
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_104(BSTEventSinkTESObjectREFRTranslationEventPtrArray& array, BSTEventSinkTESObjectREFRTranslationEvent*& key)
+bool IsInArray_BSTEventSink_TESObjectREFRTranslationEvent(BSTEventSinkTESObjectREFRTranslationEventPtrArray& array, BSTEventSinkTESObjectREFRTranslationEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -3098,10 +3098,10 @@ bool IsInArray_TESObjectREFR_Events_104(BSTEventSinkTESObjectREFRTranslationEven
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_104
+}   // namespace ns_IsInArray_BSTEventSink_TESObjectREFRTranslationEvent
 
 // @f4 0x14043fa90
-namespace ns_IsInArray_TESObjectREFR_Events_105 {
+namespace ns_IsInArray_TESOnPCDialogueTargetEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESOnPCDialogueTargetEvent;  // BSTEventSink<TESOnPCDialogueTargetEvent>
 
 // BSTArray<BSTEventSink<TESOnPCDialogueTargetEvent>*, BSTArrayHeapAllocator>
@@ -3115,7 +3115,7 @@ struct BSTEventSinkTESOnPCDialogueTargetEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_105(BSTEventSinkTESOnPCDialogueTargetEventPtrArray& array, BSTEventSinkTESOnPCDialogueTargetEvent*& key, BSTEventSinkTESOnPCDialogueTargetEventEqualFunctor& equal)
+bool IsInArray_TESOnPCDialogueTargetEvent_ArrayEqualFunctor(BSTEventSinkTESOnPCDialogueTargetEventPtrArray& array, BSTEventSinkTESOnPCDialogueTargetEvent*& key, BSTEventSinkTESOnPCDialogueTargetEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -3125,10 +3125,10 @@ bool IsInArray_TESObjectREFR_Events_105(BSTEventSinkTESOnPCDialogueTargetEventPt
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_105
+}   // namespace ns_IsInArray_TESOnPCDialogueTargetEvent_ArrayEqualFunctor
 
 // @f4 0x14043faf0
-namespace ns_IsInArray_TESObjectREFR_Events_106 {
+namespace ns_IsInArray_BSTEventSink_TESOnPCDialogueTargetEvent {
 struct BSTEventSinkTESOnPCDialogueTargetEvent;  // BSTEventSink<TESOnPCDialogueTargetEvent>
 
 // BSTArray<BSTEventSink<TESOnPCDialogueTargetEvent>*, BSTArrayHeapAllocator>
@@ -3137,7 +3137,7 @@ struct BSTEventSinkTESOnPCDialogueTargetEventPtrArray : BSTArrayHeapAllocator, B
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_106(BSTEventSinkTESOnPCDialogueTargetEventPtrArray& array, BSTEventSinkTESOnPCDialogueTargetEvent*& key)
+bool IsInArray_BSTEventSink_TESOnPCDialogueTargetEvent(BSTEventSinkTESOnPCDialogueTargetEventPtrArray& array, BSTEventSinkTESOnPCDialogueTargetEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -3147,10 +3147,10 @@ bool IsInArray_TESObjectREFR_Events_106(BSTEventSinkTESOnPCDialogueTargetEventPt
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_106
+}   // namespace ns_IsInArray_BSTEventSink_TESOnPCDialogueTargetEvent
 
 // @f4 0x14043fb50
-namespace ns_IsInArray_TESObjectREFR_Events_107 {
+namespace ns_IsInArray_TESOpenCloseEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESOpenCloseEvent;  // BSTEventSink<TESOpenCloseEvent>
 
 // BSTArray<BSTEventSink<TESOpenCloseEvent>*, BSTArrayHeapAllocator>
@@ -3164,7 +3164,7 @@ struct BSTEventSinkTESOpenCloseEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_107(BSTEventSinkTESOpenCloseEventPtrArray& array, BSTEventSinkTESOpenCloseEvent*& key, BSTEventSinkTESOpenCloseEventEqualFunctor& equal)
+bool IsInArray_TESOpenCloseEvent_ArrayEqualFunctor(BSTEventSinkTESOpenCloseEventPtrArray& array, BSTEventSinkTESOpenCloseEvent*& key, BSTEventSinkTESOpenCloseEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -3174,10 +3174,10 @@ bool IsInArray_TESObjectREFR_Events_107(BSTEventSinkTESOpenCloseEventPtrArray& a
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_107
+}   // namespace ns_IsInArray_TESOpenCloseEvent_ArrayEqualFunctor
 
 // @f4 0x14043fbb0
-namespace ns_IsInArray_TESObjectREFR_Events_108 {
+namespace ns_IsInArray_BSTEventSink_TESOpenCloseEvent {
 struct BSTEventSinkTESOpenCloseEvent;  // BSTEventSink<TESOpenCloseEvent>
 
 // BSTArray<BSTEventSink<TESOpenCloseEvent>*, BSTArrayHeapAllocator>
@@ -3186,7 +3186,7 @@ struct BSTEventSinkTESOpenCloseEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_108(BSTEventSinkTESOpenCloseEventPtrArray& array, BSTEventSinkTESOpenCloseEvent*& key)
+bool IsInArray_BSTEventSink_TESOpenCloseEvent(BSTEventSinkTESOpenCloseEventPtrArray& array, BSTEventSinkTESOpenCloseEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -3196,10 +3196,10 @@ bool IsInArray_TESObjectREFR_Events_108(BSTEventSinkTESOpenCloseEventPtrArray& a
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_108
+}   // namespace ns_IsInArray_BSTEventSink_TESOpenCloseEvent
 
 // @f4 0x14043fc10
-namespace ns_IsInArray_TESObjectREFR_Events_109 {
+namespace ns_IsInArray_TESPackageEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESPackageEvent;  // BSTEventSink<TESPackageEvent>
 
 // BSTArray<BSTEventSink<TESPackageEvent>*, BSTArrayHeapAllocator>
@@ -3213,7 +3213,7 @@ struct BSTEventSinkTESPackageEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_109(BSTEventSinkTESPackageEventPtrArray& array, BSTEventSinkTESPackageEvent*& key, BSTEventSinkTESPackageEventEqualFunctor& equal)
+bool IsInArray_TESPackageEvent_ArrayEqualFunctor(BSTEventSinkTESPackageEventPtrArray& array, BSTEventSinkTESPackageEvent*& key, BSTEventSinkTESPackageEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -3223,10 +3223,10 @@ bool IsInArray_TESObjectREFR_Events_109(BSTEventSinkTESPackageEventPtrArray& arr
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_109
+}   // namespace ns_IsInArray_TESPackageEvent_ArrayEqualFunctor
 
 // @f4 0x14043fc70
-namespace ns_IsInArray_TESObjectREFR_Events_110 {
+namespace ns_IsInArray_BSTEventSink_TESPackageEvent {
 struct BSTEventSinkTESPackageEvent;  // BSTEventSink<TESPackageEvent>
 
 // BSTArray<BSTEventSink<TESPackageEvent>*, BSTArrayHeapAllocator>
@@ -3235,7 +3235,7 @@ struct BSTEventSinkTESPackageEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_110(BSTEventSinkTESPackageEventPtrArray& array, BSTEventSinkTESPackageEvent*& key)
+bool IsInArray_BSTEventSink_TESPackageEvent(BSTEventSinkTESPackageEventPtrArray& array, BSTEventSinkTESPackageEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -3245,10 +3245,10 @@ bool IsInArray_TESObjectREFR_Events_110(BSTEventSinkTESPackageEventPtrArray& arr
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_110
+}   // namespace ns_IsInArray_BSTEventSink_TESPackageEvent
 
 // @f4 0x14043fcd0
-namespace ns_IsInArray_TESObjectREFR_Events_111 {
+namespace ns_IsInArray_TESPerkEntryRunEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESPerkEntryRunEvent;  // BSTEventSink<TESPerkEntryRunEvent>
 
 // BSTArray<BSTEventSink<TESPerkEntryRunEvent>*, BSTArrayHeapAllocator>
@@ -3262,7 +3262,7 @@ struct BSTEventSinkTESPerkEntryRunEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_111(BSTEventSinkTESPerkEntryRunEventPtrArray& array, BSTEventSinkTESPerkEntryRunEvent*& key, BSTEventSinkTESPerkEntryRunEventEqualFunctor& equal)
+bool IsInArray_TESPerkEntryRunEvent_ArrayEqualFunctor(BSTEventSinkTESPerkEntryRunEventPtrArray& array, BSTEventSinkTESPerkEntryRunEvent*& key, BSTEventSinkTESPerkEntryRunEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -3272,10 +3272,10 @@ bool IsInArray_TESObjectREFR_Events_111(BSTEventSinkTESPerkEntryRunEventPtrArray
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_111
+}   // namespace ns_IsInArray_TESPerkEntryRunEvent_ArrayEqualFunctor
 
 // @f4 0x14043fd30
-namespace ns_IsInArray_TESObjectREFR_Events_112 {
+namespace ns_IsInArray_BSTEventSink_TESPerkEntryRunEvent {
 struct BSTEventSinkTESPerkEntryRunEvent;  // BSTEventSink<TESPerkEntryRunEvent>
 
 // BSTArray<BSTEventSink<TESPerkEntryRunEvent>*, BSTArrayHeapAllocator>
@@ -3284,7 +3284,7 @@ struct BSTEventSinkTESPerkEntryRunEventPtrArray : BSTArrayHeapAllocator, BSTArra
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_112(BSTEventSinkTESPerkEntryRunEventPtrArray& array, BSTEventSinkTESPerkEntryRunEvent*& key)
+bool IsInArray_BSTEventSink_TESPerkEntryRunEvent(BSTEventSinkTESPerkEntryRunEventPtrArray& array, BSTEventSinkTESPerkEntryRunEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -3294,10 +3294,10 @@ bool IsInArray_TESObjectREFR_Events_112(BSTEventSinkTESPerkEntryRunEventPtrArray
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_112
+}   // namespace ns_IsInArray_BSTEventSink_TESPerkEntryRunEvent
 
 // @f4 0x14043fd90
-namespace ns_IsInArray_TESObjectREFR_Events_113 {
+namespace ns_IsInArray_TESPickNewIdleEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESPickNewIdleEvent;  // BSTEventSink<TESPickNewIdleEvent>
 
 // BSTArray<BSTEventSink<TESPickNewIdleEvent>*, BSTArrayHeapAllocator>
@@ -3311,7 +3311,7 @@ struct BSTEventSinkTESPickNewIdleEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_113(BSTEventSinkTESPickNewIdleEventPtrArray& array, BSTEventSinkTESPickNewIdleEvent*& key, BSTEventSinkTESPickNewIdleEventEqualFunctor& equal)
+bool IsInArray_TESPickNewIdleEvent_ArrayEqualFunctor(BSTEventSinkTESPickNewIdleEventPtrArray& array, BSTEventSinkTESPickNewIdleEvent*& key, BSTEventSinkTESPickNewIdleEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -3321,10 +3321,10 @@ bool IsInArray_TESObjectREFR_Events_113(BSTEventSinkTESPickNewIdleEventPtrArray&
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_113
+}   // namespace ns_IsInArray_TESPickNewIdleEvent_ArrayEqualFunctor
 
 // @f4 0x14043fdf0
-namespace ns_IsInArray_TESObjectREFR_Events_114 {
+namespace ns_IsInArray_BSTEventSink_TESPickNewIdleEvent {
 struct BSTEventSinkTESPickNewIdleEvent;  // BSTEventSink<TESPickNewIdleEvent>
 
 // BSTArray<BSTEventSink<TESPickNewIdleEvent>*, BSTArrayHeapAllocator>
@@ -3333,7 +3333,7 @@ struct BSTEventSinkTESPickNewIdleEventPtrArray : BSTArrayHeapAllocator, BSTArray
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_114(BSTEventSinkTESPickNewIdleEventPtrArray& array, BSTEventSinkTESPickNewIdleEvent*& key)
+bool IsInArray_BSTEventSink_TESPickNewIdleEvent(BSTEventSinkTESPickNewIdleEventPtrArray& array, BSTEventSinkTESPickNewIdleEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -3343,10 +3343,10 @@ bool IsInArray_TESObjectREFR_Events_114(BSTEventSinkTESPickNewIdleEventPtrArray&
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_114
+}   // namespace ns_IsInArray_BSTEventSink_TESPickNewIdleEvent
 
 // @f4 0x14043fe50
-namespace ns_IsInArray_TESObjectREFR_Events_115 {
+namespace ns_IsInArray_TESPickpocketFailedEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESPickpocketFailedEvent;  // BSTEventSink<TESPickpocketFailedEvent>
 
 // BSTArray<BSTEventSink<TESPickpocketFailedEvent>*, BSTArrayHeapAllocator>
@@ -3360,7 +3360,7 @@ struct BSTEventSinkTESPickpocketFailedEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_115(BSTEventSinkTESPickpocketFailedEventPtrArray& array, BSTEventSinkTESPickpocketFailedEvent*& key, BSTEventSinkTESPickpocketFailedEventEqualFunctor& equal)
+bool IsInArray_TESPickpocketFailedEvent_ArrayEqualFunctor(BSTEventSinkTESPickpocketFailedEventPtrArray& array, BSTEventSinkTESPickpocketFailedEvent*& key, BSTEventSinkTESPickpocketFailedEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -3370,10 +3370,10 @@ bool IsInArray_TESObjectREFR_Events_115(BSTEventSinkTESPickpocketFailedEventPtrA
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_115
+}   // namespace ns_IsInArray_TESPickpocketFailedEvent_ArrayEqualFunctor
 
 // @f4 0x14043feb0
-namespace ns_IsInArray_TESObjectREFR_Events_116 {
+namespace ns_IsInArray_BSTEventSink_TESPickpocketFailedEvent {
 struct BSTEventSinkTESPickpocketFailedEvent;  // BSTEventSink<TESPickpocketFailedEvent>
 
 // BSTArray<BSTEventSink<TESPickpocketFailedEvent>*, BSTArrayHeapAllocator>
@@ -3382,7 +3382,7 @@ struct BSTEventSinkTESPickpocketFailedEventPtrArray : BSTArrayHeapAllocator, BST
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_116(BSTEventSinkTESPickpocketFailedEventPtrArray& array, BSTEventSinkTESPickpocketFailedEvent*& key)
+bool IsInArray_BSTEventSink_TESPickpocketFailedEvent(BSTEventSinkTESPickpocketFailedEventPtrArray& array, BSTEventSinkTESPickpocketFailedEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -3392,10 +3392,10 @@ bool IsInArray_TESObjectREFR_Events_116(BSTEventSinkTESPickpocketFailedEventPtrA
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_116
+}   // namespace ns_IsInArray_BSTEventSink_TESPickpocketFailedEvent
 
 // @f4 0x14043ff10
-namespace ns_IsInArray_TESObjectREFR_Events_117 {
+namespace ns_IsInArray_TESQuestInitEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESQuestInitEvent;  // BSTEventSink<TESQuestInitEvent>
 
 // BSTArray<BSTEventSink<TESQuestInitEvent>*, BSTArrayHeapAllocator>
@@ -3409,7 +3409,7 @@ struct BSTEventSinkTESQuestInitEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_117(BSTEventSinkTESQuestInitEventPtrArray& array, BSTEventSinkTESQuestInitEvent*& key, BSTEventSinkTESQuestInitEventEqualFunctor& equal)
+bool IsInArray_TESQuestInitEvent_ArrayEqualFunctor(BSTEventSinkTESQuestInitEventPtrArray& array, BSTEventSinkTESQuestInitEvent*& key, BSTEventSinkTESQuestInitEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -3419,10 +3419,10 @@ bool IsInArray_TESObjectREFR_Events_117(BSTEventSinkTESQuestInitEventPtrArray& a
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_117
+}   // namespace ns_IsInArray_TESQuestInitEvent_ArrayEqualFunctor
 
 // @f4 0x14043ff70
-namespace ns_IsInArray_TESObjectREFR_Events_118 {
+namespace ns_IsInArray_BSTEventSink_TESQuestInitEvent {
 struct BSTEventSinkTESQuestInitEvent;  // BSTEventSink<TESQuestInitEvent>
 
 // BSTArray<BSTEventSink<TESQuestInitEvent>*, BSTArrayHeapAllocator>
@@ -3431,7 +3431,7 @@ struct BSTEventSinkTESQuestInitEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_118(BSTEventSinkTESQuestInitEventPtrArray& array, BSTEventSinkTESQuestInitEvent*& key)
+bool IsInArray_BSTEventSink_TESQuestInitEvent(BSTEventSinkTESQuestInitEventPtrArray& array, BSTEventSinkTESQuestInitEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -3441,10 +3441,10 @@ bool IsInArray_TESObjectREFR_Events_118(BSTEventSinkTESQuestInitEventPtrArray& a
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_118
+}   // namespace ns_IsInArray_BSTEventSink_TESQuestInitEvent
 
 // @f4 0x14043ffd0
-namespace ns_IsInArray_TESObjectREFR_Events_119 {
+namespace ns_IsInArray_TESQuestStageEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESQuestStageEvent;  // BSTEventSink<TESQuestStageEvent>
 
 // BSTArray<BSTEventSink<TESQuestStageEvent>*, BSTArrayHeapAllocator>
@@ -3458,7 +3458,7 @@ struct BSTEventSinkTESQuestStageEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_119(BSTEventSinkTESQuestStageEventPtrArray& array, BSTEventSinkTESQuestStageEvent*& key, BSTEventSinkTESQuestStageEventEqualFunctor& equal)
+bool IsInArray_TESQuestStageEvent_ArrayEqualFunctor(BSTEventSinkTESQuestStageEventPtrArray& array, BSTEventSinkTESQuestStageEvent*& key, BSTEventSinkTESQuestStageEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -3468,10 +3468,10 @@ bool IsInArray_TESObjectREFR_Events_119(BSTEventSinkTESQuestStageEventPtrArray& 
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_119
+}   // namespace ns_IsInArray_TESQuestStageEvent_ArrayEqualFunctor
 
 // @f4 0x140440030
-namespace ns_IsInArray_TESObjectREFR_Events_120 {
+namespace ns_IsInArray_BSTEventSink_TESQuestStageEvent {
 struct BSTEventSinkTESQuestStageEvent;  // BSTEventSink<TESQuestStageEvent>
 
 // BSTArray<BSTEventSink<TESQuestStageEvent>*, BSTArrayHeapAllocator>
@@ -3480,7 +3480,7 @@ struct BSTEventSinkTESQuestStageEventPtrArray : BSTArrayHeapAllocator, BSTArrayB
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_120(BSTEventSinkTESQuestStageEventPtrArray& array, BSTEventSinkTESQuestStageEvent*& key)
+bool IsInArray_BSTEventSink_TESQuestStageEvent(BSTEventSinkTESQuestStageEventPtrArray& array, BSTEventSinkTESQuestStageEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -3490,10 +3490,10 @@ bool IsInArray_TESObjectREFR_Events_120(BSTEventSinkTESQuestStageEventPtrArray& 
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_120
+}   // namespace ns_IsInArray_BSTEventSink_TESQuestStageEvent
 
 // @f4 0x140440090
-namespace ns_IsInArray_TESObjectREFR_Events_121 {
+namespace ns_IsInArray_TESQuestStageItemDoneEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESQuestStageItemDoneEvent;  // BSTEventSink<TESQuestStageItemDoneEvent>
 
 // BSTArray<BSTEventSink<TESQuestStageItemDoneEvent>*, BSTArrayHeapAllocator>
@@ -3507,7 +3507,7 @@ struct BSTEventSinkTESQuestStageItemDoneEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_121(BSTEventSinkTESQuestStageItemDoneEventPtrArray& array, BSTEventSinkTESQuestStageItemDoneEvent*& key, BSTEventSinkTESQuestStageItemDoneEventEqualFunctor& equal)
+bool IsInArray_TESQuestStageItemDoneEvent_ArrayEqualFunctor(BSTEventSinkTESQuestStageItemDoneEventPtrArray& array, BSTEventSinkTESQuestStageItemDoneEvent*& key, BSTEventSinkTESQuestStageItemDoneEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -3517,10 +3517,10 @@ bool IsInArray_TESObjectREFR_Events_121(BSTEventSinkTESQuestStageItemDoneEventPt
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_121
+}   // namespace ns_IsInArray_TESQuestStageItemDoneEvent_ArrayEqualFunctor
 
 // @f4 0x1404400f0
-namespace ns_IsInArray_TESObjectREFR_Events_122 {
+namespace ns_IsInArray_BSTEventSink_TESQuestStageItemDoneEvent {
 struct BSTEventSinkTESQuestStageItemDoneEvent;  // BSTEventSink<TESQuestStageItemDoneEvent>
 
 // BSTArray<BSTEventSink<TESQuestStageItemDoneEvent>*, BSTArrayHeapAllocator>
@@ -3529,7 +3529,7 @@ struct BSTEventSinkTESQuestStageItemDoneEventPtrArray : BSTArrayHeapAllocator, B
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_122(BSTEventSinkTESQuestStageItemDoneEventPtrArray& array, BSTEventSinkTESQuestStageItemDoneEvent*& key)
+bool IsInArray_BSTEventSink_TESQuestStageItemDoneEvent(BSTEventSinkTESQuestStageItemDoneEventPtrArray& array, BSTEventSinkTESQuestStageItemDoneEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -3539,10 +3539,10 @@ bool IsInArray_TESObjectREFR_Events_122(BSTEventSinkTESQuestStageItemDoneEventPt
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_122
+}   // namespace ns_IsInArray_BSTEventSink_TESQuestStageItemDoneEvent
 
 // @f4 0x140440150
-namespace ns_IsInArray_TESObjectREFR_Events_123 {
+namespace ns_IsInArray_TESQuestStartStopEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESQuestStartStopEvent;  // BSTEventSink<TESQuestStartStopEvent>
 
 // BSTArray<BSTEventSink<TESQuestStartStopEvent>*, BSTArrayHeapAllocator>
@@ -3556,7 +3556,7 @@ struct BSTEventSinkTESQuestStartStopEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_123(BSTEventSinkTESQuestStartStopEventPtrArray& array, BSTEventSinkTESQuestStartStopEvent*& key, BSTEventSinkTESQuestStartStopEventEqualFunctor& equal)
+bool IsInArray_TESQuestStartStopEvent_ArrayEqualFunctor(BSTEventSinkTESQuestStartStopEventPtrArray& array, BSTEventSinkTESQuestStartStopEvent*& key, BSTEventSinkTESQuestStartStopEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -3566,10 +3566,10 @@ bool IsInArray_TESObjectREFR_Events_123(BSTEventSinkTESQuestStartStopEventPtrArr
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_123
+}   // namespace ns_IsInArray_TESQuestStartStopEvent_ArrayEqualFunctor
 
 // @f4 0x1404401b0
-namespace ns_IsInArray_TESObjectREFR_Events_124 {
+namespace ns_IsInArray_BSTEventSink_TESQuestStartStopEvent {
 struct BSTEventSinkTESQuestStartStopEvent;  // BSTEventSink<TESQuestStartStopEvent>
 
 // BSTArray<BSTEventSink<TESQuestStartStopEvent>*, BSTArrayHeapAllocator>
@@ -3578,7 +3578,7 @@ struct BSTEventSinkTESQuestStartStopEventPtrArray : BSTArrayHeapAllocator, BSTAr
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_124(BSTEventSinkTESQuestStartStopEventPtrArray& array, BSTEventSinkTESQuestStartStopEvent*& key)
+bool IsInArray_BSTEventSink_TESQuestStartStopEvent(BSTEventSinkTESQuestStartStopEventPtrArray& array, BSTEventSinkTESQuestStartStopEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -3588,10 +3588,10 @@ bool IsInArray_TESObjectREFR_Events_124(BSTEventSinkTESQuestStartStopEventPtrArr
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_124
+}   // namespace ns_IsInArray_BSTEventSink_TESQuestStartStopEvent
 
 // @f4 0x140440210
-namespace ns_IsInArray_TESObjectREFR_Events_125 {
+namespace ns_IsInArray_TESResetEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESResetEvent;  // BSTEventSink<TESResetEvent>
 
 // BSTArray<BSTEventSink<TESResetEvent>*, BSTArrayHeapAllocator>
@@ -3605,7 +3605,7 @@ struct BSTEventSinkTESResetEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_125(BSTEventSinkTESResetEventPtrArray& array, BSTEventSinkTESResetEvent*& key, BSTEventSinkTESResetEventEqualFunctor& equal)
+bool IsInArray_TESResetEvent_ArrayEqualFunctor(BSTEventSinkTESResetEventPtrArray& array, BSTEventSinkTESResetEvent*& key, BSTEventSinkTESResetEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -3615,10 +3615,10 @@ bool IsInArray_TESObjectREFR_Events_125(BSTEventSinkTESResetEventPtrArray& array
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_125
+}   // namespace ns_IsInArray_TESResetEvent_ArrayEqualFunctor
 
 // @f4 0x140440270
-namespace ns_IsInArray_TESObjectREFR_Events_126 {
+namespace ns_IsInArray_BSTEventSink_TESResetEvent {
 struct BSTEventSinkTESResetEvent;  // BSTEventSink<TESResetEvent>
 
 // BSTArray<BSTEventSink<TESResetEvent>*, BSTArrayHeapAllocator>
@@ -3627,7 +3627,7 @@ struct BSTEventSinkTESResetEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_126(BSTEventSinkTESResetEventPtrArray& array, BSTEventSinkTESResetEvent*& key)
+bool IsInArray_BSTEventSink_TESResetEvent(BSTEventSinkTESResetEventPtrArray& array, BSTEventSinkTESResetEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -3637,10 +3637,10 @@ bool IsInArray_TESObjectREFR_Events_126(BSTEventSinkTESResetEventPtrArray& array
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_126
+}   // namespace ns_IsInArray_BSTEventSink_TESResetEvent
 
 // @f4 0x1404402d0
-namespace ns_IsInArray_TESObjectREFR_Events_127 {
+namespace ns_IsInArray_TESResolveNPCTemplatesEvent_ArrayEqualFunctor {
 struct ArrayAlloc {  // src: reasoned
     uint64_t* data;
     uint32_t capacity;
@@ -3650,10 +3650,10 @@ struct PtrArray {  // src: reasoned
     ArrayAlloc alloc;
     uint32_t count;
 
-    bool IsInArray_TESObjectREFR_Events_127(const uint64_t& item) const;  // src: reasoned
+    bool IsInArray_TESResolveNPCTemplatesEvent_ArrayEqualFunctor(const uint64_t& item) const;  // src: reasoned
 };
 
-bool PtrArray::IsInArray_TESObjectREFR_Events_127(const uint64_t& item) const {
+bool PtrArray::IsInArray_TESResolveNPCTemplatesEvent_ArrayEqualFunctor(const uint64_t& item) const {
     int32_t found = -1;
     uint32_t countVal = count;
     for (uint32_t i = 0; i < countVal && found == -1; ++i) {
@@ -3663,10 +3663,10 @@ bool PtrArray::IsInArray_TESObjectREFR_Events_127(const uint64_t& item) const {
     }
     return found != -1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_127
+}   // namespace ns_IsInArray_TESResolveNPCTemplatesEvent_ArrayEqualFunctor
 
 // @f4 0x140440330
-namespace ns_IsInArray_TESObjectREFR_Events_128 {
+namespace ns_IsInArray_BSTEventSink_TESResolveNPCTemplatesEvent {
 struct BSTEventSinkTESResolveNPCTemplatesEvent;  // BSTEventSink<TESResolveNPCTemplatesEvent>
 
 // BSTArray<BSTEventSink<TESResolveNPCTemplatesEvent>*, BSTArrayHeapAllocator>
@@ -3675,7 +3675,7 @@ struct BSTEventSinkTESResolveNPCTemplatesEventPtrArray : BSTArrayHeapAllocator, 
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_128(BSTEventSinkTESResolveNPCTemplatesEventPtrArray& array, BSTEventSinkTESResolveNPCTemplatesEvent*& key)
+bool IsInArray_BSTEventSink_TESResolveNPCTemplatesEvent(BSTEventSinkTESResolveNPCTemplatesEventPtrArray& array, BSTEventSinkTESResolveNPCTemplatesEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -3685,10 +3685,10 @@ bool IsInArray_TESObjectREFR_Events_128(BSTEventSinkTESResolveNPCTemplatesEventP
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_128
+}   // namespace ns_IsInArray_BSTEventSink_TESResolveNPCTemplatesEvent
 
 // @f4 0x140440390
-namespace ns_IsInArray_TESObjectREFR_Events_129 {
+namespace ns_IsInArray_TESSceneActionEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESSceneActionEvent;  // BSTEventSink<TESSceneActionEvent>
 
 // BSTArray<BSTEventSink<TESSceneActionEvent>*, BSTArrayHeapAllocator>
@@ -3702,7 +3702,7 @@ struct BSTEventSinkTESSceneActionEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_129(BSTEventSinkTESSceneActionEventPtrArray& array, BSTEventSinkTESSceneActionEvent*& key, BSTEventSinkTESSceneActionEventEqualFunctor& equal)
+bool IsInArray_TESSceneActionEvent_ArrayEqualFunctor(BSTEventSinkTESSceneActionEventPtrArray& array, BSTEventSinkTESSceneActionEvent*& key, BSTEventSinkTESSceneActionEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -3712,10 +3712,10 @@ bool IsInArray_TESObjectREFR_Events_129(BSTEventSinkTESSceneActionEventPtrArray&
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_129
+}   // namespace ns_IsInArray_TESSceneActionEvent_ArrayEqualFunctor
 
 // @f4 0x1404403f0
-namespace ns_IsInArray_TESObjectREFR_Events_130 {
+namespace ns_IsInArray_BSTEventSink_TESSceneActionEvent {
 struct BSTEventSinkTESSceneActionEvent;  // BSTEventSink<TESSceneActionEvent>
 
 // BSTArray<BSTEventSink<TESSceneActionEvent>*, BSTArrayHeapAllocator>
@@ -3724,7 +3724,7 @@ struct BSTEventSinkTESSceneActionEventPtrArray : BSTArrayHeapAllocator, BSTArray
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_130(BSTEventSinkTESSceneActionEventPtrArray& array, BSTEventSinkTESSceneActionEvent*& key)
+bool IsInArray_BSTEventSink_TESSceneActionEvent(BSTEventSinkTESSceneActionEventPtrArray& array, BSTEventSinkTESSceneActionEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -3734,10 +3734,10 @@ bool IsInArray_TESObjectREFR_Events_130(BSTEventSinkTESSceneActionEventPtrArray&
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_130
+}   // namespace ns_IsInArray_BSTEventSink_TESSceneActionEvent
 
 // @f4 0x140440450
-namespace ns_IsInArray_TESObjectREFR_Events_131 {
+namespace ns_IsInArray_TESSceneEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESSceneEvent;  // BSTEventSink<TESSceneEvent>
 
 // BSTArray<BSTEventSink<TESSceneEvent>*, BSTArrayHeapAllocator>
@@ -3751,7 +3751,7 @@ struct BSTEventSinkTESSceneEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_131(BSTEventSinkTESSceneEventPtrArray& array, BSTEventSinkTESSceneEvent*& key, BSTEventSinkTESSceneEventEqualFunctor& equal)
+bool IsInArray_TESSceneEvent_ArrayEqualFunctor(BSTEventSinkTESSceneEventPtrArray& array, BSTEventSinkTESSceneEvent*& key, BSTEventSinkTESSceneEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -3761,10 +3761,10 @@ bool IsInArray_TESObjectREFR_Events_131(BSTEventSinkTESSceneEventPtrArray& array
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_131
+}   // namespace ns_IsInArray_TESSceneEvent_ArrayEqualFunctor
 
 // @f4 0x1404404b0
-namespace ns_IsInArray_TESObjectREFR_Events_132 {
+namespace ns_IsInArray_BSTEventSink_TESSceneEvent {
 struct BSTEventSinkTESSceneEvent;  // BSTEventSink<TESSceneEvent>
 
 // BSTArray<BSTEventSink<TESSceneEvent>*, BSTArrayHeapAllocator>
@@ -3773,7 +3773,7 @@ struct BSTEventSinkTESSceneEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_132(BSTEventSinkTESSceneEventPtrArray& array, BSTEventSinkTESSceneEvent*& key)
+bool IsInArray_BSTEventSink_TESSceneEvent(BSTEventSinkTESSceneEventPtrArray& array, BSTEventSinkTESSceneEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -3783,10 +3783,10 @@ bool IsInArray_TESObjectREFR_Events_132(BSTEventSinkTESSceneEventPtrArray& array
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_132
+}   // namespace ns_IsInArray_BSTEventSink_TESSceneEvent
 
 // @f4 0x140440510
-namespace ns_IsInArray_TESObjectREFR_Events_133 {
+namespace ns_IsInArray_TESScenePhaseEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESScenePhaseEvent;  // BSTEventSink<TESScenePhaseEvent>
 
 // BSTArray<BSTEventSink<TESScenePhaseEvent>*, BSTArrayHeapAllocator>
@@ -3800,7 +3800,7 @@ struct BSTEventSinkTESScenePhaseEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_133(BSTEventSinkTESScenePhaseEventPtrArray& array, BSTEventSinkTESScenePhaseEvent*& key, BSTEventSinkTESScenePhaseEventEqualFunctor& equal)
+bool IsInArray_TESScenePhaseEvent_ArrayEqualFunctor(BSTEventSinkTESScenePhaseEventPtrArray& array, BSTEventSinkTESScenePhaseEvent*& key, BSTEventSinkTESScenePhaseEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -3810,10 +3810,10 @@ bool IsInArray_TESObjectREFR_Events_133(BSTEventSinkTESScenePhaseEventPtrArray& 
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_133
+}   // namespace ns_IsInArray_TESScenePhaseEvent_ArrayEqualFunctor
 
 // @f4 0x140440570
-namespace ns_IsInArray_TESObjectREFR_Events_134 {
+namespace ns_IsInArray_BSTEventSink_TESScenePhaseEvent {
 struct BSTEventSinkTESScenePhaseEvent;  // BSTEventSink<TESScenePhaseEvent>
 
 // BSTArray<BSTEventSink<TESScenePhaseEvent>*, BSTArrayHeapAllocator>
@@ -3822,7 +3822,7 @@ struct BSTEventSinkTESScenePhaseEventPtrArray : BSTArrayHeapAllocator, BSTArrayB
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_134(BSTEventSinkTESScenePhaseEventPtrArray& array, BSTEventSinkTESScenePhaseEvent*& key)
+bool IsInArray_BSTEventSink_TESScenePhaseEvent(BSTEventSinkTESScenePhaseEventPtrArray& array, BSTEventSinkTESScenePhaseEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -3832,10 +3832,10 @@ bool IsInArray_TESObjectREFR_Events_134(BSTEventSinkTESScenePhaseEventPtrArray& 
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_134
+}   // namespace ns_IsInArray_BSTEventSink_TESScenePhaseEvent
 
 // @f4 0x1404405d0
-namespace ns_IsInArray_TESObjectREFR_Events_135 {
+namespace ns_IsInArray_TESSellEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESSellEvent;  // BSTEventSink<TESSellEvent>
 
 // BSTArray<BSTEventSink<TESSellEvent>*, BSTArrayHeapAllocator>
@@ -3849,7 +3849,7 @@ struct BSTEventSinkTESSellEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_135(BSTEventSinkTESSellEventPtrArray& array, BSTEventSinkTESSellEvent*& key, BSTEventSinkTESSellEventEqualFunctor& equal)
+bool IsInArray_TESSellEvent_ArrayEqualFunctor(BSTEventSinkTESSellEventPtrArray& array, BSTEventSinkTESSellEvent*& key, BSTEventSinkTESSellEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -3859,10 +3859,10 @@ bool IsInArray_TESObjectREFR_Events_135(BSTEventSinkTESSellEventPtrArray& array,
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_135
+}   // namespace ns_IsInArray_TESSellEvent_ArrayEqualFunctor
 
 // @f4 0x140440630
-namespace ns_IsInArray_TESObjectREFR_Events_136 {
+namespace ns_IsInArray_BSTEventSink_TESSellEvent {
 struct BSTEventSinkTESSellEvent;  // BSTEventSink<TESSellEvent>
 
 // BSTArray<BSTEventSink<TESSellEvent>*, BSTArrayHeapAllocator>
@@ -3871,7 +3871,7 @@ struct BSTEventSinkTESSellEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_136(BSTEventSinkTESSellEventPtrArray& array, BSTEventSinkTESSellEvent*& key)
+bool IsInArray_BSTEventSink_TESSellEvent(BSTEventSinkTESSellEventPtrArray& array, BSTEventSinkTESSellEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -3881,10 +3881,10 @@ bool IsInArray_TESObjectREFR_Events_136(BSTEventSinkTESSellEventPtrArray& array,
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_136
+}   // namespace ns_IsInArray_BSTEventSink_TESSellEvent
 
 // @f4 0x140440690
-namespace ns_IsInArray_TESObjectREFR_Events_137 {
+namespace ns_IsInArray_TESSleepStartEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESSleepStartEvent;  // BSTEventSink<TESSleepStartEvent>
 
 // BSTArray<BSTEventSink<TESSleepStartEvent>*, BSTArrayHeapAllocator>
@@ -3898,7 +3898,7 @@ struct BSTEventSinkTESSleepStartEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_137(BSTEventSinkTESSleepStartEventPtrArray& array, BSTEventSinkTESSleepStartEvent*& key, BSTEventSinkTESSleepStartEventEqualFunctor& equal)
+bool IsInArray_TESSleepStartEvent_ArrayEqualFunctor(BSTEventSinkTESSleepStartEventPtrArray& array, BSTEventSinkTESSleepStartEvent*& key, BSTEventSinkTESSleepStartEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -3908,10 +3908,10 @@ bool IsInArray_TESObjectREFR_Events_137(BSTEventSinkTESSleepStartEventPtrArray& 
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_137
+}   // namespace ns_IsInArray_TESSleepStartEvent_ArrayEqualFunctor
 
 // @f4 0x1404406f0
-namespace ns_IsInArray_TESObjectREFR_Events_138 {
+namespace ns_IsInArray_BSTEventSink_TESSleepStartEvent {
 struct BSTEventSinkTESSleepStartEvent;  // BSTEventSink<TESSleepStartEvent>
 
 // BSTArray<BSTEventSink<TESSleepStartEvent>*, BSTArrayHeapAllocator>
@@ -3920,7 +3920,7 @@ struct BSTEventSinkTESSleepStartEventPtrArray : BSTArrayHeapAllocator, BSTArrayB
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_138(BSTEventSinkTESSleepStartEventPtrArray& array, BSTEventSinkTESSleepStartEvent*& key)
+bool IsInArray_BSTEventSink_TESSleepStartEvent(BSTEventSinkTESSleepStartEventPtrArray& array, BSTEventSinkTESSleepStartEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -3930,10 +3930,10 @@ bool IsInArray_TESObjectREFR_Events_138(BSTEventSinkTESSleepStartEventPtrArray& 
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_138
+}   // namespace ns_IsInArray_BSTEventSink_TESSleepStartEvent
 
 // @f4 0x140440750
-namespace ns_IsInArray_TESObjectREFR_Events_139 {
+namespace ns_IsInArray_TESSleepStopEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESSleepStopEvent;  // BSTEventSink<TESSleepStopEvent>
 
 // BSTArray<BSTEventSink<TESSleepStopEvent>*, BSTArrayHeapAllocator>
@@ -3947,7 +3947,7 @@ struct BSTEventSinkTESSleepStopEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_139(BSTEventSinkTESSleepStopEventPtrArray& array, BSTEventSinkTESSleepStopEvent*& key, BSTEventSinkTESSleepStopEventEqualFunctor& equal)
+bool IsInArray_TESSleepStopEvent_ArrayEqualFunctor(BSTEventSinkTESSleepStopEventPtrArray& array, BSTEventSinkTESSleepStopEvent*& key, BSTEventSinkTESSleepStopEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -3957,10 +3957,10 @@ bool IsInArray_TESObjectREFR_Events_139(BSTEventSinkTESSleepStopEventPtrArray& a
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_139
+}   // namespace ns_IsInArray_TESSleepStopEvent_ArrayEqualFunctor
 
 // @f4 0x1404407b0
-namespace ns_IsInArray_TESObjectREFR_Events_140 {
+namespace ns_IsInArray_BSTEventSink_TESSleepStopEvent {
 struct BSTEventSinkTESSleepStopEvent;  // BSTEventSink<TESSleepStopEvent>
 
 // BSTArray<BSTEventSink<TESSleepStopEvent>*, BSTArrayHeapAllocator>
@@ -3969,7 +3969,7 @@ struct BSTEventSinkTESSleepStopEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_140(BSTEventSinkTESSleepStopEventPtrArray& array, BSTEventSinkTESSleepStopEvent*& key)
+bool IsInArray_BSTEventSink_TESSleepStopEvent(BSTEventSinkTESSleepStopEventPtrArray& array, BSTEventSinkTESSleepStopEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -3979,10 +3979,10 @@ bool IsInArray_TESObjectREFR_Events_140(BSTEventSinkTESSleepStopEventPtrArray& a
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_140
+}   // namespace ns_IsInArray_BSTEventSink_TESSleepStopEvent
 
 // @f4 0x140440810
-namespace ns_IsInArray_TESObjectREFR_Events_141 {
+namespace ns_IsInArray_TESSpellCastEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESSpellCastEvent;  // BSTEventSink<TESSpellCastEvent>
 
 // BSTArray<BSTEventSink<TESSpellCastEvent>*, BSTArrayHeapAllocator>
@@ -3996,7 +3996,7 @@ struct BSTEventSinkTESSpellCastEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_141(BSTEventSinkTESSpellCastEventPtrArray& array, BSTEventSinkTESSpellCastEvent*& key, BSTEventSinkTESSpellCastEventEqualFunctor& equal)
+bool IsInArray_TESSpellCastEvent_ArrayEqualFunctor(BSTEventSinkTESSpellCastEventPtrArray& array, BSTEventSinkTESSpellCastEvent*& key, BSTEventSinkTESSpellCastEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -4006,10 +4006,10 @@ bool IsInArray_TESObjectREFR_Events_141(BSTEventSinkTESSpellCastEventPtrArray& a
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_141
+}   // namespace ns_IsInArray_TESSpellCastEvent_ArrayEqualFunctor
 
 // @f4 0x140440870
-namespace ns_IsInArray_TESObjectREFR_Events_142 {
+namespace ns_IsInArray_BSTEventSink_TESSpellCastEvent {
 struct BSTEventSinkTESSpellCastEvent;  // BSTEventSink<TESSpellCastEvent>
 
 // BSTArray<BSTEventSink<TESSpellCastEvent>*, BSTArrayHeapAllocator>
@@ -4018,7 +4018,7 @@ struct BSTEventSinkTESSpellCastEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_142(BSTEventSinkTESSpellCastEventPtrArray& array, BSTEventSinkTESSpellCastEvent*& key)
+bool IsInArray_BSTEventSink_TESSpellCastEvent(BSTEventSinkTESSpellCastEventPtrArray& array, BSTEventSinkTESSpellCastEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -4028,10 +4028,10 @@ bool IsInArray_TESObjectREFR_Events_142(BSTEventSinkTESSpellCastEventPtrArray& a
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_142
+}   // namespace ns_IsInArray_BSTEventSink_TESSpellCastEvent
 
 // @f4 0x1404408d0
-namespace ns_IsInArray_TESObjectREFR_Events_143 {
+namespace ns_IsInArray_TESSwitchRaceCompleteEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESSwitchRaceCompleteEvent;  // BSTEventSink<TESSwitchRaceCompleteEvent>
 
 // BSTArray<BSTEventSink<TESSwitchRaceCompleteEvent>*, BSTArrayHeapAllocator>
@@ -4045,7 +4045,7 @@ struct BSTEventSinkTESSwitchRaceCompleteEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_143(BSTEventSinkTESSwitchRaceCompleteEventPtrArray& array, BSTEventSinkTESSwitchRaceCompleteEvent*& key, BSTEventSinkTESSwitchRaceCompleteEventEqualFunctor& equal)
+bool IsInArray_TESSwitchRaceCompleteEvent_ArrayEqualFunctor(BSTEventSinkTESSwitchRaceCompleteEventPtrArray& array, BSTEventSinkTESSwitchRaceCompleteEvent*& key, BSTEventSinkTESSwitchRaceCompleteEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -4055,10 +4055,10 @@ bool IsInArray_TESObjectREFR_Events_143(BSTEventSinkTESSwitchRaceCompleteEventPt
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_143
+}   // namespace ns_IsInArray_TESSwitchRaceCompleteEvent_ArrayEqualFunctor
 
 // @f4 0x140440930
-namespace ns_IsInArray_TESObjectREFR_Events_144 {
+namespace ns_IsInArray_BSTEventSink_TESSwitchRaceCompleteEvent {
 struct BSTEventSinkTESSwitchRaceCompleteEvent;  // BSTEventSink<TESSwitchRaceCompleteEvent>
 
 // BSTArray<BSTEventSink<TESSwitchRaceCompleteEvent>*, BSTArrayHeapAllocator>
@@ -4067,7 +4067,7 @@ struct BSTEventSinkTESSwitchRaceCompleteEventPtrArray : BSTArrayHeapAllocator, B
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_144(BSTEventSinkTESSwitchRaceCompleteEventPtrArray& array, BSTEventSinkTESSwitchRaceCompleteEvent*& key)
+bool IsInArray_BSTEventSink_TESSwitchRaceCompleteEvent(BSTEventSinkTESSwitchRaceCompleteEventPtrArray& array, BSTEventSinkTESSwitchRaceCompleteEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -4077,10 +4077,10 @@ bool IsInArray_TESObjectREFR_Events_144(BSTEventSinkTESSwitchRaceCompleteEventPt
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_144
+}   // namespace ns_IsInArray_BSTEventSink_TESSwitchRaceCompleteEvent
 
 // @f4 0x140440990
-namespace ns_IsInArray_TESObjectREFR_Events_145 {
+namespace ns_IsInArray_TESTopicInfoEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESTopicInfoEvent;  // BSTEventSink<TESTopicInfoEvent>
 
 // BSTArray<BSTEventSink<TESTopicInfoEvent>*, BSTArrayHeapAllocator>
@@ -4094,7 +4094,7 @@ struct BSTEventSinkTESTopicInfoEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_145(BSTEventSinkTESTopicInfoEventPtrArray& array, BSTEventSinkTESTopicInfoEvent*& key, BSTEventSinkTESTopicInfoEventEqualFunctor& equal)
+bool IsInArray_TESTopicInfoEvent_ArrayEqualFunctor(BSTEventSinkTESTopicInfoEventPtrArray& array, BSTEventSinkTESTopicInfoEvent*& key, BSTEventSinkTESTopicInfoEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -4104,10 +4104,10 @@ bool IsInArray_TESObjectREFR_Events_145(BSTEventSinkTESTopicInfoEventPtrArray& a
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_145
+}   // namespace ns_IsInArray_TESTopicInfoEvent_ArrayEqualFunctor
 
 // @f4 0x1404409f0
-namespace ns_IsInArray_TESObjectREFR_Events_146 {
+namespace ns_IsInArray_BSTEventSink_TESTopicInfoEvent {
 struct BSTEventSinkTESTopicInfoEvent;  // BSTEventSink<TESTopicInfoEvent>
 
 // BSTArray<BSTEventSink<TESTopicInfoEvent>*, BSTArrayHeapAllocator>
@@ -4116,7 +4116,7 @@ struct BSTEventSinkTESTopicInfoEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_146(BSTEventSinkTESTopicInfoEventPtrArray& array, BSTEventSinkTESTopicInfoEvent*& key)
+bool IsInArray_BSTEventSink_TESTopicInfoEvent(BSTEventSinkTESTopicInfoEventPtrArray& array, BSTEventSinkTESTopicInfoEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -4126,10 +4126,10 @@ bool IsInArray_TESObjectREFR_Events_146(BSTEventSinkTESTopicInfoEventPtrArray& a
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_146
+}   // namespace ns_IsInArray_BSTEventSink_TESTopicInfoEvent
 
 // @f4 0x140440a50
-namespace ns_IsInArray_TESObjectREFR_Events_147 {
+namespace ns_IsInArray_TESTrackedStatsEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESTrackedStatsEvent;  // BSTEventSink<TESTrackedStatsEvent>
 
 // BSTArray<BSTEventSink<TESTrackedStatsEvent>*, BSTArrayHeapAllocator>
@@ -4143,7 +4143,7 @@ struct BSTEventSinkTESTrackedStatsEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_147(BSTEventSinkTESTrackedStatsEventPtrArray& array, BSTEventSinkTESTrackedStatsEvent*& key, BSTEventSinkTESTrackedStatsEventEqualFunctor& equal)
+bool IsInArray_TESTrackedStatsEvent_ArrayEqualFunctor(BSTEventSinkTESTrackedStatsEventPtrArray& array, BSTEventSinkTESTrackedStatsEvent*& key, BSTEventSinkTESTrackedStatsEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -4153,10 +4153,10 @@ bool IsInArray_TESObjectREFR_Events_147(BSTEventSinkTESTrackedStatsEventPtrArray
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_147
+}   // namespace ns_IsInArray_TESTrackedStatsEvent_ArrayEqualFunctor
 
 // @f4 0x140440ab0
-namespace ns_IsInArray_TESObjectREFR_Events_148 {
+namespace ns_IsInArray_BSTEventSink_TESTrackedStatsEvent {
 struct BSTEventSinkTESTrackedStatsEvent;  // BSTEventSink<TESTrackedStatsEvent>
 
 // BSTArray<BSTEventSink<TESTrackedStatsEvent>*, BSTArrayHeapAllocator>
@@ -4165,7 +4165,7 @@ struct BSTEventSinkTESTrackedStatsEventPtrArray : BSTArrayHeapAllocator, BSTArra
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_148(BSTEventSinkTESTrackedStatsEventPtrArray& array, BSTEventSinkTESTrackedStatsEvent*& key)
+bool IsInArray_BSTEventSink_TESTrackedStatsEvent(BSTEventSinkTESTrackedStatsEventPtrArray& array, BSTEventSinkTESTrackedStatsEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -4175,10 +4175,10 @@ bool IsInArray_TESObjectREFR_Events_148(BSTEventSinkTESTrackedStatsEventPtrArray
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_148
+}   // namespace ns_IsInArray_BSTEventSink_TESTrackedStatsEvent
 
 // @f4 0x140440b10
-namespace ns_IsInArray_TESObjectREFR_Events_149 {
+namespace ns_IsInArray_TESTrapHitEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESTrapHitEvent;  // BSTEventSink<TESTrapHitEvent>
 
 // BSTArray<BSTEventSink<TESTrapHitEvent>*, BSTArrayHeapAllocator>
@@ -4192,7 +4192,7 @@ struct BSTEventSinkTESTrapHitEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_149(BSTEventSinkTESTrapHitEventPtrArray& array, BSTEventSinkTESTrapHitEvent*& key, BSTEventSinkTESTrapHitEventEqualFunctor& equal)
+bool IsInArray_TESTrapHitEvent_ArrayEqualFunctor(BSTEventSinkTESTrapHitEventPtrArray& array, BSTEventSinkTESTrapHitEvent*& key, BSTEventSinkTESTrapHitEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -4202,10 +4202,10 @@ bool IsInArray_TESObjectREFR_Events_149(BSTEventSinkTESTrapHitEventPtrArray& arr
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_149
+}   // namespace ns_IsInArray_TESTrapHitEvent_ArrayEqualFunctor
 
 // @f4 0x140440b70
-namespace ns_IsInArray_TESObjectREFR_Events_150 {
+namespace ns_IsInArray_BSTEventSink_TESTrapHitEvent {
 struct BSTEventSinkTESTrapHitEvent;  // BSTEventSink<TESTrapHitEvent>
 
 // BSTArray<BSTEventSink<TESTrapHitEvent>*, BSTArrayHeapAllocator>
@@ -4214,7 +4214,7 @@ struct BSTEventSinkTESTrapHitEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_150(BSTEventSinkTESTrapHitEventPtrArray& array, BSTEventSinkTESTrapHitEvent*& key)
+bool IsInArray_BSTEventSink_TESTrapHitEvent(BSTEventSinkTESTrapHitEventPtrArray& array, BSTEventSinkTESTrapHitEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -4224,10 +4224,10 @@ bool IsInArray_TESObjectREFR_Events_150(BSTEventSinkTESTrapHitEventPtrArray& arr
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_150
+}   // namespace ns_IsInArray_BSTEventSink_TESTrapHitEvent
 
 // @f4 0x140440bd0
-namespace ns_IsInArray_TESObjectREFR_Events_151 {
+namespace ns_IsInArray_TESTriggerEnterEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESTriggerEnterEvent;  // BSTEventSink<TESTriggerEnterEvent>
 
 // BSTArray<BSTEventSink<TESTriggerEnterEvent>*, BSTArrayHeapAllocator>
@@ -4241,7 +4241,7 @@ struct BSTEventSinkTESTriggerEnterEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_151(BSTEventSinkTESTriggerEnterEventPtrArray& array, BSTEventSinkTESTriggerEnterEvent*& key, BSTEventSinkTESTriggerEnterEventEqualFunctor& equal)
+bool IsInArray_TESTriggerEnterEvent_ArrayEqualFunctor(BSTEventSinkTESTriggerEnterEventPtrArray& array, BSTEventSinkTESTriggerEnterEvent*& key, BSTEventSinkTESTriggerEnterEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -4251,10 +4251,10 @@ bool IsInArray_TESObjectREFR_Events_151(BSTEventSinkTESTriggerEnterEventPtrArray
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_151
+}   // namespace ns_IsInArray_TESTriggerEnterEvent_ArrayEqualFunctor
 
 // @f4 0x140440c30
-namespace ns_IsInArray_TESObjectREFR_Events_152 {
+namespace ns_IsInArray_BSTEventSink_TESTriggerEnterEvent {
 struct BSTEventSinkTESTriggerEnterEvent;  // BSTEventSink<TESTriggerEnterEvent>
 
 // BSTArray<BSTEventSink<TESTriggerEnterEvent>*, BSTArrayHeapAllocator>
@@ -4263,7 +4263,7 @@ struct BSTEventSinkTESTriggerEnterEventPtrArray : BSTArrayHeapAllocator, BSTArra
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_152(BSTEventSinkTESTriggerEnterEventPtrArray& array, BSTEventSinkTESTriggerEnterEvent*& key)
+bool IsInArray_BSTEventSink_TESTriggerEnterEvent(BSTEventSinkTESTriggerEnterEventPtrArray& array, BSTEventSinkTESTriggerEnterEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -4273,10 +4273,10 @@ bool IsInArray_TESObjectREFR_Events_152(BSTEventSinkTESTriggerEnterEventPtrArray
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_152
+}   // namespace ns_IsInArray_BSTEventSink_TESTriggerEnterEvent
 
 // @f4 0x140440c90
-namespace ns_IsInArray_TESObjectREFR_Events_153 {
+namespace ns_IsInArray_TESTriggerEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESTriggerEvent;  // BSTEventSink<TESTriggerEvent>
 
 // BSTArray<BSTEventSink<TESTriggerEvent>*, BSTArrayHeapAllocator>
@@ -4290,7 +4290,7 @@ struct BSTEventSinkTESTriggerEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_153(BSTEventSinkTESTriggerEventPtrArray& array, BSTEventSinkTESTriggerEvent*& key, BSTEventSinkTESTriggerEventEqualFunctor& equal)
+bool IsInArray_TESTriggerEvent_ArrayEqualFunctor(BSTEventSinkTESTriggerEventPtrArray& array, BSTEventSinkTESTriggerEvent*& key, BSTEventSinkTESTriggerEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -4300,10 +4300,10 @@ bool IsInArray_TESObjectREFR_Events_153(BSTEventSinkTESTriggerEventPtrArray& arr
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_153
+}   // namespace ns_IsInArray_TESTriggerEvent_ArrayEqualFunctor
 
 // @f4 0x140440cf0
-namespace ns_IsInArray_TESObjectREFR_Events_154 {
+namespace ns_IsInArray_BSTEventSink_TESTriggerEvent {
 struct BSTEventSinkTESTriggerEvent;  // BSTEventSink<TESTriggerEvent>
 
 // BSTArray<BSTEventSink<TESTriggerEvent>*, BSTArrayHeapAllocator>
@@ -4312,7 +4312,7 @@ struct BSTEventSinkTESTriggerEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_154(BSTEventSinkTESTriggerEventPtrArray& array, BSTEventSinkTESTriggerEvent*& key)
+bool IsInArray_BSTEventSink_TESTriggerEvent(BSTEventSinkTESTriggerEventPtrArray& array, BSTEventSinkTESTriggerEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -4322,10 +4322,10 @@ bool IsInArray_TESObjectREFR_Events_154(BSTEventSinkTESTriggerEventPtrArray& arr
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_154
+}   // namespace ns_IsInArray_BSTEventSink_TESTriggerEvent
 
 // @f4 0x140440d50
-namespace ns_IsInArray_TESObjectREFR_Events_155 {
+namespace ns_IsInArray_TESTriggerLeaveEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESTriggerLeaveEvent;  // BSTEventSink<TESTriggerLeaveEvent>
 
 // BSTArray<BSTEventSink<TESTriggerLeaveEvent>*, BSTArrayHeapAllocator>
@@ -4339,7 +4339,7 @@ struct BSTEventSinkTESTriggerLeaveEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_155(BSTEventSinkTESTriggerLeaveEventPtrArray& array, BSTEventSinkTESTriggerLeaveEvent*& key, BSTEventSinkTESTriggerLeaveEventEqualFunctor& equal)
+bool IsInArray_TESTriggerLeaveEvent_ArrayEqualFunctor(BSTEventSinkTESTriggerLeaveEventPtrArray& array, BSTEventSinkTESTriggerLeaveEvent*& key, BSTEventSinkTESTriggerLeaveEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -4349,10 +4349,10 @@ bool IsInArray_TESObjectREFR_Events_155(BSTEventSinkTESTriggerLeaveEventPtrArray
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_155
+}   // namespace ns_IsInArray_TESTriggerLeaveEvent_ArrayEqualFunctor
 
 // @f4 0x140440db0
-namespace ns_IsInArray_TESObjectREFR_Events_156 {
+namespace ns_IsInArray_BSTEventSink_TESTriggerLeaveEvent {
 struct BSTEventSinkTESTriggerLeaveEvent;  // BSTEventSink<TESTriggerLeaveEvent>
 
 // BSTArray<BSTEventSink<TESTriggerLeaveEvent>*, BSTArrayHeapAllocator>
@@ -4361,7 +4361,7 @@ struct BSTEventSinkTESTriggerLeaveEventPtrArray : BSTArrayHeapAllocator, BSTArra
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_156(BSTEventSinkTESTriggerLeaveEventPtrArray& array, BSTEventSinkTESTriggerLeaveEvent*& key)
+bool IsInArray_BSTEventSink_TESTriggerLeaveEvent(BSTEventSinkTESTriggerLeaveEventPtrArray& array, BSTEventSinkTESTriggerLeaveEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -4371,10 +4371,10 @@ bool IsInArray_TESObjectREFR_Events_156(BSTEventSinkTESTriggerLeaveEventPtrArray
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_156
+}   // namespace ns_IsInArray_BSTEventSink_TESTriggerLeaveEvent
 
 // @f4 0x140440e10
-namespace ns_IsInArray_TESObjectREFR_Events_157 {
+namespace ns_IsInArray_TESUniqueIDChangeEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESUniqueIDChangeEvent;  // BSTEventSink<TESUniqueIDChangeEvent>
 
 // BSTArray<BSTEventSink<TESUniqueIDChangeEvent>*, BSTArrayHeapAllocator>
@@ -4388,7 +4388,7 @@ struct BSTEventSinkTESUniqueIDChangeEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_157(BSTEventSinkTESUniqueIDChangeEventPtrArray& array, BSTEventSinkTESUniqueIDChangeEvent*& key, BSTEventSinkTESUniqueIDChangeEventEqualFunctor& equal)
+bool IsInArray_TESUniqueIDChangeEvent_ArrayEqualFunctor(BSTEventSinkTESUniqueIDChangeEventPtrArray& array, BSTEventSinkTESUniqueIDChangeEvent*& key, BSTEventSinkTESUniqueIDChangeEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -4398,10 +4398,10 @@ bool IsInArray_TESObjectREFR_Events_157(BSTEventSinkTESUniqueIDChangeEventPtrArr
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_157
+}   // namespace ns_IsInArray_TESUniqueIDChangeEvent_ArrayEqualFunctor
 
 // @f4 0x140440e70
-namespace ns_IsInArray_TESObjectREFR_Events_158 {
+namespace ns_IsInArray_BSTEventSink_TESUniqueIDChangeEvent {
 struct BSTEventSinkTESUniqueIDChangeEvent;  // BSTEventSink<TESUniqueIDChangeEvent>
 
 // BSTArray<BSTEventSink<TESUniqueIDChangeEvent>*, BSTArrayHeapAllocator>
@@ -4410,7 +4410,7 @@ struct BSTEventSinkTESUniqueIDChangeEventPtrArray : BSTArrayHeapAllocator, BSTAr
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_158(BSTEventSinkTESUniqueIDChangeEventPtrArray& array, BSTEventSinkTESUniqueIDChangeEvent*& key)
+bool IsInArray_BSTEventSink_TESUniqueIDChangeEvent(BSTEventSinkTESUniqueIDChangeEventPtrArray& array, BSTEventSinkTESUniqueIDChangeEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -4420,10 +4420,10 @@ bool IsInArray_TESObjectREFR_Events_158(BSTEventSinkTESUniqueIDChangeEventPtrArr
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_158
+}   // namespace ns_IsInArray_BSTEventSink_TESUniqueIDChangeEvent
 
 // @f4 0x140440ed0
-namespace ns_IsInArray_TESObjectREFR_Events_159 {
+namespace ns_IsInArray_TESWaitStartEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESWaitStartEvent;  // BSTEventSink<TESWaitStartEvent>
 
 // BSTArray<BSTEventSink<TESWaitStartEvent>*, BSTArrayHeapAllocator>
@@ -4437,7 +4437,7 @@ struct BSTEventSinkTESWaitStartEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_159(BSTEventSinkTESWaitStartEventPtrArray& array, BSTEventSinkTESWaitStartEvent*& key, BSTEventSinkTESWaitStartEventEqualFunctor& equal)
+bool IsInArray_TESWaitStartEvent_ArrayEqualFunctor(BSTEventSinkTESWaitStartEventPtrArray& array, BSTEventSinkTESWaitStartEvent*& key, BSTEventSinkTESWaitStartEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -4447,10 +4447,10 @@ bool IsInArray_TESObjectREFR_Events_159(BSTEventSinkTESWaitStartEventPtrArray& a
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_159
+}   // namespace ns_IsInArray_TESWaitStartEvent_ArrayEqualFunctor
 
 // @f4 0x140440f30
-namespace ns_IsInArray_TESObjectREFR_Events_160 {
+namespace ns_IsInArray_BSTEventSink_TESWaitStartEvent {
 struct BSTEventSinkTESWaitStartEvent;  // BSTEventSink<TESWaitStartEvent>
 
 // BSTArray<BSTEventSink<TESWaitStartEvent>*, BSTArrayHeapAllocator>
@@ -4459,7 +4459,7 @@ struct BSTEventSinkTESWaitStartEventPtrArray : BSTArrayHeapAllocator, BSTArrayBa
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_160(BSTEventSinkTESWaitStartEventPtrArray& array, BSTEventSinkTESWaitStartEvent*& key)
+bool IsInArray_BSTEventSink_TESWaitStartEvent(BSTEventSinkTESWaitStartEventPtrArray& array, BSTEventSinkTESWaitStartEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -4469,10 +4469,10 @@ bool IsInArray_TESObjectREFR_Events_160(BSTEventSinkTESWaitStartEventPtrArray& a
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_160
+}   // namespace ns_IsInArray_BSTEventSink_TESWaitStartEvent
 
 // @f4 0x140440f90
-namespace ns_IsInArray_TESObjectREFR_Events_161 {
+namespace ns_IsInArray_TESWaitStopEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESWaitStopEvent;  // BSTEventSink<TESWaitStopEvent>
 
 // BSTArray<BSTEventSink<TESWaitStopEvent>*, BSTArrayHeapAllocator>
@@ -4486,7 +4486,7 @@ struct BSTEventSinkTESWaitStopEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_161(BSTEventSinkTESWaitStopEventPtrArray& array, BSTEventSinkTESWaitStopEvent*& key, BSTEventSinkTESWaitStopEventEqualFunctor& equal)
+bool IsInArray_TESWaitStopEvent_ArrayEqualFunctor(BSTEventSinkTESWaitStopEventPtrArray& array, BSTEventSinkTESWaitStopEvent*& key, BSTEventSinkTESWaitStopEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -4496,10 +4496,10 @@ bool IsInArray_TESObjectREFR_Events_161(BSTEventSinkTESWaitStopEventPtrArray& ar
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_161
+}   // namespace ns_IsInArray_TESWaitStopEvent_ArrayEqualFunctor
 
 // @f4 0x140440ff0
-namespace ns_IsInArray_TESObjectREFR_Events_162 {
+namespace ns_IsInArray_BSTEventSink_TESWaitStopEvent {
 struct BSTEventSinkTESWaitStopEvent;  // BSTEventSink<TESWaitStopEvent>
 
 // BSTArray<BSTEventSink<TESWaitStopEvent>*, BSTArrayHeapAllocator>
@@ -4508,7 +4508,7 @@ struct BSTEventSinkTESWaitStopEventPtrArray : BSTArrayHeapAllocator, BSTArrayBas
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_162(BSTEventSinkTESWaitStopEventPtrArray& array, BSTEventSinkTESWaitStopEvent*& key)
+bool IsInArray_BSTEventSink_TESWaitStopEvent(BSTEventSinkTESWaitStopEventPtrArray& array, BSTEventSinkTESWaitStopEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -4518,10 +4518,10 @@ bool IsInArray_TESObjectREFR_Events_162(BSTEventSinkTESWaitStopEventPtrArray& ar
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_162
+}   // namespace ns_IsInArray_BSTEventSink_TESWaitStopEvent
 
 // @f4 0x140441050
-namespace ns_IsInArray_TESObjectREFR_Events_163 {
+namespace ns_IsInArray_TerminalMenuItemRunEvent_ArrayEqualFunctor {
 struct BSTEventSinkTerminalMenuItemRunEvent;  // BSTEventSink<TerminalMenuItemRunEvent>
 
 // BSTArray<BSTEventSink<TerminalMenuItemRunEvent>*, BSTArrayHeapAllocator>
@@ -4535,7 +4535,7 @@ struct BSTEventSinkTerminalMenuItemRunEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_163(BSTEventSinkTerminalMenuItemRunEventPtrArray& array, BSTEventSinkTerminalMenuItemRunEvent*& key, BSTEventSinkTerminalMenuItemRunEventEqualFunctor& equal)
+bool IsInArray_TerminalMenuItemRunEvent_ArrayEqualFunctor(BSTEventSinkTerminalMenuItemRunEventPtrArray& array, BSTEventSinkTerminalMenuItemRunEvent*& key, BSTEventSinkTerminalMenuItemRunEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -4545,10 +4545,10 @@ bool IsInArray_TESObjectREFR_Events_163(BSTEventSinkTerminalMenuItemRunEventPtrA
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_163
+}   // namespace ns_IsInArray_TerminalMenuItemRunEvent_ArrayEqualFunctor
 
 // @f4 0x1404410b0
-namespace ns_IsInArray_TESObjectREFR_Events_164 {
+namespace ns_IsInArray_BSTEventSink_TerminalMenuItemRunEvent {
 struct BSTEventSinkTerminalMenuItemRunEvent;  // BSTEventSink<TerminalMenuItemRunEvent>
 
 // BSTArray<BSTEventSink<TerminalMenuItemRunEvent>*, BSTArrayHeapAllocator>
@@ -4557,7 +4557,7 @@ struct BSTEventSinkTerminalMenuItemRunEventPtrArray : BSTArrayHeapAllocator, BST
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_164(BSTEventSinkTerminalMenuItemRunEventPtrArray& array, BSTEventSinkTerminalMenuItemRunEvent*& key)
+bool IsInArray_BSTEventSink_TerminalMenuItemRunEvent(BSTEventSinkTerminalMenuItemRunEventPtrArray& array, BSTEventSinkTerminalMenuItemRunEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -4567,10 +4567,10 @@ bool IsInArray_TESObjectREFR_Events_164(BSTEventSinkTerminalMenuItemRunEventPtrA
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_164
+}   // namespace ns_IsInArray_BSTEventSink_TerminalMenuItemRunEvent
 
 // @f4 0x140441110
-namespace ns_IsInArray_TESObjectREFR_Events_165 {
+namespace ns_IsInArray_WorkshopNPCTransferEvent_ArrayEqualFunctor {
 struct BSTEventSinkWorkshopNPCTransferEvent;  // BSTEventSink<WorkshopNPCTransferEvent>
 
 // BSTArray<BSTEventSink<WorkshopNPCTransferEvent>*, BSTArrayHeapAllocator>
@@ -4584,7 +4584,7 @@ struct BSTEventSinkWorkshopNPCTransferEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_165(BSTEventSinkWorkshopNPCTransferEventPtrArray& array, BSTEventSinkWorkshopNPCTransferEvent*& key, BSTEventSinkWorkshopNPCTransferEventEqualFunctor& equal)
+bool IsInArray_WorkshopNPCTransferEvent_ArrayEqualFunctor(BSTEventSinkWorkshopNPCTransferEventPtrArray& array, BSTEventSinkWorkshopNPCTransferEvent*& key, BSTEventSinkWorkshopNPCTransferEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -4594,10 +4594,10 @@ bool IsInArray_TESObjectREFR_Events_165(BSTEventSinkWorkshopNPCTransferEventPtrA
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_165
+}   // namespace ns_IsInArray_WorkshopNPCTransferEvent_ArrayEqualFunctor
 
 // @f4 0x140441170
-namespace ns_IsInArray_TESObjectREFR_Events_166 {
+namespace ns_IsInArray_BSTEventSink_WorkshopNPCTransferEvent {
 struct BSTEventSinkWorkshopNPCTransferEvent;  // BSTEventSink<WorkshopNPCTransferEvent>
 
 // BSTArray<BSTEventSink<WorkshopNPCTransferEvent>*, BSTArrayHeapAllocator>
@@ -4606,7 +4606,7 @@ struct BSTEventSinkWorkshopNPCTransferEventPtrArray : BSTArrayHeapAllocator, BST
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_166(BSTEventSinkWorkshopNPCTransferEventPtrArray& array, BSTEventSinkWorkshopNPCTransferEvent*& key)
+bool IsInArray_BSTEventSink_WorkshopNPCTransferEvent(BSTEventSinkWorkshopNPCTransferEventPtrArray& array, BSTEventSinkWorkshopNPCTransferEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -4616,10 +4616,10 @@ bool IsInArray_TESObjectREFR_Events_166(BSTEventSinkWorkshopNPCTransferEventPtrA
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_166
+}   // namespace ns_IsInArray_BSTEventSink_WorkshopNPCTransferEvent
 
 // @f4 0x1404411d0
-namespace ns_IsInArray_TESObjectREFR_Events_167 {
+namespace ns_IsInArray_TESHitEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESHitEvent;  // BSTEventSink<TESHitEvent>
 
 // BSTArray<BSTEventSink<TESHitEvent>*, BSTArrayHeapAllocator>
@@ -4633,7 +4633,7 @@ struct BSTEventSinkTESHitEventEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_TESObjectREFR_Events_167(BSTEventSinkTESHitEventPtrArray& array, BSTEventSinkTESHitEvent*& key, BSTEventSinkTESHitEventEqualFunctor& equal)
+bool IsInArray_TESHitEvent_ArrayEqualFunctor(BSTEventSinkTESHitEventPtrArray& array, BSTEventSinkTESHitEvent*& key, BSTEventSinkTESHitEventEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -4643,10 +4643,10 @@ bool IsInArray_TESObjectREFR_Events_167(BSTEventSinkTESHitEventPtrArray& array, 
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_167
+}   // namespace ns_IsInArray_TESHitEvent_ArrayEqualFunctor
 
 // @f4 0x140441230
-namespace ns_IsInArray_TESObjectREFR_Events_168 {
+namespace ns_IsInArray_BSTEventSink_TESHitEvent {
 struct BSTEventSinkTESHitEvent;  // BSTEventSink<TESHitEvent>
 
 // BSTArray<BSTEventSink<TESHitEvent>*, BSTArrayHeapAllocator>
@@ -4655,7 +4655,7 @@ struct BSTEventSinkTESHitEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether any item equals key.
-bool IsInArray_TESObjectREFR_Events_168(BSTEventSinkTESHitEventPtrArray& array, BSTEventSinkTESHitEvent*& key)
+bool IsInArray_BSTEventSink_TESHitEvent(BSTEventSinkTESHitEventPtrArray& array, BSTEventSinkTESHitEvent*& key)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -4665,7 +4665,7 @@ bool IsInArray_TESObjectREFR_Events_168(BSTEventSinkTESHitEventPtrArray& array, 
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_TESObjectREFR_Events_168
+}   // namespace ns_IsInArray_BSTEventSink_TESHitEvent
 
 // @f4 0x140441290
 #pragma push_macro("F4_EVENT_SOURCE_STATE_DECLARED")
@@ -4720,7 +4720,7 @@ struct EventSourceState {
 
 extern EventSourceState anonymous_namespace_QSource_BGSEventProcessedEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_BGSEventProcessedEvent_local_static_guard;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events();
+extern void atexit_anonymous_namespace_QSource_eventSource_BGSEventProcessedEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_BGSEventProcessedEvent()
@@ -4729,7 +4729,7 @@ EventSourceState* QSource_BGSEventProcessedEvent()
     if ((anonymous_namespace_QSource_BGSEventProcessedEvent_local_static_guard & initialized) == 0) {
         anonymous_namespace_QSource_BGSEventProcessedEvent_local_static_guard |= initialized;
         anonymous_namespace_QSource_BGSEventProcessedEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_BGSEventProcessedEvent);
     }
     return &anonymous_namespace_QSource_BGSEventProcessedEvent_eventSource;
 }
@@ -4789,7 +4789,7 @@ struct EventSourceState {
 
 extern EventSourceState anonymous_namespace_QSource_BGSLocationLoadedEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_BGSLocationLoadedEvent_local_static_guard;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_2();
+extern void atexit_anonymous_namespace_QSource_eventSource_BGSLocationLoadedEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_BGSLocationLoadedEvent()
@@ -4798,7 +4798,7 @@ EventSourceState* QSource_BGSLocationLoadedEvent()
     if ((anonymous_namespace_QSource_BGSLocationLoadedEvent_local_static_guard & initialized) == 0) {
         anonymous_namespace_QSource_BGSLocationLoadedEvent_local_static_guard |= initialized;
         anonymous_namespace_QSource_BGSLocationLoadedEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_2);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_BGSLocationLoadedEvent);
     }
     return &anonymous_namespace_QSource_BGSLocationLoadedEvent_eventSource;
 }
@@ -4857,17 +4857,17 @@ struct EventSourceState {
 #endif
 
 extern EventSourceState anonymous_namespace_QSource_BGSOnPlayerCompanionDismiss_eventSource;
-extern uint32_t anonymous_namespace_QSource_local_static_guard_13;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_3();
+extern uint32_t anonymous_namespace_QSource_local_static_guard_BGSOnPlayerCompanionDismiss;
+extern void atexit_anonymous_namespace_QSource_eventSource_BGSOnPlayerCompanionDismiss();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_BGSOnPlayerCompanionDismiss()
 {
     const uint32_t initialized = 1;
-    if ((anonymous_namespace_QSource_local_static_guard_13 & initialized) == 0) {
-        anonymous_namespace_QSource_local_static_guard_13 |= initialized;
+    if ((anonymous_namespace_QSource_local_static_guard_BGSOnPlayerCompanionDismiss & initialized) == 0) {
+        anonymous_namespace_QSource_local_static_guard_BGSOnPlayerCompanionDismiss |= initialized;
         anonymous_namespace_QSource_BGSOnPlayerCompanionDismiss_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_3);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_BGSOnPlayerCompanionDismiss);
     }
     return &anonymous_namespace_QSource_BGSOnPlayerCompanionDismiss_eventSource;
 }
@@ -4926,17 +4926,17 @@ struct EventSourceState {
 #endif
 
 extern EventSourceState anonymous_namespace_QSource_BGSOnPlayerCreateRobotEvent_eventSource;
-extern uint32_t anonymous_namespace_QSource_local_static_guard_16;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_4();
+extern uint32_t anonymous_namespace_QSource_local_static_guard_BGSOnPlayerCreateRobotEvent;
+extern void atexit_anonymous_namespace_QSource_eventSource_BGSOnPlayerCreateRobotEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_BGSOnPlayerCreateRobotEvent()
 {
     const uint32_t initialized = 1;
-    if ((anonymous_namespace_QSource_local_static_guard_16 & initialized) == 0) {
-        anonymous_namespace_QSource_local_static_guard_16 |= initialized;
+    if ((anonymous_namespace_QSource_local_static_guard_BGSOnPlayerCreateRobotEvent & initialized) == 0) {
+        anonymous_namespace_QSource_local_static_guard_BGSOnPlayerCreateRobotEvent |= initialized;
         anonymous_namespace_QSource_BGSOnPlayerCreateRobotEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_4);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_BGSOnPlayerCreateRobotEvent);
     }
     return &anonymous_namespace_QSource_BGSOnPlayerCreateRobotEvent_eventSource;
 }
@@ -4995,17 +4995,17 @@ struct EventSourceState {
 #endif
 
 extern EventSourceState anonymous_namespace_QSource_BGSOnPlayerEnterVertibirdEvent_eventSource;
-extern uint32_t anonymous_namespace_QSource_local_static_guard_18;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_5();
+extern uint32_t anonymous_namespace_QSource_local_static_guard_BGSOnPlayerEnterVertibirdEvent;
+extern void atexit_anonymous_namespace_QSource_eventSource_BGSOnPlayerEnterVertibirdEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_BGSOnPlayerEnterVertibirdEvent()
 {
     const uint32_t initialized = 1;
-    if ((anonymous_namespace_QSource_local_static_guard_18 & initialized) == 0) {
-        anonymous_namespace_QSource_local_static_guard_18 |= initialized;
+    if ((anonymous_namespace_QSource_local_static_guard_BGSOnPlayerEnterVertibirdEvent & initialized) == 0) {
+        anonymous_namespace_QSource_local_static_guard_BGSOnPlayerEnterVertibirdEvent |= initialized;
         anonymous_namespace_QSource_BGSOnPlayerEnterVertibirdEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_5);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_BGSOnPlayerEnterVertibirdEvent);
     }
     return &anonymous_namespace_QSource_BGSOnPlayerEnterVertibirdEvent_eventSource;
 }
@@ -5064,17 +5064,17 @@ struct EventSourceState {
 #endif
 
 extern EventSourceState anonymous_namespace_QSource_BGSOnPlayerFallLongDistances_eventSource;
-extern uint32_t anonymous_namespace_QSource_local_static_guard_14;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_6();
+extern uint32_t anonymous_namespace_QSource_local_static_guard_BGSOnPlayerFallLongDistances;
+extern void atexit_anonymous_namespace_QSource_eventSource_BGSOnPlayerFallLongDistances();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_BGSOnPlayerFallLongDistances()
 {
     const uint32_t initialized = 1;
-    if ((anonymous_namespace_QSource_local_static_guard_14 & initialized) == 0) {
-        anonymous_namespace_QSource_local_static_guard_14 |= initialized;
+    if ((anonymous_namespace_QSource_local_static_guard_BGSOnPlayerFallLongDistances & initialized) == 0) {
+        anonymous_namespace_QSource_local_static_guard_BGSOnPlayerFallLongDistances |= initialized;
         anonymous_namespace_QSource_BGSOnPlayerFallLongDistances_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_6);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_BGSOnPlayerFallLongDistances);
     }
     return &anonymous_namespace_QSource_BGSOnPlayerFallLongDistances_eventSource;
 }
@@ -5133,17 +5133,17 @@ struct EventSourceState {
 #endif
 
 extern EventSourceState anonymous_namespace_QSource_BGSOnPlayerFireWeaponEvent_eventSource;
-extern uint32_t anonymous_namespace_QSource_local_static_guard_17;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_7();
+extern uint32_t anonymous_namespace_QSource_local_static_guard_BGSOnPlayerFireWeaponEvent;
+extern void atexit_anonymous_namespace_QSource_eventSource_BGSOnPlayerFireWeaponEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_BGSOnPlayerFireWeaponEvent()
 {
     const uint32_t initialized = 1;
-    if ((anonymous_namespace_QSource_local_static_guard_17 & initialized) == 0) {
-        anonymous_namespace_QSource_local_static_guard_17 |= initialized;
+    if ((anonymous_namespace_QSource_local_static_guard_BGSOnPlayerFireWeaponEvent & initialized) == 0) {
+        anonymous_namespace_QSource_local_static_guard_BGSOnPlayerFireWeaponEvent |= initialized;
         anonymous_namespace_QSource_BGSOnPlayerFireWeaponEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_7);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_BGSOnPlayerFireWeaponEvent);
     }
     return &anonymous_namespace_QSource_BGSOnPlayerFireWeaponEvent_eventSource;
 }
@@ -5202,17 +5202,17 @@ struct EventSourceState {
 #endif
 
 extern EventSourceState anonymous_namespace_QSource_BGSOnPlayerHealTeammateEvent_eventSource;
-extern uint32_t anonymous_namespace_QSource_local_static_guard_12;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_8();
+extern uint32_t anonymous_namespace_QSource_local_static_guard_BGSOnPlayerHealTeammateEvent;
+extern void atexit_anonymous_namespace_QSource_eventSource_BGSOnPlayerHealTeammateEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_BGSOnPlayerHealTeammateEvent()
 {
     const uint32_t initialized = 1;
-    if ((anonymous_namespace_QSource_local_static_guard_12 & initialized) == 0) {
-        anonymous_namespace_QSource_local_static_guard_12 |= initialized;
+    if ((anonymous_namespace_QSource_local_static_guard_BGSOnPlayerHealTeammateEvent & initialized) == 0) {
+        anonymous_namespace_QSource_local_static_guard_BGSOnPlayerHealTeammateEvent |= initialized;
         anonymous_namespace_QSource_BGSOnPlayerHealTeammateEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_8);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_BGSOnPlayerHealTeammateEvent);
     }
     return &anonymous_namespace_QSource_BGSOnPlayerHealTeammateEvent_eventSource;
 }
@@ -5271,17 +5271,17 @@ struct EventSourceState {
 #endif
 
 extern EventSourceState anonymous_namespace_QSource_BGSOnPlayerModArmorWeaponEvent_eventSource;
-extern uint32_t anonymous_namespace_QSource_local_static_guard_15;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_9();
+extern uint32_t anonymous_namespace_QSource_local_static_guard_BGSOnPlayerModArmorWeaponEvent;
+extern void atexit_anonymous_namespace_QSource_eventSource_BGSOnPlayerModArmorWeaponEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_BGSOnPlayerModArmorWeaponEvent()
 {
     const uint32_t initialized = 1;
-    if ((anonymous_namespace_QSource_local_static_guard_15 & initialized) == 0) {
-        anonymous_namespace_QSource_local_static_guard_15 |= initialized;
+    if ((anonymous_namespace_QSource_local_static_guard_BGSOnPlayerModArmorWeaponEvent & initialized) == 0) {
+        anonymous_namespace_QSource_local_static_guard_BGSOnPlayerModArmorWeaponEvent |= initialized;
         anonymous_namespace_QSource_BGSOnPlayerModArmorWeaponEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_9);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_BGSOnPlayerModArmorWeaponEvent);
     }
     return &anonymous_namespace_QSource_BGSOnPlayerModArmorWeaponEvent_eventSource;
 }
@@ -5341,7 +5341,7 @@ struct EventSourceState {
 
 extern EventSourceState anonymous_namespace_QSource_BGSOnPlayerModRobotEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_BGSOnPlayerModRobotEvent_local_static_guard;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_10();
+extern void atexit_anonymous_namespace_QSource_eventSource_BGSOnPlayerModRobotEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_BGSOnPlayerModRobotEvent()
@@ -5350,7 +5350,7 @@ EventSourceState* QSource_BGSOnPlayerModRobotEvent()
     if ((anonymous_namespace_QSource_BGSOnPlayerModRobotEvent_local_static_guard & initialized) == 0) {
         anonymous_namespace_QSource_BGSOnPlayerModRobotEvent_local_static_guard |= initialized;
         anonymous_namespace_QSource_BGSOnPlayerModRobotEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_10);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_BGSOnPlayerModRobotEvent);
     }
     return &anonymous_namespace_QSource_BGSOnPlayerModRobotEvent_eventSource;
 }
@@ -5410,7 +5410,7 @@ struct EventSourceState {
 
 extern EventSourceState anonymous_namespace_QSource_BGSOnPlayerSwimmingEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_BGSOnPlayerSwimmingEvent_local_static_guard;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_11();
+extern void atexit_anonymous_namespace_QSource_eventSource_BGSOnPlayerSwimmingEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_BGSOnPlayerSwimmingEvent()
@@ -5419,7 +5419,7 @@ EventSourceState* QSource_BGSOnPlayerSwimmingEvent()
     if ((anonymous_namespace_QSource_BGSOnPlayerSwimmingEvent_local_static_guard & initialized) == 0) {
         anonymous_namespace_QSource_BGSOnPlayerSwimmingEvent_local_static_guard |= initialized;
         anonymous_namespace_QSource_BGSOnPlayerSwimmingEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_11);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_BGSOnPlayerSwimmingEvent);
     }
     return &anonymous_namespace_QSource_BGSOnPlayerSwimmingEvent_eventSource;
 }
@@ -5478,17 +5478,17 @@ struct EventSourceState {
 #endif
 
 extern EventSourceState anonymous_namespace_QSource_BGSOnPlayerUseWorkBenchEvent_eventSource;
-extern uint32_t anonymous_namespace_QSource_local_static_guard_19;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_12();
+extern uint32_t anonymous_namespace_QSource_local_static_guard_BGSOnPlayerUseWorkBenchEvent;
+extern void atexit_anonymous_namespace_QSource_eventSource_BGSOnPlayerUseWorkBenchEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_BGSOnPlayerUseWorkBenchEvent()
 {
     const uint32_t initialized = 1;
-    if ((anonymous_namespace_QSource_local_static_guard_19 & initialized) == 0) {
-        anonymous_namespace_QSource_local_static_guard_19 |= initialized;
+    if ((anonymous_namespace_QSource_local_static_guard_BGSOnPlayerUseWorkBenchEvent & initialized) == 0) {
+        anonymous_namespace_QSource_local_static_guard_BGSOnPlayerUseWorkBenchEvent |= initialized;
         anonymous_namespace_QSource_BGSOnPlayerUseWorkBenchEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_12);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_BGSOnPlayerUseWorkBenchEvent);
     }
     return &anonymous_namespace_QSource_BGSOnPlayerUseWorkBenchEvent_eventSource;
 }
@@ -5547,17 +5547,17 @@ struct EventSourceState {
 #endif
 
 extern EventSourceState anonymous_namespace_QSource_BGSOnSpeechChallengeAvailable_eventSource;
-extern uint32_t anonymous_namespace_QSource_local_static_guard_20;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_13();
+extern uint32_t anonymous_namespace_QSource_local_static_guard_BGSOnSpeechChallengeAvailable;
+extern void atexit_anonymous_namespace_QSource_eventSource_BGSOnSpeechChallengeAvailable();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_BGSOnSpeechChallengeAvailable()
 {
     const uint32_t initialized = 1;
-    if ((anonymous_namespace_QSource_local_static_guard_20 & initialized) == 0) {
-        anonymous_namespace_QSource_local_static_guard_20 |= initialized;
+    if ((anonymous_namespace_QSource_local_static_guard_BGSOnSpeechChallengeAvailable & initialized) == 0) {
+        anonymous_namespace_QSource_local_static_guard_BGSOnSpeechChallengeAvailable |= initialized;
         anonymous_namespace_QSource_BGSOnSpeechChallengeAvailable_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_13);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_BGSOnSpeechChallengeAvailable);
     }
     return &anonymous_namespace_QSource_BGSOnSpeechChallengeAvailable_eventSource;
 }
@@ -5617,7 +5617,7 @@ struct EventSourceState {
 
 extern EventSourceState anonymous_namespace_QSource_BGSRadiationDamageEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_BGSRadiationDamageEvent_local_static_guard;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_14();
+extern void atexit_anonymous_namespace_QSource_eventSource_BGSRadiationDamageEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_BGSRadiationDamageEvent()
@@ -5626,7 +5626,7 @@ EventSourceState* QSource_BGSRadiationDamageEvent()
     if ((anonymous_namespace_QSource_BGSRadiationDamageEvent_local_static_guard & initialized) == 0) {
         anonymous_namespace_QSource_BGSRadiationDamageEvent_local_static_guard |= initialized;
         anonymous_namespace_QSource_BGSRadiationDamageEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_14);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_BGSRadiationDamageEvent);
     }
     return &anonymous_namespace_QSource_BGSRadiationDamageEvent_eventSource;
 }
@@ -5686,7 +5686,7 @@ struct EventSourceState {
 
 extern EventSourceState anonymous_namespace_QSource_HolotapeChatterEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_HolotapeChatterEvent_local_static_guard;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_15();
+extern void atexit_anonymous_namespace_QSource_eventSource_HolotapeChatterEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_HolotapeChatterEvent()
@@ -5695,7 +5695,7 @@ EventSourceState* QSource_HolotapeChatterEvent()
     if ((anonymous_namespace_QSource_HolotapeChatterEvent_local_static_guard & initialized) == 0) {
         anonymous_namespace_QSource_HolotapeChatterEvent_local_static_guard |= initialized;
         anonymous_namespace_QSource_HolotapeChatterEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_15);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_HolotapeChatterEvent);
     }
     return &anonymous_namespace_QSource_HolotapeChatterEvent_eventSource;
 }
@@ -5755,7 +5755,7 @@ struct EventSourceState {
 
 extern EventSourceState anonymous_namespace_QSource_HolotapePlayEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_HolotapePlayEvent_local_static_guard;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_16();
+extern void atexit_anonymous_namespace_QSource_eventSource_HolotapePlayEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_HolotapePlayEvent()
@@ -5764,7 +5764,7 @@ EventSourceState* QSource_HolotapePlayEvent()
     if ((anonymous_namespace_QSource_HolotapePlayEvent_local_static_guard & initialized) == 0) {
         anonymous_namespace_QSource_HolotapePlayEvent_local_static_guard |= initialized;
         anonymous_namespace_QSource_HolotapePlayEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_16);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_HolotapePlayEvent);
     }
     return &anonymous_namespace_QSource_HolotapePlayEvent_eventSource;
 }
@@ -5824,7 +5824,7 @@ struct EventSourceState {
 
 extern EventSourceState anonymous_namespace_QSource_TESActivateEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESActivateEvent_local_static_guard;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_17();
+extern void atexit_anonymous_namespace_QSource_eventSource_TESActivateEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESActivateEvent()
@@ -5833,7 +5833,7 @@ EventSourceState* QSource_TESActivateEvent()
     if ((anonymous_namespace_QSource_TESActivateEvent_local_static_guard & initialized) == 0) {
         anonymous_namespace_QSource_TESActivateEvent_local_static_guard |= initialized;
         anonymous_namespace_QSource_TESActivateEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_17);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESActivateEvent);
     }
     return &anonymous_namespace_QSource_TESActivateEvent_eventSource;
 }
@@ -5892,17 +5892,17 @@ struct EventSourceState {
 #endif
 
 extern EventSourceState anonymous_namespace_QSource_TESActiveEffectApplyRemoveEvent_eventSource;
-extern uint32_t anonymous_namespace_QSource_local_static_guard;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_18();
+extern uint32_t anonymous_namespace_QSource_local_static_guard_TESActiveEffectApplyRemoveEvent;
+extern void atexit_anonymous_namespace_QSource_eventSource_TESActiveEffectApplyRemoveEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESActiveEffectApplyRemoveEvent()
 {
     const uint32_t initialized = 1;
-    if ((anonymous_namespace_QSource_local_static_guard & initialized) == 0) {
-        anonymous_namespace_QSource_local_static_guard |= initialized;
+    if ((anonymous_namespace_QSource_local_static_guard_TESActiveEffectApplyRemoveEvent & initialized) == 0) {
+        anonymous_namespace_QSource_local_static_guard_TESActiveEffectApplyRemoveEvent |= initialized;
         anonymous_namespace_QSource_TESActiveEffectApplyRemoveEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_18);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESActiveEffectApplyRemoveEvent);
     }
     return &anonymous_namespace_QSource_TESActiveEffectApplyRemoveEvent_eventSource;
 }
@@ -5961,17 +5961,17 @@ struct EventSourceState {
 #endif
 
 extern EventSourceState anonymous_namespace_QSource_TESActorLocationChangeEvent_eventSource;
-extern uint32_t anonymous_namespace_QSource_local_static_guard_2;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_19();
+extern uint32_t anonymous_namespace_QSource_local_static_guard_TESActorLocationChangeEvent;
+extern void atexit_anonymous_namespace_QSource_eventSource_TESActorLocationChangeEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESActorLocationChangeEvent()
 {
     const uint32_t initialized = 1;
-    if ((anonymous_namespace_QSource_local_static_guard_2 & initialized) == 0) {
-        anonymous_namespace_QSource_local_static_guard_2 |= initialized;
+    if ((anonymous_namespace_QSource_local_static_guard_TESActorLocationChangeEvent & initialized) == 0) {
+        anonymous_namespace_QSource_local_static_guard_TESActorLocationChangeEvent |= initialized;
         anonymous_namespace_QSource_TESActorLocationChangeEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_19);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESActorLocationChangeEvent);
     }
     return &anonymous_namespace_QSource_TESActorLocationChangeEvent_eventSource;
 }
@@ -6031,7 +6031,7 @@ struct EventSourceState {
 
 extern EventSourceState anonymous_namespace_QSource_TESBookReadEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESBookReadEvent_local_static_guard;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_20();
+extern void atexit_anonymous_namespace_QSource_eventSource_TESBookReadEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESBookReadEvent()
@@ -6040,7 +6040,7 @@ EventSourceState* QSource_TESBookReadEvent()
     if ((anonymous_namespace_QSource_TESBookReadEvent_local_static_guard & initialized) == 0) {
         anonymous_namespace_QSource_TESBookReadEvent_local_static_guard |= initialized;
         anonymous_namespace_QSource_TESBookReadEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_20);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESBookReadEvent);
     }
     return &anonymous_namespace_QSource_TESBookReadEvent_eventSource;
 }
@@ -6100,7 +6100,7 @@ struct EventSourceState {
 
 extern EventSourceState anonymous_namespace_QSource_TESCellAttachDetachEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESCellAttachDetachEvent_local_static_guard;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_21();
+extern void atexit_anonymous_namespace_QSource_eventSource_TESCellAttachDetachEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESCellAttachDetachEvent()
@@ -6109,7 +6109,7 @@ EventSourceState* QSource_TESCellAttachDetachEvent()
     if ((anonymous_namespace_QSource_TESCellAttachDetachEvent_local_static_guard & initialized) == 0) {
         anonymous_namespace_QSource_TESCellAttachDetachEvent_local_static_guard |= initialized;
         anonymous_namespace_QSource_TESCellAttachDetachEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_21);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESCellAttachDetachEvent);
     }
     return &anonymous_namespace_QSource_TESCellAttachDetachEvent_eventSource;
 }
@@ -6169,7 +6169,7 @@ struct EventSourceState {
 
 extern EventSourceState anonymous_namespace_QSource_TESCellFullyLoadedEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESCellFullyLoadedEvent_local_static_guard;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_22();
+extern void atexit_anonymous_namespace_QSource_eventSource_TESCellFullyLoadedEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESCellFullyLoadedEvent()
@@ -6178,7 +6178,7 @@ EventSourceState* QSource_TESCellFullyLoadedEvent()
     if ((anonymous_namespace_QSource_TESCellFullyLoadedEvent_local_static_guard & initialized) == 0) {
         anonymous_namespace_QSource_TESCellFullyLoadedEvent_local_static_guard |= initialized;
         anonymous_namespace_QSource_TESCellFullyLoadedEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_22);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESCellFullyLoadedEvent);
     }
     return &anonymous_namespace_QSource_TESCellFullyLoadedEvent_eventSource;
 }
@@ -6237,17 +6237,17 @@ struct EventSourceState {
 #endif
 
 extern EventSourceState anonymous_namespace_QSource_TESCellReadyToApplyDecalsEvent_eventSource;
-extern uint32_t anonymous_namespace_QSource_local_static_guard_3;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_23();
+extern uint32_t anonymous_namespace_QSource_local_static_guard_TESCellReadyToApplyDecalsEvent;
+extern void atexit_anonymous_namespace_QSource_eventSource_TESCellReadyToApplyDecalsEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESCellReadyToApplyDecalsEvent()
 {
     const uint32_t initialized = 1;
-    if ((anonymous_namespace_QSource_local_static_guard_3 & initialized) == 0) {
-        anonymous_namespace_QSource_local_static_guard_3 |= initialized;
+    if ((anonymous_namespace_QSource_local_static_guard_TESCellReadyToApplyDecalsEvent & initialized) == 0) {
+        anonymous_namespace_QSource_local_static_guard_TESCellReadyToApplyDecalsEvent |= initialized;
         anonymous_namespace_QSource_TESCellReadyToApplyDecalsEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_23);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESCellReadyToApplyDecalsEvent);
     }
     return &anonymous_namespace_QSource_TESCellReadyToApplyDecalsEvent_eventSource;
 }
@@ -6307,7 +6307,7 @@ struct EventSourceState {
 
 extern EventSourceState anonymous_namespace_QSource_TESCombatEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESCombatEvent_local_static_guard;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_24();
+extern void atexit_anonymous_namespace_QSource_eventSource_TESCombatEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESCombatEvent()
@@ -6316,7 +6316,7 @@ EventSourceState* QSource_TESCombatEvent()
     if ((anonymous_namespace_QSource_TESCombatEvent_local_static_guard & initialized) == 0) {
         anonymous_namespace_QSource_TESCombatEvent_local_static_guard |= initialized;
         anonymous_namespace_QSource_TESCombatEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_24);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESCombatEvent);
     }
     return &anonymous_namespace_QSource_TESCombatEvent_eventSource;
 }
@@ -6375,17 +6375,17 @@ struct EventSourceState {
 #endif
 
 extern EventSourceState anonymous_namespace_QSource_eventSource;
-extern uint32_t anonymous_namespace_QSource_local_static_guard_5;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_25();
+extern uint32_t anonymous_namespace_QSource_local_static_guard_TESCommandModeCompleteCommandEvent;
+extern void atexit_anonymous_namespace_QSource_eventSource_TESCommandModeCompleteCommandEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESCommandModeCompleteCommandEvent()
 {
     const uint32_t initialized = 1;
-    if ((anonymous_namespace_QSource_local_static_guard_5 & initialized) == 0) {
-        anonymous_namespace_QSource_local_static_guard_5 |= initialized;
+    if ((anonymous_namespace_QSource_local_static_guard_TESCommandModeCompleteCommandEvent & initialized) == 0) {
+        anonymous_namespace_QSource_local_static_guard_TESCommandModeCompleteCommandEvent |= initialized;
         anonymous_namespace_QSource_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_25);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESCommandModeCompleteCommandEvent);
     }
     return &anonymous_namespace_QSource_eventSource;
 }
@@ -6445,7 +6445,7 @@ struct EventSourceState {
 
 extern EventSourceState anonymous_namespace_QSource_TESCommandModeEnterEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESCommandModeEnterEvent_local_static_guard;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_26();
+extern void atexit_anonymous_namespace_QSource_eventSource_TESCommandModeEnterEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESCommandModeEnterEvent()
@@ -6454,7 +6454,7 @@ EventSourceState* QSource_TESCommandModeEnterEvent()
     if ((anonymous_namespace_QSource_TESCommandModeEnterEvent_local_static_guard & initialized) == 0) {
         anonymous_namespace_QSource_TESCommandModeEnterEvent_local_static_guard |= initialized;
         anonymous_namespace_QSource_TESCommandModeEnterEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_26);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESCommandModeEnterEvent);
     }
     return &anonymous_namespace_QSource_TESCommandModeEnterEvent_eventSource;
 }
@@ -6514,7 +6514,7 @@ struct EventSourceState {
 
 extern EventSourceState anonymous_namespace_QSource_TESCommandModeExitEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESCommandModeExitEvent_local_static_guard;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_27();
+extern void atexit_anonymous_namespace_QSource_eventSource_TESCommandModeExitEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESCommandModeExitEvent()
@@ -6523,7 +6523,7 @@ EventSourceState* QSource_TESCommandModeExitEvent()
     if ((anonymous_namespace_QSource_TESCommandModeExitEvent_local_static_guard & initialized) == 0) {
         anonymous_namespace_QSource_TESCommandModeExitEvent_local_static_guard |= initialized;
         anonymous_namespace_QSource_TESCommandModeExitEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_27);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESCommandModeExitEvent);
     }
     return &anonymous_namespace_QSource_TESCommandModeExitEvent_eventSource;
 }
@@ -6582,17 +6582,17 @@ struct EventSourceState {
 #endif
 
 extern EventSourceState anonymous_namespace_QSource_TESCommandModeGiveCommandEvent_eventSource;
-extern uint32_t anonymous_namespace_QSource_local_static_guard_6;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_28();
+extern uint32_t anonymous_namespace_QSource_local_static_guard_TESCommandModeGiveCommandEvent;
+extern void atexit_anonymous_namespace_QSource_eventSource_TESCommandModeGiveCommandEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESCommandModeGiveCommandEvent()
 {
     const uint32_t initialized = 1;
-    if ((anonymous_namespace_QSource_local_static_guard_6 & initialized) == 0) {
-        anonymous_namespace_QSource_local_static_guard_6 |= initialized;
+    if ((anonymous_namespace_QSource_local_static_guard_TESCommandModeGiveCommandEvent & initialized) == 0) {
+        anonymous_namespace_QSource_local_static_guard_TESCommandModeGiveCommandEvent |= initialized;
         anonymous_namespace_QSource_TESCommandModeGiveCommandEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_28);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESCommandModeGiveCommandEvent);
     }
     return &anonymous_namespace_QSource_TESCommandModeGiveCommandEvent_eventSource;
 }
@@ -6652,7 +6652,7 @@ struct EventSourceState {
 
 extern EventSourceState anonymous_namespace_QSource_TESConsciousnessEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESConsciousnessEvent_local_static_guard;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_29();
+extern void atexit_anonymous_namespace_QSource_eventSource_TESConsciousnessEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESConsciousnessEvent()
@@ -6661,7 +6661,7 @@ EventSourceState* QSource_TESConsciousnessEvent()
     if ((anonymous_namespace_QSource_TESConsciousnessEvent_local_static_guard & initialized) == 0) {
         anonymous_namespace_QSource_TESConsciousnessEvent_local_static_guard |= initialized;
         anonymous_namespace_QSource_TESConsciousnessEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_29);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESConsciousnessEvent);
     }
     return &anonymous_namespace_QSource_TESConsciousnessEvent_eventSource;
 }
@@ -6721,7 +6721,7 @@ struct EventSourceState {
 
 extern EventSourceState anonymous_namespace_QSource_TESContainerChangedEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESContainerChangedEvent_local_static_guard;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_30();
+extern void atexit_anonymous_namespace_QSource_eventSource_TESContainerChangedEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESContainerChangedEvent()
@@ -6730,7 +6730,7 @@ EventSourceState* QSource_TESContainerChangedEvent()
     if ((anonymous_namespace_QSource_TESContainerChangedEvent_local_static_guard & initialized) == 0) {
         anonymous_namespace_QSource_TESContainerChangedEvent_local_static_guard |= initialized;
         anonymous_namespace_QSource_TESContainerChangedEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_30);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESContainerChangedEvent);
     }
     return &anonymous_namespace_QSource_TESContainerChangedEvent_eventSource;
 }
@@ -6790,7 +6790,7 @@ struct EventSourceState {
 
 extern EventSourceState anonymous_namespace_QSource_TESDeathEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESDeathEvent_local_static_guard;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_31();
+extern void atexit_anonymous_namespace_QSource_eventSource_TESDeathEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESDeathEvent()
@@ -6799,7 +6799,7 @@ EventSourceState* QSource_TESDeathEvent()
     if ((anonymous_namespace_QSource_TESDeathEvent_local_static_guard & initialized) == 0) {
         anonymous_namespace_QSource_TESDeathEvent_local_static_guard |= initialized;
         anonymous_namespace_QSource_TESDeathEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_31);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESDeathEvent);
     }
     return &anonymous_namespace_QSource_TESDeathEvent_eventSource;
 }
@@ -6859,7 +6859,7 @@ struct EventSourceState {
 
 extern EventSourceState anonymous_namespace_QSource_TESDeferredKillEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESDeferredKillEvent_local_static_guard;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_32();
+extern void atexit_anonymous_namespace_QSource_eventSource_TESDeferredKillEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESDeferredKillEvent()
@@ -6868,7 +6868,7 @@ EventSourceState* QSource_TESDeferredKillEvent()
     if ((anonymous_namespace_QSource_TESDeferredKillEvent_local_static_guard & initialized) == 0) {
         anonymous_namespace_QSource_TESDeferredKillEvent_local_static_guard |= initialized;
         anonymous_namespace_QSource_TESDeferredKillEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_32);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESDeferredKillEvent);
     }
     return &anonymous_namespace_QSource_TESDeferredKillEvent_eventSource;
 }
@@ -6927,17 +6927,17 @@ struct EventSourceState {
 #endif
 
 extern EventSourceState anonymous_namespace_QSource_TESDestructionStageChangedEvent_eventSource;
-extern uint32_t anonymous_namespace_QSource_local_static_guard_4;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_33();
+extern uint32_t anonymous_namespace_QSource_local_static_guard_TESDestructionStageChangedEvent;
+extern void atexit_anonymous_namespace_QSource_eventSource_TESDestructionStageChangedEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESDestructionStageChangedEvent()
 {
     const uint32_t initialized = 1;
-    if ((anonymous_namespace_QSource_local_static_guard_4 & initialized) == 0) {
-        anonymous_namespace_QSource_local_static_guard_4 |= initialized;
+    if ((anonymous_namespace_QSource_local_static_guard_TESDestructionStageChangedEvent & initialized) == 0) {
+        anonymous_namespace_QSource_local_static_guard_TESDestructionStageChangedEvent |= initialized;
         anonymous_namespace_QSource_TESDestructionStageChangedEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_33);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESDestructionStageChangedEvent);
     }
     return &anonymous_namespace_QSource_TESDestructionStageChangedEvent_eventSource;
 }
@@ -6997,7 +6997,7 @@ struct EventSourceState {
 
 extern EventSourceState anonymous_namespace_QSource_TESEnterBleedoutEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESEnterBleedoutEvent_local_static_guard;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_34();
+extern void atexit_anonymous_namespace_QSource_eventSource_TESEnterBleedoutEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESEnterBleedoutEvent()
@@ -7006,7 +7006,7 @@ EventSourceState* QSource_TESEnterBleedoutEvent()
     if ((anonymous_namespace_QSource_TESEnterBleedoutEvent_local_static_guard & initialized) == 0) {
         anonymous_namespace_QSource_TESEnterBleedoutEvent_local_static_guard |= initialized;
         anonymous_namespace_QSource_TESEnterBleedoutEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_34);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESEnterBleedoutEvent);
     }
     return &anonymous_namespace_QSource_TESEnterBleedoutEvent_eventSource;
 }
@@ -7066,7 +7066,7 @@ struct EventSourceState {
 
 extern EventSourceState anonymous_namespace_QSource_TESEnterSneakingEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESEnterSneakingEvent_local_static_guard;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_35();
+extern void atexit_anonymous_namespace_QSource_eventSource_TESEnterSneakingEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESEnterSneakingEvent()
@@ -7075,7 +7075,7 @@ EventSourceState* QSource_TESEnterSneakingEvent()
     if ((anonymous_namespace_QSource_TESEnterSneakingEvent_local_static_guard & initialized) == 0) {
         anonymous_namespace_QSource_TESEnterSneakingEvent_local_static_guard |= initialized;
         anonymous_namespace_QSource_TESEnterSneakingEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_35);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESEnterSneakingEvent);
     }
     return &anonymous_namespace_QSource_TESEnterSneakingEvent_eventSource;
 }
@@ -7135,7 +7135,7 @@ struct EventSourceState {
 
 extern EventSourceState anonymous_namespace_QSource_TESEquipEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESEquipEvent_local_static_guard;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_36();
+extern void atexit_anonymous_namespace_QSource_eventSource_TESEquipEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESEquipEvent()
@@ -7144,7 +7144,7 @@ EventSourceState* QSource_TESEquipEvent()
     if ((anonymous_namespace_QSource_TESEquipEvent_local_static_guard & initialized) == 0) {
         anonymous_namespace_QSource_TESEquipEvent_local_static_guard |= initialized;
         anonymous_namespace_QSource_TESEquipEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_36);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESEquipEvent);
     }
     return &anonymous_namespace_QSource_TESEquipEvent_eventSource;
 }
@@ -7204,7 +7204,7 @@ struct EventSourceState {
 
 extern EventSourceState anonymous_namespace_QSource_TESEscortWaitStartEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESEscortWaitStartEvent_local_static_guard;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_37();
+extern void atexit_anonymous_namespace_QSource_eventSource_TESEscortWaitStartEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESEscortWaitStartEvent()
@@ -7213,7 +7213,7 @@ EventSourceState* QSource_TESEscortWaitStartEvent()
     if ((anonymous_namespace_QSource_TESEscortWaitStartEvent_local_static_guard & initialized) == 0) {
         anonymous_namespace_QSource_TESEscortWaitStartEvent_local_static_guard |= initialized;
         anonymous_namespace_QSource_TESEscortWaitStartEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_37);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESEscortWaitStartEvent);
     }
     return &anonymous_namespace_QSource_TESEscortWaitStartEvent_eventSource;
 }
@@ -7273,7 +7273,7 @@ struct EventSourceState {
 
 extern EventSourceState anonymous_namespace_QSource_TESEscortWaitStopEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESEscortWaitStopEvent_local_static_guard;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_38();
+extern void atexit_anonymous_namespace_QSource_eventSource_TESEscortWaitStopEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESEscortWaitStopEvent()
@@ -7282,7 +7282,7 @@ EventSourceState* QSource_TESEscortWaitStopEvent()
     if ((anonymous_namespace_QSource_TESEscortWaitStopEvent_local_static_guard & initialized) == 0) {
         anonymous_namespace_QSource_TESEscortWaitStopEvent_local_static_guard |= initialized;
         anonymous_namespace_QSource_TESEscortWaitStopEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_38);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESEscortWaitStopEvent);
     }
     return &anonymous_namespace_QSource_TESEscortWaitStopEvent_eventSource;
 }
@@ -7342,7 +7342,7 @@ struct EventSourceState {
 
 extern EventSourceState anonymous_namespace_QSource_TESExitFurnitureEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESExitFurnitureEvent_local_static_guard;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_39();
+extern void atexit_anonymous_namespace_QSource_eventSource_TESExitFurnitureEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESExitFurnitureEvent()
@@ -7351,7 +7351,7 @@ EventSourceState* QSource_TESExitFurnitureEvent()
     if ((anonymous_namespace_QSource_TESExitFurnitureEvent_local_static_guard & initialized) == 0) {
         anonymous_namespace_QSource_TESExitFurnitureEvent_local_static_guard |= initialized;
         anonymous_namespace_QSource_TESExitFurnitureEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_39);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESExitFurnitureEvent);
     }
     return &anonymous_namespace_QSource_TESExitFurnitureEvent_eventSource;
 }
@@ -7411,7 +7411,7 @@ struct EventSourceState {
 
 extern EventSourceState anonymous_namespace_QSource_TESFormDeleteEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESFormDeleteEvent_local_static_guard;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_40();
+extern void atexit_anonymous_namespace_QSource_eventSource_TESFormDeleteEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESFormDeleteEvent()
@@ -7420,7 +7420,7 @@ EventSourceState* QSource_TESFormDeleteEvent()
     if ((anonymous_namespace_QSource_TESFormDeleteEvent_local_static_guard & initialized) == 0) {
         anonymous_namespace_QSource_TESFormDeleteEvent_local_static_guard |= initialized;
         anonymous_namespace_QSource_TESFormDeleteEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_40);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESFormDeleteEvent);
     }
     return &anonymous_namespace_QSource_TESFormDeleteEvent_eventSource;
 }
@@ -7480,7 +7480,7 @@ struct EventSourceState {
 
 extern EventSourceState anonymous_namespace_QSource_TESFormIDRemapEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESFormIDRemapEvent_local_static_guard;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_41();
+extern void atexit_anonymous_namespace_QSource_eventSource_TESFormIDRemapEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESFormIDRemapEvent()
@@ -7489,7 +7489,7 @@ EventSourceState* QSource_TESFormIDRemapEvent()
     if ((anonymous_namespace_QSource_TESFormIDRemapEvent_local_static_guard & initialized) == 0) {
         anonymous_namespace_QSource_TESFormIDRemapEvent_local_static_guard |= initialized;
         anonymous_namespace_QSource_TESFormIDRemapEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_41);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESFormIDRemapEvent);
     }
     return &anonymous_namespace_QSource_TESFormIDRemapEvent_eventSource;
 }
@@ -7549,7 +7549,7 @@ struct EventSourceState {
 
 extern EventSourceState anonymous_namespace_QSource_TESFurnitureEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESFurnitureEvent_local_static_guard;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_42();
+extern void atexit_anonymous_namespace_QSource_eventSource_TESFurnitureEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESFurnitureEvent()
@@ -7558,7 +7558,7 @@ EventSourceState* QSource_TESFurnitureEvent()
     if ((anonymous_namespace_QSource_TESFurnitureEvent_local_static_guard & initialized) == 0) {
         anonymous_namespace_QSource_TESFurnitureEvent_local_static_guard |= initialized;
         anonymous_namespace_QSource_TESFurnitureEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_42);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESFurnitureEvent);
     }
     return &anonymous_namespace_QSource_TESFurnitureEvent_eventSource;
 }
@@ -7618,7 +7618,7 @@ struct EventSourceState {
 
 extern EventSourceState anonymous_namespace_QSource_TESGrabReleaseEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESGrabReleaseEvent_local_static_guard;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_43();
+extern void atexit_anonymous_namespace_QSource_eventSource_TESGrabReleaseEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESGrabReleaseEvent()
@@ -7627,7 +7627,7 @@ EventSourceState* QSource_TESGrabReleaseEvent()
     if ((anonymous_namespace_QSource_TESGrabReleaseEvent_local_static_guard & initialized) == 0) {
         anonymous_namespace_QSource_TESGrabReleaseEvent_local_static_guard |= initialized;
         anonymous_namespace_QSource_TESGrabReleaseEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_43);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESGrabReleaseEvent);
     }
     return &anonymous_namespace_QSource_TESGrabReleaseEvent_eventSource;
 }
@@ -7687,7 +7687,7 @@ struct EventSourceState {
 
 extern EventSourceState anonymous_namespace_QSource_TESInitScriptEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESInitScriptEvent_local_static_guard;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_44();
+extern void atexit_anonymous_namespace_QSource_eventSource_TESInitScriptEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESInitScriptEvent()
@@ -7696,7 +7696,7 @@ EventSourceState* QSource_TESInitScriptEvent()
     if ((anonymous_namespace_QSource_TESInitScriptEvent_local_static_guard & initialized) == 0) {
         anonymous_namespace_QSource_TESInitScriptEvent_local_static_guard |= initialized;
         anonymous_namespace_QSource_TESInitScriptEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_44);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESInitScriptEvent);
     }
     return &anonymous_namespace_QSource_TESInitScriptEvent_eventSource;
 }
@@ -7756,7 +7756,7 @@ struct EventSourceState {
 
 extern EventSourceState anonymous_namespace_QSource_TESLimbCrippleEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESLimbCrippleEvent_local_static_guard;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_45();
+extern void atexit_anonymous_namespace_QSource_eventSource_TESLimbCrippleEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESLimbCrippleEvent()
@@ -7765,7 +7765,7 @@ EventSourceState* QSource_TESLimbCrippleEvent()
     if ((anonymous_namespace_QSource_TESLimbCrippleEvent_local_static_guard & initialized) == 0) {
         anonymous_namespace_QSource_TESLimbCrippleEvent_local_static_guard |= initialized;
         anonymous_namespace_QSource_TESLimbCrippleEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_45);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESLimbCrippleEvent);
     }
     return &anonymous_namespace_QSource_TESLimbCrippleEvent_eventSource;
 }
@@ -7825,7 +7825,7 @@ struct EventSourceState {
 
 extern EventSourceState anonymous_namespace_QSource_TESLoadGameEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESLoadGameEvent_local_static_guard;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_46();
+extern void atexit_anonymous_namespace_QSource_eventSource_TESLoadGameEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESLoadGameEvent()
@@ -7834,7 +7834,7 @@ EventSourceState* QSource_TESLoadGameEvent()
     if ((anonymous_namespace_QSource_TESLoadGameEvent_local_static_guard & initialized) == 0) {
         anonymous_namespace_QSource_TESLoadGameEvent_local_static_guard |= initialized;
         anonymous_namespace_QSource_TESLoadGameEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_46);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESLoadGameEvent);
     }
     return &anonymous_namespace_QSource_TESLoadGameEvent_eventSource;
 }
@@ -7862,9 +7862,9 @@ struct EventSinkArray {
 };
 
 // BSTEventSource<Event> (0x58 bytes); one copy of the template per event type.  src: modding community (layout)
-class BSTEventSource_140442f50 {
+class LocalBSTEventSource {
 public:
-    BSTEventSource_140442f50() : notifying(false) {}
+    LocalBSTEventSource() : notifying(false) {}
     EventSourceSpinLock lock;
     EventSinkArray sinks;
     EventSinkArray pendingRegisters;
@@ -7873,16 +7873,16 @@ public:
 };
 
 extern uint32_t anonymous_namespace_QSource_TESLocationClearedEvent_local_static_guard;
-extern BSTEventSource_140442f50 anonymous_namespace_QSource_TESLocationClearedEvent_eventSource;
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_47();
+extern LocalBSTEventSource anonymous_namespace_QSource_TESLocationClearedEvent_eventSource;
+void atexit_anonymous_namespace_QSource_eventSource_TESLocationClearedEvent();
 
 // src: reasoned name (function-local static BSTEventSource<Event> singleton: guarded construction, atexit destructor)
-BSTEventSource_140442f50* GetEventSource()
+LocalBSTEventSource* GetEventSource()
 {
     if (!(anonymous_namespace_QSource_TESLocationClearedEvent_local_static_guard & 1)) {
         anonymous_namespace_QSource_TESLocationClearedEvent_local_static_guard |= 1;
-        anonymous_namespace_QSource_TESLocationClearedEvent_eventSource.BSTEventSource_140442f50::BSTEventSource_140442f50();
-        atexit_atonexit(atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_47);
+        anonymous_namespace_QSource_TESLocationClearedEvent_eventSource.LocalBSTEventSource::LocalBSTEventSource();
+        atexit_atonexit(atexit_anonymous_namespace_QSource_eventSource_TESLocationClearedEvent);
     }
     return &anonymous_namespace_QSource_TESLocationClearedEvent_eventSource;
 }
@@ -7941,7 +7941,7 @@ struct EventSourceState {
 
 extern EventSourceState anonymous_namespace_QSource_TESLockChangedEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESLockChangedEvent_local_static_guard;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_48();
+extern void atexit_anonymous_namespace_QSource_eventSource_TESLockChangedEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESLockChangedEvent()
@@ -7950,7 +7950,7 @@ EventSourceState* QSource_TESLockChangedEvent()
     if ((anonymous_namespace_QSource_TESLockChangedEvent_local_static_guard & initialized) == 0) {
         anonymous_namespace_QSource_TESLockChangedEvent_local_static_guard |= initialized;
         anonymous_namespace_QSource_TESLockChangedEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_48);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESLockChangedEvent);
     }
     return &anonymous_namespace_QSource_TESLockChangedEvent_eventSource;
 }
@@ -8010,7 +8010,7 @@ struct EventSourceState {
 
 extern EventSourceState anonymous_namespace_QSource_TESMagicEffectApplyEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESMagicEffectApplyEvent_local_static_guard;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_49();
+extern void atexit_anonymous_namespace_QSource_eventSource_TESMagicEffectApplyEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESMagicEffectApplyEvent()
@@ -8019,7 +8019,7 @@ EventSourceState* QSource_TESMagicEffectApplyEvent()
     if ((anonymous_namespace_QSource_TESMagicEffectApplyEvent_local_static_guard & initialized) == 0) {
         anonymous_namespace_QSource_TESMagicEffectApplyEvent_local_static_guard |= initialized;
         anonymous_namespace_QSource_TESMagicEffectApplyEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_49);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESMagicEffectApplyEvent);
     }
     return &anonymous_namespace_QSource_TESMagicEffectApplyEvent_eventSource;
 }
@@ -8079,7 +8079,7 @@ struct EventSourceState {
 
 extern EventSourceState anonymous_namespace_QSource_TESMagicWardHitEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESMagicWardHitEvent_local_static_guard;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_50();
+extern void atexit_anonymous_namespace_QSource_eventSource_TESMagicWardHitEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESMagicWardHitEvent()
@@ -8088,7 +8088,7 @@ EventSourceState* QSource_TESMagicWardHitEvent()
     if ((anonymous_namespace_QSource_TESMagicWardHitEvent_local_static_guard & initialized) == 0) {
         anonymous_namespace_QSource_TESMagicWardHitEvent_local_static_guard |= initialized;
         anonymous_namespace_QSource_TESMagicWardHitEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_50);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESMagicWardHitEvent);
     }
     return &anonymous_namespace_QSource_TESMagicWardHitEvent_eventSource;
 }
@@ -8148,7 +8148,7 @@ struct EventSourceState {
 
 extern EventSourceState anonymous_namespace_QSource_TESObjectLoadedEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESObjectLoadedEvent_local_static_guard;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_51();
+extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectLoadedEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESObjectLoadedEvent()
@@ -8157,7 +8157,7 @@ EventSourceState* QSource_TESObjectLoadedEvent()
     if ((anonymous_namespace_QSource_TESObjectLoadedEvent_local_static_guard & initialized) == 0) {
         anonymous_namespace_QSource_TESObjectLoadedEvent_local_static_guard |= initialized;
         anonymous_namespace_QSource_TESObjectLoadedEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_51);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectLoadedEvent);
     }
     return &anonymous_namespace_QSource_TESObjectLoadedEvent_eventSource;
 }
@@ -8216,17 +8216,17 @@ struct EventSourceState {
 #endif
 
 extern EventSourceState anonymous_namespace_QSource_TESObjectREFRTranslationEvent_eventSource;
-extern uint32_t anonymous_namespace_QSource_local_static_guard_9;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_52();
+extern uint32_t anonymous_namespace_QSource_local_static_guard_TESObjectREFRTranslationEvent;
+extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFRTranslationEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESObjectREFRTranslationEvent()
 {
     const uint32_t initialized = 1;
-    if ((anonymous_namespace_QSource_local_static_guard_9 & initialized) == 0) {
-        anonymous_namespace_QSource_local_static_guard_9 |= initialized;
+    if ((anonymous_namespace_QSource_local_static_guard_TESObjectREFRTranslationEvent & initialized) == 0) {
+        anonymous_namespace_QSource_local_static_guard_TESObjectREFRTranslationEvent |= initialized;
         anonymous_namespace_QSource_TESObjectREFRTranslationEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_52);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFRTranslationEvent);
     }
     return &anonymous_namespace_QSource_TESObjectREFRTranslationEvent_eventSource;
 }
@@ -8285,17 +8285,17 @@ struct EventSourceState {
 #endif
 
 extern EventSourceState anonymous_namespace_QSource_TESOnPCDialogueTargetEvent_eventSource;
-extern uint32_t anonymous_namespace_QSource_local_static_guard_11;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_53();
+extern uint32_t anonymous_namespace_QSource_local_static_guard_TESOnPCDialogueTargetEvent;
+extern void atexit_anonymous_namespace_QSource_eventSource_TESOnPCDialogueTargetEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESOnPCDialogueTargetEvent()
 {
     const uint32_t initialized = 1;
-    if ((anonymous_namespace_QSource_local_static_guard_11 & initialized) == 0) {
-        anonymous_namespace_QSource_local_static_guard_11 |= initialized;
+    if ((anonymous_namespace_QSource_local_static_guard_TESOnPCDialogueTargetEvent & initialized) == 0) {
+        anonymous_namespace_QSource_local_static_guard_TESOnPCDialogueTargetEvent |= initialized;
         anonymous_namespace_QSource_TESOnPCDialogueTargetEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_53);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESOnPCDialogueTargetEvent);
     }
     return &anonymous_namespace_QSource_TESOnPCDialogueTargetEvent_eventSource;
 }
@@ -8355,7 +8355,7 @@ struct EventSourceState {
 
 extern EventSourceState anonymous_namespace_QSource_TESOpenCloseEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESOpenCloseEvent_local_static_guard;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_54();
+extern void atexit_anonymous_namespace_QSource_eventSource_TESOpenCloseEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESOpenCloseEvent()
@@ -8364,7 +8364,7 @@ EventSourceState* QSource_TESOpenCloseEvent()
     if ((anonymous_namespace_QSource_TESOpenCloseEvent_local_static_guard & initialized) == 0) {
         anonymous_namespace_QSource_TESOpenCloseEvent_local_static_guard |= initialized;
         anonymous_namespace_QSource_TESOpenCloseEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_54);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESOpenCloseEvent);
     }
     return &anonymous_namespace_QSource_TESOpenCloseEvent_eventSource;
 }
@@ -8424,7 +8424,7 @@ struct EventSourceState {
 
 extern EventSourceState anonymous_namespace_QSource_TESPackageEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESPackageEvent_local_static_guard;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_55();
+extern void atexit_anonymous_namespace_QSource_eventSource_TESPackageEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESPackageEvent()
@@ -8433,7 +8433,7 @@ EventSourceState* QSource_TESPackageEvent()
     if ((anonymous_namespace_QSource_TESPackageEvent_local_static_guard & initialized) == 0) {
         anonymous_namespace_QSource_TESPackageEvent_local_static_guard |= initialized;
         anonymous_namespace_QSource_TESPackageEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_55);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESPackageEvent);
     }
     return &anonymous_namespace_QSource_TESPackageEvent_eventSource;
 }
@@ -8493,7 +8493,7 @@ struct EventSourceState {
 
 extern EventSourceState anonymous_namespace_QSource_TESPerkEntryRunEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESPerkEntryRunEvent_local_static_guard;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_56();
+extern void atexit_anonymous_namespace_QSource_eventSource_TESPerkEntryRunEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESPerkEntryRunEvent()
@@ -8502,7 +8502,7 @@ EventSourceState* QSource_TESPerkEntryRunEvent()
     if ((anonymous_namespace_QSource_TESPerkEntryRunEvent_local_static_guard & initialized) == 0) {
         anonymous_namespace_QSource_TESPerkEntryRunEvent_local_static_guard |= initialized;
         anonymous_namespace_QSource_TESPerkEntryRunEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_56);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESPerkEntryRunEvent);
     }
     return &anonymous_namespace_QSource_TESPerkEntryRunEvent_eventSource;
 }
@@ -8562,7 +8562,7 @@ struct EventSourceState {
 
 extern EventSourceState anonymous_namespace_QSource_TESPickNewIdleEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESPickNewIdleEvent_local_static_guard;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_57();
+extern void atexit_anonymous_namespace_QSource_eventSource_TESPickNewIdleEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESPickNewIdleEvent()
@@ -8571,7 +8571,7 @@ EventSourceState* QSource_TESPickNewIdleEvent()
     if ((anonymous_namespace_QSource_TESPickNewIdleEvent_local_static_guard & initialized) == 0) {
         anonymous_namespace_QSource_TESPickNewIdleEvent_local_static_guard |= initialized;
         anonymous_namespace_QSource_TESPickNewIdleEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_57);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESPickNewIdleEvent);
     }
     return &anonymous_namespace_QSource_TESPickNewIdleEvent_eventSource;
 }
@@ -8631,7 +8631,7 @@ struct EventSourceState {
 
 extern EventSourceState anonymous_namespace_QSource_TESPickpocketFailedEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESPickpocketFailedEvent_local_static_guard;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_58();
+extern void atexit_anonymous_namespace_QSource_eventSource_TESPickpocketFailedEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESPickpocketFailedEvent()
@@ -8640,7 +8640,7 @@ EventSourceState* QSource_TESPickpocketFailedEvent()
     if ((anonymous_namespace_QSource_TESPickpocketFailedEvent_local_static_guard & initialized) == 0) {
         anonymous_namespace_QSource_TESPickpocketFailedEvent_local_static_guard |= initialized;
         anonymous_namespace_QSource_TESPickpocketFailedEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_58);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESPickpocketFailedEvent);
     }
     return &anonymous_namespace_QSource_TESPickpocketFailedEvent_eventSource;
 }
@@ -8700,7 +8700,7 @@ struct EventSourceState {
 
 extern EventSourceState anonymous_namespace_QSource_TESQuestInitEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESQuestInitEvent_local_static_guard;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_59();
+extern void atexit_anonymous_namespace_QSource_eventSource_TESQuestInitEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESQuestInitEvent()
@@ -8709,7 +8709,7 @@ EventSourceState* QSource_TESQuestInitEvent()
     if ((anonymous_namespace_QSource_TESQuestInitEvent_local_static_guard & initialized) == 0) {
         anonymous_namespace_QSource_TESQuestInitEvent_local_static_guard |= initialized;
         anonymous_namespace_QSource_TESQuestInitEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_59);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESQuestInitEvent);
     }
     return &anonymous_namespace_QSource_TESQuestInitEvent_eventSource;
 }
@@ -8769,7 +8769,7 @@ struct EventSourceState {
 
 extern EventSourceState anonymous_namespace_QSource_TESQuestStageEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESQuestStageEvent_local_static_guard;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_60();
+extern void atexit_anonymous_namespace_QSource_eventSource_TESQuestStageEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESQuestStageEvent()
@@ -8778,7 +8778,7 @@ EventSourceState* QSource_TESQuestStageEvent()
     if ((anonymous_namespace_QSource_TESQuestStageEvent_local_static_guard & initialized) == 0) {
         anonymous_namespace_QSource_TESQuestStageEvent_local_static_guard |= initialized;
         anonymous_namespace_QSource_TESQuestStageEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_60);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESQuestStageEvent);
     }
     return &anonymous_namespace_QSource_TESQuestStageEvent_eventSource;
 }
@@ -8837,17 +8837,17 @@ struct EventSourceState {
 #endif
 
 extern EventSourceState anonymous_namespace_QSource_TESQuestStageItemDoneEvent_eventSource;
-extern uint32_t anonymous_namespace_QSource_local_static_guard_7;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_61();
+extern uint32_t anonymous_namespace_QSource_local_static_guard_TESQuestStageItemDoneEvent;
+extern void atexit_anonymous_namespace_QSource_eventSource_TESQuestStageItemDoneEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESQuestStageItemDoneEvent()
 {
     const uint32_t initialized = 1;
-    if ((anonymous_namespace_QSource_local_static_guard_7 & initialized) == 0) {
-        anonymous_namespace_QSource_local_static_guard_7 |= initialized;
+    if ((anonymous_namespace_QSource_local_static_guard_TESQuestStageItemDoneEvent & initialized) == 0) {
+        anonymous_namespace_QSource_local_static_guard_TESQuestStageItemDoneEvent |= initialized;
         anonymous_namespace_QSource_TESQuestStageItemDoneEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_61);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESQuestStageItemDoneEvent);
     }
     return &anonymous_namespace_QSource_TESQuestStageItemDoneEvent_eventSource;
 }
@@ -8907,7 +8907,7 @@ struct EventSourceState {
 
 extern EventSourceState anonymous_namespace_QSource_TESQuestStartStopEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESQuestStartStopEvent_local_static_guard;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_62();
+extern void atexit_anonymous_namespace_QSource_eventSource_TESQuestStartStopEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESQuestStartStopEvent()
@@ -8916,7 +8916,7 @@ EventSourceState* QSource_TESQuestStartStopEvent()
     if ((anonymous_namespace_QSource_TESQuestStartStopEvent_local_static_guard & initialized) == 0) {
         anonymous_namespace_QSource_TESQuestStartStopEvent_local_static_guard |= initialized;
         anonymous_namespace_QSource_TESQuestStartStopEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_62);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESQuestStartStopEvent);
     }
     return &anonymous_namespace_QSource_TESQuestStartStopEvent_eventSource;
 }
@@ -8976,7 +8976,7 @@ struct EventSourceState {
 
 extern EventSourceState anonymous_namespace_QSource_TESResetEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESResetEvent_local_static_guard;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_63();
+extern void atexit_anonymous_namespace_QSource_eventSource_TESResetEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESResetEvent()
@@ -8985,7 +8985,7 @@ EventSourceState* QSource_TESResetEvent()
     if ((anonymous_namespace_QSource_TESResetEvent_local_static_guard & initialized) == 0) {
         anonymous_namespace_QSource_TESResetEvent_local_static_guard |= initialized;
         anonymous_namespace_QSource_TESResetEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_63);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESResetEvent);
     }
     return &anonymous_namespace_QSource_TESResetEvent_eventSource;
 }
@@ -9044,17 +9044,17 @@ struct EventSourceState {
 #endif
 
 extern EventSourceState anonymous_namespace_QSource_TESResolveNPCTemplatesEvent_eventSource;
-extern uint32_t anonymous_namespace_QSource_local_static_guard_8;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_64();
+extern uint32_t anonymous_namespace_QSource_local_static_guard_TESResolveNPCTemplatesEvent;
+extern void atexit_anonymous_namespace_QSource_eventSource_TESResolveNPCTemplatesEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESResolveNPCTemplatesEvent()
 {
     const uint32_t initialized = 1;
-    if ((anonymous_namespace_QSource_local_static_guard_8 & initialized) == 0) {
-        anonymous_namespace_QSource_local_static_guard_8 |= initialized;
+    if ((anonymous_namespace_QSource_local_static_guard_TESResolveNPCTemplatesEvent & initialized) == 0) {
+        anonymous_namespace_QSource_local_static_guard_TESResolveNPCTemplatesEvent |= initialized;
         anonymous_namespace_QSource_TESResolveNPCTemplatesEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_64);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESResolveNPCTemplatesEvent);
     }
     return &anonymous_namespace_QSource_TESResolveNPCTemplatesEvent_eventSource;
 }
@@ -9114,7 +9114,7 @@ struct EventSourceState {
 
 extern EventSourceState anonymous_namespace_QSource_TESSceneActionEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESSceneActionEvent_local_static_guard;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_65();
+extern void atexit_anonymous_namespace_QSource_eventSource_TESSceneActionEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESSceneActionEvent()
@@ -9123,7 +9123,7 @@ EventSourceState* QSource_TESSceneActionEvent()
     if ((anonymous_namespace_QSource_TESSceneActionEvent_local_static_guard & initialized) == 0) {
         anonymous_namespace_QSource_TESSceneActionEvent_local_static_guard |= initialized;
         anonymous_namespace_QSource_TESSceneActionEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_65);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESSceneActionEvent);
     }
     return &anonymous_namespace_QSource_TESSceneActionEvent_eventSource;
 }
@@ -9183,7 +9183,7 @@ struct EventSourceState {
 
 extern EventSourceState anonymous_namespace_QSource_TESSceneEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESSceneEvent_local_static_guard;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_66();
+extern void atexit_anonymous_namespace_QSource_eventSource_TESSceneEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESSceneEvent()
@@ -9192,7 +9192,7 @@ EventSourceState* QSource_TESSceneEvent()
     if ((anonymous_namespace_QSource_TESSceneEvent_local_static_guard & initialized) == 0) {
         anonymous_namespace_QSource_TESSceneEvent_local_static_guard |= initialized;
         anonymous_namespace_QSource_TESSceneEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_66);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESSceneEvent);
     }
     return &anonymous_namespace_QSource_TESSceneEvent_eventSource;
 }
@@ -9252,7 +9252,7 @@ struct EventSourceState {
 
 extern EventSourceState anonymous_namespace_QSource_TESScenePhaseEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESScenePhaseEvent_local_static_guard;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_67();
+extern void atexit_anonymous_namespace_QSource_eventSource_TESScenePhaseEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESScenePhaseEvent()
@@ -9261,7 +9261,7 @@ EventSourceState* QSource_TESScenePhaseEvent()
     if ((anonymous_namespace_QSource_TESScenePhaseEvent_local_static_guard & initialized) == 0) {
         anonymous_namespace_QSource_TESScenePhaseEvent_local_static_guard |= initialized;
         anonymous_namespace_QSource_TESScenePhaseEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_67);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESScenePhaseEvent);
     }
     return &anonymous_namespace_QSource_TESScenePhaseEvent_eventSource;
 }
@@ -9321,7 +9321,7 @@ struct EventSourceState {
 
 extern EventSourceState anonymous_namespace_QSource_TESSellEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESSellEvent_local_static_guard;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_68();
+extern void atexit_anonymous_namespace_QSource_eventSource_TESSellEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESSellEvent()
@@ -9330,7 +9330,7 @@ EventSourceState* QSource_TESSellEvent()
     if ((anonymous_namespace_QSource_TESSellEvent_local_static_guard & initialized) == 0) {
         anonymous_namespace_QSource_TESSellEvent_local_static_guard |= initialized;
         anonymous_namespace_QSource_TESSellEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_68);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESSellEvent);
     }
     return &anonymous_namespace_QSource_TESSellEvent_eventSource;
 }
@@ -9390,7 +9390,7 @@ struct EventSourceState {
 
 extern EventSourceState anonymous_namespace_QSource_TESSleepStartEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESSleepStartEvent_local_static_guard;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_69();
+extern void atexit_anonymous_namespace_QSource_eventSource_TESSleepStartEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESSleepStartEvent()
@@ -9399,7 +9399,7 @@ EventSourceState* QSource_TESSleepStartEvent()
     if ((anonymous_namespace_QSource_TESSleepStartEvent_local_static_guard & initialized) == 0) {
         anonymous_namespace_QSource_TESSleepStartEvent_local_static_guard |= initialized;
         anonymous_namespace_QSource_TESSleepStartEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_69);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESSleepStartEvent);
     }
     return &anonymous_namespace_QSource_TESSleepStartEvent_eventSource;
 }
@@ -9459,7 +9459,7 @@ struct EventSourceState {
 
 extern EventSourceState anonymous_namespace_QSource_TESSleepStopEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESSleepStopEvent_local_static_guard;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_70();
+extern void atexit_anonymous_namespace_QSource_eventSource_TESSleepStopEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESSleepStopEvent()
@@ -9468,7 +9468,7 @@ EventSourceState* QSource_TESSleepStopEvent()
     if ((anonymous_namespace_QSource_TESSleepStopEvent_local_static_guard & initialized) == 0) {
         anonymous_namespace_QSource_TESSleepStopEvent_local_static_guard |= initialized;
         anonymous_namespace_QSource_TESSleepStopEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_70);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESSleepStopEvent);
     }
     return &anonymous_namespace_QSource_TESSleepStopEvent_eventSource;
 }
@@ -9528,7 +9528,7 @@ struct EventSourceState {
 
 extern EventSourceState anonymous_namespace_QSource_TESSpellCastEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESSpellCastEvent_local_static_guard;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_71();
+extern void atexit_anonymous_namespace_QSource_eventSource_TESSpellCastEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESSpellCastEvent()
@@ -9537,7 +9537,7 @@ EventSourceState* QSource_TESSpellCastEvent()
     if ((anonymous_namespace_QSource_TESSpellCastEvent_local_static_guard & initialized) == 0) {
         anonymous_namespace_QSource_TESSpellCastEvent_local_static_guard |= initialized;
         anonymous_namespace_QSource_TESSpellCastEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_71);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESSpellCastEvent);
     }
     return &anonymous_namespace_QSource_TESSpellCastEvent_eventSource;
 }
@@ -9596,17 +9596,17 @@ struct EventSourceState {
 #endif
 
 extern EventSourceState anonymous_namespace_QSource_TESSwitchRaceCompleteEvent_eventSource;
-extern uint32_t anonymous_namespace_QSource_local_static_guard_10;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_72();
+extern uint32_t anonymous_namespace_QSource_local_static_guard_TESSwitchRaceCompleteEvent;
+extern void atexit_anonymous_namespace_QSource_eventSource_TESSwitchRaceCompleteEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESSwitchRaceCompleteEvent()
 {
     const uint32_t initialized = 1;
-    if ((anonymous_namespace_QSource_local_static_guard_10 & initialized) == 0) {
-        anonymous_namespace_QSource_local_static_guard_10 |= initialized;
+    if ((anonymous_namespace_QSource_local_static_guard_TESSwitchRaceCompleteEvent & initialized) == 0) {
+        anonymous_namespace_QSource_local_static_guard_TESSwitchRaceCompleteEvent |= initialized;
         anonymous_namespace_QSource_TESSwitchRaceCompleteEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_72);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESSwitchRaceCompleteEvent);
     }
     return &anonymous_namespace_QSource_TESSwitchRaceCompleteEvent_eventSource;
 }
@@ -9666,7 +9666,7 @@ struct EventSourceState {
 
 extern EventSourceState anonymous_namespace_QSource_TESTopicInfoEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESTopicInfoEvent_local_static_guard;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_73();
+extern void atexit_anonymous_namespace_QSource_eventSource_TESTopicInfoEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESTopicInfoEvent()
@@ -9675,7 +9675,7 @@ EventSourceState* QSource_TESTopicInfoEvent()
     if ((anonymous_namespace_QSource_TESTopicInfoEvent_local_static_guard & initialized) == 0) {
         anonymous_namespace_QSource_TESTopicInfoEvent_local_static_guard |= initialized;
         anonymous_namespace_QSource_TESTopicInfoEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_73);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESTopicInfoEvent);
     }
     return &anonymous_namespace_QSource_TESTopicInfoEvent_eventSource;
 }
@@ -9735,7 +9735,7 @@ struct EventSourceState {
 
 extern EventSourceState anonymous_namespace_QSource_TESTrackedStatsEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESTrackedStatsEvent_local_static_guard;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_74();
+extern void atexit_anonymous_namespace_QSource_eventSource_TESTrackedStatsEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESTrackedStatsEvent()
@@ -9744,7 +9744,7 @@ EventSourceState* QSource_TESTrackedStatsEvent()
     if ((anonymous_namespace_QSource_TESTrackedStatsEvent_local_static_guard & initialized) == 0) {
         anonymous_namespace_QSource_TESTrackedStatsEvent_local_static_guard |= initialized;
         anonymous_namespace_QSource_TESTrackedStatsEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_74);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESTrackedStatsEvent);
     }
     return &anonymous_namespace_QSource_TESTrackedStatsEvent_eventSource;
 }
@@ -9804,7 +9804,7 @@ struct EventSourceState {
 
 extern EventSourceState anonymous_namespace_QSource_TESTrapHitEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESTrapHitEvent_local_static_guard;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_75();
+extern void atexit_anonymous_namespace_QSource_eventSource_TESTrapHitEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESTrapHitEvent()
@@ -9813,7 +9813,7 @@ EventSourceState* QSource_TESTrapHitEvent()
     if ((anonymous_namespace_QSource_TESTrapHitEvent_local_static_guard & initialized) == 0) {
         anonymous_namespace_QSource_TESTrapHitEvent_local_static_guard |= initialized;
         anonymous_namespace_QSource_TESTrapHitEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_75);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESTrapHitEvent);
     }
     return &anonymous_namespace_QSource_TESTrapHitEvent_eventSource;
 }
@@ -9873,7 +9873,7 @@ struct EventSourceState {
 
 extern EventSourceState anonymous_namespace_QSource_TESTriggerEnterEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESTriggerEnterEvent_local_static_guard;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_76();
+extern void atexit_anonymous_namespace_QSource_eventSource_TESTriggerEnterEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESTriggerEnterEvent()
@@ -9882,7 +9882,7 @@ EventSourceState* QSource_TESTriggerEnterEvent()
     if ((anonymous_namespace_QSource_TESTriggerEnterEvent_local_static_guard & initialized) == 0) {
         anonymous_namespace_QSource_TESTriggerEnterEvent_local_static_guard |= initialized;
         anonymous_namespace_QSource_TESTriggerEnterEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_76);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESTriggerEnterEvent);
     }
     return &anonymous_namespace_QSource_TESTriggerEnterEvent_eventSource;
 }
@@ -9942,7 +9942,7 @@ struct EventSourceState {
 
 extern EventSourceState anonymous_namespace_QSource_TESTriggerEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESTriggerEvent_local_static_guard;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_77();
+extern void atexit_anonymous_namespace_QSource_eventSource_TESTriggerEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESTriggerEvent()
@@ -9951,7 +9951,7 @@ EventSourceState* QSource_TESTriggerEvent()
     if ((anonymous_namespace_QSource_TESTriggerEvent_local_static_guard & initialized) == 0) {
         anonymous_namespace_QSource_TESTriggerEvent_local_static_guard |= initialized;
         anonymous_namespace_QSource_TESTriggerEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_77);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESTriggerEvent);
     }
     return &anonymous_namespace_QSource_TESTriggerEvent_eventSource;
 }
@@ -10011,7 +10011,7 @@ struct EventSourceState {
 
 extern EventSourceState anonymous_namespace_QSource_TESTriggerLeaveEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESTriggerLeaveEvent_local_static_guard;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_78();
+extern void atexit_anonymous_namespace_QSource_eventSource_TESTriggerLeaveEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESTriggerLeaveEvent()
@@ -10020,7 +10020,7 @@ EventSourceState* QSource_TESTriggerLeaveEvent()
     if ((anonymous_namespace_QSource_TESTriggerLeaveEvent_local_static_guard & initialized) == 0) {
         anonymous_namespace_QSource_TESTriggerLeaveEvent_local_static_guard |= initialized;
         anonymous_namespace_QSource_TESTriggerLeaveEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_78);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESTriggerLeaveEvent);
     }
     return &anonymous_namespace_QSource_TESTriggerLeaveEvent_eventSource;
 }
@@ -10080,7 +10080,7 @@ struct EventSourceState {
 
 extern EventSourceState anonymous_namespace_QSource_TESUniqueIDChangeEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESUniqueIDChangeEvent_local_static_guard;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_79();
+extern void atexit_anonymous_namespace_QSource_eventSource_TESUniqueIDChangeEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESUniqueIDChangeEvent()
@@ -10089,7 +10089,7 @@ EventSourceState* QSource_TESUniqueIDChangeEvent()
     if ((anonymous_namespace_QSource_TESUniqueIDChangeEvent_local_static_guard & initialized) == 0) {
         anonymous_namespace_QSource_TESUniqueIDChangeEvent_local_static_guard |= initialized;
         anonymous_namespace_QSource_TESUniqueIDChangeEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_79);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESUniqueIDChangeEvent);
     }
     return &anonymous_namespace_QSource_TESUniqueIDChangeEvent_eventSource;
 }
@@ -10149,7 +10149,7 @@ struct EventSourceState {
 
 extern EventSourceState anonymous_namespace_QSource_TESWaitStartEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESWaitStartEvent_local_static_guard;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_80();
+extern void atexit_anonymous_namespace_QSource_eventSource_TESWaitStartEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESWaitStartEvent()
@@ -10158,7 +10158,7 @@ EventSourceState* QSource_TESWaitStartEvent()
     if ((anonymous_namespace_QSource_TESWaitStartEvent_local_static_guard & initialized) == 0) {
         anonymous_namespace_QSource_TESWaitStartEvent_local_static_guard |= initialized;
         anonymous_namespace_QSource_TESWaitStartEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_80);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESWaitStartEvent);
     }
     return &anonymous_namespace_QSource_TESWaitStartEvent_eventSource;
 }
@@ -10218,7 +10218,7 @@ struct EventSourceState {
 
 extern EventSourceState anonymous_namespace_QSource_TESWaitStopEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESWaitStopEvent_local_static_guard;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_81();
+extern void atexit_anonymous_namespace_QSource_eventSource_TESWaitStopEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESWaitStopEvent()
@@ -10227,7 +10227,7 @@ EventSourceState* QSource_TESWaitStopEvent()
     if ((anonymous_namespace_QSource_TESWaitStopEvent_local_static_guard & initialized) == 0) {
         anonymous_namespace_QSource_TESWaitStopEvent_local_static_guard |= initialized;
         anonymous_namespace_QSource_TESWaitStopEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_81);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESWaitStopEvent);
     }
     return &anonymous_namespace_QSource_TESWaitStopEvent_eventSource;
 }
@@ -10287,7 +10287,7 @@ struct EventSourceState {
 
 extern EventSourceState anonymous_namespace_QSource_TerminalMenuItemRunEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TerminalMenuItemRunEvent_local_static_guard;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_82();
+extern void atexit_anonymous_namespace_QSource_eventSource_TerminalMenuItemRunEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TerminalMenuItemRunEvent()
@@ -10296,7 +10296,7 @@ EventSourceState* QSource_TerminalMenuItemRunEvent()
     if ((anonymous_namespace_QSource_TerminalMenuItemRunEvent_local_static_guard & initialized) == 0) {
         anonymous_namespace_QSource_TerminalMenuItemRunEvent_local_static_guard |= initialized;
         anonymous_namespace_QSource_TerminalMenuItemRunEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_82);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TerminalMenuItemRunEvent);
     }
     return &anonymous_namespace_QSource_TerminalMenuItemRunEvent_eventSource;
 }
@@ -10356,7 +10356,7 @@ struct EventSourceState {
 
 extern EventSourceState anonymous_namespace_QSource_WorkshopNPCTransferEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_WorkshopNPCTransferEvent_local_static_guard;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_83();
+extern void atexit_anonymous_namespace_QSource_eventSource_WorkshopNPCTransferEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_WorkshopNPCTransferEvent()
@@ -10365,7 +10365,7 @@ EventSourceState* QSource_WorkshopNPCTransferEvent()
     if ((anonymous_namespace_QSource_WorkshopNPCTransferEvent_local_static_guard & initialized) == 0) {
         anonymous_namespace_QSource_WorkshopNPCTransferEvent_local_static_guard |= initialized;
         anonymous_namespace_QSource_WorkshopNPCTransferEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_83);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_WorkshopNPCTransferEvent);
     }
     return &anonymous_namespace_QSource_WorkshopNPCTransferEvent_eventSource;
 }
@@ -10425,7 +10425,7 @@ struct EventSourceState {
 
 extern EventSourceState anonymous_namespace_QSource_TESHitEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESHitEvent_local_static_guard;
-extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_84();
+extern void atexit_anonymous_namespace_QSource_eventSource_TESHitEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
 EventSourceState* QSource_TESHitEvent()
@@ -10434,7 +10434,7 @@ EventSourceState* QSource_TESHitEvent()
     if ((anonymous_namespace_QSource_TESHitEvent_local_static_guard & initialized) == 0) {
         anonymous_namespace_QSource_TESHitEvent_local_static_guard |= initialized;
         anonymous_namespace_QSource_TESHitEvent_eventSource.Initialize();
-        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_84);
+        atexit_atonexit(&atexit_anonymous_namespace_QSource_eventSource_TESHitEvent);
     }
     return &anonymous_namespace_QSource_TESHitEvent_eventSource;
 }
@@ -10609,158 +10609,158 @@ Obj* BSTArray_BSTEventSink_BGSLocationLoadedEvent_BSTArrayHeapAllocator_ctor(Obj
 }   // namespace ns_BSTArray_BSTEventSink_BGSLocationLoadedEvent_BSTArrayHeapAllocator_ctor
 
 // @f4 0x1404448a0
-namespace ns_BSTArray_ctor_TESObjectREFR_Events {
+namespace ns_BSTArray_ctor_BGSOnPlayerCompanionDismiss {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_ctor_TESObjectREFR_Events(Obj* self)
+Obj* BSTArray_ctor_BGSOnPlayerCompanionDismiss(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_TESObjectREFR_Events
+}   // namespace ns_BSTArray_ctor_BGSOnPlayerCompanionDismiss
 
 // @f4 0x1404448c0
-namespace ns_BSTArray_ctor_TESObjectREFR_Events_2 {
+namespace ns_BSTArray_ctor_BGSOnPlayerCreateRobotEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_ctor_TESObjectREFR_Events_2(Obj* self)
+Obj* BSTArray_ctor_BGSOnPlayerCreateRobotEvent(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_TESObjectREFR_Events_2
+}   // namespace ns_BSTArray_ctor_BGSOnPlayerCreateRobotEvent
 
 // @f4 0x1404448e0
-namespace ns_BSTArray_ctor_TESObjectREFR_Events_3 {
+namespace ns_BSTArray_ctor_BGSOnPlayerEnterVertibirdEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_ctor_TESObjectREFR_Events_3(Obj* self)
+Obj* BSTArray_ctor_BGSOnPlayerEnterVertibirdEvent(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_TESObjectREFR_Events_3
+}   // namespace ns_BSTArray_ctor_BGSOnPlayerEnterVertibirdEvent
 
 // @f4 0x140444900
-namespace ns_BSTArray_ctor_TESObjectREFR_Events_4 {
+namespace ns_BSTArray_ctor_BGSOnPlayerFallLongDistances {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_ctor_TESObjectREFR_Events_4(Obj* self)
+Obj* BSTArray_ctor_BGSOnPlayerFallLongDistances(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_TESObjectREFR_Events_4
+}   // namespace ns_BSTArray_ctor_BGSOnPlayerFallLongDistances
 
 // @f4 0x140444920
-namespace ns_BSTArray_ctor_TESObjectREFR_Events_5 {
+namespace ns_BSTArray_ctor_BGSOnPlayerFireWeaponEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_ctor_TESObjectREFR_Events_5(Obj* self)
+Obj* BSTArray_ctor_BGSOnPlayerFireWeaponEvent(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_TESObjectREFR_Events_5
+}   // namespace ns_BSTArray_ctor_BGSOnPlayerFireWeaponEvent
 
 // @f4 0x140444940
-namespace ns_BSTArray_ctor_TESObjectREFR_Events_6 {
+namespace ns_BSTArray_ctor_BGSOnPlayerHealTeammateEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_ctor_TESObjectREFR_Events_6(Obj* self)
+Obj* BSTArray_ctor_BGSOnPlayerHealTeammateEvent(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_TESObjectREFR_Events_6
+}   // namespace ns_BSTArray_ctor_BGSOnPlayerHealTeammateEvent
 
 // @f4 0x140444960
-namespace ns_BSTArray_ctor_TESObjectREFR_Events_7 {
+namespace ns_BSTArray_ctor_BGSOnPlayerModArmorWeaponEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_ctor_TESObjectREFR_Events_7(Obj* self)
+Obj* BSTArray_ctor_BGSOnPlayerModArmorWeaponEvent(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_TESObjectREFR_Events_7
+}   // namespace ns_BSTArray_ctor_BGSOnPlayerModArmorWeaponEvent
 
 // @f4 0x140444980
-namespace ns_BSTArray_ctor_TESObjectREFR_Events_8 {
+namespace ns_BSTArray_ctor_BGSOnPlayerModRobotEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_ctor_TESObjectREFR_Events_8(Obj* self)
+Obj* BSTArray_ctor_BGSOnPlayerModRobotEvent(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_TESObjectREFR_Events_8
+}   // namespace ns_BSTArray_ctor_BGSOnPlayerModRobotEvent
 
 // @f4 0x1404449a0
-namespace ns_BSTArray_ctor_TESObjectREFR_Events_9 {
+namespace ns_BSTArray_ctor_BGSOnPlayerSwimmingEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_ctor_TESObjectREFR_Events_9(Obj* self)
+Obj* BSTArray_ctor_BGSOnPlayerSwimmingEvent(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_TESObjectREFR_Events_9
+}   // namespace ns_BSTArray_ctor_BGSOnPlayerSwimmingEvent
 
 // @f4 0x1404449c0
-namespace ns_BSTArray_ctor_TESObjectREFR_Events_10 {
+namespace ns_BSTArray_ctor_BGSOnPlayerUseWorkBenchEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_ctor_TESObjectREFR_Events_10(Obj* self)
+Obj* BSTArray_ctor_BGSOnPlayerUseWorkBenchEvent(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_TESObjectREFR_Events_10
+}   // namespace ns_BSTArray_ctor_BGSOnPlayerUseWorkBenchEvent
 
 // @f4 0x1404449e0
-namespace ns_BSTArray_ctor_TESObjectREFR_Events_11 {
+namespace ns_BSTArray_ctor_BGSOnSpeechChallengeAvailable {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_ctor_TESObjectREFR_Events_11(Obj* self)
+Obj* BSTArray_ctor_BGSOnSpeechChallengeAvailable(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_TESObjectREFR_Events_11
+}   // namespace ns_BSTArray_ctor_BGSOnSpeechChallengeAvailable
 
 // @f4 0x140444a00
 namespace ns_BSTArray_BSTEventSink_BGSRadiationDamageEvent_BSTArrayHeapAllocator_ctor {
@@ -10819,32 +10819,32 @@ Obj* BSTArray_BSTEventSink_TESActivateEvent_BSTArrayHeapAllocator_ctor(Obj* self
 }   // namespace ns_BSTArray_BSTEventSink_TESActivateEvent_BSTArrayHeapAllocator_ctor
 
 // @f4 0x140444a80
-namespace ns_BSTArray_ctor_TESObjectREFR_Events_12 {
+namespace ns_BSTArray_ctor_TESActiveEffectApplyRemoveEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_ctor_TESObjectREFR_Events_12(Obj* self)
+Obj* BSTArray_ctor_TESActiveEffectApplyRemoveEvent(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_TESObjectREFR_Events_12
+}   // namespace ns_BSTArray_ctor_TESActiveEffectApplyRemoveEvent
 
 // @f4 0x140444aa0
-namespace ns_BSTArray_ctor_TESObjectREFR_Events_13 {
+namespace ns_BSTArray_ctor_TESActorLocationChangeEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_ctor_TESObjectREFR_Events_13(Obj* self)
+Obj* BSTArray_ctor_TESActorLocationChangeEvent(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_TESObjectREFR_Events_13
+}   // namespace ns_BSTArray_ctor_TESActorLocationChangeEvent
 
 // @f4 0x140444ac0
 namespace ns_BSTArray_BSTEventSink_TESBookReadEvent_BSTArrayHeapAllocator_ctor {
@@ -10861,18 +10861,18 @@ Obj* BSTArray_BSTEventSink_TESBookReadEvent_BSTArrayHeapAllocator_ctor(Obj* self
 }   // namespace ns_BSTArray_BSTEventSink_TESBookReadEvent_BSTArrayHeapAllocator_ctor
 
 // @f4 0x140444ae0
-namespace ns_BSTArray_ctor_TESObjectREFR_Events_14 {
+namespace ns_BSTArray_ctor_TESCellAttachDetachEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_ctor_TESObjectREFR_Events_14(Obj* self)
+Obj* BSTArray_ctor_TESCellAttachDetachEvent(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_TESObjectREFR_Events_14
+}   // namespace ns_BSTArray_ctor_TESCellAttachDetachEvent
 
 // @f4 0x140444b00
 namespace ns_BSTArray_BSTEventSink_TESCellFullyLoadedEvent_BSTArrayHeapAllocator_ctor {
@@ -10889,18 +10889,18 @@ Obj* BSTArray_BSTEventSink_TESCellFullyLoadedEvent_BSTArrayHeapAllocator_ctor(Ob
 }   // namespace ns_BSTArray_BSTEventSink_TESCellFullyLoadedEvent_BSTArrayHeapAllocator_ctor
 
 // @f4 0x140444b20
-namespace ns_BSTArray_ctor_TESObjectREFR_Events_15 {
+namespace ns_BSTArray_ctor_TESCellReadyToApplyDecalsEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_ctor_TESObjectREFR_Events_15(Obj* self)
+Obj* BSTArray_ctor_TESCellReadyToApplyDecalsEvent(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_TESObjectREFR_Events_15
+}   // namespace ns_BSTArray_ctor_TESCellReadyToApplyDecalsEvent
 
 // @f4 0x140444b40
 namespace ns_BSTArray_BSTEventSink_TESCombatEvent_BSTArrayHeapAllocator_ctor {
@@ -10917,32 +10917,32 @@ Obj* BSTArray_BSTEventSink_TESCombatEvent_BSTArrayHeapAllocator_ctor(Obj* self)
 }   // namespace ns_BSTArray_BSTEventSink_TESCombatEvent_BSTArrayHeapAllocator_ctor
 
 // @f4 0x140444b60
-namespace ns_BSTArray_ctor_TESObjectREFR_Events_16 {
+namespace ns_BSTArray_ctor_TESCommandModeCompleteCommandEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_ctor_TESObjectREFR_Events_16(Obj* self)
+Obj* BSTArray_ctor_TESCommandModeCompleteCommandEvent(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_TESObjectREFR_Events_16
+}   // namespace ns_BSTArray_ctor_TESCommandModeCompleteCommandEvent
 
 // @f4 0x140444b80
-namespace ns_BSTArray_ctor_TESObjectREFR_Events_17 {
+namespace ns_BSTArray_ctor_TESCommandModeEnterEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_ctor_TESObjectREFR_Events_17(Obj* self)
+Obj* BSTArray_ctor_TESCommandModeEnterEvent(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_TESObjectREFR_Events_17
+}   // namespace ns_BSTArray_ctor_TESCommandModeEnterEvent
 
 // @f4 0x140444ba0
 namespace ns_BSTArray_BSTEventSink_TESCommandModeExitEvent_BSTArrayHeapAllocator_ctor {
@@ -10959,18 +10959,18 @@ Obj* BSTArray_BSTEventSink_TESCommandModeExitEvent_BSTArrayHeapAllocator_ctor(Ob
 }   // namespace ns_BSTArray_BSTEventSink_TESCommandModeExitEvent_BSTArrayHeapAllocator_ctor
 
 // @f4 0x140444bc0
-namespace ns_BSTArray_ctor_TESObjectREFR_Events_18 {
+namespace ns_BSTArray_ctor_TESCommandModeGiveCommandEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_ctor_TESObjectREFR_Events_18(Obj* self)
+Obj* BSTArray_ctor_TESCommandModeGiveCommandEvent(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_TESObjectREFR_Events_18
+}   // namespace ns_BSTArray_ctor_TESCommandModeGiveCommandEvent
 
 // @f4 0x140444be0
 namespace ns_BSTArray_BSTEventSink_TESConsciousnessEvent_BSTArrayHeapAllocator_ctor {
@@ -10987,18 +10987,18 @@ Obj* BSTArray_BSTEventSink_TESConsciousnessEvent_BSTArrayHeapAllocator_ctor(Obj*
 }   // namespace ns_BSTArray_BSTEventSink_TESConsciousnessEvent_BSTArrayHeapAllocator_ctor
 
 // @f4 0x140444c00
-namespace ns_BSTArray_ctor_TESObjectREFR_Events_19 {
+namespace ns_BSTArray_ctor_TESContainerChangedEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_ctor_TESObjectREFR_Events_19(Obj* self)
+Obj* BSTArray_ctor_TESContainerChangedEvent(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_TESObjectREFR_Events_19
+}   // namespace ns_BSTArray_ctor_TESContainerChangedEvent
 
 // @f4 0x140444c20
 namespace ns_BSTArray_BSTEventSink_TESDeathEvent_BSTArrayHeapAllocator_ctor {
@@ -11029,18 +11029,18 @@ Obj* BSTArray_BSTEventSink_TESDeferredKillEvent_BSTArrayHeapAllocator_ctor(Obj* 
 }   // namespace ns_BSTArray_BSTEventSink_TESDeferredKillEvent_BSTArrayHeapAllocator_ctor
 
 // @f4 0x140444c60
-namespace ns_BSTArray_ctor_TESObjectREFR_Events_20 {
+namespace ns_BSTArray_ctor_TESDestructionStageChangedEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_ctor_TESObjectREFR_Events_20(Obj* self)
+Obj* BSTArray_ctor_TESDestructionStageChangedEvent(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_TESObjectREFR_Events_20
+}   // namespace ns_BSTArray_ctor_TESDestructionStageChangedEvent
 
 // @f4 0x140444c80
 namespace ns_BSTArray_BSTEventSink_TESEnterBleedoutEvent_BSTArrayHeapAllocator_ctor {
@@ -11253,18 +11253,18 @@ Obj* BSTArray_BSTEventSink_TESLockChangedEvent_BSTArrayHeapAllocator_ctor(Obj* s
 }   // namespace ns_BSTArray_BSTEventSink_TESLockChangedEvent_BSTArrayHeapAllocator_ctor
 
 // @f4 0x140444e60
-namespace ns_BSTArray_ctor_TESObjectREFR_Events_21 {
+namespace ns_BSTArray_ctor_TESMagicEffectApplyEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_ctor_TESObjectREFR_Events_21(Obj* self)
+Obj* BSTArray_ctor_TESMagicEffectApplyEvent(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_TESObjectREFR_Events_21
+}   // namespace ns_BSTArray_ctor_TESMagicEffectApplyEvent
 
 // @f4 0x140444e80
 namespace ns_BSTArray_BSTEventSink_TESMagicWardHitEvent_BSTArrayHeapAllocator_ctor {
@@ -11295,32 +11295,32 @@ Obj* BSTArray_BSTEventSink_TESObjectLoadedEvent_BSTArrayHeapAllocator_ctor(Obj* 
 }   // namespace ns_BSTArray_BSTEventSink_TESObjectLoadedEvent_BSTArrayHeapAllocator_ctor
 
 // @f4 0x140444ec0
-namespace ns_BSTArray_ctor_TESObjectREFR_Events_22 {
+namespace ns_BSTArray_ctor_TESObjectREFRTranslationEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_ctor_TESObjectREFR_Events_22(Obj* self)
+Obj* BSTArray_ctor_TESObjectREFRTranslationEvent(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_TESObjectREFR_Events_22
+}   // namespace ns_BSTArray_ctor_TESObjectREFRTranslationEvent
 
 // @f4 0x140444ee0
-namespace ns_BSTArray_ctor_TESObjectREFR_Events_23 {
+namespace ns_BSTArray_ctor_TESOnPCDialogueTargetEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_ctor_TESObjectREFR_Events_23(Obj* self)
+Obj* BSTArray_ctor_TESOnPCDialogueTargetEvent(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_TESObjectREFR_Events_23
+}   // namespace ns_BSTArray_ctor_TESOnPCDialogueTargetEvent
 
 // @f4 0x140444f00
 namespace ns_BSTArray_BSTEventSink_TESOpenCloseEvent_BSTArrayHeapAllocator_ctor {
@@ -11379,18 +11379,18 @@ Obj* BSTArray_BSTEventSink_TESPickNewIdleEvent_BSTArrayHeapAllocator_ctor(Obj* s
 }   // namespace ns_BSTArray_BSTEventSink_TESPickNewIdleEvent_BSTArrayHeapAllocator_ctor
 
 // @f4 0x140444f80
-namespace ns_BSTArray_ctor_TESObjectREFR_Events_24 {
+namespace ns_BSTArray_ctor_TESPickpocketFailedEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_ctor_TESObjectREFR_Events_24(Obj* self)
+Obj* BSTArray_ctor_TESPickpocketFailedEvent(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_TESObjectREFR_Events_24
+}   // namespace ns_BSTArray_ctor_TESPickpocketFailedEvent
 
 // @f4 0x140444fa0
 namespace ns_BSTArray_BSTEventSink_TESQuestInitEvent_BSTArrayHeapAllocator_ctor {
@@ -11421,18 +11421,18 @@ Obj* BSTArray_BSTEventSink_TESQuestStageEvent_BSTArrayHeapAllocator_ctor(Obj* se
 }   // namespace ns_BSTArray_BSTEventSink_TESQuestStageEvent_BSTArrayHeapAllocator_ctor
 
 // @f4 0x140444fe0
-namespace ns_BSTArray_ctor_TESObjectREFR_Events_25 {
+namespace ns_BSTArray_ctor_TESQuestStageItemDoneEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_ctor_TESObjectREFR_Events_25(Obj* self)
+Obj* BSTArray_ctor_TESQuestStageItemDoneEvent(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_TESObjectREFR_Events_25
+}   // namespace ns_BSTArray_ctor_TESQuestStageItemDoneEvent
 
 // @f4 0x140445000
 namespace ns_BSTArray_BSTEventSink_TESQuestStartStopEvent_BSTArrayHeapAllocator_ctor {
@@ -11463,18 +11463,18 @@ Obj* BSTArray_BSTEventSink_TESResetEvent_BSTArrayHeapAllocator_ctor(Obj* self)
 }   // namespace ns_BSTArray_BSTEventSink_TESResetEvent_BSTArrayHeapAllocator_ctor
 
 // @f4 0x140445040
-namespace ns_BSTArray_ctor_TESObjectREFR_Events_26 {
+namespace ns_BSTArray_ctor_TESResolveNPCTemplatesEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_ctor_TESObjectREFR_Events_26(Obj* self)
+Obj* BSTArray_ctor_TESResolveNPCTemplatesEvent(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_TESObjectREFR_Events_26
+}   // namespace ns_BSTArray_ctor_TESResolveNPCTemplatesEvent
 
 // @f4 0x140445060
 namespace ns_BSTArray_BSTEventSink_TESSceneActionEvent_BSTArrayHeapAllocator_ctor {
@@ -11575,18 +11575,18 @@ Obj* BSTArray_BSTEventSink_TESSpellCastEvent_BSTArrayHeapAllocator_ctor(Obj* sel
 }   // namespace ns_BSTArray_BSTEventSink_TESSpellCastEvent_BSTArrayHeapAllocator_ctor
 
 // @f4 0x140445140
-namespace ns_BSTArray_ctor_TESObjectREFR_Events_27 {
+namespace ns_BSTArray_ctor_TESSwitchRaceCompleteEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_ctor_TESObjectREFR_Events_27(Obj* self)
+Obj* BSTArray_ctor_TESSwitchRaceCompleteEvent(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_TESObjectREFR_Events_27
+}   // namespace ns_BSTArray_ctor_TESSwitchRaceCompleteEvent
 
 // @f4 0x140445160
 namespace ns_BSTArray_BSTEventSink_TESTopicInfoEvent_BSTArrayHeapAllocator_ctor {
@@ -11715,32 +11715,32 @@ Obj* BSTArray_BSTEventSink_TESWaitStopEvent_BSTArrayHeapAllocator_ctor(Obj* self
 }   // namespace ns_BSTArray_BSTEventSink_TESWaitStopEvent_BSTArrayHeapAllocator_ctor
 
 // @f4 0x140445280
-namespace ns_BSTArray_ctor_TESObjectREFR_Events_28 {
+namespace ns_BSTArray_ctor_TerminalMenuItemRunEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_ctor_TESObjectREFR_Events_28(Obj* self)
+Obj* BSTArray_ctor_TerminalMenuItemRunEvent(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_TESObjectREFR_Events_28
+}   // namespace ns_BSTArray_ctor_TerminalMenuItemRunEvent
 
 // @f4 0x1404452a0
-namespace ns_BSTArray_ctor_TESObjectREFR_Events_29 {
+namespace ns_BSTArray_ctor_WorkshopNPCTransferEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_ctor_TESObjectREFR_Events_29(Obj* self)
+Obj* BSTArray_ctor_WorkshopNPCTransferEvent(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_TESObjectREFR_Events_29
+}   // namespace ns_BSTArray_ctor_WorkshopNPCTransferEvent
 
 // @f4 0x1404452c0
 namespace ns_BSTArray_BSTEventSink_TESHitEvent_BSTArrayHeapAllocator_ctor {
@@ -12016,9 +12016,9 @@ struct EventSinkArray {
 };
 
 // BSTEventSource<Event> (0x58 bytes); one copy of the template per event type.  src: modding community (layout)
-class BSTEventSource_140445f20 {
+class LocalBSTEventSource {
 public:
-    BSTEventSource_140445f20();
+    LocalBSTEventSource();
     EventSourceSpinLock lock;
     EventSinkArray sinks;
     EventSinkArray pendingRegisters;
@@ -12027,7 +12027,7 @@ public:
 };
 
 // src: modding community (BSTEventSource<Event> default constructor; the event type is not recoverable here)
-BSTEventSource_140445f20::BSTEventSource_140445f20() : notifying(false)
+LocalBSTEventSource::LocalBSTEventSource() : notifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_BGSOnPlayerEnterVertibirdEvent_ctor
@@ -13285,9 +13285,9 @@ struct EventSinkArray {
 };
 
 // BSTEventSource<Event> (0x58 bytes); one copy of the template per event type.  src: modding community (layout)
-class BSTEventSource_1404468c0 {
+class LocalBSTEventSource {
 public:
-    BSTEventSource_1404468c0();
+    LocalBSTEventSource();
     EventSourceSpinLock lock;
     EventSinkArray sinks;
     EventSinkArray pendingRegisters;
@@ -13296,7 +13296,7 @@ public:
 };
 
 // src: modding community (BSTEventSource<Event> default constructor; the event type is not recoverable here)
-BSTEventSource_1404468c0::BSTEventSource_1404468c0() : notifying(false)
+LocalBSTEventSource::LocalBSTEventSource() : notifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_TESCommandModeExitEvent_ctor
@@ -13693,9 +13693,9 @@ struct EventSinkArray {
 };
 
 // BSTEventSource<Event> (0x58 bytes); one copy of the template per event type.  src: modding community (layout)
-class BSTEventSource_140446cb0 {
+class LocalBSTEventSource {
 public:
-    BSTEventSource_140446cb0();
+    LocalBSTEventSource();
     EventSourceSpinLock lock;
     EventSinkArray sinks;
     EventSinkArray pendingRegisters;
@@ -13704,7 +13704,7 @@ public:
 };
 
 // src: modding community (BSTEventSource<Event> default constructor; the event type is not recoverable here)
-BSTEventSource_140446cb0::BSTEventSource_140446cb0() : notifying(false)
+LocalBSTEventSource::LocalBSTEventSource() : notifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_TESEquipEvent_ctor

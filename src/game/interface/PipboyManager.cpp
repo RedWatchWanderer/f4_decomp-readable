@@ -1,4 +1,5 @@
 // Functions of game/interface/PipboyManager in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include <string.h>
@@ -10,24 +11,26 @@
 #include "BSFixedString.h"
 #include <cstdint>
 #include <stdint.h>
+#include "NiPoint3.h"
+#include "Setting.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
 
 // @f4 0x140c1ecc0
-namespace ns_lambda_3917b636_operator_call_PipboyManager {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_PipboyManager_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_PipboyManager(unsigned int* apValue, void** appObject)
+bool PipboyManager_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_PipboyManager
+}   // namespace ns_PipboyManager_lambda_3917b636_operator_call
 
 // @f4 0x140c1ed10
-namespace ns_lambda_4b841932_operator_call_PipboyManager {
+namespace ns_PipboyManager_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -35,23 +38,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_PipboyManager(void* context, ManagedObject* const& object)
+bool PipboyManager_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_PipboyManager
+}   // namespace ns_PipboyManager_lambda_4b841932_operator_call
 
 // @f4 0x140c1ed60
 namespace ns_PipboyManager_ctor {
@@ -69,11 +72,11 @@ public:
 };
 
 class PipboyManager;
-extern PipboyManager *BSTSingletonSDMBase_pinstanceS_76;
+extern PipboyManager *BSTSingletonSDMBase_pinstanceS_PipboyManager;
 struct BSTSingletonSDMOpStaticBuffer;
 template <class T, class Buffer> class BSTSingletonSDM {
 public:
-  BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_76 = static_cast<T *>(this); }
+  BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_PipboyManager = static_cast<T *>(this); }
   char pad;
 };
 
@@ -127,12 +130,12 @@ public:
   unsigned int uiHandle;
 };
 
-extern void InventoryInterface_Handle_ctor_u_int(void *self, const void *arOther) throw();
+extern void InventoryInterface_Handle_ctor_uint(void *self, const void *arOther) throw();
 extern const unsigned int InventoryInterface_Handle_INVALID_HANDLE;
 namespace InventoryInterface {
 class Handle {
 public:
-  __forceinline Handle() throw() { InventoryInterface_Handle_ctor_u_int(this, &InventoryInterface_Handle_INVALID_HANDLE); }
+  __forceinline Handle() throw() { InventoryInterface_Handle_ctor_uint(this, &InventoryInterface_Handle_INVALID_HANDLE); }
   unsigned int id;
 };
 }
@@ -141,9 +144,9 @@ template <class T> class BSTValueRequestEvent {};
 class IsPipboyActiveEvent;
 template <class T> class BSTEventSource;
 extern void BSTEventSource_BSTValueRequestEvent_IsPipboyActiveEvent_RegisterSink(BSTEventSource<BSTValueRequestEvent<IsPipboyActiveEvent> > *self, BSTEventSink<BSTValueRequestEvent<IsPipboyActiveEvent> > *pSink) throw();
-extern char *BSTSingletonSDMBase_pinstanceS_8;
-extern char *BSTSingletonSDMBase_pinstanceS_227;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_125[];
+extern char *BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern char *BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_IsPipboyActiveEvent;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_IsPipboyActiveEvent[];
 extern char *BSTGlobalEvent_EventSource_BSTValueRequestEvent_IsPipboyActiveEvent_ctor(void *apBuffer, void *apData) throw();
 
 template <class T> class BSTOptional {
@@ -167,9 +170,9 @@ public:
 };
 template <>
 __forceinline BSTValueEventSource<IsPipboyActiveEvent>::BSTValueEventSource() throw() {
-  if (!BSTSingletonSDMBase_pinstanceS_227)
-    BSTSingletonSDMBase_pinstanceS_227 = BSTGlobalEvent_EventSource_BSTValueRequestEvent_IsPipboyActiveEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_125, BSTSingletonSDMBase_pinstanceS_8 + 16);
-  BSTEventSource_BSTValueRequestEvent_IsPipboyActiveEvent_RegisterSink(reinterpret_cast<BSTEventSource<BSTValueRequestEvent<IsPipboyActiveEvent> > *>(BSTSingletonSDMBase_pinstanceS_227 + 16), this);
+  if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_IsPipboyActiveEvent)
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_IsPipboyActiveEvent = BSTGlobalEvent_EventSource_BSTValueRequestEvent_IsPipboyActiveEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_IsPipboyActiveEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 16);
+  BSTEventSource_BSTValueRequestEvent_IsPipboyActiveEvent_RegisterSink(reinterpret_cast<BSTEventSource<BSTValueRequestEvent<IsPipboyActiveEvent> > *>(BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_IsPipboyActiveEvent + 16), this);
   BroadcastEvent();
 }
 
@@ -260,7 +263,7 @@ private:
 };
 
 class PipboyManager; // src: RTTI
-extern PipboyManager* BSTSingletonSDMBase_pinstanceS_76;
+extern PipboyManager* BSTSingletonSDMBase_pinstanceS_PipboyManager;
 
 template <class T>
 struct BSTSingletonSDMOpStaticBuffer { // src: RTTI
@@ -272,7 +275,7 @@ struct BSTSDMTraits : public Policy {}; // src: RTTI
 
 template <class Traits>
 struct BSTSingletonSDMBase : public Traits { // src: RTTI
-    ~BSTSingletonSDMBase() { BSTSingletonSDMBase_pinstanceS_76 = nullptr; }
+    ~BSTSingletonSDMBase() { BSTSingletonSDMBase_pinstanceS_PipboyManager = nullptr; }
 };
 
 template <class T, template <class> class Policy>
@@ -480,13 +483,13 @@ PipboyManager::~PipboyManager() throw() {
 namespace ns_PipboyManager_PlayPipboyOpenAnim {
 void BSFixedString_ctor_char(char*, const char*);
 void atexit_atonexit(char*);
-void BSFixedString_operator_assign_BSFixedString(char*, char*);
+void BSFixedString_operator_assign(char*, char*);
 void PlayerCamera_StartPipboyMode(char*, uint32_t);
 void PipboyManager_StartAnimationGraphListening(char*);
 void TaskQueueInterface_QueueShowPipboy(char*, uint32_t);
 extern char atexit_PipboyManager_PlayPipboyOpenAnim_strpipboyOpened[];
 extern char strpipboyOpened[];
-extern char* BSTSingletonSDMBase_pinstanceS_6;
+extern char* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern char* TaskQueueInterface_pInstance;
 extern uint32_t S3_PipboyManager;
 
@@ -503,10 +506,10 @@ void PipboyManager_PlayPipboyOpenAnim(char* arg0, char* arg1)
     uint8_t value6 = *reinterpret_cast<uint8_t*>((arg0 + 0x1C6));
     if (value6 == 0) {
         *reinterpret_cast<uint8_t*>((arg0 + 0x1C6)) = 1;
-        BSFixedString_operator_assign_BSFixedString((arg0 + 0x190), arg1);
-        char* value8 = BSTSingletonSDMBase_pinstanceS_6;
+        BSFixedString_operator_assign((arg0 + 0x190), arg1);
+        char* value8 = BSTSingletonSDMBase_pinstanceS_PlayerCamera;
         PlayerCamera_StartPipboyMode(value8, 0);
-        BSFixedString_operator_assign_BSFixedString((arg0 + 0x198), strpipboyOpened);
+        BSFixedString_operator_assign((arg0 + 0x198), strpipboyOpened);
         PipboyManager_StartAnimationGraphListening(arg0);
         char* value12 = TaskQueueInterface_pInstance;
         TaskQueueInterface_QueueShowPipboy(value12, 0x7B);
@@ -557,10 +560,10 @@ struct Object2
 
 extern int BSFixedString_QEmptyString_local_static_guard;
 extern int S4_PipboyManager;
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char strholotapeLoaded[];
-extern void* BSTSingletonSDMBase_pinstanceS_6;
-extern void* BSTSingletonSDMBase_pinstanceS_35;
+extern void* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
+extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern void* BSFixedString_QEmptyString_empty;
 extern void* TaskQueueInterface_pInstance;
 void* BSstristr_BGSModelMaterialSwap(void*, const char*);
@@ -572,7 +575,7 @@ void* PipboyManager_StartAnimationGraphListening(void*);
 void TaskQueueInterface_QueueShowPipboy(void*, int);
 void* PlayerCamera_StartPipboyMode(void*, int);
 void* BSFixedString_ctor_char(void*, void*);
-void* BSFixedString_operator_assign_BSFixedString(void*, void*);
+void* BSFixedString_operator_assign(void*, void*);
 void* BSFixedString_QString(Object2*);
 void* InterfaceStrings_QPipboyHolotapeMenu();
 void* InterfaceStrings_QSitWaitMenu();
@@ -621,7 +624,7 @@ void PipboyManager_PlayPipboyLoadHolotapeAnim(Object* apArg1, void* apArg2, unsi
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-        result3 = BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, string_2);
+        result3 = BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
         result4 = atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     result5 = (Object2*)BGSNote_GetNoteProgram(apArg2);
@@ -654,15 +657,15 @@ void PipboyManager_PlayPipboyLoadHolotapeAnim(Object* apArg1, void* apArg2, unsi
         }
         value14 = value13;
     }
-    result13 = BSFixedString_operator_assign_BSFixedString(&apArg1->m190, value14);
+    result13 = BSFixedString_operator_assign(&apArg1->m190, value14);
     L_fd: ;
-    result14 = PlayerCamera_StartPipboyMode(BSTSingletonSDMBase_pinstanceS_6, 0);
-    value17 = BSTSingletonSDMBase_pinstanceS_35;
+    result14 = PlayerCamera_StartPipboyMode(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 0);
+    value17 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     result15 = InterfaceStrings_QSitWaitMenu();
     result16 = UIMessageQueue_AddMessage(value17, result15, 0);
     if (apArg3 == 0)
     {
-        result17 = BSFixedString_operator_assign_BSFixedString(&apArg1->m198, strholotapeLoaded);
+        result17 = BSFixedString_operator_assign(&apArg1->m198, strholotapeLoaded);
         result18 = PipboyManager_StartAnimationGraphListening(apArg1);
         TaskQueueInterface_QueueShowPipboy(TaskQueueInterface_pInstance, 0x87);
         return;
@@ -670,7 +673,7 @@ void PipboyManager_PlayPipboyLoadHolotapeAnim(Object* apArg1, void* apArg2, unsi
     if (apArg1->m1c6 == 0)
     {
         result19 = BSFixedString_QEmptyString();
-        result20 = BSFixedString_operator_assign_BSFixedString(&apArg1->m198, result19);
+        result20 = BSFixedString_operator_assign(&apArg1->m198, result19);
         result21 = PipboyManager_OnPipboyOpenAnim(apArg1);
     }
 }
@@ -713,13 +716,13 @@ extern "C" {
 
 extern Object2 BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
-extern char string_2;
+extern char str_empty;
 extern Registry atexit_BSFixedString_QEmptyString_empty_address;
-extern void* BSTSingletonSDMBase_pinstanceS_6;
+extern void* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern GlobalState* pPlayer_2;
 
 bool PowerArmor_QActorInPowerArmor(void* object);
-void BSFixedString_operator_assign_BSFixedString(void* target, void* value);
+void BSFixedString_operator_assign(void* target, void* value);
 void BSFixedString_ctor_char(Object2* string, const char* text);
 void atexit_atonexit(Registry* registry);
 void PlayerCamera_StartPipboyMode(void* object, int flags);
@@ -734,18 +737,18 @@ void PipboyManager_PlayPipboyGenericOpenAnim(Object* object, void* value, void* 
     if (object->initialized == 0)
     {
         object->initialized = !enabled;
-        BSFixedString_operator_assign_BSFixedString(&object->unk190, value);
+        BSFixedString_operator_assign(&object->unk190, value);
 
         uint32_t flags = BSFixedString_QEmptyString_local_static_guard;
         if ((flags & 1) == 0)
         {
             BSFixedString_QEmptyString_local_static_guard = flags | 1;
-            BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &string_2);
+            BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
             atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty_address);
         }
 
-        BSFixedString_operator_assign_BSFixedString(&object->unk198, &BSFixedString_QEmptyString_empty);
-        PlayerCamera_StartPipboyMode(BSTSingletonSDMBase_pinstanceS_6, 0);
+        BSFixedString_operator_assign(&object->unk198, &BSFixedString_QEmptyString_empty);
+        PlayerCamera_StartPipboyMode(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 0);
         PipboyManager_StartAnimationGraphListening(object);
 
         if (!enabled)
@@ -781,8 +784,8 @@ struct Object3
 };
 
 extern int BSFixedString_QEmptyString_local_static_guard;
-extern unsigned char string_2[];
-extern void* BSTSingletonSDMBase_pinstanceS_35;
+extern unsigned char str_empty[];
+extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern void* BSFixedString_QEmptyString_empty;
 void* PipboyManager_OnPipboyOpened(void*);
 void* PipboyManager_InitPipboy(void*);
@@ -798,7 +801,7 @@ void* PipboyManager_OnPipboyOpenAnim(Object* apArg1)
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, string_2);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     if ((void*)apArg1->m198 == (void*)BSFixedString_QEmptyString_empty)
@@ -809,7 +812,7 @@ void* PipboyManager_OnPipboyOpenAnim(Object* apArg1)
     Object3* sub = (Object3*)&apArg1->m190;
     if ((void*)sub->m0 == (void*)result5->m0)
     {
-        return UIMessageQueue_AddMessage(BSTSingletonSDMBase_pinstanceS_35, sub, 1);
+        return UIMessageQueue_AddMessage(BSTSingletonSDMBase_pinstanceS_UIMessageQueue, sub, 1);
     }
     return result5->m0;
 }
@@ -848,7 +851,7 @@ public:
     void StopPipboyMode() throw();
 };
 
-extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_6;
+extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 
 class PipboyManager;
 
@@ -1047,7 +1050,7 @@ private:
 
 // src: PC_PDB_2019 0x140c1f420
 void PipboyManager::OnPipboyOpenAnimFailed() {
-    BSTSingletonSDMBase_pinstanceS_6->StopPipboyMode();
+    BSTSingletonSDMBase_pinstanceS_PlayerCamera->StopPipboyMode();
 
     {
         PlayerCharacter& player = *pPlayer_2;
@@ -1154,11 +1157,11 @@ public:
     bool DoAction(DEFAULT_OBJECT, ActionInput::ACTIONPRIORITY);
 };
 
-extern UI* BSTSingletonSDMBase_pinstanceS_26;
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern PlayerCharacter* pPlayer_2;
-extern BSInputDeviceManager* BSTSingletonSDMBase_pinstanceS_116;
-extern PlayerControls* BSTSingletonSDMBase_pinstanceS_85;
+extern BSInputDeviceManager* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
+extern PlayerControls* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 extern bool PipboyManager_bPipboyZoomedIn;  // Whether the Pip-Boy opening action was started.
 void HolotapeMenu_ShowHolotapeInPipboy(const BSFixedString& program);  // Request the program holotape menu.
 
@@ -1182,7 +1185,7 @@ void PipboyManager::OnPipboyOpened()
 {
     loadingHolotape = false;
     if (pendingMenu == InterfaceStrings::QVoiceHolotape()) {
-        UI* const ui = BSTSingletonSDMBase_pinstanceS_26;
+        UI* const ui = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
         if (!ui->GetMenuOpen(InterfaceStrings::QPipboyMenu())) {
             PlayPipboyCloseAnim(false);
         } else if (pendingAnimationEvent == BSFixedString::QEmptyString()) {
@@ -1193,13 +1196,13 @@ void PipboyManager::OnPipboyOpened()
     } else if (pendingMenu == InterfaceStrings::QTerminalMenu() && pendingTerminal) {
         pendingTerminal->Show(nullptr);
     } else if (pendingMenu != InterfaceStrings::QPipboyMenu()) {
-        BSTSingletonSDMBase_pinstanceS_35->AddMessage(pendingMenu, kShow);
+        BSTSingletonSDMBase_pinstanceS_UIMessageQueue->AddMessage(pendingMenu, kShow);
     } else {
         BSUIMessageData::SendUIStringMessage(pendingMenu, kUpdate, InterfaceStrings::QOnPipboyOpening());
     }
 
-    if (BSTSingletonSDMBase_pinstanceS_116->BSInputDeviceManager_QGamepad() && BSTSingletonSDMBase_pinstanceS_116->BSInputDeviceManager_QGamepad()->IsEnabled() && !PipboyManager_bPipboyZoomedIn) {
-        PipboyManager_bPipboyZoomedIn = BSTSingletonSDMBase_pinstanceS_85->DoAction(kActionPipboyOpen, ActionInput::kActionPriorityTry) && !PipboyManager_bPipboyZoomedIn;
+    if (BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager->BSInputDeviceManager_QGamepad() && BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager->BSInputDeviceManager_QGamepad()->IsEnabled() && !PipboyManager_bPipboyZoomedIn) {
+        PipboyManager_bPipboyZoomedIn = BSTSingletonSDMBase_pinstanceS_PlayerControls->DoAction(kActionPipboyOpen, ActionInput::kActionPriorityTry) && !PipboyManager_bPipboyZoomedIn;
     }
 }
 }   // namespace ns_PipboyManager_OnPipboyOpened
@@ -1242,8 +1245,8 @@ struct Mgr {
     virtual bool Query();
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_116;
-extern void* BSTSingletonSDMBase_pinstanceS_85;
+extern void* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
+extern void* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 extern bool PipboyManager_bPipboyZoomedIn;
 Mgr* BSInputDeviceManager_QGamepad(void* p);
 void PlayerControls_DoAction(void* p, int a, int b);
@@ -1267,8 +1270,8 @@ struct Obj {
 void Obj::PipboyManager_StopExamineMode()
 {
     if (!bPipboyExamineDirtyFlag) {
-        if (!BSInputDeviceManager_QGamepad(BSTSingletonSDMBase_pinstanceS_116) || !BSInputDeviceManager_QGamepad(BSTSingletonSDMBase_pinstanceS_116)->Query()) {
-            PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_85, 0x7d, 2);
+        if (!BSInputDeviceManager_QGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) || !BSInputDeviceManager_QGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)->Query()) {
+            PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, 0x7d, 2);
             PipboyManager_bPipboyZoomedIn = !PipboyManager_bPipboyZoomedIn;
         }
     }
@@ -1281,7 +1284,7 @@ void Obj::PipboyManager_StopExamineMode()
 // @f4 0x140c1f7b0
 namespace ns_PipboyManager_AddMenuToPipboy {
 const BSFixedString& InterfaceStrings_QPipboyMenu();                                // PipboyMenu's MENU_NAME ("PipboyMenu")
-void BSFixedString_operator_assign_BSFixedString(BSFixedString* a_this, const BSFixedString& a_rhs);  // BSFixedString assignment
+void BSFixedString_operator_assign(BSFixedString* a_this, const BSFixedString& a_rhs);  // BSFixedString assignment
 bool PowerArmor_QActorInPowerArmor(void* a_actor);                                  // state test on the actor below
 extern void* pPlayer_2;                                         // the player character
 
@@ -1322,7 +1325,7 @@ public:
 // src: reasoned name; points the target at the Pip-Boy menu and hands it the source matching the player's state
 void PipboyMenuTargetHelper::Setup(PipboyMenuTarget* a_target, const void* a_source, const void* a_altSource)
 {
-    BSFixedString_operator_assign_BSFixedString(&a_target->menuName, InterfaceStrings_QPipboyMenu());
+    BSFixedString_operator_assign(&a_target->menuName, InterfaceStrings_QPipboyMenu());
     const void* source = PowerArmor_QActorInPowerArmor(pPlayer_2) ? a_altSource : a_source;
     a_target->SetSource(source);
 }
@@ -1353,8 +1356,8 @@ struct Object2
 
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" unsigned char MemoryManager_Instance_cbuffer[];
-extern "C" void* BSTSingletonSDMBase_pinstanceS_85;
-extern "C" void* BSTSingletonSDMBase_pinstanceS_254;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_PlayerControls;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_MenuCursor;
 extern "C" void* pPlayer_2;
 extern "C" void InventoryInterface_Handle_operator_assign(void*, void*);
 extern "C" bool PowerArmor_QActorInPowerArmor(void*);
@@ -1373,11 +1376,11 @@ void PipboyManager_LowerPipboy(PipboyManager* apThis, int aeReason)
     if (apThis->eLoweringReason == 0)
     {
         apThis->eLoweringReason = aeReason;
-        MenuCursor_ClearConstraints(BSTSingletonSDMBase_pinstanceS_254);
+        MenuCursor_ClearConstraints(BSTSingletonSDMBase_pinstanceS_MenuCursor);
         bool bResult = true;
         if (apThis->eLoweringReason != 2 && !PowerArmor_QActorInPowerArmor(pPlayer_2))
         {
-            bResult = PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_85, 0x88, 2);
+            bResult = PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, 0x88, 2);
         }
         else
         {
@@ -1419,10 +1422,10 @@ void PipboyManager_LowerPipboy(PipboyManager* apThis, int aeReason)
 
 // @f4 0x140c1f950
 namespace ns_PipboyManager_RaisePipboy {
-extern void* BSTSingletonSDMBase_pinstanceS_116;
+extern void* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
 extern void* pPlayer_2;
-extern void* BSTSingletonSDMBase_pinstanceS_254;
-extern void* BSTSingletonSDMBase_pinstanceS_85;
+extern void* BSTSingletonSDMBase_pinstanceS_MenuCursor;
+extern void* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 // Two sets of four integer settings passed to MenuCursor_SetCursorConstraintsRaw.
 extern int uPipboyConstraintTLX_PowerArmor_uValue_str;
 extern int uPipboyConstraintTLY_PowerArmor_uValue_str;
@@ -1452,7 +1455,7 @@ struct Owner {
 };
 
 // Finishes a pending state: resets the object from Interface3D_Renderer_GetByName, applies one of two
-// setting sets (or the default) to BSTSingletonSDMBase_pinstanceS_254, then either clears the state or
+// setting sets (or the default) to BSTSingletonSDMBase_pinstanceS_MenuCursor, then either clears the state or
 // posts message 0x7b.
 void Owner::PipboyManager_RaisePipboy()
 {
@@ -1462,16 +1465,16 @@ void Owner::PipboyManager_RaisePipboy()
     void* obj = Interface3D_Renderer_GetByName(InterfaceStrings_QPipboyMenu());
     if (obj)
         Interface3D_Renderer_Enable(obj, 0);
-    if (BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_116)) {
+    if (BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)) {
         if (PowerArmor_QActorInPowerArmor(pPlayer_2))
-            MenuCursor_SetCursorConstraintsRaw(BSTSingletonSDMBase_pinstanceS_254, uPipboyConstraintTLX_PowerArmor_uValue_str, uPipboyConstraintTLY_PowerArmor_uValue_str, uPipboyConstraintWidth_PowerArmor_uValue_str, uPipboyConstraintHeight_PowerArmor_uValue_str);
+            MenuCursor_SetCursorConstraintsRaw(BSTSingletonSDMBase_pinstanceS_MenuCursor, uPipboyConstraintTLX_PowerArmor_uValue_str, uPipboyConstraintTLY_PowerArmor_uValue_str, uPipboyConstraintWidth_PowerArmor_uValue_str, uPipboyConstraintHeight_PowerArmor_uValue_str);
         else
-            MenuCursor_SetCursorConstraintsRaw(BSTSingletonSDMBase_pinstanceS_254, uPipboyConstraintTLX_uValue_str, uPipboyConstraintTLY_uValue_str, uPipboyConstraintWidth_uValue_str, uPipboyConstraintHeight_uValue_str);
+            MenuCursor_SetCursorConstraintsRaw(BSTSingletonSDMBase_pinstanceS_MenuCursor, uPipboyConstraintTLX_uValue_str, uPipboyConstraintTLY_uValue_str, uPipboyConstraintWidth_uValue_str, uPipboyConstraintHeight_uValue_str);
     } else {
-        MenuCursor_ClearConstraints(BSTSingletonSDMBase_pinstanceS_254);
+        MenuCursor_ClearConstraints(BSTSingletonSDMBase_pinstanceS_MenuCursor);
     }
     if (state != 2 && !PowerArmor_QActorInPowerArmor(pPlayer_2)) {
-        PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_85, 0x7b, 2);
+        PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, 0x7b, 2);
         return;
     }
     state = 0;
@@ -1482,7 +1485,7 @@ void Owner::PipboyManager_RaisePipboy()
 // @f4 0x140c1fa60
 namespace ns_PipboyManager_PlayPipboyCloseAnim {
 extern "C" {
-extern const char string_748[];       // "pipboyClosed"
+extern const char str_pipboyClosed[];       // "pipboyClosed"
 extern unsigned __int64 strpipboyClosed;   // the interned "pipboyClosed" handle
 extern unsigned S6_PipboyManager;           // its one-time-initialization guard
 extern unsigned __int64 strForceClose;   // "forceClose" handle  // src: PDB 1.10.155
@@ -1491,7 +1494,7 @@ extern unsigned __int64 pPlayer_2;   // the player actor
 extern unsigned __int64 TaskQueueInterface_pInstance;   // task queue instance
 
 void BSFixedString_ctor_char(unsigned __int64 self, unsigned __int64 text);   // BSFixedString::BSFixedString  // src: PDB 1.10.155
-void BSFixedString_operator_assign_BSFixedString(unsigned __int64 dest, unsigned __int64 source); // BSFixedString::operator=  // src: PDB 1.10.155
+void BSFixedString_operator_assign(unsigned __int64 dest, unsigned __int64 source); // BSFixedString::operator=  // src: PDB 1.10.155
 void atexit_atonexit(unsigned __int64 callback);                     // atexit
 void atexit_PipboyManager_PlayPipboyCloseAnim_strpipboyClosed();                                              // dynamic atexit destructor for "pipboyClosed"  // src: PDB 1.10.155
 bool PowerArmor_QActorInPowerArmor(unsigned __int64 player);                       // PowerArmor::QActorInPowerArmor  // src: PDB 1.10.155
@@ -1514,7 +1517,7 @@ void PipboyManager_PlayPipboyCloseAnim(PipboyManager* self, bool abNoAnim)
 	if ((S6_PipboyManager & 1) == 0)
 	{
 		S6_PipboyManager |= 1;
-		BSFixedString_ctor_char((unsigned __int64)&strpipboyClosed, (unsigned __int64)string_748);
+		BSFixedString_ctor_char((unsigned __int64)&strpipboyClosed, (unsigned __int64)str_pipboyClosed);
 		atexit_atonexit((unsigned __int64)&atexit_PipboyManager_PlayPipboyCloseAnim_strpipboyClosed);
 	}
 	if (!self->bPipboyClosing && PipboyManager_QPipboyActive((unsigned __int64)self))
@@ -1522,15 +1525,15 @@ void PipboyManager_PlayPipboyCloseAnim(PipboyManager* self, bool abNoAnim)
 		self->bPipboyClosing = true;
 		if (abNoAnim)
 		{
-			BSFixedString_operator_assign_BSFixedString((unsigned __int64)&self->strCloseAnimEvent, (unsigned __int64)&strForceClose);
+			BSFixedString_operator_assign((unsigned __int64)&self->strCloseAnimEvent, (unsigned __int64)&strForceClose);
 			PipboyManager_OnPipboyCloseAnim((unsigned __int64)self);
 		}
 		else
 		{
 			if (PowerArmor_QActorInPowerArmor(pPlayer_2))
-				BSFixedString_operator_assign_BSFixedString((unsigned __int64)&self->strCloseAnimEvent, (unsigned __int64)&strPowerArmorClose);
+				BSFixedString_operator_assign((unsigned __int64)&self->strCloseAnimEvent, (unsigned __int64)&strPowerArmorClose);
 			else
-				BSFixedString_operator_assign_BSFixedString((unsigned __int64)&self->strCloseAnimEvent, (unsigned __int64)&strpipboyClosed);
+				BSFixedString_operator_assign((unsigned __int64)&self->strCloseAnimEvent, (unsigned __int64)&strpipboyClosed);
 		}
 		TaskQueueInterface_QueueClosePipboy(TaskQueueInterface_pInstance);
 	}
@@ -1594,14 +1597,14 @@ extern "C" {
     void PlayerCharacter_ShowPipboyLight(GlobalAA4388_C1FB30* g, uint8_t b, uint32_t u);
     void MenuCursor_ClearConstraints(void* p);
     void Inventory3DManager_End3D(void* p);
-    void IAnimationGraphManagerHolder_SetGraphVariable_BSFixedString_float(void* p1, void* p2, float f);
+    void IAnimationGraphManagerHolder_SetGraphVariable_float(void* p1, void* p2, float f);
     void ImageSpaceModifierInstanceForm_Stop_BSFixedString(void* p);
     void BSGraphics_RenderTargetManager_SetEnableDynamicResolution(void* p, uint8_t b);
     uint32_t PlayerCharacter_GetDifficultyLevel(GlobalAA4388_C1FB30* g);
     void PipboyManager_OnPipboyClosed(Target0C1FB30* self);
-    extern void* BSTSingletonSDMBase_pinstanceS_26;
+    extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     extern GlobalAA4388_C1FB30* pPlayer_2;
-    extern void* BSTSingletonSDMBase_pinstanceS_254;
+    extern void* BSTSingletonSDMBase_pinstanceS_MenuCursor;
     extern uint8_t strPipboyInputMagnitude[];
     extern uint8_t strPipboyIMod[];
     extern uint8_t BSGraphics_gRenderTargetManager[];
@@ -1621,7 +1624,7 @@ extern "C" {
 }
 
 void match(Target0C1FB30* self) {
-    void* g = BSTSingletonSDMBase_pinstanceS_26;
+    void* g = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     if (UI_GetMenuOpen_BSFixedString(g, InterfaceStrings_QPipboyMenu())) {
         self->m1e2 = 1;
     }
@@ -1635,9 +1638,9 @@ void match(Target0C1FB30* self) {
             PlayerCharacter_ShowPipboyLight(pPlayer_2, 1, 0);
             self->m1e5 = 0;
         }
-        MenuCursor_ClearConstraints(BSTSingletonSDMBase_pinstanceS_254);
+        MenuCursor_ClearConstraints(BSTSingletonSDMBase_pinstanceS_MenuCursor);
         Inventory3DManager_End3D(self->m40);
-        IAnimationGraphManagerHolder_SetGraphVariable_BSFixedString_float((char*)pPlayer_2 + 0x48, strPipboyInputMagnitude, 0.0f);
+        IAnimationGraphManagerHolder_SetGraphVariable_float((char*)pPlayer_2 + 0x48, strPipboyInputMagnitude, 0.0f);
         ImageSpaceModifierInstanceForm_Stop_BSFixedString(strPipboyIMod);
         ImageSpaceEffectFullScreenBlur_bDisable = 0;
         ImageSpaceEffectRadialBlur_bDisable = 0;
@@ -1688,10 +1691,10 @@ struct Object
 };
 
 extern int BSFixedString_QEmptyString_local_static_guard;
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
 void* BSFixedString_ctor_char(void*, void*);
-void* BSFixedString_operator_assign_BSFixedString(void*, void*);
+void* BSFixedString_operator_assign(void*, void*);
 void* atexit_atonexit(void (*)());
 void atexit_BSFixedString_QEmptyString_empty();
 
@@ -1702,24 +1705,24 @@ void PipboyManager_OnPipboyCloseAnimFailed(Object* apArg1)
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, string_2);
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    BSFixedString_operator_assign_BSFixedString(&apArg1->m190, BSFixedString_QEmptyString_empty);
+    BSFixedString_operator_assign(&apArg1->m190, BSFixedString_QEmptyString_empty);
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, string_2);
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    BSFixedString_operator_assign_BSFixedString(&apArg1->m198, BSFixedString_QEmptyString_empty);
+    BSFixedString_operator_assign(&apArg1->m198, BSFixedString_QEmptyString_empty);
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, string_2);
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    BSFixedString_operator_assign_BSFixedString(&apArg1->m1a0, BSFixedString_QEmptyString_empty);
+    BSFixedString_operator_assign(&apArg1->m1a0, BSFixedString_QEmptyString_empty);
     apArg1->m1c6 = 0x0; apArg1->m1c6_hi = 0x0;
 }
 }   // namespace ns_PipboyManager_OnPipboyCloseAnimFailed
@@ -1754,9 +1757,9 @@ bool PipboyManager_QPipboyActive(Obj* self) {
 // @f4 0x140c20040
 namespace ns_PipboyManager_PlayItemAnimOnClose {
 uint8_t AIProcess_FindSpecialIdletoPlay(char*, char*, uint32_t, char*, uint64_t);
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void*, char*, uint32_t);
+void BGSObjectInstance_ctor_TESForm(void*, char*, uint32_t);
 void ActorEquipManager_EquipObject(char*, char*, void*, uint32_t, uint32_t, uint64_t, uint8_t, uint8_t, uint8_t, uint8_t, uint8_t);
-extern char* BSTSingletonSDMBase_pinstanceS_71;
+extern char* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 extern char* StimpakObject_pForm;
 extern char* pPlayer_2;
 
@@ -1777,9 +1780,9 @@ void PipboyManager_PlayItemAnimOnClose(char* arg0)
             char* value5 = *reinterpret_cast<char**>((arg0 + 0x1B0));
             char* value6 = StimpakObject_pForm;
             if (value5 != value6) {
-                BGSObjectInstance_ctor_TESForm_TBO_InstanceData(&out1, value5, 0);
+                BGSObjectInstance_ctor_TESForm(&out1, value5, 0);
                 char* value8 = pPlayer_2;
-                char* value9 = BSTSingletonSDMBase_pinstanceS_71;
+                char* value9 = BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
                 ActorEquipManager_EquipObject(value9, value8, &out1, 0, 0x1, 0x0, 0x0, 0x1, 0x1, 0x0, 0x0);
                 char* value11 = out1.f8;
                 if (value11 != 0) {
@@ -2016,15 +2019,15 @@ extern NiPoint2 BSTPoint2_float_BSTPointDefaultOps_float_ZERO;
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern uint32_t InventoryInterface_Handle_INVALID_HANDLE;
 
-struct BGSLoadGameBuffer_140c20660;
+struct LocalBGSLoadGameBuffer;
 
 // BSTValueEventSource<IsPipboyActiveEvent>::SetValueIfDifferent, InventoryInterface::Handle::operator=
 extern bool BSTValueEventSource_IsPipboyActiveEvent_SetValueIfDifferent(void* self, const bool& value);
 extern void* InventoryInterface_Handle_operator_assign(void* self, const uint32_t& value);
-class IsPipboyActiveEvent_140c20660;
+class LocalIsPipboyActiveEvent;
 
 template <class T>
-class BSTValueEventSource_140c20660
+class LocalBSTValueEventSource
 {
 public:
     bool SetValueIfDifferent(const bool& value)
@@ -2034,24 +2037,24 @@ public:
     uint8_t pad00[0x18];
 };
 
-class InventoryInterface_140c20660
+class LocalInventoryInterface
 {
 public:
-    class Handle_140c20660
+    class LocalHandle
     {
     public:
-        Handle_140c20660& operator=(const uint32_t& value)
+        LocalHandle& operator=(const uint32_t& value)
         {
-            return *static_cast<Handle_140c20660*>(InventoryInterface_Handle_operator_assign(this, value));
+            return *static_cast<LocalHandle*>(InventoryInterface_Handle_operator_assign(this, value));
         }
         uint32_t value;
     };
 };
 
-class PipboyManager_140c20660
+class LocalPipboyManager
 {
 public:
-    void PipboyManager_Revert(BGSLoadGameBuffer_140c20660* buffer);
+    void PipboyManager_Revert(LocalBGSLoadGameBuffer* buffer);
 
     uint8_t pad00[0x24];
     NiPoint2 inputVector;
@@ -2064,14 +2067,14 @@ public:
     uint8_t pad1ac[4];
     uint64_t field1b0;
     uint32_t field1b8;
-    InventoryInterface_140c20660::Handle_140c20660 inspectHandle;
+    LocalInventoryInterface::LocalHandle inspectHandle;
     uint32_t field1c0;
     uint32_t field1c4;
-    BSTValueEventSource_140c20660<IsPipboyActiveEvent_140c20660> pipboyActive;
+    LocalBSTValueEventSource<LocalIsPipboyActiveEvent> pipboyActive;
     uint16_t field1e0;
 };
 
-void PipboyManager_140c20660::PipboyManager_Revert(BGSLoadGameBuffer_140c20660* __formal)
+void LocalPipboyManager::PipboyManager_Revert(LocalBGSLoadGameBuffer* __formal)
 {
     inputVector = BSTPoint2_float_BSTPointDefaultOps_float_ZERO;
     newInput = BSTPoint2_float_BSTPointDefaultOps_float_ZERO;
@@ -2093,7 +2096,7 @@ void PipboyManager_140c20660::PipboyManager_Revert(BGSLoadGameBuffer_140c20660* 
 namespace ns_PipboyManager_TriggerScreenEffect {
 struct PipBoyScreen;
 
-int BSRandom_Int_int_int(int arg0, int arg1);
+int BSRandom_Int_2(int arg0, int arg1);
 void PipboyManager_TriggerLargeBurst(PipBoyScreen* screen);
 void PipboyManager_TriggerSmallBurst(PipBoyScreen* screen);
 void PipboyManager_TriggerShudder(PipBoyScreen* screen);
@@ -2104,7 +2107,7 @@ extern int iPipboyCategoryVariationChance_uValue_str;
 
 void PipboyManager_TriggerScreenEffect(PipBoyScreen* screen, int mode)
 {
-    int value = BSRandom_Int_int_int(0, 100);
+    int value = BSRandom_Int_2(0, 100);
     switch (mode) {
     case 0:
         PipboyManager_TriggerVHold(screen);
@@ -2271,6 +2274,213 @@ void PipboyManager_TriggerFlicker()
 }
 }   // namespace ns_PipboyManager_TriggerFlicker
 
+// @f4 0x140c20b00
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_PipboyManager_InitPipboy {
+#define NIPOINT3_SPECIAL_MEMBERS
+
+class Actor;
+enum COMMAND_TYPE { kNoCommand, kPipboyCommand = 9 };
+enum WEAPON_CULL_TYPE { kDefaultCull };
+class AIProcess {
+  public:
+    bool SetWeaponBonesCulled(const Actor &, bool, WEAPON_CULL_TYPE);
+    COMMAND_TYPE QCommandType();
+    void SetCommandType(COMMAND_TYPE);
+};
+class Actor {
+  public:
+    char referenceState[0x120];
+    unsigned flags;
+    char actorData[0x300 - 0x124];
+    AIProcess *currentProcess;
+    AIProcess *GetProcess() const { return currentProcess; }
+    void ClearAttackStates();
+};
+class PlayerCharacter : public Actor {
+  public:
+    bool IsPipboyLightOn() const;
+    void ShowPipboyLight(bool, bool);
+};
+extern PlayerCharacter *pPlayer_2;
+namespace PowerArmor {
+bool QActorInPowerArmor(const Actor &);
+}
+namespace UIUtils {
+void PlayPipboySound(const char *);
+}
+class BSISoundDescriptor {
+  public:
+    struct ExtraResolutionData;
+    virtual ~BSISoundDescriptor();
+};
+class BGSSoundDescriptorForm : public TESForm, public BSISoundDescriptor {};
+namespace BGSAudio {
+BGSSoundDescriptorForm *GetSoundDescriptor(const char *);
+}
+class BSSoundHandle {
+  public:
+    unsigned soundID;
+    bool assumeSuccess;
+    signed char state;
+    bool FadeInPlay(unsigned short);
+};
+class BSAudioManager {
+  public:
+    bool GetSoundHandle(BSSoundHandle &, const BSISoundDescriptor &, float, unsigned,
+                        BSISoundDescriptor::ExtraResolutionData *);
+};
+extern BSAudioManager &BSAudioManager_QInstance();
+namespace BSAudioUtil {
+unsigned short ClampFadeTimeSeconds(float);
+}
+class Inventory3DManager {
+  public:
+    char inputUser[16];
+    unsigned char flags;
+    char inventoryState[0xe8 - 0x11];
+    signed char disableInputUserCount;
+    char renderState[0x140 - 0xe9];
+    void Begin3D();
+    void SetModelScreenPosition(const NiPoint3 &, bool);
+    void SetModelScale(float);
+};
+class BSInputDeviceManager;
+extern BSInputDeviceManager *BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
+extern bool BSInputDeviceManager_QUsingGamepad(const BSInputDeviceManager *);
+class MenuCursor {
+  public:
+    void SetCursorConstraintsRaw(unsigned, unsigned, unsigned, unsigned);
+    void ClearConstraints();
+};
+extern MenuCursor *BSTSingletonSDMBase_pinstanceS_MenuCursor;
+class ImageSpaceModifierInstanceForm {
+  public:
+    static ImageSpaceModifierInstanceForm *Trigger(const BSFixedString &);
+};
+extern BSFixedString strPipboyIMod;
+class ImageSpaceEffect {
+  public:
+    struct Methods {
+        void *beforeIsActive[8];
+        bool (*IsActive)(ImageSpaceEffect *);
+    };
+    Methods *methods;
+    bool bIsActive;
+};
+class ImageSpaceManager {
+  public:
+    char scissorAndArrayBase[24];
+    ImageSpaceEffect **effects;
+    char imageSpaceState[0x1b0 - 0x20];
+    unsigned ForceNoBokehDepthOfField;
+};
+extern ImageSpaceManager *ImageSpaceManager_pInstance;
+extern bool ImageSpaceEffectGetHit_bDisable, ImageSpaceEffectRadialBlur_bDisable, ImageSpaceEffectFullScreenBlur_bDisable, ImageSpaceEffectPipboyScreen_bPowerArmorPipboy;
+extern unsigned ImageSpaceEffectTemporalAA_MaskS;
+namespace BSGraphics {
+class RenderTargetManager;
+}
+extern BSGraphics::RenderTargetManager BSGraphics_gRenderTargetManager;
+extern void BSGraphics_RenderTargetManager_SetEnableDynamicResolution(BSGraphics::RenderTargetManager *, bool);
+extern SettingT<INISettingCollection> fPipboyLoopFadeTimeSeconds;
+extern SettingT<INISettingCollection> fPipboy3DItemScreenPosX, fPipboy3DItemScreenPosY, fPipboy3DItemScale;
+extern SettingT<INISettingCollection> fPipboy3DItemPAScreenPosX, fPipboy3DItemPAScreenPosY,
+    fPipboy3DItemPAScale;
+extern SettingT<INISettingCollection> uPipboyConstraintTLX, uPipboyConstraintTLY, uPipboyConstraintWidth,
+    uPipboyConstraintHeight;
+extern SettingT<INISettingCollection> uPipboyConstraintTLX_PowerArmor, uPipboyConstraintTLY_PowerArmor,
+    uPipboyConstraintWidth_PowerArmor, uPipboyConstraintHeight_PowerArmor;
+extern __declspec(thread) unsigned etMemContextS;
+struct MemoryContext {
+    unsigned saved;
+    explicit MemoryContext(unsigned context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContext() { etMemContextS = saved; }
+};
+class IsPipboyActiveEvent;
+template <class T> class BSTValueEventSource {
+  public:
+    void *base;
+    bool value, hasValue;
+    BSSpinLock DataLock;
+    bool SetValueIfDifferent(const bool &);
+};
+class PipboyManager {
+    char eventBases[0x1c];
+    BSSoundHandle hPipboyHumSound;
+    char inputAndDebug[0x40 - 0x24];
+    Inventory3DManager _3DModelManager;
+    char openingState[0x1c8 - 0x180];
+    BSTValueEventSource<IsPipboyActiveEvent> bPipboyActive;
+    char closingState[4];
+    bool _WasMotionBlurActive, _WasPipboyLightActive;
+
+  protected:
+    bool IsActive() {
+        BSAutoLock<BSSpinLock> lock(bPipboyActive.DataLock);
+        return bPipboyActive.value;
+    }
+    void EnablePipboyShader();
+    void InitPipboy() throw();
+};
+
+// src: PC_PDB_2019 0x140c20b00
+void PipboyManager::InitPipboy() throw() {
+    MemoryContext context(0x42);
+    if (IsActive())
+        return;
+    if (pPlayer_2->currentProcess)
+        pPlayer_2->currentProcess->SetWeaponBonesCulled(*pPlayer_2, true, kDefaultCull);
+    pPlayer_2->ClearAttackStates();
+    if (pPlayer_2->GetProcess()->QCommandType() == kPipboyCommand)
+        pPlayer_2->currentProcess->SetCommandType(kNoCommand);
+    if (PowerArmor::QActorInPowerArmor(*pPlayer_2))
+        UIUtils::PlayPipboySound("UIPipBoyAccessPowerArmorUp");
+    const BSISoundDescriptor *sound = BGSAudio::GetSoundDescriptor("UIPipBoyHumLP");
+    BSAudioManager_QInstance().GetSoundHandle(hPipboyHumSound, *sound, 0, 0, 0);
+    hPipboyHumSound.FadeInPlay(BSAudioUtil::ClampFadeTimeSeconds(fPipboyLoopFadeTimeSeconds.uValue.f));
+    bool powerArmor = PowerArmor::QActorInPowerArmor(*pPlayer_2);
+    _3DModelManager.Begin3D();
+    NiPoint3 itemLoc(powerArmor ? fPipboy3DItemPAScreenPosX.uValue.f : fPipboy3DItemScreenPosX.uValue.f,
+                     powerArmor ? fPipboy3DItemPAScreenPosY.uValue.f : fPipboy3DItemScreenPosY.uValue.f,
+                     1.0f);
+    _3DModelManager.SetModelScreenPosition(itemLoc, true);
+    _3DModelManager.SetModelScale(powerArmor ? fPipboy3DItemPAScale.uValue.f : fPipboy3DItemScale.uValue.f);
+    _3DModelManager.flags |= 0x20;
+    ++_3DModelManager.disableInputUserCount;
+    ImageSpaceEffectGetHit_bDisable = true;
+    ImageSpaceEffectRadialBlur_bDisable = true;
+    ImageSpaceEffectFullScreenBlur_bDisable = true;
+    ImageSpaceEffect *motionBlur = ImageSpaceManager_pInstance->effects[10];
+    _WasMotionBlurActive = motionBlur->methods->IsActive(motionBlur);
+    ImageSpaceManager_pInstance->effects[10]->bIsActive = false;
+    if (!(pPlayer_2->flags & 2))
+        ImageSpaceModifierInstanceForm::Trigger(strPipboyIMod);
+    ImageSpaceEffectPipboyScreen_bPowerArmorPipboy = PowerArmor::QActorInPowerArmor(*pPlayer_2);
+    ImageSpaceEffectTemporalAA_MaskS = ImageSpaceEffectPipboyScreen_bPowerArmorPipboy ? 3 : 1;
+    BSGraphics_RenderTargetManager_SetEnableDynamicResolution(&BSGraphics_gRenderTargetManager, false);
+    ++ImageSpaceManager_pInstance->ForceNoBokehDepthOfField;
+    EnablePipboyShader();
+    if (BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)) {
+        if (PowerArmor::QActorInPowerArmor(*pPlayer_2))
+            BSTSingletonSDMBase_pinstanceS_MenuCursor->SetCursorConstraintsRaw(
+                uPipboyConstraintTLX_PowerArmor.uValue.u, uPipboyConstraintTLY_PowerArmor.uValue.u,
+                uPipboyConstraintWidth_PowerArmor.uValue.u, uPipboyConstraintHeight_PowerArmor.uValue.u);
+        else
+            BSTSingletonSDMBase_pinstanceS_MenuCursor->SetCursorConstraintsRaw(
+                uPipboyConstraintTLX.uValue.u, uPipboyConstraintTLY.uValue.u, uPipboyConstraintWidth.uValue.u,
+                uPipboyConstraintHeight.uValue.u);
+    } else
+        BSTSingletonSDMBase_pinstanceS_MenuCursor->ClearConstraints();
+    _WasPipboyLightActive =
+        PowerArmor::QActorInPowerArmor(*pPlayer_2) ? false : pPlayer_2->IsPipboyLightOn();
+    if (_WasPipboyLightActive)
+        pPlayer_2->ShowPipboyLight(false, true);
+    bPipboyActive.SetValueIfDifferent(true);
+}
+}   // namespace ns_PipboyManager_InitPipboy
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
+
 // @f4 0x140c211f0
 namespace ns_PipboyManager_GetLoadMenuImmediate {
 char* InterfaceStrings_QPipboyMenu();
@@ -2358,8 +2568,8 @@ extern float fPipboyScreenDiffuseIntensityPA_uValue_str;
 extern float fPipboyScreenEmitIntensity_uValue_str;
 extern float fPipboyScreenEmitIntensityPA_uValue_str;
 extern float BSShaderManager_St_fPipboyScreenEmitIntensity;
-extern PowerArmorGeometry* BSTSingletonSDMBase_pinstanceS_127; // PowerArmorGeometry singleton instance
-extern BSFixedString standardScreenGeomName_PipboyManager; // standardScreenGeomName
+extern PowerArmorGeometry* BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry; // PowerArmorGeometry singleton instance
+extern BSFixedString standardScreenGeomName; // standardScreenGeomName
 extern PlayerCharacter* pPlayer_2; // player reference handle
 
 bool PowerArmor_QActorInPowerArmor(PlayerCharacter* player); // PowerArmor::QActorInPowerArmor
@@ -2377,7 +2587,7 @@ void PipboyManager_RefreshPipboyRenderSurface(PipboyManager* self); // PipboyMan
 void PowerArmorGeometry_ShowPipboyPAGeometry(PowerArmorGeometry* geometry); // PowerArmorGeometry::ShowPipboyPAGeometry
 void PowerArmorGeometry_HidePipboyPAGeometry(PowerArmorGeometry* geometry); // PowerArmorGeometry::HidePipboyPAGeometry
 NiPointerNode* PowerArmorGeometry_GetPipboyPAGeometry(PowerArmorGeometry* geometry); // PowerArmorGeometry::GetPipboyPAGeometry
-void BSFixedString_operator_assign_BSFixedString(BSFixedString* destination, const BSFixedString* source); // BSFixedString::operator=
+void BSFixedString_operator_assign(BSFixedString* destination, const BSFixedString* source); // BSFixedString::operator=
 const BSFixedString* BSFixedString_QString(const BSFixedString* source); // BSFixedString::QString
 const BSFixedString* InterfaceStrings_QPipboyMenu(); // InterfaceStrings::QPipboyMenu
 }
@@ -2391,18 +2601,18 @@ void PipboyManager::EnablePipboyShader() // src: PC_PDB_2019 0x140c21240
         menuName = InterfaceStrings_QPipboyMenu();
         renderer = Interface3D_Renderer_Create(menuName, 6, 0.0, false);
     }
-    BSFixedString_operator_assign_BSFixedString(&this->_3DModelManager.str3DRendererName, InterfaceStrings_QPipboyMenu());
+    BSFixedString_operator_assign(&this->_3DModelManager.str3DRendererName, InterfaceStrings_QPipboyMenu());
     Interface3D_Renderer_Enable(renderer, false);
     Interface3D_Renderer_MainScreen_SetBackgroundMode(renderer, 0);
     if (inPowerArmor) {
-        PowerArmorGeometry* geometry = BSTSingletonSDMBase_pinstanceS_127;
+        PowerArmorGeometry* geometry = BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry;
         if (geometry != nullptr) {
             PowerArmorGeometry_ShowPipboyPAGeometry(geometry);
-            geometry = BSTSingletonSDMBase_pinstanceS_127;
+            geometry = BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry;
         }
         NiPointerNode* geometryHandle = PowerArmorGeometry_GetPipboyPAGeometry(geometry);
         if (geometryHandle->m_pObject != nullptr) {
-            NiAVObject* node = PowerArmorGeometry_GetPipboyPAGeometry(BSTSingletonSDMBase_pinstanceS_127)->m_pObject;
+            NiAVObject* node = PowerArmorGeometry_GetPipboyPAGeometry(BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry)->m_pObject;
             NiAVObject* attached;
             if (node->IsFadeCandidate()) {
                 attached = ((NiAVObject* (__fastcall*)(NiAVObject*))((void**)node->vtable)[0x30 / 8])(node); // IsFadeNode // src: PDB 1.10.155
@@ -2412,13 +2622,13 @@ void PipboyManager::EnablePipboyShader() // src: PC_PDB_2019 0x140c21240
             Interface3D_Renderer_MainScreen_SetScreenAttached3D(renderer, attached);
         }
         renderer->bUseFullPremultAlpha = true;
-        Interface3D_Renderer_Offscreen_SetDisplayMode(renderer, 2, BSFixedString_QString(&standardScreenGeomName_PipboyManager), nullptr);
+        Interface3D_Renderer_Offscreen_SetDisplayMode(renderer, 2, BSFixedString_QString(&standardScreenGeomName), nullptr);
     } else {
         PipboyManager_RefreshPipboyRenderSurface(this);
         PlayerCharacter* player = pPlayer_2;
         NiAVObject* player3D = ((NiAVObject* (__fastcall*)(PlayerCharacter*))((void**)player->vtable)[0x460 / 8])(player); // Get3D // src: PDB 1.10.155
         Interface3D_Renderer_MainScreen_SetWorldAttached3D(renderer, player3D);
-        PowerArmorGeometry* geometry = BSTSingletonSDMBase_pinstanceS_127;
+        PowerArmorGeometry* geometry = BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry;
         if (geometry != nullptr) {
             PowerArmorGeometry_HidePipboyPAGeometry(geometry);
         }
@@ -2450,12 +2660,12 @@ void Interface3D_Renderer_Disable(char*);
 void Interface3D_Renderer_Release(char*);
 void BSFixedString_ctor_char(char*, char*);
 void atexit_atonexit(char*);
-void BSFixedString_operator_assign_BSFixedString(char*, char*);
+void BSFixedString_operator_assign(char*, char*);
 void PowerArmorGeometry_HidePipboyPAGeometry(char*);
 extern char atexit_BSFixedString_QEmptyString_empty[];
-extern char string_2[];
+extern char str_empty[];
 extern char BSFixedString_QEmptyString_empty[];
-extern char* BSTSingletonSDMBase_pinstanceS_127;
+extern char* BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -2471,11 +2681,11 @@ void PipboyManager_DisablePipboyShader(char* arg0)
     if ((value6 & 1) == 0) {
         uint32_t value7 = value6 | 1;
         BSFixedString_QEmptyString_local_static_guard = value7;
-        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, string_2);
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    BSFixedString_operator_assign_BSFixedString((arg0 + 0x100), BSFixedString_QEmptyString_empty);
-    char* value12 = BSTSingletonSDMBase_pinstanceS_127;
+    BSFixedString_operator_assign((arg0 + 0x100), BSFixedString_QEmptyString_empty);
+    char* value12 = BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry;
     if (value12 != 0) {
         PowerArmorGeometry_HidePipboyPAGeometry(value12);
     }
@@ -2485,7 +2695,7 @@ void PipboyManager_DisablePipboyShader(char* arg0)
 // @f4 0x140c214c0
 namespace ns_PipboyManager_ProcessLoweringReason {
 extern void* pPlayer_2;
-extern void* BSTSingletonSDMBase_pinstanceS_35;
+extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 bool PowerArmor_QActorInPowerArmor(void* value);
 void* InterfaceStrings_QPipboyMenu();
@@ -2515,7 +2725,7 @@ void PipboyManager_ProcessLoweringReason(State* obj)
     {
     case 1:
     {
-        void* manager = BSTSingletonSDMBase_pinstanceS_35;
+        void* manager = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         void* data = InterfaceStrings_QBookMenu();
         UIMessageQueue_AddMessage(manager, data, 1);
         break;
@@ -2531,9 +2741,9 @@ void PipboyManager_ProcessLoweringReason(State* obj)
 
 // @f4 0x140c21630
 namespace ns_PipboyManager_UpdateCursorConstraint {
-extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_116;
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
 extern unsigned __int64 pPlayer_2;
-extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_254;
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_MenuCursor;
 extern unsigned int uPipboyConstraintHeight_PowerArmor_uValue_str;
 extern unsigned int uPipboyConstraintWidth_PowerArmor_uValue_str;
 extern unsigned int uPipboyConstraintTLY_PowerArmor_uValue_str;
@@ -2551,12 +2761,12 @@ void PipboyManager_UpdateCursorConstraint(void*, unsigned char auiArg1)
 {
 	if ((unsigned char)auiArg1)
 	{
-	unsigned char r0 = BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_116);
+	unsigned char r0 = BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager);
 	if ((unsigned char)r0)
 	{
 	unsigned __int64 v0 = r0;
 	unsigned char r1 = PowerArmor_QActorInPowerArmor(pPlayer_2);
-	unsigned __int64 v1 = BSTSingletonSDMBase_pinstanceS_254;
+	unsigned __int64 v1 = BSTSingletonSDMBase_pinstanceS_MenuCursor;
 	if ((unsigned char)r1)
 	{
 	unsigned int v2 = uPipboyConstraintHeight_PowerArmor_uValue_str;
@@ -2568,7 +2778,7 @@ void PipboyManager_UpdateCursorConstraint(void*, unsigned char auiArg1)
 	return;
 	}
 	}
-	MenuCursor_ClearConstraints(BSTSingletonSDMBase_pinstanceS_254);
+	MenuCursor_ClearConstraints(BSTSingletonSDMBase_pinstanceS_MenuCursor);
 }
 }   // namespace ns_PipboyManager_UpdateCursorConstraint
 
@@ -2605,11 +2815,11 @@ namespace ns_PipboyManager_StartAnimationGraphListening {
 // addr: 0x140c21710
 // src: twin of the stop listening routine; PC_PDB_2019 0x140c21710 (PipboyManager::StartAnimationGraphListening)
 
-class PipboyManager_140c21710;
+class LocalPipboyManager;
 
 struct ListeningFunctor
 {
-    PipboyManager_140c21710* pManager;
+    LocalPipboyManager* pManager;
     bool bListen;
     bool bFlag;
 };
@@ -2644,20 +2854,20 @@ struct PlayerCharacter : public TESObjectREFR, public IAnimationGraphManagerHold
 
 extern PlayerCharacter* pPlayer_2;
 
-inline void Listen(PipboyManager_140c21710* apManager, bool abListen, PlayerCharacter* apPlayer, BSAnimationGraphManager*& spmanager)
+inline void Listen(LocalPipboyManager* apManager, bool abListen, PlayerCharacter* apPlayer, BSAnimationGraphManager*& spmanager)
 {
     ListeningFunctor hookupFunctor = { apManager, abListen, true };
     if (apPlayer->GetAnimationGraphManagerImpl(spmanager))
         spmanager->BSAnimationGraphManager_ForEachAnimationGraph_PipboyListeningFunctor(hookupFunctor);
 }
 
-class PipboyManager_140c21710
+class LocalPipboyManager
 {
 public:
     void PipboyManager_StartAnimationGraphListening();
 };
 
-void PipboyManager_140c21710::PipboyManager_StartAnimationGraphListening()
+void LocalPipboyManager::PipboyManager_StartAnimationGraphListening()
 {
     BSAnimationGraphManager* spmanager = 0;
     Listen(this, true, pPlayer_2, spmanager);
@@ -2674,11 +2884,11 @@ namespace ns_PipboyManager_StopAnimationGraphListening {
 // addr: 0x140c21780
 // src: reasoned; PC_PDB_2019 0x140c21780 (PipboyManager::StopAnimationGraphListening)
 
-class PipboyManager_140c21780;
+class LocalPipboyManager;
 
 struct ListeningFunctor
 {
-    PipboyManager_140c21780* pManager;
+    LocalPipboyManager* pManager;
     bool bListen;
     bool bFlag;
 };
@@ -2713,20 +2923,20 @@ struct PlayerCharacter : public TESObjectREFR, public IAnimationGraphManagerHold
 
 extern PlayerCharacter* pPlayer_2;
 
-inline void Listen(PipboyManager_140c21780* apManager, bool abListen, PlayerCharacter* apPlayer, BSAnimationGraphManager*& spmanager)
+inline void Listen(LocalPipboyManager* apManager, bool abListen, PlayerCharacter* apPlayer, BSAnimationGraphManager*& spmanager)
 {
     ListeningFunctor hookupFunctor = { apManager, abListen, true };
     if (apPlayer->GetAnimationGraphManagerImpl(spmanager))
         spmanager->BSAnimationGraphManager_ForEachAnimationGraph_PipboyListeningFunctor(hookupFunctor);
 }
 
-class PipboyManager_140c21780
+class LocalPipboyManager
 {
 public:
     void PipboyManager_StopAnimationGraphListening();
 };
 
-void PipboyManager_140c21780::PipboyManager_StopAnimationGraphListening()
+void LocalPipboyManager::PipboyManager_StopAnimationGraphListening()
 {
     BSAnimationGraphManager* spmanager = 0;
     Listen(this, false, pPlayer_2, spmanager);
@@ -2886,40 +3096,40 @@ int PipboyManager_ProcessEvent(Object* apArg1, Object2* apArg2)
 }   // namespace ns_PipboyManager_ProcessEvent
 
 // @f4 0x140c21930
-namespace ns_lambda_0264c12f_operator_call {
+namespace ns_PipboyManager_lambda_0264c12f_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_0264c12f_operator_call(Target** slot)
+int PipboyManager_lambda_0264c12f_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_0264c12f_operator_call
+}   // namespace ns_PipboyManager_lambda_0264c12f_operator_call
 
 // @f4 0x140c21960
-namespace ns_lambda_3456f9d8_operator_call {
+namespace ns_PipboyManager_lambda_3456f9d8_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_3456f9d8_operator_call(Target** slot)
+int PipboyManager_lambda_3456f9d8_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_3456f9d8_operator_call
+}   // namespace ns_PipboyManager_lambda_3456f9d8_operator_call
 
 // @f4 0x140c219a0
-namespace ns_lambda_500049ae_operator_call {
+namespace ns_PipboyManager_lambda_500049ae_operator_call {
 struct BSFixedString {
     void* unk00;
 };
 
 const char* BSFixedString_QString(const BSFixedString* str);
 
-extern BSFixedString standardScreenGeomName_PipboyManager;
+extern BSFixedString standardScreenGeomName;
 extern BSFixedString stealthScreenGeomName;
 extern BSFixedString screenDustGeomName_PipboyManager;
 
@@ -3026,11 +3236,11 @@ struct Context {
     bool* output;
 };
 
-uint32_t lambda_500049ae_operator_call(Context* context, Geometry* geometry)
+uint32_t PipboyManager_lambda_500049ae_operator_call(Context* context, Geometry* geometry)
 {
     {
         const char* name = BSFixedString_QString(&geometry->name);
-        const char* match = BSFixedString_QString(&standardScreenGeomName_PipboyManager);
+        const char* match = BSFixedString_QString(&standardScreenGeomName);
         if (strcmp(name, match) == 0)
             geometry->vtable->unk168(geometry, *context->source);
     }
@@ -3050,10 +3260,10 @@ uint32_t lambda_500049ae_operator_call(Context* context, Geometry* geometry)
     }
     return 0;
 }
-}   // namespace ns_lambda_500049ae_operator_call
+}   // namespace ns_PipboyManager_lambda_500049ae_operator_call
 
 // @f4 0x140c21ad0
-namespace ns_lambda_a789c17c_operator_call {
+namespace ns_PipboyManager_lambda_a789c17c_operator_call {
 // Object whose first word keys the handle it owns.
 struct HandleOwner
 {
@@ -3064,76 +3274,76 @@ struct HandleOwner
 struct HandleEntry;
 
 // The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* BSTSingletonSDMBase_pinstanceS_4;
+extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* table, void* entry, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool lambda_a789c17c_operator_call(HandleOwner* owner, void** handle)
+bool PipboyManager_lambda_a789c17c_operator_call(HandleOwner* owner, void** handle)
 {
     void* entry = *handle;
     if (entry)
     {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper((char*)BSTSingletonSDMBase_pinstanceS_4 + 0x200, entry, owner->key);
+        BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, entry, owner->key);
     }
     return false;
 }
-}   // namespace ns_lambda_a789c17c_operator_call
+}   // namespace ns_PipboyManager_lambda_a789c17c_operator_call
 
 // @f4 0x140c21b50
-namespace ns_lambda_6763a719_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
-void BSResource_Streamer_RescheduleEntry_TES_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_PipboyManager_lambda_6763a719_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_6763a719_operator_call(unsigned int* apValue, void** appObject)
+bool PipboyManager_lambda_6763a719_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_TES_2(BSTSingletonSDMBase_pinstanceS_23 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_6763a719_operator_call
+}   // namespace ns_PipboyManager_lambda_6763a719_operator_call
 
 // @f4 0x140c21bd0
-namespace ns_lambda_b33b5000_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_16;
-void BSResource_Streamer_RescheduleEntry_TES(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_PipboyManager_lambda_b33b5000_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
+void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_b33b5000_operator_call(unsigned int* apValue, void** appObject)
+bool PipboyManager_lambda_b33b5000_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_TES(BSTSingletonSDMBase_pinstanceS_16 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_b33b5000_operator_call
+}   // namespace ns_PipboyManager_lambda_b33b5000_operator_call
 
 // @f4 0x140c21c50
-namespace ns_lambda_99c9ba37_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_PipboyManager_lambda_99c9ba37_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_99c9ba37_operator_call(unsigned int* apValue, void** appObject)
+bool PipboyManager_lambda_99c9ba37_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_99c9ba37_operator_call
+}   // namespace ns_PipboyManager_lambda_99c9ba37_operator_call
 
 // @f4 0x140c21cd0
-namespace ns_lambda_13444106_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_PipboyManager_lambda_13444106_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_13444106_operator_call(unsigned int* apValue, void** appObject)
+bool PipboyManager_lambda_13444106_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_13444106_operator_call
+}   // namespace ns_PipboyManager_lambda_13444106_operator_call
 
 // @f4 0x140c21d40
-namespace ns_lambda_1c176fe0_operator_call {
+namespace ns_PipboyManager_lambda_1c176fe0_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -3141,26 +3351,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_1c176fe0_operator_call(void* context, ManagedObject* const& object)
+bool PipboyManager_lambda_1c176fe0_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_1c176fe0_operator_call
+}   // namespace ns_PipboyManager_lambda_1c176fe0_operator_call
 
 // @f4 0x140c21d90
-namespace ns_lambda_1c176fe0_helper_func_cdecl {
+namespace ns_PipboyManager_lambda_1c176fe0_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -3168,84 +3378,84 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_1c176fe0_helper_func_cdecl(ManagedObject* const& object)
+bool PipboyManager_lambda_1c176fe0_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_1c176fe0_helper_func_cdecl
+}   // namespace ns_PipboyManager_lambda_1c176fe0_helper_func_cdecl
 
 // @f4 0x140c21df0
-namespace ns_lambda_def6199d_operator_call {
+namespace ns_PipboyManager_lambda_def6199d_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_def6199d_operator_call(void*, void** handle)
+bool PipboyManager_lambda_def6199d_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_lambda_def6199d_operator_call
+}   // namespace ns_PipboyManager_lambda_def6199d_operator_call
 
 // @f4 0x140c21e10
-namespace ns_lambda_def6199d_helper_func_cdecl {
+namespace ns_PipboyManager_lambda_def6199d_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
 
-extern EventSource* BSTSingletonSDMBase_pinstanceS_23;
+extern EventSource* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool lambda_def6199d_helper_func_cdecl(EventSink* sink)
+bool PipboyManager_lambda_def6199d_helper_func_cdecl(EventSink* sink)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, sink);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, sink);
     return true;
 }
-}   // namespace ns_lambda_def6199d_helper_func_cdecl
+}   // namespace ns_PipboyManager_lambda_def6199d_helper_func_cdecl
 
 // @f4 0x140c21e40
-namespace ns_lambda_b21d7a3c_operator_call {
+namespace ns_PipboyManager_lambda_b21d7a3c_operator_call {
 // The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_16;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_b21d7a3c_operator_call(void*, void** handle)
+bool PipboyManager_lambda_b21d7a3c_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_16, handle);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, handle);
     return true;
 }
-}   // namespace ns_lambda_b21d7a3c_operator_call
+}   // namespace ns_PipboyManager_lambda_b21d7a3c_operator_call
 
 // @f4 0x140c21e60
-namespace ns_lambda_b21d7a3c_helper_func_cdecl {
+namespace ns_PipboyManager_lambda_b21d7a3c_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
 
-extern EventSource* BSTSingletonSDMBase_pinstanceS_16;
+extern EventSource* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool lambda_b21d7a3c_helper_func_cdecl(EventSink* sink)
+bool PipboyManager_lambda_b21d7a3c_helper_func_cdecl(EventSink* sink)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_16, sink);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, sink);
     return true;
 }
-}   // namespace ns_lambda_b21d7a3c_helper_func_cdecl
+}   // namespace ns_PipboyManager_lambda_b21d7a3c_helper_func_cdecl
 
 // @f4 0x140c21eb0
-namespace ns_lambda_7749fcd0_operator_call {
+namespace ns_PipboyManager_lambda_7749fcd0_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -3253,26 +3463,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_7749fcd0_operator_call(void* context, ManagedObject* const& object)
+bool PipboyManager_lambda_7749fcd0_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_7749fcd0_operator_call
+}   // namespace ns_PipboyManager_lambda_7749fcd0_operator_call
 
 // @f4 0x140c21f00
-namespace ns_lambda_7749fcd0_helper_func_cdecl {
+namespace ns_PipboyManager_lambda_7749fcd0_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -3280,55 +3490,55 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_7749fcd0_helper_func_cdecl(ManagedObject* const& object)
+bool PipboyManager_lambda_7749fcd0_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_7749fcd0_helper_func_cdecl
+}   // namespace ns_PipboyManager_lambda_7749fcd0_helper_func_cdecl
 
 // @f4 0x140c21f80
-namespace ns_lambda_89e3078b_operator_call {
+namespace ns_PipboyManager_lambda_89e3078b_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_89e3078b_operator_call(void*, void** handle)
+bool PipboyManager_lambda_89e3078b_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_89e3078b_operator_call
+}   // namespace ns_PipboyManager_lambda_89e3078b_operator_call
 
 // @f4 0x140c21fa0
-namespace ns_lambda_89e3078b_helper_func_cdecl {
+namespace ns_PipboyManager_lambda_89e3078b_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
 
-extern EventSource* BSTSingletonSDMBase_pinstanceS_2;
+extern EventSource* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool lambda_89e3078b_helper_func_cdecl(EventSink* sink)
+bool PipboyManager_lambda_89e3078b_helper_func_cdecl(EventSink* sink)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, sink);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
     return true;
 }
-}   // namespace ns_lambda_89e3078b_helper_func_cdecl
+}   // namespace ns_PipboyManager_lambda_89e3078b_helper_func_cdecl
 
 // @f4 0x140c22010
-namespace ns_lambda_df7abedf_operator_call {
+namespace ns_PipboyManager_lambda_df7abedf_operator_call {
 // The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
 struct Form {
     char unknown000[0x1a];
@@ -3346,28 +3556,28 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int lambda_df7abedf_operator_call(TypeMatcher* matcher, Form** slot)
+int PipboyManager_lambda_df7abedf_operator_call(TypeMatcher* matcher, Form** slot)
 {
     if ((*slot)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
     return 1;
 }
-}   // namespace ns_lambda_df7abedf_operator_call
+}   // namespace ns_PipboyManager_lambda_df7abedf_operator_call
 
 // @f4 0x140c22050
-namespace ns_lambda_17de37ab_operator_call {
+namespace ns_PipboyManager_lambda_17de37ab_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
-int lambda_17de37ab_operator_call(void* apArg1)
+int PipboyManager_lambda_17de37ab_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
     return 1;
 }
-}   // namespace ns_lambda_17de37ab_operator_call
+}   // namespace ns_PipboyManager_lambda_17de37ab_operator_call
 
 // @f4 0x140c22090
-namespace ns_lambda_aa71acff_operator_call {
+namespace ns_PipboyManager_lambda_aa71acff_operator_call {
 // The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
 struct Form {
     char unknown000[0x1a];
@@ -3385,13 +3595,13 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int lambda_aa71acff_operator_call(TypeMatcher* matcher, Form** slot)
+int PipboyManager_lambda_aa71acff_operator_call(TypeMatcher* matcher, Form** slot)
 {
     if ((*slot)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
     return 1;
 }
-}   // namespace ns_lambda_aa71acff_operator_call
+}   // namespace ns_PipboyManager_lambda_aa71acff_operator_call
 
 // @f4 0x140c221d0
 namespace ns_BSTGlobalEvent_Notify_IsPipboyActiveEvent {
@@ -3406,20 +3616,20 @@ struct Source {
 };
 
 // The lazily created manager, the source it is built from, and the creator.
-extern Manager* BSTSingletonSDMBase_pinstanceS_226;
-extern Source* BSTSingletonSDMBase_pinstanceS_8;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_124[];
+extern Manager* BSTSingletonSDMBase_pinstanceS_EventSource_IsPipboyActiveEvent;
+extern Source* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_IsPipboyActiveEvent[];
 Manager* BSTGlobalEvent_EventSource_IsPipboyActiveEvent_ctor(void* storage, void* source);
 void BSTEventSource_IsPipboyActiveEvent_Notify(void* items, void* item);
 
 // Add `item` to the manager, creating the manager on first use.
 void BSTGlobalEvent_Notify_IsPipboyActiveEvent(void* item)
 {
-    Manager* manager = BSTSingletonSDMBase_pinstanceS_226;
+    Manager* manager = BSTSingletonSDMBase_pinstanceS_EventSource_IsPipboyActiveEvent;
     if (manager == NULL)
     {
-        manager = BSTGlobalEvent_EventSource_IsPipboyActiveEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_124, BSTSingletonSDMBase_pinstanceS_8->data);
-        BSTSingletonSDMBase_pinstanceS_226 = manager;
+        manager = BSTGlobalEvent_EventSource_IsPipboyActiveEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_IsPipboyActiveEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->data);
+        BSTSingletonSDMBase_pinstanceS_EventSource_IsPipboyActiveEvent = manager;
     }
     BSTEventSource_IsPipboyActiveEvent_Notify(manager->items, item);
 }
@@ -3441,9 +3651,9 @@ struct Settings
 
 struct Factory;
 
-extern Registry* BSTSingletonSDMBase_pinstanceS_227;
-extern Settings* BSTSingletonSDMBase_pinstanceS_8;
-extern Factory   BSTSingletonSDMOpStaticBuffer_cBuffer_125;
+extern Registry* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_IsPipboyActiveEvent;
+extern Settings* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern Factory   BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_IsPipboyActiveEvent;
 
 Registry* BSTGlobalEvent_EventSource_BSTValueRequestEvent_IsPipboyActiveEvent_ctor(Factory* factory, void* source);
 void                BSTEventSource_BSTValueRequestEvent_IsPipboyActiveEvent_RegisterSink(void* items, void* item);
@@ -3451,11 +3661,11 @@ void                BSTEventSource_BSTValueRequestEvent_IsPipboyActiveEvent_Regi
 // Adds the item to the registry, creating the registry on first use.
 void BSTGlobalEvent_RegisterSink_BSTValueRequestEvent_IsPipboyActiveEvent(void* item)
 {
-    Registry* registry = BSTSingletonSDMBase_pinstanceS_227;
+    Registry* registry = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_IsPipboyActiveEvent;
     if (!registry)
     {
-        registry = BSTGlobalEvent_EventSource_BSTValueRequestEvent_IsPipboyActiveEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_125, BSTSingletonSDMBase_pinstanceS_8->source);
-        BSTSingletonSDMBase_pinstanceS_227 = registry;
+        registry = BSTGlobalEvent_EventSource_BSTValueRequestEvent_IsPipboyActiveEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_IsPipboyActiveEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->source);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_IsPipboyActiveEvent = registry;
     }
     BSTEventSource_BSTValueRequestEvent_IsPipboyActiveEvent_RegisterSink(registry->items, item);
 }
@@ -3488,7 +3698,7 @@ struct Node {
 };
 
 // Visits one leaf; 1 stops the walk.
-int lambda_500049ae_operator_call(void* visitor, Leaf* leaf);
+int PipboyManager_lambda_500049ae_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
 int BSVisit_TraverseScenegraphGeometries_lambda_500049ae(Object* object, void* visitor)
@@ -3496,7 +3706,7 @@ int BSVisit_TraverseScenegraphGeometries_lambda_500049ae(Object* object, void* v
     int result = 0;
     if (object) {
         if (Leaf* leaf = object->AsLeaf()) {
-            result = lambda_500049ae_operator_call(visitor, leaf);
+            result = PipboyManager_lambda_500049ae_operator_call(visitor, leaf);
         } else if (Node* node = object->AsNode()) {
             uint32_t count = node->count;
             for (uint32_t i = 0; i < count; ++i) {
@@ -3547,9 +3757,9 @@ struct HubKey {
     char key[8];
 };
 
-extern EventHub* BSTSingletonSDMBase_pinstanceS_227;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_125;
-extern HubKey* BSTSingletonSDMBase_pinstanceS_8;
+extern EventHub* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_IsPipboyActiveEvent;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_IsPipboyActiveEvent;
+extern HubKey* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 EventHub* BSTGlobalEvent_EventSource_BSTValueRequestEvent_IsPipboyActiveEvent_ctor(void* storage, void* key);
 void BSTEventSource_BSTValueRequestEvent_IsPipboyActiveEvent_RegisterSink(void* dispatcher, void* sink);
 
@@ -3571,9 +3781,9 @@ template <>
 BSTValueEventSource<IsPipboyActiveEvent>::BSTValueEventSource(const IsPipboyActiveEvent& initial)
     : current(initial)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_227)
-        BSTSingletonSDMBase_pinstanceS_227 = BSTGlobalEvent_EventSource_BSTValueRequestEvent_IsPipboyActiveEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_125, BSTSingletonSDMBase_pinstanceS_8->key);
-    BSTEventSource_BSTValueRequestEvent_IsPipboyActiveEvent_RegisterSink(BSTSingletonSDMBase_pinstanceS_227->dispatcher, this);
+    if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_IsPipboyActiveEvent)
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_IsPipboyActiveEvent = BSTGlobalEvent_EventSource_BSTValueRequestEvent_IsPipboyActiveEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_IsPipboyActiveEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->key);
+    BSTEventSource_BSTValueRequestEvent_IsPipboyActiveEvent_RegisterSink(BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_IsPipboyActiveEvent->dispatcher, this);
     BSTValueEventSource_IsPipboyActiveEvent_BroadcastEvent(this);
 }
 }   // namespace ns_BSTValueEventSource_IsPipboyActiveEvent_ctor
@@ -3582,7 +3792,7 @@ BSTValueEventSource<IsPipboyActiveEvent>::BSTValueEventSource(const IsPipboyActi
 namespace ns_BSTValueEventSource_IsPipboyActiveEvent_dtor {
 extern "C" void* BSTValueEventSource_IsPipboyActiveEvent_vftable[];
 extern "C" void* BSTEventSink_BSTValueRequestEvent_IsPipboyActiveEvent_vftable[];
-extern "C" uint8_t* BSTSingletonSDMBase_pinstanceS_227;
+extern "C" uint8_t* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_IsPipboyActiveEvent;
 extern "C" void BSTEventSource_BSTValueRequestEvent_IsPipboyActiveEvent_UnregisterSink(void* mgr, void* sink);
 extern "C" void BSSpinLock_Lock(BSSpinLock* lock, uint32_t arg);
 extern "C" void BSTValueEventSource_IsPipboyActiveEvent_BroadcastEvent(void* self);
@@ -3635,8 +3845,8 @@ struct EventSource : EventSink {
 EventSource::~EventSource()
 {
     vtbl = BSTValueEventSource_IsPipboyActiveEvent_vftable;
-    if (BSTSingletonSDMBase_pinstanceS_227) {
-        BSTEventSource_BSTValueRequestEvent_IsPipboyActiveEvent_UnregisterSink(BSTSingletonSDMBase_pinstanceS_227 + 0x10, this);
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_IsPipboyActiveEvent) {
+        BSTEventSource_BSTValueRequestEvent_IsPipboyActiveEvent_UnregisterSink(BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_IsPipboyActiveEvent + 0x10, this);
     }
     {
         AutoSpinLock guard(&lock);
@@ -3667,7 +3877,7 @@ int PipboyListeningFunctor_operator_call(Owner* self, Update* update)
 }   // namespace ns_PipboyListeningFunctor_operator_call
 
 // @f4 0x140c22730
-namespace ns_BSTEventSink_scalar_deleting_dtor_PipboyManager {
+namespace ns_BSTEventSink_scalar_deleting_dtor_IsPipboyActiveEvent {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -3699,7 +3909,7 @@ void* ScalarDeletingDestructor(BSTEventSink<BSTValueRequestEvent<IsPipboyActiveE
     }
     return object;
 }
-}   // namespace ns_BSTEventSink_scalar_deleting_dtor_PipboyManager
+}   // namespace ns_BSTEventSink_scalar_deleting_dtor_IsPipboyActiveEvent
 
 // @f4 0x140c22780
 namespace ns_BSTValueEventSource_IsPipboyActiveEvent_scalar_deleting_dtor {
@@ -3776,9 +3986,9 @@ struct LockedObject {
     BSSpinLock lock;
 };
 
-extern Manager* BSTSingletonSDMBase_pinstanceS_226;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_124;
-extern char* BSTSingletonSDMBase_pinstanceS_8;
+extern Manager* BSTSingletonSDMBase_pinstanceS_EventSource_IsPipboyActiveEvent;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_IsPipboyActiveEvent;
+extern char* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spins);
 Manager* BSTGlobalEvent_EventSource_IsPipboyActiveEvent_ctor(void* table, char* name);
@@ -3807,15 +4017,15 @@ void BSTValueEventSource_IsPipboyActiveEvent_BroadcastEvent(LockedObject* object
         Request request;
         request.value = object->value;
         request.hasValue = 1;
-        if (!BSTSingletonSDMBase_pinstanceS_226)
-            BSTSingletonSDMBase_pinstanceS_226 = BSTGlobalEvent_EventSource_IsPipboyActiveEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_124, BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-        BSTEventSource_IsPipboyActiveEvent_Notify(&BSTSingletonSDMBase_pinstanceS_226->registry, &request);
+        if (!BSTSingletonSDMBase_pinstanceS_EventSource_IsPipboyActiveEvent)
+            BSTSingletonSDMBase_pinstanceS_EventSource_IsPipboyActiveEvent = BSTGlobalEvent_EventSource_IsPipboyActiveEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_IsPipboyActiveEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+        BSTEventSource_IsPipboyActiveEvent_Notify(&BSTSingletonSDMBase_pinstanceS_EventSource_IsPipboyActiveEvent->registry, &request);
     } else {
         Request request;
         request.hasValue = 0;
-        if (!BSTSingletonSDMBase_pinstanceS_226)
-            BSTSingletonSDMBase_pinstanceS_226 = BSTGlobalEvent_EventSource_IsPipboyActiveEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_124, BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-        BSTEventSource_IsPipboyActiveEvent_Notify(&BSTSingletonSDMBase_pinstanceS_226->registry, &request);
+        if (!BSTSingletonSDMBase_pinstanceS_EventSource_IsPipboyActiveEvent)
+            BSTSingletonSDMBase_pinstanceS_EventSource_IsPipboyActiveEvent = BSTGlobalEvent_EventSource_IsPipboyActiveEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_IsPipboyActiveEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+        BSTEventSource_IsPipboyActiveEvent_Notify(&BSTSingletonSDMBase_pinstanceS_EventSource_IsPipboyActiveEvent->registry, &request);
     }
     Release(lock);
 }
@@ -4086,7 +4296,7 @@ void BSTEventSource::BSTEventSource_BSTValueRequestEvent_IsPipboyActiveEvent_Reg
 namespace ns_BSTEventSource_BSTValueRequestEvent_IsPipboyActiveEvent_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_HUDQuickContainerDataModel_4(void* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_BSTValueRequestEvent_IsPipboyActiveEvent(void* array, uint32_t index, uint32_t count);
 }
 
 static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
@@ -4171,7 +4381,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
     } else {
         uint32_t sinkIdx = sinks.Find(sink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_HUDQuickContainerDataModel_4(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_BSTValueRequestEvent_IsPipboyActiveEvent(&sinks, sinkIdx, 1);
         }
     }
 
@@ -4232,67 +4442,67 @@ void InitIdentityMatrix()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_PipboyManager
 
 // @f4 0x142a8fda0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboyManager {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyManager {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyManager();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyManager();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_PipboyManager()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyManager()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyManager);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboyManager
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyManager
 
 // @f4 0x142a8fdb0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboyManager_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyManager {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyManager_2();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyManager();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_PipboyManager_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyManager()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyManager_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboyManager_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyManager
 
 // @f4 0x142a8fdc0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboyManager_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_PipboyManager {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyManager_3();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_PipboyManager();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_PipboyManager_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_PipboyManager()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyManager_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_PipboyManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboyManager_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_PipboyManager
 
 // @f4 0x142a8fdd0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboyManager_4 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PipboyManager {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyManager_4();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PipboyManager();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_PipboyManager_4()
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PipboyManager()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyManager_4);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PipboyManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboyManager_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PipboyManager
 
 // @f4 0x142a8fde0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboyManager_5 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_PipboyManager {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyManager_5();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_PipboyManager();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_PipboyManager_5()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_PipboyManager()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyManager_5);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_PipboyManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboyManager_5
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_PipboyManager
 
 // @f4 0x142a8fdf0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboyManager_6 {
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyManager_6;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PipboyManager {
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PipboyManager;
 void atexit_atonexit(void *object);
 
-void init_BSResource_StreamerTraits_MaxKeyValue_PipboyManager_6() { atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyManager_6); }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboyManager_6
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PipboyManager() { atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PipboyManager); }
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PipboyManager
 
 // @f4 0x142a8fe00
 namespace ns_init_DEG_15_PipboyManager {
@@ -4320,9 +4530,9 @@ void init_DEG_1_PipboyManager()
 // @f4 0x142a8fe40
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyManager {
 extern char EmptyIdentifierSC_PipboyManager;
-void SubgraphIdentifier_ctor_u_int64(void *object, int value);
+void SubgraphIdentifier_ctor_uint64(void *object, int value);
 
-void init_SubgraphDataUtils_EmptyIdentifierSC_PipboyManager() { SubgraphIdentifier_ctor_u_int64(&EmptyIdentifierSC_PipboyManager, 0); }
+void init_SubgraphDataUtils_EmptyIdentifierSC_PipboyManager() { SubgraphIdentifier_ctor_uint64(&EmptyIdentifierSC_PipboyManager, 0); }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyManager
 
 // @f4 0x142a8feb0
@@ -4401,14 +4611,14 @@ void init_screenDustGeomName()
 namespace ns_init_standardScreenGeomName {
 class BSFixedString;
 
-extern BSFixedString standardScreenGeomName_PipboyManager;
+extern BSFixedString standardScreenGeomName;
 extern void BSFixedString_ctor_char(BSFixedString* value, const char* text);
 extern void atexit_standardScreenGeomName();
 extern int atexit_atonexit(void (*cleanup)());
 
 void init_standardScreenGeomName()
 {
-    BSFixedString_ctor_char(&standardScreenGeomName_PipboyManager, "Screen:0");
+    BSFixedString_ctor_char(&standardScreenGeomName, "Screen:0");
     atexit_atonexit(atexit_standardScreenGeomName);
 }
 }   // namespace ns_init_standardScreenGeomName
@@ -4642,12 +4852,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -4659,58 +4869,58 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyManager
 
 // @f4 0x142bd2bc0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyManager {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyManager()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyManager
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyManager
 
 // @f4 0x142bd2bd0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyManager_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyManager_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyManager_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyManager
 
 // @f4 0x142bd2be0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyManager_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_PipboyManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyManager_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_PipboyManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyManager_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_PipboyManager
 
 // @f4 0x142bd2bf0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyManager_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PipboyManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyManager_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PipboyManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyManager_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PipboyManager
 
 // @f4 0x142bd2c00
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyManager_5 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_PipboyManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyManager_5()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_PipboyManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyManager_5
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_PipboyManager
 
 // @f4 0x142bd2c10
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyManager_6 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PipboyManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyManager_6()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PipboyManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyManager_6
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PipboyManager
 
 // @f4 0x142bd3520
 namespace ns_atexit_screenDustGeomName {
@@ -4726,10 +4936,10 @@ void atexit_screenDustGeomName() { BSFixedString_dtor(&screenDustGeomName_Pipboy
 namespace ns_atexit_standardScreenGeomName {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char standardScreenGeomName_PipboyManager;
+extern char standardScreenGeomName;
 void BSFixedString_dtor(void *object);
 
-void atexit_standardScreenGeomName() { BSFixedString_dtor(&standardScreenGeomName_PipboyManager); }
+void atexit_standardScreenGeomName() { BSFixedString_dtor(&standardScreenGeomName); }
 }   // namespace ns_atexit_standardScreenGeomName
 
 // @f4 0x142bd3540

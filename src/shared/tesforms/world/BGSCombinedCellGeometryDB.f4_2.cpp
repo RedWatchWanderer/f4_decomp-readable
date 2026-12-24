@@ -8,7 +8,7 @@
 #include <intrin.h>
 
 // @f4 0x1403640e0
-namespace ns_BGSCombinedCellGeometryDB_LoadTask_ctor_BGSCombinedCellGeometryDB {
+namespace ns_BGSCombinedCellGeometryDB_LoadTask_ctor_ExtraCombinedRefs {
 class ExtraCombinedRefs;
 class BSGeometry;
 class BSFadeNode;
@@ -95,7 +95,7 @@ private:
     unsigned char queueTail[0xc];
 };
 
-extern const unsigned char BSTScatterTableKernel_deadbeef_81[];
+extern const unsigned char BSTScatterTableKernel_deadbeef_BSFadeNode[];
 
 struct ClonedGeometryMap {
     uint32_t tableState;
@@ -106,7 +106,7 @@ struct ClonedGeometryMap {
     uint64_t allocatorState;
     void* entries;
 
-    ClonedGeometryMap() : capacity(0), freeCount(0), freeIndex(0), sentinel(BSTScatterTableKernel_deadbeef_81), entries(nullptr) {}
+    ClonedGeometryMap() : capacity(0), freeCount(0), freeIndex(0), sentinel(BSTScatterTableKernel_deadbeef_BSFadeNode), entries(nullptr) {}
     ~ClonedGeometryMap();
 };
 
@@ -158,10 +158,10 @@ LoadTask::LoadTask(GeometryHandle&& entry, unsigned int cellID, const ExtraCombi
     : ModelCollection(priority), combinedRefIDs(refs->combinedRefIDs), geometry(static_cast<GeometryHandle&&>(entry)),
       visibility(nullptr), loadContext(nullptr), loadedCount(0), cellID(cellID), requestIndex(-1) {}
 }
-}   // namespace ns_BGSCombinedCellGeometryDB_LoadTask_ctor_BGSCombinedCellGeometryDB
+}   // namespace ns_BGSCombinedCellGeometryDB_LoadTask_ctor_ExtraCombinedRefs
 
 // @f4 0x1403641f0
-namespace ns_BGSCombinedCellGeometryDB_LoadTask_ctor_BGSCombinedCellGeometryDB_2 {
+namespace ns_BGSCombinedCellGeometryDB_LoadTask_ctor {
 // src: PC_PDB_2019 0x1403641f0
 
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* p);
@@ -266,7 +266,7 @@ class BSFadeNode;
 template <class T> class NiPointer { public: T* m_pObject; };
 struct BSTDefaultScatterTable {};
 
-extern "C" const uint32_t BSTScatterTableKernel_deadbeef_81;
+extern "C" const uint32_t BSTScatterTableKernel_deadbeef_BSFadeNode;
 
 template <class K, class V, class Table>
 class BSTHashMap {
@@ -275,7 +275,7 @@ public:
         : unk0C(0)
         , unk10(0)
         , unk14(0)
-        , sentinel(&BSTScatterTableKernel_deadbeef_81)
+        , sentinel(&BSTScatterTableKernel_deadbeef_BSFadeNode)
         , unk28(0)
     {
     }
@@ -337,18 +337,18 @@ namespace BGSCombinedCellGeometryDB {
     {
     }
 }
-}   // namespace ns_BGSCombinedCellGeometryDB_LoadTask_ctor_BGSCombinedCellGeometryDB_2
+}   // namespace ns_BGSCombinedCellGeometryDB_LoadTask_ctor
 
 // @f4 0x140364600
 namespace ns_BGSCombinedCellGeometryDB_Unpacker_ThreadData_ctor {
-extern const void* BSTCommonStaticMessageQueue_vftable_3[];
-void BSTLocklessQueue_ObjQueueBase_ctor_BGSCombinedCellGeometryDB_2(void*);
-struct QueueStorage { QueueStorage() { BSTLocklessQueue_ObjQueueBase_ctor_BGSCombinedCellGeometryDB_2(this); } char storage[394240]; };
+extern const void* BSTCommonStaticMessageQueue_vftable_ModelDB[];
+void BSTLocklessQueue_ObjQueueBase_ctor_BGSCombinedCellGeometryDB_ModelDB_StorageType_16384(void*);
+struct QueueStorage { QueueStorage() { BSTLocklessQueue_ObjQueueBase_ctor_BGSCombinedCellGeometryDB_ModelDB_StorageType_16384(this); } char storage[394240]; };
 struct StaticMessageQueueABI {
     const void* const* vtable;
     __declspec(align(128)) char QueueBuffer[394240];
     QueueStorage* pLLQueue;
-    StaticMessageQueueABI():vtable(BSTCommonStaticMessageQueue_vftable_3) { pLLQueue=new(QueueBuffer) QueueStorage; }
+    StaticMessageQueueABI():vtable(BSTCommonStaticMessageQueue_vftable_ModelDB) { pLLQueue=new(QueueBuffer) QueueStorage; }
 };
 class BSSemaphore {
 public:

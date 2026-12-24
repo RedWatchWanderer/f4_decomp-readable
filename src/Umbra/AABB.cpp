@@ -6,13 +6,15 @@
 #include "NiExtraData.h"
 #include "NiPoint3.h"
 #include <stdint.h>
+#include <xmmintrin.h>
 #include <float.h>
+#include <emmintrin.h>
 #include <stdlib.h>
 #include <intrin.h>
 #include <math.h>
 
 // @f4 0x1428a2e20
-namespace ns_Umbra_AABB_ctor_Umbra_Vector3_Umbra_Vector3 {
+namespace ns_Umbra_AABB_ctor_Vector3 {
 struct Point3
 {
     float x;
@@ -26,7 +28,7 @@ struct Segment
     Point3 end;
 };
 
-Segment* Umbra_AABB_ctor_Umbra_Vector3_Umbra_Vector3(Segment* segment, const Point3* start, const Point3* end)
+Segment* Umbra_AABB_ctor_Vector3(Segment* segment, const Point3* start, const Point3* end)
 {
     segment->start.x = 0.0f;
     segment->start.y = 0.0f;
@@ -45,17 +47,17 @@ Segment* Umbra_AABB_ctor_Umbra_Vector3_Umbra_Vector3(Segment* segment, const Poi
 
     return segment;
 }
-}   // namespace ns_Umbra_AABB_ctor_Umbra_Vector3_Umbra_Vector3
+}   // namespace ns_Umbra_AABB_ctor_Vector3
 
 // @f4 0x1428a2e60
-namespace ns_Umbra_AABB_ctor_void {
+namespace ns_Umbra_AABB_ctor {
 struct Bounds {
     float min[3];
     float max[3];
 };
 
 // Resets to an empty box (min at +FLT_MAX, max at -FLT_MAX).
-Bounds* Umbra_AABB_ctor_void(Bounds* bounds)
+Bounds* Umbra_AABB_ctor(Bounds* bounds)
 {
     bounds->min[0] = 3.402823466e+38f;
     bounds->min[1] = 3.402823466e+38f;
@@ -65,7 +67,7 @@ Bounds* Umbra_AABB_ctor_void(Bounds* bounds)
     bounds->max[2] = -3.402823466e+38f;
     return bounds;
 }
-}   // namespace ns_Umbra_AABB_ctor_void
+}   // namespace ns_Umbra_AABB_ctor
 
 // @f4 0x1428a4240
 namespace ns_Umbra_AABB_getMax {
@@ -86,6 +88,31 @@ void* Umbra_AABB_getMin(void* self) {
     return self;
 }
 }   // namespace ns_Umbra_AABB_getMin
+
+// @f4 0x1428a8ae0
+namespace ns_Umbra_AABB_operator_assign {
+struct DataBlock
+{
+    uint32_t field00;
+    uint32_t field04;
+    uint32_t field08;
+    uint32_t field0c;
+    uint32_t field10;
+    uint32_t field14;
+};
+
+extern "C" DataBlock* Umbra_AABB_operator_assign(DataBlock* dest, DataBlock* src)
+{
+    dest->field00 = src->field00;
+    dest->field04 = src->field04;
+    dest->field08 = src->field08;
+    dest->field0c = src->field0c;
+    dest->field10 = src->field10;
+    dest->field14 = src->field14;
+
+    return dest;
+}
+}   // namespace ns_Umbra_AABB_operator_assign
 
 // @f4 0x1428af080
 namespace ns_Umbra_AABB_grow {

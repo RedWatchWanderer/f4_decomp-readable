@@ -471,15 +471,15 @@ typedef enum XML_Error PTRCALL Processor(XML_Parser parser,
 Processor entityValueProcessor;
 
 /* expat declares processXmlDecl static (file-local); the game calls it out of line, so it is declared here without static, because C cannot declare a static function without its body. */
-// processXmlDecl (src: expat 2.1.0 xmlparse.c), declared and called through its placeholder processXmlDecl_2: the shared symbol map does not name it
+// processXmlDecl (src: expat 2.1.0 xmlparse.c), declared and called through its placeholder processXmlDecl: the shared symbol map does not name it
 enum XML_Error
-processXmlDecl_2(XML_Parser parser, int isGeneralTextEntity,
+processXmlDecl(XML_Parser parser, int isGeneralTextEntity,
                const char *s, const char *next);
 
 /* expat declares storeEntityValue static (file-local); the game calls it out of line, so it is declared here without static, because C cannot declare a static function without its body. */
-// storeEntityValue (src: expat 2.1.0 xmlparse.c), declared and called through its placeholder storeEntityValue_2: the shared symbol map does not name it
+// storeEntityValue (src: expat 2.1.0 xmlparse.c), declared and called through its placeholder storeEntityValue: the shared symbol map does not name it
 enum XML_Error
-storeEntityValue_2(XML_Parser parser, const ENCODING *enc, const char *start,
+storeEntityValue(XML_Parser parser, const ENCODING *enc, const char *start,
                  const char *end);
 
 struct XML_ParserStruct {
@@ -625,11 +625,11 @@ entityValueInitProcessor(XML_Parser parser,
         break;
       }
       /* found end of entity value - can store it now */
-      return storeEntityValue_2(parser, encoding, s, end);
+      return storeEntityValue(parser, encoding, s, end);
     }
     else if (tok == XML_TOK_XML_DECL) {
       enum XML_Error result;
-      result = processXmlDecl_2(parser, 0, start, next);
+      result = processXmlDecl(parser, 0, start, next);
       if (result != XML_ERROR_NONE)
         return result;
       switch (ps_parsing) {

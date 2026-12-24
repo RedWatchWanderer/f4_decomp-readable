@@ -488,12 +488,12 @@ template <class Event>
 class BSTEventSource;
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -534,12 +534,12 @@ template <class Event>
 class BSTEventSource;
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -580,12 +580,12 @@ template <class Event>
 class BSTEventSource;
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -1807,7 +1807,7 @@ void TESObjectREFR_Events_SendOnSpeechChallengeAvailable(const ObjectRef* refere
 }   // namespace ns_TESObjectREFR_Events_SendOnSpeechChallengeAvailable
 
 // @f4 0x1404666e0
-namespace ns_BSStorage_ReadString_BSFixedStringCS_bool {
+namespace ns_BSStorage_ReadString_BSFixedStringCS {
 struct BSIntrusiveRefCounted
 {
     mutable unsigned int refCount;
@@ -1905,4 +1905,4 @@ BSStorageDefs::ErrorCode BSStorage::ReadString(BSFixedStringCS& arkValue, bool a
     }
     return result;
 }
-}   // namespace ns_BSStorage_ReadString_BSFixedStringCS_bool
+}   // namespace ns_BSStorage_ReadString_BSFixedStringCS

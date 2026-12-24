@@ -335,15 +335,15 @@ template <class T> struct NiPointer
     }
 };
 
-class Base_BSOcclusionPlane_ctor_void : public NiRefObject
+class Base_BSOcclusionPlane_ctor : public NiRefObject
 {
 public:
-    Base_BSOcclusionPlane_ctor_void() throw();
+    Base_BSOcclusionPlane_ctor() throw();
     char pad10[0x130 - 0x10];
 };
 
 // src: RTTI
-class BSPortal : public Base_BSOcclusionPlane_ctor_void
+class BSPortal : public Base_BSOcclusionPlane_ctor
 {
 public:
     BSPortal() throw() { shared.object = 0; second = 0; first = 0; shared.reset(); }
@@ -389,7 +389,7 @@ BSPortal* BSPortal::Clone()
 }   // namespace ns_BSPortal_CreateClone
 
 // @f4 0x141ccb450
-namespace ns_BSPortal_ctor_void {
+namespace ns_BSPortal_ctor {
 struct PortalDispatch;
 struct RoomNode
 {
@@ -451,11 +451,11 @@ struct Portal : OcclusionPlane
 };
 
 extern const PortalDispatch BSPortal_vftable;
-void BSOcclusionPlane_ctor_void(OcclusionPlane* plane);
+void BSOcclusionPlane_ctor(OcclusionPlane* plane);
 
 Portal* Portal::BSPortal_ctor()
 {
-    BSOcclusionPlane_ctor_void(this);
+    BSOcclusionPlane_ctor(this);
     dispatch = &BSPortal_vftable;
     connectedRoom.RoomReference::RoomReference();
     portalGraph = 0;
@@ -463,7 +463,7 @@ Portal* Portal::BSPortal_ctor()
     connectedRoom.Reset();
     return this;
 }
-}   // namespace ns_BSPortal_ctor_void
+}   // namespace ns_BSPortal_ctor
 
 // @f4 0x141ccb4b0
 namespace ns_BSPortalSharedNode_scalar_deleting_dtor {
@@ -548,3 +548,33 @@ extern "C" int32_t BSMultiBoundNode_QCullResult(TargetStruct* self)
     return 0;
 }
 }   // namespace ns_BSMultiBoundNode_QCullResult
+
+// @f4 0x142af4bd0
+namespace ns_init_BSPortal_ms_RTTI {
+struct TypeRegistration;
+struct TypeInfo;
+extern TypeRegistration BSPortal_ms_RTTI;
+extern TypeInfo BSOcclusionPlane_ms_RTTI;
+void NiRTTI_ctor(TypeRegistration* registration, const char* name, TypeInfo* info);
+
+// Registers the BSPortal type by name.  src: STRING "BSPortal"
+void init_BSPortal_ms_RTTI()
+{
+    NiRTTI_ctor(&BSPortal_ms_RTTI, "BSPortal", &BSOcclusionPlane_ms_RTTI);
+}
+}   // namespace ns_init_BSPortal_ms_RTTI
+
+// @f4 0x142af4bf0
+namespace ns_init_BSPortalSharedNode_ms_RTTI {
+struct TypeRegistration;
+struct TypeInfo;
+extern TypeRegistration BSPortalSharedNode_ms_RTTI;
+extern TypeInfo NiNode_ms_RTTI;
+void NiRTTI_ctor(TypeRegistration* registration, const char* name, TypeInfo* info);
+
+// Registers the BSPortalSharedNode type by name.  src: STRING "BSPortalSharedNode"
+void init_BSPortalSharedNode_ms_RTTI()
+{
+    NiRTTI_ctor(&BSPortalSharedNode_ms_RTTI, "BSPortalSharedNode", &NiNode_ms_RTTI);
+}
+}   // namespace ns_init_BSPortalSharedNode_ms_RTTI

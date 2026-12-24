@@ -19,7 +19,7 @@ namespace ns_NVFlex_DebrisInstanceManager_AddDebrisInstance {
 
 extern unsigned char bNVFlexInstanceDebris_uValue_str;
 extern unsigned __int64 TaskQueueInterface_pInstance;
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned int* apCRC, unsigned __int64 auiData, unsigned int auiStart);
+void BSCRC32_GenerateCRC_uint64(unsigned int* apCRC, unsigned __int64 auiData, unsigned int auiStart);
 
 class NiAVObject;
 class NiNode;
@@ -75,7 +75,7 @@ struct BSTScatterTableDefaultHashPolicy
     unsigned int operator()(const KeyT& arKey) const
     {
         unsigned int uiHash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(&uiHash, arKey, 0);
+        BSCRC32_GenerateCRC_uint64(&uiHash, arKey, 0);
         return uiHash;
     }
 };
@@ -206,7 +206,7 @@ struct BSTScatterTableBase : public BSTScatterTableKernel<Traits>
     bool GetAt(KeyType arKey, ValueType& arValue) const
     {
         unsigned int uiHash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(&uiHash, arKey, 0);
+        BSCRC32_GenerateCRC_uint64(&uiHash, arKey, 0);
         EntryType* pEntry = BSTScatterTableKernel<Traits>::GetAt(kAllocator.pTable, uiHash, arKey);
         bool bFound = pEntry != 0;
         if (bFound)
@@ -217,7 +217,7 @@ struct BSTScatterTableBase : public BSTScatterTableKernel<Traits>
     void SetAt(const KeyType& arKey, const ValueType& arValue)
     {
         unsigned int uiHash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(&uiHash, arKey, 0);
+        BSCRC32_GenerateCRC_uint64(&uiHash, arKey, 0);
         typename BSTScatterTableKernel<Traits>::NoOpPreviousValueFunctor kFunctor;
         while (!BSTScatterTableKernel<Traits>::SetAt(kAllocator.pTable, uiHash, arKey, arValue, kFunctor))
             Rehash();
@@ -320,7 +320,7 @@ void DebrisInstanceManager::AddDebrisInstance(NiAVObject* node)
                     TaskQueueInterface_QueueNodeAttach(TaskQueueInterface_pInstance, instanceGroup, pDebrisNode, true, false);
                     unsigned long long key2 = instance->groupKey;
                     unsigned int hash;
-                    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key2, 0);
+                    BSCRC32_GenerateCRC_uint64(&hash, key2, 0);
                     const unsigned int crc2 = hash;
                     InstanceGroupMap::NoOpPreviousValueFunctor kFunctor;
                     while (!groups.BSTScatterTableKernel::SetAt(groups.kAllocator.pTable, crc2, key2, instanceGroup, kFunctor))

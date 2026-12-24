@@ -3,7 +3,7 @@
 #include <intrin.h>
 
 // @f4 0x141f947f0
-namespace ns_hknpTyremarksInfo_ctor_hknpVehicleData_int {
+namespace ns_hknpTyremarksInfo_ctor_hknpVehicleData {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;  // hkMemoryRouter::s_memoryRouter (TLS slot of the thread's router)
@@ -153,7 +153,7 @@ hknpTyremarksInfo::hknpTyremarksInfo(const hknpVehicleData& data, int num_points
         m_tyremarksWheel[i] = tyremarksWheel;
     }
 }
-}   // namespace ns_hknpTyremarksInfo_ctor_hknpVehicleData_int
+}   // namespace ns_hknpTyremarksInfo_ctor_hknpVehicleData
 
 // @f4 0x141f948f0
 namespace ns_hknpTyremarksInfo_dtor {

@@ -1,364 +1,182 @@
 // Functions of shared/tesforms/world/TESObjectCELL_Reference in the original source (src: PDB 1.10.155).
-#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include <cstdint>
 #include "BSTArray.h"
-#include <memory>
 
-// @f4 0x1403e9130
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_BSTSingletonSDM_KillSDM_TESObjectCELL_Reference {
-// The shared header's own switch: it declares the array base's and the heap allocator's destructors, which the game's
-// code calls.
-#define BSTARRAY_SPECIAL_MEMBERS
+// @f4 0x1403e7710
+namespace ns_QueuedCellAttachManager_dtor {
+class TESObjectREFR;
 
-// src: PDB 1.10.155 (function name; class, base, member, method and parameter names, layouts)
-
-namespace
-{
-class QueuedCellAttachManager;
-}
-
-// pinstanceS (src: PDB 1.10.155), the function-local static of the singleton base's QInstancePtr: the queued cell
-// attach manager; the shared map does not name it
-extern QueuedCellAttachManager* BSTSingletonSDMBase_pinstanceS_69;
-
-// src: PDB 1.10.155 (the traits, the static-buffer policy's Destroy, the singleton base with its policy as its private
-// base, QInstancePtr and KillSDM, the singleton with KillSDM)
-template <class T, class Op>
-struct BSTSDMTraits
-{
+template <unsigned int A, unsigned int B>
+class BSUntypedPointerHandle {
+public:
+    uint32_t value;
 };
+
+template <class T, class H>
+class BSPointerHandle {
+public:
+    uint32_t value;
+};
+
+typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
 
 template <class T>
-struct BSTSingletonSDMOpStaticBuffer
-{
-    static void Destroy(T* apPtr) { apPtr->~T(); }
-};
+struct BSTScatterTableDefaultHashPolicy {};
+
+struct BSTScatterTableDefaultKVStorage {};
+
+template <class K, class V, class Storage>
+struct BSTScatterTableEntry {};
+
+template <class Entry>
+struct BSTScatterTableHeapAllocator {};
+
+template <class K, class V, class Storage, class HashPolicy, class Allocator, unsigned int N>
+struct BSTScatterTableTraits {};
 
 template <class Traits>
-struct BSTSingletonSDMBase;
+class BSTScatterTableBase {
+protected:
+    ~BSTScatterTableBase();
+};
 
-template <class T, class Op>
-struct BSTSingletonSDMBase<BSTSDMTraits<T, Op> > : public BSTSDMTraits<T, Op>, private Op
-{
-    // The function-local static of QInstancePtr, read through its placeholder because the checker binds only
-    // placeholders (the template has one instance here); it is zero-initialized, so there is no guard or registration
-    // to write.
-    static T*& QInstancePtr() { return BSTSingletonSDMBase_pinstanceS_69; }
+typedef BSTScatterTableBase<
+    BSTScatterTableTraits<
+        RefHandle,
+        uint32_t,
+        BSTScatterTableDefaultKVStorage,
+        BSTScatterTableDefaultHashPolicy<RefHandle>,
+        BSTScatterTableHeapAllocator<
+            BSTScatterTableEntry<RefHandle, uint32_t, BSTScatterTableDefaultKVStorage>
+        >,
+        8
+    >
+> MapBase;
 
-    static void KillSDM()
-    {
-        if (QInstancePtr())
-        {
-            Op::Destroy(QInstancePtr());
-            QInstancePtr() = 0;
-        }
+struct Map : public MapBase {
+    ~Map() {}
+};
+
+extern "C" void BSTArray_Clear_QueuedNodeAttaches(void*, bool);
+extern "C" void BSTArrayHeapAllocator_dtor(void*);
+extern "C" void BSTArrayBase_dtor(void*);
+
+extern uint64_t BSTSingletonSDMBase_pinstanceS_QueuedCellAttachManager;
+
+struct ArrWrap {
+    BSTArrayHeapAllocator alloc;
+    BSTArrayBase base;
+    ~ArrWrap() {
+        BSTArray_Clear_QueuedNodeAttaches(this, true);
+        BSTArrayBase_dtor(&base);
+        BSTArrayHeapAllocator_dtor(&alloc);
     }
 };
 
-template <class T, template <class> class Op>
-struct BSTSingletonSDM : public BSTSingletonSDMBase<BSTSDMTraits<T, Op<T> > >
-{
-    static void KillSDM();
+struct SingletonBase {
+    ~SingletonBase() {
+        BSTSingletonSDMBase_pinstanceS_QueuedCellAttachManager = 0;
+    }
 };
 
-// src: PDB 1.10.155 (the handle's bits); private stand-ins until include/ has them
-template <int IndexBitCount, int AgeBitCount>
-class BSUntypedPointerHandle
-{
-    unsigned int iBits;
+struct RefTracker : public SingletonBase {
+    uint64_t pad00;
+    ArrWrap arr;
+    uint8_t pad20[8];
+    Map map;
+
+    ~RefTracker();
 };
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
+RefTracker::~RefTracker() {}
+}   // namespace ns_QueuedCellAttachManager_dtor
 
+// @f4 0x1403e8980
+namespace ns_BSTSingletonSDMOpStaticBuffer_QueuedCellAttachManager_Destroy {
 class TESObjectREFR;
 
-// src: PDB 1.10.155 (the hash map's layering: the map traits, the map base with the map policy as its second base,
-// the scatter table, its base and kernel, the kernel's first base being the table traits; the base's destructor)
-template <class KeyType, class T, class KVSPolicy, class HashPolicy, class EntryAllocator, unsigned int Count>
-struct BSTScatterTableTraits
-{
-};
-
-struct BSTScatterTableDefaultKVStorage;
-
-template <class KeyType>
-struct BSTScatterTableDefaultHashPolicy
-{
-};
-
-template <class KeyType, class T, class KVSPolicy>
-struct BSTScatterTableEntry
-{
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
-};
-
-template <class Traits>
-class BSTScatterTableKernel : public Traits
-{
-protected:
-    uint64_t unknown000[0x3];
-};
-
-template <class Traits>
-class BSTScatterTableBase : protected BSTScatterTableKernel<Traits>
-{
-protected:
-    ~BSTScatterTableBase();
-
-    uint64_t unknown018[0x2];
-};
-
-template <class KeyType, class T, class KVSPolicy, template <class> class HashPolicy,
-          template <class> class EntryAllocator, unsigned int Count>
-class BSTScatterTable
-    : public BSTScatterTableBase<BSTScatterTableTraits<KeyType, T, KVSPolicy, HashPolicy<KeyType>,
-                                                       EntryAllocator<BSTScatterTableEntry<KeyType, T, KVSPolicy> >, Count> >
-{
-};
-
-template <class KeyType, class T>
-class BSTDefaultScatterTable : public BSTScatterTable<KeyType, T, BSTScatterTableDefaultKVStorage,
-                                                      BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>
-{
-};
-
-template <class KeyType, class T, class Policy>
-struct BSTHashMapTraits
-{
-};
-
-template <class Traits>
-class BSTHashMapBase;
-
-template <class KeyType, class T, class Policy>
-class BSTHashMapBase<BSTHashMapTraits<KeyType, T, Policy> > : public BSTHashMapTraits<KeyType, T, Policy>, private Policy
-{
-};
-
-template <class KeyType, class T, template <class, class> class Policy>
-class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<KeyType, T, Policy<KeyType, T> > >
-{
-};
-
-// src: PDB 1.10.155 (the array over the shared BSTArray.h base types; its destructor clears it and frees the block);
-// Clear's instance has no map name and is declared under its placeholder
-template <class T, class BlockAllocator>
-class BSTArray : protected BlockAllocator, public BSTArrayBase
-{
+template <unsigned int A, unsigned int B>
+class BSUntypedPointerHandle {
 public:
-    ~BSTArray() { Clear(true); }
-
-    // BSTArray::Clear (src: PDB 1.10.155)
-    void Clear(bool abFreeMemory);
+    uint32_t value;
 };
 
-namespace
-{
-class QueuedNodeAttaches;
-
-// src: PDB 1.10.155 (base, members); a private stand-in until include/ has it. The destructor is the compiler's.
-class QueuedCellAttachManager : public BSTSingletonSDM<QueuedCellAttachManager, BSTSingletonSDMOpStaticBuffer>
-{
-    BSTArray<std::unique_ptr<QueuedNodeAttaches>, BSTArrayHeapAllocator> QueuedAttaches;
-    BSTHashMap<BSPointerHandle<TESObjectREFR>, unsigned int, BSTDefaultScatterTable> QueuedReferenceMap;
-    uint8_t unknown050[0x8];
+template <class T, class H>
+class BSPointerHandle {
+public:
+    uint32_t value;
 };
-}
 
-// src: PDB 1.10.155 (function name)
-// The instance is written as its explicit specialization; the body is the template's: the base destroys the instance in
-// its static buffer, if there is one, and clears the pointer.
-template <>
-void BSTSingletonSDM<QueuedCellAttachManager, BSTSingletonSDMOpStaticBuffer>::KillSDM()
-{
-    BSTSingletonSDMBase<BSTSDMTraits<QueuedCellAttachManager, BSTSingletonSDMOpStaticBuffer<QueuedCellAttachManager> > >::
-        KillSDM();
-}
-}   // namespace ns_BSTSingletonSDM_KillSDM_TESObjectCELL_Reference
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
-
-// @f4 0x1403e9180
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_BSTSingletonSDMBase_KillSDM_TESObjectCELL_Reference {
-// The shared header's own switch: it declares the array base's and the heap allocator's destructors, which the game's
-// code calls.
-#define BSTARRAY_SPECIAL_MEMBERS
-
-// src: PDB 1.10.155 (function name; class, base, member, method and parameter names, layouts)
-
-namespace
-{
-class QueuedCellAttachManager;
-}
-
-// pinstanceS (src: PDB 1.10.155), the function-local static of the singleton base's QInstancePtr: the queued cell
-// attach manager; the shared map does not name it
-extern QueuedCellAttachManager* BSTSingletonSDMBase_pinstanceS_69;
-
-// src: PDB 1.10.155 (the traits, the static-buffer policy's Destroy, the singleton base with its policy as its private
-// base, QInstancePtr and KillSDM, the singleton with KillSDM)
-template <class T, class Op>
-struct BSTSDMTraits
-{
-};
+typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
 
 template <class T>
-struct BSTSingletonSDMOpStaticBuffer
-{
-    static void Destroy(T* apPtr) { apPtr->~T(); }
-};
+struct BSTScatterTableDefaultHashPolicy {};
 
-template <class Traits>
-struct BSTSingletonSDMBase;
+struct BSTScatterTableDefaultKVStorage {};
 
-template <class T, class Op>
-struct BSTSingletonSDMBase<BSTSDMTraits<T, Op> > : public BSTSDMTraits<T, Op>, private Op
-{
-    // The function-local static of QInstancePtr, read through its placeholder because the checker binds only
-    // placeholders (the template has one instance here); it is zero-initialized, so there is no guard or registration
-    // to write.
-    static T*& QInstancePtr() { return BSTSingletonSDMBase_pinstanceS_69; }
-
-    static void KillSDM();
-};
-
-template <class T, template <class> class Op>
-struct BSTSingletonSDM : public BSTSingletonSDMBase<BSTSDMTraits<T, Op<T> > >
-{
-    static void KillSDM();
-};
-
-// src: PDB 1.10.155 (the handle's bits); private stand-ins until include/ has them
-template <int IndexBitCount, int AgeBitCount>
-class BSUntypedPointerHandle
-{
-    unsigned int iBits;
-};
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
-
-class TESObjectREFR;
-
-// src: PDB 1.10.155 (the hash map's layering: the map traits, the map base with the map policy as its second base,
-// the scatter table, its base and kernel, the kernel's first base being the table traits; the base's destructor)
-template <class KeyType, class T, class KVSPolicy, class HashPolicy, class EntryAllocator, unsigned int Count>
-struct BSTScatterTableTraits
-{
-};
-
-struct BSTScatterTableDefaultKVStorage;
-
-template <class KeyType>
-struct BSTScatterTableDefaultHashPolicy
-{
-};
-
-template <class KeyType, class T, class KVSPolicy>
-struct BSTScatterTableEntry
-{
-};
+template <class K, class V, class Storage>
+struct BSTScatterTableEntry {};
 
 template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
-};
+struct BSTScatterTableHeapAllocator {};
+
+template <class K, class V, class Storage, class HashPolicy, class Allocator, unsigned int N>
+struct BSTScatterTableTraits {};
 
 template <class Traits>
-class BSTScatterTableKernel : public Traits
-{
-protected:
-    uint64_t unknown000[0x3];
-};
-
-template <class Traits>
-class BSTScatterTableBase : protected BSTScatterTableKernel<Traits>
-{
+class BSTScatterTableBase {
 protected:
     ~BSTScatterTableBase();
-
-    uint64_t unknown018[0x2];
 };
 
-template <class KeyType, class T, class KVSPolicy, template <class> class HashPolicy,
-          template <class> class EntryAllocator, unsigned int Count>
-class BSTScatterTable
-    : public BSTScatterTableBase<BSTScatterTableTraits<KeyType, T, KVSPolicy, HashPolicy<KeyType>,
-                                                       EntryAllocator<BSTScatterTableEntry<KeyType, T, KVSPolicy> >, Count> >
-{
+typedef BSTScatterTableBase<
+    BSTScatterTableTraits<
+        RefHandle,
+        uint32_t,
+        BSTScatterTableDefaultKVStorage,
+        BSTScatterTableDefaultHashPolicy<RefHandle>,
+        BSTScatterTableHeapAllocator<
+            BSTScatterTableEntry<RefHandle, uint32_t, BSTScatterTableDefaultKVStorage>
+        >,
+        8
+    >
+> MapBase;
+
+struct Map : public MapBase {
+    ~Map() {}
 };
 
-template <class KeyType, class T>
-class BSTDefaultScatterTable : public BSTScatterTable<KeyType, T, BSTScatterTableDefaultKVStorage,
-                                                      BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>
-{
-};
+extern "C" void BSTArray_Clear_QueuedNodeAttaches(void*, bool);
+extern "C" void BSTArrayHeapAllocator_dtor(void*);
+extern "C" void BSTArrayBase_dtor(void*);
 
-template <class KeyType, class T, class Policy>
-struct BSTHashMapTraits
-{
-};
+extern uint64_t BSTSingletonSDMBase_pinstanceS_QueuedCellAttachManager;
 
-template <class Traits>
-class BSTHashMapBase;
-
-template <class KeyType, class T, class Policy>
-class BSTHashMapBase<BSTHashMapTraits<KeyType, T, Policy> > : public BSTHashMapTraits<KeyType, T, Policy>, private Policy
-{
-};
-
-template <class KeyType, class T, template <class, class> class Policy>
-class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<KeyType, T, Policy<KeyType, T> > >
-{
-};
-
-// src: PDB 1.10.155 (the array over the shared BSTArray.h base types; its destructor clears it and frees the block);
-// Clear's instance has no map name and is declared under its placeholder
-template <class T, class BlockAllocator>
-class BSTArray : protected BlockAllocator, public BSTArrayBase
-{
-public:
-    ~BSTArray() { Clear(true); }
-
-    // BSTArray::Clear (src: PDB 1.10.155)
-    void Clear(bool abFreeMemory);
-};
-
-namespace
-{
-class QueuedNodeAttaches;
-
-// src: PDB 1.10.155 (base, members); a private stand-in until include/ has it. The destructor is the compiler's.
-class QueuedCellAttachManager : public BSTSingletonSDM<QueuedCellAttachManager, BSTSingletonSDMOpStaticBuffer>
-{
-    BSTArray<std::unique_ptr<QueuedNodeAttaches>, BSTArrayHeapAllocator> QueuedAttaches;
-    BSTHashMap<BSPointerHandle<TESObjectREFR>, unsigned int, BSTDefaultScatterTable> QueuedReferenceMap;
-    uint8_t unknown050[0x8];
-};
-}
-
-// src: PDB 1.10.155 (function name)
-// The instance is written as its explicit specialization; the body is the template's: the instance in the static
-// buffer, if there is one, is destroyed through the policy and the pointer cleared.
-template <>
-void BSTSingletonSDMBase<BSTSDMTraits<QueuedCellAttachManager, BSTSingletonSDMOpStaticBuffer<QueuedCellAttachManager> > >::
-    KillSDM()
-{
-    if (QInstancePtr())
-    {
-        BSTSingletonSDMOpStaticBuffer<QueuedCellAttachManager>::Destroy(QInstancePtr());
-        QInstancePtr() = 0;
+struct ArrWrap {
+    BSTArrayHeapAllocator alloc;
+    BSTArrayBase base;
+    ~ArrWrap() {
+        BSTArray_Clear_QueuedNodeAttaches(this, true);
+        BSTArrayBase_dtor(&base);
+        BSTArrayHeapAllocator_dtor(&alloc);
     }
-}
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_TESObjectCELL_Reference
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+};
+
+struct SingletonBase {
+    ~SingletonBase() {
+        BSTSingletonSDMBase_pinstanceS_QueuedCellAttachManager = 0;
+    }
+};
+
+struct RefTracker2 : public SingletonBase {
+    uint64_t pad00;
+    ArrWrap arr;
+    uint8_t pad20[8];
+    Map map;
+
+    ~RefTracker2();
+};
+
+RefTracker2::~RefTracker2() {}
+}   // namespace ns_BSTSingletonSDMOpStaticBuffer_QueuedCellAttachManager_Destroy

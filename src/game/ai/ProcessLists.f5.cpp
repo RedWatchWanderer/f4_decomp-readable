@@ -4,28 +4,28 @@
 
 // @f4 0x142aad7a0
 namespace ns_init_fClothLODDistanceSqr {
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_fClothLODDistanceSqr();
-extern "C" uint8_t fClothLODDistanceSqr_2[];
+extern "C" uint8_t fClothLODDistanceSqr[];
 extern "C" void** SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
 // src: reasoned name
 void RegisterINISetting() {
-    uint32_t prev = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    uint32_t prev = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &fClothLODDistanceSqr_2);
-    etMemContextS_2 = prev;
+    ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &fClothLODDistanceSqr);
+    etMemContextS = prev;
     atexit_atonexit(atexit_fClothLODDistanceSqr);
 }
 }   // namespace ns_init_fClothLODDistanceSqr
 
 // @f4 0x142aad810
 namespace ns_init_fClothTimingBudget {
-extern __declspec(thread) int32_t etMemContextS_2;  // allocation context
+extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
 class SettingCollection
 {
@@ -35,7 +35,7 @@ public:
 };
 
 extern SettingCollection* SettingT_INISettingCollection_pCollection;
-extern uint8_t fClothTimingBudget_2;
+extern uint8_t fClothTimingBudget;
 
 void SettingT_INISettingCollection_InitCollection();
 void DestroyINISetting_fClothTimingBudget_Cloth();  // src: symbol name
@@ -44,11 +44,11 @@ int atexit_atonexit(void (*a_func)());
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
 int init_fClothTimingBudget()
 {
-	int32_t saved = etMemContextS_2;
-	etMemContextS_2 = 99;
+	int32_t saved = etMemContextS;
+	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Register(&fClothTimingBudget_2);
-	etMemContextS_2 = saved;
+	SettingT_INISettingCollection_pCollection->Register(&fClothTimingBudget);
+	etMemContextS = saved;
 	return atexit_atonexit(DestroyINISetting_fClothTimingBudget_Cloth);
 }
 }   // namespace ns_init_fClothTimingBudget

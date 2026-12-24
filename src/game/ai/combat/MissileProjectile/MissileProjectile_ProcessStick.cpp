@@ -308,7 +308,7 @@ public:
 };
 
 // The second bit disables movement to the impact point.
-struct GlobalFlags_145a73360
+struct GlobalFlags
 {
     uint64_t padding000[108];
 
@@ -316,7 +316,7 @@ struct GlobalFlags_145a73360
     uint32_t bNoImpactMove : 1;
 };
 
-extern GlobalFlags_145a73360* pSaveLoadGame_2;
+extern GlobalFlags* pSaveLoadGame;
 extern const BSUntypedPointerHandle<21, 5> BSUntypedPointerHandle_21_5_hNull;
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern NiPointer<PlayerCharacter> pPlayer;
@@ -478,7 +478,7 @@ static_assert(sizeof(MissileProjectile) == 0x2c0, "Missile projectile layout");
 // src: PC_PDB_2019 0x140fc5870
 void MissileProjectile::ProcessStick()
 {
-    const bool bNoImpactMove = pSaveLoadGame_2->bNoImpactMove;
+    const bool bNoImpactMove = pSaveLoadGame->bNoImpactMove;
     NiPointer<NiAVObject> spprojectile3D = Get3D();
     if (spprojectile3D && !IsEmpty(ImpactsA))
     {

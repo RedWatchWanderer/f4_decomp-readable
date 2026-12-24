@@ -6,46 +6,46 @@
 #include <intrin.h>
 
 // @f4 0x141eb7d30
-namespace ns_hclObjectSpaceMeshMeshDeformPOperator_ctor_void {
+namespace ns_hclObjectSpaceMeshMeshDeformPOperator_ctor_hclObjectSpaceMeshMeshDeformPOperatorCpu {
 extern "C" {
     extern void* hclObjectSpaceMeshMeshDeformPOperator_vftable[];
     void __fastcall hclObjectSpaceMeshMeshDeformOperator_ctor(void* p, uint32_t id);
     void __fastcall hkStringPtr_operator_assign_char(void* dst, const char* s);
 }
 
-struct _141eb7d30_Arr {
+struct Arr {
     void* data;
     uint32_t size;
     uint32_t cap;
-    _141eb7d30_Arr() : data(0), size(0), cap(0x80000000u) {}
+    Arr() : data(0), size(0), cap(0x80000000u) {}
 };
 
-struct _141eb7d30_Base {
+struct Base {
     void* vtbl;
     uint8_t pad08[8];
     uint8_t nameSlot[0x98];
-    _141eb7d30_Base(uint32_t id) { hclObjectSpaceMeshMeshDeformOperator_ctor(this, id); }
+    Base(uint32_t id) { hclObjectSpaceMeshMeshDeformOperator_ctor(this, id); }
 };
 
-struct _141eb7d30_Mid : public _141eb7d30_Base {
-    _141eb7d30_Mid(uint32_t id) : _141eb7d30_Base(id) {
+struct Mid : public Base {
+    Mid(uint32_t id) : Base(id) {
         vtbl = hclObjectSpaceMeshMeshDeformPOperator_vftable;
     }
 };
 
-struct _141eb7d30_Op : public _141eb7d30_Mid {
-    _141eb7d30_Arr a1;
-    _141eb7d30_Arr a2;
+struct LocalOp : public Mid {
+    Arr a1;
+    Arr a2;
 
     // Constructs mesh operator with identifier, empty arrays, and operator name.
     // src: reasoned name
-    _141eb7d30_Op();
+    LocalOp();
 };
 
-_141eb7d30_Op::_141eb7d30_Op() : _141eb7d30_Mid(0x1e) {
+LocalOp::LocalOp() : Mid(0x1e) {
     hkStringPtr_operator_assign_char(nameSlot, "Object-Space Mesh Mesh Deform Operator (P)");
 }
-}   // namespace ns_hclObjectSpaceMeshMeshDeformPOperator_ctor_void
+}   // namespace ns_hclObjectSpaceMeshMeshDeformPOperator_ctor_hclObjectSpaceMeshMeshDeformPOperatorCpu
 
 // @f4 0x141eb7da0
 namespace ns_hclObjectSpaceMeshMeshDeformPOperator_dtor {
@@ -157,8 +157,8 @@ void hclObjectSpaceMeshMeshDeformPOperator_getBufferUsage(Object* apThis, unsign
 namespace ns_hclObjectSpaceMeshMeshDeformPOperator_executeCpu {
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long tlsIndex);
 
-extern const char string_92[];  // "Et"
-extern const char string_2317[];  // "TtObject-Space Mesh Mesh Deform (P)"
+extern const char str_Et[];  // "Et"
+extern const char str_TtObject_Space_Mesh_Mesh_Deform_P[];  // "TtObject-Space Mesh Mesh Deform (P)"
 extern unsigned hkMonitorStream_m_instance;
 
 struct hclBuffer {
@@ -175,10 +175,10 @@ struct hclObjectSpaceMeshMeshDeformPOperator {
 };
 
 extern "C" {
-void hclObjectSpaceMeshMeshDeformOperator_executeCpu_hclObjectSpaceMeshMeshDeformPOperatorCpu(hclObjectSpaceMeshMeshDeformPOperator* pOperator, void* pData, const hclBuffer* pInputMesh, const hclBuffer* pBufferOut);
-void hclObjectSpaceMeshMeshDeformOperator_executeCpu_hclObjectSpaceMeshMeshDeformPOperatorCpu_2(hclObjectSpaceMeshMeshDeformPOperator* pOperator, void* pData, const hclBuffer* pInputMesh, const hclBuffer* pBufferOut);
-void hclObjectSpaceMeshMeshDeformOperator_executeCpu_hclObjectSpaceMeshMeshDeformPOperatorCpu_3(hclObjectSpaceMeshMeshDeformPOperator* pOperator, void* pData, const hclBuffer* pInputMesh, const hclBuffer* pBufferOut);
-void hclObjectSpaceMeshMeshDeformOperator_executeCpu_hclObjectSpaceMeshMeshDeformPOperatorCpu_4(hclObjectSpaceMeshMeshDeformPOperator* pOperator, void* pData, const hclBuffer* pInputMesh, const hclBuffer* pBufferOut);
+void hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockP_PackedBlockData_FloatComponent(hclObjectSpaceMeshMeshDeformPOperator* pOperator, void* pData, const hclBuffer* pInputMesh, const hclBuffer* pBufferOut);
+void hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockP_PackedBlockData_SIMDComponent(hclObjectSpaceMeshMeshDeformPOperator* pOperator, void* pData, const hclBuffer* pInputMesh, const hclBuffer* pBufferOut);
+void hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockUnpackedP_UnpackedBlockData_FloatComponent(hclObjectSpaceMeshMeshDeformPOperator* pOperator, void* pData, const hclBuffer* pInputMesh, const hclBuffer* pBufferOut);
+void hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockUnpackedP_UnpackedBlockData_SIMDComponent(hclObjectSpaceMeshMeshDeformPOperator* pOperator, void* pData, const hclBuffer* pInputMesh, const hclBuffer* pBufferOut);
 }
 
 void __fastcall hclObjectSpaceMeshMeshDeformPOperator_executeCpu(
@@ -191,7 +191,7 @@ void __fastcall hclObjectSpaceMeshMeshDeformPOperator_executeCpu(
     unsigned __int64 cursor = pValue[1];
 
     if (cursor < pValue[3]) {
-        *(unsigned __int64*)cursor = (unsigned __int64)string_2317;
+        *(unsigned __int64*)cursor = (unsigned __int64)str_TtObject_Space_Mesh_Mesh_Deform_P;
         uint32_t timeLow = (uint32_t)__rdtsc();
         *(uint32_t*)(cursor + 8) = timeLow;
         pValue[1] = cursor + 16;
@@ -200,22 +200,22 @@ void __fastcall hclObjectSpaceMeshMeshDeformPOperator_executeCpu(
     if (pOperator->m_localPs_size > 0) {
         void* pData = pOperator->m_localPs_data;
         if (pBufferOut->m_flags & 1) {
-            hclObjectSpaceMeshMeshDeformOperator_executeCpu_hclObjectSpaceMeshMeshDeformPOperatorCpu_2(pOperator, pData, pInputMesh, pBufferOut);
+            hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockP_PackedBlockData_SIMDComponent(pOperator, pData, pInputMesh, pBufferOut);
         } else {
-            hclObjectSpaceMeshMeshDeformOperator_executeCpu_hclObjectSpaceMeshMeshDeformPOperatorCpu(pOperator, pData, pInputMesh, pBufferOut);
+            hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockP_PackedBlockData_FloatComponent(pOperator, pData, pInputMesh, pBufferOut);
         }
     } else {
         void* pData = pOperator->m_localUnpackedPs_data;
         if (pBufferOut->m_flags & 1) {
-            hclObjectSpaceMeshMeshDeformOperator_executeCpu_hclObjectSpaceMeshMeshDeformPOperatorCpu_4(pOperator, pData, pInputMesh, pBufferOut);
+            hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockUnpackedP_UnpackedBlockData_SIMDComponent(pOperator, pData, pInputMesh, pBufferOut);
         } else {
-            hclObjectSpaceMeshMeshDeformOperator_executeCpu_hclObjectSpaceMeshMeshDeformPOperatorCpu_3(pOperator, pData, pInputMesh, pBufferOut);
+            hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockUnpackedP_UnpackedBlockData_FloatComponent(pOperator, pData, pInputMesh, pBufferOut);
         }
     }
 
     unsigned __int64 cursor2 = pValue[1];
     if (cursor2 < pValue[3]) {
-        *(unsigned __int64*)cursor2 = (unsigned __int64)string_92;
+        *(unsigned __int64*)cursor2 = (unsigned __int64)str_Et;
         *(uint32_t*)(cursor2 + 8) = (uint32_t)__rdtsc();
         pValue[1] = cursor2 + 16;
     }

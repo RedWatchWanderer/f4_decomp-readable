@@ -11,7 +11,7 @@ typedef uint64_t code_t(...);
 
 extern uint64_t PTR_hknpMaskedShape_vftable;
 uint32_t * hknpDecoratorShape_ctor_hknpShape(void);
-uint64_t * hknpMaskedShape_MaskWrapper_ctor_void(uint64_t *a1);
+uint64_t * hknpMaskedShape_MaskWrapper_ctor(uint64_t *a1);
 
 struct HkReferencedObject
 {
@@ -47,7 +47,7 @@ uint64_t * hknpMaskedShape_ctor_hknpShape(uint64_t * __restrict a1)
 
   hknpDecoratorShape_ctor_hknpShape();
   *a1 = (uint64_t)(&PTR_hknpMaskedShape_vftable);
-  hknpMaskedShape_MaskWrapper_ctor_void(a1 + 9);
+  hknpMaskedShape_MaskWrapper_ctor(a1 + 9);
   a1[0xb] = 0;
   *(0xc + a1) = 0;
   l2 = a1[6];
@@ -373,7 +373,7 @@ void hknpMaskedShape_getLeafShapes(Object* apArg1)
 }   // namespace ns_hknpMaskedShape_getLeafShapes
 
 // @f4 0x141e145f0
-namespace ns_hknpMaskedShape_queryAabbImpl_hknpMaskedShape {
+namespace ns_hknpMaskedShape_queryAabbImpl_hkArray {
 extern "C" const uint32_t hknpShapeKeyPath_usedBitsMaskTable[];
 
 class hkVector4f {
@@ -557,10 +557,10 @@ void hknpMaskedShape::queryAabbImpl(
     m_childShape->queryAabbImpl(
         queryContext, query, queryShapeInfo, targetShapeFilterData, maskedTargetShapeInfo, out, nmpInOut);
 }
-}   // namespace ns_hknpMaskedShape_queryAabbImpl_hknpMaskedShape
+}   // namespace ns_hknpMaskedShape_queryAabbImpl_hkArray
 
 // @f4 0x141e146b0
-namespace ns_hknpMaskedShape_queryAabbImpl_hknpMaskedShape_2 {
+namespace ns_hknpMaskedShape_queryAabbImpl_hknpCollisionQueryCollector {
 extern "C" const uint32_t hknpShapeKeyPath_usedBitsMaskTable[];
 
 class hkVector4f {
@@ -744,7 +744,7 @@ void hknpMaskedShape::queryAabbImpl(
     m_childShape->queryAabbImpl(
         queryContext, query, queryShapeInfo, targetShapeFilterData, maskedTargetShapeInfo, out, nmpInOut);
 }
-}   // namespace ns_hknpMaskedShape_queryAabbImpl_hknpMaskedShape_2
+}   // namespace ns_hknpMaskedShape_queryAabbImpl_hknpCollisionQueryCollector
 
 // @f4 0x141e14770
 namespace ns_hknpMaskedShape_castRayImpl {
@@ -942,7 +942,7 @@ hkResult hknpMaskedShape_buildSurfaceGeometry(const hknpMaskedShape* object, con
 }   // namespace ns_hknpMaskedShape_buildSurfaceGeometry
 
 // @f4 0x141e14870
-namespace ns_hknpMaskedShape_MaskWrapper_ctor_void {
+namespace ns_hknpMaskedShape_MaskWrapper_ctor {
 struct Object;
 
 struct Object
@@ -952,12 +952,12 @@ struct Object
 
 extern unsigned char hknpMaskedShape_MaskWrapper_vftable[];
 
-Object* hknpMaskedShape_MaskWrapper_ctor_void(Object* apArg1)
+Object* hknpMaskedShape_MaskWrapper_ctor(Object* apArg1)
 {
     apArg1->m0 = hknpMaskedShape_MaskWrapper_vftable;
     return apArg1;
 }
-}   // namespace ns_hknpMaskedShape_MaskWrapper_ctor_void
+}   // namespace ns_hknpMaskedShape_MaskWrapper_ctor
 
 // @f4 0x141e14890
 namespace ns_hknpMaskedShape_MaskWrapper_ctor_hkFinishLoadedObjectFlag {

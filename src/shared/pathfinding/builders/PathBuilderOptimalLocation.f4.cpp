@@ -3,7 +3,7 @@
 #include <intrin.h>
 
 // @f4 0x1407a6520
-namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathBuilderOptimalLocation {
+namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathingRequestOptimalLocation {
 
 struct HeapManager {
     uint32_t field_00;
@@ -59,7 +59,7 @@ uint32_t PathingRequestOptimalLocation_GetClassType();
 bool PathBuilderOptimalLocation_BuildOptimalLocationPath(CountedRef* target, SharedBlockRef* source);
 
 // Runs a handler on the request object when its type matches the expected one.
-bool AutoRegisterPathBuilderFactory_BuildPath_PathBuilderOptimalLocation(Handler* handler, const CountedRef& request, SharedBlockRef source)
+bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestOptimalLocation(Handler* handler, const CountedRef& request, SharedBlockRef source)
 {
     bool handled;
     if (request.object != 0 && request.object->GetTypeId() == PathingRequestOptimalLocation_GetClassType()) {
@@ -77,4 +77,4 @@ bool AutoRegisterPathBuilderFactory_BuildPath_PathBuilderOptimalLocation(Handler
 }
 
 
-}   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathBuilderOptimalLocation
+}   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathingRequestOptimalLocation

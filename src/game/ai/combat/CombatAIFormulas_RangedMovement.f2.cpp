@@ -49,7 +49,7 @@ extern "C" {
 
     void CombatAIFormulas_CalcActiveOptimalRanges(Actor* apActor, const NiPoint3& arTargetLocation, CombatRange& arOptimalRange);
     float CombatAIFormulas_CalcOffensiveMultOffset(Actor* apActor);
-    float CombatAIFormulas_Interpolate_float_float_float_float(float a, float b, float c, float d);
+    float CombatAIFormulas_Interpolate_3(float a, float b, float c, float d);
 }
 
 // src: PC_PDB_2019 0x141241570
@@ -58,8 +58,8 @@ void CombatAIFormulas::CalcOptimalRanges(Actor* apActor, const NiPoint3& arTarge
     CombatAIFormulas_CalcActiveOptimalRanges(apActor, arTargetLocation, arOptimalRange);
     float rangeDifference = arOptimalRange.fMaxRange - arOptimalRange.fMinRange;
     float offensiveMultOffset = CombatAIFormulas_CalcOffensiveMultOffset(apActor);
-    float minRangeOffsetMult = CombatAIFormulas_Interpolate_float_float_float_float(offensiveMultOffset, fCombatOptimalMinRangeOffsetMultMin_uValue_str, fCombatOptimalMinRangeOffsetMultMid_uValue_str, fCombatOptimalMinRangeOffsetMultMax_uValue_str);
-    float maxRangeOffsetMult = CombatAIFormulas_Interpolate_float_float_float_float(offensiveMultOffset, fCombatOptimalMaxRangeOffsetMultMin_uValue_str, fCombatOptimalMaxRangeOffsetMultMid_uValue_str, fCombatOptimalMaxRangeOffsetMultMax_uValue_str);
+    float minRangeOffsetMult = CombatAIFormulas_Interpolate_3(offensiveMultOffset, fCombatOptimalMinRangeOffsetMultMin_uValue_str, fCombatOptimalMinRangeOffsetMultMid_uValue_str, fCombatOptimalMinRangeOffsetMultMax_uValue_str);
+    float maxRangeOffsetMult = CombatAIFormulas_Interpolate_3(offensiveMultOffset, fCombatOptimalMaxRangeOffsetMultMin_uValue_str, fCombatOptimalMaxRangeOffsetMultMid_uValue_str, fCombatOptimalMaxRangeOffsetMultMax_uValue_str);
     float maxRangeOffsetMin = fCombatOptimalMaxRangeOffsetMin_uValue_str;
     float minRange = arOptimalRange.fMinRange;
     float maxRange = arOptimalRange.fMaxRange;
@@ -125,7 +125,7 @@ extern float fCombatOptimalActiveMaxRangeMax_uValue_str;
 extern float fCombatActiveOptimalRangeTargetHeightMult_uValue_str;
 extern float fCombatActiveOptimalRangeMaxRangeOffset_uValue_str;
 
-float CombatAIFormulas_Interpolate_float_float_float_float(float value, float a, float b, float c);
+float CombatAIFormulas_Interpolate_3(float value, float a, float b, float c);
 
 struct Unknown_Point {
     float x;
@@ -354,7 +354,7 @@ void Unknown::CombatAIFormulas_CalcActiveOptimalRanges(const Unknown_Point* poin
 {
     if (unk328) {
         Unknown_Data* data = unk328->unk50;
-        float low = CombatAIFormulas_Interpolate_float_float_float_float(CombatAIFormulas_CalcOffensiveMultOffset(), fCombatOptimalActiveMinimumRangeMin_uValue_str, fCombatOptimalActiveMinimumRangeMid_uValue_str, fCombatOptimalActiveMinimumRangeMax_uValue_str);
+        float low = CombatAIFormulas_Interpolate_3(CombatAIFormulas_CalcOffensiveMultOffset(), fCombatOptimalActiveMinimumRangeMin_uValue_str, fCombatOptimalActiveMinimumRangeMid_uValue_str, fCombatOptimalActiveMinimumRangeMax_uValue_str);
         low = Unknown_Max(low, Unknown_Max(fCombatOptimalActiveRangeActorOffset_uValue_str + data->unk1BC, data->unk1C0));
         float top = Unknown_Max(data->unk1B0 - fCombatActiveOptimalRangeMaxRangeOffset_uValue_str, data->unk1C0);
         low = Unknown_Max(low, (point->z - unkD8) * fCombatActiveOptimalRangeTargetHeightMult_uValue_str);

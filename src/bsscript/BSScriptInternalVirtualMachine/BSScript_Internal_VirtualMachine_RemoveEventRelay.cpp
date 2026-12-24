@@ -41,12 +41,12 @@ public:
 private:
 	void Enter(MEM_CONTEXT memContext, bool, const char*, int)
 	{
-		iOldMemContext = static_cast<MEM_CONTEXT>(etMemContextS_2);
-		etMemContextS_2 = static_cast<uint32_t>(memContext);
+		iOldMemContext = static_cast<MEM_CONTEXT>(etMemContextS);
+		etMemContextS = static_cast<uint32_t>(memContext);
 	}
 	void Leave()
 	{
-		etMemContextS_2 = static_cast<uint32_t>(iOldMemContext);
+		etMemContextS = static_cast<uint32_t>(iOldMemContext);
 	}
 
 	MEM_CONTEXT iOldMemContext;

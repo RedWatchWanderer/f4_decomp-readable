@@ -10,7 +10,7 @@ public:
     void* Allocate(uint64_t auiSize, uint64_t auiAlignment);
 };
 
-void BSFixedString_ctor_void(BSFixedString* apThis);                 // BSFixedString::BSFixedString
+void BSFixedString_ctor(BSFixedString* apThis);                 // BSFixedString::BSFixedString
 const char* BSFixedString_QString(const BSFixedString* apThis);    // BSFixedString::QString
 
 namespace BSCRC32 {
@@ -48,7 +48,7 @@ public:
         if (!(uiGuard & 1))
         {
             BSScript_Internal_VDescTable_QEmpty_local_static_guard = uiGuard | 1;
-            BSFixedString_ctor_void(&BSScript_Internal_VDescTable_QEmpty_instance.kName);
+            BSFixedString_ctor(&BSScript_Internal_VDescTable_QEmpty_instance.kName);
             BSScript_Internal_VDescTable_QEmpty_instance.kType.uiRawType = 0;
             *(uint32_t*)&BSScript_Internal_VDescTable_QEmpty_instance.kType = 0;
             atexit(atexit_BSScript_Internal_VDescTable_QEmpty_instance);

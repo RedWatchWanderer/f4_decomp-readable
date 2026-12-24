@@ -26,7 +26,7 @@ struct UrlText {
 	}
 };
 
-UrlText bnet_BuildUrl(const char* apMediaId);
+UrlText bnet_BuildUrl_char(const char* apMediaId);
 
 // Q14: one-field wrapper around the size argument, kept to get the original code.
 struct UploadSize {
@@ -59,7 +59,7 @@ public:
 
 // src: RTTI (bnet::UgcImageUploadRequest)
 UgcImageUploadRequest::UgcImageUploadRequest(const void* a1, const void* a2, const char* a3, const char* a4, const char* apMediaId, const void* a6, UploadSize a7, const CbBase& a8)
-	: UploadBase(a1, a2, a3, a4, a6, a7, bnet_BuildUrl(apMediaId).c_str(), a8)
+	: UploadBase(a1, a2, a3, a4, a6, a7, bnet_BuildUrl_char(apMediaId).c_str(), a8)
 {
 }
 

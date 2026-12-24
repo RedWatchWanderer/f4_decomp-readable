@@ -11,7 +11,7 @@ struct NiPoint3
     float x, y, z;
 };
 
-extern NiPoint3 NiPoint3_ZERO_2;      // NiPoint3::ZERO
+extern NiPoint3 NiPoint3_ZERO;      // NiPoint3::ZERO
 
 class ExtraDataList;
 
@@ -49,7 +49,7 @@ public:
 
 void ExtraDataList::SetWaterCurrentAngularVelocity(const NiPoint3& arVelocity)
 {
-    BSCurrent::ActionArray* actions = GetWaterCurrentActionArray(NiPoint3_ZERO_2 != arVelocity, 0x400);
+    BSCurrent::ActionArray* actions = GetWaterCurrentActionArray(NiPoint3_ZERO != arVelocity, 0x400);
     if (actions)
     {
         BSCurrent::Action* action = actions->GetFirstActionOfType(BSCurrent::Action::TYPE_0, 0);

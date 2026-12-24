@@ -857,9 +857,9 @@ private:
   bool collectComments_;
 };
 }
-extern "C" const wchar_t string_1345[];
-extern "C" const wchar_t string_1346[];
-extern "C" const wchar_t string_1347[];
+extern "C" const wchar_t str_src_lib_json_jsoncpp_cpp[];
+extern "C" const wchar_t str_collectComments[];
+extern "C" const wchar_t str_lastValue_0[];
 std::string Json_normalizeEOL(const char* begin, const char* end);
 namespace Json {
 inline void Value::setComment(const std::string& comment, CommentPlacement placement) {
@@ -867,10 +867,10 @@ inline void Value::setComment(const std::string& comment, CommentPlacement place
 }
 // src: PC_PDB_2019 0x14148f2e0
 void OurReader::addComment(Location begin, Location end, CommentPlacement placement) {
-  (void)((!!(collectComments_)) || (_wassert(string_1346, string_1345, 0x5e3), 0));
+  (void)((!!(collectComments_)) || (_wassert(str_collectComments, str_src_lib_json_jsoncpp_cpp, 0x5e3), 0));
   const std::string& normalized = Json_normalizeEOL(begin, end);
   if (placement == commentAfterOnSameLine) {
-    (void)((!!(lastValue_ != 0)) || (_wassert(string_1347, string_1345, 0x5e6), 0));
+    (void)((!!(lastValue_ != 0)) || (_wassert(str_lastValue_0, str_src_lib_json_jsoncpp_cpp, 0x5e6), 0));
     lastValue_->setComment(normalized, placement);
   } else {
     commentsBefore_ += normalized;

@@ -53,7 +53,7 @@ void SmallArray::MovementActorAvoidanceParameters_dtor()
 }   // namespace ns_MovementActorAvoidanceParameters_dtor
 
 // @f4 0x142562580
-namespace ns_MovementActorAvoidanceParameters_ShouldAvoidActor_u_int_u_int {
+namespace ns_MovementActorAvoidanceParameters_ShouldAvoidActor {
 struct ActorPriority
 {
     uint32_t uiPriority;
@@ -163,10 +163,10 @@ bool MovementActorAvoidanceParameters::ShouldAvoidActor(unsigned int aiThisActor
     }
     return bAvoid;
 }
-}   // namespace ns_MovementActorAvoidanceParameters_ShouldAvoidActor_u_int_u_int
+}   // namespace ns_MovementActorAvoidanceParameters_ShouldAvoidActor
 
 // @f4 0x1425626d0
-namespace ns_MovementActorAvoidanceParameters_ShouldAvoidActor_MovementActorAvoidanceParameters {
+namespace ns_MovementActorAvoidanceParameters_ShouldAvoidActor_MovementAvoidancePriority {
 class MovementAvoidancePriority
 {
 public:
@@ -266,7 +266,7 @@ bool MovementActorAvoidanceParameters::ShouldAvoidActor(unsigned int aiThisActor
     }
     return bShouldAvoid;
 }
-}   // namespace ns_MovementActorAvoidanceParameters_ShouldAvoidActor_MovementActorAvoidanceParameters
+}   // namespace ns_MovementActorAvoidanceParameters_ShouldAvoidActor_MovementAvoidancePriority
 
 // @f4 0x1425627e0
 namespace ns_MovementActorAvoidanceParameters_SetActorAvoidanceType {
@@ -435,7 +435,7 @@ void MovementActorAvoidanceParameters_Read(char* object, Stream* stream)
 // @f4 0x142562a00
 namespace ns_MovementActorAvoidanceParameters_CopyTo {
 extern "C" {
-    void BSTArray_CopyTo_BSTArray_u_int_BSTSmallArrayHeapAllocator_4(void* self);
+    void BSTArray_CopyTo_uint_4(void* self);
 }
 
 struct TargetObject {
@@ -457,14 +457,14 @@ struct SourceObject {
 };
 
 void MovementActorAvoidanceParameters_CopyTo(TargetObject* self, SourceObject* source) {
-    BSTArray_CopyTo_BSTArray_u_int_BSTSmallArrayHeapAllocator_4(self);
+    BSTArray_CopyTo_uint_4(self);
     uint32_t val = self->unk_field_24;
     source->unk_field_24 = val;
 }
 }   // namespace ns_MovementActorAvoidanceParameters_CopyTo
 
 // @f4 0x142562be0
-namespace ns_Find_MovementActorAvoidanceParameters {
+namespace ns_Find_BSTSmallArrayHeapAllocator_4 {
 // src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
 uint32_t FindDwordKeyAt0Stride4InlineOrHeapFromIndex(const uint32_t* fields, const uint32_t* key, uint32_t start) {
     uint32_t result = UINT32_MAX;
@@ -476,7 +476,7 @@ uint32_t FindDwordKeyAt0Stride4InlineOrHeapFromIndex(const uint32_t* fields, con
     }
     return result;
 }
-}   // namespace ns_Find_MovementActorAvoidanceParameters
+}   // namespace ns_Find_BSTSmallArrayHeapAllocator_4
 
 // @f4 0x142562c40
 namespace ns_Find_unsigned_int_BSTSmallArrayHeapAllocator_4_unsigned_int {

@@ -8,7 +8,7 @@
 
 // @f4 0x1406d73c0
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
-namespace ns_lambda_fd6042d7_operator_call {
+namespace ns_BGSProcedureFlee_lambda_fd6042d7_operator_call {
 #define NIPOINT3A_SPECIAL_MEMBERS
 
 extern "C" const __m128 DirectX_g_XMInfinity;
@@ -184,5 +184,5 @@ __int64 lambda_fd6042d759cfc159b9459f558d788a84::operator()(
 
     return 1;
 }
-}   // namespace ns_lambda_fd6042d7_operator_call
+}   // namespace ns_BGSProcedureFlee_lambda_fd6042d7_operator_call
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")

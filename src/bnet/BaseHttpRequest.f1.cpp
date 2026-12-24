@@ -10,9 +10,9 @@
 namespace ns_bnet_BaseHttpRequest_AddHeader {
 extern "C" {
     extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* ptr) throw();
-    void bnet_impl_FixedVector_push_back_2(void* ring, const void* item) throw(...);
-    void bnet_impl_detail_FixedString_operator_assign_9(void* dst, const void* src) throw(...);
-    void bnet_impl_detail_FixedString_operator_assign_10(void* dst, const void* src) throw(...);
+    void bnet_impl_FixedVector_push_back_NetString(void* ring, const void* item) throw(...);
+    void bnet_impl_detail_FixedString_operator_assign_wchar_t_48_1(void* dst, const void* src) throw(...);
+    void bnet_impl_detail_FixedString_operator_assign_wchar_t_4048_1(void* dst, const void* src) throw(...);
 }
 
 struct BNetBuf {
@@ -63,13 +63,13 @@ struct Container {
 void AppendKV(Container* self, const void* pKey, const void* pVal) {
     {
         Entry2040 tmp;
-        bnet_impl_FixedVector_push_back_2(&self->ring, &tmp);
+        bnet_impl_FixedVector_push_back_NetString(&self->ring, &tmp);
     }
     Entry2040* b1 = self->ring.Back();
-    bnet_impl_detail_FixedString_operator_assign_9(&b1->s0, pKey);
+    bnet_impl_detail_FixedString_operator_assign_wchar_t_48_1(&b1->s0, pKey);
 
     Entry2040* b2 = self->ring.Back();
-    bnet_impl_detail_FixedString_operator_assign_10(&b2->s1, pVal);
+    bnet_impl_detail_FixedString_operator_assign_wchar_t_4048_1(&b2->s1, pVal);
 }
 }   // namespace ns_bnet_BaseHttpRequest_AddHeader
 
@@ -113,10 +113,10 @@ struct ElementStack
 
 struct StringRef { const char* pString; };
 
-void bnet_impl_FixedVector_push_back_2(ElementStack* pStack, Element* pElement);
-void bnet_impl_detail_FixedString_Append_22(TextBuffer* pBuffer, const char* pText);
+void bnet_impl_FixedVector_push_back_NetString(ElementStack* pStack, Element* pElement);
+void bnet_impl_detail_FixedString_Append_wchar_t_48_1(TextBuffer* pBuffer, const char* pText);
 unsigned __int64 bnet_impl_StringUtil_CodePointLength_char(const char* pText);
-void bnet_impl_FixedWString_4048_1_1_bnet_impl_StdAllocator_wchar_t_Set_char_u_int64(TextBuffer* pBuffer, const char* pText, unsigned __int64 uiLength);
+void bnet_impl_FixedWString_4048_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64(TextBuffer* pBuffer, const char* pText, unsigned __int64 uiLength);
 
 struct ElementWriter
 {
@@ -130,14 +130,14 @@ void ElementWriter::bnet_BaseHttpRequest_AddHeader_wchar_t_15_char(const char* p
 {
     {
         Element kElement;
-        bnet_impl_FixedVector_push_back_2(&kStack, &kElement);
+        bnet_impl_FixedVector_push_back_NetString(&kStack, &kElement);
     }
     Element* pTop = kStack.Top();
     pTop->kName.Clear();
-    bnet_impl_detail_FixedString_Append_22(&pTop->kName, pName);
+    bnet_impl_detail_FixedString_Append_wchar_t_48_1(&pTop->kName, pName);
     pTop = kStack.Top();
     const char* pText = kValue.pString;
-    bnet_impl_FixedWString_4048_1_1_bnet_impl_StdAllocator_wchar_t_Set_char_u_int64(&pTop->kValue, pText, bnet_impl_StringUtil_CodePointLength_char(pText) + 1);
+    bnet_impl_FixedWString_4048_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64(&pTop->kValue, pText, bnet_impl_StringUtil_CodePointLength_char(pText) + 1);
 }
 }   // namespace ns_bnet_BaseHttpRequest_AddHeader_wchar_t_17_char
 
@@ -181,10 +181,10 @@ struct ElementStack
 
 struct StringRef { const char* pString; };
 
-void bnet_impl_FixedVector_push_back_2(ElementStack* pStack, Element* pElement);
-void bnet_impl_detail_FixedString_Append_22(TextBuffer* pBuffer, const char* pText);
+void bnet_impl_FixedVector_push_back_NetString(ElementStack* pStack, Element* pElement);
+void bnet_impl_detail_FixedString_Append_wchar_t_48_1(TextBuffer* pBuffer, const char* pText);
 unsigned __int64 bnet_impl_StringUtil_CodePointLength_char(const char* pText);
-void bnet_impl_FixedWString_4048_1_1_bnet_impl_StdAllocator_wchar_t_Set_char_u_int64(TextBuffer* pBuffer, const char* pText, unsigned __int64 uiLength);
+void bnet_impl_FixedWString_4048_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64(TextBuffer* pBuffer, const char* pText, unsigned __int64 uiLength);
 
 struct ElementWriter
 {
@@ -198,14 +198,14 @@ void ElementWriter::bnet_BaseHttpRequest_AddHeader_wchar_t_11_char(const char* p
 {
     {
         Element kElement;
-        bnet_impl_FixedVector_push_back_2(&kStack, &kElement);
+        bnet_impl_FixedVector_push_back_NetString(&kStack, &kElement);
     }
     Element* pTop = kStack.Top();
     pTop->kName.Clear();
-    bnet_impl_detail_FixedString_Append_22(&pTop->kName, pName);
+    bnet_impl_detail_FixedString_Append_wchar_t_48_1(&pTop->kName, pName);
     pTop = kStack.Top();
     const char* pText = kValue.pString;
-    bnet_impl_FixedWString_4048_1_1_bnet_impl_StdAllocator_wchar_t_Set_char_u_int64(&pTop->kValue, pText, bnet_impl_StringUtil_CodePointLength_char(pText) + 1);
+    bnet_impl_FixedWString_4048_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64(&pTop->kValue, pText, bnet_impl_StringUtil_CodePointLength_char(pText) + 1);
 }
 }   // namespace ns_bnet_BaseHttpRequest_AddHeader_wchar_t_11_char
 
@@ -213,10 +213,10 @@ void ElementWriter::bnet_BaseHttpRequest_AddHeader_wchar_t_11_char(const char* p
 namespace ns_bnet_BaseHttpRequest_AddHeader_wchar_t_char {
 extern "C" {
     extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* ptr) throw();
-    void bnet_impl_FixedVector_push_back_2(void* ring, const void* item) throw(...);
-    void bnet_impl_detail_FixedString_Append_22(void* dst, const char* src) throw(...);
+    void bnet_impl_FixedVector_push_back_NetString(void* ring, const void* item) throw(...);
+    void bnet_impl_detail_FixedString_Append_wchar_t_48_1(void* dst, const char* src) throw(...);
     size_t bnet_impl_StringUtil_CodePointLength_char(const char* s) throw(...);
-    void bnet_impl_FixedWString_4048_1_1_bnet_impl_StdAllocator_wchar_t_Set_char_u_int64(void* dst, const char* src, size_t len) throw(...);
+    void bnet_impl_FixedWString_4048_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64(void* dst, const char* src, size_t len) throw(...);
 }
 
 struct BNetBuf {
@@ -267,19 +267,19 @@ struct Container {
 void AppendKV(Container* self, const char* const* pKey, const char* const* pVal) {
     {
         Entry2040 tmp;
-        bnet_impl_FixedVector_push_back_2(&self->ring, &tmp);
+        bnet_impl_FixedVector_push_back_NetString(&self->ring, &tmp);
     }
     Entry2040* b1 = self->ring.Back();
     const char* k = *pKey;
     b1->s0.len = 0;
     b1->s0.flags = 0;
     b1->s0.cur = b1->s0.ptr;
-    bnet_impl_detail_FixedString_Append_22(&b1->s0, k);
+    bnet_impl_detail_FixedString_Append_wchar_t_48_1(&b1->s0, k);
 
     Entry2040* b2 = self->ring.Back();
     const char* v = *pVal;
     size_t len = bnet_impl_StringUtil_CodePointLength_char(v);
-    bnet_impl_FixedWString_4048_1_1_bnet_impl_StdAllocator_wchar_t_Set_char_u_int64(&b2->s1, v, len + 1);
+    bnet_impl_FixedWString_4048_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64(&b2->s1, v, len + 1);
 }
 }   // namespace ns_bnet_BaseHttpRequest_AddHeader_wchar_t_char
 
@@ -287,10 +287,10 @@ void AppendKV(Container* self, const char* const* pKey, const char* const* pVal)
 namespace ns_bnet_BaseHttpRequest_AddHeader_wchar_t_char_2 {
 extern "C" {
     extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* ptr) throw();
-    void bnet_impl_FixedVector_push_back_2(void* ring, const void* item) throw(...);
-    void bnet_impl_detail_FixedString_Append_22(void* dst, const char* src) throw(...);
+    void bnet_impl_FixedVector_push_back_NetString(void* ring, const void* item) throw(...);
+    void bnet_impl_detail_FixedString_Append_wchar_t_48_1(void* dst, const char* src) throw(...);
     size_t bnet_impl_StringUtil_CodePointLength_char(const char* s) throw(...);
-    void bnet_impl_FixedWString_4048_1_1_bnet_impl_StdAllocator_wchar_t_Set_char_u_int64(void* dst, const char* src, size_t len) throw(...);
+    void bnet_impl_FixedWString_4048_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64(void* dst, const char* src, size_t len) throw(...);
 }
 
 struct BNetBuf {
@@ -341,19 +341,19 @@ struct Container {
 void AppendKV(Container* self, const char* const* pKey, const char* const* pVal) {
     {
         Entry2040 tmp;
-        bnet_impl_FixedVector_push_back_2(&self->ring, &tmp);
+        bnet_impl_FixedVector_push_back_NetString(&self->ring, &tmp);
     }
     Entry2040* b1 = self->ring.Back();
     const char* k = *pKey;
     b1->s0.len = 0;
     b1->s0.flags = 0;
     b1->s0.cur = b1->s0.ptr;
-    bnet_impl_detail_FixedString_Append_22(&b1->s0, k);
+    bnet_impl_detail_FixedString_Append_wchar_t_48_1(&b1->s0, k);
 
     Entry2040* b2 = self->ring.Back();
     const char* v = *pVal;
     size_t len = bnet_impl_StringUtil_CodePointLength_char(v);
-    bnet_impl_FixedWString_4048_1_1_bnet_impl_StdAllocator_wchar_t_Set_char_u_int64(&b2->s1, v, len + 1);
+    bnet_impl_FixedWString_4048_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64(&b2->s1, v, len + 1);
 }
 }   // namespace ns_bnet_BaseHttpRequest_AddHeader_wchar_t_char_2
 
@@ -361,9 +361,9 @@ void AppendKV(Container* self, const char* const* pKey, const char* const* pVal)
 namespace ns_bnet_BaseHttpRequest_AddHeader_wchar_t_wchar_t {
 extern "C" {
     extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* ptr) throw();
-    void bnet_impl_FixedVector_push_back_2(void* ring, const void* item) throw(...);
-    void bnet_impl_detail_FixedString_Append_22(void* dst, const void* src) throw(...);
-    void bnet_impl_detail_FixedString_Append_24(void* dst, const void* src) throw(...);
+    void bnet_impl_FixedVector_push_back_NetString(void* ring, const void* item) throw(...);
+    void bnet_impl_detail_FixedString_Append_wchar_t_48_1(void* dst, const void* src) throw(...);
+    void bnet_impl_detail_FixedString_Append_wchar_t_4048_1(void* dst, const void* src) throw(...);
 }
 
 struct BNetBuf {
@@ -414,14 +414,14 @@ struct Container {
 void AppendKV(Container* self, const void* const* pKey, const void* const* pVal) {
     {
         Entry2040 tmp;
-        bnet_impl_FixedVector_push_back_2(&self->ring, &tmp);
+        bnet_impl_FixedVector_push_back_NetString(&self->ring, &tmp);
     }
     BNetBuf* s0 = &self->ring.Back()->s0;
     const void* k = *pKey;
     s0->len = 0;
     s0->flags = 0;
     s0->cur = s0->ptr;
-    bnet_impl_detail_FixedString_Append_22(s0, k);
+    bnet_impl_detail_FixedString_Append_wchar_t_48_1(s0, k);
 
     Entry2040* e = self->ring.Back();
     const void* v = *pVal;
@@ -429,7 +429,7 @@ void AppendKV(Container* self, const void* const* pKey, const void* const* pVal)
     s1->len = 0;
     s1->flags = 0;
     s1->cur = s1->ptr;
-    bnet_impl_detail_FixedString_Append_24(s1, v);
+    bnet_impl_detail_FixedString_Append_wchar_t_4048_1(s1, v);
 }
 }   // namespace ns_bnet_BaseHttpRequest_AddHeader_wchar_t_wchar_t
 
@@ -491,15 +491,15 @@ namespace ns_bnet_BaseHttpRequest_FullEndpointPath {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 extern void* bnet_Logger_s_logFct;
 extern int bnet_Logger_s_minSeverity, bnet_Logger_s_maxDetail;
-extern const char string_2710[];
+extern const char str_FixedString_Warning_s_Add_BNET_FIXED_STR[];
 extern void bnet_Logger_Log_bnet_BdkMemoryLogT(int, const char*, ...);
 extern size_t bnet_impl_StringUtil_CodePointLength_char(const char*);
 extern size_t bnet_impl_StringUtil_CodePointLength_wchar_t(const wchar_t*);
 
 namespace bnet {
 class FixedWideString;
-extern void bnet_impl_detail_FixedString_Append_59(FixedWideString*, const wchar_t*, size_t);
-extern void bnet_impl_FixedWString_2000_1_1_bnet_impl_StdAllocator_wchar_t_Set_char_u_int64(FixedWideString*, const char*, size_t);
+extern void bnet_impl_detail_FixedString_Append_wchar_t_2000_uint64(FixedWideString*, const wchar_t*, size_t);
+extern void bnet_impl_FixedWString_2000_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64(FixedWideString*, const char*, size_t);
 extern void std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_operator_assign(FixedWideString*, const FixedWideString&);
 template<class T> class HeapAllocator : public std::allocator<T> {
 public:
@@ -521,15 +521,15 @@ public:
         heap.clear();
         if (!text) {
             if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0)
-                bnet_Logger_Log_bnet_BdkMemoryLogT(4, string_2710, "Appending FixedString with nullptr");
+                bnet_Logger_Log_bnet_BdkMemoryLogT(4, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Appending FixedString with nullptr");
             return;
         }
-        bnet_impl_detail_FixedString_Append_59(this, text, bnet_impl_StringUtil_CodePointLength_wchar_t(text));
+        bnet_impl_detail_FixedString_Append_wchar_t_2000_uint64(this, text, bnet_impl_StringUtil_CodePointLength_wchar_t(text));
     }
     FixedWideString(const char* text) : length(0) {
         buffer[0] = 0;
         heap.clear();
-        bnet_impl_FixedWString_2000_1_1_bnet_impl_StdAllocator_wchar_t_Set_char_u_int64(this, text, bnet_impl_StringUtil_CodePointLength_char(text) + 1);
+        bnet_impl_FixedWString_2000_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64(this, text, bnet_impl_StringUtil_CodePointLength_char(text) + 1);
     }
     FixedWideString(const FixedWideString& rhs) : length(0) {
         buffer[0] = 0;
@@ -538,10 +538,10 @@ public:
             std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_operator_assign(this, rhs);
             length = rhs.length;
         } else {
-            bnet_impl_detail_FixedString_Append_59(this, rhs.buffer, rhs.length);
+            bnet_impl_detail_FixedString_Append_wchar_t_2000_uint64(this, rhs.buffer, rhs.length);
         }
     }
-    void append(const FixedWideString& rhs) { bnet_impl_detail_FixedString_Append_59(this, rhs.data(), rhs.length); }
+    void append(const FixedWideString& rhs) { bnet_impl_detail_FixedString_Append_wchar_t_2000_uint64(this, rhs.data(), rhs.length); }
 };
 struct ContentLocation {
     char metadata[0x120];
@@ -593,7 +593,7 @@ struct FixedString2048 {
 };
 
 struct HttpServer;
-void bnet_ConnectionInfo_Server_ctor_void(HttpServer* server);
+void bnet_ConnectionInfo_Server_ctor_3(HttpServer* server);
 void bnet_ConnectionInfo_Server_dtor(HttpServer* server);
 
 // Server address filled from the url text and handed to WinHttpConnect, 0xa70 bytes.
@@ -605,7 +605,7 @@ struct HttpServer {
     uint32_t uiUnknown244;              // meaning unknown
     FixedString2048 path;     // +0x248, filled by FixedString Append
     uint64_t uiUnknownA68;              // meaning unknown
-    HttpServer() { bnet_ConnectionInfo_Server_ctor_void(this); }
+    HttpServer() { bnet_ConnectionInfo_Server_ctor_3(this); }
     ~HttpServer() { bnet_ConnectionInfo_Server_dtor(this); }
 };
 
@@ -663,10 +663,10 @@ struct Object {
 extern void* bnet_Logger_s_logFct;
 extern int32_t bnet_Logger_s_minSeverity;
 extern int32_t bnet_Logger_s_maxDetail;
-extern const char string_2[];
+extern const char str_empty[];
 
-void bnet_Logger_Log_bnet_BdkNetworkLogT_bnet_LoggerSeverity_char(int level, const char* message);
-void bnet_ConnectionInfo_SetServer_char_u_short_char_bnet_ConnectionInfo_Server(const char* url, uint16_t port, const char* format, HttpServer* server);
+void bnet_Logger_Log_bnet_BdkNetworkLogT_char(int level, const char* message);
+void bnet_ConnectionInfo_SetServer_2(const char* url, uint16_t port, const char* format, HttpServer* server);
 void* bnet_HttpConnection_Connect(Connection* connection, HttpServer* server, uint64_t* source);
 
 // src: reasoned from STRING "No connection provider or Url provided" and the WinHttpConnect callee
@@ -685,7 +685,7 @@ void* GetHttpConnection(Object* self, uint32_t argument)
     if (!self->useUrl)
     {
         if (bnet_Logger_s_logFct != 0 && bnet_Logger_s_minSeverity <= 5 && bnet_Logger_s_maxDetail >= 0)
-            bnet_Logger_Log_bnet_BdkNetworkLogT_bnet_LoggerSeverity_char(5, "No connection provider or Url provided");
+            bnet_Logger_Log_bnet_BdkNetworkLogT_char(5, "No connection provider or Url provided");
         self->status = 0x1000000000003ULL;
         return 0;
     }
@@ -694,7 +694,7 @@ void* GetHttpConnection(Object* self, uint32_t argument)
     {
         HttpServer server;
         const char* url = self->urlEnd == self->urlBegin ? self->urlInline : self->urlBegin;
-        bnet_ConnectionInfo_SetServer_char_u_short_char_bnet_ConnectionInfo_Server(url, self->port, string_2, &server);
+        bnet_ConnectionInfo_SetServer_2(url, self->port, str_empty, &server);
         self->status = (uint64_t)bnet_HttpConnection_Connect(&self->connection, &server, &self->source170);
         if (self->status != 0)
             return 0;
@@ -707,149 +707,9 @@ void* GetHttpConnection(Object* self, uint32_t argument)
 namespace ns_bnet_BaseHttpRequest_AddHeader_wchar_t_12_bnet_NetString_4048_1_1 {
 extern "C" {
     extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* ptr) throw();
-    void bnet_impl_FixedVector_push_back_2(void* ring, const void* item) throw(...);
-    void bnet_impl_detail_FixedString_Append_22(void* dst, const void* src) throw(...);
-    void bnet_impl_detail_FixedString_operator_assign_10(void* dst, const void* src) throw(...);
-}
-
-struct BNetBuf {
-    void* ptr;
-    void* cur;
-    uint64_t cap;
-    uint64_t len;
-    uint16_t flags;
-    uint8_t pad22[0x5e];
-
-    BNetBuf() : ptr(0), cap(0), len(0), flags(0) { cur = ptr; }
-    ~BNetBuf() throw() {
-        if (ptr) {
-            bnet_impl_detail_ToValue_ctor_helper(ptr);
-        }
-    }
-};
-
-struct Entry2040 {
-    BNetBuf s0;
-    BNetBuf s1;
-    uint8_t pad100[0x1f40];
-};
-
-struct Ring {
-    Entry2040* end;
-    Entry2040* begin;
-    uint64_t pad10;
-    uint64_t cap;
-
-    Entry2040* Back() {
-        Entry2040* e = end;
-        uint64_t c = cap;
-        if (e != begin) {
-            return (e - 1) + c;
-        }
-        return reinterpret_cast<Entry2040*>(reinterpret_cast<uint8_t*>(this) - 0x2020) + c;
-    }
-};
-
-struct Container_1426982c0 {
-    uint8_t pad00[0x1198];
-    Ring ring;
-};
-
-// Appends a key-value entry to the BNet ring buffer and populates both buffer fields.
-// src: reasoned name
-void AppendKV_1426982c0(Container_1426982c0* self, const void* pKey, const void* pVal) {
-    {
-        Entry2040 tmp;
-        bnet_impl_FixedVector_push_back_2(&self->ring, &tmp);
-    }
-    Entry2040* b1 = self->ring.Back();
-    b1->s0.len = 0;
-    b1->s0.flags = 0;
-    b1->s0.cur = b1->s0.ptr;
-    bnet_impl_detail_FixedString_Append_22(&b1->s0, pKey);
-
-    Entry2040* b2 = self->ring.Back();
-    bnet_impl_detail_FixedString_operator_assign_10(&b2->s1, pVal);
-}
-}   // namespace ns_bnet_BaseHttpRequest_AddHeader_wchar_t_12_bnet_NetString_4048_1_1
-
-// @f4 0x142698410
-namespace ns_bnet_BaseHttpRequest_AddHeader_wchar_t_15_bnet_NetString_4048_1_1 {
-extern "C" {
-    extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* ptr) throw();
-    void bnet_impl_FixedVector_push_back_2(void* ring, const void* item) throw(...);
-    void bnet_impl_detail_FixedString_Append_22(void* dst, const void* src) throw(...);
-    void bnet_impl_detail_FixedString_operator_assign_10(void* dst, const void* src) throw(...);
-}
-
-struct BNetBuf {
-    void* ptr;
-    void* cur;
-    uint64_t cap;
-    uint64_t len;
-    uint16_t flags;
-    uint8_t pad22[0x5e];
-
-    BNetBuf() : ptr(0), cap(0), len(0), flags(0) { cur = ptr; }
-    ~BNetBuf() throw() {
-        if (ptr) {
-            bnet_impl_detail_ToValue_ctor_helper(ptr);
-        }
-    }
-};
-
-struct Entry2040 {
-    BNetBuf s0;
-    BNetBuf s1;
-    uint8_t pad100[0x1f40];
-};
-
-struct Ring {
-    Entry2040* end;
-    Entry2040* begin;
-    uint64_t pad10;
-    uint64_t cap;
-
-    Entry2040* Back() {
-        Entry2040* e = end;
-        uint64_t c = cap;
-        if (e != begin) {
-            return (e - 1) + c;
-        }
-        return reinterpret_cast<Entry2040*>(reinterpret_cast<uint8_t*>(this) - 0x2020) + c;
-    }
-};
-
-struct Container_142698410 {
-    uint8_t pad00[0x1198];
-    Ring ring;
-};
-
-// Appends a key-value entry to the BNet ring buffer and populates both buffer fields.
-// src: reasoned name
-void AppendKV_142698410(Container_142698410* self, const void* pKey, const void* pVal) {
-    {
-        Entry2040 tmp;
-        bnet_impl_FixedVector_push_back_2(&self->ring, &tmp);
-    }
-    Entry2040* b1 = self->ring.Back();
-    b1->s0.len = 0;
-    b1->s0.flags = 0;
-    b1->s0.cur = b1->s0.ptr;
-    bnet_impl_detail_FixedString_Append_22(&b1->s0, pKey);
-
-    Entry2040* b2 = self->ring.Back();
-    bnet_impl_detail_FixedString_operator_assign_10(&b2->s1, pVal);
-}
-}   // namespace ns_bnet_BaseHttpRequest_AddHeader_wchar_t_15_bnet_NetString_4048_1_1
-
-// @f4 0x1426995c0
-namespace ns_bnet_BaseHttpRequest_AddHeader_wchar_t_14_bnet_NetString_4048_1_1 {
-extern "C" {
-    extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* ptr) throw();
-    void bnet_impl_FixedVector_push_back_2(void* ring, const void* item) throw(...);
-    void bnet_impl_detail_FixedString_Append_22(void* dst, const void* src) throw(...);
-    void bnet_impl_detail_FixedString_operator_assign_10(void* dst, const void* src) throw(...);
+    void bnet_impl_FixedVector_push_back_NetString(void* ring, const void* item) throw(...);
+    void bnet_impl_detail_FixedString_Append_wchar_t_48_1(void* dst, const void* src) throw(...);
+    void bnet_impl_detail_FixedString_operator_assign_wchar_t_4048_1(void* dst, const void* src) throw(...);
 }
 
 struct BNetBuf {
@@ -900,16 +760,156 @@ struct Container {
 void AppendKV(Container* self, const void* pKey, const void* pVal) {
     {
         Entry2040 tmp;
-        bnet_impl_FixedVector_push_back_2(&self->ring, &tmp);
+        bnet_impl_FixedVector_push_back_NetString(&self->ring, &tmp);
     }
     Entry2040* b1 = self->ring.Back();
     b1->s0.len = 0;
     b1->s0.flags = 0;
     b1->s0.cur = b1->s0.ptr;
-    bnet_impl_detail_FixedString_Append_22(&b1->s0, pKey);
+    bnet_impl_detail_FixedString_Append_wchar_t_48_1(&b1->s0, pKey);
 
     Entry2040* b2 = self->ring.Back();
-    bnet_impl_detail_FixedString_operator_assign_10(&b2->s1, pVal);
+    bnet_impl_detail_FixedString_operator_assign_wchar_t_4048_1(&b2->s1, pVal);
+}
+}   // namespace ns_bnet_BaseHttpRequest_AddHeader_wchar_t_12_bnet_NetString_4048_1_1
+
+// @f4 0x142698410
+namespace ns_bnet_BaseHttpRequest_AddHeader_wchar_t_15_bnet_NetString_4048_1_1 {
+extern "C" {
+    extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* ptr) throw();
+    void bnet_impl_FixedVector_push_back_NetString(void* ring, const void* item) throw(...);
+    void bnet_impl_detail_FixedString_Append_wchar_t_48_1(void* dst, const void* src) throw(...);
+    void bnet_impl_detail_FixedString_operator_assign_wchar_t_4048_1(void* dst, const void* src) throw(...);
+}
+
+struct BNetBuf {
+    void* ptr;
+    void* cur;
+    uint64_t cap;
+    uint64_t len;
+    uint16_t flags;
+    uint8_t pad22[0x5e];
+
+    BNetBuf() : ptr(0), cap(0), len(0), flags(0) { cur = ptr; }
+    ~BNetBuf() throw() {
+        if (ptr) {
+            bnet_impl_detail_ToValue_ctor_helper(ptr);
+        }
+    }
+};
+
+struct Entry2040 {
+    BNetBuf s0;
+    BNetBuf s1;
+    uint8_t pad100[0x1f40];
+};
+
+struct Ring {
+    Entry2040* end;
+    Entry2040* begin;
+    uint64_t pad10;
+    uint64_t cap;
+
+    Entry2040* Back() {
+        Entry2040* e = end;
+        uint64_t c = cap;
+        if (e != begin) {
+            return (e - 1) + c;
+        }
+        return reinterpret_cast<Entry2040*>(reinterpret_cast<uint8_t*>(this) - 0x2020) + c;
+    }
+};
+
+struct LocalContainer {
+    uint8_t pad00[0x1198];
+    Ring ring;
+};
+
+// Appends a key-value entry to the BNet ring buffer and populates both buffer fields.
+// src: reasoned name
+void LocalAppendKV(LocalContainer* self, const void* pKey, const void* pVal) {
+    {
+        Entry2040 tmp;
+        bnet_impl_FixedVector_push_back_NetString(&self->ring, &tmp);
+    }
+    Entry2040* b1 = self->ring.Back();
+    b1->s0.len = 0;
+    b1->s0.flags = 0;
+    b1->s0.cur = b1->s0.ptr;
+    bnet_impl_detail_FixedString_Append_wchar_t_48_1(&b1->s0, pKey);
+
+    Entry2040* b2 = self->ring.Back();
+    bnet_impl_detail_FixedString_operator_assign_wchar_t_4048_1(&b2->s1, pVal);
+}
+}   // namespace ns_bnet_BaseHttpRequest_AddHeader_wchar_t_15_bnet_NetString_4048_1_1
+
+// @f4 0x1426995c0
+namespace ns_bnet_BaseHttpRequest_AddHeader_wchar_t_14_bnet_NetString_4048_1_1 {
+extern "C" {
+    extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* ptr) throw();
+    void bnet_impl_FixedVector_push_back_NetString(void* ring, const void* item) throw(...);
+    void bnet_impl_detail_FixedString_Append_wchar_t_48_1(void* dst, const void* src) throw(...);
+    void bnet_impl_detail_FixedString_operator_assign_wchar_t_4048_1(void* dst, const void* src) throw(...);
+}
+
+struct BNetBuf {
+    void* ptr;
+    void* cur;
+    uint64_t cap;
+    uint64_t len;
+    uint16_t flags;
+    uint8_t pad22[0x5e];
+
+    BNetBuf() : ptr(0), cap(0), len(0), flags(0) { cur = ptr; }
+    ~BNetBuf() throw() {
+        if (ptr) {
+            bnet_impl_detail_ToValue_ctor_helper(ptr);
+        }
+    }
+};
+
+struct Entry2040 {
+    BNetBuf s0;
+    BNetBuf s1;
+    uint8_t pad100[0x1f40];
+};
+
+struct Ring {
+    Entry2040* end;
+    Entry2040* begin;
+    uint64_t pad10;
+    uint64_t cap;
+
+    Entry2040* Back() {
+        Entry2040* e = end;
+        uint64_t c = cap;
+        if (e != begin) {
+            return (e - 1) + c;
+        }
+        return reinterpret_cast<Entry2040*>(reinterpret_cast<uint8_t*>(this) - 0x2020) + c;
+    }
+};
+
+struct Container {
+    uint8_t pad00[0x1198];
+    Ring ring;
+};
+
+// Appends a key-value entry to the BNet ring buffer and populates both buffer fields.
+// src: reasoned name
+void AppendKV(Container* self, const void* pKey, const void* pVal) {
+    {
+        Entry2040 tmp;
+        bnet_impl_FixedVector_push_back_NetString(&self->ring, &tmp);
+    }
+    Entry2040* b1 = self->ring.Back();
+    b1->s0.len = 0;
+    b1->s0.flags = 0;
+    b1->s0.cur = b1->s0.ptr;
+    bnet_impl_detail_FixedString_Append_wchar_t_48_1(&b1->s0, pKey);
+
+    Entry2040* b2 = self->ring.Back();
+    bnet_impl_detail_FixedString_operator_assign_wchar_t_4048_1(&b2->s1, pVal);
 }
 }   // namespace ns_bnet_BaseHttpRequest_AddHeader_wchar_t_14_bnet_NetString_4048_1_1
 
@@ -953,10 +953,10 @@ struct ElementStack
 
 struct StringRef { const char* pString; };
 
-void bnet_impl_FixedVector_push_back_2(ElementStack* pStack, Element* pElement);
-void bnet_impl_detail_FixedString_Append_22(TextBuffer* pBuffer, const char* pText);
+void bnet_impl_FixedVector_push_back_NetString(ElementStack* pStack, Element* pElement);
+void bnet_impl_detail_FixedString_Append_wchar_t_48_1(TextBuffer* pBuffer, const char* pText);
 unsigned __int64 bnet_impl_StringUtil_CodePointLength_char(const char* pText);
-void bnet_impl_FixedWString_4048_1_1_bnet_impl_StdAllocator_wchar_t_Set_char_u_int64(TextBuffer* pBuffer, const char* pText, unsigned __int64 uiLength);
+void bnet_impl_FixedWString_4048_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64(TextBuffer* pBuffer, const char* pText, unsigned __int64 uiLength);
 
 struct ElementWriter
 {
@@ -970,14 +970,14 @@ void ElementWriter::bnet_BaseHttpRequest_AddHeader_wchar_t_15_char(const char* p
 {
     {
         Element kElement;
-        bnet_impl_FixedVector_push_back_2(&kStack, &kElement);
+        bnet_impl_FixedVector_push_back_NetString(&kStack, &kElement);
     }
     Element* pTop = kStack.Top();
     pTop->kName.Clear();
-    bnet_impl_detail_FixedString_Append_22(&pTop->kName, pName);
+    bnet_impl_detail_FixedString_Append_wchar_t_48_1(&pTop->kName, pName);
     pTop = kStack.Top();
     const char* pText = kValue.pString;
-    bnet_impl_FixedWString_4048_1_1_bnet_impl_StdAllocator_wchar_t_Set_char_u_int64(&pTop->kValue, pText, bnet_impl_StringUtil_CodePointLength_char(pText) + 1);
+    bnet_impl_FixedWString_4048_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64(&pTop->kValue, pText, bnet_impl_StringUtil_CodePointLength_char(pText) + 1);
 }
 }   // namespace ns_bnet_BaseHttpRequest_AddHeader_wchar_t_15_char
 
@@ -985,9 +985,9 @@ void ElementWriter::bnet_BaseHttpRequest_AddHeader_wchar_t_15_char(const char* p
 namespace ns_bnet_BaseHttpRequest_AddHeader_wchar_t_10_wchar_t_8 {
 extern "C" {
     extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* ptr) throw();
-    void bnet_impl_FixedVector_push_back_2(void* ring, const void* item) throw(...);
-    void bnet_impl_detail_FixedString_Append_22(void* dst, const void* src) throw(...);
-    void bnet_impl_detail_FixedString_Append_24(void* dst, const void* src) throw(...);
+    void bnet_impl_FixedVector_push_back_NetString(void* ring, const void* item) throw(...);
+    void bnet_impl_detail_FixedString_Append_wchar_t_48_1(void* dst, const void* src) throw(...);
+    void bnet_impl_detail_FixedString_Append_wchar_t_4048_1(void* dst, const void* src) throw(...);
 }
 
 struct BNetBuf {
@@ -1038,19 +1038,19 @@ struct Container {
 void AppendKV(Container* self, const void* pKey, const void* pVal) {
     {
         Entry2040 tmp;
-        bnet_impl_FixedVector_push_back_2(&self->ring, &tmp);
+        bnet_impl_FixedVector_push_back_NetString(&self->ring, &tmp);
     }
     BNetBuf* s0 = &self->ring.Back()->s0;
     s0->len = 0;
     s0->flags = 0;
     s0->cur = s0->ptr;
-    bnet_impl_detail_FixedString_Append_22(s0, pKey);
+    bnet_impl_detail_FixedString_Append_wchar_t_48_1(s0, pKey);
 
     BNetBuf* s1 = &self->ring.Back()->s1;
     s1->len = 0;
     s1->flags = 0;
     s1->cur = s1->ptr;
-    bnet_impl_detail_FixedString_Append_24(s1, pVal);
+    bnet_impl_detail_FixedString_Append_wchar_t_4048_1(s1, pVal);
 }
 }   // namespace ns_bnet_BaseHttpRequest_AddHeader_wchar_t_10_wchar_t_8
 
@@ -1058,9 +1058,9 @@ void AppendKV(Container* self, const void* pKey, const void* pVal) {
 namespace ns_bnet_BaseHttpRequest_AddHeader_wchar_t_14_wchar_t_16 {
 extern "C" {
     extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* ptr) throw();
-    void bnet_impl_FixedVector_push_back_2(void* ring, const void* item) throw(...);
-    void bnet_impl_detail_FixedString_Append_22(void* dst, const void* src) throw(...);
-    void bnet_impl_detail_FixedString_Append_24(void* dst, const void* src) throw(...);
+    void bnet_impl_FixedVector_push_back_NetString(void* ring, const void* item) throw(...);
+    void bnet_impl_detail_FixedString_Append_wchar_t_48_1(void* dst, const void* src) throw(...);
+    void bnet_impl_detail_FixedString_Append_wchar_t_4048_1(void* dst, const void* src) throw(...);
 }
 
 struct BNetBuf {
@@ -1111,19 +1111,19 @@ struct Container {
 void AppendKV(Container* self, const void* pKey, const void* pVal) {
     {
         Entry2040 tmp;
-        bnet_impl_FixedVector_push_back_2(&self->ring, &tmp);
+        bnet_impl_FixedVector_push_back_NetString(&self->ring, &tmp);
     }
     BNetBuf* s0 = &self->ring.Back()->s0;
     s0->len = 0;
     s0->flags = 0;
     s0->cur = s0->ptr;
-    bnet_impl_detail_FixedString_Append_22(s0, pKey);
+    bnet_impl_detail_FixedString_Append_wchar_t_48_1(s0, pKey);
 
     BNetBuf* s1 = &self->ring.Back()->s1;
     s1->len = 0;
     s1->flags = 0;
     s1->cur = s1->ptr;
-    bnet_impl_detail_FixedString_Append_24(s1, pVal);
+    bnet_impl_detail_FixedString_Append_wchar_t_4048_1(s1, pVal);
 }
 }   // namespace ns_bnet_BaseHttpRequest_AddHeader_wchar_t_14_wchar_t_16
 
@@ -1131,9 +1131,9 @@ void AppendKV(Container* self, const void* pKey, const void* pVal) {
 namespace ns_bnet_BaseHttpRequest_AddHeader_wchar_t_15_wchar_t_7 {
 extern "C" {
     extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* ptr) throw();
-    void bnet_impl_FixedVector_push_back_2(void* ring, const void* item) throw(...);
-    void bnet_impl_detail_FixedString_Append_22(void* dst, const void* src) throw(...);
-    void bnet_impl_detail_FixedString_Append_24(void* dst, const void* src) throw(...);
+    void bnet_impl_FixedVector_push_back_NetString(void* ring, const void* item) throw(...);
+    void bnet_impl_detail_FixedString_Append_wchar_t_48_1(void* dst, const void* src) throw(...);
+    void bnet_impl_detail_FixedString_Append_wchar_t_4048_1(void* dst, const void* src) throw(...);
 }
 
 struct BNetBuf {
@@ -1184,18 +1184,18 @@ struct Container {
 void AppendKV(Container* self, const void* pKey, const void* pVal) {
     {
         Entry2040 tmp;
-        bnet_impl_FixedVector_push_back_2(&self->ring, &tmp);
+        bnet_impl_FixedVector_push_back_NetString(&self->ring, &tmp);
     }
     BNetBuf* s0 = &self->ring.Back()->s0;
     s0->len = 0;
     s0->flags = 0;
     s0->cur = s0->ptr;
-    bnet_impl_detail_FixedString_Append_22(s0, pKey);
+    bnet_impl_detail_FixedString_Append_wchar_t_48_1(s0, pKey);
 
     BNetBuf* s1 = &self->ring.Back()->s1;
     s1->len = 0;
     s1->flags = 0;
     s1->cur = s1->ptr;
-    bnet_impl_detail_FixedString_Append_24(s1, pVal);
+    bnet_impl_detail_FixedString_Append_wchar_t_4048_1(s1, pVal);
 }
 }   // namespace ns_bnet_BaseHttpRequest_AddHeader_wchar_t_15_wchar_t_7

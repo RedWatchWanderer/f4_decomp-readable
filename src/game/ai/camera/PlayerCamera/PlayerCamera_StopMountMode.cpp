@@ -203,7 +203,7 @@ extern SettingT<INISettingCollection> iHorseTransitionMillis_G;
 extern SettingT<INISettingCollection> fHorseDismountYawCorrection;
 
 class PlayerCamera;
-extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_6;
+extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 
 class PlayerCamera
     : public TESCamera,
@@ -266,7 +266,7 @@ void PlayerCamera::StopMountMode() {
             } else if (spCurrentState == CameraStatesA[6]) {
                 if (spCurrentState) {
                     SetState(PopState());
-                    BSTSingletonSDMBase_pinstanceS_6->SetAllowAutoVanityMode(true);
+                    BSTSingletonSDMBase_pinstanceS_PlayerCamera->SetAllowAutoVanityMode(true);
                 }
             } else {
                 break;

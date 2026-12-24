@@ -8,7 +8,7 @@
 #include <cstdint>
 
 // @f4 0x142535720
-namespace ns_MovementMessageWarpToLocation_ctor_void {
+namespace ns_MovementMessageWarpToLocation_ctor {
 // src: PC_PDB_2019 0x142535720
 
 // Stand-in for the base class (not in include/).
@@ -20,10 +20,10 @@ public:
     int m_pad0C;
 };
 
-// Location is a BSPathingLocation member at +0x10 (its constructor is BSPathingLocation_ctor_void).
-void BSPathingLocation_ctor_void(void *self);
+// Location is a BSPathingLocation member at +0x10 (its constructor is BSPathingLocation_ctor).
+void BSPathingLocation_ctor(void *self);
 
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
@@ -38,15 +38,15 @@ public:
 
 MovementMessageWarpToLocation::MovementMessageWarpToLocation()
 {
-    BSPathingLocation_ctor_void(Location);
-    EulerAngles[0] = NiPoint3_ZERO_2;
+    BSPathingLocation_ctor(Location);
+    EulerAngles[0] = NiPoint3_ZERO;
     EulerAngles[1] = NiPoint3_ZERO_y;
     EulerAngles[2] = NiPoint3_ZERO_z;
 }
-}   // namespace ns_MovementMessageWarpToLocation_ctor_void
+}   // namespace ns_MovementMessageWarpToLocation_ctor
 
 // @f4 0x142535780
-namespace ns_MovementMessageWarpToLocation_ctor_BSPathingLocation_NiPoint3 {
+namespace ns_MovementMessageWarpToLocation_ctor_BSPathingLocation {
 struct Header
 {
     Header() throw() : unk08(0) {}
@@ -54,10 +54,10 @@ struct Header
     uint32_t pad0c;
 };
 
-class Member_BSPathingLocation_ctor_BSPathingLocation
+class Member_BSPathingLocation_ctor_2
 {
 public:
-    Member_BSPathingLocation_ctor_BSPathingLocation() throw();
+    Member_BSPathingLocation_ctor_2() throw();
     char pad[0x30];
 };
 
@@ -70,7 +70,7 @@ public:
     MovementMessageWarpToLocation(void* unused, const Vec3* pos) throw();
     virtual void v0();
 
-    Member_BSPathingLocation_ctor_BSPathingLocation member;    // 0x10
+    Member_BSPathingLocation_ctor_2 member;    // 0x10
     float x;                        // 0x40
     float y;
     float z;
@@ -82,7 +82,7 @@ MovementMessageWarpToLocation::MovementMessageWarpToLocation(void* unused, const
     y = pos->y;
     z = pos->z;
 }
-}   // namespace ns_MovementMessageWarpToLocation_ctor_BSPathingLocation_NiPoint3
+}   // namespace ns_MovementMessageWarpToLocation_ctor_BSPathingLocation
 
 // @f4 0x1425357d0
 namespace ns_MovementMessageWarpToLocation_dtor {
@@ -112,13 +112,13 @@ void MovementMessageWarpToLocation_dtor(Object* apThis)
 // @f4 0x142535800
 namespace ns_MovementMessageWarpToLocation_GetType {
 extern uint32_t icrc_MovementMessageWarpToLocation;
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(uint32_t* typeId, const char* name, uint32_t flags, uint32_t version);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* typeId, const char* name, uint32_t flags, uint32_t version);
 
 uint32_t MovementMessageWarpToLocation_GetType()
 {
     uint32_t typeId = icrc_MovementMessageWarpToLocation;
     if (typeId == 0) {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&icrc_MovementMessageWarpToLocation, "MovementMessageWarpToLocation", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageWarpToLocation, "MovementMessageWarpToLocation", 0, 0);
         typeId = icrc_MovementMessageWarpToLocation;
     }
     return typeId;
@@ -128,13 +128,13 @@ uint32_t MovementMessageWarpToLocation_GetType()
 // @f4 0x142535840
 namespace ns_MovementMessageWarpToLocation_GetClassType {
 extern int icrc_MovementMessageWarpToLocation;
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
 int MovementMessageWarpToLocation_GetClassType()
 {
     if (icrc_MovementMessageWarpToLocation == 0)
     {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&icrc_MovementMessageWarpToLocation, "MovementMessageWarpToLocation", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageWarpToLocation, "MovementMessageWarpToLocation", 0, 0);
     }
     return icrc_MovementMessageWarpToLocation;
 }
@@ -232,7 +232,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_MovementMessage(uint32_t& key, IBSTCreator<MovementMessage>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2(uint32_t& key, IBSTCreator<MovementMessage>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -242,7 +242,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementControllerNPC();
+FactoryManager* BSTSingletonImplicit_QInstance_MovementMessage();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -257,7 +257,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<MovementMessage>* creator = this;
-        BSTSingletonImplicit_QInstance_MovementControllerNPC()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_MovementMessage(key, creator);
+        BSTSingletonImplicit_QInstance_MovementMessage()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2(key, creator);
     }
 };
 
@@ -302,7 +302,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_MovementMessage(uint32_t& key, IBSTCreator<MovementMessage>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2(uint32_t& key, IBSTCreator<MovementMessage>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -312,7 +312,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementControllerNPC();
+FactoryManager* BSTSingletonImplicit_QInstance_MovementMessage();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -326,14 +326,14 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<MovementMessageWarpToLocation, MovementMessage >, BSTSmartPointerPathingFactoryManager<MovementMessage, 64 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<MovementMessage>* creator = this;
-    BSTSingletonImplicit_QInstance_MovementControllerNPC()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_MovementMessage(key, creator);
+    BSTSingletonImplicit_QInstance_MovementMessage()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2(key, creator);
 }
 }   // namespace ns_AutoRegisterFactory_ctor_MovementMessageWarpToLocation
 
 // @f4 0x1425359f0
 namespace ns_AutoRegisterPathing_ctor_MovementMessageWarpToLocation {
-extern const uint8_t AutoRegisterFactory_vftable_575;
-extern const uint8_t AutoRegisterPathing_vftable_7;
+extern const uint8_t AutoRegisterFactory_vftable_MovementMessageWarpToLocation;
+extern const uint8_t AutoRegisterPathing_vftable_MovementMessageWarpToLocation;
 
 struct Factory {
     const void* vtable;
@@ -349,11 +349,11 @@ struct FactoryInstance {
     FactoryManager manager;
 };
 
-FactoryInstance* BSTSingletonImplicit_QInstance_MovementControllerNPC();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-bool BSTScatterTableKernel_SetAt_MovementMessageActorCollision(FactoryManager* manager, void* registry, uint32_t hash, uint32_t* key,
+FactoryInstance* BSTSingletonImplicit_QInstance_MovementMessage();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision(FactoryManager* manager, void* registry, uint32_t hash, uint32_t* key,
                    Factory** owner, bool* inserted);
-void BSTScatterTableBase_Rehash_MovementMessageActorCollision(FactoryManager* manager);
+void BSTScatterTableBase_Rehash_MovementMessage(FactoryManager* manager);
 
 // Registers the factory with the factory manager, retrying until the registration is accepted.
 Factory* AutoRegisterPathing_ctor_MovementMessageWarpToLocation(Factory* factory, uint32_t id)
@@ -364,14 +364,14 @@ Factory* AutoRegisterPathing_ctor_MovementMessageWarpToLocation(Factory* factory
 
     owner = factory;
     uint32_t key = id;
-    factory->vtable = &AutoRegisterFactory_vftable_575;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_MovementControllerNPC()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    factory->vtable = &AutoRegisterFactory_vftable_MovementMessageWarpToLocation;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_MovementMessage()->manager;
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_MovementMessageActorCollision(manager, manager->registry, bucket, &id, &owner, &inserted)) {
-        BSTScatterTableBase_Rehash_MovementMessageActorCollision(manager);
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision(manager, manager->registry, bucket, &id, &owner, &inserted)) {
+        BSTScatterTableBase_Rehash_MovementMessage(manager);
     }
-    factory->vtable = &AutoRegisterPathing_vftable_7;
+    factory->vtable = &AutoRegisterPathing_vftable_MovementMessageWarpToLocation;
     return factory;
 }
 }   // namespace ns_AutoRegisterPathing_ctor_MovementMessageWarpToLocation
@@ -557,10 +557,10 @@ struct MsgWarp {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern char MovementMessageWarpToLocation_vftable[];
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
-void BSPathingLocation_ctor_void(void*);
+void BSPathingLocation_ctor(void*);
 void MemoryManager_UpdateInitState(void*, void*);
 void* MemoryManager_Allocate(void*, size_t, int, bool);
 
@@ -575,8 +575,8 @@ void* BSTDerivedCreator_MovementMessageWarpToLocation_MovementMessage_Create()
     {
         obj->a = 0;
         ((void**)obj)[0] = (void*)MovementMessageWarpToLocation_vftable;
-        BSPathingLocation_ctor_void(obj->sub);
-        obj->x = NiPoint3_ZERO_2;
+        BSPathingLocation_ctor(obj->sub);
+        obj->x = NiPoint3_ZERO;
         obj->y = NiPoint3_ZERO_y;
         obj->z = NiPoint3_ZERO_z;
         return obj;
@@ -609,7 +609,7 @@ void BSTDerivedCreator_MovementMessageWarpToLocation_MovementMessage_Destroy(voi
 namespace ns_init_autoRegisterMovementMessageWarpToLocation {
 extern int icrc_MovementMessageWarpToLocation;
 extern unsigned char autoRegisterMovementMessageWarpToLocation[];
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 void AutoRegisterPathing_ctor_MovementMessageWarpToLocation(void*, int);
 void atexit_atonexit(void (*)());
 void atexit_autoRegisterMovementMessageWarpToLocation();
@@ -618,7 +618,7 @@ void init_autoRegisterMovementMessageWarpToLocation()
 {
     if (icrc_MovementMessageWarpToLocation == 0)
     {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&icrc_MovementMessageWarpToLocation, "MovementMessageWarpToLocation", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageWarpToLocation, "MovementMessageWarpToLocation", 0, 0);
     }
     AutoRegisterPathing_ctor_MovementMessageWarpToLocation(autoRegisterMovementMessageWarpToLocation, icrc_MovementMessageWarpToLocation);
     atexit_atonexit(atexit_autoRegisterMovementMessageWarpToLocation);

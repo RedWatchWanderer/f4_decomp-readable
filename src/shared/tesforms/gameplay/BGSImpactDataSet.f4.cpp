@@ -9,8 +9,8 @@ namespace ns_BGSImpactDataSet_CreateDefaultImpactDataSet {
 
 struct TlsScopeGuard {
     uint32_t saved;
-    TlsScopeGuard(uint32_t val) : saved(etMemContextS_2) { etMemContextS_2 = val; }
-    ~TlsScopeGuard() { etMemContextS_2 = saved; }
+    TlsScopeGuard(uint32_t val) : saved(etMemContextS) { etMemContextS = val; }
+    ~TlsScopeGuard() { etMemContextS = saved; }
 };
 
 class MemoryManager {
@@ -119,7 +119,7 @@ public:
     bool AddFormToDataHandler(TESForm* apForm);
 };
 
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 // src: PC_PDB_2019 0x1404ac860
 void BGSImpactDataSet::CreateDefaultImpactDataSet()
@@ -131,7 +131,7 @@ void BGSImpactDataSet::CreateDefaultImpactDataSet()
         BGSImpactDataSet_pDefaultImpactDataSet = pMem ? new (pMem) BGSImpactDataSet() : 0;
         BGSImpactDataSet_pDefaultImpactDataSet->SetFormID(0x276, true);
         BGSImpactDataSet_pDefaultImpactDataSet->SetFormEditorID("DefaultImpactDataSet");
-        BSTSingletonSDMBase_pinstanceS_17->AddFormToDataHandler(BGSImpactDataSet_pDefaultImpactDataSet);
+        BSTSingletonSDMBase_pinstanceS_TESDataHandler->AddFormToDataHandler(BGSImpactDataSet_pDefaultImpactDataSet);
     }
 }
 }   // namespace ns_BGSImpactDataSet_CreateDefaultImpactDataSet
@@ -145,19 +145,19 @@ namespace ns_BGSImpactDataSet_ClearData {
 class BGSMaterialType;
 class BGSImpactData;
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct AllocationTagScope
 {
     explicit AllocationTagScope(uint32_t tag)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = tag;
+        previous = etMemContextS;
+        etMemContextS = tag;
     }
 
     ~AllocationTagScope()
     {
-        etMemContextS_2 = previous;
+        etMemContextS = previous;
     }
 
     uint32_t previous;
@@ -261,14 +261,14 @@ void BGSImpactDataSet::ClearData()
 
 // @f4 0x1404acf70
 namespace ns_BGSImpactDataSet_QueueModelsImpl {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern __declspec(thread) uint32_t ModelLoader_uiTextureLoadLevel;
 
 class ScrapHeapContextScope
 {
 public:
-    ScrapHeapContextScope(uint32_t context) : uiPrevious(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScrapHeapContextScope() { etMemContextS_2 = uiPrevious; }
+    ScrapHeapContextScope(uint32_t context) : uiPrevious(etMemContextS) { etMemContextS = context; }
+    ~ScrapHeapContextScope() { etMemContextS = uiPrevious; }
 
     uint32_t uiPrevious;
 };
@@ -552,21 +552,21 @@ namespace ns_ConcreteObjectFormFactory_BGSImpactDataSet_104_45_6_ctor {
 class BGSImpactDataSet;  // src: RTTI
 
 // The base of every form factory: holds the factory's name.  src: RTTI (IFormFactory)
-class __declspec(novtable) IFormFactory_1404ae6d0 {
+class __declspec(novtable) LocalIFormFactory {
 public:
-    IFormFactory_1404ae6d0(const char* a_name) : name(a_name) {}
-    virtual ~IFormFactory_1404ae6d0();
+    LocalIFormFactory(const char* a_name) : name(a_name) {}
+    virtual ~LocalIFormFactory();
 
     const char* name;  // 08
 };
 
-void IFormFactory_RegisterFormFactory(uint8_t a_formType, IFormFactory_1404ae6d0* a_factory);  // registers the factory for a form type
+void IFormFactory_RegisterFormFactory(uint8_t a_formType, LocalIFormFactory* a_factory);  // registers the factory for a form type
 
 // The factory for one form class and its form type.  src: RTTI
 template <class T, uint32_t FORM_TYPE>
-class ConcreteFormFactory : public IFormFactory_1404ae6d0 {
+class ConcreteFormFactory : public LocalIFormFactory {
 public:
-    ConcreteFormFactory(const char* a_name) : IFormFactory_1404ae6d0(a_name) { IFormFactory_RegisterFormFactory(FORM_TYPE, this); }
+    ConcreteFormFactory(const char* a_name) : LocalIFormFactory(a_name) { IFormFactory_RegisterFormFactory(FORM_TYPE, this); }
     virtual ~ConcreteFormFactory();
 };
 
@@ -654,7 +654,7 @@ public:
     virtual void QueueModels();
 };
 
-extern const char BSTScatterTableKernel_deadbeef_104;
+extern const char BSTScatterTableKernel_deadbeef_BGSImpactData;
 class BGSMaterialType;
 class BGSImpactData;
 template<class Key, class Value> class BSTHashMap {
@@ -667,7 +667,7 @@ template<class Key, class Value> class BSTHashMap {
     Entry* entries;
 public:
     BSTHashMap() : capacity(0), freeCount(0), freeOffset(0),
-                   sentinel(&BSTScatterTableKernel_deadbeef_104), entries(nullptr) {}
+                   sentinel(&BSTScatterTableKernel_deadbeef_BGSImpactData), entries(nullptr) {}
 };
 class BGSImpactDataSet : public TESForm, public BGSPreloadable {
     BSTHashMap<const BGSMaterialType*, BGSImpactData*> ImpactMap;

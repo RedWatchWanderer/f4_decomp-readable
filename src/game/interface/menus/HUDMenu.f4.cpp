@@ -145,7 +145,7 @@ public:
         Scaleform::GFx::Movie::ScaleModeType scaleMode, float backgroundAlpha);
 };
 // The Scaleform manager singleton.  src: PC_PDB_2019 (BSScaleformManager* pinstanceS)
-extern BSScaleformManager* BSTSingletonSDMBase_pinstanceS_52;
+extern BSScaleformManager* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
 
 // What a message to a menu asks.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum UI_MESSAGE_TYPE {
@@ -161,7 +161,7 @@ public:
     void AddMessage(const BSFixedString& menu, UI_MESSAGE_TYPE type);
 };
 // The UI message queue.  src: PC_PDB_2019 (UIMessageQueue* pinstanceS)
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 // The alpha of the shaded objects.  src: reasoned
 extern float real_3f800000;
@@ -220,12 +220,12 @@ public:
 };
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 // Sets the thread's memory context for its lifetime.  src: reasoned
 class MemoryContextScope {
 public:
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -279,20 +279,20 @@ public:
     uint8_t eventSources[8];   // +10
 };
 // The global event singleton.  src: PC_PDB_2019 (BSTGlobalEvent* pinstanceS)
-extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_8;
+extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 
 struct RequestHUDModesEvent;
 class UserEventEnabledEvent;
 // The HUD mode request event's source, made on first use, and its storage.  src: PC_PDB_2019 (pinstanceS, cBuffer)
-extern BSTGlobalEvent::EventSource<RequestHUDModesEvent>* BSTSingletonSDMBase_pinstanceS_305;
-extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_180[];
+extern BSTGlobalEvent::EventSource<RequestHUDModesEvent>* BSTSingletonSDMBase_pinstanceS_RequestHUDModesEvent;
+extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_RequestHUDModesEvent[];
 // The HUD mode request event's source.  src: reasoned (made in place on first use)
 __forceinline BSTGlobalEvent::EventSource<RequestHUDModesEvent>* GetRequestHUDModesEventSource()
 {
-    if (!BSTSingletonSDMBase_pinstanceS_305) {
-        BSTSingletonSDMBase_pinstanceS_305 = new (BSTSingletonSDMOpStaticBuffer_cBuffer_180) BSTGlobalEvent::EventSource<RequestHUDModesEvent>(BSTSingletonSDMBase_pinstanceS_8->eventSources);
+    if (!BSTSingletonSDMBase_pinstanceS_RequestHUDModesEvent) {
+        BSTSingletonSDMBase_pinstanceS_RequestHUDModesEvent = new (BSTSingletonSDMOpStaticBuffer_cBuffer_RequestHUDModesEvent) BSTGlobalEvent::EventSource<RequestHUDModesEvent>(BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->eventSources);
     }
-    return BSTSingletonSDMBase_pinstanceS_305;
+    return BSTSingletonSDMBase_pinstanceS_RequestHUDModesEvent;
 }
 
 // The layers of switched-off input.  src: PC_PDB_2019 (class name)
@@ -302,7 +302,7 @@ public:
     void RegisterForUserEventEnabled(BSTEventSink<UserEventEnabledEvent>* sink);
 };
 // The input layer manager singleton.  src: PC_PDB_2019 (BSInputEnableManager* pinstanceS)
-extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_20;
+extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
 // The loader of files in the background.  src: PC_PDB_2019 (class name)
 class IOManager {
@@ -327,7 +327,7 @@ public:
     PowerArmorGeometry();
 };
 // The power armor geometry, made on first use, and its storage.  src: PC_PDB_2019 (pinstanceS, cBuffer)
-extern PowerArmorGeometry* BSTSingletonSDMBase_pinstanceS_127;
+extern PowerArmorGeometry* BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry;
 extern uint64_t BSTSingletonSDMOpStaticBuffer_PowerArmorGeometry_QBuffer_cBuffer[];
 
 // The HUD's 3D screen model.  src: PC_PDB_2019 (class name); layout src: reasoned (its renderer name at +10)
@@ -337,7 +337,7 @@ public:
     BSFixedString name;   // +10
 };
 // The HUD screen model singleton.  src: PC_PDB_2019 (HUDScreenModel* pinstanceS)
-extern HUDScreenModel* BSTSingletonSDMBase_pinstanceS_126;
+extern HUDScreenModel* BSTSingletonSDMBase_pinstanceS_HUDScreenModel;
 
 class HUDComponentBase;
 class HUDQuestVaultBoy;
@@ -405,10 +405,10 @@ HUDMenu::HUDMenu(const UIMessage&)
     GetRequestHUDModesEventSource()->source.RegisterSink(this);
     uiMenuFlags |= 0x80c800;
     ucDepthPriority = 5;
-    CustomRendererName = BSTSingletonSDMBase_pinstanceS_126->name;
+    CustomRendererName = BSTSingletonSDMBase_pinstanceS_HUDScreenModel->name;
     pIOManager_2->Pause();
     HUDMenuUtils::InitializeMarkerDistances();
-    if (BSTSingletonSDMBase_pinstanceS_52->LoadMovie(*this, pUIMovie, "HUDMenu", "root1", Scaleform::GFx::Movie::kExactFit, 0.0f)) {
+    if (BSTSingletonSDMBase_pinstanceS_BSScaleformManager->LoadMovie(*this, pUIMovie, "HUDMenu", "root1", Scaleform::GFx::Movie::kExactFit, 0.0f)) {
         BSGFxObject::make_unique_ptr(filterHolder, MenuObj);
         AddHUDObject<HUDQuestVaultBoy>("HUDNotificationsGroup_mc.QuestVaultBoy_mc");
         AddHUDObject<HUDObjectiveUpdates>("HUDNotificationsGroup_mc.ObjectiveUpdates_mc");
@@ -441,10 +441,10 @@ HUDMenu::HUDMenu(const UIMessage&)
         AddHUDObject<HUDFatigueWarning>("RightMeters_mc.FatigueWarning_mc");
         AddHUDObject<HUDFloatingQuestMarkers>("FloatingQuestMarkerBase");
     }
-    BSTSingletonSDMBase_pinstanceS_20->RegisterForUserEventEnabled(this);
+    BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->RegisterForUserEventEnabled(this);
     pIOManager_2->Resume();
-    if (!BSTSingletonSDMBase_pinstanceS_127) {
-        BSTSingletonSDMBase_pinstanceS_127 = new (BSTSingletonSDMOpStaticBuffer_PowerArmorGeometry_QBuffer_cBuffer) PowerArmorGeometry();
+    if (!BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry) {
+        BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry = new (BSTSingletonSDMOpStaticBuffer_PowerArmorGeometry_QBuffer_cBuffer) PowerArmorGeometry();
     }
     InitializeHUD();
 }
@@ -501,7 +501,7 @@ public:
 
 // RemoveAllEqual<HUDModeType, ArrayEqualFunctor<HUDModeType, HUDModeType>, BSTArrayHeapAllocator, HUDModeType>:
 // removes every item equal to the value and returns how many went.  src: f4decomp_symbols.json
-uint32_t RemoveAllEqual_HUDMenu(Unknown_ModeArray& array, const HUDModeType& value, const Unknown_EqualFunctor& equal);
+uint32_t RemoveAllEqual_HUDModeType(Unknown_ModeArray& array, const HUDModeType& value, const Unknown_EqualFunctor& equal);
 
 // The base of the HUD messages: a reference-counted UI message.  src: PC_PDB_2019 HUDData (bases)
 class Unknown_DataBase {
@@ -591,7 +591,7 @@ void HUDMenu::OnHUDMessage_SetMode(const HUDData& arHUDData)
 {
     HUDModeType mode(arHUDData.FixedStringData.QString());
     Unknown_EqualFunctor equal;
-    uint32_t removed = RemoveAllEqual_HUDMenu(HUDModesA, mode, equal);
+    uint32_t removed = RemoveAllEqual_HUDModeType(HUDModesA, mode, equal);
     if (arHUDData.bFlag) {
         HUDModesA.Add(mode);
     }
@@ -604,13 +604,13 @@ void HUDMenu::OnHUDMessage_SetMode(const HUDData& arHUDData)
 // @f4 0x141279260
 namespace ns_HUDMenu_AdvanceMovie {
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 class MemoryContextScope {
 public:
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -962,11 +962,11 @@ namespace BSTGlobalEvent
     };
 }
 
-extern "C" uint8_t* BSTSingletonSDMBase_pinstanceS_8;
-extern "C" BSTGlobalEvent::EventSource<PickRefStateChangedEvent>* BSTSingletonSDMBase_pinstanceS_47;
-extern "C" uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_5[];
-extern "C" BSTGlobalEvent::EventSource<HUDReinitializedEvent>* BSTSingletonSDMBase_pinstanceS_241;
-extern "C" uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_139[];
+extern "C" uint8_t* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern "C" BSTGlobalEvent::EventSource<PickRefStateChangedEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent;
+extern "C" uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PickRefStateChangedEvent[];
+extern "C" BSTGlobalEvent::EventSource<HUDReinitializedEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_HUDReinitializedEvent;
+extern "C" uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDReinitializedEvent[];
 
 class HUDModeType
 {
@@ -1011,11 +1011,11 @@ public:
     void UpdateControllerType();
     bool GetMenuOpen(const BSFixedString& arName);
 };
-extern "C" UI* BSTSingletonSDMBase_pinstanceS_26;
+extern "C" UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
 __forceinline UI* GetUI()
 {
-    return BSTSingletonSDMBase_pinstanceS_26;
+    return BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 }
 
 class BSInputEnableManager
@@ -1023,7 +1023,7 @@ class BSInputEnableManager
 public:
     bool UserEventEnabled(unsigned int auiEvent) const;
 };
-extern "C" BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_20;
+extern "C" BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
 class Actor;
 template <class T> class NiPointer;
@@ -1155,16 +1155,16 @@ private:
 
 __forceinline BSTGlobalEvent::EventSource<PickRefStateChangedEvent>* GetPickRefSource()
 {
-    if (!BSTSingletonSDMBase_pinstanceS_47)
-        BSTSingletonSDMBase_pinstanceS_47 = new (BSTSingletonSDMOpStaticBuffer_cBuffer_5) BSTGlobalEvent::EventSource<PickRefStateChangedEvent>(BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-    return BSTSingletonSDMBase_pinstanceS_47;
+    if (!BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent)
+        BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent = new (BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PickRefStateChangedEvent) BSTGlobalEvent::EventSource<PickRefStateChangedEvent>(BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+    return BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent;
 }
 
 __forceinline BSTGlobalEvent::EventSource<HUDReinitializedEvent>* GetHudReinitSource()
 {
-    if (!BSTSingletonSDMBase_pinstanceS_241)
-        BSTSingletonSDMBase_pinstanceS_241 = new (BSTSingletonSDMOpStaticBuffer_cBuffer_139) BSTGlobalEvent::EventSource<HUDReinitializedEvent>(BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-    return BSTSingletonSDMBase_pinstanceS_241;
+    if (!BSTSingletonSDMBase_pinstanceS_EventSource_HUDReinitializedEvent)
+        BSTSingletonSDMBase_pinstanceS_EventSource_HUDReinitializedEvent = new (BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDReinitializedEvent) BSTGlobalEvent::EventSource<HUDReinitializedEvent>(BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+    return BSTSingletonSDMBase_pinstanceS_EventSource_HUDReinitializedEvent;
 }
 
 // src: PC_PDB_2019 0x141279470
@@ -1180,7 +1180,7 @@ void HUDMenu::InitializeHUD()
     SetHUDColor();
     GetUI()->UpdateControllerType();
 
-    if (!BSTSingletonSDMBase_pinstanceS_20->UserEventEnabled(1))
+    if (!BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->UserEventEnabled(1))
         HUDModesA.Add(HUDMode::QMovementDisabled());
     if (PowerArmor::QActorInPowerArmor(*pPlayer_2))
         HUDModesA.Add(HUDMode::QPowerArmor());
@@ -1215,19 +1215,19 @@ void HUDMenu::InitializeHUD()
 
 // @f4 0x1412799d0
 namespace ns_PowerArmorHUDMenu_ctor {
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 
 struct AutoMemContext
 {
     int32_t oldContext;
     AutoMemContext(int32_t ctx)
     {
-        oldContext = etMemContextS_2;
-        etMemContextS_2 = ctx;
+        oldContext = etMemContextS;
+        etMemContextS = ctx;
     }
     ~AutoMemContext()
     {
-        etMemContextS_2 = oldContext;
+        etMemContextS = oldContext;
     }
 };
 
@@ -1378,7 +1378,7 @@ public:
     bool LoadMovie(IMenu& menu, Scaleform::Ptr<Scaleform::GFx::Movie>& movie, const char* name, const char* root, Scaleform::GFx::Movie::ScaleModeType scaleMode, float scale);
 };
 
-extern BSScaleformManager* BSTSingletonSDMBase_pinstanceS_52;
+extern BSScaleformManager* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
 
 namespace BSTGlobalEvent
 {
@@ -1400,13 +1400,13 @@ struct GlobalEventHub
     uint64_t killSource;
 };
 
-extern GlobalEventHub* BSTSingletonSDMBase_pinstanceS_8;
-extern BSTGlobalEvent::EventSource<HUDModeEvent>* BSTSingletonSDMBase_pinstanceS_148;
-extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_48;
-extern BSTGlobalEvent::EventSource<RequestHUDModesEvent>* BSTSingletonSDMBase_pinstanceS_305;
-extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_180;
+extern GlobalEventHub* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern BSTGlobalEvent::EventSource<HUDModeEvent>* BSTSingletonSDMBase_pinstanceS_HUDModeEvent;
+extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_HUDModeEvent;
+extern BSTGlobalEvent::EventSource<RequestHUDModesEvent>* BSTSingletonSDMBase_pinstanceS_RequestHUDModesEvent;
+extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_RequestHUDModesEvent;
 
-extern BSFixedString PowerArmorRendererStr_HUDMenu;
+extern BSFixedString PowerArmorRendererStr;
 extern int S47_HUDMenu;
 extern void* atexit_anonymous_namespace_QPowerArmorRenderer_PowerArmorRendererStr;
 
@@ -1414,7 +1414,7 @@ void BSTEventSource_HUDModeEvent_RegisterSink(BSTEventSource<HUDModeEvent>* even
 void BSTEventSource_RequestHUDModesEvent_Notify(BSTEventSource<RequestHUDModesEvent>* eventSource, const RequestHUDModesEvent& ev);
 void BSFixedString_ctor_char(BSFixedString* str, const char* text);
 void atexit_atonexit(void* arg);
-void BSFixedString_operator_assign_BSFixedString(BSFixedString* dest, const BSFixedString* src);
+void BSFixedString_operator_assign(BSFixedString* dest, const BSFixedString* src);
 
 class PowerArmorHUDMenu : public GameMenuBase, public BSTEventSink<HUDModeEvent>
 {
@@ -1430,11 +1430,11 @@ PowerArmorHUDMenu::PowerArmorHUDMenu(const UIMessage& __formal)
 {
     AutoMemContext memCtx(0x42);
 
-    BSTGlobalEvent::EventSource<HUDModeEvent>* hudSource = BSTSingletonSDMBase_pinstanceS_148;
+    BSTGlobalEvent::EventSource<HUDModeEvent>* hudSource = BSTSingletonSDMBase_pinstanceS_HUDModeEvent;
     if (!hudSource)
     {
-        hudSource = new (&BSTSingletonSDMOpStaticBuffer_cBuffer_48) BSTGlobalEvent::EventSource<HUDModeEvent>(&BSTSingletonSDMBase_pinstanceS_8->killSource);
-        BSTSingletonSDMBase_pinstanceS_148 = hudSource;
+        hudSource = new (&BSTSingletonSDMOpStaticBuffer_cBuffer_HUDModeEvent) BSTGlobalEvent::EventSource<HUDModeEvent>(&BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->killSource);
+        BSTSingletonSDMBase_pinstanceS_HUDModeEvent = hudSource;
     }
     BSTEventSource_HUDModeEvent_RegisterSink(&hudSource->source, this);
 
@@ -1443,13 +1443,13 @@ PowerArmorHUDMenu::PowerArmorHUDMenu(const UIMessage& __formal)
     if (!(guard & 1))
     {
         S47_HUDMenu = guard | 1;
-        BSFixedString_ctor_char(&PowerArmorRendererStr_HUDMenu, "PowerArmorRenderer");
+        BSFixedString_ctor_char(&PowerArmorRendererStr, "PowerArmorRenderer");
         atexit_atonexit(&atexit_anonymous_namespace_QPowerArmorRenderer_PowerArmorRendererStr);
     }
-    BSFixedString_operator_assign_BSFixedString(&menuName, &PowerArmorRendererStr_HUDMenu);
+    BSFixedString_operator_assign(&menuName, &PowerArmorRendererStr);
     depthPriority = 5;
 
-    BSTSingletonSDMBase_pinstanceS_52->LoadMovie(*reinterpret_cast<IMenu*>(this), uiMovie, "PowerArmorHUDMenu", "root1", Scaleform::GFx::Movie::SM_NoScale, 0.0f);
+    BSTSingletonSDMBase_pinstanceS_BSScaleformManager->LoadMovie(*reinterpret_cast<IMenu*>(this), uiMovie, "PowerArmorHUDMenu", "root1", Scaleform::GFx::Movie::SM_NoScale, 0.0f);
     BSGFxObject::make_unique_ptr(shaderTarget, gfxValue20);
 
     BSGFxShaderFXTarget* target = shaderTarget.get();
@@ -1464,11 +1464,11 @@ PowerArmorHUDMenu::PowerArmorHUDMenu(const UIMessage& __formal)
 
     {
         RequestHUDModesEvent ev(this);
-        BSTGlobalEvent::EventSource<RequestHUDModesEvent>* reqSource = BSTSingletonSDMBase_pinstanceS_305;
+        BSTGlobalEvent::EventSource<RequestHUDModesEvent>* reqSource = BSTSingletonSDMBase_pinstanceS_RequestHUDModesEvent;
         if (!reqSource)
         {
-            reqSource = new (&BSTSingletonSDMOpStaticBuffer_cBuffer_180) BSTGlobalEvent::EventSource<RequestHUDModesEvent>(&BSTSingletonSDMBase_pinstanceS_8->killSource);
-            BSTSingletonSDMBase_pinstanceS_305 = reqSource;
+            reqSource = new (&BSTSingletonSDMOpStaticBuffer_cBuffer_RequestHUDModesEvent) BSTGlobalEvent::EventSource<RequestHUDModesEvent>(&BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->killSource);
+            BSTSingletonSDMBase_pinstanceS_RequestHUDModesEvent = reqSource;
         }
         BSTEventSource_RequestHUDModesEvent_Notify(&reqSource->source, ev);
     }
@@ -1874,7 +1874,7 @@ extern SettingT<INISettingCollection> sPowerArmorGeometryNif;
 extern SettingT<INISettingCollection> sFlatModelMaterial;
 
 // fHUDOpacity (src: PDB 1.10.155), read through its placeholder: the shared map does not name it
-extern SettingT<INIPrefSettingCollection> fHUDOpacity_2;
+extern SettingT<INIPrefSettingCollection> fHUDOpacity;
 
 // src: PC_PDB_2019 0x14127ae00 (class name); src: PDB 1.10.155 (members, methods)
 class PowerArmorGeometry : public SimpleAnimationGraphManagerHolder
@@ -1905,7 +1905,7 @@ private:
 };
 
 extern unsigned int S48_HUDMenu;    // QHUDRainRenderer's guard bit
-extern BSFixedString HUDRainRendererStr_HUDMenu;   // QHUDRainRenderer's HUDRainRendererStr (src: PDB 1.10.155)
+extern BSFixedString HUDRainRendererStr;   // QHUDRainRenderer's HUDRainRendererStr (src: PDB 1.10.155)
 void atexit_anonymous_namespace_QHUDRainRenderer_HUDRainRendererStr();                 // HUDRainRendererStr's destructor, run at exit
 
 // src: PDB 1.10.155 (function name, the static's name; file-static in the original). The name of the HUD rain's
@@ -1916,10 +1916,10 @@ static const BSFixedString& QHUDRainRenderer()
     if ((S48_HUDMenu & 1) == 0)
     {
         S48_HUDMenu |= 1;
-        new (&HUDRainRendererStr_HUDMenu) BSFixedString("HUDRainRenderer");
+        new (&HUDRainRendererStr) BSFixedString("HUDRainRenderer");
         atexit(atexit_anonymous_namespace_QHUDRainRenderer_HUDRainRendererStr);
     }
-    return HUDRainRendererStr_HUDMenu;
+    return HUDRainRendererStr;
 }
 
 // src: PC_PDB_2019 0x14127bfe0 (function name, parameter name). The renderer of that name, created if there is none.
@@ -1993,7 +1993,7 @@ void PowerArmorGeometry::InitModels()
         pRenderer->Offscreen_SetRenderTargetSize(Interface3D::OM_FULL_FRAME);
         pRenderer->MainScreen_SetPostAA(true);
         pRenderer->MainScreen_SetBackgroundMode(Interface3D::BG_LIVE);
-        pRenderer->MainScreen_SetOpacityAlpha(fHUDOpacity_2.uValue.f);
+        pRenderer->MainScreen_SetOpacityAlpha(fHUDOpacity.uValue.f);
         pRenderer->MainScreen_SetClearDepthStencil(false);
         pRenderer->Offscreen_SetClearDepthStencil(false);
         spPADashDials->DetachChild(spdbHUDRain);
@@ -2241,26 +2241,26 @@ private:
 
 // PowerArmorGeometry's singleton instance pointer, read at its use through its placeholder because the checker binds
 // only placeholders (src: PDB 1.10.155; no map name).
-extern PowerArmorGeometry* BSTSingletonSDMBase_pinstanceS_127;
+extern PowerArmorGeometry* BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry;
 
 // The placeholders of the six counter-name helpers' function-local statics: each static BSFixedString, its guard word
 // and the game's thunk that destroys it at exit (src: PDB 1.10.155; no map names).
-extern BSFixedString fHUD_ClipCounterOnesStr_HUDMenu;
+extern BSFixedString fHUD_ClipCounterOnesStr;
 extern uint32_t S29_HUDMenu;
 void atexit_anonymous_namespace_QfHUD_ClipCounterOnes_fHUD_ClipCounterOnesStr();
-extern BSFixedString fHUD_ClipCounterTensStr_HUDMenu;
+extern BSFixedString fHUD_ClipCounterTensStr;
 extern uint32_t S28_HUDMenu;
 void atexit_anonymous_namespace_QfHUD_ClipCounterTens_fHUD_ClipCounterTensStr();
-extern BSFixedString fHUD_ClipCounterHundsStr_HUDMenu;
+extern BSFixedString fHUD_ClipCounterHundsStr;
 extern uint32_t S27_HUDMenu;
 void atexit_anonymous_namespace_QfHUD_ClipCounterHunds_fHUD_ClipCounterHundsStr();
-extern BSFixedString fHUD_AmmoCounterOnesStr_HUDMenu;
+extern BSFixedString fHUD_AmmoCounterOnesStr;
 extern uint32_t S32_HUDMenu;
 void atexit_anonymous_namespace_QfHUD_AmmoCounterOnes_fHUD_AmmoCounterOnesStr();
-extern BSFixedString fHUD_AmmoCounterTensStr_HUDMenu;
+extern BSFixedString fHUD_AmmoCounterTensStr;
 extern uint32_t S31_HUDMenu;
 void atexit_anonymous_namespace_QfHUD_AmmoCounterTens_fHUD_AmmoCounterTensStr();
-extern BSFixedString fHUD_AmmoCounterHundsStr_HUDMenu;
+extern BSFixedString fHUD_AmmoCounterHundsStr;
 extern uint32_t S30_HUDMenu;
 void atexit_anonymous_namespace_QfHUD_AmmoCounterHunds_fHUD_AmmoCounterHundsStr();
 
@@ -2274,10 +2274,10 @@ namespace
         if ((S29_HUDMenu & 1) == 0)
         {
             S29_HUDMenu |= 1;
-            new (&fHUD_ClipCounterOnesStr_HUDMenu) BSFixedString("fHUD_ClipCounterOnes");
+            new (&fHUD_ClipCounterOnesStr) BSFixedString("fHUD_ClipCounterOnes");
             atexit(atexit_anonymous_namespace_QfHUD_ClipCounterOnes_fHUD_ClipCounterOnesStr);
         }
-        return fHUD_ClipCounterOnesStr_HUDMenu;
+        return fHUD_ClipCounterOnesStr;
     }
 
     // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
@@ -2288,10 +2288,10 @@ namespace
         if ((S28_HUDMenu & 1) == 0)
         {
             S28_HUDMenu |= 1;
-            new (&fHUD_ClipCounterTensStr_HUDMenu) BSFixedString("fHUD_ClipCounterTens");
+            new (&fHUD_ClipCounterTensStr) BSFixedString("fHUD_ClipCounterTens");
             atexit(atexit_anonymous_namespace_QfHUD_ClipCounterTens_fHUD_ClipCounterTensStr);
         }
-        return fHUD_ClipCounterTensStr_HUDMenu;
+        return fHUD_ClipCounterTensStr;
     }
 
     // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
@@ -2302,10 +2302,10 @@ namespace
         if ((S27_HUDMenu & 1) == 0)
         {
             S27_HUDMenu |= 1;
-            new (&fHUD_ClipCounterHundsStr_HUDMenu) BSFixedString("fHUD_ClipCounterHunds");
+            new (&fHUD_ClipCounterHundsStr) BSFixedString("fHUD_ClipCounterHunds");
             atexit(atexit_anonymous_namespace_QfHUD_ClipCounterHunds_fHUD_ClipCounterHundsStr);
         }
-        return fHUD_ClipCounterHundsStr_HUDMenu;
+        return fHUD_ClipCounterHundsStr;
     }
 
     // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
@@ -2316,10 +2316,10 @@ namespace
         if ((S32_HUDMenu & 1) == 0)
         {
             S32_HUDMenu |= 1;
-            new (&fHUD_AmmoCounterOnesStr_HUDMenu) BSFixedString("fHUD_AmmoCounterOnes");
+            new (&fHUD_AmmoCounterOnesStr) BSFixedString("fHUD_AmmoCounterOnes");
             atexit(atexit_anonymous_namespace_QfHUD_AmmoCounterOnes_fHUD_AmmoCounterOnesStr);
         }
-        return fHUD_AmmoCounterOnesStr_HUDMenu;
+        return fHUD_AmmoCounterOnesStr;
     }
 
     // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
@@ -2330,10 +2330,10 @@ namespace
         if ((S31_HUDMenu & 1) == 0)
         {
             S31_HUDMenu |= 1;
-            new (&fHUD_AmmoCounterTensStr_HUDMenu) BSFixedString("fHUD_AmmoCounterTens");
+            new (&fHUD_AmmoCounterTensStr) BSFixedString("fHUD_AmmoCounterTens");
             atexit(atexit_anonymous_namespace_QfHUD_AmmoCounterTens_fHUD_AmmoCounterTensStr);
         }
-        return fHUD_AmmoCounterTensStr_HUDMenu;
+        return fHUD_AmmoCounterTensStr;
     }
 
     // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
@@ -2344,10 +2344,10 @@ namespace
         if ((S30_HUDMenu & 1) == 0)
         {
             S30_HUDMenu |= 1;
-            new (&fHUD_AmmoCounterHundsStr_HUDMenu) BSFixedString("fHUD_AmmoCounterHunds");
+            new (&fHUD_AmmoCounterHundsStr) BSFixedString("fHUD_AmmoCounterHunds");
             atexit(atexit_anonymous_namespace_QfHUD_AmmoCounterHunds_fHUD_AmmoCounterHundsStr);
         }
-        return fHUD_AmmoCounterHundsStr_HUDMenu;
+        return fHUD_AmmoCounterHundsStr;
     }
 }
 
@@ -2367,17 +2367,17 @@ void PowerArmorGeometry::UpdateAmmoCount()
 
             // Q14: scaled clip ones digit float, kept for the bytes (the PDB lists no such local)
             const float fClipOnes = static_cast<float>(uiClip % 10) * 0.1f;
-            BSTSingletonSDMBase_pinstanceS_127->SetGraphVariable(QfHUD_ClipCounterOnes(), fClipOnes);
+            BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry->SetGraphVariable(QfHUD_ClipCounterOnes(), fClipOnes);
             uiClip = (uiClip / 10) * 10;
 
             // Q14: scaled clip tens digit float, kept for the bytes (the PDB lists no such local)
             const float fClipTens = static_cast<float>(uiClip % 100) * 0.01f;
-            BSTSingletonSDMBase_pinstanceS_127->SetGraphVariable(QfHUD_ClipCounterTens(), fClipTens);
+            BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry->SetGraphVariable(QfHUD_ClipCounterTens(), fClipTens);
             uiClip = (uiClip / 100) * 100;
 
             // Q14: scaled clip hundreds digit float, kept for the bytes (the PDB lists no such local)
             const float fClipHunds = static_cast<float>(uiClip % 1000) * 0.001f;
-            BSTSingletonSDMBase_pinstanceS_127->SetGraphVariable(QfHUD_ClipCounterHunds(), fClipHunds);
+            BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry->SetGraphVariable(QfHUD_ClipCounterHunds(), fClipHunds);
 
             unsigned int uiReserve = (ammoEvent.QValue().ReserveAmmo > 999)
                                          ? 999
@@ -2385,26 +2385,26 @@ void PowerArmorGeometry::UpdateAmmoCount()
 
             // Q14: scaled reserve ammo ones digit float, kept for the bytes (the PDB lists no such local)
             const float fAmmoOnes = static_cast<float>(uiReserve % 10) * 0.1f;
-            BSTSingletonSDMBase_pinstanceS_127->SetGraphVariable(QfHUD_AmmoCounterOnes(), fAmmoOnes);
+            BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry->SetGraphVariable(QfHUD_AmmoCounterOnes(), fAmmoOnes);
             uiReserve = (uiReserve / 10) * 10;
 
             // Q14: scaled reserve ammo tens digit float, kept for the bytes (the PDB lists no such local)
             const float fAmmoTens = static_cast<float>(uiReserve % 100) * 0.01f;
-            BSTSingletonSDMBase_pinstanceS_127->SetGraphVariable(QfHUD_AmmoCounterTens(), fAmmoTens);
+            BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry->SetGraphVariable(QfHUD_AmmoCounterTens(), fAmmoTens);
             uiReserve = (uiReserve / 100) * 100;
 
             // Q14: scaled reserve ammo hundreds digit float, kept for the bytes (the PDB lists no such local)
             const float fAmmoHunds = static_cast<float>(uiReserve % 1000) * 0.001f;
-            BSTSingletonSDMBase_pinstanceS_127->SetGraphVariable(QfHUD_AmmoCounterHunds(), fAmmoHunds);
+            BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry->SetGraphVariable(QfHUD_AmmoCounterHunds(), fAmmoHunds);
         }
         else
         {
-            BSTSingletonSDMBase_pinstanceS_127->SetGraphVariable(QfHUD_ClipCounterOnes(), 1.0f);
-            BSTSingletonSDMBase_pinstanceS_127->SetGraphVariable(QfHUD_ClipCounterTens(), 1.0f);
-            BSTSingletonSDMBase_pinstanceS_127->SetGraphVariable(QfHUD_ClipCounterHunds(), 1.0f);
-            BSTSingletonSDMBase_pinstanceS_127->SetGraphVariable(QfHUD_AmmoCounterOnes(), 1.0f);
-            BSTSingletonSDMBase_pinstanceS_127->SetGraphVariable(QfHUD_AmmoCounterTens(), 1.0f);
-            BSTSingletonSDMBase_pinstanceS_127->SetGraphVariable(QfHUD_AmmoCounterHunds(), 1.0f);
+            BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry->SetGraphVariable(QfHUD_ClipCounterOnes(), 1.0f);
+            BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry->SetGraphVariable(QfHUD_ClipCounterTens(), 1.0f);
+            BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry->SetGraphVariable(QfHUD_ClipCounterHunds(), 1.0f);
+            BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry->SetGraphVariable(QfHUD_AmmoCounterOnes(), 1.0f);
+            BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry->SetGraphVariable(QfHUD_AmmoCounterTens(), 1.0f);
+            BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry->SetGraphVariable(QfHUD_AmmoCounterHunds(), 1.0f);
         }
     }
 }
@@ -2512,7 +2512,7 @@ namespace BSResource
 }
 
 typedef BSResource::EntryDB<BSModelDB::DBTraits> ModelEntryDB;
-extern "C" ModelEntryDB* BSTSingletonSDMBase_pinstanceS_4;
+extern "C" ModelEntryDB* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 namespace BSResource
 {
@@ -2531,7 +2531,7 @@ namespace BSResource
         {
             EntryT* p = pEntry;
             if (p)
-                BSTSingletonSDMBase_pinstanceS_4->Release(p);
+                BSTSingletonSDMBase_pinstanceS_BSModelDB->Release(p);
         }
     };
 }
@@ -2876,18 +2876,18 @@ public:
 };
 
 // The global event singleton.  src: reasoned
-extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_8;
+extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 // The source of PowerArmorLightData events, and the static buffer it is made in.  src: reasoned
-extern BSTGlobalEvent::EventSource<PowerArmorLightData>* BSTSingletonSDMBase_pinstanceS_306;
-extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_181[13];
+extern BSTGlobalEvent::EventSource<PowerArmorLightData>* BSTSingletonSDMBase_pinstanceS_PowerArmorLightData;
+extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_PowerArmorLightData[13];
 
 template <>
 inline void BSTGlobalEvent::RegisterSink<PowerArmorLightData>(BSTEventSink<PowerArmorLightData>* sink)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_306) {
-        BSTSingletonSDMBase_pinstanceS_306 = new (BSTSingletonSDMOpStaticBuffer_cBuffer_181) EventSource<PowerArmorLightData>(BSTSingletonSDMBase_pinstanceS_8->killSDMSource);
+    if (!BSTSingletonSDMBase_pinstanceS_PowerArmorLightData) {
+        BSTSingletonSDMBase_pinstanceS_PowerArmorLightData = new (BSTSingletonSDMOpStaticBuffer_cBuffer_PowerArmorLightData) EventSource<PowerArmorLightData>(BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->killSDMSource);
     }
-    BSTSingletonSDMBase_pinstanceS_306->source.RegisterSink(sink);
+    BSTSingletonSDMBase_pinstanceS_PowerArmorLightData->source.RegisterSink(sink);
 }
 
 // The HUD's low battery warning text for power armor.  src: PC_PDB_2019 (class name, layout)
@@ -2951,7 +2951,7 @@ extern void* HUDCRC32_HDT_SHOW_LOCATION;
 extern uint32_t uLocationTextThrottleTimeMS_uValue_str;
 
 const char* BSFixedStringCS_QString(void* text);
-BSFixedString* ThrottleMessageData_ctor_BSFixedString_u_int(AddRecord* out, BSFixedString* name, uint32_t flags);
+BSFixedString* ThrottleMessageData_ctor_uint(AddRecord* out, BSFixedString* name, uint32_t flags);
 void BSTObjectArena_ThrottleMessageData_BSTObjectArenaHeapAlloc_8_Add(NameSet* set, BSFixedString* name);
 void FlashLocationText_ShowLocationText(void* self, const char* text);
 
@@ -2988,7 +2988,7 @@ bool HUDLocationText_ProcessHUDMessage(uint8_t* self, uint8_t* event)
             }
             if (!matched) {
                 AddRecord added;
-                BSFixedString* result = ThrottleMessageData_ctor_BSFixedString_u_int(&added, &name, uLocationTextThrottleTimeMS_uValue_str);
+                BSFixedString* result = ThrottleMessageData_ctor_uint(&added, &name, uLocationTextThrottleTimeMS_uValue_str);
                 BSTObjectArena_ThrottleMessageData_BSTObjectArenaHeapAlloc_8_Add(set, result);
                 ((BSFixedString*)&added)->~BSFixedString();
                 FlashLocationText_ShowLocationText(self, BSFixedStringCS_QString(text));
@@ -3492,7 +3492,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<PowerArmorLightData>* BSTSingletonSDMBase_pinstanceS_306;
+extern BSTGlobalEvent::EventSource<PowerArmorLightData>* BSTSingletonSDMBase_pinstanceS_PowerArmorLightData;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -3534,7 +3534,7 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_306 = static_cast<BSTGlobalEvent::EventSource<PowerArmorLightData>*>(this);
+    BSTSingletonSDMBase_pinstanceS_PowerArmorLightData = static_cast<BSTGlobalEvent::EventSource<PowerArmorLightData>*>(this);
 }
 
 // src: RTTI (vtable)
@@ -3568,7 +3568,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<RequestHUDModesEvent>* BSTSingletonSDMBase_pinstanceS_305;
+extern BSTGlobalEvent::EventSource<RequestHUDModesEvent>* BSTSingletonSDMBase_pinstanceS_RequestHUDModesEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -3610,7 +3610,7 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_305 = static_cast<BSTGlobalEvent::EventSource<RequestHUDModesEvent>*>(this);
+    BSTSingletonSDMBase_pinstanceS_RequestHUDModesEvent = static_cast<BSTGlobalEvent::EventSource<RequestHUDModesEvent>*>(this);
 }
 
 // src: RTTI (vtable)
@@ -3645,7 +3645,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<PipboyLightEvent> >* BSTSingletonSDMBase_pinstanceS_307;
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<PipboyLightEvent> >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PipboyLightEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -3687,7 +3687,7 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_307 = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PipboyLightEvent> >*>(this);
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PipboyLightEvent = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PipboyLightEvent> >*>(this);
 }
 
 // src: RTTI (vtable)
@@ -3768,25 +3768,25 @@ public:
     BSFixedString(const BSFixedString& other);
     ~BSFixedString();
 
-    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign_BSFixedString(other); }
+    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign(other); }
 
     // BSFixedString::operator=(BSFixedString&)  // src: modding community (Buffout 4 PDB)
-    BSFixedString& BSFixedString_operator_assign_BSFixedString(const BSFixedString& other);
+    BSFixedString& BSFixedString_operator_assign(const BSFixedString& other);
 
     void* data;
 };
 // A case-sensitive shared string.  src: modding community (Buffout 4 PDB)
 class BSFixedStringCS {
 public:
-    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_BSFixedString(other); }
+    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_2(other); }
     ~BSFixedStringCS() { BSFixedStringCS_dtor(); }
-    BSFixedStringCS& operator=(BSFixedStringCS& other) { return BSFixedStringCS_operator_assign_BSFixedString(other); }
+    BSFixedStringCS& operator=(BSFixedStringCS& other) { return BSFixedStringCS_operator_assign(other); }
 
     // BSFixedStringCS::operator=(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    BSFixedStringCS& BSFixedStringCS_operator_assign_BSFixedString(BSFixedStringCS& other);
+    BSFixedStringCS& BSFixedStringCS_operator_assign(BSFixedStringCS& other);
 
     // BSFixedStringCS::BSFixedStringCS(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    void BSFixedStringCS_ctor_BSFixedString(BSFixedStringCS& other);
+    void BSFixedStringCS_ctor_2(BSFixedStringCS& other);
     // BSFixedStringCS::~BSFixedStringCS  // src: modding community (Buffout 4 PDB)
     void BSFixedStringCS_dtor();
 
@@ -3847,7 +3847,7 @@ public:
 }
 
 // The global source of DirectionalHitIndicatorResultEvent, when it exists.  src: reasoned
-extern BSTGlobalEvent::EventSource<DirectionalHitIndicatorResultEvent>* BSTSingletonSDMBase_pinstanceS_150;
+extern BSTGlobalEvent::EventSource<DirectionalHitIndicatorResultEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_DirectionalHitIndicatorResultEvent;
 
 // Receives a value event and keeps the latest value.  src: RTTI
 template <class Event>
@@ -3869,8 +3869,8 @@ public:
 template <>
 BSTValueEventSink<DirectionalHitIndicatorResultEvent>::~BSTValueEventSink()
 {
-    if (BSTSingletonSDMBase_pinstanceS_150) {
-        BSTSingletonSDMBase_pinstanceS_150->source.UnregisterSink(this);
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_DirectionalHitIndicatorResultEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_DirectionalHitIndicatorResultEvent->source.UnregisterSink(this);
     }
 }
 }   // namespace ns_BSTValueEventSink_DirectionalHitIndicatorResultEvent_dtor
@@ -3947,25 +3947,25 @@ public:
     BSFixedString(const BSFixedString& other);
     ~BSFixedString();
 
-    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign_BSFixedString(other); }
+    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign(other); }
 
     // BSFixedString::operator=(BSFixedString&)  // src: modding community (Buffout 4 PDB)
-    BSFixedString& BSFixedString_operator_assign_BSFixedString(const BSFixedString& other);
+    BSFixedString& BSFixedString_operator_assign(const BSFixedString& other);
 
     void* data;
 };
 // A case-sensitive shared string.  src: modding community (Buffout 4 PDB)
 class BSFixedStringCS {
 public:
-    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_BSFixedString(other); }
+    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_2(other); }
     ~BSFixedStringCS() { BSFixedStringCS_dtor(); }
-    BSFixedStringCS& operator=(BSFixedStringCS& other) { return BSFixedStringCS_operator_assign_BSFixedString(other); }
+    BSFixedStringCS& operator=(BSFixedStringCS& other) { return BSFixedStringCS_operator_assign(other); }
 
     // BSFixedStringCS::operator=(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    BSFixedStringCS& BSFixedStringCS_operator_assign_BSFixedString(BSFixedStringCS& other);
+    BSFixedStringCS& BSFixedStringCS_operator_assign(BSFixedStringCS& other);
 
     // BSFixedStringCS::BSFixedStringCS(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    void BSFixedStringCS_ctor_BSFixedString(BSFixedStringCS& other);
+    void BSFixedStringCS_ctor_2(BSFixedStringCS& other);
     // BSFixedStringCS::~BSFixedStringCS  // src: modding community (Buffout 4 PDB)
     void BSFixedStringCS_dtor();
 
@@ -4026,7 +4026,7 @@ public:
 }
 
 // The global source of ExplosiveIndicatorResultEvent, when it exists.  src: reasoned
-extern BSTGlobalEvent::EventSource<ExplosiveIndicatorResultEvent>* BSTSingletonSDMBase_pinstanceS_156;
+extern BSTGlobalEvent::EventSource<ExplosiveIndicatorResultEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_ExplosiveIndicatorResultEvent;
 
 // Receives a value event and keeps the latest value.  src: RTTI
 template <class Event>
@@ -4048,8 +4048,8 @@ public:
 template <>
 BSTValueEventSink<ExplosiveIndicatorResultEvent>::~BSTValueEventSink()
 {
-    if (BSTSingletonSDMBase_pinstanceS_156) {
-        BSTSingletonSDMBase_pinstanceS_156->source.UnregisterSink(this);
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_ExplosiveIndicatorResultEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_ExplosiveIndicatorResultEvent->source.UnregisterSink(this);
     }
 }
 }   // namespace ns_BSTValueEventSink_ExplosiveIndicatorResultEvent_dtor
@@ -4276,12 +4276,12 @@ public:
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 

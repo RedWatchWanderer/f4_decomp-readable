@@ -79,7 +79,7 @@ typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
 // address.
 extern ActorHandle &Actor_GetActorHandle(Actor *, ActorHandle &);
 extern TargetHandle &TESObjectREFR_GetHandle(TESObjectREFR *, TargetHandle &);
-extern Pathing *BSTSingletonSDMBase_pinstanceS_3;
+extern Pathing *BSTSingletonSDMBase_pinstanceS_Pathing;
 extern BGSDeferredPathHelper VATSUtils_DeferredPathHelper;
 extern float VATSUtils_fDesiredWarpRadius;
 extern float VATSUtils_fPathGenerationTimer;
@@ -202,7 +202,7 @@ bool SetupDeferredClosePointPath(const NiPointer<Actor> &aspVATSAttacker,
     NiPoint3 targetPos = aspVATSTarget.get()->data.Location;
     targetPos.z = fnavmeshZ;
     PathingLocation goalLocation =
-        BSTSingletonSDMBase_pinstanceS_3->MakePathingLocation(targetPos, aspVATSTarget.get());
+        BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(targetPos, aspVATSTarget.get());
     Actor *targetActor = AsActor(aspVATSTarget.get());
     if (targetActor) {
       FindTriangleForLocationTraversableFilter filter(

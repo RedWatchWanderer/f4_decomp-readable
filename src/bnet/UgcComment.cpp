@@ -5,7 +5,7 @@
 #include <vector>
 
 // @f4 0x1426a9a50
-namespace ns_bnet_UgcComment_ctor_bnet_UgcComment {
+namespace ns_bnet_UgcComment_ctor {
 namespace bnet
 {
 namespace _impl
@@ -43,19 +43,19 @@ private:
 }
 
 // src: registered move constructor name
-struct FixedString_1426a8f20
+struct LocalFixedString
 {
-    FixedString_1426a8f20(FixedString_1426a8f20&& source);
-    ~FixedString_1426a8f20();
+    LocalFixedString(LocalFixedString&& source);
+    ~LocalFixedString();
 
     bnet::_impl::FixedStringStorage<char, 512> storage;
 };
 
 // src: registered move constructor name
-struct FixedString_1426a9010
+struct FixedStringCopy
 {
-    FixedString_1426a9010(FixedString_1426a9010&& source);
-    ~FixedString_1426a9010();
+    FixedStringCopy(FixedStringCopy&& source);
+    ~FixedStringCopy();
 
     bnet::_impl::FixedStringStorage<char, 40> storage;
 };
@@ -74,13 +74,13 @@ struct FixedStringImplementation
 template <>
 struct FixedStringImplementation<512, true, true, StdAllocator<char>>
 {
-    typedef FixedString_1426a8f20 Type;
+    typedef LocalFixedString Type;
 };
 
 template <>
 struct FixedStringImplementation<40, true, true, StdAllocator<char>>
 {
-    typedef FixedString_1426a9010 Type;
+    typedef FixedStringCopy Type;
 };
 
 // src: registered names for the fixed string wrapper
@@ -124,10 +124,10 @@ StringRecord::StringRecord(StringRecord&& source)
 {
 }
 }
-}   // namespace ns_bnet_UgcComment_ctor_bnet_UgcComment
+}   // namespace ns_bnet_UgcComment_ctor
 
 // @f4 0x1426a9b00
-namespace ns_bnet_UgcComment_ctor_void {
+namespace ns_bnet_UgcComment_ctor_2 {
 // src: reasoned
 struct RangeBuf {
     volatile uint64_t pBegin, pCur; uint64_t pEnd, pCap;
@@ -150,7 +150,7 @@ struct Holder {
     RangeBuf b6;
 };
 
-Holder* bnet_UgcComment_ctor_void(Holder* self) {
+Holder* bnet_UgcComment_ctor_2(Holder* self) {
     self->b0.Init();
     self->b1.Init();
     self->b2.Init();
@@ -160,7 +160,7 @@ Holder* bnet_UgcComment_ctor_void(Holder* self) {
     self->b6.Init();
     return self;
 }
-}   // namespace ns_bnet_UgcComment_ctor_void
+}   // namespace ns_bnet_UgcComment_ctor_2
 
 // @f4 0x1426aa550
 namespace ns_bnet_UgcComment_dtor {

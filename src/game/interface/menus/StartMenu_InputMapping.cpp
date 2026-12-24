@@ -49,12 +49,12 @@ extern char nsStartMenu_InputMapping_RemappingHandler_G_EntryList_pObjectInterfa
 extern char nsStartMenu_InputMapping_RemappingHandler_G_MenuObj_pObjectInterface[];
 extern char* nsStartMenu_InputMapping_RemappingHandler_G_spMoviePtr_pObject;
 extern char* nsStartMenu_InputMapping_RemappingHandler_G_strRemapEventName;
-extern char* BSTSingletonSDMBase_pinstanceS_120;
+extern char* BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void StartMenuBase_StartRemapMode(char* arg0, char* arg1, char* arg2)
 {
-    char* value1 = BSTSingletonSDMBase_pinstanceS_120;
+    char* value1 = BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
     BSInputEventQueue_RestartTimeCount(value1, nsStartMenu_InputMapping_RemappingHandler_G);
     char* value3 = *reinterpret_cast<char**>((arg0 + 0x40));
     if (value3 != 0) {
@@ -114,7 +114,7 @@ extern "C" void StartMenuBase_StopRemapMode()
 namespace ns_StartMenuBase_UpdateRemapMode {
 extern unsigned char nsStartMenu_InputMapping_RemappingHandler_G[];
 extern void* nsStartMenu_InputMapping_RemappingHandler_G_spMoviePtr_pObject;
-extern void* BSTSingletonSDMBase_pinstanceS_120;
+extern void* BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
 
 void BSInputEventQueue_StartInputProcessing(void*, void*);
 void BSInputEventQueue_RestartTimeCount(void*, void*);
@@ -122,8 +122,8 @@ void BSInputEventQueue_RestartTimeCount(void*, void*);
 void StartMenuBase_UpdateRemapMode()
 {
     if (nsStartMenu_InputMapping_RemappingHandler_G_spMoviePtr_pObject != 0) {
-        BSInputEventQueue_StartInputProcessing(BSTSingletonSDMBase_pinstanceS_120, nsStartMenu_InputMapping_RemappingHandler_G);
-        BSInputEventQueue_RestartTimeCount(BSTSingletonSDMBase_pinstanceS_120, nsStartMenu_InputMapping_RemappingHandler_G);
+        BSInputEventQueue_StartInputProcessing(BSTSingletonSDMBase_pinstanceS_BSInputEventQueue, nsStartMenu_InputMapping_RemappingHandler_G);
+        BSInputEventQueue_RestartTimeCount(BSTSingletonSDMBase_pinstanceS_BSInputEventQueue, nsStartMenu_InputMapping_RemappingHandler_G);
     }
 }
 }   // namespace ns_StartMenuBase_UpdateRemapMode
@@ -136,14 +136,14 @@ void atexit_atonexit(char*);
 void ControlMap_RemapButton(char*, char*, uint32_t, uint32_t);
 extern char atexit_UserEvents_QMove_MoveStr[];
 extern char UserEvents_QMove_MoveStr[];
-extern char* BSTSingletonSDMBase_pinstanceS_84;
+extern char* BSTSingletonSDMBase_pinstanceS_ControlMap;
 extern uint32_t UserEvents_QMove_local_static_guard;
 extern uint8_t bInvertMovementThumbstick_uValue_str;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void StartMenuBase_ResetControlsToDefaults(char* arg0)
 {
-    char* value1 = BSTSingletonSDMBase_pinstanceS_84;
+    char* value1 = BSTSingletonSDMBase_pinstanceS_ControlMap;
     ControlMap_ClearRemappings(value1);
     uint8_t value3 = bInvertMovementThumbstick_uValue_str;
     if (value3 != 0) {
@@ -154,7 +154,7 @@ void StartMenuBase_ResetControlsToDefaults(char* arg0)
             BSFixedString_ctor_char(UserEvents_QMove_MoveStr, "Move");
             atexit_atonexit(atexit_UserEvents_QMove_MoveStr);
         }
-        char* value9 = BSTSingletonSDMBase_pinstanceS_84;
+        char* value9 = BSTSingletonSDMBase_pinstanceS_ControlMap;
         uint32_t value10 = 0xC - 0xa;
         ControlMap_RemapButton(value9, UserEvents_QMove_MoveStr, value10, 0xC);
     }
@@ -173,62 +173,62 @@ bool StartMenuBase_QIsInRemapMode()
 }   // namespace ns_StartMenuBase_QIsInRemapMode
 
 // @f4 0x140bbfc50
-namespace ns_lambda_d2441e78_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_StartMenu_InputMapping_lambda_d2441e78_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_d2441e78_operator_call(unsigned int* apValue, void** appObject)
+bool StartMenu_InputMapping_lambda_d2441e78_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_d2441e78_operator_call
+}   // namespace ns_StartMenu_InputMapping_lambda_d2441e78_operator_call
 
 // @f4 0x140bbfcd0
-namespace ns_lambda_d6659c28_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_StartMenu_InputMapping_lambda_d6659c28_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_d6659c28_operator_call(unsigned int* apValue, void** appObject)
+bool StartMenu_InputMapping_lambda_d6659c28_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_d6659c28_operator_call
+}   // namespace ns_StartMenu_InputMapping_lambda_d6659c28_operator_call
 
 // @f4 0x140bbfd60
-namespace ns_lambda_c6a2f001_operator_call {
+namespace ns_StartMenu_InputMapping_lambda_c6a2f001_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_c6a2f001_operator_call(void*, void** handle)
+bool StartMenu_InputMapping_lambda_c6a2f001_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_c6a2f001_operator_call
+}   // namespace ns_StartMenu_InputMapping_lambda_c6a2f001_operator_call
 
 // @f4 0x140bbfd80
-namespace ns_lambda_c6a2f001_helper_func_cdecl {
+namespace ns_StartMenu_InputMapping_lambda_c6a2f001_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
 
-extern EventSource* BSTSingletonSDMBase_pinstanceS_2;
+extern EventSource* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool lambda_c6a2f001_helper_func_cdecl(EventSink* sink)
+bool StartMenu_InputMapping_lambda_c6a2f001_helper_func_cdecl(EventSink* sink)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, sink);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
     return true;
 }
-}   // namespace ns_lambda_c6a2f001_helper_func_cdecl
+}   // namespace ns_StartMenu_InputMapping_lambda_c6a2f001_helper_func_cdecl
 
 // @f4 0x140bbfdd0
-namespace ns_lambda_4b7e0253_operator_call {
+namespace ns_StartMenu_InputMapping_lambda_4b7e0253_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -236,26 +236,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b7e0253_operator_call(void* context, ManagedObject* const& object)
+bool StartMenu_InputMapping_lambda_4b7e0253_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b7e0253_operator_call
+}   // namespace ns_StartMenu_InputMapping_lambda_4b7e0253_operator_call
 
 // @f4 0x140bbfe20
-namespace ns_lambda_4b7e0253_helper_func_cdecl {
+namespace ns_StartMenu_InputMapping_lambda_4b7e0253_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -263,23 +263,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b7e0253_helper_func_cdecl(ManagedObject* const& object)
+bool StartMenu_InputMapping_lambda_4b7e0253_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b7e0253_helper_func_cdecl
+}   // namespace ns_StartMenu_InputMapping_lambda_4b7e0253_helper_func_cdecl
 
 // @f4 0x140bbfe80
 namespace ns_ControlMap_ForEachRemappableEntry {
@@ -335,7 +335,7 @@ void Table::ControlMap_ForEachRemappableEntry(Request* request)
 }   // namespace ns_ControlMap_ForEachRemappableEntry
 
 // @f4 0x140bbff00
-namespace ns_BSTScatterTableKernel_GetAt_StartMenu_InputMapping {
+namespace ns_BSTScatterTableKernel_GetAt_BSFixedString_BSTSetKeyValuePolicy {
 struct HashEntry
 {
     uint64_t key;                     // 0x00
@@ -350,7 +350,7 @@ struct HashTable
     HashEntry* sentinel;    // 0x10: end of a chain
 };
 
-void BSFixedString_operator_assign_BSFixedString(void* dst, const void* src) throw();
+void BSFixedString_operator_assign(void* dst, const void* src) throw();
 
 inline HashEntry* Find(HashTable* table, HashEntry* entries, uint32_t hash, const uint64_t* key)
 {
@@ -374,15 +374,15 @@ inline HashEntry* Find(HashTable* table, HashEntry* entries, uint32_t hash, cons
     return result;
 }
 
-bool BSTScatterTableKernel_GetAt_StartMenu_InputMapping(HashTable* table, HashEntry* entries, uint32_t hash, const uint64_t* key, void* out)
+bool BSTScatterTableKernel_GetAt_BSFixedString_BSTSetKeyValuePolicy(HashTable* table, HashEntry* entries, uint32_t hash, const uint64_t* key, void* out)
 {
     HashEntry* found = Find(table, entries, hash, key);
     bool ok = found != 0;
     if (ok)
-        BSFixedString_operator_assign_BSFixedString(out, &found->key);
+        BSFixedString_operator_assign(out, &found->key);
     return ok;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_StartMenu_InputMapping
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSFixedString_BSTSetKeyValuePolicy
 
 // @f4 0x140bbff70
 namespace ns_BSTGlobalEvent_Notify_ControlsRemappedEvent {
@@ -397,36 +397,36 @@ struct Source {
 };
 
 // The lazily created manager, the source it is built from, and the creator.
-extern Manager* BSTSingletonSDMBase_pinstanceS_219;
-extern Source* BSTSingletonSDMBase_pinstanceS_8;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_118[];
+extern Manager* BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent;
+extern Source* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ControlsRemappedEvent[];
 Manager* BSTGlobalEvent_EventSource_ControlsRemappedEvent_ctor(void* storage, void* source);
 void BSTEventSource_ControlsRemappedEvent_Notify(void* items, void* item);
 
 // Add `item` to the manager, creating the manager on first use.
 void BSTGlobalEvent_Notify_ControlsRemappedEvent(void* item)
 {
-    Manager* manager = BSTSingletonSDMBase_pinstanceS_219;
+    Manager* manager = BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent;
     if (manager == NULL)
     {
-        manager = BSTGlobalEvent_EventSource_ControlsRemappedEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_118, BSTSingletonSDMBase_pinstanceS_8->data);
-        BSTSingletonSDMBase_pinstanceS_219 = manager;
+        manager = BSTGlobalEvent_EventSource_ControlsRemappedEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ControlsRemappedEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->data);
+        BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent = manager;
     }
     BSTEventSource_ControlsRemappedEvent_Notify(manager->items, item);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_ControlsRemappedEvent
 
 // @f4 0x140bbffc0
-namespace ns_BSTScatterTableKernel_SetAtIfNotPresent_StartMenu_InputMapping {
+namespace ns_BSTScatterTableKernel_SetAtIfNotPresent_BSFixedString_BSTSetKeyValuePolicy {
 extern "C" {
-void* __fastcall BSFixedString_ctor_BSFixedString(void* dst, const void* src);
-void* __fastcall BSTScatterTableKernel_GetNewEntry_TESScriptFunctions_Console(void* table, void* entries);
-void __fastcall BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
+void* __fastcall BSFixedString_ctor_2(void* dst, const void* src);
+void* __fastcall BSTScatterTableKernel_GetNewEntry_BSFixedString_BSTSetKeyValuePolicy(void* table, void* entries);
+void __fastcall BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 }
 
 struct FixedStr {
     const char* data;
-    __forceinline FixedStr(const FixedStr& o) { BSFixedString_ctor_BSFixedString(this, &o); }
+    __forceinline FixedStr(const FixedStr& o) { BSFixedString_ctor_2(this, &o); }
 };
 struct ScatterEntry {
     FixedStr key;
@@ -469,10 +469,10 @@ int ScatterTable::SetAtIfNotPresent(ScatterEntry* entries, uint32_t hash, const 
             if (found) {
                 result = -1;
             } else {
-                ScatterEntry* spare = reinterpret_cast<ScatterEntry*>(BSTScatterTableKernel_GetNewEntry_TESScriptFunctions_Console(this, entries));
+                ScatterEntry* spare = reinterpret_cast<ScatterEntry*>(BSTScatterTableKernel_GetNewEntry_BSFixedString_BSTSetKeyValuePolicy(this, entries));
                 if (spare) {
                     uint32_t homeHash;
-                    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&homeHash, reinterpret_cast<uint64_t>(slot->key.data), 0);
+                    BSCRC32_GenerateCRC_uint64(&homeHash, reinterpret_cast<uint64_t>(slot->key.data), 0);
                     ScatterEntry* home = &entries[(capacity - 1) & homeHash];
                     if (slot == home) {
                         new (spare) ScatterEntry(key, slot->next);
@@ -493,23 +493,23 @@ int ScatterTable::SetAtIfNotPresent(ScatterEntry* entries, uint32_t hash, const 
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAtIfNotPresent_StartMenu_InputMapping
+}   // namespace ns_BSTScatterTableKernel_SetAtIfNotPresent_BSFixedString_BSTSetKeyValuePolicy
 
 // @f4 0x140bc0110
-namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_StartMenu_InputMapping {
-// BSTScatterTableBase_SetAtIfNotPresentImpl_StartMenu_InputMapping: inserts a key and its value into a scatter table keyed by 64-bit values, growing the table while an
+namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableKernel {
+// BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableKernel: inserts a key and its value into a scatter table keyed by 64-bit values, growing the table while an
 // attempt reports it full (0); the caller's out flag is passed on to each attempt. Returns whether the final attempt
 // reported 1.
 
 typedef unsigned int uint32_t;
 typedef unsigned long long uint64_t;
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);  // the engine's hash of a 64-bit key
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);  // the engine's hash of a 64-bit key
 
 inline uint32_t HashKey(const uint64_t& key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, key, 0);
     return hash;
 }
 
@@ -522,23 +522,23 @@ public:
     struct Entry;
 
     // Inserts into a table with room; 0 when it has none. The last argument is a one-byte out flag.
-    uint32_t BSTScatterTableKernel_SetAtIfNotPresent_StartMenu_InputMapping(Entry* table, uint32_t hash, const uint64_t& key, const TableValue& value, bool& flag);
-    void BSTScatterTableBase_Rehash_TESScriptFunctions_Console();  // grows the table
-    bool BSTScatterTableBase_SetAtIfNotPresentImpl_StartMenu_InputMapping(const uint64_t& key, const TableValue& value, bool& flag);
+    uint32_t BSTScatterTableKernel_SetAtIfNotPresent_BSFixedString_BSTSetKeyValuePolicy(Entry* table, uint32_t hash, const uint64_t& key, const TableValue& value, bool& flag);
+    void BSTScatterTableBase_Rehash_BSFixedString_BSTSetKeyValuePolicy();  // grows the table
+    bool BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableKernel(const uint64_t& key, const TableValue& value, bool& flag);
 
     unsigned char unknown000[0x20];
     Entry* entries;
 };
 
-bool ScatterTable::BSTScatterTableBase_SetAtIfNotPresentImpl_StartMenu_InputMapping(const uint64_t& key, const TableValue& value, bool& flag)
+bool ScatterTable::BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableKernel(const uint64_t& key, const TableValue& value, bool& flag)
 {
     uint32_t hash = HashKey(key);
     uint32_t result;
-    while ((result = BSTScatterTableKernel_SetAtIfNotPresent_StartMenu_InputMapping(entries, hash, key, value, flag)) == 0)
-        BSTScatterTableBase_Rehash_TESScriptFunctions_Console();
+    while ((result = BSTScatterTableKernel_SetAtIfNotPresent_BSFixedString_BSTSetKeyValuePolicy(entries, hash, key, value, flag)) == 0)
+        BSTScatterTableBase_Rehash_BSFixedString_BSTSetKeyValuePolicy();
     return result == 1;
 }
-}   // namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_StartMenu_InputMapping
+}   // namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableKernel
 
 // @f4 0x140bc02a0
 namespace ns_ControlsRemappedEvent_ctor {
@@ -687,9 +687,9 @@ ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_GFx_Movie_operator_assign_StartMen
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_Movie_operator_assign_StartMenu_InputMapping
 
 // @f4 0x140bc0790
-namespace ns_BSTScatterTableBase_GetAtImpl_StartMenu_InputMapping {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, const void* key, uint32_t seed);
-void BSFixedString_operator_assign_BSFixedString(void* dest, void* entry);
+namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_BSTSetKeyValuePolicy {
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const void* key, uint32_t seed);
+void BSFixedString_operator_assign(void* dest, void* entry);
 
 struct HashEntry {
     const void* key;
@@ -706,10 +706,10 @@ struct HashTable {
     HashEntry* buckets;
 };
 
-bool BSTScatterTableBase_GetAtImpl_StartMenu_InputMapping(HashTable* table, const void** key, void* out)
+bool BSTScatterTableBase_GetAtImpl_BSFixedString_BSTSetKeyValuePolicy(HashTable* table, const void** key, void* out)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
 
     HashEntry* found = 0;
     HashEntry* buckets = table->buckets;
@@ -730,11 +730,11 @@ bool BSTScatterTableBase_GetAtImpl_StartMenu_InputMapping(HashTable* table, cons
 
     bool result = found != 0;
     if (result)
-        BSFixedString_operator_assign_BSFixedString(out, found);
+        BSFixedString_operator_assign(out, found);
 
     return result;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_StartMenu_InputMapping
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_BSTSetKeyValuePolicy
 
 // @f4 0x140bc08f0
 namespace ns_BSTEventSource_ControlsRemappedEvent_Notify {
@@ -896,11 +896,11 @@ void Unknown::BSTEventSource_ControlsRemappedEvent_Notify(const UnknownEvent* ev
 }   // namespace ns_BSTEventSource_ControlsRemappedEvent_Notify
 
 // @f4 0x140bc0e10
-namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_BSFixedString {
+namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_BSTSetKeyValuePolicy {
 // Folds an eight-byte value into a CRC-32 hash, writing the result.
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned int* a_result, unsigned __int64 a_value, unsigned int a_seed);
+void BSCRC32_GenerateCRC_uint64(unsigned int* a_result, unsigned __int64 a_value, unsigned int a_seed);
 
-// One entry of the scatter table (16 bytes, as BSTScatterTableKernel_SetAtIfNotPresent_StartMenu_InputMapping indexes them): the key and the next entry of the chain.
+// One entry of the scatter table (16 bytes, as BSTScatterTableKernel_SetAtIfNotPresent_BSFixedString_BSTSetKeyValuePolicy indexes them): the key and the next entry of the chain.
 struct ScatterEntry
 {
 	unsigned __int64 m_key;           // 00
@@ -920,32 +920,32 @@ struct ScatterTable
 
 	// Places the key in the entries: 0 when the table is full (the table is grown and the call repeated), 1 when
 	// inserted, otherwise already present. The value and the flag are not read by this table kind.
-	int BSTScatterTableKernel_SetAtIfNotPresent_StartMenu_InputMapping(ScatterEntry* a_entries, unsigned int a_hash, const unsigned __int64& a_key,
+	int BSTScatterTableKernel_SetAtIfNotPresent_BSFixedString_BSTSetKeyValuePolicy(ScatterEntry* a_entries, unsigned int a_hash, const unsigned __int64& a_key,
 		void* a_value, bool* a_inserted);
-	void BSTScatterTableBase_Rehash_TESScriptFunctions_Console();  // grows the table
+	void BSTScatterTableBase_Rehash_BSFixedString_BSTSetKeyValuePolicy();  // grows the table
 
-	bool BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_BSFixedString(const unsigned __int64& a_key, void* a_value);
+	bool BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_BSTSetKeyValuePolicy(const unsigned __int64& a_key, void* a_value);
 };
 
 // The key's CRC-32 hash.
 inline unsigned int HashKey(const unsigned __int64& a_key)
 {
 	unsigned int hash;
-	BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, a_key, 0);
+	BSCRC32_GenerateCRC_uint64(&hash, a_key, 0);
 	return hash;
 }
 
 // Inserts the key with its value, growing the table while it is full; true when the key was new.
-bool ScatterTable::BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_BSFixedString(const unsigned __int64& a_key, void* a_value)
+bool ScatterTable::BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_BSTSetKeyValuePolicy(const unsigned __int64& a_key, void* a_value)
 {
 	unsigned int hash = HashKey(a_key);
 	bool inserted;
 	int result;
-	while ((result = BSTScatterTableKernel_SetAtIfNotPresent_StartMenu_InputMapping(m_entries, hash, a_key, a_value, &inserted)) == 0)
-		BSTScatterTableBase_Rehash_TESScriptFunctions_Console();
+	while ((result = BSTScatterTableKernel_SetAtIfNotPresent_BSFixedString_BSTSetKeyValuePolicy(m_entries, hash, a_key, a_value, &inserted)) == 0)
+		BSTScatterTableBase_Rehash_BSFixedString_BSTSetKeyValuePolicy();
 	return result == 1;
 }
-}   // namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_BSFixedString
+}   // namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_BSTSetKeyValuePolicy
 
 // @f4 0x140bc0eb0
 namespace ns_nsStartMenu_InputMapping_RemapHandler_StartRemapMode {
@@ -1183,26 +1183,26 @@ void InitIdentityMatrix()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_StartMenu_InputMapping
 
 // @f4 0x142a8af50
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_StartMenu_InputMapping {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StartMenu_InputMapping {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_StartMenu_InputMapping();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StartMenu_InputMapping();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_StartMenu_InputMapping()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StartMenu_InputMapping()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_StartMenu_InputMapping);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StartMenu_InputMapping);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_StartMenu_InputMapping
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StartMenu_InputMapping
 
 // @f4 0x142a8af60
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_StartMenu_InputMapping_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_StartMenu_InputMapping {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_StartMenu_InputMapping_2();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_StartMenu_InputMapping();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_StartMenu_InputMapping_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_StartMenu_InputMapping()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_StartMenu_InputMapping_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_StartMenu_InputMapping);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_StartMenu_InputMapping_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_StartMenu_InputMapping
 
 // @f4 0x142a8af70
 namespace ns_init_nsStartMenu_InputMapping_CurrentMappingsA {
@@ -1218,12 +1218,12 @@ void init_nsStartMenu_InputMapping_CurrentMappingsA()
 // @f4 0x142a8af80
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_StartMenu_InputMapping {
 extern uint8_t EmptyIdentifierSC_StartMenu_InputMapping[];
-extern void* SubgraphIdentifier_ctor_u_int64(void* object, void* value);
+extern void* SubgraphIdentifier_ctor_uint64(void* object, void* value);
 
 // Static initializer: constructs the global holder with a null value.
 void init_SubgraphDataUtils_EmptyIdentifierSC_StartMenu_InputMapping()
 {
-    SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_StartMenu_InputMapping, 0);
+    SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_StartMenu_InputMapping, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_StartMenu_InputMapping
 
@@ -1276,31 +1276,31 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Sta
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_StartMenu_InputMapping
 
 // @f4 0x142bd0320
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_StartMenu_InputMapping {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StartMenu_InputMapping {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_StartMenu_InputMapping()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StartMenu_InputMapping()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_StartMenu_InputMapping
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StartMenu_InputMapping
 
 // @f4 0x142bd0330
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_StartMenu_InputMapping_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_StartMenu_InputMapping {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_StartMenu_InputMapping_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_StartMenu_InputMapping()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_StartMenu_InputMapping_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_StartMenu_InputMapping
 
 // @f4 0x142bd0340
 namespace ns_atexit_nsStartMenu_InputMapping_CurrentMappingsA {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char nsStartMenu_InputMapping_CurrentMappingsA_at_8;
-void BSTScatterTableBase_dtor_TESScriptFunctions_Console_2(void *object);
+void BSTScatterTableBase_dtor_BSFixedString_BSTSetKeyValuePolicy(void *object);
 
-void atexit_nsStartMenu_InputMapping_CurrentMappingsA() { BSTScatterTableBase_dtor_TESScriptFunctions_Console_2(&nsStartMenu_InputMapping_CurrentMappingsA_at_8); }
+void atexit_nsStartMenu_InputMapping_CurrentMappingsA() { BSTScatterTableBase_dtor_BSFixedString_BSTSetKeyValuePolicy(&nsStartMenu_InputMapping_CurrentMappingsA_at_8); }
 }   // namespace ns_atexit_nsStartMenu_InputMapping_CurrentMappingsA
 
 // @f4 0x142bd0350

@@ -210,7 +210,7 @@ public:
     uint32_t chunkSize;          // +0x2b8
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 enum MEM_CONTEXT { MEM_CONTEXT_FORMS = 0x62 };
 
@@ -219,10 +219,10 @@ class AutoMemContext
 public:
     AutoMemContext(MEM_CONTEXT aeContext, bool abForce, const char* apFile, int aiLine)
     {
-        ePrevious = (MEM_CONTEXT)etMemContextS_2;
-        etMemContextS_2 = aeContext;
+        ePrevious = (MEM_CONTEXT)etMemContextS;
+        etMemContextS = aeContext;
     }
-    ~AutoMemContext() { etMemContextS_2 = ePrevious; }
+    ~AutoMemContext() { etMemContextS = ePrevious; }
     MEM_CONTEXT ePrevious;
 };
 
@@ -374,7 +374,7 @@ uint32_t TESFile_GetTESForm(TESFile* file);
 void    TESForm_LoadForm(BGSNote* form, TESFile* file);
 int32_t TESFile_GetTESChunk(TESFile* file);
 bool    TESFile_NextChunk(TESFile* file);
-bool    TESFile_GetChunkData_void_u_int(TESFile* file, void* buffer, uint32_t size);
+bool    TESFile_GetChunkData_uint(TESFile* file, void* buffer, uint32_t size);
 void    TESForm_LoadVMData(BGSNote* form, TESFile* file);
 void    BGSMod_Template_Items_Load(void* objectTemplate, TESFile* file);
 void    TESForm_LoadSoundTagComponent(BGSNote* form, TESFile* file);
@@ -403,7 +403,7 @@ bool BGSNote::Load(TESFile* apFile)
                 AutoMemContext editorContext(MEM_CONTEXT_FORMS, false, 0, 0);
                 MemoryManager::AutoScrapBuffer buffer(apFile->chunkSize, 8);
                 char* text = buffer.data;
-                TESFile_GetChunkData_void_u_int(apFile, text, apFile->chunkSize);
+                TESFile_GetChunkData_uint(apFile, text, apFile->chunkSize);
                 SetFormEditorID(text);
             }
             break;
@@ -413,14 +413,14 @@ bool BGSNote::Load(TESFile* apFile)
         case 0x4d414e59:
             {
                 uint32_t uipickupTemp = 0;
-                TESFile_GetChunkData_void_u_int(apFile, &uipickupTemp, 4);
+                TESFile_GetChunkData_uint(apFile, &uipickupTemp, 4);
                 pickupSound = uipickupTemp;
             }
             break;
         case 0x4d414e5a:
             {
                 uint32_t uiputdownTemp = 0;
-                TESFile_GetChunkData_void_u_int(apFile, &uiputdownTemp, 4);
+                TESFile_GetChunkData_uint(apFile, &uiputdownTemp, 4);
                 putdownSound = uiputdownTemp;
             }
             break;
@@ -432,7 +432,7 @@ bool BGSNote::Load(TESFile* apFile)
         case 0x4d414e44:
             {
                 uint8_t ctype = 0;
-                TESFile_GetChunkData_void_u_int(apFile, &ctype, 1);
+                TESFile_GetChunkData_uint(apFile, &ctype, 1);
                 BGSNote_SetNoteType(this, ctype);
                 weight = 0.0f;
                 TESValueForm_SetFormValue(sound, 0);
@@ -446,7 +446,7 @@ bool BGSNote::Load(TESFile* apFile)
             case 0:
                 {
                     uint32_t itempint = 0;
-                    TESFile_GetChunkData_void_u_int(apFile, &itempint, 4);
+                    TESFile_GetChunkData_uint(apFile, &itempint, 4);
                     if (type == 0)
                         data = itempint;
                 }
@@ -455,7 +455,7 @@ bool BGSNote::Load(TESFile* apFile)
             case 3:
                 {
                     uint32_t uitempInt = 0;
-                    TESFile_GetChunkData_void_u_int(apFile, &uitempInt, 4);
+                    TESFile_GetChunkData_uint(apFile, &uitempInt, 4);
                     TESForm::AddCompileIndex(uitempInt, apFile);
                     data = uitempInt;
                 }
@@ -465,7 +465,7 @@ bool BGSNote::Load(TESFile* apFile)
         case 0x4d414e50:
             if (type == 2) {
                 char cfile[0x104];
-                TESFile_GetChunkData_void_u_int(apFile, cfile, 0x104);
+                TESFile_GetChunkData_uint(apFile, cfile, 0x104);
                 text = cfile;
             }
             break;
@@ -508,21 +508,21 @@ namespace ns_ConcreteObjectFormFactory_BGSNote_50_54_1_ctor {
 class BGSNote;  // src: RTTI
 
 // The base of every form factory: holds the factory's name.  src: RTTI (IFormFactory)
-class __declspec(novtable) IFormFactory_14056ef00 {
+class __declspec(novtable) LocalIFormFactory {
 public:
-    IFormFactory_14056ef00(const char* a_name) : name(a_name) {}
-    virtual ~IFormFactory_14056ef00();
+    LocalIFormFactory(const char* a_name) : name(a_name) {}
+    virtual ~LocalIFormFactory();
 
     const char* name;  // 08
 };
 
-void IFormFactory_RegisterFormFactory(uint8_t a_formType, IFormFactory_14056ef00* a_factory);  // registers the factory for a form type
+void IFormFactory_RegisterFormFactory(uint8_t a_formType, LocalIFormFactory* a_factory);  // registers the factory for a form type
 
 // The factory for one form class and its form type.  src: RTTI
 template <class T, uint32_t FORM_TYPE>
-class ConcreteFormFactory : public IFormFactory_14056ef00 {
+class ConcreteFormFactory : public LocalIFormFactory {
 public:
-    ConcreteFormFactory(const char* a_name) : IFormFactory_14056ef00(a_name) { IFormFactory_RegisterFormFactory(FORM_TYPE, this); }
+    ConcreteFormFactory(const char* a_name) : LocalIFormFactory(a_name) { IFormFactory_RegisterFormFactory(FORM_TYPE, this); }
     virtual ~ConcreteFormFactory();
 };
 

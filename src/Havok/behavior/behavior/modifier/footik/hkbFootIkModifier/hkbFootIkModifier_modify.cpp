@@ -16,9 +16,9 @@ class hkbFootIkModifier;
 class hkaSkeleton;
 class hkaRaycastInterface;
 
-void hkVector4f_setRotatedDir_hkQuaternionf_hkVector4f(hkVector4f* result, const hkQuaternionf& quaternion, const hkVector4f& direction);   // hkVector4f::setRotatedDir
-void hkVector4f_setRotatedInverseDir_hkQuaternionf_hkVector4f(hkVector4f* result, const hkQuaternionf& quaternion, const hkVector4f& direction);   // hkVector4f::setRotatedInverseDir
-void hkVector4f_setTransformedPos_hkQsTransformf_hkVector4f(hkVector4f* result, const hkQsTransformf& transform, const hkVector4f& position);   // hkVector4f::setTransformedPos
+void hkVector4f_setRotatedDir_hkQuaternionf(hkVector4f* result, const hkQuaternionf& quaternion, const hkVector4f& direction);   // hkVector4f::setRotatedDir
+void hkVector4f_setRotatedInverseDir_hkQuaternionf(hkVector4f* result, const hkQuaternionf& quaternion, const hkVector4f& direction);   // hkVector4f::setRotatedInverseDir
+void hkVector4f_setTransformedPos_hkQsTransformf(hkVector4f* result, const hkQsTransformf& transform, const hkVector4f& position);   // hkVector4f::setTransformedPos
 void hkaFootPlacementIkSolver_doFootPlacement(hkaFootPlacementIkSolver* solver, const void* input, void* output, hkaPose* pose);   // hkaFootPlacementIkSolver::doFootPlacement
 const hkVector4f& hkbContext_getWorldUpWS(const hkbContext* context);   // hkbContext::getWorldUpWS
 class hkbCharacter;
@@ -570,7 +570,7 @@ void hkbFootIkModifier::modify(const hkbContext& context, hkbGeneratorOutput& in
 
     hkVector4f upVector;
     if (m_useCharacterUpVector)
-        hkVector4f_setRotatedDir_hkQuaternionf_hkVector4f(&upVector,
+        hkVector4f_setRotatedDir_hkQuaternionf(&upVector,
                       *(hkQuaternionf*)((char*)inOut.m_tracks->m_trackHeaders + inOut.m_tracks->m_trackHeaders[0].m_dataOffset),
                       context.m_character->m_setup->m_data->m_modelUpMS);
     else
@@ -578,7 +578,7 @@ void hkbFootIkModifier::modify(const hkbContext& context, hkbGeneratorOutput& in
 
     {
     hkVector4f upVectorMS;
-    hkVector4f_setRotatedInverseDir_hkQuaternionf_hkVector4f(&upVectorMS,
+    hkVector4f_setRotatedInverseDir_hkQuaternionf(&upVectorMS,
                   *(hkQuaternionf*)((char*)inOut.m_tracks->m_trackHeaders + inOut.m_tracks->m_trackHeaders[0].m_dataOffset),
                   upVector);
 
@@ -617,7 +617,7 @@ void hkbFootIkModifier::modify(const hkbContext& context, hkbGeneratorOutput& in
         hkbFootIkModifier_alignWorldFromModelUpWithGroundNormal(this, context, upVector, inOut, gains->m_alignWorldFromModelGain);
 
     if (m_useCharacterUpVector)
-        hkVector4f_setRotatedDir_hkQuaternionf_hkVector4f(&upVector,
+        hkVector4f_setRotatedDir_hkQuaternionf(&upVector,
                       *(hkQuaternionf*)((char*)inOut.m_tracks->m_trackHeaders + inOut.m_tracks->m_trackHeaders[0].m_dataOffset),
                       context.m_character->m_setup->m_data->m_modelUpMS);
 
@@ -668,7 +668,7 @@ void hkbFootIkModifier::modify(const hkbContext& context, hkbGeneratorOutput& in
         if (gains->m_alignWorldFromModelGain > 0.0f)
         {
             internalLeg.m_groundPosition = pose.getBoneModelSpace(currentLeg.m_ankleIndex).m_translation;
-            hkVector4f_setTransformedPos_hkQsTransformf_hkVector4f(&internalLeg.m_groundPosition,
+            hkVector4f_setTransformedPos_hkQsTransformf(&internalLeg.m_groundPosition,
                           *(hkQsTransformf*)((char*)inOut.m_tracks + inOut.m_tracks->m_trackHeaders[0].m_dataOffset),
                           internalLeg.m_groundPosition);
             hkVector4f& groundPosition = internalLeg.m_groundPosition;

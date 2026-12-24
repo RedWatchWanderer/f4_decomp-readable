@@ -30,7 +30,7 @@ struct BF20SoundSettings {
     uint32_t muteCount;   // 1E0
 };
 
-extern BF20SoundSettings* BSTSingletonSDMBase_pinstanceS_26;  // the sound settings
+extern BF20SoundSettings* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;  // the sound settings
 extern bool TES_bLoadingMenuOpen;                // whether sounds are off
 
 bool BSSoundHandle_IsValid(BF20SoundHandle* handle);                     // whether the handle's sound is ready
@@ -48,7 +48,7 @@ void BSSoundHandle_SetVolume(BF20SoundHandle* handle, float volume);       // se
 // differs by more than 0.01.
 void SkySound_Play(BF20SoundHandle* handle, float volume)
 {
-    if (BSTSingletonSDMBase_pinstanceS_26->muteCount > 0 || TES_bLoadingMenuOpen) {
+    if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->muteCount > 0 || TES_bLoadingMenuOpen) {
         return;
     }
     const bool notReady = handle->state != 3;
@@ -764,10 +764,10 @@ struct DataHandlerHolder {
 
 struct Sky;
 
-extern PauseStateHolder* pSaveLoadGame_2;
+extern PauseStateHolder* pSaveLoadGame;
 extern RegionQueryHolder* tes_2;
-extern DefaultRegionHolder* BSTSingletonSDMBase_pinstanceS_44;
-extern DataHandlerHolder* BSTSingletonSDMBase_pinstanceS_17;
+extern DefaultRegionHolder* BSTSingletonSDMBase_pinstanceS_PlayerRegionState;
+extern DataHandlerHolder* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern float fWeatherTransMax_uValue_str;
 extern float fWeatherTransMin_uValue_str;
 extern float fWeatherTransAccel_uValue_str;
@@ -858,7 +858,7 @@ void Sky::UpdateWeather() {
 
     bool shouldUpdate = (overrideWeather == nullptr);
     bool forceRegionUpdate = false;
-    if (currentWeather && pSaveLoadGame_2->IsBit1()) {
+    if (currentWeather && pSaveLoadGame->IsBit1()) {
         shouldUpdate = false;
         forceRegionUpdate = true;
     }
@@ -870,7 +870,7 @@ void Sky::UpdateWeather() {
             region = TESObjectCELL_GetSkyRegion(tes_2->unk58);
         }
         if (!region) {
-            region = BSTSingletonSDMBase_pinstanceS_44->defaultRegion;
+            region = BSTSingletonSDMBase_pinstanceS_PlayerRegionState->defaultRegion;
         }
 
         bool hasCurrentWeather = !region || TESRegion_UsesWeather(region, currentWeather);
@@ -946,7 +946,7 @@ void Sky::UpdateWeather() {
             }
         }
         currentWeather = nextWeather;
-        if (!pSaveLoadGame_2->IsBit1()) {
+        if (!pSaveLoadGame->IsBit1()) {
             lastWeatherUpdate = currentGameHour;
         }
         flag0 = 1;
@@ -957,7 +957,7 @@ void Sky::UpdateWeather() {
     }
 
     if (notifyRegions) {
-        TESRegionList* list = BSTSingletonSDMBase_pinstanceS_17->regionList;
+        TESRegionList* list = BSTSingletonSDMBase_pinstanceS_TESDataHandler->regionList;
         if (list) {
             for (TESRegionListNode* node = &list->head; node && node->region; node = node->next) {
                 TESRegion_SetCurrentWeather(node->region, currentWeather);
@@ -1331,7 +1331,7 @@ struct WeatherUpdateState {
   unsigned char state[0x360];
   unsigned flags;
 };
-extern WeatherUpdateState *pSaveLoadGame_2;
+extern WeatherUpdateState *pSaveLoadGame;
 extern float fWindHighestFrequency_uValue_str, fWindLowestFrequency_uValue_str, fWindSpeedLowestLowMultiplier_uValue_str, fWindSpeedHighestHighMultiplier_uValue_str;
 extern float BSShaderManager_fWindMagnitude, BSShaderManager_fWindFrequency, BSShaderManager_fWindMinSpeed, BSShaderManager_fWindMaxSpeed,
     BSShaderManager_fWindAngle;
@@ -1371,7 +1371,7 @@ void Sky::UpdateWind() {
   float direction = currentWeather->direction / 255.0f * 360.0f;
   float range = currentWeather->directionRange / 255.0f * 180.0f;
   if (((flags & 3) > 0) ||
-      (static_cast<unsigned char>(pSaveLoadGame_2->flags >> 1) & 1) ||
+      (static_cast<unsigned char>(pSaveLoadGame->flags >> 1) & 1) ||
       direction != lastWindDirection || range != lastWindDirectionRange) {
     lastWindDirection = direction;
     lastWindDirectionRange = range;
@@ -1408,7 +1408,7 @@ class MagicItem;
 class TESBoundObject;
 class BSISoundDescriptor;
 
-void TESObjectREFR_QuickRelease_MagicItem_TESObjectREFR_TESBoundObject(TESObjectREFR*, MagicItem*, TESObjectREFR*, TESBoundObject*);
+void TESObjectREFR_QuickRelease_MagicItem(TESObjectREFR*, MagicItem*, TESObjectREFR*, TESBoundObject*);
 
 class TESWeather {
 public:
@@ -1487,7 +1487,7 @@ extern const float real_3b808081;
 extern const float real_3f7fbe77;
 extern uint8_t SkySound_ucThunderCount;
 extern bool bCleanList;
-extern WeatherSoundState* pSaveLoadGame_2;
+extern WeatherSoundState* pSaveLoadGame;
 extern TESObjectREFR* pPlayer_2;
 extern uint64_t appTimer_uiLastTime;
 
@@ -1588,7 +1588,7 @@ void Sky::UpdateSound()
         BSSimpleList_SkySound_dtor(&oldHandleList);
      }
 
-    if ((uiFlags & 3u) > 0 || pSaveLoadGame_2->IsWeatherAudio())
+    if ((uiFlags & 3u) > 0 || pSaveLoadGame->IsWeatherAudio())
         ActivateWeatherSounds(pCurrentWeather);
 
     if (link) {
@@ -1643,7 +1643,7 @@ void Sky::UpdateSound()
                                             TESWeather::kLightning, volume);
                                         if (spell) {
                                             TESObjectREFR* target = pPlayer_2;
-                                            TESObjectREFR_QuickRelease_MagicItem_TESObjectREFR_TESBoundObject(target, spell, target, 0);
+                                            TESObjectREFR_QuickRelease_MagicItem(target, spell, target, 0);
                                         }
                                     }
                                 }
@@ -2371,15 +2371,15 @@ extern Player *pPlayer_2;
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
 extern bool Sky_EffectsEnabled;
 extern bool MagicTarget_IsSpellTarget(void *, MagicItem *);
-extern void TESObjectREFR_QuickRelease_MagicItem_TESObjectREFR_TESBoundObject(Player *, MagicItem *, Player *, void *);
+extern void TESObjectREFR_QuickRelease_MagicItem(Player *, MagicItem *, Player *, void *);
 struct ActorHandle {
   unsigned value;
   ActorHandle(unsigned n) : value(n) {}
   ActorHandle(const ActorHandle &h) : value(h.value) {}
 };
-extern bool MagicTarget_Dispel_MagicTarget(void *, const MagicItem *, ActorHandle, void *);
+extern bool MagicTarget_Dispel_BSPointerHandle(void *, const MagicItem *, ActorHandle, void *);
 extern void ReferenceEffect_InstantiateHitEffects(Controller &, BSSimpleList<Effect *> *);
-extern void *NiPointer_ReferenceEffect_operator_assign_ReferenceEffect(EffectPtr *, Effect *);
+extern void *NiPointer_ReferenceEffect_operator_assign_Sky_2(EffectPtr *, Effect *);
 extern void BSSimpleList_ReferenceEffect_dtor(BSSimpleList<Effect *> *);
 struct Sky {
   char skyState[0x48];
@@ -2409,12 +2409,12 @@ void Sky::UpdateEffects() {
     if (pCurrentWeather) {
       MagicItem *spell = pCurrentWeather->spell;
       if (spell && !MagicTarget_IsSpellTarget(&pPlayer_2->magicTarget, spell))
-        TESObjectREFR_QuickRelease_MagicItem_TESObjectREFR_TESBoundObject(pPlayer_2, spell, pPlayer_2, 0);
+        TESObjectREFR_QuickRelease_MagicItem(pPlayer_2, spell, pPlayer_2, 0);
     }
     if (pLastWeather) {
       MagicItem *spell = pLastWeather->spell;
       if (spell && MagicTarget_IsSpellTarget(&pPlayer_2->magicTarget, spell))
-        MagicTarget_Dispel_MagicTarget(&pPlayer_2->magicTarget, spell,
+        MagicTarget_Dispel_BSPointerHandle(&pPlayer_2->magicTarget, spell,
                       ActorHandle(BSUntypedPointerHandle_21_5_hNull), 0);
     }
   }
@@ -2425,7 +2425,7 @@ void Sky::UpdateEffects() {
     TmpList.m_item = 0;
     TmpList.m_pkNext = 0;
     ReferenceEffect_InstantiateHitEffects(EffectController, &TmpList);
-    NiPointer_ReferenceEffect_operator_assign_ReferenceEffect(&spCurrentReferenceEffect, TmpList.m_item);
+    NiPointer_ReferenceEffect_operator_assign_Sky_2(&spCurrentReferenceEffect, TmpList.m_item);
     BSSimpleList_ReferenceEffect_dtor(&TmpList);
   }
   if (spLastReferenceEffect.p &&
@@ -2799,7 +2799,7 @@ public:
     static void SetMaterialAlpha(NiAVObject* object, float alpha, bool recurse);
 };
 
-extern SettingT<INISettingCollection> fSkyStaticFadeStart_2;
+extern SettingT<INISettingCollection> fSkyStaticFadeStart;
 extern SettingT<INISettingCollection> fSkyStaticFadeLength;
 
 class Sky {
@@ -2875,7 +2875,7 @@ bool Sky::UpdateSkyStaticReference(SkyStaticRefData& data)
         float fDistanceSquared = fDeltaY * fDeltaY;
         fDistanceSquared += fDeltaX * fDeltaX;
         float fDistance = sqrtf(fDistanceSquared);
-        float fFadeStart = fSkyStaticFadeStart_2.uValue.f;
+        float fFadeStart = fSkyStaticFadeStart.uValue.f;
         if (fDistance < fFadeStart) {
             float fFadeLength = fSkyStaticFadeLength.uValue.f;
             float fFade = fDistance - (fFadeStart - fFadeLength);
@@ -3105,7 +3105,7 @@ struct ColorLab {
     float lightness, a, b;
 };
 
-void ColorRGBtoCIELab_NiColor_NiColor(const ColorRGB& rgb, ColorLab& lab) {
+void ColorRGBtoCIELab(const ColorRGB& rgb, ColorLab& lab) {
     float r = rgb.red;
     float g = rgb.green;
     float b = rgb.blue;

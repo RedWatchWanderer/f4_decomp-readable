@@ -7,7 +7,7 @@
 #include <cmath>
 
 // @f4 0x141ba1910
-namespace ns_BSFlattenedBoneTree_GetOrCreateBoneNode_int_bool {
+namespace ns_BSFlattenedBoneTree_GetOrCreateBoneNode_int {
 struct NiPoint3 {
   float x, y, z;
   NiPoint3 &operator=(const NiPoint3 &other) {
@@ -119,7 +119,7 @@ struct MemoryManager {
 };
 extern BSFixedString BSBoneMap_TagS;
 extern NiNode *NiNode_ctor(void *, unsigned);
-extern void NiObjectNET_SetName_NiObjectNET(NiNode *, BSFixedString &&);
+extern void NiObjectNET_SetName(NiNode *, BSFixedString &&);
 extern NiExtraData *NiObjectNET_GetExtraData(NiNode *, const BSFixedString &);
 extern void BSBoneMap_AddBone(NiExtraData *, NiNode *);
 
@@ -170,7 +170,7 @@ NiNode *BSFlattenedBoneTree::GetOrCreateBoneNode(int aiBone, bool &arDefer) {
     }
     rBone.spGBNode = pNode;
     ++iExpandedBoneCount;
-    NiObjectNET_SetName_NiObjectNET(pNode, static_cast<BSFixedString &&>(rBone.Name));
+    NiObjectNET_SetName(pNode, static_cast<BSFixedString &&>(rBone.Name));
     pNode->local.rotate = rBone.Local.rotate;
     pNode->local.translate = rBone.Local.translate;
     pNode->local.scale = fabsf(rBone.Local.scale);
@@ -184,7 +184,7 @@ NiNode *BSFlattenedBoneTree::GetOrCreateBoneNode(int aiBone, bool &arDefer) {
   }
   return pCur;
 }
-}   // namespace ns_BSFlattenedBoneTree_GetOrCreateBoneNode_int_bool
+}   // namespace ns_BSFlattenedBoneTree_GetOrCreateBoneNode_int
 
 // @f4 0x142aeeb70
 namespace ns_init_ISQRT_ADDITIVE_CONSTANT_BSFlattenedBoneTree {

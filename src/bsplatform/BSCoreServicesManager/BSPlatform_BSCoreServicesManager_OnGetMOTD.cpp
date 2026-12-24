@@ -83,7 +83,7 @@ public:
 }
 
 extern "C" bool BSStringT_char_1_DynamicMemoryManagementPol_Set(char*, char const*, size_t);
-extern "C" char string_2[];
+extern "C" char str_empty[];
 extern "C" BSPlatform::BSAsyncRequestBase* BSPlatform_BSBethesdaPlatform_GetRequest(void*, unsigned __int64);
 extern "C" bool BSPlatform_BSBethesdaPlatform_DeleteRequest(void*, unsigned __int64);
 
@@ -117,7 +117,7 @@ void BSCoreServicesManager::OnGetMOTD(unsigned __int64 aOperationId,
             BSStringT_char_1_DynamicMemoryManagementPol_Set((char*)&sCachedMotdMessage, text, 0);
         }
         if (request->m_callback) {
-            request->m_callback(result, aOperationId, sCachedMotdMessage.m_data ? sCachedMotdMessage.m_data : string_2);
+            request->m_callback(result, aOperationId, sCachedMotdMessage.m_data ? sCachedMotdMessage.m_data : str_empty);
         }
     }
     BSPlatform_BSBethesdaPlatform_DeleteRequest(pParent, aOperationId);

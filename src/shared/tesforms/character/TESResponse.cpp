@@ -11,27 +11,27 @@
 #include "BSSpinLock.h"
 
 // @f4 0x140611a00
-namespace ns_lambda_3917b636_operator_call_TESResponse {
+namespace ns_TESResponse_lambda_3917b636_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_3917b636_operator_call_TESResponse(uint32_t* key, uint64_t* value) {
+bool TESResponse_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(&BSTSingletonSDMBase_pinstanceS_4->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_TESResponse
+}   // namespace ns_TESResponse_lambda_3917b636_operator_call
 
 // @f4 0x140611a50
-namespace ns_lambda_4b841932_operator_call_TESResponse {
+namespace ns_TESResponse_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -51,24 +51,24 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS_4;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool lambda_4b841932_operator_call_TESResponse(void* unused, Record** recordSlot) {
+bool TESResponse_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_4;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_TESResponse
+}   // namespace ns_TESResponse_lambda_4b841932_operator_call
 
 // @f4 0x140611ac0
-namespace ns_lambda_b4f61d57_operator_call_TESResponse {
+namespace ns_TESResponse_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -81,7 +81,7 @@ struct FlagHolder14b5 {
     MaskResponder14b5* consulted;    // 0x08
 };
 
-int lambda_b4f61d57_operator_call_TESResponse(FlagHolder14b5* self, void* unused, void* arg)
+int TESResponse_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
@@ -92,11 +92,11 @@ int lambda_b4f61d57_operator_call_TESResponse(FlagHolder14b5* self, void* unused
     }
     return true;
 }
-}   // namespace ns_lambda_b4f61d57_operator_call_TESResponse
+}   // namespace ns_TESResponse_lambda_b4f61d57_operator_call
 
 // @f4 0x140611b20
-namespace ns_lambda_8070c6ed_operator_call_TESResponse {
-// lambda_8070c6ed_operator_call_TESResponse: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
+namespace ns_TESResponse_lambda_8070c6ed_operator_call {
+// TESResponse_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
 
@@ -115,20 +115,20 @@ struct Callback {
     bool*              result;   // 00
     Checker* checker;  // 08
 
-    uint32_t lambda_8070c6ed_operator_call_TESResponse(void* a_key, Item* a_item);
+    uint32_t TESResponse_lambda_8070c6ed_operator_call(void* a_key, Item* a_item);
 };
 
-uint32_t Callback::lambda_8070c6ed_operator_call_TESResponse(void* a_key, Item* a_item)
+uint32_t Callback::TESResponse_lambda_8070c6ed_operator_call(void* a_key, Item* a_item)
 {
     if (a_item) {
         *result &= checker->Unk04(a_item);
     }
     return 1;
 }
-}   // namespace ns_lambda_8070c6ed_operator_call_TESResponse
+}   // namespace ns_TESResponse_lambda_8070c6ed_operator_call
 
 // @f4 0x140611b60
-namespace ns_lambda_a86b6985_operator_call {
+namespace ns_TESResponse_lambda_a86b6985_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -141,17 +141,17 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int lambda_a86b6985_operator_call(void* self, Closable21e* target)
+int TESResponse_lambda_a86b6985_operator_call(void* self, Closable21e* target)
 {
     if (target != NULL) {
         target->close();
     }
     return 1;
 }
-}   // namespace ns_lambda_a86b6985_operator_call
+}   // namespace ns_TESResponse_lambda_a86b6985_operator_call
 
 // @f4 0x140611b90
-namespace ns_lambda_a86b6985_helper_func_cdecl {
+namespace ns_TESResponse_lambda_a86b6985_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -164,14 +164,14 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int lambda_a86b6985_helper_func_cdecl(Closable221* self)
+int TESResponse_lambda_a86b6985_helper_func_cdecl(Closable221* self)
 {
     if (self != NULL) {
         self->close();
     }
     return 1;
 }
-}   // namespace ns_lambda_a86b6985_helper_func_cdecl
+}   // namespace ns_TESResponse_lambda_a86b6985_helper_func_cdecl
 
 // @f4 0x140611bc0
 namespace ns_RESPONSE_DATA_FILE_LoadFrom {
@@ -293,7 +293,7 @@ public:
 
 extern BSFixedString BSFixedString_QEmptyString_empty;
 extern unsigned int BSFixedString_QEmptyString_local_static_guard;
-extern const char string_2[];
+extern const char str_empty[];
 extern "C" void atexit_BSFixedString_QEmptyString_empty();
 void BSFixedString_ctor_char(BSFixedString* self, const char* text);
 const char* BSFixedString_QString(const BSFixedString* self);
@@ -325,7 +325,7 @@ TESResponse::TESResponse()
     if (!(initialized & 1))
     {
         BSFixedString_QEmptyString_local_static_guard = initialized | 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, string_2);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     BSFixedStringCS_ctor_char(&responseText, BSFixedString_QString(&BSFixedString_QEmptyString_empty));
@@ -379,7 +379,7 @@ extern uint64_t TESResponse_GetCameraLocationAlias(uint64_t);
 extern void TESResponse_SetCameraLocationAlias(uint64_t, uint64_t);
 extern uint64_t TESResponse_GetStopOnSceneEnd(uint64_t);
 extern void TESResponse_SetStopOnSceneEnd(uint64_t, uint64_t);
-extern void BSFixedStringCS_operator_assign_BSFixedString(uint64_t, uint64_t);
+extern void BSFixedStringCS_operator_assign(uint64_t, uint64_t);
 
 void TESResponse_Copy(int64_t argument1,int64_t argument2)
 {
@@ -389,7 +389,7 @@ void TESResponse_Copy(int64_t argument1,int64_t argument2)
   uint64_t value4;
 
   memcpy_s((void *)(argument1 + 0x10), (size_t)(4), (const void *)(argument2 + 0x10), (size_t)(4));
-  BSFixedStringCS_operator_assign_BSFixedString((uint64_t)(argument1), (uint64_t)(argument2));
+  BSFixedStringCS_operator_assign((uint64_t)(argument1), (uint64_t)(argument2));
   value4 = TESResponse_GetSpeakerIdle((uint64_t)(argument2));
   TESResponse_SetSpeakerIdle((uint64_t)(argument1), (uint64_t)(value4));
   value4 = TESResponse_GetListenerIdle((uint64_t)(argument2));
@@ -689,7 +689,7 @@ BGSSoundDescriptorForm* GetSoundDescriptor(unsigned int auiFormID);
 }
 
 // `anonymous namespace'::ResponseWarn
-void ResponseWarn_char_TESForm_u_int(const char* apType, TESForm* apOwner, unsigned int auiFormID);
+void ResponseWarn(const char* apType, TESForm* apOwner, unsigned int auiFormID);
 
 class TESResponse
 {
@@ -735,7 +735,7 @@ void TESResponse::InitItem(TESForm* apOwner)
             TESForm::AddCompileIndex(formID, apOwner->GetFile(-1));
             pSound = BGSAudio::GetSoundDescriptor(formID);
             if (!pSound)
-                ResponseWarn_char_TESForm_u_int("Sound", apOwner, formID);
+                ResponseWarn("Sound", apOwner, formID);
         }
         SetVoiceSound(pSound);
     }
@@ -749,7 +749,7 @@ void TESResponse::InitItem(TESForm* apOwner)
             TESForm::AddCompileIndex(formID, apOwner->GetFile(-1));
             pSpeakerIdle = dynamic_cast<TESIdleForm*>(TESForm::GetFormByNumericID(formID));
             if (!pSpeakerIdle)
-                ResponseWarn_char_TESForm_u_int("speaker idle", apOwner, formID);
+                ResponseWarn("speaker idle", apOwner, formID);
         }
         SetSpeakerIdle(pSpeakerIdle);
     }
@@ -763,7 +763,7 @@ void TESResponse::InitItem(TESForm* apOwner)
             TESForm::AddCompileIndex(formID, apOwner->GetFile(-1));
             pListenerIdle = dynamic_cast<TESIdleForm*>(TESForm::GetFormByNumericID(formID));
             if (!pListenerIdle)
-                ResponseWarn_char_TESForm_u_int("listener idle", apOwner, formID);
+                ResponseWarn("listener idle", apOwner, formID);
         }
         SetListenerIdle(pListenerIdle);
     }
@@ -865,7 +865,7 @@ const char* TESTopicInfo_GetOverrideFilename(R24F0Form* info);                  
 void* TESForm_GetFile(R24F0Form* form, uint32_t index);          // the form's file
 bool TESFile_GetSmallFile(void* file);                                // whether the file is a light file
 void TESResponse_GetAudioQuestTopicCombined(R24F0Form* topic, char* buffer, uint32_t size);  // the topic's name
-void BSsprintf_char_u_int64_char(char* buffer, uint32_t size, const char* format, ...);  // formats text
+void BSsprintf_char_uint64(char* buffer, uint32_t size, const char* format, ...);  // formats text
 
 // src: reasoned name (a response's file name; the real name is not known yet).
 // Builds the response's file name: "New Response" for response 0, else the info's editor id or its file-local id
@@ -883,7 +883,7 @@ void TESResponse_GetAudioFilename(R24F0Response* response, char* name, R24F0Form
     if (number) {
         const char* editorID = TESTopicInfo_GetOverrideFilename(info);
         if (editorID) {
-            BSsprintf_char_u_int64_char(name, 0x104, "%s_%u", editorID, number);
+            BSsprintf_char_uint64(name, 0x104, "%s_%u", editorID, number);
             return;
         }
         void* file = TESForm_GetFile(info, 0);
@@ -892,9 +892,9 @@ void TESResponse_GetAudioFilename(R24F0Response* response, char* name, R24F0Form
         if (withTopic) {
             char topicName[0x104];
             TESResponse_GetAudioQuestTopicCombined(topic, topicName, sizeof(topicName));
-            BSsprintf_char_u_int64_char(name, 0x104, "%s_%08X_%u", topicName, localID, number);
+            BSsprintf_char_uint64(name, 0x104, "%s_%08X_%u", topicName, localID, number);
         } else {
-            BSsprintf_char_u_int64_char(name, 0x104, "%08X_%u", localID, number);
+            BSsprintf_char_uint64(name, 0x104, "%08X_%u", localID, number);
         }
     } else {
         strcpy_s(name, 0x104, "New Response");
@@ -2656,9 +2656,9 @@ struct TESDataHandler
     FileArray smallFiles;     // 0xfd8
 };
 
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern const char* TESResponse_sFileTypeGame_uValue_str;
-extern const char string_413[];   // "Data\Sound\Voice"
+extern const char str_Data_Sound_Voice[];   // "Data\Sound\Voice"
 
 void TESResponse_GetAudioFilename(const void* owner, char* fileName, void* speaker, TopicInfo* info, bool full);
 bool BuildVoiceFilePath(const void* owner, char* path, const char* root, const char* plugin, const char* voiceType, const char* fileName, const char* extension);
@@ -2671,7 +2671,7 @@ bool TESResponse_GetAudioFullPath(const void* owner, char* path, TESForm* voiceT
     if (voiceType)
     {
         uint32_t formID = info->FormID();
-        TESDataHandler* dataHandler = BSTSingletonSDMBase_pinstanceS_17;
+        TESDataHandler* dataHandler = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
         TESFile* file = dataHandler->GetFile(formID);
         if (file)
         {
@@ -2740,11 +2740,11 @@ struct DialogueResponse;
 struct TESForm;
 struct TESIdleForm;
 struct BGSSoundDescriptorForm;
-void BSTScatterTableKernel_NoOpFunctor_TESResponse_BGSCameraPath(DialogueResponse *&, TESForm *&);
+void BSTScatterTableKernel_NoOpFunctor_BGSCameraPath(DialogueResponse *&, TESForm *&);
 struct ResponseForm {
   DialogueResponse *key;
   TESForm *value;
-  void destroy() { BSTScatterTableKernel_NoOpFunctor_TESResponse_BGSCameraPath(key, value); }
+  void destroy() { BSTScatterTableKernel_NoOpFunctor_BGSCameraPath(key, value); }
 };
 void BSTScatterTableKernel_NoOpFunctor_TESResponse_bool(DialogueResponse *&, bool &);
 struct ResponseFlag {
@@ -2752,11 +2752,11 @@ struct ResponseFlag {
   bool value;
   void destroy() { BSTScatterTableKernel_NoOpFunctor_TESResponse_bool(key, value); }
 };
-void BSTScatterTableKernel_NoOpFunctor_TESResponse_TESIdleForm(DialogueResponse *&, TESIdleForm *&);
+void BSTScatterTableKernel_NoOpFunctor_TESIdleForm(DialogueResponse *&, TESIdleForm *&);
 struct ResponseIdle {
   DialogueResponse *key;
   TESIdleForm *value;
-  void destroy() { BSTScatterTableKernel_NoOpFunctor_TESResponse_TESIdleForm(key, value); }
+  void destroy() { BSTScatterTableKernel_NoOpFunctor_TESIdleForm(key, value); }
 };
 void BSTScatterTableKernel_NoOpFunctor_TESResponse_BGSSoundDescriptorForm(DialogueResponse *&, BGSSoundDescriptorForm *&);
 struct ResponseSound {
@@ -2764,11 +2764,11 @@ struct ResponseSound {
   BGSSoundDescriptorForm *value;
   void destroy() { BSTScatterTableKernel_NoOpFunctor_TESResponse_BGSSoundDescriptorForm(key, value); }
 };
-void BSTScatterTableKernel_NoOpFunctor_TESResponse_u_int(DialogueResponse *&, int &);
+void BSTScatterTableKernel_NoOpFunctor_TESResponse_uint(DialogueResponse *&, int &);
 struct ResponseAlias {
   DialogueResponse *key;
   int value;
-  void destroy() { BSTScatterTableKernel_NoOpFunctor_TESResponse_u_int(key, value); }
+  void destroy() { BSTScatterTableKernel_NoOpFunctor_TESResponse_uint(key, value); }
 };
 extern ScatterTable<ResponseForm> AllCameraPathMap_at_8;
 extern ScatterTable<ResponseFlag> AllStopOnSceneEndMap_at_8;
@@ -2855,9 +2855,9 @@ bool BuildVoiceFilePath(const void* owner, char* path, const char* root, const c
 
 // @f4 0x140613bb0
 namespace ns_ResponseWarn {
-extern const char string_2[];
-extern const char string_414[];  // "TopicInfo %08X \"%s\" in Quest %s (%08x) Topic %s (%08x)"
-extern const char string_415[];  // "TopicInfo %08X \"%s\" in UNKNOWN quest or topic"
+extern const char str_empty[];
+extern const char str_TopicInfo_08X_s_in_Quest_s_08x_Topic_s_0[];  // "TopicInfo %08X \"%s\" in Quest %s (%08x) Topic %s (%08x)"
+extern const char str_TopicInfo_08X_s_in_UNKNOWN_quest_or_topi[];  // "TopicInfo %08X \"%s\" in UNKNOWN quest or topic"
 extern unsigned char TESForm_RTTI_Type_Descriptor[];  // TESForm RTTI descriptor
 extern unsigned char TESTopicInfo_RTTI_Type_Descriptor[];  // TESTopicInfo RTTI descriptor
 extern unsigned char MemoryManager_Instance_cbuffer[];  // MemoryManager instance buffer
@@ -2868,7 +2868,7 @@ extern void* RTDynamicCast(void* object, int baseOffset, void* fromType, void* t
 // TESTopicInfo::GetInfoDisplayText  // src: PDB 1.10.155
 extern void TESTopicInfo_GetInfoDisplayText(void* topicInfo, void* outText, bool fullText);
 // BSsprintf  // src: PDB 1.10.155
-extern int BSsprintf_char_u_int64_char(char* buffer, unsigned __int64 size, const char* format, ...);
+extern int BSsprintf_char_uint64(char* buffer, unsigned __int64 size, const char* format, ...);
 // MemoryManager::UpdateInitState  // src: PDB 1.10.155
 extern void MemoryManager_UpdateInitState(void* buffer, unsigned int* fence);
 // MemoryManager::Deallocate  // src: PDB 1.10.155
@@ -2912,7 +2912,7 @@ inline const char* GetEditorID(TESForm* form)
 }
 
 // `anonymous namespace'::ResponseWarn  // src: PC_PDB_2019 0x140613bb0
-void ResponseWarn_char_TESForm_u_int(const char* apTypeText, TESForm* apOwner, unsigned int auiID)
+void ResponseWarn(const char* apTypeText, TESForm* apOwner, unsigned int auiID)
 {
     char formstring[272];
 
@@ -2925,7 +2925,7 @@ void ResponseWarn_char_TESForm_u_int(const char* apTypeText, TESForm* apOwner, u
     infotext.uiLen = 0;
     TESTopicInfo_GetInfoDisplayText(pInfo, &infotext, true);
 
-    const char* pString = string_2;
+    const char* pString = str_empty;
     if (pOwnerQuest != nullptr)
     {
         unsigned int questFormID = pOwnerQuest->iFormID;
@@ -2935,14 +2935,14 @@ void ResponseWarn_char_TESForm_u_int(const char* apTypeText, TESForm* apOwner, u
         unsigned int iFormID = pInfo->iFormID;
         const char* topicEditorID = GetEditorID((TESForm*)pParentTopic);
         const char* questEditorID = GetEditorID(pOwnerQuest);
-        BSsprintf_char_u_int64_char(formstring, 0x104, string_414, iFormID, pString, questEditorID,
+        BSsprintf_char_uint64(formstring, 0x104, str_TopicInfo_08X_s_in_Quest_s_08x_Topic_s_0, iFormID, pString, questEditorID,
                       questFormID, topicEditorID, topicFormID);
     }
     else
     {
         if (infotext.pString != nullptr)
             pString = infotext.pString;
-        BSsprintf_char_u_int64_char(formstring, 0x104, string_415, pInfo->iFormID, pString);
+        BSsprintf_char_uint64(formstring, 0x104, str_TopicInfo_08X_s_in_UNKNOWN_quest_or_topi, pInfo->iFormID, pString);
     }
 
     char* allocated = infotext.pString;
@@ -2956,43 +2956,43 @@ void ResponseWarn_char_TESForm_u_int(const char* apTypeText, TESForm* apOwner, u
 }   // namespace ns_ResponseWarn
 
 // @f4 0x140613d40
-namespace ns_lambda_770fd491_operator_call {
+namespace ns_TESResponse_lambda_770fd491_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_770fd491_operator_call(uint32_t* key, uint64_t* value) {
+bool TESResponse_lambda_770fd491_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_770fd491_operator_call
+}   // namespace ns_TESResponse_lambda_770fd491_operator_call
 
 // @f4 0x140613dc0
-namespace ns_lambda_bd474d9a_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESResponse_lambda_bd474d9a_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_bd474d9a_operator_call(const uint32_t& key, void* const& item)
+bool TESResponse_lambda_bd474d9a_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_bd474d9a_operator_call
+}   // namespace ns_TESResponse_lambda_bd474d9a_operator_call
 
 // @f4 0x140613e50
-namespace ns_lambda_625c27b1_operator_call {
+namespace ns_TESResponse_lambda_625c27b1_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -3012,24 +3012,24 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool lambda_625c27b1_operator_call(void* unused, Record** recordSlot) {
+bool TESResponse_lambda_625c27b1_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_625c27b1_operator_call
+}   // namespace ns_TESResponse_lambda_625c27b1_operator_call
 
 // @f4 0x140613ea0
-namespace ns_lambda_625c27b1_helper_func_cdecl {
+namespace ns_TESResponse_lambda_625c27b1_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -3037,67 +3037,67 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_625c27b1_helper_func_cdecl(ManagedObject* const& object)
+bool TESResponse_lambda_625c27b1_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_625c27b1_helper_func_cdecl
+}   // namespace ns_TESResponse_lambda_625c27b1_helper_func_cdecl
 
 // @f4 0x140613f20
-namespace ns_lambda_f587d7cd_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESResponse_lambda_f587d7cd_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_f587d7cd_operator_call(void*, void* entry)
+bool TESResponse_lambda_f587d7cd_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_f587d7cd_operator_call
+}   // namespace ns_TESResponse_lambda_f587d7cd_operator_call
 
 // @f4 0x140613f40
-namespace ns_lambda_f587d7cd_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESResponse_lambda_f587d7cd_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_f587d7cd_helper_func_cdecl(void* const& item)
+bool TESResponse_lambda_f587d7cd_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_f587d7cd_helper_func_cdecl
+}   // namespace ns_TESResponse_lambda_f587d7cd_helper_func_cdecl
 
 // @f4 0x140613f70
-namespace ns_BSCRC32_CRC_TESResponse_TESResponse_u_int {
+namespace ns_BSCRC32_CRC_TESResponse {
 extern "C" {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* out, uint64_t value, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
-// BSCRC32_CRC_TESResponse_TESResponse_u_int: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_TESResponse_TESResponse_u_int(uint64_t* value, uint32_t seed)
+// BSCRC32_CRC_TESResponse: hash a 64-bit value with the supplied seed.
+uint32_t BSCRC32_CRC_TESResponse(uint64_t* value, uint32_t seed)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_TESResponse_TESResponse_u_int
+}   // namespace ns_BSCRC32_CRC_TESResponse
 
 // @f4 0x140613f90
-namespace ns_BSCRC32_CRC_TESResponse_TESResponse_u_int_BSIntToType_8 {
+namespace ns_BSCRC32_CRC_TESResponse_BSIntToType {
 struct Key;
 struct Context;
 
@@ -3106,19 +3106,19 @@ struct Handle {
     uint32_t value;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(Handle* handle, Key* key, int flags);
+void BSCRC32_GenerateCRC_uint64(Handle* handle, Key* key, int flags);
 
 // Returns the handle for the key.
-uint32_t BSCRC32_CRC_TESResponse_TESResponse_u_int_BSIntToType_8(Key** key, int flags, Context* context)
+uint32_t BSCRC32_CRC_TESResponse_BSIntToType(Key** key, int flags, Context* context)
 {
     Handle handle;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&handle, *key, flags);
+    BSCRC32_GenerateCRC_uint64(&handle, *key, flags);
     return handle.value;
 }
-}   // namespace ns_BSCRC32_CRC_TESResponse_TESResponse_u_int_BSIntToType_8
+}   // namespace ns_BSCRC32_CRC_TESResponse_BSIntToType
 
 // @f4 0x140613fb0
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESResponse {
+namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_AlwaysMatchFunctor {
 // Bucket of a scatter table keyed by an 8-byte value.
 struct ScatterTableEntry64 {
     uint64_t key;
@@ -3167,10 +3167,10 @@ bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, 
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESResponse
+}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_AlwaysMatchFunctor
 
 // @f4 0x140614080
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_2 {
+namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSCameraPath {
 struct Bucket
 {
     void* key;
@@ -3186,10 +3186,10 @@ struct PointerTable
     uint32_t freeHint;
     Bucket* chainEnd;
 
-    bool BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_2(Bucket* buckets, uint32_t hash, void* const& key);
+    bool BSTScatterTableKernel_ConditionalRemoveAt_BGSCameraPath(Bucket* buckets, uint32_t hash, void* const& key);
 };
 
-bool PointerTable::BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_2(Bucket* buckets, uint32_t hash, void* const& key)
+bool PointerTable::BSTScatterTableKernel_ConditionalRemoveAt_BGSCameraPath(Bucket* buckets, uint32_t hash, void* const& key)
 {
     bool removed = false;
     if (buckets)
@@ -3230,10 +3230,10 @@ bool PointerTable::BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_2(Bucke
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_2
+}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSCameraPath
 
 // @f4 0x140614150
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_3 {
+namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSSoundDescriptorForm {
 // Bucket of a scatter table keyed by an 8-byte value.
 struct ScatterTableEntry64 {
     uint64_t key;
@@ -3282,10 +3282,10 @@ bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, 
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_3
+}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSSoundDescriptorForm
 
 // @f4 0x140614220
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_4 {
+namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESIdleForm {
 // Bucket of a scatter table keyed by an 8-byte value.
 struct ScatterTableEntry64 {
     uint64_t key;
@@ -3334,10 +3334,10 @@ bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, 
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_4
+}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESIdleForm
 
 // @f4 0x1406142f0
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_5 {
+namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_bool {
 struct Bucket
 {
     void* key;
@@ -3353,10 +3353,10 @@ struct PointerTable
     uint32_t freeHint;
     Bucket* chainEnd;
 
-    bool BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_5(Bucket* buckets, uint32_t hash, void* const& key);
+    bool BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_bool(Bucket* buckets, uint32_t hash, void* const& key);
 };
 
-bool PointerTable::BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_5(Bucket* buckets, uint32_t hash, void* const& key)
+bool PointerTable::BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_bool(Bucket* buckets, uint32_t hash, void* const& key)
 {
     bool removed = false;
     if (buckets)
@@ -3395,7 +3395,7 @@ bool PointerTable::BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_5(Bucke
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_5
+}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_bool
 
 // @f4 0x1406143c0
 namespace ns_BSTScatterTableKernel_GetAt_TESResponse {
@@ -3435,6 +3435,45 @@ bool BSTScatterTableKernel_GetAt_TESResponse(Table* t, Entry* entries, uint32_t 
 }   // namespace ns_BSTScatterTableKernel_GetAt_TESResponse
 
 // @f4 0x140614430
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESResponse_BGSCameraPath_TESResponse {
+struct Node {
+    uint64_t key;
+    uint64_t val;
+    Node* next;
+};
+
+struct Map {
+    uint32_t unk00;
+    uint32_t capacity;
+    uint64_t unk08;
+    Node* end;
+
+    bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESResponse_BGSCameraPath_TESResponse(Node* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal);
+};
+
+bool Map::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESResponse_BGSCameraPath_TESResponse(Node* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal) {
+    Node* found = 0;
+    if (buckets) {
+        Node* nd = &buckets[(capacity - 1) & hash];
+        if (nd && nd->next) {
+            do {
+                if (nd->key == *key) {
+                    found = nd;
+                    break;
+                }
+                nd = nd->next;
+            } while (nd && nd != end);
+        }
+    }
+    bool ok = (found != 0);
+    if (ok) {
+        *outVal = found->val;
+    }
+    return ok;
+}
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESResponse_BGSCameraPath_TESResponse
+
+// @f4 0x1406144a0
 namespace ns_BSTScatterTableKernel_GetAt_TESResponse_2 {
 struct Node {
     uint64_t key;
@@ -3473,47 +3512,8 @@ bool Map::BSTScatterTableKernel_GetAt_TESResponse_2(Node* buckets, uint32_t hash
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_TESResponse_2
 
-// @f4 0x1406144a0
-namespace ns_BSTScatterTableKernel_GetAt_TESResponse_3 {
-struct Node {
-    uint64_t key;
-    uint64_t val;
-    Node* next;
-};
-
-struct Map {
-    uint32_t unk00;
-    uint32_t capacity;
-    uint64_t unk08;
-    Node* end;
-
-    bool BSTScatterTableKernel_GetAt_TESResponse_3(Node* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal);
-};
-
-bool Map::BSTScatterTableKernel_GetAt_TESResponse_3(Node* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal) {
-    Node* found = 0;
-    if (buckets) {
-        Node* nd = &buckets[(capacity - 1) & hash];
-        if (nd && nd->next) {
-            do {
-                if (nd->key == *key) {
-                    found = nd;
-                    break;
-                }
-                nd = nd->next;
-            } while (nd && nd != end);
-        }
-    }
-    bool ok = (found != 0);
-    if (ok) {
-        *outVal = found->val;
-    }
-    return ok;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_TESResponse_3
-
 // @f4 0x140614510
-namespace ns_BSTScatterTableKernel_GetAt_TESResponse_4 {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESResponse_TESIdleForm_TESResponse {
 struct BucketNode {
     unsigned long long key;                   // +0x00
     unsigned long long value;                 // +0x08
@@ -3528,7 +3528,7 @@ struct HashMapCtl {
     BucketNode* end;                          // +0x10
 };
 
-bool BSTScatterTableKernel_GetAt_TESResponse_4(HashMapCtl* map, BucketNode** table, unsigned int want,
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESResponse_TESIdleForm_TESResponse(HashMapCtl* map, BucketNode** table, unsigned int want,
                    const unsigned long long* keyp, unsigned long long* outValue)
 {
     BucketNode* hit = NULL;
@@ -3553,10 +3553,10 @@ bool BSTScatterTableKernel_GetAt_TESResponse_4(HashMapCtl* map, BucketNode** tab
     }
     return found;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_TESResponse_4
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESResponse_TESIdleForm_TESResponse
 
 // @f4 0x140614580
-namespace ns_BSTScatterTableKernel_GetAt_TESResponse_5 {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESResponse_bool_TESResponse {
 // Scatter-table lookup: finds the entry for a key in a bucket chain and copies out its byte value.
 
 struct ScatterEntry
@@ -3595,7 +3595,7 @@ struct ScatterTable
     }
 };
 
-bool BSTScatterTableKernel_GetAt_TESResponse_5(ScatterTable* table, ScatterEntry* entries, unsigned int hash, const unsigned long long* key, unsigned char* out)
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESResponse_bool_TESResponse(ScatterTable* table, ScatterEntry* entries, unsigned int hash, const unsigned long long* key, unsigned char* out)
 {
     ScatterEntry* entry = table->FindEntry(entries, hash, *key);
     bool found = entry != 0;
@@ -3603,7 +3603,7 @@ bool BSTScatterTableKernel_GetAt_TESResponse_5(ScatterTable* table, ScatterEntry
         *out = entry->value;
     return found;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_TESResponse_5
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESResponse_bool_TESResponse
 
 // @f4 0x1406146b0
 namespace ns_TESForm_InitItemTT_TESIdleForm_TESForm_DefaultFormIDResolver_TESIdleForm {
@@ -3640,7 +3640,7 @@ bool TESForm_InitItemTT_TESIdleForm_TESForm_DefaultFormIDResolver_TESIdleForm(TE
 }   // namespace ns_TESForm_InitItemTT_TESIdleForm_TESForm_DefaultFormIDResolver_TESIdleForm
 
 // @f4 0x140614730
-namespace ns_BSTScatterTableBase_KillTable_void_TESResponse_u_int_bool {
+namespace ns_BSTScatterTableBase_KillTable_TESResponse_uint {
 struct PoolEntry {
     char field_00[8];
     char payload[8];
@@ -3664,7 +3664,7 @@ extern PoolAllocator MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
 void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
-void BSTScatterTableBase_KillTable_void_TESResponse_u_int_bool(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
+void BSTScatterTableBase_KillTable_TESResponse_uint(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
@@ -3692,10 +3692,10 @@ void BSTScatterTableBase_KillTable_void_TESResponse_u_int_bool(PoolOwner* owner,
     owner->field_08 = owner->count;
     owner->field_0C = owner->count;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_void_TESResponse_u_int_bool
+}   // namespace ns_BSTScatterTableBase_KillTable_TESResponse_uint
 
 // @f4 0x1406147f0
-namespace ns_BSTScatterTableBase_KillTable_void_TESResponse_BGSCameraPath_bool {
+namespace ns_BSTScatterTableBase_KillTable_BGSCameraPath {
 struct PoolEntry {
     char field_00[8];
     char payload[8];
@@ -3719,7 +3719,7 @@ extern PoolAllocator MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
 void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
-void BSTScatterTableBase_KillTable_void_TESResponse_BGSCameraPath_bool(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
+void BSTScatterTableBase_KillTable_BGSCameraPath(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
@@ -3747,10 +3747,10 @@ void BSTScatterTableBase_KillTable_void_TESResponse_BGSCameraPath_bool(PoolOwner
     owner->field_08 = owner->count;
     owner->field_0C = owner->count;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_void_TESResponse_BGSCameraPath_bool
+}   // namespace ns_BSTScatterTableBase_KillTable_BGSCameraPath
 
 // @f4 0x1406148b0
-namespace ns_BSTScatterTableBase_KillTable_void_TESResponse_BGSSoundDescriptorForm_bool {
+namespace ns_BSTScatterTableBase_KillTable_TESResponse_BGSSoundDescriptorForm {
 struct PoolEntry {
     char field_00[8];
     char payload[8];
@@ -3774,7 +3774,7 @@ extern PoolAllocator MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
 void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
-void BSTScatterTableBase_KillTable_void_TESResponse_BGSSoundDescriptorForm_bool(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
+void BSTScatterTableBase_KillTable_TESResponse_BGSSoundDescriptorForm(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
@@ -3802,10 +3802,10 @@ void BSTScatterTableBase_KillTable_void_TESResponse_BGSSoundDescriptorForm_bool(
     owner->field_08 = owner->count;
     owner->field_0C = owner->count;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_void_TESResponse_BGSSoundDescriptorForm_bool
+}   // namespace ns_BSTScatterTableBase_KillTable_TESResponse_BGSSoundDescriptorForm
 
 // @f4 0x140614970
-namespace ns_BSTScatterTableBase_KillTable_void_TESResponse_TESIdleForm_bool {
+namespace ns_BSTScatterTableBase_KillTable_TESIdleForm {
 struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -3842,11 +3842,11 @@ struct HashTable
     uint8_t pad10[0x10];
     HashEntry* entries;   // 0x20
 
-    void BSTScatterTableBase_KillTable_void_TESResponse_TESIdleForm_bool(EntryDestroyer destroy, bool freeMemory);
+    void BSTScatterTableBase_KillTable_TESIdleForm(EntryDestroyer destroy, bool freeMemory);
 };
 
 // Destroys every used bucket, optionally releases the bucket array, and resets the free list.
-void HashTable::BSTScatterTableBase_KillTable_void_TESResponse_TESIdleForm_bool(EntryDestroyer destroy, bool freeMemory)
+void HashTable::BSTScatterTableBase_KillTable_TESIdleForm(EntryDestroyer destroy, bool freeMemory)
 {
     HashEntry* entry = entries;
     if (entry)
@@ -3874,10 +3874,10 @@ void HashTable::BSTScatterTableBase_KillTable_void_TESResponse_TESIdleForm_bool(
     freeCount = capacity;
     freeCursor = capacity;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_void_TESResponse_TESIdleForm_bool
+}   // namespace ns_BSTScatterTableBase_KillTable_TESIdleForm
 
 // @f4 0x140614a30
-namespace ns_BSTScatterTableBase_KillTable_void_TESResponse_bool_bool {
+namespace ns_BSTScatterTableBase_KillTable_TESResponse_BSTScatterTableHeapAllocator {
 struct PoolEntry {
     char field_00[8];
     char payload[8];
@@ -3901,7 +3901,7 @@ extern PoolAllocator MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
 void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
-void BSTScatterTableBase_KillTable_void_TESResponse_bool_bool(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
+void BSTScatterTableBase_KillTable_TESResponse_BSTScatterTableHeapAllocator(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
@@ -3929,10 +3929,10 @@ void BSTScatterTableBase_KillTable_void_TESResponse_bool_bool(PoolOwner* owner, 
     owner->field_08 = owner->count;
     owner->field_0C = owner->count;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_void_TESResponse_bool_bool
+}   // namespace ns_BSTScatterTableBase_KillTable_TESResponse_BSTScatterTableHeapAllocator
 
 // @f4 0x140614af0
-namespace ns_BSTScatterTableKernel_SetAt_TESResponse {
+namespace ns_BSTScatterTableKernel_SetAt_TESResponse_NoOpPreviousValueFunctor {
 struct HashEntry
 {
     uint64_t key;
@@ -3949,8 +3949,8 @@ struct HashTable
     HashEntry* chainEnd;
 };
 
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_TESResponse(HashTable* table, HashEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t key, uint32_t seed);
+extern HashEntry* BSTScatterTableKernel_GetNewEntry_TESResponse_uint(HashTable* table, HashEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 inline void Construct(HashEntry* entry, const uint64_t* key, const uint32_t* value, HashEntry* next)
 {
@@ -3972,7 +3972,7 @@ inline HashEntry* Find(HashTable* table, HashEntry* start, const uint64_t* key)
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_TESResponse(HashTable* table, HashEntry* entries, uint32_t hash, const uint64_t* key, const uint32_t* value)
+bool BSTScatterTableKernel_SetAt_TESResponse_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, uint32_t hash, const uint64_t* key, const uint32_t* value)
 {
     bool inserted = false;
     if (entries) {
@@ -3987,10 +3987,10 @@ bool BSTScatterTableKernel_SetAt_TESResponse(HashTable* table, HashEntry* entrie
                 found->value = *value;
                 inserted = true;
             } else {
-                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TESResponse(table, entries);
+                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TESResponse_uint(table, entries);
                 if (freeEntry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&residentHash, bucket->key, 0);
+                    BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
                     if (bucket == home) {
                         Construct(freeEntry, key, value, bucket->next);
@@ -4010,10 +4010,10 @@ bool BSTScatterTableKernel_SetAt_TESResponse(HashTable* table, HashEntry* entrie
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_TESResponse
+}   // namespace ns_BSTScatterTableKernel_SetAt_TESResponse_NoOpPreviousValueFunctor
 
 // @f4 0x140614c60
-namespace ns_BSTScatterTableKernel_SetAt_TESResponse_2 {
+namespace ns_BSTScatterTableKernel_SetAt_TESResponse_BGSCameraPath_NoOpPreviousValueFunctor {
 // BSTScatterTable<uint64_t, uint64_t>  // src: modding community
 struct ScatterTableEntry {
     uint64_t           key;
@@ -4029,8 +4029,8 @@ struct ScatterTableEntry {
 
 struct BSTScatterTable;
 
-extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_TESResponse_2(BSTScatterTable* table, ScatterTableEntry* entries);
-extern "C" void               BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
+extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BGSCameraPath(BSTScatterTable* table, ScatterTableEntry* entries);
+extern "C" void               BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 
 struct BSTScatterTable {
     uint32_t           flagsOrReserved;
@@ -4040,14 +4040,14 @@ struct BSTScatterTable {
     ScatterTableEntry* sentinel;
 
     // BSTScatterTable<uint64_t, uint64_t>::InsertEntry instantiation; exact owner unverified
-    bool BSTScatterTableKernel_SetAt_TESResponse_2(
+    bool BSTScatterTableKernel_SetAt_TESResponse_BGSCameraPath_NoOpPreviousValueFunctor(
         ScatterTableEntry* entries,
         uint32_t           hash,
         const uint64_t*    key,
         const uint64_t*    value);
 };
 
-bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESResponse_2(
+bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESResponse_BGSCameraPath_NoOpPreviousValueFunctor(
     ScatterTableEntry* entries,
     uint32_t           hash,
     const uint64_t*    key,
@@ -4071,10 +4071,10 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESResponse_2(
             } while (cur != sentinel);
 
             if (!result) {
-                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TESResponse_2(this, entries);
+                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSCameraPath(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&existingHash, entry->key, 0);
+                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
                     ScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
                         freeEntry->Set(*key, *value, entry->next);
@@ -4098,10 +4098,10 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESResponse_2(
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_TESResponse_2
+}   // namespace ns_BSTScatterTableKernel_SetAt_TESResponse_BGSCameraPath_NoOpPreviousValueFunctor
 
 // @f4 0x140614dd0
-namespace ns_BSTScatterTableKernel_SetAt_TESResponse_3 {
+namespace ns_BSTScatterTableKernel_SetAt_TESResponse_BGSSoundDescriptorForm_NoOpPreviousValueFunctor {
 // BSTScatterTable<uint64_t, uint64_t>  // src: modding community
 struct ScatterTableEntry {
     uint64_t           key;
@@ -4117,8 +4117,8 @@ struct ScatterTableEntry {
 
 struct BSTScatterTable;
 
-extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_TESResponse_3(BSTScatterTable* table, ScatterTableEntry* entries);
-extern "C" void               BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
+extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_TESResponse_BGSSoundDescriptorForm(BSTScatterTable* table, ScatterTableEntry* entries);
+extern "C" void               BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 
 struct BSTScatterTable {
     uint32_t           flagsOrReserved;
@@ -4128,14 +4128,14 @@ struct BSTScatterTable {
     ScatterTableEntry* sentinel;
 
     // BSTScatterTable<uint64_t, uint64_t>::InsertEntry instantiation; exact owner unverified
-    bool BSTScatterTableKernel_SetAt_TESResponse_3(
+    bool BSTScatterTableKernel_SetAt_TESResponse_BGSSoundDescriptorForm_NoOpPreviousValueFunctor(
         ScatterTableEntry* entries,
         uint32_t           hash,
         const uint64_t*    key,
         const uint64_t*    value);
 };
 
-bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESResponse_3(
+bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESResponse_BGSSoundDescriptorForm_NoOpPreviousValueFunctor(
     ScatterTableEntry* entries,
     uint32_t           hash,
     const uint64_t*    key,
@@ -4159,10 +4159,10 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESResponse_3(
             } while (cur != sentinel);
 
             if (!result) {
-                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TESResponse_3(this, entries);
+                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TESResponse_BGSSoundDescriptorForm(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&existingHash, entry->key, 0);
+                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
                     ScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
                         freeEntry->Set(*key, *value, entry->next);
@@ -4186,10 +4186,10 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESResponse_3(
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_TESResponse_3
+}   // namespace ns_BSTScatterTableKernel_SetAt_TESResponse_BGSSoundDescriptorForm_NoOpPreviousValueFunctor
 
 // @f4 0x140614f40
-namespace ns_BSTScatterTableKernel_SetAt_TESResponse_4 {
+namespace ns_BSTScatterTableKernel_SetAt_TESResponse_TESIdleForm_NoOpPreviousValueFunctor {
 // BSTScatterTable<uint64_t, uint64_t>  // src: modding community
 struct ScatterTableEntry {
     uint64_t           key;
@@ -4205,8 +4205,8 @@ struct ScatterTableEntry {
 
 struct BSTScatterTable;
 
-extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_TESResponse_4(BSTScatterTable* table, ScatterTableEntry* entries);
-extern "C" void               BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
+extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_TESIdleForm(BSTScatterTable* table, ScatterTableEntry* entries);
+extern "C" void               BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 
 struct BSTScatterTable {
     uint32_t           flagsOrReserved;
@@ -4216,14 +4216,14 @@ struct BSTScatterTable {
     ScatterTableEntry* sentinel;
 
     // BSTScatterTable<uint64_t, uint64_t>::InsertEntry instantiation; exact owner unverified
-    bool BSTScatterTableKernel_SetAt_TESResponse_4(
+    bool BSTScatterTableKernel_SetAt_TESResponse_TESIdleForm_NoOpPreviousValueFunctor(
         ScatterTableEntry* entries,
         uint32_t           hash,
         const uint64_t*    key,
         const uint64_t*    value);
 };
 
-bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESResponse_4(
+bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESResponse_TESIdleForm_NoOpPreviousValueFunctor(
     ScatterTableEntry* entries,
     uint32_t           hash,
     const uint64_t*    key,
@@ -4247,10 +4247,10 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESResponse_4(
             } while (cur != sentinel);
 
             if (!result) {
-                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TESResponse_4(this, entries);
+                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TESIdleForm(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&existingHash, entry->key, 0);
+                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
                     ScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
                         freeEntry->Set(*key, *value, entry->next);
@@ -4274,10 +4274,10 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESResponse_4(
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_TESResponse_4
+}   // namespace ns_BSTScatterTableKernel_SetAt_TESResponse_TESIdleForm_NoOpPreviousValueFunctor
 
 // @f4 0x1406150b0
-namespace ns_BSTScatterTableKernel_SetAt_TESResponse_5 {
+namespace ns_BSTScatterTableKernel_SetAt_TESResponse_bool_NoOpPreviousValueFunctor {
 
 struct HashEntry
 {
@@ -4295,8 +4295,8 @@ struct HashTable
     HashEntry* chainEnd;
 };
 
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_TESResponse_5(HashTable* table, HashEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t key, uint32_t seed);
+extern HashEntry* BSTScatterTableKernel_GetNewEntry_TESResponse_bool(HashTable* table, HashEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 inline void Fill(HashEntry* entry, HashEntry* next, const uint64_t* key, const uint8_t* value)
 {
@@ -4318,7 +4318,7 @@ inline HashEntry* Find(HashTable* table, HashEntry* start, const uint64_t* key)
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_TESResponse_5(HashTable* table, HashEntry* entries, uint32_t hash, const uint64_t* key, const uint8_t* value)
+bool BSTScatterTableKernel_SetAt_TESResponse_bool_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, uint32_t hash, const uint64_t* key, const uint8_t* value)
 {
     bool inserted = false;
     if (entries) {
@@ -4333,10 +4333,10 @@ bool BSTScatterTableKernel_SetAt_TESResponse_5(HashTable* table, HashEntry* entr
                 found->value = *value;
                 inserted = true;
             } else {
-                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TESResponse_5(table, entries);
+                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TESResponse_bool(table, entries);
                 if (freeEntry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&residentHash, bucket->key, 0);
+                    BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
                     if (bucket == home) {
                         Fill(freeEntry, bucket->next, key, value);
@@ -4356,10 +4356,10 @@ bool BSTScatterTableKernel_SetAt_TESResponse_5(HashTable* table, HashEntry* entr
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_TESResponse_5
+}   // namespace ns_BSTScatterTableKernel_SetAt_TESResponse_bool_NoOpPreviousValueFunctor
 
 // @f4 0x140615220
-namespace ns_BSTScatterTableBase_SetAtImpl_TESResponse {
+namespace ns_BSTScatterTableBase_SetAtImpl_TESResponse_uint_BSTScatterTableKernel {
 struct MapEntry
 {
     uint64_t key;
@@ -4377,36 +4377,36 @@ struct HashMap
     void* allocatorState;
     MapEntry* entries;
 
-    bool BSTScatterTableBase_SetAtImpl_TESResponse(const uint64_t& key, const uint32_t& value, bool* inserted);
+    bool BSTScatterTableBase_SetAtImpl_TESResponse_uint_BSTScatterTableKernel(const uint64_t& key, const uint32_t& value, bool* inserted);
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_TESResponse(HashMap* map, MapEntry* entries, uint32_t hash,
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_TESResponse_NoOpPreviousValueFunctor(HashMap* map, MapEntry* entries, uint32_t hash,
                   const uint64_t& key, const uint32_t& value, bool* inserted);
-void BSTScatterTableBase_Rehash_TESResponse(HashMap* map);
+void BSTScatterTableBase_Rehash_TESResponse_uint(HashMap* map);
 
 inline uint32_t HashKey(uint64_t key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, key, 0);
     return hash;
 }
 
-bool HashMap::BSTScatterTableBase_SetAtImpl_TESResponse(const uint64_t& key, const uint32_t& value, bool* inserted)
+bool HashMap::BSTScatterTableBase_SetAtImpl_TESResponse_uint_BSTScatterTableKernel(const uint64_t& key, const uint32_t& value, bool* inserted)
 {
     uint32_t hash = HashKey(key);
-    bool complete = BSTScatterTableKernel_SetAt_TESResponse(this, entries, hash, key, value, inserted);
+    bool complete = BSTScatterTableKernel_SetAt_TESResponse_NoOpPreviousValueFunctor(this, entries, hash, key, value, inserted);
     while (!complete)
     {
-        BSTScatterTableBase_Rehash_TESResponse(this);
-        complete = BSTScatterTableKernel_SetAt_TESResponse(this, entries, hash, key, value, inserted);
+        BSTScatterTableBase_Rehash_TESResponse_uint(this);
+        complete = BSTScatterTableKernel_SetAt_TESResponse_NoOpPreviousValueFunctor(this, entries, hash, key, value, inserted);
     }
     return complete;
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_TESResponse
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_TESResponse_uint_BSTScatterTableKernel
 
 // @f4 0x1406152b0
-namespace ns_BSTScatterTableBase_SetAtImpl_TESResponse_2 {
+namespace ns_BSTScatterTableBase_SetAtImpl_TESResponse_BGSCameraPath_BSTScatterTableKernel {
 struct ScatterTable {
     uint64_t state;
     uint64_t count;
@@ -4415,24 +4415,24 @@ struct ScatterTable {
     void* entries;
 };
 
-void BSTScatterTableBase_Rehash_TESResponse_2(ScatterTable* table);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt_TESResponse_2(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
+void BSTScatterTableBase_Rehash_BGSCameraPath(ScatterTable* table);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
+bool BSTScatterTableKernel_SetAt_TESResponse_BGSCameraPath_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_TESResponse_2(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+void BSTScatterTableBase_SetAtImpl_TESResponse_BGSCameraPath_BSTScatterTableKernel(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_TESResponse_2(table, table->entries, keyHash, key, value, extra)) {
-        BSTScatterTableBase_Rehash_TESResponse_2(table);
+    while (!BSTScatterTableKernel_SetAt_TESResponse_BGSCameraPath_NoOpPreviousValueFunctor(table, table->entries, keyHash, key, value, extra)) {
+        BSTScatterTableBase_Rehash_BGSCameraPath(table);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_TESResponse_2
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_TESResponse_BGSCameraPath_BSTScatterTableKernel
 
 // @f4 0x140615340
-namespace ns_BSTScatterTableBase_SetAtImpl_TESResponse_3 {
+namespace ns_BSTScatterTableBase_SetAtImpl_TESResponse_BGSSoundDescriptorForm_BSTScatterTableKernel {
 struct ScatterTable {
     uint64_t state;
     uint64_t count;
@@ -4441,24 +4441,24 @@ struct ScatterTable {
     void* entries;
 };
 
-void BSTScatterTableBase_Rehash_TESResponse_3(ScatterTable* table);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt_TESResponse_3(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
+void BSTScatterTableBase_Rehash_TESResponse_BGSSoundDescriptorForm(ScatterTable* table);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
+bool BSTScatterTableKernel_SetAt_TESResponse_BGSSoundDescriptorForm_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_TESResponse_3(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+void BSTScatterTableBase_SetAtImpl_TESResponse_BGSSoundDescriptorForm_BSTScatterTableKernel(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_TESResponse_3(table, table->entries, keyHash, key, value, extra)) {
-        BSTScatterTableBase_Rehash_TESResponse_3(table);
+    while (!BSTScatterTableKernel_SetAt_TESResponse_BGSSoundDescriptorForm_NoOpPreviousValueFunctor(table, table->entries, keyHash, key, value, extra)) {
+        BSTScatterTableBase_Rehash_TESResponse_BGSSoundDescriptorForm(table);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_TESResponse_3
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_TESResponse_BGSSoundDescriptorForm_BSTScatterTableKernel
 
 // @f4 0x1406153d0
-namespace ns_BSTScatterTableBase_SetAtImpl_TESResponse_4 {
+namespace ns_BSTScatterTableBase_SetAtImpl_TESResponse_TESIdleForm_BSTScatterTableKernel {
 struct ScatterTable {
     uint64_t state;
     uint64_t count;
@@ -4467,24 +4467,24 @@ struct ScatterTable {
     void* entries;
 };
 
-void BSTScatterTableBase_Rehash_TESResponse_4(ScatterTable* table);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt_TESResponse_4(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
+void BSTScatterTableBase_Rehash_TESIdleForm(ScatterTable* table);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
+bool BSTScatterTableKernel_SetAt_TESResponse_TESIdleForm_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_TESResponse_4(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+void BSTScatterTableBase_SetAtImpl_TESResponse_TESIdleForm_BSTScatterTableKernel(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_TESResponse_4(table, table->entries, keyHash, key, value, extra)) {
-        BSTScatterTableBase_Rehash_TESResponse_4(table);
+    while (!BSTScatterTableKernel_SetAt_TESResponse_TESIdleForm_NoOpPreviousValueFunctor(table, table->entries, keyHash, key, value, extra)) {
+        BSTScatterTableBase_Rehash_TESIdleForm(table);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_TESResponse_4
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_TESResponse_TESIdleForm_BSTScatterTableKernel
 
 // @f4 0x140615460
-namespace ns_BSTScatterTableBase_SetAtImpl_TESResponse_5 {
+namespace ns_BSTScatterTableBase_SetAtImpl_TESResponse_bool_BSTScatterTableKernel {
 struct ScatterTable {
     uint64_t state;
     uint64_t count;
@@ -4493,25 +4493,25 @@ struct ScatterTable {
     void* entries;
 };
 
-void BSTScatterTableBase_Rehash_TESResponse_5(ScatterTable* table);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt_TESResponse_5(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
+void BSTScatterTableBase_Rehash_TESResponse_bool(ScatterTable* table);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
+bool BSTScatterTableKernel_SetAt_TESResponse_bool_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_TESResponse_5(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+void BSTScatterTableBase_SetAtImpl_TESResponse_bool_BSTScatterTableKernel(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_TESResponse_5(table, table->entries, keyHash, key, value, extra)) {
-        BSTScatterTableBase_Rehash_TESResponse_5(table);
+    while (!BSTScatterTableKernel_SetAt_TESResponse_bool_NoOpPreviousValueFunctor(table, table->entries, keyHash, key, value, extra)) {
+        BSTScatterTableBase_Rehash_TESResponse_bool(table);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_TESResponse_5
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_TESResponse_bool_BSTScatterTableKernel
 
 // @f4 0x140615a50
 namespace ns_BGSLocalizedStringIL_ctor {
-extern const char string_2[];
+extern const char str_empty[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 
@@ -4525,7 +4525,7 @@ void* BGSLocalizedStringIL_ctor(void* object)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, string_2);
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     BSFixedStringCS_ctor_char(object, BSFixedString_QString(BSFixedString_QEmptyString_empty));
@@ -4534,7 +4534,7 @@ void* BGSLocalizedStringIL_ctor(void* object)
 }   // namespace ns_BGSLocalizedStringIL_ctor
 
 // @f4 0x140615c40
-namespace ns_BSTScatterTableBase_dtor_TESResponse {
+namespace ns_BSTScatterTableBase_dtor_TESResponse_uint {
 struct Entry {
     void* value;
     void* owner;
@@ -4551,21 +4551,21 @@ struct Collection {
     Entry* entries;
 };
 
-void BSTScatterTableKernel_NoOpFunctor_TESResponse_u_int(Entry* entry, void** owner);
+void BSTScatterTableKernel_NoOpFunctor_TESResponse_uint(Entry* entry, void** owner);
 extern char MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* heap, uint32_t* flags);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
 
 // Releases every entry that still holds data, frees the entry storage and resets the collection.
-void BSTScatterTableBase_dtor_TESResponse(Collection* object)
+void BSTScatterTableBase_dtor_TESResponse_uint(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
         uint32_t count = object->size;
         while (count-- != 0) {
             if (entry->data) {
-                BSTScatterTableKernel_NoOpFunctor_TESResponse_u_int(entry, &entry->owner);
+                BSTScatterTableKernel_NoOpFunctor_TESResponse_uint(entry, &entry->owner);
                 entry->data = 0;
             }
             ++entry;
@@ -4584,10 +4584,10 @@ void BSTScatterTableBase_dtor_TESResponse(Collection* object)
     object->capacity = 0;
     object->flags = 0;
 }
-}   // namespace ns_BSTScatterTableBase_dtor_TESResponse
+}   // namespace ns_BSTScatterTableBase_dtor_TESResponse_uint
 
 // @f4 0x140615d00
-namespace ns_BSTScatterTableBase_dtor_TESResponse_2 {
+namespace ns_BSTScatterTableBase_dtor_BGSCameraPath {
 struct MemoryManager;
 
 struct RegistrySlot
@@ -4611,7 +4611,7 @@ struct PointerRegistry
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
-void BSTScatterTableKernel_NoOpFunctor_TESResponse_BGSCameraPath(const void** key, void** value);
+void BSTScatterTableKernel_NoOpFunctor_BGSCameraPath(const void** key, void** value);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
@@ -4622,7 +4622,7 @@ inline void FreeSlots(RegistrySlot* entries)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, entries, false);
 }
 
-void BSTScatterTableBase_dtor_TESResponse_2(PointerRegistry* table)
+void BSTScatterTableBase_dtor_BGSCameraPath(PointerRegistry* table)
 {
     RegistrySlot* entry = table->entries;
     if (entry)
@@ -4635,7 +4635,7 @@ void BSTScatterTableBase_dtor_TESResponse_2(PointerRegistry* table)
                 --remaining;
                 if (entry->next)
                 {
-                    BSTScatterTableKernel_NoOpFunctor_TESResponse_BGSCameraPath(&entry->key, &entry->value);
+                    BSTScatterTableKernel_NoOpFunctor_BGSCameraPath(&entry->key, &entry->value);
                     entry->next = 0;
                 }
                 ++entry;
@@ -4654,10 +4654,10 @@ void BSTScatterTableBase_dtor_TESResponse_2(PointerRegistry* table)
         table->freeIndex = 0;
     }
 }
-}   // namespace ns_BSTScatterTableBase_dtor_TESResponse_2
+}   // namespace ns_BSTScatterTableBase_dtor_BGSCameraPath
 
 // @f4 0x140615dc0
-namespace ns_BSTScatterTableBase_dtor_TESResponse_3 {
+namespace ns_BSTScatterTableBase_dtor_TESResponse_BGSSoundDescriptorForm {
 struct Entry {
     void* value;
     void* owner;
@@ -4681,7 +4681,7 @@ void MemoryManager_UpdateInitState(void* heap, uint32_t* flags);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
 
 // Releases every entry that still holds data, frees the entry storage and resets the collection.
-void BSTScatterTableBase_dtor_TESResponse_3(Collection* object)
+void BSTScatterTableBase_dtor_TESResponse_BGSSoundDescriptorForm(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
@@ -4707,10 +4707,10 @@ void BSTScatterTableBase_dtor_TESResponse_3(Collection* object)
     object->capacity = 0;
     object->flags = 0;
 }
-}   // namespace ns_BSTScatterTableBase_dtor_TESResponse_3
+}   // namespace ns_BSTScatterTableBase_dtor_TESResponse_BGSSoundDescriptorForm
 
 // @f4 0x140615e80
-namespace ns_BSTScatterTableBase_dtor_TESResponse_4 {
+namespace ns_BSTScatterTableBase_dtor_TESIdleForm {
 struct Entry {
     void* value;
     void* owner;
@@ -4727,21 +4727,21 @@ struct Collection {
     Entry* entries;
 };
 
-void BSTScatterTableKernel_NoOpFunctor_TESResponse_TESIdleForm(Entry* entry, void** owner);
+void BSTScatterTableKernel_NoOpFunctor_TESIdleForm(Entry* entry, void** owner);
 extern char MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* heap, uint32_t* flags);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
 
 // Releases every entry that still holds data, frees the entry storage and resets the collection.
-void BSTScatterTableBase_dtor_TESResponse_4(Collection* object)
+void BSTScatterTableBase_dtor_TESIdleForm(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
         uint32_t count = object->size;
         while (count-- != 0) {
             if (entry->data) {
-                BSTScatterTableKernel_NoOpFunctor_TESResponse_TESIdleForm(entry, &entry->owner);
+                BSTScatterTableKernel_NoOpFunctor_TESIdleForm(entry, &entry->owner);
                 entry->data = 0;
             }
             ++entry;
@@ -4760,11 +4760,11 @@ void BSTScatterTableBase_dtor_TESResponse_4(Collection* object)
     object->capacity = 0;
     object->flags = 0;
 }
-}   // namespace ns_BSTScatterTableBase_dtor_TESResponse_4
+}   // namespace ns_BSTScatterTableBase_dtor_TESIdleForm
 
 // @f4 0x140615f40
-namespace ns_BSTScatterTableBase_dtor_TESResponse_5 {
-// BSTScatterTableBase_dtor_TESResponse_5: clears a hash map. Every occupied entry is destroyed and unlinked, the entry
+namespace ns_BSTScatterTableBase_dtor_TESResponse_bool {
+// BSTScatterTableBase_dtor_TESResponse_bool: clears a hash map. Every occupied entry is destroyed and unlinked, the entry
 // block goes back to the pool, and the map is left empty.
 
 struct PoolState
@@ -4803,7 +4803,7 @@ struct EntryMap
     MapEntry* entries;
 };
 
-void BSTScatterTableBase_dtor_TESResponse_5(EntryMap* a_map)
+void BSTScatterTableBase_dtor_TESResponse_bool(EntryMap* a_map)
 {
     MapEntry* entry = a_map->entries;
     if (entry) {
@@ -4831,15 +4831,15 @@ void BSTScatterTableBase_dtor_TESResponse_5(EntryMap* a_map)
         a_map->good = 0;
     }
 }
-}   // namespace ns_BSTScatterTableBase_dtor_TESResponse_5
+}   // namespace ns_BSTScatterTableBase_dtor_TESResponse_bool
 
 // @f4 0x140616110
 namespace ns_BGSLocalizedStringIL_operator_assign {
-void BSFixedStringCS_operator_assign_BSFixedString(void* apThis);
+void BSFixedStringCS_operator_assign(void* apThis);
 
 void* BGSLocalizedStringIL_operator_assign(void* apThis)
 {
-	BSFixedStringCS_operator_assign_BSFixedString(apThis);
+	BSFixedStringCS_operator_assign(apThis);
 	return apThis;
 }
 }   // namespace ns_BGSLocalizedStringIL_operator_assign
@@ -4861,7 +4861,7 @@ TESIdleForm* TESForm_DefaultFormIDResolver_TESIdleForm_operator_call(Context* co
 }   // namespace ns_TESForm_DefaultFormIDResolver_TESIdleForm_operator_call
 
 // @f4 0x140616200
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TESResponse {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TESResponse_BSTScatterTableDefaultKVStorage {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
@@ -4875,7 +4875,7 @@ struct OwnedObject
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_TESResponse(OwnedObject* object, uint32_t flags)
+void* BSTScatterTableEntry_scalar_deleting_dtor_TESResponse_BSTScatterTableDefaultKVStorage(OwnedObject* object, uint32_t flags)
 {
     object->payload = 0;
 
@@ -4887,10 +4887,10 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_TESResponse(OwnedObject* object,
     }
     return object;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TESResponse
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TESResponse_BSTScatterTableDefaultKVStorage
 
 // @f4 0x140616250
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TESResponse_2 {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSCameraPath {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -4905,17 +4905,17 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_TESResponse_2(void** self, uint32_t flags) {
+void* BSTScatterTableEntry_scalar_deleting_dtor_BGSCameraPath(void** self, uint32_t flags) {
     self[2] = nullptr;
     if (flags & 1) {
         HeapFree(self);
     }
     return self;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TESResponse_2
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSCameraPath
 
 // @f4 0x1406162a0
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TESResponse_3 {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TESResponse_BGSSoundDescriptorForm {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -4930,17 +4930,17 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_TESResponse_3(void** self, uint32_t flags) {
+void* BSTScatterTableEntry_scalar_deleting_dtor_TESResponse_BGSSoundDescriptorForm(void** self, uint32_t flags) {
     self[2] = nullptr;
     if (flags & 1) {
         HeapFree(self);
     }
     return self;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TESResponse_3
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TESResponse_BGSSoundDescriptorForm
 
 // @f4 0x1406162f0
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TESResponse_4 {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TESIdleForm {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -4955,17 +4955,17 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_TESResponse_4(void** self, uint32_t flags) {
+void* BSTScatterTableEntry_scalar_deleting_dtor_TESIdleForm(void** self, uint32_t flags) {
     self[2] = nullptr;
     if (flags & 1) {
         HeapFree(self);
     }
     return self;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TESResponse_4
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TESIdleForm
 
 // @f4 0x140616340
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TESResponse_5 {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TESResponse_bool {
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -4979,10 +4979,10 @@ struct PointerHolder
     uint64_t state;
     void* target;
 
-    PointerHolder* BSTScatterTableEntry_scalar_deleting_dtor_TESResponse_5(uint32_t flags);
+    PointerHolder* BSTScatterTableEntry_scalar_deleting_dtor_TESResponse_bool(uint32_t flags);
 };
 
-PointerHolder* PointerHolder::BSTScatterTableEntry_scalar_deleting_dtor_TESResponse_5(uint32_t flags)
+PointerHolder* PointerHolder::BSTScatterTableEntry_scalar_deleting_dtor_TESResponse_bool(uint32_t flags)
 {
     target = 0;
     if (flags & 1)
@@ -4995,10 +4995,10 @@ PointerHolder* PointerHolder::BSTScatterTableEntry_scalar_deleting_dtor_TESRespo
     }
     return this;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TESResponse_5
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TESResponse_bool
 
 // @f4 0x140616390
-namespace ns_BSTScatterTableHeapAllocator_Allocate_TESResponse {
+namespace ns_BSTScatterTableHeapAllocator_Allocate_TESResponse_BSTScatterTableDefaultKVStorage {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -5008,7 +5008,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_TESResponse(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_TESResponse_BSTScatterTableDefaultKVStorage(ArrayAllocator*, uint32_t count)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -5016,10 +5016,10 @@ void* BSTScatterTableHeapAllocator_Allocate_TESResponse(ArrayAllocator*, uint32_
     const size_t elementSize = 24;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_TESResponse
+}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_TESResponse_BSTScatterTableDefaultKVStorage
 
 // @f4 0x1406163e0
-namespace ns_BSTScatterTableHeapAllocator_Allocate_TESResponse_2 {
+namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSCameraPath {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -5029,7 +5029,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_TESResponse_2(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_BGSCameraPath(ArrayAllocator*, uint32_t count)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -5037,10 +5037,10 @@ void* BSTScatterTableHeapAllocator_Allocate_TESResponse_2(ArrayAllocator*, uint3
     const size_t elementSize = 24;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_TESResponse_2
+}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSCameraPath
 
 // @f4 0x140616430
-namespace ns_BSTScatterTableHeapAllocator_Allocate_TESResponse_3 {
+namespace ns_BSTScatterTableHeapAllocator_Allocate_TESResponse_BGSSoundDescriptorForm {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -5050,7 +5050,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_TESResponse_3(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_TESResponse_BGSSoundDescriptorForm(ArrayAllocator*, uint32_t count)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -5058,10 +5058,10 @@ void* BSTScatterTableHeapAllocator_Allocate_TESResponse_3(ArrayAllocator*, uint3
     const size_t elementSize = 24;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_TESResponse_3
+}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_TESResponse_BGSSoundDescriptorForm
 
 // @f4 0x140616480
-namespace ns_BSTScatterTableHeapAllocator_Allocate_TESResponse_4 {
+namespace ns_BSTScatterTableHeapAllocator_Allocate_TESIdleForm {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -5071,7 +5071,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_TESResponse_4(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_TESIdleForm(ArrayAllocator*, uint32_t count)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -5079,10 +5079,10 @@ void* BSTScatterTableHeapAllocator_Allocate_TESResponse_4(ArrayAllocator*, uint3
     const size_t elementSize = 24;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_TESResponse_4
+}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_TESIdleForm
 
 // @f4 0x1406164d0
-namespace ns_BSTScatterTableHeapAllocator_Allocate_TESResponse_5 {
+namespace ns_BSTScatterTableHeapAllocator_Allocate_TESResponse_bool {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -5092,7 +5092,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_TESResponse_5(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_TESResponse_bool(ArrayAllocator*, uint32_t count)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -5100,10 +5100,10 @@ void* BSTScatterTableHeapAllocator_Allocate_TESResponse_5(ArrayAllocator*, uint3
     const size_t elementSize = 24;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_TESResponse_5
+}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_TESResponse_bool
 
 // @f4 0x1406166c0
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESResponse {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESResponse_uint {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -5112,17 +5112,17 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_TESResponse(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_TESResponse_uint(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESResponse
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESResponse_uint
 
 // @f4 0x140616700
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESResponse_2 {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSCameraPath {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -5131,17 +5131,17 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_TESResponse_2(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_BGSCameraPath(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESResponse_2
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSCameraPath
 
 // @f4 0x140616740
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESResponse_3 {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESResponse_BGSSoundDescriptorForm {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -5150,17 +5150,17 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_TESResponse_3(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_TESResponse_BGSSoundDescriptorForm(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESResponse_3
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESResponse_BGSSoundDescriptorForm
 
 // @f4 0x140616780
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESResponse_4 {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESIdleForm {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -5169,17 +5169,17 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_TESResponse_4(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_TESIdleForm(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESResponse_4
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESIdleForm
 
 // @f4 0x1406167c0
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESResponse_5 {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESResponse_bool {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -5188,17 +5188,17 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_TESResponse_5(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_TESResponse_bool(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESResponse_5
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESResponse_bool
 
 // @f4 0x1406168a0
-namespace ns_BSTScatterTableKernel_GetAt_TESResponse_6 {
+namespace ns_BSTScatterTableKernel_GetAt_TESResponse_3 {
 // One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
 struct ScatterEntry24 {
     uint64_t key;          // 00
@@ -5222,7 +5222,7 @@ inline ScatterEntry24* SlotFor(const ScatterTable24* table, ScatterEntry24* entr
 }
 
 // src: reasoned name. Looks up key in the chain for hash; returns its entry, or NULL.
-ScatterEntry24* BSTScatterTableKernel_GetAt_TESResponse_6(ScatterTable24* table, ScatterEntry24* entries, uint32_t hash, const uint64_t* key)
+ScatterEntry24* BSTScatterTableKernel_GetAt_TESResponse_3(ScatterTable24* table, ScatterEntry24* entries, uint32_t hash, const uint64_t* key)
 {
     ScatterEntry24* result = NULL;
     if (entries) {
@@ -5239,10 +5239,10 @@ ScatterEntry24* BSTScatterTableKernel_GetAt_TESResponse_6(ScatterTable24* table,
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_TESResponse_6
+}   // namespace ns_BSTScatterTableKernel_GetAt_TESResponse_3
 
 // @f4 0x140616900
-namespace ns_BSTScatterTableKernel_GetAt_TESResponse_7 {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESResponse_BGSCameraPath_TESResponse_2 {
 // One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
 struct ScatterEntry24 {
     uint64_t key;          // 00
@@ -5266,7 +5266,7 @@ inline ScatterEntry24* SlotFor(const ScatterTable24* table, ScatterEntry24* entr
 }
 
 // src: reasoned name. Looks up key in the chain for hash; returns its entry, or NULL.
-ScatterEntry24* BSTScatterTableKernel_GetAt_TESResponse_7(ScatterTable24* table, ScatterEntry24* entries, uint32_t hash, const uint64_t* key)
+ScatterEntry24* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESResponse_BGSCameraPath_TESResponse_2(ScatterTable24* table, ScatterEntry24* entries, uint32_t hash, const uint64_t* key)
 {
     ScatterEntry24* result = NULL;
     if (entries) {
@@ -5283,10 +5283,10 @@ ScatterEntry24* BSTScatterTableKernel_GetAt_TESResponse_7(ScatterTable24* table,
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_TESResponse_7
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESResponse_BGSCameraPath_TESResponse_2
 
 // @f4 0x140616960
-namespace ns_BSTScatterTableKernel_GetAt_TESResponse_8 {
+namespace ns_BSTScatterTableKernel_GetAt_TESResponse_4 {
 // One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
 struct ScatterEntry24 {
     uint64_t key;          // 00
@@ -5310,7 +5310,7 @@ inline ScatterEntry24* SlotFor(const ScatterTable24* table, ScatterEntry24* entr
 }
 
 // src: reasoned name. Looks up key in the chain for hash; returns its entry, or NULL.
-ScatterEntry24* BSTScatterTableKernel_GetAt_TESResponse_8(ScatterTable24* table, ScatterEntry24* entries, uint32_t hash, const uint64_t* key)
+ScatterEntry24* BSTScatterTableKernel_GetAt_TESResponse_4(ScatterTable24* table, ScatterEntry24* entries, uint32_t hash, const uint64_t* key)
 {
     ScatterEntry24* result = NULL;
     if (entries) {
@@ -5327,10 +5327,10 @@ ScatterEntry24* BSTScatterTableKernel_GetAt_TESResponse_8(ScatterTable24* table,
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_TESResponse_8
+}   // namespace ns_BSTScatterTableKernel_GetAt_TESResponse_4
 
 // @f4 0x1406169c0
-namespace ns_BSTScatterTableKernel_GetAt_TESResponse_9 {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESResponse_TESIdleForm_TESResponse_2 {
 // One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
 struct ScatterEntry24 {
     uint64_t key;          // 00
@@ -5354,7 +5354,7 @@ inline ScatterEntry24* SlotFor(const ScatterTable24* table, ScatterEntry24* entr
 }
 
 // src: reasoned name. Looks up key in the chain for hash; returns its entry, or NULL.
-ScatterEntry24* BSTScatterTableKernel_GetAt_TESResponse_9(ScatterTable24* table, ScatterEntry24* entries, uint32_t hash, const uint64_t* key)
+ScatterEntry24* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESResponse_TESIdleForm_TESResponse_2(ScatterTable24* table, ScatterEntry24* entries, uint32_t hash, const uint64_t* key)
 {
     ScatterEntry24* result = NULL;
     if (entries) {
@@ -5371,10 +5371,10 @@ ScatterEntry24* BSTScatterTableKernel_GetAt_TESResponse_9(ScatterTable24* table,
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_TESResponse_9
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESResponse_TESIdleForm_TESResponse_2
 
 // @f4 0x140616a20
-namespace ns_BSTScatterTableKernel_GetAt_TESResponse_10 {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESResponse_bool_TESResponse_2 {
 // One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
 struct ScatterEntry24 {
     uint64_t key;          // 00
@@ -5398,7 +5398,7 @@ inline ScatterEntry24* SlotFor(const ScatterTable24* table, ScatterEntry24* entr
 }
 
 // src: reasoned name. Looks up key in the chain for hash; returns its entry, or NULL.
-ScatterEntry24* BSTScatterTableKernel_GetAt_TESResponse_10(ScatterTable24* table, ScatterEntry24* entries, uint32_t hash, const uint64_t* key)
+ScatterEntry24* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESResponse_bool_TESResponse_2(ScatterTable24* table, ScatterEntry24* entries, uint32_t hash, const uint64_t* key)
 {
     ScatterEntry24* result = NULL;
     if (entries) {
@@ -5415,17 +5415,17 @@ ScatterEntry24* BSTScatterTableKernel_GetAt_TESResponse_10(ScatterTable24* table
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_TESResponse_10
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESResponse_bool_TESResponse_2
 
 // @f4 0x140616a80
-namespace ns_BSTScatterTableBase_GetAtImpl_TESResponse_u_int {
+namespace ns_BSTScatterTableBase_GetAtImpl_TESResponse_uint {
 extern "C" {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 }
 
-bool BSTScatterTableBase_GetAtImpl_TESResponse_u_int(uint8_t* self, const uint64_t* keyPtr, uint32_t* outVal) {
+bool BSTScatterTableBase_GetAtImpl_TESResponse_uint(uint8_t* self, const uint64_t* keyPtr, uint32_t* outVal) {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *keyPtr, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *keyPtr, 0);
     uint8_t* table = *reinterpret_cast<uint8_t**>(self + 0x20);
     uint8_t* found = nullptr;
     if (table != nullptr) {
@@ -5448,11 +5448,11 @@ bool BSTScatterTableBase_GetAtImpl_TESResponse_u_int(uint8_t* self, const uint64
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_TESResponse_u_int
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_TESResponse_uint
 
 // @f4 0x140616b20
-namespace ns_BSTScatterTableBase_GetAtImpl_TESResponse_BGSCameraPath {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t *hash, const void *key, uint32_t unk);
+namespace ns_BSTScatterTableBase_GetAtImpl_BGSCameraPath {
+void BSCRC32_GenerateCRC_uint64(uint32_t *hash, const void *key, uint32_t unk);
 
 // One chained entry of the map: the key, the value and the next entry.
 struct HashEntry {
@@ -5472,10 +5472,10 @@ struct HashTable {
     HashEntry *buckets;   // +0x20
 };
 
-bool BSTScatterTableBase_GetAtImpl_TESResponse_BGSCameraPath(HashTable *table, const void **key, uint64_t *out)
+bool BSTScatterTableBase_GetAtImpl_BGSCameraPath(HashTable *table, const void **key, uint64_t *out)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
 
     HashEntry *found = 0;
     HashEntry *buckets = table->buckets;
@@ -5501,11 +5501,11 @@ bool BSTScatterTableBase_GetAtImpl_TESResponse_BGSCameraPath(HashTable *table, c
 
     return result;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_TESResponse_BGSCameraPath
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSCameraPath
 
 // @f4 0x140616bc0
 namespace ns_BSTScatterTableBase_GetAtImpl_TESResponse_BGSSoundDescriptorForm {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t key, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 struct HashEntry
 {
@@ -5528,7 +5528,7 @@ struct HashMap
 bool BSTScatterTableBase_GetAtImpl_TESResponse_BGSSoundDescriptorForm(HashMap* map, const uint64_t* key, uint64_t* value)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     HashEntry* found = nullptr;
     if (map->entries) {
         HashEntry* entry = &map->entries[hash & (map->capacity - 1)];
@@ -5551,8 +5551,8 @@ bool BSTScatterTableBase_GetAtImpl_TESResponse_BGSSoundDescriptorForm(HashMap* m
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_TESResponse_BGSSoundDescriptorForm
 
 // @f4 0x140616c60
-namespace ns_BSTScatterTableBase_GetAtImpl_TESResponse_TESIdleForm {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t key, uint32_t seed);
+namespace ns_BSTScatterTableBase_GetAtImpl_TESIdleForm {
+void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 struct HashEntry
 {
@@ -5572,10 +5572,10 @@ struct HashMap
     HashEntry* entries;
 };
 
-bool BSTScatterTableBase_GetAtImpl_TESResponse_TESIdleForm(HashMap* map, const uint64_t* key, uint64_t* value)
+bool BSTScatterTableBase_GetAtImpl_TESIdleForm(HashMap* map, const uint64_t* key, uint64_t* value)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     HashEntry* found = nullptr;
     if (map->entries) {
         HashEntry* entry = &map->entries[hash & (map->capacity - 1)];
@@ -5595,7 +5595,7 @@ bool BSTScatterTableBase_GetAtImpl_TESResponse_TESIdleForm(HashMap* map, const u
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_TESResponse_TESIdleForm
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_TESIdleForm
 
 // @f4 0x140616d00
 namespace ns_BSTScatterTableBase_GetAtImpl_TESResponse_bool {
@@ -5617,12 +5617,12 @@ struct Map {
 };
 
 extern "C" {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 }
 
 bool Map::BSTScatterTableBase_GetAtImpl_TESResponse_bool(const uint64_t* key, uint8_t* outVal) {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     Node* found = 0;
     if (buckets) {
         Node* nd = &buckets[(capacity - 1) & hash];
@@ -5645,7 +5645,7 @@ bool Map::BSTScatterTableBase_GetAtImpl_TESResponse_bool(const uint64_t* key, ui
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_TESResponse_bool
 
 // @f4 0x140616dc0
-namespace ns_BSTScatterTableKernel_GetNewEntry_TESResponse {
+namespace ns_BSTScatterTableKernel_GetNewEntry_TESResponse_uint {
 struct SlotEntry { uint64_t unk00; uint64_t unk08; void* owner; };
 struct SlotPool { uint32_t unk00; uint32_t capacity; uint32_t count; uint32_t cursor; };
 // Walks the slot ring backwards from the cursor until an unowned entry is found.
@@ -5668,10 +5668,10 @@ SlotEntry* AcquireFreeSlot(SlotPool* pool, SlotEntry* slots)
     }
     return found;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_TESResponse
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_TESResponse_uint
 
 // @f4 0x140616e20
-namespace ns_BSTScatterTableKernel_GetNewEntry_TESResponse_2 {
+namespace ns_BSTScatterTableKernel_GetNewEntry_BGSCameraPath {
 // One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
 struct ScatterEntry24 {
     uint64_t key;          // 00
@@ -5689,7 +5689,7 @@ struct ScatterTable24 {
 };
 
 // src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
-ScatterEntry24* BSTScatterTableKernel_GetNewEntry_TESResponse_2(ScatterTable24* table, ScatterEntry24* entries)
+ScatterEntry24* BSTScatterTableKernel_GetNewEntry_BGSCameraPath(ScatterTable24* table, ScatterEntry24* entries)
 {
     ScatterEntry24* result = NULL;
     const uint32_t freeCount = table->freeCount;
@@ -5706,10 +5706,10 @@ ScatterEntry24* BSTScatterTableKernel_GetNewEntry_TESResponse_2(ScatterTable24* 
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_TESResponse_2
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSCameraPath
 
 // @f4 0x140616e80
-namespace ns_BSTScatterTableKernel_GetNewEntry_TESResponse_3 {
+namespace ns_BSTScatterTableKernel_GetNewEntry_TESResponse_BGSSoundDescriptorForm {
 // One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
 struct ScatterEntry24 {
     uint64_t key;          // 00
@@ -5727,7 +5727,7 @@ struct ScatterTable24 {
 };
 
 // src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
-ScatterEntry24* BSTScatterTableKernel_GetNewEntry_TESResponse_3(ScatterTable24* table, ScatterEntry24* entries)
+ScatterEntry24* BSTScatterTableKernel_GetNewEntry_TESResponse_BGSSoundDescriptorForm(ScatterTable24* table, ScatterEntry24* entries)
 {
     ScatterEntry24* result = NULL;
     const uint32_t freeCount = table->freeCount;
@@ -5744,10 +5744,10 @@ ScatterEntry24* BSTScatterTableKernel_GetNewEntry_TESResponse_3(ScatterTable24* 
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_TESResponse_3
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_TESResponse_BGSSoundDescriptorForm
 
 // @f4 0x140616ee0
-namespace ns_BSTScatterTableKernel_GetNewEntry_TESResponse_4 {
+namespace ns_BSTScatterTableKernel_GetNewEntry_TESIdleForm {
 // One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
 struct ScatterEntry24 {
     uint64_t key;          // 00
@@ -5765,7 +5765,7 @@ struct ScatterTable24 {
 };
 
 // src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
-ScatterEntry24* BSTScatterTableKernel_GetNewEntry_TESResponse_4(ScatterTable24* table, ScatterEntry24* entries)
+ScatterEntry24* BSTScatterTableKernel_GetNewEntry_TESIdleForm(ScatterTable24* table, ScatterEntry24* entries)
 {
     ScatterEntry24* result = NULL;
     const uint32_t freeCount = table->freeCount;
@@ -5782,10 +5782,10 @@ ScatterEntry24* BSTScatterTableKernel_GetNewEntry_TESResponse_4(ScatterTable24* 
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_TESResponse_4
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_TESIdleForm
 
 // @f4 0x140616f40
-namespace ns_BSTScatterTableKernel_GetNewEntry_TESResponse_5 {
+namespace ns_BSTScatterTableKernel_GetNewEntry_TESResponse_bool {
 // One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
 struct ScatterEntry24 {
     uint64_t key;          // 00
@@ -5803,7 +5803,7 @@ struct ScatterTable24 {
 };
 
 // src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
-ScatterEntry24* BSTScatterTableKernel_GetNewEntry_TESResponse_5(ScatterTable24* table, ScatterEntry24* entries)
+ScatterEntry24* BSTScatterTableKernel_GetNewEntry_TESResponse_bool(ScatterTable24* table, ScatterEntry24* entries)
 {
     ScatterEntry24* result = NULL;
     const uint32_t freeCount = table->freeCount;
@@ -5820,7 +5820,7 @@ ScatterEntry24* BSTScatterTableKernel_GetNewEntry_TESResponse_5(ScatterTable24* 
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_TESResponse_5
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_TESResponse_bool
 
 // @f4 0x140616fb0
 namespace ns_BSTScatterTableDefaultHashPolicy_TESResponse_Hash {
@@ -5832,32 +5832,32 @@ struct Handle {
     uint32_t value;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(Handle* handle, Key* key, int flags);
+void BSCRC32_GenerateCRC_uint64(Handle* handle, Key* key, int flags);
 
 // Returns the handle for the key.
 uint32_t BSTScatterTableDefaultHashPolicy_TESResponse_Hash(Context* context, Key** key)
 {
     Handle handle;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&handle, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&handle, *key, 0);
     return handle.value;
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_TESResponse_Hash
 
 // @f4 0x140617200
-namespace ns_BSTScatterTableKernel_NoOpFunctor_TESResponse_u_int {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_TESResponse_uint {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_TESResponse_u_int()
+void BSTScatterTableKernel_NoOpFunctor_TESResponse_uint()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_TESResponse_u_int
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_TESResponse_uint
 
 // @f4 0x140617210
-namespace ns_BSTScatterTableKernel_NoOpFunctor_TESResponse_BGSCameraPath {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSCameraPath {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_TESResponse_BGSCameraPath()
+void BSTScatterTableKernel_NoOpFunctor_BGSCameraPath()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_TESResponse_BGSCameraPath
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSCameraPath
 
 // @f4 0x140617220
 namespace ns_BSTScatterTableKernel_NoOpFunctor_TESResponse_BGSSoundDescriptorForm {
@@ -5868,12 +5868,12 @@ void BSTScatterTableKernel_NoOpFunctor_TESResponse_BGSSoundDescriptorForm()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_TESResponse_BGSSoundDescriptorForm
 
 // @f4 0x140617230
-namespace ns_BSTScatterTableKernel_NoOpFunctor_TESResponse_TESIdleForm {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_TESIdleForm {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_TESResponse_TESIdleForm()
+void BSTScatterTableKernel_NoOpFunctor_TESIdleForm()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_TESResponse_TESIdleForm
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_TESIdleForm
 
 // @f4 0x140617240
 namespace ns_BSTScatterTableKernel_NoOpFunctor_TESResponse_bool {
@@ -5931,34 +5931,34 @@ void* BSTScatterTableDefaultKVStorage_TESResponse_bool_QKey(void* self) { return
 }   // namespace ns_BSTScatterTableDefaultKVStorage_TESResponse_bool_QKey
 
 // @f4 0x1406172b0
-namespace ns_BSTScatterTableEntry_QKey_TESResponse {
+namespace ns_BSTScatterTableEntry_QKey_TESResponse_uint {
 // Returns the object itself.
-void* BSTScatterTableEntry_QKey_TESResponse(void* self) { return self; }
-}   // namespace ns_BSTScatterTableEntry_QKey_TESResponse
+void* BSTScatterTableEntry_QKey_TESResponse_uint(void* self) { return self; }
+}   // namespace ns_BSTScatterTableEntry_QKey_TESResponse_uint
 
 // @f4 0x1406172c0
-namespace ns_BSTScatterTableEntry_QKey_TESResponse_2 {
+namespace ns_BSTScatterTableEntry_QKey_BGSCameraPath {
 // Returns the object itself.
-void* BSTScatterTableEntry_QKey_TESResponse_2(void* self) { return self; }
-}   // namespace ns_BSTScatterTableEntry_QKey_TESResponse_2
+void* BSTScatterTableEntry_QKey_BGSCameraPath(void* self) { return self; }
+}   // namespace ns_BSTScatterTableEntry_QKey_BGSCameraPath
 
 // @f4 0x1406172d0
-namespace ns_BSTScatterTableEntry_QKey_TESResponse_3 {
+namespace ns_BSTScatterTableEntry_QKey_TESResponse_BGSSoundDescriptorForm {
 // Returns the object itself.
-void* BSTScatterTableEntry_QKey_TESResponse_3(void* self) { return self; }
-}   // namespace ns_BSTScatterTableEntry_QKey_TESResponse_3
+void* BSTScatterTableEntry_QKey_TESResponse_BGSSoundDescriptorForm(void* self) { return self; }
+}   // namespace ns_BSTScatterTableEntry_QKey_TESResponse_BGSSoundDescriptorForm
 
 // @f4 0x1406172e0
-namespace ns_BSTScatterTableEntry_QKey_TESResponse_4 {
+namespace ns_BSTScatterTableEntry_QKey_TESIdleForm {
 // Returns the object itself.
-void* BSTScatterTableEntry_QKey_TESResponse_4(void* self) { return self; }
-}   // namespace ns_BSTScatterTableEntry_QKey_TESResponse_4
+void* BSTScatterTableEntry_QKey_TESIdleForm(void* self) { return self; }
+}   // namespace ns_BSTScatterTableEntry_QKey_TESIdleForm
 
 // @f4 0x1406172f0
-namespace ns_BSTScatterTableEntry_QKey_TESResponse_5 {
+namespace ns_BSTScatterTableEntry_QKey_TESResponse_bool {
 // Returns the object itself.
-void* BSTScatterTableEntry_QKey_TESResponse_5(void* self) { return self; }
-}   // namespace ns_BSTScatterTableEntry_QKey_TESResponse_5
+void* BSTScatterTableEntry_QKey_TESResponse_bool(void* self) { return self; }
+}   // namespace ns_BSTScatterTableEntry_QKey_TESResponse_bool
 
 // @f4 0x140617300
 namespace ns_TESResponse_QNext {
@@ -5973,59 +5973,59 @@ void* TESResponse_QNext(UnkObject* self) {
 }   // namespace ns_TESResponse_QNext
 
 // @f4 0x140617310
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_TESResponse {
-extern uint8_t BSTScatterTableKernel_deadbeef_136[];
+namespace ns_BSTScatterTableKernel_QTerminatorAddr_TESResponse_uint {
+extern uint8_t BSTScatterTableKernel_deadbeef_TESResponse_uint[];
 
 // Returns the address of a static object.
-void* BSTScatterTableKernel_QTerminatorAddr_TESResponse()
+void* BSTScatterTableKernel_QTerminatorAddr_TESResponse_uint()
 {
-    return BSTScatterTableKernel_deadbeef_136;
+    return BSTScatterTableKernel_deadbeef_TESResponse_uint;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_TESResponse
+}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_TESResponse_uint
 
 // @f4 0x140617320
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_TESResponse_2 {
-extern void* BSTScatterTableKernel_deadbeef_134;
+namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSCameraPath {
+extern void* BSTScatterTableKernel_deadbeef_BGSCameraPath;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x143716398.
-void* BSTScatterTableKernel_QTerminatorAddr_TESResponse_2()
+void* BSTScatterTableKernel_QTerminatorAddr_BGSCameraPath()
 {
-    return &BSTScatterTableKernel_deadbeef_134;
+    return &BSTScatterTableKernel_deadbeef_BGSCameraPath;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_TESResponse_2
+}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSCameraPath
 
 // @f4 0x140617330
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_TESResponse_3 {
-extern void* BSTScatterTableKernel_deadbeef_138;
+namespace ns_BSTScatterTableKernel_QTerminatorAddr_TESResponse_BGSSoundDescriptorForm {
+extern void* BSTScatterTableKernel_deadbeef_TESResponse_BGSSoundDescriptorForm;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x1437163a8.
-void* BSTScatterTableKernel_QTerminatorAddr_TESResponse_3()
+void* BSTScatterTableKernel_QTerminatorAddr_TESResponse_BGSSoundDescriptorForm()
 {
-    return &BSTScatterTableKernel_deadbeef_138;
+    return &BSTScatterTableKernel_deadbeef_TESResponse_BGSSoundDescriptorForm;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_TESResponse_3
+}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_TESResponse_BGSSoundDescriptorForm
 
 // @f4 0x140617340
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_TESResponse_4 {
-extern void* BSTScatterTableKernel_deadbeef_137;
+namespace ns_BSTScatterTableKernel_QTerminatorAddr_TESIdleForm {
+extern void* BSTScatterTableKernel_deadbeef_TESIdleForm;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x1437163a4.
-void* BSTScatterTableKernel_QTerminatorAddr_TESResponse_4()
+void* BSTScatterTableKernel_QTerminatorAddr_TESIdleForm()
 {
-    return &BSTScatterTableKernel_deadbeef_137;
+    return &BSTScatterTableKernel_deadbeef_TESIdleForm;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_TESResponse_4
+}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_TESIdleForm
 
 // @f4 0x140617350
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_TESResponse_5 {
-extern void* BSTScatterTableKernel_deadbeef_135;
+namespace ns_BSTScatterTableKernel_QTerminatorAddr_TESResponse_bool {
+extern void* BSTScatterTableKernel_deadbeef_TESResponse_bool;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x14371639c.
-void* BSTScatterTableKernel_QTerminatorAddr_TESResponse_5()
+void* BSTScatterTableKernel_QTerminatorAddr_TESResponse_bool()
 {
-    return &BSTScatterTableKernel_deadbeef_135;
+    return &BSTScatterTableKernel_deadbeef_TESResponse_bool;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_TESResponse_5
+}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_TESResponse_bool
 
 // @f4 0x140617360
 namespace ns_BSTScatterTableDefaultKVStorage_TESResponse_unsigned_int_QValue {
@@ -6088,67 +6088,67 @@ void* BSTScatterTableDefaultKVStorage_TESResponse_bool_QValue(UnkObject* self) {
 }   // namespace ns_BSTScatterTableDefaultKVStorage_TESResponse_bool_QValue
 
 // @f4 0x1406173b0
-namespace ns_BSTScatterTableEntry_QValue_TESResponse {
+namespace ns_BSTScatterTableEntry_QValue_TESResponse_uint {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* BSTScatterTableEntry_QValue_TESResponse(UnkObject* self) {
+void* BSTScatterTableEntry_QValue_TESResponse_uint(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_BSTScatterTableEntry_QValue_TESResponse
+}   // namespace ns_BSTScatterTableEntry_QValue_TESResponse_uint
 
 // @f4 0x1406173c0
-namespace ns_BSTScatterTableEntry_QValue_TESResponse_2 {
+namespace ns_BSTScatterTableEntry_QValue_BGSCameraPath {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* BSTScatterTableEntry_QValue_TESResponse_2(UnkObject* self) {
+void* BSTScatterTableEntry_QValue_BGSCameraPath(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_BSTScatterTableEntry_QValue_TESResponse_2
+}   // namespace ns_BSTScatterTableEntry_QValue_BGSCameraPath
 
 // @f4 0x1406173d0
-namespace ns_BSTScatterTableEntry_QValue_TESResponse_3 {
+namespace ns_BSTScatterTableEntry_QValue_TESResponse_BGSSoundDescriptorForm {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* BSTScatterTableEntry_QValue_TESResponse_3(UnkObject* self) {
+void* BSTScatterTableEntry_QValue_TESResponse_BGSSoundDescriptorForm(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_BSTScatterTableEntry_QValue_TESResponse_3
+}   // namespace ns_BSTScatterTableEntry_QValue_TESResponse_BGSSoundDescriptorForm
 
 // @f4 0x1406173e0
-namespace ns_BSTScatterTableEntry_QValue_TESResponse_4 {
+namespace ns_BSTScatterTableEntry_QValue_TESIdleForm {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* BSTScatterTableEntry_QValue_TESResponse_4(UnkObject* self) {
+void* BSTScatterTableEntry_QValue_TESIdleForm(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_BSTScatterTableEntry_QValue_TESResponse_4
+}   // namespace ns_BSTScatterTableEntry_QValue_TESIdleForm
 
 // @f4 0x1406173f0
-namespace ns_BSTScatterTableEntry_QValue_TESResponse_5 {
+namespace ns_BSTScatterTableEntry_QValue_TESResponse_bool {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* BSTScatterTableEntry_QValue_TESResponse_5(UnkObject* self) {
+void* BSTScatterTableEntry_QValue_TESResponse_bool(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_BSTScatterTableEntry_QValue_TESResponse_5
+}   // namespace ns_BSTScatterTableEntry_QValue_TESResponse_bool
 
 // @f4 0x140617400
-namespace ns_BSTScatterTableBase_Rehash_TESResponse {
+namespace ns_BSTScatterTableBase_Rehash_TESResponse_uint {
 // src: modding community
 struct MemoryManager;
 // src: reasoned
@@ -6158,7 +6158,7 @@ extern "C" void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uin
 // src: reasoned
 extern "C" void MemoryManager_Deallocate(MemoryManager* manager, void* ptr, bool aligned);
 // src: reasoned
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
+extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 
 // src: reasoned
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
@@ -6185,7 +6185,7 @@ struct ScatterEntry {
 // src: modding community
 struct BSTScatterTable;
 // src: reasoned
-extern "C" void BSTScatterTableKernel_SetAt_TESResponse_6(
+extern "C" void BSTScatterTableKernel_SetAt_TESResponse_BSTScatterTableHeapAllocator(
     BSTScatterTable* table,
     ScatterEntry* entries,
     uint32_t hash,
@@ -6202,10 +6202,10 @@ struct BSTScatterTable {
     ScatterEntry* entries;
 
     // BSTScatterTable<uint64_t, uint64_t>::Grow instantiation; exact owner unverified
-    void BSTScatterTableBase_Rehash_TESResponse();
+    void BSTScatterTableBase_Rehash_TESResponse_uint();
 };
 
-void BSTScatterTable::BSTScatterTableBase_Rehash_TESResponse() {
+void BSTScatterTable::BSTScatterTableBase_Rehash_TESResponse_uint() {
     uint32_t oldCapacity = capacity;
     ScatterEntry* oldEntries = entries;
     uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
@@ -6236,18 +6236,18 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_TESResponse() {
             --remaining;
             if (entry->next != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, entry->key, 0);
-                BSTScatterTableKernel_SetAt_TESResponse_6(this, entries, hash, entry);
+                BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
+                BSTScatterTableKernel_SetAt_TESResponse_BSTScatterTableHeapAllocator(this, entries, hash, entry);
             }
             ++entry;
         }
         MemoryManager_Deallocate(MemoryManager::GetSingleton(), oldEntries, false);
     }
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_TESResponse
+}   // namespace ns_BSTScatterTableBase_Rehash_TESResponse_uint
 
 // @f4 0x140617510
-namespace ns_BSTScatterTableBase_Rehash_TESResponse_2 {
+namespace ns_BSTScatterTableBase_Rehash_BGSCameraPath {
 // src: modding community
 struct MemoryManager;
 // src: reasoned
@@ -6257,7 +6257,7 @@ extern "C" void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uin
 // src: reasoned
 extern "C" void MemoryManager_Deallocate(MemoryManager* manager, void* ptr, bool aligned);
 // src: reasoned
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
+extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 
 // src: reasoned
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
@@ -6284,7 +6284,7 @@ struct ScatterEntry {
 // src: modding community
 struct BSTScatterTable;
 // src: reasoned
-extern "C" void BSTScatterTableKernel_SetAt_TESResponse_7(
+extern "C" void BSTScatterTableKernel_SetAt_TESResponse_BGSCameraPath_BSTScatterTableHeapAllocator(
     BSTScatterTable* table,
     ScatterEntry* entries,
     uint32_t hash,
@@ -6301,10 +6301,10 @@ struct BSTScatterTable {
     ScatterEntry* entries;
 
     // BSTScatterTable<uint64_t, uint64_t>::Grow instantiation; exact owner unverified
-    void BSTScatterTableBase_Rehash_TESResponse_2();
+    void BSTScatterTableBase_Rehash_BGSCameraPath();
 };
 
-void BSTScatterTable::BSTScatterTableBase_Rehash_TESResponse_2() {
+void BSTScatterTable::BSTScatterTableBase_Rehash_BGSCameraPath() {
     uint32_t oldCapacity = capacity;
     ScatterEntry* oldEntries = entries;
     uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
@@ -6335,18 +6335,18 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_TESResponse_2() {
             --remaining;
             if (entry->next != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, entry->key, 0);
-                BSTScatterTableKernel_SetAt_TESResponse_7(this, entries, hash, entry);
+                BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
+                BSTScatterTableKernel_SetAt_TESResponse_BGSCameraPath_BSTScatterTableHeapAllocator(this, entries, hash, entry);
             }
             ++entry;
         }
         MemoryManager_Deallocate(MemoryManager::GetSingleton(), oldEntries, false);
     }
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_TESResponse_2
+}   // namespace ns_BSTScatterTableBase_Rehash_BGSCameraPath
 
 // @f4 0x140617620
-namespace ns_BSTScatterTableBase_Rehash_TESResponse_3 {
+namespace ns_BSTScatterTableBase_Rehash_TESResponse_BGSSoundDescriptorForm {
 // src: modding community
 struct MemoryManager;
 // src: reasoned
@@ -6356,7 +6356,7 @@ extern "C" void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uin
 // src: reasoned
 extern "C" void MemoryManager_Deallocate(MemoryManager* manager, void* ptr, bool aligned);
 // src: reasoned
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
+extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 
 // src: reasoned
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
@@ -6383,7 +6383,7 @@ struct ScatterEntry {
 // src: modding community
 struct BSTScatterTable;
 // src: reasoned
-extern "C" void BSTScatterTableKernel_SetAt_TESResponse_8(
+extern "C" void BSTScatterTableKernel_SetAt_TESResponse_BGSSoundDescriptorForm_BSTScatterTableHeapAllocator(
     BSTScatterTable* table,
     ScatterEntry* entries,
     uint32_t hash,
@@ -6400,10 +6400,10 @@ struct BSTScatterTable {
     ScatterEntry* entries;
 
     // BSTScatterTable<uint64_t, uint64_t>::Grow instantiation; exact owner unverified
-    void BSTScatterTableBase_Rehash_TESResponse_3();
+    void BSTScatterTableBase_Rehash_TESResponse_BGSSoundDescriptorForm();
 };
 
-void BSTScatterTable::BSTScatterTableBase_Rehash_TESResponse_3() {
+void BSTScatterTable::BSTScatterTableBase_Rehash_TESResponse_BGSSoundDescriptorForm() {
     uint32_t oldCapacity = capacity;
     ScatterEntry* oldEntries = entries;
     uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
@@ -6434,18 +6434,18 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_TESResponse_3() {
             --remaining;
             if (entry->next != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, entry->key, 0);
-                BSTScatterTableKernel_SetAt_TESResponse_8(this, entries, hash, entry);
+                BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
+                BSTScatterTableKernel_SetAt_TESResponse_BGSSoundDescriptorForm_BSTScatterTableHeapAllocator(this, entries, hash, entry);
             }
             ++entry;
         }
         MemoryManager_Deallocate(MemoryManager::GetSingleton(), oldEntries, false);
     }
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_TESResponse_3
+}   // namespace ns_BSTScatterTableBase_Rehash_TESResponse_BGSSoundDescriptorForm
 
 // @f4 0x140617730
-namespace ns_BSTScatterTableBase_Rehash_TESResponse_4 {
+namespace ns_BSTScatterTableBase_Rehash_TESIdleForm {
 // src: modding community
 struct MemoryManager;
 // src: reasoned
@@ -6455,7 +6455,7 @@ extern "C" void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uin
 // src: reasoned
 extern "C" void MemoryManager_Deallocate(MemoryManager* manager, void* ptr, bool aligned);
 // src: reasoned
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
+extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 
 // src: reasoned
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
@@ -6482,7 +6482,7 @@ struct ScatterEntry {
 // src: modding community
 struct BSTScatterTable;
 // src: reasoned
-extern "C" void BSTScatterTableKernel_SetAt_TESResponse_9(
+extern "C" void BSTScatterTableKernel_SetAt_TESResponse_TESIdleForm_BSTScatterTableHeapAllocator(
     BSTScatterTable* table,
     ScatterEntry* entries,
     uint32_t hash,
@@ -6499,10 +6499,10 @@ struct BSTScatterTable {
     ScatterEntry* entries;
 
     // BSTScatterTable<uint64_t, uint64_t>::Grow instantiation; exact owner unverified
-    void BSTScatterTableBase_Rehash_TESResponse_4();
+    void BSTScatterTableBase_Rehash_TESIdleForm();
 };
 
-void BSTScatterTable::BSTScatterTableBase_Rehash_TESResponse_4() {
+void BSTScatterTable::BSTScatterTableBase_Rehash_TESIdleForm() {
     uint32_t oldCapacity = capacity;
     ScatterEntry* oldEntries = entries;
     uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
@@ -6533,18 +6533,18 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_TESResponse_4() {
             --remaining;
             if (entry->next != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, entry->key, 0);
-                BSTScatterTableKernel_SetAt_TESResponse_9(this, entries, hash, entry);
+                BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
+                BSTScatterTableKernel_SetAt_TESResponse_TESIdleForm_BSTScatterTableHeapAllocator(this, entries, hash, entry);
             }
             ++entry;
         }
         MemoryManager_Deallocate(MemoryManager::GetSingleton(), oldEntries, false);
     }
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_TESResponse_4
+}   // namespace ns_BSTScatterTableBase_Rehash_TESIdleForm
 
 // @f4 0x140617840
-namespace ns_BSTScatterTableBase_Rehash_TESResponse_5 {
+namespace ns_BSTScatterTableBase_Rehash_TESResponse_bool {
 // src: modding community
 struct MemoryManager;
 // src: reasoned
@@ -6554,7 +6554,7 @@ extern "C" void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uin
 // src: reasoned
 extern "C" void MemoryManager_Deallocate(MemoryManager* manager, void* ptr, bool aligned);
 // src: reasoned
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
+extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 
 // src: reasoned
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
@@ -6581,7 +6581,7 @@ struct ScatterEntry {
 // src: modding community
 struct BSTScatterTable;
 // src: reasoned
-extern "C" void BSTScatterTableKernel_SetAt_TESResponse_10(
+extern "C" void BSTScatterTableKernel_SetAt_TESResponse_bool_BSTScatterTableHeapAllocator(
     BSTScatterTable* table,
     ScatterEntry* entries,
     uint32_t hash,
@@ -6598,10 +6598,10 @@ struct BSTScatterTable {
     ScatterEntry* entries;
 
     // BSTScatterTable<uint64_t, uint64_t>::Grow instantiation; exact owner unverified
-    void BSTScatterTableBase_Rehash_TESResponse_5();
+    void BSTScatterTableBase_Rehash_TESResponse_bool();
 };
 
-void BSTScatterTable::BSTScatterTableBase_Rehash_TESResponse_5() {
+void BSTScatterTable::BSTScatterTableBase_Rehash_TESResponse_bool() {
     uint32_t oldCapacity = capacity;
     ScatterEntry* oldEntries = entries;
     uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
@@ -6632,18 +6632,18 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_TESResponse_5() {
             --remaining;
             if (entry->next != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, entry->key, 0);
-                BSTScatterTableKernel_SetAt_TESResponse_10(this, entries, hash, entry);
+                BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
+                BSTScatterTableKernel_SetAt_TESResponse_bool_BSTScatterTableHeapAllocator(this, entries, hash, entry);
             }
             ++entry;
         }
         MemoryManager_Deallocate(MemoryManager::GetSingleton(), oldEntries, false);
     }
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_TESResponse_5
+}   // namespace ns_BSTScatterTableBase_Rehash_TESResponse_bool
 
 // @f4 0x140617950
-namespace ns_BSTHashMapBase_Remove_TESResponse {
+namespace ns_BSTHashMapBase_Remove_TESResponse_uint {
 struct UnkTable
 {
     uint64_t unk00;
@@ -6659,21 +6659,21 @@ struct UnkOwner
     UnkTable table;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
-void BSTScatterTableKernel_ConditionalRemoveAt_TESResponse(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
+void BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_AlwaysMatchFunctor(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
 
-void BSTHashMapBase_Remove_TESResponse(UnkOwner* owner, uint64_t* key)
+void BSTHashMapBase_Remove_TESResponse_uint(UnkOwner* owner, uint64_t* key)
 {
     UnkTable* table = &owner->table;
     uint32_t hash;
     bool result;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_TESResponse(table, table->unk20, hash, key, &result);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_AlwaysMatchFunctor(table, table->unk20, hash, key, &result);
 }
-}   // namespace ns_BSTHashMapBase_Remove_TESResponse
+}   // namespace ns_BSTHashMapBase_Remove_TESResponse_uint
 
 // @f4 0x1406179a0
-namespace ns_BSTHashMapBase_Remove_TESResponse_2 {
+namespace ns_BSTHashMapBase_Remove_BGSCameraPath {
 struct UnkTable
 {
     uint64_t unk00;
@@ -6689,21 +6689,21 @@ struct UnkOwner
     UnkTable table;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
-void BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_2(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
+void BSTScatterTableKernel_ConditionalRemoveAt_BGSCameraPath(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
 
-void BSTHashMapBase_Remove_TESResponse_2(UnkOwner* owner, uint64_t* key)
+void BSTHashMapBase_Remove_BGSCameraPath(UnkOwner* owner, uint64_t* key)
 {
     UnkTable* table = &owner->table;
     uint32_t hash;
     bool result;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_2(table, table->unk20, hash, key, &result);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSTScatterTableKernel_ConditionalRemoveAt_BGSCameraPath(table, table->unk20, hash, key, &result);
 }
-}   // namespace ns_BSTHashMapBase_Remove_TESResponse_2
+}   // namespace ns_BSTHashMapBase_Remove_BGSCameraPath
 
 // @f4 0x1406179f0
-namespace ns_BSTHashMapBase_Remove_TESResponse_3 {
+namespace ns_BSTHashMapBase_Remove_BGSSoundDescriptorForm {
 struct UnkTable
 {
     uint64_t unk00;
@@ -6719,21 +6719,21 @@ struct UnkOwner
     UnkTable table;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
-void BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_3(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
+void BSTScatterTableKernel_ConditionalRemoveAt_BGSSoundDescriptorForm(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
 
-void BSTHashMapBase_Remove_TESResponse_3(UnkOwner* owner, uint64_t* key)
+void BSTHashMapBase_Remove_BGSSoundDescriptorForm(UnkOwner* owner, uint64_t* key)
 {
     UnkTable* table = &owner->table;
     uint32_t hash;
     bool result;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_3(table, table->unk20, hash, key, &result);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSTScatterTableKernel_ConditionalRemoveAt_BGSSoundDescriptorForm(table, table->unk20, hash, key, &result);
 }
-}   // namespace ns_BSTHashMapBase_Remove_TESResponse_3
+}   // namespace ns_BSTHashMapBase_Remove_BGSSoundDescriptorForm
 
 // @f4 0x140617a40
-namespace ns_BSTHashMapBase_Remove_TESResponse_4 {
+namespace ns_BSTHashMapBase_Remove_TESIdleForm {
 struct UnkTable
 {
     uint64_t unk00;
@@ -6749,21 +6749,21 @@ struct UnkOwner
     UnkTable table;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
-void BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_4(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
+void BSTScatterTableKernel_ConditionalRemoveAt_TESIdleForm(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
 
-void BSTHashMapBase_Remove_TESResponse_4(UnkOwner* owner, uint64_t* key)
+void BSTHashMapBase_Remove_TESIdleForm(UnkOwner* owner, uint64_t* key)
 {
     UnkTable* table = &owner->table;
     uint32_t hash;
     bool result;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_4(table, table->unk20, hash, key, &result);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSTScatterTableKernel_ConditionalRemoveAt_TESIdleForm(table, table->unk20, hash, key, &result);
 }
-}   // namespace ns_BSTHashMapBase_Remove_TESResponse_4
+}   // namespace ns_BSTHashMapBase_Remove_TESIdleForm
 
 // @f4 0x140617a90
-namespace ns_BSTHashMapBase_Remove_TESResponse_5 {
+namespace ns_BSTHashMapBase_Remove_TESResponse_bool {
 struct UnkTable
 {
     uint64_t unk00;
@@ -6779,76 +6779,76 @@ struct UnkOwner
     UnkTable table;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
-void BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_5(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
+void BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_bool(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
 
-void BSTHashMapBase_Remove_TESResponse_5(UnkOwner* owner, uint64_t* key)
+void BSTHashMapBase_Remove_TESResponse_bool(UnkOwner* owner, uint64_t* key)
 {
     UnkTable* table = &owner->table;
     uint32_t hash;
     bool result;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_5(table, table->unk20, hash, key, &result);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_bool(table, table->unk20, hash, key, &result);
 }
-}   // namespace ns_BSTHashMapBase_Remove_TESResponse_5
+}   // namespace ns_BSTHashMapBase_Remove_TESResponse_bool
 
 // @f4 0x140617ae0
-namespace ns_BSTScatterTableKernel_Remove_TESResponse {
-uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_TESResponse(void* self, void* a, void* b, void* c, void* scratch);
+namespace ns_BSTScatterTableKernel_Remove_TESResponse_BSTScatterTableDefaultKVStorage {
+uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_AlwaysMatchFunctor(void* self, void* a, void* b, void* c, void* scratch);
 
-uintptr_t BSTScatterTableKernel_Remove_TESResponse(void* self, void* a, void* b, void* c)
+uintptr_t BSTScatterTableKernel_Remove_TESResponse_BSTScatterTableDefaultKVStorage(void* self, void* a, void* b, void* c)
 {
     uintptr_t scratch[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_TESResponse(self, a, b, c, scratch);
+    return BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_AlwaysMatchFunctor(self, a, b, c, scratch);
 }
-}   // namespace ns_BSTScatterTableKernel_Remove_TESResponse
+}   // namespace ns_BSTScatterTableKernel_Remove_TESResponse_BSTScatterTableDefaultKVStorage
 
 // @f4 0x140617b00
-namespace ns_BSTScatterTableKernel_Remove_TESResponse_2 {
-uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_2(void* self, void* a, void* b, void* c, void* scratch);
+namespace ns_BSTScatterTableKernel_Remove_BGSCameraPath {
+uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_BGSCameraPath(void* self, void* a, void* b, void* c, void* scratch);
 
-uintptr_t BSTScatterTableKernel_Remove_TESResponse_2(void* self, void* a, void* b, void* c)
+uintptr_t BSTScatterTableKernel_Remove_BGSCameraPath(void* self, void* a, void* b, void* c)
 {
     uintptr_t scratch[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_2(self, a, b, c, scratch);
+    return BSTScatterTableKernel_ConditionalRemoveAt_BGSCameraPath(self, a, b, c, scratch);
 }
-}   // namespace ns_BSTScatterTableKernel_Remove_TESResponse_2
+}   // namespace ns_BSTScatterTableKernel_Remove_BGSCameraPath
 
 // @f4 0x140617b20
-namespace ns_BSTScatterTableKernel_Remove_TESResponse_3 {
-uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_3(void* self, void* a, void* b, void* c, void* scratch);
+namespace ns_BSTScatterTableKernel_Remove_BGSSoundDescriptorForm {
+uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_BGSSoundDescriptorForm(void* self, void* a, void* b, void* c, void* scratch);
 
-uintptr_t BSTScatterTableKernel_Remove_TESResponse_3(void* self, void* a, void* b, void* c)
+uintptr_t BSTScatterTableKernel_Remove_BGSSoundDescriptorForm(void* self, void* a, void* b, void* c)
 {
     uintptr_t scratch[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_3(self, a, b, c, scratch);
+    return BSTScatterTableKernel_ConditionalRemoveAt_BGSSoundDescriptorForm(self, a, b, c, scratch);
 }
-}   // namespace ns_BSTScatterTableKernel_Remove_TESResponse_3
+}   // namespace ns_BSTScatterTableKernel_Remove_BGSSoundDescriptorForm
 
 // @f4 0x140617b40
-namespace ns_BSTScatterTableKernel_Remove_TESResponse_4 {
-uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_4(void* self, void* a, void* b, void* c, void* scratch);
+namespace ns_BSTScatterTableKernel_Remove_TESIdleForm {
+uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_TESIdleForm(void* self, void* a, void* b, void* c, void* scratch);
 
-uintptr_t BSTScatterTableKernel_Remove_TESResponse_4(void* self, void* a, void* b, void* c)
+uintptr_t BSTScatterTableKernel_Remove_TESIdleForm(void* self, void* a, void* b, void* c)
 {
     uintptr_t scratch[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_4(self, a, b, c, scratch);
+    return BSTScatterTableKernel_ConditionalRemoveAt_TESIdleForm(self, a, b, c, scratch);
 }
-}   // namespace ns_BSTScatterTableKernel_Remove_TESResponse_4
+}   // namespace ns_BSTScatterTableKernel_Remove_TESIdleForm
 
 // @f4 0x140617b60
-namespace ns_BSTScatterTableKernel_Remove_TESResponse_5 {
-uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_5(void* self, void* a, void* b, void* c, void* scratch);
+namespace ns_BSTScatterTableKernel_Remove_TESResponse_bool {
+uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_bool(void* self, void* a, void* b, void* c, void* scratch);
 
-uintptr_t BSTScatterTableKernel_Remove_TESResponse_5(void* self, void* a, void* b, void* c)
+uintptr_t BSTScatterTableKernel_Remove_TESResponse_bool(void* self, void* a, void* b, void* c)
 {
     uintptr_t scratch[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_5(self, a, b, c, scratch);
+    return BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_bool(self, a, b, c, scratch);
 }
-}   // namespace ns_BSTScatterTableKernel_Remove_TESResponse_5
+}   // namespace ns_BSTScatterTableKernel_Remove_TESResponse_bool
 
 // @f4 0x140617b80
-namespace ns_BSTScatterTableBase_RemoveImpl_TESResponse {
+namespace ns_BSTScatterTableBase_RemoveImpl_TESResponse_uint {
 struct HashMap
 {
 	uint64_t unk00;  // 00
@@ -6858,20 +6858,20 @@ struct HashMap
 	void* entries;   // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* a_hash, void* a_key, uint32_t a_seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt_TESResponse(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
+void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
+bool BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_AlwaysMatchFunctor(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
-bool BSTScatterTableBase_RemoveImpl_TESResponse(HashMap* a_map, void** a_key)
+bool BSTScatterTableBase_RemoveImpl_TESResponse_uint(HashMap* a_map, void** a_key)
 {
 	uint32_t hash;
 	bool result;
-	BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *a_key, 0);
-	return BSTScatterTableKernel_ConditionalRemoveAt_TESResponse(a_map, a_map->entries, hash, a_key, &result);
+	BSCRC32_GenerateCRC_uint64(&hash, *a_key, 0);
+	return BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_AlwaysMatchFunctor(a_map, a_map->entries, hash, a_key, &result);
 }
-}   // namespace ns_BSTScatterTableBase_RemoveImpl_TESResponse
+}   // namespace ns_BSTScatterTableBase_RemoveImpl_TESResponse_uint
 
 // @f4 0x140617bd0
-namespace ns_BSTScatterTableBase_RemoveImpl_TESResponse_2 {
+namespace ns_BSTScatterTableBase_RemoveImpl_BGSCameraPath {
 struct HashMap
 {
 	uint64_t unk00;  // 00
@@ -6881,20 +6881,20 @@ struct HashMap
 	void* entries;   // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* a_hash, void* a_key, uint32_t a_seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_2(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
+void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
+bool BSTScatterTableKernel_ConditionalRemoveAt_BGSCameraPath(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
-bool BSTScatterTableBase_RemoveImpl_TESResponse_2(HashMap* a_map, void** a_key)
+bool BSTScatterTableBase_RemoveImpl_BGSCameraPath(HashMap* a_map, void** a_key)
 {
 	uint32_t hash;
 	bool result;
-	BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *a_key, 0);
-	return BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_2(a_map, a_map->entries, hash, a_key, &result);
+	BSCRC32_GenerateCRC_uint64(&hash, *a_key, 0);
+	return BSTScatterTableKernel_ConditionalRemoveAt_BGSCameraPath(a_map, a_map->entries, hash, a_key, &result);
 }
-}   // namespace ns_BSTScatterTableBase_RemoveImpl_TESResponse_2
+}   // namespace ns_BSTScatterTableBase_RemoveImpl_BGSCameraPath
 
 // @f4 0x140617c20
-namespace ns_BSTScatterTableBase_RemoveImpl_TESResponse_3 {
+namespace ns_BSTScatterTableBase_RemoveImpl_BGSSoundDescriptorForm {
 struct HashMap
 {
 	uint64_t unk00;  // 00
@@ -6904,39 +6904,39 @@ struct HashMap
 	void* entries;   // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* a_hash, void* a_key, uint32_t a_seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_3(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
+void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
+bool BSTScatterTableKernel_ConditionalRemoveAt_BGSSoundDescriptorForm(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
-bool BSTScatterTableBase_RemoveImpl_TESResponse_3(HashMap* a_map, void** a_key)
+bool BSTScatterTableBase_RemoveImpl_BGSSoundDescriptorForm(HashMap* a_map, void** a_key)
 {
 	uint32_t hash;
 	bool result;
-	BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *a_key, 0);
-	return BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_3(a_map, a_map->entries, hash, a_key, &result);
+	BSCRC32_GenerateCRC_uint64(&hash, *a_key, 0);
+	return BSTScatterTableKernel_ConditionalRemoveAt_BGSSoundDescriptorForm(a_map, a_map->entries, hash, a_key, &result);
 }
-}   // namespace ns_BSTScatterTableBase_RemoveImpl_TESResponse_3
+}   // namespace ns_BSTScatterTableBase_RemoveImpl_BGSSoundDescriptorForm
 
 // @f4 0x140617c70
-namespace ns_BSTScatterTableBase_RemoveImpl_TESResponse_4 {
+namespace ns_BSTScatterTableBase_RemoveImpl_TESIdleForm {
 struct ScatterTable {
     char unk00[0x20];
     void* entries;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_4(ScatterTable* table, void* entries, uint32_t hash, void* const* key, uint8_t* value);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
+bool BSTScatterTableKernel_ConditionalRemoveAt_TESIdleForm(ScatterTable* table, void* entries, uint32_t hash, void* const* key, uint8_t* value);
 
 // src: unknown name (hashes the key, then looks it up in the table's entries)
-bool BSTScatterTableBase_RemoveImpl_TESResponse_4(ScatterTable* table, void* const& key) {
+bool BSTScatterTableBase_RemoveImpl_TESIdleForm(ScatterTable* table, void* const& key) {
     uint8_t value;
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key, 0);
-    return BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_4(table, table->entries, hash, &key, &value);
+    BSCRC32_GenerateCRC_uint64(&hash, key, 0);
+    return BSTScatterTableKernel_ConditionalRemoveAt_TESIdleForm(table, table->entries, hash, &key, &value);
 }
-}   // namespace ns_BSTScatterTableBase_RemoveImpl_TESResponse_4
+}   // namespace ns_BSTScatterTableBase_RemoveImpl_TESIdleForm
 
 // @f4 0x140617cc0
-namespace ns_BSTScatterTableBase_RemoveImpl_TESResponse_5 {
+namespace ns_BSTScatterTableBase_RemoveImpl_TESResponse_bool {
 struct HashMap
 {
 	uint64_t unk00;  // 00
@@ -6946,20 +6946,20 @@ struct HashMap
 	void* entries;   // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* a_hash, void* a_key, uint32_t a_seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_5(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
+void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
+bool BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_bool(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
-bool BSTScatterTableBase_RemoveImpl_TESResponse_5(HashMap* a_map, void** a_key)
+bool BSTScatterTableBase_RemoveImpl_TESResponse_bool(HashMap* a_map, void** a_key)
 {
 	uint32_t hash;
 	bool result;
-	BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *a_key, 0);
-	return BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_5(a_map, a_map->entries, hash, a_key, &result);
+	BSCRC32_GenerateCRC_uint64(&hash, *a_key, 0);
+	return BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_bool(a_map, a_map->entries, hash, a_key, &result);
 }
-}   // namespace ns_BSTScatterTableBase_RemoveImpl_TESResponse_5
+}   // namespace ns_BSTScatterTableBase_RemoveImpl_TESResponse_bool
 
 // @f4 0x140617d60
-namespace ns_BSTScatterTableKernel_SetAt_TESResponse_6 {
+namespace ns_BSTScatterTableKernel_SetAt_TESResponse_BSTScatterTableHeapAllocator {
 // BSTScatterTable<uint64_t, uint64_t>  // src: modding community
 class BSTScatterTable {
 public:
@@ -6977,17 +6977,17 @@ public:
     Entry* sentinel;
 
     // BSTScatterTable<uint64_t, uint64_t>::InsertNoGrow instantiation; exact owner unverified
-    bool BSTScatterTableKernel_SetAt_TESResponse_6(Entry* entries, uint32_t hash, const Entry* entry);
+    bool BSTScatterTableKernel_SetAt_TESResponse_BSTScatterTableHeapAllocator(Entry* entries, uint32_t hash, const Entry* entry);
 };
 
 extern "C" {
 // src: reasoned
-BSTScatterTable::Entry* BSTScatterTableKernel_GetNewEntry_TESResponse(BSTScatterTable* table, BSTScatterTable::Entry* entries);
+BSTScatterTable::Entry* BSTScatterTableKernel_GetNewEntry_TESResponse_uint(BSTScatterTable* table, BSTScatterTable::Entry* entries);
 // src: reasoned
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 }
 
-bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESResponse_6(Entry* entries, uint32_t hash, const Entry* entry) {
+bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESResponse_BSTScatterTableHeapAllocator(Entry* entries, uint32_t hash, const Entry* entry) {
     bool result = false;
     if (entries) {
         Entry* bucket = &entries[hash & (capacity - 1)];
@@ -6996,9 +6996,9 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESResponse_6(Entry* entries, 
             bucket->next = sentinel;
             --freeCount;
         } else {
-            Entry* freeSlot = BSTScatterTableKernel_GetNewEntry_TESResponse(this, entries);
+            Entry* freeSlot = BSTScatterTableKernel_GetNewEntry_TESResponse_uint(this, entries);
             uint32_t existingHash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&existingHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_uint64(&existingHash, bucket->key, 0);
             Entry* home = &entries[existingHash & (capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeSlot, sizeof(Entry), entry, sizeof(Entry));
@@ -7018,10 +7018,10 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESResponse_6(Entry* entries, 
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_TESResponse_6
+}   // namespace ns_BSTScatterTableKernel_SetAt_TESResponse_BSTScatterTableHeapAllocator
 
 // @f4 0x140617eb0
-namespace ns_BSTScatterTableKernel_SetAt_TESResponse_7 {
+namespace ns_BSTScatterTableKernel_SetAt_TESResponse_BGSCameraPath_BSTScatterTableHeapAllocator {
 struct HashEntry
 {
     uint64_t key;
@@ -7038,10 +7038,10 @@ struct HashTable
     HashEntry* chainEnd;
 };
 
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_TESResponse_2(HashTable* table, HashEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t key, uint32_t seed);
+extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSCameraPath(HashTable* table, HashEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-bool BSTScatterTableKernel_SetAt_TESResponse_7(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
+bool BSTScatterTableKernel_SetAt_TESResponse_BGSCameraPath_BSTScatterTableHeapAllocator(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
 {
     bool inserted = false;
     if (entries) {
@@ -7051,9 +7051,9 @@ bool BSTScatterTableKernel_SetAt_TESResponse_7(HashTable* table, HashEntry* entr
             bucket->next = table->chainEnd;
             --table->freeCount;
         } else {
-            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TESResponse_2(table, entries);
+            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSCameraPath(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), entry, sizeof(*entry));
@@ -7072,10 +7072,10 @@ bool BSTScatterTableKernel_SetAt_TESResponse_7(HashTable* table, HashEntry* entr
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_TESResponse_7
+}   // namespace ns_BSTScatterTableKernel_SetAt_TESResponse_BGSCameraPath_BSTScatterTableHeapAllocator
 
 // @f4 0x140618000
-namespace ns_BSTScatterTableKernel_SetAt_TESResponse_8 {
+namespace ns_BSTScatterTableKernel_SetAt_TESResponse_BGSSoundDescriptorForm_BSTScatterTableHeapAllocator {
 struct HashEntry
 {
     uint64_t key;
@@ -7092,10 +7092,10 @@ struct HashTable
     HashEntry* chainEnd;
 };
 
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_TESResponse_3(HashTable* table, HashEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t key, uint32_t seed);
+extern HashEntry* BSTScatterTableKernel_GetNewEntry_TESResponse_BGSSoundDescriptorForm(HashTable* table, HashEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-bool BSTScatterTableKernel_SetAt_TESResponse_8(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
+bool BSTScatterTableKernel_SetAt_TESResponse_BGSSoundDescriptorForm_BSTScatterTableHeapAllocator(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
 {
     bool inserted = false;
     if (entries) {
@@ -7105,9 +7105,9 @@ bool BSTScatterTableKernel_SetAt_TESResponse_8(HashTable* table, HashEntry* entr
             bucket->next = table->chainEnd;
             --table->freeCount;
         } else {
-            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TESResponse_3(table, entries);
+            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TESResponse_BGSSoundDescriptorForm(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), entry, sizeof(*entry));
@@ -7126,10 +7126,10 @@ bool BSTScatterTableKernel_SetAt_TESResponse_8(HashTable* table, HashEntry* entr
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_TESResponse_8
+}   // namespace ns_BSTScatterTableKernel_SetAt_TESResponse_BGSSoundDescriptorForm_BSTScatterTableHeapAllocator
 
 // @f4 0x140618150
-namespace ns_BSTScatterTableKernel_SetAt_TESResponse_9 {
+namespace ns_BSTScatterTableKernel_SetAt_TESResponse_TESIdleForm_BSTScatterTableHeapAllocator {
 struct HashEntry
 {
     uint64_t key;
@@ -7146,10 +7146,10 @@ struct HashTable
     HashEntry* chainEnd;
 };
 
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_TESResponse_4(HashTable* table, HashEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t key, uint32_t seed);
+extern HashEntry* BSTScatterTableKernel_GetNewEntry_TESIdleForm(HashTable* table, HashEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-bool BSTScatterTableKernel_SetAt_TESResponse_9(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
+bool BSTScatterTableKernel_SetAt_TESResponse_TESIdleForm_BSTScatterTableHeapAllocator(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
 {
     bool inserted = false;
     if (entries) {
@@ -7159,9 +7159,9 @@ bool BSTScatterTableKernel_SetAt_TESResponse_9(HashTable* table, HashEntry* entr
             bucket->next = table->chainEnd;
             --table->freeCount;
         } else {
-            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TESResponse_4(table, entries);
+            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TESIdleForm(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), entry, sizeof(*entry));
@@ -7180,10 +7180,10 @@ bool BSTScatterTableKernel_SetAt_TESResponse_9(HashTable* table, HashEntry* entr
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_TESResponse_9
+}   // namespace ns_BSTScatterTableKernel_SetAt_TESResponse_TESIdleForm_BSTScatterTableHeapAllocator
 
 // @f4 0x1406182a0
-namespace ns_BSTScatterTableKernel_SetAt_TESResponse_10 {
+namespace ns_BSTScatterTableKernel_SetAt_TESResponse_bool_BSTScatterTableHeapAllocator {
 struct HashEntry
 {
     uint64_t key;
@@ -7200,10 +7200,10 @@ struct HashTable
     HashEntry* chainEnd;
 };
 
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_TESResponse_5(HashTable* table, HashEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t key, uint32_t seed);
+extern HashEntry* BSTScatterTableKernel_GetNewEntry_TESResponse_bool(HashTable* table, HashEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-bool BSTScatterTableKernel_SetAt_TESResponse_10(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
+bool BSTScatterTableKernel_SetAt_TESResponse_bool_BSTScatterTableHeapAllocator(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
 {
     bool inserted = false;
     if (entries) {
@@ -7213,9 +7213,9 @@ bool BSTScatterTableKernel_SetAt_TESResponse_10(HashTable* table, HashEntry* ent
             bucket->next = table->chainEnd;
             --table->freeCount;
         } else {
-            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TESResponse_5(table, entries);
+            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TESResponse_bool(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), entry, sizeof(*entry));
@@ -7234,10 +7234,10 @@ bool BSTScatterTableKernel_SetAt_TESResponse_10(HashTable* table, HashEntry* ent
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_TESResponse_10
+}   // namespace ns_BSTScatterTableKernel_SetAt_TESResponse_bool_BSTScatterTableHeapAllocator
 
 // @f4 0x1406183f0
-namespace ns_BSTScatterTableBase_SetAtImpl_TESResponse_u_int {
+namespace ns_BSTScatterTableBase_SetAtImpl_TESResponse_uint_BSTScatterTableHeapAllocator {
 struct HashMap
 {
     uint64_t unk00;
@@ -7247,23 +7247,23 @@ struct HashMap
     void* entries;  // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_TESResponse(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_TESResponse(HashMap* map);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_TESResponse_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
+void BSTScatterTableBase_Rehash_TESResponse_uint(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_TESResponse_u_int(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_TESResponse_uint_BSTScatterTableHeapAllocator(HashMap* map, void** key, void** value)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_TESResponse(map, map->entries, keyHash, key, value, &result))
-        BSTScatterTableBase_Rehash_TESResponse(map);
+    while (!BSTScatterTableKernel_SetAt_TESResponse_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
+        BSTScatterTableBase_Rehash_TESResponse_uint(map);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_TESResponse_u_int
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_TESResponse_uint_BSTScatterTableHeapAllocator
 
 // @f4 0x140618480
-namespace ns_BSTScatterTableBase_SetAtImpl_TESResponse_BGSCameraPath {
+namespace ns_BSTScatterTableBase_SetAtImpl_TESResponse_BGSCameraPath_BSTScatterTableHeapAllocator {
 struct HashMap
 {
     uint64_t unk00;
@@ -7273,23 +7273,23 @@ struct HashMap
     void* entries;  // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_TESResponse_2(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_TESResponse_2(HashMap* map);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_TESResponse_BGSCameraPath_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
+void BSTScatterTableBase_Rehash_BGSCameraPath(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_TESResponse_BGSCameraPath(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_TESResponse_BGSCameraPath_BSTScatterTableHeapAllocator(HashMap* map, void** key, void** value)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_TESResponse_2(map, map->entries, keyHash, key, value, &result))
-        BSTScatterTableBase_Rehash_TESResponse_2(map);
+    while (!BSTScatterTableKernel_SetAt_TESResponse_BGSCameraPath_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
+        BSTScatterTableBase_Rehash_BGSCameraPath(map);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_TESResponse_BGSCameraPath
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_TESResponse_BGSCameraPath_BSTScatterTableHeapAllocator
 
 // @f4 0x140618510
-namespace ns_BSTScatterTableBase_SetAtImpl_TESResponse_BGSSoundDescriptorForm {
+namespace ns_BSTScatterTableBase_SetAtImpl_TESResponse_BGSSoundDescriptorForm_BSTScatterTableHeapAllocator {
 struct HashMap
 {
     uint64_t unk00;
@@ -7299,23 +7299,23 @@ struct HashMap
     void* entries;  // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_TESResponse_3(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_TESResponse_3(HashMap* map);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_TESResponse_BGSSoundDescriptorForm_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
+void BSTScatterTableBase_Rehash_TESResponse_BGSSoundDescriptorForm(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_TESResponse_BGSSoundDescriptorForm(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_TESResponse_BGSSoundDescriptorForm_BSTScatterTableHeapAllocator(HashMap* map, void** key, void** value)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_TESResponse_3(map, map->entries, keyHash, key, value, &result))
-        BSTScatterTableBase_Rehash_TESResponse_3(map);
+    while (!BSTScatterTableKernel_SetAt_TESResponse_BGSSoundDescriptorForm_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
+        BSTScatterTableBase_Rehash_TESResponse_BGSSoundDescriptorForm(map);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_TESResponse_BGSSoundDescriptorForm
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_TESResponse_BGSSoundDescriptorForm_BSTScatterTableHeapAllocator
 
 // @f4 0x1406185a0
-namespace ns_BSTScatterTableBase_SetAtImpl_TESResponse_TESIdleForm {
+namespace ns_BSTScatterTableBase_SetAtImpl_TESResponse_TESIdleForm_BSTScatterTableHeapAllocator {
 struct HashMap
 {
     uint64_t unk00;
@@ -7325,23 +7325,23 @@ struct HashMap
     void* entries;  // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_TESResponse_4(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_TESResponse_4(HashMap* map);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_TESResponse_TESIdleForm_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
+void BSTScatterTableBase_Rehash_TESIdleForm(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_TESResponse_TESIdleForm(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_TESResponse_TESIdleForm_BSTScatterTableHeapAllocator(HashMap* map, void** key, void** value)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_TESResponse_4(map, map->entries, keyHash, key, value, &result))
-        BSTScatterTableBase_Rehash_TESResponse_4(map);
+    while (!BSTScatterTableKernel_SetAt_TESResponse_TESIdleForm_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
+        BSTScatterTableBase_Rehash_TESIdleForm(map);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_TESResponse_TESIdleForm
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_TESResponse_TESIdleForm_BSTScatterTableHeapAllocator
 
 // @f4 0x140618630
-namespace ns_BSTScatterTableBase_SetAtImpl_TESResponse_bool {
+namespace ns_BSTScatterTableBase_SetAtImpl_TESResponse_bool_BSTScatterTableHeapAllocator {
 // Insert position hint filled by the table's insert routine.
 struct InsertHint
 {
@@ -7360,24 +7360,24 @@ struct PointerByteMap
     void* unk18;
     ScatterEntry* entries;
 
-    bool BSTScatterTableKernel_SetAt_TESResponse_5(ScatterEntry* table, uint32_t hash, void* const& key, const uint8_t& value, InsertHint& hint);
-    void BSTScatterTableBase_Rehash_TESResponse_5();
-    void BSTScatterTableBase_SetAtImpl_TESResponse_bool(void* const& key, const uint8_t& value);
+    bool BSTScatterTableKernel_SetAt_TESResponse_bool_NoOpPreviousValueFunctor(ScatterEntry* table, uint32_t hash, void* const& key, const uint8_t& value, InsertHint& hint);
+    void BSTScatterTableBase_Rehash_TESResponse_bool();
+    void BSTScatterTableBase_SetAtImpl_TESResponse_bool_BSTScatterTableHeapAllocator(void* const& key, const uint8_t& value);
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t& crc, const void* key, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t& crc, const void* key, uint32_t seed);
 
 // Inserts the key/value pair, growing the table until the insert succeeds.
-void PointerByteMap::BSTScatterTableBase_SetAtImpl_TESResponse_bool(void* const& key, const uint8_t& value)
+void PointerByteMap::BSTScatterTableBase_SetAtImpl_TESResponse_bool_BSTScatterTableHeapAllocator(void* const& key, const uint8_t& value)
 {
     uint32_t crc;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(crc, key, 0);
+    BSCRC32_GenerateCRC_uint64(crc, key, 0);
     uint32_t hash = crc;
     InsertHint hint;
-    while (!BSTScatterTableKernel_SetAt_TESResponse_5(entries, hash, key, value, hint))
-        BSTScatterTableBase_Rehash_TESResponse_5();
+    while (!BSTScatterTableKernel_SetAt_TESResponse_bool_NoOpPreviousValueFunctor(entries, hash, key, value, hint))
+        BSTScatterTableBase_Rehash_TESResponse_bool();
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_TESResponse_bool
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_TESResponse_bool_BSTScatterTableHeapAllocator
 
 // @f4 0x1406186d0
 namespace ns_BGSTypedKeywordValue_15_SetKeyword {
@@ -7429,34 +7429,34 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESResponse
 
 // @f4 0x1429d7f70
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESResponse {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_TESResponse;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESResponse {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESResponse;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_TESResponse(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_TESResponse);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESResponse(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESResponse);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESResponse
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESResponse
 
 // @f4 0x1429d7f80
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESResponse_2 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_TESResponse_2;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESResponse {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESResponse;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_TESResponse_2(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_TESResponse_2);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESResponse(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESResponse);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESResponse_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESResponse
 
 // @f4 0x1429d7f90
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESResponse_3 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_TESResponse_3;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESResponse {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESResponse;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_TESResponse_3(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_TESResponse_3);
+void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESResponse(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESResponse);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESResponse_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESResponse
 
 // @f4 0x1429d7fa0
 namespace ns_init_TESResponse_iStandardEmotionValue {
@@ -7466,7 +7466,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESResponse_iStandardEmotionValue[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -7475,11 +7475,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string iStandardEmotionValue; registers the game setting and its exit handler.
 int RegisterIStandardEmotionValue() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESResponse_iStandardEmotionValue);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESResponse_iStandardEmotionValue);
 }
 }   // namespace ns_init_TESResponse_iStandardEmotionValue
@@ -7496,7 +7496,7 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
 extern Setting TESResponse_sFileTypeFUZ;   // INISetting "sFileTypeFUZ:Voice"
 void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
@@ -7507,11 +7507,11 @@ int atexit_atonexit(void (*apFunc)());   // atexit
 // src: STRING "sFileTypeFUZ:Voice" (the key of the setting at TESResponse_sFileTypeFUZ)
 void InitINISetting_sFileTypeFUZ_Voice()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(&TESResponse_sFileTypeFUZ);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_TESResponse_sFileTypeFUZ);
 }
 }   // namespace ns_init_TESResponse_sFileTypeFUZ
@@ -7528,7 +7528,7 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
 extern Setting TESResponse_sFileTypeGame;   // INISetting "sFileTypeGame:Voice"
 void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
@@ -7539,11 +7539,11 @@ int atexit_atonexit(void (*apFunc)());   // atexit
 // src: STRING "sFileTypeGame:Voice" (the key of the setting at TESResponse_sFileTypeGame)
 void InitINISetting_sFileTypeGame_Voice()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(&TESResponse_sFileTypeGame);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_TESResponse_sFileTypeGame);
 }
 }   // namespace ns_init_TESResponse_sFileTypeGame
@@ -7560,7 +7560,7 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
 extern Setting TESResponse_sFileTypeLTF;   // INISetting "sFileTypeLTF:Voice"
 void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
@@ -7571,11 +7571,11 @@ int atexit_atonexit(void (*apFunc)());   // atexit
 // src: STRING "sFileTypeLTF:Voice" (the key of the setting at TESResponse_sFileTypeLTF)
 void InitINISetting_sFileTypeLTF_Voice()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(&TESResponse_sFileTypeLTF);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_TESResponse_sFileTypeLTF);
 }
 }   // namespace ns_init_TESResponse_sFileTypeLTF
@@ -7592,7 +7592,7 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
 extern Setting TESResponse_sFileTypeLip;   // INISetting "sFileTypeLip:Voice"
 void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
@@ -7603,11 +7603,11 @@ int atexit_atonexit(void (*apFunc)());   // atexit
 // src: STRING "sFileTypeLip:Voice" (the key of the setting at TESResponse_sFileTypeLip)
 void InitINISetting_sFileTypeLip_Voice()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(&TESResponse_sFileTypeLip);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_TESResponse_sFileTypeLip);
 }
 }   // namespace ns_init_TESResponse_sFileTypeLip
@@ -7624,7 +7624,7 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
 extern Setting TESResponse_sFileTypeSource;   // INISetting "sFileTypeSource:Voice"
 void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
@@ -7635,11 +7635,11 @@ int atexit_atonexit(void (*apFunc)());   // atexit
 // src: STRING "sFileTypeSource:Voice" (the key of the setting at TESResponse_sFileTypeSource)
 void InitINISetting_sFileTypeSource_Voice()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(&TESResponse_sFileTypeSource);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_TESResponse_sFileTypeSource);
 }
 }   // namespace ns_init_TESResponse_sFileTypeSource
@@ -7770,11 +7770,11 @@ void init_DEG_1_TESResponse()
 // @f4 0x1429d82c0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESResponse {
 extern unsigned char EmptyIdentifierSC_TESResponse[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_TESResponse()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_TESResponse, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESResponse, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESResponse
 
@@ -7906,12 +7906,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -7923,31 +7923,31 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESResponse
 
 // @f4 0x142b6f740
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESResponse {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESResponse {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESResponse()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESResponse()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESResponse
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESResponse
 
 // @f4 0x142b6f750
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESResponse_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESResponse {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESResponse_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESResponse()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESResponse_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESResponse
 
 // @f4 0x142b6f760
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESResponse_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESResponse {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESResponse_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESResponse()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESResponse_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESResponse
 
 // @f4 0x142b6f770
 namespace ns_atexit_TESResponse_iStandardEmotionValue {
@@ -8223,9 +8223,9 @@ namespace ns_atexit_AllCamLocMap {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char AllCamLocMap_at_8;
-void BSTScatterTableBase_dtor_TESResponse(void *object);
+void BSTScatterTableBase_dtor_TESResponse_uint(void *object);
 
-void atexit_AllCamLocMap() { BSTScatterTableBase_dtor_TESResponse(&AllCamLocMap_at_8); }
+void atexit_AllCamLocMap() { BSTScatterTableBase_dtor_TESResponse_uint(&AllCamLocMap_at_8); }
 }   // namespace ns_atexit_AllCamLocMap
 
 // @f4 0x142b6f900
@@ -8233,9 +8233,9 @@ namespace ns_atexit_AllCamTargetMap {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char AllCamTargetMap_at_8;
-void BSTScatterTableBase_dtor_TESResponse(void *object);
+void BSTScatterTableBase_dtor_TESResponse_uint(void *object);
 
-void atexit_AllCamTargetMap() { BSTScatterTableBase_dtor_TESResponse(&AllCamTargetMap_at_8); }
+void atexit_AllCamTargetMap() { BSTScatterTableBase_dtor_TESResponse_uint(&AllCamTargetMap_at_8); }
 }   // namespace ns_atexit_AllCamTargetMap
 
 // @f4 0x142b6f910
@@ -8243,9 +8243,9 @@ namespace ns_atexit_AllCameraPathMap {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char AllCameraPathMap_at_8;
-void BSTScatterTableBase_dtor_TESResponse_2(void *object);
+void BSTScatterTableBase_dtor_BGSCameraPath(void *object);
 
-void atexit_AllCameraPathMap() { BSTScatterTableBase_dtor_TESResponse_2(&AllCameraPathMap_at_8); }
+void atexit_AllCameraPathMap() { BSTScatterTableBase_dtor_BGSCameraPath(&AllCameraPathMap_at_8); }
 }   // namespace ns_atexit_AllCameraPathMap
 
 // @f4 0x142b6f920
@@ -8253,9 +8253,9 @@ namespace ns_atexit_AllListenIdleMap {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char AllListenIdleMap_at_8;
-void BSTScatterTableBase_dtor_TESResponse_4(void *object);
+void BSTScatterTableBase_dtor_TESIdleForm(void *object);
 
-void atexit_AllListenIdleMap() { BSTScatterTableBase_dtor_TESResponse_4(&AllListenIdleMap_at_8); }
+void atexit_AllListenIdleMap() { BSTScatterTableBase_dtor_TESIdleForm(&AllListenIdleMap_at_8); }
 }   // namespace ns_atexit_AllListenIdleMap
 
 // @f4 0x142b6f930
@@ -8263,9 +8263,9 @@ namespace ns_atexit_AllSpeakIdleMap {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char AllSpeakIdleMap_at_8;
-void BSTScatterTableBase_dtor_TESResponse_4(void *object);
+void BSTScatterTableBase_dtor_TESIdleForm(void *object);
 
-void atexit_AllSpeakIdleMap() { BSTScatterTableBase_dtor_TESResponse_4(&AllSpeakIdleMap_at_8); }
+void atexit_AllSpeakIdleMap() { BSTScatterTableBase_dtor_TESIdleForm(&AllSpeakIdleMap_at_8); }
 }   // namespace ns_atexit_AllSpeakIdleMap
 
 // @f4 0x142b6f940
@@ -8273,9 +8273,9 @@ namespace ns_atexit_AllStopOnSceneEndMap {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char AllStopOnSceneEndMap_at_8;
-void BSTScatterTableBase_dtor_TESResponse_5(void *object);
+void BSTScatterTableBase_dtor_TESResponse_bool(void *object);
 
-void atexit_AllStopOnSceneEndMap() { BSTScatterTableBase_dtor_TESResponse_5(&AllStopOnSceneEndMap_at_8); }
+void atexit_AllStopOnSceneEndMap() { BSTScatterTableBase_dtor_TESResponse_bool(&AllStopOnSceneEndMap_at_8); }
 }   // namespace ns_atexit_AllStopOnSceneEndMap
 
 // @f4 0x142b6f950
@@ -8283,7 +8283,7 @@ namespace ns_atexit_AllVoiceSoundMap {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char AllVoiceSoundMap_at_8;
-void BSTScatterTableBase_dtor_TESResponse_3(void *object);
+void BSTScatterTableBase_dtor_TESResponse_BGSSoundDescriptorForm(void *object);
 
-void atexit_AllVoiceSoundMap() { BSTScatterTableBase_dtor_TESResponse_3(&AllVoiceSoundMap_at_8); }
+void atexit_AllVoiceSoundMap() { BSTScatterTableBase_dtor_TESResponse_BGSSoundDescriptorForm(&AllVoiceSoundMap_at_8); }
 }   // namespace ns_atexit_AllVoiceSoundMap

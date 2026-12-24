@@ -195,19 +195,19 @@ inline MemoryManager& MemoryManager::GetSingleton()
     return MemoryManager_Instance_cbuffer;
 }
 
-extern __declspec(thread) uint32_t etMemContextS_2; // the calling thread's current memory context
+extern __declspec(thread) uint32_t etMemContextS; // the calling thread's current memory context
 
 // Switches the thread's memory context for the scope.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = previous; }
+    MemoryContextScope(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = previous; }
 
     uint32_t previous;
 };
 
-extern const char string_1227[]; // "GetObjectComponentCount"
-extern const char string_1226[]; // "MiscObject"
+extern const char str_GetObjectComponentCount[]; // "GetObjectComponentCount"
+extern const char str_MiscObject[]; // "MiscObject"
 
 class VirtualMachine;
 class NativeFunction;
@@ -243,7 +243,7 @@ void GameScript_BindTESObjectMISCToScript(VirtualMachine** vm)
     MemoryContextScope context(0x17);
     void* memory = MemoryManager::GetSingleton().Allocate(sizeof(NativeFunction), 0, false);
     NativeFunction* function =
-        memory ? static_cast<NativeFunction*>(memory)->BSScript_NativeFunction1_TESObjectMISC_unsigned_int_BGSComponent_ctor(string_1227, string_1226, GameScript_mem_MiscObject_GetObjectComponentCount, vm) : NULL;
+        memory ? static_cast<NativeFunction*>(memory)->BSScript_NativeFunction1_TESObjectMISC_unsigned_int_BGSComponent_ctor(str_GetObjectComponentCount, str_MiscObject, GameScript_mem_MiscObject_GetObjectComponentCount, vm) : NULL;
     (*vm)->RegisterFunction(function);
 }
 }   // namespace ns_GameScript_BindTESObjectMISCToScript
@@ -259,7 +259,7 @@ public:
 struct MessageBase;
 void BSScript_ICachedErrorMessage_ctor(MessageBase* message);
 void BSScript_ICachedErrorMessage_dtor(MessageBase* message);
-void BSFixedString_ctor_void(BSFixedString* string);
+void BSFixedString_ctor(BSFixedString* string);
 
 struct MessageBase {
     void* vtable;
@@ -276,7 +276,7 @@ struct ErrorMessage : MessageBase {
     {
         vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         text = messageText;
-        BSFixedString_ctor_void(&name);
+        BSFixedString_ctor(&name);
     }
 };
 
@@ -358,7 +358,7 @@ void BSScript_IVirtualMachine_PostErrorToLogger_char_34(Handler* handler, const 
 // @f4 0x1413faf40
 namespace ns_BSScript_NativeFunction1_TESObjectMISC_unsigned_int_BGSComponent_ctor {
 // Thread-local state word saved, set to 0x12 while the parameter types are filled in, and restored.
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 struct ScriptStateScope
 {
@@ -366,10 +366,10 @@ struct ScriptStateScope
 
 	ScriptStateScope()
 	{
-		m_savedState = etMemContextS_2;
-		etMemContextS_2 = 0x12;
+		m_savedState = etMemContextS;
+		etMemContextS = 0x12;
 	}
-	void Restore() { etMemContextS_2 = m_savedState; }
+	void Restore() { etMemContextS = m_savedState; }
 };
 
 // A script value type: the raw type code in the low dword of one pointer-sized word.
@@ -391,7 +391,7 @@ struct ScriptTypeInfo
 
 };
 
-ScriptTypeInfo BSScript_TypeInfo_ctor_BSScriptTypeInfo(void* a_objectType, bool a_isArray);
+ScriptTypeInfo BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(void* a_objectType, bool a_isArray);
 
 // Reference-counted script object type information.
 struct ScriptObjectTypeInfo
@@ -451,7 +451,7 @@ struct ScriptNativeFunctionBase
 	bool m_isStatic;
 	void* m_docString;
 
-	ScriptNativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
+	ScriptNativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
 };
 
 extern const void* BSScript_NativeFunction1_TESObjectMISC_unsigned_int_BGSComponent_vftable;
@@ -464,7 +464,7 @@ static ScriptTypeInfo RawParameterType(int a_rawType, bool a_isArray)
 static ScriptTypeInfo ObjectParameterType(ScriptVirtualMachine* a_vm, unsigned int a_formType)
 {
 	ScriptObjectTypePtr objectType;
-	return a_vm->GetScriptObjectType(a_formType, objectType) ? BSScript_TypeInfo_ctor_BSScriptTypeInfo(&objectType, false) : ScriptTypeInfo(1);
+	return a_vm->GetScriptObjectType(a_formType, objectType) ? BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&objectType, false) : ScriptTypeInfo(1);
 }
 
 // A native function of one object parameter (BSScript::NativeFunction1, template arguments VTESObjectMISC@@IPEAVBGSComponent@@);
@@ -478,7 +478,7 @@ struct ScriptNativeFunction1 : ScriptNativeFunctionBase
 
 ScriptNativeFunction1* ScriptNativeFunction1::BSScript_NativeFunction1_TESObjectMISC_unsigned_int_BGSComponent_ctor(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine** a_vm)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(a_name, a_objectName, false, 1);
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(a_name, a_objectName, false, 1);
 	m_callback = a_callback;
 	m_vtable = &BSScript_NativeFunction1_TESObjectMISC_unsigned_int_BGSComponent_vftable;
 	ScriptStateScope stateScope;
@@ -490,7 +490,7 @@ ScriptNativeFunction1* ScriptNativeFunction1::BSScript_NativeFunction1_TESObject
 }   // namespace ns_BSScript_NativeFunction1_TESObjectMISC_unsigned_int_BGSComponent_ctor
 
 // @f4 0x1413fb0b0
-namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSTESObjectMISCBindings {
+namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectMISC {
 // src: PC_PDB_2019 0x1413fb0b0
 
 class BSFixedString {
@@ -954,4 +954,4 @@ template bool NativeFunction1<TESObjectMISC, unsigned int, BGSComponent *>::Stub
 
 
 } // namespace BSScript
-}   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSTESObjectMISCBindings
+}   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectMISC

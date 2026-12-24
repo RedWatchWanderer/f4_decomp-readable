@@ -142,8 +142,8 @@ public:
 template <>
 bool BSTArray<BSTSmartPointer<BSPathingDoor>, BSScrapArrayAllocator>::SetSize(uint32_t auiNewSize);
 
-extern "C" bool BSTPathingFactoryManager_Read_BSNavmeshInfo(BSPathingStreamRead& arStream, BSTSmartPointer<BSPathingDoor>& arDoor);
-extern "C" bool BSTPathingFactoryManager_Read_BSPathingLocation(BSPathingStreamRead& arStream, BSTSmartPointer<BSPathingCell>& arCell);
+extern "C" bool BSTPathingFactoryManager_Read_BSPathingDoor(BSPathingStreamRead& arStream, BSTSmartPointer<BSPathingDoor>& arDoor);
+extern "C" bool BSTPathingFactoryManager_Read_BSPathingCell(BSPathingStreamRead& arStream, BSTSmartPointer<BSPathingCell>& arCell);
 
 class BSNavmeshBounds {
 public:
@@ -247,7 +247,7 @@ void BSNavmeshInfo::Read(BSPathingStreamRead& arStream) {
     arStream.ReadUInt32(uiCount);
     connectedDoors.SetSize(uiCount);
     for (uint32_t i = 0; i < uiCount; ++i)
-      BSTPathingFactoryManager_Read_BSNavmeshInfo(arStream, connectedDoors[i]);
+      BSTPathingFactoryManager_Read_BSPathingDoor(arStream, connectedDoors[i]);
   }
 
   usConnectedDoorCount = static_cast<uint16_t>(connectedDoors.GetSize());
@@ -268,5 +268,5 @@ void BSNavmeshInfo::Read(BSPathingStreamRead& arStream) {
     pBounds = 0;
   }
 
-  BSTPathingFactoryManager_Read_BSPathingLocation(arStream, spCell);
+  BSTPathingFactoryManager_Read_BSPathingCell(arStream, spCell);
 }

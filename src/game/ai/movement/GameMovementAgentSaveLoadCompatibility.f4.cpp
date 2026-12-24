@@ -55,9 +55,9 @@ struct MovementAgentFactory {
 
 struct NoOpPreviousValueFunctor {};
 
-MovementAgentFactory& BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven();
-void BSTScatterTableBase_Rehash_MovementHandlerAgentAnimationDriven(MovementAgentFactoryTable& table);
-bool BSTScatterTableKernel_SetAt_MovementHandlerAgentAnimationDriven(MovementAgentFactoryTable& table, MovementAgentFactoryEntry* entries, unsigned int hash,
+MovementAgentFactory& BSTSingletonImplicit_QInstance_MovementAgent();
+void BSTScatterTableBase_Rehash_MovementAgent(MovementAgentFactoryTable& table);
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerAgentAnimationDrive(MovementAgentFactoryTable& table, MovementAgentFactoryEntry* entries, unsigned int hash,
                    const BSFixedString& name, const MovementAgentCreator* const& creator,
                    NoOpPreviousValueFunctor& previous);
 
@@ -73,20 +73,20 @@ extern unsigned int anonymous_namespace_MovementPlannerAgentKeepOffsetLoadScrapp
 extern MovementAgentCreator autoRegisterMovementPlannerAgentHorseControlsLoadScrapper;
 extern unsigned int S2_GameMovementAgentSaveLoadCompatibility;
 extern MovementAgentCreator autoRegisterMovementPlannerAgentKeepOffsetLoadScrapper;
-extern const void* const AutoRegisterFactory_vftable_142[];
-extern const void* const AutoRegisterMovementAgentCreator_vftable_4[];
-extern const void* const AutoRegisterFactory_vftable_143[];
-extern const void* const AutoRegisterMovementAgentCreator_vftable_5[];
+extern const void* const AutoRegisterFactory_vftable_MovementPlannerAgentHorseControlsLoadScrapper[];
+extern const void* const AutoRegisterMovementAgentCreator_vftable_MovementPlannerAgentHorseControlsLoadScrapper[];
+extern const void* const AutoRegisterFactory_vftable_MovementPlannerAgentKeepOffsetLoadScrapper[];
+extern const void* const AutoRegisterMovementAgentCreator_vftable_MovementPlannerAgentKeepOffsetLoadScrapper[];
 
 // src: Saves and restores the calling thread's allocation context.
 class ScopedMemoryContext {
 public:
-    explicit ScopedMemoryContext(uint32_t context) : previousContext(etMemContextS_2)
+    explicit ScopedMemoryContext(uint32_t context) : previousContext(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
 
-    ~ScopedMemoryContext() { etMemContextS_2 = previousContext; }
+    ~ScopedMemoryContext() { etMemContextS = previousContext; }
 
 private:
     uint32_t previousContext;
@@ -107,18 +107,18 @@ void InitSDM()
             atexit(atexit_anonymous_namespace_MovementPlannerAgentHorseControlsLoadScrapper_QClassAgentType_typeString);
         }
 
-        autoRegisterMovementPlannerAgentHorseControlsLoadScrapper.vtable = AutoRegisterFactory_vftable_142;
+        autoRegisterMovementPlannerAgentHorseControlsLoadScrapper.vtable = AutoRegisterFactory_vftable_MovementPlannerAgentHorseControlsLoadScrapper;
         const MovementAgentCreator* creator = &autoRegisterMovementPlannerAgentHorseControlsLoadScrapper;
-        MovementAgentFactoryTable& table = BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven().creators;
+        MovementAgentFactoryTable& table = BSTSingletonImplicit_QInstance_MovementAgent().creators;
         unsigned int crc;
         BSCRC32::GenerateCRC(crc, reinterpret_cast<uint64_t>(anonymous_namespace_MovementPlannerAgentHorseControlsLoadScrapper_QClassAgentType_typeString.data), 0);
         const unsigned int hash = crc;
         NoOpPreviousValueFunctor previous;
-        while (!BSTScatterTableKernel_SetAt_MovementHandlerAgentAnimationDriven(table, table.entries, hash, anonymous_namespace_MovementPlannerAgentHorseControlsLoadScrapper_QClassAgentType_typeString, creator, previous)) {
-            BSTScatterTableBase_Rehash_MovementHandlerAgentAnimationDriven(table);
+        while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerAgentAnimationDrive(table, table.entries, hash, anonymous_namespace_MovementPlannerAgentHorseControlsLoadScrapper_QClassAgentType_typeString, creator, previous)) {
+            BSTScatterTableBase_Rehash_MovementAgent(table);
         }
 
-        autoRegisterMovementPlannerAgentHorseControlsLoadScrapper.vtable = AutoRegisterMovementAgentCreator_vftable_4;
+        autoRegisterMovementPlannerAgentHorseControlsLoadScrapper.vtable = AutoRegisterMovementAgentCreator_vftable_MovementPlannerAgentHorseControlsLoadScrapper;
         MovementAgent::RegisterSaveType(0x89, anonymous_namespace_MovementPlannerAgentHorseControlsLoadScrapper_QClassAgentType_typeString);
         atexit(atexit_GameMovementAgentSaveLoadCompatibility_InitSDM_autoRegisterMovementPlannerAgentHorseControlsLoadScrapper);
     }
@@ -131,18 +131,18 @@ void InitSDM()
             atexit(atexit_anonymous_namespace_MovementPlannerAgentKeepOffsetLoadScrapper_QClassAgentType_typeString);
         }
 
-        autoRegisterMovementPlannerAgentKeepOffsetLoadScrapper.vtable = AutoRegisterFactory_vftable_143;
+        autoRegisterMovementPlannerAgentKeepOffsetLoadScrapper.vtable = AutoRegisterFactory_vftable_MovementPlannerAgentKeepOffsetLoadScrapper;
         const MovementAgentCreator* creator = &autoRegisterMovementPlannerAgentKeepOffsetLoadScrapper;
-        MovementAgentFactoryTable& table = BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven().creators;
+        MovementAgentFactoryTable& table = BSTSingletonImplicit_QInstance_MovementAgent().creators;
         unsigned int crc;
         BSCRC32::GenerateCRC(crc, reinterpret_cast<uint64_t>(anonymous_namespace_MovementPlannerAgentKeepOffsetLoadScrapper_QClassAgentType_typeString.data), 0);
         const unsigned int hash = crc;
         NoOpPreviousValueFunctor previous;
-        while (!BSTScatterTableKernel_SetAt_MovementHandlerAgentAnimationDriven(table, table.entries, hash, anonymous_namespace_MovementPlannerAgentKeepOffsetLoadScrapper_QClassAgentType_typeString, creator, previous)) {
-            BSTScatterTableBase_Rehash_MovementHandlerAgentAnimationDriven(table);
+        while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerAgentAnimationDrive(table, table.entries, hash, anonymous_namespace_MovementPlannerAgentKeepOffsetLoadScrapper_QClassAgentType_typeString, creator, previous)) {
+            BSTScatterTableBase_Rehash_MovementAgent(table);
         }
 
-        autoRegisterMovementPlannerAgentKeepOffsetLoadScrapper.vtable = AutoRegisterMovementAgentCreator_vftable_5;
+        autoRegisterMovementPlannerAgentKeepOffsetLoadScrapper.vtable = AutoRegisterMovementAgentCreator_vftable_MovementPlannerAgentKeepOffsetLoadScrapper;
         MovementAgent::RegisterSaveType(0x8a, anonymous_namespace_MovementPlannerAgentKeepOffsetLoadScrapper_QClassAgentType_typeString);
         atexit(atexit_GameMovementAgentSaveLoadCompatibility_InitSDM_autoRegisterMovementPlannerAgentKeepOffsetLoadScrapper);
     }

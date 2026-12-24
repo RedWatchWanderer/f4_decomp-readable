@@ -1,5 +1,4 @@
 #include "f4_common.h"
-#define copy copy
 #include "hkPlanarPrelude.h"
 #undef copy
 

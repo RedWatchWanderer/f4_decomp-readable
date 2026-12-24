@@ -4,7 +4,7 @@
 #include "NiRefObject.h"
 
 // @f4 0x141c315a0
-namespace ns_NiBlendBoolInterpolator_Update_float_NiObjectNET_bool {
+namespace ns_NiBlendBoolInterpolator_Update_bool {
 class NiObjectNET;
 class NiInterpolator;
 
@@ -89,7 +89,7 @@ bool NiBlendBoolInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, b
     m_fLastTime = fTime;
     return updated;
 }
-}   // namespace ns_NiBlendBoolInterpolator_Update_float_NiObjectNET_bool
+}   // namespace ns_NiBlendBoolInterpolator_Update_bool
 
 // @f4 0x141c316c0
 namespace ns_NiBlendBoolInterpolator_StoreSingleValue {

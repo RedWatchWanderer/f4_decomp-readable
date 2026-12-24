@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "MemoryManager.h"
 
 // @f4 0x14289a480
 namespace ns_BSClearZNode_CreateClone {
@@ -125,7 +126,7 @@ class NiRTTI;
 class BSClearZNode;
 extern const NiRTTI BSClearZNode_ms_RTTI;
 
-// src: RTTI identifies the receiver of BSClearZNode_GetRTTI_void. The modding community identifies slot 2 as GetRTTI.
+// src: RTTI identifies the receiver of BSClearZNode_GetRTTI_2. The modding community identifies slot 2 as GetRTTI.
 const NiRTTI* BSClearZNode_GetRTTI(const BSClearZNode*)
 {
     return &BSClearZNode_ms_RTTI;

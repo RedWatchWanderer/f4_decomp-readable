@@ -144,7 +144,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x14054d9b0, 0x140daa580 and 0x140e77d60
-unsigned int BSTArray_Add_TESScriptFunctions_Console_3(ActorHandleScrapArray* apArray, const ActorHandle& arHandle);   // BSTArray<...>::Add
+unsigned int BSTArray_Add_BSPointerHandle_Actor_BSUntypedPointerHandle_TESScriptFunctions_Console_2(ActorHandleScrapArray* apArray, const ActorHandle& arHandle);   // BSTArray<...>::Add
 int Actor_RequestDetectionLevel(Actor* apActor, Actor* apTarget, int aePriority);   // Actor::RequestDetectionLevel
 void AIProcess_GetCommandingActor(const AIProcess* apProcess, ActorHandle* apResult);   // AIProcess::GetCommandingActor
 
@@ -208,7 +208,7 @@ namespace
                 {
                     Actor_RequestDetectionLevel(pActor, AsActor(pVictim), 5);
                 }
-                BSTArray_Add_TESScriptFunctions_Console_3(pResponders, ahActor);
+                BSTArray_Add_BSPointerHandle_Actor_BSUntypedPointerHandle_TESScriptFunctions_Console_2(pResponders, ahActor);
             }
 
             return true;

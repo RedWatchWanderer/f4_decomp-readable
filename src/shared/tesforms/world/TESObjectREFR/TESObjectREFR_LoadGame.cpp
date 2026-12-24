@@ -136,7 +136,7 @@ extern void BGSSaveLoadGame_QueueSubBuffer(BGSSaveLoadGame *, int, BGSLoadFormBu
 extern void ExtraDataList_ToggleAction(ExtraDataList *, int);
 extern const float real_bf800000;
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
-extern BGSSaveLoadGame *pSaveLoadGame_2;
+extern BGSSaveLoadGame *pSaveLoadGame;
 
 // src: PC_PDB_2019 0x1403ef5b0
 void TESObjectREFR::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
@@ -181,7 +181,7 @@ void TESObjectREFR::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     pInventoryList->LoadGame(apLoadGameBuffer);
   }
   if (apLoadGameBuffer->HasChange(28))
-    BGSSaveLoadGame_QueueSubBuffer(pSaveLoadGame_2, 0, apLoadGameBuffer, 0);
+    BGSSaveLoadGame_QueueSubBuffer(pSaveLoadGame, 0, apLoadGameBuffer, 0);
   if (!AsActor() && apLoadGameBuffer->HasChange(22))
     ExtraDataList_ToggleAction(spExtraList, 8);
   if (HasFormFlag(24) && pLoadedData && pLoadedData->pData3D &&

@@ -129,13 +129,13 @@ struct TESSceneEvent;
 struct TESScenePhaseEvent;
 
 // the per-thread memory context id
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // sets the thread's memory context for a scope
 struct MemoryContextScope
 {
-    explicit MemoryContextScope(uint32_t auiContext) : uiSaved(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiSaved; }
+    explicit MemoryContextScope(uint32_t auiContext) : uiSaved(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiSaved; }
 
     uint32_t uiSaved;
 };
@@ -344,8 +344,8 @@ public:
                           const ScrapNameFunction& arNameFunctor);
 };
 
-extern const BSFixedString OnBeginEventC_BGSGameScriptFragmentEventHandler;    // OnBeginEventC
-extern const BSFixedString OnEndEventC_BGSGameScriptFragmentEventHandler;    // OnEndEventC
+extern const BSFixedString OnBeginEventC;    // OnBeginEventC
+extern const BSFixedString OnEndEventC;    // OnEndEventC
 
 // the stage that names no stage
 extern const uint16_t TESQuestStage_usInvalidStageIndexC;
@@ -359,7 +359,7 @@ struct TopicInfoNameLambda
 };
 
 // vftable of the _Func_impl holding the name lambda
-extern const void* const std_Func_impl_vftable_81[];
+extern const void* const std_Func_impl_vftable_lambda_837b3483[];
 
 // the _Func_base whose vftable is set by hand
 template <class R, class A>
@@ -381,7 +381,7 @@ namespace std
 
         template <class _Other>
         _Func_impl(_Other&& _Val, const _Myalty& _Ax = _Myalty())
-            : ScrapFuncImplBase<void, BSFixedString&>(std_Func_impl_vftable_81), _Callee(std::forward<_Other>(_Val)), _Myal(_Ax)
+            : ScrapFuncImplBase<void, BSFixedString&>(std_Func_impl_vftable_lambda_837b3483), _Callee(std::forward<_Other>(_Val)), _Myal(_Ax)
         {
         }
 
@@ -447,12 +447,12 @@ BSEventNotifyControl GameScript::FragmentEventHandler::ProcessEvent(const TESTop
     BSFixedString sEventName;
     if (aEvt.eType == TESTopicInfoEvent::kBegin)
     {
-        sEventName = OnBeginEventC_BGSGameScriptFragmentEventHandler;
+        sEventName = OnBeginEventC;
         rFragmentSystem.GetTopicInfoBeginFragment(aEvt.uiTopicInfoFormID, sObjectName, sFunctionName);
     }
     else
     {
-        sEventName = OnEndEventC_BGSGameScriptFragmentEventHandler;
+        sEventName = OnEndEventC;
         rFragmentSystem.GetTopicInfoEndFragment(aEvt.uiTopicInfoFormID, sObjectName, sFunctionName);
     }
     rGameVM.DispatchFragment(aEvt.uiTopicInfoFormID, sObjectName, sFunctionName, SingleObjectRefrHandleArgument(aEvt.hSpeakerRef, *spVM.pObject), sEventName,

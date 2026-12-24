@@ -9,11 +9,11 @@
 namespace ns_GameScript_st_Math_acos {
 extern float real_3f800000;
 extern unsigned char BSScript_Internal_CachedErrorMessageImpl_char_vftable[16];
-extern unsigned char string_1173[32];
+extern unsigned char str_Argument_for_acos_out_of_range_Must_be_b[32];
 extern float RAD_TO_DEG_BGSMathBindings;
 
 void BSScript_ICachedErrorMessage_ctor(void*) throw();
-void BSFixedString_ctor_void(void*);
+void BSFixedString_ctor(void*);
 void BSFixedString_dtor(void*);
 void BSScript_ICachedErrorMessage_dtor(void*);
 
@@ -34,8 +34,8 @@ float GameScript_st_Math_acos(void* apVM, unsigned int auiStackID, void* __forma
         FixedString str;
         BSScript_ICachedErrorMessage_ctor(&err);
         err.mVtable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-        err.mMsg = string_1173;
-        BSFixedString_ctor_void(&str);
+        err.mMsg = str_Argument_for_acos_out_of_range_Must_be_b;
+        BSFixedString_ctor(&str);
         void** vtbl = *(void***)apVM;
         ((void(__fastcall*)(void*, CachedError*, unsigned int, int))vtbl[60])(apVM, &err, auiStackID, 2);
         BSFixedString_dtor(&str);
@@ -52,7 +52,7 @@ typedef uint64_t vfunc_t(...);
 
 extern uint8_t BSScript_Internal_CachedErrorMessageImpl_char_vftable;
 extern float RAD_TO_DEG_BGSMathBindings;
-uint8_t BSFixedString_ctor_void(uint8_t *);
+uint8_t BSFixedString_ctor(uint8_t *);
 void BSFixedString_dtor(uint8_t *);
 uint8_t BSScript_ICachedErrorMessage_ctor(uint8_t *);
 void BSScript_ICachedErrorMessage_dtor(uint8_t *);
@@ -67,7 +67,7 @@ float GameScript_st_Math_asin(int64_t *a1,uint32_t a2,uint64_t a3,float a4)
         BSScript_ICachedErrorMessage_ctor((uint8_t *)&m_s28.f0);
         m_s28.f0 = (uint8_t **)(&BSScript_Internal_CachedErrorMessageImpl_char_vftable);
         m_s28.f1 = "Argument for asin out of range. Must be between -1 and 1";
-        BSFixedString_ctor_void(s18);
+        BSFixedString_ctor(s18);
         (*(vfunc_t *)(*(vfunc_t **)(*a1 + 0x1e0)))(a1,&m_s28.f0,a2,2);
         BSFixedString_dtor(s18);
         BSScript_ICachedErrorMessage_dtor((uint8_t *)&m_s28.f0);
@@ -101,7 +101,7 @@ extern float real_43838000;
 
 void BSScript_ICachedErrorMessage_ctor(void* object);
 void BSScript_ICachedErrorMessage_dtor(void* object);
-void BSFixedString_ctor_void(void* object);
+void BSFixedString_ctor(void* object);
 void BSFixedString_dtor(void* object);
 
 struct CachedErrorMessageImpl {
@@ -118,7 +118,7 @@ float GameScript_st_Math_cos(void* vm, uint32_t stackId, void* base, float afVal
         BSScript_ICachedErrorMessage_ctor(&message);
         message.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         message.lambda = "Argument for cos out of range";
-        BSFixedString_ctor_void(&message.cachedMessage);
+        BSFixedString_ctor(&message.cachedMessage);
 
         void** vmVtable = *(void***)vm;
         typedef void (*ReportFn)(void*, void*, uint32_t, uint32_t);
@@ -179,7 +179,7 @@ extern float real_43838000;
 
 void BSScript_ICachedErrorMessage_ctor(void* object);
 void BSScript_ICachedErrorMessage_dtor(void* object);
-void BSFixedString_ctor_void(void* object);
+void BSFixedString_ctor(void* object);
 void BSFixedString_dtor(void* object);
 
 struct CachedErrorMessageImpl {
@@ -196,7 +196,7 @@ float GameScript_st_Math_sin(void* vm, uint32_t stackId, void* base, float afVal
         BSScript_ICachedErrorMessage_ctor(&message);
         message.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         message.lambda = "Argument for cos out of range";
-        BSFixedString_ctor_void(&message.cachedMessage);
+        BSFixedString_ctor(&message.cachedMessage);
 
         void** vmVtable = *(void***)vm;
         typedef void (*ReportFn)(void*, void*, uint32_t, uint32_t);
@@ -219,7 +219,7 @@ extern float real_43838000;
 
 void BSScript_ICachedErrorMessage_ctor(void* object);
 void BSScript_ICachedErrorMessage_dtor(void* object);
-void BSFixedString_ctor_void(void* object);
+void BSFixedString_ctor(void* object);
 void BSFixedString_dtor(void* object);
 
 struct CachedErrorMessageImpl {
@@ -236,7 +236,7 @@ float GameScript_st_Math_tan(void* vm, uint32_t stackId, void* base, float afVal
         BSScript_ICachedErrorMessage_ctor(&message);
         message.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         message.lambda = "Argument for cos out of range";
-        BSFixedString_ctor_void(&message.cachedMessage);
+        BSFixedString_ctor(&message.cachedMessage);
 
         void** vmVtable = *(void***)vm;
         typedef void (*ReportFn)(void*, void*, uint32_t, uint32_t);

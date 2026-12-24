@@ -24,7 +24,7 @@ class NiBinaryStream;
 
 // The parsers' thread-local delimiter bit table (the PDB's uiMatchTableG, src: PDB 1.10.155): one bit per character
 // value, at offset 0x1570 of the thread's TLS block. The shared map does not name it, so it is bound by its address.
-extern __declspec(thread) unsigned int uiMatchTableG_2[2048];
+extern __declspec(thread) unsigned int uiMatchTableG[2048];
 
 // src: PDB 1.10.155 (class, the virtual slots Begin, End and GetStream)
 class BSStreamParserData
@@ -239,15 +239,15 @@ private:
 
     unsigned int GetDelimiterBit(unsigned int auiCharValue)
     {
-        return uiMatchTableG_2[(auiCharValue >> 5) & uiMatchIndexMaskC] & (1 << (auiCharValue & 31));
+        return uiMatchTableG[(auiCharValue >> 5) & uiMatchIndexMaskC] & (1 << (auiCharValue & 31));
     }
     void ClearDelimiterBit(unsigned int auiCharValue)
     {
-        uiMatchTableG_2[(auiCharValue >> 5) & uiMatchIndexMaskC] &= ~(1 << (auiCharValue & 31));
+        uiMatchTableG[(auiCharValue >> 5) & uiMatchIndexMaskC] &= ~(1 << (auiCharValue & 31));
     }
     void SetDelimiterBit(unsigned int auiCharValue)
     {
-        uiMatchTableG_2[(auiCharValue >> 5) & uiMatchIndexMaskC] |= 1 << (auiCharValue & 31);
+        uiMatchTableG[(auiCharValue >> 5) & uiMatchIndexMaskC] |= 1 << (auiCharValue & 31);
     }
 
 public:

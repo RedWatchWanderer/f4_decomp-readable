@@ -202,10 +202,10 @@ struct ScopedMemoryContext
 {
     explicit ScopedMemoryContext(uint32_t auiContext)
     {
-        uiPrevious = etMemContextS_2;
-        etMemContextS_2 = auiContext;
+        uiPrevious = etMemContextS;
+        etMemContextS = auiContext;
     }
-    ~ScopedMemoryContext() { etMemContextS_2 = uiPrevious; }
+    ~ScopedMemoryContext() { etMemContextS = uiPrevious; }
 
     uint32_t uiPrevious;
 };
@@ -541,7 +541,7 @@ void UnitTestBGSPackageDataRef()
 }   // namespace ns_UnitTestBGSPackageDataRef
 
 // @f4 0x1406b1ce0
-namespace ns_BGSPackageDataPointerTemplate_ctor_BGSPackageDataRef {
+namespace ns_BGSPackageDataPointerTemplate_ctor_IAITarget {
 class BSFixedString {
 public:
     BSFixedString();
@@ -629,4 +629,4 @@ BGSPackageDataPointerTemplate<IAITarget, PackageTarget, kPackageDataRef2TypeName
 {
     Pointer = new PackageTarget();
 }
-}   // namespace ns_BGSPackageDataPointerTemplate_ctor_BGSPackageDataRef
+}   // namespace ns_BGSPackageDataPointerTemplate_ctor_IAITarget

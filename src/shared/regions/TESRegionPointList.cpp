@@ -15,7 +15,7 @@
 // @f4 0x140296fa0
 namespace ns_TESRegionPointList_ScaleResult_Matches {
 extern float real_3a83126f;
-extern bool TESRegionPoint_operator_eq_TESRegionPoint(void* a, void* b);
+extern bool TESRegionPoint_operator_eq(void* a, void* b);
 
 struct FloatRangeNode {
     int unk00;
@@ -37,7 +37,7 @@ bool TESRegionPointList_ScaleResult_Matches(FloatRangeNode* self, void* other, f
         inRange = !(diff >= real_3a83126f);
     }
     if (inRange) {
-        if (TESRegionPoint_operator_eq_TESRegionPoint(other, self)) {
+        if (TESRegionPoint_operator_eq(other, self)) {
             return true;
         }
     }
@@ -149,11 +149,11 @@ namespace ns_TESRegionPointList_RemoveRPL {
 // src: PC_PDB_2019 0x140297670
 struct NiPoint2{float x,y;};class TESRegionPoint{public:NiPoint2 Point;};
 extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern Heap MemoryManager_Instance_cbuffer;
-void BSSimpleList_TESRegionPoint_RemoveAll(BSSimpleList<TESRegionPoint*>*,bool,bool);void operator_delete_void(void*);
+void BSSimpleList_TESRegionPoint_RemoveAll(BSSimpleList<TESRegionPoint*>*,bool,bool);void operator_delete_BGSAIWorldLocation(void*);
 class TESRegionPointList:public BSSimpleList<TESRegionPoint*>{public:void*pLastScaleResult;bool bOwnsPointMemory;NiPoint2 Minimums,Maximums;unsigned iDistanceInsideAtMax,iCount;TESRegionPoint*Find(TESRegionPoint*,float);bool RemoveRPL(TESRegionPoint*,float);};
 bool TESRegionPointList::RemoveRPL(TESRegionPoint*apPoint,float afMaxDelta){if(!apPoint)return false;BSSimpleList<TESRegionPoint*>*found=this;while(found){if(found->m_item==apPoint)break;found=found->m_pkNext;}if(!found)apPoint=Find(apPoint,afMaxDelta);if(!apPoint)return false;
 BSSimpleList<TESRegionPoint*>*next=m_pkNext;if(next||m_item){BSSimpleList<TESRegionPoint*>*current=this;BSSimpleList<TESRegionPoint*>*previous=current;while(current){if(current->m_item==apPoint)break;previous=current;current=current->m_pkNext;}if(current){if(current==this){if(next){m_pkNext=next->m_pkNext;m_item=next->m_item;next->m_pkNext=0;BSSimpleList_TESRegionPoint_RemoveAll(next,false,false);if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(next,false);}else m_item=0;}else{previous->m_pkNext=current->m_pkNext;current->m_pkNext=0;BSSimpleList_TESRegionPoint_RemoveAll(current,false,false);if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(current,false);}}}
---iCount;if(bOwnsPointMemory)operator_delete_void(apPoint);Minimums.x=Minimums.y=FLT_MAX;Maximums.x=Maximums.y=-FLT_MAX;return true;}
+--iCount;if(bOwnsPointMemory)operator_delete_BGSAIWorldLocation(apPoint);Minimums.x=Minimums.y=FLT_MAX;Maximums.x=Maximums.y=-FLT_MAX;return true;}
 }   // namespace ns_TESRegionPointList_RemoveRPL
 
 // @f4 0x1402977f0
@@ -703,39 +703,39 @@ bool TESRegionPointList::SegmentIntersects(const TESRegionPoint* start, const TE
 }   // namespace ns_TESRegionPointList_SegmentIntersects
 
 // @f4 0x1402989e0
-namespace ns_lambda_0e671296_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS;
+namespace ns_TESRegionPointList_lambda_0e671296_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_0e671296_operator_call(const uint32_t& key, void* const& item)
+bool TESRegionPointList_lambda_0e671296_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(static_cast<char*>(BSTSingletonSDMBase_pinstanceS) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_0e671296_operator_call
+}   // namespace ns_TESRegionPointList_lambda_0e671296_operator_call
 
 // @f4 0x140298a60
-namespace ns_lambda_e10049c8_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESRegionPointList_lambda_e10049c8_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_e10049c8_operator_call(const uint32_t& key, void* const& item)
+bool TESRegionPointList_lambda_e10049c8_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_e10049c8_operator_call
+}   // namespace ns_TESRegionPointList_lambda_e10049c8_operator_call
 
 // @f4 0x140298af0
-namespace ns_lambda_e9d86f48_operator_call {
+namespace ns_TESRegionPointList_lambda_e9d86f48_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -743,26 +743,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_e9d86f48_operator_call(void* context, ManagedObject* const& object)
+bool TESRegionPointList_lambda_e9d86f48_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_e9d86f48_operator_call
+}   // namespace ns_TESRegionPointList_lambda_e9d86f48_operator_call
 
 // @f4 0x140298b40
-namespace ns_lambda_e9d86f48_helper_func_cdecl {
+namespace ns_TESRegionPointList_lambda_e9d86f48_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -770,56 +770,56 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_e9d86f48_helper_func_cdecl(ManagedObject* const& object)
+bool TESRegionPointList_lambda_e9d86f48_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_e9d86f48_helper_func_cdecl
+}   // namespace ns_TESRegionPointList_lambda_e9d86f48_helper_func_cdecl
 
 // @f4 0x140298bc0
-namespace ns_lambda_9278667e_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESRegionPointList_lambda_9278667e_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_9278667e_operator_call(void*, void* entry)
+bool TESRegionPointList_lambda_9278667e_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_9278667e_operator_call
+}   // namespace ns_TESRegionPointList_lambda_9278667e_operator_call
 
 // @f4 0x140298be0
-namespace ns_lambda_9278667e_helper_func_cdecl {
+namespace ns_TESRegionPointList_lambda_9278667e_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_9278667e_helper_func_cdecl(void** handle)
+bool TESRegionPointList_lambda_9278667e_helper_func_cdecl(void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_9278667e_helper_func_cdecl
+}   // namespace ns_TESRegionPointList_lambda_9278667e_helper_func_cdecl
 
 // @f4 0x140298c40
 namespace ns_TESRegionPointList_ScaleResult_ctor {
-void TESRegionPoint_ctor_void(void* apThis);
+void TESRegionPoint_ctor(void* apThis);
 
 void* TESRegionPointList_ScaleResult_ctor(void* apThis)
 {
-	TESRegionPoint_ctor_void(apThis);
+	TESRegionPoint_ctor(apThis);
 	return apThis;
 }
 }   // namespace ns_TESRegionPointList_ScaleResult_ctor
@@ -932,17 +932,17 @@ void BSSimpleList_TESRegionPoint_AddHead(ValueChainNode* head, void** source, Va
 }   // namespace ns_BSSimpleList_TESRegionPoint_AddHead
 
 // @f4 0x140298e00
-namespace ns_TESRegionPointList_Find_TESRegionPointList_2 {
-// TESRegionPointList_Find_TESRegionPointList_2: 20 bytes.
+namespace ns_TESRegionPointList_Find_2 {
+// TESRegionPointList_Find_2: 20 bytes.
 // Nullary predicate: reports whether the callee returns a non-null result.
 
-void* TESRegionPointList_Find_TESRegionPointList();
+void* TESRegionPointList_Find();
 
-bool TESRegionPointList_Find_TESRegionPointList_2()
+bool TESRegionPointList_Find_2()
 {
-    return TESRegionPointList_Find_TESRegionPointList() != 0;
+    return TESRegionPointList_Find() != 0;
 }
-}   // namespace ns_TESRegionPointList_Find_TESRegionPointList_2
+}   // namespace ns_TESRegionPointList_Find_2
 
 // @f4 0x140298e90
 namespace ns_BSSimpleList_TESRegionPoint_Remove {
@@ -1115,10 +1115,10 @@ void BSSimpleList_TESRegionPoint_RemoveHead(ItemList* list, NodeCallback callbac
 // @f4 0x1429bf790
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESRegionPointList {
 extern unsigned char EmptyIdentifierSC_TESRegionPointList[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_TESRegionPointList()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_TESRegionPointList, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESRegionPointList, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESRegionPointList

@@ -120,8 +120,8 @@ struct PathSphere
     {
     }
 };
-extern bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_LineSegment_CombatMathUtilities_Sphere(const PathSegment &, const PathSphere &);
-extern bool CombatMathUtilities_CalculateIntersection_CombatMathUtilities_2(const PathSegment &, const PathSphere &, float &, float &);
+extern bool CombatMathUtilities_CheckIntersection_LineSegment_Sphere(const PathSegment &, const PathSphere &);
+extern bool CombatMathUtilities_CalculateIntersection_Line_Sphere(const PathSegment &, const PathSphere &, float &, float &);
 extern const float real_7f7fffff; // Maximum path cost for an impassable segment.
 extern float fCombatPathingPreferredAreaExitCost_uValue_str, fCombatPathingPreferredAreaCostMult_uValue_str;
 
@@ -137,10 +137,10 @@ float CombatPathingSearchPolicyStandard_CalculateCost(const CombatCostPolicy &po
         {
             const AvoidanceArea &area = (*areas)[i];
             PathSphere sphere(area.center, area.radius);
-            if (area.radius <= 0.0f || !CombatMathUtilities_CheckIntersection_CombatMathUtilities_LineSegment_CombatMathUtilities_Sphere(segment, sphere))
+            if (area.radius <= 0.0f || !CombatMathUtilities_CheckIntersection_LineSegment_Sphere(segment, sphere))
                 continue;
             PathInterval interval;
-            CombatMathUtilities_CalculateIntersection_CombatMathUtilities_2(segment, sphere, interval.start, interval.end);
+            CombatMathUtilities_CalculateIntersection_Line_Sphere(segment, sphere, interval.start, interval.end);
             const PathPoint direction(segment.delta);
             float weight = area.weight;
             bool blocked = false;

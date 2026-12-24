@@ -148,7 +148,7 @@ public:
 };
 
 // src: PDB 1.10.155 (BSTBTreePolicy<...>::IterateNode<BSTScrapSet<TESObjectREFR*>::SetForEachConstShimFunctor<<lambda_9c9d2e4e0aa3ff3385a9a846778dc85b> > >; the instance has no shared-map name)
-BSContainer::ForEachResult BSTBTreePolicy_IterateNode_Workshop_4(
+BSContainer::ForEachResult BSTBTreePolicy_IterateNode_lambda_9c9d2e4e(
     const BSTBTreePolicy<TESObjectREFR*, TESObjectREFR*, BSTScrapSet<TESObjectREFR*>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node* apNode,
     const BSTScrapSet<TESObjectREFR*>::SetForEachConstShimFunctor<lambda_9c9d2e4e0aa3ff3385a9a846778dc85b>& arFunctor);
 
@@ -165,14 +165,14 @@ BSContainer::ForEachResult BSTScrapSet<T>::ForEach(const TVisitor& arFunctor) co
     const BSTBTreePolicy<T, T, Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node* const* ppChild = pNode->pNodes;
     do
     {
-        if (*ppChild && BSTBTreePolicy_IterateNode_Workshop_4(*ppChild, kShim) != BSContainer::Continue)
+        if (*ppChild && BSTBTreePolicy_IterateNode_lambda_9c9d2e4e(*ppChild, kShim) != BSContainer::Continue)
             return BSContainer::Stop;
         kShim(pEntry->Elem, pEntry->Elem);
         ++pEntry;
         ++ppChild;
     } while (--uiUsedEntries);
     if (*ppChild)
-        BSTBTreePolicy_IterateNode_Workshop_4(*ppChild, kShim);
+        BSTBTreePolicy_IterateNode_lambda_9c9d2e4e(*ppChild, kShim);
     return BSContainer::Continue;
 }
 

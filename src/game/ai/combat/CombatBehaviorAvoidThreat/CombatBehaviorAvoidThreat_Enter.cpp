@@ -153,7 +153,7 @@ inline CombatController *CurrentController() {
 extern bool Actor_HasActivePath(const Actor *);
 // The current goal getter forwards the output directly to the mover's point overload.
 extern bool Actor_GetCurrentPathfindingGoal_NiPoint3(Actor *, NiPoint3 &);
-extern float CombatUtilities_CalculateDistanceSquared_TESObjectREFR_NiPoint3(const TESObjectREFR *, const NiPoint3 &);
+extern float CombatUtilities_CalculateDistanceSquared_NiPoint3(const TESObjectREFR *, const NiPoint3 &);
 extern void CombatUtilities_CalculateAnticipatedLocation(TESObjectREFR *, float, NiPoint3 &);
 class CombatThreatMap;
 class CombatObject : public NiRefObject {};
@@ -169,8 +169,8 @@ public:
   RefHandle hOwner, hTarget;
   NiPoint3 CachedLinearVelocity;
 };
-extern CombatThreatMap *BSTSingletonSDMBase_pinstanceS_46;
-extern float CombatThreatMap_CalculateThreatScore_Actor_NiPoint3_float_float_CombatThreat(const CombatThreatMap *, Actor *, const NiPoint3 &, float, float,
+extern CombatThreatMap *BSTSingletonSDMBase_pinstanceS_CombatThreatMap;
+extern float CombatThreatMap_CalculateThreatScore_NiPoint3_CombatThreat(const CombatThreatMap *, Actor *, const NiPoint3 &, float, float,
                            const CombatThreat *);
 extern void Actor_StopMoving(Actor *, float);
 extern void Actor_ForceRepath(Actor *);
@@ -186,7 +186,7 @@ public:
     MemoryManager::Instance().Deallocate(p, false);
   }
 };
-extern BSPathingSolution *CombatPathUtilities_BuildStraightPath_Actor_NiPoint3(Actor *, const NiPoint3 &);
+extern BSPathingSolution *CombatPathUtilities_BuildStraightPath_Actor(Actor *, const NiPoint3 &);
 extern void BSPathingSolution_dtor(BSPathingSolution *);
 
 // Packed loads and stores require aligned point temporaries.
@@ -237,7 +237,7 @@ public:
   CombatFlagsT(T f) : flags(f) {}
 };
 
-extern float CombatPath_CalculateSpeed_Actor_CombatPath_SPEED(Actor *, CombatPath::SPEED);
+extern float CombatPath_CalculateSpeed_Actor(Actor *, CombatPath::SPEED);
 class CombatAimController;
 extern void CombatPath_SetSearchDistance(CombatPath *, float);
 // The path setter receives the address of the single pointer retained below.
@@ -274,7 +274,7 @@ struct CombatPathRequest {
 };
 struct CombatPathDestinationNone {};
 // The request contains the intrusive owner, avoidance goal and standard search in that order.
-extern CombatPath *CombatPathUtilities_CreateCombatPath_CombatBehaviorAvoidThreat(Actor *, const CombatPathRequest &,
+extern CombatPath *CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyAvoidThreat(Actor *, const CombatPathRequest &,
                                  const CombatPathDestinationNone &, CombatFlagsT<__int64>);
 
 class CombatViewController : public CombatObject {
@@ -314,11 +314,11 @@ public:
 };
 
 static inline bool NearDestination(Actor *actor, const NiPoint3 &dest, float distance) {
-  return CombatUtilities_CalculateDistanceSquared_TESObjectREFR_NiPoint3(actor, dest) < distance * distance;
+  return CombatUtilities_CalculateDistanceSquared_NiPoint3(actor, dest) < distance * distance;
 }
 static inline bool SaferDestination(Actor *actor, const NiPoint3 &dest, CombatThreat *threat,
                                     const float &score, float ratio) {
-  return CombatThreatMap_CalculateThreatScore_Actor_NiPoint3_float_float_CombatThreat(BSTSingletonSDMBase_pinstanceS_46, actor, dest, 0.0f, fCombatAvoidThreatCalculateThreatScoreTime_uValue_str, threat) < ratio * score;
+  return CombatThreatMap_CalculateThreatScore_NiPoint3_CombatThreat(BSTSingletonSDMBase_pinstanceS_CombatThreatMap, actor, dest, 0.0f, fCombatAvoidThreatCalculateThreatScoreTime_uValue_str, threat) < ratio * score;
 }
 // src: PC_PDB_2019 0x1410e2900
 void CombatBehaviorAvoidThreat::Enter() {
@@ -343,10 +343,10 @@ void CombatBehaviorAvoidThreat::Enter() {
       } else {
         NiPoint3 anticipatedLocation;
         CombatUtilities_CalculateAnticipatedLocation(spattacker.actor, fCombatAvoidThreatPathingAnticipateTime_uValue_str, anticipatedLocation);
-        if (!(CombatThreatMap_CalculateThreatScore_Actor_NiPoint3_float_float_CombatThreat(BSTSingletonSDMBase_pinstanceS_46, spattacker.actor, anticipatedLocation, 0.0f,
+        if (!(CombatThreatMap_CalculateThreatScore_NiPoint3_CombatThreat(BSTSingletonSDMBase_pinstanceS_CombatThreatMap, spattacker.actor, anticipatedLocation, 0.0f,
                             fCombatAvoidThreatPathingAnticipateTime_uValue_str, 0) > 0.0f)) {
           bFailed = true;
-        } else if (!(CombatThreatMap_CalculateThreatScore_Actor_NiPoint3_float_float_CombatThreat(BSTSingletonSDMBase_pinstanceS_46, spattacker.actor, spattacker.actor->data.Location,
+        } else if (!(CombatThreatMap_CalculateThreatScore_NiPoint3_CombatThreat(BSTSingletonSDMBase_pinstanceS_CombatThreatMap, spattacker.actor, spattacker.actor->data.Location,
                                    0.0f, fCombatAvoidThreatPathingAnticipateTime_uValue_str, 0) > 0.0f)) {
           bStop = true;
         }
@@ -374,7 +374,7 @@ void CombatBehaviorAvoidThreat::Enter() {
         CombatPathingGoalPolicyAvoidThreat goal;
         goal.fCurrentThreatScore = fThreatScore;
         goal.fActorHealth = TESObjectREFR_GetHealth(spattacker.actor);
-        newPath = CombatPathUtilities_CreateCombatPath_CombatBehaviorAvoidThreat(spattacker.actor,
+        newPath = CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyAvoidThreat(spattacker.actor,
                                 CombatPathRequest(goal, CombatPathingSearchPolicyStandard()),
                                 destination, parameters);
       }
@@ -398,12 +398,12 @@ void CombatBehaviorAvoidThreat::Enter() {
       const float extra = fCombatAvoidThreatStraightPathBufferDistance_uValue_str;
       float total = Actor_GetRadius(spattacker.actor) + clearance + extra;
       NiPoint3 endLocation = ToPoint(Add(spattacker.actor->data.Location, SimdPoint(diff * total)));
-      float speed = CombatPath_CalculateSpeed_Actor_CombatPath_SPEED(spattacker.actor, CombatPath::kAvoidThreat);
+      float speed = CombatPath_CalculateSpeed_Actor(spattacker.actor, CombatPath::kAvoidThreat);
       if (CombatUtilities_CheckStraightPath(spattacker.actor, spattacker.actor->data.Location, endLocation, speed,
                         clearance) &&
           SaferDestination(spattacker.actor, endLocation, context->pThreat, fThreatScore,
                            fCombatAvoidThreatThreatScorePercentage_uValue_str)) {
-        BSPathingSolution *spSolution = CombatPathUtilities_BuildStraightPath_Actor_NiPoint3(spattacker.actor, endLocation);
+        BSPathingSolution *spSolution = CombatPathUtilities_BuildStraightPath_Actor(spattacker.actor, endLocation);
         if (spSolution)
           _InterlockedIncrement(&spSolution->references);
         CombatPath_SetPath(spPath.ptr, spSolution);

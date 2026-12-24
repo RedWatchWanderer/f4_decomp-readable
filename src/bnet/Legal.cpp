@@ -68,7 +68,7 @@ bnet::AsyncOperationProxy bnet_Legal_AcceptLegalDocument(const void* requestData
 }   // namespace ns_bnet_Legal_AcceptLegalDocument
 
 // @f4 0x142600ef0
-namespace ns_bnet_Legal_ListLegalDocuments_3 {
+namespace ns_bnet_Legal_ListLegalDocuments_Language {
 // The process-wide request allocator and the manager both requests are queued on.
 extern void* (*bnet_impl_Memory_s_allocator)(size_t);
 extern struct RequestManager* bnet_g_bnet;
@@ -99,10 +99,10 @@ struct RequestContextRef
 };
 
 // The request object this entry point allocates before it is queued.
-class Request_bnet_ListLegalDocumentsFlow_ctor_3
+class Request_bnet_ListLegalDocumentsFlow_ctor_Language
 {
 public:
-    Request_bnet_ListLegalDocumentsFlow_ctor_3(const RequestOptions& options, unsigned int id, unsigned int flags, bool flag,
+    Request_bnet_ListLegalDocumentsFlow_ctor_Language(const RequestOptions& options, unsigned int id, unsigned int flags, bool flag,
                           const RequestContextRef& context, void* callback);
     std::aligned_storage<0x120, 8>::type requestState;
     Source source;
@@ -111,18 +111,18 @@ public:
 
 struct PendingRequest
 {
-    explicit PendingRequest(Request_bnet_ListLegalDocumentsFlow_ctor_3* request);
+    explicit PendingRequest(Request_bnet_ListLegalDocumentsFlow_ctor_Language* request);
     PendingRequest(PendingRequest&& other);
     ~PendingRequest() {}
 
-    Request_bnet_ListLegalDocumentsFlow_ctor_3* request;
-    void (*destroy)(Request_bnet_ListLegalDocumentsFlow_ctor_3* request);
+    Request_bnet_ListLegalDocumentsFlow_ctor_Language* request;
+    void (*destroy)(Request_bnet_ListLegalDocumentsFlow_ctor_Language* request);
 
 private:
     PendingRequest(const PendingRequest& other);
 };
 
-PendingRequest bnet_impl_UniquePtrFactory_Create_bnet_Job(Request_bnet_ListLegalDocumentsFlow_ctor_3* request);
+PendingRequest bnet_impl_UniquePtrFactory_Create_bnet_Job(Request_bnet_ListLegalDocumentsFlow_ctor_Language* request);
 
 class RequestQueue
 {
@@ -139,11 +139,11 @@ struct RequestManager
 };
 
 // src: PC_PDB_2019 0x142600ef0
-Handle bnet_Legal_ListLegalDocuments_3(unsigned int uiId, unsigned int uiFlags, bool bFlag, void* pCallback)
+Handle bnet_Legal_ListLegalDocuments_Language(unsigned int uiId, unsigned int uiFlags, bool bFlag, void* pCallback)
 {
     RequestContextRef context = { &bnet_g_bnet->context };
-    Request_bnet_ListLegalDocumentsFlow_ctor_3* request = new (bnet_impl_Memory_s_allocator(sizeof(Request_bnet_ListLegalDocumentsFlow_ctor_3)))
-        Request_bnet_ListLegalDocumentsFlow_ctor_3(RequestOptions(), uiId, uiFlags, bFlag, context, pCallback);
+    Request_bnet_ListLegalDocumentsFlow_ctor_Language* request = new (bnet_impl_Memory_s_allocator(sizeof(Request_bnet_ListLegalDocumentsFlow_ctor_Language)))
+        Request_bnet_ListLegalDocumentsFlow_ctor_Language(RequestOptions(), uiId, uiFlags, bFlag, context, pCallback);
     // Q14: Capture the manager before constructing the queue argument.
     RequestManager* manager = bnet_g_bnet;
     RequestQueue& queue = manager->queue;
@@ -154,7 +154,7 @@ Handle bnet_Legal_ListLegalDocuments_3(unsigned int uiId, unsigned int uiFlags, 
     submit(bnet_impl_UniquePtrFactory_Create_bnet_Job(request));
     return Handle(request != nullptr ? &request->source : nullptr);
 }
-}   // namespace ns_bnet_Legal_ListLegalDocuments_3
+}   // namespace ns_bnet_Legal_ListLegalDocuments_Language
 
 // @f4 0x142600fe0
 namespace ns_bnet_Legal_ListUnacceptedLegalDocuments {
@@ -186,10 +186,10 @@ struct RequestContextRef
     RequestContext* context;
 };
 
-class Request_bnet_ListLegalDocumentsFlow_ctor_4
+class Request_bnet_ListLegalDocumentsFlow_ctor_User
 {
 public:
-    Request_bnet_ListLegalDocumentsFlow_ctor_4(const char* name, const RequestOptions& options, unsigned int id, bool flag,
+    Request_bnet_ListLegalDocumentsFlow_ctor_User(const char* name, const RequestOptions& options, unsigned int id, bool flag,
                  const RequestContextRef& context, void* callback);
 
     std::aligned_storage<0x120, 8>::type requestState;
@@ -199,17 +199,17 @@ public:
 
 struct PendingRequest
 {
-    explicit PendingRequest(Request_bnet_ListLegalDocumentsFlow_ctor_4* request);
+    explicit PendingRequest(Request_bnet_ListLegalDocumentsFlow_ctor_User* request);
     PendingRequest(PendingRequest&& other);
     ~PendingRequest() {}
-    Request_bnet_ListLegalDocumentsFlow_ctor_4* request;
-    void (*destroy)(Request_bnet_ListLegalDocumentsFlow_ctor_4* request);
+    Request_bnet_ListLegalDocumentsFlow_ctor_User* request;
+    void (*destroy)(Request_bnet_ListLegalDocumentsFlow_ctor_User* request);
 
 private:
     PendingRequest(const PendingRequest& other);
 };
 
-PendingRequest bnet_impl_UniquePtrFactory_Create_bnet_Job(Request_bnet_ListLegalDocumentsFlow_ctor_4* request);
+PendingRequest bnet_impl_UniquePtrFactory_Create_bnet_Job(Request_bnet_ListLegalDocumentsFlow_ctor_User* request);
 
 class RequestQueue
 {
@@ -231,7 +231,7 @@ extern RequestManager* bnet_g_bnet;
 Handle bnet_Legal_ListUnacceptedLegalDocuments(const char* name, unsigned int id, bool flag, void* callback)
 {
     RequestContextRef context = { &bnet_g_bnet->context };
-    Request_bnet_ListLegalDocumentsFlow_ctor_4* request = new (bnet_impl_Memory_s_allocator(sizeof(Request_bnet_ListLegalDocumentsFlow_ctor_4))) Request_bnet_ListLegalDocumentsFlow_ctor_4(name, RequestOptions(), id, flag, context, callback);
+    Request_bnet_ListLegalDocumentsFlow_ctor_User* request = new (bnet_impl_Memory_s_allocator(sizeof(Request_bnet_ListLegalDocumentsFlow_ctor_User))) Request_bnet_ListLegalDocumentsFlow_ctor_User(name, RequestOptions(), id, flag, context, callback);
     // Q14: Capture the manager before constructing the queue argument.
     RequestManager* manager = bnet_g_bnet;
     RequestQueue& queue = manager->queue;
@@ -244,7 +244,7 @@ Handle bnet_Legal_ListUnacceptedLegalDocuments(const char* name, unsigned int id
 }   // namespace ns_bnet_Legal_ListUnacceptedLegalDocuments
 
 // @f4 0x1426010d0
-namespace ns_bnet_Legal_ListUnacceptedLegalDocuments_2 {
+namespace ns_bnet_Legal_ListUnacceptedLegalDocuments_DocumentFormat {
 void operator delete(void*, void*) throw();
 
 // src: Handle constructor signature
@@ -290,9 +290,9 @@ struct RequestContext
 
 struct RequestData;
 
-struct RequestFlow_bnet_ListLegalDocumentsFlow_ctor_5
+struct RequestFlow_bnet_ListLegalDocumentsFlow_ctor_User_Legal_DocumentFormat
 {
-    RequestFlow_bnet_ListLegalDocumentsFlow_ctor_5(const RequestData* request, const RequestOptions& options, unsigned int count,
+    RequestFlow_bnet_ListLegalDocumentsFlow_ctor_User_Legal_DocumentFormat(const RequestData* request, const RequestOptions& options, unsigned int count,
                 const void* extra, unsigned int flags, bool enabled, const RequestContext& context, const void* callback);
 
     static void* operator new(size_t size, void* storage) throw();
@@ -336,7 +336,7 @@ struct RequestFlow_bnet_ListLegalDocumentsFlow_ctor_5
     Source source;
 };
 
-typedef RequestFlow_bnet_ListLegalDocumentsFlow_ctor_5 RequestFlow;
+typedef RequestFlow_bnet_ListLegalDocumentsFlow_ctor_User_Legal_DocumentFormat RequestFlow;
 
 class FlowQueue;
 
@@ -491,9 +491,9 @@ inline void* RequestFlow::operator new(size_t, void* storage) throw()
     return storage;
 }
 
-// bnet_Legal_ListUnacceptedLegalDocuments_2: the overload of 0x1426011d0 that also hands an extra argument to the request flow.
+// bnet_Legal_ListUnacceptedLegalDocuments_DocumentFormat: the overload of 0x1426011d0 that also hands an extra argument to the request flow.
 // src: reasoned implementation of request flow creation and registration
-Handle bnet_Legal_ListUnacceptedLegalDocuments_2(const RequestData* request, unsigned int count, const void* extra, unsigned int flags,
+Handle bnet_Legal_ListUnacceptedLegalDocuments_DocumentFormat(const RequestData* request, unsigned int count, const void* extra, unsigned int flags,
                      bool enabled, const void* callback)
 {
     RequestContext context = {&bnet_g_bnet->callbacks};
@@ -506,10 +506,10 @@ Handle bnet_Legal_ListUnacceptedLegalDocuments_2(const RequestData* request, uns
 
     return Handle(flow ? &flow->source : 0);
 }
-}   // namespace ns_bnet_Legal_ListUnacceptedLegalDocuments_2
+}   // namespace ns_bnet_Legal_ListUnacceptedLegalDocuments_DocumentFormat
 
 // @f4 0x1426011d0
-namespace ns_bnet_Legal_ListUnacceptedLegalDocuments_3 {
+namespace ns_bnet_Legal_ListUnacceptedLegalDocuments_Language {
 void operator delete(void*, void*) throw();
 
 // src: Handle constructor signature
@@ -555,9 +555,9 @@ struct RequestContext
 
 struct RequestData;
 
-struct RequestFlow_bnet_ListLegalDocumentsFlow_ctor_6
+struct RequestFlow_bnet_ListLegalDocumentsFlow_ctor_User_Language
 {
-    RequestFlow_bnet_ListLegalDocumentsFlow_ctor_6(const RequestData* request, const RequestOptions& options, unsigned int count,
+    RequestFlow_bnet_ListLegalDocumentsFlow_ctor_User_Language(const RequestData* request, const RequestOptions& options, unsigned int count,
                 unsigned int flags, bool enabled, const RequestContext& context, const void* callback);
 
     static void* operator new(size_t size, void* storage) throw();
@@ -601,7 +601,7 @@ struct RequestFlow_bnet_ListLegalDocumentsFlow_ctor_6
     Source source;
 };
 
-typedef RequestFlow_bnet_ListLegalDocumentsFlow_ctor_6 RequestFlow;
+typedef RequestFlow_bnet_ListLegalDocumentsFlow_ctor_User_Language RequestFlow;
 
 class FlowQueue;
 
@@ -757,7 +757,7 @@ inline void* RequestFlow::operator new(size_t, void* storage) throw()
 }
 
 // src: reasoned implementation of request flow creation and registration
-Handle bnet_Legal_ListUnacceptedLegalDocuments_3(const RequestData* request, unsigned int count, unsigned int flags,
+Handle bnet_Legal_ListUnacceptedLegalDocuments_Language(const RequestData* request, unsigned int count, unsigned int flags,
                      bool enabled, const void* callback)
 {
     RequestContext context = {&bnet_g_bnet->callbacks};
@@ -770,4 +770,4 @@ Handle bnet_Legal_ListUnacceptedLegalDocuments_3(const RequestData* request, uns
 
     return Handle(flow ? &flow->source : 0);
 }
-}   // namespace ns_bnet_Legal_ListUnacceptedLegalDocuments_3
+}   // namespace ns_bnet_Legal_ListUnacceptedLegalDocuments_Language

@@ -12,7 +12,7 @@ class MemoryManager;
 class TESBoundObject;
 class TESObjectREFR;
 extern bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(void * aHandle, void * spSmartPointerOut);
-extern bool Actor_IsFollowing_Actor(Actor *self, class Actor * apLeader);
+extern bool Actor_IsFollowing_2(Actor *self, class Actor * apLeader);
 extern void BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_RemoveAll(void *self, void * apDeallocateFn, void * apArg);
 extern void MemoryManager_UpdateInitState(char * apInstanceBuffer, unsigned int * apuiInitFence);
 extern void MemoryManager_Deallocate(MemoryManager *self, void * apMem, bool abAlignmentRequired);
@@ -89,7 +89,7 @@ int EscortActorPackageData::GetNumEscortedActorsOfType(Actor* apEscorter, TESBou
         node = node->m_pkNext;
         ActorHandle hactor(currentHandle);
         NiPointer<Actor> spActor(Resolve(hactor));
-        if (spActor.ptr && (spActor.ptr->IsDeleted() || !Actor_IsFollowing_Actor(spActor.ptr, apEscorter))) {
+        if (spActor.ptr && (spActor.ptr->IsDeleted() || !Actor_IsFollowing_2(spActor.ptr, apEscorter))) {
             if (hactor.value) {
                 ActorList* next = head->m_pkNext;
                 if (next || head->m_item.value) {

@@ -13,11 +13,11 @@ namespace ns_PathingRequestStopMoving_ctor {
 // permuter: matched under flags: /O2 /GS- /MD /GR /fp:fast
 
 extern uint8_t DAT_13f798bed[];
-extern void PathingRequest_ctor_void(void);
+extern void PathingRequest_ctor(void);
 
 uint64_t * PathingRequestStopMoving_ctor(uint64_t * __restrict self)
 {
-  PathingRequest_ctor_void();
+  PathingRequest_ctor();
   *(uint64_t *)self = (uint64_t)&DAT_13f798bed[0x142d01328u - 0x13f798bed];
   uint8_t *bytes;
   bytes = (uint8_t *)self;
@@ -32,13 +32,13 @@ uint64_t * PathingRequestStopMoving_ctor(uint64_t * __restrict self)
 // @f4 0x140798c10
 namespace ns_PathingRequestStopMoving_GetType {
 extern int icrc_PathingRequestStopMoving;
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
 int PathingRequestStopMoving_GetType()
 {
     if (icrc_PathingRequestStopMoving == 0)
     {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&icrc_PathingRequestStopMoving, "PathingRequestStopMoving", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestStopMoving, "PathingRequestStopMoving", 0, 0);
     }
     return icrc_PathingRequestStopMoving;
 }
@@ -47,13 +47,13 @@ int PathingRequestStopMoving_GetType()
 // @f4 0x140798c50
 namespace ns_PathingRequestStopMoving_GetClassType {
 extern int icrc_PathingRequestStopMoving;
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
 int PathingRequestStopMoving_GetClassType()
 {
     if (icrc_PathingRequestStopMoving == 0)
     {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&icrc_PathingRequestStopMoving, "PathingRequestStopMoving", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestStopMoving, "PathingRequestStopMoving", 0, 0);
     }
     return icrc_PathingRequestStopMoving;
 }
@@ -83,7 +83,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSPathingRequest(uint32_t& key, IBSTCreator<BSPathingRequest>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(uint32_t& key, IBSTCreator<BSPathingRequest>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -93,7 +93,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_QuestPathingRequest();
+FactoryManager* BSTSingletonImplicit_QInstance_BSPathingRequest();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -108,7 +108,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<BSPathingRequest>* creator = this;
-        BSTSingletonImplicit_QInstance_QuestPathingRequest()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSPathingRequest(key, creator);
+        BSTSingletonImplicit_QInstance_BSPathingRequest()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(key, creator);
     }
 };
 
@@ -153,7 +153,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSPathingRequest(uint32_t& key, IBSTCreator<BSPathingRequest>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(uint32_t& key, IBSTCreator<BSPathingRequest>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -163,7 +163,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_QuestPathingRequest();
+FactoryManager* BSTSingletonImplicit_QInstance_BSPathingRequest();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -177,14 +177,14 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<PathingRequestStopMoving, BSPathingRequest >, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<BSPathingRequest>* creator = this;
-    BSTSingletonImplicit_QInstance_QuestPathingRequest()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSPathingRequest(key, creator);
+    BSTSingletonImplicit_QInstance_BSPathingRequest()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(key, creator);
 }
 }   // namespace ns_AutoRegisterFactory_ctor_PathingRequestStopMoving
 
 // @f4 0x140798d30
 namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestStopMoving {
-extern const uint8_t AutoRegisterFactory_vftable_120;
-extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_18;
+extern const uint8_t AutoRegisterFactory_vftable_PathingRequestStopMoving;
+extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequestStopMoving;
 
 struct Factory {
     const void* vtable;
@@ -200,11 +200,11 @@ struct FactoryInstance {
     FactoryManager manager;
 };
 
-FactoryInstance* BSTSingletonImplicit_QInstance_QuestPathingRequest();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
+FactoryInstance* BSTSingletonImplicit_QInstance_BSPathingRequest();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
 bool BSTScatterTableKernel_SetAt_QuestPathingRequest(FactoryManager* manager, void* registry, uint32_t hash, uint32_t* key,
                    Factory** owner, bool* inserted);
-void BSTScatterTableBase_Rehash_QuestPathingRequest(FactoryManager* manager);
+void BSTScatterTableBase_Rehash_BSPathingRequest_64(FactoryManager* manager);
 
 // Registers the factory with the factory manager, retrying until the registration is accepted.
 Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestStopMoving(Factory* factory, uint32_t id)
@@ -215,14 +215,14 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestStopMoving(Fa
 
     owner = factory;
     uint32_t key = id;
-    factory->vtable = &AutoRegisterFactory_vftable_120;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_QuestPathingRequest()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    factory->vtable = &AutoRegisterFactory_vftable_PathingRequestStopMoving;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
     while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->registry, bucket, &id, &owner, &inserted)) {
-        BSTScatterTableBase_Rehash_QuestPathingRequest(manager);
+        BSTScatterTableBase_Rehash_BSPathingRequest_64(manager);
     }
-    factory->vtable = &AutoRegisterSmartPtrDerivedPathingType_vftable_18;
+    factory->vtable = &AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequestStopMoving;
     return factory;
 }
 }   // namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestStopMoving
@@ -396,10 +396,10 @@ void BSTDerivedCreator_PathingRequestStopMoving_BSPathingRequest_Destroy(void*, 
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
 // @f4 0x1407990a0
-namespace ns_BSPathingGoal_SetGoalRadius_float_BSPathingGoal_GOAL_RADIUS_TYPE {
+namespace ns_BSPathingGoal_SetGoalRadius_GOAL_RADIUS_TYPE {
 extern float real_7f7fffff;
 
-void BSPathingGoal_SetGoalRadius_float_BSPathingGoal_GOAL_RADIUS_TYPE(uint64_t arg1, float arg2, uint64_t arg3)
+void BSPathingGoal_SetGoalRadius_GOAL_RADIUS_TYPE(uint64_t arg1, float arg2, uint64_t arg3)
 {
     *reinterpret_cast<uint8_t*>(arg1 + 0x3b) = (*reinterpret_cast<const uint8_t*>(arg1 + 0x3b) & 0xfc);
     *reinterpret_cast<uint8_t*>(arg1 + 0x3b) = (*reinterpret_cast<const uint8_t*>(arg1 + 0x3b) | static_cast<uint8_t>(arg3));
@@ -416,14 +416,14 @@ void BSPathingGoal_SetGoalRadius_float_BSPathingGoal_GOAL_RADIUS_TYPE(uint64_t a
     *reinterpret_cast<float*>(arg1 + 0x44) = value3;
     return;
 }
-}   // namespace ns_BSPathingGoal_SetGoalRadius_float_BSPathingGoal_GOAL_RADIUS_TYPE
+}   // namespace ns_BSPathingGoal_SetGoalRadius_GOAL_RADIUS_TYPE
 
 // @f4 0x142a665f0
 namespace ns_init_autoRegisterPathingRequestStopMoving {
 extern int icrc_PathingRequestStopMoving;
 extern unsigned char autoRegisterPathingRequestStopMoving[];
 void AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestStopMoving(void*, int);
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 void atexit_atonexit(void (*)());
 void atexit_autoRegisterPathingRequestStopMoving();
 
@@ -431,7 +431,7 @@ void init_autoRegisterPathingRequestStopMoving()
 {
     if (icrc_PathingRequestStopMoving == 0)
     {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&icrc_PathingRequestStopMoving, "PathingRequestStopMoving", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestStopMoving, "PathingRequestStopMoving", 0, 0);
     }
     AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestStopMoving(autoRegisterPathingRequestStopMoving, icrc_PathingRequestStopMoving);
     atexit_atonexit(atexit_autoRegisterPathingRequestStopMoving);

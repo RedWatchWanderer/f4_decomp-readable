@@ -41,42 +41,42 @@ public:
     }
 };
 
-struct MovieImpl_142258ce0 {
+struct LocalMovieImpl {
     char pad00[0x3120];
     int DeviceOrientation; // +0x3120
 };
 
-struct MovieRoot_142258ce0 {
+struct MovieRoot {
     char pad00[0x10];
-    MovieImpl_142258ce0* pMovieImpl; // +0x10
+    LocalMovieImpl* pMovieImpl; // +0x10
 };
 
-struct StringMgrHolder_142258ce0 {
+struct StringMgrHolder {
     char pad00[0x208];
     ASStringManager* pStringManager; // +0x208
 };
 
-struct VM_142258ce0 {
+struct LocalVM {
     char pad00[0x10];
-    StringMgrHolder_142258ce0* pHolder; // +0x10
+    StringMgrHolder* pHolder; // +0x10
     char pad18[0x2B8];
-    MovieRoot_142258ce0* pMovieRoot;    // +0x2D0
+    MovieRoot* pMovieRoot;    // +0x2D0
 };
 
-struct Traits_142258ce0 {
+struct LocalTraits {
     char pad00[0x80];
-    VM_142258ce0* pVM; // +0x80
+    LocalVM* pVM; // +0x80
 };
 
-struct Stage_142258ce0 {
+struct Stage {
     char pad00[0x28];
-    Traits_142258ce0* pTraits; // +0x28
+    LocalTraits* pTraits; // +0x28
 
-    void deviceOrientationGet_142258ce0(ASString& result);
+    void deviceOrientationGet(ASString& result);
 };
 
-void Stage_142258ce0::deviceOrientationGet_142258ce0(ASString& result) {
-    VM_142258ce0* vm = pTraits->pVM;
+void Stage::deviceOrientationGet(ASString& result) {
+    LocalVM* vm = pTraits->pVM;
     const char* s;
     switch (vm->pMovieRoot->pMovieImpl->DeviceOrientation) {
     case 0:

@@ -69,7 +69,7 @@ public:
     BSTArray<TESImageSpaceModifier*> kImageSpaceModifiers;  // 920
 };
 
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;     // TESDataHandler singleton
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;     // TESDataHandler singleton
 extern const float real_3f800000;         // 1.0f
 
 // src: PC_PDB_2019 (class name)
@@ -83,7 +83,7 @@ public:
 ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm::Trigger(const BSFixedString& arIModName)
 {
     TESImageSpaceModifier* pIMod = nullptr;
-    BSTArray<TESImageSpaceModifier*>& rList = BSTSingletonSDMBase_pinstanceS_17->kImageSpaceModifiers;
+    BSTArray<TESImageSpaceModifier*>& rList = BSTSingletonSDMBase_pinstanceS_TESDataHandler->kImageSpaceModifiers;
     auto current = rList.begin();
     const auto last = rList.end();
     for (; current != last; ++current) {

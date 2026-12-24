@@ -7,7 +7,9 @@
 #include <new>
 #include <intrin.h>
 #include "NiPoint3.h"
+#include <windows.h>
 #include "BSTArray.h"
+#include "BSSpinLock.h"
 #include "Setting.h"
 
 // @f4 0x141baaf90
@@ -277,7 +279,7 @@ bool IsEqual(NiAlphaProperty* property, NiAlphaProperty* other)
 namespace ns_NiAlphaProperty_CreateObject {
 // The per-thread flag that is briefly changed; it lives at offset 0x9c0 of the
 // module's thread-local block.  src: reasoned name
-extern "C" __declspec(thread) int32_t etMemContextS_2;
+extern "C" __declspec(thread) int32_t etMemContextS;
 
 // Memory-manager state and the block it hands out.  src: reasoned name
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
@@ -309,8 +311,8 @@ struct ThreadFlagGuard
 NiAlphaProperty* NiAlphaProperty_CreateObject()
 {
     ThreadFlagGuard guard;
-    guard.m_saved = etMemContextS_2;
-    etMemContextS_2 = 0x3b;
+    guard.m_saved = etMemContextS;
+    etMemContextS = 0x3b;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -324,11 +326,11 @@ NiAlphaProperty* NiAlphaProperty_CreateObject()
         *(uint16_t*)fields = 0xec;
         fields[2] = 0;
 
-        etMemContextS_2 = guard.m_saved;
+        etMemContextS = guard.m_saved;
         return property;
     }
 
-    etMemContextS_2 = guard.m_saved;
+    etMemContextS = guard.m_saved;
     return NULL;
 }
 }   // namespace ns_NiAlphaProperty_CreateObject
@@ -545,7 +547,7 @@ void NiBinaryStreamSave<NiTFlags<uint16_t, NiProperty>>(NiBinaryStream& stream, 
 }   // namespace ns_NiBinaryStreamSave_NiTFlags_unsigned_short_NiProperty
 
 // @f4 0x141bab420
-namespace ns_NiStreamLoadBinary_unsigned_char_NiStream_u_char {
+namespace ns_NiStreamLoadBinary_unsigned_char_NiStream {
 // A byte stream.  src: reasoned name
 struct Stream {
     virtual void Unknown00();
@@ -562,16 +564,16 @@ struct Reader {
     char unknown000[0x398];
     Stream* stream;
 
-    void NiStreamLoadBinary_unsigned_char_NiStream_u_char(void* buffer);
+    void NiStreamLoadBinary_unsigned_char_NiStream(void* buffer);
 };
 
 // Reads 1 bytes and moves the stream on by what was read.
-void Reader::NiStreamLoadBinary_unsigned_char_NiStream_u_char(void* buffer)
+void Reader::NiStreamLoadBinary_unsigned_char_NiStream(void* buffer)
 {
     Stream* s = stream;
     s->position += s->Read(buffer, 1);
 }
-}   // namespace ns_NiStreamLoadBinary_unsigned_char_NiStream_u_char
+}   // namespace ns_NiStreamLoadBinary_unsigned_char_NiStream
 
 // @f4 0x141bab450
 namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiProperty {
@@ -603,7 +605,7 @@ void Reader::NiStreamLoadBinary_NiTFlags_unsigned_short_NiProperty(void* buffer)
 }   // namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiProperty
 
 // @f4 0x141bab480
-namespace ns_NiStreamSaveBinary_unsigned_char_NiStream_u_char {
+namespace ns_NiStreamSaveBinary_unsigned_char_NiStream {
 // A byte stream.  src: reasoned name
 struct Stream {
     virtual void Unknown00();
@@ -621,16 +623,16 @@ struct Reader {
     char unknown000[0x3a0];
     Stream* stream;
 
-    void NiStreamSaveBinary_unsigned_char_NiStream_u_char(void* buffer);
+    void NiStreamSaveBinary_unsigned_char_NiStream(void* buffer);
 };
 
 // Reads 1 bytes and moves the stream on by what was read.
-void Reader::NiStreamSaveBinary_unsigned_char_NiStream_u_char(void* buffer)
+void Reader::NiStreamSaveBinary_unsigned_char_NiStream(void* buffer)
 {
     Stream* s = stream;
     s->position += s->Read(buffer, 1);
 }
-}   // namespace ns_NiStreamSaveBinary_unsigned_char_NiStream_u_char
+}   // namespace ns_NiStreamSaveBinary_unsigned_char_NiStream
 
 // @f4 0x141bab4b0
 namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiProperty {
@@ -661,6 +663,36 @@ void Reader::NiStreamSaveBinary_NiTFlags_unsigned_short_NiProperty(void* buffer)
     s->position += s->Read(buffer, 2);
 }
 }   // namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiProperty
+
+// @f4 0x142aeefc0
+namespace ns_init_NiAlphaProperty_ms_RTTI {
+// Run-time type information of a Gamebryo class: its name and the information of its base class.
+struct NiRTTI;
+
+NiRTTI* NiRTTI_ctor(NiRTTI* rtti, const char* name, const NiRTTI* baseRTTI);
+
+// NiAlphaProperty's type information (the object NiAlphaProperty::GetRTTI returns), and its base class's.
+extern NiRTTI NiAlphaProperty_ms_RTTI;
+extern NiRTTI NiProperty_ms_RTTI;
+
+// Static initializer of the NiAlphaProperty type information.
+void init_NiAlphaProperty_ms_RTTI()
+{
+    NiRTTI_ctor(&NiAlphaProperty_ms_RTTI, "NiAlphaProperty", &NiProperty_ms_RTTI);
+}
+}   // namespace ns_init_NiAlphaProperty_ms_RTTI
+
+// @f4 0x142aeefe0
+namespace ns_init_NiAlphaProperty_ms_spDefault {
+void atexit_NiAlphaProperty_ms_spDefault();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_NiAlphaProperty_ms_spDefault()
+{
+    atexit_atonexit(atexit_NiAlphaProperty_ms_spDefault);
+}
+}   // namespace ns_init_NiAlphaProperty_ms_spDefault
 
 // @f4 0x142bfe060
 namespace ns_atexit_NiAlphaProperty_ms_spDefault {

@@ -163,12 +163,12 @@ class BGSAIOperationsMeter {
 public:
   void LogPathing() throw();
 };
-extern BGSAIOperationsMeter *BSTSingletonSDMBase_pinstanceS_92;
-extern __declspec(thread) unsigned etMemContextS_2;
+extern BGSAIOperationsMeter *BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter;
+extern __declspec(thread) unsigned etMemContextS;
 struct ScopedMemoryTag {
   unsigned saved;
-  ScopedMemoryTag() : saved(etMemContextS_2) { etMemContextS_2 = 0x4a; }
-  ~ScopedMemoryTag() { etMemContextS_2 = saved; }
+  ScopedMemoryTag() : saved(etMemContextS) { etMemContextS = 0x4a; }
+  ~ScopedMemoryTag() { etMemContextS = saved; }
 };
 namespace BSRandom {
 float Float(float, float) throw();
@@ -215,7 +215,7 @@ void BGSProcedureOrbit::ProcessHigh(BGSProcessContext &arContext) const
     ScopedMemoryTag tag;
     IAIWorldLocation *location = state->location;
     if (location) {
-      BSTSingletonSDMBase_pinstanceS_92->LogPathing();
+      BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter->LogPathing();
       IPackageData *maxData = Parameters.GetParam(2, arContext.Data());
       IPackageData *minData = Parameters.GetParam(1, arContext.Data());
       float hi = maxData ? maxData->GetValue() : 3500.0f;

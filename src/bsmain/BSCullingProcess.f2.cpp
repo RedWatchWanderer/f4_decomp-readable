@@ -257,7 +257,7 @@ bool BSCullingProcess::TestBaseVisibility(const NiBound& aBound) const
 }   // namespace ns_BSCullingProcess_TestBaseVisibility_NiBound
 
 // @f4 0x141cceab0
-namespace ns_lambda_e672c220_operator_call {
+namespace ns_BSCullingProcess_lambda_e672c220_operator_call {
 struct Controller
 {
     uint8_t unk00[0x160];
@@ -314,13 +314,13 @@ struct Local
 };
 
 extern "C" void BSCullingGroup_AddP1(Controller* controller, Item* item, uint8_t* buffer, int zero, bool first, bool second, void* value);
-extern "C" void BSFadeNode_OnVisible_NiCamera_bool(Node* node, void* data, int zero);
+extern "C" void BSFadeNode_OnVisible_NiCamera(Node* node, void* data, int zero);
 extern "C" void BSFadeNode_OnVisibleFadeInOnly(Node* node);
 extern "C" void BSCullingGroup_AddP1FadeNode(Controller* controller, Node* node, void* value);
 extern "C" void NiNode_ForEachChild_lambda_e672c220(Node* node, Local* local);
 
 // src: PC_PDB_2019 0x141cceab0
-int32_t lambda_e672c220_operator_call(Context* context, Item* item)
+int32_t BSCullingProcess_lambda_e672c220_operator_call(Context* context, Item* item)
 {
     uint64_t flags = item->flags;
     if (((uint8_t)(flags >> 11) & 1) == 0 && 0.0f == item->unkBC)
@@ -345,7 +345,7 @@ int32_t lambda_e672c220_operator_call(Context* context, Item* item)
         if (child != 0)
         {
             if (context->unk00->unk169 != 0)
-                BSFadeNode_OnVisible_NiCamera_bool(child, context->unk00->unk160, 0);
+                BSFadeNode_OnVisible_NiCamera(child, context->unk00->unk160, 0);
             else
                 BSFadeNode_OnVisibleFadeInOnly(child);
             BSCullingGroup_AddP1FadeNode(context->unk00, child, *context->unk08);
@@ -361,7 +361,7 @@ int32_t lambda_e672c220_operator_call(Context* context, Item* item)
 done:
     return 1;
 }
-}   // namespace ns_lambda_e672c220_operator_call
+}   // namespace ns_BSCullingProcess_lambda_e672c220_operator_call
 
 // @f4 0x141ccf370
 namespace ns_NiNode_ForEachChild_lambda_e672c220 {

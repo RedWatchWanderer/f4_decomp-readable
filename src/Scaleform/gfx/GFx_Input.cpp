@@ -59,7 +59,7 @@ Object* Scaleform_GFx_MouseState_ctor(Object* object)
 }   // namespace ns_Scaleform_GFx_MouseState_ctor
 
 // @f4 0x14220ac80
-namespace ns_Scaleform_ArrayBase_operator_index_GFx_Input {
+namespace ns_Scaleform_ArrayBase_operator_index_WeakPtr {
 namespace Scaleform {
 
 namespace GFx { class InteractiveObject; }
@@ -74,7 +74,7 @@ public:
 class InteractiveObjectWeakArray
 {
 public:
-    WeakPtr<GFx::InteractiveObject>& Scaleform_ArrayBase_operator_index_GFx_Input(unsigned __int64 index);
+    WeakPtr<GFx::InteractiveObject>& Scaleform_ArrayBase_operator_index_WeakPtr(unsigned __int64 index);
 
     WeakPtr<GFx::InteractiveObject>* Data;
     unsigned __int64                 Size;
@@ -83,13 +83,13 @@ public:
 
 // src: PC_PDB_2019 0x14220ac80
 // ArrayBase::operator[]: returns the element at index (no bounds check in release).
-WeakPtr<GFx::InteractiveObject>& InteractiveObjectWeakArray::Scaleform_ArrayBase_operator_index_GFx_Input(unsigned __int64 index)
+WeakPtr<GFx::InteractiveObject>& InteractiveObjectWeakArray::Scaleform_ArrayBase_operator_index_WeakPtr(unsigned __int64 index)
 {
     return Data[index];
 }
 
 }
-}   // namespace ns_Scaleform_ArrayBase_operator_index_GFx_Input
+}   // namespace ns_Scaleform_ArrayBase_operator_index_WeakPtr
 
 // @f4 0x14220ac90
 namespace ns_Scaleform_GFx_InputEventsQueue_AddAccelerometerEvent {
@@ -497,7 +497,7 @@ struct EventId {
 };
 
 // src: PC_PDB_2019 0x14220b0f0
-int fn_14220b0f0(const EventId* ev) {
+int LocalFn(const EventId* ev) {
     int res = 0;
     switch (ev->keyCode) {
     case 37: res = 1; break;
@@ -525,7 +525,7 @@ int fn_14220b0f0(const EventId* ev) {
 }   // namespace ns_Scaleform_GFx_EventId_ConvertToButtonKeyCode
 
 // @f4 0x14220b220
-namespace ns_Scaleform_ConstructorMov_Destruct_Scaleform_WeakPtr_Scaleform_GFx_InteractiveObject {
+namespace ns_Scaleform_ConstructorMov_Destruct_WeakPtr {
 // src: REASONED: the weak-pointer slot destructor — drops the last strong reference through
 // the global reference manager; the map's own name is a template instantiation.
 
@@ -560,7 +560,7 @@ struct WeakPtrTo
     WeakTarget* pObject;   // +0x00
 };
 
-void Scaleform_ConstructorMov_Destruct_Scaleform_WeakPtr_Scaleform_GFx_InteractiveObject(WeakPtrTo* self)
+void Scaleform_ConstructorMov_Destruct_WeakPtr(WeakPtrTo* self)
 {
     WeakTarget* pTarget = self->pObject;
     if (!pTarget)
@@ -569,7 +569,7 @@ void Scaleform_ConstructorMov_Destruct_Scaleform_WeakPtr_Scaleform_GFx_Interacti
         return;
     Scaleform_Memory_pGlobalHeap->Release(pTarget);
 }
-}   // namespace ns_Scaleform_ConstructorMov_Destruct_Scaleform_WeakPtr_Scaleform_GFx_InteractiveObject
+}   // namespace ns_Scaleform_ConstructorMov_Destruct_WeakPtr
 
 // @f4 0x14220b240
 namespace ns_Scaleform_GFx_InputEventsQueueEntry_GetAccelerometerEntry {
@@ -588,9 +588,9 @@ uint64_t* Scaleform_GFx_InputEventsQueueEntry_GetAccelerometerEntry(Object* obje
 }   // namespace ns_Scaleform_GFx_InputEventsQueueEntry_GetAccelerometerEntry
 
 // @f4 0x14220b250
-namespace ns_Scaleform_ArrayDataBase_GetCapacity_GFx_Input {
-// Scaleform_ArrayDataBase_GetCapacity_GFx_Input: returns the 64-bit value stored at offset 0x10 of its object.
-struct Scaleform_ArrayDataBase_GetCapacity_GFx_ButtonDef_Object
+namespace ns_Scaleform_ArrayDataBase_GetCapacity_WeakPtr {
+// Scaleform_ArrayDataBase_GetCapacity_WeakPtr: returns the 64-bit value stored at offset 0x10 of its object.
+struct Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object
 {
     int unk00;
     int unk04;
@@ -599,11 +599,11 @@ struct Scaleform_ArrayDataBase_GetCapacity_GFx_ButtonDef_Object
     uint64_t unk10;
 };
 
-uint64_t Scaleform_ArrayDataBase_GetCapacity_GFx_Input(Scaleform_ArrayDataBase_GetCapacity_GFx_ButtonDef_Object *object)
+uint64_t Scaleform_ArrayDataBase_GetCapacity_WeakPtr(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
 }
-}   // namespace ns_Scaleform_ArrayDataBase_GetCapacity_GFx_Input
+}   // namespace ns_Scaleform_ArrayDataBase_GetCapacity_WeakPtr
 
 // @f4 0x14220b260
 namespace ns_Scaleform_GFx_InputEventsQueue_GetEntry {
@@ -701,7 +701,7 @@ namespace Scaleform
 }   // namespace ns_Scaleform_GFx_InputEventsQueue_GetEntry
 
 // @f4 0x14220b310
-namespace ns_Scaleform_GFx_InputEventsQueueEntry_GetGamePadAnalogEntry_GFx_Input {
+namespace ns_Scaleform_GFx_InputEventsQueueEntry_GetGamePadAnalogEntry {
 // An object whose second word is handed out by address.
 struct Object
 {
@@ -710,14 +710,14 @@ struct Object
 };
 
 // Returns the address of the object's field at 0x08.
-uint64_t* Scaleform_GFx_InputEventsQueueEntry_GetGamePadAnalogEntry_GFx_Input(Object* object)
+uint64_t* Scaleform_GFx_InputEventsQueueEntry_GetGamePadAnalogEntry(Object* object)
 {
     return &object->unk08;
 }
-}   // namespace ns_Scaleform_GFx_InputEventsQueueEntry_GetGamePadAnalogEntry_GFx_Input
+}   // namespace ns_Scaleform_GFx_InputEventsQueueEntry_GetGamePadAnalogEntry
 
 // @f4 0x14220b320
-namespace ns_Scaleform_GFx_InputEventsQueueEntry_GetGeolocationEntry_GFx_Input {
+namespace ns_Scaleform_GFx_InputEventsQueueEntry_GetGeolocationEntry {
 // An object whose second word is handed out by address.
 struct Object
 {
@@ -726,11 +726,11 @@ struct Object
 };
 
 // Returns the address of the object's field at 0x08.
-uint64_t* Scaleform_GFx_InputEventsQueueEntry_GetGeolocationEntry_GFx_Input(Object* object)
+uint64_t* Scaleform_GFx_InputEventsQueueEntry_GetGeolocationEntry(Object* object)
 {
     return &object->unk08;
 }
-}   // namespace ns_Scaleform_GFx_InputEventsQueueEntry_GetGeolocationEntry_GFx_Input
+}   // namespace ns_Scaleform_GFx_InputEventsQueueEntry_GetGeolocationEntry
 
 // @f4 0x14220b330
 namespace ns_Scaleform_GFx_InputEventsQueueEntry_GetKeyEntry {
@@ -749,7 +749,7 @@ uint64_t* Scaleform_GFx_InputEventsQueueEntry_GetKeyEntry(Object* object)
 }   // namespace ns_Scaleform_GFx_InputEventsQueueEntry_GetKeyEntry
 
 // @f4 0x14220b480
-namespace ns_Scaleform_ArrayDataBase_Reserve_GFx_Input {
+namespace ns_Scaleform_ArrayDataBase_Reserve_WeakPtr_InteractiveObject {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
 
@@ -869,7 +869,7 @@ void ArrayDataBase<Scaleform::WeakPtr<Scaleform::GFx::InteractiveObject>, Alloca
     }
 }
 }
-}   // namespace ns_Scaleform_ArrayDataBase_Reserve_GFx_Input
+}   // namespace ns_Scaleform_ArrayDataBase_Reserve_WeakPtr_InteractiveObject
 
 // @f4 0x14220b520
 namespace ns_Scaleform_GFx_MouseState_ResetState {
@@ -885,7 +885,7 @@ void Scaleform_GFx_MouseState_ResetState(int64_t argument1)
 }   // namespace ns_Scaleform_GFx_MouseState_ResetState
 
 // @f4 0x14220b540
-namespace ns_Scaleform_ArrayBase_Resize_GFx_Input {
+namespace ns_Scaleform_ArrayBase_Resize_WeakPtr {
 namespace Scaleform {
 namespace GFx { class InteractiveObject; }
 struct ArrayDefaultPolicy {};
@@ -937,22 +937,22 @@ template <>
 void ArrayBase<WeakArrayData>::Resize(size_t newSize) {
     Data.Resize(newSize);
 }
-}   // namespace ns_Scaleform_ArrayBase_Resize_GFx_Input
+}   // namespace ns_Scaleform_ArrayBase_Resize_WeakPtr
 
 // @f4 0x14220b5a0
-namespace ns_Scaleform_ArrayData_Resize_GFx_Input {
+namespace ns_Scaleform_ArrayData_Resize_WeakPtr_InteractiveObject {
 struct Object
 {
     void** elements;
     uint64_t count;
 };
 
-void Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_Input(Object* object, Object* other, uint64_t count);
+void Scaleform_ArrayDataBase_ResizeNoConstruct_WeakPtr_InteractiveObject(Object* object, Object* other, uint64_t count);
 
-void Scaleform_ArrayData_Resize_GFx_Input(Object* object, uint64_t count)
+void Scaleform_ArrayData_Resize_WeakPtr_InteractiveObject(Object* object, uint64_t count)
 {
     uint64_t oldCount = object->count;
-    Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_Input(object, object, count);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_WeakPtr_InteractiveObject(object, object, count);
     if (count > oldCount)
     {
         void** element = object->elements + oldCount;
@@ -965,10 +965,10 @@ void Scaleform_ArrayData_Resize_GFx_Input(Object* object, uint64_t count)
         }
     }
 }
-}   // namespace ns_Scaleform_ArrayData_Resize_GFx_Input
+}   // namespace ns_Scaleform_ArrayData_Resize_WeakPtr_InteractiveObject
 
 // @f4 0x14220b600
-namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_Input {
+namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_WeakPtr_InteractiveObject {
 // Scaleform array storage (SF_Array.h): resizing an array without constructing new elements; shrinking destroys
 // the dropped elements (last first) and may release memory, growing reserves 25% extra.
 
@@ -1190,7 +1190,7 @@ namespace GFx { class InteractiveObject; }
 template void ArrayDataBase<WeakPtr<GFx::InteractiveObject>, AllocatorLH<WeakPtr<GFx::InteractiveObject>, 2>, ArrayDefaultPolicy>::ResizeNoConstruct(const void* pheapAddr, UPInt newSize);
 
 }
-}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_Input
+}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_WeakPtr_InteractiveObject
 
 // @f4 0x14220b6c0
 namespace ns_Scaleform_GFx_MouseState_SetMouseButtonDownEntity {

@@ -81,7 +81,7 @@ extern void TESForm_SetHavokDeath(TESForm *self, bool abDeath);
 extern TESForm *ExtraDataList_GetStartingWorldOrCell(ExtraDataList *self);
 extern void ExtraDataList_SetStartingWorldOrCellForRef(ExtraDataList *self, TESObjectREFR *apRef);
 extern void TESWorldSpace_RemovePersistentRef(TESWorldSpace *self, TESObjectREFR *apRef);
-extern void TESObjectCELL_AddReference_TESObjectREFR_bool(TESObjectCELL *self, TESObjectREFR *apRef, bool abOnTop);
+extern void TESObjectCELL_AddReference_TESObjectCELL_Reference(TESObjectCELL *self, TESObjectREFR *apRef, bool abOnTop);
 extern void TaskQueueInterface_QueueHavokMove(TaskQueueInterface *self, TESObjectREFR *apRef);
 extern bhkCharacterController *Actor_GetCharController(const Actor *self);
 extern void bhkCharacterController_SetPosition_NiPoint3A(bhkCharacterController *self, const NiPoint3A &arPos);
@@ -89,16 +89,16 @@ extern void TESWorldSpace_AddPersistentRef(TESWorldSpace *self, TESObjectREFR *a
 extern void TESWorldSpace_AddToSky(TESWorldSpace *self, TESObjectREFR *apRef);
 extern void Actor_SetMovingIntoLoadedArea(Actor *self, bool abMoving);
 extern void AIProcess_ComputeLastTimeProcessed(AIProcess *self);
-extern void TESObjectCELL_RemoveReference_TESObjectREFR(TESObjectCELL *self, TESObjectREFR *apRef);
+extern void TESObjectCELL_RemoveReference(TESObjectCELL *self, TESObjectREFR *apRef);
 extern void ProcessLists_AddActorToTempChangeList(ProcessLists *self, Actor *apActor);
 extern void TESObjectREFR_UnregisterFromPrecomputedVisibility(const TESObjectREFR *self);
 extern void TESObjectREFR_RegisterWithPrecomputedVisibility(const TESObjectREFR *self);
 extern void TaskQueueInterface_QueueHavokDetach(TaskQueueInterface *self, TESObjectREFR *apRef);
 extern void TaskQueueInterface_QueueHavokInit(TaskQueueInterface *self, TESObjectREFR *apRef);
-extern int WorldToCellCoord_float(float afVal);
+extern int WorldToCellCoord(float afVal);
 extern TESObjectCELL *TESWorldSpace_GetPersistentCell(const TESWorldSpace *self);
 extern void BGSSaveLoadGame_UnloadForm(BGSSaveLoadGame *self, TESForm *apForm, bool abUnloadWhileLoadingSaveGame);
-extern void DeferredDeleter_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5(const ObjectRefHandle &ahRef);
+extern void DeferredDeleter_Add_BSPointerHandle(const ObjectRefHandle &ahRef);
 extern void TESObjectREFR_Events_SendActorLocationChange(const NiPointer<TESObjectREFR> &ahRef, BGSLocation *apOldLoc,
                           BGSLocation *apNewLoc);
 // The door handle travels by address in the second argument.
@@ -114,17 +114,17 @@ extern void NiNode_ForEachChild_lambda_a0a352cc(NiNode *apRoot, FixupRootNode &a
 
 extern TES *tes_2;
 extern TaskQueueInterface *TaskQueueInterface_pInstance;
-extern ProcessLists *BSTSingletonSDMBase_pinstanceS_15;
+extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern TESObjectREFR *pPlayer_2;
-extern BGSSaveLoadGame *pSaveLoadGame_2;
-extern __declspec(thread) int etMemContextS_2;
+extern BGSSaveLoadGame *pSaveLoadGame;
+extern __declspec(thread) int etMemContextS;
 
 // Sets the thread's memory context for a scope.
 class BSAutoMemoryContext {
   public:
     int iOldContext;
-    BSAutoMemoryContext(int aiContext) : iOldContext(etMemContextS_2) { etMemContextS_2 = aiContext; }
-    ~BSAutoMemoryContext() { etMemContextS_2 = iOldContext; }
+    BSAutoMemoryContext(int aiContext) : iOldContext(etMemContextS) { etMemContextS = aiContext; }
+    ~BSAutoMemoryContext() { etMemContextS = iOldContext; }
 };
 
 inline float Floor(float afValue) {
@@ -217,7 +217,7 @@ void MoveRefToNewSpace(TESObjectREFR *apRef, TESObjectCELL *apInterior, TESWorld
                         bremove = true;
                     } else {
                         bool bhadhavok = QHavokLoaded(apRef);
-                        TESObjectCELL_AddReference_TESObjectREFR_bool(apInterior, apRef, false);
+                        TESObjectCELL_AddReference_TESObjectCELL_Reference(apInterior, apRef, false);
                         if (!bhadhavok && QHavokLoaded(apRef))
                             bdetach = false;
                     }
@@ -253,7 +253,7 @@ void MoveRefToNewSpace(TESObjectREFR *apRef, TESObjectCELL *apInterior, TESWorld
                     } else if (pnewcell->IsSkyCell()) {
                         TESWorldSpace_AddToSky(pnewcell->GetWorldSpace(), apRef);
                     } else {
-                        TESObjectCELL_AddReference_TESObjectREFR_bool(pnewcell, apRef, false);
+                        TESObjectCELL_AddReference_TESObjectCELL_Reference(pnewcell, apRef, false);
                     }
                     if (TES_IsCellLoaded(tes_2, pnewcell, true)) {
                         if (poldworld != apWorld) {
@@ -271,7 +271,7 @@ void MoveRefToNewSpace(TESObjectREFR *apRef, TESObjectCELL *apInterior, TESWorld
                 }
             } else {
                 if (poldcell)
-                    TESObjectCELL_RemoveReference_TESObjectREFR(poldcell, apRef);
+                    TESObjectCELL_RemoveReference(poldcell, apRef);
                 if (!IsPersistent(apRef) && !AsActor(apRef))
                     bremove = true;
             }
@@ -284,7 +284,7 @@ void MoveRefToNewSpace(TESObjectREFR *apRef, TESObjectCELL *apInterior, TESWorld
         }
         if (pactor && !battach && !(apRef->pParentCell == poldcell && poldcell)) {
             if (pnewcell || IsPersistent(pactor))
-                ProcessLists_AddActorToTempChangeList(BSTSingletonSDMBase_pinstanceS_15, pactor);
+                ProcessLists_AddActorToTempChangeList(BSTSingletonSDMBase_pinstanceS_ProcessLists, pactor);
             else
                 bremove = true;
         }
@@ -319,12 +319,12 @@ void MoveRefToNewSpace(TESObjectREFR *apRef, TESObjectCELL *apInterior, TESWorld
             } else if (!poldcell) {
                 NiPoint3 startingLocation;
                 Methods(apRef)->GetStartingLocation(apRef, &startingLocation);
-                const int ix = WorldToCellCoord_float(apRef->data.Location.x);
-                if (WorldToCellCoord_float(startingLocation.x) != ix)
+                const int ix = WorldToCellCoord(apRef->data.Location.x);
+                if (WorldToCellCoord(startingLocation.x) != ix)
                     apRef->AddChange(8);
                 else {
-                    const int iy = WorldToCellCoord_float(apRef->data.Location.y);
-                    if (WorldToCellCoord_float(startingLocation.y) != iy)
+                    const int iy = WorldToCellCoord(apRef->data.Location.y);
+                    if (WorldToCellCoord(startingLocation.y) != iy)
                         apRef->AddChange(8);
                 }
             }
@@ -338,14 +338,14 @@ void MoveRefToNewSpace(TESObjectREFR *apRef, TESObjectCELL *apInterior, TESWorld
             if (pactor && pactor->pCurrentProcess)
                 AIProcess_SetDoorActivated(pactor->pCurrentProcess, ObjectRefHandle(BSUntypedPointerHandle_21_5_hNull), false);
             apRef->AddChange(8);
-            BGSSaveLoadGame_UnloadForm(pSaveLoadGame_2, apRef, false);
+            BGSSaveLoadGame_UnloadForm(pSaveLoadGame, apRef, false);
             Methods(apRef)->SetParentCell(apRef, 0);
             ObjectRefHandle handle;
             if (!(apRef->m_uiRefCount & 0x3ff))
                 handle = BSUntypedPointerHandle_21_5_hNull;
             else
                 BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&handle, apRef);
-            DeferredDeleter_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5(handle);
+            DeferredDeleter_Add_BSPointerHandle(handle);
         }
     }
 

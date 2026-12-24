@@ -130,7 +130,7 @@ extern const XMVECTORF32 DirectX_PackedVector_XMLoadByte4_LoadByte4Mul;
 extern const XMVECTORI32 DirectX_PackedVector_XMLoadU555_U555And;
 extern const XMVECTORF32 DirectX_PackedVector_XMLoadU555_U555Mul;
 extern XMVECTORF32 s_Scale_DirectXTexConvert;
-extern XMVECTORF32 s_Scale_DirectXTexConvert_2;
+extern XMVECTORF32 s_Scale_DirectXTexConvert_DirectX_LoadScanline;
 
 namespace DirectX
 {
@@ -1266,7 +1266,7 @@ bool _LoadScanline(XMVECTOR* pDestination, size_t count, const void* pSource, si
             for( size_t icount = 0; icount < size; icount += sizeof(XMU555) )
             {
                 XMVECTOR v = XMLoadU555( sPtr++ );
-                v = XMVectorMultiply( v, s_Scale_DirectXTexConvert_2 );
+                v = XMVectorMultiply( v, s_Scale_DirectXTexConvert_DirectX_LoadScanline );
                 if ( dPtr >= ePtr ) break;
                 *(dPtr++) = XMVectorSwizzle<2, 1, 0, 3>( v );
             }

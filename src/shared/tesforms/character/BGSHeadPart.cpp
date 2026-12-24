@@ -7,27 +7,27 @@
 #include <intrin.h>
 
 // @f4 0x140566000
-namespace ns_lambda_3917b636_operator_call_BGSHeadPart {
+namespace ns_BGSHeadPart_lambda_3917b636_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_3917b636_operator_call_BGSHeadPart(uint32_t* key, uint64_t* value) {
+bool BGSHeadPart_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(&BSTSingletonSDMBase_pinstanceS_4->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_BGSHeadPart
+}   // namespace ns_BGSHeadPart_lambda_3917b636_operator_call
 
 // @f4 0x140566050
-namespace ns_lambda_4b841932_operator_call_BGSHeadPart {
+namespace ns_BGSHeadPart_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -47,28 +47,28 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS_4;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool lambda_4b841932_operator_call_BGSHeadPart(void* unused, Record** recordSlot) {
+bool BGSHeadPart_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_4;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_BGSHeadPart
+}   // namespace ns_BGSHeadPart_lambda_4b841932_operator_call
 
 // @f4 0x140566190
 namespace ns_BGSHeadPart_dtor {
 // The BGSHeadPart vtables and the BaseFormComponent vtable.  src: RTTI
-extern "C" uint8_t BGSHeadPart_vftable[];
-extern "C" uint8_t BGSHeadPart_vftable_2[];
-extern "C" uint8_t BGSHeadPart_vftable_3[];
+extern "C" uint8_t BGSHeadPart_vftable_TESForm[];
+extern "C" uint8_t BGSHeadPart_vftable_TESFullName[];
+extern "C" uint8_t BGSHeadPart_vftable_BGSModelMaterialSwap[];
 extern "C" uint8_t BaseFormComponent_vftable[];
 
 extern "C" void BGSHeadPart_ClearData(void* self);
@@ -110,9 +110,9 @@ struct BGSHeadPart
 // src: reasoned name — destroys a head part and its model subobjects.
 void BGSHeadPart_dtor(BGSHeadPart* self)
 {
-    self->m_pVtable = BGSHeadPart_vftable;
-    self->m_pFullNameVtable = BGSHeadPart_vftable_2;
-    self->m_pSwapVtable = BGSHeadPart_vftable_3;
+    self->m_pVtable = BGSHeadPart_vftable_TESForm;
+    self->m_pFullNameVtable = BGSHeadPart_vftable_TESFullName;
+    self->m_pSwapVtable = BGSHeadPart_vftable_BGSModelMaterialSwap;
 
     BGSHeadPart_ClearData(self);
     BSFixedString_dtor(&self->m_kName);
@@ -703,88 +703,88 @@ struct Object
     unsigned char m78; // +0x78
 };
 
-void BSTArray_CopyTo_BSTArray_BGSHeadPart_BSTArrayHeapAllocator(void*);
+void BSTArray_CopyTo_BGSHeadPart(void*);
 
 void BGSHeadPart_CopyExtraPartsTo(Object* apArg1)
 {
-    BSTArray_CopyTo_BSTArray_BGSHeadPart_BSTArrayHeapAllocator(&apArg1->m78);
+    BSTArray_CopyTo_BGSHeadPart(&apArg1->m78);
 }
 }   // namespace ns_BGSHeadPart_CopyExtraPartsTo
 
 // @f4 0x140566cd0
-namespace ns_lambda_a6354578_ctor {
+namespace ns_BGSHeadPart_lambda_a6354578_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_a6354578_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BGSHeadPart_lambda_a6354578_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_a6354578_ctor
+}   // namespace ns_BGSHeadPart_lambda_a6354578_ctor
 
 // @f4 0x140566ce0
-namespace ns_lambda_a6354578_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSHeadPart_lambda_a6354578_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_a6354578_operator_call(const uint32_t& key, void* const& item)
+bool BGSHeadPart_lambda_a6354578_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_a6354578_operator_call
+}   // namespace ns_BGSHeadPart_lambda_a6354578_operator_call
 
 // @f4 0x140566d60
-namespace ns_lambda_c28c0bbe_operator_call {
+namespace ns_BGSHeadPart_lambda_c28c0bbe_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_c28c0bbe_operator_call(uint32_t* key, uint64_t* value) {
+bool BGSHeadPart_lambda_c28c0bbe_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_c28c0bbe_operator_call
+}   // namespace ns_BGSHeadPart_lambda_c28c0bbe_operator_call
 
 // @f4 0x140566df0
-namespace ns_lambda_db72b0e8_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSHeadPart_lambda_db72b0e8_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_db72b0e8_operator_call(void*, void* entry)
+bool BGSHeadPart_lambda_db72b0e8_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_db72b0e8_operator_call
+}   // namespace ns_BGSHeadPart_lambda_db72b0e8_operator_call
 
 // @f4 0x140566e10
-namespace ns_lambda_db72b0e8_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSHeadPart_lambda_db72b0e8_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_db72b0e8_helper_func_cdecl(void* const& item)
+bool BGSHeadPart_lambda_db72b0e8_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_db72b0e8_helper_func_cdecl
+}   // namespace ns_BGSHeadPart_lambda_db72b0e8_helper_func_cdecl
 
 // @f4 0x140566e60
-namespace ns_lambda_98e2906a_operator_call {
+namespace ns_BGSHeadPart_lambda_98e2906a_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -804,24 +804,24 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool lambda_98e2906a_operator_call(void* unused, Record** recordSlot) {
+bool BGSHeadPart_lambda_98e2906a_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_98e2906a_operator_call
+}   // namespace ns_BGSHeadPart_lambda_98e2906a_operator_call
 
 // @f4 0x140566eb0
-namespace ns_lambda_98e2906a_helper_func_cdecl {
+namespace ns_BGSHeadPart_lambda_98e2906a_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -829,26 +829,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_98e2906a_helper_func_cdecl(ManagedObject* const& object)
+bool BGSHeadPart_lambda_98e2906a_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_98e2906a_helper_func_cdecl
+}   // namespace ns_BGSHeadPart_lambda_98e2906a_helper_func_cdecl
 
 // @f4 0x140566f40
-namespace ns_BSTArray_CopyTo_BSTArray_BGSHeadPart_BSTArrayHeapAllocator {
+namespace ns_BSTArray_CopyTo_BGSHeadPart {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -934,7 +934,7 @@ public:
 
 // Copies the items of source into target, reusing target's items first and adding the rest; false when target
 // cannot be grown.
-bool BSTArray_CopyTo_BSTArray_BGSHeadPart_BSTArrayHeapAllocator(const Unknown_Array* source, Unknown_Array* target)
+bool BSTArray_CopyTo_BGSHeadPart(const Unknown_Array* source, Unknown_Array* target)
 {
     bool result = true;
     if (target->size >= source->size) {
@@ -959,7 +959,7 @@ bool BSTArray_CopyTo_BSTArray_BGSHeadPart_BSTArrayHeapAllocator(const Unknown_Ar
     }
     return result;
 }
-}   // namespace ns_BSTArray_CopyTo_BSTArray_BGSHeadPart_BSTArrayHeapAllocator
+}   // namespace ns_BSTArray_CopyTo_BGSHeadPart
 
 // @f4 0x140567100
 namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_ctor {
@@ -1224,7 +1224,7 @@ void* TESModelTri_scalar_deleting_dtor(void* object, uint32_t flags)
 }   // namespace ns_TESModelTri_scalar_deleting_dtor
 
 // @f4 0x140567480
-namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_Add_BGSHeadPart {
+namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
@@ -1232,7 +1232,7 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BGSHeadPart_BSTArrayHeapAllocator_Add_BGSHeadPart(PointerArray* array, void* const& item) {
+uint32_t BSTArray_BGSHeadPart_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
@@ -1244,7 +1244,7 @@ uint32_t BSTArray_BGSHeadPart_BSTArrayHeapAllocator_Add_BGSHeadPart(PointerArray
     }
     return index;
 }
-}   // namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_Add_BGSHeadPart
+}   // namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_Add
 
 // @f4 0x1405674e0
 namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_AddUninitialized {
@@ -1337,14 +1337,14 @@ TESForm* BGSHeadPartFormFactory::Create()
 // @f4 0x1405675c0
 namespace ns_BGSHeadPart_GetFormEditorID {
 extern const char *BSFixedString_QString(const void *string);
-extern const char string_2[];
+extern const char str_empty[];
 // src: RTTI for BGSHeadPart, reasoned optional fixed-string name with an empty
 // default.
 const char *GetHeadPartName(const void *part) {
   const void *name = static_cast<const uint8_t *>(part) + 0x170;
   if (BSFixedString_QString(name))
     return BSFixedString_QString(name);
-  return string_2;
+  return str_empty;
 }
 }   // namespace ns_BGSHeadPart_GetFormEditorID
 
@@ -1702,11 +1702,11 @@ void init_DEG_1_BGSHeadPart()
 // @f4 0x1429d3b50
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSHeadPart {
 extern unsigned char EmptyIdentifierSC_BGSHeadPart[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_BGSHeadPart()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BGSHeadPart, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSHeadPart, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSHeadPart
 

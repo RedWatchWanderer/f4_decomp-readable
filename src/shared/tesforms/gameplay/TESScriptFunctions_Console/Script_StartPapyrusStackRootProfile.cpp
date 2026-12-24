@@ -103,8 +103,8 @@ public:
     void PrintLine(const char* apFormat, ...);
 };
 
-extern GameVM* BSTSingletonSDMBase_pinstanceS_45;
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;
+extern GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 // src: PC_PDB_2019 0x14052e570
 class Script : public TESForm
@@ -130,14 +130,14 @@ bool Script::StartPapyrusStackRootProfile(const SCRIPT_PARAMETER* apParameters, 
     if (ParseParameters(apParameters, apCompiledParams, aOffset, apRefObject, apContainer, apScript,
                         apScriptLocals, pscriptName, &pform))
     {
-        GameScript::Profiler* pProfiler = BSTSingletonSDMBase_pinstanceS_45->GetProfiler();
+        GameScript::Profiler* pProfiler = BSTSingletonSDMBase_pinstanceS_GameVM->GetProfiler();
         if (pProfiler)
         {
             BSFixedString scriptName(pscriptName);
             // Q14: Merged length query preserves rax/rcx allocation for the GameVM/spVM load pair.
             if (pform ? scriptName.QLength() : scriptName.QLength())
             {
-                BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> spVM = BSTSingletonSDMBase_pinstanceS_45->GetVM();
+                BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> spVM = BSTSingletonSDMBase_pinstanceS_GameVM->GetVM();
                 // Q14: Merged policy query allows the compiler to hoist the vtable load before the pform branch.
                 BSScript::IObjectHandlePolicy& rPolicy =
                     pform ? spVM->GetObjectHandlePolicy() : spVM->GetObjectHandlePolicy();
@@ -148,13 +148,13 @@ bool Script::StartPapyrusStackRootProfile(const SCRIPT_PARAMETER* apParameters, 
             }
             else
             {
-                BSTSingletonSDMBase_pinstanceS_54->PrintLine("Cannot profile an empty script name");
+                BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Cannot profile an empty script name");
             }
             return true;
         }
         else
         {
-            BSTSingletonSDMBase_pinstanceS_54->PrintLine("Papyrus profiling is disabled - profile request ignored");
+            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Papyrus profiling is disabled - profile request ignored");
         }
         return true;
     }

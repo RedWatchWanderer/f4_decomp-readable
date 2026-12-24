@@ -14,7 +14,7 @@
 // @f4 0x140d55d60
 namespace ns_SceneGraph_ctor {
 uint64_t BSSceneGraph_ctor();
-uint64_t BSShaderUtil_SetCameraFOV_BSSceneGraph_float_bool_NiCamera_bool(uint64_t, float, uint8_t, uint32_t, uint8_t);
+uint64_t BSShaderUtil_SetCameraFOV_BSSceneGraph(uint64_t, float, uint8_t, uint32_t, uint8_t);
 
 extern unsigned char SceneGraph_vftable[];
 extern float fDefaultFOV_uValue_str;
@@ -26,7 +26,7 @@ uint64_t SceneGraph_ctor(uint64_t arg1)
     *reinterpret_cast<uint64_t*>(arg1 + 0x160) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint16_t*>(arg1 + 0x168) = static_cast<uint16_t>(0);
     const float value5 = fDefaultFOV_uValue_str;
-    BSShaderUtil_SetCameraFOV_BSSceneGraph_float_bool_NiCamera_bool(arg1, value5, 1, 0, static_cast<uint8_t>(0));
+    BSShaderUtil_SetCameraFOV_BSSceneGraph(arg1, value5, 1, 0, static_cast<uint8_t>(0));
     return arg1;
 }
 }   // namespace ns_SceneGraph_ctor
@@ -152,33 +152,33 @@ float SceneGraph::GetFarDistance()
 }   // namespace ns_SceneGraph_GetFarDistance
 
 // @f4 0x140d55f70
-namespace ns_lambda_5c167222_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_SceneGraph_lambda_5c167222_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_5c167222_operator_call(unsigned int* apValue, void** appObject)
+bool SceneGraph_lambda_5c167222_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_5c167222_operator_call
+}   // namespace ns_SceneGraph_lambda_5c167222_operator_call
 
 // @f4 0x140d55ff0
-namespace ns_lambda_37f96fc0_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_SceneGraph_lambda_37f96fc0_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_37f96fc0_operator_call(unsigned int* apValue, void** appObject)
+bool SceneGraph_lambda_37f96fc0_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_37f96fc0_operator_call
+}   // namespace ns_SceneGraph_lambda_37f96fc0_operator_call
 
 // @f4 0x140d56080
-namespace ns_lambda_384c81f9_operator_call {
+namespace ns_SceneGraph_lambda_384c81f9_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -190,27 +190,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_384c81f9_operator_call(void* context, Entry** item)
+bool SceneGraph_lambda_384c81f9_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_384c81f9_operator_call
+}   // namespace ns_SceneGraph_lambda_384c81f9_operator_call
 
 // @f4 0x140d560d0
-namespace ns_lambda_384c81f9_helper_func_cdecl {
+namespace ns_SceneGraph_lambda_384c81f9_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -218,48 +218,48 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_384c81f9_helper_func_cdecl(ManagedObject* const& object)
+bool SceneGraph_lambda_384c81f9_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_384c81f9_helper_func_cdecl
+}   // namespace ns_SceneGraph_lambda_384c81f9_helper_func_cdecl
 
 // @f4 0x140d56150
-namespace ns_lambda_e0ef25c5_operator_call {
+namespace ns_SceneGraph_lambda_e0ef25c5_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_e0ef25c5_operator_call(void*, void** handle)
+bool SceneGraph_lambda_e0ef25c5_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_e0ef25c5_operator_call
+}   // namespace ns_SceneGraph_lambda_e0ef25c5_operator_call
 
 // @f4 0x140d56170
-namespace ns_lambda_e0ef25c5_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_SceneGraph_lambda_e0ef25c5_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_e0ef25c5_helper_func_cdecl(void* apArg)
+bool SceneGraph_lambda_e0ef25c5_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_e0ef25c5_helper_func_cdecl
+}   // namespace ns_SceneGraph_lambda_e0ef25c5_helper_func_cdecl
 
 // @f4 0x140d561e0
 namespace ns_SceneGraph_scalar_deleting_dtor {
@@ -342,52 +342,52 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_S
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_SceneGraph
 
 // @f4 0x142aa3910
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_SceneGraph {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_SceneGraph();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SceneGraph {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SceneGraph();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_SceneGraph()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SceneGraph()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_SceneGraph);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SceneGraph);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_SceneGraph
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SceneGraph
 
 // @f4 0x142aa3920
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_SceneGraph_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_SceneGraph_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_SceneGraph {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_SceneGraph();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_SceneGraph_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_SceneGraph()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_SceneGraph_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_SceneGraph);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_SceneGraph_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_SceneGraph
 
 // @f4 0x142aa3930
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_SceneGraph_3 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_SceneGraph_3();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SceneGraph {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SceneGraph();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_SceneGraph_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SceneGraph()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_SceneGraph_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SceneGraph);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_SceneGraph_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SceneGraph
 
 // @f4 0x142aa3940
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_SceneGraph_4 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_SceneGraph_4();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_SceneGraph {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_SceneGraph();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_SceneGraph_4()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_SceneGraph()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_SceneGraph_4);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_SceneGraph);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_SceneGraph_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_SceneGraph
 
 // @f4 0x142aa3950
 namespace ns_init_SceneGraph_ms_RTTI {
@@ -407,11 +407,11 @@ void RegisterType_SceneGraph()
 // @f4 0x142aa3970
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_SceneGraph {
 extern unsigned char EmptyIdentifierSC_SceneGraph[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_SceneGraph()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_SceneGraph, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_SceneGraph, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_SceneGraph
 
@@ -451,37 +451,37 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Sce
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SceneGraph
 
 // @f4 0x142bdc4c0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_SceneGraph {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SceneGraph {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_SceneGraph()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SceneGraph()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_SceneGraph
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SceneGraph
 
 // @f4 0x142bdc4d0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_SceneGraph_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_SceneGraph {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_SceneGraph_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_SceneGraph()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_SceneGraph_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_SceneGraph
 
 // @f4 0x142bdc4e0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_SceneGraph_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SceneGraph {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_SceneGraph_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SceneGraph()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_SceneGraph_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SceneGraph
 
 // @f4 0x142bdc4f0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_SceneGraph_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_SceneGraph {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_SceneGraph_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_SceneGraph()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_SceneGraph_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_SceneGraph

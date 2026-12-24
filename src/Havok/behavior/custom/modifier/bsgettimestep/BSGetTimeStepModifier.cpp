@@ -3,7 +3,7 @@
 #include <intrin.h>
 
 // @f4 0x141f67ad0
-namespace ns_BSGetTimeStepModifier_ctor_void {
+namespace ns_BSGetTimeStepModifier_ctor {
 struct Object;
 
 struct Object
@@ -20,7 +20,7 @@ struct Object
 extern unsigned char BSGetTimeStepModifier_vftable[];
 void hkbNode_ctor_hkbNodeType(void*, int);
 
-void* BSGetTimeStepModifier_ctor_void(Object* apArg1)
+void* BSGetTimeStepModifier_ctor(Object* apArg1)
 {
     hkbNode_ctor_hkbNodeType(apArg1, 0x6f);
     apArg1->m50 = 1;
@@ -29,7 +29,7 @@ void* BSGetTimeStepModifier_ctor_void(Object* apArg1)
     (&apArg1->m0)[0] = BSGetTimeStepModifier_vftable;
     return apArg1;
 }
-}   // namespace ns_BSGetTimeStepModifier_ctor_void
+}   // namespace ns_BSGetTimeStepModifier_ctor
 
 // @f4 0x141f67b10
 namespace ns_BSGetTimeStepModifier_ctor_hkFinishLoadedObjectFlag {
@@ -87,7 +87,7 @@ GetTimeStepModifier* GetTimeStepModifier::BSGetTimeStepModifier_ctor_hkFinishLoa
 namespace ns_BSGetTimeStepModifier_cloneNode {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void* BSGetTimeStepModifier_ctor_BSGetTimeStepModifier(void* mem, void* arg);
+extern "C" void* BSGetTimeStepModifier_ctor_2(void* mem, void* arg);
 
 struct hkMemoryAllocator {
     virtual ~hkMemoryAllocator();
@@ -104,7 +104,7 @@ struct hkMemoryRouter {
 void* AllocAndConstruct(void* arg) {
     hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* mem = router->m_heap->blockAlloc(0x60);
-    return mem ? BSGetTimeStepModifier_ctor_BSGetTimeStepModifier(mem, arg) : 0;
+    return mem ? BSGetTimeStepModifier_ctor_2(mem, arg) : 0;
 }
 }   // namespace ns_BSGetTimeStepModifier_cloneNode
 
@@ -150,7 +150,7 @@ void BSGetTimeStepModifier::update(float a, float b)
 }   // namespace ns_BSGetTimeStepModifier_update
 
 // @f4 0x141f67bb0
-namespace ns_BSGetTimeStepModifier_ctor_BSGetTimeStepModifier {
+namespace ns_BSGetTimeStepModifier_ctor_2 {
 struct Object;
 struct Arg1;
 
@@ -175,11 +175,11 @@ struct Arg1
 
 extern void* hkbModifier_vftable[];
 extern void* BSGetTimeStepModifier_vftable[];
-void hkbNode_ctor_hkbNode();
+void hkbNode_ctor();
 
-Object* BSGetTimeStepModifier_ctor_BSGetTimeStepModifier(Object* apThis, Arg1* apArg1)
+Object* BSGetTimeStepModifier_ctor_2(Object* apThis, Arg1* apArg1)
 {
-	hkbNode_ctor_hkbNode();
+	hkbNode_ctor();
 	apThis->pVtable = hkbModifier_vftable;
 	apThis->u50 = (unsigned char)apArg1->u50;
 	apThis->pVtable = BSGetTimeStepModifier_vftable;
@@ -188,7 +188,7 @@ Object* BSGetTimeStepModifier_ctor_BSGetTimeStepModifier(Object* apThis, Arg1* a
 	apThis->u58 = v0;
 	return apThis;
 }
-}   // namespace ns_BSGetTimeStepModifier_ctor_BSGetTimeStepModifier
+}   // namespace ns_BSGetTimeStepModifier_ctor_2
 
 // @f4 0x141f67c10
 namespace ns_BSGetTimeStepModifier_operator_new {

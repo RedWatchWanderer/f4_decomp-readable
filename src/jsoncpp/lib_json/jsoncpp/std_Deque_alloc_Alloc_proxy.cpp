@@ -9,19 +9,19 @@ namespace std
 	__declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 }
 
-struct ContainerBase_14148ce70;
+struct ContainerBase;
 
 // std::_Container_proxy-style record: owning container + first iterator
-struct Proxy_14148ce70
+struct Proxy
 {
-	Proxy_14148ce70() : cont(0), firstIter(0) {}
+	Proxy() : cont(0), firstIter(0) {}
 
-	ContainerBase_14148ce70* cont;  // 0x00
+	ContainerBase* cont;  // 0x00
 	void* firstIter;                // 0x08
 };
 
 template <class T>
-struct Allocator_14148ce70
+struct LocalAllocator
 {
 	T* allocate(size_t count)
 	{
@@ -42,17 +42,17 @@ struct Allocator_14148ce70
 	}
 };
 
-struct ContainerBase_14148ce70
+struct ContainerBase
 {
-	Proxy_14148ce70* proxy;         // 0x00
+	Proxy* proxy;         // 0x00
 
 	void std_Deque_alloc_Alloc_proxy();  // allocate the iterator-debug proxy
 };
 
-void ContainerBase_14148ce70::std_Deque_alloc_Alloc_proxy()
+void ContainerBase::std_Deque_alloc_Alloc_proxy()
 {
-	Allocator_14148ce70<Proxy_14148ce70> alproxy;
+	LocalAllocator<Proxy> alproxy;
 	proxy = alproxy.allocate(1);
-	alproxy.construct(proxy, Proxy_14148ce70());
+	alproxy.construct(proxy, Proxy());
 	proxy->cont = this;
 }

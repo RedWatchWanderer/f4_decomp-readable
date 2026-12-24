@@ -1,4 +1,5 @@
 // Functions of game/savegame/BGSSaveLoadGame in the original source (src: PDB 1.10.155).
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -9,166 +10,10 @@
 #include "NiPoint3.h"
 #include "Setting.h"
 #include "BSSpinLock.h"
-#include <string.h>
 #include "BSSimpleList.h"
 #include <new>
-
-// @f4 0x140cdb990
-namespace ns_BGSSaveLoadGame_ctor {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-    // src: PC_PDB_2019 (bound names)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    void Deallocate(void* block, bool aligned);
-protected:
-    // src: PC_PDB_2019 (bound name)
-    static void UpdateInitState(char* instance, unsigned int* state);
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
-// BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_ctor(void* array);
-// BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_ctor(void* allocator);
-// A BSTArray on the heap.  src: PC_PDB_2019 (class name BSTArray)
-struct SaveArray {
-    SaveArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-// A hash map with open chains in one block. Each map type has its own end mark.  src: modding community (Buffout 4
-// PDB, name); layout src: reasoned
-template <uint32_t* Sentinel>
-struct BSTHashMap {
-    BSTHashMap() : capacity(0), free(0), lastFree(0), sentinel(Sentinel), entries(0) {}
-    uint64_t unknown00;
-    uint32_t unknown08;
-    uint32_t capacity;
-    uint32_t free;
-    uint32_t lastFree;
-    uint32_t* sentinel;
-    uint64_t unknown20;
-    void* entries;
-};
-// The end marks of the save game's maps (0xDEADBEEF).  src: reasoned
-extern uint32_t BSTScatterTableKernel_deadbeef_219;
-extern uint32_t BSTScatterTableKernel_deadbeef_4;
-
-// A shared, case-insensitive string.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BSFixedString();
-    ~BSFixedString();
-    const char* data;
-};
-// The save game's form ID maps.  src: PC_PDB_2019 (class name); size src: reasoned
-class BGSSaveLoadFormIDMap {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSSaveLoadFormIDMap();
-    ~BGSSaveLoadFormIDMap();
-    void* data00;
-    uint8_t pad08[0x60];
-};
-// The references a save game holds.  src: PC_PDB_2019 (class name); size src: reasoned
-class BGSSaveLoadReferencesMap {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSSaveLoadReferencesMap();
-    ~BGSSaveLoadReferencesMap();
-    void* data00;
-    uint8_t pad08[0x90];
-};
-// The forms to rebuild from every file.  src: PC_PDB_2019 (class name); size src: reasoned
-class BGSReconstructFormsInAllFilesMap {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSReconstructFormsInAllFilesMap();
-    ~BGSReconstructFormsInAllFilesMap();
-    void* data00;
-    uint8_t pad08[0x78];
-};
-// The queued sub-buffers of a save.  src: PC_PDB_2019 (class name); size src: reasoned
-class BGSSaveLoadQueuedSubBufferMap {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSSaveLoadQueuedSubBufferMap();
-    ~BGSSaveLoadQueuedSubBufferMap();
-    void* data00;
-    uint8_t pad08[0x88];
-};
-// The save game's history.  src: PC_PDB_2019 (class name); size src: reasoned
-class BGSSaveLoadHistory {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSSaveLoadHistory();
-    ~BGSSaveLoadHistory();
-    void* data00;
-    uint8_t pad08[0x10];
-};
-// The changed forms of a save game.  src: PC_PDB_2019 (class name)
-class BGSSaveLoadChangesMap {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSSaveLoadChangesMap();
-    ~BGSSaveLoadChangesMap();
-    static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
-    static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
-    void* data00;
-    uint8_t pad08[0x30];
-};
-
-// The files a save game was made with: full and small (light) files.  src: PC_PDB_2019 (class name); layout src:
-// modding community (CommonLibF4)
-struct TESFileCollection {
-    SaveArray files;        // +00
-    SaveArray smallFiles;   // +18
-};
-
-class BGSLoadFormData;
-// A save game being written or read.  src: PC_PDB_2019 (class name and layout)
-class BGSSaveLoadGame {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSSaveLoadGame();
-
-    TESFileCollection SavedFiles;                                  // +000
-    BGSSaveLoadFormIDMap WorldspaceFormIDMap;                      // +030
-    BSTHashMap<&BSTScatterTableKernel_deadbeef_219> QueuedInitPackageLocationsActorMap; // +098  (uint32_t to an actor handle)
-    SaveArray QueuedMoveToEditorLocationArray;                     // +0C8  (of reference handles)
-    BGSSaveLoadReferencesMap ReferencesMap;                        // +0E0
-    BSTHashMap<&BSTScatterTableKernel_deadbeef_4> ChangedFormIDMap;                   // +178  (uint32_t to uint32_t)
-    BGSReconstructFormsInAllFilesMap ReconstructForms;             // +1A8
-    BGSSaveLoadQueuedSubBufferMap QueuedSubBuffersMap;             // +228
-    BGSSaveLoadFormIDMap FormIDMap;                                // +2B8
-    BGSSaveLoadHistory History;                                    // +320
-    SaveArray FormDataArray;                                       // +338  (of BGSLoadFormData pointers)
-    BGSSaveLoadChangesMap* pChangesMap;                            // +350
-    BGSSaveLoadChangesMap* pOldChangesMap;                         // +358
-    uint32_t iGlobalFlags;                                         // +360
-    uint8_t cCurrentMinorVersion;                                  // +364
-    BSFixedString SavedGameVersion;                                // +368
-};
-
-// Builds an empty save game and its changed-forms map.
-// src: PC_PDB_2019 0x140cdb990
-BGSSaveLoadGame::BGSSaveLoadGame() : pOldChangesMap(0), iGlobalFlags(0), cCurrentMinorVersion(0xff)
-{
-    iGlobalFlags |= 1;
-    pChangesMap = new BGSSaveLoadChangesMap;
-}
-}   // namespace ns_BGSSaveLoadGame_ctor
+#include "BSScrapArray.h"
+#include <string.h>
 
 // @f4 0x140cdc280
 namespace ns_BGSSaveLoadGame_InitForms {
@@ -243,7 +88,7 @@ public:
 };
 extern IOManager *pIOManager_2;
 extern TES *tes_2;
-extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern long SaveLoadInitFormsLock;
 extern __declspec(thread) unsigned BGSSaveLoadGame_iThreadSpecificFlags;
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -264,8 +109,8 @@ extern void BGSSaveLoadChangesMap_AddChangeFlags(BGSSaveLoadChangesMap *self, un
                           class BGSChangeFlags aiChangeFlags);
 extern void BGSSaveLoadGame_UnloadForm(BGSSaveLoadGame *self, class TESForm *apForm,
                           bool abUnloadWhileLoadingSaveGame);
-extern void TESObjectCELL_RemoveReference_TESObjectREFR(TESObjectCELL *self, class TESObjectREFR *apRef);
-extern void DeferredDeleter_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5(const ReferenceHandle &ahRef);
+extern void TESObjectCELL_RemoveReference(TESObjectCELL *self, class TESObjectREFR *apRef);
+extern void DeferredDeleter_Add_BSPointerHandle(const ReferenceHandle &ahRef);
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
 extern void MemoryManager_Deallocate(MemoryManager *self, void *apMem,
                           bool abAlignmentRequired);
@@ -379,7 +224,7 @@ void BGSSaveLoadGame::InitForms(bool abLoadModels) {
           TESObjectREFR *ref = BGSLoadFormData_GetReference(&lfb);
           if (!ref->HasFlag(14) && ref->formID) {
             bool addChange = true;
-            if (ref->HasFlag(5) && TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_17, ref->formID)) {
+            if (ref->HasFlag(5) && TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, ref->formID)) {
               TESObjectREFR *reference = ref->methods->AsReference(ref);
               addChange = reference && TESObjectREFR_GetRefPersists(reference);
             }
@@ -390,9 +235,9 @@ void BGSSaveLoadGame::InitForms(bool abLoadModels) {
           }
           BGSSaveLoadGame_UnloadForm(this, ref, true);
           if (ref->parentCell)
-            TESObjectCELL_RemoveReference_TESObjectREFR(ref->parentCell, ref);
+            TESObjectCELL_RemoveReference(ref->parentCell, ref);
           ref->flags &= ~0x200000u;
-          DeferredDeleter_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5(ref->GetHandle());
+          DeferredDeleter_Add_BSPointerHandle(ref->GetHandle());
         } else {
           form->flags &= ~0x200000u;
         }
@@ -718,20 +563,20 @@ struct ScopedSaveLoadMemContext
     uint32_t uiPrevContext;
 
     explicit ScopedSaveLoadMemContext(uint32_t auiContext)
-        : uiPrevContext(etMemContextS_2)
+        : uiPrevContext(etMemContextS)
     {
-        etMemContextS_2 = auiContext;
+        etMemContextS = auiContext;
     }
 
     ~ScopedSaveLoadMemContext()
     {
-        etMemContextS_2 = uiPrevContext;
+        etMemContextS = uiPrevContext;
     }
 };
 
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
-extern BGSSaveLoadManager* pSaveLoadManager_2;
-extern Main* appMain_2;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+extern BGSSaveLoadManager* pSaveLoadManager;
+extern Main* appMain;
 
 static const uint32_t kMemContext_SaveLoad = 0x58;
 static const uint8_t kFormType_Actor = 0x41;
@@ -746,12 +591,12 @@ void BGSSaveLoadGame::UnloadForm(TESForm* apForm, bool abUnloadWhileLoadingSaveG
         return;
     }
 
-    if (BSTSingletonSDMBase_pinstanceS_17->bClearingData)
+    if (BSTSingletonSDMBase_pinstanceS_TESDataHandler->bClearingData)
     {
         return;
     }
 
-    if (appMain_2->bQuitGame)
+    if (appMain->bQuitGame)
     {
         return;
     }
@@ -789,7 +634,7 @@ void BGSSaveLoadGame::UnloadForm(TESForm* apForm, bool abUnloadWhileLoadingSaveG
             uiFormID,
             changes.ChangeFlags,
             eFormType,
-            pSaveLoadManager_2->GetMinorVersion());
+            pSaveLoadManager->GetMinorVersion());
         saveFormBuffer.pForm = apForm;
 
         if (!apForm->CheckSaveGame(&saveFormBuffer))
@@ -1091,358 +936,6 @@ void BGSSaveLoadGame::RemoveChanges(TESForm* apForm)
 }
 }   // namespace ns_BGSSaveLoadGame_RemoveChanges
 
-// @f4 0x140cde4f0
-namespace ns_BGSSaveLoadGame_SaveGame {
-extern __declspec(thread) uint32_t etMemContextS_2;
-
-enum MEM_CONTEXT { MEM_CONTEXT_SAVELOAD = 0x58 };
-
-class AutoMemContext
-{
-public:
-    AutoMemContext(MEM_CONTEXT aeContext, bool abForce, const char* apFile, int aiLine)
-    {
-        ePrevious = (MEM_CONTEXT)etMemContextS_2;
-        etMemContextS_2 = aeContext;
-    }
-    ~AutoMemContext() { etMemContextS_2 = ePrevious; }
-    MEM_CONTEXT ePrevious;
-};
-
-class BSScrapArrayAllocator {
-public:
-    void Deallocate();
-
-    void* pHeap;
-    void* pBuffer;
-    uint32_t uiBufferSize;
-};
-
-void BSTArrayBase_ctor(BSTArrayBase* apArray);
-void BSTArrayBase_dtor(BSTArrayBase* apArray);
-bool BSTArrayBase_InitialReserve(BSTArrayBase* apArray, const BSTArrayBase::IAllocatorFunctor& aFunctor, uint32_t auiCount, uint32_t auiItemSize);
-
-template <class T>
-class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    BSScrapArray(uint32_t auiCount)
-    {
-        pHeap = 0;
-        pBuffer = 0;
-        uiBufferSize = 0;
-        BSTArrayBase_ctor(this);
-        BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-        BSTArrayBase_InitialReserve(this, functor, auiCount, sizeof(T));
-    }
-    ~BSScrapArray()
-    {
-        if (pBuffer) {
-            BSScrapArrayAllocator::Deallocate();
-            size = 0;
-        }
-        BSTArrayBase_dtor(this);
-    }
-    T& operator[](uint32_t auiIndex) { return ((T*)pBuffer)[auiIndex]; }
-};
-
-class TESForm;
-class BGSSaveFormBuffer;
-class BGSSaveLoadFile;
-
-class BGSChangeFlags {
-public:
-    uint32_t uiFlags;
-};
-
-class BGSUnloadedFormBuffer {
-public:
-    void Save(BGSSaveLoadFile* apFile, uint32_t auiFormID, BGSChangeFlags aFlags);
-
-    void* pBuffer;
-};
-
-class BGSFormChanges {
-public:
-    BGSFormChanges() { ChangeFlags.uiFlags = 0; UnloadedBuffer.pBuffer = 0; }
-
-    BGSChangeFlags ChangeFlags;
-    BGSUnloadedFormBuffer UnloadedBuffer;
-};
-
-class TESForm {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
-    virtual void Unk0D();
-    virtual void Unk0E();
-    virtual void Unk0F();
-    virtual bool FindInFileFast(BGSSaveFormBuffer* apBuffer);
-    virtual void SaveGame(BGSSaveFormBuffer* apBuffer);
-
-    static TESForm* GetFormByNumericID(uint32_t auiFormID);
-
-    char pad008[0x12];
-    uint8_t cFormType;
-};
-
-enum ENUM_FORM_ID {};
-
-class BGSSaveGameBuffer {
-public:
-    virtual ~BGSSaveGameBuffer();
-
-    char* pBuffer;
-    uint32_t uiBufferSize;
-    uint32_t uiBufferPosition;
-};
-
-#pragma pack(push, 1)
-class BGSSaveFormHeader {
-public:
-    uint8_t cRefID[3];
-    BGSChangeFlags ChangeFlags;
-    uint8_t cFormIDType;
-    uint8_t cVersion;
-};
-#pragma pack(pop)
-
-class BGSSaveFormBuffer : public BGSSaveGameBuffer {
-public:
-    BGSSaveFormBuffer();
-
-    void Save(BGSSaveLoadFile* apFile, bool abCompress);
-    void SetHeader(uint32_t auiFormID, BGSChangeFlags aFlags, ENUM_FORM_ID aeFormType, uint8_t acVersion);
-
-    BGSSaveFormHeader Header;
-    char pad023[5];
-    TESForm* pForm;
-    char pad030[8];
-};
-
-class BGSSaveLoadFile {
-public:
-    uint64_t Write(const void* apData, uint64_t auiSize);
-    uint32_t GetFilePosition();
-
-    char pSaveFileName[260];
-};
-
-void SaveGameDataToFileFunction(BGSSaveLoadFile* apFile, void* apData, uint32_t auiSize);
-void BGSSaveLoadFile_SeekSet(BGSSaveLoadFile* apFile, uint32_t auiPosition);
-const char* GetBuildVersion();
-void SaveGameStringToFile(BGSSaveLoadFile* apFile, const char* apString);
-void SaveGameWarning(const char* apFormat, ...);
-
-class BGSSaveLoadManager {
-public:
-    void GetFullFileName(const char* apFileName, char* apFullName);
-    uint8_t GetMinorVersion();
-    void GetVersionInfo(char* apBuffer, uint32_t auiSize);
-};
-
-extern BGSSaveLoadManager* pSaveLoadManager_2;
-
-class BGSSaveLoadGlobalData {
-public:
-    static uint32_t SaveGlobalDataRange(BGSSaveLoadFile* apFile, uint32_t auiFirst, uint32_t auiLast);
-};
-
-enum INITIAL_DATA_TYPE {};
-
-class BGSSaveLoadInitialData {
-public:
-    static INITIAL_DATA_TYPE SaveInitialData(BGSSaveFormBuffer* apBuffer, TESForm* apForm, BGSChangeFlags aFlags);
-};
-
-class BGSSaveLoadHistory {
-public:
-    void AddNote(const char* apFormat, ...);
-    void Save(BGSSaveLoadFile* apFile);
-
-    char pad000[0x18];
-};
-
-class BGSSaveLoadFormIDMap {
-public:
-    void Save(BGSSaveLoadFile* apFile);
-
-    char pad000[0x68];
-};
-
-class Main {
-public:
-    static bool CheckForExit();
-};
-
-struct SaveForm {
-    uint32_t uiChangeFlags;
-    uint32_t uiFormID;
-};
-
-struct GatherSaveFormsFunctor {
-    GatherSaveFormsFunctor(uint32_t auiCount) : SaveForms(auiCount) {}
-
-    BSScrapArray<SaveForm> SaveForms;
-};
-
-int SortSaveForms(const SaveForm& aLeft, const SaveForm& aRight);
-uint32_t ArrayPartitionRecursive_BGSSaveLoadGame(BSScrapArray<SaveForm>& aArray, int (*apCompare)(const SaveForm&, const SaveForm&), uint32_t auiLow, uint32_t auiHigh);
-void ArrayQuickSortRecursive_BGSSaveLoadGame(BSScrapArray<SaveForm>& aArray, int (*apCompare)(const SaveForm&, const SaveForm&), uint32_t auiLow, uint32_t auiHigh);
-
-class BGSSaveLoadChangesMap {
-public:
-    bool GetChanges(uint32_t auiFormID, BGSFormChanges& aChanges);
-    void SetChangeFlags(uint32_t auiFormID, BGSChangeFlags aFlags);
-    bool RemoveChanges(uint32_t auiFormID);
-    bool RemoveChangeFlags(uint32_t auiFormID, BGSChangeFlags aFlags);
-
-    uint32_t GetCount() const { return uiCapacity - uiFree; }
-
-    void* pVtable;
-    uint32_t uiPad08;
-    uint32_t uiCapacity;
-    uint32_t uiFree;
-};
-
-void BSTScatterTableBase_ForEachImpl_GatherSaveFormsFunctor(void* apTable, GatherSaveFormsFunctor& aFunctor);
-
-struct SaveFileInfo {
-    uint32_t uiFormIDArrayCountOffset;
-    uint32_t uiUnknownTable3Offset;
-    uint32_t uiGlobalDataTable1Offset;
-    uint32_t uiGlobalDataTable2Offset;
-    uint32_t uiChangedFormsOffset;
-    uint32_t uiGlobalDataTable3Offset;
-    uint32_t uiGlobalDataTable1Count;
-    uint32_t uiGlobalDataTable2Count;
-    uint32_t uiGlobalDataTable3Count;
-    uint32_t uiChangedFormCount;
-    uint32_t uiUnused[15];
-};
-
-class BGSSaveLoadGame {
-protected:
-    void SavePluginList(BGSSaveLoadFile* apFile);
-    void SaveGame(BGSSaveLoadFile* apFile, bool aCompress);
-
-public:
-    char pad000[0x30];
-    BGSSaveLoadFormIDMap WorldspaceFormIDMap;
-    char pad098[0x220];
-    BGSSaveLoadFormIDMap FormIDMap;
-    BGSSaveLoadHistory History;
-    char pad338[0x18];
-    BGSSaveLoadChangesMap* pChangesMap;
-    BGSSaveLoadChangesMap* pOldChangesMap;
-    uint32_t iGlobalFlags;
-};
-
-void BGSSaveLoadGame::SaveGame(BGSSaveLoadFile* apFile, bool aCompress)
-{
-    AutoMemContext context(MEM_CONTEXT_SAVELOAD, false, 0, 0);
-    iGlobalFlags |= 4;
-
-    char psaveFileName[260];
-    char pversionInfo[260];
-    pSaveLoadManager_2->GetFullFileName(apFile->pSaveFileName, psaveFileName);
-    pSaveLoadManager_2->GetVersionInfo(pversionInfo, 260);
-    History.AddNote("***Saving game: %s (%s)", psaveFileName, pversionInfo);
-
-    uint8_t cminorVersion = pSaveLoadManager_2->GetMinorVersion();
-    SaveGameDataToFileFunction(apFile, &cminorVersion, 1);
-    SaveGameStringToFile(apFile, GetBuildVersion());
-    SavePluginList(apFile);
-
-    uint32_t uiInfoPosition = apFile->GetFilePosition();
-    SaveFileInfo formInfo;
-    memset(&formInfo, 0, sizeof(formInfo));
-    apFile->Write(&formInfo, sizeof(formInfo));
-
-    formInfo.uiGlobalDataTable1Offset = apFile->GetFilePosition();
-    formInfo.uiGlobalDataTable1Count = BGSSaveLoadGlobalData::SaveGlobalDataRange(apFile, 0, 12);
-    formInfo.uiGlobalDataTable2Offset = apFile->GetFilePosition();
-    formInfo.uiGlobalDataTable2Count = BGSSaveLoadGlobalData::SaveGlobalDataRange(apFile, 100, 118);
-    formInfo.uiChangedFormsOffset = apFile->GetFilePosition();
-
-    BGSSaveFormBuffer saveFormBuffer;
-    GatherSaveFormsFunctor saveFormsFunctor(pChangesMap->GetCount());
-    BSTScatterTableBase_ForEachImpl_GatherSaveFormsFunctor(&pChangesMap->uiPad08, saveFormsFunctor);
-
-    BSScrapArray<SaveForm>& forms = saveFormsFunctor.SaveForms;
-    if (forms.size > 1) {
-        uint32_t uiLast = forms.size - 1;
-        if (uiLast != 0) {
-            uint32_t uiPivot = ArrayPartitionRecursive_BGSSaveLoadGame(forms, SortSaveForms, 0, uiLast);
-            if (uiPivot != 0)
-                ArrayQuickSortRecursive_BGSSaveLoadGame(forms, SortSaveForms, 0, uiPivot - 1);
-            if (uiPivot < forms.size - 1)
-                ArrayQuickSortRecursive_BGSSaveLoadGame(forms, SortSaveForms, uiPivot + 1, uiLast);
-        }
-    }
-
-    for (uint32_t i = 0; i < forms.size; ++i) {
-        Main::CheckForExit();
-        uint32_t uiFormID = forms[i].uiFormID;
-        BGSFormChanges changes;
-        pChangesMap->GetChanges(uiFormID, changes);
-        if (changes.UnloadedBuffer.pBuffer) {
-            changes.UnloadedBuffer.Save(apFile, uiFormID, changes.ChangeFlags);
-            ++formInfo.uiChangedFormCount;
-        } else {
-            TESForm* pForm = TESForm::GetFormByNumericID(uiFormID);
-            if (pForm) {
-                saveFormBuffer.uiBufferPosition = 0;
-                ENUM_FORM_ID eFormType = (ENUM_FORM_ID)pForm->cFormType;
-                saveFormBuffer.SetHeader(uiFormID, changes.ChangeFlags, eFormType, pSaveLoadManager_2->GetMinorVersion());
-                saveFormBuffer.pForm = pForm;
-                if (!pForm->FindInFileFast(&saveFormBuffer)) {
-                    pChangesMap->RemoveChanges(uiFormID);
-                } else {
-                    uint32_t uiAdded = saveFormBuffer.Header.ChangeFlags.uiFlags & ~changes.ChangeFlags.uiFlags;
-                    if (uiAdded) {
-                        changes.ChangeFlags.uiFlags |= uiAdded;
-                        pChangesMap->SetChangeFlags(uiFormID, changes.ChangeFlags);
-                    }
-                    BGSChangeFlags removed;
-                    removed.uiFlags = changes.ChangeFlags.uiFlags & ~saveFormBuffer.Header.ChangeFlags.uiFlags;
-                    if (removed.uiFlags && pChangesMap->RemoveChangeFlags(uiFormID, removed))
-                        continue;
-                    BGSSaveLoadInitialData::SaveInitialData(&saveFormBuffer, pForm, changes.ChangeFlags);
-                    pForm->SaveGame(&saveFormBuffer);
-                    saveFormBuffer.Save(apFile, aCompress);
-                    ++formInfo.uiChangedFormCount;
-                }
-            } else {
-                SaveGameWarning("Could not find form %08X with change flags %08X during BGSSaveLoadGame::SaveGame()", uiFormID, changes.ChangeFlags.uiFlags);
-            }
-        }
-    }
-
-    formInfo.uiGlobalDataTable3Offset = apFile->GetFilePosition();
-    formInfo.uiGlobalDataTable3Count = BGSSaveLoadGlobalData::SaveGlobalDataRange(apFile, 1000, 1008);
-    formInfo.uiFormIDArrayCountOffset = apFile->GetFilePosition();
-    FormIDMap.Save(apFile);
-    WorldspaceFormIDMap.Save(apFile);
-    formInfo.uiUnknownTable3Offset = apFile->GetFilePosition();
-    History.AddNote("---Finished saving game: %s", psaveFileName);
-    History.Save(apFile);
-    BGSSaveLoadFile_SeekSet(apFile, uiInfoPosition);
-    apFile->Write(&formInfo, sizeof(formInfo));
-    iGlobalFlags &= ~4;
-}
-}   // namespace ns_BGSSaveLoadGame_SaveGame
-
 // @f4 0x140cdf570
 namespace ns_BGSSaveLoadGame_SavePluginList {
 class BGSSaveLoadFile;
@@ -1591,7 +1084,7 @@ public:
     TESFileCollection CompiledFileCollection;
 };
 
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17; // TESDataHandler::pinstanceS
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler; // TESDataHandler::pinstanceS
 
 class BGSSaveLoadGame
 {
@@ -1603,7 +1096,7 @@ protected:
 void BGSSaveLoadGame::SavePluginList(BGSSaveLoadFile* apFile)
 {
     BGSSaveGameBuffer saveBuffer;
-    TESDataHandler* pDataHandler = BSTSingletonSDMBase_pinstanceS_17;
+    TESDataHandler* pDataHandler = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
     unsigned char scount = (unsigned char)pDataHandler->CompiledFileCollection.files.size;
     saveBuffer.SaveData(&scount, 1, 0);
@@ -1646,8 +1139,8 @@ public:
 };
 class TESFile { public: bool IsCompiledFile() const; };
 class TESDataHandler { public: TESFile *GetListFile(const char *); };
-extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_17;
-extern const char string_756[];
+extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+extern const char str_Cannot_find_file_s_referenced_in_the_sav[];
 extern void SaveGameWarning(const char *,...);
 extern const void *BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[], *BSTArrayBase_IAllocatorFunctor_vftable[], *BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 struct ArrayAllocation { const void **vtable; void *allocator; };
@@ -1699,12 +1192,12 @@ bool BGSSaveLoadGame::LoadPluginList(BGSSaveLoadFile *apFile,BSScrapArray<BSFixe
     char pfileName[260];
     for (unsigned char i=0;i<ccount;++i) {
         loadBuffer.LoadStringA(pfileName);
-        TESFile *file=BSTSingletonSDMBase_pinstanceS_17->GetListFile(pfileName);
+        TESFile *file=BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetListFile(pfileName);
         if (file && file->IsCompiledFile()) SavedFiles.FileA.Add(file);
         else {
             success=false;
             SavedFiles.FileA.Add(0);
-            SaveGameWarning(string_756,pfileName);
+            SaveGameWarning(str_Cannot_find_file_s_referenced_in_the_sav,pfileName);
             arMissingFilesA.Add(BSFixedString(pfileName));
         }
     }
@@ -1713,12 +1206,12 @@ bool BGSSaveLoadGame::LoadPluginList(BGSSaveLoadFile *apFile,BSScrapArray<BSFixe
         loadBuffer.LoadDataEndian(&scount,sizeof(scount),sizeof(scount));
         for (unsigned short i=0;i<scount;++i) {
             loadBuffer.LoadStringA(pfileName);
-            TESFile *file=BSTSingletonSDMBase_pinstanceS_17->GetListFile(pfileName);
+            TESFile *file=BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetListFile(pfileName);
             if (file && file->IsCompiledFile()) SavedFiles.SmallFileA.Add(file);
             else {
                 success=false;
                 SavedFiles.SmallFileA.Add(0);
-                SaveGameWarning(string_756,pfileName);
+                SaveGameWarning(str_Cannot_find_file_s_referenced_in_the_sav,pfileName);
                 arMissingFilesA.Add(BSFixedString(pfileName));
             }
         }
@@ -1964,7 +1457,7 @@ void BGSSaveLoadGame::PerformQueuedMoveToEditorLocations()
 }   // namespace ns_BGSSaveLoadGame_PerformQueuedMoveToEditorLocations
 
 // @f4 0x140ce0ed0
-namespace ns_BSTArray_ConstructItems_u_int_u_int_u_int_BGSFormChanges {
+namespace ns_BSTArray_ConstructItems_SaveForm {
 class TESForm;
 class TESObjectREFR;
 struct TESFormVTable {
@@ -2027,16 +1520,177 @@ void BSTArray<SaveForm, BSScrapArrayAllocator>::ConstructItems<unsigned, BGSForm
     for (unsigned i = 0; i < aiCount; ++i, ++item)
         new (item) SaveForm(aP0, aP1);
 }
-}   // namespace ns_BSTArray_ConstructItems_u_int_u_int_u_int_BGSFormChanges
+}   // namespace ns_BSTArray_ConstructItems_SaveForm
+
+// @f4 0x140ce10f0
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BSTScatterTableBase_ForEachImpl_GatherChangedFormsFunctor {
+#define BSTARRAY_SPECIAL_MEMBERS
+
+class BGSFormChanges {
+public:
+    unsigned int changeFlags;
+    struct Buffer {
+        void* data;
+    } buffer;
+};
+
+extern "C" unsigned int BGSUnloadedFormBuffer_QBufferOffset(const BGSFormChanges::Buffer* buffer);
+
+template <class First, class Second>
+struct BSTTuple {
+    First first;
+    Second second;
+
+    BSTTuple(const First& first, const Second& second)
+        : first(first), second(second) {}
+
+    BSTTuple(const BSTTuple& other)
+        : first(other.first), second(other.second) {}
+};
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    unsigned int Add(const T& item) {
+        const unsigned int capacity = this->capacity;
+        unsigned int index;
+        {
+            BSTArrayAllocatorFunctor<Allocator> allocator(this);
+            index = AddUninitialized(allocator, capacity, sizeof(T));
+        }
+        if (index != static_cast<unsigned int>(-1))
+            new (static_cast<T*>(this->data) + index) T(item);
+        return index;
+    }
+};
+
+template <class T>
+class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {};
+
+struct BSTScatterTableDefaultKVStorage {};
+
+template <class Key>
+struct BSTScatterTableDefaultHashPolicy {};
+
+template <class Entry>
+struct BSTScatterTableHeapAllocator {};
+
+template <class Key, class Value, class Storage>
+struct BSTScatterTableEntry {
+    Key key;
+    Value value;
+    BSTScatterTableEntry* next;
+};
+
+template <class Key, class Value, class Storage, class Hash, class Allocator,
+          unsigned int Alignment>
+struct BSTScatterTableTraits {
+    typedef BSTScatterTableEntry<Key, Value, Storage> entry_type;
+    typedef Allocator allocator_type;
+};
+
+template <class Traits>
+class BSTScatterTableKernel {
+protected:
+    typedef typename Traits::entry_type Entry;
+
+    unsigned char tableState[4];
+    unsigned int capacity;
+    unsigned char kernelState[0x11];
+};
+
+template <class Traits>
+class BSTScatterTableBase : public BSTScatterTableKernel<Traits>,
+                            private Traits::allocator_type {
+    typedef typename BSTScatterTableKernel<Traits>::Entry Entry;
+
+    Entry* entries;
+
+    struct iterator {
+        const Entry* current;
+        const Entry* limit;
+
+        iterator(const Entry* entries, unsigned int capacity)
+            : current(0), limit(0) {
+            if (entries) {
+                limit = entries + capacity;
+                current = entries;
+                bool done;
+                do {
+                    done = current >= limit || current->next;
+                    if (!done)
+                        ++current;
+                } while (!done);
+            }
+        }
+
+        explicit iterator(const Entry* last) : current(last), limit(last) {}
+
+        const Entry& operator*() const { return *current; }
+
+        bool operator!=(const iterator& other) const {
+            return current != other.current;
+        }
+
+        iterator& operator++() {
+            do {
+                ++current;
+            } while (current < limit && !current->next);
+            return *this;
+        }
+    };
+
+    iterator begin() const {
+        return iterator(entries, this->capacity);
+    }
+
+    iterator end() const {
+        return iterator(entries ? entries + this->capacity : 0);
+    }
+
+protected:
+    template <class Functor>
+    void ForEachImpl(Functor& aFunctor) const;
+};
+
+typedef BSTScatterTableEntry<unsigned int, BGSFormChanges,
+                             BSTScatterTableDefaultKVStorage> FormChangesEntry;
+typedef BSTScatterTableTraits<unsigned int, BGSFormChanges,
+                              BSTScatterTableDefaultKVStorage,
+                              BSTScatterTableDefaultHashPolicy<unsigned int>,
+                              BSTScatterTableHeapAllocator<FormChangesEntry>, 8> FormChangesTraits;
+typedef BSTTuple<unsigned int, unsigned int> ChangedForm;
+
+struct GatherChangedFormsFunctor {
+    BSScrapArray<ChangedForm> FormArray;
+
+    void operator()(const FormChangesEntry& entry) {
+        const unsigned int formID = entry.key;
+        const unsigned int size = BGSUnloadedFormBuffer_QBufferOffset(&entry.value.buffer);
+        FormArray.Add(ChangedForm(formID, size));
+    }
+};
+
+// src: PC_PDB_2019 0x140ce10f0
+template <>
+template <>
+void BSTScatterTableBase<FormChangesTraits>::ForEachImpl<GatherChangedFormsFunctor>(
+    GatherChangedFormsFunctor& aFunctor) const {
+    for (const auto& entry : *this)
+        aFunctor(entry);
+}
+}   // namespace ns_BSTScatterTableBase_ForEachImpl_GatherChangedFormsFunctor
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x140ce1980
 namespace ns_BGSSaveLoadChangesMap_SafeConditionalRemoveAt_ShouldRemoveFormFunctor {
 struct Object;
 
 void BSReadWriteLock_LockForWrite(void*);
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int*, unsigned int, unsigned int);
+void BSCRC32_GenerateCRC_2(unsigned int*, unsigned int, unsigned int);
 void BSReadWriteLock_UnlockWrite(void*);
-bool BSTScatterTableKernel_ConditionalRemoveAt_BGSSaveLoadGame_3(void*, void*, unsigned int, unsigned int*, void*);
+bool BSTScatterTableKernel_ConditionalRemoveAt_ShouldRemoveFormFunctor(void*, void*, unsigned int, unsigned int*, void*);
 
 struct Guard
 {
@@ -2053,15 +1707,15 @@ bool BGSSaveLoadChangesMap_SafeConditionalRemoveAt_ShouldRemoveFormFunctor(Objec
     BSReadWriteLock_LockForWrite(guard.pLock);
     uint8_t* base = (uint8_t*)obj + 8;
     unsigned int crc;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&crc, id, 0);
+    BSCRC32_GenerateCRC_2(&crc, id, 0);
     void* data = *(void**)(base + 0x20);
-    bool result = BSTScatterTableKernel_ConditionalRemoveAt_BGSSaveLoadGame_3(base, data, crc, &formID, handler);
+    bool result = BSTScatterTableKernel_ConditionalRemoveAt_ShouldRemoveFormFunctor(base, data, crc, &formID, handler);
     return result;
 }
 }   // namespace ns_BGSSaveLoadChangesMap_SafeConditionalRemoveAt_ShouldRemoveFormFunctor
 
 // @f4 0x140ce1aa0
-namespace ns_BSTScatterTableKernel_SetAt_BGSSaveLoadGame {
+namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSSaveLoadGame {
 struct HandleVal {
     uint32_t raw;
     HandleVal() : raw(0) {}
@@ -2078,8 +1732,8 @@ struct ScatterEntry {
 };
 
 struct ScatterTable;
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BGSSaveLoadGame(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* outHash, uint32_t key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSTScatterTableTraits_uint_BSPointerHandle_Actor(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
 struct ScatterTable {
     uint32_t flagsOrReserved;
@@ -2112,10 +1766,10 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint32_t* k
             } while (cur != sentinel);
 
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSSaveLoadGame(this, entries);
+                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSTScatterTableTraits_uint_BSPointerHandle_Actor(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_u_int_u_int_u_int(&existingHash, entry->key, 0);
+                    BSCRC32_GenerateCRC_2(&existingHash, entry->key, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
                         new (freeEntry) ScatterEntry(*key, *value, entry->next);
@@ -2135,7 +1789,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint32_t* k
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSSaveLoadGame
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSSaveLoadGame
 
 // @f4 0x140ce2ca0
 namespace ns_BGSSaveLoadReferencesMap_AddMovedReference {
@@ -2161,7 +1815,7 @@ struct LockGuard {
     BSSpinLock* target;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(Key* result, uint32_t id, uint32_t seed);
+void BSCRC32_GenerateCRC_2(Key* result, uint32_t id, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSAnimationSubGraphDataSingleton(HashTable* table, void* first, uint32_t hash, uint32_t* key, uint32_t* value, void* extra);
 void BSTScatterTableBase_Rehash_BGSAnimationSubGraphDataSingleton(HashTable* table);
 
@@ -2172,7 +1826,7 @@ void BGSSaveLoadReferencesMap_AddMovedReference(SaveLoadReferencesMap* map, uint
     uint32_t entry = id;
     LockGuard guard(&map->lock);
     HashTable* table = &map->table;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&key, entry, 0);
+    BSCRC32_GenerateCRC_2(&key, entry, 0);
     uint32_t hash = key.value;
     while (!BSTScatterTableKernel_SetAt_BGSAnimationSubGraphDataSingleton(table, table->field_20, hash, &id, &id, &previous))
         BSTScatterTableBase_Rehash_BGSAnimationSubGraphDataSingleton(table);
@@ -2182,7 +1836,7 @@ void BGSSaveLoadReferencesMap_AddMovedReference(SaveLoadReferencesMap* map, uint
 }   // namespace ns_BGSSaveLoadReferencesMap_AddMovedReference
 
 // @f4 0x140ce2d70
-namespace ns_BGSSaveLoadReferencesMap_AddReference_u_int_u_int {
+namespace ns_BGSSaveLoadReferencesMap_AddReference_BGSSaveLoadGame {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
 inline void UnlockSpinLock(BSSpinLock* lock) {
@@ -2227,7 +1881,7 @@ void DetectionManager::BGSSaveLoadReferencesMap_AddReference(uint32_t a, uint32_
     BSAutoLock locker(&lock);
     BGSCellNumericIDArrayMap_AddReference(reinterpret_cast<DetectionData*>(data), a, b);
 }
-}   // namespace ns_BGSSaveLoadReferencesMap_AddReference_u_int_u_int
+}   // namespace ns_BGSSaveLoadReferencesMap_AddReference_BGSSaveLoadGame
 
 // @f4 0x140ce3500
 namespace ns_BGSSaveLoadReferencesMap_GetMovedReference {
@@ -2258,12 +1912,12 @@ struct Self {
     BSSpinLock lock;
 };
 
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* out, uint32_t key, uint32_t seed);
+extern void BSCRC32_GenerateCRC_2(uint32_t* out, uint32_t key, uint32_t seed);
 
 bool BGSSaveLoadReferencesMap_GetMovedReference(Self* self, uint32_t key) {
     LockGuard guard(&self->lock);
     uint32_t h;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&h, key, 0);
+    BSCRC32_GenerateCRC_2(&h, key, 0);
     Entry* found = 0;
     if (self->entries) {
         Entry* e = &self->entries[h & (self->capacity - 1)];

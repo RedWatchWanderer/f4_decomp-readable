@@ -5,6 +5,8 @@
 #include <string.h>
 #include <new>
 #include <stdint.h>
+#include <windows.h>
+#include <stdio.h>
 
 // @f4 0x141b2f9b0
 namespace ns_BSInputDevice_GetButtonNameFromID {
@@ -26,8 +28,8 @@ struct HashTable
     HashEntry* entries;     // 0x20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
-void BSFixedStringCS_operator_assign_BSFixedString(void* out, void* value);
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
+void BSFixedStringCS_operator_assign(void* out, void* value);
 
 inline HashEntry* Find(HashTable* table, HashEntry* entries, uint32_t hash, uint32_t key)
 {
@@ -63,11 +65,11 @@ bool Owner::BSInputDevice_GetButtonNameFromID(uint32_t id, void* out)
 {
     uint32_t key = id;
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
     HashEntry* entry = Find(&table, table.entries, hash, key);
     bool found = entry != 0;
     if (found)
-        BSFixedStringCS_operator_assign_BSFixedString(out, entry->value);
+        BSFixedStringCS_operator_assign(out, entry->value);
     return found;
 }
 }   // namespace ns_BSInputDevice_GetButtonNameFromID
@@ -166,7 +168,7 @@ struct Object;
 struct Arg2;
 struct Value2;
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int*, unsigned int, unsigned int);
+void BSCRC32_GenerateCRC_2(unsigned int*, unsigned int, unsigned int);
 
 struct HashEntry0
 {
@@ -195,7 +197,7 @@ struct HashIter0
 inline HashIter0 Find(HashTable0& aTable, const unsigned int& arKey)
 {
 	unsigned int hash;
-	BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, arKey, 0);
+	BSCRC32_GenerateCRC_2(&hash, arKey, 0);
 	HashEntry0* result = 0;
 	if (aTable.entries)
 	{
@@ -318,7 +320,7 @@ struct Localm38
 	char pad00[0x30];
 };
 
-void BSResourceNiBinaryStream_ctor_char_bool_BSResource_Location_bool(void*, unsigned __int64, unsigned int, unsigned int, unsigned char);
+void BSResourceNiBinaryStream_ctor_char(void*, unsigned __int64, unsigned int, unsigned int, unsigned char);
 unsigned char BSInputDevice_LoadButtonInfoFromStream_NiBinaryStream(unsigned __int64, void*);
 void BSResourceNiBinaryStream_dtor(void*);
 
@@ -327,7 +329,7 @@ unsigned char BSInputDevice_LoadButtonInfoFromFile(unsigned __int64 auiArg0, uns
 	Localm38 kLocalm38;
 	if (auiArg1)
 	{
-	BSResourceNiBinaryStream_ctor_char_bool_BSResource_Location_bool(&kLocalm38, auiArg1, 0, 0, 0);
+	BSResourceNiBinaryStream_ctor_char(&kLocalm38, auiArg1, 0, 0, 0);
 	unsigned char r1 = BSInputDevice_LoadButtonInfoFromStream_NiBinaryStream(auiArg0, &kLocalm38);
 	unsigned int v0 = (unsigned char)r1;
 	BSResourceNiBinaryStream_dtor(&kLocalm38);
@@ -357,7 +359,7 @@ struct InputButton
 };
 
 struct NoOpFunctor { char pad[8]; };
-void BSTScatterTableKernel_NoOpFunctor_BSFixedStringCS_u_int(void* entry, void* value) throw();
+void BSTScatterTableKernel_NoOpFunctor_BSFixedStringCS_uint(void* entry, void* value) throw();
 
 struct ButtonEntry
 {
@@ -438,7 +440,7 @@ void BSInputDevice::ClearButtonMap()
             --remaining;
             if (name->next)
             {
-                BSTScatterTableKernel_NoOpFunctor_BSFixedStringCS_u_int(name, &name->value);
+                BSTScatterTableKernel_NoOpFunctor_BSFixedStringCS_uint(name, &name->value);
                 name->next = 0;
                 name->key.~BSFixedStringCS();
             }
@@ -455,7 +457,7 @@ void BSInputDevice::ClearButtonMap()
 }   // namespace ns_BSInputDevice_ClearButtonMap
 
 // @f4 0x141b300c0
-namespace ns_BSInputDevice_CreateButtonEvent_int_float_bool_bool {
+namespace ns_BSInputDevice_CreateButtonEvent_bool {
 namespace BSCRC32 {
 void GenerateCRC(unsigned& crc, unsigned value, unsigned seed);
 }
@@ -467,7 +469,7 @@ public:
     void AddButtonEvent(INPUT_DEVICE device, int deviceIndex, int button, float value, float heldTime);
 };
 
-extern BSInputEventQueue* BSTSingletonSDMBase_pinstanceS_120;
+extern BSInputEventQueue* BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
 
 class BSFixedStringCS {
     const char* data;
@@ -555,9 +557,9 @@ void BSInputDevice::CreateButtonEvent(int buttonId, float deltaTime, bool wasPre
             }
         }
     }
-    BSTSingletonSDMBase_pinstanceS_120->AddButtonEvent(device, deviceIndex, buttonId, value, heldTime);
+    BSTSingletonSDMBase_pinstanceS_BSInputEventQueue->AddButtonEvent(device, deviceIndex, buttonId, value, heldTime);
 }
-}   // namespace ns_BSInputDevice_CreateButtonEvent_int_float_bool_bool
+}   // namespace ns_BSInputDevice_CreateButtonEvent_bool
 
 // @f4 0x141b30340
 namespace ns_BSTScatterTableKernel_GetAt_BSInputDevice {
@@ -599,7 +601,7 @@ bool BSTScatterTableKernel_GetAt_BSInputDevice(Table* table, TableEntry* entries
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSInputDevice
 
 // @f4 0x141b303b0
-namespace ns_BSTScatterTableKernel_GetAt_BSInputDevice_2 {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSInputDevice_InputButton_BSInputDevice {
 struct TableEntry
 {
 	uint32_t key;
@@ -616,7 +618,7 @@ struct TableHeader
 };
 
 // Finds the entry for key in the bucket chain and copies its value out.
-bool BSTScatterTableKernel_GetAt_BSInputDevice_2(TableHeader* table, TableEntry* entries, uint32_t hash, const uint32_t* key, void** value)
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSInputDevice_InputButton_BSInputDevice(TableHeader* table, TableEntry* entries, uint32_t hash, const uint32_t* key, void** value)
 {
 	TableEntry* found = NULL;
 	if (entries)
@@ -640,10 +642,10 @@ bool BSTScatterTableKernel_GetAt_BSInputDevice_2(TableHeader* table, TableEntry*
 		*value = found->value;
 	return ok;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSInputDevice_2
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSInputDevice_InputButton_BSInputDevice
 
 // @f4 0x141b30420
-namespace ns_BSTScatterTableBase_KillTable_BSInputDevice_InputButtonClearFunctor_bool {
+namespace ns_BSTScatterTableBase_KillTable_InputButtonClearFunctor {
 struct InternedString;
 struct MemoryManager;
 
@@ -692,7 +694,7 @@ struct StringTable
     StringEntry* entries;
 };
 
-void BSTScatterTableBase_KillTable_BSInputDevice_InputButtonClearFunctor_bool(StringTable* table, const void*, bool freeStorage)
+void BSTScatterTableBase_KillTable_InputButtonClearFunctor(StringTable* table, const void*, bool freeStorage)
 {
     StringEntry* entry = table->entries;
     if (entry)
@@ -721,10 +723,10 @@ void BSTScatterTableBase_KillTable_BSInputDevice_InputButtonClearFunctor_bool(St
     table->freeCount = table->capacity;
     table->freeHint = table->capacity;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_BSInputDevice_InputButtonClearFunctor_bool
+}   // namespace ns_BSTScatterTableBase_KillTable_InputButtonClearFunctor
 
 // @f4 0x141b30520
-namespace ns_BSTScatterTableKernel_SetAt_BSInputDevice {
+namespace ns_BSTScatterTableKernel_SetAt_BSInputDevice_InputButton_NoOpPreviousValueFunctor {
 struct HashEntry
 {
     uint32_t key;
@@ -742,7 +744,7 @@ struct HashTable
 };
 
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BSInputDevice(HashTable* table, HashEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
+extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 inline void Fill(HashEntry* entry, HashEntry* next, const uint32_t* key, const uintptr_t* value)
 {
@@ -764,7 +766,7 @@ inline HashEntry* Find(HashTable* table, HashEntry* start, const uint32_t* key)
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BSInputDevice(HashTable* table, HashEntry* entries, uint32_t hash, const uint32_t* key, const uintptr_t* value)
+bool BSTScatterTableKernel_SetAt_BSInputDevice_InputButton_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, uint32_t hash, const uint32_t* key, const uintptr_t* value)
 {
     bool inserted = false;
     if (entries) {
@@ -782,7 +784,7 @@ bool BSTScatterTableKernel_SetAt_BSInputDevice(HashTable* table, HashEntry* entr
                 HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSInputDevice(table, entries);
                 if (freeEntry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_u_int_u_int_u_int(&residentHash, bucket->key, 0);
+                    BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
                     if (bucket == home) {
                         Fill(freeEntry, bucket->next, key, value);
@@ -802,20 +804,20 @@ bool BSTScatterTableKernel_SetAt_BSInputDevice(HashTable* table, HashEntry* entr
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSInputDevice
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSInputDevice_InputButton_NoOpPreviousValueFunctor
 
 // @f4 0x141b30690
-namespace ns_BSTScatterTableKernel_SetAt_BSInputDevice_2 {
+namespace ns_BSTScatterTableKernel_SetAt_BSInputDevice {
 struct FixedStr {
     void* pData;
 };
 
 extern "C" {
-void BSFixedStringCS_ctor_BSFixedString(FixedStr* dst, const FixedStr* src);
+void BSFixedStringCS_ctor_2(FixedStr* dst, const FixedStr* src);
 }
 
 struct ScatterEntry;
-extern "C" void BSTScatterTableKernel_ConstructEntry_BSInputDevice(ScatterEntry* dst, ScatterEntry* next, const FixedStr* key, const uint32_t* value);
+extern "C" void BSTScatterTableKernel_ConstructEntry_BSFixedStringCS_uint(ScatterEntry* dst, ScatterEntry* next, const FixedStr* key, const uint32_t* value);
 
 struct ScatterEntry {
     FixedStr key;
@@ -823,15 +825,15 @@ struct ScatterEntry {
     ScatterEntry* next;
 
     ScatterEntry(ScatterEntry* nextEntry, const FixedStr& newKey, const uint32_t& newValue) {
-        BSFixedStringCS_ctor_BSFixedString(&key, &newKey);
+        BSFixedStringCS_ctor_2(&key, &newKey);
         value = newValue;
         next = nextEntry;
     }
 };
 
 struct ScatterTable;
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSInputDevice_2(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, void* key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSFixedStringCS_uint(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, void* key, uint32_t seed);
 
 struct ScatterTable {
     uint32_t flagsOrReserved;
@@ -862,13 +864,13 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* k
                 cur = cur->next;
             } while (cur != sentinel);
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSInputDevice_2(this, entries);
+                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSFixedStringCS_uint(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&existingHash, entry->key.pData, 0);
+                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key.pData, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        BSTScatterTableKernel_ConstructEntry_BSInputDevice(freeEntry, entry->next, key, value);
+                        BSTScatterTableKernel_ConstructEntry_BSFixedStringCS_uint(freeEntry, entry->next, key, value);
                         entry->next = freeEntry;
                     } else {
                         while (home->next != entry) {
@@ -876,7 +878,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* k
                         }
                         memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
                         home->next = freeEntry;
-                        BSTScatterTableKernel_ConstructEntry_BSInputDevice(entry, sentinel, key, value);
+                        BSTScatterTableKernel_ConstructEntry_BSFixedStringCS_uint(entry, sentinel, key, value);
                     }
                     result = true;
                 }
@@ -885,10 +887,10 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* k
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSInputDevice_2
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSInputDevice
 
 // @f4 0x141b30800
-namespace ns_BSTScatterTableBase_SetAtImpl_BSInputDevice {
+namespace ns_BSTScatterTableBase_SetAtImpl_uint_BSInputDevice_InputButton_BSTScatterTableKernel {
 struct Key {
     uint32_t value;
 };
@@ -898,23 +900,23 @@ struct Object {
     void* field_20;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_BSInputDevice(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
+void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
+bool BSTScatterTableKernel_SetAt_BSInputDevice_InputButton_NoOpPreviousValueFunctor(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
 void BSTScatterTableBase_Rehash_BSInputDevice(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_BSInputDevice(Object* object, uint32_t* id, void* arg, void* extra)
+void BSTScatterTableBase_SetAtImpl_uint_BSInputDevice_InputButton_BSTScatterTableKernel(Object* object, uint32_t* id, void* arg, void* extra)
 {
     Key key;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&key, *id, 0);
+    BSCRC32_GenerateCRC_2(&key, *id, 0);
     uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_BSInputDevice(object, object->field_20, value, id, arg, extra))
+    while (!BSTScatterTableKernel_SetAt_BSInputDevice_InputButton_NoOpPreviousValueFunctor(object, object->field_20, value, id, arg, extra))
         BSTScatterTableBase_Rehash_BSInputDevice(object);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSInputDevice
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_BSInputDevice_InputButton_BSTScatterTableKernel
 
 // @f4 0x141b30890
-namespace ns_BSTScatterTableBase_SetAtImpl_BSInputDevice_2 {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedStringCS_uint_BSTScatterTableKernel {
 struct ScatterTable {
     uint64_t state;
     uint64_t count;
@@ -923,29 +925,29 @@ struct ScatterTable {
     void* entries;
 };
 
-void BSTScatterTableBase_Rehash_BSInputDevice_2(ScatterTable* table);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt_BSInputDevice_2(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
+void BSTScatterTableBase_Rehash_BSFixedStringCS_uint(ScatterTable* table);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
+bool BSTScatterTableKernel_SetAt_BSInputDevice(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BSInputDevice_2(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+void BSTScatterTableBase_SetAtImpl_BSFixedStringCS_uint_BSTScatterTableKernel(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSInputDevice_2(table, table->entries, keyHash, key, value, extra)) {
-        BSTScatterTableBase_Rehash_BSInputDevice_2(table);
+    while (!BSTScatterTableKernel_SetAt_BSInputDevice(table, table->entries, keyHash, key, value, extra)) {
+        BSTScatterTableBase_Rehash_BSFixedStringCS_uint(table);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSInputDevice_2
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedStringCS_uint_BSTScatterTableKernel
 
 // @f4 0x141b30930
 namespace ns_BSTScatterTableDefaultKVStorage_BSFixedStringCS_unsigned_int_ctor {
-void BSFixedStringCS_ctor_BSFixedString(void*, void*, void*);
+void BSFixedStringCS_ctor_2(void*, void*, void*);
 
 void* BSTScatterTableDefaultKVStorage_BSFixedStringCS_unsigned_int_ctor(void* apArg1, void* apArg2, void* apArg3)
 {
-    BSFixedStringCS_ctor_BSFixedString(apArg1, apArg2, apArg3);
+    BSFixedStringCS_ctor_2(apArg1, apArg2, apArg3);
     int32_t value = *(int32_t*)(apArg3);
     *(int32_t*)((uint8_t*)apArg1 + 8) = value;
     return apArg1;
@@ -953,7 +955,7 @@ void* BSTScatterTableDefaultKVStorage_BSFixedStringCS_unsigned_int_ctor(void* ap
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedStringCS_unsigned_int_ctor
 
 // @f4 0x141b30980
-namespace ns_BSTScatterTableEntry_ctor_BSInputDevice {
+namespace ns_BSTScatterTableEntry_ctor_BSFixedStringCS_uint {
 struct Arg3;
 struct Object;
 
@@ -970,21 +972,21 @@ struct Object
 	unsigned __int64 u10;
 };
 
-void BSFixedStringCS_ctor_BSFixedString(Object*, unsigned __int64);
+void BSFixedStringCS_ctor_2(Object*, unsigned __int64);
 
-Object* BSTScatterTableEntry_ctor_BSInputDevice(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, Arg3* apArg3)
+Object* BSTScatterTableEntry_ctor_BSFixedStringCS_uint(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, Arg3* apArg3)
 {
-	BSFixedStringCS_ctor_BSFixedString(apThis, auiArg2);
+	BSFixedStringCS_ctor_2(apThis, auiArg2);
 	apThis->u8 = apArg3->u0;
 	apThis->u10 = auiArg1;
 	return apThis;
 }
-}   // namespace ns_BSTScatterTableEntry_ctor_BSInputDevice
+}   // namespace ns_BSTScatterTableEntry_ctor_BSFixedStringCS_uint
 
 // @f4 0x141b309c0
 namespace ns_BSInputDevice_InputButton_ctor {
 // Builds an interned string field in place.
-void BSFixedStringCS_ctor_void(void* field);
+void BSFixedStringCS_ctor(void* field);
 
 // Input binding record: an interned name, a held-down time and a key code.
 struct InputButton
@@ -997,7 +999,7 @@ struct InputButton
 // Initialises the record and clears its two value fields.
 InputButton* BSInputDevice_InputButton_ctor(InputButton* self)
 {
-    BSFixedStringCS_ctor_void(self);
+    BSFixedStringCS_ctor(self);
     self->unk08 = 0;
     self->unk0c = 0;
     return self;
@@ -1075,7 +1077,7 @@ void* BSTScatterTableHeapAllocator_Allocate_BSInputDevice(ArrayAllocator*, uint3
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSInputDevice
 
 // @f4 0x141b30b10
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BSInputDevice_2 {
+namespace ns_BSTScatterTableHeapAllocator_Allocate_BSFixedStringCS_BSInputDevice {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -1085,7 +1087,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_BSInputDevice_2(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_BSFixedStringCS_BSInputDevice(ArrayAllocator*, uint32_t count)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1093,25 +1095,25 @@ void* BSTScatterTableHeapAllocator_Allocate_BSInputDevice_2(ArrayAllocator*, uin
     const size_t elementSize = 24;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSInputDevice_2
+}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSFixedStringCS_BSInputDevice
 
 // @f4 0x141b30bb0
-namespace ns_BSTScatterTableKernel_ConstructEntry_BSInputDevice {
-uint64_t BSFixedStringCS_ctor_BSFixedString(uint64_t, uint64_t);
+namespace ns_BSTScatterTableKernel_ConstructEntry_BSFixedStringCS_uint {
+uint64_t BSFixedStringCS_ctor_2(uint64_t, uint64_t);
 
-void BSTScatterTableKernel_ConstructEntry_BSInputDevice(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+void BSTScatterTableKernel_ConstructEntry_BSFixedStringCS_uint(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
     if (!(arg1 == 0)) {
-        BSFixedStringCS_ctor_BSFixedString(arg1, arg3);
+        BSFixedStringCS_ctor_2(arg1, arg3);
         const uint32_t value371 = *reinterpret_cast<const uint32_t*>(arg4);
         *reinterpret_cast<uint64_t*>(arg1 + 0x10) = arg2;
         *reinterpret_cast<uint32_t*>(arg1 + 0x8) = value371;
     }
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_BSInputDevice
+}   // namespace ns_BSTScatterTableKernel_ConstructEntry_BSFixedStringCS_uint
 
 // @f4 0x141b30c10
-namespace ns_BSTScatterTableKernel_GetAt_BSInputDevice_3 {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSInputDevice_InputButton_BSInputDevice_2 {
 struct TableEntry {
     uint32_t key;
     uint32_t pad04;
@@ -1125,10 +1127,10 @@ struct HashTable {
     uint64_t unk08;
     TableEntry* sentinel;
 
-    TableEntry* BSTScatterTableKernel_GetAt_BSInputDevice_3(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
+    TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSInputDevice_InputButton_BSInputDevice_2(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSInputDevice_3(TableEntry* table, uint32_t hash, const uint32_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSInputDevice_InputButton_BSInputDevice_2(TableEntry* table, uint32_t hash, const uint32_t& key) const {
     TableEntry* res = 0;
     if (table) {
         TableEntry* entry = &table[hash & (capacity - 1)];
@@ -1145,10 +1147,10 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSInputDevice_3(TableEntry* t
     }
     return res;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSInputDevice_3
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSInputDevice_InputButton_BSInputDevice_2
 
 // @f4 0x141b30c70
-namespace ns_BSTScatterTableKernel_GetAt_BSInputDevice_4 {
+namespace ns_BSTScatterTableKernel_GetAt_BSInputDevice_2 {
 struct TableEntry {
     uint64_t key;
     uint64_t value;
@@ -1161,10 +1163,10 @@ struct HashTable {
     uint64_t unk08;
     TableEntry* sentinel;
 
-    TableEntry* BSTScatterTableKernel_GetAt_BSInputDevice_4(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
+    TableEntry* BSTScatterTableKernel_GetAt_BSInputDevice_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSInputDevice_4(TableEntry* table, uint32_t hash, const uint64_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSInputDevice_2(TableEntry* table, uint32_t hash, const uint64_t& key) const {
     TableEntry* res = 0;
     if (table) {
         TableEntry* entry = &table[hash & (capacity - 1)];
@@ -1181,10 +1183,10 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSInputDevice_4(TableEntry* t
     }
     return res;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSInputDevice_4
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSInputDevice_2
 
 // @f4 0x141b30cd0
-namespace ns_BSTScatterTableBase_GetAtImpl_u_int_BSInputDevice_InputButton {
+namespace ns_BSTScatterTableBase_GetAtImpl_BSInputDevice {
 // One 24-byte slot of the table's bucket array, also used as the node of a
 // collision chain.
 struct TableBucket
@@ -1206,13 +1208,13 @@ struct HashTable
 };
 
 // Hashes a key into the table's bucket index space.
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
 // Looks a key up in the hash table and reports its stored value.
-bool BSTScatterTableBase_GetAtImpl_u_int_BSInputDevice_InputButton(HashTable* table, const uint32_t* key, uint64_t* out)
+bool BSTScatterTableBase_GetAtImpl_BSInputDevice(HashTable* table, const uint32_t* key, uint64_t* out)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_2(&hash, *key, 0);
 
     TableBucket* found = nullptr;
     if (table->buckets != nullptr)
@@ -1237,17 +1239,17 @@ bool BSTScatterTableBase_GetAtImpl_u_int_BSInputDevice_InputButton(HashTable* ta
         *out = found->value;
     return any;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_u_int_BSInputDevice_InputButton
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSInputDevice
 
 // @f4 0x141b30d60
-namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedStringCS_u_int {
+namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedStringCS_uint {
 extern "C" {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 }
 
-bool BSTScatterTableBase_GetAtImpl_BSFixedStringCS_u_int(uint8_t* self, const uint64_t* keyPtr, uint32_t* outVal) {
+bool BSTScatterTableBase_GetAtImpl_BSFixedStringCS_uint(uint8_t* self, const uint64_t* keyPtr, uint32_t* outVal) {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *keyPtr, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *keyPtr, 0);
     uint8_t* table = *reinterpret_cast<uint8_t**>(self + 0x20);
     uint8_t* found = nullptr;
     if (table != nullptr) {
@@ -1270,7 +1272,7 @@ bool BSTScatterTableBase_GetAtImpl_BSFixedStringCS_u_int(uint8_t* self, const ui
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedStringCS_u_int
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedStringCS_uint
 
 // @f4 0x141b30e00
 namespace ns_BSTScatterTableKernel_GetNewEntry_BSInputDevice {
@@ -1311,7 +1313,7 @@ UintBSInputDevice_InputButtonEntry* UintBSInputDevice_InputButtonEntryKernel::Ge
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSInputDevice
 
 // @f4 0x141b30e60
-namespace ns_BSTScatterTableKernel_GetNewEntry_BSInputDevice_2 {
+namespace ns_BSTScatterTableKernel_GetNewEntry_BSFixedStringCS_uint {
 // BSTScatterTableEntry<BSFixedStringCS, uint>: one slot of the hash table.
 struct BSFixedStringCSUintEntry {
     void* key;
@@ -1346,7 +1348,7 @@ BSFixedStringCSUintEntry* BSFixedStringCSUintEntryKernel::GetNewEntry(BSFixedStr
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSInputDevice_2
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSFixedStringCS_uint
 
 // @f4 0x141b30fa0
 namespace ns_BSTScatterTableBase_Rehash_BSInputDevice {
@@ -1360,7 +1362,7 @@ extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* initState);
 void* MemoryManager_Allocate(void* heap, size_t size, unsigned int alignment, bool aligned);
 void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* hash, unsigned int key, unsigned int seed);
+void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, unsigned int seed);
 
 struct Entry_BSTScatterTableBase_Rehash_BSInputDevice
 {
@@ -1381,7 +1383,7 @@ struct Table_BSTScatterTableBase_Rehash_BSInputDevice
     Entry_BSTScatterTableBase_Rehash_BSInputDevice* entries;
 };
 
-void BSTScatterTableKernel_SetAt_BSInputDevice_3(Table_BSTScatterTableBase_Rehash_BSInputDevice* table, Entry_BSTScatterTableBase_Rehash_BSInputDevice* entries, unsigned int hash, Entry_BSTScatterTableBase_Rehash_BSInputDevice* source);
+void BSTScatterTableKernel_SetAt_BSInputDevice_InputButton_BSTScatterTableHeapAllocator(Table_BSTScatterTableBase_Rehash_BSInputDevice* table, Entry_BSTScatterTableBase_Rehash_BSInputDevice* entries, unsigned int hash, Entry_BSTScatterTableBase_Rehash_BSInputDevice* source);
 
 void BSTScatterTableBase_Rehash_BSInputDevice(Table_BSTScatterTableBase_Rehash_BSInputDevice* table)
 {
@@ -1415,8 +1417,8 @@ void BSTScatterTableBase_Rehash_BSInputDevice(Table_BSTScatterTableBase_Rehash_B
             if (e->next)
             {
                 unsigned int hash;
-                BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, e->key, 0);
-                BSTScatterTableKernel_SetAt_BSInputDevice_3(table, table->entries, hash, e);
+                BSCRC32_GenerateCRC_2(&hash, e->key, 0);
+                BSTScatterTableKernel_SetAt_BSInputDevice_InputButton_BSTScatterTableHeapAllocator(table, table->entries, hash, e);
             }
             ++e;
         }
@@ -1426,3 +1428,250 @@ void BSTScatterTableBase_Rehash_BSInputDevice(Table_BSTScatterTableBase_Rehash_B
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSInputDevice
+
+// @f4 0x141b310b0
+namespace ns_BSTScatterTableBase_Rehash_BSFixedStringCS_uint {
+struct ScatterEntry
+{
+	void* key;
+	void* value;
+	ScatterEntry* next;
+};
+
+struct ScatterTable
+{
+	uint32_t unk00;
+	uint32_t capacity;
+	uint32_t freeCount;
+	uint32_t freeOffset;
+	ScatterEntry* sentinel;
+	void* unk18;
+	ScatterEntry* entries;
+};
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int32_t MemoryManager_Instance_uiinitFence;
+
+void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
+void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
+void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
+void BSTScatterTableKernel_SetAt_BSInputDevice_2(ScatterTable* table, ScatterEntry* entries, uint32_t hash, ScatterEntry* entry);
+
+// Doubles the table (8 entries when empty) and re-inserts every used entry.
+void BSTScatterTableBase_Rehash_BSFixedStringCS_uint(ScatterTable* table)
+{
+	uint32_t oldCapacity = table->capacity;
+	ScatterEntry* oldEntries = table->entries;
+	uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
+	if (MemoryManager_Instance_uiinitFence != 2)
+		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+	ScatterEntry* entries = static_cast<ScatterEntry*>(
+		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, newCapacity * sizeof(ScatterEntry), 0, false));
+	table->capacity = newCapacity;
+	table->freeCount = newCapacity;
+	table->entries = entries;
+	table->freeOffset = newCapacity;
+	if (entries)
+	{
+		ScatterEntry* slot = entries;
+		for (uint32_t n = newCapacity; n != 0; --n)
+		{
+			slot->next = NULL;
+			++slot;
+		}
+	}
+	if (!oldEntries)
+		return;
+	ScatterEntry* entry = oldEntries;
+	uint32_t remaining = oldCapacity;
+	while (remaining)
+	{
+		--remaining;
+		if (entry->next)
+		{
+			uint32_t hash;
+			BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
+			BSTScatterTableKernel_SetAt_BSInputDevice_2(table, table->entries, hash, entry);
+		}
+		++entry;
+	}
+	if (MemoryManager_Instance_uiinitFence != 2)
+		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+	MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
+}
+}   // namespace ns_BSTScatterTableBase_Rehash_BSFixedStringCS_uint
+
+// @f4 0x141b311e0
+namespace ns_BSTScatterTableKernel_SetAt_BSInputDevice_InputButton_BSTScatterTableHeapAllocator {
+struct ScatterEntry
+{
+    uint32_t key;
+    uint64_t value;
+    ScatterEntry* next;
+};
+
+struct ScatterTable
+{
+    uint32_t unknown;
+    uint32_t capacity;
+    uint32_t freeCount;
+    uint32_t freeCursor;
+    ScatterEntry* chainEnd;
+};
+
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSInputDevice(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
+
+// Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
+bool BSTScatterTableKernel_SetAt_BSInputDevice_InputButton_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+{
+    bool inserted = false;
+    if (entries) {
+        ScatterEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        if (!bucket->next) {
+            memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+            bucket->next = table->chainEnd;
+            --table->freeCount;
+            inserted = true;
+        } else {
+            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSInputDevice(table, entries);
+            uint32_t residentHash;
+            BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
+            ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (bucket == home) {
+                memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
+                freeEntry->next = bucket->next;
+                bucket->next = freeEntry;
+            } else {
+                while (home->next != bucket) {
+                    home = home->next;
+                }
+                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
+                home->next = freeEntry;
+                memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+                bucket->next = table->chainEnd;
+            }
+            inserted = true;
+        }
+    }
+    return inserted;
+}
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSInputDevice_InputButton_BSTScatterTableHeapAllocator
+
+// @f4 0x141b31330
+namespace ns_BSTScatterTableKernel_SetAt_BSInputDevice_2 {
+struct ScatterEntry
+{
+    uint64_t key;
+    uint64_t value;
+    ScatterEntry* next;
+};
+
+struct ScatterTable
+{
+    uint32_t unknown;
+    uint32_t capacity;
+    uint32_t freeCount;
+    uint32_t freeCursor;
+    ScatterEntry* chainEnd;
+};
+
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSFixedStringCS_uint(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
+
+// Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
+bool BSTScatterTableKernel_SetAt_BSInputDevice_2(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+{
+    bool inserted = false;
+    if (entries) {
+        ScatterEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        if (!bucket->next) {
+            memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+            bucket->next = table->chainEnd;
+            --table->freeCount;
+            inserted = true;
+        } else {
+            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSFixedStringCS_uint(table, entries);
+            uint32_t residentHash;
+            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
+            ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (bucket == home) {
+                memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
+                freeEntry->next = bucket->next;
+                bucket->next = freeEntry;
+            } else {
+                while (home->next != bucket) {
+                    home = home->next;
+                }
+                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
+                home->next = freeEntry;
+                memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+                bucket->next = table->chainEnd;
+            }
+            inserted = true;
+        }
+    }
+    return inserted;
+}
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSInputDevice_2
+
+// @f4 0x141b31480
+namespace ns_BSTScatterTableBase_SetAtImpl_uint_BSInputDevice_InputButton_BSTScatterTableHeapAllocator {
+// A hash map whose entry table sits at +0x20.
+struct HashMap
+{
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    void* entries;  // 20
+};
+
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_BSInputDevice_InputButton_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
+void BSTScatterTableBase_Rehash_BSInputDevice(HashMap* map);
+
+inline uint32_t CalcHash(const uint32_t& key)
+{
+    uint32_t hash;
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
+    return hash;
+}
+
+void BSTScatterTableBase_SetAtImpl_uint_BSInputDevice_InputButton_BSTScatterTableHeapAllocator(HashMap* map, const uint32_t* key, void* value)
+{
+    uint32_t hash = CalcHash(*key);
+    bool existed;
+    while (!BSTScatterTableKernel_SetAt_BSInputDevice_InputButton_NoOpPreviousValueFunctor(map, map->entries, hash, key, value, &existed))
+    {
+        BSTScatterTableBase_Rehash_BSInputDevice(map);
+    }
+}
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_BSInputDevice_InputButton_BSTScatterTableHeapAllocator
+
+// @f4 0x141b31510
+namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedStringCS_uint_BSTScatterTableHeapAllocator {
+struct HashMap
+{
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    void* entries;  // 20
+};
+
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_BSInputDevice(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
+void BSTScatterTableBase_Rehash_BSFixedStringCS_uint(HashMap* map);
+
+void BSTScatterTableBase_SetAtImpl_BSFixedStringCS_uint_BSTScatterTableHeapAllocator(HashMap* map, void** key, void** value)
+{
+    bool result;
+    uint32_t hash;
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    const uint32_t keyHash = hash;
+    while (!BSTScatterTableKernel_SetAt_BSInputDevice(map, map->entries, keyHash, key, value, &result))
+        BSTScatterTableBase_Rehash_BSFixedStringCS_uint(map);
+}
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedStringCS_uint_BSTScatterTableHeapAllocator

@@ -8,12 +8,12 @@
 #include "BSTEventSink.h"
 #include <new>
 
-extern __declspec(thread) unsigned etMemContextS_2;   // thread memory context
+extern __declspec(thread) unsigned etMemContextS;   // thread memory context
 
 struct MemoryContextScope {
     unsigned previous;
-    MemoryContextScope(unsigned current) : previous(etMemContextS_2) { etMemContextS_2 = current; }
-    ~MemoryContextScope() { etMemContextS_2 = previous; }
+    MemoryContextScope(unsigned current) : previous(etMemContextS) { etMemContextS = current; }
+    ~MemoryContextScope() { etMemContextS = previous; }
 };
 
 class BSStorage {
@@ -88,9 +88,9 @@ public:
     virtual void GetErrorMsg(BSFixedString &) const;
 };
 }
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned &, unsigned __int64, unsigned);   // BSCRC32::GenerateCRC
-extern unsigned BSTScatterTableKernel_deadbeef_12;
-extern void BSTScatterTableBase_dtor_ExtraDataList(void *self);
+extern void BSCRC32_GenerateCRC_uint64(unsigned &, unsigned __int64, unsigned);   // BSCRC32::GenerateCRC
+extern unsigned BSTScatterTableKernel_deadbeef_uint_BSTSetKeyValuePolicy;
+extern void BSTScatterTableBase_dtor_uint_BSTSetKeyValuePolicy(void *self);
 class GameVM;
 struct HolotapeChatterEvent;
 struct HolotapePlayEvent;
@@ -107,10 +107,10 @@ struct FormIdSet {
         capacity = 0;
         freeCount = 0;
         lastFree = 0;
-        sentinel = &BSTScatterTableKernel_deadbeef_12;
+        sentinel = &BSTScatterTableKernel_deadbeef_uint_BSTSetKeyValuePolicy;
         entries = 0;
     }
-    ~FormIdSet() { BSTScatterTableBase_dtor_ExtraDataList(this); }
+    ~FormIdSet() { BSTScatterTableBase_dtor_uint_BSTSetKeyValuePolicy(this); }
     unsigned size() const { return capacity - freeCount; }
     bool empty() const { return size() == 0; }
 };
@@ -160,9 +160,9 @@ struct FilterTable;
 typedef FilterEntry<BSScript::ObjectPtr, FilterPtr> FilterEntryType;
 struct NoOpPreviousValueFunctor {};
 // The calls share the same kernel. SetAt takes entry storage and addresses of both smart pointers.
-extern void BSTScatterTableBase_ReserveImpl_BGSGameScriptInventoryEventHandler(FilterTable *self, unsigned auiSize);   // BSTScatterTableBase::ReserveImpl
-extern void BSTScatterTableBase_Rehash_BGSGameScriptInventoryEventHandler(FilterTable *self);                      // BSTScatterTableBase::Rehash
-extern bool BSTScatterTableKernel_SetAt_BGSGameScriptInventoryEventHandler(FilterTable *self, FilterEntryType *apTable, unsigned auiHashValue, const BSScript::ObjectPtr &aKey, const FilterPtr &aValue, NoOpPreviousValueFunctor &arPreviousValueHandler);   // BSTScatterTableKernel::SetAt<NoOpPreviousValueFunctor>
+extern void BSTScatterTableBase_ReserveImpl_InventoryFilter(FilterTable *self, unsigned auiSize);   // BSTScatterTableBase::ReserveImpl
+extern void BSTScatterTableBase_Rehash_InventoryFilter(FilterTable *self);                      // BSTScatterTableBase::Rehash
+extern bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptInventoryEventHandler(FilterTable *self, FilterEntryType *apTable, unsigned auiHashValue, const BSScript::ObjectPtr &aKey, const FilterPtr &aValue, NoOpPreviousValueFunctor &arPreviousValueHandler);   // BSTScatterTableKernel::SetAt<NoOpPreviousValueFunctor>
 
 // The scatter table of BSTHashMap<ObjectPtr, FilterPtr>.
 struct FilterTable {
@@ -174,14 +174,14 @@ struct FilterTable {
 
     static unsigned Hash(const BSScript::ObjectPtr &key) {
         unsigned hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, reinterpret_cast<unsigned __int64>(key.pPtr), 0);
+        BSCRC32_GenerateCRC_uint64(hash, reinterpret_cast<unsigned __int64>(key.pPtr), 0);
         return hash;
     }
     __forceinline void set(const BSScript::ObjectPtr &key, const FilterPtr &value) {
         unsigned hash = Hash(key);
         NoOpPreviousValueFunctor previous;
-        while (!BSTScatterTableKernel_SetAt_BGSGameScriptInventoryEventHandler(this, entries, hash, key, value, previous))
-            BSTScatterTableBase_Rehash_BGSGameScriptInventoryEventHandler(this);
+        while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptInventoryEventHandler(this, entries, hash, key, value, previous))
+            BSTScatterTableBase_Rehash_InventoryFilter(this);
     }
 };
 
@@ -208,7 +208,7 @@ bool InventoryEventHandler::LoadGame(const BSScript::IVMSaveLoadInterface &aSave
     BSAutoLock<BSSpinLock> kLock(InventoryFilterLock);
     unsigned uiCount = 0;
     bool bResult = !aStorage.ReadValue(uiCount);
-    BSTScatterTableBase_ReserveImpl_BGSGameScriptInventoryEventHandler(&InventoryFilters.kernel, uiCount);
+    BSTScatterTableBase_ReserveImpl_InventoryFilter(&InventoryFilters.kernel, uiCount);
     unsigned long long objectID = 0;
     BSScript::ObjectPtr spobject;
     for (unsigned i = 0; bResult && i < uiCount; ++i) {

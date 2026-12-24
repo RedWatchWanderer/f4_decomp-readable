@@ -1,261 +1,141 @@
 // Functions of shared/animation/AnimationSystemUtils in the original source (src: PDB 1.10.155).
-#define BSFIXEDSTRING_SPECIAL_MEMBERS
-#define BSSCRAPARRAY_SPECIAL_MEMBERS
-#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "BSScrapArray.h"
-#include "BSFixedString.h"
-#include "TESObjectREFR.h"
+#include "BSTArray.h"
 
-// @f4 0x1407ff980
-#pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
-#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_AnimationSystemUtils_GetClipInfoFromEvent {
-namespace BSContainer
-{
-    enum ForEachResult
-    {
-        kAbort = 0,
-        kContinue = 1
-    };
-}
-// AnimationSystemUtils::GetClipInfoFromEvent: the clip that plays an animation event on a reference, if the event
-// would change the reference's animation state. Bases and the string handle are the shared headers; the animation
-// singletons, the behavior root record, the scrap array body and its iterator are declared here (not in include/ yet).
-#define BSSCRAPARRAY_SPECIAL_MEMBERS
-#define BSTARRAY_SPECIAL_MEMBERS
-#define BSFIXEDSTRING_SPECIAL_MEMBERS
-class ClipGeneratorData;
-class BoundAnimationData;
+// @f4 0x140803b40
+namespace ns_AnimationSystemUtils_IsAnimationSubGraphLoaded {
+// src: PC_PDB_2019 0x140803b40
+// bool AnimationSystemUtils::IsAnimationSubGraphLoaded(const BSTSmartPointer<BSAnimationGraphManager>&,
+// const BSTSmallArray<SubgraphHandle,2>&, const IO_TASK_PRIORITY&) (Shared/Animation/AnimationSystemUtils.cpp):
+// true when there is nothing to check; otherwise asks every behaviour graph of the manager whether the sub-graphs
+// are loaded (the query starts out true).
 
-// A behavior graph's subgraph: one interned string handle, copied and compared as a whole (8 bytes).
-struct SubgraphIdentifier
-{
-    BSStringPool::Entry* subGraphName;
-};
+// BSTArrayBase destructor (not declared by the shared header yet).
+void BSTArrayBase_dtor(BSTArrayBase* base);
 
-// One behavior root of a reference, as TESObjectREFR::GetBehaviorRootData collects them (32 bytes).
-struct BGSBehaviorRootData
-{
-    BSFixedString IdleManagerRootToUse;
-    BSFixedString BehaviorRootFilename;
-    SubgraphIdentifier Identifier;
-    bool bFirstPerson;
-};
-
-// An iterator over the array's items: the position as a bare item pointer.
-template <class T>
-class BSTArrayIterator
+// src: PC_PDB_2019 (BSTSmallArrayHeapAllocatorCore)
+class BSTSmallArrayHeapAllocatorCore
 {
 public:
-    explicit BSTArrayIterator(T* apItem) : m_pItem(apItem) {}
-    T& operator*() const { return *m_pItem; }
-    BSTArrayIterator& operator++() { ++m_pItem; return *this; }
-    bool operator!=(const BSTArrayIterator& arRHS) const { return m_pItem != arRHS.m_pItem; }
+    void Deallocate();
 
-    T* m_pItem;
+    unsigned int uiCapacity : 31;    // 00
+    unsigned int bLocal : 1;
 };
 
-// A scrap-heap array: the allocator's block, then the element count (BSTArray<T, BSScrapArrayAllocator>).
-template <class T>
-class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
+// src: PC_PDB_2019 (BSTSmallArrayHeapAllocator<N>: N bytes of local storage, heap beyond that)
+template <unsigned int N>
+class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore
 {
 public:
-    BSScrapArray() {}
+    void* GetBuffer() const { return bLocal ? (void*)Local : pHeap; }
 
-    void Reserve(uint32_t auiCount)
+    union
     {
-        InitialReserve(BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(this), auiCount, sizeof(T));
-    }
+        void* pHeap;
+        char Local[N];
+    };                               // 08
+};
 
-    void Destroy(uint32_t auiIndex, uint32_t auiCount)
+// src: PC_PDB_2019 (BSTArray<T, Allocator>)
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    BSTArray(const BSTArray& arOther);
+    ~BSTArray()
     {
-        T* pItem = static_cast<T*>(this->data) + auiIndex;
-        for (uint32_t i = 0; i < auiCount; ++i, ++pItem)
-            pItem->~T();
-    }
-    void Clear()
-    {
-        if (this->data)
-        {
-            Destroy(0, size);
+        if (this->GetBuffer()) {
+            unsigned int count = this->size;
+            T* items = (T*)this->GetBuffer();
+            for (unsigned int i = 0; i < count; ++i)
+                items[i].~T();
             this->Deallocate();
-            size = 0;
+            this->size = 0;
         }
-    }
-    ~BSScrapArray()
-    {
-        Clear();
+        BSTArrayBase_dtor(this);
     }
 
-    typedef BSTArrayIterator<T> iterator;
-    bool empty() const { return size == 0; }
-    iterator begin() { return iterator(empty() ? 0 : static_cast<T*>(this->data)); }
-    iterator end() { return iterator(empty() ? 0 : static_cast<T*>(this->data) + size); }
-    template <class Fn>
-    void ForEach(const Fn& aFunc)
-    {
-        for (iterator it = begin(), last = end(); it != last; ++it)
-        {
-            if (aFunc(*it) != BSContainer::kContinue)
-                break;
-        }
-    }
+    bool empty() const { return this->size == 0; }
 };
 
-// The lookup of the clip generator (behavior graph) an event of a subgraph plays on.
-namespace AnimationEventLookupSingleton
+// src: PC_PDB_2019 (BSTSmallArray<T, N>)
+template <class T, unsigned int N>
+class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * N> >
 {
-    bool GetClipGeneratorForEvent(const BSFixedString& arEventName, const BSFixedString& arSubGraphName, BSFixedString& arClipGeneratorName);
-}
+};
 
-class AnimationClipDataSingleton
+// src: PC_PDB_2019 (SubgraphHandle)
+struct SubgraphHandle
+{
+    uint64_t uiHandle;
+};
+
+// src: PC_PDB_2019 (IO_TASK_PRIORITY)
+enum IO_TASK_PRIORITY
+{
+};
+
+// The sub-behaviour "loaded" query (anonymous namespace in the original).
+struct LocalSubBehaviorLoadedQueryFunctor
+{
+    LocalSubBehaviorLoadedQueryFunctor(const BSTArray<SubgraphHandle, BSTSmallArrayHeapAllocator<16> >& arHandles,
+                                           const IO_TASK_PRIORITY& arePriority)
+        : HandlesA(arHandles), ePriority(arePriority), bResult(true)
+    {
+    }
+
+    BSTArray<SubgraphHandle, BSTSmallArrayHeapAllocator<16> > HandlesA;   // 00
+    IO_TASK_PRIORITY ePriority;                                            // 20
+    bool bResult;                                                          // 24
+};
+
+// src: PC_PDB_2019 (AnimationSystemUtils::VisithkbGraphFunctor<F>)
+template <class F>
+struct VisithkbGraphFunctor
+{
+    F* pFunctor;
+};
+
+// src: PC_PDB_2019 (BSAnimationGraphManager)
+class BSAnimationGraphManager
 {
 public:
-    // A found clip: its generator data and its bound animation data (16 bytes).
-    class AnimationClipData
-    {
-    public:
-        AnimationClipData() : pClipData(0), pAnimData(0) {}
-        const ClipGeneratorData* pClipData;
-        const BoundAnimationData* pAnimData;
-    };
-
-    bool GetClipInformation(const SubgraphIdentifier& arSubgraph, const BSFixedString& arClipGeneratorName, AnimationClipData& arClipData) const;
+    // ForEachAnimationGraph<VisithkbGraphFunctor<SubBehaviorLoadedQueryFunctor> >
+    void ForEachAnimationGraph(VisithkbGraphFunctor<LocalSubBehaviorLoadedQueryFunctor>& arFunctor);
 };
 
-extern AnimationClipDataSingleton* BSTSingletonSDMBase_pinstanceS_18;   // AnimationClipDataSingleton::pinstanceS
-namespace AnimationSystemUtils
+// src: PC_PDB_2019 (BSTSmartPointer<T, RefCountPolicy>, reduced)
+template <class T, class RefCountPolicy>
+class BSTSmartPointer
 {
-    // The clip data handed back to the caller (32 bytes).
-    struct UtilsClipData
-    {
-        const ClipGeneratorData* pClipData;
-        const BoundAnimationData* pAnimData;
-        float fPlaybackSpeed;
-        float fMotionWeight;
-        float fCurrentTime;
-    };
+public:
+    T* operator->() const { return pPtr; }
+    operator bool() const { return pPtr != 0; }
 
-    bool WillEventChangeState(const TESObjectREFR& arObjectToCheck, const BSFixedString& arEventName);
+    T* pPtr;
+};
 
-    // The reference's own virtual slots this function reaches. The shared TESObjectREFR carries no slot list yet; in the
-    // reference's table GetBehaviorRootData is slot 151 (the slots before it are named where the symbol map knows them).
-    class TESObjectREFRSlotList : public TESObjectREFR
-    {
-    public:
-        virtual void unresolved_vfunc_74();   // TESObjectREFR::Predestroy
-        virtual void unresolved_vfunc_75();
-        virtual void unresolved_vfunc_76();   // TESObjectREFR::GetEditorLocation
-        virtual void unresolved_vfunc_77();   // TESObjectREFR::GetEditorLocation
-        virtual void unresolved_vfunc_78();
-        virtual void unresolved_vfunc_79();
-        virtual void unresolved_vfunc_80();   // TESObjectREFR::Update3DPosition
-        virtual void unresolved_vfunc_81();   // TESObjectREFR::UpdateSoundCallBack
-        virtual void unresolved_vfunc_82();
-        virtual void unresolved_vfunc_83();
-        virtual void unresolved_vfunc_84();
-        virtual void unresolved_vfunc_85();
-        virtual void unresolved_vfunc_86();
-        virtual void unresolved_vfunc_87();
-        virtual void unresolved_vfunc_88();
-        virtual void unresolved_vfunc_89();
-        virtual void unresolved_vfunc_90();
-        virtual void unresolved_vfunc_91();
-        virtual void unresolved_vfunc_92();
-        virtual void unresolved_vfunc_93();
-        virtual void unresolved_vfunc_94();   // TESObjectREFR::UpdateInDialogue
-        virtual void unresolved_vfunc_95();
-        virtual void unresolved_vfunc_96();
-        virtual void unresolved_vfunc_97();   // TESObjectREFR::StopCurrentDialogue
-        virtual void unresolved_vfunc_98();   // TESObjectREFR::FadeCurrentDialogue
-        virtual void unresolved_vfunc_99();
-        virtual void unresolved_vfunc_100();
-        virtual void unresolved_vfunc_101();  // TESObjectREFR::SetActorCause
-        virtual void unresolved_vfunc_102();
-        virtual void unresolved_vfunc_103();
-        virtual void unresolved_vfunc_104();  // TESObjectREFR::GetActorHeightOrRefBound
-        virtual void unresolved_vfunc_105();
-        virtual void unresolved_vfunc_106();
-        virtual void unresolved_vfunc_107();  // TESObjectREFR::SetStartingPosition
-        virtual void unresolved_vfunc_108();  // TESObjectREFR::UpdateRefLight
-        virtual void unresolved_vfunc_109();  // TESObjectREFR::RemoveItem
-        virtual void unresolved_vfunc_110();
-        virtual void unresolved_vfunc_111();
-        virtual void unresolved_vfunc_112();
-        virtual void unresolved_vfunc_113();
-        virtual void unresolved_vfunc_114();
-        virtual void unresolved_vfunc_115();  // TESObjectREFR::SendContainerChangedEvent
-        virtual void unresolved_vfunc_116();
-        virtual void unresolved_vfunc_117();  // TESObjectREFR::RemoveAllObjectsWorn
-        virtual void unresolved_vfunc_118();  // TESObjectREFR::PostRemoveWornObject
-        virtual void unresolved_vfunc_119();
-        virtual void unresolved_vfunc_120();
-        virtual void unresolved_vfunc_121();
-        virtual void unresolved_vfunc_122();  // TESObjectREFR::AddObjecttoContainer
-        virtual void unresolved_vfunc_123();  // TESObjectREFR::GetLookingAtLocation
-        virtual void unresolved_vfunc_124();  // TESObjectREFR::GetMagicCaster
-        virtual void unresolved_vfunc_125();  // TESObjectREFR::GetMagicTarget
-        virtual void unresolved_vfunc_126();
-        virtual void unresolved_vfunc_127();
-        virtual void unresolved_vfunc_128();
-        virtual void unresolved_vfunc_129();
-        virtual void unresolved_vfunc_130();
-        virtual void unresolved_vfunc_131();
-        virtual void unresolved_vfunc_132();  // TESObjectREFR::DetachHavok
-        virtual void unresolved_vfunc_133();  // TESObjectREFR::InitHavok
-        virtual void unresolved_vfunc_134();  // TESObjectREFR::Load3D
-        virtual void unresolved_vfunc_135();  // TESObjectREFR::Release3DRelatedData
-        virtual void unresolved_vfunc_136();  // TESObjectREFR::Set3D
-        virtual void unresolved_vfunc_137();  // TESObjectREFR::ShouldBackgroundClone
-        virtual void unresolved_vfunc_138();
-        virtual void unresolved_vfunc_139();  // TESObjectREFR::Get3D
-        virtual void unresolved_vfunc_140();  // TESObjectREFR::Get3D
-        virtual void unresolved_vfunc_141();
-        virtual void unresolved_vfunc_142();
-        virtual void unresolved_vfunc_143();
-        virtual void unresolved_vfunc_144();  // TESObjectREFR::GetTESModel
-        virtual void unresolved_vfunc_145();
-        virtual void unresolved_vfunc_146();  // TESObjectREFR::GetPhysicsTransform
-        virtual void unresolved_vfunc_147();  // TESObjectREFR::GetBoundMin
-        virtual void unresolved_vfunc_148();  // TESObjectREFR::GetBoundMax
-        virtual void unresolved_vfunc_149();
-        virtual void unresolved_vfunc_150();
-        virtual bool GetBehaviorRootData(bool abOnlyCollectActiveRoots, BSScrapArray<BGSBehaviorRootData>& arBehaviorRoots) const;   // slot 151
-    };
+struct BSTSmartPointerIntrusiveRefCount
+{
+};
 
-    // src: PC_PDB_2019 0x1407ff980
-    bool GetClipInfoFromEvent(const TESObjectREFR& arObjectToCheck, const BSFixedString& arEventName, UtilsClipData& arClipData)
-    {
-        bool bResult = false;
-        BSScrapArray<BGSBehaviorRootData> rootDataA;
-        rootDataA.Reserve(16);
-        if (static_cast<const TESObjectREFRSlotList&>(arObjectToCheck).GetBehaviorRootData(true, rootDataA))
-        {
-            rootDataA.ForEach([&](const BGSBehaviorRootData& arRootData) -> BSContainer::ForEachResult
-            {
-                BSFixedString clipGeneratorName;
-                AnimationClipDataSingleton::AnimationClipData clipData;
-                bResult = AnimationEventLookupSingleton::GetClipGeneratorForEvent(arRootData.BehaviorRootFilename, arEventName, clipGeneratorName)
-                    && BSTSingletonSDMBase_pinstanceS_18->GetClipInformation(arRootData.Identifier, clipGeneratorName, clipData);
-                if (bResult)
-                {
-                    arClipData.fMotionWeight = 1.0f;
-                    arClipData.fPlaybackSpeed = 1.0f;
-                    arClipData.pClipData = clipData.pClipData;
-                    arClipData.fCurrentTime = 0.0f;
-                    arClipData.pAnimData = clipData.pAnimData;
-                }
-                return bResult ? BSContainer::kAbort : BSContainer::kContinue;
-            });
-            if (bResult && WillEventChangeState(arObjectToCheck, arEventName))
-                return true;
-        }
-        return false;
+// src: PC_PDB_2019 (AnimationSystemUtils)
+namespace AnimationSystemUtils {
+
+bool IsAnimationSubGraphLoaded(const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>& arspGraphManager,
+                               const BSTSmallArray<SubgraphHandle, 2>& arSubGraphHandleA,
+                               const IO_TASK_PRIORITY& arePriorityC)
+{
+    bool bLoaded = arSubGraphHandleA.empty();
+    if (!bLoaded && arspGraphManager) {
+        LocalSubBehaviorLoadedQueryFunctor query(arSubGraphHandleA, arePriorityC);
+        VisithkbGraphFunctor<LocalSubBehaviorLoadedQueryFunctor> visitor = { &query };
+        arspGraphManager->ForEachAnimationGraph(visitor);
+        bLoaded = query.bResult;
     }
+    return bLoaded;
 }
-}   // namespace ns_AnimationSystemUtils_GetClipInfoFromEvent
-#pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
-#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
+}   // namespace AnimationSystemUtils
+}   // namespace ns_AnimationSystemUtils_IsAnimationSubGraphLoaded

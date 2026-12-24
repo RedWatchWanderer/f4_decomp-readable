@@ -1,11 +1,705 @@
 // Functions of Havok/behavior/behavior/driver/footik/hkbFootIkDriver in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "hkPlanarPrelude.h"
+#include <new>
+#include <xmmintrin.h>
+#include <emmintrin.h>
 #include <windows.h>
 #include <Windows.h>
 #include <cstdint>
-#include <xmmintrin.h>
-#include <new>
-#include "hkPlanarPrelude.h"
+#include "BSTArray.h"
+#include "BSSpinLock.h"
+#include "BSScrapArray.h"
+#include "havok_base.h"
+#include <type_traits>
+
+// @f4 0x141723bf0
+namespace ns_hkMath_quadCos_hkbFootIkDriver {
+extern "C" __declspec(align(16)) const float hkMath_hkSse_sinCoeff0[4];
+extern "C" const __m128 hkMath_hkSse_sinCoeff1;
+extern "C" const __m128 hkMath_hkSse_sinCoeff2;
+extern "C" __declspec(align(16)) const float hkMath_hkSse_cosCoeff0[4];
+extern "C" const __m128 hkMath_hkSse_cosCoeff1;
+extern "C" const __m128 hkMath_hkSse_cosCoeff2;
+extern "C" const __m128 hkMath_hkSse_signMask;
+extern "C" const __m128 hkMath_hkSse_fourOverPi;
+extern "C" const __m128 hkMath_hkSse_DP1;
+extern "C" const __m128 hkMath_hkSse_DP2;
+extern "C" const __m128 hkMath_hkSse_DP3;
+extern "C" const __m128 hkMath_hkSse_floatOne;
+extern "C" __declspec(align(16)) const float hkMath_hkSse_floatHalf[4];
+extern "C" const __m128i hkMath_hkSse_intOne;
+
+namespace hkMath {
+
+// src: PC_PDB_2019 0x141723bf0
+__m128 quadCos(const __m128& inX) {
+    __m128 x = _mm_andnot_ps(hkMath_hkSse_signMask, inX);
+    __m128 y = _mm_mul_ps(x, hkMath_hkSse_fourOverPi);
+
+    __m128i one = hkMath_hkSse_intOne;
+    __m128i two = _mm_add_epi32(one, one);
+    __m128i four = _mm_add_epi32(two, two);
+
+    __m128i emm2 = _mm_cvttps_epi32(y);
+    emm2 = _mm_add_epi32(emm2, one);
+    emm2 = _mm_andnot_si128(one, emm2);
+    y = _mm_cvtepi32_ps(emm2);
+
+    emm2 = _mm_sub_epi32(emm2, two);
+
+    __m128i emm0 = _mm_andnot_si128(emm2, four);
+    emm0 = _mm_slli_epi32(emm0, 29);
+
+    emm2 = _mm_and_si128(emm2, two);
+    emm2 = _mm_cmpeq_epi32(emm2, _mm_setzero_si128());
+
+    __m128 sign_bit = _mm_castsi128_ps(emm0);
+    __m128 poly_mask = _mm_castsi128_ps(emm2);
+
+    __m128 xmm1 = _mm_mul_ps(y, hkMath_hkSse_DP1);
+    __m128 xmm2 = _mm_mul_ps(y, hkMath_hkSse_DP2);
+    __m128 xmm3 = _mm_mul_ps(y, hkMath_hkSse_DP3);
+    x = _mm_add_ps(x, xmm1);
+    x = _mm_add_ps(x, xmm2);
+    x = _mm_add_ps(x, xmm3);
+
+    __m128 z = _mm_mul_ps(x, x);
+    __m128 y1 = _mm_load_ps(hkMath_hkSse_cosCoeff0);
+    y1 = _mm_mul_ps(y1, z);
+    y1 = _mm_add_ps(y1, hkMath_hkSse_cosCoeff1);
+    y1 = _mm_mul_ps(y1, z);
+    y1 = _mm_add_ps(y1, hkMath_hkSse_cosCoeff2);
+    y1 = _mm_mul_ps(y1, z);
+    y1 = _mm_mul_ps(y1, z);
+    __m128 tmp = _mm_mul_ps(_mm_load_ps(hkMath_hkSse_floatHalf), z);
+    y1 = _mm_sub_ps(y1, tmp);
+    y1 = _mm_add_ps(y1, hkMath_hkSse_floatOne);
+
+    __m128 y2 = _mm_load_ps(hkMath_hkSse_sinCoeff0);
+    y2 = _mm_mul_ps(y2, z);
+    y2 = _mm_add_ps(y2, hkMath_hkSse_sinCoeff1);
+    y2 = _mm_mul_ps(y2, z);
+    y2 = _mm_add_ps(y2, hkMath_hkSse_sinCoeff2);
+    y2 = _mm_mul_ps(y2, z);
+    y2 = _mm_mul_ps(y2, x);
+    y2 = _mm_add_ps(y2, x);
+
+    xmm3 = poly_mask;
+    y2 = _mm_and_ps(xmm3, y2);
+    y1 = _mm_andnot_ps(xmm3, y1);
+    y1 = _mm_or_ps(y2, y1);
+
+    y1 = _mm_min_ps(y1, hkMath_hkSse_floatOne);
+    y1 = _mm_xor_ps(y1, sign_bit);
+    return y1;
+}
+
+}  // namespace hkMath
+}   // namespace ns_hkMath_quadCos_hkbFootIkDriver
+
+// @f4 0x141723d20
+namespace ns_hkMath_cos_hkbFootIkDriver {
+extern "C" const __m128 hkMath_hkSse_sinCoeff0;
+extern "C" const __m128 hkMath_hkSse_sinCoeff1;
+extern "C" const __m128 hkMath_hkSse_sinCoeff2;
+extern "C" const __m128 hkMath_hkSse_cosCoeff0;
+extern "C" const __m128 hkMath_hkSse_cosCoeff1;
+extern "C" const __m128 hkMath_hkSse_cosCoeff2;
+extern "C" const __m128 hkMath_hkSse_signMask;
+extern "C" const __m128 hkMath_hkSse_fourOverPi;
+extern "C" const __m128 hkMath_hkSse_DP1;
+extern "C" const __m128 hkMath_hkSse_DP2;
+extern "C" const __m128 hkMath_hkSse_DP3;
+extern "C" const __m128 hkMath_hkSse_floatOne;
+extern "C" const __m128 hkMath_hkSse_floatHalf;
+extern "C" const __m128i hkMath_hkSse_intOne;
+
+namespace hkMath {
+
+__forceinline __m128 quadCosInl(const __m128& inX) {
+    __m128 x = _mm_andnot_ps(hkMath_hkSse_signMask, inX);
+    __m128 y = _mm_mul_ps(x, hkMath_hkSse_fourOverPi);
+
+    __m128i one = hkMath_hkSse_intOne;
+    __m128i two = _mm_add_epi32(one, one);
+    __m128i four = _mm_add_epi32(two, two);
+
+    __m128i emm2 = _mm_cvttps_epi32(y);
+    emm2 = _mm_add_epi32(emm2, one);
+    emm2 = _mm_andnot_si128(one, emm2);
+    y = _mm_cvtepi32_ps(emm2);
+
+    emm2 = _mm_sub_epi32(emm2, two);
+
+    __m128i emm0 = _mm_andnot_si128(emm2, four);
+    emm0 = _mm_slli_epi32(emm0, 29);
+
+    emm2 = _mm_and_si128(emm2, two);
+    emm2 = _mm_cmpeq_epi32(emm2, _mm_setzero_si128());
+
+    __m128 sign_bit = _mm_castsi128_ps(emm0);
+    __m128 poly_mask = _mm_castsi128_ps(emm2);
+
+    __m128 xmm1 = _mm_mul_ps(y, hkMath_hkSse_DP1);
+    __m128 xmm2 = _mm_mul_ps(y, hkMath_hkSse_DP2);
+    __m128 xmm3 = _mm_mul_ps(y, hkMath_hkSse_DP3);
+    x = _mm_add_ps(x, xmm1);
+    x = _mm_add_ps(x, xmm2);
+    x = _mm_add_ps(x, xmm3);
+
+    __m128 z = _mm_mul_ps(x, x);
+    __m128 y1 = hkMath_hkSse_cosCoeff0;
+    y1 = _mm_mul_ps(y1, z);
+    y1 = _mm_add_ps(y1, hkMath_hkSse_cosCoeff1);
+    y1 = _mm_mul_ps(y1, z);
+    y1 = _mm_add_ps(y1, hkMath_hkSse_cosCoeff2);
+    y1 = _mm_mul_ps(y1, z);
+    y1 = _mm_mul_ps(y1, z);
+    __m128 tmp = _mm_mul_ps(z, hkMath_hkSse_floatHalf);
+    y1 = _mm_sub_ps(y1, tmp);
+    y1 = _mm_add_ps(y1, hkMath_hkSse_floatOne);
+
+    __m128 y2 = hkMath_hkSse_sinCoeff0;
+    y2 = _mm_mul_ps(y2, z);
+    y2 = _mm_add_ps(y2, hkMath_hkSse_sinCoeff1);
+    y2 = _mm_mul_ps(y2, z);
+    y2 = _mm_add_ps(y2, hkMath_hkSse_sinCoeff2);
+    y2 = _mm_mul_ps(y2, z);
+    y2 = _mm_mul_ps(y2, x);
+    y2 = _mm_add_ps(y2, x);
+
+    xmm3 = poly_mask;
+    y2 = _mm_and_ps(xmm3, y2);
+    y1 = _mm_andnot_ps(xmm3, y1);
+    y1 = _mm_or_ps(y2, y1);
+
+    y1 = _mm_min_ps(y1, hkMath_hkSse_floatOne);
+    y1 = _mm_xor_ps(y1, sign_bit);
+    return y1;
+}
+
+}  // namespace hkMath
+
+// src: PC_PDB_2019 0x141723d20
+namespace hkMath {
+float cos(float r) {
+    __m128 rr = _mm_load_ss(&r);
+    return _mm_cvtss_f32(hkMath::quadCosInl(rr));
+}
+
+}  // namespace hkMath
+}   // namespace ns_hkMath_cos_hkbFootIkDriver
+
+// @f4 0x141723e60
+namespace ns_hkbFootIkDriver_ctor {
+// addr: 0x141723e60
+// src: RTTI (hkbFootIkDriver vtable and field layout)
+
+extern void* hkbFootIkDriver_vftable[];
+extern __m128 g_vectorfConstants_2_m128_f32_0;
+extern __m128 g_vectorfConstants_32_m128_f32_0;
+
+struct Array
+{
+    void* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
+    Array() : m_data(0), m_size(0), m_capacityAndFlags((int32_t)0x80000000) {}
+};
+
+struct BitField
+{
+    Array m_words;
+    int32_t m_numBits;
+    BitField() : m_numBits(0) {}
+};
+
+struct ReferencedObject
+{
+    void** vftable;                  // 00
+    uint32_t m_memSizeAndRefCount;   // 08
+    ReferencedObject() : vftable(hkbFootIkDriver_vftable), m_memSizeAndRefCount(0xffff0001) {}
+};
+
+class LocalHkbFootIkDriver : public ReferencedObject
+{
+public:
+    LocalHkbFootIkDriver();
+
+    Array m_internalLegData;   // 10
+    __m128 m_errorOutTranslation;        // 20
+    __m128 m_alignWithGroundRotation;    // 30
+    Array m_prevAnkleRotLSA;   // 40
+    BitField m_prevSetup;      // 50
+    float m_worldFromModelFeedback;      // 68
+    float m_prevIsFootIkEnabled;         // 6C
+    bool m_isSetUp;                      // 70
+    bool m_isGroundPositionValid;        // 71
+    bool m_isDisabled;                   // 72
+    float m_timeStep;                    // 74
+    float m_worldFromModelFeedbackGain;  // 78
+};
+
+LocalHkbFootIkDriver::LocalHkbFootIkDriver()
+    : m_errorOutTranslation(g_vectorfConstants_2_m128_f32_0)
+    , m_alignWithGroundRotation(g_vectorfConstants_32_m128_f32_0)
+{
+    m_worldFromModelFeedback = 0.0f;
+    m_prevIsFootIkEnabled = 0.0f;
+    m_isSetUp = false;
+    m_isGroundPositionValid = false;
+    m_isDisabled = false;
+    m_timeStep = 0.0f;
+    m_worldFromModelFeedbackGain = 0.0f;
+}
+}   // namespace ns_hkbFootIkDriver_ctor
+
+// @f4 0x1417262a0
+namespace ns_hkbFootIkDriver_getErrorOutTranslation {
+// src: PC_PDB_2019 0x1417262a0
+// Havok/Behavior/Behavior/Driver/FootIk/hkbFootIkDriver.cpp
+
+struct hkVector4f {
+    __m128 m_quad;
+};
+
+struct hkQuaternionf {
+    hkVector4f m_vec;
+};
+
+class hkbFootIkDriver {
+public:
+    void getAlignWithGroundRotation(hkQuaternionf& alignWithGroundRotation) const;
+
+    uint8_t pad00[0x20];                        // hkReferencedObject, m_internalLegData
+    hkVector4f m_errorOutTranslation;
+    hkQuaternionf m_alignWithGroundRotation;
+};
+
+// Copies out the vector stored at 0x20. The symbol names this getAlignWithGroundRotation, but the code reads the
+// field the layout calls m_errorOutTranslation; the next function (0x1417262b0) reads m_alignWithGroundRotation.
+void hkbFootIkDriver::getAlignWithGroundRotation(hkQuaternionf& alignWithGroundRotation) const
+{
+    alignWithGroundRotation.m_vec.m_quad = m_errorOutTranslation.m_quad;
+}
+}   // namespace ns_hkbFootIkDriver_getErrorOutTranslation
+
+// @f4 0x1417262b0
+namespace ns_hkbFootIkDriver_getAlignWithGroundRotation {
+// src: PC_PDB_2019 0x1417262b0
+// Havok/Behavior/Behavior/Driver/FootIk/hkbFootIkDriver.cpp
+
+struct hkVector4f {
+    __m128 m_quad;
+};
+
+struct hkQuaternionf {
+    hkVector4f m_vec;
+};
+
+class hkbFootIkDriver {
+public:
+    void getAlignWithGroundRotation(hkQuaternionf& alignWithGroundRotation) const;
+
+    uint8_t pad00[0x20];                        // hkReferencedObject, m_internalLegData
+    hkVector4f m_errorOutTranslation;
+    hkQuaternionf m_alignWithGroundRotation;
+};
+
+// Copies out the rotation that aligns the feet with the ground.
+void hkbFootIkDriver::getAlignWithGroundRotation(hkQuaternionf& alignWithGroundRotation) const
+{
+    alignWithGroundRotation.m_vec.m_quad = m_alignWithGroundRotation.m_vec.m_quad;
+}
+}   // namespace ns_hkbFootIkDriver_getAlignWithGroundRotation
+
+// @f4 0x1417262c0
+namespace ns_hkbFootIkDriver_getHitSomething {
+struct Element
+{
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint32_t unk28;
+    uint8_t unk2c;
+    uint8_t unk2d;
+    uint8_t unk2e;
+    uint8_t unk2f;
+};
+
+struct Container
+{
+    uint64_t unk00;
+    uint64_t unk08;
+    Element* elements;
+    int32_t count;
+};
+
+bool* hkbFootIkDriver_getHitSomething(Container* container, bool* result)
+{
+    int64_t count = container->count;
+    *result = false;
+    for (int64_t index = 0; index < count; ++index)
+    {
+        if (*result)
+            break;
+        bool value;
+        if (container->elements[index].unk20 != 0 && container->elements[index].unk2c != 0)
+            value = true;
+        else
+            value = false;
+        *result = value;
+    }
+    return result;
+}
+}   // namespace ns_hkbFootIkDriver_getHitSomething
+
+// @f4 0x141726310
+namespace ns_hkbFootIkDriver_getWorldFromModelFeedback {
+struct Obj
+{
+    char pad[104];
+    float f;
+    float hkbFootIkDriver_getWorldFromModelFeedback();
+};
+
+float Obj::hkbFootIkDriver_getWorldFromModelFeedback()
+{
+    return f;
+}
+}   // namespace ns_hkbFootIkDriver_getWorldFromModelFeedback
+
+// @f4 0x141726320
+namespace ns_hkbFootIkDriver_reset {
+struct hkContainerHeapAllocator {};
+
+template <class T, class A = hkContainerHeapAllocator>
+class hkArray
+{
+public:
+    T& operator[](int i) { return m_data[i]; }
+    int getSize() const { return m_size; }
+
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+struct hkVector4f
+{
+    __m128 m_quad;
+    void setZero4() { m_quad = _mm_setzero_ps(); }
+};
+
+class hkaFootPlacementIkSolver
+{
+public:
+    virtual ~hkaFootPlacementIkSolver();
+};
+
+class hkReferencedObject
+{
+public:
+    virtual ~hkReferencedObject();
+    int m_memSizeAndFlags;
+    int m_referenceCount;
+};
+
+class hkbFootIkDriver : public hkReferencedObject
+{
+public:
+    struct InternalLegData
+    {
+        hkVector4f m_groundPosition;
+        char pad10[16];
+        hkaFootPlacementIkSolver* m_footIkSolver;
+        float m_verticalError;
+        bool m_hitSomething;
+        bool m_isPlantedMS;
+    };
+
+    void reset();
+
+    hkArray<InternalLegData> m_internalLegData;     // 0x10
+    char pad20[0x48];
+    float m_worldFromModelFeedback;                 // 0x68
+    float m_prevIsFootIkEnabled;                    // 0x6c
+    bool m_isSetUp;                                 // 0x70
+    bool m_isGroundPositionValid;                   // 0x71
+    bool m_isDisabled;                              // 0x72
+    float m_timeStep;                               // 0x74
+};
+
+// src: PC_PDB_2019 0x141726320
+void hkbFootIkDriver::reset()
+{
+    for (int i = 0; i < m_internalLegData.getSize(); i++)
+    {
+        if (m_internalLegData[i].m_footIkSolver)
+        {
+            delete m_internalLegData[i].m_footIkSolver;
+            m_internalLegData[i].m_footIkSolver = 0;
+            m_internalLegData[i].m_groundPosition.setZero4();
+            m_internalLegData[i].m_verticalError = 0.0f;
+            m_internalLegData[i].m_hitSomething = false;
+            m_internalLegData[i].m_isPlantedMS = false;
+        }
+    }
+    m_worldFromModelFeedback = 0.0f;
+    m_prevIsFootIkEnabled = 0.0f;
+    m_isSetUp = false;
+    m_isGroundPositionValid = false;
+    m_timeStep = 0.0f;
+}
+}   // namespace ns_hkbFootIkDriver_reset
+
+// @f4 0x1417263c0
+namespace ns_hkbFootIkDriver_setDisabled {
+class HkbFootIkDriver;
+
+struct HkBool
+{
+    char m_bool;
+
+    operator bool() const { return m_bool != 0; }
+};
+
+struct HkVector4f
+{
+    float m_x, m_y, m_z, m_w;
+};
+
+struct HkQuaternionf
+{
+    float m_x, m_y, m_z, m_w;
+};
+
+template <typename T>
+struct HkArray
+{
+    void* m_data;   // 0x00
+    int m_size;     // 0x08
+    int m_capacity; // 0x0c
+};
+
+struct HkBitField
+{
+    void* m_words;  // 0x00
+    int m_numBits;  // 0x08
+    int m_capacity; // 0x0c
+    void* m_unk10;  // 0x10
+};
+
+struct HkReferencedObject
+{
+    void* m_unk00;  // 0x00
+    void* m_unk08;  // 0x08
+};
+
+void hkbFootIkDriver_disableFootIk(HkbFootIkDriver* apDriver);
+
+class HkbFootIkDriver : public HkReferencedObject
+{
+public:
+    // src: PC_PDB_2019 0x1417263c0
+    void setDisabled(HkBool abDisabled);
+
+private:
+    HkArray<int> m_internalLegData;              // 0x10
+    HkVector4f m_errorOutTranslation;            // 0x20
+    HkQuaternionf m_alignWithGroundRotation;     // 0x30
+    HkArray<HkQuaternionf> m_prevAnkleRotLSA;    // 0x40
+    HkBitField m_prevSetup;                      // 0x50
+    float m_worldFromModelFeedback;              // 0x68
+    float m_prevIsFootIkEnabled;                 // 0x6c
+    HkBool m_isSetUp;                            // 0x70
+    HkBool m_isGroundPositionValid;              // 0x71
+    HkBool m_isDisabled;                         // 0x72
+    float m_timeStep;                            // 0x74
+    float m_worldFromModelFeedbackGainGain;      // 0x78
+};
+
+void HkbFootIkDriver::setDisabled(HkBool abDisabled)
+{
+    m_isDisabled = abDisabled;
+    if (abDisabled)
+        hkbFootIkDriver_disableFootIk(this);
+}
+}   // namespace ns_hkbFootIkDriver_setDisabled
+
+// @f4 0x1417263e0
+namespace ns_hkbFootIkDriver_setTimestep {
+struct Obj
+{
+    char pad[116];
+    float f;
+    void hkbFootIkDriver_setTimestep(float v);
+};
+
+void Obj::hkbFootIkDriver_setTimestep(float v)
+{
+    f = v;
+}
+}   // namespace ns_hkbFootIkDriver_setTimestep
+
+// @f4 0x1417263f0
+namespace ns_hkbFootIkDriver_getTimestep {
+struct Obj
+{
+    char pad[116];
+    float f;
+    float hkbFootIkDriver_getTimestep();
+};
+
+float Obj::hkbFootIkDriver_getTimestep()
+{
+    return f;
+}
+}   // namespace ns_hkbFootIkDriver_getTimestep
+
+// @f4 0x141726400
+namespace ns_hkbFootIkDriver_getInternalLegData {
+struct FunHost {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t field10;
+};
+
+uint64_t* hkbFootIkDriver_getInternalLegData(FunHost* host) {
+    return &host->field10;
+}
+}   // namespace ns_hkbFootIkDriver_getInternalLegData
+
+// @f4 0x141726410
+namespace ns_hkbFootIkDriver_disableFootIk {
+void hkbFootIkDriver_reset();
+
+void hkbFootIkDriver_disableFootIk(void)
+{
+    hkbFootIkDriver_reset();
+    return;
+}
+}   // namespace ns_hkbFootIkDriver_disableFootIk
+
+// @f4 0x141728c20
+namespace ns_hkbFootIkDriver_calcCentroid {
+// src: PC_PDB_2019 0x141728c20
+class hkVector4f
+{
+public:
+    void add(const hkVector4f& a) { m_quad = _mm_add_ps(a.m_quad, m_quad); }
+    __m128 m_quad;
+};
+
+class hkbFootIkDriver
+{
+private:
+    void calcCentroid(const hkVector4f* const points, int numPoints, hkVector4f& centroid);
+};
+
+void hkbFootIkDriver::calcCentroid(const hkVector4f* const points, int numPoints, hkVector4f& centroid)
+{
+    centroid.m_quad = points[0].m_quad;
+    for (int i = 1; i < numPoints; i++)
+        centroid.add(points[i]);
+    __m128 inv = _mm_set1_ps(1.0f / (float)numPoints);
+    centroid.m_quad = _mm_mul_ps(inv, centroid.m_quad);
+}
+}   // namespace ns_hkbFootIkDriver_calcCentroid
+
+// @f4 0x141728c80
+namespace ns_hkbFootIkDriver_computeError {
+// src: PC_PDB_2019 0x141728c80
+extern "C" { extern float real_3f800000; }
+struct Leg { char pad[0x28]; float field; char pad2[4]; };
+struct Arr { Leg* data; int size; int cap; };
+class hkbFootIkDriver { char pad[16]; Arr m_legs; float computeError(float); };
+
+static inline float mn2(float a, float b) { return _mm_cvtss_f32(_mm_min_ss(_mm_load_ss(&b), _mm_load_ss(&a))); }
+static inline float mx2(float a, float b) { return _mm_cvtss_f32(_mm_max_ss(_mm_load_ss(&b), _mm_load_ss(&a))); }
+float hkbFootIkDriver::computeError(float bias) {
+    Leg* d = m_legs.data;
+    int n = m_legs.size;
+    float hi = d[0].field;
+    float lo = hi;
+    for (int i = 1; i < n; ++i) {
+        float v = d[i].field;
+        lo = mn2(lo, v);
+        hi = mx2(hi, v);
+    }
+    return (real_3f800000 - bias) * hi + lo * bias;
+}
+}   // namespace ns_hkbFootIkDriver_computeError
+
+// @f4 0x141728d00
+#pragma push_macro("g_vectorfConstants")
+#pragma push_macro("hkSse_floatHalf")
+#pragma push_macro("hkSse_floatThree")
+namespace ns_hkbFootIkDriver_computeAxis {
+#define g_vectorfConstants g_vectorfConstants_2
+#define hkSse_floatThree hkMath_hkSse_floatThree
+#define hkSse_floatHalf hkMath_hkSse_floatHalf
+#undef hkSse_floatHalf
+#undef hkSse_floatThree
+#undef g_vectorfConstants
+
+class hkbFootIkDriver
+{
+    static void computeAxis(hkFloat32 alignFraction, const hkVector4f& referenceAxis, hkVector4f& axisInOut);
+};
+
+// src: PC_PDB_2019 0x141728d00
+void hkbFootIkDriver::computeAxis(hkFloat32 alignFraction, const hkVector4f& referenceAxis, hkVector4f& axisInOut)
+{
+    if (alignFraction >= 1.0f) {
+        return;
+    }
+
+    hkQuaternionf rotation;
+    const hkSimdFloat32 dot = axisInOut.dot<3>(referenceAxis);
+    const hkSimdFloat32 parallel = hkSimdFloat32::fromFloat(0.99999f);
+    if (dot.isGreater(parallel)) {
+        rotation.setIdentity();
+    } else if (dot.isLess(-parallel)) {
+        rotation.setFlippedRotation(referenceAxis);
+    } else {
+        const hkSimdFloat32 half = hkSimdFloat32::getConstant<HK_QUADREAL_INV_2>();
+        const hkSimdFloat32 cosHalfSquared = half * dot + half;
+        const hkSimdFloat32 invCosHalf = cosHalfSquared.sqrtInverse();
+        hkVector4f cross;
+        cross.setCross(referenceAxis, axisInOut);
+        hkSimdFloat32 imagScale = invCosHalf * half;
+
+        // Close to antiparallel, recover the imaginary magnitude independently of the cross length.
+        if (dot.isLess(hkSimdFloat32::fromFloat(-0.999f))) {
+            const hkSimdFloat32 sinHalfSquared = cosHalfSquared - dot;
+            const hkSimdFloat32 invCrossLength = cross.lengthInverse<3>();
+            const hkSimdFloat32 sinHalf = sinHalfSquared.sqrtInverse() * sinHalfSquared;
+            imagScale = sinHalf * invCrossLength;
+        }
+
+        cross.mul(imagScale);
+        rotation.m_vec.setXYZ_W(cross, invCosHalf * cosHalfSquared);
+    }
+
+    const hkFloat32 angle = alignFraction * rotation.getAngle();
+    if (rotation.getAngle() > 0.0f) {
+        hkVector4f rotationAxis;
+        rotation.getAxis(rotationAxis);
+        rotation.setAxisAngle(rotationAxis, angle);
+        axisInOut.setRotatedDir(rotation, referenceAxis);
+        axisInOut.normalize<3>();
+    } else {
+        axisInOut = referenceAxis;
+    }
+}
+}   // namespace ns_hkbFootIkDriver_computeAxis
+#pragma pop_macro("g_vectorfConstants")
+#pragma pop_macro("hkSse_floatHalf")
+#pragma pop_macro("hkSse_floatThree")
 
 // @f4 0x1417290e0
 namespace ns_hkAllocateStack_bool {
@@ -122,7 +816,7 @@ hkLocalBuffer<bool>::hkLocalBuffer(int capacity, const char*)
 }   // namespace ns_hkLocalBuffer_bool_ctor
 
 // @f4 0x141729380
-namespace ns_hkMatrixfNm_ctor_int_int {
+namespace ns_hkMatrixfNm_ctor_int {
 struct Object;
 
 struct Object
@@ -132,28 +826,28 @@ struct Object
     unsigned int mc; // +0xc
 };
 
-void hkMatrixfNm_setSize_hkMatrixfNm_2(Object*);
+void hkMatrixfNm_setSize_2(Object*);
 
 void* hkMatrixfNm_ctor(Object* apArg1)
 {
     apArg1->mc = 0x80000000;
     apArg1->m0 = 0;
     apArg1->m8 = 0;
-    hkMatrixfNm_setSize_hkMatrixfNm_2(apArg1);
+    hkMatrixfNm_setSize_2(apArg1);
     return apArg1;
 }
-}   // namespace ns_hkMatrixfNm_ctor_int_int
+}   // namespace ns_hkMatrixfNm_ctor_int
 
 // @f4 0x1417293d0
-namespace ns_hkQuaternionf_ctor_hkVector4f_float {
-void hkQuaternionf_setAxisAngle_hkVector4f_float(void*);
+namespace ns_hkQuaternionf_ctor_hkVector4f {
+void hkQuaternionf_setAxisAngle_float(void*);
 
-void* hkQuaternionf_ctor_hkVector4f_float(void* apArg1)
+void* hkQuaternionf_ctor_hkVector4f(void* apArg1)
 {
-    hkQuaternionf_setAxisAngle_hkVector4f_float(apArg1);
+    hkQuaternionf_setAxisAngle_float(apArg1);
     return apArg1;
 }
-}   // namespace ns_hkQuaternionf_ctor_hkVector4f_float
+}   // namespace ns_hkQuaternionf_ctor_hkVector4f
 
 // @f4 0x1417294d0
 namespace ns_hkArray_hkbFootIkDriver_InternalLegData_hkContainerHeapAllocator_dtor {
@@ -750,3 +1444,283 @@ unsigned int hkbCharacter_getCapabilities(Object* object)
     return flags;
 }
 }   // namespace ns_hkbCharacter_getCapabilities
+
+// @f4 0x14172a020
+namespace ns_hkbCharacter_isCapableOf {
+void hkbCharacter_clearUnsupportedBits(void* object, unsigned int* flags, void* extra);
+
+struct Object {
+    char unk00[0xd4];
+    unsigned int flags;  // d4
+};
+
+// src: reasoned; true when all the mask bits are set in the flags hkbCharacter_clearUnsupportedBits computes. Name unknown.
+bool hkbCharacter_isCapableOf(Object* object, unsigned int mask)
+{
+    unsigned int flags = object->flags;
+    hkbCharacter_clearUnsupportedBits(object, &flags, 0);
+    return (flags & mask) == mask;
+}
+}   // namespace ns_hkbCharacter_isCapableOf
+
+// @f4 0x14172a060
+namespace ns_hkaPose_makeAllChildrenLocalSpace {
+// src: PC_PDB_2019 0x14172a060; Havok 2014.1.0 r1 Animation/Animation/Rig/hkaPose.h:97,101,203-240 & hkaPose.inl:86,99,134,189
+
+class hkaBone;
+class hkaSkeleton : public hkReferencedObject
+{
+public:
+	hkStringPtr m_name;                 // +0x10
+	hkArray<hkInt16> m_parentIndices;   // +0x18
+	hkArray<hkaBone> m_bones;           // +0x28
+};
+
+class hkaPose
+{
+public:
+	typedef hkQsTransformf hkQsTransform;
+
+private:
+	const hkQsTransform& calculateBoneModelSpace(int boneIdx) const;
+	typedef hkUint32 hkaPoseFlag;
+
+	const hkaSkeleton* m_skeleton;
+	mutable hkArray<hkQsTransform> m_localPose;
+	mutable hkArray<hkQsTransform> m_modelPose;
+	mutable hkArray<hkaPoseFlag> m_boneFlags;
+	mutable hkBool m_modelInSync;
+	mutable hkBool m_localInSync;
+
+	enum
+	{
+		F_BONE_LOCAL_DIRTY = 0x1,
+		F_BONE_MODEL_DIRTY = 0x2,
+		F_BONE_INTERNAL_FLAG1 = 0x4
+	};
+
+	// src: Havok 2014.1.0 r1 hkaPose.h:230-236 (HK_FORCE_INLINE)
+	__forceinline int isFlagOn(int boneIdx, hkaPoseFlag f) const { return m_boneFlags[boneIdx] & f; }
+	__forceinline void setFlag(int boneIdx, hkaPoseFlag f) const { m_boneFlags[boneIdx] |= f; }
+	__forceinline void clearFlag(int boneIdx, hkaPoseFlag f) const { m_boneFlags[boneIdx] &= ~f; }
+	__forceinline int isFlagOnExplicit(hkaPoseFlag flag, hkaPoseFlag f) const { return flag & f; }
+	__forceinline void setFlagExplicit(hkaPoseFlag& flag, hkaPoseFlag f) const { flag |= f; }
+	__forceinline void clearFlagExplicit(hkaPoseFlag& flag, hkaPoseFlag f) const { flag &= ~f; }
+
+	// src: Havok 2014.1.0 r1 hkaPose.h:101 (HK_FORCE_INLINE), hkaPose.inl:86
+	__forceinline const hkQsTransform& getBoneModelSpace(int boneIdx) const
+	{
+		if (!isFlagOn(boneIdx, F_BONE_MODEL_DIRTY))
+			return m_modelPose[boneIdx];
+		return calculateBoneModelSpace(boneIdx);
+	}
+
+	// src: Havok 2014.1.0 r1 hkaPose.h:97 (HK_FORCE_INLINE), hkaPose.inl:99
+	__forceinline const hkQsTransform& getBoneLocalSpace(int boneIdx) const
+	{
+		if (!isFlagOn(boneIdx, F_BONE_LOCAL_DIRTY))
+			return m_localPose[boneIdx];
+		const hkQsTransform& modelFromBone = m_modelPose[boneIdx];
+		const hkInt16 parentIdx = m_skeleton->m_parentIndices[boneIdx];
+		if (parentIdx != -1)
+		{
+			const hkQsTransform& modelFromParent = getBoneModelSpace(parentIdx);
+			m_localPose[boneIdx].setMulInverseMul(modelFromParent, modelFromBone);
+		}
+		else
+		{
+			m_localPose[boneIdx] = modelFromBone;
+		}
+		clearFlag(boneIdx, F_BONE_LOCAL_DIRTY);
+		return m_localPose[boneIdx];
+	}
+
+	void makeAllChildrenLocalSpace(int boneIdx) const;
+};
+
+// src: Havok 2014.1.0 r1 hkaPose.inl:134
+void hkaPose::makeAllChildrenLocalSpace(int boneIdx) const
+{
+	const int numBones = m_skeleton->m_bones.getSize();
+	setFlag(boneIdx, F_BONE_INTERNAL_FLAG1);
+	for (int i = boneIdx + 1; i < numBones; ++i)
+	{
+		const hkInt16 parentId = m_skeleton->m_parentIndices[i];
+		if (parentId != -1 && isFlagOn(parentId, F_BONE_INTERNAL_FLAG1))
+		{
+			getBoneLocalSpace(i);
+			setFlag(i, F_BONE_INTERNAL_FLAG1);
+			m_modelInSync = false;
+		}
+	}
+	for (int i = boneIdx + 1; i < numBones; ++i)
+	{
+		hkaPoseFlag f = m_boneFlags[i];
+		if (isFlagOnExplicit(f, F_BONE_INTERNAL_FLAG1))
+		{
+			setFlagExplicit(f, F_BONE_MODEL_DIRTY);
+			clearFlagExplicit(f, F_BONE_INTERNAL_FLAG1);
+			m_boneFlags[i] = f;
+		}
+	}
+}
+}   // namespace ns_hkaPose_makeAllChildrenLocalSpace
+
+// @f4 0x14172a380
+namespace ns_hkaPose_setBoneLocalSpace {
+// src: PC_PDB_2019 0x14172a380; Havok 2014.1.0 r1 Animation/Animation/Rig/hkaPose.h:97,101,203-240 & hkaPose.inl:86,99,134,189
+
+class hkaBone;
+class hkaSkeleton : public hkReferencedObject
+{
+public:
+	hkStringPtr m_name;                 // +0x10
+	hkArray<hkInt16> m_parentIndices;   // +0x18
+	hkArray<hkaBone> m_bones;           // +0x28
+};
+
+class hkaPose
+{
+public:
+	typedef hkQsTransformf hkQsTransform;
+	void setBoneLocalSpace(int boneIdx, const hkQsTransform& boneLocal);
+
+private:
+	const hkQsTransform& calculateBoneModelSpace(int boneIdx) const;
+	typedef hkUint32 hkaPoseFlag;
+
+	const hkaSkeleton* m_skeleton;
+	mutable hkArray<hkQsTransform> m_localPose;
+	mutable hkArray<hkQsTransform> m_modelPose;
+	mutable hkArray<hkaPoseFlag> m_boneFlags;
+	mutable hkBool m_modelInSync;
+	mutable hkBool m_localInSync;
+
+	enum
+	{
+		F_BONE_LOCAL_DIRTY = 0x1,
+		F_BONE_MODEL_DIRTY = 0x2,
+		F_BONE_INTERNAL_FLAG1 = 0x4
+	};
+
+	// src: Havok 2014.1.0 r1 hkaPose.h:230-236 (HK_FORCE_INLINE)
+	__forceinline int isFlagOn(int boneIdx, hkaPoseFlag f) const { return m_boneFlags[boneIdx] & f; }
+	__forceinline void setFlag(int boneIdx, hkaPoseFlag f) const { m_boneFlags[boneIdx] |= f; }
+	__forceinline void clearFlag(int boneIdx, hkaPoseFlag f) const { m_boneFlags[boneIdx] &= ~f; }
+	__forceinline int isFlagOnExplicit(hkaPoseFlag flag, hkaPoseFlag f) const { return flag & f; }
+	__forceinline void setFlagExplicit(hkaPoseFlag& flag, hkaPoseFlag f) const { flag |= f; }
+	__forceinline void clearFlagExplicit(hkaPoseFlag& flag, hkaPoseFlag f) const { flag &= ~f; }
+
+	// src: Havok 2014.1.0 r1 hkaPose.h:101 (HK_FORCE_INLINE), hkaPose.inl:86
+	__forceinline const hkQsTransform& getBoneModelSpace(int boneIdx) const
+	{
+		if (!isFlagOn(boneIdx, F_BONE_MODEL_DIRTY))
+			return m_modelPose[boneIdx];
+		return calculateBoneModelSpace(boneIdx);
+	}
+
+	// src: Havok 2014.1.0 r1 hkaPose.h:97 (HK_FORCE_INLINE), hkaPose.inl:99
+	__forceinline const hkQsTransform& getBoneLocalSpace(int boneIdx) const
+	{
+		if (!isFlagOn(boneIdx, F_BONE_LOCAL_DIRTY))
+			return m_localPose[boneIdx];
+		const hkQsTransform& modelFromBone = m_modelPose[boneIdx];
+		const hkInt16 parentIdx = m_skeleton->m_parentIndices[boneIdx];
+		if (parentIdx != -1)
+		{
+			const hkQsTransform& modelFromParent = getBoneModelSpace(parentIdx);
+			m_localPose[boneIdx].setMulInverseMul(modelFromParent, modelFromBone);
+		}
+		else
+		{
+			m_localPose[boneIdx] = modelFromBone;
+		}
+		clearFlag(boneIdx, F_BONE_LOCAL_DIRTY);
+		return m_localPose[boneIdx];
+	}
+
+	// src: Havok 2014.1.0 r1 hkaPose.h:240 (HK_FORCE_INLINE), hkaPose.inl:134
+	__forceinline void makeAllChildrenLocalSpace(int boneIdx) const
+	{
+		const int numBones = m_skeleton->m_bones.getSize();
+		setFlag(boneIdx, F_BONE_INTERNAL_FLAG1);
+		for (int i = boneIdx + 1; i < numBones; ++i)
+		{
+			const hkInt16 parentId = m_skeleton->m_parentIndices[i];
+			if (parentId != -1 && isFlagOn(parentId, F_BONE_INTERNAL_FLAG1))
+			{
+				getBoneLocalSpace(i);
+				setFlag(i, F_BONE_INTERNAL_FLAG1);
+				m_modelInSync = false;
+			}
+		}
+		for (int i = boneIdx + 1; i < numBones; ++i)
+		{
+			hkaPoseFlag f = m_boneFlags[i];
+			if (isFlagOnExplicit(f, F_BONE_INTERNAL_FLAG1))
+			{
+				setFlagExplicit(f, F_BONE_MODEL_DIRTY);
+				clearFlagExplicit(f, F_BONE_INTERNAL_FLAG1);
+				m_boneFlags[i] = f;
+			}
+		}
+	}
+};
+
+// src: Havok 2014.1.0 r1 hkaPose.inl:189
+void hkaPose::setBoneLocalSpace(int boneIdx, const hkQsTransform& boneLocal)
+{
+	makeAllChildrenLocalSpace(boneIdx);
+	m_localPose[boneIdx] = boneLocal;
+	m_boneFlags[boneIdx] = F_BONE_MODEL_DIRTY;
+	m_modelInSync = false;
+}
+}   // namespace ns_hkaPose_setBoneLocalSpace
+
+// @f4 0x14172a6f0
+namespace ns_hkArray_hkbFootIkDriver_InternalLegData_hkContainerHeapAllocator_setSize {
+// Reference: saved FNV hkarrayutil.cpp _setSize. Target element construction inferred from two constant vector stores and zero scalar fields.
+extern const __m128 g_vectorfConstants_2_m128_f32_0;
+struct Vector {__m128 value;Vector():value(g_vectorfConstants_2_m128_f32_0){}};
+struct Entry {Vector first,second;unsigned __int64 field20;unsigned field28;unsigned short field2c,field2e;Entry():field20(0),field28(0),field2c(0){}};
+struct Heap;extern Heap hkContainerHeapAllocator_s_alloc;struct Array;extern void hkArrayUtil_reserve(int*,Heap&,Array*,int,int);
+struct Array {Entry* data;int count,capacity;void hkArray_hkbFootIkDriver_InternalLegData_hkContainerHeapAllocator_setSize(int);};
+void Array::hkArray_hkbFootIkDriver_InternalLegData_hkContainerHeapAllocator_setSize(int total){int cap=capacity&0x3fffffff;if(cap<total){int twice=cap*2;int result;hkArrayUtil_reserve(&result,hkContainerHeapAllocator_s_alloc,this,total<twice?twice:total,sizeof(Entry));}int added=total-count;Entry* p=data+count;for(int i=0;i<added;++i)::new(p+i)Entry();count=total;}
+}   // namespace ns_hkArray_hkbFootIkDriver_InternalLegData_hkContainerHeapAllocator_setSize
+
+// @f4 0x14172a7a0
+namespace ns_hkArray_hkQuaternionf_hkContainerHeapAllocator_setSize {
+// The array this routine grows: data, element count and capacity (the top two
+// capacity bits are flags).
+struct ResizeTarget {
+    void* data;      // 0x00
+    int size;        // 0x08
+    int capacity;    // 0x0c
+};
+
+// A global allocator functor object; its first word is its vtable pointer.
+struct AllocatorFunctor {
+    void* vtable;
+};
+
+extern "C" {
+extern AllocatorFunctor hkContainerHeapAllocator_s_alloc;
+void hkArrayUtil_reserve(bool* succeeded, AllocatorFunctor* functor, ResizeTarget* array, int newCapacity, int itemSize);
+}
+
+// Resizes the array, growing its storage geometrically when the requested
+// element count exceeds the current capacity.
+void hkArray_hkQuaternionf_hkContainerHeapAllocator_setSize(ResizeTarget* self, int newSize)
+{
+    int capacity = self->capacity & 0x3fffffff;
+    if (capacity < newSize) {
+        int grown = capacity + capacity;
+        int newCapacity = newSize < grown ? grown : newSize;
+        bool succeeded;
+        hkArrayUtil_reserve(&succeeded, &hkContainerHeapAllocator_s_alloc, self, newCapacity, 16);
+        self->size = newSize;
+    } else {
+        self->size = newSize;
+    }
+}
+}   // namespace ns_hkArray_hkQuaternionf_hkContainerHeapAllocator_setSize

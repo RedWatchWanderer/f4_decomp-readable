@@ -6,7 +6,7 @@
 namespace hkAlgorithm
 {
     template <typename T, typename Less>
-    void _explicitStackQuickSort_141ffde90(T* base, int numMem, Less cmpLess)
+    void explicitStackQuickSort(T* base, int numMem, Less cmpLess)
     {
         if (numMem <= 1)
         {
@@ -89,6 +89,6 @@ namespace hkAlgorithm
         }
     }
 
-    template void _explicitStackQuickSort_141ffde90<hkIntVector, int (__cdecl*)(const hkIntVector&, const hkIntVector&)>(
+    template void explicitStackQuickSort<hkIntVector, int (__cdecl*)(const hkIntVector&, const hkIntVector&)>(
         hkIntVector*, int, int (__cdecl*)(const hkIntVector&, const hkIntVector&));
 }

@@ -5,7 +5,7 @@
 #include "BSNonReentrantSpinLock.h"
 #include <new>
 
-extern const char string_1984[];  // "HavokJobs"
+extern const char str_HavokJobs[];  // "HavokJobs"
 namespace BSStringPool { class Entry; }
 class BSFixedString {
 public:
@@ -73,11 +73,11 @@ class AutoMemContext
 {
 public:
     AutoMemContext(MEM_CONTEXT eContext, bool bUnknown, const char* pFile, int iLine)
-        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS_2))
+        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS))
     {
-        etMemContextS_2 = eContext;
+        etMemContextS = eContext;
     }
-    ~AutoMemContext() { etMemContextS_2 = eOldContext; }
+    ~AutoMemContext() { etMemContextS = eOldContext; }
 
     MEM_CONTEXT eOldContext;
 };
@@ -101,7 +101,7 @@ void bhkMultithreadedSystem::InitMTSystem(unsigned const& arIdToAcquireFor, bool
 {
     AutoMemContext context(static_cast<MEM_CONTEXT>(50), false, 0, 0);
     uiMTResourceOwner = arIdToAcquireFor;
-    pJobList = new BSJobs::JobList(BSFixedString(string_1984), 1, 6, 3, 1, false, &JobsComplete, false);
+    pJobList = new BSJobs::JobList(BSFixedString(str_HavokJobs), 1, 6, 3, 1, false, &JobsComplete, false);
 
     bhkThreadPool* pool = new bhkThreadPool(pJobList, &JobsComplete);
     if (pool) {

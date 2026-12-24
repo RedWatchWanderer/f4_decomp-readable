@@ -1818,11 +1818,11 @@ namespace ns_Scaleform_Render_ShapeMeshProvider_ctor {
 #define SF_NOVTABLE __declspec(novtable)
 
 // Render::MeshProvider_KeySupport vftables (RefCountBase part, MeshProvider part)
+extern const void* const Scaleform_Render_MeshProvider_KeySupport_vftable_RefCountBase[];
 extern const void* const Scaleform_Render_MeshProvider_KeySupport_vftable[];
-extern const void* const Scaleform_Render_MeshProvider_KeySupport_vftable_2[];
 // Render::ShapeMeshProvider vftables (RefCountBase part, MeshProvider part)
-extern const void* const Scaleform_Render_ShapeMeshProvider_vftable[];
-extern const void* const Scaleform_Render_ShapeMeshProvider_vftable_2[];
+extern const void* const Scaleform_Render_ShapeMeshProvider_vftable_RefCountBase[];
+extern const void* const Scaleform_Render_ShapeMeshProvider_vftable_MeshProvider[];
 
 namespace Scaleform
 {
@@ -1994,8 +1994,8 @@ namespace Scaleform
     inline RefCountBase<Render::MeshProvider_KeySupport, 71>::RefCountBase()
     {
         Render::MeshProvider_KeySupport* self = static_cast<Render::MeshProvider_KeySupport*>(this);
-        *reinterpret_cast<const void* const**>(static_cast<RefCountBase<Render::MeshProvider_KeySupport, 71>*>(self)) = Scaleform_Render_MeshProvider_KeySupport_vftable;
-        *reinterpret_cast<const void* const**>(static_cast<Render::MeshProvider*>(self)) = Scaleform_Render_MeshProvider_KeySupport_vftable_2;
+        *reinterpret_cast<const void* const**>(static_cast<RefCountBase<Render::MeshProvider_KeySupport, 71>*>(self)) = Scaleform_Render_MeshProvider_KeySupport_vftable_RefCountBase;
+        *reinterpret_cast<const void* const**>(static_cast<Render::MeshProvider*>(self)) = Scaleform_Render_MeshProvider_KeySupport_vftable;
     }
 
     namespace Render
@@ -2027,7 +2027,7 @@ namespace Scaleform
             ShapeDataFloatTempl<ArrayLH_POD<unsigned char, 2, ArrayDefaultPolicy> > ShapeData2;
         };
 
-        // The game's ShapeMeshProvider vftables (Scaleform_Render_ShapeMeshProvider_vftable / Scaleform_Render_ShapeMeshProvider_vftable_2) have no symbol-map
+        // The game's ShapeMeshProvider vftables (Scaleform_Render_ShapeMeshProvider_vftable_RefCountBase / Scaleform_Render_ShapeMeshProvider_vftable_MeshProvider) have no symbol-map
         // names, so the ctor stores them by hand.
         class SF_NOVTABLE ShapeMeshProvider : public MeshProvider_KeySupport
         {
@@ -2052,8 +2052,8 @@ namespace Scaleform
 
         // src: PC_PDB_2019 0x1421d5420
         ShapeMeshProvider::ShapeMeshProvider(ShapeDataInterface* shape, ShapeDataInterface* shapeMorph)
-            : DrawLayers((*reinterpret_cast<const void* const**>(static_cast<RefCountBase<MeshProvider_KeySupport, 71>*>(this)) = Scaleform_Render_ShapeMeshProvider_vftable,
-                          *reinterpret_cast<const void* const**>(static_cast<MeshProvider*>(this)) = Scaleform_Render_ShapeMeshProvider_vftable_2,
+            : DrawLayers((*reinterpret_cast<const void* const**>(static_cast<RefCountBase<MeshProvider_KeySupport, 71>*>(this)) = Scaleform_Render_ShapeMeshProvider_vftable_RefCountBase,
+                          *reinterpret_cast<const void* const**>(static_cast<MeshProvider*>(this)) = Scaleform_Render_ShapeMeshProvider_vftable_MeshProvider,
                           ArrayLH_POD<DrawLayerType, 2, ArrayDefaultPolicy>())),
               pShapeData(shape), GradientMorph(false), Strokes(false)
         {
@@ -2213,10 +2213,10 @@ public:
     Ptr<RefCountVImpl> pBag; // +0x10
     ParentObj* pParent; // +0x18
 
-    void* GetVal_1421d7e10();
+    void* LocalGetVal();
 };
 
-void* Obj::GetVal_1421d7e10() {
+void* Obj::LocalGetVal() {
     RefCountVImpl* p = pParent ? Ptr<RefCountVImpl>(&pParent->Bag) : pBag;
     return p->GetVal();
 }
@@ -2642,7 +2642,7 @@ void ShapeMeshProvider::GetStrokeStyle(unsigned idx, StrokeStyleType* s1, float 
 }   // namespace ns_Scaleform_Render_ShapeMeshProvider_GetStrokeStyle
 
 // @f4 0x1421d9ea0
-namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Render_ShapeMeshProvider_4 {
+namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Render_StrokeStyleType {
 // src: PC_PDB_2019 0x1421d9ea0
 // Scaleform ArrayDataBase<Render::StrokeStyleType>::ResizeNoConstruct: shrinking destroys the dropped stroke styles
 // (last first) and gives memory back once under half the capacity; growing past the capacity reserves 25% extra;
@@ -2728,7 +2728,7 @@ void ArrayDataBase<StrokeStyle, AllocatorLH<StrokeStyle, 2>, ArrayDefaultPolicy>
     Size = newSize;
 }
 }
-}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Render_ShapeMeshProvider_4
+}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Render_StrokeStyleType
 
 // @f4 0x1421dd0d0
 namespace ns_Scaleform_Render_ShapeMeshProvider_createDrawLayers {

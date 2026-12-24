@@ -17,7 +17,7 @@ public:
     BSStringPool::Entry* pData;
 };
 
-extern BSFixedString sNoneC_BGSGameScriptProfiler; // sNoneC
+extern BSFixedString sNoneC; // sNoneC
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -175,7 +175,7 @@ public:
     BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> spVM;
 };
 
-extern GameVM* BSTSingletonSDMBase_pinstanceS_45;
+extern GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;
 
 namespace GameScript {
     class Profiler : public BSScript::IProfilePolicy {
@@ -213,8 +213,8 @@ void GameScript::Profiler::CreateLogEntry(
     char*& arpLogEntry)
 {
     BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> spVM;
-    spVM = BSTSingletonSDMBase_pinstanceS_45->spVM;
-    BSFixedString sObjName(sNoneC_BGSGameScriptProfiler);
+    spVM = BSTSingletonSDMBase_pinstanceS_GameVM->spVM;
+    BSFixedString sObjName(sNoneC);
     BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> sobj(akSelf.AsObjectReference());
     if (sobj) {
         BSScript_Object_pHandlePolicy->ConvertHandleToString(sobj->GetHandle(), sObjName);

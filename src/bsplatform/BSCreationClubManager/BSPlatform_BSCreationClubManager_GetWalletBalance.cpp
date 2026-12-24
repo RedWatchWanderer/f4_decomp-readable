@@ -56,7 +56,7 @@ protected:
 };
 
 // vftable of the _Func_impl holding GetWalletBalance's lambda
-extern const void* const std_Func_impl_vftable_171[];
+extern const void* const std_Func_impl_vftable_lambda_e3889e3f[];
 
 // the allocator of the _Func_impl: the game's operator new
 struct WalletBalanceLambdaAllocator
@@ -75,7 +75,7 @@ class __declspec(novtable) WalletBalanceLambdaImpl : public WalletBalanceFunctio
 {
 public:
     WalletBalanceLambdaImpl(const WalletBalanceLambda& arLambda, const WalletBalanceLambdaAllocator& arAllocator)
-        : WalletBalanceFunctionImplBase(std_Func_impl_vftable_171), kLambda(arLambda), kAllocator(arAllocator)
+        : WalletBalanceFunctionImplBase(std_Func_impl_vftable_lambda_e3889e3f), kLambda(arLambda), kAllocator(arAllocator)
     {
     }
 

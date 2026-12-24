@@ -100,10 +100,10 @@ public:
     char actorLists[0xa0];
     ActorArray<ActorHandle, BSTArrayHeapAllocator>* processActors[2];
 };
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern unsigned uiMaxExpectedLoadedActorSC;
 extern Actor* pPlayer_2;
-extern unsigned AddUnique_TESScriptFunctions_Console(BSTArray<ActorHandle, BSScrapArrayAllocator>&, const ActorHandle&);
+extern unsigned AddUnique_Actor(BSTArray<ActorHandle, BSScrapArrayAllocator>&, const ActorHandle&);
 class BGSSaveGameBuffer {
 public:
     virtual ~BGSSaveGameBuffer();
@@ -165,7 +165,7 @@ public:
     AnimationStreamLoadGame(BGSLoadGameBuffer& b) : IAnimationStreamRead(AnimationStreamLoadGame_vftable), apLoadGameBuffer(&b) {}
     ~AnimationStreamLoadGame() { AnimationStreamLoadGame_dtor(this); }
 };
-extern bool IAnimationGraphManagerHolder_LoadAnimationGraphManager_IAnimationStreamRead(IAnimationGraphManagerHolder*, IAnimationStreamRead&);
+extern bool IAnimationGraphManagerHolder_LoadAnimationGraphManager(IAnimationGraphManagerHolder*, IAnimationStreamRead&);
 extern bool ExtraDataList_RemoveSavedAnimation(ExtraDataList*);
 extern bool BGSAnimationSystemUtils_InitializeActorInstant(Actor&, bool);
 struct SaveGraphs {
@@ -173,12 +173,12 @@ struct SaveGraphs {
     BSScrapArray<QueuedReference*>& tasks;
     BSScrapArray<NiPointer<Actor> >& actors;
 };
-extern int lambda_b72aea2c_operator_call(SaveGraphs*, const ActorHandle&);
+extern int TESScriptFunctions_Console_lambda_b72aea2c_operator_call(SaveGraphs*, const ActorHandle&);
 struct AnimationDatabase {
     char header[0x100];
     struct Cache { char entries[0x22600]; char lock; } cache;
 };
-extern AnimationDatabase* BSTSingletonSDMBase_pinstanceS;
+extern AnimationDatabase* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 extern void BSResource_EntryBucketQueue_Process_lambda_cd91042c(void*, AnimationDatabase::Cache*&);
 extern void BSSystemFileStreamer_UncacheAll(bool);
 namespace BSResource { class Location; }
@@ -199,21 +199,21 @@ bool Script::ReloadAnimationGraphs(const SCRIPT_PARAMETER*, const char*, TESObje
     ActorHandle playerHandle;
     loadedActorA.Add(*Actor_GetActorHandle(pPlayer_2, &playerHandle));
     {
-        const ActorArray<ActorHandle, BSTArrayHeapAllocator>& list = *BSTSingletonSDMBase_pinstanceS_15->processActors[0];
-        list.ForEach([&](const ActorHandle& h) { AddUnique_TESScriptFunctions_Console(loadedActorA, h); return true; });
+        const ActorArray<ActorHandle, BSTArrayHeapAllocator>& list = *BSTSingletonSDMBase_pinstanceS_ProcessLists->processActors[0];
+        list.ForEach([&](const ActorHandle& h) { AddUnique_Actor(loadedActorA, h); return true; });
     }
     {
-        const ActorArray<ActorHandle, BSTArrayHeapAllocator>& list = *BSTSingletonSDMBase_pinstanceS_15->processActors[1];
-        list.ForEach([&](const ActorHandle& h) { AddUnique_TESScriptFunctions_Console(loadedActorA, h); return true; });
+        const ActorArray<ActorHandle, BSTArrayHeapAllocator>& list = *BSTSingletonSDMBase_pinstanceS_ProcessLists->processActors[1];
+        list.ForEach([&](const ActorHandle& h) { AddUnique_Actor(loadedActorA, h); return true; });
     }
     BGSSaveFormBuffer saveFormBuffer;
     BSScrapArray<QueuedReference*> loadingTaskA(loadedActorA.size);
     BSScrapArray<NiPointer<Actor> > actorsToEnsureStayA(loadedActorA.size);
     SaveGraphs visitor = {saveFormBuffer, loadingTaskA, actorsToEnsureStayA};
     {
-        loadedActorA.ForEach([&](const ActorHandle& h) { return lambda_b72aea2c_operator_call(&visitor, h) == 1; });
+        loadedActorA.ForEach([&](const ActorHandle& h) { return TESScriptFunctions_Console_lambda_b72aea2c_operator_call(&visitor, h) == 1; });
     }
-    AnimationDatabase* database = BSTSingletonSDMBase_pinstanceS;
+    AnimationDatabase* database = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     AnimationDatabase::Cache& cache = database->cache;
     AnimationDatabase::Cache* entry = &cache;
     for (unsigned i=0; i<32; ++i) BSResource_EntryBucketQueue_Process_lambda_cd91042c(&cache.lock, entry);
@@ -232,7 +232,7 @@ bool Script::ReloadAnimationGraphs(const SCRIPT_PARAMETER*, const char*, TESObje
             BGSLoadFormBuffer loadFormBuffer;
             saved->CreateLoadFormData(loadFormBuffer, loadingTaskA[i]->reference);
             AnimationStreamLoadGame loadStream(loadFormBuffer);
-            IAnimationGraphManagerHolder_LoadAnimationGraphManager_IAnimationStreamRead(&reinterpret_cast<AnimationBases*>(loadingTaskA[i]->reference)->holder, loadStream);
+            IAnimationGraphManagerHolder_LoadAnimationGraphManager(&reinterpret_cast<AnimationBases*>(loadingTaskA[i]->reference)->holder, loadStream);
             ExtraDataList_RemoveSavedAnimation(extraList);
         } else {
             BGSAnimationSystemUtils_InitializeActorInstant(*loadingTaskA[i]->reference, true);

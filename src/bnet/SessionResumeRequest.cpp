@@ -10,16 +10,16 @@
 
 // @f4 0x1426b9ec0
 namespace ns_bnet_SessionResumeRequest_ctor {
-extern unsigned char string_2914[];
-extern unsigned char string_2973[];
+extern unsigned char str_token[];
+extern unsigned char str_client_id[];
 extern unsigned char str_login_token_login[];
 extern unsigned char bnet_SessionResumeRequest_vftable[];
 void bnet_impl_JsonBuilder_AddKeyValue_char(__int64, __int64, __int64);
 __int64 bnet_GlobalInfo_GetProduct(__int64);
-void bnet_impl_JsonBuilder_ObjectBegin_void(__int64);
+void bnet_impl_JsonBuilder_ObjectBegin(__int64);
 void bnet_impl_JsonBuilder_ObjectEnd(__int64);
 void bnet_BaseHttpRequest_AddBEAMKey(__int64);
-void bnet_BaseHttpRequest_AddPlatform_void(__int64);
+void bnet_BaseHttpRequest_AddPlatform(__int64);
 void bnet_SessionTokenRequest_ctor(__int64, __int64, __int64);
 
 struct M0_1426b9ec0_bnet_SessionTokenRequest_dtor { __int64 d[1]; M0_1426b9ec0_bnet_SessionTokenRequest_dtor(__int64 p0, __int64 p1) { bnet_SessionTokenRequest_ctor((__int64)this, p0, p1); } ~M0_1426b9ec0_bnet_SessionTokenRequest_dtor(); };
@@ -34,17 +34,17 @@ C_1426b9ec0::C_1426b9ec0(__int64 value, __int64 value2)
     __int64 value5;
     *(__int64*)self = (__int64)bnet_SessionResumeRequest_vftable;
     bnet_BaseHttpRequest_AddBEAMKey(self);
-    bnet_BaseHttpRequest_AddPlatform_void(self);
+    bnet_BaseHttpRequest_AddPlatform(self);
     __int64 value3 = self + 136664;
-    bnet_impl_JsonBuilder_ObjectBegin_void(value3);
+    bnet_impl_JsonBuilder_ObjectBegin(value3);
     __int64 value4 = self + 136664;
-    bnet_impl_JsonBuilder_AddKeyValue_char(value4, (__int64)string_2914, value);
+    bnet_impl_JsonBuilder_AddKeyValue_char(value4, (__int64)str_token, value);
     __int64 ptr = bnet_GlobalInfo_GetProduct(value2);
     __int64 ptr2 = ptr + 504;
     if (ptr2 != 0) {
         if (*(unsigned char*)ptr2 != 0) {
             value5 = self + 136664;
-            bnet_impl_JsonBuilder_AddKeyValue_char(value5, (__int64)string_2973, ptr2);
+            bnet_impl_JsonBuilder_AddKeyValue_char(value5, (__int64)str_client_id, ptr2);
         }
     }
     __int64 value6 = self + 136664;

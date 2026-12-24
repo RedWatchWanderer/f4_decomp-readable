@@ -8,8 +8,8 @@ namespace ns_bnet_BeamQuickCreationRequest_ctor {
 extern const void* bnet_ENDPOINT_11;
 struct CbBase;
 
-extern const char string_2710[];
-extern const char string_2809[]; // src: "application/json"
+extern const char str_FixedString_Warning_s_Add_BNET_FIXED_STR[];
+extern const char str_application_json[]; // src: "application/json"
 extern int bnet_Logger_s_minSeverity;
 extern int bnet_Logger_s_maxDetail;
 extern void* bnet_Logger_s_logFct;
@@ -170,7 +170,7 @@ void bnet_impl_JsonBuilder_ArrayBegin_char(bnet::_impl::JsonBuilder* writer, con
 void bnet_impl_JsonBuilder_ArrayEnd(bnet::_impl::JsonBuilder* writer);
 void bnet_impl_JsonBuilder_AddKey(bnet::_impl::JsonBuilder* writer, const char* key);
 bnet::_impl::JsonValueText bnet_impl_detail_ToValue_ctor_bool(bool value);
-void bnet_impl_detail_FixedString_Append_17(bnet::_impl::JsonBuilder* writer, const char* text, size_t length);
+void bnet_impl_detail_FixedString_Append_4096_uint64(bnet::_impl::JsonBuilder* writer, const char* text, size_t length);
 void bnet_impl_JsonBuilder_ObjectEnd(bnet::_impl::JsonBuilder* writer);
 
 // src: fixed string diagnostic and JSON text append.
@@ -180,11 +180,11 @@ inline void bnet::_impl::JsonBuilder::Append(const FixedString<1800>& value)
     if (!text)
     {
         if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= kWarning && bnet_Logger_s_maxDetail >= 0)
-            Logger::Log<BdkMemoryLogT>(kWarning, string_2710, "Appending FixedString with nullptr");
+            Logger::Log<BdkMemoryLogT>(kWarning, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Appending FixedString with nullptr");
     }
     else
     {
-        bnet_impl_detail_FixedString_Append_17(this, text, bnet_impl_StringUtil_CodePointLength_char(text));
+        bnet_impl_detail_FixedString_Append_4096_uint64(this, text, bnet_impl_StringUtil_CodePointLength_char(text));
     }
 }
 
@@ -197,7 +197,7 @@ BeamQuickCreationRequest::BeamQuickCreationRequest(GlobalInfo& context,
 {
     bnet_BaseHttpRequest_AddBNETorBEAMKey(this);
     bnet_BaseHttpRequest_AddFingerprint(this);
-    bnet_BaseHttpRequest_AddContentType(this, string_2809);
+    bnet_BaseHttpRequest_AddContentType(this, str_application_json);
     bnet_BaseHttpRequest_AddBEAMPlatform(this);
 
     _impl::JsonBuilder& writer = json;
@@ -295,25 +295,25 @@ struct BNetHandler {
 };
 
 extern "C" {
-void bnet_HttpRequest_SetResponseInfo_22(BNetHandler* self, BNetHttpResponse* resp);
+void bnet_HttpRequest_SetResponseInfo_BeamUserData(BNetHandler* self, BNetHttpResponse* resp);
 uint32_t bnet_HttpResponse_GetCode(BNetHttpResponse* resp);
 uint64_t bnet_StatusCodeToUslError(uint32_t status, uint32_t sub);
 bool bnet_HttpResponse_HasError(BNetHttpResponse* resp);
 void* bnet_HttpResponse_GetData(BNetHttpResponse* resp);
-void bnet_impl_UniquePtrFactory_StaticCast_91(void* out, void** src) throw(...);
+void bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_BeamUserData(void* out, void** src) throw(...);
 }
 
 extern BNetScopedData bnet_UserConverter_CreateBeamUserData(void* json, uint32_t sub, uint64_t* errCode, BNetErrorBuf* errBuf) throw(...);
 
 template <class T>
 inline bnet::UniquePtr<T>::UniquePtr(const bnet::UniquePtr<T>& other) {
-    bnet_impl_UniquePtrFactory_StaticCast_91(this, (void**)&other);
+    bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_BeamUserData(this, (void**)&other);
 }
 
 // Parses a BNet JSON response payload, stores it in the result holder, and logs any parse error.
 // src: reasoned name
 BNetResultPtr BNetHandler::HandleResponse(BNetHttpResponse* resp) {
-    bnet_HttpRequest_SetResponseInfo_22(this, resp);
+    bnet_HttpRequest_SetResponseInfo_BeamUserData(this, resp);
     uint32_t status = resp->statusCode;
     uint32_t sub = bnet_HttpResponse_GetCode(resp);
     uint64_t errCode = bnet_StatusCodeToUslError(status, sub);

@@ -58,7 +58,7 @@ struct ImageSpaceDepthOfField
     uint32_t mode;
 };
 
-struct ImageSpaceBaseData_1403995e0
+struct LocalImageSpaceBaseData
 {
     ImageSpaceHDR hdr;
     ImageSpaceCinematic cinematic;
@@ -66,18 +66,18 @@ struct ImageSpaceBaseData_1403995e0
     ImageSpaceDepthOfField dof;
 };
 
-struct TESImageSpace_1403995e0
+struct LocalTESImageSpace
 {
     void** vtable;
     uint8_t pad08[0x12];
     uint8_t formType;
     uint8_t pad1b[0x05];
-    ImageSpaceBaseData_1403995e0 data;   // 20
+    LocalImageSpaceBaseData data;   // 20
     uint8_t lutTexture[0x10];            // 78 TESTexture
     void* spLutTexture;                  // 88 NiPointer<NiTexture>
 };
 
-TESImageSpace_1403995e0* TESImageSpace_ctor(TESImageSpace_1403995e0* self)
+LocalTESImageSpace* TESImageSpace_ctor(LocalTESImageSpace* self)
 {
     TESForm_ctor(self);
     self->vtable = TESImageSpace_vftable;
@@ -310,8 +310,8 @@ void TESImageSpace_MakeDefaultExterior(Object* apThis)
 namespace ns_TESImageSpace_GetImagespaceLUTTexture {
 // src: PC_PDB_2019 0x140399c70 (declaration types; members are read and written at byte offsets)
 
-extern uint8_t string_2[];
-extern uint8_t string_58[];
+extern uint8_t str_empty[];
+extern uint8_t str_Textures[];
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t MemoryManager_Instance_uiinitFence[];
 bool BSStringT_char_1_DynamicMemoryManagementPol_Set(uint8_t*, uint8_t*, uint64_t);
@@ -320,7 +320,7 @@ uint8_t* BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(uint8_t
 uint8_t* BSFixedString_QString(uint8_t*);
 void MemoryManager_Deallocate(uint8_t*, uint8_t*, bool);
 void MemoryManager_UpdateInitState(uint8_t*, uint8_t*);
-void BSFixedString_ctor_void(uint8_t*);
+void BSFixedString_ctor(uint8_t*);
 void BSFixedString_ctor_char(uint8_t*, uint8_t*);
 
 uint8_t* TESImageSpace_GetImagespaceLUTTexture(uint8_t* self, uint8_t* a1)
@@ -332,16 +332,16 @@ uint8_t* TESImageSpace_GetImagespaceLUTTexture(uint8_t* self, uint8_t* a1)
     uint64_t t2;
     r0 = BSFixedString_QLength((self + 0x80));
     if ((r0 == 0)) {
-        BSFixedString_ctor_void(a1);
+        BSFixedString_ctor(a1);
         return a1;
     } else {
         *(uint64_t*)((uint8_t*)l18) = (uint64_t)0;
         *(uint32_t*)((uint8_t*)l18 + 0x8) = 0;
-        BSStringT_char_1_DynamicMemoryManagementPol_Set(((uint8_t*)l18), string_58, (uint64_t)0);
+        BSStringT_char_1_DynamicMemoryManagementPol_Set(((uint8_t*)l18), str_Textures, (uint64_t)0);
         r1 = BSFixedString_QString((self + 0x80));
         BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(((uint8_t*)l18), r1);
         t2 = *(uint64_t*)((uint8_t*)l18);
-        BSFixedString_ctor_char(a1, (uint8_t*)((t2 != (uint64_t)0) ? t2 : (uint64_t)string_2));
+        BSFixedString_ctor_char(a1, (uint8_t*)((t2 != (uint64_t)0) ? t2 : (uint64_t)str_empty));
         if ((t2 != (uint64_t)0)) {
             if ((*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)) {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
@@ -359,7 +359,7 @@ uint8_t* TESImageSpace_GetImagespaceLUTTexture(uint8_t* self, uint8_t* a1)
 // @f4 0x140399d40
 namespace ns_TESImageSpace_GetImageSpaceLUTData {
 extern "C" void* TESImageSpace_GetImagespaceLUTTexture(void* self, void* out);
-extern "C" void BSFixedString_operator_assign_BSFixedString_2(void* self, void* p);
+extern "C" void BSFixedString_operator_assign_2(void* self, void* p);
 extern "C" void BSFixedString_dtor(void* out);
 
 struct Local { void* a; };
@@ -372,7 +372,7 @@ Self* TESImageSpace_GetImageSpaceLUTData(Self* self, Self* out)
 {
     Local local;
     void* p = TESImageSpace_GetImagespaceLUTTexture(self, &local);
-    BSFixedString_operator_assign_BSFixedString_2(out, p);
+    BSFixedString_operator_assign_2(out, p);
     BSFixedString_dtor(&local);
     out->f20 = 1.0f;
     *(long long*)((char*)out + 0x24) = 0;

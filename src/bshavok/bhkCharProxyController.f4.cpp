@@ -1,12 +1,292 @@
 // Functions of bshavok/bhkCharProxyController in the original source (src: PDB 1.10.155).
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "BSTArray.h"
+#include "BSSpinLock.h"
+#include "BSTAlignedHeapArrayAllocator_16.h"
+#include <new>
 #include "MemoryManager.h"
 #include "NiRefObject.h"
 #include <xmmintrin.h>
-#include "BSTArray.h"
-#include <new>
+#include "BSScrapArray.h"
+#include "NiObject.h"
+
+// @f4 0x141dc2a90
+namespace ns_bhkCharProxyController_dtor {
+struct hknpBodyId : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> {
+};
+
+class hknpThreadSafetyCheck {
+public:
+  void acquireWriteAccess();
+  void releaseWriteAccess();
+};
+class hknpBodyManager {
+public:
+  void clearAllPropertiesFromBody(hknpBodyId bodyId);
+};
+class hknpWorld {
+public:
+  char pad000[0x10];
+  hknpBodyManager m_bodyManager;
+  char pad011[0x690 - 0x11];
+  hknpThreadSafetyCheck m_threadSafetyCheck;
+  __forceinline void clearAllPropertiesFromBody(hknpBodyId bodyId) {
+    m_threadSafetyCheck.acquireWriteAccess();
+    m_bodyManager.clearAllPropertiesFromBody(bodyId);
+    m_threadSafetyCheck.releaseWriteAccess();
+  }
+};
+
+class hknpCharacterProxyListener;
+class hknpCharacterProxy {
+public:
+  void removeListener(hknpCharacterProxyListener *listener);
+};
+class hknpBSCharacterProxy : public hknpCharacterProxy {
+public:
+  void clearOverlappingTriggers();
+};
+class hknpCharacterProxyListener : public hkReferencedObject {
+public:
+  virtual ~hknpCharacterProxyListener() {}
+};
+
+class bhkCharacterController;
+class bhkWorld {
+public:
+  bool UnregisterCharacterForNextUpdate(bhkCharacterController &arCon);
+  char pad00[0x60];
+  hknpWorld *pWorld;
+};
+
+class bhkCharacterController {
+public:
+  virtual ~bhkCharacterController();
+  virtual void Unk01(); virtual void Unk02(); virtual void Unk03(); virtual void Unk04(); virtual void Unk05(); virtual void Unk06(); virtual void Unk07(); virtual void Unk08(); virtual void Unk09(); virtual void Unk10(); virtual void Unk11(); virtual void Unk12(); virtual void Unk13(); virtual void Unk14(); virtual void Unk15(); virtual void Unk16(); virtual void Unk17(); virtual void Unk18(); virtual void Unk19(); virtual void Unk20(); virtual void Unk21(); virtual void Unk22(); virtual void Unk23(); virtual void Unk24(); virtual void Unk25(); virtual void Unk26(); virtual void Unk27(); virtual void Unk28(); virtual void Unk29(); virtual void Unk30(); virtual void Unk31(); virtual void Unk32(); virtual void Unk33(); virtual void Unk34(); virtual void Unk35(); virtual void Unk36(); virtual void Unk37(); virtual void Unk38(); virtual void Unk39(); virtual void Unk40(); virtual void Unk41(); virtual void Unk42(); virtual void Unk43(); virtual void Unk44(); virtual void Unk45(); virtual void Unk46(); virtual void Unk47(); virtual void Unk48(); virtual void Unk49(); virtual void Unk50(); virtual void Unk51(); virtual void Unk52(); virtual void Unk53(); virtual void Unk54(); virtual void Unk55(); virtual void Unk56(); virtual void Unk57(); virtual void Unk58(); virtual void Unk59(); virtual void Unk60(); virtual void Unk61(); virtual void Unk62(); virtual void Unk63();
+  virtual bhkWorld *GetbhkWorldImpl() const;
+  virtual hknpBodyId GetBodyIdImpl() const;
+  bhkWorld *GetbhkWorld() const { return GetbhkWorldImpl(); }
+  hknpBodyId GetBodyId() const { return GetBodyIdImpl(); }
+  char pad08[0x448];
+};
+
+class bhkCharacterProxy {
+public:
+  virtual ~bhkCharacterProxy();
+  char pad08[0x8];
+  hknpBSCharacterProxy *pProxy;
+  char pad18[0x440 - 0x18];
+};
+
+template <unsigned Bytes> class BSTSmallArrayHeapAllocator {
+public:
+  unsigned capacity : 31;
+  unsigned isLocal : 1;
+  union {
+    void *heap;
+    unsigned char local[Bytes];
+  };
+  void *GetData() { return isLocal ? local : heap; }
+};
+template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
+public:
+  T *GetData() { return static_cast<T *>(Allocator::GetData()); }
+  unsigned Find(const T &item) {
+    unsigned index = -1;
+    for (int i = 0; static_cast<unsigned>(i) < size && index == -1; ++i)
+      if (GetData()[i] == item)
+        index = i;
+    return index;
+
+  }
+  void RemoveFast(unsigned index) {
+    unsigned remaining = size - index - 1;
+    unsigned moved = remaining < 1 ? remaining : 1;
+    const unsigned srcIndex = size - moved;
+    MoveItems(GetData(), index, srcIndex, moved, sizeof(T));
+    --size;
+  }
+};
+
+class bhkCharProxyController : public hknpCharacterProxyListener, public bhkCharacterController {
+public:
+  virtual ~bhkCharProxyController();
+  hkVector4f CachedPredictedPosition;
+  bhkCharacterProxy Proxy;
+  unsigned NoSupportShapeKey;
+  bool bNoStairFixup;
+  void *pDeferredCommands;
+};
+
+extern BSSpinLock ProxyControllerALock;
+extern BSTArray<bhkCharProxyController *, BSTSmallArrayHeapAllocator<0xa0> > ProxyControllerA;
+
+// src: PC_PDB_2019 0x141dc2a90
+bhkCharProxyController::~bhkCharProxyController() {
+  {
+    BSAutoLock<BSSpinLock> lock(ProxyControllerALock);
+    bhkCharProxyController *self = this;
+    unsigned index = ProxyControllerA.Find(self);
+    if (index != -1)
+      ProxyControllerA.RemoveFast(index);
+  }
+  Proxy.pProxy->clearOverlappingTriggers();
+  bhkWorld *world = GetbhkWorld();
+  if (world) {
+    if (Proxy.pProxy)
+      Proxy.pProxy->removeListener(this);
+    world->UnregisterCharacterForNextUpdate(*this);
+    hknpWorld *npWorld = world->pWorld;
+    if (npWorld) {
+      hknpBodyId bodyId = GetBodyId();
+      npWorld->clearAllPropertiesFromBody(bodyId);
+    }
+  }
+}
+}   // namespace ns_bhkCharProxyController_dtor
+
+// @f4 0x141dc46c0
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_bhkCharProxyController_BeforeWholePhysicsUpdate_UpdateTriggersSeen {
+#define BSTARRAY_SPECIAL_MEMBERS
+
+class hkStepInfo {
+public:
+    hkPadSpu<float> m_startTime;
+    hkPadSpu<float> m_endTime;
+    hkPadSpu<float> m_deltaTime;
+    hkPadSpu<float> m_invDeltaTime;
+};
+
+class hknpCharacterProxy : public hkReferencedObject {
+public:
+    struct ObjectInteraction {
+        hkVector4f data[3];
+    };
+    char pad10[0x34 - 0x10];
+    hkUint32 m_collisionFilterInfo;
+    char pad38[0xa0 - 0x38];
+    hkVector4f m_velocity;
+};
+
+class bhkCharacterProxy {
+public:
+    void Integrate(hkStepInfo &arInfo, hkArray<hknpCharacterProxy::ObjectInteraction, hkContainerHeapAllocator> *apObjectInteractionsOut);
+    hknpCharacterProxy *GetProxy() const {
+        return static_cast<hknpCharacterProxy *>(spProxyNP.val());
+    }
+
+    char niObject[0x10];
+    hkRefPtr<hkReferencedObject> spProxyNP;
+    char pad18[8];
+    char m_ignoredCollisionStartCollector[0x440 - 0x20];
+};
+
+extern const void *BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable[];   // BSTAlignedHeapArrayAllocator<16>::AllocatorFunctor vtable
+extern const void *BSTArrayBase_IAllocatorFunctor_vftable[];   // BSTArrayBase::IAllocatorFunctor vtable
+struct AlignedAllocatorFunctor {
+    const void *const *vtable;
+    BSTAlignedHeapArrayAllocatorBase *allocator;
+};
+
+template <class T> class BSTAlignedArray : public BSTAlignedHeapArrayAllocator<16>::BSTAlignedHeapArrayAllocator_Allocator, public BSTArrayBase {
+public:
+    T *data() { return static_cast<T *>(pBuffer); }
+    __forceinline unsigned Add(const T &arItem) {
+        AlignedAllocatorFunctor functor;
+        functor.vtable = BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable;
+        functor.allocator = this;
+        unsigned index = AddUninitialized(
+            reinterpret_cast<const BSTArrayBase::IAllocatorFunctor &>(functor), iAllocSize, sizeof(T));
+        functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
+        if (index != 0xffffffff)
+            new (data() + index) T(arItem);
+        return index;
+    }
+};
+
+class bhkCharProxyManager {
+public:
+    struct DeferredHkObjectInteractionsCmd {
+        DeferredHkObjectInteractionsCmd() {}
+        DeferredHkObjectInteractionsCmd(const DeferredHkObjectInteractionsCmd &);
+        hknpCharacterProxy *pProxy;
+        hkArray<hknpCharacterProxy::ObjectInteraction, hkContainerHeapAllocator> ObjectInteractions;
+    };
+    struct ThreadLocalCharRBDeferredCmds {
+        char pad00[0x48];
+        BSTAlignedArray<DeferredHkObjectInteractionsCmd> DeferredHkObjectInteractionsCmdA;
+    };
+};
+
+extern unsigned int bhkWorld_uiNumPhysicsStepsS;
+extern float bhkWorld_fStepTimeS;
+extern const hkVector4f g_vectorfConstants_2_m128_f32_0;   // g_vectorfConstants[HK_QUADREAL_0]
+
+class hknpCharacterProxyListener {
+public:
+    virtual ~hknpCharacterProxyListener();
+    void *pad08;
+};
+
+class bhkCharacterController {
+public:
+    virtual ~bhkCharacterController();
+    char pad08[0x150 - 0x8];
+    hkStepInfo StepInfo;
+    char pad160[0x450 - 0x160];
+};
+
+class bhkCharProxyController : public hknpCharacterProxyListener, public bhkCharacterController {
+public:
+    void BeforeWholePhysicsUpdate_UpdateTriggersSeen();
+    hkVector4f CachedPredictedPosition;
+    bhkCharacterProxy Proxy;
+    unsigned int NoSupportShapeKey;
+    bool bNoStairFixup;
+    bhkCharProxyManager::ThreadLocalCharRBDeferredCmds *pDeferredCommands;
+};
+
+// src: PC_PDB_2019 0x141dc46c0
+void bhkCharProxyController::BeforeWholePhysicsUpdate_UpdateTriggersSeen()
+{
+    float fDeltaTime = static_cast<float>(bhkWorld_uiNumPhysicsStepsS) * bhkWorld_fStepTimeS;
+    if (!(fDeltaTime > 0.0f))
+        fDeltaTime = bhkWorld_fStepTimeS;
+    StepInfo.m_deltaTime = fDeltaTime;
+    StepInfo.m_invDeltaTime = fDeltaTime > 0.0f ? 1.0f / fDeltaTime : 0.0f;
+
+    hkArray<hknpCharacterProxy::ObjectInteraction, hkContainerHeapAllocator> *pInteractions = 0;
+    if (pDeferredCommands) {
+        bhkCharProxyManager::DeferredHkObjectInteractionsCmd cmd;
+        cmd.pProxy = Proxy.GetProxy();
+        unsigned index = pDeferredCommands->DeferredHkObjectInteractionsCmdA.Add(cmd);
+        pInteractions = &pDeferredCommands->DeferredHkObjectInteractionsCmdA.data()[index].ObjectInteractions;
+    }
+
+    const hkVector4f savedVelocity = Proxy.GetProxy()->m_velocity;
+    Proxy.GetProxy()->m_velocity = g_vectorfConstants_2_m128_f32_0;
+
+    struct CollisionFilterInfo {
+        hkUint32 bits;
+        hkUint32 layer() const { return bits & 0x7f; }
+    };
+    const CollisionFilterInfo savedFilterInfo = { Proxy.GetProxy()->m_collisionFilterInfo };
+    CollisionFilterInfo filterInfo = savedFilterInfo;
+    if (savedFilterInfo.layer() == 0x1e)
+        filterInfo.bits |= 0x8000;
+    Proxy.GetProxy()->m_collisionFilterInfo = filterInfo.bits;
+
+    Proxy.Integrate(StepInfo, pInteractions);
+
+    Proxy.GetProxy()->m_velocity = savedVelocity;
+    Proxy.GetProxy()->m_collisionFilterInfo = savedFilterInfo.bits;
+}
+}   // namespace ns_bhkCharProxyController_BeforeWholePhysicsUpdate_UpdateTriggersSeen
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x141dc5130
 namespace ns_bhkCharProxyController_InitPhysicsSystemImpl {
@@ -875,3 +1155,609 @@ bool bhkCharProxyController::IntegrateStepImpl(Unknown_ReleaseArray* apDeferredR
     return true;
 }
 }   // namespace ns_bhkCharProxyController_IntegrateStepImpl
+
+// @f4 0x141dc5ef0
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_bhkCharProxyController_GetCurrentCollisionsImpl {
+#define BSTARRAY_SPECIAL_MEMBERS
+
+// src: modding community (BSTArray over the shared allocator and base)
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    uint32_t QSize() const { return size; }
+
+    // Makes room for auiCount elements in all.
+    void Reserve(uint32_t auiCount)
+    {
+        if (auiCount > this->capacity)
+            SetAllocSize(BSTArrayAllocatorFunctor<Allocator>(this), this->capacity, auiCount, sizeof(T));
+    }
+
+    // Appends a copy of arItem.
+    void Add(const T& arItem)
+    {
+        uint32_t uiIndex = AddUninitialized(BSTArrayAllocatorFunctor<Allocator>(this), this->capacity, sizeof(T));
+        new (&static_cast<T*>(this->data)[uiIndex]) T(arItem);
+    }
+};
+
+// src: PC_PDB_2019 (BSScrapArray: a BSTArray on the scrap heap)
+template <class T>
+class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
+{
+};
+
+// src: Havok SDK (hknpThreadSafetyCheck)
+class hknpThreadSafetyCheck
+{
+public:
+    void acquireReadAccess();
+    void releaseReadAccess();
+};
+
+struct hknpBodyId
+{
+    int m_serialAndIndex;
+};
+
+// Holds a read check of the world for its scope.
+class hknpReadLock
+{
+public:
+    explicit hknpReadLock(hknpThreadSafetyCheck& arCheck) : rCheck(arCheck) { rCheck.acquireReadAccess(); }
+    ~hknpReadLock() { rCheck.releaseReadAccess(); }
+
+    hknpThreadSafetyCheck& rCheck;
+};
+
+// src: Havok SDK (hknpBody, 0x90 bytes)
+class hknpBody
+{
+public:
+    char cData[0x90];
+};
+
+// src: Havok SDK (hknpWorld)
+class hknpWorld
+{
+public:
+    char cData00[0x20];
+    hknpBody* m_bodies;                          // 0x20
+    char cData28[0x690 - 0x28];
+    hknpThreadSafetyCheck m_threadSafetyCheck;   // 0x690
+};
+
+// src: Havok SDK (hknpCharacterProxy contact, 0x40 bytes)
+struct hknpCharacterProxyContact
+{
+    char cData00[0x28];
+    hknpBodyId m_bodyId;   // 0x28
+    char cData2C[0x40 - 0x2c];
+};
+
+// src: Havok SDK (hknpCharacterProxy)
+class hknpCharacterProxy
+{
+public:
+    char cData00[0x10];
+    hknpCharacterProxyContact* m_manifold;   // 0x10
+    int m_manifoldSize;                      // 0x18
+};
+
+// src: PC_PDB_2019 (bhkWorld: the game's wrapper of the Havok world)
+class bhkWorld
+{
+public:
+    char cData00[0x60];
+    hknpWorld* pWorld;   // 0x60
+};
+
+// src: Havok SDK (hknpCharacterProxyListener: the proxy's callback interface, 0x10 bytes)
+class hknpCharacterProxyListener
+{
+public:
+    virtual ~hknpCharacterProxyListener();
+
+    unsigned __int64 uiMemSizeAndRefCount;
+};
+
+// src: PC_PDB_2019 (bhkCharacterProxy: the game's holder of the Havok character proxy)
+class bhkCharacterProxy
+{
+public:
+    virtual ~bhkCharacterProxy();
+
+    unsigned __int64 uiRefCount;            // 0x08
+    hknpCharacterProxy* pCharacterProxy;    // 0x10
+};
+
+// src: PC_PDB_2019 (bhkCharacterController; vtable slots from the image: 63 SetWorldImpl, 69 GetCurrentCollisionsImpl)
+class bhkCharacterController
+{
+public:
+    virtual void Slot00();
+    virtual void Slot01();
+    virtual void Slot02();
+    virtual void Slot03();
+    virtual void Slot04();
+    virtual void Slot05();
+    virtual void Slot06();
+    virtual void Slot07();
+    virtual void Slot08();
+    virtual void Slot09();
+    virtual void Slot10();
+    virtual void Slot11();
+    virtual void Slot12();
+    virtual void Slot13();
+    virtual void Slot14();
+    virtual void Slot15();
+    virtual void Slot16();
+    virtual void Slot17();
+    virtual void Slot18();
+    virtual void Slot19();
+    virtual void Slot20();
+    virtual void Slot21();
+    virtual void Slot22();
+    virtual void Slot23();
+    virtual void Slot24();
+    virtual void Slot25();
+    virtual void Slot26();
+    virtual void Slot27();
+    virtual void Slot28();
+    virtual void Slot29();
+    virtual void Slot30();
+    virtual void Slot31();
+    virtual void Slot32();
+    virtual void Slot33();
+    virtual void Slot34();
+    virtual void Slot35();
+    virtual void Slot36();
+    virtual void Slot37();
+    virtual void Slot38();
+    virtual void Slot39();
+    virtual void Slot40();
+    virtual void Slot41();
+    virtual void Slot42();
+    virtual void Slot43();
+    virtual void Slot44();
+    virtual void Slot45();
+    virtual void Slot46();
+    virtual void Slot47();
+    virtual void Slot48();
+    virtual void Slot49();
+    virtual void Slot50();
+    virtual void Slot51();
+    virtual void Slot52();
+    virtual void Slot53();
+    virtual void Slot54();
+    virtual void Slot55();
+    virtual void Slot56();
+    virtual void Slot57();
+    virtual void Slot58();
+    virtual void Slot59();
+    virtual void Slot60();
+    virtual void Slot61();
+    virtual void Slot62();
+    virtual void SetWorldImpl(bhkWorld* apWorld);
+    virtual bhkWorld* GetWorldImpl();   // the counterpart of SetWorldImpl
+    virtual void Slot65();
+    virtual void Slot66();
+    virtual void Slot67();
+    virtual void Slot68();
+
+private:
+    virtual bool GetCurrentCollisionsImpl(BSScrapArray<const hknpBody*>& arColA) = 0;
+
+protected:
+    char cData008[0x450 - 0x8];
+};
+
+// src: PC_PDB_2019 (bhkCharProxyController, 0x8c0 bytes)
+class bhkCharProxyController : public hknpCharacterProxyListener, public bhkCharacterController
+{
+private:
+    virtual bool GetCurrentCollisionsImpl(BSScrapArray<const hknpBody*>& arColA);
+
+    char cData460[0x470 - 0x460];
+    bhkCharacterProxy Proxy;   // 0x470
+};
+
+// src: PC_PDB_2019 0x141dc5ef0
+bool bhkCharProxyController::GetCurrentCollisionsImpl(BSScrapArray<const hknpBody*>& arColA)
+{
+    hknpCharacterProxy* pProxy = Proxy.pCharacterProxy;
+    hknpWorld* pHavokWorld = GetWorldImpl() ? GetWorldImpl()->pWorld : 0;
+    arColA.Reserve(arColA.QSize() + pProxy->m_manifoldSize);
+    if (pHavokWorld)
+    {
+        for (int i = 0; i < pProxy->m_manifoldSize; ++i)
+        {
+            hknpBodyId kBodyId = pProxy->m_manifold[i].m_bodyId;
+            const hknpBody* pBody;
+            {
+                hknpReadLock kLock(pHavokWorld->m_threadSafetyCheck);
+                pBody = &pHavokWorld->m_bodies[kBodyId.m_serialAndIndex];
+            }
+            arColA.Add(pBody);
+        }
+    }
+    return true;
+}
+}   // namespace ns_bhkCharProxyController_GetCurrentCollisionsImpl
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
+// @f4 0x141dc6040
+namespace ns_bhkCharProxyController_CheckPenetrationImpl {
+class hkTransformf;
+class hknpCollisionFilter;
+class hknpShape;
+
+struct hknpBody {
+    char m_transform[0x40];
+    unsigned m_flags;
+    unsigned m_collisionFilterInfo;
+    const hknpShape *m_shape;
+    char pad50[0x70 - 0x50];
+    unsigned short m_materialId;
+    char pad72[0x88 - 0x72];
+    unsigned long long m_userData;
+};
+
+struct hknpQueryFilterData {
+    unsigned short m_materialId;
+    unsigned m_collisionFilterInfo;
+    unsigned long long m_userData;
+    hknpQueryFilterData() : m_materialId(0xffff), m_collisionFilterInfo(0), m_userData(0) {}
+};
+
+struct hknpCollisionQuery {
+    hknpCollisionFilter *m_filter;
+    hknpQueryFilterData m_filterData;
+    unsigned char m_levelOfDetail;
+    hknpCollisionQuery() {
+        m_filter = 0;
+        m_levelOfDetail = 0;
+    }
+};
+
+struct hknpClosestPointsQuery : hknpCollisionQuery {
+    const hknpShape *m_shape;
+    float m_maxDistance;
+    const hknpBody *m_body;
+    hknpClosestPointsQuery(const hknpBody &body, float maxDistance) {
+        m_filterData.m_materialId = body.m_materialId;
+        m_filterData.m_collisionFilterInfo = body.m_collisionFilterInfo;
+        m_filterData.m_userData = body.m_userData;
+        m_shape = body.m_shape;
+        m_maxDistance = maxDistance;
+        m_body = &body;
+    }
+};
+
+struct hknpCollisionResult {
+    char pad00[0x4c];
+    unsigned m_hitShapeCollisionFilterInfo;
+    char pad50[0x60 - 0x50];
+};
+
+class hknpCollisionQueryCollector {
+public:
+    virtual ~hknpCollisionQueryCollector();
+};
+
+class hknpUniqueBodyIdHitCollector : public hknpCollisionQueryCollector {
+public:
+    hknpUniqueBodyIdHitCollector();
+    virtual ~hknpUniqueBodyIdHitCollector();
+    char pad08[0x18];
+    hknpCollisionResult *m_hits;
+    int m_numHits;
+    char pad2c[0x400 - 0x2c];
+};
+
+class hknpThreadSafetyCheck {
+public:
+    void acquireReadAccess();
+    void releaseReadAccess();
+};
+
+struct ReadAccessScope {
+    hknpThreadSafetyCheck &check;
+    ReadAccessScope(hknpThreadSafetyCheck &c) : check(c) { check.acquireReadAccess(); }
+    ~ReadAccessScope() { check.releaseReadAccess(); }
+};
+
+class hknpWorld {
+public:
+    struct QueryState {
+        char configuration[0x5e8];
+        hknpCollisionFilter *m_filter;
+    };
+    char bodyState[0x150];
+    QueryState *m_queryState;
+    char worldState[0x690 - 0x158];
+    hknpThreadSafetyCheck m_threadSafetyCheck;
+    hknpCollisionFilter *getCollisionQueryFilter() {
+        ReadAccessScope access(m_threadSafetyCheck);
+        return m_queryState->m_filter;
+    }
+    void getClosestPoints(const hknpClosestPointsQuery &, const hkTransformf &, hknpCollisionQueryCollector *) const;
+};
+
+class bhkWorld {
+public:
+    char worldState[0x60];
+    hknpWorld *spWorldNP;
+};
+
+enum COL_LAYER {};
+
+class bhkCharacterController {
+protected:
+    static bool CheckLayerPenetration(COL_LAYER aeLayer);
+};
+
+class bhkCharProxyController : public bhkCharacterController {
+public:
+    virtual void pad00();
+    virtual void pad01();
+    virtual void pad02();
+    virtual void pad03();
+    virtual void pad04();
+    virtual void pad05();
+    virtual void pad06();
+    virtual void pad07();
+    virtual void pad08();
+    virtual void pad09();
+    virtual void pad10();
+    virtual void pad11();
+    virtual void pad12();
+    virtual void pad13();
+    virtual void pad14();
+    virtual void pad15();
+    virtual void pad16();
+    virtual void pad17();
+    virtual void pad18();
+    virtual void pad19();
+    virtual void pad20();
+    virtual void pad21();
+    virtual void pad22();
+    virtual void pad23();
+    virtual void pad24();
+    virtual void pad25();
+    virtual void pad26();
+    virtual void pad27();
+    virtual void pad28();
+    virtual void pad29();
+    virtual void pad30();
+    virtual void pad31();
+    virtual void pad32();
+    virtual void pad33();
+    virtual void pad34();
+    virtual void pad35();
+    virtual void pad36();
+    virtual void pad37();
+    virtual void pad38();
+    virtual void pad39();
+    virtual void pad40();
+    virtual void pad41();
+    virtual void pad42();
+    virtual void pad43();
+    virtual void pad44();
+    virtual void pad45();
+    virtual void pad46();
+    virtual void pad47();
+    virtual void pad48();
+    virtual void pad49();
+    virtual void pad50();
+    virtual void pad51();
+    virtual void pad52();
+    virtual void pad53();
+    virtual void pad54();
+    virtual void pad55();
+    virtual void pad56();
+    virtual void pad57();
+    virtual void pad58();
+    virtual void pad59();
+    virtual void pad60();
+    virtual void pad61();
+    virtual void pad62();
+    virtual void pad63();
+    virtual bhkWorld *GetWorld();
+    virtual void pad65();
+    virtual const hknpBody *GetBody();
+private:
+    virtual bool CheckPenetrationImpl();
+};
+
+// src: PC_PDB_2019 0x141dc6040
+bool bhkCharProxyController::CheckPenetrationImpl() {
+    bool result = false;
+    if (GetWorld()) {
+        hknpWorld *world = GetWorld()->spWorldNP;
+        if (world) {
+            hknpUniqueBodyIdHitCollector collector;
+            const hknpBody &body = *GetBody();
+            hknpClosestPointsQuery query(body, 0.0f);
+            query.m_filter = world->getCollisionQueryFilter();
+            world->getClosestPoints(query, *(const hkTransformf *)body.m_transform, &collector);
+            for (int i = 0; i < collector.m_numHits && !result; ++i)
+                result = CheckLayerPenetration(COL_LAYER(collector.m_hits[i].m_hitShapeCollisionFilterInfo & 0x7f));
+        }
+    }
+    return result;
+}
+}   // namespace ns_bhkCharProxyController_CheckPenetrationImpl
+
+// @f4 0x141dc7b90
+namespace ns_bhkCharacterProxy_Integrate {
+class bhkWorld;
+class hknpAllHitsCollector;
+
+class hkStepInfo
+{
+public:
+    hkPadSpu<float> m_startTime;       // 00
+    hkPadSpu<float> m_endTime;         // 04
+    hkPadSpu<float> m_deltaTime;       // 08
+    hkPadSpu<float> m_invDeltaTime;    // 0C
+};
+
+struct hknpBodyId
+{
+    hkUint32 m_serialAndIndex;
+};
+
+class hknpThreadSafetyCheck
+{
+public:
+    void acquireReadAccess();
+    void releaseReadAccess();
+
+    hkUint8 m_data[0x28];
+};
+
+// stand-in for the Bethesda hknpWorld subclass (only the members used here)
+class hknpBSWorld
+{
+public:
+    const hkVector4f& getGravity()
+    {
+        m_threadSafetyCheck.acquireReadAccess();
+        m_threadSafetyCheck.releaseReadAccess();
+        return m_gravity;
+    }
+
+    void markForWrite();   // markForWrite
+    void hknpBSWorld_markForRead();   // markForRead
+    void unmarkForWrite();   // unmarkForWrite
+    void unmarkForRead();   // unmarkForRead
+
+    hkUint8 pad000[0x5b0];
+    hkVector4f m_gravity;                       // 5B0
+    hkUint8 pad5c0[0x690 - 0x5c0];
+    hknpThreadSafetyCheck m_threadSafetyCheck;  // 690
+    hkUint8 pad6b8[0x6d0 - 0x6b8];
+    bhkWorld* pbhkWorld;                        // 6D0
+};
+
+class bhkWorld
+{
+public:
+    hkUint8 pad00[0x60];
+    hknpBSWorld* pWorld;   // 60
+};
+
+extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
+
+// stand-in for the scoped hknpBSWorld access lock
+class bhkWorldLock
+{
+public:
+    enum LockType
+    {
+        kRead = 0,
+        kWrite = 1,
+        kNone = 2
+    };
+
+    bhkWorldLock(bhkWorld* apWorld, LockType aeType) : eType(aeType)
+    {
+        if (!bhkAutoWorldMark_UseEmptyMarks)
+        {
+            if (apWorld)
+            {
+                pWorld = apWorld->pWorld;
+                if (pWorld)
+                {
+                    if (eType == kRead)
+                        pWorld->hknpBSWorld_markForRead();
+                    else
+                        pWorld->markForWrite();
+                }
+            }
+            else
+                pWorld = 0;
+        }
+        else
+        {
+            eType = kNone;
+            pWorld = 0;
+        }
+    }
+
+    ~bhkWorldLock()
+    {
+        if (pWorld)
+        {
+            if (eType == kRead)
+                pWorld->unmarkForRead();
+            else
+                pWorld->unmarkForWrite();
+        }
+    }
+
+    hknpBSWorld* pWorld;
+    LockType eType;
+};
+
+class hknpAllHitsCollector
+{
+public:
+    virtual ~hknpAllHitsCollector();
+};
+
+class bhkCharacterPointCollector : public hknpAllHitsCollector
+{
+public:
+    bhkCharacterPointCollector(hknpBodyId aBodyId, bhkWorld* apWorld, bhkCharacterPointCollector* apIgnoredCollector);
+    virtual ~bhkCharacterPointCollector();
+    void handleCollisions();
+
+    hkUint8 pad008[0x400 - 0x8];
+    bhkWorld* pWorld;   // 400
+    hkUint8 pad408[0x420 - 0x408];
+};
+
+class hknpCharacterProxy : public hkReferencedObject
+{
+public:
+    struct ObjectInteraction;
+
+    void integrateWithCollectors(const hkStepInfo& stepInfo, const hkVector4f& gravity, hknpAllHitsCollector& castCollector,
+        hknpAllHitsCollector& startPointCollector, hkArray<ObjectInteraction, hkContainerHeapAllocator>* objectInteractionsOut);
+
+    hkUint8 pad10[0x30 - 0x10];
+    hknpBodyId m_bodyId;   // 30
+};
+
+class bhkCharacterProxy : public NiObject
+{
+public:
+    void Integrate(hkStepInfo& arInfo, hkArray<hknpCharacterProxy::ObjectInteraction, hkContainerHeapAllocator>* apObjectInteractionsOut);
+    hknpBSWorld* GethknpBSWorld();   // GethknpBSWorldRw
+
+    hkRefPtr<hkReferencedObject> spProxyNP;                        // 10
+    hkUint8 pad18[0x20 - 0x18];
+    bhkCharacterPointCollector m_ignoredCollisionStartCollector;   // 20
+};
+
+// src: PC_PDB_2019 0x141dc7b90
+void bhkCharacterProxy::Integrate(hkStepInfo& arInfo, hkArray<hknpCharacterProxy::ObjectInteraction, hkContainerHeapAllocator>* apObjectInteractionsOut)
+{
+    hknpCharacterProxy* pProxy = static_cast<hknpCharacterProxy*>(spProxyNP.val());
+    if (pProxy)
+    {
+        hknpBSWorld* pBSWorld = GethknpBSWorld();
+        bhkWorld* pWorld = pBSWorld ? pBSWorld->pbhkWorld : 0;
+        bhkWorldLock lock(pWorld, bhkWorldLock::kWrite);
+        bhkCharacterPointCollector castCollector(pProxy->m_bodyId, pWorld, &m_ignoredCollisionStartCollector);
+        m_ignoredCollisionStartCollector.pWorld = pWorld;
+        pProxy->integrateWithCollectors(arInfo, GethknpBSWorld()->getGravity(), castCollector, m_ignoredCollisionStartCollector, apObjectInteractionsOut);
+        m_ignoredCollisionStartCollector.handleCollisions();
+        m_ignoredCollisionStartCollector.pWorld = 0;
+    }
+}
+}   // namespace ns_bhkCharacterProxy_Integrate

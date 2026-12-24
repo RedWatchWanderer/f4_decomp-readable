@@ -3,10 +3,10 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x1417f4bf0
-namespace ns_hkPackfileHeader_getSectionHeader_hkPackfileHeader {
+namespace ns_hkPackfileHeader_getSectionHeader {
 // src: PC_PDB_2019 0x1417f4bf0 (declaration types; members are read and written at byte offsets)
 
-uint8_t* hkPackfileHeader_getSectionHeader_hkPackfileHeader(uint8_t* self, uint8_t* a1, int32_t a2)
+uint8_t* hkPackfileHeader_getSectionHeader(uint8_t* self, uint8_t* a1, int32_t a2)
 {
     uint32_t v0;
     uint32_t v1;
@@ -32,18 +32,18 @@ uint8_t* hkPackfileHeader_getSectionHeader_hkPackfileHeader(uint8_t* self, uint8
         return (uint8_t*)((((uint64_t)(int64_t)((int32_t)v2 * a2) + (uint64_t)0x40) + (uint64_t)a1) + (uint64_t)(int64_t)(int32_t)v1);
     }
 }
-}   // namespace ns_hkPackfileHeader_getSectionHeader_hkPackfileHeader
+}   // namespace ns_hkPackfileHeader_getSectionHeader
 
 // @f4 0x1417f4c50
-namespace ns_hkPackfileHeader_getSectionHeader_hkPackfileHeader_2 {
-void hkPackfileHeader_getSectionHeader_hkPackfileHeader();
+namespace ns_hkPackfileHeader_getSectionHeader_2 {
+void hkPackfileHeader_getSectionHeader();
 
-void hkPackfileHeader_getSectionHeader_hkPackfileHeader_2(void)
+void hkPackfileHeader_getSectionHeader_2(void)
 {
-    hkPackfileHeader_getSectionHeader_hkPackfileHeader();
+    hkPackfileHeader_getSectionHeader();
     return;
 }
-}   // namespace ns_hkPackfileHeader_getSectionHeader_hkPackfileHeader_2
+}   // namespace ns_hkPackfileHeader_getSectionHeader_2
 
 // @f4 0x1417f4c60
 namespace ns_hkPackfileHeader_readPredicates {

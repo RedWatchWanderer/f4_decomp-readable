@@ -1,9 +1,115 @@
 // Functions of Havok/behavior/behavior/utils/hkbSceneModifierUtils in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include <intrin.h>
 #include "hkPlanarPrelude.h"
+#include "havok_base.h"
+#include <new>
+#include <intrin.h>
+#include <windows.h>
+#include <Windows.h>
 #include <emmintrin.h>
 #include <xmmintrin.h>
+
+// @f4 0x1419b7f90
+namespace ns_hkbAttachmentSceneModifier_ctor {
+struct Object;
+
+struct Object
+{
+    void* m0; // +0x0
+    unsigned int m8; // +0x8
+    uint8_t padc[0x4];
+    void* m10; // +0x10
+};
+
+extern unsigned char hkbAttachmentSceneModifier_vftable[];
+
+Object* hkbAttachmentSceneModifier_ctor(Object* apArg1)
+{
+    apArg1->m8 = 0xffff0001;
+    apArg1->m10 = 0;
+    apArg1->m0 = hkbAttachmentSceneModifier_vftable;
+    return apArg1;
+}
+}   // namespace ns_hkbAttachmentSceneModifier_ctor
+
+// @f4 0x1419b7fc0
+namespace ns_hkbAttachmentSceneModifier_modify {
+// src: PC_PDB_2019 0x1419b7fc0
+
+template<class T>
+class hkArray
+{
+public:
+    int getSize() const
+    {
+        return m_size;
+    }
+
+private:
+    T *m_data;       // 0x00
+    int m_size;      // 0x08
+    int m_capacity;  // 0x0c
+};
+
+struct hkbSceneCharacters
+{
+public:
+    int getNumCharacters() const
+    {
+        return m_characterInfos.getSize();
+    }
+
+private:
+    __int64 m_characterOutputsKey;    // 0x00
+    __int64 m_characterOutputsValue;  // 0x08
+    hkArray<void *> m_characterInfos; // 0x10
+};
+
+class hkbAttachmentManager
+{
+public:
+    void update(float timestep, hkbSceneCharacters &sceneCharacters, bool bSomething);
+};
+
+class hkbAttachmentSceneModifier
+{
+public:
+    virtual void modify(hkbSceneCharacters &sceneCharacters, float timestep);
+
+private:
+    __int64 m_unknown08;                       // 0x08
+    hkbAttachmentManager *m_attachmentManager; // 0x10
+};
+
+void hkbAttachmentSceneModifier::modify(hkbSceneCharacters &sceneCharacters, float timestep)
+{
+    if (m_attachmentManager && timestep > 0.0f && sceneCharacters.getNumCharacters() > 0)
+        return m_attachmentManager->update(timestep, sceneCharacters, false);
+}
+}   // namespace ns_hkbAttachmentSceneModifier_modify
+
+// @f4 0x1419b7ff0
+namespace ns_hkbAttachmentFixupSceneModifier_ctor {
+struct Object;
+
+struct Object
+{
+    void* m0; // +0x0
+    unsigned int m8; // +0x8
+    uint8_t padc[0x4];
+    void* m10; // +0x10
+};
+
+extern unsigned char hkbAttachmentFixupSceneModifier_vftable[];
+
+Object* hkbAttachmentFixupSceneModifier_ctor(Object* apArg1)
+{
+    apArg1->m8 = 0xffff0001;
+    apArg1->m10 = 0;
+    apArg1->m0 = hkbAttachmentFixupSceneModifier_vftable;
+    return apArg1;
+}
+}   // namespace ns_hkbAttachmentFixupSceneModifier_ctor
 
 // @f4 0x1419b8020
 namespace ns_hkbAttachmentFixupSceneModifier_modify {
@@ -169,8 +275,8 @@ struct Object9
 };
 
 extern int hkMonitorStream_m_instance;
-extern unsigned char string_1627[];
-extern unsigned char string_92[];
+extern unsigned char str_TthkbRagdollSceneModifier_modify[];
+extern unsigned char str_Et[];
 extern void* imp_TlsGetValue[];
 void* hkbRagdollDriver_driveToPose(void*, float, void*, void*);
 void* hkbRagdollDriver_postPhysics(void*, void*, float, void*);
@@ -181,7 +287,7 @@ void hkbRagdollSceneModifier_modify(Object3* apArg1, Object4* apArg2, float apAr
     if ((void*)result->m8 < (void*)result->m18)
     {
         Object2* value2 = result->m8;
-        result->m8->m0 = string_1627;
+        result->m8->m0 = str_TthkbRagdollSceneModifier_modify;
         value2->m8 = (int)__rdtsc();
         result->m8 = (Object2*)&value2->m10;
     }
@@ -230,7 +336,7 @@ void hkbRagdollSceneModifier_modify(Object3* apArg1, Object4* apArg2, float apAr
     if ((void*)result->m8 < (void*)result->m18)
     {
         Object2* value15 = result->m8;
-        result->m8->m0 = string_92;
+        result->m8->m0 = str_Et;
         value15->m8 = (int)__rdtsc();
         result->m8 = (Object2*)&value15->m10;
     }
@@ -348,7 +454,7 @@ struct Object9
 };
 
 extern int hkMonitorStream_m_instance;
-extern unsigned char string_92[];
+extern unsigned char str_Et[];
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(int);
 
 void hkbCharacterControllerDriver_drive(void*, float, void*, void*);
@@ -419,7 +525,7 @@ void hkbCharacterControllerSceneModifier_modify(Object3* apArg1, Object4* apArg2
     if ((void*)tls->m8 < (void*)tls->m18)
     {
         entry = tls->m8;
-        (&entry->m0)[0] = string_92;
+        (&entry->m0)[0] = str_Et;
         (&entry->m8)[0] = (int)__rdtsc();
         tls->m8 = (Object2*)((uint8_t*)entry + 0x10);
     }
@@ -673,7 +779,7 @@ struct MonitorStream {
 };
 
 extern uint32_t hkMonitorStream_m_instance;
-extern const char string_92[];
+extern const char str_Et[];
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 
 class hkbContext;
@@ -748,7 +854,7 @@ void hkbHandIkFixupSceneModifier::modify(hkbSceneCharacters& sceneCharacters, fl
         if (driver)
             driver->doHandIk(*info->m_context, *info->m_output, *(const hkbCharacterOutputMap*)&sceneCharacters, timestep, true);
     }
-    stream->Record(string_92);
+    stream->Record(str_Et);
 }
 }   // namespace ns_hkbHandIkFixupSceneModifier_modify
 

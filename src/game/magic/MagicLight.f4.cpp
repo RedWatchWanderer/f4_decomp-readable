@@ -15,14 +15,14 @@ extern void *MemoryManager_Allocate(MemoryManager *self, unsigned __int64 aSize,
                            unsigned int auiAlignment, bool abAlignmentRequired);
 class ShadowSceneNode;
 
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 
 struct MemoryContext {
   unsigned previous;
-  MemoryContext(unsigned category) : previous(etMemContextS_2) {
-    etMemContextS_2 = category;
+  MemoryContext(unsigned category) : previous(etMemContextS) {
+    etMemContextS = category;
   }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 
 class NiMemObject {
@@ -103,7 +103,7 @@ public:
   float fFade;
 };
 extern TESForm *TESForm_GetFormByNumericID(unsigned);
-extern BSLight *ShadowSceneNode_AddLight_NiLight_bool(ShadowSceneNode *, NiLight *, bool);
+extern BSLight *ShadowSceneNode_AddLight_NiLight(ShadowSceneNode *, NiLight *, bool);
 extern ShadowSceneNode *BSShaderManager_St;
 struct REFR_LIGHT {
   NiPointer<NiLight> spLight;
@@ -132,7 +132,7 @@ void MagicLight::Init(unsigned aiLightID, NiAVObject *apObj) {
     LightData.spLight->m_fDimmer = pLightObject->fFade;
     if (BSShaderManager_St)
       LightData.spBSLight =
-          ShadowSceneNode_AddLight_NiLight_bool(BSShaderManager_St, LightData.spLight.ptr, true);
+          ShadowSceneNode_AddLight_NiLight(BSShaderManager_St, LightData.spLight.ptr, true);
     pParent = static_cast<NiNode *>(apObj);
     pParent->AttachChild(LightData.spLight.ptr, true);
   }

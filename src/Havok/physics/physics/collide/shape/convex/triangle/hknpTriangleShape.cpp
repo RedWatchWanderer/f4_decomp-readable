@@ -109,7 +109,7 @@ hknpTriangleShape::hknpTriangleShape(hkFinishLoadedObjectFlag flag) throw()
 // @f4 0x14151e860
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
-namespace ns_hknpTriangleShape_setVertices_hknpTriangleShape {
+namespace ns_hknpTriangleShape_setVertices_2 {
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 #undef hkSse_floatHalf
@@ -183,7 +183,7 @@ void hknpTriangleShape::setVertices(const hkVector4f& a, const hkVector4f& b, co
     planes[3] = plane;
     planes[1].setNeg<4>(plane);
 }
-}   // namespace ns_hknpTriangleShape_setVertices_hknpTriangleShape
+}   // namespace ns_hknpTriangleShape_setVertices_2
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 

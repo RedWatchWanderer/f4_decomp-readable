@@ -11,7 +11,7 @@ int hkMath_max2_int_int_hkXmlTagfileWriter(int apArg1, int apArg2)
 }   // namespace ns_hkMath_max2_int_int_hkXmlTagfileWriter
 
 // @f4 0x1417f1c40
-namespace ns_hkMap_hkDataObject_Handle_int_HandleOps_hkContainerHeapAllocator_ctor_int {
+namespace ns_hkMap_hkDataObject_Handle_int_HandleOps_hkContainerHeapAllocator_ctor_hkXmlTagfileWriter {
 extern char hkContainerHeapAllocator_s_alloc;
 
 void hkMapBase_hkDataObject_Handle_int_HandleOps_reserve(void* self, const char* name, uint32_t length);
@@ -23,7 +23,7 @@ struct State
     uint32_t unk0C;
 };
 
-State* hkMap_hkDataObject_Handle_int_HandleOps_hkContainerHeapAllocator_ctor_int(State* self, uint32_t length)
+State* hkMap_hkDataObject_Handle_int_HandleOps_hkContainerHeapAllocator_ctor_hkXmlTagfileWriter(State* self, uint32_t length)
 {
     self->unk0C = 0xffffffff;
     self->unk00 = 0;
@@ -34,18 +34,18 @@ State* hkMap_hkDataObject_Handle_int_HandleOps_hkContainerHeapAllocator_ctor_int
 
     return self;
 }
-}   // namespace ns_hkMap_hkDataObject_Handle_int_HandleOps_hkContainerHeapAllocator_ctor_int
+}   // namespace ns_hkMap_hkDataObject_Handle_int_HandleOps_hkContainerHeapAllocator_ctor_hkXmlTagfileWriter
 
 // @f4 0x1417f1c80
-namespace ns_hkMap_hkDataObject_Handle_int_HandleOps_hkContainerHeapAllocator_ctor_void_int {
+namespace ns_hkMap_hkDataObject_Handle_int_HandleOps_hkContainerHeapAllocator_ctor_hkXmlTagfileWriter_2 {
 void hkMapBase_hkDataObject_Handle_int_HandleOps_ctor(void*);
 
-void* hkMap_hkDataObject_Handle_int_HandleOps_hkContainerHeapAllocator_ctor_void_int(void* apArg1)
+void* hkMap_hkDataObject_Handle_int_HandleOps_hkContainerHeapAllocator_ctor_hkXmlTagfileWriter_2(void* apArg1)
 {
     hkMapBase_hkDataObject_Handle_int_HandleOps_ctor(apArg1);
     return apArg1;
 }
-}   // namespace ns_hkMap_hkDataObject_Handle_int_HandleOps_hkContainerHeapAllocator_ctor_void_int
+}   // namespace ns_hkMap_hkDataObject_Handle_int_HandleOps_hkContainerHeapAllocator_ctor_hkXmlTagfileWriter_2
 
 // @f4 0x1417f1cc0
 namespace ns_hkMapBase_hkDataObject_Handle_int_HandleOps_ctor {
@@ -59,7 +59,7 @@ void* hkMapBase_hkDataObject_Handle_int_HandleOps_ctor(void* apArg1)
 }   // namespace ns_hkMapBase_hkDataObject_Handle_int_HandleOps_ctor
 
 // @f4 0x1417f1d90
-namespace ns_Indenter_ctor_int_char {
+namespace ns_Indenter_ctor_int {
 struct Object;
 struct Object2;
 
@@ -80,7 +80,7 @@ struct Object2
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void* hkArrayUtil_reserveMore(void*, Object*, int);
 
-Object* Indenter_ctor_int_char(Object* apArg1, int apArg2, unsigned char apArg3)
+Object* Indenter_ctor_int(Object* apArg1, int apArg2, unsigned char apArg3)
 {
     apArg1->mc = 0x80000000;
     apArg1->m0 = 0;
@@ -96,7 +96,7 @@ Object* Indenter_ctor_int_char(Object* apArg1, int apArg2, unsigned char apArg3)
     sub->m0 = 0;
     return apArg1;
 }
-}   // namespace ns_Indenter_ctor_int_char
+}   // namespace ns_Indenter_ctor_int
 
 // @f4 0x1417f1ed0
 namespace ns_hkArray_hkDataClass_hkContainerHeapAllocator_dtor {

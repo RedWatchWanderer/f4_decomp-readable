@@ -139,7 +139,7 @@ public:
 extern PlayerCharacter *pPlayer_2;
 extern TES *tes_2;
 extern TaskQueueInterface *TaskQueueInterface_pInstance;
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 extern char IMovementSetStaticAvoider_TypeString;
 extern float AIProcess_GetRoll(AIProcess const *self);
 template <class T> class NiPointer;
@@ -205,10 +205,10 @@ void Actor::WarpTo(const NiPoint3 &arPos, float fHeading, float fPitch,
                                          true, false);
   if (abUpdateData) {
     if (AIProcess *process = pCurrentProcess) {
-      unsigned savedContext = etMemContextS_2;
-      etMemContextS_2 = 0x4a;
+      unsigned savedContext = etMemContextS;
+      etMemContextS = 0x4a;
       GetCurrentActorMover()->ClearPath();
-      etMemContextS_2 = savedContext;
+      etMemContextS = savedContext;
       TaskQueueInterface_pInstance->QueueActorStopCombat(*this);
       EndInterruptPackage(false);
       process->ComputeLastTimeProcessed();

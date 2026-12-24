@@ -85,7 +85,7 @@ public:
 
 class BGSSoundDescriptorForm;
 
-TESForm* BGSAudio_GetSoundDescriptor_u_int(uint32_t formId);
+TESForm* BGSAudio_GetSoundDescriptor_uint(uint32_t formId);
 
 class BGSCraftingUseSound_Base
 {
@@ -115,17 +115,17 @@ void BGSCraftingUseSound::InitComponent(TESForm* owner)
     if (id && owner)
     {
         TESForm::AddCompileIndex(id, owner->GetFile(-1));
-        sound = BGSAudio_GetSoundDescriptor_u_int(id);
+        sound = BGSAudio_GetSoundDescriptor_uint(id);
     }
 }
 }   // namespace ns_BGSCraftingUseSound_InitComponent
 
 // @f4 0x1400499f0
 namespace ns_BGSCraftingUseSound_GetCraftingUseSound {
-extern "C" void* TESForm_GetFormComponent_TESForm_2(void* a, uint32_t tag);
+extern "C" void* TESForm_GetFormComponent_2(void* a, uint32_t tag);
 void* BGSCraftingUseSound_GetCraftingUseSound(void* a)
 {
-    void* p = TESForm_GetFormComponent_TESForm_2(a, 0x53554343);
+    void* p = TESForm_GetFormComponent_2(a, 0x53554343);
     if (p) return *(void**)((char*)p + 8);
     return nullptr;
 }
@@ -145,7 +145,7 @@ union SavedFormReference
 
 PluginFile* TESForm_GetFile(const FileList* files, int32_t index);
 void TESForm_AddCompileIndex(uint32_t* formId, const PluginFile* file);
-FormData* BGSAudio_GetSoundDescriptor_u_int(uint32_t formId);
+FormData* BGSAudio_GetSoundDescriptor_uint(uint32_t formId);
 
 bool TESForm_InitItemTT_BGSSoundDescriptorForm_BGSAudio_SoundResolver(SavedFormReference* reference, uint32_t& formId, const FileList* files)
 {
@@ -154,7 +154,7 @@ bool TESForm_InitItemTT_BGSSoundDescriptorForm_BGSAudio_SoundResolver(SavedFormR
     {
         const PluginFile* file = TESForm_GetFile(files, -1);
         TESForm_AddCompileIndex(&formId, file);
-        reference->data = BGSAudio_GetSoundDescriptor_u_int(formId);
+        reference->data = BGSAudio_GetSoundDescriptor_uint(formId);
         return reference->data != 0;
     }
     return true;

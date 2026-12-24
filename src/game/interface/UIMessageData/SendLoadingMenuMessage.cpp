@@ -18,19 +18,19 @@ protected:
 extern uint8_t LoadingMenuData_vftable;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t * BSTSingletonSDMBase_pinstanceS_35;
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern uint8_t * BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
+extern __declspec(thread) uint32_t etMemContextS;
 void UIMessageQueue_AddMessage_LoadingMenuData(uint8_t *, uint8_t *, uint32_t, uint8_t *);
 
-uint8_t BSFixedString_ctor_void(uint8_t *);
-uint8_t * BSFixedString_operator_assign_BSFixedString(uint8_t *, uint8_t *);
+uint8_t BSFixedString_ctor(uint8_t *);
+uint8_t * BSFixedString_operator_assign(uint8_t *, uint8_t *);
 
-uint8_t UIMessage_ctor_void(uint8_t *);
+uint8_t UIMessage_ctor(uint8_t *);
 
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 // src: PC_PDB_2019 0x1412b9b70
@@ -45,7 +45,7 @@ void SendLoadingMenuMessage(::UI_MESSAGE_TYPE aeType, ::BSFixedString const & ar
     bool v4;
     uint8_t *s28 [2];
 
-    v4 = BSTSingletonSDMBase_pinstanceS_35 != (uint8_t *)0x0;
+    v4 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue != (uint8_t *)0x0;
     MemoryContextScope ctx0(0x42);
     if (v4) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -53,18 +53,18 @@ void SendLoadingMenuMessage(::UI_MESSAGE_TYPE aeType, ::BSFixedString const & ar
         }
         this_00 = ((uint8_t *)(((::MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x30, 0, false)));
         if (this_00 != (uint8_t *)0x0) {
-            UIMessage_ctor_void(this_00);
+            UIMessage_ctor(this_00);
             *(uint8_t ***)this_00 = (uint8_t **)(&LoadingMenuData_vftable);
-            BSFixedString_ctor_void((uint8_t *)(this_00 + 0x18));
+            BSFixedString_ctor((uint8_t *)(this_00 + 0x18));
         }
         else {
             this_00 = (uint8_t *)0x0;
         }
         s28[0] = this_00;
-        BSFixedString_operator_assign_BSFixedString((uint8_t *)(this_00 + 0x18),a2);
+        BSFixedString_operator_assign((uint8_t *)(this_00 + 0x18),a2);
         *(uint8_t **)(this_00 + 0x20) = a3;
         this_00[0x28] = (uint8_t)abInterior;
-        self = BSTSingletonSDMBase_pinstanceS_35;
+        self = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         v2 = ((uint8_t *)&(::InterfaceStrings::QLoadingMenu()));
         UIMessageQueue_AddMessage_LoadingMenuData (self,v2,a1, (uint8_t *)s28);
         if (s28[0] != (uint8_t *)0x0) {

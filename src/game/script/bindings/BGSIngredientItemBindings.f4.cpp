@@ -2,7 +2,7 @@
 #include "f4_common.h"
 
 // @f4 0x1413cf680
-namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSIngredientItemBindings {
+namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_IngredientItem_0_BGSIngredientItemBindings {
 // src: PC_PDB_2019 0x1413cf680
 
 class BSFixedString {
@@ -466,4 +466,4 @@ template bool NativeFunction0<IngredientItem, unsigned int>::StubHandler<unsigne
 
 
 } // namespace BSScript
-}   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSIngredientItemBindings
+}   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_IngredientItem_0_BGSIngredientItemBindings

@@ -1,13 +1,113 @@
 // Functions of Scaleform/gfx/GFx_FontCompactor in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include <new>
 #include <stdint.h>
-#include <stddef.h>
 #include <intrin.h>
+#include <windows.h>
+#include <new>
+#include <stddef.h>
 #include <string.h>
 
+// @f4 0x142423e50
+namespace ns_Scaleform_HashSetBase_Get_ushort {
+struct Element
+{
+    uint8_t unknown000[0x18];
+};
+
+struct Data
+{
+    uint8_t unknown000[0x20];
+    Element unknown020[1];
+};
+
+struct Object
+{
+    Data* unknown000;
+};
+
+int64_t Scaleform_HashSetBase_findIndex_ushort();
+
+void* Scaleform_HashSetBase_Get_ushort(Object* object)
+{
+    int64_t index = Scaleform_HashSetBase_findIndex_ushort();
+    if (index >= 0)
+        return &object->unknown000->unknown020[index];
+    return nullptr;
+}
+}   // namespace ns_Scaleform_HashSetBase_Get_ushort
+
+// @f4 0x142423e80
+namespace ns_Scaleform_HashSetBase_Get_FontCompactor_ContourKeyType {
+struct Element
+{
+    uint8_t unknown000[8];
+    uint64_t unknown008;
+    uint8_t unknown010[0x10];
+};
+
+struct Object
+{
+    Element* unknown000;
+};
+
+struct Source
+{
+    uint8_t unknown000[8];
+    uint32_t unknown008;
+};
+
+int64_t Scaleform_HashSetBase_findIndexCore_FontCompactor_ContourKeyType(Object* object, const Source* source, uint64_t mask);
+
+Element* Scaleform_HashSetBase_Get_FontCompactor_ContourKeyType(Object* object, const Source* source)
+{
+    if (object->unknown000)
+    {
+        uint64_t mask = source->unknown008 & object->unknown000->unknown008;
+        int64_t index = Scaleform_HashSetBase_findIndexCore_FontCompactor_ContourKeyType(object, source, mask);
+        if (index >= 0)
+            return &object->unknown000[index + 1];
+    }
+    return nullptr;
+}
+}   // namespace ns_Scaleform_HashSetBase_Get_FontCompactor_ContourKeyType
+
+// @f4 0x142423ec0
+namespace ns_Scaleform_HashSetBase_Get_GlyphKeyType {
+struct Element
+{
+    uint8_t unknown000[8];
+    uint64_t unknown008;
+    uint8_t unknown010[0x10];
+};
+
+struct Object
+{
+    Element* unknown000;
+};
+
+struct Source
+{
+    uint8_t unknown000[8];
+    uint32_t unknown008;
+};
+
+int64_t Scaleform_HashSetBase_findIndexCore_GlyphKeyType(Object* object, const Source* source, uint64_t mask);
+
+Element* Scaleform_HashSetBase_Get_GlyphKeyType(Object* object, const Source* source)
+{
+    if (object->unknown000)
+    {
+        uint64_t mask = source->unknown008 & object->unknown000->unknown008;
+        int64_t index = Scaleform_HashSetBase_findIndexCore_GlyphKeyType(object, source, mask);
+        if (index >= 0)
+            return &object->unknown000[index + 1];
+    }
+    return nullptr;
+}
+}   // namespace ns_Scaleform_HashSetBase_Get_GlyphKeyType
+
 // @f4 0x142424390
-namespace ns_Scaleform_HashSetBase_add_void_u_short_u_int64 {
+namespace ns_Scaleform_HashSetBase_add_ushort_HashsetCachedEntry {
 namespace Scaleform {
 
 template <class T, int SID> struct AllocatorLH {};
@@ -203,10 +303,10 @@ void TargetHashSet::add<uint16_t >(void* pmemAddr, const uint16_t& key, uint64_t
     naturalEntry->SetCachedHash(hashValue);
 }
 }
-}   // namespace ns_Scaleform_HashSetBase_add_void_u_short_u_int64
+}   // namespace ns_Scaleform_HashSetBase_add_ushort_HashsetCachedEntry
 
 // @f4 0x1424244e0
-namespace ns_Scaleform_HashSetBase_add_void_Scaleform_GFx_FontCompactor_ContourKeyType_u_int64 {
+namespace ns_Scaleform_HashSetBase_add_FontCompactor_ContourKeyType {
 // Open-addressed hash set with cached hash values (the Scaleform HashSetBase layout): a table header of entry count
 // and size mask; the 32-byte entries follow the header. NextInChain is -2 for an empty slot and -1 for the end of a chain.
 struct HashValue
@@ -243,20 +343,20 @@ struct HashSet
 
 	HashEntry& E(unsigned long long a_index) { return reinterpret_cast<HashEntry*>(m_table + 1)[a_index]; }
 
-	void Scaleform_HashSetBase_setRawCapacity_GFx_FontCompactor(void* a_heap, unsigned long long a_newSize);
+	void Scaleform_HashSetBase_setRawCapacity_FontCompactor_ContourKeyType(void* a_heap, unsigned long long a_newSize);
 
 	void CheckExpand(void* a_heap)
 	{
 		if (m_table == 0)
-			Scaleform_HashSetBase_setRawCapacity_GFx_FontCompactor(a_heap, 8);
+			Scaleform_HashSetBase_setRawCapacity_FontCompactor_ContourKeyType(a_heap, 8);
 		else if (m_table->m_entryCount * 5 > (m_table->m_sizeMask + 1) * 4)
-			Scaleform_HashSetBase_setRawCapacity_GFx_FontCompactor(a_heap, (m_table->m_sizeMask + 1) * 2);
+			Scaleform_HashSetBase_setRawCapacity_FontCompactor_ContourKeyType(a_heap, (m_table->m_sizeMask + 1) * 2);
 	}
 
-	void Scaleform_HashSetBase_add_void_Scaleform_GFx_FontCompactor_ContourKeyType_u_int64(void* a_heap, const HashValue& a_key, unsigned long long a_hashValue);
+	void Scaleform_HashSetBase_add_FontCompactor_ContourKeyType(void* a_heap, const HashValue& a_key, unsigned long long a_hashValue);
 };
 
-void HashSet::Scaleform_HashSetBase_add_void_Scaleform_GFx_FontCompactor_ContourKeyType_u_int64(void* a_heap, const HashValue& a_key, unsigned long long a_hashValue)
+void HashSet::Scaleform_HashSetBase_add_FontCompactor_ContourKeyType(void* a_heap, const HashValue& a_key, unsigned long long a_hashValue)
 {
 	CheckExpand(a_heap);
 
@@ -307,10 +407,10 @@ void HashSet::Scaleform_HashSetBase_add_void_Scaleform_GFx_FontCompactor_Contour
 
 	naturalEntry->SetCachedHash(a_hashValue);
 }
-}   // namespace ns_Scaleform_HashSetBase_add_void_Scaleform_GFx_FontCompactor_ContourKeyType_u_int64
+}   // namespace ns_Scaleform_HashSetBase_add_FontCompactor_ContourKeyType
 
 // @f4 0x142424660
-namespace ns_Scaleform_HashSetBase_add_void_Scaleform_GFx_FontCompactor_GlyphKeyType_u_int64 {
+namespace ns_Scaleform_HashSetBase_add_GlyphKeyType {
 // Open-addressed hash set with cached hash values (the Scaleform HashSetBase layout): a table header of entry count
 // and size mask; the 32-byte entries follow the header. NextInChain is -2 for an empty slot and -1 for the end of a chain.
 struct HashValue
@@ -347,20 +447,20 @@ struct HashSet
 
 	HashEntry& E(unsigned long long a_index) { return reinterpret_cast<HashEntry*>(m_table + 1)[a_index]; }
 
-	void Scaleform_HashSetBase_setRawCapacity_GFx_FontCompactor_2(void* a_heap, unsigned long long a_newSize);
+	void Scaleform_HashSetBase_setRawCapacity_GlyphKeyType(void* a_heap, unsigned long long a_newSize);
 
 	void CheckExpand(void* a_heap)
 	{
 		if (m_table == 0)
-			Scaleform_HashSetBase_setRawCapacity_GFx_FontCompactor_2(a_heap, 8);
+			Scaleform_HashSetBase_setRawCapacity_GlyphKeyType(a_heap, 8);
 		else if (m_table->m_entryCount * 5 > (m_table->m_sizeMask + 1) * 4)
-			Scaleform_HashSetBase_setRawCapacity_GFx_FontCompactor_2(a_heap, (m_table->m_sizeMask + 1) * 2);
+			Scaleform_HashSetBase_setRawCapacity_GlyphKeyType(a_heap, (m_table->m_sizeMask + 1) * 2);
 	}
 
-	void Scaleform_HashSetBase_add_void_Scaleform_GFx_FontCompactor_GlyphKeyType_u_int64(void* a_heap, const HashValue& a_key, unsigned long long a_hashValue);
+	void Scaleform_HashSetBase_add_GlyphKeyType(void* a_heap, const HashValue& a_key, unsigned long long a_hashValue);
 };
 
-void HashSet::Scaleform_HashSetBase_add_void_Scaleform_GFx_FontCompactor_GlyphKeyType_u_int64(void* a_heap, const HashValue& a_key, unsigned long long a_hashValue)
+void HashSet::Scaleform_HashSetBase_add_GlyphKeyType(void* a_heap, const HashValue& a_key, unsigned long long a_hashValue)
 {
 	CheckExpand(a_heap);
 
@@ -411,10 +511,10 @@ void HashSet::Scaleform_HashSetBase_add_void_Scaleform_GFx_FontCompactor_GlyphKe
 
 	naturalEntry->SetCachedHash(a_hashValue);
 }
-}   // namespace ns_Scaleform_HashSetBase_add_void_Scaleform_GFx_FontCompactor_GlyphKeyType_u_int64
+}   // namespace ns_Scaleform_HashSetBase_add_GlyphKeyType
 
 // @f4 0x1424247e0
-namespace ns_Scaleform_HashSetBase_findIndex_u_short {
+namespace ns_Scaleform_HashSetBase_findIndex_ushort {
 // src: PC_PDB_2019 0x1424247e0
 // Scaleform HashSetBase<unsigned short>::findIndex: -1 for an empty table, otherwise hashes the key bytes and
 // returns the index of the matching entry in its bucket chain, or -1.
@@ -573,10 +673,10 @@ __int64 HashSetBase<unsigned short, FixedSizeHash<unsigned short>, FixedSizeHash
     return findIndexCore(key, hashValue);
 }
 }
-}   // namespace ns_Scaleform_HashSetBase_findIndex_u_short
+}   // namespace ns_Scaleform_HashSetBase_findIndex_ushort
 
 // @f4 0x142424870
-namespace ns_Scaleform_HashSetBase_findIndex_Scaleform_GFx_FontCompactor_ContourKeyType {
+namespace ns_Scaleform_HashSetBase_findIndex_FontCompactor_ContourKeyType {
 struct Holder
 {
     uint8_t unknown000[0x8];
@@ -594,20 +694,20 @@ struct Object
     Holder* holder;
 };
 
-int64_t Scaleform_HashSetBase_findIndexCore_Scaleform_GFx_FontCompactor_ContourKeyType_u_int64(Object* object, Argument* argument, uint64_t masked);
+int64_t Scaleform_HashSetBase_findIndexCore_FontCompactor_ContourKeyType(Object* object, Argument* argument, uint64_t masked);
 
-int64_t Scaleform_HashSetBase_findIndex_Scaleform_GFx_FontCompactor_ContourKeyType(Object* object, Argument* argument)
+int64_t Scaleform_HashSetBase_findIndex_FontCompactor_ContourKeyType(Object* object, Argument* argument)
 {
     Holder* holder = object->holder;
     if (holder == 0)
         return -1;
     uint64_t masked = argument->value & holder->mask;
-    return Scaleform_HashSetBase_findIndexCore_Scaleform_GFx_FontCompactor_ContourKeyType_u_int64(object, argument, masked);
+    return Scaleform_HashSetBase_findIndexCore_FontCompactor_ContourKeyType(object, argument, masked);
 }
-}   // namespace ns_Scaleform_HashSetBase_findIndex_Scaleform_GFx_FontCompactor_ContourKeyType
+}   // namespace ns_Scaleform_HashSetBase_findIndex_FontCompactor_ContourKeyType
 
 // @f4 0x142424890
-namespace ns_Scaleform_HashSetBase_findIndex_Scaleform_GFx_FontCompactor_GlyphKeyType {
+namespace ns_Scaleform_HashSetBase_findIndex_GlyphKeyType {
 struct Holder
 {
     uint8_t unknown000[0x8];
@@ -625,20 +725,20 @@ struct Object
     Holder* holder;
 };
 
-int64_t Scaleform_HashSetBase_findIndexCore_Scaleform_GFx_FontCompactor_GlyphKeyType_u_int64(Object* object, Argument* argument, uint64_t masked);
+int64_t Scaleform_HashSetBase_findIndexCore_GlyphKeyType(Object* object, Argument* argument, uint64_t masked);
 
-int64_t Scaleform_HashSetBase_findIndex_Scaleform_GFx_FontCompactor_GlyphKeyType(Object* object, Argument* argument)
+int64_t Scaleform_HashSetBase_findIndex_GlyphKeyType(Object* object, Argument* argument)
 {
     Holder* holder = object->holder;
     if (holder == 0)
         return -1;
     uint64_t masked = argument->value & holder->mask;
-    return Scaleform_HashSetBase_findIndexCore_Scaleform_GFx_FontCompactor_GlyphKeyType_u_int64(object, argument, masked);
+    return Scaleform_HashSetBase_findIndexCore_GlyphKeyType(object, argument, masked);
 }
-}   // namespace ns_Scaleform_HashSetBase_findIndex_Scaleform_GFx_FontCompactor_GlyphKeyType
+}   // namespace ns_Scaleform_HashSetBase_findIndex_GlyphKeyType
 
 // @f4 0x1424248b0
-namespace ns_Scaleform_HashSetBase_findIndexCore_GFx_FontCompactor {
+namespace ns_Scaleform_HashSetBase_findIndexCore_ushort_FixedSizeHash {
 // src: reasoned - chained hash lookup returning the entry index.
 
 struct Node
@@ -660,7 +760,7 @@ struct Self
     Table* m_table;
 };
 
-long long Scaleform_HashSetBase_findIndexCore_GFx_FontCompactor(Self* self, const unsigned short* key, long long hash)
+long long Scaleform_HashSetBase_findIndexCore_ushort_FixedSizeHash(Self* self, const unsigned short* key, long long hash)
 {
     Table* table = self->m_table;
     long long previous = hash;
@@ -686,11 +786,11 @@ long long Scaleform_HashSetBase_findIndexCore_GFx_FontCompactor(Self* self, cons
 fail:
     return -1;
 }
-}   // namespace ns_Scaleform_HashSetBase_findIndexCore_GFx_FontCompactor
+}   // namespace ns_Scaleform_HashSetBase_findIndexCore_ushort_FixedSizeHash
 
 // @f4 0x142424900
-namespace ns_Scaleform_HashSetBase_findIndexCore_Scaleform_GFx_FontCompactor_ContourKeyType_u_int64 {
-// Scaleform_HashSetBase_findIndexCore_Scaleform_GFx_FontCompactor_ContourKeyType_u_int64: finds the index of a key in a chained hash set, starting at the slot of the given hash value. An
+namespace ns_Scaleform_HashSetBase_findIndexCore_FontCompactor_ContourKeyType {
+// Scaleform_HashSetBase_findIndexCore_FontCompactor_ContourKeyType: finds the index of a key in a chained hash set, starting at the slot of the given hash value. An
 // empty slot (next index -2) or a slot that holds another chain's entry answers -1; otherwise the chain is followed
 // (next index -1 ends it) until an entry with the same hash value and an equal key (Scaleform_GFx_FontCompactor_PathsEqual compares the two
 // texts with their lengths) is found, whose index is the answer. The set, its entries and the key are private
@@ -728,12 +828,12 @@ struct HashTable
 class HashSet
 {
 public:
-    intptr_t Scaleform_HashSetBase_findIndexCore_Scaleform_GFx_FontCompactor_ContourKeyType_u_int64(const TextKey& key, uintptr_t hash) const;
+    intptr_t Scaleform_HashSetBase_findIndexCore_FontCompactor_ContourKeyType(const TextKey& key, uintptr_t hash) const;
 
     HashTable* table;
 };
 
-intptr_t HashSet::Scaleform_HashSetBase_findIndexCore_Scaleform_GFx_FontCompactor_ContourKeyType_u_int64(const TextKey& key, uintptr_t hash) const
+intptr_t HashSet::Scaleform_HashSetBase_findIndexCore_FontCompactor_ContourKeyType(const TextKey& key, uintptr_t hash) const
 {
     intptr_t index = hash;
     const HashEntry* entry = &table->entries[index];
@@ -750,25 +850,25 @@ intptr_t HashSet::Scaleform_HashSetBase_findIndexCore_Scaleform_GFx_FontCompacto
     }
     return -1;
 }
-}   // namespace ns_Scaleform_HashSetBase_findIndexCore_Scaleform_GFx_FontCompactor_ContourKeyType_u_int64
+}   // namespace ns_Scaleform_HashSetBase_findIndexCore_FontCompactor_ContourKeyType
 
 // @f4 0x1424249a0
-namespace ns_Scaleform_HashSetBase_findIndexCore_Scaleform_GFx_FontCompactor_GlyphKeyType_u_int64 {
+namespace ns_Scaleform_HashSetBase_findIndexCore_GlyphKeyType {
 // src: PDB 1.10.155
 // Scaleform::HashSetBase<Scaleform::GFx::FontCompactor::GlyphKeyType,Scaleform::GFx::FontCompactor::GlyphKeyType,Scaleform::GFx::FontCompactor::GlyphKeyType,Scaleform::AllocatorGH<Scaleform::GFx::FontCompactor::ContourKeyType,261>,Scaleform::HashsetCachedEntry<Scaleform::GFx::FontCompactor::GlyphKeyType,Scaleform::GFx::FontCompactor::GlyphKeyType> >::findIndexCore<Scaleform::GFx::FontCompactor::GlyphKeyType>
 
-struct Scaleform_HashSetBase_findIndexCore_Scaleform_GFx_FontCompactor_GlyphKeyType_u_int64_TableType
+struct Scaleform_HashSetBase_findIndexCore_GlyphKeyType_TableType
 {
 	unsigned __int64 EntryCount;
 	unsigned __int64 SizeMask;
 };
 
-struct Scaleform_HashSetBase_findIndexCore_Scaleform_GFx_FontCompactor_GlyphKeyType_u_int64_HashSetBase
+struct Scaleform_HashSetBase_findIndexCore_GlyphKeyType_HashSetBase
 {
-	Scaleform_HashSetBase_findIndexCore_Scaleform_GFx_FontCompactor_GlyphKeyType_u_int64_TableType* pTable;
+	Scaleform_HashSetBase_findIndexCore_GlyphKeyType_TableType* pTable;
 };
 
-struct Scaleform_HashSetBase_findIndexCore_Scaleform_GFx_FontCompactor_GlyphKeyType_u_int64_GlyphKeyType
+struct Scaleform_HashSetBase_findIndexCore_GlyphKeyType_GlyphKeyType
 {
 	void* pFont;
 	unsigned int pad8;
@@ -777,9 +877,9 @@ struct Scaleform_HashSetBase_findIndexCore_Scaleform_GFx_FontCompactor_GlyphKeyT
 
 extern "C" bool Scaleform_GFx_FontCompactor_GlyphsEqual(void* fontCompactor, unsigned int glyphIndex, void* pFont, unsigned int dataStart);
 
-unsigned __int64 Scaleform_HashSetBase_findIndexCore_Scaleform_GFx_FontCompactor_GlyphKeyType_u_int64(Scaleform_HashSetBase_findIndexCore_Scaleform_GFx_FontCompactor_GlyphKeyType_u_int64_HashSetBase* thisPtr, const Scaleform_HashSetBase_findIndexCore_Scaleform_GFx_FontCompactor_GlyphKeyType_u_int64_GlyphKeyType* key, unsigned __int64 hashValue)
+unsigned __int64 Scaleform_HashSetBase_findIndexCore_GlyphKeyType(Scaleform_HashSetBase_findIndexCore_GlyphKeyType_HashSetBase* thisPtr, const Scaleform_HashSetBase_findIndexCore_GlyphKeyType_GlyphKeyType* key, unsigned __int64 hashValue)
 {
-	Scaleform_HashSetBase_findIndexCore_Scaleform_GFx_FontCompactor_GlyphKeyType_u_int64_TableType* entry = &thisPtr->pTable[2 * hashValue + 1];
+	Scaleform_HashSetBase_findIndexCore_GlyphKeyType_TableType* entry = &thisPtr->pTable[2 * hashValue + 1];
 	unsigned __int64 entryCount = hashValue;
 
 	if (entry->EntryCount == (unsigned __int64)-2 || entry->SizeMask != hashValue)
@@ -800,7 +900,7 @@ unsigned __int64 Scaleform_HashSetBase_findIndexCore_Scaleform_GFx_FontCompactor
 
 	return entryCount;
 }
-}   // namespace ns_Scaleform_HashSetBase_findIndexCore_Scaleform_GFx_FontCompactor_GlyphKeyType_u_int64
+}   // namespace ns_Scaleform_HashSetBase_findIndexCore_GlyphKeyType
 
 // @f4 0x142424cc0
 namespace ns_Scaleform_GFx_FontCompactor_ctor {
@@ -927,7 +1027,7 @@ FontCompactor::FontCompactor(ArrayPagedLH_POD<unsigned char, 12, 256, 261>& data
 }   // namespace ns_Scaleform_GFx_FontCompactor_ctor
 
 // @f4 0x142424d70
-namespace ns_Scaleform_GFx_FontCompactor_GlyphKeyType_ctor_Scaleform_GFx_FontCompactor_u_long_u_int {
+namespace ns_Scaleform_GFx_FontCompactor_GlyphKeyType_ctor_ulong {
 // A record of a pointer and two 32-bit values.
 struct PointerAndPair
 {
@@ -935,124 +1035,124 @@ struct PointerAndPair
 	unsigned int m_first;   // 08
 	unsigned int m_second;  // 0C
 
-	PointerAndPair* Scaleform_GFx_FontCompactor_GlyphKeyType_ctor_Scaleform_GFx_FontCompactor_u_long_u_int(void* a_pointer, unsigned int a_first, unsigned int a_second);
+	PointerAndPair* Scaleform_GFx_FontCompactor_GlyphKeyType_ctor_ulong(void* a_pointer, unsigned int a_first, unsigned int a_second);
 };
 
 // Sets the pointer and both values; returns this record.
-PointerAndPair* PointerAndPair::Scaleform_GFx_FontCompactor_GlyphKeyType_ctor_Scaleform_GFx_FontCompactor_u_long_u_int(void* a_pointer, unsigned int a_first, unsigned int a_second)
+PointerAndPair* PointerAndPair::Scaleform_GFx_FontCompactor_GlyphKeyType_ctor_ulong(void* a_pointer, unsigned int a_first, unsigned int a_second)
 {
 	m_pointer = a_pointer;
 	m_first = a_first;
 	m_second = a_second;
 	return this;
 }
-}   // namespace ns_Scaleform_GFx_FontCompactor_GlyphKeyType_ctor_Scaleform_GFx_FontCompactor_u_long_u_int
+}   // namespace ns_Scaleform_GFx_FontCompactor_GlyphKeyType_ctor_ulong
 
 // @f4 0x142424d80
-namespace ns_Scaleform_GFx_FontCompactor_GlyphKeyType_ctor_void {
+namespace ns_Scaleform_GFx_FontCompactor_GlyphKeyType_ctor {
 struct TwoPointers {
     void* first;
     void* second;
 };
 
-TwoPointers* Scaleform_GFx_FontCompactor_GlyphKeyType_ctor_void(TwoPointers* ptr)
+TwoPointers* Scaleform_GFx_FontCompactor_GlyphKeyType_ctor(TwoPointers* ptr)
 {
     ptr->first = nullptr;
     ptr->second = nullptr;
     return ptr;
 }
-}   // namespace ns_Scaleform_GFx_FontCompactor_GlyphKeyType_ctor_void
+}   // namespace ns_Scaleform_GFx_FontCompactor_GlyphKeyType_ctor
 
 // @f4 0x142424d90
-namespace ns_Scaleform_ArrayPagedBase_dtor_GFx_FontCompactor {
-void Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontCompactor();
+namespace ns_Scaleform_ArrayPagedBase_dtor_ContourType {
+void Scaleform_ArrayPagedBase_ClearAndRelease_ContourType();
 
-void Scaleform_ArrayPagedBase_dtor_GFx_FontCompactor(void)
+void Scaleform_ArrayPagedBase_dtor_ContourType(void)
 {
-    Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontCompactor();
+    Scaleform_ArrayPagedBase_ClearAndRelease_ContourType();
     return;
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_dtor_GFx_FontCompactor
+}   // namespace ns_Scaleform_ArrayPagedBase_dtor_ContourType
 
 // @f4 0x142424da0
-namespace ns_Scaleform_ArrayPagedBase_dtor_GFx_FontCompactor_2 {
-void Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontCompactor_2();
+namespace ns_Scaleform_ArrayPagedBase_dtor_GlyphInfoType {
+void Scaleform_ArrayPagedBase_ClearAndRelease_GlyphInfoType();
 
-void Scaleform_ArrayPagedBase_dtor_GFx_FontCompactor_2(void)
+void Scaleform_ArrayPagedBase_dtor_GlyphInfoType(void)
 {
-    Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontCompactor_2();
+    Scaleform_ArrayPagedBase_ClearAndRelease_GlyphInfoType();
     return;
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_dtor_GFx_FontCompactor_2
+}   // namespace ns_Scaleform_ArrayPagedBase_dtor_GlyphInfoType
 
 // @f4 0x142424db0
-namespace ns_Scaleform_ArrayPagedBase_dtor_GFx_FontCompactor_3 {
-void Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontCompactor_3();
+namespace ns_Scaleform_ArrayPagedBase_dtor_KerningPairType {
+void Scaleform_ArrayPagedBase_ClearAndRelease_KerningPairType();
 
-void Scaleform_ArrayPagedBase_dtor_GFx_FontCompactor_3(void)
+void Scaleform_ArrayPagedBase_dtor_KerningPairType(void)
 {
-    Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontCompactor_3();
+    Scaleform_ArrayPagedBase_ClearAndRelease_KerningPairType();
     return;
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_dtor_GFx_FontCompactor_3
+}   // namespace ns_Scaleform_ArrayPagedBase_dtor_KerningPairType
 
 // @f4 0x142424dc0
-namespace ns_Scaleform_ArrayPagedBase_dtor_GFx_FontCompactor_4 {
-void Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontCompactor_4();
+namespace ns_Scaleform_ArrayPagedBase_dtor_VertexType {
+void Scaleform_ArrayPagedBase_ClearAndRelease_VertexType();
 
-void Scaleform_ArrayPagedBase_dtor_GFx_FontCompactor_4(void)
+void Scaleform_ArrayPagedBase_dtor_VertexType(void)
 {
-    Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontCompactor_4();
+    Scaleform_ArrayPagedBase_ClearAndRelease_VertexType();
     return;
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_dtor_GFx_FontCompactor_4
+}   // namespace ns_Scaleform_ArrayPagedBase_dtor_VertexType
 
 // @f4 0x142424dd0
-namespace ns_Scaleform_ArrayPagedPOD_dtor_GFx_FontCompactor {
-void Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontCompactor();
+namespace ns_Scaleform_ArrayPagedPOD_dtor_ContourType {
+void Scaleform_ArrayPagedBase_ClearAndRelease_ContourType();
 
-void Scaleform_ArrayPagedPOD_dtor_GFx_FontCompactor(void)
+void Scaleform_ArrayPagedPOD_dtor_ContourType(void)
 {
-    Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontCompactor();
+    Scaleform_ArrayPagedBase_ClearAndRelease_ContourType();
     return;
 }
-}   // namespace ns_Scaleform_ArrayPagedPOD_dtor_GFx_FontCompactor
+}   // namespace ns_Scaleform_ArrayPagedPOD_dtor_ContourType
 
 // @f4 0x142424de0
-namespace ns_Scaleform_ArrayPagedPOD_dtor_GFx_FontCompactor_2 {
-void Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontCompactor_2();
+namespace ns_Scaleform_ArrayPagedPOD_dtor_GlyphInfoType {
+void Scaleform_ArrayPagedBase_ClearAndRelease_GlyphInfoType();
 
-void Scaleform_ArrayPagedPOD_dtor_GFx_FontCompactor_2(void)
+void Scaleform_ArrayPagedPOD_dtor_GlyphInfoType(void)
 {
-    Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontCompactor_2();
+    Scaleform_ArrayPagedBase_ClearAndRelease_GlyphInfoType();
     return;
 }
-}   // namespace ns_Scaleform_ArrayPagedPOD_dtor_GFx_FontCompactor_2
+}   // namespace ns_Scaleform_ArrayPagedPOD_dtor_GlyphInfoType
 
 // @f4 0x142424df0
-namespace ns_Scaleform_ArrayPagedPOD_dtor_GFx_FontCompactor_3 {
-void Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontCompactor_3();
+namespace ns_Scaleform_ArrayPagedPOD_dtor_KerningPairType {
+void Scaleform_ArrayPagedBase_ClearAndRelease_KerningPairType();
 
-void Scaleform_ArrayPagedPOD_dtor_GFx_FontCompactor_3(void)
+void Scaleform_ArrayPagedPOD_dtor_KerningPairType(void)
 {
-    Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontCompactor_3();
+    Scaleform_ArrayPagedBase_ClearAndRelease_KerningPairType();
     return;
 }
-}   // namespace ns_Scaleform_ArrayPagedPOD_dtor_GFx_FontCompactor_3
+}   // namespace ns_Scaleform_ArrayPagedPOD_dtor_KerningPairType
 
 // @f4 0x142424e00
-namespace ns_Scaleform_ArrayPagedPOD_dtor_GFx_FontCompactor_4 {
-void Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontCompactor_4();
+namespace ns_Scaleform_ArrayPagedPOD_dtor_VertexType {
+void Scaleform_ArrayPagedBase_ClearAndRelease_VertexType();
 
-void Scaleform_ArrayPagedPOD_dtor_GFx_FontCompactor_4(void)
+void Scaleform_ArrayPagedPOD_dtor_VertexType(void)
 {
-    Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontCompactor_4();
+    Scaleform_ArrayPagedBase_ClearAndRelease_VertexType();
     return;
 }
-}   // namespace ns_Scaleform_ArrayPagedPOD_dtor_GFx_FontCompactor_4
+}   // namespace ns_Scaleform_ArrayPagedPOD_dtor_VertexType
 
 // @f4 0x142424e10
-namespace ns_Scaleform_HashSet_dtor_GFx_FontCompactor {
+namespace ns_Scaleform_HashSet_dtor_ushort_FixedSizeHash {
 struct Element
 {
     int64_t unknown000;
@@ -1090,7 +1190,7 @@ struct Allocator
 
 extern Allocator* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_HashSet_dtor_GFx_FontCompactor(Object* object)
+void Scaleform_HashSet_dtor_ushort_FixedSizeHash(Object* object)
 {
     if (object->buffer != NULL)
     {
@@ -1105,10 +1205,10 @@ void Scaleform_HashSet_dtor_GFx_FontCompactor(Object* object)
         object->buffer = NULL;
     }
 }
-}   // namespace ns_Scaleform_HashSet_dtor_GFx_FontCompactor
+}   // namespace ns_Scaleform_HashSet_dtor_ushort_FixedSizeHash
 
 // @f4 0x142424e70
-namespace ns_Scaleform_HashSet_dtor_GFx_FontCompactor_2 {
+namespace ns_Scaleform_HashSet_dtor_FontCompactor_ContourKeyType {
 extern "C" {
 extern void* Scaleform_Memory_pGlobalHeap;
 }
@@ -1139,7 +1239,7 @@ struct Target {
     Block* data;
 };
 
-void Scaleform_HashSet_dtor_GFx_FontCompactor_2(Target* self)
+void Scaleform_HashSet_dtor_FontCompactor_ContourKeyType(Target* self)
 {
     if (self->data) {
         uint64_t n = self->data->count;
@@ -1155,10 +1255,10 @@ void Scaleform_HashSet_dtor_GFx_FontCompactor_2(Target* self)
         self->data = nullptr;
     }
 }
-}   // namespace ns_Scaleform_HashSet_dtor_GFx_FontCompactor_2
+}   // namespace ns_Scaleform_HashSet_dtor_FontCompactor_ContourKeyType
 
 // @f4 0x142424ed0
-namespace ns_Scaleform_HashSet_dtor_GFx_FontCompactor_3 {
+namespace ns_Scaleform_HashSet_dtor_GlyphKeyType {
 // Clears every slot of an open-addressed table (marks it empty) and frees the table block.
 
 class HeapAllocator
@@ -1189,7 +1289,7 @@ struct WideTableEntry
     void* next;
 };
 
-struct TableData_142424ed0
+struct TableData
 {
     void* reserved;
     unsigned long long lastIndex;
@@ -1198,10 +1298,10 @@ struct TableData_142424ed0
 
 struct WideTableOwner
 {
-    TableData_142424ed0* data;
+    TableData* data;
 };
 
-void Scaleform_HashSet_dtor_GFx_FontCompactor_3(WideTableOwner* owner)
+void Scaleform_HashSet_dtor_GlyphKeyType(WideTableOwner* owner)
 {
     if (owner->data != 0)
     {
@@ -1220,10 +1320,10 @@ void Scaleform_HashSet_dtor_GFx_FontCompactor_3(WideTableOwner* owner)
         owner->data = 0;
     }
 }
-}   // namespace ns_Scaleform_HashSet_dtor_GFx_FontCompactor_3
+}   // namespace ns_Scaleform_HashSet_dtor_GlyphKeyType
 
 // @f4 0x142424f30
-namespace ns_Scaleform_HashSetBase_dtor_GFx_FontCompactor {
+namespace ns_Scaleform_HashSetBase_dtor_ushort_AllocatorGH {
 struct Element
 {
     int64_t unknown000;
@@ -1261,7 +1361,7 @@ struct Allocator
 
 extern Allocator* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_HashSetBase_dtor_GFx_FontCompactor(Object* object)
+void Scaleform_HashSetBase_dtor_ushort_AllocatorGH(Object* object)
 {
     if (object->buffer != NULL)
     {
@@ -1276,10 +1376,10 @@ void Scaleform_HashSetBase_dtor_GFx_FontCompactor(Object* object)
         object->buffer = NULL;
     }
 }
-}   // namespace ns_Scaleform_HashSetBase_dtor_GFx_FontCompactor
+}   // namespace ns_Scaleform_HashSetBase_dtor_ushort_AllocatorGH
 
 // @f4 0x142424f90
-namespace ns_Scaleform_HashSetBase_dtor_GFx_FontCompactor_2 {
+namespace ns_Scaleform_HashSetBase_dtor_FontCompactor_ContourKeyType {
 // Clears every slot of an open-addressed table (marks it empty) and frees the table block.
 
 class HeapAllocator
@@ -1310,7 +1410,7 @@ struct WideTableEntry
     void* next;
 };
 
-struct TableData_142424f90
+struct TableData
 {
     void* reserved;
     unsigned long long lastIndex;
@@ -1319,10 +1419,10 @@ struct TableData_142424f90
 
 struct WideTableOwner
 {
-    TableData_142424f90* data;
+    TableData* data;
 };
 
-void Scaleform_HashSetBase_dtor_GFx_FontCompactor_2(WideTableOwner* owner)
+void Scaleform_HashSetBase_dtor_FontCompactor_ContourKeyType(WideTableOwner* owner)
 {
     if (owner->data != 0)
     {
@@ -1341,10 +1441,10 @@ void Scaleform_HashSetBase_dtor_GFx_FontCompactor_2(WideTableOwner* owner)
         owner->data = 0;
     }
 }
-}   // namespace ns_Scaleform_HashSetBase_dtor_GFx_FontCompactor_2
+}   // namespace ns_Scaleform_HashSetBase_dtor_FontCompactor_ContourKeyType
 
 // @f4 0x142424ff0
-namespace ns_Scaleform_HashSetBase_dtor_GFx_FontCompactor_3 {
+namespace ns_Scaleform_HashSetBase_dtor_GlyphKeyType {
 struct ResourceHeap;
 struct ResourceHeapDispatch
 {
@@ -1386,10 +1486,10 @@ struct ResourceHash
 {
     ResourceHashStorage* storage;
 
-    void Scaleform_HashSetBase_dtor_GFx_FontCompactor_3();
+    void Scaleform_HashSetBase_dtor_GlyphKeyType();
 };
 
-void ResourceHash::Scaleform_HashSetBase_dtor_GFx_FontCompactor_3()
+void ResourceHash::Scaleform_HashSetBase_dtor_GlyphKeyType()
 {
     if (storage)
     {
@@ -1403,7 +1503,7 @@ void ResourceHash::Scaleform_HashSetBase_dtor_GFx_FontCompactor_3()
         storage = 0;
     }
 }
-}   // namespace ns_Scaleform_HashSetBase_dtor_GFx_FontCompactor_3
+}   // namespace ns_Scaleform_HashSetBase_dtor_GlyphKeyType
 
 // @f4 0x142425060
 namespace ns_Scaleform_GFx_FontCompactor_dtor {
@@ -1513,10 +1613,10 @@ struct TableRef20
     }
 };
 
-extern "C" void Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontCompactor_3(void* member);
-extern "C" void Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontCompactor_2(void* field);
-extern "C" void Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontCompactor_4(void* field);
-extern "C" void Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontCompactor(void* field);
+extern "C" void Scaleform_ArrayPagedBase_ClearAndRelease_KerningPairType(void* member);
+extern "C" void Scaleform_ArrayPagedBase_ClearAndRelease_GlyphInfoType(void* field);
+extern "C" void Scaleform_ArrayPagedBase_ClearAndRelease_VertexType(void* field);
+extern "C" void Scaleform_ArrayPagedBase_ClearAndRelease_ContourType(void* field);
 extern "C" void Scaleform_RefCountNTSImplCore_dtor(void* object);
 
 struct Object
@@ -1539,12 +1639,12 @@ struct Object
 void Scaleform_GFx_FontCompactor_dtor(Object* object)
 {
     object->vtable = &Scaleform_GFx_FontCompactor_vftable;
-    Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontCompactor_3(&object->memberD8);
-    Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontCompactor_2(&object->memberB0);
+    Scaleform_ArrayPagedBase_ClearAndRelease_KerningPairType(&object->memberD8);
+    Scaleform_ArrayPagedBase_ClearAndRelease_GlyphInfoType(&object->memberB0);
     object->third.Clear();
-    Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontCompactor_4(&object->member80);
-    Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontCompactor(&object->member58);
-    Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontCompactor_4(&object->member30);
+    Scaleform_ArrayPagedBase_ClearAndRelease_VertexType(&object->member80);
+    Scaleform_ArrayPagedBase_ClearAndRelease_ContourType(&object->member58);
+    Scaleform_ArrayPagedBase_ClearAndRelease_VertexType(&object->member30);
     object->second.Clear();
     object->first.Clear();
     Scaleform_RefCountNTSImplCore_dtor(object);
@@ -1611,7 +1711,7 @@ int Scaleform_GFx_FontCompactor_GlyphKeyType_operator_call(const void* context, 
 }   // namespace ns_Scaleform_GFx_FontCompactor_GlyphKeyType_operator_call
 
 // @f4 0x142425320
-namespace ns_Scaleform_RefCountBaseNTS_scalar_deleting_dtor_GFx_FontCompactor {
+namespace ns_Scaleform_RefCountBaseNTS_scalar_deleting_dtor_FontCompactor {
 class MemoryHeap
 {
 public:
@@ -1633,14 +1733,14 @@ public:
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountNTSImplCore_dtor(void* apThis);
 
-void* Scaleform_RefCountBaseNTS_scalar_deleting_dtor_GFx_FontCompactor(void* apThis, unsigned int auiFlags)
+void* Scaleform_RefCountBaseNTS_scalar_deleting_dtor_FontCompactor(void* apThis, unsigned int auiFlags)
 {
 	Scaleform_RefCountNTSImplCore_dtor(apThis);
 	if (auiFlags & 1)
 		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
 	return apThis;
 }
-}   // namespace ns_Scaleform_RefCountBaseNTS_scalar_deleting_dtor_GFx_FontCompactor
+}   // namespace ns_Scaleform_RefCountBaseNTS_scalar_deleting_dtor_FontCompactor
 
 // @f4 0x142425360
 namespace ns_Scaleform_GFx_FontCompactor_scalar_deleting_dtor {
@@ -2352,7 +2452,7 @@ namespace Scaleform
 }   // namespace ns_Scaleform_GFx_FontCompactor_AssignGlyphInfo
 
 // @f4 0x142425a10
-namespace ns_Scaleform_HashSetBase_Clear_GFx_FontCompactor {
+namespace ns_Scaleform_HashSetBase_Clear_ushort_AllocatorGH {
 struct Element
 {
     int64_t unknown000;
@@ -2390,7 +2490,7 @@ struct Allocator
 
 extern Allocator* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_HashSetBase_Clear_GFx_FontCompactor(Object* object)
+void Scaleform_HashSetBase_Clear_ushort_AllocatorGH(Object* object)
 {
     if (object->buffer != NULL)
     {
@@ -2405,10 +2505,10 @@ void Scaleform_HashSetBase_Clear_GFx_FontCompactor(Object* object)
         object->buffer = NULL;
     }
 }
-}   // namespace ns_Scaleform_HashSetBase_Clear_GFx_FontCompactor
+}   // namespace ns_Scaleform_HashSetBase_Clear_ushort_AllocatorGH
 
 // @f4 0x142425a70
-namespace ns_Scaleform_HashSetBase_Clear_GFx_FontCompactor_2 {
+namespace ns_Scaleform_HashSetBase_Clear_FontCompactor_ContourKeyType {
 // Clears every slot of an open-addressed table (marks it empty) and frees the table block.
 
 class HeapAllocator
@@ -2439,7 +2539,7 @@ struct WideTableEntry
     void* next;
 };
 
-struct TableData_142425a70
+struct TableData
 {
     void* reserved;
     unsigned long long lastIndex;
@@ -2448,10 +2548,10 @@ struct TableData_142425a70
 
 struct WideTableOwner
 {
-    TableData_142425a70* data;
+    TableData* data;
 };
 
-void Scaleform_HashSetBase_Clear_GFx_FontCompactor_2(WideTableOwner* owner)
+void Scaleform_HashSetBase_Clear_FontCompactor_ContourKeyType(WideTableOwner* owner)
 {
     if (owner->data != 0)
     {
@@ -2470,10 +2570,10 @@ void Scaleform_HashSetBase_Clear_GFx_FontCompactor_2(WideTableOwner* owner)
         owner->data = 0;
     }
 }
-}   // namespace ns_Scaleform_HashSetBase_Clear_GFx_FontCompactor_2
+}   // namespace ns_Scaleform_HashSetBase_Clear_FontCompactor_ContourKeyType
 
 // @f4 0x142425ad0
-namespace ns_Scaleform_HashSetBase_Clear_GFx_FontCompactor_3 {
+namespace ns_Scaleform_HashSetBase_Clear_GlyphKeyType {
 // Clears every slot of an open-addressed table (marks it empty) and frees the table block.
 
 class HeapAllocator
@@ -2504,7 +2604,7 @@ struct WideTableEntry
     void* next;
 };
 
-struct TableData_142425ad0
+struct TableData
 {
     void* reserved;
     unsigned long long lastIndex;
@@ -2513,10 +2613,10 @@ struct TableData_142425ad0
 
 struct WideTableOwner
 {
-    TableData_142425ad0* data;
+    TableData* data;
 };
 
-void Scaleform_HashSetBase_Clear_GFx_FontCompactor_3(WideTableOwner* owner)
+void Scaleform_HashSetBase_Clear_GlyphKeyType(WideTableOwner* owner)
 {
     if (owner->data != 0)
     {
@@ -2535,7 +2635,7 @@ void Scaleform_HashSetBase_Clear_GFx_FontCompactor_3(WideTableOwner* owner)
         owner->data = 0;
     }
 }
-}   // namespace ns_Scaleform_HashSetBase_Clear_GFx_FontCompactor_3
+}   // namespace ns_Scaleform_HashSetBase_Clear_GlyphKeyType
 
 // @f4 0x142425b70
 namespace ns_Scaleform_GFx_FontCompactor_Clear {
@@ -2637,8 +2737,8 @@ void Scaleform_GFx_FontCompactor_Clear(Object* object)
 }   // namespace ns_Scaleform_GFx_FontCompactor_Clear
 
 // @f4 0x142425c30
-namespace ns_Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontCompactor {
-// Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontCompactor: empties a paged array and gives its memory back: every page from the last to the first, then the
+namespace ns_Scaleform_ArrayPagedBase_ClearAndRelease_ContourType {
+// Scaleform_ArrayPagedBase_ClearAndRelease_ContourType: empties a paged array and gives its memory back: every page from the last to the first, then the
 // page table, goes to the global heap in Scaleform_Memory_pGlobalHeap (its virtual at +0x60); all counts and the table pointer are
 // reset. Written after the Scaleform GFx source (private reference); the array and the heap are private stand-ins with
 // names of our own.
@@ -2671,7 +2771,7 @@ inline void FreeBlock(void* block)
 
 struct PagedArray
 {
-    void Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontCompactor();
+    void Scaleform_ArrayPagedBase_ClearAndRelease_ContourType();
 
     uint8_t unknown000[0x8];
     uint64_t size;
@@ -2680,7 +2780,7 @@ struct PagedArray
     void** pages;
 };
 
-void PagedArray::Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontCompactor()
+void PagedArray::Scaleform_ArrayPagedBase_ClearAndRelease_ContourType()
 {
     if (pageCount)
     {
@@ -2697,10 +2797,10 @@ void PagedArray::Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontCompactor()
     size = 0;
     pages = 0;
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontCompactor
+}   // namespace ns_Scaleform_ArrayPagedBase_ClearAndRelease_ContourType
 
 // @f4 0x142425cb0
-namespace ns_Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontCompactor_2 {
+namespace ns_Scaleform_ArrayPagedBase_ClearAndRelease_GlyphInfoType {
 struct ScrapAllocator {
     virtual void Fn00();
     virtual void Fn01();
@@ -2727,7 +2827,7 @@ struct PointerStack {
     void** data;
 };
 
-void Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontCompactor_2(PointerStack* stack)
+void Scaleform_ArrayPagedBase_ClearAndRelease_GlyphInfoType(PointerStack* stack)
 {
     if (stack->count) {
         void** item = &stack->data[stack->count - 1];
@@ -2746,10 +2846,10 @@ void Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontCompactor_2(PointerStack* 
     stack->capacity = 0;
     stack->data = 0;
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontCompactor_2
+}   // namespace ns_Scaleform_ArrayPagedBase_ClearAndRelease_GlyphInfoType
 
 // @f4 0x142425d30
-namespace ns_Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontCompactor_3 {
+namespace ns_Scaleform_ArrayPagedBase_ClearAndRelease_KerningPairType {
 // Paged array of KerningPairType entries, six entries per page (GFx font compaction).
 struct ArrayPagedBase {
     char allocator[0x08];      // +0x00 paged allocator subobject
@@ -2782,7 +2882,7 @@ extern "C" MemoryHeap* Scaleform_Memory_pGlobalHeap;
 //     Scaleform::AllocatorPagedGH_POD<Scaleform::GFx::FontCompactor::KerningPairType,261> >::ClearAndRelease
 // src: PDB 1.10.155
 // Frees every page from the last one down, then the page table, and resets the array.
-void Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontCompactor_3(ArrayPagedBase* self)
+void Scaleform_ArrayPagedBase_ClearAndRelease_KerningPairType(ArrayPagedBase* self)
 {
     if (self->NumPages != 0)
     {
@@ -2804,10 +2904,10 @@ void Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontCompactor_3(ArrayPagedBase
     self->Size = 0;
     self->Pages = nullptr;
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontCompactor_3
+}   // namespace ns_Scaleform_ArrayPagedBase_ClearAndRelease_KerningPairType
 
 // @f4 0x142425db0
-namespace ns_Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontCompactor_4 {
+namespace ns_Scaleform_ArrayPagedBase_ClearAndRelease_VertexType {
 struct ResourceHeap;
 struct ResourceHeapDispatch
 {
@@ -2832,10 +2932,10 @@ struct ResourceArray
     size_t growth;
     void** entries;
 
-    void Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontCompactor_4();
+    void Scaleform_ArrayPagedBase_ClearAndRelease_VertexType();
 };
 
-void ResourceArray::Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontCompactor_4()
+void ResourceArray::Scaleform_ArrayPagedBase_ClearAndRelease_VertexType()
 {
     if (count)
     {
@@ -2858,7 +2958,7 @@ void ResourceArray::Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontCompactor_4
     capacity = 0;
     entries = 0;
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_ClearAndRelease_GFx_FontCompactor_4
+}   // namespace ns_Scaleform_ArrayPagedBase_ClearAndRelease_VertexType
 
 // @f4 0x142425e30
 namespace ns_Scaleform_GFx_FontCompactor_ComputeGlyphHash {
@@ -3038,7 +3138,7 @@ namespace Scaleform
 }   // namespace ns_Scaleform_GFx_FontCompactor_EndFont
 
 // @f4 0x142426270
-namespace ns_Scaleform_GFx_FontCompactor_EndGlyph_u_int_int_bool {
+namespace ns_Scaleform_GFx_FontCompactor_EndGlyph_uint {
 struct Object;
 
 struct Object
@@ -3047,20 +3147,20 @@ struct Object
 	unsigned int ub8;
 };
 
-void Scaleform_GFx_FontCompactor_EndGlyph_bool(Object*, unsigned int);
+void Scaleform_GFx_FontCompactor_EndGlyph(Object*, unsigned int);
 void Scaleform_GFx_FontCompactor_AssignGlyphInfo(Object*, unsigned int, unsigned int, unsigned int);
 
-void Scaleform_GFx_FontCompactor_EndGlyph_u_int_int_bool(Object* apThis, unsigned int auiArg1, unsigned int auiArg2, unsigned char auiArg3)
+void Scaleform_GFx_FontCompactor_EndGlyph_uint(Object* apThis, unsigned int auiArg1, unsigned int auiArg2, unsigned char auiArg3)
 {
-	Scaleform_GFx_FontCompactor_EndGlyph_bool(apThis, (unsigned char)auiArg3);
+	Scaleform_GFx_FontCompactor_EndGlyph(apThis, (unsigned char)auiArg3);
 	Scaleform_GFx_FontCompactor_AssignGlyphInfo(apThis, apThis->ub8 - 1, (unsigned int)auiArg1, (unsigned int)auiArg2);
 }
-}   // namespace ns_Scaleform_GFx_FontCompactor_EndGlyph_u_int_int_bool
+}   // namespace ns_Scaleform_GFx_FontCompactor_EndGlyph_uint
 
 // @f4 0x1424262c0
-namespace ns_Scaleform_GFx_FontCompactor_EndGlyph_bool {
+namespace ns_Scaleform_GFx_FontCompactor_EndGlyph {
 namespace Scaleform {
-extern void Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor_3(void *, size_t);
+extern void Scaleform_ArrayPagedBase_allocatePage_GlyphInfoType(void *, size_t);
 template <class T, unsigned Shift> struct PagedArray {
     void *heap;
     size_t Size, NumPages, MaxPages;
@@ -3068,7 +3168,7 @@ template <class T, unsigned Shift> struct PagedArray {
     void pushBack(const T &item) {
         size_t page = Size >> Shift;
         if (page >= NumPages)
-            Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor_3(this, page);
+            Scaleform_ArrayPagedBase_allocatePage_GlyphInfoType(this, page);
         Pages[page][Size & ((1u << Shift) - 1)] = item;
         ++Size;
     }
@@ -3177,9 +3277,9 @@ private:
     }
 };
 
-extern ptrdiff_t Scaleform_HashSetBase_findIndexCore_Scaleform_GFx_FontCompactor_GlyphKeyType_u_int64(void *self, void *key, size_t hashValue);
-extern void Scaleform_HashSetBase_add_void_Scaleform_GFx_FontCompactor_ContourKeyType_u_int64(void *self, void *pmemAddr, void *key, size_t hashValue);
-extern void Scaleform_HashSetBase_add_void_Scaleform_GFx_FontCompactor_GlyphKeyType_u_int64(void *self, void *pmemAddr, void *key, size_t hashValue);
+extern ptrdiff_t Scaleform_HashSetBase_findIndexCore_GlyphKeyType(void *self, void *key, size_t hashValue);
+extern void Scaleform_HashSetBase_add_FontCompactor_ContourKeyType(void *self, void *pmemAddr, void *key, size_t hashValue);
+extern void Scaleform_HashSetBase_add_GlyphKeyType(void *self, void *pmemAddr, void *key, size_t hashValue);
 
 // src: PC_PDB_2019 0x1424262c0
 void FontCompactor::EndGlyph(bool mergeContours) {
@@ -3251,7 +3351,7 @@ void FontCompactor::EndGlyph(bool mergeContours) {
                     Encoder.cutAt(pos);
                     Encoder.WriteUInt30((found->pos << 1) | 1);
                 } else {
-                    Scaleform_HashSetBase_add_void_Scaleform_GFx_FontCompactor_ContourKeyType_u_int64(&ContourHash, &ContourHash, &key, hash);
+                    Scaleform_HashSetBase_add_FontCompactor_ContourKeyType(&ContourHash, &ContourHash, &key, hash);
                     newContour = true;
                 }
             }
@@ -3266,13 +3366,13 @@ void FontCompactor::EndGlyph(bool mergeContours) {
         key.hash = hash;
         key.pos = start;
         ptrdiff_t index =
-            GlyphHash.table ? Scaleform_HashSetBase_findIndexCore_Scaleform_GFx_FontCompactor_GlyphKeyType_u_int64(&GlyphHash, &key, hash & GlyphHash.table->mask) : -1;
+            GlyphHash.table ? Scaleform_HashSetBase_findIndexCore_GlyphKeyType(&GlyphHash, &key, hash & GlyphHash.table->mask) : -1;
         const Key *found = index < 0 ? 0 : &GlyphHash.table->entries[index].key;
         if (found) {
             Encoder.cutAt(start);
             glyphInfo.GlobalOffset = found->pos;
         } else
-            Scaleform_HashSetBase_add_void_Scaleform_GFx_FontCompactor_GlyphKeyType_u_int64(&GlyphHash, &GlyphHash, &key, hash);
+            Scaleform_HashSetBase_add_GlyphKeyType(&GlyphHash, &GlyphHash, &key, hash);
     }
 
     FontTotalGlyphBytes += static_cast<unsigned>(Encoder.bytes->Size) - start;
@@ -3282,7 +3382,7 @@ void FontCompactor::EndGlyph(bool mergeContours) {
 }
 } // namespace GFx
 } // namespace Scaleform
-}   // namespace ns_Scaleform_GFx_FontCompactor_EndGlyph_bool
+}   // namespace ns_Scaleform_GFx_FontCompactor_EndGlyph
 
 // @f4 0x1424269a0
 namespace ns_Scaleform_GFx_FontCompactor_GlyphsEqual {
@@ -3363,7 +3463,7 @@ bool Scaleform::GFx::FontCompactor::GlyphsEqual(
 namespace ns_Scaleform_GFx_FontCompactor_LineTo {
 // src: PC_PDB_2019 0x142426a90
 
-extern "C" void Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor_5(void* array, uint64_t page);
+extern "C" void Scaleform_ArrayPagedBase_allocatePage_VertexType(void* array, uint64_t page);
 
 namespace Scaleform
 {
@@ -3386,7 +3486,7 @@ public:
     {
         uint64_t page = Size >> PageShift;
         if (page >= PageCount)
-            Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor_5(this, page);
+            Scaleform_ArrayPagedBase_allocatePage_VertexType(this, page);
         pPages[page][Size & (PageSize - 1)] = value;
         Size++;
     }
@@ -3472,13 +3572,13 @@ struct DrawCommand {
     uint16_t value;
 };
 
-void Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor_2(BlockQueue<DrawRange>* queue, size_t block);
-void Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor_5(BlockQueue<DrawCommand>* queue, size_t block);
+void Scaleform_ArrayPagedBase_allocatePage_ContourType(BlockQueue<DrawRange>* queue, size_t block);
+void Scaleform_ArrayPagedBase_allocatePage_VertexType(BlockQueue<DrawCommand>* queue, size_t block);
 
 inline void PushBack(BlockQueue<DrawRange>* queue, const DrawRange& item) {
     size_t block = queue->count >> 6;
     if (block >= queue->blockCapacity) {
-        Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor_2(queue, block);
+        Scaleform_ArrayPagedBase_allocatePage_ContourType(queue, block);
     }
     queue->blocks[block][queue->count & 0x3f] = item;
     ++queue->count;
@@ -3487,7 +3587,7 @@ inline void PushBack(BlockQueue<DrawRange>* queue, const DrawRange& item) {
 inline void PushBack(BlockQueue<DrawCommand>* queue, const DrawCommand& item) {
     size_t block = queue->count >> 6;
     if (block >= queue->blockCapacity) {
-        Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor_5(queue, block);
+        Scaleform_ArrayPagedBase_allocatePage_VertexType(queue, block);
     }
     queue->blocks[block][queue->count & 0x3f] = item;
     ++queue->count;
@@ -3518,7 +3618,7 @@ void Scaleform_GFx_FontCompactor_MoveTo(DrawList* list, uint16_t offset, uint16_
 }   // namespace ns_Scaleform_GFx_FontCompactor_MoveTo
 
 // @f4 0x142426e10
-namespace ns_Scaleform_ArrayPagedBase_PushBack_u_char {
+namespace ns_Scaleform_ArrayPagedBase_PushBack_uchar {
 // Paged byte sink: cursor at +0x08, page count at +0x10, page table at +0x20.
 // Each page is 4096 bytes.  src: reasoned from the page index (cursor >> 12) and the byte store.
 class PagedByteSink {
@@ -3529,23 +3629,23 @@ public:
     void* unk18;
     uint8_t** pages;
 
-    void Scaleform_ArrayPagedBase_PushBack_u_char(const uint8_t* byte);
+    void Scaleform_ArrayPagedBase_PushBack_uchar(const uint8_t* byte);
 };
 
-void Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor(PagedByteSink* self, uint64_t page);
+void Scaleform_ArrayPagedBase_allocatePage_uchar(PagedByteSink* self, uint64_t page);
 
-void PagedByteSink::Scaleform_ArrayPagedBase_PushBack_u_char(const uint8_t* byte) {
+void PagedByteSink::Scaleform_ArrayPagedBase_PushBack_uchar(const uint8_t* byte) {
     uint64_t page = cursor >> 12;
     if (page >= pageCount)
-        Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor(this, page);
+        Scaleform_ArrayPagedBase_allocatePage_uchar(this, page);
     pages[page][cursor & 0xFFFu] = *byte;
     ++cursor;
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_PushBack_u_char
+}   // namespace ns_Scaleform_ArrayPagedBase_PushBack_uchar
 
 // @f4 0x142426e70
-namespace ns_Scaleform_ArrayPagedBase_PushBack_Scaleform_GFx_FontCompactor_ContourType {
-extern "C" void Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor_2(void* self, uint64_t index);
+namespace ns_Scaleform_ArrayPagedBase_PushBack_ContourType {
+extern "C" void Scaleform_ArrayPagedBase_allocatePage_ContourType(void* self, uint64_t index);
 
 struct Container {
     uint64_t unk00;
@@ -3555,22 +3655,22 @@ struct Container {
     uint64_t* blocks;
 };
 
-extern "C" void Scaleform_ArrayPagedBase_PushBack_Scaleform_GFx_FontCompactor_ContourType(Container* self, uint64_t* value)
+extern "C" void Scaleform_ArrayPagedBase_PushBack_ContourType(Container* self, uint64_t* value)
 {
     uint64_t index = self->count >> 6;
     if (index >= self->capacity) {
-        Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor_2(self, index);
+        Scaleform_ArrayPagedBase_allocatePage_ContourType(self, index);
     }
     uint64_t offset = self->count & 0x3f;
     uint64_t* block = reinterpret_cast<uint64_t*>(self->blocks[index]);
     block[offset] = *value;
     ++self->count;
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_PushBack_Scaleform_GFx_FontCompactor_ContourType
+}   // namespace ns_Scaleform_ArrayPagedBase_PushBack_ContourType
 
 // @f4 0x142426ed0
-namespace ns_Scaleform_ArrayPagedBase_PushBack_Scaleform_GFx_FontCompactor_GlyphInfoType {
-extern "C" void Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor_3(void* self, uint64_t index);
+namespace ns_Scaleform_ArrayPagedBase_PushBack_GlyphInfoType {
+extern "C" void Scaleform_ArrayPagedBase_allocatePage_GlyphInfoType(void* self, uint64_t index);
 
 struct Container {
     uint64_t unk00;
@@ -3580,22 +3680,22 @@ struct Container {
     uint64_t* blocks;
 };
 
-extern "C" void Scaleform_ArrayPagedBase_PushBack_Scaleform_GFx_FontCompactor_GlyphInfoType(Container* self, uint64_t* value)
+extern "C" void Scaleform_ArrayPagedBase_PushBack_GlyphInfoType(Container* self, uint64_t* value)
 {
     uint64_t index = self->count >> 6;
     if (index >= self->capacity) {
-        Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor_3(self, index);
+        Scaleform_ArrayPagedBase_allocatePage_GlyphInfoType(self, index);
     }
     uint64_t offset = self->count & 0x3f;
     uint64_t* block = reinterpret_cast<uint64_t*>(self->blocks[index]);
     block[offset] = *value;
     ++self->count;
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_PushBack_Scaleform_GFx_FontCompactor_GlyphInfoType
+}   // namespace ns_Scaleform_ArrayPagedBase_PushBack_GlyphInfoType
 
 // @f4 0x142426f30
-namespace ns_Scaleform_ArrayPagedBase_PushBack_Scaleform_GFx_FontCompactor_KerningPairType {
-extern "C" void Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor_4(void* self, uint64_t index);
+namespace ns_Scaleform_ArrayPagedBase_PushBack_KerningPairType {
+extern "C" void Scaleform_ArrayPagedBase_allocatePage_KerningPairType(void* self, uint64_t index);
 
 struct Container {
     uint64_t unk00;
@@ -3605,21 +3705,21 @@ struct Container {
     uint64_t* blocks;
 };
 
-extern "C" void Scaleform_ArrayPagedBase_PushBack_Scaleform_GFx_FontCompactor_KerningPairType(Container* self, uint64_t* value)
+extern "C" void Scaleform_ArrayPagedBase_PushBack_KerningPairType(Container* self, uint64_t* value)
 {
     uint64_t index = self->count >> 6;
     if (index >= self->capacity) {
-        Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor_4(self, index);
+        Scaleform_ArrayPagedBase_allocatePage_KerningPairType(self, index);
     }
     uint64_t offset = self->count & 0x3f;
     uint64_t* block = reinterpret_cast<uint64_t*>(self->blocks[index]);
     block[offset] = *value;
     ++self->count;
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_PushBack_Scaleform_GFx_FontCompactor_KerningPairType
+}   // namespace ns_Scaleform_ArrayPagedBase_PushBack_KerningPairType
 
 // @f4 0x142426f90
-namespace ns_Scaleform_ArrayPagedBase_PushBack_Scaleform_GFx_FontCompactor_VertexType {
+namespace ns_Scaleform_ArrayPagedBase_PushBack_VertexType {
 struct Object
 {
     uint8_t unknown000[0x8];
@@ -3629,18 +3729,18 @@ struct Object
     uint32_t** blocks;
 };
 
-void Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor_5(Object* object, uint64_t blockIndex);
+void Scaleform_ArrayPagedBase_allocatePage_VertexType(Object* object, uint64_t blockIndex);
 
-void Scaleform_ArrayPagedBase_PushBack_Scaleform_GFx_FontCompactor_VertexType(Object* object, const uint32_t* value)
+void Scaleform_ArrayPagedBase_PushBack_VertexType(Object* object, const uint32_t* value)
 {
     uint64_t blockIndex = object->count >> 6;
     if (blockIndex >= object->blockCount)
-        Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor_5(object, blockIndex);
+        Scaleform_ArrayPagedBase_allocatePage_VertexType(object, blockIndex);
     uint32_t slot = (uint32_t)object->count & 0x3f;
     object->blocks[blockIndex][slot] = *value;
     object->count++;
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_PushBack_Scaleform_GFx_FontCompactor_VertexType
+}   // namespace ns_Scaleform_ArrayPagedBase_PushBack_VertexType
 
 // @f4 0x142426ff0
 namespace ns_Scaleform_GFx_FontCompactor_QuadTo {
@@ -3781,7 +3881,7 @@ namespace ns_Scaleform_GFx_FontCompactor_StartFont {
 extern "C" void Scaleform_GFx_PathDataEncoder_WriteSInt16fixlen(void* self, int v);              // WriteSInt16fixlen
 extern "C" void Scaleform_GFx_PathDataEncoder_WriteUInt16fixlen(void* self, unsigned v);         // WriteUInt16fixlen
 extern "C" void Scaleform_GFx_PathDataEncoder_WriteUInt32fixlen(void* self, unsigned v);         // WriteUInt32fixlen
-extern "C" void Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor(void* self, unsigned long long nb); // allocatePage
+extern "C" void Scaleform_ArrayPagedBase_allocatePage_uchar(void* self, unsigned long long nb); // allocatePage
 
 extern "C" void* Scaleform_Memory_pGlobalHeap;  // global heap object
 
@@ -3798,7 +3898,7 @@ struct Container {
     void PushBack(unsigned char v) {
         unsigned long long np = Size >> 12;
         if (np >= NumPages)
-            Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor(this, np);
+            Scaleform_ArrayPagedBase_allocatePage_uchar(this, np);
         ((unsigned char*)Pages[np])[Size & 0xFFF] = v;
         ++Size;
     }
@@ -3979,7 +4079,7 @@ void Scaleform_GFx_PathDataEncoder_UpdateUInt32fixlen(uint64_t arg1, uint32_t ar
 
 // @f4 0x142427650
 namespace ns_Scaleform_GFx_PathDataEncoder_WriteChar {
-extern "C" void Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor(void* self, uint64_t index);
+extern "C" void Scaleform_ArrayPagedBase_allocatePage_uchar(void* self, uint64_t index);
 
 struct Cls {
     void* unk00;
@@ -3994,7 +4094,7 @@ extern "C" void Scaleform_GFx_PathDataEncoder_WriteChar(Cls* self, uint8_t value
     Cls* obj = static_cast<Cls*>(self->unk00);
     uint64_t index = obj->unk08 >> 12;
     if (index >= obj->unk10) {
-        Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor(obj, index);
+        Scaleform_ArrayPagedBase_allocatePage_uchar(obj, index);
     }
     uint32_t offset = static_cast<uint32_t>(obj->unk08) & 0xFFF;
     uint8_t* block = static_cast<uint8_t*>(obj->unk20);
@@ -4007,7 +4107,7 @@ extern "C" void Scaleform_GFx_PathDataEncoder_WriteChar(Cls* self, uint8_t value
 // @f4 0x142427820
 namespace ns_Scaleform_GFx_PathDataEncoder_WriteLine {
 struct PagedBytes;
-void Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor(PagedBytes* bytes, size_t page);
+void Scaleform_ArrayPagedBase_allocatePage_uchar(PagedBytes* bytes, size_t page);
 
 struct PagedBytes {
     void* allocator;
@@ -4017,7 +4117,7 @@ struct PagedBytes {
     void Put(const uint8_t& byte) {
         size_t page = size >> 12;
         if (page >= pageCount)
-            Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor(this, page);
+            Scaleform_ArrayPagedBase_allocatePage_uchar(this, page);
         pages[page][size & 0xfff] = byte;
         ++size;
     }
@@ -4054,7 +4154,7 @@ uint32_t Scaleform_GFx_PathDataEncoder_WriteLine(EdgeEncoder* encoder, int32_t d
 
 // @f4 0x142428b80
 namespace ns_Scaleform_GFx_PathDataEncoder_WriteSInt16fixlen {
-extern "C" void Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor(void* self, uint64_t index);
+extern "C" void Scaleform_ArrayPagedBase_allocatePage_uchar(void* self, uint64_t index);
 
 struct Cls {
     uint8_t unk00[8];
@@ -4069,7 +4169,7 @@ extern "C" void Scaleform_GFx_PathDataEncoder_WriteSInt16fixlen(Cls** self, uint
     Cls* b = *self;
     uint64_t idx = b->unk08 >> 0xc;
     if (idx >= b->unk10) {
-        Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor(b, idx);
+        Scaleform_ArrayPagedBase_allocatePage_uchar(b, idx);
     }
     uint32_t ecx = static_cast<uint32_t>(b->unk08) & 0xfff;
     uint8_t* rax = static_cast<uint8_t*>(b->unk20[idx]);
@@ -4080,7 +4180,7 @@ extern "C" void Scaleform_GFx_PathDataEncoder_WriteSInt16fixlen(Cls** self, uint
     uint64_t idx2 = b2->unk08 >> 0xc;
     int32_t shifted = static_cast<int32_t>(value) >> 8;
     if (idx2 >= b2->unk10) {
-        Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor(b2, idx2);
+        Scaleform_ArrayPagedBase_allocatePage_uchar(b2, idx2);
     }
     uint32_t ecx2 = static_cast<uint32_t>(b2->unk08) & 0xfff;
     uint8_t* rax2 = static_cast<uint8_t*>(b2->unk20[idx2]);
@@ -4105,7 +4205,7 @@ struct PathDataEncoder  // src: PDB 1.10.155
     ArrayPagedBytes* Data;
 };
 
-void Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor(ArrayPagedBytes* pages, unsigned __int64 pageIndex);
+void Scaleform_ArrayPagedBase_allocatePage_uchar(ArrayPagedBytes* pages, unsigned __int64 pageIndex);
 
 unsigned __int64 Scaleform_GFx_PathDataEncoder_WriteUInt15(PathDataEncoder* encoder, unsigned int v)
 {
@@ -4116,7 +4216,7 @@ unsigned __int64 Scaleform_GFx_PathDataEncoder_WriteUInt15(PathDataEncoder* enco
         unsigned __int64 page = data->Size >> 12;
         unsigned char value = (unsigned char)(2 * v);
         if (page >= data->NumPages)
-            Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor(data, page);
+            Scaleform_ArrayPagedBase_allocatePage_uchar(data, page);
         data->Pages[page][data->Size & 0xFFF] = value;
         written = 1;
     }
@@ -4125,14 +4225,14 @@ unsigned __int64 Scaleform_GFx_PathDataEncoder_WriteUInt15(PathDataEncoder* enco
         unsigned __int64 page = data->Size >> 12;
         unsigned char low = (unsigned char)((2 * v) | 1);
         if (page >= data->NumPages)
-            Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor(data, page);
+            Scaleform_ArrayPagedBase_allocatePage_uchar(data, page);
         unsigned int high = v >> 7;
         data->Pages[page][data->Size & 0xFFF] = low;
         ++data->Size;
         data = encoder->Data;
         unsigned __int64 page2 = encoder->Data->Size >> 12;
         if (page2 >= encoder->Data->NumPages)
-            Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor(encoder->Data, encoder->Data->Size >> 12);
+            Scaleform_ArrayPagedBase_allocatePage_uchar(encoder->Data, encoder->Data->Size >> 12);
         data->Pages[page2][data->Size & 0xFFF] = (unsigned char)high;
         written = 2;
     }
@@ -4143,7 +4243,7 @@ unsigned __int64 Scaleform_GFx_PathDataEncoder_WriteUInt15(PathDataEncoder* enco
 
 // @f4 0x142428d10
 namespace ns_Scaleform_GFx_PathDataEncoder_WriteUInt16fixlen {
-extern "C" void Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor(void* self, uint64_t index);
+extern "C" void Scaleform_ArrayPagedBase_allocatePage_uchar(void* self, uint64_t index);
 
 struct Cls {
     uint8_t unk00[8];
@@ -4158,7 +4258,7 @@ extern "C" void Scaleform_GFx_PathDataEncoder_WriteUInt16fixlen(Cls** self, uint
     Cls* b = *self;
     uint64_t idx = b->unk08 >> 0xc;
     if (idx >= b->unk10) {
-        Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor(b, idx);
+        Scaleform_ArrayPagedBase_allocatePage_uchar(b, idx);
     }
     uint32_t off = static_cast<uint32_t>(b->unk08) & 0xfff;
     b->unk20[idx][off] = static_cast<uint8_t>(value);
@@ -4168,7 +4268,7 @@ extern "C" void Scaleform_GFx_PathDataEncoder_WriteUInt16fixlen(Cls** self, uint
     uint64_t idx2 = b2->unk08 >> 0xc;
     uint32_t v = value >> 8;
     if (idx2 >= b2->unk10) {
-        Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor(b2, idx2);
+        Scaleform_ArrayPagedBase_allocatePage_uchar(b2, idx2);
     }
     uint32_t off2 = static_cast<uint32_t>(b2->unk08) & 0xfff;
     b2->unk20[idx2][off2] = static_cast<uint8_t>(v);
@@ -4178,7 +4278,7 @@ extern "C" void Scaleform_GFx_PathDataEncoder_WriteUInt16fixlen(Cls** self, uint
 
 // @f4 0x142429050
 namespace ns_Scaleform_GFx_PathDataEncoder_WriteUInt32fixlen {
-extern "C" void Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor(void* self, uint64_t index);
+extern "C" void Scaleform_ArrayPagedBase_allocatePage_uchar(void* self, uint64_t index);
 
 struct Cls {
     uint8_t unk00[8];
@@ -4193,7 +4293,7 @@ extern "C" void Scaleform_GFx_PathDataEncoder_WriteUInt32fixlen(Cls** self, uint
     Cls* obj = *self;
     uint64_t idx = obj->unk08 >> 12;
     if (idx >= obj->unk10) {
-        Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor(obj, idx);
+        Scaleform_ArrayPagedBase_allocatePage_uchar(obj, idx);
     }
     uint32_t off = static_cast<uint32_t>(obj->unk08) & 0xfff;
     uint8_t* base = static_cast<uint8_t*>(obj->unk20[idx]);
@@ -4204,7 +4304,7 @@ extern "C" void Scaleform_GFx_PathDataEncoder_WriteUInt32fixlen(Cls** self, uint
     obj = *self;
     idx = obj->unk08 >> 12;
     if (idx >= obj->unk10) {
-        Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor(obj, idx);
+        Scaleform_ArrayPagedBase_allocatePage_uchar(obj, idx);
     }
     off = static_cast<uint32_t>(obj->unk08) & 0xfff;
     base = static_cast<uint8_t*>(obj->unk20[idx]);
@@ -4215,7 +4315,7 @@ extern "C" void Scaleform_GFx_PathDataEncoder_WriteUInt32fixlen(Cls** self, uint
     obj = *self;
     idx = obj->unk08 >> 12;
     if (idx >= obj->unk10) {
-        Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor(obj, idx);
+        Scaleform_ArrayPagedBase_allocatePage_uchar(obj, idx);
     }
     off = static_cast<uint32_t>(obj->unk08) & 0xfff;
     base = static_cast<uint8_t*>(obj->unk20[idx]);
@@ -4226,7 +4326,7 @@ extern "C" void Scaleform_GFx_PathDataEncoder_WriteUInt32fixlen(Cls** self, uint
     obj = *self;
     idx = obj->unk08 >> 12;
     if (idx >= obj->unk10) {
-        Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor(obj, idx);
+        Scaleform_ArrayPagedBase_allocatePage_uchar(obj, idx);
     }
     off = static_cast<uint32_t>(obj->unk08) & 0xfff;
     base = static_cast<uint8_t*>(obj->unk20[idx]);
@@ -4236,8 +4336,8 @@ extern "C" void Scaleform_GFx_PathDataEncoder_WriteUInt32fixlen(Cls** self, uint
 }   // namespace ns_Scaleform_GFx_PathDataEncoder_WriteUInt32fixlen
 
 // @f4 0x1424292e0
-namespace ns_Scaleform_ArrayPagedBase_acquireDataPtr_GFx_FontCompactor {
-extern "C" void Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor(void* self, uint64_t index);
+namespace ns_Scaleform_ArrayPagedBase_acquireDataPtr_uchar {
+extern "C" void Scaleform_ArrayPagedBase_allocatePage_uchar(void* self, uint64_t index);
 
 struct Cls {
     uint64_t unk00;
@@ -4248,19 +4348,19 @@ struct Cls {
     uint64_t* unk20;
 };
 
-extern "C" void* Scaleform_ArrayPagedBase_acquireDataPtr_GFx_FontCompactor(Cls* self)
+extern "C" void* Scaleform_ArrayPagedBase_acquireDataPtr_uchar(Cls* self)
 {
     uint64_t index = *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(self) + 8) >> 12;
     if (index >= self->unk10) {
-        Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor(self, index);
+        Scaleform_ArrayPagedBase_allocatePage_uchar(self, index);
     }
     uint32_t offset = self->unk08 & 0xFFF;
     return reinterpret_cast<uint8_t*>(self->unk20[index]) + offset;
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_acquireDataPtr_GFx_FontCompactor
+}   // namespace ns_Scaleform_ArrayPagedBase_acquireDataPtr_uchar
 
 // @f4 0x142429320
-namespace ns_Scaleform_ArrayPagedBase_acquireDataPtr_GFx_FontCompactor_2 {
+namespace ns_Scaleform_ArrayPagedBase_acquireDataPtr_ContourType {
 struct Element
 {
     uint64_t unknown000;
@@ -4275,23 +4375,23 @@ struct Object
     Element** blocks;
 };
 
-void Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor_2(Object* object, uint64_t blockIndex);
+void Scaleform_ArrayPagedBase_allocatePage_ContourType(Object* object, uint64_t blockIndex);
 
-Element* Scaleform_ArrayPagedBase_acquireDataPtr_GFx_FontCompactor_2(Object* object)
+Element* Scaleform_ArrayPagedBase_acquireDataPtr_ContourType(Object* object)
 {
     uint64_t blockIndex = object->count >> 6;
     if (blockIndex >= object->capacity)
     {
-        Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor_2(object, blockIndex);
+        Scaleform_ArrayPagedBase_allocatePage_ContourType(object, blockIndex);
     }
     uint32_t slot = (uint32_t)object->count & 0x3f;
     Element* block = object->blocks[blockIndex];
     return &block[slot];
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_acquireDataPtr_GFx_FontCompactor_2
+}   // namespace ns_Scaleform_ArrayPagedBase_acquireDataPtr_ContourType
 
 // @f4 0x142429360
-namespace ns_Scaleform_ArrayPagedBase_acquireDataPtr_GFx_FontCompactor_3 {
+namespace ns_Scaleform_ArrayPagedBase_acquireDataPtr_GlyphInfoType {
 struct Element
 {
     uint64_t unknown000;
@@ -4306,23 +4406,23 @@ struct Object
     Element** blocks;
 };
 
-void Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor_3(Object* object, uint64_t blockIndex);
+void Scaleform_ArrayPagedBase_allocatePage_GlyphInfoType(Object* object, uint64_t blockIndex);
 
-Element* Scaleform_ArrayPagedBase_acquireDataPtr_GFx_FontCompactor_3(Object* object)
+Element* Scaleform_ArrayPagedBase_acquireDataPtr_GlyphInfoType(Object* object)
 {
     uint64_t blockIndex = object->count >> 6;
     if (blockIndex >= object->capacity)
     {
-        Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor_3(object, blockIndex);
+        Scaleform_ArrayPagedBase_allocatePage_GlyphInfoType(object, blockIndex);
     }
     uint32_t slot = (uint32_t)object->count & 0x3f;
     Element* block = object->blocks[blockIndex];
     return &block[slot];
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_acquireDataPtr_GFx_FontCompactor_3
+}   // namespace ns_Scaleform_ArrayPagedBase_acquireDataPtr_GlyphInfoType
 
 // @f4 0x1424293a0
-namespace ns_Scaleform_ArrayPagedBase_acquireDataPtr_GFx_FontCompactor_4 {
+namespace ns_Scaleform_ArrayPagedBase_acquireDataPtr_KerningPairType {
 struct Element
 {
     uint64_t unknown000;
@@ -4337,23 +4437,23 @@ struct Object
     Element** blocks;
 };
 
-void Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor_4(Object* object, uint64_t blockIndex);
+void Scaleform_ArrayPagedBase_allocatePage_KerningPairType(Object* object, uint64_t blockIndex);
 
-Element* Scaleform_ArrayPagedBase_acquireDataPtr_GFx_FontCompactor_4(Object* object)
+Element* Scaleform_ArrayPagedBase_acquireDataPtr_KerningPairType(Object* object)
 {
     uint64_t blockIndex = object->count >> 6;
     if (blockIndex >= object->capacity)
     {
-        Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor_4(object, blockIndex);
+        Scaleform_ArrayPagedBase_allocatePage_KerningPairType(object, blockIndex);
     }
     uint32_t slot = (uint32_t)object->count & 0x3f;
     Element* block = object->blocks[blockIndex];
     return &block[slot];
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_acquireDataPtr_GFx_FontCompactor_4
+}   // namespace ns_Scaleform_ArrayPagedBase_acquireDataPtr_KerningPairType
 
 // @f4 0x1424293e0
-namespace ns_Scaleform_ArrayPagedBase_acquireDataPtr_GFx_FontCompactor_5 {
+namespace ns_Scaleform_ArrayPagedBase_acquireDataPtr_VertexType {
 struct Element
 {
     uint32_t unknown000;
@@ -4368,23 +4468,23 @@ struct Object
     Element** blocks;
 };
 
-void Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor_5(Object* object, uint64_t blockIndex);
+void Scaleform_ArrayPagedBase_allocatePage_VertexType(Object* object, uint64_t blockIndex);
 
-Element* Scaleform_ArrayPagedBase_acquireDataPtr_GFx_FontCompactor_5(Object* object)
+Element* Scaleform_ArrayPagedBase_acquireDataPtr_VertexType(Object* object)
 {
     uint64_t blockIndex = object->count >> 6;
     if (blockIndex >= object->capacity)
     {
-        Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor_5(object, blockIndex);
+        Scaleform_ArrayPagedBase_allocatePage_VertexType(object, blockIndex);
     }
     uint32_t count = (uint32_t)object->count;
     Element* block = object->blocks[blockIndex];
     return &block[count & 0x3f];
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_acquireDataPtr_GFx_FontCompactor_5
+}   // namespace ns_Scaleform_ArrayPagedBase_acquireDataPtr_VertexType
 
 // @f4 0x1424294c0
-namespace ns_Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor_2 {
+namespace ns_Scaleform_ArrayPagedBase_allocatePage_ContourType {
 struct Allocator {
     virtual ~Allocator();
     virtual void Slot1();
@@ -4416,7 +4516,7 @@ static inline void* AllocateBlock()
 }
 
 // Appends a freshly allocated block at the given index, growing the table first when needed.
-void Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor_2(BlockTable* table, size_t index)
+void Scaleform_ArrayPagedBase_allocatePage_ContourType(BlockTable* table, size_t index)
 {
     if (index >= table->capacity) {
         void** grown;
@@ -4431,10 +4531,10 @@ void Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor_2(BlockTable* table
     table->blocks[index] = AllocateBlock();
     ++table->count;
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor_2
+}   // namespace ns_Scaleform_ArrayPagedBase_allocatePage_ContourType
 
 // @f4 0x142429550
-namespace ns_Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor_3 {
+namespace ns_Scaleform_ArrayPagedBase_allocatePage_GlyphInfoType {
 struct Allocator {
     virtual ~Allocator();
     virtual void Slot1();
@@ -4466,7 +4566,7 @@ static inline void* AllocateBlock()
 }
 
 // Appends a freshly allocated block at the given index, growing the table first when needed.
-void Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor_3(BlockTable* table, size_t index)
+void Scaleform_ArrayPagedBase_allocatePage_GlyphInfoType(BlockTable* table, size_t index)
 {
     if (index >= table->capacity) {
         void** grown;
@@ -4481,10 +4581,10 @@ void Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor_3(BlockTable* table
     table->blocks[index] = AllocateBlock();
     ++table->count;
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor_3
+}   // namespace ns_Scaleform_ArrayPagedBase_allocatePage_GlyphInfoType
 
 // @f4 0x1424295e0
-namespace ns_Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor_4 {
+namespace ns_Scaleform_ArrayPagedBase_allocatePage_KerningPairType {
 struct Allocator {
     virtual ~Allocator();
     virtual void Slot1();
@@ -4516,7 +4616,7 @@ static inline void* AllocateBlock()
 }
 
 // Appends a freshly allocated block at the given index, growing the table first when needed.
-void Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor_4(BlockTable* table, size_t index)
+void Scaleform_ArrayPagedBase_allocatePage_KerningPairType(BlockTable* table, size_t index)
 {
     if (index >= table->capacity) {
         void** grown;
@@ -4531,10 +4631,10 @@ void Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor_4(BlockTable* table
     table->blocks[index] = AllocateBlock();
     ++table->count;
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor_4
+}   // namespace ns_Scaleform_ArrayPagedBase_allocatePage_KerningPairType
 
 // @f4 0x142429670
-namespace ns_Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor_5 {
+namespace ns_Scaleform_ArrayPagedBase_allocatePage_VertexType {
 // Stand-in for the Scaleform global heap and its vtable layout.
 struct ScaleformHeap
 {
@@ -4567,7 +4667,7 @@ struct PageArray
 // Scaleform::ArrayPagedBase<Scaleform::GFx::FontCompactor::VertexType,6,64,
 //     Scaleform::AllocatorPagedGH_POD<Scaleform::GFx::FontCompactor::VertexType,261>>::allocatePage
 // src: PDB 1.10.155
-void Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor_5(PageArray* array, size_t pageIndex)
+void Scaleform_ArrayPagedBase_allocatePage_VertexType(PageArray* array, size_t pageIndex)
 {
     uint32_t category;
     if (pageIndex >= array->maxPages)
@@ -4587,7 +4687,7 @@ void Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor_5(PageArray* array,
     array->pages[pageIndex] = static_cast<void*>(((ScaleformHeap*)Scaleform_Memory_pGlobalHeap)->Alloc(256, &category));
     ++array->numPages;
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor_5
+}   // namespace ns_Scaleform_ArrayPagedBase_allocatePage_VertexType
 
 // @f4 0x142429700
 namespace ns_Scaleform_GFx_FontCompactor_cmpKerningPairs {
@@ -4790,7 +4890,7 @@ struct PagedArray64;
 }  // namespace Scaleform
 
 extern Scaleform::Render::MemoryHeap* Scaleform_Memory_pGlobalHeap;
-extern void Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor_5(Scaleform::Render::PagedArray64<Scaleform::Render::PackedVertex>* arr, size_t pageIdx);
+extern void Scaleform_ArrayPagedBase_allocatePage_VertexType(Scaleform::Render::PagedArray64<Scaleform::Render::PackedVertex>* arr, size_t pageIdx);
 
 namespace Scaleform {
 namespace Render {
@@ -4844,7 +4944,7 @@ struct PagedArray64 {
     void PushBack(const T& val) {
         size_t pageIdx = Size >> 6;
         if (pageIdx >= NumPages) {
-            Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor_5(this, pageIdx);
+            Scaleform_ArrayPagedBase_allocatePage_VertexType(this, pageIdx);
         }
         WriteAtEnd(pageIdx, val);
     }
@@ -4968,7 +5068,7 @@ void ShapePathPacker::CloseLastContour() {  // src: reasoned
 }   // namespace ns_Scaleform_GFx_FontCompactor_normalizeLastContour
 
 // @f4 0x14242a2c0
-namespace ns_Scaleform_HashSetBase_setRawCapacity_GFx_FontCompactor {
+namespace ns_Scaleform_HashSetBase_setRawCapacity_ushort_AllocatorGH {
 struct AllocInfo {
     uint32_t StatId;
 };
@@ -5197,10 +5297,10 @@ void TargetHashSet::setRawCapacity(void* pheapAddr, uint64_t newSize)
     pTable = newHash.pTable;
 }
 }
-}   // namespace ns_Scaleform_HashSetBase_setRawCapacity_GFx_FontCompactor
+}   // namespace ns_Scaleform_HashSetBase_setRawCapacity_ushort_AllocatorGH
 
 // @f4 0x14242a410
-namespace ns_Scaleform_HashSetBase_setRawCapacity_GFx_FontCompactor_2 {
+namespace ns_Scaleform_HashSetBase_setRawCapacity_FontCompactor_ContourKeyType {
 struct AllocInfo {
     uint32_t StatId;
 };
@@ -5440,10 +5540,10 @@ void TargetHashSet::setRawCapacity(void* pheapAddr, uint64_t newSize)
     pTable = newHash.pTable;
 }
 }
-}   // namespace ns_Scaleform_HashSetBase_setRawCapacity_GFx_FontCompactor_2
+}   // namespace ns_Scaleform_HashSetBase_setRawCapacity_FontCompactor_ContourKeyType
 
 // @f4 0x14242a540
-namespace ns_Scaleform_HashSetBase_setRawCapacity_GFx_FontCompactor_3 {
+namespace ns_Scaleform_HashSetBase_setRawCapacity_GlyphKeyType {
 struct AllocInfo
 {
     uint32_t statId;
@@ -5498,21 +5598,21 @@ struct HashSet
         return ((Entry*)(table + 1))[index];
     }
 
-    void Scaleform_HashSetBase_Clear_GFx_FontCompactor_3();
-    void Scaleform_HashSetBase_add_void_Scaleform_GFx_FontCompactor_GlyphKeyType_u_int64(void* heap, const Value& value, uint64_t hash);
-    void Scaleform_HashSetBase_setRawCapacity_GFx_FontCompactor_2(void* heap, uint64_t newSize);
+    void Scaleform_HashSetBase_Clear_GlyphKeyType();
+    void Scaleform_HashSetBase_add_GlyphKeyType(void* heap, const Value& value, uint64_t hash);
+    void Scaleform_HashSetBase_setRawCapacity_GlyphKeyType(void* heap, uint64_t newSize);
     void Add(void* heap, const Value& value)
     {
         uint64_t hash = value.hash;
-        Scaleform_HashSetBase_add_void_Scaleform_GFx_FontCompactor_GlyphKeyType_u_int64(heap, value, hash);
+        Scaleform_HashSetBase_add_GlyphKeyType(heap, value, hash);
     }
 };
 
-void HashSet::Scaleform_HashSetBase_setRawCapacity_GFx_FontCompactor_2(void* heap, uint64_t newSize)
+void HashSet::Scaleform_HashSetBase_setRawCapacity_GlyphKeyType(void* heap, uint64_t newSize)
 {
     if (newSize == 0)
     {
-        Scaleform_HashSetBase_Clear_GFx_FontCompactor_3();
+        Scaleform_HashSetBase_Clear_GlyphKeyType();
         return;
     }
     if (newSize < 8)
@@ -5548,4 +5648,4 @@ void HashSet::Scaleform_HashSetBase_setRawCapacity_GFx_FontCompactor_2(void* hea
     table = newHash.table;
     newHash.table = 0;
 }
-}   // namespace ns_Scaleform_HashSetBase_setRawCapacity_GFx_FontCompactor_3
+}   // namespace ns_Scaleform_HashSetBase_setRawCapacity_GlyphKeyType

@@ -7,7 +7,7 @@
 
 // @f4 0x1425a8070
 namespace ns_bnet_impl_AlgorithmUtil_LowerBound {
-extern "C" void std_Lower_bound(void* self, void* end, void* r8, uint32_t r9d, uint64_t zero);
+extern "C" void std_Lower_bound_StringCountryPair(void* self, void* end, void* r8, uint32_t r9d, uint64_t zero);
 
 extern "C" void bnet_impl_AlgorithmUtil_LowerBound(void* self, void* rdx, uint32_t* r8)
 {
@@ -15,7 +15,7 @@ extern "C" void bnet_impl_AlgorithmUtil_LowerBound(void* self, void* rdx, uint32
     uint32_t value = *r8;
     void* end = reinterpret_cast<uint8_t*>(self) + 8 + (count << 4);
     void* start = reinterpret_cast<uint8_t*>(self) + 8;
-    std_Lower_bound(start, end, rdx, value, 0);
+    std_Lower_bound_StringCountryPair(start, end, rdx, value, 0);
 }
 }   // namespace ns_bnet_impl_AlgorithmUtil_LowerBound
 

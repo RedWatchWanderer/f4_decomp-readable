@@ -52,9 +52,9 @@ struct Object2
     unsigned char m248;
 };
 
-extern char string_3078[];
-extern char string_2927[];
-extern char string_2918[];
+extern char str_Possible_causes_Username_or_e_mail_addre[];
+extern char str_Possible_causes_Invalid_or_missing_X_Cli_3[];
+extern char str_Possible_causes_Empty_or_malformed_JSON[];
 
 const char* bnet_BaseHttpRequest_GetAdditionalInfo(AddFingerprintRequest*, int, void*);
 
@@ -64,16 +64,16 @@ const char* bnet_BeamQuickCreationRequest_GetAdditionalInfo(AddFingerprintReques
     switch (apArg2)
     {
     case 0x190:
-        return string_2918;
+        return str_Possible_causes_Empty_or_malformed_JSON;
     case 0x191:
-        return string_2927;
+        return str_Possible_causes_Invalid_or_missing_X_Cli_3;
     case 0x199:
         is199 = true;
         break;
     }
     if (is199)
     {
-        return string_3078;
+        return str_Possible_causes_Username_or_e_mail_addre;
     }
     if (apArg1->m22648 != 0)
     {

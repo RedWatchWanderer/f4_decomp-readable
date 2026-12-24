@@ -47,9 +47,9 @@ public:
 };
 
 // The location layout omits its lifetime operations. Both local copies need destruction on every exit.
-extern BSPathingLocation *BSPathingLocation_ctor_NiPoint3_BSNavmeshInfo_u_short(BSPathingLocation *, const NiPoint3 &, const BSNavmeshInfo *,
+extern BSPathingLocation *BSPathingLocation_ctor_ushort(BSPathingLocation *, const NiPoint3 &, const BSNavmeshInfo *,
                                         unsigned short);
-extern BSPathingLocation *BSPathingLocation_ctor_BSPathingLocation(BSPathingLocation *, const BSPathingLocation &);
+extern BSPathingLocation *BSPathingLocation_ctor_2(BSPathingLocation *, const BSPathingLocation &);
 extern void BSPathingLocation_dtor(BSPathingLocation *);
 extern const BSTSmartPointer<BSPathingCell> &BSPathingLocation_GetCell(const BSPathingLocation *);
 
@@ -57,9 +57,9 @@ extern const BSTSmartPointer<BSPathingCell> &BSPathingLocation_GetCell(const BSP
 class ScopedPathingLocation : public BSPathingLocation {
 public:
   ScopedPathingLocation(const NiPoint3 &point, const BSNavmeshInfo *mesh, unsigned short triangle) {
-    BSPathingLocation_ctor_NiPoint3_BSNavmeshInfo_u_short(this, point, mesh, triangle);
+    BSPathingLocation_ctor_ushort(this, point, mesh, triangle);
   }
-  ScopedPathingLocation(const BSPathingLocation &location) { BSPathingLocation_ctor_BSPathingLocation(this, location); }
+  ScopedPathingLocation(const BSPathingLocation &location) { BSPathingLocation_ctor_2(this, location); }
   ~ScopedPathingLocation() { BSPathingLocation_dtor(this); }
 };
 
@@ -165,7 +165,7 @@ template <class K, class V> struct BSTScatterTableEntry {
   V Value;
   BSTScatterTableEntry *pNext;
 };
-extern const char BSTScatterTableKernel_deadbeef_392;
+extern const char BSTScatterTableKernel_deadbeef_BSNavmesh;
 
 // The hash map destroys the scatter table through its base.
 template <class K, class V> class BSTScrapScatterTable {
@@ -179,7 +179,7 @@ public:
     uiSize = uiNewSize;
     uiFree = uiNewSize;
     uiLastFree = uiNewSize;
-    pEOL = reinterpret_cast<const entry_type *>(&BSTScatterTableKernel_deadbeef_392);
+    pEOL = reinterpret_cast<const entry_type *>(&BSTScatterTableKernel_deadbeef_BSNavmesh);
     pThreadScrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
     entry_type *pEntries = static_cast<entry_type *>(pThreadScrapHeap->Allocate(sizeof(entry_type) * uiSize, 16));
     pTable = pEntries;
@@ -200,9 +200,9 @@ public:
   ScrapHeap *pThreadScrapHeap;
   entry_type *pTable;
 };
-extern void BSTScatterTableBase_dtor_BSPathBuilder(void *apTable);
+extern void BSTScatterTableBase_dtor_BSNavmesh(void *apTable);
 template <class K, class V> inline BSTScrapScatterTable<K, V>::~BSTScrapScatterTable() {
-  BSTScatterTableBase_dtor_BSPathBuilder(this);
+  BSTScatterTableBase_dtor_BSNavmesh(this);
 }
 
 template <class K, class V> class BSTScrapHashMap {
@@ -352,7 +352,7 @@ bool BSPathBuilder::BuildNavMeshPathForVirtualNodes(unsigned int aiFirstVirtualN
       bIncompletePath = true;
     ScopedPathingLocation endLoc(endEdges[0].Location, endEdges[0].pNavMeshInfo, endEdges[0].usTriangle);
     BSPathingLocation copy;
-    BSTArray_BSPathingNode_BSScrapArrayAllocator_Add_BSPathingLocation(&endNodes, BSPathingLocation_ctor_BSPathingLocation(&copy, endLoc));
+    BSTArray_BSPathingNode_BSScrapArrayAllocator_Add_BSPathingLocation(&endNodes, BSPathingLocation_ctor_2(&copy, endLoc));
   }
   for (unsigned int i = 0; i < startNodes.size - 1; ++i)
     BSTArray_BSPathingNode_BSTArrayHeapAllocator_Add(&spSolution->CurrentPathingNodes, startNodes[i]);

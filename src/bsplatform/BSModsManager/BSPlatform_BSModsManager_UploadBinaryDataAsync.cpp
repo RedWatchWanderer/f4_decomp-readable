@@ -113,16 +113,16 @@ public:
 
 }
 
-class AsyncProxy_bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy
+class AsyncProxy_bnet_AsyncOperationProxy_ctor
     : public bnet::_impl::Observer<bnet::_impl::Observable<bnet::_impl::AsyncOperation, bnet::BNetError> > {
 public:
-  AsyncProxy_bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy(const AsyncProxy_bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy& aOther);
+  AsyncProxy_bnet_AsyncOperationProxy_ctor(const AsyncProxy_bnet_AsyncOperationProxy_ctor& aOther);
 
   char pad00[0x18];
   uint64_t uiId;
 };
 
-AsyncProxy_bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy bnet_Ugc_UploadContentByChunks(void* apAccount, const char* apContentId, const char* apFileName,
+AsyncProxy_bnet_AsyncOperationProxy_ctor bnet_Ugc_UploadContentByChunks(void* apAccount, const char* apContentId, const char* apFileName,
                                        uint64_t auiChunkCount, uint8_t* apBuffer, uint64_t auiChunkSize,
                                        uint64_t auiSize, bnet::BaseCallback& aCallback);
 
@@ -141,7 +141,7 @@ enum BNetResult { BNETRESULT_OK = 0 };
 
 class BSAsyncRequestBase {
 public:
-  BSAsyncRequestBase(const AsyncProxy_bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy& aOperation) : operation(aOperation), iTimeSent(0), uiUnk38(0) {
+  BSAsyncRequestBase(const AsyncProxy_bnet_AsyncOperationProxy_ctor& aOperation) : operation(aOperation), iTimeSent(0), uiUnk38(0) {
     iTimeSent = std::chrono::duration_cast<std::chrono::milliseconds>(
                     std::chrono::system_clock::now().time_since_epoch())
                     .count();
@@ -153,7 +153,7 @@ public:
   }
   static void operator delete(void* apMemory);
 
-  AsyncProxy_bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy operation;  // 0x08
+  AsyncProxy_bnet_AsyncOperationProxy_ctor operation;  // 0x08
   long long iTimeSent;      // 0x28
   BSFixedString strName;    // 0x30
   uint32_t uiUnk38;         // 0x38
@@ -162,7 +162,7 @@ public:
 template <class T>
 class BSAsyncRequest : public BSAsyncRequestBase {
 public:
-  BSAsyncRequest(const AsyncProxy_bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy& aOperation, T&& aCallback)
+  BSAsyncRequest(const AsyncProxy_bnet_AsyncOperationProxy_ctor& aOperation, T&& aCallback)
       : BSAsyncRequestBase(aOperation), callback(std::move(aCallback)) {}
   virtual ~BSAsyncRequest() {}
 
@@ -196,9 +196,9 @@ public:
 
 typedef std::function<void(BNetResult, uint64_t)> UploadCallback;
 
-class BSPlatform_BSUploadRequest_ctor_BSAsyncRequest_ : public BSAsyncRequestBase {
+class BSPlatform_BSUploadRequest_ctor_bnet_ : public BSAsyncRequestBase {
 public:
-  BSPlatform_BSUploadRequest_ctor_BSAsyncRequest_(const AsyncProxy_bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy& aOperation, UploadCallback& aCallback);
+  BSPlatform_BSUploadRequest_ctor_bnet_(const AsyncProxy_bnet_AsyncOperationProxy_ctor& aOperation, UploadCallback& aCallback);
 
   static void* operator new(size_t aSize) { return ::operator new(aSize); }
 
@@ -241,14 +241,14 @@ uint64_t BSModsManager::UploadBinaryDataAsync(const char* apContentId, std::uniq
     std::unique_ptr<uint8_t[]> upBuffer(new uint8_t[uiChunk]);
     aupSource->Read(uiChunk, upBuffer.get());
 
-    AsyncProxy_bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy asyncProxy = bnet_Ugc_UploadContentByChunks(
+    AsyncProxy_bnet_AsyncOperationProxy_ctor asyncProxy = bnet_Ugc_UploadContentByChunks(
         pAccountManager->GetAccount(), apContentId, "Mod.ckm", uiChunkCount, upBuffer.get(), uiChunk, uiSize,
         bnet::CallbackBind<bnet::Callback<ResultPtr, bnet::HttpResponseInfo>, BSModsManager>(
             this, &BSModsManager::OnUploadBinaryData));
     uiRequest = asyncProxy.uiId;
     if (uiRequest != static_cast<uint64_t>(-1)) {
-      std::unique_ptr<BSPlatform_BSUploadRequest_ctor_BSAsyncRequest_> upRequest(
-          new BSPlatform_BSUploadRequest_ctor_BSAsyncRequest_(asyncProxy, aCallback));
+      std::unique_ptr<BSPlatform_BSUploadRequest_ctor_bnet_> upRequest(
+          new BSPlatform_BSUploadRequest_ctor_bnet_(asyncProxy, aCallback));
       upRequest->upSource = std::move(aupSource);
       upRequest->uiSize = uiSize;
       upRequest->upBuffer = std::move(upBuffer);

@@ -6,12 +6,12 @@
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 
-extern __declspec(thread) unsigned etMemContextS_2;   // thread memory context
+extern __declspec(thread) unsigned etMemContextS;   // thread memory context
 
 struct MemoryContextScope {
     unsigned previous;
-    MemoryContextScope(unsigned current) : previous(etMemContextS_2) { etMemContextS_2 = current; }
-    ~MemoryContextScope() { etMemContextS_2 = previous; }
+    MemoryContextScope(unsigned current) : previous(etMemContextS) { etMemContextS = current; }
+    ~MemoryContextScope() { etMemContextS = previous; }
 };
 
 class BSStorage {
@@ -86,10 +86,10 @@ public:
     virtual void GetErrorMsg(BSFixedString &) const;
 };
 }
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned &, unsigned __int64, unsigned);   // BSCRC32::GenerateCRC
+extern void BSCRC32_GenerateCRC_uint64(unsigned &, unsigned __int64, unsigned);   // BSCRC32::GenerateCRC
 // The clear call passes a fixed-string entry callback by address and the kernel after the policy.
-extern void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCustomEventHandler_2(const BSFixedString &, const void *);
-extern void BSTScatterTableBase_KillTable_BGSGameScriptCustomEventHandler_2(void *, void (&)(const BSFixedString &, const void *), bool);
+extern void BSTScatterTableKernel_NoOpFunctor_CustomEventTargets(const BSFixedString &, const void *);
+extern void BSTScatterTableBase_KillTable_CustomEventTargets(void *, void (&)(const BSFixedString &, const void *), bool);
 
 namespace GameScript {
 namespace Internal {
@@ -102,7 +102,7 @@ public:
         const void *sentinel;
         void *allocation;
         void *entries;
-        ~Table() { BSTScatterTableBase_KillTable_BGSGameScriptCustomEventHandler_2(this, BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCustomEventHandler_2, true); }
+        ~Table() { BSTScatterTableBase_KillTable_CustomEventTargets(this, BSTScatterTableKernel_NoOpFunctor_CustomEventTargets, true); }
     };
     struct EventsHashMap {
         void *policy;
@@ -150,9 +150,9 @@ struct RelayTable;
 typedef RelayEntry<BSScript::ObjectPtr, RelayPtr> RelayEntryType;
 struct NoOpPreviousValueFunctor {};
 // The calls share the same kernel. SetAt takes entry storage and addresses of both smart pointers.
-extern void BSTScatterTableBase_ReserveImpl_BGSGameScriptCustomEventHandler(RelayTable *self, unsigned auiSize);   // BSTScatterTableBase::ReserveImpl
-extern void BSTScatterTableBase_Rehash_BGSGameScriptCustomEventHandler(RelayTable *self);                      // BSTScatterTableBase::Rehash
-extern bool BSTScatterTableKernel_SetAt_BGSGameScriptCustomEventHandler(RelayTable *self, RelayEntryType *apTable, unsigned auiHashValue, const BSScript::ObjectPtr &aKey, const RelayPtr &aValue, NoOpPreviousValueFunctor &arPreviousValueHandler);   // BSTScatterTableKernel::SetAt<NoOpPreviousValueFunctor>
+extern void BSTScatterTableBase_ReserveImpl_CustomEventRelay(RelayTable *self, unsigned auiSize);   // BSTScatterTableBase::ReserveImpl
+extern void BSTScatterTableBase_Rehash_CustomEventRelay(RelayTable *self);                      // BSTScatterTableBase::Rehash
+extern bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCustomEventHandler(RelayTable *self, RelayEntryType *apTable, unsigned auiHashValue, const BSScript::ObjectPtr &aKey, const RelayPtr &aValue, NoOpPreviousValueFunctor &arPreviousValueHandler);   // BSTScatterTableKernel::SetAt<NoOpPreviousValueFunctor>
 
 // The scatter table of BSTHashMap<ObjectPtr, RelayPtr>.
 struct RelayTable {
@@ -164,14 +164,14 @@ struct RelayTable {
 
     static unsigned Hash(const BSScript::ObjectPtr &key) {
         unsigned hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, reinterpret_cast<unsigned __int64>(key.pPtr), 0);
+        BSCRC32_GenerateCRC_uint64(hash, reinterpret_cast<unsigned __int64>(key.pPtr), 0);
         return hash;
     }
     __forceinline void set(const BSScript::ObjectPtr &key, const RelayPtr &value) {
         unsigned hash = Hash(key);
         NoOpPreviousValueFunctor previous;
-        while (!BSTScatterTableKernel_SetAt_BGSGameScriptCustomEventHandler(this, entries, hash, key, value, previous))
-            BSTScatterTableBase_Rehash_BGSGameScriptCustomEventHandler(this);
+        while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCustomEventHandler(this, entries, hash, key, value, previous))
+            BSTScatterTableBase_Rehash_CustomEventRelay(this);
     }
 };
 
@@ -194,7 +194,7 @@ bool CustomEventHandler::LoadGame(const BSScript::IVMSaveLoadInterface &aSaveLoa
     BSAutoLock<BSSpinLock> kLock(CustomEventLock);
     unsigned count = 0;
     bool bSuccess = !aStorage.ReadValue(count);
-    BSTScatterTableBase_ReserveImpl_BGSGameScriptCustomEventHandler(&CustomEventRelays.kernel, count);
+    BSTScatterTableBase_ReserveImpl_CustomEventRelay(&CustomEventRelays.kernel, count);
     unsigned long long objectID = 0;
     BSScript::ObjectPtr spobject;
     for (unsigned i = 0; bSuccess && i < count; ++i) {

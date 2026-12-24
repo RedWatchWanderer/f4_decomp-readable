@@ -92,14 +92,14 @@ struct hkTypeInfo
 
 extern hkTypeInfo hkcdStaticAabbTreeTypeInfo;
 
-const void* getVtablehkcdStaticAabbTree_hkcdStaticAabbTreeReflection();
+const void* getVtablehkcdStaticAabbTree();
 void finishLoadedObjecthkcdStaticAabbTree(void* object, int finishing);
 void cleanupLoadedObjecthkcdStaticAabbTree(void* object);
 
 // Dynamic initializer: fills in the type info for hkcdStaticAabbTree.
 void init_hkcdStaticAabbTreeTypeInfo()
 {
-    const void* vtable = getVtablehkcdStaticAabbTree_hkcdStaticAabbTreeReflection();
+    const void* vtable = getVtablehkcdStaticAabbTree();
     hkcdStaticAabbTreeTypeInfo.typeName = "hkcdStaticAabbTree";
     hkcdStaticAabbTreeTypeInfo.scopedName = "!hkcdStaticAabbTree";
     hkcdStaticAabbTreeTypeInfo.finishLoadedObject = finishLoadedObjecthkcdStaticAabbTree;

@@ -87,14 +87,14 @@ void* getVtablehkbPoweredRagdollControlsModifier()
 namespace ns_init_hkbPoweredRagdollControlsModifierClass {
 extern unsigned char hkbPoweredRagdollControlsModifier_Default[];
 extern unsigned char hkbPoweredRagdollControlsModifierClass_Members[];
-extern unsigned char hkbModifierClass_2[];
+extern unsigned char hkbModifierClass[];
 extern unsigned char hkbPoweredRagdollControlsModifierClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, void*, int64_t, int, uint32_t);
 
 void init_hkbPoweredRagdollControlsModifierClass()
 {
-    hkClass_ctor(hkbPoweredRagdollControlsModifierClass, "hkbPoweredRagdollControlsModifier", hkbModifierClass_2, 160, 0, 0, 0, 0, hkbPoweredRagdollControlsModifierClass_Members, 5, hkbPoweredRagdollControlsModifier_Default, 0, 0, 6);
+    hkClass_ctor(hkbPoweredRagdollControlsModifierClass, "hkbPoweredRagdollControlsModifier", hkbModifierClass, 160, 0, 0, 0, 0, hkbPoweredRagdollControlsModifierClass_Members, 5, hkbPoweredRagdollControlsModifier_Default, 0, 0, 6);
 }
 }   // namespace ns_init_hkbPoweredRagdollControlsModifierClass
 
@@ -106,8 +106,8 @@ extern void (*hkbPoweredRagdollControlsModifierTypeInfo_m_finishLoadedObjectFunc
 extern void (*hkbPoweredRagdollControlsModifierTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkbPoweredRagdollControlsModifierTypeInfo_m_vtable;
 extern unsigned __int64 hkbPoweredRagdollControlsModifierTypeInfo_m_size;
-extern char string_1577[];
-extern char string_2048[];
+extern char str_hkbPoweredRagdollControlsModifier[];
+extern char str_hkbPoweredRagdollControlsModifier_2[];
 void* getVtablehkbPoweredRagdollControlsModifier();
 void finishLoadedObjecthkbPoweredRagdollControlsModifier();
 void cleanupLoadedObjecthkbPoweredRagdollControlsModifier();
@@ -115,8 +115,8 @@ void cleanupLoadedObjecthkbPoweredRagdollControlsModifier();
 void init_hkbPoweredRagdollControlsModifierTypeInfo()
 {
 	void* pResult = getVtablehkbPoweredRagdollControlsModifier();
-	hkbPoweredRagdollControlsModifierTypeInfo = string_1577;
-	hkbPoweredRagdollControlsModifierTypeInfo_m_scopedName = string_2048;
+	hkbPoweredRagdollControlsModifierTypeInfo = str_hkbPoweredRagdollControlsModifier;
+	hkbPoweredRagdollControlsModifierTypeInfo_m_scopedName = str_hkbPoweredRagdollControlsModifier_2;
 	hkbPoweredRagdollControlsModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbPoweredRagdollControlsModifier;
 	hkbPoweredRagdollControlsModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbPoweredRagdollControlsModifier;
 	hkbPoweredRagdollControlsModifierTypeInfo_m_vtable = pResult;

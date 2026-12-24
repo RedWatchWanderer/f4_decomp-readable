@@ -52,14 +52,14 @@ public:
                 if (auiCount > (size_t)-1 / sizeof(T)) {
                     std::_Xlength_error("vector<T> too long");
                 }
-                std_vector_Reallocate_27(auiCount);
+                std_vector_Reallocate_UgcNotification(auiCount);
             }
         }
     }
 
     __forceinline void HeapPushBack(T& arValue)
     {
-        std_vector_push_back_bnet_UgcNotification(arValue);
+        std_vector_push_back_UgcNotification(arValue);
         m_uiSize = m_pLast - m_pFirst;
     }
 
@@ -80,11 +80,11 @@ public:
     }
 
     // The heap vector's reallocation (vector::_Reallocate).
-    void std_vector_Reallocate_27(size_t auiCount);
+    void std_vector_Reallocate_UgcNotification(size_t auiCount);
     // Moves the inline elements into the heap vector, reserving the count.
     void CopyStaticToDynamic(size_t auiCount);
     // The heap vector's push_back.
-    void std_vector_push_back_bnet_UgcNotification(T& arValue);
+    void std_vector_push_back_UgcNotification(T& arValue);
     // The last element.
     T* back();
 
@@ -212,13 +212,13 @@ template <size_t Capacity>
 class TextBuffer {
 public:
     // Appends text (FixedString::Append).
-    void bnet_impl_detail_FixedString_Append_14(const char* apText, size_t auiLength);
+    void bnet_impl_detail_FixedString_Append_char_512_0_uint64(const char* apText, size_t auiLength);
 
     TextBuffer& operator=(const char* apText)
     {
         m_uiSize = 0;
         m_acBuffer[0] = 0;
-        bnet_impl_detail_FixedString_Append_14(apText, bnet_impl_StringUtil_CodePointLength_char(apText));
+        bnet_impl_detail_FixedString_Append_char_512_0_uint64(apText, bnet_impl_StringUtil_CodePointLength_char(apText));
         return *this;
     }
 
@@ -289,7 +289,7 @@ void bnet_UgcConverter_ConvertNotification(const bnet::ElementNode* apNode, bnet
     bnet::_impl::TextBuffer<0x200>& arErrorText);
 
 // "missing notification array" message.
-extern const char string_3059[];
+extern const char str_Content_notification_array_converter_not[];
 
 // Parses the "notification" array of a reply into notifications; stops at the first element that fails.
 // src: reasoned from the code (bnet SDK UGC notification reply parser)
@@ -299,7 +299,7 @@ void bnet_UgcConverter_ConvertNotificationArray(const bnet::ElementNode& arRoot,
     arError = 0x0002000000000005ull;
     ElementNodeArray kNodes;
     if (arRoot.GetElementNodeArray("notification", kNodes) != bnet::ElementNode::kOK) {
-        arErrorText = string_3059;
+        arErrorText = str_Content_notification_array_converter_not;
         return;
     }
     arError = 0;

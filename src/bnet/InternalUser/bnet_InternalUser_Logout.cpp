@@ -57,11 +57,11 @@ public:
 
 namespace bnet {
 class AsyncOperationProxy;
-extern "C" void bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy(AsyncOperationProxy*, const Handle*);
+extern "C" void bnet_AsyncOperationProxy_ctor(AsyncOperationProxy*, const Handle*);
 
 class AsyncOperationProxy {
 public:
-    explicit AsyncOperationProxy(const Handle& handle) { bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy(this, &handle); }
+    explicit AsyncOperationProxy(const Handle& handle) { bnet_AsyncOperationProxy_ctor(this, &handle); }
     ~AsyncOperationProxy();
 
 private:

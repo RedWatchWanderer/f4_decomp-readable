@@ -8,7 +8,7 @@
 #include "NiRefObject.h"
 
 // @f4 0x14104da10
-namespace ns_CombatInventoryItem_ctor_BGSObjectInstance_float {
+namespace ns_CombatInventoryItem_ctor_BGSObjectInstance {
 // src: PC_PDB_2019 0x14104da10 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
@@ -64,10 +64,10 @@ CombatInventoryItem::CombatInventoryItem(BGSObjectInstance const& arItem, float 
     : Item(arItem), fScore(afScore), Flags(), Slot()
 {
 }
-}   // namespace ns_CombatInventoryItem_ctor_BGSObjectInstance_float
+}   // namespace ns_CombatInventoryItem_ctor_BGSObjectInstance
 
 // @f4 0x14104e660
-namespace ns_CombatInventoryItemRanged_ctor_BGSObjectInstance_TESForm_float_CombatRange {
+namespace ns_CombatInventoryItemRanged_ctor_BGSObjectInstance {
 extern float fCombatInventoryOptimalWeaponRangeDamagePercent_uValue_str;
 extern float fCombatInventoryOptimalWeaponRangeMax_uValue_str;
 extern float fCombatInventoryOptimalWeaponRangeScopeMax_uValue_str;
@@ -211,10 +211,10 @@ CombatInventoryItemRanged::CombatInventoryItemRanged(const BGSObjectInstance& ar
     }
     fOptimalRange = fOptimal;
 }
-}   // namespace ns_CombatInventoryItemRanged_ctor_BGSObjectInstance_TESForm_float_CombatRange
+}   // namespace ns_CombatInventoryItemRanged_ctor_BGSObjectInstance
 
 // @f4 0x14104e890
-namespace ns_CombatInventoryItemRanged_CalculateScore_CombatController_BGSObjectInstanceT_TESObjectWEAP_TESAmmo {
+namespace ns_CombatInventoryItemRanged_CalculateScore_BGSObjectInstanceT_TESObjectWEAP {
 class HandleManager;
 
 template <int IndexBits, int AgeBits>
@@ -457,10 +457,10 @@ float CombatInventoryItemRanged::CalculateScore(CombatController* apCombatContro
     return CalculateScore(apCombatController, arWeapon, apAmmo,
         CombatUtilities::CalculateItemMaxRange(spattacker.GetPointer(), arWeapon, apAmmo));
 }
-}   // namespace ns_CombatInventoryItemRanged_CalculateScore_CombatController_BGSObjectInstanceT_TESObjectWEAP_TESAmmo
+}   // namespace ns_CombatInventoryItemRanged_CalculateScore_BGSObjectInstanceT_TESObjectWEAP
 
 // @f4 0x14104e970
-namespace ns_CombatInventoryItemRanged_CalculateScore_CombatInventoryItem {
+namespace ns_CombatInventoryItemRanged_CalculateScore_float {
 class HandleManager;
 
 class NiRefObject
@@ -787,7 +787,7 @@ float CombatInventoryItemRanged::CalculateScore(CombatController* apCombatContro
         fScore *= fCombatInventoryRangedScoreMult.uValue.f;
     return fScore;
 }
-}   // namespace ns_CombatInventoryItemRanged_CalculateScore_CombatInventoryItem
+}   // namespace ns_CombatInventoryItemRanged_CalculateScore_float
 
 // @f4 0x14104ef00
 namespace ns_CombatInventoryItemThrown_CheckBusy {
@@ -1100,7 +1100,7 @@ bool CombatInventoryItemThrown::CheckBusy(CombatController* apCombatController) 
 }   // namespace ns_CombatInventoryItemThrown_CheckBusy
 
 // @f4 0x14104f360
-namespace ns_CombatInventoryItemShield_CalculateScore_CombatController_BGSObjectInstanceT_TESObjectARMO {
+namespace ns_CombatInventoryItemShield_CalculateScore_BGSObjectInstanceT {
 // The base of every form.  src: RTTI (TESForm), PC_PDB_2019 (layout)
 class TESForm {
 public:
@@ -1497,7 +1497,7 @@ float CombatInventoryItemShield::CalculateScore(CombatController* apCombatContro
         ? static_cast<const TESObjectARMO::InstanceData*>(arShield.spInstanceData.pObj)->usRating
         : static_cast<const TESObjectARMO*>(arShield.pObject)->data.usRating);
 }
-}   // namespace ns_CombatInventoryItemShield_CalculateScore_CombatController_BGSObjectInstanceT_TESObjectARMO
+}   // namespace ns_CombatInventoryItemShield_CalculateScore_BGSObjectInstanceT
 
 // @f4 0x14104f800
 namespace ns_CombatInventoryItemOneHandedBlock_CheckShouldEquip {
@@ -1989,7 +1989,7 @@ bool CombatInventoryItemOneHandedBlock::CheckShouldEquip(CombatController* apCom
 }   // namespace ns_CombatInventoryItemOneHandedBlock_CheckShouldEquip
 
 // @f4 0x14104fb20
-namespace ns_CombatInventoryItemTorch_CalculateScore_CombatController_TESObjectLIGH {
+namespace ns_CombatInventoryItemTorch_CalculateScore_TESObjectLIGH {
 class HandleManager;
 
 class BSHandleRefObject : public NiRefObject
@@ -2296,7 +2296,7 @@ float CombatInventoryItemTorch::CalculateScore(CombatController* apCombatControl
     ActorValue& rActorValues = ActorValue::QInstance();
     return spattacker.pPointer->GetActorValue(*rActorValues.pBLOCK) * real_3c23d70a;
 }
-}   // namespace ns_CombatInventoryItemTorch_CalculateScore_CombatController_TESObjectLIGH
+}   // namespace ns_CombatInventoryItemTorch_CalculateScore_TESObjectLIGH
 
 // @f4 0x14104fd20
 namespace ns_CombatInventoryItemTorch_CheckShouldEquip {
@@ -2682,108 +2682,108 @@ bool CombatInventoryItemTorch::CheckShouldEquip(CombatController* apCombatContro
 }   // namespace ns_CombatInventoryItemTorch_CheckShouldEquip
 
 // @f4 0x14104ffe0
-#pragma push_macro("BGSObjectInstance_14104ffe0")
-#pragma push_macro("CombatInventoryItemMagic_14104ffe0")
-#pragma push_macro("CombatInventoryItem_14104ffe0")
-#pragma push_macro("CombatRange_14104ffe0")
-#pragma push_macro("NiRefObject_14104ffe0")
-#pragma push_macro("TBO_InstanceData_14104ffe0")
-namespace ns_CombatInventoryItemMagic_ctor_TESForm_float {
-#define NiRefObject_14104ffe0 NiRefObject
-#define TBO_InstanceData_14104ffe0 TBO_InstanceData
-#define BGSObjectInstance_14104ffe0 BGSObjectInstance
-#define CombatInventoryItem_14104ffe0 CombatInventoryItem
-#define CombatInventoryItemMagic_14104ffe0 CombatInventoryItemMagic
-#define CombatRange_14104ffe0 CombatRange
+#pragma push_macro("LocalBGSObjectInstance")
+#pragma push_macro("LocalCombatInventoryItemMagic")
+#pragma push_macro("LocalCombatInventoryItem")
+#pragma push_macro("LocalCombatRange")
+#pragma push_macro("LocalNiRefObject")
+#pragma push_macro("LocalTBO_InstanceData")
+namespace ns_CombatInventoryItemMagic_ctor_TESForm {
+#define LocalNiRefObject NiRefObject
+#define LocalTBO_InstanceData TBO_InstanceData
+#define LocalBGSObjectInstance BGSObjectInstance
+#define LocalCombatInventoryItem CombatInventoryItem
+#define LocalCombatInventoryItemMagic CombatInventoryItemMagic
+#define LocalCombatRange CombatRange
 
-extern volatile long NiRefObject_ms_uiObjects;   // live NiRefObject_14104ffe0 count
+extern volatile long NiRefObject_ms_uiObjects;   // live LocalNiRefObject count
 
 class TESForm;
 
 // src: RTTI (vtable ??_7NiRefObject@@6B@)
-class NiRefObject_14104ffe0
+class LocalNiRefObject
 {
 public:
-    NiRefObject_14104ffe0() : refCount(0) { _InterlockedIncrement(&NiRefObject_ms_uiObjects); }
-    virtual ~NiRefObject_14104ffe0() throw();
+    LocalNiRefObject() : refCount(0) { _InterlockedIncrement(&NiRefObject_ms_uiObjects); }
+    virtual ~LocalNiRefObject() throw();
 
     volatile long refCount;   // 0x08
 };
 
-class TBO_InstanceData_14104ffe0 : public NiRefObject_14104ffe0
+class LocalTBO_InstanceData : public LocalNiRefObject
 {
 };
 
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
-class BGSObjectInstance_14104ffe0
+class LocalBGSObjectInstance
 {
 public:
-    BGSObjectInstance_14104ffe0(TESForm* apObject, TBO_InstanceData_14104ffe0* apInstanceData) throw();
-    BGSObjectInstance_14104ffe0(const BGSObjectInstance_14104ffe0& arOther) throw();
-    ~BGSObjectInstance_14104ffe0() throw()
+    LocalBGSObjectInstance(TESForm* apObject, LocalTBO_InstanceData* apInstanceData) throw();
+    LocalBGSObjectInstance(const LocalBGSObjectInstance& arOther) throw();
+    ~LocalBGSObjectInstance() throw()
     {
-        TBO_InstanceData_14104ffe0* p = pInstanceData;
+        LocalTBO_InstanceData* p = pInstanceData;
         if (p && AtomicDecrement(&p->refCount) == 0)
             delete p;
     }
 
     TESForm* pObject;
-    TBO_InstanceData_14104ffe0* pInstanceData;
+    LocalTBO_InstanceData* pInstanceData;
 };
 
 // src: RTTI (vtable ??_7CombatInventoryItem@@6B@)
-class CombatInventoryItem_14104ffe0 : public NiRefObject_14104ffe0
+class LocalCombatInventoryItem : public LocalNiRefObject
 {
 public:
-    CombatInventoryItem_14104ffe0(const BGSObjectInstance_14104ffe0& aItem, float afScore) throw()
+    LocalCombatInventoryItem(const LocalBGSObjectInstance& aItem, float afScore) throw()
         : item(aItem), fScore(afScore), v24(0), v28(0), v30(0) {}
-    virtual ~CombatInventoryItem_14104ffe0() throw();
+    virtual ~LocalCombatInventoryItem() throw();
 
-    BGSObjectInstance_14104ffe0 item;    // 0x10
+    LocalBGSObjectInstance item;    // 0x10
     float fScore;              // 0x20
     uint32_t v24;
     void* v28;
     uint32_t v30;
 };
 
-struct CombatRange_14104ffe0
+struct LocalCombatRange
 {
-    CombatRange_14104ffe0() throw() : a(0), b(0) {}
+    LocalCombatRange() throw() : a(0), b(0) {}
     float a;
     float b;
     float c;
 };
 
 // src: RTTI (vtable ??_7CombatInventoryItemMagic@@6B@)
-class CombatInventoryItemMagic_14104ffe0 : public CombatInventoryItem_14104ffe0
+class LocalCombatInventoryItemMagic : public LocalCombatInventoryItem
 {
 public:
-    CombatInventoryItemMagic_14104ffe0(TESForm* apItem, float afScore) throw();
-    virtual ~CombatInventoryItemMagic_14104ffe0() throw();
-    static BGSObjectInstance_14104ffe0 MakeInst(TESForm* p) { BGSObjectInstance_14104ffe0 r(p, 0); return r; }
+    LocalCombatInventoryItemMagic(TESForm* apItem, float afScore) throw();
+    virtual ~LocalCombatInventoryItemMagic() throw();
+    static LocalBGSObjectInstance MakeInst(TESForm* p) { LocalBGSObjectInstance r(p, 0); return r; }
 
     void* pEffect;
     float fDuration;
     float fMagnitude;
     float fCost;
-    CombatRange_14104ffe0 Range;
+    LocalCombatRange Range;
 };
 
 // addr: 0x14104ffe0
 // src: PC_PDB_2019 0x14104ffe0
 
-CombatInventoryItemMagic_14104ffe0::CombatInventoryItemMagic_14104ffe0(TESForm* apItem, float afScore) throw()
-    : CombatInventoryItem_14104ffe0(MakeInst(apItem), afScore), pEffect(0), fDuration(0), fMagnitude(0), fCost(0)
+LocalCombatInventoryItemMagic::LocalCombatInventoryItemMagic(TESForm* apItem, float afScore) throw()
+    : LocalCombatInventoryItem(MakeInst(apItem), afScore), pEffect(0), fDuration(0), fMagnitude(0), fCost(0)
 {
 }
-}   // namespace ns_CombatInventoryItemMagic_ctor_TESForm_float
-#pragma pop_macro("BGSObjectInstance_14104ffe0")
-#pragma pop_macro("CombatInventoryItemMagic_14104ffe0")
-#pragma pop_macro("CombatInventoryItem_14104ffe0")
-#pragma pop_macro("CombatRange_14104ffe0")
-#pragma pop_macro("NiRefObject_14104ffe0")
-#pragma pop_macro("TBO_InstanceData_14104ffe0")
+}   // namespace ns_CombatInventoryItemMagic_ctor_TESForm
+#pragma pop_macro("LocalBGSObjectInstance")
+#pragma pop_macro("LocalCombatInventoryItemMagic")
+#pragma pop_macro("LocalCombatInventoryItem")
+#pragma pop_macro("LocalCombatRange")
+#pragma pop_macro("LocalNiRefObject")
+#pragma pop_macro("LocalTBO_InstanceData")
 
 // @f4 0x1410500a0
 namespace ns_CombatInventoryItemMagic_GetResource {

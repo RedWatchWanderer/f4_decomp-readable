@@ -16,39 +16,39 @@ namespace ns_bnet_ExternalIdAccountInfo_ctor {
 // heap overflow vector, length, local buffer). Each string starts empty and appends the other's text.
 // The record type is unknown.
 
-// src: reasoned (bnet fixed string whose Append is bnet_impl_detail_FixedString_Append_3)
-class DynFixedString_1425ab850
+// src: reasoned (bnet fixed string whose Append is bnet_impl_detail_FixedString_Append_40_uint64)
+class DynFixedString
 {
 public:
-    DynFixedString_1425ab850(const DynFixedString_1425ab850& arOther) : m_uiLength(0)
+    DynFixedString(const DynFixedString& arOther) : m_uiLength(0)
     {
         m_acBuffer[0] = 0;
         m_kHeap.clear();
-        bnet_impl_detail_FixedString_Append_3(arOther.c_str(), arOther.m_uiLength);
+        bnet_impl_detail_FixedString_Append_40_uint64(arOther.c_str(), arOther.m_uiLength);
     }
-    ~DynFixedString_1425ab850();
+    ~DynFixedString();
 
     const char* c_str() const { return m_kHeap.capacity() != 0 ? &m_kHeap[0] : m_acBuffer; }
 
-    void bnet_impl_detail_FixedString_Append_3(const char* apText, size_t auiLength);   // Append
+    void bnet_impl_detail_FixedString_Append_40_uint64(const char* apText, size_t auiLength);   // Append
 
     std::vector<char> m_kHeap;      // 00
     uint64_t m_uiLength;            // 18
     char m_acBuffer[0x28];          // 20
 };
 
-// src: reasoned (bnet fixed string whose Append is bnet_impl_detail_FixedString_Append_67)
-class DynFixedString_142665bb0
+// src: reasoned (bnet fixed string whose Append is bnet_impl_detail_FixedString_Append_300_uint64)
+class LocalDynFixedString
 {
 public:
-    DynFixedString_142665bb0(const DynFixedString_142665bb0& arOther) : m_uiLength(0)
+    LocalDynFixedString(const LocalDynFixedString& arOther) : m_uiLength(0)
     {
         m_acBuffer[0] = 0;
         m_kHeap.clear();
         size_t uiLength = arOther.m_uiLength;
         Append(arOther.c_str(), uiLength);
     }
-    ~DynFixedString_142665bb0();
+    ~LocalDynFixedString();
 
     const char* c_str() const { return m_kHeap.capacity() != 0 ? &m_kHeap[0] : m_acBuffer; }
 
@@ -64,8 +64,8 @@ struct StringPair
 {
     StringPair(const StringPair& arOther);
 
-    DynFixedString_1425ab850 kFirst;     // 00
-    DynFixedString_142665bb0 kSecond;    // 48
+    DynFixedString kFirst;     // 00
+    LocalDynFixedString kSecond;    // 48
 };
 
 StringPair::StringPair(const StringPair& arOther) :
@@ -122,9 +122,9 @@ struct InlineString {
     char acBuffer[0x28];
 };
 
-void bnet_impl_detail_FixedString_Append_3(InlineString*, const char*, size_t);
+void bnet_impl_detail_FixedString_Append_40_uint64(InlineString*, const char*, size_t);
 
-struct DynFixedString_142665bb0 {
+struct LocalDynFixedString {
     char* pBegin;
     char* pEnd;
     char* pInline;
@@ -133,7 +133,7 @@ struct DynFixedString_142665bb0 {
 
     void Append(const char* apText, size_t auLength);
 
-    void Assign(const DynFixedString_142665bb0& arOther)
+    void Assign(const LocalDynFixedString& arOther)
     {
         pEnd = pBegin;
         // Two calls, one per buffer: this keeps the length load ahead of the inline-buffer test.
@@ -147,7 +147,7 @@ struct DynFixedString_142665bb0 {
 // Pair of strings copied together.
 struct StringPair {
     InlineString First;
-    DynFixedString_142665bb0 Second;
+    LocalDynFixedString Second;
 };
 
 StringPair* bnet_ExternalIdAccountInfo_operator_assign(StringPair* apThis, const StringPair* apOther)
@@ -155,7 +155,7 @@ StringPair* bnet_ExternalIdAccountInfo_operator_assign(StringPair* apThis, const
     apThis->First.uLength = 0;
     apThis->First.acBuffer[0] = 0;
     apThis->First.pEnd = apThis->First.pBegin;
-    bnet_impl_detail_FixedString_Append_3(&apThis->First,
+    bnet_impl_detail_FixedString_Append_40_uint64(&apThis->First,
                   apOther->First.pInline == apOther->First.pBegin ? apOther->First.acBuffer : apOther->First.pBegin,
                   apOther->First.uLength);
     apThis->Second.uLength = 0;

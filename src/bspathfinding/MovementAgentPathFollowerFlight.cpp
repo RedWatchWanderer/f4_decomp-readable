@@ -47,14 +47,14 @@ extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char IMovementQueryState_vftable[];
 extern unsigned char IMovementSetState_vftable[];
 extern unsigned char IMovementQueryFlight_vftable[];
-extern unsigned char MovementAgentPathFollowerFlight_vftable[];
-extern unsigned char MovementAgentPathFollowerFlight_vftable_2[];
-extern unsigned char MovementAgentPathFollowerFlight_vftable_3[];
-extern unsigned char MovementAgentPathFollowerFlight_vftable_4[];
-extern unsigned char MovementAgentPathFollowerFlight_vftable_5[];
-extern unsigned char MovementAgentPathFollowerFlight_vftable_6[];
-extern unsigned char MovementAgentPathFollowerFlight_vftable_7[];
-extern unsigned char MovementAgentPathFollowerFlight_vftable_8[];
+extern unsigned char MovementAgentPathFollowerFlight_vftable_MovementAgent[];
+extern unsigned char MovementAgentPathFollowerFlight_vftable_IMovementSetState[];
+extern unsigned char MovementAgentPathFollowerFlight_vftable_IMovementQueryState[];
+extern unsigned char MovementAgentPathFollowerFlight_vftable_IMovementPlannerAgent[];
+extern unsigned char MovementAgentPathFollowerFlight_vftable_IMovementPathManagerAgent[];
+extern unsigned char MovementAgentPathFollowerFlight_vftable_IMovementHandlerAgent[];
+extern unsigned char MovementAgentPathFollowerFlight_vftable_IMovementQueryPathFollowing[];
+extern unsigned char MovementAgentPathFollowerFlight_vftable_IMovementQueryFlight[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* BSBezierCurve_dtor(void*);
 void* MemoryManager_Deallocate(void*, void*, int);
@@ -69,14 +69,14 @@ void* MovementAgentPathFollowerFlight_UnregisterWithController(void*);
 // src: PC_PDB_2019 0x14253fca0
 MovementAgentPathFollowerFlight::~MovementAgentPathFollowerFlight()
 {
-    this->m0 = MovementAgentPathFollowerFlight_vftable;
-    this->m18 = MovementAgentPathFollowerFlight_vftable_2;
-    this->m20 = MovementAgentPathFollowerFlight_vftable_3;
-    this->m28 = MovementAgentPathFollowerFlight_vftable_4;
-    this->m30 = MovementAgentPathFollowerFlight_vftable_5;
-    this->m38 = MovementAgentPathFollowerFlight_vftable_6;
-    this->m48 = MovementAgentPathFollowerFlight_vftable_8;
-    this->m40 = MovementAgentPathFollowerFlight_vftable_7;
+    this->m0 = MovementAgentPathFollowerFlight_vftable_MovementAgent;
+    this->m18 = MovementAgentPathFollowerFlight_vftable_IMovementSetState;
+    this->m20 = MovementAgentPathFollowerFlight_vftable_IMovementQueryState;
+    this->m28 = MovementAgentPathFollowerFlight_vftable_IMovementPlannerAgent;
+    this->m30 = MovementAgentPathFollowerFlight_vftable_IMovementPathManagerAgent;
+    this->m38 = MovementAgentPathFollowerFlight_vftable_IMovementHandlerAgent;
+    this->m48 = MovementAgentPathFollowerFlight_vftable_IMovementQueryFlight;
+    this->m40 = MovementAgentPathFollowerFlight_vftable_IMovementQueryPathFollowing;
     MovementAgentPathFollowerFlight_UnregisterWithController(this);
     BSBezierCurve_dtor(&this->m78);
     void* value7 = this->m60;
@@ -336,7 +336,7 @@ void MovementAgentPathFollowerFlight_GetPathManagerAgentType_Inner::MovementAgen
 }   // namespace ns_MovementAgentPathFollowerFlight_GetPathManagerAgentType
 
 // @f4 0x1425400b0
-namespace ns_MovementAgentPathFollowerFlight_SetFaceTarget_BSPathingFaceTarget {
+namespace ns_MovementAgentPathFollowerFlight_SetFaceTarget {
 extern const float real_3f800000;  // a float constant passed twice
 
 struct Self {
@@ -346,14 +346,14 @@ struct Self {
 
 // src: RTTI (slot 2 of MovementAgentPathFollowerFlight's vtable); the function's name is not known. Calls the object's
 // second virtual function with the context it is given and the constant real_3f800000 for both float arguments.
-void MovementAgentPathFollowerFlight_SetFaceTarget_BSPathingFaceTarget(Self* object, void* context)
+void MovementAgentPathFollowerFlight_SetFaceTarget(Self* object, void* context)
 {
     object->Update(context, real_3f800000, real_3f800000);
 }
-}   // namespace ns_MovementAgentPathFollowerFlight_SetFaceTarget_BSPathingFaceTarget
+}   // namespace ns_MovementAgentPathFollowerFlight_SetFaceTarget
 
 // @f4 0x1425400d0
-namespace ns_MovementAgentPathFollowerFlight_SetFaceTarget_BSPathingFaceTarget_float_float {
+namespace ns_MovementAgentPathFollowerFlight_SetFaceTarget_float {
 void BSReadWriteLock_LockForWrite(void* object);
 void BSReadWriteLock_UnlockWrite(void* object);
 
@@ -397,7 +397,7 @@ struct Owner
     uint32_t unkC0;
 };
 
-void MovementAgentPathFollowerFlight_SetFaceTarget_BSPathingFaceTarget_float_float(Owner* self, const Source* source)
+void MovementAgentPathFollowerFlight_SetFaceTarget_float(Owner* self, const Source* source)
 {
     ScopedLock lock((void*)&self->unkA0);
 
@@ -409,7 +409,7 @@ void MovementAgentPathFollowerFlight_SetFaceTarget_BSPathingFaceTarget_float_flo
     self->unkBC = source->unk14;
     self->unkC0 = source->unk18;
 }
-}   // namespace ns_MovementAgentPathFollowerFlight_SetFaceTarget_BSPathingFaceTarget_float_float
+}   // namespace ns_MovementAgentPathFollowerFlight_SetFaceTarget_float
 
 // @f4 0x142540160
 namespace ns_MovementAgentPathFollowerFlight_QFaceTarget {
@@ -460,7 +460,7 @@ bool MovementAgentPathFollowerFlight_CanIgnoreFaceTarget(const MovementAgentPath
 }   // namespace ns_MovementAgentPathFollowerFlight_CanIgnoreFaceTarget
 
 // @f4 0x1425401c0
-namespace ns_MovementAgentPathFollowerFlight_UpdateSmallDelta_MovementAgentPathFollowerFlight {
+namespace ns_MovementAgentPathFollowerFlight_UpdateSmallDelta_MovementPlannerUpdateDataSmallDelta {
 class BSReadWriteLock
 {
 public:
@@ -500,7 +500,7 @@ void Handler::MovementAgentPathFollowerFlight_UpdateSmallDelta(void* a, void* b)
     BSAutoWriteLock guard(&lock);
     MovementAgentPathFollowerFlight_ProcessUpdate((Flight*)((char*)this - 0x28), a, b);
 }
-}   // namespace ns_MovementAgentPathFollowerFlight_UpdateSmallDelta_MovementAgentPathFollowerFlight
+}   // namespace ns_MovementAgentPathFollowerFlight_UpdateSmallDelta_MovementPlannerUpdateDataSmallDelta
 
 // @f4 0x142540230
 namespace ns_MovementAgentPathFollowerFlight_UpdateLargeDelta_MovementPlannerUpdateDataLargeDelta {
@@ -772,7 +772,7 @@ struct PathPointer
 {
     void* object;
 
-    PathPointer& BSTSmartPointer_operator_assign_BGSDeferredPathHelper_2(const PathPointer& other);
+    PathPointer& BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(const PathPointer& other);
 };
 
 class MovementAgentPathFollowerFlight
@@ -795,7 +795,7 @@ bool MovementAgentPathFollowerFlight::GetCurrentPath(PathPointer& out)
 {
     ReadLockScope scope = { &pathLock };
     scope.lock->BSReadWriteLock_LockForRead();
-    out.BSTSmartPointer_operator_assign_BGSDeferredPathHelper_2(path);
+    out.BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(path);
     bool result = path.object != 0;
     if (scope.lock)
         scope.lock->BSReadWriteLock_UnlockRead();
@@ -868,7 +868,7 @@ struct MovementAgentPathFollowerFlightSaveView {
     uint8_t unkC0[8];       // C0
 };
 
-void WriteBezierCurve_BSPathingStreamWrite_BSBezierCurve(FlightSaveStream* stream, void* value);   // saves the member at +0x78
+void WriteBezierCurve(FlightSaveStream* stream, void* value);   // saves the member at +0x78
 void BSPathingFaceTarget_Write(void* value, FlightSaveStream* stream);   // saves the member at +0xC0
 
 // src: RTTI (slot 11 of MovementAgentPathFollowerFlight's vtable); the function's name is not known. Saves the
@@ -883,7 +883,7 @@ void MovementAgentPathFollowerFlight_SaveGame(MovementAgentPathFollowerFlightSav
     stream->WriteFloat(agent->unk54);
     stream->WriteUInt32(agent->unk70);
     stream->WriteUInt32(agent->unk74);
-    WriteBezierCurve_BSPathingStreamWrite_BSBezierCurve(stream, agent->unk78);
+    WriteBezierCurve(stream, agent->unk78);
     BSPathingFaceTarget_Write(agent->unkC0, stream);
 }
 }   // namespace ns_MovementAgentPathFollowerFlight_SaveGame
@@ -971,7 +971,7 @@ struct BSBezierCurve {
 };
 
 // `anonymous namespace'::WriteBezierCurve  // src: PC_PDB_2019 0x142541f40
-void WriteBezierCurve_BSPathingStreamWrite_BSBezierCurve(BSPathingStreamWrite& arStream, const BSBezierCurve& arCurve)
+void WriteBezierCurve(BSPathingStreamWrite& arStream, const BSBezierCurve& arCurve)
 {
     uint32_t iSize = arCurve.PointsA.size;
     arStream.DoWrite_5(iSize);
@@ -993,7 +993,7 @@ void WriteBezierCurve_BSPathingStreamWrite_BSBezierCurve(BSPathingStreamWrite& a
 }   // namespace ns_WriteBezierCurve
 
 // @f4 0x142542140
-namespace ns_BSPathingStreamRead_ReadEnum_MovementAgentPathFollowerFlight_PATH_FOLLOWER_STATE {
+namespace ns_BSPathingStreamRead_ReadEnum_MovementAgentPathFollowerFlight {
 // An object; slot 4 writes a 32-bit value and returns a status.
 struct Source {
     virtual void Slot0();
@@ -1004,14 +1004,14 @@ struct Source {
 };
 
 // Read the source's value into `*value` (through a local) and pass its status back.
-void* BSPathingStreamRead_ReadEnum_MovementAgentPathFollowerFlight_PATH_FOLLOWER_STATE(Source* source, uint32_t* value)
+void* BSPathingStreamRead_ReadEnum_MovementAgentPathFollowerFlight(Source* source, uint32_t* value)
 {
     uint32_t result;
     void* status = source->GetValue(&result);
     *value = result;
     return status;
 }
-}   // namespace ns_BSPathingStreamRead_ReadEnum_MovementAgentPathFollowerFlight_PATH_FOLLOWER_STATE
+}   // namespace ns_BSPathingStreamRead_ReadEnum_MovementAgentPathFollowerFlight
 
 // @f4 0x142542170
 namespace ns_AutoRegisterCreator_ctor_MovementAgentPathFollowerFlight {
@@ -1038,7 +1038,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(BSFixedString& key, IBSTCreator<MovementAgent>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_MovementAgent(BSFixedString& key, IBSTCreator<MovementAgent>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -1048,7 +1048,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven();
+FactoryManager* BSTSingletonImplicit_QInstance_MovementAgent();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -1063,7 +1063,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<MovementAgent>* creator = this;
-        BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven()->creators.BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(key, creator);
+        BSTSingletonImplicit_QInstance_MovementAgent()->creators.BSTScatterTableBase_SetAtImpl_MovementAgent(key, creator);
     }
 };
 
@@ -1109,7 +1109,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(BSFixedString& key, IBSTCreator<MovementAgent>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_MovementAgent(BSFixedString& key, IBSTCreator<MovementAgent>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -1119,7 +1119,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven();
+FactoryManager* BSTSingletonImplicit_QInstance_MovementAgent();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -1133,14 +1133,14 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<MovementAgentPathFollowerFlight, MovementAgent >, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<MovementAgent>* creator = this;
-    BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven()->creators.BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(key, creator);
+    BSTSingletonImplicit_QInstance_MovementAgent()->creators.BSTScatterTableBase_SetAtImpl_MovementAgent(key, creator);
 }
 }   // namespace ns_AutoRegisterFactory_ctor_MovementAgentPathFollowerFlight
 
 // @f4 0x142542210
 namespace ns_AutoRegisterMovementAgentCreator_MovementAgentPathFollowerFlight_ctor {
 // Vtables stored into the object during construction.
-extern void* AutoRegisterFactory_vftable_584;
+extern void* AutoRegisterFactory_vftable_MovementAgentPathFollowerFlight;
 extern void* AutoRegisterMovementAgentCreator_MovementAgentPathFollowerFlight_vftable;
 
 struct FactoryBase {
@@ -1153,18 +1153,18 @@ struct CreatorObject {
     void* vtable;
 };
 
-FactoryBase* BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven(CreatorObject* object);
-void BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(void* subobject, void* manager, CreatorObject** owner);
+FactoryBase* BSTSingletonImplicit_QInstance_MovementAgent(CreatorObject* object);
+void BSTScatterTableBase_SetAtImpl_MovementAgent(void* subobject, void* manager, CreatorObject** owner);
 void MovementAgent_RegisterSaveType(bool flag, void* manager);
 
 // Constructs the creator: registers it with the factory manager
 // under the factory vtable, then switches to the creator's own vtable and finishes the registration.
 CreatorObject* AutoRegisterMovementAgentCreator_MovementAgentPathFollowerFlight_ctor(CreatorObject* object, void* manager, bool flag)
 {
-    object->vtable = &AutoRegisterFactory_vftable_584;
+    object->vtable = &AutoRegisterFactory_vftable_MovementAgentPathFollowerFlight;
     CreatorObject* self = object;
-    FactoryBase* base = BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven(object);
-    BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(&base->field_08, manager, &self);
+    FactoryBase* base = BSTSingletonImplicit_QInstance_MovementAgent(object);
+    BSTScatterTableBase_SetAtImpl_MovementAgent(&base->field_08, manager, &self);
     object->vtable = &AutoRegisterMovementAgentCreator_MovementAgentPathFollowerFlight_vftable;
     MovementAgent_RegisterSaveType(flag, manager);
     return object;

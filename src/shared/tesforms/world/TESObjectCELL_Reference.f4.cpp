@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/world/TESObjectCELL_Reference in the original source (src: PDB 1.10.155).
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -13,7 +14,7 @@
 #include "NiExtraData.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
-#include <cstdint>
+#include <memory>
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "BSHandleRefObject.h"
@@ -36,8 +37,8 @@ inline long AtomicDecrement(volatile long* value)
 }
 
 
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
-extern void* BSTSingletonSDMBase_pinstanceS_69;
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
+extern void* BSTSingletonSDMBase_pinstanceS_QueuedCellAttachManager;
 
 
 struct Node
@@ -48,7 +49,7 @@ struct Node
     char pad0c[0x28 - 0xc];
     void* field28;
 };
-void QueuedCellAttachManager_UnqueueAttach_TESObjectREFR(void* manager, void* object) throw();
+void QueuedCellAttachManager_UnqueueAttach_TESObjectCELL_Reference(void* manager, void* object) throw();
 void QueuedCellAttachManager_QueueAttach(void* manager, Node** parent, void* object, uint8_t flag) throw();
 
 class Owner
@@ -200,8 +201,8 @@ public:
 struct Scope
 {
     uint32_t saved;
-    Scope(uint32_t v) throw() { saved = etMemContextS_2; etMemContextS_2 = v; }
-    ~Scope() throw() { etMemContextS_2 = saved; }
+    Scope(uint32_t v) throw() { saved = etMemContextS; etMemContextS = v; }
+    ~Scope() throw() { etMemContextS = saved; }
 };
 
 void TESObjectCELL_QueueAttachChild(Owner* obj, Node* parent, uint8_t flag)
@@ -214,14 +215,14 @@ void TESObjectCELL_QueueAttachChild(Owner* obj, Node* parent, uint8_t flag)
         {
             if (data->field28 == parent)
             {
-                QueuedCellAttachManager_UnqueueAttach_TESObjectREFR(BSTSingletonSDMBase_pinstanceS_69, obj);
+                QueuedCellAttachManager_UnqueueAttach_TESObjectCELL_Reference(BSTSingletonSDMBase_pinstanceS_QueuedCellAttachManager, obj);
             }
             else
             {
                 Node* ref = parent;
                 if (ref)
                     _InterlockedIncrement(&ref->refCount);
-                QueuedCellAttachManager_QueueAttach(BSTSingletonSDMBase_pinstanceS_69, &ref, obj, flag);
+                QueuedCellAttachManager_QueueAttach(BSTSingletonSDMBase_pinstanceS_QueuedCellAttachManager, &ref, obj, flag);
                 Node* p = ref;
                 if (p && AtomicDecrement(&p->refCount) == 0)
                     p->Destroy();
@@ -233,8 +234,8 @@ void TESObjectCELL_QueueAttachChild(Owner* obj, Node* parent, uint8_t flag)
 
 // @f4 0x1403e10d0
 namespace ns_TESObjectCELL_UnqueueAttachChild {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
-extern void* BSTSingletonSDMBase_pinstanceS_69;
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
+extern void* BSTSingletonSDMBase_pinstanceS_QueuedCellAttachManager;
 
 class Object
 {
@@ -242,7 +243,7 @@ public:
     virtual void Slot0();
 };
 
-void QueuedCellAttachManager_UnqueueAttach_TESObjectREFR(void* manager, void* object);
+void QueuedCellAttachManager_UnqueueAttach_TESObjectCELL_Reference(void* manager, void* object);
 
 class Owner
 {
@@ -393,14 +394,14 @@ public:
 struct Scope
 {
     uint32_t saved;
-    Scope(uint32_t v) throw() { saved = etMemContextS_2; etMemContextS_2 = v; }
-    ~Scope() throw() { etMemContextS_2 = saved; }
+    Scope(uint32_t v) throw() { saved = etMemContextS; etMemContextS = v; }
+    ~Scope() throw() { etMemContextS = saved; }
 };
 void TESObjectCELL_UnqueueAttachChild(Owner* obj)
 {
     Scope scope(0x67);
     if (obj && obj->GetData())
-        QueuedCellAttachManager_UnqueueAttach_TESObjectREFR(BSTSingletonSDMBase_pinstanceS_69, obj);
+        QueuedCellAttachManager_UnqueueAttach_TESObjectCELL_Reference(BSTSingletonSDMBase_pinstanceS_QueuedCellAttachManager, obj);
 }
 }   // namespace ns_TESObjectCELL_UnqueueAttachChild
 
@@ -410,8 +411,8 @@ namespace ns_TESObjectCELL_RemoveAnimatedRef {
 
 // Files the allocations of a scope under one memory context.
 struct MemoryContextScope {
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 
     uint32_t uiPrevious;
 };
@@ -463,7 +464,7 @@ struct LOADED_CELL_DATA {
     BSTArray<BSPointerHandle<TESObjectREFR> > AnimatedRefHandles;   // 0x108
 };
 
-bool RemoveFirstEqual_TESObjectCELL_Reference_3(BSTArray<BSPointerHandle<TESObjectREFR> >& arArray, const BSPointerHandle<TESObjectREFR>& arItem);
+bool RemoveFirstEqual_TESObjectCELL_Reference(BSTArray<BSPointerHandle<TESObjectREFR> >& arArray, const BSPointerHandle<TESObjectREFR>& arItem);
 
 class TESObjectCELL {
 public:
@@ -491,7 +492,7 @@ void TESObjectCELL::RemoveAnimatedRef(BSPointerHandle<TESObjectREFR> ahRef, TESO
         }
         if (uiIndex != 0xFFFFFFFF)
             kArray.RemoveAt(uiIndex);
-        bool bRemoved = RemoveFirstEqual_TESObjectCELL_Reference_3(pLoadedData->AnimatedRefHandles, ahRef);
+        bool bRemoved = RemoveFirstEqual_TESObjectCELL_Reference(pLoadedData->AnimatedRefHandles, ahRef);
         bRemoved |= uiIndex != 0xFFFFFFFF;
         if (bRemoved)
             KillRefVelocities(arRef);
@@ -504,8 +505,8 @@ namespace ns_TESObjectCELL_AddFlickeringLight {
 // Files this thread's allocations under a memory context until the end of the scope.
 class ScopedMemoryContext {
 public:
-    explicit ScopedMemoryContext(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~ScopedMemoryContext() { etMemContextS_2 = uiPrevious; }
+    explicit ScopedMemoryContext(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~ScopedMemoryContext() { etMemContextS = uiPrevious; }
 
 private:
     uint32_t uiPrevious;
@@ -753,11 +754,11 @@ void TESObjectCELL::AddFlickeringLight(ObjectRefHandle ahRef)
 #pragma push_macro("FOUR_SLOTS")
 #pragma push_macro("SIXTEEN_SLOTS")
 namespace ns_TESObjectCELL_AddEmittanceRef {
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 struct MemoryContextScope {
   unsigned int uiPrevious;
-  explicit MemoryContextScope(unsigned int auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-  ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+  explicit MemoryContextScope(unsigned int auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+  ~MemoryContextScope() { etMemContextS = uiPrevious; }
 };
 
 class NiColor {
@@ -887,18 +888,18 @@ template<class V> struct RefMap {
     }
 
 };
-extern bool BSTScatterTableKernel_SetAt_TESObjectCELL_Reference_4(void*, void*, unsigned, const ObjectRefHandle&, NiNode* const&, NoOpPreviousValueFunctor&);
-extern void BSTScatterTableBase_Rehash_TESObjectCELL_Reference_4(void*);
+extern bool BSTScatterTableKernel_SetAt_TESObjectCELL_Reference_2(void*, void*, unsigned, const ObjectRefHandle&, NiNode* const&, NoOpPreviousValueFunctor&);
+extern void BSTScatterTableBase_Rehash_BSPointerHandle_NiNode(void*);
 template<> inline bool RefMap<NiNode*>::SetAt(void* entries, unsigned hash, const ObjectRefHandle& key, NiNode* const& value, NoOpPreviousValueFunctor& previous) {
-    return BSTScatterTableKernel_SetAt_TESObjectCELL_Reference_4(this, entries, hash, key, value, previous);
+    return BSTScatterTableKernel_SetAt_TESObjectCELL_Reference_2(this, entries, hash, key, value, previous);
 }
-template<> inline void RefMap<NiNode*>::Rehash() { BSTScatterTableBase_Rehash_TESObjectCELL_Reference_4(this); }
-extern bool BSTScatterTableKernel_SetAt_TESObjectCELL_Reference_5(void*, void*, unsigned, const ObjectRefHandle&, TESForm* const&, NoOpPreviousValueFunctor&);
-extern void BSTScatterTableBase_Rehash_TESObjectCELL_Reference_5(void*);
+template<> inline void RefMap<NiNode*>::Rehash() { BSTScatterTableBase_Rehash_BSPointerHandle_NiNode(this); }
+extern bool BSTScatterTableKernel_SetAt_TESObjectCELL_Reference_3(void*, void*, unsigned, const ObjectRefHandle&, TESForm* const&, NoOpPreviousValueFunctor&);
+extern void BSTScatterTableBase_Rehash_BSPointerHandle_TESForm(void*);
 template<> inline bool RefMap<TESForm*>::SetAt(void* entries, unsigned hash, const ObjectRefHandle& key, TESForm* const& value, NoOpPreviousValueFunctor& previous) {
-    return BSTScatterTableKernel_SetAt_TESObjectCELL_Reference_5(this, entries, hash, key, value, previous);
+    return BSTScatterTableKernel_SetAt_TESObjectCELL_Reference_3(this, entries, hash, key, value, previous);
 }
-template<> inline void RefMap<TESForm*>::Rehash() { BSTScatterTableBase_Rehash_TESObjectCELL_Reference_5(this); }
+template<> inline void RefMap<TESForm*>::Rehash() { BSTScatterTableBase_Rehash_BSPointerHandle_TESForm(this); }
 template<class V> struct EmittanceRefMap {
     void* allocatorState;
     RefMap<V> kernel;
@@ -1075,14 +1076,14 @@ struct LOADED_CELL_DATA
     BSTHashMap<BSPointerHandle<TESObjectREFR>, NiNode*> EmittanceLightRefMap;     // 0x30
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // the thread's current work context
+extern __declspec(thread) unsigned int etMemContextS;   // the thread's current work context
 
 // Sets the thread's work context for the scope and puts the previous one back after.
 class ScopedThreadContext
 {
 public:
-    explicit ScopedThreadContext(unsigned int auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~ScopedThreadContext() { etMemContextS_2 = uiPrevious; }
+    explicit ScopedThreadContext(unsigned int auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~ScopedThreadContext() { etMemContextS = uiPrevious; }
 
     unsigned int uiPrevious;
 };
@@ -1125,12 +1126,12 @@ extern void MemoryManager_UpdateInitState(char * apInstanceBuffer, unsigned int 
 extern void * MemoryManager_Allocate(MemoryManager *self, unsigned __int64 aSize, unsigned int auiAlignment, bool abAlignmentRequired);
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 
 struct MemoryContext {
     unsigned previous;
-    explicit MemoryContext(unsigned id) : previous(etMemContextS_2) { etMemContextS_2 = id; }
-    ~MemoryContext() { etMemContextS_2 = previous; }
+    explicit MemoryContext(unsigned id) : previous(etMemContextS) { etMemContextS = id; }
+    ~MemoryContext() { etMemContextS = previous; }
 };
 struct TESObjectREFR;
 struct ReferenceMethods {
@@ -1400,12 +1401,12 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 }
 
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's allocation context for the lifetime of the scope.
 struct Unknown_ContextScope {
-    explicit Unknown_ContextScope(uint32_t value) : saved(etMemContextS_2) { etMemContextS_2 = value; }
-    ~Unknown_ContextScope() { etMemContextS_2 = saved; }
+    explicit Unknown_ContextScope(uint32_t value) : saved(etMemContextS) { etMemContextS = value; }
+    ~Unknown_ContextScope() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -1503,8 +1504,8 @@ namespace ns_TESObjectCELL_AddWaterRef {
 
 // Files the allocations of a scope under one memory context.
 struct MemoryContextScope {
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 
     uint32_t uiPrevious;
 };
@@ -1613,13 +1614,13 @@ public:
     void UnlockWrite();
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 void BSSimpleList_Remove(uint8_t *, uint8_t *, vfunc_t *, uint8_t *);
 
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 void TESObjectCELL_RemoveWaterRef(uint8_t *self, uint8_t *a2)
@@ -1645,18 +1646,18 @@ namespace ns_TESObjectCELL_AttachMultiBoundNodes {
 // src: PC_PDB_2019 0x1403e2f50
 // src: fnv_decomp\src\fallout_shared\tesobjectcell.cpp:2974
 
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 struct AutoMemContext {
     int iOldContext;
 
     AutoMemContext(int a_iContext) {
-        iOldContext = etMemContextS_2;
-        etMemContextS_2 = a_iContext;
+        iOldContext = etMemContextS;
+        etMemContextS = a_iContext;
     }
 
     ~AutoMemContext() {
-        etMemContextS_2 = iOldContext;
+        etMemContextS = iOldContext;
     }
 };
 
@@ -1952,7 +1953,7 @@ public:
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern __declspec(thread) char TESDataHandler_bSaveLoad;
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 uint8_t * BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint8_t *, uint8_t *);
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(uint8_t *, uint8_t *);
 
@@ -1963,8 +1964,8 @@ inline bool bit_14(uint32_t f) { return (f >> 14) & 1; }
 
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 // Drops one reference of a reference-counted object and deletes it when none are left.
@@ -2027,7 +2028,7 @@ void TESObjectCELL_AddReferenceSimple(uint8_t *self,uint8_t *a1)
 }   // namespace ns_TESObjectCELL_AddReferenceSimple
 
 // @f4 0x1403e3300
-namespace ns_TESObjectCELL_GetFirstRefr_TESObject_bool {
+namespace ns_TESObjectCELL_GetFirstRefr_TESObject {
 // src: PC_PDB_2019 class layouts
 class TESObject;
 class TESObjectCELL;
@@ -2206,7 +2207,7 @@ TESObjectREFR* TESObjectCELL::GetFirstRefr(TESObject* apObject, bool abSkipDelet
     }
     return result.get();
 }
-}   // namespace ns_TESObjectCELL_GetFirstRefr_TESObject_bool
+}   // namespace ns_TESObjectCELL_GetFirstRefr_TESObject
 
 // @f4 0x1403e35c0
 namespace ns_TESObjectCELL_PerformCellNodeAttach {
@@ -2760,15 +2761,15 @@ enum MEM_CONTEXT {
     MC_GAME_CELL = 0x67
 };
 
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 class AutoMemContext {
 public:
-    explicit AutoMemContext(MEM_CONTEXT context) : iOldMemContext(etMemContextS_2) {
-        etMemContextS_2 = context;
+    explicit AutoMemContext(MEM_CONTEXT context) : iOldMemContext(etMemContextS) {
+        etMemContextS = context;
     }
 
-    ~AutoMemContext() { etMemContextS_2 = iOldMemContext; }
+    ~AutoMemContext() { etMemContextS = iOldMemContext; }
 
 private:
     MEM_CONTEXT iOldMemContext;
@@ -2844,14 +2845,14 @@ void TESObjectCELL::PerformCellNodeAttach(TESObjectREFR* apRef, NiNode* apParent
 
 // @f4 0x1403e3a70
 namespace ns_TESObjectCELL_AddMovingRef {
-extern __declspec(thread) uint32_t etMemContextS_2;
-uint32_t AddUnique_Workshop_2(uint8_t *, uint8_t *);
+extern __declspec(thread) uint32_t etMemContextS;
+uint32_t AddUnique_BSPointerHandle_TESObjectREFR(uint8_t *, uint8_t *);
 
 
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 void TESObjectCELL_AddMovingRef(uint8_t *self, uint8_t *a2)
@@ -2859,7 +2860,7 @@ void TESObjectCELL_AddMovingRef(uint8_t *self, uint8_t *a2)
 
     MemoryContextScope ctx0(0x67);
     if (*(int64_t *)(self + 0xd0) != 0) {
-        AddUnique_Workshop_2 ((uint8_t *)(*(int64_t *)(self + 0xd0) + 0x120),a2);
+        AddUnique_BSPointerHandle_TESObjectREFR ((uint8_t *)(*(int64_t *)(self + 0xd0) + 0x120),a2);
     }
     return;
 }
@@ -2873,14 +2874,14 @@ private:
     static void InitQueuedAttachSystem();
 };
 
-extern int64_t BSTSingletonSDMBase_pinstanceS_69;
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern int64_t BSTSingletonSDMBase_pinstanceS_QueuedCellAttachManager;
+extern __declspec(thread) uint32_t etMemContextS;
 int64_t BSTSingletonSDMOpStaticBuffer_QueuedCellAttachManager_Create();
 
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 // src: PC_PDB_2019 0x1403e3ba0
@@ -2888,10 +2889,10 @@ void TESObjectCELL::InitQueuedAttachSystem()
 {
     bool v3;
 
-    v3 = BSTSingletonSDMBase_pinstanceS_69 == 0;
+    v3 = BSTSingletonSDMBase_pinstanceS_QueuedCellAttachManager == 0;
     MemoryContextScope ctx0(0x67);
     if (v3) {
-        BSTSingletonSDMBase_pinstanceS_69 = BSTSingletonSDMOpStaticBuffer_QueuedCellAttachManager_Create();
+        BSTSingletonSDMBase_pinstanceS_QueuedCellAttachManager = BSTSingletonSDMOpStaticBuffer_QueuedCellAttachManager_Create();
     }
     return;
 }
@@ -2919,7 +2920,7 @@ extern BSFixedString NodeChildLockTag;
 
 // (anonymous namespace)::LockChildAccess in the 2019 build's symbols (internal linkage, so it keeps its placeholder
 // name here). Under the global lock: the first time, sets the node's flag bit 47 and creates its extra data.
-void LockChildAccess_NiNode(NiNode& arNode)
+void LockChildAccess(NiNode& arNode)
 {
     BSAutoLock<BSSpinLock> guard(ChildLockLock);
     if (!arNode.IsFlagged()) {
@@ -3006,7 +3007,7 @@ void QueuedCellAttachManager_QueueAttach(QueuedCellAttachManager* apThis, const 
 }   // namespace ns_QueuedCellAttachManager_QueueAttach
 
 // @f4 0x1403e4090
-namespace ns_QueuedCellAttachManager_UnqueueAttach_TESObjectREFR {
+namespace ns_QueuedCellAttachManager_UnqueueAttach_TESObjectCELL_Reference {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
 
 struct RefTarget {
@@ -3034,7 +3035,7 @@ public:
 
 void QueuedCellAttachManager_UnqueueAttachImpl(void* apManager, void* apChildRef, SmartPtr* apOut);
 
-void QueuedCellAttachManager_UnqueueAttach_TESObjectREFR(void* apManager, void* apChildRef)
+void QueuedCellAttachManager_UnqueueAttach_TESObjectCELL_Reference(void* apManager, void* apChildRef)
 {
     SmartPtr spoldParentDummy;
     long* pLock = (long*)((uint8_t*)apManager + 0x50);
@@ -3063,10 +3064,10 @@ void QueuedCellAttachManager_UnqueueAttach_TESObjectREFR(void* apManager, void* 
         _InterlockedExchange(pLock, 0);
     }
 }
-}   // namespace ns_QueuedCellAttachManager_UnqueueAttach_TESObjectREFR
+}   // namespace ns_QueuedCellAttachManager_UnqueueAttach_TESObjectCELL_Reference
 
 // @f4 0x1403e4d60
-namespace ns_lambda_35d78784_operator_call {
+namespace ns_TESObjectCELL_Reference_lambda_35d78784_operator_call {
 // Set while this thread already holds the physics world's lock.
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
 
@@ -3142,14 +3143,14 @@ enum BSEventNotifyControl { kContinue, kStop };
 
 // Stops a keyframed body, locking its world for writing unless it is the world already locked (a cell-reference lambda).
 struct StopKeyframedBody {
-    BSEventNotifyControl lambda_35d78784_operator_call(bhkNPCollisionObject* apObject) const;
+    BSEventNotifyControl TESObjectCELL_Reference_lambda_35d78784_operator_call(bhkNPCollisionObject* apObject) const;
 
     bhkWorldLock* pLock;
     hknpBSWorld* pLockedWorld;
 };
 
 // src: PC_PDB_2019 0x1403e4d60 (lambda in TESObjectCELL_Reference.cpp)
-BSEventNotifyControl StopKeyframedBody::lambda_35d78784_operator_call(bhkNPCollisionObject* apObject) const
+BSEventNotifyControl StopKeyframedBody::TESObjectCELL_Reference_lambda_35d78784_operator_call(bhkNPCollisionObject* apObject) const
 {
     if (apObject && apObject->IsBodyStaticOrKeyframed() && !apObject->IsBodyStatic()) {
         if (pLockedWorld != apObject->GetWorld())
@@ -3159,10 +3160,10 @@ BSEventNotifyControl StopKeyframedBody::lambda_35d78784_operator_call(bhkNPColli
     }
     return kContinue;
 }
-}   // namespace ns_lambda_35d78784_operator_call
+}   // namespace ns_TESObjectCELL_Reference_lambda_35d78784_operator_call
 
 // @f4 0x1403e5290
-namespace ns_lambda_0655501c_operator_call {
+namespace ns_TESObjectCELL_Reference_lambda_0655501c_operator_call {
 // The game builds its lock members with BSSpinLock() : owningThread(0), lockCount(0) {}, a constructor the shared
 // header does not declare yet; this member type does the same.
 struct InitializedSpinLock : BSSpinLock
@@ -3224,11 +3225,11 @@ public:
 }
 
 // src: PC_PDB_2019 0x1403e5290 (creates the extra data that carries a child lock)
-NiExtraData* lambda_0655501c_operator_call()
+NiExtraData* TESObjectCELL_Reference_lambda_0655501c_operator_call()
 {
     return new BSChildLockExtra;
 }
-}   // namespace ns_lambda_0655501c_operator_call
+}   // namespace ns_TESObjectCELL_Reference_lambda_0655501c_operator_call
 
 // @f4 0x1403e5ac0
 namespace ns_NiExtraDataContainer_GetOrCreate_lambda_0655501c {
@@ -3269,7 +3270,7 @@ struct SortedEntryList
 int NiExtraDataContainer_FindIndex(SortedEntryList* list, void* key);
 void BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add_NiExtraData(SortedEntryList* list, void* entry);
 void NiExtraDataContainer_CheckLargeSize(SortedEntryList* list);
-void* lambda_0655501c_operator_call(void* data);
+void* TESObjectCELL_Reference_lambda_0655501c_operator_call(void* data);
 
 void* NiExtraDataContainer_GetOrCreate_lambda_0655501c(SortedEntryList* list, void* key, void* data)
 {
@@ -3282,7 +3283,7 @@ void* NiExtraDataContainer_GetOrCreate_lambda_0655501c(SortedEntryList* list, vo
     }
     else
     {
-        entry = lambda_0655501c_operator_call(data);
+        entry = TESObjectCELL_Reference_lambda_0655501c_operator_call(data);
         if (entry)
         {
             BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add_NiExtraData(list, entry);
@@ -3293,183 +3294,364 @@ void* NiExtraDataContainer_GetOrCreate_lambda_0655501c(SortedEntryList* list, vo
 }
 }   // namespace ns_NiExtraDataContainer_GetOrCreate_lambda_0655501c
 
-// @f4 0x1403e7710
-namespace ns_QueuedCellAttachManager_dtor {
-class TESObjectREFR;
+// @f4 0x1403e9130
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BSTSingletonSDM_KillSDM_QueuedCellAttachManager {
+// The shared header's own switch: it declares the array base's and the heap allocator's destructors, which the game's
+// code calls.
+#define BSTARRAY_SPECIAL_MEMBERS
 
-template <unsigned int A, unsigned int B>
-class BSUntypedPointerHandle {
-public:
-    uint32_t value;
+// src: PDB 1.10.155 (function name; class, base, member, method and parameter names, layouts)
+
+namespace
+{
+class QueuedCellAttachManager;
+}
+
+// pinstanceS (src: PDB 1.10.155), the function-local static of the singleton base's QInstancePtr: the queued cell
+// attach manager; the shared map does not name it
+extern QueuedCellAttachManager* BSTSingletonSDMBase_pinstanceS_QueuedCellAttachManager;
+
+// src: PDB 1.10.155 (the traits, the static-buffer policy's Destroy, the singleton base with its policy as its private
+// base, QInstancePtr and KillSDM, the singleton with KillSDM)
+template <class T, class Op>
+struct BSTSDMTraits
+{
 };
-
-template <class T, class H>
-class BSPointerHandle {
-public:
-    uint32_t value;
-};
-
-typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
 
 template <class T>
-struct BSTScatterTableDefaultHashPolicy {};
-
-struct BSTScatterTableDefaultKVStorage {};
-
-template <class K, class V, class Storage>
-struct BSTScatterTableEntry {};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator {};
-
-template <class K, class V, class Storage, class HashPolicy, class Allocator, unsigned int N>
-struct BSTScatterTableTraits {};
+struct BSTSingletonSDMOpStaticBuffer
+{
+    static void Destroy(T* apPtr) { apPtr->~T(); }
+};
 
 template <class Traits>
-class BSTScatterTableBase {
-protected:
-    ~BSTScatterTableBase();
-};
+struct BSTSingletonSDMBase;
 
-typedef BSTScatterTableBase<
-    BSTScatterTableTraits<
-        RefHandle,
-        uint32_t,
-        BSTScatterTableDefaultKVStorage,
-        BSTScatterTableDefaultHashPolicy<RefHandle>,
-        BSTScatterTableHeapAllocator<
-            BSTScatterTableEntry<RefHandle, uint32_t, BSTScatterTableDefaultKVStorage>
-        >,
-        8
-    >
-> MapBase;
+template <class T, class Op>
+struct BSTSingletonSDMBase<BSTSDMTraits<T, Op> > : public BSTSDMTraits<T, Op>, private Op
+{
+    // The function-local static of QInstancePtr, read through its placeholder because the checker binds only
+    // placeholders (the template has one instance here); it is zero-initialized, so there is no guard or registration
+    // to write.
+    static T*& QInstancePtr() { return BSTSingletonSDMBase_pinstanceS_QueuedCellAttachManager; }
 
-struct Map : public MapBase {
-    ~Map() {}
-};
-
-extern "C" void BSTArray_Clear_TESObjectCELL_Reference(void*, bool);
-extern "C" void BSTArrayHeapAllocator_dtor(void*);
-extern "C" void BSTArrayBase_dtor(void*);
-
-extern uint64_t BSTSingletonSDMBase_pinstanceS_69;
-
-struct ArrWrap {
-    BSTArrayHeapAllocator alloc;
-    BSTArrayBase base;
-    ~ArrWrap() {
-        BSTArray_Clear_TESObjectCELL_Reference(this, true);
-        BSTArrayBase_dtor(&base);
-        BSTArrayHeapAllocator_dtor(&alloc);
+    static void KillSDM()
+    {
+        if (QInstancePtr())
+        {
+            Op::Destroy(QInstancePtr());
+            QInstancePtr() = 0;
+        }
     }
 };
 
-struct SingletonBase {
-    ~SingletonBase() {
-        BSTSingletonSDMBase_pinstanceS_69 = 0;
-    }
+template <class T, template <class> class Op>
+struct BSTSingletonSDM : public BSTSingletonSDMBase<BSTSDMTraits<T, Op<T> > >
+{
+    static void KillSDM();
 };
 
-struct RefTracker : public SingletonBase {
-    uint64_t pad00;
-    ArrWrap arr;
-    uint8_t pad20[8];
-    Map map;
-
-    ~RefTracker();
+// src: PDB 1.10.155 (the handle's bits); private stand-ins until include/ has them
+template <int IndexBitCount, int AgeBitCount>
+class BSUntypedPointerHandle
+{
+    unsigned int iBits;
 };
 
-RefTracker::~RefTracker() {}
-}   // namespace ns_QueuedCellAttachManager_dtor
+template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle : public Handle
+{
+};
 
-// @f4 0x1403e8980
-namespace ns_BSTSingletonSDMOpStaticBuffer_QueuedCellAttachManager_Destroy {
 class TESObjectREFR;
 
-template <unsigned int A, unsigned int B>
-class BSUntypedPointerHandle {
-public:
-    uint32_t value;
+// src: PDB 1.10.155 (the hash map's layering: the map traits, the map base with the map policy as its second base,
+// the scatter table, its base and kernel, the kernel's first base being the table traits; the base's destructor)
+template <class KeyType, class T, class KVSPolicy, class HashPolicy, class EntryAllocator, unsigned int Count>
+struct BSTScatterTableTraits
+{
 };
 
-template <class T, class H>
-class BSPointerHandle {
-public:
-    uint32_t value;
+struct BSTScatterTableDefaultKVStorage;
+
+template <class KeyType>
+struct BSTScatterTableDefaultHashPolicy
+{
 };
 
-typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
-
-template <class T>
-struct BSTScatterTableDefaultHashPolicy {};
-
-struct BSTScatterTableDefaultKVStorage {};
-
-template <class K, class V, class Storage>
-struct BSTScatterTableEntry {};
+template <class KeyType, class T, class KVSPolicy>
+struct BSTScatterTableEntry
+{
+};
 
 template <class Entry>
-struct BSTScatterTableHeapAllocator {};
-
-template <class K, class V, class Storage, class HashPolicy, class Allocator, unsigned int N>
-struct BSTScatterTableTraits {};
+struct BSTScatterTableHeapAllocator
+{
+};
 
 template <class Traits>
-class BSTScatterTableBase {
+class BSTScatterTableKernel : public Traits
+{
+protected:
+    uint64_t unknown000[0x3];
+};
+
+template <class Traits>
+class BSTScatterTableBase : protected BSTScatterTableKernel<Traits>
+{
 protected:
     ~BSTScatterTableBase();
+
+    uint64_t unknown018[0x2];
 };
 
-typedef BSTScatterTableBase<
-    BSTScatterTableTraits<
-        RefHandle,
-        uint32_t,
-        BSTScatterTableDefaultKVStorage,
-        BSTScatterTableDefaultHashPolicy<RefHandle>,
-        BSTScatterTableHeapAllocator<
-            BSTScatterTableEntry<RefHandle, uint32_t, BSTScatterTableDefaultKVStorage>
-        >,
-        8
-    >
-> MapBase;
-
-struct Map : public MapBase {
-    ~Map() {}
+template <class KeyType, class T, class KVSPolicy, template <class> class HashPolicy,
+          template <class> class EntryAllocator, unsigned int Count>
+class BSTScatterTable
+    : public BSTScatterTableBase<BSTScatterTableTraits<KeyType, T, KVSPolicy, HashPolicy<KeyType>,
+                                                       EntryAllocator<BSTScatterTableEntry<KeyType, T, KVSPolicy> >, Count> >
+{
 };
 
-extern "C" void BSTArray_Clear_TESObjectCELL_Reference(void*, bool);
-extern "C" void BSTArrayHeapAllocator_dtor(void*);
-extern "C" void BSTArrayBase_dtor(void*);
+template <class KeyType, class T>
+class BSTDefaultScatterTable : public BSTScatterTable<KeyType, T, BSTScatterTableDefaultKVStorage,
+                                                      BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>
+{
+};
 
-extern uint64_t BSTSingletonSDMBase_pinstanceS_69;
+template <class KeyType, class T, class Policy>
+struct BSTHashMapTraits
+{
+};
 
-struct ArrWrap {
-    BSTArrayHeapAllocator alloc;
-    BSTArrayBase base;
-    ~ArrWrap() {
-        BSTArray_Clear_TESObjectCELL_Reference(this, true);
-        BSTArrayBase_dtor(&base);
-        BSTArrayHeapAllocator_dtor(&alloc);
+template <class Traits>
+class BSTHashMapBase;
+
+template <class KeyType, class T, class Policy>
+class BSTHashMapBase<BSTHashMapTraits<KeyType, T, Policy> > : public BSTHashMapTraits<KeyType, T, Policy>, private Policy
+{
+};
+
+template <class KeyType, class T, template <class, class> class Policy>
+class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<KeyType, T, Policy<KeyType, T> > >
+{
+};
+
+// src: PDB 1.10.155 (the array over the shared BSTArray.h base types; its destructor clears it and frees the block);
+// Clear's instance has no map name and is declared under its placeholder
+template <class T, class BlockAllocator>
+class BSTArray : protected BlockAllocator, public BSTArrayBase
+{
+public:
+    ~BSTArray() { Clear(true); }
+
+    // BSTArray::Clear (src: PDB 1.10.155)
+    void Clear(bool abFreeMemory);
+};
+
+namespace
+{
+class QueuedNodeAttaches;
+
+// src: PDB 1.10.155 (base, members); a private stand-in until include/ has it. The destructor is the compiler's.
+class QueuedCellAttachManager : public BSTSingletonSDM<QueuedCellAttachManager, BSTSingletonSDMOpStaticBuffer>
+{
+    BSTArray<std::unique_ptr<QueuedNodeAttaches>, BSTArrayHeapAllocator> QueuedAttaches;
+    BSTHashMap<BSPointerHandle<TESObjectREFR>, unsigned int, BSTDefaultScatterTable> QueuedReferenceMap;
+    uint8_t unknown050[0x8];
+};
+}
+
+// src: PDB 1.10.155 (function name)
+// The instance is written as its explicit specialization; the body is the template's: the base destroys the instance in
+// its static buffer, if there is one, and clears the pointer.
+template <>
+void BSTSingletonSDM<QueuedCellAttachManager, BSTSingletonSDMOpStaticBuffer>::KillSDM()
+{
+    BSTSingletonSDMBase<BSTSDMTraits<QueuedCellAttachManager, BSTSingletonSDMOpStaticBuffer<QueuedCellAttachManager> > >::
+        KillSDM();
+}
+}   // namespace ns_BSTSingletonSDM_KillSDM_QueuedCellAttachManager
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
+// @f4 0x1403e9180
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BSTSingletonSDMBase_KillSDM_QueuedCellAttachManager {
+// The shared header's own switch: it declares the array base's and the heap allocator's destructors, which the game's
+// code calls.
+#define BSTARRAY_SPECIAL_MEMBERS
+
+// src: PDB 1.10.155 (function name; class, base, member, method and parameter names, layouts)
+
+namespace
+{
+class QueuedCellAttachManager;
+}
+
+// pinstanceS (src: PDB 1.10.155), the function-local static of the singleton base's QInstancePtr: the queued cell
+// attach manager; the shared map does not name it
+extern QueuedCellAttachManager* BSTSingletonSDMBase_pinstanceS_QueuedCellAttachManager;
+
+// src: PDB 1.10.155 (the traits, the static-buffer policy's Destroy, the singleton base with its policy as its private
+// base, QInstancePtr and KillSDM, the singleton with KillSDM)
+template <class T, class Op>
+struct BSTSDMTraits
+{
+};
+
+template <class T>
+struct BSTSingletonSDMOpStaticBuffer
+{
+    static void Destroy(T* apPtr) { apPtr->~T(); }
+};
+
+template <class Traits>
+struct BSTSingletonSDMBase;
+
+template <class T, class Op>
+struct BSTSingletonSDMBase<BSTSDMTraits<T, Op> > : public BSTSDMTraits<T, Op>, private Op
+{
+    // The function-local static of QInstancePtr, read through its placeholder because the checker binds only
+    // placeholders (the template has one instance here); it is zero-initialized, so there is no guard or registration
+    // to write.
+    static T*& QInstancePtr() { return BSTSingletonSDMBase_pinstanceS_QueuedCellAttachManager; }
+
+    static void KillSDM();
+};
+
+template <class T, template <class> class Op>
+struct BSTSingletonSDM : public BSTSingletonSDMBase<BSTSDMTraits<T, Op<T> > >
+{
+    static void KillSDM();
+};
+
+// src: PDB 1.10.155 (the handle's bits); private stand-ins until include/ has them
+template <int IndexBitCount, int AgeBitCount>
+class BSUntypedPointerHandle
+{
+    unsigned int iBits;
+};
+
+template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle : public Handle
+{
+};
+
+class TESObjectREFR;
+
+// src: PDB 1.10.155 (the hash map's layering: the map traits, the map base with the map policy as its second base,
+// the scatter table, its base and kernel, the kernel's first base being the table traits; the base's destructor)
+template <class KeyType, class T, class KVSPolicy, class HashPolicy, class EntryAllocator, unsigned int Count>
+struct BSTScatterTableTraits
+{
+};
+
+struct BSTScatterTableDefaultKVStorage;
+
+template <class KeyType>
+struct BSTScatterTableDefaultHashPolicy
+{
+};
+
+template <class KeyType, class T, class KVSPolicy>
+struct BSTScatterTableEntry
+{
+};
+
+template <class Entry>
+struct BSTScatterTableHeapAllocator
+{
+};
+
+template <class Traits>
+class BSTScatterTableKernel : public Traits
+{
+protected:
+    uint64_t unknown000[0x3];
+};
+
+template <class Traits>
+class BSTScatterTableBase : protected BSTScatterTableKernel<Traits>
+{
+protected:
+    ~BSTScatterTableBase();
+
+    uint64_t unknown018[0x2];
+};
+
+template <class KeyType, class T, class KVSPolicy, template <class> class HashPolicy,
+          template <class> class EntryAllocator, unsigned int Count>
+class BSTScatterTable
+    : public BSTScatterTableBase<BSTScatterTableTraits<KeyType, T, KVSPolicy, HashPolicy<KeyType>,
+                                                       EntryAllocator<BSTScatterTableEntry<KeyType, T, KVSPolicy> >, Count> >
+{
+};
+
+template <class KeyType, class T>
+class BSTDefaultScatterTable : public BSTScatterTable<KeyType, T, BSTScatterTableDefaultKVStorage,
+                                                      BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>
+{
+};
+
+template <class KeyType, class T, class Policy>
+struct BSTHashMapTraits
+{
+};
+
+template <class Traits>
+class BSTHashMapBase;
+
+template <class KeyType, class T, class Policy>
+class BSTHashMapBase<BSTHashMapTraits<KeyType, T, Policy> > : public BSTHashMapTraits<KeyType, T, Policy>, private Policy
+{
+};
+
+template <class KeyType, class T, template <class, class> class Policy>
+class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<KeyType, T, Policy<KeyType, T> > >
+{
+};
+
+// src: PDB 1.10.155 (the array over the shared BSTArray.h base types; its destructor clears it and frees the block);
+// Clear's instance has no map name and is declared under its placeholder
+template <class T, class BlockAllocator>
+class BSTArray : protected BlockAllocator, public BSTArrayBase
+{
+public:
+    ~BSTArray() { Clear(true); }
+
+    // BSTArray::Clear (src: PDB 1.10.155)
+    void Clear(bool abFreeMemory);
+};
+
+namespace
+{
+class QueuedNodeAttaches;
+
+// src: PDB 1.10.155 (base, members); a private stand-in until include/ has it. The destructor is the compiler's.
+class QueuedCellAttachManager : public BSTSingletonSDM<QueuedCellAttachManager, BSTSingletonSDMOpStaticBuffer>
+{
+    BSTArray<std::unique_ptr<QueuedNodeAttaches>, BSTArrayHeapAllocator> QueuedAttaches;
+    BSTHashMap<BSPointerHandle<TESObjectREFR>, unsigned int, BSTDefaultScatterTable> QueuedReferenceMap;
+    uint8_t unknown050[0x8];
+};
+}
+
+// src: PDB 1.10.155 (function name)
+// The instance is written as its explicit specialization; the body is the template's: the instance in the static
+// buffer, if there is one, is destroyed through the policy and the pointer cleared.
+template <>
+void BSTSingletonSDMBase<BSTSDMTraits<QueuedCellAttachManager, BSTSingletonSDMOpStaticBuffer<QueuedCellAttachManager> > >::
+    KillSDM()
+{
+    if (QInstancePtr())
+    {
+        BSTSingletonSDMOpStaticBuffer<QueuedCellAttachManager>::Destroy(QInstancePtr());
+        QInstancePtr() = 0;
     }
-};
-
-struct SingletonBase {
-    ~SingletonBase() {
-        BSTSingletonSDMBase_pinstanceS_69 = 0;
-    }
-};
-
-struct RefTracker2 : public SingletonBase {
-    uint64_t pad00;
-    ArrWrap arr;
-    uint8_t pad20[8];
-    Map map;
-
-    ~RefTracker2();
-};
-
-RefTracker2::~RefTracker2() {}
-}   // namespace ns_BSTSingletonSDMOpStaticBuffer_QueuedCellAttachManager_Destroy
+}
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_QueuedCellAttachManager
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x1403e92b0
 namespace ns_QueuedNodeAttaches_PerformAttaches {

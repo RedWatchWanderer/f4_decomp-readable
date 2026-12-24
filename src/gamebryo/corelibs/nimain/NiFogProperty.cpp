@@ -8,6 +8,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "NiPoint3.h"
+#include <xmmintrin.h>
 #include "BSTArray.h"
 #include "Setting.h"
 
@@ -158,7 +159,7 @@ struct NiFogProperty {
 
 // src: NiFogProperty_LoadBinary (name unknown; owner NiFogProperty virtual slot 27).
 void NiProperty_LoadBinary(NiFogProperty* self, FogLoadSource* source);
-void NiColor_LoadBinary_NiStream(void* dst, FogLoadSource* source);
+void NiColor_LoadBinary(void* dst, FogLoadSource* source);
 
 void NiFogProperty_LoadBinary(NiFogProperty* self, FogLoadSource* source)
 {
@@ -167,7 +168,7 @@ void NiFogProperty_LoadBinary(NiFogProperty* self, FogLoadSource* source)
     stream->position += stream->read(&self->fogMode, 2);
     stream = source->stream;
     stream->position += stream->read(&self->fogDensity, 4);
-    NiColor_LoadBinary_NiStream(&self->color, source);
+    NiColor_LoadBinary(&self->color, source);
 }
 }   // namespace ns_NiFogProperty_LoadBinary
 
@@ -711,6 +712,33 @@ unsigned int NiFogProperty_Type(const NiFogProperty*)
     return 0x4u;
 }
 }   // namespace ns_NiFogProperty_Type
+
+// @f4 0x142aeff40
+namespace ns_init_NiFogProperty_ms_RTTI {
+struct TypeRegistration;
+struct TypeInfo;
+extern TypeRegistration NiFogProperty_ms_RTTI;
+extern TypeInfo NiProperty_ms_RTTI;
+void NiRTTI_ctor(TypeRegistration* registration, const char* name, TypeInfo* info);
+
+// Registers the NiFogProperty type by name.  src: STRING "NiFogProperty"
+void init_NiFogProperty_ms_RTTI()
+{
+    NiRTTI_ctor(&NiFogProperty_ms_RTTI, "NiFogProperty", &NiProperty_ms_RTTI);
+}
+}   // namespace ns_init_NiFogProperty_ms_RTTI
+
+// @f4 0x142aeff60
+namespace ns_init_NiFogProperty_ms_spDefault {
+void atexit_NiFogProperty_ms_spDefault();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_NiFogProperty_ms_spDefault()
+{
+    atexit_atonexit(atexit_NiFogProperty_ms_spDefault);
+}
+}   // namespace ns_init_NiFogProperty_ms_spDefault
 
 // @f4 0x142bfe100
 namespace ns_atexit_NiFogProperty_ms_spDefault {

@@ -13,12 +13,12 @@ struct MemoryContextScope
     uint32_t saved;
     MemoryContextScope(uint32_t ctx)
     {
-        saved = etMemContextS_2;
-        etMemContextS_2 = ctx;
+        saved = etMemContextS;
+        etMemContextS = ctx;
     }
     ~MemoryContextScope()
     {
-        etMemContextS_2 = saved;
+        etMemContextS = saved;
     }
 };
 

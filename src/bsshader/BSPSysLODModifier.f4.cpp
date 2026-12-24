@@ -6,9 +6,9 @@
 // @f4 0x1428c7b10
 namespace ns_BSPSysLODModifier_CreateClone {
 // src: checked FO4 clone template; target RTTI identifies BSPSysLODModifier. Field defaults, base constructor/copy bindings and TLS category recovered independently.
-extern __declspec(thread) unsigned etMemContextS_2;struct Tag{unsigned old;Tag(unsigned v):old(etMemContextS_2){etMemContextS_2=v;}~Tag(){etMemContextS_2=old;}};extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
-struct Clone;struct Ctor_NiPSysModifier_ctor_void{virtual ~Ctor_NiPSysModifier_ctor_void();void* field8;void* field10;void* field18;void* field20;void* field28;Ctor_NiPSysModifier_ctor_void();void NiPSysModifier_CopyMembers(Ctor_NiPSysModifier_ctor_void*,Clone*);};
-struct BSPSysLODModifier:Ctor_NiPSysModifier_ctor_void{float field30,field34,field38,field3c;BSPSysLODModifier():field30(1.f),field34(1.f),field38(1.f),field3c(1.f){}virtual ~BSPSysLODModifier();BSPSysLODModifier* CreateClone(Clone&);};
+extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned v):old(etMemContextS){etMemContextS=v;}~Tag(){etMemContextS=old;}};extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
+struct Clone;struct Ctor_NiPSysModifier_ctor{virtual ~Ctor_NiPSysModifier_ctor();void* field8;void* field10;void* field18;void* field20;void* field28;Ctor_NiPSysModifier_ctor();void NiPSysModifier_CopyMembers(Ctor_NiPSysModifier_ctor*,Clone*);};
+struct BSPSysLODModifier:Ctor_NiPSysModifier_ctor{float field30,field34,field38,field3c;BSPSysLODModifier():field30(1.f),field34(1.f),field38(1.f),field3c(1.f){}virtual ~BSPSysLODModifier();BSPSysLODModifier* CreateClone(Clone&);};
 BSPSysLODModifier* BSPSysLODModifier::CreateClone(Clone& clone){Tag tag(0x3b);if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);void* memory=MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(BSPSysLODModifier),0,false);BSPSysLODModifier* result=memory?new(memory)BSPSysLODModifier:0;NiPSysModifier_CopyMembers(result,&clone);result->field30=field30;result->field34=field34;result->field38=field38;result->field3c=field3c;return result;}
 }   // namespace ns_BSPSysLODModifier_CreateClone
 
@@ -37,12 +37,12 @@ inline MemoryManager& GetMemoryManager()
 }
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -80,7 +80,7 @@ NiObject* BSPSysLODModifier::CreateObject()
 }   // namespace ns_BSPSysLODModifier_CreateObject
 
 // @f4 0x1428c7f00
-namespace ns_BSPSysLODModifier_ctor_char_float_float_float_float {
+namespace ns_BSPSysLODModifier_ctor_char {
 struct Object;
 
 class BSFixedString
@@ -103,11 +103,11 @@ struct Object
 };
 
 extern void* BSPSysLODModifier_vftable[];
-void NiPSysModifier_ctor_BSFixedString_u_int(Object*, const BSFixedString&, unsigned int);
+void NiPSysModifier_ctor_BSFixedString(Object*, const BSFixedString&, unsigned int);
 
-Object* BSPSysLODModifier_ctor_char_float_float_float_float(Object* apThis, const char* apArg1, float afArg2, float afArg3, float afArg4, float afArg5)
+Object* BSPSysLODModifier_ctor_char(Object* apThis, const char* apArg1, float afArg2, float afArg3, float afArg4, float afArg5)
 {
-	NiPSysModifier_ctor_BSFixedString_u_int(apThis, BSFixedString(apArg1), 1);
+	NiPSysModifier_ctor_BSFixedString(apThis, BSFixedString(apArg1), 1);
 	apThis->f30 = afArg2;
 	apThis->pVtable = BSPSysLODModifier_vftable;
 	apThis->f34 = afArg3;
@@ -115,4 +115,4 @@ Object* BSPSysLODModifier_ctor_char_float_float_float_float(Object* apThis, cons
 	apThis->f3c = afArg5;
 	return apThis;
 }
-}   // namespace ns_BSPSysLODModifier_ctor_char_float_float_float_float
+}   // namespace ns_BSPSysLODModifier_ctor_char

@@ -313,7 +313,7 @@ void hkArray_hkDataClass_hkContainerHeapAllocator_pushBack(PtrArray* array, cons
 }   // namespace ns_hkArray_hkDataClass_hkContainerHeapAllocator_pushBack
 
 // @f4 0x1417f33b0
-namespace ns_hkMapBase_hkDataObject_Handle_int_HandleOps_remove_hkDataObject_Handle {
+namespace ns_hkMapBase_hkDataObject_Handle_int_HandleOps_remove_hkXmlTagfileWriter {
 struct hkResult
 {
     hkResult(int e) throw() : m_enum(e) {}
@@ -330,14 +330,14 @@ struct HandleMap
 {
     unsigned long long hkMapBase_hkDataObject_Handle_int_HandleOps_findKey(hkDataObject_Handle key);
     void hkMapBase_hkDataObject_Handle_int_HandleOps_remove_Dummy(unsigned long long it);
-    hkResult hkMapBase_hkDataObject_Handle_int_HandleOps_remove_hkDataObject_Handle(hkDataObject_Handle key);
+    hkResult hkMapBase_hkDataObject_Handle_int_HandleOps_remove_hkXmlTagfileWriter(hkDataObject_Handle key);
 
     void* m_elem;
     int m_numElems;
     int m_hashMod;
 };
 
-hkResult HandleMap::hkMapBase_hkDataObject_Handle_int_HandleOps_remove_hkDataObject_Handle(hkDataObject_Handle key)
+hkResult HandleMap::hkMapBase_hkDataObject_Handle_int_HandleOps_remove_hkXmlTagfileWriter(hkDataObject_Handle key)
 {
     unsigned long long it = hkMapBase_hkDataObject_Handle_int_HandleOps_findKey(key);
     if ((int)it <= m_hashMod)
@@ -347,7 +347,7 @@ hkResult HandleMap::hkMapBase_hkDataObject_Handle_int_HandleOps_remove_hkDataObj
     }
     return hkResult(1);
 }
-}   // namespace ns_hkMapBase_hkDataObject_Handle_int_HandleOps_remove_hkDataObject_Handle
+}   // namespace ns_hkMapBase_hkDataObject_Handle_int_HandleOps_remove_hkXmlTagfileWriter
 
 // @f4 0x1417f3540
 namespace ns_hkMapBase_hkDataObject_Handle_int_HandleOps_reserve {
@@ -387,7 +387,7 @@ void hkArray_hkDataClass_MemberInfo_hkContainerTempAllocator_setSize(hkArray<hkD
 }   // namespace ns_hkArray_hkDataClass_MemberInfo_hkContainerTempAllocator_setSize
 
 // @f4 0x1417f3c80
-namespace ns_hkMap_tryInsert_hkXmlTagfileWriter {
+namespace ns_hkMap_tryInsert_int_HandleOps {
 // The key a map stores: 16 bytes, always taken by value.
 class MapKey
 {
@@ -422,15 +422,15 @@ public:
 class Map : public MapBase
 {
 public:
-    unsigned int hkMap_tryInsert_hkXmlTagfileWriter(MapKey key, int value, HkResult& result);
+    unsigned int hkMap_tryInsert_hkDataObject_Handle_int(MapKey key, int value, HkResult& result);
 };
 
 // src: PC_PDB_2019 0x1417f3c80
-unsigned int Map::hkMap_tryInsert_hkXmlTagfileWriter(MapKey key, int value, HkResult& result)
+unsigned int Map::hkMap_tryInsert_hkDataObject_Handle_int(MapKey key, int value, HkResult& result)
 {
     return hkMapBase_hkDataObject_Handle_int_HandleOps_tryInsert(hkContainerHeapAllocator_s_alloc, key, value, result);
 }
-}   // namespace ns_hkMap_tryInsert_hkXmlTagfileWriter
+}   // namespace ns_hkMap_tryInsert_int_HandleOps
 
 // @f4 0x1417f3cb0
 namespace ns_hkMapBase_hkDataObject_Handle_int_HandleOps_tryInsert {
@@ -522,21 +522,21 @@ struct Container
     virtual void* unk68(uint32_t index) = 0;
 };
 
-int calcWrapMod_hkXmlTagfileWriter(Node* node);
-const char* nameFromType_hkXmlTagfileWriter(Node* node);
+int calcWrapMod(Node* node);
+const char* nameFromType(Node* node);
 void hkOstream_printf(void* buffer, const char* format, ...);
 void Context_writeValue_hkDataArray_Value(Context* context, ItemRef* item, void* buffer);
 
-extern const char string_1502[];
-extern const char string_27[];
+extern const char str_s_8[];
+extern const char str_empty_11[];
 
 void Context_writeArray(Context* context, Wrapper* wrapper, void* buffer)
 {
     Node* node = wrapper->container->unk08();
-    int interval = calcWrapMod_hkXmlTagfileWriter(node);
+    int interval = calcWrapMod(node);
     int countdown = 1;
     int count = wrapper->container->unk28();
-    const char* name = nameFromType_hkXmlTagfileWriter(node);
+    const char* name = nameFromType(node);
     if (node->tag - 2 <= 2)
         name = 0;
 
@@ -544,7 +544,7 @@ void Context_writeArray(Context* context, Wrapper* wrapper, void* buffer)
     {
         if (--countdown == 0)
         {
-            hkOstream_printf(buffer, string_1502, context->unk00);
+            hkOstream_printf(buffer, str_s_8, context->unk00);
             countdown = interval;
         }
         if (name)
@@ -565,7 +565,7 @@ void Context_writeArray(Context* context, Wrapper* wrapper, void* buffer)
         {
             ItemRef item = { wrapper->container, static_cast<uint32_t>(index) };
             Context_writeValue_hkDataArray_Value(context, &item, buffer);
-            hkOstream_printf(buffer, string_27);
+            hkOstream_printf(buffer, str_empty_11);
         }
     }
 }

@@ -55,7 +55,7 @@ public:
 };
 class PipboyDataManager;
 extern bool PipboyDataManager_IsDataAvailable(const PipboyDataManager*);
-extern PipboyDataManager* BSTSingletonSDMBase_pinstanceS_40;
+extern PipboyDataManager* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
 
 class PipboyCompanionService {
 public:
@@ -73,7 +73,7 @@ private:
 void PipboyCompanionService::ReceiveCompanionCommands() {
     BSAutoLock<BSSpinLock> lock(ConnectionLock);
     if (pConnection && !bShouldCleanConnection) {
-        if (PipboyDataManager_IsDataAvailable(BSTSingletonSDMBase_pinstanceS_40)) {
+        if (PipboyDataManager_IsDataAvailable(BSTSingletonSDMBase_pinstanceS_PipboyDataManager)) {
             while (!pConnection->IsReceptionQueueEmpty()) {
                 Json::Value commandData = pConnection->UnqueueReceivedMessage();
                 PipboyCommand* command = CreateCommand(commandData);

@@ -21,13 +21,13 @@ public:
     virtual uint64_t Invoke(uint32_t) = 0;
 };
 
-extern unsigned char CreditsMenu_vftable[];
-extern unsigned char CreditsMenu_vftable_2[];
+extern unsigned char CreditsMenu_vftable_SWFToCodeFunctionHandler[];
+extern unsigned char CreditsMenu_vftable_BSInputEventUser[];
 
 uint64_t CreditsMenu_dtor(uint64_t arg1)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(CreditsMenu_vftable);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = reinterpret_cast<uintptr_t>(CreditsMenu_vftable_2);
+    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(CreditsMenu_vftable_SWFToCodeFunctionHandler);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = reinterpret_cast<uintptr_t>(CreditsMenu_vftable_BSInputEventUser);
     const uint64_t callResult1 = InterfaceStrings_QMainMenu();
     BSUIMessageData_SendUIBoolMessage(callResult1, 0, 1);
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg1 + 0xe8);
@@ -133,7 +133,7 @@ struct Object
     uint32_t kind;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_35;
+extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern float fCreditsScrollSpeed_uValue_str;
 extern void* sCreditsFile_uValue_str;
 
@@ -163,7 +163,7 @@ void CreditsMenu_Call(void* object, Object* config)
         return;
     case 2:
         {
-            void* target = BSTSingletonSDMBase_pinstanceS_35;
+            void* target = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
             void* result = InterfaceStrings_QCreditsMenu(object, config);
             UIMessageQueue_AddMessage(target, result, 3);
         }
@@ -206,7 +206,7 @@ struct FileReader
     uint64_t unk28;
 };
 
-extern "C" void BSResourceNiBinaryStream_ctor_char_bool_BSResource_Location_bool(FileReader* reader, void* source, uint32_t arg3, uint32_t arg4, bool arg5);
+extern "C" void BSResourceNiBinaryStream_ctor_char(FileReader* reader, void* source, uint32_t arg3, uint32_t arg4, bool arg5);
 extern "C" void BSResourceNiBinaryStream_dtor(FileReader* reader);
 extern "C" uint32_t BSResourceNiBinaryStream_GetLine(FileReader* reader, char* buffer, uint32_t size, uint32_t delimiter);
 struct ValueHolder;
@@ -245,7 +245,7 @@ void CreditsMenu_SendCreditsText(CreditContext* context, void* source)
     uint64_t readerStorage[6];
     char line[0x104];
 
-    BSResourceNiBinaryStream_ctor_char_bool_BSResource_Location_bool(ReaderPtr(readerStorage), source, 0, 0, false);
+    BSResourceNiBinaryStream_ctor_char(ReaderPtr(readerStorage), source, 0, 0, false);
 
     if (ReaderPtr(readerStorage)->IsReady())
     {
@@ -280,47 +280,47 @@ void CreditsMenu_SendCreditsText(CreditContext* context, void* source)
 }   // namespace ns_CreditsMenu_SendCreditsText
 
 // @f4 0x14126a6e0
-namespace ns_lambda_32b8b680_operator_call {
+namespace ns_CreditsMenu_lambda_32b8b680_operator_call {
 struct Manager {
     char pad000[0x200];
     char handles[8];  // 200
 };
-extern Manager* BSTSingletonSDMBase_pinstanceS;
+extern Manager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Register (id, object) in the manager's handle table.
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* handles, void* object, uint32_t id);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* handles, void* object, uint32_t id);
 
 // Visitor: register each object under the visitor's id; always continue (returns 0 = keep going).
-struct Visitor14126a6e0 {
+struct LocalVisitor {
     uint32_t id;
 
-    bool lambda_32b8b680_operator_call(void* const* object);
+    bool CreditsMenu_lambda_32b8b680_operator_call(void* const* object);
 };
 
-bool Visitor14126a6e0::lambda_32b8b680_operator_call(void* const* object)
+bool LocalVisitor::CreditsMenu_lambda_32b8b680_operator_call(void* const* object)
 {
     if (*object != NULL)
     {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS->handles, *object, id);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->handles, *object, id);
     }
     return false;
 }
-}   // namespace ns_lambda_32b8b680_operator_call
+}   // namespace ns_CreditsMenu_lambda_32b8b680_operator_call
 
 // @f4 0x14126a760
-namespace ns_lambda_953bc5b7_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_CreditsMenu_lambda_953bc5b7_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_953bc5b7_operator_call(unsigned int* apValue, void** appObject)
+bool CreditsMenu_lambda_953bc5b7_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_953bc5b7_operator_call
+}   // namespace ns_CreditsMenu_lambda_953bc5b7_operator_call
 
 // @f4 0x14126a7f0
-namespace ns_lambda_0cb85053_operator_call {
+namespace ns_CreditsMenu_lambda_0cb85053_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -328,26 +328,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_0cb85053_operator_call(void* context, ManagedObject* const& object)
+bool CreditsMenu_lambda_0cb85053_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_0cb85053_operator_call
+}   // namespace ns_CreditsMenu_lambda_0cb85053_operator_call
 
 // @f4 0x14126a840
-namespace ns_lambda_0cb85053_helper_func_cdecl {
+namespace ns_CreditsMenu_lambda_0cb85053_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -355,66 +355,66 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_0cb85053_helper_func_cdecl(ManagedObject* const& object)
+bool CreditsMenu_lambda_0cb85053_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_0cb85053_helper_func_cdecl
+}   // namespace ns_CreditsMenu_lambda_0cb85053_helper_func_cdecl
 
 // @f4 0x14126a8c0
-namespace ns_lambda_9ca78ead_operator_call {
+namespace ns_CreditsMenu_lambda_9ca78ead_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_9ca78ead_operator_call(void*, void** handle)
+bool CreditsMenu_lambda_9ca78ead_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_9ca78ead_operator_call
+}   // namespace ns_CreditsMenu_lambda_9ca78ead_operator_call
 
 // @f4 0x14126a8e0
-namespace ns_lambda_9ca78ead_helper_func_cdecl {
+namespace ns_CreditsMenu_lambda_9ca78ead_helper_func_cdecl {
 // The engine-wide object the registration is sent to.
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* registry, void* item);
 
 // Registers the caller's object with the engine-wide registry and reports success.
-bool lambda_9ca78ead_helper_func_cdecl(void* item)
+bool CreditsMenu_lambda_9ca78ead_helper_func_cdecl(void* item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_9ca78ead_helper_func_cdecl
+}   // namespace ns_CreditsMenu_lambda_9ca78ead_helper_func_cdecl
 
 // @f4 0x14126a910
-namespace ns_BSGFxObject_make_unique_ptr_CreditsMenu {
+namespace ns_BSGFxObject_make_unique_ptr_char_17 {
 struct Object {
     virtual void* Destroy(unsigned int flags);
 };
 
-Object* BSGFxShaderFXTarget_ctor_Scaleform_GFx_Value_char(void* memory, void* source, void* argument);
+Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* source, void* argument);
 void* MemoryManager_Allocate(void* heap, unsigned __int64 size, unsigned int alignment, bool flag);
 void MemoryManager_UpdateInitState(void* heap, void* state);
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
 // Constructs a new object from a source and stores it in a smart-pointer slot, releasing the old one.
-void BSGFxObject_make_unique_ptr_CreditsMenu(Object** slot, char* source, void* argument)
+void BSGFxObject_make_unique_ptr_char_17(Object** slot, char* source, void* argument)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -423,7 +423,7 @@ void BSGFxObject_make_unique_ptr_CreditsMenu(Object** slot, char* source, void* 
     if (memory) {
         if (source)
             source += 8;
-        created = BSGFxShaderFXTarget_ctor_Scaleform_GFx_Value_char(memory, source, argument);
+        created = BSGFxShaderFXTarget_ctor_Value_char(memory, source, argument);
     } else {
         created = 0;
     }
@@ -438,12 +438,12 @@ void BSGFxObject_make_unique_ptr_CreditsMenu(Object** slot, char* source, void* 
         created->Destroy(1);
     }
 }
-}   // namespace ns_BSGFxObject_make_unique_ptr_CreditsMenu
+}   // namespace ns_BSGFxObject_make_unique_ptr_char_17
 
 // @f4 0x14126a9e0
 namespace ns_TMenuFactory_CreditsMenu_g_pCreditsMenuNameA_ctor {
 extern "C" {
-extern void* BSTSingletonSDMBase_pinstanceS_26;
+extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer[];
 void* UI_ctor(void* initData);
 void UI_RegisterMenu(void* manager, const char* name, void* creator, void* userData);
@@ -453,10 +453,10 @@ void TMenuFactory_CreditsMenu_g_pCreditsMenuNameA_CreateMenu();
 // Lazily creates the menu manager, then registers the credits menu with it.
 void* TMenuFactory_CreditsMenu_g_pCreditsMenuNameA_ctor(void* self, void* userData)
 {
-    void* manager = BSTSingletonSDMBase_pinstanceS_26;
+    void* manager = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     if (!manager) {
         manager = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
-        BSTSingletonSDMBase_pinstanceS_26 = manager;
+        BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = manager;
     }
     UI_RegisterMenu(manager, "CreditsMenu", (void*)&TMenuFactory_CreditsMenu_g_pCreditsMenuNameA_CreateMenu, userData);
     return self;
@@ -551,43 +551,43 @@ void InitIdentityMatrix()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_CreditsMenu
 
 // @f4 0x142ac7c60
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CreditsMenu {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CreditsMenu();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CreditsMenu {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CreditsMenu();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_CreditsMenu()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CreditsMenu()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_CreditsMenu);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CreditsMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CreditsMenu
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CreditsMenu
 
 // @f4 0x142ac7c70
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CreditsMenu_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CreditsMenu_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CreditsMenu {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CreditsMenu();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_CreditsMenu_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CreditsMenu()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_CreditsMenu_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CreditsMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CreditsMenu_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CreditsMenu
 
 // @f4 0x142ac7c80
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CreditsMenu {
 extern unsigned char EmptyIdentifierSC_CreditsMenu[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_CreditsMenu()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_CreditsMenu, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CreditsMenu, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CreditsMenu
 
 // @f4 0x142ac7c90
 namespace ns_init_g_CreditsMenuFactory {
-extern void* BSTSingletonSDMBase_pinstanceS_26;
+extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
 void* UI_ctor(const char* registry);
 uint64_t UI_RegisterMenu(void* manager, const char* name, void* callback, int flags);
@@ -595,12 +595,12 @@ void TMenuFactory_CreditsMenu_g_pCreditsMenuNameA_CreateMenu();
 
 uint64_t init_g_CreditsMenuFactory()
 {
-    if (!BSTSingletonSDMBase_pinstanceS_26)
+    if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
     {
-        BSTSingletonSDMBase_pinstanceS_26 = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
+        BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
     }
 
-    return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_26, "CreditsMenu", (void*)&TMenuFactory_CreditsMenu_g_pCreditsMenuNameA_CreateMenu, 0);
+    return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "CreditsMenu", (void*)&TMenuFactory_CreditsMenu_g_pCreditsMenuNameA_CreateMenu, 0);
 }
 }   // namespace ns_init_g_CreditsMenuFactory
 
@@ -617,12 +617,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -634,19 +634,19 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CreditsMenu
 
 // @f4 0x142bf10e0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CreditsMenu {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CreditsMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CreditsMenu()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CreditsMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CreditsMenu
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CreditsMenu
 
 // @f4 0x142bf10f0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CreditsMenu_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CreditsMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CreditsMenu_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CreditsMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CreditsMenu_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CreditsMenu

@@ -136,18 +136,18 @@ void Scaleform_Render_SIF_SIFFileImageSource_dtor(SIFFileImageSource* source)
 }   // namespace ns_Scaleform_Render_SIF_SIFFileImageSource_dtor
 
 // @f4 0x1424228b0
-namespace ns_Scaleform_Render_ImageFileReader_Mixin_scalar_deleting_dtor_SIF_ImageReader {
+namespace ns_Scaleform_Render_ImageFileReader_Mixin_scalar_deleting_dtor_SIF {
 extern void* Scaleform_Render_ImageFileHandler_vftable[];
 void FreeDefaultAlignedAllocation(void* apMemory);
 
-void** Scaleform_Render_ImageFileReader_Mixin_scalar_deleting_dtor_SIF_ImageReader(void** apThis, unsigned int auiFlags)
+void** Scaleform_Render_ImageFileReader_Mixin_scalar_deleting_dtor_SIF(void** apThis, unsigned int auiFlags)
 {
 	*apThis = Scaleform_Render_ImageFileHandler_vftable;
 	if (auiFlags & 1)
 		FreeDefaultAlignedAllocation(apThis);
 	return apThis;
 }
-}   // namespace ns_Scaleform_Render_ImageFileReader_Mixin_scalar_deleting_dtor_SIF_ImageReader
+}   // namespace ns_Scaleform_Render_ImageFileReader_Mixin_scalar_deleting_dtor_SIF
 
 // @f4 0x1424228e0
 namespace ns_Scaleform_Render_SIF_FileReader_scalar_deleting_dtor {

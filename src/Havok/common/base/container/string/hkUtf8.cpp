@@ -23,7 +23,7 @@ int hkUtf8_strLen(const char* str)
 }   // namespace ns_hkUtf8_strLen
 
 // @f4 0x1418963b0
-namespace ns_hkUtf8_utf8FromWide_char_wchar_t {
+namespace ns_hkUtf8_utf8FromWide {
 int hkUtf8_utf8FromWide(uint8_t* out, uint16_t ch)
 {
     if (ch <= 0x7f)
@@ -44,10 +44,10 @@ int hkUtf8_utf8FromWide(uint8_t* out, uint16_t ch)
     out[2] = (uint8_t)((ch & 0x3f) | 0x80);
     return 3;
 }
-}   // namespace ns_hkUtf8_utf8FromWide_char_wchar_t
+}   // namespace ns_hkUtf8_utf8FromWide
 
 // @f4 0x141896410
-namespace ns_hkUtf8_utf8FromWide_char_int_wchar_t_int {
+namespace ns_hkUtf8_utf8FromWide_int {
 namespace hkUtf8
 {
 int utf8FromWide(char* const utf8, wchar_t c);
@@ -73,7 +73,7 @@ int utf8FromWide(char* dst, int dstSize, wchar_t const* src, int srcCount)
     return len + 1;
 }
 }
-}   // namespace ns_hkUtf8_utf8FromWide_char_int_wchar_t_int
+}   // namespace ns_hkUtf8_utf8FromWide_int
 
 // @f4 0x1418964e0
 namespace ns_hkUtf8_wideFromUtf8 {
@@ -566,7 +566,7 @@ struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
 extern "C" hkMemoryAllocator hkContainerTempAllocator_s_alloc;
-struct Alloc_141896b40 {
+struct LocalAlloc {
     static hkMemoryAllocator& get() { return hkContainerTempAllocator_s_alloc; }
 };
 struct Elem {
@@ -587,12 +587,12 @@ public:
 
 // src: PC_PDB_2019 0x141896b40
 template <>
-hkResult hkArray<Elem, Alloc_141896b40>::reserve(int n) {
+hkResult hkArray<Elem, LocalAlloc>::reserve(int n) {
     int cap = m_capacityAndFlags & 0x3fffffff;
     if (cap < n) {
         int cap2 = 2 * cap;
         int newCap = (n < cap2) ? cap2 : n;
-        return hkArrayUtil::_reserve(Alloc_141896b40::get(), this, newCap, static_cast<int>(sizeof(Elem)));
+        return hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
     return hkResult(0);
 }

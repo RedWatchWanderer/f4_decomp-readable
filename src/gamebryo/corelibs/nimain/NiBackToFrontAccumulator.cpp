@@ -13,7 +13,7 @@ struct SavedContext
     uint32_t value;
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern const void* NiBackToFrontAccumulator_vftable[];
@@ -57,14 +57,14 @@ public:
 // src: RTTI (NiBackToFrontAccumulator vtable slot 26, the NiObject clone factory)
 NiBackToFrontAccumulator* NiBackToFrontAccumulator::CreateClone(NiCloningProcess& process)
 {
-    SavedContext saved = { etMemContextS_2 };
-    etMemContextS_2 = 0x3B;
+    SavedContext saved = { etMemContextS };
+    etMemContextS = 0x3B;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Instance_cbuffer.Allocate(0x50, 0, false);
     NiBackToFrontAccumulator* clone = memory ? static_cast<NiBackToFrontAccumulator*>(memory)->Construct() : 0;
     NiAccumulator_CopyMembers(clone, process);
-    etMemContextS_2 = saved.value;
+    etMemContextS = saved.value;
     return clone;
 }
 }   // namespace ns_NiBackToFrontAccumulator_CreateClone
@@ -139,15 +139,15 @@ bool NiBackToFrontAccumulator_IsEqual()
 namespace ns_NiBackToFrontAccumulator_CreateObject {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
 void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned) throw();
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -491,7 +491,7 @@ void NiTPointerListBase_NiTPointerAllocator_unsigned_int64_BSGeometry_NewItem(Ob
 }   // namespace ns_NiTPointerListBase_NiTPointerAllocator_unsigned_int64_BSGeometry_NewItem
 
 // @f4 0x141bdaf30
-namespace ns_NiTPointerListBase_RemoveAll_NiBackToFrontAccumulator {
+namespace ns_NiTPointerListBase_RemoveAll_BSGeometry {
 // Clears a singly linked node list, returning every node to the owning allocator.
 
 struct ListNode
@@ -512,7 +512,7 @@ struct NodeList
     unsigned int count;
 };
 
-void NiTPointerListBase_RemoveAll_NiBackToFrontAccumulator(NodeList* list)
+void NiTPointerListBase_RemoveAll_BSGeometry(NodeList* list)
 {
     ListNode* node = list->head;
     while (node)
@@ -526,10 +526,10 @@ void NiTPointerListBase_RemoveAll_NiBackToFrontAccumulator(NodeList* list)
     list->head = 0;
     list->tail = 0;
 }
-}   // namespace ns_NiTPointerListBase_RemoveAll_NiBackToFrontAccumulator
+}   // namespace ns_NiTPointerListBase_RemoveAll_BSGeometry
 
 // @f4 0x141bdaf90
-namespace ns_NiTPointerListBase_RemoveHead_NiBackToFrontAccumulator {
+namespace ns_NiTPointerListBase_RemoveHead_BSGeometry {
 struct ListNode
 {
     ListNode* next;
@@ -546,7 +546,7 @@ struct Object
 
 void BSPointerAllocator_Deallocate(uint32_t* value, ListNode* node);
 
-uint64_t NiTPointerListBase_RemoveHead_NiBackToFrontAccumulator(Object* object)
+uint64_t NiTPointerListBase_RemoveHead_BSGeometry(Object* object)
 {
     ListNode* node = object->first;
     ListNode* nextNode = node->next;
@@ -561,7 +561,7 @@ uint64_t NiTPointerListBase_RemoveHead_NiBackToFrontAccumulator(Object* object)
     --object->unknown010;
     return result;
 }
-}   // namespace ns_NiTPointerListBase_RemoveHead_NiBackToFrontAccumulator
+}   // namespace ns_NiTPointerListBase_RemoveHead_BSGeometry
 
 // @f4 0x142af03d0
 namespace ns_init_NiBackToFrontAccumulator_ms_RTTI {

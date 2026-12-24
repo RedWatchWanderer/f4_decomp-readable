@@ -157,18 +157,18 @@ public:
 
 struct ScrapBuffer
 {
-    void MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(uint32_t size, uint32_t alignment);       // constructor: allocates the buffer
+    void MemoryManager_AutoScrapBuffer_ctor_uint64(uint32_t size, uint32_t alignment);       // constructor: allocates the buffer
     void MemoryManager_AutoScrapBuffer_dtor();                                         // destructor: frees it
 
     char* m_data;
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;  // memory context of this thread
+extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
 struct FormTypeScope
 {
-    FormTypeScope(uint32_t type) : m_saved(etMemContextS_2) { etMemContextS_2 = type; }
-    void Restore() { etMemContextS_2 = m_saved; }
+    FormTypeScope(uint32_t type) : m_saved(etMemContextS) { etMemContextS = type; }
+    void Restore() { etMemContextS = m_saved; }
     uint32_t m_saved;
 };
 
@@ -328,7 +328,7 @@ bool BGSAcousticSpace::Load(TESFile* file)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(file->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
             char* editorID = buffer.m_data;
             file->GetChunkData(editorID, file->m_chunkSize);
             SetFormEditorID(editorID);
@@ -420,7 +420,7 @@ union FormSlot
     TESForm* form;
 };
 
-void* BGSAudio_GetSoundDescriptor_u_int(uint32_t formID);
+void* BGSAudio_GetSoundDescriptor_uint(uint32_t formID);
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 void TESForm_SetInitialized(TESForm* form, bool value);
 
@@ -457,7 +457,7 @@ void BGSAcousticSpace::InitItemImpl()
     if (formID)
     {
         TESForm::AddCompileIndex(formID, GetFile(-1));
-        unk68.form = (TESForm*)BGSAudio_GetSoundDescriptor_u_int(formID);
+        unk68.form = (TESForm*)BGSAudio_GetSoundDescriptor_uint(formID);
     }
 
     formID = region.formID;
@@ -518,56 +518,56 @@ void BGSAcousticSpace::UnClone3D()
 }   // namespace ns_BGSAcousticSpace_UnClone3D
 
 // @f4 0x14049ee30
-namespace ns_TESForm_InitItemT_BGSReverbParameters_BGSReverbParameters_u_int {
-void TESForm_InitItemTT_BGSReverbParameters_u_int_TESForm(void* b, void* c, void* a);
+namespace ns_TESForm_InitItemT_BGSReverbParameters_BGSAcousticSpace {
+void TESForm_InitItemTT_BGSReverbParameters(void* b, void* c, void* a);
 
-void TESForm_InitItemT_BGSReverbParameters_BGSReverbParameters_u_int(void* a, void* b, void* c)
+void TESForm_InitItemT_BGSReverbParameters_BGSAcousticSpace(void* a, void* b, void* c)
 {
-    TESForm_InitItemTT_BGSReverbParameters_u_int_TESForm(b, c, a);
+    TESForm_InitItemTT_BGSReverbParameters(b, c, a);
 }
-}   // namespace ns_TESForm_InitItemT_BGSReverbParameters_BGSReverbParameters_u_int
+}   // namespace ns_TESForm_InitItemT_BGSReverbParameters_BGSAcousticSpace
 
 // @f4 0x14049ee50
-namespace ns_TESForm_InitItemT_BGSReverbParameters_BGSReverbParameters_u_int_TESForm {
-void TESForm_InitItemTT_BGSReverbParameters_u_int_TESForm();
+namespace ns_TESForm_InitItemT_BGSReverbParameters_BGSAcousticSpace_2 {
+void TESForm_InitItemTT_BGSReverbParameters();
 
-void TESForm_InitItemT_BGSReverbParameters_BGSReverbParameters_u_int_TESForm(void)
+void TESForm_InitItemT_BGSReverbParameters_BGSAcousticSpace_2(void)
 {
-    TESForm_InitItemTT_BGSReverbParameters_u_int_TESForm();
+    TESForm_InitItemTT_BGSReverbParameters();
     return;
 }
-}   // namespace ns_TESForm_InitItemT_BGSReverbParameters_BGSReverbParameters_u_int_TESForm
+}   // namespace ns_TESForm_InitItemT_BGSReverbParameters_BGSAcousticSpace_2
 
 // @f4 0x14049ee60
-namespace ns_TESForm_InitItemT_TESRegion_TESRegion_u_int {
+namespace ns_TESForm_InitItemT_TESRegion_BGSAcousticSpace {
 extern "C" {
     extern void TESForm_InitItemTT_TESRegion_TESForm_DefaultFormIDResolver_TESRegion(void* rcx, void* rdx, void* r8);
 }
 
-void TESForm_InitItemT_TESRegion_TESRegion_u_int(void* rcx, void* rdx, void* r8) {
+void TESForm_InitItemT_TESRegion_BGSAcousticSpace(void* rcx, void* rdx, void* r8) {
     void* target_rcx = rdx;
     void* target_rdx = r8;
     void* target_r8 = rcx;
 
     TESForm_InitItemTT_TESRegion_TESForm_DefaultFormIDResolver_TESRegion(target_rcx, target_rdx, target_r8);
 }
-}   // namespace ns_TESForm_InitItemT_TESRegion_TESRegion_u_int
+}   // namespace ns_TESForm_InitItemT_TESRegion_BGSAcousticSpace
 
 // @f4 0x14049ee80
-namespace ns_TESForm_InitItemT_TESRegion_TESRegion_u_int_TESForm {
+namespace ns_TESForm_InitItemT_TESRegion_BGSAcousticSpace_2 {
 void TESForm_InitItemTT_TESRegion_TESForm_DefaultFormIDResolver_TESRegion();
 
-void TESForm_InitItemT_TESRegion_TESRegion_u_int_TESForm(void)
+void TESForm_InitItemT_TESRegion_BGSAcousticSpace_2(void)
 {
     TESForm_InitItemTT_TESRegion_TESForm_DefaultFormIDResolver_TESRegion();
     return;
 }
-}   // namespace ns_TESForm_InitItemT_TESRegion_TESRegion_u_int_TESForm
+}   // namespace ns_TESForm_InitItemT_TESRegion_BGSAcousticSpace_2
 
 // @f4 0x14049ee90
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma push_macro("F4_FORM_REFERENCE_BGSReverbParameters_DEFINED")
-namespace ns_TESForm_InitItemTT_BGSReverbParameters_u_int_TESForm {
+namespace ns_TESForm_InitItemTT_BGSReverbParameters {
 class TESFile;
 #ifndef F4_FORM_REFERENCE_BASE_DEFINED
 #define F4_FORM_REFERENCE_BASE_DEFINED
@@ -587,7 +587,7 @@ extern TESFile* TESForm_GetFile(TESForm* owner, int index);
 extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-bool TESForm_InitItemTT_BGSReverbParameters_u_int_TESForm(FormReference<BGSReverbParameters>& reference, uint32_t& id, TESForm* owner)
+bool TESForm_InitItemTT_BGSReverbParameters(FormReference<BGSReverbParameters>& reference, uint32_t& id, TESForm* owner)
 {
     bool resolved = true;
     id = reference.id;
@@ -599,7 +599,7 @@ bool TESForm_InitItemTT_BGSReverbParameters_u_int_TESForm(FormReference<BGSRever
     }
     return resolved;
 }
-}   // namespace ns_TESForm_InitItemTT_BGSReverbParameters_u_int_TESForm
+}   // namespace ns_TESForm_InitItemTT_BGSReverbParameters
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma pop_macro("F4_FORM_REFERENCE_BGSReverbParameters_DEFINED")
 

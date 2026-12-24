@@ -59,7 +59,7 @@ struct BGSObjectInstance
 
 extern "C" {
     Actor* MagicTarget_GetTargetAsActor(void* pTarget);                                   // MagicTarget::GetTargetAsActor
-    void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* self, void* pForm, void* pInstance);          // BGSObjectInstance::BGSObjectInstance
+    void BGSObjectInstance_ctor_TESForm(void* self, void* pForm, void* pInstance);          // BGSObjectInstance::BGSObjectInstance
     bool BGSEntryPoint_HandleEntryPoint(int entryPoint, void* pCaster, void* pSpellInstance, void* pTargetInstance, float* pMagnitude);
     float MagicItem_GetCost(void* pSpell, void* pCaster);                      // MagicItem::GetCost
     float MagicFormulas_CalcDualCastingEffectivenessMult(void* pOwner, float cost);                         // MagicFormulas::CalcDualCastingEffectivenessMult
@@ -72,10 +72,10 @@ bool ActiveEffectFactory::CheckTargetLevelMagnitude(int aiTargetLevel, ActiveEff
     Actor* targetAsActor = (pTarget != nullptr) ? MagicTarget_GetTargetAsActor(pTarget) : nullptr;
 
     BGSObjectInstance targetInstance;
-    BGSObjectInstance_ctor_TESForm_TBO_InstanceData(&targetInstance, targetAsActor, nullptr);
+    BGSObjectInstance_ctor_TESForm(&targetInstance, targetAsActor, nullptr);
 
     BGSObjectInstance spellInstance;
-    BGSObjectInstance_ctor_TESForm_TBO_InstanceData(&spellInstance, arArgs.pSpell, nullptr);
+    BGSObjectInstance_ctor_TESForm(&spellInstance, arArgs.pSpell, nullptr);
 
     BGSEntryPoint_HandleEntryPoint(29, arArgs.pCaster, &spellInstance, &targetInstance, &arArgs.fMagnitude);
 
@@ -268,12 +268,12 @@ public:
     float z;
 };
 
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 
 class ActiveEffectReferenceEffectController {
 public:
     ActiveEffectReferenceEffectController()
-        : effect(nullptr), position(NiPoint3_ZERO_2), state(0)
+        : effect(nullptr), position(NiPoint3_ZERO), state(0)
     {}
     virtual bool EffectShouldFaceTarget() const;
 
@@ -362,8 +362,8 @@ struct SaveLoadState {
 };
 
 extern const UntypedRefHandle BSUntypedPointerHandle_21_5_hNull;
-extern SaveLoadState* pSaveLoadGame_2;
-extern BGSCreatedObjectManager* BSTSingletonSDMBase_pinstanceS_21;
+extern SaveLoadState* pSaveLoadGame;
+extern BGSCreatedObjectManager* BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
 
 // src: PC_PDB_2019 0x140c4e360
 ActiveEffect::ActiveEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
@@ -412,9 +412,9 @@ ActiveEffect::ActiveEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEf
 
     const unsigned char kAlchemyFormType = 0x30;
     if (pSpell && pSpell->formType == kAlchemyFormType && pSpell->IsCreated()) {
-        const SaveLoadState* saveLoad = pSaveLoadGame_2;
+        const SaveLoadState* saveLoad = pSaveLoadGame;
         if (!saveLoad || !saveLoad->IsLoading()) {
-            BSTSingletonSDMBase_pinstanceS_21->IncrementRef(static_cast<AlchemyItem*>(pSpell));
+            BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager->IncrementRef(static_cast<AlchemyItem*>(pSpell));
         }
     }
 }
@@ -899,7 +899,7 @@ struct EffectItem
     EffectSetting* pEffectSetting;    // 0x10
 };
 
-class ActiveEffect_140c4f2c0
+class LocalActiveEffect
 {
 public:
     char pad00[0x50];
@@ -918,7 +918,7 @@ public:
     int ActiveEffect_IsExpired();
 };
 
-int ActiveEffect_140c4f2c0::ActiveEffect_IsExpired()
+int LocalActiveEffect::ActiveEffect_IsExpired()
 {
     EffectSetting* pSetting = pEffect->pEffectSetting;
     if (pSetting->iCastingType == 2 && !IsBitSet(uiFlags, 13) && fDuration == 0.0f)

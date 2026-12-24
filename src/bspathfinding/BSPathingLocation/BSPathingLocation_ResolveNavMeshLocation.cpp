@@ -10,7 +10,7 @@ struct BindingSet {
 struct hkbVariableBindingSet;
 bool BSNavmesh_IsWaterTriangle(hkbVariableBindingSet* set, uint16_t index);
 bool BSNavmesh_ComputeTriangleZForLocation(hkbBehaviorGraph* graph, uint16_t index, struct hkbGeneratorRef* ref, void* value);
-void BSNavmeshInfo_GetNavMesh_BSNavmesh(BindingSet* bindings, hkbVariableBindingSet** out);
+void BSNavmeshInfo_GetNavMesh(BindingSet* bindings, hkbVariableBindingSet** out);
 
 struct hkbGeneratorRef {
     bool BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter();
@@ -38,7 +38,7 @@ bool hkbGeneratorRef::BSPathingLocation_ResolveNavMeshLocation_FindTriangleForLo
         return false;
     }
     hkbVariableBindingSet* set;
-    BSNavmeshInfo_GetNavMesh_BSNavmesh(bindings, &set);
+    BSNavmeshInfo_GetNavMesh(bindings, &set);
     if ((set && BSNavmesh_IsWaterTriangle(set, index)) || BSNavmesh_ComputeTriangleZForLocation(GetGraph(), index, this, &value)) {
         return true;
     }

@@ -109,17 +109,17 @@ extern float AIProcess_GetHeadTrackChangeTimer(const AIProcess* self);
 extern void AIProcess_SetHeadTrackChangeTimer(AIProcess* self, float afTime);
 extern int AIProcess_GetCurrentHeadTrackType(const AIProcess* self);
 // by-value handle results come back through the hidden pointer (the process pointer comes first)
-extern ObjectRefHandle* AIProcess_GetCurrentHeadTrackTarget_AIProcess_HEAD_TRACK_TYPE(const AIProcess* self, ObjectRefHandle* apResult, int aType);
-extern ObjectRefHandle* AIProcess_GetCurrentHeadTrackTarget_void(const AIProcess* self, ObjectRefHandle* apResult);
+extern ObjectRefHandle* AIProcess_GetCurrentHeadTrackTarget_HEAD_TRACK_TYPE(const AIProcess* self, ObjectRefHandle* apResult, int aType);
+extern ObjectRefHandle* AIProcess_GetCurrentHeadTrackTarget_AIProcess_High(const AIProcess* self, ObjectRefHandle* apResult);
 extern float AIProcess_GetSceneHeadTrackTimer(const AIProcess* self);
 extern void AIProcess_SetSceneHeadTrackTimer(AIProcess* self, float afTime);
-extern TESPackage* AIProcess_GetPackageThatIsRunning_AIProcess_2(AIProcess* self);
+extern TESPackage* AIProcess_GetPackageThatIsRunning_2(AIProcess* self);
 extern ActorKnowledge* AIProcess_CreateActorKnowledge(AIProcess* self, Actor* apOwner, Actor* apTarget);
 extern DetectionState* ActorKnowledge_RequestDetectionState(ActorKnowledge* self, int aePriority);
 extern bool AIProcess_QTalkingtoPC(const AIProcess* self);
 extern bool AIProcess_GetGreetingFlag(const AIProcess* self);
 extern void AIProcess_ClearDefaultHeadTrackTarget(AIProcess* self, Actor* apForActor);
-extern NiAVObject* TESObjectREFR_Get3D_void(const TESObjectREFR* self);
+extern NiAVObject* TESObjectREFR_Get3D(const TESObjectREFR* self);
 extern BSFaceGenAnimationData* AIProcess_GetFaceAnimationData(AIProcess* self, Actor& arActor);
 extern float TESObjectREFR_GetDistanceSqFromReference(const TESObjectREFR* self, const TESObjectREFR* apRef, bool abDisabled,
                            bool abSameSpace, bool abDiffZHeight);
@@ -185,7 +185,7 @@ struct TargetVisitor {
     Actor* query;
     float* score;
     NiPointer<TESObjectREFR>* best;
-    unsigned lambda_f5c7c855_operator_call(unsigned, unsigned*);
+    unsigned Actor_lambda_f5c7c855_operator_call(unsigned, unsigned*);
 };
 struct TargetEntry {
     unsigned key, value;
@@ -219,7 +219,7 @@ struct TargetManager {
     TargetTable table;
 };
 extern PlayerCharacter* pPlayer_2;
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern TargetManager* pLoadedReferenceCollection;
 // The member receives the querying actor before the output reference.
 // @f4-second-body 0x140dc2180
@@ -234,8 +234,8 @@ void Actor_GetBestDefaultHeadTrackTarget(Actor* self, NiPointer<TESObjectREFR>& 
             spbest = player;
         }
     }
-    for (unsigned i = 0; i < BSTSingletonSDMBase_pinstanceS_15->count; ++i) {
-        const ActorHandle& id = BSTSingletonSDMBase_pinstanceS_15->handles[i];
+    for (unsigned i = 0; i < BSTSingletonSDMBase_pinstanceS_ProcessLists->count; ++i) {
+        const ActorHandle& id = BSTSingletonSDMBase_pinstanceS_ProcessLists->handles[i];
         NiPointer<Actor> spactor;
         BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(id, spactor);
         Actor* resolved = spactor;
@@ -265,7 +265,7 @@ void Actor_GetBestDefaultHeadTrackTarget(Actor* self, NiPointer<TESObjectREFR>& 
     while (it != end && action == 1) {
         unsigned key = it->key;
         unsigned value = it->value;
-        action = visit.lambda_f5c7c855_operator_call(key, &value);
+        action = visit.Actor_lambda_f5c7c855_operator_call(key, &value);
         do {
             ++it;
         } while (it < limit && !it->next);
@@ -296,7 +296,7 @@ extern bool AIProcess_IsHeadTrackPathingToFaceTarget(const AIProcess* self);
 extern bool BSPathingFaceTarget_IsWithinTolerance(const BSPathingFaceTarget* self, const IMovementState& arState);
 extern bool Actor_CanRotate(Actor* self);
 extern void AIProcess_SetHeadTrackPathingFaceTarget(AIProcess* self, Actor& arActor, const NiPoint3& arTarget);
-extern bool Actor_RequestRotate_NiPoint3_float(Actor* self, NiPoint3 aTargetPoint, float afAngleTolerance);
+extern bool Actor_RequestRotate_NiPoint3(Actor* self, NiPoint3 aTargetPoint, float afAngleTolerance);
 extern void AIProcess_SetLookAt(AIProcess* self, Actor* apActor, const NiPoint3& arTarget);
 
 extern Actor* TESObjectREFR_pPlayerRefr;
@@ -304,8 +304,8 @@ extern ObjectRefHandle hPlayer_2;
 extern ObjectRefHandle BSUntypedPointerHandle_21_5_hNull;
 extern float appTimer_fDelta;
 extern unsigned int iHeadTrackingActorUpdateCount;
-extern UI* BSTSingletonSDMBase_pinstanceS_26;
-extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_6;
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
+extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern const BSFixedString FixedStrings_strLookAtOutOfRange;
 extern const BSFixedString IMovementQueryState_TypeString;
 extern unsigned int BGSHelloEvent_uiIndex;
@@ -345,7 +345,7 @@ inline Actor* AsActor(TESObjectREFR* apRef) {
 }
 
 inline NiAVObject* Get3D(Actor* actor, NiAVObject*& object) {
-    return object ? object : (object = TESObjectREFR_Get3D_void(actor));
+    return object ? object : (object = TESObjectREFR_Get3D(actor));
 }
 
 // The shared Actor declaration omits this method. Its first argument is the actor.
@@ -374,14 +374,14 @@ void ProcessTracking(Actor* self, float afDelta, NiAVObject* ap3d) {
         const int eType = AIProcess_GetCurrentHeadTrackType(self->pCurrentProcess);
         if (eType == 4) {
             ObjectRefHandle htScript;
-            AIProcess_GetCurrentHeadTrackTarget_AIProcess_HEAD_TRACK_TYPE(self->pCurrentProcess, &htScript, eType);
+            AIProcess_GetCurrentHeadTrackTarget_HEAD_TRACK_TYPE(self->pCurrentProcess, &htScript, eType);
             if (htScript.iBits != BSUntypedPointerHandle_21_5_hNull.iBits && !Virtuals(self)->IsTalking(self) &&
                 !IsFlagSet(self->uiMoreFlags, 3)) {
                 htTarget = htScript;
                 float fTimer = AIProcess_GetSceneHeadTrackTimer(self->pCurrentProcess);
                 if (fTimer < 0.0f) {
                     ObjectRefHandle htdefault;
-                    AIProcess_GetCurrentHeadTrackTarget_AIProcess_HEAD_TRACK_TYPE(self->pCurrentProcess, &htdefault, 0);
+                    AIProcess_GetCurrentHeadTrackTarget_HEAD_TRACK_TYPE(self->pCurrentProcess, &htdefault, 0);
                     if (htdefault.iBits != BSUntypedPointerHandle_21_5_hNull.iBits)
                         htTarget = htdefault;
                     if (fTimer < fAIRevertToScriptTracking_uValue_str) {
@@ -393,17 +393,17 @@ void ProcessTracking(Actor* self, float afDelta, NiAVObject* ap3d) {
                 AIProcess_SetSceneHeadTrackTimer(self->pCurrentProcess, fTimer);
             } else {
                 ObjectRefHandle htCurrent;
-                htTarget = *AIProcess_GetCurrentHeadTrackTarget_void(self->pCurrentProcess, &htCurrent);
+                htTarget = *AIProcess_GetCurrentHeadTrackTarget_AIProcess_High(self->pCurrentProcess, &htCurrent);
             }
         }
     }
     if (htTarget.iBits == BSUntypedPointerHandle_21_5_hNull.iBits) {
         ObjectRefHandle htCurrent;
-        htTarget = *AIProcess_GetCurrentHeadTrackTarget_void(self->pCurrentProcess, &htCurrent);
+        htTarget = *AIProcess_GetCurrentHeadTrackTarget_AIProcess_High(self->pCurrentProcess, &htCurrent);
     }
 
     const bool bInDialogue =
-        AIProcess_GetPackageThatIsRunning_AIProcess_2(self->pCurrentProcess) && AIProcess_GetPackageThatIsRunning_AIProcess_2(self->pCurrentProcess)->cPackType == 2;
+        AIProcess_GetPackageThatIsRunning_2(self->pCurrentProcess) && AIProcess_GetPackageThatIsRunning_2(self->pCurrentProcess)->cPackType == 2;
     if (htTarget.iBits == hPlayer_2.iBits && pPlayer_2 && self->pCurrentProcess &&
         self->pCurrentProcess->ucProcessLevel == 0) {
         ActorKnowledge* pKnowledge = AIProcess_CreateActorKnowledge(self->pCurrentProcess, self, pPlayer_2);
@@ -417,7 +417,7 @@ void ProcessTracking(Actor* self, float afDelta, NiAVObject* ap3d) {
                     !AIProcess_GetGreetingFlag(self->pCurrentProcess)) {
                     AIProcess_ClearDefaultHeadTrackTarget(self->pCurrentProcess, self);
                     ObjectRefHandle htCurrent;
-                    htTarget = *AIProcess_GetCurrentHeadTrackTarget_void(self->pCurrentProcess, &htCurrent);
+                    htTarget = *AIProcess_GetCurrentHeadTrackTarget_AIProcess_High(self->pCurrentProcess, &htCurrent);
                 }
             }
         }
@@ -509,9 +509,9 @@ void ProcessTracking(Actor* self, float afDelta, NiAVObject* ap3d) {
                 bHasTarget = Actor_ComputePathLookAtPoint(self, fMinPathLookAtPointDistSC.Float() + movement, maxDistance,
                                            timeAhead, htTargetLoc);
             }
-            UI* ui = BSTSingletonSDMBase_pinstanceS_26;
+            UI* ui = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
             const bool bLooksMenu = UI_GetMenuOpen_BSFixedString(ui, InterfaceStrings_QLooksMenu());
-            if (bHasTarget && (self != TESObjectREFR_pPlayerRefr || PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_6, 12) ||
+            if (bHasTarget && (self != TESObjectREFR_pPlayerRefr || PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 12) ||
                                Virtuals(self)->GetCurrentScene(self) || bLooksMenu)) {
                 if (IsFlagSet(Flags(self), 22)) {
                     bool boutOfRange = false;
@@ -540,7 +540,7 @@ void ProcessTracking(Actor* self, float afDelta, NiAVObject* ap3d) {
                                 AIProcess_SetHeadTrackPathingFaceTarget(self->pCurrentProcess, *self, htTargetLoc);
                                 bFaceTargetSet = true;
                             } else {
-                                Actor_RequestRotate_NiPoint3_float(self, htTargetLoc, 1.17549435e-38f);
+                                Actor_RequestRotate_NiPoint3(self, htTargetLoc, 1.17549435e-38f);
                             }
                         }
                     }

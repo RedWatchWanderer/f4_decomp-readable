@@ -2,7 +2,7 @@
 #include <stddef.h>
 #include <emmintrin.h>
 
-extern unsigned int BuildPatternCount_2; // src: Render/Render_TreeCacheNode.cpp:29 (BuildPatternCount)
+extern unsigned int BuildPatternCount; // src: Render/Render_TreeCacheNode.cpp:29 (BuildPatternCount)
 
 namespace Scaleform {
 
@@ -1320,7 +1320,7 @@ void TreeCacheContainer::BuildChildPattern(BundleEntryRange* pattern, unsigned f
         }
     }
 
-    BuildPatternCount_2++;
+    BuildPatternCount++;
 }
 
 }} // Scaleform::Render

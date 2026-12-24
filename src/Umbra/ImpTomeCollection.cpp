@@ -11,7 +11,7 @@
 #include <intrin.h>
 
 // @f4 0x1428a2ee0
-namespace ns_Umbra_ImpTomeCollection_ctor_Umbra_Allocator {
+namespace ns_Umbra_ImpTomeCollection_ctor_Allocator {
 // The Umbra runtime tome generator's result object; the shared headers do not carry it yet.
 namespace Umbra
 {
@@ -76,10 +76,10 @@ UmbraObject::UmbraObject(void* arg)
       m_result()
 {
 }
-}   // namespace ns_Umbra_ImpTomeCollection_ctor_Umbra_Allocator
+}   // namespace ns_Umbra_ImpTomeCollection_ctor_Allocator
 
 // @f4 0x1428a2f40
-namespace ns_Umbra_ImpTomeCollection_ctor_void_u_int64 {
+namespace ns_Umbra_ImpTomeCollection_ctor_uint64 {
 extern const void* const Umbra_Allocator_vftable[];
 extern const void* const Umbra_UserCallbackAllocator_vftable[];
 extern const void* const Umbra_SingleBlockAllocator_vftable[];
@@ -161,7 +161,7 @@ ImpTomeCollection::ImpTomeCollection(void* buffer, size_t size)
 {
 }
 }
-}   // namespace ns_Umbra_ImpTomeCollection_ctor_void_u_int64
+}   // namespace ns_Umbra_ImpTomeCollection_ctor_uint64
 
 // @f4 0x1428a3120
 namespace ns_Umbra_ImpTomeCollection_dtor {

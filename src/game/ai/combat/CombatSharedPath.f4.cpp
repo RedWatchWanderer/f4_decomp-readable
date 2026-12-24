@@ -146,7 +146,7 @@ CombatPath* CombatSharedPath::CreatePartnerFollowPath(Actor& actor, Actor& partn
 // @f4 0x1409b49c0
 namespace ns_CombatEventSource_IsRegistered_CombatMovementRequestEvent {
 // CombatEventSource_IsRegistered_CombatMovementRequestEvent: under the object's spin lock, looks up the entry for the key in CombatEventT_CombatMovementRequestEvent_uiEventID and, when there is
-// one, returns what IsInArray_CombatController_2 says for its value and the argument; false otherwise. The shared BSSpinLock (scoped
+// one, returns what IsInArray_CombatDelegateBase says for its value and the argument; false otherwise. The shared BSSpinLock (scoped
 // lock and unlock after CommonLibF4's BSAutoLock); BSTScatterTable after CommonLibF4; the object, the table and the
 // value are private stand-ins.
 
@@ -183,12 +183,12 @@ private:
     BSSpinLock* lock;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);  // CalculateCRC32_32 (src: F4SE 0.6.23 GameUtilities.cpp)
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);  // CalculateCRC32_32 (src: F4SE 0.6.23 GameUtilities.cpp)
 
 inline uint32_t HashKey(const uint32_t& key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
     return hash;
 }
 
@@ -243,7 +243,7 @@ class Argument;
 
 extern uint32_t CombatEventT_CombatMovementRequestEvent_uiEventID;
 
-bool IsInArray_CombatController_2(Value* value, Argument* argument);
+bool IsInArray_CombatDelegateBase(Value* value, Argument* argument);
 
 struct LockedTable
 {
@@ -261,7 +261,7 @@ bool LockedTable::CombatEventSource_IsRegistered_CombatMovementRequestEvent(Argu
     uint32_t key = CombatEventT_CombatMovementRequestEvent_uiEventID;
     Value* value;
     if (table.GetAt(key, value))
-        result = IsInArray_CombatController_2(value, argument);
+        result = IsInArray_CombatDelegateBase(value, argument);
     return result;
 }
 }   // namespace ns_CombatEventSource_IsRegistered_CombatMovementRequestEvent
@@ -272,11 +272,11 @@ struct Callback;
 struct CallbackTable;
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTSmallArrayHeapAllocatorCore_Deallocate(void* allocator);
-void BSTArray_CopyTo_BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_384(void* list, void* array);
+void BSTArray_CopyTo_CombatDelegateBase(void* list, void* array);
 bool CombatEventSource_IsRegistered_CombatMovementRequestEvent(CallbackTable* table, Callback* callback);
 
 extern uint32_t CombatEventT_CombatMovementRequestEvent_uiEventID;
@@ -400,13 +400,13 @@ bool CombatEventSource_NotifyInternal_CombatMovementRequestEvent(CallbackTable* 
         uint32_t key = CombatEventT_CombatMovementRequestEvent_uiEventID;
         uint32_t stamp = table->stamp;
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+        BSCRC32_GenerateCRC_2(&hash, key, 0);
 
         TableLookup found = table->find(key, hash);
         if (found.found) {
             void* list = found.entry->value;
             CallbackArray callbacks;
-            BSTArray_CopyTo_BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_384(list, &callbacks);
+            BSTArray_CopyTo_CombatDelegateBase(list, &callbacks);
 
             for (uint32_t i = 0; i < callbacks.base.size; ++i) {
                 Callback* callback = &callbacks.data()[i];

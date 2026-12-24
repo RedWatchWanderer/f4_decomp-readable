@@ -36,14 +36,14 @@ void cleanupLoadedObjecthkbComputeRotationToTargetModifier(Object* apArg1)
 namespace ns_init_hkbComputeRotationToTargetModifierClass {
 extern unsigned char hkbComputeRotationToTargetModifierClass_Members[];
 extern unsigned char hkbComputeRotationToTargetModifier_Default[];
-extern unsigned char hkbModifierClass_2[];
+extern unsigned char hkbModifierClass[];
 extern unsigned char hkbComputeRotationToTargetModifierClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, void*, int64_t, int, int);
 
 void init_hkbComputeRotationToTargetModifierClass()
 {
-    hkClass_ctor(hkbComputeRotationToTargetModifierClass, "hkbComputeRotationToTargetModifier", hkbModifierClass_2, 208, 0, 0, 0, 0, hkbComputeRotationToTargetModifierClass_Members, 7, hkbComputeRotationToTargetModifier_Default, 0, 0, 0);
+    hkClass_ctor(hkbComputeRotationToTargetModifierClass, "hkbComputeRotationToTargetModifier", hkbModifierClass, 208, 0, 0, 0, 0, hkbComputeRotationToTargetModifierClass_Members, 7, hkbComputeRotationToTargetModifier_Default, 0, 0, 0);
 }
 }   // namespace ns_init_hkbComputeRotationToTargetModifierClass
 
@@ -55,17 +55,17 @@ extern void (*hkbComputeRotationToTargetModifierTypeInfo_m_finishLoadedObjectFun
 extern void (*hkbComputeRotationToTargetModifierTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkbComputeRotationToTargetModifierTypeInfo_m_vtable;
 extern unsigned __int64 hkbComputeRotationToTargetModifierTypeInfo_m_size;
-extern char string_2018[];
-extern char string_2019[];
-void* getVtablehkbComputeRotationToTargetModifier_hkbComputeRotationToTargetModifierReflec();
+extern char str_hkbComputeRotationToTargetModifier[];
+extern char str_hkbComputeRotationToTargetModifier_2[];
+void* getVtablehkbComputeRotationToTargetModifier();
 void finishLoadedObjecthkbComputeRotationToTargetModifier();
 void cleanupLoadedObjecthkbComputeRotationToTargetModifier();
 
 void init_hkbComputeRotationToTargetModifierTypeInfo()
 {
-	void* pResult = getVtablehkbComputeRotationToTargetModifier_hkbComputeRotationToTargetModifierReflec();
-	hkbComputeRotationToTargetModifierTypeInfo = string_2018;
-	hkbComputeRotationToTargetModifierTypeInfo_m_scopedName = string_2019;
+	void* pResult = getVtablehkbComputeRotationToTargetModifier();
+	hkbComputeRotationToTargetModifierTypeInfo = str_hkbComputeRotationToTargetModifier;
+	hkbComputeRotationToTargetModifierTypeInfo_m_scopedName = str_hkbComputeRotationToTargetModifier_2;
 	hkbComputeRotationToTargetModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbComputeRotationToTargetModifier;
 	hkbComputeRotationToTargetModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbComputeRotationToTargetModifier;
 	hkbComputeRotationToTargetModifierTypeInfo_m_vtable = pResult;

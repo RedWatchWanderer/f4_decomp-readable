@@ -11,7 +11,7 @@ extern void BackgroundScreenModel_SetAttachedArtObject(BackgroundScreenModel *se
 extern void * BackgroundScreenModel_GetRenderer(BackgroundScreenModel *self);
 extern void Interface3D_Renderer_MainScreen_ClearLights(void *self);
 extern void BackgroundScreenModel_Hide(BackgroundScreenModel *self);
-extern void * BSResource_RHandleType_operator_assign_BGSGrassManager_2(void *self, void * apRhs);
+extern void * BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(void *self, void * apRhs);
 extern void Main_ForceUpgradeTextures(class NiAVObject * apRoot, bool aUndo, bool aWait);
 extern class HUDModeType const & HUDMode_QLoading();
 extern void SendHUDMessage_PopHudMode(class HUDModeType const & arHUDMode);
@@ -21,7 +21,7 @@ extern void ImageSpaceManager_SetOverrideLUTData(ImageSpaceManager *self, struct
 extern bool PowerArmor_QActorInPowerArmor(class Actor const & arActor);
 extern void BSPrecomputedVisibility_EnableCameraZShift(bool abEnable);
 extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(void * apEntry);
-extern void BSResource_EntryQueue_Push_BGSDeferredPathHelper(void *self, void * apEntry);
+extern void BSResource_EntryQueue_Push_NiNode(void *self, void * apEntry);
 
 class NiAVObject {
 public:
@@ -61,7 +61,7 @@ struct ReleaseQueue { EntryQueue Buckets[512]; volatile unsigned uiStep;
     void Push(void* entry, unsigned delay) {
         delay += uiStep;
         delay &= 511;
-        BSResource_EntryQueue_Push_BGSDeferredPathHelper(&Buckets[delay], entry);
+        BSResource_EntryQueue_Push_NiNode(&Buckets[delay], entry);
     }
 };
 struct ModelCache {
@@ -72,13 +72,13 @@ struct ModelDB {
     char databaseState[0x100];
     ModelCache cache;
 };
-extern ModelDB* BSTSingletonSDMBase_pinstanceS_4;
+extern ModelDB* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 extern void BSResource_EntryBucketQueue_Process_lambda_73303f84(ReleaseQueue*, ModelCache**);
 struct ModelHandle {
     void* entry;
     ~ModelHandle() {
         if (entry) {
-            ModelDB* db = BSTSingletonSDMBase_pinstanceS_4;
+            ModelDB* db = BSTSingletonSDMBase_pinstanceS_BSModelDB;
             void* releasing = entry;
             if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(releasing)) {
                 db->cache.releases.Push(releasing, 511);
@@ -98,7 +98,7 @@ public:
     ImageSpaceLUTData LUT;
     virtual ~LoadingMenu();
 };
-extern BackgroundScreenModel* BSTSingletonSDMBase_pinstanceS_119;
+extern BackgroundScreenModel* BSTSingletonSDMBase_pinstanceS_BackgroundScreenModel;
 extern bool LoadingMenu_bLoadingToMainMenu_S, LoadingMenu_bLoadingToNewGame_S, LoadingMenu_bSetToSpinnerOnly_S, LoadingMenu_bInitForegroundModel, VatsEffectControl_bAlwaysRenderMask, ImageSpaceEffectModMenu_UsePowerArmorColor;
 extern NiAVObject* LoadingMenu_spModel;
 extern ImageSpaceManager* ImageSpaceManager_pInstance;
@@ -107,16 +107,16 @@ extern Actor* pPlayer_2;
 // src: PC_PDB_2019 0x141296d40
 LoadingMenu::~LoadingMenu()
 {
-    if (BSTSingletonSDMBase_pinstanceS_119) {
-        BackgroundScreenModel_SetAttachedArtObject(BSTSingletonSDMBase_pinstanceS_119, 0);
-        Interface3D_Renderer_MainScreen_ClearLights(BackgroundScreenModel_GetRenderer(BSTSingletonSDMBase_pinstanceS_119));
+    if (BSTSingletonSDMBase_pinstanceS_BackgroundScreenModel) {
+        BackgroundScreenModel_SetAttachedArtObject(BSTSingletonSDMBase_pinstanceS_BackgroundScreenModel, 0);
+        Interface3D_Renderer_MainScreen_ClearLights(BackgroundScreenModel_GetRenderer(BSTSingletonSDMBase_pinstanceS_BackgroundScreenModel));
         if (!LoadingMenu_bLoadingToMainMenu_S)
-            BackgroundScreenModel_Hide(BSTSingletonSDMBase_pinstanceS_119);
+            BackgroundScreenModel_Hide(BSTSingletonSDMBase_pinstanceS_BackgroundScreenModel);
     }
     LoadingMenu_bLoadingToMainMenu_S = false;
     LoadingMenu_bLoadingToNewGame_S = false;
     if (LoadingMenu_bInitForegroundModel)
-        BSResource_RHandleType_operator_assign_BGSGrassManager_2(&hForegroundModel, 0);
+        BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(&hForegroundModel, 0);
     LoadingMenu_bInitForegroundModel = false;
     if (LoadingMenu_spModel) {
         Main_ForceUpgradeTextures(LoadingMenu_spModel, true, false);
@@ -132,7 +132,7 @@ LoadingMenu::~LoadingMenu()
     VatsEffectControl_Disable(true);
     VatsEffectControl_bAlwaysRenderMask = false;
     ImageSpaceManager_SetOverrideLUTData(ImageSpaceManager_pInstance, 0);
-    ModelCache* cache = &BSTSingletonSDMBase_pinstanceS_4->cache;
+    ModelCache* cache = &BSTSingletonSDMBase_pinstanceS_BSModelDB->cache;
     ReleaseQueue* queue = &cache->releases;
     for (unsigned i = 0; i < 512; ++i)
         BSResource_EntryBucketQueue_Process_lambda_73303f84(queue, &cache);

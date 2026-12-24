@@ -5,7 +5,7 @@
 #include <intrin.h>
 
 // @f4 0x1424538a0
-namespace ns_Scaleform_HashSetBase_RemoveAlt_Scaleform_GFx_Text_StyleKey {
+namespace ns_Scaleform_HashSetBase_RemoveAlt_StyleKey {
 namespace Scaleform {
 
 template <class T, int SID> struct AllocatorLH {};
@@ -198,10 +198,10 @@ void TargetHashSet::RemoveAlt<Scaleform::GFx::Text::StyleKey >(const Scaleform::
     e->Clear();
     pTable->EntryCount--;
 }
-}   // namespace ns_Scaleform_HashSetBase_RemoveAlt_Scaleform_GFx_Text_StyleKey
+}   // namespace ns_Scaleform_HashSetBase_RemoveAlt_StyleKey
 
 // @f4 0x142454990
-namespace ns_Scaleform_GFx_Text_StyleManager_ClearStyle_Scaleform_Render_Text_StyleManagerBase_KeyType_char_u_int64 {
+namespace ns_Scaleform_GFx_Text_StyleManager_ClearStyle_char {
 namespace Scaleform
 {
 class MemoryHeap
@@ -262,7 +262,7 @@ void StyleManager::ClearStyle(KeyType type, const char* name, uint64_t len)
 
 } }
 }
-}   // namespace ns_Scaleform_GFx_Text_StyleManager_ClearStyle_Scaleform_Render_Text_StyleManagerBase_KeyType_char_u_int64
+}   // namespace ns_Scaleform_GFx_Text_StyleManager_ClearStyle_char
 
 // @f4 0x142454a10
 namespace ns_Scaleform_GFx_Text_StyleManager_ClearStyles {

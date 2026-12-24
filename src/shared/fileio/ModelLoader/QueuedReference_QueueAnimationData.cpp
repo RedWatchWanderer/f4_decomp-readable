@@ -9,15 +9,15 @@
 #include <new>
 
 // The thread-local memory context the game switches around allocations.
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 class MemoryContext {
   public:
     unsigned saved;
-    explicit MemoryContext(unsigned context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContext() { etMemContextS_2 = saved; }
+    explicit MemoryContext(unsigned context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContext() { etMemContextS = saved; }
 };
 // A null buffer returns the shared empty string.
-extern const char string_2[];
+extern const char str_empty[];
 class FixedLengthMemoryManagementPol;
 template <class CharT, int N, class Pol> class BSStringT {
   public:
@@ -25,7 +25,7 @@ template <class CharT, int N, class Pol> class BSStringT {
     CharT *pString;
     uint16_t sLen;
     uint16_t sMaxLen;
-    const CharT *c_str() const { return pString ? pString : string_2; }
+    const CharT *c_str() const { return pString ? pString : str_empty; }
     uint32_t GetLength() const { return sLen == 0xffff ? (uint32_t)strlen(pString) : sLen; }
 };
 template <unsigned N>
@@ -175,7 +175,7 @@ struct SubgraphIdentifier {
     uint64_t ulIdentifier;
 };
 // The initializer receives only the address of the new identifier.
-extern void SubgraphIdentifier_ctor_void(SubgraphIdentifier *self);
+extern void SubgraphIdentifier_ctor_BSSubGraphDataTypes(SubgraphIdentifier *self);
 namespace BSSubBehaviorUtils {
 bool CreateID(const char *apProjectFilename, SubgraphIdentifier &arIdentifier);
 }
@@ -193,7 +193,7 @@ class AnimationClipDataSingleton {
     bool QueueSubgraphAndOffsetData(const SubgraphIdentifier &arIdentifierC,
                                     BShkbHkxDB::QueuedHandles &arQueuedHandles);
 };
-extern AnimationClipDataSingleton *BSTSingletonSDMBase_pinstanceS_18;
+extern AnimationClipDataSingleton *BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton;
 
 class BipedAnim {
   public:
@@ -296,12 +296,12 @@ void QueuedReference::QueueAnimationData(const NiPointer<TESObjectREFR> &aspHold
         Actor *pActor = AsActor(aspHolder.m_pObject);
         if (pActor) {
             SubgraphIdentifier identifier;
-            SubgraphIdentifier_ctor_void(&identifier);
+            SubgraphIdentifier_ctor_BSSubGraphDataTypes(&identifier);
             BSSubBehaviorUtils::CreateID(it.entry->QString(), identifier);
             queuedAnim.Get()->bWarnOnError = false;
             AnimationSpeedInformationSingleton::QueueSpeedInformationForSubgraph(identifier,
                                                                                  *queuedAnim.Get());
-            BSTSingletonSDMBase_pinstanceS_18->QueueSubgraphAndOffsetData(identifier, *queuedAnim.Get());
+            BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton->QueueSubgraphAndOffsetData(identifier, *queuedAnim.Get());
             queuedAnim.Get()->bWarnOnError = true;
         }
     }

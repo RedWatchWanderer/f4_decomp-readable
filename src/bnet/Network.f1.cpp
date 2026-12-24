@@ -13,31 +13,31 @@
 
 // @f4 0x1425f12a0
 namespace ns_bnet_Network_ctor {
-extern const char string_2798[];
+extern const char str_One_or_more_Network_thread_creation_fail[];
 extern "C" __declspec(dllimport) __int64 _Xtime_get_ticks();
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void *);
 extern const char *bnet_Network_MAX_PUMP_EXECUTION_TIME_MS_DYN_VAR_NAME;
 extern void bnet_impl_Mutex_lock(void *), bnet_impl_Mutex_unlock(void *);
 extern size_t bnet_impl_StringUtil_CodePointLength_char(const char *);
-extern void bnet_impl_detail_FixedString_Append_BSBethesdaPlatform_3(void *, const char *, size_t);
-extern void bnet_impl_detail_FixedString_Append_7(void *, const char *);
-extern void bnet_impl_FixedVector_push_back_bnet_BNetErrorResult(void *, const void *);
+extern void bnet_impl_detail_FixedString_Append_char_256_0_uint64(void *, const char *, size_t);
+extern void bnet_impl_detail_FixedString_Append_char_257_0(void *, const char *);
+extern void bnet_impl_FixedVector_push_back_BNetErrorResult(void *, const void *);
 extern void bnet_Network_JobThread(void *);
-extern void bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_ctor(void *), bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor_2(void *);
-extern void bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_ctor_2(void *), bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor(void *);
+extern void bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_ctor_BaseCallback(void *), bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor_BaseCallback(void *);
+extern void bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_ctor_Job(void *), bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor_Job(void *);
 typedef void (*SlotOperation)(void *);
 extern void eh_vector_constructor_iterator(void *, size_t, int, SlotOperation, SlotOperation);
-extern const void *bnet_ProducerConsumerQueue_vftable[], *bnet_ProducerConsumerQueue_vftable_2[];
+extern const void *bnet_ProducerConsumerQueue_vftable_BaseCallback[], *bnet_ProducerConsumerQueue_vftable_Job[];
 
 extern void bnet_impl_Mutex_dtor(void *);
 extern void bnet_Network_PlatformNetworkHandler_dtor(void *);
 extern void bnet_Network_NetworkLoopArrayAllocator_dtor(void *);
-extern void bnet_impl_Array_dtor(void *);
+extern void bnet_impl_Array_dtor_NetworkLoop(void *);
 extern void bnet_SDKInternalErrorCB_dtor(void *);
 extern void bnet_Network_ThreadContainer_dtor(void *);
 extern void bnet_AcquirableFreeLessHeap_dtor(void *);
 extern void std_weak_ptr_HINSTANCE_dtor(void *);
-extern void bnet_impl_FixedVector_dtor_5(void *);
+extern void bnet_impl_FixedVector_dtor_BNetErrorResult(void *);
 extern void bnet_Optional_std_chrono_duration_int64_std_ratio_1_1000_1_dtor(void *);
 extern void bnet_ConfigurationVariable_int_dtor(void *);
 
@@ -76,7 +76,7 @@ struct FixedText {
     char buffer[256];
     FixedText(const char *s) : size(0) {
         buffer[0] = 0;
-        bnet_impl_detail_FixedString_Append_BSBethesdaPlatform_3(this, s, bnet_impl_StringUtil_CodePointLength_char(s));
+        bnet_impl_detail_FixedString_Append_char_256_0_uint64(this, s, bnet_impl_StringUtil_CodePointLength_char(s));
     }
 };
 struct EndpointPath {
@@ -86,7 +86,7 @@ struct EndpointPath {
     // Q14: Bind the source pointer before clearing the destination.
     EndpointPath(const char *const &path) : size(0) {
         buffer[0] = 0;
-        bnet_impl_detail_FixedString_Append_7(this, path);
+        bnet_impl_detail_FixedString_Append_char_257_0(this, path);
     }
 };
 struct Error {
@@ -98,7 +98,7 @@ struct Errors {
     size_t count;
     char storage[0x348];
     Errors() : first(0), last(0), limit(0), count(0) {}
-    ~Errors() { bnet_impl_FixedVector_dtor_5(this); }
+    ~Errors() { bnet_impl_FixedVector_dtor_BNetErrorResult(this); }
 };
 struct Rate {
     double seconds;
@@ -160,29 +160,29 @@ template <bool Jobs> struct Queue : QueueBase<Jobs> {
         int64_t storage[8];
     } buffers[2];
     Queue() {
-        this->vtable = Jobs ? bnet_ProducerConsumerQueue_vftable_2 : bnet_ProducerConsumerQueue_vftable;
+        this->vtable = Jobs ? bnet_ProducerConsumerQueue_vftable_Job : bnet_ProducerConsumerQueue_vftable_BaseCallback;
         index = 0;
-        eh_vector_constructor_iterator(buffers, sizeof(Buffer), 2, Jobs ? bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_ctor_2 : bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_ctor,
-                      Jobs ? bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor : bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor_2);
+        eh_vector_constructor_iterator(buffers, sizeof(Buffer), 2, Jobs ? bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_ctor_Job : bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_ctor_BaseCallback,
+                      Jobs ? bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor_Job : bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor_BaseCallback);
     }
     ~Queue();
 };
-struct LoopContext_bnet_ConnectionInfo_ctor_bnet_ConnectionInfo {
+struct LoopContext_bnet_ConnectionInfo_ctor {
     char slots[0xd028];
-    LoopContext_bnet_ConnectionInfo_ctor_bnet_ConnectionInfo(const void *);
-    ~LoopContext_bnet_ConnectionInfo_ctor_bnet_ConnectionInfo() { bnet_Network_NetworkLoopArrayAllocator_dtor(this); }
+    LoopContext_bnet_ConnectionInfo_ctor(const void *);
+    ~LoopContext_bnet_ConnectionInfo_ctor() { bnet_Network_NetworkLoopArrayAllocator_dtor(this); }
 };
-struct LoopContext : LoopContext_bnet_ConnectionInfo_ctor_bnet_ConnectionInfo {
+struct LoopContext : LoopContext_bnet_ConnectionInfo_ctor {
     int mode, threads;
     Network *jobs, *connections, *callbacks;
     LoopContext(const void *slots, const BNetOption &config, Network *network)
-        : LoopContext_bnet_ConnectionInfo_ctor_bnet_ConnectionInfo(slots), mode(config.m_systemActivationSettings),
+        : LoopContext_bnet_ConnectionInfo_ctor(slots), mode(config.m_systemActivationSettings),
           threads(config.m_threadSleepTime), jobs(network), connections(network), callbacks(network) {}
 };
-struct NetworkLoop_bnet_impl_Array_ctor_u_int64_bnet_Network_NetworkLoopArrayAllocator {
+struct bnet_impl_Array_ctor_NetworkLoop_ {
     char state[0xd058];
-    NetworkLoop_bnet_impl_Array_ctor_u_int64_bnet_Network_NetworkLoopArrayAllocator(size_t, const LoopContext &);
-    ~NetworkLoop_bnet_impl_Array_ctor_u_int64_bnet_Network_NetworkLoopArrayAllocator() { bnet_impl_Array_dtor(this); }
+    bnet_impl_Array_ctor_NetworkLoop_(size_t, const LoopContext &);
+    ~bnet_impl_Array_ctor_NetworkLoop_() { bnet_impl_Array_dtor_NetworkLoop(this); }
 };
 class SDKInternalErrorCB {
   public:
@@ -209,10 +209,10 @@ template <class T> struct ThreadVector {
         count = 0;
     }
 };
-struct bnet_Network_ThreadContainer_ThreadOptions_ctor_ {
+struct bnet_Network_ThreadContainer_ThreadOptions_ctor_FixedVector_ {
     ThreadVector<size_t> masks;
     ThreadVector<int> priorities;
-    bnet_Network_ThreadContainer_ThreadOptions_ctor_(const void *, const void *);
+    bnet_Network_ThreadContainer_ThreadOptions_ctor_FixedVector_(const void *, const void *);
 };
 struct ThreadEntry {
     char handle[0x18];
@@ -238,13 +238,13 @@ struct bnet_Network_ThreadContainer_ctor_ {
         const ThreadRange view = {count, entries};
         const ThreadEntry *it = findError(view.begin(), view.end());
         if (it != view.end()) {
-            Error error = {it->error, string_2798};
+            Error error = {it->error, str_One_or_more_Network_thread_creation_fail};
             Guard guard(&errorsLock);
-            bnet_impl_FixedVector_push_back_bnet_BNetErrorResult(&errors, &error);
+            bnet_impl_FixedVector_push_back_BNetErrorResult(&errors, &error);
         }
     }
-    bnet_Network_ThreadContainer_ctor_(void (*)(void *), NetworkLoop_bnet_impl_Array_ctor_u_int64_bnet_Network_NetworkLoopArrayAllocator *,
-                                  const bnet_Network_ThreadContainer_ThreadOptions_ctor_ &);
+    bnet_Network_ThreadContainer_ctor_(void (*)(void *), bnet_impl_Array_ctor_NetworkLoop_ *,
+                                  const bnet_Network_ThreadContainer_ThreadOptions_ctor_FixedVector_ &);
     ~bnet_Network_ThreadContainer_ctor_() { bnet_Network_ThreadContainer_dtor(this); }
 };
 struct AtomicCount {
@@ -280,7 +280,7 @@ class Network : public IDispenser<Job>, public IHttpConnectionProvider, public I
     void *currentJob;
     bnet_impl_Mutex_ctor_ jobsLock;
     LoopContext context;
-    NetworkLoop_bnet_impl_Array_ctor_u_int64_bnet_Network_NetworkLoopArrayAllocator loop;
+    bnet_impl_Array_ctor_NetworkLoop_ loop;
     SDKInternalErrorCB service;
     SDKTerminatedCB *user;
     AtomicCount stopping, stopped;
@@ -312,7 +312,7 @@ Network::Network(ConnectionInfo &&connectionInfo, const BNetOption &config, SDKI
       context(&connectionInfo, config, this), loop(config.getLoopCount(), context),
       service(static_cast<SDKInternalErrorCB &&>(other)), user(opaque),
       workers(bnet_Network_JobThread, &loop,
-              bnet_Network_ThreadContainer_ThreadOptions_ctor_(config.m_threadAffinities, config.m_threadPriorities)),
+              bnet_Network_ThreadContainer_ThreadOptions_ctor_FixedVector_(config.m_threadAffinities, config.m_threadPriorities)),
       heap(0x300000), maxRetries(bnet_Network_MAX_PUMP_EXECUTION_TIME_MS_DYN_VAR_NAME, 10), callbacks(&callbackQueue),
       enableCallbacks(config.m_ignoreSslCertificate), startTicks(_Xtime_get_ticks()),
       endpoint(config.persistentUserIdText), simulateFailures(config.m_enableSimulatedNetworkFailures),
@@ -469,12 +469,12 @@ struct EntryCatalog
     EntryPayload* bnet_Network_GetConnectionProvider(uint32_t identifier);
 };
 
-void bnet_Logger_Log_bnet_BdkNetworkLogT_bnet_LoggerSeverity_char(int level, const char* message);
+void bnet_Logger_Log_bnet_BdkNetworkLogT_char(int level, const char* message);
 
 extern void* bnet_Logger_s_logFct;
 extern int bnet_Logger_s_minSeverity;
 extern int bnet_Logger_s_maxDetail;
-extern const char string_2799[];
+extern const char str_No_connection_provider_running_on_reques[];
 
 // src: reasoned identifier lookup with first-entry fallback.
 EntryPayload* EntryCatalog::bnet_Network_GetConnectionProvider(uint32_t identifier)
@@ -488,7 +488,7 @@ EntryPayload* EntryCatalog::bnet_Network_GetConnectionProvider(uint32_t identifi
     }
 
     if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 5 && bnet_Logger_s_maxDetail >= 0)
-        bnet_Logger_Log_bnet_BdkNetworkLogT_bnet_LoggerSeverity_char(5, string_2799);
+        bnet_Logger_Log_bnet_BdkNetworkLogT_char(5, str_No_connection_provider_running_on_reques);
 
     LookupEntry* fallback = entries;
     return fallback ? reinterpret_cast<EntryPayload*>(&fallback->payload) : nullptr;
@@ -581,7 +581,7 @@ public:
 extern void* bnet_Logger_s_logFct;          // the log sink, when one is set
 extern int bnet_Logger_s_minSeverity;            // the most severe level that is logged
 extern int bnet_Logger_s_maxDetail;            // the logging threshold
-extern const char string_2710[];   // the library's log category
+extern const char str_FixedString_Warning_s_Add_BNET_FIXED_STR[];   // the library's log category
 
 namespace bnet {
 namespace _impl {
@@ -652,7 +652,7 @@ void FixedString<T, N, B1, B2, TAllocator>::Append(const T* apText, unsigned __i
 {
     if (!apText) {
         if (auiLength && bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= kLoggerSeverity_Error && bnet_Logger_s_maxDetail >= 0)
-            Logger::Log<BdkMemoryLogT>(kLoggerSeverity_Error, string_2710, "Appending FixedString with nullptr");
+            Logger::Log<BdkMemoryLogT>(kLoggerSeverity_Error, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Appending FixedString with nullptr");
         return;
     }
     if (!auiLength)
@@ -711,7 +711,7 @@ struct BNetErrorInfo {
 struct ErrorQueue {
     bnet::BNetErrorInfo* begin() { return !kHeap.empty() ? &*kHeap.begin() : reinterpret_cast<bnet::BNetErrorInfo*>(acStatic); }
     bool empty() const { return uiCount == 0; }
-    bnet::BNetErrorInfo* bnet_impl_FixedVector_erase_bnet_BNetErrorResult(bnet::BNetErrorInfo* apWhere);   // erase
+    bnet::BNetErrorInfo* bnet_impl_FixedVector_erase_2(bnet::BNetErrorInfo* apWhere);   // erase
 
     std::vector<bnet::BNetErrorInfo, bnet::_impl::StdAllocator<bnet::BNetErrorInfo> > kHeap;
     unsigned __int64 uiCount;
@@ -820,7 +820,7 @@ void Network::bnet_Network_Pump()
         bnet::_impl::MutexLock kLock(&kErrorMutex);
         while (!kErrors.empty()) {
             bnet::BNetErrorInfo kError(std::move(*kErrors.begin()));
-            kErrors.bnet_impl_FixedVector_erase_bnet_BNetErrorResult(kErrors.begin());
+            kErrors.bnet_impl_FixedVector_erase_2(kErrors.begin());
             if (pListener) {
                 pListener->uiLastErrorCode = kError.uiCode;
                 pListener->SetError(kError);

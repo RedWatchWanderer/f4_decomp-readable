@@ -125,7 +125,7 @@ uint32_t * DetectionFormulaData_ctor(uint32_t *argument1)
 }   // namespace ns_DetectionFormulaData_ctor
 
 // @f4 0x140f5f5d0
-namespace ns_DetectionData_ctor_void {
+namespace ns_DetectionData_ctor_DetectionDefs {
 class NiPoint3
 {
 public:
@@ -145,7 +145,7 @@ public:
     }
 };
 
-extern NiPoint3 NiPoint3_ZERO_2;
+extern NiPoint3 NiPoint3_ZERO;
 
 // Search record built on the stack by its owner.
 struct TargetRecord
@@ -164,11 +164,11 @@ struct TargetRecord
     int16_t maxLevel;
     uint32_t count;
 
-    TargetRecord* DetectionData_ctor_void();
+    TargetRecord* DetectionData_ctor_DetectionDefs();
 };
 
 // Constructor body: clears the record with the lowest score, unit scale, the default position and -1000 levels.
-TargetRecord* TargetRecord::DetectionData_ctor_void()
+TargetRecord* TargetRecord::DetectionData_ctor_DetectionDefs()
 {
     id = 0;
     float* slot = &score;
@@ -181,10 +181,10 @@ TargetRecord* TargetRecord::DetectionData_ctor_void()
     unk68 = 0;
     active = false;
     pending = false;
-    position = NiPoint3_ZERO_2;
+    position = NiPoint3_ZERO;
     minLevel = -1000;
     maxLevel = -1000;
     count = 0;
     return this;
 }
-}   // namespace ns_DetectionData_ctor_void
+}   // namespace ns_DetectionData_ctor_DetectionDefs

@@ -5,10 +5,10 @@
 #include <intrin.h>
 
 // @f4 0x14179ee00
-namespace ns_hknpShapeQueryInterface_queryPoint_hknpHybridBroadPhase {
+namespace ns_hknpShapeQueryInterface_queryPoint_hknpQueryFilterData {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long hkMonitorStream_m_instance;
-extern const char string_92[];
+extern const char str_Et[];
 
 struct hkMonitorStream {
     struct TimerCommand {
@@ -140,9 +140,9 @@ void hknpShapeQueryInterface::queryPoint(hknpCollisionQueryContext* context, con
     targetInfo.m_convexRadius = shape.getConvexRadius();
     collector->limitEarlyOutThreshold(query.m_maxDistance);
     shape.queryPointImpl(context, query, filter, targetInfo, collector);
-    monitor->recordTimer(string_92);
+    monitor->recordTimer(str_Et);
 }
-}   // namespace ns_hknpShapeQueryInterface_queryPoint_hknpHybridBroadPhase
+}   // namespace ns_hknpShapeQueryInterface_queryPoint_hknpQueryFilterData
 
 // @f4 0x14179ef90
 namespace ns_recomputeLeafCSpaces {

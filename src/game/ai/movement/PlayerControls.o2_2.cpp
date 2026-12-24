@@ -122,7 +122,7 @@ class BSInputEventReceiver;
 class BSInputEventQueue;
 
 // Singleton instance pointer of BSInputEventQueue (BSTSingletonSDM::QInstancePtr's static pinstanceS).
-extern BSInputEventQueue* BSTSingletonSDMBase_pinstanceS_120;
+extern BSInputEventQueue* BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
 
 // src: PC_PDB_2019 0x141b2d300, 0x141b2d3a0
 class BSInputEventQueue
@@ -132,7 +132,7 @@ public:
     void RestartTimeCount(BSInputEventReceiver& arReceiver);
 
     // Q14: models BSTSingletonSDMBase::QInstancePtr() -> QInstance() returning T* via T*&.
-    static BSInputEventQueue*& QInstancePtr() { return BSTSingletonSDMBase_pinstanceS_120; }
+    static BSInputEventQueue*& QInstancePtr() { return BSTSingletonSDMBase_pinstanceS_BSInputEventQueue; }
     static BSInputEventQueue* QInstance() { return QInstancePtr(); }
 };
 
@@ -232,14 +232,14 @@ public:
 class PlayerCamera;
 
 // Singleton instance pointer of PlayerCamera (BSTSingletonSDM::QInstancePtr's static pinstanceS).
-extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_6;
+extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 
 // src: PDB 1.10.155 (class PlayerCamera; BSInputEventReceiver secondary base at +0x38)
 class PlayerCamera : public TESCamera, public BSInputEventReceiver
 {
 public:
     // Q14: models BSTSingletonSDMBase::QInstancePtr() -> QInstance() returning T* via T*&.
-    static PlayerCamera*& QInstancePtr() { return BSTSingletonSDMBase_pinstanceS_6; }
+    static PlayerCamera*& QInstancePtr() { return BSTSingletonSDMBase_pinstanceS_PlayerCamera; }
     static PlayerCamera* QInstance() { return QInstancePtr(); }
 };
 

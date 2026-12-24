@@ -68,7 +68,7 @@ extern NiQuaternion NiInterpolator_INVALID_QUATERNION; // NiQuaternion::IDENTITY
 extern float        NiBlendInterpolator_INVALID_TIME; // INVALID_TIME (-FLT_MAX)
 
 // src: modding community (NiInterpolator; Update(float, NiObjectNET*, NiQuaternion&) in slot 43)
-class NiInterpolator_141c32fe0
+class LocalNiInterpolator
 {
 public:
     virtual void Unk00();
@@ -125,7 +125,7 @@ struct QuaternionEvaluator
     uint8_t                   unk00[0x18];
     uint8_t                   flags;        // 0x18, bit 0: use the fixed time
     uint8_t                   unk19[0xF];
-    NiInterpolator_141c32fe0* interpolator; // 0x28
+    LocalNiInterpolator* interpolator; // 0x28
     uint8_t                   unk30[4];
     float                     fixedTime;    // 0x34
     uint8_t                   unk38[0x10];

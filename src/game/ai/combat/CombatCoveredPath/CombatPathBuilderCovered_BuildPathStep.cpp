@@ -590,7 +590,7 @@ inline float Square(float afValue) { return afValue * afValue; }
 struct PathLocationCapture;
 extern "C" void BSTArray_BSPathingNode_BSTArrayHeapAllocator_ForEach_lambda_5f967448(void* apArray, const PathLocationCapture& apLambda);
 extern "C" unsigned char BSNavmeshRaycast_Cast_FindMatchingEdgeFunctorUseHandles_lambda_154e0a9a(void* apRaycast, void* apArgument, void* apFunctor, void* apEdgeLocation);
-extern "C" void* CombatNavmeshSearchT_QSearchPolicy_CombatCoveredPath(void* apSearch);
+extern "C" void* CombatNavmeshSearchT_QSearchPolicy_CombatPathingSearchPolicyCovered(void* apSearch);
 extern "C" unsigned int BSTArray_BSPathingNode_BSTArrayHeapAllocator_Add(void* apArray, const void* apNode);
 
 struct PathLocationCapture
@@ -746,7 +746,7 @@ void CombatPathBuilderCovered::BuildPathStep()
         float fSegmentLength = rSegment.second;
         CombatNavmeshSearchT<CombatPathingGoalPolicyCovered, CombatPathingSearchPolicyCovered> navmeshSearch(this, spRequest);
 
-        CombatPathingSearchPolicyCovered* pSearchPolicy = static_cast<CombatPathingSearchPolicyCovered*>(CombatNavmeshSearchT_QSearchPolicy_CombatCoveredPath(&navmeshSearch));
+        CombatPathingSearchPolicyCovered* pSearchPolicy = static_cast<CombatPathingSearchPolicyCovered*>(CombatNavmeshSearchT_QSearchPolicy_CombatPathingSearchPolicyCovered(&navmeshSearch));
         pSearchPolicy->unknown018 = startLocation.Location;
         pSearchPolicy->unknown024 = rSegment.first.GetZAngleFromVector();
 

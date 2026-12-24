@@ -16,11 +16,11 @@ class IOManager;
 // The member returns its handle through storage supplied after the object pointer.
 extern Handle *TESObjectREFR_GetHandle(TESObjectREFR *, Handle *);
 extern void *operator_new(size_t);
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
     unsigned previous;
-    MemoryContext(unsigned category) : previous(etMemContextS_2) { etMemContextS_2 = category; }
-    ~MemoryContext() { etMemContextS_2 = previous; }
+    MemoryContext(unsigned category) : previous(etMemContextS) { etMemContextS = category; }
+    ~MemoryContext() { etMemContextS = previous; }
 };
 struct ReferenceVTable {
     void *formMethods[0x4b];
@@ -42,8 +42,8 @@ struct UIState {
 };
 extern TESObjectREFR *TESObjectREFR_pPlayerRefr;
 extern IOManager *pIOManager_2;
-extern UIState *BSTSingletonSDMBase_pinstanceS_26;
-extern MainState *pSaveLoadGame_2;
+extern UIState *BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
+extern MainState *pSaveLoadGame;
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 class QueuedFile {
@@ -111,14 +111,14 @@ static inline QueuedCharacter *CreateQueuedCharacter(const Handle &key, const IO
 }
 extern bool TESObjectCELL_IsCombinedObjectRef(TESObjectCELL const *self, class TESObjectREFR const &arRef);
 extern void TESObjectREFR_AdjustQueuePriority(TESObjectREFR *self, IO_TASK_PRIORITY &aerPriority);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int &aiCRC, unsigned int auiData, unsigned int aInitialValue);
+extern void BSCRC32_GenerateCRC_2(unsigned int &aiCRC, unsigned int auiData, unsigned int aInitialValue);
 struct QueueTable;
 struct QueueEntry;
 typedef NiPointer<QueuedReference> QueuedPointer;
 struct NoOpPreviousValueFunctor {};
 extern bool BSTScatterTableKernel_SetAt_ModelLoader(QueueTable *, QueueEntry *, unsigned, const Handle &, const QueuedPointer &,
                           NoOpPreviousValueFunctor &);
-extern void BSTScatterTableBase_Rehash_ModelLoader(void *self);
+extern void BSTScatterTableBase_Rehash_QueuedReference(void *self);
 extern unsigned int IOManager_GetThreadID(IOManager const *self);
 extern void QueuedFile_QueueMe(QueuedFile *self);
 extern void TESObjectCELL_IncQueuedRefCount(TESObjectCELL *self);
@@ -148,7 +148,7 @@ struct QueueTable {
     QueueEntry *entries;
     __forceinline QueueEntry *Find(const Handle &key) {
         unsigned hash;
-        BSCRC32_GenerateCRC_u_int_u_int_u_int(hash, key.iBits, 0);
+        BSCRC32_GenerateCRC_2(hash, key.iBits, 0);
         QueueEntry *match = 0;
         if (entries) {
             QueueEntry *entry = &entries[hash & (capacity - 1)];
@@ -173,14 +173,14 @@ struct QueueTable {
     }
     __forceinline void SetAt(const Handle &key, const QueuedPointer &value) {
         unsigned hash;
-        BSCRC32_GenerateCRC_u_int_u_int_u_int(hash, key.iBits, 0);
+        BSCRC32_GenerateCRC_2(hash, key.iBits, 0);
         unsigned hashValue = hash;
         NoOpPreviousValueFunctor handler;
         while (!BSTScatterTableKernel_SetAt_ModelLoader(this, entries, hashValue, key, value, handler))
-            BSTScatterTableBase_Rehash_ModelLoader(this);
+            BSTScatterTableBase_Rehash_QueuedReference(this);
     }
 };
-extern QueueEntry *BSTScatterTableKernel_GetNewEntry_ModelLoader(QueueTable *, QueueEntry *);
+extern QueueEntry *BSTScatterTableKernel_GetNewEntry_QueuedReference(QueueTable *, QueueEntry *);
 
 // SetAt receives the table kernel as its first argument and the value handler last.
 // @f4-second-body 0x1400e8d80
@@ -205,10 +205,10 @@ bool BSTScatterTableKernel_SetAt_ModelLoader(QueueTable *self, QueueEntry *apTab
                 entry = entry->next;
             } while (entry != self->sentinel);
             if (!inserted) {
-                QueueEntry *fresh = BSTScatterTableKernel_GetNewEntry_ModelLoader(self, apTable);
+                QueueEntry *fresh = BSTScatterTableKernel_GetNewEntry_QueuedReference(self, apTable);
                 if (fresh) {
                     unsigned hash;
-                    BSCRC32_GenerateCRC_u_int_u_int_u_int(hash, target->key.iBits, 0);
+                    BSCRC32_GenerateCRC_2(hash, target->key.iBits, 0);
                     QueueEntry *home = &apTable[hash & (self->capacity - 1)];
                     if (target == home) {
                         new (fresh) QueueEntry(target->next, aKey, aValue);
@@ -245,7 +245,7 @@ void ModelLoader::QueueReference(TESObjectREFR *apRef, IO_TASK_PRIORITY aePriori
                                  bool abAllowQueueReferenceQueuing) {
     Handle ahRef;
     TESObjectREFR_GetHandle(apRef, &ahRef);
-    if (pSaveLoadGame_2->TestBit(1) && !pSaveLoadGame_2->TestBit(3))
+    if (pSaveLoadGame->TestBit(1) && !pSaveLoadGame->TestBit(3))
         return;
     if (ReferenceMethods(apRef)->IsProjectile(apRef))
         return;
@@ -287,7 +287,7 @@ void ModelLoader::QueueReference(TESObjectREFR *apRef, IO_TASK_PRIORITY aePriori
         if (abAllowQueueReferenceQueuing) {
             unsigned thread = GetCurrentThreadId();
             delay = (thread != IOManager_GetThreadID(pIOManager_2) || (apRef->cFormType == 0x41 ? apRef : 0)) &&
-                    !(BSTSingletonSDMBase_pinstanceS_26->numPausesGame > 0);
+                    !(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->numPausesGame > 0);
         }
         if (delay)
             DelayedQueue.kernel.SetAt(ahRef, spqueuedReference);

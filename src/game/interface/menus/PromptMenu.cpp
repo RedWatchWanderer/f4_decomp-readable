@@ -9,8 +9,8 @@
 // @f4 0x140ba8aa0
 namespace ns_IPromptMenuRequest_ctor {
 extern float fPrompt_DurationSecs_uValue_str;
-extern void BSFixedString_ctor_void(void* text);
-extern void BSFixedStringCS_ctor_void(void* text);
+extern void BSFixedString_ctor(void* text);
+extern void BSFixedStringCS_ctor(void* text);
 struct PromptRequestReferenceCount
 {
     unsigned int references;
@@ -29,8 +29,8 @@ public:
 // src: RTTI IPromptMenuRequest identifies the initialized request interface.
 IPromptMenuRequest::IPromptMenuRequest()
 {
-    BSFixedString_ctor_void(&title);
-    BSFixedStringCS_ctor_void(&message);
+    BSFixedString_ctor(&title);
+    BSFixedStringCS_ctor(&message);
     timeout = fPrompt_DurationSecs_uValue_str;
     active = false;
 }
@@ -170,33 +170,33 @@ extern "C" int PromptMenu_ProcessEvent(void* self, void** other)
 }   // namespace ns_PromptMenu_ProcessEvent
 
 // @f4 0x140ba9610
-namespace ns_lambda_4bc8a9b2_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_PromptMenu_lambda_4bc8a9b2_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_4bc8a9b2_operator_call(unsigned int* apValue, void** appObject)
+bool PromptMenu_lambda_4bc8a9b2_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_4bc8a9b2_operator_call
+}   // namespace ns_PromptMenu_lambda_4bc8a9b2_operator_call
 
 // @f4 0x140ba9690
-namespace ns_lambda_5688f077_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_PromptMenu_lambda_5688f077_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_5688f077_operator_call(unsigned int* apValue, void** appObject)
+bool PromptMenu_lambda_5688f077_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_5688f077_operator_call
+}   // namespace ns_PromptMenu_lambda_5688f077_operator_call
 
 // @f4 0x140ba9720
-namespace ns_lambda_a1cf9fd7_operator_call {
+namespace ns_PromptMenu_lambda_a1cf9fd7_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -204,26 +204,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_a1cf9fd7_operator_call(void* context, ManagedObject* const& object)
+bool PromptMenu_lambda_a1cf9fd7_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_a1cf9fd7_operator_call
+}   // namespace ns_PromptMenu_lambda_a1cf9fd7_operator_call
 
 // @f4 0x140ba9770
-namespace ns_lambda_a1cf9fd7_helper_func_cdecl {
+namespace ns_PromptMenu_lambda_a1cf9fd7_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -231,55 +231,55 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_a1cf9fd7_helper_func_cdecl(ManagedObject* const& object)
+bool PromptMenu_lambda_a1cf9fd7_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_a1cf9fd7_helper_func_cdecl
+}   // namespace ns_PromptMenu_lambda_a1cf9fd7_helper_func_cdecl
 
 // @f4 0x140ba97f0
-namespace ns_lambda_cb9a9228_operator_call {
+namespace ns_PromptMenu_lambda_cb9a9228_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_cb9a9228_operator_call(void*, void** handle)
+bool PromptMenu_lambda_cb9a9228_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_cb9a9228_operator_call
+}   // namespace ns_PromptMenu_lambda_cb9a9228_operator_call
 
 // @f4 0x140ba9810
-namespace ns_lambda_cb9a9228_helper_func_cdecl {
+namespace ns_PromptMenu_lambda_cb9a9228_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
 
-extern EventSource* BSTSingletonSDMBase_pinstanceS_2;
+extern EventSource* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool lambda_cb9a9228_helper_func_cdecl(EventSink* sink)
+bool PromptMenu_lambda_cb9a9228_helper_func_cdecl(EventSink* sink)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, sink);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
     return true;
 }
-}   // namespace ns_lambda_cb9a9228_helper_func_cdecl
+}   // namespace ns_PromptMenu_lambda_cb9a9228_helper_func_cdecl
 
 // @f4 0x140ba9930
-namespace ns_BSGFxObject_make_unique_ptr_PromptMenu {
+namespace ns_BSGFxObject_make_unique_ptr_Value_36 {
 struct Object {
     virtual void* Destroy(uint32_t flags);
 };
@@ -308,17 +308,17 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool flag);
-Object* BSGFxShaderFXTarget_ctor_Scaleform_GFx_Value_char(void* memory, void* first, void* second);
+Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
-void BSGFxObject_make_unique_ptr_PromptMenu(Holder* target, void* first, void* second)
+void BSGFxObject_make_unique_ptr_Value_36(Holder* target, void* first, void* second)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    target->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Scaleform_GFx_Value_char(memory, first, second) : 0));
+    target->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, first, second) : 0));
 }
-}   // namespace ns_BSGFxObject_make_unique_ptr_PromptMenu
+}   // namespace ns_BSGFxObject_make_unique_ptr_Value_36
 
 // @f4 0x140ba9a10
 namespace ns_TMenuFactory_PromptMenu_g_pPromptMenuNameA_ctor {
@@ -328,7 +328,7 @@ struct Menu;
 struct Registration;
 struct Argument;
 
-extern UI* BSTSingletonSDMBase_pinstanceS_26;
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern UIPool BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
 UI* UI_ctor(UIPool* pool);
 Menu* TMenuFactory_PromptMenu_g_pPromptMenuNameA_CreateMenu(Argument* argument);
@@ -337,9 +337,9 @@ void UI_RegisterMenu(UI* ui, const char* name, Menu* (*create)(Argument*), Argum
 // Registers the PromptMenu creator with the UI, creating the UI on first use.  src: STRING "PromptMenu"
 Registration* TMenuFactory_PromptMenu_g_pPromptMenuNameA_ctor(Registration* registration, Argument* argument)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_26)
-        BSTSingletonSDMBase_pinstanceS_26 = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
-    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_26, "PromptMenu", TMenuFactory_PromptMenu_g_pPromptMenuNameA_CreateMenu, argument);
+    if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
+        BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "PromptMenu", TMenuFactory_PromptMenu_g_pPromptMenuNameA_CreateMenu, argument);
     return registration;
 }
 }   // namespace ns_TMenuFactory_PromptMenu_g_pPromptMenuNameA_ctor
@@ -347,12 +347,12 @@ Registration* TMenuFactory_PromptMenu_g_pPromptMenuNameA_ctor(Registration* regi
 // @f4 0x140ba9aa0
 namespace ns_PromptMenuData_ctor {
 extern uint8_t PromptMenuData_vftable[];
-void UIMessage_ctor_void();
+void UIMessage_ctor();
 
 uint64_t * PromptMenuData_ctor(uint64_t *argument1,int64_t argument2)
 
 {
-  UIMessage_ctor_void();
+  UIMessage_ctor();
   *argument1 = (uint64_t)PromptMenuData_vftable;
   argument1[3] = argument2;
   if (argument2 != 0) {
@@ -542,19 +542,19 @@ void* PromptMenuData_scalar_deleting_dtor(Object* apArg1, int apArg2)
 }   // namespace ns_PromptMenuData_scalar_deleting_dtor
 
 // @f4 0x140ba9d10
-namespace ns_BSTValueEventSink_SaveLoadMessageStringEvent_CopyEventData_void {
+namespace ns_BSTValueEventSink_SaveLoadMessageStringEvent_CopyEventData_PromptMenu {
 // src: PDB 1.10.155
 
-extern "C" void BSFixedStringCS_ctor_BSFixedString(void* dst, const void* src);
-extern "C" void BSFixedString_ctor_BSFixedString(void* dst, const void* src);
+extern "C" void BSFixedStringCS_ctor_2(void* dst, const void* src);
+extern "C" void BSFixedString_ctor_2(void* dst, const void* src);
 
 struct StrA {
     uint64_t val;
-    void CopyFrom(const StrA& o) { BSFixedStringCS_ctor_BSFixedString(this, &o); }
+    void CopyFrom(const StrA& o) { BSFixedStringCS_ctor_2(this, &o); }
 };
 struct StrB {
     uint64_t val;
-    void CopyFrom(const StrB& o) { BSFixedString_ctor_BSFixedString(this, &o); }
+    void CopyFrom(const StrB& o) { BSFixedString_ctor_2(this, &o); }
 };
 
 struct EvData {
@@ -592,7 +592,7 @@ EvData Sink::CopyEventData() const {
     BSAutoLock<BSSpinLock> guard(lock);
     return data;
 }
-}   // namespace ns_BSTValueEventSink_SaveLoadMessageStringEvent_CopyEventData_void
+}   // namespace ns_BSTValueEventSink_SaveLoadMessageStringEvent_CopyEventData_PromptMenu
 
 // @f4 0x140ba9e50
 namespace ns_BSTValueEventSink_SaveLoadMessageStringEvent_GetEventReceived {
@@ -689,35 +689,35 @@ void InitIdentityMatrix()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_PromptMenu
 
 // @f4 0x142a8a150
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PromptMenu {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PromptMenu {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PromptMenu();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PromptMenu();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_PromptMenu()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PromptMenu()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_PromptMenu);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PromptMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PromptMenu
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PromptMenu
 
 // @f4 0x142a8a160
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PromptMenu_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PromptMenu {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PromptMenu_2();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PromptMenu();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_PromptMenu_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PromptMenu()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_PromptMenu_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PromptMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PromptMenu_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PromptMenu
 
 // @f4 0x142a8a170
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PromptMenu {
 extern unsigned char EmptyIdentifierSC_PromptMenu[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_PromptMenu()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_PromptMenu, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PromptMenu, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PromptMenu
 
@@ -731,7 +731,7 @@ struct MenuRegistryStorage;
 typedef Menu* (*MenuCreator)(const MenuContext&);
 typedef void (*MenuInitializer)(Menu&);
 
-extern MenuRegistry* BSTSingletonSDMBase_pinstanceS_26;
+extern MenuRegistry* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern MenuRegistryStorage BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
 MenuRegistry* UI_ctor(MenuRegistryStorage* storage);
 void UI_RegisterMenu(MenuRegistry* registry, const char* name, MenuCreator create, MenuInitializer initialize);
@@ -739,10 +739,10 @@ Menu* TMenuFactory_PromptMenu_g_pPromptMenuNameA_CreateMenu(const MenuContext& c
 
 void init_g_PromptMenuFactory()
 {
-    if (!BSTSingletonSDMBase_pinstanceS_26)
-        BSTSingletonSDMBase_pinstanceS_26 = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
+    if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
+        BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
 
-    return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_26, "PromptMenu", TMenuFactory_PromptMenu_g_pPromptMenuNameA_CreateMenu, 0);
+    return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "PromptMenu", TMenuFactory_PromptMenu_g_pPromptMenuNameA_CreateMenu, 0);
 }
 }   // namespace ns_init_g_PromptMenuFactory
 
@@ -782,34 +782,34 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pro
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PromptMenu
 
 // @f4 0x142bcfc20
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PromptMenu {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PromptMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PromptMenu()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PromptMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PromptMenu
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PromptMenu
 
 // @f4 0x142bcfc30
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PromptMenu_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PromptMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PromptMenu_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PromptMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PromptMenu_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PromptMenu
 
 // @f4 0x142bcfcc0
 namespace ns_atexit_PromptMenu_Call_strtemp {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-extern void* strtemp_PromptMenu;
+extern void* strtemp;
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
 void atexit_PromptMenu_Call_strtemp()
 {
-    void* rbx = strtemp_PromptMenu;
+    void* rbx = strtemp;
     if (rbx != 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -817,7 +817,7 @@ void atexit_PromptMenu_Call_strtemp()
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, rbx, 0);
-        strtemp_PromptMenu = 0;
+        strtemp = 0;
     }
 }
 }   // namespace ns_atexit_PromptMenu_Call_strtemp

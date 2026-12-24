@@ -361,7 +361,7 @@ void BGSOverridePackCollection_ValidateDataForQuest(FilteredEntries* list, void*
 }   // namespace ns_BGSOverridePackCollection_ValidateDataForQuest
 
 // @f4 0x140146160
-namespace ns_lambda_c4960f00_operator_call {
+namespace ns_BGSOverridePackCollection_lambda_c4960f00_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -374,17 +374,17 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int lambda_c4960f00_operator_call(void* self, Closable21e* target)
+int BGSOverridePackCollection_lambda_c4960f00_operator_call(void* self, Closable21e* target)
 {
     if (target != NULL) {
         target->close();
     }
     return 1;
 }
-}   // namespace ns_lambda_c4960f00_operator_call
+}   // namespace ns_BGSOverridePackCollection_lambda_c4960f00_operator_call
 
 // @f4 0x140146190
-namespace ns_lambda_c4960f00_helper_func_cdecl {
+namespace ns_BGSOverridePackCollection_lambda_c4960f00_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -397,36 +397,36 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int lambda_c4960f00_helper_func_cdecl(Closable221* self)
+int BGSOverridePackCollection_lambda_c4960f00_helper_func_cdecl(Closable221* self)
 {
     if (self != NULL) {
         self->close();
     }
     return 1;
 }
-}   // namespace ns_lambda_c4960f00_helper_func_cdecl
+}   // namespace ns_BGSOverridePackCollection_lambda_c4960f00_helper_func_cdecl
 
 // @f4 0x1401461c0
-namespace ns_lambda_c1e4796a_operator_call {
+namespace ns_BGSOverridePackCollection_lambda_c1e4796a_operator_call {
 void TESPackage_QInterruptOverrideType(void*, void*);
 
-int lambda_c1e4796a_operator_call(void* apArg1, void* apArg2)
+int BGSOverridePackCollection_lambda_c1e4796a_operator_call(void* apArg1, void* apArg2)
 {
     TESPackage_QInterruptOverrideType(apArg2, apArg2);
     return 1;
 }
-}   // namespace ns_lambda_c1e4796a_operator_call
+}   // namespace ns_BGSOverridePackCollection_lambda_c1e4796a_operator_call
 
 // @f4 0x1401461e0
-namespace ns_lambda_c1e4796a_helper_func_cdecl {
+namespace ns_BGSOverridePackCollection_lambda_c1e4796a_helper_func_cdecl {
 void TESPackage_QInterruptOverrideType();
 
-int lambda_c1e4796a_helper_func_cdecl()
+int BGSOverridePackCollection_lambda_c1e4796a_helper_func_cdecl()
 {
     TESPackage_QInterruptOverrideType();
     return 1;
 }
-}   // namespace ns_lambda_c1e4796a_helper_func_cdecl
+}   // namespace ns_BGSOverridePackCollection_lambda_c1e4796a_helper_func_cdecl
 
 // @f4 0x140146210
 namespace ns_BGSListForm_ForEachInList_PackListFilterFunc {

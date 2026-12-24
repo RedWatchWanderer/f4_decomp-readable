@@ -73,7 +73,7 @@ struct ReticuleController
     BSTArray<MagicSystem::CastingSource, BSTSmallArrayHeapAllocator<4> > CastingSources;  // 00
 };
 
-extern ReticuleController reticuleController_2;
+extern ReticuleController reticuleController;
 extern void* TESObjectREFR_pPlayerRefr;  // the player character
 
 class Actor;
@@ -254,14 +254,14 @@ ActorMagicCaster::~ActorMagicCaster()
     if (pCasterActor && pCasterActor == TESObjectREFR_pPlayerRefr)
     {
         MagicSystem::CastingSource eSource = eCastingSource;
-        unsigned int uiSize = reticuleController_2.CastingSources.GetSize();
+        unsigned int uiSize = reticuleController.CastingSources.GetSize();
         unsigned int uiIndex = (unsigned int)-1;
         for (unsigned int i = 0; i < uiSize && uiIndex == (unsigned int)-1; ++i)
         {
-            if (reticuleController_2.CastingSources[i] == eSource)
+            if (reticuleController.CastingSources[i] == eSource)
                 uiIndex = i;
         }
         if (uiIndex < uiSize)
-            reticuleController_2.CastingSources.Remove(uiIndex, 1);
+            reticuleController.CastingSources.Remove(uiIndex, 1);
     }
 }

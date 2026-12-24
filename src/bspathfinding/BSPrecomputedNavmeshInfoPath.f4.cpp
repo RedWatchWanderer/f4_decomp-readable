@@ -153,7 +153,7 @@ bool ReversePath(const BSScrapNavmeshInfoPath& arPath, BSScrapNavmeshInfoPath& a
 
 // @f4 0x142515b20
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_BSPrecomputedNavmeshInfoPathUtils_MergePaths_BSPrecomputedNavmeshInfoPath {
+namespace ns_BSPrecomputedNavmeshInfoPathUtils_MergePaths {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 class BSNavmeshInfo;
@@ -236,5 +236,5 @@ bool MergePaths(const BSScrapNavmeshInfoPath &arPathFromStart,
   return success;
 }
 } // namespace BSPrecomputedNavmeshInfoPathUtils
-}   // namespace ns_BSPrecomputedNavmeshInfoPathUtils_MergePaths_BSPrecomputedNavmeshInfoPath
+}   // namespace ns_BSPrecomputedNavmeshInfoPathUtils_MergePaths
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

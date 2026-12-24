@@ -85,10 +85,10 @@ class hkMonitorStream
 #define HK_MONITOR_ADD_VALUE( NAME, VALUE, MONITOR_TYPE ) { hkMonitorStream& mStream = hkMonitorStream::getInstance(); HK_MONITOR_ADD_VALUE_INTERN( mStream, NAME, VALUE, MONITOR_TYPE ); }
 
 // HK_CURRENT_FILE string of hkFixedBlockStreamAllocator.cpp (not named in the shared map)
-extern "C" const char string_1631[];
+extern "C" const char str_Container_BlockStream_Allocator_Fixed_hk[];
 
 // Havok 2014.1 hkError.h
-#define HK_ERROR(id, TEXT) { char assertBuf[512]; hkErrStream ostr(assertBuf,sizeof(assertBuf)); ostr << TEXT; if ( hkError::messageError(id, assertBuf, string_1631, 154) ) { __debugbreak(); } }
+#define HK_ERROR(id, TEXT) { char assertBuf[512]; hkErrStream ostr(assertBuf,sizeof(assertBuf)); ostr << TEXT; if ( hkError::messageError(id, assertBuf, str_Container_BlockStream_Allocator_Fixed_hk, 154) ) { __debugbreak(); } }
 
 // hkString::memSet (folded copy, not named in the shared map)
 void hkString_memSet(void* dst, int c, int n);

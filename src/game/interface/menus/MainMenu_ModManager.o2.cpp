@@ -170,7 +170,7 @@ public:
     Unknown_Form* TESDataHandler_GetListFile(const char* name);
 };
 
-extern Unknown_Table* BSTSingletonSDMBase_pinstanceS_17;
+extern Unknown_Table* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 void PluginsFile_CollectFiles(Unknown_Names* names, uint32_t flags);
 void PluginsFile_WriteOut(Unknown_Forms* forms);
@@ -187,7 +187,7 @@ void FixModDependencies()
     Unknown_Forms forms;
     PluginsFile_CollectFiles(&names, 0);
     for (auto& name : names) {
-        Unknown_Table* table = BSTSingletonSDMBase_pinstanceS_17;
+        Unknown_Table* table = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
         Unknown_Form* form = table->TESDataHandler_GetListFile(BSFixedString_QString(&name));
         if (form) {
             if (!form->TESFile_CheckMastersPresent() && form->TESFile_GetChecked()) {
@@ -208,10 +208,10 @@ void FixModDependencies()
 }   // namespace ns_ModManager_FixModDependencies
 
 // @f4 0x140b74250
-namespace ns_lambda_62b8d407_operator_call {
+namespace ns_MainMenu_ModManager_lambda_62b8d407_operator_call {
 // src: PC_PDB_2019 0x140b74250 (declaration types; members are read and written at byte offsets)
 
-extern uint64_t BSTSingletonSDMBase_pinstanceS_17;
+extern uint64_t BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern uint8_t BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 bool TESFile_CheckMastersPresent(uint8_t*);
 bool TESFile_GetChecked(uint8_t*);
@@ -220,7 +220,7 @@ uint8_t* TESDataHandler_GetListFile(uint8_t*, uint8_t*);
 uint8_t* BSFixedString_QString(uint8_t*);
 void TESFile_SetChecked(uint8_t*, bool);
 
-uint32_t lambda_62b8d407_operator_call(uint64_t a0, uint64_t a1)
+uint32_t MainMenu_ModManager_lambda_62b8d407_operator_call(uint64_t a0, uint64_t a1)
 {
     uint64_t l18[2];
     uint64_t t0;
@@ -231,7 +231,7 @@ uint32_t lambda_62b8d407_operator_call(uint64_t a0, uint64_t a1)
     uint64_t t5;
     uint32_t t6;
     uint32_t r7;
-    t0 = BSTSingletonSDMBase_pinstanceS_17;
+    t0 = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
     r1 = BSFixedString_QString((uint8_t*)a1);
     r2 = TESDataHandler_GetListFile((uint8_t*)t0, r1);
     if (((uint64_t)r2 != (uint64_t)0)) {
@@ -261,7 +261,7 @@ uint32_t lambda_62b8d407_operator_call(uint64_t a0, uint64_t a1)
         return 1;
     }
 }
-}   // namespace ns_lambda_62b8d407_operator_call
+}   // namespace ns_MainMenu_ModManager_lambda_62b8d407_operator_call
 
 // @f4 0x140b74890
 namespace ns_ModManager_VirtualKeyboardDone {
@@ -456,7 +456,7 @@ public:
 };
 
 // The message box singleton.  src: reasoned
-extern MessageMenuManager* BSTSingletonSDMBase_pinstanceS_39;
+extern MessageMenuManager* BSTSingletonSDMBase_pinstanceS_MessageMenuManager;
 
 // The mod manager menu's functions.  src: PC_PDB_2019 (namespace name)
 namespace ModManager {
@@ -487,7 +487,7 @@ namespace ModManager {
 void ModManager::ConfirmCloseManager()
 {
     if (WaitingOnAsyncTask(kInstallMod)) {
-        BSTSingletonSDMBase_pinstanceS_39->CreateYesNoMessage("", "$CloseModManager_Confirm", new CloseModManager_ConfirmCallback(),
+        BSTSingletonSDMBase_pinstanceS_MessageMenuManager->CreateYesNoMessage("", "$CloseModManager_Confirm", new CloseModManager_ConfirmCallback(),
                                           kWarning_ModManager, true, false);
     } else {
         ModManager_ManagerObj.Invoke("onConfirmCloseManager", 0, 0, 0);
@@ -497,7 +497,7 @@ void ModManager::ConfirmCloseManager()
 #pragma pop_macro("SF_INLINE")
 
 // @f4 0x140b749c0
-namespace ns_lambda_e7ce949c_operator_call {
+namespace ns_MainMenu_ModManager_lambda_e7ce949c_operator_call {
 // src: PC_PDB_2019 0x140b749c0
 
 struct FileEntry {
@@ -537,7 +537,7 @@ bool BSSystemFileStorage_IsGood(Parser* parser);
 void BSSystemFileStorage_dtor(Parser* parser);
 void ModManagerPluginUtility_GetPluginFilesFromManifest(Parser* parser, void* extra);
 
-uint32_t lambda_e7ce949c_operator_call(LoadContext* context, const char* path)
+uint32_t MainMenu_ModManager_lambda_e7ce949c_operator_call(LoadContext* context, const char* path)
 {
     const char* baseName = strrchr(path, '/') + 1;
     const char* dash = strchr(path, '-');
@@ -568,10 +568,10 @@ uint32_t lambda_e7ce949c_operator_call(LoadContext* context, const char* path)
     }
     return 1;
 }
-}   // namespace ns_lambda_e7ce949c_operator_call
+}   // namespace ns_MainMenu_ModManager_lambda_e7ce949c_operator_call
 
 // @f4 0x140b74b30
-namespace ns_lambda_feb02213_operator_call {
+namespace ns_MainMenu_ModManager_lambda_feb02213_operator_call {
 // Object whose first word keys the handle it owns.
 struct HandleOwner
 {
@@ -582,66 +582,66 @@ struct HandleOwner
 struct HandleEntry;
 
 // The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* BSTSingletonSDMBase_pinstanceS_2;
+extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* table, void* entry, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool lambda_feb02213_operator_call(HandleOwner* owner, void** handle)
+bool MainMenu_ModManager_lambda_feb02213_operator_call(HandleOwner* owner, void** handle)
 {
     void* entry = *handle;
     if (entry)
     {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation((char*)BSTSingletonSDMBase_pinstanceS_2 + 0x200, entry, owner->key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
     }
     return false;
 }
-}   // namespace ns_lambda_feb02213_operator_call
+}   // namespace ns_MainMenu_ModManager_lambda_feb02213_operator_call
 
 // @f4 0x140b74bb0
-namespace ns_lambda_e6275988_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_MainMenu_ModManager_lambda_e6275988_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_e6275988_operator_call(unsigned int* apValue, void** appObject)
+bool MainMenu_ModManager_lambda_e6275988_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_e6275988_operator_call
+}   // namespace ns_MainMenu_ModManager_lambda_e6275988_operator_call
 
 // @f4 0x140b74c40
-namespace ns_lambda_264e59af_operator_call {
+namespace ns_MainMenu_ModManager_lambda_264e59af_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_264e59af_operator_call(void*, void** handle)
+bool MainMenu_ModManager_lambda_264e59af_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_264e59af_operator_call
+}   // namespace ns_MainMenu_ModManager_lambda_264e59af_operator_call
 
 // @f4 0x140b74c60
-namespace ns_lambda_264e59af_helper_func_cdecl {
+namespace ns_MainMenu_ModManager_lambda_264e59af_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
 
-extern EventSource* BSTSingletonSDMBase_pinstanceS_2;
+extern EventSource* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool lambda_264e59af_helper_func_cdecl(EventSink* sink)
+bool MainMenu_ModManager_lambda_264e59af_helper_func_cdecl(EventSink* sink)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, sink);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
     return true;
 }
-}   // namespace ns_lambda_264e59af_helper_func_cdecl
+}   // namespace ns_MainMenu_ModManager_lambda_264e59af_helper_func_cdecl
 
 // @f4 0x140b74cb0
-namespace ns_lambda_f5fed94e_operator_call {
+namespace ns_MainMenu_ModManager_lambda_f5fed94e_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -649,26 +649,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_f5fed94e_operator_call(void* context, ManagedObject* const& object)
+bool MainMenu_ModManager_lambda_f5fed94e_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_f5fed94e_operator_call
+}   // namespace ns_MainMenu_ModManager_lambda_f5fed94e_operator_call
 
 // @f4 0x140b74d00
-namespace ns_lambda_f5fed94e_helper_func_cdecl {
+namespace ns_MainMenu_ModManager_lambda_f5fed94e_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -676,23 +676,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_f5fed94e_helper_func_cdecl(ManagedObject* const& object)
+bool MainMenu_ModManager_lambda_f5fed94e_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_f5fed94e_helper_func_cdecl
+}   // namespace ns_MainMenu_ModManager_lambda_f5fed94e_helper_func_cdecl
 
 // @f4 0x140b74ec0
 namespace ns_BSTArray_Add_MainMenu_ModManager {
@@ -740,14 +740,14 @@ uint32_t BSTArray_Add_MainMenu_ModManager(Obj* self, void* src) {
 }   // namespace ns_BSTArray_Add_MainMenu_ModManager
 
 // @f4 0x140b74f50
-namespace ns_AddUnique_MainMenu_ModManager {
+namespace ns_AddUnique_BSStringT {
 void BSTArray_Add_CreationClubMenu(void*, void*);
-uint32_t Find_MainMenu_ModManager_4();
+uint32_t Find_BSStringT();
 
-void AddUnique_MainMenu_ModManager(void* object, void* object2)
+void AddUnique_BSStringT(void* object, void* object2)
 {
-    if (Find_MainMenu_ModManager_4() == -1) {
+    if (Find_BSStringT() == -1) {
         BSTArray_Add_CreationClubMenu(object, object2);
     }
 }
-}   // namespace ns_AddUnique_MainMenu_ModManager
+}   // namespace ns_AddUnique_BSStringT

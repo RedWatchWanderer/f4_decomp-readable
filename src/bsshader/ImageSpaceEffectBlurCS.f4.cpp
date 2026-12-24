@@ -1,14 +1,11 @@
 // Functions of bsshader/ImageSpaceEffectBlurCS in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "MemoryManager.h"
 #include <intrin.h>
 #include <stddef.h>
 
 // @f4 0x1428d3240
 namespace ns_ImageSpaceEffectBlurCS_Setup {
-class MemoryManager {
-public:
-  void *Allocate(size_t, unsigned, bool);
-};
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);
@@ -85,10 +82,10 @@ public:
 };
 extern void ImageSpaceShaderParam_SetBlurClearMode(ImageSpaceShaderParam *);
 extern void NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(void *, unsigned);
-extern void ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(ImageSpaceEffect *, int, ImageSpaceEffect *,
+extern void ImageSpaceEffect_SetEffect(ImageSpaceEffect *, int, ImageSpaceEffect *,
                           ImageSpaceEffectParam *, int);
-extern void ImageSpaceEffect_SetEffectInputs_int_int_BSGraphics_TextureFilterMode(ImageSpaceEffect *, int, int, int);
-extern void ImageSpaceEffect_SetEffectInputs_ImageSpaceEffect(ImageSpaceEffect *, int, int, int, int, int);
+extern void ImageSpaceEffect_SetEffectInputs(ImageSpaceEffect *, int, int, int);
+extern void ImageSpaceEffect_SetEffectInputs_2(ImageSpaceEffect *, int, int, int, int, int);
 // src: PC_PDB_2019 0x1428d3240
 void ImageSpaceEffectBlurCS::Setup(ImageSpaceManager *apManager,
                                    ImageSpaceEffectParam *) {
@@ -118,17 +115,17 @@ void ImageSpaceEffectBlurCS::Setup(ImageSpaceManager *apManager,
   ImageSpaceShaderParam_SetBlurClearMode(p);
   pEffectParamList.SetAt(0, p);
   if (bBrightPass)
-    ImageSpaceEffect_SetEffectInputs_ImageSpaceEffect(this, 0, 1, 3, 0, 0);
+    ImageSpaceEffect_SetEffectInputs_2(this, 0, 1, 3, 0, 0);
   else
-    ImageSpaceEffect_SetEffectInputs_int_int_BSGraphics_TextureFilterMode(this, 0, 1, 0);
-  ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(this, 0, s, p, 2);
+    ImageSpaceEffect_SetEffectInputs(this, 0, 1, 0);
+  ImageSpaceEffect_SetEffect(this, 0, s, p, 2);
   p = new ImageSpaceShaderParam;
   s = static_cast<ImageSpaceShader *>(apManager->pEffectList.data[horizontal]);
   s->useCompute = true;
   ImageSpaceShaderParam_ResizeConstantGroup(p, s->vertexConstants - 1, s->pixelConstants);
   ImageSpaceShaderParam_SetBlurClearMode(p);
   pEffectParamList.SetAt(1, p);
-  ImageSpaceEffect_SetEffectInputs_int_int_BSGraphics_TextureFilterMode(this, 1, 2, 0);
-  ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(this, 1, s, p, 0);
+  ImageSpaceEffect_SetEffectInputs(this, 1, 2, 0);
+  ImageSpaceEffect_SetEffect(this, 1, s, p, 0);
 }
 }   // namespace ns_ImageSpaceEffectBlurCS_Setup

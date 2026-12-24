@@ -154,9 +154,9 @@ public:
 };
 typedef BSTGlobalEvent::EventSource<HUDExplosiveAmmoCounterData>
     ExplosiveEventSource;
-extern BSTGlobalEvent *BSTSingletonSDMBase_pinstanceS_8;
-extern ExplosiveEventSource *BSTSingletonSDMBase_pinstanceS_134;
-extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_35[];
+extern BSTGlobalEvent *BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern ExplosiveEventSource *BSTSingletonSDMBase_pinstanceS_HUDExplosiveAmmoCounterData;
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_HUDExplosiveAmmoCounterData[];
 class HUDAmmoCountModel {
   BSTValueEventSource<PlayerAmmoCountEvent> NextAmmoCount;
   unsigned ExplosiveCount, ExplosiveType;
@@ -211,10 +211,10 @@ void HUDAmmoCountModel::UpdateAmmoCount() {
   bool found = result == 0;
   if ((!found && ExplosiveCount > 0) ||
       (found && (data.type != ExplosiveType || data.count != ExplosiveCount))) {
-    if (!BSTSingletonSDMBase_pinstanceS_134)
-      BSTSingletonSDMBase_pinstanceS_134 =
-          new (BSTSingletonSDMOpStaticBuffer_cBuffer_35) ExplosiveEventSource(&BSTSingletonSDMBase_pinstanceS_8->killer);
-    BSTSingletonSDMBase_pinstanceS_134->source.Notify(data);
+    if (!BSTSingletonSDMBase_pinstanceS_HUDExplosiveAmmoCounterData)
+      BSTSingletonSDMBase_pinstanceS_HUDExplosiveAmmoCounterData =
+          new (BSTSingletonSDMOpStaticBuffer_cBuffer_HUDExplosiveAmmoCounterData) ExplosiveEventSource(&BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->killer);
+    BSTSingletonSDMBase_pinstanceS_HUDExplosiveAmmoCounterData->source.Notify(data);
     ExplosiveCount = data.count;
     ExplosiveType = data.type;
   }
@@ -260,7 +260,7 @@ struct BGSInventoryItemStack
 };
 
 struct BGSInventoryItem;
-bool BGSInventoryItem_IsEquipped_u_int(const BGSInventoryItem* apItem, uint32_t auiStackIndex);
+bool BGSInventoryItem_IsEquipped_uint(const BGSInventoryItem* apItem, uint32_t auiStackIndex);
 
 struct BGSInventoryItem
 {
@@ -269,7 +269,7 @@ struct BGSInventoryItem
 
     bool IsEquipped(uint32_t auiStackIndex = 0) const
     {
-        return BGSInventoryItem_IsEquipped_u_int(this, auiStackIndex);
+        return BGSInventoryItem_IsEquipped_uint(this, auiStackIndex);
     }
 
     template <class F>
@@ -466,16 +466,16 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<PlayerAmmoCountEvent>* BSTSingletonSDMBase_pinstanceS_135;
-extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_36[];
-extern uint8_t* BSTSingletonSDMBase_pinstanceS_8;
+extern BSTGlobalEvent::EventSource<PlayerAmmoCountEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent;
+extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerAmmoCountEvent[];
+extern uint8_t* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 
 inline BSTEventSource<PlayerAmmoCountEvent>* GetEventSource()
 {
-    if (!BSTSingletonSDMBase_pinstanceS_135) {
-        BSTSingletonSDMBase_pinstanceS_135 = new (BSTSingletonSDMOpStaticBuffer_cBuffer_36) BSTGlobalEvent::EventSource<PlayerAmmoCountEvent>(BSTSingletonSDMBase_pinstanceS_8 + 0x10);
+    if (!BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent = new (BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerAmmoCountEvent) BSTGlobalEvent::EventSource<PlayerAmmoCountEvent>(BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
     }
-    return &BSTSingletonSDMBase_pinstanceS_135->source;
+    return &BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent->source;
 }
 
 template <class T>

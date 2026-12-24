@@ -177,9 +177,9 @@ struct Flow {
     int bnet_ResumeFlow_LogResume();
     void bnet_ResumeFlow_PushResumeSteps(RequestContext*);
 };
-extern void bnet_impl_detail_FixedString_Append_14(FixedString512*, const char*, size_t);
+extern void bnet_impl_detail_FixedString_Append_char_512_0_uint64(FixedString512*, const char*, size_t);
 inline void FixedString512::appendAndClear(FixedString512& source, size_t count) {
-    bnet_impl_detail_FixedString_Append_14(this, source.text, count);
+    bnet_impl_detail_FixedString_Append_char_512_0_uint64(this, source.text, count);
     source.clear();
 }
 // src: authentication session callbacks and per-job progress

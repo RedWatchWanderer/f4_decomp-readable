@@ -358,10 +358,10 @@ struct BSTArrayBase_dtor_ : public BSTArrayBase
 };
 
 template <class T>
-class BSTArray_141cf6c40 : public BSTArrayHeapAllocator_dtor_, public BSTArrayBase_dtor_
+class LocalBSTArray : public BSTArrayHeapAllocator_dtor_, public BSTArrayBase_dtor_
 {
 public:
-    ~BSTArray_141cf6c40()
+    ~LocalBSTArray()
     {
         if (data)
         {
@@ -389,7 +389,7 @@ namespace BSProceduralGeometry
         class Instance : public Geometry
         {
         public:
-            BSTArray_141cf6c40<Segment> Segments;   // 0x50
+            LocalBSTArray<Segment> Segments;   // 0x50
             char pad68[8];
         };
 
@@ -475,12 +475,12 @@ public:
     virtual void Process();
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 inline uint32_t decref_20(uint8_t * v4, uint8_t * v6)

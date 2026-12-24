@@ -796,10 +796,10 @@ struct ArmorInstancePairs
     BGSTypedFormValuePairArray* pPairs;   // 0x38
 };
 
-extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_49;
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;
-extern FavoritesManager* BSTSingletonSDMBase_pinstanceS_121;
-extern UI* BSTSingletonSDMBase_pinstanceS_26;
+extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
+extern FavoritesManager* BSTSingletonSDMBase_pinstanceS_FavoritesManager;
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern BGSEquipIndex BGSEquipIndex_DEFAULT;
 extern BSFixedString FixedStrings_strReloadSpeedMult;
 extern BSFixedString FixedStrings_strSightedSpeedMult;
@@ -819,14 +819,14 @@ inline bool IsSameInstance(const TBO_InstanceData* apInstance, const ExtraDataLi
 class ScopedMemoryContext
 {
 public:
-    ScopedMemoryContext(uint32_t auiContext) : uiPreviousContext(etMemContextS_2)
+    ScopedMemoryContext(uint32_t auiContext) : uiPreviousContext(etMemContextS)
     {
-        etMemContextS_2 = auiContext;
+        etMemContextS = auiContext;
     }
 
     ~ScopedMemoryContext()
     {
-        etMemContextS_2 = uiPreviousContext;
+        etMemContextS = uiPreviousContext;
     }
 
     uint32_t uiPreviousContext;   // 0x0
@@ -841,7 +841,7 @@ void Actor::EquipObject(const BGSObjectInstance& arObject, ObjectEquipParams& ar
         unsigned short usuniqueInventoryID = 0;
         __declspec(align(8)) unsigned int uioriginalRefrID = 0;   // Q14: the original reference's form id (the PDB lists no such local)
         InventoryInterface::Handle hitem(GetHandle(), pinventoryObject);
-        const BGSInventoryItem* pitem = BSTSingletonSDMBase_pinstanceS_49->RequestInventoryItem(hitem.uiID);   // Q14: the item kept for the stack walk (the PDB lists no such local)
+        const BGSInventoryItem* pitem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(hitem.uiID);   // Q14: the item kept for the stack walk (the PDB lists no such local)
         pstack = pitem ? pitem->GetStackAt(arParams.uiStackID) : 0;
         if (!pstack || !IsSameInstance(arObject.spInstanceData.pPtr, pstack->spExtraData.pPtr))
         {
@@ -909,7 +909,7 @@ void Actor::EquipObject(const BGSObjectInstance& arObject, ObjectEquipParams& ar
                     {
                         AddWornItem(static_cast<TESBoundObject*>(arObject.pObject), spextra, arParams.uiNumber, arParams.bForceEquip, equipIndex);
                         FlagRestartMagicShaderForActorFunctor flagRestartForActor(this);
-                        BSTSingletonSDMBase_pinstanceS_15->ForEachMagicTempEffect(flagRestartForActor);
+                        BSTSingletonSDMBase_pinstanceS_ProcessLists->ForEachMagicTempEffect(flagRestartForActor);
                         ActorItemEquipped::NotifyOfEquip(static_cast<TESBoundObject*>(arObject.pObject), this);
                         BGSObjectInstanceT<TESObjectWEAP> weapon = GetCurrentWeapon(equipIndex);
                         if (weapon.pObject)
@@ -939,7 +939,7 @@ void Actor::EquipObject(const BGSObjectInstance& arObject, ObjectEquipParams& ar
                         if (this == pPlayerRefr)
                         {
                             pPlayer->iCurrentAmmoCount = -1;
-                            BSTSingletonSDMBase_pinstanceS_121->ClearCurrentAmmoCount();
+                            BSTSingletonSDMBase_pinstanceS_FavoritesManager->ClearCurrentAmmoCount();
                             if (weapon.pObject)
                             {
                                 float fspeed = weapon.spInstanceData.pPtr ? static_cast<TESObjectWEAP::InstanceData*>(weapon.spInstanceData.pPtr)->fSpeed : static_cast<TESObjectWEAP*>(weapon.pObject)->weaponData.fSpeed;   // Q14: the speed read before the actor value (the PDB lists no such local)
@@ -1005,7 +1005,7 @@ void Actor::EquipObject(const BGSObjectInstance& arObject, ObjectEquipParams& ar
                             {
                                 CheckEquipWornEnchantment(armor, spextra.pPtr);
                                 FlagRestartMagicShaderForActorFunctor flagRestartForActor(this);
-                                BSTSingletonSDMBase_pinstanceS_15->ForEachMagicTempEffect(flagRestartForActor);
+                                BSTSingletonSDMBase_pinstanceS_ProcessLists->ForEachMagicTempEffect(flagRestartForActor);
                             }
                             ActorItemEquipped::NotifyOfEquip(static_cast<TESBoundObject*>(arObject.pObject), this);
                         }
@@ -1035,7 +1035,7 @@ void Actor::EquipObject(const BGSObjectInstance& arObject, ObjectEquipParams& ar
                 }
 
                 case 0x22:
-                    PlaySoundByEditorName("ITMTorchHeldEquip", false, ((this == pPlayerRefr && BSTSingletonSDMBase_pinstanceS_26->uiMenuCount > 0) ? 2 : 0) | 0x10, true);
+                    PlaySoundByEditorName("ITMTorchHeldEquip", false, ((this == pPlayerRefr && BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->uiMenuCount > 0) ? 2 : 0) | 0x10, true);
                     AddWornItem(static_cast<TESBoundObject*>(arObject.pObject), spextra, arParams.uiNumber, arParams.bForceEquip, equipIndex);
                     ActorItemEquipped::NotifyOfEquip(static_cast<TESBoundObject*>(arObject.pObject), this);
                     break;

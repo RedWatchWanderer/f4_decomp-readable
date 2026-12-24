@@ -1,109 +1,130 @@
 // Functions of game/ai/movement/MovementControllerNPC in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "Actor.h"
 #include "BSTArray.h"
-#include "BSSpinLock.h"
-#include "BSSimpleList.h"
-#include "Setting.h"
+#include "BSScrapArray.h"
 #include <new>
 #include <stdlib.h>
+#include "BSPathingLocation.h"
+#include "BSSpinLock.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSTSmallArrayHeapAllocator_16.h"
+#include "BSTSmallArrayHeapAllocator_8.h"
+#include <intrin.h>
 #include "BSFixedString.h"
 #include "MemoryManager.h"
 #include "NiPoint3.h"
-#include <intrin.h>
+#include "Actor.h"
 
-// @f4 0x140f27500
-namespace ns_MovementControllerNPC_ctor {
-void BSTArrayBase_ctor(BSTArrayBase* p);
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* p);
+// @f4 0x140f27f00
+#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_MovementControllerNPC_RetrieveIdleData {
+// src: PC_PDB_2019 0x140f27f00
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-class MovementControllerAI {
+class TESForm
+{
 public:
-    MovementControllerAI(unsigned int a);
-    virtual ~MovementControllerAI() {}
-    unsigned char pad[0x118];
+    static TESForm* GetFormByNumericID(uint32_t aFormID);
+    uint8_t pad08[0x1a];
+    uint8_t formType;
+};
+class TESIdleForm : public TESForm {};
+class TESObjectREFR;
+struct IdleMovementData;
+
+class BSFixedString
+{
+public:
+    void* pData;
+    ~BSFixedString();
 };
 
-class IMovementMessageInterface { public: virtual ~IMovementMessageInterface() {} };
-class IMovementMotionDrivenControl { public: virtual ~IMovementMotionDrivenControl() {} };
-class IMovementSelectIdle { public: virtual ~IMovementSelectIdle() {} };
-class IMovementDirectControl { public: virtual ~IMovementDirectControl() {} };
-class IMovementPlannerDirectControl { public: virtual ~IMovementPlannerDirectControl() {} };
-class IMovementQueryAnimDeltas { public: virtual ~IMovementQueryAnimDeltas() {} };
-
-struct InitSpinLock : BSSpinLock {
-    InitSpinLock() {
-        owningThread = 0;
-        lockCount = 0;
-    }
+class IMovementSelectIdle
+{
+public:
+    enum MOVEMENT_IDLE_TYPE
+    {
+        kPrimary
+    };
 };
-
-struct MovementMessage {};
-struct MovementMessagePlayIdle {};
-struct OptWarpToMessage {};
 
 template <class T, class Allocator>
-struct BSTArray {
-    BSTArray() {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-    Allocator allocator;
-    BSTArrayBase base;
-};
-
-enum MOVEMENT_TYPE { MOVEMENT_TYPE_DEFAULT = 2 };
-enum QUEUED_MOVEMENT_TYPE_CHANGE { QUEUED_NONE = 0 };
-
-class MovementControllerNPC : public MovementControllerAI,
-    public IMovementMessageInterface,
-    public IMovementMotionDrivenControl,
-    public IMovementSelectIdle,
-    public IMovementDirectControl,
-    public IMovementPlannerDirectControl,
-    public IMovementQueryAnimDeltas
+class BSTArray : public Allocator, public BSTArrayBase
 {
 public:
-    MovementControllerNPC(Actor* apControlledActor); // src: PC_PDB_2019 0x140f27500
-
-private:
-    InitSpinLock MessageLock;
-    BSTArray<MovementMessage*, BSTArrayHeapAllocator> spMessagesA;
-    BSTArray<OptWarpToMessage, BSTArrayHeapAllocator> WarpToMessagesA;
-    MovementMessagePlayIdle* spIdleMessage;
-    Actor* pActor;
-    MOVEMENT_TYPE eMovementType;
-    QUEUED_MOVEMENT_TYPE_CHANGE eQueuedChange;
-    bool bFlying;
-    bool bControlsDriven;
-    bool bDirectControl;
-    bool bPlannerDirectControl;
-    bool bSetLoaded;
-    bool bFullSetLoaded;
-    bool bStaticPath;
-    bool bCurrentlyInSmallDeltaUpdate;
+    BSTArray(uint32_t count)
+    {
+        BSTArrayAllocatorFunctor<Allocator> functor(this);
+        InitialReserve(functor, count, sizeof(T));
+    }
+    __forceinline ~BSTArray()
+    {
+        T* data = (T*)this->QBuffer();
+        if (data)
+        {
+            uint32_t n = size;
+            T* p = data;
+            for (uint32_t i = 0; i < n; ++i, ++p)
+                p->~T();
+            this->Deallocate();
+            size = 0;
+        }
+    }
 };
 
-MovementControllerNPC::MovementControllerNPC(Actor* apControlledActor)
-    : MovementControllerAI(apControlledActor ? apControlledActor->iFormID : 0),
-      MessageLock(),
-      spMessagesA(),
-      WarpToMessagesA(),
-      spIdleMessage(nullptr),
-      pActor(apControlledActor),
-      eMovementType(MOVEMENT_TYPE_DEFAULT),
-      eQueuedChange(QUEUED_NONE),
-      bFlying(false),
-      bControlsDriven(false),
-      bDirectControl(false),
-      bPlannerDirectControl(false),
-      bSetLoaded(false),
-      bFullSetLoaded(false),
-      bStaticPath(false),
-      bCurrentlyInSmallDeltaUpdate(false)
+
+namespace AnimationSystemUtils
 {
+    class UtilsClipData
+    {
+    public:
+        ~UtilsClipData();
+        uint8_t data[0x20];
+    };
 }
-}   // namespace ns_MovementControllerNPC_ctor
+
+namespace InteractionUtils
+{
+    struct InteractionData
+    {
+        BSTArray<AnimationSystemUtils::UtilsClipData, BSScrapArrayAllocator> clips;
+        uint64_t interaction;
+        BSFixedString name;
+        uint32_t flags;
+    };
+}
+
+bool InteractionUtils_GetInteractionDataForIdle(TESObjectREFR* apRef, const TESIdleForm& arIdle, const BSFixedString& arName, BSTArray<InteractionUtils::InteractionData, BSScrapArrayAllocator>& arData);
+
+bool MovementTweenerAnimationUtils_GetAnimationMovementData_IdleMovementData(TESObjectREFR* apRef, const InteractionUtils::InteractionData* apData, IdleMovementData& arResult, bool abSecondary);
+
+class MovementControllerNPC
+{
+public:
+    virtual bool RetrieveIdleData(uint32_t aIdleFormIDC, BSFixedString const& arDynamicIdleNameC, IMovementSelectIdle::MOVEMENT_IDLE_TYPE const& arMovementType, IdleMovementData& arResultData) const;
+    uint8_t pad08[0x58];
+    TESObjectREFR* pActor;
+};
+
+bool MovementControllerNPC::RetrieveIdleData(uint32_t aIdleFormIDC, BSFixedString const& arDynamicIdleNameC, IMovementSelectIdle::MOVEMENT_IDLE_TYPE const& arMovementType, IdleMovementData& arResultData) const
+{
+    bool result = false;
+    TESForm* form = TESForm::GetFormByNumericID(aIdleFormIDC);
+    TESIdleForm* idle = (form && form->formType == 0x51) ? (TESIdleForm*)form : 0;
+    BSTArray<InteractionUtils::InteractionData, BSScrapArrayAllocator> interactionData(32);
+    if (idle && InteractionUtils_GetInteractionDataForIdle(pActor, *idle, arDynamicIdleNameC, interactionData) && interactionData.size)
+        result = MovementTweenerAnimationUtils_GetAnimationMovementData_IdleMovementData(pActor, (InteractionUtils::InteractionData*)interactionData.QBuffer(), arResultData, arMovementType != IMovementSelectIdle::kPrimary);
+    return result;
+}
+}   // namespace ns_MovementControllerNPC_RetrieveIdleData
+#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x140f28150
 namespace ns_MovementControllerNPC_StopIdle {
@@ -258,12 +279,12 @@ public:
     void SetAIDriven();
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 // src: PC_PDB_2019 0x140f28c40
@@ -299,12 +320,12 @@ public:
     void SetControlsDriven();
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 // src: PC_PDB_2019 0x140f28ce0
@@ -337,13 +358,13 @@ namespace ns_MovementControllerNPC_SetFlying {
 // motion-driven controls are set up again.
 
 // The thread's current memory context id (a field of the thread-local block).
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for a scope.  Reasoned name.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t auiContext) : uiSaved(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiSaved; }
+    MemoryContextScope(uint32_t auiContext) : uiSaved(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiSaved; }
 
     uint32_t uiSaved;
 };
@@ -382,6 +403,318 @@ void MovementControllerNPC::SetFlying(bool abFlying)
     }
 }
 }   // namespace ns_MovementControllerNPC_SetFlying
+
+// @f4 0x140f28eb0
+#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+namespace ns_MovementControllerNPC_SaveGame {
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+
+class Actor;
+// The animation test takes the actor returned by the buffer as its only argument.
+extern bool Actor_ShouldSaveAnimationData(const Actor *self);
+class TESForm;
+class TESObjectREFR;
+
+class BGSSaveGameBuffer {
+public:
+  virtual ~BGSSaveGameBuffer();
+  virtual TESForm *GetForm();
+  virtual TESObjectREFR *GetReference();
+  virtual Actor *GetActor();
+};
+class BGSSaveFormBuffer : public BGSSaveGameBuffer {};
+
+namespace BSPathingStream { template <class T> struct Trait; }
+class BSPathingStreamWrite {
+public:
+  virtual ~BSPathingStreamWrite();
+  template <class T> bool Write(const T &arValue) { return BSPathingStream::Trait<T>::Write(*this, arValue); }
+  virtual bool WriteFloat(float afValue);
+  virtual void Reserved02();
+  virtual void Reserved03();
+  virtual bool WriteUInt(unsigned auiValue);
+  virtual void Reserved05();
+  virtual void Reserved06();
+  virtual void Reserved07();
+  virtual void Reserved08();
+  virtual void Reserved09();
+  virtual bool WriteBool(bool abValue);
+};
+
+namespace BSPathingStream {
+template <> struct Trait<float> {
+  static bool Write(BSPathingStreamWrite &arStream, const float &arValue) {
+    return arStream.WriteFloat(arValue);
+  }
+};
+template <> struct Trait<bool> {
+  static bool Write(BSPathingStreamWrite &arStream, const bool &arValue) {
+    return arStream.WriteBool(arValue);
+  }
+};
+template <> struct Trait<unsigned> {
+  static bool Write(BSPathingStreamWrite &arStream, const unsigned &arValue) {
+    return arStream.WriteUInt(arValue);
+  }
+};
+template <> struct Trait<NiPoint3> {
+  static bool Write(BSPathingStreamWrite &arStream, const NiPoint3 &arValue) {
+    arStream.Write(arValue.x);
+    arStream.Write(arValue.y);
+    return arStream.Write(arValue.z);
+  }
+};
+}
+
+class PathingStreamSaveGame : public BSPathingStreamWrite {
+public:
+  PathingStreamSaveGame(BGSSaveGameBuffer *apBuffer);
+  virtual ~PathingStreamSaveGame();
+  BGSSaveGameBuffer *pBuffer;
+};
+
+class MovementMessage : public BSIntrusiveRefCounted {
+public:
+  virtual ~MovementMessage();
+  virtual unsigned GetMessageType() const;
+  virtual unsigned GetClassType() const;
+  virtual void Save(BSPathingStreamWrite &arStream) const;
+};
+class MovementMessagePlayIdle : public MovementMessage {};
+
+extern unsigned MovementMessagePlayIdle_GetClassType();
+extern unsigned MovementMessageWarpToLocation_GetClassType();
+
+template <class T, template <class> class RefManager = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer {
+public:
+  ~BSTSmartPointer() {
+    T *pOld = pPtr;
+    if (pOld) {
+      if (_InterlockedDecrement(reinterpret_cast<long *>(&pOld->uiRefCount)) == 0)
+        delete pOld;
+    }
+  }
+  operator bool() const { return pPtr != 0; }
+  T *get() const { return pPtr; }
+  T *operator->() const { return get(); }
+  T *pPtr;
+};
+
+template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
+public:
+  BSTArray() {}
+  template <class T2, class Allocator2> BSTArray(const BSTArray<T2, Allocator2> &aOther);
+  ~BSTArray() {
+    if (QData()) {
+      Destruct(QData(), size);
+      this->Deallocate();
+      size = 0;
+    }
+  }
+  static void Destruct(T *apItems, unsigned auiCount) {
+    for (unsigned i = 0; i < auiCount; ++i)
+      apItems[i].~T();
+  }
+  T *QData() { return static_cast<T *>(this->QBuffer()); }
+  const T *QData() const { return const_cast<BSTArray *>(this)->QData(); }
+  unsigned QSize() const { return size; }
+  bool QEmpty() const { return QSize() == 0; }
+  T &operator[](unsigned auiIndex) { return QData()[auiIndex]; }
+  const T &operator[](unsigned auiIndex) const { return QData()[auiIndex]; }
+  const T *begin() const { return QEmpty() ? 0 : QData(); }
+  const T *end() const { return QEmpty() ? 0 : QData() + QSize(); }
+  void Clear() {
+    if (QData()) {
+      Destruct(QData(), size);
+      size = 0;
+    }
+  }
+  bool Reserve(unsigned auiCount) { return InitialReserve(BSTArrayAllocatorFunctor<Allocator>(this), auiCount, sizeof(T)); }
+  static void Construct(T *apDst, const T &arSrc) {
+    new (apDst) T(arSrc);
+  }
+  unsigned Add(const T &aValue) {
+    unsigned uiIndex = AddUninitialized(BSTArrayAllocatorFunctor<Allocator>(this), this->QAllocSize(), sizeof(T));
+    if (uiIndex != 0xffffffff)
+      Construct(&QData()[uiIndex], aValue);
+    return uiIndex;
+  }
+  void Remove(unsigned auiIndex) {
+    if (size == 1) {
+      Clear();
+    } else {
+      QData()[auiIndex].~T();
+      MoveItems(QData(), auiIndex, auiIndex + 1, size - auiIndex - 1, sizeof(T));
+      --size;
+    }
+  }
+};
+
+// The location copy and destruction calls receive the embedded location as their first argument.
+extern void BSPathingLocation_ctor_2(BSPathingLocation *self, const BSPathingLocation &aRhs);
+extern void BSPathingLocation_dtor(BSPathingLocation *self);
+extern void BSPathingLocation_Write(const BSPathingLocation *self, BSPathingStreamWrite &aStream);
+
+struct OptWarpToMessage {
+  BSPathingLocation Location;
+  NiPoint3 Angle;
+  unsigned uiMessageCount;
+  OptWarpToMessage(const OptWarpToMessage &aRhs) {
+    BSPathingLocation_ctor_2(&Location, aRhs.Location);
+    Angle = aRhs.Angle;
+    uiMessageCount = aRhs.uiMessageCount;
+  }
+  ~OptWarpToMessage() { BSPathingLocation_dtor(&Location); }
+};
+
+namespace {
+struct SaveArbiter {
+  BSPathingStreamWrite *pStream;
+};
+struct SaveAgent {
+  BSPathingStreamWrite *pStream;
+};
+}
+
+class MovementControllerAI : public BSIntrusiveRefCounted {
+public:
+  class ActiveArbiterSmartPtr;
+  class ActiveAgentSmartPtr;
+  typedef BSTArray<ActiveArbiterSmartPtr, BSTSmallArrayHeapAllocator<16> > ActiveArbiterArray;
+  typedef BSTArray<ActiveAgentSmartPtr, BSTSmallArrayHeapAllocator<8> > ActiveAgentArray;
+
+  virtual ~MovementControllerAI();
+  ActiveArbiterArray spArbitersA;
+  ActiveAgentArray spAgentsA;
+  char Interfaces[0x120 - 0x48];
+};
+
+// Each call takes the active array and the address of its stream visitor.
+extern int BSTArray_ForEach_ActiveArbiterSmartPtr(const MovementControllerAI::ActiveArbiterArray *self, SaveArbiter &functor);
+extern int BSTArray_ForEach_SaveAgent(const MovementControllerAI::ActiveAgentArray *self, const SaveAgent &functor);
+
+template <class MessageArray>
+__forceinline void SaveMessages(BSPathingStreamWrite &arStream, const MessageArray &arMessages) {
+  unsigned uiMessageCount = arMessages.QSize();
+  arStream.Write(uiMessageCount);
+  for (unsigned i = 0; i < uiMessageCount; ++i) {
+    const BSTSmartPointer<MovementMessage> &rspMessage = arMessages[i];
+    if (rspMessage) {
+      arStream.Write(rspMessage->GetClassType());
+      rspMessage->Save(arStream);
+    } else {
+      arStream.Write(0u);
+    }
+  }
+}
+
+template <class WarpArray>
+__forceinline void SaveWarpMessages(BSPathingStreamWrite &arStream, const WarpArray &arWarpToMessages) {
+  unsigned uiWarpCount = arWarpToMessages.QSize();
+  arStream.Write(uiWarpCount);
+  for (unsigned i = 0; i < uiWarpCount; ++i) {
+    const OptWarpToMessage &rMessage = arWarpToMessages[i];
+    BSPathingLocation_Write(&rMessage.Location, arStream);
+    arStream.Write(rMessage.Angle);
+    arStream.Write(rMessage.uiMessageCount);
+  }
+}
+
+class MovementControllerNPC : public MovementControllerAI {
+public:
+  char aInterfaces[0x150 - 0x120];
+  BSSpinLock MessageLock;
+  BSTArray<BSTSmartPointer<MovementMessage>, BSTArrayHeapAllocator> spMessagesA;
+  BSTArray<OptWarpToMessage, BSTArrayHeapAllocator> WarpToMessagesA;
+  BSTSmartPointer<MovementMessagePlayIdle> spIdleMessage;
+  Actor *pActor;
+  unsigned eMovementType;
+  unsigned eQueuedChange;
+  bool bFlying;
+  bool bControlsDriven;
+  bool bDirectControl;
+  bool bPlannerDirectControl;
+  bool bSetLoaded;
+  bool bFullSetLoaded;
+  bool bStaticPath;
+  bool bCurrentlyInSmallDeltaUpdate;
+
+  void SaveGame(BGSSaveFormBuffer &arStream) const;
+};
+
+// src: PC_PDB_2019 0x140f28eb0
+void MovementControllerNPC::SaveGame(BGSSaveFormBuffer &arStream) const {
+  PathingStreamSaveGame saveStream(&arStream);
+  Actor *pSavedActor = arStream.GetActor();
+  if (pSavedActor && Actor_ShouldSaveAnimationData(pSavedActor)) {
+    SaveMessages(saveStream, spMessagesA);
+    SaveWarpMessages(saveStream, WarpToMessagesA);
+  } else {
+    BSTArray<BSTSmartPointer<MovementMessage>, BSScrapArrayAllocator> messagesToSave(spMessagesA);
+    BSTArray<OptWarpToMessage, BSScrapArrayAllocator> warpToMessagesToSave;
+    warpToMessagesToSave.Reserve(WarpToMessagesA.QSize());
+    const OptWarpToMessage *pBegin = WarpToMessagesA.begin(), *pEnd = WarpToMessagesA.end();
+    for (const OptWarpToMessage *pMessage = pBegin; pMessage != pEnd; ++pMessage)
+      warpToMessagesToSave.Add(*pMessage);
+
+    unsigned uiClassType = MovementMessagePlayIdle_GetClassType();
+    for (unsigned i = 0; i < messagesToSave.QSize(); ++i) {
+      if (messagesToSave[i] && messagesToSave[i]->GetClassType() == uiClassType) {
+        messagesToSave.Remove(i);
+        for (unsigned j = 0; j < warpToMessagesToSave.QSize(); ++j) {
+          if (warpToMessagesToSave[j].uiMessageCount > i)
+            --warpToMessagesToSave[j].uiMessageCount;
+        }
+        --i;
+      }
+    }
+    if (uiClassType == MovementMessageWarpToLocation_GetClassType())
+      warpToMessagesToSave.Clear();
+    SaveMessages(saveStream, messagesToSave);
+    SaveWarpMessages(saveStream, warpToMessagesToSave);
+  }
+
+  saveStream.Write(eMovementType);
+  saveStream.Write(bFlying);
+  saveStream.Write(bControlsDriven);
+  saveStream.Write(bDirectControl);
+  saveStream.Write(bPlannerDirectControl);
+  saveStream.Write(bSetLoaded);
+  saveStream.Write(bFullSetLoaded);
+  saveStream.Write(bStaticPath);
+
+  saveStream.Write(spArbitersA.size);
+  SaveArbiter saveArbiters;
+  saveArbiters.pStream = &saveStream;
+  BSTArray_ForEach_ActiveArbiterSmartPtr(&spArbitersA, saveArbiters);
+  saveStream.Write(spAgentsA.size);
+  SaveAgent saveAgents;
+  saveAgents.pStream = &saveStream;
+  BSTArray_ForEach_SaveAgent(&spAgentsA, saveAgents);
+
+  if (pSavedActor && Actor_ShouldSaveAnimationData(pSavedActor)) {
+    saveStream.Write(true);
+    if (spIdleMessage) {
+      saveStream.Write(true);
+      spIdleMessage->Save(saveStream);
+    } else {
+      saveStream.Write(false);
+    }
+  } else {
+    saveStream.Write(false);
+  }
+}
+}   // namespace ns_MovementControllerNPC_SaveGame
+#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
 // @f4 0x140f29510
 namespace ns_MovementControllerNPC_LoadGame {
@@ -527,13 +860,13 @@ public:
 extern void ForEachArbiterInPathingStream_LoadArbiter(LoadArbiter &, BSPathingStreamRead &);
 extern void ForEachAgentInPathingStream_LoadAgent(LoadAgent &, BSPathingStreamRead &);
 extern BSFixedString IMovementSetTweener_TypeString;
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
   unsigned saved;
-  MemoryContext(unsigned value) : saved(etMemContextS_2) {
-    etMemContextS_2 = value;
+  MemoryContext(unsigned value) : saved(etMemContextS) {
+    etMemContextS = value;
   }
-  ~MemoryContext() { etMemContextS_2 = saved; }
+  ~MemoryContext() { etMemContextS = saved; }
 };
 
 // src: PC_PDB_2019 0x140f29510
@@ -592,150 +925,6 @@ void MovementControllerNPC::LoadGame(BGSLoadFormBuffer &arStream) {
   }
 }
 }   // namespace ns_MovementControllerNPC_LoadGame
-
-// @f4 0x140f298f0
-namespace ns_MovementControllerNPC_ProcessMessages {
-class MovementMessage {
-public:
-  virtual ~MovementMessage();
-  long refCount;
-};
-struct MessagePtr {
-  MovementMessage *ptr;
-  MessagePtr(const MessagePtr &m) {
-    if (m.ptr) {
-      MovementMessage *p = m.ptr;
-      _InterlockedIncrement(&p->refCount);
-      ptr = p;
-    } else
-      ptr = 0;
-  }
-  ~MessagePtr() {
-    MovementMessage *p = ptr;
-    if (p && !_InterlockedDecrement(&p->refCount))
-      delete p;
-  }
-};
-class BSPathingLocation {
-  char pathData[0x30];
-
-public:
-  ~BSPathingLocation();
-};
-struct OptWarpToMessage {
-  BSPathingLocation location;
-  NiPoint3 rotation;
-  unsigned index;
-};
-class MovementMessageWarpToLocation : public MovementMessage {
-public:
-  char warpData[0x50 - sizeof(MovementMessage)];
-  MovementMessageWarpToLocation(const BSPathingLocation &, const NiPoint3 &);
-  virtual ~MovementMessageWarpToLocation();
-};
-struct BSScrapArrayAllocator {
-  void *heap, *data;
-  unsigned capacity;
-  BSScrapArrayAllocator() : heap(0), data(0), capacity(0) {}
-  void Deallocate();
-};
-extern void BSTArrayBase_ctor(BSTArrayBase *);
-extern void BSTArrayBase_dtor(BSTArrayBase *);
-template <class T, class A> struct MessageArray : A, BSTArrayBase {
-  void clear() {
-    T *p = static_cast<T *>(this->data);
-    if (p) {
-      if (size) {
-        size_t n = size;
-        do {
-          p->~T();
-          ++p;
-        } while (--n);
-      }
-      size = 0;
-    }
-  }
-};
-template <class T>
-struct ScrapMessages : MessageArray<T, BSScrapArrayAllocator> {
-  ScrapMessages() { BSTArrayBase_ctor(this); }
-  ~ScrapMessages() {
-    T *p = static_cast<T *>(this->data);
-    if (p) {
-      if (this->size) {
-        size_t n = this->size;
-        do {
-          p->~T();
-          ++p;
-        } while (--n);
-      }
-      this->Deallocate();
-      this->size = 0;
-    }
-    BSTArrayBase_dtor(this);
-  }
-  T &operator[](unsigned i) { return static_cast<T *>(this->data)[i]; }
-};
-extern bool BSTArray_CopyTo_MovementControllerNPC(void *, void *);
-extern bool BSTArray_CopyTo_BSTArray_OptWarpToMessage_BSScrapArrayAllocator(void *, void *);
-extern int Actor_GetProcessLevel(const Actor *);
-extern int Actor_ProcessMessage(Actor *, const MovementMessage &);
-extern int Actor_GetDesiredProcessLevel(const Actor *);
-class MovementControllerNPC {
-public:
-  char movementState[0x150];
-  BSSpinLock MessageLock;
-  MessageArray<MessagePtr, BSTArrayHeapAllocator> spMessagesA;
-  MessageArray<OptWarpToMessage, BSTArrayHeapAllocator> WarpToMessagesA;
-  MovementMessage *spIdleMessage;
-  Actor *pActor;
-  int dispatch(const MovementMessage &message, int level) {
-    int result = Actor_ProcessMessage(pActor, message);
-    if (Actor_GetDesiredProcessLevel(pActor) != level ||
-        (static_cast<unsigned char>(pActor->iFormFlags >> 11) & 1) ||
-        (static_cast<unsigned char>(pActor->iFormFlags >> 5) & 1))
-      result = 0;
-    return result;
-  }
-  void ProcessMessages();
-};
-// src: PC_PDB_2019 0x140f298f0
-void MovementControllerNPC::ProcessMessages() {
-  ScrapMessages<MessagePtr> messages;
-  ScrapMessages<OptWarpToMessage> warpToMessages;
-  {
-    BSAutoLock<BSSpinLock> guard(MessageLock);
-    BSTArray_CopyTo_MovementControllerNPC(&spMessagesA, &messages);
-    spMessagesA.clear();
-    BSTArray_CopyTo_BSTArray_OptWarpToMessage_BSScrapArrayAllocator(&WarpToMessagesA, &warpToMessages);
-    WarpToMessagesA.clear();
-  }
-  if (pActor) {
-    int level = Actor_GetProcessLevel(pActor);
-    int result = 1;
-    unsigned warp = 0;
-    for (unsigned i = 0; i < messages.size && result == 1; ++i) {
-      for (; warp < warpToMessages.size && warpToMessages[warp].index <= i &&
-             result == 1;
-           ++warp) {
-        OptWarpToMessage &item = warpToMessages[warp];
-        result = dispatch(
-            MovementMessageWarpToLocation(item.location, item.rotation), level);
-      }
-      if (result == 1) {
-        MessagePtr message = messages[i];
-        if (message.ptr)
-          result = dispatch(*message.ptr, level);
-      }
-    }
-    for (; warp < warpToMessages.size && result == 1; ++warp) {
-      OptWarpToMessage &item = warpToMessages[warp];
-      result = dispatch(
-          MovementMessageWarpToLocation(item.location, item.rotation), level);
-    }
-  }
-}
-}   // namespace ns_MovementControllerNPC_ProcessMessages
 
 // @f4 0x140f29c90
 namespace ns_MovementControllerNPC_HasNewPathMessage {
@@ -844,7 +1033,7 @@ bool MovementControllerNPC::HasNewPathMessage() const
 }   // namespace ns_MovementControllerNPC_HasNewPathMessage
 
 // @f4 0x140f2b8f0
-namespace ns_BSTArray_Add_BSPathingLocation_NiPoint3_u_int {
+namespace ns_BSTArray_Add_OptWarpToMessage {
 
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -900,10 +1089,10 @@ class Unknown : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
     // Add<const BSPathingLocation&, const NiPoint3&, unsigned int>: appends a message and returns its index.
     // src: PC_PDB_2019 0x140f2b8f0
-    uint32_t BSTArray_Add_BSPathingLocation_NiPoint3_u_int(const BSPathingLocation& aP0, const NiPoint3& aP1, uint32_t aP2);
+    uint32_t BSTArray_Add_OptWarpToMessage(const BSPathingLocation& aP0, const NiPoint3& aP1, uint32_t aP2);
 };
 
-uint32_t Unknown::BSTArray_Add_BSPathingLocation_NiPoint3_u_int(const BSPathingLocation& aP0, const NiPoint3& aP1, uint32_t aP2)
+uint32_t Unknown::BSTArray_Add_OptWarpToMessage(const BSPathingLocation& aP0, const NiPoint3& aP1, uint32_t aP2)
 {
     Unknown_Functor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
@@ -915,17 +1104,17 @@ uint32_t Unknown::BSTArray_Add_BSPathingLocation_NiPoint3_u_int(const BSPathingL
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSPathingLocation_NiPoint3_u_int
+}   // namespace ns_BSTArray_Add_OptWarpToMessage
 
 // @f4 0x140f2baa0
-namespace ns_BSTArray_ConstructItems_u_int_u_int_BSPathingLocation_NiPoint3_u_int {
+namespace ns_BSTArray_ConstructItems_OptWarpToMessage_BSPathingLocation {
 struct NiPoint3 {
     float x, y, z;
     NiPoint3(const NiPoint3& rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
     NiPoint3() {}
 };
 class BSPathingLocation;
-extern void BSPathingLocation_ctor_BSPathingLocation(BSPathingLocation*, const BSPathingLocation*);
+extern void BSPathingLocation_ctor_2(BSPathingLocation*, const BSPathingLocation*);
 class BSPathingLocation {
     NiPoint3 Location;
     const void* pNavMesh;
@@ -934,7 +1123,7 @@ class BSPathingLocation {
     unsigned short usTriangle;
     unsigned char uiFlags, uiClientData;
 public:
-    BSPathingLocation(const BSPathingLocation& rhs) { BSPathingLocation_ctor_BSPathingLocation(this, &rhs); }
+    BSPathingLocation(const BSPathingLocation& rhs) { BSPathingLocation_ctor_2(this, &rhs); }
 };
 struct OptWarpToMessage {
     BSPathingLocation Location;
@@ -958,7 +1147,7 @@ void BSTArray<OptWarpToMessage, BSTArrayHeapAllocator>::ConstructItems<
     for (unsigned i = 0; i < aiCount; ++i, ++next)
         new (next) OptWarpToMessage(aP0, aP1, aP2);
 }
-}   // namespace ns_BSTArray_ConstructItems_u_int_u_int_BSPathingLocation_NiPoint3_u_int
+}   // namespace ns_BSTArray_ConstructItems_OptWarpToMessage_BSPathingLocation
 
 // @f4 0x140f2de20
 namespace ns_LoadArbiter_operator_call {
@@ -971,7 +1160,7 @@ public:
     const char* data;
 };
 
-void BSFixedString_ctor_void(BSFixedString* string);
+void BSFixedString_ctor(BSFixedString* string);
 
 class Unknown_Arg {
 public:
@@ -1051,16 +1240,16 @@ struct Unknown_Entry {
     Unknown_Entry* next;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, const char* key, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const char* key, uint32_t seed);
 
 // A manager holding a hash table of values keyed by name, its entries in a buffer of its own.
-class Unknown140f2f950 {
+class LocalUnknown {
 public:
     Unknown_Entry* Find(const BSFixedString& key) const
     {
         Unknown_Entry* result = nullptr;
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key.data, 0);
+        BSCRC32_GenerateCRC_uint64(&hash, key.data, 0);
         if (entries) {
             Unknown_Entry* entry = &entries[hash & (capacity - 1)];
             if (entry && entry->next) {
@@ -1086,32 +1275,32 @@ public:
     Unknown_Entry* entries;
 };
 
-Unknown140f2f950* BSTSingletonImplicit_QInstance_MovementControllerNPC_2();
+LocalUnknown* BSTSingletonImplicit_QInstance_MovementArbiter();
 
-class Unknown1424ee570;
-bool MovementControllerAI_GetMovementArbiter(Unknown1424ee570* owner, BSFixedString* name, Unknown_Ptr* out);
+class UnknownCopy;
+bool MovementControllerAI_GetMovementArbiter(UnknownCopy* owner, BSFixedString* name, Unknown_Ptr* out);
 
-class Unknown140f2de20 {
+class Unknown {
 public:
-    Unknown1424ee570* unk00;
+    UnknownCopy* unk00;
 
     int LoadArbiter_operator_call(Unknown_Arg* arg);
 };
 
 // Reads a flag from the argument and builds a name from it, then looks the object up by that name, first through the
 // owner and then through the manager's table, and lets the object found read the argument.
-int Unknown140f2de20::LoadArbiter_operator_call(Unknown_Arg* arg)
+int Unknown::LoadArbiter_operator_call(Unknown_Arg* arg)
 {
     int result = 1;
     BSFixedString name;
-    BSFixedString_ctor_void(&name);
+    BSFixedString_ctor(&name);
     bool flag;
     arg->Unk40(&flag);
     MovementArbiter_GetTypeFromSaveType(flag, &name);
     Unknown_Ptr object;
     if (!MovementControllerAI_GetMovementArbiter(unk00, &name, &object)) {
         Unknown_Object* found = nullptr;
-        Unknown_Entry* entry = BSTSingletonImplicit_QInstance_MovementControllerNPC_2()->Find(name);
+        Unknown_Entry* entry = BSTSingletonImplicit_QInstance_MovementArbiter()->Find(name);
         if (entry) {
             Unknown_Value* value = entry->value;
             if (value) {

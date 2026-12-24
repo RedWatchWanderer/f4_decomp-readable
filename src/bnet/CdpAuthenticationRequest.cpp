@@ -8,7 +8,7 @@
 namespace ns_bnet_CdpAuthenticationRequest_ctor {
 struct CbBase;
 struct RequestBodyWriter {
-    void bnet_impl_JsonBuilder_ObjectBegin_void();
+    void bnet_impl_JsonBuilder_ObjectBegin();
     void bnet_impl_JsonBuilder_AddKeyValue_char(const char* name, const char* value);
     void bnet_impl_JsonBuilder_ObjectEnd();
 };
@@ -46,7 +46,7 @@ CdpAuthenticationRequest::CdpAuthenticationRequest(const void* service, const ch
     : CdpAuthenticationResultRequestBase(5, service, bnet_CdpAuthenticationRequest_ENDPOINT, 1, callback, false)
 {
     bnet_CdpUtil_AddCommonHeaders(service, mode);
-    writer.bnet_impl_JsonBuilder_ObjectBegin_void();
+    writer.bnet_impl_JsonBuilder_ObjectBegin();
     writer.bnet_impl_JsonBuilder_AddKeyValue_char("access_token", token);
     writer.bnet_impl_JsonBuilder_ObjectEnd();
 }

@@ -6,20 +6,20 @@
 #include "BSFixedString.h"
 
 // @f4 0x140c61830
-namespace ns_lambda_3917b636_operator_call_LightEffect {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_LightEffect_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_LightEffect(unsigned int* apValue, void** appObject)
+bool LightEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_LightEffect
+}   // namespace ns_LightEffect_lambda_3917b636_operator_call
 
 // @f4 0x140c61880
-namespace ns_lambda_4b841932_operator_call_LightEffect {
+namespace ns_LightEffect_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -31,24 +31,24 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b841932_operator_call_LightEffect(void* context, Entry** item)
+bool LightEffect_lambda_4b841932_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_LightEffect
+}   // namespace ns_LightEffect_lambda_4b841932_operator_call
 
 // @f4 0x140c618d0
 namespace ns_LightEffect_ctor {
@@ -85,14 +85,14 @@ struct LightEffect {
 extern int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern char LightEffect_vftable[];
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 void ActiveEffect_ctor(void*, void*, void*, void*) throw();
 void MemoryManager_UpdateInitState(void*, void*) throw();
 
 struct ContextGuard {
     int saved;
-    ContextGuard(int value) { saved = etMemContextS_2; etMemContextS_2 = value; }
-    ~ContextGuard() { etMemContextS_2 = saved; }
+    ContextGuard(int value) { saved = etMemContextS; etMemContextS = value; }
+    ~ContextGuard() { etMemContextS = saved; }
 };
 
 LightEffect* LightEffect_Instantiate(void* apActor, void* apMagicItem, void* apEffectItem)
@@ -236,7 +236,7 @@ class LightManager;
 class BSLight;
 extern LightManager* BSShaderManager_St;   // the light manager
 void* ShadowSceneNode_GetLight_NiLight(LightManager* manager, BSLight* light);           // finds the light in the manager
-void ShadowSceneNode_AddLight_NiLight_bool(LightManager* manager, BSLight* light, bool flag);  // adds the light
+void ShadowSceneNode_AddLight_NiLight(LightManager* manager, BSLight* light, bool flag);  // adds the light
 void LightEffect_AttachBestLightEffect(void* value);                                       // the actor-side update
 
 // src: reasoned layout from this function: the target actor (a member at +0x110)
@@ -262,7 +262,7 @@ void LightEffect_Update(LightEffectView* effect)
     if (effect->light) {
         LightManager* manager = BSShaderManager_St;
         if (manager && !ShadowSceneNode_GetLight_NiLight(manager, effect->light)) {
-            ShadowSceneNode_AddLight_NiLight_bool(manager, effect->light, true);
+            ShadowSceneNode_AddLight_NiLight(manager, effect->light, true);
         }
     } else if (effect->target) {
         LightTargetActor* actor = reinterpret_cast<LightTargetActor*>(MagicTarget_GetTargetAsActor(effect->target));
@@ -841,30 +841,30 @@ namespace ns_CheckLightTarget {
 // addr: 0x140c61fd0
 // src: Fallout 4 PC_PDB_2019 0x140c61fd0 (CheckLightTarget); RTTI (BSHandleRefObject); Gamebryo (NiPointer<T>)
 
-struct BSHandleRefObject_140c61fd0 {
+struct LocalBSHandleRefObject {
     virtual void V00();
     virtual void DeleteThis();
     volatile long m_uiRefCount;
 };
 
-struct MagicTarget_140c61fd0 {
+struct LocalMagicTarget {
     void* vtbl;
 };
 
-struct Actor_140c61fd0 {
+struct LocalActor {
     char pad00[0x20];
-    BSHandleRefObject_140c61fd0 handleRef;
+    LocalBSHandleRefObject handleRef;
     char pad30[0xe0];
-    MagicTarget_140c61fd0 magicTarget;
+    LocalMagicTarget magicTarget;
 };
 
 template <class T>
-struct NiPointer_140c61fd0 {
+struct LocalNiPointer {
     T* m_pObject;
 
-    ~NiPointer_140c61fd0() throw() {
+    ~LocalNiPointer() throw() {
         if (m_pObject) {
-            BSHandleRefObject_140c61fd0* ref = &m_pObject->handleRef;
+            LocalBSHandleRefObject* ref = &m_pObject->handleRef;
             if ((_InterlockedDecrement(&ref->m_uiRefCount) & 0x3ff) == 0) {
                 ref->DeleteThis();
             }
@@ -887,41 +887,41 @@ struct MagicItemVtbl {
 };
 
 struct CheckTargetArgs {
-    MagicTarget_140c61fd0* pTarget;
-    Actor_140c61fd0* pCaster;
+    LocalMagicTarget* pTarget;
+    LocalActor* pCaster;
     float fMagnitude;
     void* pEffectSetting;
     MagicItem* pSpell;
 };
 
-struct PlayerCharacter_140c61fd0 {
+struct LocalPlayerCharacter {
     char pad000[0xbb8];
     BSPointerHandle lightTarget;
 };
 
-extern PlayerCharacter_140c61fd0* pPlayer_2;
+extern LocalPlayerCharacter* pPlayer_2;
 
 // MagicTarget::GetTargetAsActor
-Actor_140c61fd0* MagicTarget_GetTargetAsActor(MagicTarget_140c61fd0* self) throw();
+LocalActor* MagicTarget_GetTargetAsActor(LocalMagicTarget* self) throw();
 // BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer
-bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(const BSPointerHandle& handle, Actor_140c61fd0*& out) throw();
+bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(const BSPointerHandle& handle, LocalActor*& out) throw();
 // MagicTarget::Dispel
-void MagicTarget_Dispel_EffectArchetypes_ArchetypeID_Actor(MagicTarget_140c61fd0* self, int archetype, Actor_140c61fd0* caster) throw();
+void MagicTarget_Dispel_EffectArchetypes(LocalMagicTarget* self, int archetype, LocalActor* caster) throw();
 // PlayerCharacter::SetLightTarget
-void PlayerCharacter_SetLightTarget(PlayerCharacter_140c61fd0* self, Actor_140c61fd0* actor) throw();
+void PlayerCharacter_SetLightTarget(LocalPlayerCharacter* self, LocalActor* actor) throw();
 
-bool CheckLightTarget_ActiveEffectFactory_CheckTargetArgs(CheckTargetArgs& arArgs) {
-    Actor_140c61fd0* pActor = arArgs.pTarget ? MagicTarget_GetTargetAsActor(arArgs.pTarget) : 0;
+bool CheckLightTarget(CheckTargetArgs& arArgs) {
+    LocalActor* pActor = arArgs.pTarget ? MagicTarget_GetTargetAsActor(arArgs.pTarget) : 0;
     if (pActor && (*(MagicItemVtbl**)arArgs.pSpell)->GetLightType(arArgs.pSpell)) {
         BSPointerHandle handle = pPlayer_2->lightTarget;
-        NiPointer_140c61fd0<Actor_140c61fd0> spcurrentLightTarget;
+        LocalNiPointer<LocalActor> spcurrentLightTarget;
         {
-            Actor_140c61fd0* pRaw = 0;
+            LocalActor* pRaw = 0;
             BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(handle, pRaw);
             spcurrentLightTarget.m_pObject = pRaw;
         }
         if (spcurrentLightTarget.m_pObject) {
-            MagicTarget_Dispel_EffectArchetypes_ArchetypeID_Actor(&spcurrentLightTarget.m_pObject->magicTarget, 12, arArgs.pCaster);
+            MagicTarget_Dispel_EffectArchetypes(&spcurrentLightTarget.m_pObject->magicTarget, 12, arArgs.pCaster);
         }
         if (spcurrentLightTarget.m_pObject != pActor) {
             PlayerCharacter_SetLightTarget(pPlayer_2, pActor);
@@ -960,46 +960,46 @@ extern "C" void* FindAttachNode(void* self, void* arg)
 }   // namespace ns_FindAttachNode
 
 // @f4 0x140c62110
-namespace ns_lambda_1045ff09_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_LightEffect_lambda_1045ff09_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_1045ff09_operator_call(unsigned int* apValue, void** appObject)
+bool LightEffect_lambda_1045ff09_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_1045ff09_operator_call
+}   // namespace ns_LightEffect_lambda_1045ff09_operator_call
 
 // @f4 0x140c62190
-namespace ns_lambda_30441d57_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_LightEffect_lambda_30441d57_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_30441d57_operator_call(unsigned int* apValue, void** appObject)
+bool LightEffect_lambda_30441d57_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_30441d57_operator_call
+}   // namespace ns_LightEffect_lambda_30441d57_operator_call
 
 // @f4 0x140c62210
-namespace ns_lambda_27896a19_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_LightEffect_lambda_27896a19_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_27896a19_operator_call(unsigned int* apValue, void** appObject)
+bool LightEffect_lambda_27896a19_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_27896a19_operator_call
+}   // namespace ns_LightEffect_lambda_27896a19_operator_call
 
 // @f4 0x140c622a0
-namespace ns_lambda_c4bf84cf_operator_call {
+namespace ns_LightEffect_lambda_c4bf84cf_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -1011,27 +1011,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_c4bf84cf_operator_call(void* context, Entry** item)
+bool LightEffect_lambda_c4bf84cf_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_c4bf84cf_operator_call
+}   // namespace ns_LightEffect_lambda_c4bf84cf_operator_call
 
 // @f4 0x140c622f0
-namespace ns_lambda_c4bf84cf_helper_func_cdecl {
+namespace ns_LightEffect_lambda_c4bf84cf_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1039,55 +1039,55 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_c4bf84cf_helper_func_cdecl(ManagedObject* const& object)
+bool LightEffect_lambda_c4bf84cf_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_c4bf84cf_helper_func_cdecl
+}   // namespace ns_LightEffect_lambda_c4bf84cf_helper_func_cdecl
 
 // @f4 0x140c62370
-namespace ns_lambda_9b38825c_operator_call {
+namespace ns_LightEffect_lambda_9b38825c_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_9b38825c_operator_call(void*, void** handle)
+bool LightEffect_lambda_9b38825c_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_9b38825c_operator_call
+}   // namespace ns_LightEffect_lambda_9b38825c_operator_call
 
 // @f4 0x140c62390
-namespace ns_lambda_9b38825c_helper_func_cdecl {
+namespace ns_LightEffect_lambda_9b38825c_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
 
-extern EventSource* BSTSingletonSDMBase_pinstanceS_2;
+extern EventSource* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool lambda_9b38825c_helper_func_cdecl(EventSink* sink)
+bool LightEffect_lambda_9b38825c_helper_func_cdecl(EventSink* sink)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, sink);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
     return true;
 }
-}   // namespace ns_lambda_9b38825c_helper_func_cdecl
+}   // namespace ns_LightEffect_lambda_9b38825c_helper_func_cdecl
 
 // @f4 0x140c623c0
-namespace ns_lambda_f66c6115_operator_call {
+namespace ns_LightEffect_lambda_f66c6115_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -1099,27 +1099,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_f66c6115_operator_call(void* context, Entry** item)
+bool LightEffect_lambda_f66c6115_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_f66c6115_operator_call
+}   // namespace ns_LightEffect_lambda_f66c6115_operator_call
 
 // @f4 0x140c62410
-namespace ns_lambda_f66c6115_helper_func_cdecl {
+namespace ns_LightEffect_lambda_f66c6115_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1127,26 +1127,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_f66c6115_helper_func_cdecl(ManagedObject* const& object)
+bool LightEffect_lambda_f66c6115_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_f66c6115_helper_func_cdecl
+}   // namespace ns_LightEffect_lambda_f66c6115_helper_func_cdecl
 
 // @f4 0x140c62470
-namespace ns_BSTArray_ForEach_LightEffect_AttachBestLightVisitor {
+namespace ns_BSTArray_ForEach_LightEffect {
 struct ElementList {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -1158,7 +1158,7 @@ struct ElementList {
 int LightEffect_AttachBestLightVisitor_operator_call(void* context, void** element);
 
 // Applies a check to every element of a list; stops at the first result that is not 1.
-int BSTArray_ForEach_LightEffect_AttachBestLightVisitor(ElementList* list, void* context)
+int BSTArray_ForEach_LightEffect(ElementList* list, void* context)
 {
     int result = 1;
     for (void*& element : *list) {
@@ -1168,13 +1168,13 @@ int BSTArray_ForEach_LightEffect_AttachBestLightVisitor(ElementList* list, void*
     }
     return result;
 }
-}   // namespace ns_BSTArray_ForEach_LightEffect_AttachBestLightVisitor
+}   // namespace ns_BSTArray_ForEach_LightEffect
 
 // @f4 0x140c624e0
 namespace ns_ActiveEffectList_ForEach_LightEffect_AttachBestLightVisitor {
 class TESObjectREFR;
 
-void BSTArray_ForEach_LightEffect_AttachBestLightVisitor(TESObjectREFR* refr);
+void BSTArray_ForEach_LightEffect(TESObjectREFR* refr);
 
 class TESObjectREFR {
 public:
@@ -1187,7 +1187,7 @@ public:
 void TESObjectREFR::ActiveEffectList_ForEach_LightEffect_AttachBestLightVisitor()
 {
     unk18++;
-    BSTArray_ForEach_LightEffect_AttachBestLightVisitor(this);
+    BSTArray_ForEach_LightEffect(this);
     unk18--;
 }
 }   // namespace ns_ActiveEffectList_ForEach_LightEffect_AttachBestLightVisitor
@@ -1213,14 +1213,14 @@ struct Source {
     virtual Node* Get() = 0;  // vtable +0x38
 };
 
-void BSTArray_ForEach_LightEffect_AttachBestLightVisitor(Node* node, Arg* arg);
+void BSTArray_ForEach_LightEffect(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
 void MagicTarget_ForEachActiveEffect_LightEffect_AttachBestLightVisitor(Source* source, Arg* arg)
 {
     if (Node* node = source->Get()) {
         ++node->busy;
-        BSTArray_ForEach_LightEffect_AttachBestLightVisitor(node, arg);
+        BSTArray_ForEach_LightEffect(node, arg);
         --node->busy;
     }
 }
@@ -1513,40 +1513,40 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_L
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_LightEffect
 
 // @f4 0x142a96770
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LightEffect {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_LightEffect();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LightEffect {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LightEffect();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_LightEffect()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LightEffect()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LightEffect);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LightEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LightEffect
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LightEffect
 
 // @f4 0x142a96780
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LightEffect_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_LightEffect_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LightEffect {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LightEffect();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_LightEffect_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LightEffect()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LightEffect_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LightEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LightEffect_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LightEffect
 
 // @f4 0x142a96790
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LightEffect_3 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_LightEffect_3();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LightEffect {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LightEffect();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_LightEffect_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LightEffect()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LightEffect_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LightEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LightEffect_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LightEffect
 
 // @f4 0x142a967a0
 namespace ns_init_DEG_15_LightEffect {
@@ -1574,11 +1574,11 @@ void init_DEG_1_LightEffect()
 // @f4 0x142a967e0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_LightEffect {
 extern unsigned char EmptyIdentifierSC_LightEffect[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_LightEffect()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_LightEffect, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_LightEffect, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_LightEffect
 
@@ -1632,12 +1632,12 @@ namespace ns_init_lightRegistrar {
 extern unsigned char lightRegistrar[];
 
 void LightEffect_Instantiate();
-void CheckLightTarget_ActiveEffectFactory_CheckTargetArgs();
+void CheckLightTarget();
 void ActiveEffectFactory_AutoAERegistrar_ctor(void*, uint32_t, void (*)(), int, void (*)());
 
 void init_lightRegistrar()
 {
-    ActiveEffectFactory_AutoAERegistrar_ctor(lightRegistrar, 12, LightEffect_Instantiate, 0, CheckLightTarget_ActiveEffectFactory_CheckTargetArgs);
+    ActiveEffectFactory_AutoAERegistrar_ctor(lightRegistrar, 12, LightEffect_Instantiate, 0, CheckLightTarget);
 }
 }   // namespace ns_init_lightRegistrar
 
@@ -1684,12 +1684,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -1701,28 +1701,28 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LightEffect
 
 // @f4 0x142bd53b0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LightEffect {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LightEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_LightEffect()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LightEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LightEffect
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LightEffect
 
 // @f4 0x142bd53c0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LightEffect_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LightEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_LightEffect_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LightEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LightEffect_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LightEffect
 
 // @f4 0x142bd53d0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LightEffect_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LightEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_LightEffect_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LightEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LightEffect_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LightEffect

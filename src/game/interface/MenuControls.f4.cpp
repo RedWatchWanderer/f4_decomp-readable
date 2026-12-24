@@ -98,7 +98,7 @@ class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * 
 class BSInputEventUser;
 class MenuControls;
 
-extern MenuControls* BSTSingletonSDMBase_pinstanceS_37;   // MenuControls::pinstanceS
+extern MenuControls* BSTSingletonSDMBase_pinstanceS_MenuControls;   // MenuControls::pinstanceS
 
 // src: PC_PDB_2019 (BSInputEventReceiver, reduced)
 class BSInputEventReceiver
@@ -112,7 +112,7 @@ public:
 // src: PC_PDB_2019 (BSTSingletonSDM<T, BSTSingletonSDMOpStaticBuffer>: forgets the instance when destroyed)
 struct MenuControlsSingleton
 {
-    ~MenuControlsSingleton() { BSTSingletonSDMBase_pinstanceS_37 = 0; }
+    ~MenuControlsSingleton() { BSTSingletonSDMBase_pinstanceS_MenuControls = 0; }
 
     void* pSingletonSDM;   // 10
 };
@@ -162,20 +162,20 @@ public:
 
 typedef BSTGlobalEvent::EventSource<BGSAppPausedEvent> PausedSource;
 
-extern PausedSource* BSTSingletonSDMBase_pinstanceS_308; // the source, created on demand
-extern uint8_t                 BSTSingletonSDMOpStaticBuffer_cBuffer_183[]; // its storage
-extern uint8_t*                BSTSingletonSDMBase_pinstanceS_8;   // the global event manager
+extern PausedSource* BSTSingletonSDMBase_pinstanceS_BGSAppPausedEvent; // the source, created on demand
+extern uint8_t                 BSTSingletonSDMOpStaticBuffer_cBuffer_BGSAppPausedEvent[]; // its storage
+extern uint8_t*                BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;   // the global event manager
 
 void BSTEventSource_BGSAppPausedEvent_Notify(void* sinks, bool* paused);
 
 void MenuControls_ForceResumeGame(void* unused)
 {
-    PausedSource* source = BSTSingletonSDMBase_pinstanceS_308;
+    PausedSource* source = BSTSingletonSDMBase_pinstanceS_BGSAppPausedEvent;
     bool paused = false;
     if (!source)
     {
-        source = new (BSTSingletonSDMOpStaticBuffer_cBuffer_183) PausedSource(BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-        BSTSingletonSDMBase_pinstanceS_308 = source;
+        source = new (BSTSingletonSDMOpStaticBuffer_cBuffer_BGSAppPausedEvent) PausedSource(BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+        BSTSingletonSDMBase_pinstanceS_BGSAppPausedEvent = source;
     }
     BSTEventSource_BGSAppPausedEvent_Notify(source->sinks, &paused);
 }
@@ -284,10 +284,10 @@ struct InputModeOwner {
     }
 };
 
-extern InputModeOwner* pMoviePlayer_2;
+extern InputModeOwner* pMoviePlayer;
 extern bool MenuOpenHandler_bMenuOpenedThisFrame;
-extern BSInputEventQueue* BSTSingletonSDMBase_pinstanceS_120;
-extern FavoritesManager* BSTSingletonSDMBase_pinstanceS_121;
+extern BSInputEventQueue* BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
+extern FavoritesManager* BSTSingletonSDMBase_pinstanceS_FavoritesManager;
 
 class MenuControls : public BSInputEventReceiver {
 public:
@@ -310,7 +310,7 @@ public:
 void MenuControls::PerformInputProcessing(const InputEvent* apQueueHead) throw()
 {
     MenuOpenHandler_bMenuOpenedThisFrame = false;
-    InputModeOwner* pOwner = pMoviePlayer_2;
+    InputModeOwner* pOwner = pMoviePlayer;
     bool bProcess = true;
     if (pOwner && pOwner->IsActive() && pOwner->pState->iMode != 2)
         bProcess = false;
@@ -320,8 +320,8 @@ void MenuControls::PerformInputProcessing(const InputEvent* apQueueHead) throw()
                  pEvent->eHandled != InputEvent::kHandled_Stop && it != HandlersA.end(); ++it)
                 (*it)->HandleInputEvent(pEvent);
         }
-        if (BSTSingletonSDMBase_pinstanceS_121)
-            BSTSingletonSDMBase_pinstanceS_120->StartInputProcessing(*BSTSingletonSDMBase_pinstanceS_121);
+        if (BSTSingletonSDMBase_pinstanceS_FavoritesManager)
+            BSTSingletonSDMBase_pinstanceS_BSInputEventQueue->StartInputProcessing(*BSTSingletonSDMBase_pinstanceS_FavoritesManager);
     }
     if (pCameraZoomHandler)
         pCameraZoomHandler->UpdateTimer();
@@ -332,7 +332,7 @@ void MenuControls::PerformInputProcessing(const InputEvent* apQueueHead) throw()
 namespace ns_MenuControls_RegisterHandlers {
 // src: PC_PDB_2019 0x1412a80f0
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 
@@ -351,8 +351,8 @@ protected:
 };
 
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : old(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = old; }
+    explicit MemoryContextScope(uint32_t context) : old(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = old; }
     uint32_t old;
 };
 
@@ -492,7 +492,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<BGSAppPausedEvent>* BSTSingletonSDMBase_pinstanceS_308;
+extern BSTGlobalEvent::EventSource<BGSAppPausedEvent>* BSTSingletonSDMBase_pinstanceS_BGSAppPausedEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -534,7 +534,7 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_308 = static_cast<BSTGlobalEvent::EventSource<BGSAppPausedEvent>*>(this);
+    BSTSingletonSDMBase_pinstanceS_BGSAppPausedEvent = static_cast<BSTGlobalEvent::EventSource<BGSAppPausedEvent>*>(this);
 }
 
 // src: RTTI (vtable)
@@ -564,7 +564,7 @@ public:
 };
 
 extern unsigned int S20_MenuControls;  // blockPipboy's guard bit
-extern BSFixedString blockPipboy_MenuControls;  // blockPipboy (src: PDB 1.10.155)
+extern BSFixedString blockPipboy;  // blockPipboy (src: PDB 1.10.155)
 void atexit_lambda_d145360e_operator_blockPipboy();                // blockPipboy's destructor, run at exit
 
 // src: PC_PDB_2019 0x140099c90; src: PDB 1.10.155 (ExtraDataList::GetPowerArmorState)
@@ -862,10 +862,10 @@ bool PipboyHandler::GetPipboyBlocked() const
         if ((S20_MenuControls & 1) == 0)
         {
             S20_MenuControls |= 1;
-            new (&blockPipboy_MenuControls) BSFixedString("bBlockPipboy");
+            new (&blockPipboy) BSFixedString("bBlockPipboy");
             atexit(atexit_lambda_d145360e_operator_blockPipboy);
         }
-        return pPlayer_2->GetGraphVariable(blockPipboy_MenuControls, bblockPipboy) && bblockPipboy;
+        return pPlayer_2->GetGraphVariable(blockPipboy, bblockPipboy) && bblockPipboy;
     };
     auto checkEvent = [this]() -> bool {
         BSTValueEventSink<BlockPipboyOpeningEvent>::BSTEventValueData blockPipboyEvent = BlockPipboyOpening.CopyEventData();
@@ -880,12 +880,12 @@ bool PipboyHandler::GetPipboyBlocked() const
 // @f4 0x1412aa710
 namespace ns_GFxConvertHandler_HandleDirectionalEvent {
 // The thread's memory context (placeholder name, as in Setting.h).
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Files allocations made in its scope under a memory context.
 struct AllocatorContext {
-    AllocatorContext(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~AllocatorContext() { etMemContextS_2 = saved; }
+    AllocatorContext(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~AllocatorContext() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -929,7 +929,7 @@ public:
     static void SendUIScaleformEvent(const BSFixedString& menu, Scaleform::GFx::Event* event);
 };
 
-extern BSGFxEventBuffer* BSTSingletonSDMBase_pinstanceS_284;
+extern BSGFxEventBuffer* BSTSingletonSDMBase_pinstanceS_BSGFxEventBuffer;
 
 enum DIRECTION_VAL {
     DIRECTION_NONE,
@@ -966,7 +966,7 @@ void GFxConvertHandler::HandleDirectionalEvent(DIRECTION_VAL direction, bool pre
         break;
     }
 
-    Scaleform::GFx::KeyEvent* event = BSTSingletonSDMBase_pinstanceS_284->GetKeyEvent(type, code, 0, 0, 0);
+    Scaleform::GFx::KeyEvent* event = BSTSingletonSDMBase_pinstanceS_BSGFxEventBuffer->GetKeyEvent(type, code, 0, 0, 0);
     if (event) {
         BSUIScaleformData::SendUIScaleformEvent(InterfaceStrings::QTopMenu(), (Scaleform::GFx::Event*)event);
     }

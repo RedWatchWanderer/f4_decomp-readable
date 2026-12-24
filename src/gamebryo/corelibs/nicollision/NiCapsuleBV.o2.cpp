@@ -1,86 +1,76 @@
 // Functions of gamebryo/corelibs/nicollision/NiCapsuleBV in the original source (src: PDB 1.10.155).
-#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 
-// @f4 0x141becd00
-#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_NiCapsuleBV_UpdateWorldData {
-#define NIPOINT3_SPECIAL_MEMBERS
-
-class NiMatrix3 {
+// @f4 0x141bed720
+namespace ns_NiCapsuleBV_CapsuleCapsuleFindIntersect {
+class NiBoundingVolume
+{
 public:
-    float m_pEntry[3][4];
+    char pad[8];
 };
 
-static inline NiPoint3 operator*(const NiPoint3& kPt, const NiMatrix3& kMat) {
-    return NiPoint3(
-        kMat.m_pEntry[0][0] * kPt.x + kMat.m_pEntry[1][0] * kPt.y + kMat.m_pEntry[2][0] * kPt.z,
-        kMat.m_pEntry[0][1] * kPt.x + kMat.m_pEntry[1][1] * kPt.y + kMat.m_pEntry[2][1] * kPt.z,
-        kMat.m_pEntry[0][2] * kPt.x + kMat.m_pEntry[1][2] * kPt.y + kMat.m_pEntry[2][2] * kPt.z);
+class NiCapsuleBV
+{
+public:
+    // src: PC_PDB_2019 0x141bed720
+    static bool CapsuleCapsuleFindIntersect(float fTime,
+                                           const NiBoundingVolume& kABV0, const NiPoint3& kV0,
+                                           const NiBoundingVolume& kABV1, const NiPoint3& kV1,
+                                           float& fIntrTime, NiPoint3& kIntrPt, bool bCalcNormals,
+                                           NiPoint3& kNormal0, NiPoint3& kNormal1);
+};
+
+class NiIntersectorStorage
+{
+public:
+    char data[0x60];
+};
+
+extern "C" {
+void NiCapsuleCapsuleIntersector_ctor(void* pThis, const NiBoundingVolume& cap0, const NiBoundingVolume& cap1,
+                   float fTime, float tolerance0, float tolerance1, int maxIterations);
+void NiIntersector_Find(void* pThis, const NiPoint3& v0, const NiPoint3& v1);
+float NiIntersector_GetContactTime(void* pThis);
+int NiIntersector_GetIntersectionType(void* pThis);
+const NiPoint3* NiIntersector_GetContactPoint(void* pThis);
+const NiPoint3* NiIntersector_GetContactNormal(void* pThis);
+void NiIntersector_dtor(void* pThis);
 }
 
-class NiTransform {
-public:
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
-
-class NiBoundingVolume {
-public:
-    virtual ~NiBoundingVolume();
-};
-
-class NiCapsule {
-public:
-    NiPoint3 m_kOrigin;
-    NiPoint3 m_kDirection;
-    float m_fRadius;
-};
-
-class NiCapsuleBV : public NiBoundingVolume {
-public:
-    // src: PC_PDB_2019 0x141becd00
-    virtual void UpdateWorldData(const NiBoundingVolume& kModelABV, const NiTransform& kWorld);
-
-protected:
-    void CalculateCapsule();
-
-public:
-    NiPoint3 m_kCenter;
-    NiPoint3 m_kAxis;
-    float m_fExtent;
-    NiCapsule m_kCapsule;
-};
-
-// src: PC_PDB_2019 0x141becd00
-void NiCapsuleBV::UpdateWorldData(const NiBoundingVolume& kModelABV, const NiTransform& kWorld) {
-    const NiCapsuleBV* pkModel = static_cast<const NiCapsuleBV*>(&kModelABV);
-
-    const NiPoint3& kModelAxis = pkModel->m_kAxis;
-
-    NiPoint3 kCenter = pkModel->m_kCenter * kWorld.m_Rotate;
-    m_kCenter.x = kCenter.x;
-    m_kCenter.y = kCenter.y;
-    m_kCenter.z = kCenter.z;
-    float fScale = kWorld.m_fScale;
-    kCenter.x *= fScale;
-    kCenter.y *= fScale;
-    kCenter.z *= fScale;
-    m_kCenter.x = kCenter.x;
-    m_kCenter.y = kCenter.y;
-    m_kCenter.z = kCenter.z;
-    m_kCenter.x = kCenter.x + kWorld.m_Translate.x;
-    m_kCenter.y = kCenter.y + kWorld.m_Translate.y;
-    m_kCenter.z = kCenter.z + kWorld.m_Translate.z;
-
-    m_kAxis = kModelAxis * kWorld.m_Rotate;
-
-    m_fExtent = pkModel->m_fExtent * kWorld.m_fScale;
-    m_kCapsule.m_fRadius = pkModel->m_kCapsule.m_fRadius * kWorld.m_fScale;
-
-    CalculateCapsule();
+// src: PC_PDB_2019 0x141bed720
+bool NiCapsuleBV::CapsuleCapsuleFindIntersect(float fTime,
+                                             const NiBoundingVolume& kABV0, const NiPoint3& kV0,
+                                             const NiBoundingVolume& kABV1, const NiPoint3& kV1,
+                                             float& fIntrTime, NiPoint3& kIntrPt, bool bCalcNormals,
+                                             NiPoint3& kNormal0, NiPoint3& kNormal1)
+{
+    NiIntersectorStorage intersector;
+    NiCapsuleCapsuleIntersector_ctor(&intersector, kABV0, kABV1, fTime, 0.001f, 0.0001f, 32);
+    NiIntersector_Find(&intersector, kV0, kV1);
+    fIntrTime = NiIntersector_GetContactTime(&intersector);
+    bool found;
+    if (NiIntersector_GetIntersectionType(&intersector) == 3 || NiIntersector_GetIntersectionType(&intersector) == 2)
+    {
+        const NiPoint3* contactPoint = NiIntersector_GetContactPoint(&intersector);
+        kIntrPt = *contactPoint;
+        if (bCalcNormals)
+        {
+            const NiPoint3& normal = *NiIntersector_GetContactNormal(&intersector);
+            kNormal0.x = normal.x;
+            const float x = kNormal0.x;
+            kNormal0.y = normal.y;
+            const float z = normal.z;
+            const float y = kNormal0.y;
+            kNormal0.z = z;
+            NiPoint3 negated = { -x, -y, -z };
+            kNormal1 = negated;
+        }
+        found = true;
+    }
+    else
+        found = false;
+    NiIntersector_dtor(&intersector);
+    return found;
 }
-}   // namespace ns_NiCapsuleBV_UpdateWorldData
-#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
+}   // namespace ns_NiCapsuleBV_CapsuleCapsuleFindIntersect

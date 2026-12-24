@@ -3,20 +3,20 @@
 #include <string.h>
 
 extern const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_e24d17b2_vftable[];
-extern const void* const std_Func_impl_vftable_199[];
-extern const void* const std_Func_impl_vftable_200[];
-extern const void* const std_Func_impl_vftable_201[];
+extern const void* const std_Func_impl_vftable_lambda_4651b87c[];
+extern const void* const std_Func_impl_vftable_lambda_c295031e[];
+extern const void* const std_Func_impl_vftable_lambda_a448cbea[];
 extern char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
 class BSBitReader;
 class ScrapHeap;
 struct BSFixedString { void* pData; };
-void BSFixedString_ctor_void(BSFixedString*);
+void BSFixedString_ctor(BSFixedString*);
 void BSFixedString_dtor(BSFixedString*);
 ScrapHeap* MemoryManager_GetThreadScrapHeap(char*);
 void MemoryManager_UpdateInitState(char*, uint32_t*);
-void* ScrapHeap_Allocate_u_int64_u_int64(ScrapHeap*, uint64_t, uint64_t);
+void* ScrapHeap_Allocate(ScrapHeap*, uint64_t, uint64_t);
 
 inline ScrapHeap* GetThreadScrapHeap()
 {
@@ -62,7 +62,7 @@ struct ICachedErrorMessage { const void* const* pVTable; };
 void BSScript_ICachedErrorMessage_ctor(ICachedErrorMessage*);
 void BSScript_ICachedErrorMessage_dtor(ICachedErrorMessage*);
 class ErrorLogger;
-void BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(ErrorLogger*, const ICachedErrorMessage&, int);
+void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(ErrorLogger*, const ICachedErrorMessage&, int);
 
 namespace BSScript {
 namespace Internal {
@@ -77,7 +77,7 @@ struct NotIntMessage : ICachedErrorMessage {
         BSScript_ICachedErrorMessage_ctor(this);
         pVTable = BSScript_Internal_CachedErrorMessageImpl_lambda_e24d17b2_vftable;
         pFn = &arFn;
-        BSFixedString_ctor_void(&sCached);
+        BSFixedString_ctor(&sCached);
     }
     ~NotIntMessage()
     {
@@ -90,7 +90,7 @@ struct NotIntMessage : ICachedErrorMessage {
 
 class ErrorLogger {
 public:
-    void PostError(const NotIntMessageFn& arFn, int aeSeverity) { BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(this, NotIntMessage(arFn), aeSeverity); }
+    void PostError(const NotIntMessageFn& arFn, int aeSeverity) { BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(this, NotIntMessage(arFn), aeSeverity); }
 };
 
 struct FuncImpl {
@@ -138,7 +138,7 @@ struct GetElementCallable {
     GetElementFn fn;
 };
 struct GetElementImpl : FuncImplBase {
-    explicit GetElementImpl(const GetElementFn& arFn) : FuncImplBase(std_Func_impl_vftable_199), callee(arFn) {}
+    explicit GetElementImpl(const GetElementFn& arFn) : FuncImplBase(std_Func_impl_vftable_lambda_4651b87c), callee(arFn) {}
     GetElementCallable callee;
     void* pad;
 };
@@ -146,7 +146,7 @@ struct GetElementImpl : FuncImplBase {
 struct GetElementFunction {
     explicit GetElementFunction(GetElementFn aFn)
     {
-        GetElementImpl* p = new (ScrapHeap_Allocate_u_int64_u_int64(GetThreadScrapHeap(), sizeof(GetElementImpl), 8)) GetElementImpl(aFn);
+        GetElementImpl* p = new (ScrapHeap_Allocate(GetThreadScrapHeap(), sizeof(GetElementImpl), 8)) GetElementImpl(aFn);
         pImpl = reinterpret_cast<FuncImpl*>(p);
     }
     ~GetElementFunction()
@@ -194,7 +194,7 @@ __forceinline void SetArrayElement(CodeTasklet* self, BSBitReader& arArgStream, 
         } else {
             GetElementFn fnGet = { &destIndexVar, self };
             bvalid = bvalid && BSScript_Internal_CodeTasklet_SetVariable_BSScriptInternalCodeTasklet(self, destArrayArg, sourceVar, false, GetElementFunction(fnGet),
-                                           LocalFunction(std_Func_impl_vftable_200), LocalFunction(std_Func_impl_vftable_201));
+                                           LocalFunction(std_Func_impl_vftable_lambda_c295031e), LocalFunction(std_Func_impl_vftable_lambda_a448cbea));
         }
     }
 }

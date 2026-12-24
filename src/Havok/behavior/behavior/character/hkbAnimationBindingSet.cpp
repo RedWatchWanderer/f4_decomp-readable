@@ -20,7 +20,7 @@ struct Object
     uint32_t unk24;
 };
 
-void hkStringPtr_ctor_void(void* arg);
+void hkStringPtr_ctor(void* arg);
 
 Object* hkbAnimationBindingWithTriggers_ctor(Object* object)
 {
@@ -32,7 +32,7 @@ Object* hkbAnimationBindingWithTriggers_ctor(Object* object)
     *(uint64_t*)(base + 0x18) = 0;
     *(uint32_t*)(base + 0x20) = 0;
     *(uint32_t*)(base + 0x24) = 0x80000000;
-    hkStringPtr_ctor_void(base + 0x28);
+    hkStringPtr_ctor(base + 0x28);
     return object;
 }
 }   // namespace ns_hkbAnimationBindingWithTriggers_ctor
@@ -185,17 +185,17 @@ template void hkArrayUtil::destruct<Elem>(Elem* p, int n, hkTrait::TraitBool<0> 
 
 // @f4 0x141878930
 namespace ns_hkDebugOnlyMember_hkStringPtr_ctor {
-void hkStringPtr_ctor_void(void*);
+void hkStringPtr_ctor(void*);
 
 void* hkDebugOnlyMember_hkStringPtr_ctor(void* apArg1)
 {
-    hkStringPtr_ctor_void(apArg1);
+    hkStringPtr_ctor(apArg1);
     return apArg1;
 }
 }   // namespace ns_hkDebugOnlyMember_hkStringPtr_ctor
 
 // @f4 0x1418789a0
-namespace ns_hkArray_dtor_hkbAnimationBindingSet {
+namespace ns_hkArray_dtor_hkbAnimationBindingWithTriggers {
 // src: PC_PDB_2019 0x1418789a0
 class hkContainerHeapAllocator
 {
@@ -286,7 +286,7 @@ hkArray<T, A>::~hkArray()
 	m_capacityAndFlags = 0x80000000;
 }
 template hkArray<Elem, hkContainerHeapAllocator>::~hkArray();
-}   // namespace ns_hkArray_dtor_hkbAnimationBindingSet
+}   // namespace ns_hkArray_dtor_hkbAnimationBindingWithTriggers
 
 // @f4 0x141878a90
 namespace ns_hkRefPtr_hkaAnimationBinding_dtor_hkbAnimationBindingSet {
@@ -375,7 +375,7 @@ struct Object
 };
 
 
-void operator_delete_void(Object*);
+void operator_delete_BGSAIWorldLocation(Object*);
 
 struct HkReferencedObject
 {
@@ -414,7 +414,7 @@ Object* hkbAnimationBindingWithTriggers_Trigger_scalar_deleting_dtor(Object* apA
     apArg1->m10 = 0;
     if ((apArg2 & 1) != 0)
     {
-        operator_delete_void(apArg1);
+        operator_delete_BGSAIWorldLocation(apArg1);
     }
     return apArg1;
 }
@@ -704,7 +704,7 @@ template void hkArrayBase<hkbAnimationBindingWithTriggers::Trigger>::clear();
 }   // namespace ns_hkArrayBase_hkbAnimationBindingWithTriggers_Trigger_clear
 
 // @f4 0x141878dc0
-namespace ns_hkArray_clearAndDeallocate_hkbAnimationBindingSet {
+namespace ns_hkArray_clearAndDeallocate_Trigger {
 // src: PC_PDB_2019 0x141878dc0
 class hkContainerHeapAllocator
 {
@@ -795,4 +795,4 @@ hkArray<T, A>::~hkArray()
 	m_capacityAndFlags = 0x80000000;
 }
 template hkArray<Elem, hkContainerHeapAllocator>::~hkArray();
-}   // namespace ns_hkArray_clearAndDeallocate_hkbAnimationBindingSet
+}   // namespace ns_hkArray_clearAndDeallocate_Trigger

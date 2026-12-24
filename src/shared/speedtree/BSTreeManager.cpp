@@ -1,33 +1,448 @@
 // Functions of shared/speedtree/BSTreeManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSTArray.h"
-#include <intrin.h>
 #include <new>
+#include <stdexcept>
+#include <vector>
+#include "MemoryManager.h"
+#include <string.h>
+#include "BSSpinLock.h"
+#include <intrin.h>
+#include "NiPoint3.h"
 #include <xmmintrin.h>
 #include <emmintrin.h>
 
-// @f4 0x140697050
-namespace ns_lambda_14de41dc_operator_call {
+// @f4 0x140694e90
+namespace ns_BSTreeManager_ctor {
+// addr: 0x140694e90
+// src: reasoned; PC_PDB_2019 0x140694e90 (BSTreeManager constructor)
+
+extern __declspec(thread) uint32_t etMemContextS;
+
+struct MemContextScope
+{
+    uint32_t saved;
+    MemContextScope(uint32_t ctx) throw() : saved(etMemContextS) { etMemContextS = ctx; }
+    ~MemContextScope() throw() { etMemContextS = saved; }
+};
+
+struct Settings
+{
+    char pad00[0x328];
+    float value;
+};
+
+extern class LocalBSTreeManager* BSTSingletonSDMBase_pinstanceS_BSTreeManager;
+extern bool BSTreeManager_bForceFullDetail_uValue_str;
+extern bool BSTreeManager_bEnableTrees_uValue_str;
+extern bool BSTreeManager_bEnableTreeAnimations_uValue_str;
+extern Settings* BSShaderManager_St;
+
+extern "C" void BSTArrayBase_ctor(void*);
+extern "C" void BSTArrayHeapAllocator_ctor(void*);
+
+struct LocalBSTArray
+{
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+    LocalBSTArray() throw() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
+};
+
+struct NiPoint2
+{
+    float x;
+    float y;
+};
+
+template <class T>
+struct BSTSingletonExplicit
+{
+    BSTSingletonExplicit() throw() { BSTSingletonSDMBase_pinstanceS_BSTreeManager = static_cast<T*>(this); }
+};
+
+struct SpinLock
+{
+    BSSpinLock lock;
+    SpinLock() throw() { lock.owningThread = 0; lock.lockCount = 0; (void)lock; }
+};
+
+class LocalBSTreeManager : public BSTSingletonExplicit<LocalBSTreeManager>
+{
+public:
+    LocalBSTreeManager();
+
+    char pad00;
+    bool bTreesEnabled;
+    bool bTreeAnimationsEnabled;
+    bool m_bForceFullDetail;
+    void* pICamera;
+    SpinLock kSkinnedLock;
+    SpinLock kTreeLock;
+    LocalBSTArray skinned;
+    LocalBSTArray sorted;
+    LocalBSTArray tree;
+    char pad68[8];
+    NiPoint2 kWindDir;
+    float fWindStrength;
+    float fLastUpdateTime;
+    float fLodDistSqr;
+};
+
+LocalBSTreeManager::LocalBSTreeManager() : pICamera(0)
+{
+    kWindDir.x = 0.0f;
+    kWindDir.y = 1.0f;
+    MemContextScope scope(0x47);
+    m_bForceFullDetail = BSTreeManager_bForceFullDetail_uValue_str;
+    fWindStrength = 0.0300000012f;
+    BSShaderManager_St->value = 3.0f;
+    bTreesEnabled = BSTreeManager_bEnableTrees_uValue_str;
+    bTreeAnimationsEnabled = BSTreeManager_bEnableTreeAnimations_uValue_str;
+    fLodDistSqr = 3.402823466e+38F;
+}
+}   // namespace ns_BSTreeManager_ctor
+
+// @f4 0x140694ff0
+namespace ns_BSTreeManager_SetCullingCamera {
+struct UnkObject {
+    uint64_t unk00;
+    void* unk08;
+};
+
+void BSTreeManager_SetCullingCamera(UnkObject* self, void* value) {
+    self->unk08 = value;
+}
+}   // namespace ns_BSTreeManager_SetCullingCamera
+
+// @f4 0x140695940
+namespace ns_BSTreeManager_RemoveAllTrees {
+extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
+extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
+
+class NiRefObject {
+public:
+  virtual ~NiRefObject();
+  virtual void DeleteThis();
+  long m_uiRefCount;
+  void DecRefCount() throw() {
+    if (_InterlockedDecrement(&m_uiRefCount) == 0)
+      DeleteThis();
+  }
+};
+template <class T> class NiPointer {
+public:
+  T *m_pObject;
+  ~NiPointer() throw() {
+    if (m_pObject)
+      m_pObject->DecRefCount();
+  }
+  operator T *() const { return m_pObject; }
+};
+
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+  T &operator[](unsigned i) { return static_cast<T *>(this->data)[i]; }
+  void Remove(unsigned aiIndex, unsigned aiHowMany) throw();
+  void DestructItems(unsigned aiStartIndex, unsigned aiCount) throw() {
+    T *next = static_cast<T *>(this->data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++next)
+      next->~T();
+  }
+  void Clear() throw() {
+    if (this->data) {
+      DestructItems(0, size);
+      this->Deallocate();
+      size = 0;
+    }
+  }
+};
+
+extern char MemoryManager_Instance_cbuffer[];
+extern unsigned MemoryManager_Instance_uiinitFence;
+extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned *apuiInitFence) throw();
+
+class BaseTreeData {
+public:
+  long refCount;
+  ~BaseTreeData() throw();
+  static void operator delete(void *apMem) throw() {
+    if (MemoryManager_Instance_uiinitFence != 2)
+      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer)->Deallocate(apMem, false);
+  }
+};
+class TESBoundObject {
+public:
+  char boundModelNameAndProduce[0x108];
+};
+class TESObjectTREE : public TESBoundObject {
+public:
+  BaseTreeData *pBaseData;
+};
+class TESObjectREFR {
+public:
+  char referenceState[0xe0];
+  TESBoundObject *objectReference;
+  TESBoundObject *GetObjectReference() const { return objectReference; }
+};
+class NiAVObject : public NiRefObject {
+public:
+  char objectData[0x110 - 0x10];
+  TESObjectREFR *uiUserData;
+};
+class BSTreeNode : public NiAVObject {};
+class BSLeafAnimNode : public NiAVObject {};
+
+class BSTreeManager {
+public:
+  struct IQueryCullingCamera;
+  char singleton;
+  bool bTreesEnabled;
+  bool bTreeAnimationsEnabled;
+  bool m_bForceFullDetail;
+  IQueryCullingCamera *pICamera;
+  BSSpinLock kSkinnedLock;
+  BSSpinLock kTreeLock;
+  BSTArray<NiPointer<BSTreeNode> > kSkinnedTreeList;
+  BSTArray<BSTreeNode *> kSortedVisibleTreeA;
+  BSTArray<NiPointer<BSLeafAnimNode> > kTreeList;
+  void RemoveAllTrees();
+};
+
+// src: PC_PDB_2019 0x140695940
+void BSTreeManager::RemoveAllTrees() {
+  {
+    BSAutoLock<BSSpinLock> lock(kSkinnedLock);
+    for (int i = kSkinnedTreeList.size - 1; i >= 0; --i) {
+      BSTreeNode *node = kSkinnedTreeList[i];
+      kSkinnedTreeList.Remove(i, 1);
+      TESObjectTREE *tree =
+          node->uiUserData
+              ? static_cast<TESObjectTREE *>(node->uiUserData->GetObjectReference())
+              : 0;
+      if (tree) {
+        BaseTreeData *data = tree->pBaseData;
+        if (data) {
+          unsigned uiCount = _InterlockedDecrement(&data->refCount);
+          if (uiCount == 0) {
+            tree->pBaseData = 0;
+            delete data;
+          }
+        }
+      }
+    }
+  }
+  unsigned thread = GetCurrentThreadId();
+  long *count = reinterpret_cast<long *>(const_cast<uint32_t *>(&kTreeLock.lockCount));
+  if (kTreeLock.owningThread == thread) {
+    _InterlockedIncrement(count);
+  } else {
+    unsigned spins = 0;
+    while (_InterlockedCompareExchange(count, 1, 0)) {
+      if (spins < 10000) {
+        ++spins;
+        Sleep(0);
+      } else {
+        Sleep(1);
+      }
+    }
+    kTreeLock.owningThread = thread;
+    _mm_mfence();
+  }
+  kTreeList.Clear();
+  kTreeLock.Unlock();
+}
+}   // namespace ns_BSTreeManager_RemoveAllTrees
+
+// @f4 0x140695b20
+namespace ns_BSTreeManager_SortBranches {
+class NiAVObject
+{
+public:
+    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
+    uint64_t unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78;
+    uint64_t unk80, unk88, unk90, unk98;
+    NiPoint3 worldPosition;   // 0xa0
+};
+
+// src: reasoned name (sorts the array of NiAVObject pointers in BSTreeManager::AddSkinnedTree)
+// Orders the objects by rising height in the world.
+int CompareHeight(const NiAVObject* left, const NiAVObject* right)
+{
+    const float difference = left->worldPosition.z - right->worldPosition.z;
+    if (!(difference >= 0.0f))
+        return -1;
+    return difference > 0.0f;
+}
+}   // namespace ns_BSTreeManager_SortBranches
+
+// @f4 0x140696110
+namespace ns_BSTreeManager_SetTreesEnabled {
+// Stand-in for the owner class until include/ defines it.
+struct Owner {
+    uint8_t unknown0[1];
+    bool value;
+};
+
+// Stores the incoming value into the object's field.
+void BSTreeManager_SetTreesEnabled(Owner* p, bool value) { p->value = value; }
+}   // namespace ns_BSTreeManager_SetTreesEnabled
+
+// @f4 0x140696120
+namespace ns_BSTreeManager_UpdateBranchAnimations {
+extern "C" void UpdateBranchAnimations_Impl(void* self, void* a2, void* a3, void* a4, float a5);
+
+extern "C" void BSTreeManager_UpdateBranchAnimations(void* self, void* a2, void* a3, void* a4)
+{
+    float value = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(self) + 0x78);
+    void* r10 = a4;
+    void* p20 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(a4) + 0x20);
+    void* p8 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(r10) + 8);
+    UpdateBranchAnimations_Impl(a2, reinterpret_cast<uint8_t*>(a3) + 0xD8, p8, p20, value);
+}
+}   // namespace ns_BSTreeManager_UpdateBranchAnimations
+
+// @f4 0x1406961c0
+namespace ns_BSTreeManager_SetTreeFlexibility {
+// src: PC_PDB_2019 0x1406961c0
+struct TESObjectTREE;  // src: PDB 1.10.155
+
+struct BSTreeManager  // src: PDB 1.10.155
+{
+    enum etTreePart  // src: PDB 1.10.155
+    {
+        TREE_PART_TRUNK,
+        TREE_PART_BRANCH,
+        TREE_PART_LEAF,
+    };
+
+    void SetTreeFlexibility(TESObjectTREE* apBaseTree, float afValue, etTreePart aeTreePart);
+};
+
+struct OBJ_TREE  // src: PDB 1.10.155
+{
+    float fTrunkFlexibility;
+    float fBranchFlexibility;
+    float fTrunkAmplitude;
+    float fFrontAmplitude;
+    float fBackAmplitude;
+    float fSideAmplitude;
+    float fFrontFrequency;
+    float fBackFrequency;
+    float fSideFrequency;
+    float fUnused;
+    float fLeafAmplitude;
+    float fLeafFrequency;
+};
+
+struct TESObjectTREE  // src: PDB 1.10.155
+{
+    char base[216];
+    OBJ_TREE Data;
+};
+
+void BSTreeManager::SetTreeFlexibility(TESObjectTREE* apBaseTree, float afValue, etTreePart aeTreePart)  // src: PC_PDB_2019 0x1406961c0
+{
+    switch (aeTreePart)
+    {
+    case TREE_PART_TRUNK:
+        apBaseTree->Data.fTrunkFlexibility = afValue;
+        apBaseTree->Data.fTrunkAmplitude = afValue * 0.1f * 0.4f;
+        break;
+
+    case TREE_PART_BRANCH:
+    {
+        float amplitude = 0.4f;
+        apBaseTree->Data.fBranchFlexibility = afValue;
+        float value = afValue * 0.1f;
+        float frequency = 0.0f;
+        float scaled = value * 0.4f;
+        if (!(scaled > 0.4f))
+        {
+            amplitude = scaled;
+            if (!(scaled >= 0.0f))
+                amplitude = 0.0f;
+        }
+        apBaseTree->Data.fBackAmplitude = amplitude;
+        apBaseTree->Data.fFrontAmplitude = amplitude * 0.75f;
+        apBaseTree->Data.fSideAmplitude = amplitude * 0.85f;
+        float chosen = 5.0f;
+        float frequencyScaled = value * chosen;
+        if (frequencyScaled > chosen || (chosen = frequencyScaled, frequencyScaled >= 0.0f))
+            frequency = chosen;
+        apBaseTree->Data.fFrontFrequency = frequency;
+        apBaseTree->Data.fBackFrequency = frequency;
+        apBaseTree->Data.fSideFrequency = frequency * 0.8f;
+        break;
+    }
+
+    case TREE_PART_LEAF:
+    {
+        float amplitude = 10.0f;
+        float value = afValue * 0.1f;
+        float frequency = 0.0f;
+        float scaled = value * 10.0f;
+        if (!(scaled > 10.0f))
+        {
+            amplitude = scaled;
+            if (!(scaled >= 0.0f))
+                amplitude = 0.0f;
+        }
+        float chosen = 5.0f;
+        float frequencyScaled = value * chosen;
+        if (frequencyScaled > chosen || (chosen = frequencyScaled, frequencyScaled >= 0.0f))
+            frequency = chosen;
+        apBaseTree->Data.fLeafAmplitude = amplitude;
+        apBaseTree->Data.fLeafFrequency = frequency;
+        break;
+    }
+    }
+}
+}   // namespace ns_BSTreeManager_SetTreeFlexibility
+
+// @f4 0x140696fd0
+namespace ns_BSTreeManager_lambda_e669d7a9_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_14de41dc_operator_call(uint32_t* key, uint64_t* value) {
+bool BSTreeManager_lambda_e669d7a9_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(&BSTSingletonSDMBase_pinstanceS_2->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_14de41dc_operator_call
+}   // namespace ns_BSTreeManager_lambda_e669d7a9_operator_call
+
+// @f4 0x140697050
+namespace ns_BSTreeManager_lambda_14de41dc_operator_call {
+// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
+struct OwnerStandIn {
+    char field_0000[0x200];
+    char field_0200;
+};
+
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
+
+// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
+bool BSTreeManager_lambda_14de41dc_operator_call(uint32_t* key, uint64_t* value) {
+    if (*value != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
+    }
+    return false;
+}
+}   // namespace ns_BSTreeManager_lambda_14de41dc_operator_call
 
 // @f4 0x1406970e0
-namespace ns_lambda_b986e69e_operator_call {
+namespace ns_BSTreeManager_lambda_b986e69e_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -47,24 +462,24 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool lambda_b986e69e_operator_call(void* unused, Record** recordSlot) {
+bool BSTreeManager_lambda_b986e69e_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_b986e69e_operator_call
+}   // namespace ns_BSTreeManager_lambda_b986e69e_operator_call
 
 // @f4 0x140697130
-namespace ns_lambda_b986e69e_helper_func_cdecl {
+namespace ns_BSTreeManager_lambda_b986e69e_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -72,49 +487,49 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_b986e69e_helper_func_cdecl(ManagedObject* const& object)
+bool BSTreeManager_lambda_b986e69e_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_b986e69e_helper_func_cdecl
+}   // namespace ns_BSTreeManager_lambda_b986e69e_helper_func_cdecl
 
 // @f4 0x1406971b0
-namespace ns_lambda_50590b6e_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BSTreeManager_lambda_50590b6e_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_50590b6e_operator_call(void*, void* entry)
+bool BSTreeManager_lambda_50590b6e_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_50590b6e_operator_call
+}   // namespace ns_BSTreeManager_lambda_50590b6e_operator_call
 
 // @f4 0x1406971d0
-namespace ns_lambda_50590b6e_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BSTreeManager_lambda_50590b6e_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_50590b6e_helper_func_cdecl(void* const& item)
+bool BSTreeManager_lambda_50590b6e_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_50590b6e_helper_func_cdecl
+}   // namespace ns_BSTreeManager_lambda_50590b6e_helper_func_cdecl
 
 // @f4 0x140697200
 namespace ns_BSTArray_Add_BSLeafAnimNode {
@@ -185,7 +600,7 @@ unsigned int BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_Add_BSTreeNode(
 }   // namespace ns_BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_Add_BSTreeNode
 
 // @f4 0x140697470
-namespace ns_ArrayPartitionRecursive_BSTreeManager {
+namespace ns_ArrayPartitionRecursive_NiAVObject_int {
 class NiAVObject;
 
 template <class T, class A>
@@ -231,7 +646,7 @@ unsigned ArrayPartitionRecursive<ItemPtr, ItemOrder, BSTArrayHeapAllocator>(
     end = temp;
     return last;
 }
-}   // namespace ns_ArrayPartitionRecursive_BSTreeManager
+}   // namespace ns_ArrayPartitionRecursive_NiAVObject_int
 
 // @f4 0x140697560
 namespace ns_ArrayQuickSortRecursive_BSTreeNode_DoSortTrees_BSTArrayHeapAllocator {
@@ -258,20 +673,20 @@ void ArrayQuickSortRecursive_BSTreeNode_DoSortTrees_BSTArrayHeapAllocator(Sorted
 }   // namespace ns_ArrayQuickSortRecursive_BSTreeNode_DoSortTrees_BSTArrayHeapAllocator
 
 // @f4 0x1406975f0
-namespace ns_ArrayQuickSortRecursive_BSTreeManager {
+namespace ns_ArrayQuickSortRecursive_NiAVObject_int {
 struct SortedRange {
     char pad[0x10];
     unsigned int count;
 };
 
-unsigned int ArrayPartitionRecursive_BSTreeManager(SortedRange* range, void* items, unsigned int low, unsigned int high);
+unsigned int ArrayPartitionRecursive_NiAVObject_int(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
-void ArrayQuickSortRecursive_BSTreeManager(SortedRange* range, void* items, unsigned int low, unsigned int high)
+void ArrayQuickSortRecursive_NiAVObject_int(SortedRange* range, void* items, unsigned int low, unsigned int high)
 {
     while (low < high) {
-        unsigned int split = ArrayPartitionRecursive_BSTreeManager(range, items, low, high);
+        unsigned int split = ArrayPartitionRecursive_NiAVObject_int(range, items, low, high);
         if (split != 0) {
-            ArrayQuickSortRecursive_BSTreeManager(range, items, low, split - 1);
+            ArrayQuickSortRecursive_NiAVObject_int(range, items, low, split - 1);
         }
         if (split >= range->count - 1) {
             break;
@@ -279,10 +694,10 @@ void ArrayQuickSortRecursive_BSTreeManager(SortedRange* range, void* items, unsi
         low = split + 1;
     }
 }
-}   // namespace ns_ArrayQuickSortRecursive_BSTreeManager
+}   // namespace ns_ArrayQuickSortRecursive_NiAVObject_int
 
 // @f4 0x140697750
-namespace ns_Find_BSTreeManager {
+namespace ns_Find_NiMatrix3 {
 struct __declspec(align(16)) NiPoint4 {
     float m_pt[4];
 
@@ -328,10 +743,10 @@ unsigned int Find<NiMatrix3, ArrayEqualFunctor<NiMatrix3, NiMatrix3>, BSTArrayHe
     }
     return found;
 }
-}   // namespace ns_Find_BSTreeManager
+}   // namespace ns_Find_NiMatrix3
 
 // @f4 0x140697950
-namespace ns_BSTreeNodeUtils_Iterate_BSTreeManager_2 {
+namespace ns_BSTreeNodeUtils_Iterate_NiPointer {
 int64_t BSPrecisionTimer_GetTimer();  // current tick count
 extern int64_t BSTreeNodeUtils_kTreeAnimationTimer;  // budget start tick
 extern int64_t BSTreeNodeUtils_kTreeAnimationTimer_iTargetTime;  // budget length
@@ -392,7 +807,7 @@ void BSTreeNodeUtils_Iterate(ItemArray& a_items, UpdateContext& a_context)
 		}
 	}
 }
-}   // namespace ns_BSTreeNodeUtils_Iterate_BSTreeManager_2
+}   // namespace ns_BSTreeNodeUtils_Iterate_NiPointer
 
 // @f4 0x140697a20
 namespace ns_QuickSort_BSTreeNode_DoSortTrees_BSTArrayHeapAllocator {
@@ -424,7 +839,7 @@ void QuickSort_BSTreeNode_DoSortTrees_BSTArrayHeapAllocator(CountedList* list, v
 }   // namespace ns_QuickSort_BSTreeNode_DoSortTrees_BSTArrayHeapAllocator
 
 // @f4 0x140697aa0
-namespace ns_QuickSort_BSTreeManager {
+namespace ns_QuickSort_NiAVObject_int {
 // Counted-range helper pair: find an entry in [0, count - 1], then visit the spans on either side.
 struct CountedList {
     void* field_00;
@@ -432,25 +847,25 @@ struct CountedList {
     uint32_t count;
 };
 
-uint32_t ArrayPartitionRecursive_BSTreeManager(CountedList* list, void* key, uint32_t first, uint32_t last);
-void ArrayQuickSortRecursive_BSTreeManager(CountedList* list, void* key, uint32_t first, uint32_t last);
+uint32_t ArrayPartitionRecursive_NiAVObject_int(CountedList* list, void* key, uint32_t first, uint32_t last);
+void ArrayQuickSortRecursive_NiAVObject_int(CountedList* list, void* key, uint32_t first, uint32_t last);
 
-void QuickSort_BSTreeManager(CountedList* list, void* key) {
+void QuickSort_NiAVObject_int(CountedList* list, void* key) {
     uint32_t count = list->count;
     if (count > 1) {
         uint32_t last = count - 1;
         if (last != 0) {
-            uint32_t found = ArrayPartitionRecursive_BSTreeManager(list, key, 0, last);
+            uint32_t found = ArrayPartitionRecursive_NiAVObject_int(list, key, 0, last);
             if (found != 0) {
-                ArrayQuickSortRecursive_BSTreeManager(list, key, 0, found - 1);
+                ArrayQuickSortRecursive_NiAVObject_int(list, key, 0, found - 1);
             }
             if (found < list->count - 1) {
-                ArrayQuickSortRecursive_BSTreeManager(list, key, found + 1, last);
+                ArrayQuickSortRecursive_NiAVObject_int(list, key, found + 1, last);
             }
         }
     }
 }
-}   // namespace ns_QuickSort_BSTreeManager
+}   // namespace ns_QuickSort_NiAVObject_int
 
 // @f4 0x140697b20
 namespace ns_BSTArray_BSTreeNode_BSTArrayHeapAllocator_ctor {
@@ -737,7 +1152,7 @@ void ScrapArr::BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_dtor() {
 namespace ns_UpdateSkinnedTreeAnimationsFunctor_operator_call {
 // src: PC_PDB_2019 0x140698010 (declaration types; members are read and written at byte offsets)
 
-void UpdateBranchAnimations_Impl_BSTreeNode_OBJ_TREE_BoneData_NiMatrix3_float(uint8_t*, uint8_t*, uint8_t*, uint8_t*, float);
+void UpdateBranchAnimations_Impl(uint8_t*, uint8_t*, uint8_t*, uint8_t*, float);
 void NiAVObject_UpdateSelected(uint8_t*, uint8_t*);
 
 struct Acce0_uint64_t {
@@ -757,7 +1172,7 @@ void UpdateSkinnedTreeAnimationsFunctor_operator_call(uint8_t* self, uint8_t* a1
             t0 = *(uint64_t*)((uint8_t*)(uint8_t*)v0 + 0x108);
             if ((t0 != (uint64_t)0)) {
                 *(float*)(a1 + 0x1cc) = (*(float*)(a1 + 0x1cc) + *(float*)(self));
-                UpdateBranchAnimations_Impl_BSTreeNode_OBJ_TREE_BoneData_NiMatrix3_float(a1, (uint8_t*)(v0 + (uint64_t)0xd8), (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x8), (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x20), *(float*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0x10) + 0x78));
+                UpdateBranchAnimations_Impl(a1, (uint8_t*)(v0 + (uint64_t)0xd8), (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x8), (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x20), *(float*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0x10) + 0x78));
                 *(uint64_t*)(a1 + 0x108) = (*(uint64_t*)(a1 + 0x108) | (uint64_t)0x10);
                 *(float*)((uint8_t*)l28) = 0.0f;
                 *(uint64_t*)((uint8_t*)l28 + 0x8) = (uint64_t)0;
@@ -1185,7 +1600,7 @@ int TESObjectTREE_GetTreeType(Obj* self) { return self->m_value; }
 // @f4 0x1406986b0
 namespace ns_UpdateTreeAnimationsFunctor_InitCamV {
 // src: Havok hkVector4
-struct hkVector4_1406986b0
+struct LocalHkVector4
 {
     __m128 quad;
 };
@@ -1197,7 +1612,7 @@ struct UpdateTreeAnimationsFunctor_InitCamV_Object
     float   values[4]; // 0xa0
 };
 
-void UpdateTreeAnimationsFunctor_InitCamV(hkVector4_1406986b0& out, const UpdateTreeAnimationsFunctor_InitCamV_Object& object)
+void UpdateTreeAnimationsFunctor_InitCamV(LocalHkVector4& out, const UpdateTreeAnimationsFunctor_InitCamV_Object& object)
 {
     out.quad = _mm_loadu_ps(object.values);
 }
@@ -1703,3 +2118,372 @@ void XMVectorSinCosEst(__m128* pSin, __m128* pCos, const __m128& V)
 }
 }
 }   // namespace ns_DirectX_XMVectorSinCosEst
+
+// @f4 0x142a54700
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTreeManager {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTreeManager;
+void* atexit_atonexit(void*);
+
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTreeManager(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTreeManager);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTreeManager
+
+// @f4 0x142a54710
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSTreeManager {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSTreeManager;
+void* atexit_atonexit(void*);
+
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSTreeManager(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSTreeManager);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSTreeManager
+
+// @f4 0x142a54720
+namespace ns_init_BSTreeManager_bEnableTreeAnimations {
+class Setting;
+
+// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
+class INISettingCollection
+{
+public:
+    virtual ~INISettingCollection();
+    virtual void Add(Setting* apSetting);
+};
+
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
+extern Setting BSTreeManager_bEnableTreeAnimations;   // INISetting "bEnableTreeAnimations:Trees"
+void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
+void atexit_BSTreeManager_bEnableTreeAnimations();   // the setting's atexit destructor
+int atexit_atonexit(void (*apFunc)());   // atexit
+
+// Dynamic initializer of the INISetting "bEnableTreeAnimations:Trees": registers it with the INISettingCollection.
+// src: STRING "bEnableTreeAnimations:Trees" (the key of the setting at BSTreeManager_bEnableTreeAnimations)
+void InitINISetting_bEnableTreeAnimations_Trees()
+{
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
+    SettingT_INISettingCollection_InitCollection();
+    SettingT_INISettingCollection_pCollection->Add(&BSTreeManager_bEnableTreeAnimations);
+    etMemContextS = uiSaved;
+    atexit_atonexit(atexit_BSTreeManager_bEnableTreeAnimations);
+}
+}   // namespace ns_init_BSTreeManager_bEnableTreeAnimations
+
+// @f4 0x142a54780
+namespace ns_init_BSTreeManager_bEnableTrees {
+class Setting;
+
+// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
+class INISettingCollection
+{
+public:
+    virtual ~INISettingCollection();
+    virtual void Add(Setting* apSetting);
+};
+
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
+extern Setting BSTreeManager_bEnableTrees;   // INISetting "bEnableTrees:Trees"
+void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
+void atexit_BSTreeManager_bEnableTrees();   // the setting's atexit destructor
+int atexit_atonexit(void (*apFunc)());   // atexit
+
+// Dynamic initializer of the INISetting "bEnableTrees:Trees": registers it with the INISettingCollection.
+// src: STRING "bEnableTrees:Trees" (the key of the setting at BSTreeManager_bEnableTrees)
+void InitINISetting_bEnableTrees_Trees()
+{
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
+    SettingT_INISettingCollection_InitCollection();
+    SettingT_INISettingCollection_pCollection->Add(&BSTreeManager_bEnableTrees);
+    etMemContextS = uiSaved;
+    atexit_atonexit(atexit_BSTreeManager_bEnableTrees);
+}
+}   // namespace ns_init_BSTreeManager_bEnableTrees
+
+// @f4 0x142a547e0
+namespace ns_init_BSTreeManager_bForceFullDetail {
+class Setting;
+
+// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
+class INISettingCollection
+{
+public:
+    virtual ~INISettingCollection();
+    virtual void Add(Setting* apSetting);
+};
+
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
+extern Setting BSTreeManager_bForceFullDetail;   // INISetting "bForceFullDetail:Trees"
+void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
+void atexit_BSTreeManager_bForceFullDetail();   // the setting's atexit destructor
+int atexit_atonexit(void (*apFunc)());   // atexit
+
+// Dynamic initializer of the INISetting "bForceFullDetail:Trees": registers it with the INISettingCollection.
+// src: STRING "bForceFullDetail:Trees" (the key of the setting at BSTreeManager_bForceFullDetail)
+void InitINISetting_bForceFullDetail_Trees()
+{
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
+    SettingT_INISettingCollection_InitCollection();
+    SettingT_INISettingCollection_pCollection->Add(&BSTreeManager_bForceFullDetail);
+    etMemContextS = uiSaved;
+    atexit_atonexit(atexit_BSTreeManager_bForceFullDetail);
+}
+}   // namespace ns_init_BSTreeManager_bForceFullDetail
+
+// @f4 0x142a54840
+namespace ns_init_BSTreeManager_bPickSkinnedTrees {
+class Setting;
+
+// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
+class INISettingCollection
+{
+public:
+    virtual ~INISettingCollection();
+    virtual void Add(Setting* apSetting);
+};
+
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
+extern Setting BSTreeManager_bPickSkinnedTrees;   // INISetting "bPickSkinnedTrees:Trees"
+void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
+void atexit_BSTreeManager_bPickSkinnedTrees();   // the setting's atexit destructor
+int atexit_atonexit(void (*apFunc)());   // atexit
+
+// Dynamic initializer of the INISetting "bPickSkinnedTrees:Trees": registers it with the INISettingCollection.
+// src: STRING "bPickSkinnedTrees:Trees" (the key of the setting at BSTreeManager_bPickSkinnedTrees)
+void InitINISetting_bPickSkinnedTrees_Trees()
+{
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
+    SettingT_INISettingCollection_InitCollection();
+    SettingT_INISettingCollection_pCollection->Add(&BSTreeManager_bPickSkinnedTrees);
+    etMemContextS = uiSaved;
+    atexit_atonexit(atexit_BSTreeManager_bPickSkinnedTrees);
+}
+}   // namespace ns_init_BSTreeManager_bPickSkinnedTrees
+
+// @f4 0x142a548a0
+namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSTreeManager {
+extern unsigned char EmptyIdentifierSC_BSTreeManager[];
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
+
+void init_SubgraphDataUtils_EmptyIdentifierSC_BSTreeManager()
+{
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BSTreeManager, 0);
+}
+}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSTreeManager
+
+// @f4 0x142bb77b0
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTreeManager {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTreeManager()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTreeManager
+
+// @f4 0x142bb77c0
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSTreeManager {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSTreeManager()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSTreeManager
+
+// @f4 0x142bb77d0
+namespace ns_atexit_BSTreeManager_bEnableTreeAnimations {
+class Setting;
+
+void SettingT_INISettingCollection_InitCollection();
+void Setting_dtor(Setting* setting);
+
+// The base of every game setting.  src: RTTI
+class Setting {
+public:
+    virtual bool IsPrefSetting();
+
+    void* value;
+    const char* name;
+};
+
+// The collection INI settings register with.  src: RTTI; virtual order: modding community
+class INISettingCollection {
+public:
+    virtual ~INISettingCollection();
+    virtual void InsertSetting(Setting* setting);
+    virtual void RemoveSetting(Setting* setting);
+};
+
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;
+
+// A setting owned by one collection type.  src: RTTI
+template <class Collection>
+class SettingT : public Setting {
+public:
+    virtual ~SettingT()
+    {
+        SettingT_INISettingCollection_InitCollection();
+        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        Setting_dtor(this);
+    }
+};
+
+// The INI setting "bEnableTreeAnimations:Trees".
+extern SettingT<INISettingCollection> BSTreeManager_bEnableTreeAnimations;
+
+// Exit-time destructor of the INI setting "bEnableTreeAnimations:Trees".  src: STRING "bEnableTreeAnimations:Trees" (the setting's key)
+void DestroyINISetting_bEnableTreeAnimations_Trees()
+{
+    BSTreeManager_bEnableTreeAnimations.~SettingT();
+}
+}   // namespace ns_atexit_BSTreeManager_bEnableTreeAnimations
+
+// @f4 0x142bb7810
+namespace ns_atexit_BSTreeManager_bEnableTrees {
+class Setting;
+
+void SettingT_INISettingCollection_InitCollection();
+void Setting_dtor(Setting* setting);
+
+// The base of every game setting.  src: RTTI
+class Setting {
+public:
+    virtual bool IsPrefSetting();
+
+    void* value;
+    const char* name;
+};
+
+// The collection INI settings register with.  src: RTTI; virtual order: modding community
+class INISettingCollection {
+public:
+    virtual ~INISettingCollection();
+    virtual void InsertSetting(Setting* setting);
+    virtual void RemoveSetting(Setting* setting);
+};
+
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;
+
+// A setting owned by one collection type.  src: RTTI
+template <class Collection>
+class SettingT : public Setting {
+public:
+    virtual ~SettingT()
+    {
+        SettingT_INISettingCollection_InitCollection();
+        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        Setting_dtor(this);
+    }
+};
+
+// The INI setting "bEnableTrees:Trees".
+extern SettingT<INISettingCollection> BSTreeManager_bEnableTrees;
+
+// Exit-time destructor of the INI setting "bEnableTrees:Trees".  src: STRING "bEnableTrees:Trees" (the setting's key)
+void DestroyINISetting_bEnableTrees_Trees()
+{
+    BSTreeManager_bEnableTrees.~SettingT();
+}
+}   // namespace ns_atexit_BSTreeManager_bEnableTrees
+
+// @f4 0x142bb7850
+namespace ns_atexit_BSTreeManager_bForceFullDetail {
+class Setting;
+
+void SettingT_INISettingCollection_InitCollection();
+void Setting_dtor(Setting* setting);
+
+// The base of every game setting.  src: RTTI
+class Setting {
+public:
+    virtual bool IsPrefSetting();
+
+    void* value;
+    const char* name;
+};
+
+// The collection INI settings register with.  src: RTTI; virtual order: modding community
+class INISettingCollection {
+public:
+    virtual ~INISettingCollection();
+    virtual void InsertSetting(Setting* setting);
+    virtual void RemoveSetting(Setting* setting);
+};
+
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;
+
+// A setting owned by one collection type.  src: RTTI
+template <class Collection>
+class SettingT : public Setting {
+public:
+    virtual ~SettingT()
+    {
+        SettingT_INISettingCollection_InitCollection();
+        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        Setting_dtor(this);
+    }
+};
+
+// The INI setting "bForceFullDetail:Trees".
+extern SettingT<INISettingCollection> BSTreeManager_bForceFullDetail;
+
+// Exit-time destructor of the INI setting "bForceFullDetail:Trees".  src: STRING "bForceFullDetail:Trees" (the setting's key)
+void DestroyINISetting_bForceFullDetail_Trees()
+{
+    BSTreeManager_bForceFullDetail.~SettingT();
+}
+}   // namespace ns_atexit_BSTreeManager_bForceFullDetail
+
+// @f4 0x142bb7890
+namespace ns_atexit_BSTreeManager_bPickSkinnedTrees {
+class Setting;
+
+void SettingT_INISettingCollection_InitCollection();
+void Setting_dtor(Setting* setting);
+
+// The base of every game setting.  src: RTTI
+class Setting {
+public:
+    virtual bool IsPrefSetting();
+
+    void* value;
+    const char* name;
+};
+
+// The collection INI settings register with.  src: RTTI; virtual order: modding community
+class INISettingCollection {
+public:
+    virtual ~INISettingCollection();
+    virtual void InsertSetting(Setting* setting);
+    virtual void RemoveSetting(Setting* setting);
+};
+
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;
+
+// A setting owned by one collection type.  src: RTTI
+template <class Collection>
+class SettingT : public Setting {
+public:
+    virtual ~SettingT()
+    {
+        SettingT_INISettingCollection_InitCollection();
+        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        Setting_dtor(this);
+    }
+};
+
+// The INI setting "bPickSkinnedTrees:Trees".
+extern SettingT<INISettingCollection> BSTreeManager_bPickSkinnedTrees;
+
+// Exit-time destructor of the INI setting "bPickSkinnedTrees:Trees".  src: STRING "bPickSkinnedTrees:Trees" (the setting's key)
+void DestroyINISetting_bPickSkinnedTrees_Trees()
+{
+    BSTreeManager_bPickSkinnedTrees.~SettingT();
+}
+}   // namespace ns_atexit_BSTreeManager_bPickSkinnedTrees

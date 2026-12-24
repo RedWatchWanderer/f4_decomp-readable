@@ -141,9 +141,9 @@ extern void ImageSpaceTexture_SetClampMode(ImageSpaceTexture *, int);
 extern void BSShaderManager_GetTexture(const char *, bool, NiPointer<NiTexture> &, bool,
                           bool, bool);
 extern void ImageSpaceTexture_SetTexture(ImageSpaceTexture *, NiTexture *);
-extern void ImageSpaceEffect_SetEffectInputs_ImageSpaceEffect_3(ImageSpaceEffect *, int, int, int, int, int, int, int,
+extern void ImageSpaceEffect_SetEffectInputs_4(ImageSpaceEffect *, int, int, int, int, int, int, int,
                           int, int);
-extern void ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(ImageSpaceEffect *, int, ImageSpaceEffect *,
+extern void ImageSpaceEffect_SetEffect(ImageSpaceEffect *, int, ImageSpaceEffect *,
                           ImageSpaceEffectParam *, int);
 
 // src: PC_PDB_2019 0x142833b20
@@ -178,8 +178,8 @@ void ImageSpaceEffectVatsTarget::Setup(ImageSpaceManager *apManager,
   shader->bIsActive = true;
   ImageSpaceShaderParam_ResizeConstantGroup(param, shader->vertexConstants - 1, shader->pixelConstants);
   pEffectParamList.SetAt(0, param);
-  ImageSpaceEffect_SetEffectInputs_ImageSpaceEffect_3(this, 0, 1, 2, 3, 4, 0, 0, 0, 0);
-  ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(this, 0, shader, param, 0);
+  ImageSpaceEffect_SetEffectInputs_4(this, 0, 1, 2, 3, 4, 0, 0, 0, 0);
+  ImageSpaceEffect_SetEffect(this, 0, shader, param, 0);
 }
 }   // namespace ns_ImageSpaceEffectVatsTarget_Setup
 

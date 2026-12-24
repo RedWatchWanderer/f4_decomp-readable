@@ -35,7 +35,7 @@ extern "C" int __cdecl _vsnprintf_s(char* buffer, size_t sizeOfBuffer, size_t co
 #define _TRUNCATE ((size_t)-1)
 
 // The newline string.
-extern const char string_35[];
+extern const char str_empty_12[];
 
 namespace Scaleform {
 
@@ -119,7 +119,7 @@ void Log::FormatLog(char* buffer, unsigned bufferSize, LogMessageId messageId, c
 
     if (messageId.GetMessageType() != LogMessage_Text) {
         if (prefixLength + textLength < bufferSize - 1)
-            SFstrcat(buffer, bufferSize, string_35);
+            SFstrcat(buffer, bufferSize, str_empty_12);
     }
 }
 

@@ -224,7 +224,7 @@ public:
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;
 static __declspec(thread) unsigned char tlsLead[0x9c0];
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 
 void TESObjectWEAP::InstanceData::SetupBowData(const RangedData& arRangedData)
 {
@@ -242,7 +242,7 @@ void TESObjectWEAP::InstanceData::SetupBowData(const RangedData& arRangedData)
             0 != arRangedData.eRumblePattern ||
             0 != arRangedData.fRumblePeriod)
         {
-            CtxSaved savedCtx; savedCtx.value = etMemContextS_2; etMemContextS_2 = 0x62;
+            CtxSaved savedCtx; savedCtx.value = etMemContextS; etMemContextS = 0x62;
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager::UpdateInitState((char*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             RangedData* pNew = (RangedData*)MemoryManager_Instance_cbuffer.Allocate(0x30, 0, false);
@@ -263,7 +263,7 @@ void TESObjectWEAP::InstanceData::SetupBowData(const RangedData& arRangedData)
             else
                 pNew = 0;
             pRangedData = pNew;
-            etMemContextS_2 = savedCtx.value;
+            etMemContextS = savedCtx.value;
         }
     }
     if (pRangedData)
@@ -279,13 +279,13 @@ extern char MemoryManager_Instance_cbuffer;  // MemoryManager singleton
 extern const float BGSZoomData_fDefaultFOVMult;
 
 // The thread's current memory context id.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for a scope.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -439,7 +439,7 @@ struct FindWeaponActor {
   ActorBase **result;
   Weapon *weapon;
 };
-extern DataHandler *BSTSingletonSDMBase_pinstanceS_17;
+extern DataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern ActorBase *TESForm_GetFormByNumericID(unsigned);
 extern void TESDataHandler_ForEachFormOfType_lambda_f4cfbecd(DataHandler *, unsigned, FindWeaponActor &);
 struct MemoryManager;
@@ -467,7 +467,7 @@ bool WeaponUtils_GetAnimationTimes(Weapon *weapon, WeaponInstance *instance, flo
       base = TESForm_GetFormByNumericID(7);
     else {
       FindWeaponActor search = {&base, weapon};
-      TESDataHandler_ForEachFormOfType_lambda_f4cfbecd(BSTSingletonSDMBase_pinstanceS_17, 45, search);
+      TESDataHandler_ForEachFormOfType_lambda_f4cfbecd(BSTSingletonSDMBase_pinstanceS_TESDataHandler, 45, search);
     }
     if (base) {
       if (MemoryManager_Instance_uiinitFence != 2)
@@ -520,7 +520,7 @@ namespace ns_SetRangedData_lambda_2a93d11d_float {
 // When the new value differs from the old one, makes sure the target owns its
 // settings block at +0x98 (allocated on the game heap with the thread's memory
 // context set to 0x62), then stores the new value into the block at +0x1c.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 void MemoryManager_UpdateInitState(void* heap, void* initState);
 void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
@@ -530,8 +530,8 @@ extern char MemoryManager_Instance_cbuffer;
 
 struct ContextSave_SetRangedData_lambda_2a93d11d_float
 {
-	explicit ContextSave_SetRangedData_lambda_2a93d11d_float(uint32_t a_context) : old(etMemContextS_2) { etMemContextS_2 = a_context; }
-	void Restore() { etMemContextS_2 = old; }
+	explicit ContextSave_SetRangedData_lambda_2a93d11d_float(uint32_t a_context) : old(etMemContextS) { etMemContextS = a_context; }
+	void Restore() { etMemContextS = old; }
 	uint32_t old;
 };
 
@@ -586,7 +586,7 @@ namespace ns_SetRangedData_lambda_4275b6a0_float {
 // When the new value differs from the old one, makes sure the target owns its
 // settings block at +0x98 (allocated on the game heap with the thread's memory
 // context set to 0x62), then stores the new value into the block's unk10 field.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 void MemoryManager_UpdateInitState(void* heap, void* initState);
 void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
@@ -596,8 +596,8 @@ extern char MemoryManager_Instance_cbuffer;
 
 struct ContextSave_SetRangedData_lambda_4275b6a0_float
 {
-	explicit ContextSave_SetRangedData_lambda_4275b6a0_float(uint32_t a_context) : old(etMemContextS_2) { etMemContextS_2 = a_context; }
-	void Restore() { etMemContextS_2 = old; }
+	explicit ContextSave_SetRangedData_lambda_4275b6a0_float(uint32_t a_context) : old(etMemContextS) { etMemContextS = a_context; }
+	void Restore() { etMemContextS = old; }
 	uint32_t old;
 };
 
@@ -652,7 +652,7 @@ namespace ns_SetRangedData_lambda_434967b2_float {
 // When the new value differs from the old one, makes sure the target owns its
 // settings block at +0x98 (allocated on the game heap with the thread's memory
 // context set to 0x62), then stores the new value into the block's unk0C field.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 void MemoryManager_UpdateInitState(void* heap, void* initState);
 void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
@@ -662,8 +662,8 @@ extern char MemoryManager_Instance_cbuffer;
 
 struct ContextSave_SetRangedData_lambda_434967b2_float
 {
-	explicit ContextSave_SetRangedData_lambda_434967b2_float(uint32_t a_context) : old(etMemContextS_2) { etMemContextS_2 = a_context; }
-	void Restore() { etMemContextS_2 = old; }
+	explicit ContextSave_SetRangedData_lambda_434967b2_float(uint32_t a_context) : old(etMemContextS) { etMemContextS = a_context; }
+	void Restore() { etMemContextS = old; }
 	uint32_t old;
 };
 
@@ -718,7 +718,7 @@ namespace ns_SetRangedData_lambda_8727fdf5_float {
 // When the new value differs from the old one, makes sure the target owns its
 // settings block at +0x98 (allocated on the game heap with the thread's memory
 // context set to 0x62), then stores the new value into the block's unk20 field.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 void MemoryManager_UpdateInitState(void* heap, void* initState);
 void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
@@ -728,8 +728,8 @@ extern char MemoryManager_Instance_cbuffer;
 
 struct ContextSave_SetRangedData_lambda_8727fdf5_float
 {
-	explicit ContextSave_SetRangedData_lambda_8727fdf5_float(uint32_t a_context) : old(etMemContextS_2) { etMemContextS_2 = a_context; }
-	void Restore() { etMemContextS_2 = old; }
+	explicit ContextSave_SetRangedData_lambda_8727fdf5_float(uint32_t a_context) : old(etMemContextS) { etMemContextS = a_context; }
+	void Restore() { etMemContextS = old; }
 	uint32_t old;
 };
 
@@ -784,7 +784,7 @@ namespace ns_SetRangedData_lambda_e6c73420_float {
 // When the new value differs from the old one, makes sure the target owns its
 // settings block at +0x98 (allocated on the game heap with the thread's memory
 // context set to 0x62), then stores the new value into the block's unk18 field.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 void MemoryManager_UpdateInitState(void* heap, void* initState);
 void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
@@ -794,8 +794,8 @@ extern char MemoryManager_Instance_cbuffer;
 
 struct ContextSave_SetRangedData_lambda_e6c73420_float
 {
-	explicit ContextSave_SetRangedData_lambda_e6c73420_float(uint32_t a_context) : old(etMemContextS_2) { etMemContextS_2 = a_context; }
-	void Restore() { etMemContextS_2 = old; }
+	explicit ContextSave_SetRangedData_lambda_e6c73420_float(uint32_t a_context) : old(etMemContextS) { etMemContextS = a_context; }
+	void Restore() { etMemContextS = old; }
 	uint32_t old;
 };
 
@@ -851,7 +851,7 @@ class HeapManager;
 
 extern HeapManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
-extern __declspec(thread) uint32_t etMemContextS_2;  // the thread's memory context
+extern __declspec(thread) uint32_t etMemContextS;  // the thread's memory context
 
 void MemoryManager_UpdateInitState(HeapManager* heap, int* state);
 void* MemoryManager_Allocate(HeapManager* heap, size_t size, uint32_t alignment, bool aligned);
@@ -909,14 +909,14 @@ struct Owner
 void Owner::SetRangedData_lambda_e82e9064_float(Target* target, float current, float value)
 {
     if (value != current && !target->GetExtra()) {
-        SavedContext saved = {etMemContextS_2};
-        etMemContextS_2 = 0x62;
+        SavedContext saved = {etMemContextS};
+        etMemContextS = 0x62;
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         ExtraData* mem = static_cast<ExtraData*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(ExtraData), 0, false));
         target->SetExtra(mem ? (mem->Init(), mem) : 0);
-        etMemContextS_2 = saved.value;
+        etMemContextS = saved.value;
     }
     ExtraData* extra = target->GetExtra();
     if (extra) {

@@ -11,13 +11,13 @@
 // @f4 0x140150960
 namespace ns_TESFileArray_GetFileArrayByIndex {
 extern uint32_t ArrayA_iSize;
-extern uint64_t ArrayA_2;
+extern uint64_t ArrayA;
 
 uint64_t TESFileArray_GetFileArrayByIndex(uint64_t arg1)
 {
     const uint32_t value1 = ArrayA_iSize;
     if (!(static_cast<uint32_t>(static_cast<uint8_t>(arg1)) >= value1)) {
-        const uint64_t value2 = ArrayA_2;
+        const uint64_t value2 = ArrayA;
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + (static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint8_t>(arg1))) * 8));
         return value3;
     }
@@ -28,7 +28,7 @@ uint64_t TESFileArray_GetFileArrayByIndex(uint64_t arg1)
 // @f4 0x140150990
 namespace ns_TESFileArray_GetIndexOf {
 extern uint32_t ArrayA_iSize;
-extern void** ArrayA_2;
+extern void** ArrayA;
 
 uint32_t TESFileArray_GetIndexOf(void* object)
 {
@@ -37,7 +37,7 @@ uint32_t TESFileArray_GetIndexOf(void* object)
     uint32_t index = 0;
     if (count != 0)
     {
-        void** entries = ArrayA_2;
+        void** entries = ArrayA;
         do
         {
             if (found != -1)
@@ -61,7 +61,7 @@ extern char MemoryManager_Instance_cbuffer[];
 extern void MemoryManager_UpdateInitState(char *, unsigned *);
 extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
 struct FilePool : BSTArrayHeapAllocator, BSTArrayBase {};
-extern FilePool ArrayA_2;
+extern FilePool ArrayA;
 
 template <class T> class BSStaticArray {
 public:
@@ -93,8 +93,8 @@ const TESFileArray *TESFileArray::Add(TESFile *apFile) const {
   if (pos != count)
     return this;
   TESFileArray *found = 0;
-  TESFileArray **entries = static_cast<TESFileArray **>(ArrayA_2.data);
-  for (unsigned i = 0; !found && i < ArrayA_2.size; ++i) {
+  TESFileArray **entries = static_cast<TESFileArray **>(ArrayA.data);
+  for (unsigned i = 0; !found && i < ArrayA.size; ++i) {
     TESFileArray *item = entries[i];
     bool same = item->size - 1 == count;
     unsigned j = 0;
@@ -107,10 +107,10 @@ const TESFileArray *TESFileArray::Add(TESFile *apFile) const {
   }
   if (!found) {
     found = new TESFileArray(*this, apFile);
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&ArrayA_2);
-    unsigned index = ArrayA_2.AddUninitialized(allocator, ArrayA_2.capacity, sizeof(found));
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&ArrayA);
+    unsigned index = ArrayA.AddUninitialized(allocator, ArrayA.capacity, sizeof(found));
     if (index != -1)
-      new (static_cast<TESFileArray **>(ArrayA_2.data) + index) TESFileArray *(found);
+      new (static_cast<TESFileArray **>(ArrayA.data) + index) TESFileArray *(found);
   }
   return found;
 }
@@ -138,7 +138,7 @@ struct TempArray {
 extern "C" {
 bool TESFile_GetMaster(SourceObject* obj);
 void* TESFileArray_GetOrCreate(void** items, uint32_t count);
-void MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(void*** out, uint64_t byteCount, uint32_t itemSize);
+void MemoryManager_AutoScrapBuffer_ctor_uint64(void*** out, uint64_t byteCount, uint32_t itemSize);
 void MemoryManager_AutoScrapBuffer_dtor(void*** holder);
 }
 
@@ -149,7 +149,7 @@ void* TESFileArray_RemoveNonMasters(SourceArray* self)
     uint32_t n = self->count;
     if (n != 0) {
         TempArray temp;
-        MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(&temp.data, (uint64_t)n * 8u, 8u);
+        MemoryManager_AutoScrapBuffer_ctor_uint64(&temp.data, (uint64_t)n * 8u, 8u);
         temp.cur = temp.data;
         temp.capacity = n;
 
@@ -204,7 +204,7 @@ uint32_t TESFileArray_IndexInArray_Array::TESFileArray_IndexInArray(void* value)
 }   // namespace ns_TESFileArray_IndexInArray
 
 // @f4 0x140150f20
-namespace ns_TESFileArray_ctor_BSStaticArray_TESFile_TESFile {
+namespace ns_TESFileArray_ctor_BSStaticArray {
 // TESFileArray constructor: copy a file array and optionally append one file.
 
 class TESFile;
@@ -220,7 +220,7 @@ public:
 class TESFileArray : public BSStaticArray<TESFile*> {
 };
 
-TESFileArray* TESFileArray_ctor_BSStaticArray_TESFile_TESFile(TESFileArray* self, BSStaticArray<TESFile*>* source, TESFile* extra)
+TESFileArray* TESFileArray_ctor_BSStaticArray(TESFileArray* self, BSStaticArray<TESFile*>* source, TESFile* extra)
 {
     self->data = 0;
     self->size = 0;
@@ -236,10 +236,10 @@ TESFileArray* TESFileArray_ctor_BSStaticArray_TESFile_TESFile(TESFileArray* self
         self->data[i] = extra;
     return self;
 }
-}   // namespace ns_TESFileArray_ctor_BSStaticArray_TESFile_TESFile
+}   // namespace ns_TESFileArray_ctor_BSStaticArray
 
 // @f4 0x140150fc0
-namespace ns_TESFileArray_ctor_TESFile_u_int {
+namespace ns_TESFileArray_ctor_uint {
 extern "C" void BSStaticArray_TESFile_AllocateElements(void* self);
 
 struct Cls_140150fc0 {
@@ -247,7 +247,7 @@ struct Cls_140150fc0 {
     uint32_t count;
 };
 
-extern "C" Cls_140150fc0* TESFileArray_ctor_TESFile_u_int(Cls_140150fc0* self, uint64_t* src, uint32_t count)
+extern "C" Cls_140150fc0* TESFileArray_ctor_uint(Cls_140150fc0* self, uint64_t* src, uint32_t count)
 {
     self->data = nullptr;
     self->count = count;
@@ -262,7 +262,7 @@ extern "C" Cls_140150fc0* TESFileArray_ctor_TESFile_u_int(Cls_140150fc0* self, u
     }
     return self;
 }
-}   // namespace ns_TESFileArray_ctor_TESFile_u_int
+}   // namespace ns_TESFileArray_ctor_uint
 
 // @f4 0x1401510c0
 namespace ns_TESFileArray_WouldEqual {
@@ -316,12 +316,12 @@ struct BufferArray {
     BSTArrayBase base;
 };
 
-extern BufferArray ArrayA_2;
+extern BufferArray ArrayA;
 
 // Frees every buffer in the global list and empties it.
 void TESFileContainer_KillAll() {
-    for (uint32_t i = 0; i < ArrayA_2.base.size; ++i) {
-        OwnedBuffer* buffer = static_cast<OwnedBuffer**>(ArrayA_2.allocator.data)[i];
+    for (uint32_t i = 0; i < ArrayA.base.size; ++i) {
+        OwnedBuffer* buffer = static_cast<OwnedBuffer**>(ArrayA.allocator.data)[i];
         if (buffer) {
             void* data = buffer->data;
             if (data) {
@@ -331,9 +331,9 @@ void TESFileContainer_KillAll() {
             GetMemoryManager().Deallocate(buffer, false);
         }
     }
-    if (ArrayA_2.allocator.data) {
-        ArrayA_2.allocator.Deallocate();
-        ArrayA_2.base.size = 0;
+    if (ArrayA.allocator.data) {
+        ArrayA.allocator.Deallocate();
+        ArrayA.base.size = 0;
     }
 }
 }   // namespace ns_TESFileContainer_KillAll
@@ -373,7 +373,7 @@ void* TESFileContainer_GetMaster(ItemList* list, bool requireMatch)
 }   // namespace ns_TESFileContainer_GetMaster
 
 // @f4 0x1401514f0
-namespace ns_Find_TESFileContainer {
+namespace ns_Find_TESFileArray {
 struct TESFileArray;  // TESFileArray
 
 // BSTArray<TESFileArray*, BSTArrayHeapAllocator>
@@ -387,7 +387,7 @@ struct TESFileArrayEqualFunctor {
 
 // Find<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Returns the index of the first item from start on that equal() matches with key, or -1.
-uint32_t Find_TESFileContainer(TESFileArrayPtrArray& array, TESFileArray*& key, uint32_t start, TESFileArrayEqualFunctor& equal)
+uint32_t Find_TESFileArray(TESFileArrayPtrArray& array, TESFileArray*& key, uint32_t start, TESFileArrayEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = start; i < array.size && index == (uint32_t)-1; ++i) {
@@ -397,7 +397,7 @@ uint32_t Find_TESFileContainer(TESFileArrayPtrArray& array, TESFileArray*& key, 
     }
     return index;
 }
-}   // namespace ns_Find_TESFileContainer
+}   // namespace ns_Find_TESFileArray
 
 // @f4 0x140151540
 namespace ns_Find_TESFileArray_BSTArrayHeapAllocator_TESFileArray {
@@ -457,7 +457,7 @@ Obj* BSTArray_TESFileArray_BSTArrayHeapAllocator_ctor(Obj* self)
 
 // @f4 0x1401515f0
 namespace ns_TESFileTempArray_ctor {
-extern "C" void MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(void* self, uint64_t size, uint32_t align);
+extern "C" void MemoryManager_AutoScrapBuffer_ctor_uint64(void* self, uint64_t size, uint32_t align);
 
 struct TESFileTempArray_ctor_Struct {
     void* unk00;
@@ -468,7 +468,7 @@ struct TESFileTempArray_ctor_Struct {
 
 extern "C" TESFileTempArray_ctor_Struct* TESFileTempArray_ctor(TESFileTempArray_ctor_Struct* self, uint32_t count)
 {
-    MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(self, static_cast<uint64_t>(count) << 3, 8);
+    MemoryManager_AutoScrapBuffer_ctor_uint64(self, static_cast<uint64_t>(count) << 3, 8);
     void* data = self->unk00;
     self->unk10 = count;
     self->unk08 = data;
@@ -740,7 +740,7 @@ void Buffer::BSStaticArray_TESFile_SetSize(int newSize)
 
 // @f4 0x1429abdd0
 namespace ns_init_ArrayA {
-extern unsigned char ArrayA_2[];
+extern unsigned char ArrayA[];
 extern unsigned char ArrayA_iSize[];
 void BSTArrayBase_ctor(void*);
 void BSTArrayHeapAllocator_ctor(void*);
@@ -749,7 +749,7 @@ void atexit_ArrayA();
 
 void init_ArrayA()
 {
-    BSTArrayHeapAllocator_ctor(ArrayA_2);
+    BSTArrayHeapAllocator_ctor(ArrayA);
     BSTArrayBase_ctor(ArrayA_iSize);
     atexit_atonexit(atexit_ArrayA);
 }
@@ -762,7 +762,7 @@ struct GlobalArray {
     BSTArrayHeapAllocator allocator;  // 00
     BSTArrayBase base;                // 10
 };
-extern GlobalArray ArrayA_2;
+extern GlobalArray ArrayA;
 void BSTArray_TESFileArray_BSTArrayHeapAllocator_DestructItems(BSTArrayHeapAllocator* allocator, uint32_t first, uint32_t count);  // destroys the elements
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
@@ -770,12 +770,12 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 // Destroys the global array at 0x1458d36a0 at exit: its elements, its block, then the base and the allocator.
 void atexit_ArrayA()
 {
-    if (ArrayA_2.allocator.data) {
-        BSTArray_TESFileArray_BSTArrayHeapAllocator_DestructItems(&ArrayA_2.allocator, 0, ArrayA_2.base.size);
-        ArrayA_2.allocator.Deallocate();
-        ArrayA_2.base.size = 0;
+    if (ArrayA.allocator.data) {
+        BSTArray_TESFileArray_BSTArrayHeapAllocator_DestructItems(&ArrayA.allocator, 0, ArrayA.base.size);
+        ArrayA.allocator.Deallocate();
+        ArrayA.base.size = 0;
     }
-    BSTArrayBase_dtor(&ArrayA_2.base);
-    BSTArrayHeapAllocator_dtor(&ArrayA_2.allocator);
+    BSTArrayBase_dtor(&ArrayA.base);
+    BSTArrayHeapAllocator_dtor(&ArrayA.allocator);
 }
 }   // namespace ns_atexit_ArrayA

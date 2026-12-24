@@ -238,7 +238,7 @@ struct HighProcessData {
     bool bGreetingFlag; // 0x570
 };
 
-extern TESPackage *AIProcess_GetPackageThatIsRunning_AIProcess_2(AIProcess *self);                      // AIProcess::GetPackageThatIsRunning
+extern TESPackage *AIProcess_GetPackageThatIsRunning_2(AIProcess *self);                      // AIProcess::GetPackageThatIsRunning
 extern void AIProcess_AddToProcedureIndexRunning(AIProcess *self, Actor *apActor, int ainumb); // AIProcess::AddToProcedureIndexRunning
 extern TESBoundObject *Actor_GetBestFoodItem(const Actor *self);                // Actor::GetBestFoodItem
 extern void AIProcess_SetCurrentActionComplete(AIProcess *self, bool abValue);               // AIProcess::SetCurrentActionComplete
@@ -246,7 +246,7 @@ extern TESObjectREFR *PackageLocation_GetLocReference(const PackageLocation *sel
 extern TESObjectCELL *PackageLocation_GetAsInteriorCell(const PackageLocation *self,
                                     Actor &arActor); // PackageLocation::GetAsInteriorCell
 extern TESPackage *AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(AIProcess *self);   // AIProcess::GetRunOncePackage
-extern bool Actor_RequestRotate_float_float(Actor *self, float afTargetAngle, float afAngleTolerance); // Actor::RequestRotate
+extern bool Actor_RequestRotate(Actor *self, float afTargetAngle, float afAngleTolerance); // Actor::RequestRotate
 extern bool Actor_IsPathingComplete(const Actor *self);                                        // Actor::IsPathingComplete
 extern void AIProcess_SetActorsAnimation(AIProcess *self, Actor *apActor, int emovemode,
                           bool abCheckAlwaysRun);       // AIProcess::SetActorsAnimation
@@ -260,7 +260,7 @@ extern TESWorldSpace *TESObjectREFR_GetWorldSpace(const TESObjectREFR *self); //
 extern TESObjectCELL *TESDataHandler_GetCellFromWorldCoord(TESDataHandler *self, float afX, float afY, TESWorldSpace *apWorldSpace,
                                     bool abCreateCell);      // TESDataHandler::GetCellFromWorldCoord
 extern bool Actor_IsInSittingSleepingState(Actor *self, bool abIncludeMount); // Actor::IsInSittingSleepingState
-extern bool Actor_SetPathfindingGoal_Actor_2(Actor *self, const NiPoint3 &aGoalLocation, TESObjectCELL *apCell,
+extern bool Actor_SetPathfindingGoal_NiPoint3(Actor *self, const NiPoint3 &aGoalLocation, TESObjectCELL *apCell,
                           TESWorldSpace *apWorldSpace, float afTargetRadius,
                           BSPathingAvoidNodeArray *apAvoidNodes); // Actor::SetPathfindingGoal
 extern int Actor_GetActorBaseEnergyLevel(Actor *self);                            // Actor::GetActorBaseEnergyLevel
@@ -275,8 +275,8 @@ extern void AIProcess_ClearFurniture(AIProcess *self, Actor &arActor,
 extern BSPathingLocation *Pathing_MakePathingLocation_NiPoint3_TESObjectCELL(Pathing *self, BSPathingLocation *out, const NiPoint3 &arLocation,
                                         TESObjectCELL *apCell);
 
-extern Pathing *BSTSingletonSDMBase_pinstanceS_3;        // Pathing singleton
-extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_17; // TESDataHandler singleton
+extern Pathing *BSTSingletonSDMBase_pinstanceS_Pathing;        // Pathing singleton
+extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler; // TESDataHandler singleton
 extern float appTimer_fDelta;           // seconds since the last frame
 extern float fHeadingMarkerAngleTolerance_uValue_str;           // rotate tolerance in degrees
 
@@ -292,7 +292,7 @@ static __forceinline void FindWanderPoint(TESObjectCELL *apCell, const NiPoint3 
     BSPathfindingTemporary<PathingRequestClosePoint> closePointRequest;
     {
         OwnedLocation location;
-        closePointRequest.Start.SetLocation(*Pathing_MakePathingLocation_NiPoint3_TESObjectCELL(BSTSingletonSDMBase_pinstanceS_3, &location, arCenter, apCell));
+        closePointRequest.Start.SetLocation(*Pathing_MakePathingLocation_NiPoint3_TESObjectCELL(BSTSingletonSDMBase_pinstanceS_Pathing, &location, arCenter, apCell));
     }
 
     float fMinDistance = 32.0f;
@@ -301,7 +301,7 @@ static __forceinline void FindWanderPoint(TESObjectCELL *apCell, const NiPoint3 
         fMinDistance = fScaledRadius;
     closePointRequest.fMinDistance = fMinDistance;
     closePointRequest.fMaxDistance = afRadius;
-    Pathing_FindClosePoint(BSTSingletonSDMBase_pinstanceS_3, BSTSmartPointer<PathingRequestClosePoint>(&closePointRequest), &arPoint);
+    Pathing_FindClosePoint(BSTSingletonSDMBase_pinstanceS_Pathing, BSTSmartPointer<PathingRequestClosePoint>(&closePointRequest), &arPoint);
 }
 
 // AIProcess::ProcessWander_High receives the process first. The shared class declares only fields.
@@ -312,7 +312,7 @@ void ProcessWander_High(AIProcess *self, Actor *apActor, const NiPoint3 *apCente
 
     bool bCheckLocation = true;
     bool bInteriorCell = false;
-    TESPackage *pPackage = AIProcess_GetPackageThatIsRunning_AIProcess_2(self);
+    TESPackage *pPackage = AIProcess_GetPackageThatIsRunning_2(self);
     float fRadius = afRadius > 0.0f ? afRadius : static_cast<float>(pPackage->GetLocationRadius(apActor));
 
     bool bWandering = true;
@@ -392,7 +392,7 @@ void ProcessWander_High(AIProcess *self, Actor *apActor, const NiPoint3 *apCente
         if (!pPackage->IsActorAtLocation(apActor, false, -1.0f, false)) {
             AIProcess_AddToProcedureIndexRunning(self, apActor, -1);
         } else if (pTarget && pTarget->data.pObjectReference->IsHeadingMarker()) {
-            Actor_RequestRotate_float_float(apActor, pTarget->data.Angle.z,
+            Actor_RequestRotate(apActor, pTarget->data.Angle.z,
                           fHeadingMarkerAngleTolerance_uValue_str * 0.017453292f); // Convert degrees to radians.
         }
         return;
@@ -430,7 +430,7 @@ void ProcessWander_High(AIProcess *self, Actor *apActor, const NiPoint3 *apCente
                 FindWanderPoint(pCell, pPackPoint, fRadius, pointB);
             }
         } else {
-            TESDataHandler *pDataHandler = BSTSingletonSDMBase_pinstanceS_17;
+            TESDataHandler *pDataHandler = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
             TESObjectCELL *pCenterCell =
                 TESDataHandler_GetCellFromWorldCoord(pDataHandler, pPackPoint.x, pPackPoint.y, TESObjectREFR_GetWorldSpace(apActor), false);
             if (pCenterCell) {
@@ -450,11 +450,11 @@ void ProcessWander_High(AIProcess *self, Actor *apActor, const NiPoint3 *apCente
                 {
                     OwnedLocation location;
                     closePointRequest.Start.SetLocation(
-                        *Pathing_MakePathingLocation_NiPoint3_TESObjectCELL(BSTSingletonSDMBase_pinstanceS_3, &location, pPackPoint, apActor->pParentCell));
+                        *Pathing_MakePathingLocation_NiPoint3_TESObjectCELL(BSTSingletonSDMBase_pinstanceS_Pathing, &location, pPackPoint, apActor->pParentCell));
                 }
                 closePointRequest.fMinDistance = fRadius * 0.5f;
                 closePointRequest.fMaxDistance = fRadius;
-                Pathing_FindClosePoint(BSTSingletonSDMBase_pinstanceS_3, BSTSmartPointer<PathingRequestClosePoint>(&closePointRequest),
+                Pathing_FindClosePoint(BSTSingletonSDMBase_pinstanceS_Pathing, BSTSmartPointer<PathingRequestClosePoint>(&closePointRequest),
                               &pointB);
             }
             // The exterior branch goes straight to the goal for a standing actor.
@@ -467,7 +467,7 @@ void ProcessWander_High(AIProcess *self, Actor *apActor, const NiPoint3 *apCente
         (*reinterpret_cast<ActorMethods **>(apActor))->InitiateGetUpPackage(apActor);
     setGoal:
         TESObjectCELL *pGoalCell = apActor->pParentCell;
-        if (Actor_SetPathfindingGoal_Actor_2(apActor, pointB, pGoalCell, TESObjectREFR_GetWorldSpace(apActor), 50.0f, 0)) {
+        if (Actor_SetPathfindingGoal_NiPoint3(apActor, pointB, pGoalCell, TESObjectREFR_GetWorldSpace(apActor), 50.0f, 0)) {
             if (TESObjectREFR_GetDistanceSqFromPoint(apActor, pointB) < 2500.0f)
                 self->pHigh->fDelayTimer = 0.0f;
             else

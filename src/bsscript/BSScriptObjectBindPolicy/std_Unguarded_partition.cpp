@@ -1,6 +1,6 @@
 #include <algorithm>
 
-extern int bnet_impl_StringUtil_Compare_char_char_u_int64(const char* left, const char* right, size_t count);
+extern int bnet_impl_StringUtil_Compare_char_uint64(const char* left, const char* right, size_t count);
 
 struct HttpTextView {
     const char* text;
@@ -17,7 +17,7 @@ struct HttpTextView {
 
     int compare(const HttpTextView& other) const
     {
-        int order = bnet_impl_StringUtil_Compare_char_char_u_int64(text, other.text, (std::min)(size(), other.size()));
+        int order = bnet_impl_StringUtil_Compare_char_uint64(text, other.text, (std::min)(size(), other.size()));
         if (order != 0 || size() == other.size())
             return order;
         return size() > other.size() ? 1 : -1;
@@ -34,13 +34,13 @@ struct HttpHeaderView {
     }
 };
 
-extern void std_Median_2(HttpHeaderView* first, HttpHeaderView* middle, HttpHeaderView* last);
+extern void std_Median_HttpHeader(HttpHeaderView* first, HttpHeaderView* middle, HttpHeaderView* last);
 
 namespace std {
     template <>
     inline void _Median(HttpHeaderView* first, HttpHeaderView* middle, HttpHeaderView* last)
     {
-        std_Median_2(first, middle, last);
+        std_Median_HttpHeader(first, middle, last);
     }
 }
 

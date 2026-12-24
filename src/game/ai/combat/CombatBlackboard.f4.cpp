@@ -5,7 +5,7 @@
 
 // @f4 0x1410013b0
 namespace ns_CombatBlackboardFlag_ctor {
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 class BSFixedString {
 public:
     BSFixedString(const char*);
@@ -17,8 +17,8 @@ template<class T> class BSTSingletonImplicit { public: static T& QInstance(); };
 class ScriptContextGuard {
     unsigned int previous;
 public:
-    ScriptContextGuard(unsigned int context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScriptContextGuard() { etMemContextS_2 = previous; }
+    ScriptContextGuard(unsigned int context) : previous(etMemContextS) { etMemContextS = context; }
+    ~ScriptContextGuard() { etMemContextS = previous; }
 };
 class CombatBlackboardFlag {
 public:
@@ -72,11 +72,11 @@ struct ScatterTable
     uint8_t pad08[0x18];   // +0x08..+0x1f
     ScatterEntry* entries; // +0x20 (at +0x28)
 
-    void BSTScatterTableBase_dtor_CombatBlackboard();
+    void BSTScatterTableBase_dtor_CombatBlackboardMemberBase_uint();
 
     ~ScatterTable()
     {
-        BSTScatterTableBase_dtor_CombatBlackboard();
+        BSTScatterTableBase_dtor_CombatBlackboardMemberBase_uint();
     }
 
     struct iterator
@@ -183,11 +183,11 @@ public:
   char buffer[0x20];
   unsigned iBufferSize, iBufferPosition;
 };
-extern void BSFixedString_ctor_void(BSFixedString *);
+extern void BSFixedString_ctor(BSFixedString *);
 extern void BSFixedString_dtor(BSFixedString *);
 class BSFixedStringCS : public BSFixedString {
 public:
-  BSFixedStringCS() { BSFixedString_ctor_void(this); }
+  BSFixedStringCS() { BSFixedString_ctor(this); }
   ~BSFixedStringCS() { BSFixedString_dtor(this); }
 };
 extern void BGSLoadGameBuffer_LoadStringA_BSFixedString(BGSLoadGameBuffer *, BSFixedStringCS &);
@@ -270,7 +270,7 @@ public:
 extern CombatBlackboardManager &BSTSingletonImplicit_CombatBlackboardManager_QInstance();
 typedef BlackboardTable<const CombatBlackboardMemberBase *, unsigned>
     MemberTable;
-extern void BSTScatterTableBase_Rehash_CombatBehaviorRangedGrenade(MemberTable *);
+extern void BSTScatterTableBase_Rehash_CombatBlackboardMemberBase_uint(MemberTable *);
 class MemberOffsets : public MemberTable {
 public:
   __forceinline void Insert(const CombatBlackboardMemberBase *member,
@@ -327,7 +327,7 @@ public:
           return;
         }
       }
-      BSTScatterTableBase_Rehash_CombatBehaviorRangedGrenade(this);
+      BSTScatterTableBase_Rehash_CombatBlackboardMemberBase_uint(this);
     }
   }
 };

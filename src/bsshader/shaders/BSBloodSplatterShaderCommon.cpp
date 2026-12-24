@@ -10,7 +10,7 @@
 
 // @f4 0x1428dc000
 namespace ns_BSBloodSplatterShaderTechniques_GetString {
-extern const char string_3557[];
+extern const char str_Add_your_constant_to_BSLightingShaderTec[];
 
 // The name of texture slot index (0 "Splatter", 1 "Flare").
 const char* BSBloodSplatterShaderTechniques_GetString(uint32_t index)
@@ -21,13 +21,13 @@ const char* BSBloodSplatterShaderTechniques_GetString(uint32_t index)
     case 1:
         return "Flare";
     }
-    return string_3557;
+    return str_Add_your_constant_to_BSLightingShaderTec;
 }
 }   // namespace ns_BSBloodSplatterShaderTechniques_GetString
 
 // @f4 0x1428dc030
 namespace ns_BSBloodSplatterShaderVertexConstants_GetString {
-extern const char string_3514[];
+extern const char str_Add_your_constant_to_BSLightingShaderVer[];
 
 // The name of constant index (0 "WorldViewProj", 1 "LightLoc", 2 "Ctrl").
 const char* BSBloodSplatterShaderVertexConstants_GetString(uint32_t index)
@@ -40,7 +40,7 @@ const char* BSBloodSplatterShaderVertexConstants_GetString(uint32_t index)
     case 2:
         return "Ctrl";
     }
-    return string_3514;
+    return str_Add_your_constant_to_BSLightingShaderVer;
 }
 }   // namespace ns_BSBloodSplatterShaderVertexConstants_GetString
 
@@ -90,7 +90,7 @@ int BSBloodSplatterShaderPixelConstants_GetSize(int a_value)
 
 // @f4 0x1428dc0d0
 namespace ns_BSBloodSplatterShaderSamplers_GetString {
-extern const char string_3558[];
+extern const char str_Add_your_constant_to_BSLightingShaderSam[];
 
 // The name of texture index (0 "BloodColor", 1 "BloodAlpha", 2 "FlareColor", 3 "FlareHDR").
 const char* BSBloodSplatterShaderSamplers_GetString(uint32_t index)
@@ -105,13 +105,13 @@ const char* BSBloodSplatterShaderSamplers_GetString(uint32_t index)
     case 3:
         return "FlareHDR";
     }
-    return string_3558;
+    return str_Add_your_constant_to_BSLightingShaderSam;
 }
 }   // namespace ns_BSBloodSplatterShaderSamplers_GetString
 
 // @f4 0x1428dc110
 namespace ns_BSBloodSplatterShaderMacros_Get {
-extern char string_2[];
+extern char str_empty[];
 struct Names {
     const char* name;
     const char* detail;
@@ -131,14 +131,14 @@ Names* BSBloodSplatterShaderMacros_Get(uint32_t index, Names* names)
         name = "FLARE";
         break;
     default:
-        names->name = string_2;
-        names->detail = string_2;
+        names->name = str_empty;
+        names->detail = str_empty;
         names->a = 0;
         names->b = 0;
         return names;
     }
     names->name = name;
-    names->detail = string_2;
+    names->detail = str_empty;
     names->a = 0;
     names->b = 0;
     return names;

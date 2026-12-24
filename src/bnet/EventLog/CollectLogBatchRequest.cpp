@@ -28,7 +28,7 @@ struct EncodedString;
 extern "C" void bnet_EventLog_CollectLogRequest_ctor(RequestBase* request, void* context, void* arg7, void* arg4);
 extern "C" void bnet_BaseHttpRequest_AddBNETKey(RequestBase* request);
 extern "C" void bnet_BaseHttpRequest_AddContentType(RequestBase* request, const char* contentType);
-extern "C" void bnet_impl_JsonBuilder_ObjectBegin_void(JsonWriter* writer);
+extern "C" void bnet_impl_JsonBuilder_ObjectBegin(JsonWriter* writer);
 extern "C" void bnet_impl_JsonBuilder_AddKeyValue_unsigned_int64(JsonWriter* writer, const char* key, const char* value);
 extern "C" void* bnet_EventLogType_EnvironmentEnumToString(uint32_t environment);
 extern "C" void bnet_impl_JsonBuilder_AddKeyValue_char(JsonWriter* writer, const char* key, void* value);
@@ -46,7 +46,7 @@ struct JsonWriter
 {
     String text;
 
-    void BeginObject() { bnet_impl_JsonBuilder_ObjectBegin_void(this); }
+    void BeginObject() { bnet_impl_JsonBuilder_ObjectBegin(this); }
     void BeginObjectValue() { bnet_impl_JsonBuilder_PushObjectBegin(this); }
     void EndArray() { bnet_impl_JsonBuilder_ArrayEnd(this); }
     void EndObject() { bnet_impl_JsonBuilder_ObjectEnd(this); }

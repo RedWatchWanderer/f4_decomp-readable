@@ -254,7 +254,7 @@ template<class T> struct PlayerArray {
 };
 struct SaveVisitor;
 template<class T> struct ScatterTable {
-    void BSTScatterTableBase_ForEachImpl_lambda_5584a889(const SaveVisitor& visitor);
+    void BSTScatterTableBase_ForEachImpl_FriendshipFactionsStruct(const SaveVisitor& visitor);
     void BSTScatterTableBase_ForEachImpl_lambda_4ea82291(const SaveVisitor& visitor);
     uint32_t allocationFlags, capacity, freeCount, freeHint;
     const void* sentinel;
@@ -562,15 +562,15 @@ public:
     }
 };
 class BGSSaveFormBuffer : public BGSSaveGameBuffer {};
-inline void BGSSaveGameBuffer_SaveFormID_TESForm_u_int(BGSSaveGameBuffer* buffer, const void* form, uint32_t flags) {
+inline void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveGameBuffer* buffer, const void* form, uint32_t flags) {
     buffer->SaveFormID(static_cast<const TESForm*>(form), flags);
 }
-extern NiPoint3 NiPoint3_ZERO_2;
+extern NiPoint3 NiPoint3_ZERO;
 class PlayerRegionState {
 public:
     void SaveGame(BGSSaveFormBuffer*);
 };
-extern "C" PlayerRegionState* BSTSingletonSDMBase_pinstanceS_44;
+extern "C" PlayerRegionState* BSTSingletonSDMBase_pinstanceS_PlayerRegionState;
 
 struct SaveVisitor {
     explicit SaveVisitor(BGSSaveFormBuffer*& target) : buffer(target) {}
@@ -582,17 +582,17 @@ class PlayerCamera {
 public:
     void SaveGame(BGSSaveFormBuffer*);
 };
-extern "C" PlayerCamera* BSTSingletonSDMBase_pinstanceS_6;
+extern "C" PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 struct CrimeGoldVisitor {
     explicit CrimeGoldVisitor(BGSSaveFormBuffer*& target) : buffer(target) {}
-    int lambda_6b9492dc_operator_call(const TESFaction* const& faction, const CrimeGoldStruct& gold) const;
-    int operator()(const CrimeEntry* entry) const { return lambda_6b9492dc_operator_call(entry->faction, entry->gold); }
+    int PlayerCharacter_lambda_6b9492dc_operator_call(const TESFaction* const& faction, const CrimeGoldStruct& gold) const;
+    int operator()(const CrimeEntry* entry) const { return PlayerCharacter_lambda_6b9492dc_operator_call(entry->faction, entry->gold); }
     BGSSaveFormBuffer*& buffer;
 };
 struct StolenItemVisitor {
     explicit StolenItemVisitor(BGSSaveFormBuffer*& target) : buffer(target) {}
     int operator()(const StolenEntry* entry) const {
-        BGSSaveGameBuffer_SaveFormID_TESForm_u_int(buffer, entry->faction, 0);
+        BGSSaveGameBuffer_SaveFormID_TESForm(buffer, entry->faction, 0);
         buffer->Write(entry->value.stolenItemValueNoCrime);
         buffer->Write(entry->value.stolenItemValueCrime);
         return 1;
@@ -609,7 +609,7 @@ struct SayOnceVisitor {
     }
     BGSSaveFormBuffer*& buffer;
 };
-extern void* BSTSingletonSDMBase_pinstanceS_15;
+extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 uint16_t ProcessLists_GetCrimeIndex(void*, uint32_t, Crime*);
 void ActorMagicCaster_SaveReticuleController(BGSSaveFormBuffer*);
 namespace RadioManager {
@@ -618,15 +618,15 @@ namespace RadioManager {
 }
 struct TerminalVisitor {
     explicit TerminalVisitor(BGSSaveFormBuffer*& target) : buffer(target) {}
-    int lambda_9c36b870_operator_call(Terminal& terminal) const;
-    int operator()(Terminal& terminal) const { return lambda_9c36b870_operator_call(terminal); }
+    int PlayerCharacter_lambda_9c36b870_operator_call(Terminal& terminal) const;
+    int operator()(Terminal& terminal) const { return PlayerCharacter_lambda_9c36b870_operator_call(terminal); }
     BGSSaveFormBuffer*& buffer;
 };
 class TESDataHandler {
 public:
     bool CheckModsLoaded(bool);
 };
-extern "C" TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern "C" TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 static_assert(offsetof(TESNPC, race) == 0x268, "base race");
 static_assert(offsetof(TESRace, faceRelatedData) == 0x698, "race face data");
@@ -656,7 +656,7 @@ void PlayerCharacter::SaveGame(BGSSaveFormBuffer* buffer) {
     buffer->SaveData(&btemp);
     NiPointer<TESObjectREFR> marker;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(this->playerMapMarker, marker);
-    const NiPoint3& markerLocation = marker.get() ? marker.get()->GetPosition() : NiPoint3_ZERO_2;
+    const NiPoint3& markerLocation = marker.get() ? marker.get()->GetPosition() : NiPoint3_ZERO;
     // Q14: Capture each marker coordinate before writing the heading, as the save format does.
     NiPoint3 markerPosition;
     markerPosition.x = markerLocation.x;
@@ -710,11 +710,11 @@ void PlayerCharacter::SaveGame(BGSSaveFormBuffer* buffer) {
         location = markerPtr->GetWorldspace();
         if (!location) location = markerPtr->parentCell;
     }
-    BGSSaveGameBuffer_SaveFormID_TESForm_u_int(buffer, this->defaultClass, 0);
-    BGSSaveGameBuffer_SaveFormID_TESForm_u_int(buffer, location, 0);
-    BSTSingletonSDMBase_pinstanceS_44->SaveGame(buffer);
-    BGSSaveGameBuffer_SaveFormID_TESForm_u_int(buffer, this->closestConversation, 0);
-    BGSSaveGameBuffer_SaveFormID_TESForm_u_int(buffer, this->aiConversationRunning, 0);
+    BGSSaveGameBuffer_SaveFormID_TESForm(buffer, this->defaultClass, 0);
+    BGSSaveGameBuffer_SaveFormID_TESForm(buffer, location, 0);
+    BSTSingletonSDMBase_pinstanceS_PlayerRegionState->SaveGame(buffer);
+    BGSSaveGameBuffer_SaveFormID_TESForm(buffer, this->closestConversation, 0);
+    BGSSaveGameBuffer_SaveFormID_TESForm(buffer, this->aiConversationRunning, 0);
     buffer->SaveFormID(this->grabbedObject);
     buffer->SaveFormID(this->autoAimActor.optionalValue.value);
 
@@ -755,7 +755,7 @@ void PlayerCharacter::SaveGame(BGSSaveFormBuffer* buffer) {
     float secondTime = GetCameraShakeCurrentTime();
     buffer->Write(firstTime);
     buffer->Write(secondTime);
-    BSTSingletonSDMBase_pinstanceS_6->SaveGame(buffer);
+    BSTSingletonSDMBase_pinstanceS_PlayerCamera->SaveGame(buffer);
     buffer->SaveVariableSizedValue(this->crimeGoldMap.size());
     this->crimeGoldMap.ForEach(CrimeGoldVisitor(buffer));
     buffer->SaveFormID(this->actorDoingPlayerCommand);
@@ -768,13 +768,13 @@ void PlayerCharacter::SaveGame(BGSSaveFormBuffer* buffer) {
     uint8_t crimeType = 0xff;
     if (crime) {
         crimeType = static_cast<uint8_t>(crime->type);
-        uint16_t crimeIndex = ProcessLists_GetCrimeIndex(BSTSingletonSDMBase_pinstanceS_15, crime->type, crime);
+        uint16_t crimeIndex = ProcessLists_GetCrimeIndex(BSTSingletonSDMBase_pinstanceS_ProcessLists, crime->type, crime);
         buffer->Write(crimeType);
         buffer->Write(crimeIndex);
     } else {
         buffer->Write(crimeType);
     }
-    BGSSaveGameBuffer_SaveFormID_TESForm_u_int(buffer, this->cachedWorldspace, 0);
+    BGSSaveGameBuffer_SaveFormID_TESForm(buffer, this->cachedWorldspace, 0);
     buffer->Write(this->exteriorPosition);
     buffer->SaveData(&this->flightGridCenter, sizeof(NiPoint3A), 0);
     buffer->Write(this->commandTimer);
@@ -782,10 +782,10 @@ void PlayerCharacter::SaveGame(BGSSaveFormBuffer* buffer) {
     buffer->SaveFormID(this->commandWaitMarker);
     buffer->SaveFormID(this->lightTarget);
     TESRace* race = GetNPC()->race;
-    BGSSaveGameBuffer_SaveFormID_TESForm_u_int(buffer, race, 0);
+    BGSSaveGameBuffer_SaveFormID_TESForm(buffer, race, 0);
     if (this->charGenRace) race = this->charGenRace;
-    BGSSaveGameBuffer_SaveFormID_TESForm_u_int(buffer, race, 0);
-    BGSSaveGameBuffer_SaveFormID_TESForm_u_int(buffer, this->actorRace, 0);
+    BGSSaveGameBuffer_SaveFormID_TESForm(buffer, race, 0);
+    BGSSaveGameBuffer_SaveFormID_TESForm(buffer, this->actorRace, 0);
     SEX sex = GetNPC()->GetSex();
     buffer->Write(sex);
     uint32_t zero = 0;
@@ -798,11 +798,11 @@ void PlayerCharacter::SaveGame(BGSSaveFormBuffer* buffer) {
         this->tintingData->SaveGame(*faceTemplate, buffer);
     else
         buffer->SaveData(&zero);
-    BGSSaveGameBuffer_SaveFormID_TESForm_u_int(buffer, this->complexion, 0);
+    BGSSaveGameBuffer_SaveFormID_TESForm(buffer, this->complexion, 0);
     buffer->Write(this->jailSentence);
-    BGSSaveGameBuffer_SaveFormID_TESForm_u_int(buffer, this->currentPrisonFaction, 0);
+    BGSSaveGameBuffer_SaveFormID_TESForm(buffer, this->currentPrisonFaction, 0);
     buffer->SaveVariableSizedValue(this->factionOwnerFriendsMap.size());
-    this->factionOwnerFriendsMap.BSTScatterTableBase_ForEachImpl_lambda_5584a889(SaveVisitor(buffer));
+    this->factionOwnerFriendsMap.BSTScatterTableBase_ForEachImpl_FriendshipFactionsStruct(SaveVisitor(buffer));
     buffer->Write(this->escaping);
     buffer->Write(this->crimeReporting);
     buffer->Write(this->hideFirstPersonGeometry);
@@ -842,14 +842,14 @@ void PlayerCharacter::SaveGame(BGSSaveFormBuffer* buffer) {
     buffer->Write(this->speechChallengeReward);
     buffer->Write(this->timeBlendingOutFirstPersonOffset);
     buffer->Write(this->blendOutFirstPersonOffset);
-    BGSSaveGameBuffer_SaveFormID_TESForm_u_int(buffer, this->commandTarget, 0);
+    BGSSaveGameBuffer_SaveFormID_TESForm(buffer, this->commandTarget, 0);
     bool savedMode = RadioManager::QPlayerRadioEnabled();
     buffer->Write(savedMode);
     float savedTime = RadioManager::QCurrentPlayerFreq();
     buffer->Write(savedTime);
     bool hasLight = this->pipboyLight != 0;
     buffer->Write(hasLight);
-    BGSSaveGameBuffer_SaveFormID_TESForm_u_int(buffer, this->allowDialogueCameraScene, 0);
+    BGSSaveGameBuffer_SaveFormID_TESForm(buffer, this->allowDialogueCameraScene, 0);
     buffer->SaveFormID(this->actorLeavingWorkstation);
     buffer->SaveFormID(this->workstationBeingLeft);
     buffer->SaveFormID(this->loopingActivateRef);
@@ -865,14 +865,14 @@ void PlayerCharacter::SaveGame(BGSSaveFormBuffer* buffer) {
     buffer->SaveData(&lockedCount);
     this->lockedTerminals.ForEach(TerminalVisitor(buffer));
     buffer->SaveFormID(this->lastUsedPowerArmor);
-    BGSSaveGameBuffer_SaveFormID_TESForm_u_int(buffer, this->lastUsedThrownWeapon, 0);
+    BGSSaveGameBuffer_SaveFormID_TESForm(buffer, this->lastUsedThrownWeapon, 0);
     buffer->Write(this->onElevator);
     buffer->Write(this->sayCommandResponse);
     int8_t queuedSwitchValue = this->queuedSwitch;
     buffer->Write(queuedSwitchValue);
     buffer->Write(this->charGenHUDMode);
     buffer->Write(this->insideMemoryHUDMode);
-    bool everModded = BSTSingletonSDMBase_pinstanceS_17->CheckModsLoaded(true);
+    bool everModded = BSTSingletonSDMBase_pinstanceS_TESDataHandler->CheckModsLoaded(true);
     this->everModded = everModded;
     buffer->Write(this->everModded);
 }

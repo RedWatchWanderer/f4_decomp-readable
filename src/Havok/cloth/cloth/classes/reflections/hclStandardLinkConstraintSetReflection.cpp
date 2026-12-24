@@ -284,8 +284,8 @@ void Array::hkArrayBase_hclStandardLinkConstraintSet_Link_clearAndDeallocate(All
 }   // namespace ns_hkArrayBase_hclStandardLinkConstraintSet_Link_clearAndDeallocate
 
 // @f4 0x141e024a0
-namespace ns_hkArray_clearAndDeallocate_hclStandardLinkConstraintSetReflection {
-// hkArray_clearAndDeallocate_hclStandardLinkConstraintSetReflection: empties a Havok-style array of 12-byte elements and frees the storage it owns to
+namespace ns_hkArray_clearAndDeallocate_hclStandardLinkConstraintSet {
+// hkArray_clearAndDeallocate_hclStandardLinkConstraintSet: empties a Havok-style array of 12-byte elements and frees the storage it owns to
 // the global allocator, leaving it empty and marked as not owning storage.
 
 class HavokAllocator
@@ -307,14 +307,14 @@ struct Element12
 
 struct Element12Array
 {
-    void hkArray_clearAndDeallocate_hclStandardLinkConstraintSetReflection();
+    void hkArray_clearAndDeallocate_hclStandardLinkConstraintSet();
 
     Element12* data;
     int size;
     int capacityAndFlags;
 };
 
-void Element12Array::hkArray_clearAndDeallocate_hclStandardLinkConstraintSetReflection()
+void Element12Array::hkArray_clearAndDeallocate_hclStandardLinkConstraintSet()
 {
     size = 0;
     if (capacityAndFlags >= 0) {
@@ -324,4 +324,55 @@ void Element12Array::hkArray_clearAndDeallocate_hclStandardLinkConstraintSetRefl
     data = 0;
     capacityAndFlags = 0x80000000;
 }
-}   // namespace ns_hkArray_clearAndDeallocate_hclStandardLinkConstraintSetReflection
+}   // namespace ns_hkArray_clearAndDeallocate_hclStandardLinkConstraintSet
+
+// @f4 0x142b0ebb0
+namespace ns_init_hclStandardLinkConstraintSetClass {
+extern unsigned char hclStandardLinkConstraintSetClass_Members[];
+extern unsigned char hclStandardLinkConstraintSetClass[];
+extern unsigned char hclConstraintSetClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
+
+void init_hclStandardLinkConstraintSetClass()
+{
+    hkClass_ctor(hclStandardLinkConstraintSetClass, "hclStandardLinkConstraintSet", hclConstraintSetClass, 48, 0, 0, 0, 0, hclStandardLinkConstraintSetClass_Members, 1, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hclStandardLinkConstraintSetClass
+
+// @f4 0x142b0ec20
+namespace ns_init_hclStandardLinkConstraintSetLinkClass {
+extern unsigned char hclStandardLinkConstraintSet_LinkClass_Members[];
+extern unsigned char hclStandardLinkConstraintSetLinkClass[];
+
+void hkClass_ctor(void*, const char*, int, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
+
+void init_hclStandardLinkConstraintSetLinkClass()
+{
+    hkClass_ctor(hclStandardLinkConstraintSetLinkClass, "hclStandardLinkConstraintSetLink", 0, 12, 0, 0, 0, 0, hclStandardLinkConstraintSet_LinkClass_Members, 4, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hclStandardLinkConstraintSetLinkClass
+
+// @f4 0x142b0ec80
+namespace ns_init_hclStandardLinkConstraintSetTypeInfo {
+extern const char* hclStandardLinkConstraintSetTypeInfo;
+extern const char* hclStandardLinkConstraintSetTypeInfo_m_scopedName;
+extern void* hclStandardLinkConstraintSetTypeInfo_m_finishLoadedObjectFunction;
+extern void* hclStandardLinkConstraintSetTypeInfo_m_cleanupLoadedObjectFunction;
+extern void* hclStandardLinkConstraintSetTypeInfo_m_vtable;
+extern unsigned __int64 hclStandardLinkConstraintSetTypeInfo_m_size;
+void* getVtablehclStandardLinkConstraintSet();
+void finishLoadedObjecthclStandardLinkConstraintSet(void* apObject);
+void cleanupLoadedObjecthclStandardLinkConstraintSet(void* apObject);
+
+void init_hclStandardLinkConstraintSetTypeInfo()
+{
+	void* pType = getVtablehclStandardLinkConstraintSet();
+	hclStandardLinkConstraintSetTypeInfo = "hclStandardLinkConstraintSet";
+	hclStandardLinkConstraintSetTypeInfo_m_scopedName = "!hclStandardLinkConstraintSet";
+	hclStandardLinkConstraintSetTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthclStandardLinkConstraintSet;
+	hclStandardLinkConstraintSetTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthclStandardLinkConstraintSet;
+	hclStandardLinkConstraintSetTypeInfo_m_vtable = pType;
+	hclStandardLinkConstraintSetTypeInfo_m_size = 0x30;
+}
+}   // namespace ns_init_hclStandardLinkConstraintSetTypeInfo

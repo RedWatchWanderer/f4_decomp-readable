@@ -19,7 +19,7 @@ extern void (*g_nvapi_callReturn)(uint32_t, uint64_t, _NvAPI_Status);
 extern int32_t g_module_numApiInUse[];
 extern DisplaySettingsFn nvapi_vtbl_5;
 
-_NvAPI_Status ValidateModuleHandle_NVAPI_MODULE_ID(_NVAPI_MODULE_ID);
+_NvAPI_Status ValidateModuleHandle(_NVAPI_MODULE_ID);
 
 _NvAPI_Status NvAPI_SetDisplaySettings(uint64_t a1, uint64_t a2, uint32_t a3)
 {
@@ -30,7 +30,7 @@ _NvAPI_Status NvAPI_SetDisplaySettings(uint64_t a1, uint64_t a2, uint32_t a3)
 
     nvapiModuleId = NvapiDefaultModule;
     g_module_numApiInUse[nvapiModuleId] = g_module_numApiInUse[nvapiModuleId] + 1;
-    retCode = ValidateModuleHandle_NVAPI_MODULE_ID(nvapiModuleId);
+    retCode = ValidateModuleHandle(nvapiModuleId);
     if (retCode != NVAPI_OK)
     {
         g_module_numApiInUse[nvapiModuleId] = g_module_numApiInUse[nvapiModuleId] - 1;

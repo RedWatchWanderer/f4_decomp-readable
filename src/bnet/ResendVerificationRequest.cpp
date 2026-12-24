@@ -64,7 +64,7 @@ public:
     virtual void Unk_05();
     virtual void ReportError(const char *message);
 
-    uint8_t bnet_HttpRequest_SetResponseInfo(int64_t, int64_t, uint64_t, uint32_t);
+    uint8_t bnet_HttpRequest_SetResponseInfo_bnet_std(int64_t, int64_t, uint64_t, uint32_t);
     Result_bnet_ResendVerificationRequest_ApplyResponse bnet_ResendVerificationRequest_ApplyResponse(int64_t a3, uint64_t a4);
 };
 
@@ -75,7 +75,7 @@ Result_bnet_ResendVerificationRequest_ApplyResponse Handler_bnet_ResendVerificat
     uint64_t v5;
     bool resent;
 
-    bnet_HttpRequest_SetResponseInfo(a3,a3,a4,0);
+    bnet_HttpRequest_SetResponseInfo_bnet_std(a3,a3,a4,0);
     v1 = *(uint32_t *)(a3 + 4);
     v3 = bnet_HttpResponse_GetCode(a3);
     v5 = bnet_StatusCodeToUslError(v1,v3);

@@ -7,11 +7,11 @@
 #include <string.h>
 
 // @f4 0x1421088e0
-namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_PlayerImpl_5 {
+namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_ASIntervalTimerIntf {
 extern void Scaleform_RefCountImpl_Release(void* ptr);
 
 struct PointerArray;
-extern void Scaleform_ArrayDataBase_Reserve_GFx_PlayerImpl_3(PointerArray* arr, void* allocator, size_t newCapacity);
+extern void Scaleform_ArrayDataBase_Reserve_ASIntervalTimerIntf(PointerArray* arr, void* allocator, size_t newCapacity);
 
 struct PointerItem {
     void* ptr;
@@ -36,26 +36,26 @@ static void DestructArray(PointerItem* p, size_t count) {
     }
 }
 
-void Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_PlayerImpl_4(PointerArray* arr, void* allocator, size_t newSize) {
+void Scaleform_ArrayDataBase_ResizeNoConstruct_ASIntervalTimerIntf(PointerArray* arr, void* allocator, size_t newSize) {
     size_t oldSize = arr->size;
     if (newSize < oldSize) {
         DestructArray(arr->data + newSize, oldSize - newSize);
         if (newSize < (arr->capacity >> 1)) {
-            Scaleform_ArrayDataBase_Reserve_GFx_PlayerImpl_3(arr, allocator, newSize);
+            Scaleform_ArrayDataBase_Reserve_ASIntervalTimerIntf(arr, allocator, newSize);
         }
     } else if (newSize > arr->capacity) {
-        Scaleform_ArrayDataBase_Reserve_GFx_PlayerImpl_3(arr, allocator, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_ASIntervalTimerIntf(arr, allocator, newSize + (newSize >> 2));
     }
     arr->size = newSize;
 }
-}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_PlayerImpl_5
+}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_ASIntervalTimerIntf
 
 // @f4 0x142108990
-namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_PlayerImpl_6 {
+namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Ptr_InteractiveObject {
 extern void Scaleform_RefCountNTSImpl_Release(void* ptr);
 
 struct PointerArray;
-extern void Scaleform_ArrayDataBase_Reserve_GFx_PlayerImpl_4(PointerArray* arr, void* allocator, size_t newCapacity);
+extern void Scaleform_ArrayDataBase_Reserve_Ptr_InteractiveObject(PointerArray* arr, void* allocator, size_t newCapacity);
 
 struct PointerItem {
     void* ptr;
@@ -80,26 +80,26 @@ static void DestructArray(PointerItem* p, size_t count) {
     }
 }
 
-void Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_PlayerImpl_5(PointerArray* arr, void* allocator, size_t newSize) {
+void Scaleform_ArrayDataBase_ResizeNoConstruct_Ptr_InteractiveObject(PointerArray* arr, void* allocator, size_t newSize) {
     size_t oldSize = arr->size;
     if (newSize < oldSize) {
         DestructArray(arr->data + newSize, oldSize - newSize);
         if (newSize < (arr->capacity >> 1)) {
-            Scaleform_ArrayDataBase_Reserve_GFx_PlayerImpl_4(arr, allocator, newSize);
+            Scaleform_ArrayDataBase_Reserve_Ptr_InteractiveObject(arr, allocator, newSize);
         }
     } else if (newSize > arr->capacity) {
-        Scaleform_ArrayDataBase_Reserve_GFx_PlayerImpl_4(arr, allocator, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_Ptr_InteractiveObject(arr, allocator, newSize + (newSize >> 2));
     }
     arr->size = newSize;
 }
-}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_PlayerImpl_6
+}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Ptr_InteractiveObject
 
 // @f4 0x142108a40
-namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_PlayerImpl_7 {
+namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Ptr_InteractiveObject_AllocatorLH_327 {
 extern void Scaleform_RefCountNTSImpl_Release(void* ptr);
 
 struct PointerArray;
-extern void Scaleform_ArrayDataBase_Reserve_GFx_PlayerImpl_5(PointerArray* arr, void* allocator, size_t newCapacity);
+extern void Scaleform_ArrayDataBase_Reserve_Ptr_GFx_InteractiveObject_327(PointerArray* arr, void* allocator, size_t newCapacity);
 
 struct PointerItem {
     void* ptr;
@@ -124,19 +124,19 @@ static void DestructArray(PointerItem* p, size_t count) {
     }
 }
 
-void Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_PlayerImpl_6(PointerArray* arr, void* allocator, size_t newSize) {
+void Scaleform_ArrayDataBase_ResizeNoConstruct_Ptr_InteractiveObject_327(PointerArray* arr, void* allocator, size_t newSize) {
     size_t oldSize = arr->size;
     if (newSize < oldSize) {
         DestructArray(arr->data + newSize, oldSize - newSize);
         if (newSize < (arr->capacity >> 1)) {
-            Scaleform_ArrayDataBase_Reserve_GFx_PlayerImpl_5(arr, allocator, newSize);
+            Scaleform_ArrayDataBase_Reserve_Ptr_GFx_InteractiveObject_327(arr, allocator, newSize);
         }
     } else if (newSize > arr->capacity) {
-        Scaleform_ArrayDataBase_Reserve_GFx_PlayerImpl_5(arr, allocator, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_Ptr_GFx_InteractiveObject_327(arr, allocator, newSize + (newSize >> 2));
     }
     arr->size = newSize;
 }
-}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_PlayerImpl_7
+}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Ptr_InteractiveObject_AllocatorLH_327
 
 // @f4 0x142108ea0
 namespace ns_Scaleform_GFx_MovieImpl_RestoreViewport {
@@ -411,16 +411,16 @@ void Scaleform_GFx_MovieImpl_SetCaptureThread(Object* apArg1)
 }   // namespace ns_Scaleform_GFx_MovieImpl_SetCaptureThread
 
 // @f4 0x142109140
-namespace ns_Scaleform_Render_Color_SetColor_Scaleform_Render_Color {
+namespace ns_Scaleform_Render_Color_SetColor_GFx_PlayerImpl {
 // Copies one 32-bit value from the source word to the destination word.
-void Scaleform_Render_Color_SetColor_Scaleform_Render_Color(int* dst, const int* src)
+void Scaleform_Render_Color_SetColor_GFx_PlayerImpl(int* dst, const int* src)
 {
     *dst = *src;
 }
-}   // namespace ns_Scaleform_Render_Color_SetColor_Scaleform_Render_Color
+}   // namespace ns_Scaleform_Render_Color_SetColor_GFx_PlayerImpl
 
 // @f4 0x142109150
-namespace ns_Scaleform_Render_Color_SetColor_u_char_u_char_u_char_u_char {
+namespace ns_Scaleform_Render_Color_SetColor_uchar {
 struct Object;
 
 struct Object
@@ -431,23 +431,23 @@ struct Object
 	unsigned char u3;
 };
 
-void Scaleform_Render_Color_SetColor_u_char_u_char_u_char_u_char(Object* apThis, unsigned char auiArg1, unsigned char auiArg2, unsigned char auiArg3, unsigned char auiArg4)
+void Scaleform_Render_Color_SetColor_uchar(Object* apThis, unsigned char auiArg1, unsigned char auiArg2, unsigned char auiArg3, unsigned char auiArg4)
 {
 	apThis->u2 = (unsigned char)auiArg1;
 	apThis->u1 = (unsigned char)auiArg2;
 	apThis->u3 = (unsigned char)((unsigned char)auiArg4);
 	apThis->u0 = (unsigned char)auiArg3;
 }
-}   // namespace ns_Scaleform_Render_Color_SetColor_u_char_u_char_u_char_u_char
+}   // namespace ns_Scaleform_Render_Color_SetColor_uchar
 
 // @f4 0x142109170
-namespace ns_Scaleform_Render_Color_SetColor_u_long {
+namespace ns_Scaleform_Render_Color_SetColor_ulong {
 // Stores a value through the given pointer.
-void Scaleform_Render_Color_SetColor_u_long(int *target, int value)
+void Scaleform_Render_Color_SetColor_ulong(int *target, int value)
 {
     *target = value;
 }
-}   // namespace ns_Scaleform_Render_Color_SetColor_u_long
+}   // namespace ns_Scaleform_Render_Color_SetColor_ulong
 
 // @f4 0x142109180
 namespace ns_Scaleform_GFx_MovieImpl_SetControllerCount {
@@ -2307,14 +2307,14 @@ struct Object
     uint64_t count;
 };
 
-void Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_PlayerImpl_4(Element*** array, Element*** begin, uint32_t flags);
+void Scaleform_ArrayDataBase_ResizeNoConstruct_ASIntervalTimerIntf(Element*** array, Element*** begin, uint32_t flags);
 
 void Scaleform_GFx_MovieImpl_ShutdownTimers(Object* object)
 {
     uint64_t count = object->count;
     for (uint64_t index = 0; index < count; ++index)
         object->elements[index]->unknown020();
-    Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_PlayerImpl_4(&object->elements, &object->elements, 0);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_ASIntervalTimerIntf(&object->elements, &object->elements, 0);
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_ShutdownTimers
 
@@ -2410,12 +2410,12 @@ void Object_14210a860::Scaleform_GFx_MovieImpl_SuspendGC()
 }   // namespace ns_Scaleform_GFx_MovieImpl_SuspendGC
 
 // @f4 0x14210a870
-namespace ns_Scaleform_Alg_ByteUtil_SwapOrder_u_short {
+namespace ns_Scaleform_Alg_ByteUtil_SwapOrder_ushort {
 // Swap the two bytes of a 16-bit value (endian conversion).
-uint32_t Scaleform_Alg_ByteUtil_SwapOrder_u_short(uint16_t value) {
+uint32_t Scaleform_Alg_ByteUtil_SwapOrder_ushort(uint16_t value) {
     return (uint16_t)((value << 8) | (value >> 8));
 }
-}   // namespace ns_Scaleform_Alg_ByteUtil_SwapOrder_u_short
+}   // namespace ns_Scaleform_Alg_ByteUtil_SwapOrder_ushort
 
 // @f4 0x14210ab00
 namespace ns_Scaleform_GFx_Value_ToStringW {
@@ -2505,7 +2505,7 @@ struct Container {
     EntryTable table;          // +0x2f98
 };
 
-extern "C" void Scaleform_ArrayBase_RemoveAt_GFx_PlayerImpl(EntryTable* table, uint64_t index);
+extern "C" void Scaleform_ArrayBase_RemoveAt_FontDesc(EntryTable* table, uint64_t index);
 extern "C" void Scaleform_GFx_FontManager_CleanCacheFor(void* payload, void* key);
 
 // Recovers the containing node from its embedded link.  src: reasoned name
@@ -2521,7 +2521,7 @@ void Scaleform_GFx_MovieImpl_UnregisterFonts(Container* self, void* key)
     uint64_t index = 0;
     while (index < self->table.count) {
         if (self->table.data[index].key == key) {
-            Scaleform_ArrayBase_RemoveAt_GFx_PlayerImpl(&self->table, index);
+            Scaleform_ArrayBase_RemoveAt_FontDesc(&self->table, index);
             continue;
         }
         ++index;

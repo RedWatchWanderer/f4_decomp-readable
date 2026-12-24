@@ -3,21 +3,21 @@
 
 // @f4 0x142adbd80
 namespace ns_init_fMinPlayerMoveToDistForLoadScreen {
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_fMinPlayerMoveToDistForLoadScreen();
-extern "C" uint8_t fMinPlayerMoveToDistForLoadScreen_2[];
+extern "C" uint8_t fMinPlayerMoveToDistForLoadScreen[];
 extern "C" void** SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
 // src: reasoned name
 void RegisterINISetting() {
-    uint32_t prev = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    uint32_t prev = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &fMinPlayerMoveToDistForLoadScreen_2);
-    etMemContextS_2 = prev;
+    ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &fMinPlayerMoveToDistForLoadScreen);
+    etMemContextS = prev;
     atexit_atonexit(atexit_fMinPlayerMoveToDistForLoadScreen);
 }
 }   // namespace ns_init_fMinPlayerMoveToDistForLoadScreen

@@ -1,6 +1,10 @@
 // Functions of game/misc/RadioManager in the original source (src: PDB 1.10.155).
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <math.h>
+#include <xmmintrin.h>
+#include "BSUntypedPointerHandle_21_5.h"
+#include "TESForm.h"
 #include <cmath>
 #include "NiPoint3.h"
 #include "BSPointerHandle.h"
@@ -23,7 +27,7 @@ struct FloatSetEntry {
     }
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t data, uint32_t seed);
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t data, uint32_t seed);
 
 // A scatter-table set of floats.
 struct FloatSet {
@@ -35,13 +39,13 @@ struct FloatSet {
     uint64_t unk18;
     FloatSetEntry* entries;
 
-    void BSTScatterTableBase_Rehash_RadioManager_3();
+    void BSTScatterTableBase_Rehash_float_BSTSetKeyValuePolicy();
 
     // CRC32 of a key's bits.
     static uint32_t Hash(const float& key)
     {
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, reinterpret_cast<const uint32_t&>(key), 0);
+        BSCRC32_GenerateCRC_2(&hash, reinterpret_cast<const uint32_t&>(key), 0);
         return hash;
     }
 
@@ -95,7 +99,7 @@ struct FloatSet {
                     return;
                 }
             }
-            BSTScatterTableBase_Rehash_RadioManager_3();
+            BSTScatterTableBase_Rehash_float_BSTSetKeyValuePolicy();
         }
     }
 };
@@ -129,8 +133,8 @@ struct Tracker
     bool active;                // 0x5C
 };
 
-extern char RadioStateLock_2;      // lock
-extern Tracker* pPipboyReceiver_2;
+extern char RadioStateLock;      // lock
+extern Tracker* pPipboyReceiver;
 
 void BSReadWriteLock_LockForRead(void* lock);
 void BSReadWriteLock_UnlockRead(void* lock);
@@ -139,14 +143,511 @@ void BSReadWriteLock_UnlockRead(void* lock);
 bool RadioManager_IsPlayerListening(float value)
 {
     bool result = false;
-    BSReadWriteLock_LockForRead(&RadioStateLock_2);
-    Tracker* tracker = pPipboyReceiver_2;
+    BSReadWriteLock_LockForRead(&RadioStateLock);
+    Tracker* tracker = pPipboyReceiver;
     if (tracker && tracker->active && tracker->value != 0.0f)
         result = fabsf(tracker->value - value) <= 0.01f;
-    BSReadWriteLock_UnlockRead(&RadioStateLock_2);
+    BSReadWriteLock_UnlockRead(&RadioStateLock);
     return result;
 }
 }   // namespace ns_RadioManager_IsPlayerListening
+
+// @f4 0x140cc3980
+namespace ns_ReceiverData_SetCurrFreq {
+extern float real_3f800000;
+
+struct ReceiverData
+{
+    uint8_t pad0[0x48];
+    float prevFreq; // +0x48
+    float currFreq; // +0x4c
+    uint8_t pad50[0x8];
+    float freqRatio; // +0x58
+};
+
+float BGSAudio_QRadioFuzzyRange();
+
+void ReceiverData_SetCurrFreq(ReceiverData* self, float afFreq)
+{
+    self->currFreq = afFreq;
+    if (self->prevFreq == 0.0f)
+    {
+        self->freqRatio = real_3f800000;
+        return;
+    }
+    float delta = fabsf(afFreq - self->prevFreq);
+    float speed = BGSAudio_QRadioFuzzyRange();
+    float ratio = real_3f800000;
+    if (delta < speed)
+    {
+        float zero = _mm_cvtss_f32(_mm_setzero_ps());
+        if (speed > zero)
+            ratio = delta / speed;
+    }
+    self->freqRatio = ratio;
+}
+}   // namespace ns_ReceiverData_SetCurrFreq
+
+// @f4 0x140cc3a70
+namespace ns_ReceiverData_ActivelyReceives {
+namespace BSCRC32 {
+void GenerateCRC(uint32_t& crc, uint32_t value, uint32_t seed);
+}
+
+namespace {
+
+// src: PC_PDB_2019
+struct TransmitterData {
+    uint64_t unknown00;
+    uint64_t unknown08;
+    uint64_t unknown10;
+    uint64_t unknown18;
+    uint64_t unknown20;
+    uint64_t unknown28;
+    uint32_t transmitterHandle;
+    uint32_t unknown34;
+    float frequency;
+    bool active;
+};
+
+// src: reasoned names for the receiver's transmitter lookup table.
+struct TransmitterTable {
+    struct Entry {
+        uint32_t transmitterHandle;
+        TransmitterData* transmitter;
+        Entry* next;
+    };
+
+    uint64_t unknown00;
+    uint32_t unknown08;
+    uint32_t capacity;
+    uint64_t unknown10;
+    Entry* endOfChain;
+    uint64_t unknown20;
+    Entry* buckets;
+
+    bool GetAt(const uint32_t& transmitterHandle, TransmitterData*& transmitter) const
+    {
+        uint32_t crc;
+        BSCRC32::GenerateCRC(crc, transmitterHandle, 0);
+        Entry* found = nullptr;
+        if (buckets) {
+            const size_t index = size_t(capacity - 1) & size_t(crc);
+            Entry* entry = buckets + index;
+            if (entry && entry->next) {
+                do {
+                    if (entry->transmitterHandle == transmitterHandle) {
+                        found = entry;
+                        break;
+                    }
+                    entry = entry->next;
+                } while (entry && entry != endOfChain);
+            }
+        }
+        const bool present = found != nullptr;
+        if (present)
+            transmitter = found->transmitter;
+        return present;
+    }
+};
+
+// src: PC_PDB_2019
+struct ReceiverData {
+    TransmitterTable transmitters;
+    uint64_t unknown30;
+    uint64_t unknown38;
+    uint64_t unknown40;
+    float frequency;
+    uint32_t unknown4C;
+    uint64_t unknown50;
+    uint32_t unknown58;
+    bool enabled;
+
+    bool ActivelyReceives(TransmitterData& arTransData);
+};
+
+// src: PC_PDB_2019 0x140cc3a70
+bool ReceiverData::ActivelyReceives(TransmitterData& arTransData)
+{
+    // Q14: The order of the equality operands affects instruction selection.
+    if (enabled && frequency == arTransData.frequency) {
+        TransmitterData* transmitter;
+        if (transmitters.GetAt(arTransData.transmitterHandle, transmitter) && transmitter->active)
+            return true;
+    }
+    return false;
+}
+
+}
+}   // namespace ns_ReceiverData_ActivelyReceives
+
+// @f4 0x140cc4250
+#pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
+namespace ns_ReceiverData_UpdateStaticHandle {
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
+
+// src: PC_PDB_2019 0x140cc4250 (function name, parameter and locals)
+// src: PDB 1.10.155 (class, struct, member, enumerator and layout of the stand-in types; untouched ranges are gaps named by their offset)
+
+class TESObjectREFR;
+class BGSSoundDescriptor;
+
+// src: PDB 1.10.155 (class template BSPointerHandle: the handle base and the copy constructor)
+template <class T, class Handle>
+class BSPointerHandle : public Handle
+{
+public:
+    BSPointerHandle(const BSPointerHandle& ahThat) : Handle(ahThat) {}
+};
+
+// src: PDB 1.10.155 (class BSISoundDescriptor: the descriptor interface and its nested resolution data)
+class BSISoundDescriptor
+{
+public:
+    struct ExtraResolutionData;
+
+    virtual ~BSISoundDescriptor();
+};
+
+// src: PDB 1.10.155 (class BSISoundCategory: the category interface)
+class BSISoundCategory
+{
+public:
+    virtual ~BSISoundCategory();
+};
+
+// src: PDB 1.10.155 (class BSISoundOutputModel: the output model interface)
+class BSISoundOutputModel
+{
+public:
+    virtual ~BSISoundOutputModel();
+};
+
+// src: PDB 1.10.155 (class BGSSoundDescriptorForm: the TESForm and descriptor bases, the member; the size, 0x30)
+class BGSSoundDescriptorForm : public TESForm, public BSISoundDescriptor
+{
+public:
+    BGSSoundDescriptor* pImpl;  // 28
+};
+
+// src: PDB 1.10.155 (class TESFullName: the form component base, the size, 0x10; the name string is one gap)
+class TESFullName : public BaseFormComponent
+{
+public:
+    unsigned char unknown008[0x8];
+};
+
+// src: PDB 1.10.155 (class BGSSoundCategory: the bases and the members; the size, 0x78)
+class BGSSoundCategory : public TESForm, public TESFullName, public BSISoundCategory
+{
+public:
+    BGSSoundCategory* pParentCategory;  // 38
+    BGSSoundCategory* pSliderCategory;  // 40
+    float fVolumeMult;  // 48
+    float fSnapshotMult;  // 4C
+    float fCurrCompressionMult;  // 50
+    float fFullyCompressedMult;  // 54
+    float fFrequencyMult;  // 58
+    float fMinFrequencyMult;  // 5C
+    unsigned int uiAppFlags;  // 60
+    unsigned short usAttenuation[6];  // 64
+    unsigned short usStateFlags;  // 70
+    unsigned short usStaticMult;  // 72
+    unsigned short usDefaultMenuValue;  // 74
+};
+
+// src: PDB 1.10.155 (class BGSSoundOutput: the bases, the nested types, the members and the mode enumeration; the size, 0x50)
+class BGSSoundOutput : public TESForm, public BSISoundOutputModel
+{
+public:
+    struct DynamicAttenuationCharacteristics;
+    struct SpeakerArrays;
+
+    enum SPEAKER_OUTPUT_MODE
+    {
+        USES_HRTF = 0,
+        USES_SPEAKER_BIAS = 1,
+        COUNT = 2
+    };
+
+    DynamicAttenuationCharacteristics* pAttenuation;  // 28
+    SpeakerArrays* pSpeakerOutputArrays;  // 30
+    class BGSAudioEffectChain* pEffectChain;  // 38
+    unsigned int uiFlags;  // 40
+    SPEAKER_OUTPUT_MODE eMode;  // 44
+    unsigned short uiStaticAttenuation;  // 48
+};
+
+// src: PC_PDB_2019 0x141ac8360 (SetOutputModel), 0x141ac8310 (SetSoundCategory),
+// 0x141ac8150 (IsPlaying), 0x141ac81a0 (IsPaused), 0x141ac8450 (SetVolume),
+// 0x141ac89f0 (FadeInPlay), 0x141ac8a60 (FadeOutAndRelease); src: PDB 1.10.155 (members; IsValid under its placeholder)
+class BSSoundHandle
+{
+public:
+    // BSSoundHandle::IsValid (src: PDB 1.10.155): the shared map has no name at this address.
+    bool IsValid() const;
+
+    bool IsPlaying() const;
+    bool IsPaused() const;
+    void SetSoundCategory(const BSISoundCategory*, unsigned short);
+    void SetOutputModel(const BSISoundOutputModel*);
+    bool SetVolume(float);
+    bool FadeInPlay(unsigned short);
+    bool FadeOutAndRelease(unsigned short);
+
+    unsigned int iSoundID;
+    bool bAssumeSuccess;
+    unsigned char eState;
+};
+
+// src: PDB 1.10.155 (struct template BSTScatterTableDefaultKVStorage: its instance derives from HandleDetail::AsKeyStorage, which holds
+// the key and the value with QKey and QValue; they are written in this struct)
+template <class TLookupKey, class TMappedValue>
+struct BSTScatterTableDefaultKVStorage
+{
+    const TLookupKey& QKey() const { return Key; }
+    const TMappedValue& QValue() const { return Value; }
+
+private:
+    TLookupKey Key;
+    TMappedValue Value;
+};
+
+// src: PDB 1.10.155 (struct template BSTScatterTableEntry: the protected key-value storage base, pNext, QKey and QValue)
+template <class TLookup, class TStored, template <class, class> class TStorage>
+struct BSTScatterTableEntry : protected TStorage<TLookup, TStored>
+{
+    const TLookup& QKey() const { return TStorage<TLookup, TStored>::QKey(); }
+    const TStored& QValue() const { return TStorage<TLookup, TStored>::QValue(); }
+
+    BSTScatterTableEntry* pNext;
+};
+
+// src: PDB 1.10.155 (struct template BSTScatterTableHeapAllocator)
+template <class TEntry>
+struct BSTScatterTableHeapAllocator
+{
+};
+
+namespace BSCRC32
+{
+    // src: PC_PDB_2019 0x141b107a0
+    void GenerateCRC(unsigned int&, unsigned int, unsigned int);
+}
+
+// src: PDB 1.10.155 (struct template BSTScatterTableDefaultHashPolicy: Hash)
+template <class TLookup>
+struct BSTScatterTableDefaultHashPolicy
+{
+    unsigned int Hash(const TLookup& aKey) const
+    {
+        unsigned int uiHash;
+        BSCRC32::GenerateCRC(uiHash, aKey.iBits, 0);
+        return uiHash;
+    }
+};
+
+// src: PDB 1.10.155 (struct template BSTScatterTableTraits; the typedef names are ours)
+template <class TLookup, class TStored, template <class, class> class TStorage, class THashPolicy, class TAllocator, unsigned int CHUNK>
+struct BSTScatterTableTraits
+{
+    typedef TLookup KeyType;
+    typedef TStored ValueType;
+    typedef BSTScatterTableEntry<TLookup, TStored, TStorage> EntryType;
+    typedef THashPolicy HashPolicyType;
+    typedef TAllocator AllocatorType;
+};
+
+// src: PDB 1.10.155 (class template BSTScatterTableKernel: the bases, the members and the two GetAt)
+template <class TTraits>
+class BSTScatterTableKernel : public TTraits, public TTraits::HashPolicyType
+{
+public:
+    typedef typename TTraits::KeyType KeyType;
+    typedef typename TTraits::EntryType EntryType;
+
+    const EntryType* GetAt(const EntryType* apTable, unsigned int aHashValue, const KeyType& aKey) const
+    {
+        const EntryType* pFound = 0;
+        if (apTable)
+        {
+            const EntryType* pEntry = &apTable[aHashValue & (uiSize - 1)];
+            if (pEntry && pEntry->pNext)
+            {
+                do
+                {
+                    if (pEntry->QKey().iBits == aKey.iBits)
+                    {
+                        pFound = pEntry;
+                        break;
+                    }
+                    pEntry = pEntry->pNext;
+                } while (pEntry && pEntry != pTerminator);
+            }
+        }
+        return pFound;
+    }
+
+    template <class TResult>
+    bool GetAt(const EntryType* apTable, unsigned int auiHashValue, const KeyType& aKey, TResult& aValue) const
+    {
+        const EntryType* pEntry = GetAt(apTable, auiHashValue, aKey);
+        const bool bFound = pEntry != 0;
+        if (bFound)
+            aValue = pEntry->QValue();
+        return bFound;
+    }
+
+protected:
+    unsigned int uiSize;
+    unsigned int uiFree;
+    unsigned int uiLastFree;
+    EntryType* pTerminator;
+};
+
+// src: PDB 1.10.155 (class template BSTScatterTableBase: the bases, the table and GetAtImpl)
+template <class TTraits>
+class BSTScatterTableBase : protected BSTScatterTableKernel<TTraits>, public TTraits::AllocatorType
+{
+public:
+    typedef typename TTraits::KeyType KeyType;
+    typedef typename TTraits::ValueType ValueType;
+
+protected:
+    bool GetAtImpl(const KeyType& aKey, ValueType& aValue) const { return this->GetAt(pTable, this->Hash(aKey), aKey, aValue); }
+
+private:
+    typename TTraits::EntryType* pTable;
+};
+
+// src: PDB 1.10.155 (class template BSTScatterTable: base)
+template <class TLookup, class TStored, template <class, class> class TStorage, template <class> class THashPolicy, template <class> class TAllocator, unsigned int CHUNK>
+class BSTScatterTable : public BSTScatterTableBase<BSTScatterTableTraits<TLookup, TStored, TStorage, THashPolicy<TLookup>, TAllocator<BSTScatterTableEntry<TLookup, TStored, TStorage> >, CHUNK> >
+{
+};
+
+// src: PDB 1.10.155 (struct template BSTDefaultScatterTable: base)
+template <class TLookup, class TStored>
+struct BSTDefaultScatterTable : public BSTScatterTable<TLookup, TStored, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>
+{
+};
+
+// src: PDB 1.10.155 (struct template BSTHashMapTraits; the typedef names are ours)
+template <class TLookup, class TStored, class TTable>
+struct BSTHashMapTraits
+{
+    typedef TLookup KeyType;
+    typedef TStored ValueType;
+    typedef TTable TableType;
+};
+
+// src: PDB 1.10.155 (class template BSTHashMapBase: the bases and GetAt)
+template <class TTraits>
+class BSTHashMapBase : public TTraits, private TTraits::TableType
+{
+public:
+    bool GetAt(const typename TTraits::KeyType& aKey, typename TTraits::ValueType& aValue) const { return this->GetAtImpl(aKey, aValue); }
+};
+
+// src: PDB 1.10.155 (class template BSTHashMap: base)
+template <class TLookup, class TStored, template <class, class> class TTable>
+class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<TLookup, TStored, TTable<TLookup, TStored> > >
+{
+};
+
+// src: PC_PDB_2019 0x141aca5d0 (GetSoundHandle); src: PDB 1.10.155 (the size, 0x238; the members are one gap)
+class BSAudioManager
+{
+public:
+    // BSAudioManager::QInstance (src: PDB 1.10.155): the shared map has no name at this address.
+    static BSAudioManager& QInstance();
+
+    bool GetSoundHandle(BSSoundHandle&, const BSISoundDescriptor&, float, unsigned int, BSISoundDescriptor::ExtraResolutionData*);
+
+    unsigned char unknown000[0x238];
+};
+
+namespace BGSAudio
+{
+    // BGSAudio::QRadioStaticSound (src: PDB 1.10.155): the shared map has no name at this address.
+    const BGSSoundDescriptorForm* QRadioStaticSound();
+    // BGSAudio::QPipboyRadioSoundCategory (src: PDB 1.10.155): the shared map has no name at this address.
+    BGSSoundCategory* QPipboyRadioSoundCategory();
+    // BGSAudio::QWorldRadioSoundCategory (src: PDB 1.10.155): the shared map has no name at this address.
+    BGSSoundCategory* QWorldRadioSoundCategory();
+    // src: PC_PDB_2019 0x14082fa80
+    unsigned short QRadioStaticAttackTimeMS();
+}
+
+// src: PC_PDB_2019 0x140cc4880
+// `anonymous namespace'::SetSoundPositionFromReceiver (src: PDB 1.10.155): the shared map's name carries the game's anonymous-namespace hash, which this file cannot spell, so the call goes by its placeholder.
+void SetSoundPositionFromReceiver(BSSoundHandle&, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >);
+
+namespace
+{
+    struct RangeInfo;
+
+    struct ReceiverData;
+
+    // pPipboyReceiver (src: PDB 1.10.155), a global the shared map does not name
+    extern ReceiverData* pPipboyReceiver;
+
+    // src: PDB 1.10.155 (struct ReceiverData: the members; the size, 0x60)
+    struct ReceiverData
+    {
+        void UpdateStaticHandle(float afStaticLevel);
+
+        BSTHashMap<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, RangeInfo*, BSTDefaultScatterTable> RangeMap;  // 00
+        BSSoundHandle hStatic;  // 30
+        BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hRcvrRef;  // 38
+        const BGSSoundOutput* pOutputModel;  // 40
+        float fTunedFreq;  // 48
+        float fCurrFreq;  // 4C
+        float fVolume;  // 50
+        float fLastTotalStatic;  // 54
+        float fFreqStatic;  // 58
+        bool bEnabled;  // 5C
+        bool NoStatic;  // 5D
+    };
+}
+
+void ReceiverData::UpdateStaticHandle(float afStaticLevel)
+{
+    if (afStaticLevel > 0.0f)
+    {
+        if (!hStatic.IsValid())
+        {
+            const BGSSoundDescriptorForm* pDescriptor = BGSAudio::QRadioStaticSound();
+            if (pDescriptor)
+            {
+                BGSSoundCategory* pCategory = this == pPipboyReceiver ? BGSAudio::QPipboyRadioSoundCategory() : BGSAudio::QWorldRadioSoundCategory();
+                BSAudioManager::QInstance().GetSoundHandle(hStatic, static_cast<const BSISoundDescriptor&>(*pDescriptor), 0.0f, 0x10, 0);
+                if (this != pPipboyReceiver)
+                    SetSoundPositionFromReceiver(hStatic, hRcvrRef);
+                hStatic.SetSoundCategory(pCategory ? static_cast<const BSISoundCategory*>(pCategory) : 0, 0);
+                hStatic.SetOutputModel(pOutputModel ? static_cast<const BSISoundOutputModel*>(pOutputModel) : 0);
+            }
+        }
+
+        if (hStatic.IsValid() && !hStatic.IsPlaying() && !hStatic.IsPaused())
+        {
+            fLastTotalStatic = afStaticLevel;
+            hStatic.SetVolume(afStaticLevel);
+            hStatic.FadeInPlay(BGSAudio::QRadioStaticAttackTimeMS());
+        }
+        else if (afStaticLevel != fLastTotalStatic)
+        {
+            fLastTotalStatic = afStaticLevel;
+            hStatic.SetVolume(afStaticLevel);
+        }
+    }
+    else if (hStatic.IsValid())
+    {
+        hStatic.FadeOutAndRelease(BGSAudio::QRadioStaticAttackTimeMS());
+    }
+}
+}   // namespace ns_ReceiverData_UpdateStaticHandle
+#pragma pop_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 
 // @f4 0x140cc44d0
 namespace ns_CanPipboyDetect {
@@ -191,7 +692,7 @@ float CalcSignalLevel(float x, float x2, float x3)
 }   // namespace ns_CalcSignalLevel
 
 // @f4 0x140cc79a0
-namespace ns_lambda_5df70e84_operator_call {
+namespace ns_RadioManager_lambda_5df70e84_operator_call {
 // src: PDB 1.10.155  anonymous namespace ReceiverData (RadioManager.cpp)
 struct ReceiverData
 {
@@ -238,7 +739,7 @@ extern const unsigned char xmm_7fffffff7fffffff7fffffff7fffffff;  // 0x7fffffff 
 // Tests one receiver against a newly registered transmitter: retunes the
 // receiver when the new frequency is closer than the tuned one, then keeps
 // the scatter-table walk going.
-int lambda_5df70e84_operator_call(RadioRegisterContext* context, ReceiverData* unused, ReceiverData* receiver)
+int RadioManager_lambda_5df70e84_operator_call(RadioRegisterContext* context, ReceiverData* unused, ReceiverData* receiver)
 {
     if (receiver->bEnabled)
     {
@@ -268,10 +769,10 @@ int lambda_5df70e84_operator_call(RadioRegisterContext* context, ReceiverData* u
     }
     return 1;
 }
-}   // namespace ns_lambda_5df70e84_operator_call
+}   // namespace ns_RadioManager_lambda_5df70e84_operator_call
 
 // @f4 0x140cc7b70
-namespace ns_lambda_57ffba7b_operator_call {
+namespace ns_RadioManager_lambda_57ffba7b_operator_call {
 extern "C" void ReceiverData_RecalcTunedFreq(void* other);
 
 // src: reasoned name
@@ -284,17 +785,17 @@ struct Other
 };
 
 // src: reasoned name
-int lambda_57ffba7b_operator_call(void** a, uint32_t b, Other* other)
+int RadioManager_lambda_57ffba7b_operator_call(void** a, uint32_t b, Other* other)
 {
     if (other->m_byte5c && other->m_fField48 == *(float*)*a)
         ReceiverData_RecalcTunedFreq(other);
 
     return 1;
 }
-}   // namespace ns_lambda_57ffba7b_operator_call
+}   // namespace ns_RadioManager_lambda_57ffba7b_operator_call
 
 // @f4 0x140cc7e40
-namespace ns_lambda_a8793249_operator_call {
+namespace ns_RadioManager_lambda_a8793249_operator_call {
 // src: PC_PDB_2019 0x140cc7e40
 // RadioManager.cpp lambda (ahTransRef, apTransData): for a transmitter on the receiver's frequency, copies whether the
 // Pip-Boy receiver has it in range into the captured flag; stops the visit once that flag is set.
@@ -373,7 +874,7 @@ struct ReceiverData
     TransmitterMap Transmitters;
 };
 
-extern ReceiverData* pPipboyReceiver_2;   // pPipboyReceiver
+extern ReceiverData* pPipboyReceiver;   // pPipboyReceiver
 
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 namespace BSContainer
@@ -392,19 +893,19 @@ struct FrequencyCaptures
     bool* pbInRange;
 };
 
-BSContainer::ForEachResult lambda_a8793249_operator_call(const FrequencyCaptures* self, const ObjectRefHandle& ahTransRef, TransmitterData* apTransData)
+BSContainer::ForEachResult RadioManager_lambda_a8793249_operator_call(const FrequencyCaptures* self, const ObjectRefHandle& ahTransRef, TransmitterData* apTransData)
 {
     if (fabsf(apTransData->fFrequency - *self->pfFrequency) <= 0.01f) {
         TransmitterInfo* pInfo;
-        if (pPipboyReceiver_2->Transmitters.GetAt(ahTransRef, pInfo))
+        if (pPipboyReceiver->Transmitters.GetAt(ahTransRef, pInfo))
             *self->pbInRange = pInfo->bInRange;
     }
     return *self->pbInRange ? BSContainer::kStop : BSContainer::kContinue;
 }
-}   // namespace ns_lambda_a8793249_operator_call
+}   // namespace ns_RadioManager_lambda_a8793249_operator_call
 
 // @f4 0x140cc7f30
-namespace ns_lambda_d5b93287_operator_call {
+namespace ns_RadioManager_lambda_d5b93287_operator_call {
 class TESObjectREFR;
 class BGSSoundOutput;
 class BSActorPathingMessageQueue;
@@ -731,10 +1232,10 @@ BSContainer::ForEachResult lambda_d5b93287acb593bc9c952549ef45446f::operator()(
     apRcvrData->UpdateStaticHandle(fLevel * apRcvrData->fVolume);
     return BSContainer::Continue;
 }
-}   // namespace ns_lambda_d5b93287_operator_call
+}   // namespace ns_RadioManager_lambda_d5b93287_operator_call
 
 // @f4 0x140cc90e0
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_RadioManager_4 {
+namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_float_int {
 // src: PC_PDB_2019 0x140cc90e0
 
 struct BSTScatterTableDefaultKVStorage {
@@ -835,7 +1336,7 @@ template bool BSTScatterTableKernel<RadioTraits>::ConditionalRemoveAt<
     float const&,
     BSTScatterTableKernel<RadioTraits>::AlwaysMatchFunctor&
 );
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_RadioManager_4
+}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_float_int
 
 // @f4 0x140cc9e10
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_57ffba7b {
@@ -927,7 +1428,7 @@ typedef RadioMap<ObjectRefHandle, ReceiverData *> ReceiverMap;
 typedef RadioMap<ObjectRefHandle, TransmitterData *> TransmitterMap;
 extern TransmitterMap TransmitterMap_2;
 // <lambda_a8e809a9ecab1717c29c694da8329b76>::operator()
-extern BSContainer::ForEachResult lambda_a8e809a9_operator_call(const BestTransmitterClosure *self, const ObjectRefHandle &ahTransRef,
+extern BSContainer::ForEachResult RadioManager_lambda_a8e809a9_operator_call(const BestTransmitterClosure *self, const ObjectRefHandle &ahTransRef,
                                                 TransmitterData *apTransData);
 // `anonymous namespace'::ReceiverData::SetTunedFreq
 extern void ReceiverData_SetTunedFreq(ReceiverData *self, float afFreq);
@@ -939,7 +1440,7 @@ static inline void ForEachTransmitter(const BestTransmitterClosure &arClosure) {
   BSContainer::ForEachResult eresult = BSContainer::kContinue;
   for (; it != itEnd && eresult == BSContainer::kContinue; ++it) {
     ObjectRefHandle htransRef = it.pCurrent->key;
-    eresult = lambda_a8e809a9_operator_call(&arClosure, htransRef, it.pCurrent->value);
+    eresult = RadioManager_lambda_a8e809a9_operator_call(&arClosure, htransRef, it.pCurrent->value);
   }
 }
 
@@ -960,7 +1461,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_57ffba7b(const ReceiverMap::Storage 
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_57ffba7b
 
 // @f4 0x140ccc440
-namespace ns_BSTScatterTableKernel_SetAt_RadioManager_3 {
+namespace ns_BSTScatterTableKernel_SetAt_float_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor {
 struct ScatterEntry {
     union {
         float key;
@@ -974,8 +1475,8 @@ struct ScatterEntry {
 };
 
 struct ScatterTable;
-extern "C" ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy(ScatterTable* table, ScatterEntry* entries);
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* outHash, uint32_t key, uint32_t seed);
+extern "C" ScatterEntry* BSTScatterTableKernel_GetNewEntry_float_BSTSetKeyValuePolicy(ScatterTable* table, ScatterEntry* entries);
+extern "C" void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
 struct ScatterTable {
     uint32_t unk00;
@@ -1006,10 +1507,10 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const float* key,
                 cur = cur->next;
             } while (cur != sentinel);
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy(this, entries);
+                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_float_BSTSetKeyValuePolicy(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_u_int_u_int_u_int(&existingHash, entry->keyBits, 0);
+                    BSCRC32_GenerateCRC_2(&existingHash, entry->keyBits, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
                         new (freeEntry) ScatterEntry(*key, entry->next);
@@ -1029,10 +1530,10 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const float* key,
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_RadioManager_3
+}   // namespace ns_BSTScatterTableKernel_SetAt_float_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor
 
 // @f4 0x140ccccf0
-namespace ns_BSTScatterTableKernel_SetAtIfNotPresent_RadioManager {
+namespace ns_BSTScatterTableKernel_SetAtIfNotPresent_float {
 struct ScatterEntry {
     union {
         float key;
@@ -1046,8 +1547,8 @@ struct ScatterEntry {
 };
 
 struct ScatterTable;
-extern "C" ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy(ScatterTable* table, ScatterEntry* entries);
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* outHash, uint32_t key, uint32_t seed);
+extern "C" ScatterEntry* BSTScatterTableKernel_GetNewEntry_float_BSTSetKeyValuePolicy(ScatterTable* table, ScatterEntry* entries);
+extern "C" void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
 struct ScatterTable {
     uint32_t unk00;
@@ -1078,10 +1579,10 @@ int32_t ScatterTable::SetAtIfNotPresent(ScatterEntry* entries, uint32_t hash, co
                 cur = cur->next;
             } while (cur != sentinel);
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy(this, entries);
+                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_float_BSTSetKeyValuePolicy(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_u_int_u_int_u_int(&existingHash, entry->keyBits, 0);
+                    BSCRC32_GenerateCRC_2(&existingHash, entry->keyBits, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
                         new (freeEntry) ScatterEntry(*key, entry->next);
@@ -1101,7 +1602,7 @@ int32_t ScatterTable::SetAtIfNotPresent(ScatterEntry* entries, uint32_t hash, co
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAtIfNotPresent_RadioManager
+}   // namespace ns_BSTScatterTableKernel_SetAtIfNotPresent_float
 
 // @f4 0x140cd1b30
 namespace ns_BSTScatterTableBase_GetAtImpl_float_int {

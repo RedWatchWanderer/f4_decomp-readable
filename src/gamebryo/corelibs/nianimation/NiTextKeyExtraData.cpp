@@ -132,16 +132,16 @@ void CreateNS_NiTextKeyExtraData_Create(void)
 }   // namespace ns_CreateNS_NiTextKeyExtraData_Create
 
 // @f4 0x141c46d60
-namespace ns_NiTextKey_ctor_void {
-void BSFixedString_ctor_void(void*);
+namespace ns_NiTextKey_ctor_NiTextKeyExtraData {
+void BSFixedString_ctor(void*);
 
-void* NiTextKey_ctor_void(void* apArg1)
+void* NiTextKey_ctor_NiTextKeyExtraData(void* apArg1)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSFixedString_ctor_void(ptr);
+    BSFixedString_ctor(ptr);
     return apArg1;
 }
-}   // namespace ns_NiTextKey_ctor_void
+}   // namespace ns_NiTextKey_ctor_NiTextKeyExtraData
 
 // @f4 0x141c46d80
 namespace ns_NiTextKeyExtraData_ctor {
@@ -154,11 +154,11 @@ struct Object
 	unsigned __int64 u20;
 };
 extern void* NiTextKeyExtraData_vftable[];
-void NiExtraData_ctor_void(Object* apThis);
+void NiExtraData_ctor(Object* apThis);
 
 Object* NiTextKeyExtraData_ctor(Object* apThis)
 {
-	NiExtraData_ctor_void(apThis);
+	NiExtraData_ctor(apThis);
 	apThis->pVtable = NiTextKeyExtraData_vftable;
 	apThis->u18 = 0;
 	apThis->u20 = 0;

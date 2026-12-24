@@ -19,7 +19,7 @@ struct SettingExtractValueFunctor
 
 // BSTBTreePolicy<...>::Search<ExtractValueFunctor>(const Node*, const BSFixedString&, ExtractValueFunctor&), by placeholder:
 // its policy's Entry type (SettingCollectionMap<Setting>::Entry) is not in Setting.h yet.
-bool BSTBTreePolicy_Search_BGSProcedureRange(const void* apNode, const BSFixedString& arKey, SettingExtractValueFunctor& arFunctor);
+bool BSTBTreePolicy_Search_Setting(const void* apNode, const BSFixedString& arKey, SettingExtractValueFunctor& arFunctor);
 
 // The BSTBTree in SettingCollectionMap::Settings: its root node is at +0x10.
 struct SettingBTree
@@ -28,7 +28,7 @@ struct SettingBTree
 	{
 		SettingExtractValueFunctor functor = { &arpValue };
 		if (pRoot)
-			BSTBTreePolicy_Search_BGSProcedureRange(pRoot, arKey, functor);
+			BSTBTreePolicy_Search_Setting(pRoot, arKey, functor);
 	}
 
 	uint8_t pad00[0x10];

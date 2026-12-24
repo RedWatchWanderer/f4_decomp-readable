@@ -35,7 +35,7 @@ public:
     HttpRequest(unsigned method, const void* service, const void* url, unsigned option,
                 const CbBase& cb, bool flag);
     virtual ~HttpRequest();
-    void bnet_BaseHttpRequest_AddUserToken_bnet_User(const void*);
+    void bnet_BaseHttpRequest_AddUserToken_User(const void*);
     void bnet_BaseHttpRequest_AddBNETorBEAMKey();
     void bnet_BaseHttpRequest_AddFingerprint();
     void bnet_BaseHttpRequest_AddContentType(const char*);
@@ -51,7 +51,7 @@ AcceptLegalDocumentsRequest::AcceptLegalDocumentsRequest(const void* documents, 
     bnet_BaseHttpRequest_AddBNETorBEAMKey();
     bnet_BaseHttpRequest_AddFingerprint();
     bnet_BaseHttpRequest_AddContentType("application/json");
-    bnet_BaseHttpRequest_AddUserToken_bnet_User(documents);
+    bnet_BaseHttpRequest_AddUserToken_User(documents);
 }
 }
 }   // namespace ns_bnet_AcceptLegalDocumentsRequest_ctor

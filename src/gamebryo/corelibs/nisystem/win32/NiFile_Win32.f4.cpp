@@ -2,7 +2,7 @@
 #include "f4_common.h"
 
 // @f4 0x141b3e7e0
-namespace ns_NiFile_ctor_char_NiFile_OpenMode_u_int64 {
+namespace ns_NiFile_ctor_char {
 void* NiMalloc(size_t size);
 
 // Stand-in for NiBinaryStream: the base constructor is NiBinaryStream_ctor.
@@ -115,4 +115,4 @@ NiFile::NiFile(const char* pcName, OpenMode eMode, size_t auiBufferSize)
     else
         m_pBuffer = 0;
 }
-}   // namespace ns_NiFile_ctor_char_NiFile_OpenMode_u_int64
+}   // namespace ns_NiFile_ctor_char

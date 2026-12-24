@@ -89,16 +89,16 @@ class BSTGlobalEvent::EventSource : public BSTSingletonSDM<EventSource<Event>, :
 BSTGlobalEvent::EventSource<DirectionalHitIndicatorResultEvent >* BSTGlobalEvent_EventSource_DirectionalHitIndicatorResultEvent_ctor(void* storage,
                                                                     BSTGlobalEvent::KillSDMEventSource* killSDMSource);
 
-extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_8;  // the singleton
-extern BSTGlobalEvent::EventSource<DirectionalHitIndicatorResultEvent >* BSTSingletonSDMBase_pinstanceS_150;  // the singleton of this event's source
-extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_50[13];  // its static buffer
+extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;  // the singleton
+extern BSTGlobalEvent::EventSource<DirectionalHitIndicatorResultEvent >* BSTSingletonSDMBase_pinstanceS_EventSource_DirectionalHitIndicatorResultEvent;  // the singleton of this event's source
+extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_DirectionalHitIndicatorResultEvent[13];  // its static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
 void BSTGlobalEvent::RegisterSink<DirectionalHitIndicatorResultEvent >(BSTEventSink<DirectionalHitIndicatorResultEvent >* sink)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_150) {
-        BSTSingletonSDMBase_pinstanceS_150 = BSTGlobalEvent_EventSource_DirectionalHitIndicatorResultEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_50, &BSTSingletonSDMBase_pinstanceS_8->killSDMSource);
+    if (!BSTSingletonSDMBase_pinstanceS_EventSource_DirectionalHitIndicatorResultEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_DirectionalHitIndicatorResultEvent = BSTGlobalEvent_EventSource_DirectionalHitIndicatorResultEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_DirectionalHitIndicatorResultEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->killSDMSource);
     }
-    BSTSingletonSDMBase_pinstanceS_150->RegisterSink(sink);
+    BSTSingletonSDMBase_pinstanceS_EventSource_DirectionalHitIndicatorResultEvent->RegisterSink(sink);
 }

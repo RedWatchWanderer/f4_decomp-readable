@@ -344,7 +344,7 @@ static inline void hkVehicleFrictionSolverCalcRelativeForces(const hkpVehicleFri
 
 // src: PDB 1.10.155 hkCalculateFrictionalEllipsoidScale (the shared map spells its first parameter's type FrictionAxisDesc)
 // @f4-second-body 0x142012970
-static void hkCalculateFrictionalEllipsoidScale_hkpVehicleFrictionSolver(const hkpVehicleFrictionDescription::AxisDescription& adesc, hkReal xs, hkReal ys, hkReal& scaleXOut, hkReal& scaleYOut)
+static void hkCalculateFrictionalEllipsoidScale(const hkpVehicleFrictionDescription::AxisDescription& adesc, hkReal xs, hkReal ys, hkReal& scaleXOut, hkReal& scaleYOut)
 {
     hkReal curX = adesc.m_xStart * xs;
     hkReal curY;
@@ -398,7 +398,7 @@ static void hkVehicleFrictionSolverClipImpulse(const hkpVehicleFrictionSolverAxl
 
     hkReal scaleX;
     hkReal scaleY;
-    hkCalculateFrictionalEllipsoidScale_hkpVehicleFrictionSolver(*adesc, relativeSide, relativeForward, scaleX, scaleY);
+    hkCalculateFrictionalEllipsoidScale(*adesc, relativeSide, relativeForward, scaleX, scaleY);
     const hkReal newSideImpulse = scaleX * atmp->m_maxSideImpulse;
     const hkReal newForwardImpulse = scaleY * atmp->m_maxForwardImpulse;
     const hkReal restSideImpulse = atmp->m_sideImpulse - newSideImpulse;
@@ -689,7 +689,7 @@ extern "C" void hkVehicleFrictionApplyVehicleFriction(const hkpVehicleStepInfo& 
             {
                 hkReal scaleX;
                 hkReal scaleY;
-                hkCalculateFrictionalEllipsoidScale_hkpVehicleFrictionSolver(descr.m_axleDescr[axisIndex], sideRatio, forwardRatio, scaleX, scaleY);
+                hkCalculateFrictionalEllipsoidScale(descr.m_axleDescr[axisIndex], sideRatio, forwardRatio, scaleX, scaleY);
                 const hkReal maxSideImpulse = scaleX * axisTmp.m_maxSideImpulse;
                 const hkReal sideLimit = hkMath::fabs(maxSideImpulse);
                 hkReal newSideImpulse = hkMath::clamp(axisTmp.m_sideImpulse, -sideLimit, sideLimit);

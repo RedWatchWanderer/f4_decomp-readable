@@ -491,60 +491,60 @@ Pickable<ClassTraits::fl_accessibility::AccessibilityImplementation> ClassTraits
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_accessibility_AccessibilityImplementation_MakeClassTraits
 
 // @f4 0x1423bc8f0
-namespace ns_Scaleform_GFx_AS3_Value_operator_assign_AS3_Obj_Accessibility_All {
-void Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(void* apThis);
+namespace ns_Scaleform_GFx_AS3_Value_operator_assign_AccessibilityImplementation {
+void Scaleform_GFx_AS3_Value_Pick_Object(void* apThis);
 
-void* Scaleform_GFx_AS3_Value_operator_assign_AS3_Obj_Accessibility_All(void* apThis)
+void* Scaleform_GFx_AS3_Value_operator_assign_AccessibilityImplementation(void* apThis)
 {
-	Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(apThis);
+	Scaleform_GFx_AS3_Value_Pick_Object(apThis);
 	return apThis;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_AS3_Obj_Accessibility_All
+}   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_AccessibilityImplementation
 
 // @f4 0x1423bc910
-namespace ns_Scaleform_GFx_AS3_Value_operator_assign_AS3_Obj_Accessibility_All_2 {
-void Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(void* apThis);
+namespace ns_Scaleform_GFx_AS3_Value_operator_assign_AccessibilityProperties {
+void Scaleform_GFx_AS3_Value_Pick_Object(void* apThis);
 
-void* Scaleform_GFx_AS3_Value_operator_assign_AS3_Obj_Accessibility_All_2(void* apThis)
+void* Scaleform_GFx_AS3_Value_operator_assign_AccessibilityProperties(void* apThis)
 {
-	Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(apThis);
+	Scaleform_GFx_AS3_Value_Pick_Object(apThis);
 	return apThis;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_AS3_Obj_Accessibility_All_2
+}   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_AccessibilityProperties
 
 // @f4 0x1423bc930
-namespace ns_Scaleform_GFx_AS3_Value_Pick_AS3_Obj_Accessibility_All {
-// Scaleform_GFx_AS3_Value_Pick_AS3_Obj_Accessibility_All: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object. The
+namespace ns_Scaleform_GFx_AS3_Value_Pick_AccessibilityImplementation {
+// Scaleform_GFx_AS3_Value_Pick_AccessibilityImplementation: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Object. The
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
 
 struct Less {
 };
 
-void Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(void* a_first, void* a_last, Less a_pred);
+void Scaleform_GFx_AS3_Value_Pick_Object(void* a_first, void* a_last, Less a_pred);
 
-void Scaleform_GFx_AS3_Value_Pick_AS3_Obj_Accessibility_All(void* a_first, void* a_last, Less a_pred)
+void Scaleform_GFx_AS3_Value_Pick_AccessibilityImplementation(void* a_first, void* a_last, Less a_pred)
 {
-    Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(a_first, a_last, a_pred);
+    Scaleform_GFx_AS3_Value_Pick_Object(a_first, a_last, a_pred);
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_Pick_AS3_Obj_Accessibility_All
+}   // namespace ns_Scaleform_GFx_AS3_Value_Pick_AccessibilityImplementation
 
 // @f4 0x1423bc940
-namespace ns_Scaleform_GFx_AS3_Value_Pick_AS3_Obj_Accessibility_All_2 {
-// Scaleform_GFx_AS3_Value_Pick_AS3_Obj_Accessibility_All_2: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object. The
+namespace ns_Scaleform_GFx_AS3_Value_Pick_AccessibilityProperties {
+// Scaleform_GFx_AS3_Value_Pick_AccessibilityProperties: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Object. The
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
 
 struct Less {
 };
 
-void Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(void* a_first, void* a_last, Less a_pred);
+void Scaleform_GFx_AS3_Value_Pick_Object(void* a_first, void* a_last, Less a_pred);
 
-void Scaleform_GFx_AS3_Value_Pick_AS3_Obj_Accessibility_All_2(void* a_first, void* a_last, Less a_pred)
+void Scaleform_GFx_AS3_Value_Pick_AccessibilityProperties(void* a_first, void* a_last, Less a_pred)
 {
-    Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(a_first, a_last, a_pred);
+    Scaleform_GFx_AS3_Value_Pick_Object(a_first, a_last, a_pred);
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_Pick_AS3_Obj_Accessibility_All_2
+}   // namespace ns_Scaleform_GFx_AS3_Value_Pick_AccessibilityProperties
 
 // @f4 0x1423bc970
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_accessibility_Accessibility_ctor {
@@ -644,11 +644,11 @@ struct Object
 	unsigned char u44;
 };
 extern void* Scaleform_GFx_AS3_Instances_fl_accessibility_AccessibilityImplementation_vftable[];
-void Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(Object* apThis);
+void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(Object* apThis);
 
 Object* Scaleform_GFx_AS3_Instances_fl_accessibility_AccessibilityImplementation_ctor(Object* apThis)
 {
-	Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(apThis);
+	Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(apThis);
 	apThis->pVtable = Scaleform_GFx_AS3_Instances_fl_accessibility_AccessibilityImplementation_vftable;
 	apThis->u40 = 0;
 	apThis->u44 = 0;
@@ -702,7 +702,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_ac
 
 // @f4 0x1423bcac0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_accessibility_AccessibilityProperties_ctor {
-extern "C" void Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(void* self);
+extern "C" void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(void* self);
 extern "C" void* Scaleform_GFx_AS3_Instances_fl_accessibility_AccessibilityProperties_vftable;
 
 struct Cls {
@@ -732,7 +732,7 @@ static inline void IncRef(RefCounted* r)
 
 extern "C" Cls* Scaleform_GFx_AS3_Instances_fl_accessibility_AccessibilityProperties_ctor(Cls* self)
 {
-    Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(self);
+    Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(self);
     self->vtable = &Scaleform_GFx_AS3_Instances_fl_accessibility_AccessibilityProperties_vftable;
 
     void* a = self->unk28;
@@ -1549,7 +1549,7 @@ Object* Scaleform_GFx_AS3_ClassTraits_fl_accessibility_ISimpleTextSelection_scal
 // @f4 0x1423bd1d0
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_accessibility_AccessibilityImplementation_MakeInstance {
 extern "C" void* Scaleform_GFx_AS3_Traits_Alloc(void* param);
-extern "C" void Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(void* self, void* param);
+extern "C" void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(void* self, void* param);
 extern "C" void* Scaleform_GFx_AS3_Instances_fl_accessibility_AccessibilityImplementation_vftable;
 
 struct Result {
@@ -1569,7 +1569,7 @@ extern "C" Result** Scaleform_GFx_AS3_InstanceTraits_fl_accessibility_Accessibil
 {
     void* obj = Scaleform_GFx_AS3_Traits_Alloc(param);
     if (obj != nullptr) {
-        Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(obj, param);
+        Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(obj, param);
         Result* result = static_cast<Result*>(obj);
         result->unk40 = 0;
         result->vtable = &Scaleform_GFx_AS3_Instances_fl_accessibility_AccessibilityImplementation_vftable;
@@ -1601,8 +1601,8 @@ void **Scaleform_GFx_AS3_InstanceTraits_fl_accessibility_AccessibilityProperties
 // @f4 0x1423bd2a0
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_accessibility_AccessibilityImplementation_MakeObject {
 extern "C" void* Scaleform_GFx_AS3_Traits_Alloc(void* self);
-extern "C" void Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(void* self, void* arg);
-extern "C" void Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(void* self, void* arg);
+extern "C" void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(void* self, void* arg);
+extern "C" void Scaleform_GFx_AS3_Value_Pick_Object(void* self, void* arg);
 extern "C" void* Scaleform_GFx_AS3_Instances_fl_accessibility_AccessibilityImplementation_vftable;
 
 struct Cls {
@@ -1617,14 +1617,14 @@ extern "C" void Scaleform_GFx_AS3_InstanceTraits_fl_accessibility_AccessibilityI
     void* result = Scaleform_GFx_AS3_Traits_Alloc(b);
     Cls* obj = static_cast<Cls*>(result);
     if (obj != nullptr) {
-        Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(obj, b);
+        Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(obj, b);
         obj->vtable = &Scaleform_GFx_AS3_Instances_fl_accessibility_AccessibilityImplementation_vftable;
         obj->unk40 = 0;
         obj->unk44 = 0;
     } else {
         obj = nullptr;
     }
-    Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(a, obj);
+    Scaleform_GFx_AS3_Value_Pick_Object(a, obj);
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_accessibility_AccessibilityImplementation_MakeObject
 
@@ -1632,13 +1632,13 @@ extern "C" void Scaleform_GFx_AS3_InstanceTraits_fl_accessibility_AccessibilityI
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_accessibility_AccessibilityProperties_MakeObject {
 void* Scaleform_GFx_AS3_Traits_Alloc(void* object);
 void* Scaleform_GFx_AS3_Instances_fl_accessibility_AccessibilityProperties_ctor(void* object, void* source);
-void* Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(void* destination, void* value);
+void* Scaleform_GFx_AS3_Value_Pick_Object(void* destination, void* value);
 
 void* Scaleform_GFx_AS3_InstanceTraits_fl_accessibility_AccessibilityProperties_MakeObject(void* object, void* destination, void* source)
 {
     void* found = Scaleform_GFx_AS3_Traits_Alloc(source);
     if (found)
         found = Scaleform_GFx_AS3_Instances_fl_accessibility_AccessibilityProperties_ctor(found, source);
-    return Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(destination, found);
+    return Scaleform_GFx_AS3_Value_Pick_Object(destination, found);
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_accessibility_AccessibilityProperties_MakeObject

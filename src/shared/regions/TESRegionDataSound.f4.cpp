@@ -4,7 +4,7 @@
 #include <new>
 
 // @f4 0x14028f7d0
-namespace ns_TESRegionDataSound_ctor_void {
+namespace ns_TESRegionDataSound_ctor {
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(void* array);
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
@@ -41,7 +41,7 @@ public:
 TESRegionDataSound::TESRegionDataSound() : music(0)
 {
 }
-}   // namespace ns_TESRegionDataSound_ctor_void
+}   // namespace ns_TESRegionDataSound_ctor
 
 // @f4 0x14028f880
 namespace ns_TESRegionDataSound_ctor_TESRegionData {
@@ -403,7 +403,7 @@ struct Unknown_Array {
 
 // Reads the region's sounds from the current chunk and adds a copy of each to arSoundsA.
 // src: PC_PDB_2019 0x14028fdc0 (LoadRegionSoundArray, in an anonymous namespace)
-void LoadRegionSoundArray_BSTArray_TESRegionSound_BSTArrayHeapAllocator_TESFile(Unknown_Array& arSoundsA, TESFile* apFile)
+void LoadRegionSoundArray(Unknown_Array& arSoundsA, TESFile* apFile)
 {
     uint32_t uiCount = apFile->m_actualChunkSize / 12;
     if (uiCount) {

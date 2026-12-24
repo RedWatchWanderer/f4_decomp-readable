@@ -16,7 +16,7 @@ class Calendar;
 
 extern int iCrimeAlarmRecDistance_uValue_str;   // the radius around the criminal, in units
 extern int iCrimeAlarmLowRecDistance_uValue_str;   // the radius around a door, in units
-extern Calendar* BSTSingletonSDMBase_pinstanceS_34;   // Calendar::pinstanceS
+extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;   // Calendar::pinstanceS
 
 // src: reasoned (only the flag byte this function reads)
 struct GlobalState
@@ -385,7 +385,7 @@ bool FindActorsToRespondCrimeAlarmVisitor::operator()(const BSPointerHandle<Acto
                         if (spactor->GetCurrentProcessType())
                         {
                             AIProcess* pProcess = spactor->pCurrentProcess;
-                            pProcess->SetLastTimeProcessed(Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_34) - 1.0f, true);
+                            pProcess->SetLastTimeProcessed(Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar) - 1.0f, true);
                             bool bIsGuard = (spactor->uiFlags & 0x40000000) != 0;
                             if (bIsGuard)
                                 rCrime.bGuardsResponding = true;

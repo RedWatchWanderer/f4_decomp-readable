@@ -236,7 +236,7 @@ namespace BSScript
 }
 
 // vftable of the _Func_impl holding the argument packing lambda
-extern const void* const std_Func_impl_vftable_124[];
+extern const void* const std_Func_impl_vftable_lambda_6b0764d4[];
 // vftable of the CachedErrorMessageImpl holding the error lambda
 extern const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_9581e4b0_vftable[];
 
@@ -278,7 +278,7 @@ namespace std
 
         template <class _Other>
         _Func_impl(_Other&& _Val, const _Myalty& _Ax = _Myalty())
-            : ScrapFuncImplBase<bool, BSScrapArray<BSScript::Variable>&>(std_Func_impl_vftable_124), _Callee(std::forward<_Other>(_Val)), _Myal(_Ax)
+            : ScrapFuncImplBase<bool, BSScrapArray<BSScript::Variable>&>(std_Func_impl_vftable_lambda_6b0764d4), _Callee(std::forward<_Other>(_Val)), _Myal(_Ax)
         {
         }
 

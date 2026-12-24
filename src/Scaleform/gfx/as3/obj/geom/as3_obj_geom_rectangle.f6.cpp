@@ -1,6 +1,7 @@
 // Functions of Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <string.h>
+#include <xmmintrin.h>
 #include <stddef.h>
 #include <math.h>
 #include <new>
@@ -1254,7 +1255,7 @@ namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_clone
 
 // @f4 0x1423cdb70
-namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Transform_colorTransformGet_AS3_Obj_Geom_All {
+namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Transform_colorTransformGet_SPtr {
 // src: PC_PDB_2019 0x1423cdb70 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method, enumerator and parameter names, layouts, base classes, template arguments)
 namespace Scaleform
@@ -1564,12 +1565,466 @@ namespace Scaleform
         }
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Transform_colorTransformGet_AS3_Obj_Geom_All
+}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Transform_colorTransformGet_SPtr
+
+// @f4 0x1423ce2b0
+namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Transform_concatenatedColorTransformGet_SPtr {
+// src: PC_PDB_2019 0x1423ce2b0 (function name, parameter and local names)
+// src: PDB 1.10.155 (class, member, method, enumerator and parameter names, layouts, base classes, template arguments)
+namespace Scaleform
+{
+    namespace Render
+    {
+        // src: PDB 1.10.155 (member, constructor, Append): a colour transform, the multiplying row first, then the
+        // adding row. The rows start on a 16-byte boundary, as the library declares them for its SIMD builds.
+        class Cxform
+        {
+        public:
+            Cxform();
+
+            void Append(const Cxform& c);
+
+            __declspec(align(16)) float M[2][4];
+        };
+    }
+
+    namespace GFx
+    {
+        class InteractiveObject;
+
+        // src: PDB 1.10.155 (member, GetCxform, GetParent): only the parent link is used here
+        class DisplayObjectBase
+        {
+        public:
+            const Render::Cxform& GetCxform() const;
+            InteractiveObject* GetParent() const { return pParent; }
+
+        private:
+            uint8_t unknown000[0x38];
+            InteractiveObject* pParent;
+        };
+
+        // src: PDB 1.10.155 (base)
+        class DisplayObject : public DisplayObjectBase
+        {
+        };
+
+        // src: PDB 1.10.155 (base)
+        class InteractiveObject : public DisplayObject
+        {
+        };
+
+        namespace AS3
+        {
+            class WeakProxy;
+
+            template <int Id> class RefCountBaseGC;
+
+            // src: PDB 1.10.155 (slots, member, AddRef, IsRefCntZero, Decrement, Release, ReleaseInternal)
+            template <>
+            class RefCountBaseGC<328>
+            {
+            public:
+                virtual void unknown000();
+                virtual ~RefCountBaseGC();
+                virtual void unknown010();
+
+                void AddRef() const
+                {
+                    ++RefCount;
+                    RefCount &= 0x8fbfffff;
+                }
+                bool IsRefCntZero() const { return (RefCount & 0x3fffff) == 0; }
+                unsigned int Decrement() const { return --RefCount; }
+
+                void Release() const
+                {
+                    if (IsRefCntZero())
+                    {
+                        return;
+                    }
+                    Decrement();
+                    ReleaseInternal();
+                }
+
+                uint8_t unknown008[0x18];
+                mutable unsigned long RefCount;
+
+            private:
+                void ReleaseInternal() const;
+            };
+
+            // src: PDB 1.10.155 (base)
+            class GASRefCountBase : public RefCountBaseGC<328>
+            {
+            };
+
+            // src: PDB 1.10.155 (member, constructor, destructor, operator=, Set, the conversion to a pointer,
+            // AddRef, Release)
+            template <class T>
+            class SPtr
+            {
+            public:
+                SPtr(T* pointer = 0) : pObject(pointer) { AddRef(); }
+                ~SPtr() { Release(); }
+
+                SPtr& operator=(const SPtr& source) { return Set(source); }
+
+                SPtr& Set(const SPtr& source)
+                {
+                    if (&source != this)
+                    {
+                        source.AddRef();
+                        Release();
+                        pObject = source.pObject;
+                    }
+                    return *this;
+                }
+
+                operator T*() const { return pObject; }
+
+            private:
+                void AddRef() const
+                {
+                    if (pObject)
+                    {
+                        pObject->AddRef();
+                    }
+                }
+
+                // a pointer with its lowest bit set is not counted
+                void Release()
+                {
+                    if (pObject)
+                    {
+                        if (reinterpret_cast<unsigned __int64>(pObject) & 1)
+                        {
+                            pObject = reinterpret_cast<T*>(reinterpret_cast<unsigned __int64>(pObject) - 1);
+                        }
+                        else
+                        {
+                            pObject->Release();
+                        }
+                    }
+                }
+
+                mutable T* pObject;
+            };
+
+            class Object;
+
+            // src: PDB 1.10.155 (class, members, the kinds used here and the masks, constructors, destructor, SetNumber, SetKind,
+            // Release and the helpers it calls): an ActionScript value; of its value union only the number is used here
+            class Value
+            {
+            public:
+                enum KindType
+                {
+                    kUndefined = 0,
+                    kNumber = 4,
+                    kClassTraits = 9
+                };
+
+                enum
+                {
+                    kindMask = 0x1F,
+                    weakRefMask = 0x200
+                };
+
+                union Extra
+                {
+                    Extra() : pWeakProxy(0) {}
+
+                    WeakProxy* pWeakProxy;
+                };
+
+                union VU
+                {
+                    VU() {}
+                    VU(double number) : VNumber(number) {}
+
+                    double VNumber;
+                    uint8_t unknown000[0x10];
+                };
+
+                Value() : Flags(kUndefined) {}
+                ~Value() { Release(); }
+
+                void SetNumber(double number)
+                {
+                    Release();
+                    SetKind(kNumber);
+                    value = number;
+                }
+
+                KindType GetKind() const { return static_cast<KindType>(Flags & kindMask); }
+                bool IsRefCounted() const { return GetKind() > kClassTraits; }
+                bool IsWeakRef() const { return (Flags & weakRefMask) != 0; }
+
+                void Release()
+                {
+                    if (IsRefCounted())
+                    {
+                        if (IsWeakRef())
+                        {
+                            ReleaseWeakRef();
+                        }
+                        else
+                        {
+                            ReleaseInternal();
+                        }
+                    }
+                }
+
+            private:
+                void SetKind(KindType kind) { Flags = (Flags & ~kindMask) | static_cast<unsigned long>(kind); }
+
+                void ReleaseWeakRef();
+                void ReleaseInternal();
+
+                unsigned long Flags;
+                Extra Bonus;
+                VU value;
+            };
+
+            class Class;
+
+            class VM
+            {
+            };
+
+            // src: PDB 1.10.155 (base, members, ConstructInstance, _constructInstance and their parameters): only the
+            // colour transform class is used here
+            class ASVM : public VM
+            {
+            public:
+                template <class T>
+                bool ConstructInstance(SPtr<T>& pobj, Object* classObj, unsigned int argc, const Value* argv = 0)
+                {
+                    return _constructInstance(reinterpret_cast<SPtr<Object>&>(pobj), classObj, argc, argv);
+                }
+
+                uint8_t unknown000[0x300];
+                SPtr<Class> ColorTransformClass;
+
+            private:
+                bool _constructInstance(SPtr<Object>& pobj, Object* classObj, unsigned int argc, const Value* argv);
+            };
+
+            // src: PDB 1.10.155 (base, member, GetVM)
+            class Traits : public GASRefCountBase
+            {
+            public:
+                VM& GetVM() const { return *pVM; }
+
+            private:
+                uint8_t unknown028[0x58];
+                VM* pVM;
+            };
+
+            // src: PDB 1.10.155 (base, member, GetTraits, GetVM)
+            class Object : public GASRefCountBase
+            {
+            public:
+                Traits& GetTraits() const { return *pTraits; }
+                VM& GetVM() const { return GetTraits().GetVM(); }
+
+            private:
+                SPtr<Traits> pTraits;
+            };
+
+            // src: PDB 1.10.155 (base)
+            class Class : public Object
+            {
+            };
+
+            namespace Instances
+            {
+                namespace fl
+                {
+                    // src: PDB 1.10.155 (base; size)
+                    class Object : public AS3::Object
+                    {
+                    private:
+                        uint8_t unknown030[0x10];
+                    };
+                }
+
+                namespace fl_geom
+                {
+                    // src: PDB 1.10.155 (base)
+                    class ColorTransform : public fl::Object
+                    {
+                    };
+
+                    // src: PDB 1.10.155 (base, member, concatenatedColorTransformGet)
+                    class Transform : public fl::Object
+                    {
+                    public:
+                        void concatenatedColorTransformGet(SPtr<ColorTransform>& result);
+
+                    private:
+                        DisplayObject* pDispObj;
+                    };
+
+                    // ActionScript's Transform.concatenatedColorTransform: the colour transforms of the display object
+                    // and of every parent above it, combined, as a new ColorTransform. Its offsets are scaled from
+                    // 0..1 to 0..255.
+                    void Transform::concatenatedColorTransformGet(SPtr<ColorTransform>& result)
+                    {
+                        SPtr<ColorTransform> pcolorTransform;
+                        Render::Cxform cform;
+                        Value argv[8];
+
+                        ASVM& machine = static_cast<ASVM&>(GetVM());
+                        DisplayObject* object = pDispObj;
+
+                        while (object)
+                        {
+                            cform.Append(object->GetCxform());
+                            object = object->GetParent();
+                        }
+
+                        argv[0].SetNumber(cform.M[0][0]);
+                        argv[1].SetNumber(cform.M[0][1]);
+                        argv[2].SetNumber(cform.M[0][2]);
+                        argv[3].SetNumber(cform.M[0][3]);
+                        argv[4].SetNumber(cform.M[1][0] * 255);
+                        argv[5].SetNumber(cform.M[1][1] * 255);
+                        argv[6].SetNumber(cform.M[1][2] * 255);
+                        argv[7].SetNumber(cform.M[1][3] * 255);
+
+                        machine.ConstructInstance(pcolorTransform, machine.ColorTransformClass, 8, argv);
+
+                        result = pcolorTransform;
+                    }
+                }
+            }
+        }
+    }
+}
+}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Transform_concatenatedColorTransformGet_SPtr
+
+// @f4 0x1423ce6f0
+namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Transform_concatenatedMatrixGet_SPtr {
+extern void Scaleform_GFx_AS3_Value_ReleaseInternal(void*);
+extern void Scaleform_GFx_AS3_Value_ReleaseWeakRef(void*);
+extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
+namespace Scaleform { namespace GFx { namespace AS3 {
+class Value {
+    unsigned Flags;
+    void *Bonus;
+    union NumberData { double number; void* objectAndClosure[2]; } data;
+    void release() {
+        if (static_cast<int>(Flags & 31) > 9) {
+            if (static_cast<unsigned char>(Flags >> 9) & 1)
+                Scaleform_GFx_AS3_Value_ReleaseWeakRef(this);
+            else
+                Scaleform_GFx_AS3_Value_ReleaseInternal(this);
+        }
+    }
+public:
+    Value() : Flags(0), Bonus(0) {}
+    ~Value() { release(); }
+    void setNumber(const double& n) {
+        release();
+        NumberData value;
+        value.number = n;
+        Flags = (Flags & ~31u) | 4;
+        data = value;
+    }
+};
+class Object {
+public:
+    char gcState[32];
+    unsigned RefCount;
+    void addRef() { ++RefCount; RefCount &= 0x8fbfffff; }
+    void release() {
+        if (RefCount & 0x3fffff) {
+            --RefCount;
+            Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(this);
+        }
+    }
+};
+template<class T> class SPtr {
+public:
+    T* pObject;
+    SPtr() : pObject(0) {}
+    void release() {
+        if (pObject) {
+            if (reinterpret_cast<uintptr_t>(pObject) & 1)
+                pObject = reinterpret_cast<T*>(reinterpret_cast<uintptr_t>(pObject)-1);
+            else
+                pObject->release();
+        }
+    }
+    ~SPtr() { release(); }
+    void assign(const SPtr& rhs) {
+        if (&rhs != this) {
+            if (rhs.pObject) rhs.pObject->addRef();
+            release();
+            pObject = rhs.pObject;
+        }
+    }
+};
+extern bool Scaleform_GFx_AS3_ASVM_constructInstance(void*, void*, void*,unsigned,const void*);
+class ASVM {
+public:
+    char vmState[744];
+    Object *matrixClass;
+};
+struct Traits { char state[128]; ASVM* pVM; };
+struct __declspec(align(16)) Matrix2F {
+    float M[2][4];
+    Matrix2F() {
+        extern const __m128 xmm_0000000000000000000000003f800000, xmm_00000000000000003f80000000000000;
+        _mm_store_ps(M[0], xmm_0000000000000000000000003f800000);
+        _mm_store_ps(M[1], xmm_00000000000000003f80000000000000);
+    }
+};
+extern void *Scaleform_Render_Matrix2x4_float_Append(Matrix2F *, const Matrix2F &);
+class DisplayObject {
+public:
+    virtual ~DisplayObject();
+    virtual void reserved();
+    virtual const Matrix2F& getMatrix() const;
+    char displayState[0x30];
+    DisplayObject *pParent;
+};
+namespace Instances { namespace fl_geom {
+class Matrix : public Object {};
+class Transform {
+    char objectState[40];
+    Traits* pTraits;
+    char transformState[16];
+    DisplayObject* pDispObj;
+public:
+    void concatenatedMatrixGet(SPtr<Matrix>& result);
+};
+// src: PC_PDB_2019 0x1423ce6f0
+void Transform::concatenatedMatrixGet(SPtr<Matrix>& result) {
+    SPtr<Matrix> pmatrix;
+    Matrix2F gmatrix;
+    Value argv[6];
+    ASVM *vm = pTraits->pVM;
+    for (DisplayObject *object = pDispObj; object; object = object->pParent)
+        Scaleform_Render_Matrix2x4_float_Append(&gmatrix, object->getMatrix());
+    argv[0].setNumber(gmatrix.M[0][0]);
+    argv[1].setNumber(gmatrix.M[1][0]);
+    argv[2].setNumber(gmatrix.M[0][1]);
+    argv[3].setNumber(gmatrix.M[1][1]);
+    argv[4].setNumber(gmatrix.M[0][3] * 0.05f);
+    argv[5].setNumber(gmatrix.M[1][3] * 0.05f);
+    Scaleform_GFx_AS3_ASVM_constructInstance(vm,&pmatrix,vm->matrixClass,6,argv);
+    result.assign(pmatrix);
+}
+} } } } }
+}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Transform_concatenatedMatrixGet_SPtr
 
 // @f4 0x1423d1770
 #pragma push_macro("SF_DEGTORAD")
 #pragma push_macro("SF_MATH_PI")
-namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Transform_perspectiveProjectionGet_AS3_Obj_Geom_All {
+namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Transform_perspectiveProjectionGet_SPtr {
 // src: Scaleform GFx 4.3.28, Src/GFx/AS3/Obj/Geom/AS3_Obj_Geom_Transform.cpp:289, Transform::perspectiveProjectionGet
 
 namespace Scaleform {
@@ -2110,12 +2565,12 @@ void Transform::perspectiveProjectionGet(SPtr<PerspectiveProjection>& result)
 }} // namespace Instances::fl_geom
 
 }}} // namespace Scaleform::GFx::AS3
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Transform_perspectiveProjectionGet_AS3_Obj_Geom_All
+}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Transform_perspectiveProjectionGet_SPtr
 #pragma pop_macro("SF_DEGTORAD")
 #pragma pop_macro("SF_MATH_PI")
 
 // @f4 0x1423d1d70
-namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Transform_pixelBoundsGet_AS3_Obj_Geom_All {
+namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Transform_pixelBoundsGet_SPtr {
 // src: PC_PDB_2019 0x1423d1d70 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method, enumerator and parameter names, layouts, base classes, template arguments)
 namespace Scaleform
@@ -2543,7 +2998,7 @@ namespace Scaleform
         }
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Transform_pixelBoundsGet_AS3_Obj_Geom_All
+}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Transform_pixelBoundsGet_SPtr
 
 // @f4 0x1423d20f0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_pointAt {
@@ -3082,7 +3537,7 @@ void Matrix3D::pointAt(const Value& result, Vector3D* pos, Vector3D* at, Vector3
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_pointAt
 
 // @f4 0x1423d25c0
-namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_positionGet_AS3_Obj_Geom_All {
+namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_positionGet_SPtr {
 namespace Scaleform {
 class StringDataPtr {
     const char* pData;
@@ -3199,7 +3654,7 @@ void Matrix3D::positionGet(SPtr<Vector3D>& result)
 }
 }
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_positionGet_AS3_Obj_Geom_All
+}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_positionGet_SPtr
 
 // @f4 0x1423d28b0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_prepend {
@@ -3425,7 +3880,7 @@ namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_prepend
 
 // @f4 0x1423d4000
-namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_toMatrix3D_AS3_Obj_Geom_All {
+namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_toMatrix3D_SPtr {
 // src: PC_PDB_2019 0x1423d4000 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct, union, enumeration, member, method and enumerator names, layouts and template arguments of the stand-in types; the gaps are named by offset)
 namespace Scaleform
@@ -3840,7 +4295,7 @@ namespace Scaleform
         }
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_toMatrix3D_AS3_Obj_Geom_All
+}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_toMatrix3D_SPtr
 
 // @f4 0x1423d6f10
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_union {

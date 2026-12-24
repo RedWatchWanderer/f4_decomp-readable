@@ -19,14 +19,14 @@ protected:
 
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 uint64_t ExtraActivateRef_ctor(uint8_t *);
 
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 // src: PC_PDB_2019 0x14008ef60
@@ -39,7 +39,7 @@ void ExtraDataList::SetActivateParentOnly(bool abVal)
     MemoryContextScope ctx0(0x5e);
     v2 = ((uint8_t *)(((::ExtraDataList *)(self))->GetExtraData('R')));
     if (v2 == (uint8_t *)0x0) {
-        if (!abVal) goto LAB_14008f020;
+        if (!abVal) goto LAB;
         if (MemoryManager_Instance_uiinitFence != 2) {
             ::MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
         }
@@ -51,7 +51,7 @@ void ExtraDataList::SetActivateParentOnly(bool abVal)
             v2 = (uint8_t *)0x0;
         }
         ((::ExtraDataList *)(self))->AddExtra((::BSExtraData *)(v2));
-        if (v2 == (uint8_t *)0x0) goto LAB_14008f020;
+        if (v2 == (uint8_t *)0x0) goto LAB;
     }
     if (abVal) {
         v2[0x18] = (uint8_t)((uint8_t)v2[0x18] | 1);
@@ -59,7 +59,7 @@ void ExtraDataList::SetActivateParentOnly(bool abVal)
     else {
         v2[0x18] = (uint8_t)((uint8_t)v2[0x18] & 0xfe);
     }
-LAB_14008f020:
+LAB:
     ;
     return;
 }

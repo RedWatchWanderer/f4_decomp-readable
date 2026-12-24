@@ -151,20 +151,20 @@ extern TESContainer *TESObjectREFR_HasContainer(const TESObjectREFR *);
 enum ITEM_REMOVE_REASON : int;
 extern void TESObjectREFR_RemoveAllItems(TESObjectREFR *, TESObjectREFR *, ITEM_REMOVE_REASON);
 extern TESObjectREFR *TESObjectREFR_GetLinkedRef(const TESObjectREFR *, BGSKeyword *);
-extern void TESObjectREFR_CopyInventoryList_TESObjectREFR_bool_bool(const TESObjectREFR *, TESObjectREFR *, bool, bool);
+extern void TESObjectREFR_CopyInventoryList(const TESObjectREFR *, TESObjectREFR *, bool, bool);
 extern unsigned BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_Add(RefArray *, const RefPtr &);
 extern unsigned BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_Add_TESObjectREFR(RefArray *, TESObjectREFR *);
-extern unsigned BSTArray_Add_WorkbenchMenuBase(RefArray *, NiPointer<PlayerCharacter>);
+extern unsigned BSTArray_Add_NiPointer_TESObjectREFR_PlayerCharacter(RefArray *, NiPointer<PlayerCharacter>);
 namespace Workshop {
 void GetWorkshopContainer(TESObjectREFR &arWorkshop, RefPtr &arspOutWorkshopCont);
 }
 extern BGSLocation *TESObjectREFR_GetCurrentLocation(const TESObjectREFR *);
 extern BGSLocation *BGSLocation_FindLocationWithKeyword(BGSLocation *, const BGSKeyword *);
 extern void Workshop_AddOtherContainers(ScrapArray &, const BGSLocation *, bool);
-extern bool BSTArray_AppendTo_BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator(const ScrapArray *, RefArray &);
+extern bool BSTArray_AppendTo_TESObjectREFR(const ScrapArray *, RefArray &);
 struct InventoryComparator {};
-extern unsigned ArrayPartitionRecursive_WorkbenchMenuBase_2(InventoryItems *, const InventoryComparator &, unsigned, unsigned);
-extern void ArrayQuickSortRecursive_WorkbenchMenuBase_2(InventoryItems *, const InventoryComparator &, unsigned, unsigned);
+extern unsigned ArrayPartitionRecursive_lambda_566394d5(InventoryItems *, const InventoryComparator &, unsigned, unsigned);
+extern void ArrayQuickSortRecursive_lambda_566394d5(InventoryItems *, const InventoryComparator &, unsigned, unsigned);
 extern BGSKeyword *LinkedWorkbenchContainer_DO_pForm;
 extern BGSKeyword *Workshop_WorkshopLocationLinkKeyword_pForm;
 extern PlayerCharacter *pPlayer_2;
@@ -218,35 +218,35 @@ void WorkbenchMenuBase::BuildSharedContainer() {
             workshop && TESObjectREFR_GetCurrentLocation(workshop) ? BGSLocation_FindLocationWithKeyword(TESObjectREFR_GetCurrentLocation(workshop), Workshop_WorkshopLocationLinkKeyword_pForm) : 0;
         ScrapArray otherContainersA;
         Workshop_AddOtherContainers(otherContainersA, location, false);
-        BSTArray_AppendTo_BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator(&otherContainersA, SharedContainersA);
+        BSTArray_AppendTo_TESObjectREFR(&otherContainersA, SharedContainersA);
         RefIterator first(SharedContainersA.begin());
         RefIterator last(SharedContainersA.end());
         for (; first != last; ++first) {
             RefPtr ref = *first;
-            TESObjectREFR_CopyInventoryList_TESObjectREFR_bool_bool(ref.m_pObject, spSharedContainerRef.m_pObject, false, true);
+            TESObjectREFR_CopyInventoryList(ref.m_pObject, spSharedContainerRef.m_pObject, false, true);
         }
     } else {
         if (spWorkbenchRef.m_pObject) {
-            TESObjectREFR_CopyInventoryList_TESObjectREFR_bool_bool(spWorkbenchRef.m_pObject, spSharedContainerRef.m_pObject, false, true);
+            TESObjectREFR_CopyInventoryList(spWorkbenchRef.m_pObject, spSharedContainerRef.m_pObject, false, true);
             BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_Add(&SharedContainersA, spWorkbenchRef);
         }
         if (linked) {
-            TESObjectREFR_CopyInventoryList_TESObjectREFR_bool_bool(linked, spSharedContainerRef.m_pObject, false, true);
+            TESObjectREFR_CopyInventoryList(linked, spSharedContainerRef.m_pObject, false, true);
             BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_Add_TESObjectREFR(&SharedContainersA, linked);
         }
-        TESObjectREFR_CopyInventoryList_TESObjectREFR_bool_bool(pPlayer_2, spSharedContainerRef.m_pObject, false, true);
-        BSTArray_Add_WorkbenchMenuBase(&SharedContainersA, NiPointer<PlayerCharacter>(pPlayer_2));
+        TESObjectREFR_CopyInventoryList(pPlayer_2, spSharedContainerRef.m_pObject, false, true);
+        BSTArray_Add_NiPointer_TESObjectREFR_PlayerCharacter(&SharedContainersA, NiPointer<PlayerCharacter>(pPlayer_2));
     }
     InventoryItems &items = spSharedContainerRef.m_pObject->pInventoryList->items;
     InventoryComparator sortInvList;
     if (items.size > 1) {
         unsigned last = items.size - 1;
         if (last > 0) {
-            unsigned pivot = ArrayPartitionRecursive_WorkbenchMenuBase_2(&items, sortInvList, 0, last);
+            unsigned pivot = ArrayPartitionRecursive_lambda_566394d5(&items, sortInvList, 0, last);
             if (pivot)
-                ArrayQuickSortRecursive_WorkbenchMenuBase_2(&items, sortInvList, 0, pivot - 1);
+                ArrayQuickSortRecursive_lambda_566394d5(&items, sortInvList, 0, pivot - 1);
             if (pivot < items.size - 1)
-                ArrayQuickSortRecursive_WorkbenchMenuBase_2(&items, sortInvList, pivot + 1, last);
+                ArrayQuickSortRecursive_lambda_566394d5(&items, sortInvList, pivot + 1, last);
         }
     }
 }

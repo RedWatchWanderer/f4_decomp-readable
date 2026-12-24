@@ -7,7 +7,7 @@
 #include <string.h>
 
 // @f4 0x1421dfbd0
-namespace ns_Scaleform_Render_ContextImpl_Context_CreateEntry_Render_TreeShape {
+namespace ns_Scaleform_Render_ContextImpl_Context_CreateEntry_TreeShape_NonlocalCloneArg {
 struct Object {
     virtual void unk00();
     virtual void unk08();
@@ -26,23 +26,23 @@ struct Holder {
     Object* allocator;
 };
 
-void Scaleform_Render_TreeShape_NodeData_ctor_Render_TreeShape(void* object, void** source);
+void Scaleform_Render_TreeShape_NodeData_ctor_ContextImpl(void* object, void** source);
 void Scaleform_Render_ContextImpl_Context_createEntryHelper(Holder* holder, void* object);
 
-void Scaleform_Render_ContextImpl_Context_CreateEntry_Render_TreeShape(Holder* holder, void** source)
+void Scaleform_Render_ContextImpl_Context_CreateEntry_TreeShape_NonlocalCloneArg(Holder* holder, void** source)
 {
     void* object = holder->allocator->unk50(0xa0, 0);
     if (object)
     {
         void* value = *source;
-        Scaleform_Render_TreeShape_NodeData_ctor_Render_TreeShape(object, &value);
+        Scaleform_Render_TreeShape_NodeData_ctor_ContextImpl(object, &value);
     }
     Scaleform_Render_ContextImpl_Context_createEntryHelper(holder, object);
 }
-}   // namespace ns_Scaleform_Render_ContextImpl_Context_CreateEntry_Render_TreeShape
+}   // namespace ns_Scaleform_Render_ContextImpl_Context_CreateEntry_TreeShape_NonlocalCloneArg
 
 // @f4 0x1421dfc70
-namespace ns_Scaleform_Render_ContextImpl_ContextData_ImplMixin_ctor_Render_TreeShape {
+namespace ns_Scaleform_Render_ContextImpl_ContextData_ImplMixin_ctor_TreeShape_NonlocalCloneArg {
 struct Object;
 struct Object2;
 
@@ -56,21 +56,21 @@ struct Object2
     void* m0; // +0x0
 };
 
-extern unsigned char Scaleform_Render_ContextImpl_ContextData_ImplMixin_vftable[];
-void Scaleform_Render_TreeNode_NodeData_ctor_Render_TreeNode(void*, void*);
+extern unsigned char Scaleform_Render_ContextImpl_ContextData_ImplMixin_vftable_TreeShape[];
+void Scaleform_Render_TreeNode_NodeData_ctor_NonlocalCloneArg(void*, void*);
 
-void* Scaleform_Render_ContextImpl_ContextData_ImplMixin_ctor_Render_TreeShape(Object2* apArg1, Object* apArg2)
+void* Scaleform_Render_ContextImpl_ContextData_ImplMixin_ctor_TreeShape_NonlocalCloneArg(Object2* apArg1, Object* apArg2)
 {
     void* tmp;
     tmp = apArg2->m0;
-    Scaleform_Render_TreeNode_NodeData_ctor_Render_TreeNode(apArg1, &tmp);
-    apArg1->m0 = Scaleform_Render_ContextImpl_ContextData_ImplMixin_vftable;
+    Scaleform_Render_TreeNode_NodeData_ctor_NonlocalCloneArg(apArg1, &tmp);
+    apArg1->m0 = Scaleform_Render_ContextImpl_ContextData_ImplMixin_vftable_TreeShape;
     return apArg1;
 }
-}   // namespace ns_Scaleform_Render_ContextImpl_ContextData_ImplMixin_ctor_Render_TreeShape
+}   // namespace ns_Scaleform_Render_ContextImpl_ContextData_ImplMixin_ctor_TreeShape_NonlocalCloneArg
 
 // @f4 0x1421dfd70
-namespace ns_Scaleform_Render_TreeShape_NodeData_ctor_Render_TreeShape {
+namespace ns_Scaleform_Render_TreeShape_NodeData_ctor_ContextImpl {
 namespace Scaleform {
 
 // src: modding community (Scaleform::Ptr: a reference to a refcounted object)
@@ -175,10 +175,10 @@ TreeShape::NodeData::NodeData(ContextImpl::NonlocalCloneArg<NodeData> src)
 
 }
 }
-}   // namespace ns_Scaleform_Render_TreeShape_NodeData_ctor_Render_TreeShape
+}   // namespace ns_Scaleform_Render_TreeShape_NodeData_ctor_ContextImpl
 
 // @f4 0x1421dfdf0
-namespace ns_Scaleform_Render_Scale9GridData_ctor_Scaleform_Render_Scale9GridData {
+namespace ns_Scaleform_Render_Scale9GridData_ctor_Render_TreeShape {
 extern char Scaleform_RefCountImplCore_vftable;
 extern char Scaleform_Render_Scale9GridData_vftable;
 
@@ -225,10 +225,10 @@ Scale9GridData* Scaleform_Render_Scale9GridData_ctor(Scale9GridData* self, const
     for (int i = 0; i < 8; ++i) self->ViewMtx.m[i] = that.ViewMtx.m[i];
     return self;
 }
-}   // namespace ns_Scaleform_Render_Scale9GridData_ctor_Scaleform_Render_Scale9GridData
+}   // namespace ns_Scaleform_Render_Scale9GridData_ctor_Render_TreeShape
 
 // @f4 0x1421dff00
-namespace ns_Scaleform_Render_Scale9GridData_ctor_void {
+namespace ns_Scaleform_Render_Scale9GridData_ctor_Render_TreeShape_2 {
 extern void* Scaleform_Render_Scale9GridData_vftable[];
 
 namespace Scaleform
@@ -256,10 +256,10 @@ namespace Scaleform
         }
     }
 }
-}   // namespace ns_Scaleform_Render_Scale9GridData_ctor_void
+}   // namespace ns_Scaleform_Render_Scale9GridData_ctor_Render_TreeShape_2
 
 // @f4 0x1421dff20
-namespace ns_Scaleform_Render_TransformArgs_ctor_Render_TreeShape {
+namespace ns_Scaleform_Render_TransformArgs_ctor_Matrix2x4 {
 struct Object;
 struct Object2;
 struct Object3;
@@ -395,7 +395,7 @@ Object2* Scaleform_Render_TransformArgs_ctor(Object2* apArg1, Object* apArg2, Ob
     apArg1->m8c = apArg2->m8c;
     return apArg1;
 }
-}   // namespace ns_Scaleform_Render_TransformArgs_ctor_Render_TreeShape
+}   // namespace ns_Scaleform_Render_TransformArgs_ctor_Matrix2x4
 
 // @f4 0x1421e0070
 namespace ns_Scaleform_Render_TreeCacheShape_ctor {
@@ -856,7 +856,7 @@ void* Scaleform_Render_SortKey_operator_assign(Object3* apArg1, Object* apArg2)
 }   // namespace ns_Scaleform_Render_SortKey_operator_assign
 
 // @f4 0x1421e0500
-namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_Render_TreeShape {
+namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_Scale9GridData {
 struct Object;
 
 struct Object
@@ -879,7 +879,7 @@ struct Object
 extern Object* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*, int);
 
-void* Scaleform_RefCountBase_scalar_deleting_dtor_Render_TreeShape(void* apArg1, int apArg2)
+void* Scaleform_RefCountBase_scalar_deleting_dtor_Scale9GridData(void* apArg1, int apArg2)
 {
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
@@ -888,7 +888,7 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_Render_TreeShape(void* apArg1,
     }
     return apArg1;
 }
-}   // namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_Render_TreeShape
+}   // namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_Scale9GridData
 
 // @f4 0x1421e0540
 namespace ns_Scaleform_Render_Scale9GridData_scalar_deleting_dtor {

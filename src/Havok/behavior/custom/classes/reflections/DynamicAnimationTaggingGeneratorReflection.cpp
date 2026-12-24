@@ -61,7 +61,7 @@ void* getVtableDynamicAnimationTaggingGenerator()
 // @f4 0x142b093a0
 namespace ns_init_DynamicAnimationTaggingGeneratorClass {
 extern char DynamicAnimationTaggingGeneratorClass[];
-extern char string_2182[];
+extern char str_DynamicAnimationTaggingGenerator[];
 extern char hkbGeneratorClass[];
 extern char DynamicAnimationTaggingGeneratorClass_Members[];
 extern char DynamicAnimationTaggingGenerator_Default[];
@@ -69,7 +69,7 @@ void hkClass_ctor(void*, void*, void*, unsigned int, unsigned __int64, unsigned 
 
 void init_DynamicAnimationTaggingGeneratorClass()
 {
-	hkClass_ctor(DynamicAnimationTaggingGeneratorClass, string_2182, hkbGeneratorClass, 0xa0, 0, 0, 0, 0, DynamicAnimationTaggingGeneratorClass_Members, 1, DynamicAnimationTaggingGenerator_Default, 0, 0, 1);
+	hkClass_ctor(DynamicAnimationTaggingGeneratorClass, str_DynamicAnimationTaggingGenerator, hkbGeneratorClass, 0xa0, 0, 0, 0, 0, DynamicAnimationTaggingGeneratorClass_Members, 1, DynamicAnimationTaggingGenerator_Default, 0, 0, 1);
 }
 }   // namespace ns_init_DynamicAnimationTaggingGeneratorClass
 
@@ -81,17 +81,17 @@ extern void (*DynamicAnimationTaggingGeneratorTypeInfo_m_finishLoadedObjectFunct
 extern void (*DynamicAnimationTaggingGeneratorTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* DynamicAnimationTaggingGeneratorTypeInfo_m_vtable;
 extern unsigned __int64 DynamicAnimationTaggingGeneratorTypeInfo_m_size;
-extern char string_2182[];
-extern char string_2183[];
-void* getVtableDynamicAnimationTaggingGenerator_DynamicAnimationTaggingGeneratorReflecti();
+extern char str_DynamicAnimationTaggingGenerator[];
+extern char str_DynamicAnimationTaggingGenerator_2[];
+void* getVtableDynamicAnimationTaggingGenerator();
 void finishLoadedObjectDynamicAnimationTaggingGenerator();
 void cleanupLoadedObjectDynamicAnimationTaggingGenerator();
 
 void init_DynamicAnimationTaggingGeneratorTypeInfo()
 {
-	void* pResult = getVtableDynamicAnimationTaggingGenerator_DynamicAnimationTaggingGeneratorReflecti();
-	DynamicAnimationTaggingGeneratorTypeInfo = string_2182;
-	DynamicAnimationTaggingGeneratorTypeInfo_m_scopedName = string_2183;
+	void* pResult = getVtableDynamicAnimationTaggingGenerator();
+	DynamicAnimationTaggingGeneratorTypeInfo = str_DynamicAnimationTaggingGenerator;
+	DynamicAnimationTaggingGeneratorTypeInfo_m_scopedName = str_DynamicAnimationTaggingGenerator_2;
 	DynamicAnimationTaggingGeneratorTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjectDynamicAnimationTaggingGenerator;
 	DynamicAnimationTaggingGeneratorTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjectDynamicAnimationTaggingGenerator;
 	DynamicAnimationTaggingGeneratorTypeInfo_m_vtable = pResult;

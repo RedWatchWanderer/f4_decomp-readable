@@ -11,27 +11,27 @@
 #include "TESForm.h"
 
 // @f4 0x1406a93d0
-namespace ns_lambda_3917b636_operator_call_BGSPackageData {
+namespace ns_BGSPackageData_lambda_3917b636_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_3917b636_operator_call_BGSPackageData(uint32_t* key, uint64_t* value) {
+bool BGSPackageData_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(&BSTSingletonSDMBase_pinstanceS_4->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_BGSPackageData
+}   // namespace ns_BGSPackageData_lambda_3917b636_operator_call
 
 // @f4 0x1406a9420
-namespace ns_lambda_4b841932_operator_call_BGSPackageData {
+namespace ns_BGSPackageData_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -51,47 +51,47 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS_4;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool lambda_4b841932_operator_call_BGSPackageData(void* unused, Record** recordSlot) {
+bool BGSPackageData_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_4;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_BGSPackageData
+}   // namespace ns_BGSPackageData_lambda_4b841932_operator_call
 
 // @f4 0x1406a9480
-namespace ns_lambda_799b7a45_operator_call {
+namespace ns_BGSPackageData_lambda_799b7a45_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_799b7a45_operator_call(Target** slot)
+int BGSPackageData_lambda_799b7a45_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_799b7a45_operator_call
+}   // namespace ns_BGSPackageData_lambda_799b7a45_operator_call
 
 // @f4 0x1406a94b0
-namespace ns_lambda_83efdad9_operator_call {
+namespace ns_BGSPackageData_lambda_83efdad9_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_83efdad9_operator_call(Target** slot)
+int BGSPackageData_lambda_83efdad9_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_83efdad9_operator_call
+}   // namespace ns_BGSPackageData_lambda_83efdad9_operator_call
 
 // @f4 0x1406a94d0
 namespace ns_BGSPackageDataValidationContext_ctor {
@@ -295,7 +295,7 @@ bool BGSPackageDataBool::Validate()
 // @f4 0x1406a96d0
 namespace ns_BGSPackageDataBool_QType {
 class BSFixedString;
-extern BSFixedString kPackageDataBoolTypeName_2;
+extern BSFixedString kPackageDataBoolTypeName;
 
 class BGSPackageDataBool {
 public:
@@ -305,7 +305,7 @@ public:
 // src: RTTI identifies the class. The static fixed string names the package data type.
 const BSFixedString& BGSPackageDataBool::GetTypeName() const
 {
-    return kPackageDataBoolTypeName_2;
+    return kPackageDataBoolTypeName;
 }
 }   // namespace ns_BGSPackageDataBool_QType
 
@@ -424,7 +424,7 @@ namespace ns_BGSPackageDataFloat_GetDescription {
 
 class BSString;
 
-extern const char string_16[];
+extern const char str_f[];
 
 int FormatBSString(BSString* str, const char* format, ...);
 
@@ -432,7 +432,7 @@ int FormatBSString(BSString* str, const char* format, ...);
 int BGSPackageDataFloat_GetDataAsString(void* obj, BSString* str)
 {
     float value = *(float*)((char*)obj + 0x10);
-    return FormatBSString(str, string_16, (double)value);
+    return FormatBSString(str, str_f, (double)value);
 }
 }   // namespace ns_BGSPackageDataFloat_GetDescription
 
@@ -494,7 +494,7 @@ namespace ns_BGSPackageDataInt_GetDescription {
 class BSString;
 int FormatBSString(BSString* out, const char* format, ...); // src: the import's mangled name
 
-extern const char string_15[]; // the format
+extern const char str_d[]; // the format
 
 // Reasoned: formats the value at 0x10 into a string.
 struct BGSPackageDataInt_GetDescription_Object
@@ -507,7 +507,7 @@ struct BGSPackageDataInt_GetDescription_Object
 
 int BGSPackageDataInt_GetDescription_Object::BGSPackageDataInt_GetDescription(BSString* out) const
 {
-    return FormatBSString(out, string_15, value);
+    return FormatBSString(out, str_d, value);
 }
 }   // namespace ns_BGSPackageDataInt_GetDescription
 
@@ -1225,14 +1225,14 @@ struct Object
 	unsigned __int64 u10;
 };
 
-extern void* BGSPackageDataLocationWrapper_vftable[];
-extern void* BGSPackageDataLocationWrapper_vftable_2[];
+extern void* BGSPackageDataLocationWrapper_vftable_IAIWorldLocationHandle[];
+extern void* BGSPackageDataLocationWrapper_vftable_IPackageData[];
 
 Object* BGSPackageDataLocationWrapper_ctor(Object* apThis, unsigned __int64 auiArg1)
 {
 	apThis->u10 = auiArg1;
-	apThis->pVtable = BGSPackageDataLocationWrapper_vftable;
-	apThis->pVtable8 = BGSPackageDataLocationWrapper_vftable_2;
+	apThis->pVtable = BGSPackageDataLocationWrapper_vftable_IAIWorldLocationHandle;
+	apThis->pVtable8 = BGSPackageDataLocationWrapper_vftable_IPackageData;
 	return apThis;
 }
 }   // namespace ns_BGSPackageDataLocationWrapper_ctor
@@ -1243,10 +1243,10 @@ typedef uint64_t (*StoredCallback1)(uint64_t);
 typedef void (*StoredCallback2)(uint64_t, uint64_t);
 extern uint8_t IPackageData_vftable[];
 extern uint8_t IAIWorldLocationHandle_vftable[];
-extern uint8_t BGSPackageDataLocationWrapper_vftable[];
-extern uint8_t BGSPackageDataLocationWrapper_vftable_2[];
-uint64_t BSTSingletonImplicit_QInstance_BGSAIWorldLocation();
-uint64_t BSTFactoryManager_GetFactory_BGSAIWorldLocation(uint64_t, uint64_t);
+extern uint8_t BGSPackageDataLocationWrapper_vftable_IAIWorldLocationHandle[];
+extern uint8_t BGSPackageDataLocationWrapper_vftable_IPackageData[];
+uint64_t BSTSingletonImplicit_QInstance_IAIWorldLocation();
+uint64_t BSTFactoryManager_GetFactory_IAIWorldLocation(uint64_t, uint64_t);
 
 void BGSPackageDataLocationWrapper_dtor(uint64_t *argument1)
 
@@ -1257,12 +1257,12 @@ void BGSPackageDataLocationWrapper_dtor(uint64_t *argument1)
   int64_t *value4;
 
   value1 = (int64_t *)argument1[2];
-  *argument1 = (uint64_t)BGSPackageDataLocationWrapper_vftable;
-  argument1[1] = (uint64_t)BGSPackageDataLocationWrapper_vftable_2;
+  *argument1 = (uint64_t)BGSPackageDataLocationWrapper_vftable_IAIWorldLocationHandle;
+  argument1[1] = (uint64_t)BGSPackageDataLocationWrapper_vftable_IPackageData;
   if (value1 != (int64_t *)0x0) {
     value2 = (*reinterpret_cast<const StoredCallback1*>((*value1 + 0xb8)))((uint64_t)(value1));
-    value3 = BSTSingletonImplicit_QInstance_BGSAIWorldLocation();
-    value4 = (int64_t *)BSTFactoryManager_GetFactory_BGSAIWorldLocation((uint64_t)(value3),(uint64_t)(value2));
+    value3 = BSTSingletonImplicit_QInstance_IAIWorldLocation();
+    value4 = (int64_t *)BSTFactoryManager_GetFactory_IAIWorldLocation((uint64_t)(value3),(uint64_t)(value2));
     if (value4 != (int64_t *)0x0) {
       (*reinterpret_cast<const StoredCallback2*>((*value4 + 0x10)))((uint64_t)(value4), (uint64_t)(value1));
     }
@@ -1316,8 +1316,8 @@ void BGSPackageDataLocationWrapper::Load()
 // @f4 0x1406aa060
 namespace ns_BGSPackageDataLocationWrapper_Copy {
 // Forward declarations for callee functions
-extern "C" void* BSTSingletonImplicit_QInstance_BGSAIWorldLocation();  // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance
-extern "C" void* __fastcall BSTFactoryManager_GetFactory_BGSAIWorldLocation(void* manager, void* type_name);  // BSTFactoryManager::GetFactory
+extern "C" void* BSTSingletonImplicit_QInstance_IAIWorldLocation();  // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance
+extern "C" void* __fastcall BSTFactoryManager_GetFactory_IAIWorldLocation(void* manager, void* type_name);  // BSTFactoryManager::GetFactory
 
 // IPackageData: base interface
 struct IPackageData
@@ -1361,8 +1361,8 @@ void __fastcall BGSPackageDataLocationWrapper_Copy(BGSPackageDataLocationWrapper
         {
             void** vtblLoc = pLocation->vtable;
             void* typeName = ((void*(__fastcall*)(IAIWorldLocation*))vtblLoc[23])(pLocation);
-            void* manager = BSTSingletonImplicit_QInstance_BGSAIWorldLocation();
-            void* factory = BSTFactoryManager_GetFactory_BGSAIWorldLocation(manager, typeName);
+            void* manager = BSTSingletonImplicit_QInstance_IAIWorldLocation();
+            void* factory = BSTFactoryManager_GetFactory_IAIWorldLocation(manager, typeName);
 
             if (factory != nullptr)
             {
@@ -1504,7 +1504,7 @@ void BGSPackageDataLocationWrapper::InitLoadGame()
 namespace ns_BGSPackageDataLocationWrapper_GetDescription {
 extern "C" int BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(void* bsString, const char* format, ...);
 extern "C" const char* BSFixedString_QString(void* self);
-extern "C" const char string_472[];
+extern "C" const char str_Wrapped_location_s[];
 
 struct Obj {
     uint64_t unk00;
@@ -1517,7 +1517,7 @@ extern "C" int BGSPackageDataLocationWrapper_GetDescription(Obj* self, void* bsS
     void** vtbl = *reinterpret_cast<void***>(inner);
     const char* name = reinterpret_cast<const char* (*)(void*)>(vtbl[0xB8 / 8])(inner);
     const char* resolved = BSFixedString_QString(const_cast<char*>(name));
-    return BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(bsString, string_472, resolved);
+    return BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(bsString, str_Wrapped_location_s, resolved);
 }
 }   // namespace ns_BGSPackageDataLocationWrapper_GetDescription
 
@@ -1713,7 +1713,7 @@ struct PackageTarget
 
 extern "C" uint32_t TESFile_GetTESChunk(TESFile* apFile);
 extern "C" bool TESFile_NextChunk(TESFile* apFile);
-extern "C" bool TESFile_GetChunkData_void_u_int(TESFile* apFile, void* apData, uint32_t auiSize);
+extern "C" bool TESFile_GetChunkData_uint(TESFile* apFile, void* apData, uint32_t auiSize);
 extern "C" PackageTarget* PackageTarget_ctor_PACK_TARG_FILE(PackageTarget* apTarget, PACK_TARG_FILE* apData);
 extern "C" PackageTarget* PackageTarget_ctor_PACK_TARG_FILE_ALT(PackageTarget* apTarget, PACK_TARG_FILE_ALT* apData);
 extern "C" void PackageTarget_dtor(PackageTarget* apTarget);
@@ -1735,7 +1735,7 @@ void BGSPackageDataTargetSelector::InternalLoad(TESFile* apFile)
     {
         PACK_TARG_FILE_ALT kData;
         memset(&kData, 0, sizeof(kData));
-        TESFile_GetChunkData_void_u_int(apFile, &kData, sizeof(kData));
+        TESFile_GetChunkData_uint(apFile, &kData, sizeof(kData));
         TESFile_NextChunk(apFile);
         PackageTarget kTemp;
         *pTarget = *PackageTarget_ctor_PACK_TARG_FILE_ALT(&kTemp, &kData);
@@ -1745,7 +1745,7 @@ void BGSPackageDataTargetSelector::InternalLoad(TESFile* apFile)
     {
         PACK_TARG_FILE kData;
         memset(&kData, 0, sizeof(kData));
-        TESFile_GetChunkData_void_u_int(apFile, &kData, sizeof(kData));
+        TESFile_GetChunkData_uint(apFile, &kData, sizeof(kData));
         TESFile_NextChunk(apFile);
         PackageTarget kTemp;
         *pTarget = *PackageTarget_ctor_PACK_TARG_FILE(&kTemp, &kData);
@@ -1772,7 +1772,7 @@ struct Binding {
   Factory *factory;
   Binding *next;
 };
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned *, const char *, unsigned);
+extern void BSCRC32_GenerateCRC_uint64(unsigned *, const char *, unsigned);
 struct Registry {
   void *allocator;
   unsigned state, capacity, freeCount, nextFree;
@@ -1781,7 +1781,7 @@ struct Registry {
   Binding *entries;
   Binding *find(const char *const &key) {
     unsigned hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, key, 0);
     if (entries) {
       Binding *entry = entries + (hash & (capacity - 1));
       if (entry && entry->next) {
@@ -1806,9 +1806,9 @@ struct Registry {
       result = entry->factory->getValue();
   }
 };
-extern Registry *BSTSingletonImplicit_QInstance_BGSNamedPackageData();
-extern const char *kPackageDataRefTypeName_2, *kPackageDataIntTypeName_2, *kPackageDataFloatTypeName_2,
-    *kPackageDataBoolTypeName_2;
+extern Registry *BSTSingletonImplicit_QInstance_IPackageData();
+extern const char *kPackageDataRefTypeName_2, *kPackageDataIntTypeName, *kPackageDataFloatTypeName,
+    *kPackageDataBoolTypeName;
 struct ValueList {
   void *state[4];
   void BGSPackageDataList_ctor();
@@ -1820,17 +1820,17 @@ void UnitTestBGSPackageDataFactory() {
   ValueList list;
   list.BGSPackageDataList_ctor();
   ValueInterface *value = 0;
-  BSTSingletonImplicit_QInstance_BGSNamedPackageData()->lookup(kPackageDataRefTypeName_2, value);
+  BSTSingletonImplicit_QInstance_IPackageData()->lookup(kPackageDataRefTypeName_2, value);
   ReferenceValue *reference = static_cast<ReferenceValue *>(value);
   list.BGSPackageDataList_Add(static_cast<ValueInterface *>(reference), 255);
   ValueInterface *integer = 0;
-  BSTSingletonImplicit_QInstance_BGSNamedPackageData()->lookup(kPackageDataIntTypeName_2, integer);
+  BSTSingletonImplicit_QInstance_IPackageData()->lookup(kPackageDataIntTypeName, integer);
   list.BGSPackageDataList_Add(integer, 255);
   ValueInterface *number = 0;
-  BSTSingletonImplicit_QInstance_BGSNamedPackageData()->lookup(kPackageDataFloatTypeName_2, number);
+  BSTSingletonImplicit_QInstance_IPackageData()->lookup(kPackageDataFloatTypeName, number);
   list.BGSPackageDataList_Add(number, 255);
   ValueInterface *boolean = 0;
-  BSTSingletonImplicit_QInstance_BGSNamedPackageData()->lookup(kPackageDataBoolTypeName_2, boolean);
+  BSTSingletonImplicit_QInstance_IPackageData()->lookup(kPackageDataBoolTypeName, boolean);
   list.BGSPackageDataList_Add(boolean, 255);
   list.BGSPackageDataList_DeleteData();
   list.BGSPackageDataList_dtor();
@@ -1838,47 +1838,47 @@ void UnitTestBGSPackageDataFactory() {
 }   // namespace ns_UnitTestBGSPackageDataFactory
 
 // @f4 0x1406aa600
-namespace ns_lambda_ab0418bf_operator_call {
+namespace ns_BGSPackageData_lambda_ab0418bf_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_ab0418bf_operator_call(uint32_t* key, uint64_t* value) {
+bool BGSPackageData_lambda_ab0418bf_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_ab0418bf_operator_call
+}   // namespace ns_BGSPackageData_lambda_ab0418bf_operator_call
 
 // @f4 0x1406aa680
-namespace ns_lambda_7d4d007a_operator_call {
+namespace ns_BGSPackageData_lambda_7d4d007a_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_7d4d007a_operator_call(uint32_t* key, uint64_t* value) {
+bool BGSPackageData_lambda_7d4d007a_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(&BSTSingletonSDMBase_pinstanceS_2->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_7d4d007a_operator_call
+}   // namespace ns_BGSPackageData_lambda_7d4d007a_operator_call
 
 // @f4 0x1406aa730
-namespace ns_lambda_d1926287_operator_call {
+namespace ns_BGSPackageData_lambda_d1926287_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -1898,24 +1898,24 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool lambda_d1926287_operator_call(void* unused, Record** recordSlot) {
+bool BGSPackageData_lambda_d1926287_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_d1926287_operator_call
+}   // namespace ns_BGSPackageData_lambda_d1926287_operator_call
 
 // @f4 0x1406aa780
-namespace ns_lambda_d1926287_helper_func_cdecl {
+namespace ns_BGSPackageData_lambda_d1926287_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1923,53 +1923,53 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_d1926287_helper_func_cdecl(ManagedObject* const& object)
+bool BGSPackageData_lambda_d1926287_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_d1926287_helper_func_cdecl
+}   // namespace ns_BGSPackageData_lambda_d1926287_helper_func_cdecl
 
 // @f4 0x1406aa800
-namespace ns_lambda_3afa466a_operator_call {
+namespace ns_BGSPackageData_lambda_3afa466a_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_3afa466a_operator_call(void*, void** handle)
+bool BGSPackageData_lambda_3afa466a_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_3afa466a_operator_call
+}   // namespace ns_BGSPackageData_lambda_3afa466a_operator_call
 
 // @f4 0x1406aa820
-namespace ns_lambda_3afa466a_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSPackageData_lambda_3afa466a_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_3afa466a_helper_func_cdecl(void* const& item)
+bool BGSPackageData_lambda_3afa466a_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_3afa466a_helper_func_cdecl
+}   // namespace ns_BGSPackageData_lambda_3afa466a_helper_func_cdecl
 
 // @f4 0x1406aa8b0
-namespace ns_lambda_e0539b55_operator_call {
+namespace ns_BGSPackageData_lambda_e0539b55_operator_call {
 class TESForm;
 class FormEntryArray;
 
@@ -1994,10 +1994,10 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& entry
     }
     return 1;
 }
-}   // namespace ns_lambda_e0539b55_operator_call
+}   // namespace ns_BGSPackageData_lambda_e0539b55_operator_call
 
 // @f4 0x1406aa8f0
-namespace ns_lambda_8502e2d7_operator_call {
+namespace ns_BGSPackageData_lambda_8502e2d7_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* object);
 
 struct Holder
@@ -2007,21 +2007,21 @@ struct Holder
 
 struct Visitor
 {
-    uint32_t lambda_8502e2d7_operator_call();
+    uint32_t BGSPackageData_lambda_8502e2d7_operator_call();
 
     Holder* holder; // 0x00
 };
 
 // Processes the held object; always asks to continue.
-uint32_t Visitor::lambda_8502e2d7_operator_call()
+uint32_t Visitor::BGSPackageData_lambda_8502e2d7_operator_call()
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(holder->object);
     return 1;
 }
-}   // namespace ns_lambda_8502e2d7_operator_call
+}   // namespace ns_BGSPackageData_lambda_8502e2d7_operator_call
 
 // @f4 0x1406aa930
-namespace ns_lambda_79b180f1_operator_call {
+namespace ns_BGSPackageData_lambda_79b180f1_operator_call {
 // The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
 struct Form {
     char unknown000[0x1a];
@@ -2039,16 +2039,16 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int lambda_79b180f1_operator_call(TypeMatcher* matcher, Form** slot)
+int BGSPackageData_lambda_79b180f1_operator_call(TypeMatcher* matcher, Form** slot)
 {
     if ((*slot)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
     return 1;
 }
-}   // namespace ns_lambda_79b180f1_operator_call
+}   // namespace ns_BGSPackageData_lambda_79b180f1_operator_call
 
 // @f4 0x1406aa990
-namespace ns_BSTScatterTableKernel_SetAt_BGSPackageData {
+namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData {
 // BSFixedString: a pooled engine string, one pointer wide; the copy constructor is bound by name.
 class BSFixedString
 {
@@ -2073,10 +2073,10 @@ struct ScatterEntry
 };
 
 // CRC-32 of a 64-bit value into a_result.
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned int* a_result, unsigned long long a_value, unsigned int a_seed);
+void BSCRC32_GenerateCRC_uint64(unsigned int* a_result, unsigned long long a_value, unsigned int a_seed);
 
 // Builds an entry in place (null-tested) from its next link, key and value.
-void BSTScatterTableKernel_ConstructEntry_BGSPackageData(ScatterEntry* a_entry, ScatterEntry* a_next, const BSFixedString& a_key, void* const& a_value);
+void BSTScatterTableKernel_ConstructEntry_IPackageData(ScatterEntry* a_entry, ScatterEntry* a_next, const BSFixedString& a_key, void* const& a_value);
 
 struct ScatterTable
 {
@@ -2086,7 +2086,7 @@ struct ScatterTable
 	uint32_t m_lastFree;           // 0C
 	ScatterEntry* m_eolPtr;   // 10
 
-	ScatterEntry* BSTScatterTableKernel_GetNewEntry_BGSPackageData(ScatterEntry* a_entries);
+	ScatterEntry* BSTScatterTableKernel_GetNewEntry_IPackageData(ScatterEntry* a_entries);
 
 	// The entry holding the key in the chain that starts at a_start, or null.
 	ScatterEntry* Find(ScatterEntry* a_start, const BSFixedString& a_key) const
@@ -2100,11 +2100,11 @@ struct ScatterTable
 		} while (iter != m_eolPtr);
 		return 0;
 	}
-	bool BSTScatterTableKernel_SetAt_BGSPackageData(ScatterEntry* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value);
+	bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData(ScatterEntry* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value);
 };
 
 // Inserts or overwrites the value for a key whose hash is given; moves an entry that sits outside its own chain.
-bool ScatterTable::BSTScatterTableKernel_SetAt_BGSPackageData(ScatterEntry* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value)
+bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData(ScatterEntry* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value)
 {
 	bool inserted = false;
 	if (a_entries) {
@@ -2119,13 +2119,13 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BGSPackageData(ScatterEntry* a_en
 				found->m_value = a_value;
 				inserted = true;
 			} else {
-				ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSPackageData(a_entries);
+				ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_IPackageData(a_entries);
 				if (freeEntry) {
 					unsigned int hash;
-					BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, (unsigned long long)entry->m_key.m_data, 0);
+					BSCRC32_GenerateCRC_uint64(&hash, (unsigned long long)entry->m_key.m_data, 0);
 					ScatterEntry* home = &a_entries[hash & (m_size - 1)];
 					if (entry == home) {
-						BSTScatterTableKernel_ConstructEntry_BGSPackageData(freeEntry, entry->m_next, a_key, a_value);
+						BSTScatterTableKernel_ConstructEntry_IPackageData(freeEntry, entry->m_next, a_key, a_value);
 						entry->m_next = freeEntry;
 					} else {
 						ScatterEntry* prev = home;
@@ -2134,7 +2134,7 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BGSPackageData(ScatterEntry* a_en
 						}
 						memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
 						prev->m_next = freeEntry;
-						BSTScatterTableKernel_ConstructEntry_BGSPackageData(entry, m_eolPtr, a_key, a_value);
+						BSTScatterTableKernel_ConstructEntry_IPackageData(entry, m_eolPtr, a_key, a_value);
 					}
 					inserted = true;
 				}
@@ -2143,11 +2143,11 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BGSPackageData(ScatterEntry* a_en
 	}
 	return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSPackageData
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData
 
 // @f4 0x1406aab00
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSPackageData {
-// BSTScatterTableBase_SetAtImpl_BGSPackageData: inserts a string key and its value into a scatter table that keeps its entries in a fixed block
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData {
+// BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData: inserts a string key and its value into a scatter table that keeps its entries in a fixed block
 // inside the table, growing the table until the insertion succeeds. The key is hashed by its string pointer.
 
 typedef unsigned int uint32_t;
@@ -2160,12 +2160,12 @@ public:
     const char* _data;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, const void* key, uint32_t seed);  // the engine's hash of a 64-bit key
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const void* key, uint32_t seed);  // the engine's hash of a 64-bit key
 
 inline uint32_t HashKey(const BSFixedString& key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key._data, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, key._data, 0);
     return hash;
 }
 
@@ -2183,99 +2183,99 @@ public:
 
     // Inserts into a table with room; false when it has none. The last argument is a one-byte out flag that
     // this callee leaves unset.
-    bool BSTScatterTableKernel_SetAt_BGSPackageData(Entry* table, uint32_t hash, const BSFixedString& key, const uint64_t& value, bool& flag);
-    void BSTScatterTableBase_Rehash_BGSPackageData();  // grows the table
-    void BSTScatterTableBase_SetAtImpl_BGSPackageData(const BSFixedString& key, const uint64_t& value, bool& flag);
+    bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData(Entry* table, uint32_t hash, const BSFixedString& key, const uint64_t& value, bool& flag);
+    void BSTScatterTableBase_Rehash_IPackageData();  // grows the table
+    void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData(const BSFixedString& key, const uint64_t& value, bool& flag);
 
     unsigned char unknown000[0x1818];
     Entry* entries;
 };
 
-void ScatterTable::BSTScatterTableBase_SetAtImpl_BGSPackageData(const BSFixedString& key, const uint64_t& value, bool& flag)
+void ScatterTable::BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData(const BSFixedString& key, const uint64_t& value, bool& flag)
 {
     uint32_t hash = HashKey(key);
-    while (!BSTScatterTableKernel_SetAt_BGSPackageData(entries, hash, key, value, flag))
-        BSTScatterTableBase_Rehash_BGSPackageData();
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData(entries, hash, key, value, flag))
+        BSTScatterTableBase_Rehash_IPackageData();
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSPackageData
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData
 
 // @f4 0x1406aaba0
-namespace ns_AutoRegisterCreator_ctor_BGSPackageData {
+namespace ns_AutoRegisterCreator_ctor_BGSPackageDataBool {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSPackageDataBool, IPackageData>, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
-extern const void* const AutoRegisterFactory_vftable_23;
+extern const void* const AutoRegisterFactory_vftable_BGSPackageDataBool;
 // vtable of AutoRegisterCreator<BGSPackageDataBool, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
-extern const void* const AutoRegisterCreator_vftable_22;
+extern const void* const AutoRegisterCreator_vftable_BGSPackageDataBool;
 
 class BSFixedString;
 
-void* BSTSingletonImplicit_QInstance_BGSNamedPackageData();
-void BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_IPackageData(void* creators, const BSFixedString& key, const void* const* creator);
+void* BSTSingletonImplicit_QInstance_IPackageData();
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(void* creators, const BSFixedString& key, const void* const* creator);
 
 // src: RTTI AutoRegisterCreator<BGSPackageDataBool, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
 // (constructor): the AutoRegisterFactory base registers the creator under its key with the IPackageData
 // factory manager, then the derived vtable is installed.
 const void** AutoRegisterCreator_BGSPackageDataBool(const void** creator, const BSFixedString& key)
 {
-    *creator = &AutoRegisterFactory_vftable_23;
+    *creator = &AutoRegisterFactory_vftable_BGSPackageDataBool;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_IPackageData(static_cast<char*>(BSTSingletonImplicit_QInstance_BGSNamedPackageData()) + 8, key, &self);
-    *creator = &AutoRegisterCreator_vftable_22;
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(static_cast<char*>(BSTSingletonImplicit_QInstance_IPackageData()) + 8, key, &self);
+    *creator = &AutoRegisterCreator_vftable_BGSPackageDataBool;
     return creator;
 }
-}   // namespace ns_AutoRegisterCreator_ctor_BGSPackageData
+}   // namespace ns_AutoRegisterCreator_ctor_BGSPackageDataBool
 
 // @f4 0x1406aabf0
-namespace ns_AutoRegisterCreator_ctor_BGSPackageData_2 {
+namespace ns_AutoRegisterCreator_ctor_BGSPackageDataFloat {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSPackageDataFloat, IPackageData>, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
-extern const void* const AutoRegisterFactory_vftable_21;
+extern const void* const AutoRegisterFactory_vftable_BGSPackageDataFloat;
 // vtable of AutoRegisterCreator<BGSPackageDataFloat, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
-extern const void* const AutoRegisterCreator_vftable_20;
+extern const void* const AutoRegisterCreator_vftable_BGSPackageDataFloat;
 
 class BSFixedString;
 
-void* BSTSingletonImplicit_QInstance_BGSNamedPackageData();
-void BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_IPackageData(void* creators, const BSFixedString& key, const void* const* creator);
+void* BSTSingletonImplicit_QInstance_IPackageData();
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(void* creators, const BSFixedString& key, const void* const* creator);
 
 // src: RTTI AutoRegisterCreator<BGSPackageDataFloat, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
 // (constructor): the AutoRegisterFactory base registers the creator under its key with the IPackageData
 // factory manager, then the derived vtable is installed.
 const void** AutoRegisterCreator_BGSPackageDataFloat(const void** creator, const BSFixedString& key)
 {
-    *creator = &AutoRegisterFactory_vftable_21;
+    *creator = &AutoRegisterFactory_vftable_BGSPackageDataFloat;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_IPackageData(static_cast<char*>(BSTSingletonImplicit_QInstance_BGSNamedPackageData()) + 8, key, &self);
-    *creator = &AutoRegisterCreator_vftable_20;
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(static_cast<char*>(BSTSingletonImplicit_QInstance_IPackageData()) + 8, key, &self);
+    *creator = &AutoRegisterCreator_vftable_BGSPackageDataFloat;
     return creator;
 }
-}   // namespace ns_AutoRegisterCreator_ctor_BGSPackageData_2
+}   // namespace ns_AutoRegisterCreator_ctor_BGSPackageDataFloat
 
 // @f4 0x1406aac40
-namespace ns_AutoRegisterCreator_ctor_BGSPackageData_3 {
+namespace ns_AutoRegisterCreator_ctor_BGSPackageDataInt {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSPackageDataInt, IPackageData>, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
-extern const void* const AutoRegisterFactory_vftable_22;
+extern const void* const AutoRegisterFactory_vftable_BGSPackageDataInt;
 // vtable of AutoRegisterCreator<BGSPackageDataInt, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
-extern const void* const AutoRegisterCreator_vftable_21;
+extern const void* const AutoRegisterCreator_vftable_BGSPackageDataInt;
 
 class BSFixedString;
 
-void* BSTSingletonImplicit_QInstance_BGSNamedPackageData();
-void BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_IPackageData(void* creators, const BSFixedString& key, const void* const* creator);
+void* BSTSingletonImplicit_QInstance_IPackageData();
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(void* creators, const BSFixedString& key, const void* const* creator);
 
 // src: RTTI AutoRegisterCreator<BGSPackageDataInt, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
 // (constructor): the AutoRegisterFactory base registers the creator under its key with the IPackageData
 // factory manager, then the derived vtable is installed.
 const void** AutoRegisterCreator_BGSPackageDataInt(const void** creator, const BSFixedString& key)
 {
-    *creator = &AutoRegisterFactory_vftable_22;
+    *creator = &AutoRegisterFactory_vftable_BGSPackageDataInt;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_IPackageData(static_cast<char*>(BSTSingletonImplicit_QInstance_BGSNamedPackageData()) + 8, key, &self);
-    *creator = &AutoRegisterCreator_vftable_21;
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(static_cast<char*>(BSTSingletonImplicit_QInstance_IPackageData()) + 8, key, &self);
+    *creator = &AutoRegisterCreator_vftable_BGSPackageDataInt;
     return creator;
 }
-}   // namespace ns_AutoRegisterCreator_ctor_BGSPackageData_3
+}   // namespace ns_AutoRegisterCreator_ctor_BGSPackageDataInt
 
 // @f4 0x1406aac90
-namespace ns_AutoRegisterCreator_ctor_BGSPackageData_4 {
+namespace ns_AutoRegisterCreator_ctor_BGSPackageDataLocation {
 struct FixedString;
 struct Creator
 {
@@ -2292,248 +2292,248 @@ struct FactoryManager
     }
 };
 
-extern const void* AutoRegisterFactory_vftable_18;
-extern const void* AutoRegisterCreator_vftable_17;
-FactoryManager* BSTSingletonImplicit_QInstance_BGSNamedPackageData();
-void BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_IPackageData(CreatorTable* table, const FixedString* name, Creator* const* creator);
+extern const void* AutoRegisterFactory_vftable_BGSPackageDataLocation;
+extern const void* AutoRegisterCreator_vftable_BGSPackageDataLocation;
+FactoryManager* BSTSingletonImplicit_QInstance_IPackageData();
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(CreatorTable* table, const FixedString* name, Creator* const* creator);
 
-Creator* AutoRegisterCreator_ctor_BGSPackageData(Creator* creator, const FixedString* name)
+Creator* AutoRegisterCreator_ctor_BGSPackageDataLocation(Creator* creator, const FixedString* name)
 {
-    creator->dispatch = &AutoRegisterFactory_vftable_18;
+    creator->dispatch = &AutoRegisterFactory_vftable_BGSPackageDataLocation;
     Creator* registration = creator;
-    FactoryManager* manager = BSTSingletonImplicit_QInstance_BGSNamedPackageData();
-    BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_IPackageData(manager->Table(), name, &registration);
-    creator->dispatch = &AutoRegisterCreator_vftable_17;
+    FactoryManager* manager = BSTSingletonImplicit_QInstance_IPackageData();
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(manager->Table(), name, &registration);
+    creator->dispatch = &AutoRegisterCreator_vftable_BGSPackageDataLocation;
     return creator;
 }
-}   // namespace ns_AutoRegisterCreator_ctor_BGSPackageData_4
+}   // namespace ns_AutoRegisterCreator_ctor_BGSPackageDataLocation
 
 // @f4 0x1406aace0
-namespace ns_AutoRegisterCreator_ctor_BGSPackageData_5 {
+namespace ns_AutoRegisterCreator_ctor_BGSPackageDataLocationWrapper {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSPackageDataLocationWrapper, IPackageData>, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
-extern const void* const AutoRegisterFactory_vftable_24;
+extern const void* const AutoRegisterFactory_vftable_BGSPackageDataLocationWrapper;
 // vtable of AutoRegisterCreator<BGSPackageDataLocationWrapper, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
-extern const void* const AutoRegisterCreator_vftable_23;
+extern const void* const AutoRegisterCreator_vftable_BGSPackageDataLocationWrapper;
 
 class BSFixedString;
 
-void* BSTSingletonImplicit_QInstance_BGSNamedPackageData();
-void BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_IPackageData(void* creators, const BSFixedString& key, const void* const* creator);
+void* BSTSingletonImplicit_QInstance_IPackageData();
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(void* creators, const BSFixedString& key, const void* const* creator);
 
 // src: RTTI AutoRegisterCreator<BGSPackageDataLocationWrapper, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
 // (constructor): the AutoRegisterFactory base registers the creator under its key with the IPackageData
 // factory manager, then the derived vtable is installed.
 const void** AutoRegisterCreator_BGSPackageDataLocationWrapper(const void** creator, const BSFixedString& key)
 {
-    *creator = &AutoRegisterFactory_vftable_24;
+    *creator = &AutoRegisterFactory_vftable_BGSPackageDataLocationWrapper;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_IPackageData(static_cast<char*>(BSTSingletonImplicit_QInstance_BGSNamedPackageData()) + 8, key, &self);
-    *creator = &AutoRegisterCreator_vftable_23;
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(static_cast<char*>(BSTSingletonImplicit_QInstance_IPackageData()) + 8, key, &self);
+    *creator = &AutoRegisterCreator_vftable_BGSPackageDataLocationWrapper;
     return creator;
 }
-}   // namespace ns_AutoRegisterCreator_ctor_BGSPackageData_5
+}   // namespace ns_AutoRegisterCreator_ctor_BGSPackageDataLocationWrapper
 
 // @f4 0x1406aad30
-namespace ns_AutoRegisterCreator_ctor_BGSPackageData_6 {
+namespace ns_AutoRegisterCreator_ctor_BGSPackageDataRefOLD {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSPackageDataRefOLD, IPackageData>, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
-extern const void* const AutoRegisterFactory_vftable_20;
+extern const void* const AutoRegisterFactory_vftable_BGSPackageDataRefOLD;
 // vtable of AutoRegisterCreator<BGSPackageDataRefOLD, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
-extern const void* const AutoRegisterCreator_vftable_19;
+extern const void* const AutoRegisterCreator_vftable_BGSPackageDataRefOLD;
 
 class BSFixedString;
 
-void* BSTSingletonImplicit_QInstance_BGSNamedPackageData();
-void BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_IPackageData(void* creators, const BSFixedString& key, const void* const* creator);
+void* BSTSingletonImplicit_QInstance_IPackageData();
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(void* creators, const BSFixedString& key, const void* const* creator);
 
 // src: RTTI AutoRegisterCreator<BGSPackageDataRefOLD, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
 // (constructor): the AutoRegisterFactory base registers the creator under its key with the IPackageData
 // factory manager, then the derived vtable is installed.
 const void** AutoRegisterCreator_BGSPackageDataRefOLD(const void** creator, const BSFixedString& key)
 {
-    *creator = &AutoRegisterFactory_vftable_20;
+    *creator = &AutoRegisterFactory_vftable_BGSPackageDataRefOLD;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_IPackageData(static_cast<char*>(BSTSingletonImplicit_QInstance_BGSNamedPackageData()) + 8, key, &self);
-    *creator = &AutoRegisterCreator_vftable_19;
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(static_cast<char*>(BSTSingletonImplicit_QInstance_IPackageData()) + 8, key, &self);
+    *creator = &AutoRegisterCreator_vftable_BGSPackageDataRefOLD;
     return creator;
 }
-}   // namespace ns_AutoRegisterCreator_ctor_BGSPackageData_6
+}   // namespace ns_AutoRegisterCreator_ctor_BGSPackageDataRefOLD
 
 // @f4 0x1406aad80
-namespace ns_AutoRegisterCreator_ctor_BGSPackageData_7 {
+namespace ns_AutoRegisterCreator_ctor_BGSPackageDataTargetSelector {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSPackageDataTargetSelector, IPackageData>, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
-extern const void* const AutoRegisterFactory_vftable_19;
+extern const void* const AutoRegisterFactory_vftable_BGSPackageDataTargetSelector;
 // vtable of AutoRegisterCreator<BGSPackageDataTargetSelector, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
-extern const void* const AutoRegisterCreator_vftable_18;
+extern const void* const AutoRegisterCreator_vftable_BGSPackageDataTargetSelector;
 
 class BSFixedString;
 
-void* BSTSingletonImplicit_QInstance_BGSNamedPackageData();
-void BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_IPackageData(void* creators, const BSFixedString& key, const void* const* creator);
+void* BSTSingletonImplicit_QInstance_IPackageData();
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(void* creators, const BSFixedString& key, const void* const* creator);
 
 // src: RTTI AutoRegisterCreator<BGSPackageDataTargetSelector, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
 // (constructor): the AutoRegisterFactory base registers the creator under its key with the IPackageData
 // factory manager, then the derived vtable is installed.
 const void** AutoRegisterCreator_BGSPackageDataTargetSelector(const void** creator, const BSFixedString& key)
 {
-    *creator = &AutoRegisterFactory_vftable_19;
+    *creator = &AutoRegisterFactory_vftable_BGSPackageDataTargetSelector;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_IPackageData(static_cast<char*>(BSTSingletonImplicit_QInstance_BGSNamedPackageData()) + 8, key, &self);
-    *creator = &AutoRegisterCreator_vftable_18;
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(static_cast<char*>(BSTSingletonImplicit_QInstance_IPackageData()) + 8, key, &self);
+    *creator = &AutoRegisterCreator_vftable_BGSPackageDataTargetSelector;
     return creator;
 }
-}   // namespace ns_AutoRegisterCreator_ctor_BGSPackageData_7
+}   // namespace ns_AutoRegisterCreator_ctor_BGSPackageDataTargetSelector
 
 // @f4 0x1406aadd0
-namespace ns_AutoRegisterFactory_ctor_BGSPackageData {
+namespace ns_AutoRegisterFactory_ctor_BGSPackageDataBool {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSPackageDataBool, IPackageData>, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
-extern const void* const AutoRegisterFactory_vftable_23;
+extern const void* const AutoRegisterFactory_vftable_BGSPackageDataBool;
 
 class BSFixedString;
 
-void* BSTSingletonImplicit_QInstance_BGSNamedPackageData();
-void BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_IPackageData(void* creators, const BSFixedString& key, const void* const* creator);
+void* BSTSingletonImplicit_QInstance_IPackageData();
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(void* creators, const BSFixedString& key, const void* const* creator);
 
 // src: RTTI AutoRegisterFactory<BSTDerivedCreator<BGSPackageDataBool, IPackageData>, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
 // (constructor): registers the creator under its key with the IPackageData factory manager.
 const void** AutoRegisterFactory_BGSPackageDataBool(const void** creator, const BSFixedString& key)
 {
-    *creator = &AutoRegisterFactory_vftable_23;
+    *creator = &AutoRegisterFactory_vftable_BGSPackageDataBool;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_IPackageData(static_cast<char*>(BSTSingletonImplicit_QInstance_BGSNamedPackageData()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(static_cast<char*>(BSTSingletonImplicit_QInstance_IPackageData()) + 8, key, &self);
     return creator;
 }
-}   // namespace ns_AutoRegisterFactory_ctor_BGSPackageData
+}   // namespace ns_AutoRegisterFactory_ctor_BGSPackageDataBool
 
 // @f4 0x1406aae20
-namespace ns_AutoRegisterFactory_ctor_BGSPackageData_2 {
+namespace ns_AutoRegisterFactory_ctor_BGSPackageDataFloat {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSPackageDataFloat, IPackageData>, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
-extern const void* const AutoRegisterFactory_vftable_21;
+extern const void* const AutoRegisterFactory_vftable_BGSPackageDataFloat;
 
 class BSFixedString;
 
-void* BSTSingletonImplicit_QInstance_BGSNamedPackageData();
-void BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_IPackageData(void* creators, const BSFixedString& key, const void* const* creator);
+void* BSTSingletonImplicit_QInstance_IPackageData();
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(void* creators, const BSFixedString& key, const void* const* creator);
 
 // src: RTTI AutoRegisterFactory<BSTDerivedCreator<BGSPackageDataFloat, IPackageData>, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
 // (constructor): registers the creator under its key with the IPackageData factory manager.
 const void** AutoRegisterFactory_BGSPackageDataFloat(const void** creator, const BSFixedString& key)
 {
-    *creator = &AutoRegisterFactory_vftable_21;
+    *creator = &AutoRegisterFactory_vftable_BGSPackageDataFloat;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_IPackageData(static_cast<char*>(BSTSingletonImplicit_QInstance_BGSNamedPackageData()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(static_cast<char*>(BSTSingletonImplicit_QInstance_IPackageData()) + 8, key, &self);
     return creator;
 }
-}   // namespace ns_AutoRegisterFactory_ctor_BGSPackageData_2
+}   // namespace ns_AutoRegisterFactory_ctor_BGSPackageDataFloat
 
 // @f4 0x1406aae70
-namespace ns_AutoRegisterFactory_ctor_BGSPackageData_3 {
+namespace ns_AutoRegisterFactory_ctor_BGSPackageDataInt {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSPackageDataInt, IPackageData>, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
-extern const void* const AutoRegisterFactory_vftable_22;
+extern const void* const AutoRegisterFactory_vftable_BGSPackageDataInt;
 
 class BSFixedString;
 
-void* BSTSingletonImplicit_QInstance_BGSNamedPackageData();
-void BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_IPackageData(void* creators, const BSFixedString& key, const void* const* creator);
+void* BSTSingletonImplicit_QInstance_IPackageData();
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(void* creators, const BSFixedString& key, const void* const* creator);
 
 // src: RTTI AutoRegisterFactory<BSTDerivedCreator<BGSPackageDataInt, IPackageData>, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
 // (constructor): registers the creator under its key with the IPackageData factory manager.
 const void** AutoRegisterFactory_BGSPackageDataInt(const void** creator, const BSFixedString& key)
 {
-    *creator = &AutoRegisterFactory_vftable_22;
+    *creator = &AutoRegisterFactory_vftable_BGSPackageDataInt;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_IPackageData(static_cast<char*>(BSTSingletonImplicit_QInstance_BGSNamedPackageData()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(static_cast<char*>(BSTSingletonImplicit_QInstance_IPackageData()) + 8, key, &self);
     return creator;
 }
-}   // namespace ns_AutoRegisterFactory_ctor_BGSPackageData_3
+}   // namespace ns_AutoRegisterFactory_ctor_BGSPackageDataInt
 
 // @f4 0x1406aaec0
-namespace ns_AutoRegisterFactory_ctor_BGSPackageData_4 {
+namespace ns_AutoRegisterFactory_ctor_BGSPackageDataLocation {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSPackageDataLocation, IPackageData>, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
-extern const void* const AutoRegisterFactory_vftable_18;
+extern const void* const AutoRegisterFactory_vftable_BGSPackageDataLocation;
 
 class BSFixedString;
 
-void* BSTSingletonImplicit_QInstance_BGSNamedPackageData();
-void BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_IPackageData(void* creators, const BSFixedString& key, const void* const* creator);
+void* BSTSingletonImplicit_QInstance_IPackageData();
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(void* creators, const BSFixedString& key, const void* const* creator);
 
 // src: RTTI AutoRegisterFactory<BSTDerivedCreator<BGSPackageDataLocation, IPackageData>, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
 // (constructor): registers the creator under its key with the IPackageData factory manager.
 const void** AutoRegisterFactory_BGSPackageDataLocation(const void** creator, const BSFixedString& key)
 {
-    *creator = &AutoRegisterFactory_vftable_18;
+    *creator = &AutoRegisterFactory_vftable_BGSPackageDataLocation;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_IPackageData(static_cast<char*>(BSTSingletonImplicit_QInstance_BGSNamedPackageData()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(static_cast<char*>(BSTSingletonImplicit_QInstance_IPackageData()) + 8, key, &self);
     return creator;
 }
-}   // namespace ns_AutoRegisterFactory_ctor_BGSPackageData_4
+}   // namespace ns_AutoRegisterFactory_ctor_BGSPackageDataLocation
 
 // @f4 0x1406aaf10
-namespace ns_AutoRegisterFactory_ctor_BGSPackageData_5 {
+namespace ns_AutoRegisterFactory_ctor_BGSPackageDataLocationWrapper {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSPackageDataLocationWrapper, IPackageData>, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
-extern const void* const AutoRegisterFactory_vftable_24;
+extern const void* const AutoRegisterFactory_vftable_BGSPackageDataLocationWrapper;
 
 class BSFixedString;
 
-void* BSTSingletonImplicit_QInstance_BGSNamedPackageData();
-void BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_IPackageData(void* creators, const BSFixedString& key, const void* const* creator);
+void* BSTSingletonImplicit_QInstance_IPackageData();
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(void* creators, const BSFixedString& key, const void* const* creator);
 
 // src: RTTI AutoRegisterFactory<BSTDerivedCreator<BGSPackageDataLocationWrapper, IPackageData>, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
 // (constructor): registers the creator under its key with the IPackageData factory manager.
 const void** AutoRegisterFactory_BGSPackageDataLocationWrapper(const void** creator, const BSFixedString& key)
 {
-    *creator = &AutoRegisterFactory_vftable_24;
+    *creator = &AutoRegisterFactory_vftable_BGSPackageDataLocationWrapper;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_IPackageData(static_cast<char*>(BSTSingletonImplicit_QInstance_BGSNamedPackageData()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(static_cast<char*>(BSTSingletonImplicit_QInstance_IPackageData()) + 8, key, &self);
     return creator;
 }
-}   // namespace ns_AutoRegisterFactory_ctor_BGSPackageData_5
+}   // namespace ns_AutoRegisterFactory_ctor_BGSPackageDataLocationWrapper
 
 // @f4 0x1406aaf60
-namespace ns_AutoRegisterFactory_ctor_BGSPackageData_6 {
+namespace ns_AutoRegisterFactory_ctor_BGSPackageDataRefOLD {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSPackageDataRefOLD, IPackageData>, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
-extern const void* const AutoRegisterFactory_vftable_20;
+extern const void* const AutoRegisterFactory_vftable_BGSPackageDataRefOLD;
 
 class BSFixedString;
 
-void* BSTSingletonImplicit_QInstance_BGSNamedPackageData();
-void BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_IPackageData(void* creators, const BSFixedString& key, const void* const* creator);
+void* BSTSingletonImplicit_QInstance_IPackageData();
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(void* creators, const BSFixedString& key, const void* const* creator);
 
 // src: RTTI AutoRegisterFactory<BSTDerivedCreator<BGSPackageDataRefOLD, IPackageData>, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
 // (constructor): registers the creator under its key with the IPackageData factory manager.
 const void** AutoRegisterFactory_BGSPackageDataRefOLD(const void** creator, const BSFixedString& key)
 {
-    *creator = &AutoRegisterFactory_vftable_20;
+    *creator = &AutoRegisterFactory_vftable_BGSPackageDataRefOLD;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_IPackageData(static_cast<char*>(BSTSingletonImplicit_QInstance_BGSNamedPackageData()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(static_cast<char*>(BSTSingletonImplicit_QInstance_IPackageData()) + 8, key, &self);
     return creator;
 }
-}   // namespace ns_AutoRegisterFactory_ctor_BGSPackageData_6
+}   // namespace ns_AutoRegisterFactory_ctor_BGSPackageDataRefOLD
 
 // @f4 0x1406aafb0
-namespace ns_AutoRegisterFactory_ctor_BGSPackageData_7 {
+namespace ns_AutoRegisterFactory_ctor_BGSPackageDataTargetSelector {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSPackageDataTargetSelector, IPackageData>, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
-extern const void* const AutoRegisterFactory_vftable_19;
+extern const void* const AutoRegisterFactory_vftable_BGSPackageDataTargetSelector;
 
 class BSFixedString;
 
-void* BSTSingletonImplicit_QInstance_BGSNamedPackageData();
-void BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_IPackageData(void* creators, const BSFixedString& key, const void* const* creator);
+void* BSTSingletonImplicit_QInstance_IPackageData();
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(void* creators, const BSFixedString& key, const void* const* creator);
 
 // src: RTTI AutoRegisterFactory<BSTDerivedCreator<BGSPackageDataTargetSelector, IPackageData>, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
 // (constructor): registers the creator under its key with the IPackageData factory manager.
 const void** AutoRegisterFactory_BGSPackageDataTargetSelector(const void** creator, const BSFixedString& key)
 {
-    *creator = &AutoRegisterFactory_vftable_19;
+    *creator = &AutoRegisterFactory_vftable_BGSPackageDataTargetSelector;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_IPackageData(static_cast<char*>(BSTSingletonImplicit_QInstance_BGSNamedPackageData()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(static_cast<char*>(BSTSingletonImplicit_QInstance_IPackageData()) + 8, key, &self);
     return creator;
 }
-}   // namespace ns_AutoRegisterFactory_ctor_BGSPackageData_7
+}   // namespace ns_AutoRegisterFactory_ctor_BGSPackageDataTargetSelector
 
 // @f4 0x1406ab000
 namespace ns_BGSNamedPackageData_IAITarget_ctor {
-extern unsigned char BGSNamedPackageData_IAITarget_vftable[];
-extern unsigned char BGSNamedPackageData_IAITarget_vftable_2[];
+extern unsigned char BGSNamedPackageData_IAITarget_vftable_IAIWorldLocationHandle[];
+extern unsigned char BGSNamedPackageData_IAITarget_vftable_IPackageData[];
 
 struct BGSNamedPackageData
 {
@@ -2542,22 +2542,22 @@ struct BGSNamedPackageData
     uint64_t unknown010;
 };
 
-void BSFixedString_ctor_void(uint64_t* field);
+void BSFixedString_ctor(uint64_t* field);
 
 BGSNamedPackageData* BGSNamedPackageData_IAITarget_ctor(BGSNamedPackageData* object)
 {
-    object->unknown000 = BGSNamedPackageData_IAITarget_vftable;
-    object->unknown008 = BGSNamedPackageData_IAITarget_vftable_2;
+    object->unknown000 = BGSNamedPackageData_IAITarget_vftable_IAIWorldLocationHandle;
+    object->unknown008 = BGSNamedPackageData_IAITarget_vftable_IPackageData;
     object->unknown010 = 1;
     if (&object->unknown010)
-        BSFixedString_ctor_void(&object->unknown010);
+        BSFixedString_ctor(&object->unknown010);
     return object;
 }
 }   // namespace ns_BGSNamedPackageData_IAITarget_ctor
 
 // @f4 0x1406ab040
 namespace ns_BGSNamedPackageData_IPackageData_ctor {
-uint64_t BSFixedString_ctor_void(uint64_t);
+uint64_t BSFixedString_ctor(uint64_t);
 
 extern unsigned char BGSNamedPackageData_IPackageData_vftable[];
 
@@ -2568,15 +2568,15 @@ uint64_t BGSNamedPackageData_IPackageData_ctor(uint64_t arg1)
     if ((arg1 + 8) == 0) {
         return arg1;
     }
-    BSFixedString_ctor_void((arg1 + 8));
+    BSFixedString_ctor((arg1 + 8));
     return arg1;
 }
 }   // namespace ns_BGSNamedPackageData_IPackageData_ctor
 
 // @f4 0x1406ab070
 namespace ns_BGSNamedPackageData_IPackageDataAIWorldLocationHandle_ctor {
-extern unsigned char BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable[];
-extern unsigned char BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable_2[];
+extern unsigned char BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable_IAIWorldLocationHandle[];
+extern unsigned char BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable_IPackageData[];
 
 struct BGSNamedPackageData
 {
@@ -2585,29 +2585,29 @@ struct BGSNamedPackageData
     uint64_t unknown010;
 };
 
-void BSFixedString_ctor_void(uint64_t* field);
+void BSFixedString_ctor(uint64_t* field);
 
 BGSNamedPackageData* BGSNamedPackageData_IPackageDataAIWorldLocationHandle_ctor(BGSNamedPackageData* object)
 {
-    object->unknown000 = BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable;
-    object->unknown008 = BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable_2;
+    object->unknown000 = BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable_IAIWorldLocationHandle;
+    object->unknown008 = BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable_IPackageData;
     object->unknown010 = 1;
     if (&object->unknown010)
-        BSFixedString_ctor_void(&object->unknown010);
+        BSFixedString_ctor(&object->unknown010);
     return object;
 }
 }   // namespace ns_BGSNamedPackageData_IPackageDataAIWorldLocationHandle_ctor
 
 // @f4 0x1406ab110
-namespace ns_BGSPackageDataBasicTemplate_ctor_BGSPackageData_2 {
+namespace ns_BGSPackageDataBasicTemplate_ctor_int {
 // src: RTTI - constructor of BGSPackageDataBasicTemplate<IPackageData, int,
 // kPackageDataIntTypeName, iPackageDataIntDefault>.  The named base installs
 // its vtable and reference first, then the derived template installs its own
 // vtable and zero-initializes the integer value.
 
 extern "C" char  BGSNamedPackageData_IPackageData_vftable[];   // vtable: BGSNamedPackageData<IPackageData>
-extern "C" char  BGSPackageDataBasicTemplate_vftable_2[];   // vtable: BGSPackageDataBasicTemplate<...>
-extern "C" void  BSFixedString_ctor_void(void* reference);
+extern "C" char  BGSPackageDataBasicTemplate_vftable_int[];   // vtable: BGSPackageDataBasicTemplate<...>
+extern "C" void  BSFixedString_ctor(void* reference);
 
 struct IntPackageData
 {
@@ -2623,19 +2623,19 @@ IntPackageData* ConstructIntPackageData(IntPackageData* self)
     self->reference = 1;
     uint64_t* reference = &self->reference;
     if (reference)
-        BSFixedString_ctor_void(reference);
+        BSFixedString_ctor(reference);
     self->value = 0;
-    self->vtable = BGSPackageDataBasicTemplate_vftable_2;
+    self->vtable = BGSPackageDataBasicTemplate_vftable_int;
     return self;
 }
-}   // namespace ns_BGSPackageDataBasicTemplate_ctor_BGSPackageData_2
+}   // namespace ns_BGSPackageDataBasicTemplate_ctor_int
 
 // @f4 0x1406ab150
-namespace ns_BGSPackageDataBasicTemplate_ctor_BGSPackageData_3 {
-uint64_t BSFixedString_ctor_void(uint64_t);
+namespace ns_BGSPackageDataBasicTemplate_ctor_float {
+uint64_t BSFixedString_ctor(uint64_t);
 
 extern unsigned char BGSNamedPackageData_IPackageData_vftable[];
-extern unsigned char BGSPackageDataBasicTemplate_vftable[];
+extern unsigned char BGSPackageDataBasicTemplate_vftable_float[];
 
 uint64_t BGSPackageDataBasicTemplate_ctor(uint64_t arg1)
 {
@@ -2643,23 +2643,23 @@ uint64_t BGSPackageDataBasicTemplate_ctor(uint64_t arg1)
     *reinterpret_cast<uint64_t*>((arg1 + 8)) = 1;
     if ((arg1 + 8) == 0) {
         *reinterpret_cast<uint32_t*>(arg1 + 0x10) = 0;
-        *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BGSPackageDataBasicTemplate_vftable);
+        *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BGSPackageDataBasicTemplate_vftable_float);
         return arg1;
     }
-    BSFixedString_ctor_void((arg1 + 8));
+    BSFixedString_ctor((arg1 + 8));
     *reinterpret_cast<uint32_t*>(arg1 + 0x10) = 0;
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BGSPackageDataBasicTemplate_vftable);
+    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BGSPackageDataBasicTemplate_vftable_float);
     return arg1;
 }
-}   // namespace ns_BGSPackageDataBasicTemplate_ctor_BGSPackageData_3
+}   // namespace ns_BGSPackageDataBasicTemplate_ctor_float
 
 // @f4 0x1406ab190
-namespace ns_BGSPackageDataPointerTemplate_ctor_BGSPackageData {
+namespace ns_BGSPackageDataPointerTemplate_ctor_IPackageData {
 class MemoryManager;
 unsigned char * InitializeFields0And8And10(unsigned char *);
-uint8_t * BGSPackageDataPointerTemplate_ctor_BGSPackageData(uint8_t *self);
+uint8_t * BGSPackageDataPointerTemplate_ctor_IPackageData(uint8_t *self);
 class MemoryManager {
-    friend uint8_t * BGSPackageDataPointerTemplate_ctor_BGSPackageData(uint8_t *self);
+    friend uint8_t * BGSPackageDataPointerTemplate_ctor_IPackageData(uint8_t *self);
 public:
     void * Allocate(unsigned __int64, unsigned int, bool);
 protected:
@@ -2667,13 +2667,13 @@ protected:
 };
 
 extern uint8_t BGSNamedPackageData_IPackageData_vftable;
-extern uint8_t BGSPackageDataPointerTemplate_vftable_3;
+extern uint8_t BGSPackageDataPointerTemplate_vftable_kPackageDataTargetSelectorTypeName;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
-uint8_t BSFixedString_ctor_void(uint8_t *);
+uint8_t BSFixedString_ctor(uint8_t *);
 
-uint8_t * BGSPackageDataPointerTemplate_ctor_BGSPackageData(uint8_t *self)
+uint8_t * BGSPackageDataPointerTemplate_ctor_IPackageData(uint8_t *self)
 {
     uint8_t *v1;
     uint8_t *this_00;
@@ -2682,10 +2682,10 @@ uint8_t * BGSPackageDataPointerTemplate_ctor_BGSPackageData(uint8_t *self)
     this_00 = (uint8_t *)(self + 8);
     *(uint64_t *)this_00 = 1;
     if (this_00 > 0) {
-        BSFixedString_ctor_void(this_00);
+        BSFixedString_ctor(this_00);
     }
     *(uint64_t *)(self + 0x10) = 0;
-    *(uint8_t ***)self = (uint8_t **)(&BGSPackageDataPointerTemplate_vftable_3);
+    *(uint8_t ***)self = (uint8_t **)(&BGSPackageDataPointerTemplate_vftable_kPackageDataTargetSelectorTypeName);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
     }
@@ -2698,10 +2698,10 @@ uint8_t * BGSPackageDataPointerTemplate_ctor_BGSPackageData(uint8_t *self)
     *(uint64_t *)(self + 0x10) = 0;
     return self;
 }
-}   // namespace ns_BGSPackageDataPointerTemplate_ctor_BGSPackageData
+}   // namespace ns_BGSPackageDataPointerTemplate_ctor_IPackageData
 
 // @f4 0x1406ab2e0
-namespace ns_BGSPackageDataSaveableTemplate_ctor_BGSPackageData {
+namespace ns_BGSPackageDataSaveableTemplate_ctor_int {
 // Constructor of BGSPackageDataSaveableTemplate<IPackageData, int, ...> (src: RTTI vtable names).
 
 class BSFixedString
@@ -2710,13 +2710,13 @@ public:
     void* data;
 };
 
-void BSFixedString_ctor_void(BSFixedString* a_name) throw();
+void BSFixedString_ctor(BSFixedString* a_name) throw();
 
 // Registers a name in place; its storage already holds the initial flag bit.
 class PackageName : public BSFixedString
 {
 public:
-    PackageName() { BSFixedString_ctor_void(this); }
+    PackageName() { BSFixedString_ctor(this); }
 };
 
 extern const BSFixedString kPackageDataIntTypeName;
@@ -2760,11 +2760,11 @@ public:
 };
 
 template BGSPackageDataSaveableTemplate<IPackageData, int, kPackageDataIntTypeName, &iPackageDataIntDefault>::BGSPackageDataSaveableTemplate();
-}   // namespace ns_BGSPackageDataSaveableTemplate_ctor_BGSPackageData
+}   // namespace ns_BGSPackageDataSaveableTemplate_ctor_int
 
 // @f4 0x1406ab320
-namespace ns_BGSPackageDataSaveableTemplate_ctor_BGSPackageData_2 {
-uint64_t BSFixedString_ctor_void(uint64_t);
+namespace ns_BGSPackageDataSaveableTemplate_ctor_float {
+uint64_t BSFixedString_ctor(uint64_t);
 
 extern unsigned char BGSNamedPackageData_IPackageData_vftable[];
 extern unsigned char BGSPackageDataSaveableTemplate_vftable[];
@@ -2778,29 +2778,29 @@ uint64_t BGSPackageDataSaveableTemplate_ctor(uint64_t arg1)
         *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BGSPackageDataSaveableTemplate_vftable);
         return arg1;
     }
-    BSFixedString_ctor_void((arg1 + 8));
+    BSFixedString_ctor((arg1 + 8));
     *reinterpret_cast<uint32_t*>(arg1 + 0x10) = 0;
     *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BGSPackageDataSaveableTemplate_vftable);
     return arg1;
 }
-}   // namespace ns_BGSPackageDataSaveableTemplate_ctor_BGSPackageData_2
+}   // namespace ns_BGSPackageDataSaveableTemplate_ctor_float
 
 // @f4 0x1406ab3d0
-namespace ns_BSTScatterTableDefaultKVStorage_ctor_BSFixedString_IBSTCreator_IPackageData {
-void BSFixedString_ctor_BSFixedString(void*, void*, void*);
+namespace ns_BSTScatterTableDefaultKVStorage_ctor_IPackageData {
+void BSFixedString_ctor_2(void*, void*, void*);
 
-void* BSTScatterTableDefaultKVStorage_ctor_BSFixedString_IBSTCreator_IPackageData(void* apArg1, void* apArg2, void* apArg3)
+void* BSTScatterTableDefaultKVStorage_ctor_IPackageData(void* apArg1, void* apArg2, void* apArg3)
 {
-    BSFixedString_ctor_BSFixedString(apArg1, apArg2, apArg3);
+    BSFixedString_ctor_2(apArg1, apArg2, apArg3);
     *(void**)((uint8_t*)apArg1 + 8) = *(void**)(apArg3);
     return apArg1;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_BSFixedString_IBSTCreator_IPackageData
+}   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_IPackageData
 
 // @f4 0x1406ab400
-namespace ns_BSTScatterTableEntry_ctor_BGSPackageData {
+namespace ns_BSTScatterTableEntry_ctor_IPackageData {
 extern "C" {
-void BSFixedString_ctor_BSFixedString(void* dst, const void* src);
+void BSFixedString_ctor_2(void* dst, const void* src);
 }
 
 struct PairItem {
@@ -2808,22 +2808,22 @@ struct PairItem {
     uint64_t val;
     uint64_t unk10;
 
-    PairItem* BSTScatterTableEntry_ctor_BGSPackageData(uint64_t a, const void* s, const uint64_t& v);
+    PairItem* BSTScatterTableEntry_ctor_IPackageData(uint64_t a, const void* s, const uint64_t& v);
 };
 
-PairItem* PairItem::BSTScatterTableEntry_ctor_BGSPackageData(uint64_t a, const void* s, const uint64_t& v) {
-    BSFixedString_ctor_BSFixedString(&name, s);
+PairItem* PairItem::BSTScatterTableEntry_ctor_IPackageData(uint64_t a, const void* s, const uint64_t& v) {
+    BSFixedString_ctor_2(&name, s);
     val = v;
     unk10 = a;
     return this;
 }
-}   // namespace ns_BSTScatterTableEntry_ctor_BGSPackageData
+}   // namespace ns_BSTScatterTableEntry_ctor_IPackageData
 
 // @f4 0x1406ab450
 namespace ns_BGSPackageDataBool_ctor {
 extern "C" void* BGSNamedPackageData_IPackageData_vftable;
 extern "C" void* BGSPackageDataBool_vftable;
-extern "C" void BSFixedString_ctor_void(void* self);
+extern "C" void BSFixedString_ctor(void* self);
 
 extern "C" void* BGSPackageDataBool_ctor(void* self)
 {
@@ -2831,7 +2831,7 @@ extern "C" void* BGSPackageDataBool_ctor(void* self)
     *reinterpret_cast<void**>(p) = &BGSNamedPackageData_IPackageData_vftable;
     *reinterpret_cast<uint64_t*>(p + 8) = 1;
     if (p + 8 != nullptr) {
-        BSFixedString_ctor_void(p + 8);
+        BSFixedString_ctor(p + 8);
     }
     *reinterpret_cast<void**>(p) = &BGSPackageDataBool_vftable;
     return self;
@@ -2840,7 +2840,7 @@ extern "C" void* BGSPackageDataBool_ctor(void* self)
 
 // @f4 0x1406ab490
 namespace ns_BGSPackageDataFloat_ctor {
-uint64_t BSFixedString_ctor_void(uint64_t);
+uint64_t BSFixedString_ctor(uint64_t);
 
 extern unsigned char BGSNamedPackageData_IPackageData_vftable[];
 extern unsigned char BGSPackageDataFloat_vftable[];
@@ -2854,7 +2854,7 @@ uint64_t BGSPackageDataFloat_ctor(uint64_t arg1)
         *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BGSPackageDataFloat_vftable);
         return arg1;
     }
-    BSFixedString_ctor_void((arg1 + 8));
+    BSFixedString_ctor((arg1 + 8));
     *reinterpret_cast<uint32_t*>(arg1 + 0x10) = 0;
     *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BGSPackageDataFloat_vftable);
     return arg1;
@@ -2863,7 +2863,7 @@ uint64_t BGSPackageDataFloat_ctor(uint64_t arg1)
 
 // @f4 0x1406ab4d0
 namespace ns_BGSPackageDataInt_ctor {
-uint64_t BSFixedString_ctor_void(uint64_t);
+uint64_t BSFixedString_ctor(uint64_t);
 
 extern unsigned char BGSNamedPackageData_IPackageData_vftable[];
 extern unsigned char BGSPackageDataInt_vftable[];
@@ -2877,7 +2877,7 @@ uint64_t BGSPackageDataInt_ctor(uint64_t arg1)
         *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BGSPackageDataInt_vftable);
         return arg1;
     }
-    BSFixedString_ctor_void((arg1 + 8));
+    BSFixedString_ctor((arg1 + 8));
     *reinterpret_cast<uint32_t*>(arg1 + 0x10) = 0;
     *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BGSPackageDataInt_vftable);
     return arg1;
@@ -2891,15 +2891,15 @@ struct Object
 	void** pVtable;
 	void** pVtable8;
 };
-extern void* BGSPackageDataLocation_vftable[];
-void BGSPackageDataPointerTemplate_ctor_BGSPackageData_2(Object* apThis);
-extern void* BGSPackageDataLocation_vftable_2[];
+extern void* BGSPackageDataLocation_vftable_IAIWorldLocationHandle[];
+void BGSPackageDataPointerTemplate_ctor_IPackageDataAIWorldLocationHandle(Object* apThis);
+extern void* BGSPackageDataLocation_vftable_IPackageData[];
 
 Object* BGSPackageDataLocation_ctor(Object* apThis)
 {
-	BGSPackageDataPointerTemplate_ctor_BGSPackageData_2(apThis);
-	apThis->pVtable = BGSPackageDataLocation_vftable;
-	apThis->pVtable8 = BGSPackageDataLocation_vftable_2;
+	BGSPackageDataPointerTemplate_ctor_IPackageDataAIWorldLocationHandle(apThis);
+	apThis->pVtable = BGSPackageDataLocation_vftable_IAIWorldLocationHandle;
+	apThis->pVtable8 = BGSPackageDataLocation_vftable_IPackageData;
 	return apThis;
 }
 }   // namespace ns_BGSPackageDataLocation_ctor
@@ -2907,11 +2907,11 @@ Object* BGSPackageDataLocation_ctor(Object* apThis)
 // @f4 0x1406ab540
 namespace ns_BGSPackageDataRefOLD_ctor {
 extern "C" {
-extern const unsigned char BGSNamedPackageData_IAITarget_vftable[];
-extern const unsigned char BGSNamedPackageData_IAITarget_vftable_2[];
-extern const unsigned char BGSPackageDataRefOLD_vftable[];
-extern const unsigned char BGSPackageDataRefOLD_vftable_2[];
-extern "C" void BSFixedString_ctor_void(void* name);
+extern const unsigned char BGSNamedPackageData_IAITarget_vftable_IAIWorldLocationHandle[];
+extern const unsigned char BGSNamedPackageData_IAITarget_vftable_IPackageData[];
+extern const unsigned char BGSPackageDataRefOLD_vftable_IAIWorldLocationHandle[];
+extern const unsigned char BGSPackageDataRefOLD_vftable_IPackageData[];
+extern "C" void BSFixedString_ctor(void* name);
 }
 
 class BGSPackageDataRefOLD
@@ -2931,15 +2931,15 @@ BGSPackageDataRefOLD::BGSPackageDataRefOLD()
 {
     uint64_t* name = &this->nameAndFlags;
     char* base = reinterpret_cast<char*>(name);
-    *reinterpret_cast<const void**>(base - 0x10) = BGSNamedPackageData_IAITarget_vftable;
+    *reinterpret_cast<const void**>(base - 0x10) = BGSNamedPackageData_IAITarget_vftable_IAIWorldLocationHandle;
     *name = 1;
-    *reinterpret_cast<const void**>(base - 8) = BGSNamedPackageData_IAITarget_vftable_2;
+    *reinterpret_cast<const void**>(base - 8) = BGSNamedPackageData_IAITarget_vftable_IPackageData;
     void* pv = (void*)((char*)this + 0x10);
     if (pv)
-        BSFixedString_ctor_void(pv);
-    this->vftableWorld = BGSPackageDataRefOLD_vftable;
+        BSFixedString_ctor(pv);
+    this->vftableWorld = BGSPackageDataRefOLD_vftable_IAIWorldLocationHandle;
     this->iBits = 0;
-    this->vftablePackage = BGSPackageDataRefOLD_vftable_2;
+    this->vftablePackage = BGSPackageDataRefOLD_vftable_IPackageData;
 }
 }   // namespace ns_BGSPackageDataRefOLD_ctor
 
@@ -2947,7 +2947,7 @@ BGSPackageDataRefOLD::BGSPackageDataRefOLD()
 namespace ns_BGSPackageDataTargetSelector_ctor {
 struct BGSPackageDataTargetSelector {
     const void* const* dispatch;
-    BGSPackageDataTargetSelector* BGSPackageDataPointerTemplate_ctor_BGSPackageData();
+    BGSPackageDataTargetSelector* BGSPackageDataPointerTemplate_ctor_IPackageData();
     BGSPackageDataTargetSelector* BGSPackageDataTargetSelector_ctor();
 };
 
@@ -2955,7 +2955,7 @@ extern const void* const BGSPackageDataTargetSelector_vftable[];
 
 BGSPackageDataTargetSelector* BGSPackageDataTargetSelector::BGSPackageDataTargetSelector_ctor()
 {
-    BGSPackageDataPointerTemplate_ctor_BGSPackageData();
+    BGSPackageDataPointerTemplate_ctor_IPackageData();
     dispatch = BGSPackageDataTargetSelector_vftable;
     return this;
 }
@@ -3062,7 +3062,7 @@ template class BGSNamedPackageData<IPackageDataAIWorldLocationHandle>;
 }   // namespace ns_BGSNamedPackageData_IPackageDataAIWorldLocationHandle_dtor
 
 // @f4 0x1406ab880
-namespace ns_BGSPackageDataBasicTemplate_dtor_BGSPackageData_3 {
+namespace ns_BGSPackageDataBasicTemplate_dtor_float {
 // Destructor of the named package data wrapper: clears the tag bits of the name, which then releases itself, and
 // falls back to the base interface.
 
@@ -3096,13 +3096,13 @@ BGSNamedPackageData<IPackageData>::~BGSNamedPackageData()
 {
 	name.bits &= ~static_cast<uint64_t>(3);
 }
-}   // namespace ns_BGSPackageDataBasicTemplate_dtor_BGSPackageData_3
+}   // namespace ns_BGSPackageDataBasicTemplate_dtor_float
 
 // @f4 0x1406ab8c0
-namespace ns_BGSPackageDataPointerTemplate_dtor_BGSPackageData {
+namespace ns_BGSPackageDataPointerTemplate_dtor_IPackageData {
 extern uint8_t IPackageData_vftable[];
 extern uint8_t BGSNamedPackageData_IPackageData_vftable[];
-extern uint8_t BGSPackageDataPointerTemplate_vftable_3[];
+extern uint8_t BGSPackageDataPointerTemplate_vftable_kPackageDataTargetSelectorTypeName[];
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void PackageTarget_dtor(uint64_t);
@@ -3110,13 +3110,13 @@ void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 void BSFixedString_dtor(uint64_t);
 
-void BGSPackageDataPointerTemplate_dtor_BGSPackageData(uint64_t *argument1)
+void BGSPackageDataPointerTemplate_dtor_IPackageData(uint64_t *argument1)
 
 {
   int64_t value1;
 
   value1 = argument1[2];
-  *argument1 = (uint64_t)BGSPackageDataPointerTemplate_vftable_3;
+  *argument1 = (uint64_t)BGSPackageDataPointerTemplate_vftable_kPackageDataTargetSelectorTypeName;
   if (value1 != 0) {
     PackageTarget_dtor((uint64_t)(value1));
     if (MemoryManager_Instance_uiinitFence != 2) {
@@ -3130,10 +3130,10 @@ void BGSPackageDataPointerTemplate_dtor_BGSPackageData(uint64_t *argument1)
   *argument1 = (uint64_t)IPackageData_vftable;
   return;
 }
-}   // namespace ns_BGSPackageDataPointerTemplate_dtor_BGSPackageData
+}   // namespace ns_BGSPackageDataPointerTemplate_dtor_IPackageData
 
 // @f4 0x1406ab950
-namespace ns_BGSPackageDataPointerTemplate_dtor_BGSPackageData_2 {
+namespace ns_BGSPackageDataPointerTemplate_dtor_IPackageDataAIWorldLocationHandle {
 uint64_t BSFixedString_dtor(uint64_t);
 class DispatchInterface_2f {
 public:
@@ -3143,20 +3143,20 @@ public:
 
 extern unsigned char BGSPackageDataPointerTemplate_vftable[];
 extern unsigned char BGSPackageDataPointerTemplate_vftable_2[];
-extern unsigned char BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable[];
-extern unsigned char BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable_2[];
+extern unsigned char BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable_IAIWorldLocationHandle[];
+extern unsigned char BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable_IPackageData[];
 extern unsigned char IPackageData_vftable[];
 extern unsigned char IAIWorldLocationHandle_vftable[];
 
-uint64_t BGSPackageDataPointerTemplate_dtor_BGSPackageData_2(uint64_t arg1)
+uint64_t BGSPackageDataPointerTemplate_dtor_IPackageDataAIWorldLocationHandle(uint64_t arg1)
 {
     *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BGSPackageDataPointerTemplate_vftable);
     *reinterpret_cast<uint64_t*>(arg1 + 0x8) = reinterpret_cast<uintptr_t>(BGSPackageDataPointerTemplate_vftable_2);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
     if (value3 == 0) {
         *reinterpret_cast<uint64_t*>(arg1 + 0x10) = (*reinterpret_cast<const uint64_t*>(arg1 + 0x10) & 0xfffffffffffffffcULL);
-        *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x8) = reinterpret_cast<uintptr_t>(BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable_2);
+        *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable_IAIWorldLocationHandle);
+        *reinterpret_cast<uint64_t*>(arg1 + 0x8) = reinterpret_cast<uintptr_t>(BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable_IPackageData);
         const uint64_t callResult1 = BSFixedString_dtor(arg1 + 0x10);
         *reinterpret_cast<uint64_t*>(arg1 + 0x8) = reinterpret_cast<uintptr_t>(IPackageData_vftable);
         *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(IAIWorldLocationHandle_vftable);
@@ -3164,14 +3164,14 @@ uint64_t BGSPackageDataPointerTemplate_dtor_BGSPackageData_2(uint64_t arg1)
     }
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_2f*>(value3)->Invoke(1);
     *reinterpret_cast<uint64_t*>(arg1 + 0x10) = (*reinterpret_cast<const uint64_t*>(arg1 + 0x10) & 0xfffffffffffffffcULL);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = reinterpret_cast<uintptr_t>(BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable_2);
+    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable_IAIWorldLocationHandle);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = reinterpret_cast<uintptr_t>(BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable_IPackageData);
     BSFixedString_dtor(arg1 + 0x10);
     *reinterpret_cast<uint64_t*>(arg1 + 0x8) = reinterpret_cast<uintptr_t>(IPackageData_vftable);
     *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(IAIWorldLocationHandle_vftable);
     return reinterpret_cast<uintptr_t>(IAIWorldLocationHandle_vftable);
 }
-}   // namespace ns_BGSPackageDataPointerTemplate_dtor_BGSPackageData_2
+}   // namespace ns_BGSPackageDataPointerTemplate_dtor_IPackageDataAIWorldLocationHandle
 
 // @f4 0x1406abb90
 namespace ns_BGSPackageDataRefOLD_dtor {
@@ -3230,7 +3230,7 @@ void BGSPackageDataRefOLD_dtor(NamedPackageData* self)
 }   // namespace ns_BGSPackageDataRefOLD_dtor
 
 // @f4 0x1406abd30
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSPackageData {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSPackageDataBool {
 class IPackageData;
 
 // Interface for factory creators producing objects of type T.
@@ -3261,10 +3261,10 @@ IBSTCreator<IPackageData>* AutoRegisterCreator_BGSPackageDataBool_ScalarDeleting
     }
     return creator;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSPackageData
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSPackageDataBool
 
 // @f4 0x1406abd80
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSPackageData_2 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSPackageDataFloat {
 class IPackageData;
 
 // Interface for factory creators producing objects of type T.
@@ -3295,10 +3295,10 @@ IBSTCreator<IPackageData>* AutoRegisterCreator_BGSPackageDataFloat_ScalarDeletin
     }
     return creator;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSPackageData_2
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSPackageDataFloat
 
 // @f4 0x1406abdd0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSPackageData_3 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSPackageDataInt {
 class IPackageData;
 
 // Interface for factory creators producing objects of type T0.
@@ -3329,10 +3329,10 @@ IBSTCreator<IPackageData>* AutoRegisterCreator_BGSPackageDataInt_BSTCreateFactor
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSPackageData_3
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSPackageDataInt
 
 // @f4 0x1406abe20
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSPackageData_4 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSPackageDataLocation {
 extern void MemoryManager_UpdateInitState(void *cbuffer, void *initFence);      // MemoryManager::UpdateInitState // src: PDB 1.10.155
 extern void MemoryManager_Deallocate(void *cbuffer, void *ptr, int zero);  // MemoryManager::Deallocate // src: PDB 1.10.155
 
@@ -3343,7 +3343,7 @@ extern unsigned int MemoryManager_Instance_uiinitFence;           // MemoryManag
 // Deleting destructor for AutoRegisterCreator<BGSPackageDataLocation,
 // BSTCreateFactoryManager<BSFixedString, IPackageData, 256>> (virtual slot 0).
 // src: PDB 1.10.155
-void *AutoRegisterCreator_scalar_deleting_dtor_BGSPackageData(void *thisPtr, int shouldDeallocate)
+void *AutoRegisterCreator_scalar_deleting_dtor_BGSPackageDataLocation(void *thisPtr, int shouldDeallocate)
 {
     *reinterpret_cast<void **>(thisPtr) = &IBSTCreator_IPackageData_vftable;
 
@@ -3358,10 +3358,10 @@ void *AutoRegisterCreator_scalar_deleting_dtor_BGSPackageData(void *thisPtr, int
 
     return thisPtr;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSPackageData_4
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSPackageDataLocation
 
 // @f4 0x1406abe70
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSPackageData_5 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSPackageDataLocationWrapper {
 class IPackageData;
 
 // Interface for factory creators producing objects of type T.
@@ -3392,10 +3392,10 @@ IBSTCreator<IPackageData>* AutoRegisterCreator_BGSPackageDataLocationWrapper_Sca
     }
     return creator;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSPackageData_5
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSPackageDataLocationWrapper
 
 // @f4 0x1406abec0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSPackageData_6 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSPackageDataRefOLD {
 class IPackageData;
 
 // Interface for factory creators producing objects of type T0.
@@ -3426,10 +3426,10 @@ IBSTCreator<IPackageData>* AutoRegisterCreator_BGSPackageDataRefOLD_BSTCreateFac
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSPackageData_6
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSPackageDataRefOLD
 
 // @f4 0x1406abf10
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSPackageData_7 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSPackageDataTargetSelector {
 class IPackageData;
 
 // Interface for factory creators producing objects of type T.
@@ -3460,10 +3460,10 @@ IBSTCreator<IPackageData>* AutoRegisterCreator_BGSPackageDataTargetSelector_Scal
     }
     return creator;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSPackageData_7
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSPackageDataTargetSelector
 
 // @f4 0x1406abf60
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSPackageData {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSPackageDataBool {
 class IPackageData;
 
 // Interface for factory creators producing objects of type T.
@@ -3494,10 +3494,10 @@ IBSTCreator<IPackageData>* AutoRegisterFactory_BSTDerivedCreator_BGSPackageDataB
     }
     return creator;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSPackageData
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSPackageDataBool
 
 // @f4 0x1406abfb0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSPackageData_2 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSPackageDataFloat {
 struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -3528,21 +3528,21 @@ public:
 class PackageDataFloatFactory : public IBSTCreator<IPackageData>
 {
 public:
-    PackageDataFloatFactory* AutoRegisterFactory_scalar_deleting_dtor_BGSPackageData(uint32_t flags);
+    PackageDataFloatFactory* AutoRegisterFactory_scalar_deleting_dtor_BGSPackageDataFloat(uint32_t flags);
 };
 
 // Deleting destructor: tears down to the creator interface and frees the object when asked to.
-PackageDataFloatFactory* PackageDataFloatFactory::AutoRegisterFactory_scalar_deleting_dtor_BGSPackageData(uint32_t flags)
+PackageDataFloatFactory* PackageDataFloatFactory::AutoRegisterFactory_scalar_deleting_dtor_BGSPackageDataFloat(uint32_t flags)
 {
     this->IBSTCreator<IPackageData>::~IBSTCreator();
     if (flags & 1)
         GameHeapFree(this);
     return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSPackageData_2
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSPackageDataFloat
 
 // @f4 0x1406ac000
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSPackageData_3 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSPackageDataInt {
 class IPackageData;
 
 // Interface for factory creators producing objects of type T.
@@ -3573,10 +3573,10 @@ IBSTCreator<IPackageData>* AutoRegisterFactory_BSTDerivedCreator_BGSPackageDataI
     }
     return creator;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSPackageData_3
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSPackageDataInt
 
 // @f4 0x1406ac050
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSPackageData_4 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSPackageDataLocation {
 class IPackageData;
 
 // Interface for factory creators producing objects of type T.
@@ -3607,10 +3607,10 @@ IBSTCreator<IPackageData>* AutoRegisterFactory_BSTDerivedCreator_BGSPackageDataL
     }
     return creator;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSPackageData_4
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSPackageDataLocation
 
 // @f4 0x1406ac0a0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSPackageData_5 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSPackageDataLocationWrapper {
 class IPackageData;
 
 // Interface for factory creators producing objects of type T.
@@ -3641,10 +3641,10 @@ IBSTCreator<IPackageData>* AutoRegisterFactory_BSTDerivedCreator_BGSPackageDataL
     }
     return creator;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSPackageData_5
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSPackageDataLocationWrapper
 
 // @f4 0x1406ac0f0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSPackageData_6 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSPackageDataRefOLD {
 struct MemoryManager;
 class IPackageData;
 
@@ -3672,7 +3672,7 @@ public:
 };
 
 // Scalar deleting destructor: resets the vtable and frees the object when bit 0 of flags is set.
-IBSTCreator<IPackageData>* AutoRegisterFactory_scalar_deleting_dtor_BGSPackageData_2(IBSTCreator<IPackageData>* creator, uint8_t flags)
+IBSTCreator<IPackageData>* AutoRegisterFactory_scalar_deleting_dtor_BGSPackageDataRefOLD(IBSTCreator<IPackageData>* creator, uint8_t flags)
 {
     creator->IBSTCreator<IPackageData>::~IBSTCreator();
     if (flags & 1)
@@ -3681,10 +3681,10 @@ IBSTCreator<IPackageData>* AutoRegisterFactory_scalar_deleting_dtor_BGSPackageDa
     }
     return creator;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSPackageData_6
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSPackageDataRefOLD
 
 // @f4 0x1406ac140
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSPackageData_7 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSPackageDataTargetSelector {
 class IPackageData;
 
 // Interface for factory creators producing objects of type T.
@@ -3715,7 +3715,7 @@ IBSTCreator<IPackageData>* AutoRegisterFactory_BSTDerivedCreator_BGSPackageDataT
     }
     return creator;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSPackageData_7
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSPackageDataTargetSelector
 
 // @f4 0x1406ac190
 namespace ns_BGSNamedPackageData_IAITarget_scalar_deleting_dtor {
@@ -3723,8 +3723,8 @@ struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
-extern const void* const BGSNamedPackageData_IAITarget_vftable[];
-extern const void* const BGSNamedPackageData_IAITarget_vftable_2[];
+extern const void* const BGSNamedPackageData_IAITarget_vftable_IAIWorldLocationHandle[];
+extern const void* const BGSNamedPackageData_IAITarget_vftable_IPackageData[];
 extern const void* const IPackageData_vftable[];
 extern const void* const IAIWorldLocationHandle_vftable[];
 
@@ -3744,7 +3744,7 @@ struct NamedPackage
 
     void Release()
     {
-        vtable = BGSNamedPackageData_IAITarget_vftable_2;
+        vtable = BGSNamedPackageData_IAITarget_vftable_IPackageData;
         BSFixedString_dtor(&name);
         vtable = IPackageData_vftable;
     }
@@ -3761,7 +3761,7 @@ struct ReferencePackageData
 ReferencePackageData* ReferencePackageData::BGSNamedPackageData_IAITarget_scalar_deleting_dtor(unsigned int destructionFlags)
 {
     package.name.taggedEntry &= ~uintptr_t(3);
-    targetVtable = BGSNamedPackageData_IAITarget_vftable;
+    targetVtable = BGSNamedPackageData_IAITarget_vftable_IAIWorldLocationHandle;
     package.Release();
     targetVtable = IAIWorldLocationHandle_vftable;
 
@@ -3851,16 +3851,16 @@ friend void* BGSNamedPackageData_scalar_deleting_dtor(void*, unsigned int);
 };
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
-extern "C" char BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable[];
-extern "C" char BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable_2[];
+extern "C" char BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable_IAIWorldLocationHandle[];
+extern "C" char BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable_IPackageData[];
 extern "C" char IPackageData_vftable[];
 extern "C" char IAIWorldLocationHandle_vftable[];
 
 // src: PC_PDB_2019 0x1406ac2a0
 void* BGSNamedPackageData_scalar_deleting_dtor(void* p, unsigned int flags)
 {
-    *(void**)p = BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable;
-    *(void**)((char*)p + 8) = BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable_2;
+    *(void**)p = BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable_IAIWorldLocationHandle;
+    *(void**)((char*)p + 8) = BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable_IPackageData;
     *(unsigned __int64*)((char*)p + 0x10) &= 0xfffffffffffffffcULL;
     ((BSFixedString*)((char*)p + 0x10))->~BSFixedString();
     *(void**)((char*)p + 8) = IPackageData_vftable;
@@ -3875,13 +3875,13 @@ void* BGSNamedPackageData_scalar_deleting_dtor(void* p, unsigned int flags)
 }   // namespace ns_BGSNamedPackageData_scalar_deleting_dtor
 
 // @f4 0x1406ac330
-namespace ns_BGSPackageDataBasicTemplate_scalar_deleting_dtor_BGSPackageData {
+namespace ns_BGSPackageDataBasicTemplate_scalar_deleting_dtor_IAITarget {
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
-extern const void* const BGSNamedPackageData_IAITarget_vftable[];
-extern const void* const BGSNamedPackageData_IAITarget_vftable_2[];
+extern const void* const BGSNamedPackageData_IAITarget_vftable_IAIWorldLocationHandle[];
+extern const void* const BGSNamedPackageData_IAITarget_vftable_IPackageData[];
 extern const void* const IPackageData_vftable[];
 extern const void* const IAIWorldLocationHandle_vftable[];
 
@@ -3901,7 +3901,7 @@ struct NamedPackage
 
     void Release()
     {
-        vtable = BGSNamedPackageData_IAITarget_vftable_2;
+        vtable = BGSNamedPackageData_IAITarget_vftable_IPackageData;
         BSFixedString_dtor(&name);
         vtable = IPackageData_vftable;
     }
@@ -3912,13 +3912,13 @@ struct ReferencePackageData
     const void* const* targetVtable;
     NamedPackage package;
 
-    ReferencePackageData* BGSPackageDataBasicTemplate_scalar_deleting_dtor_BGSPackageData(unsigned int destructionFlags);
+    ReferencePackageData* BGSPackageDataBasicTemplate_scalar_deleting_dtor_IAITarget(unsigned int destructionFlags);
 };
 
-ReferencePackageData* ReferencePackageData::BGSPackageDataBasicTemplate_scalar_deleting_dtor_BGSPackageData(unsigned int destructionFlags)
+ReferencePackageData* ReferencePackageData::BGSPackageDataBasicTemplate_scalar_deleting_dtor_IAITarget(unsigned int destructionFlags)
 {
     package.name.taggedEntry &= ~uintptr_t(3);
-    targetVtable = BGSNamedPackageData_IAITarget_vftable;
+    targetVtable = BGSNamedPackageData_IAITarget_vftable_IAIWorldLocationHandle;
     package.Release();
     targetVtable = IAIWorldLocationHandle_vftable;
 
@@ -3930,10 +3930,10 @@ ReferencePackageData* ReferencePackageData::BGSPackageDataBasicTemplate_scalar_d
     }
     return this;
 }
-}   // namespace ns_BGSPackageDataBasicTemplate_scalar_deleting_dtor_BGSPackageData
+}   // namespace ns_BGSPackageDataBasicTemplate_scalar_deleting_dtor_IAITarget
 
 // @f4 0x1406ac3c0
-namespace ns_BGSPackageDataBasicTemplate_scalar_deleting_dtor_BGSPackageData_2 {
+namespace ns_BGSPackageDataBasicTemplate_scalar_deleting_dtor_int {
 struct MemoryManager
 {
     static MemoryManager& GetSingleton();
@@ -3978,13 +3978,13 @@ public:
 class BGSPackageDataInt : public BGSNamedPackageData<IPackageData>
 {
 public:
-    BGSPackageDataInt* BGSPackageDataBasicTemplate_scalar_deleting_dtor_BGSPackageData_2(uint32_t flags);
+    BGSPackageDataInt* BGSPackageDataBasicTemplate_scalar_deleting_dtor_int(uint32_t flags);
 
     int32_t value; // 0x10
 };
 
 // Virtual slot 0, the scalar deleting destructor: destroys the base part and frees the block when asked.
-BGSPackageDataInt* BGSPackageDataInt::BGSPackageDataBasicTemplate_scalar_deleting_dtor_BGSPackageData_2(uint32_t flags)
+BGSPackageDataInt* BGSPackageDataInt::BGSPackageDataBasicTemplate_scalar_deleting_dtor_int(uint32_t flags)
 {
     this->BGSNamedPackageData<IPackageData>::~BGSNamedPackageData();
     if (flags & 1)
@@ -3993,10 +3993,10 @@ BGSPackageDataInt* BGSPackageDataInt::BGSPackageDataBasicTemplate_scalar_deletin
     }
     return this;
 }
-}   // namespace ns_BGSPackageDataBasicTemplate_scalar_deleting_dtor_BGSPackageData_2
+}   // namespace ns_BGSPackageDataBasicTemplate_scalar_deleting_dtor_int
 
 // @f4 0x1406ac440
-namespace ns_BGSPackageDataBasicTemplate_scalar_deleting_dtor_BGSPackageData_3 {
+namespace ns_BGSPackageDataBasicTemplate_scalar_deleting_dtor_float {
 struct MemoryManager
 {
     static MemoryManager& GetSingleton();
@@ -4041,13 +4041,13 @@ public:
 class BGSPackageDataInt : public BGSNamedPackageData<IPackageData>
 {
 public:
-    BGSPackageDataInt* BGSPackageDataBasicTemplate_scalar_deleting_dtor_BGSPackageData_3(uint32_t flags);
+    BGSPackageDataInt* BGSPackageDataBasicTemplate_scalar_deleting_dtor_float(uint32_t flags);
 
     int32_t value; // 0x10
 };
 
 // Virtual slot 0, the scalar deleting destructor: destroys the base part and frees the block when asked.
-BGSPackageDataInt* BGSPackageDataInt::BGSPackageDataBasicTemplate_scalar_deleting_dtor_BGSPackageData_3(uint32_t flags)
+BGSPackageDataInt* BGSPackageDataInt::BGSPackageDataBasicTemplate_scalar_deleting_dtor_float(uint32_t flags)
 {
     this->BGSNamedPackageData<IPackageData>::~BGSNamedPackageData();
     if (flags & 1)
@@ -4056,22 +4056,22 @@ BGSPackageDataInt* BGSPackageDataInt::BGSPackageDataBasicTemplate_scalar_deletin
     }
     return this;
 }
-}   // namespace ns_BGSPackageDataBasicTemplate_scalar_deleting_dtor_BGSPackageData_3
+}   // namespace ns_BGSPackageDataBasicTemplate_scalar_deleting_dtor_float
 
 // @f4 0x1406ac4c0
-namespace ns_BGSPackageDataPointerTemplate_scalar_deleting_dtor_BGSPackageData {
+namespace ns_BGSPackageDataPointerTemplate_scalar_deleting_dtor_IPackageData {
 // Engine globals for the heap hooks and the shared heap state.
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 
-void BGSPackageDataPointerTemplate_dtor_BGSPackageData(void* object);
+void BGSPackageDataPointerTemplate_dtor_IPackageData(void* object);
 void MemoryManager_UpdateInitState(void* allocator, int* state);
 void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
-void* BGSPackageDataPointerTemplate_scalar_deleting_dtor_BGSPackageData(void* object, uint32_t flags)
+void* BGSPackageDataPointerTemplate_scalar_deleting_dtor_IPackageData(void* object, uint32_t flags)
 {
-    BGSPackageDataPointerTemplate_dtor_BGSPackageData(object);
+    BGSPackageDataPointerTemplate_dtor_IPackageData(object);
     if (flags & 1)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -4080,22 +4080,22 @@ void* BGSPackageDataPointerTemplate_scalar_deleting_dtor_BGSPackageData(void* ob
     }
     return object;
 }
-}   // namespace ns_BGSPackageDataPointerTemplate_scalar_deleting_dtor_BGSPackageData
+}   // namespace ns_BGSPackageDataPointerTemplate_scalar_deleting_dtor_IPackageData
 
 // @f4 0x1406ac520
-namespace ns_BGSPackageDataPointerTemplate_scalar_deleting_dtor_BGSPackageData_2 {
+namespace ns_BGSPackageDataPointerTemplate_scalar_deleting_dtor_IPackageDataAIWorldLocationHandle {
 // Engine globals for the heap hooks and the shared heap state.
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 
-void BGSPackageDataPointerTemplate_dtor_BGSPackageData_2(void* object);
+void BGSPackageDataPointerTemplate_dtor_IPackageDataAIWorldLocationHandle(void* object);
 void MemoryManager_UpdateInitState(void* allocator, int* state);
 void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
-void* BGSPackageDataPointerTemplate_scalar_deleting_dtor_BGSPackageData_2(void* object, uint32_t flags)
+void* BGSPackageDataPointerTemplate_scalar_deleting_dtor_IPackageDataAIWorldLocationHandle(void* object, uint32_t flags)
 {
-    BGSPackageDataPointerTemplate_dtor_BGSPackageData_2(object);
+    BGSPackageDataPointerTemplate_dtor_IPackageDataAIWorldLocationHandle(object);
     if (flags & 1)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -4104,10 +4104,10 @@ void* BGSPackageDataPointerTemplate_scalar_deleting_dtor_BGSPackageData_2(void* 
     }
     return object;
 }
-}   // namespace ns_BGSPackageDataPointerTemplate_scalar_deleting_dtor_BGSPackageData_2
+}   // namespace ns_BGSPackageDataPointerTemplate_scalar_deleting_dtor_IPackageDataAIWorldLocationHandle
 
 // @f4 0x1406ac580
-namespace ns_BGSPackageDataSaveableTemplate_scalar_deleting_dtor_BGSPackageData {
+namespace ns_BGSPackageDataSaveableTemplate_scalar_deleting_dtor_int {
 struct MemoryManager
 {
     static MemoryManager& GetSingleton();
@@ -4152,13 +4152,13 @@ public:
 class BGSPackageDataInt : public BGSNamedPackageData<IPackageData>
 {
 public:
-    BGSPackageDataInt* BGSPackageDataSaveableTemplate_scalar_deleting_dtor_BGSPackageData(uint32_t flags);
+    BGSPackageDataInt* BGSPackageDataSaveableTemplate_scalar_deleting_dtor_int(uint32_t flags);
 
     int32_t value; // 0x10
 };
 
 // Virtual slot 0, the scalar deleting destructor: destroys the base part and frees the block when asked.
-BGSPackageDataInt* BGSPackageDataInt::BGSPackageDataSaveableTemplate_scalar_deleting_dtor_BGSPackageData(uint32_t flags)
+BGSPackageDataInt* BGSPackageDataInt::BGSPackageDataSaveableTemplate_scalar_deleting_dtor_int(uint32_t flags)
 {
     this->BGSNamedPackageData<IPackageData>::~BGSNamedPackageData();
     if (flags & 1)
@@ -4167,10 +4167,10 @@ BGSPackageDataInt* BGSPackageDataInt::BGSPackageDataSaveableTemplate_scalar_dele
     }
     return this;
 }
-}   // namespace ns_BGSPackageDataSaveableTemplate_scalar_deleting_dtor_BGSPackageData
+}   // namespace ns_BGSPackageDataSaveableTemplate_scalar_deleting_dtor_int
 
 // @f4 0x1406ac600
-namespace ns_BGSPackageDataSaveableTemplate_scalar_deleting_dtor_BGSPackageData_2 {
+namespace ns_BGSPackageDataSaveableTemplate_scalar_deleting_dtor_float {
 struct MemoryManager
 {
     static MemoryManager& GetSingleton();
@@ -4215,13 +4215,13 @@ public:
 class BGSPackageDataInt : public BGSNamedPackageData<IPackageData>
 {
 public:
-    BGSPackageDataInt* BGSPackageDataSaveableTemplate_scalar_deleting_dtor_BGSPackageData_2(uint32_t flags);
+    BGSPackageDataInt* BGSPackageDataSaveableTemplate_scalar_deleting_dtor_float(uint32_t flags);
 
     int32_t value; // 0x10
 };
 
 // Virtual slot 0, the scalar deleting destructor: destroys the base part and frees the block when asked.
-BGSPackageDataInt* BGSPackageDataInt::BGSPackageDataSaveableTemplate_scalar_deleting_dtor_BGSPackageData_2(uint32_t flags)
+BGSPackageDataInt* BGSPackageDataInt::BGSPackageDataSaveableTemplate_scalar_deleting_dtor_float(uint32_t flags)
 {
     this->BGSNamedPackageData<IPackageData>::~BGSNamedPackageData();
     if (flags & 1)
@@ -4230,7 +4230,7 @@ BGSPackageDataInt* BGSPackageDataInt::BGSPackageDataSaveableTemplate_scalar_dele
     }
     return this;
 }
-}   // namespace ns_BGSPackageDataSaveableTemplate_scalar_deleting_dtor_BGSPackageData_2
+}   // namespace ns_BGSPackageDataSaveableTemplate_scalar_deleting_dtor_float
 
 // @f4 0x1406ac680
 namespace ns_BSTDerivedCreator_BGSPackageDataBool_IPackageData_scalar_deleting_dtor {
@@ -4342,7 +4342,7 @@ IBSTCreator<IPackageData>* IBSTCreator<IPackageData>::BSTDerivedCreator_BGSPacka
 }   // namespace ns_BSTDerivedCreator_BGSPackageDataInt_IPackageData_scalar_deleting_dtor
 
 // @f4 0x1406ac770
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSPackageData {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSPackageDataLocation {
 class IPackageData;
 
 // Interface for factory creators producing objects of type T.
@@ -4372,10 +4372,10 @@ IBSTCreator<IPackageData>* BSTDerivedCreator_BGSPackageDataLocation_ScalarDeleti
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSPackageData
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSPackageDataLocation
 
 // @f4 0x1406ac7c0
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSPackageData_2 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSPackageDataLocationWrapper {
 class IPackageData;
 
 // Interface for factory creators producing objects of type T.
@@ -4405,7 +4405,7 @@ IBSTCreator<IPackageData>* BSTDerivedCreator_BGSPackageDataLocationWrapper_Scala
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSPackageData_2
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSPackageDataLocationWrapper
 
 // @f4 0x1406ac810
 namespace ns_BSTDerivedCreator_BGSPackageDataRefOLD_IPackageData_scalar_deleting_dtor {
@@ -4441,7 +4441,7 @@ IBSTCreator<IPackageData>* BSTDerivedCreator_BGSPackageDataRefOLD_ScalarDeleting
 }   // namespace ns_BSTDerivedCreator_BGSPackageDataRefOLD_IPackageData_scalar_deleting_dtor
 
 // @f4 0x1406ac860
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSPackageData_3 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSPackageDataTargetSelector {
 class IPackageData;
 
 // Interface for factory creators producing objects of type T.
@@ -4471,7 +4471,7 @@ IBSTCreator<IPackageData>* BSTDerivedCreator_BGSPackageDataTargetSelector_Scalar
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSPackageData_3
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSPackageDataTargetSelector
 
 // @f4 0x1406ac8b0
 namespace ns_IBSTCreator_IPackageData_scalar_deleting_dtor {
@@ -4700,14 +4700,14 @@ namespace ns_BGSPackageDataLocation_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 
-void BGSPackageDataPointerTemplate_dtor_BGSPackageData_2(void* object);
+void BGSPackageDataPointerTemplate_dtor_IPackageDataAIWorldLocationHandle(void* object);
 void MemoryManager_UpdateInitState(void* allocator, int* state);
 void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSPackageDataLocation_scalar_deleting_dtor(void* object, uint32_t flags)
 {
-    BGSPackageDataPointerTemplate_dtor_BGSPackageData_2(object);
+    BGSPackageDataPointerTemplate_dtor_IPackageDataAIWorldLocationHandle(object);
     if (flags & 1)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -4748,8 +4748,8 @@ struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
-extern const void* const BGSNamedPackageData_IAITarget_vftable[];
-extern const void* const BGSNamedPackageData_IAITarget_vftable_2[];
+extern const void* const BGSNamedPackageData_IAITarget_vftable_IAIWorldLocationHandle[];
+extern const void* const BGSNamedPackageData_IAITarget_vftable_IPackageData[];
 extern const void* const IPackageData_vftable[];
 extern const void* const IAIWorldLocationHandle_vftable[];
 
@@ -4769,7 +4769,7 @@ struct NamedPackage
 
     void Release()
     {
-        vtable = BGSNamedPackageData_IAITarget_vftable_2;
+        vtable = BGSNamedPackageData_IAITarget_vftable_IPackageData;
         BSFixedString_dtor(&name);
         vtable = IPackageData_vftable;
     }
@@ -4786,7 +4786,7 @@ struct ReferencePackageData
 ReferencePackageData* ReferencePackageData::BGSPackageDataRefOLD_scalar_deleting_dtor(unsigned int destructionFlags)
 {
     package.name.taggedEntry &= ~uintptr_t(3);
-    targetVtable = BGSNamedPackageData_IAITarget_vftable;
+    targetVtable = BGSNamedPackageData_IAITarget_vftable_IAIWorldLocationHandle;
     package.Release();
     targetVtable = IAIWorldLocationHandle_vftable;
 
@@ -4806,14 +4806,14 @@ namespace ns_BGSPackageDataTargetSelector_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 
-void BGSPackageDataPointerTemplate_dtor_BGSPackageData(void* object);
+void BGSPackageDataPointerTemplate_dtor_IPackageData(void* object);
 void MemoryManager_UpdateInitState(void* allocator, int* state);
 void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSPackageDataTargetSelector_scalar_deleting_dtor(void* object, uint32_t flags)
 {
-    BGSPackageDataPointerTemplate_dtor_BGSPackageData(object);
+    BGSPackageDataPointerTemplate_dtor_IPackageData(object);
     if (flags & 1)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -5025,7 +5025,7 @@ bool BGSNamedPackageData<IPackageData>::Compare(IPackageData* other) const
 
 // @f4 0x1406acec0
 namespace ns_BGSNamedPackageData_IPackageDataAIWorldLocationHandle_Compare {
-extern "C" void* BGSNamedPackageData_2;
+extern "C" void* BGSNamedPackageData_IPackageDataAIWorldLocationHandle;
 extern "C" void* IPackageData_RTTI_Type_Descriptor;
 extern "C" void* RTDynamicCast(void* obj, void* type, void* srcType, void* targetType, int flags);
 
@@ -5037,7 +5037,7 @@ struct Cls {
 extern "C" bool BGSNamedPackageData_IPackageDataAIWorldLocationHandle_Compare(Cls* self, void* obj)
 {
     int flags = 0;
-    void* result = RTDynamicCast(obj, nullptr, &IPackageData_RTTI_Type_Descriptor, &BGSNamedPackageData_2, flags);
+    void* result = RTDynamicCast(obj, nullptr, &IPackageData_RTTI_Type_Descriptor, &BGSNamedPackageData_IPackageDataAIWorldLocationHandle, flags);
     if (result != nullptr) {
         uint64_t v = *reinterpret_cast<uint64_t*>(static_cast<uint8_t*>(result) + 0x10);
         v ^= self->unk08;
@@ -5050,9 +5050,9 @@ extern "C" bool BGSNamedPackageData_IPackageDataAIWorldLocationHandle_Compare(Cl
 }   // namespace ns_BGSNamedPackageData_IPackageDataAIWorldLocationHandle_Compare
 
 // @f4 0x1406acf20
-namespace ns_BGSPackageDataBasicTemplate_Compare_BGSPackageData {
+namespace ns_BGSPackageDataBasicTemplate_Compare_IAITarget {
 extern unsigned char IPackageData_RTTI_Type_Descriptor[];
-extern unsigned char BGSPackageDataBasicTemplate_4[];
+extern unsigned char BGSPackageDataBasicTemplate_IAITarget[];
 extern unsigned char BGSNamedPackageData_IAITarget_RTTI_Type_Descriptor[];
 
 // Runtime helper used by dynamic_cast; returns a pointer to the requested subobject.
@@ -5089,15 +5089,15 @@ bool BGSPackageDataBasicTemplate::Compare(const void* apCompare)
     bool result = holder.value;
     if (!result)
     {
-        PackageView* typed = RTDynamicCast(apCompare, 0, IPackageData_RTTI_Type_Descriptor, BGSPackageDataBasicTemplate_4, 0);
+        PackageView* typed = RTDynamicCast(apCompare, 0, IPackageData_RTTI_Type_Descriptor, BGSPackageDataBasicTemplate_IAITarget, 0);
         result = (typed == nullptr) || ((uint32_t)thisView->nameAndFlags != typed->data);
     }
     return result;
 }
-}   // namespace ns_BGSPackageDataBasicTemplate_Compare_BGSPackageData
+}   // namespace ns_BGSPackageDataBasicTemplate_Compare_IAITarget
 
 // @f4 0x1406acfc0
-namespace ns_BGSPackageDataBasicTemplate_Compare_BGSPackageData_2 {
+namespace ns_BGSPackageDataBasicTemplate_Compare_int {
 // src: PC_PDB_2019 (BSFixedString: one pool entry pointer; equal when the entries match, the low two bits aside)
 class BSFixedString
 {
@@ -5160,10 +5160,10 @@ bool BGSPackageDataBasicTemplate<T, DataT, TypeName, Default>::Compare(const IPa
 }
 
 template class BGSPackageDataBasicTemplate<IPackageData, int, kPackageDataIntTypeName, &iPackageDataIntDefault>;
-}   // namespace ns_BGSPackageDataBasicTemplate_Compare_BGSPackageData_2
+}   // namespace ns_BGSPackageDataBasicTemplate_Compare_int
 
 // @f4 0x1406ad100
-namespace ns_BGSPackageDataPointerTemplate_Compare_BGSPackageData {
+namespace ns_BGSPackageDataPointerTemplate_Compare_kPackageDataTargetSelectorTypeName {
 // src: PC_PDB_2019 0x1406ad100
 
 // The interface every piece of package data implements.
@@ -5221,13 +5221,13 @@ bool BGSPackageDataPointerTemplate<Base, Target, TypeName>::Compare(const IPacka
 
 template class BGSPackageDataPointerTemplate<IPackageData, PackageTarget,
                                              kPackageDataTargetSelectorTypeName>;
-}   // namespace ns_BGSPackageDataPointerTemplate_Compare_BGSPackageData
+}   // namespace ns_BGSPackageDataPointerTemplate_Compare_kPackageDataTargetSelectorTypeName
 
 // @f4 0x1406ad1a0
-namespace ns_BGSPackageDataPointerTemplate_Compare_BGSPackageData_2 {
+namespace ns_BGSPackageDataPointerTemplate_Compare_IPackageDataAIWorldLocationHandle {
 extern unsigned char IPackageData_RTTI_Type_Descriptor[];
-extern unsigned char BGSPackageDataPointerTemplate_2[];
-extern unsigned char BGSNamedPackageData_2[];
+extern unsigned char BGSPackageDataPointerTemplate_IPackageDataAIWorldLocationHandle[];
+extern unsigned char BGSNamedPackageData_IPackageDataAIWorldLocationHandle[];
 
 __int64 RTDynamicCast(__int64, int, __int64, __int64, int);
 bool PackageLocation_Compare(__int64, __int64);
@@ -5267,14 +5267,14 @@ bool BGSPackageDataPointerTemplate<IPackageDataAIWorldLocationHandle, PackageLoc
 {
     const PackageDataLocation* self = (const PackageDataLocation*)this;
     NamedPackageData* named = (NamedPackageData*)RTDynamicCast(
-        (__int64)apCompare, 0, (__int64)IPackageData_RTTI_Type_Descriptor, (__int64)BGSNamedPackageData_2, 0);
+        (__int64)apCompare, 0, (__int64)IPackageData_RTTI_Type_Descriptor, (__int64)BGSNamedPackageData_IPackageDataAIWorldLocationHandle, 0);
     bool result = named == nullptr
         || (((__int64)named->vftable ^ (__int64)self->vftable) & ~(__int64)3) != 0;
     std::atomic_signal_fence(std::memory_order_seq_cst);
     if (!result)
     {
         NamedPackageData* casted = (NamedPackageData*)RTDynamicCast(
-            (__int64)apCompare, 0, (__int64)IPackageData_RTTI_Type_Descriptor, (__int64)BGSPackageDataPointerTemplate_2, 0);
+            (__int64)apCompare, 0, (__int64)IPackageData_RTTI_Type_Descriptor, (__int64)BGSPackageDataPointerTemplate_IPackageDataAIWorldLocationHandle, 0);
         if (casted != nullptr)
         {
             if (PackageLocation_Compare((__int64)self->nameAndFlags, (__int64)casted->location))
@@ -5286,10 +5286,10 @@ bool BGSPackageDataPointerTemplate<IPackageDataAIWorldLocationHandle, PackageLoc
     }
     return result;
 }
-}   // namespace ns_BGSPackageDataPointerTemplate_Compare_BGSPackageData_2
+}   // namespace ns_BGSPackageDataPointerTemplate_Compare_IPackageDataAIWorldLocationHandle
 
 // @f4 0x1406ad240
-namespace ns_BSTScatterTableKernel_ConstructEntry_BGSPackageData {
+namespace ns_BSTScatterTableKernel_ConstructEntry_IPackageData {
 // Stand-in for the object being set up: a link and a payload pointer after the two leading
 // dwords.
 struct ChainTarget
@@ -5300,18 +5300,18 @@ struct ChainTarget
     void* unk10;
 };
 
-void BSFixedString_ctor_BSFixedString(ChainTarget* target, void* key);
+void BSFixedString_ctor_2(ChainTarget* target, void* key);
 
 // Stores the key, links the target and copies the value the caller points at.
-void BSTScatterTableKernel_ConstructEntry_BGSPackageData(ChainTarget* target, void* payload, void* key, void** link)
+void BSTScatterTableKernel_ConstructEntry_IPackageData(ChainTarget* target, void* payload, void* key, void** link)
 {
     if (target == 0)
         return;
-    BSFixedString_ctor_BSFixedString(target, key);
+    BSFixedString_ctor_2(target, key);
     target->unk08 = *link;
     target->unk10 = payload;
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_BGSPackageData
+}   // namespace ns_BSTScatterTableKernel_ConstructEntry_IPackageData
 
 // @f4 0x1406ad290
 namespace ns_BGSNamedPackageData_IAITarget_Copy {
@@ -5338,15 +5338,15 @@ void BGSNamedPackageData_IPackageDataAIWorldLocationHandle_Copy()
 }   // namespace ns_BGSNamedPackageData_IPackageDataAIWorldLocationHandle_Copy
 
 // @f4 0x1406ad2c0
-namespace ns_BGSPackageDataBasicTemplate_Copy_BGSPackageData {
+namespace ns_BGSPackageDataBasicTemplate_Copy_IAITarget {
 uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
 
-extern unsigned char BGSPackageDataBasicTemplate_4[];
+extern unsigned char BGSPackageDataBasicTemplate_IAITarget[];
 extern unsigned char IPackageData_RTTI_Type_Descriptor[];
 
-void BGSPackageDataBasicTemplate_Copy_BGSPackageData(uint64_t arg1, uint64_t arg2)
+void BGSPackageDataBasicTemplate_Copy_IAITarget(uint64_t arg1, uint64_t arg2)
 {
-    const uint64_t callResult1 = RTDynamicCast(arg2, 0, reinterpret_cast<uintptr_t>(IPackageData_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSPackageDataBasicTemplate_4), 0);
+    const uint64_t callResult1 = RTDynamicCast(arg2, 0, reinterpret_cast<uintptr_t>(IPackageData_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSPackageDataBasicTemplate_IAITarget), 0);
     if (callResult1 == 0) {
         return;
     }
@@ -5354,18 +5354,18 @@ void BGSPackageDataBasicTemplate_Copy_BGSPackageData(uint64_t arg1, uint64_t arg
     *reinterpret_cast<uint32_t*>(arg1 + 0x10) = value2;
     return;
 }
-}   // namespace ns_BGSPackageDataBasicTemplate_Copy_BGSPackageData
+}   // namespace ns_BGSPackageDataBasicTemplate_Copy_IAITarget
 
 // @f4 0x1406ad300
-namespace ns_BGSPackageDataBasicTemplate_Copy_BGSPackageData_2 {
+namespace ns_BGSPackageDataBasicTemplate_Copy_int {
 uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
 
-extern unsigned char BGSPackageDataBasicTemplate_3[];
+extern unsigned char BGSPackageDataBasicTemplate_int[];
 extern unsigned char IPackageData_RTTI_Type_Descriptor[];
 
-void BGSPackageDataBasicTemplate_Copy_BGSPackageData_2(uint64_t arg1, uint64_t arg2)
+void BGSPackageDataBasicTemplate_Copy_int(uint64_t arg1, uint64_t arg2)
 {
-    const uint64_t callResult1 = RTDynamicCast(arg2, 0, reinterpret_cast<uintptr_t>(IPackageData_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSPackageDataBasicTemplate_3), 0);
+    const uint64_t callResult1 = RTDynamicCast(arg2, 0, reinterpret_cast<uintptr_t>(IPackageData_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSPackageDataBasicTemplate_int), 0);
     if (callResult1 == 0) {
         return;
     }
@@ -5373,18 +5373,18 @@ void BGSPackageDataBasicTemplate_Copy_BGSPackageData_2(uint64_t arg1, uint64_t a
     *reinterpret_cast<uint32_t*>(arg1 + 0x10) = value2;
     return;
 }
-}   // namespace ns_BGSPackageDataBasicTemplate_Copy_BGSPackageData_2
+}   // namespace ns_BGSPackageDataBasicTemplate_Copy_int
 
 // @f4 0x1406ad340
-namespace ns_BGSPackageDataBasicTemplate_Copy_BGSPackageData_3 {
+namespace ns_BGSPackageDataBasicTemplate_Copy_float {
 uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
 
-extern unsigned char BGSPackageDataBasicTemplate_2[];
+extern unsigned char BGSPackageDataBasicTemplate_float[];
 extern unsigned char IPackageData_RTTI_Type_Descriptor[];
 
-void BGSPackageDataBasicTemplate_Copy_BGSPackageData_3(uint64_t arg1, uint64_t arg2)
+void BGSPackageDataBasicTemplate_Copy_float(uint64_t arg1, uint64_t arg2)
 {
-    const uint64_t callResult1 = RTDynamicCast(arg2, 0, reinterpret_cast<uintptr_t>(IPackageData_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSPackageDataBasicTemplate_2), 0);
+    const uint64_t callResult1 = RTDynamicCast(arg2, 0, reinterpret_cast<uintptr_t>(IPackageData_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSPackageDataBasicTemplate_float), 0);
     if (callResult1 == 0) {
         return;
     }
@@ -5392,18 +5392,18 @@ void BGSPackageDataBasicTemplate_Copy_BGSPackageData_3(uint64_t arg1, uint64_t a
     *reinterpret_cast<uint32_t*>(arg1 + 0x10) = value2;
     return;
 }
-}   // namespace ns_BGSPackageDataBasicTemplate_Copy_BGSPackageData_3
+}   // namespace ns_BGSPackageDataBasicTemplate_Copy_float
 
 // @f4 0x1406ad380
-namespace ns_BGSPackageDataPointerTemplate_Copy_BGSPackageData {
-extern "C" void* BGSPackageDataPointerTemplate_3;
+namespace ns_BGSPackageDataPointerTemplate_Copy_kPackageDataTargetSelectorTypeName {
+extern "C" void* BGSPackageDataPointerTemplate_IPackageData;
 extern "C" void* IPackageData_RTTI_Type_Descriptor;
 extern "C" void* RTDynamicCast(void* obj, void* type, void* srcType, void* targetType, int flags);
 extern "C" void PackageTarget_dtor(void* self);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void* MemoryManager_Allocate(void* self, uint32_t size, uint32_t a, uint32_t b);
-extern "C" void* PackageTarget_ctor_void(void* self);
+extern "C" void* PackageTarget_ctor(void* self);
 extern "C" void PackageTarget_Copy(void* self, void* ptr);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer;
@@ -5413,9 +5413,9 @@ struct Cls {
     void* ptr10;
 };
 
-extern "C" void BGSPackageDataPointerTemplate_Copy_BGSPackageData(Cls* self, void* obj)
+extern "C" void BGSPackageDataPointerTemplate_Copy_kPackageDataTargetSelectorTypeName(Cls* self, void* obj)
 {
-    void* casted = RTDynamicCast(obj, nullptr, &IPackageData_RTTI_Type_Descriptor, &BGSPackageDataPointerTemplate_3, 0);
+    void* casted = RTDynamicCast(obj, nullptr, &IPackageData_RTTI_Type_Descriptor, &BGSPackageDataPointerTemplate_IPackageData, 0);
     if (casted == nullptr) {
         return;
     }
@@ -5437,15 +5437,15 @@ extern "C" void BGSPackageDataPointerTemplate_Copy_BGSPackageData(Cls* self, voi
     void* rax = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);
     void* rbx = nullptr;
     if (rax != nullptr) {
-        rbx = PackageTarget_ctor_void(rax);
+        rbx = PackageTarget_ctor(rax);
     }
     self->ptr10 = rbx;
     PackageTarget_Copy(rbx, rsi);
 }
-}   // namespace ns_BGSPackageDataPointerTemplate_Copy_BGSPackageData
+}   // namespace ns_BGSPackageDataPointerTemplate_Copy_kPackageDataTargetSelectorTypeName
 
 // @f4 0x1406ad480
-namespace ns_BGSPackageDataPointerTemplate_Copy_BGSPackageData_2 {
+namespace ns_BGSPackageDataPointerTemplate_Copy_IPackageDataAIWorldLocationHandle {
 struct Object;
 struct Object2;
 struct Object3;
@@ -5469,17 +5469,17 @@ struct Object3
 
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char IPackageData_RTTI_Type_Descriptor[];
-extern unsigned char BGSPackageDataPointerTemplate_2[];
+extern unsigned char BGSPackageDataPointerTemplate_IPackageDataAIWorldLocationHandle[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void* PackageLocation_ctor_void(void*);
+void* PackageLocation_ctor(void*);
 void PackageLocation_Copy(void*, void*, int);
 void* MemoryManager_Allocate(void*, int, int, int);
 void MemoryManager_UpdateInitState(void*, void*);
 Object* RTDynamicCast(void*, int, void*, void*, int);
 
-void BGSPackageDataPointerTemplate_Copy_BGSPackageData_2(Object2* apArg1, void* apArg2)
+void BGSPackageDataPointerTemplate_Copy_IPackageDataAIWorldLocationHandle(Object2* apArg1, void* apArg2)
 {
-    Object* result = (Object*)(RTDynamicCast(apArg2, 0, IPackageData_RTTI_Type_Descriptor, BGSPackageDataPointerTemplate_2, 0));
+    Object* result = (Object*)(RTDynamicCast(apArg2, 0, IPackageData_RTTI_Type_Descriptor, BGSPackageDataPointerTemplate_IPackageDataAIWorldLocationHandle, 0));
     void* value12 = 0;
     if (result != 0)
     {
@@ -5502,7 +5502,7 @@ void BGSPackageDataPointerTemplate_Copy_BGSPackageData_2(Object2* apArg1, void* 
             void* value8 = 0;
             if (result4 != 0)
             {
-                void* result5 = PackageLocation_ctor_void(result4);
+                void* result5 = PackageLocation_ctor(result4);
                 value8 = result5;
             }
             apArg1->m10 = (Object3*)value8;
@@ -5513,7 +5513,7 @@ void BGSPackageDataPointerTemplate_Copy_BGSPackageData_2(Object2* apArg1, void* 
         value12 = value10;
     }
 }
-}   // namespace ns_BGSPackageDataPointerTemplate_Copy_BGSPackageData_2
+}   // namespace ns_BGSPackageDataPointerTemplate_Copy_IPackageDataAIWorldLocationHandle
 
 // @f4 0x1406ad540
 namespace ns_BSTDerivedCreator_BGSPackageDataBool_IPackageData_Create {
@@ -5524,11 +5524,11 @@ extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 
 class BSFixedString;
-extern void BSFixedString_ctor_void(BSFixedString*) throw();
+extern void BSFixedString_ctor(BSFixedString*) throw();
 class BSFixedString {
     const char* data;
 public:
-    BSFixedString() { BSFixedString_ctor_void(this); }
+    BSFixedString() { BSFixedString_ctor(this); }
 };
 
 class IPackageData {
@@ -5582,11 +5582,11 @@ extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 
 class BSFixedString;
-extern void BSFixedString_ctor_void(BSFixedString*) throw();
+extern void BSFixedString_ctor(BSFixedString*) throw();
 class BSFixedString {
     const char* data;
 public:
-    BSFixedString() { BSFixedString_ctor_void(this); }
+    BSFixedString() { BSFixedString_ctor(this); }
 };
 
 class IPackageData {
@@ -5643,11 +5643,11 @@ extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 
 class BSFixedString;
-extern void BSFixedString_ctor_void(BSFixedString*) throw();
+extern void BSFixedString_ctor(BSFixedString*) throw();
 class BSFixedString {
     const char* data;
 public:
-    BSFixedString() { BSFixedString_ctor_void(this); }
+    BSFixedString() { BSFixedString_ctor(this); }
 };
 
 class IPackageData {
@@ -5704,9 +5704,9 @@ void MemoryManager_UpdateInitState(void* manager, int* initState);
 void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
 
 // src: RTTI vtable ??_7BGSPackageDataLocation@@6B@
-extern const void* const BGSPackageDataLocation_vftable[];
+extern const void* const BGSPackageDataLocation_vftable_IAIWorldLocationHandle[];
 // src: RTTI vtable ??_7BGSPackageDataLocation@@6BIPackageData@@@
-extern const void* const BGSPackageDataLocation_vftable_2[];
+extern const void* const BGSPackageDataLocation_vftable_IPackageData[];
 
 // BGSPackageDataLocation (src: RTTI), 0x20 bytes
 struct BGSPackageDataLocation {
@@ -5716,7 +5716,7 @@ struct BGSPackageDataLocation {
 };
 
 // base class constructor
-void BGSPackageDataPointerTemplate_ctor_BGSPackageData_2(BGSPackageDataLocation* object);
+void BGSPackageDataPointerTemplate_ctor_IPackageDataAIWorldLocationHandle(BGSPackageDataLocation* object);
 
 // src: RTTI (allocates and constructs a BGSPackageDataLocation)
 void* CreateBGSPackageDataLocation()
@@ -5725,9 +5725,9 @@ void* CreateBGSPackageDataLocation()
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     BGSPackageDataLocation* object = static_cast<BGSPackageDataLocation*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(BGSPackageDataLocation), 0, false));
     if (object) {
-        BGSPackageDataPointerTemplate_ctor_BGSPackageData_2(object);
-        object->vtable = BGSPackageDataLocation_vftable;
-        object->vtableIPackageData = BGSPackageDataLocation_vftable_2;
+        BGSPackageDataPointerTemplate_ctor_IPackageDataAIWorldLocationHandle(object);
+        object->vtable = BGSPackageDataLocation_vftable_IAIWorldLocationHandle;
+        object->vtableIPackageData = BGSPackageDataLocation_vftable_IPackageData;
         return &object->vtableIPackageData;
     }
     return 0;
@@ -5797,11 +5797,11 @@ extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 
 class BSFixedString;
-extern void BSFixedString_ctor_void(BSFixedString*) throw();
+extern void BSFixedString_ctor(BSFixedString*) throw();
 class BSFixedString {
     const char* data;
 public:
-    BSFixedString() { BSFixedString_ctor_void(this); }
+    BSFixedString() { BSFixedString_ctor(this); }
 };
 
 class IPackageData {
@@ -5872,7 +5872,7 @@ extern const void* const BGSPackageDataTargetSelector_vftable[];
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-void BGSPackageDataPointerTemplate_ctor_BGSPackageData(PackageTargetSelector* selector);
+void BGSPackageDataPointerTemplate_ctor_IPackageData(PackageTargetSelector* selector);
 
 PackageTargetSelector* BSTDerivedCreator_BGSPackageDataTargetSelector_IPackageData_Create()
 {
@@ -5883,7 +5883,7 @@ PackageTargetSelector* BSTDerivedCreator_BGSPackageDataTargetSelector_IPackageDa
         MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(PackageTargetSelector), 0, false));
     if (selector)
     {
-        BGSPackageDataPointerTemplate_ctor_BGSPackageData(selector);
+        BGSPackageDataPointerTemplate_ctor_IPackageData(selector);
         selector->dispatchTable = BGSPackageDataTargetSelector_vftable;
         return selector;
     }
@@ -5903,14 +5903,14 @@ struct WorldLocationCreator {
     virtual void Destroy(const IAIWorldLocation* aCreatedObject) = 0;
 };
 
-void* BSTSingletonImplicit_QInstance_BGSAIWorldLocation(void);
-WorldLocationCreator* BSTFactoryManager_GetFactory_BGSAIWorldLocation(void* aManager, const BSFixedString* aIdentifier);
+void* BSTSingletonImplicit_QInstance_IAIWorldLocation(void);
+WorldLocationCreator* BSTFactoryManager_GetFactory_IAIWorldLocation(void* aManager, const BSFixedString* aIdentifier);
 
 // BSTCreateFactoryManager<BSFixedString,IAIWorldLocation,16>::Destroy  // src: PDB 1.10.155
 void BSTCreateFactoryManager_BSFixedString_IAIWorldLocation_16_Destroy(const BSFixedString* arIdentifier, const IAIWorldLocation* apCreatedObject)
 {
-    void* manager = BSTSingletonImplicit_QInstance_BGSAIWorldLocation();
-    WorldLocationCreator* factory = BSTFactoryManager_GetFactory_BGSAIWorldLocation(manager, arIdentifier);
+    void* manager = BSTSingletonImplicit_QInstance_IAIWorldLocation();
+    WorldLocationCreator* factory = BSTFactoryManager_GetFactory_IAIWorldLocation(manager, arIdentifier);
     if (factory)
         factory->Destroy(apCreatedObject);
 }
@@ -6058,8 +6058,8 @@ void BSTDerivedCreator_BGSPackageDataTargetSelector_IPackageData_Destroy(void*, 
 
 // @f4 0x1406ad9d0
 namespace ns_BGSAIWorldLocationFactory_DestroySafe {
-extern "C" void* BSTSingletonImplicit_QInstance_BGSAIWorldLocation();
-extern "C" void* BSTFactoryManager_GetFactory_BGSAIWorldLocation(void* a, void* b);
+extern "C" void* BSTSingletonImplicit_QInstance_IAIWorldLocation();
+extern "C" void* BSTFactoryManager_GetFactory_IAIWorldLocation(void* a, void* b);
 
 extern "C" void BGSAIWorldLocationFactory_DestroySafe(void* self)
 {
@@ -6069,8 +6069,8 @@ extern "C" void BGSAIWorldLocationFactory_DestroySafe(void* self)
     void** vtable = *reinterpret_cast<void***>(self);
     typedef void* (__fastcall *FnB8)(void*);
     void* r = reinterpret_cast<FnB8>(vtable[0xb8 / 8])(self);
-    void* a = BSTSingletonImplicit_QInstance_BGSAIWorldLocation();
-    void* obj = BSTFactoryManager_GetFactory_BGSAIWorldLocation(a, r);
+    void* a = BSTSingletonImplicit_QInstance_IAIWorldLocation();
+    void* obj = BSTFactoryManager_GetFactory_IAIWorldLocation(a, r);
     if (obj != nullptr) {
         void** vt = *reinterpret_cast<void***>(obj);
         typedef void (__fastcall *Fn10)(void*, void*);
@@ -6092,7 +6092,7 @@ int IAITarget_GetIterInterface() { return 0; }
 }   // namespace ns_IAITarget_GetIterInterface
 
 // @f4 0x1406ada40
-namespace ns_BSTScatterTableKernel_GetNewEntry_BGSPackageData {
+namespace ns_BSTScatterTableKernel_GetNewEntry_IPackageData {
 // One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
 struct ScatterEntry24 {
     uint64_t key;          // 00
@@ -6110,7 +6110,7 @@ struct ScatterTable24 {
 };
 
 // src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
-ScatterEntry24* BSTScatterTableKernel_GetNewEntry_BGSPackageData(ScatterTable24* table, ScatterEntry24* entries)
+ScatterEntry24* BSTScatterTableKernel_GetNewEntry_IPackageData(ScatterTable24* table, ScatterEntry24* entries)
 {
     ScatterEntry24* result = NULL;
     const uint32_t freeCount = table->freeCount;
@@ -6127,7 +6127,7 @@ ScatterEntry24* BSTScatterTableKernel_GetNewEntry_BGSPackageData(ScatterTable24*
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSPackageData
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_IPackageData
 
 // @f4 0x1406adac0
 namespace ns_BGSNamedPackageData_IAITarget_InitItem {
@@ -6154,7 +6154,7 @@ void BGSNamedPackageData_IPackageDataAIWorldLocationHandle_InitItem()
 }   // namespace ns_BGSNamedPackageData_IPackageDataAIWorldLocationHandle_InitItem
 
 // @f4 0x1406adaf0
-namespace ns_BGSPackageDataPointerTemplate_InitItem_BGSPackageData {
+namespace ns_BGSPackageDataPointerTemplate_InitItem_IPackageData {
 struct Part;
 void PackageTarget_InitItem(Part* part);
 
@@ -6163,19 +6163,19 @@ struct Owner {
     char unknown000[0x10];
     Part* part;
 
-    void BGSPackageDataPointerTemplate_InitItem_BGSPackageData();
+    void BGSPackageDataPointerTemplate_InitItem_IPackageData();
 };
 
 // Hands the part on when there is one.
-void Owner::BGSPackageDataPointerTemplate_InitItem_BGSPackageData()
+void Owner::BGSPackageDataPointerTemplate_InitItem_IPackageData()
 {
     if (part)
         PackageTarget_InitItem(part);
 }
-}   // namespace ns_BGSPackageDataPointerTemplate_InitItem_BGSPackageData
+}   // namespace ns_BGSPackageDataPointerTemplate_InitItem_IPackageData
 
 // @f4 0x1406adb00
-namespace ns_BGSPackageDataPointerTemplate_InitItem_BGSPackageData_2 {
+namespace ns_BGSPackageDataPointerTemplate_InitItem_IPackageDataAIWorldLocationHandle {
 struct Part;
 void PackageLocation_InitItem(Part* part);
 
@@ -6184,16 +6184,16 @@ struct Owner {
     char unknown000[0x10];
     Part* part;
 
-    void BGSPackageDataPointerTemplate_InitItem_BGSPackageData_2();
+    void BGSPackageDataPointerTemplate_InitItem_IPackageDataAIWorldLocationHandle();
 };
 
 // Hands the part on when there is one.
-void Owner::BGSPackageDataPointerTemplate_InitItem_BGSPackageData_2()
+void Owner::BGSPackageDataPointerTemplate_InitItem_IPackageDataAIWorldLocationHandle()
 {
     if (part)
         PackageLocation_InitItem(part);
 }
-}   // namespace ns_BGSPackageDataPointerTemplate_InitItem_BGSPackageData_2
+}   // namespace ns_BGSPackageDataPointerTemplate_InitItem_IPackageDataAIWorldLocationHandle
 
 // @f4 0x1406adb10
 namespace ns_IPackageData_InitLoadGame {
@@ -6215,14 +6215,14 @@ void IPackageData::InitLoadGame()
 }   // namespace ns_IPackageData_InitLoadGame
 
 // @f4 0x1406adb20
-namespace ns_BSTScatterTableKernel_InitializeTable_BGSPackageData {
+namespace ns_BSTScatterTableKernel_InitializeTable_IPackageData {
 struct ArrayObject
 {
     int32_t unk0;
     int32_t count;
 };
 
-void BSTScatterTableKernel_InitializeTable_BGSPackageData(ArrayObject* obj, void** data)
+void BSTScatterTableKernel_InitializeTable_IPackageData(ArrayObject* obj, void** data)
 {
     if (!data)
         return;
@@ -6237,10 +6237,10 @@ void BSTScatterTableKernel_InitializeTable_BGSPackageData(ArrayObject* obj, void
         p = (void**)((uint8_t*)p + 0x18);
     }
 }
-}   // namespace ns_BSTScatterTableKernel_InitializeTable_BGSPackageData
+}   // namespace ns_BSTScatterTableKernel_InitializeTable_IPackageData
 
 // @f4 0x1406adb40
-namespace ns_BGSPackageDataSaveableTemplate_InternalLoad_BGSPackageData {
+namespace ns_BGSPackageDataSaveableTemplate_InternalLoad_int {
 enum CHUNK_ID {
     CHUNK_CNAM = 0x4d414e43
 };
@@ -6258,11 +6258,11 @@ public:
     uint64_t unk08;
     int32_t data;
 
-    void BGSPackageDataSaveableTemplate_InternalLoad_BGSPackageData(TESFile* apFile);
+    void BGSPackageDataSaveableTemplate_InternalLoad_int(TESFile* apFile);
 };
 
 // src: reasoned
-void PackageDataInt::BGSPackageDataSaveableTemplate_InternalLoad_BGSPackageData(TESFile* apFile) {
+void PackageDataInt::BGSPackageDataSaveableTemplate_InternalLoad_int(TESFile* apFile) {
     if (apFile->GetTESChunk() == CHUNK_CNAM) {
         struct DataStruct {
             int32_t data;
@@ -6273,10 +6273,10 @@ void PackageDataInt::BGSPackageDataSaveableTemplate_InternalLoad_BGSPackageData(
         this->data = dataStruct.data;
     }
 }
-}   // namespace ns_BGSPackageDataSaveableTemplate_InternalLoad_BGSPackageData
+}   // namespace ns_BGSPackageDataSaveableTemplate_InternalLoad_int
 
 // @f4 0x1406adb90
-namespace ns_BGSPackageDataSaveableTemplate_InternalLoad_BGSPackageData_2 {
+namespace ns_BGSPackageDataSaveableTemplate_InternalLoad_float {
 // src: RTTI BGSPackageDataSaveableTemplate<IPackageData, float, ...>, virtual slot 13
 class BGSPackageDataFloatTemplate {
 public:
@@ -6284,25 +6284,25 @@ public:
     void* unk08;
     float unk10;
 
-    void BGSPackageDataSaveableTemplate_InternalLoad_BGSPackageData_2(void* stream);
+    void BGSPackageDataSaveableTemplate_InternalLoad_float(void* stream);
 };
 
 int TESFile_GetTESChunk(void* stream);
 void TESFile_NextChunk(void* stream);
-void TESFile_GetChunkData_void_u_int(void* stream, void* dst, unsigned int size);
+void TESFile_GetChunkData_uint(void* stream, void* dst, unsigned int size);
 
 // Loads the float value from a 'CNAM' sub-record when the stream is positioned on one.
-void BGSPackageDataFloatTemplate::BGSPackageDataSaveableTemplate_InternalLoad_BGSPackageData_2(void* stream)
+void BGSPackageDataFloatTemplate::BGSPackageDataSaveableTemplate_InternalLoad_float(void* stream)
 {
     if (TESFile_GetTESChunk(stream) == 0x4d414e43) {
         float value;
         memset(&value, 0, sizeof(value));
-        TESFile_GetChunkData_void_u_int(stream, &value, sizeof(value));
+        TESFile_GetChunkData_uint(stream, &value, sizeof(value));
         TESFile_NextChunk(stream);
         unk10 = value;
     }
 }
-}   // namespace ns_BGSPackageDataSaveableTemplate_InternalLoad_BGSPackageData_2
+}   // namespace ns_BGSPackageDataSaveableTemplate_InternalLoad_float
 
 // @f4 0x1406adbf0
 namespace ns_BGSPackageDataRefOLD_IsRefAtLocation {
@@ -6341,14 +6341,14 @@ struct NamedPackageRecord {
 };
 
 uint32_t TESFile_GetTESChunk(TESFile* file);
-void TESFile_GetChunkData_void_u_int(TESFile* file, void* buffer, uint32_t size);
+void TESFile_GetChunkData_uint(TESFile* file, void* buffer, uint32_t size);
 void TESFile_NextChunk(TESFile* file);
 
 // Reads the optional name chunk and the flag chunk from a record.
 void BGSNamedPackageData_IAITarget_Load(NamedPackageRecord* record, TESFile* file) {
     if (TESFile_GetTESChunk(file) == 0x4d414e42) {
         char text[0x104];
-        TESFile_GetChunkData_void_u_int(file, text, 0x104);
+        TESFile_GetChunkData_uint(file, text, 0x104);
         TESFile_NextChunk(file);
         BSFixedString name;
         name.bits = record->nameHandle & 0xfffffffffffffffcull;
@@ -6357,7 +6357,7 @@ void BGSNamedPackageData_IAITarget_Load(NamedPackageRecord* record, TESFile* fil
     }
     if (TESFile_GetTESChunk(file) == 0x4d414e50) {
         uint32_t enabled = 0;
-        TESFile_GetChunkData_void_u_int(file, &enabled, 4);
+        TESFile_GetChunkData_uint(file, &enabled, 4);
         TESFile_NextChunk(file);
         if (enabled != 0) {
             record->nameHandle |= 1;
@@ -6385,14 +6385,14 @@ struct NamedPackageRecord {
 };
 
 uint32_t TESFile_GetTESChunk(TESFile* file);
-void TESFile_GetChunkData_void_u_int(TESFile* file, void* buffer, uint32_t size);
+void TESFile_GetChunkData_uint(TESFile* file, void* buffer, uint32_t size);
 void TESFile_NextChunk(TESFile* file);
 
 // Reads the optional name chunk and the flag chunk from a record.
 void BGSNamedPackageData_IPackageData_Load(NamedPackageRecord* record, TESFile* file) {
     if (TESFile_GetTESChunk(file) == 0x4d414e42) {
         char text[0x104];
-        TESFile_GetChunkData_void_u_int(file, text, 0x104);
+        TESFile_GetChunkData_uint(file, text, 0x104);
         TESFile_NextChunk(file);
         BSFixedString name;
         name.bits = record->nameHandle & 0xfffffffffffffffcull;
@@ -6401,7 +6401,7 @@ void BGSNamedPackageData_IPackageData_Load(NamedPackageRecord* record, TESFile* 
     }
     if (TESFile_GetTESChunk(file) == 0x4d414e50) {
         uint32_t enabled = 0;
-        TESFile_GetChunkData_void_u_int(file, &enabled, 4);
+        TESFile_GetChunkData_uint(file, &enabled, 4);
         TESFile_NextChunk(file);
         if (enabled != 0) {
             record->nameHandle |= 1;
@@ -6429,14 +6429,14 @@ struct NamedPackageRecord {
 };
 
 uint32_t TESFile_GetTESChunk(TESFile* file);
-void TESFile_GetChunkData_void_u_int(TESFile* file, void* buffer, uint32_t size);
+void TESFile_GetChunkData_uint(TESFile* file, void* buffer, uint32_t size);
 void TESFile_NextChunk(TESFile* file);
 
 // Reads the optional name chunk and the flag chunk from a record.
 void BGSNamedPackageData_IPackageDataAIWorldLocationHandle_Load(NamedPackageRecord* record, TESFile* file) {
     if (TESFile_GetTESChunk(file) == 0x4d414e42) {
         char text[0x104];
-        TESFile_GetChunkData_void_u_int(file, text, 0x104);
+        TESFile_GetChunkData_uint(file, text, 0x104);
         TESFile_NextChunk(file);
         BSFixedString name;
         name.bits = record->nameHandle & 0xfffffffffffffffcull;
@@ -6445,7 +6445,7 @@ void BGSNamedPackageData_IPackageDataAIWorldLocationHandle_Load(NamedPackageReco
     }
     if (TESFile_GetTESChunk(file) == 0x4d414e50) {
         uint32_t enabled = 0;
-        TESFile_GetChunkData_void_u_int(file, &enabled, 4);
+        TESFile_GetChunkData_uint(file, &enabled, 4);
         TESFile_NextChunk(file);
         if (enabled != 0) {
             record->nameHandle |= 1;
@@ -6457,7 +6457,7 @@ void BGSNamedPackageData_IPackageDataAIWorldLocationHandle_Load(NamedPackageReco
 }   // namespace ns_BGSNamedPackageData_IPackageDataAIWorldLocationHandle_Load
 
 // @f4 0x1406adea0
-namespace ns_BGSPackageDataBasicTemplate_Load_BGSPackageData {
+namespace ns_BGSPackageDataBasicTemplate_Load_IAITarget {
 extern "C" {
     void BGSNamedPackageData_IAITarget_Load(void* param);
 }
@@ -6466,7 +6466,7 @@ struct TargetObject {
     const void* vtable;
 };
 
-void BGSPackageDataBasicTemplate_Load_BGSPackageData(void* param_rcx, void* param_rdx) {
+void BGSPackageDataBasicTemplate_Load_IAITarget(void* param_rcx, void* param_rdx) {
     BGSNamedPackageData_IAITarget_Load(param_rcx);
 
     void* rbx = param_rcx;
@@ -6480,10 +6480,10 @@ void BGSPackageDataBasicTemplate_Load_BGSPackageData(void* param_rcx, void* para
 
     func(vtable_ptr_addr, rdi);
 }
-}   // namespace ns_BGSPackageDataBasicTemplate_Load_BGSPackageData
+}   // namespace ns_BGSPackageDataBasicTemplate_Load_IAITarget
 
 // @f4 0x1406aded0
-namespace ns_BGSPackageDataBasicTemplate_Load_BGSPackageData_2 {
+namespace ns_BGSPackageDataBasicTemplate_Load_int {
 extern "C" {
     void BGSNamedPackageData_IPackageData_Load(void* param);
 }
@@ -6492,7 +6492,7 @@ struct TargetObject {
     const void* vtable;
 };
 
-void BGSPackageDataBasicTemplate_Load_BGSPackageData_2(void* param_rcx, void* param_rdx) {
+void BGSPackageDataBasicTemplate_Load_int(void* param_rcx, void* param_rdx) {
     BGSNamedPackageData_IPackageData_Load(param_rcx);
 
     const void* vtable = *(const void**)((uint8_t*)param_rcx);
@@ -6504,10 +6504,10 @@ void BGSPackageDataBasicTemplate_Load_BGSPackageData_2(void* param_rcx, void* pa
 
     func(param_rcx, param_rbx);
 }
-}   // namespace ns_BGSPackageDataBasicTemplate_Load_BGSPackageData_2
+}   // namespace ns_BGSPackageDataBasicTemplate_Load_int
 
 // @f4 0x1406adf00
-namespace ns_BGSPackageDataBasicTemplate_Load_BGSPackageData_3 {
+namespace ns_BGSPackageDataBasicTemplate_Load_float {
 extern "C" {
     void BGSNamedPackageData_IPackageData_Load(void* param);
 }
@@ -6516,7 +6516,7 @@ struct TargetObject {
     const void* vtable;
 };
 
-void BGSPackageDataBasicTemplate_Load_BGSPackageData_3(void* param_rcx, void* param_rdx) {
+void BGSPackageDataBasicTemplate_Load_float(void* param_rcx, void* param_rdx) {
     BGSNamedPackageData_IPackageData_Load(param_rcx);
 
     const void* vtable = *(const void**)((uint8_t*)param_rcx);
@@ -6528,10 +6528,10 @@ void BGSPackageDataBasicTemplate_Load_BGSPackageData_3(void* param_rcx, void* pa
 
     func(param_rcx, param_rbx);
 }
-}   // namespace ns_BGSPackageDataBasicTemplate_Load_BGSPackageData_3
+}   // namespace ns_BGSPackageDataBasicTemplate_Load_float
 
 // @f4 0x1406adf30
-namespace ns_BGSPackageDataPointerTemplate_Load_BGSPackageData {
+namespace ns_BGSPackageDataPointerTemplate_Load_IPackageData {
 extern "C" {
     void BGSNamedPackageData_IPackageData_Load(void* param);
 }
@@ -6540,7 +6540,7 @@ struct TargetObject {
     const void* vtable;
 };
 
-void BGSPackageDataPointerTemplate_Load_BGSPackageData(void* param_rcx, void* param_rdx) {
+void BGSPackageDataPointerTemplate_Load_IPackageData(void* param_rcx, void* param_rdx) {
     BGSNamedPackageData_IPackageData_Load(param_rcx);
 
     const void* vtable = *(const void**)((uint8_t*)param_rcx);
@@ -6552,10 +6552,10 @@ void BGSPackageDataPointerTemplate_Load_BGSPackageData(void* param_rcx, void* pa
 
     func(param_rcx, param_rbx);
 }
-}   // namespace ns_BGSPackageDataPointerTemplate_Load_BGSPackageData
+}   // namespace ns_BGSPackageDataPointerTemplate_Load_IPackageData
 
 // @f4 0x1406adf60
-namespace ns_BGSPackageDataPointerTemplate_Load_BGSPackageData_2 {
+namespace ns_BGSPackageDataPointerTemplate_Load_IPackageDataAIWorldLocationHandle {
 // The sub-object's vtable: slot 4 takes the argument.  src: reasoned name
 struct SubVtbl {
     void* m_pad00[4];
@@ -6572,14 +6572,14 @@ extern "C" void BGSNamedPackageData_IPackageDataAIWorldLocationHandle_Load(void*
 
 // Runs the update on the owning object.
 // src: RTTI (BGSPackageDataPointerTemplate, virtual function slot 2)
-void BGSPackageDataPointerTemplate_Load_BGSPackageData_2(void* self, void* pArg)
+void BGSPackageDataPointerTemplate_Load_IPackageDataAIWorldLocationHandle(void* self, void* pArg)
 {
     BGSNamedPackageData_IPackageDataAIWorldLocationHandle_Load(self, pArg);
 
     SubObject* pSub = (SubObject*)((char*)self - 8);
     pSub->m_pVTable->slot4(pSub, pArg);
 }
-}   // namespace ns_BGSPackageDataPointerTemplate_Load_BGSPackageData_2
+}   // namespace ns_BGSPackageDataPointerTemplate_Load_IPackageDataAIWorldLocationHandle
 
 // @f4 0x1406adf90
 namespace ns_IPackageData_LoadGame {
@@ -6601,8 +6601,8 @@ void IPackageData::LoadGame()
 }   // namespace ns_IPackageData_LoadGame
 
 // @f4 0x1406adfa0
-namespace ns_BGSPackageDataBasicTemplate_QData_BGSPackageData {
-// BGSPackageDataBasicTemplate_QData_BGSPackageData: returns the 32-bit handle at +0x18 by value (through the caller's buffer).
+namespace ns_BGSPackageDataBasicTemplate_QData_IAITarget {
+// BGSPackageDataBasicTemplate_QData_IAITarget: returns the 32-bit handle at +0x18 by value (through the caller's buffer).
 // src: reasoned (name unknown)
 struct Handle {
     Handle(uint32_t a_value) : value(a_value) {}
@@ -6616,14 +6616,14 @@ struct Object {
     uint64_t unk10;  // 10
     uint32_t handle;  // 18
 
-    Handle BGSPackageDataBasicTemplate_QData_BGSPackageData();
+    Handle BGSPackageDataBasicTemplate_QData_IAITarget();
 };
 
-Handle Object::BGSPackageDataBasicTemplate_QData_BGSPackageData()
+Handle Object::BGSPackageDataBasicTemplate_QData_IAITarget()
 {
     return Handle(handle);
 }
-}   // namespace ns_BGSPackageDataBasicTemplate_QData_BGSPackageData
+}   // namespace ns_BGSPackageDataBasicTemplate_QData_IAITarget
 
 // @f4 0x1406adfb0
 namespace ns_BGSPackageDataPointerTemplate_QData {
@@ -6660,7 +6660,7 @@ bool IPackageData::QIsCurrLoc()
 }   // namespace ns_IPackageData_QIsCurrLoc
 
 // @f4 0x1406adfd0
-namespace ns_BGSPackageDataBasicTemplate_QType_BGSPackageData {
+namespace ns_BGSPackageDataBasicTemplate_QType_IAITarget {
 class BSFixedString;
 extern const BSFixedString kPackageDataRefTypeName_2;
 
@@ -6689,12 +6689,12 @@ const BSFixedString& BGSPackageDataBasicTemplate<IAITarget, ReferenceHandle, kPa
 {
     return kPackageDataRefTypeName_2;
 }
-}   // namespace ns_BGSPackageDataBasicTemplate_QType_BGSPackageData
+}   // namespace ns_BGSPackageDataBasicTemplate_QType_IAITarget
 
 // @f4 0x1406adfe0
-namespace ns_BGSPackageDataBasicTemplate_QType_BGSPackageData_2 {
+namespace ns_BGSPackageDataBasicTemplate_QType_int {
 class BSFixedString;
-extern const BSFixedString kPackageDataIntTypeName_2;
+extern const BSFixedString kPackageDataIntTypeName;
 
 class IPackageData;
 extern const int iPackageDataIntDefault;
@@ -6703,22 +6703,22 @@ template <class Base, class Value, const BSFixedString& TypeName, const Value* D
 class BGSPackageDataBasicTemplate;
 
 template <>
-class BGSPackageDataBasicTemplate<IPackageData, int, kPackageDataIntTypeName_2, &iPackageDataIntDefault> {
+class BGSPackageDataBasicTemplate<IPackageData, int, kPackageDataIntTypeName, &iPackageDataIntDefault> {
 public:
     virtual const BSFixedString& GetTypeName() const;
 };
 
 // src: RTTI identifies the package data specialization and its type-name string.
-const BSFixedString& BGSPackageDataBasicTemplate<IPackageData, int, kPackageDataIntTypeName_2, &iPackageDataIntDefault>::GetTypeName() const
+const BSFixedString& BGSPackageDataBasicTemplate<IPackageData, int, kPackageDataIntTypeName, &iPackageDataIntDefault>::GetTypeName() const
 {
-    return kPackageDataIntTypeName_2;
+    return kPackageDataIntTypeName;
 }
-}   // namespace ns_BGSPackageDataBasicTemplate_QType_BGSPackageData_2
+}   // namespace ns_BGSPackageDataBasicTemplate_QType_int
 
 // @f4 0x1406adff0
-namespace ns_BGSPackageDataBasicTemplate_QType_BGSPackageData_3 {
+namespace ns_BGSPackageDataBasicTemplate_QType_float {
 class BSFixedString;
-extern const BSFixedString kPackageDataFloatTypeName_2;
+extern const BSFixedString kPackageDataFloatTypeName;
 
 class IPackageData;
 extern const float fPackageDataFloatDefault;
@@ -6727,20 +6727,20 @@ template <class Base, class Value, const BSFixedString& TypeName, const Value* D
 class BGSPackageDataBasicTemplate;
 
 template <>
-class BGSPackageDataBasicTemplate<IPackageData, float, kPackageDataFloatTypeName_2, &fPackageDataFloatDefault> {
+class BGSPackageDataBasicTemplate<IPackageData, float, kPackageDataFloatTypeName, &fPackageDataFloatDefault> {
 public:
     virtual const BSFixedString& GetTypeName() const;
 };
 
 // src: RTTI identifies the package data specialization and its type-name string.
-const BSFixedString& BGSPackageDataBasicTemplate<IPackageData, float, kPackageDataFloatTypeName_2, &fPackageDataFloatDefault>::GetTypeName() const
+const BSFixedString& BGSPackageDataBasicTemplate<IPackageData, float, kPackageDataFloatTypeName, &fPackageDataFloatDefault>::GetTypeName() const
 {
-    return kPackageDataFloatTypeName_2;
+    return kPackageDataFloatTypeName;
 }
-}   // namespace ns_BGSPackageDataBasicTemplate_QType_BGSPackageData_3
+}   // namespace ns_BGSPackageDataBasicTemplate_QType_float
 
 // @f4 0x1406ae000
-namespace ns_BGSPackageDataPointerTemplate_QType_BGSPackageData {
+namespace ns_BGSPackageDataPointerTemplate_QType_IPackageData {
 class BSFixedString;
 extern const BSFixedString kPackageDataTargetSelectorTypeName_2;
 
@@ -6761,12 +6761,12 @@ const BSFixedString& BGSPackageDataPointerTemplate<IPackageData, PackageTarget, 
 {
     return kPackageDataTargetSelectorTypeName_2;
 }
-}   // namespace ns_BGSPackageDataPointerTemplate_QType_BGSPackageData
+}   // namespace ns_BGSPackageDataPointerTemplate_QType_IPackageData
 
 // @f4 0x1406ae010
-namespace ns_BGSPackageDataPointerTemplate_QType_BGSPackageData_2 {
+namespace ns_BGSPackageDataPointerTemplate_QType_IPackageDataAIWorldLocationHandle {
 class BSFixedString;
-extern const BSFixedString kPackageDataLocationTypeName_2;
+extern const BSFixedString kPackageDataLocationTypeName;
 
 class IPackageDataAIWorldLocationHandle;
 class PackageLocation;
@@ -6775,58 +6775,58 @@ template <class Base, class Value, const BSFixedString& TypeName>
 class BGSPackageDataPointerTemplate;
 
 template <>
-class BGSPackageDataPointerTemplate<IPackageDataAIWorldLocationHandle, PackageLocation, kPackageDataLocationTypeName_2> {
+class BGSPackageDataPointerTemplate<IPackageDataAIWorldLocationHandle, PackageLocation, kPackageDataLocationTypeName> {
 public:
     virtual const BSFixedString& GetTypeName() const;
 };
 
 // src: RTTI identifies the package data specialization and its type-name string.
-const BSFixedString& BGSPackageDataPointerTemplate<IPackageDataAIWorldLocationHandle, PackageLocation, kPackageDataLocationTypeName_2>::GetTypeName() const
+const BSFixedString& BGSPackageDataPointerTemplate<IPackageDataAIWorldLocationHandle, PackageLocation, kPackageDataLocationTypeName>::GetTypeName() const
 {
-    return kPackageDataLocationTypeName_2;
+    return kPackageDataLocationTypeName;
 }
-}   // namespace ns_BGSPackageDataPointerTemplate_QType_BGSPackageData_2
+}   // namespace ns_BGSPackageDataPointerTemplate_QType_IPackageDataAIWorldLocationHandle
 
 // @f4 0x1406ae020
-namespace ns_BGSPackageDataBasicTemplate_QTypeS_BGSPackageData {
+namespace ns_BGSPackageDataBasicTemplate_QTypeS_IAITarget {
 extern void* kPackageDataRefTypeName_2;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x145a02fa8.
-void* BGSPackageDataBasicTemplate_QTypeS_BGSPackageData()
+void* BGSPackageDataBasicTemplate_QTypeS_IAITarget()
 {
     return &kPackageDataRefTypeName_2;
 }
-}   // namespace ns_BGSPackageDataBasicTemplate_QTypeS_BGSPackageData
+}   // namespace ns_BGSPackageDataBasicTemplate_QTypeS_IAITarget
 
 // @f4 0x1406ae030
-namespace ns_BGSPackageDataPointerTemplate_QTypeS_BGSPackageData {
-extern void* kPackageDataLocationTypeName_2;
+namespace ns_BGSPackageDataPointerTemplate_QTypeS_IPackageDataAIWorldLocationHandle {
+extern void* kPackageDataLocationTypeName;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x145a02fc8.
-void* BGSPackageDataPointerTemplate_QTypeS_BGSPackageData()
+void* BGSPackageDataPointerTemplate_QTypeS_IPackageDataAIWorldLocationHandle()
 {
-    return &kPackageDataLocationTypeName_2;
+    return &kPackageDataLocationTypeName;
 }
-}   // namespace ns_BGSPackageDataPointerTemplate_QTypeS_BGSPackageData
+}   // namespace ns_BGSPackageDataPointerTemplate_QTypeS_IPackageDataAIWorldLocationHandle
 
 // @f4 0x1406ae040
-namespace ns_BSTFactoryManager_RegisterFactory_BSFixedString_IBSTCreator_IPackageData {
+namespace ns_BSTFactoryManager_RegisterFactory_IPackageData {
 struct Obj { void* f0; void* f8; };
-void BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_IPackageData(void* slot, void* b, void* pc);
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(void* slot, void* b, void* pc);
 // Forwards the slot and the by-reference argument to the handler.
-bool BSTFactoryManager_RegisterFactory_BSFixedString_IBSTCreator_IPackageData(Obj* a, void* b, void* c)
+bool BSTFactoryManager_RegisterFactory_IPackageData(Obj* a, void* b, void* c)
 {
-    BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_IPackageData(&a->f8, b, &c);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(&a->f8, b, &c);
     return true;
 }
-}   // namespace ns_BSTFactoryManager_RegisterFactory_BSFixedString_IBSTCreator_IPackageData
+}   // namespace ns_BSTFactoryManager_RegisterFactory_IPackageData
 
 // @f4 0x1406ae060
-namespace ns_BSTScatterTableBase_Rehash_BGSPackageData {
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
-extern void BSTScatterTableKernel_SetAt_BGSPackageData_2(void* table, void* entries, uint32_t hash, void* entry);
+namespace ns_BSTScatterTableBase_Rehash_IPackageData {
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
+extern void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(void* table, void* entries, uint32_t hash, void* entry);
 
-void BSTScatterTableBase_Rehash_BGSPackageData(void* self)
+void BSTScatterTableBase_Rehash_IPackageData(void* self)
 {
     uint8_t* base = static_cast<uint8_t*>(self);
     uint32_t oldCap = *reinterpret_cast<uint32_t*>(base + 0x4);
@@ -6852,14 +6852,14 @@ void BSTScatterTableBase_Rehash_BGSPackageData(void* self)
             --n;
             if (*reinterpret_cast<void**>(oldEntries + 0x10) != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *reinterpret_cast<uint64_t*>(oldEntries), 0);
-                BSTScatterTableKernel_SetAt_BGSPackageData_2(self, *reinterpret_cast<void**>(base + 0x1818), hash, oldEntries);
+                BSCRC32_GenerateCRC_uint64(&hash, *reinterpret_cast<uint64_t*>(oldEntries), 0);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(self, *reinterpret_cast<void**>(base + 0x1818), hash, oldEntries);
             }
             oldEntries += 0x18;
         } while (n != 0);
     }
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_BGSPackageData
+}   // namespace ns_BSTScatterTableBase_Rehash_IPackageData
 
 // @f4 0x1406ae110
 namespace ns_IPackageData_RemapInterruptData {
@@ -6900,7 +6900,7 @@ void IPackageData::SaveGame()
 }   // namespace ns_IPackageData_SaveGame
 
 // @f4 0x1406ae130
-namespace ns_BSTHashMapBase_SetAt_BSFixedString_IBSTCreator_IPackageData {
+namespace ns_BSTHashMapBase_SetAt_IPackageData {
 struct Object;
 
 struct Object
@@ -6909,16 +6909,16 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_IPackageData(void*);
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(void*);
 
-void BSTHashMapBase_SetAt_BSFixedString_IBSTCreator_IPackageData(Object* apArg1)
+void BSTHashMapBase_SetAt_IPackageData(Object* apArg1)
 {
-    BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_IPackageData(&apArg1->m8);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(&apArg1->m8);
 }
-}   // namespace ns_BSTHashMapBase_SetAt_BSFixedString_IBSTCreator_IPackageData
+}   // namespace ns_BSTHashMapBase_SetAt_IPackageData
 
 // @f4 0x1406ae140
-namespace ns_BSTScatterTableKernel_SetAt_BGSPackageData_2 {
+namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2 {
 struct HashEntry
 {
     uint64_t key;
@@ -6935,10 +6935,10 @@ struct HashTable
     HashEntry* chainEnd;
 };
 
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSPackageData(HashTable* table, HashEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t key, uint32_t seed);
+extern HashEntry* BSTScatterTableKernel_GetNewEntry_IPackageData(HashTable* table, HashEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-bool BSTScatterTableKernel_SetAt_BGSPackageData_2(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
 {
     bool inserted = false;
     if (entries) {
@@ -6948,9 +6948,9 @@ bool BSTScatterTableKernel_SetAt_BGSPackageData_2(HashTable* table, HashEntry* e
             bucket->next = table->chainEnd;
             --table->freeCount;
         } else {
-            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSPackageData(table, entries);
+            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_IPackageData(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), entry, sizeof(*entry));
@@ -6969,10 +6969,10 @@ bool BSTScatterTableKernel_SetAt_BGSPackageData_2(HashTable* table, HashEntry* e
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSPackageData_2
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2
 
 // @f4 0x1406ae290
-namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_IPackageData {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2 {
 // Hash table with 256 entries of inline storage; each entry is key, value, next.
 struct ScatterEntry
 {
@@ -6992,26 +6992,26 @@ struct FixedScatterTable
     ScatterEntry* entries;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BGSPackageData(FixedScatterTable* table, ScatterEntry* entries, uint32_t hash, void** key, void* value, bool* result);
-void BSTScatterTableBase_Rehash_BGSPackageData(FixedScatterTable* table);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData(FixedScatterTable* table, ScatterEntry* entries, uint32_t hash, void** key, void* value, bool* result);
+void BSTScatterTableBase_Rehash_IPackageData(FixedScatterTable* table);
 
 // Inserts key/value, growing the table until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_IPackageData(FixedScatterTable* table, void** key, void* value)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(FixedScatterTable* table, void** key, void* value)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BGSPackageData(table, table->entries, keyHash, key, value, &result))
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData(table, table->entries, keyHash, key, value, &result))
     {
-        BSTScatterTableBase_Rehash_BGSPackageData(table);
+        BSTScatterTableBase_Rehash_IPackageData(table);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_IPackageData
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2
 
 // @f4 0x1406ae370
-namespace ns_BGSPackageDataBasicTemplate_Validate_BGSPackageData {
+namespace ns_BGSPackageDataBasicTemplate_Validate_IAITarget {
 class IAITarget;
 class TESObjectREFR;
 class BSFixedString;
@@ -7029,22 +7029,22 @@ extern const BSFixedString kPackageDataRefTypeName;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ReferenceHandle;
 typedef BGSPackageDataBasicTemplate<IAITarget, ReferenceHandle, kPackageDataRefTypeName, 0> ReferencePackageData;
 
-bool BGSPackageDataBasicTemplate_Validate_BGSPackageData(const ReferencePackageData*)
+bool BGSPackageDataBasicTemplate_Validate_IAITarget(const ReferencePackageData*)
 {
     return true;
 }
-}   // namespace ns_BGSPackageDataBasicTemplate_Validate_BGSPackageData
+}   // namespace ns_BGSPackageDataBasicTemplate_Validate_IAITarget
 
 // @f4 0x1406ae380
-namespace ns_BGSPackageDataBasicTemplate_Validate_BGSPackageData_2 {
-bool BGSPackageDataBasicTemplate_Validate_BGSPackageData_2(const void* /*packageData*/)
+namespace ns_BGSPackageDataBasicTemplate_Validate_int {
+bool BGSPackageDataBasicTemplate_Validate_int(const void* /*packageData*/)
 {
     return true;
 }
-}   // namespace ns_BGSPackageDataBasicTemplate_Validate_BGSPackageData_2
+}   // namespace ns_BGSPackageDataBasicTemplate_Validate_int
 
 // @f4 0x1406ae390
-namespace ns_BGSPackageDataBasicTemplate_Validate_BGSPackageData_3 {
+namespace ns_BGSPackageDataBasicTemplate_Validate_float {
 class IPackageData;
 class BSFixedString;
 extern const BSFixedString kPackageDataFloatTypeName;
@@ -7056,14 +7056,14 @@ class BGSPackageDataBasicTemplate;
 typedef BGSPackageDataBasicTemplate<IPackageData, float, kPackageDataFloatTypeName,
                                     &fPackageDataFloatDefault> BGSPackageDataFloat;
 
-bool BGSPackageDataBasicTemplate_Validate_BGSPackageData_3(const BGSPackageDataFloat*)
+bool BGSPackageDataBasicTemplate_Validate_float(const BGSPackageDataFloat*)
 {
     return true;
 }
-}   // namespace ns_BGSPackageDataBasicTemplate_Validate_BGSPackageData_3
+}   // namespace ns_BGSPackageDataBasicTemplate_Validate_float
 
 // @f4 0x1406ae3a0
-namespace ns_BGSPackageDataPointerTemplate_Validate_BGSPackageData {
+namespace ns_BGSPackageDataPointerTemplate_Validate_IPackageData {
 class BSFixedString;
 class IPackageData;
 class PackageTarget;
@@ -7082,16 +7082,16 @@ bool BGSPackageDataPointerTemplate<IPackageData, PackageTarget, kPackageDataTarg
 {
     return true;
 }
-}   // namespace ns_BGSPackageDataPointerTemplate_Validate_BGSPackageData
+}   // namespace ns_BGSPackageDataPointerTemplate_Validate_IPackageData
 
 // @f4 0x1406ae3b0
-namespace ns_BGSPackageDataPointerTemplate_Validate_BGSPackageData_2 {
+namespace ns_BGSPackageDataPointerTemplate_Validate_IPackageDataAIWorldLocationHandle {
 // Always true (a trivial override).
-bool BGSPackageDataPointerTemplate_Validate_BGSPackageData_2()
+bool BGSPackageDataPointerTemplate_Validate_IPackageDataAIWorldLocationHandle()
 {
     return true;
 }
-}   // namespace ns_BGSPackageDataPointerTemplate_Validate_BGSPackageData_2
+}   // namespace ns_BGSPackageDataPointerTemplate_Validate_IPackageDataAIWorldLocationHandle
 
 // @f4 0x142a560a0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPackageData {
@@ -7124,68 +7124,68 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSPackageData
 
 // @f4 0x142a560e0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSPackageData {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSPackageData;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSPackageData {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSPackageData;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSPackageData(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSPackageData);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSPackageData(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSPackageData);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSPackageData
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSPackageData
 
 // @f4 0x142a560f0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSPackageData_2 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSPackageData_2;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSPackageData {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSPackageData;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSPackageData_2(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSPackageData_2);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSPackageData(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSPackageData);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSPackageData_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSPackageData
 
 // @f4 0x142a56100
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSPackageData_3 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSPackageData_3;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSPackageData {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSPackageData;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSPackageData_3(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSPackageData_3);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSPackageData(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSPackageData);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSPackageData_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSPackageData
 
 // @f4 0x142a56110
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSPackageData_4 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSPackageData_4;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSPackageData {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSPackageData;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSPackageData_4(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSPackageData_4);
+void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSPackageData(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSPackageData);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSPackageData_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSPackageData
 
 // @f4 0x142a56120
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSPackageData_5 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSPackageData_5;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSPackageData {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSPackageData;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSPackageData_5(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSPackageData_5);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSPackageData(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSPackageData);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSPackageData_5
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSPackageData
 
 // @f4 0x142a56130
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSPackageData_6 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSPackageData_6;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSPackageData {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSPackageData;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSPackageData_6(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSPackageData_6);
+void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSPackageData(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSPackageData);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSPackageData_6
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSPackageData
 
 // @f4 0x142a56140
 namespace ns_init_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_BGSPackageData {
-void BSFixedString_ctor_void(void* object);
+void BSFixedString_ctor(void* object);
 void atexit_atonexit(void (*callback)());
 void atexit_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_BGSPackageData();
 extern uint64_t BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName;
@@ -7193,7 +7193,7 @@ extern uint64_t BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_Type
 // Runs the setup routine on the static object, then hands the completion
 // callback to the registrar.
 void init_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_BGSPackageData() {
-    BSFixedString_ctor_void(&BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName);
+    BSFixedString_ctor(&BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName);
     atexit_atonexit(atexit_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_BGSPackageData);
 }
 }   // namespace ns_init_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_BGSPackageData
@@ -7224,11 +7224,11 @@ void init_DEG_1_BGSPackageData()
 // @f4 0x142a561a0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSPackageData {
 extern unsigned char EmptyIdentifierSC_BGSPackageData[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_BGSPackageData()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BGSPackageData, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSPackageData, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSPackageData
 
@@ -7239,7 +7239,7 @@ struct BSTScatterTable {
     void* entries;
 };
 
-struct BSTFactoryManager_142a561b0 {
+struct LocalBSTFactoryManager {
     uint64_t pad;
     BSTScatterTable table;
 };
@@ -7248,25 +7248,25 @@ struct NoOpPreviousValueFunctor {};
 
 extern "C" {
     extern void* autoRegBGSPackageDataBool;
-    extern uint64_t kPackageDataBoolTypeName_2;
-    extern const void* AutoRegisterCreator_vftable_22[];
+    extern uint64_t kPackageDataBoolTypeName;
+    extern const void* AutoRegisterCreator_vftable_BGSPackageDataBool[];
     void atexit_autoRegBGSPackageDataBool();
     int atexit(void (*func)(void));
-    BSTFactoryManager_142a561b0& BSTSingletonImplicit_QInstance_BGSNamedPackageData();
-    void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t& outHash, uint64_t key, uint32_t seed);
-    bool BSTScatterTableKernel_SetAt_BGSPackageData(BSTScatterTable* tbl, void* entries, uint32_t hash, const uint64_t& key, void* const& val, NoOpPreviousValueFunctor& functor);
-    void BSTScatterTableBase_Rehash_BGSPackageData(BSTScatterTable* tbl);
+    LocalBSTFactoryManager& BSTSingletonImplicit_QInstance_IPackageData();
+    void BSCRC32_GenerateCRC_uint64(uint32_t& outHash, uint64_t key, uint32_t seed);
+    bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData(BSTScatterTable* tbl, void* entries, uint32_t hash, const uint64_t& key, void* const& val, NoOpPreviousValueFunctor& functor);
+    void BSTScatterTableBase_Rehash_IPackageData(BSTScatterTable* tbl);
 }
 
 static inline void InsertEntry(BSTScatterTable* table, const uint64_t& key, void* const& value) {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, key, 0);
+    BSCRC32_GenerateCRC_uint64(hash, key, 0);
     uint32_t hh = hash;
     NoOpPreviousValueFunctor functor;
-    if (!BSTScatterTableKernel_SetAt_BGSPackageData(table, table->entries, hh, key, value, functor)) {
+    if (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData(table, table->entries, hh, key, value, functor)) {
         do {
-            BSTScatterTableBase_Rehash_BGSPackageData(table);
-        } while (!BSTScatterTableKernel_SetAt_BGSPackageData(table, table->entries, hh, key, value, functor));
+            BSTScatterTableBase_Rehash_IPackageData(table);
+        } while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData(table, table->entries, hh, key, value, functor));
     }
 }
 
@@ -7275,9 +7275,9 @@ static inline void InsertEntry(BSTScatterTable* table, const uint64_t& key, void
 int InitCreator() {
     {
         void* creator = &autoRegBGSPackageDataBool;
-        BSTFactoryManager_142a561b0& mgr = BSTSingletonImplicit_QInstance_BGSNamedPackageData();
-        InsertEntry(&mgr.table, kPackageDataBoolTypeName_2, creator);
-        autoRegBGSPackageDataBool = const_cast<void*>(static_cast<const void*>(AutoRegisterCreator_vftable_22));
+        LocalBSTFactoryManager& mgr = BSTSingletonImplicit_QInstance_IPackageData();
+        InsertEntry(&mgr.table, kPackageDataBoolTypeName, creator);
+        autoRegBGSPackageDataBool = const_cast<void*>(static_cast<const void*>(AutoRegisterCreator_vftable_BGSPackageDataBool));
     }
     return atexit(atexit_autoRegBGSPackageDataBool);
 }
@@ -7290,7 +7290,7 @@ struct BSTScatterTable {
     void* entries;
 };
 
-struct BSTFactoryManager_142a56280 {
+struct LocalBSTFactoryManager {
     uint64_t pad;
     BSTScatterTable table;
 };
@@ -7299,25 +7299,25 @@ struct NoOpPreviousValueFunctor {};
 
 extern "C" {
     extern void* autoRegBGSPackageDataFloat;
-    extern uint64_t kPackageDataFloatTypeName_2;
-    extern const void* AutoRegisterCreator_vftable_20[];
+    extern uint64_t kPackageDataFloatTypeName;
+    extern const void* AutoRegisterCreator_vftable_BGSPackageDataFloat[];
     void atexit_autoRegBGSPackageDataFloat();
     int atexit(void (*func)(void));
-    BSTFactoryManager_142a56280& BSTSingletonImplicit_QInstance_BGSNamedPackageData();
-    void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t& outHash, uint64_t key, uint32_t seed);
-    bool BSTScatterTableKernel_SetAt_BGSPackageData(BSTScatterTable* tbl, void* entries, uint32_t hash, const uint64_t& key, void* const& val, NoOpPreviousValueFunctor& functor);
-    void BSTScatterTableBase_Rehash_BGSPackageData(BSTScatterTable* tbl);
+    LocalBSTFactoryManager& BSTSingletonImplicit_QInstance_IPackageData();
+    void BSCRC32_GenerateCRC_uint64(uint32_t& outHash, uint64_t key, uint32_t seed);
+    bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData(BSTScatterTable* tbl, void* entries, uint32_t hash, const uint64_t& key, void* const& val, NoOpPreviousValueFunctor& functor);
+    void BSTScatterTableBase_Rehash_IPackageData(BSTScatterTable* tbl);
 }
 
 static inline void InsertEntry(BSTScatterTable* table, const uint64_t& key, void* const& value) {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, key, 0);
+    BSCRC32_GenerateCRC_uint64(hash, key, 0);
     uint32_t hh = hash;
     NoOpPreviousValueFunctor functor;
-    if (!BSTScatterTableKernel_SetAt_BGSPackageData(table, table->entries, hh, key, value, functor)) {
+    if (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData(table, table->entries, hh, key, value, functor)) {
         do {
-            BSTScatterTableBase_Rehash_BGSPackageData(table);
-        } while (!BSTScatterTableKernel_SetAt_BGSPackageData(table, table->entries, hh, key, value, functor));
+            BSTScatterTableBase_Rehash_IPackageData(table);
+        } while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData(table, table->entries, hh, key, value, functor));
     }
 }
 
@@ -7326,9 +7326,9 @@ static inline void InsertEntry(BSTScatterTable* table, const uint64_t& key, void
 int InitCreator() {
     {
         void* creator = &autoRegBGSPackageDataFloat;
-        BSTFactoryManager_142a56280& mgr = BSTSingletonImplicit_QInstance_BGSNamedPackageData();
-        InsertEntry(&mgr.table, kPackageDataFloatTypeName_2, creator);
-        autoRegBGSPackageDataFloat = const_cast<void*>(static_cast<const void*>(AutoRegisterCreator_vftable_20));
+        LocalBSTFactoryManager& mgr = BSTSingletonImplicit_QInstance_IPackageData();
+        InsertEntry(&mgr.table, kPackageDataFloatTypeName, creator);
+        autoRegBGSPackageDataFloat = const_cast<void*>(static_cast<const void*>(AutoRegisterCreator_vftable_BGSPackageDataFloat));
     }
     return atexit(atexit_autoRegBGSPackageDataFloat);
 }
@@ -7341,7 +7341,7 @@ struct BSTScatterTable {
     void* entries;
 };
 
-struct BSTFactoryManager_142a56350 {
+struct LocalBSTFactoryManager {
     uint64_t pad;
     BSTScatterTable table;
 };
@@ -7350,25 +7350,25 @@ struct NoOpPreviousValueFunctor {};
 
 extern "C" {
     extern void* autoRegBGSPackageDataInt;
-    extern uint64_t kPackageDataIntTypeName_2;
-    extern const void* AutoRegisterCreator_vftable_21[];
+    extern uint64_t kPackageDataIntTypeName;
+    extern const void* AutoRegisterCreator_vftable_BGSPackageDataInt[];
     void atexit_autoRegBGSPackageDataInt();
     int atexit(void (*func)(void));
-    BSTFactoryManager_142a56350& BSTSingletonImplicit_QInstance_BGSNamedPackageData();
-    void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t& outHash, uint64_t key, uint32_t seed);
-    bool BSTScatterTableKernel_SetAt_BGSPackageData(BSTScatterTable* tbl, void* entries, uint32_t hash, const uint64_t& key, void* const& val, NoOpPreviousValueFunctor& functor);
-    void BSTScatterTableBase_Rehash_BGSPackageData(BSTScatterTable* tbl);
+    LocalBSTFactoryManager& BSTSingletonImplicit_QInstance_IPackageData();
+    void BSCRC32_GenerateCRC_uint64(uint32_t& outHash, uint64_t key, uint32_t seed);
+    bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData(BSTScatterTable* tbl, void* entries, uint32_t hash, const uint64_t& key, void* const& val, NoOpPreviousValueFunctor& functor);
+    void BSTScatterTableBase_Rehash_IPackageData(BSTScatterTable* tbl);
 }
 
 static inline void InsertEntry(BSTScatterTable* table, const uint64_t& key, void* const& value) {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, key, 0);
+    BSCRC32_GenerateCRC_uint64(hash, key, 0);
     uint32_t hh = hash;
     NoOpPreviousValueFunctor functor;
-    if (!BSTScatterTableKernel_SetAt_BGSPackageData(table, table->entries, hh, key, value, functor)) {
+    if (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData(table, table->entries, hh, key, value, functor)) {
         do {
-            BSTScatterTableBase_Rehash_BGSPackageData(table);
-        } while (!BSTScatterTableKernel_SetAt_BGSPackageData(table, table->entries, hh, key, value, functor));
+            BSTScatterTableBase_Rehash_IPackageData(table);
+        } while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData(table, table->entries, hh, key, value, functor));
     }
 }
 
@@ -7377,9 +7377,9 @@ static inline void InsertEntry(BSTScatterTable* table, const uint64_t& key, void
 int InitCreator() {
     {
         void* creator = &autoRegBGSPackageDataInt;
-        BSTFactoryManager_142a56350& mgr = BSTSingletonImplicit_QInstance_BGSNamedPackageData();
-        InsertEntry(&mgr.table, kPackageDataIntTypeName_2, creator);
-        autoRegBGSPackageDataInt = const_cast<void*>(static_cast<const void*>(AutoRegisterCreator_vftable_21));
+        LocalBSTFactoryManager& mgr = BSTSingletonImplicit_QInstance_IPackageData();
+        InsertEntry(&mgr.table, kPackageDataIntTypeName, creator);
+        autoRegBGSPackageDataInt = const_cast<void*>(static_cast<const void*>(AutoRegisterCreator_vftable_BGSPackageDataInt));
     }
     return atexit(atexit_autoRegBGSPackageDataInt);
 }
@@ -7392,7 +7392,7 @@ struct BSTScatterTable {
     void* entries;
 };
 
-struct BSTFactoryManager_142a56420 {
+struct LocalBSTFactoryManager {
     uint64_t pad;
     BSTScatterTable table;
 };
@@ -7401,25 +7401,25 @@ struct NoOpPreviousValueFunctor {};
 
 extern "C" {
     extern void* autoRegBGSPackageDataLocation;
-    extern uint64_t kPackageDataLocationTypeName_2;
-    extern const void* AutoRegisterCreator_vftable_17[];
+    extern uint64_t kPackageDataLocationTypeName;
+    extern const void* AutoRegisterCreator_vftable_BGSPackageDataLocation[];
     void atexit_autoRegBGSPackageDataLocation();
     int atexit(void (*func)(void));
-    BSTFactoryManager_142a56420& BSTSingletonImplicit_QInstance_BGSNamedPackageData();
-    void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t& outHash, uint64_t key, uint32_t seed);
-    bool BSTScatterTableKernel_SetAt_BGSPackageData(BSTScatterTable* tbl, void* entries, uint32_t hash, const uint64_t& key, void* const& val, NoOpPreviousValueFunctor& functor);
-    void BSTScatterTableBase_Rehash_BGSPackageData(BSTScatterTable* tbl);
+    LocalBSTFactoryManager& BSTSingletonImplicit_QInstance_IPackageData();
+    void BSCRC32_GenerateCRC_uint64(uint32_t& outHash, uint64_t key, uint32_t seed);
+    bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData(BSTScatterTable* tbl, void* entries, uint32_t hash, const uint64_t& key, void* const& val, NoOpPreviousValueFunctor& functor);
+    void BSTScatterTableBase_Rehash_IPackageData(BSTScatterTable* tbl);
 }
 
 static inline void InsertEntry(BSTScatterTable* table, const uint64_t& key, void* const& value) {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, key, 0);
+    BSCRC32_GenerateCRC_uint64(hash, key, 0);
     uint32_t hh = hash;
     NoOpPreviousValueFunctor functor;
-    if (!BSTScatterTableKernel_SetAt_BGSPackageData(table, table->entries, hh, key, value, functor)) {
+    if (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData(table, table->entries, hh, key, value, functor)) {
         do {
-            BSTScatterTableBase_Rehash_BGSPackageData(table);
-        } while (!BSTScatterTableKernel_SetAt_BGSPackageData(table, table->entries, hh, key, value, functor));
+            BSTScatterTableBase_Rehash_IPackageData(table);
+        } while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData(table, table->entries, hh, key, value, functor));
     }
 }
 
@@ -7428,9 +7428,9 @@ static inline void InsertEntry(BSTScatterTable* table, const uint64_t& key, void
 int InitCreator() {
     {
         void* creator = &autoRegBGSPackageDataLocation;
-        BSTFactoryManager_142a56420& mgr = BSTSingletonImplicit_QInstance_BGSNamedPackageData();
-        InsertEntry(&mgr.table, kPackageDataLocationTypeName_2, creator);
-        autoRegBGSPackageDataLocation = const_cast<void*>(static_cast<const void*>(AutoRegisterCreator_vftable_17));
+        LocalBSTFactoryManager& mgr = BSTSingletonImplicit_QInstance_IPackageData();
+        InsertEntry(&mgr.table, kPackageDataLocationTypeName, creator);
+        autoRegBGSPackageDataLocation = const_cast<void*>(static_cast<const void*>(AutoRegisterCreator_vftable_BGSPackageDataLocation));
     }
     return atexit(atexit_autoRegBGSPackageDataLocation);
 }
@@ -7446,11 +7446,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-extern unsigned char AutoRegisterFactory_vftable_18[];
-extern unsigned char AutoRegisterCreator_vftable_17[];
+extern unsigned char AutoRegisterFactory_vftable_BGSPackageDataLocation[];
+extern unsigned char AutoRegisterCreator_vftable_BGSPackageDataLocation[];
 extern void* autoRegBGSPackageDataLocationSelector;
-Object* BSTSingletonImplicit_QInstance_BGSNamedPackageData();
-void* BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_IPackageData(void*, void*, void*);
+Object* BSTSingletonImplicit_QInstance_IPackageData();
+void* BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(void*, void*, void*);
 void* BSFixedString_ctor_char(void*, const char*);
 void* BSFixedString_dtor(void*);
 void atexit_atonexit(void (*)());
@@ -7462,11 +7462,11 @@ void init_autoRegBGSPackageDataLocationSelector()
         __int64 tmp;
         void* tmp2;
         void* result = BSFixedString_ctor_char(&tmp, "LocationSelector");
-        autoRegBGSPackageDataLocationSelector = AutoRegisterFactory_vftable_18;
+        autoRegBGSPackageDataLocationSelector = AutoRegisterFactory_vftable_BGSPackageDataLocation;
         tmp2 = &autoRegBGSPackageDataLocationSelector;
-        Object* result2 = (Object*)BSTSingletonImplicit_QInstance_BGSNamedPackageData();
-        BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_IPackageData(&result2->m8, result, &tmp2);
-        autoRegBGSPackageDataLocationSelector = AutoRegisterCreator_vftable_17;
+        Object* result2 = (Object*)BSTSingletonImplicit_QInstance_IPackageData();
+        BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(&result2->m8, result, &tmp2);
+        autoRegBGSPackageDataLocationSelector = AutoRegisterCreator_vftable_BGSPackageDataLocation;
         BSFixedString_dtor(&tmp);
     }
     atexit_atonexit(atexit_autoRegBGSPackageDataLocationSelector);
@@ -7480,7 +7480,7 @@ struct BSTScatterTable {
     void* entries;
 };
 
-struct BSTFactoryManager_142a56570 {
+struct LocalBSTFactoryManager {
     uint64_t pad;
     BSTScatterTable table;
 };
@@ -7490,24 +7490,24 @@ struct NoOpPreviousValueFunctor {};
 extern "C" {
     extern void* autoRegBGSPackageDataLocationWrapper;
     extern uint64_t kPackageDataLocationWrapperTypeName;
-    extern const void* AutoRegisterCreator_vftable_23[];
+    extern const void* AutoRegisterCreator_vftable_BGSPackageDataLocationWrapper[];
     void atexit_autoRegBGSPackageDataLocationWrapper();
     int atexit(void (*func)(void));
-    BSTFactoryManager_142a56570& BSTSingletonImplicit_QInstance_BGSNamedPackageData();
-    void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t& outHash, uint64_t key, uint32_t seed);
-    bool BSTScatterTableKernel_SetAt_BGSPackageData(BSTScatterTable* tbl, void* entries, uint32_t hash, const uint64_t& key, void* const& val, NoOpPreviousValueFunctor& functor);
-    void BSTScatterTableBase_Rehash_BGSPackageData(BSTScatterTable* tbl);
+    LocalBSTFactoryManager& BSTSingletonImplicit_QInstance_IPackageData();
+    void BSCRC32_GenerateCRC_uint64(uint32_t& outHash, uint64_t key, uint32_t seed);
+    bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData(BSTScatterTable* tbl, void* entries, uint32_t hash, const uint64_t& key, void* const& val, NoOpPreviousValueFunctor& functor);
+    void BSTScatterTableBase_Rehash_IPackageData(BSTScatterTable* tbl);
 }
 
 static inline void InsertEntry(BSTScatterTable* table, const uint64_t& key, void* const& value) {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, key, 0);
+    BSCRC32_GenerateCRC_uint64(hash, key, 0);
     uint32_t hh = hash;
     NoOpPreviousValueFunctor functor;
-    if (!BSTScatterTableKernel_SetAt_BGSPackageData(table, table->entries, hh, key, value, functor)) {
+    if (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData(table, table->entries, hh, key, value, functor)) {
         do {
-            BSTScatterTableBase_Rehash_BGSPackageData(table);
-        } while (!BSTScatterTableKernel_SetAt_BGSPackageData(table, table->entries, hh, key, value, functor));
+            BSTScatterTableBase_Rehash_IPackageData(table);
+        } while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData(table, table->entries, hh, key, value, functor));
     }
 }
 
@@ -7516,9 +7516,9 @@ static inline void InsertEntry(BSTScatterTable* table, const uint64_t& key, void
 int InitCreator() {
     {
         void* creator = &autoRegBGSPackageDataLocationWrapper;
-        BSTFactoryManager_142a56570& mgr = BSTSingletonImplicit_QInstance_BGSNamedPackageData();
+        LocalBSTFactoryManager& mgr = BSTSingletonImplicit_QInstance_IPackageData();
         InsertEntry(&mgr.table, kPackageDataLocationWrapperTypeName, creator);
-        autoRegBGSPackageDataLocationWrapper = const_cast<void*>(static_cast<const void*>(AutoRegisterCreator_vftable_23));
+        autoRegBGSPackageDataLocationWrapper = const_cast<void*>(static_cast<const void*>(AutoRegisterCreator_vftable_BGSPackageDataLocationWrapper));
     }
     return atexit(atexit_autoRegBGSPackageDataLocationWrapper);
 }
@@ -7531,7 +7531,7 @@ struct BSTScatterTable {
     void* entries;
 };
 
-struct BSTFactoryManager_142a56640 {
+struct LocalBSTFactoryManager {
     uint64_t pad;
     BSTScatterTable table;
 };
@@ -7541,24 +7541,24 @@ struct NoOpPreviousValueFunctor {};
 extern "C" {
     extern void* autoRegBGSPackageDataRefOLD;
     extern uint64_t kPackageDataRefTypeName_2;
-    extern const void* AutoRegisterCreator_vftable_19[];
+    extern const void* AutoRegisterCreator_vftable_BGSPackageDataRefOLD[];
     void atexit_autoRegBGSPackageDataRefOLD();
     int atexit(void (*func)(void));
-    BSTFactoryManager_142a56640& BSTSingletonImplicit_QInstance_BGSNamedPackageData();
-    void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t& outHash, uint64_t key, uint32_t seed);
-    bool BSTScatterTableKernel_SetAt_BGSPackageData(BSTScatterTable* tbl, void* entries, uint32_t hash, const uint64_t& key, void* const& val, NoOpPreviousValueFunctor& functor);
-    void BSTScatterTableBase_Rehash_BGSPackageData(BSTScatterTable* tbl);
+    LocalBSTFactoryManager& BSTSingletonImplicit_QInstance_IPackageData();
+    void BSCRC32_GenerateCRC_uint64(uint32_t& outHash, uint64_t key, uint32_t seed);
+    bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData(BSTScatterTable* tbl, void* entries, uint32_t hash, const uint64_t& key, void* const& val, NoOpPreviousValueFunctor& functor);
+    void BSTScatterTableBase_Rehash_IPackageData(BSTScatterTable* tbl);
 }
 
 static inline void InsertEntry(BSTScatterTable* table, const uint64_t& key, void* const& value) {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, key, 0);
+    BSCRC32_GenerateCRC_uint64(hash, key, 0);
     uint32_t hh = hash;
     NoOpPreviousValueFunctor functor;
-    if (!BSTScatterTableKernel_SetAt_BGSPackageData(table, table->entries, hh, key, value, functor)) {
+    if (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData(table, table->entries, hh, key, value, functor)) {
         do {
-            BSTScatterTableBase_Rehash_BGSPackageData(table);
-        } while (!BSTScatterTableKernel_SetAt_BGSPackageData(table, table->entries, hh, key, value, functor));
+            BSTScatterTableBase_Rehash_IPackageData(table);
+        } while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData(table, table->entries, hh, key, value, functor));
     }
 }
 
@@ -7567,9 +7567,9 @@ static inline void InsertEntry(BSTScatterTable* table, const uint64_t& key, void
 int InitCreator() {
     {
         void* creator = &autoRegBGSPackageDataRefOLD;
-        BSTFactoryManager_142a56640& mgr = BSTSingletonImplicit_QInstance_BGSNamedPackageData();
+        LocalBSTFactoryManager& mgr = BSTSingletonImplicit_QInstance_IPackageData();
         InsertEntry(&mgr.table, kPackageDataRefTypeName_2, creator);
-        autoRegBGSPackageDataRefOLD = const_cast<void*>(static_cast<const void*>(AutoRegisterCreator_vftable_19));
+        autoRegBGSPackageDataRefOLD = const_cast<void*>(static_cast<const void*>(AutoRegisterCreator_vftable_BGSPackageDataRefOLD));
     }
     return atexit(atexit_autoRegBGSPackageDataRefOLD);
 }
@@ -7582,7 +7582,7 @@ struct BSTScatterTable {
     void* entries;
 };
 
-struct BSTFactoryManager_142a56710 {
+struct LocalBSTFactoryManager {
     uint64_t pad;
     BSTScatterTable table;
 };
@@ -7592,24 +7592,24 @@ struct NoOpPreviousValueFunctor {};
 extern "C" {
     extern void* autoRegBGSPackageDataTargetSelector;
     extern uint64_t kPackageDataTargetSelectorTypeName_2;
-    extern const void* AutoRegisterCreator_vftable_18[];
+    extern const void* AutoRegisterCreator_vftable_BGSPackageDataTargetSelector[];
     void atexit_autoRegBGSPackageDataTargetSelector();
     int atexit(void (*func)(void));
-    BSTFactoryManager_142a56710& BSTSingletonImplicit_QInstance_BGSNamedPackageData();
-    void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t& outHash, uint64_t key, uint32_t seed);
-    bool BSTScatterTableKernel_SetAt_BGSPackageData(BSTScatterTable* tbl, void* entries, uint32_t hash, const uint64_t& key, void* const& val, NoOpPreviousValueFunctor& functor);
-    void BSTScatterTableBase_Rehash_BGSPackageData(BSTScatterTable* tbl);
+    LocalBSTFactoryManager& BSTSingletonImplicit_QInstance_IPackageData();
+    void BSCRC32_GenerateCRC_uint64(uint32_t& outHash, uint64_t key, uint32_t seed);
+    bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData(BSTScatterTable* tbl, void* entries, uint32_t hash, const uint64_t& key, void* const& val, NoOpPreviousValueFunctor& functor);
+    void BSTScatterTableBase_Rehash_IPackageData(BSTScatterTable* tbl);
 }
 
 static inline void InsertEntry(BSTScatterTable* table, const uint64_t& key, void* const& value) {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, key, 0);
+    BSCRC32_GenerateCRC_uint64(hash, key, 0);
     uint32_t hh = hash;
     NoOpPreviousValueFunctor functor;
-    if (!BSTScatterTableKernel_SetAt_BGSPackageData(table, table->entries, hh, key, value, functor)) {
+    if (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData(table, table->entries, hh, key, value, functor)) {
         do {
-            BSTScatterTableBase_Rehash_BGSPackageData(table);
-        } while (!BSTScatterTableKernel_SetAt_BGSPackageData(table, table->entries, hh, key, value, functor));
+            BSTScatterTableBase_Rehash_IPackageData(table);
+        } while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData(table, table->entries, hh, key, value, functor));
     }
 }
 
@@ -7618,9 +7618,9 @@ static inline void InsertEntry(BSTScatterTable* table, const uint64_t& key, void
 int InitCreator() {
     {
         void* creator = &autoRegBGSPackageDataTargetSelector;
-        BSTFactoryManager_142a56710& mgr = BSTSingletonImplicit_QInstance_BGSNamedPackageData();
+        LocalBSTFactoryManager& mgr = BSTSingletonImplicit_QInstance_IPackageData();
         InsertEntry(&mgr.table, kPackageDataTargetSelectorTypeName_2, creator);
-        autoRegBGSPackageDataTargetSelector = const_cast<void*>(static_cast<const void*>(AutoRegisterCreator_vftable_18));
+        autoRegBGSPackageDataTargetSelector = const_cast<void*>(static_cast<const void*>(AutoRegisterCreator_vftable_BGSPackageDataTargetSelector));
     }
     return atexit(atexit_autoRegBGSPackageDataTargetSelector);
 }
@@ -7641,14 +7641,14 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 namespace ns_init_kPackageDataBoolTypeName {
 class BSFixedString;
 
-extern BSFixedString kPackageDataBoolTypeName_2;
+extern BSFixedString kPackageDataBoolTypeName;
 extern void BSFixedString_ctor_char(BSFixedString* value, const char* text);
 extern void atexit_kPackageDataBoolTypeName();
 extern int atexit_atonexit(void (*cleanup)());
 
 void init_kPackageDataBoolTypeName()
 {
-    BSFixedString_ctor_char(&kPackageDataBoolTypeName_2, "Bool");
+    BSFixedString_ctor_char(&kPackageDataBoolTypeName, "Bool");
     atexit_atonexit(atexit_kPackageDataBoolTypeName);
 }
 }   // namespace ns_init_kPackageDataBoolTypeName
@@ -7657,28 +7657,28 @@ void init_kPackageDataBoolTypeName()
 namespace ns_init_kPackageDataFloatTypeName {
 class BSFixedString;
 
-extern BSFixedString kPackageDataFloatTypeName_2;
+extern BSFixedString kPackageDataFloatTypeName;
 extern void BSFixedString_ctor_char(BSFixedString* value, const char* text);
 extern void atexit_kPackageDataFloatTypeName();
 extern int atexit_atonexit(void (*cleanup)());
 
 void init_kPackageDataFloatTypeName()
 {
-    BSFixedString_ctor_char(&kPackageDataFloatTypeName_2, "Float");
+    BSFixedString_ctor_char(&kPackageDataFloatTypeName, "Float");
     atexit_atonexit(atexit_kPackageDataFloatTypeName);
 }
 }   // namespace ns_init_kPackageDataFloatTypeName
 
 // @f4 0x142a56860
 namespace ns_init_kPackageDataIntTypeName {
-extern unsigned char kPackageDataIntTypeName_2[];
+extern unsigned char kPackageDataIntTypeName[];
 void BSFixedString_ctor_char(void*, const char*);
 void atexit_atonexit(void (*)());
 void atexit_kPackageDataIntTypeName();
 
 void init_kPackageDataIntTypeName()
 {
-    BSFixedString_ctor_char(kPackageDataIntTypeName_2, "Int");
+    BSFixedString_ctor_char(kPackageDataIntTypeName, "Int");
     atexit_atonexit(atexit_kPackageDataIntTypeName);
 }
 }   // namespace ns_init_kPackageDataIntTypeName
@@ -7687,14 +7687,14 @@ void init_kPackageDataIntTypeName()
 namespace ns_init_kPackageDataLocationTypeName {
 class BSFixedString;
 
-extern BSFixedString kPackageDataLocationTypeName_2;
+extern BSFixedString kPackageDataLocationTypeName;
 extern void BSFixedString_ctor_char(BSFixedString* value, const char* text);
 extern void atexit_kPackageDataLocationTypeName();
 extern int atexit_atonexit(void (*cleanup)());
 
 void init_kPackageDataLocationTypeName()
 {
-    BSFixedString_ctor_char(&kPackageDataLocationTypeName_2, "Location");
+    BSFixedString_ctor_char(&kPackageDataLocationTypeName, "Location");
     atexit_atonexit(atexit_kPackageDataLocationTypeName);
 }
 }   // namespace ns_init_kPackageDataLocationTypeName
@@ -7781,58 +7781,58 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPackageData
 
 // @f4 0x142bb8490
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSPackageData {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSPackageData {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSPackageData()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSPackageData()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSPackageData
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSPackageData
 
 // @f4 0x142bb84a0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSPackageData_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSPackageData {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSPackageData_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSPackageData()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSPackageData_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSPackageData
 
 // @f4 0x142bb84b0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSPackageData_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSPackageData {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSPackageData_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSPackageData()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSPackageData_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSPackageData
 
 // @f4 0x142bb84c0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSPackageData_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSPackageData {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSPackageData_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSPackageData()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSPackageData_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSPackageData
 
 // @f4 0x142bb84d0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSPackageData_5 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSPackageData {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSPackageData_5()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSPackageData()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSPackageData_5
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSPackageData
 
 // @f4 0x142bb84e0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSPackageData_6 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSPackageData {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSPackageData_6()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSPackageData()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSPackageData_6
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSPackageData
 
 // @f4 0x142bb84f0
 namespace ns_atexit_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_BGSPackageData {
@@ -7952,40 +7952,40 @@ void atexit_autoRegBGSPackageDataTargetSelector()
 namespace ns_atexit_kPackageDataBoolTypeName {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char kPackageDataBoolTypeName_2;
+extern char kPackageDataBoolTypeName;
 void BSFixedString_dtor(void *object);
 
-void atexit_kPackageDataBoolTypeName() { BSFixedString_dtor(&kPackageDataBoolTypeName_2); }
+void atexit_kPackageDataBoolTypeName() { BSFixedString_dtor(&kPackageDataBoolTypeName); }
 }   // namespace ns_atexit_kPackageDataBoolTypeName
 
 // @f4 0x142bb8590
 namespace ns_atexit_kPackageDataFloatTypeName {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char kPackageDataFloatTypeName_2;
+extern char kPackageDataFloatTypeName;
 void BSFixedString_dtor(void *object);
 
-void atexit_kPackageDataFloatTypeName() { BSFixedString_dtor(&kPackageDataFloatTypeName_2); }
+void atexit_kPackageDataFloatTypeName() { BSFixedString_dtor(&kPackageDataFloatTypeName); }
 }   // namespace ns_atexit_kPackageDataFloatTypeName
 
 // @f4 0x142bb85a0
 namespace ns_atexit_kPackageDataIntTypeName {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char kPackageDataIntTypeName_2;
+extern char kPackageDataIntTypeName;
 void BSFixedString_dtor(void *object);
 
-void atexit_kPackageDataIntTypeName() { BSFixedString_dtor(&kPackageDataIntTypeName_2); }
+void atexit_kPackageDataIntTypeName() { BSFixedString_dtor(&kPackageDataIntTypeName); }
 }   // namespace ns_atexit_kPackageDataIntTypeName
 
 // @f4 0x142bb85b0
 namespace ns_atexit_kPackageDataLocationTypeName {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char kPackageDataLocationTypeName_2;
+extern char kPackageDataLocationTypeName;
 void BSFixedString_dtor(void *object);
 
-void atexit_kPackageDataLocationTypeName() { BSFixedString_dtor(&kPackageDataLocationTypeName_2); }
+void atexit_kPackageDataLocationTypeName() { BSFixedString_dtor(&kPackageDataLocationTypeName); }
 }   // namespace ns_atexit_kPackageDataLocationTypeName
 
 // @f4 0x142bb85c0

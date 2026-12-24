@@ -18,3 +18,16 @@ void init_hknpCompoundShapeClass()
     hkClass_ctor(hknpCompoundShapeClass, "hknpCompoundShape", hknpCompositeShapeClass, 192, 0, 0, 0, 0, hknpCompoundShape_Members, 4, 0, 0, 0, 2);
 }
 }   // namespace ns_init_hknpCompoundShapeClass
+
+// @f4 0x142ae2060
+namespace ns_init_hknpCompoundShapeKeyMaskClass {
+extern unsigned char hknpCompoundShapeKeyMaskClass[];
+extern unsigned char hknpShapeKeyMaskClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, int64_t, int, int64_t, int64_t, int, int);
+
+void init_hknpCompoundShapeKeyMaskClass()
+{
+    hkClass_ctor(hknpCompoundShapeKeyMaskClass, "hknpCompoundShapeKeyMask", hknpShapeKeyMaskClass, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hknpCompoundShapeKeyMaskClass

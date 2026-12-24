@@ -37,7 +37,7 @@ public:
     virtual void TESForm_InitializeDataComponent();
     virtual void TESForm_ClearDataComponent();
     virtual void BaseFormComponent_InitComponent();
-    virtual void BaseFormComponent_CopyComponent_BaseFormComponent_TESForm();
+    virtual void BaseFormComponent_CopyComponent_TESForm();
     virtual void TESForm_CopyComponent();
     virtual void InitializeData(void);
     virtual void ClearData(void);
@@ -82,8 +82,8 @@ public:
     virtual void TESForm_IsObject();
     virtual void TESForm_IsMagicItem();
     virtual bool IsWater(void) const;
-    virtual void TESObjectREFR_IsReference_TESObjectREFR_2();
-    virtual void TESObjectREFR_IsReference_TESObjectREFR();
+    virtual void TESObjectREFR_IsReference_2();
+    virtual void TESObjectREFR_IsReference();
     virtual void TESForm_GetRefCount();
     virtual void TESForm_GetTextForParsedSubTag();
     virtual void TESForm_Copy();
@@ -145,7 +145,7 @@ public:
     virtual void TESObjectREFR_AddWornOutfitImpl();
     virtual void TESObjectREFR_AddWornItem();
     virtual void TESObjectREFR_DoTrap_TrapData();
-    virtual void TESObjectREFR_DoTrap_TrapEntry_TargetEntry();
+    virtual void TESObjectREFR_DoTrap_TrapEntry();
     virtual void TESObjectREFR_SetEquipStateLocked();
     virtual void SendContainerChangedEvent(TESObjectREFR const*, TESObjectREFR const*, TESBoundObject const*, int, unsigned int, unsigned short);
     virtual void TESObjectREFR_UnequipArmorFromSlot();
@@ -226,9 +226,9 @@ struct __declspec(align(8)) VisitClosure
 };
 
 extern BSFixedString BSConnectPoint_Parents_TagS;
-extern unsigned int anonymous_namespace_ForEachConnectPoint_local_static_guard_6;      // guard of parentNameStr
+extern unsigned int anonymous_namespace_ForEachConnectPoint_local_static_guard_lambda_7cb17451;      // guard of parentNameStr
 extern BSFixedString anonymous_namespace_ForEachConnectPoint_lambda_7cb17451_parentNameStr;     // parentNameStr
-extern void atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_Workshop_5();            // destructor of parentNameStr
+extern void atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_lambda_7cb17451();            // destructor of parentNameStr
 
 bool SplineUtils::GetClosestConnectionType(TESObjectREFR* apRef, const NiPoint3& arContactPoint, unsigned int aPreviousLinkType, unsigned int& arLinkType, bool& arHasLinks)
 {
@@ -254,13 +254,13 @@ bool SplineUtils::GetClosestConnectionType(TESObjectREFR* apRef, const NiPoint3&
                     if (extra)
                     {
                         // Q14: the compiler's initialisation of the function-local static, written by hand.
-                        unsigned int uiFlags = anonymous_namespace_ForEachConnectPoint_local_static_guard_6;
+                        unsigned int uiFlags = anonymous_namespace_ForEachConnectPoint_local_static_guard_lambda_7cb17451;
                         if ((uiFlags & 1) == 0)
                         {
                             uiFlags |= 1;
-                            anonymous_namespace_ForEachConnectPoint_local_static_guard_6 = uiFlags;
+                            anonymous_namespace_ForEachConnectPoint_local_static_guard_lambda_7cb17451 = uiFlags;
                             new (&anonymous_namespace_ForEachConnectPoint_lambda_7cb17451_parentNameStr) BSFixedString("WorkshopConnectPoints");
-                            atexit(atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_Workshop_5);
+                            atexit(atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_lambda_7cb17451);
                         }
                         auto visitAll = [&](void* apParent) { const void* pkClosest = closest; visit(apParent); (void)pkClosest; };
                         BSTArray_ForEach_lambda_09da1860(&static_cast<BSConnectPointExtraData*>(extra)->ConnectPoints, &visitAll);

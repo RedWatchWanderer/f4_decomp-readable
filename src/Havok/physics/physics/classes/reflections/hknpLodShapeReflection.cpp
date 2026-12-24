@@ -175,18 +175,18 @@ extern void (*hknpLodShapeTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hknpLodShapeTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hknpLodShapeTypeInfo_m_vtable;
 extern unsigned __int64 hknpLodShapeTypeInfo_m_size;
-extern char string_2258[];
-extern char string_2259[];
+extern char str_hknpLodShape[];
+extern char str_hknpLodShape_2[];
 void* getVtablehknpLodShape();
-void finishLoadedObjecthknpLodShape_hknpLodShapeReflection();
+void finishLoadedObjecthknpLodShape();
 void cleanupLoadedObjecthknpLodShape();
 
 void init_hknpLodShapeTypeInfo()
 {
 	void* pResult = getVtablehknpLodShape();
-	hknpLodShapeTypeInfo = string_2258;
-	hknpLodShapeTypeInfo_m_scopedName = string_2259;
-	hknpLodShapeTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthknpLodShape_hknpLodShapeReflection;
+	hknpLodShapeTypeInfo = str_hknpLodShape;
+	hknpLodShapeTypeInfo_m_scopedName = str_hknpLodShape_2;
+	hknpLodShapeTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthknpLodShape;
 	hknpLodShapeTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthknpLodShape;
 	hknpLodShapeTypeInfo_m_vtable = pResult;
 	hknpLodShapeTypeInfo_m_size = 0x140;

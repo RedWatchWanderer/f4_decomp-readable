@@ -150,7 +150,7 @@ struct TESDataHandler
     TESFileCollection compiledFileCollection;
 };
 
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 void BSTArray_TESFile_BSTArrayHeapAllocator_ForEach_lambda_401be432(PointerArray* files, const SaveFileEntryWriter& writer);
 void BSTArray_TESFile_BSTArrayHeapAllocator_ForEach_lambda_c2f858c9(PointerArray* files, const SaveFileEntryWriter& writer);
@@ -159,7 +159,7 @@ void BSTArray_TESFile_BSTArrayHeapAllocator_ForEach_lambda_c2f858c9(PointerArray
 void BSStreamer_BGSFormStreamer_WriteHeader(SaveBuffer* buffer)
 {
     buffer->WriteUInt32(2);
-    TESDataHandler* dataHandler = BSTSingletonSDMBase_pinstanceS_17;
+    TESDataHandler* dataHandler = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
     buffer->WriteUInt32(dataHandler->compiledFileCollection.files.base.size);
     BSTArray_TESFile_BSTArrayHeapAllocator_ForEach_lambda_401be432(&dataHandler->compiledFileCollection.files, SaveFileEntryWriter(buffer));
@@ -194,7 +194,7 @@ public:
 };
 
 // The data handler singleton.
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 // A BSTArray<TESFile*, BSTArrayHeapAllocator>.  src: PC_PDB_2019 (TESFileCollection field types)
 class Unknown_FileArray {
@@ -292,7 +292,7 @@ void BGSFormStreamer::ReadHeader()
         char pfilename[260];
         memset(pfilename, 0, sizeof(pfilename));
         Streamer >> pfilename;
-        TESFile* pFile = BSTSingletonSDMBase_pinstanceS_17->GetListFile(pfilename);
+        TESFile* pFile = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetListFile(pfilename);
         if (!pFile || pFile->GetCompileIndex() == 0xff) {
             bMissingFiles = true;
         }
@@ -304,7 +304,7 @@ void BGSFormStreamer::ReadHeader()
             char pfilename[260];
             memset(pfilename, 0, sizeof(pfilename));
             Streamer >> pfilename;
-            TESFile* pFile = BSTSingletonSDMBase_pinstanceS_17->GetListFile(pfilename);
+            TESFile* pFile = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetListFile(pfilename);
             if (!pFile || pFile->GetCompileIndex() == 0xff) {
                 bMissingFiles = true;
             }
@@ -429,12 +429,12 @@ void BSStreamer::BGSFormStreamer::ReadForm(TESForm*& arpForm) const
 }   // namespace ns_BSStreamer_BGSFormStreamer_ReadForm
 
 // @f4 0x14030c140
-namespace ns_lambda_401be432_operator_call {
+namespace ns_BGSFormStreamer_lambda_401be432_operator_call {
 extern "C" {
     void BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shl_char(void* param_rcx, void* param_rdx);
 }
 
-int32_t lambda_401be432_operator_call(void* param_rcx, void* param_rdx)
+int32_t BGSFormStreamer_lambda_401be432_operator_call(void* param_rcx, void* param_rdx)
 {
     void* param_rcx_deref = *(void**)param_rcx;
     void* param_rdx_adj = (void*)((uint8_t*)param_rdx + 0x70);
@@ -443,15 +443,15 @@ int32_t lambda_401be432_operator_call(void* param_rcx, void* param_rdx)
 
     return 1;
 }
-}   // namespace ns_lambda_401be432_operator_call
+}   // namespace ns_BGSFormStreamer_lambda_401be432_operator_call
 
 // @f4 0x14030c170
-namespace ns_lambda_c2f858c9_operator_call {
+namespace ns_BGSFormStreamer_lambda_c2f858c9_operator_call {
 extern "C" {
     void BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shl_char(void* param_rcx, void* param_rdx);
 }
 
-int32_t lambda_c2f858c9_operator_call(void* param_rcx, void* param_rdx)
+int32_t BGSFormStreamer_lambda_c2f858c9_operator_call(void* param_rcx, void* param_rdx)
 {
     void* param_rcx_deref = *(void**)param_rcx;
     void* param_rdx_adj = (void*)((uint8_t*)param_rdx + 0x70);
@@ -460,48 +460,48 @@ int32_t lambda_c2f858c9_operator_call(void* param_rcx, void* param_rdx)
 
     return 1;
 }
-}   // namespace ns_lambda_c2f858c9_operator_call
+}   // namespace ns_BGSFormStreamer_lambda_c2f858c9_operator_call
 
 // @f4 0x14030c1a0
-namespace ns_lambda_2f5b605a_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSFormStreamer_lambda_2f5b605a_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_2f5b605a_operator_call(const uint32_t& key, void* const& item)
+bool BGSFormStreamer_lambda_2f5b605a_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_2f5b605a_operator_call
+}   // namespace ns_BGSFormStreamer_lambda_2f5b605a_operator_call
 
 // @f4 0x14030c230
-namespace ns_lambda_6d5b4515_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSFormStreamer_lambda_6d5b4515_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_6d5b4515_operator_call(void*, void* entry)
+bool BGSFormStreamer_lambda_6d5b4515_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_6d5b4515_operator_call
+}   // namespace ns_BGSFormStreamer_lambda_6d5b4515_operator_call
 
 // @f4 0x14030c250
-namespace ns_lambda_6d5b4515_helper_func_cdecl {
+namespace ns_BGSFormStreamer_lambda_6d5b4515_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_6d5b4515_helper_func_cdecl(void** handle)
+bool BGSFormStreamer_lambda_6d5b4515_helper_func_cdecl(void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_6d5b4515_helper_func_cdecl
+}   // namespace ns_BGSFormStreamer_lambda_6d5b4515_helper_func_cdecl
 
 // @f4 0x14030c280
 namespace ns_BSTArray_TESFile_BSTArrayHeapAllocator_ForEach_lambda_401be432 {
@@ -510,7 +510,7 @@ namespace ns_BSTArray_TESFile_BSTArrayHeapAllocator_ForEach_lambda_401be432 {
 // BSTArray<TESFile*>::ForEach with a functor that streams each file name
 // as a length prefixed, null terminated string.
 
-struct TESFile_14030c360
+struct LocalTESFile
 {
     char pad00[0x70];
     char cFileName[0x104];   // 0x70
@@ -536,7 +536,7 @@ struct WriteFileNameFunctor
 {
     FormStream* pStream;   // 0x00
 
-    void operator()(TESFile_14030c360* apFile) const
+    void operator()(LocalTESFile* apFile) const
     {
         FormStream* pOut = pStream;
         const char* pName = apFile->cFileName;
@@ -548,24 +548,24 @@ struct WriteFileNameFunctor
 
 struct FileIterator
 {
-    TESFile_14030c360** pCurrent;
+    LocalTESFile** pCurrent;
 
-    FileIterator(TESFile_14030c360** apCurrent) : pCurrent(apCurrent) {}
+    FileIterator(LocalTESFile** apCurrent) : pCurrent(apCurrent) {}
     bool operator!=(const FileIterator& arOther) const { return pCurrent != arOther.pCurrent; }
     FileIterator& operator++() { ++pCurrent; return *this; }
-    TESFile_14030c360*& operator*() const { return *pCurrent; }
+    LocalTESFile*& operator*() const { return *pCurrent; }
 };
 
 struct FileArray
 {
-    TESFile_14030c360** pData;   // 0x00
+    LocalTESFile** pData;   // 0x00
     unsigned int uiCapacity;     // 0x08
     unsigned int uiPad0C;        // 0x0c
     unsigned int uiSize;         // 0x10
 
     FileIterator begin() const
     {
-        TESFile_14030c360** pResult = 0;
+        LocalTESFile** pResult = 0;
         if (uiSize)
             pResult = pData;
         return FileIterator(pResult);
@@ -573,7 +573,7 @@ struct FileArray
 
     FileIterator end() const
     {
-        TESFile_14030c360** pResult = 0;
+        LocalTESFile** pResult = 0;
         if (uiSize)
             pResult = pData + uiSize;
         return FileIterator(pResult);
@@ -599,7 +599,7 @@ namespace ns_BSTArray_TESFile_BSTArrayHeapAllocator_ForEach_lambda_c2f858c9 {
 // BSTArray<TESFile*>::ForEach with a functor that streams each file name
 // as a length prefixed, null terminated string.
 
-struct TESFile_14030c360
+struct LocalTESFile
 {
     char pad00[0x70];
     char cFileName[0x104];   // 0x70
@@ -625,7 +625,7 @@ struct WriteFileNameFunctor
 {
     FormStream* pStream;   // 0x00
 
-    void operator()(TESFile_14030c360* apFile) const
+    void operator()(LocalTESFile* apFile) const
     {
         FormStream* pOut = pStream;
         const char* pName = apFile->cFileName;
@@ -637,24 +637,24 @@ struct WriteFileNameFunctor
 
 struct FileIterator
 {
-    TESFile_14030c360** pCurrent;
+    LocalTESFile** pCurrent;
 
-    FileIterator(TESFile_14030c360** apCurrent) : pCurrent(apCurrent) {}
+    FileIterator(LocalTESFile** apCurrent) : pCurrent(apCurrent) {}
     bool operator!=(const FileIterator& arOther) const { return pCurrent != arOther.pCurrent; }
     FileIterator& operator++() { ++pCurrent; return *this; }
-    TESFile_14030c360*& operator*() const { return *pCurrent; }
+    LocalTESFile*& operator*() const { return *pCurrent; }
 };
 
 struct FileArray
 {
-    TESFile_14030c360** pData;   // 0x00
+    LocalTESFile** pData;   // 0x00
     unsigned int uiCapacity;     // 0x08
     unsigned int uiPad0C;        // 0x0c
     unsigned int uiSize;         // 0x10
 
     FileIterator begin() const
     {
-        TESFile_14030c360** pResult = 0;
+        LocalTESFile** pResult = 0;
         if (uiSize)
             pResult = pData;
         return FileIterator(pResult);
@@ -662,7 +662,7 @@ struct FileArray
 
     FileIterator end() const
     {
-        TESFile_14030c360** pResult = 0;
+        LocalTESFile** pResult = 0;
         if (uiSize)
             pResult = pData + uiSize;
         return FileIterator(pResult);
@@ -720,14 +720,14 @@ namespace ns_BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shl_char {
 // addr: 0x14030c4e0
 // src: PC_PDB_2019 0x14030c4e0
 // src: public symbols, BSStreamer::BaseT<BSStreamer::ScrapAllocator>::operator<<
-struct BaseT_14030c4e0 {
+struct LocalBaseT {
     void* pad0;
     void* pad8;
     unsigned char* pLoc;
     unsigned short usVersion;
 };
 
-BaseT_14030c4e0& BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shl_char(BaseT_14030c4e0* self, const char* apValue) {
+LocalBaseT& BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shl_char(LocalBaseT* self, const char* apValue) {
     unsigned int uilen = (unsigned int)strlen(apValue) + 1;
     const unsigned char* p = (const unsigned char*)&uilen;
     for (unsigned int i = 0; i < sizeof(uilen); ++i) {

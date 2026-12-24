@@ -225,14 +225,14 @@ struct NiPosData {
 extern int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern char NiPosData_vftable[];
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 void NiObject_ctor(void*) throw();
 void MemoryManager_UpdateInitState(void*, void*) throw();
 
 struct ContextGuard {
     int saved;
-    ContextGuard(int value) { saved = etMemContextS_2; etMemContextS_2 = value; }
-    ~ContextGuard() { etMemContextS_2 = saved; }
+    ContextGuard(int value) { saved = etMemContextS; etMemContextS = value; }
+    ~ContextGuard() { etMemContextS = saved; }
 };
 
 void* NiPosData_CreateObject()
@@ -514,7 +514,7 @@ void CreateNS_NiPosData_Create(void)
 }   // namespace ns_CreateNS_NiPosData_Create
 
 // @f4 0x141c30150
-namespace ns_NiPointer_NiPosData_operator_assign_NiPointer_NiPosData {
+namespace ns_NiPointer_NiPosData_operator_assign {
 class OwnedRef {
 public:
     virtual ~OwnedRef();
@@ -523,7 +523,7 @@ public:
 };
 
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_NiPosData_operator_assign_NiPointer_NiPosData(OwnedRef** destination, OwnedRef* const* source) {
+OwnedRef** NiPointer_NiPosData_operator_assign(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
     auto previous = *destination;
     if (previous != next) {
@@ -537,7 +537,7 @@ OwnedRef** NiPointer_NiPosData_operator_assign_NiPointer_NiPosData(OwnedRef** de
     }
     return destination;
 }
-}   // namespace ns_NiPointer_NiPosData_operator_assign_NiPointer_NiPosData
+}   // namespace ns_NiPointer_NiPosData_operator_assign
 
 // @f4 0x142af1430
 namespace ns_init_NiPosData_ms_RTTI {

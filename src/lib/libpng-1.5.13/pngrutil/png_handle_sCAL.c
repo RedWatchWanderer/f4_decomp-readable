@@ -176,16 +176,16 @@ PNG_EXPORTA(96, png_voidp, png_malloc_warn, (png_structp png_ptr,
     png_alloc_size_t size), PNG_ALLOCATED);
 PNG_EXPORT(97, void, png_free, (png_structp png_ptr, png_voidp ptr));
 
-// png_error (src: libpng 1.5.13 png.h), declared and called through its placeholder png_error_2: the shared symbol map does not name it
-PNG_EXPORTA(102, void, png_error_2,
+// png_error (src: libpng 1.5.13 png.h), declared and called through its placeholder png_error: the shared symbol map does not name it
+PNG_EXPORTA(102, void, png_error,
     (png_structp png_ptr, png_const_charp error_message),
     PNG_NORETURN);
 
 PNG_EXPORT(105, void, png_warning, (png_structp png_ptr,
     png_const_charp warning_message));
 
-// png_set_sCAL_s (src: libpng 1.5.13 png.h), declared and called through its placeholder png_set_sCAL_s_2: the shared symbol map does not name it
-PNG_EXPORT(171, void, png_set_sCAL_s_2,
+// png_set_sCAL_s (src: libpng 1.5.13 png.h), declared and called through its placeholder png_set_sCAL_s: the shared symbol map does not name it
+PNG_EXPORT(171, void, png_set_sCAL_s,
     (png_structp png_ptr, png_infop info_ptr,
     int unit, png_const_charp swidth, png_const_charp sheight));
 
@@ -684,7 +684,7 @@ png_handle_sCAL(png_structp png_ptr, png_infop info_ptr, png_uint_32 length)
    png_debug(1, "in png_handle_sCAL");
 
    if (!(png_ptr->mode & PNG_HAVE_IHDR))
-      png_error_2(png_ptr, "Missing IHDR before sCAL");
+      png_error(png_ptr, "Missing IHDR before sCAL");
 
    else if (png_ptr->mode & PNG_HAVE_IDAT)
    {
@@ -768,7 +768,7 @@ png_handle_sCAL(png_structp png_ptr, png_infop info_ptr, png_uint_32 length)
 
       else
          /* This is the (only) success case. */
-         png_set_sCAL_s_2(png_ptr, info_ptr, png_ptr->chunkdata[0],
+         png_set_sCAL_s(png_ptr, info_ptr, png_ptr->chunkdata[0],
             png_ptr->chunkdata+1, png_ptr->chunkdata+heighti);
    }
 

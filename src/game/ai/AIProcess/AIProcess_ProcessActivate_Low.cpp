@@ -358,7 +358,7 @@ extern float real_bf800000;
 bool TESObjectREFR_ActivateRef(TESObjectREFR* apRef, TESObjectREFR* apActivator, TESBoundObject* apObject, int aiCount, bool abA, bool abB, bool abC);
 float TESObjectREFR_GetDistanceSqFromReference(const TESObjectREFR* apRef, const TESObjectREFR* apOther, bool abA, bool abB, bool abC);
 PROCESS_TYPE Actor_GetCurrentProcessType(const Actor* apActor);
-bool Actor_SetPathfindingGoal_TESObjectREFR_float_BSPathingAvoidNodeArray(Actor* apActor, TESObjectREFR* apGoal, float afRadius, void* apAvoid);
+bool Actor_SetPathfindingGoal_TESObjectREFR(Actor* apActor, TESObjectREFR* apGoal, float afRadius, void* apAvoid);
 bool Actor_IsPathing(const Actor* apActor);
 
 // src: PC_PDB_2019 (AIProcess)
@@ -412,7 +412,7 @@ bool AIProcess::ProcessActivate_Low(Actor* apActor, bool abInterateindex)
     bool bProcessChanged = false;
     if (TESObjectREFR_GetDistanceSqFromReference(apActor, sptarget, false, false, true) > fRadius * fRadius && !Actor_IsPathing(apActor)) {
         PROCESS_TYPE eProcessType = Actor_GetCurrentProcessType(apActor);
-        if (!Actor_SetPathfindingGoal_TESObjectREFR_float_BSPathingAvoidNodeArray(apActor, sptarget, real_bf800000, 0))
+        if (!Actor_SetPathfindingGoal_TESObjectREFR(apActor, sptarget, real_bf800000, 0))
             goto fail;
         if (Actor_GetCurrentProcessType(apActor) != eProcessType)
             bProcessChanged = true;

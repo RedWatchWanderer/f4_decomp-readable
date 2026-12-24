@@ -40,8 +40,8 @@ struct CreatorRegistry {
     CreatorMap* map;
 };
 
-CreatorRegistry* BSTSingletonImplicit_QInstance_BGShkPhonemeController();
-void BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_BShkNonTransformController(void* map, const BSFixedString& name, void* const& creator);
+CreatorRegistry* BSTSingletonImplicit_QInstance_BShkNonTransformController();
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGShkPhonemeController_2(void* map, const BSFixedString& name, void* const& creator);
 
 // A creator that registers itself under its name when constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -49,7 +49,7 @@ class AutoRegisterFactory : public Creator {
 public:
     AutoRegisterFactory(const BSFixedString& name) {
         void* creator = this;
-        BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_BShkNonTransformController(reinterpret_cast<char*>(BSTSingletonImplicit_QInstance_BGShkPhonemeController()) + 8, name, creator);
+        BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGShkPhonemeController_2(reinterpret_cast<char*>(BSTSingletonImplicit_QInstance_BShkNonTransformController()) + 8, name, creator);
     }
 };
 

@@ -377,7 +377,7 @@ public:
     bool Invoke(const char* name, Scaleform::GFx::Value* presult);
 
     // BSGFxObject::GetMember (src: PDB 1.10.155): the shared map has no name at this address.
-    bool BSGFxObject_GetMember_char_Scaleform_GFx_Value(const char* apName, Scaleform::GFx::Value* apResult) const;
+    bool BSGFxObject_GetMember_Scaleform(const char* apName, Scaleform::GFx::Value* apResult) const;
 };
 
 class BSFixedStringCS;
@@ -1182,7 +1182,7 @@ enum MEM_CONTEXT
 };
 
 // src: PDB 1.10.155 (member, the constructor, the destructor, Enter, Leave and their parameters): the thread memory
-// context (the shared header Setting.h thread-local etMemContextS_2) is set for the scope and the old one put back at its
+// context (the shared header Setting.h thread-local etMemContextS) is set for the scope and the old one put back at its
 // end; the other arguments do not change the code
 class AutoMemContext
 {
@@ -1195,10 +1195,10 @@ public:
 
     void Enter(MEM_CONTEXT memContext, bool, const char*, int)
     {
-        iOldMemContext = static_cast<MEM_CONTEXT>(etMemContextS_2);
-        etMemContextS_2 = memContext;
+        iOldMemContext = static_cast<MEM_CONTEXT>(etMemContextS);
+        etMemContextS = memContext;
     }
-    void Leave() { etMemContextS_2 = iOldMemContext; }
+    void Leave() { etMemContextS = iOldMemContext; }
 
     MEM_CONTEXT iOldMemContext;
 };
@@ -1336,11 +1336,11 @@ public:
     };
 };
 
-extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_8;
-extern BSTGlobalEvent::EventSource<VATSCommandTargetEvent>* BSTSingletonSDMBase_pinstanceS_179;
-extern BSTGlobalEvent::EventSource<VATSCommandTargetEvent> BSTSingletonSDMOpStaticBuffer_cBuffer_78;
-extern BSTGlobalEvent::EventSource<VATSForcedEnemyHealthPercentEvent>* BSTSingletonSDMBase_pinstanceS_184;
-extern BSTGlobalEvent::EventSource<VATSForcedEnemyHealthPercentEvent> BSTSingletonSDMOpStaticBuffer_cBuffer_83;
+extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern BSTGlobalEvent::EventSource<VATSCommandTargetEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_VATSCommandTargetEvent;
+extern BSTGlobalEvent::EventSource<VATSCommandTargetEvent> BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_VATSCommandTargetEvent;
+extern BSTGlobalEvent::EventSource<VATSForcedEnemyHealthPercentEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_VATSForcedEnemyHealthPercentEvent;
+extern BSTGlobalEvent::EventSource<VATSForcedEnemyHealthPercentEvent> BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_VATSForcedEnemyHealthPercentEvent;
 
 namespace VATSCamera
 {
@@ -1731,33 +1731,33 @@ void VATSMenuPrivate::VatsMenuObj::RefreshActions(bool abAddAttack)
         }
 
             VATSCommandTargetEvent targetEvent(spcurrentTarget->GetHandle());
-            if (!BSTSingletonSDMBase_pinstanceS_179)
-                BSTSingletonSDMBase_pinstanceS_179 =
-                    new (&BSTSingletonSDMOpStaticBuffer_cBuffer_78) BSTGlobalEvent::EventSource<VATSCommandTargetEvent>(&BSTSingletonSDMBase_pinstanceS_8->EventSourceSDMKiller);
-            BSTSingletonSDMBase_pinstanceS_179->Notify(targetEvent);
+            if (!BSTSingletonSDMBase_pinstanceS_EventSource_VATSCommandTargetEvent)
+                BSTSingletonSDMBase_pinstanceS_EventSource_VATSCommandTargetEvent =
+                    new (&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_VATSCommandTargetEvent) BSTGlobalEvent::EventSource<VATSCommandTargetEvent>(&BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->EventSourceSDMKiller);
+            BSTSingletonSDMBase_pinstanceS_EventSource_VATSCommandTargetEvent->Notify(targetEvent);
 
         float fforcedHealthPercent = spcurrentTarget->GetForcedHealthPercent(ftotalPredictionDamage);
             VATSForcedEnemyHealthPercentEvent percentEvent(fforcedHealthPercent);
-            if (!BSTSingletonSDMBase_pinstanceS_184)
-                BSTSingletonSDMBase_pinstanceS_184 = new (&BSTSingletonSDMOpStaticBuffer_cBuffer_83)
-                    BSTGlobalEvent::EventSource<VATSForcedEnemyHealthPercentEvent>(&BSTSingletonSDMBase_pinstanceS_8->EventSourceSDMKiller);
-            BSTSingletonSDMBase_pinstanceS_184->Notify(percentEvent);
+            if (!BSTSingletonSDMBase_pinstanceS_EventSource_VATSForcedEnemyHealthPercentEvent)
+                BSTSingletonSDMBase_pinstanceS_EventSource_VATSForcedEnemyHealthPercentEvent = new (&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_VATSForcedEnemyHealthPercentEvent)
+                    BSTGlobalEvent::EventSource<VATSForcedEnemyHealthPercentEvent>(&BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->EventSourceSDMKiller);
+            BSTSingletonSDMBase_pinstanceS_EventSource_VATSForcedEnemyHealthPercentEvent->Notify(percentEvent);
     }
     else
     {
         {
             VATSCommandTargetEvent targetEvent;
-            if (!BSTSingletonSDMBase_pinstanceS_179)
-                BSTSingletonSDMBase_pinstanceS_179 =
-                    new (&BSTSingletonSDMOpStaticBuffer_cBuffer_78) BSTGlobalEvent::EventSource<VATSCommandTargetEvent>(&BSTSingletonSDMBase_pinstanceS_8->EventSourceSDMKiller);
-            BSTSingletonSDMBase_pinstanceS_179->Notify(targetEvent);
+            if (!BSTSingletonSDMBase_pinstanceS_EventSource_VATSCommandTargetEvent)
+                BSTSingletonSDMBase_pinstanceS_EventSource_VATSCommandTargetEvent =
+                    new (&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_VATSCommandTargetEvent) BSTGlobalEvent::EventSource<VATSCommandTargetEvent>(&BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->EventSourceSDMKiller);
+            BSTSingletonSDMBase_pinstanceS_EventSource_VATSCommandTargetEvent->Notify(targetEvent);
         }
         {
             VATSForcedEnemyHealthPercentEvent percentEvent;
-            if (!BSTSingletonSDMBase_pinstanceS_184)
-                BSTSingletonSDMBase_pinstanceS_184 = new (&BSTSingletonSDMOpStaticBuffer_cBuffer_83)
-                    BSTGlobalEvent::EventSource<VATSForcedEnemyHealthPercentEvent>(&BSTSingletonSDMBase_pinstanceS_8->EventSourceSDMKiller);
-            BSTSingletonSDMBase_pinstanceS_184->Notify(percentEvent);
+            if (!BSTSingletonSDMBase_pinstanceS_EventSource_VATSForcedEnemyHealthPercentEvent)
+                BSTSingletonSDMBase_pinstanceS_EventSource_VATSForcedEnemyHealthPercentEvent = new (&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_VATSForcedEnemyHealthPercentEvent)
+                    BSTGlobalEvent::EventSource<VATSForcedEnemyHealthPercentEvent>(&BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->EventSourceSDMKiller);
+            BSTSingletonSDMBase_pinstanceS_EventSource_VATSForcedEnemyHealthPercentEvent->Notify(percentEvent);
         }
     }
 

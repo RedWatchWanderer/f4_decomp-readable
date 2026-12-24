@@ -1,14 +1,14 @@
 #include "f4_common.h"
 #include <intrin.h>
 
-extern const void* const std_Func_impl_vftable_80;
+extern const void* const std_Func_impl_vftable_TopicInfoEventArguments;
 
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 
 extern "C" void MemoryManager_UpdateInitState(void* pool, int* initState);
 extern "C" void* MemoryManager_GetThreadScrapHeap(void* pool);
-extern "C" void* ScrapHeap_Allocate_u_int64_u_int64(void* scrapHeap, size_t size, size_t alignment);
+extern "C" void* ScrapHeap_Allocate(void* scrapHeap, size_t size, size_t alignment);
 
 struct ThreadScrapSTLAllocator_311cc0 {
     ThreadScrapSTLAllocator_311cc0() : unused(0) {}
@@ -17,7 +17,7 @@ struct ThreadScrapSTLAllocator_311cc0 {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        return ScrapHeap_Allocate_u_int64_u_int64(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
+        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
     }
     volatile uint32_t unused;
 };
@@ -64,7 +64,7 @@ std::_Func_impl<std::_Callable_obj<int, 0>, ThreadScrapSTLAllocator_311cc0, bool
         copy = static_cast<TopicInfoEventArgumentsFuncImpl*>(allocator.allocate(sizeof(TopicInfoEventArgumentsFuncImpl)));
     }
     if (copy) {
-        copy->vtable = &std_Func_impl_vftable_80;
+        copy->vtable = &std_Func_impl_vftable_TopicInfoEventArguments;
         TopicInfoEventArguments* capture0 = ((TopicInfoEventArgumentsFuncImpl*)this)->capture0;
         copy->capture0 = capture0;
         capture0 = ((TopicInfoEventArgumentsFuncImpl*)this)->capture0;

@@ -27,7 +27,7 @@ void* Umbra_Array_int_ctor(void* apArg1, void* apArg2)
 }   // namespace ns_Umbra_Array_int_ctor
 
 // @f4 0x1428e4ce0
-namespace ns_Umbra_Array_unsigned_int_ctor_int_Umbra_Allocator {
+namespace ns_Umbra_Array_unsigned_int_ctor {
 struct Object {
     void* allocator;  // 00
     void* a;          // 08
@@ -37,7 +37,7 @@ void* Umbra_getAllocator();
 void Umbra_Array_unsigned_int_reset(Object* object, uint32_t size);
 
 // Constructs the object over the allocator (Umbra_getAllocator's when none), then sizes it (Umbra_Array_unsigned_int_reset).
-Object* Umbra_Array_unsigned_int_ctor_int_Umbra_Allocator(Object* object, uint32_t size, void* allocator)
+Object* Umbra_Array_unsigned_int_ctor(Object* object, uint32_t size, void* allocator)
 {
     object->allocator = allocator;
     if (!allocator) {
@@ -48,13 +48,13 @@ Object* Umbra_Array_unsigned_int_ctor_int_Umbra_Allocator(Object* object, uint32
     Umbra_Array_unsigned_int_reset(object, size);
     return object;
 }
-}   // namespace ns_Umbra_Array_unsigned_int_ctor_int_Umbra_Allocator
+}   // namespace ns_Umbra_Array_unsigned_int_ctor
 
 // @f4 0x1428e4d30
-namespace ns_Umbra_Array_unsigned_int_ctor_Umbra_Allocator {
+namespace ns_Umbra_Array_unsigned_int_ctor_2 {
 void* Umbra_getAllocator();
 
-void* Umbra_Array_unsigned_int_ctor_Umbra_Allocator(void* apArg1, void* apArg2)
+void* Umbra_Array_unsigned_int_ctor_2(void* apArg1, void* apArg2)
 {
     *(void**)apArg1 = apArg2;
     if (!apArg2) {
@@ -65,7 +65,7 @@ void* Umbra_Array_unsigned_int_ctor_Umbra_Allocator(void* apArg1, void* apArg2)
     *(void**)((uint8_t*)apArg1 + 0x10) = nullptr;
     return apArg1;
 }
-}   // namespace ns_Umbra_Array_unsigned_int_ctor_Umbra_Allocator
+}   // namespace ns_Umbra_Array_unsigned_int_ctor_2
 
 // @f4 0x1428e4d60
 namespace ns_Umbra_Array_int_ctor_2 {
@@ -642,14 +642,14 @@ void Umbra_Array_Umbra_RuntimeStructBuilder_HeapBlock_copyElements(Element* dest
 }   // namespace ns_Umbra_Array_Umbra_RuntimeStructBuilder_HeapBlock_copyElements
 
 // @f4 0x1428e92a0
-namespace ns_Umbra_Array_copyElements {
-void Umbra_Array_copyElements(void* destination,const void* source,int count) { const unsigned __int64* s=static_cast<const unsigned __int64*>(source); unsigned __int64* d=static_cast<unsigned __int64*>(destination); for(int i=0;i<count;++i) d[i]=s[i]; }
-}   // namespace ns_Umbra_Array_copyElements
+namespace ns_Umbra_Array_copyElements_KDSplit {
+void Umbra_Array_copyElements_KDSplit(void* destination,const void* source,int count) { const unsigned __int64* s=static_cast<const unsigned __int64*>(source); unsigned __int64* d=static_cast<unsigned __int64*>(destination); for(int i=0;i<count;++i) d[i]=s[i]; }
+}   // namespace ns_Umbra_Array_copyElements_KDSplit
 
 // @f4 0x1428e92d0
-namespace ns_Umbra_Array_copyElements_2 {
-void Umbra_Array_copyElements_2(void* destination,const void* source,int count) { const unsigned __int64* s=static_cast<const unsigned __int64*>(source); unsigned __int64* d=static_cast<unsigned __int64*>(destination); for(int i=0;i<count;++i) d[i]=s[i]; }
-}   // namespace ns_Umbra_Array_copyElements_2
+namespace ns_Umbra_Array_copyElements_Node {
+void Umbra_Array_copyElements_Node(void* destination,const void* source,int count) { const unsigned __int64* s=static_cast<const unsigned __int64*>(source); unsigned __int64* d=static_cast<unsigned __int64*>(destination); for(int i=0;i<count;++i) d[i]=s[i]; }
+}   // namespace ns_Umbra_Array_copyElements_Node
 
 // @f4 0x1428e9300
 namespace ns_Umbra_Array_Umbra_DataPtr_copyElements {

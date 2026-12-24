@@ -107,7 +107,7 @@ template BaseCallbackJob<Sequence<ta::ThreadSafe, ta::ErrorPropagation>, Callbac
 // @f4 0x142661be0
 namespace ns_bnet_BaseCallbackJob_dtor {
 void eh_vector_destructor_iterator(void* apArray, unsigned __int64 auiSize, int aiCount, void (*apDtor)(void*));
-void bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor(void* apSlot);
+void bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor_Job(void* apSlot);
 
 namespace bnet {
 template <class T>
@@ -135,7 +135,7 @@ struct JobQueue {
     IProducerConsumerQueue<Job> Interface;
     JobQueueSlot Slots[2];
 
-    ~JobQueue() { eh_vector_destructor_iterator(Slots, sizeof(JobQueueSlot), 2, bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor); }
+    ~JobQueue() { eh_vector_destructor_iterator(Slots, sizeof(JobQueueSlot), 2, bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor_Job); }
 };
 // Never the final class, so it has no tables of its own.
 struct __declspec(novtable) JobHolder : JobBase_bnet_detail_Composite_dtor { virtual ~JobHolder() {} };

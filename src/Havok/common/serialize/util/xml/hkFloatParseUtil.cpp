@@ -72,7 +72,7 @@ hkFloatParseUtil::Type hkFloatParseUtil::getFloatType(double f)
 }   // namespace ns_hkFloatParseUtil_getFloatType_double
 
 // @f4 0x141943490
-namespace ns_hkFloatParseUtil_calcFloatText_float_hkStringBuf {
+namespace ns_hkFloatParseUtil_calcFloatText_float {
 extern const char* const s_textLut[];
 const char* hkStringBuf_operator_assign_char(hkStringBuf& buf, const char* text);
 void hkStringBuf_printf(hkStringBuf& buf, const char* format, ...);
@@ -97,10 +97,10 @@ void hkFloatParseUtil_calcFloatText(float a, hkStringBuf& buf)
 {
     CalcFloatText(a, buf);
 }
-}   // namespace ns_hkFloatParseUtil_calcFloatText_float_hkStringBuf
+}   // namespace ns_hkFloatParseUtil_calcFloatText_float
 
 // @f4 0x141943500
-namespace ns_hkFloatParseUtil_calcFloatText_double_hkStringBuf {
+namespace ns_hkFloatParseUtil_calcFloatText_double {
 // Havok's growable string (layout from the pack: an in-place array of 128 chars).
 class hkStringBuf {
 public:
@@ -132,10 +132,10 @@ void hkFloatParseUtil::calcFloatText(double a, hkStringBuf& buf)
     }
     buf = s_textLut[type];
 }
-}   // namespace ns_hkFloatParseUtil_calcFloatText_double_hkStringBuf
+}   // namespace ns_hkFloatParseUtil_calcFloatText_double
 
 // @f4 0x141943560
-namespace ns_hkFloatParseUtil_calcFloatTextWithPoint_float_hkStringBuf {
+namespace ns_hkFloatParseUtil_calcFloatTextWithPoint_float {
 class hkStringBuf
 {
 public:
@@ -173,10 +173,10 @@ void hkFloatParseUtil::calcFloatTextWithPoint(float a, hkStringBuf& buf)
         buf = s_textLut[t];
     }
 }
-}   // namespace ns_hkFloatParseUtil_calcFloatTextWithPoint_float_hkStringBuf
+}   // namespace ns_hkFloatParseUtil_calcFloatTextWithPoint_float
 
 // @f4 0x1419435f0
-namespace ns_hkFloatParseUtil_calcFloatTextWithPoint_double_hkStringBuf {
+namespace ns_hkFloatParseUtil_calcFloatTextWithPoint_double {
 class hkStringBuf
 {
 public:
@@ -211,7 +211,7 @@ void hkFloatParseUtil::calcFloatTextWithPoint(double a, hkStringBuf& buf)
     else
         buf = s_textLut[type];
 }
-}   // namespace ns_hkFloatParseUtil_calcFloatTextWithPoint_double_hkStringBuf
+}   // namespace ns_hkFloatParseUtil_calcFloatTextWithPoint_double
 
 // @f4 0x141943680
 namespace ns_hkFloatParseUtil_parseFloat {

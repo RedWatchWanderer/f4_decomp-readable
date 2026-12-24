@@ -13,7 +13,7 @@ namespace ns_BSSkinnedDecalCompute_InitSDM {
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned __int64 BSSkinnedDecalCompute_pSkinnedDecalCS;
-extern char string_3505[];
+extern char str_SkinnedDecalCS[];
 void MemoryManager_UpdateInitState(void*, void*);
 unsigned __int64 BSComputeShader_ctor(unsigned __int64, void*);
 void BSComputeShader_LoadTechniquesFromStream(unsigned __int64, unsigned __int64);
@@ -29,7 +29,7 @@ void BSSkinnedDecalCompute_InitSDM(unsigned __int64 auiArg0)
 	v0 = r1;
 	if (r1)
 	{
-	unsigned __int64 r2 = BSComputeShader_ctor(r1, string_3505);
+	unsigned __int64 r2 = BSComputeShader_ctor(r1, str_SkinnedDecalCS);
 	v0 = r2;
 	}
 	BSSkinnedDecalCompute_pSkinnedDecalCS = v0;

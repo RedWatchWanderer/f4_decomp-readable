@@ -11,7 +11,7 @@ public:
     float entry[3][4];
 };
 
-class NiPoint3_14161cd70
+class LocalNiPoint3
 {
 public:
     float x, y, z;
@@ -22,7 +22,7 @@ class NiTransform
 public:
     NiTransform() : m_fScale(1.0f) {}
     NiMatrix3 m_Rotate;               // 0x00
-    NiPoint3_14161cd70 m_Translate;   // 0x30
+    LocalNiPoint3 m_Translate;   // 0x30
     float m_fScale;                   // 0x3C
 };
 

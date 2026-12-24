@@ -91,7 +91,7 @@ struct S_00eaee50_Shape
     S_00eaee50_Line m_kLine;
 };
 
-float NiSqrDistance_Compute_NiSegment_NiSegment_float_float(const S_00eaee50_Line& a, const S_00eaee50_Line& b, float* pS, float* pT);
+float NiSqrDistance_Compute_NiSegment(const S_00eaee50_Line& a, const S_00eaee50_Line& b, float* pS, float* pT);
 
 struct S_00eaee50
 {
@@ -131,7 +131,7 @@ float S_00eaee50::NiCapsuleCapsuleIntersector_Pseudodistance(const S_00eaee50_Po
 
     kB.m_kStartPoint += kOffsetB * fTime;
 
-    return NiSqrDistance_Compute_NiSegment_NiSegment_float_float(kA, kB, &m_fParamA, &m_fParamB) * m_fScale - 1.0f;
+    return NiSqrDistance_Compute_NiSegment(kA, kB, &m_fParamA, &m_fParamB) * m_fScale - 1.0f;
 
 }
 }   // namespace ns_NiCapsuleCapsuleIntersector_Pseudodistance

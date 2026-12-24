@@ -878,7 +878,7 @@ AsyncOperationProxy bnet_Ugc_GetUploadDetails(const void* apArg1, const void* ap
 }   // namespace ns_bnet_Ugc_GetUploadDetails
 
 // @f4 0x1425e3a40
-namespace ns_bnet_Ugc_ListAuthoredContent {
+namespace ns_bnet_Ugc_ListAuthoredContent_FixedVector {
 // src: string "/ugc-content/list/me" in 0x1425e3a40
 struct RequestOwner
 {
@@ -939,15 +939,15 @@ extern RequestManager* bnet_g_bnet;
 
 RequestOwner bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest(void* a_object);
 
-bnet::AsyncOperationProxy bnet_Ugc_ListAuthoredContent(const bnet::User& a_user, const CbBase& a_callback)
+bnet::AsyncOperationProxy bnet_Ugc_ListAuthoredContent_FixedVector(const bnet::User& a_user, const CbBase& a_callback)
 {
     AllocatorTag tag;
     return bnet_g_bnet->bnet_Network_Push(bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest(MemoryFourArgs::PlacementNew<bnet::UgcListContentRequest, const void*, const void*, const void*, const CbBase&>(bnet_impl_Memory_s_allocator(0x22668), &a_user, &tag, "/ugc-content/list/me", a_callback)));
 }
-}   // namespace ns_bnet_Ugc_ListAuthoredContent
+}   // namespace ns_bnet_Ugc_ListAuthoredContent_FixedVector
 
 // @f4 0x1425e3b00
-namespace ns_bnet_Ugc_ListAuthoredContent_2 {
+namespace ns_bnet_Ugc_ListAuthoredContent_UgcBrowseSelfInfo {
 void operator delete(void*, void*) throw();
 
 namespace bnet {
@@ -972,7 +972,7 @@ struct BrowseListener {
 
 struct BrowseCallback : BrowseBase, BrowseListener {};
 
-namespace bnet_UgcBrowseRequest_ctor_2 {
+namespace bnet_UgcBrowseRequest_ctor_detail {
 struct UgcBrowseRequest {
     uint8_t data[0x22668];
 
@@ -1011,15 +1011,15 @@ struct RequestMgr {
 
 extern RequestMgr* bnet_g_bnet;
 
-bnet::AsyncOperationProxy bnet_Ugc_ListAuthoredContent_2(void* a1, BrowseCallback* callback, void* userData) {
+bnet::AsyncOperationProxy bnet_Ugc_ListAuthoredContent_UgcBrowseSelfInfo(void* a1, BrowseCallback* callback, void* userData) {
     uint8_t tag;
-    void* mem = bnet_impl_Memory_s_allocator(sizeof(bnet_UgcBrowseRequest_ctor_2::UgcBrowseRequest));
+    void* mem = bnet_impl_Memory_s_allocator(sizeof(bnet_UgcBrowseRequest_ctor_detail::UgcBrowseRequest));
     return bnet_g_bnet->bnet_Network_Push(
         bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest::SmartPtr(
-            new (mem) bnet_UgcBrowseRequest_ctor_2::UgcBrowseRequest(
+            new (mem) bnet_UgcBrowseRequest_ctor_detail::UgcBrowseRequest(
                 a1, &tag, "/ugc-content/list/me", callback, callback, 0, userData)));
 }
-}   // namespace ns_bnet_Ugc_ListAuthoredContent_2
+}   // namespace ns_bnet_Ugc_ListAuthoredContent_UgcBrowseSelfInfo
 
 // @f4 0x1425e3be0
 namespace ns_bnet_Ugc_ListBlacklistedContent {
@@ -1244,7 +1244,7 @@ namespace bnet
 
     struct Session;
 
-    namespace bnet_UgcBrowseRequest_ctor
+    namespace bnet_UgcBrowseRequest_ctor_UgcBrowseInfo
     {
         struct Job
         {
@@ -1253,7 +1253,7 @@ namespace bnet
             char data[0x22668];
         };
     }
-    using bnet_UgcBrowseRequest_ctor::Job;
+    using bnet_UgcBrowseRequest_ctor_UgcBrowseInfo::Job;
 
     namespace bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest
     {
@@ -1367,8 +1367,8 @@ AsyncOperationProxy bnet_Ugc_ListContentByVccsEntitlementIds(const void* apArg1,
 }   // namespace ns_bnet_Ugc_ListContentByVccsEntitlementIds
 
 // @f4 0x1425e3f60
-namespace ns_bnet_Ugc_ListContentByVccsEntitlementIds_2 {
-struct _bnet_UgcListByEntitlementIdsRequest_ctor_2;
+namespace ns_bnet_Ugc_ListContentByVccsEntitlementIds_User {
+struct _bnet_UgcListByEntitlementIdsRequest_ctor_User;
 struct _bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest;
 struct InitTag {
     InitTag() {}
@@ -1395,10 +1395,10 @@ extern void* (*bnet_impl_Memory_s_allocator)(size_t);
 extern ObjectManager* bnet_g_bnet;
 }
 
-struct _bnet_UgcListByEntitlementIdsRequest_ctor_2 {
+struct _bnet_UgcListByEntitlementIdsRequest_ctor_User {
     uint8_t data[0x22668];
 
-    _bnet_UgcListByEntitlementIdsRequest_ctor_2(void* a1, const InitTag& a2, void* a3, void* a4, void* a5);
+    _bnet_UgcListByEntitlementIdsRequest_ctor_User(void* a1, const InitTag& a2, void* a3, void* a4, void* a5);
 
     static void* operator new(size_t, void* p) {
         return p;
@@ -1409,7 +1409,7 @@ struct _bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest {
     void* ptr;
     void (*dtor)(void*);
 
-    _bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest(_bnet_UgcListByEntitlementIdsRequest_ctor_2* obj);
+    _bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest(_bnet_UgcListByEntitlementIdsRequest_ctor_User* obj);
     ~_bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest() {
         if (dtor) {
             dtor(ptr);
@@ -1419,11 +1419,11 @@ struct _bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest {
 
 
 // src: reasoned name 0x1425e3f60
-bnet::AsyncOperationProxy bnet_Ugc_ListContentByVccsEntitlementIds_2(void* a1, void* a2, void* a3, void* a4) {
+bnet::AsyncOperationProxy bnet_Ugc_ListContentByVccsEntitlementIds_User(void* a1, void* a2, void* a3, void* a4) {
     return bnet_g_bnet->bnet_Network_Push(
-        _bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest(new (bnet_impl_Memory_s_allocator(sizeof(_bnet_UgcListByEntitlementIdsRequest_ctor_2))) _bnet_UgcListByEntitlementIdsRequest_ctor_2(a1, InitTag(), a2, a3, a4)));
+        _bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest(new (bnet_impl_Memory_s_allocator(sizeof(_bnet_UgcListByEntitlementIdsRequest_ctor_User))) _bnet_UgcListByEntitlementIdsRequest_ctor_User(a1, InitTag(), a2, a3, a4)));
 }
-}   // namespace ns_bnet_Ugc_ListContentByVccsEntitlementIds_2
+}   // namespace ns_bnet_Ugc_ListContentByVccsEntitlementIds_User
 
 // @f4 0x1425e4030
 namespace ns_bnet_Ugc_ListCreationClubCategories {
@@ -1574,9 +1574,9 @@ bnet::AsyncOperationProxy bnet_Ugc_ListDlc(const CbBase& a_callback)
 }   // namespace ns_bnet_Ugc_ListDlc
 
 // @f4 0x1425e4170
-namespace ns_bnet_Ugc_ListFeatured {
+namespace ns_bnet_Ugc_ListFeatured_ListFeaturedParams {
 extern void* (*bnet_impl_Memory_s_allocator)(size_t aSize);
-extern const char string_2791[];
+extern const char str_ugc_workshop_list_featured_mods[];
 
 namespace bnet
 {
@@ -1638,15 +1638,15 @@ public:
 
 extern RequestManager* bnet_g_bnet;
 
-bnet::AsyncOperationProxy bnet_Ugc_ListFeatured(const bnet::UgcListFeaturedContentOptions& arOptions, const bnet::UgcContentListCallback& arCallback)
+bnet::AsyncOperationProxy bnet_Ugc_ListFeatured_ListFeaturedParams(const bnet::UgcListFeaturedContentOptions& arOptions, const bnet::UgcContentListCallback& arCallback)
 {
     bnet::Session session;
-    return bnet_g_bnet->bnet_Network_Push(bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest(new (bnet_impl_Memory_s_allocator(sizeof(bnet::UgcListFeaturedContentRequest))) bnet::UgcListFeaturedContentRequest(&session, string_2791, arOptions, arCallback)));
+    return bnet_g_bnet->bnet_Network_Push(bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest(new (bnet_impl_Memory_s_allocator(sizeof(bnet::UgcListFeaturedContentRequest))) bnet::UgcListFeaturedContentRequest(&session, str_ugc_workshop_list_featured_mods, arOptions, arCallback)));
 }
-}   // namespace ns_bnet_Ugc_ListFeatured
+}   // namespace ns_bnet_Ugc_ListFeatured_ListFeaturedParams
 
 // @f4 0x1425e4230
-namespace ns_bnet_Ugc_ListFeatured_2 {
+namespace ns_bnet_Ugc_ListFeatured {
 // src: string "/ugc-workshop/list/featured-mods" in 0x1425e4230
 struct RequestOwner
 {
@@ -1702,15 +1702,15 @@ extern RequestManager* bnet_g_bnet;
 
 RequestOwner bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest(void* a_object);
 
-bnet::AsyncOperationProxy bnet_Ugc_ListFeatured_2(const bnet::UgcContentListCallback& a_callback)
+bnet::AsyncOperationProxy bnet_Ugc_ListFeatured(const bnet::UgcContentListCallback& a_callback)
 {
     bnet::Session session;
     return bnet_g_bnet->bnet_Network_Push(bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest(MemoryThreeArgs::PlacementNew<bnet::UgcListFeaturedContentRequest, const bnet::Session*, const char*, const bnet::UgcContentListCallback&>(bnet_impl_Memory_s_allocator(0x22668), &session, "/ugc-workshop/list/featured-mods", a_callback)));
 }
-}   // namespace ns_bnet_Ugc_ListFeatured_2
+}   // namespace ns_bnet_Ugc_ListFeatured
 
 // @f4 0x1425e42d0
-namespace ns_bnet_Ugc_ListFeaturedCreationClub {
+namespace ns_bnet_Ugc_ListFeaturedCreationClub_ListFeaturedParams {
 extern "C" void* (*bnet_impl_Memory_s_allocator_global)(size_t aSize);
 
 // src: string "/ugc-workshop/list/featured-cc-mods" in 0x1425e42d0
@@ -1774,15 +1774,15 @@ public:
 
 extern RequestManager* bnet_g_bnet_global;
 
-bnet::AsyncOperationProxy bnet_Ugc_ListFeaturedCreationClub(const bnet::UgcListFeaturedContentOptions& arOptions, const bnet::UgcContentListCallback& arCallback)
+bnet::AsyncOperationProxy bnet_Ugc_ListFeaturedCreationClub_ListFeaturedParams(const bnet::UgcListFeaturedContentOptions& arOptions, const bnet::UgcContentListCallback& arCallback)
 {
     bnet::Session session;
     return bnet_g_bnet_global->bnet_Network_Push(bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest(new (bnet_impl_Memory_s_allocator_global(sizeof(bnet::UgcListFeaturedContentRequest))) bnet::UgcListFeaturedContentRequest(&session, "/ugc-workshop/list/featured-cc-mods", arOptions, arCallback)));
 }
-}   // namespace ns_bnet_Ugc_ListFeaturedCreationClub
+}   // namespace ns_bnet_Ugc_ListFeaturedCreationClub_ListFeaturedParams
 
 // @f4 0x1425e4390
-namespace ns_bnet_Ugc_ListFeaturedCreationClub_2 {
+namespace ns_bnet_Ugc_ListFeaturedCreationClub {
 // src: string "/ugc-workshop/list/featured-cc-mods" in 0x1425e4390
 struct RequestOwner
 {
@@ -1838,15 +1838,15 @@ extern RequestManager* bnet_g_bnet;
 
 RequestOwner bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest(void* a_object);
 
-bnet::AsyncOperationProxy bnet_Ugc_ListFeaturedCreationClub_2(const bnet::UgcContentListCallback& a_callback)
+bnet::AsyncOperationProxy bnet_Ugc_ListFeaturedCreationClub(const bnet::UgcContentListCallback& a_callback)
 {
     bnet::Session session;
     return bnet_g_bnet->bnet_Network_Push(bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest(MemoryThreeArgs::PlacementNew<bnet::UgcListFeaturedContentRequest, const bnet::Session*, const char*, const bnet::UgcContentListCallback&>(bnet_impl_Memory_s_allocator(0x22668), &session, "/ugc-workshop/list/featured-cc-mods", a_callback)));
 }
-}   // namespace ns_bnet_Ugc_ListFeaturedCreationClub_2
+}   // namespace ns_bnet_Ugc_ListFeaturedCreationClub
 
 // @f4 0x1425e4430
-namespace ns_bnet_Ugc_ListFeaturedCreationClub_3 {
+namespace ns_bnet_Ugc_ListFeaturedCreationClub_User_ListFeaturedParams {
 // src: string "/ugc-workshop/list/featured-cc-mods" in 0x1425e4430
 namespace bnet
 {
@@ -1902,17 +1902,17 @@ namespace bnet
         Session() {}
     };
 
-    AsyncOperationProxy bnet_Ugc_ListFeaturedCreationClub_3(const char* apEndpoint, const UgcListFeaturedContentOptions& arOptions, const UgcContentListCallback& arCallback)
+    AsyncOperationProxy bnet_Ugc_ListFeaturedCreationClub_User_ListFeaturedParams(const char* apEndpoint, const UgcListFeaturedContentOptions& arOptions, const UgcContentListCallback& arCallback)
     {
         Session session;
         return bnet_g_bnet->bnet_Network_Push(bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest(new (bnet_impl_Memory_s_allocator(0x22668)) UgcListFeaturedContentRequest(
             apEndpoint, &session, "/ugc-workshop/list/featured-cc-mods", arOptions, arCallback)));
     }
 }
-}   // namespace ns_bnet_Ugc_ListFeaturedCreationClub_3
+}   // namespace ns_bnet_Ugc_ListFeaturedCreationClub_User_ListFeaturedParams
 
 // @f4 0x1425e44f0
-namespace ns_bnet_Ugc_ListFeaturedCreationClub_4 {
+namespace ns_bnet_Ugc_ListFeaturedCreationClub_User {
 // src: string "/ugc-workshop/list/featured-cc-mods" in 0x1425e44f0
 struct RequestOwner
 {
@@ -1969,15 +1969,15 @@ extern RequestManager* bnet_g_bnet;
 
 RequestOwner bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest(void* a_object);
 
-bnet::AsyncOperationProxy bnet_Ugc_ListFeaturedCreationClub_4(const bnet::User& a_user, const bnet::UgcContentListCallback& a_callback)
+bnet::AsyncOperationProxy bnet_Ugc_ListFeaturedCreationClub_User(const bnet::User& a_user, const bnet::UgcContentListCallback& a_callback)
 {
     bnet::Session tag;
     return bnet_g_bnet->bnet_Network_Push(bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest(MemoryFourArgs::PlacementNew<bnet::UgcListFeaturedContentRequest, const char*, const bnet::Session*, const char*, const bnet::UgcContentListCallback&>(bnet_impl_Memory_s_allocator(0x22668), reinterpret_cast<const char*>(&a_user), &tag, "/ugc-workshop/list/featured-cc-mods", a_callback)));
 }
-}   // namespace ns_bnet_Ugc_ListFeaturedCreationClub_4
+}   // namespace ns_bnet_Ugc_ListFeaturedCreationClub_User
 
 // @f4 0x1425e45b0
-namespace ns_bnet_Ugc_ListFollowed {
+namespace ns_bnet_Ugc_ListFollowed_FixedVector {
 // src: string "/ugc-content/list/followed" in 0x1425e45b0
 struct RequestOwner
 {
@@ -2038,15 +2038,15 @@ extern RequestManager* bnet_g_bnet;
 
 RequestOwner bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest(void* a_object);
 
-bnet::AsyncOperationProxy bnet_Ugc_ListFollowed(const bnet::User& a_user, const CbBase& a_callback)
+bnet::AsyncOperationProxy bnet_Ugc_ListFollowed_FixedVector(const bnet::User& a_user, const CbBase& a_callback)
 {
     AllocatorTag tag;
     return bnet_g_bnet->bnet_Network_Push(bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest(MemoryFourArgs::PlacementNew<bnet::UgcListContentRequest, const void*, const void*, const void*, const CbBase&>(bnet_impl_Memory_s_allocator(0x22668), &a_user, &tag, "/ugc-content/list/followed", a_callback)));
 }
-}   // namespace ns_bnet_Ugc_ListFollowed
+}   // namespace ns_bnet_Ugc_ListFollowed_FixedVector
 
 // @f4 0x1425e4670
-namespace ns_bnet_Ugc_ListFollowed_2 {
+namespace ns_bnet_Ugc_ListFollowed_UgcBrowseInfo {
 // src: string in the exe ("/ugc-content/list/followed") in 0x1425e4670
 extern void* (*bnet_impl_Memory_s_allocator)(unsigned __int64 size);
 
@@ -2117,7 +2117,7 @@ extern bnet::JobManager* bnet_g_bnet;
 
 namespace bnet
 {
-    AsyncOperationProxy bnet_Ugc_ListFollowed_2(void* apSession, Owner* apOwner, void* apCallback)
+    AsyncOperationProxy bnet_Ugc_ListFollowed_UgcBrowseInfo(void* apSession, Owner* apOwner, void* apCallback)
     {
         Tag kTag;
         return bnet_g_bnet->bnet_Network_Push(JobPtr(new (bnet_impl_Memory_s_allocator(sizeof(UgcBrowseRequest)))
@@ -2125,7 +2125,7 @@ namespace bnet
                 static_cast<OwnerContext*>(apOwner), apCallback)));
     }
 }
-}   // namespace ns_bnet_Ugc_ListFollowed_2
+}   // namespace ns_bnet_Ugc_ListFollowed_UgcBrowseInfo
 
 // @f4 0x1425e4760
 namespace ns_bnet_Ugc_ListFollowedAuthors {
@@ -2378,7 +2378,7 @@ bnet::AsyncOperationProxy bnet_Ugc_ListProducts(void* a_callback)
 }   // namespace ns_bnet_Ugc_ListProducts
 
 // @f4 0x1425e4a10
-namespace ns_bnet_Ugc_ListSubscribed {
+namespace ns_bnet_Ugc_ListSubscribed_FixedVector {
 // src: string "/ugc-content/list/subscribe" in 0x1425e4a10
 struct RequestOwner
 {
@@ -2439,15 +2439,15 @@ extern RequestManager* bnet_g_bnet;
 
 RequestOwner bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest(void* a_object);
 
-bnet::AsyncOperationProxy bnet_Ugc_ListSubscribed(const bnet::User& a_user, const CbBase& a_callback)
+bnet::AsyncOperationProxy bnet_Ugc_ListSubscribed_FixedVector(const bnet::User& a_user, const CbBase& a_callback)
 {
     AllocatorTag tag;
     return bnet_g_bnet->bnet_Network_Push(bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest(MemoryFourArgs::PlacementNew<bnet::UgcListContentRequest, const void*, const void*, const void*, const CbBase&>(bnet_impl_Memory_s_allocator(0x22668), &a_user, &tag, "/ugc-content/list/subscribe", a_callback)));
 }
-}   // namespace ns_bnet_Ugc_ListSubscribed
+}   // namespace ns_bnet_Ugc_ListSubscribed_FixedVector
 
 // @f4 0x1425e4ad0
-namespace ns_bnet_Ugc_ListSubscribed_2 {
+namespace ns_bnet_Ugc_ListSubscribed_UgcBrowseInfo {
 // src: string in the exe ("/ugc-content/list/subscribe") in 0x1425e4ad0
 extern void* (*bnet_impl_Memory_s_allocator)(unsigned __int64 size);
 
@@ -2518,7 +2518,7 @@ extern bnet::JobManager* bnet_g_bnet;
 
 namespace bnet
 {
-    AsyncOperationProxy bnet_Ugc_ListSubscribed_2(void* apSession, Owner* apOwner, void* apCallback)
+    AsyncOperationProxy bnet_Ugc_ListSubscribed_UgcBrowseInfo(void* apSession, Owner* apOwner, void* apCallback)
     {
         Tag kTag;
         return bnet_g_bnet->bnet_Network_Push(JobPtr(new (bnet_impl_Memory_s_allocator(sizeof(UgcBrowseRequest)))
@@ -2526,7 +2526,7 @@ namespace bnet
                 static_cast<OwnerContext*>(apOwner), apCallback)));
     }
 }
-}   // namespace ns_bnet_Ugc_ListSubscribed_2
+}   // namespace ns_bnet_Ugc_ListSubscribed_UgcBrowseInfo
 
 // @f4 0x1425e4bc0
 namespace ns_bnet_Ugc_Rate {
@@ -3360,11 +3360,11 @@ void* bnet_Ugc_CreationClubAuthorData_scalar_deleting_dtor(void* apArg1, int apA
 // @f4 0x142633e80
 namespace ns_bnet_Ugc_ListPlatformsRequest_scalar_deleting_dtor {
 // HttpRequest vftable installed while the base subobjects are destroyed.  // src: PDB 1.10.155
-extern const unsigned char bnet_HttpRequest_vftable[];
+extern const unsigned char bnet_HttpRequest_vftable_FixedVector[];
 
 extern "C" {
 // MemoryManager deallocation used by the deleting destructor path.
-void operator_delete_void(void* block);
+void operator_delete_BGSAIWorldLocation(void* block);
 // bnet::BaseHttpRequest::~BaseHttpRequest  // src: PDB 1.10.155
 void bnet_BaseHttpRequest_dtor(void* self);
 // bnet::_impl::JsonBuilder::~JsonBuilder  // src: PDB 1.10.155
@@ -3384,7 +3384,7 @@ struct ListPlatformsRequest {
 ListPlatformsRequest* bnet_Ugc_ListPlatformsRequest_scalar_deleting_dtor(ListPlatformsRequest* self, int flags)
 {
     try {
-        self->vftable = bnet_HttpRequest_vftable;
+        self->vftable = bnet_HttpRequest_vftable_FixedVector;
 
         void (*callback)(void*) = (void (*)(void*))self->callbackFunction;
         if (callback != nullptr)
@@ -3396,11 +3396,11 @@ ListPlatformsRequest* bnet_Ugc_ListPlatformsRequest_scalar_deleting_dtor(ListPla
         bnet_BaseHttpRequest_dtor(self);
 
         if ((flags & 1) != 0)
-            operator_delete_void(self);
+            operator_delete_BGSAIWorldLocation(self);
 
         return self;
     } catch (...) {
-        operator_delete_void(self);
+        operator_delete_BGSAIWorldLocation(self);
         throw;
     }
 }
@@ -3409,7 +3409,7 @@ ListPlatformsRequest* bnet_Ugc_ListPlatformsRequest_scalar_deleting_dtor(ListPla
 // @f4 0x142635d90
 namespace ns_bnet_Ugc_ListProductsRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -3439,7 +3439,7 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
@@ -3448,7 +3448,7 @@ void* scalar_dtor(HttpRequest* p, unsigned int flags) {
 // @f4 0x14263fcb0
 namespace ns_bnet_Ugc_RefreshEntitlementRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -3478,7 +3478,7 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }

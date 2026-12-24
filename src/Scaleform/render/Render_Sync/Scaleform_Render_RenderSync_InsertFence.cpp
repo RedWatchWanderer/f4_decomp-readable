@@ -132,8 +132,8 @@ struct FenceAllocator { char data[0x28]; };
 }
 
 // ListAllocBase<FenceImpl, 127, AllocatorLH_POD<FenceImpl, 2>>::allocate and ListAllocBase<Fence, 127, AllocatorLH<Fence, 2>>::allocate
-void* Scaleform_ListAllocBase_allocate_Render_Sync_3(Scaleform::FenceImplAllocator* alloc);
-void* Scaleform_ListAllocBase_allocate_Render_Sync(Scaleform::FenceAllocator* alloc);
+void* Scaleform_ListAllocBase_allocate_FenceImpl(Scaleform::FenceImplAllocator* alloc);
+void* Scaleform_ListAllocBase_allocate_Fence(Scaleform::FenceAllocator* alloc);
 
 namespace Scaleform {
 namespace Render {
@@ -165,8 +165,8 @@ Fence* RenderSync::InsertFence()
         return 0;
 
     unsigned __int64 apiHandle = SetFence();
-    FenceImpl* fenceImpl = new (Scaleform_ListAllocBase_allocate_Render_Sync_3(&FenceImplAlloc)) FenceImpl(this, FenceFrames.GetLast(), apiHandle, ++NextFenceID);
-    Fence* fence = static_cast<Fence*>(Scaleform_ListAllocBase_allocate_Render_Sync(&FenceAlloc));
+    FenceImpl* fenceImpl = new (Scaleform_ListAllocBase_allocate_FenceImpl(&FenceImplAlloc)) FenceImpl(this, FenceFrames.GetLast(), apiHandle, ++NextFenceID);
+    Fence* fence = static_cast<Fence*>(Scaleform_ListAllocBase_allocate_Fence(&FenceAlloc));
     new (fence) Fence();
     fence->SetFenceImpl(fenceImpl);
     FenceFrames.GetLast()->Fences.PushBack(fence);

@@ -1,9 +1,718 @@
 // Functions of game/interface/menus/LockpickingMenu in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "Setting.h"
-#include "BSFixedString.h"
-#include <intrin.h>
 #include "BSTArray.h"
+#include <xmmintrin.h>
+#include <intrin.h>
+#include <float.h>
+#include "TESForm.h"
+#include "BSFixedString.h"
+#include "NiTransform.h"
+#include <math.h>
+#include "Setting.h"
+
+// @f4 0x14129c0b0
+namespace ns_LockpickingMenu_ctor {
+class BGSReverbParameters;
+class BGSSoundDescriptorForm;
+class BSAudio;
+class BSAudioManager;
+class BSFixedString;
+class BSGFxShaderFXTarget;
+class BSISoundDescriptor;
+class BSISoundOutputModel;
+class BSScaleformManager;
+class BSSoundHandle;
+
+class GameMenuBase;
+class HUDModeType;
+class IMenu;
+class MemoryManager;
+class UIMessageQueue;
+extern void AppResourceCaching_Pause();
+extern bool BSScaleformManager_LoadMovie(BSScaleformManager *self, class IMenu &arMenu,
+                          void *aspMovie, char const *apMenuName,
+                          char const *apMenuObjPath, int aeScaleMode,
+                          float afBackgroundAlpha);
+extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
+extern void *MemoryManager_Allocate(MemoryManager *self, unsigned __int64 aSize,
+                           unsigned int auiAlignment, bool abAlignmentRequired);
+extern void BSGFxObject_make_unique_ptr_BSGFxShaderFXTarget_Scaleform_GFx_Value(void *arPointer, void *arParam1);
+extern void BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(BSGFxShaderFXTarget *self, int aeColorType,
+                          float aBrightness);
+extern void GameMenuBase_SetUpButtonBar(GameMenuBase *self,
+                          class BSGFxShaderFXTarget &arParentObject,
+                          char const *apButtonBarPath, int aeColorType);
+extern class HUDModeType const &HUDMode_QLockpickingMode();
+extern void SendHUDMessage_PushHudMode(class HUDModeType const &arHUDMode);
+extern bool Scaleform_GFx_Value_ObjectInterface_Invoke(void *self, void *pdata, void *presult,
+                          char const *name, void *pargs, unsigned __int64 nargs,
+                          bool isdobj);
+extern unsigned int Rumble_AddContinuousRumble(int aeType, float afIntensity);
+extern class BGSSoundDescriptorForm *BGSAudio_GetSoundDescriptor_char(char const *apFormName);
+extern class BSAudio &BSAudioManager_QInstance();
+extern bool BSAudioManager_GetSoundHandle(BSAudioManager *self, class BSSoundHandle &arHandle,
+                          class BSISoundDescriptor const &arDescriptor,
+                          float afDistance, unsigned int auiUsageFlags,
+                          void *apData);
+extern class BGSReverbParameters *BGSAudio_QUIOutputModel();
+extern void BSSoundHandle_SetOutputModel(BSSoundHandle *self,
+                          class BSISoundOutputModel const *apOutputModel);
+extern void GameMenuBase_SetViewportRect(GameMenuBase *self, void *arViewportRect);
+extern class BSFixedString const &InterfaceStrings_QVignetteMenu();
+extern void UIMessageQueue_AddMessage(UIMessageQueue *self,
+                          class BSFixedString const &arMenu, int aeType);
+extern void VatsEffectControl_Disable(bool abClearTargets);
+extern void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void *self, void *val, void *pobj);
+
+class Value {
+public:
+  void *pObjectInterface;
+  unsigned Type;
+  union {
+    void *object;
+    double number;
+  };
+  unsigned __int64 dataAux;
+  Value() : pObjectInterface(0), Type(0) {}
+  void SetNumber(double v) {
+    if (IsManagedValue()) {
+      Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, object);
+      pObjectInterface = 0;
+    }
+    Type = 5;
+    number = v;
+  }
+  bool IsManagedValue() const { return (Type & 0x40) != 0; }
+  ~Value() {
+    if (IsManagedValue()) {
+      Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, object);
+      pObjectInterface = 0;
+    }
+    Type = 0;
+  }
+  bool Invoke(const char *name, const Value *args = 0, size_t n = 0) {
+    return Scaleform_GFx_Value_ObjectInterface_Invoke(pObjectInterface, object, 0, name,
+                         const_cast<Value *>(args), n, (Type & 0x8f) == 10);
+  }
+};
+class ShaderTargets : public BSTArrayHeapAllocator, public BSTArrayBase {
+public:
+  void Add(BSGFxShaderFXTarget *target) {
+    unsigned uiCapacity = capacity;
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
+    unsigned i = AddUninitialized(functor, uiCapacity, sizeof(target));
+    BSGFxShaderFXTarget **slot = static_cast<BSGFxShaderFXTarget **>(data) + i;
+    if (slot)
+      *slot = target;
+  }
+};
+class SWFToCodeFunctionHandler {
+  unsigned refCount;
+
+public:
+  virtual ~SWFToCodeFunctionHandler();
+};
+class BSInputEventUser {
+  bool enabled;
+
+public:
+  virtual ~BSInputEventUser();
+};
+class BSFixedString {
+  const char *value;
+};
+class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
+protected:
+  Value menuObj;
+  void *uiMovie;
+  BSFixedString menuName;
+  BSFixedString menuPath;
+  unsigned menuFlags;
+  unsigned inputState, platform;
+  unsigned char depthPriority;
+  int inputContext;
+};
+class GameMenuBase : public IMenu {
+protected:
+  GameMenuBase();
+  ShaderTargets shaderTargets;
+  BSGFxShaderFXTarget *shaderTarget;
+  char effects[80];
+};
+
+struct NiPoint4 {
+  __declspec(align(16)) float q[4];
+  NiPoint4() {}
+  NiPoint4 &operator=(const NiPoint4 &p) {
+    _mm_store_ps(q, _mm_load_ps(p.q));
+    return *this;
+  }
+};
+struct NiMatrix3 {
+  NiPoint4 row[3];
+  NiMatrix3(const NiMatrix3 &p) {
+    row[0] = p.row[0];
+    row[1] = p.row[1];
+    row[2] = p.row[2];
+  }
+};
+struct NiPoint3 {
+  float x, y, z;
+  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
+};
+extern NiMatrix3 NiMatrix3_IDENTITY;
+extern NiPoint3 NiPoint3_ZERO;
+extern float fLockMaxAngle_uValue_str, fPickMaxAngle_uValue_str;
+class BSSoundHandle {
+public:
+  unsigned id, state;
+};
+extern BSSoundHandle BSSoundHandle_NullHandle;
+extern BSScaleformManager *BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
+extern UIMessageQueue *BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
+extern unsigned MemoryManager_Instance_uiinitFence;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern unsigned LockpickingMenu_uiRotateLockRumbleID_S, LockpickingMenu_uiPickDamageRumbleID_S;
+struct ImageSpaceManager {
+  char effects[0x1b0];
+  unsigned disableCount;
+};
+extern ImageSpaceManager *ImageSpaceManager_pInstance;
+extern bool VatsEffectControl_bEffectEnabled, VatsEffectControl_bDepthTestMask;
+class NiNode {
+public:
+  virtual ~NiNode();
+  virtual void DeleteThis();
+  long refCount;
+  void DecRefCount() {
+    unsigned newRefCount = _InterlockedDecrement(&refCount);
+    if (newRefCount == 0)
+      DeleteThis();
+  }
+  void IncRefCount() { _InterlockedIncrement(&refCount); }
+  char state[0x140 - 12];
+  NiNode(unsigned children);
+  static void *operator new(size_t n) {
+    if (MemoryManager_Instance_uiinitFence != 2)
+      MemoryManager_UpdateInitState(reinterpret_cast<char *>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, n, 16, true);
+  }
+};
+class BSISoundDescriptor {};
+class BSISoundOutputModel {
+public:
+  virtual ~BSISoundOutputModel();
+};
+struct SoundForm {
+  virtual ~SoundForm();
+  char data[24];
+};
+class BGSSoundDescriptorForm {
+public:
+  char form[32];
+  BSISoundDescriptor sound;
+};
+class BGSReverbParameters : public SoundForm, public BSISoundOutputModel {};
+class BSAudioManager {};
+class BSAudio : public BSAudioManager {};
+struct NiNodePtr {
+  NiNode *ptr;
+  NiNodePtr() : ptr(0) {}
+  void operator=(NiNode *p) {
+    NiNode *old = ptr;
+    if (old != p) {
+      if (p)
+        p->IncRefCount();
+      ptr = p;
+      if (old)
+        old->DecRefCount();
+    }
+  }
+};
+class UIMessage;
+class NiControllerManager;
+class NiControllerSequence;
+class LockpickingMenu : public GameMenuBase {
+public:
+  NiMatrix3 OrigPickRotate;
+  NiPoint3 OrigPickTranslate;
+  NiControllerManager *pLockAnimManager;
+  NiControllerSequence *pLockIntroAnim, *pLockRotateAnim;
+  NiControllerManager *pPickAnimManager;
+  NiControllerSequence *pPickIntroAnim, *pPickBendAnim, *pPickBreakAnim,
+      *pCurrPickAnim, *pCurrLockAnim;
+  void *hLockModel, *hPickModel;
+  NiNodePtr spLockRoot;
+  float fCurrPickAnimElapsedSecs, fCurrLockAnimElapsedSecs, fPickAngle,
+      fLockAngle, fLockDamagePickAngle, fPickBreakSecs;
+  BSSoundHandle hPickTensionSound;
+  float fSweetSpotCenter, fSweetSpotLength, fPartialPickLength;
+  unsigned uiPicksBroken;
+  bool bModelsInit, bAnimating, bTurningLock, bMenuCleanedUp,
+      bTutorialMenuOpening, bCrimeDetected, VATSWasEnabled, VATSDepthTestMask;
+  LockpickingMenu(const UIMessage &);
+  virtual ~LockpickingMenu();
+};
+// src: PC_PDB_2019 0x14129c0b0
+LockpickingMenu::LockpickingMenu(const UIMessage &)
+    : OrigPickRotate(NiMatrix3_IDENTITY), OrigPickTranslate(NiPoint3_ZERO),
+      pLockAnimManager(0), pLockIntroAnim(0), pLockRotateAnim(0),
+      pPickAnimManager(0), pPickIntroAnim(0), pPickBendAnim(0),
+      pPickBreakAnim(0), pCurrPickAnim(0), pCurrLockAnim(0), hLockModel(0),
+      hPickModel(0), fCurrPickAnimElapsedSecs(FLT_MAX),
+      fCurrLockAnimElapsedSecs(FLT_MAX), fPickAngle(0), fLockAngle(0),
+      fLockDamagePickAngle(fLockMaxAngle_uValue_str), fPickBreakSecs(0),
+      hPickTensionSound(BSSoundHandle_NullHandle), fSweetSpotCenter(0),
+      fSweetSpotLength(0), fPartialPickLength(0), uiPicksBroken(0),
+      bModelsInit(false), bAnimating(false), bTurningLock(false),
+      bMenuCleanedUp(false), bTutorialMenuOpening(false), bCrimeDetected(false),
+      VATSWasEnabled(false), VATSDepthTestMask(false) {
+  menuFlags |= 0x408021;
+  AppResourceCaching_Pause();
+  if (BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_BSScaleformManager, *this, &uiMovie, "LockpickingMenu",
+                    "root1.LockpickingMenu_mc", 3, 0.0f)) {
+    spLockRoot = new NiNode(0);
+    BSGFxObject_make_unique_ptr_BSGFxShaderFXTarget_Scaleform_GFx_Value(&shaderTarget, &menuObj);
+    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(shaderTarget, 2, 1.0f);
+    shaderTargets.Add(shaderTarget);
+    GameMenuBase_SetUpButtonBar(this, *shaderTarget, "ButtonHintBar_mc", 2);
+    inputContext = 12;
+    SendHUDMessage_PushHudMode(HUDMode_QLockpickingMode());
+    Value params[2];
+    params[0].SetNumber(-fPickMaxAngle_uValue_str);
+    params[1].SetNumber(fPickMaxAngle_uValue_str);
+    menuObj.Invoke("SetPickMinMax", params, 2);
+    if (LockpickingMenu_uiRotateLockRumbleID_S == ~0u)
+      LockpickingMenu_uiRotateLockRumbleID_S = Rumble_AddContinuousRumble(1, 0);
+    if (LockpickingMenu_uiPickDamageRumbleID_S == ~0u)
+      LockpickingMenu_uiPickDamageRumbleID_S = Rumble_AddContinuousRumble(0, 0);
+    BGSSoundDescriptorForm *desc = BGSAudio_GetSoundDescriptor_char("UILockpickingPickTensionLPM");
+    if (desc) {
+      const BSISoundDescriptor &sound = desc->sound;
+      BSAudioManager_GetSoundHandle(&BSAudioManager_QInstance(), hPickTensionSound, sound, 0, 0, 0);
+      BSSoundHandle_SetOutputModel(&hPickTensionSound, BGSAudio_QUIOutputModel());
+    }
+    menuObj.Invoke("InitLockpickingMenu");
+    struct Rect {
+      float left, right, top, bottom;
+    } renderArea = {0.05f, 0.95f, 0.05f, 0.95f};
+    GameMenuBase_SetViewportRect(this, &renderArea);
+    UIMessageQueue *queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
+    UIMessageQueue_AddMessage(queue, InterfaceStrings_QVignetteMenu(), 1);
+    ++ImageSpaceManager_pInstance->disableCount;
+    if (VatsEffectControl_bEffectEnabled) {
+      VatsEffectControl_Disable(false);
+      VATSWasEnabled = true;
+      VATSDepthTestMask = VatsEffectControl_bDepthTestMask;
+    }
+  }
+}
+}   // namespace ns_LockpickingMenu_ctor
+
+// @f4 0x14129cb70
+namespace ns_LockpickingMenu_OpenLockpickingMenu {
+// src: PC_PDB_2019 0x14129cb70
+
+enum MEM_CONTEXT
+{
+    MEM_CONTEXT_LOCKPICKING = 0x42
+};
+
+// Thread-local active memory allocation context (.tls + 0x9c0).
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
+
+struct AutoMemContext
+{
+    AutoMemContext(MEM_CONTEXT aeContext)
+    {
+        m_eOldContext = etMemContextS;
+        etMemContextS = aeContext;
+    }
+
+    ~AutoMemContext()
+    {
+        etMemContextS = m_eOldContext;
+    }
+
+    MEM_CONTEXT m_eOldContext;
+};
+
+enum LOCK_LEVEL
+{
+    LOCK_LEVEL_INACCESSIBLE = 4
+};
+
+enum UI_MESSAGE_TYPE
+{
+    UI_MESSAGE_SHOW = 1
+};
+
+class TESObjectREFR;
+class TESBoundObject;
+
+struct REFR_LOCK
+{
+    LOCK_LEVEL GetLockLevel(TESObjectREFR* apRef) const;
+    bool IsBroken() const;
+};
+
+class BSExtraData
+{
+public:
+    virtual ~BSExtraData();
+    BSExtraData* pNext;
+    uint16_t flags;
+    uint8_t type;
+};
+
+class ExtraLock : public BSExtraData
+{
+public:
+    REFR_LOCK* pLock;
+};
+
+template <class T>
+class BSTSingletonImplicit
+{
+public:
+    static T& QInstance();
+};
+
+class BGSDefaultObjectManager : public BSTSingletonImplicit<BGSDefaultObjectManager>
+{
+public:
+    virtual ~BGSDefaultObjectManager();
+    TESForm* pDefaultObjects[8];
+    TESBoundObject* pMasterKey;                              // +0x48
+};
+
+class TESObjectREFR : public TESForm
+{
+public:
+    REFR_LOCK* GetLock() const;
+    ExtraLock* GetExtraLock();
+    unsigned int GetInventoryObjectCount(const TESBoundObject* apObject) const;
+};
+
+namespace SendHUDMessage
+{
+    void ShowHUDMessage(const char* apMessage, const char* apSound, bool abImmediate, bool abForce);
+}
+
+namespace InterfaceStrings
+{
+    const BSFixedString& QLockpickingMenu();
+}
+
+class UIMessageQueue
+{
+public:
+    void AddMessage(const BSFixedString& arMenu, UI_MESSAGE_TYPE aeType);
+};
+
+class LockpickingMenu
+{
+public:
+    static void OpenLockpickingMenu(TESObjectREFR* apLockedRef);
+};
+
+extern const char* sImpossibleLock_uValue_str;
+extern const char* sOutOfLockpicks_uValue_str;
+extern TESBoundObject* pLockpick;
+extern TESObjectREFR* pPlayer_2;
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
+extern TESObjectREFR* LockpickingMenu_pLockTarget_S;
+extern LOCK_LEVEL LockpickingMenu_eLockLevel_S;
+extern uint64_t uiUnlockDoorDelayTimer;
+
+void LockpickingMenu::OpenLockpickingMenu(TESObjectREFR* apLockedRef)
+{
+    AutoMemContext kMemContext(MEM_CONTEXT_LOCKPICKING);
+
+    if (apLockedRef)
+    {
+        ExtraLock* pExtraLock = apLockedRef->GetExtraLock();
+        LOCK_LEVEL eLevel;
+        if (pExtraLock)
+        {
+            eLevel = pExtraLock->pLock->GetLockLevel(apLockedRef);
+        }
+        else
+        {
+            eLevel = apLockedRef->GetLock()->GetLockLevel(apLockedRef);
+        }
+        TESBoundObject* pKey = BGSDefaultObjectManager::QInstance().pMasterKey;
+
+        if (pExtraLock && (eLevel == LOCK_LEVEL_INACCESSIBLE || pExtraLock->pLock->IsBroken()))
+        {
+            SendHUDMessage::ShowHUDMessage(sImpossibleLock_uValue_str, "DRSLocked", true, true);
+        }
+        else
+        {
+            if (pPlayer_2->GetInventoryObjectCount(pLockpick) != 0 ||
+                (pKey && pPlayer_2->GetInventoryObjectCount(pKey) != 0))
+            {
+                LockpickingMenu_pLockTarget_S = apLockedRef;
+                UIMessageQueue* pQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
+                LockpickingMenu_eLockLevel_S = eLevel;
+                uiUnlockDoorDelayTimer = 0;
+                pQueue->AddMessage(InterfaceStrings::QLockpickingMenu(), UI_MESSAGE_SHOW);
+            }
+            else
+            {
+                SendHUDMessage::ShowHUDMessage(sOutOfLockpicks_uValue_str, "DRSLocked", true, true);
+            }
+        }
+    }
+}
+}   // namespace ns_LockpickingMenu_OpenLockpickingMenu
+
+// @f4 0x14129ccc0
+#pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_LockpickingMenu_Init3DElements {
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+
+class NiColor {
+  public:
+    float r, g, b;
+    NiColor(float red, float green, float blue) : r(red), g(green), b(blue) {}
+    NiColor(const NiColor &c) : r(c.r), g(c.g), b(c.b) {}
+};
+
+struct NiUpdateData {
+    float fTime;
+    void *pCamera;
+    unsigned uiFlags, uiRenderObjects, uiFadeNodeDepth;
+    NiUpdateData() : fTime(0), pCamera(0), uiFlags(0), uiRenderObjects(0), uiFadeNodeDepth(0) {}
+};
+
+struct NiNode {
+    struct Dispatch {
+        void *inherited[58];
+        void (*AttachChild)(NiNode *, NiNode *, bool);
+    } *methods;
+    char objectState[0x28];
+    NiTransform local;
+    void SetTranslate(const NiPoint3 &p) {
+        local.m_Translate.x = p.x;
+        local.m_Translate.y = p.y;
+        local.m_Translate.z = p.z;
+    }
+};
+
+struct ModelEntry {
+    char entryState[0x20];
+    NiNode *pRoot;
+};
+
+struct NiControllerSequence {
+    struct Dispatch {
+        void *inherited[40];
+        void (*Deactivate)(NiControllerSequence *, float, bool);
+    } *methods;
+    char sequenceState[0x38];
+    unsigned m_eCycleType;
+};
+
+class NiControllerManager {
+  public:
+    char controllerState[0x60];
+    struct ActiveSequences {
+        NiControllerSequence **array;
+        unsigned capacity, size;
+    } m_kActiveSequences;
+    void DeactivateAll(float easeOutTime) {
+        for (unsigned i = 0; i < m_kActiveSequences.size; ++i) {
+            NiControllerSequence *seq = m_kActiveSequences.array[i];
+            seq->methods->Deactivate(seq, easeOutTime, false);
+        }
+    }
+};
+
+// Both load settings are cleared together before the six option bits are set.
+struct ModelArgs {
+    int iLODFadeMult;
+    struct LoadLevel {
+        unsigned value;
+    } loadLevel;
+    unsigned char prepareAfterLoad : 1, faceGenModel : 1, useErrorMarker : 1, performProcess : 1,
+        createFadeNode : 1, loadTextures : 1;
+    ModelArgs()
+        : iLODFadeMult(0), loadLevel(), prepareAfterLoad(1), faceGenModel(0), useErrorMarker(1),
+          performProcess(1), createFadeNode(1), loadTextures(1) {}
+};
+
+struct ModelHandle {
+    ModelEntry *pEntry;
+    NiNode *Get() const { return pEntry->pRoot; }
+};
+
+class TESBoundObject;
+class TESObjectREFR;
+struct BGSDefaultObjectManager {
+    char precedingObjects[0x48];
+    TESBoundObject *skeletonKey;
+};
+
+class GameMenuBase {
+  public:
+    virtual ~GameMenuBase();
+
+  private:
+    char menuState[0xe0 - 8];
+};
+
+extern float fLockPositionYWide_uValue_str, fLockPositionY_uValue_str, fLockMaxAngle_uValue_str, fLockPositionX_uValue_str, fLockPositionZ_uValue_str, DEG_TO_RAD_LockpickingMenu,
+    fLockCenterOffset_uValue_str;
+
+class LockpickingMenu : public GameMenuBase {
+    NiMatrix3 OrigPickRotate;
+    NiPoint3 OrigPickTranslate;
+    NiControllerManager *pLockAnimManager;
+    NiControllerSequence *pLockIntroAnim;
+    NiControllerSequence *pLockRotateAnim;
+    NiControllerManager *pPickAnimManager;
+    NiControllerSequence *pPickIntroAnim;
+    NiControllerSequence *pPickBendAnim;
+    NiControllerSequence *pPickBreakAnim;
+    NiControllerSequence *pCurrPickAnim;
+    NiControllerSequence *pCurrLockAnim;
+    // Each resource handle supplies an entry pointer. The root follows its entry header.
+    ModelHandle hLockModel;
+    ModelHandle hPickModel;
+    // Both attachments borrow the root without changing its reference count.
+    NiNode *spLockRoot;
+    float fCurrPickAnimElapsedSecs, fCurrLockAnimElapsedSecs, fPickAngle, fLockAngle;
+    char lockAndPickState[0x20];
+    bool bModelsInit;
+
+  protected:
+    NiPoint3 GetLockCenterOffset() {
+        float radians = (fLockMaxAngle_uValue_str - fLockAngle) * DEG_TO_RAD_LockpickingMenu;
+        NiPoint3 direction(cosf(radians), 0.0f, sinf(radians));
+        return direction * fLockCenterOffset_uValue_str;
+    }
+
+    void Init3DElements();
+};
+extern BGSDefaultObjectManager &BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
+extern TESObjectREFR *pPlayer_2;
+extern unsigned TESObjectREFR_GetInventoryObjectCount(const TESObjectREFR *, const TESBoundObject *);
+// Demand takes the handle and the options by address. Its error code is unused.
+extern int BSModelDB_Demand_BSResource(const char *, ModelHandle &, const ModelArgs &);
+extern void AppResourceCaching_Pause();
+extern unsigned BSGraphics_gState_uiBackBufferWidth, BSGraphics_gState_uiBackBufferHeight;
+extern float fLockpickMenuLightPosX_uValue_str, fLockpickMenuLightPosY_uValue_str, fLockpickMenuLightPosZ_uValue_str, fLockpickMenuLightDiffuseX_uValue_str, fLockpickMenuLightDiffuseY_uValue_str, fLockpickMenuLightDiffuseZ_uValue_str,
+    fLockpickMenuLightRadius_uValue_str, fLockpickingBrightness_uValue_str;
+// Update receives the model root directly as its scene object.
+extern void NiAVObject_Update(NiNode *, NiUpdateData &);
+struct NiRTTI;
+extern NiRTTI NiControllerManager_ms_RTTI;
+// The root supplies the object base and the type filter selects a controller manager.
+extern NiControllerManager *NiObjectNET_GetController(const NiNode *, const NiRTTI *);
+extern NiControllerSequence *NiControllerManager_GetSequenceByName(NiControllerManager *, const BSFixedString &);
+// StartAnimations receives the same root without a base adjustment.
+extern void NiTimeController_StartAnimations(NiNode *);
+extern const BSFixedString &InterfaceStrings_QLockpickingMenu3D();
+// Create returns the same renderer pointer passed to all four methods.
+namespace Interface3D {
+class Renderer;
+}
+extern Interface3D::Renderer *Interface3D_Renderer_Create(const BSFixedString &, int, float, bool);
+extern void Interface3D_Renderer_Enable(Interface3D::Renderer *, bool);
+extern void Interface3D_Renderer_MainScreen_SetBackgroundMode(Interface3D::Renderer *, int);
+// The attached scene object is the root used for both child calls.
+extern void Interface3D_Renderer_MainScreen_SetScreenAttached3D(Interface3D::Renderer *, NiNode *);
+extern void Interface3D_Renderer_MainScreen_AddPointLight(Interface3D::Renderer *, NiPoint3, NiColor, float, float);
+
+// src: PC_PDB_2019 0x14129ccc0
+void LockpickingMenu::Init3DElements() {
+    if (bModelsInit)
+        return;
+    TESBoundObject *key = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance().skeletonKey;
+    ModelArgs dbArgs;
+    const char *path = key && TESObjectREFR_GetInventoryObjectCount(pPlayer_2, key)
+                           ? "Interface/Lockpicking/LockPickSkeletonKey01.nif"
+                           : "Interface/Lockpicking/LockPick01.nif";
+    BSModelDB_Demand_BSResource(path, hPickModel, dbArgs);
+    BSModelDB_Demand_BSResource("Interface/Lockpicking/LockPickLock01.nif", hLockModel, dbArgs);
+    AppResourceCaching_Pause();
+
+    const float screenY =
+        float(BSGraphics_gState_uiBackBufferWidth) / float(BSGraphics_gState_uiBackBufferHeight) > 4.0f / 3.0f ? fLockPositionYWide_uValue_str : fLockPositionY_uValue_str;
+    const NiPoint3 origin(fLockPositionX_uValue_str, screenY, fLockPositionZ_uValue_str);
+    NiUpdateData UpdateData1;
+    const NiPoint3 &center = GetLockCenterOffset();
+    const NiPoint3 &xAdjusted = NiPoint3(origin.x - center.x, origin.y, origin.z);
+    const float depth = xAdjusted.y - center.y;
+    const NiPoint3 &pivot = NiPoint3(xAdjusted.x, depth, xAdjusted.z - center.z);
+    OrigPickTranslate.x = pivot.x;
+    OrigPickTranslate.y = pivot.y;
+    OrigPickTranslate.z = pivot.z;
+
+    const NiPoint3 delta = GetLockCenterOffset();
+    NiPoint3 position;
+    position.x = pivot.x + delta.x;
+    position.z = pivot.z + delta.z;
+    position.y = depth + delta.y;
+
+    hPickModel.Get()->SetTranslate(position);
+    NiAVObject_Update(hPickModel.Get(), UpdateData1);
+    hLockModel.Get()->SetTranslate(origin);
+    NiUpdateData UpdateData2;
+    NiAVObject_Update(hLockModel.Get(), UpdateData2);
+
+    NiControllerManager *manager = NiObjectNET_GetController(hLockModel.Get(), &NiControllerManager_ms_RTTI);
+    if (manager) {
+        pLockAnimManager = manager;
+        pLockIntroAnim = NiControllerManager_GetSequenceByName(pLockAnimManager, BSFixedString("Intro"));
+        pLockRotateAnim = NiControllerManager_GetSequenceByName(pLockAnimManager, BSFixedString("Rotate"));
+        if (pLockRotateAnim)
+            pLockRotateAnim->m_eCycleType = 2;
+        pLockAnimManager->DeactivateAll(0.0f);
+        NiTimeController_StartAnimations(hLockModel.Get());
+    }
+
+    manager = NiObjectNET_GetController(hPickModel.Get(), &NiControllerManager_ms_RTTI);
+    if (manager) {
+        pPickAnimManager = manager;
+        pPickIntroAnim = NiControllerManager_GetSequenceByName(pPickAnimManager, BSFixedString("Intro"));
+        pPickBendAnim = NiControllerManager_GetSequenceByName(pPickAnimManager, BSFixedString("PickDamage"));
+        pPickBreakAnim = NiControllerManager_GetSequenceByName(pPickAnimManager, BSFixedString("PickBreak"));
+        if (pPickBreakAnim)
+            pPickBreakAnim->m_eCycleType = 2;
+        pPickAnimManager->DeactivateAll(0.0f);
+        NiTimeController_StartAnimations(hPickModel.Get());
+    }
+
+    Interface3D::Renderer *renderer = Interface3D_Renderer_Create(InterfaceStrings_QLockpickingMenu3D(), 6, 0.0f, false);
+    if (renderer) {
+        Interface3D_Renderer_Enable(renderer, false);
+        Interface3D_Renderer_MainScreen_SetBackgroundMode(renderer, 1);
+        spLockRoot->methods->AttachChild(spLockRoot, hPickModel.Get(), true);
+        spLockRoot->methods->AttachChild(spLockRoot, hLockModel.Get(), true);
+        Interface3D_Renderer_MainScreen_SetScreenAttached3D(renderer, spLockRoot);
+        const NiPoint3 translation(fLockpickMenuLightPosX_uValue_str, fLockpickMenuLightPosY_uValue_str, fLockpickMenuLightPosZ_uValue_str);
+        const NiColor diffuse(fLockpickMenuLightDiffuseX_uValue_str, fLockpickMenuLightDiffuseY_uValue_str, fLockpickMenuLightDiffuseZ_uValue_str);
+        Interface3D_Renderer_MainScreen_AddPointLight(renderer, translation, diffuse, fLockpickMenuLightRadius_uValue_str, fLockpickingBrightness_uValue_str);
+    }
+    bModelsInit = true;
+}
+}   // namespace ns_LockpickingMenu_Init3DElements
+#pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x14129d3f0
 namespace ns_LockpickingMenu_SendLockInfoToMenu {
@@ -314,7 +1023,7 @@ void TESObjectREFR_UnLock(TESObjectREFR* apRef);
 extern TESObjectREFR* LockpickingMenu_pLockTarget_S;
 extern PlayerCharacter* pPlayer_2;
 extern LOCK_LEVEL LockpickingMenu_eLockLevel_S;
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 inline PlayerCharacter* PlayerCharacter::GetSingleton()
 {
@@ -323,7 +1032,7 @@ inline PlayerCharacter* PlayerCharacter::GetSingleton()
 
 inline UIMessageQueue* UIMessageQueue::GetSingleton()
 {
-    return BSTSingletonSDMBase_pinstanceS_35;
+    return BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 }
 
 class LockpickingMenu
@@ -406,12 +1115,12 @@ public:
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 

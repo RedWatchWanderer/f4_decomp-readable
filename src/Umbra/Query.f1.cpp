@@ -909,11 +909,11 @@ namespace Umbra
     class Transformer
     {
     public:
-        Transformer(const ImpCameraTransform* camera, float accurateDistance, int a, int b, int c) { Umbra_Transformer_ctor_Umbra_ImpCameraTransform_float_int_int_int(camera, accurateDistance, a, b, c); }
+        Transformer(const ImpCameraTransform* camera, float accurateDistance, int a, int b, int c) { Umbra_Transformer_ctor_ImpCameraTransform(camera, accurateDistance, a, b, c); }
 
         // The constructor in the game. It has no name in the symbol map, so it is called by its address; what the last three
         // arguments select is not known.
-        void Umbra_Transformer_ctor_Umbra_ImpCameraTransform_float_int_int_int(const ImpCameraTransform* camera, float accurateDistance, int a, int b, int c);
+        void Umbra_Transformer_ctor_ImpCameraTransform(const ImpCameraTransform* camera, float accurateDistance, int a, int b, int c);
 
         bool isOrtho() const { return m_ortho; }
         // Q14: a copy of the position, taken from the last coordinate to the first as in the game; the order does not matter
@@ -1547,7 +1547,7 @@ public:
 
 class Transformer {
 public:
-    void Umbra_Transformer_ctor_Umbra_ImpCameraTransform_float_int_int_int(const ImpCameraTransform& camera, float distance, int jobIndex, int numJobs, int gridWidth);
+    void Umbra_Transformer_ctor_ImpCameraTransform(const ImpCameraTransform& camera, float distance, int jobIndex, int numJobs, int gridWidth);
     unsigned char projection[0x4a0];
     Vector3 cameraPosition;
     unsigned char frustum[0xe4];
@@ -1647,7 +1647,7 @@ Query::ErrorCode Query::queryPortalVisibility(unsigned int flags, Visibility& vi
         return context.error;
     }
     Transformer transformer;
-    transformer.Umbra_Transformer_ctor_Umbra_ImpCameraTransform_float_int_int_int(*transform, distance, jobIndex, numJobs, gridWidth);
+    transformer.Umbra_Transformer_ctor_ImpCameraTransform(*transform, distance, jobIndex, numJobs, gridWidth);
     if (options.flags & DEBUG_VISUALIZE_FRUSTUM)
         context.visualizeFrustum(transformer, Vector4(1.f, 1.f, 0.f, 1.f));
 

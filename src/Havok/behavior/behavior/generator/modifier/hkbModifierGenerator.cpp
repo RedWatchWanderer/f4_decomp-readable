@@ -7,7 +7,7 @@
 #include <stdint.h>
 
 // @f4 0x141eef6c0
-namespace ns_hkbModifierGenerator_ctor_hkbModifier_hkbGenerator {
+namespace ns_hkbModifierGenerator_ctor_hkbModifier {
 struct Object;
 
 struct Object
@@ -26,7 +26,7 @@ struct Object
 
 extern unsigned char hkbGenerator_vftable[];
 extern unsigned char hkbModifierGenerator_vftable[];
-void hkbGeneratorPartitionInfo_ctor_void(void*);
+void hkbGeneratorPartitionInfo_ctor(void*);
 void hkbNode_ctor_hkbNodeType(void*, int);
 
 struct HkReferencedObject
@@ -53,11 +53,11 @@ static inline void HkAddReference(void* p)
     }
 }
 
-void* hkbModifierGenerator_ctor_hkbModifier_hkbGenerator(Object* apArg1, void* apArg2, void* apArg3)
+void* hkbModifierGenerator_ctor_hkbModifier(Object* apArg1, void* apArg2, void* apArg3)
 {
     hkbNode_ctor_hkbNodeType(apArg1, 6);
     apArg1->m0 = hkbGenerator_vftable;
-    hkbGeneratorPartitionInfo_ctor_void(&apArg1->m50);
+    hkbGeneratorPartitionInfo_ctor(&apArg1->m50);
     apArg1->m78 = 0;
     apArg1->m0 = hkbModifierGenerator_vftable;
     if (apArg2 != 0)
@@ -73,10 +73,10 @@ void* hkbModifierGenerator_ctor_hkbModifier_hkbGenerator(Object* apArg1, void* a
     apArg1->m30 |= 1;
     return apArg1;
 }
-}   // namespace ns_hkbModifierGenerator_ctor_hkbModifier_hkbGenerator
+}   // namespace ns_hkbModifierGenerator_ctor_hkbModifier
 
 // @f4 0x141eef790
-namespace ns_hkbModifierGenerator_ctor_hkbModifierGenerator {
+namespace ns_hkbModifierGenerator_ctor_2 {
 class hkReferencedObject
 {
 public:
@@ -102,10 +102,10 @@ public:
     }
 };
 
-class hkbNode_ctor_hkbNode_
+class hkbNode_ctor_
 {
 public:
-    hkbNode_ctor_hkbNode_(const hkbNode_ctor_hkbNode_& other) throw();
+    hkbNode_ctor_(const hkbNode_ctor_& other) throw();
     virtual void Update();
 
     uint8_t pad08[0x30 - 0x08];
@@ -113,23 +113,23 @@ public:
     uint8_t pad38[0x50 - 0x38];
 };
 
-class hkbGeneratorPartitionInfo_ctor_void_
+class hkbGeneratorPartitionInfo_ctor_
 {
 public:
-    hkbGeneratorPartitionInfo_ctor_void_() throw();
+    hkbGeneratorPartitionInfo_ctor_() throw();
     unsigned char info[0x28];
     void* m_partition78;    // 0x78
     unsigned char tail[0x8];
 };
 
 // src: RTTI.
-class hkbGenerator : public hkbNode_ctor_hkbNode_
+class hkbGenerator : public hkbNode_ctor_
 {
 public:
-    hkbGenerator(const hkbGenerator& other) throw() : hkbNode_ctor_hkbNode_(other) { m_partitionInfo.m_partition78 = 0; }
+    hkbGenerator(const hkbGenerator& other) throw() : hkbNode_ctor_(other) { m_partitionInfo.m_partition78 = 0; }
     virtual void Update();
 public:
-    hkbGeneratorPartitionInfo_ctor_void_ m_partitionInfo;    // 0x50
+    hkbGeneratorPartitionInfo_ctor_ m_partitionInfo;    // 0x50
 };
 
 template <class T>
@@ -161,7 +161,7 @@ hkbModifierGenerator::hkbModifierGenerator(const hkbModifierGenerator& modGen) t
 {
     m_flags |= 1;
 }
-}   // namespace ns_hkbModifierGenerator_ctor_hkbModifierGenerator
+}   // namespace ns_hkbModifierGenerator_ctor_2
 
 // @f4 0x141eef870
 namespace ns_hkbModifierGenerator_dtor {
@@ -294,7 +294,7 @@ namespace ns_hkbModifierGenerator_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkbModifierGenerator_ctor_hkbModifierGenerator(uint64_t, uint64_t);
+extern void hkbModifierGenerator_ctor(uint64_t, uint64_t);
 
 void hkbModifierGenerator_cloneNode(uint64_t argument1)
 {
@@ -305,7 +305,7 @@ void hkbModifierGenerator_cloneNode(uint64_t argument1)
   if (value1 == 0) {
     return;
   }
-  hkbModifierGenerator_ctor_hkbModifierGenerator((uint64_t)(value1), (uint64_t)(argument1));
+  hkbModifierGenerator_ctor((uint64_t)(value1), (uint64_t)(argument1));
   return;
 }
 }   // namespace ns_hkbModifierGenerator_cloneNode
@@ -313,7 +313,7 @@ void hkbModifierGenerator_cloneNode(uint64_t argument1)
 // @f4 0x141eefbb0
 namespace ns_hkbModifierGenerator_generate {
 extern "C" unsigned int hkMonitorStream_m_instance;
-extern "C" char string_92[];
+extern "C" char str_Et[];
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern "C" void hkbGeneratorOutputUtils_copyGeneratorOutput(const void* source, void* destination);
@@ -387,7 +387,7 @@ void hkbModifierGenerator::generate(const hkbContext& context, const hkbGenerato
         TraceEntry* entry3 = owner3->current;
         if (entry3 < owner3->end)
         {
-            entry3->name = string_92;
+            entry3->name = str_Et;
             entry3->cycles = (int)__rdtsc();
             owner3->current = (TraceEntry*)&entry3->next;
         }
@@ -410,7 +410,7 @@ void hkbModifierGenerator::generate(const hkbContext& context, const hkbGenerato
         TraceEntry* entry5 = owner5->current;
         if (entry5 < owner5->end)
         {
-            entry5->name = string_92;
+            entry5->name = str_Et;
             entry5->cycles = (int)__rdtsc();
             owner5->current = (TraceEntry*)&entry5->next;
         }
@@ -420,7 +420,7 @@ void hkbModifierGenerator::generate(const hkbContext& context, const hkbGenerato
     TraceEntry* entry6 = owner6->current;
     if (entry6 < owner6->end)
     {
-        entry6->name = string_92;
+        entry6->name = str_Et;
         entry6->cycles = (int)__rdtsc();
         owner6->current = (TraceEntry*)&entry6->next;
     }
@@ -519,11 +519,11 @@ struct Object8
 
 extern int hkMemoryRouter_s_memoryRouter;
 extern void* (*imp_TlsGetValue)(int);
-void* hkStringPtr_ctor_void(void*);
+void* hkStringPtr_ctor(void*);
 void* hkStringPtr_dtor(void*);
 void* hkString_memCpy(void*, void*, int);
 Object6* hkbBehaviorGraph_getNodeClone(void*, void*);
-void* hkbGeneratorSyncInfo_ctor_void(void*);
+void* hkbGeneratorSyncInfo_ctor(void*);
 
 void hkbModifierGenerator_updateSync(Object3* apArg1, Object* apArg2)
 {
@@ -557,7 +557,7 @@ void hkbModifierGenerator_updateSync(Object3* apArg1, Object* apArg2)
         value5 = result2;
         if (result2 != 0)
         {
-            result3 = hkbGeneratorSyncInfo_ctor_void(result2);
+            result3 = hkbGeneratorSyncInfo_ctor(result2);
             value5 = result3;
         }
         apArg1->m78 = (Object7*)value5;
@@ -577,7 +577,7 @@ void hkbModifierGenerator_updateSync(Object3* apArg1, Object* apArg2)
         result6 = (Object6*)(hkbBehaviorGraph_getNodeClone(value9, apArg1->m88));
         if (result6->m50 != 0)
         {
-            result7 = hkStringPtr_ctor_void(&tmp);
+            result7 = hkStringPtr_ctor(&tmp);
             value12 = apArg2->m8 ? apArg2->m8 : (Object8*)apArg2->m0->m80;
             if (value12->m1ae != 0)
             {
@@ -709,7 +709,7 @@ struct Object9
     unsigned char m1ae; // +0x1ae
 };
 
-void* hkStringPtr_ctor_void(void*, Object*, void*, void*);
+void* hkStringPtr_ctor(void*, Object*, void*, void*);
 void* hkStringPtr_dtor(void*);
 
 void hkbModifierGenerator_computePartitionInfo(Object2* apArg1, Object* apArg2, Object7* apArg3)
@@ -742,7 +742,7 @@ void hkbModifierGenerator_computePartitionInfo(Object2* apArg1, Object* apArg2, 
         if (apArg2->m0->m20->m50 != 0)
         {
             value3 = apArg2->m0->m20;
-            result = hkStringPtr_ctor_void(&tmp, apArg2, apArg3, value2);
+            result = hkStringPtr_ctor(&tmp, apArg2, apArg3, value2);
             value5 = apArg3->m8;
             if (apArg3->m8 == 0)
             {
@@ -999,7 +999,7 @@ public:
 };
 
 extern "C" void hkbNode_ctor_hkFinishLoadedObjectFlag(void* object);
-extern "C" void hkbGeneratorPartitionInfo_ctor_void(void* object);
+extern "C" void hkbGeneratorPartitionInfo_ctor(void* object);
 extern "C" void* hkbGenerator_vftable;   // hkbGenerator vtable
 extern "C" void* hkbModifierGenerator_vftable;   // hkbModifierGenerator vtable
 
@@ -1021,7 +1021,7 @@ hkbModifierGenerator::hkbModifierGenerator(hkFinishLoadedObjectFlag flag)
 {
     hkbNode_ctor_hkFinishLoadedObjectFlag(this);
     m_vtable = &hkbGenerator_vftable;
-    hkbGeneratorPartitionInfo_ctor_void(m_partitionInfo);
+    hkbGeneratorPartitionInfo_ctor(m_partitionInfo);
     m_vtable = &hkbModifierGenerator_vftable;
     if (flag.m_finishing)
         m_type = 6;
@@ -1098,7 +1098,7 @@ void hkbModifierGenerator_operator_delete(GameObject* object, uint64_t index)
 }   // namespace ns_hkbModifierGenerator_operator_delete
 
 // @f4 0x141ef0230
-namespace ns_hkRefPtr_hkbModifier_operator_assign_hkbModifier {
+namespace ns_hkRefPtr_hkbModifier_operator_assign_hkbModifierGenerator {
 class hkReferencedObject {
 public:
     virtual ~hkReferencedObject();
@@ -1162,7 +1162,7 @@ void hkRefPtr<Obj>::operator=(Obj* e) {
     }
     m_pntr = e;
 }
-}   // namespace ns_hkRefPtr_hkbModifier_operator_assign_hkbModifier
+}   // namespace ns_hkRefPtr_hkbModifier_operator_assign_hkbModifierGenerator
 
 // @f4 0x141ef02c0
 namespace ns_hkbModifierGenerator_scalar_deleting_dtor {

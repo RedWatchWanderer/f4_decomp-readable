@@ -36,9 +36,9 @@ struct TutorialMenu
     uint8_t depthPriority;
 };
 
-extern const void* TutorialMenu_vftable[];
-extern const void* TutorialMenu_vftable_2[];
-extern UI* BSTSingletonSDMBase_pinstanceS_52;
+extern const void* TutorialMenu_vftable_SWFToCodeFunctionHandler[];
+extern const void* TutorialMenu_vftable_BSInputEventUser[];
+extern UI* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
 
 void GameMenuBase_ctor(TutorialMenu* menu);
 bool BSScaleformManager_LoadMovie(UI* ui, TutorialMenu* menu, MovieView** movie, const char* movieName,
@@ -47,10 +47,10 @@ bool BSScaleformManager_LoadMovie(UI* ui, TutorialMenu* menu, MovieView** movie,
 TutorialMenu* TutorialMenu_ctor(TutorialMenu* menu)
 {
     GameMenuBase_ctor(menu);
-    menu->vtable = TutorialMenu_vftable;
-    menu->inputVtable = TutorialMenu_vftable_2;
+    menu->vtable = TutorialMenu_vftable_SWFToCodeFunctionHandler;
+    menu->inputVtable = TutorialMenu_vftable_BSInputEventUser;
     menu->menuFlags |= 0x400439;
-    if (BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_52, menu, &menu->movie, "TutorialMenu", "Menu_mc", 1, 0.0f))
+    if (BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_BSScaleformManager, menu, &menu->movie, "TutorialMenu", "Menu_mc", 1, 0.0f))
     {
         menu->depthPriority = 15;
     }
@@ -178,33 +178,33 @@ void TutorialMenu_Revert()
 }   // namespace ns_TutorialMenu_Revert
 
 // @f4 0x1412b58a0
-namespace ns_lambda_f9f26677_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_TutorialMenu_lambda_f9f26677_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_f9f26677_operator_call(unsigned int* apValue, void** appObject)
+bool TutorialMenu_lambda_f9f26677_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_f9f26677_operator_call
+}   // namespace ns_TutorialMenu_lambda_f9f26677_operator_call
 
 // @f4 0x1412b5920
-namespace ns_lambda_6777d0fd_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_TutorialMenu_lambda_6777d0fd_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_6777d0fd_operator_call(unsigned int* apValue, void** appObject)
+bool TutorialMenu_lambda_6777d0fd_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_6777d0fd_operator_call
+}   // namespace ns_TutorialMenu_lambda_6777d0fd_operator_call
 
 // @f4 0x1412b59b0
-namespace ns_lambda_321f06f0_operator_call {
+namespace ns_TutorialMenu_lambda_321f06f0_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -212,26 +212,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_321f06f0_operator_call(void* context, ManagedObject* const& object)
+bool TutorialMenu_lambda_321f06f0_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_321f06f0_operator_call
+}   // namespace ns_TutorialMenu_lambda_321f06f0_operator_call
 
 // @f4 0x1412b5a00
-namespace ns_lambda_321f06f0_helper_func_cdecl {
+namespace ns_TutorialMenu_lambda_321f06f0_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -239,51 +239,51 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_321f06f0_helper_func_cdecl(ManagedObject* const& object)
+bool TutorialMenu_lambda_321f06f0_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_321f06f0_helper_func_cdecl
+}   // namespace ns_TutorialMenu_lambda_321f06f0_helper_func_cdecl
 
 // @f4 0x1412b5a80
-namespace ns_lambda_26d5463f_operator_call {
+namespace ns_TutorialMenu_lambda_26d5463f_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_26d5463f_operator_call(void*, void** handle)
+bool TutorialMenu_lambda_26d5463f_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_26d5463f_operator_call
+}   // namespace ns_TutorialMenu_lambda_26d5463f_operator_call
 
 // @f4 0x1412b5aa0
-namespace ns_lambda_26d5463f_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TutorialMenu_lambda_26d5463f_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool lambda_26d5463f_helper_func_cdecl(void* entry)
+bool TutorialMenu_lambda_26d5463f_helper_func_cdecl(void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_26d5463f_helper_func_cdecl
+}   // namespace ns_TutorialMenu_lambda_26d5463f_helper_func_cdecl
 
 // @f4 0x1412b5b00
-namespace ns_FindFirstGreaterEqualSorted_TutorialMenu {
+namespace ns_FindFirstGreaterEqualSorted_DEFAULT_OBJECT {
 enum DEFAULT_OBJECT
 {
     DEFAULT_OBJECT_COUNT = 0x7FFFFFFF
@@ -339,10 +339,10 @@ unsigned int FindFirstGreaterEqualSorted<DEFAULT_OBJECT, ArrayQuickSortFunctor<D
         return iFound;
     return iLow;
 }
-}   // namespace ns_FindFirstGreaterEqualSorted_TutorialMenu
+}   // namespace ns_FindFirstGreaterEqualSorted_DEFAULT_OBJECT
 
 // @f4 0x1412b5b80
-namespace ns_FindFirstGreaterEqualSorted_TutorialMenu_2 {
+namespace ns_FindFirstGreaterEqualSorted_DEFAULT_OBJECT_ArrayQuickSortFunctor_bool {
 // The game's default-object identifiers (an enum; its enumerators are not needed here).  src: PC_PDB_2019 (name)
 enum DEFAULT_OBJECT {
 };
@@ -405,25 +405,25 @@ unsigned int FindFirstGreaterEqualSorted<DEFAULT_OBJECT, ArrayQuickSortFunctor<D
     }
     return uiResult;
 }
-}   // namespace ns_FindFirstGreaterEqualSorted_TutorialMenu_2
+}   // namespace ns_FindFirstGreaterEqualSorted_DEFAULT_OBJECT_ArrayQuickSortFunctor_bool
 
 // @f4 0x1412b5c20
-namespace ns_SortedInsert_TutorialMenu {
+namespace ns_SortedInsert_DEFAULT_OBJECT {
 class SortedPointerArray;
 class ArrayEntry;
 typedef int (*EntryCompare)(const ArrayEntry*, const ArrayEntry*);
 
-extern int32_t FindFirstGreaterEqualSorted_TutorialMenu(const SortedPointerArray* entries, ArrayEntry* const& entry, EntryCompare compare);
+extern int32_t FindFirstGreaterEqualSorted_DEFAULT_OBJECT(const SortedPointerArray* entries, ArrayEntry* const& entry, EntryCompare compare);
 extern void BSTArray_DEFAULT_OBJECT_BSTArrayHeapAllocator_Insert(SortedPointerArray* entries, uint32_t index, ArrayEntry* const& entry);
 
-int32_t SortedInsert_TutorialMenu(SortedPointerArray* entries, ArrayEntry* const& entry, EntryCompare compare)
+int32_t SortedInsert_DEFAULT_OBJECT(SortedPointerArray* entries, ArrayEntry* const& entry, EntryCompare compare)
 {
-    const int32_t index = FindFirstGreaterEqualSorted_TutorialMenu(entries, entry, compare);
+    const int32_t index = FindFirstGreaterEqualSorted_DEFAULT_OBJECT(entries, entry, compare);
     if (index != -1)
         BSTArray_DEFAULT_OBJECT_BSTArrayHeapAllocator_Insert(entries, index, entry);
     return index;
 }
-}   // namespace ns_SortedInsert_TutorialMenu
+}   // namespace ns_SortedInsert_DEFAULT_OBJECT
 
 // @f4 0x1412b5c60
 namespace ns_SortedInsert_DEFAULT_OBJECT_BSTArrayHeapAllocator {
@@ -495,7 +495,7 @@ struct Menu;
 struct Registration;
 struct Argument;
 
-extern UI* BSTSingletonSDMBase_pinstanceS_26;
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern UIPool BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
 UI* UI_ctor(UIPool* pool);
 Menu* TMenuFactory_TutorialMenu_g_pTutorialMenuNameA_CreateMenu(Argument* argument);
@@ -504,9 +504,9 @@ void UI_RegisterMenu(UI* ui, const char* name, Menu* (*create)(Argument*), Argum
 // Registers the TutorialMenu creator with the UI, creating the UI on first use.  src: STRING "TutorialMenu"
 Registration* TMenuFactory_TutorialMenu_g_pTutorialMenuNameA_ctor(Registration* registration, Argument* argument)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_26)
-        BSTSingletonSDMBase_pinstanceS_26 = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
-    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_26, "TutorialMenu", TMenuFactory_TutorialMenu_g_pTutorialMenuNameA_CreateMenu, argument);
+    if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
+        BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "TutorialMenu", TMenuFactory_TutorialMenu_g_pTutorialMenuNameA_CreateMenu, argument);
     return registration;
 }
 }   // namespace ns_TMenuFactory_TutorialMenu_g_pTutorialMenuNameA_ctor
@@ -557,16 +557,16 @@ struct TutorialMenu {
 };
 
 // vtables of TutorialMenu and of its BSInputEventUser subobject (src: RTTI)
-extern const void* const TutorialMenu_vftable[];
-extern const void* const TutorialMenu_vftable_2[];
+extern const void* const TutorialMenu_vftable_SWFToCodeFunctionHandler[];
+extern const void* const TutorialMenu_vftable_BSInputEventUser[];
 // GameMenuBase destructor
 void GameMenuBase_dtor(TutorialMenu* menu);
 
 // src: RTTI: scalar deleting destructor of TutorialMenu (vtable slot 0)
 TutorialMenu* TutorialMenu_ScalarDeletingDestructor(TutorialMenu* menu, uint32_t flags)
 {
-    menu->vtable = TutorialMenu_vftable;
-    menu->inputEventUserVtable = TutorialMenu_vftable_2;
+    menu->vtable = TutorialMenu_vftable_SWFToCodeFunctionHandler;
+    menu->inputEventUserVtable = TutorialMenu_vftable_BSInputEventUser;
     GameMenuBase_dtor(menu);
     if (flags & 1) {
         Scaleform_Memory_pGlobalHeap->vtbl->Free(Scaleform_Memory_pGlobalHeap, menu);
@@ -601,7 +601,7 @@ namespace ns_TMenuFactory_TutorialMenu_g_pTutorialMenuNameA_CreateMenu {
 // Allocates a 0xE0-byte object from the heap at Scaleform_Memory_pGlobalHeap and initializes it from a_source, with the TLS
 // allocation context set to 66 for the duration (saved and restored by an AllocContext helper).
 
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 
 class IMemoryHeap
 {
@@ -623,8 +623,8 @@ extern IMemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct AllocContext
 {
-	AllocContext(int32_t a_context) : saved(etMemContextS_2) { etMemContextS_2 = a_context; }
-	void Restore() { etMemContextS_2 = saved; }
+	AllocContext(int32_t a_context) : saved(etMemContextS) { etMemContextS = a_context; }
+	void Restore() { etMemContextS = saved; }
 
 	int32_t saved;
 };

@@ -24,7 +24,7 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 */
 #include "f4_common.h"
 typedef struct encoding ENCODING;
-int checkCharRefNumber_2(int result); /* checkCharRefNumber */
+int checkCharRefNumber(int result); /* checkCharRefNumber */
 /* src: Expat 2.1.0 xmltok_impl.c, single-byte tokenizer */
 int
 normal_charRefNumber(const ENCODING *enc, const char *ptr)
@@ -67,5 +67,5 @@ normal_charRefNumber(const ENCODING *enc, const char *ptr)
         return -1;
     }
   }
-  return checkCharRefNumber_2(result);
+  return checkCharRefNumber(result);
 }

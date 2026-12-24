@@ -461,7 +461,7 @@ public:
 };
 
 extern PlayerHolder<PlayerCharacter> pPlayer_2;      // the player
-extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_6;         // PlayerCamera::pinstanceS
+extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;         // PlayerCamera::pinstanceS
 extern const float DEG_180_ViewCaster;           // src: PC_PDB_2019 (const float DEG_180): half a turn
 extern float fMaxActivateHeadingDiff_G_uValue_str;                 // largest angle between the view and the reference
 extern float fMinTerminalActivateDotProduct_uValue_str;                 // smallest facing value of furniture
@@ -620,7 +620,7 @@ bool ViewCaster::IsActivatable(const TESObjectREFR* apRef) const
         displacementVec.y = _mm_cvtss_f32(_mm_shuffle_ps(kDelta, kDelta, 0x55));
         displacementVec.z = _mm_cvtss_f32(_mm_shuffle_ps(kDelta, kDelta, 0xaa));
 
-        float fViewAngle = BSTSingletonSDMBase_pinstanceS_6->fCameraHeading;
+        float fViewAngle = BSTSingletonSDMBase_pinstanceS_PlayerCamera->fCameraHeading;
         if (pPlayer_2->pParentCell)
             fViewAngle += pPlayer_2->pParentCell->GetNorthRotation();
 

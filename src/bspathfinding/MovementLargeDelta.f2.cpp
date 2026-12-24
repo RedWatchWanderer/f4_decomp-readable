@@ -9,7 +9,7 @@
 namespace ns_MovementLargeDelta_GenerateIdleSelectionEnums {
 extern const __m128 DirectX_g_XMInfinity;  // positive infinity in every lane
 extern const float fMaxAngleToConsiderForwardC_MovementLargeDelta;   // fMaxAngleToConsiderForwardC
-extern const float fMaxForwardAngleSC_MovementLargeDelta;   // fMaxForwardAngleSC
+extern const float fMaxForwardAngleSC;   // fMaxForwardAngleSC
 extern const float DEG_135_MovementLargeDelta;   // DEG_135
 
 // The 16-byte aligned vector, with Gamebryo NiPoint3::Length in SIMD form. // src: reasoned
@@ -159,7 +159,7 @@ void MovementLargeDelta::GenerateIdleSelectionEnums(const IdleSelectionMovementD
 
     float fOrientation = BSAngleWrap(arSelectionData.DesiredMovement.Orientation.z);
 
-    if (fabsf(fOrientation) < fMaxForwardAngleSC_MovementLargeDelta)
+    if (fabsf(fOrientation) < fMaxForwardAngleSC)
     {
         float fHeading;
         if (rDesiredSpeed.x == 0.0f && rDesiredSpeed.y == 0.0f)

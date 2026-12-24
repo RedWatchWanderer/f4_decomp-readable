@@ -83,7 +83,7 @@ void* hkbMoveCharacterModifierInternalState_dtor(Object* apArg1)
 }   // namespace ns_hkbMoveCharacterModifierInternalState_dtor
 
 // @f4 0x141de5b40
-namespace ns_hkbMoveCharacterModifierInternalState_operator_new_u_int64_void {
+namespace ns_hkbMoveCharacterModifierInternalState_operator_new_hkbMoveCharacterModifierInternalStateRef {
 class hkbMoveCharacterModifierInternalState {
 public:
     static void * operator new(unsigned __int64, void *);
@@ -93,7 +93,7 @@ void * hkbMoveCharacterModifierInternalState::operator new(unsigned __int64, voi
 {
     return arg1;
 }
-}   // namespace ns_hkbMoveCharacterModifierInternalState_operator_new_u_int64_void
+}   // namespace ns_hkbMoveCharacterModifierInternalState_operator_new_hkbMoveCharacterModifierInternalStateRef
 
 // @f4 0x141de5b50
 namespace ns_hkbMoveCharacterModifierInternalState_operator_delete {

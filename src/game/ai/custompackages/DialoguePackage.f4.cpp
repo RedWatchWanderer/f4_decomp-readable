@@ -4,7 +4,7 @@
 #include <intrin.h>
 
 // @f4 0x140f52930
-namespace ns_DialoguePackage_ctor_DialoguePackage {
+namespace ns_DialoguePackage_ctor_BSPointerHandle {
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle
@@ -338,7 +338,7 @@ DialoguePackage::DialoguePackage(BSPointerHandle<Actor> ahAct, BSPointerHandle<A
     bSceneGenerated = false;
     pPlayer_2->CheckForClosestConversation(GetHandleReference(ahAct), GetHandleReference(ahTarg), this);
 }
-}   // namespace ns_DialoguePackage_ctor_DialoguePackage
+}   // namespace ns_DialoguePackage_ctor_BSPointerHandle
 
 // @f4 0x140f52d80
 namespace ns_DialoguePackage_Update {

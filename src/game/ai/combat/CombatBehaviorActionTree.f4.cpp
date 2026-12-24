@@ -19,7 +19,7 @@ class BSFixedString {
 public:
     BSFixedString(const char* text) throw();
     ~BSFixedString() throw();
-    BSFixedString& BSFixedString_operator_assign_BSFixedString_2(const BSFixedString& other) throw();
+    BSFixedString& BSFixedString_operator_assign_2(const BSFixedString& other) throw();
     const char* data;
 };
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...) throw();
@@ -53,11 +53,11 @@ public:
     CombatInventoryItem::TYPE GetEquipmentType() const;
     const NiPointer<CombatInventoryItem>& QEquippedItem() const;
 };
-COMBAT_WEAPON_TYPE GetWeaponType_CombatBehaviorActionTree(const CombatInventoryItem* item);
+COMBAT_WEAPON_TYPE GetWeaponType(const CombatInventoryItem* item);
 
 // Names of two linked trees (short texts the checker cannot bind by content).
-extern "C" const char string_137[];
-extern "C" const char string_31[];
+extern "C" const char str_Bow[];
+extern "C" const char str_Gun[];
 
 class CombatBehaviorTreeNode_ctor_;
 void CombatBehaviorTreeNode_AddChild(CombatBehaviorTreeNode_ctor_* parent, CombatBehaviorTreeNode_ctor_* child) throw();
@@ -196,7 +196,7 @@ inline TreeNode* CreateEvaluate(const E& e) {
 template <class T, class V, class E>
 inline TreeBuilder CreateValueNode(const char* name, const E& e, TreeNode* child) {
     TreeNode* node = new CombatBehaviorTreeValueNodeT<V, E>(child, e);
-    child->name.BSFixedString_operator_assign_BSFixedString_2(BSFixedString(name));
+    child->name.BSFixedString_operator_assign_2(BSFixedString(name));
     char buffer[260];
     FormatTextBuffer(buffer, sizeof(buffer), "ValueNode - %s", name);
     return TreeBuilder(buffer, node);
@@ -207,7 +207,7 @@ inline TreeBuilder CreateConditional(const char* name, const E& e, bool flag, Tr
     TreeNode* node = new CombatBehaviorTreeConditionalNode<E>(e, flag);
     char buffer[260];
     FormatTextBuffer(buffer, sizeof(buffer), "ConditionalNode - %s", name);
-    node->name.BSFixedString_operator_assign_BSFixedString_2(BSFixedString(buffer));
+    node->name.BSFixedString_operator_assign_2(BSFixedString(buffer));
     CombatBehaviorTreeNode_AddChild(node, child);
     return TreeBuilder(name, child);
 }
@@ -249,11 +249,11 @@ void CombatBehaviorTreeActionEquipmentSelector_Initialize(CombatBehaviorTree* tr
                             .CombatBehaviorTree_TreeBuilder_operator_comma(
                                 CreateValueNode<CombatBehaviorSequence, unsigned int, ItemKind>("Ranged Sequence", CombatInventoryItem::kTypeRanged, CreateObject<CombatBehaviorSequence>()).CombatBehaviorTree_TreeBuilder_operator_index(
                                     TreeBuilder("Equip Ranged Weapon", CreateObject<CombatBehaviorEquipRangedWeapon>()).CombatBehaviorTree_TreeBuilder_operator_comma(
-                                        CreateValueNode<ValueSelector, unsigned int, WeaponType>("Ranged Weapon Selector", ItemValue(GetWeaponType_CombatBehaviorActionTree, ContextItem(&CombatBehaviorEquipContext::QEquippedItem)), CreateObject<ValueSelector>()).CombatBehaviorTree_TreeBuilder_operator_index(
-                                            CreateValueNode<TreeNode, unsigned int, COMBAT_WEAPON_TYPE>("Gun Link", kWeaponGun, CombatBehaviorTree_CreateLink(string_31)).CombatBehaviorTree_TreeBuilder_operator_comma(
+                                        CreateValueNode<ValueSelector, unsigned int, WeaponType>("Ranged Weapon Selector", ItemValue(GetWeaponType, ContextItem(&CombatBehaviorEquipContext::QEquippedItem)), CreateObject<ValueSelector>()).CombatBehaviorTree_TreeBuilder_operator_index(
+                                            CreateValueNode<TreeNode, unsigned int, COMBAT_WEAPON_TYPE>("Gun Link", kWeaponGun, CombatBehaviorTree_CreateLink(str_Gun)).CombatBehaviorTree_TreeBuilder_operator_comma(
                                                 CreateValueNode<TreeNode, unsigned int, COMBAT_WEAPON_TYPE>("Grenade Link", kWeaponGrenade, CombatBehaviorTree_CreateLink("Grenade"))).CombatBehaviorTree_TreeBuilder_operator_comma(
                                                 CreateValueNode<TreeNode, unsigned int, COMBAT_WEAPON_TYPE>("Thrown Link", kWeaponThrown, CombatBehaviorTree_CreateLink("Throw"))).CombatBehaviorTree_TreeBuilder_operator_comma(
-                                                CreateValueNode<TreeNode, unsigned int, COMBAT_WEAPON_TYPE>("Bow Link", kWeaponBow, CombatBehaviorTree_CreateLink(string_137)))))))
+                                                CreateValueNode<TreeNode, unsigned int, COMBAT_WEAPON_TYPE>("Bow Link", kWeaponBow, CombatBehaviorTree_CreateLink(str_Bow)))))))
                             .CombatBehaviorTree_TreeBuilder_operator_comma(
                                 CreateValueNode<CombatBehaviorSequence, unsigned int, ItemKind>("Shield Sequence", CombatInventoryItem::kTypeShield, CreateObject<CombatBehaviorSequence>()).CombatBehaviorTree_TreeBuilder_operator_index(
                                     TreeBuilder("Equip Shield", CreateObject<CombatBehaviorEquipObject>()).CombatBehaviorTree_TreeBuilder_operator_comma(
@@ -283,8 +283,8 @@ void CombatBehaviorTreeActionEquipmentSelector_Initialize(CombatBehaviorTree* tr
 }   // namespace ns_CombatBehaviorTreeActionEquipmentSelector_Initialize
 
 // @f4 0x1410dbf30
-namespace ns_CombatBehaviorTree_AddConditionalSequenceNode_CombatBehaviorActionTree {
-// CombatBehaviorTree_AddConditionalSequenceNode_CombatBehaviorActionTree: creates a node with CombatBehaviorTree_CreateConditionalNode_CombatBehaviorActionTree, names it "ConditionalNode - <name>", hands it the context, and
+namespace ns_CombatBehaviorTree_AddConditionalSequenceNode_CombatBehaviorEquipContext {
+// CombatBehaviorTree_AddConditionalSequenceNode_CombatBehaviorEquipContext: creates a node with CombatBehaviorTree_CreateConditionalNode_CombatBehaviorEquipContext, names it "ConditionalNode - <name>", hands it the context, and
 // returns the result that CombatBehaviorTree_AddNode fills from the name and the context. The node, its creator, the context and
 // the result are private stand-ins in own words; BSFixedString's constructor and destructor and FormatTextBuffer are
 // bound by name; the format text is a shared global.
@@ -295,7 +295,7 @@ public:
     BSFixedString(const char* text);
     ~BSFixedString();
 
-    void BSFixedString_operator_assign_BSFixedString_2(const BSFixedString& other);   // assignment
+    void BSFixedString_operator_assign_2(const BSFixedString& other);   // assignment
 
     uint8_t unknown000[0x8];
 };
@@ -311,25 +311,25 @@ class Creator;
 class Context;
 
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
-extern const char string_528[];   // "ConditionalNode - %s"
-Node* CombatBehaviorTree_CreateConditionalNode_CombatBehaviorActionTree(Creator* creator, int unknown);
+extern const char str_ConditionalNode_s[];   // "ConditionalNode - %s"
+Node* CombatBehaviorTree_CreateConditionalNode_CombatBehaviorEquipContext(Creator* creator, int unknown);
 void CombatBehaviorTreeNode_AddChild(Node* node, Context* context);
 void CombatBehaviorTree_AddNode(Result* result, const char* name, Context* context);
 
-Result* CombatBehaviorTree_AddConditionalSequenceNode_CombatBehaviorActionTree(Result* result, const char* name, Creator* creator, Context* context)
+Result* CombatBehaviorTree_AddConditionalSequenceNode_CombatBehaviorEquipContext(Result* result, const char* name, Creator* creator, Context* context)
 {
-    Node* node = CombatBehaviorTree_CreateConditionalNode_CombatBehaviorActionTree(creator, 0);
+    Node* node = CombatBehaviorTree_CreateConditionalNode_CombatBehaviorEquipContext(creator, 0);
     char text[0x104];
-    FormatTextBuffer(text, sizeof(text), string_528, name);
-    node->name.BSFixedString_operator_assign_BSFixedString_2(BSFixedString(text));
+    FormatTextBuffer(text, sizeof(text), str_ConditionalNode_s, name);
+    node->name.BSFixedString_operator_assign_2(BSFixedString(text));
     CombatBehaviorTreeNode_AddChild(node, context);
     CombatBehaviorTree_AddNode(result, name, context);
     return result;
 }
-}   // namespace ns_CombatBehaviorTree_AddConditionalSequenceNode_CombatBehaviorActionTree
+}   // namespace ns_CombatBehaviorTree_AddConditionalSequenceNode_CombatBehaviorEquipContext
 
 // @f4 0x1410dc080
-namespace ns_CombatBehaviorTree_AddValueNodeT_CombatBehaviorActionTree {
+namespace ns_CombatBehaviorTree_AddValueNodeT_COMBAT_WEAPON_TYPE {
 struct BSFixedString
 {
     const char* data;
@@ -359,16 +359,16 @@ struct Owner
 
 extern int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
-extern char CombatBehaviorTreeValueNodeT_vftable_10;
+extern char CombatBehaviorTreeValueNodeT_vftable_COMBAT_WEAPON_TYPE;
 
 void MemoryManager_UpdateInitState(MemoryManager* heap, int* state);
 void CombatBehaviorTreeNode_ctor(NodeBase* node);
-void BSFixedString_operator_assign_BSFixedString_2(void* registry, const BSFixedString& name);
+void BSFixedString_operator_assign_2(void* registry, const BSFixedString& name);
 void* CombatBehaviorTree_AddNode(void* result, const char* label, NodeBase* node);
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 
 // Builds a node, registers its name with the owner and wraps it in a labelled result.
-void* CombatBehaviorTree_AddValueNodeT_CombatBehaviorActionTree(void* result, const char* name, const NodeData* data, Owner* owner)
+void* CombatBehaviorTree_AddValueNodeT_COMBAT_WEAPON_TYPE(void* result, const char* name, const NodeData* data, Owner* owner)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -378,7 +378,7 @@ void* CombatBehaviorTree_AddValueNodeT_CombatBehaviorActionTree(void* result, co
     {
         CombatBehaviorTreeNode_ctor(memory);
         memory->owner = owner;
-        memory->vtable = &CombatBehaviorTreeValueNodeT_vftable_10;
+        memory->vtable = &CombatBehaviorTreeValueNodeT_vftable_COMBAT_WEAPON_TYPE;
         memory->data = *data;
         node = memory;
     }
@@ -386,13 +386,13 @@ void* CombatBehaviorTree_AddValueNodeT_CombatBehaviorActionTree(void* result, co
     {
         node = 0;
     }
-    BSFixedString_operator_assign_BSFixedString_2(owner->registry, BSFixedString(name));
+    BSFixedString_operator_assign_2(owner->registry, BSFixedString(name));
     char label[0x104];
     FormatTextBuffer(label, sizeof(label), "ValueNode - %s", name);
     CombatBehaviorTree_AddNode(result, label, node);
     return result;
 }
-}   // namespace ns_CombatBehaviorTree_AddValueNodeT_CombatBehaviorActionTree
+}   // namespace ns_CombatBehaviorTree_AddValueNodeT_COMBAT_WEAPON_TYPE
 
 // @f4 0x1410dc360
 namespace ns_CombatBehaviorTree_AddValueNodeT_unsigned_int_COMBAT_WEAPON_TYPE {
@@ -404,7 +404,7 @@ public:
 	BSFixedString(const char* a_string);
 	BSFixedString() {}
 	~BSFixedString();
-	BSFixedString& BSFixedString_operator_assign_BSFixedString_2(BSFixedString&& a_other);
+	BSFixedString& BSFixedString_operator_assign_2(BSFixedString&& a_other);
 
 	const char* m_data;
 };
@@ -476,7 +476,7 @@ TreeNodeResult CombatBehaviorTree_AddValueNodeT_unsigned_int_COMBAT_WEAPON_TYPE(
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	WeaponTypeConstantValueNode* node = new (MemoryManager_Instance_cbuffer.Allocate(sizeof(WeaponTypeConstantValueNode), 0, false)) WeaponTypeConstantValueNode(a_child, *a_expression);
 
-	a_child->m_name.BSFixedString_operator_assign_BSFixedString_2(BSFixedString(a_name));
+	a_child->m_name.BSFixedString_operator_assign_2(BSFixedString(a_name));
 	char buffer[260];
 	FormatTextBuffer(buffer, 260, "ValueNode - %s", a_name);
 	return CombatBehaviorTree_AddNode(buffer, node);
@@ -533,7 +533,7 @@ CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorDynam
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorDynamicConditionalNode
 
 // @f4 0x1410de930
-namespace ns_CombatBehaviorTreeCreateContextNode1_Enter_CombatBehaviorActionTree {
+namespace ns_CombatBehaviorTreeCreateContextNode1_Enter_uint {
 class CombatBehaviorStack
 {
 public:
@@ -667,7 +667,7 @@ void CombatBehaviorTreeCreateContextNode1<T, A>::Enter(CombatBehaviorThread* apT
 
 // src: PC_PDB_2019 0x1410de930
 template class CombatBehaviorTreeCreateContextNode1<CombatBehaviorEquipContext, CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorThread, uint32_t (CombatBehaviorThread::*)() const> > >;
-}   // namespace ns_CombatBehaviorTreeCreateContextNode1_Enter_CombatBehaviorActionTree
+}   // namespace ns_CombatBehaviorTreeCreateContextNode1_Enter_uint
 
 // @f4 0x1410dea10
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorEquipContext_Enter {
@@ -709,7 +709,7 @@ public:
 class CombatBehaviorThread {
 public:
     // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
-    void CombatBehaviorThread_Descend_u_int(uint32_t child);
+    void CombatBehaviorThread_Descend_uint(uint32_t child);
 
     CombatBehaviorStack stack;
     uint8_t pad010[0x108];
@@ -754,18 +754,18 @@ class BSTSingletonImplicit<CombatStaticBlackboardMemberArray<ContextBlackboard> 
 public:
     // BSTSingletonImplicit<CombatStaticBlackboardMemberArray<...CombatBehaviorEquipContext...>>::QInstance(void)  // src: modding
     // community (Buffout 4 PDB)
-    static CombatStaticBlackboardMemberArray<ContextBlackboard>* BSTSingletonImplicit_QInstance_CombatBehaviorActionTree();
-    static CombatStaticBlackboardMemberArray<ContextBlackboard>* QInstance() { return BSTSingletonImplicit_QInstance_CombatBehaviorActionTree(); }
+    static CombatStaticBlackboardMemberArray<ContextBlackboard>* BSTSingletonImplicit_QInstance_CombatBehaviorEquipContext();
+    static CombatStaticBlackboardMemberArray<ContextBlackboard>* QInstance() { return BSTSingletonImplicit_QInstance_CombatBehaviorEquipContext(); }
 };
 
 // The blackboard part of a context.  src: modding community (Buffout 4 PDB)
 template <class Blackboard>
 class CombatStaticBlackboard {
 public:
-    CombatStaticBlackboard() { CombatStaticBlackboard_ctor_CombatBehaviorActionTree(); }
+    CombatStaticBlackboard() { CombatStaticBlackboard_ctor_CombatBehaviorEquipContext(); }
 
     // CombatStaticBlackboard<...EquipContext...>::CombatStaticBlackboard(void)  // src: modding community (Buffout 4 PDB)
-    CombatStaticBlackboard* CombatStaticBlackboard_ctor_CombatBehaviorActionTree();
+    CombatStaticBlackboard* CombatStaticBlackboard_ctor_CombatBehaviorEquipContext();
 };
 
 // The context CombatBehaviorEquipContext behaviors run in.  src: RTTI (name); layout src: reasoned (24 bytes)
@@ -803,7 +803,7 @@ public:
         if (node == thread->activeNode) {
             context->Update();
             if (thread->state != 1) {
-                thread->CombatBehaviorThread_Descend_u_int(0);
+                thread->CombatBehaviorThread_Descend_uint(0);
             }
         }
     }

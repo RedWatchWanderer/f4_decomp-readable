@@ -6,7 +6,7 @@ namespace ns_CryptLibrary_Hasher_256_Calculate {
 // CryptLibrary_Hasher_256_Calculate: SHA-256 helper. The caller must provide at least 32 bytes
 // of space for the digest; otherwise no hashing is performed.
 extern "C" void sha256_init(void* state);
-extern "C" void sha256_process_2(void* state, const void* data, unsigned int length);
+extern "C" void sha256_process(void* state, const void* data, unsigned int length);
 extern "C" int  sha256_done_2(void* state, unsigned char* out);
 
 struct Sha256State {
@@ -19,7 +19,7 @@ bool CryptLibrary_Hasher_256_Calculate(const void* data, unsigned int length, un
         return false;
     Sha256State state;
     sha256_init(&state);
-    sha256_process_2(&state, data, length);
+    sha256_process(&state, data, length);
     sha256_done_2(&state, out);
     return true;
 }
@@ -29,7 +29,7 @@ bool CryptLibrary_Hasher_256_Calculate(const void* data, unsigned int length, un
 namespace ns_CryptLibrary_Hasher_160_Calculate {
 // Callees: the local object is constructed, then told about the two inputs.
 void sha1_init(void* obj);
-void sha1_process_2(void* obj, void* source, uint32_t count);
+void sha1_process(void* obj, void* source, uint32_t count);
 void sha1_done(void* obj, void* text);
 
 struct LocalBuffer {
@@ -43,7 +43,7 @@ bool CryptLibrary_Hasher_160_Calculate(void* source, uint32_t count, void* text,
 
     LocalBuffer local;
     sha1_init(&local);
-    sha1_process_2(&local, source, count);
+    sha1_process(&local, source, count);
     sha1_done(&local, text);
     return true;
 }
@@ -72,8 +72,8 @@ union hash_state {
     uint8_t whirlpool[0x110];
 };
 
-void fn_142641bb0(sha256_state* md);
-void sha256_process_2(hash_state* md, const unsigned char* in, unsigned int inlen);
+void LocalFn(sha256_state* md);
+void sha256_process(hash_state* md, const unsigned char* in, unsigned int inlen);
 void sha224_done(hash_state* md, unsigned char* out);
 
 // Hashes the input with SHA-224; the output buffer must hold the 28-byte digest.
@@ -82,8 +82,8 @@ bool CryptLibrary_Hasher_224_Calculate(const unsigned char* in, unsigned int inl
         return false;
     }
     hash_state md;
-    fn_142641bb0(&md.sha256);
-    sha256_process_2(&md, in, inlen);
+    LocalFn(&md.sha256);
+    sha256_process(&md, in, inlen);
     sha224_done(&md, out);
     return true;
 }
@@ -106,18 +106,18 @@ union hash_state
     unsigned char storage[0x110];  // Space for the largest supported hash state.
 };
 
-void fn_14263fdf0(sha256_state* md);
-int sha256_process_2(hash_state* md, const unsigned char* in, unsigned int inlen);
+void LocalFn(sha256_state* md);
+int sha256_process(hash_state* md, const unsigned char* in, unsigned int inlen);
 int sha256_done(hash_state* md, unsigned char* out);
 void CryptLibrary_CryptLogger_Log(const char* apFormat, ...);
 
-extern const char string_2793[];
+extern const char str_Supplied_hash_string_needs_to_be_twice_a[];
 
 inline bool FormatDigestHex(const unsigned char* digest, char* text, size_t capacity)
 {
     const size_t digestSize = 32;
     if (capacity < 2 * digestSize + 1) {
-        CryptLibrary_CryptLogger_Log(string_2793);
+        CryptLibrary_CryptLogger_Log(str_Supplied_hash_string_needs_to_be_twice_a);
         return false;
     }
 
@@ -159,8 +159,8 @@ bool ComputeSha256Hex(const unsigned char* apData, unsigned int auiSize, char* a
         return false;
     hash_state kState;
     unsigned char aucDigest[32];
-    fn_14263fdf0(&kState.sha256);
-    sha256_process_2(&kState, apData, auiSize);
+    LocalFn(&kState.sha256);
+    sha256_process(&kState, apData, auiSize);
     sha256_done(&kState, aucDigest);
     return FormatDigestHex(aucDigest, apOut, auiOutSize);
 }
@@ -183,17 +183,17 @@ union hash_state
 };
 
 void sha1_init(sha1_state* md);
-int sha1_process_2(hash_state* md, const unsigned char* in, unsigned int inlen);
+int sha1_process(hash_state* md, const unsigned char* in, unsigned int inlen);
 int sha1_done(hash_state* md, unsigned char* out);
 void CryptLibrary_CryptLogger_Log(const char* apFormat, ...);
 
-extern const char string_2793[];
+extern const char str_Supplied_hash_string_needs_to_be_twice_a[];
 
 static inline bool FormatDigestHex(const unsigned char* digest, char* text, size_t capacity)
 {
     const size_t digestSize = 20;
     if (capacity < 2 * digestSize + 1) {
-        CryptLibrary_CryptLogger_Log(string_2793);
+        CryptLibrary_CryptLogger_Log(str_Supplied_hash_string_needs_to_be_twice_a);
         return false;
     }
 
@@ -236,7 +236,7 @@ bool ComputeSha1Hex(const unsigned char* apData, unsigned int auiSize, char* apO
     hash_state kState;
     unsigned char aucDigest[20];
     sha1_init(&kState.sha1);
-    sha1_process_2(&kState, apData, auiSize);
+    sha1_process(&kState, apData, auiSize);
     sha1_done(&kState, aucDigest);
     return FormatDigestHex(aucDigest, apOut, auiOutSize);
 }
@@ -259,18 +259,18 @@ union hash_state
     unsigned char storage[0x110];  // Space for the largest supported hash state.
 };
 
-void fn_142641bb0(sha256_state* md);
-int sha256_process_2(hash_state* md, const unsigned char* in, unsigned int inlen);
+void LocalFn(sha256_state* md);
+int sha256_process(hash_state* md, const unsigned char* in, unsigned int inlen);
 int sha224_done(hash_state* md, unsigned char* out);
 void CryptLibrary_CryptLogger_Log(const char* apFormat, ...);
 
-extern const char string_2793[];
+extern const char str_Supplied_hash_string_needs_to_be_twice_a[];
 
 static inline bool FormatDigestHex(const unsigned char* digest, char* text, size_t capacity)
 {
     const size_t digestSize = 28;
     if (capacity < 2 * digestSize + 1) {
-        CryptLibrary_CryptLogger_Log(string_2793);
+        CryptLibrary_CryptLogger_Log(str_Supplied_hash_string_needs_to_be_twice_a);
         return false;
     }
 
@@ -312,8 +312,8 @@ bool ComputeSha224Hex(const unsigned char* apData, unsigned int auiSize, char* a
         return false;
     hash_state kState;
     unsigned char aucDigest[28];
-    fn_142641bb0(&kState.sha256);
-    sha256_process_2(&kState, apData, auiSize);
+    LocalFn(&kState.sha256);
+    sha256_process(&kState, apData, auiSize);
     sha224_done(&kState, aucDigest);
     return FormatDigestHex(aucDigest, apOut, auiOutSize);
 }

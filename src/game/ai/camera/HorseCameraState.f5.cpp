@@ -4,7 +4,7 @@
 
 // @f4 0x142ac3f00
 namespace ns_init_fHorseMaxAngleBeforeTurn_G {
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_fHorseMaxAngleBeforeTurn_G();
@@ -14,11 +14,11 @@ extern "C" void** SettingT_INISettingCollection_pCollection;
 // Initializes and registers the static INISetting entry.
 // src: reasoned name
 void RegisterINISetting() {
-    uint32_t prev = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    uint32_t prev = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &fHorseMaxAngleBeforeTurn_G);
-    etMemContextS_2 = prev;
+    etMemContextS = prev;
     atexit_atonexit(atexit_fHorseMaxAngleBeforeTurn_G);
 }
 }   // namespace ns_init_fHorseMaxAngleBeforeTurn_G
@@ -46,7 +46,7 @@ SettingT<INISettingCollection> fOverShoulderHorsePosX_G("fOverShoulderHorsePosX:
 
 // @f4 0x142ac4100
 namespace ns_init_fOverShoulderHorsePosZ_G {
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_fOverShoulderHorsePosZ_G();
@@ -56,11 +56,11 @@ extern "C" void** SettingT_INISettingCollection_pCollection;
 // Initializes and registers the static INISetting entry.
 // src: reasoned name
 void RegisterINISetting() {
-    uint32_t prev = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    uint32_t prev = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &fOverShoulderHorsePosZ_G);
-    etMemContextS_2 = prev;
+    etMemContextS = prev;
     atexit_atonexit(atexit_fOverShoulderHorsePosZ_G);
 }
 }   // namespace ns_init_fOverShoulderHorsePosZ_G

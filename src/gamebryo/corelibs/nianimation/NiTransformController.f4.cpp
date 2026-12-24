@@ -120,7 +120,7 @@ NiInterpolator* NiTransformController::CreatePoseInterpolator(unsigned short usI
 }   // namespace ns_NiTransformController_CreatePoseInterpolator
 
 // @f4 0x141c26960
-namespace ns_NiBlendAccumTransformInterpolator_ctor_bool_float_u_char {
+namespace ns_NiBlendAccumTransformInterpolator_ctor_bool {
 extern char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
@@ -205,4 +205,4 @@ NiBlendAccumTransformInterpolator::NiBlendAccumTransformInterpolator(bool bManag
     if (m_ucArraySize)
         m_pkAccumArray = new AccumArrayItem[m_ucArraySize];
 }
-}   // namespace ns_NiBlendAccumTransformInterpolator_ctor_bool_float_u_char
+}   // namespace ns_NiBlendAccumTransformInterpolator_ctor_bool

@@ -9,10 +9,10 @@ extern void* bnet_ListRequiredLegalDocumentsRequest_ENDPOINT;
 
 namespace bnet {
 
-struct Buf_bnet_LegalUtil_GenerateListRequiredUrl_bnet_GlobalInfo_char_bnet_Platform_bnet_Country
+struct Buf_bnet_LegalUtil_GenerateListRequiredUrl_GlobalInfo
 {
-    Buf_bnet_LegalUtil_GenerateListRequiredUrl_bnet_GlobalInfo_char_bnet_Platform_bnet_Country(void* a, void* g, void* p4, int p3);
-    ~Buf_bnet_LegalUtil_GenerateListRequiredUrl_bnet_GlobalInfo_char_bnet_Platform_bnet_Country() throw()
+    Buf_bnet_LegalUtil_GenerateListRequiredUrl_GlobalInfo(void* a, void* g, void* p4, int p3);
+    ~Buf_bnet_LegalUtil_GenerateListRequiredUrl_GlobalInfo() throw()
     {
         if (p) {
             bnet_impl_detail_ToValue_ctor_helper(p);
@@ -35,11 +35,11 @@ struct Buf_bnet_LegalUtil_GenerateListRequiredUrl_bnet_GlobalInfo_char_bnet_Plat
     char inlineStorage[0xfb0];
 };
 
-struct HttpRequestBase_bnet_HttpRequest_ctor_11
+struct HttpRequestBase_bnet_HttpRequest_ctor_LegalDocument
 {
-    HttpRequestBase_bnet_HttpRequest_ctor_11(int kind, void* a, const char* b, int flag, void* extra, bool c);
+    HttpRequestBase_bnet_HttpRequest_ctor_LegalDocument(int kind, void* a, const char* b, int flag, void* extra, bool c);
     virtual void v0();
-    virtual ~HttpRequestBase_bnet_HttpRequest_ctor_11();
+    virtual ~HttpRequestBase_bnet_HttpRequest_ctor_LegalDocument();
     char pad[0x215d8 - 8];
 };
 
@@ -47,14 +47,14 @@ void bnet_BaseHttpRequest_AddBNETorBEAMKey(void* r);
 void bnet_BaseHttpRequest_AddFingerprint(void* r);
 
 // src: PC_PDB_2019 (vtable ??_7ListRequiredLegalDocumentsRequest@bnet@@6B@)
-struct ListRequiredLegalDocumentsRequest : HttpRequestBase_bnet_HttpRequest_ctor_11
+struct ListRequiredLegalDocumentsRequest : HttpRequestBase_bnet_HttpRequest_ctor_LegalDocument
 {
     ListRequiredLegalDocumentsRequest(void* a, int p3, void* p4, void* extra);
     virtual void v0();
 };
 
 ListRequiredLegalDocumentsRequest::ListRequiredLegalDocumentsRequest(void* a, int p3, void* p4, void* extra)
-    : HttpRequestBase_bnet_HttpRequest_ctor_11(1, a, Buf_bnet_LegalUtil_GenerateListRequiredUrl_bnet_GlobalInfo_char_bnet_Platform_bnet_Country(a, bnet_ListRequiredLegalDocumentsRequest_ENDPOINT, p4, p3).Text(), 0, extra, false)
+    : HttpRequestBase_bnet_HttpRequest_ctor_LegalDocument(1, a, Buf_bnet_LegalUtil_GenerateListRequiredUrl_GlobalInfo(a, bnet_ListRequiredLegalDocumentsRequest_ENDPOINT, p4, p3).Text(), 0, extra, false)
 {
     bnet_BaseHttpRequest_AddBNETorBEAMKey(this);
     bnet_BaseHttpRequest_AddFingerprint(this);
@@ -64,7 +64,7 @@ ListRequiredLegalDocumentsRequest::ListRequiredLegalDocumentsRequest(void* a, in
 }   // namespace ns_bnet_ListRequiredLegalDocumentsRequest_ctor
 
 // @f4 0x1426bb800
-namespace ns_bnet_ListRequiredLegalDocumentsRequest_ctor_2 {
+namespace ns_bnet_ListRequiredLegalDocumentsRequest_ctor_Language_Legal_DocumentFormat {
 struct CbBase;
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 struct RequestString {
@@ -85,7 +85,7 @@ struct RequestString {
     }
 };
 extern const char* bnet_ListRequiredLegalDocumentsRequest_ENDPOINT;
-RequestString bnet_LegalUtil_GenerateListRequiredUrl_2(const char*, unsigned, unsigned, const char*, unsigned);
+RequestString bnet_LegalUtil_GenerateListRequiredUrl_Legal(const char*, unsigned, unsigned, const char*, unsigned);
 
 namespace bnet {
 namespace _impl {
@@ -105,7 +105,7 @@ public:
     virtual ~HttpRequest();
     void bnet_BaseHttpRequest_AddBNETorBEAMKey();
     void bnet_BaseHttpRequest_AddFingerprint();
-    void bnet_BaseHttpRequest_AddUserToken_bnet_User(const void* options);
+    void bnet_BaseHttpRequest_AddUserToken_User(const void* options);
 };
 typedef HttpRequest<Callback<LegalDocumentResultType,HttpResponseInfo> > ListRequiredLegalDocumentsRequestBase;
 class ListRequiredLegalDocumentsRequest : public ListRequiredLegalDocumentsRequestBase {
@@ -121,16 +121,16 @@ private:
 
 // src: RTTI for bnet::ListRequiredLegalDocumentsRequest and the bound HTTP base constructor.
 ListRequiredLegalDocumentsRequest::ListRequiredLegalDocumentsRequest(const void* service, unsigned code, const char* text, unsigned selector, unsigned platform, const CbBase& callback)
-    : ListRequiredLegalDocumentsRequestBase(1, service, bnet_LegalUtil_GenerateListRequiredUrl_2(bnet_ListRequiredLegalDocumentsRequest_ENDPOINT, platform, code, text, selector).Data(), 0, callback, false)
+    : ListRequiredLegalDocumentsRequestBase(1, service, bnet_LegalUtil_GenerateListRequiredUrl_Legal(bnet_ListRequiredLegalDocumentsRequest_ENDPOINT, platform, code, text, selector).Data(), 0, callback, false)
 {
     bnet_BaseHttpRequest_AddBNETorBEAMKey();
     bnet_BaseHttpRequest_AddFingerprint();
 }
 }
-}   // namespace ns_bnet_ListRequiredLegalDocumentsRequest_ctor_2
+}   // namespace ns_bnet_ListRequiredLegalDocumentsRequest_ctor_Language_Legal_DocumentFormat
 
 // @f4 0x1426bb900
-namespace ns_bnet_ListRequiredLegalDocumentsRequest_ctor_3 {
+namespace ns_bnet_ListRequiredLegalDocumentsRequest_ctor_Language {
 struct CbBase;
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 struct RequestString {
@@ -151,7 +151,7 @@ struct RequestString {
     }
 };
 extern const char* bnet_ListRequiredLegalDocumentsRequest_ENDPOINT;
-RequestString bnet_LegalUtil_GenerateListRequiredUrl(const void*, const char*, unsigned, unsigned, unsigned);
+RequestString bnet_LegalUtil_GenerateListRequiredUrl_GlobalInfo_Language(const void*, const char*, unsigned, unsigned, unsigned);
 
 namespace bnet {
 namespace _impl {
@@ -171,7 +171,7 @@ public:
     virtual ~HttpRequest();
     void bnet_BaseHttpRequest_AddBNETorBEAMKey();
     void bnet_BaseHttpRequest_AddFingerprint();
-    void bnet_BaseHttpRequest_AddUserToken_bnet_User(const void* options);
+    void bnet_BaseHttpRequest_AddUserToken_User(const void* options);
 };
 typedef HttpRequest<Callback<LegalDocumentResultType,HttpResponseInfo> > ListRequiredLegalDocumentsRequestBase;
 class ListRequiredLegalDocumentsRequest : public ListRequiredLegalDocumentsRequestBase {
@@ -188,16 +188,16 @@ private:
 
 // src: RTTI for bnet::ListRequiredLegalDocumentsRequest and the bound HTTP base constructor.
 ListRequiredLegalDocumentsRequest::ListRequiredLegalDocumentsRequest(const void* service, unsigned code, unsigned selector, unsigned platform, const CbBase& callback)
-    : ListRequiredLegalDocumentsRequestBase(1, service, bnet_LegalUtil_GenerateListRequiredUrl(service, bnet_ListRequiredLegalDocumentsRequest_ENDPOINT, platform, code, selector).Data(), 0, callback, false)
+    : ListRequiredLegalDocumentsRequestBase(1, service, bnet_LegalUtil_GenerateListRequiredUrl_GlobalInfo_Language(service, bnet_ListRequiredLegalDocumentsRequest_ENDPOINT, platform, code, selector).Data(), 0, callback, false)
 {
     bnet_BaseHttpRequest_AddBNETorBEAMKey();
     bnet_BaseHttpRequest_AddFingerprint();
 }
 }
-}   // namespace ns_bnet_ListRequiredLegalDocumentsRequest_ctor_3
+}   // namespace ns_bnet_ListRequiredLegalDocumentsRequest_ctor_Language
 
 // @f4 0x1426bb9f0
-namespace ns_bnet_ListRequiredLegalDocumentsRequest_ctor_4 {
+namespace ns_bnet_ListRequiredLegalDocumentsRequest_ctor_User {
 struct CbBase;
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 struct RequestString {
@@ -218,7 +218,7 @@ struct RequestString {
     }
 };
 extern const char* bnet_ListRequiredLegalDocumentsRequest_ENDPOINT;
-RequestString bnet_LegalUtil_GenerateListRequiredUrl_bnet_GlobalInfo_char_bnet_Platform_bnet_Country(const void*, const char*, unsigned, unsigned);
+RequestString bnet_LegalUtil_GenerateListRequiredUrl_GlobalInfo(const void*, const char*, unsigned, unsigned);
 
 namespace bnet {
 namespace _impl {
@@ -238,7 +238,7 @@ public:
     virtual ~HttpRequest();
     void bnet_BaseHttpRequest_AddBNETorBEAMKey();
     void bnet_BaseHttpRequest_AddFingerprint();
-    void bnet_BaseHttpRequest_AddUserToken_bnet_User(const void* options);
+    void bnet_BaseHttpRequest_AddUserToken_User(const void* options);
 };
 typedef HttpRequest<Callback<LegalDocumentResultType,HttpResponseInfo> > ListRequiredLegalDocumentsRequestBase;
 class ListRequiredLegalDocumentsRequest : public ListRequiredLegalDocumentsRequestBase {
@@ -254,17 +254,17 @@ private:
 
 // src: RTTI for bnet::ListRequiredLegalDocumentsRequest and the bound HTTP base constructor.
 ListRequiredLegalDocumentsRequest::ListRequiredLegalDocumentsRequest(const void* options, const void* service, unsigned selector, unsigned platform, const CbBase& callback)
-    : ListRequiredLegalDocumentsRequestBase(1, service, bnet_LegalUtil_GenerateListRequiredUrl_bnet_GlobalInfo_char_bnet_Platform_bnet_Country(service, bnet_ListRequiredLegalDocumentsRequest_ENDPOINT, platform, selector).Data(), 0, callback, false)
+    : ListRequiredLegalDocumentsRequestBase(1, service, bnet_LegalUtil_GenerateListRequiredUrl_GlobalInfo(service, bnet_ListRequiredLegalDocumentsRequest_ENDPOINT, platform, selector).Data(), 0, callback, false)
 {
     bnet_BaseHttpRequest_AddBNETorBEAMKey();
     bnet_BaseHttpRequest_AddFingerprint();
-    bnet_BaseHttpRequest_AddUserToken_bnet_User(options);
+    bnet_BaseHttpRequest_AddUserToken_User(options);
 }
 }
-}   // namespace ns_bnet_ListRequiredLegalDocumentsRequest_ctor_4
+}   // namespace ns_bnet_ListRequiredLegalDocumentsRequest_ctor_User
 
 // @f4 0x1426bbaf0
-namespace ns_bnet_ListRequiredLegalDocumentsRequest_ctor_5 {
+namespace ns_bnet_ListRequiredLegalDocumentsRequest_ctor_User_Legal_DocumentFormat {
 struct CbBase;
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 struct RequestString {
@@ -285,7 +285,7 @@ struct RequestString {
     }
 };
 extern const char* bnet_ListRequiredLegalDocumentsRequest_ENDPOINT;
-RequestString bnet_LegalUtil_GenerateListRequiredUrl_2(const char*, unsigned, unsigned, const char*, unsigned);
+RequestString bnet_LegalUtil_GenerateListRequiredUrl_Legal(const char*, unsigned, unsigned, const char*, unsigned);
 
 namespace bnet {
 namespace _impl {
@@ -305,7 +305,7 @@ public:
     virtual ~HttpRequest();
     void bnet_BaseHttpRequest_AddBNETorBEAMKey();
     void bnet_BaseHttpRequest_AddFingerprint();
-    void bnet_BaseHttpRequest_AddUserToken_bnet_User(const void* options);
+    void bnet_BaseHttpRequest_AddUserToken_User(const void* options);
 };
 typedef HttpRequest<Callback<LegalDocumentResultType,HttpResponseInfo> > ListRequiredLegalDocumentsRequestBase;
 class ListRequiredLegalDocumentsRequest : public ListRequiredLegalDocumentsRequestBase {
@@ -321,17 +321,17 @@ private:
 
 // src: RTTI for bnet::ListRequiredLegalDocumentsRequest and the bound HTTP base constructor.
 ListRequiredLegalDocumentsRequest::ListRequiredLegalDocumentsRequest(const void* options, const void* service, unsigned code, const char* text, unsigned selector, unsigned platform, const CbBase& callback)
-    : ListRequiredLegalDocumentsRequestBase(1, service, bnet_LegalUtil_GenerateListRequiredUrl_2(bnet_ListRequiredLegalDocumentsRequest_ENDPOINT, platform, code, text, selector).Data(), 0, callback, false)
+    : ListRequiredLegalDocumentsRequestBase(1, service, bnet_LegalUtil_GenerateListRequiredUrl_Legal(bnet_ListRequiredLegalDocumentsRequest_ENDPOINT, platform, code, text, selector).Data(), 0, callback, false)
 {
     bnet_BaseHttpRequest_AddBNETorBEAMKey();
     bnet_BaseHttpRequest_AddFingerprint();
-    bnet_BaseHttpRequest_AddUserToken_bnet_User(options);
+    bnet_BaseHttpRequest_AddUserToken_User(options);
 }
 }
-}   // namespace ns_bnet_ListRequiredLegalDocumentsRequest_ctor_5
+}   // namespace ns_bnet_ListRequiredLegalDocumentsRequest_ctor_User_Legal_DocumentFormat
 
 // @f4 0x1426bbc00
-namespace ns_bnet_ListRequiredLegalDocumentsRequest_ctor_6 {
+namespace ns_bnet_ListRequiredLegalDocumentsRequest_ctor_User_Language {
 struct CbBase;
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 struct RequestString {
@@ -352,7 +352,7 @@ struct RequestString {
     }
 };
 extern const char* bnet_ListRequiredLegalDocumentsRequest_ENDPOINT;
-RequestString bnet_LegalUtil_GenerateListRequiredUrl(const void*, const char*, unsigned, unsigned, unsigned);
+RequestString bnet_LegalUtil_GenerateListRequiredUrl_GlobalInfo_Language(const void*, const char*, unsigned, unsigned, unsigned);
 
 namespace bnet {
 namespace _impl {
@@ -372,7 +372,7 @@ public:
     virtual ~HttpRequest();
     void bnet_BaseHttpRequest_AddBNETorBEAMKey();
     void bnet_BaseHttpRequest_AddFingerprint();
-    void bnet_BaseHttpRequest_AddUserToken_bnet_User(const void* options);
+    void bnet_BaseHttpRequest_AddUserToken_User(const void* options);
 };
 typedef HttpRequest<Callback<LegalDocumentResultType,HttpResponseInfo> > ListRequiredLegalDocumentsRequestBase;
 class ListRequiredLegalDocumentsRequest : public ListRequiredLegalDocumentsRequestBase {
@@ -388,17 +388,17 @@ private:
 
 // src: RTTI for bnet::ListRequiredLegalDocumentsRequest and the bound HTTP base constructor.
 ListRequiredLegalDocumentsRequest::ListRequiredLegalDocumentsRequest(const void* options, const void* service, unsigned code, unsigned selector, unsigned platform, const CbBase& callback)
-    : ListRequiredLegalDocumentsRequestBase(1, service, bnet_LegalUtil_GenerateListRequiredUrl(service, bnet_ListRequiredLegalDocumentsRequest_ENDPOINT, platform, code, selector).Data(), 0, callback, false)
+    : ListRequiredLegalDocumentsRequestBase(1, service, bnet_LegalUtil_GenerateListRequiredUrl_GlobalInfo_Language(service, bnet_ListRequiredLegalDocumentsRequest_ENDPOINT, platform, code, selector).Data(), 0, callback, false)
 {
     bnet_BaseHttpRequest_AddBNETorBEAMKey();
     bnet_BaseHttpRequest_AddFingerprint();
-    bnet_BaseHttpRequest_AddUserToken_bnet_User(options);
+    bnet_BaseHttpRequest_AddUserToken_User(options);
 }
 }
-}   // namespace ns_bnet_ListRequiredLegalDocumentsRequest_ctor_6
+}   // namespace ns_bnet_ListRequiredLegalDocumentsRequest_ctor_User_Language
 
 // @f4 0x1426bbd10
-namespace ns_bnet_ListRequiredLegalDocumentsRequest_ctor_7 {
+namespace ns_bnet_ListRequiredLegalDocumentsRequest_ctor_char {
 struct CbBase;
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 struct RequestString {
@@ -419,8 +419,8 @@ struct RequestString {
     }
 };
 extern const char* bnet_ListRequiredLegalDocumentsRequest_ENDPOINT;
-RequestString bnet_LegalUtil_GenerateListRequiredUrl(const void*, const char*, unsigned, unsigned, unsigned);
-extern const char string_2948[];
+RequestString bnet_LegalUtil_GenerateListRequiredUrl_GlobalInfo_Language(const void*, const char*, unsigned, unsigned, unsigned);
+extern const char str_X_Access_Token[];
 
 namespace bnet {
 namespace _impl {
@@ -440,7 +440,7 @@ public:
     virtual ~HttpRequest();
     void bnet_BaseHttpRequest_AddBNETorBEAMKey();
     void bnet_BaseHttpRequest_AddFingerprint();
-    void bnet_BaseHttpRequest_AddUserToken_bnet_User(const void* options);
+    void bnet_BaseHttpRequest_AddUserToken_User(const void* options);
 };
 typedef HttpRequest<Callback<LegalDocumentResultType,HttpResponseInfo> > ListRequiredLegalDocumentsRequestBase;
 class ListRequiredLegalDocumentsRequest : public ListRequiredLegalDocumentsRequestBase {
@@ -456,18 +456,18 @@ private:
 
 // src: RTTI for bnet::ListRequiredLegalDocumentsRequest and the bound HTTP base constructor.
 ListRequiredLegalDocumentsRequest::ListRequiredLegalDocumentsRequest(const char* value, const void* service, unsigned code, unsigned selector, unsigned platform, const CbBase& callback)
-    : ListRequiredLegalDocumentsRequestBase(1, service, bnet_LegalUtil_GenerateListRequiredUrl(service, bnet_ListRequiredLegalDocumentsRequest_ENDPOINT, platform, code, selector).Data(), 0, callback, false)
+    : ListRequiredLegalDocumentsRequestBase(1, service, bnet_LegalUtil_GenerateListRequiredUrl_GlobalInfo_Language(service, bnet_ListRequiredLegalDocumentsRequest_ENDPOINT, platform, code, selector).Data(), 0, callback, false)
 {
     bnet_BaseHttpRequest_AddBNETorBEAMKey();
     bnet_BaseHttpRequest_AddFingerprint();
-    bnet_BaseHttpRequest_AddHeader_wchar_t_15_char(string_2948, &value);
+    bnet_BaseHttpRequest_AddHeader_wchar_t_15_char(str_X_Access_Token, &value);
 }
 }
-}   // namespace ns_bnet_ListRequiredLegalDocumentsRequest_ctor_7
+}   // namespace ns_bnet_ListRequiredLegalDocumentsRequest_ctor_char
 
 // @f4 0x1426bc0c0
 namespace ns_bnet_ListRequiredLegalDocumentsRequest_ApplyResponse {
-extern const char string_1566[];  // The shared items key.
+extern const char str_items[];  // The shared items key.
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 namespace bnet {
 class ElementNode;
@@ -547,8 +547,8 @@ public:
 };
 }
 typedef bnet::UniquePtr<bnet::BaseCallback> RequestResult;
-extern RequestResult* bnet_impl_UniquePtrFactory_StaticCast_40(RequestResult*, const RequestResult*);
-inline bnet::UniquePtr<bnet::BaseCallback>::UniquePtr(const bnet::UniquePtr<bnet::BaseCallback>& other) { bnet_impl_UniquePtrFactory_StaticCast_40(this, &other); }
+extern RequestResult* bnet_impl_UniquePtrFactory_StaticCast_LegalDocument_5(RequestResult*, const RequestResult*);
+inline bnet::UniquePtr<bnet::BaseCallback>::UniquePtr(const bnet::UniquePtr<bnet::BaseCallback>& other) { bnet_impl_UniquePtrFactory_StaticCast_LegalDocument_5(this, &other); }
 struct HttpResp {
     unsigned transport;
     unsigned status;
@@ -584,7 +584,7 @@ RequestResult ReqHandler::bnet_ListRequiredLegalDocumentsRequest_ApplyResponse(H
         return Error(error);
     OwnedItems items;
     ItemNodes nodes;
-    if (bnet_HttpResponse_GetData(response)->GetElementNodeArray(string_1566, nodes) == bnet::ElementNode::Success) {
+    if (bnet_HttpResponse_GetData(response)->GetElementNodeArray(str_items, nodes) == bnet::ElementNode::Success) {
         const void* parseError = 0;
         ErrorText message;
         items = bnet_LegalConverter_CreateLegalDocs(nodes, parseError, message);

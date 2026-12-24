@@ -1,9 +1,14 @@
 // Functions of bsmain/BSMultiBoundSphere in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <new>
 #include "NiPoint3.h"
+#include "NiRefObject.h"
+#include "NiMatrix3.h"
+#include "NiTransform.h"
+#include <xmmintrin.h>
 
 // @f4 0x141cc7320
 namespace ns_BSMultiBoundSphere_CopyMembers {
@@ -93,7 +98,7 @@ void BSMultiBoundSphere_CopyMembers(Object* apThis, Arg1* apArg1)
 // @f4 0x141cc7360
 namespace ns_BSMultiBoundSphere_LoadBinary {
 extern "C" void BSMultiBoundShape_LoadBinary(void* self);
-extern "C" void NiPoint3_LoadBinary_NiStream(void* self, void* arg);
+extern "C" void NiPoint3_LoadBinary(void* self, void* arg);
 
 struct VTable {
     void* unk00;
@@ -116,7 +121,7 @@ struct Obj {
 extern "C" void BSMultiBoundSphere_LoadBinary(Obj* self, void* arg)
 {
     BSMultiBoundShape_LoadBinary(self);
-    NiPoint3_LoadBinary_NiStream(reinterpret_cast<uint8_t*>(self) + 0x18, arg);
+    NiPoint3_LoadBinary(reinterpret_cast<uint8_t*>(self) + 0x18, arg);
     void* stream = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(arg) + 0x398);
     VTable* vtbl = *reinterpret_cast<VTable**>(stream);
     uint64_t written = vtbl->unk28(stream, reinterpret_cast<uint8_t*>(self) + 0x24, 4);
@@ -178,12 +183,12 @@ struct BSMultiBoundSphere
 };
 
 void BSMultiBoundShape_SaveBinary(BSMultiBoundSphere* this_, NiStream* stream);
-void NiPoint3_SaveBinary_NiStream(NiPoint3* this_, NiStream* stream);
+void NiPoint3_SaveBinary(NiPoint3* this_, NiStream* stream);
 
 void BSMultiBoundSphere_SaveBinary(BSMultiBoundSphere* this_, NiStream* stream)
 {
     BSMultiBoundShape_SaveBinary(this_, stream);
-    NiPoint3_SaveBinary_NiStream(&this_->Center, stream);
+    NiPoint3_SaveBinary(&this_->Center, stream);
     NiBinaryStream* output = stream->m_pkOstr;
     output->m_uiAbsoluteCurrentPos += output->vtbl->DoWrite(output, &this_->Radius, 4u);
 }
@@ -230,7 +235,7 @@ BSMultiBoundSphere* CreateBSMultiBoundSphere()
 }   // namespace ns_BSMultiBoundSphere_CreateObject
 
 // @f4 0x141cc7520
-namespace ns_BSMultiBoundSphere_ctor_void {
+namespace ns_BSMultiBoundSphere_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const BSMultiBoundSphere_vftable[];
 
@@ -249,7 +254,7 @@ CombatInventoryItem* CombatInventoryItem::BSMultiBoundSphere_ctor()
     vftable = BSMultiBoundSphere_vftable;
     return this;
 }
-}   // namespace ns_BSMultiBoundSphere_ctor_void
+}   // namespace ns_BSMultiBoundSphere_ctor
 
 // @f4 0x141cc7550
 namespace ns_BSMultiBoundSphere_QType {
@@ -317,6 +322,125 @@ extern "C" void BSMultiBoundSphere_GetNiBound(Src* self, Dest* dest)
     dest->unk0c = a;
 }
 }   // namespace ns_BSMultiBoundSphere_GetNiBound
+
+// @f4 0x141cc7960
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+namespace ns_BSMultiBoundSphere_MoveToWorld {
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+
+class NiObject : public NiRefObject {
+public:
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13();
+    virtual void Unk_14();
+    virtual void Unk_15();
+    virtual void Unk_16();
+    virtual void Unk_17();
+    virtual void Unk_18();
+    virtual void Unk_19();
+    virtual void Unk_1A();
+    virtual void Unk_1B();
+    virtual void Unk_1C();
+    virtual void Unk_1D();
+    virtual void Unk_1E();
+    virtual void Unk_1F();
+    virtual void Unk_20();
+    virtual void Unk_21();
+    virtual void Unk_22();
+    virtual void Unk_23();
+    virtual void Unk_24();
+    virtual void Unk_25();
+    virtual void Unk_26();
+    virtual void Unk_27();
+    virtual void Unk_28();
+    virtual void Unk_29();
+    virtual void Unk_2A();
+    virtual void Unk_2B();
+    virtual void Unk_2C();
+    virtual void Unk_2D();
+    virtual void Unk_2E();
+    virtual void Unk_2F();
+};
+
+class BSMultiBoundShape : public NiObject {
+public:
+    virtual void SetCenter(const NiPoint3& akCenter);
+    virtual bool MoveToWorld(const NiTransform& akWorld);
+
+    unsigned int eCullResult;   // 0x10
+};
+
+class BSMultiBoundSphere : public BSMultiBoundShape {
+public:
+    virtual bool MoveToWorld(const NiTransform& akWorld);
+
+    NiPoint3 Center;            // 0x18
+    float Radius;               // 0x24
+};
+
+// Q14: Inlined NiTransform::operator*(const NiPoint3&) using 16-byte aligned SIMD temporaries
+// (shared NiPoint3A.h lacks align(16) and _mm_load_ps/_mm_store_ps operators, and NiTransform.h
+// declares operator*(const NiPoint3&) out of line).
+struct __declspec(align(16)) BSMultiBoundSphere_AlignedPoint3 : public NiPoint3 {
+    BSMultiBoundSphere_AlignedPoint3() {}
+    BSMultiBoundSphere_AlignedPoint3(const NiPoint3& akPt) { x = akPt.x; y = akPt.y; z = akPt.z; }
+    BSMultiBoundSphere_AlignedPoint3(float afX, float afY, float afZ) { x = afX; y = afY; z = afZ; }
+    BSMultiBoundSphere_AlignedPoint3(const __m128& akVec) { _mm_store_ps(&x, akVec); }
+
+    BSMultiBoundSphere_AlignedPoint3 operator+(const BSMultiBoundSphere_AlignedPoint3& akOther) const
+    {
+        return BSMultiBoundSphere_AlignedPoint3(_mm_add_ps(_mm_load_ps(&x), _mm_load_ps(&akOther.x)));
+    }
+
+    BSMultiBoundSphere_AlignedPoint3 operator*(float afScale) const
+    {
+        return BSMultiBoundSphere_AlignedPoint3(_mm_mul_ps(_mm_load_ps(&x), _mm_set_ps1(afScale)));
+    }
+
+    unsigned char pad_000c[0x4];
+};
+
+static inline BSMultiBoundSphere_AlignedPoint3 TransformPointToWorld(const NiTransform& akWorld, NiPoint3 akPoint)
+{
+    return BSMultiBoundSphere_AlignedPoint3(
+               akWorld.m_Rotate.m_pEntry[0].v.x * akPoint.x +
+                   akWorld.m_Rotate.m_pEntry[1].v.x * akPoint.y +
+                   akWorld.m_Rotate.m_pEntry[2].v.x * akPoint.z,
+               akWorld.m_Rotate.m_pEntry[0].v.y * akPoint.x +
+                   akWorld.m_Rotate.m_pEntry[1].v.y * akPoint.y +
+                   akWorld.m_Rotate.m_pEntry[2].v.y * akPoint.z,
+               akWorld.m_Rotate.m_pEntry[0].v.z * akPoint.x +
+                   akWorld.m_Rotate.m_pEntry[1].v.z * akPoint.y +
+                   akWorld.m_Rotate.m_pEntry[2].v.z * akPoint.z) *
+               akWorld.m_fScale +
+           BSMultiBoundSphere_AlignedPoint3(akWorld.m_Translate);
+}
+
+// src: PC_PDB_2019 0x141cc7960
+bool BSMultiBoundSphere::MoveToWorld(const NiTransform& akWorld)
+{
+    SetCenter(TransformPointToWorld(akWorld, Center));
+    Radius *= akWorld.m_fScale;
+    return true;
+}
+}   // namespace ns_BSMultiBoundSphere_MoveToWorld
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
 // @f4 0x141cc7a60
 namespace ns_CreateNS_BSMultiBoundSphere_Create {

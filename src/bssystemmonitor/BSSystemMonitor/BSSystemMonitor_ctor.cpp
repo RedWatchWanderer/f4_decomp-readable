@@ -47,11 +47,11 @@ public:
 };
 
 class BSSystemMonitor;
-extern BSSystemMonitor* BSTSingletonSDMBase_pinstanceS_359;
+extern BSSystemMonitor* BSTSingletonSDMBase_pinstanceS_BSSystemMonitor;
 
 struct BSTSingletonSDM_BSSystemMonitor {
     char pad;
-    BSTSingletonSDM_BSSystemMonitor(BSSystemMonitor* self) { BSTSingletonSDMBase_pinstanceS_359 = self; }
+    BSTSingletonSDM_BSSystemMonitor(BSSystemMonitor* self) { BSTSingletonSDMBase_pinstanceS_BSSystemMonitor = self; }
 };
 
 struct ZeroSpinLock : BSSpinLock {

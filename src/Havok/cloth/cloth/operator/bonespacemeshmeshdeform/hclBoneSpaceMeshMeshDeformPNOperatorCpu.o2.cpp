@@ -7,50 +7,50 @@
 #include <windows.h>
 
 // @f4 0x141eb4c50
-namespace ns_hclBoneSpaceMeshMeshDeformPNOperator_ctor_void {
+namespace ns_hclBoneSpaceMeshMeshDeformPNOperator_ctor_hclBoneSpaceMeshMeshDeformPNOperatorCpu {
 extern "C" {
     extern void* hclBoneSpaceMeshMeshDeformPNOperator_vftable[];
     void __fastcall hclBoneSpaceMeshMeshDeformOperator_ctor(void* p, uint32_t id);
     void __fastcall hkStringPtr_operator_assign_char(void* dst, const char* s);
 }
 
-struct _141eb4c50_Arr {
+struct Arr {
     void* data;
     uint32_t size;
     uint32_t cap;
-    _141eb4c50_Arr() : data(0), size(0), cap(0x80000000u) {}
+    Arr() : data(0), size(0), cap(0x80000000u) {}
 };
 
-struct _141eb4c50_Base {
+struct Base {
     void* vtbl;
     uint8_t pad08[8];
     uint8_t nameSlot[0x88];
-    _141eb4c50_Base(uint32_t id) { hclBoneSpaceMeshMeshDeformOperator_ctor(this, id); }
+    Base(uint32_t id) { hclBoneSpaceMeshMeshDeformOperator_ctor(this, id); }
 };
 
-struct _141eb4c50_Mid : public _141eb4c50_Base {
-    _141eb4c50_Mid(uint32_t id) : _141eb4c50_Base(id) {
+struct Mid : public Base {
+    Mid(uint32_t id) : Base(id) {
         vtbl = hclBoneSpaceMeshMeshDeformPNOperator_vftable;
     }
 };
 
-struct _141eb4c50_Op : public _141eb4c50_Mid {
-    _141eb4c50_Arr a1;
-    _141eb4c50_Arr a2;
+struct LocalOp : public Mid {
+    Arr a1;
+    Arr a2;
 
     // Constructs mesh operator with identifier, empty arrays, and operator name.
     // src: reasoned name
-    _141eb4c50_Op();
+    LocalOp();
 };
 
-_141eb4c50_Op::_141eb4c50_Op() : _141eb4c50_Mid(0x1b) {
+LocalOp::LocalOp() : Mid(0x1b) {
     hkStringPtr_operator_assign_char(nameSlot, "Bone-Space Mesh Mesh Deform Operator (PN)");
 }
-}   // namespace ns_hclBoneSpaceMeshMeshDeformPNOperator_ctor_void
+}   // namespace ns_hclBoneSpaceMeshMeshDeformPNOperator_ctor_hclBoneSpaceMeshMeshDeformPNOperatorCpu
 
 // @f4 0x141eb4cc0
 namespace ns_hclBoneSpaceMeshMeshDeformPNOperator_dtor {
-struct Operator_141eb4350;
+struct Operator;
 
 // The engine's memory manager: releases a block of the given size.
 class MemoryAllocator {
@@ -69,7 +69,7 @@ struct HeapArray {
     uint32_t capacity;      // 0x0c
 };
 
-struct Operator_141eb4cc0 {
+struct LocalOperator {
     const void* vtable;     // 0x00
     uint8_t unk08[0x90];
     HeapArray second;   // 0x98
@@ -78,7 +78,7 @@ struct Operator_141eb4cc0 {
 
 extern const char hclBoneSpaceMeshMeshDeformPNOperator_vftable;
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
-void hclBoneSpaceMeshMeshDeformOperator_dtor(Operator_141eb4350*);
+void hclBoneSpaceMeshMeshDeformOperator_dtor(Operator*);
 
 static inline MemoryAllocator* Allocator()
 {
@@ -95,12 +95,12 @@ static inline void Release(HeapArray* array, uint32_t stride)
     array->capacity = 0x80000000;
 }
 
-void hclBoneSpaceMeshMeshDeformPNOperator_dtor(Operator_141eb4cc0* self)
+void hclBoneSpaceMeshMeshDeformPNOperator_dtor(LocalOperator* self)
 {
     self->vtable = &hclBoneSpaceMeshMeshDeformPNOperator_vftable;
     Release(&self->first, 512);
     Release(&self->second, 384);
-    hclBoneSpaceMeshMeshDeformOperator_dtor((Operator_141eb4350*)self);
+    hclBoneSpaceMeshMeshDeformOperator_dtor((Operator*)self);
 }
 }   // namespace ns_hclBoneSpaceMeshMeshDeformPNOperator_dtor
 
@@ -159,7 +159,7 @@ void hclBoneSpaceMeshMeshDeformPNOperator_getBufferUsage(Object* apThis, unsigne
 // @f4 0x141eb4e20
 namespace ns_hclBoneSpaceMeshMeshDeformPNOperator_executeCpu {
 extern "C" DWORD hkMonitorStream_m_instance;
-extern "C" const char string_92[];
+extern "C" const char str_Et[];
 
 struct TimerEntry
 {
@@ -315,6 +315,6 @@ void hclBoneSpaceMeshMeshDeformPNOperator::executeCpu(hclBuffer const& inputMesh
         }
     }
 
-    timer_begin(tls, string_92);
+    timer_begin(tls, str_Et);
 }
 }   // namespace ns_hclBoneSpaceMeshMeshDeformPNOperator_executeCpu

@@ -187,11 +187,11 @@ public:
 };
 
 extern "C" {
-extern const BSFixedString MarkerName_2;
+extern const BSFixedString MarkerName;
 extern const float real_38d1b717;
 const char* BSstristr_BGSModelMaterialSwap(const char*, const char*);
 const char* BSFixedString_QString(const BSFixedString*);
-NiObject* NiObject_Clone_void(NiObject*);
+NiObject* NiObject_Clone(NiObject*);
 void NiAVObject_Update(NiAVObject*, NiUpdateData*);
 uint64_t BSGeometry_GetVertexDesc(const BSGeometry*);
 unsigned int BSTArray_NiPointer_BSTriShape_BSTArrayHeapAllocator_Add_BSTriShape(BSTArray<NiPointer<BSTriShape>>*, BSTriShape*);
@@ -207,7 +207,7 @@ void BSMeshCombiner::AddTriShape(BSTriShape* apShape, bool abPreserveMarkers, un
         return;
 
     const uint64_t vertexDesc = BSGeometry_GetVertexDesc(apShape);
-    const char* markerName = BSFixedString_QString(&MarkerName_2);
+    const char* markerName = BSFixedString_QString(&MarkerName);
     const bool isMarker = BSstristr_BGSModelMaterialSwap(BSFixedString_QString(&apShape->m_kName), markerName) != 0;
     bool addVertices = true;
     if (auiLOD != 0) {
@@ -282,7 +282,7 @@ void BSMeshCombiner::AddTriShape(BSTriShape* apShape, bool abPreserveMarkers, un
         upd.FadeNodeDepth = 0;
         upd.fTime = 0.0f;
         NiAVObject_Update(apShape, &upd);
-        BSTriShape* marker = static_cast<BSTriShape*>(NiObject_Clone_void(apShape));
+        BSTriShape* marker = static_cast<BSTriShape*>(NiObject_Clone(apShape));
         for (unsigned int row = 0; row < 3; ++row)
             marker->m_kLocal.m_Rotate.m_pEntry[row] = apShape->m_kWorld.m_Rotate.m_pEntry[row];
         marker->m_kLocal.m_Translate = apShape->m_kWorld.m_Translate;

@@ -734,7 +734,7 @@ private:
     VU      value;
 };
 // Q14: Value::Value(Object*) (0x142065d50) is called by address; it returns the new Value through the hidden result pointer, as the constructor does
-Value Scaleform_GFx_AS3_Value_ctor_Scaleform_GFx_AS3_Object(Object* v);
+Value Scaleform_GFx_AS3_Value_ctor_Object(Object* v);
 
 template <int Stat> class RefCountCollector;
 typedef ArrayDH<Value>  ValueArrayDH;
@@ -1192,7 +1192,7 @@ namespace Instances { namespace fl
             Value _this(thisObject.IsNullOrUndefined() ? callback : thisObject);
             for(UPInt i = 0; i < GetSize(); ++i)
             {
-                const Value argv[3] = {At(i), Value(i), Scaleform_GFx_AS3_Value_ctor_Scaleform_GFx_AS3_Object(this)};
+                const Value argv[3] = {At(i), Value(i), Scaleform_GFx_AS3_Value_ctor_Object(this)};
                 if (!callback.IsCallable())
                     break;
                 Value result;

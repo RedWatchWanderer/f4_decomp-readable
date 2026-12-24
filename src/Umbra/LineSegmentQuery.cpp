@@ -4,6 +4,7 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include <cstdint>
+#include <algorithm>
 #include <math.h>
 #include <cmath>
 #include "NiPoint3.h"
@@ -28,6 +29,22 @@ void* Umbra_LineSegmentQuery_operator_assign(void* destination, void* source)
     return destination;
 }
 }   // namespace ns_Umbra_LineSegmentQuery_operator_assign
+
+// @f4 0x1428aed40
+namespace ns_Umbra_LineSegmentQuery_getStart {
+extern "C" uintptr_t Umbra_LineSegmentQuery_getStart(void* self)
+{
+    if (self == nullptr)
+    {
+        return 0;
+    }
+
+    uintptr_t addr = reinterpret_cast<uintptr_t>(self) + 7;
+    addr &= ~0x7;
+
+    return addr;
+}
+}   // namespace ns_Umbra_LineSegmentQuery_getStart
 
 // @f4 0x1428b86c0
 namespace ns_Umbra_LineSegmentQuery_setObjectSet {

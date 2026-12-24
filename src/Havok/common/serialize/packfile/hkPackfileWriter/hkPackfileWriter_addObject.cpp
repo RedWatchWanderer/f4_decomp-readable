@@ -9,15 +9,15 @@ class hkClass
 };
 
 // hkClassClass (not in the shared symbol map)
-extern "C" const hkClass hkClassClass_2;
+extern "C" const hkClass hkClassClass;
 
 // hkError::messageWarning (not in the shared symbol map)
 extern "C" int hkError_messageWarning( int id, const char* description, const char* file, int line );
 
 // Warning text pieces in hkPackfileWriter.cpp
-extern "C" const char string_1486[];
-extern "C" const char string_1487[];
-extern "C" const char string_1488[];
+extern "C" const char str_Derived_class_will_not_be_serialized_unl[];
+extern "C" const char str_All_saved_pointers_to_this_object_will_b[];
+extern "C" const char str_Saved_file_will_not_generate_warnings_or[];
 
 // Havok 2014.1 hkStructureLayout.h
 class hkStructureLayout
@@ -224,9 +224,9 @@ extern "C" hkPackfileWriter::SectionTag hkPackfileWriter_SECTION_TAG_TYPES;
 
 // Static helpers in hkPackfileWriter.cpp (not in the shared symbol map):
 // finds the exact class of an object through the registry
-extern "C" const hkClass* getExactClass_hkPackfileWriter( const void* obj, const hkClass& klass, const hkVtableClassRegistry* reg );
+extern "C" const hkClass* getExactClass( const void* obj, const hkClass& klass, const hkVtableClassRegistry* reg );
 // collects the pointers an object holds
-extern "C" void chasePointers_hkPackfileWriter( const void* obj, const hkClass* klass, hkRelocationInfo& reloc, hkBool writeSerializedFalse );
+extern "C" void chasePointers( const void* obj, const hkClass* klass, hkRelocationInfo& reloc, hkBool writeSerializedFalse );
 
 // src: PC_PDB_2019 0x1417c6b80
 void hkPackfileWriter::addObject( const void* pointer, const hkClass& klass, const hkVtableClassRegistry* classRegistry, AddObjectListener* addListener, SectionTag sectionTag )
@@ -236,7 +236,7 @@ void hkPackfileWriter::addObject( const void* pointer, const hkClass& klass, con
 		return;
 	}
 
-	const hkClass* exactClass = getExactClass_hkPackfileWriter( pointer, klass, classRegistry );
+	const hkClass* exactClass = getExactClass( pointer, klass, classRegistry );
 	if ( exactClass )
 	{
 		AddObjectListener::ObjectPointer objP = pointer;
@@ -264,7 +264,7 @@ void hkPackfileWriter::addObject( const void* pointer, const hkClass& klass, con
 			addPendingWrite( objP, *klassP, pointer, klass, sectionTag );
 
 			hkRelocationInfo reloc;
-			chasePointers_hkPackfileWriter( objP, klassP, reloc, m_startOptions.m_writeSerializedFalse );
+			chasePointers( objP, klassP, reloc, m_startOptions.m_writeSerializedFalse );
 
 			for ( int i = 0; i < reloc.m_global.getSize(); ++i )
 			{
@@ -288,7 +288,7 @@ void hkPackfileWriter::addObject( const void* pointer, const hkClass& klass, con
 					}
 				}
 			}
-			addObject( klassP, hkClassClass_2, classRegistry, addListener, hkPackfileWriter_SECTION_TAG_TYPES );
+			addObject( klassP, hkClassClass, classRegistry, addListener, hkPackfileWriter_SECTION_TAG_TYPES );
 		}
 		else
 		{
@@ -300,7 +300,7 @@ void hkPackfileWriter::addObject( const void* pointer, const hkClass& klass, con
 		{
 			char assertBuf[512];
 			hkErrStream ostr( assertBuf, sizeof( assertBuf ) );
-			ostr << "Found an un-registered class derived from " << klass.getName() << string_1486 << string_1487 << string_1488;
+			ostr << "Found an un-registered class derived from " << klass.getName() << str_Derived_class_will_not_be_serialized_unl << str_All_saved_pointers_to_this_object_will_b << str_Saved_file_will_not_generate_warnings_or;
 			hkError_messageWarning( 0xabbaabba, assertBuf, "Packfile\\hkPackfileWriter.cpp", 0x113 );
 		}
 		m_knownObjects.insert( pointer, INDEX_IGNORE );

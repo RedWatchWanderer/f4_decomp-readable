@@ -32,7 +32,7 @@ void ContainerItemExtra_dtor()
 // @f4 0x14007e950
 namespace ns_ContainerItemExtra_Load {
 extern "C" uint32_t TESFile_GetTESChunk(void*);
-extern "C" void TESFile_GetChunkData_void_u_int(void*, void*, uint32_t);
+extern "C" void TESFile_GetChunkData_uint(void*, void*, uint32_t);
 struct Parsed { uint32_t a; uint32_t b; float c; };
 struct Out { uint64_t a; uint32_t b; char pad[4]; float c; };
 bool ContainerItemExtra_Load(Out* out, void* src)
@@ -40,7 +40,7 @@ bool ContainerItemExtra_Load(Out* out, void* src)
     if (!src || TESFile_GetTESChunk(src) != 0x44454f43)
         return false;
     Parsed p;
-    TESFile_GetChunkData_void_u_int(src, &p, 12);
+    TESFile_GetChunkData_uint(src, &p, 12);
     out->a = p.a;
     out->b = p.b;
     out->c = p.c;
@@ -358,55 +358,55 @@ bool ContainerItemExtra_CanFormHaveHealthData(void* object)
 }   // namespace ns_ContainerItemExtra_CanFormHaveHealthData
 
 // @f4 0x14007ee10
-namespace ns_lambda_4f3eb622_ctor {
+namespace ns_ContainerItemExtra_lambda_4f3eb622_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_4f3eb622_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* ContainerItemExtra_lambda_4f3eb622_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_4f3eb622_ctor
+}   // namespace ns_ContainerItemExtra_lambda_4f3eb622_ctor
 
 // @f4 0x14007ee20
-namespace ns_lambda_4f3eb622_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_ContainerItemExtra_lambda_4f3eb622_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_4f3eb622_operator_call(const uint32_t& key, void* const& item)
+bool ContainerItemExtra_lambda_4f3eb622_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_4f3eb622_operator_call
+}   // namespace ns_ContainerItemExtra_lambda_4f3eb622_operator_call
 
 // @f4 0x14007eeb0
-namespace ns_lambda_67506569_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_ContainerItemExtra_lambda_67506569_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_67506569_operator_call(void*, void* entry)
+bool ContainerItemExtra_lambda_67506569_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_67506569_operator_call
+}   // namespace ns_ContainerItemExtra_lambda_67506569_operator_call
 
 // @f4 0x14007eed0
-namespace ns_lambda_67506569_helper_func_cdecl {
+namespace ns_ContainerItemExtra_lambda_67506569_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_67506569_helper_func_cdecl(void** handle)
+bool ContainerItemExtra_lambda_67506569_helper_func_cdecl(void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_67506569_helper_func_cdecl
+}   // namespace ns_ContainerItemExtra_lambda_67506569_helper_func_cdecl
 
 // @f4 0x14007ef00
 namespace ns_BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCount_dtor_ContainerItemExtra {

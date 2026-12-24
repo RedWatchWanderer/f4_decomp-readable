@@ -21,7 +21,7 @@ public:
 };
 
 // the empty string
-extern const char string_2[];
+extern const char str_empty[];
 
 namespace BSPlatform
 {
@@ -73,7 +73,7 @@ protected:
 };
 
 // vftable of the _Func_impl holding GetFirstPartyEmailAndCountryCode's lambda
-extern const void* const std_Func_impl_vftable_166[];
+extern const void* const std_Func_impl_vftable_lambda_fb41d256[];
 
 // the allocator of the _Func_impl: the game's operator new
 struct EmailLambdaAllocator
@@ -92,7 +92,7 @@ class __declspec(novtable) EmailLambdaImpl : public EmailFunctionImplBase
 {
 public:
     EmailLambdaImpl(const EmailLambda& arLambda, const EmailLambdaAllocator& arAllocator)
-        : EmailFunctionImplBase(std_Func_impl_vftable_166), kLambda(arLambda), kAllocator(arAllocator)
+        : EmailFunctionImplBase(std_Func_impl_vftable_lambda_fb41d256), kLambda(arLambda), kAllocator(arAllocator)
     {
     }
 
@@ -167,8 +167,8 @@ namespace BSPlatform
 BSPlatform::BNetResult BSPlatform::BSBNetAccountManager::GetFirstPartyEmailAndCountryCode(BSStringT<char, -1, DynamicMemoryManagementPol>& arEmailAddressOut, BSStringT<char, -1, DynamicMemoryManagementPol>& arCountryCodeOut)
 {
     BNetResult eresult = static_cast<BNetResult>(4);
-    arEmailAddressOut.Set(string_2);
-    arCountryCodeOut.Set(string_2);
+    arEmailAddressOut.Set(str_empty);
+    arCountryCodeOut.Set(str_empty);
     if (pParent && pParent->bFlag0A)
     {
         const uint64_t uiRequestID = GetFirstPartyEmailAndCountryCodeAsync(EmailLambda(eresult, arEmailAddressOut, arCountryCodeOut));

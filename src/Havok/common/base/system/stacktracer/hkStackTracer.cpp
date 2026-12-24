@@ -2,6 +2,11 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <windows.h>
+#include <cstdint>
+#include <intrin.h>
+#include <stdint.h>
+#include "BSTArray.h"
+#include "BSSpinLock.h"
 
 // @f4 0x1418e4400
 namespace ns_hkStackTracer_CallTree_ctor {
@@ -148,24 +153,24 @@ void hkStackTracer_CallTree_quit(Object2* buffer)
 }   // namespace ns_hkStackTracer_CallTree_quit
 
 // @f4 0x1418e4570
-namespace ns_hkStackTracer_CallTree_insertCallStack_hkStackTracer {
+namespace ns_hkStackTracer_CallTree_insertCallStack {
 int hkStackTracer_getStackTrace(void* buffer, char* data, int size, int flags);
-int hkStackTracer_CallTree_insertCallStack_u_int64_int(void* destination, const char* source, int maxLength);
+int hkStackTracer_CallTree_insertCallStack_uint64(void* destination, const char* source, int maxLength);
 
-int hkStackTracer_CallTree_insertCallStack_hkStackTracer(void* destination, void* source)
+int hkStackTracer_CallTree_insertCallStack(void* destination, void* source)
 {
     char data[0x400];
 
     int length = hkStackTracer_getStackTrace(source, data, 0x80, 0);
     if (length > 0) {
-        return hkStackTracer_CallTree_insertCallStack_u_int64_int(destination, data + 8, length - 1);
+        return hkStackTracer_CallTree_insertCallStack_uint64(destination, data + 8, length - 1);
     }
     return -1;
 }
-}   // namespace ns_hkStackTracer_CallTree_insertCallStack_hkStackTracer
+}   // namespace ns_hkStackTracer_CallTree_insertCallStack
 
 // @f4 0x1418e45d0
-namespace ns_hkStackTracer_CallTree_insertCallStack_u_int64_int {
+namespace ns_hkStackTracer_CallTree_insertCallStack_uint64 {
 typedef uint64_t hkUlong;
 
 class hkMemoryAllocator;
@@ -244,7 +249,7 @@ int hkStackTracer::CallTree::insertCallStack(const hkUlong* addrs, int numAddrs)
     m_nodes[parent].m_usageCount++;
     return parent;
 }
-}   // namespace ns_hkStackTracer_CallTree_insertCallStack_u_int64_int
+}   // namespace ns_hkStackTracer_CallTree_insertCallStack_uint64
 
 // @f4 0x1418e46e0
 namespace ns_hkStackTracer_CallTree_getCallStack {
@@ -384,11 +389,11 @@ namespace ns_hkStackTracer_CallTree_dumpTrace {
 struct hkOstream;
 
 extern "C" {
-extern const char string_1557[];
+extern const char str_No_stack_trace[];
 int hkStackTracer_CallTree_getCallStack(const void*, int, uint64_t*, int);
 void hkStackTracer_dumpStackTrace(const void*, const uint64_t*, int, void (__cdecl*)(const char*, void*), void*);
 void __cdecl dumpStackTrace_hkStackTracer(const char*, void*);
-void hkOstream_operator_shl_hkOStream_2(void*, const char*);
+void hkOstream_operator_shl_char_2(void*, const char*);
 }
 
 struct hkStackTracer
@@ -410,7 +415,7 @@ void hkStackTracer::CallTree::dumpTrace(int id, hkOstream& stream) const
     }
     else
     {
-        hkOstream_operator_shl_hkOStream_2(&stream, string_1557);
+        hkOstream_operator_shl_char_2(&stream, str_No_stack_trace);
     }
 }
 }   // namespace ns_hkStackTracer_CallTree_dumpTrace
@@ -690,8 +695,8 @@ extern "C" {
 
 extern "C" void hkStackTracerImpl_ensureInitialized(void* impl);  // hkStackTracerImpl::ensureInitialized  // src: PDB 1.10.155
 
-extern StackTracerImpl* s_impl_hkStackTracer;  // hkStackTracerImpl* s_impl  // src: PDB 1.10.155
-extern bool haveWarned_hkStackTracer;              // bool haveWarned  // src: PDB 1.10.155
+extern StackTracerImpl* s_impl;  // hkStackTracerImpl* s_impl  // src: PDB 1.10.155
+extern bool haveWarned;              // bool haveWarned  // src: PDB 1.10.155
 
 class hkStackTracer  // src: PDB 1.10.155
 {
@@ -703,7 +708,7 @@ public:
 void hkStackTracer::dumpStackTrace(const unsigned __int64* trace, int maxtrace,
                                    void (*pfunc)(const char*, void*), void* context) const  // src: PC_PDB_2019 0x1418e4b60
 {
-    hkStackTracerImpl_ensureInitialized(s_impl_hkStackTracer);
+    hkStackTracerImpl_ensureInitialized(s_impl);
 
     SymbolInfoPackage sym;
     sym.si.SizeOfStruct = sizeof(sym.si);
@@ -716,10 +721,10 @@ void hkStackTracer::dumpStackTrace(const unsigned __int64* trace, int maxtrace,
         const unsigned __int64 symaddress = trace[i];
 
         unsigned __int64 displacement = 0;
-        const int ok_symbol = s_impl_hkStackTracer->pSymFromAddr(curproc, symaddress, &displacement, &sym.si);
+        const int ok_symbol = s_impl->pSymFromAddr(curproc, symaddress, &displacement, &sym.si);
         if (!ok_symbol)
         {
-            if (!haveWarned_hkStackTracer)
+            if (!haveWarned)
             {
                 OutputDebugStringA(
                     "**************************************************************\n"
@@ -729,7 +734,7 @@ void hkStackTracer::dumpStackTrace(const unsigned __int64* trace, int maxtrace,
                     "* For more information, see comments in hkStackTracerWin32.cxx\n"
                     "* G:\\Projects\\rlea-x64_Institute\\Havok\\Source\\Common/Base/System/StackTracer/Impl/hkStackTracerWin32.cxx\n"
                     "**************************************************************");
-                haveWarned_hkStackTracer = true;
+                haveWarned = true;
             }
             strcpy(sym.si.Name, "(unknown - see comments in hkStackTracerWin32.cxx)");
         }
@@ -738,7 +743,7 @@ void hkStackTracer::dumpStackTrace(const unsigned __int64* trace, int maxtrace,
         memset(&line, 0, sizeof(line));
         line.SizeOfStruct = sizeof(line);
 
-        s_impl_hkStackTracer->pSymGetLineFromAddr64(curproc, symaddress, &displacement, &line);
+        s_impl->pSymGetLineFromAddr64(curproc, symaddress, &displacement, &line);
 
         char traceBuffer[2048];
         _snprintf(traceBuffer, 2048, "%s(%i):'%s'\n", line.FileName, line.LineNumber, sym.si.Name);
@@ -757,15 +762,15 @@ struct Object
     void* m90; // +0x90
 };
 
-extern Object* s_impl_hkStackTracer;
+extern Object* s_impl;
 void hkStackTracerImpl_ensureInitialized(void*, void*, int, int);
 
 int hkStackTracer_getStackTrace(void* apArg1, void* apArg2, int apArg3, int apArg4)
 {
-    hkStackTracerImpl_ensureInitialized(s_impl_hkStackTracer, apArg2, apArg3, apArg4);
-    if (s_impl_hkStackTracer->m90 != 0)
+    hkStackTracerImpl_ensureInitialized(s_impl, apArg2, apArg3, apArg4);
+    if (s_impl->m90 != 0)
     {
-        return ((unsigned short (*)(int, int, void*, int))s_impl_hkStackTracer->m90)(apArg4, apArg3, apArg2, 0);
+        return ((unsigned short (*)(int, int, void*, int))s_impl->m90)(apArg4, apArg3, apArg2, 0);
     }
     return 0;
 }
@@ -787,14 +792,14 @@ struct Manager
     void (*callback)(void* handle);
 };
 
-extern Manager* s_impl_hkStackTracer;
+extern Manager* s_impl;
 
 void hkStackTracerImpl_ensureInitialized(Manager* manager);
 
 void hkStackTracer_refreshSymbols()
 {
-    hkStackTracerImpl_ensureInitialized(s_impl_hkStackTracer);
-    Manager* manager = s_impl_hkStackTracer;
+    hkStackTracerImpl_ensureInitialized(s_impl);
+    Manager* manager = s_impl;
     if (manager->callback != 0)
         manager->callback(GetCurrentProcess());
 }
@@ -802,7 +807,7 @@ void hkStackTracer_refreshSymbols()
 
 // @f4 0x1418e4e10
 namespace ns_hkStackTracer_getModuleInfo {
-extern void* s_impl_hkStackTracer;
+extern void* s_impl;
 void hkString_snprintf(void*, int, const char*, void*);
 void hkStackTracerImpl_ensureInitialized(void*, void*, void*);
 extern "C" __declspec(dllimport) int __stdcall GetModuleFileNameA(int, void*, int);
@@ -811,7 +816,7 @@ void hkStackTracer_getModuleInfo(void* apArg1, void* apArg2, void* apArg3)
 {
     unsigned char tmp[1024];
     unsigned char tmp2[1024];
-    hkStackTracerImpl_ensureInitialized(s_impl_hkStackTracer, apArg2, apArg3);
+    hkStackTracerImpl_ensureInitialized(s_impl, apArg2, apArg3);
     if ((GetModuleFileNameA(0, tmp, 0x400)) != 0)
     {
         hkString_snprintf(tmp2, 0x400, "Win32 \"%s\"", tmp);
@@ -830,11 +835,11 @@ int capacityOrFlag(int apArg1)
 
 // @f4 0x1418e4ef0
 namespace ns_dumpStackTrace {
-void hkOstream_operator_shl_hkOStream_2(void*, void*);
+void hkOstream_operator_shl_char_2(void*, void*);
 
 void dumpStackTrace_hkStackTracer(void* apArg1, void* apArg2)
 {
-    hkOstream_operator_shl_hkOStream_2(apArg2, apArg1);
+    hkOstream_operator_shl_char_2(apArg2, apArg1);
 }
 }   // namespace ns_dumpStackTrace
 
@@ -974,3 +979,411 @@ void hkStackTracer_operator_delete(int64_t argument1)
   return;
 }
 }   // namespace ns_hkStackTracer_operator_delete
+
+// @f4 0x1418e5010
+namespace ns_hkStackTracer_scalar_deleting_dtor {
+extern DWORD hkMemoryRouter_s_memoryRouter;
+
+void hkStackTracer_dtor();
+
+struct Reporter {
+    virtual void unk00() = 0;
+    virtual void unk08() = 0;
+    virtual void unk10(void* object, uint32_t size) = 0;
+};
+
+struct ThreadData {
+    void* unk00;
+    void* unk08;
+    void* unk10;
+    void* unk18;
+    void* unk20;
+    void* unk28;
+    void* unk30;
+    void* unk38;
+    void* unk40;
+    void* unk48;
+    void* unk50;
+    Reporter* reporter;
+};
+
+void* hkStackTracer_scalar_deleting_dtor(void* object, uint32_t flags)
+{
+    hkStackTracer_dtor();
+    if ((flags & 1) != 0 && object != 0) {
+        ThreadData* data = (ThreadData*)TlsGetValue((*reinterpret_cast<uint32_t*>(&hkMemoryRouter_s_memoryRouter)));
+        data->reporter->unk10(object, 8);
+    }
+    return object;
+}
+}   // namespace ns_hkStackTracer_scalar_deleting_dtor
+
+// @f4 0x1418e5060
+namespace ns_hkArrayBase_hkStackTracer_CallTree_Node_clearAndDeallocate {
+// src: PC_PDB_2019 0x1418e5060
+
+struct hkMemoryAllocator {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void blockFree(void* p, int32_t numBytes);
+};
+
+struct hkArrayBase {
+    void* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
+};
+
+void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
+    self->m_size = 0;
+    if ((self->m_capacityAndFlags & 0x80000000u) == 0) {
+        alloc->blockFree(self->m_data, static_cast<int32_t>((self->m_capacityAndFlags & 0x3FFFFFFFu) * 24u));
+    }
+    self->m_data = nullptr;
+    self->m_capacityAndFlags = 0x80000000u;
+}
+}   // namespace ns_hkArrayBase_hkStackTracer_CallTree_Node_clearAndDeallocate
+
+// @f4 0x1418e50b0
+namespace ns_hkArrayBase_hkStackTracer_CallTree_Node_expandOne {
+// src: PC_PDB_2019 0x1418e50b0
+class hkMemoryAllocator
+{
+public:
+	virtual void Unknown00();
+};
+
+class hkArrayUtil
+{
+public:
+	static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
+};
+
+namespace hkStackTracer
+{
+	namespace CallTree
+	{
+		struct Node
+		{
+			char m_pad[24];
+		};
+	}
+}
+
+template <typename T>
+class hkArrayBase
+{
+public:
+	T* m_data;
+	int m_size;
+	int m_capacityAndFlags;
+
+	T& _expandOne(hkMemoryAllocator& alloc);
+};
+
+// src: PC_PDB_2019 0x1418e50b0
+template <typename T>
+T& hkArrayBase<T>::_expandOne(hkMemoryAllocator& alloc)
+{
+	if (m_size == (m_capacityAndFlags & 0x3FFFFFFF))
+		hkArrayUtil::_reserveMore(alloc, this, sizeof(T));
+	T& ref = m_data[m_size];
+	++m_size;
+	return ref;
+}
+
+template class hkArrayBase<hkStackTracer::CallTree::Node>;
+}   // namespace ns_hkArrayBase_hkStackTracer_CallTree_Node_expandOne
+
+// @f4 0x1418e5100
+namespace ns_hkArrayBase_hkStackTracer_CallTree_Node_insertAt {
+// src: PC_PDB_2019 0x1418e5100
+// No name is bound to this address in the shared symbol map, so the entry keeps
+// its placeholder name.
+
+class hkMemoryAllocator;
+
+namespace hkStackTracer
+{
+class CallTree
+{
+public:
+    struct Node;
+};
+} // namespace hkStackTracer
+
+typedef hkStackTracer::CallTree::Node CallTreeNode;
+
+// The engine's dynamic array base: the storage, its size and its capacity with
+// flags.
+struct hkArrayBase
+{
+    CallTreeNode* m_data;   // 0x00
+    int m_size;             // 0x08
+    int m_capacityAndFlags; // 0x0c
+};
+
+// The engine's splice routine, called by its original address.
+extern void hkArrayBase_hkStackTracer_CallTree_Node_spliceInto(hkArrayBase* pArray, hkMemoryAllocator& alloc, int i, int j,
+                          CallTreeNode const* t, int count);
+
+// Inserts a run of nodes at an index: the run is spliced in at the front.
+void hkArrayBase_hkStackTracer_CallTree_Node_insertAt(hkArrayBase* pArray, hkMemoryAllocator& alloc, int i, CallTreeNode const* t,
+                   int count)
+{
+    hkArrayBase_hkStackTracer_CallTree_Node_spliceInto(pArray, alloc, i, 0, t, count);
+}
+}   // namespace ns_hkArrayBase_hkStackTracer_CallTree_Node_insertAt
+
+// @f4 0x1418e5120
+namespace ns_hkArrayBase_hkStackTracer_CallTree_Node_reserve {
+struct HashSlot
+{
+    uint32_t value;
+};
+
+struct HashTable
+{
+    int unk00;
+    int unk04;
+    int unk08;
+    uint32_t count;
+};
+
+void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
+
+HashSlot* hkArrayBase_hkStackTracer_CallTree_Node_reserve(HashTable* table, HashSlot* slot, void* key, int capacity)
+{
+    const int count = table->count & 0x3FFFFFFF;
+    if (count < capacity)
+    {
+        const int doubled = count * 2;
+        if (capacity < doubled)
+            capacity = doubled;
+        hkArrayUtil_reserve(slot, key, table, capacity, 0x18);
+    }
+    else
+    {
+        slot->value = 0;
+    }
+    return slot;
+}
+}   // namespace ns_hkArrayBase_hkStackTracer_CallTree_Node_reserve
+
+// @f4 0x1418e5180
+namespace ns_hkArrayBase_hkStackTracer_CallTree_Node_spliceInto {
+enum hkResultEnum
+{
+    HK_SUCCESS = 0,
+    HK_FAILURE = 1
+};
+
+struct hkResult
+{
+    hkResult(hkResultEnum b) : m_enum(b) {}
+
+    hkResultEnum m_enum;
+};
+
+namespace hkMemUtil
+{
+    void memMove(void* dst, const void* src, int nbytes);
+}
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+};
+
+class hkArrayUtil
+{
+public:
+    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqElem, int sizeElem);
+
+    // Copies tcopy into n elements (the POD path assigns).
+    template<typename T>
+    static void constructWithCopy(T* t, int n, const T& tcopy)
+    {
+        for (int i = 0; i < n; ++i)
+        {
+            t[i] = tcopy;
+        }
+    }
+
+    template<typename T>
+    static void copy(T* dst, const T* src, int n)
+    {
+        for (int i = 0; i < n; ++i)
+        {
+            dst[i] = src[i];
+        }
+    }
+};
+
+template<typename T>
+class hkArrayBase
+{
+public:
+    enum { CAPACITY_MASK = 0x3FFFFFFF };
+
+    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
+
+    void _reserve(hkMemoryAllocator& alloc, int n)
+    {
+        const int capacity = getCapacity();
+        if (capacity < n)
+        {
+            int cap2 = 2 * capacity;
+            int newSize = (n < cap2) ? cap2 : n;
+            hkArrayUtil::_reserve(alloc, this, newSize, sizeof(T));
+        }
+    }
+
+    // Replaces numdel elements at index with numtoinsert elements copied from p (POD).
+    // src: PC_PDB_2019 0x1418e5180
+    void _spliceInto(hkMemoryAllocator& alloc, int index, int numdel, const T* p, int numtoinsert)
+    {
+        int newsize = m_size - numdel + numtoinsert;
+        int numToMove = m_size - index - numdel;
+        if (newsize > getCapacity())
+        {
+            _reserve(alloc, newsize);
+        }
+        hkMemUtil::memMove(m_data + index + numtoinsert, m_data + index + numdel, numToMove * static_cast<int>(sizeof(T)));
+        hkArrayUtil::copy<T>(m_data + index, p, numtoinsert);
+        m_size = newsize;
+    }
+
+    T*  m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+namespace hkStackTracer { namespace CallTree {
+struct Node
+{
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+};
+} }
+
+template void hkArrayBase<hkStackTracer::CallTree::Node>::_spliceInto(hkMemoryAllocator& alloc, int index, int numdel, hkStackTracer::CallTree::Node const* p, int numtoinsert);
+}   // namespace ns_hkArrayBase_hkStackTracer_CallTree_Node_spliceInto
+
+// @f4 0x1418e52a0
+namespace ns_hkStackTracerImpl_ensureInitialized {
+typedef uint64_t vfunc_t(...);
+
+class hkStackTracerImpl;
+class hkStackTracerImpl {
+public:
+    void ensureInitialized();
+};
+
+extern uint8_t * hkStackTracerDbghelpPath;
+extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(uint8_t *);
+extern "C" __declspec(dllimport) uint8_t * __stdcall GetCurrentProcess();
+extern "C" __declspec(dllimport) vfunc_t * __stdcall GetProcAddress(uint8_t *, char *);
+extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(uint8_t *);
+extern "C" __declspec(dllimport) uint8_t * __stdcall LoadLibraryA(char *);
+extern "C" __declspec(dllimport) void __stdcall OutputDebugStringA(char *);
+
+// src: PC_PDB_2019 0x1418e52a0
+void hkStackTracerImpl::ensureInitialized()
+{
+    uint8_t *self = (uint8_t *)this;
+    uint32_t v1;
+    uint8_t * v2;
+    vfunc_t * v3;
+    uint8_t * v4;
+
+    if (self[0x2a] == (uint8_t)0x0) {
+        EnterCriticalSection((uint8_t *)self);
+        if (self[0x2a] == (uint8_t)0x0) {
+            v2 = LoadLibraryA((char *)(hkStackTracerDbghelpPath));
+            *(uint8_t * *)(self + 0x30) = v2;
+            if (v2 == (uint8_t *)0x0) {
+                OutputDebugStringA("Havok StackTracer: hkStackTracer: Unable to load dbghelp.dll\r\n");
+            }
+            if (*(int64_t *)(self + 0x30) != 0) {
+                v2 = LoadLibraryA("kernel32.dll");
+                *(uint8_t * *)(self + 0x38) = v2;
+                if (v2 == (uint8_t *)0x0) {
+                    OutputDebugStringA("Havok StackTracer: hkStackTracer: Unable to load kernel32.dll\r\n");
+                }
+                v3 = GetProcAddress(*(uint8_t * *)(self + 0x30),"SymInitialize");
+                *(vfunc_t * *)(self + 0x40) = v3;
+                v3 = GetProcAddress(*(uint8_t * *)(self + 0x30),"SymRefreshModuleList");
+                *(vfunc_t * *)(self + 0x48) = v3;
+                if (v3 == (vfunc_t *)0x0) {
+                    OutputDebugStringA("Havok StackTracer: Could not load symbol SymRefreshModuleList from dbghelp.dll, version too old, but will continue without it.\r\n");
+                }
+                v3 = GetProcAddress(*(uint8_t * *)(self + 0x30),"SymGetOptions");
+                *(vfunc_t * *)(self + 0x50) = v3;
+                v3 = GetProcAddress(*(uint8_t * *)(self + 0x30),"SymSetOptions");
+                *(vfunc_t * *)(self + 0x58) = v3;
+                v3 = GetProcAddress(*(uint8_t * *)(self + 0x30),"SymFromAddr");
+                *(vfunc_t * *)(self + 0x60) = v3;
+                v3 = GetProcAddress(*(uint8_t * *)(self + 0x30),"StackWalk64");
+                *(vfunc_t * *)(self + 0x68) = v3;
+                v3 = GetProcAddress(*(uint8_t * *)(self + 0x30),"SymFunctionTableAccess64");
+                *(vfunc_t * *)(self + 0x70) = v3;
+                v3 = GetProcAddress(*(uint8_t * *)(self + 0x30),"SymGetModuleBase64");
+                *(vfunc_t * *)(self + 0x78) = v3;
+                v3 = GetProcAddress(*(uint8_t * *)(self + 0x30),"SymGetLineFromAddr64");
+                *(vfunc_t * *)(self + 0x80) = v3;
+                v3 = GetProcAddress(*(uint8_t * *)(self + 0x38),"RtlCaptureContext");
+                *(vfunc_t * *)(self + 0x88) = v3;
+                v3 = GetProcAddress(*(uint8_t * *)(self + 0x38),"RtlCaptureStackBackTrace");
+                *(vfunc_t * *)(self + 0x90) = v3;
+                if (self[0x29] != (uint8_t)0x0) {
+                    v1 = (uint32_t)((*(vfunc_t *)(*(vfunc_t **)(self + 0x50)))());
+                    (*(vfunc_t *)(*(vfunc_t **)(self + 0x58)))(v1 | 0x80000014);
+                    v4 = GetCurrentProcess();
+                    (*(vfunc_t *)(*(vfunc_t **)(self + 0x40)))(v4,0,1);
+                }
+                self[0x2a] = (uint8_t)0x1;
+            }
+        }
+
+        LeaveCriticalSection((uint8_t *)self);
+        return;
+    }
+    return;
+}
+}   // namespace ns_hkStackTracerImpl_ensureInitialized
+
+// @f4 0x142ae3070
+namespace ns_init_stackTracerWin32DataBuf {
+extern unsigned char stackTracerWin32DataBuf[];
+extern bool stackTracerWin32DataBuf_m_lockInitialized;
+
+void atexit_atonexit(void (*)());
+void atexit_stackTracerWin32DataBuf();
+extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void*);
+
+void init_stackTracerWin32DataBuf()
+{
+    InitializeCriticalSection(stackTracerWin32DataBuf);
+    stackTracerWin32DataBuf_m_lockInitialized = true;
+    atexit_atonexit(atexit_stackTracerWin32DataBuf);
+}
+}   // namespace ns_init_stackTracerWin32DataBuf
+
+// @f4 0x142bfcaf0
+namespace ns_atexit_stackTracerWin32DataBuf {
+struct _RTL_CRITICAL_SECTION;
+extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(_RTL_CRITICAL_SECTION*);
+extern _RTL_CRITICAL_SECTION stackTracerWin32DataBuf;
+extern bool stackTracerWin32DataBuf_m_lockInitialized;
+
+void atexit_stackTracerWin32DataBuf()
+{
+    stackTracerWin32DataBuf_m_lockInitialized = false;
+    DeleteCriticalSection(&stackTracerWin32DataBuf);
+}
+}   // namespace ns_atexit_stackTracerWin32DataBuf

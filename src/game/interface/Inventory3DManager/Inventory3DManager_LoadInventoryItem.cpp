@@ -12,17 +12,17 @@
 #include "NiTransform.h"
 #include "OBJ_REFR.h"
 class TESBoundObject;
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 class MemoryContextScope
 {
     uint32_t uiPrevious;
 
   public:
-    explicit MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2)
+    explicit MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS)
     {
-        etMemContextS_2 = auiContext;
+        etMemContextS = auiContext;
     }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 };
 
 class NiAVObject : public NiRefObject
@@ -226,7 +226,7 @@ class ProcessLists
   public:
     void KillInterfaceTempEffects();
 };
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
 // World bounds start on a 16-byte boundary in scene objects and in the local passed to CalcWorldBound.
 class __declspec(align(16)) NiBound
@@ -248,7 +248,7 @@ struct RotationPositionInfo
     NiPoint3 position;
     NiQuaternion rotation;
 };
-extern NiPoint3 NiPoint3_ZERO_2;
+extern NiPoint3 NiPoint3_ZERO;
 extern NiQuaternion NiQuaternion_IDENTITY;
 extern float fInventory3DItemPosZOffset_uValue_str;
 extern float fInventory3DItemPosYOffset_uValue_str;
@@ -278,7 +278,7 @@ class NewInventoryMenuItemLoadTask : public QueuedFile
 };
 }
 // Assignment takes the smart pointer address and the newly allocated task.
-extern NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>& NiPointer_operator_assign_nsInventory3DManager_NewInventoryMenuItemLoadTask(
+extern NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>& NiPointer_operator_assign_NewInventoryMenuItemLoadTask(
     NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>* self,
     nsInventory3DManager::NewInventoryMenuItemLoadTask* apTask);
 
@@ -425,7 +425,7 @@ void Inventory3DManager::LoadInventoryItem(TESForm* apItemBase, const ExtraDataL
                     ModelAt(models, iFound).spModel.m_pObject &&
                 !(ModelAt(models, iFound).spModel->m_uFlags & 1) && !bQueueShowItem)
             {
-                BSTSingletonSDMBase_pinstanceS_15->KillInterfaceTempEffects();
+                BSTSingletonSDMBase_pinstanceS_ProcessLists->KillInterfaceTempEffects();
                 AddLoadedModel(apItemBase, bound, ModelAt(LoadedModelsA, iFound).spModel, 0);
                 SetupItemForDisplay(apItemBase);
             }
@@ -438,7 +438,7 @@ void Inventory3DManager::LoadInventoryItem(TESForm* apItemBase, const ExtraDataL
                     ModelAt(models, iFound).spModel->SetAppCulled(false);
                     BSTArray_LoadedInventoryModel_BSTArrayHeapAllocator_Swap(&models, iFound, models.size - 1);
                     LoadedInventoryModel* pModel = Back(LoadedModelsA);
-                    NiPoint3 offset = NiPoint3_ZERO_2;
+                    NiPoint3 offset = NiPoint3_ZERO;
                     if (bUseBoundForScale)
                     {
                         NiBound worldBound(offset);
@@ -461,7 +461,7 @@ void Inventory3DManager::LoadInventoryItem(TESForm* apItemBase, const ExtraDataL
                 }
                 else
                 {
-                    NiPointer_operator_assign_nsInventory3DManager_NewInventoryMenuItemLoadTask(&spLoadTask, new nsInventory3DManager::NewInventoryMenuItemLoadTask(
+                    NiPointer_operator_assign_NewInventoryMenuItemLoadTask(&spLoadTask, new nsInventory3DManager::NewInventoryMenuItemLoadTask(
                                                    apItemBase, bound, pTempRef, 0, 1.0f, aCount));
                     spLoadTask->QueueMe();
                 }

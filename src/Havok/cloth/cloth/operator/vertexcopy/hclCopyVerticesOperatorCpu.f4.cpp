@@ -7,8 +7,8 @@
 // @f4 0x141e27370
 namespace ns_hclCopyVerticesOperator_executeCpu {
 extern unsigned long hkMonitorStream_m_instance;
-extern const char string_2308[];
-extern const char string_92[];
+extern const char str_TtCopy_vertices[];
+extern const char str_Et[];
 
 class hkMonitorStream {
 public:
@@ -38,8 +38,8 @@ private:
 
 class CopyVerticesTimer {
 public:
-    CopyVerticesTimer() : stream(hkMonitorStream::getInstance()) { stream.addTimerCommand(string_2308); }
-    ~CopyVerticesTimer() { stream.addTimerCommand(string_92); }
+    CopyVerticesTimer() : stream(hkMonitorStream::getInstance()) { stream.addTimerCommand(str_TtCopy_vertices); }
+    ~CopyVerticesTimer() { stream.addTimerCommand(str_Et); }
 private:
     hkMonitorStream& stream;
 };

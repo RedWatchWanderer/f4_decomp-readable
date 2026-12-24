@@ -4,7 +4,7 @@
 #include "NiRefObject.h"
 
 // @f4 0x141cc9af0
-namespace ns_BSOcclusionPlane_ctor_void {
+namespace ns_BSOcclusionPlane_ctor {
 class NiRTTI;
 class NiCloningProcess;
 
@@ -69,7 +69,7 @@ public:
   unsigned char pad_0055[0xb];
 };
 
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 extern const NiMatrix3 NiMatrix3_IDENTITY;
 
 class BSOcclusionPlane : public BSOcclusionShape {
@@ -87,9 +87,9 @@ public:
 
 // src: PC_PDB_2019 0x141cc9af0
 BSOcclusionPlane::BSOcclusionPlane() {
-  kCenter.x = NiPoint3_ZERO_2.x;
-  kCenter.y = NiPoint3_ZERO_2.y;
-  kCenter.z = NiPoint3_ZERO_2.z;
+  kCenter.x = NiPoint3_ZERO.x;
+  kCenter.y = NiPoint3_ZERO.y;
+  kCenter.z = NiPoint3_ZERO.z;
   kHalfExtents = NiPoint2(50.0f, 50.0f);
   kRotation = NiMatrix3_IDENTITY;
   kCullResult = 0;
@@ -97,10 +97,10 @@ BSOcclusionPlane::BSOcclusionPlane() {
   for (unsigned int i = 0; i < 4; ++i)
     pLinkedPlanes[i] = 0;
 }
-}   // namespace ns_BSOcclusionPlane_ctor_void
+}   // namespace ns_BSOcclusionPlane_ctor
 
 // @f4 0x141cc9c70
-namespace ns_BSOcclusionPlane_ctor_NiPoint3_NiPoint2_NiMatrix3 {
+namespace ns_BSOcclusionPlane_ctor_NiPoint3 {
 class NiPoint2
 {
 public:
@@ -171,4 +171,4 @@ BSOcclusionPlane::BSOcclusionPlane(const NiPoint3& arCenter, const NiPoint2& arH
     for (int i = 0; i < 4; ++i)
         pLinkedPlanes[i] = 0;
 }
-}   // namespace ns_BSOcclusionPlane_ctor_NiPoint3_NiPoint2_NiMatrix3
+}   // namespace ns_BSOcclusionPlane_ctor_NiPoint3

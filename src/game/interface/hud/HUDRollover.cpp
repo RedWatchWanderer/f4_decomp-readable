@@ -47,7 +47,7 @@ struct HUDRollover
     unsigned char m478;
 };
 
-extern unsigned char string_605[];
+extern unsigned char str_PLAY[];
 void HUDComponentBase_EnableWidgetDisplay(void*, void*);
 void ButtonHintData_SetButtonText(void*, void*);
 void ButtonHintData_SetButtonDisabled(void*, bool);
@@ -57,7 +57,7 @@ void* BSFixedString_QString(void*);
 uint32_t BSFixedString_QLength(void*);
 void* BSFixedStringCS_ctor_char(void*, void*);
 void BSFixedStringCS_dtor(void*);
-void BSGFxObject_Invoke_char_Scaleform_GFx_Value(void*, const char*, int);
+void BSGFxObject_Invoke(void*, const char*, int);
 void* BSGFxDisplayObjectScopedUpdate_ctor(void*, void*);
 void BSGFxDisplayObjectScopedUpdate_dtor(void*);
 void BSGFxDisplayObjectScopedUpdate_SetVisible(void*, unsigned char);
@@ -111,7 +111,7 @@ void HUDRollover_ShowRollover(HUDRollover* apThis, Object* arRolloverParams)
             if (arRolloverParams->m1a != 0)
             {
                 ButtonHintData_SetButtonVisible(&apThis->m478, 1);
-                void* result26 = BSFixedStringCS_ctor_char(&tmp, string_605);
+                void* result26 = BSFixedStringCS_ctor_char(&tmp, str_PLAY);
                 ButtonHintData_SetButtonText(&apThis->m478, result26);
                 BSFixedStringCS_dtor(&tmp);
                 ButtonHintData_SetButtonDisabled(&apThis->m478, (arRolloverParams->m18 == 0));
@@ -130,7 +130,7 @@ void HUDRollover_ShowRollover(HUDRollover* apThis, Object* arRolloverParams)
         BSGFxDisplayObjectScopedUpdate_SetVisible(tmp2, value39);
         BSGFxDisplayObjectScopedUpdate_dtor(tmp2);
     }
-    BSGFxObject_Invoke_char_Scaleform_GFx_Value(&apThis->m8, "AdjustRolloverPositions", 0);
+    BSGFxObject_Invoke(&apThis->m8, "AdjustRolloverPositions", 0);
 }
 }   // namespace ns_HUDRollover_ShowRollover
 
@@ -380,13 +380,13 @@ extern Object UserEvents_QReadyWeapon_ReadyWeaponStr;
 extern uint32_t UserEvents_QReadyWeapon_local_static_guard;
 extern uint8_t atexit_UserEvents_QActivate_ActivateStr;
 extern uint8_t atexit_UserEvents_QReadyWeapon_ReadyWeaponStr;
-extern char string_403;
-extern char string_591;
+extern char str_Activate;
+extern char str_ReadyWeapon;
 }
 
 void BSFixedString_ctor_char(Object* str, const char* text);
 void atexit_atonexit(void* pool);
-void BSFixedStringCS_ctor_void(EntryList* list);
+void BSFixedStringCS_ctor(EntryList* list);
 void BSFixedStringCS_dtor(EntryList* list);
 void UIUtils_GetAllButtonsForUserEvent(Object* name, EntryList* first, EntryList* second);
 void ButtonHintData_SetButtonIcons(void* target, EntryList* first, EntryList* second, EntryList* third);
@@ -396,14 +396,14 @@ void HUDRollover_RefreshRolloverIconsFromMappings(uint64_t* owner)
     EntryList list1;
     EntryList list2;
 
-    BSFixedStringCS_ctor_void(&list2);
-    BSFixedStringCS_ctor_void(&list1);
+    BSFixedStringCS_ctor(&list2);
+    BSFixedStringCS_ctor(&list1);
 
     uint32_t flags = UserEvents_QActivate_local_static_guard;
     if (!(flags & 1))
     {
         UserEvents_QActivate_local_static_guard = flags | 1;
-        BSFixedString_ctor_char(&UserEvents_QActivate_ActivateStr, &string_403);
+        BSFixedString_ctor_char(&UserEvents_QActivate_ActivateStr, &str_Activate);
         atexit_atonexit(&atexit_UserEvents_QActivate_ActivateStr);
     }
 
@@ -414,7 +414,7 @@ void HUDRollover_RefreshRolloverIconsFromMappings(uint64_t* owner)
     if (!(flags & 1))
     {
         UserEvents_QReadyWeapon_local_static_guard = flags | 1;
-        BSFixedString_ctor_char(&UserEvents_QReadyWeapon_ReadyWeaponStr, &string_591);
+        BSFixedString_ctor_char(&UserEvents_QReadyWeapon_ReadyWeaponStr, &str_ReadyWeapon);
         atexit_atonexit(&atexit_UserEvents_QReadyWeapon_ReadyWeaponStr);
     }
 
@@ -427,47 +427,47 @@ void HUDRollover_RefreshRolloverIconsFromMappings(uint64_t* owner)
 }   // namespace ns_HUDRollover_RefreshRolloverIconsFromMappings
 
 // @f4 0x140ab2050
-namespace ns_lambda_d48d8aa4_operator_call {
+namespace ns_HUDRollover_lambda_d48d8aa4_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_d48d8aa4_operator_call(uint32_t* key, uint64_t* value) {
+bool HUDRollover_lambda_d48d8aa4_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_d48d8aa4_operator_call
+}   // namespace ns_HUDRollover_lambda_d48d8aa4_operator_call
 
 // @f4 0x140ab20d0
-namespace ns_lambda_ff59eef2_operator_call {
+namespace ns_HUDRollover_lambda_ff59eef2_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_ff59eef2_operator_call(uint32_t* key, uint64_t* value) {
+bool HUDRollover_lambda_ff59eef2_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(&BSTSingletonSDMBase_pinstanceS_2->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_ff59eef2_operator_call
+}   // namespace ns_HUDRollover_lambda_ff59eef2_operator_call
 
 // @f4 0x140ab2160
-namespace ns_lambda_6c2884a3_operator_call {
+namespace ns_HUDRollover_lambda_6c2884a3_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -475,26 +475,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_6c2884a3_operator_call(void* context, ManagedObject* const& object)
+bool HUDRollover_lambda_6c2884a3_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_6c2884a3_operator_call
+}   // namespace ns_HUDRollover_lambda_6c2884a3_operator_call
 
 // @f4 0x140ab21b0
-namespace ns_lambda_6c2884a3_helper_func_cdecl {
+namespace ns_HUDRollover_lambda_6c2884a3_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -502,57 +502,57 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_6c2884a3_helper_func_cdecl(ManagedObject* const& object)
+bool HUDRollover_lambda_6c2884a3_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_6c2884a3_helper_func_cdecl
+}   // namespace ns_HUDRollover_lambda_6c2884a3_helper_func_cdecl
 
 // @f4 0x140ab2230
-namespace ns_lambda_bcb04618_operator_call {
+namespace ns_HUDRollover_lambda_bcb04618_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_bcb04618_operator_call(void*, void** handle)
+bool HUDRollover_lambda_bcb04618_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_bcb04618_operator_call
+}   // namespace ns_HUDRollover_lambda_bcb04618_operator_call
 
 // @f4 0x140ab2250
-namespace ns_lambda_bcb04618_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_HUDRollover_lambda_bcb04618_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
 // Hands the object to the global manager and reports success.
-bool lambda_bcb04618_helper_func_cdecl(void* object) {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, object);
+bool HUDRollover_lambda_bcb04618_helper_func_cdecl(void* object) {
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, object);
     return true;
 }
-}   // namespace ns_lambda_bcb04618_helper_func_cdecl
+}   // namespace ns_HUDRollover_lambda_bcb04618_helper_func_cdecl
 
 // @f4 0x140ab2380
-namespace ns_Find_HUDRollover {
+namespace ns_Find_BSTValueRequestEvent_HUDRolloverStateEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-int32_t Find_HUDRollover(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BSTValueRequestEvent_HUDRolloverStateEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -561,17 +561,17 @@ int32_t Find_HUDRollover(BSTPointerArray* array, void* const* key, uint32_t star
     }
     return index;
 }
-}   // namespace ns_Find_HUDRollover
+}   // namespace ns_Find_BSTValueRequestEvent_HUDRolloverStateEvent_ArrayEqualFunctor
 
 // @f4 0x140ab23d0
-namespace ns_Find_HUDRollover_2 {
+namespace ns_Find_BSTEventSink_BSTValueRequestEvent_HUDRolloverStateEvent {
 struct PointerArray {
     void** elements;
     uint32_t capacity;
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_HUDRollover_2(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_HUDRolloverStateEvent(PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -581,16 +581,16 @@ int32_t Find_HUDRollover_2(PointerArray* array, void* const& item)
     }
     return index;
 }
-}   // namespace ns_Find_HUDRollover_2
+}   // namespace ns_Find_BSTEventSink_BSTValueRequestEvent_HUDRolloverStateEvent
 
 // @f4 0x140ab2420
-namespace ns_Find_HUDRollover_3 {
+namespace ns_Find_BSTValueRequestEvent_MultiActivateUseRolloverEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-int32_t Find_HUDRollover_3(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BSTValueRequestEvent_MultiActivateUseRolloverEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -599,17 +599,17 @@ int32_t Find_HUDRollover_3(BSTPointerArray* array, void* const* key, uint32_t st
     }
     return index;
 }
-}   // namespace ns_Find_HUDRollover_3
+}   // namespace ns_Find_BSTValueRequestEvent_MultiActivateUseRolloverEvent_ArrayEqualFunctor
 
 // @f4 0x140ab2470
-namespace ns_Find_HUDRollover_4 {
+namespace ns_Find_BSTEventSink_BSTValueRequestEvent_MultiActivateUseRolloverEvent {
 struct PointerArray {
     void** elements;
     uint32_t capacity;
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_HUDRollover_4(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_MultiActivateUseRolloverEvent(PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -619,16 +619,16 @@ int32_t Find_HUDRollover_4(PointerArray* array, void* const& item)
     }
     return index;
 }
-}   // namespace ns_Find_HUDRollover_4
+}   // namespace ns_Find_BSTEventSink_BSTValueRequestEvent_MultiActivateUseRolloverEvent
 
 // @f4 0x140ab24c0
-namespace ns_Find_HUDRollover_5 {
+namespace ns_Find_HUDRolloverStateEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-int32_t Find_HUDRollover_5(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_HUDRolloverStateEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -637,17 +637,17 @@ int32_t Find_HUDRollover_5(BSTPointerArray* array, void* const* key, uint32_t st
     }
     return index;
 }
-}   // namespace ns_Find_HUDRollover_5
+}   // namespace ns_Find_HUDRolloverStateEvent_ArrayEqualFunctor
 
 // @f4 0x140ab2510
-namespace ns_Find_HUDRollover_6 {
+namespace ns_Find_BSTEventSink_HUDRolloverStateEvent {
 struct PointerArray {
     void** elements;
     uint32_t capacity;
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_HUDRollover_6(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_HUDRolloverStateEvent(PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -657,16 +657,16 @@ int32_t Find_HUDRollover_6(PointerArray* array, void* const& item)
     }
     return index;
 }
-}   // namespace ns_Find_HUDRollover_6
+}   // namespace ns_Find_BSTEventSink_HUDRolloverStateEvent
 
 // @f4 0x140ab2560
-namespace ns_Find_HUDRollover_7 {
+namespace ns_Find_MultiActivateUseRolloverEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-int32_t Find_HUDRollover_7(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_MultiActivateUseRolloverEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -675,17 +675,17 @@ int32_t Find_HUDRollover_7(BSTPointerArray* array, void* const* key, uint32_t st
     }
     return index;
 }
-}   // namespace ns_Find_HUDRollover_7
+}   // namespace ns_Find_MultiActivateUseRolloverEvent_ArrayEqualFunctor
 
 // @f4 0x140ab25b0
-namespace ns_Find_HUDRollover_8 {
+namespace ns_Find_BSTEventSink_MultiActivateUseRolloverEvent {
 struct PointerArray {
     void** elements;
     uint32_t capacity;
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_HUDRollover_8(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_MultiActivateUseRolloverEvent(PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -695,130 +695,130 @@ int32_t Find_HUDRollover_8(PointerArray* array, void* const& item)
     }
     return index;
 }
-}   // namespace ns_Find_HUDRollover_8
+}   // namespace ns_Find_BSTEventSink_MultiActivateUseRolloverEvent
 
 // @f4 0x140ab2600
-namespace ns_BSTSingletonSDM_InitSDM_HUDRollover {
-extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_133[];
-extern void* BSTSingletonSDMBase_pinstanceS_235;
-void* BSTGlobalEvent_EventSource_ctor_HUDRollover(void*, void*);
+namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_HUDRolloverStateEvent {
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDRolloverStateEvent[];
+extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDRolloverStateEvent;
+void* BSTGlobalEvent_EventSource_ctor_HUDRolloverStateEvent(void*, void*);
 
-void BSTSingletonSDM_InitSDM_HUDRollover(void* apArg1)
+void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_HUDRolloverStateEvent(void* apArg1)
 {
-    if (BSTSingletonSDMBase_pinstanceS_235 == 0)
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDRolloverStateEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_235 = BSTGlobalEvent_EventSource_ctor_HUDRollover(BSTSingletonSDMOpStaticBuffer_cBuffer_133, apArg1);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDRolloverStateEvent = BSTGlobalEvent_EventSource_ctor_HUDRolloverStateEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDRolloverStateEvent, apArg1);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_HUDRollover
+}   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_HUDRolloverStateEvent
 
 // @f4 0x140ab2630
-namespace ns_BSTSingletonSDM_InitSDM_HUDRollover_2 {
-extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_135[];
-extern void* BSTSingletonSDMBase_pinstanceS_237;
-void* BSTGlobalEvent_EventSource_ctor_HUDRollover_2(void*, void*);
+namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_MultiActivateUseRolloverEvent {
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_MultiActivateUseRolloverEvent[];
+extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_MultiActivateUseRolloverEvent;
+void* BSTGlobalEvent_EventSource_ctor_MultiActivateUseRolloverEvent(void*, void*);
 
-void BSTSingletonSDM_InitSDM_HUDRollover_2(void* apArg1)
+void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_MultiActivateUseRolloverEvent(void* apArg1)
 {
-    if (BSTSingletonSDMBase_pinstanceS_237 == 0)
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_MultiActivateUseRolloverEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_237 = BSTGlobalEvent_EventSource_ctor_HUDRollover_2(BSTSingletonSDMOpStaticBuffer_cBuffer_135, apArg1);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_MultiActivateUseRolloverEvent = BSTGlobalEvent_EventSource_ctor_MultiActivateUseRolloverEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_MultiActivateUseRolloverEvent, apArg1);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_HUDRollover_2
+}   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_MultiActivateUseRolloverEvent
 
 // @f4 0x140ab2660
-namespace ns_BSTSingletonSDM_InitSDM_HUDRollover_3 {
-extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_132[];
-extern void* BSTSingletonSDMBase_pinstanceS_234;
+namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_HUDRolloverStateEvent {
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDRolloverStateEvent[];
+extern void* BSTSingletonSDMBase_pinstanceS_EventSource_HUDRolloverStateEvent;
 void* BSTGlobalEvent_EventSource_HUDRolloverStateEvent_ctor(void*, void*);
 
-void BSTSingletonSDM_InitSDM_HUDRollover_3(void* apArg1)
+void BSTSingletonSDM_InitSDM_BSTGlobalEvent_HUDRolloverStateEvent(void* apArg1)
 {
-    if (BSTSingletonSDMBase_pinstanceS_234 == 0)
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_HUDRolloverStateEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_234 = BSTGlobalEvent_EventSource_HUDRolloverStateEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_132, apArg1);
+        BSTSingletonSDMBase_pinstanceS_EventSource_HUDRolloverStateEvent = BSTGlobalEvent_EventSource_HUDRolloverStateEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDRolloverStateEvent, apArg1);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_HUDRollover_3
+}   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_HUDRolloverStateEvent
 
 // @f4 0x140ab2690
-namespace ns_BSTSingletonSDM_InitSDM_HUDRollover_4 {
-extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_134[];
-extern void* BSTSingletonSDMBase_pinstanceS_236;
+namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_MultiActivateUseRolloverEvent {
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_MultiActivateUseRolloverEvent[];
+extern void* BSTSingletonSDMBase_pinstanceS_EventSource_MultiActivateUseRolloverEvent;
 void* BSTGlobalEvent_EventSource_MultiActivateUseRolloverEvent_ctor(void*, void*);
 
-void BSTSingletonSDM_InitSDM_HUDRollover_4(void* apArg1)
+void BSTSingletonSDM_InitSDM_BSTGlobalEvent_MultiActivateUseRolloverEvent(void* apArg1)
 {
-    if (BSTSingletonSDMBase_pinstanceS_236 == 0)
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_MultiActivateUseRolloverEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_236 = BSTGlobalEvent_EventSource_MultiActivateUseRolloverEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_134, apArg1);
+        BSTSingletonSDMBase_pinstanceS_EventSource_MultiActivateUseRolloverEvent = BSTGlobalEvent_EventSource_MultiActivateUseRolloverEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_MultiActivateUseRolloverEvent, apArg1);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_HUDRollover_4
+}   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_MultiActivateUseRolloverEvent
 
 // @f4 0x140ab26c0
-namespace ns_BSTSingletonSDMBase_InitSDM_HUDRollover {
-extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_133[];
-extern void* BSTSingletonSDMBase_pinstanceS_235;
-void* BSTGlobalEvent_EventSource_ctor_HUDRollover(void*, void*);
+namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_HUDRolloverStateEvent {
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDRolloverStateEvent[];
+extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDRolloverStateEvent;
+void* BSTGlobalEvent_EventSource_ctor_HUDRolloverStateEvent(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_HUDRollover(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_HUDRolloverStateEvent(void* apArg1)
 {
-    if (BSTSingletonSDMBase_pinstanceS_235 == 0)
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDRolloverStateEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_235 = BSTGlobalEvent_EventSource_ctor_HUDRollover(BSTSingletonSDMOpStaticBuffer_cBuffer_133, apArg1);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDRolloverStateEvent = BSTGlobalEvent_EventSource_ctor_HUDRolloverStateEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDRolloverStateEvent, apArg1);
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_HUDRollover
+}   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_HUDRolloverStateEvent
 
 // @f4 0x140ab26f0
-namespace ns_BSTSingletonSDMBase_InitSDM_HUDRollover_2 {
-extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_135[];
-extern void* BSTSingletonSDMBase_pinstanceS_237;
-void* BSTGlobalEvent_EventSource_ctor_HUDRollover_2(void*, void*);
+namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_MultiActivateUseRolloverEvent {
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_MultiActivateUseRolloverEvent[];
+extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_MultiActivateUseRolloverEvent;
+void* BSTGlobalEvent_EventSource_ctor_MultiActivateUseRolloverEvent(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_HUDRollover_2(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_MultiActivateUseRolloverEvent(void* apArg1)
 {
-    if (BSTSingletonSDMBase_pinstanceS_237 == 0)
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_MultiActivateUseRolloverEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_237 = BSTGlobalEvent_EventSource_ctor_HUDRollover_2(BSTSingletonSDMOpStaticBuffer_cBuffer_135, apArg1);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_MultiActivateUseRolloverEvent = BSTGlobalEvent_EventSource_ctor_MultiActivateUseRolloverEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_MultiActivateUseRolloverEvent, apArg1);
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_HUDRollover_2
+}   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_MultiActivateUseRolloverEvent
 
 // @f4 0x140ab2720
-namespace ns_BSTSingletonSDMBase_InitSDM_HUDRollover_3 {
-extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_132[];
-extern void* BSTSingletonSDMBase_pinstanceS_234;
+namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_HUDRolloverStateEvent {
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDRolloverStateEvent[];
+extern void* BSTSingletonSDMBase_pinstanceS_EventSource_HUDRolloverStateEvent;
 void* BSTGlobalEvent_EventSource_HUDRolloverStateEvent_ctor(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_HUDRollover_3(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_EventSource_HUDRolloverStateEvent(void* apArg1)
 {
-    if (BSTSingletonSDMBase_pinstanceS_234 == 0)
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_HUDRolloverStateEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_234 = BSTGlobalEvent_EventSource_HUDRolloverStateEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_132, apArg1);
+        BSTSingletonSDMBase_pinstanceS_EventSource_HUDRolloverStateEvent = BSTGlobalEvent_EventSource_HUDRolloverStateEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDRolloverStateEvent, apArg1);
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_HUDRollover_3
+}   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_HUDRolloverStateEvent
 
 // @f4 0x140ab2750
-namespace ns_BSTSingletonSDMBase_InitSDM_HUDRollover_4 {
-extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_134[];
-extern void* BSTSingletonSDMBase_pinstanceS_236;
+namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_MultiActivateUseRolloverEvent {
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_MultiActivateUseRolloverEvent[];
+extern void* BSTSingletonSDMBase_pinstanceS_EventSource_MultiActivateUseRolloverEvent;
 void* BSTGlobalEvent_EventSource_MultiActivateUseRolloverEvent_ctor(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_HUDRollover_4(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_EventSource_MultiActivateUseRolloverEvent(void* apArg1)
 {
-    if (BSTSingletonSDMBase_pinstanceS_236 == 0)
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_MultiActivateUseRolloverEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_236 = BSTGlobalEvent_EventSource_MultiActivateUseRolloverEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_134, apArg1);
+        BSTSingletonSDMBase_pinstanceS_EventSource_MultiActivateUseRolloverEvent = BSTGlobalEvent_EventSource_MultiActivateUseRolloverEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_MultiActivateUseRolloverEvent, apArg1);
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_HUDRollover_4
+}   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_MultiActivateUseRolloverEvent
 
 // @f4 0x140ab2780
-namespace ns_IsInArray_HUDRollover {
+namespace ns_IsInArray_BSTValueRequestEvent_HUDRolloverStateEvent_ArrayEqualFunctor {
 struct ListedObject;
 
 // BSTArray<ListedObject*>.
@@ -828,11 +828,11 @@ struct ObjectPointerArray : BSTArrayHeapAllocator, BSTArrayBase
 
     ListedObject** items() const { return (ListedObject**)data; }
 
-    bool IsInArray_HUDRollover(ListedObject* const& object) const;
+    bool IsInArray_HUDRolloverStateEvent(ListedObject* const& object) const;
 };
 
 // Returns whether object is in the array.
-bool ObjectPointerArray::IsInArray_HUDRollover(ListedObject* const& object) const
+bool ObjectPointerArray::IsInArray_HUDRolloverStateEvent(ListedObject* const& object) const
 {
     uint32_t index = NOT_FOUND;
     for (uint32_t i = 0; i < size && index == NOT_FOUND; ++i)
@@ -842,10 +842,10 @@ bool ObjectPointerArray::IsInArray_HUDRollover(ListedObject* const& object) cons
     }
     return index != NOT_FOUND;
 }
-}   // namespace ns_IsInArray_HUDRollover
+}   // namespace ns_IsInArray_BSTValueRequestEvent_HUDRolloverStateEvent_ArrayEqualFunctor
 
 // @f4 0x140ab27e0
-namespace ns_IsInArray_HUDRollover_2 {
+namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_HUDRolloverStateEvent {
 struct BSTEventSinkBSTValueRequestEventHUDRolloverStateEvent;  // BSTEventSink<BSTValueRequestEvent<HUDRolloverStateEvent>>
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<HUDRolloverStateEvent>>*, BSTArrayHeapAllocator>
@@ -864,10 +864,10 @@ bool IsInArray(BSTEventSinkBSTValueRequestEventHUDRolloverStateEventPtrArray& ar
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_HUDRollover_2
+}   // namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_HUDRolloverStateEvent
 
 // @f4 0x140ab2840
-namespace ns_IsInArray_HUDRollover_3 {
+namespace ns_IsInArray_BSTValueRequestEvent_MultiActivateUseRolloverEvent_ArrayEqualFunctor {
 struct BSTEventSinkBSTValueRequestEventMultiActivateUseRolloverEvent;  // BSTEventSink<BSTValueRequestEvent<MultiActivateUseRolloverEvent>>
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<MultiActivateUseRolloverEvent>>*, BSTArrayHeapAllocator>
@@ -891,10 +891,10 @@ bool IsInArray(BSTEventSinkBSTValueRequestEventMultiActivateUseRolloverEventPtrA
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_HUDRollover_3
+}   // namespace ns_IsInArray_BSTValueRequestEvent_MultiActivateUseRolloverEvent_ArrayEqualFunctor
 
 // @f4 0x140ab28a0
-namespace ns_IsInArray_HUDRollover_4 {
+namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_MultiActivateUseRolloverEvent {
 struct PointerArray
 {
     void** entries;
@@ -902,7 +902,7 @@ struct PointerArray
     uint32_t count;
 };
 
-bool IsInArray_HUDRollover_2(const PointerArray* array, void* const& sought)
+bool IsInArray_MultiActivateUseRolloverEvent(const PointerArray* array, void* const& sought)
 {
     const uint32_t count = array->count;
     int32_t match = -1;
@@ -920,10 +920,10 @@ bool IsInArray_HUDRollover_2(const PointerArray* array, void* const& sought)
     }
     return match != -1;
 }
-}   // namespace ns_IsInArray_HUDRollover_4
+}   // namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_MultiActivateUseRolloverEvent
 
 // @f4 0x140ab2900
-namespace ns_IsInArray_HUDRollover_5 {
+namespace ns_IsInArray_HUDRolloverStateEvent_ArrayEqualFunctor {
 struct BSTEventSinkHUDRolloverStateEvent;  // BSTEventSink<HUDRolloverStateEvent>
 
 // BSTArray<BSTEventSink<HUDRolloverStateEvent>*, BSTArrayHeapAllocator>
@@ -947,10 +947,10 @@ bool IsInArray(BSTEventSinkHUDRolloverStateEventPtrArray& array, BSTEventSinkHUD
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_HUDRollover_5
+}   // namespace ns_IsInArray_HUDRolloverStateEvent_ArrayEqualFunctor
 
 // @f4 0x140ab2960
-namespace ns_IsInArray_HUDRollover_6 {
+namespace ns_IsInArray_BSTEventSink_HUDRolloverStateEvent {
 struct BSTEventSinkHUDRolloverStateEvent;  // BSTEventSink<HUDRolloverStateEvent>
 
 // BSTArray<BSTEventSink<HUDRolloverStateEvent>*, BSTArrayHeapAllocator>
@@ -969,10 +969,10 @@ bool IsInArray(BSTEventSinkHUDRolloverStateEventPtrArray& array, BSTEventSinkHUD
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_HUDRollover_6
+}   // namespace ns_IsInArray_BSTEventSink_HUDRolloverStateEvent
 
 // @f4 0x140ab29c0
-namespace ns_IsInArray_HUDRollover_7 {
+namespace ns_IsInArray_MultiActivateUseRolloverEvent_ArrayEqualFunctor {
 struct BSTEventSinkMultiActivateUseRolloverEvent;  // BSTEventSink<MultiActivateUseRolloverEvent>
 
 // BSTArray<BSTEventSink<MultiActivateUseRolloverEvent>*, BSTArrayHeapAllocator>
@@ -996,10 +996,10 @@ bool IsInArray(BSTEventSinkMultiActivateUseRolloverEventPtrArray& array, BSTEven
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_HUDRollover_7
+}   // namespace ns_IsInArray_MultiActivateUseRolloverEvent_ArrayEqualFunctor
 
 // @f4 0x140ab2a20
-namespace ns_IsInArray_HUDRollover_8 {
+namespace ns_IsInArray_BSTEventSink_MultiActivateUseRolloverEvent {
 struct BSTEventSinkMultiActivateUseRolloverEvent;  // BSTEventSink<MultiActivateUseRolloverEvent>
 
 // BSTArray<BSTEventSink<MultiActivateUseRolloverEvent>*, BSTArrayHeapAllocator>
@@ -1018,7 +1018,7 @@ bool IsInArray(BSTEventSinkMultiActivateUseRolloverEventPtrArray& array, BSTEven
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_HUDRollover_8
+}   // namespace ns_IsInArray_BSTEventSink_MultiActivateUseRolloverEvent
 
 // @f4 0x140ab2a80
 namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_HUDRolloverStateEvent {
@@ -1033,20 +1033,20 @@ struct Source {
 };
 
 // The lazily created manager, the source it is built from, and the creator.
-extern Manager* BSTSingletonSDMBase_pinstanceS_235;
-extern Source* BSTSingletonSDMBase_pinstanceS_8;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_133[];
-Manager* BSTGlobalEvent_EventSource_ctor_HUDRollover(void* storage, void* source);
+extern Manager* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDRolloverStateEvent;
+extern Source* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDRolloverStateEvent[];
+Manager* BSTGlobalEvent_EventSource_ctor_HUDRolloverStateEvent(void* storage, void* source);
 void BSTEventSource_BSTValueRequestEvent_HUDRolloverStateEvent_Notify(void* items, void* item);
 
 // Add `item` to the manager, creating the manager on first use.
 void BSTGlobalEvent_Notify_BSTValueRequestEvent_HUDRolloverStateEvent(void* item)
 {
-    Manager* manager = BSTSingletonSDMBase_pinstanceS_235;
+    Manager* manager = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDRolloverStateEvent;
     if (manager == NULL)
     {
-        manager = BSTGlobalEvent_EventSource_ctor_HUDRollover(BSTSingletonSDMOpStaticBuffer_cBuffer_133, BSTSingletonSDMBase_pinstanceS_8->data);
-        BSTSingletonSDMBase_pinstanceS_235 = manager;
+        manager = BSTGlobalEvent_EventSource_ctor_HUDRolloverStateEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDRolloverStateEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->data);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDRolloverStateEvent = manager;
     }
     BSTEventSource_BSTValueRequestEvent_HUDRolloverStateEvent_Notify(manager->items, item);
 }
@@ -1067,48 +1067,48 @@ struct Owner {
     Part part;
 };
 
-extern Owner* BSTSingletonSDMBase_pinstanceS_237;
-extern Owner* BSTSingletonSDMBase_pinstanceS_8;
-extern Pool BSTSingletonSDMOpStaticBuffer_cBuffer_135;
-Owner* BSTGlobalEvent_EventSource_ctor_HUDRollover_2(Pool* pool, Part* part);
+extern Owner* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_MultiActivateUseRolloverEvent;
+extern Owner* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern Pool BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_MultiActivateUseRolloverEvent;
+Owner* BSTGlobalEvent_EventSource_ctor_MultiActivateUseRolloverEvent(Pool* pool, Part* part);
 void BSTEventSource_BSTValueRequestEvent_MultiActivateUseRolloverEvent_Notify(Part* part, Item* item);
 
 // Creates the global on first use, then hands it the item.
 void BSTGlobalEvent_Notify_BSTValueRequestEvent_MultiActivateUseRolloverEvent(Item* item)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_237)
-        BSTSingletonSDMBase_pinstanceS_237 = BSTGlobalEvent_EventSource_ctor_HUDRollover_2(&BSTSingletonSDMOpStaticBuffer_cBuffer_135, &BSTSingletonSDMBase_pinstanceS_8->part);
-    BSTEventSource_BSTValueRequestEvent_MultiActivateUseRolloverEvent_Notify(&BSTSingletonSDMBase_pinstanceS_237->part, item);
+    if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_MultiActivateUseRolloverEvent)
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_MultiActivateUseRolloverEvent = BSTGlobalEvent_EventSource_ctor_MultiActivateUseRolloverEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_MultiActivateUseRolloverEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->part);
+    BSTEventSource_BSTValueRequestEvent_MultiActivateUseRolloverEvent_Notify(&BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_MultiActivateUseRolloverEvent->part, item);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_MultiActivateUseRolloverEvent
 
 // @f4 0x140ab2c00
-namespace ns_BSTArray_ctor_HUDRollover {
+namespace ns_BSTArray_ctor_HUDRolloverStateEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_ctor_HUDRollover(Obj* self)
+Obj* BSTArray_ctor_HUDRolloverStateEvent(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_HUDRollover
+}   // namespace ns_BSTArray_ctor_HUDRolloverStateEvent
 
 // @f4 0x140ab2c20
-namespace ns_BSTArray_ctor_HUDRollover_2 {
+namespace ns_BSTArray_ctor_BSTValueRequestEvent_MultiActivateUseRolloverEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_ctor_HUDRollover_2(Obj* self)
+Obj* BSTArray_ctor_BSTValueRequestEvent_MultiActivateUseRolloverEvent(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_HUDRollover_2
+}   // namespace ns_BSTArray_ctor_BSTValueRequestEvent_MultiActivateUseRolloverEvent
 
 // @f4 0x140ab2c40
 namespace ns_BSTArray_BSTEventSink_HUDRolloverStateEvent_BSTArrayHeapAllocator_ctor {
@@ -1125,18 +1125,18 @@ Obj* BSTArray_BSTEventSink_HUDRolloverStateEvent_BSTArrayHeapAllocator_ctor(Obj*
 }   // namespace ns_BSTArray_BSTEventSink_HUDRolloverStateEvent_BSTArrayHeapAllocator_ctor
 
 // @f4 0x140ab2c60
-namespace ns_BSTArray_ctor_HUDRollover_3 {
+namespace ns_BSTArray_ctor_BSTEventSink_MultiActivateUseRolloverEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_ctor_HUDRollover_3(Obj* self)
+Obj* BSTArray_ctor_BSTEventSink_MultiActivateUseRolloverEvent(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_HUDRollover_3
+}   // namespace ns_BSTArray_ctor_BSTEventSink_MultiActivateUseRolloverEvent
 
 // @f4 0x140ab2ce0
 namespace ns_BSTEventSource_BSTValueRequestEvent_HUDRolloverStateEvent_ctor {
@@ -1311,27 +1311,27 @@ LockedLists140AB2E30::LockedLists140AB2E30() : flag(false)
 }   // namespace ns_BSTEventSource_MultiActivateUseRolloverEvent_ctor
 
 // @f4 0x140ab2ea0
-namespace ns_BSTOptional_ShowRolloverParameters_ctor_BSTOptional_ShowRolloverParameters {
+namespace ns_BSTOptional_ShowRolloverParameters_ctor_HUDRollover {
 // src: reasoned name. An optional value with its flag at +0x28.
 struct OptionalCopiedF28 {
     char value[0x28];  // 00
     bool present;       // 28
 };
 
-void ShowRolloverParameters_ctor_ShowRolloverParameters(OptionalCopiedF28* optional, const OptionalCopiedF28* other);  // copy-constructs the value
+void ShowRolloverParameters_ctor_HUDRollover(OptionalCopiedF28* optional, const OptionalCopiedF28* other);  // copy-constructs the value
 
 // src: reasoned name (one instance of an optional copy constructor template). Starts empty and copies the other
 // value when it holds one.
-OptionalCopiedF28* BSTOptional_ShowRolloverParameters_ctor_BSTOptional_ShowRolloverParameters(OptionalCopiedF28* optional, const OptionalCopiedF28* other)
+OptionalCopiedF28* BSTOptional_ShowRolloverParameters_ctor_HUDRollover(OptionalCopiedF28* optional, const OptionalCopiedF28* other)
 {
     optional->present = false;
     if (other->present) {
-        ShowRolloverParameters_ctor_ShowRolloverParameters(optional, other);
+        ShowRolloverParameters_ctor_HUDRollover(optional, other);
         optional->present = true;
     }
     return optional;
 }
-}   // namespace ns_BSTOptional_ShowRolloverParameters_ctor_BSTOptional_ShowRolloverParameters
+}   // namespace ns_BSTOptional_ShowRolloverParameters_ctor_HUDRollover
 
 // @f4 0x140ab30b0
 namespace ns_BSTValueEventSink_HUDRolloverStateEvent_ctor {
@@ -1372,13 +1372,13 @@ public: // members
 };
 
 // the value event source and the value request source this sink registers with, created on first use
-extern char* BSTSingletonSDMBase_pinstanceS_234;
-extern char* BSTSingletonSDMBase_pinstanceS_235;
-extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_132[];
-extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_133[];
-extern char* BSTSingletonSDMBase_pinstanceS_8;
+extern char* BSTSingletonSDMBase_pinstanceS_EventSource_HUDRolloverStateEvent;
+extern char* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDRolloverStateEvent;
+extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDRolloverStateEvent[];
+extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDRolloverStateEvent[];
+extern char* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 char* BSTGlobalEvent_EventSource_HUDRolloverStateEvent_ctor(void* storage, void* heap);
-char* BSTGlobalEvent_EventSource_ctor_HUDRollover(void* storage, void* heap);
+char* BSTGlobalEvent_EventSource_ctor_HUDRolloverStateEvent(void* storage, void* heap);
 // register the sink with the event source; queue the sink for the current value
 void BSTEventSource_HUDRolloverStateEvent_RegisterSink(void* source, BSTValueEventSink_HUDRolloverStateEvent* sink);
 void BSTEventSource_BSTValueRequestEvent_HUDRolloverStateEvent_Notify(void* source, BSTValueEventSink_HUDRolloverStateEvent** sink);
@@ -1386,17 +1386,17 @@ void BSTEventSource_BSTValueRequestEvent_HUDRolloverStateEvent_Notify(void* sour
 // src: RTTI: constructor of BSTValueEventSink<HUDRolloverStateEvent> (registers with the value event source)
 BSTValueEventSink_HUDRolloverStateEvent::BSTValueEventSink_HUDRolloverStateEvent()
 {
-    char* source = BSTSingletonSDMBase_pinstanceS_234;
+    char* source = BSTSingletonSDMBase_pinstanceS_EventSource_HUDRolloverStateEvent;
     if (!source) {
-        source = BSTGlobalEvent_EventSource_HUDRolloverStateEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_132, BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-        BSTSingletonSDMBase_pinstanceS_234 = source;
+        source = BSTGlobalEvent_EventSource_HUDRolloverStateEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDRolloverStateEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+        BSTSingletonSDMBase_pinstanceS_EventSource_HUDRolloverStateEvent = source;
     }
     BSTEventSource_HUDRolloverStateEvent_RegisterSink(source + 0x10, this);
     BSTValueEventSink_HUDRolloverStateEvent* self = this;
-    char* requests = BSTSingletonSDMBase_pinstanceS_235;
+    char* requests = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDRolloverStateEvent;
     if (!requests) {
-        requests = BSTGlobalEvent_EventSource_ctor_HUDRollover(BSTSingletonSDMOpStaticBuffer_cBuffer_133, BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-        BSTSingletonSDMBase_pinstanceS_235 = requests;
+        requests = BSTGlobalEvent_EventSource_ctor_HUDRolloverStateEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDRolloverStateEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDRolloverStateEvent = requests;
     }
     BSTEventSource_BSTValueRequestEvent_HUDRolloverStateEvent_Notify(requests + 0x10, &self);
 }
@@ -1441,13 +1441,13 @@ public: // members
 };
 
 // the value event source and the value request source this sink registers with, created on first use
-extern char* BSTSingletonSDMBase_pinstanceS_236;
-extern char* BSTSingletonSDMBase_pinstanceS_237;
-extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_134[];
-extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_135[];
-extern char* BSTSingletonSDMBase_pinstanceS_8;
+extern char* BSTSingletonSDMBase_pinstanceS_EventSource_MultiActivateUseRolloverEvent;
+extern char* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_MultiActivateUseRolloverEvent;
+extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_MultiActivateUseRolloverEvent[];
+extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_MultiActivateUseRolloverEvent[];
+extern char* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 char* BSTGlobalEvent_EventSource_MultiActivateUseRolloverEvent_ctor(void* storage, void* heap);
-char* BSTGlobalEvent_EventSource_ctor_HUDRollover_2(void* storage, void* heap);
+char* BSTGlobalEvent_EventSource_ctor_MultiActivateUseRolloverEvent(void* storage, void* heap);
 // register the sink with the event source; queue the sink for the current value
 void BSTEventSource_MultiActivateUseRolloverEvent_RegisterSink(void* source, BSTValueEventSink_MultiActivateUseRolloverEvent* sink);
 void BSTEventSource_BSTValueRequestEvent_MultiActivateUseRolloverEvent_Notify(void* source, BSTValueEventSink_MultiActivateUseRolloverEvent** sink);
@@ -1455,24 +1455,24 @@ void BSTEventSource_BSTValueRequestEvent_MultiActivateUseRolloverEvent_Notify(vo
 // src: RTTI: constructor of BSTValueEventSink<MultiActivateUseRolloverEvent> (registers with the value event source)
 BSTValueEventSink_MultiActivateUseRolloverEvent::BSTValueEventSink_MultiActivateUseRolloverEvent()
 {
-    char* source = BSTSingletonSDMBase_pinstanceS_236;
+    char* source = BSTSingletonSDMBase_pinstanceS_EventSource_MultiActivateUseRolloverEvent;
     if (!source) {
-        source = BSTGlobalEvent_EventSource_MultiActivateUseRolloverEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_134, BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-        BSTSingletonSDMBase_pinstanceS_236 = source;
+        source = BSTGlobalEvent_EventSource_MultiActivateUseRolloverEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_MultiActivateUseRolloverEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+        BSTSingletonSDMBase_pinstanceS_EventSource_MultiActivateUseRolloverEvent = source;
     }
     BSTEventSource_MultiActivateUseRolloverEvent_RegisterSink(source + 0x10, this);
     BSTValueEventSink_MultiActivateUseRolloverEvent* self = this;
-    char* requests = BSTSingletonSDMBase_pinstanceS_237;
+    char* requests = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_MultiActivateUseRolloverEvent;
     if (!requests) {
-        requests = BSTGlobalEvent_EventSource_ctor_HUDRollover_2(BSTSingletonSDMOpStaticBuffer_cBuffer_135, BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-        BSTSingletonSDMBase_pinstanceS_237 = requests;
+        requests = BSTGlobalEvent_EventSource_ctor_MultiActivateUseRolloverEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_MultiActivateUseRolloverEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_MultiActivateUseRolloverEvent = requests;
     }
     BSTEventSource_BSTValueRequestEvent_MultiActivateUseRolloverEvent_Notify(requests + 0x10, &self);
 }
 }   // namespace ns_BSTValueEventSink_MultiActivateUseRolloverEvent_ctor
 
 // @f4 0x140ab34f0
-namespace ns_BSTValueEventSink_BSTEventValueData_ctor_BSTValueEventSink_HUDRolloverStateEvent_BSTEventValueData {
+namespace ns_BSTValueEventSink_BSTEventValueData_ctor_HUDRolloverStateEvent {
 // src: reasoned name. An optional 0x28-byte value (flag at +0x28) followed by a byte at +0x30.
 struct OptionalWithByte_28_30 {
     char value[0x28];      // 00
@@ -1481,25 +1481,25 @@ struct OptionalWithByte_28_30 {
     uint8_t trailing;       // 30
 };
 
-void ShowRolloverParameters_ctor_ShowRolloverParameters(OptionalWithByte_28_30* optional, const OptionalWithByte_28_30* other);  // copy-constructs the value
+void ShowRolloverParameters_ctor_HUDRollover(OptionalWithByte_28_30* optional, const OptionalWithByte_28_30* other);  // copy-constructs the value
 
 // src: reasoned name (one instance of a copy constructor, written out as a free function). Copies the optional
 // value when the other has one, then the trailing byte; returns the copy.
-OptionalWithByte_28_30* BSTValueEventSink_BSTEventValueData_ctor_BSTValueEventSink_HUDRolloverStateEvent_BSTEventValueData(OptionalWithByte_28_30* optional, const OptionalWithByte_28_30* other)
+OptionalWithByte_28_30* BSTValueEventSink_BSTEventValueData_ctor_HUDRolloverStateEvent(OptionalWithByte_28_30* optional, const OptionalWithByte_28_30* other)
 {
     optional->present = false;
     if (other->present) {
-        ShowRolloverParameters_ctor_ShowRolloverParameters(optional, other);
+        ShowRolloverParameters_ctor_HUDRollover(optional, other);
         optional->present = true;
     }
     optional->trailing = other->trailing;
     return optional;
 }
-}   // namespace ns_BSTValueEventSink_BSTEventValueData_ctor_BSTValueEventSink_HUDRolloverStateEvent_BSTEventValueData
+}   // namespace ns_BSTValueEventSink_BSTEventValueData_ctor_HUDRolloverStateEvent
 
 // @f4 0x140ab3550
-namespace ns_ShowRolloverParameters_ctor_ShowRolloverParameters {
-void BSFixedString_ctor_BSFixedString(void* string, const void* other);  // the string's copy constructor
+namespace ns_ShowRolloverParameters_ctor_HUDRollover {
+void BSFixedString_ctor_2(void* string, const void* other);  // the string's copy constructor
 
 // src: reasoned name. A record of three BSFixedStrings, five flag bytes and a word.
 struct ThreeStringRecord {
@@ -1517,11 +1517,11 @@ struct ThreeStringRecord {
 
 // src: reasoned name (the record's copy constructor, written out). Copy-constructs the three strings and copies the rest member by
 // member; returns this.
-ThreeStringRecord* ShowRolloverParameters_ctor_ShowRolloverParameters(ThreeStringRecord* record, const ThreeStringRecord* other)
+ThreeStringRecord* ShowRolloverParameters_ctor_HUDRollover(ThreeStringRecord* record, const ThreeStringRecord* other)
 {
-    BSFixedString_ctor_BSFixedString(&record->first, &other->first);
-    BSFixedString_ctor_BSFixedString(&record->second, &other->second);
-    BSFixedString_ctor_BSFixedString(&record->third, &other->third);
+    BSFixedString_ctor_2(&record->first, &other->first);
+    BSFixedString_ctor_2(&record->second, &other->second);
+    BSFixedString_ctor_2(&record->third, &other->third);
     record->flag18 = other->flag18;
     record->flag19 = other->flag19;
     record->flag1a = other->flag1a;
@@ -1530,10 +1530,10 @@ ThreeStringRecord* ShowRolloverParameters_ctor_ShowRolloverParameters(ThreeStrin
     record->word20 = other->word20;
     return record;
 }
-}   // namespace ns_ShowRolloverParameters_ctor_ShowRolloverParameters
+}   // namespace ns_ShowRolloverParameters_ctor_HUDRollover
 
 // @f4 0x140ab35c0
-namespace ns_BSTArray_dtor_HUDRollover {
+namespace ns_BSTArray_dtor_HUDRolloverStateEvent {
 struct BSTEventSinkBSTValueRequestEventHUDRolloverStateEvent;  // BSTEventSink<BSTValueRequestEvent<HUDRolloverStateEvent>>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -1542,11 +1542,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<HUDRolloverStateEvent>>*, BSTArrayHeapAllocator>
 struct BSTEventSinkBSTValueRequestEventHUDRolloverStateEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_HUDRollover();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_HUDRolloverStateEvent();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkBSTValueRequestEventHUDRolloverStateEventPtrArray::BSTArray_dtor_HUDRollover()
+void BSTEventSinkBSTValueRequestEventHUDRolloverStateEventPtrArray::BSTArray_dtor_HUDRolloverStateEvent()
 {
     if (data) {
         Deallocate();
@@ -1555,10 +1555,10 @@ void BSTEventSinkBSTValueRequestEventHUDRolloverStateEventPtrArray::BSTArray_dto
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_HUDRollover
+}   // namespace ns_BSTArray_dtor_HUDRolloverStateEvent
 
 // @f4 0x140ab3600
-namespace ns_BSTArray_dtor_HUDRollover_2 {
+namespace ns_BSTArray_dtor_BSTValueRequestEvent_MultiActivateUseRolloverEvent {
 struct BSTEventSinkBSTValueRequestEventMultiActivateUseRolloverEvent;  // BSTEventSink<BSTValueRequestEvent<MultiActivateUseRolloverEvent>>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -1567,11 +1567,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<MultiActivateUseRolloverEvent>>*, BSTArrayHeapAllocator>
 struct BSTEventSinkBSTValueRequestEventMultiActivateUseRolloverEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_HUDRollover_2();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_BSTValueRequestEvent_MultiActivateUseRolloverEvent();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkBSTValueRequestEventMultiActivateUseRolloverEventPtrArray::BSTArray_dtor_HUDRollover_2()
+void BSTEventSinkBSTValueRequestEventMultiActivateUseRolloverEventPtrArray::BSTArray_dtor_BSTValueRequestEvent_MultiActivateUseRolloverEvent()
 {
     if (data) {
         Deallocate();
@@ -1580,7 +1580,7 @@ void BSTEventSinkBSTValueRequestEventMultiActivateUseRolloverEventPtrArray::BSTA
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_HUDRollover_2
+}   // namespace ns_BSTArray_dtor_BSTValueRequestEvent_MultiActivateUseRolloverEvent
 
 // @f4 0x140ab3640
 namespace ns_BSTArray_BSTEventSink_HUDRolloverStateEvent_BSTArrayHeapAllocator_dtor {
@@ -1608,7 +1608,7 @@ void BSTEventSinkHUDRolloverStateEventPtrArray::BSTArray_BSTEventSink_HUDRollove
 }   // namespace ns_BSTArray_BSTEventSink_HUDRolloverStateEvent_BSTArrayHeapAllocator_dtor
 
 // @f4 0x140ab3680
-namespace ns_BSTArray_dtor_HUDRollover_3 {
+namespace ns_BSTArray_dtor_BSTEventSink_MultiActivateUseRolloverEvent {
 struct BSTEventSinkMultiActivateUseRolloverEvent;  // BSTEventSink<MultiActivateUseRolloverEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -1617,11 +1617,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSTEventSink<MultiActivateUseRolloverEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkMultiActivateUseRolloverEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_HUDRollover_3();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_BSTEventSink_MultiActivateUseRolloverEvent();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkMultiActivateUseRolloverEventPtrArray::BSTArray_dtor_HUDRollover_3()
+void BSTEventSinkMultiActivateUseRolloverEventPtrArray::BSTArray_dtor_BSTEventSink_MultiActivateUseRolloverEvent()
 {
     if (data) {
         Deallocate();
@@ -1630,7 +1630,7 @@ void BSTEventSinkMultiActivateUseRolloverEventPtrArray::BSTArray_dtor_HUDRollove
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_HUDRollover_3
+}   // namespace ns_BSTArray_dtor_BSTEventSink_MultiActivateUseRolloverEvent
 
 // @f4 0x140ab3720
 namespace ns_BSTEventSource_BSTValueRequestEvent_HUDRolloverStateEvent_dtor {
@@ -1875,7 +1875,7 @@ struct BSTValueEventSink_MultiActivateUseRolloverEvent {
 extern const void* const BSTValueEventSink_MultiActivateUseRolloverEvent_vftable[];
 extern const void* const BSTEventSink_MultiActivateUseRolloverEvent_vftable[];
 // the value event source this sink registers with (null once it is gone); its BSTEventSource lives at +0x10
-extern char* BSTSingletonSDMBase_pinstanceS_236;
+extern char* BSTSingletonSDMBase_pinstanceS_EventSource_MultiActivateUseRolloverEvent;
 // BSTEventSource<MultiActivateUseRolloverEvent>::UnregisterSink
 void BSTEventSource_MultiActivateUseRolloverEvent_UnregisterSink(void* source, void* sink);
 
@@ -1883,8 +1883,8 @@ void BSTEventSource_MultiActivateUseRolloverEvent_UnregisterSink(void* source, v
 void DestroyBSTValueEventSink_MultiActivateUseRolloverEvent(BSTValueEventSink_MultiActivateUseRolloverEvent* sink)
 {
     sink->vtable = BSTValueEventSink_MultiActivateUseRolloverEvent_vftable;
-    if (BSTSingletonSDMBase_pinstanceS_236) {
-        BSTEventSource_MultiActivateUseRolloverEvent_UnregisterSink(BSTSingletonSDMBase_pinstanceS_236 + 0x10, sink);
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_MultiActivateUseRolloverEvent) {
+        BSTEventSource_MultiActivateUseRolloverEvent_UnregisterSink(BSTSingletonSDMBase_pinstanceS_EventSource_MultiActivateUseRolloverEvent + 0x10, sink);
     }
     bool& has = sink->hasValue;
     if (has) {
@@ -1895,33 +1895,33 @@ void DestroyBSTValueEventSink_MultiActivateUseRolloverEvent(BSTValueEventSink_Mu
 }   // namespace ns_BSTValueEventSink_MultiActivateUseRolloverEvent_dtor
 
 // @f4 0x140ab3b70
-namespace ns_BSTGlobalEvent_EventSource_dtor_HUDRollover {
+namespace ns_BSTGlobalEvent_EventSource_dtor_HUDRolloverStateEvent {
 // vftable of BSTEventSink<BSTGlobalEvent::KillSDMEvent>.  src: RTTI
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 // The event source's singleton pointer.
-extern void* BSTSingletonSDMBase_pinstanceS_235;
+extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDRolloverStateEvent;
 
-struct EventSource140ab3b70 {
+struct LocalEventSource {
     const void* const* vftable;  // 00
     char pad08[8];
     char source[0x50];           // 10
 
-    void BSTGlobalEvent_EventSource_dtor_HUDRollover();
+    void BSTGlobalEvent_EventSource_dtor_HUDRolloverStateEvent();
 };
 // BSTEventSource destructor.
 void BSTEventSource_BSTValueRequestEvent_HUDRolloverStateEvent_dtor(void* source);
 
 // BSTGlobalEvent::EventSource<...> destructor: destroy the source, become a KillSDMEvent sink, clear the singleton.
-void EventSource140ab3b70::BSTGlobalEvent_EventSource_dtor_HUDRollover()
+void LocalEventSource::BSTGlobalEvent_EventSource_dtor_HUDRolloverStateEvent()
 {
     BSTEventSource_BSTValueRequestEvent_HUDRolloverStateEvent_dtor(source);
     vftable = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_235 = NULL;
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDRolloverStateEvent = NULL;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_dtor_HUDRollover
+}   // namespace ns_BSTGlobalEvent_EventSource_dtor_HUDRolloverStateEvent
 
 // @f4 0x140ab3ba0
-namespace ns_BSTGlobalEvent_EventSource_dtor_HUDRollover_2 {
+namespace ns_BSTGlobalEvent_EventSource_dtor_MultiActivateUseRolloverEvent {
 namespace BSTGlobalEvent
 {
 // Event sent when singleton data managers shut down.  src: RTTI
@@ -1938,12 +1938,12 @@ public:
 
 class KillSDMListener;
 
-extern KillSDMListener* BSTSingletonSDMBase_pinstanceS_237;
+extern KillSDMListener* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_MultiActivateUseRolloverEvent;
 
 // Registers the listener as the single instance; clears the instance on destruction.
 struct ListenerSingleton
 {
-    ~ListenerSingleton() { BSTSingletonSDMBase_pinstanceS_237 = 0; }
+    ~ListenerSingleton() { BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_MultiActivateUseRolloverEvent = 0; }
 };
 
 struct ListenerData;
@@ -1962,31 +1962,31 @@ struct ListenerData
 class KillSDMListener : public ListenerSingleton, public BSTEventSink<BSTGlobalEvent::KillSDMEvent>
 {
 public:
-    void BSTGlobalEvent_EventSource_dtor_HUDRollover_2();
+    void BSTGlobalEvent_EventSource_dtor_MultiActivateUseRolloverEvent();
 
     void* unk08;        // 0x08
     ListenerData data;  // 0x10
 };
 
 // Destructor: tears down the listener state and the sink, then clears the instance pointer.
-void KillSDMListener::BSTGlobalEvent_EventSource_dtor_HUDRollover_2()
+void KillSDMListener::BSTGlobalEvent_EventSource_dtor_MultiActivateUseRolloverEvent()
 {
     this->KillSDMListener::~KillSDMListener();
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_dtor_HUDRollover_2
+}   // namespace ns_BSTGlobalEvent_EventSource_dtor_MultiActivateUseRolloverEvent
 
 // @f4 0x140ab3bd0
 namespace ns_BSTGlobalEvent_EventSource_HUDRolloverStateEvent_dtor {
 struct RegisteredObject { const void* dispatch; void* state; unsigned char cleanupMember; };
 void BSTEventSource_HUDRolloverStateEvent_dtor(void* member);
 extern const char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
-extern void* BSTSingletonSDMBase_pinstanceS_234;
+extern void* BSTSingletonSDMBase_pinstanceS_EventSource_HUDRolloverStateEvent;
 
 void BSTGlobalEvent_EventSource_HUDRolloverStateEvent_dtor(RegisteredObject* self)
 {
     BSTEventSource_HUDRolloverStateEvent_dtor(&self->cleanupMember);
     self->dispatch = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_234 = nullptr;
+    BSTSingletonSDMBase_pinstanceS_EventSource_HUDRolloverStateEvent = nullptr;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_HUDRolloverStateEvent_dtor
 
@@ -1995,18 +1995,18 @@ namespace ns_BSTGlobalEvent_EventSource_MultiActivateUseRolloverEvent_dtor {
 struct RegisteredObject { const void* dispatch; void* state; unsigned char cleanupMember; };
 void BSTEventSource_MultiActivateUseRolloverEvent_dtor(void* member);
 extern const char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
-extern void* BSTSingletonSDMBase_pinstanceS_236;
+extern void* BSTSingletonSDMBase_pinstanceS_EventSource_MultiActivateUseRolloverEvent;
 
 void BSTGlobalEvent_EventSource_MultiActivateUseRolloverEvent_dtor(RegisteredObject* self)
 {
     BSTEventSource_MultiActivateUseRolloverEvent_dtor(&self->cleanupMember);
     self->dispatch = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_236 = nullptr;
+    BSTSingletonSDMBase_pinstanceS_EventSource_MultiActivateUseRolloverEvent = nullptr;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_MultiActivateUseRolloverEvent_dtor
 
 // @f4 0x140ab3c30
-namespace ns_BSTValueEventSink_BSTEventValueData_dtor_HUDRollover {
+namespace ns_BSTValueEventSink_BSTEventValueData_dtor_HUDRolloverStateEvent {
 void BSFixedString_dtor(void* string);  // BSFixedString's destructor (releases the handle)
 
 // src: reasoned name. An optional value of three BSFixedStrings with its flag at +0x28.
@@ -2020,7 +2020,7 @@ struct OptionalThreeStringsF28 {
 
 // src: reasoned name (one instance of an optional reset template). Releases the strings last to first and clears
 // the flag.
-void BSTValueEventSink_BSTEventValueData_dtor_HUDRollover(OptionalThreeStringsF28* optional)
+void BSTValueEventSink_BSTEventValueData_dtor_HUDRolloverStateEvent(OptionalThreeStringsF28* optional)
 {
     if (optional->present) {
         BSFixedString_dtor(&optional->third);
@@ -2029,7 +2029,7 @@ void BSTValueEventSink_BSTEventValueData_dtor_HUDRollover(OptionalThreeStringsF2
         optional->present = false;
     }
 }
-}   // namespace ns_BSTValueEventSink_BSTEventValueData_dtor_HUDRollover
+}   // namespace ns_BSTValueEventSink_BSTEventValueData_dtor_HUDRolloverStateEvent
 
 // @f4 0x140ab3c80
 namespace ns_HUDRollover_dtor {
@@ -2136,12 +2136,12 @@ public:
 
 template <> BSTValueEventSink<HUDRolloverStateEvent>::~BSTValueEventSink() throw();
 
-extern BSTGlobalEventSource<MultiActivateUseRolloverEvent> *BSTSingletonSDMBase_pinstanceS_236;
-extern BSTGlobalEventSource<ControlsRemappedEvent> *BSTSingletonSDMBase_pinstanceS_219;
-extern BSTGlobalEventSource<HUDRolloverIsCrime> *BSTSingletonSDMBase_pinstanceS_146;
-template <> inline BSTGlobalEventSource<MultiActivateUseRolloverEvent> *GetGlobalEventSource() throw() { return BSTSingletonSDMBase_pinstanceS_236; }
-template <> inline BSTGlobalEventSource<ControlsRemappedEvent> *GetGlobalEventSource() throw() { return BSTSingletonSDMBase_pinstanceS_219; }
-template <> inline BSTGlobalEventSource<HUDRolloverIsCrime> *GetGlobalEventSource() throw() { return BSTSingletonSDMBase_pinstanceS_146; }
+extern BSTGlobalEventSource<MultiActivateUseRolloverEvent> *BSTSingletonSDMBase_pinstanceS_EventSource_MultiActivateUseRolloverEvent;
+extern BSTGlobalEventSource<ControlsRemappedEvent> *BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent;
+extern BSTGlobalEventSource<HUDRolloverIsCrime> *BSTSingletonSDMBase_pinstanceS_EventSource_HUDRolloverIsCrime;
+template <> inline BSTGlobalEventSource<MultiActivateUseRolloverEvent> *GetGlobalEventSource() throw() { return BSTSingletonSDMBase_pinstanceS_EventSource_MultiActivateUseRolloverEvent; }
+template <> inline BSTGlobalEventSource<ControlsRemappedEvent> *GetGlobalEventSource() throw() { return BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent; }
+template <> inline BSTGlobalEventSource<HUDRolloverIsCrime> *GetGlobalEventSource() throw() { return BSTSingletonSDMBase_pinstanceS_EventSource_HUDRolloverIsCrime; }
 
 class HUDComponentBase : public BSGFxDisplayObject, public BSTEventSink<ApplyColorUpdateEvent> {
 public:
@@ -2194,7 +2194,7 @@ void ShowRolloverParameters_dtor(ThreePartRecord_0_8_10* record)
 // @f4 0x140ab3e40
 namespace ns_BSTOptional_ShowRolloverParameters_operator_assign {
 uint64_t BSFixedString_dtor(uint64_t);
-uint64_t ShowRolloverParameters_ctor_ShowRolloverParameters();
+uint64_t ShowRolloverParameters_ctor_HUDRollover();
 uint64_t ShowRolloverParameters_operator_assign();
 
 uint64_t BSTOptional_ShowRolloverParameters_operator_assign(uint64_t arg1, uint64_t arg2)
@@ -2207,7 +2207,7 @@ uint64_t BSTOptional_ShowRolloverParameters_operator_assign(uint64_t arg1, uint6
             if (!(value201 == 0)) {
                 ShowRolloverParameters_operator_assign();
             } else {
-                ShowRolloverParameters_ctor_ShowRolloverParameters();
+                ShowRolloverParameters_ctor_HUDRollover();
                 *reinterpret_cast<uint8_t*>(arg1 + 0x28) = 1;
             }
         } else {
@@ -2227,7 +2227,7 @@ uint64_t BSTOptional_ShowRolloverParameters_operator_assign(uint64_t arg1, uint6
 
 // @f4 0x140ab3ee0
 namespace ns_ShowRolloverParameters_operator_assign {
-void BSFixedString_operator_assign_BSFixedString(void* string, const void* other);  // the string's assignment
+void BSFixedString_operator_assign(void* string, const void* other);  // the string's assignment
 
 // src: reasoned name. A record of three BSFixedStrings, five flag bytes and a word.
 struct ThreeStringRecord {
@@ -2247,9 +2247,9 @@ struct ThreeStringRecord {
 // member; returns this.
 ThreeStringRecord* ShowRolloverParameters_operator_assign(ThreeStringRecord* record, const ThreeStringRecord* other)
 {
-    BSFixedString_operator_assign_BSFixedString(&record->first, &other->first);
-    BSFixedString_operator_assign_BSFixedString(&record->second, &other->second);
-    BSFixedString_operator_assign_BSFixedString(&record->third, &other->third);
+    BSFixedString_operator_assign(&record->first, &other->first);
+    BSFixedString_operator_assign(&record->second, &other->second);
+    BSFixedString_operator_assign(&record->third, &other->third);
     record->flag18 = other->flag18;
     record->flag19 = other->flag19;
     record->flag1a = other->flag1a;
@@ -2394,7 +2394,7 @@ public:
     uint32_t value;
 };
 
-extern BSTValueEventSourceSingleton<MultiActivateUseRolloverEvent>* BSTSingletonSDMBase_pinstanceS_236;  // the event's value source
+extern BSTValueEventSourceSingleton<MultiActivateUseRolloverEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_MultiActivateUseRolloverEvent;  // the event's value source
 
 void BSTEventSource_MultiActivateUseRolloverEvent_UnregisterSink(void* eventSource, void* sink) throw();  // removes the sink from the event source
 
@@ -2402,8 +2402,8 @@ void BSTEventSource_MultiActivateUseRolloverEvent_UnregisterSink(void* eventSour
 template <>
 inline BSTValueEventSink<MultiActivateUseRolloverEvent>::~BSTValueEventSink()
 {
-    if (BSTSingletonSDMBase_pinstanceS_236) {
-        BSTEventSource_MultiActivateUseRolloverEvent_UnregisterSink(BSTSingletonSDMBase_pinstanceS_236->eventSource, this);
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_MultiActivateUseRolloverEvent) {
+        BSTEventSource_MultiActivateUseRolloverEvent_UnregisterSink(BSTSingletonSDMBase_pinstanceS_EventSource_MultiActivateUseRolloverEvent->eventSource, this);
     }
     if (hasValue) {
         hasValue = false;
@@ -2426,8 +2426,8 @@ BSTValueEventSink<MultiActivateUseRolloverEvent>* BSTValueEventSink_MultiActivat
 }   // namespace ns_BSTValueEventSink_MultiActivateUseRolloverEvent_scalar_deleting_dtor
 
 // @f4 0x140ab41d0
-namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDRollover {
-extern void* BSTSingletonSDMBase_pinstanceS_235;
+namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDRolloverStateEvent {
+extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDRolloverStateEvent;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_BSTValueRequestEvent_HUDRolloverStateEvent_dtor(void* object);
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -2439,7 +2439,7 @@ void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventHUDRolloverStateEvent(void* object, uint32_t flags) {
     BSTEventSource_BSTValueRequestEvent_HUDRolloverStateEvent_dtor(static_cast<unsigned char*>(object) + 0x10);
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_235 = nullptr;
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDRolloverStateEvent = nullptr;
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2448,15 +2448,15 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventHUDRolloverStateEvent(v
     }
     return object;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDRollover
+}   // namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDRolloverStateEvent
 
 // @f4 0x140ab4240
-namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDRollover_2 {
+namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_BSTValueRequestEvent_MultiActivateUseRolloverEvent {
 class RolloverEventSource;
 class RolloverEventListeners;
 class MemoryManager;
 
-extern RolloverEventSource* BSTSingletonSDMBase_pinstanceS_237;
+extern RolloverEventSource* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_MultiActivateUseRolloverEvent;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -2471,7 +2471,7 @@ RolloverEventSource* DestroyMultiActivateRolloverSource(RolloverEventSource* sou
     unsigned char* storage = reinterpret_cast<unsigned char*>(source);
     BSTEventSource_BSTValueRequestEvent_MultiActivateUseRolloverEvent_dtor(reinterpret_cast<RolloverEventListeners*>(storage + 0x10));
     *reinterpret_cast<const void* const**>(storage) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_237 = nullptr;
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_MultiActivateUseRolloverEvent = nullptr;
 
     if ((flags & 1) != 0) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -2481,7 +2481,7 @@ RolloverEventSource* DestroyMultiActivateRolloverSource(RolloverEventSource* sou
     }
     return source;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDRollover_2
+}   // namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_BSTValueRequestEvent_MultiActivateUseRolloverEvent
 
 // @f4 0x140ab42b0
 namespace ns_BSTGlobalEvent_EventSource_HUDRolloverStateEvent_scalar_deleting_dtor {
@@ -2495,25 +2495,25 @@ void MemoryManager_UpdateInitState(void* heap, int* state);
 void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
 
 // The event source's singleton pointer.
-extern void* BSTSingletonSDMBase_pinstanceS_234;
+extern void* BSTSingletonSDMBase_pinstanceS_EventSource_HUDRolloverStateEvent;
 
-struct EventSource140ab42b0 {
+struct LocalEventSource {
     const void* const* vftable;  // 00
     char pad08[8];
     char source[0x50];           // 10 (BSTEventSource)
 
-    EventSource140ab42b0* BSTGlobalEvent_EventSource_HUDRolloverStateEvent_scalar_deleting_dtor(uint32_t flags);
+    LocalEventSource* BSTGlobalEvent_EventSource_HUDRolloverStateEvent_scalar_deleting_dtor(uint32_t flags);
 };
 // BSTEventSource destructor.
 void BSTEventSource_HUDRolloverStateEvent_dtor(void* source);
 
 // src: RTTI - BSTGlobalEvent::EventSource<BSTValueRequestEvent<ExperienceMeterDisplayEvent> >, virtual function
 // slot 0: scalar deleting destructor; clears the singleton.
-EventSource140ab42b0* EventSource140ab42b0::BSTGlobalEvent_EventSource_HUDRolloverStateEvent_scalar_deleting_dtor(uint32_t flags)
+LocalEventSource* LocalEventSource::BSTGlobalEvent_EventSource_HUDRolloverStateEvent_scalar_deleting_dtor(uint32_t flags)
 {
     BSTEventSource_HUDRolloverStateEvent_dtor(source);
     vftable = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_234 = NULL;
+    BSTSingletonSDMBase_pinstanceS_EventSource_HUDRolloverStateEvent = NULL;
     if (flags & 1)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -2527,8 +2527,8 @@ EventSource140ab42b0* EventSource140ab42b0::BSTGlobalEvent_EventSource_HUDRollov
 }   // namespace ns_BSTGlobalEvent_EventSource_HUDRolloverStateEvent_scalar_deleting_dtor
 
 // @f4 0x140ab4320
-namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDRollover_3 {
-extern void* BSTSingletonSDMBase_pinstanceS_236;
+namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_MultiActivateUseRolloverEvent {
+extern void* BSTSingletonSDMBase_pinstanceS_EventSource_MultiActivateUseRolloverEvent;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_MultiActivateUseRolloverEvent_dtor(void* object);
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -2540,7 +2540,7 @@ void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 void* DeleteEventSourceOfMultiActivateUseRolloverEvent(void* object, uint32_t flags) {
     BSTEventSource_MultiActivateUseRolloverEvent_dtor(static_cast<unsigned char*>(object) + 0x10);
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_236 = nullptr;
+    BSTSingletonSDMBase_pinstanceS_EventSource_MultiActivateUseRolloverEvent = nullptr;
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2549,7 +2549,7 @@ void* DeleteEventSourceOfMultiActivateUseRolloverEvent(void* object, uint32_t fl
     }
     return object;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDRollover_3
+}   // namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_MultiActivateUseRolloverEvent
 
 // @f4 0x140ab4390
 namespace ns_HUDRollover_scalar_deleting_dtor {
@@ -2610,7 +2610,7 @@ void* ShowRolloverParameters_scalar_deleting_dtor(Object* apArg1, int apArg2)
 }   // namespace ns_ShowRolloverParameters_scalar_deleting_dtor
 
 // @f4 0x140ab4460
-namespace ns_BSTArray_Add_BSTEventSink_BSTValueRequestEvent_HUDRolloverStateEvent {
+namespace ns_BSTArray_Add_HUDRolloverStateEvent {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
@@ -2618,7 +2618,7 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_BSTEventSink_BSTValueRequestEvent_HUDRolloverStateEvent(PointerArray* array, void* const& item) {
+uint32_t BSTArray_Add_HUDRolloverStateEvent(PointerArray* array, void* const& item) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
@@ -2630,10 +2630,10 @@ uint32_t BSTArray_Add_BSTEventSink_BSTValueRequestEvent_HUDRolloverStateEvent(Po
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSTEventSink_BSTValueRequestEvent_HUDRolloverStateEvent
+}   // namespace ns_BSTArray_Add_HUDRolloverStateEvent
 
 // @f4 0x140ab44c0
-namespace ns_BSTArray_Add_HUDRollover {
+namespace ns_BSTArray_Add_BSTValueRequestEvent_MultiActivateUseRolloverEvent {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
@@ -2641,7 +2641,7 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_HUDRollover(PointerArray* array, void* const& item) {
+uint32_t BSTArray_Add_BSTValueRequestEvent_MultiActivateUseRolloverEvent(PointerArray* array, void* const& item) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
@@ -2653,7 +2653,7 @@ uint32_t BSTArray_Add_HUDRollover(PointerArray* array, void* const& item) {
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_HUDRollover
+}   // namespace ns_BSTArray_Add_BSTValueRequestEvent_MultiActivateUseRolloverEvent
 
 // @f4 0x140ab4520
 namespace ns_BSTArray_BSTEventSink_HUDRolloverStateEvent_BSTArrayHeapAllocator_Add {
@@ -2702,7 +2702,7 @@ uint32_t BSTArray_Add_BSTEventSink_MultiActivateUseRolloverEvent(PointerArray* a
 }   // namespace ns_BSTArray_Add_BSTEventSink_MultiActivateUseRolloverEvent
 
 // @f4 0x140ab45e0
-namespace ns_BSTArray_AddUninitialized_HUDRollover {
+namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_HUDRolloverStateEvent {
 struct BSTEventSinkBSTValueRequestEventHUDRolloverStateEvent;  // BSTEventSink<BSTValueRequestEvent<HUDRolloverStateEvent>>
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<HUDRolloverStateEvent>>*, BSTArrayHeapAllocator>
@@ -2717,10 +2717,10 @@ uint32_t BSTEventSinkBSTValueRequestEventHUDRolloverStateEventPtrArray::AddUnini
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBSTValueRequestEventHUDRolloverStateEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_HUDRollover
+}   // namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_HUDRolloverStateEvent
 
 // @f4 0x140ab4620
-namespace ns_BSTArray_AddUninitialized_HUDRollover_2 {
+namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_MultiActivateUseRolloverEvent {
 struct BSTEventSinkBSTValueRequestEventMultiActivateUseRolloverEvent;  // BSTEventSink<BSTValueRequestEvent<MultiActivateUseRolloverEvent>>
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<MultiActivateUseRolloverEvent>>*, BSTArrayHeapAllocator>
@@ -2735,10 +2735,10 @@ uint32_t BSTEventSinkBSTValueRequestEventMultiActivateUseRolloverEventPtrArray::
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBSTValueRequestEventMultiActivateUseRolloverEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_HUDRollover_2
+}   // namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_MultiActivateUseRolloverEvent
 
 // @f4 0x140ab4660
-namespace ns_BSTArray_AddUninitialized_HUDRollover_3 {
+namespace ns_BSTArray_AddUninitialized_BSTEventSink_HUDRolloverStateEvent {
 struct BSTEventSinkHUDRolloverStateEvent;  // BSTEventSink<HUDRolloverStateEvent>
 
 // BSTArray<BSTEventSink<HUDRolloverStateEvent>*, BSTArrayHeapAllocator>
@@ -2753,10 +2753,10 @@ uint32_t BSTEventSinkHUDRolloverStateEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkHUDRolloverStateEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_HUDRollover_3
+}   // namespace ns_BSTArray_AddUninitialized_BSTEventSink_HUDRolloverStateEvent
 
 // @f4 0x140ab46a0
-namespace ns_BSTArray_AddUninitialized_HUDRollover_4 {
+namespace ns_BSTArray_AddUninitialized_BSTEventSink_MultiActivateUseRolloverEvent {
 struct BSTEventSinkMultiActivateUseRolloverEvent;  // BSTEventSink<MultiActivateUseRolloverEvent>
 
 // BSTArray<BSTEventSink<MultiActivateUseRolloverEvent>*, BSTArrayHeapAllocator>
@@ -2771,10 +2771,10 @@ uint32_t BSTEventSinkMultiActivateUseRolloverEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkMultiActivateUseRolloverEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_HUDRollover_4
+}   // namespace ns_BSTArray_AddUninitialized_BSTEventSink_MultiActivateUseRolloverEvent
 
 // @f4 0x140ab46e0
-namespace ns_BSTArray_Clear_HUDRollover {
+namespace ns_BSTArray_Clear_HUDRolloverStateEvent {
 struct BSTEventSinkBSTValueRequestEventHUDRolloverStateEvent;  // BSTEventSink<BSTValueRequestEvent<HUDRolloverStateEvent>>
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<HUDRolloverStateEvent>>*, BSTArrayHeapAllocator>
@@ -2792,10 +2792,10 @@ void BSTEventSinkBSTValueRequestEventHUDRolloverStateEventPtrArray::Clear(bool f
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_HUDRollover
+}   // namespace ns_BSTArray_Clear_HUDRolloverStateEvent
 
 // @f4 0x140ab4710
-namespace ns_BSTArray_Clear_HUDRollover_2 {
+namespace ns_BSTArray_Clear_BSTValueRequestEvent_MultiActivateUseRolloverEvent {
 struct BSTEventSinkBSTValueRequestEventMultiActivateUseRolloverEvent;  // BSTEventSink<BSTValueRequestEvent<MultiActivateUseRolloverEvent>>
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<MultiActivateUseRolloverEvent>>*, BSTArrayHeapAllocator>
@@ -2813,7 +2813,7 @@ void BSTEventSinkBSTValueRequestEventMultiActivateUseRolloverEventPtrArray::Clea
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_HUDRollover_2
+}   // namespace ns_BSTArray_Clear_BSTValueRequestEvent_MultiActivateUseRolloverEvent
 
 // @f4 0x140ab4740
 namespace ns_BSTArray_BSTEventSink_HUDRolloverStateEvent_BSTArrayHeapAllocator_Clear {
@@ -2837,7 +2837,7 @@ void BSTEventSinkHUDRolloverStateEventPtrArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_BSTEventSink_HUDRolloverStateEvent_BSTArrayHeapAllocator_Clear
 
 // @f4 0x140ab4770
-namespace ns_BSTArray_Clear_HUDRollover_3 {
+namespace ns_BSTArray_Clear_BSTEventSink_MultiActivateUseRolloverEvent {
 struct BSTEventSinkMultiActivateUseRolloverEvent;  // BSTEventSink<MultiActivateUseRolloverEvent>
 
 // BSTArray<BSTEventSink<MultiActivateUseRolloverEvent>*, BSTArrayHeapAllocator>
@@ -2855,7 +2855,7 @@ void BSTEventSinkMultiActivateUseRolloverEventPtrArray::Clear(bool freeMemory)
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_HUDRollover_3
+}   // namespace ns_BSTArray_Clear_BSTEventSink_MultiActivateUseRolloverEvent
 
 // @f4 0x140ab47a0
 namespace ns_BSTOptional_ShowRolloverParameters_ClearValue {
@@ -2891,14 +2891,14 @@ struct OptionalPlacedF28 {
     bool present;       // 28
 };
 
-void ShowRolloverParameters_ctor_ShowRolloverParameters(OptionalPlacedF28* optional);  // constructs the value in place
+void ShowRolloverParameters_ctor_HUDRollover(OptionalPlacedF28* optional);  // constructs the value in place
 
 // src: reasoned name (one instance of an optional emplace template, written out). Constructs the value in place
 // (the placement new skips a null target) and marks it held.
 void BSTOptional_ShowRolloverParameters_Create(OptionalPlacedF28* optional)
 {
     if (optional) {
-        ShowRolloverParameters_ctor_ShowRolloverParameters(optional);
+        ShowRolloverParameters_ctor_HUDRollover(optional);
     }
     optional->present = true;
 }
@@ -2929,14 +2929,14 @@ void BSTOptional_ShowRolloverParameters_DestructValue(OptionalThreeStrings* opti
 }   // namespace ns_BSTOptional_ShowRolloverParameters_DestructValue
 
 // @f4 0x140ab49c0
-namespace ns_BSTSingletonSDM_KillSDM_HUDRollover {
+namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_HUDRolloverStateEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDRolloverStateEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventHUDRolloverStateEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceBSTValueRequestEventHUDRolloverStateEvent();
 };
 
-extern BSTGlobalEvent_EventSourceBSTValueRequestEventHUDRolloverStateEvent* BSTSingletonSDMBase_pinstanceS_235_global;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceBSTValueRequestEventHUDRolloverStateEvent* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDRolloverStateEvent_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDRolloverStateEvent>>,BSTSingletonSDMOpStaticBuffer>
 struct BSTGlobalEvent_EventSourceBSTValueRequestEventHUDRolloverStateEventSDM {
@@ -2947,22 +2947,22 @@ struct BSTGlobalEvent_EventSourceBSTValueRequestEventHUDRolloverStateEventSDM {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceBSTValueRequestEventHUDRolloverStateEventSDM::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_235_global) {
-        BSTSingletonSDMBase_pinstanceS_235_global->~BSTGlobalEvent_EventSourceBSTValueRequestEventHUDRolloverStateEvent();
-        BSTSingletonSDMBase_pinstanceS_235_global = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDRolloverStateEvent_global) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDRolloverStateEvent_global->~BSTGlobalEvent_EventSourceBSTValueRequestEventHUDRolloverStateEvent();
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDRolloverStateEvent_global = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDM_KillSDM_HUDRollover
+}   // namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_HUDRolloverStateEvent
 
 // @f4 0x140ab49f0
-namespace ns_BSTSingletonSDM_KillSDM_HUDRollover_2 {
+namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_MultiActivateUseRolloverEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<MultiActivateUseRolloverEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventMultiActivateUseRolloverEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceBSTValueRequestEventMultiActivateUseRolloverEvent();
 };
 
-extern BSTGlobalEvent_EventSourceBSTValueRequestEventMultiActivateUseRolloverEvent* BSTSingletonSDMBase_pinstanceS_237_global;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceBSTValueRequestEventMultiActivateUseRolloverEvent* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_MultiActivateUseRolloverEvent_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<MultiActivateUseRolloverEvent>>,BSTSingletonSDMOpStaticBuffer>
 struct BSTGlobalEvent_EventSourceBSTValueRequestEventMultiActivateUseRolloverEventSDM {
@@ -2973,22 +2973,22 @@ struct BSTGlobalEvent_EventSourceBSTValueRequestEventMultiActivateUseRolloverEve
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceBSTValueRequestEventMultiActivateUseRolloverEventSDM::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_237_global) {
-        BSTSingletonSDMBase_pinstanceS_237_global->~BSTGlobalEvent_EventSourceBSTValueRequestEventMultiActivateUseRolloverEvent();
-        BSTSingletonSDMBase_pinstanceS_237_global = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_MultiActivateUseRolloverEvent_global) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_MultiActivateUseRolloverEvent_global->~BSTGlobalEvent_EventSourceBSTValueRequestEventMultiActivateUseRolloverEvent();
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_MultiActivateUseRolloverEvent_global = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDM_KillSDM_HUDRollover_2
+}   // namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_MultiActivateUseRolloverEvent
 
 // @f4 0x140ab4a20
-namespace ns_BSTSingletonSDM_KillSDM_HUDRollover_3 {
+namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_HUDRolloverStateEvent {
 // BSTGlobalEvent::EventSource<HUDRolloverStateEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceHUDRolloverStateEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceHUDRolloverStateEvent();
 };
 
-extern BSTGlobalEvent_EventSourceHUDRolloverStateEvent* BSTSingletonSDMBase_pinstanceS_234_global;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceHUDRolloverStateEvent* BSTSingletonSDMBase_pinstanceS_EventSource_HUDRolloverStateEvent_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<BSTGlobalEvent::EventSource<HUDRolloverStateEvent>,BSTSingletonSDMOpStaticBuffer>
 struct BSTGlobalEvent_EventSourceHUDRolloverStateEventSDM {
@@ -2999,22 +2999,22 @@ struct BSTGlobalEvent_EventSourceHUDRolloverStateEventSDM {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceHUDRolloverStateEventSDM::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_234_global) {
-        BSTSingletonSDMBase_pinstanceS_234_global->~BSTGlobalEvent_EventSourceHUDRolloverStateEvent();
-        BSTSingletonSDMBase_pinstanceS_234_global = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_HUDRolloverStateEvent_global) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_HUDRolloverStateEvent_global->~BSTGlobalEvent_EventSourceHUDRolloverStateEvent();
+        BSTSingletonSDMBase_pinstanceS_EventSource_HUDRolloverStateEvent_global = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDM_KillSDM_HUDRollover_3
+}   // namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_HUDRolloverStateEvent
 
 // @f4 0x140ab4a50
-namespace ns_BSTSingletonSDM_KillSDM_HUDRollover_4 {
+namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_MultiActivateUseRolloverEvent {
 // BSTGlobalEvent::EventSource<MultiActivateUseRolloverEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceMultiActivateUseRolloverEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceMultiActivateUseRolloverEvent();
 };
 
-extern BSTGlobalEvent_EventSourceMultiActivateUseRolloverEvent* BSTSingletonSDMBase_pinstanceS_236_global;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceMultiActivateUseRolloverEvent* BSTSingletonSDMBase_pinstanceS_EventSource_MultiActivateUseRolloverEvent_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<BSTGlobalEvent::EventSource<MultiActivateUseRolloverEvent>,BSTSingletonSDMOpStaticBuffer>
 struct BSTGlobalEvent_EventSourceMultiActivateUseRolloverEventSDM {
@@ -3025,22 +3025,22 @@ struct BSTGlobalEvent_EventSourceMultiActivateUseRolloverEventSDM {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceMultiActivateUseRolloverEventSDM::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_236_global) {
-        BSTSingletonSDMBase_pinstanceS_236_global->~BSTGlobalEvent_EventSourceMultiActivateUseRolloverEvent();
-        BSTSingletonSDMBase_pinstanceS_236_global = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_MultiActivateUseRolloverEvent_global) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_MultiActivateUseRolloverEvent_global->~BSTGlobalEvent_EventSourceMultiActivateUseRolloverEvent();
+        BSTSingletonSDMBase_pinstanceS_EventSource_MultiActivateUseRolloverEvent_global = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDM_KillSDM_HUDRollover_4
+}   // namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_MultiActivateUseRolloverEvent
 
 // @f4 0x140ab4a80
-namespace ns_BSTSingletonSDMBase_KillSDM_HUDRollover {
+namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_HUDRolloverStateEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDRolloverStateEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventHUDRolloverStateEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceBSTValueRequestEventHUDRolloverStateEvent();
 };
 
-extern BSTGlobalEvent_EventSourceBSTValueRequestEventHUDRolloverStateEvent* BSTSingletonSDMBase_pinstanceS_235_global;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceBSTValueRequestEventHUDRolloverStateEvent* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDRolloverStateEvent_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDRolloverStateEvent>>,BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDRolloverStateEvent>>>>>
 struct BSTGlobalEvent_EventSourceBSTValueRequestEventHUDRolloverStateEventSDMBase {
@@ -3051,22 +3051,22 @@ struct BSTGlobalEvent_EventSourceBSTValueRequestEventHUDRolloverStateEventSDMBas
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceBSTValueRequestEventHUDRolloverStateEventSDMBase::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_235_global) {
-        BSTSingletonSDMBase_pinstanceS_235_global->~BSTGlobalEvent_EventSourceBSTValueRequestEventHUDRolloverStateEvent();
-        BSTSingletonSDMBase_pinstanceS_235_global = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDRolloverStateEvent_global) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDRolloverStateEvent_global->~BSTGlobalEvent_EventSourceBSTValueRequestEventHUDRolloverStateEvent();
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDRolloverStateEvent_global = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_HUDRollover
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_HUDRolloverStateEvent
 
 // @f4 0x140ab4ab0
-namespace ns_BSTSingletonSDMBase_KillSDM_HUDRollover_2 {
+namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_MultiActivateUseRolloverEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<MultiActivateUseRolloverEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventMultiActivateUseRolloverEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceBSTValueRequestEventMultiActivateUseRolloverEvent();
 };
 
-extern BSTGlobalEvent_EventSourceBSTValueRequestEventMultiActivateUseRolloverEvent* BSTSingletonSDMBase_pinstanceS_237_global;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceBSTValueRequestEventMultiActivateUseRolloverEvent* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_MultiActivateUseRolloverEvent_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<BSTValueRequestEvent<MultiActivateUseRolloverEvent>>,BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BSTValueRequestEvent<MultiActivateUseRolloverEvent>>>>>
 struct BSTGlobalEvent_EventSourceBSTValueRequestEventMultiActivateUseRolloverEventSDMBase {
@@ -3077,22 +3077,22 @@ struct BSTGlobalEvent_EventSourceBSTValueRequestEventMultiActivateUseRolloverEve
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceBSTValueRequestEventMultiActivateUseRolloverEventSDMBase::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_237_global) {
-        BSTSingletonSDMBase_pinstanceS_237_global->~BSTGlobalEvent_EventSourceBSTValueRequestEventMultiActivateUseRolloverEvent();
-        BSTSingletonSDMBase_pinstanceS_237_global = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_MultiActivateUseRolloverEvent_global) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_MultiActivateUseRolloverEvent_global->~BSTGlobalEvent_EventSourceBSTValueRequestEventMultiActivateUseRolloverEvent();
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_MultiActivateUseRolloverEvent_global = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_HUDRollover_2
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_MultiActivateUseRolloverEvent
 
 // @f4 0x140ab4ae0
-namespace ns_BSTSingletonSDMBase_KillSDM_HUDRollover_3 {
+namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_HUDRolloverStateEvent {
 // BSTGlobalEvent::EventSource<HUDRolloverStateEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceHUDRolloverStateEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceHUDRolloverStateEvent();
 };
 
-extern BSTGlobalEvent_EventSourceHUDRolloverStateEvent* BSTSingletonSDMBase_pinstanceS_234_global;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceHUDRolloverStateEvent* BSTSingletonSDMBase_pinstanceS_EventSource_HUDRolloverStateEvent_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<HUDRolloverStateEvent>,BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<HUDRolloverStateEvent>>>>
 struct BSTGlobalEvent_EventSourceHUDRolloverStateEventSDMBase {
@@ -3103,22 +3103,22 @@ struct BSTGlobalEvent_EventSourceHUDRolloverStateEventSDMBase {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceHUDRolloverStateEventSDMBase::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_234_global) {
-        BSTSingletonSDMBase_pinstanceS_234_global->~BSTGlobalEvent_EventSourceHUDRolloverStateEvent();
-        BSTSingletonSDMBase_pinstanceS_234_global = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_HUDRolloverStateEvent_global) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_HUDRolloverStateEvent_global->~BSTGlobalEvent_EventSourceHUDRolloverStateEvent();
+        BSTSingletonSDMBase_pinstanceS_EventSource_HUDRolloverStateEvent_global = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_HUDRollover_3
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_HUDRolloverStateEvent
 
 // @f4 0x140ab4b10
-namespace ns_BSTSingletonSDMBase_KillSDM_HUDRollover_4 {
+namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_MultiActivateUseRolloverEvent {
 // BSTGlobalEvent::EventSource<MultiActivateUseRolloverEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceMultiActivateUseRolloverEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceMultiActivateUseRolloverEvent();
 };
 
-extern BSTGlobalEvent_EventSourceMultiActivateUseRolloverEvent* BSTSingletonSDMBase_pinstanceS_236_global;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceMultiActivateUseRolloverEvent* BSTSingletonSDMBase_pinstanceS_EventSource_MultiActivateUseRolloverEvent_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<MultiActivateUseRolloverEvent>,BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<MultiActivateUseRolloverEvent>>>>
 struct BSTGlobalEvent_EventSourceMultiActivateUseRolloverEventSDMBase {
@@ -3129,15 +3129,15 @@ struct BSTGlobalEvent_EventSourceMultiActivateUseRolloverEventSDMBase {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceMultiActivateUseRolloverEventSDMBase::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_236_global) {
-        BSTSingletonSDMBase_pinstanceS_236_global->~BSTGlobalEvent_EventSourceMultiActivateUseRolloverEvent();
-        BSTSingletonSDMBase_pinstanceS_236_global = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_MultiActivateUseRolloverEvent_global) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_MultiActivateUseRolloverEvent_global->~BSTGlobalEvent_EventSourceMultiActivateUseRolloverEvent();
+        BSTSingletonSDMBase_pinstanceS_EventSource_MultiActivateUseRolloverEvent_global = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_HUDRollover_4
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_MultiActivateUseRolloverEvent
 
 // @f4 0x140ab4b40
-namespace ns_BSTArray_MoveItems_HUDRollover {
+namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_HUDRolloverStateEvent {
 struct BSTEventSinkBSTValueRequestEventHUDRolloverStateEvent;  // BSTEventSink<BSTValueRequestEvent<HUDRolloverStateEvent>>
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<HUDRolloverStateEvent>>*, BSTArrayHeapAllocator>
@@ -3150,10 +3150,10 @@ void BSTEventSinkBSTValueRequestEventHUDRolloverStateEventPtrArray::MoveItems(ui
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBSTValueRequestEventHUDRolloverStateEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_HUDRollover
+}   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_HUDRolloverStateEvent
 
 // @f4 0x140ab4b70
-namespace ns_BSTArray_MoveItems_HUDRollover_2 {
+namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_MultiActivateUseRolloverEvent {
 struct BSTEventSinkBSTValueRequestEventMultiActivateUseRolloverEvent;  // BSTEventSink<BSTValueRequestEvent<MultiActivateUseRolloverEvent>>
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<MultiActivateUseRolloverEvent>>*, BSTArrayHeapAllocator>
@@ -3166,10 +3166,10 @@ void BSTEventSinkBSTValueRequestEventMultiActivateUseRolloverEventPtrArray::Move
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBSTValueRequestEventMultiActivateUseRolloverEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_HUDRollover_2
+}   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_MultiActivateUseRolloverEvent
 
 // @f4 0x140ab4ba0
-namespace ns_BSTArray_MoveItems_HUDRollover_3 {
+namespace ns_BSTArray_MoveItems_BSTEventSink_HUDRolloverStateEvent {
 struct BSTEventSinkHUDRolloverStateEvent;  // BSTEventSink<HUDRolloverStateEvent>
 
 // BSTArray<BSTEventSink<HUDRolloverStateEvent>*, BSTArrayHeapAllocator>
@@ -3182,10 +3182,10 @@ void BSTEventSinkHUDRolloverStateEventPtrArray::MoveItems(uint32_t destIndex, ui
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkHUDRolloverStateEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_HUDRollover_3
+}   // namespace ns_BSTArray_MoveItems_BSTEventSink_HUDRolloverStateEvent
 
 // @f4 0x140ab4bd0
-namespace ns_BSTArray_MoveItems_HUDRollover_4 {
+namespace ns_BSTArray_MoveItems_BSTEventSink_MultiActivateUseRolloverEvent {
 struct BSTEventSinkMultiActivateUseRolloverEvent;  // BSTEventSink<MultiActivateUseRolloverEvent>
 
 // BSTArray<BSTEventSink<MultiActivateUseRolloverEvent>*, BSTArrayHeapAllocator>
@@ -3198,7 +3198,7 @@ void BSTEventSinkMultiActivateUseRolloverEventPtrArray::MoveItems(uint32_t destI
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkMultiActivateUseRolloverEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_HUDRollover_4
+}   // namespace ns_BSTArray_MoveItems_BSTEventSink_MultiActivateUseRolloverEvent
 
 // @f4 0x140ab4c00
 namespace ns_BSTEventSource_BSTValueRequestEvent_HUDRolloverStateEvent_Notify {
@@ -3710,27 +3710,27 @@ int BSTValueEventSink_MultiActivateUseRolloverEvent_ProcessEvent(void)
 }   // namespace ns_BSTValueEventSink_MultiActivateUseRolloverEvent_ProcessEvent
 
 // @f4 0x140ab53c0
-namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDRollover {
+namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDRolloverStateEvent {
 class SharedObjectForShutdown {
 public:
     virtual void Destroy(bool releaseStorage);
 };
-extern SharedObjectForShutdown* BSTSingletonSDMBase_pinstanceS_235;
+extern SharedObjectForShutdown* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDRolloverStateEvent;
 void BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(void* target, void* source);
 
 // src: REASONED; Runs the callback and releases the static object.
-int BSTGlobalEvent_EventSource_ProcessEvent_HUDRollover(void* source, void*, void* target) {
+int BSTGlobalEvent_EventSource_ProcessEvent_HUDRolloverStateEvent(void* source, void*, void* target) {
     BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(target, source);
-    if (BSTSingletonSDMBase_pinstanceS_235) {
-        BSTSingletonSDMBase_pinstanceS_235->Destroy(false);
-        BSTSingletonSDMBase_pinstanceS_235 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDRolloverStateEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDRolloverStateEvent->Destroy(false);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDRolloverStateEvent = nullptr;
     }
     return 0;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDRollover
+}   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDRolloverStateEvent
 
 // @f4 0x140ab5400
-namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDRollover_2 {
+namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_MultiActivateUseRolloverEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
     BSEventNotifyControl_Continue = 0,
@@ -3775,7 +3775,7 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<MultiActivateUseRolloverEvent > >* BSTSingletonSDMBase_pinstanceS_237;  // the singleton, in a static buffer
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<MultiActivateUseRolloverEvent > >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_MultiActivateUseRolloverEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -3783,13 +3783,13 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<MultiActiv
                                                                      BSTEventSource<KillSDMEvent>* source)
 {
     source->BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_237) {
-        BSTSingletonSDMBase_pinstanceS_237->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_237 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_MultiActivateUseRolloverEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_MultiActivateUseRolloverEvent->~EventSource();
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_MultiActivateUseRolloverEvent = nullptr;
     }
     return BSEventNotifyControl_Continue;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDRollover_2
+}   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_MultiActivateUseRolloverEvent
 
 // @f4 0x140ab5440
 namespace ns_BSTGlobalEvent_EventSource_HUDRolloverStateEvent_ProcessEvent {
@@ -3835,7 +3835,7 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<HUDRolloverStateEvent >* BSTSingletonSDMBase_pinstanceS_234;  // the singleton, in a static buffer
+extern BSTGlobalEvent::EventSource<HUDRolloverStateEvent >* BSTSingletonSDMBase_pinstanceS_EventSource_HUDRolloverStateEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -3843,9 +3843,9 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<HUDRolloverStateEvent >::Proces
                                                                      BSTEventSource<KillSDMEvent>* source)
 {
     source->BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_234) {
-        BSTSingletonSDMBase_pinstanceS_234->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_234 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_HUDRolloverStateEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_HUDRolloverStateEvent->~EventSource();
+        BSTSingletonSDMBase_pinstanceS_EventSource_HUDRolloverStateEvent = nullptr;
     }
     return BSEventNotifyControl_Continue;
 }
@@ -3895,7 +3895,7 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<MultiActivateUseRolloverEvent >* BSTSingletonSDMBase_pinstanceS_236;  // the singleton, in a static buffer
+extern BSTGlobalEvent::EventSource<MultiActivateUseRolloverEvent >* BSTSingletonSDMBase_pinstanceS_EventSource_MultiActivateUseRolloverEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -3903,9 +3903,9 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<MultiActivateUseRolloverEvent >
                                                                      BSTEventSource<KillSDMEvent>* source)
 {
     source->BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_236) {
-        BSTSingletonSDMBase_pinstanceS_236->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_236 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_MultiActivateUseRolloverEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_MultiActivateUseRolloverEvent->~EventSource();
+        BSTSingletonSDMBase_pinstanceS_EventSource_MultiActivateUseRolloverEvent = nullptr;
     }
     return BSEventNotifyControl_Continue;
 }
@@ -4072,8 +4072,8 @@ void BSTEventSource_MultiActivateUseRolloverEvent_RegisterSink(RegistrationLists
 }   // namespace ns_BSTEventSource_MultiActivateUseRolloverEvent_RegisterSink
 
 // @f4 0x140ab5a50
-namespace ns_BSTArray_RemoveFast_HUDRollover {
-void BSTArray_RemoveFast_HUDRollover(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_HUDRolloverStateEvent {
+void BSTArray_RemoveFast_BSTValueRequestEvent_HUDRolloverStateEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -4086,11 +4086,11 @@ void BSTArray_RemoveFast_HUDRollover(void* storage, uint32_t first, uint32_t cou
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_HUDRollover
+}   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_HUDRolloverStateEvent
 
 // @f4 0x140ab5ab0
-namespace ns_BSTArray_RemoveFast_HUDRollover_2 {
-void BSTArray_RemoveFast_HUDRollover_2(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_MultiActivateUseRolloverEvent {
+void BSTArray_RemoveFast_BSTValueRequestEvent_MultiActivateUseRolloverEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -4103,11 +4103,11 @@ void BSTArray_RemoveFast_HUDRollover_2(void* storage, uint32_t first, uint32_t c
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_HUDRollover_2
+}   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_MultiActivateUseRolloverEvent
 
 // @f4 0x140ab5b10
-namespace ns_BSTArray_RemoveFast_HUDRollover_3 {
-void BSTArray_RemoveFast_HUDRollover_3(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_BSTEventSink_HUDRolloverStateEvent {
+void BSTArray_RemoveFast_BSTEventSink_HUDRolloverStateEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -4120,11 +4120,11 @@ void BSTArray_RemoveFast_HUDRollover_3(void* storage, uint32_t first, uint32_t c
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_HUDRollover_3
+}   // namespace ns_BSTArray_RemoveFast_BSTEventSink_HUDRolloverStateEvent
 
 // @f4 0x140ab5b70
-namespace ns_BSTArray_RemoveFast_HUDRollover_4 {
-void BSTArray_RemoveFast_HUDRollover_4(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_BSTEventSink_MultiActivateUseRolloverEvent {
+void BSTArray_RemoveFast_BSTEventSink_MultiActivateUseRolloverEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -4137,7 +4137,7 @@ void BSTArray_RemoveFast_HUDRollover_4(void* storage, uint32_t first, uint32_t c
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_HUDRollover_4
+}   // namespace ns_BSTArray_RemoveFast_BSTEventSink_MultiActivateUseRolloverEvent
 
 // @f4 0x140ab5bd0
 namespace ns_BSTOptional_ShowRolloverParameters_SetValue {
@@ -4148,7 +4148,7 @@ struct OptionalAssignedF28 {
 };
 
 void ShowRolloverParameters_operator_assign(OptionalAssignedF28* optional, const void* value);  // assigns over the held value
-void ShowRolloverParameters_ctor_ShowRolloverParameters(OptionalAssignedF28* optional, const void* value);  // constructs the value in place
+void ShowRolloverParameters_ctor_HUDRollover(OptionalAssignedF28* optional, const void* value);  // constructs the value in place
 
 // src: reasoned name (one instance of an optional assignment template). Assigns over the held value, or
 // constructs it and marks it held when the optional is empty.
@@ -4157,7 +4157,7 @@ void BSTOptional_ShowRolloverParameters_SetValue(OptionalAssignedF28* optional, 
     if (optional->present) {
         ShowRolloverParameters_operator_assign(optional, value);
     } else {
-        ShowRolloverParameters_ctor_ShowRolloverParameters(optional, value);
+        ShowRolloverParameters_ctor_HUDRollover(optional, value);
         optional->present = true;
     }
 }
@@ -4200,7 +4200,7 @@ struct EventSinkLists
     uint8_t notifying;
 };
 
-void BSTArray_RemoveFast_HUDRollover_3(SinkArray* list, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_BSTEventSink_HUDRolloverStateEvent(SinkArray* list, uint32_t index, uint32_t count);
 
 // Removes a sink (or queues the removal while an event is being sent) and drops it from the pending additions.
 void BSTEventSource_HUDRolloverStateEvent_UnregisterSink(EventSinkLists* source, void* sink)
@@ -4228,7 +4228,7 @@ void BSTEventSource_HUDRolloverStateEvent_UnregisterSink(EventSinkLists* source,
         SinkArray* list = &source->sinks;
         uint32_t found = list->Find(sink);
         if (found != 0xFFFFFFFF)
-            BSTArray_RemoveFast_HUDRollover_3(list, found, 1);
+            BSTArray_RemoveFast_BSTEventSink_HUDRolloverStateEvent(list, found, 1);
     }
     uint32_t index = source->pendingRegisters.Find(sink);
     if (index != 0xFFFFFFFF)
@@ -4251,7 +4251,7 @@ void BSTEventSource_HUDRolloverStateEvent_UnregisterSink(EventSinkLists* source,
 namespace ns_BSTEventSource_MultiActivateUseRolloverEvent_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_HUDRollover_4(void* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_BSTEventSink_MultiActivateUseRolloverEvent(void* array, uint32_t index, uint32_t count);
 }
 
 static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
@@ -4343,7 +4343,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
     } else {
         uint32_t sinkIdx = sinks.Find(sink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_HUDRollover_4(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_BSTEventSink_MultiActivateUseRolloverEvent(&sinks, sinkIdx, 1);
         }
     }
 
@@ -4404,35 +4404,35 @@ void InitIdentityMatrix()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDRollover
 
 // @f4 0x142a814a0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDRollover {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDRollover {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_HUDRollover;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDRollover;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_HUDRollover()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDRollover()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_HUDRollover);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDRollover);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDRollover
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDRollover
 
 // @f4 0x142a814b0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDRollover_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDRollover {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_HUDRollover_2;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDRollover;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_HUDRollover_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDRollover()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_HUDRollover_2);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDRollover);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDRollover_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDRollover
 
 // @f4 0x142a814c0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDRollover {
 extern unsigned char EmptyIdentifierSC_HUDRollover[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_HUDRollover()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_HUDRollover, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDRollover, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDRollover
 
@@ -4472,19 +4472,19 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUD
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDRollover
 
 // @f4 0x142bcafe0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDRollover {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDRollover {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_HUDRollover()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDRollover()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDRollover
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDRollover
 
 // @f4 0x142bcaff0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDRollover_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDRollover {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_HUDRollover_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDRollover()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDRollover_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDRollover

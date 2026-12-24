@@ -78,7 +78,7 @@ public:
 typedef BSTArray<NiPointer<BSMultiBoundAABB> > MultiBounds;
 extern void BoundBuilder_AddPoint(BoundBuilder*, NiPoint3&) throw();
 extern void BoundBuilder_GetMultiBounds(const BoundBuilder*, MultiBounds&, float) throw();
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 
 class BGSAutoWater {
     unsigned char singleton[8];
@@ -100,7 +100,7 @@ void BGSAutoWater::GenerateMultibounds(TESObjectCELL* apCell) {
             NiPoint3 halfExtents(2048,2048,0);
             MultiBoundsA.Add(new BSMultiBoundAABB(center,halfExtents));
         } else {
-            NiPoint3 landPt(NiPoint3_ZERO_2.x,NiPoint3_ZERO_2.y,NiPoint3_ZERO_2.z);
+            NiPoint3 landPt(NiPoint3_ZERO.x,NiPoint3_ZERO.y,NiPoint3_ZERO.z);
             BoundBuilder builder;
             for (unsigned block = 0; block < 4; ++block) {
                 NiPoint3 blockOffset = land->GetWorldOffsetForBlock(block);

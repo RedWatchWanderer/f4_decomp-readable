@@ -9,13 +9,13 @@
 // @f4 0x1402e12c0
 namespace ns_BGSAddonNode_Load {
 extern "C" {
-    extern __declspec(thread) uint32_t etMemContextS_2;
+    extern __declspec(thread) uint32_t etMemContextS;
     void __fastcall TESForm_LoadForm(void* form, void* file);
     int32_t __fastcall TESFile_GetTESChunk(void* file);
     void __fastcall TESModel_LoadModelChunk(void* modl, void* file);
     void __fastcall TESForm_LoadVMData(void* form, void* file);
-    void __fastcall TESFile_GetChunkData_void_u_int(void* file, void* dst, uint32_t sz);
-    void* __fastcall MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(void* outBuf, uint32_t sz, uint32_t align);
+    void __fastcall TESFile_GetChunkData_uint(void* file, void* dst, uint32_t sz);
+    void* __fastcall MemoryManager_AutoScrapBuffer_ctor_uint64(void* outBuf, uint32_t sz, uint32_t align);
     void __fastcall MemoryManager_AutoScrapBuffer_dtor(void* buf);
     void __fastcall TESForm_LoadSoundTagComponent(void* form, void* file);
     void __fastcall BGSMod_Template_Items_Load(void* obj, void* file);
@@ -23,31 +23,31 @@ extern "C" {
     char __fastcall TESFile_GetTESForm(void* file);
 }
 
-struct _1402e12c0_Model {
+struct Model {
     uint8_t pad00[0x30];
     uint64_t f30;
     float f38;
     uint32_t pad3C;
 };
 
-struct _1402e12c0_File {
+struct File {
     uint8_t pad00[0x2b8];
     uint32_t chunkSize;
 };
 
-struct _1402e12c0_TlsGuard {
+struct TlsGuard {
     uint32_t saved;
-    _1402e12c0_TlsGuard(uint32_t v) { saved = etMemContextS_2; etMemContextS_2 = v; }
-    ~_1402e12c0_TlsGuard() { etMemContextS_2 = saved; }
+    TlsGuard(uint32_t v) { saved = etMemContextS; etMemContextS = v; }
+    ~TlsGuard() { etMemContextS = saved; }
 };
 
-struct _1402e12c0_Buf {
+struct Buf {
     void* p;
-    _1402e12c0_Buf(uint32_t sz) { MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(this, sz, 8); }
-    ~_1402e12c0_Buf() { MemoryManager_AutoScrapBuffer_dtor(this); }
+    Buf(uint32_t sz) { MemoryManager_AutoScrapBuffer_ctor_uint64(this, sz, 8); }
+    ~Buf() { MemoryManager_AutoScrapBuffer_dtor(this); }
 };
 
-struct _1402e12c0_Form {
+struct Form {
     virtual void v00() {}
     virtual void v08() {}
     virtual void v10() {}
@@ -118,7 +118,7 @@ struct _1402e12c0_Form {
     virtual void v218() {}
     virtual void* __fastcall Call220() { return 0; }
     uint8_t pad08[96];
-    _1402e12c0_Model modl;
+    Model modl;
     float dataA8;
     uint32_t padAC;
     uint64_t fB0;
@@ -126,10 +126,10 @@ struct _1402e12c0_Form {
     uint32_t fC0;
 
     // src: reasoned name
-    bool __fastcall Load(_1402e12c0_File* file);
+    bool __fastcall Load(File* file);
 };
 
-bool __fastcall _1402e12c0_Form::Load(_1402e12c0_File* file) {
+bool __fastcall Form::Load(File* file) {
     if (TESFile_GetTESForm(file) != 'a') return false;
     TESForm_LoadForm(this, file);
     for (int32_t tag = TESFile_GetTESChunk(file); tag != 0; tag = TESFile_NextChunk(file) ? TESFile_GetTESChunk(file) : 0) {
@@ -145,16 +145,16 @@ bool __fastcall _1402e12c0_Form::Load(_1402e12c0_File* file) {
             break;
         case 0x43444f4d: {
             float v = 0.0f;
-            TESFile_GetChunkData_void_u_int(file, &v, 4);
-            _1402e12c0_Model* m = this ? &modl : 0;
+            TESFile_GetChunkData_uint(file, &v, 4);
+            Model* m = this ? &modl : 0;
             m->f38 = v;
             break;
         }
         case 0x44494445: {
-            _1402e12c0_TlsGuard guard(0x62);
-            _1402e12c0_Buf buf(file->chunkSize);
+            TlsGuard guard(0x62);
+            Buf buf(file->chunkSize);
             void* p = buf.p;
-            TESFile_GetChunkData_void_u_int(file, p, file->chunkSize);
+            TESFile_GetChunkData_uint(file, p, file->chunkSize);
             Call1D8(p);
             break;
         }
@@ -176,26 +176,26 @@ bool __fastcall _1402e12c0_Form::Load(_1402e12c0_File* file) {
             break;
         case 0x53444f4d: {
             uint32_t v = 0;
-            TESFile_GetChunkData_void_u_int(file, &v, 4);
-            _1402e12c0_Model* m = this ? &modl : 0;
+            TESFile_GetChunkData_uint(file, &v, 4);
+            Model* m = this ? &modl : 0;
             m->f30 = v;
             break;
         }
         case 0x41544144:
-            TESFile_GetChunkData_void_u_int(file, &dataA8, 4);
+            TESFile_GetChunkData_uint(file, &dataA8, 4);
             break;
         case 0x4d414e44:
-            TESFile_GetChunkData_void_u_int(file, &fC0, 4);
+            TESFile_GetChunkData_uint(file, &fC0, 4);
             break;
         case 0x4d414e4c: {
             uint32_t v = 0;
-            TESFile_GetChunkData_void_u_int(file, &v, 4);
+            TESFile_GetChunkData_uint(file, &v, 4);
             fB8 = v;
             break;
         }
         case 0x4d414e53: {
             uint32_t v = 0;
-            TESFile_GetChunkData_void_u_int(file, &v, 4);
+            TESFile_GetChunkData_uint(file, &v, 4);
             fB0 = v;
             break;
         }
@@ -259,7 +259,7 @@ struct ReleaseQueue {
   EntryBase** tail;
 };
 extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(void* apEntry);
-extern void BSResource_EntryQueue_Push_BGSDeferredPathHelper(void* self, void* apEntry);
+extern void BSResource_EntryQueue_Push_NiNode(void* self, void* apEntry);
 struct ModelDB {
   char resourceState[0x88700];
   struct {
@@ -268,17 +268,17 @@ struct ModelDB {
     void Push(EntryBase* entry, unsigned delay) {
       delay += uiStep;
       delay &= 511;
-      BSResource_EntryQueue_Push_BGSDeferredPathHelper(&Buckets[delay], entry);
+      BSResource_EntryQueue_Push_NiNode(&Buckets[delay], entry);
     }
   } ReleaseQueueData;
 };
-extern ModelDB* BSTSingletonSDMBase_pinstanceS_4;
+extern ModelDB* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 struct ModelHandleType {
   EntryBase* entry;
   ~ModelHandleType() {
     EntryBase* released = entry;
     if (released) {
-      ModelDB* db = BSTSingletonSDMBase_pinstanceS_4;
+      ModelDB* db = BSTSingletonSDMBase_pinstanceS_BSModelDB;
       if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(released))
         db->ReleaseQueueData.Push(released, 511);
     }
@@ -370,21 +370,21 @@ namespace ns_ConcreteObjectFormFactory_BGSAddonNode_97_41_6_ctor {
 class BGSAddonNode;  // src: RTTI
 
 // The base of every form factory: holds the factory's name.  src: RTTI (IFormFactory)
-class __declspec(novtable) IFormFactory_1402e3490 {
+class __declspec(novtable) LocalIFormFactory {
 public:
-    IFormFactory_1402e3490(const char* a_name) : name(a_name) {}
-    virtual ~IFormFactory_1402e3490();
+    LocalIFormFactory(const char* a_name) : name(a_name) {}
+    virtual ~LocalIFormFactory();
 
     const char* name;  // 08
 };
 
-void IFormFactory_RegisterFormFactory(uint8_t a_formType, IFormFactory_1402e3490* a_factory);  // registers the factory for a form type
+void IFormFactory_RegisterFormFactory(uint8_t a_formType, LocalIFormFactory* a_factory);  // registers the factory for a form type
 
 // The factory for one form class and its form type.  src: RTTI
 template <class T, uint32_t FORM_TYPE>
-class ConcreteFormFactory : public IFormFactory_1402e3490 {
+class ConcreteFormFactory : public LocalIFormFactory {
 public:
-    ConcreteFormFactory(const char* a_name) : IFormFactory_1402e3490(a_name) { IFormFactory_RegisterFormFactory(FORM_TYPE, this); }
+    ConcreteFormFactory(const char* a_name) : LocalIFormFactory(a_name) { IFormFactory_RegisterFormFactory(FORM_TYPE, this); }
     virtual ~ConcreteFormFactory();
 };
 

@@ -29,7 +29,7 @@ public:
 };
 class NiMatrix3;
 extern const NiMatrix3 NiMatrix3_IDENTITY;
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 class NiUpdateData {
 public:
   NiUpdateData()
@@ -77,7 +77,7 @@ protected:
     return coefficient * first * second;
   }
   NiPoint3 GetPosition(float time) const {
-    NiPoint3 point = NiPoint3_ZERO_2;
+    NiPoint3 point = NiPoint3_ZERO;
     unsigned count = PointsA.size;
 
     for (unsigned i = 0; i < count; ++i)

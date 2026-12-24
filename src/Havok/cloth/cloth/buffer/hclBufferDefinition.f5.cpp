@@ -5,7 +5,7 @@
 
 // @f4 0x141f80560
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hclBufferDefinition_checkBufferValidity_hclBuffer_hclBufferUsage {
+namespace ns_hclBufferDefinition_checkBufferValidity_hclBufferUsage {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 // src: PC_PDB_2019 0x141f80560 (function name, parameters)
@@ -276,5 +276,5 @@ hkBool hclBufferDefinition::checkBufferValidity(const hclBuffer* buffer, const h
     }
     return result;
 }
-}   // namespace ns_hclBufferDefinition_checkBufferValidity_hclBuffer_hclBufferUsage
+}   // namespace ns_hclBufferDefinition_checkBufferValidity_hclBufferUsage
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

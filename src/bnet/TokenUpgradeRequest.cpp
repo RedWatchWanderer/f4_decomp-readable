@@ -9,7 +9,7 @@ namespace ns_bnet_TokenUpgradeRequest_ctor {
 struct CbBase;
 extern const char* bnet_TokenUpgradeRequest_ENDPOINT;
 struct RequestBodyWriter {
-    void bnet_impl_JsonBuilder_ObjectBegin_void();
+    void bnet_impl_JsonBuilder_ObjectBegin();
     void bnet_impl_JsonBuilder_AddKeyValue_char(const char* name, const char* value);
     void bnet_impl_JsonBuilder_AddKeyValue_bnet_SecretQuestion(const char* name, int value);
     void bnet_impl_JsonBuilder_ObjectEnd();
@@ -33,8 +33,8 @@ public:
     void bnet_BaseHttpRequest_AddBNETorBEAMKey();
     void bnet_BaseHttpRequest_AddFingerprint();
     void bnet_BaseHttpRequest_AddContentType(const char*);
-    void bnet_BaseHttpRequest_AddUserToken_bnet_User_bool(const void*, bool);
-    void bnet_BaseHttpRequest_AddPlatform_void();
+    void bnet_BaseHttpRequest_AddUserToken_User_bool(const void*, bool);
+    void bnet_BaseHttpRequest_AddPlatform();
 };
 typedef HttpRequest<Callback<TokenUpgradeResultValue,HttpResponseInfo> > TokenUpgradeBase;
 struct UpgradeDetails {
@@ -62,9 +62,9 @@ TokenUpgradeRequest::TokenUpgradeRequest(const void* service, const void* sessio
     bnet_BaseHttpRequest_AddBNETorBEAMKey();
     bnet_BaseHttpRequest_AddFingerprint();
     bnet_BaseHttpRequest_AddContentType("application/json");
-    bnet_BaseHttpRequest_AddUserToken_bnet_User_bool(session, true);
-    bnet_BaseHttpRequest_AddPlatform_void();
-    writer.bnet_impl_JsonBuilder_ObjectBegin_void();
+    bnet_BaseHttpRequest_AddUserToken_User_bool(session, true);
+    bnet_BaseHttpRequest_AddPlatform();
+    writer.bnet_impl_JsonBuilder_ObjectBegin();
     writer.bnet_impl_JsonBuilder_AddKeyValue_char("desired_token_type", bnet_TokenUpgradeRequest_GetTokenTypeName(details.desiredTokenType));
     writer.bnet_impl_JsonBuilder_AddKeyValue_char("username", details.username);
     writer.bnet_impl_JsonBuilder_AddKeyValue_char("password", details.password);
@@ -140,8 +140,8 @@ const void* bnet_TokenUpgradeRequest_GetAdditionalInfo(void* apArg1, int apArg2,
 
 // @f4 0x1426c47c0
 namespace ns_bnet_TokenUpgradeRequest_GetTokenTypeName {
-extern const char string_2928[];
-extern const char string_2[];
+extern const char str_otp[];
+extern const char str_empty[];
 
 const char* bnet_TokenUpgradeRequest_GetTokenTypeName(int32_t securityType)
 {
@@ -152,9 +152,9 @@ const char* bnet_TokenUpgradeRequest_GetTokenTypeName(int32_t securityType)
     case 2: return "security-questions";
     case 3: return "grace-period";
     case 4: return "legal-document";
-    case 5: return string_2928;
+    case 5: return str_otp;
     case 6: return "undefined";
-    default: return string_2;
+    default: return str_empty;
     }
 }
 }   // namespace ns_bnet_TokenUpgradeRequest_GetTokenTypeName

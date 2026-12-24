@@ -74,7 +74,7 @@ protected:
 };
 
 // vftable of the _Func_impl holding GetVccsCatalogItemEntitlementList's lambda
-extern const void* const std_Func_impl_vftable_182[];
+extern const void* const std_Func_impl_vftable_lambda_fe01bf3e[];
 
 // the allocator of the _Func_impl: the game's operator new
 struct EntitlementListLambdaAllocator
@@ -93,7 +93,7 @@ class __declspec(novtable) EntitlementListLambdaImpl : public EntitlementListFun
 {
 public:
     EntitlementListLambdaImpl(const EntitlementListLambda& arLambda, const EntitlementListLambdaAllocator& arAllocator)
-        : EntitlementListFunctionImplBase(std_Func_impl_vftable_182), kLambda(arLambda), kAllocator(arAllocator)
+        : EntitlementListFunctionImplBase(std_Func_impl_vftable_lambda_fe01bf3e), kLambda(arLambda), kAllocator(arAllocator)
     {
     }
 

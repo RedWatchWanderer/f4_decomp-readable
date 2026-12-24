@@ -116,7 +116,7 @@ public:
   bool bDirtyVertices;
 };
 
-extern NiPoint3 NiPoint3_ZERO_2;
+extern NiPoint3 NiPoint3_ZERO;
 extern const unsigned int BSOcclusionBox_kTriangles[6][6];
 
 class BSOcclusionBox : public BSOcclusionShape {
@@ -142,7 +142,7 @@ bool BSOcclusionBox::UpdateFrustumPlanes(const NiCamera &aCamera) {
     UpdateVertices();
     ScrapHeap *pHeap = MemoryManager::Instance().GetThreadScrapHeap();
     BSTPoint2<int> *pPoints = static_cast<BSTPoint2<int> *>(pHeap->Allocate(sizeof(BSTPoint2<int>) * 8, 8));
-    NiPoint3 knewpoint = NiPoint3_ZERO_2;
+    NiPoint3 knewpoint = NiPoint3_ZERO;
     NiPoint3 kdir;
     kdir.x = aCamera.m_kWorld.m_Rotate.m_pEntry[0][0];
     kdir.y = aCamera.m_kWorld.m_Rotate.m_pEntry[0][1];

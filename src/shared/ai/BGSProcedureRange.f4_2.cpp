@@ -1,143 +1,451 @@
 // Functions of shared/ai/BGSProcedureRange in the original source (src: PDB 1.10.155).
-#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "BSTArray.h"
-#include "MemoryManager.h"
-#include <intrin.h>
-#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 #include "TESForm.h"
-#include <float.h>
+#include "TESObjectREFR.h"
+#include "BSTArray.h"
+#include <intrin.h>
+#include "NiPoint3.h"
 #include <new>
+#include <float.h>
+#include "Setting.h"
+#include "BSSpinLock.h"
+#include "MemoryManager.h"
 
-// @f4 0x140019f20
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_BGSRangeFormationsSingleton_Update {
-#define BSTARRAY_SPECIAL_MEMBERS
-
-namespace BSContainer {
-enum ForEachResult {
-    kStop,
-    kContinue
-};
-}
-
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
+// @f4 0x140017bb0
+namespace ns_BGSProcedureRangeExecState_ctor {
+// The game's heap.  src: PC_PDB_2019 (class name)
+class MemoryManager {
 public:
-    BSUntypedPointerHandle() : handle(0) {}
-
-    uint32_t handle;
-};
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& other) { this->handle = other.handle; }
-    BSPointerHandle& operator=(const BSPointerHandle& other)
+    static MemoryManager& GetSingleton()
     {
-        this->handle = other.handle;
-        return *this;
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
+        }
+        return MemoryManager_Instance_cbuffer;
     }
+    // src: PC_PDB_2019 (bound name)
+    void* Allocate(size_t size, uint32_t alignment, bool aligned);
+    // src: PC_PDB_2019 (bound name)
+    void Deallocate(void* block, bool aligned);
+protected:
+    // src: PC_PDB_2019 (bound name)
+    static void UpdateInitState(char* instance, unsigned int* state);
+    // The singleton and its init state (2 when ready).  src: reasoned
+    static MemoryManager MemoryManager_Instance_cbuffer;
+    static unsigned int MemoryManager_Instance_uiinitFence;
 };
 
-class BSHandleRefObject {
+// A reference count kept in the object.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
+class BSIntrusiveRefCounted {
 public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    uint32_t QHandleIndex() const { return static_cast<uint32_t>(refCount) >> 11; }
-
+    BSIntrusiveRefCounted() : refCount(0) {}
     long refCount;
 };
-
-class TESFormBase {
+// A counted pointer to an object with its own count.  src: PC_PDB_2019 (class name)
+template <class T>
+class BSTSmartPointer {
 public:
-    virtual ~TESFormBase();
-
-    bool IsDeleted() const { return (iFormFlags >> 5) & 1; }
-    bool IsDisabled() const { return (iFormFlags >> 11) & 1; }
-
-    uint64_t unk08;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint64_t unk18;
+    BSTSmartPointer() : pointer(0) {}
+    BSTSmartPointer(T* object) : pointer(object)
+    {
+        if (object)
+            _InterlockedIncrement(&object->refCount);
+    }
+    ~BSTSmartPointer();
+    T* pointer;
 };
 
-class Actor : public TESFormBase, public BSHandleRefObject {
+// BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
+void BSTArrayBase_ctor(void* array);
+// BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
+void BSTArrayHeapAllocator_ctor(void* allocator);
+// A BSTArray on the heap.  src: PC_PDB_2019 (class name BSTArray)
+struct ExecArray {
+    ExecArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+};
+// A BSTArray with room for a few items inside it.  src: PC_PDB_2019 (class name BSTSmallArray); layout src: reasoned
+struct SmallArray {
+    SmallArray() : capacity(0x80000000) { BSTArrayBase_ctor(&base); }
+    uint32_t capacity;
+    union {
+        void* heap;
+        uint8_t local[0x18];
+    };
+    BSTArrayBase base;
+};
+// A lock that many readers or one writer can hold.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
+struct BSReadWriteLock {
+    BSReadWriteLock() : writerThread(0), lockCount(0) {}
+    volatile uint32_t writerThread;
+    volatile uint32_t lockCount;
 };
 
+// A value that is -1 until set.  src: reasoned (the first parameter is built by its own constructor)
+struct DefaultFloat {
+    DefaultFloat() : value(-1.0f) {}
+    float value;
+};
+// The speeds and rotation rates an actor moves with (-1: the default).  src: PC_PDB_2019 (class name); layout src:
+// reasoned
+class MovementParameters : public BSIntrusiveRefCounted {
+public:
+    MovementParameters() : speedRun(-1.0f), speedSprint(-1.0f), speedSneak(-1.0f),
+                           rotateWalk(-1.0f), rotateRun(-1.0f), rotateSprint(-1.0f) {}
+    virtual ~MovementParameters();
+    static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
+    static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
+    uint32_t padC;
+    DefaultFloat speedWalk;
+    float speedRun, speedSprint, speedSneak, rotateWalk, rotateRun, rotateSprint;
+};
+// An actor's queue of pathing messages, with its lock.  src: PC_PDB_2019 (class name); layout src: reasoned
+struct BSActorPathingMessageQueue : public BSIntrusiveRefCounted {
+    static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
+    static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
+    SmallArray messages;     // +08
+    BSReadWriteLock lock;    // +30
+};
+
+// A place a path can start or end.  src: PC_PDB_2019 (class name); size src: reasoned
+class BSPathingLocation {
+public:
+    // src: PC_PDB_2019 (bound name)
+    BSPathingLocation();
+    ~BSPathingLocation();
+    void* data00;
+    uint8_t pad08[0x28];
+};
+// Moves a companion next to the player when it falls too far behind.  src: PC_PDB_2019 (class name); size src:
+// reasoned
+class CompanionWarpUtil {
+public:
+    // src: PC_PDB_2019 (bound names)
+    CompanionWarpUtil();
+    void Initialize(uint32_t a, float b, uint32_t c, bool d);
+    uint8_t pad00[0xC];
+};
+namespace BSRandom {
+    // A random number between low and high.  src: PC_PDB_2019 (bound name)
+    float Float(float low, float high);
+}
+// A setting and constants the range procedure reads.  src: reasoned
+extern float AITimer_fTimer;
+extern const uint32_t uRangingCompanionFailsBeforeWarpAttempt_uValue_str;
+extern const float fRangingCompanionFailsAtDistanceRatio_uValue_str;
+
+// The state of one running procedure of an actor's package.  src: PC_PDB_2019 (class name)
+class IProcedureTreeExecState {
+public:
+    virtual ~IProcedureTreeExecState();
+};
+// Names the concrete type of an item.  src: PC_PDB_2019 (class name)
+template <class T, class Base>
+class BGSTypedItem : public Base {
+};
+// Receives events of one type.  src: PC_PDB_2019 (class name)
+template <class Event>
+class BSTEventSink {
+public:
+    virtual ~BSTEventSink();
+};
+class MovementMessageUpdateRequestImmediate;
+
+class NiNode;
+class TESObjectREFR;
+class Actor;
+class BSPathingRequest;
+class BSPathingSolution;
+// A counted reference to a NetImmerse object.  src: PC_PDB_2019 (class name); layout src: modding community
+// (CommonLibF4)
 template <class T>
 class NiPointer {
 public:
     NiPointer() : m_pObject(0) {}
-    NiPointer& operator=(T* object)
-    {
-        T* previous = m_pObject;
-        if (previous != object) {
-            T* incoming = object;
-            if (incoming)
-                incoming->IncRefCount();
-            m_pObject = incoming;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-    ~NiPointer()
-    {
-        T* object = m_pObject;
-        if (object)
-            object->DecRefCount();
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
+    ~NiPointer();
     T* m_pObject;
 };
+// A handle to an actor.  src: PC_PDB_2019 (class name BSPointerHandle); layout src: reasoned
+struct ActorHandle {
+    ActorHandle() : iHandle(0) {}
+    uint32_t iHandle;
+};
+// A point in AI time; -FLT_MAX when unset.  src: PC_PDB_2019 (class name); layout src: reasoned
+struct AITimeStamp {
+    AITimeStamp() : fTime(-3.402823466e+38f) {}
+    float fTime;
+};
+// A point on the navmesh.  src: PC_PDB_2019 (class name); layout src: reasoned
+struct BSNavmeshWaypoint {
+    uint8_t pad00[0xC];
+    uint16_t usTriangle;
+    uint8_t pad0E[6];
+};
 
-class HandleManager;
-
-template <class T, class Manager>
-class BSPointerHandleManagerInterface {
+// The state of a running Range procedure.  src: PC_PDB_2019 (class name, bases and layout)
+class BGSProcedureRangeExecState : public BGSTypedItem<BGSProcedureRangeExecState, IProcedureTreeExecState>,
+                                   public BSTEventSink<MovementMessageUpdateRequestImmediate> {
 public:
-    static bool GetSmartPointer(BSPointerHandle<T>& handle, NiPointer<T>& smartPointer);
+    // src: PC_PDB_2019 (bound name)
+    BGSProcedureRangeExecState();
+    virtual ~BGSProcedureRangeExecState();
+
+    // What the actor is doing.  src: PC_PDB_2019 (enum name); values src: reasoned
+    enum RANGE_STATE {
+        kRangeState_0 = 0
+    };
+    // Where the actor is heading.  src: PC_PDB_2019 (enum name); values src: reasoned
+    enum DESTINATION_MODE {
+        kDestination_2 = 2
+    };
+
+    NiPointer<NiNode> spWaypointGeometry;                               // +10
+    BSPathingLocation CurrentTargetLocation;                            // +18
+    ExecArray ValidWaypoints;                                           // +48
+    ExecArray InvalidWaypoints;                                         // +60
+    BSNavmeshWaypoint CurrentWaypoint;                                  // +78
+    CompanionWarpUtil WarpUtil;                                         // +8C
+    float fLastWaypointEvalTime;                                        // +98
+    ActorHandle hActor;                                                 // +9C
+    BSTSmartPointer<BSPathingRequest> spRequest;                        // +A0
+    BSTSmartPointer<MovementParameters> spParameters;                   // +A8
+    BSTSmartPointer<BSActorPathingMessageQueue> spMessageQueue;                      // +B0
+    BSTSmartPointer<BSPathingRequest> spRequestFromLeaderToLocation;    // +B8
+    RANGE_STATE eState;                                                 // +C0
+    DESTINATION_MODE eDestination;                                      // +C4
+    BSTSmartPointer<BSPathingSolution> spSolution;                      // +C8
+    int32_t iSpliceStartIndex;                                          // +D0
+    int32_t iSpliceEndIndex;                                            // +D4
+    AITimeStamp MovementTimer;                                          // +D8
+    AITimeStamp GoToLeaderCooldown;                                     // +DC
+    AITimeStamp SideSwitchCooldown;                                     // +E0
+    NiPoint3 IdleWanderPoint;                                           // +E4
+    bool bDoSplice;                                                     // +F0
+    bool bPreferRightSide;                                              // +F1
+    bool RequiresDirectPathFromLeader;                                  // +F2
+    bool IsVisible;                                                     // +F3
+    NiPointer<TESObjectREFR> spLeaderRef;                               // +F8
 };
 
-// The table of live handles.
-struct HandleEntry {
-    uint32_t bits;
-    BSHandleRefObject* object;
-};
-
-extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-
-// @f4-second-body 0x140023740
-template <class T, class Manager>
-bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandle<T>& handle, NiPointer<T>& smartPointer)
+// Builds the state with the default movement parameters and an empty message queue, then picks a random first
+// movement time and sets up the companion warp.
+// src: PC_PDB_2019 0x140017bb0
+BGSProcedureRangeExecState::BGSProcedureRangeExecState()
+    : spParameters(new MovementParameters), spMessageQueue(new BSActorPathingMessageQueue), eState(kRangeState_0),
+      eDestination(kDestination_2), bPreferRightSide(true), RequiresDirectPathFromLeader(false), IsVisible(true)
 {
-    uint32_t bits = handle.handle;
-    if (bits) {
-        uint32_t index = bits & 0x1fffff;
-        uint32_t age = bits & 0x3e00000;
-        HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
-        smartPointer = static_cast<T*>(entry.object);
-        uint32_t entryBits = entry.bits;
-        if (!(entryBits & 0x4000000) || (entryBits & 0x3e00000) != age || smartPointer->QHandleIndex() != index) {
-            handle.handle = 0;
-            smartPointer = 0;
+    CurrentWaypoint.usTriangle = 0xffff;
+    fLastWaypointEvalTime = -3.402823466e+38f;
+    float delay = BSRandom::Float(1.0f, 3.0f);
+    MovementTimer.fTime = AITimer_fTimer + delay;
+    WarpUtil.Initialize(uRangingCompanionFailsBeforeWarpAttempt_uValue_str, fRangingCompanionFailsAtDistanceRatio_uValue_str, 2, true);
+}
+}   // namespace ns_BGSProcedureRangeExecState_ctor
+
+// @f4 0x1400189c0
+namespace ns_BGSProcedureRangeExecState_UpdateInvalidWaypoints {
+// A 3-float point with member-wise copy.  src: PC_PDB_2019 (NiPoint3)
+struct NiPoint3 {
+    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
+
+    float x;
+    float y;
+    float z;
+};
+
+// A point on a navmesh.  src: PC_PDB_2019 (BSNavmeshWaypoint)
+struct BSNavmeshWaypoint {
+    NiPoint3 Position;
+    uint16_t usTriangleIndex;
+    uint32_t uiFlags;
+};
+
+// BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
+extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
+extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
+
+// A BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>, its vtable set by hand.
+struct Unknown_Functor {
+    const void* const* vtable;
+    BSTArrayHeapAllocator* allocator;
+};
+
+void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator) throw();
+void BSTArrayBase_ctor(BSTArrayBase* base) throw();
+void BSTArrayBase_dtor(BSTArrayBase* base) throw();
+void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator) throw();
+bool BSTArrayBase_InitialReserve(BSTArrayBase* base, Unknown_Functor& functor, uint32_t count, uint32_t itemSize);
+
+extern float real_41700000;
+
+// src: PC_PDB_2019 0x1400189c0
+class BGSProcedureRangeExecState {
+public:
+    // A waypoint and when it was found invalid.  src: PC_PDB_2019 (BGSProcedureRangeExecState::WaypointRecord)
+    struct WaypointRecord {
+        float fHeuristicScore;
+        float fTime;
+        BSNavmeshWaypoint Waypoint;
+    };
+
+    // A position in a waypoint array.
+    class Iterator {
+    public:
+        explicit Iterator(WaypointRecord* item) : item(item) {}
+        WaypointRecord& operator*() const { return *item; }
+        Iterator& operator++()
+        {
+            ++item;
+            return *this;
         }
-    } else {
-        smartPointer = 0;
+        bool operator!=(const Iterator& other) const { return item != other.item; }
+
+        WaypointRecord* item;
+    };
+
+    // A BSTArray<WaypointRecord>.
+    struct WaypointArray {
+        WaypointArray()
+        {
+            BSTArrayHeapAllocator_ctor(&allocator);
+            BSTArrayBase_ctor(&base);
+        }
+        explicit WaypointArray(uint32_t count)
+        {
+            BSTArrayHeapAllocator_ctor(&allocator);
+            BSTArrayBase_ctor(&base);
+            Reserve(count);
+        }
+        ~WaypointArray()
+        {
+            if (allocator.data) {
+                allocator.Deallocate();
+                base.size = 0;
+            }
+            BSTArrayBase_dtor(&base);
+            BSTArrayHeapAllocator_dtor(&allocator);
+        }
+
+        WaypointRecord* Data() const { return static_cast<WaypointRecord*>(allocator.data); }
+
+        Iterator begin() const
+        {
+            WaypointRecord* first;
+            if (base.size == 0) {
+                first = nullptr;
+            } else {
+                first = Data();
+            }
+            return Iterator(first);
+        }
+        Iterator end() const
+        {
+            WaypointRecord* last;
+            if (base.size == 0) {
+                last = nullptr;
+            } else {
+                last = Data() + base.size;
+            }
+            return Iterator(last);
+        }
+
+        void Reserve(uint32_t count)
+        {
+            Unknown_Functor functor;
+            functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+            functor.allocator = &allocator;
+            BSTArrayBase_InitialReserve(&base, functor, count, sizeof(WaypointRecord));
+        }
+
+        void Add(const WaypointRecord& item)
+        {
+            Unknown_Functor functor;
+            functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+            functor.allocator = &allocator;
+            uint32_t index = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), allocator.capacity, sizeof(WaypointRecord));
+            functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
+            if (index != 0xffffffff) {
+                new (Data() + index) WaypointRecord(item);
+            }
+        }
+
+        bool BSTArray_CopyTo_BGSProcedureRangeExecState(WaypointArray& arDestArray) const;
+
+        BSTArrayHeapAllocator allocator;
+        BSTArrayBase base;
+    };
+
+    void UpdateInvalidWaypoints(float afCurrentTime);
+
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t spWaypointGeometry;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint64_t unk38;
+    uint64_t unk40;
+    WaypointArray ValidWaypoints;
+    WaypointArray InvalidWaypoints;
+};
+
+// Drops the invalid waypoints that have been invalid long enough to try again.
+// src: PC_PDB_2019 0x1400189c0
+void BGSProcedureRangeExecState::UpdateInvalidWaypoints(float afCurrentTime)
+{
+    WaypointArray stillInvalid(InvalidWaypoints.base.size);
+    for (auto& record : InvalidWaypoints) {
+        if (!(afCurrentTime - record.fTime >= real_41700000)) {
+            stillInvalid.Add(record);
+        }
     }
-    return smartPointer != 0;
+    stillInvalid.BSTArray_CopyTo_BGSProcedureRangeExecState(InvalidWaypoints);
+}
+}   // namespace ns_BGSProcedureRangeExecState_UpdateInvalidWaypoints
+
+// @f4 0x14001a3b0
+namespace ns_BGSRangeFormationsSingleton_AddFollower {
+// src: PC_PDB_2019 0x14001a3b0 (Shared/AI/BGSProcedureRange.cpp)
+
+void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apAllocator);
+void BSTArrayBase_ctor(BSTArrayBase* apBase);
+
+class MemoryManager {
+public:
+    void* Allocate(size_t size, uint32_t alignment, bool aligned);
+protected:
+    static void UpdateInitState(char* buffer, uint32_t* fence);
+public:
+    static MemoryManager& GetSingleton();
+};
+
+extern char MemoryManager_Instance_cbuffer[];
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+inline MemoryManager& MemoryManager::GetSingleton()
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
+}
+
+// The memory context of the calling thread: allocations are tagged with it.
+extern __declspec(thread) uint32_t etMemContextS;
+
+// Sets the thread's memory context for the lifetime of the scope.
+class MemoryContextScope {
+public:
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
+
+    uint32_t uiPrevious;
+};
+
+namespace BSCRC32 {
+    void GenerateCRC(uint32_t& arCRC, uint32_t auiData, uint32_t auiSeed);
 }
 
 class BSReadWriteLock {
@@ -145,662 +453,240 @@ public:
     void LockForWrite();
     void UnlockWrite();
 
-    uint32_t writerThread;
-    uint32_t lockCount;
+    uint32_t uiWriterThread;
+    uint32_t uiLockCount;
 };
 
+// Holds a write lock for its scope.
 class BSAutoWriteLock {
 public:
-    BSAutoWriteLock(BSReadWriteLock& target) : lock(&target) { lock->LockForWrite(); }
+    BSAutoWriteLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForWrite(); }
     ~BSAutoWriteLock()
     {
-        if (lock)
-            lock->UnlockWrite();
+        if (pLock)
+            pLock->UnlockWrite();
     }
 
-    BSReadWriteLock* lock;
+    BSReadWriteLock* pLock;
 };
 
-namespace BSCRC32 {
-void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
-}
-
-template <class T>
-class BSTArrayIterator {
-public:
-    BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
-    ~BSTArrayIterator() {}
-
-    bool operator!=(const BSTArrayIterator& arRhs) const { return pEntry != arRhs.pEntry; }
-    BSTArrayIterator& operator++()
-    {
-        ++pEntry;
-        return *this;
-    }
-    T& operator*() const { return *pEntry; }
-
-    T* pEntry;
-};
-
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    typedef BSTArrayIterator<T> iterator;
-
-    ~BSTArray()
-    {
-        if (this->data) {
-            this->Deallocate();
-            this->size = 0;
-        }
-    }
-
-    iterator begin() { return iterator(!this->size ? 0 : static_cast<T*>(this->data)); }
-
-    iterator end() { return iterator(!this->size ? 0 : static_cast<T*>(this->data) + this->size); }
-
-    void clear()
-    {
-        if (this->data)
-            this->size = 0;
-    }
-
-    iterator erase(const iterator& arIt)
-    {
-        uint32_t uiIndex = static_cast<uint32_t>(arIt.pEntry - static_cast<T*>(this->data));
-        if (this->size == 1)
-            clear();
-        else {
-            MoveItems(this->data, uiIndex, uiIndex + 1, this->size - uiIndex - 1, sizeof(T));
-            --this->size;
-        }
-        if (!this->size)
-            return iterator(0);
-        return iterator(static_cast<T*>(this->data) + uiIndex);
-    }
-};
-
-template <class K, class V>
-struct BSTScatterTableEntry {
-    K first;
-    V second;
-    BSTScatterTableEntry* next;
-    bool IsEmpty() const { return !next; }
-};
-
-template <class E>
-class BSTScatterTableIterator {
-public:
-    BSTScatterTableIterator(E* apEntry, E* apLast) : entry(apEntry), last(apLast) {}
-
-    BSTScatterTableIterator& operator++()
-    {
-        do {
-            ++entry;
-        } while (entry < last && entry->IsEmpty());
-        return *this;
-    }
-    bool operator!=(const BSTScatterTableIterator& other) const { return entry != other.entry; }
-
-    E* entry;
-    E* last;
-};
-
-template <class K, class V>
-class BSTHashMap {
-public:
-    typedef BSTScatterTableEntry<K, V> Entry;
-    typedef BSTScatterTableIterator<Entry> iterator;
-
-    static unsigned int Hash(const K& key)
-    {
-        unsigned int hash;
-        BSCRC32::GenerateCRC(hash, key.handle, 0);
-        return hash;
-    }
-
-    static bool IsValidEntry(const Entry* e, const Entry* l) { return e >= l || !e->IsEmpty(); }
-    iterator begin() const
-    {
-        Entry* entry = 0;
-        Entry* last = 0;
-        if (entries) {
-            entry = entries;
-            last = entries + size;
-            while (!IsValidEntry(entry, last))
-                ++entry;
-        }
-        return iterator(entry, last);
-    }
-    iterator end() const { Entry* e = entries ? entries + size : 0; return iterator(e, e); }
-    void GetAt(const iterator& aIter, K& aKey, V& aValue) const
-    {
-        if (aIter.entry) {
-            aKey = aIter.entry->first;
-            aValue = aIter.entry->second;
-        }
-    }
-
-    __forceinline void RemoveAt(iterator& it)
-    {
-        Entry* entry = it.entry;
-        Entry* next = entry;
-        if (entry) {
-            Entry* victim = entry->next;
-            if (victim) {
-                if (victim == sentinel) {
-                    Entry* home = entries + (Hash(entry->first) & (size - 1));
-                    if (home != entry) {
-                        while (home->next != entry)
-                            home = home->next;
-                        home->next = sentinel;
-                    }
-                    victim = entry;
-                    next = entry + 1;
-                } else {
-                    entry->first = victim->first;
-                    entry->second = victim->second;
-                    entry->next = victim->next;
-                    if (victim < entry)
-                        next = entry + 1;
-                }
-                victim->next = 0;
-                ++free;
-            }
-            while (!IsValidEntry(next, it.last))
-                ++next;
-        }
-        it.entry = next;
-    }
-
-    uint64_t unk00;
-    uint32_t unk08;
-    uint32_t size;
-    uint32_t free;
-    uint32_t lastFree;
-    Entry* sentinel;
-    uint64_t unk20;
-    Entry* entries;
-};
-
-extern float AITimer_fTimer;   // the AI clock's current time
-
-class AITimeStamp {
-public:
-    float GetTimeLeft() const { return fTime - AITimer_fTimer; }
-
-    float fTime;
-};
-
-class RangeFollowerInfo;
-
-class RangeLeaderInfo {
-public:
-    friend class BGSRangeFormationsSingleton;
-
-public:
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
-
-private:
-    void Regroup(BSPointerHandle<Actor> ahLeader);
-
-public:
-    AITimeStamp fExpiration;
-    BSTArray<BSPointerHandle<Actor> > FollowersA;
-};
-
-class BGSRangeFormationsSingleton;
-
-struct UpdateFollowersFunctor {
-    BGSRangeFormationsSingleton* pthis;
-    bool& bremoveLeader;
-    bool& bremovedAny;
-
-    BSContainer::ForEachResult lambda_53988c36_operator_call(BSPointerHandle<Actor>& ahFollower, bool& abRemove) const;
-};
-
-class BGSRangeFormationsSingleton {
-public:
-    void Update();
-
-    char cSingleton;
-    BSReadWriteLock MapsLock;
-    BSTHashMap<BSPointerHandle<Actor>, RangeFollowerInfo*> FollowerInfoMap;
-    BSTHashMap<BSPointerHandle<Actor>, RangeLeaderInfo*> LeaderInfoMap;
-};
-
-// src: PC_PDB_2019 0x140019f20
-void BGSRangeFormationsSingleton::Update()
-{
-    BSAutoWriteLock lock(MapsLock);
-
-    BSTHashMap<BSPointerHandle<Actor>, RangeLeaderInfo*>::iterator itL = LeaderInfoMap.begin();
-    BSTHashMap<BSPointerHandle<Actor>, RangeLeaderInfo*>::iterator& iter = itL;   // Q14: the walk goes through a reference
-    while (iter != LeaderInfoMap.end()) {
-        BSPointerHandle<Actor> hleader;
-        RangeLeaderInfo* pleader = 0;
-        LeaderInfoMap.GetAt(iter, hleader, pleader);
-        bool bremoveLeader = false;
-        bool bremovedAny = false;
-        if (pleader) {
-            {
-                NiPointer<Actor> spleader;
-                BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hleader, spleader);
-                bremoveLeader = !spleader || spleader->IsDisabled() || spleader->IsDeleted() || !(pleader->fExpiration.GetTimeLeft() > 0.0f);
-
-                BSTArray<BSPointerHandle<Actor> >& rfollowers = pleader->FollowersA;
-                UpdateFollowersFunctor functor = { this, bremoveLeader, bremovedAny };
-                BSTArray<BSPointerHandle<Actor> >::iterator it = rfollowers.begin();
-                BSContainer::ForEachResult result = BSContainer::kContinue;
-                BSTArray<BSPointerHandle<Actor> >::iterator& iterF = it;   // Q14: the walk goes through a reference
-                while (iterF != rfollowers.end() && result == BSContainer::kContinue) {
-                    bool bremove = false;
-                    result = functor.lambda_53988c36_operator_call(*iterF, bremove);
-                    if (bremove)
-                        iterF = rfollowers.erase(iterF);
-                    else
-                        ++iterF;
-                }
-            }
-            if (bremoveLeader) {
-                delete pleader;
-                LeaderInfoMap.RemoveAt(iter);
-                continue;
-            }
-            if (bremovedAny)
-                pleader->Regroup(hleader);
-        }
-        ++iter;
-    }
-}
-}   // namespace ns_BGSRangeFormationsSingleton_Update
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
-
-// @f4 0x14001a930
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_BGSRangeFormationsSingleton_LoadGame {
-#define BSTARRAY_SPECIAL_MEMBERS
-
-template <class T0, class T1, template <class, class> class T2>
-class BSTHashMap;
-template <class T0, class T1>
-struct BSTDefaultScatterTable;
-
-class BSHandleRefObject : public NiRefObject {
-public:
-    unsigned int GetRefCount() const { return NiRefObject::GetRefCount() & 0x3ff; }
-};
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject {
-};
-
-class Actor : public TESObjectREFR {
-};
-
-extern uint32_t BSUntypedPointerHandle_21_5_hNull;   // the null handle
-
-template <int IndexBits, int AgeBits>
+template <uint32_t INDEX_BITS, uint32_t AGE_BITS>
 class BSUntypedPointerHandle {
 public:
-    uint32_t handle;
+    BSUntypedPointerHandle(const BSUntypedPointerHandle& aRhs) : uiHandle(aRhs.uiHandle) {}
+
+    uint32_t uiHandle;
 };
 
-class HandleManager;
-template <class T, class Handle>
-class BSPointerHandle;
-
-template <class T, class Manager>
-class BSPointerHandleManagerInterface {
-public:
-    static BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > CreateHandle(T* object);
-};
+class Actor;
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
 public:
-    BSPointerHandle() { this->handle = BSUntypedPointerHandle_21_5_hNull; }
-    BSPointerHandle(const BSPointerHandle& other) { this->handle = other.handle; }
-    static BSPointerHandle Make(T* object)
-    {
-        if (object && object->BSHandleRefObject::GetRefCount() == 0)
-            return BSPointerHandle();
-        return BSPointerHandleManagerInterface<T, HandleManager>::CreateHandle(object);
-    }
-    BSPointerHandle(T* object)
-    {
-        BSPointerHandle created = Make(object);
-        this->handle = created.handle;
-    }
-
-    BSPointerHandle& operator=(const BSPointerHandle& other)
-    {
-        this->handle = other.handle;
-        return *this;
-    }
-    bool operator==(const BSPointerHandle& other) const { return this->handle == other.handle; }
+    BSPointerHandle(const BSPointerHandle& aRhs) : Handle(aRhs) {}
+    bool operator==(const BSPointerHandle& aRhs) const { return this->uiHandle == aRhs.uiHandle; }
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+typedef BSPointerHandle<Actor> ActorHandle;
 
-class AutoMemContext {
+// The allocator part of a BSTArray, built by its out-of-line constructor.
+struct BSTArrayHeapAllocatorPart : BSTArrayHeapAllocator {
+    BSTArrayHeapAllocatorPart() { BSTArrayHeapAllocator_ctor(this); }
+};
+
+// The count part of a BSTArray, built by its out-of-line constructor.
+struct BSTArrayBasePart : BSTArrayBase {
+    BSTArrayBasePart() { BSTArrayBase_ctor(this); }
+};
+
+template <class T>
+struct BSTArray : BSTArrayHeapAllocatorPart, BSTArrayBasePart {
+};
+
+struct RangeFollowerInfo;
+
+class RangeLeaderInfo {
 public:
-    AutoMemContext(uint32_t context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~AutoMemContext() { etMemContextS_2 = previous; }
+    RangeLeaderInfo() : fMaxDistance(-FLT_MAX) {}
 
-    uint32_t previous;
+    void AddFollower(ActorHandle ahFollower, ActorHandle ahLeader, int aiGroup, float afRowSpacing);
+
+    float fMaxDistance;                       // 00
+    BSTArray<RangeFollowerInfo*> Followers;   // 08
 };
 
-namespace BSCRC32 {
-void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
-}
-
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](uint32_t i) { return static_cast<T*>(this->data)[i]; }
-
-    bool SetSize(uint32_t auiSize);
-};
-
-struct BSTScatterTableDefaultKVStorage {
-    template <class E>
-    static auto GetKey(const E& entry) -> decltype((entry.first)) { return entry.first; }
-    template <class E>
-    static auto GetValue(E& entry) -> decltype((entry.second)) { return entry.second; }
-    template <class E, class K, class V>
-    static void Construct(E& entry, const K& key, const V& value)
-    {
-        entry.first = key;
-        entry.second = value;
-    }
-};
-
-template <class K, class V, class Storage>
+template <class Key, class Value>
 struct BSTScatterTableEntry {
-    bool IsEmpty() const { return !next; }
-    const K& GetKey() const { return Storage::GetKey(*this); }
-    V& GetValue() { return Storage::GetValue(*this); }
-    BSTScatterTableEntry* GetNext() const { return next; }
-    void SetNext(BSTScatterTableEntry* entry) { next = entry; }
-    void Construct(const K& key, const V& value, BSTScatterTableEntry* nextEntry)
-    {
-        Storage::Construct(*this, key, value);
-        next = nextEntry;
-    }
-    void Relocate(const BSTScatterTableEntry& other) { memcpy_s(this, sizeof(BSTScatterTableEntry), &other, sizeof(other)); }
-
-    K first;
-    V second;
-    BSTScatterTableEntry* next;
+    Key key;                        // 00
+    Value value;                    // 08
+    BSTScatterTableEntry* pNext;    // 10
 };
 
-template <class K>
-struct BSTScatterTableDefaultHashPolicy {
-    static bool Equal(const K& left, const K& right) { return left == right; }
-    static unsigned int Hash(const K& key)
-    {
-        unsigned int hash;
-        BSCRC32::GenerateCRC(hash, key.handle, 0);
-        return hash;
-    }
+struct NoOpPreviousValueFunctor {
 };
 
-template <class E>
-struct BSTScatterTableHeapAllocator {
-    uint64_t unk00;
-    E* entries;
-};
-
-template <class K, class V, class Storage, class HashPolicy, class Allocator, unsigned int MinSize>
-struct BSTScatterTableTraits {
-    typedef K Key;
-    typedef V Value;
-    typedef Allocator AllocatorType;
-    typedef HashPolicy Hasher;
-    typedef BSTScatterTableEntry<K, V, Storage> Entry;
-};
-
-template <class Traits>
+template <class Key, class Value>
 class BSTScatterTableKernel {
 public:
-    typedef typename Traits::Key Key;
-    typedef typename Traits::Value Value;
-    typedef typename Traits::Entry Entry;
+    typedef BSTScatterTableEntry<Key, Value> Entry;
 
-    struct NoOpPreviousValueFunctor {
-        void operator()(const Value&) const {}
-    };
-
-    Entry* GetEntry(Entry* table, unsigned int hash) const { return table + (hash & (size - 1)); }
-
-    Entry* GetAt(Entry* table, unsigned int hash, const Key& key) const
+    const Entry* GetAt(const Entry* apTable, unsigned int aHashValue, const Key& aKey) const
     {
-        Entry* found = 0;
-        if (table) {
-            Entry* entry = GetEntry(table, hash);
-            if (entry && entry->next) {
+        const Entry* result = 0;
+        if (apTable) {
+            const Entry* entry = &apTable[aHashValue & (uiSize - 1)];
+            if (entry && entry->pNext) {
                 do {
-                    if (entry->first == key) {
-                        found = entry;
+                    if (entry->key == aKey) {
+                        result = entry;
                         break;
                     }
-                    entry = entry->next;
-                } while (entry && entry != sentinel);
+                    entry = entry->pNext;
+                } while (entry && entry != pTerminator);
             }
         }
-        return found;
+        return result;
     }
+    bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_2(Entry* apTable, unsigned int aHashValue, const Key& aKey, const Value& aValue, const NoOpPreviousValueFunctor& arFunctor);
+    void BSTScatterTableBase_Rehash_RangeLeaderInfo();
 
-    template <class T>
-    bool GetAt(Entry* table, unsigned int hash, const Key& key, T& value) const
-    {
-        Entry* entry = GetAt(table, hash, key);
-        bool found = entry != 0;
-        if (found)
-            value = entry->second;
-        return found;
-    }
-
-    Entry* GetNewEntry(Entry* table)
-    {
-        Entry* found = 0;
-        if (freeCount) {
-            do {
-                lastFree = (lastFree - 1) & (size - 1);
-                Entry* entry = &table[lastFree];
-                if (entry->IsEmpty())
-                    found = entry;
-            } while (!found);
-            --freeCount;
-        }
-        return found;
-    }
-
-    template <class F>
-    bool SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor);
-
-    uint32_t unk00;
-    uint32_t size;
-    uint32_t freeCount;
-    uint32_t lastFree;
-    Entry* sentinel;
+    uint32_t unk00;        // 00
+    uint32_t uiSize;       // 04
+    uint32_t uiFree;       // 08
+    uint32_t uiLastFree;   // 0C
+    Entry* pTerminator;    // 10
+    uint64_t unk18;        // 18
+    Entry* pTable;         // 20
 };
 
-// @f4-second-body 0x14001e370
-template <class Traits>
-template <class F>
-bool BSTScatterTableKernel<Traits>::SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor)
-{
-    if (table) {
-        Entry* entry = GetEntry(table, hash);
-        if (entry->IsEmpty()) {
-            entry->Construct(key, value, sentinel);
-            --freeCount;
-            return true;
-        }
+// The value-level operations of a scatter table.
+template <class Key, class Value>
+class BSTScatterTable : public BSTScatterTableKernel<Key, Value> {
+public:
+    typedef BSTScatterTableKernel<Key, Value> Kernel;
 
-        Entry* current = entry;
-        do {
-            if (Traits::Hasher::Equal(current->GetKey(), key)) {
-                functor(current->GetValue());
-                current->GetValue() = value;
-                return true;
-            }
-            current = current->GetNext();
-        } while (current != sentinel);
-
-        Entry* fresh = GetNewEntry(table);
-        if (fresh) {
-            Entry* home = GetEntry(table, Traits::Hasher::Hash(entry->GetKey()));
-            if (entry == home) {
-                fresh->Construct(key, value, entry->GetNext());
-                entry->SetNext(fresh);
-            } else {
-                while (home->GetNext() != entry)
-                    home = home->GetNext();
-                fresh->Relocate(*entry);
-                home->SetNext(fresh);
-                entry->Construct(key, value, sentinel);
-            }
+    static unsigned int CalculateHash(const Key& aKey)
+    {
+        unsigned int hash;
+        BSCRC32::GenerateCRC(hash, aKey.uiHandle, 0);
+        return hash;
+    }
+    bool GetAt(const Key& aKey, Value& arValue) const
+    {
+        unsigned int hash = CalculateHash(aKey);
+        const typename Kernel::Entry* entry = Kernel::GetAt(this->pTable, hash, aKey);
+        if (entry) {
+            arValue = entry->value;
             return true;
         }
         return false;
     }
-    return false;
-}
-
-template <class Traits>
-class BSTScatterTableBase : public BSTScatterTableKernel<Traits>, public Traits::AllocatorType {
-public:
-    typedef BSTScatterTableKernel<Traits> Kernel;
-
-    bool GetAtImpl(const typename Kernel::Key& key, typename Kernel::Value& value) const
+    __forceinline void SetAt(const Key& aKey, Value aValue)
     {
-        unsigned int hash = Traits::Hasher::Hash(key);
-        return Kernel::GetAt(this->entries, hash, key, value);
+        unsigned int hash = CalculateHash(aKey);
+        NoOpPreviousValueFunctor functor;
+        while (!this->BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_2(this->pTable, hash, aKey, aValue, functor))
+            this->BSTScatterTableBase_Rehash_RangeLeaderInfo();
     }
-
-    __forceinline void SetAt(const typename Kernel::Key& key, const typename Kernel::Value& value)
-    {
-        unsigned int hash = Traits::Hasher::Hash(key);
-        typename Kernel::NoOpPreviousValueFunctor functor;
-        while (!Kernel::SetAt(this->entries, hash, key, value, functor))
-            Rehash();
-    }
-
-private:
-    void Rehash();
 };
 
-template <class K, class V, template <class, class> class Table>
-class BSTHashMap {
-public:
-    void SetAt(const K& key, const V& value) { table.SetAt(key, value); }
-    bool GetAt(const K& key, V& value) const { return table.GetAtImpl(key, value); }
-
+struct BSTHashMapHeader {
     uint64_t unk00;
-    BSTScatterTableBase<BSTScatterTableTraits<K, V, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<K>,
-        BSTScatterTableHeapAllocator<BSTScatterTableEntry<K, V, BSTScatterTableDefaultKVStorage> >, 8> > table;
 };
 
-// TESForm::GetFormByNumericID (not in the shared TESForm)
-TESForm* TESForm_GetFormByNumericID(unsigned int auiFormID);
+template <class Key, class Value>
+class BSTHashMap : public BSTHashMapHeader, public BSTScatterTable<Key, Value> {
+};
 
-class BGSLoadGameBuffer {
+template <class T, class Buffer>
+struct BSTSingletonSDM {
+    uint32_t unk00;
+};
+
+struct BSTSingletonSDMOpStaticBuffer;
+
+class BGSRangeFormationsSingleton : public BSTSingletonSDM<BGSRangeFormationsSingleton, BSTSingletonSDMOpStaticBuffer> {
 public:
-    unsigned int LoadVariableSizedValue();
-    bool LoadFormID(unsigned int& arFormID);
-    void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiEndianSize);
+    void AddFollower(ActorHandle ahFollower, ActorHandle ahLeader, int aiGroup, float afRowSpacing);
+
+    BSReadWriteLock MapsLock;                                      // 04
+    uint32_t unk0c;
+    BSTHashMap<ActorHandle, RangeFollowerInfo*> FollowerInfoMap;   // 10
+    BSTHashMap<ActorHandle, RangeLeaderInfo*> LeaderInfoMap;       // 40
 };
 
-class AITimeStamp {
-public:
-    AITimeStamp() : fTime(-FLT_MAX) {}
-
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
-
-    float fTime;
-};
-
-class RangeFollowerInfo {
-public:
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
-
-    RangeFollowerInfo() : iGroup(0), fRelativeRowSpacing(0.0f), fAbsoluteRowSpacing(0.0f), fNormalizedSideOffset(1.0f) {}
-
-    AITimeStamp fExpiration;
-    int iGroup;
-    float fRelativeRowSpacing;
-    float fAbsoluteRowSpacing;
-    float fNormalizedSideOffset;
-};
-
-class RangeLeaderInfo {
-public:
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
-
-    AITimeStamp fExpiration;
-    BSTArray<BSPointerHandle<Actor> > FollowersA;
-};
-
-class BSReadWriteLock {
-public:
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
-
-class BGSRangeFormationsSingleton {
-public:
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
-
-    char cSingleton;
-    BSReadWriteLock MapsLock;
-    BSTHashMap<BSPointerHandle<Actor>, RangeFollowerInfo*, BSTDefaultScatterTable> FollowerInfoMap;
-    BSTHashMap<BSPointerHandle<Actor>, RangeLeaderInfo*, BSTDefaultScatterTable> LeaderInfoMap;
-};
-
-inline BSPointerHandle<Actor> LoadActorHandle(BGSLoadGameBuffer* apLoadGameBuffer)
+// src: PC_PDB_2019 0x14001a3b0
+void BGSRangeFormationsSingleton::AddFollower(ActorHandle ahFollower, ActorHandle ahLeader, int aiGroup, float afRowSpacing)
 {
-    unsigned int uiformID = 0;
-    apLoadGameBuffer->LoadFormID(uiformID);
-    return BSPointerHandle<Actor>(dynamic_cast<Actor*>(TESForm_GetFormByNumericID(uiformID)));
+    MemoryContextScope context(0x6d);
+    BSAutoWriteLock lock(&MapsLock);
+    RangeLeaderInfo* pinfo = 0;
+    LeaderInfoMap.GetAt(ahLeader, pinfo);
+    if (!pinfo) {
+        void* memory = MemoryManager::GetSingleton().Allocate(sizeof(RangeLeaderInfo), 0, false);
+        pinfo = memory ? new (memory) RangeLeaderInfo : 0;
+        LeaderInfoMap.SetAt(ahLeader, pinfo);
+    }
+    pinfo->AddFollower(ahFollower, ahLeader, aiGroup, afRowSpacing);
 }
+}   // namespace ns_BGSRangeFormationsSingleton_AddFollower
 
-// src: PC_PDB_2019 0x14001a930
-// Reads the formation data of every follower and leader from a save.
-void BGSRangeFormationsSingleton::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
+// @f4 0x140022920
+namespace ns_BSTDerivedCreator_BGSProcedureRange_IProcedure_Create {
+extern int32_t MemoryManager_Instance_uiinitFence;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+
+void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
+BSTArrayHeapAllocator* BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
+BSTArrayBase* BSTArrayBase_ctor(BSTArrayBase* base);
+
+struct UnkArray
 {
-    AutoMemContext kContext(0x6d);
-    unsigned int uicount = apLoadGameBuffer->LoadVariableSizedValue();
-    for (unsigned int i = 0; i < uicount; ++i) {
-        RangeFollowerInfo* pinfo = new RangeFollowerInfo;
-        BSPointerHandle<Actor> hactor = LoadActorHandle(apLoadGameBuffer);
-        pinfo->fExpiration.LoadGame(apLoadGameBuffer);
-        apLoadGameBuffer->LoadDataEndian(&pinfo->iGroup, sizeof(pinfo->iGroup), sizeof(pinfo->iGroup));
-        apLoadGameBuffer->LoadDataEndian(&pinfo->fRelativeRowSpacing, sizeof(pinfo->fRelativeRowSpacing), sizeof(pinfo->fRelativeRowSpacing));
-        apLoadGameBuffer->LoadDataEndian(&pinfo->fAbsoluteRowSpacing, sizeof(pinfo->fAbsoluteRowSpacing), sizeof(pinfo->fAbsoluteRowSpacing));
-        apLoadGameBuffer->LoadDataEndian(&pinfo->fNormalizedSideOffset, sizeof(pinfo->fNormalizedSideOffset), sizeof(pinfo->fNormalizedSideOffset));
-        FollowerInfoMap.SetAt(hactor, pinfo);
+    UnkArray()
+    {
+        BSTArrayHeapAllocator_ctor(&allocator);
+        BSTArrayBase_ctor(&base);
     }
 
-    uicount = apLoadGameBuffer->LoadVariableSizedValue();
-    for (unsigned int i = 0; i < uicount; ++i) {
-        RangeLeaderInfo* pinfo = new RangeLeaderInfo;
-        BSPointerHandle<Actor> hactor = LoadActorHandle(apLoadGameBuffer);
-        pinfo->fExpiration.LoadGame(apLoadGameBuffer);
-        unsigned int uifollowers = apLoadGameBuffer->LoadVariableSizedValue();
-        pinfo->FollowersA.SetSize(uifollowers);
-        for (unsigned int j = 0; j < uifollowers; ++j)
-        {
-            BSPointerHandle<Actor>& rhandle = pinfo->FollowersA[j];
-            unsigned int uiformID = 0;
-            apLoadGameBuffer->LoadFormID(uiformID);
-            rhandle = BSPointerHandle<Actor>(dynamic_cast<Actor*>(TESForm_GetFormByNumericID(uiformID)));
-        }
-        LeaderInfoMap.SetAt(hactor, pinfo);
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+};
+
+struct UnkList
+{
+    UnkList() { unk18 = false; }
+
+    UnkArray unk00;
+    bool unk18;
+};
+
+class BGSProcedureBase
+{
+public:
+    void* operator new(size_t size)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
     }
+    void operator delete(void* memory);
+
+    BGSProcedureBase() : unk28(0), unk30(0) {}
+    virtual ~BGSProcedureBase();
+
+    UnkList unk08;
+    uint32_t unk28;
+    uint64_t unk30;
+};
+
+class BGSProcedureRange : public BGSProcedureBase
+{
+public:
+    virtual ~BGSProcedureRange();
+};
+
+BGSProcedureBase* BSTDerivedCreator_BGSProcedureRange_IProcedure_Create()
+{
+    return new BGSProcedureRange();
 }
-}   // namespace ns_BGSRangeFormationsSingleton_LoadGame
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+}   // namespace ns_BSTDerivedCreator_BGSProcedureRange_IProcedure_Create

@@ -8,11 +8,11 @@
 
 // @f4 0x14204cb90
 namespace ns_UIMessageQueue_AddMessage {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t a_context) : saved(etMemContextS_2) { etMemContextS_2 = a_context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t a_context) : saved(etMemContextS) { etMemContextS = a_context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -84,7 +84,7 @@ void UIMessageQueue::AddMessage(const BSFixedString& arMenu, UI_MESSAGE_TYPE aeT
 }   // namespace ns_UIMessageQueue_AddMessage
 
 // @f4 0x14204cd20
-namespace ns_UIMessageQueue_HasMessage_BSTArray_BSFixedString_BSTArrayHeapAllocator_UI_MESSAGE_TYPE {
+namespace ns_UIMessageQueue_HasMessage_BSTArray {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
 inline void UnlockSpinLock(BSSpinLock* lock) {
@@ -127,14 +127,14 @@ struct VisitContext {
 void BSTArray_BSFixedString_BSTArrayHeapAllocator_ForEach_lambda_87a3a50d(VisitKey* key, VisitContext* context);
 
 struct RegistryOwner {
-    bool UIMessageQueue_HasMessage_BSTArray_BSFixedString_BSTArrayHeapAllocator_UI_MESSAGE_TYPE(VisitKey* key, uint32_t value);
+    bool UIMessageQueue_HasMessage_BSTArray(VisitKey* key, uint32_t value);
 
     uint8_t unk000[0x218];
     BSSpinLock lock;
 };
 
 // Visits the key under the lock; returns what the visitor reported.
-bool RegistryOwner::UIMessageQueue_HasMessage_BSTArray_BSFixedString_BSTArrayHeapAllocator_UI_MESSAGE_TYPE(VisitKey* key, uint32_t value) {
+bool RegistryOwner::UIMessageQueue_HasMessage_BSTArray(VisitKey* key, uint32_t value) {
     BSAutoLock guard(&lock);
     bool result = false;
     VisitContext context;
@@ -145,7 +145,7 @@ bool RegistryOwner::UIMessageQueue_HasMessage_BSTArray_BSFixedString_BSTArrayHea
     BSTArray_BSFixedString_BSTArrayHeapAllocator_ForEach_lambda_87a3a50d(key, &context);
     return result;
 }
-}   // namespace ns_UIMessageQueue_HasMessage_BSTArray_BSFixedString_BSTArrayHeapAllocator_UI_MESSAGE_TYPE
+}   // namespace ns_UIMessageQueue_HasMessage_BSTArray
 
 // @f4 0x14204cdd0
 namespace ns_UIMessageQueue_CopyOutCurrentMessages {

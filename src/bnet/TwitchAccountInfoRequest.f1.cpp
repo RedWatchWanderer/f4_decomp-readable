@@ -79,7 +79,7 @@ public:
     UniquePtr<ServiceReply> response;
     UniquePtr<ServiceReply> bnet_TwitchAccountInfoRequest_ApplyResponse(HttpResponse*);
 };
-extern void bnet_HttpRequest_SetResponseInfo_10(HttpRequest*, HttpResponse*);
+extern void bnet_HttpRequest_SetResponseInfo_TwitchAccountInfoResult(HttpRequest*, HttpResponse*);
 extern unsigned bnet_HttpResponse_GetCode(HttpResponse*);
 extern ServiceStatus bnet_StatusCodeToUslError(unsigned, unsigned);
 extern bool bnet_HttpResponse_HasError(HttpResponse*);
@@ -88,7 +88,7 @@ extern AccountPtr bnet_TwitchConverter_CreateTwitchAccountData(void*, ServiceSta
 extern AccountPtr bnet_impl_UniquePtrFactory_Create_bnet_TwitchAccountInfoResult(TwitchAccountInfoResult*);
 
 UniquePtr<ServiceReply> HttpRequest::bnet_TwitchAccountInfoRequest_ApplyResponse(HttpResponse* http) {
-    bnet_HttpRequest_SetResponseInfo_10(this, http);
+    bnet_HttpRequest_SetResponseInfo_TwitchAccountInfoResult(this, http);
     const unsigned code = http->code;
     ServiceStatus status = bnet_StatusCodeToUslError(code, bnet_HttpResponse_GetCode(http));
     if (bnet_HttpResponse_HasError(http))

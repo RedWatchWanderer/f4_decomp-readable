@@ -375,7 +375,7 @@ namespace CombatSharedPath
                                   float afSearchDistance) throw();
 }
 // CombatMovementRequestFollowActor::CombatMovementRequestFollowActor (the game passes each handle as a copy)
-extern "C" CombatMovementRequestFollowActor* CombatMovementRequestFollowActor_ctor_CombatBehaviorMovementRequest_2(CombatMovementRequestFollowActor* apThis,
+extern "C" CombatMovementRequestFollowActor* CombatMovementRequestFollowActor_ctor_CombatPath(CombatMovementRequestFollowActor* apThis,
                                                            const ActorHandle& ahActor, const ActorHandle& ahTarget,
                                                            float afDistance, CombatPath* apPath,
                                                            CombatMovementRequest::PRIORITY aePriority) throw();
@@ -442,7 +442,7 @@ template <> void CombatSharedPathT<CombatPath>::BuildPartnerPath() throw()
     CombatMovementRequestFollowActor* pMemory = static_cast<CombatMovementRequestFollowActor*>(
         MemoryManager::Instance().Allocate(sizeof(CombatMovementRequestFollowActor), 0, false));
     spMovementRequest =
-        pMemory ? CombatMovementRequestFollowActor_ctor_CombatBehaviorMovementRequest_2(pMemory, partner(), GetActorHandle(), fCombatSharedPathPartnerFollowDistance_uValue_str, spPartnerFollowPath,
+        pMemory ? CombatMovementRequestFollowActor_ctor_CombatPath(pMemory, partner(), GetActorHandle(), fCombatSharedPathPartnerFollowDistance_uValue_str, spPartnerFollowPath,
                                 CombatMovementRequest::VERY_LOW)
                 : nullptr;
     BeginPath();

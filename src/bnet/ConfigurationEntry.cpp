@@ -103,7 +103,7 @@ void* bnet_ConfigurationEntry_GetName(Object* obj)
 
 // @f4 0x1425ea5a0
 namespace ns_bnet_ConfigurationEntry_GetStringValue {
-extern const char string_2[]; // ""
+extern const char str_empty[]; // ""
 
 // Reasoned: a name provider with no name: empties the buffer and returns "".
 struct bnet_ConfigurationEntry_GetStringValue_Provider
@@ -114,7 +114,7 @@ struct bnet_ConfigurationEntry_GetStringValue_Provider
 const char* bnet_ConfigurationEntry_GetStringValue_Provider::bnet_ConfigurationEntry_GetStringValue(char* buffer) const
 {
     buffer[0] = 0;
-    return string_2;
+    return str_empty;
 }
 }   // namespace ns_bnet_ConfigurationEntry_GetStringValue
 

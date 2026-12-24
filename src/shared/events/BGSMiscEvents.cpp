@@ -39,16 +39,16 @@ void* BGSClearLocationEvent_ctor(void** self, void* value) { *self = value; retu
 
 // @f4 0x1407e7250
 namespace ns_BGSScriptEvent_ctor {
-struct Reference_1407e6380;
+struct Reference;
 
-struct Reference_1407e7250
+struct LocalReference
 {
     uint8_t unk00[0x28];
     uint32_t handleBits;
 };
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
-void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t*,Reference_1407e6380*);
+void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t*,Reference*);
 
 struct HandleInfo
 {
@@ -61,8 +61,8 @@ struct HandleInfo
 };
 
 HandleInfo* BGSScriptEvent_ctor(HandleInfo* out, void* firstObject,
-                                    void* secondObject, Reference_1407e7250* firstReference,
-                                    Reference_1407e7250* secondReference,
+                                    void* secondObject, LocalReference* firstReference,
+                                    LocalReference* secondReference,
                                     uint32_t firstValue, uint32_t secondValue)
 {
     out->first = 0;
@@ -76,7 +76,7 @@ HandleInfo* BGSScriptEvent_ctor(HandleInfo* out, void* firstObject,
     else
     {
         uint32_t resolved;
-        BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&resolved, (Reference_1407e6380*)firstReference);
+        BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&resolved, (Reference*)firstReference);
         handle = resolved;
     }
     out->first = handle;
@@ -86,7 +86,7 @@ HandleInfo* BGSScriptEvent_ctor(HandleInfo* out, void* firstObject,
     else
     {
         uint32_t resolved;
-        BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&resolved, (Reference_1407e6380*)secondReference);
+        BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&resolved, (Reference*)secondReference);
         handle = resolved;
     }
     out->second = handle;
@@ -346,14 +346,14 @@ BGSAddToPlayerInventoryEvent::BGSAddToPlayerInventoryEvent(TESObjectREFR* apOwne
 
 // @f4 0x1407e7520
 namespace ns_BGSRemoveFromPlayerEvent_ctor {
-struct Reference_1407e6380;
+struct Reference;
 
-struct Reference_1407e7520;
+struct LocalReference;
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
-void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t*,Reference_1407e6380*);
+void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t*,Reference*);
 
-struct Reference_1407e7520
+struct LocalReference
 {
     uint8_t unk00[0x28];
     uint32_t handleBits;
@@ -370,8 +370,8 @@ struct HandleRecord
 };
 
 HandleRecord* BGSRemoveFromPlayerEvent_ctor(HandleRecord* out,
-                                      Reference_1407e7520* first,
-                                      Reference_1407e7520* second,
+                                      LocalReference* first,
+                                      LocalReference* second,
                                       void* context,
                                       uint64_t unk10,
                                       uint32_t unk18,
@@ -387,7 +387,7 @@ HandleRecord* BGSRemoveFromPlayerEvent_ctor(HandleRecord* out,
     else
     {
         uint32_t resolved;
-        BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&resolved, (Reference_1407e6380*)first);
+        BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&resolved, (Reference*)first);
         handle = resolved;
     }
     out->first = handle;
@@ -397,7 +397,7 @@ HandleRecord* BGSRemoveFromPlayerEvent_ctor(HandleRecord* out,
     else
     {
         uint32_t resolved;
-        BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&resolved, (Reference_1407e6380*)second);
+        BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&resolved, (Reference*)second);
         handle = resolved;
     }
     out->second = handle;
@@ -444,14 +444,14 @@ Result* BGSCraftItemEvent_ctor(Result* result, Object* object, void* arg3, void*
 
 // @f4 0x1407e7630
 namespace ns_BGSPickLockEvent_ctor {
-struct Reference_1407e6380;
+struct Reference;
 
-struct Reference_1407e7630;
+struct LocalReference;
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
-void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t*,Reference_1407e6380*);
+void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t*,Reference*);
 
-struct Reference_1407e7630
+struct LocalReference
 {
     uint8_t unk00[0x28];
     uint32_t handleBits;
@@ -464,8 +464,8 @@ struct HandlePair
     uint32_t flag;
 };
 
-HandlePair* BGSPickLockEvent_ctor(HandlePair* out, Reference_1407e7630* first,
-                                    Reference_1407e7630* second, uint8_t flag)
+HandlePair* BGSPickLockEvent_ctor(HandlePair* out, LocalReference* first,
+                                    LocalReference* second, uint8_t flag)
 {
     uint64_t zero = 0;
     *(uint64_t*)out = zero;
@@ -475,7 +475,7 @@ HandlePair* BGSPickLockEvent_ctor(HandlePair* out, Reference_1407e7630* first,
     else
     {
         uint32_t resolved;
-        BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&resolved, (Reference_1407e6380*)first);
+        BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&resolved, (Reference*)first);
         handle = resolved;
     }
     out->first = handle;
@@ -484,7 +484,7 @@ HandlePair* BGSPickLockEvent_ctor(HandlePair* out, Reference_1407e7630* first,
     else
     {
         uint32_t resolved;
-        BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&resolved, (Reference_1407e6380*)second);
+        BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&resolved, (Reference*)second);
         handle = resolved;
     }
     (&out->second)[0] = handle;
@@ -700,7 +700,7 @@ namespace ns_BGSIntimidateNPCEvent_ctor {
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
 // Stand-ins (Q5 flagged until include/ has the classes).
-struct P2_1407e78d0 {
+struct LocalP2 {
     char pad[0x28];        // Q4 debt
     uint32_t f28;          // +0x28
 };
@@ -709,12 +709,12 @@ class Cls {
 public:
     uint32_t f00;          // +0x00
 
-    Cls* BGSIntimidateNPCEvent_ctor(P2_1407e78d0* p2);
+    Cls* BGSIntimidateNPCEvent_ctor(LocalP2* p2);
 };
 
 extern void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t*);
 
-Cls* Cls::BGSIntimidateNPCEvent_ctor(P2_1407e78d0* p2)
+Cls* Cls::BGSIntimidateNPCEvent_ctor(LocalP2* p2)
 {
     f00 = 0;
     if (p2 != 0 && (p2->f28 & 0x3ff) == 0) {
@@ -773,7 +773,7 @@ namespace ns_BGSFlatterNPCEvent_ctor {
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
 // Stand-ins (Q5 flagged until include/ has the classes).
-struct P2_1407e7990 {
+struct LocalP2 {
     char pad[0x28];        // Q4 debt
     uint32_t f28;          // +0x28
 };
@@ -782,12 +782,12 @@ class Cls {
 public:
     uint32_t f00;          // +0x00
 
-    Cls* BGSFlatterNPCEvent_ctor(P2_1407e7990* p2);
+    Cls* BGSFlatterNPCEvent_ctor(LocalP2* p2);
 };
 
 extern void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t*);
 
-Cls* Cls::BGSFlatterNPCEvent_ctor(P2_1407e7990* p2)
+Cls* Cls::BGSFlatterNPCEvent_ctor(LocalP2* p2)
 {
     f00 = 0;
     if (p2 != 0 && (p2->f28 & 0x3ff) == 0) {
@@ -806,7 +806,7 @@ namespace ns_BGSPlayerGetsFavorEvent_ctor {
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
 // Stand-ins (Q5 flagged until include/ has the classes).
-struct P2_1407e79e0 {
+struct LocalP2 {
     char pad[0x28];        // Q4 debt
     uint32_t f28;          // +0x28
 };
@@ -815,12 +815,12 @@ class Cls {
 public:
     uint32_t f00;          // +0x00
 
-    Cls* BGSPlayerGetsFavorEvent_ctor(P2_1407e79e0* p2);
+    Cls* BGSPlayerGetsFavorEvent_ctor(LocalP2* p2);
 };
 
 extern void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t*);
 
-Cls* Cls::BGSPlayerGetsFavorEvent_ctor(P2_1407e79e0* p2)
+Cls* Cls::BGSPlayerGetsFavorEvent_ctor(LocalP2* p2)
 {
     f00 = 0;
     if (p2 != 0 && (p2->f28 & 0x3ff) == 0) {
@@ -964,15 +964,15 @@ PairB220* BGSEscapeJailEvent_ctor(PairB220* self, void* first, void* second)
 
 // @f4 0x1407e7b80
 namespace ns_BGSTrespassEvent_ctor {
-struct Reference_1407e6380;
+struct Reference;
 
-struct Reference_1407e7b80;
+struct LocalReference;
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
-void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t*,Reference_1407e6380*);
+void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t*,Reference*);
 
 // A reference object; only its handle bits are read here.
-struct Reference_1407e7b80
+struct LocalReference
 {
     uint8_t unk00[0x28];
     uint32_t handleBits;  // 0x28
@@ -987,8 +987,8 @@ struct HandlePair
     uint8_t flag;         // 0x10
 };
 
-HandlePair* BGSTrespassEvent_ctor(HandlePair* out, Reference_1407e7b80* first,
-                                    Reference_1407e7b80* second, void* context, uint8_t flag)
+HandlePair* BGSTrespassEvent_ctor(HandlePair* out, LocalReference* first,
+                                    LocalReference* second, void* context, uint8_t flag)
 {
     out->first = 0;
     out->second = 0;
@@ -998,7 +998,7 @@ HandlePair* BGSTrespassEvent_ctor(HandlePair* out, Reference_1407e7b80* first,
     else
     {
         uint32_t resolved;
-        BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&resolved, (Reference_1407e6380*)first);
+        BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&resolved, (Reference*)first);
         handle = resolved;
     }
     out->first = handle;
@@ -1007,7 +1007,7 @@ HandlePair* BGSTrespassEvent_ctor(HandlePair* out, Reference_1407e7b80* first,
     else
     {
         uint32_t resolved;
-        BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&resolved, (Reference_1407e6380*)second);
+        BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&resolved, (Reference*)second);
         handle = resolved;
     }
     out->second = handle;
@@ -1061,14 +1061,14 @@ Rec* BGSCrimeGoldEvent_ctor(Rec* self, Obj* a, Obj* b, void* ptr, uint32_t d, ui
 
 // @f4 0x1407e7cc0
 namespace ns_BGSArrestEvent_ctor {
-struct Reference_1407e6380;
+struct Reference;
 
-struct Reference_1407e7cc0;
+struct LocalReference;
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
-void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t*,Reference_1407e6380*);
+void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t*,Reference*);
 
-struct Reference_1407e7cc0
+struct LocalReference
 {
     uint8_t unk00[0x28];
     uint32_t handleBits;
@@ -1082,8 +1082,8 @@ struct HandlePair
     uint32_t flag;
 };
 
-HandlePair* BGSArrestEvent_ctor(HandlePair* out, Reference_1407e7cc0* first,
-                                    Reference_1407e7cc0* second, void* context, uint32_t flag)
+HandlePair* BGSArrestEvent_ctor(HandlePair* out, LocalReference* first,
+                                    LocalReference* second, void* context, uint32_t flag)
 {
     out->first = 0;
     out->second = 0;
@@ -1093,7 +1093,7 @@ HandlePair* BGSArrestEvent_ctor(HandlePair* out, Reference_1407e7cc0* first,
     else
     {
         uint32_t resolved;
-        BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&resolved, (Reference_1407e6380*)first);
+        BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&resolved, (Reference*)first);
         handle = resolved;
     }
     out->first = handle;
@@ -1102,7 +1102,7 @@ HandlePair* BGSArrestEvent_ctor(HandlePair* out, Reference_1407e7cc0* first,
     else
     {
         uint32_t resolved;
-        BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&resolved, (Reference_1407e6380*)second);
+        BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&resolved, (Reference*)second);
         handle = resolved;
     }
     out->second = handle;
@@ -1114,14 +1114,14 @@ HandlePair* BGSArrestEvent_ctor(HandlePair* out, Reference_1407e7cc0* first,
 
 // @f4 0x1407e7d60
 namespace ns_BGSCastMagicEvent_ctor {
-struct Reference_1407e6380;
+struct Reference;
 
-struct Reference_1407e7d60;
+struct LocalReference;
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
-void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t*,Reference_1407e6380*);
+void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t*,Reference*);
 
-struct Reference_1407e7d60
+struct LocalReference
 {
     uint8_t unk00[0x28];
     uint32_t handleBits;
@@ -1135,8 +1135,8 @@ struct HandlePair
     uint64_t extra;
 };
 
-HandlePair* BGSCastMagicEvent_ctor(HandlePair* out, Reference_1407e7d60* first,
-                                    Reference_1407e7d60* second, void* context, uint64_t extra)
+HandlePair* BGSCastMagicEvent_ctor(HandlePair* out, LocalReference* first,
+                                    LocalReference* second, void* context, uint64_t extra)
 {
     out->first = 0;
     out->second = 0;
@@ -1146,7 +1146,7 @@ HandlePair* BGSCastMagicEvent_ctor(HandlePair* out, Reference_1407e7d60* first,
     else
     {
         uint32_t resolved;
-        BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&resolved, (Reference_1407e6380*)first);
+        BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&resolved, (Reference*)first);
         handle = resolved;
     }
     out->first = handle;
@@ -1155,7 +1155,7 @@ HandlePair* BGSCastMagicEvent_ctor(HandlePair* out, Reference_1407e7d60* first,
     else
     {
         uint32_t resolved;
-        BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&resolved, (Reference_1407e6380*)second);
+        BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&resolved, (Reference*)second);
         handle = resolved;
     }
     out->second = handle;
@@ -1389,47 +1389,47 @@ HandleAndValue::HandleAndValue(TESObjectREFR* ref, uint32_t initialValue) :
 }   // namespace ns_BGSPickPocket_ctor
 
 // @f4 0x1407e8070
-namespace ns_lambda_1e95a345_operator_call {
+namespace ns_BGSMiscEvents_lambda_1e95a345_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_1e95a345_operator_call(uint32_t* key, uint64_t* value) {
+bool BGSMiscEvents_lambda_1e95a345_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_1e95a345_operator_call
+}   // namespace ns_BGSMiscEvents_lambda_1e95a345_operator_call
 
 // @f4 0x1407e80f0
-namespace ns_lambda_8d088edb_operator_call {
+namespace ns_BGSMiscEvents_lambda_8d088edb_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_8d088edb_operator_call(uint32_t* key, uint64_t* value) {
+bool BGSMiscEvents_lambda_8d088edb_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(&BSTSingletonSDMBase_pinstanceS_2->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_8d088edb_operator_call
+}   // namespace ns_BGSMiscEvents_lambda_8d088edb_operator_call
 
 // @f4 0x1407e8180
-namespace ns_lambda_a86265c2_operator_call {
+namespace ns_BGSMiscEvents_lambda_a86265c2_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1437,26 +1437,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_a86265c2_operator_call(void* context, ManagedObject* const& object)
+bool BGSMiscEvents_lambda_a86265c2_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_a86265c2_operator_call
+}   // namespace ns_BGSMiscEvents_lambda_a86265c2_operator_call
 
 // @f4 0x1407e81d0
-namespace ns_lambda_a86265c2_helper_func_cdecl {
+namespace ns_BGSMiscEvents_lambda_a86265c2_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1464,54 +1464,54 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_a86265c2_helper_func_cdecl(ManagedObject* const& object)
+bool BGSMiscEvents_lambda_a86265c2_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_a86265c2_helper_func_cdecl
+}   // namespace ns_BGSMiscEvents_lambda_a86265c2_helper_func_cdecl
 
 // @f4 0x1407e8250
-namespace ns_lambda_10fc3520_operator_call {
+namespace ns_BGSMiscEvents_lambda_10fc3520_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_10fc3520_operator_call(void*, void** handle)
+bool BGSMiscEvents_lambda_10fc3520_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_10fc3520_operator_call
+}   // namespace ns_BGSMiscEvents_lambda_10fc3520_operator_call
 
 // @f4 0x1407e8270
-namespace ns_lambda_10fc3520_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSMiscEvents_lambda_10fc3520_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_10fc3520_helper_func_cdecl(void* const& item)
+bool BGSMiscEvents_lambda_10fc3520_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_10fc3520_helper_func_cdecl
+}   // namespace ns_BGSMiscEvents_lambda_10fc3520_helper_func_cdecl
 
 // @f4 0x1407e82a0
 namespace ns_BGSStoryEventAutoRegister_BGSAddToPlayerInventoryEvent_ctor {
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 extern int BGSAddToPlayerInventoryEvent_uiIndex;
 extern char BGSAddToPlayerInventoryEvent_MemberArray;
 
@@ -1522,18 +1522,18 @@ int BGSStoryEventManager_RegisterEvent(void* context, void* first, void* second,
 // Runs a registration step with the thread-local setting temporarily changed and stores its result.
 void* BGSStoryEventAutoRegister_BGSAddToPlayerInventoryEvent_ctor(void* result, void* first, void* second, bool flag)
 {
-    int previous = etMemContextS_2;
-    etMemContextS_2 = 0x6c;
+    int previous = etMemContextS;
+    etMemContextS = 0x6c;
     BGSAddToPlayerInventoryEvent_CreateMembers();
     BGSAddToPlayerInventoryEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), first, second, &BGSAddToPlayerInventoryEvent_MemberArray, flag);
-    etMemContextS_2 = previous;
+    etMemContextS = previous;
     return result;
 }
 }   // namespace ns_BGSStoryEventAutoRegister_BGSAddToPlayerInventoryEvent_ctor
 
 // @f4 0x1407e8340
 namespace ns_BGSStoryEventAutoRegister_BGSArrestEvent_ctor {
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 extern int BGSArrestEvent_uiIndex;
 extern char BGSArrestEvent_MemberArray;
 
@@ -1544,18 +1544,18 @@ int BGSStoryEventManager_RegisterEvent(void* context, void* first, void* second,
 // Runs a registration step with the thread-local setting temporarily changed and stores its result.
 void* BGSStoryEventAutoRegister_BGSArrestEvent_ctor(void* result, void* first, void* second, bool flag)
 {
-    int previous = etMemContextS_2;
-    etMemContextS_2 = 0x6c;
+    int previous = etMemContextS;
+    etMemContextS = 0x6c;
     BGSArrestEvent_CreateMembers();
     BGSArrestEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), first, second, &BGSArrestEvent_MemberArray, flag);
-    etMemContextS_2 = previous;
+    etMemContextS = previous;
     return result;
 }
 }   // namespace ns_BGSStoryEventAutoRegister_BGSArrestEvent_ctor
 
 // @f4 0x1407e83e0
 namespace ns_BGSStoryEventAutoRegister_BGSAttractionObject_ctor {
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 extern int BGSAttractionObject_uiIndex;
 extern char BGSAttractionObject_MemberArray;
 
@@ -1566,18 +1566,18 @@ int BGSStoryEventManager_RegisterEvent(void* context, void* first, void* second,
 // Runs a registration step with the thread-local setting temporarily changed and stores its result.
 void* BGSStoryEventAutoRegister_BGSAttractionObject_ctor(void* result, void* first, void* second, bool flag)
 {
-    int previous = etMemContextS_2;
-    etMemContextS_2 = 0x6c;
+    int previous = etMemContextS;
+    etMemContextS = 0x6c;
     BGSAttractionObject_CreateMembers();
     BGSAttractionObject_uiIndex = BGSStoryEventManager_RegisterEvent(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), first, second, &BGSAttractionObject_MemberArray, flag);
-    etMemContextS_2 = previous;
+    etMemContextS = previous;
     return result;
 }
 }   // namespace ns_BGSStoryEventAutoRegister_BGSAttractionObject_ctor
 
 // @f4 0x1407e8480
 namespace ns_BGSStoryEventAutoRegister_BGSBribeNPCEvent_ctor {
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 extern int BGSBribeNPCEvent_uiIndex;
 extern char BGSBribeNPCEvent_MemberArray;
 
@@ -1588,18 +1588,18 @@ int BGSStoryEventManager_RegisterEvent(void* context, void* first, void* second,
 // Runs a registration step with the thread-local setting temporarily changed and stores its result.
 void* BGSStoryEventAutoRegister_BGSBribeNPCEvent_ctor(void* result, void* first, void* second, bool flag)
 {
-    int previous = etMemContextS_2;
-    etMemContextS_2 = 0x6c;
+    int previous = etMemContextS;
+    etMemContextS = 0x6c;
     BGSBribeNPCEvent_CreateMembers();
     BGSBribeNPCEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), first, second, &BGSBribeNPCEvent_MemberArray, flag);
-    etMemContextS_2 = previous;
+    etMemContextS = previous;
     return result;
 }
 }   // namespace ns_BGSStoryEventAutoRegister_BGSBribeNPCEvent_ctor
 
 // @f4 0x1407e8520
 namespace ns_BGSStoryEventAutoRegister_BGSCastMagicEvent_ctor {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern uint32_t BGSCastMagicEvent_uiIndex;
 extern char BGSCastMagicEvent_MemberArray;
 
@@ -1616,18 +1616,18 @@ struct Registrar
 // assigns for the arguments in BGSCastMagicEvent_uiIndex.
 Registrar* Registrar::BGSStoryEventAutoRegister_BGSCastMagicEvent_ctor(void* first, void* second, bool flag)
 {
-    uint32_t saved = etMemContextS_2;
-    etMemContextS_2 = 0x6c;
+    uint32_t saved = etMemContextS;
+    etMemContextS = 0x6c;
     BGSCastMagicEvent_CreateMembers();
     BGSCastMagicEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), first, second, &BGSCastMagicEvent_MemberArray, flag);
-    etMemContextS_2 = saved;
+    etMemContextS = saved;
     return this;
 }
 }   // namespace ns_BGSStoryEventAutoRegister_BGSCastMagicEvent_ctor
 
 // @f4 0x1407e85c0
 namespace ns_BGSStoryEventAutoRegister_BGSChangeLocationEvent_ctor {
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 extern int BGSChangeLocationEvent_uiIndex;
 extern char BGSChangeLocationEvent_MemberArray;
 
@@ -1638,18 +1638,18 @@ int BGSStoryEventManager_RegisterEvent(void* context, void* first, void* second,
 // Runs a registration step with the thread-local setting temporarily changed and stores its result.
 void* BGSStoryEventAutoRegister_BGSChangeLocationEvent_ctor(void* result, void* first, void* second, bool flag)
 {
-    int previous = etMemContextS_2;
-    etMemContextS_2 = 0x6c;
+    int previous = etMemContextS;
+    etMemContextS = 0x6c;
     BGSChangeLocationEvent_CreateMembers();
     BGSChangeLocationEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), first, second, &BGSChangeLocationEvent_MemberArray, flag);
-    etMemContextS_2 = previous;
+    etMemContextS = previous;
     return result;
 }
 }   // namespace ns_BGSStoryEventAutoRegister_BGSChangeLocationEvent_ctor
 
 // @f4 0x1407e8660
 namespace ns_BGSStoryEventAutoRegister_BGSClearLocationEvent_ctor {
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 extern int BGSClearLocationEvent_uiIndex;
 extern char BGSClearLocationEvent_MemberArray;
 
@@ -1660,18 +1660,18 @@ int BGSStoryEventManager_RegisterEvent(void* context, void* first, void* second,
 // Runs a registration step with the thread-local setting temporarily changed and stores its result.
 void* BGSStoryEventAutoRegister_BGSClearLocationEvent_ctor(void* result, void* first, void* second, bool flag)
 {
-    int previous = etMemContextS_2;
-    etMemContextS_2 = 0x6c;
+    int previous = etMemContextS;
+    etMemContextS = 0x6c;
     BGSClearLocationEvent_CreateMembers();
     BGSClearLocationEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), first, second, &BGSClearLocationEvent_MemberArray, flag);
-    etMemContextS_2 = previous;
+    etMemContextS = previous;
     return result;
 }
 }   // namespace ns_BGSStoryEventAutoRegister_BGSClearLocationEvent_ctor
 
 // @f4 0x1407e8700
 namespace ns_BGSStoryEventAutoRegister_BGSCraftItemEvent_ctor {
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 extern int BGSCraftItemEvent_uiIndex;
 extern char BGSCraftItemEvent_MemberArray;
 
@@ -1682,18 +1682,18 @@ int BGSStoryEventManager_RegisterEvent(void* context, void* first, void* second,
 // Runs a registration step with the thread-local setting temporarily changed and stores its result.
 void* BGSStoryEventAutoRegister_BGSCraftItemEvent_ctor(void* result, void* first, void* second, bool flag)
 {
-    int previous = etMemContextS_2;
-    etMemContextS_2 = 0x6c;
+    int previous = etMemContextS;
+    etMemContextS = 0x6c;
     BGSCraftItemEvent_CreateMembers();
     BGSCraftItemEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), first, second, &BGSCraftItemEvent_MemberArray, flag);
-    etMemContextS_2 = previous;
+    etMemContextS = previous;
     return result;
 }
 }   // namespace ns_BGSStoryEventAutoRegister_BGSCraftItemEvent_ctor
 
 // @f4 0x1407e87a0
 namespace ns_BGSStoryEventAutoRegister_BGSCrimeGoldEvent_ctor {
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 extern int BGSCrimeGoldEvent_uiIndex;
 extern char BGSCrimeGoldEvent_MemberArray;
 
@@ -1704,18 +1704,18 @@ int BGSStoryEventManager_RegisterEvent(void* context, void* first, void* second,
 // Runs a registration step with the thread-local setting temporarily changed and stores its result.
 void* BGSStoryEventAutoRegister_BGSCrimeGoldEvent_ctor(void* result, void* first, void* second, bool flag)
 {
-    int previous = etMemContextS_2;
-    etMemContextS_2 = 0x6c;
+    int previous = etMemContextS;
+    etMemContextS = 0x6c;
     BGSCrimeGoldEvent_CreateMembers();
     BGSCrimeGoldEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), first, second, &BGSCrimeGoldEvent_MemberArray, flag);
-    etMemContextS_2 = previous;
+    etMemContextS = previous;
     return result;
 }
 }   // namespace ns_BGSStoryEventAutoRegister_BGSCrimeGoldEvent_ctor
 
 // @f4 0x1407e8840
 namespace ns_BGSStoryEventAutoRegister_BGSCureEvent_ctor {
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 extern int BGSCureEvent_uiIndex;
 extern char BGSCureEvent_MemberArray;
 
@@ -1726,18 +1726,18 @@ int BGSStoryEventManager_RegisterEvent(void* context, void* first, void* second,
 // Runs a registration step with the thread-local setting temporarily changed and stores its result.
 void* BGSStoryEventAutoRegister_BGSCureEvent_ctor(void* result, void* first, void* second, bool flag)
 {
-    int previous = etMemContextS_2;
-    etMemContextS_2 = 0x6c;
+    int previous = etMemContextS;
+    etMemContextS = 0x6c;
     BGSCureEvent_CreateMembers();
     BGSCureEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), first, second, &BGSCureEvent_MemberArray, flag);
-    etMemContextS_2 = previous;
+    etMemContextS = previous;
     return result;
 }
 }   // namespace ns_BGSStoryEventAutoRegister_BGSCureEvent_ctor
 
 // @f4 0x1407e88e0
 namespace ns_BGSStoryEventAutoRegister_BGSDialogueEvent_ctor {
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 extern int BGSDialogueEvent_uiIndex;
 extern char BGSDialogueEvent_MemberArray;
 
@@ -1748,18 +1748,18 @@ int BGSStoryEventManager_RegisterEvent(void* context, void* first, void* second,
 // Runs a registration step with the thread-local setting temporarily changed and stores its result.
 void* BGSStoryEventAutoRegister_BGSDialogueEvent_ctor(void* result, void* first, void* second, bool flag)
 {
-    int previous = etMemContextS_2;
-    etMemContextS_2 = 0x6c;
+    int previous = etMemContextS;
+    etMemContextS = 0x6c;
     BGSDialogueEvent_CreateMembers();
     BGSDialogueEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), first, second, &BGSDialogueEvent_MemberArray, flag);
-    etMemContextS_2 = previous;
+    etMemContextS = previous;
     return result;
 }
 }   // namespace ns_BGSStoryEventAutoRegister_BGSDialogueEvent_ctor
 
 // @f4 0x1407e8980
 namespace ns_BGSStoryEventAutoRegister_BGSDiscoverDeadBodyEvent_ctor {
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 extern int BGSDiscoverDeadBodyEvent_uiIndex;
 extern char BGSDiscoverDeadBodyEvent_MemberArray;
 
@@ -1770,18 +1770,18 @@ int BGSStoryEventManager_RegisterEvent(void* context, void* first, void* second,
 // Runs a registration step with the thread-local setting temporarily changed and stores its result.
 void* BGSStoryEventAutoRegister_BGSDiscoverDeadBodyEvent_ctor(void* result, void* first, void* second, bool flag)
 {
-    int previous = etMemContextS_2;
-    etMemContextS_2 = 0x6c;
+    int previous = etMemContextS;
+    etMemContextS = 0x6c;
     BGSDiscoverDeadBodyEvent_CreateMembers();
     BGSDiscoverDeadBodyEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), first, second, &BGSDiscoverDeadBodyEvent_MemberArray, flag);
-    etMemContextS_2 = previous;
+    etMemContextS = previous;
     return result;
 }
 }   // namespace ns_BGSStoryEventAutoRegister_BGSDiscoverDeadBodyEvent_ctor
 
 // @f4 0x1407e8a20
 namespace ns_BGSStoryEventAutoRegister_BGSEscapeJailEvent_ctor {
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 extern int BGSEscapeJailEvent_uiIndex;
 extern char BGSEscapeJailEvent_MemberArray;
 
@@ -1792,18 +1792,18 @@ int BGSStoryEventManager_RegisterEvent(void* context, void* first, void* second,
 // Runs a registration step with the thread-local setting temporarily changed and stores its result.
 void* BGSStoryEventAutoRegister_BGSEscapeJailEvent_ctor(void* result, void* first, void* second, bool flag)
 {
-    int previous = etMemContextS_2;
-    etMemContextS_2 = 0x6c;
+    int previous = etMemContextS;
+    etMemContextS = 0x6c;
     BGSEscapeJailEvent_CreateMembers();
     BGSEscapeJailEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), first, second, &BGSEscapeJailEvent_MemberArray, flag);
-    etMemContextS_2 = previous;
+    etMemContextS = previous;
     return result;
 }
 }   // namespace ns_BGSStoryEventAutoRegister_BGSEscapeJailEvent_ctor
 
 // @f4 0x1407e8ac0
 namespace ns_BGSStoryEventAutoRegister_BGSFavorEvent_ctor {
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 extern int BGSFavorEvent_uiIndex;
 extern char BGSFavorEvent_MemberArray;
 
@@ -1814,18 +1814,18 @@ int BGSStoryEventManager_RegisterEvent(void* context, void* first, void* second,
 // Runs a registration step with the thread-local setting temporarily changed and stores its result.
 void* BGSStoryEventAutoRegister_BGSFavorEvent_ctor(void* result, void* first, void* second, bool flag)
 {
-    int previous = etMemContextS_2;
-    etMemContextS_2 = 0x6c;
+    int previous = etMemContextS;
+    etMemContextS = 0x6c;
     BGSFavorEvent_CreateMembers();
     BGSFavorEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), first, second, &BGSFavorEvent_MemberArray, flag);
-    etMemContextS_2 = previous;
+    etMemContextS = previous;
     return result;
 }
 }   // namespace ns_BGSStoryEventAutoRegister_BGSFavorEvent_ctor
 
 // @f4 0x1407e8b60
 namespace ns_BGSStoryEventAutoRegister_BGSFlatterNPCEvent_ctor {
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 extern int BGSFlatterNPCEvent_uiIndex;
 extern char BGSFlatterNPCEvent_MemberArray;
 
@@ -1836,18 +1836,18 @@ int BGSStoryEventManager_RegisterEvent(void* context, void* first, void* second,
 // Runs a registration step with the thread-local setting temporarily changed and stores its result.
 void* BGSStoryEventAutoRegister_BGSFlatterNPCEvent_ctor(void* result, void* first, void* second, bool flag)
 {
-    int previous = etMemContextS_2;
-    etMemContextS_2 = 0x6c;
+    int previous = etMemContextS;
+    etMemContextS = 0x6c;
     BGSFlatterNPCEvent_CreateMembers();
     BGSFlatterNPCEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), first, second, &BGSFlatterNPCEvent_MemberArray, flag);
-    etMemContextS_2 = previous;
+    etMemContextS = previous;
     return result;
 }
 }   // namespace ns_BGSStoryEventAutoRegister_BGSFlatterNPCEvent_ctor
 
 // @f4 0x1407e8c00
 namespace ns_BGSStoryEventAutoRegister_BGSHackTerminal_ctor {
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 extern int BGSHackTerminal_uiIndex;
 extern char BGSHackTerminal_MemberArray;
 
@@ -1858,18 +1858,18 @@ int BGSStoryEventManager_RegisterEvent(void* context, void* first, void* second,
 // Runs a registration step with the thread-local setting temporarily changed and stores its result.
 void* BGSStoryEventAutoRegister_BGSHackTerminal_ctor(void* result, void* first, void* second, bool flag)
 {
-    int previous = etMemContextS_2;
-    etMemContextS_2 = 0x6c;
+    int previous = etMemContextS;
+    etMemContextS = 0x6c;
     BGSHackTerminal_CreateMembers();
     BGSHackTerminal_uiIndex = BGSStoryEventManager_RegisterEvent(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), first, second, &BGSHackTerminal_MemberArray, flag);
-    etMemContextS_2 = previous;
+    etMemContextS = previous;
     return result;
 }
 }   // namespace ns_BGSStoryEventAutoRegister_BGSHackTerminal_ctor
 
 // @f4 0x1407e8ca0
 namespace ns_BGSStoryEventAutoRegister_BGSHelloEvent_ctor {
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 extern int BGSHelloEvent_uiIndex;
 extern char BGSHelloEvent_MemberArray;
 
@@ -1880,18 +1880,18 @@ int BGSStoryEventManager_RegisterEvent(void* context, void* first, void* second,
 // Runs a registration step with the thread-local setting temporarily changed and stores its result.
 void* BGSStoryEventAutoRegister_BGSHelloEvent_ctor(void* result, void* first, void* second, bool flag)
 {
-    int previous = etMemContextS_2;
-    etMemContextS_2 = 0x6c;
+    int previous = etMemContextS;
+    etMemContextS = 0x6c;
     BGSHelloEvent_CreateMembers();
     BGSHelloEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), first, second, &BGSHelloEvent_MemberArray, flag);
-    etMemContextS_2 = previous;
+    etMemContextS = previous;
     return result;
 }
 }   // namespace ns_BGSStoryEventAutoRegister_BGSHelloEvent_ctor
 
 // @f4 0x1407e8d40
 namespace ns_BGSStoryEventAutoRegister_BGSIncreaseLevelEvent_ctor {
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 extern int BGSIncreaseLevelEvent_uiIndex;
 extern char BGSIncreaseLevelEvent_MemberArray;
 
@@ -1902,18 +1902,18 @@ int BGSStoryEventManager_RegisterEvent(void* context, void* first, void* second,
 // Runs a registration step with the thread-local setting temporarily changed and stores its result.
 void* BGSStoryEventAutoRegister_BGSIncreaseLevelEvent_ctor(void* result, void* first, void* second, bool flag)
 {
-    int previous = etMemContextS_2;
-    etMemContextS_2 = 0x6c;
+    int previous = etMemContextS;
+    etMemContextS = 0x6c;
     BGSIncreaseLevelEvent_CreateMembers();
     BGSIncreaseLevelEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), first, second, &BGSIncreaseLevelEvent_MemberArray, flag);
-    etMemContextS_2 = previous;
+    etMemContextS = previous;
     return result;
 }
 }   // namespace ns_BGSStoryEventAutoRegister_BGSIncreaseLevelEvent_ctor
 
 // @f4 0x1407e8de0
 namespace ns_BGSStoryEventAutoRegister_BGSInfectionEvent_ctor {
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 extern int BGSInfectionEvent_uiIndex;
 extern char BGSInfectionEvent_MemberArray;
 
@@ -1924,11 +1924,11 @@ int BGSStoryEventManager_RegisterEvent(void* context, void* first, void* second,
 // Runs a registration step with the thread-local setting temporarily changed and stores its result.
 void* BGSStoryEventAutoRegister_BGSInfectionEvent_ctor(void* result, void* first, void* second, bool flag)
 {
-    int previous = etMemContextS_2;
-    etMemContextS_2 = 0x6c;
+    int previous = etMemContextS;
+    etMemContextS = 0x6c;
     BGSInfectionEvent_CreateMembers();
     BGSInfectionEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), first, second, &BGSInfectionEvent_MemberArray, flag);
-    etMemContextS_2 = previous;
+    etMemContextS = previous;
     return result;
 }
 }   // namespace ns_BGSStoryEventAutoRegister_BGSInfectionEvent_ctor
@@ -1938,7 +1938,7 @@ namespace ns_BGSStoryEventAutoRegister_BGSIntimidateNPCEvent_ctor {
 struct Manager;
 struct EntryArray;
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern EntryArray BGSIntimidateNPCEvent_MemberArray;
 extern int32_t BGSIntimidateNPCEvent_uiIndex;
 
@@ -1951,18 +1951,18 @@ int32_t BGSStoryEventManager_RegisterEvent(Manager* manager, const void* name, c
 // signature with the manager and keeps the returned id.
 void** BGSStoryEventAutoRegister_BGSIntimidateNPCEvent_ctor(void** result, const void* name, const char* signature, bool flag)
 {
-    uint32_t savedContext = etMemContextS_2;
-    etMemContextS_2 = 0x6c;
+    uint32_t savedContext = etMemContextS;
+    etMemContextS = 0x6c;
     BGSIntimidateNPCEvent_CreateMembers();
     BGSIntimidateNPCEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), name, signature, &BGSIntimidateNPCEvent_MemberArray, flag);
-    etMemContextS_2 = savedContext;
+    etMemContextS = savedContext;
     return result;
 }
 }   // namespace ns_BGSStoryEventAutoRegister_BGSIntimidateNPCEvent_ctor
 
 // @f4 0x1407e8f20
 namespace ns_BGSStoryEventAutoRegister_BGSIronSights_ctor {
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 extern int BGSIronSights_uiIndex;
 extern char BGSIronSights_MemberArray;
 
@@ -1973,11 +1973,11 @@ int BGSStoryEventManager_RegisterEvent(void* context, void* first, void* second,
 // Runs a registration step with the thread-local setting temporarily changed and stores its result.
 void* BGSStoryEventAutoRegister_BGSIronSights_ctor(void* result, void* first, void* second, bool flag)
 {
-    int previous = etMemContextS_2;
-    etMemContextS_2 = 0x6c;
+    int previous = etMemContextS;
+    etMemContextS = 0x6c;
     BGSIronSights_CreateMembers();
     BGSIronSights_uiIndex = BGSStoryEventManager_RegisterEvent(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), first, second, &BGSIronSights_MemberArray, flag);
-    etMemContextS_2 = previous;
+    etMemContextS = previous;
     return result;
 }
 }   // namespace ns_BGSStoryEventAutoRegister_BGSIronSights_ctor
@@ -1985,7 +1985,7 @@ void* BGSStoryEventAutoRegister_BGSIronSights_ctor(void* result, void* first, vo
 // @f4 0x1407e8fc0
 namespace ns_BGSStoryEventAutoRegister_BGSJailEvent_ctor {
 
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 extern int BGSJailEvent_uiIndex;
 extern char BGSJailEvent_MemberArray;
 
@@ -1996,18 +1996,18 @@ int BGSStoryEventManager_RegisterEvent(void* context, void* first, void* second,
 // Runs a registration step with the thread-local setting temporarily changed and stores its result.
 void* BGSStoryEventAutoRegister_BGSJailEvent_ctor(void* result, void* first, void* second, bool flag)
 {
-    int previous = etMemContextS_2;
-    etMemContextS_2 = 0x6c;
+    int previous = etMemContextS;
+    etMemContextS = 0x6c;
     BGSJailEvent_CreateMembers();
     BGSJailEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), first, second, &BGSJailEvent_MemberArray, flag);
-    etMemContextS_2 = previous;
+    etMemContextS = previous;
     return result;
 }
 }   // namespace ns_BGSStoryEventAutoRegister_BGSJailEvent_ctor
 
 // @f4 0x1407e9060
 namespace ns_BGSStoryEventAutoRegister_BGSLocationLoadedStoryEvent_ctor {
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 extern int BGSLocationLoadedStoryEvent_uiIndex;
 extern char BGSLocationLoadedStoryEvent_MemberArray;
 
@@ -2018,18 +2018,18 @@ int BGSStoryEventManager_RegisterEvent(void* context, void* first, void* second,
 // Runs a registration step with the thread-local setting temporarily changed and stores its result.
 void* BGSStoryEventAutoRegister_BGSLocationLoadedStoryEvent_ctor(void* result, void* first, void* second, bool flag)
 {
-    int previous = etMemContextS_2;
-    etMemContextS_2 = 0x6c;
+    int previous = etMemContextS;
+    etMemContextS = 0x6c;
     BGSLocationLoadedStoryEvent_CreateMembers();
     BGSLocationLoadedStoryEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), first, second, &BGSLocationLoadedStoryEvent_MemberArray, flag);
-    etMemContextS_2 = previous;
+    etMemContextS = previous;
     return result;
 }
 }   // namespace ns_BGSStoryEventAutoRegister_BGSLocationLoadedStoryEvent_ctor
 
 // @f4 0x1407e9100
 namespace ns_BGSStoryEventAutoRegister_BGSNewVoicePowerEvent_ctor {
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 extern int BGSNewVoicePowerEvent_uiIndex;
 extern char BGSNewVoicePowerEvent_MemberArray;
 
@@ -2040,18 +2040,18 @@ int BGSStoryEventManager_RegisterEvent(void* context, void* first, void* second,
 // Runs a registration step with the thread-local setting temporarily changed and stores its result.
 void* BGSStoryEventAutoRegister_BGSNewVoicePowerEvent_ctor(void* result, void* first, void* second, bool flag)
 {
-    int previous = etMemContextS_2;
-    etMemContextS_2 = 0x6c;
+    int previous = etMemContextS;
+    etMemContextS = 0x6c;
     BGSNewVoicePowerEvent_CreateMembers();
     BGSNewVoicePowerEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), first, second, &BGSNewVoicePowerEvent_MemberArray, flag);
-    etMemContextS_2 = previous;
+    etMemContextS = previous;
     return result;
 }
 }   // namespace ns_BGSStoryEventAutoRegister_BGSNewVoicePowerEvent_ctor
 
 // @f4 0x1407e91a0
 namespace ns_BGSStoryEventAutoRegister_BGSOnActorAttachEvent_ctor {
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 extern int BGSOnActorAttachEvent_uiIndex;
 extern char BGSOnActorAttachEvent_MemberArray;
 
@@ -2062,18 +2062,18 @@ int BGSStoryEventManager_RegisterEvent(void* context, void* first, void* second,
 // Runs a registration step with the thread-local setting temporarily changed and stores its result.
 void* BGSStoryEventAutoRegister_BGSOnActorAttachEvent_ctor(void* result, void* first, void* second, bool flag)
 {
-    int previous = etMemContextS_2;
-    etMemContextS_2 = 0x6c;
+    int previous = etMemContextS;
+    etMemContextS = 0x6c;
     BGSOnActorAttachEvent_CreateMembers();
     BGSOnActorAttachEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), first, second, &BGSOnActorAttachEvent_MemberArray, flag);
-    etMemContextS_2 = previous;
+    etMemContextS = previous;
     return result;
 }
 }   // namespace ns_BGSStoryEventAutoRegister_BGSOnActorAttachEvent_ctor
 
 // @f4 0x1407e9240
 namespace ns_BGSStoryEventAutoRegister_BGSPayFine_ctor {
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 extern int BGSPayFine_uiIndex;
 extern char BGSPayFine_MemberArray;
 
@@ -2084,18 +2084,18 @@ int BGSStoryEventManager_RegisterEvent(void* context, void* first, void* second,
 // Runs a registration step with the thread-local setting temporarily changed and stores its result.
 void* BGSStoryEventAutoRegister_BGSPayFine_ctor(void* result, void* first, void* second, bool flag)
 {
-    int previous = etMemContextS_2;
-    etMemContextS_2 = 0x6c;
+    int previous = etMemContextS;
+    etMemContextS = 0x6c;
     BGSPayFine_CreateMembers();
     BGSPayFine_uiIndex = BGSStoryEventManager_RegisterEvent(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), first, second, &BGSPayFine_MemberArray, flag);
-    etMemContextS_2 = previous;
+    etMemContextS = previous;
     return result;
 }
 }   // namespace ns_BGSStoryEventAutoRegister_BGSPayFine_ctor
 
 // @f4 0x1407e92e0
 namespace ns_BGSStoryEventAutoRegister_BGSPickLockEvent_ctor {
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 extern int BGSPickLockEvent_uiIndex;
 extern char BGSPickLockEvent_MemberArray;
 
@@ -2106,18 +2106,18 @@ int BGSStoryEventManager_RegisterEvent(void* context, void* first, void* second,
 // Runs a registration step with the thread-local setting temporarily changed and stores its result.
 void* BGSStoryEventAutoRegister_BGSPickLockEvent_ctor(void* result, void* first, void* second, bool flag)
 {
-    int previous = etMemContextS_2;
-    etMemContextS_2 = 0x6c;
+    int previous = etMemContextS;
+    etMemContextS = 0x6c;
     BGSPickLockEvent_CreateMembers();
     BGSPickLockEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), first, second, &BGSPickLockEvent_MemberArray, flag);
-    etMemContextS_2 = previous;
+    etMemContextS = previous;
     return result;
 }
 }   // namespace ns_BGSStoryEventAutoRegister_BGSPickLockEvent_ctor
 
 // @f4 0x1407e9380
 namespace ns_BGSStoryEventAutoRegister_BGSPickPocket_ctor {
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 extern int BGSPickPocket_uiIndex;
 extern char BGSPickPocket_MemberArray;
 
@@ -2128,18 +2128,18 @@ int BGSStoryEventManager_RegisterEvent(void* context, void* first, void* second,
 // Runs a registration step with the thread-local setting temporarily changed and stores its result.
 void* BGSStoryEventAutoRegister_BGSPickPocket_ctor(void* result, void* first, void* second, bool flag)
 {
-    int previous = etMemContextS_2;
-    etMemContextS_2 = 0x6c;
+    int previous = etMemContextS;
+    etMemContextS = 0x6c;
     BGSPickPocket_CreateMembers();
     BGSPickPocket_uiIndex = BGSStoryEventManager_RegisterEvent(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), first, second, &BGSPickPocket_MemberArray, flag);
-    etMemContextS_2 = previous;
+    etMemContextS = previous;
     return result;
 }
 }   // namespace ns_BGSStoryEventAutoRegister_BGSPickPocket_ctor
 
 // @f4 0x1407e9420
 namespace ns_BGSStoryEventAutoRegister_BGSPlayerGetsFavorEvent_ctor {
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 extern int BGSPlayerGetsFavorEvent_uiIndex;
 extern char BGSPlayerGetsFavorEvent_MemberArray;
 
@@ -2150,18 +2150,18 @@ int BGSStoryEventManager_RegisterEvent(void* context, void* first, void* second,
 // Runs a registration step with the thread-local setting temporarily changed and stores its result.
 void* BGSStoryEventAutoRegister_BGSPlayerGetsFavorEvent_ctor(void* result, void* first, void* second, bool flag)
 {
-    int previous = etMemContextS_2;
-    etMemContextS_2 = 0x6c;
+    int previous = etMemContextS;
+    etMemContextS = 0x6c;
     BGSPlayerGetsFavorEvent_CreateMembers();
     BGSPlayerGetsFavorEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), first, second, &BGSPlayerGetsFavorEvent_MemberArray, flag);
-    etMemContextS_2 = previous;
+    etMemContextS = previous;
     return result;
 }
 }   // namespace ns_BGSStoryEventAutoRegister_BGSPlayerGetsFavorEvent_ctor
 
 // @f4 0x1407e94c0
 namespace ns_BGSStoryEventAutoRegister_BGSRelationshipChangeRankEvent_ctor {
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 extern int BGSRelationshipChangeRankEvent_uiIndex;
 extern char BGSRelationshipChangeRankEvent_MemberArray;
 
@@ -2172,18 +2172,18 @@ int BGSStoryEventManager_RegisterEvent(void* context, void* first, void* second,
 // Runs a registration step with the thread-local setting temporarily changed and stores its result.
 void* BGSStoryEventAutoRegister_BGSRelationshipChangeRankEvent_ctor(void* result, void* first, void* second, bool flag)
 {
-    int previous = etMemContextS_2;
-    etMemContextS_2 = 0x6c;
+    int previous = etMemContextS;
+    etMemContextS = 0x6c;
     BGSRelationshipChangeRankEvent_CreateMembers();
     BGSRelationshipChangeRankEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), first, second, &BGSRelationshipChangeRankEvent_MemberArray, flag);
-    etMemContextS_2 = previous;
+    etMemContextS = previous;
     return result;
 }
 }   // namespace ns_BGSStoryEventAutoRegister_BGSRelationshipChangeRankEvent_ctor
 
 // @f4 0x1407e9560
 namespace ns_BGSStoryEventAutoRegister_BGSRemoveFromPlayerEvent_ctor {
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 extern int BGSRemoveFromPlayerEvent_uiIndex;
 extern char BGSRemoveFromPlayerEvent_MemberArray;
 
@@ -2194,18 +2194,18 @@ int BGSStoryEventManager_RegisterEvent(void* context, void* first, void* second,
 // Runs a registration step with the thread-local setting temporarily changed and stores its result.
 void* BGSStoryEventAutoRegister_BGSRemoveFromPlayerEvent_ctor(void* result, void* first, void* second, bool flag)
 {
-    int previous = etMemContextS_2;
-    etMemContextS_2 = 0x6c;
+    int previous = etMemContextS;
+    etMemContextS = 0x6c;
     BGSRemoveFromPlayerEvent_CreateMembers();
     BGSRemoveFromPlayerEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), first, second, &BGSRemoveFromPlayerEvent_MemberArray, flag);
-    etMemContextS_2 = previous;
+    etMemContextS = previous;
     return result;
 }
 }   // namespace ns_BGSStoryEventAutoRegister_BGSRemoveFromPlayerEvent_ctor
 
 // @f4 0x1407e9600
 namespace ns_BGSStoryEventAutoRegister_BGSScriptEvent_ctor {
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 extern int BGSScriptEvent_uiIndex;
 extern char BGSScriptEvent_MemberArray;
 
@@ -2216,18 +2216,18 @@ int BGSStoryEventManager_RegisterEvent(void* context, void* first, void* second,
 // Runs a registration step with the thread-local setting temporarily changed and stores its result.
 void* BGSStoryEventAutoRegister_BGSScriptEvent_ctor(void* result, void* first, void* second, bool flag)
 {
-    int previous = etMemContextS_2;
-    etMemContextS_2 = 0x6c;
+    int previous = etMemContextS;
+    etMemContextS = 0x6c;
     BGSScriptEvent_CreateMembers();
     BGSScriptEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), first, second, &BGSScriptEvent_MemberArray, flag);
-    etMemContextS_2 = previous;
+    etMemContextS = previous;
     return result;
 }
 }   // namespace ns_BGSStoryEventAutoRegister_BGSScriptEvent_ctor
 
 // @f4 0x1407e96a0
 namespace ns_BGSStoryEventAutoRegister_BGSServedTime_ctor {
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 extern int BGSServedTime_uiIndex;
 extern char BGSServedTime_MemberArray;
 
@@ -2238,18 +2238,18 @@ int BGSStoryEventManager_RegisterEvent(void* context, void* first, void* second,
 // Runs a registration step with the thread-local setting temporarily changed and stores its result.
 void* BGSStoryEventAutoRegister_BGSServedTime_ctor(void* result, void* first, void* second, bool flag)
 {
-    int previous = etMemContextS_2;
-    etMemContextS_2 = 0x6c;
+    int previous = etMemContextS;
+    etMemContextS = 0x6c;
     BGSServedTime_CreateMembers();
     BGSServedTime_uiIndex = BGSStoryEventManager_RegisterEvent(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), first, second, &BGSServedTime_MemberArray, flag);
-    etMemContextS_2 = previous;
+    etMemContextS = previous;
     return result;
 }
 }   // namespace ns_BGSStoryEventAutoRegister_BGSServedTime_ctor
 
 // @f4 0x1407e9740
 namespace ns_BGSStoryEventAutoRegister_BGSStartQuestEvent_ctor {
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 extern int BGSStartQuestEvent_uiIndex;
 extern char BGSStartQuestEvent_MemberArray;
 
@@ -2260,18 +2260,18 @@ int BGSStoryEventManager_RegisterEvent(void* context, void* first, void* second,
 // Runs a registration step with the thread-local setting temporarily changed and stores its result.
 void* BGSStoryEventAutoRegister_BGSStartQuestEvent_ctor(void* result, void* first, void* second, bool flag)
 {
-    int previous = etMemContextS_2;
-    etMemContextS_2 = 0x6c;
+    int previous = etMemContextS;
+    etMemContextS = 0x6c;
     BGSStartQuestEvent_CreateMembers();
     BGSStartQuestEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), first, second, &BGSStartQuestEvent_MemberArray, flag);
-    etMemContextS_2 = previous;
+    etMemContextS = previous;
     return result;
 }
 }   // namespace ns_BGSStoryEventAutoRegister_BGSStartQuestEvent_ctor
 
 // @f4 0x1407e97e0
 namespace ns_BGSStoryEventAutoRegister_BGSTrespassEvent_ctor {
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 extern int BGSTrespassEvent_uiIndex;
 extern char BGSTrespassEvent_MemberArray;
 
@@ -2282,11 +2282,11 @@ int BGSStoryEventManager_RegisterEvent(void* context, void* first, void* second,
 // Runs a registration step with the thread-local setting temporarily changed and stores its result.
 void* BGSStoryEventAutoRegister_BGSTrespassEvent_ctor(void* result, void* first, void* second, bool flag)
 {
-    int previous = etMemContextS_2;
-    etMemContextS_2 = 0x6c;
+    int previous = etMemContextS;
+    etMemContextS = 0x6c;
     BGSTrespassEvent_CreateMembers();
     BGSTrespassEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), first, second, &BGSTrespassEvent_MemberArray, flag);
-    etMemContextS_2 = previous;
+    etMemContextS = previous;
     return result;
 }
 }   // namespace ns_BGSStoryEventAutoRegister_BGSTrespassEvent_ctor
@@ -2312,10 +2312,10 @@ struct Unknown_Entry {
 
 void BGSStoryEventMember_ctor(Unknown_Entry* entry, uint32_t type, const char* name, const void* value);
 
-extern const char string_494[];
-extern const char string_495[];
-extern const char string_496[];
-extern const char string_497[];
+extern const char str_R1[];
+extern const char str_R2[];
+extern const char str_L1[];
+extern const char str_V1[];
 
 // A BSTArray of entries on the heap allocator.
 struct Unknown_Array {
@@ -2343,10 +2343,10 @@ extern Unknown_Array BGSArrestEvent_MemberArray;
 // Fills the table with the Victim, Attacker, Location and Crime entries.
 void BGSArrestEvent_CreateMembers()
 {
-    BGSArrestEvent_MemberArray.Add(0, "ArestingGuard", string_494);
-    BGSArrestEvent_MemberArray.Add(0, "Criminal", string_495);
-    BGSArrestEvent_MemberArray.Add(2, "Location", string_496);
-    BGSArrestEvent_MemberArray.Add(3, "iCrimeType", string_497);
+    BGSArrestEvent_MemberArray.Add(0, "ArestingGuard", str_R1);
+    BGSArrestEvent_MemberArray.Add(0, "Criminal", str_R2);
+    BGSArrestEvent_MemberArray.Add(2, "Location", str_L1);
+    BGSArrestEvent_MemberArray.Add(3, "iCrimeType", str_V1);
 }
 }   // namespace ns_BGSArrestEvent_CreateMembers
 
@@ -2371,10 +2371,10 @@ struct Unknown_Entry {
 
 void BGSStoryEventMember_ctor(Unknown_Entry* entry, uint32_t type, const char* name, const void* value);
 
-extern const char string_494[];
-extern const char string_495[];
-extern const char string_496[];
-extern const char string_497[];
+extern const char str_R1[];
+extern const char str_R2[];
+extern const char str_L1[];
+extern const char str_V1[];
 
 // A BSTArray of entries on the heap allocator.
 struct Unknown_Array {
@@ -2402,10 +2402,10 @@ extern Unknown_Array BGSAttractionObject_MemberArray;
 // Fills the table with the Victim, Attacker, Location and Crime entries.
 void BGSAttractionObject_CreateMembers()
 {
-    BGSAttractionObject_MemberArray.Add(0, "ActorSeesObject", string_494);
-    BGSAttractionObject_MemberArray.Add(0, "Object", string_495);
-    BGSAttractionObject_MemberArray.Add(2, "Location", string_496);
-    BGSAttractionObject_MemberArray.Add(3, "iCommanded", string_497);
+    BGSAttractionObject_MemberArray.Add(0, "ActorSeesObject", str_R1);
+    BGSAttractionObject_MemberArray.Add(0, "Object", str_R2);
+    BGSAttractionObject_MemberArray.Add(2, "Location", str_L1);
+    BGSAttractionObject_MemberArray.Add(3, "iCommanded", str_V1);
 }
 }   // namespace ns_BGSAttractionObject_CreateMembers
 
@@ -2454,14 +2454,14 @@ struct Unknown_Array {
 };
 
 extern Unknown_Array BGSBribeNPCEvent_MemberArray;
-extern const char string_494[];
-extern const char string_497[];
+extern const char str_R1[];
+extern const char str_V1[];
 
 // Adds the "Actor" and "Gold Value" entries to the list.
 void BGSBribeNPCEvent_CreateMembers()
 {
-    BGSBribeNPCEvent_MemberArray.Add(0, "Actor", string_494);
-    BGSBribeNPCEvent_MemberArray.Add(3, "Gold Value", string_497);
+    BGSBribeNPCEvent_MemberArray.Add(0, "Actor", str_R1);
+    BGSBribeNPCEvent_MemberArray.Add(3, "Gold Value", str_V1);
 }
 }   // namespace ns_BGSBribeNPCEvent_CreateMembers
 
@@ -2486,10 +2486,10 @@ struct Unknown_Entry {
 
 void BGSStoryEventMember_ctor(Unknown_Entry* entry, uint32_t type, const char* name, const void* value);
 
-extern const char string_494[];
-extern const char string_495[];
-extern const char string_496[];
-extern const char string_503[];
+extern const char str_R1[];
+extern const char str_R2[];
+extern const char str_L1[];
+extern const char str_F1[];
 
 // A BSTArray of entries on the heap allocator.
 struct Unknown_Array {
@@ -2517,10 +2517,10 @@ extern Unknown_Array BGSCastMagicEvent_MemberArray;
 // Fills the table with the Victim, Attacker, Location and Crime entries.
 void BGSCastMagicEvent_CreateMembers()
 {
-    BGSCastMagicEvent_MemberArray.Add(0, "CastingActor", string_494);
-    BGSCastMagicEvent_MemberArray.Add(0, "SpellTarget", string_495);
-    BGSCastMagicEvent_MemberArray.Add(2, "Location", string_496);
-    BGSCastMagicEvent_MemberArray.Add(1, "SpellForm", string_503);
+    BGSCastMagicEvent_MemberArray.Add(0, "CastingActor", str_R1);
+    BGSCastMagicEvent_MemberArray.Add(0, "SpellTarget", str_R2);
+    BGSCastMagicEvent_MemberArray.Add(2, "Location", str_L1);
+    BGSCastMagicEvent_MemberArray.Add(1, "SpellForm", str_F1);
 }
 }   // namespace ns_BGSCastMagicEvent_CreateMembers
 
@@ -2545,9 +2545,9 @@ struct Unknown_Entry {
 
 void BGSStoryEventMember_ctor(Unknown_Entry* entry, uint32_t type, const char* name, const void* value);
 
-extern const char string_494[];
-extern const char string_496[];
-extern const char string_501[];
+extern const char str_R1[];
+extern const char str_L1[];
+extern const char str_L2[];
 
 // A BSTArray of entries on the heap allocator.
 struct Unknown_Array {
@@ -2575,9 +2575,9 @@ extern Unknown_Array BGSChangeLocationEvent_MemberArray;
 // Fills the table with the Actor, Old Location and New Location entries.
 void BGSChangeLocationEvent_CreateMembers()
 {
-    BGSChangeLocationEvent_MemberArray.Add(0, "Actor", string_494);
-    BGSChangeLocationEvent_MemberArray.Add(2, "Old Location", string_496);
-    BGSChangeLocationEvent_MemberArray.Add(2, "New Location", string_501);
+    BGSChangeLocationEvent_MemberArray.Add(0, "Actor", str_R1);
+    BGSChangeLocationEvent_MemberArray.Add(2, "Old Location", str_L1);
+    BGSChangeLocationEvent_MemberArray.Add(2, "New Location", str_L2);
 }
 }   // namespace ns_BGSChangeLocationEvent_CreateMembers
 
@@ -2626,12 +2626,12 @@ struct Unknown_Array {
 };
 
 extern Unknown_Array BGSClearLocationEvent_MemberArray;
-extern const char string_496[];
+extern const char str_L1[];
 
 // Adds the "Location" entry to the list.
 void BGSClearLocationEvent_CreateMembers()
 {
-    BGSClearLocationEvent_MemberArray.Add(2, "Location", string_496);
+    BGSClearLocationEvent_MemberArray.Add(2, "Location", str_L1);
 }
 }   // namespace ns_BGSClearLocationEvent_CreateMembers
 
@@ -2656,9 +2656,9 @@ struct Unknown_Entry {
 
 void BGSStoryEventMember_ctor(Unknown_Entry* entry, uint32_t type, const char* name, const void* value);
 
-extern const char string_494[];
-extern const char string_496[];
-extern const char string_504[];
+extern const char str_R1[];
+extern const char str_L1[];
+extern const char str_O1[];
 
 // A BSTArray of entries on the heap allocator.
 struct Unknown_Array {
@@ -2686,9 +2686,9 @@ extern Unknown_Array BGSCraftItemEvent_MemberArray;
 // Fills the table with the Actor, Old Location and New Location entries.
 void BGSCraftItemEvent_CreateMembers()
 {
-    BGSCraftItemEvent_MemberArray.Add(0, "Workbench", string_494);
-    BGSCraftItemEvent_MemberArray.Add(2, "BenchLocation", string_496);
-    BGSCraftItemEvent_MemberArray.Add(1, "CreatedObject", string_504);
+    BGSCraftItemEvent_MemberArray.Add(0, "Workbench", str_R1);
+    BGSCraftItemEvent_MemberArray.Add(2, "BenchLocation", str_L1);
+    BGSCraftItemEvent_MemberArray.Add(1, "CreatedObject", str_O1);
 }
 }   // namespace ns_BGSCraftItemEvent_CreateMembers
 
@@ -2737,12 +2737,12 @@ struct Unknown_Array {
 };
 
 extern Unknown_Array BGSCureEvent_MemberArray;
-extern const char string_503[];
+extern const char str_F1[];
 
 // Adds the "Infection" entry to the list.
 void BGSCureEvent_CreateMembers()
 {
-    BGSCureEvent_MemberArray.Add(1, "Infection", string_503);
+    BGSCureEvent_MemberArray.Add(1, "Infection", str_F1);
 }
 }   // namespace ns_BGSCureEvent_CreateMembers
 
@@ -2789,16 +2789,16 @@ struct Unknown_Array {
 };
 
 extern Unknown_Array BGSDialogueEvent_MemberArray;
-extern const uint32_t string_496;
-extern const uint32_t string_494;
-extern const uint32_t string_495;
+extern const uint32_t str_L1;
+extern const uint32_t str_R1;
+extern const uint32_t str_R2;
 
 // Fills the table with its three entries: the location and the two actors.
 void BGSDialogueEvent_CreateMembers()
 {
-    BGSDialogueEvent_MemberArray.Add(2, "Location", &string_496);
-    BGSDialogueEvent_MemberArray.Add(0, "Actor 1", &string_494);
-    BGSDialogueEvent_MemberArray.Add(0, "Actor 2", &string_495);
+    BGSDialogueEvent_MemberArray.Add(2, "Location", &str_L1);
+    BGSDialogueEvent_MemberArray.Add(0, "Actor 1", &str_R1);
+    BGSDialogueEvent_MemberArray.Add(0, "Actor 2", &str_R2);
 }
 }   // namespace ns_BGSDialogueEvent_CreateMembers
 
@@ -2848,16 +2848,16 @@ struct Unknown_Array {
 };
 
 extern Unknown_Array BGSDiscoverDeadBodyEvent_MemberArray;
-extern const char string_494[];
-extern const char string_495[];
-extern const char string_496[];
+extern const char str_R1[];
+extern const char str_R2[];
+extern const char str_L1[];
 
 // Fills the table of entries.
 void BGSDiscoverDeadBodyEvent_CreateMembers()
 {
-    BGSDiscoverDeadBodyEvent_MemberArray.Add(0, "Actor", string_494);
-    BGSDiscoverDeadBodyEvent_MemberArray.Add(0, "Dead Actor", string_495);
-    BGSDiscoverDeadBodyEvent_MemberArray.Add(2, "Location", string_496);
+    BGSDiscoverDeadBodyEvent_MemberArray.Add(0, "Actor", str_R1);
+    BGSDiscoverDeadBodyEvent_MemberArray.Add(0, "Dead Actor", str_R2);
+    BGSDiscoverDeadBodyEvent_MemberArray.Add(2, "Location", str_L1);
 }
 }   // namespace ns_BGSDiscoverDeadBodyEvent_CreateMembers
 
@@ -2937,14 +2937,14 @@ struct Unknown_Array {
 };
 
 extern Unknown_Array BGSHackTerminal_MemberArray;
-extern const char string_494[];
-extern const char string_497[];
+extern const char str_R1[];
+extern const char str_V1[];
 
 // Adds the "Computer" and "Success" entries to the list.
 void BGSHackTerminal_CreateMembers()
 {
-    BGSHackTerminal_MemberArray.Add(0, "Computer", string_494);
-    BGSHackTerminal_MemberArray.Add(3, "Success", string_497);
+    BGSHackTerminal_MemberArray.Add(0, "Computer", str_R1);
+    BGSHackTerminal_MemberArray.Add(3, "Success", str_V1);
 }
 }   // namespace ns_BGSHackTerminal_CreateMembers
 
@@ -2991,16 +2991,16 @@ struct Unknown_Array {
 };
 
 extern Unknown_Array BGSHelloEvent_MemberArray;
-extern const uint32_t string_496;
-extern const uint32_t string_494;
-extern const uint32_t string_495;
+extern const uint32_t str_L1;
+extern const uint32_t str_R1;
+extern const uint32_t str_R2;
 
 // Fills the table with its three entries: the location and the two actors.
 void BGSHelloEvent_CreateMembers()
 {
-    BGSHelloEvent_MemberArray.Add(2, "Location", &string_496);
-    BGSHelloEvent_MemberArray.Add(0, "Actor 1", &string_494);
-    BGSHelloEvent_MemberArray.Add(0, "Actor 2", &string_495);
+    BGSHelloEvent_MemberArray.Add(2, "Location", &str_L1);
+    BGSHelloEvent_MemberArray.Add(0, "Actor 1", &str_R1);
+    BGSHelloEvent_MemberArray.Add(0, "Actor 2", &str_R2);
 }
 }   // namespace ns_BGSHelloEvent_CreateMembers
 
@@ -3049,12 +3049,12 @@ struct Unknown_Array {
 };
 
 extern Unknown_Array BGSIncreaseLevelEvent_MemberArray;
-extern const char string_497[];
+extern const char str_V1[];
 
 // Adds the "New Level" entry to the list.
 void BGSIncreaseLevelEvent_CreateMembers()
 {
-    BGSIncreaseLevelEvent_MemberArray.Add(3, "New Level", string_497);
+    BGSIncreaseLevelEvent_MemberArray.Add(3, "New Level", str_V1);
 }
 }   // namespace ns_BGSIncreaseLevelEvent_CreateMembers
 
@@ -3103,14 +3103,14 @@ struct Unknown_Array {
 };
 
 extern Unknown_Array BGSInfectionEvent_MemberArray;
-extern const char string_494[];
-extern const char string_503[];
+extern const char str_R1[];
+extern const char str_F1[];
 
 // Adds the "Transmitting Actor" and "Infection" entries to the list.
 void BGSInfectionEvent_CreateMembers()
 {
-    BGSInfectionEvent_MemberArray.Add(0, "Transmitting Actor", string_494);
-    BGSInfectionEvent_MemberArray.Add(1, "Infection", string_503);
+    BGSInfectionEvent_MemberArray.Add(0, "Transmitting Actor", str_R1);
+    BGSInfectionEvent_MemberArray.Add(1, "Infection", str_F1);
 }
 }   // namespace ns_BGSInfectionEvent_CreateMembers
 
@@ -3190,14 +3190,14 @@ struct Unknown_Array {
 };
 
 extern Unknown_Array BGSIronSights_MemberArray;
-extern const char string_494[];
-extern const char string_503[];
+extern const char str_R1[];
+extern const char str_F1[];
 
 // Adds the "Actor in IronSights" and "Weapon Aimed" entries to the list.
 void BGSIronSights_CreateMembers()
 {
-    BGSIronSights_MemberArray.Add(0, "Actor in IronSights", string_494);
-    BGSIronSights_MemberArray.Add(1, "Weapon Aimed", string_503);
+    BGSIronSights_MemberArray.Add(0, "Actor in IronSights", str_R1);
+    BGSIronSights_MemberArray.Add(1, "Weapon Aimed", str_F1);
 }
 }   // namespace ns_BGSIronSights_CreateMembers
 
@@ -3246,12 +3246,12 @@ struct Unknown_Array {
 };
 
 extern Unknown_Array BGSLocationLoadedStoryEvent_MemberArray;
-extern const char string_496[];
+extern const char str_L1[];
 
 // Adds the "Location" entry to the list.
 void BGSLocationLoadedStoryEvent_CreateMembers()
 {
-    BGSLocationLoadedStoryEvent_MemberArray.Add(2, "Location", string_496);
+    BGSLocationLoadedStoryEvent_MemberArray.Add(2, "Location", str_L1);
 }
 }   // namespace ns_BGSLocationLoadedStoryEvent_CreateMembers
 
@@ -3300,14 +3300,14 @@ struct Unknown_Array {
 };
 
 extern Unknown_Array BGSNewVoicePowerEvent_MemberArray;
-extern const char string_494[];
-extern const char string_503[];
+extern const char str_R1[];
+extern const char str_F1[];
 
 // Adds the "Actor" and "Voice Power" entries to the list.
 void BGSNewVoicePowerEvent_CreateMembers()
 {
-    BGSNewVoicePowerEvent_MemberArray.Add(0, "Actor", string_494);
-    BGSNewVoicePowerEvent_MemberArray.Add(1, "Voice Power", string_503);
+    BGSNewVoicePowerEvent_MemberArray.Add(0, "Actor", str_R1);
+    BGSNewVoicePowerEvent_MemberArray.Add(1, "Voice Power", str_F1);
 }
 }   // namespace ns_BGSNewVoicePowerEvent_CreateMembers
 
@@ -3332,10 +3332,10 @@ struct Unknown_Entry {
 
 void BGSStoryEventMember_ctor(Unknown_Entry* entry, uint32_t type, const char* name, const void* value);
 
-extern const char string_494[];
-extern const char string_495[];
-extern const char string_503[];
-extern const char string_497[];
+extern const char str_R1[];
+extern const char str_R2[];
+extern const char str_F1[];
+extern const char str_V1[];
 
 // A BSTArray of entries on the heap allocator.
 struct Unknown_Array {
@@ -3363,10 +3363,10 @@ extern Unknown_Array BGSPayFine_MemberArray;
 // Fills the table with the Victim, Attacker, Location and Crime entries.
 void BGSPayFine_CreateMembers()
 {
-    BGSPayFine_MemberArray.Add(0, "hCriminal", string_494);
-    BGSPayFine_MemberArray.Add(0, "hGuard", string_495);
-    BGSPayFine_MemberArray.Add(1, "pCrimeGroup", string_503);
-    BGSPayFine_MemberArray.Add(3, "Crime Gold", string_497);
+    BGSPayFine_MemberArray.Add(0, "hCriminal", str_R1);
+    BGSPayFine_MemberArray.Add(0, "hGuard", str_R2);
+    BGSPayFine_MemberArray.Add(1, "pCrimeGroup", str_F1);
+    BGSPayFine_MemberArray.Add(3, "Crime Gold", str_V1);
 }
 }   // namespace ns_BGSPayFine_CreateMembers
 
@@ -3416,16 +3416,16 @@ struct Unknown_Array {
 };
 
 extern Unknown_Array BGSPickLockEvent_MemberArray;
-extern const char string_494[];
-extern const char string_495[];
-extern const char string_497[];
+extern const char str_R1[];
+extern const char str_R2[];
+extern const char str_V1[];
 
 // Fills the table of entries.
 void BGSPickLockEvent_CreateMembers()
 {
-    BGSPickLockEvent_MemberArray.Add(0, "Actor", string_494);
-    BGSPickLockEvent_MemberArray.Add(0, "Lock Object", string_495);
-    BGSPickLockEvent_MemberArray.Add(3, "Is Crime", string_497);
+    BGSPickLockEvent_MemberArray.Add(0, "Actor", str_R1);
+    BGSPickLockEvent_MemberArray.Add(0, "Lock Object", str_R2);
+    BGSPickLockEvent_MemberArray.Add(3, "Is Crime", str_V1);
 }
 }   // namespace ns_BGSPickLockEvent_CreateMembers
 
@@ -3474,14 +3474,14 @@ struct Unknown_Array {
 };
 
 extern Unknown_Array BGSPickPocket_MemberArray;
-extern const char string_494[];
-extern const char string_497[];
+extern const char str_R1[];
+extern const char str_V1[];
 
 // Adds the "Target" and "Success" entries to the list.
 void BGSPickPocket_CreateMembers()
 {
-    BGSPickPocket_MemberArray.Add(0, "Target", string_494);
-    BGSPickPocket_MemberArray.Add(3, "Success", string_497);
+    BGSPickPocket_MemberArray.Add(0, "Target", str_R1);
+    BGSPickPocket_MemberArray.Add(3, "Success", str_V1);
 }
 }   // namespace ns_BGSPickPocket_CreateMembers
 
@@ -3537,10 +3537,10 @@ struct Unknown_Entry {
 
 void BGSStoryEventMember_ctor(Unknown_Entry* entry, uint32_t type, const char* name, const void* value);
 
-extern const char string_494[];
-extern const char string_495[];
-extern const char string_497[];
-extern const char string_498[];
+extern const char str_R1[];
+extern const char str_R2[];
+extern const char str_V1[];
+extern const char str_V2[];
 
 // A BSTArray of entries on the heap allocator.
 struct Unknown_Array {
@@ -3568,10 +3568,10 @@ extern Unknown_Array BGSRelationshipChangeRankEvent_MemberArray;
 // Fills the table with the Victim, Attacker, Location and Crime entries.
 void BGSRelationshipChangeRankEvent_CreateMembers()
 {
-    BGSRelationshipChangeRankEvent_MemberArray.Add(0, "NPC 1", string_494);
-    BGSRelationshipChangeRankEvent_MemberArray.Add(0, "NPC 2", string_495);
-    BGSRelationshipChangeRankEvent_MemberArray.Add(3, "Old Relationship", string_497);
-    BGSRelationshipChangeRankEvent_MemberArray.Add(3, "New Relationship", string_498);
+    BGSRelationshipChangeRankEvent_MemberArray.Add(0, "NPC 1", str_R1);
+    BGSRelationshipChangeRankEvent_MemberArray.Add(0, "NPC 2", str_R2);
+    BGSRelationshipChangeRankEvent_MemberArray.Add(3, "Old Relationship", str_V1);
+    BGSRelationshipChangeRankEvent_MemberArray.Add(3, "New Relationship", str_V2);
 }
 }   // namespace ns_BGSRelationshipChangeRankEvent_CreateMembers
 
@@ -3620,12 +3620,12 @@ struct Unknown_Array {
 };
 
 extern Unknown_Array BGSStartQuestEvent_MemberArray;
-extern const char string_505[];
+extern const char str_Q1[];
 
 // Adds the "Quest" entry to the list.
 void BGSStartQuestEvent_CreateMembers()
 {
-    BGSStartQuestEvent_MemberArray.Add(1, "Quest", string_505);
+    BGSStartQuestEvent_MemberArray.Add(1, "Quest", str_Q1);
 }
 }   // namespace ns_BGSStartQuestEvent_CreateMembers
 
@@ -3650,10 +3650,10 @@ struct Unknown_Entry {
 
 void BGSStoryEventMember_ctor(Unknown_Entry* entry, uint32_t type, const char* name, const void* value);
 
-extern const char string_494[];
-extern const char string_495[];
-extern const char string_496[];
-extern const char string_497[];
+extern const char str_R1[];
+extern const char str_R2[];
+extern const char str_L1[];
+extern const char str_V1[];
 
 // A BSTArray of entries on the heap allocator.
 struct Unknown_Array {
@@ -3681,10 +3681,10 @@ extern Unknown_Array BGSTrespassEvent_MemberArray;
 // Fills the table with the Victim, Attacker, Location and Crime entries.
 void BGSTrespassEvent_CreateMembers()
 {
-    BGSTrespassEvent_MemberArray.Add(0, "Victim", string_494);
-    BGSTrespassEvent_MemberArray.Add(0, "Trespasser", string_495);
-    BGSTrespassEvent_MemberArray.Add(2, "Location", string_496);
-    BGSTrespassEvent_MemberArray.Add(3, "Crime", string_497);
+    BGSTrespassEvent_MemberArray.Add(0, "Victim", str_R1);
+    BGSTrespassEvent_MemberArray.Add(0, "Trespasser", str_R2);
+    BGSTrespassEvent_MemberArray.Add(2, "Location", str_L1);
+    BGSTrespassEvent_MemberArray.Add(3, "Crime", str_V1);
 }
 }   // namespace ns_BGSTrespassEvent_CreateMembers
 
@@ -4286,24 +4286,24 @@ void init_BGSTrespassEvent_MemberArray()
 // @f4 0x142a69f60
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSMiscEvents {
 extern unsigned char EmptyIdentifierSC_BGSMiscEvents[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_BGSMiscEvents()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BGSMiscEvents, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSMiscEvents, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSMiscEvents
 
 // @f4 0x142a69f70
 namespace ns_init_RegisterBGSAddToPlayerInventoryEvent {
 // The thread's current memory context id.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for a scope.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -4332,13 +4332,13 @@ void RegisterPlayerAddItemEvent()
 // @f4 0x142a69fe0
 namespace ns_init_RegisterBGSArrestEvent {
 // The thread's current memory context id.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for a scope.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -4368,7 +4368,7 @@ void RegisterArrestEvent()
 namespace ns_init_RegisterBGSAttractionObject {
 // Thread-local event dispatch guard: save the depth, mark it, dispatch, restore.
 // src: reasoned name (TLS slot at .tls+0x9c0 holds the event-dispatch guard value).
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 extern int BGSAttractionObject_uiIndex;
 extern const char BGSAttractionObject_MemberArray[];
 
@@ -4378,12 +4378,12 @@ int BGSStoryEventManager_RegisterEvent(void* pListener, const char* pEvent, cons
 
 void init_RegisterBGSAttractionObject()
 {
-    int previousGuard = etMemContextS_2;
-    etMemContextS_2 = 0x6c;
+    int previousGuard = etMemContextS;
+    etMemContextS = 0x6c;
     BGSAttractionObject_CreateMembers();
     void* pListener = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
     int status = BGSStoryEventManager_RegisterEvent(pListener, "Attraction Object Event", "AOBJ", BGSAttractionObject_MemberArray, false);
-    etMemContextS_2 = previousGuard;
+    etMemContextS = previousGuard;
     BGSAttractionObject_uiIndex = status;
 }
 }   // namespace ns_init_RegisterBGSAttractionObject
@@ -4391,13 +4391,13 @@ void init_RegisterBGSAttractionObject()
 // @f4 0x142a6a0c0
 namespace ns_init_RegisterBGSBribeNPCEvent {
 // The thread's current memory context id.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for a scope.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -4426,13 +4426,13 @@ void RegisterBribeEvent()
 // @f4 0x142a6a130
 namespace ns_init_RegisterBGSCastMagicEvent {
 // The thread's current memory context id.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for a scope.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -4463,7 +4463,7 @@ namespace ns_init_RegisterBGSChangeLocationEvent {
 struct StoryEventRegistry;
 struct StoryEventFields;
 
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 extern StoryEventFields BGSChangeLocationEvent_MemberArray;
 extern uint32_t BGSChangeLocationEvent_uiIndex;
 
@@ -4474,9 +4474,9 @@ uint32_t BGSStoryEventManager_RegisterEvent(StoryEventRegistry*, const char* nam
 
 void init_RegisterBGSChangeLocationEvent()
 {
-    int32_t* context = &etMemContextS_2;
-    const int32_t previous = etMemContextS_2;
-    etMemContextS_2 = 0x6c;
+    int32_t* context = &etMemContextS;
+    const int32_t previous = etMemContextS;
+    etMemContextS = 0x6c;
 
     BGSChangeLocationEvent_CreateMembers();
     StoryEventRegistry* registry = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
@@ -4491,13 +4491,13 @@ void init_RegisterBGSChangeLocationEvent()
 // @f4 0x142a6a210
 namespace ns_init_RegisterBGSClearLocationEvent {
 // The thread's current memory context id.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for a scope.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -4526,13 +4526,13 @@ void RegisterClearLocationEvent()
 // @f4 0x142a6a280
 namespace ns_init_RegisterBGSCraftItemEvent {
 // The thread's current memory context id.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for a scope.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -4561,13 +4561,13 @@ void RegisterCraftItemEvent()
 // @f4 0x142a6a2f0
 namespace ns_init_RegisterBGSCrimeGoldEvent {
 // The thread's current memory context id.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for a scope.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -4595,7 +4595,7 @@ void RegisterCrimeGoldEvent()
 
 // @f4 0x142a6a360
 namespace ns_init_RegisterBGSCureEvent {
-extern __declspec(thread) uint32_t etMemContextS_2; // per-thread memory context id
+extern __declspec(thread) uint32_t etMemContextS; // per-thread memory context id
 extern uint32_t BGSCureEvent_uiIndex;
 extern char BGSCureEvent_MemberArray[];
 
@@ -4606,24 +4606,24 @@ uint32_t BGSStoryEventManager_RegisterEvent(void* manager, const char* name, con
 // src: STRING "Player Cured" (registers the player-cured event under memory context 0x6c)
 void RegisterPlayerCuredEvent()
 {
-    uint32_t savedContext = etMemContextS_2;
-    etMemContextS_2 = 0x6c;
+    uint32_t savedContext = etMemContextS;
+    etMemContextS = 0x6c;
     BGSCureEvent_CreateMembers();
     BGSCureEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), "Player Cured", "CURE", BGSCureEvent_MemberArray, false);
-    etMemContextS_2 = savedContext;
+    etMemContextS = savedContext;
 }
 }   // namespace ns_init_RegisterBGSCureEvent
 
 // @f4 0x142a6a3d0
 namespace ns_init_RegisterBGSDialogueEvent {
 // The thread's current memory context id.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for a scope.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -4652,13 +4652,13 @@ void RegisterActorDialogueEvent()
 // @f4 0x142a6a440
 namespace ns_init_RegisterBGSDiscoverDeadBodyEvent {
 // The thread's current memory context id.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for a scope.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -4687,13 +4687,13 @@ void RegisterDeadBodyEvent()
 // @f4 0x142a6a4b0
 namespace ns_init_RegisterBGSEscapeJailEvent {
 // The thread's current memory context id.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for a scope.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -4722,13 +4722,13 @@ void RegisterEscapeJailEvent()
 // @f4 0x142a6a520
 namespace ns_init_RegisterBGSFavorEvent {
 // The thread's current memory context id.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for a scope.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -4757,13 +4757,13 @@ void RegisterPlayerActivateActorEvent()
 // @f4 0x142a6a590
 namespace ns_init_RegisterBGSFlatterNPCEvent {
 // The thread's current memory context id.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for a scope.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -4792,13 +4792,13 @@ void RegisterFlatterEvent()
 // @f4 0x142a6a600
 namespace ns_init_RegisterBGSHackTerminal {
 // The thread's current memory context id.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for a scope.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -4827,13 +4827,13 @@ void RegisterHackComputerEvent()
 // @f4 0x142a6a670
 namespace ns_init_RegisterBGSHelloEvent {
 // The thread's current memory context id.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for a scope.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -4866,18 +4866,18 @@ extern "C" void BGSIncreaseLevelEvent_CreateMembers();
 extern "C" void* BSTSingletonImplicit_BGSStoryEventManager_QInstance();
 extern "C" int BGSStoryEventManager_RegisterEvent(void* a1, const char* a2, const char* a3, const void* a4, bool a5);
 
-extern "C" __declspec(thread) int etMemContextS_2;
+extern "C" __declspec(thread) int etMemContextS;
 extern "C" int BGSIncreaseLevelEvent_uiIndex;
 extern "C" char BGSIncreaseLevelEvent_MemberArray;
 
 int init_RegisterBGSIncreaseLevelEvent()
 {
-    int old = etMemContextS_2;
-    etMemContextS_2 = 0x6c;
+    int old = etMemContextS;
+    etMemContextS = 0x6c;
     BGSIncreaseLevelEvent_CreateMembers();
     void* ctx = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
     int result = BGSStoryEventManager_RegisterEvent(ctx, "Increase Level", "LEVL", &BGSIncreaseLevelEvent_MemberArray, false);
-    etMemContextS_2 = old;
+    etMemContextS = old;
     BGSIncreaseLevelEvent_uiIndex = result;
     return result;
 }
@@ -4886,13 +4886,13 @@ int init_RegisterBGSIncreaseLevelEvent()
 // @f4 0x142a6a750
 namespace ns_init_RegisterBGSInfectionEvent {
 // The thread's current memory context id.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for a scope.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -4921,13 +4921,13 @@ void RegisterPlayerInfectedEvent()
 // @f4 0x142a6a7c0
 namespace ns_init_RegisterBGSIntimidateNPCEvent {
 // The thread's current memory context id.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for a scope.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -4956,13 +4956,13 @@ void RegisterIntimidateEvent()
 // @f4 0x142a6a830
 namespace ns_init_RegisterBGSIronSights {
 // The thread's current memory context id.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for a scope.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -4991,13 +4991,13 @@ void RegisterIronSightsEvent()
 // @f4 0x142a6a8a0
 namespace ns_init_RegisterBGSJailEvent {
 // The thread's current memory context id.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for a scope.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -5026,13 +5026,13 @@ void RegisterJailEvent()
 // @f4 0x142a6a910
 namespace ns_init_RegisterBGSLocationLoadedStoryEvent {
 // The thread's current memory context id.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for a scope.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -5061,13 +5061,13 @@ void RegisterLocationLoadedEvent()
 // @f4 0x142a6a980
 namespace ns_init_RegisterBGSNewVoicePowerEvent {
 // The thread's current memory context id.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for a scope.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -5098,7 +5098,7 @@ namespace ns_init_RegisterBGSOnActorAttachEvent {
 class StoryEventRegistry;
 class StoryEventDescription;
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern StoryEventDescription BGSOnActorAttachEvent_MemberArray;
 extern uint32_t BGSOnActorAttachEvent_uiIndex;
 
@@ -5110,14 +5110,14 @@ uint32_t BGSStoryEventManager_RegisterEvent(StoryEventRegistry* registry, const 
 // src: string "On Actor Attach" and its OAAT event tag.
 void RegisterOnActorAttachStoryEvent()
 {
-    const uint32_t previousMemoryContext = etMemContextS_2;
-    etMemContextS_2 = 0x6c;
+    const uint32_t previousMemoryContext = etMemContextS;
+    etMemContextS = 0x6c;
 
     BGSOnActorAttachEvent_CreateMembers();
     StoryEventRegistry* registry = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
     const uint32_t eventId = BGSStoryEventManager_RegisterEvent(registry, "On Actor Attach", "OAAT", &BGSOnActorAttachEvent_MemberArray, false);
 
-    etMemContextS_2 = previousMemoryContext;
+    etMemContextS = previousMemoryContext;
     BGSOnActorAttachEvent_uiIndex = eventId;
 }
 }   // namespace ns_init_RegisterBGSOnActorAttachEvent
@@ -5125,13 +5125,13 @@ void RegisterOnActorAttachStoryEvent()
 // @f4 0x142a6aa60
 namespace ns_init_RegisterBGSPayFine {
 // The thread's current memory context id.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for a scope.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -5160,13 +5160,13 @@ void RegisterPayFineEvent()
 // @f4 0x142a6aad0
 namespace ns_init_RegisterBGSPickLockEvent {
 // The thread's current memory context id.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for a scope.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -5195,13 +5195,13 @@ void RegisterLockPickEvent()
 // @f4 0x142a6ab40
 namespace ns_init_RegisterBGSPickPocket {
 // The thread's current memory context id.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for a scope.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -5230,13 +5230,13 @@ void RegisterPickPocketEvent()
 // @f4 0x142a6abb0
 namespace ns_init_RegisterBGSPlayerGetsFavorEvent {
 // The thread's current memory context id.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for a scope.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -5265,13 +5265,13 @@ void RegisterPlayerRecievesFavorEvent()
 // @f4 0x142a6ac20
 namespace ns_init_RegisterBGSRelationshipChangeRankEvent {
 // The thread's current memory context id.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for a scope.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -5300,13 +5300,13 @@ void RegisterChangeRelationshipRankEvent()
 // @f4 0x142a6ac90
 namespace ns_init_RegisterBGSRemoveFromPlayerEvent {
 // The thread's current memory context id.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for a scope.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -5335,13 +5335,13 @@ void RegisterPlayerRemoveItemEvent()
 // @f4 0x142a6ad00
 namespace ns_init_RegisterBGSScriptEvent {
 // The thread's current memory context id.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for a scope.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -5370,13 +5370,13 @@ void RegisterScriptEvent()
 // @f4 0x142a6ad70
 namespace ns_init_RegisterBGSServedTime {
 // The thread's current memory context id.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for a scope.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -5405,13 +5405,13 @@ void RegisterServedTimeEvent()
 // @f4 0x142a6ade0
 namespace ns_init_RegisterBGSStartQuestEvent {
 // The thread's current memory context id.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for a scope.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -5440,13 +5440,13 @@ void RegisterQuestStartEvent()
 // @f4 0x142a6ae50
 namespace ns_init_RegisterBGSTrespassEvent {
 // The thread's current memory context id.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for a scope.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -5487,13 +5487,13 @@ struct HandleEntry
     uint64_t state;
 };
 
-extern HandleEntry BSTSingletonSDMBase_pinstanceS_3;
+extern HandleEntry BSTSingletonSDMBase_pinstanceS_Pathing;
 
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSMiscEvents()
 {
 
     int32_t remaining = 0x1fffff;
-    HandleEntry* entry = &BSTSingletonSDMBase_pinstanceS_3;
+    HandleEntry* entry = &BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; remaining >= 0; --remaining)
     {
         HandleObject* object = (--entry)->object;

@@ -44,7 +44,7 @@ float BSAudioManager_GetListenerDistance(void* self, const Vector3* aPoint)
 }   // namespace ns_BSAudioManager_GetListenerDistance
 
 // @f4 0x141ad43e0
-namespace ns_lambda_003f823b_operator_call {
+namespace ns_BSAudioManager_lambda_003f823b_operator_call {
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 }
@@ -205,7 +205,7 @@ struct Lambda {
 };
 
 // src: PC_PDB_2019 0x141ad43e0
-int lambda_003f823b_operator_call(const Lambda* self, unsigned int auiSoundID, BSTSmartPointer<CrossfadeDesc>& arspCrossfade, bool& arbRemove)
+int BSAudioManager_lambda_003f823b_operator_call(const Lambda* self, unsigned int auiSoundID, BSTSmartPointer<CrossfadeDesc>& arspCrossfade, bool& arbRemove)
 {
     CrossfadeDesc* cf = arspCrossfade.ptr;
     cf->elapsed += static_cast<float>(*self->pDeltaTicks);
@@ -215,10 +215,10 @@ int lambda_003f823b_operator_call(const Lambda* self, unsigned int auiSoundID, B
     arbRemove = !psound || arspCrossfade.ptr->elapsed >= arspCrossfade.ptr->limit;
     return 1;
 }
-}   // namespace ns_lambda_003f823b_operator_call
+}   // namespace ns_BSAudioManager_lambda_003f823b_operator_call
 
 // @f4 0x141ad4580
-namespace ns_lambda_0d8edc28_operator_call {
+namespace ns_BSAudioManager_lambda_0d8edc28_operator_call {
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -268,7 +268,7 @@ struct AudioUpdate {
   AudioManager **manager;
   void *output;
 };
-int lambda_0d8edc28_operator_call(AudioUpdate *update, unsigned index, AudioFade *&fade,
+int BSAudioManager_lambda_0d8edc28_operator_call(AudioUpdate *update, unsigned index, AudioFade *&fade,
                   bool &finished) {
   bool immediate = index <= 2;
   AudioFade *active = fade;
@@ -305,7 +305,7 @@ int lambda_0d8edc28_operator_call(AudioUpdate *update, unsigned index, AudioFade
     fade->release();
   return 1;
 }
-}   // namespace ns_lambda_0d8edc28_operator_call
+}   // namespace ns_BSAudioManager_lambda_0d8edc28_operator_call
 
 // @f4 0x141ae1ea0
 namespace ns_CategoryFadeDesc_CalcCurrentAtten {

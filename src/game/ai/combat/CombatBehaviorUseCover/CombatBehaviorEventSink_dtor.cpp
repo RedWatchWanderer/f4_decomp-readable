@@ -2,9 +2,9 @@
 
 class CombatEventSource;
 class CombatPtr;
-void CombatBehaviorEventSink_dtor_CombatBehaviorUseCover(uint8_t *self);
+void CombatBehaviorEventSink_dtor_CombatBehaviorAttackFromCover_CombatActorHitEvent(uint8_t *self);
 class CombatEventSource {
-    friend void ::CombatBehaviorEventSink_dtor_CombatBehaviorUseCover(uint8_t *self);
+    friend void ::CombatBehaviorEventSink_dtor_CombatBehaviorAttackFromCover_CombatActorHitEvent(uint8_t *self);
 protected:
     void Unregister(unsigned int, ::CombatPtr const &);
 };
@@ -12,9 +12,9 @@ protected:
 extern uint32_t CombatEventT_CombatActorHitEvent_uiEventID;
 extern __declspec(thread) int64_t CombatBehaviorController_pCurrentThread;
 
-uint64_t CombatPtr_ctor_CombatBehaviorThread_void(uint8_t *, int64_t, uint8_t *);
+uint64_t CombatPtr_ctor_CombatBehaviorThread(uint8_t *, int64_t, uint8_t *);
 
-void CombatBehaviorEventSink_dtor_CombatBehaviorUseCover(uint8_t *self)
+void CombatBehaviorEventSink_dtor_CombatBehaviorAttackFromCover_CombatActorHitEvent(uint8_t *self)
 {
     int64_t v1;
     uint8_t *this_00;
@@ -30,7 +30,7 @@ void CombatBehaviorEventSink_dtor_CombatBehaviorUseCover(uint8_t *self)
         v3 = (uint8_t *) 0x0;
     }
     this_00 = *(uint8_t **)(*(int64_t *)(v1 + 0x158) + 0x68);
-    v2 = (uint8_t *)CombatPtr_ctor_CombatBehaviorThread_void(s18,v1,v3);
+    v2 = (uint8_t *)CombatPtr_ctor_CombatBehaviorThread(s18,v1,v3);
     ((::CombatEventSource *)(this_00))->Unregister(CombatEventT_CombatActorHitEvent_uiEventID, *(::CombatPtr const *)(v2));
     return;
 }

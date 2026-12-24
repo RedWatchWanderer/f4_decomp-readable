@@ -1,431 +1,194 @@
 // Functions of shared/misc/BGSGrassManager in the original source (src: PDB 1.10.155).
-#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "TESForm.h"
-#include "BSTArray_inst.h"
-#include "BSNonReentrantSpinLock.h"
-#include "BSTSingletonSDM.h"
-#include "NiPointer.h"
+#include "BSTArray.h"
 #include "BSFixedString.h"
-#include "BSSpinLock.h"
 #include "MemoryManager.h"
-#include "NiPoint3.h"
 #include "NiRefObject.h"
 #include <new>
-#include <string.h>
 
-// @f4 0x14018ff20
-#pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
+// @f4 0x140190b70
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-#pragma push_macro("VPAD1")
-#pragma push_macro("VPAD16")
-#pragma push_macro("VPAD2")
-#pragma push_macro("VPAD32")
-#pragma push_macro("VPAD4")
-#pragma push_macro("VPAD64")
-#pragma push_macro("VPAD8")
-namespace ns_BGSGrassManager_AddCellGrass {
-#define BSFIXEDSTRING_SPECIAL_MEMBERS
+namespace ns_BGSGrassManager_AddCellGrassFromBuffer {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-// The thread's current memory context id (thread-local, +0x9c0 in the TLS block; no symbol in the map).
-extern __declspec(thread) unsigned etMemContextS_2;
-struct BSMemoryContextScope {
-  explicit BSMemoryContextScope(unsigned auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-  ~BSMemoryContextScope() { etMemContextS_2 = uiPrevious; }
-  unsigned uiPrevious;
-};
+extern bool BSMultiStreamInstanceTriShape_bQueuedGroupAttach;
+extern void BSFixedString_ctor(BSFixedString *);
+extern void BSFixedString_dtor(BSFixedString *);
+extern BSFixedString &BSFixedString_operator_assign(BSFixedString *, const BSFixedString &);
 
-extern bool BSMultiStreamInstanceTriShape_bQueuedGroupAttach;     // grass groups are queued instead of added at once
-extern bool bAllowLoadGrass_uValue_str;     // setting: load grass from the cell's saved data
-extern bool bAllowCreateGrass_uValue_str;     // setting: generate grass
-extern unsigned NUM_FLOATS_PER_INSTANCE_2; // floats per grass instance
-
-extern int BSsprintf_char_u_int64_char(char *, size_t, const char *, ...);                 // BSsprintf
-
-template <class T> static inline unsigned GetSize(const BSTArray<T, BSTArrayHeapAllocator> &items) { return items.size; }
-template <class T> static inline T &At(BSTArray<T, BSTArrayHeapAllocator> &items, unsigned index) { return static_cast<T *>(items.data)[index]; }
-template <class T> static inline void Append(BSTArray<T, BSTArrayHeapAllocator> &items, const T &item) {
-  unsigned current = items.capacity;
-  unsigned index = items.AddUninitialized(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&items), current, sizeof(T));
-  if (index != ~0u)
-    new (static_cast<T *>(items.data) + index) T(item);
-}
-
-// Unnamed vtable slots: only the slot numbers matter here.
-#define VPAD1(p) virtual void p();
-#define VPAD2(p) VPAD1(p##a) VPAD1(p##b)
-#define VPAD4(p) VPAD2(p##a) VPAD2(p##b)
-#define VPAD8(p) VPAD4(p##a) VPAD4(p##b)
-#define VPAD16(p) VPAD8(p##a) VPAD8(p##b)
-#define VPAD32(p) VPAD16(p##a) VPAD16(p##b)
-#define VPAD64(p) VPAD32(p##a) VPAD32(p##b)
-
-class BSShaderProperty {
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase {
 public:
-  char pad00[0x30];
-  unsigned __int64 ulFlags; // 0x30
-  char pad38[0xbc];
-  float fWavePeriod; // 0xf4
+  void reserve(unsigned requested) {
+    unsigned current = capacity;
+    if (requested > current)
+      SetAllocSize(BSTArrayAllocatorFunctor<Allocator>(this), current,
+                   requested, sizeof(T));
+  }
+  void push_back(const T &item) {
+    unsigned current = capacity;
+    unsigned index = AddUninitialized(BSTArrayAllocatorFunctor<Allocator>(this),
+                                      current, sizeof(T));
+    if (index != ~0u)
+      new (static_cast<T *>(data) + index) T(item);
+  }
+  void append(T item) {
+    unsigned current = capacity;
+    unsigned index = AddUninitialized(BSTArrayAllocatorFunctor<Allocator>(this),
+                                      current, sizeof(T));
+    new (static_cast<T *>(data) + index) T(item);
+  }
 };
-
-class BSOStream;
-class BSInstanceTriShape : public NiRefObject {
+class BSInstanceTriShape : public NiRefObject {};
+template <class T> class NiPointer {
 public:
-  VPAD64(Slot2)                                                          // slots 2 to 65
-  virtual void BeginQueue(unsigned auiFloatsPerInstance);                // slot 66 (+0x210)
-  virtual void UpdateInstance(unsigned auiHandle, unsigned short *apData); // slot 67 (+0x218)
-  virtual void FlushQueue(BSTArray<unsigned, BSTArrayHeapAllocator> &arHandles);                // slot 68 (+0x220)
-  virtual bool IsQueued();                                               // slot 69 (+0x228)
-  char pad10[0x128];
-  BSShaderProperty *spShaderProperty; // 0x138
+  T *m_pObject;
+  NiPointer() : m_pObject(0) {}
+  NiPointer &operator=(T *next) {
+    T *old = m_pObject;
+    if (old != next) {
+      if (next)
+        next->IncRefCount();
+      m_pObject = next;
+      if (old)
+        old->DecRefCount();
+    }
+    return *this;
+  }
 };
-class BSMultiStreamInstanceTriShape : public BSInstanceTriShape {
+class GrassModelKeyString : public BSFixedString {
 public:
-  void SaveGroup(unsigned auiIndex, BSOStream *apOStream, unsigned auiFloatsPerInstance, bool abEndianSwap);
+  GrassModelKeyString() { BSFixedString_ctor(this); }
+  ~GrassModelKeyString() { BSFixedString_dtor(this); }
 };
-
 struct CellGrassData {
-  unsigned __int64 uiGrassTypeKey;
-  BSFixedString GrassModelKey;
+  uint64_t uiGrassTypeKey;
+  GrassModelKeyString GrassModelKey;
   NiPointer<BSInstanceTriShape> pTriShape;
-  // The cell updates both reference counts inline when it changes the shape.
-  __forceinline void SetTriShape(BSInstanceTriShape *shape) { pTriShape = shape; }
-  BSTArray<unsigned, BSTArrayHeapAllocator> HandleA;
-  // Cell creation inlines the allocation, memory manager lookup and initialization.
-  __forceinline CellGrassData() {}
-  __forceinline void *operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
+  BSTArray<unsigned> HandleA;
+  CellGrassData() {}
 };
-
+class ExtraDataList;
+class TESObjectCELL {
+public:
+  char cellData[0x48];
+  ExtraDataList *spExtraList;
+  bool LoadGrassData();
+  void GetDataXandY(int &, int &) const;
+  CellGrassData *GetGrassData(BSInstanceTriShape *);
+};
+class ExtraDataList {
+public:
+  bool GetGIDBuffer(unsigned char *&, unsigned &);
+  BSTArray<CellGrassData *> *GetGrassHandleArray(bool);
+  void FreeGIDBuffer();
+};
 class GrassParam {
 public:
   const char *pcGeomFilename;
   unsigned iGrassID;
-  float fPositionRange, fHeightRange, fColorRange, fWaveOffsetRange, fWavePeriod;
+  float fPositionRange, fHeightRange, fColorRange, fWaveOffsetRange,
+      fWavePeriod;
   bool bVertexLighting, bUniformScaing, bFitToSlope, bWind;
   GrassParam();
 };
-struct GrassAreaData {
-  char data[0x28];
-};
-class TESGrassAreaParam : public GrassParam {
+class BSMultiStreamInstanceTriShape : public BSInstanceTriShape {
 public:
-  GrassAreaData Area; // 0x28
+  struct GroupHeader {
+    char bounds[0x1c];
+    unsigned uiNumInstances, uiInstanceSize;
+  };
+  void AddGroupQueued(const GroupHeader &, unsigned short *,
+                      BSTArray<unsigned> &);
+  unsigned AddGroup(const GroupHeader &, unsigned short *);
 };
-
-class BSGeometry;
-class TESObjectLAND {
+class BGSGrassManager {
 public:
-  bool ShouldQuadBeCulled(unsigned auiQuad, bool abAllowAttaching) const;
-  BSGeometry *GetGeometry(unsigned auiBlock);
-  void GetVertexLocation(unsigned aiBlock, unsigned aiVertIndex, int *apCellX, int *apCellY, NiPoint3 &arReturn) const;
-  int GetGrassParameters(int aiBlock, int aiVertIndex, TESGrassAreaParam *apParam, unsigned auiSize) const;
-};
-
-class TESWorldSpace {
-public:
-  VPAD32(SlotA) VPAD16(SlotB) VPAD8(SlotC) VPAD2(SlotD) // slots 0 to 57
-  virtual const char *GetFormEditorID();                // slot 58 (+0x1d0)
-};
-
-class TESGrass {
-public:
-  struct Virtuals {
-    void *formMethods[105];
-    unsigned char (*GetMinSlope)(const TESGrass *);
-    void *setMinSlope;
-    unsigned char (*GetMaxSlope)(const TESGrass *);
-    void *slopeMethods[3];
-    unsigned short (*GetDistanceFromWaterLevel)(const TESGrass *);
-    void *setWaterDistance;
-    int (*GetUnderwaterState)(const TESGrass *);
-  } *vtable;
-};
-// The form lookup is used only for grass here. The four calls dispatch through grass slots 105 through 113.
-extern TESGrass *TESForm_GetFormByNumericID(unsigned);
-
-class ExtraDataList {
-public:
-  BSTArray<CellGrassData *, BSTArrayHeapAllocator> *GetGrassHandleArray(bool abMustExist);
-};
-class AddCellGrassTask;
-class TESObjectCELL {
-public:
-  char pad00[0x30];
-  BSSpinLock GrassCreateLock; // 0x30
-  BSSpinLock GrassTaskLock;   // 0x38
-  unsigned char cellFlags;    // 0x40
-  ExtraDataList *spExtraList; // 0x48
-  char pad50[0x78];
-  TESWorldSpace *pWorldSpace; // 0xc8
-  TESWorldSpace *GetWorldSpace() const { return cellFlags & 1 ? 0 : pWorldSpace; }
-  void GetDataXandY(int &arX, int &arY) const;
-  TESObjectLAND *GetLand();
-  CellGrassData *GetGrassData(BSInstanceTriShape *apTriShape);
-  float GetExteriorWaterHeight();
-  void SetAddGrassTask(AddCellGrassTask *apAddGrassTask);
-};
-
-namespace BSResource {
-enum ErrorCode : int;
-class Location {
-public:
-  Location() : bMounted(false) {}
-  virtual ~Location() {
-    if (bMounted)
-      Unmount();
-  }
-  void Unmount() { DoUnmount(); }
-  virtual void DoMount() = 0;
-  virtual void DoUnmount() = 0;
-  bool bMounted; // 0x8
-};
-class LooseFileLocation : public Location {
-public:
-  LooseFileLocation(const char *apPrefix) : Prefix(apPrefix), uiMinimumAsyncPacketSize(0x10000), bAsyncSupported(false) {}
-  virtual ~LooseFileLocation() {}
-  virtual void DoMount();
-  virtual void DoUnmount();
-  ErrorCode DeleteFileA(const char *apSourcePath);
-  BSFixedString Prefix;                // 0x10
-  unsigned uiMinimumAsyncPacketSize; // 0x18
-  bool bAsyncSupported;              // 0x1c
-};
-} // namespace BSResource
-
-class BSIOStreamTraits {
-public:
-  void *spStream;
-  bool bValid;
-  BSFixedString FileName;
-  unsigned Write(const void *apSource, unsigned auiBytes);
-};
-class BSOStream {
-public:
-  BSOStream(const char *apFileName, BSResource::Location *apLocation);
-  virtual ~BSOStream();
-  template <class T> void Put(const T &aValue) { traits.Write(&aValue, sizeof(T)); }
-  BSIOStreamTraits traits; // 0x8
-};
-
-struct CreateGrassParams {
-  int iCellX;                   // 0x00
-  int iCellY;                   // 0x04
-  unsigned uiQuad;              // 0x08
-  TESObjectLAND *pLand;         // 0x10
-  NiPoint3 *pCenter;            // 0x18
-  GrassParam *pParam;           // 0x20
-  GrassAreaData *pArea;         // 0x28
-  float fWaterRange;               // 0x30
-  int iWaterState;                // 0x34
-  float fWaterLevel;           // 0x38
-  unsigned uiMinSlope;    // 0x3c
-  unsigned uiMaxSlope;    // 0x40
-  int iSeed;                    // 0x44
-};
-
-class NiNode;
-class BGSGrassManager : public BSTSingletonSDM<BGSGrassManager, BSTSingletonSDMOpStaticBuffer> {
-public:
-  void AddCellGrass(TESObjectCELL &arCell, volatile bool *abCancel);
   bool AddCellGrassFromBuffer(TESObjectCELL &arCell);
-  bool AddCellGrassFromFile(TESObjectCELL &arCell);
 
 private:
-  BSInstanceTriShape *LoadGrassType(GrassParam *apParam, int aiGrassX, int aiGrassY, unsigned __int64 &auiKey,
-                                    BSFixedString &aGrassName);
-  unsigned CreateGrass(const CreateGrassParams &arParams);
-
-public:
-  bool bSavingData;                // 0x01
-  void *GrassTypeMap[6];          // 0x08
-  BSNonReentrantSpinLock GrassTypeMapLock;       // 0x38
-  BSNonReentrantSpinLock AttachQueueLock;        // 0x3c
-  BSTArray<NiPointer<BSInstanceTriShape>, BSTArrayHeapAllocator> AttachQueue;           // 0x40
-  float fGrassRadius;              // 0x58
-  NiPointer<NiNode> spGrassNode;               // 0x60
-  int iGrassEvalRadius;            // 0x68
-  int iGrassEvalSquared;           // 0x6c
-  unsigned uiEvalChunkRadius;      // 0x70
-  unsigned short *pInstanceData;   // 0x78
-  bool bEnabled;                   // 0x80
+  BSInstanceTriShape *LoadGrassType(GrassParam *, int, int, uint64_t &,
+                                    BSFixedString &);
 };
 
-// src: PC_PDB_2019 0x14018ff20
-void BGSGrassManager::AddCellGrass(TESObjectCELL &arCell, volatile bool *abCancel) {
-  BSMemoryContextScope context(0x20);
-  if (!*abCancel) {
-    BSAutoLock<BSSpinLock> createLock(arCell.GrassCreateLock);
-    if (!*abCancel) {
-      bool bloaded = false;
-      if (bEnabled && bAllowLoadGrass_uValue_str) {
-        bloaded = AddCellGrassFromBuffer(arCell);
-        if (!bloaded)
-          bloaded = AddCellGrassFromFile(arCell);
-      }
-      if (bEnabled && !bloaded && bAllowCreateGrass_uValue_str) {
-        int icellx = 0;
-        int icelly = 0;
-        arCell.GetDataXandY(icellx, icelly);
-        const int igrassx = icellx / 12;
-        const int igrassy = icelly / 12;
-        const int istep = iGrassEvalRadius * 2;
-        TESObjectLAND *pland = arCell.GetLand();
-        BSTArray<CellGrassData *, BSTArrayHeapAllocator> *pgrassdata = arCell.spExtraList->GetGrassHandleArray(true);
-        TESGrassAreaParam pparam[16];
-        const int iseed = icellx * icelly;
-        for (unsigned uiquad = 0; uiquad < 4; ++uiquad) {
-          if (*abCancel)
-            break;
-          if (arCell.GetLand() && !arCell.GetLand()->ShouldQuadBeCulled(uiquad, true) &&
-              arCell.GetLand()->GetGeometry(uiquad)) {
-            for (int ix = iGrassEvalRadius; ix < 16; ix += istep) {
-              if (*abCancel)
-                break;
-              for (int iy = iGrassEvalRadius; iy < 16; iy += istep) {
-                if (*abCancel)
-                  break;
-                const int ivert = iy * 17 + ix;
-                NiPoint3 centcoord;
-                pland->GetVertexLocation(uiquad, ivert, 0, 0, centcoord);
-                centcoord.x -= static_cast<float>(uiEvalChunkRadius);
-                centcoord.y -= static_cast<float>(uiEvalChunkRadius);
-                centcoord.z = 0.0f;
-                const int icount = pland->GetGrassParameters(uiquad, ivert, pparam, 16);
-                for (int i = 0; i < icount; ++i) {
-                  BSFixedString grassName;
-                  unsigned __int64 uitypekey;
-                  BSInstanceTriShape *pshape = LoadGrassType(&pparam[i], igrassx, igrassy, uitypekey, grassName);
-                  if (pshape) {
-                    if (!pshape->IsQueued())
-                      pshape->BeginQueue(NUM_FLOATS_PER_INSTANCE_2);
-                    CellGrassData *pdata = arCell.GetGrassData(pshape);
-                    if (!pdata) {
-                      pdata = new CellGrassData;
-                      pdata->SetTriShape(pshape);
-                      pdata->uiGrassTypeKey = uitypekey;
-                      pdata->GrassModelKey = grassName;
-                      Append(*pgrassdata, pdata);
-                    }
-                    CreateGrassParams params;
-                    params.iCellX = icellx;
-                    params.iCellY = icelly;
-                    params.uiQuad = uiquad;
-                    params.pLand = pland;
-                    params.pCenter = &centcoord;
-                    params.pParam = &pparam[i];
-                    params.pArea = &pparam[i].Area;
-                    params.fWaterRange = 0.0f;
-                    params.iWaterState = 8;
-                    params.fWaterLevel = arCell.GetExteriorWaterHeight();
-                    params.uiMinSlope = 0;
-                    params.uiMaxSlope = 0;
-                    params.iSeed = iseed;
-                    TESGrass *pgrass = TESForm_GetFormByNumericID(pparam[i].iGrassID);
-                    if (pgrass) {
-                      unsigned short distance = pgrass->vtable->GetDistanceFromWaterLevel(pgrass);
-                      const TESGrass::Virtuals *water = pgrass->vtable;
-                      params.fWaterRange = static_cast<float>(distance);
-                      int state = water->GetUnderwaterState(pgrass);
-                      const TESGrass::Virtuals *slope = pgrass->vtable;
-                      params.iWaterState = state;
-                      params.uiMinSlope = slope->GetMinSlope(pgrass);
-                      params.uiMaxSlope = pgrass->vtable->GetMaxSlope(pgrass);
-                    }
-                    unsigned uihandle = CreateGrass(params);
-                    if (uihandle)
-                      pshape->UpdateInstance(uihandle, pInstanceData);
-                  }
-                }
-              }
-            }
-          }
-          BSMultiStreamInstanceTriShape_bQueuedGroupAttach = bSavingData ? false : BSMultiStreamInstanceTriShape_bQueuedGroupAttach;
-          for (unsigned i = 0; i < pgrassdata->size; ++i) {
-            if (At(*pgrassdata, i)->pTriShape->IsQueued())
-              At(*pgrassdata, i)->pTriShape->FlushQueue(At(*pgrassdata, i)->HandleA);
-          }
-        }
-        if (bSavingData && pgrassdata->size > 0) {
-          {
-            char pfilename[260];
-            TESWorldSpace *pworld = arCell.GetWorldSpace();
-            BSsprintf_char_u_int64_char(pfilename, sizeof(pfilename), "Grass\\%sx%04dy%04d.gid", pworld->GetFormEditorID(),
-                          icellx, icelly);
-            BSResource::LooseFileLocation location("data\\");
-            location.DeleteFileA(pfilename);
-            BSOStream os(pfilename, 0);
-            if (os.traits.bValid) {
-              os.Put<unsigned>(GetSize(*pgrassdata));
-              for (unsigned i = 0; i < pgrassdata->size; ++i) {
-                const char *pname = At(*pgrassdata, i)->GrassModelKey.QString() + 7;
-                unsigned uimodelfilenamelen = static_cast<unsigned>(strlen(pname)) + 1;
-                BSMultiStreamInstanceTriShape *pshape =
-                    static_cast<BSMultiStreamInstanceTriShape *>(At(*pgrassdata, i)->pTriShape.operator->());
-                BSShaderProperty *pproperty = pshape->spShaderProperty;
-                os.traits.Write(&uimodelfilenamelen, 4);
-                os.traits.Write(pname, uimodelfilenamelen);
-                float fwaveperiod = pproperty->fWavePeriod;
-                os.traits.Write(&fwaveperiod, 4);
-                os.Put<unsigned>(static_cast<unsigned>(At(*pgrassdata, i)->uiGrassTypeKey));
-                os.Put<bool>((pproperty->ulFlags & 0x100000000000ui64) > 0);
-                os.Put<bool>((pproperty->ulFlags & 0x80000000000ui64) > 0);
-                os.Put<bool>((pproperty->ulFlags & 0x40000000000ui64) > 0);
-                os.Put<unsigned>(GetSize(At(*pgrassdata, i)->HandleA));
-                for (unsigned j = 0; j < At(*pgrassdata, i)->HandleA.size; ++j)
-                  pshape->SaveGroup(At(At(*pgrassdata, i)->HandleA, j), &os, NUM_FLOATS_PER_INSTANCE_2, false);
-              }
-            }
-          }
-          {
-            char pfilename[260];
-            TESWorldSpace *pworld = arCell.GetWorldSpace();
-            BSsprintf_char_u_int64_char(pfilename, sizeof(pfilename), "GrassConsole\\%sx%04dy%04d.gid",
-                          pworld->GetFormEditorID(), icellx, icelly);
-            BSResource::LooseFileLocation location("data\\");
-            location.DeleteFileA(pfilename);
-            BSOStream os(pfilename, 0);
-            if (os.traits.bValid) {
-              unsigned uiendiandata = pgrassdata->size;
-              os.traits.Write(&uiendiandata, 4);
-              for (unsigned i = 0; i < pgrassdata->size; ++i) {
-                const char *pname = At(*pgrassdata, i)->GrassModelKey.QString() + 7;
-                unsigned uimodelfilenamelen = static_cast<unsigned>(strlen(pname)) + 1;
-                BSMultiStreamInstanceTriShape *pshape =
-                    static_cast<BSMultiStreamInstanceTriShape *>(At(*pgrassdata, i)->pTriShape.operator->());
-                BSShaderProperty *pproperty = pshape->spShaderProperty;
-                uiendiandata = uimodelfilenamelen;
-                os.traits.Write(&uiendiandata, 4);
-                os.traits.Write(pname, uimodelfilenamelen);
-                float fwaveperiod = pproperty->fWavePeriod;
-                os.traits.Write(&fwaveperiod, 4);
-                uiendiandata = static_cast<unsigned>(At(*pgrassdata, i)->uiGrassTypeKey);
-                os.traits.Write(&uiendiandata, 4);
-                os.Put<bool>((pproperty->ulFlags & 0x100000000000ui64) > 0);
-                os.Put<bool>((pproperty->ulFlags & 0x80000000000ui64) > 0);
-                os.Put<bool>((pproperty->ulFlags & 0x40000000000ui64) > 0);
-                uiendiandata = At(*pgrassdata, i)->HandleA.size;
-                os.traits.Write(&uiendiandata, 4);
-                for (unsigned j = 0; j < At(*pgrassdata, i)->HandleA.size; ++j)
-                  pshape->SaveGroup(At(At(*pgrassdata, i)->HandleA, j), &os, NUM_FLOATS_PER_INSTANCE_2, true);
-              }
-            }
-          }
-        }
-      }
-      BSAutoLock<BSSpinLock> taskLock(arCell.GrassTaskLock);
-      arCell.SetAddGrassTask(0);
+class GrassBuffer {
+public:
+  unsigned char *cursor;
+  unsigned char *end;
+  void Read(void *output, unsigned size) {
+    if (cursor < end) {
+      unsigned count =
+          cursor + size <= end ? size : static_cast<unsigned>(end - cursor);
+      memcpy_s(output, size, cursor, count);
+      cursor += count;
     }
   }
+};
+
+// src: PC_PDB_2019 0x140190b70
+bool BGSGrassManager::AddCellGrassFromBuffer(TESObjectCELL &arCell) {
+  unsigned char *pbuffer = 0;
+  unsigned uibuffersize = 0;
+  if (!arCell.LoadGrassData() ||
+      !arCell.spExtraList->GetGIDBuffer(pbuffer, uibuffersize))
+    return false;
+  int icellx = 0, icelly = 0;
+  arCell.GetDataXandY(icellx, icelly);
+  int grassX = icellx / 12, grassY = icelly / 12;
+  BSTArray<CellGrassData *> *records =
+      arCell.spExtraList->GetGrassHandleArray(true);
+  GrassBuffer buffer = {pbuffer, pbuffer + uibuffersize};
+  unsigned uinumdata = 0;
+  buffer.Read(&uinumdata, 4);
+  records->reserve(records->size + uinumdata);
+  for (unsigned i = 0; i < uinumdata; ++i) {
+    char modelfilename[260];
+    unsigned uimodelfilenamelen = 0;
+    buffer.Read(&uimodelfilenamelen, 4);
+    buffer.Read(modelfilename, uimodelfilenamelen);
+    GrassParam gp;
+    gp.pcGeomFilename = modelfilename;
+    buffer.Read(&gp.fWavePeriod, 4);
+    buffer.Read(&gp.iGrassID, 4);
+    buffer.Read(&gp.bFitToSlope, 1);
+    buffer.Read(&gp.bUniformScaing, 1);
+    buffer.Read(&gp.bVertexLighting, 1);
+    unsigned uinumgroups = 0;
+    buffer.Read(&uinumgroups, 4);
+    GrassModelKeyString grassName;
+    uint64_t uitypekey;
+    BSInstanceTriShape *shape =
+        LoadGrassType(&gp, grassX, grassY, uitypekey, grassName);
+    if (shape) {
+      CellGrassData *record = arCell.GetGrassData(shape);
+      if (!record) {
+        record = new (MemoryManager::Instance().Allocate(
+            sizeof(CellGrassData), 0, false)) CellGrassData;
+        record->pTriShape = shape;
+        record->uiGrassTypeKey = uitypekey;
+        BSFixedString_operator_assign(&record->GrassModelKey, grassName);
+        records->push_back(record);
+      }
+      for (unsigned group = 0; group < uinumgroups; ++group) {
+        BSMultiStreamInstanceTriShape::GroupHeader gh;
+        buffer.Read(&gh, sizeof(gh));
+        unsigned short *instances =
+            reinterpret_cast<unsigned short *>(buffer.cursor);
+        buffer.cursor +=
+            gh.uiNumInstances * gh.uiInstanceSize * sizeof(unsigned short);
+        BSMultiStreamInstanceTriShape *multi =
+            static_cast<BSMultiStreamInstanceTriShape *>(shape);
+        if (BSMultiStreamInstanceTriShape_bQueuedGroupAttach)
+          multi->AddGroupQueued(gh, instances, record->HandleA);
+        else
+          record->HandleA.append(multi->AddGroup(gh, instances));
+      }
+    } else
+      i = uinumdata;
+  }
+  arCell.spExtraList->FreeGIDBuffer();
+  return true;
 }
-}   // namespace ns_BGSGrassManager_AddCellGrass
-#pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
+}   // namespace ns_BGSGrassManager_AddCellGrassFromBuffer
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
-#pragma pop_macro("VPAD1")
-#pragma pop_macro("VPAD16")
-#pragma pop_macro("VPAD2")
-#pragma pop_macro("VPAD32")
-#pragma pop_macro("VPAD4")
-#pragma pop_macro("VPAD64")
-#pragma pop_macro("VPAD8")

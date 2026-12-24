@@ -335,10 +335,10 @@ public:
 } // namespace Umbra
 
 bool Umbra_ImpShadowCuller_initCascades(Umbra::ReceiverMaskCuller* culler, const Umbra::CameraTransform* cascades, int numCascades);
-Umbra::Matrix4x4* Umbra_Matrix4x4_invert_Umbra_Matrix4x4(Umbra::Matrix4x4& out, const Umbra::Matrix4x4& in);
-void Umbra_ShadowUtils_getOrthoProjection_Umbra_Matrix4x4_Umbra_Vector3_Umbra_Vector3(Umbra::Matrix4x4& out, const Umbra::AABB& bounds, const Umbra::Vector3& eye);
-Umbra::Matrix4x4 Umbra_operator_mul_Umbra_Matrix4x4_Umbra_Matrix4x4(const Umbra::Matrix4x4& a, const Umbra::Matrix4x4& b);
-void Umbra_Transformer_ctor_Umbra_ImpCameraTransform_float_int_int_int(Umbra::Transformer* transformer, const Umbra::ImpCameraTransform* camera, float nearDepth, int a, int b, int c);
+Umbra::Matrix4x4* Umbra_Matrix4x4_invert(Umbra::Matrix4x4& out, const Umbra::Matrix4x4& in);
+void Umbra_ShadowUtils_getOrthoProjection_Vector3(Umbra::Matrix4x4& out, const Umbra::AABB& bounds, const Umbra::Vector3& eye);
+Umbra::Matrix4x4 Umbra_operator_mul_Matrix4x4(const Umbra::Matrix4x4& a, const Umbra::Matrix4x4& b);
+void Umbra_Transformer_ctor_ImpCameraTransform(Umbra::Transformer* transformer, const Umbra::ImpCameraTransform* camera, float nearDepth, int a, int b, int c);
 void Umbra_ReceiverMaskCuller_init(Umbra::ReceiverMaskCuller* culler, const Umbra::Vector3& bounds, const Umbra::Matrix4x4& worldToClip,
                    const Umbra::Matrix4x4& clipToWorld, const Umbra::Matrix4x4& worldToLight,
                    const Umbra::ImpOcclusionBuffer* buffer, float farDepth);
@@ -397,7 +397,7 @@ Query::ErrorCode QueryExt::queryShadowCullerInternal(ReceiverMaskCuller* culler,
                 }
                 worldToClip = buffer->m_worldToClip;
                 cameraPos = buffer->m_cameraPos;
-                Umbra_Matrix4x4_invert_Umbra_Matrix4x4(clipToWorld, worldToClip);
+                Umbra_Matrix4x4_invert(clipToWorld, worldToClip);
                 Vector3 farPoint = clipToWorld.transformDivByW(Vector3(0.f, 0.f, buffer->m_farDepth));
                 Vector3 toFar = farPoint - cameraPos;
                 float farDist = sqrtf(toFar.x * toFar.x + toFar.y * toFar.y + toFar.z * toFar.z);
@@ -407,7 +407,7 @@ Query::ErrorCode QueryExt::queryShadowCullerInternal(ReceiverMaskCuller* culler,
             {
                 worldToClip = implementation<ImpCameraTransform>(camera)->getWorldToClip();
                 cameraPos = implementation<ImpCameraTransform>(camera)->m_position;
-                Umbra_Matrix4x4_invert_Umbra_Matrix4x4(clipToWorld, worldToClip);
+                Umbra_Matrix4x4_invert(clipToWorld, worldToClip);
             }
 
             Vector3 dir = normalize(lightDir);
@@ -473,8 +473,8 @@ Query::ErrorCode QueryExt::queryShadowCullerInternal(ReceiverMaskCuller* culler,
             ShadowUtils::getLightSpaceAABB(lightBounds, worldToLight, planes, sceneBounds);
             if (lightBounds.mn.x >= lightBounds.mx.x || lightBounds.mn.y >= lightBounds.mx.y || lightBounds.mn.z >= lightBounds.mx.z)
                 return ERROR_OK;
-            Umbra_ShadowUtils_getOrthoProjection_Umbra_Matrix4x4_Umbra_Vector3_Umbra_Vector3(lightProjection, lightBounds, lightBounds.mx);
-            lightMatrix = Umbra_operator_mul_Umbra_Matrix4x4_Umbra_Matrix4x4(worldToLight, lightProjection);
+            Umbra_ShadowUtils_getOrthoProjection_Vector3(lightProjection, lightBounds, lightBounds.mx);
+            lightMatrix = Umbra_operator_mul_Matrix4x4(worldToLight, lightProjection);
 
             if (flags & DEBUGFLAG_VIEW_FRUSTUM)
             {
@@ -488,7 +488,7 @@ Query::ErrorCode QueryExt::queryShadowCullerInternal(ReceiverMaskCuller* culler,
                 imp->m_dirty = false;
                 imp->m_projectionType = 1;
                 Transformer transformer;
-                Umbra_Transformer_ctor_Umbra_ImpCameraTransform_float_int_int_int(&transformer, imp, 0.f, 0, 1, 0);
+                Umbra_Transformer_ctor_ImpCameraTransform(&transformer, imp, 0.f, 0, 1, 0);
                 context.visualizeFrustum(transformer, Vector4(1.f, 0.f, 1.f, 1.f));
             }
 

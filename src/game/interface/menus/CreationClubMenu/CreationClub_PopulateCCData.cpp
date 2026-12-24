@@ -283,7 +283,7 @@ void RefreshDownloadedCreationsInfo();
 void PopulateCCData();
 } // namespace CreationClub
 
-extern BSPlatform::BSBethesdaPlatform *BSTSingletonSDMBase_pinstanceS_256; // the platform singleton
+extern BSPlatform::BSBethesdaPlatform *BSTSingletonSDMBase_pinstanceS_BSPlatform; // the platform singleton
 extern ScopedValue CreationClub_ManagerObj;                     // the Creation Club menu's root object
 extern ScopedValue CreationClub_CreationCategoryArray;                     // its "dataArray"
 extern unsigned CreationClub_QueuedActions;                        // menu state flags
@@ -294,7 +294,7 @@ extern int CreationClub_DefaultNumResults;                             // search
 // src: PC_PDB_2019 0x140b4ce90
 void CreationClub::PopulateCCData() {
   BSTArray<BSString, BSTArrayHeapAllocator> categories;
-  if (BSPlatform_BSBethesdaPlatform_GetCreationClubCategoriesListCached(BSTSingletonSDMBase_pinstanceS_256, categories) == 0) {
+  if (BSPlatform_BSBethesdaPlatform_GetCreationClubCategoriesListCached(BSTSingletonSDMBase_pinstanceS_BSPlatform, categories) == 0) {
     CreationClub_QueuedActions &= ~2u;
     ScopedValue newObject;
     ScopedValue newArray;
@@ -310,7 +310,7 @@ void CreationClub::PopulateCCData() {
         newObject.SetMember("text", ScopedValue("$Featured"));
         newObject.SetMember("order", ScopedValue(0));
         newObject.SetMember("category", ScopedValue(0u));
-        unsigned __int64 uiRequestId = BSTSingletonSDMBase_pinstanceS_256->GetFeaturedCreationsListAsync(
+        unsigned __int64 uiRequestId = BSTSingletonSDMBase_pinstanceS_BSPlatform->GetFeaturedCreationsListAsync(
             BSPlatform::CreationListCallback(BnetCreationListCallbackFn));
         if (uiRequestId != (unsigned __int64)-1) {
           CategorySearchRequest *pRequest = CreateCategoryRequest(uiRequestId);
@@ -332,7 +332,7 @@ void CreationClub::PopulateCCData() {
         BSPlatform::BSSearchParams params;
         params.uiProductId = CreationClub_DefaultSortOrder;
         params.uiPageSize = CreationClub_DefaultNumResults > 0 ? CreationClub_DefaultNumResults : 1;
-        unsigned __int64 uiRequestId = BSTSingletonSDMBase_pinstanceS_256->GetPurchasedCreationsListAsync(
+        unsigned __int64 uiRequestId = BSTSingletonSDMBase_pinstanceS_BSPlatform->GetPurchasedCreationsListAsync(
             params, BSPlatform::CreationListCallback(BnetCreationListCallbackFn));
         if (uiRequestId != (unsigned __int64)-1) {
           CategorySearchRequest *pRequest = CreateCategoryRequest(uiRequestId);
@@ -363,7 +363,7 @@ void CreationClub::PopulateCCData() {
       params.uiProductId = CreationClub_DefaultSortOrder;
       params.uiPageSize = CreationClub_DefaultNumResults > 0 ? CreationClub_DefaultNumResults : 1;
       unsigned __int64 uiRequestId =
-          BSTSingletonSDMBase_pinstanceS_256->SearchCreationsAsync(params, BSPlatform::CreationListCallback(BnetCreationListCallbackFn));
+          BSTSingletonSDMBase_pinstanceS_BSPlatform->SearchCreationsAsync(params, BSPlatform::CreationListCallback(BnetCreationListCallbackFn));
       if (uiRequestId != (unsigned __int64)-1) {
         void *storage = MemoryManager::Instance().Allocate(sizeof(CategorySearchRequest), 0, false);
         CategorySearchRequest *pRequest =

@@ -1,13 +1,214 @@
 // Functions of bshavok/bhkQuadOrientationController in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include <stdint.h>
+#include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 #include <float.h>
 #include <emmintrin.h>
 #include "BSFixedString.h"
-#include <xmmintrin.h>
 #include "BSTArray.h"
 #include <intrin.h>
 #include <type_traits>
+#include "BSSpinLock.h"
+
+// @f4 0x141e168c0
+namespace ns_bhkQuadOrientationController_SetSizeImpl {
+class bhkQuadOrientationController;
+
+// src: RTTI (slot 1 of bhkQuadOrientationController's vtable); the function's name is not known. It does nothing (an empty virtual function).
+void bhkQuadOrientationController_SetSizeImpl(bhkQuadOrientationController* object)
+{
+}
+}   // namespace ns_bhkQuadOrientationController_SetSizeImpl
+
+// @f4 0x141e168d0
+namespace ns_bhkQuadOrientationController_UpdateSupportQueryLocationsImpl {
+// A 4x4 float matrix.  src: reasoned name
+struct Matrix {
+    float m[16];  // 0x00
+};
+
+// Four floats in one 16-byte record.  src: reasoned name
+struct Vec4 {
+    float x;  // 0x00
+    float y;  // 0x04
+    float z;  // 0x08
+    float w;  // 0x0c
+};
+
+// The block of vectors being updated: four results, then four offsets.
+// src: reasoned name
+struct UpdateTarget {
+    unsigned char unknown00[0x10];  // 0x00
+    Vec4 results[4];                // 0x10
+    Vec4 offsets[4];                // 0x50
+};
+
+// The object the transform is taken from.  src: reasoned name
+struct GameObject {
+    void** vtbl;                 // 0x000
+    unsigned char unknown08[0x41c];
+    float field424;              // 0x424
+};
+
+extern "C" void* bhkCharacterController_GetShape(GameObject* obj);
+extern "C" void hkVector4f_setTransformedPos_hkTransformf(float* out, float* matrix, float* vector);
+
+typedef void (*TransformFn)(GameObject*, Matrix*);
+
+// Transforms the four offset vectors by the object's current transform and shifts
+// their third component by the object's scale.  src: reasoned name
+void UpdateVectors(UpdateTarget* target, GameObject* obj)
+{
+    if (!bhkCharacterController_GetShape(obj))
+        return;
+    Matrix matrix;
+    ((TransformFn)obj->vtbl[0x1b8 / sizeof(void*)])(obj, &matrix);
+    for (int i = 0; i < 4; ++i) {
+        __m128 v = _mm_set_ps(0.0f, obj->field424, 0.0f, 0.0f);
+        v = _mm_add_ps(v, *(const __m128*)&target->offsets[i]);
+        hkVector4f_setTransformedPos_hkTransformf((float*)&target->results[i], (float*)&matrix, (float*)&v);
+        target->results[i].z += obj->field424;
+    }
+}
+}   // namespace ns_bhkQuadOrientationController_UpdateSupportQueryLocationsImpl
+
+// @f4 0x141e16a50
+namespace ns_bhkQuadOrientationController_AdjustCastBasedOnSupportImpl {
+class bhkCharacterController {
+public:
+    void GetTransform(hkTransformf& transform) const { m_virtuals->GetTransformImpl(this, transform); }
+    float GetStepHeight() const { return fStepHeight; }
+
+private:
+    struct Virtuals {
+        void (*priorMethods[55])();
+        void (*GetTransformImpl)(const bhkCharacterController*, hkTransformf&);
+    };
+
+    const Virtuals* m_virtuals;
+    unsigned char controllerState[0x424 - sizeof(const Virtuals*)];
+    float fStepHeight;
+};
+
+class bhkICharOrientationController {
+public:
+    virtual ~bhkICharOrientationController();
+
+protected:
+    virtual int AdjustCastBasedOnSupportImpl(bhkCharacterController& controller, const hkVector4f& position,
+                                            hkVector4f& castPosition) = 0;
+};
+
+class bhkQuadOrientationController : public bhkICharOrientationController {
+private:
+    int AdjustCastBasedOnSupportImpl(bhkCharacterController& controller, const hkVector4f& position,
+                                    hkVector4f& castPosition) override;
+    enum { NUM_SUPPORT_POINTS = 4 };
+    hkVector4f SupportQueryPosA_WS[NUM_SUPPORT_POINTS];
+    hkVector4f SupportQueryPosA_BS[NUM_SUPPORT_POINTS];
+    hkVector4f SupportHeight[NUM_SUPPORT_POINTS];
+    unsigned int SupportHeightCount[NUM_SUPPORT_POINTS];
+};
+
+// src: PC_PDB_2019 0x141e16a50
+int bhkQuadOrientationController::AdjustCastBasedOnSupportImpl(bhkCharacterController& controller,
+                                                               const hkVector4f& position, hkVector4f& castPosition)
+{
+    hkTransformf transform;
+    controller.GetTransform(transform);
+    SupportQueryPosA_WS[0].setTransformedPos(transform, SupportQueryPosA_BS[0]);
+    SupportQueryPosA_WS[0](2) += controller.GetStepHeight();
+    SupportQueryPosA_WS[1].setTransformedPos(transform, SupportQueryPosA_BS[1]);
+    SupportQueryPosA_WS[1](2) += controller.GetStepHeight();
+
+    const hkSimdFloat32 firstDistance = position.distanceToSquared(SupportQueryPosA_WS[0]);
+    const hkSimdFloat32 secondDistance = position.distanceToSquared(SupportQueryPosA_WS[1]);
+    const bool useSecondPoint = firstDistance.isGreaterEqual(secondDistance) != 0;
+    const int index = useSecondPoint;
+    castPosition = SupportQueryPosA_WS[index];
+    return index;
+}
+}   // namespace ns_bhkQuadOrientationController_AdjustCastBasedOnSupportImpl
+
+// @f4 0x141e16b60
+namespace ns_bhkQuadOrientationController_AdjustMovingBumpedObjectImpl {
+class bhkQuadOrientationController;
+
+// src: RTTI (slot 5 of bhkQuadOrientationController's vtable); the function's name is not known. It does nothing (an empty virtual function).
+void bhkQuadOrientationController_AdjustMovingBumpedObjectImpl(bhkQuadOrientationController* object)
+{
+}
+}   // namespace ns_bhkQuadOrientationController_AdjustMovingBumpedObjectImpl
+
+// @f4 0x141e16e70
+namespace ns_bhkQuadOrientationController_IsContactPointTooHighImpl {
+struct ObjectElement
+{
+    float unknown000;
+    uint8_t unknown004[0xc];
+};
+
+struct Object
+{
+    uint8_t unknown000[0x18];
+    ObjectElement unknown018[1];
+};
+
+struct Other
+{
+    uint8_t unknown000[0x424];
+    float unknown424;
+};
+
+bool bhkQuadOrientationController_IsContactPointTooHighImpl(Object* object, Other* other, float limit, float value, int32_t index, bool* flag)
+{
+    float adjusted = value - object->unknown018[index].unknown000 + other->unknown424;
+    bool result = false;
+    if (adjusted > 0.0f)
+    {
+        if (adjusted > limit)
+            result = true;
+        else
+            *flag = true;
+    }
+    return result;
+}
+}   // namespace ns_bhkQuadOrientationController_IsContactPointTooHighImpl
+
+// @f4 0x141e16ff0
+namespace ns_bhkQuadOrientationController_ResetSupportImpl {
+class bhkICharOrientationController
+{
+public:
+    virtual ~bhkICharOrientationController();
+
+private:
+    virtual void ResetSupportImpl() = 0;
+};
+
+class bhkQuadOrientationController : public bhkICharOrientationController
+{
+private:
+    void ResetSupportImpl() override;
+
+    enum { NUM_SUPPORT_POINTS = 4 };
+    hkVector4f m_supportSearchPoints[NUM_SUPPORT_POINTS];
+    hkVector4f m_localSupportPoints[NUM_SUPPORT_POINTS];
+    hkVector4f m_supportPointSums[NUM_SUPPORT_POINTS];
+    unsigned int m_supportPointCounts[NUM_SUPPORT_POINTS];
+};
+
+// src: PC_PDB_2019 0x141e16ff0
+void bhkQuadOrientationController::ResetSupportImpl()
+{
+    for (int i = 0; i < NUM_SUPPORT_POINTS; ++i)
+    {
+        m_supportPointSums[i].setAll(FLT_MIN);
+        m_supportPointCounts[i] = 0;
+    }
+}
+}   // namespace ns_bhkQuadOrientationController_ResetSupportImpl
 
 // @f4 0x141e17030
 namespace ns_bhkQuadOrientationController_IsReleasableImpl {
@@ -75,7 +276,7 @@ extern "C" bool bhkQuadOrientationController_GetCachedSupportPointAvg(void* self
 }   // namespace ns_bhkQuadOrientationController_GetCachedSupportPointAvg
 
 // @f4 0x141e17b00
-namespace ns_lambda_39e30753_operator_call {
+namespace ns_bhkQuadOrientationController_lambda_39e30753_operator_call {
 // Four-float SIMD vector.
 struct hkVector4
 {
@@ -111,15 +312,15 @@ struct StabilityPointVisitor
 };
 
 extern const float fBS2HkScaleSC_bhkQuadOrientationController;			// fBS2HkScaleSC
-extern BSFixedString StabilityFrontC_bhkQuadOrientationController;			// StabilityFrontC
-extern BSFixedString StabilityBackC_bhkQuadOrientationController;			// StabilityBackC
-extern BSFixedString StabilityLeftC_bhkQuadOrientationController;			// StabilityLeftC
-extern BSFixedString StabilityRightC_bhkQuadOrientationController;			// StabilityRightC
+extern BSFixedString StabilityFrontC;			// StabilityFrontC
+extern BSFixedString StabilityBackC;			// StabilityBackC
+extern BSFixedString StabilityLeftC;			// StabilityLeftC
+extern BSFixedString StabilityRightC;			// StabilityRightC
 
 // Scene visitor: when the object is one of the named stability nodes, stores its translation
 // scaled to Havok units in the matching slot. Always continues the visit.
 // src: PC_PDB_2019 0x141e17b00
-int lambda_39e30753_operator_call(StabilityPointVisitor* self, NiAVObject* const& object)
+int bhkQuadOrientationController_lambda_39e30753_operator_call(StabilityPointVisitor* self, NiAVObject* const& object)
 {
 	if (object && BSFixedString_QLength(&object->name))
 	{
@@ -128,26 +329,26 @@ int lambda_39e30753_operator_call(StabilityPointVisitor* self, NiAVObject* const
 		pos.m_quad.m128_f32[1] = object->translate[1] * fBS2HkScaleSC_bhkQuadOrientationController;
 		pos.m_quad.m128_f32[2] = object->translate[2] * fBS2HkScaleSC_bhkQuadOrientationController;
 		pos.m_quad.m128_f32[3] = 0.0f;
-		if (object->name.pData == StabilityFrontC_bhkQuadOrientationController.pData)
+		if (object->name.pData == StabilityFrontC.pData)
 		{
 			self->points->front.m_quad = pos.m_quad;
 		}
-		else if (object->name.pData == StabilityBackC_bhkQuadOrientationController.pData)
+		else if (object->name.pData == StabilityBackC.pData)
 		{
 			self->points->back.m_quad = pos.m_quad;
 		}
-		else if (object->name.pData == StabilityLeftC_bhkQuadOrientationController.pData)
+		else if (object->name.pData == StabilityLeftC.pData)
 		{
 			self->points->left.m_quad = pos.m_quad;
 		}
-		else if (object->name.pData == StabilityRightC_bhkQuadOrientationController.pData)
+		else if (object->name.pData == StabilityRightC.pData)
 		{
 			self->points->right.m_quad = pos.m_quad;
 		}
 	}
 	return 1;
 }
-}   // namespace ns_lambda_39e30753_operator_call
+}   // namespace ns_bhkQuadOrientationController_lambda_39e30753_operator_call
 
 // @f4 0x141e17c10
 namespace ns_BSTArray_ForEach_lambda_39e30753 {
@@ -159,14 +360,14 @@ struct ElementList {
     void** end() const { return base.size == 0 ? 0 : static_cast<void**>(allocator.data) + base.size; }
 };
 
-int lambda_39e30753_operator_call(void* context, void** element);
+int bhkQuadOrientationController_lambda_39e30753_operator_call(void* context, void** element);
 
 // Applies a check to every element of a list; stops at the first result that is not 1.
 int BSTArray_ForEach_lambda_39e30753(ElementList* list, void* context)
 {
     int result = 1;
     for (void*& element : *list) {
-        result = lambda_39e30753_operator_call(context, &element);
+        result = bhkQuadOrientationController_lambda_39e30753_operator_call(context, &element);
         if (result != 1)
             break;
     }
@@ -534,3 +735,195 @@ void hknpBSQuadOrientationCollector::addHit(const hknpCollisionResult& arHit)
 }
 }   // namespace ns_hknpBSQuadOrientationCollector_addHit
 #pragma pop_macro("hkSse_floatTwo")
+
+// @f4 0x142b149e0
+namespace ns_init_StabilityBackC {
+class BSFixedString;
+
+extern BSFixedString StabilityBackC;
+extern void BSFixedString_ctor_char(BSFixedString* value, const char* text);
+extern void atexit_StabilityBackC();
+extern int atexit_atonexit(void (*cleanup)());
+
+void init_StabilityBackC()
+{
+    BSFixedString_ctor_char(&StabilityBackC, "P-CCStabilityBack");
+    atexit_atonexit(atexit_StabilityBackC);
+}
+}   // namespace ns_init_StabilityBackC
+
+// @f4 0x142b14a10
+namespace ns_init_StabilityFrontC {
+class BSFixedString;
+
+extern BSFixedString StabilityFrontC;
+extern void BSFixedString_ctor_char(BSFixedString* value, const char* text);
+extern void atexit_StabilityFrontC();
+extern int atexit_atonexit(void (*cleanup)());
+
+void init_StabilityFrontC()
+{
+    BSFixedString_ctor_char(&StabilityFrontC, "P-CCStabilityFront");
+    atexit_atonexit(atexit_StabilityFrontC);
+}
+}   // namespace ns_init_StabilityFrontC
+
+// @f4 0x142b14a40
+namespace ns_init_StabilityLeftC {
+class BSFixedString;
+
+extern BSFixedString StabilityLeftC;
+extern void BSFixedString_ctor_char(BSFixedString* value, const char* text);
+extern void atexit_StabilityLeftC();
+extern int atexit_atonexit(void (*cleanup)());
+
+void init_StabilityLeftC()
+{
+    BSFixedString_ctor_char(&StabilityLeftC, "P-CCStabilityLeft");
+    atexit_atonexit(atexit_StabilityLeftC);
+}
+}   // namespace ns_init_StabilityLeftC
+
+// @f4 0x142b14a70
+namespace ns_init_StabilityRightC {
+class BSFixedString;
+
+extern BSFixedString StabilityRightC;
+extern void BSFixedString_ctor_char(BSFixedString* value, const char* text);
+extern void atexit_StabilityRightC();
+extern int atexit_atonexit(void (*cleanup)());
+
+void init_StabilityRightC()
+{
+    BSFixedString_ctor_char(&StabilityRightC, "P-CCStabilityRight");
+    atexit_atonexit(atexit_StabilityRightC);
+}
+}   // namespace ns_init_StabilityRightC
+
+// @f4 0x142b14aa0
+namespace ns_init_bUseCastFromOffset {
+class Setting;
+
+// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
+class INISettingCollection
+{
+public:
+    virtual ~INISettingCollection();
+    virtual void Add(Setting* apSetting);
+};
+
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
+extern Setting bUseCastFromOffset;   // INISetting "bUseCastFromOffset:Havok"
+void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
+void atexit_bUseCastFromOffset();   // the setting's atexit destructor
+int atexit_atonexit(void (*apFunc)());   // atexit
+
+// Dynamic initializer of the INISetting "bUseCastFromOffset:Havok": registers it with the INISettingCollection.
+// src: STRING "bUseCastFromOffset:Havok" (the key of the setting at bUseCastFromOffset)
+void InitINISetting_bUseCastFromOffset_Havok()
+{
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
+    SettingT_INISettingCollection_InitCollection();
+    SettingT_INISettingCollection_pCollection->Add(&bUseCastFromOffset);
+    etMemContextS = uiSaved;
+    atexit_atonexit(atexit_bUseCastFromOffset);
+}
+}   // namespace ns_init_bUseCastFromOffset
+
+// @f4 0x142b14b00
+namespace ns_init_bhkConvert_fBS2HkScaleSC_bhkQuadOrientationController {
+extern float fHk2BSScaleSC_bhkQuadOrientationController;
+extern float fBS2HkScaleSC_bhkQuadOrientationController;
+
+// Derives one global setting from another at startup.
+void init_bhkConvert_fBS2HkScaleSC_bhkQuadOrientationController()
+{
+    fBS2HkScaleSC_bhkQuadOrientationController = 1.0f / fHk2BSScaleSC_bhkQuadOrientationController;
+}
+}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_bhkQuadOrientationController
+
+// @f4 0x142b14b20
+namespace ns_init_bhkConvert_vBS2HkScaleSC_bhkQuadOrientationController {
+extern float fBS2HkScaleSC_bhkQuadOrientationController;
+extern float vBS2HkScaleSC_bhkQuadOrientationController;
+extern float vBS2HkScaleSC_m128_f32_1_bhkQuadOrientationController;
+extern float vBS2HkScaleSC_m128_f32_2_bhkQuadOrientationController;
+
+void init_bhkConvert_vBS2HkScaleSC_bhkQuadOrientationController()
+{
+	vBS2HkScaleSC_bhkQuadOrientationController = fBS2HkScaleSC_bhkQuadOrientationController;
+	vBS2HkScaleSC_m128_f32_1_bhkQuadOrientationController = fBS2HkScaleSC_bhkQuadOrientationController;
+	vBS2HkScaleSC_m128_f32_2_bhkQuadOrientationController = fBS2HkScaleSC_bhkQuadOrientationController;
+}
+}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_bhkQuadOrientationController
+
+// @f4 0x142c00a20
+namespace ns_atexit_StabilityBackC {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char StabilityBackC;
+void BSFixedString_dtor(void *object);
+
+void atexit_StabilityBackC() { BSFixedString_dtor(&StabilityBackC); }
+}   // namespace ns_atexit_StabilityBackC
+
+// @f4 0x142c00a30
+namespace ns_atexit_StabilityFrontC {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char StabilityFrontC;
+void BSFixedString_dtor(void *object);
+
+void atexit_StabilityFrontC() { BSFixedString_dtor(&StabilityFrontC); }
+}   // namespace ns_atexit_StabilityFrontC
+
+// @f4 0x142c00a40
+namespace ns_atexit_StabilityLeftC {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char StabilityLeftC;
+void BSFixedString_dtor(void *object);
+
+void atexit_StabilityLeftC() { BSFixedString_dtor(&StabilityLeftC); }
+}   // namespace ns_atexit_StabilityLeftC
+
+// @f4 0x142c00a50
+namespace ns_atexit_StabilityRightC {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char StabilityRightC;
+void BSFixedString_dtor(void *object);
+
+void atexit_StabilityRightC() { BSFixedString_dtor(&StabilityRightC); }
+}   // namespace ns_atexit_StabilityRightC
+
+// @f4 0x142c00a60
+namespace ns_atexit_bUseCastFromOffset {
+class Setting;
+
+// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
+class INISettingCollection
+{
+public:
+	virtual ~INISettingCollection();
+	virtual void Add(Setting* apSetting);
+	virtual void Remove(Setting* apSetting);
+};
+
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;
+extern void* bUseCastFromOffset;
+extern unsigned char SettingT_INISettingCollection_vftable[];
+void SettingT_INISettingCollection_InitCollection();
+void Setting_dtor(void* apSetting);
+
+// src: STRING "bUseCastFromOffset:Havok" (the key of the setting at bUseCastFromOffset)
+void DestroyINISetting_bUseCastFromOffset_Havok()
+{
+	bUseCastFromOffset = SettingT_INISettingCollection_vftable;
+	SettingT_INISettingCollection_InitCollection();
+	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&bUseCastFromOffset));
+	Setting_dtor(&bUseCastFromOffset);
+}
+}   // namespace ns_atexit_bUseCastFromOffset

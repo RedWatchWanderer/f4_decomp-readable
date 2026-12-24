@@ -11,7 +11,7 @@ extern uint8_t Scaleform_RefCountImplCore_vftable[];
 extern uint8_t BSGFxFunctionHandler_vftable[];
 }
 
-extern "C" void BSFixedStringCS_ctor_void(void*);
+extern "C" void BSFixedStringCS_ctor(void*);
 
 struct FunctionHandler
 {
@@ -51,7 +51,7 @@ BSGFxFunctionHandler* BSGFxFunctionHandler::BSGFxFunctionHandler_ctor()
     FlashTarget.m8 = 0;
     OriginalFunctionDefinition.m0 = 0;
     OriginalFunctionDefinition.m8 = 0;
-    BSFixedStringCS_ctor_void(&FuncName);
+    BSFixedStringCS_ctor(&FuncName);
     pOwner = 0;
     return this;
 }
@@ -276,8 +276,8 @@ extern uint64_t Scaleform_Memory_pGlobalHeap;
 extern uint8_t Scaleform_RefCountImplCore_vftable[];
 extern uint8_t BSGFxFunctionHandler_vftable[];
 extern uint8_t BSGFxFunctionBase_vftable[];
-void BSFixedStringCS_ctor_void(uint8_t*);
-void BSFixedStringCS_ctor_BSFixedString(uint8_t*, uint8_t*);
+void BSFixedStringCS_ctor(uint8_t*);
+void BSFixedStringCS_ctor_2(uint8_t*, uint8_t*);
 void BSGFxFunctionHandler_InitFunctionHandler(uint8_t*, uint8_t*, uint8_t*, uint8_t*);
 
 struct Vol_8_uint32_t
@@ -312,14 +312,14 @@ uint64_t BSGFxFunctionBase_ctor(uint8_t* a0, uint64_t a1, uint64_t a2, uint64_t 
         *(uint32_t*)((uint8_t*)(uint8_t*)r2 + 0x18) = 0;
         *(uint64_t*)((uint8_t*)(uint8_t*)r2 + 0x30) = (uint64_t)0;
         *(uint32_t*)((uint8_t*)(uint8_t*)r2 + 0x38) = 0;
-        BSFixedStringCS_ctor_void((uint8_t*)(r2 + (uint64_t)0x50));
+        BSFixedStringCS_ctor((uint8_t*)(r2 + (uint64_t)0x50));
         *(uint64_t*)((uint8_t*)(uint8_t*)r2 + 0x58) = (uint64_t)0;
         v0 = r2;
     } else {
         v0 = 0;
     }
     *(uint64_t*)(a0 + 0x8) = v0;
-    BSFixedStringCS_ctor_BSFixedString((a0 + 0x10), (uint8_t*)a2);
+    BSFixedStringCS_ctor_2((a0 + 0x10), (uint8_t*)a2);
     t4 = *(uint64_t*)(a0 + 0x8);
     *(uint64_t*)(a0 + 0x18) = a1;
     BSGFxFunctionHandler_InitFunctionHandler((uint8_t*)t4, a0, (uint8_t*)a2, (uint8_t*)a3);

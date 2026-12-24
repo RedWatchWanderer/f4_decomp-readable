@@ -118,7 +118,7 @@ struct Stream
     int32_t size;
 };
 
-void hkMemUtil_memCpy_void_void_int(void* destination, const void* source, int32_t count);
+void hkMemUtil_memCpy(void* destination, const void* source, int32_t count);
 
 int32_t hkMemoryStreamReader_peek(Stream* stream, void* destination, int32_t requested)
 {
@@ -127,7 +127,7 @@ int32_t hkMemoryStreamReader_peek(Stream* stream, void* destination, int32_t req
     int32_t remaining = stream->size - position;
     if (remaining < count)
         count = remaining;
-    hkMemUtil_memCpy_void_void_int(destination, stream->data + position, count);
+    hkMemUtil_memCpy(destination, stream->data + position, count);
     return count;
 }
 }   // namespace ns_hkMemoryStreamReader_peek

@@ -2,7 +2,7 @@
 
 class NiString;
 char* NiString_AllocateAndCopy(const char* string) throw();          // NiString::AllocateAndCopy
-void NiString_Concatenate_NiString(NiString* string, const char* other);  // NiString::Concatenate(const char*)
+void NiString_Concatenate(NiString* string, const char* other);  // NiString::Concatenate(const char*)
 
 // Gamebryo's reference-counted string: the handle points at the characters, the length is stored just before them.
 // src: Gamebryo (NiString)
@@ -20,7 +20,7 @@ public:
             ((size_t*)m_kHandle)[-1] = strlen(m_kHandle);
     }
 
-    void Concatenate(const NiString& other) { NiString_Concatenate_NiString(this, other.m_kHandle); }
+    void Concatenate(const NiString& other) { NiString_Concatenate(this, other.m_kHandle); }
 
     char* m_kHandle;
 };

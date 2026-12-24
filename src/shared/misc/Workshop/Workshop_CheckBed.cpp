@@ -293,8 +293,8 @@ template <class T> struct BSTScrapSet {
   char tree[0x20];
 };
 // The tree destructor receives the address of the set as its only argument.
-extern void BSTBTreePolicy_dtor_BGSDynamicPersistenceManager(BSTScrapSet<unsigned> *self);
-template <> __forceinline BSTScrapSet<unsigned>::~BSTScrapSet() { BSTBTreePolicy_dtor_BGSDynamicPersistenceManager(this); }
+extern void BSTBTreePolicy_dtor_uint_BSTScrapSet(BSTScrapSet<unsigned> *self);
+template <> __forceinline BSTScrapSet<unsigned>::~BSTScrapSet() { BSTBTreePolicy_dtor_uint_BSTScrapSet(this); }
 
 class bhkWorld {
 public:

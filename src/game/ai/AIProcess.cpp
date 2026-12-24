@@ -17,20 +17,20 @@
 #include "BSScrapArray.h"
 
 // @f4 0x140e27ec0
-namespace ns_lambda_3917b636_operator_call_AIProcess {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_AIProcess_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_AIProcess(unsigned int* apValue, void** appObject)
+bool AIProcess_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_AIProcess
+}   // namespace ns_AIProcess_lambda_3917b636_operator_call
 
 // @f4 0x140e27f10
-namespace ns_lambda_4b841932_operator_call_AIProcess {
+namespace ns_AIProcess_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -38,23 +38,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_AIProcess(void* context, ManagedObject* const& object)
+bool AIProcess_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_AIProcess
+}   // namespace ns_AIProcess_lambda_4b841932_operator_call
 
 // @f4 0x140e27f60
 namespace ns_AIProcessUtils_UnLockDoorsatLocation {
@@ -251,15 +251,15 @@ uint64_t AIProcess_ctor(uint64_t a0)
 }   // namespace ns_AIProcess_ctor
 
 // @f4 0x140e28200
-namespace ns_AIProcess_Update_Actor {
+namespace ns_AIProcess_Update {
 extern "C" {
-    extern void AIProcess_UpdateHigh_Actor(void* rcx, void* rdx);
-    extern void AIProcess_UpdateMiddleHigh_Actor(void* rcx, void* rdx);
+    extern void AIProcess_UpdateHigh_AIProcess_High(void* rcx, void* rdx);
+    extern void AIProcess_UpdateMiddleHigh_AIProcess_MiddleHigh(void* rcx, void* rdx);
     extern void AIProcess_UpdateMiddleLow(void* rcx, void* rdx);
     extern void AIProcess_UpdateLow(void* rcx, void* rdx);
 }
 
-extern "C" void AIProcess_Update_Actor(void* self, void* other)
+extern "C" void AIProcess_Update(void* self, void* other)
 {
     if (other != nullptr)
     {
@@ -273,11 +273,11 @@ extern "C" void AIProcess_Update_Actor(void* self, void* other)
 
         if (rcx_ptr->field10 != 0)
         {
-            AIProcess_UpdateHigh_Actor(self, other);
+            AIProcess_UpdateHigh_AIProcess_High(self, other);
         }
         else if (rcx_ptr->field8 != 0)
         {
-            AIProcess_UpdateMiddleHigh_Actor(self, other);
+            AIProcess_UpdateMiddleHigh_AIProcess_MiddleHigh(self, other);
         }
         else if (rcx_ptr->field0 != 0)
         {
@@ -289,12 +289,12 @@ extern "C" void AIProcess_Update_Actor(void* self, void* other)
         }
     }
 }
-}   // namespace ns_AIProcess_Update_Actor
+}   // namespace ns_AIProcess_Update
 
 // @f4 0x140e28240
-namespace ns_AIProcess_Update_Actor_float {
-extern "C" void AIProcess_UpdateHigh_Actor_float(void* self, void* arg);
-extern "C" void AIProcess_UpdateMiddleHigh_Actor_float(void* self, void* arg);
+namespace ns_AIProcess_Update_float {
+extern "C" void AIProcess_UpdateHigh_float(void* self, void* arg);
+extern "C" void AIProcess_UpdateMiddleHigh_float(void* self, void* arg);
 extern "C" void AIProcess_UpdateMissedPackages(void* self, void* arg, bool flag);
 extern "C" void Actor_Process(void* self, float xmm1);
 extern "C" int iSecondsToSleepPerUpdate_uValue_str;
@@ -305,17 +305,17 @@ struct Cls {
     void* field10;
 };
 
-extern "C" void AIProcess_Update_Actor_float(Cls* self, void* arg, float xmm2)
+extern "C" void AIProcess_Update_float(Cls* self, void* arg, float xmm2)
 {
     if (arg == nullptr) {
         return;
     }
     if (self->field10 != nullptr) {
-        AIProcess_UpdateHigh_Actor_float(self, arg);
+        AIProcess_UpdateHigh_float(self, arg);
         return;
     }
     if (self->field08 != nullptr) {
-        AIProcess_UpdateMiddleHigh_Actor_float(self, arg);
+        AIProcess_UpdateMiddleHigh_float(self, arg);
         return;
     }
     float limit = static_cast<float>(iSecondsToSleepPerUpdate_uValue_str);
@@ -324,11 +324,11 @@ extern "C" void AIProcess_Update_Actor_float(Cls* self, void* arg, float xmm2)
     }
     Actor_Process(arg, 0.0f);
 }
-}   // namespace ns_AIProcess_Update_Actor_float
+}   // namespace ns_AIProcess_Update_float
 
 // @f4 0x140e28f10
 namespace ns_AIProcess_GetCurrentPackageLocation {
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
@@ -358,7 +358,7 @@ Vector3* AIProcess_GetCurrentPackageLocation(Owner* owner, Vector3* out)
     }
     else
     {
-        fallback.x = NiPoint3_ZERO_2;
+        fallback.x = NiPoint3_ZERO;
         fallback.y = NiPoint3_ZERO_y;
         fallback.z = NiPoint3_ZERO_z;
         source = &fallback;
@@ -410,7 +410,7 @@ private:
 };
 
 class Calendar;
-extern "C" Calendar* BSTSingletonSDMBase_pinstanceS_34;
+extern "C" Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
 extern "C" float Calendar_GetHour(const Calendar* calendar); // src: reasoned Calendar game hour getter
 extern "C" Actor* TESObjectREFR_pPlayerRefr;
 
@@ -451,7 +451,7 @@ bool AIProcess::CheckforNewPackage(Actor* actor, bool force)
             } else {
                 bool needsEvaluation = true;
                 if (pMiddleLow) {
-                    const float hour = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_34);
+                    const float hour = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
                     needsEvaluation = force || !currentPackage || pMiddleLow->lastPackageEvaluationHour != static_cast<int>(hour);
                 }
                 changed = needsEvaluation && CheckforNewPackage_Priv(actor, force);
@@ -868,7 +868,7 @@ public:
     const NiPoint3 GetLocationCoord(Actor* apActor) throw();
 };
 
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 extern int* Procedure_Action[];
 
 class AIProcess {
@@ -904,7 +904,7 @@ static_assert(offsetof(AIProcess, hTarget) == 0xbc, "");
 // src: PC_PDB_2019 0x140e296f0
 NiPoint3 AIProcess::GetCurrentDestinationCoordinate(Actor* apActor, bool abInterrupt)
 {
-    NiPoint3 result = NiPoint3_ZERO_2;
+    NiPoint3 result = NiPoint3_ZERO;
     TESPackage* pPkg = pPackage;
 
     NiPointer<TESObjectREFR> sptargref;
@@ -1026,7 +1026,7 @@ public:
 
 extern const float real_43000000;
 
-class AIProcess_140e29e60
+class LocalAIProcess
 {
 public:
     float AIProcess_GetCurrentDestinationRadius(Actor* apActor);
@@ -1041,7 +1041,7 @@ public:
 
 extern int* Procedure_Action[];
 
-float AIProcess_140e29e60::AIProcess_GetCurrentDestinationRadius(Actor* apActor)
+float LocalAIProcess::AIProcess_GetCurrentDestinationRadius(Actor* apActor)
 {
     float fRadius = real_43000000;
     TESPackage* pPackage = pCurrentPackage;
@@ -1509,7 +1509,7 @@ public:
     float z;
 };
 
-extern NiPoint3 NiPoint3_ZERO_2;
+extern NiPoint3 NiPoint3_ZERO;
 
 template <class K, class V, class T>
 class BSTHashMap {
@@ -1564,7 +1564,7 @@ BoneScaleMap* AIProcess::GetBoneScaleMap(Actor& arActor, bool abRecreate, NiAVOb
     {
         TESNPC* pNPC = arActor.GetNPC();
         if (pNPC) {
-            NiPoint3 kWeight(NiPoint3_ZERO_2.x, NiPoint3_ZERO_2.y, NiPoint3_ZERO_2.z);
+            NiPoint3 kWeight(NiPoint3_ZERO.x, NiPoint3_ZERO.y, NiPoint3_ZERO.z);
             arActor.GetWeight(kWeight);
             if (!apAlternate3D)
                 apAlternate3D = arActor.TESObjectREFR::Get3D();
@@ -1849,7 +1849,7 @@ unsigned __int64 AIProcess_GetInstanceDataThatIsRunning(Object* apThis)
 }   // namespace ns_AIProcess_GetInstanceDataThatIsRunning
 
 // @f4 0x140e2a6e0
-namespace ns_AIProcess_GetPackageThatIsRunning_AIProcess {
+namespace ns_AIProcess_GetPackageThatIsRunning {
 extern "C" {
     void* AIProcess_GetRunOncePackage_AIProcess_MiddleHigh(void* param);
 }
@@ -1860,17 +1860,17 @@ struct TargetObject {
     void* unk_field_3;
 };
 
-void* AIProcess_GetPackageThatIsRunning_AIProcess(TargetObject* self) {
+void* AIProcess_GetPackageThatIsRunning(TargetObject* self) {
     void* result = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh(self);
     if (result == nullptr) {
         result = *(void**)((uint8_t*)self + 0x20);
     }
     return result;
 }
-}   // namespace ns_AIProcess_GetPackageThatIsRunning_AIProcess
+}   // namespace ns_AIProcess_GetPackageThatIsRunning
 
 // @f4 0x140e2a710
-namespace ns_AIProcess_GetPackageThatIsRunning_AIProcess_2 {
+namespace ns_AIProcess_GetPackageThatIsRunning_2 {
 extern "C" {
     void* AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(void* param);
 }
@@ -1881,14 +1881,14 @@ struct TargetObject {
     void* unk_field_3;
 };
 
-void* AIProcess_GetPackageThatIsRunning_AIProcess_2(TargetObject* self) {
+void* AIProcess_GetPackageThatIsRunning_2(TargetObject* self) {
     void* result = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(self);
     if (result == nullptr) {
         result = *(void**)((uint8_t*)self + 0x20);
     }
     return result;
 }
-}   // namespace ns_AIProcess_GetPackageThatIsRunning_AIProcess_2
+}   // namespace ns_AIProcess_GetPackageThatIsRunning_2
 
 // @f4 0x140e2a740
 namespace ns_AIProcess_GetProcedureIndexRunning {
@@ -2236,7 +2236,7 @@ void AIProcess_ProcessFlee(Object* apThis, unsigned __int64 auiArg1)
 }   // namespace ns_AIProcess_ProcessFlee
 
 // @f4 0x140e2aaa0
-namespace ns_AIProcess_ProcessGreet_Actor_TESTopic_TESTopicInfo_bool_bool_bool_bool {
+namespace ns_AIProcess_ProcessGreet_TESTopic {
 class BSHandleRefObject : public NiRefObject {
 public:
   virtual void DeleteThis() throw();
@@ -2376,13 +2376,13 @@ private:
   bool ProcessGreet_High(Actor *, TESTopic *, TESTopicInfo *, bool, bool, bool,
                          bool);
 };
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContextScope {
   unsigned previous;
-  MemoryContextScope(unsigned value) : previous(etMemContextS_2) {
-    etMemContextS_2 = value;
+  MemoryContextScope(unsigned value) : previous(etMemContextS) {
+    etMemContextS = value;
   }
-  ~MemoryContextScope() { etMemContextS_2 = previous; }
+  ~MemoryContextScope() { etMemContextS = previous; }
 };
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
 extern void TESObjectREFR_SetSayToTopic(TESObjectREFR *, TESTopic *);
@@ -2441,7 +2441,7 @@ bool AIProcess::ProcessGreet(Actor *apActor, TESTopic *apGreetTopic,
   }
   return result;
 }
-}   // namespace ns_AIProcess_ProcessGreet_Actor_TESTopic_TESTopicInfo_bool_bool_bool_bool
+}   // namespace ns_AIProcess_ProcessGreet_TESTopic
 
 // @f4 0x140e2ad80
 namespace ns_AIProcess_ProcessTravel {
@@ -3173,7 +3173,7 @@ public:
 extern ActorValue* BSTSingletonImplicit_ActorValue_QInstance();
 extern void CombatController_PauseCombat(CombatController* apController);
 extern void CombatController_UnPauseCombat(CombatController* apController);
-extern bool Actor_PerformAction_u_int_TESObjectREFR(Actor* apActor, unsigned int uiAction, TESObjectREFR* apTarget);
+extern bool Actor_PerformAction_uint(Actor* apActor, unsigned int uiAction, TESObjectREFR* apTarget);
 extern TESPackage* AIProcess_GetCommandPackage(AIProcess* apProcess);
 
 void AIProcess::CalculateIgnoreCombatState(Actor* apActor, TESPackage* apPack)
@@ -3213,7 +3213,7 @@ void AIProcess::CalculateIgnoreCombatState(Actor* apActor, TESPackage* apPack)
             if (apActor->pCombatController != nullptr)
             {
                 CombatController_PauseCombat(apActor->pCombatController);
-                Actor_PerformAction_u_int_TESObjectREFR(apActor, 0x95, nullptr);
+                Actor_PerformAction_uint(apActor, 0x95, nullptr);
             }
         }
     }
@@ -3223,7 +3223,7 @@ void AIProcess::CalculateIgnoreCombatState(Actor* apActor, TESPackage* apPack)
         if (apActor->pCombatController != nullptr)
         {
             CombatController_UnPauseCombat(apActor->pCombatController);
-            Actor_PerformAction_u_int_TESObjectREFR(apActor, 0x96, nullptr);
+            Actor_PerformAction_uint(apActor, 0x96, nullptr);
         }
     }
 }
@@ -3288,7 +3288,7 @@ public:
     float GetHoursPassedExact() const;
     float GetTimeScale() const;
 };
-extern Calendar* BSTSingletonSDMBase_pinstanceS_34;
+extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
 extern float AITimer_fTimer;
 
 class AITimeStamp {
@@ -3306,7 +3306,7 @@ private:
     float fDeathTime;
 
     AITimeStamp DeathTimeToStamp() const {
-        Calendar* calendar = BSTSingletonSDMBase_pinstanceS_34;
+        Calendar* calendar = BSTSingletonSDMBase_pinstanceS_Calendar;
         float now = AITimer_fTimer;
         float seconds = (calendar->GetHoursPassedExact() - fDeathTime) * 3600.0f;
         return AITimeStamp(now - seconds / calendar->GetTimeScale());
@@ -3362,11 +3362,11 @@ void Owner::AIProcess_ClearCachedActorValues()
 
 // @f4 0x140e2c3e0
 namespace ns_AIProcess_SetEquippedItem {
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContextScope {
     unsigned previous;
-    explicit MemoryContextScope(unsigned context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = previous; }
+    explicit MemoryContextScope(unsigned context) : previous(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = previous; }
 };
 class BGSEquipSlot;
 class BGSEquipIndex {
@@ -3786,7 +3786,7 @@ class TESPackage;
 class BSFixedString;
 class UI;
 
-extern void* BSTSingletonSDMBase_pinstanceS_26;
+extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern Actor* TESObjectREFR_pPlayerRefr;
 extern float real_3f800000;
 
@@ -3797,7 +3797,7 @@ bool UI_GetMenuOpen_BSFixedString(UI* ui, const BSFixedString& menu);
 void Actor_StopMoving(Actor* actor, float value);
 bool Actor_IsInActiveCombat(const Actor* actor);
 
-struct TESPackage140e2cc80
+struct LocalTESPackage
 {
     uint8_t pad00[0x24];
     int8_t kind;
@@ -3818,7 +3818,7 @@ bool AIProcess::CanProcessPackage(Actor* apActor, TESPackage* apPackage) const
     {
         if (Actor_GetCommandState(apActor))
         {
-            UI* ui = (UI*)BSTSingletonSDMBase_pinstanceS_26;
+            UI* ui = (UI*)BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
             if (UI_GetMenuOpen_BSFixedString(ui, InterfaceStrings_QMultiActivateMenu()))
             {
                 Actor_StopMoving(apActor, real_3f800000);
@@ -3834,7 +3834,7 @@ bool AIProcess::CanProcessPackage(Actor* apActor, TESPackage* apPackage) const
                 {
                     if (TESPackage_QInterruptOverrideType(apPackage) != 4)
                     {
-                        int kind = (int)((TESPackage140e2cc80*)apPackage)->kind;
+                        int kind = (int)((LocalTESPackage*)apPackage)->kind;
                         result = ((kind - 0x1a) == 0) || ((kind - 0x1a) == 0x10);
                     }
                 }
@@ -4403,14 +4403,14 @@ struct List {
 };
 
 // src: PC_PDB_2019 0x140e2d2a0 (AIProcess, ObjectList only)
-struct AIProcess_140e2d2a0 {
+struct LocalAIProcess {
     uint8_t pad[0x68];        // src: reasoned
     List ObjectList;  // src: PC_PDB_2019 0x140e2d2a0
     void AIProcess_SortObjectListByDistance();
 };
 
 // src: PC_PDB_2019 0x140e2d2a0 (AIProcess::SortObjectListByDistance)
-void AIProcess_140e2d2a0::AIProcess_SortObjectListByDistance() {
+void LocalAIProcess::AIProcess_SortObjectListByDistance() {
     List* outer = &ObjectList;
     if (outer) {
         bool swapped = true;
@@ -4479,7 +4479,7 @@ class PlayerCamera {
 };
 
 extern "C" PlayerCharacter* pPlayer_2;
-extern "C" PlayerCamera* BSTSingletonSDMBase_pinstanceS_6;
+extern "C" PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern "C" const float fAIInDialogueCameraPlayerDistanceEntry_uValue_str;
 extern "C" const float fFollowWalkMinPlayerinDialogueDistance_uValue_str;
 extern "C" const float fFollowWalkMaxPlayerinDialogueDistance_uValue_str;
@@ -4516,7 +4516,7 @@ bool AIProcess::SetCurrentPackageFromSchedule(Actor* actor)
             if (distance > followDistance)
                 goto applyPackage;
         }
-        if (BSTSingletonSDMBase_pinstanceS_6->QCameraEquals(12)) {
+        if (BSTSingletonSDMBase_pinstanceS_PlayerCamera->QCameraEquals(12)) {
             PlayerCharacter* player = pPlayer_2;
             TESPackage* editorPackage = actor->GetCurrentEditorPackage();
             package = actor->InitiateEscortFollowerPackage(*player, nullptr, editorPackage, fFollowWalkMinPlayerinDialogueDistance_uValue_str,
@@ -5023,13 +5023,13 @@ checkInventory:
 
 // @f4 0x140e307b0
 namespace ns_AIProcess_ProcessCustom {
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContextScope {
   unsigned previous;
-  explicit MemoryContextScope(unsigned context) : previous(etMemContextS_2) {
-    etMemContextS_2 = context;
+  explicit MemoryContextScope(unsigned context) : previous(etMemContextS) {
+    etMemContextS = context;
   }
-  ~MemoryContextScope() { etMemContextS_2 = previous; }
+  ~MemoryContextScope() { etMemContextS = previous; }
 };
 class BSHandleRefObject : public NiRefObject {
 public:
@@ -5052,7 +5052,7 @@ public:
 extern PlayerCharacter *pPlayer_2;
 extern float fEvaluateProcedureTimer_uValue_str;
 class Calendar;
-extern Calendar *BSTSingletonSDMBase_pinstanceS_34;
+extern Calendar *BSTSingletonSDMBase_pinstanceS_Calendar;
 extern char Calendar_GetDay(const Calendar *);
 struct BSPathingGoal {
   char targetAndLocation[72];
@@ -5124,7 +5124,7 @@ public:
 extern unsigned PathingRequestStopMoving_GetClassType();
 extern unsigned PathingRequestRotate_GetClassType();
 extern bool Actor_GetCurrentPathingRequest(const Actor *, BSTSmartPointer<PathingRequest> &);
-extern bool Actor_GetControllingActor_NiPointer_Actor(Actor *, NiPointer<Actor> &);
+extern bool Actor_GetControllingActor_NiPointer(Actor *, NiPointer<Actor> &);
 extern float Actor_GetNormalizedSpeedFromMoveMode(const Actor *, bool, bool);
 extern void Actor_SetRunOnceExtraPackage(Actor *, TESPackage *, char);
 class AIProcess {
@@ -5177,7 +5177,7 @@ void AIProcess::ProcessCustom(Actor *apActor, bool abNewPackage,
     if (processVisitor.bMaintainSpeedThroughGoal && type != PathingRequestStopMoving_GetClassType() &&
         type != PathingRequestRotate_GetClassType()) {
       NiPointer<Actor> spactor;
-      Actor_GetControllingActor_NiPointer_Actor(apActor, spactor);
+      Actor_GetControllingActor_NiPointer(apActor, spactor);
       sppathRequest.pPtr->Goal.fNormalizedSpeedAtGoal =
           Actor_GetNormalizedSpeedFromMoveMode(spactor.ptr, false, false);
     }
@@ -5188,7 +5188,7 @@ void AIProcess::ProcessCustom(Actor *apActor, bool abNewPackage,
     if (package && package->GetOncePerDay() &&
         (!package->GetSchedule() || !package->GetSchedule()->iDuration))
       Actor_SetRunOnceExtraPackage(apActor, package,
-                    static_cast<char>(Calendar_GetDay(BSTSingletonSDMBase_pinstanceS_34)));
+                    static_cast<char>(Calendar_GetDay(BSTSingletonSDMBase_pinstanceS_Calendar)));
     AddToProcedureIndexRunning(apActor, 1);
   }
 }
@@ -5205,33 +5205,33 @@ void AIProcess_ProcessAvoidArea_Low(void* apArg1, void* apArg2)
 }   // namespace ns_AIProcess_ProcessAvoidArea_Low
 
 // @f4 0x140e31600
-namespace ns_lambda_1afc758d_operator_call {
+namespace ns_AIProcess_lambda_1afc758d_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_1afc758d_operator_call(Target** slot)
+int AIProcess_lambda_1afc758d_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_1afc758d_operator_call
+}   // namespace ns_AIProcess_lambda_1afc758d_operator_call
 
 // @f4 0x140e31630
-namespace ns_lambda_dfdc824d_operator_call {
+namespace ns_AIProcess_lambda_dfdc824d_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_dfdc824d_operator_call(Target** slot)
+int AIProcess_lambda_dfdc824d_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_dfdc824d_operator_call
+}   // namespace ns_AIProcess_lambda_dfdc824d_operator_call
 
 // @f4 0x140e31a20
-namespace ns_lambda_2620f1c6_operator_call {
+namespace ns_AIProcess_lambda_2620f1c6_operator_call {
 struct Owner6 {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
@@ -5242,16 +5242,16 @@ struct Owner6 {
     virtual void Notify() = 0;
 };
 
-// lambda_2620f1c6_operator_call: notify the optional object, then report success.
-int lambda_2620f1c6_operator_call(void* self, Owner6* obj)
+// AIProcess_lambda_2620f1c6_operator_call: notify the optional object, then report success.
+int AIProcess_lambda_2620f1c6_operator_call(void* self, Owner6* obj)
 {
     if (obj) obj->Notify();
     return 1;
 }
-}   // namespace ns_lambda_2620f1c6_operator_call
+}   // namespace ns_AIProcess_lambda_2620f1c6_operator_call
 
 // @f4 0x140e31a50
-namespace ns_lambda_2620f1c6_helper_func_cdecl {
+namespace ns_AIProcess_lambda_2620f1c6_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -5264,17 +5264,17 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int lambda_2620f1c6_helper_func_cdecl(Closable221* self)
+int AIProcess_lambda_2620f1c6_helper_func_cdecl(Closable221* self)
 {
     if (self != NULL) {
         self->close();
     }
     return 1;
 }
-}   // namespace ns_lambda_2620f1c6_helper_func_cdecl
+}   // namespace ns_AIProcess_lambda_2620f1c6_helper_func_cdecl
 
 // @f4 0x140e31cd0
-namespace ns_lambda_643ddb6f_operator_call {
+namespace ns_AIProcess_lambda_643ddb6f_operator_call {
 // src: PC_PDB_2019 0x140e31cd0
 
 class TESObjectCELL;
@@ -5622,10 +5622,10 @@ namespace BSContainer
 struct WarpRiderClosure
 {
     Actor*& mount;
-    BSContainer::ForEachResult lambda_643ddb6f_operator_call(BSTSmartPointer<RefrInteraction> aspInteraction) const throw();
+    BSContainer::ForEachResult AIProcess_lambda_643ddb6f_operator_call(BSTSmartPointer<RefrInteraction> aspInteraction) const throw();
 };
 
-BSContainer::ForEachResult WarpRiderClosure::lambda_643ddb6f_operator_call(BSTSmartPointer<RefrInteraction> aspInteraction) const throw()
+BSContainer::ForEachResult WarpRiderClosure::AIProcess_lambda_643ddb6f_operator_call(BSTSmartPointer<RefrInteraction> aspInteraction) const throw()
 {
     NiPointer<Actor> sprider;
     if (aspInteraction != 0 && aspInteraction->GetActor(sprider))
@@ -5643,10 +5643,10 @@ BSContainer::ForEachResult WarpRiderClosure::lambda_643ddb6f_operator_call(BSTSm
     }
     return BSContainer::kContinue;
 }
-}   // namespace ns_lambda_643ddb6f_operator_call
+}   // namespace ns_AIProcess_lambda_643ddb6f_operator_call
 
 // @f4 0x140e31e70
-namespace ns_lambda_0eda5ac6_operator_call {
+namespace ns_AIProcess_lambda_0eda5ac6_operator_call {
 extern "C" void EquippedWeaponData_ReleaseSounds(void* self, int value);
 extern "C" void AIProcess_NotifyInventoryEvent(void* self, void* data);
 
@@ -5658,7 +5658,7 @@ struct Cls {
     void* unk20;
 };
 
-extern "C" int lambda_0eda5ac6_operator_call(void* self, Cls* arg)
+extern "C" int AIProcess_lambda_0eda5ac6_operator_call(void* self, Cls* arg)
 {
     void* p = *reinterpret_cast<void**>(arg);
     void* rdi = *reinterpret_cast<void**>(self);
@@ -5675,10 +5675,10 @@ extern "C" int lambda_0eda5ac6_operator_call(void* self, Cls* arg)
     }
     return 1;
 }
-}   // namespace ns_lambda_0eda5ac6_operator_call
+}   // namespace ns_AIProcess_lambda_0eda5ac6_operator_call
 
 // @f4 0x140e31ee0
-namespace ns_lambda_e5990f63_operator_call {
+namespace ns_AIProcess_lambda_e5990f63_operator_call {
 // Object whose first word keys the handle it owns.
 struct HandleOwner
 {
@@ -5689,37 +5689,37 @@ struct HandleOwner
 struct HandleEntry;
 
 // The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* BSTSingletonSDMBase_pinstanceS;
+extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* table, void* entry, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool lambda_e5990f63_operator_call(HandleOwner* owner, void** handle)
+bool AIProcess_lambda_e5990f63_operator_call(HandleOwner* owner, void** handle)
 {
     void* entry = *handle;
     if (entry)
     {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2((char*)BSTSingletonSDMBase_pinstanceS + 0x200, entry, owner->key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, entry, owner->key);
     }
     return false;
 }
-}   // namespace ns_lambda_e5990f63_operator_call
+}   // namespace ns_AIProcess_lambda_e5990f63_operator_call
 
 // @f4 0x140e31f60
-namespace ns_lambda_50ecf553_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_AIProcess_lambda_50ecf553_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_50ecf553_operator_call(unsigned int* apValue, void** appObject)
+bool AIProcess_lambda_50ecf553_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_50ecf553_operator_call
+}   // namespace ns_AIProcess_lambda_50ecf553_operator_call
 
 // @f4 0x140e32010
-namespace ns_lambda_7b11403a_operator_call {
+namespace ns_AIProcess_lambda_7b11403a_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -5727,26 +5727,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_7b11403a_operator_call(void* context, ManagedObject* const& object)
+bool AIProcess_lambda_7b11403a_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_7b11403a_operator_call
+}   // namespace ns_AIProcess_lambda_7b11403a_operator_call
 
 // @f4 0x140e32060
-namespace ns_lambda_7b11403a_helper_func_cdecl {
+namespace ns_AIProcess_lambda_7b11403a_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -5754,51 +5754,51 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_7b11403a_helper_func_cdecl(ManagedObject* const& object)
+bool AIProcess_lambda_7b11403a_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_7b11403a_helper_func_cdecl
+}   // namespace ns_AIProcess_lambda_7b11403a_helper_func_cdecl
 
 // @f4 0x140e320e0
-namespace ns_lambda_63305786_operator_call {
+namespace ns_AIProcess_lambda_63305786_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_63305786_operator_call(void*, void** handle)
+bool AIProcess_lambda_63305786_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_63305786_operator_call
+}   // namespace ns_AIProcess_lambda_63305786_operator_call
 
 // @f4 0x140e32100
-namespace ns_lambda_63305786_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_AIProcess_lambda_63305786_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_63305786_helper_func_cdecl(void* apArg)
+bool AIProcess_lambda_63305786_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_63305786_helper_func_cdecl
+}   // namespace ns_AIProcess_lambda_63305786_helper_func_cdecl
 
 // @f4 0x140e32190
-namespace ns_lambda_406ffd19_operator_call {
+namespace ns_AIProcess_lambda_406ffd19_operator_call {
 // The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
 struct Form {
     char unknown000[0x1a];
@@ -5816,28 +5816,28 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int lambda_406ffd19_operator_call(TypeMatcher* matcher, Form** slot)
+int AIProcess_lambda_406ffd19_operator_call(TypeMatcher* matcher, Form** slot)
 {
     if ((*slot)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
     return 1;
 }
-}   // namespace ns_lambda_406ffd19_operator_call
+}   // namespace ns_AIProcess_lambda_406ffd19_operator_call
 
 // @f4 0x140e321d0
-namespace ns_lambda_bbf1542e_operator_call {
+namespace ns_AIProcess_lambda_bbf1542e_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
-int lambda_bbf1542e_operator_call(void* apArg1)
+int AIProcess_lambda_bbf1542e_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
     return 1;
 }
-}   // namespace ns_lambda_bbf1542e_operator_call
+}   // namespace ns_AIProcess_lambda_bbf1542e_operator_call
 
 // @f4 0x140e32260
-namespace ns_lambda_207bcdb4_operator_call {
+namespace ns_AIProcess_lambda_207bcdb4_operator_call {
 class TESForm;
 
 struct ContainerEntry {
@@ -5873,10 +5873,10 @@ struct SearchContainerEntry {
     PackageObjectSearch& search;
 };
 
-bool BGSInventoryItem_IsEquipped_u_int(const InventoryItem* item, uint32_t stackIndex);
+bool BGSInventoryItem_IsEquipped_uint(const InventoryItem* item, uint32_t stackIndex);
 bool TESPackage_FormMatchesPackageObjectType(TESForm* form, uint32_t type);
 
-uint32_t lambda_207bcdb4_operator_call(SearchContainerEntry* visitor, const ContainerEntry* entry)
+uint32_t AIProcess_lambda_207bcdb4_operator_call(SearchContainerEntry* visitor, const ContainerEntry* entry)
 {
     uint32_t result = 1;
     if (entry) {
@@ -5892,7 +5892,7 @@ uint32_t lambda_207bcdb4_operator_call(SearchContainerEntry* visitor, const Cont
 
         InventoryItem& current = visitor->item;
         PackageObjectSearch& search = visitor->search;
-        if (!BGSInventoryItem_IsEquipped_u_int(&current, 0)) {
+        if (!BGSInventoryItem_IsEquipped_uint(&current, 0)) {
             uint32_t type = search.query->type;
             if (type)
                 TESPackage_FormMatchesPackageObjectType(current.object, type);
@@ -5901,10 +5901,10 @@ uint32_t lambda_207bcdb4_operator_call(SearchContainerEntry* visitor, const Cont
     }
     return result;
 }
-}   // namespace ns_lambda_207bcdb4_operator_call
+}   // namespace ns_AIProcess_lambda_207bcdb4_operator_call
 
 // @f4 0x140e323f0
-namespace ns_lambda_1ba3314c_operator_call {
+namespace ns_AIProcess_lambda_1ba3314c_operator_call {
 struct Form
 {
     uint64_t unk00;
@@ -5934,14 +5934,14 @@ struct Functor
     }
 };
 
-uint32_t lambda_1ba3314c_operator_call(Functor* self, Form** form)
+uint32_t AIProcess_lambda_1ba3314c_operator_call(Functor* self, Form** form)
 {
     return (*self)(form);
 }
-}   // namespace ns_lambda_1ba3314c_operator_call
+}   // namespace ns_AIProcess_lambda_1ba3314c_operator_call
 
 // @f4 0x140e32470
-namespace ns_ArrayPartitionRecursive_AIProcess {
+namespace ns_ArrayPartitionRecursive_TESPackage {
 class ScrapHeap;
 
 class TESPackage;
@@ -5989,32 +5989,32 @@ unsigned ArrayPartitionRecursive<ItemPtr, ItemOrder, BSScrapArrayAllocator>(
     end = temp;
     return last;
 }
-}   // namespace ns_ArrayPartitionRecursive_AIProcess
+}   // namespace ns_ArrayPartitionRecursive_TESPackage
 
 // @f4 0x140e32560
-namespace ns_ArrayQuickSortRecursive_AIProcess {
+namespace ns_ArrayQuickSortRecursive_TESPackage {
 struct Sorter {
     uint32_t field_00[6];
     uint32_t count;
 };
 
-uint32_t ArrayPartitionRecursive_AIProcess(Sorter* sorter, void* data, uint32_t low, uint32_t high);
+uint32_t ArrayPartitionRecursive_TESPackage(Sorter* sorter, void* data, uint32_t low, uint32_t high);
 
 // Recursive quicksort over the range [low, high): partitions, recurses on the left, loops on the right.
-void ArrayQuickSortRecursive_AIProcess(Sorter* sorter, void* data, uint32_t low, uint32_t high)
+void ArrayQuickSortRecursive_TESPackage(Sorter* sorter, void* data, uint32_t low, uint32_t high)
 {
     if (low < high) {
         do {
-            uint32_t pivot = ArrayPartitionRecursive_AIProcess(sorter, data, low, high);
+            uint32_t pivot = ArrayPartitionRecursive_TESPackage(sorter, data, low, high);
             if (pivot != 0)
-                ArrayQuickSortRecursive_AIProcess(sorter, data, low, pivot - 1);
+                ArrayQuickSortRecursive_TESPackage(sorter, data, low, pivot - 1);
             if (pivot >= sorter->count - 1)
                 break;
             low = pivot + 1;
         } while (low < high);
     }
 }
-}   // namespace ns_ArrayQuickSortRecursive_AIProcess
+}   // namespace ns_ArrayQuickSortRecursive_TESPackage
 
 // @f4 0x140e32660
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ConstructItems_EquippedItem {
@@ -6022,12 +6022,12 @@ class BGSEquipSlot;
 class TESForm;
 class TBO_InstanceData;
 class BGSObjectInstance;
-extern void BGSObjectInstance_ctor_BGSObjectInstance(BGSObjectInstance*, const BGSObjectInstance&) throw();
+extern void BGSObjectInstance_ctor(BGSObjectInstance*, const BGSObjectInstance&) throw();
 class BGSObjectInstance {
 public:
     TESForm* object;
     TBO_InstanceData* instanceData;
-    BGSObjectInstance(const BGSObjectInstance& other) { BGSObjectInstance_ctor_BGSObjectInstance(this, other); }
+    BGSObjectInstance(const BGSObjectInstance& other) { BGSObjectInstance_ctor(this, other); }
 };
 class EquippedItemData {
 public:
@@ -6068,7 +6068,7 @@ void BSTArray<EquippedItem,BSTArrayHeapAllocator>::ConstructItems<const Equipped
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ConstructItems_EquippedItem
 
 // @f4 0x140e326e0
-namespace ns_Find_AIProcess {
+namespace ns_Find_EquippedItem_SearchEquippedItemsFunctor_BGSEquipSlot {
 extern "C" bool BGSEquipSlot_CheckForSlotConflict(void* a, void* b);
 
 struct Cls {
@@ -6077,7 +6077,7 @@ struct Cls {
     uint32_t count;
 };
 
-extern "C" uint32_t Find_AIProcess(Cls* self, void** key, uint32_t start)
+extern "C" uint32_t Find_EquippedItem(Cls* self, void** key, uint32_t start)
 {
     uint32_t count = self->count;
     uint32_t idx = 0xFFFFFFFF;
@@ -6100,10 +6100,10 @@ extern "C" uint32_t Find_AIProcess(Cls* self, void** key, uint32_t start)
     }
     return idx;
 }
-}   // namespace ns_Find_AIProcess
+}   // namespace ns_Find_EquippedItem_SearchEquippedItemsFunctor_BGSEquipSlot
 
 // @f4 0x140e32760
-namespace ns_Find_AIProcess_2 {
+namespace ns_Find_EquippedItem_SearchEquippedItemsFunctor_uint {
 class TESBoundObject;
 class TBO_InstanceData;
 class BGSEquipSlot;
@@ -6148,7 +6148,7 @@ unsigned Find(const BSTArray<T, Allocator>& arArray, const V& arValue, unsigned 
 
 template unsigned Find<EquippedItem, SearchEquippedItemsFunctor, BSTArrayHeapAllocator, EquippedItem>(
     const BSTArray<EquippedItem, BSTArrayHeapAllocator>&, const EquippedItem&, unsigned, const SearchEquippedItemsFunctor&);
-}   // namespace ns_Find_AIProcess_2
+}   // namespace ns_Find_EquippedItem_SearchEquippedItemsFunctor_uint
 
 // @f4 0x140e327f0
 namespace ns_Find_EquippedItem_lambda_a76ce873_BSTArrayHeapAllocator_BGSEquipIndex {
@@ -6167,7 +6167,7 @@ uint32_t FindDwordKeyAt18Stride28FromIndex(const BSTArrayHeapAllocator* entries,
 }   // namespace ns_Find_EquippedItem_lambda_a76ce873_BSTArrayHeapAllocator_BGSEquipIndex
 
 // @f4 0x140e32840
-namespace ns_FindFirstGreaterEqualSorted_AIProcess {
+namespace ns_FindFirstGreaterEqualSorted_EquippedItem {
 class BGSEquipSlot;
 class EquippedItemData;
 struct BGSObjectInstance { void* pObject; void* spInstanceData; };
@@ -6234,10 +6234,10 @@ unsigned int FindFirstGreaterEqualSorted<EquippedItem, ArrayQuickSortFunctor<Equ
         return iFound;
     return iLow;
 }
-}   // namespace ns_FindFirstGreaterEqualSorted_AIProcess
+}   // namespace ns_FindFirstGreaterEqualSorted_EquippedItem
 
 // @f4 0x140e328d0
-namespace ns_FindFirstGreaterEqualSorted_AIProcess_2 {
+namespace ns_FindFirstGreaterEqualSorted_EquippedItem_ArrayQuickSortFunctor_bool {
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 public:
@@ -6310,7 +6310,7 @@ typedef EquippedItem SearchKey;
 typedef ArrayQuickSortFunctor<SearchKey> CompareKeys;
 template unsigned int FindFirstGreaterEqualSorted<SearchKey, CompareKeys, BSTArrayHeapAllocator, SearchKey>(
     const BSTArray<SearchKey, BSTArrayHeapAllocator>&, const SearchKey&, const CompareKeys&, bool&);
-}   // namespace ns_FindFirstGreaterEqualSorted_AIProcess_2
+}   // namespace ns_FindFirstGreaterEqualSorted_EquippedItem_ArrayQuickSortFunctor_bool
 
 // @f4 0x140e32970
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_0eda5ac6 {
@@ -6448,13 +6448,13 @@ struct EntryArray
 	uint32_t size;
 };
 
-uint32_t lambda_643ddb6f_operator_call(void* visitor, NiPointer<RefCounted> entry);
+uint32_t AIProcess_lambda_643ddb6f_operator_call(void* visitor, NiPointer<RefCounted> entry);
 
 uint32_t BSTArray_ForEach_lambda_643ddb6f(EntryArray* entries, void* visitor)
 {
 	uint32_t result = 1;
 	for (EntryArray::iterator it = entries->begin(), last = entries->end(); it != last; ++it) {
-		result = [&it, visitor]() { return lambda_643ddb6f_operator_call(visitor, NiPointer<RefCounted>(*it)); }();
+		result = [&it, visitor]() { return AIProcess_lambda_643ddb6f_operator_call(visitor, NiPointer<RefCounted>(*it)); }();
 		if (result != 1)
 			break;
 	}
@@ -6508,7 +6508,7 @@ void ExtraInteraction_ForEach_lambda_643ddb6f(LockedPartOwner* owner, void* argu
 }   // namespace ns_ExtraInteraction_ForEach_lambda_643ddb6f
 
 // @f4 0x140e32ba0
-namespace ns_BSTArray_ForEach_AIProcessPriv_AddIfHelper {
+namespace ns_BSTArray_ForEach_AIProcessPriv {
 // A 16-byte element; its fields are not used by this function.
 struct Entry {
     uint64_t field_00;
@@ -6527,7 +6527,7 @@ struct EntryArray {
 uint32_t AIProcessPriv_AddIfHelper_operator_call(void* context, Entry* entry);
 
 // Calls the check for each entry in order and stops at the first result other than 1.
-uint32_t BSTArray_ForEach_AIProcessPriv_AddIfHelper(EntryArray* entries, void* context)
+uint32_t BSTArray_ForEach_AIProcessPriv(EntryArray* entries, void* context)
 {
     uint32_t result = 1;
     for (Entry& entry : *entries) {
@@ -6537,7 +6537,7 @@ uint32_t BSTArray_ForEach_AIProcessPriv_AddIfHelper(EntryArray* entries, void* c
     }
     return result;
 }
-}   // namespace ns_BSTArray_ForEach_AIProcessPriv_AddIfHelper
+}   // namespace ns_BSTArray_ForEach_AIProcessPriv
 
 // @f4 0x140e32c10
 namespace ns_BGSInventoryList_ForEach_AIProcessPriv_AddIfHelper {
@@ -6564,13 +6564,13 @@ struct Collection {
     void BGSInventoryList_ForEach_AIProcessPriv_AddIfHelper(void* argument);
 };
 // Work on the items with `argument`.
-void BSTArray_ForEach_AIProcessPriv_AddIfHelper(void* items, void* argument) throw();
+void BSTArray_ForEach_AIProcessPriv(void* items, void* argument) throw();
 
-// Run BSTArray_ForEach_AIProcessPriv_AddIfHelper on the items under the read lock.
+// Run BSTArray_ForEach_AIProcessPriv on the items under the read lock.
 void Collection::BGSInventoryList_ForEach_AIProcessPriv_AddIfHelper(void* argument)
 {
     ReadLockGuard guard(&lock);
-    BSTArray_ForEach_AIProcessPriv_AddIfHelper(items, argument);
+    BSTArray_ForEach_AIProcessPriv(items, argument);
 }
 }   // namespace ns_BGSInventoryList_ForEach_AIProcessPriv_AddIfHelper
 
@@ -6670,7 +6670,7 @@ struct VisitState
     bool found;                     // 0x08
 };
 
-bool BGSInventoryItem_IsEquipped_u_int(const ItemStack* stack, unsigned index);
+bool BGSInventoryItem_IsEquipped_uint(const ItemStack* stack, unsigned index);
 bool TESPackage_FormMatchesPackageObjectType(Form* a, uint32_t b);
 
 int StackArray::BSTArray_ForEach_EvaluateInventoryFunctor(VisitState* visitor)
@@ -6680,7 +6680,7 @@ int StackArray::BSTArray_ForEach_EvaluateInventoryFunctor(VisitState* visitor)
     int result = 1;
     for (; it != last; ++it)
     {
-        if (!BGSInventoryItem_IsEquipped_u_int(it, 0) && visitor->required->expected)
+        if (!BGSInventoryItem_IsEquipped_uint(it, 0) && visitor->required->expected)
             TESPackage_FormMatchesPackageObjectType(it->form, visitor->required->expected);
         result = visitor->found == 0;
         if (result != 1)
@@ -6770,7 +6770,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_53d7a0a1_lambda_0abed277(ItemList* 
 
 // @f4 0x140e32ee0
 namespace ns_TESContainer_ForEachContainerObject_lambda_207bcdb4 {
-extern bool BGSInventoryItem_IsEquipped_u_int(const void* item, uint32_t stackIndex);
+extern bool BGSInventoryItem_IsEquipped_uint(const void* item, uint32_t stackIndex);
 extern bool TESPackage_FormMatchesPackageObjectType(void* form, uint32_t packageObjectType);
 
 struct ContainerObject
@@ -6829,7 +6829,7 @@ struct ContainerVisitor
 
             InventoryItem* checkItem = pItem;
             VisitorState* state = pState;
-            if (!BGSInventoryItem_IsEquipped_u_int(checkItem, 0))
+            if (!BGSInventoryItem_IsEquipped_uint(checkItem, 0))
             {
                 uint32_t objectType = state->pTarget->uiObjectType;
                 if (objectType != 0)
@@ -6983,18 +6983,18 @@ uint32_t TESContainer_ForEachContainerObject_lambda_f9601594(RecordList* list, H
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_f9601594
 
 // @f4 0x140e332f0
-namespace ns_QuickSort_AIProcess {
+namespace ns_QuickSort_TESPackage {
 struct SortList
 {
     uint8_t field_00[0x18];
     uint32_t count;
 };
 
-uint32_t ArrayPartitionRecursive_AIProcess(SortList* list, void* context, uint32_t low, uint32_t high);
-void ArrayQuickSortRecursive_AIProcess(SortList* list, void* context, uint32_t low, uint32_t high);
+uint32_t ArrayPartitionRecursive_TESPackage(SortList* list, void* context, uint32_t low, uint32_t high);
+void ArrayQuickSortRecursive_TESPackage(SortList* list, void* context, uint32_t low, uint32_t high);
 
 // Sorts a counted list by partitioning once and then sorting each side.
-void QuickSort_AIProcess(SortList* list, void* context)
+void QuickSort_TESPackage(SortList* list, void* context)
 {
     uint32_t count = list->count;
     if (count > 1)
@@ -7002,32 +7002,32 @@ void QuickSort_AIProcess(SortList* list, void* context)
         uint32_t last = count - 1;
         if (last != 0)
         {
-            uint32_t pivot = ArrayPartitionRecursive_AIProcess(list, context, 0, last);
+            uint32_t pivot = ArrayPartitionRecursive_TESPackage(list, context, 0, last);
             if (pivot != 0)
-                ArrayQuickSortRecursive_AIProcess(list, context, 0, pivot - 1);
+                ArrayQuickSortRecursive_TESPackage(list, context, 0, pivot - 1);
             if (pivot < list->count - 1)
-                ArrayQuickSortRecursive_AIProcess(list, context, pivot + 1, last);
+                ArrayQuickSortRecursive_TESPackage(list, context, pivot + 1, last);
         }
     }
 }
-}   // namespace ns_QuickSort_AIProcess
+}   // namespace ns_QuickSort_TESPackage
 
 // @f4 0x140e33370
-namespace ns_SortedInsert_AIProcess {
+namespace ns_SortedInsert_EquippedItem {
 class SortedArray;
 struct ArrayEntry;
 
-extern int32_t FindFirstGreaterEqualSorted_AIProcess(const SortedArray* entries, const ArrayEntry& entry);
+extern int32_t FindFirstGreaterEqualSorted_EquippedItem(const SortedArray* entries, const ArrayEntry& entry);
 extern void BSTArray_EquippedItem_BSTArrayHeapAllocator_Insert(SortedArray* entries, uint32_t index, const ArrayEntry& entry);
 
-int32_t SortedInsert_AIProcess(SortedArray* entries, const ArrayEntry& entry)
+int32_t SortedInsert_EquippedItem(SortedArray* entries, const ArrayEntry& entry)
 {
-    const int32_t index = FindFirstGreaterEqualSorted_AIProcess(entries, entry);
+    const int32_t index = FindFirstGreaterEqualSorted_EquippedItem(entries, entry);
     if (index != -1)
         BSTArray_EquippedItem_BSTArrayHeapAllocator_Insert(entries, index, entry);
     return index;
 }
-}   // namespace ns_SortedInsert_AIProcess
+}   // namespace ns_SortedInsert_EquippedItem
 
 // @f4 0x140e333b0
 namespace ns_SortedInsert_EquippedItem_BSTArrayHeapAllocator {
@@ -7126,9 +7126,9 @@ PointerListB* BSTArray_ObjectstoAcquire_BSScrapArrayAllocator_ctor(PointerListB*
 }   // namespace ns_BSTArray_ObjectstoAcquire_BSScrapArrayAllocator_ctor
 
 // @f4 0x140e335a0
-namespace ns_EquippedItem_ctor_AIProcess {
+namespace ns_EquippedItem_ctor_BGSObjectInstance {
 // The base copy.  src: traced callee
-extern "C" void BGSObjectInstance_ctor_BGSObjectInstance(void* self, const void* src);
+extern "C" void BGSObjectInstance_ctor(void* self, const void* src);
 
 // The reference-counted object.  src: reasoned name
 struct RefCounted {
@@ -7147,9 +7147,9 @@ struct Holder {
 };
 
 // Copies the base and stores the arguments.  src: reasoned name
-Holder* EquippedItem_ctor_AIProcess(Holder* self, const void* src, void* a3, volatile uint32_t a4, RefCounted* a5)
+Holder* EquippedItem_ctor_BGSObjectInstance(Holder* self, const void* src, void* a3, volatile uint32_t a4, RefCounted* a5)
 {
-    BGSObjectInstance_ctor_BGSObjectInstance(self, src);
+    BGSObjectInstance_ctor(self, src);
     self->m_pField10 = a3;
     self->m_uField18 = a4;
     self->m_pField20 = a5;
@@ -7159,7 +7159,7 @@ Holder* EquippedItem_ctor_AIProcess(Holder* self, const void* src, void* a3, vol
 
     return self;
 }
-}   // namespace ns_EquippedItem_ctor_AIProcess
+}   // namespace ns_EquippedItem_ctor_BGSObjectInstance
 
 // @f4 0x140e335f0
 namespace ns_EvaluateForAcquire_Results_ctor {
@@ -7378,7 +7378,7 @@ void ObjectstoAcquire_dtor(char* arg0)
 }   // namespace ns_ObjectstoAcquire_dtor
 
 // @f4 0x140e338c0
-namespace ns_NiPointer_EquippedItemData_operator_assign_EquippedItemData {
+namespace ns_NiPointer_EquippedItemData_operator_assign_AIProcess {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -7394,7 +7394,7 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_EquippedItemData_operator_assign_EquippedItemData(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_EquippedItemData_operator_assign_AIProcess(RefCell42a* self, RefCounted42a* next)
 {
     RefCounted42a* prev = self->held;
 
@@ -7412,10 +7412,10 @@ RefCell42a* NiPointer_EquippedItemData_operator_assign_EquippedItemData(RefCell4
 
     return self;
 }
-}   // namespace ns_NiPointer_EquippedItemData_operator_assign_EquippedItemData
+}   // namespace ns_NiPointer_EquippedItemData_operator_assign_AIProcess
 
 // @f4 0x140e33960
-#pragma push_macro("MemoryManager_140e33960")
+#pragma push_macro("LocalMemoryManager")
 namespace ns_AIProcessPriv_AddIfHelper_operator_call {
 // addr: 0x140e33960
 // src: AIProcessPriv_AddIfHelper_operator_call PC_PDB_2019 0x140e33960, add matching inventory item to acquire results
@@ -7466,8 +7466,8 @@ struct Helper
     uint32_t hRef;
 };
 
-#define MemoryManager_140e33960 MemoryManager
-class MemoryManager_140e33960
+#define LocalMemoryManager MemoryManager
+class LocalMemoryManager
 {
     friend uint32_t AIProcessPriv_AddIfHelper_operator_call(Helper*, Item*);
 public:
@@ -7514,18 +7514,18 @@ uint32_t AIProcessPriv_AddIfHelper_operator_call(Helper* self, Item* item)
             Rec* q2 = e.pRecord;
             ExtraDataList_dtor(q2);
             if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_140e33960::UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            ((MemoryManager_140e33960*)MemoryManager_Instance_cbuffer)->Deallocate(q2, false);
+                LocalMemoryManager::UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            ((LocalMemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(q2, false);
         }
     }
     return 1;
 }
 }   // namespace ns_AIProcessPriv_AddIfHelper_operator_call
-#pragma pop_macro("MemoryManager_140e33960")
+#pragma pop_macro("LocalMemoryManager")
 
 // @f4 0x140e33cd0
 namespace ns_EvaluateInventoryFunctor_operator_call {
-extern "C" bool BGSInventoryItem_IsEquipped_u_int(void* self, uint32_t value);
+extern "C" bool BGSInventoryItem_IsEquipped_uint(void* self, uint32_t value);
 extern "C" void TESPackage_FormMatchesPackageObjectType(void* self, uint32_t value);
 
 struct EvaluateInventoryFunctor_operator_call_Struct {
@@ -7535,7 +7535,7 @@ struct EvaluateInventoryFunctor_operator_call_Struct {
 
 extern "C" bool EvaluateInventoryFunctor_operator_call(EvaluateInventoryFunctor_operator_call_Struct* self, void* param)
 {
-    if (!BGSInventoryItem_IsEquipped_u_int(param, 0)) {
+    if (!BGSInventoryItem_IsEquipped_uint(param, 0)) {
         uint64_t* p = self->unk00;
         uint32_t value = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p) + 8);
         if (value != 0) {
@@ -7697,7 +7697,7 @@ struct Block
 };
 
 // Owner of one ref-counted block.  src: reasoned name (only +0x18 is used).
-struct Owner_140e33e70
+struct LocalOwner
 {
     void* unk00;    // 0x00
     void* unk08;    // 0x08
@@ -7705,7 +7705,7 @@ struct Owner_140e33e70
     Block* block;  // 0x18
 };
 
-Owner_140e33e70* ReleaseOwner(Owner_140e33e70* self, uint32_t flags)
+LocalOwner* ReleaseOwner(LocalOwner* self, uint32_t flags)
 {
     Block* block = self->block;
     if (block) {
@@ -8123,7 +8123,7 @@ struct Object {
 extern "C" bool BSTArrayBase_InsertUninitialized(BSTArrayBase* arrayBase, BSTArrayBase::IAllocatorFunctor& functor,
                               void* data, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
-extern "C" void BGSObjectInstance_ctor_BGSObjectInstance(Element* destination, Element* source);
+extern "C" void BGSObjectInstance_ctor(Element* destination, Element* source);
 
 bool BSTArray_EquippedItem_BSTArrayHeapAllocator_Insert(Object* array, uint32_t index, Element* source)
 {
@@ -8133,7 +8133,7 @@ bool BSTArray_EquippedItem_BSTArrayHeapAllocator_Insert(Object* array, uint32_t 
     if (result) {
         Element* element = (Element*)array->allocator.data + index;
         if (element != 0) {
-            BGSObjectInstance_ctor_BGSObjectInstance(element, source);
+            BGSObjectInstance_ctor(element, source);
             element->unk10 = source->unk10;
             element->unk18 = source->unk18;
             element->ref = source->ref;
@@ -8418,76 +8418,76 @@ void InitIdentityMatrix()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_AIProcess
 
 // @f4 0x142aa7d60
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AIProcess {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_AIProcess();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AIProcess {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AIProcess();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_AIProcess()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AIProcess()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_AIProcess);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AIProcess);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AIProcess
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AIProcess
 
 // @f4 0x142aa7d70
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AIProcess_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_AIProcess_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_AIProcess {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_AIProcess();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_AIProcess_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_AIProcess()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_AIProcess_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_AIProcess);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AIProcess_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_AIProcess
 
 // @f4 0x142aa7d80
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AIProcess_3 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_AIProcess_3();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AIProcess {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AIProcess();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_AIProcess_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AIProcess()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_AIProcess_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AIProcess);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AIProcess_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AIProcess
 
 // @f4 0x142aa7d90
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AIProcess_4 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_AIProcess_4();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_AIProcess {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_AIProcess();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_AIProcess_4()
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_AIProcess()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_AIProcess_4);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_AIProcess);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AIProcess_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_AIProcess
 
 // @f4 0x142aa7da0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AIProcess_5 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_AIProcess_5();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_AIProcess {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_AIProcess();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_AIProcess_5()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_AIProcess()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_AIProcess_5);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_AIProcess);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AIProcess_5
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_AIProcess
 
 // @f4 0x142aa7db0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AIProcess_6 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_AIProcess_6();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AIProcess {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AIProcess();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_AIProcess_6()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AIProcess()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_AIProcess_6);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AIProcess);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AIProcess_6
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AIProcess
 
 // @f4 0x142aa7dc0
 namespace ns_init_DEG_15_AIProcess {
@@ -8515,11 +8515,11 @@ void init_DEG_1_AIProcess()
 // @f4 0x142aa7e00
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AIProcess {
 extern unsigned char EmptyIdentifierSC_AIProcess[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_AIProcess()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_AIProcess, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_AIProcess, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AIProcess
 
@@ -8622,12 +8622,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -8639,55 +8639,55 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AIProcess
 
 // @f4 0x142bdf410
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AIProcess {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AIProcess {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_AIProcess()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AIProcess()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AIProcess
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AIProcess
 
 // @f4 0x142bdf420
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AIProcess_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_AIProcess {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_AIProcess_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_AIProcess()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AIProcess_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_AIProcess
 
 // @f4 0x142bdf430
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AIProcess_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AIProcess {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_AIProcess_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AIProcess()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AIProcess_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AIProcess
 
 // @f4 0x142bdf440
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AIProcess_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_AIProcess {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_AIProcess_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_AIProcess()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AIProcess_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_AIProcess
 
 // @f4 0x142bdf450
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AIProcess_5 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_AIProcess {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_AIProcess_5()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_AIProcess()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AIProcess_5
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_AIProcess
 
 // @f4 0x142bdf460
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AIProcess_6 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AIProcess {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_AIProcess_6()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AIProcess()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AIProcess_6
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AIProcess

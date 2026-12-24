@@ -16,7 +16,7 @@ int IsTrustedLocation(const wchar_t* pszFileName);
 // Is the file signed (optionally by NVIDIA)?
 int VerifySignature(const wchar_t* pszFileName, unsigned long dwSecureFlags);
 
-extern const wchar_t Delimiter_2[];   // L"\""
+extern const wchar_t Delimiter[];   // L"\""
 extern const wchar_t ValidateCreateProcessParameters_data[];   // L" "
 
 // src: reasoned name (nvapi secure-load helpers: may the executable named by these process arguments be started?)
@@ -49,7 +49,7 @@ int ValidateCreateProcessParameters(const wchar_t* lpApplicationName, const wcha
         memcpy(cmdLine, lpCommandLine, cbSize);
         if (StartsWithChar(cmdLine, 0x22))
         {
-            pszExecutable = wcstok(cmdLine, Delimiter_2);
+            pszExecutable = wcstok(cmdLine, Delimiter);
         }
         else
         {

@@ -239,7 +239,7 @@ enum PACK_LOC_TYPE
 extern BSPointerHandle<TESObjectREFR> BSUntypedPointerHandle_21_5_hNull;
 // src: reasoned name (the point the two locals of the editor-location cases start as: an object in the part of
 // the engine's data that is zero when the program starts, taken to be the engine's zero point)
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 // src: STRING "fAIDistanceRadiusMinLocation" (the key of the game setting at 0x14371b430: the smallest radius a
 // location that is a point is tested with)
 extern SettingT<GameSettingCollection> fAIDistanceRadiusMinLocation;
@@ -343,8 +343,8 @@ bool PackageLocation::IsAtLocation(Actor* apActor, unsigned int aiRadius)
     case PACK_LOC_NEAR_EDITOR_LOCATION:
     case PACK_LOC_NEAR_EDITOR_LOCATION_CELL: {
         // Where the actor was placed: the point, the rotation, and the cell or worldspace as one form.
-        NiPoint3 point(NiPoint3_ZERO_2);
-        NiPoint3 angle(NiPoint3_ZERO_2);
+        NiPoint3 point(NiPoint3_ZERO);
+        NiPoint3 angle(NiPoint3_ZERO);
         TESForm* pform = 0;
         if (apActor->GetEditorLocation(point, angle, pform, 0) && pform) {
             // The form is taken as a cell only when it is one (form type 63) and the actor is in an interior

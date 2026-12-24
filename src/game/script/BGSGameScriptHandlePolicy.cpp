@@ -17,7 +17,7 @@
 #include "BaseFormComponent.h"
 
 // @f4 0x1412e1cc0
-namespace ns_lambda_3917b636_operator_call_BGSGameScriptHandlePolicy {
+namespace ns_BGSGameScriptHandlePolicy_lambda_3917b636_operator_call {
 // Object whose first word keys the handle it owns.
 struct HandleOwner
 {
@@ -28,24 +28,24 @@ struct HandleOwner
 struct HandleEntry;
 
 // The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* BSTSingletonSDMBase_pinstanceS_4;
+extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* table, void* entry, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool lambda_3917b636_operator_call_BGSGameScriptHandlePolicy(HandleOwner* owner, void** handle)
+bool BGSGameScriptHandlePolicy_lambda_3917b636_operator_call(HandleOwner* owner, void** handle)
 {
     void* entry = *handle;
     if (entry)
     {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper((char*)BSTSingletonSDMBase_pinstanceS_4 + 0x200, entry, owner->key);
+        BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, entry, owner->key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_BGSGameScriptHandlePolicy
+}   // namespace ns_BGSGameScriptHandlePolicy_lambda_3917b636_operator_call
 
 // @f4 0x1412e1d10
-namespace ns_lambda_4b841932_operator_call_BGSGameScriptHandlePolicy {
+namespace ns_BGSGameScriptHandlePolicy_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -57,27 +57,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b841932_operator_call_BGSGameScriptHandlePolicy(void* context, Entry** item)
+bool BGSGameScriptHandlePolicy_lambda_4b841932_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_BGSGameScriptHandlePolicy
+}   // namespace ns_BGSGameScriptHandlePolicy_lambda_4b841932_operator_call
 
 // @f4 0x1412e1d60
-namespace ns_lambda_4d1c0899_operator_call {
+namespace ns_BGSGameScriptHandlePolicy_lambda_4d1c0899_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -90,17 +90,17 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int lambda_4d1c0899_operator_call(void* self, Closable21e* target)
+int BGSGameScriptHandlePolicy_lambda_4d1c0899_operator_call(void* self, Closable21e* target)
 {
     if (target != NULL) {
         target->close();
     }
     return 1;
 }
-}   // namespace ns_lambda_4d1c0899_operator_call
+}   // namespace ns_BGSGameScriptHandlePolicy_lambda_4d1c0899_operator_call
 
 // @f4 0x1412e1d90
-namespace ns_lambda_4d1c0899_helper_func_cdecl {
+namespace ns_BGSGameScriptHandlePolicy_lambda_4d1c0899_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -113,14 +113,14 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int lambda_4d1c0899_helper_func_cdecl(Closable221* self)
+int BGSGameScriptHandlePolicy_lambda_4d1c0899_helper_func_cdecl(Closable221* self)
 {
     if (self != NULL) {
         self->close();
     }
     return 1;
 }
-}   // namespace ns_lambda_4d1c0899_helper_func_cdecl
+}   // namespace ns_BGSGameScriptHandlePolicy_lambda_4d1c0899_helper_func_cdecl
 
 // @f4 0x1412e1dc0
 namespace ns_GameScript_HandlePolicy_HandleIsType {
@@ -129,7 +129,7 @@ class BGSRefAlias;
 class BGSRefCollectionAlias;
 extern BGSBaseAlias *GameScript_GetAlias(unsigned short, unsigned);
 extern const BGSBaseAlias *BGSLocAlias_IsLocAlias_TESQuest(const BGSBaseAlias *);
-extern BGSRefCollectionAlias *BGSRefCollectionAlias_IsRefCollectionAlias_BGSRefCollectionAlias(BGSBaseAlias *);
+extern BGSRefCollectionAlias *BGSRefCollectionAlias_IsRefCollectionAlias(BGSBaseAlias *);
 extern BGSRefAlias *BGSRefAlias_IsRefAlias(BGSBaseAlias *);
 extern int TESForm_GetFormTypeByNumericID(unsigned);
 extern bool TESObjectREFR_IsReferenceFormType(int);
@@ -189,7 +189,7 @@ bool GameScript::HandlePolicy::HandleIsType(unsigned auiType, unsigned __int64 a
                                 if (auiType == locationAlias)
                                     matches = BGSLocAlias_IsLocAlias_TESQuest(alias) != 0;
                                 else if (auiType == refCollectionAlias)
-                                    matches = BGSRefCollectionAlias_IsRefCollectionAlias_BGSRefCollectionAlias(alias) != 0;
+                                    matches = BGSRefCollectionAlias_IsRefCollectionAlias(alias) != 0;
                                 else if (auiType == refAlias)
                                     matches = BGSRefAlias_IsRefAlias(alias) != 0;
                             }
@@ -358,7 +358,7 @@ public:
     bool IsLayerInUse(unsigned int auiLayerID);
 };
 
-extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_20;
+extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
 namespace GameScript
 {
@@ -429,7 +429,7 @@ bool GameScript::HandlePolicy::IsHandleLoaded(unsigned __int64 auiHandle) const
         }
         else if (usType == 3)
         {
-            bLoaded = BSTSingletonSDMBase_pinstanceS_20->IsLayerInUse(static_cast<unsigned int>(auiHandle));
+            bLoaded = BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->IsLayerInUse(static_cast<unsigned int>(auiHandle));
         }
     }
     return bLoaded;
@@ -438,9 +438,9 @@ bool GameScript::HandlePolicy::IsHandleLoaded(unsigned __int64 auiHandle) const
 
 // @f4 0x1412e2240
 namespace ns_GameScript_HandlePolicy_IsHandleObjectAvailable {
-extern unsigned char BSTSingletonSDMBase_pinstanceS_20[];
+extern unsigned char BSTSingletonSDMBase_pinstanceS_BSInputEnableManager[];
 __int64 TESForm_GetFormByNumericID(int);
-__int64 TESQuest_GetAlias_u_int(__int64, int);
+__int64 TESQuest_GetAlias_uint(__int64, int);
 __int64 GameScript_GetInventoryObjectBase(__int64, __int64);
 unsigned char BSInputEnableManager_IsLayerInUse(__int64, __int64);
 
@@ -481,7 +481,7 @@ unsigned char GameScript_HandlePolicy_IsHandleObjectAvailable(__int64 a0, __int6
                 if ((unsigned char)*(unsigned char*)((char*)(v1014) + 26) == (unsigned char)80) {
                     v1023 = (unsigned int)((unsigned short)(v1007));
                     v1024 = (__int64)(v1014);
-                    v1014 = (__int64)TESQuest_GetAlias_u_int((__int64)(v1024), (int)((int)(v1023)));
+                    v1014 = (__int64)TESQuest_GetAlias_uint((__int64)(v1024), (int)((int)(v1023)));
                     v1009 = (__int64)(v1014);
                 }
             }
@@ -504,7 +504,7 @@ unsigned char GameScript_HandlePolicy_IsHandleObjectAvailable(__int64 a0, __int6
         return (unsigned char)(v1085);
     }
     if ((unsigned short)(v1004) == (unsigned short)3) {
-        v1086 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_20));
+        v1086 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_BSInputEnableManager));
         t20 = (unsigned char)BSInputEnableManager_IsLayerInUse((__int64)(v1086), (__int64)((__int64)(a1)));
         return (unsigned char)(t20);
     }
@@ -517,7 +517,7 @@ unsigned char GameScript_HandlePolicy_IsHandleObjectAvailable(__int64 a0, __int6
 namespace ns_GameScript_HandlePolicy_ShouldAttemptToCleanHandle {
 // GameScript::HandlePolicy, virtual function slot 5.  src: RTTI (GameScript::HandlePolicy vftable)
 
-extern void* BSTSingletonSDMBase_pinstanceS_17;
+extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 bool TESDataHandler_IsFormIDCreated(void* a1, uint64_t a2);
 
 struct GameScript {
@@ -526,7 +526,7 @@ struct GameScript {
 
 bool GameScript::HandlePolicy(uint64_t a2) {
     uint16_t policy = static_cast<uint16_t>(a2 >> 48);
-    return policy == 1 || (policy == 0 && TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_17, a2));
+    return policy == 1 || (policy == 0 && TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, a2));
 }
 }   // namespace ns_GameScript_HandlePolicy_ShouldAttemptToCleanHandle
 
@@ -583,8 +583,8 @@ namespace ns_GameScript_HandlePolicy_ReleaseHandle {
 typedef unsigned __int64 Handle;
 struct Overwrite {};
 extern void BSSpinLock_Lock(BSSpinLock *, const char *);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned *, Handle, unsigned);
-extern __declspec(thread) unsigned etMemContextS_2;
+extern void BSCRC32_GenerateCRC_uint64(unsigned *, Handle, unsigned);
+extern __declspec(thread) unsigned etMemContextS;
 template <class V> struct Record {
   Handle key;
   V value;
@@ -599,7 +599,7 @@ template <class V> struct RegistryMap {
 
   unsigned hash(Handle key) const {
     unsigned code;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&code, key, 0);
+    BSCRC32_GenerateCRC_uint64(&code, key, 0);
     return code;
   }
   bool lookup(Handle key, V &value) const {
@@ -626,16 +626,16 @@ typedef RegistryMap<unsigned> Counts;
 typedef RegistryMap<bool> Flags;
 extern bool BSTScatterTableKernel_SetAt_BGSGameScriptHandlePolicy(Counts *, Counts::Entry *, unsigned, const Handle &,
                           const unsigned &, const Overwrite &);
-extern bool BSTScatterTableKernel_SetAt_BGSGameScriptHandlePolicy_2(Flags *, Flags::Entry *, unsigned, const Handle &,
+extern bool BSTScatterTableKernel_SetAt_uint64_bool_NoOpPreviousValueFunctor(Flags *, Flags::Entry *, unsigned, const Handle &,
                           const bool &, const Overwrite &);
-extern void BSTScatterTableBase_Rehash_BGSGameScriptHandlePolicy(Counts *);
-extern void BSTScatterTableBase_Rehash_BGSGameScriptHandlePolicy_2(Flags *);
+extern void BSTScatterTableBase_Rehash_uint64_uint(Counts *);
+extern void BSTScatterTableBase_Rehash_uint64_bool(Flags *);
 struct MemoryContext {
   unsigned previous;
-  explicit MemoryContext(unsigned category) : previous(etMemContextS_2) {
-    etMemContextS_2 = category;
+  explicit MemoryContext(unsigned category) : previous(etMemContextS) {
+    etMemContextS = category;
   }
-  void restore() { etMemContextS_2 = previous; }
+  void restore() { etMemContextS = previous; }
 };
 struct ScopedLock {
   BSSpinLock *guard;
@@ -680,7 +680,7 @@ void GameScript::HandlePolicy::ReleaseHandle(Handle key) {
       Overwrite overwrite;
       while (
           !BSTScatterTableKernel_SetAt_BGSGameScriptHandlePolicy(&counts, counts.entries, hash, key, count, overwrite))
-        BSTScatterTableBase_Rehash_BGSGameScriptHandlePolicy(&counts);
+        BSTScatterTableBase_Rehash_uint64_uint(&counts);
     } else {
       Flags &flags = queuedPromotes.table;
       bool marked;
@@ -716,8 +716,8 @@ void GameScript::HandlePolicy::ReleaseHandle(Handle key) {
         unsigned hash = flags.hash(lookupKey);
         Overwrite overwrite;
         while (
-            !BSTScatterTableKernel_SetAt_BGSGameScriptHandlePolicy_2(&flags, flags.entries, hash, key, value, overwrite))
-          BSTScatterTableBase_Rehash_BGSGameScriptHandlePolicy_2(&flags);
+            !BSTScatterTableKernel_SetAt_uint64_bool_NoOpPreviousValueFunctor(&flags, flags.entries, hash, key, value, overwrite))
+          BSTScatterTableBase_Rehash_uint64_bool(&flags);
       }
       {
         unsigned code = counts.hash(lookupKey);
@@ -861,7 +861,7 @@ private:
     friend class GameScript::HandlePolicy;
 };
 
-extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_20;
+extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
 int FormatTextBuffer(char* apBuffer, size_t auiSize, const char* apFormat, ...) throw();
 
@@ -869,11 +869,11 @@ int FormatTextBuffer(char* apBuffer, size_t auiSize, const char* apFormat, ...) 
 struct MemoryContextScope {
     uint32_t uiPrevious;
 
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) {
-        etMemContextS_2 = auiContext;
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) {
+        etMemContextS = auiContext;
     }
     ~MemoryContextScope() {
-        etMemContextS_2 = uiPrevious;
+        etMemContextS = uiPrevious;
     }
 };
 
@@ -976,9 +976,9 @@ void GameScript::HandlePolicy::ConvertHandleToString(uint64_t auiHandle, BSFixed
             }
         } else if (usType == 3) {
             BSTSmartPointer<BSInputEnableLayer> penableLayer;
-            if (BSTSingletonSDMBase_pinstanceS_20->GetLayer((uint32_t)auiHandle, penableLayer) && penableLayer != 0) {
+            if (BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->GetLayer((uint32_t)auiHandle, penableLayer) && penableLayer != 0) {
                 BSFixedString sdebugName;
-                BSTSingletonSDMBase_pinstanceS_20->GetLayerDebugName(penableLayer->uiLayerID, sdebugName);
+                BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->GetLayerDebugName(penableLayer->uiLayerID, sdebugName);
                 if (sdebugName.QLength() == 0) {
                     FormatTextBuffer(sbuffer, 0x104, "Input enable layer <no name> (%08X)", (uint32_t)auiHandle);
                 } else {
@@ -1158,7 +1158,7 @@ void BSSpinLock_Lock(BSSpinLock* lock, const char* name) throw();
 void BSTScatterTableKernel_NoOpFunctor_BGSAnimationSubGraphDataSingleton(void* key, void* value) throw();
 
 // Per-thread memory context id, swapped for the duration of the clear.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct HashEntry {
     uint32_t key;
@@ -1181,8 +1181,8 @@ struct TableOwner {
 
 struct MemoryContextScope {
     uint32_t saved;
-    explicit MemoryContextScope(uint32_t id) : saved(etMemContextS_2) { etMemContextS_2 = id; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t id) : saved(etMemContextS) { etMemContextS = id; }
+    ~MemoryContextScope() { etMemContextS = saved; }
 };
 
 struct SpinLockGuard {
@@ -1785,7 +1785,7 @@ struct Result0
 };
 
 Result0* TESForm_GetFormByNumericID(unsigned int);
-unsigned int TESQuest_GetAlias_u_int(Result0*, unsigned int);
+unsigned int TESQuest_GetAlias_uint(Result0*, unsigned int);
 
 unsigned int GameScript_GetAlias(unsigned short auiArg0, unsigned int auiArg1)
 {
@@ -1797,7 +1797,7 @@ unsigned int GameScript_GetAlias(unsigned short auiArg0, unsigned int auiArg1)
 	{
 	if ((unsigned short)((unsigned short)auiArg0) != 0xffff)
 	{
-	return TESQuest_GetAlias_u_int(v0, (unsigned short)((unsigned short)auiArg0));
+	return TESQuest_GetAlias_uint(v0, (unsigned short)((unsigned short)auiArg0));
 
 	}
 	}
@@ -1872,7 +1872,7 @@ struct ResultArg {
 void* TESForm_GetFormByNumericID(uint32_t formId);
 void* TESObjectREFR_HasContainer(void* object);
 void* BGSInventoryItem_GetScratchItem();
-void BSTArray_ForEach_GameScript_FindBaseObjVisitor(void* object, ResultPair* result);
+void BSTArray_ForEach_FindBaseObjVisitor(void* object, ResultPair* result);
 void TESContainer_ForEachContainerObject_lambda_2cbcd039(void* object, ResultArg* arg);
 void BSReadWriteLock_LockForRead(BSSpinLock* lock);
 void BSReadWriteLock_UnlockRead(BSSpinLock* lock);
@@ -1893,7 +1893,7 @@ void* GameScript_GetInventoryObjectBase(uint16_t arg0, uint32_t arg1)
             if (fieldF8 != 0) {
                 BSSpinLock* lock = (BSSpinLock*)((char*)fieldF8 + 0x78);
                 BSReadWriteLock_LockForRead(lock);
-                BSTArray_ForEach_GameScript_FindBaseObjVisitor((char*)fieldF8 + 0x58, &result);
+                BSTArray_ForEach_FindBaseObjVisitor((char*)fieldF8 + 0x58, &result);
                 if (lock != 0) {
                     BSReadWriteLock_UnlockRead(lock);
                 }
@@ -1938,71 +1938,71 @@ extern "C" bool GameScript_FindInputLayerByID(TargetStruct* self, uint32_t val)
 }   // namespace ns_GameScript_FindInputLayerByID
 
 // @f4 0x1412e52f0
-namespace ns_lambda_335b3efe_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BGSGameScriptHandlePolicy_lambda_335b3efe_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_335b3efe_operator_call(unsigned int* apValue, void** appObject)
+bool BGSGameScriptHandlePolicy_lambda_335b3efe_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_335b3efe_operator_call
+}   // namespace ns_BGSGameScriptHandlePolicy_lambda_335b3efe_operator_call
 
 // @f4 0x1412e5370
-namespace ns_lambda_6c02b690_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BGSGameScriptHandlePolicy_lambda_6c02b690_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_6c02b690_operator_call(unsigned int* apValue, void** appObject)
+bool BGSGameScriptHandlePolicy_lambda_6c02b690_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_6c02b690_operator_call
+}   // namespace ns_BGSGameScriptHandlePolicy_lambda_6c02b690_operator_call
 
 // @f4 0x1412e53f0
-namespace ns_lambda_aa27b36b_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BGSGameScriptHandlePolicy_lambda_aa27b36b_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_aa27b36b_operator_call(unsigned int* apValue, void** appObject)
+bool BGSGameScriptHandlePolicy_lambda_aa27b36b_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_aa27b36b_operator_call
+}   // namespace ns_BGSGameScriptHandlePolicy_lambda_aa27b36b_operator_call
 
 // @f4 0x1412e5480
-namespace ns_lambda_e292e621_operator_call {
+namespace ns_BGSGameScriptHandlePolicy_lambda_e292e621_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_e292e621_operator_call(void*, void** handle)
+bool BGSGameScriptHandlePolicy_lambda_e292e621_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_e292e621_operator_call
+}   // namespace ns_BGSGameScriptHandlePolicy_lambda_e292e621_operator_call
 
 // @f4 0x1412e54a0
-namespace ns_lambda_e292e621_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSGameScriptHandlePolicy_lambda_e292e621_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool lambda_e292e621_helper_func_cdecl(void* entry)
+bool BGSGameScriptHandlePolicy_lambda_e292e621_helper_func_cdecl(void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_e292e621_helper_func_cdecl
+}   // namespace ns_BGSGameScriptHandlePolicy_lambda_e292e621_helper_func_cdecl
 
 // @f4 0x1412e54f0
-namespace ns_lambda_f509fee2_operator_call {
+namespace ns_BGSGameScriptHandlePolicy_lambda_f509fee2_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -2010,26 +2010,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_f509fee2_operator_call(void* context, ManagedObject* const& object)
+bool BGSGameScriptHandlePolicy_lambda_f509fee2_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_f509fee2_operator_call
+}   // namespace ns_BGSGameScriptHandlePolicy_lambda_f509fee2_operator_call
 
 // @f4 0x1412e5540
-namespace ns_lambda_f509fee2_helper_func_cdecl {
+namespace ns_BGSGameScriptHandlePolicy_lambda_f509fee2_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -2037,26 +2037,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_f509fee2_helper_func_cdecl(ManagedObject* const& object)
+bool BGSGameScriptHandlePolicy_lambda_f509fee2_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_f509fee2_helper_func_cdecl
+}   // namespace ns_BGSGameScriptHandlePolicy_lambda_f509fee2_helper_func_cdecl
 
 // @f4 0x1412e55a0
-namespace ns_lambda_8622111f_operator_call {
+namespace ns_BGSGameScriptHandlePolicy_lambda_8622111f_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -2064,26 +2064,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_8622111f_operator_call(void* context, ManagedObject* const& object)
+bool BGSGameScriptHandlePolicy_lambda_8622111f_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_8622111f_operator_call
+}   // namespace ns_BGSGameScriptHandlePolicy_lambda_8622111f_operator_call
 
 // @f4 0x1412e55f0
-namespace ns_lambda_8622111f_helper_func_cdecl {
+namespace ns_BGSGameScriptHandlePolicy_lambda_8622111f_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -2091,31 +2091,31 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_8622111f_helper_func_cdecl(ManagedObject* const& object)
+bool BGSGameScriptHandlePolicy_lambda_8622111f_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_8622111f_helper_func_cdecl
+}   // namespace ns_BGSGameScriptHandlePolicy_lambda_8622111f_helper_func_cdecl
 
 // @f4 0x1412e5670
-namespace ns_lambda_2cbcd039_operator_call {
+namespace ns_BGSGameScriptHandlePolicy_lambda_2cbcd039_operator_call {
 typedef uint64_t code_t(...);
 
 uint8_t BGSInventoryItem_ForEachExtraList_GameScript_FindBaseObjVisitor(int64_t, int64_t *a2);
 
-unsigned int lambda_2cbcd039_operator_call(int64_t *a1, int *a2)
+unsigned int BGSGameScriptHandlePolicy_lambda_2cbcd039_operator_call(int64_t *a1, int *a2)
 {
     unsigned int minValue = 1;
     uint64_t *destPtr;
@@ -2143,10 +2143,10 @@ unsigned int lambda_2cbcd039_operator_call(int64_t *a1, int *a2)
     }
     return minValue;
 }
-}   // namespace ns_lambda_2cbcd039_operator_call
+}   // namespace ns_BGSGameScriptHandlePolicy_lambda_2cbcd039_operator_call
 
 // @f4 0x1412e5700
-namespace ns_lambda_3c69f32d_operator_call {
+namespace ns_BGSGameScriptHandlePolicy_lambda_3c69f32d_operator_call {
 struct CursorTarget {
     uint8_t header[0x20];
     uint32_t count;
@@ -2180,10 +2180,10 @@ struct VisitEntryClosure {
     VisitCursor* cursor;
     VisitState* state;
 
-    int lambda_3c69f32d_operator_call(VisitEntry* entry) const;
+    int BGSGameScriptHandlePolicy_lambda_3c69f32d_operator_call(VisitEntry* entry) const;
 };
 
-int VisitEntryClosure::lambda_3c69f32d_operator_call(VisitEntry* entry) const {
+int VisitEntryClosure::BGSGameScriptHandlePolicy_lambda_3c69f32d_operator_call(VisitEntry* entry) const {
     int result = 1;
     if (entry) {
         cursor->Set(entry->node, entry->count);
@@ -2193,10 +2193,10 @@ int VisitEntryClosure::lambda_3c69f32d_operator_call(VisitEntry* entry) const {
     }
     return result;
 }
-}   // namespace ns_lambda_3c69f32d_operator_call
+}   // namespace ns_BGSGameScriptHandlePolicy_lambda_3c69f32d_operator_call
 
 // @f4 0x1412e57a0
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptHandlePolicy {
+namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_uint64_AlwaysMatchFunctor {
 // Bucket of a scatter table keyed by an 8-byte value.
 struct ScatterTableEntry64 {
     uint64_t key;
@@ -2245,10 +2245,10 @@ bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, 
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptHandlePolicy
+}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_uint64_AlwaysMatchFunctor
 
 // @f4 0x1412e5870
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptHandlePolicy_2 {
+namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_uint64_bool {
 // Bucket of a scatter table keyed by an 8-byte value.
 struct ScatterTableEntry64 {
     uint64_t key;
@@ -2297,12 +2297,12 @@ bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, 
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptHandlePolicy_2
+}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_uint64_bool
 
 // @f4 0x1412e5940
-namespace ns_BSTScatterTableBase_ConditionalRemoveImpl_GameScript_HandlePromoteFunctor {
+namespace ns_BSTScatterTableBase_ConditionalRemoveImpl_bool {
 extern "C" {
-void __fastcall BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
+void __fastcall BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 bool __fastcall GameScript_PersistObject(uint64_t key);
 bool __fastcall GameScript_ReleaseObject(uint64_t key);
 }
@@ -2352,7 +2352,7 @@ void IterScatterTable::PurgeMatchingEntries() {
                 IterEntry* toFree;
                 if (next == sentinel) {
                     uint32_t h;
-                    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&h, cur->key, 0);
+                    BSCRC32_GenerateCRC_uint64(&h, cur->key, 0);
                     IterEntry* bucket = &entries[h & (capacity - 1)];
                     if (bucket != cur) {
                         while (bucket->next != cur) {
@@ -2389,10 +2389,10 @@ void IterScatterTable::PurgeMatchingEntries() {
         }
     }
 }
-}   // namespace ns_BSTScatterTableBase_ConditionalRemoveImpl_GameScript_HandlePromoteFunctor
+}   // namespace ns_BSTScatterTableBase_ConditionalRemoveImpl_bool
 
 // @f4 0x1412e5ad0
-namespace ns_Find_BGSGameScriptHandlePolicy {
+namespace ns_Find_BSInputEnableLayer {
 struct Cls {
     void* data;
     uint32_t unk08;
@@ -2400,7 +2400,7 @@ struct Cls {
     uint32_t size;
 };
 
-extern "C" uint32_t Find_BGSGameScriptHandlePolicy(Cls* self, uint32_t* key, uint32_t start, bool (*pred)(void*, uint32_t))
+extern "C" uint32_t Find_BSInputEnableLayer(Cls* self, uint32_t* key, uint32_t start, bool (*pred)(void*, uint32_t))
 {
     uint32_t count = self->size;
     uint32_t idx = 0xFFFFFFFF;
@@ -2422,13 +2422,13 @@ extern "C" uint32_t Find_BGSGameScriptHandlePolicy(Cls* self, uint32_t* key, uin
     }
     return idx;
 }
-}   // namespace ns_Find_BGSGameScriptHandlePolicy
+}   // namespace ns_Find_BSInputEnableLayer
 
 // @f4 0x1412e5bf0
 namespace ns_ActiveEffectList_ForEach_GameScript_FindActiveEffectFunctor {
 class TESObjectREFR;
 
-void BSTArray_ForEach_GameScript_FindActiveEffectFunctor(TESObjectREFR* refr);
+void BSTArray_ForEach_FindActiveEffectFunctor(TESObjectREFR* refr);
 
 class TESObjectREFR {
 public:
@@ -2441,13 +2441,13 @@ public:
 void TESObjectREFR::ActiveEffectList_ForEach_GameScript_FindActiveEffectFunctor()
 {
     unk18++;
-    BSTArray_ForEach_GameScript_FindActiveEffectFunctor(this);
+    BSTArray_ForEach_FindActiveEffectFunctor(this);
     unk18--;
 }
 }   // namespace ns_ActiveEffectList_ForEach_GameScript_FindActiveEffectFunctor
 
 // @f4 0x1412e5c10
-namespace ns_BSTArray_ForEach_GameScript_FindBaseObjVisitor {
+namespace ns_BSTArray_ForEach_FindBaseObjVisitor {
 namespace BSContainer
 {
     enum ForEachResult
@@ -2544,7 +2544,7 @@ struct FindBaseObjVisitor
 
 // BSTArray<BGSInventoryItem>::ForEach<FindBaseObjVisitor>: visits the items until the visitor stops.
 // src: PC_PDB_2019 0x1412e5c10
-BSContainer::ForEachResult BSTArray_ForEach_GameScript_FindBaseObjVisitor(const BSTArray<BGSInventoryItem>& arItems, FindBaseObjVisitor& functor)
+BSContainer::ForEachResult BSTArray_ForEach_FindBaseObjVisitor(const BSTArray<BGSInventoryItem>& arItems, FindBaseObjVisitor& functor)
 {
     BSContainer::ForEachResult eResult = BSContainer::Continue;
     for (BSTArray<BGSInventoryItem>::const_iterator it = arItems.begin(), itEnd = arItems.end(); it != itEnd; ++it)
@@ -2555,7 +2555,7 @@ BSContainer::ForEachResult BSTArray_ForEach_GameScript_FindBaseObjVisitor(const 
     }
     return eResult;
 }
-}   // namespace ns_BSTArray_ForEach_GameScript_FindBaseObjVisitor
+}   // namespace ns_BSTArray_ForEach_FindBaseObjVisitor
 
 // @f4 0x1412e5cf0
 namespace ns_BGSInventoryList_ForEach_GameScript_FindBaseObjVisitor {
@@ -2582,18 +2582,18 @@ struct Collection {
     void BGSInventoryList_ForEach_GameScript_FindBaseObjVisitor(void* argument);
 };
 // Work on the items with `argument`.
-void BSTArray_ForEach_GameScript_FindBaseObjVisitor(void* items, void* argument) throw();
+void BSTArray_ForEach_FindBaseObjVisitor(void* items, void* argument) throw();
 
-// Run BSTArray_ForEach_GameScript_FindBaseObjVisitor on the items under the read lock.
+// Run BSTArray_ForEach_FindBaseObjVisitor on the items under the read lock.
 void Collection::BGSInventoryList_ForEach_GameScript_FindBaseObjVisitor(void* argument)
 {
     ReadLockGuard guard(&lock);
-    BSTArray_ForEach_GameScript_FindBaseObjVisitor(items, argument);
+    BSTArray_ForEach_FindBaseObjVisitor(items, argument);
 }
 }   // namespace ns_BGSInventoryList_ForEach_GameScript_FindBaseObjVisitor
 
 // @f4 0x1412e5d40
-namespace ns_BSTArray_ForEach_GameScript_FindRefrObjVisitor {
+namespace ns_BSTArray_ForEach_FindRefrObjVisitor {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
 public:
@@ -2697,7 +2697,7 @@ BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::Fo
     }
     return result;
 }
-}   // namespace ns_BSTArray_ForEach_GameScript_FindRefrObjVisitor
+}   // namespace ns_BSTArray_ForEach_FindRefrObjVisitor
 
 // @f4 0x1412e5dc0
 namespace ns_BGSInventoryList_ForEach_GameScript_FindRefrObjVisitor {
@@ -2724,13 +2724,13 @@ struct Collection {
     void BGSInventoryList_ForEach_GameScript_FindRefrObjVisitor(void* argument);
 };
 // Work on the items with `argument`.
-void BSTArray_ForEach_GameScript_FindRefrObjVisitor(void* items, void* argument) throw();
+void BSTArray_ForEach_FindRefrObjVisitor(void* items, void* argument) throw();
 
-// Run BSTArray_ForEach_GameScript_FindRefrObjVisitor on the items under the read lock.
+// Run BSTArray_ForEach_FindRefrObjVisitor on the items under the read lock.
 void Collection::BGSInventoryList_ForEach_GameScript_FindRefrObjVisitor(void* argument)
 {
     ReadLockGuard guard(&lock);
-    BSTArray_ForEach_GameScript_FindRefrObjVisitor(items, argument);
+    BSTArray_ForEach_FindRefrObjVisitor(items, argument);
 }
 }   // namespace ns_BGSInventoryList_ForEach_GameScript_FindRefrObjVisitor
 
@@ -2741,7 +2741,7 @@ namespace ns_MagicTarget_ForEachActiveEffect_GameScript_FindActiveEffectFunctor 
 
 struct NestedHandler
 {
-    void BSTArray_ForEach_GameScript_FindActiveEffectFunctor(void* a_argument);
+    void BSTArray_ForEach_FindActiveEffectFunctor(void* a_argument);
 
     unsigned char pad00[0x18];
     unsigned char depth;
@@ -2767,7 +2767,7 @@ void HandlerOwner::MagicTarget_ForEachActiveEffect_GameScript_FindActiveEffectFu
     NestedHandler* handler = GetHandler();
     if (handler) {
         ++handler->depth;
-        handler->BSTArray_ForEach_GameScript_FindActiveEffectFunctor(a_argument);
+        handler->BSTArray_ForEach_FindActiveEffectFunctor(a_argument);
         --handler->depth;
     }
 }
@@ -3230,7 +3230,7 @@ bool BSTScatterTableKernel_GetAt_BGSGameScriptHandlePolicy(Table* t, Entry* entr
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptHandlePolicy
 
 // @f4 0x1412e6390
-namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptHandlePolicy_2 {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_bool_BGSGameScriptHandlePolicy {
 struct HashEntry
 {
     uint64_t key;
@@ -3266,10 +3266,10 @@ struct HashTable
         }
     }
 
-    bool BSTScatterTableKernel_GetAt_BGSGameScriptHandlePolicy_2(HashEntry* buckets, uint32_t hash, const uint64_t& key, uint8_t& value) const;
+    bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_bool_BGSGameScriptHandlePolicy(HashEntry* buckets, uint32_t hash, const uint64_t& key, uint8_t& value) const;
 };
 
-bool HashTable::BSTScatterTableKernel_GetAt_BGSGameScriptHandlePolicy_2(HashEntry* buckets, uint32_t hash, const uint64_t& key, uint8_t& value) const
+bool HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_bool_BGSGameScriptHandlePolicy(HashEntry* buckets, uint32_t hash, const uint64_t& key, uint8_t& value) const
 {
     HashEntry* entry;
     Find(entry, buckets, hash, key);
@@ -3278,10 +3278,10 @@ bool HashTable::BSTScatterTableKernel_GetAt_BGSGameScriptHandlePolicy_2(HashEntr
         value = entry->value;
     return found;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptHandlePolicy_2
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_bool_BGSGameScriptHandlePolicy
 
 // @f4 0x1412e6400
-namespace ns_BSTScatterTableBase_KillTable_void_u_int64_u_int_bool {
+namespace ns_BSTScatterTableBase_KillTable_uint64_uint {
 struct PoolEntry {
     char field_00[8];
     char payload[8];
@@ -3305,7 +3305,7 @@ extern PoolAllocator MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
 void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
-void BSTScatterTableBase_KillTable_void_u_int64_u_int_bool(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
+void BSTScatterTableBase_KillTable_uint64_uint(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
@@ -3333,10 +3333,10 @@ void BSTScatterTableBase_KillTable_void_u_int64_u_int_bool(PoolOwner* owner, voi
     owner->field_08 = owner->count;
     owner->field_0C = owner->count;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_void_u_int64_u_int_bool
+}   // namespace ns_BSTScatterTableBase_KillTable_uint64_uint
 
 // @f4 0x1412e64c0
-namespace ns_BSTScatterTableBase_KillTable_void_u_int64_bool_bool {
+namespace ns_BSTScatterTableBase_KillTable_BGSGameScriptHandlePolicy {
 struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -3377,7 +3377,7 @@ struct HashMap
 typedef void (*EntryDestructor)(MapEntry* entry, uint64_t* value);
 
 // Clears the map: destroys every used bucket, optionally frees the bucket block, and resets the counts.
-void BSTScatterTableBase_KillTable_void_u_int64_bool_bool(HashMap* map, EntryDestructor destroy, bool freeEntries)
+void BSTScatterTableBase_KillTable_BGSGameScriptHandlePolicy(HashMap* map, EntryDestructor destroy, bool freeEntries)
 {
     MapEntry* entry = map->entries;
     if (entry)
@@ -3406,10 +3406,10 @@ void BSTScatterTableBase_KillTable_void_u_int64_bool_bool(HashMap* map, EntryDes
     map->freeCount = map->capacity;
     map->good = map->capacity;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_void_u_int64_bool_bool
+}   // namespace ns_BSTScatterTableBase_KillTable_BGSGameScriptHandlePolicy
 
 // @f4 0x1412e6580
-namespace ns_BSTScatterTableBase_KillTable_GameScript_MergeHandlePromoteFunctor_bool {
+namespace ns_BSTScatterTableBase_KillTable_MergeHandlePromoteFunctor {
 struct MemoryManager;
 struct EntryOwner;
 struct EntryKey;
@@ -3446,7 +3446,7 @@ inline void FreeEntries(TableEntry* entries)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, entries, false);
 }
 
-void BSTScatterTableBase_KillTable_GameScript_MergeHandlePromoteFunctor_bool(EntryTable* table, EntryOwner* owner, bool releaseStorage)
+void BSTScatterTableBase_KillTable_MergeHandlePromoteFunctor(EntryTable* table, EntryOwner* owner, bool releaseStorage)
 {
     TableEntry* entry = table->entries;
     if (entry)
@@ -3477,7 +3477,7 @@ void BSTScatterTableBase_KillTable_GameScript_MergeHandlePromoteFunctor_bool(Ent
     table->freeCount = table->capacity;
     table->freeHint = table->capacity;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_GameScript_MergeHandlePromoteFunctor_bool
+}   // namespace ns_BSTScatterTableBase_KillTable_MergeHandlePromoteFunctor
 
 // @f4 0x1412e6640
 namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptHandlePolicy {
@@ -3497,8 +3497,8 @@ struct HashTable
     HashEntry* chainEnd;
 };
 
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSGameScriptHandlePolicy(HashTable* table, HashEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t key, uint32_t seed);
+extern HashEntry* BSTScatterTableKernel_GetNewEntry_uint64_uint(HashTable* table, HashEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 inline void Construct(HashEntry* entry, const uint64_t* key, const uint32_t* value, HashEntry* next)
 {
@@ -3535,10 +3535,10 @@ bool BSTScatterTableKernel_SetAt_BGSGameScriptHandlePolicy(HashTable* table, Has
                 found->value = *value;
                 inserted = true;
             } else {
-                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSGameScriptHandlePolicy(table, entries);
+                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_uint64_uint(table, entries);
                 if (freeEntry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&residentHash, bucket->key, 0);
+                    BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
                     if (bucket == home) {
                         Construct(freeEntry, key, value, bucket->next);
@@ -3561,7 +3561,7 @@ bool BSTScatterTableKernel_SetAt_BGSGameScriptHandlePolicy(HashTable* table, Has
 }   // namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptHandlePolicy
 
 // @f4 0x1412e67b0
-namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptHandlePolicy_2 {
+namespace ns_BSTScatterTableKernel_SetAt_uint64_bool_NoOpPreviousValueFunctor {
 struct HashEntry
 {
     uint64_t key;
@@ -3578,8 +3578,8 @@ struct HashTable
     HashEntry* chainEnd;
 };
 
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSGameScriptHandlePolicy_2(HashTable* table, HashEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t key, uint32_t seed);
+extern HashEntry* BSTScatterTableKernel_GetNewEntry_uint64_bool(HashTable* table, HashEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 inline void Fill(HashEntry* entry, HashEntry* next, const uint64_t* key, const uint8_t* value)
 {
@@ -3601,7 +3601,7 @@ inline HashEntry* Find(HashTable* table, HashEntry* start, const uint64_t* key)
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BGSGameScriptHandlePolicy_2(HashTable* table, HashEntry* entries, uint32_t hash, const uint64_t* key, const uint8_t* value)
+bool BSTScatterTableKernel_SetAt_uint64_bool_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, uint32_t hash, const uint64_t* key, const uint8_t* value)
 {
     bool inserted = false;
     if (entries) {
@@ -3616,10 +3616,10 @@ bool BSTScatterTableKernel_SetAt_BGSGameScriptHandlePolicy_2(HashTable* table, H
                 found->value = *value;
                 inserted = true;
             } else {
-                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSGameScriptHandlePolicy_2(table, entries);
+                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_uint64_bool(table, entries);
                 if (freeEntry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&residentHash, bucket->key, 0);
+                    BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
                     if (bucket == home) {
                         Fill(freeEntry, bucket->next, key, value);
@@ -3639,13 +3639,13 @@ bool BSTScatterTableKernel_SetAt_BGSGameScriptHandlePolicy_2(HashTable* table, H
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptHandlePolicy_2
+}   // namespace ns_BSTScatterTableKernel_SetAt_uint64_bool_NoOpPreviousValueFunctor
 
 // @f4 0x1412e6920
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSGameScriptHandlePolicy {
+namespace ns_BSTScatterTableBase_SetAtImpl_uint64_uint_BSTScatterTableKernel {
 bool BSTScatterTableKernel_SetAt_BGSGameScriptHandlePolicy(void* table, void* pTable, unsigned int hash, void* aKey, void* aValue, void* previousValue); // src: PDB 1.10.155 (SetAt)
-void BSTScatterTableBase_Rehash_BGSGameScriptHandlePolicy(void* table); // src: PDB 1.10.155 (Rehash)
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned int* crc, unsigned __int64 key, int seed); // src: PDB 1.10.155 (BSCRC32::GenerateCRC)
+void BSTScatterTableBase_Rehash_uint64_uint(void* table); // src: PDB 1.10.155 (Rehash)
+void BSCRC32_GenerateCRC_uint64(unsigned int* crc, unsigned __int64 key, int seed); // src: PDB 1.10.155 (BSCRC32::GenerateCRC)
 
 struct ScatterTable
 {
@@ -3653,26 +3653,26 @@ struct ScatterTable
     void* pTable;
 
     // BSTScatterTableBase::SetAtImpl  // src: PDB 1.10.155
-    bool BSTScatterTableBase_SetAtImpl_BGSGameScriptHandlePolicy(unsigned __int64* aKey, unsigned int* aValue, void* previousValue);
+    bool BSTScatterTableBase_SetAtImpl_uint64_uint_BSTScatterTableKernel(unsigned __int64* aKey, unsigned int* aValue, void* previousValue);
 };
 
-bool ScatterTable::BSTScatterTableBase_SetAtImpl_BGSGameScriptHandlePolicy(unsigned __int64* aKey, unsigned int* aValue, void* previousValue)
+bool ScatterTable::BSTScatterTableBase_SetAtImpl_uint64_uint_BSTScatterTableKernel(unsigned __int64* aKey, unsigned int* aValue, void* previousValue)
 {
     unsigned int crc;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&crc, *aKey, 0);
+    BSCRC32_GenerateCRC_uint64(&crc, *aKey, 0);
     unsigned int hash = crc;
     bool inserted = BSTScatterTableKernel_SetAt_BGSGameScriptHandlePolicy(this, pTable, hash, aKey, aValue, previousValue);
     while (!inserted)
     {
-        BSTScatterTableBase_Rehash_BGSGameScriptHandlePolicy(this);
+        BSTScatterTableBase_Rehash_uint64_uint(this);
         inserted = BSTScatterTableKernel_SetAt_BGSGameScriptHandlePolicy(this, pTable, hash, aKey, aValue, previousValue);
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSGameScriptHandlePolicy
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint64_uint_BSTScatterTableKernel
 
 // @f4 0x1412e69b0
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSGameScriptHandlePolicy_2 {
+namespace ns_BSTScatterTableBase_SetAtImpl_uint64_bool_BSTScatterTableKernel {
 // Scatter table base: the table pointer lives at offset 0x20. // src: PDB 1.10.155
 struct BSTScatterTableBase {
     char reserved[0x20];
@@ -3680,29 +3680,29 @@ struct BSTScatterTableBase {
 };
 
 extern "C" {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned int* out, unsigned __int64 key, int seed);
-bool BSTScatterTableKernel_SetAt_BGSGameScriptHandlePolicy_2(void* table, void* pTable, unsigned int crc, void* key, bool* value, void* previousValue);
-void BSTScatterTableBase_Rehash_BGSGameScriptHandlePolicy_2(void* table);
+void BSCRC32_GenerateCRC_uint64(unsigned int* out, unsigned __int64 key, int seed);
+bool BSTScatterTableKernel_SetAt_uint64_bool_NoOpPreviousValueFunctor(void* table, void* pTable, unsigned int crc, void* key, bool* value, void* previousValue);
+void BSTScatterTableBase_Rehash_uint64_bool(void* table);
 }
 
 // BSTScatterTableBase::SetAtImpl // src: PDB 1.10.155
-bool BSTScatterTableBase_SetAtImpl_BGSGameScriptHandlePolicy_2(BSTScatterTableBase* table, unsigned __int64* aKey, bool* aValue, void* arPreviousValue)
+bool BSTScatterTableBase_SetAtImpl_uint64_bool_BSTScatterTableKernel(BSTScatterTableBase* table, unsigned __int64* aKey, bool* aValue, void* arPreviousValue)
 {
     unsigned int crc;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&crc, *aKey, 0);
+    BSCRC32_GenerateCRC_uint64(&crc, *aKey, 0);
     unsigned int hash = crc;
 
-    bool result = BSTScatterTableKernel_SetAt_BGSGameScriptHandlePolicy_2(table, table->pTable, hash, aKey, aValue, arPreviousValue);
+    bool result = BSTScatterTableKernel_SetAt_uint64_bool_NoOpPreviousValueFunctor(table, table->pTable, hash, aKey, aValue, arPreviousValue);
     while (!result) {
-        BSTScatterTableBase_Rehash_BGSGameScriptHandlePolicy_2(table);
-        result = BSTScatterTableKernel_SetAt_BGSGameScriptHandlePolicy_2(table, table->pTable, hash, aKey, aValue, arPreviousValue);
+        BSTScatterTableBase_Rehash_uint64_bool(table);
+        result = BSTScatterTableKernel_SetAt_uint64_bool_NoOpPreviousValueFunctor(table, table->pTable, hash, aKey, aValue, arPreviousValue);
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSGameScriptHandlePolicy_2
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint64_bool_BSTScatterTableKernel
 
 // @f4 0x1412e6a50
-namespace ns_BSTArray_ctor_BGSGameScriptHandlePolicy {
+namespace ns_BSTArray_ctor_BSTSmartPointer_BSInputEnableLayer {
 // The allocator and the count are built by their own constructors, which the
 // shared headers do not declare yet: they are called by placeholder.
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* self);
@@ -3715,16 +3715,16 @@ struct RecordArray {
 };
 
 // Builds the allocator and the count of the array inside a record.
-RecordArray* BSTArray_ctor_BGSGameScriptHandlePolicy(RecordArray* self)
+RecordArray* BSTArray_ctor_BSTSmartPointer_BSInputEnableLayer(RecordArray* self)
 {
     BSTArrayHeapAllocator_ctor(&self->allocator);
     BSTArrayBase_ctor(&self->count);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_BGSGameScriptHandlePolicy
+}   // namespace ns_BSTArray_ctor_BSTSmartPointer_BSInputEnableLayer
 
 // @f4 0x1412e6d20
-namespace ns_BSTScatterTableBase_dtor_BGSGameScriptHandlePolicy {
+namespace ns_BSTScatterTableBase_dtor_uint64_bool {
 struct Entry {
     void* value;
     void* owner;
@@ -3741,21 +3741,21 @@ struct Collection {
     Entry* entries;
 };
 
-void BSTScatterTableKernel_NoOpFunctor_u_int64_bool(Entry* entry, void** owner);
+void BSTScatterTableKernel_NoOpFunctor_uint64_bool(Entry* entry, void** owner);
 extern char MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* heap, uint32_t* flags);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
 
 // Releases every entry that still holds data, frees the entry storage and resets the collection.
-void BSTScatterTableBase_dtor_BGSGameScriptHandlePolicy(Collection* object)
+void BSTScatterTableBase_dtor_uint64_bool(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
         uint32_t count = object->size;
         while (count-- != 0) {
             if (entry->data) {
-                BSTScatterTableKernel_NoOpFunctor_u_int64_bool(entry, &entry->owner);
+                BSTScatterTableKernel_NoOpFunctor_uint64_bool(entry, &entry->owner);
                 entry->data = 0;
             }
             ++entry;
@@ -3774,7 +3774,7 @@ void BSTScatterTableBase_dtor_BGSGameScriptHandlePolicy(Collection* object)
     object->capacity = 0;
     object->flags = 0;
 }
-}   // namespace ns_BSTScatterTableBase_dtor_BGSGameScriptHandlePolicy
+}   // namespace ns_BSTScatterTableBase_dtor_uint64_bool
 
 // @f4 0x1412e6f30
 namespace ns_GameScript_FindActiveEffectFunctor_operator_call {
@@ -4226,7 +4226,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptHandlePolicy(OwnedO
 }   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptHandlePolicy
 
 // @f4 0x1412e7370
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptHandlePolicy_2 {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_uint64_bool {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -4241,14 +4241,14 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptHandlePolicy_2(void** self, uint32_t flags) {
+void* BSTScatterTableEntry_scalar_deleting_dtor_uint64_bool(void** self, uint32_t flags) {
     self[2] = nullptr;
     if (flags & 1) {
         HeapFree(self);
     }
     return self;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptHandlePolicy_2
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_uint64_bool
 
 // @f4 0x1412e73c0
 namespace ns_GameScript_BaseHandleReaderWriter_scalar_deleting_dtor {
@@ -4343,7 +4343,7 @@ void* GameScript_SaveFileHandleReaderWriter_scalar_deleting_dtor(void* apArg1, i
 }   // namespace ns_GameScript_SaveFileHandleReaderWriter_scalar_deleting_dtor
 
 // @f4 0x1412e7540
-namespace ns_BSTArray_Add_BGSGameScriptHandlePolicy {
+namespace ns_BSTArray_Add_BSInputEnableLayer {
 // An object with an intrusive reference count at +4.
 struct CountedObject {
     uint32_t m_unk00;
@@ -4367,11 +4367,11 @@ struct CountedPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 
-    uint32_t BSTArray_Add_BGSGameScriptHandlePolicy(const CountedPointer& a_item);
+    uint32_t BSTArray_Add_BSInputEnableLayer(const CountedPointer& a_item);
 };
 
 // Appends a copy of a_item (taking a reference); returns its index, or -1 when the array could not grow.
-uint32_t CountedPointerArray::BSTArray_Add_BGSGameScriptHandlePolicy(const CountedPointer& a_item)
+uint32_t CountedPointerArray::BSTArray_Add_BSInputEnableLayer(const CountedPointer& a_item)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
     uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(CountedPointer));
@@ -4379,10 +4379,10 @@ uint32_t CountedPointerArray::BSTArray_Add_BGSGameScriptHandlePolicy(const Count
         new (static_cast<CountedPointer*>(allocator.data) + index) CountedPointer(a_item);
     return index;
 }
-}   // namespace ns_BSTArray_Add_BGSGameScriptHandlePolicy
+}   // namespace ns_BSTArray_Add_BSInputEnableLayer
 
 // @f4 0x1412e75b0
-namespace ns_BSTArray_AddUninitialized_BGSGameScriptHandlePolicy {
+namespace ns_BSTArray_AddUninitialized_BSInputEnableLayer {
 struct BSTSmartPointerBSInputEnableLayerBSTSmartPointerIntrusiveRefCount;  // BSTSmartPointer<BSInputEnableLayer,BSTSmartPointerIntrusiveRefCount>
 
 // BSTArray<BSTSmartPointer<BSInputEnableLayer,BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>
@@ -4397,11 +4397,10 @@ uint32_t BSTSmartPointerBSInputEnableLayerBSTSmartPointerIntrusiveRefCountArray:
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(BSTSmartPointer<BSInputEnableLayer,BSTSmartPointerIntrusiveRefCount>) */);
 }
-}   // namespace ns_BSTArray_AddUninitialized_BGSGameScriptHandlePolicy
+}   // namespace ns_BSTArray_AddUninitialized_BSInputEnableLayer
 
 // @f4 0x1412e75f0
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSGameScriptHandlePolicy {
-class MemoryManager;
 class ArrayAllocator;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -4421,8 +4420,7 @@ void* BSTScatterTableHeapAllocator_Allocate_BGSGameScriptHandlePolicy(ArrayAlloc
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSGameScriptHandlePolicy
 
 // @f4 0x1412e7640
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSGameScriptHandlePolicy_2 {
-class MemoryManager;
+namespace ns_BSTScatterTableHeapAllocator_Allocate_uint64_bool {
 class ArrayAllocator;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -4431,7 +4429,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_BGSGameScriptHandlePolicy_2(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_uint64_bool(ArrayAllocator*, uint32_t count)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -4439,11 +4437,10 @@ void* BSTScatterTableHeapAllocator_Allocate_BGSGameScriptHandlePolicy_2(ArrayAll
     const size_t elementSize = 24;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSGameScriptHandlePolicy_2
+}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_uint64_bool
 
 // @f4 0x1412e7810
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSGameScriptHandlePolicy {
-class MemoryManager;
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_uint64_uint {
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -4451,18 +4448,17 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BGSGameScriptHandlePolicy(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_uint64_uint(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSGameScriptHandlePolicy
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_uint64_uint
 
 // @f4 0x1412e7850
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSGameScriptHandlePolicy_2 {
-class MemoryManager;
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_uint64_bool {
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -4470,17 +4466,17 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BGSGameScriptHandlePolicy_2(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_uint64_bool(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSGameScriptHandlePolicy_2
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_uint64_bool
 
 // @f4 0x1412e7900
-namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptHandlePolicy_3 {
+namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptHandlePolicy_2 {
 struct TableEntry {
     uint64_t key;
     uint64_t value;
@@ -4493,10 +4489,10 @@ struct HashTable {
     uint64_t unk08;
     TableEntry* sentinel;
 
-    TableEntry* BSTScatterTableKernel_GetAt_BGSGameScriptHandlePolicy_3(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
+    TableEntry* BSTScatterTableKernel_GetAt_BGSGameScriptHandlePolicy_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSGameScriptHandlePolicy_3(TableEntry* table, uint32_t hash, const uint64_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSGameScriptHandlePolicy_2(TableEntry* table, uint32_t hash, const uint64_t& key) const {
     TableEntry* res = 0;
     if (table) {
         TableEntry* entry = &table[hash & (capacity - 1)];
@@ -4513,10 +4509,10 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSGameScriptHandlePolicy_3(T
     }
     return res;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptHandlePolicy_3
+}   // namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptHandlePolicy_2
 
 // @f4 0x1412e7960
-namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptHandlePolicy_4 {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_bool_BGSGameScriptHandlePolicy_2 {
 struct TableEntry {
     uint64_t key;
     uint64_t value;
@@ -4529,10 +4525,10 @@ struct HashTable {
     uint64_t unk08;
     TableEntry* sentinel;
 
-    TableEntry* BSTScatterTableKernel_GetAt_BGSGameScriptHandlePolicy_4(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
+    TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_bool_BGSGameScriptHandlePolicy_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSGameScriptHandlePolicy_4(TableEntry* table, uint32_t hash, const uint64_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_bool_BGSGameScriptHandlePolicy_2(TableEntry* table, uint32_t hash, const uint64_t& key) const {
     TableEntry* res = 0;
     if (table) {
         TableEntry* entry = &table[hash & (capacity - 1)];
@@ -4549,17 +4545,17 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSGameScriptHandlePolicy_4(T
     }
     return res;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptHandlePolicy_4
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_bool_BGSGameScriptHandlePolicy_2
 
 // @f4 0x1412e79c0
-namespace ns_BSTScatterTableBase_GetAtImpl_u_int64_u_int {
+namespace ns_BSTScatterTableBase_GetAtImpl_uint64_uint {
 extern "C" {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 }
 
-bool BSTScatterTableBase_GetAtImpl_u_int64_u_int(uint8_t* self, const uint64_t* keyPtr, uint32_t* outVal) {
+bool BSTScatterTableBase_GetAtImpl_uint64_uint(uint8_t* self, const uint64_t* keyPtr, uint32_t* outVal) {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *keyPtr, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *keyPtr, 0);
     uint8_t* table = *reinterpret_cast<uint8_t**>(self + 0x20);
     uint8_t* found = nullptr;
     if (table != nullptr) {
@@ -4582,10 +4578,10 @@ bool BSTScatterTableBase_GetAtImpl_u_int64_u_int(uint8_t* self, const uint64_t* 
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_u_int64_u_int
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_uint64_uint
 
 // @f4 0x1412e7a60
-namespace ns_BSTScatterTableBase_GetAtImpl_u_int64_bool {
+namespace ns_BSTScatterTableBase_GetAtImpl_uint64_bool {
 struct Node {
     uint64_t key;
     uint8_t val;
@@ -4600,16 +4596,16 @@ struct Map {
     uint64_t unk18;
     Node* buckets;
 
-    bool BSTScatterTableBase_GetAtImpl_u_int64_bool(const uint64_t* key, uint8_t* outVal);
+    bool BSTScatterTableBase_GetAtImpl_uint64_bool(const uint64_t* key, uint8_t* outVal);
 };
 
 extern "C" {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 }
 
-bool Map::BSTScatterTableBase_GetAtImpl_u_int64_bool(const uint64_t* key, uint8_t* outVal) {
+bool Map::BSTScatterTableBase_GetAtImpl_uint64_bool(const uint64_t* key, uint8_t* outVal) {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     Node* found = 0;
     if (buckets) {
         Node* nd = &buckets[(capacity - 1) & hash];
@@ -4629,10 +4625,10 @@ bool Map::BSTScatterTableBase_GetAtImpl_u_int64_bool(const uint64_t* key, uint8_
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_u_int64_bool
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_uint64_bool
 
 // @f4 0x1412e7b20
-namespace ns_BSTScatterTableKernel_GetNewEntry_BGSGameScriptHandlePolicy {
+namespace ns_BSTScatterTableKernel_GetNewEntry_uint64_uint {
 // BSTScatterTableEntry<unsigned___int64, uint>: one slot of the hash table.
 struct UInt64UintEntry {
     uint64_t key;
@@ -4667,10 +4663,10 @@ UInt64UintEntry* UInt64UintEntryKernel::GetNewEntry(UInt64UintEntry* entries)
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSGameScriptHandlePolicy
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_uint64_uint
 
 // @f4 0x1412e7b80
-namespace ns_BSTScatterTableKernel_GetNewEntry_BGSGameScriptHandlePolicy_2 {
+namespace ns_BSTScatterTableKernel_GetNewEntry_uint64_bool {
 // BSTScatterTableEntry<unsigned___int64, bool>: one slot of the hash table.
 struct UInt64BoolEntry {
     uint64_t key;
@@ -4705,36 +4701,36 @@ UInt64BoolEntry* UInt64BoolEntryKernel::GetNewEntry(UInt64BoolEntry* entries)
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSGameScriptHandlePolicy_2
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_uint64_bool
 
 // @f4 0x1412e7cf0
-namespace ns_BSTArray_MoveItems_BGSGameScriptHandlePolicy {
+namespace ns_BSTArray_MoveItems_BSInputEnableLayer {
 // BSTArray<char*, BSTArrayHeapAllocator>
 struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTArray_MoveItems_BGSGameScriptHandlePolicy(CharPtrArray* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTArray_MoveItems_BSInputEnableLayer(CharPtrArray* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
 {
     array->MoveItems(array->data, destIndex, srcIndex, count, sizeof(char*));
 }
-}   // namespace ns_BSTArray_MoveItems_BGSGameScriptHandlePolicy
+}   // namespace ns_BSTArray_MoveItems_BSInputEnableLayer
 
 // @f4 0x1412e7d20
-namespace ns_BSTScatterTableKernel_NoOpFunctor_u_int64_u_int {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_uint64_uint {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_u_int64_u_int()
+void BSTScatterTableKernel_NoOpFunctor_uint64_uint()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_u_int64_u_int
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_uint64_uint
 
 // @f4 0x1412e7d30
-namespace ns_BSTScatterTableKernel_NoOpFunctor_u_int64_bool {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_uint64_bool {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_u_int64_bool()
+void BSTScatterTableKernel_NoOpFunctor_uint64_bool()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_u_int64_bool
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_uint64_bool
 
 // @f4 0x1412e7d40
 namespace ns_GameScript_FindActiveEffectFunctor_QEffect {
@@ -4794,44 +4790,44 @@ void* BSTScatterTableDefaultKVStorage_unsigned_int64_bool_QKey(void* value)
 }   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int64_bool_QKey
 
 // @f4 0x1412e7da0
-namespace ns_BSTScatterTableEntry_QKey_BGSGameScriptHandlePolicy {
-void* BSTScatterTableEntry_QKey_BGSGameScriptHandlePolicy(void* value)
+namespace ns_BSTScatterTableEntry_QKey_uint64_uint {
+void* BSTScatterTableEntry_QKey_uint64_uint(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_BGSGameScriptHandlePolicy
+}   // namespace ns_BSTScatterTableEntry_QKey_uint64_uint
 
 // @f4 0x1412e7db0
-namespace ns_BSTScatterTableEntry_QKey_BGSGameScriptHandlePolicy_2 {
-void* BSTScatterTableEntry_QKey_BGSGameScriptHandlePolicy_2(void* value)
+namespace ns_BSTScatterTableEntry_QKey_uint64_bool {
+void* BSTScatterTableEntry_QKey_uint64_bool(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_BGSGameScriptHandlePolicy_2
+}   // namespace ns_BSTScatterTableEntry_QKey_uint64_bool
 
 // @f4 0x1412e7dc0
-namespace ns_BSTHashMapBase_QSize_BGSGameScriptHandlePolicy {
+namespace ns_BSTHashMapBase_QSize_uint64_bool {
 struct Obj {
     char m_pad_0x0[0xc];
     int m_a;
     int m_b;
 };
-int BSTHashMapBase_QSize_BGSGameScriptHandlePolicy(Obj* self) { return self->m_a - self->m_b; }
-}   // namespace ns_BSTHashMapBase_QSize_BGSGameScriptHandlePolicy
+int BSTHashMapBase_QSize_uint64_bool(Obj* self) { return self->m_a - self->m_b; }
+}   // namespace ns_BSTHashMapBase_QSize_uint64_bool
 
 // @f4 0x1412e7dd0
-namespace ns_BSTScatterTableBase_QSizeImpl_BGSGameScriptHandlePolicy {
+namespace ns_BSTScatterTableBase_QSizeImpl_uint64_bool {
 struct Record
 {
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
 };
-unsigned int BSTScatterTableBase_QSizeImpl_BGSGameScriptHandlePolicy(const Record* record)
+unsigned int BSTScatterTableBase_QSizeImpl_uint64_bool(const Record* record)
 {
     return record->unk04 - record->unk08;
 }
-}   // namespace ns_BSTScatterTableBase_QSizeImpl_BGSGameScriptHandlePolicy
+}   // namespace ns_BSTScatterTableBase_QSizeImpl_uint64_bool
 
 // @f4 0x1412e7de0
 namespace ns_GameScript_AddUniqueIDVisitor_QSuccess {
@@ -4851,20 +4847,20 @@ unsigned int GameScript_AddUniqueIDVisitor_QSuccess(UnkObject* self) {
 }   // namespace ns_GameScript_AddUniqueIDVisitor_QSuccess
 
 // @f4 0x1412e7df0
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSGameScriptHandlePolicy {
-extern char BSTScatterTableKernel_deadbeef_278;
+namespace ns_BSTScatterTableKernel_QTerminatorAddr_uint64_bool {
+extern char BSTScatterTableKernel_deadbeef_uint64_bool;
 
 class BGSProcedureRangeExecState
 {
 public:
-    const void* BSTScatterTableKernel_QTerminatorAddr_BGSGameScriptHandlePolicy() const;
+    const void* BSTScatterTableKernel_QTerminatorAddr_uint64_bool() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BGSGameScriptHandlePolicy() const
+const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_uint64_bool() const
 {
-    return &BSTScatterTableKernel_deadbeef_278;
+    return &BSTScatterTableKernel_deadbeef_uint64_bool;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSGameScriptHandlePolicy
+}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_uint64_bool
 
 // @f4 0x1412e7e00
 namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int64_unsigned_int_QValue {
@@ -4891,36 +4887,31 @@ void* BSTScatterTableDefaultKVStorage_unsigned_int64_bool_QValue(UnkObject* self
 }   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int64_bool_QValue
 
 // @f4 0x1412e7e20
-namespace ns_BSTScatterTableEntry_QValue_BGSGameScriptHandlePolicy {
+namespace ns_BSTScatterTableEntry_QValue_uint64_uint {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* BSTScatterTableEntry_QValue_BGSGameScriptHandlePolicy(UnkObject* self) {
+void* BSTScatterTableEntry_QValue_uint64_uint(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_BSTScatterTableEntry_QValue_BGSGameScriptHandlePolicy
+}   // namespace ns_BSTScatterTableEntry_QValue_uint64_uint
 
 // @f4 0x1412e7e30
-namespace ns_BSTScatterTableEntry_QValue_BGSGameScriptHandlePolicy_2 {
+namespace ns_BSTScatterTableEntry_QValue_uint64_bool {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* BSTScatterTableEntry_QValue_BGSGameScriptHandlePolicy_2(UnkObject* self) {
+void* BSTScatterTableEntry_QValue_uint64_bool(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_BSTScatterTableEntry_QValue_BGSGameScriptHandlePolicy_2
+}   // namespace ns_BSTScatterTableEntry_QValue_uint64_bool
 
 // @f4 0x1412e7e40
-namespace ns_BSTScatterTableBase_Rehash_BGSGameScriptHandlePolicy {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
-
+namespace ns_BSTScatterTableBase_Rehash_uint64_uint {
 struct ScatterEntry
 {
 	void* key;
@@ -4945,11 +4936,11 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, void* key, uint32_t seed);
-void BSTScatterTableKernel_SetAt_BGSGameScriptHandlePolicy_3(ScatterTable* table, ScatterEntry* entries, uint32_t hash, ScatterEntry* entry);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
+void BSTScatterTableKernel_SetAt_BGSGameScriptHandlePolicy_2(ScatterTable* table, ScatterEntry* entries, uint32_t hash, ScatterEntry* entry);
 
 // Doubles the table (8 entries when empty) and re-inserts every used entry.
-void BSTScatterTableBase_Rehash_BGSGameScriptHandlePolicy(ScatterTable* table)
+void BSTScatterTableBase_Rehash_uint64_uint(ScatterTable* table)
 {
 	uint32_t oldCapacity = table->capacity;
 	ScatterEntry* oldEntries = table->entries;
@@ -4981,8 +4972,8 @@ void BSTScatterTableBase_Rehash_BGSGameScriptHandlePolicy(ScatterTable* table)
 		if (entry->next)
 		{
 			uint32_t hash;
-			BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, entry->key, 0);
-			BSTScatterTableKernel_SetAt_BGSGameScriptHandlePolicy_3(table, table->entries, hash, entry);
+			BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
+			BSTScatterTableKernel_SetAt_BGSGameScriptHandlePolicy_2(table, table->entries, hash, entry);
 		}
 		++entry;
 	}
@@ -4990,15 +4981,10 @@ void BSTScatterTableBase_Rehash_BGSGameScriptHandlePolicy(ScatterTable* table)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_BGSGameScriptHandlePolicy
+}   // namespace ns_BSTScatterTableBase_Rehash_uint64_uint
 
 // @f4 0x1412e7f50
-namespace ns_BSTScatterTableBase_Rehash_BGSGameScriptHandlePolicy_2 {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
-
+namespace ns_BSTScatterTableBase_Rehash_uint64_bool {
 struct ScatterEntry
 {
 	void* key;
@@ -5023,11 +5009,11 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, void* key, uint32_t seed);
-void BSTScatterTableKernel_SetAt_BGSGameScriptHandlePolicy_4(ScatterTable* table, ScatterEntry* entries, uint32_t hash, ScatterEntry* entry);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
+void BSTScatterTableKernel_SetAt_uint64_bool_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t hash, ScatterEntry* entry);
 
 // Doubles the table (8 entries when empty) and re-inserts every used entry.
-void BSTScatterTableBase_Rehash_BGSGameScriptHandlePolicy_2(ScatterTable* table)
+void BSTScatterTableBase_Rehash_uint64_bool(ScatterTable* table)
 {
 	uint32_t oldCapacity = table->capacity;
 	ScatterEntry* oldEntries = table->entries;
@@ -5059,8 +5045,8 @@ void BSTScatterTableBase_Rehash_BGSGameScriptHandlePolicy_2(ScatterTable* table)
 		if (entry->next)
 		{
 			uint32_t hash;
-			BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, entry->key, 0);
-			BSTScatterTableKernel_SetAt_BGSGameScriptHandlePolicy_4(table, table->entries, hash, entry);
+			BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
+			BSTScatterTableKernel_SetAt_uint64_bool_BSTScatterTableHeapAllocator(table, table->entries, hash, entry);
 		}
 		++entry;
 	}
@@ -5068,10 +5054,10 @@ void BSTScatterTableBase_Rehash_BGSGameScriptHandlePolicy_2(ScatterTable* table)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_BGSGameScriptHandlePolicy_2
+}   // namespace ns_BSTScatterTableBase_Rehash_uint64_bool
 
 // @f4 0x1412e8060
-namespace ns_BSTArray_Remove_BGSGameScriptHandlePolicy {
+namespace ns_BSTArray_Remove_BSInputEnableLayer {
 class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -5109,7 +5095,7 @@ class BSTArray : public Allocator, public BSTArrayBase {
 
 typedef BSTSmartPointer<BSInputEnableLayer, BSTSmartPointerIntrusiveRefCount> LayerPtr;
 
-extern void BSTArray_DestructItems_Main(void* self, unsigned int aiStartIndex, unsigned int aiCount);
+extern void BSTArray_DestructItems_BSInputEnableLayer(void* self, unsigned int aiStartIndex, unsigned int aiCount);
 
 template<>
 // src: PC_PDB_2019 0x1412e8060
@@ -5123,15 +5109,15 @@ void BSTArray<LayerPtr, BSTArrayHeapAllocator>::Remove(unsigned aiIndex, unsigne
             size = 0;
         }
     } else {
-        BSTArray_DestructItems_Main(this, aiIndex, aiHowMany);
+        BSTArray_DestructItems_BSInputEnableLayer(this, aiIndex, aiHowMany);
         MoveItems(data, aiIndex, aiIndex + aiHowMany, size - aiIndex - aiHowMany, sizeof(LayerPtr));
         size -= aiHowMany;
     }
 }
-}   // namespace ns_BSTArray_Remove_BGSGameScriptHandlePolicy
+}   // namespace ns_BSTArray_Remove_BSInputEnableLayer
 
 // @f4 0x1412e8140
-namespace ns_BSTHashMapBase_Remove_BGSGameScriptHandlePolicy {
+namespace ns_BSTHashMapBase_Remove_uint64_uint {
 struct UnkTable
 {
     uint64_t unk00;
@@ -5147,21 +5133,21 @@ struct UnkOwner
     UnkTable table;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
-void BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptHandlePolicy(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
+void BSTScatterTableKernel_ConditionalRemoveAt_uint64_AlwaysMatchFunctor(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
 
-void BSTHashMapBase_Remove_BGSGameScriptHandlePolicy(UnkOwner* owner, uint64_t* key)
+void BSTHashMapBase_Remove_uint64_uint(UnkOwner* owner, uint64_t* key)
 {
     UnkTable* table = &owner->table;
     uint32_t hash;
     bool result;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptHandlePolicy(table, table->unk20, hash, key, &result);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSTScatterTableKernel_ConditionalRemoveAt_uint64_AlwaysMatchFunctor(table, table->unk20, hash, key, &result);
 }
-}   // namespace ns_BSTHashMapBase_Remove_BGSGameScriptHandlePolicy
+}   // namespace ns_BSTHashMapBase_Remove_uint64_uint
 
 // @f4 0x1412e8190
-namespace ns_BSTHashMapBase_Remove_BGSGameScriptHandlePolicy_2 {
+namespace ns_BSTHashMapBase_Remove_uint64_bool {
 struct UnkTable
 {
     uint64_t unk00;
@@ -5177,21 +5163,21 @@ struct UnkOwner
     UnkTable table;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
-void BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptHandlePolicy_2(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
+void BSTScatterTableKernel_ConditionalRemoveAt_uint64_bool(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
 
-void BSTHashMapBase_Remove_BGSGameScriptHandlePolicy_2(UnkOwner* owner, uint64_t* key)
+void BSTHashMapBase_Remove_uint64_bool(UnkOwner* owner, uint64_t* key)
 {
     UnkTable* table = &owner->table;
     uint32_t hash;
     bool result;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptHandlePolicy_2(table, table->unk20, hash, key, &result);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSTScatterTableKernel_ConditionalRemoveAt_uint64_bool(table, table->unk20, hash, key, &result);
 }
-}   // namespace ns_BSTHashMapBase_Remove_BGSGameScriptHandlePolicy_2
+}   // namespace ns_BSTHashMapBase_Remove_uint64_bool
 
 // @f4 0x1412e81e0
-namespace ns_BSTScatterTableKernel_Remove_BGSGameScriptHandlePolicy {
+namespace ns_BSTScatterTableKernel_Remove_uint64_BSTScatterTableDefaultKVStorage {
 struct ScatterTable64;
 struct ScatterTableEntry64;
 
@@ -5201,18 +5187,18 @@ struct RemovedEntry {
     uint64_t value;
 };
 
-bool BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptHandlePolicy(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
+bool BSTScatterTableKernel_ConditionalRemoveAt_uint64_AlwaysMatchFunctor(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
 
 // Removes the key, discarding the removed entry.
-bool BSTScatterTableKernel_Remove_BGSGameScriptHandlePolicy(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key)
+bool BSTScatterTableKernel_Remove_uint64_BSTScatterTableDefaultKVStorage(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key)
 {
     RemovedEntry removed;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptHandlePolicy(table, entries, count, key, &removed);
+    return BSTScatterTableKernel_ConditionalRemoveAt_uint64_AlwaysMatchFunctor(table, entries, count, key, &removed);
 }
-}   // namespace ns_BSTScatterTableKernel_Remove_BGSGameScriptHandlePolicy
+}   // namespace ns_BSTScatterTableKernel_Remove_uint64_BSTScatterTableDefaultKVStorage
 
 // @f4 0x1412e8200
-namespace ns_BSTScatterTableKernel_Remove_BGSGameScriptHandlePolicy_2 {
+namespace ns_BSTScatterTableKernel_Remove_uint64_bool {
 struct ScatterTable64;
 struct ScatterTableEntry64;
 
@@ -5222,18 +5208,18 @@ struct RemovedEntry {
     uint64_t value;
 };
 
-bool BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptHandlePolicy_2(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
+bool BSTScatterTableKernel_ConditionalRemoveAt_uint64_bool(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
 
 // Removes the key, discarding the removed entry.
-bool BSTScatterTableKernel_Remove_BGSGameScriptHandlePolicy_2(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key)
+bool BSTScatterTableKernel_Remove_uint64_bool(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key)
 {
     RemovedEntry removed;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptHandlePolicy_2(table, entries, count, key, &removed);
+    return BSTScatterTableKernel_ConditionalRemoveAt_uint64_bool(table, entries, count, key, &removed);
 }
-}   // namespace ns_BSTScatterTableKernel_Remove_BGSGameScriptHandlePolicy_2
+}   // namespace ns_BSTScatterTableKernel_Remove_uint64_bool
 
 // @f4 0x1412e8220
-namespace ns_BSTScatterTableBase_RemoveAtImpl_BGSGameScriptHandlePolicy {
+namespace ns_BSTScatterTableBase_RemoveAtImpl_bool {
 // Real name (PC PDB 2019): BSTScatterTableBase<...>::RemoveAtImpl  // src: PC_PDB_2019 0x1412e8220
 
 struct ScatterEntry
@@ -5260,14 +5246,14 @@ struct ScatterTable
     ScatterEntry* pTable;
 };
 
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned int* crc, unsigned __int64 key, unsigned int len);
+extern "C" void BSCRC32_GenerateCRC_uint64(unsigned int* crc, unsigned __int64 key, unsigned int len);
 
 static bool IsEmpty(const ScatterEntry* cur, const ScatterEntry* end)
 {
     return cur < end && cur->pNext == nullptr;
 }
 
-ScatterIterator* BSTScatterTableBase_RemoveAtImpl_BGSGameScriptHandlePolicy(ScatterTable* table, ScatterIterator* result, const ScatterIterator* where)
+ScatterIterator* BSTScatterTableBase_RemoveAtImpl_bool(ScatterTable* table, ScatterIterator* result, const ScatterIterator* where)
 {
     ScatterEntry* pCurr = where->pCurr;
     if (pCurr == nullptr)
@@ -5279,7 +5265,7 @@ ScatterIterator* BSTScatterTableBase_RemoveAtImpl_BGSGameScriptHandlePolicy(Scat
         if (pNext == table->pTerminator)
         {
             unsigned int aiCRC;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&aiCRC, pCurr->Key, 0);
+            BSCRC32_GenerateCRC_uint64(&aiCRC, pCurr->Key, 0);
             ScatterEntry* bucket = &table->pTable[aiCRC & (unsigned __int64)(table->uiSize - 1)];
             if (bucket != pCurr)
             {
@@ -5321,10 +5307,10 @@ label15:
     result->pEnd = pEnd;
     return result;
 }
-}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_BGSGameScriptHandlePolicy
+}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_bool
 
 // @f4 0x1412e8320
-namespace ns_BSTScatterTableBase_RemoveImpl_BGSGameScriptHandlePolicy {
+namespace ns_BSTScatterTableBase_RemoveImpl_uint64_uint {
 struct HashMap
 {
 	uint64_t unk00;  // 00
@@ -5334,20 +5320,20 @@ struct HashMap
 	void* entries;   // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* a_hash, void* a_key, uint32_t a_seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptHandlePolicy(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
+void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
+bool BSTScatterTableKernel_ConditionalRemoveAt_uint64_AlwaysMatchFunctor(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
-bool BSTScatterTableBase_RemoveImpl_BGSGameScriptHandlePolicy(HashMap* a_map, void** a_key)
+bool BSTScatterTableBase_RemoveImpl_uint64_uint(HashMap* a_map, void** a_key)
 {
 	uint32_t hash;
 	bool result;
-	BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *a_key, 0);
-	return BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptHandlePolicy(a_map, a_map->entries, hash, a_key, &result);
+	BSCRC32_GenerateCRC_uint64(&hash, *a_key, 0);
+	return BSTScatterTableKernel_ConditionalRemoveAt_uint64_AlwaysMatchFunctor(a_map, a_map->entries, hash, a_key, &result);
 }
-}   // namespace ns_BSTScatterTableBase_RemoveImpl_BGSGameScriptHandlePolicy
+}   // namespace ns_BSTScatterTableBase_RemoveImpl_uint64_uint
 
 // @f4 0x1412e8370
-namespace ns_BSTScatterTableBase_RemoveImpl_BGSGameScriptHandlePolicy_2 {
+namespace ns_BSTScatterTableBase_RemoveImpl_uint64_bool {
 struct HashMap
 {
 	uint64_t unk00;  // 00
@@ -5357,20 +5343,20 @@ struct HashMap
 	void* entries;   // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* a_hash, void* a_key, uint32_t a_seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptHandlePolicy_2(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
+void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
+bool BSTScatterTableKernel_ConditionalRemoveAt_uint64_bool(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
-bool BSTScatterTableBase_RemoveImpl_BGSGameScriptHandlePolicy_2(HashMap* a_map, void** a_key)
+bool BSTScatterTableBase_RemoveImpl_uint64_bool(HashMap* a_map, void** a_key)
 {
 	uint32_t hash;
 	bool result;
-	BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *a_key, 0);
-	return BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptHandlePolicy_2(a_map, a_map->entries, hash, a_key, &result);
+	BSCRC32_GenerateCRC_uint64(&hash, *a_key, 0);
+	return BSTScatterTableKernel_ConditionalRemoveAt_uint64_bool(a_map, a_map->entries, hash, a_key, &result);
 }
-}   // namespace ns_BSTScatterTableBase_RemoveImpl_BGSGameScriptHandlePolicy_2
+}   // namespace ns_BSTScatterTableBase_RemoveImpl_uint64_bool
 
 // @f4 0x1412e8400
-namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptHandlePolicy_3 {
+namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptHandlePolicy_2 {
 struct ScatterEntry
 {
     uint64_t key;
@@ -5387,11 +5373,11 @@ struct ScatterTable
     ScatterEntry* chainEnd;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BGSGameScriptHandlePolicy(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_uint64_uint(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BGSGameScriptHandlePolicy_3(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_BGSGameScriptHandlePolicy_2(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
 {
     bool inserted = false;
     if (entries) {
@@ -5402,9 +5388,9 @@ bool BSTScatterTableKernel_SetAt_BGSGameScriptHandlePolicy_3(ScatterTable* table
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSGameScriptHandlePolicy(table, entries);
+            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_uint64_uint(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
@@ -5424,10 +5410,10 @@ bool BSTScatterTableKernel_SetAt_BGSGameScriptHandlePolicy_3(ScatterTable* table
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptHandlePolicy_3
+}   // namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptHandlePolicy_2
 
 // @f4 0x1412e8550
-namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptHandlePolicy_4 {
+namespace ns_BSTScatterTableKernel_SetAt_uint64_bool_BSTScatterTableHeapAllocator {
 struct ScatterEntry
 {
     uint64_t key;
@@ -5444,11 +5430,11 @@ struct ScatterTable
     ScatterEntry* chainEnd;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BGSGameScriptHandlePolicy_2(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_uint64_bool(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BGSGameScriptHandlePolicy_4(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_uint64_bool_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
 {
     bool inserted = false;
     if (entries) {
@@ -5459,9 +5445,9 @@ bool BSTScatterTableKernel_SetAt_BGSGameScriptHandlePolicy_4(ScatterTable* table
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSGameScriptHandlePolicy_2(table, entries);
+            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_uint64_bool(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
@@ -5481,10 +5467,10 @@ bool BSTScatterTableKernel_SetAt_BGSGameScriptHandlePolicy_4(ScatterTable* table
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptHandlePolicy_4
+}   // namespace ns_BSTScatterTableKernel_SetAt_uint64_bool_BSTScatterTableHeapAllocator
 
 // @f4 0x1412e86a0
-namespace ns_BSTScatterTableBase_SetAtImpl_u_int64_u_int {
+namespace ns_BSTScatterTableBase_SetAtImpl_uint64_uint_BSTScatterTableHeapAllocator {
 struct HashMap
 {
     uint64_t unk00;
@@ -5494,23 +5480,23 @@ struct HashMap
     void* entries;  // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, void* key, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSGameScriptHandlePolicy(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_BGSGameScriptHandlePolicy(HashMap* map);
+void BSTScatterTableBase_Rehash_uint64_uint(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_u_int64_u_int(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_uint64_uint_BSTScatterTableHeapAllocator(HashMap* map, void** key, void** value)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
     while (!BSTScatterTableKernel_SetAt_BGSGameScriptHandlePolicy(map, map->entries, keyHash, key, value, &result))
-        BSTScatterTableBase_Rehash_BGSGameScriptHandlePolicy(map);
+        BSTScatterTableBase_Rehash_uint64_uint(map);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_u_int64_u_int
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint64_uint_BSTScatterTableHeapAllocator
 
 // @f4 0x1412e8730
-namespace ns_BSTScatterTableBase_SetAtImpl_u_int64_bool {
+namespace ns_BSTScatterTableBase_SetAtImpl_uint64_bool_BSTScatterTableHeapAllocator {
 struct HashMap
 {
     uint64_t unk00;
@@ -5520,20 +5506,20 @@ struct HashMap
     void* entries;  // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BGSGameScriptHandlePolicy_2(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_BGSGameScriptHandlePolicy_2(HashMap* map);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_uint64_bool_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
+void BSTScatterTableBase_Rehash_uint64_bool(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_u_int64_bool(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_uint64_bool_BSTScatterTableHeapAllocator(HashMap* map, void** key, void** value)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BGSGameScriptHandlePolicy_2(map, map->entries, keyHash, key, value, &result))
-        BSTScatterTableBase_Rehash_BGSGameScriptHandlePolicy_2(map);
+    while (!BSTScatterTableKernel_SetAt_uint64_bool_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
+        BSTScatterTableBase_Rehash_uint64_bool(map);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_u_int64_bool
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint64_bool_BSTScatterTableHeapAllocator
 
 // @f4 0x1412e8910
 namespace ns_GameScript_AddUniqueIDVisitor_WriteDataImpl {
@@ -5576,11 +5562,11 @@ void init_DEG_1_BGSGameScriptHandlePolicy()
 // @f4 0x142ad2770
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSGameScriptHandlePolicy {
 extern unsigned char EmptyIdentifierSC_BGSGameScriptHandlePolicy[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_BGSGameScriptHandlePolicy()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BGSGameScriptHandlePolicy, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSGameScriptHandlePolicy, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSGameScriptHandlePolicy
 
@@ -5664,7 +5650,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptHandlePolicy()
 
 // @f4 0x142ad2860
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptHandlePolicy {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSGameScriptHandlePolicy[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -5672,7 +5658,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptHandlePolicy();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptHandlePolicy()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSGameScriptHandlePolicy, string_2);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSGameScriptHandlePolicy, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptHandlePolicy);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptHandlePolicy
@@ -5790,12 +5776,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

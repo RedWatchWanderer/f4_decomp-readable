@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <new>
 #include <xmmintrin.h>
+#include <intrin.h>
 
 // @f4 0x14283ab50
 namespace ns_BSShaderMaterial_ctor {
@@ -80,7 +81,7 @@ namespace ns_BSShaderMaterial_Create {
 // src: PC_PDB_2019 0x14283ac80 (BSShaderMaterial::Create, BSShader/BSShaderMaterial.cpp): makes a new default material.
 
 // The thread's current memory context id.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
 extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
@@ -91,8 +92,8 @@ void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, boo
 // Sets the thread's memory context for a scope.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -210,8 +211,8 @@ struct Localm28
 	unsigned int u14;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(void*, unsigned int, unsigned int);
-void BSCRC32_GenerateCRC_u_int_void_u_int_u_int(void*, void*, unsigned int, unsigned int);
+void BSCRC32_GenerateCRC_2(void*, unsigned int, unsigned int);
+void BSCRC32_GenerateCRC(void*, void*, unsigned int, unsigned int);
 
 unsigned int BSShaderMaterial_ComputeCRC32(Object* apThis, unsigned int auiArg1)
 {
@@ -222,9 +223,9 @@ unsigned int BSShaderMaterial_ComputeCRC32(Object* apThis, unsigned int auiArg1)
 	kLocalm28.u8 = apThis->u1c;
 	unsigned int r0 = apThis->V6();
 	unsigned int uiHash;
-	BSCRC32_GenerateCRC_u_int_u_int_u_int(&uiHash, r0, 0);
+	BSCRC32_GenerateCRC_2(&uiHash, r0, 0);
 	unsigned int uiResult;
-	BSCRC32_GenerateCRC_u_int_void_u_int_u_int(&uiResult, &kLocalm28, 0x18, uiHash);
+	BSCRC32_GenerateCRC(&uiResult, &kLocalm28, 0x18, uiHash);
 	return uiResult;
 }
 }   // namespace ns_BSShaderMaterial_ComputeCRC32
@@ -256,7 +257,7 @@ struct StackObj20
 };
 
 extern unsigned char BSShaderMaterial_vftable[];
-extern void* BSTSingletonSDMBase_pinstanceS_74;
+extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialManager;
 extern void* BSShaderMaterial_pDefault;
 void* BSMaterialManager_RegisterMaterial(void*, void*, int, int);
 
@@ -275,20 +276,20 @@ void BSShaderMaterial_CreateDefault()
         tmp.m24 = 0x3f800000;
         tmp.m20 = 0x3f800000;
         tmp.m28 = 0x3f800000;
-        BSShaderMaterial_pDefault = BSMaterialManager_RegisterMaterial(BSTSingletonSDMBase_pinstanceS_74, &tmp, 0, 0);
+        BSShaderMaterial_pDefault = BSMaterialManager_RegisterMaterial(BSTSingletonSDMBase_pinstanceS_BSMaterialManager, &tmp, 0, 0);
     }
 }
 }   // namespace ns_BSShaderMaterial_CreateDefault
 
 // @f4 0x14283ae80
 namespace ns_BSShaderMaterial_DestroyDefault {
-extern void* BSTSingletonSDMBase_pinstanceS_74;
+extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialManager;
 extern void* BSShaderMaterial_pDefault;
 void BSMaterialManager_UnregisterMaterial(void*, void*);
 
 void BSShaderMaterial_DestroyDefault()
 {
-    BSMaterialManager_UnregisterMaterial(BSTSingletonSDMBase_pinstanceS_74, BSShaderMaterial_pDefault);
+    BSMaterialManager_UnregisterMaterial(BSTSingletonSDMBase_pinstanceS_BSMaterialManager, BSShaderMaterial_pDefault);
     BSShaderMaterial_pDefault = 0;
 }
 }   // namespace ns_BSShaderMaterial_DestroyDefault
@@ -311,26 +312,26 @@ struct Handle {
 };
 
 struct Object;
-void BSCRC32_GenerateCRC_u_int_void_u_int_u_int(Handle* handle, Object* object, int kind, uint32_t value);
+void BSCRC32_GenerateCRC(Handle* handle, Object* object, int kind, uint32_t value);
 
 // The kind-24 handle for the object and value.
 uint32_t BSCRC32_CRC_BSShaderMaterial_ComputeCRC32_2_Databuffer(Object* object, uint32_t value)
 {
     Handle handle;
-    BSCRC32_GenerateCRC_u_int_void_u_int_u_int(&handle, object, 24, value);
+    BSCRC32_GenerateCRC(&handle, object, 24, value);
     return handle.value;
 }
 }   // namespace ns_BSCRC32_CRC_BSShaderMaterial_ComputeCRC32_2_Databuffer
 
 // @f4 0x14283aef0
 namespace ns_BSCRC32_CRC_BSShaderMaterial_ComputeCRC32_2_Databuffer_BSIntToType_24 {
-void BSCRC32_GenerateCRC_u_int_void_u_int_u_int(uint32_t* result, const void* data, uint32_t size, uint32_t seed);  // checksum of a block of bytes
+void BSCRC32_GenerateCRC(uint32_t* result, const void* data, uint32_t size, uint32_t seed);  // checksum of a block of bytes
 
 // Returns the checksum of the 0x18-byte object, continuing from seed.
 uint32_t BSCRC32_CRC_BSShaderMaterial_ComputeCRC32_2_Databuffer_BSIntToType_24(const void* object, uint32_t seed, void* unused)
 {
     uint32_t result;
-    BSCRC32_GenerateCRC_u_int_void_u_int_u_int(&result, object, 0x18, seed);
+    BSCRC32_GenerateCRC(&result, object, 0x18, seed);
     return result;
 }
 }   // namespace ns_BSCRC32_CRC_BSShaderMaterial_ComputeCRC32_2_Databuffer_BSIntToType_24
@@ -399,3 +400,45 @@ void BSShaderMaterial::ReceiveValuesFromRootMaterial(BSShaderProperty* property)
 {
 }
 }   // namespace ns_BSShaderMaterial_ReceiveValuesFromRootMaterial
+
+// @f4 0x142b4be20
+namespace ns_init_BSShaderMaterialExtraData_TagS {
+class BSFixedString;
+
+extern BSFixedString BSShaderMaterialExtraData_TagS;
+extern BSFixedString* BSFixedString_ctor_char(BSFixedString* string, const char* text);
+extern int atexit_atonexit(void (*callback)());
+extern void atexit_BSShaderMaterialExtraData_TagS();
+
+// src: The initializer's string literal supplies the name.
+void InitializeSMEDFixedString()
+{
+    BSFixedString_ctor_char(&BSShaderMaterialExtraData_TagS, "SMED");
+    atexit_atonexit(atexit_BSShaderMaterialExtraData_TagS);
+}
+}   // namespace ns_init_BSShaderMaterialExtraData_TagS
+
+// @f4 0x142b4be50
+namespace ns_init_BSShaderMaterialExtraData_ms_RTTI {
+struct TypeRegistration;
+struct TypeInfo;
+extern TypeRegistration BSShaderMaterialExtraData_ms_RTTI;
+extern TypeInfo NiExtraData_ms_RTTI;
+void NiRTTI_ctor(TypeRegistration* registration, const char* name, TypeInfo* info);
+
+// Registers the BSShaderMaterialExtraData type by name.  src: STRING "BSShaderMaterialExtraData"
+void init_BSShaderMaterialExtraData_ms_RTTI()
+{
+    NiRTTI_ctor(&BSShaderMaterialExtraData_ms_RTTI, "BSShaderMaterialExtraData", &NiExtraData_ms_RTTI);
+}
+}   // namespace ns_init_BSShaderMaterialExtraData_ms_RTTI
+
+// @f4 0x142c094b0
+namespace ns_atexit_BSShaderMaterialExtraData_TagS {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char BSShaderMaterialExtraData_TagS;
+void BSFixedString_dtor(void *object);
+
+void atexit_BSShaderMaterialExtraData_TagS() { BSFixedString_dtor(&BSShaderMaterialExtraData_TagS); }
+}   // namespace ns_atexit_BSShaderMaterialExtraData_TagS

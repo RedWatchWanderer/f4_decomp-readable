@@ -1,4 +1,5 @@
 // Functions of gamebryo/corelibs/nimain/NiGeometryData in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <stddef.h>
@@ -7,6 +8,7 @@
 #include <string.h>
 #include <intrin.h>
 #include "NiRefObject.h"
+#include <xmmintrin.h>
 
 // @f4 0x141bae260
 namespace ns_NiGeometryData_LoadBinary {
@@ -85,7 +87,7 @@ public:
 void NiObject_LoadBinary(void*, void*);
 void NiStream_GetGroupFromID(NiStream*, uint32_t);
 void NiBound_LoadBinary(void*, NiStream*);
-void NiColorA_LoadBinary_NiStream_NiColorA_u_int(NiStream*, void*, uint32_t);
+void NiColorA_LoadBinary_uint(NiStream*, void*, uint32_t);
 void NiStream_ReadLinkID(void*);
 
 struct NiStream
@@ -183,7 +185,7 @@ void NiGeometryData::LoadBinary(NiStream& kStream)
         this->ColorA = color;
 
         if (this->m_bSaveVertexData)
-            NiColorA_LoadBinary_NiStream_NiColorA_u_int(&kStream, color, this->m_usVertices);
+            NiColorA_LoadBinary_uint(&kStream, color, this->m_usVertices);
     }
 
     if (GetTextureSets() > 0)
@@ -580,6 +582,85 @@ extern "C" void NiGeometryData_CreateNormals(Cls* self, uint8_t clear)
     }
 }
 }   // namespace ns_NiGeometryData_CreateNormals
+
+// @f4 0x141baef20
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+namespace ns_NiGeometryData_StoreNormalBinormalTangent {
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+
+// src: PC_PDB_2019 layout (NiGeometryData, size 0x70); Gamebryo 2.6 source NiGeometryData.h
+class NiGeometryData
+{
+public:
+    enum DataFlags
+    {
+        NBT_METHOD_NONE = 0x0000,
+        NBT_METHOD_MASK = 0xF000
+    };
+
+    template <class T>
+    class TPtrAllocation
+    {
+    public:
+        operator bool() const { return m_pData != 0; }
+        T& operator[](int iIndex) const { return m_pData[iIndex]; }
+
+        T* m_pData;
+    };
+
+    DataFlags GetNormalBinormalTangentMethod() const
+    {
+        return static_cast<DataFlags>(m_usDataFlags & NBT_METHOD_MASK);
+    }
+
+    void SetNormalBinormalTangentMethod(DataFlags eNBTMethod)
+    {
+        m_usDataFlags = static_cast<unsigned short>((m_usDataFlags & ~NBT_METHOD_MASK) | eNBTMethod);
+    }
+
+    void StoreNormalBinormalTangent(DataFlags eNBTMethod);
+
+    void* m_vtable;                     // 0x0
+    char m_pad08[8];                    // 0x8
+    unsigned short m_usVertices;        // 0x10
+    unsigned short m_usID;              // 0x12
+    unsigned short m_usDirtyFlags;      // 0x14
+    unsigned short m_usDataFlags;       // 0x16
+    char m_pad18[0x20];                 // 0x18
+    TPtrAllocation<NiPoint3> NormalA;   // 0x38
+};
+
+// src: PC_PDB_2019 0x141baef20; Gamebryo 2.6 source NiGeometryData.cpp:122 (StoreNormalBinormalTangent)
+void NiGeometryData::StoreNormalBinormalTangent(DataFlags eNBTMethod)
+{
+    if (GetNormalBinormalTangentMethod() == eNBTMethod)
+        return;
+
+    SetNormalBinormalTangentMethod(eNBTMethod);
+
+    if (!NormalA)
+        return;
+
+    unsigned int uiFactor = 1;
+    if (eNBTMethod != NBT_METHOD_NONE)
+        uiFactor = 3;
+
+    unsigned int uiSize = m_usVertices * uiFactor * sizeof(NiPoint3);
+    TPtrAllocation<NiPoint3> pkNormal;
+    pkNormal.m_pData = static_cast<NiPoint3*>(MemoryManager::Instance().Allocate(uiSize, 4, true));
+    TPtrAllocation<NiPoint3> pkSource = NormalA;
+    for (unsigned int uiIndex = 0; uiIndex < m_usVertices; uiIndex++)
+        pkNormal[uiIndex] = pkSource[uiIndex];
+
+    if (eNBTMethod != NBT_METHOD_NONE)
+        memset(&pkNormal[m_usVertices], 0, sizeof(NiPoint3) * m_usVertices * 2);
+
+    NiPoint3* pkOld = NormalA.m_pData;
+    MemoryManager::Instance().Deallocate(pkOld, true);
+    NormalA = pkNormal;
+}
+}   // namespace ns_NiGeometryData_StoreNormalBinormalTangent
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
 // @f4 0x141baf060
 namespace ns_NiGeometryData_ClearNormals {
@@ -1088,7 +1169,7 @@ void NiGeometryData_SetData(
 
 // @f4 0x141baf650
 namespace ns_NiGeometryData_IndexSort {
-extern "C" void* NiMalloc_u_int64(uint64_t size);
+extern "C" void* NiMalloc_uint64(uint64_t size);
 extern "C" void NiGeometryData_IndexQSort(void* self, void* a, uint32_t b, uint32_t c, uint64_t d, uint64_t e, uint64_t f, uint64_t g);
 
 struct Cls {
@@ -1105,9 +1186,9 @@ extern "C" void NiGeometryData_IndexSort(Cls* self, void** out1, void** out2, ui
 {
     uint32_t count = self->unk10;
     uint64_t size = static_cast<uint64_t>(count) * 2;
-    void* p1 = NiMalloc_u_int64(size);
+    void* p1 = NiMalloc_uint64(size);
     *out1 = p1;
-    void* p2 = NiMalloc_u_int64(size);
+    void* p2 = NiMalloc_uint64(size);
     *out2 = p2;
 
     uint16_t i = 0;
@@ -1153,14 +1234,14 @@ extern "C" void NiGeometryData_IndexSort(Cls* self, void** out1, void** out2, ui
 
 // @f4 0x141baf750
 namespace ns_NiGeometryData_VertexCompare {
-struct F3_141baf750 { float x, y, z; };
-struct F4_141baf750 { float r, g, b, a; };
-struct F2_141baf750 { float x, y; };
+struct LocalF3 { float x, y, z; };
+struct LocalF4 { float r, g, b, a; };
+struct LocalF2 { float x, y; };
 
 // src: PC_PDB_2019 0x141baf750
 int NiGeometryData_VertexCompare(void* self, uint16_t v0, uint16_t v1,
-                  const F3_141baf750* a0, const F3_141baf750* a1,
-                  const F4_141baf750* a2, const F2_141baf750* a3)
+                  const LocalF3* a0, const LocalF3* a1,
+                  const LocalF4* a2, const LocalF2* a3)
 {
     if (a0) {
         const float* p1 = &a0[v1].x;
@@ -1207,7 +1288,7 @@ int NiGeometryData_VertexCompare(void* self, uint16_t v0, uint16_t v1,
 }   // namespace ns_NiGeometryData_VertexCompare
 
 // @f4 0x141baf8c0
-namespace ns_NiGeometryData_AllocateVertices_u_int_u_int_bool {
+namespace ns_NiGeometryData_AllocateVertices_bool {
 // src: PDB 1.10.155
 struct NiGeometryData
 {
@@ -1241,10 +1322,10 @@ NiGeometryData::TPtrAllocation<NiPoint3>* NiGeometryData::AllocateVertices(
   result->Ptr = (NiPoint3*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, uiBytes, auiAlign, true);
   return result;
 }
-}   // namespace ns_NiGeometryData_AllocateVertices_u_int_u_int_bool
+}   // namespace ns_NiGeometryData_AllocateVertices_bool
 
 // @f4 0x141baf930
-namespace ns_NiGeometryData_AllocateNormals_u_int_u_int_bool {
+namespace ns_NiGeometryData_AllocateNormals_bool {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t align, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
@@ -1254,7 +1335,7 @@ struct Cls {
     void* data;
 };
 
-extern "C" Cls* NiGeometryData_AllocateNormals_u_int_u_int_bool(Cls* self, uint32_t count, uint32_t align)
+extern "C" Cls* NiGeometryData_AllocateNormals_bool(Cls* self, uint32_t count, uint32_t align)
 {
     uint32_t size = count * 3 * 4;
     if (MemoryManager_Instance_uiinitFence != 2U) {
@@ -1263,10 +1344,10 @@ extern "C" Cls* NiGeometryData_AllocateNormals_u_int_u_int_bool(Cls* self, uint3
     self->data = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, align, true);
     return self;
 }
-}   // namespace ns_NiGeometryData_AllocateNormals_u_int_u_int_bool
+}   // namespace ns_NiGeometryData_AllocateNormals_bool
 
 // @f4 0x141baf9a0
-namespace ns_NiGeometryData_AllocateColors_u_int_u_int_bool {
+namespace ns_NiGeometryData_AllocateColors_bool {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t a, bool b);
 extern "C" void* memset_2(void* dst, int val, uint64_t size);
@@ -1277,7 +1358,7 @@ struct Cls {
     void* data;
 };
 
-extern "C" Cls* NiGeometryData_AllocateColors_u_int_u_int_bool(Cls* self, uint32_t count, uint32_t align)
+extern "C" Cls* NiGeometryData_AllocateColors_bool(Cls* self, uint32_t count, uint32_t align)
 {
     uint32_t size = count << 4;
     if (MemoryManager_Instance_uiinitFence != 2U) {
@@ -1293,10 +1374,10 @@ extern "C" Cls* NiGeometryData_AllocateColors_u_int_u_int_bool(Cls* self, uint32
     }
     return self;
 }
-}   // namespace ns_NiGeometryData_AllocateColors_u_int_u_int_bool
+}   // namespace ns_NiGeometryData_AllocateColors_bool
 
 // @f4 0x141bafa30
-namespace ns_NiGeometryData_AllocateTextures_u_int_u_int_bool {
+namespace ns_NiGeometryData_AllocateTextures_bool {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t align, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
@@ -1306,7 +1387,7 @@ struct Cls {
     void* data;
 };
 
-extern "C" Cls* NiGeometryData_AllocateTextures_u_int_u_int_bool(Cls* self, uint32_t count, uint32_t align)
+extern "C" Cls* NiGeometryData_AllocateTextures_bool(Cls* self, uint32_t count, uint32_t align)
 {
     uint32_t size = count * 8;
     if (MemoryManager_Instance_uiinitFence != 2U) {
@@ -1315,7 +1396,7 @@ extern "C" Cls* NiGeometryData_AllocateTextures_u_int_u_int_bool(Cls* self, uint
     self->data = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, align, true);
     return self;
 }
-}   // namespace ns_NiGeometryData_AllocateTextures_u_int_u_int_bool
+}   // namespace ns_NiGeometryData_AllocateTextures_bool
 
 // @f4 0x141bafaa0
 namespace ns_NiGeometryData_DeallocateVertices {
@@ -1623,18 +1704,18 @@ void* ScalarDeletingDestructor(NiGeometryData* object, unsigned int flags)
 }   // namespace ns_NiGeometryData_scalar_deleting_dtor
 
 // @f4 0x141bb0520
-namespace ns_NiGeometryData_AllocateColors_u_int {
-void NiGeometryData_AllocateColors_u_int_u_int_bool(void*, int, int, unsigned char);
+namespace ns_NiGeometryData_AllocateColors {
+void NiGeometryData_AllocateColors_bool(void*, int, int, unsigned char);
 
-void* NiGeometryData_AllocateColors_u_int(void* apArg1, void* apArg2, int apArg3)
+void* NiGeometryData_AllocateColors(void* apArg1, void* apArg2, int apArg3)
 {
-    NiGeometryData_AllocateColors_u_int_u_int_bool(apArg2, apArg3, 4, 1);
+    NiGeometryData_AllocateColors_bool(apArg2, apArg3, 4, 1);
     return apArg2;
 }
-}   // namespace ns_NiGeometryData_AllocateColors_u_int
+}   // namespace ns_NiGeometryData_AllocateColors
 
 // @f4 0x141bb0550
-namespace ns_NiGeometryData_AllocateNormals_u_int {
+namespace ns_NiGeometryData_AllocateNormals {
 class HeapManager;
 
 void* MemoryManager_Allocate(HeapManager* heap, size_t size, uint32_t alignment, bool aligned);
@@ -1660,27 +1741,27 @@ public:
 
 struct ElementAllocator
 {
-    ElementBuffer NiGeometryData_AllocateNormals_u_int(uint32_t count);
+    ElementBuffer NiGeometryData_AllocateNormals(uint32_t count);
 };
 
 // Allocates a 4-byte-aligned block from the game heap for the given number of 12-byte elements.
-ElementBuffer ElementAllocator::NiGeometryData_AllocateNormals_u_int(uint32_t count)
+ElementBuffer ElementAllocator::NiGeometryData_AllocateNormals(uint32_t count)
 {
     uint32_t size = count * sizeof(Element);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     return ElementBuffer(static_cast<Element*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 4, true)));
 }
-}   // namespace ns_NiGeometryData_AllocateNormals_u_int
+}   // namespace ns_NiGeometryData_AllocateNormals
 
 // @f4 0x141bb05b0
-namespace ns_NiGeometryData_AllocateTextures_u_int {
+namespace ns_NiGeometryData_AllocateTextures {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t alignment, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer;
 
-extern "C" void* NiGeometryData_AllocateTextures_u_int(void* self, void** out, uint32_t count)
+extern "C" void* NiGeometryData_AllocateTextures(void* self, void** out, uint32_t count)
 {
     uint32_t size = count * 8;
     if (MemoryManager_Instance_uiinitFence != 2U) {
@@ -1690,16 +1771,16 @@ extern "C" void* NiGeometryData_AllocateTextures_u_int(void* self, void** out, u
     *out = mem;
     return out;
 }
-}   // namespace ns_NiGeometryData_AllocateTextures_u_int
+}   // namespace ns_NiGeometryData_AllocateTextures
 
 // @f4 0x141bb0610
-namespace ns_NiGeometryData_AllocateVertices_u_int {
+namespace ns_NiGeometryData_AllocateVertices {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t alignment, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-extern "C" void* NiGeometryData_AllocateVertices_u_int(void* self, void** out, uint32_t count)
+extern "C" void* NiGeometryData_AllocateVertices(void* self, void** out, uint32_t count)
 {
     uint32_t size = count * 3 * 4;
     if (MemoryManager_Instance_uiinitFence != 2U) {
@@ -1709,7 +1790,7 @@ extern "C" void* NiGeometryData_AllocateVertices_u_int(void* self, void** out, u
     *out = mem;
     return out;
 }
-}   // namespace ns_NiGeometryData_AllocateVertices_u_int
+}   // namespace ns_NiGeometryData_AllocateVertices
 
 // @f4 0x141bb0670
 namespace ns_NiGeometryData_GetActiveVertexCount {
@@ -2003,7 +2084,7 @@ int NiGeometryData_IsTriStripsData(const NiGeometryData*)
 }   // namespace ns_NiGeometryData_IsTriStripsData
 
 // @f4 0x141bb0770
-namespace ns_NiPoint2_LoadBinary_NiStream_NiPoint2_u_int {
+namespace ns_NiPoint2_LoadBinary_uint {
 // A separately allocated target owned by the holder; its first virtual slot is
 // an allocation-style call that returns the number of bytes it consumed.
 struct TaskTarget
@@ -2020,7 +2101,7 @@ struct Holder
 };
 
 // Enqueues a run of count double-word records.  src: reasoned name
-void NiPoint2_LoadBinary_NiStream_NiPoint2_u_int(Holder* self, uint32_t uiFlags, uint32_t uiCount)
+void NiPoint2_LoadBinary_uint(Holder* self, uint32_t uiFlags, uint32_t uiCount)
 {
     TaskTarget* pTarget = self->m_pTarget;
     uint64_t uiBytes = (uint64_t)(uiCount * 2) * sizeof(uint32_t);
@@ -2029,10 +2110,10 @@ void NiPoint2_LoadBinary_NiStream_NiPoint2_u_int(Holder* self, uint32_t uiFlags,
             pTarget, uiFlags, uiBytes);
     pTarget->m_uiOffset += uiWritten;
 }
-}   // namespace ns_NiPoint2_LoadBinary_NiStream_NiPoint2_u_int
+}   // namespace ns_NiPoint2_LoadBinary_uint
 
 // @f4 0x141bb07a0
-namespace ns_NiPoint3_LoadBinary_NiStream_NiPoint3_u_int {
+namespace ns_NiPoint3_LoadBinary_uint {
 struct SubObject
 {
     virtual void unknown000();
@@ -2051,15 +2132,15 @@ struct Object
     SubObject* unknown398;
 };
 
-void NiPoint3_LoadBinary_NiStream_NiPoint3_u_int(Object* object, uint64_t context, uint32_t count)
+void NiPoint3_LoadBinary_uint(Object* object, uint64_t context, uint32_t count)
 {
     SubObject* child = object->unknown398;
     child->totalSize += child->unknown028(context, (uint64_t)(count * 3) * 4);
 }
-}   // namespace ns_NiPoint3_LoadBinary_NiStream_NiPoint3_u_int
+}   // namespace ns_NiPoint3_LoadBinary_uint
 
 // @f4 0x141bb07f0
-namespace ns_NiPoint2_SaveBinary_NiStream_NiPoint2_u_int {
+namespace ns_NiPoint2_SaveBinary_uint {
 class NiBinaryStream {
 public:
     virtual void fn0() = 0;
@@ -2072,19 +2153,19 @@ public:
     uint64_t bytesWritten;
 };
 
-void NiPoint2_SaveBinary_NiStream_NiPoint2_u_int(int64_t argument1, uint64_t argument2, uint32_t argument3)
+void NiPoint2_SaveBinary_uint(int64_t argument1, uint64_t argument2, uint32_t argument3)
 {
     NiBinaryStream* stream = *(NiBinaryStream**)(argument1 + 0x3a0);
     uint64_t written = stream->Write(argument2, (uint64_t)(argument3 * 8));
     stream->bytesWritten = stream->bytesWritten + written;
 }
-}   // namespace ns_NiPoint2_SaveBinary_NiStream_NiPoint2_u_int
+}   // namespace ns_NiPoint2_SaveBinary_uint
 
 // @f4 0x141bb0820
-namespace ns_NiPoint3_SaveBinary_NiStream_NiPoint3_u_int {
+namespace ns_NiPoint3_SaveBinary_uint {
 typedef uint64_t (*Callback3R)(uint64_t, uint64_t, uint64_t);
 
-void NiPoint3_SaveBinary_NiStream_NiPoint3_u_int(int64_t argument1,uint64_t argument2,uint32_t argument3)
+void NiPoint3_SaveBinary_uint(int64_t argument1,uint64_t argument2,uint32_t argument3)
 {
   int64_t *value1;
   uint64_t value2;
@@ -2094,7 +2175,7 @@ void NiPoint3_SaveBinary_NiStream_NiPoint3_u_int(int64_t argument1,uint64_t argu
   value1[1] = value1[1] + value2;
   return;
 }
-}   // namespace ns_NiPoint3_SaveBinary_NiStream_NiPoint3_u_int
+}   // namespace ns_NiPoint3_SaveBinary_uint
 
 // @f4 0x141bb0850
 namespace ns_NiGeometryData_SetActiveVertexCount {
@@ -2138,3 +2219,18 @@ void NiGeometryData_SetNumTextureSets_Object::NiGeometryData_SetNumTextureSets(u
     flags = (flags & 0xFFFE) | (value & 1);
 }
 }   // namespace ns_NiGeometryData_SetNumTextureSets
+
+// @f4 0x142aef0b0
+namespace ns_init_NiGeometryData_ms_RTTI {
+struct TypeInfo;
+
+extern TypeInfo NiObject_ms_RTTI;
+extern TypeInfo NiGeometryData_ms_RTTI;
+
+void NiRTTI_ctor(TypeInfo* type, const char* name, const TypeInfo* parent);
+
+void init_NiGeometryData_ms_RTTI()
+{
+    NiRTTI_ctor(&NiGeometryData_ms_RTTI, "NiGeometryData", &NiObject_ms_RTTI);
+}
+}   // namespace ns_init_NiGeometryData_ms_RTTI

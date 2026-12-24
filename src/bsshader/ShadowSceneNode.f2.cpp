@@ -138,10 +138,10 @@ struct BSLight
 
 // Scratch tables for light weights, normalized weights, and offsets.
 extern float pfatten[100];
-extern float pfscale_ShadowSceneNode[100];
+extern float pfscale[100];
 extern NiPoint3 plightVecA[100];
-extern uint32_t S107_ShadowSceneNode;
-extern NiPoint3 NiPoint3_ZERO_2;
+extern uint32_t S107;
+extern NiPoint3 NiPoint3_ZERO;
 
 struct ShadowSceneNode
 {
@@ -159,18 +159,18 @@ struct ShadowSceneNode
 
 void ShadowSceneNode::ComputeAverageLightPos(const NiPoint3& origin, const NiPoint3& facing)
 {
-    NiPoint3 offset = NiPoint3_ZERO_2;
+    NiPoint3 offset = NiPoint3_ZERO;
     uint32_t count = 0;
     const NiLight* sun = sunLight->light;
     if (sun->AverageBrightness() > 0.4) {
         offset = sun->ReverseDirection();
         offset *= 1000.0f;
     } else {
-        if ((S107_ShadowSceneNode & 1) == 0)
-            S107_ShadowSceneNode |= 1;
-        float baseExtent = NiPoint3_ZERO_2.x > NiPoint3_ZERO_2.y ? NiPoint3_ZERO_2.x : NiPoint3_ZERO_2.y;
-        if (!(baseExtent > NiPoint3_ZERO_2.z))
-            baseExtent = NiPoint3_ZERO_2.z;
+        if ((S107 & 1) == 0)
+            S107 |= 1;
+        float baseExtent = NiPoint3_ZERO.x > NiPoint3_ZERO.y ? NiPoint3_ZERO.x : NiPoint3_ZERO.y;
+        if (!(baseExtent > NiPoint3_ZERO.z))
+            baseExtent = NiPoint3_ZERO.z;
 
         int32_t significant = 0;
         float totalWeight = 0.0f;
@@ -198,7 +198,7 @@ void ShadowSceneNode::ComputeAverageLightPos(const NiPoint3& origin, const NiPoi
                 falloff = 1.0f;
             const float weight = falloff * alignment * brightness;
             pfatten[count] = weight;
-            pfscale_ShadowSceneNode[count] = weight;
+            pfscale[count] = weight;
             if (weight > 0.01f)
                 ++significant;
             totalWeight += weight;
@@ -208,13 +208,13 @@ void ShadowSceneNode::ComputeAverageLightPos(const NiPoint3& origin, const NiPoi
 
         if (significant > 0) {
             for (uint32_t i = 0; i < count; ++i) {
-                const float share = pfscale_ShadowSceneNode[i] / totalWeight;
+                const float share = pfscale[i] / totalWeight;
                 if (share > 0.0f) {
                     offset += plightVecA[i] * share;
                 }
             }
             if (count == 0) {
-                shadowTarget = NiPoint3_ZERO_2;
+                shadowTarget = NiPoint3_ZERO;
                 return;
             }
         } else {

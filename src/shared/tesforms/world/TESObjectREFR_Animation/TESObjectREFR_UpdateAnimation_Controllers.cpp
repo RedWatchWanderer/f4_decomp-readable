@@ -213,7 +213,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x140431d00 (`anonymous namespace'::PlaySequenceSounds)
-bool PlaySequenceSounds_NiControllerSequence_TESObjectREFR(NiControllerSequence* apSequence, TESObjectREFR* apRef);
+bool PlaySequenceSounds(NiControllerSequence* apSequence, TESObjectREFR* apRef);
 
 // A game setting read here (its name is not known).
 extern bool bUseAttachRefController_uValue_str;
@@ -243,7 +243,7 @@ void TESObjectREFR::UpdateAnimation_Controllers(float afDelta)
                 NiControllerSequence* pSequence = pManager->GetSequenceAt(i);
                 if (pSequence && pSequence->GetState() != NiControllerSequence::INACTIVE)
                 {
-                    if (PlaySequenceSounds_NiControllerSequence_TESObjectREFR(pSequence, this))
+                    if (PlaySequenceSounds(pSequence, this))
                     {
                         pSequence->Deactivate(0.0f, false);
                         SetLastFinishedSequence(pSequence->GetName().QString());

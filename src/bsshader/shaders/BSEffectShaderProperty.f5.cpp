@@ -20,13 +20,13 @@ class BSShaderProperty;
 class ShadowSceneNode;
 
 // The per-thread memory context of the allocator.
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 
 // Tags allocations made in its scope.
 struct MemoryContextScope {
     unsigned int uiPrevious;
-    MemoryContextScope(unsigned int auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(unsigned int auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 };
 
 class NiTexture : public NiRefObject {

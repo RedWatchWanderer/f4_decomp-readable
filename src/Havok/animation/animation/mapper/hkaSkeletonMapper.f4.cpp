@@ -1,9 +1,48 @@
 // Functions of Havok/animation/animation/mapper/hkaSkeletonMapper in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include <new>
+
+// @f4 0x1418733a0
+namespace ns_hkaSkeletonMapper_dtor {
+// src: PC_PDB_2019 0x1418733a0
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    virtual ~hkReferencedObject() {}
+
+private:
+    unsigned int m_referenceCount;
+};
+
+class hkaSkeletonMapperData
+{
+public:
+    ~hkaSkeletonMapperData();
+};
+
+class hkaSkeletonMapper : public hkReferencedObject
+{
+public:
+    virtual ~hkaSkeletonMapper();
+
+    hkaSkeletonMapperData m_mapping;
+};
+
+hkaSkeletonMapper::~hkaSkeletonMapper()
+{
+}
+}   // namespace ns_hkaSkeletonMapper_dtor
 
 // @f4 0x141874150
-namespace ns_hkaSkeletonMapper_mapPoseLocalSpace_hkaSkeletonMapper {
+namespace ns_hkaSkeletonMapper_mapPoseLocalSpace_short_float {
 // src: Havok stack-backed array semantics
 template <typename T>
 class hkLocalArray : public hkArray<T>
@@ -95,7 +134,7 @@ void hkaSkeletonMapper::mapPoseLocalSpace(const hkQsTransformf* poseALocalSpaceO
     mapPoseLocalSpaceInternal(m_mapping, poseALocalSpaceOriginal, poseBLocalSpaceInOut, boneToTrackIndicesA,
                               boneToTrackIndicesB, partitionIndices, blendHint, true, weightsA, weightsBOut);
 }
-}   // namespace ns_hkaSkeletonMapper_mapPoseLocalSpace_hkaSkeletonMapper
+}   // namespace ns_hkaSkeletonMapper_mapPoseLocalSpace_short_float
 
 // @f4 0x1418743d0
 namespace ns_hkaSkeletonMapper_initializeBindingMaps {
@@ -285,8 +324,8 @@ void hkaSkeletonMapper::initializeBindingMaps( const hkaAnimationBinding* bindin
 namespace ns_hkaSkeletonMapper_checkMapping {
 extern "C" {
     void hkError_messageWarning(int id, const char* msg, const char* file, int line);
-    extern const char string_1517[];
-    extern const char string_1518[];
+    extern const char str_empty_58[];
+    extern const char str_None_of_the_bones_in_skeleton_have_trans[];
 }
 
 struct hkaBone {
@@ -327,7 +366,7 @@ void hkaSkeletonMapperData::checkMapping() const {
                 if (err > tol) {
                     char buf[512];
                     hkErrStream os(buf, 512);
-                    os << "Bones A:" << boneA.m_name << " and B:" << boneB.m_name << " are not fully aligned (error :" << err << string_1517;
+                    os << "Bones A:" << boneA.m_name << " and B:" << boneB.m_name << " are not fully aligned (error :" << err << str_empty_58;
                     hkError_messageWarning(0xabbaefbf, buf, "Mapper\\hkaSkeletonMapper.cpp", 0x3a0);
                 }
             }
@@ -341,7 +380,7 @@ void hkaSkeletonMapperData::checkMapping() const {
         }
         char buf[512];
         hkErrStream os(buf, 512);
-        os << string_1518;
+        os << str_None_of_the_bones_in_skeleton_have_trans;
         hkError_messageWarning(0xabba77a5, buf, "Mapper\\hkaSkeletonMapper.cpp", 0x3b7);
     }
 }
@@ -589,3 +628,49 @@ void hkaSkeletonMapper::checkMappingLocalSpace(const hkaSkeletonMapperData& mapp
 	}
 }
 }   // namespace ns_hkaSkeletonMapper_checkMappingLocalSpace
+
+// @f4 0x1418770c0
+namespace ns_hkArrayUtil_constructWithCopy_hkaSkeleton_Partition {
+class hkStringPtr
+{
+public:
+    hkStringPtr(const hkStringPtr& value);
+
+private:
+    const char* m_stringAndFlag;
+};
+
+class hkaSkeleton
+{
+public:
+    struct Partition
+    {
+        hkStringPtr m_name;
+        short m_startBoneIndex;
+        short m_numBones;
+    };
+};
+
+namespace hkTrait
+{
+template <int Value>
+struct TraitBool {};
+}
+
+class hkArrayUtil
+{
+public:
+    template <class Type>
+    static void constructWithCopy(Type* elements, int count, const Type& value, hkTrait::TraitBool<0>);
+};
+
+// src: PC_PDB_2019 0x1418770c0
+template <>
+void hkArrayUtil::constructWithCopy<hkaSkeleton::Partition>(
+    hkaSkeleton::Partition* elements, int count, const hkaSkeleton::Partition& value,
+    hkTrait::TraitBool<0>)
+{
+    for (int index = 0; index < count; ++index)
+        new (elements + index) hkaSkeleton::Partition(value);
+}
+}   // namespace ns_hkArrayUtil_constructWithCopy_hkaSkeleton_Partition

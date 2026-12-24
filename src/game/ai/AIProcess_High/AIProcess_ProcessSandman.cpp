@@ -311,7 +311,7 @@ class TESPackage
     TESWorldSpace* GetLocationWorld(Actor* apActor);
 };
 extern TESObjectCELL* TESPackage_GetLocationCell(TESPackage* self, Actor* apActor); // TESPackage::GetLocationCell
-extern TESPackage* AIProcess_GetPackageThatIsRunning_AIProcess_2(AIProcess* self);                     // AIProcess::GetPackageThatIsRunning
+extern TESPackage* AIProcess_GetPackageThatIsRunning_2(AIProcess* self);                     // AIProcess::GetPackageThatIsRunning
 extern BGSAction* AnimationSystemUtils_GetDefaultObjectForActionPerkSandman(); // AnimationSystemUtils::GetDefaultObjectForActionPerkSandman
 
 extern PlayerCharacter* TESObjectREFR_pPlayerRefr;
@@ -320,30 +320,30 @@ inline PlayerCharacter* PlayerCharacter::GetSingleton()
 {
     return pPlayer_2;
 }
-extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_6;
+extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 inline PlayerCamera* PlayerCamera::GetSingleton()
 {
-    return BSTSingletonSDMBase_pinstanceS_6;
+    return BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 }
-extern PlayerControlState* BSTSingletonSDMBase_pinstanceS_85;
+extern PlayerControlState* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 inline PlayerControlState* PlayerControlState::GetSingleton()
 {
-    return BSTSingletonSDMBase_pinstanceS_85;
+    return BSTSingletonSDMBase_pinstanceS_PlayerControls;
 }
-extern DialogueState* BSTSingletonSDMBase_pinstanceS_57;
+extern DialogueState* BSTSingletonSDMBase_pinstanceS_VATS;
 inline DialogueState* DialogueState::GetSingleton()
 {
-    return BSTSingletonSDMBase_pinstanceS_57;
+    return BSTSingletonSDMBase_pinstanceS_VATS;
 }
-extern BGSSynchronizedAnimationManager* BSTSingletonSDMBase_pinstanceS_73;
+extern BGSSynchronizedAnimationManager* BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
 inline BGSSynchronizedAnimationManager* BGSSynchronizedAnimationManager::GetSingleton()
 {
-    return BSTSingletonSDMBase_pinstanceS_73;
+    return BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
 }
-extern Pathing* BSTSingletonSDMBase_pinstanceS_3;
+extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
 inline Pathing* Pathing::GetSingleton()
 {
-    return BSTSingletonSDMBase_pinstanceS_3;
+    return BSTSingletonSDMBase_pinstanceS_Pathing;
 }
 
 extern BSFixedString FixedStrings_strIsInMT; // the graph variable read into isInMT
@@ -603,7 +603,7 @@ void AIProcess::ProcessSandman(Actor* apActor)
     }
     else
     {
-        TESPackage* pPackage = AIProcess_GetPackageThatIsRunning_AIProcess_2(this);
+        TESPackage* pPackage = AIProcess_GetPackageThatIsRunning_2(this);
         NiPointer<TESObjectREFR> sptarget;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(hTarget, sptarget);
         if (!sptarget)

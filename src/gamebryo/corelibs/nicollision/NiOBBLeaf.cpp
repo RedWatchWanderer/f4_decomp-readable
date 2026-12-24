@@ -1,9 +1,263 @@
 // Functions of gamebryo/corelibs/nicollision/NiOBBLeaf in the original source (src: PDB 1.10.155).
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include <string.h>
 #include <xmmintrin.h>
+#include <float.h>
+#include "NiPoint3.h"
+
+// @f4 0x141c05b50
+namespace ns_NiOBBLeaf_TestCollision {
+struct Bounds
+{
+    int unk00;
+    int unk04;
+    int unk08;
+    int unk0c;
+    int unk10;
+    int unk14;
+    int unk18;
+    int unk1c;
+    int unk20;
+    int unk24;
+    int unk28;
+    int unk2c;
+    int unk30;
+    int unk34;
+    int unk38;
+    int unk3c;
+    int unk40;
+    int unk44;
+    int unk48;
+    int unk4c;
+    int unk50;
+    int unk54;
+    int unk58;
+    int unk5c;
+    int unk60;
+    int unk64;
+    int unk68;
+    int unk6c;
+    int unk70;
+    int unk74;
+    int unk78;
+    int NiOBBox_TestIntersection(Bounds* other);
+    void NiOBBox_Transform(void* p);
+};
+
+struct CollisionNode
+{
+    virtual bool vfn0();
+    virtual bool vfn1();
+    virtual bool vfn2(void* a, void* b, void* c, unsigned d, unsigned e, int f, int g);
+    Bounds sub;
+    void* unk80;
+    void* unk84;
+    int unk88;
+    bool S_try(void* p, void* a2, void* a3, unsigned a4, unsigned n, int k1, int k2)
+    {
+        return vfn2(p, a2, a3, a4, n, k1, k2);
+    }
+    bool NiOBBLeaf_TestCollision(CollisionNode* other, unsigned char* a2, unsigned char* a3, unsigned a4, unsigned count, int k1,
+                      int k2);
+};
+
+bool CollisionNode::NiOBBLeaf_TestCollision(CollisionNode* other, unsigned char* pDataA, unsigned char* pDataB, unsigned a4,
+
+                                  unsigned count, int k1, int k2)
+
+{
+
+    if (k1 != unk88)
+
+    {
+
+        sub.NiOBBox_Transform(pDataA + 0x70);
+
+        unk88 = k1;
+
+    }
+
+    if (k2 != other->unk88)
+
+    {
+
+        other->sub.NiOBBox_Transform(pDataB + 0x70);
+
+        other->unk88 = k2;
+
+    }
+
+    if (!sub.NiOBBox_TestIntersection(&other->sub))
+
+        return false;
+
+    if (other->vfn1() || count == 0 || (!other->unk80 && !other->unk84))
+
+        return true;
+
+    return S_try(other->unk80, pDataA, pDataB, a4, count - 1, k1, k2) ||
+
+           S_try(other->unk84, pDataA, pDataB, a4, count - 1, k1, k2);
+
+}
+}   // namespace ns_NiOBBLeaf_TestCollision
+
+// @f4 0x141c05ca0
+namespace ns_NiOBBLeaf_FindCollisions {
+struct Transform;
+struct Body {
+    void* field00;
+    void* field08;
+    void* field10;
+    void* field18;
+    void* field20;
+    void* field28;
+    void* field30;
+    void* field38;
+    void* field40;
+    void* field48;
+    void* field50;
+    void* field58;
+    void* field60;
+    void* field68;
+    Transform* unused;
+};
+struct Bounds {
+    float field00;
+    float field04;
+    float field08;
+    float field0c;
+    float field10;
+    float field14;
+    float field18;
+    float field1c;
+    float field20;
+    float field24;
+    float field28;
+    float field2c;
+    float field30;
+    float field34;
+    float field38;
+    float field3c;
+    float field40;
+    float field44;
+    float field48;
+    float field4c;
+    float field50;
+    float field54;
+    float field58;
+    float field5c;
+    float field60;
+    float field64;
+    float field68;
+    float field6c;
+    float field70;
+    float field74;
+    float field78;
+    float field7c;
+    void NiOBBox_Transform(const Transform& transform);
+    int NiOBBox_TestIntersection(const Bounds& other);
+};
+struct Node {
+    virtual void slot0();
+    virtual bool isLeaf();
+    virtual void slot2();
+    virtual int NiOBBLeaf_FindCollisions(Node* other,void* a1,void* a2,Body* bodyA,Body* bodyB,int a5,int depth,int stampA,int stampB,void* a9);
+    int NiOBBLeaf_FaceFaceCollision(Node*,void*,void*,Body*,Body*,void*);
+    int NiOBBNode_BoxBoxCollision(Node*,void*,void*,Body*,Body*,void*);
+    Bounds bounds;
+    Node* childA;
+    Node* childB;
+    int stamp;
+};
+int Node::NiOBBLeaf_FindCollisions(Node* other,void* a1,void* a2,Body* bodyA,Body* bodyB,int a5,int depth,int stampA,int stampB,void* a9)
+{
+    if(stampA!=stamp) {bounds.NiOBBox_Transform(*reinterpret_cast<Transform*>(&bodyA->unused));stamp=stampA;}
+    if(stampB!=other->stamp) {other->bounds.NiOBBox_Transform(*reinterpret_cast<Transform*>(&bodyB->unused));other->stamp=stampB;}
+    if(!bounds.NiOBBox_TestIntersection(other->bounds))return 0;
+    if(!other->isLeaf()) {
+        if(depth && (other->childA || other->childB)) {
+            int result=NiOBBLeaf_FindCollisions(other->childA,a1,a2,bodyA,bodyB,a5,depth-1,stampA,stampB,a9);
+            if(result>=1)return result;
+            result=NiOBBLeaf_FindCollisions(other->childB,a1,a2,bodyA,bodyB,a5,depth-1,stampA,stampB,a9);
+            if(result>=1)return result;
+            return 0;
+        }
+        return NiOBBNode_BoxBoxCollision(other,a1,a2,bodyA,bodyB,a9);
+    }
+    if(a5<0 && depth<0)return NiOBBLeaf_FaceFaceCollision(other,a1,a2,bodyA,bodyB,a9);
+    return NiOBBNode_BoxBoxCollision(other,a1,a2,bodyA,bodyB,a9);
+}
+}   // namespace ns_NiOBBLeaf_FindCollisions
+
+// @f4 0x141c060f0
+namespace ns_NiOBBLeaf_ComputeBarycenter {
+// src: PC_PDB_2019 0x141c060f0 (function name)
+// src: PDB 1.10.155 (class, method and parameter names, layouts)
+
+// src: PDB 1.10.155 (members, constructors, the difference, operator-=, the dot product)
+class NiPoint3
+{
+public:
+    NiPoint3() {}
+    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
+    NiPoint3(const NiPoint3& arOther) : x(arOther.x), y(arOther.y), z(arOther.z) {}
+
+    NiPoint3 operator-(const NiPoint3& pt) const
+    {
+        NiPoint3 difference(*this);
+        difference -= pt;
+        return difference;
+    }
+
+    NiPoint3& operator-=(const NiPoint3& pt)
+    {
+        x -= pt.x;
+        y -= pt.y;
+        z -= pt.z;
+        return *this;
+    }
+    float operator*(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
+
+    float x;
+    float y;
+    float z;
+};
+
+// src: PDB 1.10.155 (ComputeBarycenter and its parameters)
+class NiOBBLeaf
+{
+public:
+    static void ComputeBarycenter(const NiPoint3& v0, const NiPoint3& v1, const NiPoint3& v2, const NiPoint3& p,
+                                  float* pCenter);
+};
+
+// The barycentric coordinates of p, a point in the plane of the triangle v0 v1 v2: the least-squares solution over the
+// two edges from v2, with the third weight completing the sum to one.
+void NiOBBLeaf::ComputeBarycenter(const NiPoint3& v0, const NiPoint3& v1, const NiPoint3& v2, const NiPoint3& p,
+                                  float* pCenter)
+{
+    NiPoint3 firstEdge = v0 - v2;
+    NiPoint3 secondEdge = v1 - v2;
+    NiPoint3 toPoint = p - v2;
+
+    float firstSquared = firstEdge * firstEdge;
+    float edgeProduct = firstEdge * secondEdge;
+    float secondSquared = secondEdge * secondEdge;
+    float alongFirst = toPoint * firstEdge;
+    float alongSecond = toPoint * secondEdge;
+    float inverseDeterminant = 1.0f / (firstSquared * secondSquared - edgeProduct * edgeProduct);
+
+    pCenter[0] = inverseDeterminant * (secondSquared * alongFirst - edgeProduct * alongSecond);
+    pCenter[1] = inverseDeterminant * (firstSquared * alongSecond - edgeProduct * alongFirst);
+    pCenter[2] = 1.0f - pCenter[0] - pCenter[1];
+}
+}   // namespace ns_NiOBBLeaf_ComputeBarycenter
 
 // @f4 0x141c07050
-namespace ns_NiOBBLeaf_FindIntersection_NiPoint3_NiPoint3_NiPoint3_float_float_NiPoint3 {
+namespace ns_NiOBBLeaf_FindIntersection {
 // src: PC_PDB_2019 0x141c07050 (function name)
 // src: PDB 1.10.155 (class, method, parameter and local names, layouts)
 
@@ -72,17 +326,128 @@ int NiOBBLeaf::FindIntersection(const NiPoint3* pVer0[3], const NiPoint3* pVer1[
 
     return result;
 }
-}   // namespace ns_NiOBBLeaf_FindIntersection_NiPoint3_NiPoint3_NiPoint3_float_float_NiPoint3
+}   // namespace ns_NiOBBLeaf_FindIntersection
+
+// @f4 0x141c07210
+#pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_NiOBBLeaf_FindIntersection_2 {
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+
+class NiOBBNode;
+class NiOBBRoot {
+public:
+    virtual ~NiOBBRoot();
+    float m_fDeltaTime;
+    NiOBBNode* m_pTree;
+    bool m_bTransformChanged;
+    NiPoint3 m_velocity;
+};
+
+class NiOBBox {
+public:
+    NiPoint3 m_center, m_basis[3];
+    float m_extent[3];
+    NiPoint3 m_wCenter, m_wBasis[3];
+    float m_wExtent[3];
+    NiOBBRoot* m_pRoot;
+};
+
+class NiOBBNode {
+protected:
+    virtual ~NiOBBNode();
+    NiOBBox m_box;
+    NiOBBNode *m_pLeft, *m_pRight;
+    unsigned int m_uiChangeStamp;
+};
+
+class NiOBBLeaf : public NiOBBNode {
+protected:
+    const NiPoint3* m_pWorldVertex[3];
+
+    static int FindIntersection(NiOBBLeaf* pLeaf0, NiOBBLeaf* pLeaf1, float& fT, NiPoint3& p);
+    static int FindIntersection(const NiPoint3** const pVer0, const NiPoint3** const pVer1,
+                                const NiPoint3& V, float fDT, float& fTMin, NiPoint3& pmin);
+
+    static int TestMotion(const NiPoint3** moving, const NiPoint3** fixed, const NiPoint3& V,
+                          float fDT, float& time, NiPoint3& point)
+    {
+        float limit = FLT_MAX;
+        int hit = FindIntersection(moving, fixed, V, fDT, limit, point);
+        time = limit;
+        return hit;
+    }
+};
+
+static inline void CopyPoint(NiPoint3& dst, const NiPoint3& src)
+{
+    dst.x = src.x;
+    dst.y = src.y;
+    dst.z = src.z;
+}
+
+// src: PC_PDB_2019 0x141c07210
+int NiOBBLeaf::FindIntersection(NiOBBLeaf* pLeaf0, NiOBBLeaf* pLeaf1, float& fT, NiPoint3& p)
+{
+    NiPoint3 p0, p1;
+    float fT0, fT1;
+    const NiOBBRoot& root = *pLeaf0->m_box.m_pRoot;
+    NiPoint3 v0;
+    v0.x = root.m_velocity.x;
+    const NiPoint3& velocity = pLeaf1->m_box.m_pRoot->m_velocity;
+    v0.y = root.m_velocity.y;
+    v0.z = root.m_velocity.z;
+    const NiPoint3 v1 = velocity;
+    const float dt0 = root.m_fDeltaTime;
+    NiPoint3 V = v0 - v1;
+    int hit0 = TestMotion(pLeaf0->m_pWorldVertex, pLeaf1->m_pWorldVertex, V, dt0, fT0, p0);
+
+    const float dt1 = root.m_fDeltaTime;
+    CopyPoint(V, v1 - root.m_velocity);
+    int hit1 = TestMotion(pLeaf1->m_pWorldVertex, pLeaf0->m_pWorldVertex, V, dt1, fT1, p1);
+
+    if (hit0) {
+        if (hit1) {
+            if (!(fT0 > fT1)) {
+                fT = fT0;
+                CopyPoint(p, velocity);
+                p *= fT0;
+                p += p0;
+            } else {
+                fT = fT1;
+                CopyPoint(p, root.m_velocity);
+                p *= fT1;
+                p += p1;
+            }
+        } else {
+            fT = fT0;
+            CopyPoint(p, velocity);
+            p *= fT0;
+            p += p0;
+        }
+    } else if (hit1) {
+        fT = fT1;
+        CopyPoint(p, root.m_velocity);
+        p *= fT1;
+        p += p1;
+    } else
+        return 0;
+    return 1;
+}
+}   // namespace ns_NiOBBLeaf_FindIntersection_2
+#pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x141c07460
 namespace ns_NiOBBLeaf_FaceFaceCollision {
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
 class NiPoint3 {
 public:
-    NiPoint3() : x(NiPoint3_ZERO_2), y(NiPoint3_ZERO_y), z(NiPoint3_ZERO_z) {}
+    NiPoint3() : x(NiPoint3_ZERO), y(NiPoint3_ZERO_y), z(NiPoint3_ZERO_z) {}
     float x, y, z;
 };
 

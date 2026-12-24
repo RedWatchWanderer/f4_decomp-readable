@@ -58,7 +58,7 @@ public:
   PipboyMapData MapData;
 };
 
-extern "C" PipboyDataManager *BSTSingletonSDMBase_pinstanceS_40;
+extern "C" PipboyDataManager *BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
 
 class PlayerCharacter {
 public:
@@ -109,7 +109,7 @@ public:
 // src: PC_PDB_2019 0x1409f8790
 const PipboyCommandResult *FastTravelCommand::DoExecute() {
   BSPointerHandle<TESObjectREFR> locationHandle =
-      BSTSingletonSDMBase_pinstanceS_40->MapData.GetTravelLocationRefr(uiMarkerId);
+      BSTSingletonSDMBase_pinstanceS_PipboyDataManager->MapData.GetTravelLocationRefr(uiMarkerId);
   if (locationHandle.iHandle != BSUntypedPointerHandle_21_5_hNull.iHandle)
     pPlayer_2->QueueFastTravel(locationHandle, true);
   return new FastTravelCommandResult(uiCommandId, true, true, BSString());

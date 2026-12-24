@@ -4,7 +4,7 @@
 #include <new>
 
 // @f4 0x14243ac40
-namespace ns_Scaleform_HashSetBase_GetAlt_Render_PrimitiveProcessor {
+namespace ns_Scaleform_HashSetBase_GetAlt_MeshCacheItem {
 struct Object;
 struct Arg1;
 struct Type2_0;
@@ -34,14 +34,14 @@ struct Arg2
 	unsigned __int64 u0;
 };
 
-unsigned __int64 Scaleform_HashSetBase_findIndexCore_Scaleform_Render_MeshCacheItem_MeshContent_u_int64(Object*, Arg1*, unsigned __int64);
+unsigned __int64 Scaleform_HashSetBase_findIndexCore_MeshCacheItem(Object*, Arg1*, unsigned __int64);
 
-unsigned char Scaleform_HashSetBase_GetAlt_Render_PrimitiveProcessor(Object* apThis, Arg1* apArg1, Arg2* apArg2)
+unsigned char Scaleform_HashSetBase_GetAlt_MeshCacheItem(Object* apThis, Arg1* apArg1, Arg2* apArg2)
 {
 	Type2_0* v0 = apThis->p0;
 	if (v0)
 	{
-	unsigned __int64 r0 = Scaleform_HashSetBase_findIndexCore_Scaleform_Render_MeshCacheItem_MeshContent_u_int64(apThis, apArg1, (unsigned __int64)apArg1->u18 & v0->u8);
+	unsigned __int64 r0 = Scaleform_HashSetBase_findIndexCore_MeshCacheItem(apThis, apArg1, (unsigned __int64)apArg1->u18 & v0->u8);
 	if ((__int64)r0 >= 0)
 	{
 	if (apArg2)
@@ -54,10 +54,10 @@ unsigned char Scaleform_HashSetBase_GetAlt_Render_PrimitiveProcessor(Object* apT
 	}
 	return 0;
 }
-}   // namespace ns_Scaleform_HashSetBase_GetAlt_Render_PrimitiveProcessor
+}   // namespace ns_Scaleform_HashSetBase_GetAlt_MeshCacheItem
 
 // @f4 0x14243acc0
-namespace ns_Scaleform_HashSetBase_findIndexCore_Scaleform_Render_MeshCacheItem_MeshContent_u_int64 {
+namespace ns_Scaleform_HashSetBase_findIndexCore_MeshCacheItem {
 // Strided view of a list of pointers used as the lookup key.
 struct KeyList
 {
@@ -109,12 +109,12 @@ struct HashSet
 {
     const Entry& E(uint64_t index) const { return pTable->entries[index]; }
 
-    int64_t Scaleform_HashSetBase_findIndexCore_Scaleform_Render_MeshCacheItem_MeshContent_u_int64(const KeyList& key, uint64_t hashValue) const;
+    int64_t Scaleform_HashSetBase_findIndexCore_MeshCacheItem(const KeyList& key, uint64_t hashValue) const;
 
     TableType* pTable;
 };
 
-int64_t HashSet::Scaleform_HashSetBase_findIndexCore_Scaleform_Render_MeshCacheItem_MeshContent_u_int64(const KeyList& key, uint64_t hashValue) const
+int64_t HashSet::Scaleform_HashSetBase_findIndexCore_MeshCacheItem(const KeyList& key, uint64_t hashValue) const
 {
     uint64_t index = hashValue;
     const Entry* e = &E(index);
@@ -131,7 +131,7 @@ int64_t HashSet::Scaleform_HashSetBase_findIndexCore_Scaleform_Render_MeshCacheI
     }
     return -1;
 }
-}   // namespace ns_Scaleform_HashSetBase_findIndexCore_Scaleform_Render_MeshCacheItem_MeshContent_u_int64
+}   // namespace ns_Scaleform_HashSetBase_findIndexCore_MeshCacheItem
 
 // @f4 0x14243ae20
 namespace ns_Scaleform_Render_MeshCacheItem_MeshContent_ctor {
@@ -198,9 +198,9 @@ Range Scaleform_Render_MeshCacheItem_MeshContent_ctor(Entry* self)
 }   // namespace ns_Scaleform_Render_MeshCacheItem_MeshContent_ctor
 
 // @f4 0x14243af60
-namespace ns_Scaleform_Render_Primitive_EmitToHAL_Render_PrimitiveProcessor {
+namespace ns_Scaleform_Render_Primitive_EmitToHAL {
 extern "C" {
-void* Scaleform_Render_Primitive_emitToHAL_Render_PrimitiveProcessor_2(void* arg1, void* arg2, void* arg3, void* arg4, void* arg5);
+void* Scaleform_Render_Primitive_emitToHAL(void* arg1, void* arg2, void* arg3, void* arg4, void* arg5);
 }
 
 // Node whose tail holds the linked record and whose head carries a vtable.
@@ -212,15 +212,15 @@ struct RecordNode {
     char reserved34[0xD4]; // +0x34
 };
 
-// Scaleform_Render_Primitive_EmitToHAL_Render_PrimitiveProcessor: forwards to the record visitor when the node is still live.
-extern "C" void* Scaleform_Render_Primitive_EmitToHAL_Render_PrimitiveProcessor(void* owner, void* context, RecordNode* node)
+// Scaleform_Render_Primitive_EmitToHAL: forwards to the record visitor when the node is still live.
+extern "C" void* Scaleform_Render_Primitive_EmitToHAL(void* owner, void* context, RecordNode* node)
 {
     if (node->flag != 0)
         return node;
-    return Scaleform_Render_Primitive_emitToHAL_Render_PrimitiveProcessor_2((char*)owner - 0x10, context, (char*)node + 0x48,
+    return Scaleform_Render_Primitive_emitToHAL((char*)owner - 0x10, context, (char*)node + 0x48,
                          (char*)node + 0x108, node->vtable);
 }
-}   // namespace ns_Scaleform_Render_Primitive_EmitToHAL_Render_PrimitiveProcessor
+}   // namespace ns_Scaleform_Render_Primitive_EmitToHAL
 
 // @f4 0x14243afe0
 namespace ns_Scaleform_Render_MeshCache_GetHashPrimitive {
@@ -550,11 +550,11 @@ void MeshCache::MoveToCacheListFront(MeshCacheListType list, MeshCacheItem* p)
 }   // namespace ns_Scaleform_Render_MeshCache_MoveToCacheListFront
 
 // @f4 0x14243b150
-namespace ns_Scaleform_Render_Primitive_Prepare_Render_PrimitiveProcessor {
+namespace ns_Scaleform_Render_Primitive_Prepare {
 extern uint64_t Scaleform_Render_PrimitivePrepareBuffer_ProcessPrimitive(uint64_t, uint64_t);
 extern void Scaleform_Render_PrimitivePrepareBuffer_StartPrimitive(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
-uint64_t Scaleform_Render_Primitive_Prepare_Render_PrimitiveProcessor(int64_t argument1,int64_t argument2,uint64_t *argument3,uint8_t argument4)
+uint64_t Scaleform_Render_Primitive_Prepare(int64_t argument1,int64_t argument2,uint64_t *argument3,uint8_t argument4)
 {
   uint64_t value1;
 
@@ -567,7 +567,7 @@ uint64_t Scaleform_Render_Primitive_Prepare_Render_PrimitiveProcessor(int64_t ar
   value1 = Scaleform_Render_PrimitivePrepareBuffer_ProcessPrimitive((uint64_t)(argument3 + 9), (uint64_t)(argument4));
   return value1;
 }
-}   // namespace ns_Scaleform_Render_Primitive_Prepare_Render_PrimitiveProcessor
+}   // namespace ns_Scaleform_Render_Primitive_Prepare
 
 // @f4 0x14243b1c0
 namespace ns_Scaleform_Render_PrimitivePrepareBuffer_ProcessPrimitive {
@@ -2012,7 +2012,7 @@ void PrimitivePrepareBuffer::batchConvertStep()
 }   // namespace ns_Scaleform_Render_PrimitivePrepareBuffer_batchConvertStep
 
 // @f4 0x14243bb10
-namespace ns_Scaleform_Render_Primitive_emitToHAL_Render_PrimitiveProcessor_2 {
+namespace ns_Scaleform_Render_Primitive_emitToHAL {
 struct Arg3;
 struct Object;
 struct Arg2;
@@ -2092,7 +2092,7 @@ public:
 
 void Scaleform_Render_Primitive_updateMeshIndicies_Impl();
 
-void Scaleform_Render_Primitive_emitToHAL_Render_PrimitiveProcessor_2(Object* apThis, unsigned __int64 auiArg1, Arg2* apArg2, Arg3* apArg3, Arg4* apArg4)
+void Scaleform_Render_Primitive_emitToHAL(Object* apThis, unsigned __int64 auiArg1, Arg2* apArg2, Arg3* apArg3, Arg4* apArg4)
 {
 	unsigned __int64 v1;
 	if (auiArg1 != apArg3->u0)
@@ -2123,21 +2123,21 @@ void Scaleform_Render_Primitive_emitToHAL_Render_PrimitiveProcessor_2(Object* ap
 	}
 	apArg4->V34(apThis, v1, v3);
 }
-}   // namespace ns_Scaleform_Render_Primitive_emitToHAL_Render_PrimitiveProcessor_2
+}   // namespace ns_Scaleform_Render_Primitive_emitToHAL
 
 // @f4 0x14243bbc0
-namespace ns_Scaleform_Render_Primitive_prepare_Render_PrimitiveProcessor_2 {
+namespace ns_Scaleform_Render_Primitive_prepare {
 void Scaleform_Render_PrimitivePrepareBuffer_StartPrimitive(uint64_t* out, uint64_t a2, void* a1, uint64_t a4, uint64_t a5, uint64_t a6);
 int Scaleform_Render_PrimitivePrepareBuffer_ProcessPrimitive(uint64_t* node, bool flag);
 
-int Scaleform_Render_Primitive_prepare_Render_PrimitiveProcessor_2(void* a1, uint64_t a2, uint64_t* a3, uint64_t a4, uint64_t a5, uint64_t a6, bool a7)
+int Scaleform_Render_Primitive_prepare(void* a1, uint64_t a2, uint64_t* a3, uint64_t a4, uint64_t a5, uint64_t a6, bool a7)
 {
     if (a2 != *a3) {
         Scaleform_Render_PrimitivePrepareBuffer_StartPrimitive(a3, a2, a1, a4, a5, a6);
     }
     return Scaleform_Render_PrimitivePrepareBuffer_ProcessPrimitive(a3, a7);
 }
-}   // namespace ns_Scaleform_Render_Primitive_prepare_Render_PrimitiveProcessor_2
+}   // namespace ns_Scaleform_Render_Primitive_prepare
 
 // @f4 0x142b37ee0
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Render_PrimitiveProcessor {

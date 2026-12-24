@@ -12,9 +12,86 @@
 #include "MemoryManager.h"
 #include <string.h>
 #include <math.h>
+#include "hkPlanarPrelude.h"
+
+// @f4 0x141ae28c0
+namespace ns_BSTListHeapAllocator_BSGameSound_Deallocate {
+class MemoryManager;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
+extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
+void BSTListHeapAllocator_BSGameSound_Deallocate(void*, void* block)
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+}
+}   // namespace ns_BSTListHeapAllocator_BSGameSound_Deallocate
+
+// @f4 0x141ae2900
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSGameSound {
+class MemoryManager;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
+extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
+void BSTScatterTableHeapAllocator_Deallocate_BSGameSound(void*, void* block)
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+}
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSGameSound
+
+// @f4 0x141ae2940
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSMultisound {
+class MemoryManager;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
+extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
+void BSTScatterTableHeapAllocator_Deallocate_BSMultisound(void*, void* block)
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+}
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSMultisound
+
+// @f4 0x141ae2980
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSSoundInfo {
+class MemoryManager;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
+extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
+void BSTScatterTableHeapAllocator_Deallocate_BSSoundInfo(void*, void* block)
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+}
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSSoundInfo
 
 // @f4 0x141ae29c0
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSAudioManager_4 {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_SndCallbackEntry {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -23,17 +100,17 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BSAudioManager_4(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_SndCallbackEntry(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSAudioManager_4
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_SndCallbackEntry
 
 // @f4 0x141ae2a00
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSAudioManager_5 {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_CategoryChangeCrossfade {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -42,17 +119,17 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BSAudioManager_5(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_CategoryChangeCrossfade(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSAudioManager_5
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_CategoryChangeCrossfade
 
 // @f4 0x141ae2a40
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSAudioManager_6 {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_SyncedSeekInfo {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -61,17 +138,17 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BSAudioManager_6(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_SyncedSeekInfo(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSAudioManager_6
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_SyncedSeekInfo
 
 // @f4 0x141ae2a80
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSAudioManager_7 {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_VolumeFadeDesc {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -80,17 +157,17 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BSAudioManager_7(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_VolumeFadeDesc(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSAudioManager_7
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_VolumeFadeDesc
 
 // @f4 0x141ae2ac0
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSAudioManager_8 {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_NiPointer_NiAVObject {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -99,17 +176,17 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BSAudioManager_8(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_NiPointer_NiAVObject(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSAudioManager_8
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_NiPointer_NiAVObject
 
 // @f4 0x141ae2b00
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSAudioManager_9 {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSISoundCategory {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -118,17 +195,17 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BSAudioManager_9(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_BSISoundCategory(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSAudioManager_9
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSISoundCategory
 
 // @f4 0x141ae2b40
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSAudioManager_10 {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSISoundOutputModel_float {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -137,17 +214,17 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BSAudioManager_10(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_BSISoundOutputModel_float(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSAudioManager_10
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSISoundOutputModel_float
 
 // @f4 0x141ae2b80
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSAudioManager_11 {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_NiAVObject_BSISoundOutputModel {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -156,17 +233,17 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BSAudioManager_11(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_NiAVObject_BSISoundOutputModel(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSAudioManager_11
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_NiAVObject_BSISoundOutputModel
 
 // @f4 0x141ae2bc0
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSAudioManager_12 {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_NiAVObject_NiPoint3 {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -175,17 +252,17 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BSAudioManager_12(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_NiAVObject_NiPoint3(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSAudioManager_12
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_NiAVObject_NiPoint3
 
 // @f4 0x141ae2c00
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSAudioManager_13 {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSISoundCategoryUtils {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -194,14 +271,14 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BSAudioManager_13(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_BSISoundCategoryUtils(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSAudioManager_13
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSISoundCategoryUtils
 
 // @f4 0x141ae2c50
 namespace ns_DeferMessage {
@@ -223,7 +300,7 @@ public:
 
 extern RenderCommandList DeferredMessages;
 
-void DeferMessage_BSSoundMessage(RenderCommand* cmd) {
+void DeferMessage(RenderCommand* cmd) {
     if ((cmd->flags & 0x7fffffff) != 0x17) {
         RenderCommand* node = DeferredMessages.head;
         bool done = false;
@@ -249,10 +326,10 @@ void DeferMessage_BSSoundMessage(RenderCommand* cmd) {
 }   // namespace ns_DeferMessage
 
 // @f4 0x141ae2cd0
-namespace ns_BSTBTreePolicy_DeleteNode_BSAudioManager {
+namespace ns_BSTBTreePolicy_DeleteNode_BSGameSound {
 void BSTObjectArenaScrapAlloc_Deallocate(void);
 
-void BSTBTreePolicy_DeleteNode_BSAudioManager(void* apArg1, void* apArg2, uint8_t apArg3)
+void BSTBTreePolicy_DeleteNode_BSGameSound(void* apArg1, void* apArg2, uint8_t apArg3)
 {
     void* obj = apArg1;
     if (apArg3 != 0)
@@ -268,7 +345,7 @@ void BSTBTreePolicy_DeleteNode_BSAudioManager(void* apArg1, void* apArg2, uint8_
         *((void**)((uintptr_t)obj + 0x18)) = apArg2;
     }
 }
-}   // namespace ns_BSTBTreePolicy_DeleteNode_BSAudioManager
+}   // namespace ns_BSTBTreePolicy_DeleteNode_BSGameSound
 
 // @f4 0x141ae2d10
 namespace ns_BSTCreateFactoryManager_BSFixedString_BSAudio_4_Destroy {
@@ -303,14 +380,14 @@ template <>
 class BSTFactoryManager<BSFixedString, IBSTCreator<BSAudio>, 4, BSTSingletonImplicit> {
 public:
     // BSTFactoryManager::GetFactory  // src: modding community (Buffout 4 PDB)
-    IBSTCreator<BSAudio>* BSTFactoryManager_GetFactory_BSAudioManager(BSFixedString& key);
+    IBSTCreator<BSAudio>* BSTFactoryManager_GetFactory_BSAudio(BSFixedString& key);
 };
 
 template <>
 class BSTSingletonImplicit<BSAudioFactoryManager> {
 public:
     // BSTSingletonImplicit::QInstance  // src: modding community (Buffout 4 PDB)
-    static BSAudioFactoryManager* BSTSingletonImplicit_QInstance_BSAudioManager();
+    static BSAudioFactoryManager* BSTSingletonImplicit_QInstance_BSAudio();
 };
 
 // Creates and destroys objects through the creator registered for a key.  src: modding community (Buffout 4 PDB)
@@ -325,7 +402,7 @@ public:
 template <>
 void BSTCreateFactoryManager<BSFixedString, BSAudio, 4>::Destroy(BSFixedString& key, BSAudio* object)
 {
-    IBSTCreator<BSAudio>* factory = BSTSingletonImplicit<BSAudioFactoryManager>::BSTSingletonImplicit_QInstance_BSAudioManager()->BSTFactoryManager_GetFactory_BSAudioManager(key);
+    IBSTCreator<BSAudio>* factory = BSTSingletonImplicit<BSAudioFactoryManager>::BSTSingletonImplicit_QInstance_BSAudio()->BSTFactoryManager_GetFactory_BSAudio(key);
     if (factory) {
         factory->DestroyImpl(object);
     }
@@ -352,7 +429,7 @@ void BSTList_BSGameSound_BSTListHeapAllocator_DestroyList(void* apArg1)
 }   // namespace ns_BSTList_BSGameSound_BSTListHeapAllocator_DestroyList
 
 // @f4 0x141ae2df0
-namespace ns_BSTScatterTableKernel_DestructEntry_BSAudioManager {
+namespace ns_BSTScatterTableKernel_DestructEntry_CategoryChangeCrossfade {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 
@@ -372,7 +449,7 @@ struct ReferenceHolder {
 };
 
 // Drops the holder's reference and clears the holder's second pointer. The block is freed when its count reaches zero.
-void BSTScatterTableKernel_DestructEntry_BSAudioManager(ReferenceHolder* holder)
+void BSTScatterTableKernel_DestructEntry_CategoryChangeCrossfade(ReferenceHolder* holder)
 {
     RefCountedBlock* block = holder->block;
     holder->field_10 = nullptr;
@@ -385,10 +462,10 @@ void BSTScatterTableKernel_DestructEntry_BSAudioManager(ReferenceHolder* holder)
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, 0);
     }
 }
-}   // namespace ns_BSTScatterTableKernel_DestructEntry_BSAudioManager
+}   // namespace ns_BSTScatterTableKernel_DestructEntry_CategoryChangeCrossfade
 
 // @f4 0x141ae2e80
-namespace ns_BSTScatterTableKernel_DestructEntry_BSAudioManager_2 {
+namespace ns_BSTScatterTableKernel_DestructEntry_VolumeFadeDesc {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 
@@ -408,7 +485,7 @@ struct ReferenceHolder {
 };
 
 // Drops the holder's reference and clears the holder's second pointer. The block is freed when its count reaches zero.
-void BSTScatterTableKernel_DestructEntry_BSAudioManager_2(ReferenceHolder* holder)
+void BSTScatterTableKernel_DestructEntry_VolumeFadeDesc(ReferenceHolder* holder)
 {
     RefCountedBlock* block = holder->block;
     holder->field_10 = nullptr;
@@ -421,10 +498,10 @@ void BSTScatterTableKernel_DestructEntry_BSAudioManager_2(ReferenceHolder* holde
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, 0);
     }
 }
-}   // namespace ns_BSTScatterTableKernel_DestructEntry_BSAudioManager_2
+}   // namespace ns_BSTScatterTableKernel_DestructEntry_VolumeFadeDesc
 
 // @f4 0x141ae2f50
-namespace ns_BSTScatterTableKernel_DestructEntry_BSAudioManager_3 {
+namespace ns_BSTScatterTableKernel_DestructEntry_BSISoundCategoryUtils {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 
@@ -444,7 +521,7 @@ struct ReferenceHolder {
 };
 
 // Drops the holder's reference and clears the holder's second pointer. The block is freed when its count reaches zero.
-void BSTScatterTableKernel_DestructEntry_BSAudioManager_3(ReferenceHolder* holder)
+void BSTScatterTableKernel_DestructEntry_BSISoundCategoryUtils(ReferenceHolder* holder)
 {
     RefCountedBlock* block = holder->block;
     holder->field_10 = nullptr;
@@ -457,7 +534,7 @@ void BSTScatterTableKernel_DestructEntry_BSAudioManager_3(ReferenceHolder* holde
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, 0);
     }
 }
-}   // namespace ns_BSTScatterTableKernel_DestructEntry_BSAudioManager_3
+}   // namespace ns_BSTScatterTableKernel_DestructEntry_BSISoundCategoryUtils
 
 // @f4 0x141ae2ff0
 namespace ns_BSTArray_BSMultisoundComponent_BSTArrayHeapAllocator_DestructItems {
@@ -616,7 +693,7 @@ void* SmallArray_GetElementPtr(BSSimpleArray* array, uint32_t index)
 }   // namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_8_GetAt
 
 // @f4 0x141ae3340
-namespace ns_BSTHashMapBase_GetAt_u_int_BSGameSound {
+namespace ns_BSTHashMapBase_GetAt_BSGameSound {
 struct Object;
 
 struct Object
@@ -625,16 +702,16 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_GetAtImpl_u_int_BSGameSound(void*);
+void BSTScatterTableBase_GetAtImpl_BSGameSound(void*);
 
-void BSTHashMapBase_GetAt_u_int_BSGameSound(Object* apArg1)
+void BSTHashMapBase_GetAt_BSGameSound(Object* apArg1)
 {
-    BSTScatterTableBase_GetAtImpl_u_int_BSGameSound(&apArg1->m8);
+    BSTScatterTableBase_GetAtImpl_BSGameSound(&apArg1->m8);
 }
-}   // namespace ns_BSTHashMapBase_GetAt_u_int_BSGameSound
+}   // namespace ns_BSTHashMapBase_GetAt_BSGameSound
 
 // @f4 0x141ae3350
-namespace ns_BSTHashMapBase_GetAt_u_int_BSMultisound {
+namespace ns_BSTHashMapBase_GetAt_BSMultisound {
 struct Object;
 
 struct Object
@@ -643,16 +720,16 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_GetAtImpl_u_int_BSMultisound(void*);
+void BSTScatterTableBase_GetAtImpl_BSMultisound(void*);
 
-void BSTHashMapBase_GetAt_u_int_BSMultisound(Object* apArg1)
+void BSTHashMapBase_GetAt_BSMultisound(Object* apArg1)
 {
-    BSTScatterTableBase_GetAtImpl_u_int_BSMultisound(&apArg1->m8);
+    BSTScatterTableBase_GetAtImpl_BSMultisound(&apArg1->m8);
 }
-}   // namespace ns_BSTHashMapBase_GetAt_u_int_BSMultisound
+}   // namespace ns_BSTHashMapBase_GetAt_BSMultisound
 
 // @f4 0x141ae3360
-namespace ns_BSTHashMapBase_GetAt_u_int_BSSoundInfo {
+namespace ns_BSTHashMapBase_GetAt_BSSoundInfo {
 struct Object;
 
 struct Object
@@ -661,16 +738,16 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_GetAtImpl_u_int_BSSoundInfo(void*);
+void BSTScatterTableBase_GetAtImpl_BSSoundInfo(void*);
 
-void BSTHashMapBase_GetAt_u_int_BSSoundInfo(Object* apArg1)
+void BSTHashMapBase_GetAt_BSSoundInfo(Object* apArg1)
 {
-    BSTScatterTableBase_GetAtImpl_u_int_BSSoundInfo(&apArg1->m8);
+    BSTScatterTableBase_GetAtImpl_BSSoundInfo(&apArg1->m8);
 }
-}   // namespace ns_BSTHashMapBase_GetAt_u_int_BSSoundInfo
+}   // namespace ns_BSTHashMapBase_GetAt_BSSoundInfo
 
 // @f4 0x141ae3370
-namespace ns_BSTHashMapBase_GetAt_u_int_SndCallbackEntry {
+namespace ns_BSTHashMapBase_GetAt_SndCallbackEntry {
 struct Object;
 
 struct Object
@@ -679,16 +756,16 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_GetAtImpl_u_int_SndCallbackEntry(void*);
+void BSTScatterTableBase_GetAtImpl_SndCallbackEntry(void*);
 
-void BSTHashMapBase_GetAt_u_int_SndCallbackEntry(Object* apArg1)
+void BSTHashMapBase_GetAt_SndCallbackEntry(Object* apArg1)
 {
-    BSTScatterTableBase_GetAtImpl_u_int_SndCallbackEntry(&apArg1->m8);
+    BSTScatterTableBase_GetAtImpl_SndCallbackEntry(&apArg1->m8);
 }
-}   // namespace ns_BSTHashMapBase_GetAt_u_int_SndCallbackEntry
+}   // namespace ns_BSTHashMapBase_GetAt_SndCallbackEntry
 
 // @f4 0x141ae3380
-namespace ns_BSTHashMapBase_GetAt_BSAudioManager {
+namespace ns_BSTHashMapBase_GetAt_CategoryChangeCrossfade {
 struct Object;
 
 struct Object
@@ -697,20 +774,20 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_GetAtImpl_BSAudioManager(void*);
+void BSTScatterTableBase_GetAtImpl_CategoryChangeCrossfade(void*);
 
-void BSTHashMapBase_GetAt_BSAudioManager(Object* apArg1)
+void BSTHashMapBase_GetAt_CategoryChangeCrossfade(Object* apArg1)
 {
-    BSTScatterTableBase_GetAtImpl_BSAudioManager(&apArg1->m8);
+    BSTScatterTableBase_GetAtImpl_CategoryChangeCrossfade(&apArg1->m8);
 }
-}   // namespace ns_BSTHashMapBase_GetAt_BSAudioManager
+}   // namespace ns_BSTHashMapBase_GetAt_CategoryChangeCrossfade
 
 // @f4 0x141ae3390
-namespace ns_BSTHashMapBase_GetAt_BSAudioManager_2 {
-// BSTHashMapBase_GetAt_BSAudioManager_2: hashes a 32-bit key and inserts (key, value) into the hash table at +0x08.
+namespace ns_BSTHashMapBase_GetAt_SyncedSeekInfo {
+// BSTHashMapBase_GetAt_SyncedSeekInfo: hashes a 32-bit key and inserts (key, value) into the hash table at +0x08.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* a_out, uint32_t a_data, uint32_t a_seed);  // hashes a 32-bit key
+void BSCRC32_GenerateCRC_2(uint32_t* a_out, uint32_t a_data, uint32_t a_seed);  // hashes a 32-bit key
 
 struct Table
 {
@@ -720,7 +797,7 @@ struct Table
 	uint64_t unk18;
 	void*    entries;  // 20
 
-	void BSTScatterTableKernel_GetAt_BSAudioManager_9(void* a_entries, uint32_t a_hash, const uint32_t& a_key, void* a_value);
+	void BSTScatterTableKernel_GetAt_BSAudioManager_7(void* a_entries, uint32_t a_hash, const uint32_t& a_key, void* a_value);
 };
 
 struct Owner
@@ -728,23 +805,23 @@ struct Owner
 	void*           vtbl;   // 00
 	Table table;  // 08
 
-	void BSTHashMapBase_GetAt_BSAudioManager_2(const uint32_t& a_key, void* a_value);
+	void BSTHashMapBase_GetAt_SyncedSeekInfo(const uint32_t& a_key, void* a_value);
 };
-void Owner::BSTHashMapBase_GetAt_BSAudioManager_2(const uint32_t& a_key, void* a_value)
+void Owner::BSTHashMapBase_GetAt_SyncedSeekInfo(const uint32_t& a_key, void* a_value)
 {
 	Table* t = &table;
 	uint32_t hash;
-	BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, a_key, 0);
-	t->BSTScatterTableKernel_GetAt_BSAudioManager_9(t->entries, hash, a_key, a_value);
+	BSCRC32_GenerateCRC_2(&hash, a_key, 0);
+	t->BSTScatterTableKernel_GetAt_BSAudioManager_7(t->entries, hash, a_key, a_value);
 }
-}   // namespace ns_BSTHashMapBase_GetAt_BSAudioManager_2
+}   // namespace ns_BSTHashMapBase_GetAt_SyncedSeekInfo
 
 // @f4 0x141ae3400
-namespace ns_BSTHashMapBase_GetAt_u_int_NiPointer_NiAVObject {
-// BSTHashMapBase_GetAt_u_int_NiPointer_NiAVObject: hashes a 32-bit key and inserts (key, value) into the hash table at +0x08.
+namespace ns_BSTHashMapBase_GetAt_NiPointer_NiAVObject {
+// BSTHashMapBase_GetAt_NiPointer_NiAVObject: hashes a 32-bit key and inserts (key, value) into the hash table at +0x08.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* a_out, uint32_t a_data, uint32_t a_seed);  // hashes a 32-bit key
+void BSCRC32_GenerateCRC_2(uint32_t* a_out, uint32_t a_data, uint32_t a_seed);  // hashes a 32-bit key
 
 struct Table
 {
@@ -754,7 +831,7 @@ struct Table
 	uint64_t unk18;
 	void*    entries;  // 20
 
-	void BSTScatterTableKernel_GetAt_BSAudioManager_11(void* a_entries, uint32_t a_hash, const uint32_t& a_key, void* a_value);
+	void BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiPointer_NiAVObject_BSAudioManager(void* a_entries, uint32_t a_hash, const uint32_t& a_key, void* a_value);
 };
 
 struct Owner
@@ -762,19 +839,130 @@ struct Owner
 	void*           vtbl;   // 00
 	Table table;  // 08
 
-	void BSTHashMapBase_GetAt_u_int_NiPointer_NiAVObject(const uint32_t& a_key, void* a_value);
+	void BSTHashMapBase_GetAt_NiPointer_NiAVObject(const uint32_t& a_key, void* a_value);
 };
-void Owner::BSTHashMapBase_GetAt_u_int_NiPointer_NiAVObject(const uint32_t& a_key, void* a_value)
+void Owner::BSTHashMapBase_GetAt_NiPointer_NiAVObject(const uint32_t& a_key, void* a_value)
 {
 	Table* t = &table;
 	uint32_t hash;
-	BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, a_key, 0);
-	t->BSTScatterTableKernel_GetAt_BSAudioManager_11(t->entries, hash, a_key, a_value);
+	BSCRC32_GenerateCRC_2(&hash, a_key, 0);
+	t->BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiPointer_NiAVObject_BSAudioManager(t->entries, hash, a_key, a_value);
 }
-}   // namespace ns_BSTHashMapBase_GetAt_u_int_NiPointer_NiAVObject
+}   // namespace ns_BSTHashMapBase_GetAt_NiPointer_NiAVObject
 
 // @f4 0x141ae34c0
+namespace ns_BSTScatterTableKernel_GetAt_BSAudioManager_10 {
+struct TableEntry {
+    uint32_t key;
+    uint32_t pad04;
+    uint64_t value;
+    TableEntry* next;
+};
+
+struct HashTable {
+    uint32_t unk00;
+    uint32_t capacity;
+    uint64_t unk08;
+    TableEntry* sentinel;
+
+    TableEntry* BSTScatterTableKernel_GetAt_BSAudioManager_9(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
+};
+
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSAudioManager_9(TableEntry* table, uint32_t hash, const uint32_t& key) const {
+    TableEntry* res = 0;
+    if (table) {
+        TableEntry* entry = &table[hash & (capacity - 1)];
+        if (entry && entry->next) {
+            uint32_t k = key;
+            do {
+                if (entry->key == k) {
+                    res = entry;
+                    break;
+                }
+                entry = entry->next;
+            } while (entry && entry != sentinel);
+        }
+    }
+    return res;
+}
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSAudioManager_10
+
+// @f4 0x141ae3520
+namespace ns_BSTScatterTableKernel_GetAt_BSAudioManager_11 {
+struct TableEntry {
+    uint32_t key;
+    uint32_t pad04;
+    uint64_t value;
+    TableEntry* next;
+};
+
+struct HashTable {
+    uint32_t unk00;
+    uint32_t capacity;
+    uint64_t unk08;
+    TableEntry* sentinel;
+
+    TableEntry* BSTScatterTableKernel_GetAt_BSAudioManager_10(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
+};
+
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSAudioManager_10(TableEntry* table, uint32_t hash, const uint32_t& key) const {
+    TableEntry* res = 0;
+    if (table) {
+        TableEntry* entry = &table[hash & (capacity - 1)];
+        if (entry && entry->next) {
+            uint32_t k = key;
+            do {
+                if (entry->key == k) {
+                    res = entry;
+                    break;
+                }
+                entry = entry->next;
+            } while (entry && entry != sentinel);
+        }
+    }
+    return res;
+}
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSAudioManager_11
+
+// @f4 0x141ae3580
 namespace ns_BSTScatterTableKernel_GetAt_BSAudioManager_12 {
+struct TableEntry {
+    uint32_t key;
+    uint32_t pad04;
+    uint64_t value;
+    TableEntry* next;
+};
+
+struct HashTable {
+    uint32_t unk00;
+    uint32_t capacity;
+    uint64_t unk08;
+    TableEntry* sentinel;
+
+    TableEntry* BSTScatterTableKernel_GetAt_BSAudioManager_11(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
+};
+
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSAudioManager_11(TableEntry* table, uint32_t hash, const uint32_t& key) const {
+    TableEntry* res = 0;
+    if (table) {
+        TableEntry* entry = &table[hash & (capacity - 1)];
+        if (entry && entry->next) {
+            uint32_t k = key;
+            do {
+                if (entry->key == k) {
+                    res = entry;
+                    break;
+                }
+                entry = entry->next;
+            } while (entry && entry != sentinel);
+        }
+    }
+    return res;
+}
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSAudioManager_12
+
+// @f4 0x141ae3630
+namespace ns_BSTScatterTableKernel_GetAt_BSAudioManager_13 {
 struct TableEntry {
     uint32_t key;
     uint32_t pad04;
@@ -808,10 +996,10 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSAudioManager_12(TableEntry*
     }
     return res;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSAudioManager_12
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSAudioManager_13
 
-// @f4 0x141ae3520
-namespace ns_BSTScatterTableKernel_GetAt_BSAudioManager_13 {
+// @f4 0x141ae3690
+namespace ns_BSTScatterTableKernel_GetAt_BSAudioManager_14 {
 struct TableEntry {
     uint32_t key;
     uint32_t pad04;
@@ -845,10 +1033,10 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSAudioManager_13(TableEntry*
     }
     return res;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSAudioManager_13
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSAudioManager_14
 
-// @f4 0x141ae3580
-namespace ns_BSTScatterTableKernel_GetAt_BSAudioManager_14 {
+// @f4 0x141ae36f0
+namespace ns_BSTScatterTableKernel_GetAt_BSAudioManager_15 {
 struct TableEntry {
     uint32_t key;
     uint32_t pad04;
@@ -882,121 +1070,10 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSAudioManager_14(TableEntry*
     }
     return res;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSAudioManager_14
-
-// @f4 0x141ae3630
-namespace ns_BSTScatterTableKernel_GetAt_BSAudioManager_15 {
-struct TableEntry {
-    uint32_t key;
-    uint32_t pad04;
-    uint64_t value;
-    TableEntry* next;
-};
-
-struct HashTable {
-    uint32_t unk00;
-    uint32_t capacity;
-    uint64_t unk08;
-    TableEntry* sentinel;
-
-    TableEntry* BSTScatterTableKernel_GetAt_BSAudioManager_15(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
-};
-
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSAudioManager_15(TableEntry* table, uint32_t hash, const uint32_t& key) const {
-    TableEntry* res = 0;
-    if (table) {
-        TableEntry* entry = &table[hash & (capacity - 1)];
-        if (entry && entry->next) {
-            uint32_t k = key;
-            do {
-                if (entry->key == k) {
-                    res = entry;
-                    break;
-                }
-                entry = entry->next;
-            } while (entry && entry != sentinel);
-        }
-    }
-    return res;
-}
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSAudioManager_15
 
-// @f4 0x141ae3690
-namespace ns_BSTScatterTableKernel_GetAt_BSAudioManager_16 {
-struct TableEntry {
-    uint32_t key;
-    uint32_t pad04;
-    uint64_t value;
-    TableEntry* next;
-};
-
-struct HashTable {
-    uint32_t unk00;
-    uint32_t capacity;
-    uint64_t unk08;
-    TableEntry* sentinel;
-
-    TableEntry* BSTScatterTableKernel_GetAt_BSAudioManager_16(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
-};
-
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSAudioManager_16(TableEntry* table, uint32_t hash, const uint32_t& key) const {
-    TableEntry* res = 0;
-    if (table) {
-        TableEntry* entry = &table[hash & (capacity - 1)];
-        if (entry && entry->next) {
-            uint32_t k = key;
-            do {
-                if (entry->key == k) {
-                    res = entry;
-                    break;
-                }
-                entry = entry->next;
-            } while (entry && entry != sentinel);
-        }
-    }
-    return res;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSAudioManager_16
-
-// @f4 0x141ae36f0
-namespace ns_BSTScatterTableKernel_GetAt_BSAudioManager_17 {
-struct TableEntry {
-    uint32_t key;
-    uint32_t pad04;
-    uint64_t value;
-    TableEntry* next;
-};
-
-struct HashTable {
-    uint32_t unk00;
-    uint32_t capacity;
-    uint64_t unk08;
-    TableEntry* sentinel;
-
-    TableEntry* BSTScatterTableKernel_GetAt_BSAudioManager_17(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
-};
-
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSAudioManager_17(TableEntry* table, uint32_t hash, const uint32_t& key) const {
-    TableEntry* res = 0;
-    if (table) {
-        TableEntry* entry = &table[hash & (capacity - 1)];
-        if (entry && entry->next) {
-            uint32_t k = key;
-            do {
-                if (entry->key == k) {
-                    res = entry;
-                    break;
-                }
-                entry = entry->next;
-            } while (entry && entry != sentinel);
-        }
-    }
-    return res;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSAudioManager_17
-
 // @f4 0x141ae3750
-namespace ns_BSTScatterTableKernel_GetAt_BSAudioManager_18 {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiPointer_NiAVObject_BSAudioManager_2 {
 // One entry of the hash map: key, value, chain link.
 struct Entry {
     uint32_t key;            // 00
@@ -1011,11 +1088,11 @@ struct ScatterTable {
     char pad08[8];
     Entry* sentinel;   // 10 (end of chain)
 
-    Entry* BSTScatterTableKernel_GetAt_BSAudioManager_18(Entry* entries, uint32_t hash, const uint32_t& key);
+    Entry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiPointer_NiAVObject_BSAudioManager_2(Entry* entries, uint32_t hash, const uint32_t& key);
 };
 
 // BSTScatterTable::find: the entry for `key` in the chain of its bucket, or null.
-Entry* ScatterTable::BSTScatterTableKernel_GetAt_BSAudioManager_18(Entry* entries, uint32_t hash, const uint32_t& key)
+Entry* ScatterTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiPointer_NiAVObject_BSAudioManager_2(Entry* entries, uint32_t hash, const uint32_t& key)
 {
     Entry* result = NULL;
     if (entries != NULL)
@@ -1036,10 +1113,10 @@ Entry* ScatterTable::BSTScatterTableKernel_GetAt_BSAudioManager_18(Entry* entrie
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSAudioManager_18
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiPointer_NiAVObject_BSAudioManager_2
 
 // @f4 0x141ae37b0
-namespace ns_BSTScatterTableKernel_GetAt_BSAudioManager_19 {
+namespace ns_BSTScatterTableKernel_GetAt_BSAudioManager_16 {
 struct TableEntry {
     uint64_t key;
     uint64_t value;
@@ -1052,10 +1129,10 @@ struct HashTable {
     uint64_t unk08;
     TableEntry* sentinel;
 
-    TableEntry* BSTScatterTableKernel_GetAt_BSAudioManager_19(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
+    TableEntry* BSTScatterTableKernel_GetAt_BSAudioManager_15(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSAudioManager_19(TableEntry* table, uint32_t hash, const uint64_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSAudioManager_15(TableEntry* table, uint32_t hash, const uint64_t& key) const {
     TableEntry* res = 0;
     if (table) {
         TableEntry* entry = &table[hash & (capacity - 1)];
@@ -1072,10 +1149,10 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSAudioManager_19(TableEntry*
     }
     return res;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSAudioManager_19
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSAudioManager_16
 
 // @f4 0x141ae3810
-namespace ns_BSTScatterTableKernel_GetAt_BSAudioManager_20 {
+namespace ns_BSTScatterTableKernel_GetAt_BSISoundOutputModel_float {
 struct TableEntry {
     uint64_t key;
     uint64_t value;
@@ -1088,10 +1165,10 @@ struct HashTable {
     uint64_t unk08;
     TableEntry* sentinel;
 
-    TableEntry* BSTScatterTableKernel_GetAt_BSAudioManager_20(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
+    TableEntry* BSTScatterTableKernel_GetAt_BSISoundOutputModel_float(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSAudioManager_20(TableEntry* table, uint32_t hash, const uint64_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSISoundOutputModel_float(TableEntry* table, uint32_t hash, const uint64_t& key) const {
     TableEntry* res = 0;
     if (table) {
         TableEntry* entry = &table[hash & (capacity - 1)];
@@ -1108,29 +1185,29 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSAudioManager_20(TableEntry*
     }
     return res;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSAudioManager_20
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSISoundOutputModel_float
 
 // @f4 0x141ae3870
-namespace ns_BSTScatterTableKernel_GetAt_BSAudioManager_21 {
-struct BSTScatterTableKernel_GetAt_BSAudioManager_21_Entry {
+namespace ns_BSTScatterTableKernel_GetAt_BSAudioManager_17 {
+struct BSTScatterTableKernel_GetAt_BSAudioManager_16_Entry {
     uint64_t key;
     uint64_t value;
-    BSTScatterTableKernel_GetAt_BSAudioManager_21_Entry* next;
+    BSTScatterTableKernel_GetAt_BSAudioManager_16_Entry* next;
 };
 
-struct BSTScatterTableKernel_GetAt_BSAudioManager_21_Table {
+struct BSTScatterTableKernel_GetAt_BSAudioManager_16_Table {
     uint32_t reserved;
     uint32_t capacity;
     uint64_t pad;
-    BSTScatterTableKernel_GetAt_BSAudioManager_21_Entry* sentinel;
+    BSTScatterTableKernel_GetAt_BSAudioManager_16_Entry* sentinel;
 };
 
 // Finds the entry holding the key in the hash chain selected by the hash, or null.
-BSTScatterTableKernel_GetAt_BSAudioManager_21_Entry* BSTScatterTableKernel_GetAt_BSAudioManager_21(BSTScatterTableKernel_GetAt_BSAudioManager_21_Table* table, BSTScatterTableKernel_GetAt_BSAudioManager_21_Entry* entries, uint32_t hash, const uint64_t* key)
+BSTScatterTableKernel_GetAt_BSAudioManager_16_Entry* BSTScatterTableKernel_GetAt_BSAudioManager_16(BSTScatterTableKernel_GetAt_BSAudioManager_16_Table* table, BSTScatterTableKernel_GetAt_BSAudioManager_16_Entry* entries, uint32_t hash, const uint64_t* key)
 {
-    BSTScatterTableKernel_GetAt_BSAudioManager_21_Entry* result = 0;
+    BSTScatterTableKernel_GetAt_BSAudioManager_16_Entry* result = 0;
     if (entries) {
-        BSTScatterTableKernel_GetAt_BSAudioManager_21_Entry* entry = &entries[(table->capacity - 1) & hash];
+        BSTScatterTableKernel_GetAt_BSAudioManager_16_Entry* entry = &entries[(table->capacity - 1) & hash];
         if (entry && entry->next) {
             do {
                 if (entry->key == *key) {
@@ -1143,10 +1220,10 @@ BSTScatterTableKernel_GetAt_BSAudioManager_21_Entry* BSTScatterTableKernel_GetAt
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSAudioManager_21
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSAudioManager_17
 
 // @f4 0x141ae3920
-namespace ns_BSTScatterTableKernel_GetAt_BSAudioManager_22 {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BSAudioManager_2 {
 struct TableEntry {
     uint64_t key;
     uint64_t value;
@@ -1159,10 +1236,10 @@ struct HashTable {
     uint64_t unk08;
     TableEntry* sentinel;
 
-    TableEntry* BSTScatterTableKernel_GetAt_BSAudioManager_22(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
+    TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BSAudioManager_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSAudioManager_22(TableEntry* table, uint32_t hash, const uint64_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BSAudioManager_2(TableEntry* table, uint32_t hash, const uint64_t& key) const {
     TableEntry* res = 0;
     if (table) {
         TableEntry* entry = &table[hash & (capacity - 1)];
@@ -1179,10 +1256,10 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSAudioManager_22(TableEntry*
     }
     return res;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSAudioManager_22
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BSAudioManager_2
 
 // @f4 0x141ae3980
-namespace ns_BSTScatterTableKernel_GetAt_BSAudioManager_23 {
+namespace ns_BSTScatterTableKernel_GetAt_BSAudioManager_18 {
 struct ScatterEntry {
     uint32_t key;
     void* value;
@@ -1218,11 +1295,11 @@ ScatterEntry* ScatterTableBase::FindEntry(ScatterEntry* entries, uint32_t hash,
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSAudioManager_23
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSAudioManager_18
 
 // @f4 0x141ae39e0
-namespace ns_BSTScatterTableBase_GetAtImpl_u_int_BSGameSound {
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
+namespace ns_BSTScatterTableBase_GetAtImpl_BSGameSound {
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
 // One slot of a hash map keyed by 32-bit values; an unused slot has a null next.
 struct HashEntry
@@ -1242,14 +1319,14 @@ struct HashMap
     uint8_t pad18[8];
     HashEntry* entries;   // 0x20
 
-    bool BSTScatterTableBase_GetAtImpl_u_int_BSGameSound(const uint32_t& key, void*& value);
+    bool BSTScatterTableBase_GetAtImpl_BSGameSound(const uint32_t& key, void*& value);
 };
 
 // Looks the key up; on success copies its value out.
-bool HashMap::BSTScatterTableBase_GetAtImpl_u_int_BSGameSound(const uint32_t& key, void*& value)
+bool HashMap::BSTScatterTableBase_GetAtImpl_BSGameSound(const uint32_t& key, void*& value)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
     HashEntry* found = 0;
     if (entries)
     {
@@ -1274,11 +1351,11 @@ bool HashMap::BSTScatterTableBase_GetAtImpl_u_int_BSGameSound(const uint32_t& ke
         value = found->value;
     return result;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_u_int_BSGameSound
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSGameSound
 
 // @f4 0x141ae3a70
-namespace ns_BSTScatterTableBase_GetAtImpl_u_int_BSMultisound {
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* a_result, uint32_t a_key, uint32_t a_seed);
+namespace ns_BSTScatterTableBase_GetAtImpl_BSMultisound {
+void BSCRC32_GenerateCRC_2(uint32_t* a_result, uint32_t a_key, uint32_t a_seed);
 
 struct HashMapEntry
 {
@@ -1299,10 +1376,10 @@ struct HashMap
     HashMapEntry* entries;
 };
 
-bool BSTScatterTableBase_GetAtImpl_u_int_BSMultisound(const HashMap* a_map, const uint32_t& a_key, void*& a_value)
+bool BSTScatterTableBase_GetAtImpl_BSMultisound(const HashMap* a_map, const uint32_t& a_key, void*& a_value)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, a_key, 0);
+    BSCRC32_GenerateCRC_2(&hash, a_key, 0);
 
     const HashMapEntry* found = 0;
     if (a_map->entries) {
@@ -1324,11 +1401,11 @@ bool BSTScatterTableBase_GetAtImpl_u_int_BSMultisound(const HashMap* a_map, cons
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_u_int_BSMultisound
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSMultisound
 
 // @f4 0x141ae3b00
-namespace ns_BSTScatterTableBase_GetAtImpl_u_int_BSSoundInfo {
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* a_result, uint32_t a_key, uint32_t a_seed);
+namespace ns_BSTScatterTableBase_GetAtImpl_BSSoundInfo {
+void BSCRC32_GenerateCRC_2(uint32_t* a_result, uint32_t a_key, uint32_t a_seed);
 
 struct HashMapEntry
 {
@@ -1349,10 +1426,10 @@ struct HashMap
     HashMapEntry* entries;
 };
 
-bool BSTScatterTableBase_GetAtImpl_u_int_BSSoundInfo(const HashMap* a_map, const uint32_t& a_key, void*& a_value)
+bool BSTScatterTableBase_GetAtImpl_BSSoundInfo(const HashMap* a_map, const uint32_t& a_key, void*& a_value)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, a_key, 0);
+    BSCRC32_GenerateCRC_2(&hash, a_key, 0);
 
     const HashMapEntry* found = 0;
     if (a_map->entries) {
@@ -1374,12 +1451,12 @@ bool BSTScatterTableBase_GetAtImpl_u_int_BSSoundInfo(const HashMap* a_map, const
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_u_int_BSSoundInfo
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSSoundInfo
 
 // @f4 0x141ae3b90
-namespace ns_BSTScatterTableBase_GetAtImpl_u_int_SndCallbackEntry {
+namespace ns_BSTScatterTableBase_GetAtImpl_SndCallbackEntry {
 // Computes the hash of a 32-bit key into an out parameter.
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* out, uint32_t key, uint32_t seed);
+extern void BSCRC32_GenerateCRC_2(uint32_t* out, uint32_t key, uint32_t seed);
 
 // One slot of the hash table: a 4-byte key, a 16-byte value and the next
 // slot in the same bucket.
@@ -1407,10 +1484,10 @@ struct HashValue {
     void* second;
 };
 
-bool BSTScatterTableBase_GetAtImpl_u_int_SndCallbackEntry(HashTable* table, const uint32_t& key, HashValue* out)
+bool BSTScatterTableBase_GetAtImpl_SndCallbackEntry(HashTable* table, const uint32_t& key, HashValue* out)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
 
     HashEntry* found = 0;
     if (table->entries) {
@@ -1433,10 +1510,10 @@ bool BSTScatterTableBase_GetAtImpl_u_int_SndCallbackEntry(HashTable* table, cons
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_u_int_SndCallbackEntry
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_SndCallbackEntry
 
 // @f4 0x141ae3c30
-namespace ns_BSTScatterTableBase_GetAtImpl_BSAudioManager {
+namespace ns_BSTScatterTableBase_GetAtImpl_CategoryChangeCrossfade {
 struct HashEntry
 {
     uint32_t key;
@@ -1455,14 +1532,14 @@ struct HashTable
     HashEntry* entries;
 };
 
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
-extern void BSTSmartPointer_operator_assign_BSAudioManager(void* destination, uintptr_t* source);
+extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
+extern void BSTSmartPointer_operator_assign_CategoryChangeCrossfade(void* destination, uintptr_t* source);
 
 // Looks up a key in a chained scatter table and copies the value out if it is present.
-bool BSTScatterTableBase_GetAtImpl_BSAudioManager(HashTable* table, const uint32_t* key, void* destination)
+bool BSTScatterTableBase_GetAtImpl_CategoryChangeCrossfade(HashTable* table, const uint32_t* key, void* destination)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_2(&hash, *key, 0);
     HashEntry* found = 0;
     if (table->entries) {
         HashEntry* entry = &table->entries[size_t(hash) & (table->capacity - 1)];
@@ -1478,15 +1555,15 @@ bool BSTScatterTableBase_GetAtImpl_BSAudioManager(HashTable* table, const uint32
     }
     bool present = found != 0;
     if (present) {
-        BSTSmartPointer_operator_assign_BSAudioManager(destination, &found->value);
+        BSTSmartPointer_operator_assign_CategoryChangeCrossfade(destination, &found->value);
     }
     return present;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSAudioManager
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_CategoryChangeCrossfade
 
 // @f4 0x141ae3cd0
-namespace ns_BSTScatterTableBase_GetAtImpl_BSAudioManager_2 {
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
+namespace ns_BSTScatterTableBase_GetAtImpl_SyncedSeekInfo {
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
 struct Table
 {
@@ -1494,18 +1571,18 @@ struct Table
     void* entries;                  // 0x20
 };
 
-bool BSTScatterTableKernel_GetAt_BSAudioManager_9(Table* table, void* entries, uint32_t hash, const uint32_t* key, void** out);
+bool BSTScatterTableKernel_GetAt_BSAudioManager_7(Table* table, void* entries, uint32_t hash, const uint32_t* key, void** out);
 
-bool BSTScatterTableBase_GetAtImpl_BSAudioManager_2(Table* table, const uint32_t* key, void** out)
+bool BSTScatterTableBase_GetAtImpl_SyncedSeekInfo(Table* table, const uint32_t* key, void** out)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, *key, 0);
-    return BSTScatterTableKernel_GetAt_BSAudioManager_9(table, table->entries, hash, key, out);
+    BSCRC32_GenerateCRC_2(&hash, *key, 0);
+    return BSTScatterTableKernel_GetAt_BSAudioManager_7(table, table->entries, hash, key, out);
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSAudioManager_2
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_SyncedSeekInfo
 
 // @f4 0x141ae3d20
-namespace ns_BSTScatterTableBase_GetAtImpl_BSAudioManager_3 {
+namespace ns_BSTScatterTableBase_GetAtImpl_VolumeFadeDesc {
 struct HashEntry
 {
     uint32_t key;
@@ -1524,14 +1601,14 @@ struct HashTable
     HashEntry* entries;
 };
 
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
-extern void BSTSmartPointer_operator_assign_BSAudioManager_5(void* destination, uintptr_t* source);
+extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
+extern void BSTSmartPointer_operator_assign_VolumeFadeDesc_BSTSmartPointerIntrusiveRefCount_BSAudioManager(void* destination, uintptr_t* source);
 
 // Looks up a key in a chained scatter table and copies the value out if it is present.
-bool BSTScatterTableBase_GetAtImpl_BSAudioManager_3(HashTable* table, const uint32_t* key, void* destination)
+bool BSTScatterTableBase_GetAtImpl_VolumeFadeDesc(HashTable* table, const uint32_t* key, void* destination)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_2(&hash, *key, 0);
     HashEntry* found = 0;
     if (table->entries) {
         HashEntry* entry = &table->entries[size_t(hash) & (table->capacity - 1)];
@@ -1547,15 +1624,15 @@ bool BSTScatterTableBase_GetAtImpl_BSAudioManager_3(HashTable* table, const uint
     }
     bool present = found != 0;
     if (present) {
-        BSTSmartPointer_operator_assign_BSAudioManager_5(destination, &found->value);
+        BSTSmartPointer_operator_assign_VolumeFadeDesc_BSTSmartPointerIntrusiveRefCount_BSAudioManager(destination, &found->value);
     }
     return present;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSAudioManager_3
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_VolumeFadeDesc
 
 // @f4 0x141ae3dc0
-namespace ns_BSTScatterTableBase_GetAtImpl_u_int_NiPointer_NiAVObject {
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
+namespace ns_BSTScatterTableBase_GetAtImpl_NiPointer_NiAVObject {
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
 struct Table
 {
@@ -1563,18 +1640,18 @@ struct Table
     void* entries;                  // 0x20
 };
 
-bool BSTScatterTableKernel_GetAt_BSAudioManager_11(Table* table, void* entries, uint32_t hash, const uint32_t* key, void** out);
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiPointer_NiAVObject_BSAudioManager(Table* table, void* entries, uint32_t hash, const uint32_t* key, void** out);
 
-bool BSTScatterTableBase_GetAtImpl_u_int_NiPointer_NiAVObject(Table* table, const uint32_t* key, void** out)
+bool BSTScatterTableBase_GetAtImpl_NiPointer_NiAVObject(Table* table, const uint32_t* key, void** out)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, *key, 0);
-    return BSTScatterTableKernel_GetAt_BSAudioManager_11(table, table->entries, hash, key, out);
+    BSCRC32_GenerateCRC_2(&hash, *key, 0);
+    return BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiPointer_NiAVObject_BSAudioManager(table, table->entries, hash, key, out);
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_u_int_NiPointer_NiAVObject
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_NiPointer_NiAVObject
 
 // @f4 0x141ae3e10
-namespace ns_BSTScatterTableBase_GetAtImpl_BSAudioManager_4 {
+namespace ns_BSTScatterTableBase_GetAtImpl_BSISoundCategory {
 struct HashEntry {
     uint64_t key;
     uint64_t value;
@@ -1590,14 +1667,14 @@ struct HashTable {
     HashEntry* entries;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
-void BSTSmartPointer_operator_assign_BSAudioManager_3(void* destination, void* source);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
+void BSTSmartPointer_operator_assign_BSAudioManager(void* destination, void* source);
 
 // Looks up a key in a chained hash table and copies the found value to the destination.
-bool BSTScatterTableBase_GetAtImpl_BSAudioManager_4(HashTable* table, uint64_t* key, void* destination)
+bool BSTScatterTableBase_GetAtImpl_BSISoundCategory(HashTable* table, uint64_t* key, void* destination)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
 
     HashEntry* found = 0;
     if (table->entries) {
@@ -1615,10 +1692,10 @@ bool BSTScatterTableBase_GetAtImpl_BSAudioManager_4(HashTable* table, uint64_t* 
 
     bool result = found != 0;
     if (result)
-        BSTSmartPointer_operator_assign_BSAudioManager_3(destination, &found->value);
+        BSTSmartPointer_operator_assign_BSAudioManager(destination, &found->value);
     return result;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSAudioManager_4
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSISoundCategory
 
 // @f4 0x141ae3eb0
 namespace ns_BSTScatterTableBase_GetAtImpl_BSISoundOutputModel_float {
@@ -1647,13 +1724,13 @@ struct ScatterTable
     bool GetAtImpl(const BSISoundOutputModel* const& aKey, float& aValue) const;
 };
 
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, const void* key, uint32_t seed);
+extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const void* key, uint32_t seed);
 
 // src: PC_PDB_2019 0x141ae3eb0
 bool ScatterTable::GetAtImpl(const BSISoundOutputModel* const& aKey, float& aValue) const
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, aKey, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, aKey, 0);
     ScatterEntry* found = 0;
     ScatterEntry* entry = entries;
     if (entry)
@@ -1685,7 +1762,7 @@ bool ScatterTable::GetAtImpl(const BSISoundOutputModel* const& aKey, float& aVal
 
 // @f4 0x141ae3f50
 namespace ns_BSTScatterTableBase_GetAtImpl_NiAVObject_BSISoundOutputModel {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t *hash, const void *key, uint32_t unk);
+void BSCRC32_GenerateCRC_uint64(uint32_t *hash, const void *key, uint32_t unk);
 
 // One chained entry of the map: the key, the value and the next entry.
 struct HashEntry {
@@ -1708,7 +1785,7 @@ struct HashTable {
 bool BSTScatterTableBase_GetAtImpl_NiAVObject_BSISoundOutputModel(HashTable *table, const void **key, uint64_t *out)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
 
     HashEntry *found = 0;
     HashEntry *buckets = table->buckets;
@@ -1804,7 +1881,7 @@ bool ScatterTable::BSTScatterTableBase_GetAtImpl_NiAVObject_NiPoint3(const NiAVO
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_NiAVObject_NiPoint3
 
 // @f4 0x141ae4090
-namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_IBSTCreator_BSAudio {
+namespace ns_BSTScatterTableBase_GetAtImpl_BSAudio {
 struct ResourceKey;
 struct ResourceValue;
 
@@ -1815,7 +1892,7 @@ struct ResourceEntry
     ResourceEntry* next;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, ResourceKey* key, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, ResourceKey* key, uint32_t seed);
 
 struct ResourceTable
 {
@@ -1857,16 +1934,16 @@ inline bool ResourceTable::Find(const ResourceKey* const& key, uint32_t hash, Re
     return matched;
 }
 
-bool BSTScatterTableBase_GetAtImpl_BSFixedString_IBSTCreator_BSAudio(ResourceTable* table, ResourceKey* const& key, ResourceValue*& value)
+bool BSTScatterTableBase_GetAtImpl_BSAudio(ResourceTable* table, ResourceKey* const& key, ResourceValue*& value)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, key, 0);
     return table->Find(key, hash, value);
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_IBSTCreator_BSAudio
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSAudio
 
 // @f4 0x141ae4130
-namespace ns_BSTScatterTableBase_GetAtImpl_BSAudioManager_5 {
+namespace ns_BSTScatterTableBase_GetAtImpl_BSISoundCategoryUtils {
 struct HashEntry
 {
     uint32_t key;
@@ -1885,14 +1962,14 @@ struct HashTable
     HashEntry* entries;
 };
 
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
-extern void BSTSmartPointer_operator_assign_BSAudioManager_2(void* destination, uintptr_t* source);
+extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
+extern void BSTSmartPointer_operator_assign_CategoryFadeDesc_BSTSmartPointerIntrusiveRefCount_BSAudioManager(void* destination, uintptr_t* source);
 
 // Looks up a key in a chained scatter table and copies the value out if it is present.
-bool BSTScatterTableBase_GetAtImpl_BSAudioManager_5(HashTable* table, const uint32_t* key, void* destination)
+bool BSTScatterTableBase_GetAtImpl_BSISoundCategoryUtils(HashTable* table, const uint32_t* key, void* destination)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_2(&hash, *key, 0);
     HashEntry* found = 0;
     if (table->entries) {
         HashEntry* entry = &table->entries[size_t(hash) & (table->capacity - 1)];
@@ -1908,11 +1985,11 @@ bool BSTScatterTableBase_GetAtImpl_BSAudioManager_5(HashTable* table, const uint
     }
     bool present = found != 0;
     if (present) {
-        BSTSmartPointer_operator_assign_BSAudioManager_2(destination, &found->value);
+        BSTSmartPointer_operator_assign_CategoryFadeDesc_BSTSmartPointerIntrusiveRefCount_BSAudioManager(destination, &found->value);
     }
     return present;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSAudioManager_5
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSISoundCategoryUtils
 
 // @f4 0x141ae4260
 namespace ns_BSGameSound_GetBeamEnd {
@@ -1983,10 +2060,10 @@ struct Object2
 
 extern Object2 BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
-extern char string_2[];
+extern char str_empty[];
 extern uint64_t atexit_BSFixedString_QEmptyString_empty;
-extern char string_30[];
-extern char string_1897[];
+extern char str_UNKNOWN[];
+extern char str_AudioLoadTask_s[];
 
 void BSFixedString_ctor_char(void* object, const char* text);
 void atexit_atonexit(void* arg);
@@ -2001,23 +2078,23 @@ bool AudioLoadTask_GetDescription(Object* task, char* buffer, uint32_t size)
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
         {
             BSFixedString_QEmptyString_local_static_guard |= 1;
-            BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, string_2);
+            BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
             atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
         }
         name = BSFixedString_QString(&BSFixedString_QEmptyString_empty);
     }
     else
     {
-        name = string_30;
+        name = str_UNKNOWN;
     }
-    FormatTextBuffer(buffer, size, string_1897, name);
+    FormatTextBuffer(buffer, size, str_AudioLoadTask_s, name);
     return false;
 }
 }   // namespace ns_AudioLoadTask_GetDescription
 
 // @f4 0x141ae43c0
-namespace ns_BSTFactoryManager_GetFactory_BSAudioManager {
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
+namespace ns_BSTFactoryManager_GetFactory_BSAudio {
+extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
 struct Entry { uint64_t key; void* value; Entry* next; };
 
@@ -2032,7 +2109,7 @@ struct Table {
     __forceinline Entry* find(const uint64_t& key)
     {
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key, 0);
+        BSCRC32_GenerateCRC_uint64(&hash, key, 0);
         Entry* result = 0;
         if (entries) {
             Entry* e = &entries[hash & (capacity - 1)];
@@ -2061,10 +2138,10 @@ void* ScatterTableFindValue(Owner* table, const uint64_t& key)
         value = e->value;
     return value;
 }
-}   // namespace ns_BSTFactoryManager_GetFactory_BSAudioManager
+}   // namespace ns_BSTFactoryManager_GetFactory_BSAudio
 
 // @f4 0x141ae4510
-namespace ns_BSTScatterTableKernel_GetNewEntry_BSAudioManager {
+namespace ns_BSTScatterTableKernel_GetNewEntry_BSGameSound {
 // BSTScatterTableEntry<uint, BSGameSound*>: one slot of the hash table.
 struct UintBSGameSoundEntry {
     uint32_t key;
@@ -2099,10 +2176,10 @@ UintBSGameSoundEntry* UintBSGameSoundEntryKernel::GetNewEntry(UintBSGameSoundEnt
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSAudioManager
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSGameSound
 
 // @f4 0x141ae4570
-namespace ns_BSTScatterTableKernel_GetNewEntry_BSAudioManager_2 {
+namespace ns_BSTScatterTableKernel_GetNewEntry_BSMultisound {
 struct HashEntry
 {
     uint32_t key;
@@ -2118,7 +2195,7 @@ struct HashTable
     uint32_t freeCursor;
 };
 
-HashEntry* BSTScatterTableKernel_GetNewEntry_BSAudioManager_2(HashTable* table, HashEntry* entries)
+HashEntry* BSTScatterTableKernel_GetNewEntry_BSMultisound(HashTable* table, HashEntry* entries)
 {
     HashEntry* freeEntry = nullptr;
     if (table->freeCount != 0)
@@ -2138,10 +2215,10 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_BSAudioManager_2(HashTable* table, 
     }
     return freeEntry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSAudioManager_2
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSMultisound
 
 // @f4 0x141ae45d0
-namespace ns_BSTScatterTableKernel_GetNewEntry_BSAudioManager_3 {
+namespace ns_BSTScatterTableKernel_GetNewEntry_BSSoundInfo {
 // BSTScatterTableEntry<uint, BSSoundInfo*>: one slot of the hash table.
 struct UintBSSoundInfoEntry {
     uint32_t key;
@@ -2176,10 +2253,10 @@ UintBSSoundInfoEntry* UintBSSoundInfoEntryKernel::GetNewEntry(UintBSSoundInfoEnt
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSAudioManager_3
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSSoundInfo
 
 // @f4 0x141ae4630
-namespace ns_BSTScatterTableKernel_GetNewEntry_BSAudioManager_4 {
+namespace ns_BSTScatterTableKernel_GetNewEntry_SndCallbackEntry {
 struct HashEntry
 {
     char field_0[0x18];
@@ -2195,7 +2272,7 @@ struct HashTable
 };
 
 // Finds an unused entry by scanning the table backwards from its free cursor; returns it, or null when none are free.
-HashEntry* BSTScatterTableKernel_GetNewEntry_BSAudioManager_4(HashTable* table, HashEntry* entries)
+HashEntry* BSTScatterTableKernel_GetNewEntry_SndCallbackEntry(HashTable* table, HashEntry* entries)
 {
     HashEntry* found = 0;
     uint32_t count = table->freeCount;
@@ -2211,10 +2288,10 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_BSAudioManager_4(HashTable* table, 
     }
     return found;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSAudioManager_4
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_SndCallbackEntry
 
 // @f4 0x141ae4680
-namespace ns_BSTScatterTableKernel_GetNewEntry_BSAudioManager_5 {
+namespace ns_BSTScatterTableKernel_GetNewEntry_CategoryChangeCrossfade {
 // BSTScatterTableEntry<uint, BSTSmartPointer<`anonymous_namespace'::CategoryChangeCrossfade,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
 struct UintBSTSmartPointerAnonymous_namespace_CategoryChangeCrossfadeBSTSmartPointerIntrusiveRefCountEntry {
     uint32_t key;
@@ -2249,10 +2326,10 @@ UintBSTSmartPointerAnonymous_namespace_CategoryChangeCrossfadeBSTSmartPointerInt
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSAudioManager_5
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_CategoryChangeCrossfade
 
 // @f4 0x141ae46e0
-namespace ns_BSTScatterTableKernel_GetNewEntry_BSAudioManager_6 {
+namespace ns_BSTScatterTableKernel_GetNewEntry_SyncedSeekInfo {
 // BSTScatterTableEntry<uint, BSTSmartPointer<`anonymous_namespace'::SyncedSeekInfo,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
 struct UintBSTSmartPointerAnonymous_namespace_SyncedSeekInfoBSTSmartPointerIntrusiveRefCountEntry {
     uint32_t key;
@@ -2287,10 +2364,10 @@ UintBSTSmartPointerAnonymous_namespace_SyncedSeekInfoBSTSmartPointerIntrusiveRef
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSAudioManager_6
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_SyncedSeekInfo
 
 // @f4 0x141ae4740
-namespace ns_BSTScatterTableKernel_GetNewEntry_BSAudioManager_7 {
+namespace ns_BSTScatterTableKernel_GetNewEntry_VolumeFadeDesc {
 // BSTScatterTableEntry<uint, BSTSmartPointer<`anonymous_namespace'::VolumeFadeDesc,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
 struct UintBSTSmartPointerAnonymous_namespace_VolumeFadeDescBSTSmartPointerIntrusiveRefCountEntry {
     uint32_t key;
@@ -2325,10 +2402,10 @@ UintBSTSmartPointerAnonymous_namespace_VolumeFadeDescBSTSmartPointerIntrusiveRef
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSAudioManager_7
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_VolumeFadeDesc
 
 // @f4 0x141ae47a0
-namespace ns_BSTScatterTableKernel_GetNewEntry_BSAudioManager_8 {
+namespace ns_BSTScatterTableKernel_GetNewEntry_NiPointer_NiAVObject {
 // BSTScatterTableEntry<uint, NiPointer<NiAVObject>>: one slot of the hash table.
 struct UintNiPointerNiAVObjectEntry {
     uint32_t key;
@@ -2363,10 +2440,10 @@ UintNiPointerNiAVObjectEntry* UintNiPointerNiAVObjectEntryKernel::GetNewEntry(Ui
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSAudioManager_8
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_NiPointer_NiAVObject
 
 // @f4 0x141ae4800
-namespace ns_BSTScatterTableKernel_GetNewEntry_BSAudioManager_9 {
+namespace ns_BSTScatterTableKernel_GetNewEntry_BSISoundCategory {
 // BSTScatterTableEntry<BSISoundCategory*, BSTSmartPointer<`anonymous_namespace'::CategoryFadeEntry,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
 struct BSISoundCategoryBSTSmartPointerAnonymous_namespace_CategoryFadeEntryBSTSmartPointerIntrusiveRefCountEntry {
     void* key;
@@ -2401,10 +2478,10 @@ BSISoundCategoryBSTSmartPointerAnonymous_namespace_CategoryFadeEntryBSTSmartPoin
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSAudioManager_9
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSISoundCategory
 
 // @f4 0x141ae4860
-namespace ns_BSTScatterTableKernel_GetNewEntry_BSAudioManager_10 {
+namespace ns_BSTScatterTableKernel_GetNewEntry_BSISoundOutputModel_float {
 // BSTScatterTableEntry<BSISoundOutputModel*, float>: one slot of the hash table.
 struct BSISoundOutputModelFloatEntry {
     void* key;
@@ -2439,10 +2516,10 @@ BSISoundOutputModelFloatEntry* BSISoundOutputModelFloatEntryKernel::GetNewEntry(
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSAudioManager_10
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSISoundOutputModel_float
 
 // @f4 0x141ae48c0
-namespace ns_BSTScatterTableKernel_GetNewEntry_BSAudioManager_11 {
+namespace ns_BSTScatterTableKernel_GetNewEntry_NiAVObject_BSISoundOutputModel {
 // BSTScatterTableEntry<NiAVObject*, BSISoundOutputModel*>: one slot of the hash table.
 struct NiAVObjectBSISoundOutputModelEntry {
     void* key;
@@ -2477,10 +2554,10 @@ NiAVObjectBSISoundOutputModelEntry* NiAVObjectBSISoundOutputModelEntryKernel::Ge
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSAudioManager_11
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_NiAVObject_BSISoundOutputModel
 
 // @f4 0x141ae4920
-namespace ns_BSTScatterTableKernel_GetNewEntry_BSAudioManager_12 {
+namespace ns_BSTScatterTableKernel_GetNewEntry_NiAVObject_NiPoint3 {
 struct HashEntry
 {
     char field_0[0x18];
@@ -2496,7 +2573,7 @@ struct HashTable
 };
 
 // Finds an unused entry by scanning the table backwards from its free cursor; returns it, or null when none are free.
-HashEntry* BSTScatterTableKernel_GetNewEntry_BSAudioManager_12(HashTable* table, HashEntry* entries)
+HashEntry* BSTScatterTableKernel_GetNewEntry_NiAVObject_NiPoint3(HashTable* table, HashEntry* entries)
 {
     HashEntry* found = 0;
     uint32_t count = table->freeCount;
@@ -2512,10 +2589,10 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_BSAudioManager_12(HashTable* table,
     }
     return found;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSAudioManager_12
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_NiAVObject_NiPoint3
 
 // @f4 0x141ae4970
-namespace ns_BSTScatterTableKernel_GetNewEntry_BSAudioManager_13 {
+namespace ns_BSTScatterTableKernel_GetNewEntry_BSISoundCategoryUtils {
 // The same machine code as BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTStaticHashMapBase<BSFixedString,IBSTCreator<IProcedure>*,256,BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>>,256>>::GetNewEntry(BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>*) (0x140011ca0); the declarations below are named after that copy's types.
 
 // BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure>*>: one slot of the hash table.
@@ -2533,11 +2610,11 @@ struct BSFixedStringIBSTCreatorIProcedureEntryKernel {
     uint32_t freeIndex;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSFixedStringIBSTCreatorIProcedureEntry* BSTScatterTableKernel_GetNewEntry_BSAudioManager_13(BSFixedStringIBSTCreatorIProcedureEntry* entries);
+    BSFixedStringIBSTCreatorIProcedureEntry* BSTScatterTableKernel_GetNewEntry_BSISoundCategoryUtils(BSFixedStringIBSTCreatorIProcedureEntry* entries);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntryKernel::BSTScatterTableKernel_GetNewEntry_BSAudioManager_13(BSFixedStringIBSTCreatorIProcedureEntry* entries)
+BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntryKernel::BSTScatterTableKernel_GetNewEntry_BSISoundCategoryUtils(BSFixedStringIBSTCreatorIProcedureEntry* entries)
 {
     BSFixedStringIBSTCreatorIProcedureEntry* entry = nullptr;
     if (freeCount) {
@@ -2552,7 +2629,7 @@ BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntry
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSAudioManager_13
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSISoundCategoryUtils
 
 // @f4 0x141ae4b10
 namespace ns_BSAudio_GetReceiver {
@@ -2874,13 +2951,13 @@ struct Handle {
     uint32_t value;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(Handle* handle, Key* key, int flags);
+void BSCRC32_GenerateCRC_uint64(Handle* handle, Key* key, int flags);
 
 // Returns the handle for the key.
 uint32_t BSTScatterTableDefaultHashPolicy_BSISoundCategory_Hash(Context* context, Key** key)
 {
     Handle handle;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&handle, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&handle, *key, 0);
     return handle.value;
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_BSISoundCategory_Hash
@@ -2895,13 +2972,13 @@ struct Handle {
     uint32_t value;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(Handle* handle, Key* key, int flags);
+void BSCRC32_GenerateCRC_uint64(Handle* handle, Key* key, int flags);
 
 // Returns the handle for the key.
 uint32_t BSTScatterTableDefaultHashPolicy_BSISoundOutputModel_Hash(Context* context, Key** key)
 {
     Handle handle;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&handle, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&handle, *key, 0);
     return handle.value;
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_BSISoundOutputModel_Hash
@@ -2916,25 +2993,25 @@ struct Handle {
     uint32_t value;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(Handle* handle, Key* key, int flags);
+void BSCRC32_GenerateCRC_uint64(Handle* handle, Key* key, int flags);
 
 // Returns the handle for the key.
 uint32_t BSTScatterTableDefaultHashPolicy_NiAVObject_Hash_BSAudioManager(Context* context, Key** key)
 {
     Handle handle;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&handle, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&handle, *key, 0);
     return handle.value;
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_NiAVObject_Hash_BSAudioManager
 
 // @f4 0x141ae4ca0
 namespace ns_BSTScatterTableDefaultHashPolicy_BSISoundCategoryUtils_FadeType_Hash {
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(int* apOut, int aiA, int aiB);
+void BSCRC32_GenerateCRC_2(int* apOut, int aiA, int aiB);
 
 int BSTScatterTableDefaultHashPolicy_BSISoundCategoryUtils_FadeType_Hash(void* apThis, int* apValue)
 {
 	int iResult;
-	BSCRC32_GenerateCRC_u_int_u_int_u_int(&iResult, *apValue, 0);
+	BSCRC32_GenerateCRC_2(&iResult, *apValue, 0);
 	return iResult;
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_BSISoundCategoryUtils_FadeType_Hash
@@ -3337,7 +3414,7 @@ void SmallArray::BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_8_MoveItems(ui
 }   // namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_8_MoveItems
 
 // @f4 0x141ae5620
-namespace ns_BSTArray_MoveItems_BSAudioManager {
+namespace ns_BSTArray_MoveItems_BSAudioUtil {
 struct BSTEventSinkBSAudioUtil_MasterVolumeChangedEvent;  // BSTEventSink<BSAudioUtil::MasterVolumeChangedEvent>
 
 // BSTArray<BSTEventSink<BSAudioUtil::MasterVolumeChangedEvent>*, BSTArrayHeapAllocator>
@@ -3350,7 +3427,7 @@ void BSTEventSinkBSAudioUtil_MasterVolumeChangedEventPtrArray::MoveItems(uint32_
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBSAudioUtil_MasterVolumeChangedEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_BSAudioManager
+}   // namespace ns_BSTArray_MoveItems_BSAudioUtil
 
 // @f4 0x141ae5650
 namespace ns_BSTArray_BSTSmallArray_unsigned_int_2_BSTArrayHeapAllocator_MoveItems {
@@ -3385,9 +3462,9 @@ void Anonymous_namespace_PendingAudioIOArray::MoveItems(uint32_t destIndex, uint
 }   // namespace ns_BSTArray_PendingAudioIO_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x141ae56b0
-namespace ns_BSTBTreePolicy_MoveToNode_BSAudioManager {
+namespace ns_BSTBTreePolicy_MoveToNode_BSGameSound {
 // Copies a run of elements to the destination, then the matching run seven elements further on.
-void BSTBTreePolicy_MoveToNode_BSAudioManager(uint64_t* destination, uint32_t destinationIndex, const uint64_t* source, uint32_t sourceIndex, uint32_t count)
+void BSTBTreePolicy_MoveToNode_BSGameSound(uint64_t* destination, uint32_t destinationIndex, const uint64_t* source, uint32_t sourceIndex, uint32_t count)
 {
     if (count != 0) {
         size_t bytes = count * sizeof(uint64_t);
@@ -3397,13 +3474,13 @@ void BSTBTreePolicy_MoveToNode_BSAudioManager(uint64_t* destination, uint32_t de
         memcpy_s(&destination[to + 7], bytes, &source[from + 7], bytes);
     }
 }
-}   // namespace ns_BSTBTreePolicy_MoveToNode_BSAudioManager
+}   // namespace ns_BSTBTreePolicy_MoveToNode_BSGameSound
 
 // @f4 0x141ae5730
-namespace ns_BSTBTreePolicy_NewNode_BSAudioManager {
+namespace ns_BSTBTreePolicy_NewNode_BSGameSound {
 extern void* BSTObjectArenaScrapAlloc_Allocate(void* pool, uint32_t size);
 
-void* BSTBTreePolicy_NewNode_BSAudioManager(void* pool)
+void* BSTBTreePolicy_NewNode_BSGameSound(void* pool)
 {
     uint8_t* node = *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(pool) + 0x18);
     if (node != nullptr) {
@@ -3417,79 +3494,79 @@ void* BSTBTreePolicy_NewNode_BSAudioManager(void* pool)
     *reinterpret_cast<uint32_t*>(node + 0x68) = 0;
     return node;
 }
-}   // namespace ns_BSTBTreePolicy_NewNode_BSAudioManager
+}   // namespace ns_BSTBTreePolicy_NewNode_BSGameSound
 
 // @f4 0x141ae5780
-namespace ns_BSTScatterTableKernel_NoOpFunctor_u_int_BSGameSound {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_BSGameSound {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_u_int_BSGameSound()
+void BSTScatterTableKernel_NoOpFunctor_BSGameSound()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_u_int_BSGameSound
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSGameSound
 
 // @f4 0x141ae5790
-namespace ns_BSTScatterTableKernel_NoOpFunctor_u_int_BSMultisound {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_BSMultisound {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_u_int_BSMultisound()
+void BSTScatterTableKernel_NoOpFunctor_BSMultisound()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_u_int_BSMultisound
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSMultisound
 
 // @f4 0x141ae57a0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_u_int_BSSoundInfo {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_BSSoundInfo {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_u_int_BSSoundInfo()
+void BSTScatterTableKernel_NoOpFunctor_BSSoundInfo()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_u_int_BSSoundInfo
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSSoundInfo
 
 // @f4 0x141ae57b0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_u_int_SndCallbackEntry {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_SndCallbackEntry {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_u_int_SndCallbackEntry()
+void BSTScatterTableKernel_NoOpFunctor_SndCallbackEntry()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_u_int_SndCallbackEntry
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_SndCallbackEntry
 
 // @f4 0x141ae57c0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BSAudioManager {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_CategoryChangeCrossfade {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_BSAudioManager()
+void BSTScatterTableKernel_NoOpFunctor_CategoryChangeCrossfade()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSAudioManager
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_CategoryChangeCrossfade
 
 // @f4 0x141ae57d0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BSAudioManager_2 {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_SyncedSeekInfo {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_BSAudioManager_2()
+void BSTScatterTableKernel_NoOpFunctor_SyncedSeekInfo()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSAudioManager_2
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_SyncedSeekInfo
 
 // @f4 0x141ae57e0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BSAudioManager_3 {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_VolumeFadeDesc {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_BSAudioManager_3()
+void BSTScatterTableKernel_NoOpFunctor_VolumeFadeDesc()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSAudioManager_3
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_VolumeFadeDesc
 
 // @f4 0x141ae57f0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_u_int_NiPointer_NiAVObject {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_NiPointer_NiAVObject {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_u_int_NiPointer_NiAVObject()
+void BSTScatterTableKernel_NoOpFunctor_NiPointer_NiAVObject()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_u_int_NiPointer_NiAVObject
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_NiPointer_NiAVObject
 
 // @f4 0x141ae5800
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BSAudioManager_4 {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_BSISoundCategory {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_BSAudioManager_4()
+void BSTScatterTableKernel_NoOpFunctor_BSISoundCategory()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSAudioManager_4
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSISoundCategory
 
 // @f4 0x141ae5810
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BSISoundOutputModel_float {
@@ -3516,20 +3593,20 @@ void BSTScatterTableKernel_NoOpFunctor_NiAVObject_NiPoint3()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_NiAVObject_NiPoint3
 
 // @f4 0x141ae5840
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedString_IBSTCreator_BSAudio {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_BSAudio {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_BSFixedString_IBSTCreator_BSAudio()
+void BSTScatterTableKernel_NoOpFunctor_BSAudio()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedString_IBSTCreator_BSAudio
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSAudio
 
 // @f4 0x141ae5850
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BSAudioManager_5 {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_BSISoundCategoryUtils {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_BSAudioManager_5()
+void BSTScatterTableKernel_NoOpFunctor_BSISoundCategoryUtils()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSAudioManager_5
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSISoundCategoryUtils
 
 // @f4 0x141ae5860
 namespace ns_BSTEventSource_BSAudioUtil_MasterVolumeChangedEvent_Notify {
@@ -3693,7 +3770,7 @@ void Unknown::BSTEventSource_BSAudioUtil_MasterVolumeChangedEvent_Notify(const U
 // @f4 0x141ae5c60
 namespace ns_BSGameSound_QDebugIdentifier {
 extern int BSFixedString_QEmptyString_local_static_guard;
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -3704,7 +3781,7 @@ void* BSGameSound_QDebugIdentifier()
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, string_2);
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     return BSFixedString_QEmptyString_empty;
@@ -3712,7 +3789,7 @@ void* BSGameSound_QDebugIdentifier()
 }   // namespace ns_BSGameSound_QDebugIdentifier
 
 // @f4 0x141ae5e10
-namespace ns_BSTSingletonImplicit_QInstance_BSAudioManager {
+namespace ns_BSTSingletonImplicit_QInstance_BSAudio {
 // src: PC_PDB_2019 0x141ae5e10
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<BSAudio>,64,BSTSingletonImplicit> >::QInstance
 
@@ -3740,7 +3817,7 @@ struct FactoryMapEntry
 };
 
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
-extern char BSTScatterTableKernel_deadbeef_356;
+extern char BSTScatterTableKernel_deadbeef_BSAudio;
 
 // src: PC_PDB_2019 (BSTFactoryManager: a BSTStaticHashMap<Key, const Creator*, N>, reduced)
 template <class Key, class Creator, int N, template <class> class Singleton>
@@ -3749,7 +3826,7 @@ class BSTFactoryManager
 public:
     typedef FactoryMapEntry<Key, Creator> Entry;
 
-    BSTFactoryManager() : uiCapacity(0), uiFree(0), uiGood(0), pSentinel((Entry*)&BSTScatterTableKernel_deadbeef_356), pEntries(0) {}
+    BSTFactoryManager() : uiCapacity(0), uiFree(0), uiGood(0), pSentinel((Entry*)&BSTScatterTableKernel_deadbeef_BSAudio), pEntries(0) {}
     ~BSTFactoryManager();
 
     uint64_t uiHashPad;                 // 00
@@ -3771,19 +3848,19 @@ public:
 
 typedef BSTFactoryManager<BSFixedString, IBSTCreator<BSAudio>, 4, BSTSingletonImplicit> FactoryInstance;
 
-extern unsigned int BSTSingletonImplicit_initBarrier_46;
-extern uint32_t BSTSingletonImplicit_local_static_guard_53;
-extern FactoryInstance BSTSingletonImplicit_instance_46;
-void atexit_BSTSingletonImplicit_instance_BSAudioManager();
+extern unsigned int BSTSingletonImplicit_initBarrier_BSAudio;
+extern uint32_t BSTSingletonImplicit_local_static_guard_BSAudio;
+extern FactoryInstance BSTSingletonImplicit_instance_BSAudio;
+void atexit_BSTSingletonImplicit_instance_BSAudio();
 
 template <>
 FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
 {
     struct SpinCounter { unsigned int uiCount; };
-    unsigned int uiBarrier = BSTSingletonImplicit_initBarrier_46;
+    unsigned int uiBarrier = BSTSingletonImplicit_initBarrier_BSAudio;
     if (uiBarrier != 2)
     {
-        uiBarrier = (unsigned int)_InterlockedCompareExchange((long*)&BSTSingletonImplicit_initBarrier_46, 1, 0);
+        uiBarrier = (unsigned int)_InterlockedCompareExchange((long*)&BSTSingletonImplicit_initBarrier_BSAudio, 1, 0);
         if (uiBarrier == 1)
         {
             SpinCounter spin = { 0 };
@@ -3798,26 +3875,26 @@ FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
                 {
                     Sleep(1);
                 }
-                uiBarrier = BSTSingletonImplicit_initBarrier_46;
+                uiBarrier = BSTSingletonImplicit_initBarrier_BSAudio;
             } while (uiBarrier == 1);
         }
     }
 
-    if (!(BSTSingletonImplicit_local_static_guard_53 & 1))
+    if (!(BSTSingletonImplicit_local_static_guard_BSAudio & 1))
     {
-        BSTSingletonImplicit_local_static_guard_53 |= 1;
-        new (&BSTSingletonImplicit_instance_46) FactoryInstance;
-        atexit(atexit_BSTSingletonImplicit_instance_BSAudioManager);
+        BSTSingletonImplicit_local_static_guard_BSAudio |= 1;
+        new (&BSTSingletonImplicit_instance_BSAudio) FactoryInstance;
+        atexit(atexit_BSTSingletonImplicit_instance_BSAudio);
     }
 
     if (uiBarrier == 0)
     {
         _mm_mfence();
-        BSTSingletonImplicit_initBarrier_46 = 2;
+        BSTSingletonImplicit_initBarrier_BSAudio = 2;
     }
-    return BSTSingletonImplicit_instance_46;
+    return BSTSingletonImplicit_instance_BSAudio;
 }
-}   // namespace ns_BSTSingletonImplicit_QInstance_BSAudioManager
+}   // namespace ns_BSTSingletonImplicit_QInstance_BSAudio
 
 // @f4 0x141ae65b0
 namespace ns_BSTEventSource_BSAudioUtil_MasterVolumeChangedEvent_RegisterSink {
@@ -3890,7 +3967,7 @@ void BSTEventSource_BSAudioUtil_MasterVolumeChangedEvent_RegisterSink(Registrati
 }   // namespace ns_BSTEventSource_BSAudioUtil_MasterVolumeChangedEvent_RegisterSink
 
 // @f4 0x141ae6760
-namespace ns_BSTScatterTableBase_Rehash_BSAudioManager {
+namespace ns_BSTScatterTableBase_Rehash_BSGameSound {
 // Hash table grow: doubles the slot count (8 when empty), makes a new slot
 // array, marks every slot empty, then re-inserts each used old slot and frees
 // the old array.
@@ -3901,17 +3978,17 @@ extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* initState);
 void* MemoryManager_Allocate(void* heap, size_t size, unsigned int alignment, bool aligned);
 void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* hash, unsigned int key, unsigned int seed);
+void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, unsigned int seed);
 
-struct Entry_BSTScatterTableBase_Rehash_BSAudioManager
+struct Entry_BSTScatterTableBase_Rehash_BSGameSound
 {
     unsigned int key;
     unsigned int pad04;
     void* value;
-    Entry_BSTScatterTableBase_Rehash_BSAudioManager* next;
+    Entry_BSTScatterTableBase_Rehash_BSGameSound* next;
 };
 
-struct Table_BSTScatterTableBase_Rehash_BSAudioManager
+struct Table_BSTScatterTableBase_Rehash_BSGameSound
 {
     unsigned int pad00;
     unsigned int capacity;
@@ -3919,20 +3996,20 @@ struct Table_BSTScatterTableBase_Rehash_BSAudioManager
     unsigned int freeIndex;
     void* pad10;
     void* sentinel;
-    Entry_BSTScatterTableBase_Rehash_BSAudioManager* entries;
+    Entry_BSTScatterTableBase_Rehash_BSGameSound* entries;
 };
 
-void BSTScatterTableKernel_SetAt_BSAudioManager_14(Table_BSTScatterTableBase_Rehash_BSAudioManager* table, Entry_BSTScatterTableBase_Rehash_BSAudioManager* entries, unsigned int hash, Entry_BSTScatterTableBase_Rehash_BSAudioManager* source);
+void BSTScatterTableKernel_SetAt_BSGameSound_BSTScatterTableHeapAllocator(Table_BSTScatterTableBase_Rehash_BSGameSound* table, Entry_BSTScatterTableBase_Rehash_BSGameSound* entries, unsigned int hash, Entry_BSTScatterTableBase_Rehash_BSGameSound* source);
 
-void BSTScatterTableBase_Rehash_BSAudioManager(Table_BSTScatterTableBase_Rehash_BSAudioManager* table)
+void BSTScatterTableBase_Rehash_BSGameSound(Table_BSTScatterTableBase_Rehash_BSGameSound* table)
 {
     unsigned int oldCapacity = table->capacity;
-    Entry_BSTScatterTableBase_Rehash_BSAudioManager* oldEntries = table->entries;
+    Entry_BSTScatterTableBase_Rehash_BSGameSound* oldEntries = table->entries;
     unsigned int newCapacity = oldCapacity ? oldCapacity * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    Entry_BSTScatterTableBase_Rehash_BSAudioManager* entries = (Entry_BSTScatterTableBase_Rehash_BSAudioManager*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(Entry_BSTScatterTableBase_Rehash_BSAudioManager), 0, false);
+    Entry_BSTScatterTableBase_Rehash_BSGameSound* entries = (Entry_BSTScatterTableBase_Rehash_BSGameSound*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(Entry_BSTScatterTableBase_Rehash_BSGameSound), 0, false);
     table->capacity = newCapacity;
     table->freeCount = newCapacity;
     table->entries = entries;
@@ -3949,15 +4026,15 @@ void BSTScatterTableBase_Rehash_BSAudioManager(Table_BSTScatterTableBase_Rehash_
 
     if (oldEntries)
     {
-        Entry_BSTScatterTableBase_Rehash_BSAudioManager* e = oldEntries;
+        Entry_BSTScatterTableBase_Rehash_BSGameSound* e = oldEntries;
         while (oldCapacity)
         {
             --oldCapacity;
             if (e->next)
             {
                 unsigned int hash;
-                BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, e->key, 0);
-                BSTScatterTableKernel_SetAt_BSAudioManager_14(table, table->entries, hash, e);
+                BSCRC32_GenerateCRC_2(&hash, e->key, 0);
+                BSTScatterTableKernel_SetAt_BSGameSound_BSTScatterTableHeapAllocator(table, table->entries, hash, e);
             }
             ++e;
         }
@@ -3966,10 +4043,10 @@ void BSTScatterTableBase_Rehash_BSAudioManager(Table_BSTScatterTableBase_Rehash_
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
     }
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_BSAudioManager
+}   // namespace ns_BSTScatterTableBase_Rehash_BSGameSound
 
 // @f4 0x141ae6870
-namespace ns_BSTScatterTableBase_Rehash_BSAudioManager_2 {
+namespace ns_BSTScatterTableBase_Rehash_BSMultisound {
 // Hash table grow: doubles the slot count (8 when empty), makes a new slot
 // array, marks every slot empty, then re-inserts each used old slot and frees
 // the old array.
@@ -3980,17 +4057,17 @@ extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* initState);
 void* MemoryManager_Allocate(void* heap, size_t size, unsigned int alignment, bool aligned);
 void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* hash, unsigned int key, unsigned int seed);
+void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, unsigned int seed);
 
-struct Entry_BSTScatterTableBase_Rehash_BSAudioManager_2
+struct Entry_BSTScatterTableBase_Rehash_BSMultisound
 {
     unsigned int key;
     unsigned int pad04;
     void* value;
-    Entry_BSTScatterTableBase_Rehash_BSAudioManager_2* next;
+    Entry_BSTScatterTableBase_Rehash_BSMultisound* next;
 };
 
-struct Table_BSTScatterTableBase_Rehash_BSAudioManager_2
+struct Table_BSTScatterTableBase_Rehash_BSMultisound
 {
     unsigned int pad00;
     unsigned int capacity;
@@ -3998,20 +4075,20 @@ struct Table_BSTScatterTableBase_Rehash_BSAudioManager_2
     unsigned int freeIndex;
     void* pad10;
     void* sentinel;
-    Entry_BSTScatterTableBase_Rehash_BSAudioManager_2* entries;
+    Entry_BSTScatterTableBase_Rehash_BSMultisound* entries;
 };
 
-void BSTScatterTableKernel_SetAt_BSAudioManager_15(Table_BSTScatterTableBase_Rehash_BSAudioManager_2* table, Entry_BSTScatterTableBase_Rehash_BSAudioManager_2* entries, unsigned int hash, Entry_BSTScatterTableBase_Rehash_BSAudioManager_2* source);
+void BSTScatterTableKernel_SetAt_BSMultisound_BSTScatterTableHeapAllocator(Table_BSTScatterTableBase_Rehash_BSMultisound* table, Entry_BSTScatterTableBase_Rehash_BSMultisound* entries, unsigned int hash, Entry_BSTScatterTableBase_Rehash_BSMultisound* source);
 
-void BSTScatterTableBase_Rehash_BSAudioManager_2(Table_BSTScatterTableBase_Rehash_BSAudioManager_2* table)
+void BSTScatterTableBase_Rehash_BSMultisound(Table_BSTScatterTableBase_Rehash_BSMultisound* table)
 {
     unsigned int oldCapacity = table->capacity;
-    Entry_BSTScatterTableBase_Rehash_BSAudioManager_2* oldEntries = table->entries;
+    Entry_BSTScatterTableBase_Rehash_BSMultisound* oldEntries = table->entries;
     unsigned int newCapacity = oldCapacity ? oldCapacity * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    Entry_BSTScatterTableBase_Rehash_BSAudioManager_2* entries = (Entry_BSTScatterTableBase_Rehash_BSAudioManager_2*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(Entry_BSTScatterTableBase_Rehash_BSAudioManager_2), 0, false);
+    Entry_BSTScatterTableBase_Rehash_BSMultisound* entries = (Entry_BSTScatterTableBase_Rehash_BSMultisound*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(Entry_BSTScatterTableBase_Rehash_BSMultisound), 0, false);
     table->capacity = newCapacity;
     table->freeCount = newCapacity;
     table->entries = entries;
@@ -4028,15 +4105,15 @@ void BSTScatterTableBase_Rehash_BSAudioManager_2(Table_BSTScatterTableBase_Rehas
 
     if (oldEntries)
     {
-        Entry_BSTScatterTableBase_Rehash_BSAudioManager_2* e = oldEntries;
+        Entry_BSTScatterTableBase_Rehash_BSMultisound* e = oldEntries;
         while (oldCapacity)
         {
             --oldCapacity;
             if (e->next)
             {
                 unsigned int hash;
-                BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, e->key, 0);
-                BSTScatterTableKernel_SetAt_BSAudioManager_15(table, table->entries, hash, e);
+                BSCRC32_GenerateCRC_2(&hash, e->key, 0);
+                BSTScatterTableKernel_SetAt_BSMultisound_BSTScatterTableHeapAllocator(table, table->entries, hash, e);
             }
             ++e;
         }
@@ -4045,10 +4122,10 @@ void BSTScatterTableBase_Rehash_BSAudioManager_2(Table_BSTScatterTableBase_Rehas
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
     }
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_BSAudioManager_2
+}   // namespace ns_BSTScatterTableBase_Rehash_BSMultisound
 
 // @f4 0x141ae6980
-namespace ns_BSTScatterTableBase_Rehash_BSAudioManager_3 {
+namespace ns_BSTScatterTableBase_Rehash_BSSoundInfo {
 // Hash table grow: doubles the slot count (8 when empty), makes a new slot
 // array, marks every slot empty, then re-inserts each used old slot and frees
 // the old array.
@@ -4059,17 +4136,17 @@ extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* initState);
 void* MemoryManager_Allocate(void* heap, size_t size, unsigned int alignment, bool aligned);
 void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* hash, unsigned int key, unsigned int seed);
+void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, unsigned int seed);
 
-struct Entry_BSTScatterTableBase_Rehash_BSAudioManager_3
+struct Entry_BSTScatterTableBase_Rehash_BSSoundInfo
 {
     unsigned int key;
     unsigned int pad04;
     void* value;
-    Entry_BSTScatterTableBase_Rehash_BSAudioManager_3* next;
+    Entry_BSTScatterTableBase_Rehash_BSSoundInfo* next;
 };
 
-struct Table_BSTScatterTableBase_Rehash_BSAudioManager_3
+struct Table_BSTScatterTableBase_Rehash_BSSoundInfo
 {
     unsigned int pad00;
     unsigned int capacity;
@@ -4077,20 +4154,20 @@ struct Table_BSTScatterTableBase_Rehash_BSAudioManager_3
     unsigned int freeIndex;
     void* pad10;
     void* sentinel;
-    Entry_BSTScatterTableBase_Rehash_BSAudioManager_3* entries;
+    Entry_BSTScatterTableBase_Rehash_BSSoundInfo* entries;
 };
 
-void BSTScatterTableKernel_SetAt_BSAudioManager_16(Table_BSTScatterTableBase_Rehash_BSAudioManager_3* table, Entry_BSTScatterTableBase_Rehash_BSAudioManager_3* entries, unsigned int hash, Entry_BSTScatterTableBase_Rehash_BSAudioManager_3* source);
+void BSTScatterTableKernel_SetAt_BSSoundInfo_BSTScatterTableHeapAllocator(Table_BSTScatterTableBase_Rehash_BSSoundInfo* table, Entry_BSTScatterTableBase_Rehash_BSSoundInfo* entries, unsigned int hash, Entry_BSTScatterTableBase_Rehash_BSSoundInfo* source);
 
-void BSTScatterTableBase_Rehash_BSAudioManager_3(Table_BSTScatterTableBase_Rehash_BSAudioManager_3* table)
+void BSTScatterTableBase_Rehash_BSSoundInfo(Table_BSTScatterTableBase_Rehash_BSSoundInfo* table)
 {
     unsigned int oldCapacity = table->capacity;
-    Entry_BSTScatterTableBase_Rehash_BSAudioManager_3* oldEntries = table->entries;
+    Entry_BSTScatterTableBase_Rehash_BSSoundInfo* oldEntries = table->entries;
     unsigned int newCapacity = oldCapacity ? oldCapacity * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    Entry_BSTScatterTableBase_Rehash_BSAudioManager_3* entries = (Entry_BSTScatterTableBase_Rehash_BSAudioManager_3*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(Entry_BSTScatterTableBase_Rehash_BSAudioManager_3), 0, false);
+    Entry_BSTScatterTableBase_Rehash_BSSoundInfo* entries = (Entry_BSTScatterTableBase_Rehash_BSSoundInfo*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(Entry_BSTScatterTableBase_Rehash_BSSoundInfo), 0, false);
     table->capacity = newCapacity;
     table->freeCount = newCapacity;
     table->entries = entries;
@@ -4107,15 +4184,15 @@ void BSTScatterTableBase_Rehash_BSAudioManager_3(Table_BSTScatterTableBase_Rehas
 
     if (oldEntries)
     {
-        Entry_BSTScatterTableBase_Rehash_BSAudioManager_3* e = oldEntries;
+        Entry_BSTScatterTableBase_Rehash_BSSoundInfo* e = oldEntries;
         while (oldCapacity)
         {
             --oldCapacity;
             if (e->next)
             {
                 unsigned int hash;
-                BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, e->key, 0);
-                BSTScatterTableKernel_SetAt_BSAudioManager_16(table, table->entries, hash, e);
+                BSCRC32_GenerateCRC_2(&hash, e->key, 0);
+                BSTScatterTableKernel_SetAt_BSSoundInfo_BSTScatterTableHeapAllocator(table, table->entries, hash, e);
             }
             ++e;
         }
@@ -4124,10 +4201,10 @@ void BSTScatterTableBase_Rehash_BSAudioManager_3(Table_BSTScatterTableBase_Rehas
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
     }
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_BSAudioManager_3
+}   // namespace ns_BSTScatterTableBase_Rehash_BSSoundInfo
 
 // @f4 0x141ae6a90
-namespace ns_BSTScatterTableBase_Rehash_BSAudioManager_4 {
+namespace ns_BSTScatterTableBase_Rehash_SndCallbackEntry {
 // Hash table grow: doubles the slot count (8 when empty), makes a new slot
 // array, marks every slot empty, then re-inserts each used old slot and frees
 // the old array.
@@ -4138,18 +4215,18 @@ extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* initState);
 void* MemoryManager_Allocate(void* heap, size_t size, unsigned int alignment, bool aligned);
 void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* hash, unsigned int key, unsigned int seed);
+void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, unsigned int seed);
 
-struct Entry_BSTScatterTableBase_Rehash_BSAudioManager_4
+struct Entry_BSTScatterTableBase_Rehash_SndCallbackEntry
 {
     unsigned int key;
     unsigned int pad04;
     void* value;
     void* value2;
-    Entry_BSTScatterTableBase_Rehash_BSAudioManager_4* next;
+    Entry_BSTScatterTableBase_Rehash_SndCallbackEntry* next;
 };
 
-struct Table_BSTScatterTableBase_Rehash_BSAudioManager_4
+struct Table_BSTScatterTableBase_Rehash_SndCallbackEntry
 {
     unsigned int pad00;
     unsigned int capacity;
@@ -4157,20 +4234,20 @@ struct Table_BSTScatterTableBase_Rehash_BSAudioManager_4
     unsigned int freeIndex;
     void* pad10;
     void* sentinel;
-    Entry_BSTScatterTableBase_Rehash_BSAudioManager_4* entries;
+    Entry_BSTScatterTableBase_Rehash_SndCallbackEntry* entries;
 };
 
-void BSTScatterTableKernel_SetAt_BSAudioManager_17(Table_BSTScatterTableBase_Rehash_BSAudioManager_4* table, Entry_BSTScatterTableBase_Rehash_BSAudioManager_4* entries, unsigned int hash, Entry_BSTScatterTableBase_Rehash_BSAudioManager_4* source);
+void BSTScatterTableKernel_SetAt_SndCallbackEntry_BSTScatterTableHeapAllocator(Table_BSTScatterTableBase_Rehash_SndCallbackEntry* table, Entry_BSTScatterTableBase_Rehash_SndCallbackEntry* entries, unsigned int hash, Entry_BSTScatterTableBase_Rehash_SndCallbackEntry* source);
 
-void BSTScatterTableBase_Rehash_BSAudioManager_4(Table_BSTScatterTableBase_Rehash_BSAudioManager_4* table)
+void BSTScatterTableBase_Rehash_SndCallbackEntry(Table_BSTScatterTableBase_Rehash_SndCallbackEntry* table)
 {
     unsigned int oldCapacity = table->capacity;
-    Entry_BSTScatterTableBase_Rehash_BSAudioManager_4* oldEntries = table->entries;
+    Entry_BSTScatterTableBase_Rehash_SndCallbackEntry* oldEntries = table->entries;
     unsigned int newCapacity = oldCapacity ? oldCapacity * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    Entry_BSTScatterTableBase_Rehash_BSAudioManager_4* entries = (Entry_BSTScatterTableBase_Rehash_BSAudioManager_4*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(Entry_BSTScatterTableBase_Rehash_BSAudioManager_4), 0, false);
+    Entry_BSTScatterTableBase_Rehash_SndCallbackEntry* entries = (Entry_BSTScatterTableBase_Rehash_SndCallbackEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(Entry_BSTScatterTableBase_Rehash_SndCallbackEntry), 0, false);
     table->capacity = newCapacity;
     table->freeCount = newCapacity;
     table->entries = entries;
@@ -4187,15 +4264,15 @@ void BSTScatterTableBase_Rehash_BSAudioManager_4(Table_BSTScatterTableBase_Rehas
 
     if (oldEntries)
     {
-        Entry_BSTScatterTableBase_Rehash_BSAudioManager_4* e = oldEntries;
+        Entry_BSTScatterTableBase_Rehash_SndCallbackEntry* e = oldEntries;
         while (oldCapacity)
         {
             --oldCapacity;
             if (e->next)
             {
                 unsigned int hash;
-                BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, e->key, 0);
-                BSTScatterTableKernel_SetAt_BSAudioManager_17(table, table->entries, hash, e);
+                BSCRC32_GenerateCRC_2(&hash, e->key, 0);
+                BSTScatterTableKernel_SetAt_SndCallbackEntry_BSTScatterTableHeapAllocator(table, table->entries, hash, e);
             }
             ++e;
         }
@@ -4204,10 +4281,10 @@ void BSTScatterTableBase_Rehash_BSAudioManager_4(Table_BSTScatterTableBase_Rehas
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
     }
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_BSAudioManager_4
+}   // namespace ns_BSTScatterTableBase_Rehash_SndCallbackEntry
 
 // @f4 0x141ae6ba0
-namespace ns_BSTScatterTableBase_Rehash_BSAudioManager_5 {
+namespace ns_BSTScatterTableBase_Rehash_CategoryChangeCrossfade {
 // Hash table grow: doubles the slot count (8 when empty), makes a new slot
 // array, marks every slot empty, then re-inserts each used old slot and frees
 // the old array.
@@ -4218,17 +4295,17 @@ extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* initState);
 void* MemoryManager_Allocate(void* heap, size_t size, unsigned int alignment, bool aligned);
 void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* hash, unsigned int key, unsigned int seed);
+void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, unsigned int seed);
 
-struct Entry_BSTScatterTableBase_Rehash_BSAudioManager_5
+struct Entry_BSTScatterTableBase_Rehash_CategoryChangeCrossfade
 {
     unsigned int key;
     unsigned int pad04;
     void* value;
-    Entry_BSTScatterTableBase_Rehash_BSAudioManager_5* next;
+    Entry_BSTScatterTableBase_Rehash_CategoryChangeCrossfade* next;
 };
 
-struct Table_BSTScatterTableBase_Rehash_BSAudioManager_5
+struct Table_BSTScatterTableBase_Rehash_CategoryChangeCrossfade
 {
     unsigned int pad00;
     unsigned int capacity;
@@ -4236,20 +4313,20 @@ struct Table_BSTScatterTableBase_Rehash_BSAudioManager_5
     unsigned int freeIndex;
     void* pad10;
     void* sentinel;
-    Entry_BSTScatterTableBase_Rehash_BSAudioManager_5* entries;
+    Entry_BSTScatterTableBase_Rehash_CategoryChangeCrossfade* entries;
 };
 
-void BSTScatterTableKernel_SetAt_BSAudioManager_18(Table_BSTScatterTableBase_Rehash_BSAudioManager_5* table, Entry_BSTScatterTableBase_Rehash_BSAudioManager_5* entries, unsigned int hash, Entry_BSTScatterTableBase_Rehash_BSAudioManager_5* source);
+void BSTScatterTableKernel_SetAt_BSAudioManager_6(Table_BSTScatterTableBase_Rehash_CategoryChangeCrossfade* table, Entry_BSTScatterTableBase_Rehash_CategoryChangeCrossfade* entries, unsigned int hash, Entry_BSTScatterTableBase_Rehash_CategoryChangeCrossfade* source);
 
-void BSTScatterTableBase_Rehash_BSAudioManager_5(Table_BSTScatterTableBase_Rehash_BSAudioManager_5* table)
+void BSTScatterTableBase_Rehash_CategoryChangeCrossfade(Table_BSTScatterTableBase_Rehash_CategoryChangeCrossfade* table)
 {
     unsigned int oldCapacity = table->capacity;
-    Entry_BSTScatterTableBase_Rehash_BSAudioManager_5* oldEntries = table->entries;
+    Entry_BSTScatterTableBase_Rehash_CategoryChangeCrossfade* oldEntries = table->entries;
     unsigned int newCapacity = oldCapacity ? oldCapacity * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    Entry_BSTScatterTableBase_Rehash_BSAudioManager_5* entries = (Entry_BSTScatterTableBase_Rehash_BSAudioManager_5*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(Entry_BSTScatterTableBase_Rehash_BSAudioManager_5), 0, false);
+    Entry_BSTScatterTableBase_Rehash_CategoryChangeCrossfade* entries = (Entry_BSTScatterTableBase_Rehash_CategoryChangeCrossfade*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(Entry_BSTScatterTableBase_Rehash_CategoryChangeCrossfade), 0, false);
     table->capacity = newCapacity;
     table->freeCount = newCapacity;
     table->entries = entries;
@@ -4266,15 +4343,15 @@ void BSTScatterTableBase_Rehash_BSAudioManager_5(Table_BSTScatterTableBase_Rehas
 
     if (oldEntries)
     {
-        Entry_BSTScatterTableBase_Rehash_BSAudioManager_5* e = oldEntries;
+        Entry_BSTScatterTableBase_Rehash_CategoryChangeCrossfade* e = oldEntries;
         while (oldCapacity)
         {
             --oldCapacity;
             if (e->next)
             {
                 unsigned int hash;
-                BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, e->key, 0);
-                BSTScatterTableKernel_SetAt_BSAudioManager_18(table, table->entries, hash, e);
+                BSCRC32_GenerateCRC_2(&hash, e->key, 0);
+                BSTScatterTableKernel_SetAt_BSAudioManager_6(table, table->entries, hash, e);
             }
             ++e;
         }
@@ -4283,10 +4360,10 @@ void BSTScatterTableBase_Rehash_BSAudioManager_5(Table_BSTScatterTableBase_Rehas
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
     }
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_BSAudioManager_5
+}   // namespace ns_BSTScatterTableBase_Rehash_CategoryChangeCrossfade
 
 // @f4 0x141ae6cb0
-namespace ns_BSTScatterTableBase_Rehash_BSAudioManager_6 {
+namespace ns_BSTScatterTableBase_Rehash_SyncedSeekInfo {
 // Hash table grow: doubles the slot count (8 when empty), makes a new slot
 // array, marks every slot empty, then re-inserts each used old slot and frees
 // the old array.
@@ -4297,17 +4374,17 @@ extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* initState);
 void* MemoryManager_Allocate(void* heap, size_t size, unsigned int alignment, bool aligned);
 void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* hash, unsigned int key, unsigned int seed);
+void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, unsigned int seed);
 
-struct Entry_BSTScatterTableBase_Rehash_BSAudioManager_6
+struct Entry_BSTScatterTableBase_Rehash_SyncedSeekInfo
 {
     unsigned int key;
     unsigned int pad04;
     void* value;
-    Entry_BSTScatterTableBase_Rehash_BSAudioManager_6* next;
+    Entry_BSTScatterTableBase_Rehash_SyncedSeekInfo* next;
 };
 
-struct Table_BSTScatterTableBase_Rehash_BSAudioManager_6
+struct Table_BSTScatterTableBase_Rehash_SyncedSeekInfo
 {
     unsigned int pad00;
     unsigned int capacity;
@@ -4315,20 +4392,20 @@ struct Table_BSTScatterTableBase_Rehash_BSAudioManager_6
     unsigned int freeIndex;
     void* pad10;
     void* sentinel;
-    Entry_BSTScatterTableBase_Rehash_BSAudioManager_6* entries;
+    Entry_BSTScatterTableBase_Rehash_SyncedSeekInfo* entries;
 };
 
-void BSTScatterTableKernel_SetAt_BSAudioManager_19(Table_BSTScatterTableBase_Rehash_BSAudioManager_6* table, Entry_BSTScatterTableBase_Rehash_BSAudioManager_6* entries, unsigned int hash, Entry_BSTScatterTableBase_Rehash_BSAudioManager_6* source);
+void BSTScatterTableKernel_SetAt_BSAudioManager_7(Table_BSTScatterTableBase_Rehash_SyncedSeekInfo* table, Entry_BSTScatterTableBase_Rehash_SyncedSeekInfo* entries, unsigned int hash, Entry_BSTScatterTableBase_Rehash_SyncedSeekInfo* source);
 
-void BSTScatterTableBase_Rehash_BSAudioManager_6(Table_BSTScatterTableBase_Rehash_BSAudioManager_6* table)
+void BSTScatterTableBase_Rehash_SyncedSeekInfo(Table_BSTScatterTableBase_Rehash_SyncedSeekInfo* table)
 {
     unsigned int oldCapacity = table->capacity;
-    Entry_BSTScatterTableBase_Rehash_BSAudioManager_6* oldEntries = table->entries;
+    Entry_BSTScatterTableBase_Rehash_SyncedSeekInfo* oldEntries = table->entries;
     unsigned int newCapacity = oldCapacity ? oldCapacity * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    Entry_BSTScatterTableBase_Rehash_BSAudioManager_6* entries = (Entry_BSTScatterTableBase_Rehash_BSAudioManager_6*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(Entry_BSTScatterTableBase_Rehash_BSAudioManager_6), 0, false);
+    Entry_BSTScatterTableBase_Rehash_SyncedSeekInfo* entries = (Entry_BSTScatterTableBase_Rehash_SyncedSeekInfo*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(Entry_BSTScatterTableBase_Rehash_SyncedSeekInfo), 0, false);
     table->capacity = newCapacity;
     table->freeCount = newCapacity;
     table->entries = entries;
@@ -4345,15 +4422,15 @@ void BSTScatterTableBase_Rehash_BSAudioManager_6(Table_BSTScatterTableBase_Rehas
 
     if (oldEntries)
     {
-        Entry_BSTScatterTableBase_Rehash_BSAudioManager_6* e = oldEntries;
+        Entry_BSTScatterTableBase_Rehash_SyncedSeekInfo* e = oldEntries;
         while (oldCapacity)
         {
             --oldCapacity;
             if (e->next)
             {
                 unsigned int hash;
-                BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, e->key, 0);
-                BSTScatterTableKernel_SetAt_BSAudioManager_19(table, table->entries, hash, e);
+                BSCRC32_GenerateCRC_2(&hash, e->key, 0);
+                BSTScatterTableKernel_SetAt_BSAudioManager_7(table, table->entries, hash, e);
             }
             ++e;
         }
@@ -4362,10 +4439,10 @@ void BSTScatterTableBase_Rehash_BSAudioManager_6(Table_BSTScatterTableBase_Rehas
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
     }
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_BSAudioManager_6
+}   // namespace ns_BSTScatterTableBase_Rehash_SyncedSeekInfo
 
 // @f4 0x141ae6dc0
-namespace ns_BSTScatterTableBase_Rehash_BSAudioManager_7 {
+namespace ns_BSTScatterTableBase_Rehash_VolumeFadeDesc {
 // Hash table grow: doubles the slot count (8 when empty), makes a new slot
 // array, marks every slot empty, then re-inserts each used old slot and frees
 // the old array.
@@ -4376,17 +4453,17 @@ extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* initState);
 void* MemoryManager_Allocate(void* heap, size_t size, unsigned int alignment, bool aligned);
 void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* hash, unsigned int key, unsigned int seed);
+void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, unsigned int seed);
 
-struct Entry_BSTScatterTableBase_Rehash_BSAudioManager_7
+struct Entry_BSTScatterTableBase_Rehash_VolumeFadeDesc
 {
     unsigned int key;
     unsigned int pad04;
     void* value;
-    Entry_BSTScatterTableBase_Rehash_BSAudioManager_7* next;
+    Entry_BSTScatterTableBase_Rehash_VolumeFadeDesc* next;
 };
 
-struct Table_BSTScatterTableBase_Rehash_BSAudioManager_7
+struct Table_BSTScatterTableBase_Rehash_VolumeFadeDesc
 {
     unsigned int pad00;
     unsigned int capacity;
@@ -4394,20 +4471,20 @@ struct Table_BSTScatterTableBase_Rehash_BSAudioManager_7
     unsigned int freeIndex;
     void* pad10;
     void* sentinel;
-    Entry_BSTScatterTableBase_Rehash_BSAudioManager_7* entries;
+    Entry_BSTScatterTableBase_Rehash_VolumeFadeDesc* entries;
 };
 
-void BSTScatterTableKernel_SetAt_BSAudioManager_20(Table_BSTScatterTableBase_Rehash_BSAudioManager_7* table, Entry_BSTScatterTableBase_Rehash_BSAudioManager_7* entries, unsigned int hash, Entry_BSTScatterTableBase_Rehash_BSAudioManager_7* source);
+void BSTScatterTableKernel_SetAt_BSAudioManager_8(Table_BSTScatterTableBase_Rehash_VolumeFadeDesc* table, Entry_BSTScatterTableBase_Rehash_VolumeFadeDesc* entries, unsigned int hash, Entry_BSTScatterTableBase_Rehash_VolumeFadeDesc* source);
 
-void BSTScatterTableBase_Rehash_BSAudioManager_7(Table_BSTScatterTableBase_Rehash_BSAudioManager_7* table)
+void BSTScatterTableBase_Rehash_VolumeFadeDesc(Table_BSTScatterTableBase_Rehash_VolumeFadeDesc* table)
 {
     unsigned int oldCapacity = table->capacity;
-    Entry_BSTScatterTableBase_Rehash_BSAudioManager_7* oldEntries = table->entries;
+    Entry_BSTScatterTableBase_Rehash_VolumeFadeDesc* oldEntries = table->entries;
     unsigned int newCapacity = oldCapacity ? oldCapacity * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    Entry_BSTScatterTableBase_Rehash_BSAudioManager_7* entries = (Entry_BSTScatterTableBase_Rehash_BSAudioManager_7*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(Entry_BSTScatterTableBase_Rehash_BSAudioManager_7), 0, false);
+    Entry_BSTScatterTableBase_Rehash_VolumeFadeDesc* entries = (Entry_BSTScatterTableBase_Rehash_VolumeFadeDesc*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(Entry_BSTScatterTableBase_Rehash_VolumeFadeDesc), 0, false);
     table->capacity = newCapacity;
     table->freeCount = newCapacity;
     table->entries = entries;
@@ -4424,15 +4501,15 @@ void BSTScatterTableBase_Rehash_BSAudioManager_7(Table_BSTScatterTableBase_Rehas
 
     if (oldEntries)
     {
-        Entry_BSTScatterTableBase_Rehash_BSAudioManager_7* e = oldEntries;
+        Entry_BSTScatterTableBase_Rehash_VolumeFadeDesc* e = oldEntries;
         while (oldCapacity)
         {
             --oldCapacity;
             if (e->next)
             {
                 unsigned int hash;
-                BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, e->key, 0);
-                BSTScatterTableKernel_SetAt_BSAudioManager_20(table, table->entries, hash, e);
+                BSCRC32_GenerateCRC_2(&hash, e->key, 0);
+                BSTScatterTableKernel_SetAt_BSAudioManager_8(table, table->entries, hash, e);
             }
             ++e;
         }
@@ -4441,10 +4518,10 @@ void BSTScatterTableBase_Rehash_BSAudioManager_7(Table_BSTScatterTableBase_Rehas
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
     }
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_BSAudioManager_7
+}   // namespace ns_BSTScatterTableBase_Rehash_VolumeFadeDesc
 
 // @f4 0x141ae6ed0
-namespace ns_BSTScatterTableBase_Rehash_BSAudioManager_8 {
+namespace ns_BSTScatterTableBase_Rehash_NiPointer_NiAVObject {
 // Hash table grow: doubles the slot count (8 when empty), makes a new slot
 // array, marks every slot empty, then re-inserts each used old slot and frees
 // the old array.
@@ -4455,17 +4532,17 @@ extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* initState);
 void* MemoryManager_Allocate(void* heap, size_t size, unsigned int alignment, bool aligned);
 void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* hash, unsigned int key, unsigned int seed);
+void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, unsigned int seed);
 
-struct Entry_BSTScatterTableBase_Rehash_BSAudioManager_8
+struct Entry_BSTScatterTableBase_Rehash_NiPointer_NiAVObject
 {
     unsigned int key;
     unsigned int pad04;
     void* value;
-    Entry_BSTScatterTableBase_Rehash_BSAudioManager_8* next;
+    Entry_BSTScatterTableBase_Rehash_NiPointer_NiAVObject* next;
 };
 
-struct Table_BSTScatterTableBase_Rehash_BSAudioManager_8
+struct Table_BSTScatterTableBase_Rehash_NiPointer_NiAVObject
 {
     unsigned int pad00;
     unsigned int capacity;
@@ -4473,20 +4550,20 @@ struct Table_BSTScatterTableBase_Rehash_BSAudioManager_8
     unsigned int freeIndex;
     void* pad10;
     void* sentinel;
-    Entry_BSTScatterTableBase_Rehash_BSAudioManager_8* entries;
+    Entry_BSTScatterTableBase_Rehash_NiPointer_NiAVObject* entries;
 };
 
-void BSTScatterTableKernel_SetAt_BSAudioManager_21(Table_BSTScatterTableBase_Rehash_BSAudioManager_8* table, Entry_BSTScatterTableBase_Rehash_BSAudioManager_8* entries, unsigned int hash, Entry_BSTScatterTableBase_Rehash_BSAudioManager_8* source);
+void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_BSAudioManager(Table_BSTScatterTableBase_Rehash_NiPointer_NiAVObject* table, Entry_BSTScatterTableBase_Rehash_NiPointer_NiAVObject* entries, unsigned int hash, Entry_BSTScatterTableBase_Rehash_NiPointer_NiAVObject* source);
 
-void BSTScatterTableBase_Rehash_BSAudioManager_8(Table_BSTScatterTableBase_Rehash_BSAudioManager_8* table)
+void BSTScatterTableBase_Rehash_NiPointer_NiAVObject(Table_BSTScatterTableBase_Rehash_NiPointer_NiAVObject* table)
 {
     unsigned int oldCapacity = table->capacity;
-    Entry_BSTScatterTableBase_Rehash_BSAudioManager_8* oldEntries = table->entries;
+    Entry_BSTScatterTableBase_Rehash_NiPointer_NiAVObject* oldEntries = table->entries;
     unsigned int newCapacity = oldCapacity ? oldCapacity * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    Entry_BSTScatterTableBase_Rehash_BSAudioManager_8* entries = (Entry_BSTScatterTableBase_Rehash_BSAudioManager_8*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(Entry_BSTScatterTableBase_Rehash_BSAudioManager_8), 0, false);
+    Entry_BSTScatterTableBase_Rehash_NiPointer_NiAVObject* entries = (Entry_BSTScatterTableBase_Rehash_NiPointer_NiAVObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(Entry_BSTScatterTableBase_Rehash_NiPointer_NiAVObject), 0, false);
     table->capacity = newCapacity;
     table->freeCount = newCapacity;
     table->entries = entries;
@@ -4503,15 +4580,15 @@ void BSTScatterTableBase_Rehash_BSAudioManager_8(Table_BSTScatterTableBase_Rehas
 
     if (oldEntries)
     {
-        Entry_BSTScatterTableBase_Rehash_BSAudioManager_8* e = oldEntries;
+        Entry_BSTScatterTableBase_Rehash_NiPointer_NiAVObject* e = oldEntries;
         while (oldCapacity)
         {
             --oldCapacity;
             if (e->next)
             {
                 unsigned int hash;
-                BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, e->key, 0);
-                BSTScatterTableKernel_SetAt_BSAudioManager_21(table, table->entries, hash, e);
+                BSCRC32_GenerateCRC_2(&hash, e->key, 0);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_BSAudioManager(table, table->entries, hash, e);
             }
             ++e;
         }
@@ -4520,15 +4597,10 @@ void BSTScatterTableBase_Rehash_BSAudioManager_8(Table_BSTScatterTableBase_Rehas
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
     }
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_BSAudioManager_8
+}   // namespace ns_BSTScatterTableBase_Rehash_NiPointer_NiAVObject
 
 // @f4 0x141ae6fe0
-namespace ns_BSTScatterTableBase_Rehash_BSAudioManager_9 {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
-
+namespace ns_BSTScatterTableBase_Rehash_BSISoundCategory {
 struct ScatterEntry
 {
 	void* key;
@@ -4553,11 +4625,11 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, void* key, uint32_t seed);
-void BSTScatterTableKernel_SetAt_BSAudioManager_22(ScatterTable* table, ScatterEntry* entries, uint32_t hash, ScatterEntry* entry);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
+void BSTScatterTableKernel_SetAt_BSAudioManager_9(ScatterTable* table, ScatterEntry* entries, uint32_t hash, ScatterEntry* entry);
 
 // Doubles the table (8 entries when empty) and re-inserts every used entry.
-void BSTScatterTableBase_Rehash_BSAudioManager_9(ScatterTable* table)
+void BSTScatterTableBase_Rehash_BSISoundCategory(ScatterTable* table)
 {
 	uint32_t oldCapacity = table->capacity;
 	ScatterEntry* oldEntries = table->entries;
@@ -4589,8 +4661,8 @@ void BSTScatterTableBase_Rehash_BSAudioManager_9(ScatterTable* table)
 		if (entry->next)
 		{
 			uint32_t hash;
-			BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, entry->key, 0);
-			BSTScatterTableKernel_SetAt_BSAudioManager_22(table, table->entries, hash, entry);
+			BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
+			BSTScatterTableKernel_SetAt_BSAudioManager_9(table, table->entries, hash, entry);
 		}
 		++entry;
 	}
@@ -4598,15 +4670,10 @@ void BSTScatterTableBase_Rehash_BSAudioManager_9(ScatterTable* table)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_BSAudioManager_9
+}   // namespace ns_BSTScatterTableBase_Rehash_BSISoundCategory
 
 // @f4 0x141ae70f0
-namespace ns_BSTScatterTableBase_Rehash_BSAudioManager_10 {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
-
+namespace ns_BSTScatterTableBase_Rehash_BSISoundOutputModel_float {
 struct ScatterEntry
 {
 	void* key;
@@ -4631,11 +4698,11 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, void* key, uint32_t seed);
-void BSTScatterTableKernel_SetAt_BSAudioManager_23(ScatterTable* table, ScatterEntry* entries, uint32_t hash, ScatterEntry* entry);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
+void BSTScatterTableKernel_SetAt_BSISoundOutputModel_float_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t hash, ScatterEntry* entry);
 
 // Doubles the table (8 entries when empty) and re-inserts every used entry.
-void BSTScatterTableBase_Rehash_BSAudioManager_10(ScatterTable* table)
+void BSTScatterTableBase_Rehash_BSISoundOutputModel_float(ScatterTable* table)
 {
 	uint32_t oldCapacity = table->capacity;
 	ScatterEntry* oldEntries = table->entries;
@@ -4667,8 +4734,8 @@ void BSTScatterTableBase_Rehash_BSAudioManager_10(ScatterTable* table)
 		if (entry->next)
 		{
 			uint32_t hash;
-			BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, entry->key, 0);
-			BSTScatterTableKernel_SetAt_BSAudioManager_23(table, table->entries, hash, entry);
+			BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
+			BSTScatterTableKernel_SetAt_BSISoundOutputModel_float_BSTScatterTableHeapAllocator(table, table->entries, hash, entry);
 		}
 		++entry;
 	}
@@ -4676,15 +4743,10 @@ void BSTScatterTableBase_Rehash_BSAudioManager_10(ScatterTable* table)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_BSAudioManager_10
+}   // namespace ns_BSTScatterTableBase_Rehash_BSISoundOutputModel_float
 
 // @f4 0x141ae7200
-namespace ns_BSTScatterTableBase_Rehash_BSAudioManager_11 {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
-
+namespace ns_BSTScatterTableBase_Rehash_NiAVObject_BSISoundOutputModel {
 struct ScatterEntry
 {
 	void* key;
@@ -4709,11 +4771,11 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, void* key, uint32_t seed);
-void BSTScatterTableKernel_SetAt_BSAudioManager_24(ScatterTable* table, ScatterEntry* entries, uint32_t hash, ScatterEntry* entry);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
+void BSTScatterTableKernel_SetAt_NiAVObject_BSISoundOutputModel_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t hash, ScatterEntry* entry);
 
 // Doubles the table (8 entries when empty) and re-inserts every used entry.
-void BSTScatterTableBase_Rehash_BSAudioManager_11(ScatterTable* table)
+void BSTScatterTableBase_Rehash_NiAVObject_BSISoundOutputModel(ScatterTable* table)
 {
 	uint32_t oldCapacity = table->capacity;
 	ScatterEntry* oldEntries = table->entries;
@@ -4745,8 +4807,8 @@ void BSTScatterTableBase_Rehash_BSAudioManager_11(ScatterTable* table)
 		if (entry->next)
 		{
 			uint32_t hash;
-			BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, entry->key, 0);
-			BSTScatterTableKernel_SetAt_BSAudioManager_24(table, table->entries, hash, entry);
+			BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
+			BSTScatterTableKernel_SetAt_NiAVObject_BSISoundOutputModel_BSTScatterTableHeapAllocator(table, table->entries, hash, entry);
 		}
 		++entry;
 	}
@@ -4754,17 +4816,17 @@ void BSTScatterTableBase_Rehash_BSAudioManager_11(ScatterTable* table)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_BSAudioManager_11
+}   // namespace ns_BSTScatterTableBase_Rehash_NiAVObject_BSISoundOutputModel
 
 // @f4 0x141ae7310
-namespace ns_BSTScatterTableBase_Rehash_BSAudioManager_12 {
+namespace ns_BSTScatterTableBase_Rehash_NiAVObject_NiPoint3 {
 struct HeapManager;
 extern HeapManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(HeapManager* heap, int* state);
 void* MemoryManager_Allocate(HeapManager* heap, size_t size, uint32_t alignment, bool aligned);
 void MemoryManager_Deallocate(HeapManager* heap, void* memory, bool aligned);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t& hash, const void* key, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t& hash, const void* key, uint32_t seed);
 
 struct ScatterEntry
 {
@@ -4784,12 +4846,12 @@ struct ScatterTable
     uint64_t unk18;
     ScatterEntry* entries;
 
-    bool BSTScatterTableKernel_SetAt_BSAudioManager_25(ScatterEntry* table, uint32_t hash, const ScatterEntry* entry);
-    void BSTScatterTableBase_Rehash_BSAudioManager_12();
+    bool BSTScatterTableKernel_SetAt_NiAVObject_NiPoint3_BSTScatterTableHeapAllocator(ScatterEntry* table, uint32_t hash, const ScatterEntry* entry);
+    void BSTScatterTableBase_Rehash_NiAVObject_NiPoint3();
 };
 
 // Doubles the table (eight entries when empty) and re-inserts every used entry.
-void ScatterTable::BSTScatterTableBase_Rehash_BSAudioManager_12()
+void ScatterTable::BSTScatterTableBase_Rehash_NiAVObject_NiPoint3()
 {
     uint32_t oldCapacity = capacity;
     ScatterEntry* oldEntries = entries;
@@ -4818,8 +4880,8 @@ void ScatterTable::BSTScatterTableBase_Rehash_BSAudioManager_12()
             --remaining;
             if (entry->next) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, entry->key, 0);
-                BSTScatterTableKernel_SetAt_BSAudioManager_25(entries, hash, entry);
+                BSCRC32_GenerateCRC_uint64(hash, entry->key, 0);
+                BSTScatterTableKernel_SetAt_NiAVObject_NiPoint3_BSTScatterTableHeapAllocator(entries, hash, entry);
             }
             ++entry;
         }
@@ -4828,10 +4890,10 @@ void ScatterTable::BSTScatterTableBase_Rehash_BSAudioManager_12()
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
     }
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_BSAudioManager_12
+}   // namespace ns_BSTScatterTableBase_Rehash_NiAVObject_NiPoint3
 
 // @f4 0x141ae7420
-namespace ns_BSTScatterTableBase_Rehash_BSAudioManager_13 {
+namespace ns_BSTScatterTableBase_Rehash_BSISoundCategoryUtils {
 // Hash table grow: doubles the slot count (8 when empty), makes a new slot
 // array, marks every slot empty, then re-inserts each used old slot and frees
 // the old array.
@@ -4842,17 +4904,17 @@ extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* initState);
 void* MemoryManager_Allocate(void* heap, size_t size, unsigned int alignment, bool aligned);
 void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* hash, unsigned int key, unsigned int seed);
+void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, unsigned int seed);
 
-struct Entry_BSTScatterTableBase_Rehash_BSAudioManager_13
+struct Entry_BSTScatterTableBase_Rehash_BSISoundCategoryUtils
 {
     unsigned int key;
     unsigned int pad04;
     void* value;
-    Entry_BSTScatterTableBase_Rehash_BSAudioManager_13* next;
+    Entry_BSTScatterTableBase_Rehash_BSISoundCategoryUtils* next;
 };
 
-struct Table_BSTScatterTableBase_Rehash_BSAudioManager_13
+struct Table_BSTScatterTableBase_Rehash_BSISoundCategoryUtils
 {
     unsigned int pad00;
     unsigned int capacity;
@@ -4860,20 +4922,20 @@ struct Table_BSTScatterTableBase_Rehash_BSAudioManager_13
     unsigned int freeIndex;
     void* pad10;
     void* sentinel;
-    Entry_BSTScatterTableBase_Rehash_BSAudioManager_13* entries;
+    Entry_BSTScatterTableBase_Rehash_BSISoundCategoryUtils* entries;
 };
 
-void BSTScatterTableKernel_SetAt_BSAudioManager_26(Table_BSTScatterTableBase_Rehash_BSAudioManager_13* table, Entry_BSTScatterTableBase_Rehash_BSAudioManager_13* entries, unsigned int hash, Entry_BSTScatterTableBase_Rehash_BSAudioManager_13* source);
+void BSTScatterTableKernel_SetAt_BSAudioManager_10(Table_BSTScatterTableBase_Rehash_BSISoundCategoryUtils* table, Entry_BSTScatterTableBase_Rehash_BSISoundCategoryUtils* entries, unsigned int hash, Entry_BSTScatterTableBase_Rehash_BSISoundCategoryUtils* source);
 
-void BSTScatterTableBase_Rehash_BSAudioManager_13(Table_BSTScatterTableBase_Rehash_BSAudioManager_13* table)
+void BSTScatterTableBase_Rehash_BSISoundCategoryUtils(Table_BSTScatterTableBase_Rehash_BSISoundCategoryUtils* table)
 {
     unsigned int oldCapacity = table->capacity;
-    Entry_BSTScatterTableBase_Rehash_BSAudioManager_13* oldEntries = table->entries;
+    Entry_BSTScatterTableBase_Rehash_BSISoundCategoryUtils* oldEntries = table->entries;
     unsigned int newCapacity = oldCapacity ? oldCapacity * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    Entry_BSTScatterTableBase_Rehash_BSAudioManager_13* entries = (Entry_BSTScatterTableBase_Rehash_BSAudioManager_13*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(Entry_BSTScatterTableBase_Rehash_BSAudioManager_13), 0, false);
+    Entry_BSTScatterTableBase_Rehash_BSISoundCategoryUtils* entries = (Entry_BSTScatterTableBase_Rehash_BSISoundCategoryUtils*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(Entry_BSTScatterTableBase_Rehash_BSISoundCategoryUtils), 0, false);
     table->capacity = newCapacity;
     table->freeCount = newCapacity;
     table->entries = entries;
@@ -4890,15 +4952,15 @@ void BSTScatterTableBase_Rehash_BSAudioManager_13(Table_BSTScatterTableBase_Reha
 
     if (oldEntries)
     {
-        Entry_BSTScatterTableBase_Rehash_BSAudioManager_13* e = oldEntries;
+        Entry_BSTScatterTableBase_Rehash_BSISoundCategoryUtils* e = oldEntries;
         while (oldCapacity)
         {
             --oldCapacity;
             if (e->next)
             {
                 unsigned int hash;
-                BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, e->key, 0);
-                BSTScatterTableKernel_SetAt_BSAudioManager_26(table, table->entries, hash, e);
+                BSCRC32_GenerateCRC_2(&hash, e->key, 0);
+                BSTScatterTableKernel_SetAt_BSAudioManager_10(table, table->entries, hash, e);
             }
             ++e;
         }
@@ -4907,7 +4969,7 @@ void BSTScatterTableBase_Rehash_BSAudioManager_13(Table_BSTScatterTableBase_Reha
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
     }
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_BSAudioManager_13
+}   // namespace ns_BSTScatterTableBase_Rehash_BSISoundCategoryUtils
 
 // @f4 0x141ae7530
 namespace ns_BSTSmartPointerIntrusiveRefCount_CategoryChangeCrossfade_Release {
@@ -4968,9 +5030,9 @@ void MemoryManager_UpdateInitState(void* heap, int* state);
 void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
 
 // Clear the contents, calling `destroy` for each item.
-void BSTScatterTableBase_KillTable_BSAudioManager_5(void* contents, void (*destroy)(void* item), bool release);
+void BSTScatterTableBase_KillTable_BSISoundCategoryUtils(void* contents, void (*destroy)(void* item), bool release);
 // The per-item destroy callback.
-void BSTScatterTableKernel_NoOpFunctor_BSAudioManager_5(void* item);
+void BSTScatterTableKernel_NoOpFunctor_BSISoundCategoryUtils(void* item);
 
 // A BSIntrusiveRefCounted container.
 struct Shared {
@@ -4984,7 +5046,7 @@ void BSTSmartPointerIntrusiveRefCount_CategoryFadeEntry_Release(Shared* shared)
 {
     if (shared != NULL && _InterlockedDecrement(&shared->refCount) == 0)
     {
-        BSTScatterTableBase_KillTable_BSAudioManager_5(shared->contents, BSTScatterTableKernel_NoOpFunctor_BSAudioManager_5, true);
+        BSTScatterTableBase_KillTable_BSISoundCategoryUtils(shared->contents, BSTScatterTableKernel_NoOpFunctor_BSISoundCategoryUtils, true);
         if (MemoryManager_Instance_uiinitFence != 2)
         {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -5029,7 +5091,7 @@ void BSAudio_ReleaseMonitor(BSNullImplAudio*)
 }   // namespace ns_BSAudio_ReleaseMonitor
 
 // @f4 0x141ae76b0
-namespace ns_BSTHashMapBase_Remove_BSAudioManager {
+namespace ns_BSTHashMapBase_Remove_BSGameSound {
 struct UnkMap
 {
     uint64_t unk00;
@@ -5045,21 +5107,21 @@ struct UnkOwner
     UnkMap map;  // 08
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* a_hash, uint32_t a_key, uint32_t a_seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_7(UnkMap* a_map, void* a_entries, uint32_t a_hash, const uint32_t* a_key, bool* a_result);
+void BSCRC32_GenerateCRC_2(uint32_t* a_hash, uint32_t a_key, uint32_t a_seed);
+bool BSTScatterTableKernel_ConditionalRemoveAt_BSGameSound_AlwaysMatchFunctor(UnkMap* a_map, void* a_entries, uint32_t a_hash, const uint32_t* a_key, bool* a_result);
 
-bool BSTHashMapBase_Remove_BSAudioManager(UnkOwner* a_this, const uint32_t* a_key)
+bool BSTHashMapBase_Remove_BSGameSound(UnkOwner* a_this, const uint32_t* a_key)
 {
     UnkMap* map = &a_this->map;
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, *a_key, 0);
-    return BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_7(map, map->entries, hash, a_key, &result);
+    BSCRC32_GenerateCRC_2(&hash, *a_key, 0);
+    return BSTScatterTableKernel_ConditionalRemoveAt_BSGameSound_AlwaysMatchFunctor(map, map->entries, hash, a_key, &result);
 }
-}   // namespace ns_BSTHashMapBase_Remove_BSAudioManager
+}   // namespace ns_BSTHashMapBase_Remove_BSGameSound
 
 // @f4 0x141ae7700
-namespace ns_BSTHashMapBase_Remove_BSAudioManager_2 {
+namespace ns_BSTHashMapBase_Remove_SndCallbackEntry {
 struct UnkMap
 {
     uint64_t unk00;
@@ -5075,21 +5137,21 @@ struct UnkOwner
     UnkMap map;  // 08
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* a_hash, uint32_t a_key, uint32_t a_seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_8(UnkMap* a_map, void* a_entries, uint32_t a_hash, const uint32_t* a_key, bool* a_result);
+void BSCRC32_GenerateCRC_2(uint32_t* a_hash, uint32_t a_key, uint32_t a_seed);
+bool BSTScatterTableKernel_ConditionalRemoveAt_SndCallbackEntry(UnkMap* a_map, void* a_entries, uint32_t a_hash, const uint32_t* a_key, bool* a_result);
 
-bool BSTHashMapBase_Remove_BSAudioManager_2(UnkOwner* a_this, const uint32_t* a_key)
+bool BSTHashMapBase_Remove_SndCallbackEntry(UnkOwner* a_this, const uint32_t* a_key)
 {
     UnkMap* map = &a_this->map;
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, *a_key, 0);
-    return BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_8(map, map->entries, hash, a_key, &result);
+    BSCRC32_GenerateCRC_2(&hash, *a_key, 0);
+    return BSTScatterTableKernel_ConditionalRemoveAt_SndCallbackEntry(map, map->entries, hash, a_key, &result);
 }
-}   // namespace ns_BSTHashMapBase_Remove_BSAudioManager_2
+}   // namespace ns_BSTHashMapBase_Remove_SndCallbackEntry
 
 // @f4 0x141ae7750
-namespace ns_BSTHashMapBase_Remove_BSAudioManager_3 {
+namespace ns_BSTHashMapBase_Remove_SyncedSeekInfo {
 struct UnkMap
 {
     uint64_t unk00;
@@ -5105,21 +5167,21 @@ struct UnkOwner
     UnkMap map;  // 08
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* a_hash, uint32_t a_key, uint32_t a_seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_9(UnkMap* a_map, void* a_entries, uint32_t a_hash, const uint32_t* a_key, bool* a_result);
+void BSCRC32_GenerateCRC_2(uint32_t* a_hash, uint32_t a_key, uint32_t a_seed);
+bool BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_2(UnkMap* a_map, void* a_entries, uint32_t a_hash, const uint32_t* a_key, bool* a_result);
 
-bool BSTHashMapBase_Remove_BSAudioManager_3(UnkOwner* a_this, const uint32_t* a_key)
+bool BSTHashMapBase_Remove_SyncedSeekInfo(UnkOwner* a_this, const uint32_t* a_key)
 {
     UnkMap* map = &a_this->map;
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, *a_key, 0);
-    return BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_9(map, map->entries, hash, a_key, &result);
+    BSCRC32_GenerateCRC_2(&hash, *a_key, 0);
+    return BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_2(map, map->entries, hash, a_key, &result);
 }
-}   // namespace ns_BSTHashMapBase_Remove_BSAudioManager_3
+}   // namespace ns_BSTHashMapBase_Remove_SyncedSeekInfo
 
 // @f4 0x141ae77a0
-namespace ns_BSTHashMapBase_Remove_BSAudioManager_4 {
+namespace ns_BSTHashMapBase_Remove_BSISoundOutputModel {
 struct UnkTable
 {
     uint64_t unk00;
@@ -5135,21 +5197,21 @@ struct UnkOwner
     UnkTable table;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
-void BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_10(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
+void BSTScatterTableKernel_ConditionalRemoveAt_BSISoundOutputModel(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
 
-void BSTHashMapBase_Remove_BSAudioManager_4(UnkOwner* owner, uint64_t* key)
+void BSTHashMapBase_Remove_BSISoundOutputModel(UnkOwner* owner, uint64_t* key)
 {
     UnkTable* table = &owner->table;
     uint32_t hash;
     bool result;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_10(table, table->unk20, hash, key, &result);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSTScatterTableKernel_ConditionalRemoveAt_BSISoundOutputModel(table, table->unk20, hash, key, &result);
 }
-}   // namespace ns_BSTHashMapBase_Remove_BSAudioManager_4
+}   // namespace ns_BSTHashMapBase_Remove_BSISoundOutputModel
 
 // @f4 0x141ae77f0
-namespace ns_BSTHashMapBase_Remove_BSAudioManager_5 {
+namespace ns_BSTHashMapBase_Remove_NiPoint3 {
 struct UnkTable
 {
     uint64_t unk00;
@@ -5165,80 +5227,185 @@ struct UnkOwner
     UnkTable table;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
-void BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_11(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
+void BSTScatterTableKernel_ConditionalRemoveAt_NiPoint3(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
 
-void BSTHashMapBase_Remove_BSAudioManager_5(UnkOwner* owner, uint64_t* key)
+void BSTHashMapBase_Remove_NiPoint3(UnkOwner* owner, uint64_t* key)
 {
     UnkTable* table = &owner->table;
     uint32_t hash;
     bool result;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_11(table, table->unk20, hash, key, &result);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSTScatterTableKernel_ConditionalRemoveAt_NiPoint3(table, table->unk20, hash, key, &result);
 }
-}   // namespace ns_BSTHashMapBase_Remove_BSAudioManager_5
+}   // namespace ns_BSTHashMapBase_Remove_NiPoint3
 
 // @f4 0x141ae7860
-namespace ns_BSTScatterTableKernel_Remove_BSAudioManager {
-uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_7(void* self, void* a, void* b, void* c, void* scratch);
+namespace ns_BSTScatterTableKernel_Remove_BSGameSound {
+uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_BSGameSound_AlwaysMatchFunctor(void* self, void* a, void* b, void* c, void* scratch);
 
-uintptr_t BSTScatterTableKernel_Remove_BSAudioManager(void* self, void* a, void* b, void* c)
+uintptr_t BSTScatterTableKernel_Remove_BSGameSound(void* self, void* a, void* b, void* c)
 {
     uintptr_t scratch[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_7(self, a, b, c, scratch);
+    return BSTScatterTableKernel_ConditionalRemoveAt_BSGameSound_AlwaysMatchFunctor(self, a, b, c, scratch);
 }
-}   // namespace ns_BSTScatterTableKernel_Remove_BSAudioManager
+}   // namespace ns_BSTScatterTableKernel_Remove_BSGameSound
 
 // @f4 0x141ae7880
-namespace ns_BSTScatterTableKernel_Remove_BSAudioManager_2 {
-uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_8(void* self, void* a, void* b, void* c, void* scratch);
+namespace ns_BSTScatterTableKernel_Remove_SndCallbackEntry {
+uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_SndCallbackEntry(void* self, void* a, void* b, void* c, void* scratch);
 
-uintptr_t BSTScatterTableKernel_Remove_BSAudioManager_2(void* self, void* a, void* b, void* c)
+uintptr_t BSTScatterTableKernel_Remove_SndCallbackEntry(void* self, void* a, void* b, void* c)
 {
     uintptr_t scratch[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_8(self, a, b, c, scratch);
+    return BSTScatterTableKernel_ConditionalRemoveAt_SndCallbackEntry(self, a, b, c, scratch);
 }
-}   // namespace ns_BSTScatterTableKernel_Remove_BSAudioManager_2
+}   // namespace ns_BSTScatterTableKernel_Remove_SndCallbackEntry
 
 // @f4 0x141ae78a0
-namespace ns_BSTScatterTableKernel_Remove_BSAudioManager_3 {
-uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_9(void* self, void* a, void* b, void* c, void* scratch);
+namespace ns_BSTScatterTableKernel_Remove_SyncedSeekInfo {
+uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_2(void* self, void* a, void* b, void* c, void* scratch);
 
-uintptr_t BSTScatterTableKernel_Remove_BSAudioManager_3(void* self, void* a, void* b, void* c)
+uintptr_t BSTScatterTableKernel_Remove_SyncedSeekInfo(void* self, void* a, void* b, void* c)
 {
     uintptr_t scratch[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_9(self, a, b, c, scratch);
+    return BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_2(self, a, b, c, scratch);
 }
-}   // namespace ns_BSTScatterTableKernel_Remove_BSAudioManager_3
+}   // namespace ns_BSTScatterTableKernel_Remove_SyncedSeekInfo
 
 // @f4 0x141ae78c0
-namespace ns_BSTScatterTableKernel_Remove_BSAudioManager_4 {
-uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_10(void* self, void* a, void* b, void* c, void* scratch);
+namespace ns_BSTScatterTableKernel_Remove_BSISoundOutputModel {
+uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_BSISoundOutputModel(void* self, void* a, void* b, void* c, void* scratch);
 
-uintptr_t BSTScatterTableKernel_Remove_BSAudioManager_4(void* self, void* a, void* b, void* c)
+uintptr_t BSTScatterTableKernel_Remove_BSISoundOutputModel(void* self, void* a, void* b, void* c)
 {
     uintptr_t scratch[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_10(self, a, b, c, scratch);
+    return BSTScatterTableKernel_ConditionalRemoveAt_BSISoundOutputModel(self, a, b, c, scratch);
 }
-}   // namespace ns_BSTScatterTableKernel_Remove_BSAudioManager_4
+}   // namespace ns_BSTScatterTableKernel_Remove_BSISoundOutputModel
 
 // @f4 0x141ae78e0
-namespace ns_BSTScatterTableKernel_Remove_BSAudioManager_5 {
-uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_11(void* self, void* a, void* b, void* c, void* scratch);
+namespace ns_BSTScatterTableKernel_Remove_NiPoint3 {
+uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_NiPoint3(void* self, void* a, void* b, void* c, void* scratch);
 
-uintptr_t BSTScatterTableKernel_Remove_BSAudioManager_5(void* self, void* a, void* b, void* c)
+uintptr_t BSTScatterTableKernel_Remove_NiPoint3(void* self, void* a, void* b, void* c)
 {
     uintptr_t scratch[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_11(self, a, b, c, scratch);
+    return BSTScatterTableKernel_ConditionalRemoveAt_NiPoint3(self, a, b, c, scratch);
 }
-}   // namespace ns_BSTScatterTableKernel_Remove_BSAudioManager_5
+}   // namespace ns_BSTScatterTableKernel_Remove_NiPoint3
 
 // @f4 0x141ae7900
-namespace ns_BSTHashMapBase_RemoveAt_u_int_BSGameSound {
-// BSTHashMapBase_RemoveAt_u_int_BSGameSound: hashes a 32-bit key and inserts (key, value) into the hash table at +0x08.
+namespace ns_BSTHashMapBase_RemoveAt_BSGameSound {
+// BSTHashMapBase_RemoveAt_BSGameSound: hashes a 32-bit key and inserts (key, value) into the hash table at +0x08.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* a_out, uint32_t a_data, uint32_t a_seed);
+void BSCRC32_GenerateCRC_2(uint32_t* a_out, uint32_t a_data, uint32_t a_seed);
+
+struct Table
+{
+	uint64_t unk00;
+	uint64_t unk08;
+	uint64_t unk10;
+	uint64_t unk18;
+	void*    entries;  // 20
+
+	void BSTScatterTableKernel_ConditionalRemoveAt_BSGameSound_AlwaysMatchExtractValueFunctor(void* a_entries, uint32_t a_hash, const uint32_t& a_key, void* const& a_value);
+};
+
+struct Owner
+{
+	void*           vtbl;   // 00
+	Table table;  // 08
+
+	void BSTHashMapBase_RemoveAt_BSGameSound(const uint32_t& a_key, void* a_value);
+};
+void Owner::BSTHashMapBase_RemoveAt_BSGameSound(const uint32_t& a_key, void* a_value)
+{
+	Table* t = &table;
+	uint32_t hash;
+	BSCRC32_GenerateCRC_2(&hash, a_key, 0);
+	void* value = a_value;
+	t->BSTScatterTableKernel_ConditionalRemoveAt_BSGameSound_AlwaysMatchExtractValueFunctor(t->entries, hash, a_key, value);
+}
+}   // namespace ns_BSTHashMapBase_RemoveAt_BSGameSound
+
+// @f4 0x141ae7960
+namespace ns_BSTHashMapBase_RemoveAt_BSMultisound {
+// BSTHashMapBase_RemoveAt_BSMultisound: hashes a 32-bit key and inserts (key, value) into the hash table at +0x08.
+// src: reasoned (shape of a BSTHashMap insert; name unknown)
+
+void BSCRC32_GenerateCRC_2(uint32_t* a_out, uint32_t a_data, uint32_t a_seed);
+
+struct Table
+{
+	uint64_t unk00;
+	uint64_t unk08;
+	uint64_t unk10;
+	uint64_t unk18;
+	void*    entries;  // 20
+
+	void BSTScatterTableKernel_ConditionalRemoveAt_BSMultisound(void* a_entries, uint32_t a_hash, const uint32_t& a_key, void* const& a_value);
+};
+
+struct Owner
+{
+	void*           vtbl;   // 00
+	Table table;  // 08
+
+	void BSTHashMapBase_RemoveAt_BSMultisound(const uint32_t& a_key, void* a_value);
+};
+void Owner::BSTHashMapBase_RemoveAt_BSMultisound(const uint32_t& a_key, void* a_value)
+{
+	Table* t = &table;
+	uint32_t hash;
+	BSCRC32_GenerateCRC_2(&hash, a_key, 0);
+	void* value = a_value;
+	t->BSTScatterTableKernel_ConditionalRemoveAt_BSMultisound(t->entries, hash, a_key, value);
+}
+}   // namespace ns_BSTHashMapBase_RemoveAt_BSMultisound
+
+// @f4 0x141ae79c0
+namespace ns_BSTHashMapBase_RemoveAt_BSSoundInfo {
+// BSTHashMapBase_RemoveAt_BSSoundInfo: hashes a 32-bit key and inserts (key, value) into the hash table at +0x08.
+// src: reasoned (shape of a BSTHashMap insert; name unknown)
+
+void BSCRC32_GenerateCRC_2(uint32_t* a_out, uint32_t a_data, uint32_t a_seed);
+
+struct Table
+{
+	uint64_t unk00;
+	uint64_t unk08;
+	uint64_t unk10;
+	uint64_t unk18;
+	void*    entries;  // 20
+
+	void BSTScatterTableKernel_ConditionalRemoveAt_BSSoundInfo(void* a_entries, uint32_t a_hash, const uint32_t& a_key, void* const& a_value);
+};
+
+struct Owner
+{
+	void*           vtbl;   // 00
+	Table table;  // 08
+
+	void BSTHashMapBase_RemoveAt_BSSoundInfo(const uint32_t& a_key, void* a_value);
+};
+void Owner::BSTHashMapBase_RemoveAt_BSSoundInfo(const uint32_t& a_key, void* a_value)
+{
+	Table* t = &table;
+	uint32_t hash;
+	BSCRC32_GenerateCRC_2(&hash, a_key, 0);
+	void* value = a_value;
+	t->BSTScatterTableKernel_ConditionalRemoveAt_BSSoundInfo(t->entries, hash, a_key, value);
+}
+}   // namespace ns_BSTHashMapBase_RemoveAt_BSSoundInfo
+
+// @f4 0x141ae7a20
+namespace ns_BSTHashMapBase_RemoveAt_SyncedSeekInfo {
+// BSTHashMapBase_RemoveAt_SyncedSeekInfo: hashes a 32-bit key and inserts (key, value) into the hash table at +0x08.
+// src: reasoned (shape of a BSTHashMap insert; name unknown)
+
+void BSCRC32_GenerateCRC_2(uint32_t* a_out, uint32_t a_data, uint32_t a_seed);
 
 struct Table
 {
@@ -5256,129 +5423,24 @@ struct Owner
 	void*           vtbl;   // 00
 	Table table;  // 08
 
-	void BSTHashMapBase_RemoveAt_u_int_BSGameSound(const uint32_t& a_key, void* a_value);
+	void BSTHashMapBase_RemoveAt_SyncedSeekInfo(const uint32_t& a_key, void* a_value);
 };
-void Owner::BSTHashMapBase_RemoveAt_u_int_BSGameSound(const uint32_t& a_key, void* a_value)
+void Owner::BSTHashMapBase_RemoveAt_SyncedSeekInfo(const uint32_t& a_key, void* a_value)
 {
 	Table* t = &table;
 	uint32_t hash;
-	BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, a_key, 0);
+	BSCRC32_GenerateCRC_2(&hash, a_key, 0);
 	void* value = a_value;
 	t->BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager(t->entries, hash, a_key, value);
 }
-}   // namespace ns_BSTHashMapBase_RemoveAt_u_int_BSGameSound
-
-// @f4 0x141ae7960
-namespace ns_BSTHashMapBase_RemoveAt_u_int_BSMultisound {
-// BSTHashMapBase_RemoveAt_u_int_BSMultisound: hashes a 32-bit key and inserts (key, value) into the hash table at +0x08.
-// src: reasoned (shape of a BSTHashMap insert; name unknown)
-
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* a_out, uint32_t a_data, uint32_t a_seed);
-
-struct Table
-{
-	uint64_t unk00;
-	uint64_t unk08;
-	uint64_t unk10;
-	uint64_t unk18;
-	void*    entries;  // 20
-
-	void BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_2(void* a_entries, uint32_t a_hash, const uint32_t& a_key, void* const& a_value);
-};
-
-struct Owner
-{
-	void*           vtbl;   // 00
-	Table table;  // 08
-
-	void BSTHashMapBase_RemoveAt_u_int_BSMultisound(const uint32_t& a_key, void* a_value);
-};
-void Owner::BSTHashMapBase_RemoveAt_u_int_BSMultisound(const uint32_t& a_key, void* a_value)
-{
-	Table* t = &table;
-	uint32_t hash;
-	BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, a_key, 0);
-	void* value = a_value;
-	t->BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_2(t->entries, hash, a_key, value);
-}
-}   // namespace ns_BSTHashMapBase_RemoveAt_u_int_BSMultisound
-
-// @f4 0x141ae79c0
-namespace ns_BSTHashMapBase_RemoveAt_u_int_BSSoundInfo {
-// BSTHashMapBase_RemoveAt_u_int_BSSoundInfo: hashes a 32-bit key and inserts (key, value) into the hash table at +0x08.
-// src: reasoned (shape of a BSTHashMap insert; name unknown)
-
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* a_out, uint32_t a_data, uint32_t a_seed);
-
-struct Table
-{
-	uint64_t unk00;
-	uint64_t unk08;
-	uint64_t unk10;
-	uint64_t unk18;
-	void*    entries;  // 20
-
-	void BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_3(void* a_entries, uint32_t a_hash, const uint32_t& a_key, void* const& a_value);
-};
-
-struct Owner
-{
-	void*           vtbl;   // 00
-	Table table;  // 08
-
-	void BSTHashMapBase_RemoveAt_u_int_BSSoundInfo(const uint32_t& a_key, void* a_value);
-};
-void Owner::BSTHashMapBase_RemoveAt_u_int_BSSoundInfo(const uint32_t& a_key, void* a_value)
-{
-	Table* t = &table;
-	uint32_t hash;
-	BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, a_key, 0);
-	void* value = a_value;
-	t->BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_3(t->entries, hash, a_key, value);
-}
-}   // namespace ns_BSTHashMapBase_RemoveAt_u_int_BSSoundInfo
-
-// @f4 0x141ae7a20
-namespace ns_BSTHashMapBase_RemoveAt_BSAudioManager {
-// BSTHashMapBase_RemoveAt_BSAudioManager: hashes a 32-bit key and inserts (key, value) into the hash table at +0x08.
-// src: reasoned (shape of a BSTHashMap insert; name unknown)
-
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* a_out, uint32_t a_data, uint32_t a_seed);
-
-struct Table
-{
-	uint64_t unk00;
-	uint64_t unk08;
-	uint64_t unk10;
-	uint64_t unk18;
-	void*    entries;  // 20
-
-	void BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_4(void* a_entries, uint32_t a_hash, const uint32_t& a_key, void* const& a_value);
-};
-
-struct Owner
-{
-	void*           vtbl;   // 00
-	Table table;  // 08
-
-	void BSTHashMapBase_RemoveAt_BSAudioManager(const uint32_t& a_key, void* a_value);
-};
-void Owner::BSTHashMapBase_RemoveAt_BSAudioManager(const uint32_t& a_key, void* a_value)
-{
-	Table* t = &table;
-	uint32_t hash;
-	BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, a_key, 0);
-	void* value = a_value;
-	t->BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_4(t->entries, hash, a_key, value);
-}
-}   // namespace ns_BSTHashMapBase_RemoveAt_BSAudioManager
+}   // namespace ns_BSTHashMapBase_RemoveAt_SyncedSeekInfo
 
 // @f4 0x141ae7a80
-namespace ns_BSTHashMapBase_RemoveAt_BSAudioManager_2 {
-// BSTHashMapBase_RemoveAt_BSAudioManager_2: hashes a 32-bit key and inserts (key, value) into the hash table at +0x08.
+namespace ns_BSTHashMapBase_RemoveAt_VolumeFadeDesc {
+// BSTHashMapBase_RemoveAt_VolumeFadeDesc: hashes a 32-bit key and inserts (key, value) into the hash table at +0x08.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* a_out, uint32_t a_data, uint32_t a_seed);
+void BSCRC32_GenerateCRC_2(uint32_t* a_out, uint32_t a_data, uint32_t a_seed);
 
 struct Table
 {
@@ -5388,7 +5450,7 @@ struct Table
 	uint64_t unk18;
 	void*    entries;  // 20
 
-	void BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_5(void* a_entries, uint32_t a_hash, const uint32_t& a_key, void* const& a_value);
+	void BSTScatterTableKernel_ConditionalRemoveAt_VolumeFadeDesc(void* a_entries, uint32_t a_hash, const uint32_t& a_key, void* const& a_value);
 };
 
 struct Owner
@@ -5396,24 +5458,24 @@ struct Owner
 	void*           vtbl;   // 00
 	Table table;  // 08
 
-	void BSTHashMapBase_RemoveAt_BSAudioManager_2(const uint32_t& a_key, void* a_value);
+	void BSTHashMapBase_RemoveAt_VolumeFadeDesc(const uint32_t& a_key, void* a_value);
 };
-void Owner::BSTHashMapBase_RemoveAt_BSAudioManager_2(const uint32_t& a_key, void* a_value)
+void Owner::BSTHashMapBase_RemoveAt_VolumeFadeDesc(const uint32_t& a_key, void* a_value)
 {
 	Table* t = &table;
 	uint32_t hash;
-	BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, a_key, 0);
+	BSCRC32_GenerateCRC_2(&hash, a_key, 0);
 	void* value = a_value;
-	t->BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_5(t->entries, hash, a_key, value);
+	t->BSTScatterTableKernel_ConditionalRemoveAt_VolumeFadeDesc(t->entries, hash, a_key, value);
 }
-}   // namespace ns_BSTHashMapBase_RemoveAt_BSAudioManager_2
+}   // namespace ns_BSTHashMapBase_RemoveAt_VolumeFadeDesc
 
 // @f4 0x141ae7ae0
-namespace ns_BSTHashMapBase_RemoveAt_u_int_NiPointer_NiAVObject {
-// BSTHashMapBase_RemoveAt_u_int_NiPointer_NiAVObject: hashes a 32-bit key and inserts (key, value) into the hash table at +0x08.
+namespace ns_BSTHashMapBase_RemoveAt_NiPointer_NiAVObject {
+// BSTHashMapBase_RemoveAt_NiPointer_NiAVObject: hashes a 32-bit key and inserts (key, value) into the hash table at +0x08.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* a_out, uint32_t a_data, uint32_t a_seed);
+void BSCRC32_GenerateCRC_2(uint32_t* a_out, uint32_t a_data, uint32_t a_seed);
 
 struct Table
 {
@@ -5423,7 +5485,7 @@ struct Table
 	uint64_t unk18;
 	void*    entries;  // 20
 
-	void BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_6(void* a_entries, uint32_t a_hash, const uint32_t& a_key, void* const& a_value);
+	void BSTScatterTableKernel_ConditionalRemoveAt_NiPointer_NiAVObject_AlwaysMatchExtractValueFunctor(void* a_entries, uint32_t a_hash, const uint32_t& a_key, void* const& a_value);
 };
 
 struct Owner
@@ -5431,17 +5493,17 @@ struct Owner
 	void*           vtbl;   // 00
 	Table table;  // 08
 
-	void BSTHashMapBase_RemoveAt_u_int_NiPointer_NiAVObject(const uint32_t& a_key, void* a_value);
+	void BSTHashMapBase_RemoveAt_NiPointer_NiAVObject(const uint32_t& a_key, void* a_value);
 };
-void Owner::BSTHashMapBase_RemoveAt_u_int_NiPointer_NiAVObject(const uint32_t& a_key, void* a_value)
+void Owner::BSTHashMapBase_RemoveAt_NiPointer_NiAVObject(const uint32_t& a_key, void* a_value)
 {
 	Table* t = &table;
 	uint32_t hash;
-	BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, a_key, 0);
+	BSCRC32_GenerateCRC_2(&hash, a_key, 0);
 	void* value = a_value;
-	t->BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_6(t->entries, hash, a_key, value);
+	t->BSTScatterTableKernel_ConditionalRemoveAt_NiPointer_NiAVObject_AlwaysMatchExtractValueFunctor(t->entries, hash, a_key, value);
 }
-}   // namespace ns_BSTHashMapBase_RemoveAt_u_int_NiPointer_NiAVObject
+}   // namespace ns_BSTHashMapBase_RemoveAt_NiPointer_NiAVObject
 
 // @f4 0x141ae7b40
 namespace ns_BSTList_BSGameSound_BSTListHeapAllocator_RemoveAt {
@@ -5476,7 +5538,65 @@ ListIter* BSTList_BSGameSound_BSTListHeapAllocator_RemoveAt(void* self, ListIter
 }   // namespace ns_BSTList_BSGameSound_BSTListHeapAllocator_RemoveAt
 
 // @f4 0x141ae7bc0
-namespace ns_BSTScatterTableKernel_RemoveAt_BSAudioManager {
+namespace ns_BSTScatterTableKernel_RemoveAt_BSGameSound {
+struct Arg;
+
+// An 8-byte value passed by copy.  src: reasoned name
+struct Value {
+    void* data;
+};
+
+void BSTScatterTableKernel_ConditionalRemoveAt_BSGameSound_AlwaysMatchExtractValueFunctor(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
+
+// Forwards the call, passing the fifth argument wrapped in a value by address.
+void BSTScatterTableKernel_RemoveAt_BSGameSound(Arg* a, Arg* b, Arg* c, Arg* d, void* data)
+{
+    Value value;
+    value.data = data;
+    BSTScatterTableKernel_ConditionalRemoveAt_BSGameSound_AlwaysMatchExtractValueFunctor(a, b, c, d, &value);
+}
+}   // namespace ns_BSTScatterTableKernel_RemoveAt_BSGameSound
+
+// @f4 0x141ae7bf0
+namespace ns_BSTScatterTableKernel_RemoveAt_BSMultisound {
+struct Handle
+{
+    Handle(uint64_t value) : value(value) {}
+
+    uint64_t value;
+};
+
+void* BSTScatterTableKernel_ConditionalRemoveAt_BSMultisound(void* a1, void* a2, void* a3, void* a4, const Handle& handle);
+
+// Forwards to the form that takes the last argument by reference.
+void* BSTScatterTableKernel_RemoveAt_BSMultisound(void* a1, void* a2, void* a3, void* a4, uint64_t handle)
+{
+    return BSTScatterTableKernel_ConditionalRemoveAt_BSMultisound(a1, a2, a3, a4, handle);
+}
+}   // namespace ns_BSTScatterTableKernel_RemoveAt_BSMultisound
+
+// @f4 0x141ae7c20
+namespace ns_BSTScatterTableKernel_RemoveAt_BSSoundInfo {
+struct Arg;
+
+// An 8-byte value passed by copy.  src: reasoned name
+struct Value {
+    void* data;
+};
+
+void BSTScatterTableKernel_ConditionalRemoveAt_BSSoundInfo(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
+
+// Forwards the call, passing the fifth argument wrapped in a value by address.
+void BSTScatterTableKernel_RemoveAt_BSSoundInfo(Arg* a, Arg* b, Arg* c, Arg* d, void* data)
+{
+    Value value;
+    value.data = data;
+    BSTScatterTableKernel_ConditionalRemoveAt_BSSoundInfo(a, b, c, d, &value);
+}
+}   // namespace ns_BSTScatterTableKernel_RemoveAt_BSSoundInfo
+
+// @f4 0x141ae7c50
+namespace ns_BSTScatterTableKernel_RemoveAt_SyncedSeekInfo {
 struct Arg;
 
 // An 8-byte value passed by copy.  src: reasoned name
@@ -5487,74 +5607,16 @@ struct Value {
 void BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_BSAudioManager(Arg* a, Arg* b, Arg* c, Arg* d, void* data)
+void BSTScatterTableKernel_RemoveAt_SyncedSeekInfo(Arg* a, Arg* b, Arg* c, Arg* d, void* data)
 {
     Value value;
     value.data = data;
     BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager(a, b, c, d, &value);
 }
-}   // namespace ns_BSTScatterTableKernel_RemoveAt_BSAudioManager
-
-// @f4 0x141ae7bf0
-namespace ns_BSTScatterTableKernel_RemoveAt_BSAudioManager_2 {
-struct Handle
-{
-    Handle(uint64_t value) : value(value) {}
-
-    uint64_t value;
-};
-
-void* BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_2(void* a1, void* a2, void* a3, void* a4, const Handle& handle);
-
-// Forwards to the form that takes the last argument by reference.
-void* BSTScatterTableKernel_RemoveAt_BSAudioManager_2(void* a1, void* a2, void* a3, void* a4, uint64_t handle)
-{
-    return BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_2(a1, a2, a3, a4, handle);
-}
-}   // namespace ns_BSTScatterTableKernel_RemoveAt_BSAudioManager_2
-
-// @f4 0x141ae7c20
-namespace ns_BSTScatterTableKernel_RemoveAt_BSAudioManager_3 {
-struct Arg;
-
-// An 8-byte value passed by copy.  src: reasoned name
-struct Value {
-    void* data;
-};
-
-void BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_3(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
-
-// Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_BSAudioManager_3(Arg* a, Arg* b, Arg* c, Arg* d, void* data)
-{
-    Value value;
-    value.data = data;
-    BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_3(a, b, c, d, &value);
-}
-}   // namespace ns_BSTScatterTableKernel_RemoveAt_BSAudioManager_3
-
-// @f4 0x141ae7c50
-namespace ns_BSTScatterTableKernel_RemoveAt_BSAudioManager_4 {
-struct Arg;
-
-// An 8-byte value passed by copy.  src: reasoned name
-struct Value {
-    void* data;
-};
-
-void BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_4(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
-
-// Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_BSAudioManager_4(Arg* a, Arg* b, Arg* c, Arg* d, void* data)
-{
-    Value value;
-    value.data = data;
-    BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_4(a, b, c, d, &value);
-}
-}   // namespace ns_BSTScatterTableKernel_RemoveAt_BSAudioManager_4
+}   // namespace ns_BSTScatterTableKernel_RemoveAt_SyncedSeekInfo
 
 // @f4 0x141ae7c80
-namespace ns_BSTScatterTableKernel_RemoveAt_BSAudioManager_5 {
+namespace ns_BSTScatterTableKernel_RemoveAt_VolumeFadeDesc {
 struct Arg;
 
 // An 8-byte value passed by copy.  src: reasoned name
@@ -5562,19 +5624,19 @@ struct Value {
     void* data;
 };
 
-void BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_5(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
+void BSTScatterTableKernel_ConditionalRemoveAt_VolumeFadeDesc(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_BSAudioManager_5(Arg* a, Arg* b, Arg* c, Arg* d, void* data)
+void BSTScatterTableKernel_RemoveAt_VolumeFadeDesc(Arg* a, Arg* b, Arg* c, Arg* d, void* data)
 {
     Value value;
     value.data = data;
-    BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_5(a, b, c, d, &value);
+    BSTScatterTableKernel_ConditionalRemoveAt_VolumeFadeDesc(a, b, c, d, &value);
 }
-}   // namespace ns_BSTScatterTableKernel_RemoveAt_BSAudioManager_5
+}   // namespace ns_BSTScatterTableKernel_RemoveAt_VolumeFadeDesc
 
 // @f4 0x141ae7cb0
-namespace ns_BSTScatterTableKernel_RemoveAt_BSAudioManager_6 {
+namespace ns_BSTScatterTableKernel_RemoveAt_NiPointer_NiAVObject {
 struct Arg;
 
 // An 8-byte value passed by copy.  src: reasoned name
@@ -5582,138 +5644,138 @@ struct Value {
     void* data;
 };
 
-void BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_6(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
+void BSTScatterTableKernel_ConditionalRemoveAt_NiPointer_NiAVObject_AlwaysMatchExtractValueFunctor(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_BSAudioManager_6(Arg* a, Arg* b, Arg* c, Arg* d, void* data)
+void BSTScatterTableKernel_RemoveAt_NiPointer_NiAVObject(Arg* a, Arg* b, Arg* c, Arg* d, void* data)
 {
     Value value;
     value.data = data;
-    BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_6(a, b, c, d, &value);
+    BSTScatterTableKernel_ConditionalRemoveAt_NiPointer_NiAVObject_AlwaysMatchExtractValueFunctor(a, b, c, d, &value);
 }
-}   // namespace ns_BSTScatterTableKernel_RemoveAt_BSAudioManager_6
+}   // namespace ns_BSTScatterTableKernel_RemoveAt_NiPointer_NiAVObject
 
 // @f4 0x141ae7ce0
-namespace ns_BSTScatterTableBase_RemoveAtImpl_u_int_BSGameSound {
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* outHash, uint32_t key, uint32_t seed);
+namespace ns_BSTScatterTableBase_RemoveAtImpl_BSGameSound {
+extern "C" void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
+extern "C" bool BSTScatterTableKernel_ConditionalRemoveAt_BSGameSound_AlwaysMatchExtractValueFunctor(void* map, void* table, uint32_t hash, const uint32_t& key, void** pVal);
+struct Map { uint64_t unk00[4]; void* m_table; };
+bool BSTScatterTableBase_RemoveAtImpl_BSGameSound(Map* self, const uint32_t& key, void* val) {
+    uint32_t hash;
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
+    void* tmp = val;
+    return BSTScatterTableKernel_ConditionalRemoveAt_BSGameSound_AlwaysMatchExtractValueFunctor(self, self->m_table, hash, key, &tmp);
+}
+}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_BSGameSound
+
+// @f4 0x141ae7d40
+namespace ns_BSTScatterTableBase_RemoveAtImpl_BSMultisound {
+extern "C" void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
+extern "C" bool BSTScatterTableKernel_ConditionalRemoveAt_BSMultisound(void* map, void* table, uint32_t hash, const uint32_t& key, void** pVal);
+struct Map { uint64_t unk00[4]; void* m_table; };
+bool BSTScatterTableBase_RemoveAtImpl_BSMultisound(Map* self, const uint32_t& key, void* val) {
+    uint32_t hash;
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
+    void* tmp = val;
+    return BSTScatterTableKernel_ConditionalRemoveAt_BSMultisound(self, self->m_table, hash, key, &tmp);
+}
+}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_BSMultisound
+
+// @f4 0x141ae7da0
+namespace ns_BSTScatterTableBase_RemoveAtImpl_BSSoundInfo {
+extern "C" void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
+extern "C" bool BSTScatterTableKernel_ConditionalRemoveAt_BSSoundInfo(void* map, void* table, uint32_t hash, const uint32_t& key, void** pVal);
+struct Map { uint64_t unk00[4]; void* m_table; };
+bool BSTScatterTableBase_RemoveAtImpl_BSSoundInfo(Map* self, const uint32_t& key, void* val) {
+    uint32_t hash;
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
+    void* tmp = val;
+    return BSTScatterTableKernel_ConditionalRemoveAt_BSSoundInfo(self, self->m_table, hash, key, &tmp);
+}
+}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_BSSoundInfo
+
+// @f4 0x141ae7e00
+namespace ns_BSTScatterTableBase_RemoveAtImpl_CategoryChangeCrossfade {
+struct HashEntry
+{
+    uint32_t key;
+    uintptr_t value;
+    HashEntry* next;
+};
+
+struct HashTable
+{
+    uint32_t unknown;
+    uint32_t capacity;
+    uint32_t freeCount;
+    uint32_t freeCursor;
+    HashEntry* chainEnd;
+    HashEntry* field_18;
+    HashEntry* entries;
+};
+
+static bool IsEmptySlot(const HashEntry* current, const HashEntry* end) { return current < end && current->next == 0; }
+
+struct HashIterator
+{
+    HashEntry* current;
+    HashEntry* end;
+};
+
+extern void BSTScatterTableEntry_operator_assign_CategoryChangeCrossfade(HashEntry* destination, HashEntry* source);
+extern void BSTScatterTableKernel_DestructEntry_CategoryChangeCrossfade(HashEntry* entry);
+extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
+
+HashIterator* BSTScatterTableBase_RemoveAtImpl_CategoryChangeCrossfade(HashTable* table, HashIterator* result, HashIterator* position)
+{
+    HashEntry* current = position->current;
+    if (current) {
+        HashEntry* next = current->next;
+        if (next) {
+            if (next == table->chainEnd) {
+                uint32_t hash;
+                BSCRC32_GenerateCRC_2(&hash, current->key, 0);
+                HashEntry* home = &table->entries[size_t(hash) & (table->capacity - 1)];
+                if (home != current) {
+                    HashEntry* previous = home;
+                    while (previous->next != current)
+                        previous = previous->next;
+                    previous->next = table->chainEnd;
+                }
+                next = current;
+                ++current;
+            } else {
+                BSTScatterTableEntry_operator_assign_CategoryChangeCrossfade(current, next);
+                if (next < current)
+                    ++current;
+            }
+            BSTScatterTableKernel_DestructEntry_CategoryChangeCrossfade(next);
+            ++table->freeCount;
+        }
+        while (IsEmptySlot(current, position->end))
+            ++current;
+    }
+    result->end = position->end;
+    result->current = current;
+    return result;
+}
+}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_CategoryChangeCrossfade
+
+// @f4 0x141ae7ef0
+namespace ns_BSTScatterTableBase_RemoveAtImpl_SyncedSeekInfo {
+extern "C" void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 extern "C" bool BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager(void* map, void* table, uint32_t hash, const uint32_t& key, void** pVal);
 struct Map { uint64_t unk00[4]; void* m_table; };
-bool BSTScatterTableBase_RemoveAtImpl_u_int_BSGameSound(Map* self, const uint32_t& key, void* val) {
+bool BSTScatterTableBase_RemoveAtImpl_SyncedSeekInfo(Map* self, const uint32_t& key, void* val) {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
     void* tmp = val;
     return BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager(self, self->m_table, hash, key, &tmp);
 }
-}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_u_int_BSGameSound
-
-// @f4 0x141ae7d40
-namespace ns_BSTScatterTableBase_RemoveAtImpl_u_int_BSMultisound {
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* outHash, uint32_t key, uint32_t seed);
-extern "C" bool BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_2(void* map, void* table, uint32_t hash, const uint32_t& key, void** pVal);
-struct Map { uint64_t unk00[4]; void* m_table; };
-bool BSTScatterTableBase_RemoveAtImpl_u_int_BSMultisound(Map* self, const uint32_t& key, void* val) {
-    uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
-    void* tmp = val;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_2(self, self->m_table, hash, key, &tmp);
-}
-}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_u_int_BSMultisound
-
-// @f4 0x141ae7da0
-namespace ns_BSTScatterTableBase_RemoveAtImpl_u_int_BSSoundInfo {
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* outHash, uint32_t key, uint32_t seed);
-extern "C" bool BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_3(void* map, void* table, uint32_t hash, const uint32_t& key, void** pVal);
-struct Map { uint64_t unk00[4]; void* m_table; };
-bool BSTScatterTableBase_RemoveAtImpl_u_int_BSSoundInfo(Map* self, const uint32_t& key, void* val) {
-    uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
-    void* tmp = val;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_3(self, self->m_table, hash, key, &tmp);
-}
-}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_u_int_BSSoundInfo
-
-// @f4 0x141ae7e00
-namespace ns_BSTScatterTableBase_RemoveAtImpl_BSAudioManager {
-struct HashEntry
-{
-    uint32_t key;
-    uintptr_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-    HashEntry* field_18;
-    HashEntry* entries;
-};
-
-static bool IsEmptySlot(const HashEntry* current, const HashEntry* end) { return current < end && current->next == 0; }
-
-struct HashIterator
-{
-    HashEntry* current;
-    HashEntry* end;
-};
-
-extern void BSTScatterTableEntry_operator_assign_BSAudioManager(HashEntry* destination, HashEntry* source);
-extern void BSTScatterTableKernel_DestructEntry_BSAudioManager(HashEntry* entry);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
-
-HashIterator* BSTScatterTableBase_RemoveAtImpl_BSAudioManager(HashTable* table, HashIterator* result, HashIterator* position)
-{
-    HashEntry* current = position->current;
-    if (current) {
-        HashEntry* next = current->next;
-        if (next) {
-            if (next == table->chainEnd) {
-                uint32_t hash;
-                BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, current->key, 0);
-                HashEntry* home = &table->entries[size_t(hash) & (table->capacity - 1)];
-                if (home != current) {
-                    HashEntry* previous = home;
-                    while (previous->next != current)
-                        previous = previous->next;
-                    previous->next = table->chainEnd;
-                }
-                next = current;
-                ++current;
-            } else {
-                BSTScatterTableEntry_operator_assign_BSAudioManager(current, next);
-                if (next < current)
-                    ++current;
-            }
-            BSTScatterTableKernel_DestructEntry_BSAudioManager(next);
-            ++table->freeCount;
-        }
-        while (IsEmptySlot(current, position->end))
-            ++current;
-    }
-    result->end = position->end;
-    result->current = current;
-    return result;
-}
-}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_BSAudioManager
-
-// @f4 0x141ae7ef0
-namespace ns_BSTScatterTableBase_RemoveAtImpl_BSAudioManager_2 {
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* outHash, uint32_t key, uint32_t seed);
-extern "C" bool BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_4(void* map, void* table, uint32_t hash, const uint32_t& key, void** pVal);
-struct Map { uint64_t unk00[4]; void* m_table; };
-bool BSTScatterTableBase_RemoveAtImpl_BSAudioManager_2(Map* self, const uint32_t& key, void* val) {
-    uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
-    void* tmp = val;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_4(self, self->m_table, hash, key, &tmp);
-}
-}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_BSAudioManager_2
+}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_SyncedSeekInfo
 
 // @f4 0x141ae7f50
-namespace ns_BSTScatterTableBase_RemoveAtImpl_BSAudioManager_3 {
+namespace ns_BSTScatterTableBase_RemoveAtImpl_uint_BSTSmartPointer_VolumeFadeDesc_BSAudioManager {
 struct HashEntry
 {
     uint32_t key;
@@ -5740,11 +5802,11 @@ struct HashIterator
     HashEntry* end;
 };
 
-extern void BSTScatterTableEntry_operator_assign_BSAudioManager_2(HashEntry* destination, HashEntry* source);
-extern void BSTScatterTableKernel_DestructEntry_BSAudioManager_2(HashEntry* entry);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
+extern void BSTScatterTableEntry_operator_assign_VolumeFadeDesc(HashEntry* destination, HashEntry* source);
+extern void BSTScatterTableKernel_DestructEntry_VolumeFadeDesc(HashEntry* entry);
+extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
-HashIterator* BSTScatterTableBase_RemoveAtImpl_BSAudioManager_3(HashTable* table, HashIterator* result, HashIterator* position)
+HashIterator* BSTScatterTableBase_RemoveAtImpl_uint_BSTSmartPointer_VolumeFadeDesc_BSAudioManager(HashTable* table, HashIterator* result, HashIterator* position)
 {
     HashEntry* current = position->current;
     if (current) {
@@ -5752,7 +5814,7 @@ HashIterator* BSTScatterTableBase_RemoveAtImpl_BSAudioManager_3(HashTable* table
         if (next) {
             if (next == table->chainEnd) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, current->key, 0);
+                BSCRC32_GenerateCRC_2(&hash, current->key, 0);
                 HashEntry* home = &table->entries[size_t(hash) & (table->capacity - 1)];
                 if (home != current) {
                     HashEntry* previous = home;
@@ -5763,11 +5825,11 @@ HashIterator* BSTScatterTableBase_RemoveAtImpl_BSAudioManager_3(HashTable* table
                 next = current;
                 ++current;
             } else {
-                BSTScatterTableEntry_operator_assign_BSAudioManager_2(current, next);
+                BSTScatterTableEntry_operator_assign_VolumeFadeDesc(current, next);
                 if (next < current)
                     ++current;
             }
-            BSTScatterTableKernel_DestructEntry_BSAudioManager_2(next);
+            BSTScatterTableKernel_DestructEntry_VolumeFadeDesc(next);
             ++table->freeCount;
         }
         while (IsEmptySlot(current, position->end))
@@ -5777,26 +5839,26 @@ HashIterator* BSTScatterTableBase_RemoveAtImpl_BSAudioManager_3(HashTable* table
     result->current = current;
     return result;
 }
-}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_BSAudioManager_3
+}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_uint_BSTSmartPointer_VolumeFadeDesc_BSAudioManager
 
 // @f4 0x141ae8040
-namespace ns_BSTScatterTableBase_RemoveAtImpl_BSAudioManager_4 {
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* outHash, uint32_t key, uint32_t seed);
-extern "C" bool BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_5(void* map, void* table, uint32_t hash, const uint32_t& key, void** pVal);
+namespace ns_BSTScatterTableBase_RemoveAtImpl_uint_BSTSmartPointer_VolumeFadeDesc_BSAudioManager_2 {
+extern "C" void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
+extern "C" bool BSTScatterTableKernel_ConditionalRemoveAt_VolumeFadeDesc(void* map, void* table, uint32_t hash, const uint32_t& key, void** pVal);
 struct Map { uint64_t unk00[4]; void* m_table; };
-bool BSTScatterTableBase_RemoveAtImpl_BSAudioManager_4(Map* self, const uint32_t& key, void* val) {
+bool BSTScatterTableBase_RemoveAtImpl_uint_BSTSmartPointer_VolumeFadeDesc_BSAudioManager_2(Map* self, const uint32_t& key, void* val) {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
     void* tmp = val;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_5(self, self->m_table, hash, key, &tmp);
+    return BSTScatterTableKernel_ConditionalRemoveAt_VolumeFadeDesc(self, self->m_table, hash, key, &tmp);
 }
-}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_BSAudioManager_4
+}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_uint_BSTSmartPointer_VolumeFadeDesc_BSAudioManager_2
 
 // @f4 0x141ae80a0
-namespace ns_BSTScatterTableBase_RemoveAtImpl_BSAudioManager_5 {
+namespace ns_BSTScatterTableBase_RemoveAtImpl_uint_NiPointer_NiAVObject_Iterator {
 extern "C" {
-    void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* outHash, uint32_t key, int seed);
-    void BSTScatterTableEntry_operator_assign_BSAudioManager_3(void* dst, const void* src);
+    void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, int seed);
+    void BSTScatterTableEntry_operator_assign_NiAVObject(void* dst, const void* src);
 }
 
 struct ValObj {
@@ -5841,7 +5903,7 @@ Iter Table::RemoveAtImpl(Iter pos)
             Entry* toFree;
             if (next == sentinel) {
                 uint32_t h;
-                BSCRC32_GenerateCRC_u_int_u_int_u_int(&h, cur->key, 0);
+                BSCRC32_GenerateCRC_2(&h, cur->key, 0);
                 Entry* bucket = &entries[h & (capacity - 1)];
                 if (bucket != cur) {
                     if (bucket->next != cur) {
@@ -5854,7 +5916,7 @@ Iter Table::RemoveAtImpl(Iter pos)
                 toFree = cur;
                 ++cur;
             } else {
-                BSTScatterTableEntry_operator_assign_BSAudioManager_3(cur, next);
+                BSTScatterTableEntry_operator_assign_NiAVObject(cur, next);
                 if (next < cur) {
                     ++cur;
                 }
@@ -5882,23 +5944,23 @@ Iter Table::RemoveAtImpl(Iter pos)
     ret.end = pos.end;
     return ret;
 }
-}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_BSAudioManager_5
+}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_uint_NiPointer_NiAVObject_Iterator
 
 // @f4 0x141ae81a0
-namespace ns_BSTScatterTableBase_RemoveAtImpl_u_int_NiPointer_NiAVObject {
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* outHash, uint32_t key, uint32_t seed);
-extern "C" bool BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_6(void* map, void* table, uint32_t hash, const uint32_t& key, void** pVal);
+namespace ns_BSTScatterTableBase_RemoveAtImpl_uint_NiPointer_NiAVObject_BSTScatterTableHeapAllocator {
+extern "C" void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
+extern "C" bool BSTScatterTableKernel_ConditionalRemoveAt_NiPointer_NiAVObject_AlwaysMatchExtractValueFunctor(void* map, void* table, uint32_t hash, const uint32_t& key, void** pVal);
 struct Map { uint64_t unk00[4]; void* m_table; };
-bool BSTScatterTableBase_RemoveAtImpl_u_int_NiPointer_NiAVObject(Map* self, const uint32_t& key, void* val) {
+bool BSTScatterTableBase_RemoveAtImpl_NiPointer_NiAVObject(Map* self, const uint32_t& key, void* val) {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
     void* tmp = val;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_6(self, self->m_table, hash, key, &tmp);
+    return BSTScatterTableKernel_ConditionalRemoveAt_NiPointer_NiAVObject_AlwaysMatchExtractValueFunctor(self, self->m_table, hash, key, &tmp);
 }
-}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_u_int_NiPointer_NiAVObject
+}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_uint_NiPointer_NiAVObject_BSTScatterTableHeapAllocator
 
 // @f4 0x141ae8200
-namespace ns_BSTScatterTableBase_RemoveAtImpl_BSAudioManager_6 {
+namespace ns_BSTScatterTableBase_RemoveAtImpl_BSISoundCategory {
 struct Value
 {
     uint64_t data;
@@ -5928,9 +5990,9 @@ struct HashIterator
     HashEntry* end;
 };
 
-extern void BSTScatterTableEntry_dtor_BSAudioManager_3(HashEntry* entry);
-extern void BSTSmartPointer_operator_assign_BSAudioManager_3(Value* destination, Value* source);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t key, uint32_t seed);
+extern void BSTScatterTableEntry_dtor_BSISoundCategory(HashEntry* entry);
+extern void BSTSmartPointer_operator_assign_BSAudioManager(Value* destination, Value* source);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 static inline bool IsEmpty(const HashEntry* current, const HashEntry* end)
 {
@@ -5938,7 +6000,7 @@ static inline bool IsEmpty(const HashEntry* current, const HashEntry* end)
 }
 
 // Removes the entry an iterator refers to and returns an iterator at the next occupied entry.
-HashIterator* BSTScatterTableBase_RemoveAtImpl_BSAudioManager_5(HashTable* table, HashIterator* result, HashIterator* position)
+HashIterator* BSTScatterTableBase_RemoveAtImpl_BSISoundCategory(HashTable* table, HashIterator* result, HashIterator* position)
 {
     HashEntry* entry = position->current;
     if (entry) {
@@ -5947,7 +6009,7 @@ HashIterator* BSTScatterTableBase_RemoveAtImpl_BSAudioManager_5(HashTable* table
             HashEntry* removed;
             if (next == table->chainEnd) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, entry->key, 0);
+                BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
                 HashEntry* bucket = &table->entries[size_t(hash) & (table->capacity - 1)];
                 if (bucket != entry) {
                     HashEntry* previous = bucket;
@@ -5959,13 +6021,13 @@ HashIterator* BSTScatterTableBase_RemoveAtImpl_BSAudioManager_5(HashTable* table
                 ++entry;
             } else {
                 entry->key = next->key;
-                BSTSmartPointer_operator_assign_BSAudioManager_3(&entry->value, &next->value);
+                BSTSmartPointer_operator_assign_BSAudioManager(&entry->value, &next->value);
                 entry->next = next->next;
                 if (next < entry)
                     ++entry;
                 removed = next;
             }
-            BSTScatterTableEntry_dtor_BSAudioManager_3(removed);
+            BSTScatterTableEntry_dtor_BSISoundCategory(removed);
             ++table->freeCount;
         }
         while (IsEmpty(entry, position->end))
@@ -5976,10 +6038,10 @@ HashIterator* BSTScatterTableBase_RemoveAtImpl_BSAudioManager_5(HashTable* table
     result->end = last;
     return result;
 }
-}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_BSAudioManager_6
+}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_BSISoundCategory
 
 // @f4 0x141ae8300
-namespace ns_BSTScatterTableBase_RemoveAtImpl_BSAudioManager_7 {
+namespace ns_BSTScatterTableBase_RemoveAtImpl_BSISoundCategoryUtils {
 struct HashEntry
 {
     uint32_t key;
@@ -6006,11 +6068,11 @@ struct HashIterator
     HashEntry* end;
 };
 
-extern void BSTScatterTableEntry_operator_assign_BSAudioManager_5(HashEntry* destination, HashEntry* source);
-extern void BSTScatterTableKernel_DestructEntry_BSAudioManager_3(HashEntry* entry);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
+extern void BSTScatterTableEntry_operator_assign_BSISoundCategoryUtils(HashEntry* destination, HashEntry* source);
+extern void BSTScatterTableKernel_DestructEntry_BSISoundCategoryUtils(HashEntry* entry);
+extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
-HashIterator* BSTScatterTableBase_RemoveAtImpl_BSAudioManager_6(HashTable* table, HashIterator* result, HashIterator* position)
+HashIterator* BSTScatterTableBase_RemoveAtImpl_BSISoundCategoryUtils(HashTable* table, HashIterator* result, HashIterator* position)
 {
     HashEntry* current = position->current;
     if (current) {
@@ -6018,7 +6080,7 @@ HashIterator* BSTScatterTableBase_RemoveAtImpl_BSAudioManager_6(HashTable* table
         if (next) {
             if (next == table->chainEnd) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, current->key, 0);
+                BSCRC32_GenerateCRC_2(&hash, current->key, 0);
                 HashEntry* home = &table->entries[size_t(hash) & (table->capacity - 1)];
                 if (home != current) {
                     HashEntry* previous = home;
@@ -6029,11 +6091,11 @@ HashIterator* BSTScatterTableBase_RemoveAtImpl_BSAudioManager_6(HashTable* table
                 next = current;
                 ++current;
             } else {
-                BSTScatterTableEntry_operator_assign_BSAudioManager_5(current, next);
+                BSTScatterTableEntry_operator_assign_BSISoundCategoryUtils(current, next);
                 if (next < current)
                     ++current;
             }
-            BSTScatterTableKernel_DestructEntry_BSAudioManager_3(next);
+            BSTScatterTableKernel_DestructEntry_BSISoundCategoryUtils(next);
             ++table->freeCount;
         }
         while (IsEmptySlot(current, position->end))
@@ -6043,7 +6105,7 @@ HashIterator* BSTScatterTableBase_RemoveAtImpl_BSAudioManager_6(HashTable* table
     result->current = current;
     return result;
 }
-}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_BSAudioManager_7
+}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_BSISoundCategoryUtils
 
 // @f4 0x141ae83f0
 namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_8_RemoveFast {
@@ -6082,8 +6144,8 @@ void BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_8_RemoveFast(BSTSmallArray
 }   // namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_8_RemoveFast
 
 // @f4 0x141ae8450
-namespace ns_BSTArray_RemoveFast_BSAudioManager {
-void BSTArray_RemoveFast_BSAudioManager(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_BSAudioUtil {
+void BSTArray_RemoveFast_BSAudioUtil(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -6096,7 +6158,7 @@ void BSTArray_RemoveFast_BSAudioManager(void* storage, uint32_t first, uint32_t 
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_BSAudioManager
+}   // namespace ns_BSTArray_RemoveFast_BSAudioUtil
 
 // @f4 0x141ae84b0
 namespace ns_BSTArray_BSTSmallArray_unsigned_int_2_BSTArrayHeapAllocator_RemoveFast {
@@ -6116,15 +6178,15 @@ void BSTArray_BSTSmallArray_unsigned_int_2_BSTArrayHeapAllocator_RemoveFast(void
 }   // namespace ns_BSTArray_BSTSmallArray_unsigned_int_2_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x141ae8510
-namespace ns_BSTArray_PendingAudioIO_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator_PendingAudioIO {
-uint8_t BSTArray_PendingAudioIO_BSTArrayHeapAllocator_RemoveFast_u_int_u_int(int64_t *, uint32_t, uint64_t);
+namespace ns_BSTArray_PendingAudioIO_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator {
+uint8_t BSTArray_PendingAudioIO_BSTArrayHeapAllocator_RemoveFast_uint(int64_t *, uint32_t, uint64_t);
 
-int64_t * BSTArray_PendingAudioIO_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator_PendingAudioIO(int64_t *a1,int64_t *a2,int64_t *a3)
+int64_t * BSTArray_PendingAudioIO_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(int64_t *a1,int64_t *a2,int64_t *a3)
 {
     struct { uint64_t v; } w_v1;
 
     w_v1.v = (*a3 - *a1) >> 6;
-    BSTArray_PendingAudioIO_BSTArrayHeapAllocator_RemoveFast_u_int_u_int(a1,w_v1.v & 0xffffffff,1);
+    BSTArray_PendingAudioIO_BSTArrayHeapAllocator_RemoveFast_uint(a1,w_v1.v & 0xffffffff,1);
     if ((int)a1[2] == 0) {
         *a2 = 0;
         return a2;
@@ -6132,13 +6194,13 @@ int64_t * BSTArray_PendingAudioIO_BSTArrayHeapAllocator_RemoveFast_BSTArrayItera
     *a2 = (w_v1.v & 0xffffffff) * 0x40 + *a1;
     return a2;
 }
-}   // namespace ns_BSTArray_PendingAudioIO_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator_PendingAudioIO
+}   // namespace ns_BSTArray_PendingAudioIO_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator
 
 // @f4 0x141ae8580
-namespace ns_BSTArray_PendingAudioIO_BSTArrayHeapAllocator_RemoveFast_u_int_u_int {
+namespace ns_BSTArray_PendingAudioIO_BSTArrayHeapAllocator_RemoveFast_uint {
 extern void BSTArray_PendingAudioIO_BSTArrayHeapAllocator_DestructItems(void* self, uint32_t index, uint32_t count);
 
-void BSTArray_PendingAudioIO_BSTArrayHeapAllocator_RemoveFast_u_int_u_int(void* self, uint32_t index, uint32_t count)
+void BSTArray_PendingAudioIO_BSTArrayHeapAllocator_RemoveFast_uint(void* self, uint32_t index, uint32_t count)
 {
     uint8_t* raw = static_cast<uint8_t*>(self);
     BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(raw + 0x10);
@@ -6148,7 +6210,7 @@ void BSTArray_PendingAudioIO_BSTArrayHeapAllocator_RemoveFast_u_int_u_int(void* 
     base->MoveItems(*reinterpret_cast<void**>(raw), index, base->size - moveCount, moveCount, 0x40);
     base->size -= count;
 }
-}   // namespace ns_BSTArray_PendingAudioIO_BSTArrayHeapAllocator_RemoveFast_u_int_u_int
+}   // namespace ns_BSTArray_PendingAudioIO_BSTArrayHeapAllocator_RemoveFast_uint
 
 // @f4 0x141ae8600
 namespace ns_BSTObjectArena_BSGameSound_BSTObjectArenaScrapAlloc_32_RemoveHeadPage {
@@ -6203,7 +6265,7 @@ void BSTObjectArena_BSGameSound_BSTObjectArenaScrapAlloc_32_RemoveHeadPage(NodeQ
 }   // namespace ns_BSTObjectArena_BSGameSound_BSTObjectArenaScrapAlloc_32_RemoveHeadPage
 
 // @f4 0x141ae8680
-namespace ns_BSTScatterTableBase_RemoveImpl_BSAudioManager {
+namespace ns_BSTScatterTableBase_RemoveImpl_BSGameSound {
 struct UnkMap
 {
     uint64_t unk00;
@@ -6213,20 +6275,20 @@ struct UnkMap
     void* entries;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* out, uint32_t key, uint32_t seed);
-void* BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_7(UnkMap* map, void* entries, uint32_t hash, const uint32_t* key, bool* found);
+void BSCRC32_GenerateCRC_2(uint32_t* out, uint32_t key, uint32_t seed);
+void* BSTScatterTableKernel_ConditionalRemoveAt_BSGameSound_AlwaysMatchFunctor(UnkMap* map, void* entries, uint32_t hash, const uint32_t* key, bool* found);
 
-void* BSTScatterTableBase_RemoveImpl_BSAudioManager(UnkMap* map, const uint32_t* key)
+void* BSTScatterTableBase_RemoveImpl_BSGameSound(UnkMap* map, const uint32_t* key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_2(&hash, *key, 0);
     bool found;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_7(map, map->entries, hash, key, &found);
+    return BSTScatterTableKernel_ConditionalRemoveAt_BSGameSound_AlwaysMatchFunctor(map, map->entries, hash, key, &found);
 }
-}   // namespace ns_BSTScatterTableBase_RemoveImpl_BSAudioManager
+}   // namespace ns_BSTScatterTableBase_RemoveImpl_BSGameSound
 
 // @f4 0x141ae86d0
-namespace ns_BSTScatterTableBase_RemoveImpl_BSAudioManager_2 {
+namespace ns_BSTScatterTableBase_RemoveImpl_SndCallbackEntry {
 struct UnkMap
 {
     uint64_t unk00;
@@ -6236,20 +6298,20 @@ struct UnkMap
     void* entries;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* out, uint32_t key, uint32_t seed);
-void* BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_8(UnkMap* map, void* entries, uint32_t hash, const uint32_t* key, bool* found);
+void BSCRC32_GenerateCRC_2(uint32_t* out, uint32_t key, uint32_t seed);
+void* BSTScatterTableKernel_ConditionalRemoveAt_SndCallbackEntry(UnkMap* map, void* entries, uint32_t hash, const uint32_t* key, bool* found);
 
-void* BSTScatterTableBase_RemoveImpl_BSAudioManager_2(UnkMap* map, const uint32_t* key)
+void* BSTScatterTableBase_RemoveImpl_SndCallbackEntry(UnkMap* map, const uint32_t* key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_2(&hash, *key, 0);
     bool found;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_8(map, map->entries, hash, key, &found);
+    return BSTScatterTableKernel_ConditionalRemoveAt_SndCallbackEntry(map, map->entries, hash, key, &found);
 }
-}   // namespace ns_BSTScatterTableBase_RemoveImpl_BSAudioManager_2
+}   // namespace ns_BSTScatterTableBase_RemoveImpl_SndCallbackEntry
 
 // @f4 0x141ae8720
-namespace ns_BSTScatterTableBase_RemoveImpl_BSAudioManager_3 {
+namespace ns_BSTScatterTableBase_RemoveImpl_SyncedSeekInfo {
 struct UnkMap
 {
     uint64_t unk00;
@@ -6259,20 +6321,20 @@ struct UnkMap
     void* entries;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* out, uint32_t key, uint32_t seed);
-void* BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_9(UnkMap* map, void* entries, uint32_t hash, const uint32_t* key, bool* found);
+void BSCRC32_GenerateCRC_2(uint32_t* out, uint32_t key, uint32_t seed);
+void* BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_2(UnkMap* map, void* entries, uint32_t hash, const uint32_t* key, bool* found);
 
-void* BSTScatterTableBase_RemoveImpl_BSAudioManager_3(UnkMap* map, const uint32_t* key)
+void* BSTScatterTableBase_RemoveImpl_SyncedSeekInfo(UnkMap* map, const uint32_t* key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_2(&hash, *key, 0);
     bool found;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_9(map, map->entries, hash, key, &found);
+    return BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_2(map, map->entries, hash, key, &found);
 }
-}   // namespace ns_BSTScatterTableBase_RemoveImpl_BSAudioManager_3
+}   // namespace ns_BSTScatterTableBase_RemoveImpl_SyncedSeekInfo
 
 // @f4 0x141ae8770
-namespace ns_BSTScatterTableBase_RemoveImpl_BSAudioManager_4 {
+namespace ns_BSTScatterTableBase_RemoveImpl_BSISoundOutputModel {
 struct HashMap
 {
 	uint64_t unk00;  // 00
@@ -6282,20 +6344,20 @@ struct HashMap
 	void* entries;   // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* a_hash, void* a_key, uint32_t a_seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_10(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
+void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
+bool BSTScatterTableKernel_ConditionalRemoveAt_BSISoundOutputModel(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
-bool BSTScatterTableBase_RemoveImpl_BSAudioManager_4(HashMap* a_map, void** a_key)
+bool BSTScatterTableBase_RemoveImpl_BSISoundOutputModel(HashMap* a_map, void** a_key)
 {
 	uint32_t hash;
 	bool result;
-	BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *a_key, 0);
-	return BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_10(a_map, a_map->entries, hash, a_key, &result);
+	BSCRC32_GenerateCRC_uint64(&hash, *a_key, 0);
+	return BSTScatterTableKernel_ConditionalRemoveAt_BSISoundOutputModel(a_map, a_map->entries, hash, a_key, &result);
 }
-}   // namespace ns_BSTScatterTableBase_RemoveImpl_BSAudioManager_4
+}   // namespace ns_BSTScatterTableBase_RemoveImpl_BSISoundOutputModel
 
 // @f4 0x141ae87c0
-namespace ns_BSTScatterTableBase_RemoveImpl_BSAudioManager_5 {
+namespace ns_BSTScatterTableBase_RemoveImpl_NiPoint3 {
 struct HashMap
 {
 	uint64_t unk00;  // 00
@@ -6305,17 +6367,17 @@ struct HashMap
 	void* entries;   // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* a_hash, void* a_key, uint32_t a_seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_11(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
+void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
+bool BSTScatterTableKernel_ConditionalRemoveAt_NiPoint3(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
-bool BSTScatterTableBase_RemoveImpl_BSAudioManager_5(HashMap* a_map, void** a_key)
+bool BSTScatterTableBase_RemoveImpl_NiPoint3(HashMap* a_map, void** a_key)
 {
 	uint32_t hash;
 	bool result;
-	BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *a_key, 0);
-	return BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager_11(a_map, a_map->entries, hash, a_key, &result);
+	BSCRC32_GenerateCRC_uint64(&hash, *a_key, 0);
+	return BSTScatterTableKernel_ConditionalRemoveAt_NiPoint3(a_map, a_map->entries, hash, a_key, &result);
 }
-}   // namespace ns_BSTScatterTableBase_RemoveImpl_BSAudioManager_5
+}   // namespace ns_BSTScatterTableBase_RemoveImpl_NiPoint3
 
 // @f4 0x141ae8810
 namespace ns_BSTList_BSGameSound_BSTListHeapAllocator_RemoveLast {
@@ -6454,8 +6516,8 @@ void BSAudioManagerThread_Resume(const Object* object)
 }   // namespace ns_BSAudioManagerThread_Resume
 
 // @f4 0x141ae89d0
-namespace ns_BSTScatterTableDefaultKVStorage_Set_BSAudioManager {
-// BSTScatterTableDefaultKVStorage_Set_BSAudioManager
+namespace ns_BSTScatterTableDefaultKVStorage_Set_uint_BSTSmartPointer_CategoryChangeCrossfade_BSAudioManager {
+// BSTScatterTableDefaultKVStorage_Set_CategoryChangeCrossfade
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
@@ -6494,15 +6556,15 @@ struct Holder
     SharedPtr shared;
 };
 
-void BSTScatterTableDefaultKVStorage_Set_BSAudioManager(Holder* self, const int& value, const SharedPtr& source)
+void BSTScatterTableDefaultKVStorage_Set_CategoryChangeCrossfade(Holder* self, const int& value, const SharedPtr& source)
 {
     self->value = value;
     self->shared = source;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_Set_BSAudioManager
+}   // namespace ns_BSTScatterTableDefaultKVStorage_Set_uint_BSTSmartPointer_CategoryChangeCrossfade_BSAudioManager
 
 // @f4 0x141ae8a40
-namespace ns_BSTScatterTableDefaultKVStorage_Set_BSAudioManager_2 {
+namespace ns_BSTScatterTableDefaultKVStorage_Set_uint_BSTSmartPointer_CategoryChangeCrossfade_BSAudioManager_2 {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void MemoryManager_UpdateInitState(MemoryManager* mm, uint32_t* pState);
@@ -6545,10 +6607,10 @@ void target(Pair* self, const Pair& rhs) {
     self->val = rhs.val;
     self->ptr = rhs.ptr;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_Set_BSAudioManager_2
+}   // namespace ns_BSTScatterTableDefaultKVStorage_Set_uint_BSTSmartPointer_CategoryChangeCrossfade_BSAudioManager_2
 
 // @f4 0x141ae8ab0
-namespace ns_BSTScatterTableDefaultKVStorage_Set_BSAudioManager_3 {
+namespace ns_BSTScatterTableDefaultKVStorage_Set_uint_BSTSmartPointer_VolumeFadeDesc_BSAudioManager {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* a_manager, int32_t* a_state);
@@ -6589,18 +6651,18 @@ struct KeyedHandle
     uint32_t key;         // 00
     SharedDataPtr data;   // 08
 
-    void BSTScatterTableDefaultKVStorage_Set_BSAudioManager_2(const uint32_t& a_key, const SharedDataPtr& a_data);
+    void BSTScatterTableDefaultKVStorage_Set_uint_BSTSmartPointer_VolumeFadeDesc_BSAudioManager(const uint32_t& a_key, const SharedDataPtr& a_data);
 };
 
-void KeyedHandle::BSTScatterTableDefaultKVStorage_Set_BSAudioManager_2(const uint32_t& a_key, const SharedDataPtr& a_data)
+void KeyedHandle::BSTScatterTableDefaultKVStorage_Set_uint_BSTSmartPointer_VolumeFadeDesc_BSAudioManager(const uint32_t& a_key, const SharedDataPtr& a_data)
 {
     key = a_key;
     data = a_data;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_Set_BSAudioManager_3
+}   // namespace ns_BSTScatterTableDefaultKVStorage_Set_uint_BSTSmartPointer_VolumeFadeDesc_BSAudioManager
 
 // @f4 0x141ae8b20
-namespace ns_BSTScatterTableDefaultKVStorage_Set_BSAudioManager_4 {
+namespace ns_BSTScatterTableDefaultKVStorage_Set_uint_BSTSmartPointer_VolumeFadeDesc_BSAudioManager_2 {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void MemoryManager_UpdateInitState(MemoryManager* mm, uint32_t* pState);
@@ -6639,14 +6701,14 @@ struct Pair {
     SmartPtr ptr;
 };
 
-void BSTScatterTableDefaultKVStorage_Set_BSAudioManager_3(Pair* self, const Pair& rhs) {
+void BSTScatterTableDefaultKVStorage_Set_uint_BSTSmartPointer_VolumeFadeDesc_BSAudioManager_2(Pair* self, const Pair& rhs) {
     self->val = rhs.val;
     self->ptr = rhs.ptr;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_Set_BSAudioManager_4
+}   // namespace ns_BSTScatterTableDefaultKVStorage_Set_uint_BSTSmartPointer_VolumeFadeDesc_BSAudioManager_2
 
 // @f4 0x141ae8c50
-namespace ns_BSTScatterTableDefaultKVStorage_Set_BSAudioManager_5 {
+namespace ns_BSTScatterTableDefaultKVStorage_Set_BSISoundCategoryUtils_FadeType_BSTSmartPointer_BSAudioManager {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void MemoryManager_UpdateInitState(MemoryManager* mm, uint32_t* pState);
@@ -6685,14 +6747,14 @@ struct Pair {
     SmartPtr ptr;
 };
 
-void BSTScatterTableDefaultKVStorage_Set_BSAudioManager_4(Pair* self, const Pair& rhs) {
+void BSTScatterTableDefaultKVStorage_Set_BSISoundCategoryUtils_FadeType_BSTSmartPointer_BSAudioManager(Pair* self, const Pair& rhs) {
     self->val = rhs.val;
     self->ptr = rhs.ptr;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_Set_BSAudioManager_5
+}   // namespace ns_BSTScatterTableDefaultKVStorage_Set_BSISoundCategoryUtils_FadeType_BSTSmartPointer_BSAudioManager
 
 // @f4 0x141ae8cc0
-namespace ns_BSTScatterTableDefaultKVStorage_Set_BSAudioManager_6 {
+namespace ns_BSTScatterTableDefaultKVStorage_Set_BSISoundCategoryUtils_FadeType_BSTSmartPointer_BSAudioManager_2 {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* a_manager, int32_t* a_state);
@@ -6733,18 +6795,18 @@ struct KeyedHandle
     uint32_t key;         // 00
     SharedDataPtr data;   // 08
 
-    void BSTScatterTableDefaultKVStorage_Set_BSAudioManager_5(const uint32_t& a_key, const SharedDataPtr& a_data);
+    void BSTScatterTableDefaultKVStorage_Set_BSISoundCategoryUtils_FadeType_BSTSmartPointer_BSAudioManager_2(const uint32_t& a_key, const SharedDataPtr& a_data);
 };
 
-void KeyedHandle::BSTScatterTableDefaultKVStorage_Set_BSAudioManager_5(const uint32_t& a_key, const SharedDataPtr& a_data)
+void KeyedHandle::BSTScatterTableDefaultKVStorage_Set_BSISoundCategoryUtils_FadeType_BSTSmartPointer_BSAudioManager_2(const uint32_t& a_key, const SharedDataPtr& a_data)
 {
     key = a_key;
     data = a_data;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_Set_BSAudioManager_6
+}   // namespace ns_BSTScatterTableDefaultKVStorage_Set_BSISoundCategoryUtils_FadeType_BSTSmartPointer_BSAudioManager_2
 
 // @f4 0x141ae8e70
-namespace ns_BSTScatterTableKernel_SetAt_BSAudioManager_14 {
+namespace ns_BSTScatterTableKernel_SetAt_BSGameSound_BSTScatterTableHeapAllocator {
 struct ScatterEntry
 {
     uint32_t key;
@@ -6761,11 +6823,11 @@ struct ScatterTable
     ScatterEntry* chainEnd;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSAudioManager(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSGameSound(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSAudioManager_14(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_BSGameSound_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
 {
     bool inserted = false;
     if (entries) {
@@ -6776,9 +6838,9 @@ bool BSTScatterTableKernel_SetAt_BSAudioManager_14(ScatterTable* table, ScatterE
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSAudioManager(table, entries);
+            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSGameSound(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
@@ -6798,10 +6860,10 @@ bool BSTScatterTableKernel_SetAt_BSAudioManager_14(ScatterTable* table, ScatterE
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSAudioManager_14
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSGameSound_BSTScatterTableHeapAllocator
 
 // @f4 0x141ae8fc0
-namespace ns_BSTScatterTableKernel_SetAt_BSAudioManager_15 {
+namespace ns_BSTScatterTableKernel_SetAt_BSMultisound_BSTScatterTableHeapAllocator {
 struct ScatterEntry
 {
     uint32_t key;
@@ -6818,11 +6880,11 @@ struct ScatterTable
     ScatterEntry* chainEnd;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSAudioManager_2(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSMultisound(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSAudioManager_15(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_BSMultisound_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
 {
     bool inserted = false;
     if (entries) {
@@ -6833,9 +6895,9 @@ bool BSTScatterTableKernel_SetAt_BSAudioManager_15(ScatterTable* table, ScatterE
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSAudioManager_2(table, entries);
+            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSMultisound(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
@@ -6855,10 +6917,10 @@ bool BSTScatterTableKernel_SetAt_BSAudioManager_15(ScatterTable* table, ScatterE
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSAudioManager_15
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSMultisound_BSTScatterTableHeapAllocator
 
 // @f4 0x141ae9110
-namespace ns_BSTScatterTableKernel_SetAt_BSAudioManager_16 {
+namespace ns_BSTScatterTableKernel_SetAt_BSSoundInfo_BSTScatterTableHeapAllocator {
 struct ScatterEntry
 {
     uint32_t key;
@@ -6875,11 +6937,11 @@ struct ScatterTable
     ScatterEntry* chainEnd;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSAudioManager_3(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSSoundInfo(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSAudioManager_16(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_BSSoundInfo_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
 {
     bool inserted = false;
     if (entries) {
@@ -6890,9 +6952,9 @@ bool BSTScatterTableKernel_SetAt_BSAudioManager_16(ScatterTable* table, ScatterE
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSAudioManager_3(table, entries);
+            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSSoundInfo(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
@@ -6912,10 +6974,10 @@ bool BSTScatterTableKernel_SetAt_BSAudioManager_16(ScatterTable* table, ScatterE
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSAudioManager_16
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSSoundInfo_BSTScatterTableHeapAllocator
 
 // @f4 0x141ae9260
-namespace ns_BSTScatterTableKernel_SetAt_BSAudioManager_17 {
+namespace ns_BSTScatterTableKernel_SetAt_SndCallbackEntry_BSTScatterTableHeapAllocator {
 struct SetEntry
 {
     uint32_t key;
@@ -6932,7 +6994,7 @@ struct SetTable
     SetEntry* chainEnd;
 };
 
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
+extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 {
@@ -6951,7 +7013,7 @@ inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 }
 
 // Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_BSAudioManager_17(SetTable* table, SetEntry* entries, uint32_t hash, const SetEntry* value)
+bool BSTScatterTableKernel_SetAt_SndCallbackEntry_BSTScatterTableHeapAllocator(SetTable* table, SetEntry* entries, uint32_t hash, const SetEntry* value)
 {
     if (entries) {
     SetEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
@@ -6963,7 +7025,7 @@ bool BSTScatterTableKernel_SetAt_BSAudioManager_17(SetTable* table, SetEntry* en
     }
     SetEntry* freeEntry = GetFreeEntry(table, entries);
     uint32_t residentHash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&residentHash, bucket->key, 0);
+    BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
     SetEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
     if (bucket == home) {
         memcpy_s(freeEntry, sizeof(*freeEntry), value, sizeof(*value));
@@ -6982,10 +7044,10 @@ bool BSTScatterTableKernel_SetAt_BSAudioManager_17(SetTable* table, SetEntry* en
     }
     return false;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSAudioManager_17
+}   // namespace ns_BSTScatterTableKernel_SetAt_SndCallbackEntry_BSTScatterTableHeapAllocator
 
 // @f4 0x141ae93f0
-namespace ns_BSTScatterTableKernel_SetAt_BSAudioManager_18 {
+namespace ns_BSTScatterTableKernel_SetAt_BSAudioManager_6 {
 struct ScatterEntry
 {
     uint32_t key;
@@ -7002,11 +7064,11 @@ struct ScatterTable
     ScatterEntry* chainEnd;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSAudioManager_5(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_CategoryChangeCrossfade(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSAudioManager_18(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_BSAudioManager_6(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
 {
     bool inserted = false;
     if (entries) {
@@ -7017,9 +7079,9 @@ bool BSTScatterTableKernel_SetAt_BSAudioManager_18(ScatterTable* table, ScatterE
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSAudioManager_5(table, entries);
+            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_CategoryChangeCrossfade(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
@@ -7039,10 +7101,10 @@ bool BSTScatterTableKernel_SetAt_BSAudioManager_18(ScatterTable* table, ScatterE
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSAudioManager_18
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSAudioManager_6
 
 // @f4 0x141ae9540
-namespace ns_BSTScatterTableKernel_SetAt_BSAudioManager_19 {
+namespace ns_BSTScatterTableKernel_SetAt_BSAudioManager_7 {
 struct ScatterEntry
 {
     uint32_t key;
@@ -7059,11 +7121,11 @@ struct ScatterTable
     ScatterEntry* chainEnd;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSAudioManager_6(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_SyncedSeekInfo(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSAudioManager_19(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_BSAudioManager_7(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
 {
     bool inserted = false;
     if (entries) {
@@ -7074,9 +7136,9 @@ bool BSTScatterTableKernel_SetAt_BSAudioManager_19(ScatterTable* table, ScatterE
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSAudioManager_6(table, entries);
+            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_SyncedSeekInfo(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
@@ -7096,10 +7158,10 @@ bool BSTScatterTableKernel_SetAt_BSAudioManager_19(ScatterTable* table, ScatterE
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSAudioManager_19
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSAudioManager_7
 
 // @f4 0x141ae9690
-namespace ns_BSTScatterTableKernel_SetAt_BSAudioManager_20 {
+namespace ns_BSTScatterTableKernel_SetAt_BSAudioManager_8 {
 struct ScatterEntry
 {
     uint32_t key;
@@ -7116,11 +7178,11 @@ struct ScatterTable
     ScatterEntry* chainEnd;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSAudioManager_7(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_VolumeFadeDesc(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSAudioManager_20(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_BSAudioManager_8(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
 {
     bool inserted = false;
     if (entries) {
@@ -7131,9 +7193,9 @@ bool BSTScatterTableKernel_SetAt_BSAudioManager_20(ScatterTable* table, ScatterE
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSAudioManager_7(table, entries);
+            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_VolumeFadeDesc(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
@@ -7153,10 +7215,10 @@ bool BSTScatterTableKernel_SetAt_BSAudioManager_20(ScatterTable* table, ScatterE
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSAudioManager_20
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSAudioManager_8
 
 // @f4 0x141ae97e0
-namespace ns_BSTScatterTableKernel_SetAt_BSAudioManager_21 {
+namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_BSAudioManager {
 struct ScatterEntry
 {
     uint32_t key;
@@ -7173,11 +7235,11 @@ struct ScatterTable
     ScatterEntry* chainEnd;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSAudioManager_8(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_NiPointer_NiAVObject(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSAudioManager_21(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_BSAudioManager(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
 {
     bool inserted = false;
     if (entries) {
@@ -7188,9 +7250,9 @@ bool BSTScatterTableKernel_SetAt_BSAudioManager_21(ScatterTable* table, ScatterE
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSAudioManager_8(table, entries);
+            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_NiPointer_NiAVObject(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
@@ -7210,10 +7272,10 @@ bool BSTScatterTableKernel_SetAt_BSAudioManager_21(ScatterTable* table, ScatterE
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSAudioManager_21
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_BSAudioManager
 
 // @f4 0x141ae9930
-namespace ns_BSTScatterTableKernel_SetAt_BSAudioManager_22 {
+namespace ns_BSTScatterTableKernel_SetAt_BSAudioManager_9 {
 struct ScatterEntry
 {
     uint64_t key;
@@ -7230,11 +7292,11 @@ struct ScatterTable
     ScatterEntry* chainEnd;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSAudioManager_9(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSISoundCategory(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSAudioManager_22(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_BSAudioManager_9(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
 {
     bool inserted = false;
     if (entries) {
@@ -7245,9 +7307,9 @@ bool BSTScatterTableKernel_SetAt_BSAudioManager_22(ScatterTable* table, ScatterE
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSAudioManager_9(table, entries);
+            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSISoundCategory(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
@@ -7267,10 +7329,10 @@ bool BSTScatterTableKernel_SetAt_BSAudioManager_22(ScatterTable* table, ScatterE
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSAudioManager_22
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSAudioManager_9
 
 // @f4 0x141ae9a80
-namespace ns_BSTScatterTableKernel_SetAt_BSAudioManager_23 {
+namespace ns_BSTScatterTableKernel_SetAt_BSISoundOutputModel_float_BSTScatterTableHeapAllocator {
 struct ScatterEntry
 {
     uint64_t key;
@@ -7287,11 +7349,11 @@ struct ScatterTable
     ScatterEntry* chainEnd;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSAudioManager_10(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSISoundOutputModel_float(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSAudioManager_23(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_BSISoundOutputModel_float_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
 {
     bool inserted = false;
     if (entries) {
@@ -7302,9 +7364,9 @@ bool BSTScatterTableKernel_SetAt_BSAudioManager_23(ScatterTable* table, ScatterE
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSAudioManager_10(table, entries);
+            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSISoundOutputModel_float(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
@@ -7324,10 +7386,10 @@ bool BSTScatterTableKernel_SetAt_BSAudioManager_23(ScatterTable* table, ScatterE
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSAudioManager_23
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSISoundOutputModel_float_BSTScatterTableHeapAllocator
 
 // @f4 0x141ae9bd0
-namespace ns_BSTScatterTableKernel_SetAt_BSAudioManager_24 {
+namespace ns_BSTScatterTableKernel_SetAt_NiAVObject_BSISoundOutputModel_BSTScatterTableHeapAllocator {
 struct ScatterEntry
 {
     uint64_t key;
@@ -7344,11 +7406,11 @@ struct ScatterTable
     ScatterEntry* chainEnd;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSAudioManager_11(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_NiAVObject_BSISoundOutputModel(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSAudioManager_24(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_NiAVObject_BSISoundOutputModel_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
 {
     bool inserted = false;
     if (entries) {
@@ -7359,9 +7421,9 @@ bool BSTScatterTableKernel_SetAt_BSAudioManager_24(ScatterTable* table, ScatterE
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSAudioManager_11(table, entries);
+            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_NiAVObject_BSISoundOutputModel(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
@@ -7381,10 +7443,10 @@ bool BSTScatterTableKernel_SetAt_BSAudioManager_24(ScatterTable* table, ScatterE
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSAudioManager_24
+}   // namespace ns_BSTScatterTableKernel_SetAt_NiAVObject_BSISoundOutputModel_BSTScatterTableHeapAllocator
 
 // @f4 0x141ae9d20
-namespace ns_BSTScatterTableKernel_SetAt_BSAudioManager_25 {
+namespace ns_BSTScatterTableKernel_SetAt_NiAVObject_NiPoint3_BSTScatterTableHeapAllocator {
 struct SetEntry
 {
     uint64_t key;
@@ -7401,7 +7463,7 @@ struct SetTable
     SetEntry* chainEnd;
 };
 
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t key, uint32_t seed);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 {
@@ -7420,7 +7482,7 @@ inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 }
 
 // Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_BSAudioManager_25(SetTable* table, SetEntry* entries, uint32_t hash, const SetEntry* value)
+bool BSTScatterTableKernel_SetAt_NiAVObject_NiPoint3_BSTScatterTableHeapAllocator(SetTable* table, SetEntry* entries, uint32_t hash, const SetEntry* value)
 {
     if (entries) {
     SetEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
@@ -7432,7 +7494,7 @@ bool BSTScatterTableKernel_SetAt_BSAudioManager_25(SetTable* table, SetEntry* en
     }
     SetEntry* freeEntry = GetFreeEntry(table, entries);
     uint32_t residentHash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&residentHash, bucket->key, 0);
+    BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
     SetEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
     if (bucket == home) {
         memcpy_s(freeEntry, sizeof(*freeEntry), value, sizeof(*value));
@@ -7451,10 +7513,10 @@ bool BSTScatterTableKernel_SetAt_BSAudioManager_25(SetTable* table, SetEntry* en
     }
     return false;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSAudioManager_25
+}   // namespace ns_BSTScatterTableKernel_SetAt_NiAVObject_NiPoint3_BSTScatterTableHeapAllocator
 
 // @f4 0x141ae9ec0
-namespace ns_BSTScatterTableKernel_SetAt_BSAudioManager_26 {
+namespace ns_BSTScatterTableKernel_SetAt_BSAudioManager_10 {
 struct ScatterEntry
 {
     uint32_t key;
@@ -7471,11 +7533,11 @@ struct ScatterTable
     ScatterEntry* chainEnd;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSAudioManager_13(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSISoundCategoryUtils(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSAudioManager_26(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_BSAudioManager_10(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
 {
     bool inserted = false;
     if (entries) {
@@ -7486,9 +7548,9 @@ bool BSTScatterTableKernel_SetAt_BSAudioManager_26(ScatterTable* table, ScatterE
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSAudioManager_13(table, entries);
+            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSISoundCategoryUtils(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
@@ -7508,10 +7570,10 @@ bool BSTScatterTableKernel_SetAt_BSAudioManager_26(ScatterTable* table, ScatterE
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSAudioManager_26
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSAudioManager_10
 
 // @f4 0x141aea010
-namespace ns_BSTBTreePolicy_SetAtImpl_BSGameSound_BSGameSound {
+namespace ns_BSTBTreePolicy_SetAtImpl_BSGameSound_BSTScrapSet {
 struct BTreeNode {
     uint64_t keys[6];
     BTreeNode* children[7];
@@ -7537,10 +7599,10 @@ struct BTreeInsertState {
 };
 
 BTreeNode* BSTObjectArenaScrapAlloc_Allocate(BTree* tree, uint32_t size);
-bool BSTBTreePolicy_InsertEntry_BSAudioManager(BTree* tree, BTreeNode* node, int* split, BTreeSplit* result, const uint64_t* key, void* value,
+bool BSTBTreePolicy_InsertEntry_BSGameSound_PreviousValueInvokedDetect(BTree* tree, BTreeNode* node, int* split, BTreeSplit* result, const uint64_t* key, void* value,
                    BTreeInsertState* state, bool replace);
 
-bool BSTBTreePolicy_SetAtImpl_BSGameSound_BSGameSound(BTree* tree, const uint64_t* key, void* value)
+bool BSTBTreePolicy_SetAtImpl_BSGameSound_BSTScrapSet(BTree* tree, const uint64_t* key, void* value)
 {
     if (!tree->root) {
         BTreeNode* node = tree->freeList;
@@ -7560,7 +7622,7 @@ bool BSTBTreePolicy_SetAtImpl_BSGameSound_BSGameSound(BTree* tree, const uint64_
     result.right = 0;
     int split = 0;
     BTreeInsertState state = { &seen, 1 };
-    bool added = BSTBTreePolicy_InsertEntry_BSAudioManager(tree, root, &split, &result, key, value, &state, false);
+    bool added = BSTBTreePolicy_InsertEntry_BSGameSound_PreviousValueInvokedDetect(tree, root, &split, &result, key, value, &state, false);
     if (split) {
         BTreeNode* node = tree->freeList;
         if (node) {
@@ -7578,10 +7640,10 @@ bool BSTBTreePolicy_SetAtImpl_BSGameSound_BSGameSound(BTree* tree, const uint64_
     tree->size += state.added;
     return added;
 }
-}   // namespace ns_BSTBTreePolicy_SetAtImpl_BSGameSound_BSGameSound
+}   // namespace ns_BSTBTreePolicy_SetAtImpl_BSGameSound_BSTScrapSet
 
 // @f4 0x141aea130
-namespace ns_BSTScatterTableBase_SetAtImpl_u_int_BSGameSound {
+namespace ns_BSTScatterTableBase_SetAtImpl_uint_BSGameSound_BSTScatterTableHeapAllocator {
 // A hash map whose entry table sits at +0x20.
 struct HashMap
 {
@@ -7592,30 +7654,166 @@ struct HashMap
     void* entries;  // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BSAudioManager(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
-void BSTScatterTableBase_Rehash_BSAudioManager(HashMap* map);
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_BSGameSound_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
+void BSTScatterTableBase_Rehash_BSGameSound(HashMap* map);
 
 inline uint32_t CalcHash(const uint32_t& key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
     return hash;
 }
 
-void BSTScatterTableBase_SetAtImpl_u_int_BSGameSound(HashMap* map, const uint32_t* key, void* value)
+void BSTScatterTableBase_SetAtImpl_uint_BSGameSound_BSTScatterTableHeapAllocator(HashMap* map, const uint32_t* key, void* value)
+{
+    uint32_t hash = CalcHash(*key);
+    bool existed;
+    while (!BSTScatterTableKernel_SetAt_BSGameSound_NoOpPreviousValueFunctor(map, map->entries, hash, key, value, &existed))
+    {
+        BSTScatterTableBase_Rehash_BSGameSound(map);
+    }
+}
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_BSGameSound_BSTScatterTableHeapAllocator
+
+// @f4 0x141aea1c0
+namespace ns_BSTScatterTableBase_SetAtImpl_uint_BSMultisound_BSTScatterTableHeapAllocator {
+// A hash map whose entry table sits at +0x20.
+struct HashMap
+{
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    void* entries;  // 20
+};
+
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_BSMultisound_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
+void BSTScatterTableBase_Rehash_BSMultisound(HashMap* map);
+
+inline uint32_t CalcHash(const uint32_t& key)
+{
+    uint32_t hash;
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
+    return hash;
+}
+
+void BSTScatterTableBase_SetAtImpl_uint_BSMultisound_BSTScatterTableHeapAllocator(HashMap* map, const uint32_t* key, void* value)
+{
+    uint32_t hash = CalcHash(*key);
+    bool existed;
+    while (!BSTScatterTableKernel_SetAt_BSMultisound_NoOpPreviousValueFunctor(map, map->entries, hash, key, value, &existed))
+    {
+        BSTScatterTableBase_Rehash_BSMultisound(map);
+    }
+}
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_BSMultisound_BSTScatterTableHeapAllocator
+
+// @f4 0x141aea250
+namespace ns_BSTScatterTableBase_SetAtImpl_uint_BSSoundInfo_BSTScatterTableHeapAllocator {
+// A hash map whose entry table sits at +0x20.
+struct HashMap
+{
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    void* entries;  // 20
+};
+
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_BSSoundInfo_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
+void BSTScatterTableBase_Rehash_BSSoundInfo(HashMap* map);
+
+inline uint32_t CalcHash(const uint32_t& key)
+{
+    uint32_t hash;
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
+    return hash;
+}
+
+void BSTScatterTableBase_SetAtImpl_uint_BSSoundInfo_BSTScatterTableHeapAllocator(HashMap* map, const uint32_t* key, void* value)
+{
+    uint32_t hash = CalcHash(*key);
+    bool existed;
+    while (!BSTScatterTableKernel_SetAt_BSSoundInfo_NoOpPreviousValueFunctor(map, map->entries, hash, key, value, &existed))
+    {
+        BSTScatterTableBase_Rehash_BSSoundInfo(map);
+    }
+}
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_BSSoundInfo_BSTScatterTableHeapAllocator
+
+// @f4 0x141aea2e0
+namespace ns_BSTScatterTableBase_SetAtImpl_uint_SndCallbackEntry_BSTScatterTableHeapAllocator {
+// A hash map whose entry table sits at +0x20.
+struct HashMap
+{
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    void* entries;  // 20
+};
+
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_SndCallbackEntry_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
+void BSTScatterTableBase_Rehash_SndCallbackEntry(HashMap* map);
+
+inline uint32_t CalcHash(const uint32_t& key)
+{
+    uint32_t hash;
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
+    return hash;
+}
+
+void BSTScatterTableBase_SetAtImpl_uint_SndCallbackEntry_BSTScatterTableHeapAllocator(HashMap* map, const uint32_t* key, void* value)
+{
+    uint32_t hash = CalcHash(*key);
+    bool existed;
+    while (!BSTScatterTableKernel_SetAt_SndCallbackEntry_NoOpPreviousValueFunctor(map, map->entries, hash, key, value, &existed))
+    {
+        BSTScatterTableBase_Rehash_SndCallbackEntry(map);
+    }
+}
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_SndCallbackEntry_BSTScatterTableHeapAllocator
+
+// @f4 0x141aea370
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BSAudioManager_4 {
+// A hash map whose entry table sits at +0x20.
+struct HashMap
+{
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    void* entries;  // 20
+};
+
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_BSAudioManager(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
+void BSTScatterTableBase_Rehash_CategoryChangeCrossfade(HashMap* map);
+
+inline uint32_t CalcHash(const uint32_t& key)
+{
+    uint32_t hash;
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
+    return hash;
+}
+
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BSAudioManager_4(HashMap* map, const uint32_t* key, void* value)
 {
     uint32_t hash = CalcHash(*key);
     bool existed;
     while (!BSTScatterTableKernel_SetAt_BSAudioManager(map, map->entries, hash, key, value, &existed))
     {
-        BSTScatterTableBase_Rehash_BSAudioManager(map);
+        BSTScatterTableBase_Rehash_CategoryChangeCrossfade(map);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_u_int_BSGameSound
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BSAudioManager_4
 
-// @f4 0x141aea1c0
-namespace ns_BSTScatterTableBase_SetAtImpl_u_int_BSMultisound {
+// @f4 0x141aea400
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BSAudioManager_5 {
 // A hash map whose entry table sits at +0x20.
 struct HashMap
 {
@@ -7626,30 +7824,30 @@ struct HashMap
     void* entries;  // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSAudioManager_2(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
-void BSTScatterTableBase_Rehash_BSAudioManager_2(HashMap* map);
+void BSTScatterTableBase_Rehash_SyncedSeekInfo(HashMap* map);
 
 inline uint32_t CalcHash(const uint32_t& key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
     return hash;
 }
 
-void BSTScatterTableBase_SetAtImpl_u_int_BSMultisound(HashMap* map, const uint32_t* key, void* value)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BSAudioManager_5(HashMap* map, const uint32_t* key, void* value)
 {
     uint32_t hash = CalcHash(*key);
     bool existed;
     while (!BSTScatterTableKernel_SetAt_BSAudioManager_2(map, map->entries, hash, key, value, &existed))
     {
-        BSTScatterTableBase_Rehash_BSAudioManager_2(map);
+        BSTScatterTableBase_Rehash_SyncedSeekInfo(map);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_u_int_BSMultisound
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BSAudioManager_5
 
-// @f4 0x141aea250
-namespace ns_BSTScatterTableBase_SetAtImpl_u_int_BSSoundInfo {
+// @f4 0x141aea490
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BSAudioManager_6 {
 // A hash map whose entry table sits at +0x20.
 struct HashMap
 {
@@ -7660,166 +7858,30 @@ struct HashMap
     void* entries;  // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSAudioManager_3(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
-void BSTScatterTableBase_Rehash_BSAudioManager_3(HashMap* map);
+void BSTScatterTableBase_Rehash_VolumeFadeDesc(HashMap* map);
 
 inline uint32_t CalcHash(const uint32_t& key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
     return hash;
 }
 
-void BSTScatterTableBase_SetAtImpl_u_int_BSSoundInfo(HashMap* map, const uint32_t* key, void* value)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BSAudioManager_6(HashMap* map, const uint32_t* key, void* value)
 {
     uint32_t hash = CalcHash(*key);
     bool existed;
     while (!BSTScatterTableKernel_SetAt_BSAudioManager_3(map, map->entries, hash, key, value, &existed))
     {
-        BSTScatterTableBase_Rehash_BSAudioManager_3(map);
+        BSTScatterTableBase_Rehash_VolumeFadeDesc(map);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_u_int_BSSoundInfo
-
-// @f4 0x141aea2e0
-namespace ns_BSTScatterTableBase_SetAtImpl_u_int_SndCallbackEntry {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BSAudioManager_4(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
-void BSTScatterTableBase_Rehash_BSAudioManager_4(HashMap* map);
-
-inline uint32_t CalcHash(const uint32_t& key)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
-    return hash;
-}
-
-void BSTScatterTableBase_SetAtImpl_u_int_SndCallbackEntry(HashMap* map, const uint32_t* key, void* value)
-{
-    uint32_t hash = CalcHash(*key);
-    bool existed;
-    while (!BSTScatterTableKernel_SetAt_BSAudioManager_4(map, map->entries, hash, key, value, &existed))
-    {
-        BSTScatterTableBase_Rehash_BSAudioManager_4(map);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_u_int_SndCallbackEntry
-
-// @f4 0x141aea370
-namespace ns_BSTScatterTableBase_SetAtImpl_BSAudioManager_14 {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BSAudioManager_5(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
-void BSTScatterTableBase_Rehash_BSAudioManager_5(HashMap* map);
-
-inline uint32_t CalcHash(const uint32_t& key)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
-    return hash;
-}
-
-void BSTScatterTableBase_SetAtImpl_BSAudioManager_14(HashMap* map, const uint32_t* key, void* value)
-{
-    uint32_t hash = CalcHash(*key);
-    bool existed;
-    while (!BSTScatterTableKernel_SetAt_BSAudioManager_5(map, map->entries, hash, key, value, &existed))
-    {
-        BSTScatterTableBase_Rehash_BSAudioManager_5(map);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSAudioManager_14
-
-// @f4 0x141aea400
-namespace ns_BSTScatterTableBase_SetAtImpl_BSAudioManager_15 {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BSAudioManager_6(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
-void BSTScatterTableBase_Rehash_BSAudioManager_6(HashMap* map);
-
-inline uint32_t CalcHash(const uint32_t& key)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
-    return hash;
-}
-
-void BSTScatterTableBase_SetAtImpl_BSAudioManager_15(HashMap* map, const uint32_t* key, void* value)
-{
-    uint32_t hash = CalcHash(*key);
-    bool existed;
-    while (!BSTScatterTableKernel_SetAt_BSAudioManager_6(map, map->entries, hash, key, value, &existed))
-    {
-        BSTScatterTableBase_Rehash_BSAudioManager_6(map);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSAudioManager_15
-
-// @f4 0x141aea490
-namespace ns_BSTScatterTableBase_SetAtImpl_BSAudioManager_16 {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BSAudioManager_7(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
-void BSTScatterTableBase_Rehash_BSAudioManager_7(HashMap* map);
-
-inline uint32_t CalcHash(const uint32_t& key)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
-    return hash;
-}
-
-void BSTScatterTableBase_SetAtImpl_BSAudioManager_16(HashMap* map, const uint32_t* key, void* value)
-{
-    uint32_t hash = CalcHash(*key);
-    bool existed;
-    while (!BSTScatterTableKernel_SetAt_BSAudioManager_7(map, map->entries, hash, key, value, &existed))
-    {
-        BSTScatterTableBase_Rehash_BSAudioManager_7(map);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSAudioManager_16
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BSAudioManager_6
 
 // @f4 0x141aea520
-namespace ns_BSTScatterTableBase_SetAtImpl_u_int_NiPointer_NiAVObject {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_NiPointer_BSAudioManager {
 // A hash map whose entry table sits at +0x20.
 struct HashMap
 {
@@ -7830,30 +7892,30 @@ struct HashMap
     void* entries;  // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BSAudioManager_8(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
-void BSTScatterTableBase_Rehash_BSAudioManager_8(HashMap* map);
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_NiPointer_NiAVObject_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
+void BSTScatterTableBase_Rehash_NiPointer_NiAVObject(HashMap* map);
 
 inline uint32_t CalcHash(const uint32_t& key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
     return hash;
 }
 
-void BSTScatterTableBase_SetAtImpl_u_int_NiPointer_NiAVObject(HashMap* map, const uint32_t* key, void* value)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_NiPointer_BSAudioManager(HashMap* map, const uint32_t* key, void* value)
 {
     uint32_t hash = CalcHash(*key);
     bool existed;
-    while (!BSTScatterTableKernel_SetAt_BSAudioManager_8(map, map->entries, hash, key, value, &existed))
+    while (!BSTScatterTableKernel_SetAt_NiPointer_NiAVObject_NoOpPreviousValueFunctor(map, map->entries, hash, key, value, &existed))
     {
-        BSTScatterTableBase_Rehash_BSAudioManager_8(map);
+        BSTScatterTableBase_Rehash_NiPointer_NiAVObject(map);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_u_int_NiPointer_NiAVObject
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_NiPointer_BSAudioManager
 
 // @f4 0x141aea5b0
-namespace ns_BSTScatterTableBase_SetAtImpl_BSAudioManager_17 {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSAudioManager_3 {
 struct HashMap
 {
     uint64_t unk00;
@@ -7863,23 +7925,23 @@ struct HashMap
     void* entries;  // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BSAudioManager_9(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_BSAudioManager_9(HashMap* map);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_BSAudioManager_4(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
+void BSTScatterTableBase_Rehash_BSISoundCategory(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_BSAudioManager_17(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_BSAudioManager_3(HashMap* map, void** key, void** value)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSAudioManager_9(map, map->entries, keyHash, key, value, &result))
-        BSTScatterTableBase_Rehash_BSAudioManager_9(map);
+    while (!BSTScatterTableKernel_SetAt_BSAudioManager_4(map, map->entries, keyHash, key, value, &result))
+        BSTScatterTableBase_Rehash_BSISoundCategory(map);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSAudioManager_17
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSAudioManager_3
 
 // @f4 0x141aea640
-namespace ns_BSTScatterTableBase_SetAtImpl_BSISoundOutputModel_float {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSISoundOutputModel_float_BSTScatterTableHeapAllocator {
 struct HashMap
 {
     uint64_t unk00;
@@ -7889,23 +7951,23 @@ struct HashMap
     void* entries;  // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BSAudioManager_10(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_BSAudioManager_10(HashMap* map);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_BSISoundOutputModel_float_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
+void BSTScatterTableBase_Rehash_BSISoundOutputModel_float(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_BSISoundOutputModel_float(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_BSISoundOutputModel_float_BSTScatterTableHeapAllocator(HashMap* map, void** key, void** value)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSAudioManager_10(map, map->entries, keyHash, key, value, &result))
-        BSTScatterTableBase_Rehash_BSAudioManager_10(map);
+    while (!BSTScatterTableKernel_SetAt_BSISoundOutputModel_float_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
+        BSTScatterTableBase_Rehash_BSISoundOutputModel_float(map);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSISoundOutputModel_float
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSISoundOutputModel_float_BSTScatterTableHeapAllocator
 
 // @f4 0x141aea6d0
-namespace ns_BSTScatterTableBase_SetAtImpl_NiAVObject_BSISoundOutputModel {
+namespace ns_BSTScatterTableBase_SetAtImpl_NiAVObject_BSISoundOutputModel_BSTScatterTableHeapAllocator {
 struct MapEntry
 {
     const void* key;
@@ -7913,7 +7975,7 @@ struct MapEntry
     MapEntry* next;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, const void* key, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const void* key, uint32_t seed);
 
 struct PointerTable
 {
@@ -7925,28 +7987,28 @@ struct PointerTable
     void* allocator;
     MapEntry* entries;
 
-    bool BSTScatterTableKernel_SetAt_BSAudioManager_11(MapEntry* storage, uint32_t hash, const void* const& key,
+    bool BSTScatterTableKernel_SetAt_NiAVObject_BSISoundOutputModel_NoOpPreviousValueFunctor(MapEntry* storage, uint32_t hash, const void* const& key,
                        void* const& value, bool* inserted);
-    void BSTScatterTableBase_Rehash_BSAudioManager_11();
-    void BSTScatterTableBase_SetAtImpl_NiAVObject_BSISoundOutputModel(const void* const& key, void* const& value);
+    void BSTScatterTableBase_Rehash_NiAVObject_BSISoundOutputModel();
+    void BSTScatterTableBase_SetAtImpl_NiAVObject_BSISoundOutputModel_BSTScatterTableHeapAllocator(const void* const& key, void* const& value);
 };
 
-void PointerTable::BSTScatterTableBase_SetAtImpl_NiAVObject_BSISoundOutputModel(const void* const& key, void* const& value)
+void PointerTable::BSTScatterTableBase_SetAtImpl_NiAVObject_BSISoundOutputModel_BSTScatterTableHeapAllocator(const void* const& key, void* const& value)
 {
     uint32_t hashValue;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hashValue, key, 0);
+    BSCRC32_GenerateCRC_uint64(&hashValue, key, 0);
     const uint32_t hash = hashValue;
 
     bool inserted;
-    while (!BSTScatterTableKernel_SetAt_BSAudioManager_11(entries, hash, key, value, &inserted))
+    while (!BSTScatterTableKernel_SetAt_NiAVObject_BSISoundOutputModel_NoOpPreviousValueFunctor(entries, hash, key, value, &inserted))
     {
-        BSTScatterTableBase_Rehash_BSAudioManager_11();
+        BSTScatterTableBase_Rehash_NiAVObject_BSISoundOutputModel();
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_NiAVObject_BSISoundOutputModel
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_NiAVObject_BSISoundOutputModel_BSTScatterTableHeapAllocator
 
 // @f4 0x141aea760
-namespace ns_BSTScatterTableBase_SetAtImpl_NiAVObject_NiPoint3 {
+namespace ns_BSTScatterTableBase_SetAtImpl_NiAVObject_NiPoint3_BSTScatterTableHeapAllocator {
 struct HashMap
 {
     uint64_t unk00;
@@ -7956,23 +8018,23 @@ struct HashMap
     void* entries;  // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BSAudioManager_12(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_BSAudioManager_12(HashMap* map);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_NiAVObject_NiPoint3_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
+void BSTScatterTableBase_Rehash_NiAVObject_NiPoint3(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_NiAVObject_NiPoint3(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_NiAVObject_NiPoint3_BSTScatterTableHeapAllocator(HashMap* map, void** key, void** value)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSAudioManager_12(map, map->entries, keyHash, key, value, &result))
-        BSTScatterTableBase_Rehash_BSAudioManager_12(map);
+    while (!BSTScatterTableKernel_SetAt_NiAVObject_NiPoint3_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
+        BSTScatterTableBase_Rehash_NiAVObject_NiPoint3(map);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_NiAVObject_NiPoint3
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_NiAVObject_NiPoint3_BSTScatterTableHeapAllocator
 
 // @f4 0x141aea7f0
-namespace ns_BSTScatterTableBase_SetAtImpl_BSAudioManager_18 {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSAudioManager_4 {
 // A hash map whose entry table sits at +0x20.
 struct HashMap
 {
@@ -7983,27 +8045,27 @@ struct HashMap
     void* entries;  // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BSAudioManager_13(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
-void BSTScatterTableBase_Rehash_BSAudioManager_13(HashMap* map);
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_BSAudioManager_5(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
+void BSTScatterTableBase_Rehash_BSISoundCategoryUtils(HashMap* map);
 
 inline uint32_t CalcHash(const uint32_t& key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
     return hash;
 }
 
-void BSTScatterTableBase_SetAtImpl_BSAudioManager_18(HashMap* map, const uint32_t* key, void* value)
+void BSTScatterTableBase_SetAtImpl_BSAudioManager_4(HashMap* map, const uint32_t* key, void* value)
 {
     uint32_t hash = CalcHash(*key);
     bool existed;
-    while (!BSTScatterTableKernel_SetAt_BSAudioManager_13(map, map->entries, hash, key, value, &existed))
+    while (!BSTScatterTableKernel_SetAt_BSAudioManager_5(map, map->entries, hash, key, value, &existed))
     {
-        BSTScatterTableBase_Rehash_BSAudioManager_13(map);
+        BSTScatterTableBase_Rehash_BSISoundCategoryUtils(map);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSAudioManager_18
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSAudioManager_4
 
 // @f4 0x141aeabc0
 namespace ns_BSSoundMessage_SetSPData {
@@ -8066,7 +8128,7 @@ uint64_t BSSoundMessage_SetSPData(uint64_t arg1, uint64_t arg2)
 }   // namespace ns_BSSoundMessage_SetSPData
 
 // @f4 0x141aeae10
-namespace ns_BSTScatterTableDefaultKVStorage_SetValue_BSAudioManager {
+namespace ns_BSTScatterTableDefaultKVStorage_SetValue_CategoryChangeCrossfade {
 struct RefCounted
 {
     long refCount;
@@ -8087,7 +8149,7 @@ extern "C" long _InterlockedDecrement(long* addend);
 void MemoryManager_UpdateInitState(unsigned char* manager, int* state);
 void MemoryManager_Deallocate(unsigned char* manager, void* object, int flags);
 
-void BSTScatterTableDefaultKVStorage_SetValue_BSAudioManager(Reference* reference, RefCounted** source)
+void BSTScatterTableDefaultKVStorage_SetValue_CategoryChangeCrossfade(Reference* reference, RefCounted** source)
 {
     RefCounted* newObject = *source;
     RefCounted* oldObject = reference->object;
@@ -8107,10 +8169,10 @@ void BSTScatterTableDefaultKVStorage_SetValue_BSAudioManager(Reference* referenc
         }
     }
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_SetValue_BSAudioManager
+}   // namespace ns_BSTScatterTableDefaultKVStorage_SetValue_CategoryChangeCrossfade
 
 // @f4 0x141aeaec0
-namespace ns_BSTScatterTableDefaultKVStorage_SetValue_BSAudioManager_2 {
+namespace ns_BSTScatterTableDefaultKVStorage_SetValue_VolumeFadeDesc {
 struct RefCounted
 {
     long refCount;
@@ -8131,7 +8193,7 @@ extern "C" long _InterlockedDecrement(long* addend);
 void MemoryManager_UpdateInitState(unsigned char* manager, int* state);
 void MemoryManager_Deallocate(unsigned char* manager, void* object, int flags);
 
-void BSTScatterTableDefaultKVStorage_SetValue_BSAudioManager_2(Reference* reference, RefCounted** source)
+void BSTScatterTableDefaultKVStorage_SetValue_VolumeFadeDesc(Reference* reference, RefCounted** source)
 {
     RefCounted* newObject = *source;
     RefCounted* oldObject = reference->object;
@@ -8151,10 +8213,10 @@ void BSTScatterTableDefaultKVStorage_SetValue_BSAudioManager_2(Reference* refere
         }
     }
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_SetValue_BSAudioManager_2
+}   // namespace ns_BSTScatterTableDefaultKVStorage_SetValue_VolumeFadeDesc
 
 // @f4 0x141aeafb0
-namespace ns_BSTScatterTableDefaultKVStorage_SetValue_BSAudioManager_3 {
+namespace ns_BSTScatterTableDefaultKVStorage_SetValue_BSISoundCategoryUtils {
 struct RefCounted
 {
     long refCount;
@@ -8175,7 +8237,7 @@ extern "C" long _InterlockedDecrement(long* addend);
 void MemoryManager_UpdateInitState(unsigned char* manager, int* state);
 void MemoryManager_Deallocate(unsigned char* manager, void* object, int flags);
 
-void BSTScatterTableDefaultKVStorage_SetValue_BSAudioManager_3(Reference* reference, RefCounted** source)
+void BSTScatterTableDefaultKVStorage_SetValue_BSISoundCategoryUtils(Reference* reference, RefCounted** source)
 {
     RefCounted* newObject = *source;
     RefCounted* oldObject = reference->object;
@@ -8195,10 +8257,10 @@ void BSTScatterTableDefaultKVStorage_SetValue_BSAudioManager_3(Reference* refere
         }
     }
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_SetValue_BSAudioManager_3
+}   // namespace ns_BSTScatterTableDefaultKVStorage_SetValue_BSISoundCategoryUtils
 
 // @f4 0x141aeb060
-namespace ns_BSTScatterTableEntry_SetValue_BSAudioManager {
+namespace ns_BSTScatterTableEntry_SetValue_CategoryChangeCrossfade {
 struct RefCounted
 {
     long refCount;
@@ -8219,7 +8281,7 @@ extern "C" long _InterlockedDecrement(long* addend);
 void MemoryManager_UpdateInitState(unsigned char* manager, int* state);
 void MemoryManager_Deallocate(unsigned char* manager, void* object, int flags);
 
-void BSTScatterTableEntry_SetValue_BSAudioManager(Reference* reference, RefCounted** source)
+void BSTScatterTableEntry_SetValue_CategoryChangeCrossfade(Reference* reference, RefCounted** source)
 {
     RefCounted* newObject = *source;
     RefCounted* oldObject = reference->object;
@@ -8239,10 +8301,10 @@ void BSTScatterTableEntry_SetValue_BSAudioManager(Reference* reference, RefCount
         }
     }
 }
-}   // namespace ns_BSTScatterTableEntry_SetValue_BSAudioManager
+}   // namespace ns_BSTScatterTableEntry_SetValue_CategoryChangeCrossfade
 
 // @f4 0x141aeb110
-namespace ns_BSTScatterTableEntry_SetValue_BSAudioManager_2 {
+namespace ns_BSTScatterTableEntry_SetValue_VolumeFadeDesc {
 struct RefCounted
 {
     long refCount;
@@ -8263,7 +8325,7 @@ extern "C" long _InterlockedDecrement(long* addend);
 void MemoryManager_UpdateInitState(unsigned char* manager, int* state);
 void MemoryManager_Deallocate(unsigned char* manager, void* object, int flags);
 
-void BSTScatterTableEntry_SetValue_BSAudioManager_2(Reference* reference, RefCounted** source)
+void BSTScatterTableEntry_SetValue_VolumeFadeDesc(Reference* reference, RefCounted** source)
 {
     RefCounted* newObject = *source;
     RefCounted* oldObject = reference->object;
@@ -8283,10 +8345,10 @@ void BSTScatterTableEntry_SetValue_BSAudioManager_2(Reference* reference, RefCou
         }
     }
 }
-}   // namespace ns_BSTScatterTableEntry_SetValue_BSAudioManager_2
+}   // namespace ns_BSTScatterTableEntry_SetValue_VolumeFadeDesc
 
 // @f4 0x141aeb200
-namespace ns_BSTScatterTableEntry_SetValue_BSAudioManager_3 {
+namespace ns_BSTScatterTableEntry_SetValue_BSISoundCategoryUtils {
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -8308,10 +8370,10 @@ struct BufferBinding
     void* owner;
     BufferReference activeBuffer;
 
-    void BSTScatterTableEntry_SetValue_BSAudioManager_3(const BufferReference& newBuffer);
+    void BSTScatterTableEntry_SetValue_BSISoundCategoryUtils(const BufferReference& newBuffer);
 };
 
-void BufferBinding::BSTScatterTableEntry_SetValue_BSAudioManager_3(const BufferReference& newBuffer)
+void BufferBinding::BSTScatterTableEntry_SetValue_BSISoundCategoryUtils(const BufferReference& newBuffer)
 {
     SharedBuffer* replacement = newBuffer.buffer;
     SharedBuffer* previous = activeBuffer.buffer;
@@ -8330,13 +8392,13 @@ void BufferBinding::BSTScatterTableEntry_SetValue_BSAudioManager_3(const BufferR
         }
     }
 }
-}   // namespace ns_BSTScatterTableEntry_SetValue_BSAudioManager_3
+}   // namespace ns_BSTScatterTableEntry_SetValue_BSISoundCategoryUtils
 
 // @f4 0x141aeb2c0
-namespace ns_BSTBTreePolicy_ShiftRight_BSAudioManager {
+namespace ns_BSTBTreePolicy_ShiftRight_BSGameSound {
 struct Entry;
 
-void BSTBTreePolicy_ShiftRight_BSAudioManager(Entry** entries, uint32_t first, uint32_t last)
+void BSTBTreePolicy_ShiftRight_BSGameSound(Entry** entries, uint32_t first, uint32_t last)
 {
     const uint32_t count = last - first;
     if (count != 0)
@@ -8348,7 +8410,7 @@ void BSTBTreePolicy_ShiftRight_BSAudioManager(Entry** entries, uint32_t first, u
         memmove_s(entries + (index + 8), bytes, entries + (index + 7), bytes);
     }
 }
-}   // namespace ns_BSTBTreePolicy_ShiftRight_BSAudioManager
+}   // namespace ns_BSTBTreePolicy_ShiftRight_BSGameSound
 
 // @f4 0x141aeb330
 namespace ns_ShouldCache {
@@ -8445,7 +8507,7 @@ struct EventSinkLists
     uint8_t notifying;
 };
 
-void BSTArray_RemoveFast_BSAudioManager(SinkArray* list, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_BSAudioUtil(SinkArray* list, uint32_t index, uint32_t count);
 
 // Removes a sink (or queues the removal while an event is being sent) and drops it from the pending additions.
 void BSTEventSource_BSAudioUtil_MasterVolumeChangedEvent_UnregisterSink(EventSinkLists* source, void* sink)
@@ -8473,7 +8535,7 @@ void BSTEventSource_BSAudioUtil_MasterVolumeChangedEvent_UnregisterSink(EventSin
         SinkArray* list = &source->sinks;
         uint32_t found = list->Find(sink);
         if (found != 0xFFFFFFFF)
-            BSTArray_RemoveFast_BSAudioManager(list, found, 1);
+            BSTArray_RemoveFast_BSAudioUtil(list, found, 1);
     }
     uint32_t index = source->pendingRegisters.Find(sink);
     if (index != 0xFFFFFFFF)
@@ -8483,7 +8545,7 @@ void BSTEventSource_BSAudioUtil_MasterVolumeChangedEvent_UnregisterSink(EventSin
 }   // namespace ns_BSTEventSource_BSAudioUtil_MasterVolumeChangedEvent_UnregisterSink
 
 // @f4 0x141aeb6f0
-namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_begin_BSAudioManager {
+namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_begin {
 // src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
 uint64_t* BuildChunkIteratorAtBoundary80(const uintptr_t* fields, uint64_t* result) {
     const uintptr_t end = fields[6];
@@ -8509,10 +8571,10 @@ uint64_t* BuildChunkIteratorAtBoundary80(const uintptr_t* fields, uint64_t* resu
     result[1] = selected[1];
     return result;
 }
-}   // namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_begin_BSAudioManager
+}   // namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_begin
 
 // @f4 0x141aeb760
-namespace ns_BSTObjectArena_BSGameSound_BSTObjectArenaScrapAlloc_32_begin_BSAudioManager {
+namespace ns_BSTObjectArena_BSGameSound_BSTObjectArenaScrapAlloc_32_begin {
 struct Cursor {
     char* position;
     void* owner;
@@ -8553,12 +8615,12 @@ inline Cursor FilledCursor(Container* container)
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
-Cursor* BSTObjectArena_BSGameSound_BSTObjectArenaScrapAlloc_32_begin_BSAudioManager(Container* container, Cursor* result)
+Cursor* BSTObjectArena_BSGameSound_BSTObjectArenaScrapAlloc_32_begin(Container* container, Cursor* result)
 {
     *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
-}   // namespace ns_BSTObjectArena_BSGameSound_BSTObjectArenaScrapAlloc_32_begin_BSAudioManager
+}   // namespace ns_BSTObjectArena_BSGameSound_BSTObjectArenaScrapAlloc_32_begin
 
 // @f4 0x142aeb2e0
 namespace ns_init_CacheSpinLock {
@@ -8689,9 +8751,9 @@ void init_NullAudioPlatform()
 
 // @f4 0x142aeb400
 namespace ns_init_NullMessageC {
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
-extern float NullMessageC_BSAudioManager;
+extern float NullMessageC;
 extern float NiPoint3_ZERO_z;
 extern float NullMessageC_vector3_1;
 extern float NullMessageC_vector3_2;
@@ -8701,7 +8763,7 @@ void atexit_atonexit(void*);
 void init_NullMessageC()
 {
 	float v0 = NiPoint3_ZERO_y;
-	NullMessageC_BSAudioManager = NiPoint3_ZERO_2;
+	NullMessageC = NiPoint3_ZERO;
 	float v1 = NiPoint3_ZERO_z;
 	NullMessageC_vector3_1 = v0;
 	NullMessageC_vector3_2 = v1;
@@ -8784,3 +8846,119 @@ void init_VolumeFadeMap()
     atexit_atonexit(atexit_VolumeFadeMap);
 }
 }   // namespace ns_init_VolumeFadeMap
+
+// @f4 0x142bfcb50
+namespace ns_atexit_CallBackMap {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char CallBackMap_at_8;
+void BSTScatterTableBase_dtor_SndCallbackEntry(void *object);
+
+void atexit_CallBackMap() { BSTScatterTableBase_dtor_SndCallbackEntry(&CallBackMap_at_8); }
+}   // namespace ns_atexit_CallBackMap
+
+// @f4 0x142bfcb60
+namespace ns_atexit_CategoryChangeCrossfadeM {
+extern unsigned char CategoryChangeCrossfadeM_at_8[];
+void BSTScatterTableBase_KillTable_CategoryChangeCrossfade(void*, void (*)(), unsigned char);
+void BSTScatterTableKernel_dtor_CategoryChangeCrossfade(void*);
+void BSTScatterTableKernel_NoOpFunctor_CategoryChangeCrossfade();
+
+void atexit_CategoryChangeCrossfadeM()
+{
+    BSTScatterTableBase_KillTable_CategoryChangeCrossfade(CategoryChangeCrossfadeM_at_8, BSTScatterTableKernel_NoOpFunctor_CategoryChangeCrossfade, 1);
+    BSTScatterTableKernel_dtor_CategoryChangeCrossfade(CategoryChangeCrossfadeM_at_8);
+}
+}   // namespace ns_atexit_CategoryChangeCrossfadeM
+
+// @f4 0x142bfcb90
+namespace ns_atexit_CategoryFadeMap {
+extern unsigned char CategoryFadeMap_at_8[];
+void BSTScatterTableBase_KillTable_BSISoundCategory(void*, void (*)(), unsigned char);
+void BSTScatterTableKernel_dtor_BSISoundCategory(void*);
+void BSTScatterTableKernel_NoOpFunctor_BSISoundCategory();
+
+void atexit_CategoryFadeMap()
+{
+    BSTScatterTableBase_KillTable_BSISoundCategory(CategoryFadeMap_at_8, BSTScatterTableKernel_NoOpFunctor_BSISoundCategory, 1);
+    BSTScatterTableKernel_dtor_BSISoundCategory(CategoryFadeMap_at_8);
+}
+}   // namespace ns_atexit_CategoryFadeMap
+
+// @f4 0x142bfcbc0
+namespace ns_atexit_DeferredMessages {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char DeferredMessages;
+void SoundMessageList_dtor(void *object);
+
+void atexit_DeferredMessages() { SoundMessageList_dtor(&DeferredMessages); }
+}   // namespace ns_atexit_DeferredMessages
+
+// @f4 0x142bfcbd0
+namespace ns_atexit_MasterVolumeChangedEventSource {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char MasterVolumeChangedEventSource;
+void BSTEventSource_BSAudioUtil_MasterVolumeChangedEvent_dtor(void *object);
+
+void atexit_MasterVolumeChangedEventSource() { BSTEventSource_BSAudioUtil_MasterVolumeChangedEvent_dtor(&MasterVolumeChangedEventSource); }
+}   // namespace ns_atexit_MasterVolumeChangedEventSource
+
+// @f4 0x142bfcbe0
+namespace ns_atexit_NullAudioPlatform {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char NullAudioPlatform;
+void BSAudio_dtor(void *object);
+
+void atexit_NullAudioPlatform() { BSAudio_dtor(&NullAudioPlatform); }
+}   // namespace ns_atexit_NullAudioPlatform
+
+// @f4 0x142bfcc80
+namespace ns_atexit_PendingIOA {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char PendingIOA;
+void BSTArray_PendingAudioIO_BSTArrayHeapAllocator_dtor(void *object);
+
+void atexit_PendingIOA() { BSTArray_PendingAudioIO_BSTArrayHeapAllocator_dtor(&PendingIOA); }
+}   // namespace ns_atexit_PendingIOA
+
+// @f4 0x142bfcc90
+namespace ns_atexit_SyncedSeeksM {
+extern unsigned char SyncedSeeksM_at_8[];
+void BSTScatterTableBase_KillTable_SyncedSeekInfo(void*, void (*)(), unsigned char);
+void BSTScatterTableKernel_dtor_SyncedSeekInfo(void*);
+void BSTScatterTableKernel_NoOpFunctor_SyncedSeekInfo();
+
+void atexit_SyncedSeeksM()
+{
+    BSTScatterTableBase_KillTable_SyncedSeekInfo(SyncedSeeksM_at_8, BSTScatterTableKernel_NoOpFunctor_SyncedSeekInfo, 1);
+    BSTScatterTableKernel_dtor_SyncedSeekInfo(SyncedSeeksM_at_8);
+}
+}   // namespace ns_atexit_SyncedSeeksM
+
+// @f4 0x142bfccc0
+namespace ns_atexit_VolumeFadeMap {
+extern unsigned char VolumeFadeMap_at_8[];
+void BSTScatterTableBase_KillTable_VolumeFadeDesc(void*, void (*)(), unsigned char);
+void BSTScatterTableKernel_dtor_VolumeFadeDesc(void*);
+void BSTScatterTableKernel_NoOpFunctor_VolumeFadeDesc();
+
+void atexit_VolumeFadeMap()
+{
+    BSTScatterTableBase_KillTable_VolumeFadeDesc(VolumeFadeMap_at_8, BSTScatterTableKernel_NoOpFunctor_VolumeFadeDesc, 1);
+    BSTScatterTableKernel_dtor_VolumeFadeDesc(VolumeFadeMap_at_8);
+}
+}   // namespace ns_atexit_VolumeFadeMap
+
+// @f4 0x142bfccf0
+namespace ns_atexit_BSTSingletonImplicit_instance_BSAudio {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char instance_at_8_BSAudioManager;
+void BSTScatterTableBase_dtor_BSAudio(void *object);
+
+void atexit_BSTSingletonImplicit_instance_BSAudio() { BSTScatterTableBase_dtor_BSAudio(&instance_at_8_BSAudioManager); }
+}   // namespace ns_atexit_BSTSingletonImplicit_instance_BSAudio

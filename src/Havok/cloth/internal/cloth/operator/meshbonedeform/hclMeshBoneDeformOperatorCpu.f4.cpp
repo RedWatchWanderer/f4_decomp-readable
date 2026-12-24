@@ -8,8 +8,8 @@
 namespace ns_hclMeshBoneDeformOperator_executeCpu {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-extern const char string_92[];      // "Et", timer end marker
-extern const char string_2318[];      // "TtMesh Bone Deform", timer begin marker
+extern const char str_Et[];      // "Et", timer end marker
+extern const char str_TtMesh_Bone_Deform[];      // "TtMesh Bone Deform", timer begin marker
 extern unsigned int hkMonitorStream_m_instance;      // TLS slot of the monitor stream
 
 // A monitor stream: the events written between begin and end of a timer.  // src: reasoned
@@ -166,7 +166,7 @@ void hclMeshBoneDeformOperator::_buildTriangleTransforms( hclBuffer const& input
 	hkMonitorEvent* endEvent = endStream->m_current;
 	if ( endEvent < endStream->m_end )
 	{
-		endEvent->m_command = string_92;
+		endEvent->m_command = str_Et;
 		endEvent->m_ticks = static_cast<unsigned int>( __rdtsc() );
 		endStream->m_current = endEvent + 1;
 	}
@@ -179,7 +179,7 @@ void hclMeshBoneDeformOperator::executeCpu( hclBuffer const& inputMesh, hclTrans
 	hkMonitorEvent* beginEvent = beginStream->m_current;
 	if ( beginEvent < beginStream->m_end )
 	{
-		beginEvent->m_command = string_2318;
+		beginEvent->m_command = str_TtMesh_Bone_Deform;
 		beginEvent->m_ticks = static_cast<unsigned int>( __rdtsc() );
 		beginStream->m_current = beginEvent + 1;
 	}
@@ -259,7 +259,7 @@ void hclMeshBoneDeformOperator::executeCpu( hclBuffer const& inputMesh, hclTrans
 	hkMonitorEvent* endEvent = endStream->m_current;
 	if ( endEvent < endStream->m_end )
 	{
-		endEvent->m_command = string_92;
+		endEvent->m_command = str_Et;
 		endEvent->m_ticks = static_cast<unsigned int>( __rdtsc() );
 		endStream->m_current = endEvent + 1;
 	}

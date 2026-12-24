@@ -1,869 +1,363 @@
 // Functions of game/script/eventhandlers/BGSGameScriptQuestCallbackMgr in the original source (src: PDB 1.10.155).
-#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
-#include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "TESForm.h"
 #include <intrin.h>
+#include <new>
 
-// @f4 0x14134b0d0
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_GameScript_QuestCallbackMgr_WaitForQuestStartImpl {
-#define BSTARRAY_SPECIAL_MEMBERS
-
-extern char BSTScatterTableKernel_deadbeef_274[];
-
-template <class T0, class T1>
-struct BSTDefaultScatterTable;
-
+// @f4 0x14134c600
+namespace ns_GameScript_QuestMgrInternal_WaitingOnQuestStageScripts_ClearWait {
 namespace BSCRC32 {
-void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
+void GenerateCRC(unsigned int&, unsigned int, unsigned int);
 }
 
-namespace BSScript {
-class IVirtualMachine;
-}
+extern char MemoryManager_Instance_cbuffer[];
+extern unsigned int MemoryManager_Instance_uiinitFence;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
-
-class AutoMemContext {
+class MemoryManager {
 public:
-    AutoMemContext(uint32_t context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~AutoMemContext() { etMemContextS_2 = previous; }
-
-    uint32_t previous;
-};
-
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    BSTArray() {}
-    ~BSTArray();
-};
-
-struct BSTSmartPointerIntrusiveRefCount {
-    template <class T>
-    static void Acquire(T* object) { object->IncRef(); }
-    template <class T>
-    static void Release(T* object)
-    {
-        if (!object->DecRef())
-            delete object;
+    static MemoryManager& GetSingleton() {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
     }
-};
+    void Deallocate(void*, bool);
 
-template <class T, class Manager = BSTSmartPointerIntrusiveRefCount>
-class BSTSmartPointer {
-public:
-    BSTSmartPointer() : pPtr(0) {}
-    ~BSTSmartPointer()
-    {
-        T* object = pPtr;
-        if (object)
-            Manager::Release(object);
-    }
-    BSTSmartPointer& operator=(const BSTSmartPointer& other)
-    {
-        T* previous = pPtr;
-        if (previous != other.pPtr) {
-            T* object = other.pPtr;
-            if (object)
-                Manager::Acquire(object);
-            pPtr = object;
-            if (previous)
-                Manager::Release(previous);
-        }
-        return *this;
-    }
-    BSTSmartPointer& operator=(T* object)
-    {
-        T* previous = pPtr;
-        if (object != previous) {
-            if (object)
-                Manager::Acquire(object);
-            pPtr = object;
-            if (previous)
-                Manager::Release(previous);
-        }
-        return *this;
-    }
-    T* operator->() const { return pPtr; }
-    operator T*() const { return pPtr; }
-
-    T* pPtr;
-};
-
-class BSIntrusiveRefCounted {
-public:
-    BSIntrusiveRefCounted() : uiRefCount(0) {}
-    void IncRef() { _InterlockedIncrement(&uiRefCount); }
-    unsigned int DecRef() { return _InterlockedDecrement(&uiRefCount); }
-
-    long uiRefCount;
-};
-
-struct BSTScatterTableDefaultKVStorage {
-    template <class E>
-    static auto GetKey(const E& entry) -> decltype((entry.first)) { return entry.first; }
-    template <class E>
-    static auto GetValue(E& entry) -> decltype((entry.second)) { return entry.second; }
-    template <class E, class K, class V>
-    static void Construct(E& entry, const K& key, const V& value)
-    {
-        entry.first = key;
-        entry.second = value;
-    }
-};
-
-template <class K, class V, class Storage>
-struct BSTScatterTableEntry {
-    bool IsEmpty() const { return !next; }
-    const K& GetKey() const { return Storage::GetKey(*this); }
-    V& GetValue() { return Storage::GetValue(*this); }
-    BSTScatterTableEntry* GetNext() const { return next; }
-    void SetNext(BSTScatterTableEntry* entry) { next = entry; }
-    void Construct(const K& key, const V& value, BSTScatterTableEntry* nextEntry)
-    {
-        Storage::Construct(*this, key, value);
-        next = nextEntry;
-    }
-    void Relocate(const BSTScatterTableEntry& other) { memcpy_s(this, sizeof(BSTScatterTableEntry), &other, sizeof(other)); }
-
-    K first;
-    V second;
-    BSTScatterTableEntry* next;
-};
-
-template <class K>
-struct BSTScatterTableDefaultHashPolicy {
-    static bool Equal(const K& left, const K& right) { return left == right; }
-    static unsigned int Hash(const K& key)
-    {
-        unsigned int hash;
-        BSCRC32::GenerateCRC(hash, key, 0);
-        return hash;
-    }
-};
-
-template <class E>
-struct BSTScatterTableHeapAllocator {
-    uint64_t unk00;
-    E* entries;
-};
-
-template <class K, class V, class Storage, class HashPolicy, class Allocator, unsigned int MinSize>
-struct BSTScatterTableTraits {
-    typedef K Key;
-    typedef V Value;
-    typedef Allocator AllocatorType;
-    typedef HashPolicy Hasher;
-    typedef BSTScatterTableEntry<K, V, Storage> Entry;
-};
-
-template <class Traits>
-class BSTScatterTableKernel {
-public:
-    typedef typename Traits::Key Key;
-    typedef typename Traits::Value Value;
-    typedef typename Traits::Entry Entry;
-
-    struct NoOpPreviousValueFunctor {
-        void operator()(const Value&) const {}
-    };
-
-    Entry* GetEntry(Entry* table, unsigned int hash) const { return table + (hash & (size - 1)); }
-
-    const Entry* GetAt(const Entry* table, unsigned int hash, const Key& key) const
-    {
-        const Entry* found = 0;
-        if (table) {
-            const Entry* entry = table + (hash & (size - 1));
-            if (entry && entry->next) {
-                do {
-                    if (entry->first == key) {
-                        found = entry;
-                        break;
-                    }
-                    entry = entry->next;
-                } while (entry && entry != sentinel);
-            }
-        }
-        return found;
-    }
-
-    template <class T>
-    bool GetAt(const Entry* table, unsigned int hash, const Key& key, T& value) const
-    {
-        const Entry* entry = GetAt(table, hash, key);
-        bool found = entry != 0;
-        if (found)
-            value = entry->second;
-        return found;
-    }
-
-    Entry* GetNewEntry();
-
-    template <class F>
-    bool SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor);
-
-    BSTScatterTableKernel(Entry* marker) : size(0), freeCount(0), lastFree(0), sentinel(marker) {}
-
-    uint32_t unk00;
-    uint32_t size;
-    uint32_t freeCount;
-    uint32_t lastFree;
-    Entry* sentinel;
-};
-
-// @f4-second-body 0x1413569e0
-template <class Traits>
-template <class F>
-bool BSTScatterTableKernel<Traits>::SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor)
-{
-    if (table) {
-        Entry* entry = GetEntry(table, hash);
-        if (entry->IsEmpty()) {
-            entry->Construct(key, value, sentinel);
-            --freeCount;
-            return true;
-        }
-
-        Entry* current = entry;
-        do {
-            if (Traits::Hasher::Equal(current->GetKey(), key)) {
-                functor(current->GetValue());
-                current->GetValue() = value;
-                return true;
-            }
-            current = current->GetNext();
-        } while (current != sentinel);
-
-        Entry* fresh = GetNewEntry();
-        if (fresh) {
-            Entry* home = GetEntry(table, Traits::Hasher::Hash(entry->GetKey()));
-            if (entry == home) {
-                fresh->Construct(key, value, entry->GetNext());
-                entry->SetNext(fresh);
-            } else {
-                while (home->GetNext() != entry)
-                    home = home->GetNext();
-                fresh->Relocate(*entry);
-                home->SetNext(fresh);
-                entry->Construct(key, value, sentinel);
-            }
-            return true;
-        }
-        return false;
-    }
-    return false;
-}
-
-template <class Traits>
-class BSTScatterTableBase : public BSTScatterTableKernel<Traits>, public Traits::AllocatorType {
-public:
-    typedef BSTScatterTableKernel<Traits> Kernel;
-
-    BSTScatterTableBase() : Kernel(reinterpret_cast<typename Kernel::Entry*>(BSTScatterTableKernel_deadbeef_274)) { this->entries = 0; }
-
-    bool GetAtImpl(const typename Kernel::Key& key, typename Kernel::Value& value) const
-    {
-        unsigned int hash = Traits::Hasher::Hash(key);
-        return Kernel::GetAt(this->entries, hash, key, value);
-    }
-
-    __forceinline void SetAt(const typename Kernel::Key& key, const typename Kernel::Value& value)
-    {
-        unsigned int hash = Traits::Hasher::Hash(key);
-        typename Kernel::NoOpPreviousValueFunctor functor;
-        while (!Kernel::SetAt(this->entries, hash, key, value, functor))
-            Rehash();
-    }
-
-private:
-    void Rehash();
-};
-
-template <class K, class V, template <class, class> class Table>
-class BSTHashMap {
-public:
-    bool GetAt(const K& key, V& value) const { return table.GetAtImpl(key, value); }
-    void SetAt(const K& key, const V& value) { table.SetAt(key, value); }
-
-    uint64_t unk00;
-    BSTScatterTableBase<BSTScatterTableTraits<K, V, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<K>,
-        BSTScatterTableHeapAllocator<BSTScatterTableEntry<K, V, BSTScatterTableDefaultKVStorage> >, 8> > table;
-};
-
-namespace BSScript {
-class IVirtualMachine;
-}
-
-namespace GameScript {
-namespace {
-struct ScriptWithStage;
-}
-namespace QuestMgrInternal {
-class WaitingOnQuestStartScripts : public BSIntrusiveRefCounted {
-public:
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
-    void AddWaitingScript(bool abSetStageOnStart, unsigned int auiStageToSet, unsigned int auiStackID, BSScript::IVirtualMachine* apVM);
-    BSTArray<ScriptWithStage, BSTArrayHeapAllocator> kWaitingScripts;
-};
-}
-
-class QuestCallbackMgr {
-private:
-    void WaitForQuestStartImpl(unsigned int auiQuestFormID, bool abSetStageOnStart, unsigned int auiStageToSet, unsigned int auiStackID, BSScript::IVirtualMachine* apVM);
-
-    uint8_t pad00[0x1c];
-    BSSpinLock kWaitingOnQuestStartLock;
-    uint32_t pad24;
-    BSTHashMap<unsigned int, BSTSmartPointer<QuestMgrInternal::WaitingOnQuestStartScripts, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> kWaitingOnQuestStart;
-};
-
-// src: PC_PDB_2019 0x14134b0d0
-void QuestCallbackMgr::WaitForQuestStartImpl(unsigned int auiQuestFormID, bool abSetStageOnStart, unsigned int auiStageToSet, unsigned int auiStackID, BSScript::IVirtualMachine* apVM)
-{
-    AutoMemContext context(0x12);
-    BSAutoLock<BSSpinLock> lock(kWaitingOnQuestStartLock);
-    BSTSmartPointer<QuestMgrInternal::WaitingOnQuestStartScripts, BSTSmartPointerIntrusiveRefCount> pwaitingScripts;
-    if (!kWaitingOnQuestStart.GetAt(auiQuestFormID, pwaitingScripts) || !pwaitingScripts.pPtr) {
-        pwaitingScripts = new QuestMgrInternal::WaitingOnQuestStartScripts;
-        kWaitingOnQuestStart.SetAt(auiQuestFormID, pwaitingScripts);
-    }
-    if (pwaitingScripts.pPtr) {
-        pwaitingScripts->AddWaitingScript(abSetStageOnStart, auiStageToSet, auiStackID, apVM);
-    }
-}
-
-}
-}   // namespace ns_GameScript_QuestCallbackMgr_WaitForQuestStartImpl
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
-
-// @f4 0x14134b360
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_GameScript_QuestCallbackMgr_WaitForProcessEventImpl {
-#define BSTARRAY_SPECIAL_MEMBERS
-
-extern char BSTScatterTableKernel_deadbeef_274[];
-
-template <class T0, class T1>
-struct BSTDefaultScatterTable;
-
-namespace BSCRC32 {
-void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
-}
-
-namespace BSScript {
-class IVirtualMachine;
-}
-
-extern __declspec(thread) unsigned int etMemContextS_2;
-
-class AutoMemContext {
-public:
-    AutoMemContext(uint32_t context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~AutoMemContext() { etMemContextS_2 = previous; }
-
-    uint32_t previous;
-};
-
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    BSTArray() {}
-    ~BSTArray();
-};
-
-struct BSTSmartPointerIntrusiveRefCount {
-    template <class T>
-    static void Acquire(T* object) { object->IncRef(); }
-    template <class T>
-    static void Release(T* object)
-    {
-        if (!object->DecRef())
-            delete object;
-    }
-};
-
-template <class T, class Manager = BSTSmartPointerIntrusiveRefCount>
-class BSTSmartPointer {
-public:
-    BSTSmartPointer() : pPtr(0) {}
-    ~BSTSmartPointer()
-    {
-        T* object = pPtr;
-        if (object)
-            Manager::Release(object);
-    }
-    BSTSmartPointer& operator=(const BSTSmartPointer& other)
-    {
-        T* previous = pPtr;
-        if (previous != other.pPtr) {
-            T* object = other.pPtr;
-            if (object)
-                Manager::Acquire(object);
-            pPtr = object;
-            if (previous)
-                Manager::Release(previous);
-        }
-        return *this;
-    }
-    BSTSmartPointer& operator=(T* object)
-    {
-        T* previous = pPtr;
-        if (object != previous) {
-            if (object)
-                Manager::Acquire(object);
-            pPtr = object;
-            if (previous)
-                Manager::Release(previous);
-        }
-        return *this;
-    }
-    T* operator->() const { return pPtr; }
-    operator T*() const { return pPtr; }
-
-    T* pPtr;
-};
-
-class BSIntrusiveRefCounted {
-public:
-    BSIntrusiveRefCounted() : uiRefCount(0) {}
-    void IncRef() { _InterlockedIncrement(&uiRefCount); }
-    unsigned int DecRef() { return _InterlockedDecrement(&uiRefCount); }
-
-    long uiRefCount;
-};
-
-struct BSTScatterTableDefaultKVStorage {
-    template <class E>
-    static auto GetKey(const E& entry) -> decltype((entry.first)) { return entry.first; }
-    template <class E>
-    static auto GetValue(E& entry) -> decltype((entry.second)) { return entry.second; }
-    template <class E, class K, class V>
-    static void Construct(E& entry, const K& key, const V& value)
-    {
-        entry.first = key;
-        entry.second = value;
-    }
-};
-
-template <class K, class V, class Storage>
-struct BSTScatterTableEntry {
-    bool IsEmpty() const { return !next; }
-    const K& GetKey() const { return Storage::GetKey(*this); }
-    V& GetValue() { return Storage::GetValue(*this); }
-    BSTScatterTableEntry* GetNext() const { return next; }
-    void SetNext(BSTScatterTableEntry* entry) { next = entry; }
-    void Construct(const K& key, const V& value, BSTScatterTableEntry* nextEntry)
-    {
-        Storage::Construct(*this, key, value);
-        next = nextEntry;
-    }
-    void Relocate(const BSTScatterTableEntry& other) { memcpy_s(this, sizeof(BSTScatterTableEntry), &other, sizeof(other)); }
-
-    K first;
-    V second;
-    BSTScatterTableEntry* next;
-};
-
-template <class K>
-struct BSTScatterTableDefaultHashPolicy {
-    static bool Equal(const K& left, const K& right) { return left == right; }
-    static unsigned int Hash(const K& key)
-    {
-        unsigned int hash;
-        BSCRC32::GenerateCRC(hash, key, 0);
-        return hash;
-    }
-};
-
-template <class E>
-struct BSTScatterTableHeapAllocator {
-    uint64_t unk00;
-    E* entries;
-};
-
-template <class K, class V, class Storage, class HashPolicy, class Allocator, unsigned int MinSize>
-struct BSTScatterTableTraits {
-    typedef K Key;
-    typedef V Value;
-    typedef Allocator AllocatorType;
-    typedef HashPolicy Hasher;
-    typedef BSTScatterTableEntry<K, V, Storage> Entry;
-};
-
-template <class Traits>
-class BSTScatterTableKernel {
-public:
-    typedef typename Traits::Key Key;
-    typedef typename Traits::Value Value;
-    typedef typename Traits::Entry Entry;
-
-    struct NoOpPreviousValueFunctor {
-        void operator()(const Value&) const {}
-    };
-
-    Entry* GetEntry(Entry* table, unsigned int hash) const { return table + (hash & (size - 1)); }
-
-    const Entry* GetAt(const Entry* table, unsigned int hash, const Key& key) const
-    {
-        const Entry* found = 0;
-        if (table) {
-            const Entry* entry = table + (hash & (size - 1));
-            if (entry && entry->next) {
-                do {
-                    if (entry->first == key) {
-                        found = entry;
-                        break;
-                    }
-                    entry = entry->next;
-                } while (entry && entry != sentinel);
-            }
-        }
-        return found;
-    }
-
-    template <class T>
-    bool GetAt(const Entry* table, unsigned int hash, const Key& key, T& value) const
-    {
-        const Entry* entry = GetAt(table, hash, key);
-        bool found = entry != 0;
-        if (found)
-            value = entry->second;
-        return found;
-    }
-
-    Entry* GetNewEntry();
-
-    template <class F>
-    bool SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor);
-
-    BSTScatterTableKernel(Entry* marker) : size(0), freeCount(0), lastFree(0), sentinel(marker) {}
-
-    uint32_t unk00;
-    uint32_t size;
-    uint32_t freeCount;
-    uint32_t lastFree;
-    Entry* sentinel;
-};
-
-// @f4-second-body 0x1413569e0
-template <class Traits>
-template <class F>
-bool BSTScatterTableKernel<Traits>::SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor)
-{
-    if (table) {
-        Entry* entry = GetEntry(table, hash);
-        if (entry->IsEmpty()) {
-            entry->Construct(key, value, sentinel);
-            --freeCount;
-            return true;
-        }
-
-        Entry* current = entry;
-        do {
-            if (Traits::Hasher::Equal(current->GetKey(), key)) {
-                functor(current->GetValue());
-                current->GetValue() = value;
-                return true;
-            }
-            current = current->GetNext();
-        } while (current != sentinel);
-
-        Entry* fresh = GetNewEntry();
-        if (fresh) {
-            Entry* home = GetEntry(table, Traits::Hasher::Hash(entry->GetKey()));
-            if (entry == home) {
-                fresh->Construct(key, value, entry->GetNext());
-                entry->SetNext(fresh);
-            } else {
-                while (home->GetNext() != entry)
-                    home = home->GetNext();
-                fresh->Relocate(*entry);
-                home->SetNext(fresh);
-                entry->Construct(key, value, sentinel);
-            }
-            return true;
-        }
-        return false;
-    }
-    return false;
-}
-
-template <class Traits>
-class BSTScatterTableBase : public BSTScatterTableKernel<Traits>, public Traits::AllocatorType {
-public:
-    typedef BSTScatterTableKernel<Traits> Kernel;
-
-    BSTScatterTableBase() : Kernel(reinterpret_cast<typename Kernel::Entry*>(BSTScatterTableKernel_deadbeef_274)) { this->entries = 0; }
-
-    bool GetAtImpl(const typename Kernel::Key& key, typename Kernel::Value& value) const
-    {
-        unsigned int hash = Traits::Hasher::Hash(key);
-        return Kernel::GetAt(this->entries, hash, key, value);
-    }
-
-    __forceinline void SetAt(const typename Kernel::Key& key, const typename Kernel::Value& value)
-    {
-        unsigned int hash = Traits::Hasher::Hash(key);
-        typename Kernel::NoOpPreviousValueFunctor functor;
-        while (!Kernel::SetAt(this->entries, hash, key, value, functor))
-            Rehash();
-    }
-
-private:
-    void Rehash();
-};
-
-template <class K, class V, template <class, class> class Table>
-class BSTHashMap {
-public:
-    bool GetAt(const K& key, V& value) const { return table.GetAtImpl(key, value); }
-    void SetAt(const K& key, const V& value) { table.SetAt(key, value); }
-
-    uint64_t unk00;
-    BSTScatterTableBase<BSTScatterTableTraits<K, V, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<K>,
-        BSTScatterTableHeapAllocator<BSTScatterTableEntry<K, V, BSTScatterTableDefaultKVStorage> >, 8> > table;
-};
-
-namespace BSScript {
-class IVirtualMachine;
-}
-
-namespace GameScript {
-namespace {
-struct ScriptWithStage;
-}
-namespace QuestMgrInternal {
-class WaitingOnProcessEventScripts : public BSIntrusiveRefCounted {
-public:
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
-    void AddWaitingScript(unsigned int auiStackID, BSScript::IVirtualMachine* apVM);
-    BSTArray<ScriptWithStage, BSTArrayHeapAllocator> kWaitingScripts;
-};
-}
-
-class QuestCallbackMgr {
-private:
-    void WaitForProcessEventImpl(unsigned int auiEventID, unsigned int auiStackID, BSScript::IVirtualMachine* apVM);
-
-    uint8_t pad00[0x90];
-    BSSpinLock kWaitingOnProcessEventLock;
-    BSTHashMap<unsigned int, BSTSmartPointer<QuestMgrInternal::WaitingOnProcessEventScripts, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> kWaitingOnProcessEvent;
-};
-
-// src: PC_PDB_2019 0x14134b360
-void QuestCallbackMgr::WaitForProcessEventImpl(unsigned int auiEventID, unsigned int auiStackID, BSScript::IVirtualMachine* apVM)
-{
-    AutoMemContext context(0x12);
-    BSAutoLock<BSSpinLock> lock(kWaitingOnProcessEventLock);
-    BSTSmartPointer<QuestMgrInternal::WaitingOnProcessEventScripts, BSTSmartPointerIntrusiveRefCount> pwaitingScripts;
-    if (!kWaitingOnProcessEvent.GetAt(auiEventID, pwaitingScripts) || !pwaitingScripts.pPtr) {
-        pwaitingScripts = new QuestMgrInternal::WaitingOnProcessEventScripts;
-        kWaitingOnProcessEvent.SetAt(auiEventID, pwaitingScripts);
-    }
-    if (pwaitingScripts.pPtr) {
-        pwaitingScripts->AddWaitingScript(auiStackID, apVM);
-    }
-}
-
-}
-}   // namespace ns_GameScript_QuestCallbackMgr_WaitForProcessEventImpl
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
-
-// @f4 0x14134b820
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_GameScript_WaitingOnQuestStageItemScripts_ctor_TESQuest_u_int {
-#define BSTARRAY_SPECIAL_MEMBERS
-
-extern unsigned int BSTScatterTableKernel_deadbeef_19; // deadbeef
-namespace BSCRC32 {
-    void GenerateCRC(unsigned int& result, unsigned int data, unsigned int seed);
-}
-
-template <class K, class V> struct BSTScatterTableDefaultKVStorage
-{
-    K key;
-    V value;
-};
-template <class K, class V, template <class, class> class S>
-struct BSTScatterTableEntry : S<K, V>
-{
-    BSTScatterTableEntry* pNext;
-};
-template <class K> struct BSTScatterTableDefaultHashPolicy
-{
-    unsigned int operator()(const K& akKey) const
-    {
-        unsigned int hash;
-        BSCRC32::GenerateCRC(hash, akKey, 0);
-        return hash;
-    }
-};
-template <class E> struct BSTScatterTableHeapAllocator {};
-template <class K, class V, template <class, class> class S, class Hash, class Alloc, unsigned int N>
-struct BSTScatterTableTraits
-{
-    typedef K key_type;
-    typedef V value_type;
-    typedef BSTScatterTableEntry<K, V, S> entry_type;
-    typedef Hash hash_policy_type;
-    typedef Alloc allocator_type;
-};
-
-template <class Traits>
-class BSTScatterTableKernel : public Traits, public Traits::hash_policy_type
-{
-public:
-    typedef typename Traits::entry_type entry_type;
-    BSTScatterTableKernel() : uiSize(0), uiFree(0), uiLastFree(0),
-        pTerminator(reinterpret_cast<entry_type*>(&BSTScatterTableKernel_deadbeef_19)) {}
-    struct NoOpPreviousValueFunctor {};
-
-    template <class F>
-    bool SetAt(entry_type* apEntries, unsigned int auiHash, const typename Traits::key_type& akKey,
-               const typename Traits::value_type& akValue, F& afPrevious);
-
-    unsigned int uiSize;
-    unsigned int uiFree;
-    unsigned int uiLastFree;
-    entry_type* pTerminator;
-};
-
-template <class Traits>
-class BSTScatterTableBase : public BSTScatterTableKernel<Traits>, public Traits::allocator_type
-{
-public:
-    BSTScatterTableBase() : pTable(0) {}
-    void SetAt(const typename Traits::key_type& akKey, const typename Traits::value_type& akValue)
-    {
-        const unsigned int uiHash = this->hash_policy_type::operator()(akKey);
-        typename BSTScatterTableKernel<Traits>::NoOpPreviousValueFunctor kPrevious;
-        while (!BSTScatterTableKernel<Traits>::SetAt(pTable, uiHash, akKey, akValue, kPrevious))
-            Rehash();
-    }
-
-private:
-    void Rehash();
-
-public:
-    typename Traits::entry_type* pTable;
-};
-
-template <class K, class V>
-struct BSTDefaultScatterTable
-{
-    typedef BSTScatterTableEntry<K, V, BSTScatterTableDefaultKVStorage> entry_type;
-    typedef BSTScatterTableBase<BSTScatterTableTraits<K, V, BSTScatterTableDefaultKVStorage,
-        BSTScatterTableDefaultHashPolicy<K>, BSTScatterTableHeapAllocator<entry_type>, 8> > type;
-};
-
-template <class K, class V, class Table>
-struct BSTHashMapTraits
-{
-    typedef typename Table::type table_type;
-};
-
-template <class Traits>
-class BSTHashMapBase : public Traits, public Traits::table_type {};
-
-template <class K, class V, template <class, class> class Table>
-class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<K, V, Table<K, V> > > {};
-
-template <class T> class BSTArrayIterator {
-public:
-    BSTArrayIterator(T* entry) : current(entry) {}
-    T& operator*() const { return *current; }
-    bool operator!=(const BSTArrayIterator& other) const { return current != other.current; }
-    BSTArrayIterator& operator++() { ++current; return *this; }
-private:
-    T* current;
-};
-
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    BSTArrayIterator<T> begin() {
-        T* first = 0;
-        if (size)
-            first = static_cast<T*>(data);
-        return first;
-    }
-    BSTArrayIterator<T> end() {
-        T* last = 0;
-        if (size)
-            last = static_cast<T*>(data) + size;
-        return last;
-    }
-};
-
-
-class TESQuest;
-class TESCondition { class TESConditionItem* head; };
-class BGSLocalizedStringDL { unsigned int stringID; };
-
-// Field names inferred from stage-item construction, loading and lookup.
-class TESQuestStageItem {
-public:
-    TESCondition conditions;
-    TESQuest* nextQuest;
-    BGSLocalizedStringDL logEntry;
-    unsigned char flags;
-    unsigned char itemID;
-};
-
-class TESQuestStage {
-public:
-    BSTArray<TESQuestStageItem*> items;
-};
-
-class TESQuest {
-public:
-    TESQuestStage* GetStage(unsigned short stageID) const;
+protected:
+    static void UpdateInitState(char*, unsigned int*);
 };
 
 struct BSIntrusiveRefCounted {
-    BSIntrusiveRefCounted() : uiRefCount(0) {}
-    long uiRefCount;
+    mutable long refCount;
 };
 
 namespace GameScript {
-struct SuspendedScript;
-namespace {
-class WaitingOnQuestStageItemScripts : public BSIntrusiveRefCounted {
-public:
-    WaitingOnQuestStageItemScripts(TESQuest* apQuest, unsigned int auiStageID);
+struct PendingStackTable;
+struct SuspendedScriptArray;
+}
 
-    // Names inferred from construction and loading.
-    BSTArray<SuspendedScript> scripts;
-    BSTHashMap<unsigned int, bool, BSTDefaultScatterTable> stageItems;
-    unsigned int waitingCount;
+void BSTScatterTableBase_dtor_uint_bool(GameScript::PendingStackTable*);
+void BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor(GameScript::SuspendedScriptArray*);
+
+namespace GameScript {
+struct PendingStackTable {
+    unsigned long long tableState[5];
+    ~PendingStackTable() { BSTScatterTableBase_dtor_uint_bool(this); }
 };
 
-// src: PC_PDB_2019 0x14134b820
-WaitingOnQuestStageItemScripts::WaitingOnQuestStageItemScripts(TESQuest* apQuest, unsigned int auiStageID)
-    : waitingCount(0)
-{
-    TESQuestStage* stage = apQuest->GetStage(static_cast<unsigned short>(auiStageID));
-    if (stage) {
-        BSTArray<TESQuestStageItem*>& items = stage->items;
-        auto item = items.begin();
-        auto end = items.end();
-        if (item != end) {
-            const bool done = false;
-            do {
-                TESQuestStageItem* stageItem = *item;
-                ++waitingCount;
-                stageItems.SetAt(stageItem->itemID, done);
-            } while (++item != end);
+struct SuspendedScriptArray : BSTArrayHeapAllocator, BSTArrayBase {
+    ~SuspendedScriptArray() { BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor(this); }
+};
+
+namespace {
+struct WaitingOnQuestStageItemScripts : BSIntrusiveRefCounted {
+    SuspendedScriptArray kSuspendedScripts;
+    unsigned long long kPendingStacksBase;
+    PendingStackTable kPendingStacks;
+    unsigned int uiPendingItems;
+
+    static void operator delete(void* memory) {
+        MemoryManager::GetSingleton().Deallocate(memory, false);
+    }
+};
+}
+}
+
+void GameScript_WaitingOnQuestStageItemScripts_ClearWait(GameScript::WaitingOnQuestStageItemScripts*, unsigned int);
+
+struct BSTSmartPointerIntrusiveRefCount {};
+
+template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>
+class BSTSmartPointer {
+public:
+    BSTSmartPointer() : pointer(nullptr) {}
+    BSTSmartPointer& operator=(const BSTSmartPointer& other) {
+        T* next = other.pointer;
+        if (next != pointer) {
+            if (next)
+                _InterlockedIncrement(&next->refCount);
+            Release();
+            pointer = next;
         }
+        return *this;
+    }
+    ~BSTSmartPointer() { Release(); }
+    operator bool() const { return pointer != nullptr; }
+    T* operator->() const { return pointer; }
+
+private:
+    void Release() {
+        if (pointer && _InterlockedDecrement(&pointer->refCount) == 0)
+            delete pointer;
+    }
+
+    T* pointer;
+};
+
+struct StageEntry {
+    unsigned int stage;
+    BSTSmartPointer<GameScript::WaitingOnQuestStageItemScripts> scripts;
+    StageEntry* next;
+};
+
+struct StageTableKernel {
+    struct AlwaysMatchFunctor {};
+
+    const StageEntry* FindEntry(const StageEntry* table, unsigned int hash, unsigned int stage) const {
+        const StageEntry* result = nullptr;
+        if (table) {
+            const StageEntry* entry = table + ((capacity - 1) & hash);
+            if (entry && entry->next) {
+                do {
+                    if (entry->stage == stage) {
+                        result = entry;
+                        break;
+                    }
+                    entry = entry->next;
+                } while (entry && entry != end);
+            }
+        }
+        return result;
+    }
+
+    bool GetAt(const StageEntry* table, unsigned int hash, unsigned int stage,
+               BSTSmartPointer<GameScript::WaitingOnQuestStageItemScripts>& scripts) const {
+        const StageEntry* entry = FindEntry(table, hash, stage);
+        const bool found = entry != nullptr;
+        if (found)
+            scripts = entry->scripts;
+        return found;
+    }
+
+    void Remove(const unsigned int& stage);
+
+    unsigned int reserved;
+    unsigned int capacity;
+    unsigned int freeCount;
+    unsigned int freeIndex;
+    StageEntry* end;
+    unsigned long long reservedAllocator;
+    StageEntry* entries;
+};
+
+bool BSTScatterTableKernel_ConditionalRemoveAt_WaitingOnQuestStageItemScripts(StageTableKernel*, StageEntry*, unsigned int, const unsigned int&,
+                   const StageTableKernel::AlwaysMatchFunctor&);
+
+inline void StageTableKernel::Remove(const unsigned int& stage) {
+    unsigned int hash;
+    BSCRC32::GenerateCRC(hash, stage, 0);
+    const StageTableKernel::AlwaysMatchFunctor match;
+    BSTScatterTableKernel_ConditionalRemoveAt_WaitingOnQuestStageItemScripts(this, entries, hash, stage, match);
+}
+
+struct StageMap {
+    unsigned long long reserved;
+    StageTableKernel table;
+};
+
+namespace GameScript {
+namespace QuestMgrInternal {
+class WaitingOnQuestStageScripts : public BSIntrusiveRefCounted {
+public:
+    void ClearWait(unsigned int auiStageToWaitFor, unsigned int auiStackID);
+
+private:
+    unsigned int uiQuestFormID;
+    StageMap kStages;
+};
+
+// src: PC_PDB_2019 0x14134c600
+void WaitingOnQuestStageScripts::ClearWait(unsigned int auiStageToWaitFor, unsigned int auiStackID) {
+    StageTableKernel& table = kStages.table;
+    const unsigned int stage = auiStageToWaitFor;
+    unsigned int hash;
+    BSCRC32::GenerateCRC(hash, stage, 0);
+    BSTSmartPointer<WaitingOnQuestStageItemScripts> scripts;
+    if (table.GetAt(table.entries, hash, stage, scripts) && scripts) {
+        GameScript_WaitingOnQuestStageItemScripts_ClearWait(scripts.operator->(), auiStackID);
+        if (scripts->kSuspendedScripts.size == 0)
+            table.Remove(auiStageToWaitFor);
     }
 }
 }
 }
-}   // namespace ns_GameScript_WaitingOnQuestStageItemScripts_ctor_TESQuest_u_int
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+}   // namespace ns_GameScript_QuestMgrInternal_WaitingOnQuestStageScripts_ClearWait
+
+// @f4 0x14134c720
+namespace ns_GameScript_QuestMgrInternal_WaitingOnQuestStageScripts_HandleItemDone {
+namespace BSCRC32 {
+void GenerateCRC(unsigned int&, unsigned int, unsigned int);
+}
+
+extern char MemoryManager_Instance_cbuffer[];
+extern unsigned int MemoryManager_Instance_uiinitFence;
+
+class MemoryManager {
+public:
+    static MemoryManager& GetSingleton() {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
+    }
+    void Deallocate(void*, bool);
+
+protected:
+    static void UpdateInitState(char*, unsigned int*);
+};
+
+struct BSIntrusiveRefCounted {
+    mutable long refCount;
+};
+
+namespace GameScript {
+struct PendingStackTable;
+struct SuspendedScriptArray;
+}
+
+void BSTScatterTableBase_dtor_uint_bool(GameScript::PendingStackTable*);
+void BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor(GameScript::SuspendedScriptArray*);
+
+namespace GameScript {
+struct PendingStackTable {
+    unsigned long long tableState[5];
+    ~PendingStackTable() { BSTScatterTableBase_dtor_uint_bool(this); }
+};
+
+struct SuspendedScriptArray : BSTArrayHeapAllocator, BSTArrayBase {
+    ~SuspendedScriptArray() { BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor(this); }
+};
+
+namespace {
+struct WaitingOnQuestStageItemScripts : BSIntrusiveRefCounted {
+    SuspendedScriptArray kSuspendedScripts;
+    unsigned long long kPendingStacksBase;
+    PendingStackTable kPendingStacks;
+    unsigned int uiPendingItems;
+
+    static void operator delete(void* memory) {
+        MemoryManager::GetSingleton().Deallocate(memory, false);
+    }
+};
+}
+}
+
+void GameScript_WaitingOnQuestStageItemScripts_HandleItemDone(GameScript::WaitingOnQuestStageItemScripts*, unsigned int);
+
+struct BSTSmartPointerIntrusiveRefCount {};
+
+template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>
+class BSTSmartPointer {
+public:
+    BSTSmartPointer() : pointer(nullptr) {}
+    BSTSmartPointer& operator=(const BSTSmartPointer& other) {
+        T* next = other.pointer;
+        if (next != pointer) {
+            if (next)
+                _InterlockedIncrement(&next->refCount);
+            Release();
+            pointer = next;
+        }
+        return *this;
+    }
+    ~BSTSmartPointer() { Release(); }
+    operator bool() const { return pointer != nullptr; }
+    T* operator->() const { return pointer; }
+
+private:
+    void Release() {
+        if (pointer && _InterlockedDecrement(&pointer->refCount) == 0)
+            delete pointer;
+    }
+
+    T* pointer;
+};
+
+struct StageEntry {
+    unsigned int stage;
+    BSTSmartPointer<GameScript::WaitingOnQuestStageItemScripts> scripts;
+    StageEntry* next;
+};
+
+struct StageTableKernel {
+    struct AlwaysMatchFunctor {};
+
+    const StageEntry* FindEntry(const StageEntry* table, unsigned int hash, unsigned int stage) const {
+        const StageEntry* result = nullptr;
+        if (table) {
+            const StageEntry* entry = table + ((capacity - 1) & hash);
+            if (entry && entry->next) {
+                do {
+                    if (entry->stage == stage) {
+                        result = entry;
+                        break;
+                    }
+                    entry = entry->next;
+                } while (entry && entry != end);
+            }
+        }
+        return result;
+    }
+
+    bool GetAt(const StageEntry* table, unsigned int hash, unsigned int stage,
+               BSTSmartPointer<GameScript::WaitingOnQuestStageItemScripts>& scripts) const {
+        const StageEntry* entry = FindEntry(table, hash, stage);
+        const bool found = entry != nullptr;
+        if (found)
+            scripts = entry->scripts;
+        return found;
+    }
+
+    void Remove(const unsigned int& stage);
+
+    unsigned int reserved;
+    unsigned int capacity;
+    unsigned int freeCount;
+    unsigned int freeIndex;
+    StageEntry* end;
+    unsigned long long reservedAllocator;
+    StageEntry* entries;
+};
+
+bool BSTScatterTableKernel_ConditionalRemoveAt_WaitingOnQuestStageItemScripts(StageTableKernel*, StageEntry*, unsigned int, const unsigned int&,
+                   const StageTableKernel::AlwaysMatchFunctor&);
+
+inline void StageTableKernel::Remove(const unsigned int& stage) {
+    unsigned int hash;
+    BSCRC32::GenerateCRC(hash, stage, 0);
+    const StageTableKernel::AlwaysMatchFunctor match;
+    BSTScatterTableKernel_ConditionalRemoveAt_WaitingOnQuestStageItemScripts(this, entries, hash, stage, match);
+}
+
+struct StageMap {
+    unsigned long long reserved;
+    StageTableKernel table;
+};
+
+namespace GameScript {
+namespace QuestMgrInternal {
+class WaitingOnQuestStageScripts : public BSIntrusiveRefCounted {
+public:
+    void HandleItemDone(unsigned int auiStageToWaitFor, unsigned int auiStackID);
+
+private:
+    unsigned int uiQuestFormID;
+    StageMap kStages;
+};
+
+// src: PC_PDB_2019 0x14134c720
+void WaitingOnQuestStageScripts::HandleItemDone(unsigned int auiStageToWaitFor, unsigned int auiStackID) {
+    StageTableKernel& table = kStages.table;
+    const unsigned int stage = auiStageToWaitFor;
+    unsigned int hash;
+    BSCRC32::GenerateCRC(hash, stage, 0);
+    BSTSmartPointer<WaitingOnQuestStageItemScripts> scripts;
+    if (table.GetAt(table.entries, hash, stage, scripts) && scripts) {
+        GameScript_WaitingOnQuestStageItemScripts_HandleItemDone(scripts.operator->(), auiStackID);
+        if (scripts->kSuspendedScripts.size == 0)
+            table.Remove(auiStageToWaitFor);
+    }
+}
+}
+}
+}   // namespace ns_GameScript_QuestMgrInternal_WaitingOnQuestStageScripts_HandleItemDone

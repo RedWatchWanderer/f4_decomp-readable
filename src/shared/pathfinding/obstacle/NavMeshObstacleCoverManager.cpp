@@ -11,8 +11,8 @@
 // @f4 0x140286940
 namespace ns_NavMeshObstacleCoverManager_dtor {
 extern "C" void* NavMeshObstacleCoverManager_vftable;
-extern "C" float BSTScatterTableKernel_NoOpFunctor_BSFixedString_NiPointer_BSNavmeshObstacleCoverDataArray;
-extern "C" void BSTScatterTableBase_KillTable_NavMeshObstacleCoverManager(void* self, float* value, bool flag);
+extern "C" float BSTScatterTableKernel_NoOpFunctor_BSNavmeshObstacleCoverDataArray;
+extern "C" void BSTScatterTableBase_KillTable_BSNavmeshObstacleCoverDataArray(void* self, float* value, bool flag);
 extern "C" void TESForm_dtor(void* self);
 
 struct NavMeshObstacleCoverManager {
@@ -24,8 +24,8 @@ struct NavMeshObstacleCoverManager {
 extern "C" void NavMeshObstacleCoverManager_dtor(NavMeshObstacleCoverManager* self)
 {
     self->vtable = &NavMeshObstacleCoverManager_vftable;
-    BSTScatterTableBase_KillTable_NavMeshObstacleCoverManager(&self->unk28[0], &BSTScatterTableKernel_NoOpFunctor_BSFixedString_NiPointer_BSNavmeshObstacleCoverDataArray, false);
-    BSTScatterTableBase_KillTable_NavMeshObstacleCoverManager(&self->unk28[0], &BSTScatterTableKernel_NoOpFunctor_BSFixedString_NiPointer_BSNavmeshObstacleCoverDataArray, true);
+    BSTScatterTableBase_KillTable_BSNavmeshObstacleCoverDataArray(&self->unk28[0], &BSTScatterTableKernel_NoOpFunctor_BSNavmeshObstacleCoverDataArray, false);
+    BSTScatterTableBase_KillTable_BSNavmeshObstacleCoverDataArray(&self->unk28[0], &BSTScatterTableKernel_NoOpFunctor_BSNavmeshObstacleCoverDataArray, true);
     TESForm_dtor(self);
 }
 }   // namespace ns_NavMeshObstacleCoverManager_dtor
@@ -136,49 +136,49 @@ bool NavMeshObstacleCoverManager::IsObstacle(const TESBoundObject& arBoundObject
 
 // @f4 0x140286e70
 namespace ns_NavMeshObstacleCoverManager_ClearData {
-extern char BSTScatterTableKernel_NoOpFunctor_BSFixedString_NiPointer_BSNavmeshObstacleCoverDataArray[];
-void BSTScatterTableBase_KillTable_NavMeshObstacleCoverManager(unsigned __int64, void*, unsigned int);
+extern char BSTScatterTableKernel_NoOpFunctor_BSNavmeshObstacleCoverDataArray[];
+void BSTScatterTableBase_KillTable_BSNavmeshObstacleCoverDataArray(unsigned __int64, void*, unsigned int);
 
 void NavMeshObstacleCoverManager_ClearData(unsigned __int64 auiArg0)
 {
-	BSTScatterTableBase_KillTable_NavMeshObstacleCoverManager(auiArg0 + 0x28, BSTScatterTableKernel_NoOpFunctor_BSFixedString_NiPointer_BSNavmeshObstacleCoverDataArray, 0);
+	BSTScatterTableBase_KillTable_BSNavmeshObstacleCoverDataArray(auiArg0 + 0x28, BSTScatterTableKernel_NoOpFunctor_BSNavmeshObstacleCoverDataArray, 0);
 }
 }   // namespace ns_NavMeshObstacleCoverManager_ClearData
 
 // @f4 0x140287010
-namespace ns_lambda_0401de1c_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS;
+namespace ns_NavMeshObstacleCoverManager_lambda_0401de1c_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_0401de1c_operator_call(const uint32_t& key, void* const& item)
+bool NavMeshObstacleCoverManager_lambda_0401de1c_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(static_cast<char*>(BSTSingletonSDMBase_pinstanceS) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_0401de1c_operator_call
+}   // namespace ns_NavMeshObstacleCoverManager_lambda_0401de1c_operator_call
 
 // @f4 0x140287090
-namespace ns_lambda_250d9c28_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_NavMeshObstacleCoverManager_lambda_250d9c28_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_250d9c28_operator_call(const uint32_t& key, void* const& item)
+bool NavMeshObstacleCoverManager_lambda_250d9c28_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_250d9c28_operator_call
+}   // namespace ns_NavMeshObstacleCoverManager_lambda_250d9c28_operator_call
 
 // @f4 0x140287120
-namespace ns_lambda_2a5fec15_operator_call {
+namespace ns_NavMeshObstacleCoverManager_lambda_2a5fec15_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -186,26 +186,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_2a5fec15_operator_call(void* context, ManagedObject* const& object)
+bool NavMeshObstacleCoverManager_lambda_2a5fec15_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_2a5fec15_operator_call
+}   // namespace ns_NavMeshObstacleCoverManager_lambda_2a5fec15_operator_call
 
 // @f4 0x140287170
-namespace ns_lambda_2a5fec15_helper_func_cdecl {
+namespace ns_NavMeshObstacleCoverManager_lambda_2a5fec15_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -213,49 +213,49 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_2a5fec15_helper_func_cdecl(ManagedObject* const& object)
+bool NavMeshObstacleCoverManager_lambda_2a5fec15_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_2a5fec15_helper_func_cdecl
+}   // namespace ns_NavMeshObstacleCoverManager_lambda_2a5fec15_helper_func_cdecl
 
 // @f4 0x1402871f0
-namespace ns_lambda_231ed383_operator_call {
+namespace ns_NavMeshObstacleCoverManager_lambda_231ed383_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_231ed383_operator_call(void*, void** handle)
+bool NavMeshObstacleCoverManager_lambda_231ed383_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_231ed383_operator_call
+}   // namespace ns_NavMeshObstacleCoverManager_lambda_231ed383_operator_call
 
 // @f4 0x140287210
-namespace ns_lambda_231ed383_helper_func_cdecl {
+namespace ns_NavMeshObstacleCoverManager_lambda_231ed383_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_231ed383_helper_func_cdecl(void** handle)
+bool NavMeshObstacleCoverManager_lambda_231ed383_helper_func_cdecl(void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_231ed383_helper_func_cdecl
+}   // namespace ns_NavMeshObstacleCoverManager_lambda_231ed383_helper_func_cdecl
 
 // @f4 0x140287240
 namespace ns_BSTArray_Add_BSNavmeshObstacleCoverData {
@@ -292,7 +292,7 @@ unsigned int BSTArray_Add_BSNavmeshObstacleCoverData(RefArray* array, RefCounted
 }   // namespace ns_BSTArray_Add_BSNavmeshObstacleCoverData
 
 // @f4 0x1402872e0
-namespace ns_BSTScatterTableKernel_GetAt_NavMeshObstacleCoverManager {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiPointer_NavMeshObstacleCoverManager {
 struct ChainNode {
     uint64_t key;
     void* value;
@@ -306,10 +306,10 @@ struct ChainTable {
     ChainNode* end_marker;
 };
 
-void NiPointer_BSNavmeshObstacleCoverDataArray_operator_assign_NiPointer_BSNavmeshObstacleCoverDataArray(void* context, void* value);
+void NiPointer_BSNavmeshObstacleCoverDataArray_operator_assign_NavMeshObstacleCoverManager(void* context, void* value);
 
 // Looks up a key in a chained hash table; when the key is found, passes its stored value on.
-bool BSTScatterTableKernel_GetAt_NavMeshObstacleCoverManager(ChainTable* table, ChainNode* buckets, uint32_t hash, const uint64_t* key, void* context) {
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiPointer_NavMeshObstacleCoverManager(ChainTable* table, ChainNode* buckets, uint32_t hash, const uint64_t* key, void* context) {
     ChainNode* found = 0;
     if (buckets != 0) {
         ChainNode* node = &buckets[(table->bucket_count - 1) & hash];
@@ -325,14 +325,14 @@ bool BSTScatterTableKernel_GetAt_NavMeshObstacleCoverManager(ChainTable* table, 
     }
     bool ok = found != 0;
     if (ok) {
-        NiPointer_BSNavmeshObstacleCoverDataArray_operator_assign_NiPointer_BSNavmeshObstacleCoverDataArray(context, &found->value);
+        NiPointer_BSNavmeshObstacleCoverDataArray_operator_assign_NavMeshObstacleCoverManager(context, &found->value);
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_NavMeshObstacleCoverManager
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiPointer_NavMeshObstacleCoverManager
 
 // @f4 0x140287350
-namespace ns_BSTScatterTableBase_KillTable_NavMeshObstacleCoverManager {
+namespace ns_BSTScatterTableBase_KillTable_BSNavmeshObstacleCoverDataArray {
 struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -382,11 +382,11 @@ struct NamedValueTable
     void* allocator;
     TableEntry* entries;
 
-    void BSTScatterTableBase_KillTable_NavMeshObstacleCoverManager(EntryVisitor visitor, bool releaseStorage);
+    void BSTScatterTableBase_KillTable_BSNavmeshObstacleCoverDataArray(EntryVisitor visitor, bool releaseStorage);
 };
 
 // Passes every used entry to the visitor, then releases its value and key. Frees the entry storage on request.
-void NamedValueTable::BSTScatterTableBase_KillTable_NavMeshObstacleCoverManager(EntryVisitor visitor, bool releaseStorage)
+void NamedValueTable::BSTScatterTableBase_KillTable_BSNavmeshObstacleCoverDataArray(EntryVisitor visitor, bool releaseStorage)
 {
     TableEntry* entry = entries;
     if (entry)
@@ -423,16 +423,16 @@ void NamedValueTable::BSTScatterTableBase_KillTable_NavMeshObstacleCoverManager(
     freeCount = capacity;
     freeOffset = capacity;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_NavMeshObstacleCoverManager
+}   // namespace ns_BSTScatterTableBase_KillTable_BSNavmeshObstacleCoverDataArray
 
 // @f4 0x140287470
-namespace ns_BSTScatterTableKernel_SetAt_NavMeshObstacleCoverManager {
+namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_NiPointer_NavMeshObstacleCoverManager {
 struct FixedStr;
-extern "C" void BSFixedString_ctor_BSFixedString(FixedStr* dst, const FixedStr* src);
+extern "C" void BSFixedString_ctor_2(FixedStr* dst, const FixedStr* src);
 
 struct FixedStr {
     void* pData;
-    __forceinline FixedStr(const FixedStr& o) { BSFixedString_ctor_BSFixedString(this, &o); }
+    __forceinline FixedStr(const FixedStr& o) { BSFixedString_ctor_2(this, &o); }
 };
 
 struct RefObj {
@@ -477,7 +477,7 @@ struct SmartPtr {
 };
 
 struct ScatterEntry;
-extern "C" void BSTScatterTableKernel_ConstructEntry_NavMeshObstacleCoverManager(ScatterEntry* dst, ScatterEntry* next, const FixedStr* key, const SmartPtr* value);
+extern "C" void BSTScatterTableKernel_ConstructEntry_BSNavmeshObstacleCoverDataArray(ScatterEntry* dst, ScatterEntry* next, const FixedStr* key, const SmartPtr* value);
 
 struct ScatterEntry {
     FixedStr key;
@@ -489,8 +489,8 @@ struct ScatterEntry {
 };
 
 struct ScatterTable;
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_NavMeshObstacleCoverManager(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, void* key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSNavmeshObstacleCoverDataArray(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, void* key, uint32_t seed);
 
 struct ScatterTable {
     uint32_t flagsOrReserved;
@@ -521,13 +521,13 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* k
                 cur = cur->next;
             } while (cur != sentinel);
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_NavMeshObstacleCoverManager(this, entries);
+                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSNavmeshObstacleCoverDataArray(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&existingHash, entry->key.pData, 0);
+                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key.pData, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        BSTScatterTableKernel_ConstructEntry_NavMeshObstacleCoverManager(freeEntry, entry->next, key, value);
+                        BSTScatterTableKernel_ConstructEntry_BSNavmeshObstacleCoverDataArray(freeEntry, entry->next, key, value);
                         entry->next = freeEntry;
                     } else {
                         while (home->next != entry) {
@@ -535,7 +535,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* k
                         }
                         memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
                         home->next = freeEntry;
-                        BSTScatterTableKernel_ConstructEntry_NavMeshObstacleCoverManager(entry, sentinel, key, value);
+                        BSTScatterTableKernel_ConstructEntry_BSNavmeshObstacleCoverDataArray(entry, sentinel, key, value);
                     }
                     result = true;
                 }
@@ -544,10 +544,10 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* k
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_NavMeshObstacleCoverManager
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_NiPointer_NavMeshObstacleCoverManager
 
 // @f4 0x140287650
-namespace ns_BSTScatterTableBase_SetAtImpl_NavMeshObstacleCoverManager {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_NiPointer_NavMeshObstacleCoverManager {
 struct ScatterTable {
     uint64_t state;
     uint64_t count;
@@ -556,21 +556,21 @@ struct ScatterTable {
     void* entries;
 };
 
-void BSTScatterTableBase_Rehash_NavMeshObstacleCoverManager(ScatterTable* table);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt_NavMeshObstacleCoverManager(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
+void BSTScatterTableBase_Rehash_BSNavmeshObstacleCoverDataArray(ScatterTable* table);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_NiPointer_NavMeshObstacleCoverManager(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_NavMeshObstacleCoverManager(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_NiPointer_NavMeshObstacleCoverManager(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_NavMeshObstacleCoverManager(table, table->entries, keyHash, key, value, extra)) {
-        BSTScatterTableBase_Rehash_NavMeshObstacleCoverManager(table);
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_NiPointer_NavMeshObstacleCoverManager(table, table->entries, keyHash, key, value, extra)) {
+        BSTScatterTableBase_Rehash_BSNavmeshObstacleCoverDataArray(table);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_NavMeshObstacleCoverManager
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_NiPointer_NavMeshObstacleCoverManager
 
 // @f4 0x1402876e0
 namespace ns_BSTArray_NiPointer_BSNavmeshObstacleCoverData_BSTArrayHeapAllocator_ctor {
@@ -612,10 +612,10 @@ Object* BSTArrayRefCounted_ctor(Object* apThis)
 }   // namespace ns_BSTArrayRefCounted_ctor
 
 // @f4 0x1402877d0
-namespace ns_BSTScatterTableDefaultKVStorage_ctor_BSFixedString_NiPointer_BSNavmeshObstacleCoverDataArray {
-extern "C" void BSFixedString_ctor_BSFixedString(void* self, const void* other);
+namespace ns_BSTScatterTableDefaultKVStorage_ctor_BSNavmeshObstacleCoverDataArray {
+extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
-struct BSFixedString_1402877d0 {
+struct LocalBSFixedString {
     void* unk00;
     void* unk08;
 };
@@ -627,9 +627,9 @@ struct RefCounted {
     volatile long refCount;
 };
 
-extern "C" BSFixedString_1402877d0* BSTScatterTableDefaultKVStorage_ctor_BSFixedString_NiPointer_BSNavmeshObstacleCoverDataArray(BSFixedString_1402877d0* self, const void* other, void** src)
+extern "C" LocalBSFixedString* BSTScatterTableDefaultKVStorage_ctor_BSNavmeshObstacleCoverDataArray(LocalBSFixedString* self, const void* other, void** src)
 {
-    BSFixedString_ctor_BSFixedString(self, other);
+    BSFixedString_ctor_2(self, other);
     RefCounted* p = static_cast<RefCounted*>(*src);
     self->unk08 = *src;
     RefCounted* q = static_cast<RefCounted*>(*src);
@@ -639,13 +639,13 @@ extern "C" BSFixedString_1402877d0* BSTScatterTableDefaultKVStorage_ctor_BSFixed
     self->unk08 = q;
     return self;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_BSFixedString_NiPointer_BSNavmeshObstacleCoverDataArray
+}   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_BSNavmeshObstacleCoverDataArray
 
 // @f4 0x140287810
-namespace ns_BSTScatterTableEntry_ctor_NavMeshObstacleCoverManager {
-extern "C" void BSFixedString_ctor_BSFixedString(void* self, const void* other);
+namespace ns_BSTScatterTableEntry_ctor_BSNavmeshObstacleCoverDataArray {
+extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
-struct BSFixedString_140287810 {
+struct LocalBSFixedString {
     void* data;
 };
 
@@ -657,14 +657,14 @@ struct RefCounted {
 };
 
 struct Result {
-    BSFixedString_140287810 str;
+    LocalBSFixedString str;
     RefCounted* ptr;
     void* unk10;
 };
 
-extern "C" Result* BSTScatterTableEntry_ctor_NavMeshObstacleCoverManager(Result* self, void* rdx, const void* r8, RefCounted** r9)
+extern "C" Result* BSTScatterTableEntry_ctor_BSNavmeshObstacleCoverDataArray(Result* self, void* rdx, const void* r8, RefCounted** r9)
 {
-    BSFixedString_ctor_BSFixedString(&self->str, r8);
+    BSFixedString_ctor_2(&self->str, r8);
     RefCounted* obj = *r9;
     self->ptr = obj;
     RefCounted* obj2 = *r9;
@@ -675,7 +675,7 @@ extern "C" Result* BSTScatterTableEntry_ctor_NavMeshObstacleCoverManager(Result*
     self->unk10 = rdx;
     return self;
 }
-}   // namespace ns_BSTScatterTableEntry_ctor_NavMeshObstacleCoverManager
+}   // namespace ns_BSTScatterTableEntry_ctor_BSNavmeshObstacleCoverDataArray
 
 // @f4 0x140287940
 namespace ns_BSNavmeshObstacleCoverDataArray_ctor {
@@ -817,7 +817,7 @@ BSTArrayRefCounted_NiPointer_BSNavmeshObstacleCoverData::~BSTArrayRefCounted_NiP
 }   // namespace ns_BSTArrayRefCounted_dtor
 
 // @f4 0x140287af0
-namespace ns_BSTScatterTableDefaultKVStorage_dtor_NavMeshObstacleCoverManager {
+namespace ns_BSTScatterTableDefaultKVStorage_dtor_BSNavmeshObstacleCoverDataArray {
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
@@ -843,7 +843,7 @@ void MemoryManager_Deallocate(void* allocator, void* object, bool aligned);
 void BSFixedString_dtor(void* field);
 
 // Drops the held block, then destroys the string field the holder starts with.
-void BSTScatterTableDefaultKVStorage_dtor_NavMeshObstacleCoverManager(BlockHolder* holder)
+void BSTScatterTableDefaultKVStorage_dtor_BSNavmeshObstacleCoverDataArray(BlockHolder* holder)
 {
     {
         RefCountedBlock* object = holder->block;
@@ -860,10 +860,10 @@ void BSTScatterTableDefaultKVStorage_dtor_NavMeshObstacleCoverManager(BlockHolde
 
     BSFixedString_dtor(holder);
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_dtor_NavMeshObstacleCoverManager
+}   // namespace ns_BSTScatterTableDefaultKVStorage_dtor_BSNavmeshObstacleCoverDataArray
 
 // @f4 0x140287b60
-namespace ns_BSTScatterTableEntry_dtor_NavMeshObstacleCoverManager {
+namespace ns_BSTScatterTableEntry_dtor_BSNavmeshObstacleCoverDataArray {
 extern "C" void BSTArrayRefCounted_dtor(void* self);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
@@ -882,7 +882,7 @@ struct Cls {
     uint64_t unk10;
 };
 
-extern "C" void BSTScatterTableEntry_dtor_NavMeshObstacleCoverManager(Cls* self)
+extern "C" void BSTScatterTableEntry_dtor_BSNavmeshObstacleCoverDataArray(Cls* self)
 {
     RefCounted* rbx = self->unk08;
     self->unk10 = 0;
@@ -897,7 +897,7 @@ extern "C" void BSTScatterTableEntry_dtor_NavMeshObstacleCoverManager(Cls* self)
     }
     BSFixedString_dtor(self);
 }
-}   // namespace ns_BSTScatterTableEntry_dtor_NavMeshObstacleCoverManager
+}   // namespace ns_BSTScatterTableEntry_dtor_BSNavmeshObstacleCoverDataArray
 
 // @f4 0x140287c20
 namespace ns_NiPointer_BSNavmeshObstacleCoverDataArray_dtor {
@@ -934,7 +934,7 @@ extern "C" void NiPointer_BSNavmeshObstacleCoverDataArray_dtor(Cls* self)
 }   // namespace ns_NiPointer_BSNavmeshObstacleCoverDataArray_dtor
 
 // @f4 0x140287ca0
-namespace ns_NiPointer_BSNavmeshObstacleCoverDataArray_operator_assign_NiPointer_BSNavmeshObstacleCoverDataArray {
+namespace ns_NiPointer_BSNavmeshObstacleCoverDataArray_operator_assign_NavMeshObstacleCoverManager {
 extern "C" void BSTArrayRefCounted_dtor(void* self);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
@@ -950,7 +950,7 @@ struct RefObj {
     volatile long refCount;
 };
 
-extern "C" Cls* NiPointer_BSNavmeshObstacleCoverDataArray_operator_assign_NiPointer_BSNavmeshObstacleCoverDataArray(Cls* self, Cls* other)
+extern "C" Cls* NiPointer_BSNavmeshObstacleCoverDataArray_operator_assign_NavMeshObstacleCoverManager(Cls* self, Cls* other)
 {
     RefObj* oldPtr = static_cast<RefObj*>(self->ptr);
     RefObj* newPtr = static_cast<RefObj*>(other->ptr);
@@ -971,10 +971,10 @@ extern "C" Cls* NiPointer_BSNavmeshObstacleCoverDataArray_operator_assign_NiPoin
     }
     return self;
 }
-}   // namespace ns_NiPointer_BSNavmeshObstacleCoverDataArray_operator_assign_NiPointer_BSNavmeshObstacleCoverDataArray
+}   // namespace ns_NiPointer_BSNavmeshObstacleCoverDataArray_operator_assign_NavMeshObstacleCoverManager
 
 // @f4 0x140287d20
-namespace ns_NiPointer_BSNavmeshObstacleCoverDataArray_operator_assign_BSNavmeshObstacleCoverDataArray {
+namespace ns_NiPointer_BSNavmeshObstacleCoverDataArray_operator_assign_NavMeshObstacleCoverManager_2 {
 struct ArrayItem;
 struct ItemArray
 {
@@ -993,7 +993,7 @@ struct ArrayPointer
 {
     SharedArray* array;
 
-    ArrayPointer& NiPointer_BSNavmeshObstacleCoverDataArray_operator_assign_BSNavmeshObstacleCoverDataArray(SharedArray* replacement);
+    ArrayPointer& NiPointer_BSNavmeshObstacleCoverDataArray_operator_assign_NavMeshObstacleCoverManager_2(SharedArray* replacement);
 };
 
 struct MemoryManager;
@@ -1004,7 +1004,7 @@ void BSTArrayRefCounted_dtor(SharedArray* array);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
 
-ArrayPointer& ArrayPointer::NiPointer_BSNavmeshObstacleCoverDataArray_operator_assign_BSNavmeshObstacleCoverDataArray(SharedArray* replacement)
+ArrayPointer& ArrayPointer::NiPointer_BSNavmeshObstacleCoverDataArray_operator_assign_NavMeshObstacleCoverManager_2(SharedArray* replacement)
 {
     SharedArray* previous = array;
     if (previous != replacement)
@@ -1022,10 +1022,10 @@ ArrayPointer& ArrayPointer::NiPointer_BSNavmeshObstacleCoverDataArray_operator_a
     }
     return *this;
 }
-}   // namespace ns_NiPointer_BSNavmeshObstacleCoverDataArray_operator_assign_BSNavmeshObstacleCoverDataArray
+}   // namespace ns_NiPointer_BSNavmeshObstacleCoverDataArray_operator_assign_NavMeshObstacleCoverManager_2
 
 // @f4 0x140287dd0
-namespace ns_BSTArrayRefCounted_scalar_deleting_dtor_NavMeshObstacleCoverManager {
+namespace ns_BSTArrayRefCounted_scalar_deleting_dtor_NiPointer {
 // Engine globals for the heap hooks and the shared heap state.
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -1035,7 +1035,7 @@ void MemoryManager_UpdateInitState(void* allocator, int* state);
 void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
-void* BSTArrayRefCounted_scalar_deleting_dtor_NavMeshObstacleCoverManager(void* object, uint32_t flags)
+void* BSTArrayRefCounted_scalar_deleting_dtor_NiPointer(void* object, uint32_t flags)
 {
     BSTArrayRefCounted_dtor(object);
     if (flags & 1)
@@ -1046,22 +1046,22 @@ void* BSTArrayRefCounted_scalar_deleting_dtor_NavMeshObstacleCoverManager(void* 
     }
     return object;
 }
-}   // namespace ns_BSTArrayRefCounted_scalar_deleting_dtor_NavMeshObstacleCoverManager
+}   // namespace ns_BSTArrayRefCounted_scalar_deleting_dtor_NiPointer
 
 // @f4 0x140287e30
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_NavMeshObstacleCoverManager {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSNavmeshObstacleCoverDataArray {
 // Engine globals for the heap hooks and the shared heap state.
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 
-void BSTScatterTableEntry_dtor_NavMeshObstacleCoverManager(void* object);
+void BSTScatterTableEntry_dtor_BSNavmeshObstacleCoverDataArray(void* object);
 void MemoryManager_UpdateInitState(void* allocator, int* state);
 void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
-void* BSTScatterTableEntry_scalar_deleting_dtor_NavMeshObstacleCoverManager(void* object, uint32_t flags)
+void* BSTScatterTableEntry_scalar_deleting_dtor_BSNavmeshObstacleCoverDataArray(void* object, uint32_t flags)
 {
-    BSTScatterTableEntry_dtor_NavMeshObstacleCoverManager(object);
+    BSTScatterTableEntry_dtor_BSNavmeshObstacleCoverDataArray(object);
     if (flags & 1)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -1070,7 +1070,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_NavMeshObstacleCoverManager(void
     }
     return object;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_NavMeshObstacleCoverManager
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSNavmeshObstacleCoverDataArray
 
 // @f4 0x140287e90
 #pragma push_macro("NI_REF_OBJECT_DECLARED")
@@ -1154,16 +1154,16 @@ extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char NavMeshObstacleCoverManager_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* TESForm_dtor(void*);
-void* BSTScatterTableBase_KillTable_NavMeshObstacleCoverManager(void*, void (*)(), unsigned char);
-void BSTScatterTableKernel_NoOpFunctor_BSFixedString_NiPointer_BSNavmeshObstacleCoverDataArray();
+void* BSTScatterTableBase_KillTable_BSNavmeshObstacleCoverDataArray(void*, void (*)(), unsigned char);
+void BSTScatterTableKernel_NoOpFunctor_BSNavmeshObstacleCoverDataArray();
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
 void* NavMeshObstacleCoverManager_scalar_deleting_dtor(Object* apArg1, int apArg2)
 {
     apArg1->m0 = NavMeshObstacleCoverManager_vftable;
-    BSTScatterTableBase_KillTable_NavMeshObstacleCoverManager(&apArg1->m28, BSTScatterTableKernel_NoOpFunctor_BSFixedString_NiPointer_BSNavmeshObstacleCoverDataArray, 0);
-    BSTScatterTableBase_KillTable_NavMeshObstacleCoverManager(&apArg1->m28, BSTScatterTableKernel_NoOpFunctor_BSFixedString_NiPointer_BSNavmeshObstacleCoverDataArray, 1);
+    BSTScatterTableBase_KillTable_BSNavmeshObstacleCoverDataArray(&apArg1->m28, BSTScatterTableKernel_NoOpFunctor_BSNavmeshObstacleCoverDataArray, 0);
+    BSTScatterTableBase_KillTable_BSNavmeshObstacleCoverDataArray(&apArg1->m28, BSTScatterTableKernel_NoOpFunctor_BSNavmeshObstacleCoverDataArray, 1);
     TESForm_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
@@ -1225,7 +1225,7 @@ PathingStreamMasterFileRead* PathingStreamMasterFileRead::PathingStreamMasterFil
 }   // namespace ns_PathingStreamMasterFileRead_scalar_deleting_dtor
 
 // @f4 0x140288060
-namespace ns_BSTArray_AddUninitialized_NavMeshObstacleCoverManager {
+namespace ns_BSTArray_AddUninitialized_BSNavmeshObstacleCoverData {
 // Element type of the array; only its pointer is ever stored.
 struct BhkNPCollisionObject;
 
@@ -1236,16 +1236,16 @@ struct BhkNPCollisionObjectPtrArray {
 };
 
 // Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_NavMeshObstacleCoverManager(BhkNPCollisionObjectPtrArray* array)
+uint32_t BSTArray_AddUninitialized_BSNavmeshObstacleCoverData(BhkNPCollisionObjectPtrArray* array)
 {
     uint32_t currentCapacity = array->heap.capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
     return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BhkNPCollisionObject*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_NavMeshObstacleCoverManager
+}   // namespace ns_BSTArray_AddUninitialized_BSNavmeshObstacleCoverData
 
 // @f4 0x1402880a0
-namespace ns_BSTScatterTableHeapAllocator_Allocate_NavMeshObstacleCoverManager {
+namespace ns_BSTScatterTableHeapAllocator_Allocate_BSNavmeshObstacleCoverDataArray {
 // MemoryManager: the game's heap.
 class MemoryManager {
 public:
@@ -1276,18 +1276,18 @@ struct BSFixedStringNiPointerBSNavmeshObstacleCoverDataArrayEntry {
 // BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiPointer<BSNavmeshObstacleCoverDataArray>>>
 struct BSFixedStringNiPointerBSNavmeshObstacleCoverDataArrayEntryAllocator {
     // BSTScatterTableHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-    void* BSTScatterTableHeapAllocator_Allocate_NavMeshObstacleCoverManager(uint32_t count);
+    void* BSTScatterTableHeapAllocator_Allocate_BSNavmeshObstacleCoverDataArray(uint32_t count);
 };
 
 // Allocates the entry block for count entries.
-void* BSFixedStringNiPointerBSNavmeshObstacleCoverDataArrayEntryAllocator::BSTScatterTableHeapAllocator_Allocate_NavMeshObstacleCoverManager(uint32_t count)
+void* BSFixedStringNiPointerBSNavmeshObstacleCoverDataArrayEntryAllocator::BSTScatterTableHeapAllocator_Allocate_BSNavmeshObstacleCoverDataArray(uint32_t count)
 {
     return GetMemoryManager().MemoryManager_Allocate(count * sizeof(BSFixedStringNiPointerBSNavmeshObstacleCoverDataArrayEntry), 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_NavMeshObstacleCoverManager
+}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSNavmeshObstacleCoverDataArray
 
 // @f4 0x1402880f0
-namespace ns_BSTArray_Clear_NavMeshObstacleCoverManager {
+namespace ns_BSTArray_Clear_BSNavmeshObstacleCoverData {
 struct RefBase {
     virtual void Delete0();
     virtual void Destroy();
@@ -1315,11 +1315,11 @@ struct ScrapArr {
     uint32_t size;
 
     void BSTArrayHeapAllocator_Deallocate();
-    void BSTArray_Clear_NavMeshObstacleCoverManager(bool freeMem);
+    void BSTArray_Clear_BSNavmeshObstacleCoverData(bool freeMem);
 };
 
 // src: reasoned name (clear 24-byte refcounted scrap array, optionally freeing buffer)
-void ScrapArr::BSTArray_Clear_NavMeshObstacleCoverManager(bool freeMem) {
+void ScrapArr::BSTArray_Clear_BSNavmeshObstacleCoverData(bool freeMem) {
     Elem8* p = data;
     if (p) {
         if (size) {
@@ -1338,10 +1338,10 @@ void ScrapArr::BSTArray_Clear_NavMeshObstacleCoverManager(bool freeMem) {
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_NavMeshObstacleCoverManager
+}   // namespace ns_BSTArray_Clear_BSNavmeshObstacleCoverData
 
 // @f4 0x140288200
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_NavMeshObstacleCoverManager {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSNavmeshObstacleCoverDataArray {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1350,14 +1350,14 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_NavMeshObstacleCoverManager(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_BSNavmeshObstacleCoverDataArray(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_NavMeshObstacleCoverManager
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSNavmeshObstacleCoverDataArray
 
 // @f4 0x140288240
 namespace ns_BSTArrayRefCounted_DecRefCount {
@@ -1385,7 +1385,7 @@ extern "C" void BSTArrayRefCounted_DecRefCount(Cls* self)
 }   // namespace ns_BSTArrayRefCounted_DecRefCount
 
 // @f4 0x1402882b0
-namespace ns_BSTArray_DestructItems_NavMeshObstacleCoverManager {
+namespace ns_BSTArray_DestructItems_BSNavmeshObstacleCoverData {
 struct RefCounted
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -1393,7 +1393,7 @@ struct RefCounted
 	long iRefCount;
 };
 
-void BSTArray_DestructItems_NavMeshObstacleCoverManager(RefCounted*** apThis, unsigned int auiStart, unsigned int auiCount)
+void BSTArray_DestructItems_BSNavmeshObstacleCoverData(RefCounted*** apThis, unsigned int auiStart, unsigned int auiCount)
 {
 	RefCounted** ppEntry = *apThis + auiStart;
 	for (unsigned int i = 0; i < auiCount; ++i)
@@ -1403,10 +1403,10 @@ void BSTArray_DestructItems_NavMeshObstacleCoverManager(RefCounted*** apThis, un
 			pObject->DeleteThis();
 	}
 }
-}   // namespace ns_BSTArray_DestructItems_NavMeshObstacleCoverManager
+}   // namespace ns_BSTArray_DestructItems_BSNavmeshObstacleCoverData
 
 // @f4 0x140288320
-namespace ns_BSTScatterTableKernel_GetAt_NavMeshObstacleCoverManager_2 {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiPointer_NavMeshObstacleCoverManager_2 {
 struct TableEntry {
     uint64_t key;
     uint64_t value;
@@ -1419,10 +1419,10 @@ struct HashTable {
     uint64_t unk08;
     TableEntry* sentinel;
 
-    TableEntry* BSTScatterTableKernel_GetAt_NavMeshObstacleCoverManager_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
+    TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiPointer_NavMeshObstacleCoverManager_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_NavMeshObstacleCoverManager_2(TableEntry* table, uint32_t hash, const uint64_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiPointer_NavMeshObstacleCoverManager_2(TableEntry* table, uint32_t hash, const uint64_t& key) const {
     TableEntry* res = 0;
     if (table) {
         TableEntry* entry = &table[hash & (capacity - 1)];
@@ -1439,10 +1439,10 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_NavMeshObstacleCoverManager_2
     }
     return res;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_NavMeshObstacleCoverManager_2
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiPointer_NavMeshObstacleCoverManager_2
 
 // @f4 0x140288380
-namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_NiPointer_BSNavmeshObstacleCoverDataArray {
+namespace ns_BSTScatterTableBase_GetAtImpl_BSNavmeshObstacleCoverDataArray {
 struct HashEntry {
     uint64_t key;
     uint64_t value;
@@ -1458,14 +1458,14 @@ struct HashTable {
     HashEntry* entries;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
-void NiPointer_BSNavmeshObstacleCoverDataArray_operator_assign_NiPointer_BSNavmeshObstacleCoverDataArray(void* destination, void* source);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
+void NiPointer_BSNavmeshObstacleCoverDataArray_operator_assign_NavMeshObstacleCoverManager(void* destination, void* source);
 
 // Looks up a key in a chained hash table and copies the found value to the destination.
-bool BSTScatterTableBase_GetAtImpl_BSFixedString_NiPointer_BSNavmeshObstacleCoverDataArray(HashTable* table, uint64_t* key, void* destination)
+bool BSTScatterTableBase_GetAtImpl_BSNavmeshObstacleCoverDataArray(HashTable* table, uint64_t* key, void* destination)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
 
     HashEntry* found = 0;
     if (table->entries) {
@@ -1483,13 +1483,13 @@ bool BSTScatterTableBase_GetAtImpl_BSFixedString_NiPointer_BSNavmeshObstacleCove
 
     bool result = found != 0;
     if (result)
-        NiPointer_BSNavmeshObstacleCoverDataArray_operator_assign_NiPointer_BSNavmeshObstacleCoverDataArray(destination, &found->value);
+        NiPointer_BSNavmeshObstacleCoverDataArray_operator_assign_NavMeshObstacleCoverManager(destination, &found->value);
     return result;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_NiPointer_BSNavmeshObstacleCoverDataArray
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSNavmeshObstacleCoverDataArray
 
 // @f4 0x140288430
-namespace ns_BSTScatterTableKernel_GetNewEntry_NavMeshObstacleCoverManager {
+namespace ns_BSTScatterTableKernel_GetNewEntry_BSNavmeshObstacleCoverDataArray {
 // BSTScatterTableEntry<BSFixedString, NiPointer<BSNavmeshObstacleCoverDataArray>>: one slot of the hash table.
 struct BSFixedStringNiPointerBSNavmeshObstacleCoverDataArrayEntry {
     void* key;
@@ -1505,11 +1505,11 @@ struct BSFixedStringNiPointerBSNavmeshObstacleCoverDataArrayEntryKernel {
     uint32_t freeIndex;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSFixedStringNiPointerBSNavmeshObstacleCoverDataArrayEntry* BSTScatterTableKernel_GetNewEntry_NavMeshObstacleCoverManager(BSFixedStringNiPointerBSNavmeshObstacleCoverDataArrayEntry* entries);
+    BSFixedStringNiPointerBSNavmeshObstacleCoverDataArrayEntry* BSTScatterTableKernel_GetNewEntry_BSNavmeshObstacleCoverDataArray(BSFixedStringNiPointerBSNavmeshObstacleCoverDataArrayEntry* entries);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSFixedStringNiPointerBSNavmeshObstacleCoverDataArrayEntry* BSFixedStringNiPointerBSNavmeshObstacleCoverDataArrayEntryKernel::BSTScatterTableKernel_GetNewEntry_NavMeshObstacleCoverManager(BSFixedStringNiPointerBSNavmeshObstacleCoverDataArrayEntry* entries)
+BSFixedStringNiPointerBSNavmeshObstacleCoverDataArrayEntry* BSFixedStringNiPointerBSNavmeshObstacleCoverDataArrayEntryKernel::BSTScatterTableKernel_GetNewEntry_BSNavmeshObstacleCoverDataArray(BSFixedStringNiPointerBSNavmeshObstacleCoverDataArrayEntry* entries)
 {
     BSFixedStringNiPointerBSNavmeshObstacleCoverDataArrayEntry* entry = nullptr;
     if (freeCount) {
@@ -1524,28 +1524,28 @@ BSFixedStringNiPointerBSNavmeshObstacleCoverDataArrayEntry* BSFixedStringNiPoint
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_NavMeshObstacleCoverManager
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSNavmeshObstacleCoverDataArray
 
 // @f4 0x140288510
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedString_NiPointer_BSNavmeshObstacleCoverDataArray {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_BSNavmeshObstacleCoverDataArray {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void BSTScatterTableKernel_NoOpFunctor_BSFixedString_NiPointer_BSNavmeshObstacleCoverDataArray()
+void BSTScatterTableKernel_NoOpFunctor_BSNavmeshObstacleCoverDataArray()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedString_NiPointer_BSNavmeshObstacleCoverDataArray
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSNavmeshObstacleCoverDataArray
 
 // @f4 0x140288570
 #pragma push_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
-namespace ns_BSTScatterTableBase_Rehash_NavMeshObstacleCoverManager {
+namespace ns_BSTScatterTableBase_Rehash_BSNavmeshObstacleCoverDataArray {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
 extern void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool aligned);
 extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
-extern bool BSTScatterTableKernel_SetAt_NavMeshObstacleCoverManager_2(unsigned char* table, void* entries, uint32_t hash, const void* item);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
+extern bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_NiPointer_NavMeshObstacleCoverManager_2(unsigned char* table, void* entries, uint32_t hash, const void* item);
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
@@ -1568,7 +1568,7 @@ struct ScatterGrowSlot {
 };
 #endif
 
-void BSTScatterTableBase_Rehash_NavMeshObstacleCoverManager(unsigned char* table)
+void BSTScatterTableBase_Rehash_BSNavmeshObstacleCoverDataArray(unsigned char* table)
 {
     typedef ScatterGrowSlot<uint64_t, 16> Slot;
     ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
@@ -1595,8 +1595,8 @@ void BSTScatterTableBase_Rehash_NavMeshObstacleCoverManager(unsigned char* table
         for (uint32_t remaining = oldCapacity; remaining--; ++slot) {
             if (slot->next) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, slot->key, 0);
-                BSTScatterTableKernel_SetAt_NavMeshObstacleCoverManager_2(table, entries, hash, slot->item);
+                BSCRC32_GenerateCRC_uint64(&hash, slot->key, 0);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_NiPointer_NavMeshObstacleCoverManager_2(table, entries, hash, slot->item);
             }
         }
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -1605,7 +1605,7 @@ void BSTScatterTableBase_Rehash_NavMeshObstacleCoverManager(unsigned char* table
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldEntries, false);
     }
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_NavMeshObstacleCoverManager
+}   // namespace ns_BSTScatterTableBase_Rehash_BSNavmeshObstacleCoverDataArray
 #pragma pop_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
 
@@ -1646,7 +1646,7 @@ void NiPointer_BSNavmeshObstacleCoverDataArray_Release(ObjectCollection* collect
 }   // namespace ns_NiPointer_BSNavmeshObstacleCoverDataArray_Release
 
 // @f4 0x140288700
-namespace ns_BSTScatterTableKernel_SetAt_NavMeshObstacleCoverManager_2 {
+namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_NiPointer_NavMeshObstacleCoverManager_2 {
 struct HashEntry
 {
     uint64_t key;
@@ -1663,10 +1663,10 @@ struct HashTable
     HashEntry* chainEnd;
 };
 
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_NavMeshObstacleCoverManager(HashTable* table, HashEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t key, uint32_t seed);
+extern HashEntry* BSTScatterTableKernel_GetNewEntry_BSNavmeshObstacleCoverDataArray(HashTable* table, HashEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-bool BSTScatterTableKernel_SetAt_NavMeshObstacleCoverManager_2(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_NiPointer_NavMeshObstacleCoverManager_2(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
 {
     bool inserted = false;
     if (entries) {
@@ -1676,9 +1676,9 @@ bool BSTScatterTableKernel_SetAt_NavMeshObstacleCoverManager_2(HashTable* table,
             bucket->next = table->chainEnd;
             --table->freeCount;
         } else {
-            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_NavMeshObstacleCoverManager(table, entries);
+            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSNavmeshObstacleCoverDataArray(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), entry, sizeof(*entry));
@@ -1697,10 +1697,10 @@ bool BSTScatterTableKernel_SetAt_NavMeshObstacleCoverManager_2(HashTable* table,
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_NavMeshObstacleCoverManager_2
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_NiPointer_NavMeshObstacleCoverManager_2
 
 // @f4 0x140288850
-namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_NiPointer_BSNavmeshObstacleCoverDataArray {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_NiPointer_NavMeshObstacleCoverManager_2 {
 struct HashMap
 {
     uint64_t unk00;
@@ -1710,49 +1710,49 @@ struct HashMap
     void* entries;  // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_NavMeshObstacleCoverManager(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_NavMeshObstacleCoverManager(HashMap* map);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_NiPointer_NavMeshObstacleCoverManager(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
+void BSTScatterTableBase_Rehash_BSNavmeshObstacleCoverDataArray(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_BSFixedString_NiPointer_BSNavmeshObstacleCoverDataArray(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_NiPointer_NavMeshObstacleCoverManager_2(HashMap* map, void** key, void** value)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_NavMeshObstacleCoverManager(map, map->entries, keyHash, key, value, &result))
-        BSTScatterTableBase_Rehash_NavMeshObstacleCoverManager(map);
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_NiPointer_NavMeshObstacleCoverManager(map, map->entries, keyHash, key, value, &result))
+        BSTScatterTableBase_Rehash_BSNavmeshObstacleCoverDataArray(map);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_NiPointer_BSNavmeshObstacleCoverDataArray
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_NiPointer_NavMeshObstacleCoverManager_2
 
 // @f4 0x1429bf400
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleCoverManager {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleCoverManager;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshObstacleCoverManager {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshObstacleCoverManager;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleCoverManager(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleCoverManager);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshObstacleCoverManager(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshObstacleCoverManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleCoverManager
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshObstacleCoverManager
 
 // @f4 0x1429bf410
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleCoverManager_2 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleCoverManager_2;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshObstacleCoverManager {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshObstacleCoverManager;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleCoverManager_2(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleCoverManager_2);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshObstacleCoverManager(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshObstacleCoverManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleCoverManager_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshObstacleCoverManager
 
 // @f4 0x1429bf420
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_NavMeshObstacleCoverManager {
 extern unsigned char EmptyIdentifierSC_NavMeshObstacleCoverManager[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_NavMeshObstacleCoverManager()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_NavMeshObstacleCoverManager, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_NavMeshObstacleCoverManager, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_NavMeshObstacleCoverManager
 
@@ -1803,19 +1803,19 @@ void init_bhkConvert_vHk2BSScaleSC_NavMeshObstacleCoverManager()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_NavMeshObstacleCoverManager
 
 // @f4 0x142b61be0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleCoverManager {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshObstacleCoverManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleCoverManager()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshObstacleCoverManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleCoverManager
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshObstacleCoverManager
 
 // @f4 0x142b61bf0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleCoverManager_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshObstacleCoverManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleCoverManager_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshObstacleCoverManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleCoverManager_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshObstacleCoverManager

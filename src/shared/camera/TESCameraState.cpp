@@ -123,14 +123,14 @@ void TransitionState::Begin()
 }   // namespace ns_TransitionState_Begin
 
 // @f4 0x14082eff0
-namespace ns_BSTSmartPointer_operator_assign_TESCameraState_2 {
+namespace ns_BSTSmartPointer_operator_assign_TESCameraState {
 struct RefCounted {
     virtual void Release(int flag);
     uint8_t unk08[8];
     volatile long refCount;
 };
 
-extern "C" RefCounted** BSTSmartPointer_operator_assign_TESCameraState_2(RefCounted** self, RefCounted** other)
+extern "C" RefCounted** BSTSmartPointer_operator_assign_TESCameraState(RefCounted** self, RefCounted** other)
 {
     RefCounted* incoming = *other;
     RefCounted* current = *self;
@@ -147,4 +147,4 @@ extern "C" RefCounted** BSTSmartPointer_operator_assign_TESCameraState_2(RefCoun
     }
     return self;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_TESCameraState_2
+}   // namespace ns_BSTSmartPointer_operator_assign_TESCameraState

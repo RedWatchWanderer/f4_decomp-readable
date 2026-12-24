@@ -9,8 +9,8 @@
 // @f4 0x140b325a0
 namespace ns_GameMenuBase_dtor {
 typedef void (*Callback2V)(uint64_t, uint64_t);
-extern uint8_t GameMenuBase_vftable[];
-extern uint8_t GameMenuBase_vftable_2[];
+extern uint8_t GameMenuBase_vftable_SWFToCodeFunctionHandler[];
+extern uint8_t GameMenuBase_vftable_BSInputEventUser[];
 extern void BSTArrayBase_dtor(uint64_t);
 extern void BSTArrayHeapAllocator_Deallocate(uint64_t);
 extern void BSTArrayHeapAllocator_dtor(uint64_t);
@@ -23,8 +23,8 @@ void GameMenuBase_dtor(uint64_t *argument1)
 {
   uint64_t *value1;
 
-  *argument1 = reinterpret_cast<uint64_t>(GameMenuBase_vftable);
-  argument1[2] = reinterpret_cast<uint64_t>(GameMenuBase_vftable_2);
+  *argument1 = reinterpret_cast<uint64_t>(GameMenuBase_vftable_SWFToCodeFunctionHandler);
+  argument1[2] = reinterpret_cast<uint64_t>(GameMenuBase_vftable_BSInputEventUser);
   if (*(char *)(argument1 + 0x1b) != '\0') {
     BSFixedString_dtor((uint64_t)(argument1 + 0x1a));
     *(uint8_t *)(argument1 + 0x1b) = 0;
@@ -84,7 +84,7 @@ struct ShaderFXArray {
     BSTArrayBase base;
 };
 
-struct GameMenuBase_140b326d0 {
+struct LocalGameMenuBase {
     char pad00[0x58];
     uint32_t uiMenuFlags;
     char pad5C[0x14];
@@ -94,9 +94,9 @@ struct GameMenuBase_140b326d0 {
 };
 
 // IMenu::IsMenuDisplayEnabled
-bool IMenu_IsMenuDisplayEnabled(const GameMenuBase_140b326d0* apMenu);
+bool IMenu_IsMenuDisplayEnabled(const LocalGameMenuBase* apMenu);
 
-void GameMenuBase_SetUpButtonBar(GameMenuBase_140b326d0* self, BSGFxShaderFXTarget& arParentObject, const char* apButtonBarPath, int aeColorType)
+void GameMenuBase_SetUpButtonBar(LocalGameMenuBase* self, BSGFxShaderFXTarget& arParentObject, const char* apButtonBarPath, int aeColorType)
 {
     self->uiMenuFlags |= 0x40000;
     BSGFxObject_make_unique_ptr_ButtonHintBar_BSGFxShaderFXTarget_char(self->spButtonBar, arParentObject, apButtonBarPath);
@@ -121,8 +121,8 @@ void GameMenuBase_SetUpButtonBar(GameMenuBase_140b326d0* self, BSGFxShaderFXTarg
 
 // @f4 0x140b327c0
 namespace ns_GameMenuBase_SetMenuHUDMode {
-extern "C" void BSFixedString_operator_assign_BSFixedString(void* self, void* other);
-extern "C" void BSFixedString_ctor_BSFixedString(void* self);
+extern "C" void BSFixedString_operator_assign(void* self, void* other);
+extern "C" void BSFixedString_ctor_2(void* self);
 extern "C" void SendHUDMessage_PushHudMode(void* self);
 
 struct Cls {
@@ -138,10 +138,10 @@ extern "C" void GameMenuBase_SetMenuHUDMode(Cls* self, void* other)
     uint8_t* sub = self->unkD0;
     if (sub[8] != 0) {
         if (sub != other) {
-            BSFixedString_operator_assign_BSFixedString(sub, other);
+            BSFixedString_operator_assign(sub, other);
         }
     } else {
-        BSFixedString_ctor_BSFixedString(sub);
+        BSFixedString_ctor_2(sub);
         sub[8] = 1;
     }
     if ((self->flags58 & 0x40) <= 0) {
@@ -564,23 +564,23 @@ void BSTOptional_HUDModeType_dtor(NiAVObject* apArg1)
 }   // namespace ns_BSTOptional_HUDModeType_dtor
 
 // @f4 0x140b32df0
-namespace ns_std_unique_ptr_operator_assign_unique_ptr_ButtonHintBar_default_delete_ButtonHintBar {
-struct _140b32df0_Base {
+namespace ns_std_unique_ptr_operator_assign_ButtonHintBar {
+struct Base {
     virtual void* ScalarDtor(uint32_t flags) = 0;
 };
 
-struct _140b32df0_Ptr {
-    _140b32df0_Base* p;
+struct Ptr {
+    Base* p;
 
     // src: reasoned name
-    _140b32df0_Ptr* __fastcall MoveAssign(_140b32df0_Ptr* rhs);
+    Ptr* __fastcall MoveAssign(Ptr* rhs);
 };
 
-_140b32df0_Ptr* __fastcall _140b32df0_Ptr::MoveAssign(_140b32df0_Ptr* rhs) {
+Ptr* __fastcall Ptr::MoveAssign(Ptr* rhs) {
     if (this != rhs) {
-        _140b32df0_Base* np = rhs->p;
+        Base* np = rhs->p;
         rhs->p = 0;
-        _140b32df0_Base* cur = p;
+        Base* cur = p;
         if (np != cur) {
             if (cur) {
                 cur->ScalarDtor(1);
@@ -590,17 +590,17 @@ _140b32df0_Ptr* __fastcall _140b32df0_Ptr::MoveAssign(_140b32df0_Ptr* rhs) {
     }
     return this;
 }
-}   // namespace ns_std_unique_ptr_operator_assign_unique_ptr_ButtonHintBar_default_delete_ButtonHintBar
+}   // namespace ns_std_unique_ptr_operator_assign_ButtonHintBar
 
 // @f4 0x140b32e40
 namespace ns_HUDModeType_operator_assign {
-void BSFixedString_operator_assign_BSFixedString(void*, void*);
+void BSFixedString_operator_assign(void*, void*);
 
 void* HUDModeType_operator_assign(void* apArg1, void* apArg2)
 {
     if (apArg1 != apArg2)
     {
-        BSFixedString_operator_assign_BSFixedString(apArg1, apArg2);
+        BSFixedString_operator_assign(apArg1, apArg2);
     }
     return apArg1;
 }
@@ -712,12 +712,12 @@ void BSTOptional_HUDModeType_ClearValue(NiAVObject* apArg1)
 // @f4 0x140b32f70
 namespace ns_BSTOptional_HUDModeType_Create {
 extern "C" {
-    void BSFixedString_ctor_BSFixedString(void* param);
+    void BSFixedString_ctor_2(void* param);
 }
 
 void BSTOptional_HUDModeType_Create(void* param) {
     if (param != nullptr) {
-        BSFixedString_ctor_BSFixedString(param);
+        BSFixedString_ctor_2(param);
     }
     ((uint8_t*)param)[8] = 1;
 }
@@ -745,8 +745,8 @@ void Object::BSTOptional_HUDModeType_DestructValue()
 
 // @f4 0x140b33060
 namespace ns_BSTOptional_HUDModeType_SetValue {
-void BSFixedString_ctor_BSFixedString();
-void BSFixedString_operator_assign_BSFixedString();
+void BSFixedString_ctor_2();
+void BSFixedString_operator_assign();
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BSTOptional_HUDModeType_SetValue(char* arg0, char* arg1)
@@ -754,11 +754,11 @@ void BSTOptional_HUDModeType_SetValue(char* arg0, char* arg1)
     uint8_t value1 = *reinterpret_cast<uint8_t*>((arg0 + 0x8));
     if (value1 != 0) {
         if (arg0 != arg1) {
-            BSFixedString_operator_assign_BSFixedString();
+            BSFixedString_operator_assign();
         }
         return;
     }
-    BSFixedString_ctor_BSFixedString();
+    BSFixedString_ctor_2();
     *reinterpret_cast<uint8_t*>((arg0 + 0x8)) = 1;
 }
 }   // namespace ns_BSTOptional_HUDModeType_SetValue

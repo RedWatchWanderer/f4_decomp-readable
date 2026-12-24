@@ -3,9 +3,13 @@
 #include <windows.h>
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
+#include <new>
+#include "havok_base.h"
+#include <xmmintrin.h>
+#include <emmintrin.h>
 
 // @f4 0x141ab9c30
-namespace ns_hkTrackerTypeTreeNode_isNamedType_void {
+namespace ns_hkTrackerTypeTreeNode_isNamedType {
 struct StateHolder
 {
     uint32_t state;
@@ -20,7 +24,7 @@ bool* hkTrackerTypeTreeNode_isNamedType(StateHolder* holder, bool* out)
         *out = false;
     return out;
 }
-}   // namespace ns_hkTrackerTypeTreeNode_isNamedType_void
+}   // namespace ns_hkTrackerTypeTreeNode_isNamedType
 
 // @f4 0x141ab9c60
 namespace ns_hkTrackerTypeTreeNode_isNamedType_char {
@@ -67,7 +71,7 @@ hkBool hkTrackerTypeTreeNode::isNamedType(char const* name) const
 }   // namespace ns_hkTrackerTypeTreeNode_isNamedType_char
 
 // @f4 0x141ab9cd0
-namespace ns_hkTrackerTypeTreeNode_dumpType_hkOstream {
+namespace ns_hkTrackerTypeTreeNode_dumpType {
 struct hkSubString { const char* m_start; const char* m_end; };
 hkOstream& operator<<(hkOstream&, const hkSubString&);
 class hkTrackerTypeTreeNode {
@@ -119,7 +123,7 @@ void hkTrackerTypeTreeNode::dumpType(hkOstream& stream) const
     case TYPE_INT_VALUE: stream << m_dimension; break;
     }
 }
-}   // namespace ns_hkTrackerTypeTreeNode_dumpType_hkOstream
+}   // namespace ns_hkTrackerTypeTreeNode_dumpType
 
 // @f4 0x141ab9fc0
 namespace ns_hkTrackerTypeTreeNode_ctor {
@@ -151,17 +155,36 @@ Object* hkTrackerTypeTreeNode_ctor(Object* apArg1, int apArg2)
 }   // namespace ns_hkTrackerTypeTreeNode_ctor
 
 // @f4 0x141ab9ff0
-namespace ns_hkTrackerTypeTreeNode_dumpType_hkTrackerTypeTreeNode_hkOstream {
-extern void hkOstream_operator_shl_hkOStream_2(uint64_t, uint64_t);
-extern void hkTrackerTypeTreeNode_dumpType_hkOstream(void);
+namespace ns_hkTrackerTypeTreeNode_dumpType_2 {
+extern void hkOstream_operator_shl_char_2(uint64_t, uint64_t);
+extern void hkTrackerTypeTreeNode_dumpType(void);
 
-void hkTrackerTypeTreeNode_dumpType_hkTrackerTypeTreeNode_hkOstream(int64_t argument1,uint64_t argument2)
+void hkTrackerTypeTreeNode_dumpType_2(int64_t argument1,uint64_t argument2)
 {
   if (argument1 == 0) {
-    hkOstream_operator_shl_hkOStream_2((uint64_t)(argument2), (uint64_t)("(Unknown)"));
+    hkOstream_operator_shl_char_2((uint64_t)(argument2), (uint64_t)("(Unknown)"));
     return;
   }
-  hkTrackerTypeTreeNode_dumpType_hkOstream();
+  hkTrackerTypeTreeNode_dumpType();
   return;
 }
-}   // namespace ns_hkTrackerTypeTreeNode_dumpType_hkTrackerTypeTreeNode_hkOstream
+}   // namespace ns_hkTrackerTypeTreeNode_dumpType_2
+
+// @f4 0x141aba010
+namespace ns_hkSubString_empty {
+struct Object;
+
+struct Object
+{
+    void* m0; // +0x0
+    void* m8; // +0x8
+};
+
+
+int hkSubString_empty(Object* apArg1)
+{
+    apArg1->m0 = 0;
+    apArg1->m8 = 0;
+    return 0;
+}
+}   // namespace ns_hkSubString_empty

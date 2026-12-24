@@ -10,7 +10,7 @@ class ID3D11Buffer;
 class ID3D11DeviceContext;
 class ID3D11InputLayout;
 
-extern char BSTScatterTableKernel_deadbeef_370[];
+extern char BSTScatterTableKernel_deadbeef_ID3D11InputLayout[];
 
 namespace BSGraphics {
 class RendererShadowState
@@ -86,7 +86,7 @@ public:
 
 
 BSGraphics::Context::Context()
-    : pDeferredContext(0), ShadowState(), LastDrawCallShadowState(), uiCurrentDynamicVertexBuffer(0), uiCurrentDynamicVertexBufferOffset(0), InputLayoutMap((void*)BSTScatterTableKernel_deadbeef_370), pParticleShaderInputLayout(0)
+    : pDeferredContext(0), ShadowState(), LastDrawCallShadowState(), uiCurrentDynamicVertexBuffer(0), uiCurrentDynamicVertexBufferOffset(0), InputLayoutMap((void*)BSTScatterTableKernel_deadbeef_ID3D11InputLayout), pParticleShaderInputLayout(0)
 {
 }
 }   // namespace ns_BSGraphics_Context_ctor

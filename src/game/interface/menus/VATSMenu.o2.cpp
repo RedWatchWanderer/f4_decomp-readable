@@ -55,92 +55,92 @@ void InitIdentityMatrix()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_VATSMenu
 
 // @f4 0x142a8c640
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_VATSMenu {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VATSMenu {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_VATSMenu();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VATSMenu();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_VATSMenu()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VATSMenu()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_VATSMenu);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VATSMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_VATSMenu
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VATSMenu
 
 // @f4 0x142a8c650
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_VATSMenu_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_VATSMenu {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_VATSMenu_2();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_VATSMenu();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_VATSMenu_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_VATSMenu()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_VATSMenu_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_VATSMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_VATSMenu_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_VATSMenu
 
 // @f4 0x142a8c660
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_VATSMenu_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_VATSMenu {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_VATSMenu_3();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_VATSMenu();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_VATSMenu_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_VATSMenu()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_VATSMenu_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_VATSMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_VATSMenu_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_VATSMenu
 
 // @f4 0x142a8c670
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_VATSMenu_4 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_VATSMenu {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_VATSMenu_4();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_VATSMenu();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_VATSMenu_4()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_VATSMenu()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_VATSMenu_4);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_VATSMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_VATSMenu_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_VATSMenu
 
 // @f4 0x142a8c680
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_VATSMenu_5 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_VATSMenu {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_VATSMenu_5();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_VATSMenu();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_VATSMenu_5()
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_VATSMenu()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_VATSMenu_5);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_VATSMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_VATSMenu_5
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_VATSMenu
 
 // @f4 0x142a8c690
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_VATSMenu_6 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_VATSMenu {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_VATSMenu_6();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_VATSMenu();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_VATSMenu_6()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_VATSMenu()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_VATSMenu_6);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_VATSMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_VATSMenu_6
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_VATSMenu
 
 // @f4 0x142a8c6a0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_VATSMenu_7 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_VATSMenu {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_VATSMenu_7();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_VATSMenu();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_VATSMenu_7()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_VATSMenu()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_VATSMenu_7);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_VATSMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_VATSMenu_7
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_VATSMenu
 
 // @f4 0x142a8c6b0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_VATSMenu_8 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_VATSMenu {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_VATSMenu_8();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_VATSMenu();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_VATSMenu_8()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_VATSMenu()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_VATSMenu_8);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_VATSMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_VATSMenu_8
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_VATSMenu
 
 // @f4 0x142a8c6c0
 namespace ns_init_BSAttachTechniques_AttachTechniqueM_VATSMenu {
@@ -179,11 +179,11 @@ void init_DEG_1_VATSMenu()
 // @f4 0x142a8c710
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_VATSMenu {
 extern unsigned char EmptyIdentifierSC_VATSMenu[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_VATSMenu()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_VATSMenu, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_VATSMenu, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_VATSMenu
 
@@ -207,7 +207,7 @@ void init_VATSMenuPrivate_PotentialTargets()
 // @f4 0x142a8c750
 namespace ns_init_VATSMenuPrivate_VATSMenuFactory {
 extern unsigned char VATSMenuPrivate_VATSMenuName[];
-extern void* BSTSingletonSDMBase_pinstanceS_26;
+extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern unsigned char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer[];
 
 void VATSMenuPrivate_StaticUpdate();
@@ -217,10 +217,10 @@ void UI_RegisterMenu(void*, void*, void (*)(), void (*)());
 
 void init_VATSMenuPrivate_VATSMenuFactory()
 {
-    if (BSTSingletonSDMBase_pinstanceS_26 == 0) {
-        BSTSingletonSDMBase_pinstanceS_26 = UI_ctor(BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
+    if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer == 0) {
+        BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
     }
-    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_26, VATSMenuPrivate_VATSMenuName, TMenuFactory_VATSMenu_VATSMenuPrivate_VATSMenuName_CreateMenu, VATSMenuPrivate_StaticUpdate);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, VATSMenuPrivate_VATSMenuName, TMenuFactory_VATSMenu_VATSMenuPrivate_VATSMenuName_CreateMenu, VATSMenuPrivate_StaticUpdate);
 }
 }   // namespace ns_init_VATSMenuPrivate_VATSMenuFactory
 
@@ -236,22 +236,22 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
-extern Setting bVATSMovementEvents_2;   // INISetting "bVATSMovementEvents:VATS"
+extern Setting bVATSMovementEvents;   // INISetting "bVATSMovementEvents:VATS"
 void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
 void atexit_bVATSMovementEvents();   // the setting's atexit destructor
 int atexit_atonexit(void (*apFunc)());   // atexit
 
 // Dynamic initializer of the INISetting "bVATSMovementEvents:VATS": registers it with the INISettingCollection.
-// src: STRING "bVATSMovementEvents:VATS" (the key of the setting at bVATSMovementEvents_2)
+// src: STRING "bVATSMovementEvents:VATS" (the key of the setting at bVATSMovementEvents)
 void InitINISetting_bVATSMovementEvents_VATS()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->Add(&bVATSMovementEvents_2);
-    etMemContextS_2 = uiSaved;
+    SettingT_INISettingCollection_pCollection->Add(&bVATSMovementEvents);
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_bVATSMovementEvents);
 }
 }   // namespace ns_init_bVATSMovementEvents
@@ -357,12 +357,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -374,76 +374,76 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VATSMenu
 
 // @f4 0x142bd1220
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_VATSMenu {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VATSMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_VATSMenu()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VATSMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_VATSMenu
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VATSMenu
 
 // @f4 0x142bd1230
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_VATSMenu_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_VATSMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_VATSMenu_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_VATSMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_VATSMenu_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_VATSMenu
 
 // @f4 0x142bd1240
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_VATSMenu_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_VATSMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_VATSMenu_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_VATSMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_VATSMenu_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_VATSMenu
 
 // @f4 0x142bd1250
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_VATSMenu_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_VATSMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_VATSMenu_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_VATSMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_VATSMenu_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_VATSMenu
 
 // @f4 0x142bd1260
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_VATSMenu_5 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_VATSMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_VATSMenu_5()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_VATSMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_VATSMenu_5
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_VATSMenu
 
 // @f4 0x142bd1270
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_VATSMenu_6 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_VATSMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_VATSMenu_6()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_VATSMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_VATSMenu_6
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_VATSMenu
 
 // @f4 0x142bd1280
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_VATSMenu_7 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_VATSMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_VATSMenu_7()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_VATSMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_VATSMenu_7
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_VATSMenu
 
 // @f4 0x142bd1290
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_VATSMenu_8 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_VATSMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_VATSMenu_8()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_VATSMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_VATSMenu_8
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_VATSMenu
 
 // @f4 0x142bd12a0
 namespace ns_atexit_UserEvents_QApplyCritical_ApplyCriticalStr {
@@ -460,9 +460,9 @@ namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_VATSMenu {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char AttachTechniqueM_at_8_VATSMenu;
-void BSTScatterTableBase_dtor_BGSAttachTechniques_2(void *object);
+void BSTScatterTableBase_dtor_BSAttachTechniques(void *object);
 
-void atexit_BSAttachTechniques_AttachTechniqueM_VATSMenu() { BSTScatterTableBase_dtor_BGSAttachTechniques_2(&AttachTechniqueM_at_8_VATSMenu); }
+void atexit_BSAttachTechniques_AttachTechniqueM_VATSMenu() { BSTScatterTableBase_dtor_BSAttachTechniques(&AttachTechniqueM_at_8_VATSMenu); }
 }   // namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_VATSMenu
 
 // @f4 0x142bd12c0
@@ -661,12 +661,12 @@ public:
 };
 
 // The INI setting "bVATSMovementEvents:VATS".
-extern SettingT<INISettingCollection> bVATSMovementEvents_2;
+extern SettingT<INISettingCollection> bVATSMovementEvents;
 
 // Exit-time destructor of the INI setting "bVATSMovementEvents:VATS".  src: STRING "bVATSMovementEvents:VATS" (the setting's key)
 void DestroyINISetting_bVATSMovementEvents_VATS()
 {
-    bVATSMovementEvents_2.~SettingT();
+    bVATSMovementEvents.~SettingT();
 }
 }   // namespace ns_atexit_bVATSMovementEvents
 
@@ -709,11 +709,11 @@ public:
 };
 
 // The game setting "fVATSAPCostWeaponThrown".
-extern SettingT<GameSettingCollection> fVATSAPCostWeaponThrown_2;
+extern SettingT<GameSettingCollection> fVATSAPCostWeaponThrown;
 
 // Exit-time destructor of the game setting "fVATSAPCostWeaponThrown".  src: STRING "fVATSAPCostWeaponThrown" (the setting's key)
 void DestroyGameSetting_fVATSAPCostWeaponThrown()
 {
-    fVATSAPCostWeaponThrown_2.~SettingT();
+    fVATSAPCostWeaponThrown.~SettingT();
 }
 }   // namespace ns_atexit_fVATSAPCostWeaponThrown

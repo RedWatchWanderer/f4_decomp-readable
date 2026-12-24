@@ -254,8 +254,8 @@ public:
     class GeometryHash
     {
     public:
-        long long Scaleform_HashSetBase_findIndexCore_Scaleform_GFx_FontGlyphPacker_GlyphGeometryKey_u_int64(const GlyphGeometryKey& key, size_t hashValue) const;
-        void Scaleform_HashSetBase_add_GFx_FontGlyphPacker(void* pmemAddr, const NodeRef& key, size_t hashValue);
+        long long Scaleform_HashSetBase_findIndexCore_FontGlyphPacker(const GlyphGeometryKey& key, size_t hashValue) const;
+        void Scaleform_HashSetBase_add_FontGlyphPacker(void* pmemAddr, const NodeRef& key, size_t hashValue);
 
         const Entry& E(size_t index) const { return ((const Entry*)(pTable + 1))[index]; }
 
@@ -264,7 +264,7 @@ public:
             if (pTable == 0)
                 return -1;
             size_t hashValue = GlyphGeometryKey()(key) & pTable->SizeMask;
-            return Scaleform_HashSetBase_findIndexCore_Scaleform_GFx_FontGlyphPacker_GlyphGeometryKey_u_int64(key, hashValue);
+            return Scaleform_HashSetBase_findIndexCore_FontGlyphPacker(key, hashValue);
         }
         const HashNode* GetAlt(const GlyphGeometryKey& key) const
         {
@@ -281,7 +281,7 @@ public:
         void Add(const GlyphGeometryKey& key, const unsigned& value)
         {
             NodeRef e(key, value);
-            Scaleform_HashSetBase_add_GFx_FontGlyphPacker(this, e, e.GetHash());
+            Scaleform_HashSetBase_add_FontGlyphPacker(this, e, e.GetHash());
         }
         TableType* pTable;
     };
@@ -309,9 +309,9 @@ public:
     T*     Data;
     size_t Size;
     size_t Policy;
-    void Scaleform_ArrayData_PushBack_Scaleform_GFx_FontGlyphPacker_GlyphInfo(const T& val);
+    void Scaleform_ArrayData_PushBack_FontGlyphPacker(const T& val);
     size_t GetSize() const { return Size; }
-    void PushBack(const T& val) { Scaleform_ArrayData_PushBack_Scaleform_GFx_FontGlyphPacker_GlyphInfo(val); }
+    void PushBack(const T& val) { Scaleform_ArrayData_PushBack_FontGlyphPacker(val); }
 };
 
 template<class T, int SID, class P>

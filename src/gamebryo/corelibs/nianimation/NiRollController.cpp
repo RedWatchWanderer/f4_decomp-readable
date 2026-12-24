@@ -10,7 +10,7 @@
 namespace ns_NiRollController_CreateClone {
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
 void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 
@@ -22,8 +22,8 @@ public:
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -180,15 +180,15 @@ struct NiRollController {
 extern int MemoryManager_Instance_uiinitFence;
 extern int8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t NiRollController_vftable[];
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 void NiTimeController_ctor(void*) throw();
 void MemoryManager_UpdateInitState(void*, void*) throw();
 void* MemoryManager_Allocate(void*, size_t, uint32_t, bool) throw();
 
 struct ContextGuard {
     int saved;
-    ContextGuard(int value) { saved = etMemContextS_2; etMemContextS_2 = value; }
-    ~ContextGuard() { etMemContextS_2 = saved; }
+    ContextGuard(int value) { saved = etMemContextS; etMemContextS = value; }
+    ~ContextGuard() { etMemContextS = saved; }
 };
 
 void* NiRollController_CreateObject()
@@ -595,3 +595,18 @@ bool NiRollController_TargetIsRequiredType(Object* object)
     return false;
 }
 }   // namespace ns_NiRollController_TargetIsRequiredType
+
+// @f4 0x142af1bd0
+namespace ns_init_NiRollController_ms_RTTI {
+struct TypeRegistration;
+struct TypeInfo;
+extern TypeRegistration NiRollController_ms_RTTI;
+extern TypeInfo NiFloatController_ms_RTTI;
+void NiRTTI_ctor(TypeRegistration* registration, const char* name, TypeInfo* info);
+
+// Registers the NiRollController type by name.  src: STRING "NiRollController"
+void init_NiRollController_ms_RTTI()
+{
+    NiRTTI_ctor(&NiRollController_ms_RTTI, "NiRollController", &NiFloatController_ms_RTTI);
+}
+}   // namespace ns_init_NiRollController_ms_RTTI

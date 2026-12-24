@@ -44,12 +44,12 @@ struct Arg1
 };
 
 void NiObject_CopyMembers();
-void BSFixedString_operator_assign_BSFixedString(void*, void*);
+void BSFixedString_operator_assign(void*, void*);
 
 void NiPSysModifier_CopyMembers(Object* apThis, Arg1* apArg1)
 {
 	NiObject_CopyMembers();
-	BSFixedString_operator_assign_BSFixedString(&apArg1->k10, &apThis->k10);
+	BSFixedString_operator_assign(&apArg1->k10, &apThis->k10);
 	apArg1->u18 = apThis->u18;
 	unsigned char v0 = apThis->u28;
 	apArg1->u28 = (unsigned char)v0;
@@ -87,7 +87,7 @@ inline void StreamRead(NiStream* stream, void* value, size_t bytes)
 }
 
 void NiStream_ReadLinkID(NiStream* stream);
-void NiPoint3_LoadBinary_NiStream(NiPoint3* point, NiStream* stream);
+void NiPoint3_LoadBinary(NiPoint3* point, NiStream* stream);
 struct NiFixedString
 {
 	const char* data;
@@ -403,7 +403,7 @@ void NiPSysModifier_SetSystemPointer(C* self, void* value)
 
 // @f4 0x141c65080
 namespace ns_NiPSysModifier_ProcessClone {
-class NiObject_141c65080
+class LocalNiObject
 {
 public:
     virtual void Unknown000();
@@ -450,13 +450,13 @@ public:
     virtual void Unknown148();
     virtual void Unknown150();
     virtual void Unknown158();
-    virtual void SetEmitterObject(NiObject_141c65080* object);   // 0x160
+    virtual void SetEmitterObject(LocalNiObject* object);   // 0x160
 };
 
 struct CloneEntry
 {
     void* key;                          // 0x00
-    NiObject_141c65080* value;          // 0x08
+    LocalNiObject* value;          // 0x08
     CloneEntry* next;         // 0x10
 };
 
@@ -470,7 +470,7 @@ struct CloningProcess
     CloneEntry* entries;      // 0x28
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, void* key, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 
 static inline CloneEntry* Find(CloningProcess* map, CloneEntry* entries, uint32_t hash, void* key)
 {
@@ -494,10 +494,10 @@ static inline CloneEntry* Find(CloningProcess* map, CloneEntry* entries, uint32_
     return result;
 }
 
-static inline bool GetAt(CloningProcess* map, void* key, NiObject_141c65080*& value)
+static inline bool GetAt(CloningProcess* map, void* key, LocalNiObject*& value)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, key, 0);
     CloneEntry* entry = Find(map, map->entries, hash, key);
     if (!entry)
         return false;
@@ -510,7 +510,7 @@ class NiPSysEmitter
 {
 public:
     char pad00[0x20];
-    NiObject_141c65080* emitterObject;  // 0x20
+    LocalNiObject* emitterObject;  // 0x20
 
     void NiPSysModifier_ProcessClone(CloningProcess* cloning);
 };
@@ -521,16 +521,16 @@ void NiObject_ProcessClone(NiPSysEmitter* emitter, CloningProcess* cloning);
 void NiPSysEmitter::NiPSysModifier_ProcessClone(CloningProcess* cloning)
 {
     NiObject_ProcessClone(this, cloning);
-    NiObject_141c65080* clone = 0;
+    LocalNiObject* clone = 0;
     GetAt(cloning, this, clone);
-    NiObject_141c65080* destination = clone;
+    LocalNiObject* destination = clone;
     GetAt(cloning, emitterObject, clone);
     destination->SetEmitterObject(clone);
 }
 }   // namespace ns_NiPSysModifier_ProcessClone
 
 // @f4 0x141c65180
-namespace ns_NiPSysModifier_ctor_void {
+namespace ns_NiPSysModifier_ctor {
 struct Member10
 {
 	char data[0x8];
@@ -548,22 +548,22 @@ struct Object
 };
 void NiObject_ctor(Object* apThis);
 extern void* NiPSysModifier_vftable[];
-void BSFixedString_ctor_void(void* apThis);
+void BSFixedString_ctor(void* apThis);
 
-Object* NiPSysModifier_ctor_void(Object* apThis)
+Object* NiPSysModifier_ctor(Object* apThis)
 {
 	NiObject_ctor(apThis);
 	apThis->pVtable = NiPSysModifier_vftable;
-	BSFixedString_ctor_void(&apThis->k10);
+	BSFixedString_ctor(&apThis->k10);
 	apThis->u18 = 0xbb8;
 	apThis->u20 = 0;
 	apThis->u28 = 1;
 	return apThis;
 }
-}   // namespace ns_NiPSysModifier_ctor_void
+}   // namespace ns_NiPSysModifier_ctor
 
 // @f4 0x141c651d0
-namespace ns_NiPSysModifier_ctor_BSFixedString_u_int {
+namespace ns_NiPSysModifier_ctor_BSFixedString {
 // vftable of NiPSysModifier.  src: RTTI
 extern const void* const NiPSysModifier_vftable[];
 
@@ -571,8 +571,8 @@ struct FixedString {
     const char* data;
 };
 // BSFixedString constructor and assignment from a C string.
-void BSFixedString_ctor_void(FixedString* string);
-void BSFixedString_operator_assign_BSFixedString(FixedString* string, const char* text);
+void BSFixedString_ctor(FixedString* string);
+void BSFixedString_operator_assign(FixedString* string, const char* text);
 
 // Stand-in for NiPSysModifier.
 struct ParticleModifier {
@@ -584,24 +584,24 @@ struct ParticleModifier {
     void* target;                // 20
     bool active;                 // 28
 
-    ParticleModifier* NiPSysModifier_ctor_BSFixedString_u_int(const char* name, uint32_t order);
+    ParticleModifier* NiPSysModifier_ctor_BSFixedString(const char* name, uint32_t order);
 };
 // NiObject constructor.
 void NiObject_ctor(ParticleModifier* object);
 
 // src: RTTI - NiPSysModifier constructor (name, order).
-ParticleModifier* ParticleModifier::NiPSysModifier_ctor_BSFixedString_u_int(const char* modifierName, uint32_t modifierOrder)
+ParticleModifier* ParticleModifier::NiPSysModifier_ctor_BSFixedString(const char* modifierName, uint32_t modifierOrder)
 {
     NiObject_ctor(this);
     vftable = NiPSysModifier_vftable;
-    BSFixedString_ctor_void(&name);
+    BSFixedString_ctor(&name);
     order = modifierOrder;
     target = NULL;
     active = true;
-    BSFixedString_operator_assign_BSFixedString(&name, modifierName);
+    BSFixedString_operator_assign(&name, modifierName);
     return this;
 }
-}   // namespace ns_NiPSysModifier_ctor_BSFixedString_u_int
+}   // namespace ns_NiPSysModifier_ctor_BSFixedString
 
 // @f4 0x141c65250
 namespace ns_NiPSysModifier_dtor {
@@ -687,11 +687,11 @@ struct Object
     unsigned char m10; // +0x10
 };
 
-void BSFixedString_operator_assign_BSFixedString(void*);
+void BSFixedString_operator_assign(void*);
 
 void NiPSysModifier_SetName(Object* apArg1)
 {
-    BSFixedString_operator_assign_BSFixedString(&apArg1->m10);
+    BSFixedString_operator_assign(&apArg1->m10);
 }
 }   // namespace ns_NiPSysModifier_SetName
 

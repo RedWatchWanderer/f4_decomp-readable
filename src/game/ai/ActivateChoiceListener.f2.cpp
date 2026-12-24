@@ -193,7 +193,7 @@ public:
   }
 };
 
-extern ViewCasterBase *BSTSingletonSDMBase_pinstanceS_58;
+extern ViewCasterBase *BSTSingletonSDMBase_pinstanceS_ViewCaster;
 extern Actor *pPlayer_2;
 
 class IMultiActivateUser;
@@ -222,7 +222,7 @@ public:
 
 // src: PC_PDB_2019 0x1408329a0
 void ActivateChoiceListener::PopulateData(MultiActivateManager::BUTTON_INDEX aIndex, MultiActivateManager::ButtonInfo &aData) {
-  NiPointer<TESObjectREFR> sppickRef(BSTSingletonSDMBase_pinstanceS_58->QActivatePickRef());
+  NiPointer<TESObjectREFR> sppickRef(BSTSingletonSDMBase_pinstanceS_ViewCaster->QActivatePickRef());
   if (sppickRef) {
     if (ActivateChoiceListA.size() != 0) {
       BGSObjectInstance pickRefInstance(sppickRef, 0);
@@ -365,7 +365,7 @@ class BGSEntryPointFunctionData;
 extern unsigned short BGSEntryPointFunctionData_GetID(const BGSEntryPointFunctionData *self) throw();
 extern BGSPerk *BGSEntryPointFunctionData_GetParentPerk(const BGSEntryPointFunctionData *self) throw();
 
-extern ViewCasterBase *BSTSingletonSDMBase_pinstanceS_58;
+extern ViewCasterBase *BSTSingletonSDMBase_pinstanceS_ViewCaster;
 extern TESObjectREFR *pPlayer_2;
 
 class BGSEntryPointFunctionData {
@@ -416,7 +416,7 @@ template <class T> NiPointer<T>::NiPointer(const BSPointerHandle<T, BSUntypedPoi
 
 // src: PC_PDB_2019 0x140832b40
 void ActivateChoiceListener::OnButtonRelease(MultiActivateManager::BUTTON_INDEX aIndex) {
-  NiPointer<TESObjectREFR> sppickRef(BSTSingletonSDMBase_pinstanceS_58->QActivatePickRef());
+  NiPointer<TESObjectREFR> sppickRef(BSTSingletonSDMBase_pinstanceS_ViewCaster->QActivatePickRef());
   if (sppickRef) {
     unsigned int uiIndex = SkipDefaultChoice == 0.0f ? aIndex - 1 : aIndex;
     if (aIndex == 0 && SkipDefaultChoice == 0.0f) {

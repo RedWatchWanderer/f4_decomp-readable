@@ -81,11 +81,11 @@ struct Owner_1414a59a0
 };
 
 void Json_StyledWriter_writeIndent(Owner_1414a59a0* owner, const char* value);
-void std_basic_string_char_std_char_traits_char_std_allocator_char_append_jsoncpp(void* text, const char* value, size_t pos, size_t count);
+void std_basic_string_char_std_char_traits_char_std_allocator_char_append_basic_string(void* text, const char* value, size_t pos, size_t count);
 
 void Json_StyledWriter_writeWithIndent(Owner_1414a59a0* owner, const char* value)
 {
     Json_StyledWriter_writeIndent(owner, value);
-    std_basic_string_char_std_char_traits_char_std_allocator_char_append_jsoncpp(owner->text, value, 0, (size_t)-1);
+    std_basic_string_char_std_char_traits_char_std_allocator_char_append_basic_string(owner->text, value, 0, (size_t)-1);
 }
 }   // namespace ns_Json_StyledWriter_writeWithIndent

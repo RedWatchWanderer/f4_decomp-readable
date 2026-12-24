@@ -4,7 +4,7 @@
 #include "havok_base.h"
 
 // @f4 0x141ebc6b0
-namespace ns_hclSimpleMeshBoneDeformOperator_ctor_void {
+namespace ns_hclSimpleMeshBoneDeformOperator_ctor_hclSimpleMeshBoneDeformOperatorCpu {
 // src: PC_PDB_2019 0x141ebc6b0
 
 struct hkStringPtr {
@@ -53,7 +53,7 @@ hclSimpleMeshBoneDeformOperator::hclSimpleMeshBoneDeformOperator(int)
 {
     hkStringPtr_operator_assign_char(&m_name, "Mesh Bone Deform");
 }
-}   // namespace ns_hclSimpleMeshBoneDeformOperator_ctor_void
+}   // namespace ns_hclSimpleMeshBoneDeformOperator_ctor_hclSimpleMeshBoneDeformOperatorCpu
 
 // @f4 0x141ebc730
 namespace ns_hclSimpleMeshBoneDeformOperator_spuElfsSupported {

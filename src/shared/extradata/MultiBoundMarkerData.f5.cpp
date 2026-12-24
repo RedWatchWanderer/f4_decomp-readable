@@ -94,13 +94,13 @@ struct MemoryManager {
     return &MemoryManager_Instance_cbuffer;
   }
 };
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct AutoMemContext {
   unsigned previous;
-  explicit AutoMemContext(unsigned current) : previous(etMemContextS_2) {
-    etMemContextS_2 = current;
+  explicit AutoMemContext(unsigned current) : previous(etMemContextS) {
+    etMemContextS = current;
   }
-  ~AutoMemContext() { etMemContextS_2 = previous; }
+  ~AutoMemContext() { etMemContextS = previous; }
 };
 
 extern NiMatrix3 NiMatrix3_IDENTITY;

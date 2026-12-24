@@ -419,7 +419,7 @@ public:
 };
 
 extern float AITimer_fTimer;            // current AI time
-extern const NiPoint3 NiPoint3_ZERO_2;   // NiPoint3::ZERO
+extern const NiPoint3 NiPoint3_ZERO;   // NiPoint3::ZERO
 extern const float DEG_1_CombatViewController;      // DEG_1 (one degree in radians)
 extern SettingT<GameSettingCollection> fCombatViewDistanceThreshold;
 extern SettingT<GameSettingCollection> fCombatViewTargetLastSeenTimeLimit;
@@ -476,7 +476,7 @@ void CombatViewControllerStandard::Update()
         }
         else
         {
-            NiPoint3 targetLocation = NiPoint3_ZERO_2;
+            NiPoint3 targetLocation = NiPoint3_ZERO;
             AITimeStamp lastSeenTime = pCombatController->pCombatState->TargetLastSeenTime;
             if (AITimer_fTimer - lastSeenTime.fTimeStamp < fCombatViewTargetLastSeenTimeLimit.uValue.f
                 && pCombatController->pCombatState->GetTargetLastVisibleLocation(targetLocation)

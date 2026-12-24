@@ -119,22 +119,22 @@ struct SampleFilter {
 };
 struct FarthestFilter { NiPoint3*& farthest; };
 // ConditionalRemove receives each set of captures by address.
-extern void BSTArray_ConditionalRemove_lambda_65388e11_bool(WaterSamples*, const SampleFilter&, bool);
-extern void BSTArray_ConditionalRemove_lambda_aa0ff58c_bool(WaterSamples*, const FarthestFilter&, bool);
-extern void EndSoundsIfPlaying_void(); // EndSoundsIfPlaying
+extern void BSTArray_ConditionalRemove_lambda_65388e11(WaterSamples*, const SampleFilter&, bool);
+extern void BSTArray_ConditionalRemove_lambda_aa0ff58c(WaterSamples*, const FarthestFilter&, bool);
+extern void EndSoundsIfPlaying(); // EndSoundsIfPlaying
 
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
     unsigned previous;
-    MemoryContext(unsigned context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContext() { etMemContextS_2 = previous; }
+    MemoryContext(unsigned context) : previous(etMemContextS) { etMemContextS = context; }
+    ~MemoryContext() { etMemContextS = previous; }
 };
 extern TES* tes_2;
 extern bool bExtWaterAudEnabled;
 extern unsigned uiWaterAudioAxisSamplePoints_uValue_str, uiCurrXSample, uiCurrYSample, uiWaterAudioSamplePointsToUse_uValue_str;
 extern WaterSamples WaterPointsA;
 extern BGSSoundDescriptorForm* pLastAutowaterSound;
-extern NiPoint3 LastPosition_2;
+extern NiPoint3 LastPosition;
 extern BSSoundHandle hAWSound, hAWSound2D;
 extern unsigned short uiWaterAudioAmbientAttenuation_uValue_str;
 extern float fWaterAudioFadeInSeconds_uValue_str;
@@ -145,7 +145,7 @@ void BGSWaterAudio::UpdateExteriorAutoWaterAudio()
     MemoryContext context(0x2f);
     TESWorldSpace* world = tes_2->GetWorldSpace();
     if (!bExtWaterAudEnabled || tes_2->pInteriorCell || !world) {
-        EndSoundsIfPlaying_void();
+        EndSoundsIfPlaying();
         return;
     }
 
@@ -181,7 +181,7 @@ void BGSWaterAudio::UpdateExteriorAutoWaterAudio()
                 WaterPointsA.Add(samplePoint);
 
             if (pLastAutowaterSound != sound) {
-                EndSoundsIfPlaying_void();
+                EndSoundsIfPlaying();
                 pLastAutowaterSound = sound;
             }
         }
@@ -192,10 +192,10 @@ void BGSWaterAudio::UpdateExteriorAutoWaterAudio()
             float fmaxSqrDist = FLT_MIN;
             float fsqWaterRadius = radius * radius;
             SampleFilter filter = { listener, fmaxSqrDist, pmaxPnt, waterLocation, fsqWaterRadius };
-            BSTArray_ConditionalRemove_lambda_65388e11_bool(&WaterPointsA, filter, true);
+            BSTArray_ConditionalRemove_lambda_65388e11(&WaterPointsA, filter, true);
             if (pmaxPnt && WaterPointsA.size > uiWaterAudioSamplePointsToUse_uValue_str) {
                 FarthestFilter remove = { pmaxPnt };
-                BSTArray_ConditionalRemove_lambda_aa0ff58c_bool(&WaterPointsA, remove, false);
+                BSTArray_ConditionalRemove_lambda_aa0ff58c(&WaterPointsA, remove, false);
             }
             waterLocation *= 1.0f / count;
 
@@ -205,7 +205,7 @@ void BGSWaterAudio::UpdateExteriorAutoWaterAudio()
                 float distance = BSAudioManager_QInstance().GetListenerDistance(waterLocation);
                 BSAudioManager_QInstance().GetSoundHandle(direct, sound->descriptor, distance, 1, nullptr);
             } else {
-                waterLocation += LastPosition_2;
+                waterLocation += LastPosition;
                 waterLocation *= 0.5f;
             }
 
@@ -218,7 +218,7 @@ void BGSWaterAudio::UpdateExteriorAutoWaterAudio()
 
             direct.SetPosition(waterLocation);
             ambient.SetPosition(waterLocation);
-            LastPosition_2 = waterLocation;
+            LastPosition = waterLocation;
             float volume = float(WaterPointsA.size) / (2 * uiWaterAudioAxisSamplePoints_uValue_str);
             ambient.SetVolume(volume);
             direct.SetVolume(1.0f - volume);
@@ -227,7 +227,7 @@ void BGSWaterAudio::UpdateExteriorAutoWaterAudio()
             if (!ambient.IsPlaying())
                 ambient.FadeInPlay(BSAudioUtil::ClampFadeTimeSeconds(fWaterAudioFadeInSeconds_uValue_str));
         } else {
-            EndSoundsIfPlaying_void();
+            EndSoundsIfPlaying();
         }
     }
 

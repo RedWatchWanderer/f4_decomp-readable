@@ -106,7 +106,7 @@ struct FlexParams {
     float mRadius;
 };
 struct FlexSolver;
-extern const char string_115[], string_116[];
+extern const char str_NVFlex_Simulation_updateCollisionGeometr[], str_Collect_Havok_Ids[];
 namespace NVFlex {
 namespace timer { class CPU; }
 template<class Clock> class Timer {
@@ -138,7 +138,7 @@ public:
 };
 // src: PC_PDB_2019 0x14026c720
 void Simulation::updateCollisionGeometryCache(float) throw() {
-    Timer<timer::CPU> t(string_115);
+    Timer<timer::CPU> t(str_NVFlex_Simulation_updateCollisionGeometr);
     const hknpBSWorld* world = getHavokWorld();
     if (world) {
         BodyArray bodiesToCache;
@@ -151,7 +151,7 @@ void Simulation::updateCollisionGeometryCache(float) throw() {
                 simAabb16 = bounds;
             }
             {
-                Timer<timer::CPU> t2(string_116);
+                Timer<timer::CPU> t2(str_Collect_Havok_Ids);
                 hknpBodyManager::BodyIterator it = world->getBodyIterator();
                 for (; it.m_bodyIndex != -1; it.next()) {
                     const hknpBody& body = it.m_bodyManager.m_bodies[it.m_bodyIndex];

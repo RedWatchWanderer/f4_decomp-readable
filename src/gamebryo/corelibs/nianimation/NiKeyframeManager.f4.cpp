@@ -251,12 +251,12 @@ inline MemoryManager& GetMemoryManager()
 }
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -283,7 +283,7 @@ NiObject* NiKeyframeManager::CreateObject()
 }   // namespace ns_NiKeyframeManager_CreateObject
 
 // @f4 0x141c3b5a0
-namespace ns_NiKeyframeManager_Add_char_char_u_int {
+namespace ns_NiKeyframeManager_Add_char {
 // The engine's reference-counted base: a private stand-in.
 // src: PDB 1.10.155 (class name, member names)
 class NiRefObject
@@ -404,10 +404,10 @@ bool NiKeyframeManager::Add(const char* pcSequenceFile, const char* pcSequenceNa
     m_kMap.SetAt(pcName, spSequence);
     return true;
 }
-}   // namespace ns_NiKeyframeManager_Add_char_char_u_int
+}   // namespace ns_NiKeyframeManager_Add_char
 
 // @f4 0x141c3be70
-namespace ns_NiTStringTemplateMap_SetAt_char_NiPointer_NiSequence {
+namespace ns_NiTStringTemplateMap_SetAt_NiPointer {
 // src: Gamebryo (NiPointer: an intrusive smart pointer)
 template <class T>
 class NiPointer
@@ -520,10 +520,10 @@ void NiTStringTemplateMap<TPARENT, TVAL>::SetAt(const char* pcKey, TVAL val)
 
 template void NiTStringTemplateMap<NiTPointerMap<const char*, NiPointer<NiSequence> >, NiPointer<NiSequence> >::SetAt(
     const char* pcKey, NiPointer<NiSequence> val);
-}   // namespace ns_NiTStringTemplateMap_SetAt_char_NiPointer_NiSequence
+}   // namespace ns_NiTStringTemplateMap_SetAt_NiPointer
 
 // @f4 0x141c3c050
-namespace ns_NiTStringTemplateMap_SetValue_NiKeyframeManager {
+namespace ns_NiTStringTemplateMap_SetValue_NiPointer {
 // NiTStringTemplateMap<NiTPointerMap<const char*, NiPointer<NiSequence>>, NiPointer<NiSequence>>::SetValue
 // src: PC_PDB_2019 0x141c3c050
 // src: New Vegas twin NiTStringTemplateMap::SetValue (fnv_decomp staging/blk_00e80000_o2.cpp), CC0
@@ -631,4 +631,4 @@ void NiTStringTemplateMap<TPARENT, TVAL>::SetValue(NiTMapItem<const char*, TVAL>
 }
 
 template void NiTStringTemplateMap<NiTPointerMap<const char*, NiPointer<NiSequence> >, NiPointer<NiSequence> >::SetValue(NiTMapItem<const char*, NiPointer<NiSequence> >*, const char*, NiPointer<NiSequence>);
-}   // namespace ns_NiTStringTemplateMap_SetValue_NiKeyframeManager
+}   // namespace ns_NiTStringTemplateMap_SetValue_NiPointer

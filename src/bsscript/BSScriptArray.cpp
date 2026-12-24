@@ -175,7 +175,7 @@ void Node::BSScript_Array_PreSave(SaveVisitor* visitor) {
 namespace ns_BSScript_Array_SaveArray {
 typedef void (*Callback)(__int64, __int64, int);
 extern unsigned char BSScript_Internal_CachedErrorMessageImpl_lambda_b13012d6_vftable[];
-void BSFixedString_ctor_void(__int64);
+void BSFixedString_ctor(__int64);
 void BSFixedString_dtor(__int64);
 unsigned char BSScript_Variable_WriteVariable(__int64, __int64, __int64);
 void BSScript_ICachedErrorMessage_ctor(__int64);
@@ -221,7 +221,7 @@ int BSScript_Array_SaveArray(__int64 obj, __int64 value, __int64 value2, __int64
         value7 = (__int64)&locals.fifth;
         locals.fourth = value6;
         locals.third = (__int64)BSScript_Internal_CachedErrorMessageImpl_lambda_b13012d6_vftable;
-        BSFixedString_ctor_void(value7);
+        BSFixedString_ctor(value7);
         ((Callback)*(__int64*)((char*)*(__int64*)obj2 + 0x1e8))(obj2, (__int64)&locals.third, 2);
         BSFixedString_dtor((__int64)&locals.fifth);
         BSScript_ICachedErrorMessage_dtor((__int64)&locals.third);
@@ -475,7 +475,7 @@ unsigned int BSScript::Array::CountRefsToRef(unsigned __int64 auiRef, BSTScrapSe
 }   // namespace ns_BSScript_Array_CountRefsToRef
 
 // @f4 0x142718b60
-namespace ns_lambda_b13012d6_operator_call {
+namespace ns_BSScriptArray_lambda_b13012d6_operator_call {
 int FormatTextBuffer(char* buffer, unsigned __int64 size, const char* format, ...);
 
 // A string handle owned by the engine, assigned from a C string.
@@ -509,7 +509,7 @@ struct ArrayRecord {
 
 // Builds the message reported when one element of an array cannot be written to
 // the save game: the element index on the array's address.
-void lambda_b13012d6_operator_call(ArrayRecord* record, BSFixedString* message)
+void BSScriptArray_lambda_b13012d6_operator_call(ArrayRecord* record, BSFixedString* message)
 {
     unsigned __int64 elementId = record->source->vtbl->getElementId(record->source, record->formId);
     char text[0x400];
@@ -517,10 +517,10 @@ void lambda_b13012d6_operator_call(ArrayRecord* record, BSFixedString* message)
                      record->array->size, elementId);
     *message = text;
 }
-}   // namespace ns_lambda_b13012d6_operator_call
+}   // namespace ns_BSScriptArray_lambda_b13012d6_operator_call
 
 // @f4 0x142718bf0
-namespace ns_lambda_abf18b61_operator_call {
+namespace ns_BSScriptArray_lambda_abf18b61_operator_call {
 // The object a formatted message is built from.  src: reasoned name
 class MessageSource {
 public:
@@ -560,10 +560,10 @@ struct MessageOwner {
 };
 
 // The format of the failure message.  src: reasoned name
-extern "C" char string_3210[];
+extern "C" char str_Failed_to_read_element_data_for_element[];
 
 // Writes a formatted message into the caller's buffer.  src: reasoned name
-extern "C" int BSsprintf_char_u_int64_char(char* buffer, size_t size, const char* format, ...);
+extern "C" int BSsprintf_char_uint64(char* buffer, size_t size, const char* format, ...);
 // Assigns the failure message to the caller's string.  src: reasoned name
 extern "C" BSFixedString* BSFixedString_operator_shl(BSFixedString* self, const char* text);
 
@@ -573,15 +573,15 @@ BSFixedString& FormatElementError(MessageOwner* self, BSFixedString* out)
 {
     char buffer[0x400];
 
-    BSsprintf_char_u_int64_char(buffer, 0x400, string_3210, *self->m_index,
+    BSsprintf_char_uint64(buffer, 0x400, str_Failed_to_read_element_data_for_element, *self->m_index,
                   self->m_source->GetText(*self->m_argument));
 
     return *out = buffer;
 }
-}   // namespace ns_lambda_abf18b61_operator_call
+}   // namespace ns_BSScriptArray_lambda_abf18b61_operator_call
 
 // @f4 0x142718c80
-namespace ns_lambda_2f5407eb_operator_call {
+namespace ns_BSScriptArray_lambda_2f5407eb_operator_call {
 // Fixed-capacity string of BSStaticStringT<1024>: inline characters, then the
 // length fields.  src: PDB 1.10.155
 struct BSStringBuffer1024
@@ -605,21 +605,21 @@ struct ElementDumpCapture
     std::function<void(BSFixedString&)>* sink;  // +8
 };
 
-void BSFixedString_ctor_void(BSFixedString* string);
+void BSFixedString_ctor(BSFixedString* string);
 void BSFixedString_dtor(BSFixedString* string);
 void BSFixedString_operator_shl(BSFixedString* string, const char* text);
 const char* BSFixedString_QString(BSFixedString* string);
 void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(BSStringBuffer1024* buffer, const char* format, const char* text, unsigned int index);
 
-extern const unsigned char string_2[];
-extern const char string_3211[];  // "%s[%u]"
+extern const unsigned char str_empty[];
+extern const char str_s_u_2[];  // "%s[%u]"
 
 // Formats one array element name as "<name>[<index>]" and hands it to the sink.
 // src: PC_PDB_2019 0x142718c80
-void lambda_2f5407eb_operator_call(ElementDumpCapture* capture, BSFixedString* result)
+void BSScriptArray_lambda_2f5407eb_operator_call(ElementDumpCapture* capture, BSFixedString* result)
 {
     BSFixedString namePrefix;
-    BSFixedString_ctor_void(&namePrefix);
+    BSFixedString_ctor(&namePrefix);
 
     (*capture->sink)(namePrefix);
 
@@ -629,9 +629,9 @@ void lambda_2f5407eb_operator_call(ElementDumpCapture* capture, BSFixedString* r
     buffer.sMaxLen = 0;
 
     const char* name = BSFixedString_QString(&namePrefix);
-    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, string_3211, name, capture->element->index);
+    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, str_s_u_2, name, capture->element->index);
 
-    const char* text = reinterpret_cast<const char*>(string_2);
+    const char* text = reinterpret_cast<const char*>(str_empty);
     if (buffer.pString != nullptr)
         text = buffer.pString;
     BSFixedString_operator_shl(result, text);
@@ -639,7 +639,7 @@ void lambda_2f5407eb_operator_call(ElementDumpCapture* capture, BSFixedString* r
     buffer.pString = nullptr;
     BSFixedString_dtor(&namePrefix);
 }
-}   // namespace ns_lambda_2f5407eb_operator_call
+}   // namespace ns_BSScriptArray_lambda_2f5407eb_operator_call
 
 // @f4 0x142718fe0
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_abf18b61 {
@@ -720,7 +720,7 @@ public:
 
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_abf18b61_vftable;
 void BSScript_ICachedErrorMessage_ctor(MessageObject* object);
-void BSFixedString_ctor_void(StringHandle* handle);
+void BSFixedString_ctor(StringHandle* handle);
 void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
@@ -731,7 +731,7 @@ void BSScript_IVirtualMachine_PostErrorToLogger_lambda_abf18b61(Target* target, 
     BSScript_ICachedErrorMessage_ctor(&message);
     message.vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_abf18b61_vftable;
     message.text = text;
-    BSFixedString_ctor_void(&message.name);
+    BSFixedString_ctor(&message.name);
     target->Report(&message, flags);
     BSFixedString_dtor(&message.name);
     BSScript_ICachedErrorMessage_dtor(&message);
@@ -817,7 +817,7 @@ public:
 
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_b13012d6_vftable;
 void BSScript_ICachedErrorMessage_ctor(MessageObject* object);
-void BSFixedString_ctor_void(StringHandle* handle);
+void BSFixedString_ctor(StringHandle* handle);
 void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
@@ -828,7 +828,7 @@ void BSScript_IVirtualMachine_PostErrorToLogger_lambda_b13012d6(Target* target, 
     BSScript_ICachedErrorMessage_ctor(&message);
     message.vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_b13012d6_vftable;
     message.text = text;
-    BSFixedString_ctor_void(&message.name);
+    BSFixedString_ctor(&message.name);
     target->Report(&message, flags);
     BSFixedString_dtor(&message.name);
     BSScript_ICachedErrorMessage_dtor(&message);
@@ -836,7 +836,7 @@ void BSScript_IVirtualMachine_PostErrorToLogger_lambda_b13012d6(Target* target, 
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_b13012d6
 
 // @f4 0x142719290
-namespace ns_BSTArray_BSScript_Variable_BSTArrayHeapAllocator_ctor_u_int {
+namespace ns_BSTArray_BSScript_Variable_BSTArrayHeapAllocator_ctor_uint {
 extern void BSTArrayBase_ctor(BSTArrayBase*);
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
 extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, BSTArrayBase::IAllocatorFunctor*, uint32_t, uint32_t);
@@ -851,20 +851,20 @@ uint8_t* InitializeHeapArrayFor10ByteEntries(uint8_t* fields, uint32_t count) {
     BSTArrayBase_InitialReserve(entries, &callback, count, 0x10);
     return fields;
 }
-}   // namespace ns_BSTArray_BSScript_Variable_BSTArrayHeapAllocator_ctor_u_int
+}   // namespace ns_BSTArray_BSScript_Variable_BSTArrayHeapAllocator_ctor_uint
 
 // @f4 0x142719320
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_abf18b61_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_abf18b61_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
-void BSFixedString_ctor_void(void* apMember);
+void BSFixedString_ctor(void* apMember);
 
 void** BSScript_Internal_CachedErrorMessageImpl_lambda_abf18b61_ctor(void** apThis, void* apValue)
 {
 	BSScript_ICachedErrorMessage_ctor(apThis);
 	apThis[1] = apValue;
 	*apThis = BSScript_Internal_CachedErrorMessageImpl_lambda_abf18b61_vftable;
-	BSFixedString_ctor_void(apThis + 2);
+	BSFixedString_ctor(apThis + 2);
 	return apThis;
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_abf18b61_ctor
@@ -873,14 +873,14 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_abf18b61_ctor(void** apTh
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_b13012d6_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_b13012d6_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
-void BSFixedString_ctor_void(void* apMember);
+void BSFixedString_ctor(void* apMember);
 
 void** BSScript_Internal_CachedErrorMessageImpl_lambda_b13012d6_ctor(void** apThis, void* apValue)
 {
 	BSScript_ICachedErrorMessage_ctor(apThis);
 	apThis[1] = apValue;
 	*apThis = BSScript_Internal_CachedErrorMessageImpl_lambda_b13012d6_vftable;
-	BSFixedString_ctor_void(apThis + 2);
+	BSFixedString_ctor(apThis + 2);
 	return apThis;
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_b13012d6_ctor
@@ -963,7 +963,7 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_b13012d6_dtor()
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_b13012d6_dtor
 
 // @f4 0x1427194f0
-namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_BSScriptArray {
+namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_abf18b61 {
 extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
 extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
 
@@ -995,10 +995,10 @@ CachedErrorMessageImpl_abf18b61* CachedErrorMessageImpl_abf18b61::ScalarDeleting
     }
     return this;
 }
-}   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_BSScriptArray
+}   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_abf18b61
 
 // @f4 0x142719560
-namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_BSScriptArray_2 {
+namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_b13012d6 {
 struct MemoryManager;
 struct StringEntry;
 struct FixedString
@@ -1012,7 +1012,7 @@ struct CachedErrorMessage
     const char* text;
     FixedString cachedText;
 
-    CachedErrorMessage* BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_BSScriptArray(uint32_t flags);
+    CachedErrorMessage* BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_b13012d6(uint32_t flags);
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1023,7 +1023,7 @@ void BSScript_ICachedErrorMessage_dtor(CachedErrorMessage* message);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
-CachedErrorMessage* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_BSScriptArray(uint32_t flags)
+CachedErrorMessage* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_b13012d6(uint32_t flags)
 {
     BSFixedString_dtor(&cachedText);
     BSScript_ICachedErrorMessage_dtor(this);
@@ -1037,14 +1037,14 @@ CachedErrorMessage* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl
     }
     return this;
 }
-}   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_BSScriptArray_2
+}   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_b13012d6
 
 // @f4 0x1427195d0
-namespace ns_std_Func_impl_scalar_deleting_dtor_BSScriptArray {
+namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_2f5407eb {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t std_Func_base_vftable_5[];
+extern uint8_t std_Func_base_vftable_BSFixedString[];
 void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
 void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
@@ -1056,14 +1056,14 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* std_Func_impl_scalar_deleting_dtor_BSScriptArray(void** self, uint32_t flags) {
-    *self = std_Func_base_vftable_5;
+void* std_Func_impl_scalar_deleting_dtor_lambda_2f5407eb(void** self, uint32_t flags) {
+    *self = std_Func_base_vftable_BSFixedString;
     if (flags & 1) {
         HeapFree(self);
     }
     return self;
 }
-}   // namespace ns_std_Func_impl_scalar_deleting_dtor_BSScriptArray
+}   // namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_2f5407eb
 
 // @f4 0x1427196b0
 namespace ns_BSTArray_BSScript_Variable_BSTArrayHeapAllocator_AddUninitialized {
@@ -1207,12 +1207,12 @@ struct Object6
 };
 
 extern int BSFixedString_QEmptyString_local_static_guard;
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern void* BSFixedString_QEmptyString_empty;
-void* BSsprintf_char_u_int64_char(void*, int, const char*, int, void*);
+void* BSsprintf_char_uint64(void*, int, const char*, int, void*);
 void* BSFixedString_ctor_char(void*, void*);
 void* BSFixedString_operator_shl(Object2*, void*);
-void BSFixedString_operator_assign_BSFixedString(void*, Object2*);
+void BSFixedString_operator_assign(void*, Object2*);
 void* atexit_atonexit(void (*)());
 void atexit_BSFixedString_QEmptyString_empty();
 
@@ -1221,7 +1221,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_abf18b61_GetErrorMsg(Object
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, string_2);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     Object2* sub = (Object2*)&apArg1->m10;
@@ -1232,12 +1232,12 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_abf18b61_GetErrorMsg(Object
         {
             Object3* value4 = apArg1->m8;
             void* result3 = apArg1->m8->m0->vf15(apArg1->m8->m8->m0);
-            BSsprintf_char_u_int64_char(tmp, 0x400, "Failed to read element data for element %u in array 0x%016llX from save", value4->m10->m0, result3);
+            BSsprintf_char_uint64(tmp, 0x400, "Failed to read element data for element %u in array 0x%016llX from save", value4->m10->m0, result3);
             BSFixedString_operator_shl(sub, tmp);
             value8 = value4;
         }
     }
-    BSFixedString_operator_assign_BSFixedString(apArg2, sub);
+    BSFixedString_operator_assign(apArg2, sub);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_abf18b61_GetErrorMsg
 
@@ -1294,12 +1294,12 @@ struct Object5
 };
 
 extern int BSFixedString_QEmptyString_local_static_guard;
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern void* BSFixedString_QEmptyString_empty;
-void* BSsprintf_char_u_int64_char(void*, int, const char*, int, void*);
+void* BSsprintf_char_uint64(void*, int, const char*, int, void*);
 void* BSFixedString_ctor_char(void*, void*);
 void* BSFixedString_operator_shl(Object2*, void*);
-void BSFixedString_operator_assign_BSFixedString(void*, Object2*);
+void BSFixedString_operator_assign(void*, Object2*);
 void* atexit_atonexit(void (*)());
 void atexit_BSFixedString_QEmptyString_empty();
 
@@ -1308,7 +1308,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_b13012d6_GetErrorMsg(Object
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, string_2);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     Object2* sub = (Object2*)&apArg1->m10;
@@ -1319,12 +1319,12 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_b13012d6_GetErrorMsg(Object
         {
             Object3* value4 = apArg1->m8;
             void* result3 = apArg1->m8->m0->vf15(apArg1->m8->m8);
-            BSsprintf_char_u_int64_char(tmp, 0x400, "Failed to write element %u on array 0x%016llX to save game", value4->m10->m0, result3);
+            BSsprintf_char_uint64(tmp, 0x400, "Failed to write element %u on array 0x%016llX to save game", value4->m10->m0, result3);
             BSFixedString_operator_shl(sub, tmp);
             value8 = value4;
         }
     }
-    BSFixedString_operator_assign_BSFixedString(apArg2, sub);
+    BSFixedString_operator_assign(apArg2, sub);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_b13012d6_GetErrorMsg
 
@@ -1349,16 +1349,16 @@ void Array::BSTArray_BSScript_Variable_BSTArrayHeapAllocator_InitialReserve(uint
 }   // namespace ns_BSTArray_BSScript_Variable_BSTArrayHeapAllocator_InitialReserve
 
 // @f4 0x142719970
-namespace ns_std_Func_impl_Copy_BSScriptArray {
+namespace ns_std_Func_impl_Copy_lambda_2f5407eb {
 // vtable of the _Func_impl for this lambda
-extern const void* const std_Func_impl_vftable_196;
+extern const void* const std_Func_impl_vftable_lambda_2f5407eb;
 
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 
 void MemoryManager_UpdateInitState(void* pool, int* initState);
 void* MemoryManager_GetThreadScrapHeap(void* pool);
-void* ScrapHeap_Allocate_u_int64_u_int64(void* scrapHeap, size_t size, size_t alignment);
+void* ScrapHeap_Allocate(void* scrapHeap, size_t size, size_t alignment);
 
 // The thread scrap-heap STL allocator the function object was built with.
 struct ThreadScrapSTLAllocator {
@@ -1368,7 +1368,7 @@ struct ThreadScrapSTLAllocator {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        return ScrapHeap_Allocate_u_int64_u_int64(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
+        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
     }
     volatile uint32_t unused;
 };
@@ -1392,16 +1392,16 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_2f5407eb_Copy(const ScriptArrayCal
         copy = static_cast<ScriptArrayCallbackImpl2*>(allocator.allocate(sizeof(ScriptArrayCallbackImpl2)));
     }
     if (copy) {
-        copy->vtable = &std_Func_impl_vftable_196;
+        copy->vtable = &std_Func_impl_vftable_lambda_2f5407eb;
         copy->capture0 = impl->capture0;
         copy->capture1 = impl->capture1;
     }
     return copy;
 }
-}   // namespace ns_std_Func_impl_Copy_BSScriptArray
+}   // namespace ns_std_Func_impl_Copy_lambda_2f5407eb
 
 // @f4 0x1427199f0
-namespace ns_std_Func_impl_Delete_this_BSScriptArray {
+namespace ns_std_Func_impl_Delete_this_lambda_2f5407eb {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_2f5407eb...>, BSTThreadScrapSTLAllocator<void>, ...>,
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
 // the block back to the thread scrap heap).
@@ -1448,10 +1448,10 @@ void Lambda2f5407ebFuncImpl::_Delete_this(bool deallocate)
     if (deallocate)
         al.deallocate(this, 1);
 }
-}   // namespace ns_std_Func_impl_Delete_this_BSScriptArray
+}   // namespace ns_std_Func_impl_Delete_this_lambda_2f5407eb
 
 // @f4 0x142719a50
-namespace ns_std_Func_impl_Do_call_BSScriptArray {
+namespace ns_std_Func_impl_Do_call_lambda_2f5407eb {
 struct Object;
 
 struct Object
@@ -1460,13 +1460,13 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void lambda_2f5407eb_operator_call(void*);
+void BSScriptArray_lambda_2f5407eb_operator_call(void*);
 
-void std_Func_impl_Do_call_BSScriptArray(Object* apArg1)
+void std_Func_impl_Do_call_lambda_2f5407eb(Object* apArg1)
 {
-    lambda_2f5407eb_operator_call(&apArg1->m8);
+    BSScriptArray_lambda_2f5407eb_operator_call(&apArg1->m8);
 }
-}   // namespace ns_std_Func_impl_Do_call_BSScriptArray
+}   // namespace ns_std_Func_impl_Do_call_lambda_2f5407eb
 
 // @f4 0x142719a60
 namespace ns_std_Callable_base_lambda_2f5407eb_0_Get_BSScriptArray {
@@ -1488,28 +1488,28 @@ Holder* std_Callable_base_lambda_2f5407eb_0_Get_BSScriptArray_2(Holder* self)
 }   // namespace ns_std_Callable_base_lambda_2f5407eb_0_Get_BSScriptArray_2
 
 // @f4 0x142719a80
-namespace ns_std_Func_impl_Get_BSScriptArray {
+namespace ns_std_Func_impl_Get_lambda_2f5407eb {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* std_Func_impl_Get_BSScriptArray(UnkObject* self) {
+void* std_Func_impl_Get_lambda_2f5407eb(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_std_Func_impl_Get_BSScriptArray
+}   // namespace ns_std_Func_impl_Get_lambda_2f5407eb
 
 // @f4 0x142719a90
-namespace ns_std_Func_impl_Move_BSScriptArray {
+namespace ns_std_Func_impl_Move_lambda_2f5407eb {
 // vtable of the _Func_impl for this lambda
-extern const void* const std_Func_impl_vftable_196;
+extern const void* const std_Func_impl_vftable_lambda_2f5407eb;
 
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 
 void MemoryManager_UpdateInitState(void* pool, int* initState);
 void* MemoryManager_GetThreadScrapHeap(void* pool);
-void* ScrapHeap_Allocate_u_int64_u_int64(void* scrapHeap, size_t size, size_t alignment);
+void* ScrapHeap_Allocate(void* scrapHeap, size_t size, size_t alignment);
 
 // The thread scrap-heap STL allocator the function object was built with.
 struct ThreadScrapSTLAllocator {
@@ -1519,7 +1519,7 @@ struct ThreadScrapSTLAllocator {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        return ScrapHeap_Allocate_u_int64_u_int64(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
+        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
     }
     volatile uint32_t unused;
 };
@@ -1543,28 +1543,28 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_2f5407eb_Move(const ScriptArrayCal
         copy = static_cast<ScriptArrayCallbackImpl2*>(allocator.allocate(sizeof(ScriptArrayCallbackImpl2)));
     }
     if (copy) {
-        copy->vtable = &std_Func_impl_vftable_196;
+        copy->vtable = &std_Func_impl_vftable_lambda_2f5407eb;
         copy->capture0 = impl->capture0;
         copy->capture1 = impl->capture1;
     }
     return copy;
 }
-}   // namespace ns_std_Func_impl_Move_BSScriptArray
+}   // namespace ns_std_Func_impl_Move_lambda_2f5407eb
 
 // @f4 0x142719b10
-namespace ns_std_Func_impl_Target_type_BSScriptArray {
+namespace ns_std_Func_impl_Target_type_lambda_2f5407eb {
 // src: reasoned name
 
 extern unsigned char lambda_2f5407eb_RTTI_Type_Descriptor[];
 
-void* std_Func_impl_Target_type_BSScriptArray()
+void* std_Func_impl_Target_type_lambda_2f5407eb()
 {
     return lambda_2f5407eb_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_BSScriptArray
+}   // namespace ns_std_Func_impl_Target_type_lambda_2f5407eb
 
 // @f4 0x142719b20
-namespace ns_BSTThreadScrapSTLAllocator_allocate_BSScriptArray {
+namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_2f5407eb {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1575,21 +1575,21 @@ class ScrapHeap;
 class ScrapAllocator;
 
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
-extern void* ScrapHeap_Allocate_u_int64_u_int64(ScrapHeap* heap, size_t bytes, uint32_t alignment);
+extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_BSScriptArray(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_lambda_2f5407eb(ScrapAllocator*, size_t count)
 {
     const size_t bytes = count * 32;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    return ScrapHeap_Allocate_u_int64_u_int64(heap, bytes, 8);
+    return ScrapHeap_Allocate(heap, bytes, 8);
 }
-}   // namespace ns_BSTThreadScrapSTLAllocator_allocate_BSScriptArray
+}   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_2f5407eb
 
 // @f4 0x142719bb0
-namespace ns_BSTThreadScrapSTLAllocator_deallocate_BSScriptArray {
+namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_2f5407eb {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1602,7 +1602,7 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_BSScriptArray(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_lambda_2f5407eb(ScrapAllocator*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1610,7 +1610,7 @@ void BSTThreadScrapSTLAllocator_deallocate_BSScriptArray(ScrapAllocator*, void* 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
     ScrapHeap_Deallocate(heap, block);
 }
-}   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_BSScriptArray
+}   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_2f5407eb
 
 // @f4 0x142b485c0
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BSScriptArray {
@@ -1630,7 +1630,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BSScriptArray()
 
 // @f4 0x142b485f0
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptArray {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BSScriptArray[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -1638,7 +1638,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BSScriptArray();
 
 void init_BSScript_Constants_sEmptyStateNameC_BSScriptArray()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BSScriptArray, string_2);
+    BSFixedString_ctor_char(sEmptyStateNameC_BSScriptArray, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BSScriptArray);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptArray
@@ -1677,7 +1677,7 @@ void init_BSScript_Constants_sStateVarNameC_BSScriptArray()
 
 // @f4 0x142b48680
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptArray {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BSScriptArray[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -1685,7 +1685,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptArray();
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptArray()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BSScriptArray, string_2);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BSScriptArray, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptArray);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptArray

@@ -47,18 +47,18 @@ public:
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
-extern void* fUIPowerArmorGeometry_TranslateZ_2;
+extern void* fUIPowerArmorGeometry_TranslateZ;
 extern unsigned char SettingT_INISettingCollection_vftable[];
 void SettingT_INISettingCollection_InitCollection();
 void Setting_dtor(void* apSetting);
 
-// src: STRING "fUIPowerArmorGeometry_TranslateZ:Interface" (the key of the setting at fUIPowerArmorGeometry_TranslateZ_2)
+// src: STRING "fUIPowerArmorGeometry_TranslateZ:Interface" (the key of the setting at fUIPowerArmorGeometry_TranslateZ)
 void DestroyINISetting_fUIPowerArmorGeometry_TranslateZ_Interface()
 {
-	fUIPowerArmorGeometry_TranslateZ_2 = SettingT_INISettingCollection_vftable;
+	fUIPowerArmorGeometry_TranslateZ = SettingT_INISettingCollection_vftable;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fUIPowerArmorGeometry_TranslateZ_2));
-	Setting_dtor(&fUIPowerArmorGeometry_TranslateZ_2);
+	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fUIPowerArmorGeometry_TranslateZ));
+	Setting_dtor(&fUIPowerArmorGeometry_TranslateZ);
 }
 }   // namespace ns_atexit_fUIPowerArmorGeometry_TranslateZ
 
@@ -76,18 +76,18 @@ public:
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
-extern void* iHUDColorAltWarningR_2;
+extern void* iHUDColorAltWarningR;
 extern unsigned char SettingT_INISettingCollection_vftable[];
 void SettingT_INISettingCollection_InitCollection();
 void Setting_dtor(void* apSetting);
 
-// src: STRING "iHUDColorAltWarningR:Interface" (the key of the setting at iHUDColorAltWarningR_2)
+// src: STRING "iHUDColorAltWarningR:Interface" (the key of the setting at iHUDColorAltWarningR)
 void DestroyINISetting_iHUDColorAltWarningR_Interface()
 {
-	iHUDColorAltWarningR_2 = SettingT_INISettingCollection_vftable;
+	iHUDColorAltWarningR = SettingT_INISettingCollection_vftable;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&iHUDColorAltWarningR_2));
-	Setting_dtor(&iHUDColorAltWarningR_2);
+	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&iHUDColorAltWarningR));
+	Setting_dtor(&iHUDColorAltWarningR);
 }
 }   // namespace ns_atexit_iHUDColorAltWarningR
 
@@ -105,18 +105,18 @@ public:
 };
 
 extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;
-extern void* iHUDColorB_2;
+extern void* iHUDColorB;
 extern unsigned char SettingT_INIPrefSettingCollection_vftable[];
 void SettingT_INIPrefSettingCollection_InitCollection();
 void Setting_dtor(void* apSetting);
 
-// src: STRING "iHUDColorB:Interface" (the key of the setting at iHUDColorB_2)
+// src: STRING "iHUDColorB:Interface" (the key of the setting at iHUDColorB)
 void DestroyINIPrefSetting_iHUDColorB_Interface()
 {
-	iHUDColorB_2 = SettingT_INIPrefSettingCollection_vftable;
+	iHUDColorB = SettingT_INIPrefSettingCollection_vftable;
 	SettingT_INIPrefSettingCollection_InitCollection();
-	SettingT_INIPrefSettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&iHUDColorB_2));
-	Setting_dtor(&iHUDColorB_2);
+	SettingT_INIPrefSettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&iHUDColorB));
+	Setting_dtor(&iHUDColorB);
 }
 }   // namespace ns_atexit_iHUDColorB
 
@@ -134,7 +134,7 @@ public:
     virtual void unk00();
 };
 
-struct Collection_142bf2310
+struct LocalCollection
 {
     virtual void unk00();
     virtual void unk01();
@@ -142,7 +142,7 @@ struct Collection_142bf2310
 };
 
 extern SettingT<INIPrefSettingCollection> iHUDColorG;
-extern Collection_142bf2310*              SettingT_INIPrefSettingCollection_pCollection;
+extern LocalCollection*              SettingT_INIPrefSettingCollection_pCollection;
 
 void SettingT_INIPrefSettingCollection_InitCollection();
 void Setting_dtor(SettingT<INIPrefSettingCollection>* setting);
@@ -171,18 +171,18 @@ public:
 };
 
 extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;
-extern void* iHUDColorR_2;
+extern void* iHUDColorR;
 extern unsigned char SettingT_INIPrefSettingCollection_vftable[];
 void SettingT_INIPrefSettingCollection_InitCollection();
 void Setting_dtor(void* apSetting);
 
-// src: STRING "iHUDColorR:Interface" (the key of the setting at iHUDColorR_2)
+// src: STRING "iHUDColorR:Interface" (the key of the setting at iHUDColorR)
 void DestroyINIPrefSetting_iHUDColorR_Interface()
 {
-	iHUDColorR_2 = SettingT_INIPrefSettingCollection_vftable;
+	iHUDColorR = SettingT_INIPrefSettingCollection_vftable;
 	SettingT_INIPrefSettingCollection_InitCollection();
-	SettingT_INIPrefSettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&iHUDColorR_2));
-	Setting_dtor(&iHUDColorR_2);
+	SettingT_INIPrefSettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&iHUDColorR));
+	Setting_dtor(&iHUDColorR);
 }
 }   // namespace ns_atexit_iHUDColorR
 
@@ -200,18 +200,18 @@ public:
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
-extern void* iHUDColorWarningR_2;
+extern void* iHUDColorWarningR;
 extern unsigned char SettingT_INISettingCollection_vftable[];
 void SettingT_INISettingCollection_InitCollection();
 void Setting_dtor(void* apSetting);
 
-// src: STRING "iHUDColorWarningR:Interface" (the key of the setting at iHUDColorWarningR_2)
+// src: STRING "iHUDColorWarningR:Interface" (the key of the setting at iHUDColorWarningR)
 void DestroyINISetting_iHUDColorWarningR_Interface()
 {
-	iHUDColorWarningR_2 = SettingT_INISettingCollection_vftable;
+	iHUDColorWarningR = SettingT_INISettingCollection_vftable;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&iHUDColorWarningR_2));
-	Setting_dtor(&iHUDColorWarningR_2);
+	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&iHUDColorWarningR));
+	Setting_dtor(&iHUDColorWarningR);
 }
 }   // namespace ns_atexit_iHUDColorWarningR
 
@@ -254,11 +254,11 @@ public:
 };
 
 // The game setting "iHUDElementDisplayTimeShort".
-extern SettingT<GameSettingCollection> iHUDElementDisplayTimeShort_2;
+extern SettingT<GameSettingCollection> iHUDElementDisplayTimeShort;
 
 // Exit-time destructor of the game setting "iHUDElementDisplayTimeShort".  src: STRING "iHUDElementDisplayTimeShort" (the setting's key)
 void DestroyGameSetting_iHUDElementDisplayTimeShort()
 {
-    iHUDElementDisplayTimeShort_2.~SettingT();
+    iHUDElementDisplayTimeShort.~SettingT();
 }
 }   // namespace ns_atexit_iHUDElementDisplayTimeShort

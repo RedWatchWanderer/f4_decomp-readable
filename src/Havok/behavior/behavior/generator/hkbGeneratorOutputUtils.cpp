@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include <windows.h>
+#include <Windows.h>
 
 // @f4 0x14188a3b0
 namespace ns_hkbGeneratorOutputUtils_zeroTracks {
@@ -881,3 +883,460 @@ int hkbGeneratorOutputUtils::computeNumSparseTrackWeights(const hkbGeneratorOutp
     return numWeights;
 }
 }   // namespace ns_hkbGeneratorOutputUtils_computeNumSparseTrackWeights
+
+// @f4 0x14188d020
+namespace ns_hkbGeneratorOutputUtils_getSizeOfBoneWeightsBuffer {
+uint64_t hkbGeneratorOutputUtils_getSizeOfBoneWeightsBuffer(uint32_t count)
+{
+    uint64_t n = (uint64_t)(uint32_t)(count + 1);
+    return (n * 4 + 0xf) & 0xfffffffffffffff0ull;
+}
+}   // namespace ns_hkbGeneratorOutputUtils_getSizeOfBoneWeightsBuffer
+
+// @f4 0x14188d040
+namespace ns_hkbGeneratorOutputUtils_getSizeOfPartitionInfoBuffer {
+int hkbGeneratorOutputUtils_getSizeOfPartitionInfoBuffer()
+{
+    return 0x30;
+}
+}   // namespace ns_hkbGeneratorOutputUtils_getSizeOfPartitionInfoBuffer
+
+// @f4 0x14188d050
+namespace ns_hkbGeneratorOutputUtils_isBoneWithinRange {
+class hkaBone;
+class hkLocalFrame;
+class hkbGeneratorPartitionInfo;
+
+// src: PC_PDB_2019 0x14188d050
+class hkaSkeleton : public hkReferencedObject
+{
+public:
+    struct LocalFrameOnBone
+    {
+        hkRefPtr<hkLocalFrame> m_localFrame;
+        short m_boneIndex;
+    };
+
+    struct Partition
+    {
+        const char* m_name;
+        short m_startBoneIndex;
+        short m_numBones;
+    };
+
+    const char* m_name;
+    hkArray<short> m_parentIndices;
+    hkArray<hkaBone> m_bones;
+    hkArray<hkQsTransformf> m_referencePose;
+    hkArray<float> m_referenceFloats;
+    hkArray<hkStringPtr> m_floatSlots;
+    hkArray<LocalFrameOnBone> m_localFrames;
+    hkArray<Partition> m_partitions;
+};
+
+// src: PC_PDB_2019 0x14188d050
+class hkbGeneratorOutput
+{
+public:
+    enum TrackID
+    {
+        TRACK_POSE = 2 // src: reasoned name for the local pose track
+    };
+
+    enum TrackFlags
+    {
+        TRACK_FLAG_NO_PARTITION_INFO = 0x10 // src: reasoned name for the partition lookup exclusion
+    };
+
+    enum TrackTypes {};
+
+    struct __declspec(align(16)) TrackHeader
+    {
+        short m_capacity;
+        short m_numData;
+        short m_dataOffset;
+        short m_elementSizeBytes;
+        float m_onFraction;
+        hkFlags<TrackFlags, signed char> m_flags;
+        hkEnum<TrackTypes, signed char> m_type;
+    };
+
+    struct __declspec(align(16)) TrackMasterHeader
+    {
+        int m_numBytes;
+        int m_numTracks;
+    };
+
+    struct Tracks
+    {
+        TrackMasterHeader m_masterHeader;
+        TrackHeader m_trackHeaders[1];
+    };
+
+    // src: reasoned layout for read-only access to a packed track
+    class ConstTrack
+    {
+    public:
+        const char* m_data;
+        const TrackHeader* m_header;
+    };
+
+    // src: reasoned name for looking up a packed track by ID
+    ConstTrack getTrack(TrackID trackId) const
+    {
+        const TrackHeader& header = m_tracks->m_trackHeaders[trackId];
+        ConstTrack track = {reinterpret_cast<const char*>(m_tracks) + header.m_dataOffset, &header};
+        return track;
+    }
+
+    // src: reasoned name for the usable local pose count
+    int getNumPoseLocal() const
+    {
+        if (m_tracks->m_masterHeader.m_numTracks <= TRACK_POSE)
+            return 0;
+
+        const TrackHeader& poseTrack = m_tracks->m_trackHeaders[TRACK_POSE];
+        if (poseTrack.m_flags.anyIsSet(TRACK_FLAG_NO_PARTITION_INFO))
+            return 0;
+        return poseTrack.m_numData;
+    }
+
+    // src: reasoned name for the partition data following the pose and weights
+    const hkbGeneratorPartitionInfo& getPartitionInfo(int numPoseLocal) const
+    {
+        const ConstTrack poseTrack = getTrack(TRACK_POSE);
+        const int weightsPerBlock = 16 / sizeof(float);
+        const int weightCount = numPoseLocal + 1;
+        const hkLong alignedWeightCount = static_cast<hkLong>(weightCount + weightsPerBlock - 1) &
+                                          ~hkLong(weightsPerBlock - 1);
+        const hkLong poseFloatCount = static_cast<hkLong>(poseTrack.m_header->m_numData) *
+                                      static_cast<hkLong>(sizeof(hkQsTransformf) / sizeof(float));
+        // Q14: Compute the byte offset separately from the payload address.
+        const hkUlong partitionAddress = reinterpret_cast<hkUlong>(poseTrack.m_data) +
+                                         (alignedWeightCount + poseFloatCount) * sizeof(float);
+        return *reinterpret_cast<const hkbGeneratorPartitionInfo*>(partitionAddress);
+    }
+
+    Tracks* m_tracks;
+    bool m_deleteTracks;
+};
+
+class hkbGeneratorOutputUtils
+{
+public:
+    static bool hasBoneIndex(const hkbGeneratorPartitionInfo& partitionInfo, int numPoseLocal, short boneIdx); // src: PC_PDB_2019 0x14188d170
+    static bool isBoneWithinRange(const hkbGeneratorOutput& output, const hkaSkeleton& skeleton,
+                                  short leafwardBoneIdx, short rootwardBoneIdx);
+};
+
+// src: PC_PDB_2019 0x14188d050
+bool hkbGeneratorOutputUtils::isBoneWithinRange(const hkbGeneratorOutput& output, const hkaSkeleton& skeleton,
+                                                short leafwardBoneIdx, short rootwardBoneIdx)
+{
+    int numPoseLocal;
+    if (leafwardBoneIdx < 0 || rootwardBoneIdx < 0 || rootwardBoneIdx > leafwardBoneIdx ||
+        (numPoseLocal = output.getNumPoseLocal()) == 0)
+        return false;
+
+    const hkbGeneratorPartitionInfo& partitionInfo = output.getPartitionInfo(numPoseLocal);
+    if (!hasBoneIndex(partitionInfo, numPoseLocal, leafwardBoneIdx))
+        return false;
+
+    if (leafwardBoneIdx == rootwardBoneIdx)
+        return true;
+
+    short boneIdx = skeleton.m_parentIndices[leafwardBoneIdx];
+    short lastBoneIdx = -1;
+    while (boneIdx >= rootwardBoneIdx)
+    {
+        if (!hasBoneIndex(partitionInfo, numPoseLocal, boneIdx))
+            return false;
+
+        lastBoneIdx = boneIdx;
+        boneIdx = skeleton.m_parentIndices[boneIdx];
+    }
+    return lastBoneIdx == rootwardBoneIdx;
+}
+}   // namespace ns_hkbGeneratorOutputUtils_isBoneWithinRange
+
+// @f4 0x14188d170
+namespace ns_hkbGeneratorOutputUtils_hasBoneIndex {
+class hkbGeneratorPartitionInfo
+{
+    uint32_t bits[9];
+    char pad[2];
+    int16_t numPartitions;
+public:
+    bool hkbGeneratorOutputUtils_hasBoneIndex(int32_t numPoseLocal, int16_t boneIdx) const;
+};
+
+bool hkbGeneratorPartitionInfo::hkbGeneratorOutputUtils_hasBoneIndex(int32_t numPoseLocal, int16_t boneIdx) const
+{
+    if (numPartitions > 0)
+    {
+        const int64_t wide = boneIdx;
+        const int shift = static_cast<int>(wide & 31);
+        const int64_t index = wide >> 5;
+        if (!((bits[index] >> shift) & 1))
+            return false;
+    }
+    else if (boneIdx >= numPoseLocal)
+    {
+        return false;
+    }
+    return true;
+}
+}   // namespace ns_hkbGeneratorOutputUtils_hasBoneIndex
+
+// @f4 0x14188e630
+namespace ns_hkbGeneratorOutputUtils_blendOutput {
+class hkaSkeleton;
+class hkbGeneratorPartitionInfo;
+
+class hkbGeneratorOutput {
+public:
+  struct TrackHeader {
+    short m_capacity, m_numData, m_dataOffset, m_elementSizeBytes;
+    float m_onFraction;
+    signed char m_flags, m_type;
+  };
+  struct Tracks {
+    int m_numBytes, m_numTracks;
+    char masterAlignment[8];
+    TrackHeader m_trackHeaders[1];
+  } *m_tracks;
+  bool m_deleteTracks;
+
+  bool hasTrack(int id) const {
+    return m_tracks->m_numTracks > id && !(m_tracks->m_trackHeaders[id].m_flags & 16);
+  }
+  struct Track {
+    TrackHeader* m_header;
+    char* m_data;
+  };
+  Track getTrack(int id) const {
+    TrackHeader* header = &(m_tracks->m_trackHeaders[id]);
+    char* data = reinterpret_cast<char*>(m_tracks) + m_tracks->m_trackHeaders[id].m_dataOffset;
+    Track t = {header, data};
+    return t;
+  }
+  int getNumPoseLocal() const {
+    if (m_tracks->m_numTracks > 2) return m_tracks->m_trackHeaders[2].m_numData;
+    return 0;
+  }
+  int getNumBoneWeights() const {
+    if (m_tracks->m_numTracks > 2) return m_tracks->m_trackHeaders[2].m_numData + 1;
+    return 0;
+  }
+  const hkQsTransformf* getPoseLocal() const { return reinterpret_cast<const hkQsTransformf*>(getTrack(2).m_data); }
+  const float* getBoneWeights() const {
+    return reinterpret_cast<const float*>(getPoseLocal() + m_tracks->m_trackHeaders[2].m_numData);
+  }
+  const hkbGeneratorPartitionInfo& getPartitionInfo() const {
+    return *reinterpret_cast<const hkbGeneratorPartitionInfo*>(reinterpret_cast<const char*>(getPoseLocal()) + getTrack(2).m_header->m_numData * sizeof(hkQsTransformf) + ((getNumBoneWeights() + 3) & ~3) * sizeof(float));
+  }
+  hkQsTransformf* accessPoseLocal() { return reinterpret_cast<hkQsTransformf*>(getTrack(2).m_data); }
+  float* accessBoneWeights() {
+    Track t = getTrack(2);
+    return reinterpret_cast<float*>(reinterpret_cast<hkQsTransformf*>(t.m_data) + t.m_header->m_numData);
+  }
+  hkbGeneratorPartitionInfo& accessPartitionInfo() {
+    return *reinterpret_cast<hkbGeneratorPartitionInfo*>(reinterpret_cast<char*>(accessPoseLocal()) + ((getTrack(2).m_header->m_numData + 1 + 3) & ~3) * sizeof(float) + m_tracks->m_trackHeaders[2].m_numData * sizeof(hkQsTransformf));
+  }
+};
+
+class hkbGeneratorOutputUtils {
+public:
+  static void blendPose(const hkaSkeleton* skeleton, const hkQsTransformf* childPose, const float* childBoneWeights,
+                        const hkbGeneratorPartitionInfo& childPartitionInfo, int childNumPoseLocal, float weight,
+                        hkQsTransformf* poseOut, float* boneWeights, const hkbGeneratorPartitionInfo& partitionInfoOut);
+private:
+  static void blendOutput(const hkaSkeleton* skeleton, const hkbGeneratorOutput& childOutput, float weight, hkbGeneratorOutput& output);
+};
+
+// src: PC_PDB_2019 0x14188e630
+void hkbGeneratorOutputUtils::blendOutput(const hkaSkeleton* skeleton, const hkbGeneratorOutput& childOutput, float weight, hkbGeneratorOutput& output)
+{
+  if (childOutput.hasTrack(2) && output.hasTrack(2)) {
+    blendPose(skeleton, childOutput.getPoseLocal(), childOutput.getBoneWeights(), childOutput.getPartitionInfo(),
+              childOutput.getNumPoseLocal(), weight, output.accessPoseLocal(), output.accessBoneWeights(), output.accessPartitionInfo());
+  }
+}
+}   // namespace ns_hkbGeneratorOutputUtils_blendOutput
+
+// @f4 0x14188e770
+namespace ns_hkAllocateStack_signed_char {
+// Havok's per-thread LIFO (stack) allocator, the first member of the memory router.  src: reasoned
+struct hkLifoAllocator {
+    void* vtable;      // src: reasoned
+    void* m_impl;      // src: reasoned
+    int m_slabSize;    // src: reasoned
+    char* m_cur;       // src: reasoned
+    char* m_end;       // src: reasoned
+
+    void* hkLifoAllocator_allocateFromNewSlab(int numBytes);  // slowBlockAlloc  src: reasoned
+
+    void* fastBlockAlloc(int numBytesIn) {
+        int numBytes = (numBytesIn + 127) & ~127;
+        void* result = m_cur;
+        char* nextPtr = m_cur + numBytes;
+        if (numBytes <= m_slabSize && nextPtr <= m_end) {
+            m_cur = nextPtr;
+            return result;
+        }
+        return hkLifoAllocator_allocateFromNewSlab(numBytes);
+    }
+};
+
+extern DWORD hkMemoryRouter_s_memoryRouter;  // TLS slot of the memory router  src: reasoned
+
+void* hkAllocateStack_signed_char(int count)
+{
+    hkLifoAllocator* stack = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    return stack->fastBlockAlloc(count);
+}
+}   // namespace ns_hkAllocateStack_signed_char
+
+// @f4 0x14188e7c0
+namespace ns_hkDeallocateStack_signed_char {
+extern uint32_t hkMemoryRouter_s_memoryRouter;
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t index);
+
+template <typename T> void hkDeallocateStack(T* ptr, int n);
+
+class hkLifoAllocator
+{
+public:
+    char pad[0x10];
+    int slabSize;               // 0x10
+    int pad14;
+    char* current;              // 0x18
+    char* end;                  // 0x20
+    char* firstNonLifoEnd;      // 0x28
+
+    template <typename T> friend void hkDeallocateStack(T* ptr, int n);
+
+protected:
+    void slowBlockFree(void* block, int numBytes);
+};
+
+// src: PC_PDB_2019 0x14188e7c0
+template <typename T> void hkDeallocateStack(T* ptr, int n)
+{
+    int bytes = (n * (int)sizeof(T) + 127) & 0xffffff80;
+    hkLifoAllocator* allocator = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    int aligned = (bytes + 15) & 0xfffffff0;
+    if (bytes > allocator->slabSize || (char*)ptr + aligned != allocator->current || allocator->firstNonLifoEnd == (char*)ptr)
+        allocator->slowBlockFree(ptr, aligned);
+    else
+        allocator->current = (char*)ptr;
+}
+
+template void hkDeallocateStack<signed char>(signed char* ptr, int n);
+}   // namespace ns_hkDeallocateStack_signed_char
+
+// @f4 0x14188e8a0
+namespace ns_hkLocalBuffer_signed_char_ctor {
+extern DWORD hkMemoryRouter_s_memoryRouter;
+
+class hkLifoAllocator
+{
+public:
+    class Implementation;
+    Implementation* m_impl;
+    void* m_slabAllocator;
+    int m_slabSize;
+    char* m_cur;
+    char* m_end;
+
+protected:
+    void* allocateFromNewSlab(int numBytes);
+
+public:
+    char* blockAlloc(int numBytes)
+    {
+        char* p = m_cur;
+        char* end = p + numBytes;
+        if (numBytes > m_slabSize || end > m_end)
+            return static_cast<char*>(allocateFromNewSlab(numBytes));
+        m_cur = end;
+        return p;
+    }
+
+};
+
+template <typename T>
+class hkFixedArray
+{
+protected:
+    T* m_data;
+    int m_size;
+};
+
+template <typename T>
+class hkLocalBuffer : public hkFixedArray<T>
+{
+public:
+    hkLocalBuffer(int capacity, const char* what);
+};
+// src: PC_PDB_2019 0x14188e8a0
+template <>
+hkLocalBuffer<signed char>::hkLocalBuffer(int capacity, const char*)
+{
+    hkLifoAllocator* allocator = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    int numBytes = (capacity * static_cast<int>(sizeof(signed char)) + 127) & ~127;
+    m_data = reinterpret_cast<signed char*>(allocator->blockAlloc(numBytes));
+    m_size = capacity;
+}
+}   // namespace ns_hkLocalBuffer_signed_char_ctor
+
+// @f4 0x14188e910
+namespace ns_hkLocalBuffer_signed_char_dtor {
+// Release the buffer held by a hkLocalBuffer back to the per-thread LIFO allocator. The
+// allocator's fast path is inlined here: a block that exactly completes the region already
+// marked as freed, and that is not the block still handed out, simply becomes the new tail of
+// the freed region; every other block goes to the out-of-line slow path.
+// src: PC_PDB_2019 0x14188e910
+
+template<class T>
+class hkFixedArray {
+public:
+    T* m_data;
+    int m_size;
+};
+
+class hkLifoAllocator {
+public:
+    void* vtbl;
+    void* unk08;
+    int m_maxSize;
+    void* m_lastFreedBlock;
+    void* unk20;
+    void* m_lastAllocedBlock;
+};
+
+// hkLifoAllocator::slowBlockFree is protected, so this toolchain mangles it under a name the
+// symbol map does not bind; it is called through its placeholder name.
+extern void hkLifoAllocator_slowBlockFree(hkLifoAllocator* pAllocator, void* pBlock, unsigned int iSize);
+
+extern unsigned int hkMemoryRouter_s_memoryRouter;
+
+template<class T>
+class hkLocalBuffer : public hkFixedArray<T> {
+};
+
+extern "C" void hkLocalBuffer_signed_char_dtor(hkLocalBuffer<signed char>* pBuffer) {
+    signed char* pData = pBuffer->m_data;
+    const int iSize = (pBuffer->m_size + 0x7F) & ~0x7F;
+    hkLifoAllocator* pAllocator = reinterpret_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    const int iAligned = (iSize + 0x0F) & ~0x0F;
+
+    if (iSize <= pAllocator->m_maxSize &&
+        reinterpret_cast<char*>(pData) + iAligned == pAllocator->m_lastFreedBlock &&
+        pAllocator->m_lastAllocedBlock != pData) {
+        pAllocator->m_lastFreedBlock = pData;
+    } else {
+        hkLifoAllocator_slowBlockFree(pAllocator, pData, iAligned);
+    }
+}
+}   // namespace ns_hkLocalBuffer_signed_char_dtor

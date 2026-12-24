@@ -337,7 +337,7 @@ public:
     GFxLineCursor(DocView* pdoc, const Paragraph* pparagraph);
     ~GFxLineCursor();
     GFxLineCursor& operator=(const GFxLineCursor& src);
-    GFxLineCursor& Scaleform_Render_Text_GFxLineCursor_ctor_void();
+    GFxLineCursor& Scaleform_Render_Text_GFxLineCursor_ctor_Text_DocView();
 
     char                    pad0[0x28];
     Ptr<CompositionString>  pComposStr;
@@ -396,7 +396,7 @@ void ParagraphFormatter::InitParagraph(const Paragraph& paragraph)
     {
         __declspec(align(16)) char blankBuf[sizeof(GFxLineCursor)];
         GFxLineCursor& blank = *reinterpret_cast<GFxLineCursor*>(blankBuf);
-        StartPoint = HalfPoint = WordWrapPoint = blank.Scaleform_Render_Text_GFxLineCursor_ctor_void();
+        StartPoint = HalfPoint = WordWrapPoint = blank.Scaleform_Render_Text_GFxLineCursor_ctor_Text_DocView();
         blank.~GFxLineCursor();
     }
     LineCursor.FontScaleFactor = pDocView->GetFontScaleFactor();

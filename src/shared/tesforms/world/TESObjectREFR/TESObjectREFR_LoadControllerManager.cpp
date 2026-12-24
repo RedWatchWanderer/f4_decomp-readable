@@ -23,7 +23,7 @@ class BGSInventoryList;
 class TESBoundObject;
 class TESObjectCELL;
 
-extern float fCellAppTime_2;   // fCellAppTime (src: PDB 1.10.155; the shared map has no name for it)
+extern float fCellAppTime;   // fCellAppTime (src: PDB 1.10.155; the shared map has no name for it)
 
 namespace BSStringPool
 {
@@ -291,7 +291,7 @@ public:
 };
 
 // src: PDB 1.10.155 (the global: the save-load game singleton)
-extern BGSSaveLoadGame* pSaveLoadGame_2;   // pSaveLoadGame (src: PDB 1.10.155; no map name)
+extern BGSSaveLoadGame* pSaveLoadGame;   // pSaveLoadGame (src: PDB 1.10.155; no map name)
 
 // src: PDB 1.10.155 (class, the static members and the method used)
 class BGSOpenCloseForm
@@ -307,7 +307,7 @@ extern const BSFixedString BGSOpenCloseForm_CloseStringSC;
 
 // TESObjectREFR::LoadControllerManager's function-local static tempNameSC, its guard and its atexit destructor
 // (src: PDB 1.10.155 names; the map binds none of them)
-extern BSFixedString tempNameSC_TESObjectREFR;
+extern BSFixedString tempNameSC;
 extern unsigned int S42_TESObjectREFR;
 void __cdecl atexit_TESObjectREFR_LoadControllerManager_tempNameSC();
 
@@ -419,7 +419,7 @@ namespace
 bool TESObjectREFR::LoadControllerManager(NiControllerManager* apManager, BGSLoadFormBuffer* apLoadGameBuffer, float afTime)
 {
     if (afTime == -1.0f)
-        afTime = fCellAppTime_2;
+        afTime = fCellAppTime;
 
     unsigned int uiCount = apLoadGameBuffer->LoadVariableSizedValue();
 
@@ -463,7 +463,7 @@ bool TESObjectREFR::LoadControllerManager(NiControllerManager* apManager, BGSLoa
                 if (seqname.pData == BGSOpenCloseForm_OpenStringSC.pData)
                 {
                     bool bAction;
-                    if (pSaveLoadGame_2->GetChange(pRef, BGSChangeFlags(0x400000)))
+                    if (pSaveLoadGame->GetChange(pRef, BGSChangeFlags(0x400000)))
                         bAction = !pRef->spExtraList.pPtr->GetAction(OBJECT_ACTION_OPEN_BY_DEFAULT);
                     else
                         bAction = pRef->spExtraList.pPtr->GetAction(OBJECT_ACTION_OPEN_BY_DEFAULT);
@@ -476,7 +476,7 @@ bool TESObjectREFR::LoadControllerManager(NiControllerManager* apManager, BGSLoa
                 else if (seqname.pData == BGSOpenCloseForm_CloseStringSC.pData)
                 {
                     bool bAction;
-                    if (pSaveLoadGame_2->GetChange(pRef, BGSChangeFlags(0x400000)))
+                    if (pSaveLoadGame->GetChange(pRef, BGSChangeFlags(0x400000)))
                         bAction = !pRef->spExtraList.pPtr->GetAction(OBJECT_ACTION_OPEN_BY_DEFAULT);
                     else
                         bAction = pRef->spExtraList.pPtr->GetAction(OBJECT_ACTION_OPEN_BY_DEFAULT);
@@ -518,10 +518,10 @@ bool TESObjectREFR::LoadControllerManager(NiControllerManager* apManager, BGSLoa
             if (!(S42_TESObjectREFR & 1))
             {
                 S42_TESObjectREFR |= 1;
-                new (&tempNameSC_TESObjectREFR) BSFixedString("temp");
+                new (&tempNameSC) BSFixedString("temp");
                 atexit(atexit_TESObjectREFR_LoadControllerManager_tempNameSC);
             }
-            NiControllerSequence tempSequence(tempNameSC_TESObjectREFR, 0xc, 0xc);
+            NiControllerSequence tempSequence(tempNameSC, 0xc, 0xc);
             SequenceLoadGame(tempSequence, apLoadGameBuffer, -FLT_MAX);
         }
     }

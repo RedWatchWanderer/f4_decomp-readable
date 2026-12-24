@@ -9,11 +9,11 @@ namespace ns_NiPSysPositionModifier_CreateClone {
 // NiPSysPositionModifier::CreateClone (vtable slot 26): makes a new object on the game
 // heap (memory context 0x3E) and copies the base members into it.
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 void MemoryManager_UpdateInitState(void* heap, void* initState);
 void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
-void NiPSysModifier_ctor_void(void* self);
+void NiPSysModifier_ctor(void* self);
 void NiPSysModifier_CopyMembers(void* self, void* clone, void* cloning);
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -25,8 +25,8 @@ struct NiCloningProcess;
 
 struct ContextSave_NiPSysPositionModifier_CreateClone
 {
-	explicit ContextSave_NiPSysPositionModifier_CreateClone(uint32_t a_context) : old(etMemContextS_2) { etMemContextS_2 = a_context; }
-	void Restore() { etMemContextS_2 = old; }
+	explicit ContextSave_NiPSysPositionModifier_CreateClone(uint32_t a_context) : old(etMemContextS) { etMemContextS = a_context; }
+	void Restore() { etMemContextS = old; }
 	uint32_t old;
 };
 
@@ -44,7 +44,7 @@ NiObject* NiPSysPositionModifier_CreateClone(NiPSysPositionModifier* self, NiClo
 	void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiPSysPositionModifier), 0, false);
 	NiPSysPositionModifier* clone;
 	if (memory) {
-		NiPSysModifier_ctor_void(memory);
+		NiPSysModifier_ctor(memory);
 		clone = (NiPSysPositionModifier*)memory;
 		clone->vtbl = &NiPSysPositionModifier_vftable;
 	} else
@@ -117,17 +117,17 @@ extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* NiPSysPositionModifier_vftable[];
 extern "C" void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
 extern "C" void* MemoryManager_Allocate(void* mgr, size_t size, uint32_t align, bool zero);
-extern "C" void NiPSysModifier_ctor_void(void* obj);
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" void NiPSysModifier_ctor(void* obj);
+extern "C" __declspec(thread) uint32_t etMemContextS;
 
 struct AutoTag {
     uint32_t prev;
     AutoTag(uint32_t v) {
-        prev = etMemContextS_2;
-        etMemContextS_2 = v;
+        prev = etMemContextS;
+        etMemContextS = v;
     }
     ~AutoTag() {
-        etMemContextS_2 = prev;
+        etMemContextS = prev;
     }
 };
 
@@ -149,7 +149,7 @@ void* Create_NiPSysPositionModifier()
     AutoTag guard(0x3e);
     CreatedObj* obj = (CreatedObj*)MemoryManager_Allocate(GetMemMgr(), 0x30, 0, false);
     if (obj) {
-        NiPSysModifier_ctor_void(obj);
+        NiPSysModifier_ctor(obj);
         obj->vtbl = NiPSysPositionModifier_vftable;
         return obj;
     }
@@ -229,18 +229,18 @@ bool NiPSysPositionModifier_Update(void*, float time, MotionSource* source, Vect
 }   // namespace ns_NiPSysPositionModifier_Update
 
 // @f4 0x141c77000
-namespace ns_NiPSysPositionModifier_ctor_void {
+namespace ns_NiPSysPositionModifier_ctor {
 struct DispatchObject { const void* dispatch; };
 extern const char NiPSysPositionModifier_vftable[];
-void NiPSysModifier_ctor_void(DispatchObject* self);
+void NiPSysModifier_ctor(DispatchObject* self);
 
-DispatchObject* NiPSysPositionModifier_ctor_void(DispatchObject* self)
+DispatchObject* NiPSysPositionModifier_ctor(DispatchObject* self)
 {
-    NiPSysModifier_ctor_void(self);
+    NiPSysModifier_ctor(self);
     self->dispatch = NiPSysPositionModifier_vftable;
     return self;
 }
-}   // namespace ns_NiPSysPositionModifier_ctor_void
+}   // namespace ns_NiPSysPositionModifier_ctor
 
 // @f4 0x141c77030
 namespace ns_CreateNS_NiPSysPositionModifier_Create {

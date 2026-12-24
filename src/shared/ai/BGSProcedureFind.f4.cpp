@@ -317,7 +317,7 @@ public:
   bool CheckPermissionForEnumRefs();
 };
 extern void BGSAIOperationsMeter_LogEnumRefs(BGSAIOperationsMeter *self);
-extern BGSAIOperationsMeter *BSTSingletonSDMBase_pinstanceS_92;
+extern BGSAIOperationsMeter *BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter;
 extern unsigned int Main_iSceneIsComplex;
 extern float appTimer_fDelta;
 
@@ -362,14 +362,14 @@ struct FindFilterData {
   IAIWorldLocation *pLocation;
 };
 
-extern IPackageData *BGSProcedureBase_ParameterArray_GetParam_BGSProcedure_2(const void *self, unsigned int aiIndex, BGSPackageDataList &aPackageDataList);
+extern IPackageData *BGSProcedureBase_ParameterArray_GetParam_2(const void *self, unsigned int aiIndex, BGSPackageDataList &aPackageDataList);
 
 class BGSProcedureBase {
 public:
   class ParameterArray {
   public:
     IPackageData *GetParam(unsigned int aiIndex, BGSPackageDataList &aPackageDataList) const {
-      return BGSProcedureBase_ParameterArray_GetParam_BGSProcedure_2(this, aiIndex, aPackageDataList);
+      return BGSProcedureBase_ParameterArray_GetParam_2(this, aiIndex, aPackageDataList);
     }
   };
   virtual ~BGSProcedureBase();
@@ -475,12 +475,12 @@ void BGSProcedureFind::Process(BGSProcessContext &arContext) const {
         FindFilterData evalContext = {pActor, pTarget, pList, bSearchContainers, bOwnedOnly, pExecState->pLocation};
         bStartTimer = arContext.pData->iProcessLevel <= 1;
         if (!pExecState->bSearchNow) {
-          if (!bStartTimer || !(pExecState->fSearchTimer <= 0.0f) || !BSTSingletonSDMBase_pinstanceS_92->CheckPermissionForEnumRefs()) {
+          if (!bStartTimer || !(pExecState->fSearchTimer <= 0.0f) || !BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter->CheckPermissionForEnumRefs()) {
             bStartTimer = false;
             break;
           }
         }
-        BGSAIOperationsMeter_LogEnumRefs(BSTSingletonSDMBase_pinstanceS_92);
+        BGSAIOperationsMeter_LogEnumRefs(BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter);
         IAIWorldLocation *pLocation = pExecState->pLocation;
         if (pLocation) {
           TESObjectCELL *pCell = pLocation->GetCell();

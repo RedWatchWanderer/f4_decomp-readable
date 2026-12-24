@@ -102,7 +102,7 @@ class PackageTarget {
 // The target getter returns a handle through a buffer after the object pointer.
 // The setter receives a copy of the handle by address.
 extern RefHandle *PackageTarget_GetTargReference(const PackageTarget *, RefHandle *);
-extern void PackageTarget_SetTargReference_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5(PackageTarget *, ObjectHandle);
+extern void PackageTarget_SetTargReference_BSPointerHandle(PackageTarget *, ObjectHandle);
 class PackageLocation {
   public:
     void SetLocReference(TESObjectREFR *apRef);
@@ -222,7 +222,7 @@ ObjectHandle FleePackage::GetClosestAvoidedRef(ObjectHandle ahRef) {
             if (bchangeTarget) {
                 if (AvoidRefsA.size) {
                     ObjectHandle &first = *static_cast<ObjectHandle *>(AvoidRefsA.data);
-                    PackageTarget_SetTargReference_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5(pTarget, first);
+                    PackageTarget_SetTargReference_BSPointerHandle(pTarget, first);
                     RefPointer spnew(*static_cast<ObjectHandle *>(AvoidRefsA.data));
                     pLocation->SetLocReference(spnew.m_pObject);
                 } else {

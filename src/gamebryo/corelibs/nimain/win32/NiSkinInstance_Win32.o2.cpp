@@ -14,7 +14,7 @@ extern "C" long _InterlockedDecrement(volatile long* value);
 void NiFree(void* ptr);
 void NiAlignedFree(void* ptr);
 void BSFixedString_dtor(void* ptr);
-void BSTScatterTableBase_dtor_VatsEffectControl(void* ptr);
+void BSTScatterTableBase_dtor_uint_BSFixedString(void* ptr);
 
 struct ReleaseVTable {
     void* reserved;
@@ -66,7 +66,7 @@ void NiSkinInstance_dtor(Skin* self) {
     NiFree(self->ptr30);
     NiAlignedFree(self->ptr48);
     BSFixedString_dtor(&self->sub90);
-    BSTScatterTableBase_dtor_VatsEffectControl(&self->sub68);
+    BSTScatterTableBase_dtor_uint_BSFixedString(&self->sub68);
 
     RefObj* first = self->ref18;
     if (first) {

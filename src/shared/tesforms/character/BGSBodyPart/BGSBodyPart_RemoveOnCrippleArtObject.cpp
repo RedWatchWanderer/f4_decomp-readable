@@ -18,7 +18,7 @@ public:
     BSSpinLock MagicEffectsLock;   // 0x130
 };
 
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern void ProcessLists_RemoveTempEffect(ProcessLists* apThis, BSTempEffect* apTempEffect);   // ProcessLists::RemoveTempEffect
 
 template <class T>
@@ -93,11 +93,11 @@ void BGSBodyPart::RemoveOnCrippleArtObject(Actor* apActor) {
         BSScrapList<BSTempEffect*> premoveTempEffectA;
         RemoveOnCrippleClosure kCollect(apActor, this, premoveTempEffectA);
         {
-            ProcessLists* pProcessLists = BSTSingletonSDMBase_pinstanceS_15;
+            ProcessLists* pProcessLists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
             BSAutoLock<BSSpinLock> kLock(pProcessLists->MagicEffectsLock);
             BSTArray_ForEach_lambda_7b2d1e90(&pProcessLists->MagicEffectA, kCollect);
         }
         for (BSScrapList<BSTempEffect*>::Iterator it = premoveTempEffectA.begin(); it != premoveTempEffectA.end(); ++it)
-            ProcessLists_RemoveTempEffect(BSTSingletonSDMBase_pinstanceS_15, *it);
+            ProcessLists_RemoveTempEffect(BSTSingletonSDMBase_pinstanceS_ProcessLists, *it);
     }
 }

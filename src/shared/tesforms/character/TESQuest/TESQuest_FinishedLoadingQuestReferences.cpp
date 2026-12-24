@@ -19,10 +19,10 @@ class TESObjectCELL;
 class TESWorldSpace;
 
 // Memory context for the current thread.
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 struct BSMemoryContextScope {
-    explicit BSMemoryContextScope(unsigned int auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~BSMemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    explicit BSMemoryContextScope(unsigned int auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~BSMemoryContextScope() { etMemContextS = uiPrevious; }
     unsigned int uiPrevious;
 };
 
@@ -109,7 +109,7 @@ extern bool Actor_RecalcLeveledActor(Actor* self, unsigned int auiCurrentTime); 
 static inline bool IsTemporary(const TESForm* apForm) { return (apForm->iFormFlags >> 14) & 1; }
 
 class ExtraTextDisplayData : public BSExtraData {};
-extern void ExtraTextDisplayData_SetCustomName_ExtraTextDisplayData(ExtraTextDisplayData* self, ExtraTextDisplayData& arDisplayData); // SetCustomName
+extern void ExtraTextDisplayData_SetCustomName_ExtraDataObjects(ExtraTextDisplayData* self, ExtraTextDisplayData& arDisplayData); // SetCustomName
 
 class BaseExtraList {
 public:
@@ -192,7 +192,7 @@ public:
     // CreateReferenceAtLocation returns the handle through a slot after the object pointer.
     RefHandle CreateReferenceAtLocation(NEW_REFR_DATA& arData);
 };
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 class TES;
 extern TES* tes_2;
@@ -200,12 +200,12 @@ extern bool TES_IsCellLoaded(TES* self, TESObjectCELL* apCell, bool abIgnorebuff
 extern int TES_GetCellPriority(TES* self, const TESObjectCELL* apCell, NiPoint3* apPos);          // GetCellPriority
 extern bool TESObjectCELL_CheckRefWants3D(const TESObjectCELL* apCell, const TESObjectREFR* apRef);         // CheckRefWants3D
 class ModelLoader;
-extern ModelLoader* BSTSingletonSDMBase_pinstanceS_14;
+extern ModelLoader* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 extern void ModelLoader_QueueReference(ModelLoader* self, TESObjectREFR* apRef, int aePriority, bool abAllowQueueReferenceQueuing);
-static inline ModelLoader* GetModelLoader() { return BSTSingletonSDMBase_pinstanceS_14; }
+static inline ModelLoader* GetModelLoader() { return BSTSingletonSDMBase_pinstanceS_ModelLoader; }
 
 class BGSDynamicPersistenceManager;
-extern BGSDynamicPersistenceManager* BSTSingletonExplicit_pInstanceS;
+extern BGSDynamicPersistenceManager* BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;
 extern bool BGSDynamicPersistenceManager_PromoteReference(BGSDynamicPersistenceManager* self, TESObjectREFR* apRef, TESForm* apOwner); // PromoteReference
 
 extern void BGSDynamicPersistenceManager_RefPromoteAutoLock_ctor(void* self);
@@ -259,7 +259,7 @@ struct ForceEntry {
     unsigned int uiValue;
     ForceEntry* pNext;
 };
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned int& aiCRC, unsigned __int64 auiData, unsigned int aInitialValue);
+extern void BSCRC32_GenerateCRC_uint64(unsigned int& aiCRC, unsigned __int64 auiData, unsigned int aInitialValue);
 struct ForceMap {
     unsigned __int64 uiPad;
     unsigned int uiState, uiCapacity, uiFree, uiLastFree;
@@ -270,7 +270,7 @@ struct ForceMap {
     __forceinline iterator Find(const BGSBaseAlias* apKey) const
     {
         unsigned int uiHash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(uiHash, reinterpret_cast<unsigned __int64>(apKey), 0);
+        BSCRC32_GenerateCRC_uint64(uiHash, reinterpret_cast<unsigned __int64>(apKey), 0);
         if (pEntries) {
             ForceEntry* pEntry = pEntries + (size_t(uiCapacity - 1) & uiHash);
             if (pEntry && pEntry->pNext) {
@@ -318,7 +318,7 @@ struct HandleSmallArray {
         return BSUntypedPointerHandle_21_5_hNull;
     }
 };
-extern void BSTArray_Remove_TESQuest(HandleSmallArray* self, unsigned int aiIndex, unsigned int aiHowMany); // Remove
+extern void BSTArray_Remove_BSPointerHandle_4(HandleSmallArray* self, unsigned int aiIndex, unsigned int aiHowMany); // Remove
 
 template <class T> struct BSTArrayIterator {
     T* current;
@@ -357,7 +357,7 @@ template <class T> static inline void ArrayPush(BSTArray<T, BSTArrayHeapAllocato
             *pItem = arValue;
     }
 }
-extern unsigned int AddUnique_Workshop_2(BSTArray<RefHandle, BSTArrayHeapAllocator>& arArray, const RefHandle& arValue); // AddUnique
+extern unsigned int AddUnique_BSPointerHandle_TESObjectREFR(BSTArray<RefHandle, BSTArrayHeapAllocator>& arArray, const RefHandle& arValue); // AddUnique
 
 struct BSTObjectArenaScrapAllocBase {
     BSTObjectArenaScrapAllocBase();
@@ -466,7 +466,7 @@ public:
     BSTArray<RefHandle, BSTArrayHeapAllocator> PromotedRefsArray;        // 0x2d8
 };
 extern void TESQuest_ReserveAliasedForms(const TESQuest* self, bool abReserve);                   // ReserveAliasedForms
-extern unsigned int TESQuest_GetAliasIndex_u_int(const TESQuest* self, unsigned int auiAliasID); // GetAliasIndex
+extern unsigned int TESQuest_GetAliasIndex_uint(const TESQuest* self, unsigned int auiAliasID); // GetAliasIndex
 extern void TESQuest_StoreRefHandleInAlias(TESQuest* self, unsigned int auiAliasID, RefHandle ahRef); // StoreRefHandleInAlias
 extern void TESQuest_SwapAliasedRefsAt(TESQuest* self, unsigned int auiAliasIndex, RefHandle ahOldRef, RefHandle ahNewRef); // SwapAliasedRefsAt
 
@@ -476,7 +476,7 @@ __forceinline RefHandle TESQuest::GetAliasedRefHandle(unsigned int auiAliasID) c
     if (auiAliasID == 0xfffffffe) {
         hRef = hPlayer_2;
     } else {
-        unsigned int uiIndex = TESQuest_GetAliasIndex_u_int(this, auiAliasID);
+        unsigned int uiIndex = TESQuest_GetAliasIndex_uint(this, auiAliasID);
         if (uiIndex != 0xffffffff)
             hRef = ArrayAt(const_cast<TESQuest*>(this)->hAliasedHandlesA, uiIndex).GetAt(0);
     }
@@ -514,11 +514,11 @@ void TESQuest::FinishedLoadingQuestReferences()
                                         RefHandle hgoodref;
                                         TESObjectREFR_GetHandle(static_cast<TESObjectREFR*>(pform), hgoodref);
                                         ArrayAt(hAliasedHandlesA, i).QBuffer()[j] = hgoodref;
-                                        AddUnique_Workshop_2(PromotedRefsArray, hgoodref);
+                                        AddUnique_BSPointerHandle_TESObjectREFR(PromotedRefsArray, hgoodref);
                                         TESQuest_StoreRefHandleInAlias(this, uiforceto, hgoodref);
                                         BGSRefAlias_ApplyToRef(prefalias, hgoodref, true);
                                     } else {
-                                        BSTArray_Remove_TESQuest(&ArrayAt(hAliasedHandlesA, i), j, 1);
+                                        BSTArray_Remove_BSPointerHandle_4(&ArrayAt(hAliasedHandlesA, i), j, 1);
                                         --uiTotalRefsAliased;
                                         // Both alias types query the location after removal. The type comparison survives.
                                         if (palias->QType().pData == BGSRefAlias_CollType.pData)
@@ -569,14 +569,14 @@ void TESQuest::FinishedLoadingQuestReferences()
                                     refData.bClearStillLoadingFlag = false;
                                     refData.bInitiallyDisabled = bdisabled;
                                     refData.pModExtra = static_cast<BGSObjectInstanceExtra*>(pmodextra);
-                                    hnewref = BSTSingletonSDMBase_pinstanceS_17->CreateReferenceAtLocation(refData);
+                                    hnewref = BSTSingletonSDMBase_pinstanceS_TESDataHandler->CreateReferenceAtLocation(refData);
                                 }
                             }
                             NiPointer<TESObjectREFR> spnewref;
                             BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(hnewref, spnewref);
                             if (spnewref) {
                                 TESQuest_SwapAliasedRefsAt(this, i, href, hnewref);
-                                BGSDynamicPersistenceManager_PromoteReference(BSTSingletonExplicit_pInstanceS, spnewref, this);
+                                BGSDynamicPersistenceManager_PromoteReference(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager, spnewref, this);
                                 ArrayPush(PromotedRefsArray, hnewref);
                                 TESForm_SetInGameFormFlags(spnewref, 0x40, false);
                                 TESQuest_StoreRefHandleInAlias(this, BGSBaseAlias_QForceToAlias(prefalias), hnewref);
@@ -596,7 +596,7 @@ void TESQuest::FinishedLoadingQuestReferences()
                                     if (!pnewtextdata) {
                                         GetExtraList(spnewref)->AddExtra(ptextdata);
                                     } else {
-                                        ExtraTextDisplayData_SetCustomName_ExtraTextDisplayData(pnewtextdata, *ptextdata);
+                                        ExtraTextDisplayData_SetCustomName_ExtraDataObjects(pnewtextdata, *ptextdata);
                                         delete ptextdata;
                                     }
                                 }

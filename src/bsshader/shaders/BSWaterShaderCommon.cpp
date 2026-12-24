@@ -1,6 +1,9 @@
 // Functions of bsshader/shaders/BSWaterShaderCommon in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <stdint.h>
+#include <windows.h>
+#include "MemoryManager.h"
+#include <stdlib.h>
 
 // @f4 0x1428dfbb0
 namespace ns_BSWaterShaderVertexConstants_GetString {
@@ -65,92 +68,92 @@ int BSWaterShaderVertexConstants_GetPerGeometryRegisterCount(unsigned int code)
 
 // @f4 0x1428dfca0
 namespace ns_BSWaterShaderPixelConstants_GetString {
-extern uint8_t string_3479[];
-extern uint8_t string_3480[];
-extern uint8_t string_3497[];
-extern uint8_t string_3513[];
-extern uint8_t string_3547[];
-extern uint8_t string_3562[];
-extern uint8_t string_3579[];
-extern uint8_t string_3594[];
-extern uint8_t string_3595[];
-extern uint8_t string_3596[];
-extern uint8_t string_3597[];
-extern uint8_t string_3598[];
-extern uint8_t string_3599[];
-extern uint8_t string_3600[];
-extern uint8_t string_3601[];
-extern uint8_t string_3602[];
-extern uint8_t string_3603[];
-extern uint8_t string_3604[];
-extern uint8_t string_3605[];
-extern uint8_t string_3606[];
-extern uint8_t string_3607[];
-extern uint8_t string_3608[];
-extern uint8_t string_3609[];
-extern uint8_t string_3610[];
-extern uint8_t string_3611[];
-extern uint8_t string_3612[];
-extern uint8_t string_3613[];
+extern uint8_t str_SSLRParams0[];
+extern uint8_t str_SSLRParams1[];
+extern uint8_t str_VPOSOffset[];
+extern uint8_t str_TextureProj[];
+extern uint8_t str_LightColor[];
+extern uint8_t str_SunColor[];
+extern uint8_t str_PosAdjust[];
+extern uint8_t str_ShallowColor[];
+extern uint8_t str_DeepColor[];
+extern uint8_t str_WorldSpaceDeepColor[];
+extern uint8_t str_HorizonSkyColor[];
+extern uint8_t str_LowerSkyColor[];
+extern uint8_t str_UpperSkyColor[];
+extern uint8_t str_LightSiltColor[];
+extern uint8_t str_DarkSiltColor[];
+extern uint8_t str_ReflectPlane[];
+extern uint8_t str_ProjData[];
+extern uint8_t str_VarAmounts[];
+extern uint8_t str_SunDir[];
+extern uint8_t str_NumLights[];
+extern uint8_t str_LightPos[];
+extern uint8_t str_WaterParams[];
+extern uint8_t str_WaterParams2[];
+extern uint8_t str_WaterParams3[];
+extern uint8_t str_WaterParams4[];
+extern uint8_t str_NormalsAmplitude[];
+extern uint8_t str_Add_your_constant_to_BSWaterShaderPixelC[];
 
 uint8_t * BSWaterShaderPixelConstants_GetString(uint32_t argument1)
 
 {
   switch(argument1) {
   case 0:
-    return string_3513;
+    return str_TextureProj;
   case 1:
-    return string_3594;
+    return str_ShallowColor;
   case 2:
-    return string_3595;
+    return str_DeepColor;
   case 3:
-    return string_3596;
+    return str_WorldSpaceDeepColor;
   case 4:
-    return string_3597;
+    return str_HorizonSkyColor;
   case 5:
-    return string_3598;
+    return str_LowerSkyColor;
   case 6:
-    return string_3599;
+    return str_UpperSkyColor;
   case 7:
-    return string_3600;
+    return str_LightSiltColor;
   case 8:
-    return string_3601;
+    return str_DarkSiltColor;
   case 9:
-    return string_3579;
+    return str_PosAdjust;
   case 10:
-    return string_3602;
+    return str_ReflectPlane;
   case 0xb:
-    return string_3603;
+    return str_ProjData;
   case 0xc:
-    return string_3604;
+    return str_VarAmounts;
   case 0xd:
-    return string_3605;
+    return str_SunDir;
   case 0xe:
-    return string_3562;
+    return str_SunColor;
   case 0xf:
-    return string_3606;
+    return str_NumLights;
   case 0x10:
-    return string_3607;
+    return str_LightPos;
   case 0x11:
-    return string_3547;
+    return str_LightColor;
   case 0x12:
-    return string_3608;
+    return str_WaterParams;
   case 0x13:
-    return string_3609;
+    return str_WaterParams2;
   case 0x14:
-    return string_3610;
+    return str_WaterParams3;
   case 0x15:
-    return string_3611;
+    return str_WaterParams4;
   case 0x16:
-    return string_3612;
+    return str_NormalsAmplitude;
   case 0x17:
-    return string_3497;
+    return str_VPOSOffset;
   case 0x18:
-    return string_3479;
+    return str_SSLRParams0;
   case 0x19:
-    return string_3480;
+    return str_SSLRParams1;
   default:
-    return string_3613;
+    return str_Add_your_constant_to_BSWaterShaderPixelC;
   }
 }
 }   // namespace ns_BSWaterShaderPixelConstants_GetString
@@ -196,7 +199,7 @@ int BSWaterShaderPixelConstants_GetSize(unsigned int x)
 
 // @f4 0x1428dfeb0
 namespace ns_BSWaterShaderSamplers_GetString {
-extern "C" char string_3614[];
+extern "C" char str_Add_your_constant_to_BSWaterShaderSample[];
 
 // BSWaterShaderSamplers_GetString (src: reasoned from the sampler-name jump table in the executable).
 char const* BSWaterShaderSamplers_GetString(unsigned int x)
@@ -215,7 +218,7 @@ char const* BSWaterShaderSamplers_GetString(unsigned int x)
     case 9:  return "SSRSampler";
     case 10: return "SSRBlendSampler";
     case 11: return "MaterialIdSampler";
-    default: return (char const*)string_3614;
+    default: return (char const*)str_Add_your_constant_to_BSWaterShaderSample;
     }
 }
 }   // namespace ns_BSWaterShaderSamplers_GetString
@@ -347,3 +350,27 @@ ShaderMacro* BSWaterShaderMacros_Get(unsigned flags, ShaderMacro* macros)
     return macros;
 }
 }   // namespace ns_BSWaterShaderMacros_Get
+
+// @f4 0x1428e01c0
+namespace ns_BSWaterShaderMacros_GetVertexShaderID {
+// Returns argument 1 unchanged.
+int BSWaterShaderMacros_GetVertexShaderID(int value) { return value; }
+}   // namespace ns_BSWaterShaderMacros_GetVertexShaderID
+
+// @f4 0x1428e01d0
+namespace ns_BSWaterShaderMacros_GetPixelShaderID {
+// Keeps only the 4-bit field at bit 13 when it is 9 or 10; other values pass unchanged.
+uint32_t BSWaterShaderMacros_GetPixelShaderID(uint32_t flags)
+{
+    uint32_t field = (flags >> 13) & 0xF;
+    if (field - 9 <= 1) {
+        return field << 13;
+    }
+    return flags;
+}
+}   // namespace ns_BSWaterShaderMacros_GetPixelShaderID
+
+// @f4 0x1428e01f0
+namespace ns_BSWaterShaderMacros_GetShaderVersion {
+int BSWaterShaderMacros_GetShaderVersion(void* self) { return 26; }
+}   // namespace ns_BSWaterShaderMacros_GetShaderVersion

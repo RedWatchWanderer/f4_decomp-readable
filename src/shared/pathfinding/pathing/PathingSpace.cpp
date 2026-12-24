@@ -7,17 +7,17 @@
 #include <windows.h>
 
 // @f4 0x14077ba80
-namespace ns_PathingSpace_ctor_void {
+namespace ns_PathingSpace_ctor {
 struct RC { unsigned int rc; RC() : rc(0) {} };
 template<class T> struct W { T v; W() : v(0) {} W(T x) : v(x) {} };
 // src: RTTI
 struct PathingSpace : RC { virtual ~PathingSpace(); void* m10; unsigned int m18; PathingSpace(); };
 // src: RTTI
 PathingSpace::PathingSpace() : m10(0), m18(0xffffffff) {}
-}   // namespace ns_PathingSpace_ctor_void
+}   // namespace ns_PathingSpace_ctor
 
 // @f4 0x14077bab0
-namespace ns_PathingSpace_ctor_TESWorldSpace_TESObjectCELL {
+namespace ns_PathingSpace_ctor_TESWorldSpace {
 struct WorldSpace;
 
 struct Cell
@@ -82,7 +82,7 @@ PathingSpace* PathingSpace_ctor(PathingSpace* pathingSpace, WorldSpace* worldSpa
     pathingSpace->PathingSpace::PathingSpace(worldSpace, cell);
     return pathingSpace;
 }
-}   // namespace ns_PathingSpace_ctor_TESWorldSpace_TESObjectCELL
+}   // namespace ns_PathingSpace_ctor_TESWorldSpace
 
 // @f4 0x14077bb10
 namespace ns_PathingSpace_dtor {
@@ -101,28 +101,28 @@ BSPathingSpace::~BSPathingSpace()
 
 // @f4 0x14077bb30
 namespace ns_PathingSpace_GetType {
-extern "C" void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(int* out, const char* name, uint32_t a, uint32_t b);
+extern "C" void BSCRC32_GenerateCRC_char_ForceCaseMode(int* out, const char* name, uint32_t a, uint32_t b);
 
 // src: reasoned name — looks up a named pathing-space id.
 int PathingSpace_GetType(int unused)
 {
     int value = 0;
-    BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&value, "PathingSpace", 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(&value, "PathingSpace", 0, 0);
     return value;
 }
 }   // namespace ns_PathingSpace_GetType
 
 // @f4 0x14077bb70
 namespace ns_PathingSpace_GetClassType {
-uint64_t BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(uint64_t, uint64_t, uint32_t, uint32_t);
+uint64_t BSCRC32_GenerateCRC_char_ForceCaseMode(uint64_t, uint64_t, uint32_t, uint32_t);
 
-extern unsigned char string_480[];
+extern unsigned char str_PathingSpace[];
 
 uint32_t PathingSpace_GetClassType()
 {
     uint32_t outputValue1;
     outputValue1 = 0;
-    BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(reinterpret_cast<uintptr_t>(&outputValue1), reinterpret_cast<uintptr_t>(string_480), 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(reinterpret_cast<uintptr_t>(&outputValue1), reinterpret_cast<uintptr_t>(str_PathingSpace), 0, 0);
     const uint32_t value3 = outputValue1;
     return value3;
 }
@@ -246,51 +246,51 @@ unsigned char PathingSpace_GetFlightMaximumHeightAtPosition(Object* apThis, void
 }   // namespace ns_PathingSpace_GetFlightMaximumHeightAtPosition
 
 // @f4 0x14077bca0
-namespace ns_lambda_215df5de_operator_call {
+namespace ns_PathingSpace_lambda_215df5de_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_215df5de_operator_call(uint32_t* key, uint64_t* value) {
+bool PathingSpace_lambda_215df5de_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(&BSTSingletonSDMBase_pinstanceS_2->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_215df5de_operator_call
+}   // namespace ns_PathingSpace_lambda_215df5de_operator_call
 
 // @f4 0x14077bd70
-namespace ns_lambda_95024444_operator_call {
+namespace ns_PathingSpace_lambda_95024444_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_95024444_operator_call(void*, void** handle)
+bool PathingSpace_lambda_95024444_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_95024444_operator_call
+}   // namespace ns_PathingSpace_lambda_95024444_operator_call
 
 // @f4 0x14077bd90
-namespace ns_lambda_95024444_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_PathingSpace_lambda_95024444_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_95024444_helper_func_cdecl(void* const& item)
+bool PathingSpace_lambda_95024444_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_95024444_helper_func_cdecl
+}   // namespace ns_PathingSpace_lambda_95024444_helper_func_cdecl
 
 // @f4 0x14077be30
 namespace ns_BSPathingSpace_scalar_deleting_dtor {

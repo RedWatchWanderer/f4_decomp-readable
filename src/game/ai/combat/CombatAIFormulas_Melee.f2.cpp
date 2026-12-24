@@ -69,12 +69,12 @@ extern SettingT<GameSettingCollection> fCombatAttackChanceLastAttackBonusTime;
 extern SettingT<GameSettingCollection> fCombatAttackChanceLastAttackBonus;
 
 extern float CombatAIFormulas_CalcModifiedOffensiveMult(Actor *apActor);
-extern float CombatAIFormulas_Interpolate_float_float_float(float afValue, float afOutputRangeMin, float afOutputRangeMax);
+extern float CombatAIFormulas_Interpolate(float afValue, float afOutputRangeMin, float afOutputRangeMax);
 extern bool CombatUtilities_IsTargetIncapacitated(Actor *apTarget);
 extern bool CombatUtilities_IsActorUsingMagic(Actor *apActor);
 extern float CombatAIFormulas_CalcDefensiveMult(Actor *apActor);
 extern unsigned int CombatFormulas_GetNumCrippledAttackConditions(const Actor &arActor);
-extern float CombatAIFormulas_Interpolate_float_float_float_float_float(float afValue, float afInputRangeMin, float afInputRangeMax, float afOutputRangeMin, float afOutputRangeMax);
+extern float CombatAIFormulas_Interpolate_2(float afValue, float afInputRangeMin, float afInputRangeMax, float afOutputRangeMin, float afOutputRangeMax);
 
 static inline float Max(float a, float b) { return a > b ? a : b; }
 
@@ -96,7 +96,7 @@ public:
 
 // src: PC_PDB_2019 0x14123dfc0
 float CombatAIFormulas::CalcMeleeAttackChance(Actor *apActor, Actor *apTarget) {
-  float fChance = CombatAIFormulas_Interpolate_float_float_float(CombatAIFormulas_CalcModifiedOffensiveMult(apActor), fCombatAttackChanceMin.uValue.f,
+  float fChance = CombatAIFormulas_Interpolate(CombatAIFormulas_CalcModifiedOffensiveMult(apActor), fCombatAttackChanceMin.uValue.f,
                                 fCombatAttackChanceMax.uValue.f);
   if (CombatUtilities_IsTargetIncapacitated(apTarget)) {
     TESCombatStyle *pStyle = apActor->GetCombatStyle();
@@ -106,7 +106,7 @@ float CombatAIFormulas::CalcMeleeAttackChance(Actor *apActor, Actor *apTarget) {
     if (eState - 1 <= 1)
       fChance *= fCombatAttackChanceBlockingSwingMult.uValue.f;
     else if (!CombatUtilities_IsActorUsingMagic(apTarget))
-      fChance *= CombatAIFormulas_Interpolate_float_float_float(CombatAIFormulas_CalcDefensiveMult(apActor), fCombatAttackChanceBlockingMultMax.uValue.f,
+      fChance *= CombatAIFormulas_Interpolate(CombatAIFormulas_CalcDefensiveMult(apActor), fCombatAttackChanceBlockingMultMax.uValue.f,
                                fCombatAttackChanceBlockingMultMin.uValue.f);
   }
   if (apActor->pCombatController) {
@@ -120,7 +120,7 @@ float CombatAIFormulas::CalcMeleeAttackChance(Actor *apActor, Actor *apTarget) {
     float fAge = lastAttack.GetAge();
     float fBonusTime = fCombatAttackChanceLastAttackBonusTime.uValue.f;
     fAge = fAge < fBonusTime ? fAge : fBonusTime;
-    fChance *= CombatAIFormulas_Interpolate_float_float_float_float_float(fAge, 0.0f, fBonusTime, real_3f800000, fCombatAttackChanceLastAttackBonus.uValue.f);
+    fChance *= CombatAIFormulas_Interpolate_2(fAge, 0.0f, fBonusTime, real_3f800000, fCombatAttackChanceLastAttackBonus.uValue.f);
   }
   return fChance;
 }
@@ -209,7 +209,7 @@ extern "C"
     extern float AITimer_fTimer;
 
     float CombatAIFormulas_CalcDefensiveMult(Actor* apActor);
-    float CombatAIFormulas_Interpolate_float_float_float(float value, float minimum, float maximum);
+    float CombatAIFormulas_Interpolate(float value, float minimum, float maximum);
     BlockChanceShield* Actor_GetCurrentShield(Actor* apActor, BlockChanceShield* shield);
     BlockChanceCombatStyle* Actor_GetCombatStyle(Actor* apActor);
 }
@@ -280,7 +280,7 @@ struct CombatAIFormulas
 float CombatAIFormulas::CalcBlockChance(Actor* apActor)
 {
     float defensiveMult = CombatAIFormulas_CalcDefensiveMult(apActor);
-    float blockChance = CombatAIFormulas_Interpolate_float_float_float(defensiveMult, fCombatBlockChanceMin_uValue_str, fCombatBlockChanceMax_uValue_str);
+    float blockChance = CombatAIFormulas_Interpolate(defensiveMult, fCombatBlockChanceMin_uValue_str, fCombatBlockChanceMax_uValue_str);
     BlockChanceShield currentShield;
     BlockChanceShield* shield = Actor_GetCurrentShield(apActor, &currentShield);
     ShieldInstanceData* instanceData = currentShield.spInstanceData.pPtr;

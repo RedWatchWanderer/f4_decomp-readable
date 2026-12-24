@@ -3,6 +3,9 @@
 #include <xmmintrin.h>
 #include <new>
 #include <intrin.h>
+#include <windows.h>
+#include "hkPlanarPrelude.h"
+#include <stdint.h>
 
 // @f4 0x141ab89d0
 namespace ns_finishLoadedObjecthkxEnumItem {
@@ -709,3 +712,214 @@ void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 
 template class hkArrayBase<hkxEnum::Item>;
 }   // namespace ns_hkArrayBase_hkxEnum_Item_clearAndDeallocate
+
+// @f4 0x141ab9040
+namespace ns_hkArrayBase_hkxEnum_Item_clear {
+class hkStringPtr
+{
+public:
+    ~hkStringPtr();
+
+    const char* m_stringAndFlag;
+};
+
+namespace hkArrayUtil
+{
+    template<typename T>
+    inline void destruct(T* t, int n)
+    {
+        for (int i = n - 1; i >= 0; --i)
+        {
+            t[i].~T();
+        }
+    }
+}
+
+template<typename T>
+class hkArrayBase
+{
+public:
+    // src: PC_PDB_2019 0x141ab9040
+    void clear()
+    {
+        hkArrayUtil::destruct(m_data, m_size);
+        m_size = 0;
+    }
+
+    T*  m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+namespace hkxEnum { struct Item
+{
+    uint64_t unk00;
+    hkStringPtr m_string08;
+};
+}
+
+template void hkArrayBase<hkxEnum::Item>::clear();
+}   // namespace ns_hkArrayBase_hkxEnum_Item_clear
+
+// @f4 0x141ab90a0
+namespace ns_hkArray_hkxEnum_Item_hkContainerHeapAllocator_clearAndDeallocate {
+// src: PC_PDB_2019 0x141ab90a0
+class hkContainerHeapAllocator
+{
+public:
+	virtual void Unknown00();
+	virtual void Unknown01();
+	virtual void Unknown02();
+	virtual void Unknown03();
+	virtual void Free(void* p, int numBytes);
+};
+
+extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
+
+class hkStringPtr
+{
+public:
+	void* m_ptr;
+
+	~hkStringPtr();
+};
+
+class hkSignal
+{
+public:
+	void* m_pThis;
+
+	void destroy();
+};
+
+namespace hkxEnum
+{
+	struct Item
+	{
+	public:
+		char m_head[8];
+		hkStringPtr m_member;
+
+		~Item() {}
+	};
+}
+
+template <typename T, typename A>
+class hkArray
+{
+public:
+	T* m_data;
+	int m_size;
+	int m_capacityAndFlags;
+
+	~hkArray();
+};
+
+// src: PC_PDB_2019 0x141ab90a0
+template <typename T, typename A>
+hkArray<T, A>::~hkArray()
+{
+	T* pData = m_data;
+	for (int i = m_size - 1; i >= 0; --i)
+		pData[i].~T();
+	m_size = 0;
+	if (m_capacityAndFlags >= 0)
+	{
+		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
+		alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
+	}
+	m_data = 0;
+	m_capacityAndFlags = 0x80000000;
+}
+
+template hkArray<hkxEnum::Item, hkContainerHeapAllocator>::~hkArray();
+}   // namespace ns_hkArray_hkxEnum_Item_hkContainerHeapAllocator_clearAndDeallocate
+
+// @f4 0x142aea820
+namespace ns_init_hkxEnumClass {
+extern unsigned char hkxEnumClass_Members[];
+extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkxEnumClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
+
+void init_hkxEnumClass()
+{
+    hkClass_ctor(hkxEnumClass, "hkxEnum", hkReferencedObjectClass_2, 32, 0, 0, 0, 0, hkxEnumClass_Members, 1, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hkxEnumClass
+
+// @f4 0x142aea890
+namespace ns_init_hkxEnumItemClass {
+extern unsigned char hkxEnum_ItemClass_Members[];
+extern unsigned char hkxEnumItemClass[];
+
+void hkClass_ctor(void*, const char*, int, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
+
+void init_hkxEnumItemClass()
+{
+    hkClass_ctor(hkxEnumItemClass, "hkxEnumItem", 0, 16, 0, 0, 0, 0, hkxEnum_ItemClass_Members, 2, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hkxEnumItemClass
+
+// @f4 0x142aea8f0
+namespace ns_init_hkxEnumTypeInfo {
+extern const char* hkxEnumTypeInfo;
+extern const char* hkxEnumTypeInfo_m_scopedName;
+extern void* hkxEnumTypeInfo_m_finishLoadedObjectFunction;
+extern void* hkxEnumTypeInfo_m_cleanupLoadedObjectFunction;
+extern void* hkxEnumTypeInfo_m_vtable;
+extern unsigned __int64 hkxEnumTypeInfo_m_size;
+void* getVtablehkxEnum();
+void finishLoadedObjecthkxEnum(void* apObject);
+void cleanupLoadedObjecthkxEnum(void* apObject);
+
+void init_hkxEnumTypeInfo()
+{
+	void* pType = getVtablehkxEnum();
+	hkxEnumTypeInfo = "hkxEnum";
+	hkxEnumTypeInfo_m_scopedName = "!hkxEnum";
+	hkxEnumTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkxEnum;
+	hkxEnumTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkxEnum;
+	hkxEnumTypeInfo_m_vtable = pType;
+	hkxEnumTypeInfo_m_size = 0x20;
+}
+}   // namespace ns_init_hkxEnumTypeInfo
+
+// @f4 0x142aea950
+namespace ns_init_hkxSparselyAnimatedEnumClass {
+extern unsigned char hkxSparselyAnimatedEnumClass_Members[];
+extern unsigned char hkxSparselyAnimatedIntClass[];
+extern unsigned char hkxSparselyAnimatedEnumClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, uint32_t);
+
+void init_hkxSparselyAnimatedEnumClass()
+{
+    hkClass_ctor(hkxSparselyAnimatedEnumClass, "hkxSparselyAnimatedEnum", hkxSparselyAnimatedIntClass, 56, 0, 0, 0, 0, hkxSparselyAnimatedEnumClass_Members, 1, 0, 0, 0, 1);
+}
+}   // namespace ns_init_hkxSparselyAnimatedEnumClass
+
+// @f4 0x142aea9c0
+namespace ns_init_hkxSparselyAnimatedEnumTypeInfo {
+extern const char* hkxSparselyAnimatedEnumTypeInfo;
+extern const char* hkxSparselyAnimatedEnumTypeInfo_m_scopedName;
+extern void* hkxSparselyAnimatedEnumTypeInfo_m_finishLoadedObjectFunction;
+extern void* hkxSparselyAnimatedEnumTypeInfo_m_cleanupLoadedObjectFunction;
+extern void* hkxSparselyAnimatedEnumTypeInfo_m_vtable;
+extern unsigned __int64 hkxSparselyAnimatedEnumTypeInfo_m_size;
+void* getVtablehkxSparselyAnimatedEnum();
+void finishLoadedObjecthkxSparselyAnimatedEnum(void* apObject);
+void cleanupLoadedObjecthkxSparselyAnimatedEnum(void* apObject);
+
+void init_hkxSparselyAnimatedEnumTypeInfo()
+{
+	void* pType = getVtablehkxSparselyAnimatedEnum();
+	hkxSparselyAnimatedEnumTypeInfo = "hkxSparselyAnimatedEnum";
+	hkxSparselyAnimatedEnumTypeInfo_m_scopedName = "!hkxSparselyAnimatedEnum";
+	hkxSparselyAnimatedEnumTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkxSparselyAnimatedEnum;
+	hkxSparselyAnimatedEnumTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkxSparselyAnimatedEnum;
+	hkxSparselyAnimatedEnumTypeInfo_m_vtable = pType;
+	hkxSparselyAnimatedEnumTypeInfo_m_size = 0x38;
+}
+}   // namespace ns_init_hkxSparselyAnimatedEnumTypeInfo

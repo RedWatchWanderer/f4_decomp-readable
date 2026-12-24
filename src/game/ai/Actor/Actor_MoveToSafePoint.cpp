@@ -708,35 +708,35 @@ struct ActorHandleArray
 
 ActorPackage* AIProcess_GetActorPackageThatIsRunning(AIProcess* pProcess);
 bool AIProcess_VisitProcedureTree(AIProcess* pProcess, Actor& kActor, ActorPackage& kPackage, IVisitProcedures& kVisitor, float fValue, bool bA, bool bB, bool bC);
-unsigned int BSTArray_Add_NiPoint3_float_float(BSPathingAvoidNodeArray* pArray, const NiPoint3& kPoint, float fA, float fB);
+unsigned int BSTArray_Add_BSPathingAvoidNode_NiPoint3(BSPathingAvoidNodeArray* pArray, const NiPoint3& kPoint, float fA, float fB);
 bool Pathing_AddAvoidNodesForActorFunctor_operator_call(Pathing::AddAvoidNodesForActorFunctor* pFunctor, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >* pHandle);
 inline bool Pathing::AddAvoidNodesForActorFunctor::operator()(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hHandle) { return Pathing_AddAvoidNodesForActorFunctor_operator_call(this, &hHandle); }
 
-extern Pathing* BSTSingletonSDMBase_pinstanceS_3;
+extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
 
 // Q14: the singleton accessor of the static-buffer Pathing instance
 inline Pathing* Pathing::QInstance()
 {
-    return BSTSingletonSDMBase_pinstanceS_3;
+    return BSTSingletonSDMBase_pinstanceS_Pathing;
 }
 extern TES* tes_2;
 extern NiPointer<Actor> pPlayer_2;
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
-extern UI* BSTSingletonSDMBase_pinstanceS_26;
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
 // Q14: the singleton accessor of the static-buffer UI instance
 inline UI* UI::QInstance()
 {
-    return BSTSingletonSDMBase_pinstanceS_26;
+    return BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 }
 extern unsigned char TES_bLoadingMenuOpen;
 extern float appTimer_fDelta;
-extern ActorHandleArray* BSTSingletonSDMBase_pinstanceS_15;
+extern ActorHandleArray* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
 // Q14: the singleton accessor of the static-buffer process lists
 inline ActorHandleArray* ActorHandleArray::QInstance()
 {
-    return BSTSingletonSDMBase_pinstanceS_15;
+    return BSTSingletonSDMBase_pinstanceS_ProcessLists;
 }
 
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState
@@ -1222,7 +1222,7 @@ bool Actor::MoveToSafePoint(bool abForceMove)
                     if (pPlayer_2->GetMount(spmount) && spmount)
                         fOtherRadius = spmount->DoGetMovementRadius();
                 }
-                BSTArray_Add_NiPoint3_float_float(&avoidNodeArray, pPlayer_2->data.Location, fOwnRadius + fOtherRadius, fOtherRadius);
+                BSTArray_Add_BSPathingAvoidNode_NiPoint3(&avoidNodeArray, pPlayer_2->data.Location, fOwnRadius + fOtherRadius, fOtherRadius);
             }
             if (!actorLoc.ResolveNavMeshInfo())
             {

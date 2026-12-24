@@ -68,7 +68,7 @@ public:
     hkInt32 m_endOffset;
 };
 
-extern const char* extractAndAdvanceString_void_int(const void* p, int& offset);
+extern const char* extractAndAdvanceString(const void* p, int& offset);
 
 void hkPackfileSectionHeader_getImports(const hkPackfileSectionHeader* __restrict self, const void* sectionBegin,
     hkArray<hkResource::Import, hkContainerHeapAllocator>& importsOut)
@@ -80,7 +80,7 @@ void hkPackfileSectionHeader_getImports(const hkPackfileSectionHeader* __restric
         int locationOffset = extractAndAdvance_int(cursor, offset);
         if (locationOffset == -1)
             break;
-        const char* __restrict name = extractAndAdvanceString_void_int(cursor, offset);
+        const char* __restrict name = extractAndAdvanceString(cursor, offset);
         hkResource::Import& entry = importsOut.expandOne();
         entry.name = name;
         entry.location = static_cast<void**>(hkAddByteOffset(const_cast<void*>(sectionBegin), locationOffset));
@@ -95,7 +95,7 @@ struct StringTableEntry
     int32_t offset;
 };
 
-char* extractAndAdvanceString_void_int(char* base, StringTableEntry* entry)
+char* extractAndAdvanceString(char* base, StringTableEntry* entry)
 {
     int32_t offset = entry->offset;
     char* start = base + offset;

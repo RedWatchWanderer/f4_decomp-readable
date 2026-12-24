@@ -108,8 +108,8 @@ public:
 };
 
 // `anonymous namespace'::GenerateLocationsAndTangents and GenerateFloatingLocationsAndTangents
-bool GenerateLocationsAndTangents_BSPathingNodeGenerator(BSScrapArray<BSFastNavmeshEdgeLocation>& arLocations, BSScrapArray<BSPathingNode>& arNodes, const NiPoint3& arDirection, float afMaxNavmeshDistance, float afRadius);
-bool GenerateFloatingLocationsAndTangents_BSPathingNodeGenerator(BSScrapArray<BSFastNavmeshEdgeLocation>& arLocations, BSScrapArray<BSPathingNode>& arNodes, const NiPoint3& arDirection, float afMaxNavmeshDistance, float afRadius);
+bool GenerateLocationsAndTangents_BSScrapArray_BSFastNavmeshEdgeLocation(BSScrapArray<BSFastNavmeshEdgeLocation>& arLocations, BSScrapArray<BSPathingNode>& arNodes, const NiPoint3& arDirection, float afMaxNavmeshDistance, float afRadius);
+bool GenerateFloatingLocationsAndTangents(BSScrapArray<BSFastNavmeshEdgeLocation>& arLocations, BSScrapArray<BSPathingNode>& arNodes, const NiPoint3& arDirection, float afMaxNavmeshDistance, float afRadius);
 
 // Collects the edge locations a segment crosses.  Constructor and GenerateLocationsAndTangents have the bodies of
 // the game's out-of-line copies (0x142557c50, 0x142557e00).  Field names guessed.
@@ -128,9 +128,9 @@ public:
             LocationA.Insert(0, rExitLocation);
             LocationA.Add(rEntryLocation);
             if (bCanFloat)
-                bResult = GenerateFloatingLocationsAndTangents_BSPathingNodeGenerator(LocationA, rNodes, rDirection, fMaxNavmeshDistance, fActorRadius);
+                bResult = GenerateFloatingLocationsAndTangents(LocationA, rNodes, rDirection, fMaxNavmeshDistance, fActorRadius);
             else
-                bResult = GenerateLocationsAndTangents_BSPathingNodeGenerator(LocationA, rNodes, rDirection, fMaxNavmeshDistance, fActorRadius);
+                bResult = GenerateLocationsAndTangents_BSScrapArray_BSFastNavmeshEdgeLocation(LocationA, rNodes, rDirection, fMaxNavmeshDistance, fActorRadius);
         }
         return bResult;
     }
@@ -285,7 +285,7 @@ struct BSFastNavmeshEdgeLocation : BSFastNavmeshEdgeHandle {
 };
 
 // `anonymous namespace'::GenerateLocationsAndTangents (not bound in the symbol map)
-bool GenerateLocationsAndTangents_BSPathingNodeGenerator(BSScrapArray<BSFastNavmeshEdgeLocation>& arLocations, BSScrapArray<BSPathingNode>& arNodes, const NiPoint3& arDelta, float afHeight, float afRadius);
+bool GenerateLocationsAndTangents_BSScrapArray_BSFastNavmeshEdgeLocation(BSScrapArray<BSFastNavmeshEdgeLocation>& arLocations, BSScrapArray<BSPathingNode>& arNodes, const NiPoint3& arDelta, float afHeight, float afRadius);
 
 class FindMatchingEdgeFunctorUseHandles {
 };
@@ -313,7 +313,7 @@ public:
         if (bResult) {
             Locations.Insert(0, rExitLocation);
             Locations.Add(rEntryLocation);
-            bResult = GenerateLocationsAndTangents_BSPathingNodeGenerator(Locations, rNodes, rDelta, fHeight, fRadius);
+            bResult = GenerateLocationsAndTangents_BSScrapArray_BSFastNavmeshEdgeLocation(Locations, rNodes, rDelta, fHeight, fRadius);
         }
         return bResult;
     }

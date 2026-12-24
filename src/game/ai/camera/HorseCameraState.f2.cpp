@@ -13,7 +13,7 @@ extern uint8_t UserEvents_QTogglePOV_TogglePOVStr[];
 extern uint32_t UserEvents_QTogglePOV_local_static_guard;
 extern uint8_t atexit_UserEvents_QTogglePOV_TogglePOVStr;
 extern uint64_t NiPoint2_ZERO;
-extern const char string_511[];
+extern const char str_TogglePOV[];
 
 struct IDEvent
 {
@@ -55,7 +55,7 @@ void HorseCameraState::HandleEvent(const ButtonEvent* apEvent)
         {
             flags |= 1;
             UserEvents_QTogglePOV_local_static_guard = flags;
-            BSFixedString_ctor_char(UserEvents_QTogglePOV_TogglePOVStr, string_511);
+            BSFixedString_ctor_char(UserEvents_QTogglePOV_TogglePOVStr, str_TogglePOV);
             atexit_atonexit(&atexit_UserEvents_QTogglePOV_TogglePOVStr);
         }
 

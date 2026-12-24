@@ -63,18 +63,18 @@ struct Allocator {
     virtual void* BlockAlloc(int size);
 };
 
-struct BSAlignBoneModifier_141f5b470;
+struct LocalBSAlignBoneModifier;
 
-void* BSAlignBoneModifier_ctor_BSAlignBoneModifier(void* memory, const BSAlignBoneModifier_141f5b470* source);
+void* BSAlignBoneModifier_ctor(void* memory, const LocalBSAlignBoneModifier* source);
 
 // src: RTTI (slot 15 of BSAlignBoneModifier's vtable); the function's name is not known. Clones the modifier: a
-// 0xE0-byte block from the thread's heap, copy-constructed with BSAlignBoneModifier_ctor_BSAlignBoneModifier (null when out of memory).
-void* BSAlignBoneModifier_cloneNode(const BSAlignBoneModifier_141f5b470* object)
+// 0xE0-byte block from the thread's heap, copy-constructed with BSAlignBoneModifier_ctor (null when out of memory).
+void* BSAlignBoneModifier_cloneNode(const LocalBSAlignBoneModifier* object)
 {
     char* router = static_cast<char*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     void* memory = (*reinterpret_cast<Allocator**>(router + 0x58))->BlockAlloc(0xE0);
     if (memory) {
-        return BSAlignBoneModifier_ctor_BSAlignBoneModifier(memory, object);
+        return BSAlignBoneModifier_ctor(memory, object);
     }
     return 0;
 }

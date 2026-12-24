@@ -125,8 +125,8 @@ PNG_EXPORT(16, void, png_write_chunk_data, (png_structp png_ptr,
 #define PNG_FILTER_VALUE_LAST  5
 PNG_EXPORT(97, void, png_free, (png_structp png_ptr, png_voidp ptr));
 
-// png_error (src: libpng 1.5.13 png.h), declared and called through its placeholder png_error_2: the shared symbol map does not name it
-PNG_EXPORTA(102, void, png_error_2,
+// png_error (src: libpng 1.5.13 png.h), declared and called through its placeholder png_error: the shared symbol map does not name it
+PNG_EXPORTA(102, void, png_error,
     (png_structp png_ptr, png_const_charp error_message),
     PNG_NORETURN);
 
@@ -417,8 +417,8 @@ struct png_struct_def
 // src: libpng 1.5.13 pngpriv.h
 #  define PNG_EXTERN extern
 
-// png_write_data (src: libpng 1.5.13 pngpriv.h), declared and called through its placeholder png_write_data_2: the shared symbol map does not name it
-PNG_EXTERN void png_write_data_2 PNGARG((png_structp png_ptr,
+// png_write_data (src: libpng 1.5.13 pngpriv.h), declared and called through its placeholder png_write_data: the shared symbol map does not name it
+PNG_EXTERN void png_write_data PNGARG((png_structp png_ptr,
     png_const_bytep data, png_size_t length));
 
 PNG_EXTERN void png_calculate_crc PNGARG((png_structp png_ptr,
@@ -453,7 +453,7 @@ png_write_chunk_data(png_structp png_ptr, png_const_bytep data,
 
    if (data != NULL && length > 0)
    {
-      png_write_data_2(png_ptr, data, length);
+      png_write_data(png_ptr, data, length);
 
       /* Update the CRC after writing the data,
        * in case that the user I/O routine alters it.
@@ -462,11 +462,11 @@ png_write_chunk_data(png_structp png_ptr, png_const_bytep data,
    }
 }
 
-// png_write_compressed_data_out (src: libpng 1.5.13 pngwutil.c): the shared symbol map does not name this function, so it is written under its placeholder png_write_compressed_data_out_2
+// png_write_compressed_data_out (src: libpng 1.5.13 pngwutil.c): the shared symbol map does not name this function, so it is written under its placeholder png_write_compressed_data_out
 /* libpng declares this function static (file-local); it is written here with external linkage, because the checker cannot see a static function that nothing in this file calls. */
 /* Ship the compressed text out via chunk writes */
 void /* PRIVATE */
-png_write_compressed_data_out_2(png_structp png_ptr, compression_state *comp,
+png_write_compressed_data_out(png_structp png_ptr, compression_state *comp,
    png_size_t data_len)
 {
    int i;
@@ -539,7 +539,7 @@ png_write_compressed_data_out_2(png_structp png_ptr, compression_state *comp,
       }
 
       else
-         png_error_2(png_ptr,
+         png_error(png_ptr,
              "Invalid zlib compression method or flags in non-IDAT chunk");
    }
 #endif /* PNG_WRITE_OPTIMIZE_CMF_SUPPORTED */

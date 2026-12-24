@@ -176,6 +176,50 @@ ReceiverMaskCuller& ReceiverMaskCuller::operator=(const ReceiverMaskCuller& othe
 }
 }   // namespace ns_Umbra_ReceiverMaskCuller_operator_assign
 
+// @f4 0x1428aa260
+namespace ns_Umbra_ReceiverMaskCuller_addAABB {
+namespace Umbra
+{
+class Vector3
+{
+ public:
+    Vector3() : x(0.0f), y(0.0f), z(0.0f)
+    {
+    }
+
+    float x;
+    float y;
+    float z;
+};
+
+class ReceiverMask
+{
+ public:
+    void addAABB(const Vector3& mn, const Vector3& mx);
+};
+
+class ReceiverMaskCuller
+{
+ public:
+    void addAABB(const Vector3& mn, const Vector3& mx);
+    void computeLightSpaceAABB(Vector3& outMin, Vector3& outMax, const Vector3& mn, const Vector3& mx) const;
+
+ private:
+    unsigned char m_header[0xc0];
+    ReceiverMask m_mask;
+};
+
+// src: PDB 1.10.155 0x1428aa260 (Umbra::ReceiverMaskCuller::addAABB)
+void ReceiverMaskCuller::addAABB(const Vector3& mn, const Vector3& mx)
+{
+    Vector3 lsMin;
+    Vector3 lsMax;
+    computeLightSpaceAABB(lsMin, lsMax, mn, mx);
+    m_mask.addAABB(lsMin, lsMax);
+}
+}
+}   // namespace ns_Umbra_ReceiverMaskCuller_addAABB
+
 // @f4 0x1428ac110
 namespace ns_Umbra_ReceiverMaskCuller_computeLightSpaceAABB {
 // Umbra occlusion library math (licensed engine middleware, not public code).
@@ -275,6 +319,13 @@ namespace Umbra
     }
 }
 }   // namespace ns_Umbra_ReceiverMaskCuller_computeLightSpaceAABB_SIMD
+
+// @f4 0x1428af060
+namespace ns_Umbra_ReceiverMaskCuller_getWorldToLightClip {
+void* Umbra_ReceiverMaskCuller_getWorldToLightClip(void* self) {
+    return self;
+}
+}   // namespace ns_Umbra_ReceiverMaskCuller_getWorldToLightClip
 
 // @f4 0x1428b2480
 namespace ns_Umbra_ReceiverMaskCuller_isAABBVisible_SIMD {

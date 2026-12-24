@@ -70,14 +70,14 @@ namespace ns_init_BSDirectAtModifierClass {
 extern unsigned char BSDirectAtModifierEnums[];
 extern unsigned char BSDirectAtModifier_Default[];
 extern unsigned char BSDirectAtModifier_Members[];
-extern unsigned char hkbModifierClass_2[];
+extern unsigned char hkbModifierClass[];
 extern unsigned char BSDirectAtModifierClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, void*, uint32_t, void*, uint32_t, void*, int64_t, int, uint32_t);
 
 void init_BSDirectAtModifierClass()
 {
-    hkClass_ctor(BSDirectAtModifierClass, "BSDirectAtModifier", hkbModifierClass_2, 432, 0, 0, BSDirectAtModifierEnums, 2, BSDirectAtModifier_Members, 45, BSDirectAtModifier_Default, 0, 0, 3);
+    hkClass_ctor(BSDirectAtModifierClass, "BSDirectAtModifier", hkbModifierClass, 432, 0, 0, BSDirectAtModifierEnums, 2, BSDirectAtModifier_Members, 45, BSDirectAtModifier_Default, 0, 0, 3);
 }
 }   // namespace ns_init_BSDirectAtModifierClass
 

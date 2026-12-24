@@ -125,7 +125,7 @@ Clouds::Clouds()
 // @f4 0x140645b10
 namespace ns_Clouds_dtor {
 extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(void *apEntry);
-extern void BSResource_EntryQueue_Push_ModelLoader_5(void *self, void *apEntry);
+extern void BSResource_EntryQueue_Push_NiTexture(void *self, void *apEntry);
 
 template<class T> class NiPointer;
 class NiTexture;
@@ -139,7 +139,7 @@ namespace BSResource {
             ReleaseQueue buckets[64];
             volatile unsigned step;
             template<class T> void enqueue(T* entry, unsigned bucket) {
-                BSResource_EntryQueue_Push_ModelLoader_5(&buckets[bucket % 64], entry);
+                BSResource_EntryQueue_Push_NiTexture(&buckets[bucket % 64], entry);
             }
             template<class T> void release(T* entry) { enqueue(entry, step + 63); }
         };
@@ -156,11 +156,11 @@ namespace BSResource {
 typedef BSResource::EntryDB<BSTextureDB::DBTraits> TextureDB;
 typedef BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, TextureDB>::CArgs> TextureEntry;
 typedef BSResource::RHandleType<TextureEntry, TextureDB> TextureHandle;
-extern TextureDB* BSTSingletonSDMBase_pinstanceS_23;
+extern TextureDB* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
 template<> inline TextureHandle::~RHandleType() {
     if (entry) {
-        TextureDB* db = BSTSingletonSDMBase_pinstanceS_23;
+        TextureDB* db = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
         TextureEntry* released = entry;
         if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(released))
             db->releaseQueue.release(released);

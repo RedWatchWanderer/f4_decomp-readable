@@ -17,11 +17,11 @@ namespace ns_bnet_ResumeFlow_ctor {
 // with a second polymorphic base at +0x120, a cloned callback, a copied 8-byte value and an atomic flag.
 
 // vtables  src: RTTI
-extern const void* const bnet_Sequence_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_vftable[];   // Sequence<NonThreadSafe, ErrorPropagation>, Job part
-extern const void* const bnet_Sequence_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_vftable_2[];   // Sequence<NonThreadSafe, ErrorPropagation>, IJobCollection part
-extern const void* const bnet_ResumeFlow_vftable[];   // ResumeFlow, Job part
-extern const void* const bnet_ResumeFlow_vftable_2[];   // ResumeFlow, IJobCollection part
-extern const void* const bnet_ResumeFlow_vftable_3[];   // ResumeFlow, base at +0x120
+extern const void* const bnet_Sequence_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_vftable_Job[];   // Sequence<NonThreadSafe, ErrorPropagation>, Job part
+extern const void* const bnet_Sequence_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_vftable_IJobCollection[];   // Sequence<NonThreadSafe, ErrorPropagation>, IJobCollection part
+extern const void* const bnet_ResumeFlow_vftable_Job[];   // ResumeFlow, Job part
+extern const void* const bnet_ResumeFlow_vftable_IJobCollection[];   // ResumeFlow, IJobCollection part
+extern const void* const bnet_ResumeFlow_vftable[];   // ResumeFlow, base at +0x120
 
 void bnet_Composite_bnet_ta_NonThreadSafe_ctor(void* job);
 void bnet_impl_Observable_bnet_impl_AsyncOperation_bnet_BNetError_ctor(void* base);
@@ -44,8 +44,8 @@ struct ResumeFlowSequence : ResumeFlowJobBase
 {
     ResumeFlowSequence()
     {
-        vftableJob = bnet_Sequence_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_vftable;
-        vftableJobCollection = bnet_Sequence_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_vftable_2;
+        vftableJob = bnet_Sequence_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_vftable_Job;
+        vftableJobCollection = bnet_Sequence_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_vftable_IJobCollection;
     }
 };
 
@@ -87,9 +87,9 @@ struct ResumeFlow : ResumeFlowSequence, ResumeFlowSecondBase
     // Installs ResumeFlow's vtables once its bases are built; returns the callback to clone.
     const ResumeFlowCallback& InstallVtables(const ResumeFlowCallback& aCallback)
     {
-        vftableJob = bnet_ResumeFlow_vftable;
-        vftableJobCollection = bnet_ResumeFlow_vftable_2;
-        vftable = bnet_ResumeFlow_vftable_3;
+        vftableJob = bnet_ResumeFlow_vftable_Job;
+        vftableJobCollection = bnet_ResumeFlow_vftable_IJobCollection;
+        vftable = bnet_ResumeFlow_vftable;
         return aCallback;
     }
 
@@ -255,7 +255,7 @@ struct LogoutHandler {
 };
 
 extern "C" void bnet_Sequence_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_DoPump(void* self);
-LogoutGuard bnet_impl_UniquePtrFactory_StaticCast_6(LogoutResult** ppResult);
+LogoutGuard bnet_impl_UniquePtrFactory_StaticCast_bnet_std_void_t(LogoutResult** ppResult);
 
 class LogoutFlow {
 public:
@@ -289,7 +289,7 @@ void LogoutFlow::Update() {
             m_logoutResult->m_status = 0x3000000000008ULL;
         }
         m_result = m_logoutResult->GetResult();
-        Dispatch(bnet_impl_UniquePtrFactory_StaticCast_6(&m_logoutResult));
+        Dispatch(bnet_impl_UniquePtrFactory_StaticCast_bnet_std_void_t(&m_logoutResult));
     }
 }
 

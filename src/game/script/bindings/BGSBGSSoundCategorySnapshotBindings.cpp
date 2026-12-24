@@ -44,8 +44,8 @@ void GameScript_BindBGSSoundCategorySnapshotTypeToScript(void** owner)
 
 // @f4 0x1412c84d0
 namespace ns_BSScript_NativeFunction0_BGSSoundCategorySnapshot_void_ctor {
-extern __declspec(thread) unsigned int etMemContextS_2;
-void BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
+extern __declspec(thread) unsigned int etMemContextS;
+void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
 extern void* BSScript_NativeFunction0_BGSSoundCategorySnapshot_void_vftable[];
 struct TypeInfo
 {
@@ -60,8 +60,8 @@ struct Param
 struct ContextScope
 {
 	unsigned int uiSaved;
-	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS_2; etMemContextS_2 = auiContext; }
-	~ContextScope() { etMemContextS_2 = uiSaved; }
+	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS; etMemContextS = auiContext; }
+	~ContextScope() { etMemContextS = uiSaved; }
 };
 struct ParamArray
 {
@@ -80,7 +80,7 @@ struct NativeFunction
 
 NativeFunction* BSScript_NativeFunction0_BGSSoundCategorySnapshot_void_ctor(NativeFunction* apThis, const char* apName, const char* apObject, void* apCallback)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(apThis, apName, apObject, false, 0);
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, apName, apObject, false, 0);
 	apThis->pCallback = apCallback;
 	apThis->vptr = BSScript_NativeFunction0_BGSSoundCategorySnapshot_void_vftable;
 	{
@@ -93,8 +93,8 @@ NativeFunction* BSScript_NativeFunction0_BGSSoundCategorySnapshot_void_ctor(Nati
 
 // @f4 0x1412c8550
 namespace ns_BSScript_NativeFunction1_BGSSoundCategorySnapshot_void_float_ctor {
-extern __declspec(thread) unsigned int etMemContextS_2;
-void BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
+extern __declspec(thread) unsigned int etMemContextS;
+void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
 extern void* BSScript_NativeFunction1_BGSSoundCategorySnapshot_void_float_vftable[];
 struct TypeInfo
 {
@@ -109,8 +109,8 @@ struct Param
 struct ContextScope
 {
 	unsigned int uiSaved;
-	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS_2; etMemContextS_2 = auiContext; }
-	~ContextScope() { etMemContextS_2 = uiSaved; }
+	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS; etMemContextS = auiContext; }
+	~ContextScope() { etMemContextS = uiSaved; }
 };
 struct ParamArray
 {
@@ -129,7 +129,7 @@ struct NativeFunction
 
 NativeFunction* BSScript_NativeFunction1_BGSSoundCategorySnapshot_void_float_ctor(NativeFunction* apThis, const char* apName, const char* apObject, void* apCallback)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(apThis, apName, apObject, false, 1);
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, apName, apObject, false, 1);
 	apThis->pCallback = apCallback;
 	apThis->vptr = BSScript_NativeFunction1_BGSSoundCategorySnapshot_void_float_vftable;
 	{
@@ -143,7 +143,7 @@ NativeFunction* BSScript_NativeFunction1_BGSSoundCategorySnapshot_void_float_cto
 }   // namespace ns_BSScript_NativeFunction1_BGSSoundCategorySnapshot_void_float_ctor
 
 // @f4 0x1412c8610
-namespace ns_BSScript_NativeFunction0_scalar_deleting_dtor_BGSBGSSoundCategorySnapshotBindings {
+namespace ns_BSScript_NativeFunction0_scalar_deleting_dtor_BGSSoundCategorySnapshot {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
 extern int MemoryManager_Instance_uiinitFence;
@@ -153,7 +153,7 @@ void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
-Obj* BSScript_NativeFunction0_scalar_deleting_dtor_BGSBGSSoundCategorySnapshotBindings(Obj* self, int flag)
+Obj* BSScript_NativeFunction0_scalar_deleting_dtor_BGSSoundCategorySnapshot(Obj* self, int flag)
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
@@ -163,10 +163,10 @@ Obj* BSScript_NativeFunction0_scalar_deleting_dtor_BGSBGSSoundCategorySnapshotBi
     }
     return self;
 }
-}   // namespace ns_BSScript_NativeFunction0_scalar_deleting_dtor_BGSBGSSoundCategorySnapshotBindings
+}   // namespace ns_BSScript_NativeFunction0_scalar_deleting_dtor_BGSSoundCategorySnapshot
 
 // @f4 0x1412c8670
-namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSBGSSoundCategorySnapshotBindings {
+namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSSoundCategorySnapshot {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
 extern int MemoryManager_Instance_uiinitFence;
@@ -176,7 +176,7 @@ void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
-Obj* BSScript_NativeFunction1_scalar_deleting_dtor_BGSBGSSoundCategorySnapshotBindings(Obj* self, int flag)
+Obj* BSScript_NativeFunction1_scalar_deleting_dtor_BGSSoundCategorySnapshot(Obj* self, int flag)
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
@@ -186,13 +186,13 @@ Obj* BSScript_NativeFunction1_scalar_deleting_dtor_BGSBGSSoundCategorySnapshotBi
     }
     return self;
 }
-}   // namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSBGSSoundCategorySnapshotBindings
+}   // namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSSoundCategorySnapshot
 
 // @f4 0x1412c86d0
-namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSBGSSoundCategorySnapshotBindings {
+namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSSoundCategorySnapshot {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
-// BSScript_NativeFunction0_StubHandler_CallStub_BGSBGSSoundCategorySnapshotBindings: looks up the item for a context and hands it to a callback; then the script result is reset to a
+// BSScript_NativeFunction0_StubHandler_CallStub_BGSSoundCategorySnapshot: looks up the item for a context and hands it to a callback; then the script result is reset to a
 // copy of the empty value (a static built on first use). Returns false when no item is found.
 // Variable and TypeInfo are private stand-ins after CommonLibF4 (BSScript.h); the item and its source are opaque.
 
@@ -261,7 +261,7 @@ typedef void (*ItemCallback)(void* context, uint32_t argument, Item* item);
 
 Item* BSScript_TypeTraits_BGSSoundCategorySnapshot_ExtractFromVariable(ItemSource* source, void* context);
 
-bool BSScript_NativeFunction0_StubHandler_CallStub_BGSBGSSoundCategorySnapshotBindings(ItemSource* source, ItemCallback callback, void* context, uint32_t argument, Variable* result)
+bool BSScript_NativeFunction0_StubHandler_CallStub_BGSSoundCategorySnapshot(ItemSource* source, ItemCallback callback, void* context, uint32_t argument, Variable* result)
 {
     bool found = true;
     Item* item = BSScript_TypeTraits_BGSSoundCategorySnapshot_ExtractFromVariable(source, context);
@@ -273,13 +273,13 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_BGSBGSSoundCategorySnapshotBi
     empty.Swap(*result);
     return found;
 }
-}   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSBGSSoundCategorySnapshotBindings
+}   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSSoundCategorySnapshot
 
 // @f4 0x1412c87b0
-namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSBGSSoundCategorySnapshotBindings {
+namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSSoundCategorySnapshot {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
-// BSScript_NativeFunction1_StubHandler_CallStub_BGSBGSSoundCategorySnapshotBindings: looks up the item for a context and hands it to a callback with one extra float; then the script
+// BSScript_NativeFunction1_StubHandler_CallStub_BGSSoundCategorySnapshot: looks up the item for a context and hands it to a callback with one extra float; then the script
 // result is reset to a copy of the empty value (a static built on first use). Returns false when no item is found.
 // Variable and TypeInfo are private stand-ins after CommonLibF4 (BSScript.h); the item and its source are opaque.
 
@@ -348,7 +348,7 @@ typedef void (*ItemCallback)(void* context, uint32_t argument, Item* item, float
 
 Item* BSScript_TypeTraits_BGSSoundCategorySnapshot_ExtractFromVariable(ItemSource* source, void* context);
 
-bool BSScript_NativeFunction1_StubHandler_CallStub_BGSBGSSoundCategorySnapshotBindings(ItemSource* source, ItemCallback callback, float extra, void* context, uint32_t argument,
+bool BSScript_NativeFunction1_StubHandler_CallStub_BGSSoundCategorySnapshot(ItemSource* source, ItemCallback callback, float extra, void* context, uint32_t argument,
                    Variable* result)
 {
     bool found = true;
@@ -361,7 +361,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_BGSBGSSoundCategorySnapshotBi
     empty.Swap(*result);
     return found;
 }
-}   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSBGSSoundCategorySnapshotBindings
+}   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSSoundCategorySnapshot
 
 // @f4 0x1412c8890
 namespace ns_BSScript_TypeTraits_BGSSoundCategorySnapshot_ExtractFromVariable {
@@ -488,7 +488,7 @@ bool NiObject::BSScript_SelfTraits_BGSSoundCategorySnapshot_IsValid()
 }   // namespace ns_BSScript_SelfTraits_BGSSoundCategorySnapshot_IsValid
 
 // @f4 0x1412c89e0
-namespace ns_BSScript_NativeFunction0_MarshallAndDispatch_BGSBGSSoundCategorySnapshotBindings {
+namespace ns_BSScript_NativeFunction0_MarshallAndDispatch_BGSSoundCategorySnapshot {
 class BGSSoundCategorySnapshot;
 
 namespace BSScript {
@@ -534,7 +534,7 @@ public:
 }  // namespace BSScript
 
 uint32_t BSScript_Stack_GetPageForFrame(BSScript::Stack* stack, const BSScript::StackFrame* frame);
-bool BSScript_NativeFunction0_StubHandler_CallStub_BGSBGSSoundCategorySnapshotBindings(BSScript::Variable& baseValue, BSScript::NativeFunction0<BGSSoundCategorySnapshot, void>::Callback callback,
+bool BSScript_NativeFunction0_StubHandler_CallStub_BGSSoundCategorySnapshot(BSScript::Variable& baseValue, BSScript::NativeFunction0<BGSSoundCategorySnapshot, void>::Callback callback,
                    BSScript::IVirtualMachine& vm, uint32_t stackID, BSScript::Variable& result);
 
 namespace BSScript {
@@ -545,17 +545,17 @@ bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& baseValue, IVirtual
                                                    Variable& result, const StackFrame& frame) const
 {
     BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    return BSScript_NativeFunction0_StubHandler_CallStub_BGSBGSSoundCategorySnapshotBindings(baseValue, callback, vm, stackID, result);
+    return BSScript_NativeFunction0_StubHandler_CallStub_BGSSoundCategorySnapshot(baseValue, callback, vm, stackID, result);
 }
 
 template bool NativeFunction0<BGSSoundCategorySnapshot, void>::MarshallAndDispatch(
     Variable& baseValue, IVirtualMachine& vm, uint32_t stackID, Variable& result, const StackFrame& frame) const;
 
 }  // namespace BSScript
-}   // namespace ns_BSScript_NativeFunction0_MarshallAndDispatch_BGSBGSSoundCategorySnapshotBindings
+}   // namespace ns_BSScript_NativeFunction0_MarshallAndDispatch_BGSSoundCategorySnapshot
 
 // @f4 0x1412c8a40
-namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSBGSSoundCategorySnapshotBindings {
+namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSSoundCategorySnapshot {
 class BGSSoundCategorySnapshot;
 
 namespace BSScript {
@@ -620,7 +620,7 @@ inline float UnpackFloat(BSScript::Variable* variable)
     return BSScript_TypeInfo_GetRawType(variable) == 4 ? variable->value.f : 0.0f;
 }
 
-bool BSScript_NativeFunction1_StubHandler_CallStub_BGSBGSSoundCategorySnapshotBindings(BSScript::Variable& baseValue, BSScript::NativeFunction1<BGSSoundCategorySnapshot, void, float>::Callback callback, float arg1,
+bool BSScript_NativeFunction1_StubHandler_CallStub_BGSSoundCategorySnapshot(BSScript::Variable& baseValue, BSScript::NativeFunction1<BGSSoundCategorySnapshot, void, float>::Callback callback, float arg1,
                    BSScript::IVirtualMachine& vm, uint32_t stackID, BSScript::Variable& result);
 
 namespace BSScript {
@@ -632,14 +632,14 @@ bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& baseValue, IVir
 {
     uint32_t page = BSScript_Stack_GetPageForFrame(frame.parent, &frame);
     A1 arg1 = 0 < frame.size ? UnpackFloat(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 0, page)) : A1();
-    return BSScript_NativeFunction1_StubHandler_CallStub_BGSBGSSoundCategorySnapshotBindings(baseValue, callback, arg1, vm, stackID, result);
+    return BSScript_NativeFunction1_StubHandler_CallStub_BGSSoundCategorySnapshot(baseValue, callback, arg1, vm, stackID, result);
 }
 
 template bool NativeFunction1<BGSSoundCategorySnapshot, void, float>::MarshallAndDispatch(
     Variable& baseValue, IVirtualMachine& vm, uint32_t stackID, Variable& result, const StackFrame& frame) const;
 
 }  // namespace BSScript
-}   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSBGSSoundCategorySnapshotBindings
+}   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSSoundCategorySnapshot
 
 // @f4 0x1412c8ae0
 namespace ns_BSScript_TypeTraits_BGSSoundCategorySnapshot_TypeMatches {
@@ -649,12 +649,12 @@ extern "C" {
     void* __fastcall BSScript_Object_GetHandle(void* sub);
 }
 
-struct _1412c8ae0_Mgr {
+struct Mgr {
     virtual void v0();
     virtual bool __fastcall Check(uint32_t id, void* val);
 };
 
-extern "C" _1412c8ae0_Mgr* BSScript_Object_pHandlePolicy;
+extern "C" Mgr* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
@@ -736,7 +736,7 @@ int init_BSScript_Constants_sStateVarNameC_BGSBGSSoundCategorySnapshotBindings()
 
 // @f4 0x142ad2300
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSSoundCategorySnapshotBindings {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSBGSSoundCategorySnapshotBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -744,7 +744,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSSoundCategoryS
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSSoundCategorySnapshotBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSBGSSoundCategorySnapshotBindings, string_2);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSBGSSoundCategorySnapshotBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSSoundCategorySnapshotBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSSoundCategorySnapshotBindings

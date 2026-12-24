@@ -16,20 +16,20 @@ class BSTriShape;
 class BSRenderPass;
 
 // GetSegmentedShapeParams has internal linkage.
-extern void GetSegmentedShapeParams_BSTriShape_BSRenderPass_u_char_u_int_u_int(class BSTriShape *apShape, class BSRenderPass *apPass, unsigned char &auiNumDraws,
+extern void GetSegmentedShapeParams(class BSTriShape *apShape, class BSRenderPass *apPass, unsigned char &auiNumDraws,
                           unsigned int *apuiStartIndex, unsigned int *apuiNumIndices);
 
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext
 {
     unsigned prev;
-    MemoryContext(unsigned context) : prev(etMemContextS_2)
+    MemoryContext(unsigned context) : prev(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
     ~MemoryContext()
     {
-        etMemContextS_2 = prev;
+        etMemContextS = prev;
     }
 };
 
@@ -325,7 +325,7 @@ void BSBatchRenderer::RegisterPassGeometryGroup(BSRenderPass *apRenderPass, GEOM
         }
         if (apRenderPass->pGeometry->ucType == 4 || apRenderPass->pGeometry->ucType == 8)
         {
-            GetSegmentedShapeParams_BSTriShape_BSRenderPass_u_char_u_int_u_int(static_cast<BSTriShape *>(apRenderPass->pGeometry), apRenderPass, data->numDraws,
+            GetSegmentedShapeParams(static_cast<BSTriShape *>(apRenderPass->pGeometry), apRenderPass, data->numDraws,
                           data->startIndex, data->numIndices);
             data->rendererData = apRenderPass->pGeometry->vtable->GetRendererData(apRenderPass->pGeometry);
         }

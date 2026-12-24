@@ -7,7 +7,7 @@
 #include <new>
 
 // @f4 0x14113e060
-namespace ns_lambda_074c1d2b_operator_call {
+namespace ns_CombatBehaviorFlee_lambda_074c1d2b_operator_call {
 // src: PC_PDB_2019 0x14113e060  <lambda_074c1d2b3d0e4cfbe2e3b96685d91d9d>::operator()
 // (CombatBehaviorFleeToAlly::Enter, Game/AI/Combat/CombatBehaviorFlee.cpp:247); layouts from the PDB facts via hklayout, trimmed
 
@@ -341,8 +341,8 @@ public:
     template<class U, class V> unsigned int Add(U, V);
 };
 
-extern CombatManager* BSTSingletonSDMBase_pinstanceS_75;
-extern CombatThreatMap* BSTSingletonSDMBase_pinstanceS_46;
+extern CombatManager* BSTSingletonSDMBase_pinstanceS_CombatManager;
+extern CombatThreatMap* BSTSingletonSDMBase_pinstanceS_CombatThreatMap;
 extern __declspec(thread) CombatTlsRoot* CombatBehaviorController_pCurrentThread;
 
 struct ActorPtr { Actor* p; operator Actor*() const { return p; } };
@@ -358,7 +358,7 @@ struct FleeToAllyLambda {
     BSTArray<BSTTuple<BGSWorldLocation, float>, BSScrapArrayAllocator>* pResults;   // 0x30
 };
 
-int lambda_074c1d2b_operator_call(FleeToAllyLambda* self, TESObjectREFR& arRef)
+int CombatBehaviorFlee_lambda_074c1d2b_operator_call(FleeToAllyLambda* self, TESObjectREFR& arRef)
 {
     if (!arRef.IsDisabled() && !arRef.IsDeleted()) {
         Actor* pActor = arRef.formType == 0x41 ? (Actor*)&arRef : 0;
@@ -376,10 +376,10 @@ int lambda_074c1d2b_operator_call(FleeToAllyLambda* self, TESObjectREFR& arRef)
                             if (pActor->GetCombatGroup() != pCtrlGroup
                                 && !pActor->IsInCombatWithActor(self->pTargetHolder->pActor)
                                 && CombatBehaviorController_pCurrentThread->pHolder->pController->CheckMovement(allyWorldLoc, 0.0f)
-                                && (pActor->GetShouldAttackActor(self->pTargetHolder->pActor, -1) || BSTSingletonSDMBase_pinstanceS_75->GetWanttoHelpGroup(pActor, self->pSelfHolder->pActor))
+                                && (pActor->GetShouldAttackActor(self->pTargetHolder->pActor, -1) || BSTSingletonSDMBase_pinstanceS_CombatManager->GetWanttoHelpGroup(pActor, self->pSelfHolder->pActor))
                                 && !pActor->GetShouldAttackActor(self->pSelfHolder->pActor, -1)) {
                                 BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hTarget = CombatBehaviorController_pCurrentThread->pHolder->pController->hTarget;
-                                if (!BSTSingletonSDMBase_pinstanceS_46->CheckLocationForThreats(hTarget, allyWorldLoc.Point, *self->pfRadius, sqrtf(fDist) / *self->pfScale)) {
+                                if (!BSTSingletonSDMBase_pinstanceS_CombatThreatMap->CheckLocationForThreats(hTarget, allyWorldLoc.Point, *self->pfRadius, sqrtf(fDist) / *self->pfScale)) {
                                     BGSWorldLocation loc = allyWorldLoc;
                                     float fExtra = fCombatFleeAllyRadius_uValue_str;
                                     self->pResults->Add(loc, pActor->GetRadius() + *self->pfRadius + fExtra);
@@ -393,10 +393,10 @@ int lambda_074c1d2b_operator_call(FleeToAllyLambda* self, TESObjectREFR& arRef)
     }
     return 1;
 }
-}   // namespace ns_lambda_074c1d2b_operator_call
+}   // namespace ns_CombatBehaviorFlee_lambda_074c1d2b_operator_call
 
 // @f4 0x141142710
-namespace ns_CombatBlackboardUtilities_MergeObjects_CombatBehaviorFlee {
+namespace ns_CombatBlackboardUtilities_MergeObjects_BSTTuple {
 extern "C" uint32_t CombatBlackboardUtilities_MergeObjects_CombatTacticalUtilities(void* a, void* b);
 
 struct Pair {
@@ -404,7 +404,7 @@ struct Pair {
     float unk08;
 };
 
-extern "C" uint32_t CombatBlackboardUtilities_MergeObjects_CombatBehaviorFlee(Pair* self, Pair* other)
+extern "C" uint32_t CombatBlackboardUtilities_MergeObjects_BSTTuple(Pair* self, Pair* other)
 {
     float* selfVal = &self->unk08;
     float* otherVal = &other->unk08;
@@ -414,10 +414,10 @@ extern "C" uint32_t CombatBlackboardUtilities_MergeObjects_CombatBehaviorFlee(Pa
     uint32_t result = CombatBlackboardUtilities_MergeObjects_CombatTacticalUtilities(self->unk00, other->unk00);
     return result | (uint32_t)less;
 }
-}   // namespace ns_CombatBlackboardUtilities_MergeObjects_CombatBehaviorFlee
+}   // namespace ns_CombatBlackboardUtilities_MergeObjects_BSTTuple
 
 // @f4 0x1411472e0
-namespace ns_CombatNavmeshSearchT_AddGoalNode_CombatBehaviorFlee {
+namespace ns_CombatNavmeshSearchT_AddGoalNode_CombatPathingGoalPolicyFlee_CombatPathingSearchPolicyTunnel {
 struct TraversalFlags;
 struct Coverage {
   TraversalFlags flag() const;
@@ -539,12 +539,12 @@ inline float StandardTunnelCostPolicy::price(const PathNodeLocation &parent,
     return fallback;
   return CombatPathingSearchPolicyStandard_CalculateCost(*this, parent, location, edge, length);
 }
-extern void *BSTObjectArena_Reserve_CombatBehaviorChargingMovement(void *);
+extern void *BSTObjectArena_Reserve_CombatNavmeshSearchNode(void *);
 extern void AStarQueue_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_AddNode(void *, SearchNode *);
 extern float fCombatPathingPreferredAreaCostMult_uValue_str;
 extern const float real_7f7fffff;
 // src: RTTI identifies the Flee goal and Standard tunnel policy.
-SearchNode *CombatNavmeshSearchT_AddGoalNode_CombatBehaviorFlee(FleeTunnelSearch *search, SearchNode *source,
+SearchNode *CombatNavmeshSearchT_AddGoalNode_CombatPathingGoalPolicyFlee_CombatPathingSearchPolicyTunnel(FleeTunnelSearch *search, SearchNode *source,
                           const PathPoint &position, unsigned short edge) {
   SearchNode *result = 0;
   TraversalFlags flags(source->location.flags | TraversalFlags::ParentFlags);
@@ -573,7 +573,7 @@ SearchNode *CombatNavmeshSearchT_AddGoalNode_CombatBehaviorFlee(FleeTunnelSearch
       ++location.depth;
       float accumulated = parent->cost;
       SearchNode *node =
-          ::new (BSTObjectArena_Reserve_CombatBehaviorChargingMovement(search->pool)) SearchNode(location);
+          ::new (BSTObjectArena_Reserve_CombatNavmeshSearchNode(search->pool)) SearchNode(location);
       node->cost = accumulated + segment;
       node->heuristic = cost;
       AStarQueue_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_AddNode(search->openList, node);
@@ -584,10 +584,10 @@ SearchNode *CombatNavmeshSearchT_AddGoalNode_CombatBehaviorFlee(FleeTunnelSearch
   }
   return result;
 }
-}   // namespace ns_CombatNavmeshSearchT_AddGoalNode_CombatBehaviorFlee
+}   // namespace ns_CombatNavmeshSearchT_AddGoalNode_CombatPathingGoalPolicyFlee_CombatPathingSearchPolicyTunnel
 
 // @f4 0x141147560
-namespace ns_CombatNavmeshSearchT_AddGoalNode_CombatBehaviorFlee_2 {
+namespace ns_CombatNavmeshSearchT_AddGoalNode_CombatPathingGoalPolicyFlee_CombatPathingSearchPolicyStandard {
 struct TraversalFlags;
 struct Coverage {
   TraversalFlags flag() const;
@@ -706,12 +706,12 @@ typedef CombatNavmeshSearchT<CombatPathingGoalPolicyFlee,
 extern float CombatPathingSearchPolicyStandard_CalculateCost(const CombatPathingSearchPolicyStandard &,
                            const PathNodeLocation &, const PathNodeLocation &,
                            const BSFastNavmeshEdgeHandle &, float);
-extern void *BSTObjectArena_Reserve_CombatBehaviorChargingMovement(void *);
+extern void *BSTObjectArena_Reserve_CombatNavmeshSearchNode(void *);
 extern void AStarQueue_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_AddNode(void *, CombatNavmeshSearchNode *);
 extern float fCombatPathingPreferredAreaCostMult_uValue_str;
 extern const float real_7f7fffff;
 // src: RTTI identifies the Flee goal and Standard search policy.
-CombatNavmeshSearchNode *CombatNavmeshSearchT_AddGoalNode_CombatBehaviorFlee_2(FleeNavmeshSearch *search,
+CombatNavmeshSearchNode *CombatNavmeshSearchT_AddGoalNode_CombatPathingGoalPolicyFlee_CombatPathingSearchPolicyStandard(FleeNavmeshSearch *search,
                                        CombatNavmeshSearchNode *source,
                                        const PathPoint &position,
                                        unsigned short edge) {
@@ -741,7 +741,7 @@ CombatNavmeshSearchNode *CombatNavmeshSearchT_AddGoalNode_CombatBehaviorFlee_2(F
       ++location.depth;
       float accumulated = parent->cost;
       CombatNavmeshSearchNode *node =
-          ::new (BSTObjectArena_Reserve_CombatBehaviorChargingMovement(search->pool)) CombatNavmeshSearchNode(location);
+          ::new (BSTObjectArena_Reserve_CombatNavmeshSearchNode(search->pool)) CombatNavmeshSearchNode(location);
       node->cost = accumulated + segment;
       node->heuristic = cost;
       AStarQueue_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_AddNode(search->openList, node);
@@ -752,10 +752,10 @@ CombatNavmeshSearchNode *CombatNavmeshSearchT_AddGoalNode_CombatBehaviorFlee_2(F
   }
   return result;
 }
-}   // namespace ns_CombatNavmeshSearchT_AddGoalNode_CombatBehaviorFlee_2
+}   // namespace ns_CombatNavmeshSearchT_AddGoalNode_CombatPathingGoalPolicyFlee_CombatPathingSearchPolicyStandard
 
 // @f4 0x1411477e0
-namespace ns_CombatNavmeshSearchT_AddNode_CombatBehaviorFlee {
+namespace ns_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFlee_CombatPathingSearchPolicyTunnel {
 struct Position {
     float x, y, z;
     Position(float a,float b,float c) : x(a), y(b), z(c) {}
@@ -787,7 +787,7 @@ inline float TraversalCost(const SearchPolicy& policy,const CombatNode& from,con
 }
 
 // src: PC_PDB_2019 0x1411477e0
-PathNode* CombatNavmeshSearchT_AddNode_CombatBehaviorFlee(Search* search,const CombatNode& node,const Edge& link,PathNode* parent,float costMultiplier)
+PathNode* CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFlee(Search* search,const CombatNode& node,const Edge& link,PathNode* parent,float costMultiplier)
 {
     float cost = TraversalCost(search->policy,parent->node,node,link);
     if (cost > fCombatPathingAddNodeMaxCost_uValue_str) cost = fCombatPathingAddNodeMaxCost_uValue_str;
@@ -804,10 +804,10 @@ PathNode* CombatNavmeshSearchT_AddNode_CombatBehaviorFlee(Search* search,const C
     }
     return result;
 }
-}   // namespace ns_CombatNavmeshSearchT_AddNode_CombatBehaviorFlee
+}   // namespace ns_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFlee_CombatPathingSearchPolicyTunnel
 
 // @f4 0x141147920
-namespace ns_CombatNavmeshSearchT_AddNode_CombatBehaviorFlee_2 {
+namespace ns_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFlee_CombatPathingSearchPolicyStandard {
 class NiPoint3 {
 public:
     float x;
@@ -961,10 +961,10 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyFlee, CombatPathingSearchPolicyStand
     }
     return pNew;
 }
-}   // namespace ns_CombatNavmeshSearchT_AddNode_CombatBehaviorFlee_2
+}   // namespace ns_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFlee_CombatPathingSearchPolicyStandard
 
 // @f4 0x1411484d0
-namespace ns_CombatNavmeshSearchT_CreateNode_CombatBehaviorFlee {
+namespace ns_CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyFlee_CombatPathingSearchPolicyTunnel {
 struct NavMeshInfo {
   virtual ~NavMeshInfo();
   virtual unsigned GetID() const;
@@ -1098,8 +1098,8 @@ struct TunnelSearchFlee {
 extern float CombatPathingGoalPolicyRetreat_GetHeuristic(TunnelSearchFlee::GoalPolicy &,
                            const PathLocation &);
 extern const float real_7f7fffff;
-extern void *BSTObjectArena_Reserve_CombatBehaviorChargingMovement(void *);
-extern bool BSTBTreePolicy_SetAtImpl_CombatBehaviorChargingMovement_2(SearchIndex *, const PathKey &, SearchNode *const &);
+extern void *BSTObjectArena_Reserve_CombatNavmeshSearchNode(void *);
+extern bool BSTBTreePolicy_SetAtImpl_uint64_AStarNode_CombatNavmeshSearchNode_CombatBehaviorChargingMovement_2(SearchIndex *, const PathKey &, SearchNode *const &);
 
 enum NodeUpdate { Created, Improved, Unchanged };
 static NodeUpdate improve(SearchNode *&node, float cost) {
@@ -1118,7 +1118,7 @@ static NodeUpdate improve(SearchNode *&node, float cost) {
   }
 }
 // src: RTTI on the calling combat tunnel search specialization.
-SearchNode *CombatNavmeshSearchT_CreateNode_CombatBehaviorFlee(TunnelSearchFlee *search, SearchNode *source,
+SearchNode *CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyFlee_CombatPathingSearchPolicyTunnel(TunnelSearchFlee *search, SearchNode *source,
                           const PathLocation &dest, const PathEdge &edge) {
   SearchNode *node = 0;
   if (source) {
@@ -1141,11 +1141,11 @@ SearchNode *CombatNavmeshSearchT_CreateNode_CombatBehaviorFlee(TunnelSearchFlee 
           if (search->frontierState.index.find(key, node)) {
             status = improve(node, cost);
           } else {
-            void *storage = BSTObjectArena_Reserve_CombatBehaviorChargingMovement(frontier.pool);
+            void *storage = BSTObjectArena_Reserve_CombatNavmeshSearchNode(frontier.pool);
             node = storage ? ::new (storage) SearchNode : 0;
             node->key = key;
             node->cost = cost;
-            BSTBTreePolicy_SetAtImpl_CombatBehaviorChargingMovement_2(&frontier.index, key, node);
+            BSTBTreePolicy_SetAtImpl_uint64_AStarNode_CombatNavmeshSearchNode_CombatBehaviorChargingMovement_2(&frontier.index, key, node);
             status = Created;
           }
           switch (status) {
@@ -1170,10 +1170,10 @@ SearchNode *CombatNavmeshSearchT_CreateNode_CombatBehaviorFlee(TunnelSearchFlee 
   }
   return node;
 }
-}   // namespace ns_CombatNavmeshSearchT_CreateNode_CombatBehaviorFlee
+}   // namespace ns_CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyFlee_CombatPathingSearchPolicyTunnel
 
 // @f4 0x141148860
-namespace ns_CombatNavmeshSearchT_CreateNode_CombatBehaviorFlee_2 {
+namespace ns_CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyFlee_CombatPathingSearchPolicyStandard {
 struct NavMeshInfo {
   virtual ~NavMeshInfo();
   virtual unsigned GetID() const;
@@ -1298,8 +1298,8 @@ struct NavmeshSearchFleeStandard {
 extern float CombatPathingGoalPolicyRetreat_GetHeuristic(NavmeshSearchFleeStandard::GoalPolicy &,
                            const PathLocation &);
 extern const float real_7f7fffff;
-extern void *BSTObjectArena_Reserve_CombatBehaviorChargingMovement(void *);
-extern bool BSTBTreePolicy_SetAtImpl_CombatBehaviorChargingMovement_2(SearchIndex *, const PathKey &, SearchNode *const &);
+extern void *BSTObjectArena_Reserve_CombatNavmeshSearchNode(void *);
+extern bool BSTBTreePolicy_SetAtImpl_uint64_AStarNode_CombatNavmeshSearchNode_CombatBehaviorChargingMovement_2(SearchIndex *, const PathKey &, SearchNode *const &);
 
 enum NodeUpdate { Created, Improved, Unchanged };
 static NodeUpdate improve(SearchNode *&node, float cost) {
@@ -1318,7 +1318,7 @@ static NodeUpdate improve(SearchNode *&node, float cost) {
   }
 }
 // src: RTTI on the calling combat navmesh search.
-SearchNode *CombatNavmeshSearchT_CreateNode_CombatBehaviorFlee_2(NavmeshSearchFleeStandard *search, SearchNode *source,
+SearchNode *CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyFlee_CombatPathingSearchPolicyStandard(NavmeshSearchFleeStandard *search, SearchNode *source,
                           const PathLocation &dest, const PathEdge &edge) {
   SearchNode *node = 0;
   if (source) {
@@ -1341,11 +1341,11 @@ SearchNode *CombatNavmeshSearchT_CreateNode_CombatBehaviorFlee_2(NavmeshSearchFl
           if (search->frontierState.index.find(key, node)) {
             status = improve(node, cost);
           } else {
-            void *storage = BSTObjectArena_Reserve_CombatBehaviorChargingMovement(frontier.pool);
+            void *storage = BSTObjectArena_Reserve_CombatNavmeshSearchNode(frontier.pool);
             node = storage ? ::new (storage) SearchNode : 0;
             node->key = key;
             node->cost = cost;
-            BSTBTreePolicy_SetAtImpl_CombatBehaviorChargingMovement_2(&frontier.index, key, node);
+            BSTBTreePolicy_SetAtImpl_uint64_AStarNode_CombatNavmeshSearchNode_CombatBehaviorChargingMovement_2(&frontier.index, key, node);
             status = Created;
           }
           switch (status) {
@@ -1370,10 +1370,10 @@ SearchNode *CombatNavmeshSearchT_CreateNode_CombatBehaviorFlee_2(NavmeshSearchFl
   }
   return node;
 }
-}   // namespace ns_CombatNavmeshSearchT_CreateNode_CombatBehaviorFlee_2
+}   // namespace ns_CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyFlee_CombatPathingSearchPolicyStandard
 
 // @f4 0x14114a900
-namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatBehaviorFlee {
+namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatPathingGoalPolicyFlee_CombatPathingSearchPolicyTunnel {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -1571,9 +1571,9 @@ public:
   bool CanCrossEdge(const BSFastNavmeshEdgeHandle &,
                     const BSFastNavmeshEdgeHandle &) const throw();
 };
-extern bool BSNavmesh_GetMatchingEdge_BSFastNavmeshEdgeHandle_BSFastNavmeshEdgeHandle(const BSFastNavmeshEdgeHandle &,
+extern bool BSNavmesh_GetMatchingEdge_BSFastNavmeshEdgeHandle(const BSFastNavmeshEdgeHandle &,
                           BSFastNavmeshEdgeHandle &) throw();
-extern bool BSNavmesh_GetEdgeVertices_u_short_int_NiPoint3_NiPoint3(BSNavmesh *, unsigned short, int, NiPoint3 *,
+extern bool BSNavmesh_GetEdgeVertices_NiPoint3(BSNavmesh *, unsigned short, int, NiPoint3 *,
                           NiPoint3 *) throw();
 extern float fCombatPathingLocationCenterOffsetMult_uValue_str;
 extern const float real_38d1b717;
@@ -1620,7 +1620,7 @@ public:
 };
 typedef BSScrapArray<BSTTuple<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>>
     ConnectionArray;
-extern unsigned BSTArray_Add_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle(ConnectionArray *, CombatNavmeshSearchNode,
+extern unsigned BSTArray_Add_BSTTuple_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle(ConnectionArray *, CombatNavmeshSearchNode,
                               BSFastNavmeshEdgeHandle) throw();
 template <class T, unsigned N> class BSTSmallArray {
 public:
@@ -1648,7 +1648,7 @@ class CombatPathingSearchPolicyTunnel : public S {
 public:
   bool GetNodeConnections(const SearchNode *apNode, ConnectionArray &arNodeArray) throw();
 };
-extern SearchNode *CombatNavmeshSearchT_CreateNode_CombatBehaviorFlee(void *, const SearchNode *,
+extern SearchNode *CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyFlee_CombatPathingSearchPolicyTunnel(void *, const SearchNode *,
                                  const CombatNavmeshSearchNode &,
                                  const BSFastNavmeshEdgeHandle &) throw();
 template <class G, class S>
@@ -1675,14 +1675,14 @@ bool CombatNavmeshSearchT<
                                                : PathTriangle(0, 0xffff);
     for (unsigned i = 0; i < 3; ++i) {
       BSFastNavmeshEdgeHandle hedge(source.location.surface, i), hmatchingEdge;
-      if (!BSNavmesh_GetMatchingEdge_BSFastNavmeshEdgeHandle_BSFastNavmeshEdgeHandle(hedge, hmatchingEdge))
+      if (!BSNavmesh_GetMatchingEdge_BSFastNavmeshEdgeHandle(hedge, hmatchingEdge))
         continue;
       PathTriangle dest = hmatchingEdge.surface;
       if (parent == dest || search->blocked->list.contains(hedge) ||
           !CanCrossEdge(hedge, hmatchingEdge))
         continue;
       NiPoint3 edgeVertexArray[2];
-      BSNavmesh_GetEdgeVertices_u_short_int_NiPoint3_NiPoint3(hmatchingEdge.surface.mesh, hmatchingEdge.surface.triangle,
+      BSNavmesh_GetEdgeVertices_NiPoint3(hmatchingEdge.surface.mesh, hmatchingEdge.surface.triangle,
                     hmatchingEdge.edge, &edgeVertexArray[0],
                     &edgeVertexArray[1]);
       NiPoint3 point = edgeVertexArray[0];
@@ -1700,7 +1700,7 @@ bool CombatNavmeshSearchT<
       if (spRequest->area &&
           !spRequest->area->Contains(point, spRequest->radius))
         continue;
-      BSTArray_Add_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle(&nodeArray,
+      BSTArray_Add_BSTTuple_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle(&nodeArray,
                     CreateSearchNode(BSFastNavmeshTriLocation(
                                          dest.mesh, dest.triangle, point),
                                      0.f, 0, 0, CombatFlagsT<char>()),
@@ -1709,17 +1709,17 @@ bool CombatNavmeshSearchT<
   }
   for (unsigned i = 0; i < nodeArray.size; ++i) {
     SearchNode *node =
-        CombatNavmeshSearchT_CreateNode_CombatBehaviorFlee(this, &source, nodeArray[i].first, nodeArray[i].second);
+        CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyFlee_CombatPathingSearchPolicyTunnel(this, &source, nodeArray[i].first, nodeArray[i].second);
     if (node)
       arNodes.Add(node);
   }
   progress->flags |= 1;
   return true;
 }
-}   // namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatBehaviorFlee
+}   // namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatPathingGoalPolicyFlee_CombatPathingSearchPolicyTunnel
 
 // @f4 0x14114aef0
-namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatBehaviorFlee_2 {
+namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatPathingGoalPolicyFlee {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -1917,9 +1917,9 @@ public:
   bool CanCrossEdge(const BSFastNavmeshEdgeHandle &,
                     const BSFastNavmeshEdgeHandle &) const throw();
 };
-extern bool BSNavmesh_GetMatchingEdge_BSFastNavmeshEdgeHandle_BSFastNavmeshEdgeHandle(const BSFastNavmeshEdgeHandle &,
+extern bool BSNavmesh_GetMatchingEdge_BSFastNavmeshEdgeHandle(const BSFastNavmeshEdgeHandle &,
                           BSFastNavmeshEdgeHandle &) throw();
-extern bool BSNavmesh_GetEdgeVertices_u_short_int_NiPoint3_NiPoint3(BSNavmesh *, unsigned short, int, NiPoint3 *,
+extern bool BSNavmesh_GetEdgeVertices_NiPoint3(BSNavmesh *, unsigned short, int, NiPoint3 *,
                           NiPoint3 *) throw();
 extern float fCombatPathingLocationCenterOffsetMult_uValue_str;
 extern const float real_38d1b717;
@@ -1965,7 +1965,7 @@ template <class T> struct BSScrapArray : BSScrapArrayAllocator, BSTArrayBase {
 };
 typedef BSScrapArray<BSTTuple<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>>
     ConnectionArray;
-extern unsigned BSTArray_Add_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle(ConnectionArray *, CombatNavmeshSearchNode,
+extern unsigned BSTArray_Add_BSTTuple_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle(ConnectionArray *, CombatNavmeshSearchNode,
                               BSFastNavmeshEdgeHandle) throw();
 template <class T, unsigned N> class BSTSmallArray {
 public:
@@ -1988,7 +1988,7 @@ public:
     }
   }
 };
-extern SearchNode *CombatNavmeshSearchT_CreateNode_CombatBehaviorFlee_2(void *, const SearchNode *,
+extern SearchNode *CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyFlee_CombatPathingSearchPolicyStandard(void *, const SearchNode *,
                                  const CombatNavmeshSearchNode &,
                                  const BSFastNavmeshEdgeHandle &) throw();
 template <class G, class S>
@@ -2012,14 +2012,14 @@ bool CombatNavmeshSearchT<CombatPathingGoalPolicyFlee,
                                                : PathTriangle(0, 0xffff);
     for (unsigned i = 0; i < 3; ++i) {
       BSFastNavmeshEdgeHandle hedge(source.location.surface, i), hmatchingEdge;
-      if (!BSNavmesh_GetMatchingEdge_BSFastNavmeshEdgeHandle_BSFastNavmeshEdgeHandle(hedge, hmatchingEdge))
+      if (!BSNavmesh_GetMatchingEdge_BSFastNavmeshEdgeHandle(hedge, hmatchingEdge))
         continue;
       PathTriangle dest = hmatchingEdge.surface;
       if (parent == dest || search->blocked->list.contains(hedge) ||
           !CanCrossEdge(hedge, hmatchingEdge))
         continue;
       NiPoint3 edgeVertexArray[2];
-      BSNavmesh_GetEdgeVertices_u_short_int_NiPoint3_NiPoint3(hmatchingEdge.surface.mesh, hmatchingEdge.surface.triangle,
+      BSNavmesh_GetEdgeVertices_NiPoint3(hmatchingEdge.surface.mesh, hmatchingEdge.surface.triangle,
                     hmatchingEdge.edge, &edgeVertexArray[0],
                     &edgeVertexArray[1]);
       NiPoint3 point = edgeVertexArray[0];
@@ -2037,7 +2037,7 @@ bool CombatNavmeshSearchT<CombatPathingGoalPolicyFlee,
       if (spRequest->area &&
           !spRequest->area->Contains(point, spRequest->radius))
         continue;
-      BSTArray_Add_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle(&nodeArray,
+      BSTArray_Add_BSTTuple_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle(&nodeArray,
                     CreateSearchNode(BSFastNavmeshTriLocation(
                                          dest.mesh, dest.triangle, point),
                                      0.f, 0, 0, CombatFlagsT<char>()),
@@ -2046,42 +2046,42 @@ bool CombatNavmeshSearchT<CombatPathingGoalPolicyFlee,
   }
   for (unsigned i = 0; i < nodeArray.size; ++i) {
     SearchNode *node =
-        CombatNavmeshSearchT_CreateNode_CombatBehaviorFlee_2(this, &source, nodeArray[i].first, nodeArray[i].second);
+        CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyFlee_CombatPathingSearchPolicyStandard(this, &source, nodeArray[i].first, nodeArray[i].second);
     if (node)
       arNodes.Add(node);
   }
   progress->flags |= 1;
   return true;
 }
-}   // namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatBehaviorFlee_2
+}   // namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatPathingGoalPolicyFlee
 
 // @f4 0x14114d070
-namespace ns_CombatBlackboardMember_MergeObjects_CombatBehaviorFlee {
-inline const float& CombatBlackboardMember_MergeObjects_CombatBehaviorFlee_Max(const float& a, const float& b)
+namespace ns_CombatBlackboardMember_MergeObjects_BSTTuple {
+inline const float& CombatBlackboardMember_MergeObjects_BSTTuple_Max(const float& a, const float& b)
 {
     return a < b ? b : a;
 }
 
-struct CombatBlackboardMember_MergeObjects_CombatBehaviorFlee_Value
+struct CombatBlackboardMember_MergeObjects_BSTTuple_Value
 {
     uint64_t unk00;
     float    value; // 0x08
 };
 
 // Reasoned: raises a value to at least another one (the owner is not used).
-struct CombatBlackboardMember_MergeObjects_CombatBehaviorFlee_Owner
+struct CombatBlackboardMember_MergeObjects_BSTTuple_Owner
 {
-    void CombatBlackboardMember_MergeObjects_CombatBehaviorFlee(CombatBlackboardMember_MergeObjects_CombatBehaviorFlee_Value* target, const CombatBlackboardMember_MergeObjects_CombatBehaviorFlee_Value* other) const;
+    void CombatBlackboardMember_MergeObjects_BSTTuple(CombatBlackboardMember_MergeObjects_BSTTuple_Value* target, const CombatBlackboardMember_MergeObjects_BSTTuple_Value* other) const;
 };
 
-void CombatBlackboardMember_MergeObjects_CombatBehaviorFlee_Owner::CombatBlackboardMember_MergeObjects_CombatBehaviorFlee(CombatBlackboardMember_MergeObjects_CombatBehaviorFlee_Value* target, const CombatBlackboardMember_MergeObjects_CombatBehaviorFlee_Value* other) const
+void CombatBlackboardMember_MergeObjects_BSTTuple_Owner::CombatBlackboardMember_MergeObjects_BSTTuple(CombatBlackboardMember_MergeObjects_BSTTuple_Value* target, const CombatBlackboardMember_MergeObjects_BSTTuple_Value* other) const
 {
-    target->value = CombatBlackboardMember_MergeObjects_CombatBehaviorFlee_Max(target->value, other->value);
+    target->value = CombatBlackboardMember_MergeObjects_BSTTuple_Max(target->value, other->value);
 }
-}   // namespace ns_CombatBlackboardMember_MergeObjects_CombatBehaviorFlee
+}   // namespace ns_CombatBlackboardMember_MergeObjects_BSTTuple
 
 // @f4 0x14114df00
-namespace ns_CombatNavmeshSearchTunnel_Search_CombatBehaviorFlee {
+namespace ns_CombatNavmeshSearchTunnel_Search_CombatPathingGoalPolicyFlee {
 // src: RTTI - CombatNavmeshSearchTunnel, Flee goal policy.
 struct NavPoint {
   float x, y, z;
@@ -2150,7 +2150,7 @@ struct FleeTunnelSearch {
   bool centerPath;
 };
 
-extern int CombatNavmeshSearchT_Search_CombatBehaviorFlee(FleeTunnelSearch *);
+extern int CombatNavmeshSearchT_Search_CombatPathingGoalPolicyFlee(FleeTunnelSearch *);
 extern bool BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Insert(TunnelArray<TunnelNode> *, unsigned int, TunnelNode);
 extern bool BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Insert(TunnelArray<TunnelEdge> *, unsigned int, TunnelEdge);
 extern unsigned BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Add(TunnelArray<TunnelNode> *, const TunnelNode &);
@@ -2164,7 +2164,7 @@ inline unsigned findBoundary(const TunnelArray<TunnelEdge> &edges) {
   return index;
 }
 int CombatNavmeshSearchTunnel_Search(FleeTunnelSearch *search) {
-  int result = CombatNavmeshSearchT_Search_CombatBehaviorFlee(search);
+  int result = CombatNavmeshSearchT_Search_CombatPathingGoalPolicyFlee(search);
   if (search->centerPath) {
     TunnelArray<TunnelNode> &path = search->path;
     TunnelArray<TunnelEdge> &edges = search->edges;
@@ -2198,4 +2198,4 @@ int CombatNavmeshSearchTunnel_Search(FleeTunnelSearch *search) {
   }
   return result;
 }
-}   // namespace ns_CombatNavmeshSearchTunnel_Search_CombatBehaviorFlee
+}   // namespace ns_CombatNavmeshSearchTunnel_Search_CombatPathingGoalPolicyFlee

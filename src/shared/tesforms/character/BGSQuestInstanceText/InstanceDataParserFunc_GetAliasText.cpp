@@ -216,8 +216,8 @@ public:
 
 extern BSFixedString BGSRefAlias_Type;
 extern BSFixedString BGSRefAlias_CollType;
-extern BSFixedString PlayerLabel_2;   // src: PC_PDB_2019 data name PlayerLabel
-extern BSFixedString CurrentNameSubTag_2;   // src: PC_PDB_2019 data name CurrentNameSubTag
+extern BSFixedString PlayerLabel;   // src: PC_PDB_2019 data name PlayerLabel
+extern BSFixedString CurrentNameSubTag;   // src: PC_PDB_2019 data name CurrentNameSubTag
 extern TESObjectREFR* pPlayer_2;   // the player (map: NiPointer<PlayerCharacter> pPlayer)
 
 const BGSMessage* BGSRefAlias_QDisplayName(const BGSRefAlias* apAlias);
@@ -239,7 +239,7 @@ const char* InstanceDataParserFunc::GetAliasText(const char* apSubTag, const cha
     TESForm* pForm = 0;
     const BGSBaseAlias* pAlias = 0;
     BSFixedString label(apLabel);
-    if (label == PlayerLabel_2)
+    if (label == PlayerLabel)
     {
         pForm = pPlayer_2->data.pObjectReference;
     }
@@ -264,7 +264,7 @@ const char* InstanceDataParserFunc::GetAliasText(const char* apSubTag, const cha
             pText = ValueString;
         }
     }
-    else if (pRefAlias && CurrentNameSubTag_2 == subtag)
+    else if (pRefAlias && CurrentNameSubTag == subtag)
     {
         BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > href = pQuest->GetAliasedRef(pRefAlias->uiAliasID);
         NiPointer<TESObjectREFR> spref;

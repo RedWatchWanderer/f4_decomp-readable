@@ -116,12 +116,12 @@ struct Invocable {
 
 struct Field150;
 struct Holder;
-Holder* bnet_impl_UniquePtrFactory_StaticCast_6(Holder* holder, Field150** field);
+Holder* bnet_impl_UniquePtrFactory_StaticCast_bnet_std_void_t(Holder* holder, Field150** field);
 
 struct Holder {
     Invocable* target;
     void (*callback)(void* target);
-    Holder(Field150** field, Holder*& out) { out = bnet_impl_UniquePtrFactory_StaticCast_6(this, field); }
+    Holder(Field150** field, Holder*& out) { out = bnet_impl_UniquePtrFactory_StaticCast_bnet_std_void_t(this, field); }
     ~Holder()
     {
         if (callback != 0)
@@ -181,7 +181,7 @@ struct VT1 { void (*s[2])(void*); };
 struct VO1 { void* vtable; };
 struct Target { char pad0[0x148]; VO3* receiver; HeldObject* obj; char pad158[9]; char flag161; };
 struct ScopedPtr { void* obj; void (*release)(void*); ~ScopedPtr(){if(release)release(obj);} };
-ScopedPtr bnet_impl_UniquePtrFactory_StaticCast_6(void* src);
+ScopedPtr bnet_impl_UniquePtrFactory_StaticCast_bnet_std_void_t(void* src);
 
 // The held object goes to the receiver, or straight back when there is none.
 static __forceinline void Dispatch(Target* self, const ScopedPtr& held)
@@ -194,7 +194,7 @@ static __forceinline void Dispatch(Target* self, const ScopedPtr& held)
 void bnet_UnlinkAccountFlow_OnCompletion(Target* self)
 {
     if (self->flag161) self->obj->flags = 0x3000000000008ull;
-    Dispatch(self, bnet_impl_UniquePtrFactory_StaticCast_6(&self->obj));
+    Dispatch(self, bnet_impl_UniquePtrFactory_StaticCast_bnet_std_void_t(&self->obj));
 }
 }
 }   // namespace ns_bnet_UnlinkAccountFlow_OnCompletion

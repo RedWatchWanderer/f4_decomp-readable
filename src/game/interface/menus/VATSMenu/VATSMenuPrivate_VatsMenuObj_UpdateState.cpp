@@ -441,12 +441,12 @@ public:
 };
 
 class VATS;
-extern "C" VATS* BSTSingletonSDMBase_pinstanceS_57;
+extern "C" VATS* BSTSingletonSDMBase_pinstanceS_VATS;
 
 class VATS
 {
 public:
-    static VATS* QInstance() { return BSTSingletonSDMBase_pinstanceS_57; }
+    static VATS* QInstance() { return BSTSingletonSDMBase_pinstanceS_VATS; }
     bool GetCurrentAction(BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount>& arspCommand) const;
     static bool IsValidForCritical(const VATSCommand& arCommand);
     void UpdateVATSLight(const NiPoint3& arPos, const NiPointer<TESObjectREFR>& arspTarget);
@@ -593,12 +593,12 @@ namespace InterfaceStrings
 }
 enum UI_MESSAGE_TYPE { UI_MESSAGE_TYPE_HIDE = 3 };
 class UIMessageQueue;
-extern "C" UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
+extern "C" UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 class UIMessageQueue
 {
 public:
-    static UIMessageQueue* QInstance() { return BSTSingletonSDMBase_pinstanceS_35; }
+    static UIMessageQueue* QInstance() { return BSTSingletonSDMBase_pinstanceS_UIMessageQueue; }
     void AddMessage(const BSFixedString& arMenu, UI_MESSAGE_TYPE aeType);
 };
 
@@ -753,7 +753,7 @@ public:
     void* unk08;
     void* unk10;   // the kill-event source list the event sources register with
 };
-extern "C" BSTGlobalEventStandIn* BSTSingletonSDMBase_pinstanceS_8;
+extern "C" BSTGlobalEventStandIn* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 
 namespace BSTGlobalEvent
 {
@@ -766,16 +766,16 @@ namespace BSTGlobalEvent
         BSTEventSource<T> Source;   // 0x10
     };
 }
-extern "C" BSTGlobalEvent::EventSource<VATSCommandTargetEvent>* BSTSingletonSDMBase_pinstanceS_179;
-extern "C" BSTGlobalEvent::EventSource<VATSForcedEnemyHealthPercentEvent>* BSTSingletonSDMBase_pinstanceS_184;
-extern "C" void* BSTSingletonSDMOpStaticBuffer_cBuffer_78;
-extern "C" void* BSTSingletonSDMOpStaticBuffer_cBuffer_83;
+extern "C" BSTGlobalEvent::EventSource<VATSCommandTargetEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_VATSCommandTargetEvent;
+extern "C" BSTGlobalEvent::EventSource<VATSForcedEnemyHealthPercentEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_VATSForcedEnemyHealthPercentEvent;
+extern "C" void* BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_VATSCommandTargetEvent;
+extern "C" void* BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_VATSForcedEnemyHealthPercentEvent;
 
 // Q14: builds a global event source in its static buffer
 template <class T>
 inline void CreateGlobalEventSource(BSTGlobalEvent::EventSource<T>*& arpInstance, void* apBuffer)
 {
-    arpInstance = new (apBuffer) BSTGlobalEvent::EventSource<T>(&BSTSingletonSDMBase_pinstanceS_8->unk10);
+    arpInstance = new (apBuffer) BSTGlobalEvent::EventSource<T>(&BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->unk10);
 }
 
 // Q14: the global event source's lazily built singleton
@@ -1052,8 +1052,8 @@ void VATSMenuPrivate::VatsMenuObj::UpdateState(float afTimeDelta)
         BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount> spcurrentCommand;
         if (VATS::QInstance()->GetCurrentAction(spcurrentCommand))
         {
-            GetGlobalEventSource(BSTSingletonSDMBase_pinstanceS_179, &BSTSingletonSDMOpStaticBuffer_cBuffer_78)->Source.Notify(VATSCommandTargetEvent(spcurrentCommand->GetTarget()));
-            GetGlobalEventSource(BSTSingletonSDMBase_pinstanceS_184, &BSTSingletonSDMOpStaticBuffer_cBuffer_83)->Source.Notify(VATSForcedEnemyHealthPercentEvent());
+            GetGlobalEventSource(BSTSingletonSDMBase_pinstanceS_EventSource_VATSCommandTargetEvent, &BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_VATSCommandTargetEvent)->Source.Notify(VATSCommandTargetEvent(spcurrentCommand->GetTarget()));
+            GetGlobalEventSource(BSTSingletonSDMBase_pinstanceS_EventSource_VATSForcedEnemyHealthPercentEvent, &BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_VATSForcedEnemyHealthPercentEvent)->Source.Notify(VATSForcedEnemyHealthPercentEvent());
             if (spcurrentCommand != spPrevPlaybackCommand && spcurrentCommand->IsMeleeAttack() && spcurrentCommand->IsCriticalAttack() && !spcurrentCommand->IsSpendingCriticalCharge())
                 PlayCriticalEffects();
         }

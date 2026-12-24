@@ -93,18 +93,18 @@ public:
 
 struct ScrapBuffer
 {
-    void MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(uint32_t size, uint32_t alignment);       // constructor: allocates the buffer
+    void MemoryManager_AutoScrapBuffer_ctor_uint64(uint32_t size, uint32_t alignment);       // constructor: allocates the buffer
     void MemoryManager_AutoScrapBuffer_dtor();                                         // destructor: frees it
 
     char* m_data;
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;  // memory context of this thread
+extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
 struct FormTypeScope
 {
-    FormTypeScope(uint32_t type) : m_saved(etMemContextS_2) { etMemContextS_2 = type; }
-    void Restore() { etMemContextS_2 = m_saved; }
+    FormTypeScope(uint32_t type) : m_saved(etMemContextS) { etMemContextS = type; }
+    void Restore() { etMemContextS = m_saved; }
     uint32_t m_saved;
 };
 
@@ -208,7 +208,7 @@ struct DamageTypeData
     uint64_t m_spell;
 };
 
-void TESFile_GetChunkDataStructStream_OLD_Data_OLD_Data(TESFile* file, OldDamageTypeData* data);     // reads a DNAM from before form version 78
+void TESFile_GetChunkDataStructStream_OLD_Data(TESFile* file, OldDamageTypeData* data);     // reads a DNAM from before form version 78
 void TESFile_GetChunkDataStructStream_BGSDamageType_Data(TESFile* file, DamageTypeData* data);        // reads a DNAM
 ActorValueInfo* ActorValue_RemapActorValueIndex(uint32_t index);                  // actor value by its old index
 
@@ -234,7 +234,7 @@ bool BGSDamageType::Load(TESFile* file)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(file->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
             char* editorID = buffer.m_data;
             file->GetChunkData(editorID, file->m_chunkSize);
             SetFormEditorID(editorID);
@@ -258,7 +258,7 @@ bool BGSDamageType::Load(TESFile* file)
                 OldDamageTypeData old;
                 old.m_actorValueIndex = 0;
                 old.m_spell = 0;
-                TESFile_GetChunkDataStructStream_OLD_Data_OLD_Data(file, &old);
+                TESFile_GetChunkDataStructStream_OLD_Data(file, &old);
                 ActorValueInfo* resist = ActorValue_RemapActorValueIndex(old.m_actorValueIndex);
                 m_data.m_resistValue = (ActorValueInfo*)(uintptr_t)(resist ? resist->m_formID : 0);
                 m_data.m_spell = old.m_spell;
@@ -291,64 +291,64 @@ void BGSDamageType::InitItemImpl(){if(IsDeleted())return;unsigned id=0;if(kData.
 }   // namespace ns_BGSDamageType_InitItemImpl
 
 // @f4 0x1402d1300
-namespace ns_lambda_ab9c63ce_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSDamageType_lambda_ab9c63ce_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_ab9c63ce_operator_call(const uint32_t& key, void* const& item)
+bool BGSDamageType_lambda_ab9c63ce_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_ab9c63ce_operator_call
+}   // namespace ns_BGSDamageType_lambda_ab9c63ce_operator_call
 
 // @f4 0x1402d1380
-namespace ns_lambda_47dbc4fc_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+namespace ns_BGSDamageType_lambda_47dbc4fc_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_47dbc4fc_operator_call(const uint32_t& key, void* const& item)
+bool BGSDamageType_lambda_47dbc4fc_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_47dbc4fc_operator_call
+}   // namespace ns_BGSDamageType_lambda_47dbc4fc_operator_call
 
 // @f4 0x1402d1410
-namespace ns_lambda_99df8461_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSDamageType_lambda_99df8461_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_99df8461_operator_call(void*, void* entry)
+bool BGSDamageType_lambda_99df8461_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_99df8461_operator_call
+}   // namespace ns_BGSDamageType_lambda_99df8461_operator_call
 
 // @f4 0x1402d1430
-namespace ns_lambda_99df8461_helper_func_cdecl {
+namespace ns_BGSDamageType_lambda_99df8461_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_99df8461_helper_func_cdecl(void** handle)
+bool BGSDamageType_lambda_99df8461_helper_func_cdecl(void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_99df8461_helper_func_cdecl
+}   // namespace ns_BGSDamageType_lambda_99df8461_helper_func_cdecl
 
 // @f4 0x1402d1460
-namespace ns_lambda_4c6833d9_operator_call {
+namespace ns_BGSDamageType_lambda_4c6833d9_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -356,26 +356,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4c6833d9_operator_call(void* context, ManagedObject* const& object)
+bool BGSDamageType_lambda_4c6833d9_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4c6833d9_operator_call
+}   // namespace ns_BGSDamageType_lambda_4c6833d9_operator_call
 
 // @f4 0x1402d14b0
-namespace ns_lambda_4c6833d9_helper_func_cdecl {
+namespace ns_BGSDamageType_lambda_4c6833d9_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -383,23 +383,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4c6833d9_helper_func_cdecl(ManagedObject* const& object)
+bool BGSDamageType_lambda_4c6833d9_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4c6833d9_helper_func_cdecl
+}   // namespace ns_BGSDamageType_lambda_4c6833d9_helper_func_cdecl
 
 // @f4 0x1402d1510
 namespace ns_TESFile_GetChunkDataStructStream_BGSDamageType_Data {
@@ -453,7 +453,7 @@ struct BufferedSubrecord
 
 void BSStreamer_ScrapAllocator_Allocate(BufferedSubrecord* buffer);
 void BSStreamer_ScrapAllocator_Free(BufferedSubrecord* buffer);
-bool TESFile_GetChunkData_void_u_int(PluginFile* file, void* buffer, uint32_t size);
+bool TESFile_GetChunkData_uint(PluginFile* file, void* buffer, uint32_t size);
 
 bool TESFile_GetChunkDataStructStream_BGSDamageType_Data(PluginFile* file, LoadedRange* range)
 {
@@ -465,7 +465,7 @@ bool TESFile_GetChunkDataStructStream_BGSDamageType_Data(PluginFile* file, Loade
 
     buffer.reader.cursor = buffer.storage.data;
     buffer.reader.recordTag = subrecord.recordTag;
-    bool loaded = TESFile_GetChunkData_void_u_int(file, buffer.storage.data, buffer.storage.size);
+    bool loaded = TESFile_GetChunkData_uint(file, buffer.storage.data, buffer.storage.size);
     if (loaded)
     {
         int32_t base = 0;
@@ -834,7 +834,7 @@ extern "C" OBJECT_TYPE ConcreteObjectFormFactory_BGSDamageType_12_118_4_GetObjec
 }   // namespace ns_ConcreteObjectFormFactory_BGSDamageType_12_118_4_GetObjectType
 
 // @f4 0x1402d1ad0
-namespace ns_OLD_Data_LoadFrom_BSStreamer_ScrapStreamer {
+namespace ns_OLD_Data_LoadFrom {
 // src: RTTI
 class MagicItem;
 
@@ -878,18 +878,18 @@ void OLD_Data::LoadFrom(const BSStreamer::ScrapStreamer& arStreamer)
 	eResistance = iresistance;
 	pSpell = reinterpret_cast<MagicItem*>(static_cast<unsigned __int64>(uispell));
 }
-}   // namespace ns_OLD_Data_LoadFrom_BSStreamer_ScrapStreamer
+}   // namespace ns_OLD_Data_LoadFrom
 
 // @f4 0x1429c0c10
 namespace ns_init_DamageTypePhysical_DO {
-extern unsigned char DamageTypePhysical_DO_2[];
+extern unsigned char DamageTypePhysical_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
 void atexit_DamageTypePhysical_DO();
 
 void init_DamageTypePhysical_DO()
 {
-    BGSDefaultObject_ctor(DamageTypePhysical_DO_2, "DamageTypePhysical_DO", 0xc, "Physical damage type form");
+    BGSDefaultObject_ctor(DamageTypePhysical_DO, "DamageTypePhysical_DO", 0xc, "Physical damage type form");
     atexit_atonexit(atexit_DamageTypePhysical_DO);
 }
 }   // namespace ns_init_DamageTypePhysical_DO
@@ -914,8 +914,8 @@ void init_sDamageTypeFactory()
 namespace ns_atexit_DamageTypePhysical_DO {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char DamageTypePhysical_DO_2;
+extern char DamageTypePhysical_DO;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_DamageTypePhysical_DO() { BGSDefaultObject_dtor(&DamageTypePhysical_DO_2); }
+void atexit_DamageTypePhysical_DO() { BGSDefaultObject_dtor(&DamageTypePhysical_DO); }
 }   // namespace ns_atexit_DamageTypePhysical_DO

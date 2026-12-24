@@ -161,10 +161,10 @@ private:
 };
 }
 
-int bnet_impl_StringUtil_Compare_char_char(const char*, const char*);
+int bnet_impl_StringUtil_Compare_char(const char*, const char*);
 bool bnet_Configuration_IsSmallerSort(bnet::ConfigurationEntry*, bnet::ConfigurationEntry*);
 // The out-of-line std::_Sort that std::sort calls; the symbol map does not bind it yet.
-void std_Sort(bnet::ConfigurationEntry**, bnet::ConfigurationEntry**, ptrdiff_t,
+void std_Sort_ConfigurationEntry(bnet::ConfigurationEntry**, bnet::ConfigurationEntry**, ptrdiff_t,
                     bool (*)(bnet::ConfigurationEntry*, bnet::ConfigurationEntry*));
 
 // src: reasoned from SetFloat looking up a configuration entry by name.
@@ -173,15 +173,15 @@ bnet::ConfigurationEntry* bnet::Configuration::FindEntry(const char* name)
     if (needsSort) {
         ConfigurationEntry** last = entries.end();
         ConfigurationEntry** first = entries.begin();
-        std_Sort(first, last, last - first, bnet_Configuration_IsSmallerSort);
+        std_Sort_ConfigurationEntry(first, last, last - first, bnet_Configuration_IsSmallerSort);
         needsSort = false;
     }
 
     ConfigurationEntry** found = std::lower_bound(entries.begin(), entries.end(), name,
         [](ConfigurationEntry* entry, const char* key) {
-            return bnet_impl_StringUtil_Compare_char_char(entry->GetName(), key) < 0;
+            return bnet_impl_StringUtil_Compare_char(entry->GetName(), key) < 0;
         });
-    return found != entries.end() && bnet_impl_StringUtil_Compare_char_char((*found)->GetName(), name) == 0
+    return found != entries.end() && bnet_impl_StringUtil_Compare_char((*found)->GetName(), name) == 0
         ? *found : 0;
 }
 }   // namespace ns_bnet_Configuration_Find
@@ -189,15 +189,15 @@ bnet::ConfigurationEntry* bnet::Configuration::FindEntry(const char* name)
 // @f4 0x1425ea490
 namespace ns_bnet_Configuration_GetInstance {
 extern "C" void* bnet_Configuration_m_instance;
-extern "C" const wchar_t string_2794[];
-extern "C" const wchar_t string_2795[];
+extern "C" const wchar_t str_src_configuration_Configuration[];
+extern "C" const wchar_t str_m_instance_nullptr_Config[];
 extern "C" __declspec(dllimport) void __stdcall _wassert(const wchar_t*, const wchar_t*, unsigned int);
 
 extern "C" void* bnet_Configuration_GetInstance()
 {
     void* result = bnet_Configuration_m_instance;
     if (result == nullptr) {
-        _wassert(string_2795, string_2794, 0x24);
+        _wassert(str_m_instance_nullptr_Config, str_src_configuration_Configuration, 0x24);
         result = bnet_Configuration_m_instance;
     }
     return result;
@@ -214,7 +214,7 @@ void bnet_Configuration_Initialize() { bnet_Configuration_m_instance=new(bnet_im
 
 // @f4 0x1425ea640
 namespace ns_bnet_Configuration_Insert {
-class _1425e9f60_Holder
+class Holder
 {
 public:
     void ReserveAndCopy(uint64_t count);
@@ -231,14 +231,14 @@ public:
     void bnet_Configuration_Insert(uint64_t value);
 
     uint8_t active;
-    _1425e9f60_Holder holder;
+    Holder holder;
 };
 
-void std_vector_push_back_2(_1425e9f60_Holder* holder, uint64_t* value);
+void std_vector_push_back_bnet_ConfigurationEntry_2(Holder* holder, uint64_t* value);
 
 void Collector::bnet_Configuration_Insert(uint64_t value)
 {
-    _1425e9f60_Holder* h = &holder;
+    Holder* h = &holder;
     active = 1;
     if (h->begin == h->end) {
         uint64_t n = h->slots[0] + 1;
@@ -252,26 +252,26 @@ void Collector::bnet_Configuration_Insert(uint64_t value)
             return;
         }
     }
-    std_vector_push_back_2(h, &value);
+    std_vector_push_back_bnet_ConfigurationEntry_2(h, &value);
     h->slots[0] = h->end - h->begin;
 }
 }   // namespace ns_bnet_Configuration_Insert
 
 // @f4 0x1425ea6c0
 namespace ns_bnet_Configuration_IsSmallerFind {
-int bnet_impl_StringUtil_Compare_char_char(const void* first, const void* second);
+int bnet_impl_StringUtil_Compare_char(const void* first, const void* second);
 
-// Answers whether the object's value (+0x80) orders before the other value (bnet_impl_StringUtil_Compare_char_char is negative).
+// Answers whether the object's value (+0x80) orders before the other value (bnet_impl_StringUtil_Compare_char is negative).
 bool bnet_Configuration_IsSmallerFind(const char* object, const void* other)
 {
-    return bnet_impl_StringUtil_Compare_char_char(*reinterpret_cast<void* const*>(object + 0x80), other) < 0;
+    return bnet_impl_StringUtil_Compare_char(*reinterpret_cast<void* const*>(object + 0x80), other) < 0;
 }
 }   // namespace ns_bnet_Configuration_IsSmallerFind
 
 // @f4 0x1425ea6e0
 namespace ns_bnet_Configuration_IsSmallerSort {
 struct bnet_Configuration_IsSmallerSort_Key;
-int32_t bnet_impl_StringUtil_Compare_char_char(bnet_Configuration_IsSmallerSort_Key* a, bnet_Configuration_IsSmallerSort_Key* b);
+int32_t bnet_impl_StringUtil_Compare_char(bnet_Configuration_IsSmallerSort_Key* a, bnet_Configuration_IsSmallerSort_Key* b);
 
 struct bnet_Configuration_IsSmallerSort_Item
 {
@@ -282,12 +282,12 @@ struct bnet_Configuration_IsSmallerSort_Item
 // Reasoned: orders items by key (0x80).
 bool bnet_Configuration_IsSmallerSort(const bnet_Configuration_IsSmallerSort_Item* a, const bnet_Configuration_IsSmallerSort_Item* b)
 {
-    return bnet_impl_StringUtil_Compare_char_char(a->key, b->key) < 0;
+    return bnet_impl_StringUtil_Compare_char(a->key, b->key) < 0;
 }
 }   // namespace ns_bnet_Configuration_IsSmallerSort
 
 // @f4 0x1425eac90
-namespace ns_bnet_Configuration_SetVariable_char_char {
+namespace ns_bnet_Configuration_SetVariable {
 #undef NDEBUG
 
 namespace bnet
@@ -357,12 +357,12 @@ void Configuration::SetVariable(const char* apName, const char* apValue)
     }
 }
 }
-}   // namespace ns_bnet_Configuration_SetVariable_char_char
+}   // namespace ns_bnet_Configuration_SetVariable
 
 // @f4 0x1425ead40
-namespace ns_bnet_Configuration_SetVariable_char_int {
-extern const wchar_t string_2796[];
-extern const wchar_t string_2794[];
+namespace ns_bnet_Configuration_SetVariable_int {
+extern const wchar_t str_success_type_conversion_not[];
+extern const wchar_t str_src_configuration_Configuration[];
 
 class ValueSlot {
 public:
@@ -381,7 +381,7 @@ struct SlotFactory {
 };
 
 struct SlotRegistry {
-    void bnet_Configuration_SetVariable_char_int(const SlotKey* key, uint32_t value);
+    void bnet_Configuration_SetVariable_int(const SlotKey* key, uint32_t value);
     ValueSlot* bnet_Configuration_Find(const SlotKey* key);
     void bnet_Configuration_Insert(NewSlot* slot);
 
@@ -390,20 +390,20 @@ struct SlotRegistry {
 };
 
 // Sets the slot for key to value, creating the slot when it does not exist.
-void SlotRegistry::bnet_Configuration_SetVariable_char_int(const SlotKey* key, uint32_t value) {
+void SlotRegistry::bnet_Configuration_SetVariable_int(const SlotKey* key, uint32_t value) {
     ValueSlot* slot = bnet_Configuration_Find(key);
     if (slot) {
         if (!slot->SetValue(value)) {
-            _wassert(string_2796, string_2794, 0x2c);
+            _wassert(str_success_type_conversion_not, str_src_configuration_Configuration, 0x2c);
         }
     } else {
         bnet_Configuration_Insert(factory.bnet_ConfigurationEntryPool_bnet_ConfigurationEntryInteger_int_New(key, value));
     }
 }
-}   // namespace ns_bnet_Configuration_SetVariable_char_int
+}   // namespace ns_bnet_Configuration_SetVariable_int
 
 // @f4 0x1425eadd0
-namespace ns_bnet_Configuration_SetVariable_char_float {
+namespace ns_bnet_Configuration_SetVariable_float {
 namespace bnet
 {
     // src: RTTI (class bnet::ConfigurationEntry)
@@ -461,66 +461,66 @@ namespace bnet
         }
     }
 }
-}   // namespace ns_bnet_Configuration_SetVariable_char_float
+}   // namespace ns_bnet_Configuration_SetVariable_float
 
 // @f4 0x1425eae60
-namespace ns_bnet_Configuration_SetVariable_char_int64 {
+namespace ns_bnet_Configuration_SetVariable_int64 {
 extern "C" void* bnet_Configuration_Find(void* self);
 extern "C" void* bnet_ConfigurationEntryPool_bnet_ConfigurationEntryLong_int64_New(void* self, void* a, void* b);
 extern "C" void bnet_Configuration_Insert(void* self, void* a);
 extern "C" __declspec(dllimport) void __cdecl _wassert(const wchar_t* expr, const wchar_t* file, unsigned line);
-extern "C" const wchar_t string_2796;
-extern "C" const wchar_t string_2794;
+extern "C" const wchar_t str_success_type_conversion_not;
+extern "C" const wchar_t str_src_configuration_Configuration;
 
 struct Cls {
     uint8_t unk00[0x20d0];
 };
 
-extern "C" void bnet_Configuration_SetVariable_char_int64(Cls* self, void* a, void* b)
+extern "C" void bnet_Configuration_SetVariable_int64(Cls* self, void* a, void* b)
 {
     void* obj = bnet_Configuration_Find(self);
     if (obj != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(obj);
         bool r = reinterpret_cast<bool(*)(void*, void*)>(vtbl[3])(obj, b);
         if (!r) {
-            _wassert(&string_2796, &string_2794, 0x36);
+            _wassert(&str_success_type_conversion_not, &str_src_configuration_Configuration, 0x36);
         }
         return;
     }
     void* r = bnet_ConfigurationEntryPool_bnet_ConfigurationEntryLong_int64_New(reinterpret_cast<uint8_t*>(self) + 0x20d0, a, b);
     bnet_Configuration_Insert(self, r);
 }
-}   // namespace ns_bnet_Configuration_SetVariable_char_int64
+}   // namespace ns_bnet_Configuration_SetVariable_int64
 
 // @f4 0x1425eaef0
-namespace ns_bnet_Configuration_SetVariable_char_bool {
+namespace ns_bnet_Configuration_SetVariable_bool {
 extern "C" void* bnet_Configuration_Find(void* self);
 extern "C" void* bnet_ConfigurationEntryPool_bnet_ConfigurationEntryBoolean_bool_New(void* self, void* a, uint8_t b);
 extern "C" void bnet_Configuration_Insert(void* self, void* a);
 extern "C" __declspec(dllimport) void __cdecl _wassert(const wchar_t* msg, const wchar_t* file, unsigned line);
-extern "C" const wchar_t string_2796;
-extern "C" const wchar_t string_2794;
+extern "C" const wchar_t str_success_type_conversion_not;
+extern "C" const wchar_t str_src_configuration_Configuration;
 
 struct Cls {
     uint8_t unk00[0x5fa0];
     uint8_t unk5fa0[0x10];
 };
 
-extern "C" void bnet_Configuration_SetVariable_char_bool(Cls* self, void* a, uint8_t b)
+extern "C" void bnet_Configuration_SetVariable_bool(Cls* self, void* a, uint8_t b)
 {
     void* obj = bnet_Configuration_Find(self);
     if (obj != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(obj);
         bool r = reinterpret_cast<bool(*)(void*, uint8_t)>(vtbl[5])(obj, b);
         if (!r) {
-            _wassert(&string_2796, &string_2794, 0x4b);
+            _wassert(&str_success_type_conversion_not, &str_src_configuration_Configuration, 0x4b);
         }
         return;
     }
     void* v = bnet_ConfigurationEntryPool_bnet_ConfigurationEntryBoolean_bool_New(&self->unk5fa0, a, b);
     bnet_Configuration_Insert(self, v);
 }
-}   // namespace ns_bnet_Configuration_SetVariable_char_bool
+}   // namespace ns_bnet_Configuration_SetVariable_bool
 
 // @f4 0x1425eafb0
 namespace ns_bnet_Configuration_Terminate {

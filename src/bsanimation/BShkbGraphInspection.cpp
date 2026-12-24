@@ -1,7 +1,501 @@
 // Functions of bsanimation/BShkbGraphInspection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "hkPlanarPrelude.h"
+#include <new>
+#include <xmmintrin.h>
 #include "BSTArray.h"
+#include "BSSpinLock.h"
 #include "BSScrapArray.h"
+#include "havok_base.h"
+#include <type_traits>
+#include <stdint.h>
+#include <emmintrin.h>
+#include <intrin.h>
+
+// @f4 0x14172a9b0
+namespace ns_BShkbUtils_GraphInspectionFunctor_operator_call_hkbStateMachine {
+// Always false (a trivial override).
+bool BShkbUtils_GraphInspectionFunctor_operator_call_hkbStateMachine()
+{
+    return false;
+}
+}   // namespace ns_BShkbUtils_GraphInspectionFunctor_operator_call_hkbStateMachine
+
+// @f4 0x14172a9c0
+namespace ns_BShkbUtils_GraphInspectionFunctor_operator_call_float {
+// Always true (a trivial override).
+bool BShkbUtils_GraphInspectionFunctor_operator_call_float()
+{
+    return true;
+}
+}   // namespace ns_BShkbUtils_GraphInspectionFunctor_operator_call_float
+
+// @f4 0x14172a9d0
+namespace ns_BShkbUtils_GraphInspectionFunctor_operator_call_hkbModifier {
+// Always true (a trivial override).
+bool BShkbUtils_GraphInspectionFunctor_operator_call_hkbModifier()
+{
+    return true;
+}
+}   // namespace ns_BShkbUtils_GraphInspectionFunctor_operator_call_hkbModifier
+
+// @f4 0x14172a9e0
+namespace ns_BShkbUtils_GraphInspectionFunctor_operator_call_hkbGenerator {
+// Does nothing (an empty override or callback).
+void BShkbUtils_GraphInspectionFunctor_operator_call_hkbGenerator()
+{
+}
+}   // namespace ns_BShkbUtils_GraphInspectionFunctor_operator_call_hkbGenerator
+
+// @f4 0x14172a9f0
+namespace ns_BShkbUtils_GraphInspectionFunctor_ActivateBlenderGeneratorChild {
+// Does nothing (an empty override or callback).
+void BShkbUtils_GraphInspectionFunctor_ActivateBlenderGeneratorChild()
+{
+}
+}   // namespace ns_BShkbUtils_GraphInspectionFunctor_ActivateBlenderGeneratorChild
+
+// @f4 0x14172aa00
+namespace ns_BShkbUtils_SearchAllStateMachineChildrenFunctor_operator_call {
+// BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
+extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
+extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
+
+class ScrapHeap;
+
+// A BSTArrayAllocatorFunctor<BSScrapArrayAllocator>, its vtable set by hand.
+struct Unknown_Functor {
+    const void* const* vtable;
+    BSScrapArrayAllocator* allocator;
+};
+
+bool BSTArrayBase_SetAllocSize(BSTArrayBase* base, Unknown_Functor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
+
+// A BSTArray.  src: PC_PDB_2019 (BSTArray<T, Allocator>)
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    T* Data() const { return static_cast<T*>(this->data); }
+
+    void Reserve(uint32_t count)
+    {
+        Unknown_Functor functor;
+        functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+        functor.allocator = this;
+        BSTArrayBase_SetAllocSize(this, functor, this->capacity, count, sizeof(T));
+    }
+
+    void Add(const T& item)
+    {
+        Unknown_Functor functor;
+        functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+        functor.allocator = this;
+        uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), this->capacity, sizeof(T));
+        functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
+        if (index != 0xffffffff) {
+            new (Data() + index) T(item);
+        }
+    }
+};
+
+// A BSTArray on the scrap heap.  src: PC_PDB_2019
+template <class T>
+class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {
+};
+
+class hkbVariableBindingSet;
+class hkbBindable;
+class hkbNodeInfo;
+class hkbGeneratorSyncInfo;
+class hkbEventPayload;
+class hkbCustomIdSelector;
+class hkbCharacter;
+class hkbBehaviorGraph;
+class hkbEventQueue;
+class hkbSharedEventQueue;
+class hkbGeneratorOutputListener;
+class hkbSyncVariableSetup;
+class hkbAttachmentManager;
+class hkbStateListener;
+class hkbNode;
+
+// src: PC_PDB_2019 hkReferencedObject (layout)
+class hkReferencedObject {
+public:
+    virtual ~hkReferencedObject();
+
+    uint32_t m_memSizeAndRefCount;
+};
+
+// src: PC_PDB_2019 hkbBindable (layout)
+class hkbBindable : public hkReferencedObject {
+public:
+    hkbVariableBindingSet* m_variableBindingSet;
+    hkbBindable** m_cachedBindablesData;
+    int m_cachedBindablesSize;
+    int m_cachedBindablesCapacity;
+    bool m_areBindablesCached;
+    bool m_hasEnableChanged;
+};
+
+// src: PC_PDB_2019 hkbNode (layout)
+class hkbNode : public hkbBindable {
+public:
+    uint64_t m_userData;
+    const char* m_name;
+    uint16_t m_id;
+    int8_t m_cloneState;
+    uint8_t m_type;
+    hkbNodeInfo* m_nodeInfo;
+};
+
+// src: PC_PDB_2019 hkbGeneratorPartitionInfo (layout)
+struct hkbGeneratorPartitionInfo {
+    uint32_t m_boneMask[8];
+    uint32_t m_partitionMask[1];
+    int16_t m_numBones;
+    int16_t m_numMaxPartitions;
+};
+
+// src: PC_PDB_2019 hkbGenerator (layout)
+class hkbGenerator : public hkbNode {
+public:
+    hkbGeneratorPartitionInfo m_partitionInfo;
+    hkbGeneratorSyncInfo* m_syncInfo;
+    char m_pad[4];  // declared so in the game's class
+};
+
+// src: PC_PDB_2019 hkbEvent (layout)
+struct hkbEvent {
+    int m_id;
+    hkbEventPayload* m_payload;
+    hkbNode* m_sender;
+};
+
+// src: PC_PDB_2019 hkbStateMachine (layout, up to the states)
+class hkbStateMachine : public hkbGenerator {
+public:
+    // src: PC_PDB_2019 hkbStateMachine::StateInfo (layout)
+    class StateInfo : public hkbBindable {
+    public:
+        hkbStateListener** m_listenersData;
+        int m_listenersSize;
+        int m_listenersCapacity;
+        void* m_enterNotifyEvents;
+        void* m_exitNotifyEvents;
+        void* m_transitions;
+        hkbGenerator* m_generator;
+        const char* m_name;
+        int m_stateId;
+        float m_probability;
+        bool m_enable;
+        bool m_hasEventlessTransitions;
+    };
+
+    hkbEvent m_eventToSendWhenStateOrTransitionChanges;
+    hkbCustomIdSelector* m_startStateIdSelector;
+    int m_startStateId;
+    int m_returnToPreviousStateEventId;
+    int m_randomTransitionEventId;
+    int m_transitionToNextHigherStateEventId;
+    int m_transitionToNextLowerStateEventId;
+    int m_syncVariableIndex;
+    int m_currentStateId;
+    bool m_wrapAroundStateId;
+    char m_maxSimultaneousTransitions;
+    int8_t m_startStateMode;
+    int8_t m_selfTransitionMode;
+    bool m_isActive;
+    StateInfo** m_statesData;
+    int m_statesSize;
+    int m_statesCapacity;
+};
+
+// src: PC_PDB_2019 hkbContext (layout, up to the behavior)
+class hkbContext {
+public:
+    hkbCharacter* m_character;
+    hkbBehaviorGraph* m_rootBehavior;
+    hkbBehaviorGraph* m_behavior;
+};
+
+namespace BShkbUtils {
+
+// src: PC_PDB_2019 BShkbUtils::RecursionParameters (layout)
+struct RecursionParameters {
+    float fBlendWeight;
+    float fMotionWeight;
+    uint16_t usUserData;
+    uint8_t InactiveAndDepth;
+    bool bUseNodeMap;
+};
+
+// src: PC_PDB_2019 BShkbUtils::StateRecursionData (layout)
+struct StateRecursionData {
+    StateRecursionData() {}
+    StateRecursionData(const StateRecursionData& other)
+        : pStateGenerator(other.pStateGenerator), pLocalBehavior(other.pLocalBehavior), iStateIDToActivate(other.iStateIDToActivate), usUserData(other.usUserData)
+    {
+    }
+
+    hkbGenerator* pStateGenerator;
+    hkbBehaviorGraph* pLocalBehavior;
+    int iStateIDToActivate;
+    uint16_t usUserData;
+};
+
+// Visits the nodes of a behavior graph.  src: PC_PDB_2019 (vtable at 0x142d447b0)
+class GraphInspectionFunctor {
+public:
+    virtual ~GraphInspectionFunctor();
+    virtual void BShkbUtils_GraphInspectionFunctor_operator_call_hkbGenerator();
+    virtual void BShkbUtils_GraphInspectionFunctor_operator_call_hkbModifier();
+    virtual void BShkbUtils_GraphInspectionFunctor_operator_call_float();
+    virtual bool operator()(const hkbContext& arContext, hkbStateMachine& arStateMachine, RecursionParameters& arRecursionParams, BSScrapArray<StateRecursionData>& arNodesToRecurse);
+    virtual void BShkbUtils_GraphInspectionFunctor_ActivateBlenderGeneratorChild();
+
+protected:
+    virtual hkbGenerator* CheckStateInfo(hkbStateMachine& arStateMachine, int aiStateIndex);
+};
+
+// src: PC_PDB_2019 BShkbUtils::SearchAllStateMachineChildrenFunctor
+class SearchAllStateMachineChildrenFunctor : public GraphInspectionFunctor {
+public:
+    virtual bool operator()(const hkbContext& arContext, hkbStateMachine& arStateMachine, RecursionParameters& arRecursionParams, BSScrapArray<StateRecursionData>& arNodesToRecurse);
+
+protected:
+    virtual hkbGenerator* CheckStateInfo(hkbStateMachine& arStateMachine, int aiStateIndex);
+};
+
+// Queues every state of the state machine whose generator CheckStateInfo accepts.
+// src: PC_PDB_2019 0x14172aa00
+bool SearchAllStateMachineChildrenFunctor::operator()(const hkbContext& arContext, hkbStateMachine& arStateMachine, RecursionParameters& arRecursionParams, BSScrapArray<StateRecursionData>& arNodesToRecurse)
+{
+    int numStates = arStateMachine.m_statesSize;
+    hkbBehaviorGraph* behavior = arContext.m_behavior;
+    if (arNodesToRecurse.size + numStates > arNodesToRecurse.capacity) {
+        arNodesToRecurse.Reserve(arNodesToRecurse.size + numStates);
+    }
+    for (int i = 0; i < numStates; ++i) {
+        hkbStateMachine::StateInfo* state = arStateMachine.m_statesData[i];
+        hkbGenerator* generator = CheckStateInfo(arStateMachine, i);
+        if (generator) {
+            StateRecursionData data;
+            data.pStateGenerator = generator;
+            data.pLocalBehavior = behavior;
+            data.iStateIDToActivate = state->m_stateId;
+            data.usUserData = arRecursionParams.usUserData;
+            arNodesToRecurse.Add(data);
+        }
+    }
+    return true;
+}
+
+}
+}   // namespace ns_BShkbUtils_SearchAllStateMachineChildrenFunctor_operator_call
+
+// @f4 0x14172ab60
+namespace ns_BShkbUtils_SearchAllStateMachineChildrenFunctor_CheckStateInfo {
+uint64_t BShkbUtils_SearchAllStateMachineChildrenFunctor_CheckStateInfo(uint64_t argument1,int64_t argument2,int argument3)
+{
+  uint64_t result = 0;
+  if ((argument3 >= 0) && (argument3 < *(int *)(argument2 + 0xd8))) {
+    result = *(uint64_t *)(*(int64_t *)(*(int64_t *)(argument2 + 0xd0) + (int64_t)argument3 * 8) + 0x58);
+  }
+  return result;
+}
+}   // namespace ns_BShkbUtils_SearchAllStateMachineChildrenFunctor_CheckStateInfo
+
+// @f4 0x14172ab90
+namespace ns_BShkbUtils_CopyVariablesToMembersToNode {
+template <typename T> static __forceinline T *allocateStack(int n) throw() {
+  return hkAllocateStack<T>(n);
+}
+template <typename T>
+static __forceinline void deallocateStack(T *p, int n) throw() {
+  hkDeallocateStack<T>(p, n);
+}
+
+template <typename T> class hkLocalArray : public hkArray<T> {
+public:
+  __forceinline hkLocalArray(int capacity) throw()
+      : m_initialCapacity(capacity) {
+    this->m_data = capacity ? allocateStack<T>(capacity) : 0;
+    this->m_capacityAndFlags = capacity | hkArray<T>::DONT_DEALLOCATE_FLAG;
+    m_localMemory = this->m_data;
+  }
+  __forceinline ~hkLocalArray() throw() {
+    if (m_localMemory == this->m_data)
+      this->clear();
+    deallocateStack(m_localMemory, m_initialCapacity);
+  }
+  __forceinline void pushBack(const T &e) throw() { hkArray<T>::pushBack(e); }
+
+  __forceinline hkResult reserve(int n) throw() {
+    return hkArray<T>::reserve(n);
+  }
+  T *m_localMemory;
+  int m_initialCapacity;
+};
+
+class hkbSymbolIdMap {
+public:
+  virtual void slot0();
+  virtual void slot1();
+  virtual void slot2();
+  virtual void slot3();
+  virtual int internalToExternal(int) const;
+  virtual int externalToInternal(int) const;
+  static __forceinline int translate(const hkbSymbolIdMap *from,
+                                     const hkbSymbolIdMap *to,
+                                     int index) throw() {
+    if (from == to)
+      return index;
+    int external = !from ? index : from->internalToExternal(index);
+    return !to ? external : to->externalToInternal(external);
+  }
+};
+class hkbVariableInfo;
+class hkbBehaviorGraphData {
+public:
+  char m_header[0x20];
+  hkArray<hkbVariableInfo> m_variableInfos, m_characterPropertyInfos;
+};
+class hkbBehaviorGraph {
+public:
+  char m_nodeAndState[0xc8];
+  hkbBehaviorGraphData *m_data;
+  char m_graphState[0x30];
+  hkbSymbolIdMap *m_variableIdMap, *m_characterPropertyIdMap;
+};
+class hkbCharacterSetup;
+class hkbCharacter {
+public:
+  char m_configuration[0x30];
+  void *m_generatorOutput;
+  char m_runtime[0x40];
+  hkbCharacterSetup *m_setup;
+  hkbBehaviorGraph *m_behaviorGraph;
+};
+class hkbSyncVariableSetup {
+public:
+  __declspec(align(16)) class hkbVariableValueSet *m_variableValues;
+  hkbVariableValueSet *m_characterPropertyValues;
+  const int *m_variableIdMap, *m_characterPropertyIdMap;
+  class hkbVariableInfo *m_variableInfos, *m_characterPropertyInfos;
+  class hkbVariableBounds *m_variableBounds;
+  int m_numVariableInfos, m_numCharacterPropertyInfos,
+      m_numMinMaxVariableValues;
+  bool m_hasEnableChanged;
+  void setRootBehavior(hkbBehaviorGraph &);
+  void setCurrentBehavior(hkbBehaviorGraph &);
+  void setCharacterSetup(const hkbCharacterSetup &);
+};
+class hkbContext {
+public:
+  hkbCharacter *m_character;
+  hkbBehaviorGraph *m_rootBehavior, *m_behavior;
+  __forceinline hkbBehaviorGraph *root() const {
+    return m_rootBehavior ? m_rootBehavior : m_character->m_behaviorGraph;
+  }
+};
+
+class hkbNode {
+public:
+  virtual void slot0();
+  virtual void slot1();
+  virtual void slot2();
+  virtual void slot3();
+  virtual void slot4();
+  virtual int copyVariablesToMembers(hkbSyncVariableSetup &, hkbBehaviorGraph &,
+                                     bool);
+  __forceinline void sync(hkbSyncVariableSetup &s,
+                          hkbBehaviorGraph &g) throw() {
+    copyVariablesToMembers(s, g, false);
+  }
+};
+namespace BShkbUtils {
+void CopyVariablesToMembersToNode(hkbNode &, const hkbContext &) throw();
+}
+// src: PC_PDB_2019 0x14172ab90
+void BShkbUtils::CopyVariablesToMembersToNode(
+    hkbNode &arNode, const hkbContext &arContextC) throw() {
+  if (!arContextC.root() || !arContextC.m_character->m_setup ||
+      !arContextC.m_behavior)
+    return;
+  hkbSyncVariableSetup syncVariableSetup;
+  syncVariableSetup.setRootBehavior(*arContextC.root());
+  syncVariableSetup.setCharacterSetup(*arContextC.m_character->m_setup);
+  syncVariableSetup.setCurrentBehavior(*arContextC.m_behavior);
+  hkLocalArray<int> variableBindingA(0), characterBindingA(0);
+  if (!syncVariableSetup.m_variableIdMap &&
+      !syncVariableSetup.m_characterPropertyIdMap &&
+      arContextC.m_behavior->m_data &&
+      arContextC.m_behavior->m_data->m_variableInfos.getSize() &&
+      arContextC.m_behavior->m_data->m_characterPropertyInfos.getSize()) {
+    variableBindingA.reserve(
+        arContextC.m_behavior->m_data->m_variableInfos.getSize());
+    for (int i = 0;
+         i < arContextC.m_behavior->m_data->m_variableInfos.getSize(); ++i) {
+      int mapped =
+          hkbSymbolIdMap::translate(arContextC.m_behavior->m_variableIdMap,
+                                    arContextC.root()->m_variableIdMap, i);
+      variableBindingA.pushBack(mapped);
+    }
+    characterBindingA.reserve(
+        arContextC.m_behavior->m_data->m_characterPropertyInfos.getSize());
+    for (int i = 0;
+         i < arContextC.m_behavior->m_data->m_characterPropertyInfos.getSize();
+         ++i) {
+      int mapped = hkbSymbolIdMap::translate(
+          arContextC.m_behavior->m_characterPropertyIdMap,
+          arContextC.root()->m_characterPropertyIdMap, i);
+      characterBindingA.pushBack(mapped);
+    }
+    syncVariableSetup.m_variableIdMap = variableBindingA.begin();
+    syncVariableSetup.m_characterPropertyIdMap = characterBindingA.begin();
+  }
+  arNode.sync(syncVariableSetup, *arContextC.root());
+}
+}   // namespace ns_BShkbUtils_CopyVariablesToMembersToNode
+
+// @f4 0x14172aff0
+namespace ns_BShkbUtils_GraphInspection {
+struct CollisionWorld;
+struct CollisionConfig;
+struct CollisionFilter;
+struct Query;
+struct QueryResult;
+
+struct WorldObject
+{
+    std::aligned_storage<0x80, 8>::type objectState;
+    CollisionWorld* world;
+};
+
+struct QueryContext
+{
+    WorldObject* object;
+    CollisionWorld* world;
+    std::aligned_storage<0x40, 8>::type queryState;
+    CollisionFilter* filter;
+    CollisionConfig* config;
+};
+
+QueryContext* hkbContext_ctor_hkbCharacter(QueryContext* context, WorldObject* object, CollisionFilter* filter, CollisionConfig* config);
+void hkbContext_dtor(QueryContext* context);
+bool BShkbUtils_GraphInspectionFromNode(const Query* query, QueryResult* result, QueryContext* context, CollisionWorld* world);
+
+bool BShkbUtils_GraphInspection(const Query* query, WorldObject* object, QueryResult* result)
+{
+    QueryContext context;
+    hkbContext_ctor_hkbCharacter(&context, object, 0, 0);
+    CollisionWorld* world = object->world;
+    const bool hit = world && BShkbUtils_GraphInspectionFromNode(query, result, &context, world);
+    hkbContext_dtor(&context);
+    return hit;
+}
+}   // namespace ns_BShkbUtils_GraphInspection
 
 // @f4 0x14172b210
 namespace ns_FindClipInStateMachine {
@@ -70,7 +564,7 @@ public:
 
 private:
     int getStartStateId(const hkbContext& context);
-    friend hkbGenerator* FindClipInStateMachine_hkbStateMachine_hkbContext_bool_int(hkbStateMachine&, const hkbContext&, bool, int);
+    friend hkbGenerator* FindClipInStateMachine(hkbStateMachine&, const hkbContext&, bool, int);
 };
 
 namespace BShkbUtils
@@ -79,7 +573,7 @@ namespace BShkbUtils
 }
 
 // src: PC_PDB_2019 0x14172b210
-hkbGenerator* FindClipInStateMachine_hkbStateMachine_hkbContext_bool_int(hkbStateMachine& arStateMachine, const hkbContext& arContext,
+hkbGenerator* FindClipInStateMachine(hkbStateMachine& arStateMachine, const hkbContext& arContext,
                             bool abInitiallyInactive, int aiStartStateID)
 {
     hkbStateMachine* machine = &arStateMachine;
@@ -124,7 +618,7 @@ foundState:
 }   // namespace ns_FindClipInStateMachine
 
 // @f4 0x14172c830
-namespace ns_lambda_56a6ebab_operator_call {
+namespace ns_BShkbGraphInspection_lambda_56a6ebab_operator_call {
 // Object whose first word keys the handle it owns.
 struct HandleOwner
 {
@@ -135,24 +629,24 @@ struct HandleOwner
 struct HandleEntry;
 
 // The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* BSTSingletonSDMBase_pinstanceS;
+extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* table, void* entry, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool lambda_56a6ebab_operator_call(HandleOwner* owner, void** handle)
+bool BShkbGraphInspection_lambda_56a6ebab_operator_call(HandleOwner* owner, void** handle)
 {
     void* entry = *handle;
     if (entry)
     {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2((char*)BSTSingletonSDMBase_pinstanceS + 0x200, entry, owner->key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, entry, owner->key);
     }
     return false;
 }
-}   // namespace ns_lambda_56a6ebab_operator_call
+}   // namespace ns_BShkbGraphInspection_lambda_56a6ebab_operator_call
 
 // @f4 0x14172c8c0
-namespace ns_lambda_ccf6d398_operator_call {
+namespace ns_BShkbGraphInspection_lambda_ccf6d398_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -160,26 +654,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_ccf6d398_operator_call(void* context, ManagedObject* const& object)
+bool BShkbGraphInspection_lambda_ccf6d398_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_ccf6d398_operator_call
+}   // namespace ns_BShkbGraphInspection_lambda_ccf6d398_operator_call
 
 // @f4 0x14172c910
-namespace ns_lambda_ccf6d398_helper_func_cdecl {
+namespace ns_BShkbGraphInspection_lambda_ccf6d398_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -187,23 +681,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_ccf6d398_helper_func_cdecl(ManagedObject* const& object)
+bool BShkbGraphInspection_lambda_ccf6d398_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_ccf6d398_helper_func_cdecl
+}   // namespace ns_BShkbGraphInspection_lambda_ccf6d398_helper_func_cdecl
 
 // @f4 0x14172c970
 namespace ns_AllocateSufficient_BShkbUtils_StateRecursionData_BSScrapArrayAllocator {
@@ -293,7 +787,7 @@ BShkbUtils_StateRecursionDataScrapBSTArray* BShkbUtils_StateRecursionDataScrapBS
 }   // namespace ns_BSTArray_BShkbUtils_StateRecursionData_BSScrapArrayAllocator_ctor
 
 // @f4 0x14172ca90
-namespace ns_BSTBTree_ctor_BShkbGraphInspection {
+namespace ns_BSTBTree_ctor_hkbNode_uint {
 struct TreeBlock
 {
 	uint8_t unk00[0x30];
@@ -315,7 +809,7 @@ void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
 // Sets up an empty tree with one root block.
-BlockTree* BSTBTree_ctor_BShkbGraphInspection(BlockTree* tree)
+BlockTree* BSTBTree_ctor_hkbNode_uint(BlockTree* tree)
 {
 	BSTObjectArenaScrapAllocBase_ctor(tree);
 	tree->depth = 6;
@@ -328,10 +822,10 @@ BlockTree* BSTBTree_ctor_BShkbGraphInspection(BlockTree* tree)
 	tree->root = root;
 	return tree;
 }
-}   // namespace ns_BSTBTree_ctor_BShkbGraphInspection
+}   // namespace ns_BSTBTree_ctor_hkbNode_uint
 
 // @f4 0x14172cae0
-namespace ns_BSTBTreePolicy_ctor_BShkbGraphInspection {
+namespace ns_BSTBTreePolicy_ctor_hkbNode_uint {
 struct TreeBlock
 {
 	uint8_t unk00[0x30];
@@ -353,7 +847,7 @@ void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
 // Sets up an empty tree with one root block.
-BlockTree* BSTBTreePolicy_ctor_BShkbGraphInspection(BlockTree* tree)
+BlockTree* BSTBTreePolicy_ctor_hkbNode_uint(BlockTree* tree)
 {
 	BSTObjectArenaScrapAllocBase_ctor(tree);
 	tree->depth = 6;
@@ -366,10 +860,10 @@ BlockTree* BSTBTreePolicy_ctor_BShkbGraphInspection(BlockTree* tree)
 	tree->root = root;
 	return tree;
 }
-}   // namespace ns_BSTBTreePolicy_ctor_BShkbGraphInspection
+}   // namespace ns_BSTBTreePolicy_ctor_hkbNode_uint
 
 // @f4 0x14172cb30
-namespace ns_BSTHashMapBase_ctor_BShkbGraphInspection {
+namespace ns_BSTHashMapBase_ctor_hkbNode_BSTBTreePolicy_BSTScrapSet_Entry_BSTObjectArenaScrapAlloc_128_0_uint {
 struct TreeBlock
 {
 	uint8_t unk00[0x30];
@@ -391,7 +885,7 @@ void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
 // Sets up an empty tree with one root block.
-BlockTree* BSTHashMapBase_ctor_BShkbGraphInspection(BlockTree* tree)
+BlockTree* BSTHashMapBase_ctor_hkbNode_BSTBTreePolicy_BSTScrapSet_Entry_BSTObjectArenaScrapAlloc_128_0_uint(BlockTree* tree)
 {
 	BSTObjectArenaScrapAllocBase_ctor(tree);
 	tree->depth = 6;
@@ -404,10 +898,10 @@ BlockTree* BSTHashMapBase_ctor_BShkbGraphInspection(BlockTree* tree)
 	tree->root = root;
 	return tree;
 }
-}   // namespace ns_BSTHashMapBase_ctor_BShkbGraphInspection
+}   // namespace ns_BSTHashMapBase_ctor_hkbNode_BSTBTreePolicy_BSTScrapSet_Entry_BSTObjectArenaScrapAlloc_128_0_uint
 
 // @f4 0x14172cb80
-namespace ns_BSTScrapSet_hkbNode_ctor_u_int {
+namespace ns_BSTScrapSet_hkbNode_ctor_uint {
 struct TreeBlock
 {
 	uint8_t unk00[0x30];
@@ -429,7 +923,7 @@ void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
 // Sets up an empty tree with one root block.
-BlockTree* BSTScrapSet_hkbNode_ctor_u_int(BlockTree* tree)
+BlockTree* BSTScrapSet_hkbNode_ctor_uint(BlockTree* tree)
 {
 	BSTObjectArenaScrapAllocBase_ctor(tree);
 	tree->depth = 6;
@@ -442,7 +936,7 @@ BlockTree* BSTScrapSet_hkbNode_ctor_u_int(BlockTree* tree)
 	tree->root = root;
 	return tree;
 }
-}   // namespace ns_BSTScrapSet_hkbNode_ctor_u_int
+}   // namespace ns_BSTScrapSet_hkbNode_ctor_uint
 
 // @f4 0x14172cc00
 namespace ns_BSScrapArray_BShkbUtils_StateRecursionData_dtor {
@@ -533,7 +1027,7 @@ void NiCamera::BSTArray_BShkbUtils_StateRecursionData_BSScrapArrayAllocator_Clea
 }   // namespace ns_BSTArray_BShkbUtils_StateRecursionData_BSScrapArrayAllocator_Clear
 
 // @f4 0x14172cd30
-namespace ns_BSTArray_InitialReserve_BShkbGraphInspection {
+namespace ns_BSTArray_InitialReserve_StateRecursionData {
 // The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
 class BSScrapArrayAllocator {
 public:
@@ -548,18 +1042,18 @@ struct Array {
     BSScrapArrayAllocator allocator;
     BSTArrayBase base;
 
-    void BSTArray_InitialReserve_BShkbGraphInspection(uint32_t count);
+    void BSTArray_InitialReserve_StateRecursionData(uint32_t count);
 };
 
 void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
 
 // Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve_BShkbGraphInspection(uint32_t count)
+void Array::BSTArray_InitialReserve_StateRecursionData(uint32_t count)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
     BSTArrayBase_InitialReserve(&base, functor, count, 24);
 }
-}   // namespace ns_BSTArray_InitialReserve_BShkbGraphInspection
+}   // namespace ns_BSTArray_InitialReserve_StateRecursionData
 
 // @f4 0x14172cdd0
 namespace ns_hkbUtils_convertInternalIdToInternalId {
@@ -603,3 +1097,14 @@ int32_t* hkArray_int_hkContainerHeapAllocator_reserve(hkArray32* self, int32_t* 
     return res;
 }
 }   // namespace ns_hkArray_int_hkContainerHeapAllocator_reserve
+
+// @f4 0x142ae13a0
+namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BShkbGraphInspection {
+extern unsigned char EmptyIdentifierSC_BShkbGraphInspection[];
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
+
+void init_SubgraphDataUtils_EmptyIdentifierSC_BShkbGraphInspection()
+{
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BShkbGraphInspection, 0);
+}
+}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BShkbGraphInspection

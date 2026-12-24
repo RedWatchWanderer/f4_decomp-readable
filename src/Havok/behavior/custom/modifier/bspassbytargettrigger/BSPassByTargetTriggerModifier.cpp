@@ -22,7 +22,7 @@ __m128 hkMath_quadReciprocalSquareRoot_BSPassByTargetTriggerModifier(const Vecto
 }   // namespace ns_hkMath_quadReciprocalSquareRoot_BSPassByTargetTriggerModifier
 
 // @f4 0x141f71660
-namespace ns_BSPassByTargetTriggerModifier_ctor_void {
+namespace ns_BSPassByTargetTriggerModifier_ctor {
 struct Object;
 
 struct Object
@@ -47,7 +47,7 @@ struct Object
 extern unsigned char BSPassByTargetTriggerModifier_vftable[];
 void hkbNode_ctor_hkbNodeType(void*, int);
 
-void* BSPassByTargetTriggerModifier_ctor_void(Object* apArg1)
+void* BSPassByTargetTriggerModifier_ctor(Object* apArg1)
 {
     hkbNode_ctor_hkbNodeType(apArg1, 0x76);
     apArg1->m50 = 1;
@@ -61,7 +61,7 @@ void* BSPassByTargetTriggerModifier_ctor_void(Object* apArg1)
     (&apArg1->ma0)[0] = 1;
     return apArg1;
 }
-}   // namespace ns_BSPassByTargetTriggerModifier_ctor_void
+}   // namespace ns_BSPassByTargetTriggerModifier_ctor
 
 // @f4 0x141f716c0
 namespace ns_BSPassByTargetTriggerModifier_ctor_hkFinishLoadedObjectFlag {
@@ -114,7 +114,7 @@ bool BSPassByTargetTriggerModifier_isValid(const BSPassByTargetTriggerModifier*)
 namespace ns_BSPassByTargetTriggerModifier_cloneNode {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void* BSPassByTargetTriggerModifier_ctor_BSPassByTargetTriggerModifier(void* mem, void* arg);
+extern "C" void* BSPassByTargetTriggerModifier_ctor_2(void* mem, void* arg);
 
 struct hkMemoryAllocator {
     virtual ~hkMemoryAllocator();
@@ -131,7 +131,7 @@ struct hkMemoryRouter {
 void* AllocAndConstruct(void* arg) {
     hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* mem = router->m_heap->blockAlloc(0xb0);
-    return mem ? BSPassByTargetTriggerModifier_ctor_BSPassByTargetTriggerModifier(mem, arg) : 0;
+    return mem ? BSPassByTargetTriggerModifier_ctor_2(mem, arg) : 0;
 }
 }   // namespace ns_BSPassByTargetTriggerModifier_cloneNode
 
@@ -144,12 +144,12 @@ void SetByteAtA0To1(uint8_t* fields) {
 }   // namespace ns_BSPassByTargetTriggerModifier_activate
 
 // @f4 0x141f71a20
-namespace ns_BSPassByTargetTriggerModifier_ctor_BSPassByTargetTriggerModifier {
+namespace ns_BSPassByTargetTriggerModifier_ctor_2 {
 typedef volatile long vlong;
 typedef volatile uint16_t vu16;
 
 // The target is the protected copy constructor of BSPassByTargetTriggerModifier.
-// src: RTTI / vtable symbols in the executable; the base copy ctor is hkbNode_ctor_hkbNode.
+// src: RTTI / vtable symbols in the executable; the base copy ctor is hkbNode_ctor.
 
 class hkbNode {
 public:
@@ -232,7 +232,7 @@ BSPassByTargetTriggerModifier::BSPassByTargetTriggerModifier(const BSPassByTarge
     m_byteA0 = other.m_byteA0;
     m_nodeFlags |= 1;
 }
-}   // namespace ns_BSPassByTargetTriggerModifier_ctor_BSPassByTargetTriggerModifier
+}   // namespace ns_BSPassByTargetTriggerModifier_ctor_2
 
 // @f4 0x141f71b30
 namespace ns_BSPassByTargetTriggerModifier_dtor {

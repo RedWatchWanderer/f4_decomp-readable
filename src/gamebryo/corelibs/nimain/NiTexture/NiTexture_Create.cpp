@@ -193,14 +193,14 @@ public:
 extern IRendererResourceManager* IRendererResourceManager_pInstance;
 
 // the thread's memory-context word (.tls offset 0x9c0); the symbol map has no name for it
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 // a thread flag read before degrading a texture (.tls offset 0xae4); the symbol map has no name for it
 extern __declspec(thread) bool NiTextureThreadData_AllowDegrade;
 
 // sets the thread's memory context for a scope and puts the old one back at exit
 struct MemoryContextScope {   // src: reasoned (save/set/restore of the context word)
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;   // src: reasoned
 };
 

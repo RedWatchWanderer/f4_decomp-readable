@@ -4,7 +4,7 @@
 #include "havok_base.h"
 
 // @f4 0x141fa8070
-namespace ns_hkaQuantizedAnimation_ctor_hkaQuantizedAnimationCtor {
+namespace ns_hkaQuantizedAnimation_ctor_hkaAnimationBinding_TrackCompressionParams {
 class hkaSkeleton;
 class hkaAnimatedReferenceFrame;
 class hkaAnnotationTrack;
@@ -104,10 +104,10 @@ hkaQuantizedAnimation::hkaQuantizedAnimation(
   hkaQuantizedAnimationBuilder builder(*this);
   hkaQuantizedAnimationBuilder_initialize(&builder, binding, skeleton, tparams, fparams);
 }
-}   // namespace ns_hkaQuantizedAnimation_ctor_hkaQuantizedAnimationCtor
+}   // namespace ns_hkaQuantizedAnimation_ctor_hkaAnimationBinding_TrackCompressionParams
 
 // @f4 0x141fa8270
-namespace ns_hkaQuantizedAnimation_ctor_hkaQuantizedAnimationCtor_2 {
+namespace ns_hkaQuantizedAnimation_ctor_PerTrackCompressionParams {
 class hkaAnimation : public hkReferencedObject {
   protected:
     hkaAnimation(const hkaAnimation &);
@@ -214,10 +214,10 @@ hkaQuantizedAnimation::hkaQuantizedAnimation(const hkaAnimationBinding &binding,
                                                   (transformFlags & ParamArray::CAPACITY_MASK) *
                                                       static_cast<int>(sizeof(TrackCompressionParams)));
 }
-}   // namespace ns_hkaQuantizedAnimation_ctor_hkaQuantizedAnimationCtor_2
+}   // namespace ns_hkaQuantizedAnimation_ctor_PerTrackCompressionParams
 
 // @f4 0x141fa8540
-namespace ns_hkaQuantizedAnimation_ctor_hkaQuantizedAnimationCtor_3 {
+namespace ns_hkaQuantizedAnimation_ctor_hkArray {
 // src: PC_PDB_2019 0x141fa8540
 // Stand-ins for the Havok types used by hkaQuantizedAnimation's constructor.
 class hkaSkeleton;
@@ -306,4 +306,4 @@ hkaQuantizedAnimation::hkaQuantizedAnimation(hkaAnimationBinding const& binding,
     hkaQuantizedAnimationBuilder builder(*this);
     builder.initialize(binding, skeleton, transformParamsPerTrack, floatParamsPerTrack);
 }
-}   // namespace ns_hkaQuantizedAnimation_ctor_hkaQuantizedAnimationCtor_3
+}   // namespace ns_hkaQuantizedAnimation_ctor_hkArray

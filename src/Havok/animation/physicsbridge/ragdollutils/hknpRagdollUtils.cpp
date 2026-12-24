@@ -1,16 +1,570 @@
 // Functions of Havok/animation/physicsbridge/ragdollutils/hknpRagdollUtils in the original source (src: PDB 1.10.155).
+#define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
+#include <intrin.h>
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
 #include <windows.h>
 #include <cstdint>
 #include "BSTArray.h"
-#include <intrin.h>
 #include <new>
 #include <stdint.h>
+
+// @f4 0x1419c3420
+namespace ns_hknpRagdollUtils_matchBoneToBody {
+// src: PC_PDB_2019 0x1419c3420
+extern "C" unsigned char hkContainerHeapAllocator_s_alloc[];
+
+namespace hkString {
+    int strCmp(const char* a, const char* b);
+}
+
+struct hkResult {
+    int m_enum;
+    hkResult(int e = 0) : m_enum(e) {}
+};
+
+class hkMemoryAllocator {};
+
+struct hkArrayUtil {
+    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
+};
+
+class hkContainerHeapAllocator {};
+
+template <typename T, typename Alloc = hkContainerHeapAllocator>
+class hkArray {
+public:
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+class hkStringPtr {
+public:
+    const char* m_stringAndFlag;
+    __forceinline const char* cString() const {
+        return (const char*)((unsigned long long)m_stringAndFlag & ~1ULL);
+    }
+};
+
+struct hkaBone {
+    hkStringPtr m_name;
+    bool m_lockTranslation;
+};
+
+class hkaSkeleton {
+public:
+    unsigned char m_f00[0x28];
+    hkaBone* m_bones;
+    int m_numBones;
+};
+
+struct hknpBodyCinfo {
+    unsigned char m_f00[0x20];
+    hkStringPtr m_name;
+    unsigned char m_f28[0x38];
+};
+
+class hknpPhysicsSystemData {
+public:
+    unsigned char m_f00[0x40];
+    hknpBodyCinfo* m_bodies;
+    int m_numBodies;
+};
+
+namespace hknpRagdollUtils {
+    hkResult matchBoneToBody(const hkaSkeleton* skeleton, const hknpPhysicsSystemData* systemData,
+                             hkArray<int, hkContainerHeapAllocator>& boneToBodyOut) {
+        int numBones = skeleton->m_numBones;
+        int cap = boneToBodyOut.m_capacityAndFlags & 0x3fffffff;
+        if (cap < numBones) {
+            int cap2 = cap * 2;
+            int newCap = (numBones < cap2) ? cap2 : numBones;
+            hkArrayUtil::_reserve(*(hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, &boneToBodyOut, newCap, 4);
+        }
+        int oldSize = boneToBodyOut.m_size;
+        int diff = numBones - oldSize;
+        int* dst = boneToBodyOut.m_data + oldSize;
+        for (int k = 0; k < diff; ++k) {
+            dst[k] = -1;
+        }
+        boneToBodyOut.m_size = numBones;
+
+        for (int i = 0; i < skeleton->m_numBones; ++i) {
+            for (int j = 0; j < systemData->m_numBodies; ++j) {
+                const char* bodyName = systemData->m_bodies[j].m_name.cString();
+                const char* boneName = skeleton->m_bones[i].m_name.cString();
+                int cmp;
+                if (boneName) {
+                    if (bodyName) {
+                        cmp = hkString::strCmp(boneName, bodyName);
+                    } else {
+                        cmp = 1;
+                    }
+                } else {
+                    cmp = bodyName ? -1 : 0;
+                }
+                if (cmp == 0) {
+                    boneToBodyOut.m_data[i] = j;
+                    break;
+                }
+            }
+        }
+        hkResult res;
+        res.m_enum = (boneToBodyOut.m_size <= 0) ? 1 : 0;
+        return res;
+    }
+}
+}   // namespace ns_hknpRagdollUtils_matchBoneToBody
+
+// @f4 0x1419c3570
+namespace ns_hknpRagdollUtils_getNumMatchingBodies {
+extern unsigned char str_RagdollUtils_hknpRagdollUtils_cpp[];
+extern unsigned char str_Some_bodies_have_duplicated_names[];
+int hkString_strCmp(__int64, __int64);
+void hkError_messageWarning(int, __int64, __int64, int);
+void hkErrStream_ctor(__int64, __int64, int);
+void hkErrStream_dtor(__int64);
+__int64 hkOstream_operator_shl_char_2(__int64, __int64);
+void hkOstream_operator_shl_hkStringPtr(__int64, __int64);
+
+int hknpRagdollUtils_getNumMatchingBodies(__int64 obj, __int64 obj2)
+{
+    struct Locals {
+        __int64 first;
+        __int64 unused1[3];
+        __int64 second;
+        __int64 unused2[63];
+    } locals;
+    unsigned int result;
+    unsigned int index;
+    __int64 ptr;
+    int value;
+    __int64 cursor;
+    unsigned int index2;
+    unsigned char flag;
+    __int64 index3;
+    __int64 ptr2;
+    __int64 value2;
+    __int64 value3;
+    __int64 value4;
+    __int64 value5;
+    __int64 value6;
+    unsigned int value7;
+    __int64 value8;
+    result = 0;
+    index = 0;
+    ptr = obj2;
+    value = result;
+    if (*(int*)((char*)obj + 0x30) > (int)result) {
+        cursor = 0;
+        do {
+            index2 = 0;
+            flag = 0;
+            if (*(int*)((char*)ptr + 0x48) > (int)index2) {
+                index3 = 0;
+                do {
+                    ptr2 = *(__int64*)((char*)ptr + 0x40);
+                    value2 = *(__int64*)((char*)obj + 0x28);
+                    value3 = *(__int64*)((char*)ptr2 + index3 + 32);
+                    value4 = *(__int64*)((char*)cursor + value2);
+                    value5 = value3 & -2;
+                    value6 = value4 & -2;
+                    if (value6 != 0) {
+                        if (value5 == 0) goto done;
+                        value7 = hkString_strCmp(value6, value5);
+                    } else {
+                        value7 = value5 != 0 ? -1 : 0;
+                    }
+                    if (value7 == 0) {
+                        if (flag != 0) {
+                            hkErrStream_ctor((__int64)&locals, (__int64)&locals.second, 512);
+                            value8 = (int)index2;
+                            hkOstream_operator_shl_hkStringPtr(hkOstream_operator_shl_char_2((__int64)&locals, (__int64)str_Some_bodies_have_duplicated_names), ((value8 + (value8 << 1)) << 5) + *(__int64*)((char*)ptr + 0x40) + 32);
+                            hkError_messageWarning((unsigned int)-1413834582, (__int64)&locals.second, (__int64)str_RagdollUtils_hknpRagdollUtils_cpp, 269);
+                            hkErrStream_dtor((__int64)&locals);
+                            goto done;
+                        }
+                        flag = 1;
+                        ++index;
+                    }
+                    done:
+                    ++index2;
+                    index3 += 96;
+                } while ((int)index2 < *(int*)((char*)ptr + 0x48));
+                result = value;
+            }
+            ++result;
+            cursor += 16;
+            value = result;
+        } while ((int)result < *(int*)((char*)obj + 0x30));
+        result = index;
+    }
+    return result;
+}
+}   // namespace ns_hknpRagdollUtils_getNumMatchingBodies
+
+// @f4 0x1419c36e0
+namespace ns_hknpRagdollUtils_optimizeInertias {
+struct Context {
+    void* handle;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+};
+
+struct Result {
+    uint64_t unk00;
+    uint64_t unk08;
+};
+
+void hknpRagdollUtils_ConstraintTree_ctor(Context* context, void* obj);
+void hknpRagdollUtils_optimizeInertiaOfConstraintTreeRecursive(Result* result, void* obj, void* handle, __m128* vec);
+void hknpRagdollUtils_ConstraintTree_dtor(Context* context);
+
+void hknpRagdollUtils_optimizeInertias(void* obj, float value)
+{
+    __m128 loaded;
+    __m128 vec;
+    Result result;
+    Context context;
+
+    hknpRagdollUtils_ConstraintTree_ctor(&context, obj);
+    loaded = _mm_load_ss(&value);
+    vec = _mm_shuffle_ps(loaded, loaded, 0);
+    hknpRagdollUtils_optimizeInertiaOfConstraintTreeRecursive(&result, obj, context.handle, &vec);
+    hknpRagdollUtils_ConstraintTree_dtor(&context);
+}
+}   // namespace ns_hknpRagdollUtils_optimizeInertias
+
+// @f4 0x1419c3740
+namespace ns_hknpRagdollUtils_setCollisionLayer {
+// src: Havok SDK (hknpBodyId: a 32-bit handle, 0x7fffffff = invalid)
+struct hknpBodyId
+{
+    hknpBodyId() {}
+    explicit hknpBodyId(unsigned int i) : m_serialAndIndex(i) {}
+
+    static hknpBodyId invalid() { return hknpBodyId(0x7fffffff); }
+    bool isValid() const { return m_serialAndIndex != 0x7fffffff; }
+
+    unsigned int m_serialAndIndex;
+};
+
+template <class T>
+struct hkArray
+{
+    T& operator[](int i) { return m_data[i]; }
+    const T& operator[](int i) const { return m_data[i]; }
+    int getSize() const { return m_size; }
+
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+class hkaSkeleton
+{
+public:
+    char unk00[0x28];
+    hkArray<void*> m_bones;  // 28 (only the size is read)
+};
+
+// src: PC_PDB_2019 (class hknpPhysicsSystem)
+class hknpPhysicsSystem
+{
+public:
+    void disableCollisionsBetweenConstraintBodies(int systemGroup);
+
+    char unk00[0x20];
+    hkArray<hknpBodyId> m_bodyIds;  // 20
+    char unk30[0x40 - 0x30];
+};
+
+// src: PC_PDB_2019 (class hknpRagdoll, 88 bytes)
+class hknpRagdoll : public hknpPhysicsSystem
+{
+public:
+    hknpBodyId getBodyOfBone(int boneIndex) const
+    {
+        int bodyIndex = m_boneToBodyMap[boneIndex];
+        return (bodyIndex != -1) ? m_bodyIds[bodyIndex] : hknpBodyId::invalid();
+    }
+
+    const hkaSkeleton* m_skeleton;  // 40
+    hkArray<int> m_boneToBodyMap;   // 48
+};
+
+class hknpWorld
+{
+public:
+    enum RebuildCachesMode
+    {
+        REBUILD_COLLISION_CACHES = 1,
+    };
+
+    void setBodyCollisionFilterInfo(hknpBodyId bodyId, unsigned int collisionFilterInfo, RebuildCachesMode cacheBehavior);
+};
+
+class hknpGroupCollisionFilter
+{
+public:
+    int getNewSystemGroup() { return ++m_nextFreeSystemGroup; }
+
+    char unk00[0x20];
+    int m_nextFreeSystemGroup;  // 20
+};
+
+namespace hknpRagdollUtils
+{
+    void setCollisionLayer(hknpRagdoll* ragdoll, hknpWorld* world, unsigned int layer, hknpGroupCollisionFilter* collisionFilter);
+}
+
+// src: PC_PDB_2019 0x1419c3740
+void hknpRagdollUtils::setCollisionLayer(hknpRagdoll* ragdoll, hknpWorld* world, unsigned int layer, hknpGroupCollisionFilter* collisionFilter)
+{
+    for (int b = 0; b < ragdoll->m_skeleton->m_bones.getSize(); b++) {
+        hknpBodyId bodyId = ragdoll->getBodyOfBone(b);
+        if (bodyId.isValid()) {
+            world->setBodyCollisionFilterInfo(bodyId, layer, hknpWorld::REBUILD_COLLISION_CACHES);
+        }
+    }
+    ragdoll->disableCollisionsBetweenConstraintBodies(collisionFilter->getNewSystemGroup());
+}
+}   // namespace ns_hknpRagdollUtils_setCollisionLayer
+
+// @f4 0x1419c37f0
+namespace ns_hknpRagdollUtils_ConstraintTree_ctor {
+struct HkArray;
+struct Allocator;
+struct Source;
+
+// src: Havok hkResult note
+struct Result {
+    int32_t code;
+};
+
+void hkArrayUtil_reserve(Result* result, Allocator* allocator, HkArray* array, int32_t capacity,
+                   int32_t elementSize);
+void* hknpRagdollUtils_ConstraintTree_createConstraintTree(Source* source, HkArray* array);
+
+// src: reasoned name
+extern Allocator hkContainerHeapAllocator_s_alloc;
+
+// src: Havok hkArray note
+struct HkArray {
+    void* data;
+    int32_t size;
+    int32_t capacityAndFlags;
+    HkArray() : data(0), size(0), capacityAndFlags(0x80000000) {}
+};
+
+// src: reasoned name
+struct Source {
+    char unknown000[0x48];
+    int32_t count;
+};
+
+// src: reasoned name
+struct Collector {
+    void* result;
+    HkArray items;
+
+    Collector(Source* source);
+};
+
+Collector::Collector(Source* source)
+{
+    int32_t count = source->count;
+    int32_t capacity = 0;
+    if (capacity < count) {
+        int32_t doubled = capacity * 2;
+        Result reserved;
+        hkArrayUtil_reserve(&reserved, &hkContainerHeapAllocator_s_alloc, &items, count < doubled ? doubled : count, 8);
+    }
+    result = hknpRagdollUtils_ConstraintTree_createConstraintTree(source, &items);
+}
+}   // namespace ns_hknpRagdollUtils_ConstraintTree_ctor
+
+// @f4 0x1419c3870
+namespace ns_hknpRagdollUtils_ConstraintTree_dtor {
+struct Object;
+struct Object2;
+struct Object3;
+struct Object4;
+
+struct Object
+{
+    bool pad0[0x8];
+    void* m8;
+    int m10;
+    int m14;
+};
+
+struct Object2
+{
+    uint8_t pad0[0x58];
+    Object3* m58;
+};
+
+struct Object3
+{
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2(void*, int);
+};
+
+struct Object4
+{
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4(void*, unsigned int);
+};
+
+extern int hkMemoryRouter_s_memoryRouter;
+extern char hkContainerHeapAllocator_s_alloc[];
+void hknpRagdollUtils_ConstraintTreeNode_dtor(void*);
+extern "C" __declspec(dllimport) Object2* __stdcall TlsGetValue(uint32_t);
+
+void hknpRagdollUtils_ConstraintTree_dtor(Object* __restrict apArg1)
+{
+    int i = 0;
+    if ((&apArg1->m10)[0] > i)
+    {
+        uint64_t offset = 0;
+        void* constraint;
+        do
+        {
+            constraint = (((void**)apArg1->m8))[offset];
+            if (constraint)
+            {
+                void* value;
+                value = constraint;
+                Object2* tls;
+                hknpRagdollUtils_ConstraintTreeNode_dtor(value);
+                tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                (&tls->m58)[0]->vf2(value, 0x30);
+            }
+            i++;
+            offset++;
+        } while (i < (&apArg1->m10)[0]);
+    }
+    int count = apArg1->m14;
+    (&apArg1->m10)[0] = 0;
+    if (0 <= count)
+    {
+        auto t3 = (Object4*)hkContainerHeapAllocator_s_alloc;
+        auto t2 = apArg1->m8;
+        (t3)->vf4((t2), (0x3fffffff & count) * 8);
+    }
+    (&apArg1->m8)[0] = 0;
+    (&apArg1->m14)[0] = 0x80000000;
+}
+}   // namespace ns_hknpRagdollUtils_ConstraintTree_dtor
+
+// @f4 0x1419c3ef0
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+#pragma push_macro("g_vectorfConstants")
+#pragma push_macro("hkSse_floatTwo")
+namespace ns_hknpRagdollUtils_optimizeInertiaOfConstraintTreeRecursive {
+#define g_vectorfConstants g_vectorfConstants_2   // the map binds g_vectorfConstants 0x10 too high (kit note 2026-11-27)
+// the 23-bit reciprocal loads hkMath::hkSse_floatTwo, which the map does not name: bind it by address
+#define hkSse_floatTwo hkMath_hkSse_floatTwo
+// the game's Havok was built without hkVector4f's copy constructor (kit opt-in)
+#define HK_DISABLE_MATH_CONSTRUCTORS
+
+struct hknpMotionIdDiscriminant;
+struct hknpMotionId : hkHandle<hkUint32, 0x7fffffff, hknpMotionIdDiscriminant> {};
+// layout read off the listing (stride 0x60): the motion id at +0x0c, the body flags at +0x18
+class hknpBodyCinfo {
+public:
+  const void *m_shape;            // 0x00
+  hkUint32 m_reservedBodyId;      // 0x08
+  hknpMotionId m_motionId;        // 0x0c
+  hkUint8 m_qualityId;            // 0x10
+  hkUint16 m_materialId;          // 0x12
+  hkUint32 m_collisionFilterInfo; // 0x14
+  hkUint32 m_flags;               // 0x18
+  char m_pad1c[0x60 - 0x1c];
+};
+// layout read off the listing (stride 0x70): the local inverse inertia at +0x20
+class hknpMotionCinfo {
+public:
+  char m_pad00[0x20];
+  hkVector4f m_inverseInertiaLocal;   // 0x20
+  char m_pad30[0x70 - 0x30];
+};
+class hknpPhysicsSystemData : public hkReferencedObject {
+public:
+  hkArray<char> m_materials;             // 0x10
+  hkArray<char> m_motionProperties;      // 0x20
+  hkArray<hknpMotionCinfo> m_motionCinfos; // 0x30
+  hkArray<hknpBodyCinfo> m_bodyCinfos;   // 0x40
+};
+
+namespace hknpRagdollUtils {
+namespace {
+// layout read off the listing: the rigid body index at +0, the child nodes at +0x20
+struct ConstraintTreeNode {
+  int m_rigidBodyIndex;
+  char m_pad04[0x20 - 0x04];
+  hkArray<ConstraintTreeNode *> m_children;
+};
+}
+}
+
+// src: PC_PDB_2019 0x1419c3ef0 hknpRagdollUtils::`anonymous namespace'::optimizeInertiaOfConstraintTreeRecursive
+// Named by address: the game's name carries the anonymous-namespace hash ?A0x18985531, which our unit cannot
+// reproduce, so under the real name the recursive call stays unresolved. The call must stay a self-call
+// (an extern declaration changes the saved registers), so the definition itself carries the address name.
+hkSimdFloat32 hknpRagdollUtils_optimizeInertiaOfConstraintTreeRecursive(hknpPhysicsSystemData *system, hknpRagdollUtils::ConstraintTreeNode *node,
+                            const hkSimdFloat32 &inertiaFactorHint) {
+  const hknpBodyCinfo &body = system->m_bodyCinfos[node->m_rigidBodyIndex];
+  const hknpMotionId motionId = body.m_motionId;
+  if (!motionId.isValid() || (body.m_flags & 5)) {
+    return hkSimdFloat32::getConstant<HK_QUADREAL_0>();
+  }
+
+  hkSimdFloat32 sumChildInertia; sumChildInertia.setZero();
+  hkSimdFloat32 maxChildInertia; maxChildInertia.setZero();
+  for (int i = 0; i < node->m_children.getSize(); i++) {
+    hkSimdFloat32 childInertia = hknpRagdollUtils_optimizeInertiaOfConstraintTreeRecursive(system, node->m_children[i], inertiaFactorHint);
+    sumChildInertia = sumChildInertia + childInertia;
+    maxChildInertia.setMax(childInertia, maxChildInertia);
+  }
+
+  hkVector4f inertia;
+  inertia.setReciprocal<HK_ACC_23_BIT, HK_DIV_IGNORE>(system->m_motionCinfos[motionId.value()].m_inverseInertiaLocal);
+  const hkSimdFloat32 maxInertia = inertia.horizontalMax<3>();
+  if (sumChildInertia.isEqualZero()) {
+    return maxInertia;
+  }
+
+  hkSimdFloat32 minInertia;
+  minInertia.setMin(sumChildInertia, maxInertia * inertiaFactorHint);
+  minInertia.setMax(minInertia, maxChildInertia);
+  hkVector4f minInertia4;
+  minInertia4.setAll(minInertia);
+  inertia.setMax(inertia, minInertia4);
+  system->m_motionCinfos[motionId.value()].m_inverseInertiaLocal.setReciprocal<HK_ACC_23_BIT, HK_DIV_IGNORE>(inertia);
+
+  hkSimdFloat32 result;
+  result.setMin(maxInertia * inertiaFactorHint, sumChildInertia + maxInertia);
+  result.setMax(result, minInertia);
+  return result;
+}
+}   // namespace ns_hknpRagdollUtils_optimizeInertiaOfConstraintTreeRecursive
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+#pragma pop_macro("g_vectorfConstants")
+#pragma pop_macro("hkSse_floatTwo")
 
 // @f4 0x1419c4080
 namespace ns_hkArrayUtil_construct_hkaBone {
 // src: PC_PDB_2019 0x1419c4080
-void hkStringPtr_ctor_void(void*);
+void hkStringPtr_ctor(void*);
 
 void hkArrayUtil_construct_hkaBone(char* p, int n)
 {
@@ -19,7 +573,7 @@ void hkArrayUtil_construct_hkaBone(char* p, int n)
     if (i <= 0) return;
     do
     {
-        if (cur) { hkStringPtr_ctor_void(cur); cur[8] = 0; }
+        if (cur) { hkStringPtr_ctor(cur); cur[8] = 0; }
         cur += 0x10;
         --i;
     } while (i);
@@ -141,7 +695,7 @@ ConstraintTreeNode::ConstraintTreeNode()
 }   // namespace ns_hknpRagdollUtils_ConstraintTreeNode_ctor
 
 // @f4 0x1419c4290
-namespace ns_hkaBone_ctor_void {
+namespace ns_hkaBone_ctor_hknpRagdollUtils {
 struct Object;
 
 struct Object
@@ -150,15 +704,15 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void hkStringPtr_ctor_void(void*);
+void hkStringPtr_ctor(void*);
 
-void* hkaBone_ctor_void(Object* apArg1)
+void* hkaBone_ctor_hknpRagdollUtils(Object* apArg1)
 {
-    hkStringPtr_ctor_void(apArg1);
+    hkStringPtr_ctor(apArg1);
     apArg1->m8 = 0;
     return apArg1;
 }
-}   // namespace ns_hkaBone_ctor_void
+}   // namespace ns_hkaBone_ctor_hknpRagdollUtils
 
 // @f4 0x1419c4350
 namespace ns_hkArray_dtor_hknpRagdollUtils {
@@ -495,7 +1049,7 @@ struct EntryArray
     uint32_t flags;
 };
 void hkArrayUtil_reserveMore(void*,ElementArray*,uint32_t);
-void hkStringPtr_ctor_void(Element*);
+void hkStringPtr_ctor(Element*);
 
 Object* hkArrayBase_hkaBone_expandOne(EntryArray* array, void* lock)
 {
@@ -505,7 +1059,7 @@ Object* hkArrayBase_hkaBone_expandOne(EntryArray* array, void* lock)
     Object* entry = array->data + array->size;
     if (entry != 0)
     {
-        hkStringPtr_ctor_void((Element*)entry);
+        hkStringPtr_ctor((Element*)entry);
         entry->unk08 = 0;
     }
 
@@ -806,7 +1360,7 @@ Entry* hkArray_hkQsTransformf_hkContainerHeapAllocator_expandOne(Array* array)
 }   // namespace ns_hkArray_hkQsTransformf_hkContainerHeapAllocator_expandOne
 
 // @f4 0x1419c4ae0
-namespace ns_hkArray_pushBack_hknpRagdollUtils_ConstraintTreeNode {
+namespace ns_hkArray_pushBack_hknpRagdollUtils {
 // pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
 // when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
 // stand-ins until include/ has them.
@@ -867,7 +1421,7 @@ void hkArray<T>::pushBack(const T& t)
 }
 
 template void hkArray<uint64_t>::pushBack(const uint64_t& t);
-}   // namespace ns_hkArray_pushBack_hknpRagdollUtils_ConstraintTreeNode
+}   // namespace ns_hkArray_pushBack_hknpRagdollUtils
 
 // @f4 0x1419c4b40
 namespace ns_hkArray_hknpConstraintCinfo_hkContainerHeapAllocator_pushBack {
@@ -964,10 +1518,10 @@ public:
     virtual void blockFree(void* p, int numBytes);     // 0x10
 };
 
-class hkMemoryRouter_1419c4be0
+class LocalHkMemoryRouter
 {
 public:
-    static hkMemoryRouter_1419c4be0& getInstance() { return *(hkMemoryRouter_1419c4be0*)TlsGetValue(hkMemoryRouter_s_memoryRouter); }
+    static LocalHkMemoryRouter& getInstance() { return *(LocalHkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter); }
     hkMemoryAllocator& heap() { return *m_heap; }
 
     char pad00[0x58];
@@ -990,7 +1544,7 @@ void hkQueue::hkQueue_hknpRagdollUtils_ConstraintTreeNode_releaseMemory()
     if (n)
     {
         void** p = m_elem;
-        hkMemoryRouter_1419c4be0::getInstance().heap().blockFree(p, n * (int)sizeof(void*));
+        LocalHkMemoryRouter::getInstance().heap().blockFree(p, n * (int)sizeof(void*));
     }
 }
 }   // namespace ns_hkQueue_hknpRagdollUtils_ConstraintTreeNode_releaseMemory
@@ -1006,7 +1560,7 @@ struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
 extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct Alloc_1419c4c30 {
+struct LocalAlloc {
     static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
 };
 struct Elem {
@@ -1027,12 +1581,12 @@ public:
 
 // src: PC_PDB_2019 0x1419c4c30
 template <>
-hkResult hkArray<Elem, Alloc_1419c4c30>::reserve(int n) {
+hkResult hkArray<Elem, LocalAlloc>::reserve(int n) {
     int cap = m_capacityAndFlags & 0x3fffffff;
     if (cap < n) {
         int cap2 = 2 * cap;
         int newCap = (n < cap2) ? cap2 : n;
-        return hkArrayUtil::_reserve(Alloc_1419c4c30::get(), this, newCap, static_cast<int>(sizeof(Elem)));
+        return hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
     return hkResult(0);
 }

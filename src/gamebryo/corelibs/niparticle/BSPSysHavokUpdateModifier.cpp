@@ -1,10 +1,14 @@
 // Functions of gamebryo/corelibs/niparticle/BSPSysHavokUpdateModifier in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiObject.h"
 #include <stddef.h>
 #include <intrin.h>
 #include <stdint.h>
 #include <atomic>
+#include "NiPoint3.h"
+#include "NiRefObject.h"
+#include "BSFixedString.h"
 #include <new>
 #include "BSTArray.h"
 #include "Setting.h"
@@ -445,7 +449,7 @@ public:
 };
 
 extern unsigned char BSPSysHavokUpdateModifier_vftable[];
-extern unsigned char NiTArray_vftable[];
+extern unsigned char NiTArray_vftable_NiAVObject_NiTNewInterface[];
 
 uint64_t BSPSysHavokUpdateModifier_dtor(uint64_t arg1)
 {
@@ -455,21 +459,21 @@ uint64_t BSPSysHavokUpdateModifier_dtor(uint64_t arg1)
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x50);
         if (value3 == 0) {
             const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x38);
-            *reinterpret_cast<uint64_t*>(arg1 + 0x30) = reinterpret_cast<uintptr_t>(NiTArray_vftable);
+            *reinterpret_cast<uint64_t*>(arg1 + 0x30) = reinterpret_cast<uintptr_t>(NiTArray_vftable_NiAVObject_NiTNewInterface);
             const uint64_t callResult1 = NiTNewInterface_NiPointer_NiAVObject_Deallocate(value4);
             return NiPSysModifier_dtor(arg1);
         }
         const uint32_t atomicValue4 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value3 + 0x8)->fetch_sub(1) - 1);
         if (atomicValue4 != 0) {
             const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg1 + 0x38);
-            *reinterpret_cast<uint64_t*>(arg1 + 0x30) = reinterpret_cast<uintptr_t>(NiTArray_vftable);
+            *reinterpret_cast<uint64_t*>(arg1 + 0x30) = reinterpret_cast<uintptr_t>(NiTArray_vftable_NiAVObject_NiTNewInterface);
             const uint64_t callResult1 = NiTNewInterface_NiPointer_NiAVObject_Deallocate(value5);
             return NiPSysModifier_dtor(arg1);
         }
         const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value3);
         const uint64_t callResult1 = reinterpret_cast<DispatchInterface_40*>(value3)->Invoke();
         const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg1 + 0x38);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x30) = reinterpret_cast<uintptr_t>(NiTArray_vftable);
+        *reinterpret_cast<uint64_t*>(arg1 + 0x30) = reinterpret_cast<uintptr_t>(NiTArray_vftable_NiAVObject_NiTNewInterface);
         const uint64_t callResult2 = NiTNewInterface_NiPointer_NiAVObject_Deallocate(value7);
         return NiPSysModifier_dtor(arg1);
     }
@@ -479,21 +483,21 @@ uint64_t BSPSysHavokUpdateModifier_dtor(uint64_t arg1)
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg1 + 0x50);
     if (value6 == 0) {
         const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg1 + 0x38);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x30) = reinterpret_cast<uintptr_t>(NiTArray_vftable);
+        *reinterpret_cast<uint64_t*>(arg1 + 0x30) = reinterpret_cast<uintptr_t>(NiTArray_vftable_NiAVObject_NiTNewInterface);
         const uint64_t callResult2 = NiTNewInterface_NiPointer_NiAVObject_Deallocate(value7);
         return NiPSysModifier_dtor(arg1);
     }
     const uint32_t atomicValue7 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value6 + 0x8)->fetch_sub(1) - 1);
     if (atomicValue7 != 0) {
         const uint64_t value8 = *reinterpret_cast<const uint64_t*>(arg1 + 0x38);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x30) = reinterpret_cast<uintptr_t>(NiTArray_vftable);
+        *reinterpret_cast<uint64_t*>(arg1 + 0x30) = reinterpret_cast<uintptr_t>(NiTArray_vftable_NiAVObject_NiTNewInterface);
         const uint64_t callResult2 = NiTNewInterface_NiPointer_NiAVObject_Deallocate(value8);
         return NiPSysModifier_dtor(arg1);
     }
     const uint64_t value8 = *reinterpret_cast<const uint64_t*>(value6);
     const uint64_t callResult2 = reinterpret_cast<DispatchInterface_40*>(value6)->Invoke();
     const uint64_t value10 = *reinterpret_cast<const uint64_t*>(arg1 + 0x38);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x30) = reinterpret_cast<uintptr_t>(NiTArray_vftable);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x30) = reinterpret_cast<uintptr_t>(NiTArray_vftable_NiAVObject_NiTNewInterface);
     NiTNewInterface_NiPointer_NiAVObject_Deallocate(value10);
     return NiPSysModifier_dtor(arg1);
 }
@@ -690,6 +694,224 @@ bool Update(BSPSysHavokUpdateModifier* modifier, float time, ParticleData* data)
 }
 }   // namespace ns_BSPSysHavokUpdateModifier_Update
 
+// @f4 0x141c60ab0
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_BSPSysHavokUpdateModifier_Initialize {
+#define NIPOINT3_SPECIAL_MEMBERS
+
+class NiRTTI;
+class NiSwitchNode;
+class BSFadeNode;
+class BSMultiBoundNode;
+class BSGeometry;
+class NiCloningProcess;
+class NiStream;
+class NiNode;
+class NiPSysData;
+class NiParticleSystem;
+class NiColorA;
+class NiQuaternion;
+class NiTimeController;
+class NiCollisionObject;
+class NiExtraDataContainer;
+
+template<class T> class NiPointer
+{
+public:
+    T* m_pObject;
+};
+
+class __declspec(align(16)) NiPoint4
+{
+public:
+    NiPoint4& operator=(const NiPoint4& arPoint)
+    {
+        Set(arPoint.x, arPoint.y, arPoint.z, arPoint.w);
+        return *this;
+    }
+    void Set(float fX, float fY, float fZ, float fW)
+    {
+        x = fX;
+        y = fY;
+        z = fZ;
+        w = fW;
+    }
+    float x, y, z, w;
+};
+
+class NiMatrix3
+{
+public:
+    NiMatrix3& operator=(const NiMatrix3& arMat)
+    {
+        for (int i = 0; i < 3; ++i)
+            m_pEntry[i] = arMat.m_pEntry[i];
+        return *this;
+    }
+    NiPoint4 m_pEntry[3];
+};
+
+class NiTransform { public: NiMatrix3 m_Rotate; NiPoint3 m_Translate; float m_fScale; };
+class __declspec(align(16)) NiBound { public: NiPoint3 m_kCenter; float m_fRadius; };
+
+class NiObjectNET : public NiObject
+{
+public:
+    BSFixedString m_kName;
+    NiPointer<NiTimeController> m_spControllers;
+    NiExtraDataContainer* pExtra;
+};
+
+class NiAVObject : public NiObjectNET
+{
+public:
+    NiNode* m_pkParent;
+    NiTransform m_kLocal;
+    NiTransform m_kWorld;
+    NiBound m_kWorldBound;
+    NiTransform m_kPreviousWorld;
+    NiPointer<NiCollisionObject> m_spCollisionObject;
+    uint64_t m_uFlags;
+    uint64_t uiUserData;
+    float fFadeAmount;
+    unsigned char eMultType, cMeshLODFadingLevel, ucCurrentMeshLODLevel, ucPreviousMeshLODLevel;
+};
+
+template<class T> class NiTObjectArray
+{
+public:
+    virtual ~NiTObjectArray();
+    T* m_pBase;
+    unsigned short m_usMaxSize, m_usSize, m_usESize, m_usGrowBy;
+};
+
+class NiNode : public NiAVObject
+{
+public:
+    NiTObjectArray<NiPointer<NiAVObject> > m_kChildren;
+};
+
+class NiParticleInfo
+{
+public:
+    NiPoint3 velocity;  // name is a guess: passed on as the linear velocity
+    float uiUnknown0C;  // meaning unknown
+    float uiUnknown10;  // meaning unknown
+    float uiUnknown14;  // meaning unknown
+    unsigned short uiUnknown18; // meaning unknown
+    unsigned short uiUnknown1A; // meaning unknown
+    unsigned short uiUnknown1C;   // meaning unknown
+    unsigned short uiUnknown1E;   // meaning unknown
+};
+
+class NiParticlesData : public NiObject
+{
+public:
+    bool uiUnknown10; // meaning unknown
+    unsigned short uiUnknown12; // meaning unknown
+    unsigned short uiUnknown14; // meaning unknown
+    NiBound uiUnknown18; // meaning unknown
+    NiQuaternion* uiUnknown30; // meaning unknown
+    void* uiUnknown38; // meaning unknown
+    void* uiUnknown40; // meaning unknown
+    void* uiUnknown48; // meaning unknown
+    void* uiUnknown50; // meaning unknown
+    float* uiUnknown58; // meaning unknown
+    NiPoint3* rotationAxes; // name is a guess: scaled by m_pfRotationSpeeds into the angular velocity
+    NiColorA* uiUnknown68; // meaning unknown
+    unsigned char* uiUnknown70; // meaning unknown
+    unsigned int uiUnknown78; // meaning unknown
+    float uiUnknown7C; // meaning unknown
+    float uiUnknown80; // meaning unknown
+    float uiUnknown84; // meaning unknown
+    float uiUnknown88; // meaning unknown
+    unsigned short uiUnknown8C; // meaning unknown
+};
+
+class NiPSysData : public NiParticlesData
+{
+public:
+    NiParticleInfo* m_pkParticleInfo;
+    float* m_pfRotationSpeeds;
+    unsigned short m_usNumAddedParticles, m_usAddedParticlesBase;
+};
+
+class NiMeshPSysData : public NiPSysData
+{
+public:
+    NiPointer<NiNode> m_spParticleMeshes;
+};
+
+class NiPSysModifier : public NiObject
+{
+public:
+    virtual bool Update(float, NiPSysData*, NiPoint3*, NiPoint3*, NiColorA*);
+    virtual void Initialize(NiPSysData*, unsigned short, NiPoint3*);
+    BSFixedString m_kName;
+    unsigned int m_uiOrder;
+    NiParticleSystem* m_pkTarget;
+    bool m_bActive;
+};
+
+class NiPSysRotationModifier : public NiPSysModifier {};
+
+class NiPSysMeshUpdateModifier : public NiPSysModifier
+{
+public:
+    virtual void Initialize(NiPSysData*, unsigned short, NiPoint3*);
+    NiTObjectArray<NiPointer<NiAVObject> > m_kMeshes;
+};
+
+class BSPSysHavokUpdateModifier : public NiPSysMeshUpdateModifier
+{
+public:
+    class ICollisionObjectHandler
+    {
+    public:
+        virtual void UnknownVirtual00();
+        virtual void UnknownVirtual08(NiAVObject*, const NiPoint3&, const NiPoint3&);
+    };
+    ICollisionObjectHandler* pCollisionObjectHandler;
+    NiPointer<NiPSysRotationModifier> spRotationModifier;
+    virtual void Initialize(NiPSysData*, unsigned short, NiPoint3*);
+};
+
+extern NiMatrix3 NiMatrix3_IDENTITY;
+extern NiPoint3 NiPoint3_ZERO;
+
+// src: PC_PDB_2019 0x141c60ab0
+void BSPSysHavokUpdateModifier::Initialize(NiPSysData* apData, unsigned short ausNewParticle, NiPoint3* apVerts)
+{
+    NiPSysMeshUpdateModifier::Initialize(apData, ausNewParticle, apVerts);
+    NiAVObject* mesh = static_cast<NiMeshPSysData*>(apData)->m_spParticleMeshes.m_pObject->m_kChildren.m_pBase[ausNewParticle].m_pObject;
+    const NiPoint3& velocity = apData->m_pkParticleInfo[ausNewParticle].velocity;
+    mesh->m_kLocal.m_Translate = apVerts[ausNewParticle];
+    mesh->m_kLocal.m_Rotate = NiMatrix3_IDENTITY;
+    NiPoint3 linearVelocity;
+    linearVelocity.x = velocity.x;
+    linearVelocity.y = velocity.y;
+    linearVelocity.z = velocity.z;
+    if (spRotationModifier.m_pObject)
+        spRotationModifier.m_pObject->Initialize(apData, ausNewParticle, apVerts);
+    NiPoint3 angularVelocity;
+    if (apData->rotationAxes && apData->m_pfRotationSpeeds)
+    {
+        const NiPoint3& axis = apData->rotationAxes[ausNewParticle];
+        float speed = apData->m_pfRotationSpeeds[ausNewParticle];
+        angularVelocity = NiPoint3(speed * axis.x, speed * axis.y, speed * axis.z);
+    }
+    else
+    {
+        angularVelocity.x = NiPoint3_ZERO.x;
+        angularVelocity.y = NiPoint3_ZERO.y;
+        angularVelocity.z = NiPoint3_ZERO.z;
+    }
+    if (pCollisionObjectHandler)
+        pCollisionObjectHandler->UnknownVirtual08(mesh, linearVelocity, angularVelocity);
+}
+}   // namespace ns_BSPSysHavokUpdateModifier_Initialize
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
+
 // @f4 0x141c60cb0
 namespace ns_BSPSysHavokUpdateModifier_PostLinkObject {
 struct Target;
@@ -826,12 +1048,12 @@ struct SmartPtr {
     __forceinline vc1* operator->() const { return (vc1*)m_p; }
 };
 
-extern unsigned char BSTScatterTableKernel_deadbeef_38[];
-extern unsigned char BSTScatterTableKernel_deadbeef_39[];
+extern unsigned char BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256[];
+extern unsigned char BSTScatterTableKernel_deadbeef_NiObject_bool_256[];
 extern unsigned char NiObjectNET_ms_cAppendCharacter[];
 extern unsigned char NiObjectNET_ms_eCopyType[];
-void BSTScatterTableBase_dtor_BGSGrassManager(__int64);
-void BSTScatterTableBase_dtor_BGSGrassManager_2(__int64);
+void BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(__int64);
+void BSTScatterTableBase_dtor_NiObject_bool_256(__int64);
 void NiPSysMeshUpdateModifier_SetMeshAt(__int64, int, __int64, __int64);
 
 void BSPSysHavokUpdateModifier_CopyUpdateModifier(__int64 a0, __int64 a1)
@@ -865,11 +1087,11 @@ void BSPSysHavokUpdateModifier_CopyUpdateModifier(__int64 a0, __int64 a1)
 
     v1008 = (unsigned int)(*(unsigned short*)((char*)((__int64)(a1)) + 0x42));
     v1009 = (unsigned int)((unsigned int)0);
-    v1010 = (__int64)((__int64)BSTScatterTableKernel_deadbeef_38);
+    v1010 = (__int64)((__int64)BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256);
     *(__int64*)((char*)((__int64)&lframe) + 24) = (__int64)(v1010);
     *(__int64*)((char*)((__int64)&lframe) + 12) = (__int64)(v1009);
     *(int*)((char*)((__int64)&lframe) + 20) = (int)((unsigned int)(v1009));
-    v1011 = (__int64)((__int64)BSTScatterTableKernel_deadbeef_39);
+    v1011 = (__int64)((__int64)BSTScatterTableKernel_deadbeef_NiObject_bool_256);
     v1012 = (__int64)((__int64)(a1));
     *(__int64*)((char*)((__int64)&lframe) + 72) = (__int64)(v1011);
     v1014 = (unsigned int)((int)(*(int*)NiObjectNET_ms_eCopyType));
@@ -914,9 +1136,9 @@ void BSPSysHavokUpdateModifier_CopyUpdateModifier(__int64 a0, __int64 a1)
         } while (v1008 > v1016);
     }
     v1070 = (__int64)((__int64)&lframe + (__int64)56);
-    BSTScatterTableBase_dtor_BGSGrassManager_2((__int64)(v1070));
+    BSTScatterTableBase_dtor_NiObject_bool_256((__int64)(v1070));
     v1084 = (__int64)((__int64)&lframe + (__int64)8);
-    BSTScatterTableBase_dtor_BGSGrassManager((__int64)(v1084));
+    BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256((__int64)(v1084));
     return;
 }
 }   // namespace ns_BSPSysHavokUpdateModifier_CopyUpdateModifier
@@ -944,20 +1166,20 @@ struct Object
 	unsigned __int64 u38;
 };
 
-extern void* NiTArray_vftable[];
+extern void* NiTArray_vftable_NiAVObject_NiTNewInterface[];
 void NiTNewInterface_NiPointer_NiAVObject_Deallocate(unsigned __int64);
 void NiPSysModifier_dtor(Object*);
 
 void NiPSysMeshUpdateModifier_dtor(Object* apThis)
 {
-	apThis->pVtable30 = NiTArray_vftable;
+	apThis->pVtable30 = NiTArray_vftable_NiAVObject_NiTNewInterface;
 	NiTNewInterface_NiPointer_NiAVObject_Deallocate(apThis->u38);
 	NiPSysModifier_dtor(apThis);
 }
 }   // namespace ns_NiPSysMeshUpdateModifier_dtor
 
 // @f4 0x141c60ed0
-namespace ns_NiPointer_NiPSysRotationModifier_operator_assign_NiPointer_NiPSysRotationModifier {
+namespace ns_NiPointer_NiPSysRotationModifier_operator_assign_BSPSysHavokUpdateModifier {
 class OwnedRef {
 public:
     virtual ~OwnedRef();
@@ -966,7 +1188,7 @@ public:
 };
 
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_NiPSysRotationModifier_operator_assign_NiPointer_NiPSysRotationModifier(OwnedRef** destination, OwnedRef* const* source) {
+OwnedRef** NiPointer_NiPSysRotationModifier_operator_assign_BSPSysHavokUpdateModifier(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
     auto previous = *destination;
     if (previous != next) {
@@ -980,10 +1202,10 @@ OwnedRef** NiPointer_NiPSysRotationModifier_operator_assign_NiPointer_NiPSysRota
     }
     return destination;
 }
-}   // namespace ns_NiPointer_NiPSysRotationModifier_operator_assign_NiPointer_NiPSysRotationModifier
+}   // namespace ns_NiPointer_NiPSysRotationModifier_operator_assign_BSPSysHavokUpdateModifier
 
 // @f4 0x141c60f10
-namespace ns_NiPointer_NiPSysRotationModifier_operator_assign_NiPSysRotationModifier {
+namespace ns_NiPointer_NiPSysRotationModifier_operator_assign_BSPSysHavokUpdateModifier_2 {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -999,7 +1221,7 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiPSysRotationModifier_operator_assign_NiPSysRotationModifier(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_NiPSysRotationModifier_operator_assign_BSPSysHavokUpdateModifier_2(RefCell42a* self, RefCounted42a* next)
 {
     RefCounted42a* prev = self->held;
 
@@ -1017,13 +1239,13 @@ RefCell42a* NiPointer_NiPSysRotationModifier_operator_assign_NiPSysRotationModif
 
     return self;
 }
-}   // namespace ns_NiPointer_NiPSysRotationModifier_operator_assign_NiPSysRotationModifier
+}   // namespace ns_NiPointer_NiPSysRotationModifier_operator_assign_BSPSysHavokUpdateModifier_2
 
 // @f4 0x141c60f70
 namespace ns_BSPSysHavokUpdateModifier_scalar_deleting_dtor {
 // The modifier's virtual table and the pointer array's virtual table.
 extern const void* const BSPSysHavokUpdateModifier_vftable[];
-extern const void* const NiTArray_vftable[];
+extern const void* const NiTArray_vftable_NiAVObject_NiTNewInterface[];
 
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
@@ -1075,7 +1297,7 @@ void* BSPSysHavokUpdateModifier::BSPSysHavokUpdateModifier_scalar_deleting_dtor(
     if (handle && _InterlockedDecrement(&handle->refCount) == 0)
         handle->DeleteThis();
 
-    unk30 = NiTArray_vftable;
+    unk30 = NiTArray_vftable_NiAVObject_NiTNewInterface;
     NiTNewInterface_NiPointer_NiAVObject_Deallocate(unk38);
     NiPSysModifier_dtor(this);
 

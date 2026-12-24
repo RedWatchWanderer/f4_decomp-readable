@@ -560,11 +560,11 @@ public:
 static_assert(sizeof(BGSCameraShotContext) == 0x140 && offsetof(BGSCameraShotContext, CurrentCameraPos) == 0x130, "BGSCameraShotContext");
 
 extern BGSCameraShotContext& BGSCameraShot_rContext;     // BGSCameraShot::rContext
-extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_6;
-inline PlayerCamera& PlayerCamera::QInstance() { return *BSTSingletonSDMBase_pinstanceS_6; }
+extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
+inline PlayerCamera& PlayerCamera::QInstance() { return *BSTSingletonSDMBase_pinstanceS_PlayerCamera; }
 extern BSSceneGraph* Main_spWorldRoot;
-extern BGSSynchronizedAnimationManager* BSTSingletonSDMBase_pinstanceS_73;
-inline BGSSynchronizedAnimationManager& BGSSynchronizedAnimationManager::QInstance() { return *BSTSingletonSDMBase_pinstanceS_73; }
+extern BGSSynchronizedAnimationManager* BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
+inline BGSSynchronizedAnimationManager& BGSSynchronizedAnimationManager::QInstance() { return *BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager; }
 extern float appTimer_fRealTimeDelta;
 extern const NiMatrix3 NiMatrix3_IDENTITY;
 extern const NiPoint3 NiPoint3_INFINITY_POINT3;            // no position

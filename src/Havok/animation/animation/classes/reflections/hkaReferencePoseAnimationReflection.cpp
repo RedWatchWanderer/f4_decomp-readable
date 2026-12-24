@@ -65,7 +65,7 @@ Object* hkaReferencePoseAnimation_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
 }   // namespace ns_hkaReferencePoseAnimation_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141e13b90
-namespace ns_hkaReferencePoseAnimation_operator_new_u_int64_void {
+namespace ns_hkaReferencePoseAnimation_operator_new_hkaReferencePoseAnimationReflection {
 // src: PC_PDB_2019 0x141e13b90
 class hkaReferencePoseAnimation {
 public:
@@ -76,7 +76,7 @@ void * hkaReferencePoseAnimation::operator new(unsigned __int64, void * arg1)
 {
     return arg1;
 }
-}   // namespace ns_hkaReferencePoseAnimation_operator_new_u_int64_void
+}   // namespace ns_hkaReferencePoseAnimation_operator_new_hkaReferencePoseAnimationReflection
 
 // @f4 0x142b14600
 namespace ns_init_hkaReferencePoseAnimationClass {

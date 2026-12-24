@@ -385,7 +385,7 @@ namespace ns_init_hkaMeshBindingTypeInfo {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
-void* getVtablehkaMeshBinding_hkaMeshBindingReflection();
+void* getVtablehkaMeshBinding();
 void finishLoadedObjecthkaMeshBinding();
 void cleanupLoadedObjecthkaMeshBinding();
 
@@ -398,7 +398,7 @@ extern uint64_t hkaMeshBindingTypeInfo_m_size;
 
 void init_hkaMeshBindingTypeInfo()
 {
-    void* parent = getVtablehkaMeshBinding_hkaMeshBindingReflection();
+    void* parent = getVtablehkaMeshBinding();
     hkaMeshBindingTypeInfo_m_size = 0x50;
     hkaMeshBindingTypeInfo = "hkaMeshBinding";
     hkaMeshBindingTypeInfo_m_scopedName = "!hkaMeshBinding";

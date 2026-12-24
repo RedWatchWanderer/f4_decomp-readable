@@ -694,7 +694,7 @@ void FreeBin::Pull(UByte* node)
 }   // namespace ns_Scaleform_HeapPT_FreeBin_Pull
 
 // @f4 0x1422f2840
-namespace ns_Scaleform_HeapPT_FreeBin_PullBest_u_int64_u_int64_u_int64 {
+namespace ns_Scaleform_HeapPT_FreeBin_PullBest {
 // src: PC_PDB_2019 0x1422f2840
 // unsigned char* Scaleform::HeapPT::FreeBin::PullBest(unsigned __int64 blocks, unsigned __int64 shift, unsigned __int64 alignMask)
 // Original source file: Scaleform/Kernel/HeapPT/HeapPT_FreeBin.cpp
@@ -815,10 +815,10 @@ Scaleform::UByte* Scaleform::HeapPT::FreeBin::PullBest(UPInt blocks, UPInt shift
 	}
 	return 0;
 }
-}   // namespace ns_Scaleform_HeapPT_FreeBin_PullBest_u_int64_u_int64_u_int64
+}   // namespace ns_Scaleform_HeapPT_FreeBin_PullBest
 
 // @f4 0x1422f29c0
-namespace ns_Scaleform_HeapPT_FreeBin_PullBest_u_int64 {
+namespace ns_Scaleform_HeapPT_FreeBin_PullBest_2 {
 // src: Scaleform GFx 4.3.28, Src/Kernel/HeapPT/HeapPT_FreeBin.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
 // Note: __forceinline is the library's own SF_INLINE (Kernel/SF_Types.h:388) on PullBest (kernel/heappt/heappt_freebin.cpp:112).
@@ -963,10 +963,10 @@ UByte* FreeBin::PullBest(UPInt blocks)
     return (UByte*)best;
 }
 }}
-}   // namespace ns_Scaleform_HeapPT_FreeBin_PullBest_u_int64
+}   // namespace ns_Scaleform_HeapPT_FreeBin_PullBest_2
 
 // @f4 0x1422f2b80
-namespace ns_Scaleform_HeapPT_ListBin_PullBest_u_int64_u_int64_u_int64_u_int64 {
+namespace ns_Scaleform_HeapPT_ListBin_PullBest_HeapPT_FreeBin {
 // src: PC_PDB_2019 0x1422f2b80 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct, member and layout of the stand-in types)
 namespace Scaleform
@@ -1046,10 +1046,10 @@ namespace Scaleform
         }
     }
 }
-}   // namespace ns_Scaleform_HeapPT_ListBin_PullBest_u_int64_u_int64_u_int64_u_int64
+}   // namespace ns_Scaleform_HeapPT_ListBin_PullBest_HeapPT_FreeBin
 
 // @f4 0x1422f2c80
-namespace ns_Scaleform_HeapPT_ListBin_PullBest_u_int64 {
+namespace ns_Scaleform_HeapPT_ListBin_PullBest_HeapPT_FreeBin_2 {
 // src: PC_PDB_2019 0x1422f2c80 (function name, parameter name)
 // src: PDB 1.10.155 (struct, member, method names, layouts of the stand-in types)
 namespace Scaleform
@@ -1133,7 +1133,7 @@ BinLNode* ListBin::PullBest(unsigned __int64 idx)
 }
 }
 }
-}   // namespace ns_Scaleform_HeapPT_ListBin_PullBest_u_int64
+}   // namespace ns_Scaleform_HeapPT_ListBin_PullBest_HeapPT_FreeBin_2
 
 // @f4 0x1422f2d20
 namespace ns_Scaleform_HeapPT_TreeBin_PullBest {

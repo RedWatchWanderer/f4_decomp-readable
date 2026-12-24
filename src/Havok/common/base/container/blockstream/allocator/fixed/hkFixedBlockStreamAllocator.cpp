@@ -146,7 +146,7 @@ unsigned __int64 hkFixedBlockStreamAllocator::getCapacity() const  // src: PC_PD
 }   // namespace ns_hkFixedBlockStreamAllocator_getCapacity
 
 // @f4 0x1419bf270
-namespace ns_hkFixedBlockStreamAllocator_init_int {
+namespace ns_hkFixedBlockStreamAllocator_init {
 // Windows critical section (the kit has no windows.h)
 struct _RTL_CRITICAL_SECTION
 {
@@ -238,7 +238,7 @@ void hkFixedBlockStreamAllocator::init(int byteSize)
 	m_blocks = hkAlignedAllocate<Block>(Block::BLOCK_ALIGNMENT, m_capacity, 0);
 	rebuildFreelist();
 }
-}   // namespace ns_hkFixedBlockStreamAllocator_init_int
+}   // namespace ns_hkFixedBlockStreamAllocator_init
 
 // @f4 0x1419bf310
 namespace ns_hkFixedBlockStreamAllocator_clear {
@@ -732,7 +732,7 @@ struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
 extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct Alloc_1419bf860 {
+struct LocalAlloc {
     static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
 };
 struct Elem {
@@ -753,12 +753,12 @@ public:
 
 // src: PC_PDB_2019 0x1419bf860
 template <>
-void hkArray<Elem, Alloc_1419bf860>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int n) {
     int cap = m_capacityAndFlags & 0x3fffffff;
     if (cap < n) {
         int cap2 = 2 * cap;
         int newCap = (n < cap2) ? cap2 : n;
-        hkArrayUtil::_reserve(Alloc_1419bf860::get(), this, newCap, static_cast<int>(sizeof(Elem)));
+        hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
     m_size = n;
 }

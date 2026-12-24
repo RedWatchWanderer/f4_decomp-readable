@@ -268,7 +268,7 @@ extern "C" hkError* hkSingleton_hkError_s_instance;   // hkSingleton<hkError>::s
 inline hkError& __cdecl errorHandler() { return *hkSingleton_hkError_s_instance; }
 
 // src: PDB 1.10.155 0x1419aaa40 (hkArrayBase<hkaSkeletonMapperData::ChainMapping>::_insertAt)
-void hkArrayBase_hkaSkeletonMapperData_ChainMapping_insertAt_hkMemoryAllocator_int_hkaSkeletonMapperData_ChainMapping( hkArrayBase<hkaSkeletonMapperData::ChainMapping>& array, hkMemoryAllocator& alloc, int i, const hkaSkeletonMapperData::ChainMapping& t )
+void hkArrayBase_hkaSkeletonMapperData_ChainMapping_insertAt_hkaSkeletonMapperUtils( hkArrayBase<hkaSkeletonMapperData::ChainMapping>& array, hkMemoryAllocator& alloc, int i, const hkaSkeletonMapperData::ChainMapping& t )
 {
 	array._insertAt( alloc, i, &t, 1 );
 }
@@ -279,7 +279,7 @@ void hkArrayBase_hkaSkeletonMapperData_SimpleMapping_insertAt( hkArrayBase<hkaSk
 	array._insertAt( alloc, i, &t, 1 );
 }
 
-template <> inline void hkArray<hkaSkeletonMapperData::ChainMapping>::insertAt( int i, const hkaSkeletonMapperData::ChainMapping& e ) { hkArrayBase_hkaSkeletonMapperData_ChainMapping_insertAt_hkMemoryAllocator_int_hkaSkeletonMapperData_ChainMapping( *this, AllocatorType().get( this ), i, e ); }
+template <> inline void hkArray<hkaSkeletonMapperData::ChainMapping>::insertAt( int i, const hkaSkeletonMapperData::ChainMapping& e ) { hkArrayBase_hkaSkeletonMapperData_ChainMapping_insertAt_hkaSkeletonMapperUtils( *this, AllocatorType().get( this ), i, e ); }
 template <> inline void hkArray<hkaSkeletonMapperData::SimpleMapping>::insertAt( int i, const hkaSkeletonMapperData::SimpleMapping& e ) { hkArrayBase_hkaSkeletonMapperData_SimpleMapping_insertAt( *this, AllocatorType().get( this ), i, e ); }
 
 int hkError_messageWarning( int id, const char* description, const char* file, int line );   // hkError::messageWarning
@@ -323,7 +323,7 @@ static void getBoneRange( int partitionIndex, const hkaSkeleton& skeleton, hkaSk
 }
 
 // src: PDB 1.10.155 0x1419a9b30 (_isBoneWithinRange)
-static bool isBoneWithinRange_hkaSkeletonMapperUtils( int partitionIndex, const hkaSkeleton& skeleton, hkaSkeletonMapperData::MappingType mappingType, hkInt16 boneIndex )
+static bool isBoneWithinRange( int partitionIndex, const hkaSkeleton& skeleton, hkaSkeletonMapperData::MappingType mappingType, hkInt16 boneIndex )
 {
 	if ( mappingType == hkaSkeletonMapperData::HK_RAGDOLL_MAPPING || skeleton.m_partitions.getSize() == 0 )
 	{
@@ -787,12 +787,12 @@ void __cdecl hkaSkeletonMapperUtils::createMapping( const Params& originalParams
 
 				// Walk up past the free bones to the next mapped ancestor.
 				hkInt16 firstA = params.m_skeletonA->m_parentIndices[bone];
-				while ( firstA != -1 && NOT_MAPPED == map_AtoB[firstA] && isBoneWithinRange_hkaSkeletonMapperUtils( partition, *params.m_skeletonA, params.m_mappingType, firstA ) )
+				while ( firstA != -1 && NOT_MAPPED == map_AtoB[firstA] && isBoneWithinRange( partition, *params.m_skeletonA, params.m_mappingType, firstA ) )
 				{
 					firstA = params.m_skeletonA->m_parentIndices[firstA];
 				}
 
-				if ( -1 == firstA || INSIDE_CHAIN == map_AtoB[firstA] || !isBoneWithinRange_hkaSkeletonMapperUtils( partition, *params.m_skeletonA, params.m_mappingType, firstA ) )
+				if ( -1 == firstA || INSIDE_CHAIN == map_AtoB[firstA] || !isBoneWithinRange( partition, *params.m_skeletonA, params.m_mappingType, firstA ) )
 				{
 					continue;
 				}

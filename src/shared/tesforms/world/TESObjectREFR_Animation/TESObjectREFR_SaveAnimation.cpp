@@ -64,7 +64,7 @@ struct BIPOBJECT {
   bool bSkinned;
 };
 // The second argument is the address of the single owning graph pointer.
-extern bool IAnimationGraphManagerHolder_SaveAnimationGraphManager_IAnimationGraphManagerHolder(IAnimationStreamWrite &,
+extern bool IAnimationGraphManagerHolder_SaveAnimationGraphManager_BSTSmartPointer(IAnimationStreamWrite &,
                           const GraphPointer<BSAnimationGraphManager> &, bool);
 struct SaveBipedObjectsFunctor {
   IAnimationStreamWrite &stream;
@@ -74,7 +74,7 @@ struct SaveBipedObjectsFunctor {
       const GraphHolderMethods *methods = *reinterpret_cast<const GraphHolderMethods *const *>(holder);
       methods->GetAnimationGraphManager(holder, graph);
     }
-    IAnimationGraphManagerHolder_SaveAnimationGraphManager_IAnimationGraphManagerHolder(stream, graph, true);
+    IAnimationGraphManagerHolder_SaveAnimationGraphManager_BSTSmartPointer(stream, graph, true);
     return true;
   }
 };
@@ -123,10 +123,10 @@ struct BGSSaveLoadGame {
   unsigned flags;
 };
 extern const float real_bf800000;
-extern BGSSaveLoadGame *pSaveLoadGame_2;
-extern bool IAnimationGraphManagerHolder_SaveAnimationGraphManager_IAnimationStreamWrite_bool(const IAnimationGraphManagerHolder *,
+extern BGSSaveLoadGame *pSaveLoadGame;
+extern bool IAnimationGraphManagerHolder_SaveAnimationGraphManager(const IAnimationGraphManagerHolder *,
                           IAnimationStreamWrite &, bool);
-extern NiAVObject *TESObjectREFR_Get3D_void(const TESObjectREFR *);
+extern NiAVObject *TESObjectREFR_Get3D(const TESObjectREFR *);
 extern NiControllerManager *NiControllerManager_GetNiControllerManager(const NiObjectNET *);
 extern const char *ExtraDataList_GetLastFinishedSequence(const ExtraDataList *);
 extern void TESObjectREFR_SaveControllerManager(NiControllerManager *, BGSSaveGameBuffer *, float);
@@ -147,9 +147,9 @@ bool SaveAnimation(const TESObjectREFR &ref, BGSSaveFormBuffer *apSaveGameBuffer
   if (apSaveGameBuffer) {
     AnimationStreamSaveGame saveStream(apSaveGameBuffer);
     const ReferenceInterfaces &interfaces = reinterpret_cast<const ReferenceInterfaces &>(ref);
-    if (!IAnimationGraphManagerHolder_SaveAnimationGraphManager_IAnimationStreamWrite_bool(&interfaces.graphHolder, saveStream,
-                       (pSaveLoadGame_2->flags & 4) != 0)) {
-      NiControllerManager *manager = NiControllerManager_GetNiControllerManager(TESObjectREFR_Get3D_void(&ref));
+    if (!IAnimationGraphManagerHolder_SaveAnimationGraphManager(&interfaces.graphHolder, saveStream,
+                       (pSaveLoadGame->flags & 4) != 0)) {
+      NiControllerManager *manager = NiControllerManager_GetNiControllerManager(TESObjectREFR_Get3D(&ref));
       apSaveGameBuffer->SaveString(ExtraDataList_GetLastFinishedSequence(ref.spExtraList.pPtr), 0);
       TESObjectREFR_SaveControllerManager(manager, apSaveGameBuffer, real_bf800000);
     }

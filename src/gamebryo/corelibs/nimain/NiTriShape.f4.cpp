@@ -5,7 +5,7 @@
 #include <intrin.h>
 
 // @f4 0x141bc9f50
-namespace ns_NiTriShape_ctor_NiTriShape_2 {
+namespace ns_NiTriShape_ctor_ushort_NiColorA_NiPoint2 {
 // src: PC_PDB_2019 0x141bc9f50
 class MemoryManager
 {
@@ -78,10 +78,10 @@ NiTriShape::NiTriShape(unsigned short usVertices, NiGeometryData::TPtrAllocation
     : NiTriBasedGeom(new NiTriShapeData(usVertices, pkVertex, pkColor, pkTexture, usTriangles, pusTriList))
 {
 }
-}   // namespace ns_NiTriShape_ctor_NiTriShape_2
+}   // namespace ns_NiTriShape_ctor_ushort_NiColorA_NiPoint2
 
 // @f4 0x141bca2e0
-namespace ns_NiTriShape_ctor_NiTriShape_7 {
+namespace ns_NiTriShape_ctor_ushort_DataFlags {
 // src: PC_PDB_2019 0x141bca2e0
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -96,7 +96,7 @@ struct NiGeometryData
     template <class T> struct TPtrAllocation { T* pointer; };
 };
 
-namespace NiTriShapeData_ctor_NiTriShapeData_6
+namespace NiTriShapeData_ctor_ushort_DataFlags
 {
 struct NiTriShapeData
 {
@@ -115,7 +115,7 @@ struct NiTriShapeData
     uint8_t geometryState[0x90 - 8];
 };
 }
-using NiTriShapeData_ctor_NiTriShapeData_6::NiTriShapeData;
+using NiTriShapeData_ctor_ushort_DataFlags::NiTriShapeData;
 
 namespace NiTriBasedGeom_ctor_NiTriBasedGeomData
 {
@@ -141,4 +141,4 @@ NiTriShape::NiTriShape(unsigned short usVertices, NiGeometryData::TPtrAllocation
     : NiTriBasedGeom(new NiTriShapeData(usVertices, pkVertex, pkNormal, eNBTMethod, usTriangles, pusTriList))
 {
 }
-}   // namespace ns_NiTriShape_ctor_NiTriShape_7
+}   // namespace ns_NiTriShape_ctor_ushort_DataFlags

@@ -7,11 +7,11 @@
 
 // @f4 0x142699350
 namespace ns_CryptLibrary_Encryptor_CloseDecrypt {
-void ctr_done_2();
+void ctr_done();
 
 int CryptLibrary_Encryptor_CloseDecrypt()
 {
-    ctr_done_2();
+    ctr_done();
     return 0;
 }
 }   // namespace ns_CryptLibrary_Encryptor_CloseDecrypt
@@ -19,7 +19,7 @@ int CryptLibrary_Encryptor_CloseDecrypt()
 // @f4 0x142699520
 namespace ns_CryptLibrary_Encryptor_StartDecrypt {
 extern void* aes_desc;
-extern void* string_2981;
+extern void* str_aes;
 void register_cipher(void*);
 int find_cipher(void*);
 int ctr_start_2(int, void*, void*, int, int, int, void*);
@@ -27,17 +27,17 @@ int CryptLibrary_Encryptor_StartDecrypt(void* a, size_t b, void* c, void* d)
 {
     int b32 = static_cast<int>(b);
     register_cipher(&aes_desc);
-    int type = find_cipher(&string_2981);
+    int type = find_cipher(&str_aes);
     return ctr_start_2(type, c, a, b32, 0, 0x1000, d) ? 2 : 0;
 }
 }   // namespace ns_CryptLibrary_Encryptor_StartDecrypt
 
 // @f4 0x1426995a0
 namespace ns_CryptLibrary_Encryptor_UpdateDecrypt {
-int ctr_decrypt_2(void* a, void* b, int c, void* d);
+int ctr_decrypt(void* a, void* b, int c, void* d);
 
 int CryptLibrary_Encryptor_UpdateDecrypt(void* a, int c, void* d)
 {
-    return ctr_decrypt_2(a, a, c, d) != 0 ? 2 : 0;
+    return ctr_decrypt(a, a, c, d) != 0 ? 2 : 0;
 }
 }   // namespace ns_CryptLibrary_Encryptor_UpdateDecrypt

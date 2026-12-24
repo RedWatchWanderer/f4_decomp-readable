@@ -11,20 +11,20 @@
 #include <stdint.h>
 
 // @f4 0x1412b2ed0
-namespace ns_lambda_3917b636_operator_call_SubtitleManager {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_SubtitleManager_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_SubtitleManager(unsigned int* apValue, void** appObject)
+bool SubtitleManager_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_SubtitleManager
+}   // namespace ns_SubtitleManager_lambda_3917b636_operator_call
 
 // @f4 0x1412b2f20
-namespace ns_lambda_4b841932_operator_call_SubtitleManager {
+namespace ns_SubtitleManager_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -32,23 +32,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_SubtitleManager(void* context, ManagedObject* const& object)
+bool SubtitleManager_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_SubtitleManager
+}   // namespace ns_SubtitleManager_lambda_4b841932_operator_call
 
 // @f4 0x1412b33e0
 namespace ns_SubtitleManager_UpdateSubtitles {
@@ -130,12 +130,12 @@ uint32_t SubtitleManager_GetDialogueSubtitlesEnabled()
 
 // @f4 0x1412b3480
 namespace ns_SubtitleManager_SetGeneralSubtitlesEnabled {
-extern char bGeneralSubtitles_G_2;
+extern char bGeneralSubtitles_G;
 extern uint8_t bGeneralSubtitles_G_uValue_str;
 void SettingHandlerMap_SettingUpdated(void *object);
 
 void SubtitleManager_SetGeneralSubtitlesEnabled(void *, uint8_t value) {
-  void *global = &bGeneralSubtitles_G_2;
+  void *global = &bGeneralSubtitles_G;
   bGeneralSubtitles_G_uValue_str = value;
   SettingHandlerMap_SettingUpdated(global);
 }
@@ -144,45 +144,45 @@ void SubtitleManager_SetGeneralSubtitlesEnabled(void *, uint8_t value) {
 // @f4 0x1412b34a0
 namespace ns_SubtitleManager_SetDialogueSubtitlesEnabled {
 void SettingHandlerMap_SettingUpdated(char*);
-extern char bDialogueSubtitles_G_2[];
+extern char bDialogueSubtitles_G[];
 extern uint8_t bDialogueSubtitles_G_uValue_str;
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 void SubtitleManager_SetDialogueSubtitlesEnabled(void* p0, uint8_t p1)
 {
     bDialogueSubtitles_G_uValue_str = p1;
-    SettingHandlerMap_SettingUpdated(bDialogueSubtitles_G_2);
+    SettingHandlerMap_SettingUpdated(bDialogueSubtitles_G);
 }
 }   // namespace ns_SubtitleManager_SetDialogueSubtitlesEnabled
 
 // @f4 0x1412b3900
-namespace ns_lambda_e9c973e3_operator_call {
+namespace ns_SubtitleManager_lambda_e9c973e3_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_e9c973e3_operator_call(Target** slot)
+int SubtitleManager_lambda_e9c973e3_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_e9c973e3_operator_call
+}   // namespace ns_SubtitleManager_lambda_e9c973e3_operator_call
 
 // @f4 0x1412b3930
-namespace ns_lambda_108e8e09_operator_call {
+namespace ns_SubtitleManager_lambda_108e8e09_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_108e8e09_operator_call(Target** slot)
+int SubtitleManager_lambda_108e8e09_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_108e8e09_operator_call
+}   // namespace ns_SubtitleManager_lambda_108e8e09_operator_call
 
 // @f4 0x1412b3950
-namespace ns_lambda_bbd91feb_operator_call {
+namespace ns_SubtitleManager_lambda_bbd91feb_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -195,17 +195,17 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int lambda_bbd91feb_operator_call(void* self, Closable21e* target)
+int SubtitleManager_lambda_bbd91feb_operator_call(void* self, Closable21e* target)
 {
     if (target != NULL) {
         target->close();
     }
     return 1;
 }
-}   // namespace ns_lambda_bbd91feb_operator_call
+}   // namespace ns_SubtitleManager_lambda_bbd91feb_operator_call
 
 // @f4 0x1412b3980
-namespace ns_lambda_bbd91feb_helper_func_cdecl {
+namespace ns_SubtitleManager_lambda_bbd91feb_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -218,17 +218,17 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int lambda_bbd91feb_helper_func_cdecl(Closable221* self)
+int SubtitleManager_lambda_bbd91feb_helper_func_cdecl(Closable221* self)
 {
     if (self != NULL) {
         self->close();
     }
     return 1;
 }
-}   // namespace ns_lambda_bbd91feb_helper_func_cdecl
+}   // namespace ns_SubtitleManager_lambda_bbd91feb_helper_func_cdecl
 
 // @f4 0x1412b39d0
-namespace ns_lambda_28f16390_operator_call {
+namespace ns_SubtitleManager_lambda_28f16390_operator_call {
 extern "C" {
 void* TESQuest_GetAliasedRef(void* object, void* result, unsigned int arg);
 }
@@ -250,7 +250,7 @@ struct LookupContext {
     int* expected;
 };
 
-bool lambda_28f16390_operator_call(LookupContext* self, unsigned int arg)
+bool SubtitleManager_lambda_28f16390_operator_call(LookupContext* self, unsigned int arg)
 {
     LookupResult result;
     int* expected = self->expected;
@@ -258,10 +258,10 @@ bool lambda_28f16390_operator_call(LookupContext* self, unsigned int arg)
     *self->matched = (*found == *expected);
     return *self->matched == false;
 }
-}   // namespace ns_lambda_28f16390_operator_call
+}   // namespace ns_SubtitleManager_lambda_28f16390_operator_call
 
 // @f4 0x1412b3a80
-namespace ns_lambda_a9ed18cf_operator_call {
+namespace ns_SubtitleManager_lambda_a9ed18cf_operator_call {
 template <class T>
 class NiPointer
 {
@@ -300,23 +300,23 @@ uint32_t StaleOrMatchingHandleFunctor::operator()(const uint32_t& handle, bool& 
     }
     return 1;
 }
-}   // namespace ns_lambda_a9ed18cf_operator_call
+}   // namespace ns_SubtitleManager_lambda_a9ed18cf_operator_call
 
 // @f4 0x1412b3b00
-namespace ns_lambda_11fe2e82_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_SubtitleManager_lambda_11fe2e82_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_11fe2e82_operator_call(unsigned int* apValue, void** appObject)
+bool SubtitleManager_lambda_11fe2e82_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_11fe2e82_operator_call
+}   // namespace ns_SubtitleManager_lambda_11fe2e82_operator_call
 
 // @f4 0x1412b3b80
-namespace ns_lambda_a765fed2_operator_call {
+namespace ns_SubtitleManager_lambda_a765fed2_operator_call {
 struct BSResource_Entry;
 
 struct BSResource_RHandleType
@@ -324,22 +324,22 @@ struct BSResource_RHandleType
     uint32_t pEntry; // src: PDB 1.10.155
 };
 
-extern void *BSTSingletonSDMBase_pinstanceS_2;
+extern void *BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void *streamer, BSResource_Entry *entry, uint32_t pEntry);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void *streamer, BSResource_Entry *entry, uint32_t pEntry);
 
-bool lambda_a765fed2_operator_call(BSResource_RHandleType *aHandle, BSResource_Entry **a2)
+bool SubtitleManager_lambda_a765fed2_operator_call(BSResource_RHandleType *aHandle, BSResource_Entry **a2)
 {
     BSResource_Entry *v2 = *a2;
     if (v2 != nullptr) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation((char *)BSTSingletonSDMBase_pinstanceS_2 + 0x200, v2, aHandle->pEntry);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char *)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, v2, aHandle->pEntry);
     }
     return false;
 }
-}   // namespace ns_lambda_a765fed2_operator_call
+}   // namespace ns_SubtitleManager_lambda_a765fed2_operator_call
 
 // @f4 0x1412b3c10
-namespace ns_lambda_f6db2dd7_operator_call {
+namespace ns_SubtitleManager_lambda_f6db2dd7_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -347,26 +347,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_f6db2dd7_operator_call(void* context, ManagedObject* const& object)
+bool SubtitleManager_lambda_f6db2dd7_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_f6db2dd7_operator_call
+}   // namespace ns_SubtitleManager_lambda_f6db2dd7_operator_call
 
 // @f4 0x1412b3c60
-namespace ns_lambda_f6db2dd7_helper_func_cdecl {
+namespace ns_SubtitleManager_lambda_f6db2dd7_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -374,55 +374,55 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_f6db2dd7_helper_func_cdecl(ManagedObject* const& object)
+bool SubtitleManager_lambda_f6db2dd7_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_f6db2dd7_helper_func_cdecl
+}   // namespace ns_SubtitleManager_lambda_f6db2dd7_helper_func_cdecl
 
 // @f4 0x1412b3ce0
-namespace ns_lambda_8d40e1aa_operator_call {
+namespace ns_SubtitleManager_lambda_8d40e1aa_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_8d40e1aa_operator_call(void*, void** handle)
+bool SubtitleManager_lambda_8d40e1aa_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_8d40e1aa_operator_call
+}   // namespace ns_SubtitleManager_lambda_8d40e1aa_operator_call
 
 // @f4 0x1412b3d00
-namespace ns_lambda_8d40e1aa_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_SubtitleManager_lambda_8d40e1aa_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool lambda_8d40e1aa_helper_func_cdecl(void* entry)
+bool SubtitleManager_lambda_8d40e1aa_helper_func_cdecl(void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_8d40e1aa_helper_func_cdecl
+}   // namespace ns_SubtitleManager_lambda_8d40e1aa_helper_func_cdecl
 
 // @f4 0x1412b3d70
-namespace ns_lambda_f03a75bb_operator_call {
+namespace ns_SubtitleManager_lambda_f03a75bb_operator_call {
 struct EntryFilter { const uint8_t* acceptedType; void** receiver; };
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* receiver, const void* const* entry);
 
-int lambda_f03a75bb_operator_call(const EntryFilter* self, const void* const* entry)
+int SubtitleManager_lambda_f03a75bb_operator_call(const EntryFilter* self, const void* const* entry)
 {
     const void* incoming = *entry;
     uint8_t expected = *self->acceptedType;
@@ -432,22 +432,22 @@ int lambda_f03a75bb_operator_call(const EntryFilter* self, const void* const* en
     }
     return 1;
 }
-}   // namespace ns_lambda_f03a75bb_operator_call
+}   // namespace ns_SubtitleManager_lambda_f03a75bb_operator_call
 
 // @f4 0x1412b3db0
-namespace ns_lambda_2ce740c6_operator_call {
+namespace ns_SubtitleManager_lambda_2ce740c6_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
-int lambda_2ce740c6_operator_call(void* apArg1)
+int SubtitleManager_lambda_2ce740c6_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
     return 1;
 }
-}   // namespace ns_lambda_2ce740c6_operator_call
+}   // namespace ns_SubtitleManager_lambda_2ce740c6_operator_call
 
 // @f4 0x1412b3df0
-namespace ns_lambda_4b61fa80_operator_call {
+namespace ns_SubtitleManager_lambda_4b61fa80_operator_call {
 struct Form
 {
     uint64_t unk00;
@@ -477,27 +477,27 @@ struct Functor
     }
 };
 
-uint32_t lambda_4b61fa80_operator_call(Functor* self, Form** form)
+uint32_t SubtitleManager_lambda_4b61fa80_operator_call(Functor* self, Form** form)
 {
     return (*self)(form);
 }
-}   // namespace ns_lambda_4b61fa80_operator_call
+}   // namespace ns_SubtitleManager_lambda_4b61fa80_operator_call
 
 // @f4 0x1412b3f90
-namespace ns_ArrayQuickSortRecursive_SubtitleManager {
+namespace ns_ArrayQuickSortRecursive_SubtitleInfo {
 struct SortedRange {
     char pad[0x10];
     unsigned int count;
 };
 
-unsigned int ArrayPartitionRecursive_SubtitleManager(SortedRange* range, void* items, unsigned int low, unsigned int high);
+unsigned int ArrayPartitionRecursive_SubtitleInfo(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
-void ArrayQuickSortRecursive_SubtitleManager(SortedRange* range, void* items, unsigned int low, unsigned int high)
+void ArrayQuickSortRecursive_SubtitleInfo(SortedRange* range, void* items, unsigned int low, unsigned int high)
 {
     while (low < high) {
-        unsigned int split = ArrayPartitionRecursive_SubtitleManager(range, items, low, high);
+        unsigned int split = ArrayPartitionRecursive_SubtitleInfo(range, items, low, high);
         if (split != 0) {
-            ArrayQuickSortRecursive_SubtitleManager(range, items, low, split - 1);
+            ArrayQuickSortRecursive_SubtitleInfo(range, items, low, split - 1);
         }
         if (split >= range->count - 1) {
             break;
@@ -505,7 +505,7 @@ void ArrayQuickSortRecursive_SubtitleManager(SortedRange* range, void* items, un
         low = split + 1;
     }
 }
-}   // namespace ns_ArrayQuickSortRecursive_SubtitleManager
+}   // namespace ns_ArrayQuickSortRecursive_SubtitleInfo
 
 // @f4 0x1412b4380
 namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_ForEach_lambda_28f16390 {
@@ -575,20 +575,20 @@ struct CountedList {
     uint32_t count;
 };
 
-uint32_t ArrayPartitionRecursive_SubtitleManager(CountedList* list, void* key, uint32_t first, uint32_t last);
-void ArrayQuickSortRecursive_SubtitleManager(CountedList* list, void* key, uint32_t first, uint32_t last);
+uint32_t ArrayPartitionRecursive_SubtitleInfo(CountedList* list, void* key, uint32_t first, uint32_t last);
+void ArrayQuickSortRecursive_SubtitleInfo(CountedList* list, void* key, uint32_t first, uint32_t last);
 
 void QuickSort_SubtitleInfo_SubtitleManager_BSTArrayHeapAllocator(CountedList* list, void* key) {
     uint32_t count = list->count;
     if (count > 1) {
         uint32_t last = count - 1;
         if (last != 0) {
-            uint32_t found = ArrayPartitionRecursive_SubtitleManager(list, key, 0, last);
+            uint32_t found = ArrayPartitionRecursive_SubtitleInfo(list, key, 0, last);
             if (found != 0) {
-                ArrayQuickSortRecursive_SubtitleManager(list, key, 0, found - 1);
+                ArrayQuickSortRecursive_SubtitleInfo(list, key, 0, found - 1);
             }
             if (found < list->count - 1) {
-                ArrayQuickSortRecursive_SubtitleManager(list, key, found + 1, last);
+                ArrayQuickSortRecursive_SubtitleInfo(list, key, found + 1, last);
             }
         }
     }
@@ -596,29 +596,29 @@ void QuickSort_SubtitleInfo_SubtitleManager_BSTArrayHeapAllocator(CountedList* l
 }   // namespace ns_QuickSort_SubtitleInfo_SubtitleManager_BSTArrayHeapAllocator
 
 // @f4 0x1412b44f0
-namespace ns_HUDSubtitleDisplayData_ctor_char_BSFixedStringCS {
+namespace ns_HUDSubtitleDisplayData_ctor_char {
 void BSFixedStringCS_ctor_char(char*);
-void BSFixedStringCS_ctor_BSFixedString(char*, void*);
+void BSFixedStringCS_ctor_2(char*, void*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* HUDSubtitleDisplayData_ctor_char_BSFixedStringCS(char* p0, void* p1, void* p2)
+char* HUDSubtitleDisplayData_ctor_char(char* p0, void* p1, void* p2)
 {
     BSFixedStringCS_ctor_char(p0);
-    BSFixedStringCS_ctor_BSFixedString((p0 + 0x8), p2);
+    BSFixedStringCS_ctor_2((p0 + 0x8), p2);
     return p0;
 }
-}   // namespace ns_HUDSubtitleDisplayData_ctor_char_BSFixedStringCS
+}   // namespace ns_HUDSubtitleDisplayData_ctor_char
 
 // @f4 0x1412b4520
-namespace ns_SubtitleInfo_ctor_SubtitleInfo {
-void BSFixedStringCS_ctor_BSFixedString(char*, void*);
+namespace ns_SubtitleInfo_ctor_SubtitleManager {
+void BSFixedStringCS_ctor_2(char*, void*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* SubtitleInfo_ctor_SubtitleInfo(char* p0, char* p1)
+char* SubtitleInfo_ctor_SubtitleManager(char* p0, char* p1)
 {
     uint32_t v1 = *reinterpret_cast<uint32_t*>(p1);
     *reinterpret_cast<uint32_t*>(p0) = v1;
-    BSFixedStringCS_ctor_BSFixedString((p0 + 0x8), (p1 + 0x8));
+    BSFixedStringCS_ctor_2((p0 + 0x8), (p1 + 0x8));
     char* v3 = *reinterpret_cast<char**>((p1 + 0x10));
     *reinterpret_cast<char**>((p0 + 0x10)) = v3;
     uint32_t v4 = *reinterpret_cast<uint32_t*>((p1 + 0x18));
@@ -627,23 +627,23 @@ char* SubtitleInfo_ctor_SubtitleInfo(char* p0, char* p1)
     *reinterpret_cast<uint32_t*>((p0 + 0x1C)) = v5;
     return p0;
 }
-}   // namespace ns_SubtitleInfo_ctor_SubtitleInfo
+}   // namespace ns_SubtitleInfo_ctor_SubtitleManager
 
 // @f4 0x1412b4570
-namespace ns_SubtitleInfo_ctor_SubtitleManager {
-uint64_t BSFixedStringCS_ctor_BSFixedString(uint64_t, uint64_t);
+namespace ns_SubtitleInfo_ctor_BSPointerHandle {
+uint64_t BSFixedStringCS_ctor_2(uint64_t, uint64_t);
 
-uint64_t SubtitleInfo_ctor_SubtitleManager(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5, float arg6)
+uint64_t SubtitleInfo_ctor_BSPointerHandle(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5, float arg6)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2);
     *reinterpret_cast<uint32_t*>((arg1 + 8) - 0x8) = value1;
-    BSFixedStringCS_ctor_BSFixedString((arg1 + 8), arg3);
+    BSFixedStringCS_ctor_2((arg1 + 8), arg3);
     *reinterpret_cast<uint64_t*>(arg1 + 0x10) = arg4;
     *reinterpret_cast<float*>(arg1 + 0x1c) = arg6;
     *reinterpret_cast<uint32_t*>(arg1 + 0x18) = static_cast<uint32_t>(arg5);
     return arg1;
 }
-}   // namespace ns_SubtitleInfo_ctor_SubtitleManager
+}   // namespace ns_SubtitleInfo_ctor_BSPointerHandle
 
 // @f4 0x1412b4700
 namespace ns_BSTArray_SubtitleInfo_BSTArrayHeapAllocator_AddUninitialized {
@@ -771,7 +771,7 @@ template BSTArrayIterator<SubtitleInfo> BSTArray<SubtitleInfo, BSTArrayHeapAlloc
 }   // namespace ns_BSTArray_SubtitleInfo_BSTArrayHeapAllocator_RemoveAt
 
 // @f4 0x1412b4960
-namespace ns_BSTArray_SubtitleInfo_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator_SubtitleInfo {
+namespace ns_BSTArray_SubtitleInfo_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator {
 // An element of the array; its fields are not identified yet.  src: PC_PDB_2019 (struct name)
 struct SubtitleInfo
 {
@@ -817,10 +817,10 @@ BSTArrayIterator<T> BSTArray<T, Allocator>::RemoveFast(BSTArrayIterator<T> it)
 }
 
 template BSTArrayIterator<SubtitleInfo> BSTArray<SubtitleInfo, BSTArrayHeapAllocator>::RemoveFast(BSTArrayIterator<SubtitleInfo>);
-}   // namespace ns_BSTArray_SubtitleInfo_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator_SubtitleInfo
+}   // namespace ns_BSTArray_SubtitleInfo_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator
 
 // @f4 0x1412b49d0
-namespace ns_BSTArray_SubtitleInfo_BSTArrayHeapAllocator_RemoveFast_u_int_u_int {
+namespace ns_BSTArray_SubtitleInfo_BSTArrayHeapAllocator_RemoveFast_uint {
 class BSFixedStringCS;
 extern void BSFixedStringCS_dtor(BSFixedStringCS*);
 
@@ -852,7 +852,7 @@ void BSTArray<SubtitleInfo, BSTArrayHeapAllocator>::RemoveFast(unsigned aiIndex,
     MoveItems(data, aiIndex, size - moved, moved, sizeof(SubtitleInfo));
     size -= aiHowMany;
 }
-}   // namespace ns_BSTArray_SubtitleInfo_BSTArrayHeapAllocator_RemoveFast_u_int_u_int
+}   // namespace ns_BSTArray_SubtitleInfo_BSTArrayHeapAllocator_RemoveFast_uint
 
 // @f4 0x1412b4a80
 namespace ns_BSTOptional_HUDSubtitleDisplayData_SetValueIfDifferent {
@@ -871,8 +871,8 @@ struct Optional {
     bool hasValue;      // 10
 };
 
-void BSFixedStringCS_operator_assign_BSFixedString(Handle* dest, const Handle* src) throw();
-void BSFixedStringCS_ctor_BSFixedString(Handle* dest, const Handle* src) throw();
+void BSFixedStringCS_operator_assign(Handle* dest, const Handle* src) throw();
+void BSFixedStringCS_ctor_2(Handle* dest, const Handle* src) throw();
 
 static inline bool Equal(Optional* self, const Pair* other)
 {
@@ -884,11 +884,11 @@ bool BSTOptional_HUDSubtitleDisplayData_SetValueIfDifferent(Optional* self, cons
     bool changed = !Equal(self, other);
     if (changed) {
         if (self->hasValue) {
-            BSFixedStringCS_operator_assign_BSFixedString(&self->first, &other->first);
-            BSFixedStringCS_operator_assign_BSFixedString(&self->second, &other->second);
+            BSFixedStringCS_operator_assign(&self->first, &other->first);
+            BSFixedStringCS_operator_assign(&self->second, &other->second);
         } else {
-            BSFixedStringCS_ctor_BSFixedString(&self->first, &other->first);
-            BSFixedStringCS_ctor_BSFixedString(&self->second, &other->second);
+            BSFixedStringCS_ctor_2(&self->first, &other->first);
+            BSFixedStringCS_ctor_2(&self->second, &other->second);
             self->hasValue = true;
         }
     }
@@ -986,49 +986,49 @@ void InitIdentityMatrix()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_SubtitleManager
 
 // @f4 0x142acefc0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_SubtitleManager {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SubtitleManager {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_SubtitleManager();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SubtitleManager();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_SubtitleManager()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SubtitleManager()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_SubtitleManager);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SubtitleManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_SubtitleManager
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SubtitleManager
 
 // @f4 0x142acefd0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_SubtitleManager_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SubtitleManager {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_SubtitleManager_2();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SubtitleManager();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_SubtitleManager_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SubtitleManager()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_SubtitleManager_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SubtitleManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_SubtitleManager_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SubtitleManager
 
 // @f4 0x142acefe0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_SubtitleManager_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_SubtitleManager {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_SubtitleManager_3();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_SubtitleManager();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_SubtitleManager_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_SubtitleManager()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_SubtitleManager_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_SubtitleManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_SubtitleManager_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_SubtitleManager
 
 // @f4 0x142aceff0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_SubtitleManager_4 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_SubtitleManager_4();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SubtitleManager {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SubtitleManager();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_SubtitleManager_4()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SubtitleManager()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_SubtitleManager_4);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SubtitleManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_SubtitleManager_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SubtitleManager
 
 // @f4 0x142acf000
 namespace ns_init_DEG_15_SubtitleManager {
@@ -1056,11 +1056,11 @@ void init_DEG_1_SubtitleManager()
 // @f4 0x142acf040
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_SubtitleManager {
 extern unsigned char EmptyIdentifierSC_SubtitleManager[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_SubtitleManager()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_SubtitleManager, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_SubtitleManager, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_SubtitleManager
 
@@ -1197,37 +1197,37 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Sub
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SubtitleManager
 
 // @f4 0x142bf55a0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_SubtitleManager {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SubtitleManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_SubtitleManager()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SubtitleManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_SubtitleManager
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SubtitleManager
 
 // @f4 0x142bf55b0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_SubtitleManager_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SubtitleManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_SubtitleManager_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SubtitleManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_SubtitleManager_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SubtitleManager
 
 // @f4 0x142bf55c0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_SubtitleManager_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_SubtitleManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_SubtitleManager_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_SubtitleManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_SubtitleManager_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_SubtitleManager
 
 // @f4 0x142bf55d0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_SubtitleManager_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SubtitleManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_SubtitleManager_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SubtitleManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_SubtitleManager_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SubtitleManager

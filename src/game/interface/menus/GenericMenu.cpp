@@ -5,27 +5,27 @@
 #include <stdint.h>
 
 // @f4 0x140b331e0
-namespace ns_lambda_3917b636_operator_call_GenericMenu {
+namespace ns_GenericMenu_lambda_3917b636_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_3917b636_operator_call_GenericMenu(uint32_t* key, uint64_t* value) {
+bool GenericMenu_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(&BSTSingletonSDMBase_pinstanceS_4->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_GenericMenu
+}   // namespace ns_GenericMenu_lambda_3917b636_operator_call
 
 // @f4 0x140b33230
-namespace ns_lambda_4b841932_operator_call_GenericMenu {
+namespace ns_GenericMenu_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -37,24 +37,24 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b841932_operator_call_GenericMenu(void* context, Entry** item)
+bool GenericMenu_lambda_4b841932_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_GenericMenu
+}   // namespace ns_GenericMenu_lambda_4b841932_operator_call
 
 // @f4 0x140b33420
 namespace ns_GenericMenu_dtor {
@@ -67,15 +67,15 @@ char* HUDMode_QPipboy();
 void SendHUDMessage_PopHudMode(char*);
 void ScriptCompiler_dtor(char*);
 void GameMenuBase_dtor(char*);
-extern char GenericMenu_vftable[];
-extern char GenericMenu_vftable_2[];
+extern char GenericMenu_vftable_SWFToCodeFunctionHandler[];
+extern char GenericMenu_vftable_BSInputEventUser[];
 extern uint8_t GenericMenu_bSkipPipboyDefaultClose_S;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void GenericMenu_dtor(char* arg0)
 {
-    *reinterpret_cast<char**>(arg0) = GenericMenu_vftable;
-    *reinterpret_cast<char**>((arg0 + 0x10)) = GenericMenu_vftable_2;
+    *reinterpret_cast<char**>(arg0) = GenericMenu_vftable_SWFToCodeFunctionHandler;
+    *reinterpret_cast<char**>((arg0 + 0x10)) = GenericMenu_vftable_BSInputEventUser;
     uint8_t value1 = GenericMenu_bSkipPipboyDefaultClose_S;
     if (value1 == 0) {
         char* result2 = HUDMode_QPipboy();
@@ -125,12 +125,12 @@ void GenericMenu_PreDisplay(char* arg0)
 
 // @f4 0x140b33740
 namespace ns_GenericMenu_HideGenericMenu {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct Scope
 {
-    explicit Scope(uint32_t a_context) : saved(etMemContextS_2) { etMemContextS_2 = a_context; }
-    void Leave() { etMemContextS_2 = saved; }
+    explicit Scope(uint32_t a_context) : saved(etMemContextS) { etMemContextS = a_context; }
+    void Leave() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -162,24 +162,24 @@ public:
     Base48 base; // +0x48
 };
 
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
 extern BSFixedString GenericMenu_strAnimClose;
 extern FullObject* pPlayer_2;
-extern char string_2[];
+extern char str_empty[];
 void atexit_BSFixedString_QEmptyString_empty();
 
 void GenericMenu_HideGenericMenu()
 {
     Scope scope(0x42);
 
-    UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_35;
+    UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     UIMessageQueue_AddMessage(queue, *InterfaceStrings_QGenericMenu(), 3);
 
     if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, string_2);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
         atexit(atexit_BSFixedString_QEmptyString_empty);
     }
 
@@ -191,54 +191,54 @@ void GenericMenu_HideGenericMenu()
 }   // namespace ns_GenericMenu_HideGenericMenu
 
 // @f4 0x140b33a90
-namespace ns_GenericMenu_ShowGenericMenu_char_char {
-uint64_t GenericMenu_ShowGenericMenu_char_char_char_u_int_u_int_TESObjectREFR_char_bool_bool(uint64_t, uint64_t, uint64_t, uint32_t, uint32_t, uint64_t, uint64_t, uint8_t, uint8_t);
+namespace ns_GenericMenu_ShowGenericMenu {
+uint64_t GenericMenu_ShowGenericMenu_uint(uint64_t, uint64_t, uint64_t, uint32_t, uint32_t, uint64_t, uint64_t, uint8_t, uint8_t);
 
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 
-uint64_t GenericMenu_ShowGenericMenu_char_char(uint64_t arg1, uint64_t arg2)
+uint64_t GenericMenu_ShowGenericMenu(uint64_t arg1, uint64_t arg2)
 {
-    const uint64_t callResult1 = GenericMenu_ShowGenericMenu_char_char_char_u_int_u_int_TESObjectREFR_char_bool_bool(arg1, arg2, reinterpret_cast<uintptr_t>(string_2), static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x1), 0, static_cast<uint64_t>(0), static_cast<uint64_t>(0), 0, 0);
+    const uint64_t callResult1 = GenericMenu_ShowGenericMenu_uint(arg1, arg2, reinterpret_cast<uintptr_t>(str_empty), static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x1), 0, static_cast<uint64_t>(0), static_cast<uint64_t>(0), 0, 0);
     return callResult1;
 }
-}   // namespace ns_GenericMenu_ShowGenericMenu_char_char
+}   // namespace ns_GenericMenu_ShowGenericMenu
 
 // @f4 0x140b33ad0
 namespace ns_GenericMenu_ShowPipboyPlugin {
 extern uint32_t GenericMenu_uiOverrideFlags;
 
-void GenericMenu_ShowGenericMenu_char_char_char_u_int_u_int_TESObjectREFR_char_bool_bool(const char*, int, int, uint32_t, int, int64_t, int64_t, bool, uint8_t);
+void GenericMenu_ShowGenericMenu_uint(const char*, int, int, uint32_t, int, int64_t, int64_t, bool, uint8_t);
 
 void GenericMenu_ShowPipboyPlugin()
 {
-    GenericMenu_ShowGenericMenu_char_char_char_u_int_u_int_TESObjectREFR_char_bool_bool("remoteaccess", 0, 0, 1, 0, 0, 0, true, 0);
+    GenericMenu_ShowGenericMenu_uint("remoteaccess", 0, 0, 1, 0, 0, 0, true, 0);
     GenericMenu_uiOverrideFlags = 0x1300;
 }
 }   // namespace ns_GenericMenu_ShowPipboyPlugin
 
 // @f4 0x140b33b20
 namespace ns_GenericMenu_ShowPipboyBootSequence {
-extern const char string_2[];
+extern const char str_empty[];
 
-void GenericMenu_ShowGenericMenu_char_char_char_u_int_u_int_TESObjectREFR_char_bool_bool(const char*, void*, const char*, uint32_t, int, int64_t, const char*, bool, bool);
+void GenericMenu_ShowGenericMenu_uint(const char*, void*, const char*, uint32_t, int, int64_t, const char*, bool, bool);
 void* BSFixedString_QString();
 
 void GenericMenu_ShowPipboyBootSequence()
 {
-    GenericMenu_ShowGenericMenu_char_char_char_u_int_u_int_TESObjectREFR_char_bool_bool("pipboybootsequence", BSFixedString_QString(), string_2, 1, 0, 0, "PipboyOpeningSequenceMenu", true, true);
+    GenericMenu_ShowGenericMenu_uint("pipboybootsequence", BSFixedString_QString(), str_empty, 1, 0, 0, "PipboyOpeningSequenceMenu", true, true);
 }
 }   // namespace ns_GenericMenu_ShowPipboyBootSequence
 
 // @f4 0x140b33b70
 namespace ns_GenericMenu_ProcessConsoleLog {
-extern void* BSTSingletonSDMBase_pinstanceS_35;
+extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 void* InterfaceStrings_QGenericMenu();
 void UIMessageQueue_AddMessage(void*, void*, int);
 
 void GenericMenu_ProcessConsoleLog()
 {
-    void* value = BSTSingletonSDMBase_pinstanceS_35;
+    void* value = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     UIMessageQueue_AddMessage(value, InterfaceStrings_QGenericMenu(), 0);
 }
 }   // namespace ns_GenericMenu_ProcessConsoleLog
@@ -275,10 +275,10 @@ extern "C" void GenericMenu_ExecuteCommand(Cls* self, void* arg)
 
 // @f4 0x140b33c20
 namespace ns_PipboyOpeningSequenceMenu_dtor {
-extern "C" void* PipboyOpeningSequenceMenu_vftable;
-extern "C" void* PipboyOpeningSequenceMenu_vftable_2;
+extern "C" void* PipboyOpeningSequenceMenu_vftable_SWFToCodeFunctionHandler;
+extern "C" void* PipboyOpeningSequenceMenu_vftable_BSInputEventUser;
 extern "C" char TES_bLoadingMenuOpen;
-extern "C" void* BSTSingletonSDMBase_pinstanceS_35;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern "C" void* InterfaceStrings_QPipboyMenu();
 extern "C" void UIMessageQueue_AddMessage(void* a, void* b, int c);
 extern "C" void GenericMenu_dtor(void* self);
@@ -291,10 +291,10 @@ struct PipboyOpeningSequenceMenu {
 
 extern "C" void PipboyOpeningSequenceMenu_dtor(PipboyOpeningSequenceMenu* self)
 {
-    self->vtable = &PipboyOpeningSequenceMenu_vftable;
-    self->vtable10 = &PipboyOpeningSequenceMenu_vftable_2;
+    self->vtable = &PipboyOpeningSequenceMenu_vftable_SWFToCodeFunctionHandler;
+    self->vtable10 = &PipboyOpeningSequenceMenu_vftable_BSInputEventUser;
     if (TES_bLoadingMenuOpen == 0) {
-        void* rbx = BSTSingletonSDMBase_pinstanceS_35;
+        void* rbx = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         void* rax = InterfaceStrings_QPipboyMenu();
         UIMessageQueue_AddMessage(rbx, rax, 1);
     }
@@ -303,107 +303,107 @@ extern "C" void PipboyOpeningSequenceMenu_dtor(PipboyOpeningSequenceMenu* self)
 }   // namespace ns_PipboyOpeningSequenceMenu_dtor
 
 // @f4 0x140b33d10
-namespace ns_lambda_57425a1d_operator_call {
+namespace ns_GenericMenu_lambda_57425a1d_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_57425a1d_operator_call(uint32_t* key, uint64_t* value) {
+bool GenericMenu_lambda_57425a1d_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(&BSTSingletonSDMBase_pinstanceS_4->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_57425a1d_operator_call
+}   // namespace ns_GenericMenu_lambda_57425a1d_operator_call
 
 // @f4 0x140b33d90
-namespace ns_lambda_2dbc8b53_operator_call {
+namespace ns_GenericMenu_lambda_2dbc8b53_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_23;
-void BSResource_Streamer_RescheduleEntry_TES_2(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_2dbc8b53_operator_call(uint32_t* key, uint64_t* value) {
+bool GenericMenu_lambda_2dbc8b53_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_TES_2(&BSTSingletonSDMBase_pinstanceS_23->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_NiTexture(&BSTSingletonSDMBase_pinstanceS_BSTextureDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_2dbc8b53_operator_call
+}   // namespace ns_GenericMenu_lambda_2dbc8b53_operator_call
 
 // @f4 0x140b33e10
-namespace ns_lambda_30b4cc80_operator_call {
+namespace ns_GenericMenu_lambda_30b4cc80_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_16;
-void BSResource_Streamer_RescheduleEntry_TES(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
+void BSResource_Streamer_RescheduleEntry_BSShaderData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_30b4cc80_operator_call(uint32_t* key, uint64_t* value) {
+bool GenericMenu_lambda_30b4cc80_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_TES(&BSTSingletonSDMBase_pinstanceS_16->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSShaderData(&BSTSingletonSDMBase_pinstanceS_BSMaterialDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_30b4cc80_operator_call
+}   // namespace ns_GenericMenu_lambda_30b4cc80_operator_call
 
 // @f4 0x140b33e90
-namespace ns_lambda_7485ae99_operator_call {
+namespace ns_GenericMenu_lambda_7485ae99_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_7485ae99_operator_call(uint32_t* key, uint64_t* value) {
+bool GenericMenu_lambda_7485ae99_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_7485ae99_operator_call
+}   // namespace ns_GenericMenu_lambda_7485ae99_operator_call
 
 // @f4 0x140b33f10
-namespace ns_lambda_0ed49d34_operator_call {
+namespace ns_GenericMenu_lambda_0ed49d34_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_0ed49d34_operator_call(uint32_t* key, uint64_t* value) {
+bool GenericMenu_lambda_0ed49d34_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(&BSTSingletonSDMBase_pinstanceS_2->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_0ed49d34_operator_call
+}   // namespace ns_GenericMenu_lambda_0ed49d34_operator_call
 
 // @f4 0x140b33f80
-namespace ns_lambda_656d89e1_operator_call {
+namespace ns_GenericMenu_lambda_656d89e1_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -415,27 +415,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_656d89e1_operator_call(void* context, Entry** item)
+bool GenericMenu_lambda_656d89e1_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_656d89e1_operator_call
+}   // namespace ns_GenericMenu_lambda_656d89e1_operator_call
 
 // @f4 0x140b33fd0
-namespace ns_lambda_656d89e1_helper_func_cdecl {
+namespace ns_GenericMenu_lambda_656d89e1_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -443,20 +443,20 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_656d89e1_helper_func_cdecl(ManagedObject* const& object)
+bool GenericMenu_lambda_656d89e1_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_656d89e1_helper_func_cdecl
+}   // namespace ns_GenericMenu_lambda_656d89e1_helper_func_cdecl

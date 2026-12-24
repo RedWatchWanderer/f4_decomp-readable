@@ -13,7 +13,7 @@ class hkClass
 const hkVariant* hkClassMember_getAttribute(const hkClassMember* member, const char* id);
 
 // the string "hk.DataObjectType" (missing from the shared map)
-extern "C" const char string_1489[];
+extern "C" const char str_hk_DataObjectType[];
 
 // Havok 2014.1 hkAttributes.h
 struct hkDataObjectTypeAttribute
@@ -114,7 +114,7 @@ const hkClass* hkDataObjectToNative::getMemberClassAndCheck(const hkClassMember&
 	{
 		return objClass;
 	}
-	const hkVariant* attr = hkClassMember_getAttribute(&member, string_1489);
+	const hkVariant* attr = hkClassMember_getAttribute(&member, str_hk_DataObjectType);
 	if (attr)
 	{
 		const char* typeName = reinterpret_cast<const hkDataObjectTypeAttribute*>(attr->m_object)->m_typeName;

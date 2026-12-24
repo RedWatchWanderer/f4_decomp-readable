@@ -42,7 +42,7 @@ enum MEM_CONTEXT
 };
 
 // The thread-local memory context (src: PDB 1.10.155): AutoMemContext saves and sets it.
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 // src: PDB 1.10.155 (class, member, the constructor, the destructor, Enter and Leave with their parameters)
 class AutoMemContext
@@ -57,11 +57,11 @@ public:
 
     void Enter(MEM_CONTEXT memContext, bool, const char*, int)
     {
-        iOldMemContext = etMemContextS_2;
-        etMemContextS_2 = memContext;
+        iOldMemContext = etMemContextS;
+        etMemContextS = memContext;
     }
 
-    void Leave() { etMemContextS_2 = iOldMemContext; }
+    void Leave() { etMemContextS = iOldMemContext; }
 
     MEM_CONTEXT iOldMemContext;
 };
@@ -230,8 +230,8 @@ public:
     static EntryType* QTerminatorAddr()
     {
         // The terminator entry of this table type, read through its placeholder: the shared map has no name for it.
-        extern EntryType BSTScatterTableKernel_deadbeef_399;
-        return &BSTScatterTableKernel_deadbeef_399;
+        extern EntryType BSTScatterTableKernel_deadbeef_BSScript_BoundScript_BSTScatterTableScrapAllocator;
+        return &BSTScatterTableKernel_deadbeef_BSScript_BoundScript_BSTScatterTableScrapAllocator;
     }
 
     unsigned int uiSize;

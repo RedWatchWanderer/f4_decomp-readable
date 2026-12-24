@@ -29,10 +29,10 @@ struct ScopedMemoryContext
 {
 	explicit ScopedMemoryContext(uint32_t auiContext)
 	{
-		uiPrevious = etMemContextS_2;
-		etMemContextS_2 = auiContext;
+		uiPrevious = etMemContextS;
+		etMemContextS = auiContext;
 	}
-	~ScopedMemoryContext() { etMemContextS_2 = uiPrevious; }
+	~ScopedMemoryContext() { etMemContextS = uiPrevious; }
 
 	uint32_t uiPrevious;
 };
@@ -40,8 +40,8 @@ struct ScopedMemoryContext
 // Restores the thread's memory context when the scope ends.
 struct MemoryContextRestore
 {
-	MemoryContextRestore() : uiPrevious(etMemContextS_2) {}
-	~MemoryContextRestore() { etMemContextS_2 = uiPrevious; }
+	MemoryContextRestore() : uiPrevious(etMemContextS) {}
+	~MemoryContextRestore() { etMemContextS = uiPrevious; }
 
 	uint32_t uiPrevious;
 };

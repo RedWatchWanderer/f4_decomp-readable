@@ -5,7 +5,7 @@
 #include <math.h>
 
 // @f4 0x14291da10
-namespace ns_Umbra_LineSegment_ctor_Umbra_Vector3_Umbra_Vector3 {
+namespace ns_Umbra_LineSegment_ctor_Vector3 {
 struct Arg1;
 struct Object;
 struct Arg2;
@@ -34,7 +34,7 @@ struct Arg2
 	unsigned int u8;
 };
 
-Object* Umbra_LineSegment_ctor_Umbra_Vector3_Umbra_Vector3(Object* apThis, Arg1* apArg1, Arg2* apArg2)
+Object* Umbra_LineSegment_ctor_Vector3(Object* apThis, Arg1* apArg1, Arg2* apArg2)
 {
 	apThis->u0 = apArg1->u0;
 	apThis->u4 = apArg1->u4;
@@ -44,10 +44,10 @@ Object* Umbra_LineSegment_ctor_Umbra_Vector3_Umbra_Vector3(Object* apThis, Arg1*
 	apThis->u14 = apArg2->u8;
 	return apThis;
 }
-}   // namespace ns_Umbra_LineSegment_ctor_Umbra_Vector3_Umbra_Vector3
+}   // namespace ns_Umbra_LineSegment_ctor_Vector3
 
 // @f4 0x14291da40
-namespace ns_Umbra_LineSegment_ctor_void {
+namespace ns_Umbra_LineSegment_ctor {
 struct TargetStruct
 {
     uint64_t unk00;
@@ -55,7 +55,7 @@ struct TargetStruct
     uint64_t unk10;
 };
 
-extern "C" TargetStruct* Umbra_LineSegment_ctor_void(TargetStruct* self)
+extern "C" TargetStruct* Umbra_LineSegment_ctor(TargetStruct* self)
 {
     self->unk00 = 0;
     self->unk08 = 0;
@@ -63,4 +63,4 @@ extern "C" TargetStruct* Umbra_LineSegment_ctor_void(TargetStruct* self)
 
     return self;
 }
-}   // namespace ns_Umbra_LineSegment_ctor_void
+}   // namespace ns_Umbra_LineSegment_ctor

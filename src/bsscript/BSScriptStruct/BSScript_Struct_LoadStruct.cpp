@@ -3,7 +3,7 @@
 #include "BSScript_ICachedErrorMessage.h"
 #include <string.h>
 
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 
 template<> class BSTSmartPointer<BSScript::StructTypeInfo, BSTSmartPointerIntrusiveRefCount> {
 public:
@@ -70,7 +70,7 @@ private:
 };
 
 extern int BSsprintf(char*, size_t, const char*, ...);
-extern const char string_3170[], string_3212[], string_3213[], string_3214[];
+extern const char str_Could_not_find_type_s_in_the_type_table[], str_Variable_index_u_from_variable_index_tab_2[], str_Failed_to_read_variable_data_for_variabl_2[], str_Failed_to_read_variable_count_for_struct[];
 extern const unsigned BSScript_Internal_ReadableTypeTable_uiInvalidVariableIndexC;
 extern const BSFixedString sBaseObjectNameC_BSScriptStruct;
 
@@ -155,8 +155,8 @@ public:
 
 struct MemoryContext {
     unsigned previous;
-    explicit MemoryContext(unsigned id) : previous(etMemContextS_2) { etMemContextS_2 = id; }
-    ~MemoryContext() { etMemContextS_2 = previous; }
+    explicit MemoryContext(unsigned id) : previous(etMemContextS) { etMemContextS = id; }
+    ~MemoryContext() { etMemContextS = previous; }
 };
 
 template<class T>
@@ -191,7 +191,7 @@ bool Struct::LoadStruct(Struct* apStructToLoad, const BSStorage& aStorage, const
             indexValid = aSaveLoadInterface.GetReadableTypeTable()->GetTypeIndexArray(name, kvarIndexArray);
             if (!indexValid) {
                 char serrorText[1024];
-                BSsprintf(serrorText, sizeof(serrorText), string_3170, apStructToLoad->pType.pPtr->sName.QString());
+                BSsprintf(serrorText, sizeof(serrorText), str_Could_not_find_type_s_in_the_type_table, apStructToLoad->pType.pPtr->sName.QString());
                 arVM.PostCachedErrorToLogger(Internal::CachedErrorMessageImpl<char*>(serrorText), ErrorLogger::ERR_WARNING);
             }
         }
@@ -213,14 +213,14 @@ bool Struct::LoadStruct(Struct* apStructToLoad, const BSStorage& aStorage, const
                                     dest = kvariableRead;
                             } else {
                                 char serrorText[1024];
-                                BSsprintf(serrorText, sizeof(serrorText), string_3212, index, apStructToLoad->pType.pPtr->sName.QString());
+                                BSsprintf(serrorText, sizeof(serrorText), str_Variable_index_u_from_variable_index_tab_2, index, apStructToLoad->pType.pPtr->sName.QString());
                                 arVM.PostCachedErrorToLogger(Internal::CachedErrorMessageImpl<char*>(serrorText), ErrorLogger::ERR_WARNING);
                             }
                         }
                     }
                 } else {
                     char serrorText[1024];
-                    BSsprintf(serrorText, sizeof(serrorText), string_3213, i, apStructToLoad->pType.pPtr->sName.QString());
+                    BSsprintf(serrorText, sizeof(serrorText), str_Failed_to_read_variable_data_for_variabl_2, i, apStructToLoad->pType.pPtr->sName.QString());
                     arVM.PostCachedErrorToLogger(Internal::CachedErrorMessageImpl<char*>(serrorText), ErrorLogger::ERR_ERROR);
                 }
             }
@@ -231,7 +231,7 @@ bool Struct::LoadStruct(Struct* apStructToLoad, const BSStorage& aStorage, const
         success = false;
         if (apStructToLoad) {
             char serrorText[1024];
-            BSsprintf(serrorText, sizeof(serrorText), string_3214, apStructToLoad->pType.pPtr->sName.QString());
+            BSsprintf(serrorText, sizeof(serrorText), str_Failed_to_read_variable_count_for_struct, apStructToLoad->pType.pPtr->sName.QString());
             arVM.PostCachedErrorToLogger(Internal::CachedErrorMessageImpl<char*>(serrorText), ErrorLogger::ERR_ERROR);
         }
     }

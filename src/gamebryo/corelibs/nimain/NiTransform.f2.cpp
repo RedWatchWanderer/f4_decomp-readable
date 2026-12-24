@@ -71,7 +71,7 @@ public:
 };
 
 extern "C" const NiMatrix3 NiMatrix3_IDENTITY;
-extern "C" const NiPoint3 NiPoint3_ZERO_2;
+extern "C" const NiPoint3 NiPoint3_ZERO;
 
 class NiTransform {
 public:
@@ -85,7 +85,7 @@ public:
 bool NiTransform::IsIdentity() const
 {
     bool bResult = false;
-    if (m_Rotate == NiMatrix3_IDENTITY && m_Translate == NiPoint3_ZERO_2)
+    if (m_Rotate == NiMatrix3_IDENTITY && m_Translate == NiPoint3_ZERO)
         bResult = fabsf(m_fScale - 1.0f) <= 0.0001;
     return bResult;
 }

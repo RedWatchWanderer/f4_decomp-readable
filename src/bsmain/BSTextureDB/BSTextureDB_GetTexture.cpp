@@ -166,12 +166,12 @@ namespace BSResource
     };
 }
 
-extern BSResource::EntryDB<BSTextureDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_23;
+extern BSResource::EntryDB<BSTextureDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
 extern "C"
 {
     const char* BSResource_PrepareName(char* apOut, uint32_t auiSize, const char* apIn, const char* apPrefix);
-    BSResource::TextureEntry* BSResource_REntryCache_AcquireIfAvail_BSTextureDB(BSResource::TextureEntryCache* apCache, const BSResource::ID* apID);
+    BSResource::TextureEntry* BSResource_REntryCache_AcquireIfAvail_NiTexture(BSResource::TextureEntryCache* apCache, const BSResource::ID* apID);
 }
 
 inline const char* BSResource::PrepareName(char* apOut, uint32_t auiSize, const char* apIn, const char* apPrefix)
@@ -181,7 +181,7 @@ inline const char* BSResource::PrepareName(char* apOut, uint32_t auiSize, const 
 
 inline BSResource::TextureEntry* BSResource::TextureEntryCache::AcquireIfAvail(const ID& arID)
 {
-    return BSResource_REntryCache_AcquireIfAvail_BSTextureDB(this, &arID);
+    return BSResource_REntryCache_AcquireIfAvail_NiTexture(this, &arID);
 }
 
 // src: Holds the acquired cache entry until the lookup completes.
@@ -194,7 +194,7 @@ struct TextureHandle
     ~TextureHandle() throw() // Q14: Reference and cache operations do not propagate exceptions.
     {
         if (pEntry)
-            BSTSingletonSDMBase_pinstanceS_23->Release(pEntry);
+            BSTSingletonSDMBase_pinstanceS_BSTextureDB->Release(pEntry);
     }
 
     bool AcquireIfAvail(BSResource::EntryDB<BSTextureDB::DBTraits>* apDB, const BSResource::ID& arID) throw() // Q14: Reference and cache operations do not propagate exceptions.
@@ -214,7 +214,7 @@ bool BSTextureDB::GetTexture(const char* apName, NiPointer<NiTexture>& arTexture
     if (apName && *apName)
     {
         BSResource::PreparedName kName(apName, "textures\\");
-        BSResource::EntryDB<BSTextureDB::DBTraits>* pDB = BSTSingletonSDMBase_pinstanceS_23;
+        BSResource::EntryDB<BSTextureDB::DBTraits>* pDB = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
         TextureHandle kHandle;
         bFound = kHandle.AcquireIfAvail(pDB, BSResource::ID(kName));
         (bFound ? TextureReference(kHandle.pEntry->kData) : TextureReference()).CopyTo(arTexture);

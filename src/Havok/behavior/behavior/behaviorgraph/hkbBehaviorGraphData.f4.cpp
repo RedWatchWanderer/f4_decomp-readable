@@ -7,7 +7,7 @@
 
 // @f4 0x1419af5b0
 #pragma push_macro("HK_FORCE_INLINE")
-namespace ns_hkbBehaviorGraphData_ctor_void {
+namespace ns_hkbBehaviorGraphData_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
 #define HK_FORCE_INLINE __forceinline
 
@@ -98,7 +98,7 @@ hkbBehaviorGraphData::hkbBehaviorGraphData()
 {
     m_variableInitialValues = new hkbVariableValueSet();
 }
-}   // namespace ns_hkbBehaviorGraphData_ctor_void
+}   // namespace ns_hkbBehaviorGraphData_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
 // @f4 0x1419af6a0

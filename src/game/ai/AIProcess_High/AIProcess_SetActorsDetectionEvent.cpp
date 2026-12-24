@@ -6,14 +6,14 @@ extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
 extern float AITimer_fTimer;
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
-struct MemoryManager_140e37ec0 {
+struct LocalMemoryManager {
 };
 
-struct Result_140e37ec0 {
+struct LocalResult {
     uint32_t unk00;
     float unk04;
     float unk08;
@@ -22,10 +22,10 @@ struct Result_140e37ec0 {
     unsigned int unk14;
 
 
-    Result_140e37ec0() : unk10(0xff7fffff) {
+    LocalResult() : unk10(0xff7fffff) {
         unk14 = 0;
         unk00 = 0;
-        unk04 = NiPoint3_ZERO_2;
+        unk04 = NiPoint3_ZERO;
         unk08 = NiPoint3_ZERO_y;
         (&unk0c)[0] = NiPoint3_ZERO_z;
         unk10 = 0xff7fffff;
@@ -33,23 +33,23 @@ struct Result_140e37ec0 {
     }
 };
 
-struct Holder_140e37ec0 {
+struct Holder {
     uint8_t unk00[0x4b8];
-    Result_140e37ec0* result;
+    LocalResult* result;
 };
 
-struct Self_140e37ec0 {
+struct Self {
     uint8_t unk00[0x10];
-    Holder_140e37ec0* holder;
+    Holder* holder;
 };
 
-struct Arg3_140e37ec0 {
+struct Arg3 {
     float unk00;
     float unk04;
     float unk08;
 };
 
-struct Extra_140e37ec0 {
+struct Extra {
     uint8_t unk00[0x28];
     uint32_t unk28;
 };
@@ -66,20 +66,20 @@ inline void operator delete(void*, void*) {}
 
 
 // src: PC_PDB_2019 0x140e37ec0
-void AIProcess_SetActorsDetectionEvent(Self_140e37ec0* self, void* unused, Arg3_140e37ec0* arg3, uint32_t arg4, Extra_140e37ec0* arg5)
+void AIProcess_SetActorsDetectionEvent(Self* self, void* unused, Arg3* arg3, uint32_t arg4, Extra* arg5)
 {
-    Holder_140e37ec0* holder = self->holder;
+    Holder* holder = self->holder;
     if (holder == 0)
         return;
 
-    Result_140e37ec0* result = holder->result;
+    LocalResult* result = holder->result;
     if (result == 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
         void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x18, 0, false);
-        result = mem ? new (mem) Result_140e37ec0() : 0;
+        result = mem ? new (mem) LocalResult() : 0;
     }
 
     result->unk00 = arg4;

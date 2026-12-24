@@ -65,14 +65,14 @@ void* getVtablehkbMoveBoneAttachmentModifier()
 namespace ns_init_hkbMoveBoneAttachmentModifierClass {
 extern unsigned char hkbMoveBoneAttachmentModifierClass_Members[];
 extern unsigned char hkbMoveBoneAttachmentModifier_Default[];
-extern unsigned char hkbModifierClass_2[];
+extern unsigned char hkbModifierClass[];
 extern unsigned char hkbMoveBoneAttachmentModifierClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, void*, int64_t, int, int);
 
 void init_hkbMoveBoneAttachmentModifierClass()
 {
-    hkClass_ctor(hkbMoveBoneAttachmentModifierClass, "hkbMoveBoneAttachmentModifier", hkbModifierClass_2, 112, 0, 0, 0, 0, hkbMoveBoneAttachmentModifierClass_Members, 3, hkbMoveBoneAttachmentModifier_Default, 0, 0, 0);
+    hkClass_ctor(hkbMoveBoneAttachmentModifierClass, "hkbMoveBoneAttachmentModifier", hkbModifierClass, 112, 0, 0, 0, 0, hkbMoveBoneAttachmentModifierClass_Members, 3, hkbMoveBoneAttachmentModifier_Default, 0, 0, 0);
 }
 }   // namespace ns_init_hkbMoveBoneAttachmentModifierClass
 
@@ -90,14 +90,14 @@ struct hkTypeInfo
 };
 
 extern hkTypeInfo hkbMoveBoneAttachmentModifierTypeInfo;
-const void* getVtablehkbMoveBoneAttachmentModifier_hkbMoveBoneAttachmentModifierReflection();
+const void* getVtablehkbMoveBoneAttachmentModifier();
 void finishLoadedObjecthkbMoveBoneAttachmentModifier(void* object, int finishing);
 void cleanupLoadedObjecthkbMoveBoneAttachmentModifier(void* object);
 
 // src: string ("hkbMoveBoneAttachmentModifier" type info registration)
 void InitTypeInfo_hkbMoveBoneAttachmentModifier()
 {
-    const void* vtable = getVtablehkbMoveBoneAttachmentModifier_hkbMoveBoneAttachmentModifierReflection();
+    const void* vtable = getVtablehkbMoveBoneAttachmentModifier();
     hkbMoveBoneAttachmentModifierTypeInfo.typeName = "hkbMoveBoneAttachmentModifier";
     hkbMoveBoneAttachmentModifierTypeInfo.scopedName = "!hkbMoveBoneAttachmentModifier";
     hkbMoveBoneAttachmentModifierTypeInfo.finishLoadedObject = finishLoadedObjecthkbMoveBoneAttachmentModifier;

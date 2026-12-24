@@ -5,7 +5,7 @@
 #include <emmintrin.h>
 
 // @f4 0x141f81470
-namespace ns_hclCompressibleLinkConstraintSet_ctor_void {
+namespace ns_hclCompressibleLinkConstraintSet_ctor {
 // The class vtable.  src: RTTI (??_7hclCompressibleLinkConstraintSet@@6B@)
 extern "C" void* hclCompressibleLinkConstraintSet_vftable[];
 
@@ -31,7 +31,7 @@ hclCompressibleLinkConstraintSet* hclCompressibleLinkConstraintSet_ctor(hclCompr
     self->m_uField28 = 0;
     return self;
 }
-}   // namespace ns_hclCompressibleLinkConstraintSet_ctor_void
+}   // namespace ns_hclCompressibleLinkConstraintSet_ctor
 
 // @f4 0x141f814b0
 namespace ns_hclCompressibleLinkConstraintSet_spuSupported {

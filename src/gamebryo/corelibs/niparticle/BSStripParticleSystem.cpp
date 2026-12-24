@@ -60,7 +60,7 @@ void BSStripParticleSystem_IsEqual(void)
 }   // namespace ns_BSStripParticleSystem_IsEqual
 
 // @f4 0x141c62ac0
-namespace ns_BSStripParticleSystem_ctor_u_short_bool_u_short_float_float_bool_bool {
+namespace ns_BSStripParticleSystem_ctor_ushort {
 extern "C" {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -69,10 +69,10 @@ extern const unsigned char BSStripParticleSystem_vftable[];
 
 extern "C" void MemoryManager_UpdateInitState(void* aBuffer, void* aState);
 extern "C" void* MemoryManager_Allocate(void* aBuffer, unsigned __int64 aSize, unsigned int aAlign, bool aClear);
-extern "C" void* BSStripPSysData_ctor_u_short_bool_u_short_float_float_bool(void* aData, unsigned short aMaxParticles, bool aHasColors,
+extern "C" void* BSStripPSysData_ctor_ushort(void* aData, unsigned short aMaxParticles, bool aHasColors,
                               unsigned short aMaxSegments, float aStartCapSize, float aEndCapSize,
                               bool aDoZPrePass);
-extern "C" void NiParticleSystem_ctor_NiPSysData_bool(void* aSystem, void* aData, bool aWorldSpace);
+extern "C" void NiParticleSystem_ctor_NiPSysData(void* aSystem, void* aData, bool aWorldSpace);
 
 // BSStripParticleSystem::BSStripParticleSystem  // src: PDB 1.10.155
 void* BSStripParticleSystem__BSStripParticleSystem(void* aThis, unsigned short aMaxParticles, bool aHasColors,
@@ -84,14 +84,14 @@ void* BSStripParticleSystem__BSStripParticleSystem(void* aThis, unsigned short a
 
     void* data = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xd0, 0, false);
     if (data != nullptr)
-        data = BSStripPSysData_ctor_u_short_bool_u_short_float_float_bool(data, aMaxParticles, aHasColors, aMaxSegments,
+        data = BSStripPSysData_ctor_ushort(data, aMaxParticles, aHasColors, aMaxSegments,
                              aStartCapSize, aEndCapSize, aDoZPrePass);
 
-    NiParticleSystem_ctor_NiPSysData_bool(aThis, data, aWorldSpace);
+    NiParticleSystem_ctor_NiPSysData(aThis, data, aWorldSpace);
     *(void**)aThis = (void*)&BSStripParticleSystem_vftable;
     return aThis;
 }
-}   // namespace ns_BSStripParticleSystem_ctor_u_short_bool_u_short_float_float_bool_bool
+}   // namespace ns_BSStripParticleSystem_ctor_ushort
 
 // @f4 0x141c62b90
 namespace ns_BSStripParticleSystem_OnVisible {
@@ -105,7 +105,7 @@ void BSStripParticleSystem_OnVisible(void)
 }   // namespace ns_BSStripParticleSystem_OnVisible
 
 // @f4 0x141c62ba0
-namespace ns_BSStripParticleSystem_ctor_void {
+namespace ns_BSStripParticleSystem_ctor {
 struct Object
 {
 	void** pVtable;
@@ -113,16 +113,16 @@ struct Object
 	unsigned char uiValue;
 };
 extern void* BSStripParticleSystem_vftable[];
-void NiParticleSystem_ctor_void(Object* apThis);
+void NiParticleSystem_ctor(Object* apThis);
 
 Object* BSStripParticleSystem_ctor(Object* apThis)
 {
-	NiParticleSystem_ctor_void(apThis);
+	NiParticleSystem_ctor(apThis);
 	apThis->pVtable = BSStripParticleSystem_vftable;
 	apThis->uiValue = 2;
 	return apThis;
 }
-}   // namespace ns_BSStripParticleSystem_ctor_void
+}   // namespace ns_BSStripParticleSystem_ctor
 
 // @f4 0x141c62bd0
 namespace ns_CreateNS_BSStripParticleSystem_Create {
@@ -138,12 +138,12 @@ void CreateNS_BSStripParticleSystem_Create(void)
 
 // @f4 0x141c62be0
 namespace ns_BSStripParticleSystem_dtor {
-// BSStripParticleSystem_dtor: runs NiTPointerListBase_RemoveAll_NiParticleSystem on its part at +0x170, then NiParticles_dtor on itself.
+// BSStripParticleSystem_dtor: runs NiTPointerListBase_RemoveAll_NiPSysModifier on its part at +0x170, then NiParticles_dtor on itself.
 // src: reasoned (name unknown)
 struct Inner {
     uint64_t unk00;  // 00
 
-    void NiTPointerListBase_RemoveAll_NiParticleSystem();
+    void NiTPointerListBase_RemoveAll_NiPSysModifier();
 };
 
 struct Object {
@@ -201,7 +201,7 @@ struct Object {
 
 void Object::BSStripParticleSystem_dtor()
 {
-    part.NiTPointerListBase_RemoveAll_NiParticleSystem();
+    part.NiTPointerListBase_RemoveAll_NiPSysModifier();
     NiParticles_dtor();
 }
 }   // namespace ns_BSStripParticleSystem_dtor
@@ -221,11 +221,11 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_Deallocate(void*, void*, unsigned char);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* NiParticles_dtor(void*);
-void* NiTPointerListBase_RemoveAll_NiParticleSystem(void*, int);
+void* NiTPointerListBase_RemoveAll_NiPSysModifier(void*, int);
 
 void* BSStripParticleSystem_scalar_deleting_dtor(Object* apArg1, int apArg2)
 {
-    NiTPointerListBase_RemoveAll_NiParticleSystem(&apArg1->m170, apArg2);
+    NiTPointerListBase_RemoveAll_NiPSysModifier(&apArg1->m170, apArg2);
     NiParticles_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {

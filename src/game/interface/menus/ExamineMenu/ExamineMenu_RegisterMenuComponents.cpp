@@ -410,7 +410,7 @@ public:
 };
 
 // UltraLegendaryObject_DO (src: PDB 1.10.155), a default object the shared map does not name
-extern BGSDefaultObject UltraLegendaryObject_DO_2;
+extern BGSDefaultObject UltraLegendaryObject_DO;
 
 // src: PDB 1.10.155 (member)
 class BGSInventoryItem
@@ -764,7 +764,7 @@ void ExamineMenu::RegisterMenuComponents(const Scaleform::GFx::FunctionHandler::
         {
             TESObjectMISC* pMiscItem = pItem->cFormType == 35 ? static_cast<TESObjectMISC*>(pItem) : 0;  // 35: the miscellaneous item form type
 
-            UIUtils::PlayMenuSound(pMiscItem && pMiscItem->HasKeyword(static_cast<BGSKeyword*>(UltraLegendaryObject_DO_2.QForm()), 0) ? "UILegendaryUltraItem" : "UILegendaryItem");
+            UIUtils::PlayMenuSound(pMiscItem && pMiscItem->HasKeyword(static_cast<BGSKeyword*>(UltraLegendaryObject_DO.QForm()), 0) ? "UILegendaryUltraItem" : "UILegendaryItem");
             BGSMessage* pMessage = BGSFeaturedItemMessage::GetFeaturedItemMessage(pItem);
             if (pMessage && pMessage->SWFFile.QLength())
             {

@@ -42,7 +42,7 @@ public:
     unsigned int uiCounter;
 };
 
-extern unsigned char BSResource_REntryCache_deadbeef_11[4];
+extern unsigned char BSResource_REntryCache_deadbeef_BGSTerrainChunk[4];
 
 class BGSTerrainChunk;
 
@@ -156,7 +156,7 @@ namespace BSResource
         {
             // The function-local static deadbeef (four bytes, DE AD BE EF), read through its placeholder because the
             // checker cannot bind it. src: PDB 1.10.155 (the static's name)
-            return reinterpret_cast<BGSTerrainChunkEntry*>(BSResource_REntryCache_deadbeef_11);
+            return reinterpret_cast<BGSTerrainChunkEntry*>(BSResource_REntryCache_deadbeef_BGSTerrainChunk);
         }
         void ReleaseWriteCtrl()
         {

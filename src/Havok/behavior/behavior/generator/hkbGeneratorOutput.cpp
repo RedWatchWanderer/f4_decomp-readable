@@ -8,7 +8,7 @@
 #include "havok_base.h"
 
 // @f4 0x14187d7e0
-namespace ns_hkbGeneratorOutput_ctor_void {
+namespace ns_hkbGeneratorOutput_ctor {
 struct AllocHeader;
 
 struct Handle
@@ -23,7 +23,7 @@ uint32_t hkbGeneratorOutputUtils_computeTrackBufferSizeBytes(int count, const ui
 AllocHeader* hkMemoryRouter_easyAlloc(void*,uint32_t);
 void hkbGeneratorOutputUtils_initTracks(uint32_t handle, int count, const uint32_t* desc, void* ptr);
 
-Handle* hkbGeneratorOutput_ctor_void(Handle* handle)
+Handle* hkbGeneratorOutput_ctor(Handle* handle)
 {
     handle->ptr = 0;
     handle->flag = 1;
@@ -44,10 +44,10 @@ Handle* hkbGeneratorOutput_ctor_void(Handle* handle)
 
     return handle;
 }
-}   // namespace ns_hkbGeneratorOutput_ctor_void
+}   // namespace ns_hkbGeneratorOutput_ctor
 
 // @f4 0x14187d870
-namespace ns_hkbGeneratorOutput_ctor_hkbGeneratorOutput_OutputSetup {
+namespace ns_hkbGeneratorOutput_ctor_OutputSetup {
 class hkBitField {
     hkArray<hkUint32> m_words;
     int m_numBits;
@@ -91,7 +91,7 @@ hkbGeneratorOutput::hkbGeneratorOutput(const OutputSetup& setup) : m_deleteTrack
     hkbGeneratorOutputUtils::initTracks(bytes, setup.m_numTracks, infos, m_tracks);
     hkDeallocateStack(infos, count);
 }
-}   // namespace ns_hkbGeneratorOutput_ctor_hkbGeneratorOutput_OutputSetup
+}   // namespace ns_hkbGeneratorOutput_ctor_OutputSetup
 
 // @f4 0x14187d9b0
 namespace ns_hkbGeneratorOutput_ctor_int {

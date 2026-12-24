@@ -116,49 +116,49 @@ uint32_t BSDFLightShaderPixelConstants_GetSize(uint32_t auiType, uint8_t aucFlag
 
 // @f4 0x1428dbb70
 namespace ns_BSDFLightShaderSamplers_GetString {
-extern unsigned char string_3549[];
-extern unsigned char string_3481[];
-extern unsigned char string_3550[];
-extern unsigned char string_3475[];
-extern unsigned char string_3551[];
-extern unsigned char string_3552[];
-extern unsigned char string_3553[];
-extern unsigned char string_3554[];
-extern unsigned char string_3555[];
-extern unsigned char string_3556[];
+extern unsigned char str_DiffuseAlbedoSpecPowSampler[];
+extern unsigned char str_NormalSampler[];
+extern unsigned char str_AmbientMatIDSampler[];
+extern unsigned char str_DepthSampler[];
+extern unsigned char str_ShadowMapSampler[];
+extern unsigned char str_ShadowMapCompSampler[];
+extern unsigned char str_AOSampler[];
+extern unsigned char str_GoboSampler[];
+extern unsigned char str_HDRLuminance[];
+extern unsigned char str_Add_your_constant_to_BSDFLightShaderSamp[];
 
 uint32_t BSDFLightShaderSamplers_GetString(uint64_t arg1)
 {
     switch (static_cast<uint32_t>(arg1)) {
     case 0: {
-        return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(string_3549));
+        return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(str_DiffuseAlbedoSpecPowSampler));
     }
     case 1: {
-        return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(string_3481));
+        return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(str_NormalSampler));
     }
     case 2: {
-        return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(string_3550));
+        return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(str_AmbientMatIDSampler));
     }
     case 3: {
-        return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(string_3475));
+        return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(str_DepthSampler));
     }
     case 4: {
-        return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(string_3551));
+        return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(str_ShadowMapSampler));
     }
     case 5: {
-        return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(string_3552));
+        return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(str_ShadowMapCompSampler));
     }
     case 6: {
-        return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(string_3553));
+        return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(str_AOSampler));
     }
     case 7: {
-        return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(string_3554));
+        return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(str_GoboSampler));
     }
     case 8: {
-        return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(string_3555));
+        return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(str_HDRLuminance));
     }
     default: {
-        return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(string_3556));
+        return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(str_Add_your_constant_to_BSDFLightShaderSamp));
     }
     }
 }

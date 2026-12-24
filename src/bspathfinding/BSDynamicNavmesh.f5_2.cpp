@@ -1,365 +1,395 @@
 // Functions of bspathfinding/BSDynamicNavmesh in the original source (src: PDB 1.10.155).
-#define BSSCRAPARRAY_SPECIAL_MEMBERS
-#define BSTARRAY_SPECIAL_MEMBERS
-#define NIPOINT3A_SPECIAL_MEMBERS
-#define NIPOINT3COPY_SPECIAL_MEMBERS
-#define NIPOINT3OPS_SPECIAL_MEMBERS
-#define NIPOINT3_SPECIAL_MEMBERS
-#define NIPOINT4_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
-#include "MemoryManager.h"
+#include "BaseFormComponent.h"
 #include "NiPoint3.h"
-#include "NiPoint3A.h"
-#include "NiPoint4.h"
-#include "NiMatrix3.h"
-#include "NiTransform.h"
-#include "NiRefObject.h"
-#include "NiPointer.h"
-#include "BSIntrusiveRefCounted.h"
-#include <math.h>
+#include "TESForm.h"
 #include <float.h>
-#include <new>
+#include <intrin.h>
 
-// @f4 0x1424d8bf0
-#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-#pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
-#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
-#pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
-#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-#pragma push_macro("NIPOINT4_SPECIAL_MEMBERS")
-namespace ns_DynamicNavmesh_CreateObstaclesForNavmeshUndercut {
-#define BSTARRAY_SPECIAL_MEMBERS
-#define BSSCRAPARRAY_SPECIAL_MEMBERS
-#define NIPOINT3_SPECIAL_MEMBERS
-#define NIPOINT3COPY_SPECIAL_MEMBERS
-#define NIPOINT3OPS_SPECIAL_MEMBERS
-#define NIPOINT3A_SPECIAL_MEMBERS
-#define NIPOINT4_SPECIAL_MEMBERS
+// @f4 0x1424dfe70
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+namespace ns_BreakNavmeshAlongCellBoundaries {
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 
-// src: PC_PDB_2019 (BSTArray<T, Allocator>; the members used here)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
+extern float real_3f800000; // src: PDB 1.10.155 0x142c48d60
+
+// src: PDB 1.10.155 (base, IncRef and DecRef)
+struct BSIntrusiveRefCounted
 {
-public:
-    class iterator
-    {
-    public:
-        iterator(T* apItem) : pItem(apItem) {}
-        bool operator!=(const iterator& aRhs) const { return pItem != aRhs.pItem; }
-        iterator& operator++() { ++pItem; return *this; }
-        T& operator*() const { return *pItem; }
+    unsigned int IncRef() { return _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
+    unsigned int DecRef() { return _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)); }
 
-        T* pItem;
-    };
-
-    iterator begin() { return iterator(size == 0 ? 0 : static_cast<T*>(this->data)); }
-    iterator end() { return iterator(size == 0 ? 0 : static_cast<T*>(this->data) + size); }
-
-    T& operator[](uint32_t auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
-
-    uint32_t Add(const T& aItem)
-    {
-        uint32_t uiIndex = AddUninitialized(BSTArrayAllocatorFunctor<Allocator>(this), this->capacity, sizeof(T));
-        if (uiIndex != static_cast<uint32_t>(-1))
-            new (&(*this)[uiIndex]) T(aItem);
-        return uiIndex;
-    }
+    unsigned int uiRefCount;
 };
 
-// src: PC_PDB_2019 (BSScrapArray<T>)
+// src: PDB 1.10.155 (Acquire and Release with their parameter): the count is the object's reference-counted base
 template <class T>
-class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
+struct BSTSmartPointerIntrusiveRefCount
 {
-public:
-    ~BSScrapArray()
+    static T* Acquire(T* apPtr)
     {
-        if (this->data)
-        {
-            this->Deallocate();
-            this->size = 0;
-        }
+        if (apPtr) static_cast<BSIntrusiveRefCounted*>(apPtr)->IncRef();
+        return apPtr;
+    }
+
+    static void Release(T* apPtr)
+    {
+        if (apPtr && static_cast<BSIntrusiveRefCounted*>(apPtr)->DecRef() == 0)
+            delete apPtr;
     }
 };
 
-struct BSTSmartPointerIntrusiveRefCount;
-
-// src: PC_PDB_2019 (BSTSmartPointer<T, RefManager>)
-template <class T, class RefManager>
+// src: PDB 1.10.155 (member, the constructors, the destructor, the dereference and the arrow): the count is the
+// object's reference-counted base
+template <class T, template <class> class RefCountPolicy>
 class BSTSmartPointer
 {
 public:
+    BSTSmartPointer();
+    BSTSmartPointer(const BSTSmartPointer& arspOther);
+    ~BSTSmartPointer();
+
+    T& operator*() const { return *pPtr; }
     T* operator->() const { return pPtr; }
-    operator T*() const { return pPtr; }
 
     T* pPtr;
 };
 
-// src: PC_PDB_2019 (BSNavmeshVertex)
+// src: PDB 1.10.155 (member, the constructors, the destructor, the conversion and the dereference)
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer();
+    NiPointer(T* apObject);
+    ~NiPointer();
+
+    operator T*() const;
+    T* operator->() const;
+
+    T* m_pObject;
+};
+
+// src: PDB 1.10.155 (class template BSTArrayIterator: the pointer member, the pointer constructor, the
+// destructor, the comparison, the dereference and the increment)
+template <class T>
+class BSTArrayIterator
+{
+    template <class TElement, class TArrayAllocator>
+    friend class BSTArray;
+
+public:
+    ~BSTArrayIterator() {}
+
+    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
+    T& operator*() const { return *pCurrent; }
+    BSTArrayIterator& operator++()
+    {
+        ++pCurrent;
+        return *this;
+    }
+
+protected:
+    BSTArrayIterator(T* apItem) : pCurrent(apItem) {}
+
+    T* pCurrent;
+};
+
+// src: PDB 1.10.155 (class template BSTArrayConstIterator: the pointer member, the pointer constructor, the
+// destructor, the comparison, the dereference and the increment)
+template <class T>
+class BSTArrayConstIterator
+{
+    template <class TElement, class TArrayAllocator>
+    friend class BSTArray;
+
+public:
+    ~BSTArrayConstIterator() {}
+
+    bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent != arOther.pCurrent; }
+    const T& operator*() const { return *pCurrent; }
+    BSTArrayConstIterator& operator++()
+    {
+        ++pCurrent;
+        return *this;
+    }
+
+protected:
+    BSTArrayConstIterator(const T* apItem) : pCurrent(apItem) {}
+
+    const T* pCurrent;
+};
+
+// src: PDB 1.10.155 (class BSTArray over the kit's allocator and base: the constructor, the destructor, begin and end)
+template <class T, class TAllocator>
+class BSTArray : protected TAllocator, public BSTArrayBase
+{
+public:
+    BSTArray();
+    ~BSTArray();
+
+    BSTArrayIterator<T> begin() { return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(this->QBuffer())); }
+    BSTArrayIterator<T> end() { return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(this->QBuffer()) + size); }
+
+    BSTArrayConstIterator<T> begin() const;
+    BSTArrayConstIterator<T> end() const;
+
+    T& operator[](unsigned int aiIndex) { return static_cast<T*>(this->QBuffer())[aiIndex]; }
+    const T& operator[](unsigned int aiIndex) const;
+};
+
+// src: PDB 1.10.155 (class BSScrapArray: base BSTArray over the scrap allocator)
+template <class T>
+class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
+{
+};
+
+class BSPathingCell;
+class BSNavmeshInfo;
+class BSNavmeshCoverEdge;
+class BSNavmeshObstacleUndoData;
+struct BSNavmeshEdgeExtraInfo;
+struct BSNavmeshClosedDoorInfo;
+struct BSNavmeshTriangleDoorPortal;
+struct BSNavmeshWaypoint;
+class TESObjectCELL;
+
+// src: PDB 1.10.155 (the constructor, members at their offsets, the size, 0x30)
+struct BSNavmeshGrid
+{
+    BSNavmeshGrid();
+
+    unsigned int iGridSize;
+    float fColumnSectionLen;
+    float fRowSectionLen;
+    NiPoint3 GridBoundsMin;
+    NiPoint3 GridBoundsMax;
+    BSTArray<unsigned short, BSTArrayHeapAllocator>* GridData;
+};
+
+// src: PDB 1.10.155 (member at its offset, the size, 0xc)
 struct BSNavmeshVertex
 {
     NiPoint3 Location;
 };
 
-struct BSNavmeshTriangle;
+// src: PDB 1.10.155 (static member, members at their offsets, GetFlag with its parameter, the size, 0x18)
+struct BSNavmeshTriangle
+{
+    bool GetFlag(unsigned int aFlag) const { return (TriangleFlags >> aFlag) & 1; }
 
-// src: PC_PDB_2019 (BSNavmesh): Vertices at 0x10, Triangles at 0x28
+    static float fMinHeightS;
+
+    unsigned short Vertices[3];
+    unsigned short Triangles[3];
+    float fHeight;
+    unsigned int TriangleFlags;
+    unsigned char ucTraversalFlags;
+};
+
+// src: PDB 1.10.155 (base, the destructor, the constructor, virtual slot 1, GetTriangleCount, GetVertex and
+// GetTriangle_Safe with their parameters, ClearDisabledTriangleLinks, LinkAdjacentTriangleEdges and ClipByPlane
+// with its parameters, the members at their offsets and the size, 0x208; the maps are gaps named by their offset)
 class BSNavmesh : public BSIntrusiveRefCounted
 {
 public:
+    struct DisabledLink;
+
+    BSNavmesh();
+
     virtual ~BSNavmesh();
+    virtual unsigned int QNavmeshID() const = 0;
 
-    BSTArray<BSNavmeshVertex, BSTArrayHeapAllocator> Vertices;      // 0x10
-    BSTArray<BSNavmeshTriangle, BSTArrayHeapAllocator> Triangles;   // 0x28
+    unsigned int GetTriangleCount() const { return Triangles.size; }
+    BSNavmeshVertex* GetVertex(unsigned short asVertexIndex);
+    BSNavmeshTriangle* GetTriangle_Safe(unsigned short asTriangleIndex);
+    void ClearDisabledTriangleLinks();
+    void LinkAdjacentTriangleEdges();
+    void ClipByPlane(const NiPoint3& arPlaneNormal, const float afPlaneDistance, const float afVertWeldDistance);
+
+    BSTArray<BSNavmeshVertex, BSTArrayHeapAllocator> Vertices;
+    BSTArray<BSNavmeshTriangle, BSTArrayHeapAllocator> Triangles;
+    BSTArray<BSNavmeshEdgeExtraInfo, BSTArrayHeapAllocator> ExtraEdgeInfo;
+    BSTArray<BSNavmeshTriangleDoorPortal, BSTArrayHeapAllocator> DoorPortals;
+    BSTArray<BSNavmeshClosedDoorInfo, BSTArrayHeapAllocator> ClosedDoors;
+    BSTArray<BSNavmeshCoverEdge, BSTArrayHeapAllocator> CoverArray;
+    unsigned char unknown0a0[0x30];
+    BSNavmeshGrid MeshGrid;
+    BSTArray<NiPointer<BSNavmeshObstacleUndoData>, BSTArrayHeapAllocator> Obstacles;
+    unsigned char unknown118[0x8];
+    BSTArray<unsigned short, BSTArrayHeapAllocator> ObstaclePOVs;
+    unsigned char unknown138[0x90];
+    BSTArray<BSNavmesh::DisabledLink, BSTArrayHeapAllocator> DisabledLinksA;
+    BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount> spParentCell;
+    BSNavmeshInfo* pNavmeshInfo;
+    BSTArray<BSNavmeshWaypoint, BSTArrayHeapAllocator> WaypointsA;
 };
 
-// src: PC_PDB_2019 (NavMesh: the form, its cell link, then the navmesh at 0x28)
-class NavMeshFormPart
+// src: PDB 1.10.155 (the destructor, virtual slot 1, the size, 0x8)
+class TESChildCell
 {
 public:
-    virtual ~NavMeshFormPart();
-
-    uint64_t unk08;   // meaning unknown
-    uint64_t unk10;   // meaning unknown
-    uint64_t unk18;   // meaning unknown
+    virtual ~TESChildCell();
+    virtual TESObjectCELL* GetSaveParentCell() const = 0;
 };
 
-class NavMeshCellPart
+// src: PDB 1.10.155 (bases, the destructor, the constructor, the overrides declared, the size, 0x230)
+class NavMesh : public TESForm, public TESChildCell, public BSNavmesh
 {
 public:
-    virtual ~NavMeshCellPart();
+    NavMesh();
+
+    virtual ~NavMesh();
+    virtual void Save();
+    virtual bool SavesBefore(TESForm* apForm);
+    virtual bool SavesBefore(FORM* apGroupFORM);
+    virtual void ProcessBeforeSave();
+    virtual TESObjectCELL* GetSaveParentCell() const;
+    virtual unsigned int QNavmeshID() const;
+
+    // src: PDB 1.10.155 0x14073dab0 (NavMesh::GetParentCell)
+    TESObjectCELL* GetParentCell() const;
 };
 
-class NavMesh : public NavMeshFormPart, public NavMeshCellPart, public BSNavmesh
-{
-};
-
-class bhkNPCollisionObject;
-class BSNavmeshObstacleCoverData;
-
-// src: PC_PDB_2019 (BSNavmeshObstacleData, 336 bytes): the members used here
-class BSNavmeshObstacleData : public NiRefObject
+// src: PDB 1.10.155 (base class TESFullName: base, virtual slots 7 to 8 in descending slot order, the overrides
+// declared, static members, the size, 0x10, the gap named by its offset)
+class TESFullName : public BaseFormComponent
 {
 public:
-    BSNavmeshObstacleData();
+    virtual unsigned int GetFullNameLength() const;
+    virtual const char* GetFullName() const;
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
 
-    bhkNPCollisionObject* pColObj;              // 0x10
-    BSNavmeshObstacleCoverData* spCoverData;    // 0x18
-    NiPoint3A Center;                           // 0x20
-    NiPoint4 unk30;                             // meaning unknown
-    NiPoint4 unk40;                             // meaning unknown
-    NiPoint4 unk50;                             // meaning unknown
-    NiPoint4 unk60;                             // meaning unknown
-    NiMatrix3 Orientation;                      // 0x70
-    NiPoint4 unkA0;                             // meaning unknown
-    NiPoint4 unkB0;                             // meaning unknown
-    NiPoint3A BoxMin;                           // 0xc0
-    NiPoint3A BoxMax;                           // 0xd0
-    NiPoint3A aabbMin;                          // 0xe0
-    NiPoint3A aabbMax;                          // 0xf0
-    NiPoint4 unk100;                            // meaning unknown
-    NiPoint4 unk110;                            // meaning unknown
-    NiPoint4 unk120;                            // meaning unknown
-    NiPoint4 unk130;                            // meaning unknown
-    NiPoint4 unk140;                            // meaning unknown
+    static const unsigned int uiComponentType;
+
+    unsigned char unknown008[0x8];
 };
 
-namespace BSNavmeshMath
-{
-// src: PC_PDB_2019 (BSNavmeshMath::OrientedBoundingBox)
-class OrientedBoundingBox
+class BSNonReentrantSpinLock;
+class GameSettingCollection;
+class TESWorldSpace;
+template <class TPointee, class THandleBase> class BSPointerHandle;
+template <class T0> class BSSimpleList;
+template <int I0, int I1> class BSUntypedPointerHandle;
+template <class T0> class SettingT;
+class TESObjectREFR;
+
+// src: PDB 1.10.155 (bases, the constructor, methods GetDataX and GetDataY, the member at its offset, static
+// members, the size, 0xf0, gaps named by their offset)
+class TESObjectCELL : public TESForm, public TESFullName
 {
 public:
-    NiTransform Transform;
-    NiPoint3 Min;
-    NiPoint3 Max;
+    TESObjectCELL();
+
+    int GetDataX() const;
+    int GetDataY() const;
+
+    static const unsigned int uiTypeID;
+    static const TESObjectCELL* pOptWorldSearchCell;
+    static TESWorldSpace* pOptWorldFound;
+    static int iNodeCullFlags;
+    static SettingT<GameSettingCollection> sDefaultCellName;
+    static SettingT<GameSettingCollection> fSeenDataUpdateRadius;
+    static SettingT<GameSettingCollection> iHoursToClearCorpses;
+    static SettingT<GameSettingCollection> iHoursToRespawnCell;
+    static SettingT<GameSettingCollection> iHoursToRespawnCellCleared;
+    static SettingT<GameSettingCollection> fSkyCellRefProcessDistanceMult;
+    static SettingT<GameSettingCollection> sDefaultInteriorCubeMapName;
+    static float fLodFadeTime;
+    static float fLodFadeThreshold;
+    static float fLodFadeInThreshold;
+    static float fLodFadeOutThreshold;
+    static bool bLoadingTempData;
+    static BSSimpleList<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > > AutoWaterReflectList;
+    static BSNonReentrantSpinLock AutoWaterListLock;
+    static const unsigned int uiMAX_CELL_NAME_LENGTH;
+    static const unsigned int sMaxHeightXYGranularity;
+
+    unsigned char unknown030[0x10];
+    unsigned short sCellFlags;
+    unsigned char unknown042[0xae];
 };
 
-// src: PC_PDB_2019 (BSNavmeshMath::AxisAlignedBoundingBox)
-class AxisAlignedBoundingBox
+namespace
 {
-public:
-    AxisAlignedBoundingBox(const OrientedBoundingBox& arOBB);
+    // src: PC_PDB_2019 0x1424df6b0
+    void PartitionNavmeshInCells(BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount>& arspNavmesh,
+                                  BSScrapArray<BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount> >& arOutNewNavmeshesA);
 
-    NiPoint3 Min;
-    NiPoint3 Max;
-};
-}
+    // src: PC_PDB_2019 0x1424deee0
+    void DisableTriangle(BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount>& arspNavmesh, const unsigned short ausTriIndex);
 
-inline void CopyTransform(NiTransform& kDest, const NiTransform& kSrc)
-{
-    for (int r = 0; r < 3; ++r)
+    // src: PC_PDB_2019 0x1424df160
+    void LinkCrossCellTriangleEdges(BSScrapArray<BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount> >& arspNavmeshes);
+
+    // src: PC_PDB_2019 0x1424dfe70
+    void BreakNavmeshAlongCellBoundaries(BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount>& arspNavmesh,
+                                          BSScrapArray<BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount> >& arOutNewNavmeshesA)
     {
-        kDest.m_Rotate.m_pEntry[r].v.x = kSrc.m_Rotate.m_pEntry[r].v.x;
-        kDest.m_Rotate.m_pEntry[r].v.y = kSrc.m_Rotate.m_pEntry[r].v.y;
-        kDest.m_Rotate.m_pEntry[r].v.z = kSrc.m_Rotate.m_pEntry[r].v.z;
-        kDest.m_Rotate.m_pEntry[r].v.w = kSrc.m_Rotate.m_pEntry[r].v.w;
-    }
-    kDest.m_Translate.x = kSrc.m_Translate.x;
-    kDest.m_Translate.y = kSrc.m_Translate.y;
-    kDest.m_Translate.z = kSrc.m_Translate.z;
-    kDest.m_fScale = kSrc.m_fScale;
-}
+        PartitionNavmeshInCells(arspNavmesh, arOutNewNavmeshesA);
 
-class DynamicNavmesh
-{
-public:
-    struct NavmeshPartition
-    {
-        NiPoint3 Normal;
-        NiPoint3 MinPos;
-        NiPoint3 MaxPos;
-    };
-
-private:
-    void PartitionNavmeshByNormal(const BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount>& arspNavmesh, float afMinDot, BSScrapArray<NavmeshPartition>& arPartitionsA);
-    void CreateObstaclesForNavmeshUndercut(const BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount>& arspNavmesh, const NiTransform& arTransform, BSTArray<NiPointer<BSNavmeshObstacleData>, BSTArrayHeapAllocator>& arOUTUndercutObstaclesA);
-};
-
-// src: PC_PDB_2019 0x1424d8bf0
-void DynamicNavmesh::CreateObstaclesForNavmeshUndercut(const BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount>& arspNavmesh, const NiTransform& arTransform, BSTArray<NiPointer<BSNavmeshObstacleData>, BSTArrayHeapAllocator>& arOUTUndercutObstaclesA)
-{
-    if (!arspNavmesh || arspNavmesh->Triangles.size <= 0)
-        return;
-
-    BSScrapArray<NavmeshPartition> partitions;
-    PartitionNavmeshByNormal(arspNavmesh, 0.96592581f, partitions);
-
-    for (NavmeshPartition& kPartition : partitions)
-    {
-        NiPoint3 kExtent = kPartition.MaxPos - kPartition.MinPos;
-        NiPoint3 kAlongX(0.0f, 1.0f, 0.0f);
-        NiPoint3 kAlongY(1.0f, 0.0f, 0.0f);
-        float fAlongX = fabsf(-kPartition.Normal.Cross(kAlongX).z);
-        float fAlongY = fabsf(-kPartition.Normal.Cross(kAlongY).z);
-
-        int iSlices = static_cast<int>(ceilf((fAlongX >= fAlongY ? kExtent.x * fAlongX : kExtent.y * fAlongY) * 0.03125f));
-        if (iSlices < 1)
-            iSlices = 1;
-        float fStep = 1.0f / static_cast<float>(iSlices);
-        float fStepX = fStep * kExtent.x;
-        float fStepY = fStep * kExtent.y;
-
-        int iCreated = 0;
-        for (int i = 0; i < iSlices; ++i)
+        for (BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount>& spNavmesh : arOutNewNavmeshesA)
         {
-            NiPoint3 kMin, kMax;
-            if (fAlongX >= fAlongY)
-            {
-                kMin.y = kPartition.MinPos.y;
-                kMax.y = kPartition.MaxPos.y;
-                kMin.x = static_cast<float>(i) * fStepX + kPartition.MinPos.x;
-                kMax.x = kMin.x + fStepX;
-            }
-            else
-            {
-                kMin.x = kPartition.MinPos.x;
-                kMax.x = kPartition.MaxPos.x;
-                kMin.y = static_cast<float>(i) * fStepY + kPartition.MinPos.y;
-                kMax.y = kMin.y + fStepY;
-            }
+            TESObjectCELL* pCell = spNavmesh->GetParentCell();
+            if (!pCell || (pCell->sCellFlags & 1))
+                continue;
 
-            kMin.z = FLT_MAX;
-            kMax.z = -FLT_MAX;
-            bool bFound = false;
-            for (BSNavmeshVertex& kVert : arspNavmesh->Vertices)
+            float fCellX = static_cast<float>(pCell->GetDataX() << 12);
+            float fCellY = static_cast<float>(pCell->GetDataY() << 12);
+
+            float fMaxX = fCellX + 4096.0f; // Q14: the cell's maximum x bound, kept for the bytes (the PDB lists no such local); 837 B with the named bounds, 869 B with the bound expressions written inline at each compare
+            float fMaxY = fCellY + 4096.0f; // Q14: the cell's maximum y bound, kept for the bytes (the PDB lists no such local); see the maximum x bound: the two are measured together
+
+            float fclipDistances[4];
+            NiPoint3 clipNormals[4] = { { -1.0f, 0.0f, 0.0f }, { 1.0f, 0.0f, 0.0f }, { 0.0f, -1.0f, 0.0f }, { 0.0f, 1.0f, 0.0f } };
+
+            fclipDistances[0] = -fCellX;
+            fclipDistances[1] = fMaxX;
+            fclipDistances[2] = -fCellY;
+            fclipDistances[3] = fMaxY;
+
+            for (unsigned int uiClipIndex = 0; uiClipIndex < 4; ++uiClipIndex)
+                spNavmesh->ClipByPlane(clipNormals[uiClipIndex], fclipDistances[uiClipIndex], real_3f800000);
+
+            fMaxX += real_3f800000;
+            fMaxY += real_3f800000;
+            fCellX -= real_3f800000;
+            fCellY -= real_3f800000;
+
+            unsigned short usTriangleCount = static_cast<unsigned short>(spNavmesh->GetTriangleCount());
+            for (unsigned short usTriangleIndex = 0; usTriangleIndex < usTriangleCount; ++usTriangleIndex)
             {
-                const NiPoint3& kVertex = kVert.Location;
-                if (kVertex.x >= kMin.x && kVertex.x <= kMax.x && kVertex.y >= kMin.y && kVertex.y <= kMax.y)
+                BSNavmeshTriangle* pTriangle = &spNavmesh->Triangles[usTriangleIndex];
+                if (!pTriangle || pTriangle->GetFlag(5))
+                    continue;
+
+                for (unsigned int uiVertexIndex = 0; uiVertexIndex < 3; ++uiVertexIndex)
                 {
-                    if (kVertex.y == kMin.z) { if (kMin.z >= kVertex.z) kMin.z = kVertex.z; }
-                    else { if (kMin.z >= kVertex.z) kMin.z = kVertex.z; }
-                    kMax.z = kVertex.z;
-                    bFound = true;
+                    BSNavmeshVertex* pVertex = &spNavmesh->Vertices[pTriangle->Vertices[uiVertexIndex]];
+                    if (pVertex &&
+                        (pVertex->Location.x > fMaxX || pVertex->Location.x < fCellX ||
+                         pVertex->Location.y > fMaxY || pVertex->Location.y < fCellY ||
+                         pVertex->Location.z > FLT_MAX || pVertex->Location.z < -FLT_MAX))
+                    {
+                        DisableTriangle(spNavmesh, usTriangleIndex);
+                        break;
+                    }
                 }
-            }
-
-            if (bFound)
-            {
-                if (iCreated > 0)
-                {
-                    BSNavmeshObstacleData* pLast = arOUTUndercutObstaclesA[arOUTUndercutObstaclesA.size - 1];
-                    if (pLast->BoxMin.z > kMax.z)
-                        kMax.z = pLast->BoxMin.z;
-                    else if (pLast->BoxMax.z < kMin.z)
-                        kMin.z = pLast->BoxMax.z;
-                }
-
-                NiPointer<BSNavmeshObstacleData> spObstacle = new (MemoryManager::Instance().Allocate(sizeof(BSNavmeshObstacleData), 16, true)) BSNavmeshObstacleData;
-                spObstacle->Orientation = arTransform.m_Rotate;
-                spObstacle->Center = arTransform.m_Translate;
-
-                kMin.x += 2.0f;
-                kMin.y += 2.0f;
-                kMin.z += 2.0f;
-                kMax.x += -2.0f;
-                kMax.y += -2.0f;
-                kMax.z += -2.0f;
-                spObstacle->BoxMin.x = kMin.x;
-                spObstacle->BoxMin.y = kMin.y;
-                spObstacle->BoxMin.z = kMin.z;
-                spObstacle->BoxMax.x = kMax.x;
-                spObstacle->BoxMax.y = kMax.y;
-                spObstacle->BoxMax.z = kMax.z;
-
-                BSNavmeshMath::OrientedBoundingBox obb;
-                CopyTransform(obb.Transform, arTransform);
-                obb.Min.x = kMin.x;
-                obb.Min.y = kMin.y;
-                obb.Min.z = kMin.z;
-                obb.Max.x = kMax.x;
-                obb.Max.y = kMax.y;
-                obb.Max.z = kMax.z;
-                BSNavmeshMath::AxisAlignedBoundingBox aabb(obb);
-                spObstacle->aabbMin = aabb.Min;
-                spObstacle->aabbMax = aabb.Max;
-
-                arOUTUndercutObstaclesA.Add(spObstacle);
-                ++iCreated;
-            }
-            else if (iCreated > 0)
-            {
-                NiPointer<BSNavmeshObstacleData>& spLast = arOUTUndercutObstaclesA[arOUTUndercutObstaclesA.size - 1];
-                kMin.x += 2.0f;
-                kMin.y += 2.0f;
-                kMax.x += -2.0f;
-                kMax.y += -2.0f;
-                BSNavmeshObstacleData* pLast = spLast;
-                if (kMin.x >= pLast->BoxMin.x)
-                    kMin.x = pLast->BoxMin.x;
-                if (kMin.y >= pLast->BoxMin.y)
-                    kMin.y = pLast->BoxMin.y;
-                kMin.z = pLast->BoxMin.z;
-                if (kMax.x <= pLast->BoxMax.x)
-                    kMax.x = pLast->BoxMax.x;
-                if (kMax.y <= pLast->BoxMax.y)
-                    kMax.y = pLast->BoxMax.y;
-                kMax.z = pLast->BoxMax.z;
-                pLast->BoxMin = kMin;
-                pLast->BoxMax = kMax;
-
-                BSNavmeshMath::OrientedBoundingBox obb;
-                CopyTransform(obb.Transform, arTransform);
-                obb.Min.x = kMin.x;
-                obb.Min.y = kMin.y;
-                obb.Min.z = kMin.z;
-                obb.Max.x = kMax.x;
-                obb.Max.y = kMax.y;
-                obb.Max.z = kMax.z;
-                BSNavmeshMath::AxisAlignedBoundingBox aabb(obb);
-                spLast->aabbMin = aabb.Min;
-                spLast->aabbMax = aabb.Max;
             }
         }
+
+        for (BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount>& spNavmesh : arOutNewNavmeshesA)
+        {
+            spNavmesh->ClearDisabledTriangleLinks();
+            spNavmesh->LinkAdjacentTriangleEdges();
+        }
+
+        LinkCrossCellTriangleEdges(arOutNewNavmeshesA);
     }
 }
-}   // namespace ns_DynamicNavmesh_CreateObstaclesForNavmeshUndercut
-#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
-#pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
-#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
-#pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
-#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
-#pragma pop_macro("NIPOINT4_SPECIAL_MEMBERS")
+}   // namespace ns_BreakNavmeshAlongCellBoundaries
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")

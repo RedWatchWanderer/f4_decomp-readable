@@ -6,6 +6,8 @@
 #include <algorithm>
 #include <cstring>
 #include <intrin.h>
+#include <windows.h>
+#include <assert.h>
 #include <atomic>
 #include "BSSpinLock.h"
 
@@ -239,6 +241,21 @@ Result* bnet_detail_implComposite_bnet_ta_ThreadSafe_JobSharedLock(Holder* self,
     return out;
 }
 }   // namespace ns_bnet_detail_implComposite_bnet_ta_ThreadSafe_JobSharedLock
+
+// @f4 0x1425fbdb0
+namespace ns_bnet_detail_implComposite_bnet_ta_NonThreadSafe_ctor {
+extern void* bnet_detail_implComposite_bnet_ta_NonThreadSafe_vftable_Job[];
+extern void* bnet_detail_implComposite_bnet_ta_NonThreadSafe_vftable_IJobCollection[];
+void bnet_detail_Composite_ctor(void* apThis);
+
+void** bnet_detail_implComposite_bnet_ta_NonThreadSafe_ctor(void** apThis)
+{
+	bnet_detail_Composite_ctor(apThis);
+	apThis[0] = bnet_detail_implComposite_bnet_ta_NonThreadSafe_vftable_Job;
+	apThis[3] = bnet_detail_implComposite_bnet_ta_NonThreadSafe_vftable_IJobCollection;
+	return apThis;
+}
+}   // namespace ns_bnet_detail_implComposite_bnet_ta_NonThreadSafe_ctor
 
 // @f4 0x1425fc020
 namespace ns_bnet_detail_implComposite_bnet_ta_NonThreadSafe_dtor {

@@ -1,9 +1,9 @@
 #include "f4_common.h"
 
 // strsafe.h StringValidateDestAndLengthW
-long StringValidateDestAndLengthW_nvSecureLoadLibrary(const wchar_t* pszDest, size_t cchDest, size_t* pcchDestLength, size_t cchMax);
+long StringValidateDestAndLengthW(const wchar_t* pszDest, size_t cchDest, size_t* pcchDestLength, size_t cchMax);
 // strsafe.h StringCopyWorkerW
-long StringCopyWorkerW_nvSecureLoadLibrary(wchar_t* pszDest, size_t cchDest, size_t* pcchNewDestLength, const wchar_t* pszSrc, size_t cchToCopy);
+long StringCopyWorkerW(wchar_t* pszDest, size_t cchDest, size_t* pcchNewDestLength, const wchar_t* pszSrc, size_t cchToCopy);
 
 // src: PC_PDB_2019 0x14296e5d0 (strsafe.h: appends a string to a sized buffer)
 extern "C" long __stdcall StringCchCatW(wchar_t* pszDest, size_t cchDest, const wchar_t* pszSrc)
@@ -11,11 +11,11 @@ extern "C" long __stdcall StringCchCatW(wchar_t* pszDest, size_t cchDest, const 
     long hr;
     size_t cchDestLength;
 
-    hr = StringValidateDestAndLengthW_nvSecureLoadLibrary(pszDest, cchDest, &cchDestLength, 2147483647);
+    hr = StringValidateDestAndLengthW(pszDest, cchDest, &cchDestLength, 2147483647);
 
     if (hr >= 0)
     {
-        hr = StringCopyWorkerW_nvSecureLoadLibrary(pszDest + cchDestLength, cchDest - cchDestLength, 0, pszSrc, 2147483647);
+        hr = StringCopyWorkerW(pszDest + cchDestLength, cchDest - cchDestLength, 0, pszSrc, 2147483647);
     }
 
     return hr;

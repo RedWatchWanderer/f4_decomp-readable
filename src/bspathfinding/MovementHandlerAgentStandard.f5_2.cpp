@@ -92,7 +92,7 @@ inline float BSAngleWrapAndAbs(float afAngle)
 }
 
 // src: PC_PDB_2019 `anonymous namespace'::DampenFacingVelocity
-void DampenFacingVelocity_float_float_float_float_float_float_float(float afCurrentVelocity, float afAngleToTarget, float afTimeDelta, float afMinVelocity, float afMaxVelocity, float afAcceleration, float& arfResult);
+void DampenFacingVelocity_float(float afCurrentVelocity, float afAngleToTarget, float afTimeDelta, float afMinVelocity, float afMaxVelocity, float afAcceleration, float& arfResult);
 
 // src: PC_PDB_2019 (MovementVector: euler angles and speed, 0x20 bytes; the aligned angle makes it 16-byte aligned)
 class __declspec(align(16)) MovementVector
@@ -749,7 +749,7 @@ void MovementHandlerAgentStandard::PerformVectorDampening(bool abCanStrafeSidewa
             else if (fYawDifference < -NI_PI)
                 fYawDifference = fmodf(fYawDifference - -NI_PI, 2.0f * NI_PI) + NI_PI;
             float dampedYawVelocity = arLastFrameAngularVelocity.z;
-            DampenFacingVelocity_float_float_float_float_float_float_float(dampedYawVelocity, fYawDifference, arUpdateData.fTimeDelta, -arUpdateData.MaxRotationSpeed.z, arUpdateData.MaxRotationSpeed.z, arUpdateData.fAngleAcceleration, dampedYawVelocity);
+            DampenFacingVelocity_float(dampedYawVelocity, fYawDifference, arUpdateData.fTimeDelta, -arUpdateData.MaxRotationSpeed.z, arUpdateData.MaxRotationSpeed.z, arUpdateData.fAngleAcceleration, dampedYawVelocity);
             // Q14: aligned stand-in type for the temporary (see AlignedPoint3A)
             arOutOrientation_WS = AlignedPoint3A(NiPoint3(0.0f, 0.0f, dampedYawVelocity * arUpdateData.fTimeDelta + arLastFrameOrientation_WSC.z));
             if (!bInterfaceControlled)

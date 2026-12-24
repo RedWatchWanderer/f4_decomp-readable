@@ -7,7 +7,7 @@
 #include <new>
 
 // @f4 0x141f51160
-namespace ns_hkbHoldFromBlendingTransitionEffect_ctor_void {
+namespace ns_hkbHoldFromBlendingTransitionEffect_ctor {
 struct Object;
 
 struct Object
@@ -21,21 +21,21 @@ struct Object
 };
 
 extern unsigned char hkbHoldFromBlendingTransitionEffect_vftable[];
-void hkbBlendingTransitionEffect_ctor_void(void*);
+void hkbBlendingTransitionEffect_ctor(void*);
 
-void* hkbHoldFromBlendingTransitionEffect_ctor_void(Object* apArg1)
+void* hkbHoldFromBlendingTransitionEffect_ctor(Object* apArg1)
 {
-    hkbBlendingTransitionEffect_ctor_void(apArg1);
+    hkbBlendingTransitionEffect_ctor(apArg1);
     apArg1->m0 = hkbHoldFromBlendingTransitionEffect_vftable;
     apArg1->m140 = 0;
     apArg1->m148 = 0;
     apArg1->m180 = 0;
     return apArg1;
 }
-}   // namespace ns_hkbHoldFromBlendingTransitionEffect_ctor_void
+}   // namespace ns_hkbHoldFromBlendingTransitionEffect_ctor
 
 // @f4 0x141f511a0
-namespace ns_hkbHoldFromBlendingTransitionEffect_ctor_hkbHoldFromBlendingTransitionEffect {
+namespace ns_hkbHoldFromBlendingTransitionEffect_ctor_2 {
 struct Object;
 
 struct Object
@@ -49,18 +49,18 @@ struct Object
 };
 
 extern unsigned char hkbHoldFromBlendingTransitionEffect_vftable[];
-void hkbBlendingTransitionEffect_ctor_hkbBlendingTransitionEffect(void*);
+void hkbBlendingTransitionEffect_ctor_2(void*);
 
-void* hkbHoldFromBlendingTransitionEffect_ctor_hkbHoldFromBlendingTransitionEffect(Object* apArg1)
+void* hkbHoldFromBlendingTransitionEffect_ctor_2(Object* apArg1)
 {
-    hkbBlendingTransitionEffect_ctor_hkbBlendingTransitionEffect(apArg1);
+    hkbBlendingTransitionEffect_ctor_2(apArg1);
     apArg1->m0 = hkbHoldFromBlendingTransitionEffect_vftable;
     apArg1->m140 = 0;
     apArg1->m148 = 0;
     apArg1->m180 = 0;
     return apArg1;
 }
-}   // namespace ns_hkbHoldFromBlendingTransitionEffect_ctor_hkbHoldFromBlendingTransitionEffect
+}   // namespace ns_hkbHoldFromBlendingTransitionEffect_ctor_2
 
 // @f4 0x141f511e0
 namespace ns_hkbHoldFromBlendingTransitionEffect_activate {
@@ -83,11 +83,11 @@ void hkbHoldFromBlendingTransitionEffect_activate(Object* apArg1)
 
 // @f4 0x141f51210
 namespace ns_hkbHoldFromBlendingTransitionEffect_update {
-void hkbBlendingTransitionEffect_update_hkbContext_float();
+void hkbBlendingTransitionEffect_update();
 
 void hkbHoldFromBlendingTransitionEffect_update(void)
 {
-    hkbBlendingTransitionEffect_update_hkbContext_float();
+    hkbBlendingTransitionEffect_update();
     return;
 }
 }   // namespace ns_hkbHoldFromBlendingTransitionEffect_update
@@ -163,7 +163,7 @@ namespace ns_hkbHoldFromBlendingTransitionEffect_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkbHoldFromBlendingTransitionEffect_ctor_hkbHoldFromBlendingTransitionEffect(uint64_t, uint64_t);
+extern void hkbHoldFromBlendingTransitionEffect_ctor_2(uint64_t, uint64_t);
 
 void hkbHoldFromBlendingTransitionEffect_cloneNode(uint64_t argument1)
 {
@@ -174,7 +174,7 @@ void hkbHoldFromBlendingTransitionEffect_cloneNode(uint64_t argument1)
   if (value1 == 0) {
     return;
   }
-  hkbHoldFromBlendingTransitionEffect_ctor_hkbHoldFromBlendingTransitionEffect((uint64_t)(value1), (uint64_t)(argument1));
+  hkbHoldFromBlendingTransitionEffect_ctor_2((uint64_t)(value1), (uint64_t)(argument1));
   return;
 }
 }   // namespace ns_hkbHoldFromBlendingTransitionEffect_cloneNode
@@ -220,7 +220,7 @@ struct hkbContext {
     hkbBehaviorGraph* m_rootBehavior;
 };
 
-extern hkbGeneratorSyncInfo* hkbGeneratorSyncInfo_ctor_void(hkbGeneratorSyncInfo* info);
+extern hkbGeneratorSyncInfo* hkbGeneratorSyncInfo_ctor(hkbGeneratorSyncInfo* info);
 extern hkbNode* hkbBehaviorGraph_getNodeClone(const hkbBehaviorGraph* behavior, hkbNode* node);
 extern void hkString_memCpy(void* dst, const void* src, int32_t size);
 
@@ -250,7 +250,7 @@ void hkbHoldFromBlendingTransitionEffect::updateSync(const hkbContext& context) 
     if (!m_syncInfo) {
         hkThreadMemory* tls = static_cast<hkThreadMemory*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
         void* mem = tls->m_heapAllocator->blockAlloc(sizeof(hkbGeneratorSyncInfo));
-        m_syncInfo = mem ? hkbGeneratorSyncInfo_ctor_void(static_cast<hkbGeneratorSyncInfo*>(mem)) : nullptr;
+        m_syncInfo = mem ? hkbGeneratorSyncInfo_ctor(static_cast<hkbGeneratorSyncInfo*>(mem)) : nullptr;
     }
 
     hkbNode* toGen = m_toGenerator;
@@ -301,12 +301,12 @@ struct Object
     int m74; // +0x74
 };
 
-void hkbGeneratorPartitionInfo_ctor_void(void*);
+void hkbGeneratorPartitionInfo_ctor(void*);
 
 int hkbHoldFromBlendingTransitionEffect_computePartitionInfo(Object* apArg1)
 {
     StackObj20 tmp;
-    hkbGeneratorPartitionInfo_ctor_void(&tmp);
+    hkbGeneratorPartitionInfo_ctor(&tmp);
     apArg1->m50 = tmp.m0;
     apArg1->m54 = tmp.m4;
     apArg1->m58 = tmp.m8;

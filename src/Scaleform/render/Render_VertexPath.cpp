@@ -52,36 +52,36 @@ void InitializeFields20And18And10And28And48And40And38And50And58(uint8_t* fields)
 }   // namespace ns_Scaleform_Render_VertexPath_Clear
 
 // @f4 0x14242fa10
-namespace ns_Scaleform_Render_ArrayPaged_ClearAndRelease_Render_VertexPath {
+namespace ns_Scaleform_Render_ArrayPaged_ClearAndRelease_PathBasic {
 class StandInClass {
 public:
-    void Scaleform_Render_ArrayPaged_ClearAndRelease_Render_VertexPath();
+    void Scaleform_Render_ArrayPaged_ClearAndRelease_PathBasic();
 };
 
-void StandInClass::Scaleform_Render_ArrayPaged_ClearAndRelease_Render_VertexPath()
+void StandInClass::Scaleform_Render_ArrayPaged_ClearAndRelease_PathBasic()
 {
     *(uintptr_t*)(this + 0x18) = 0;
     *(uintptr_t*)(this + 0x10) = 0;
     *(uintptr_t*)(this + 8) = 0;
     *(uintptr_t*)(this + 0x20) = 0;
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_ClearAndRelease_Render_VertexPath
+}   // namespace ns_Scaleform_Render_ArrayPaged_ClearAndRelease_PathBasic
 
 // @f4 0x14242fa30
-namespace ns_Scaleform_Render_ArrayPaged_ClearAndRelease_Render_VertexPath_2 {
+namespace ns_Scaleform_Render_ArrayPaged_ClearAndRelease_VertexBasic {
 class StandInClass {
 public:
-    void Scaleform_Render_ArrayPaged_ClearAndRelease_Render_VertexPath_2();
+    void Scaleform_Render_ArrayPaged_ClearAndRelease_VertexBasic();
 };
 
-void StandInClass::Scaleform_Render_ArrayPaged_ClearAndRelease_Render_VertexPath_2()
+void StandInClass::Scaleform_Render_ArrayPaged_ClearAndRelease_VertexBasic()
 {
     *(uintptr_t*)(this + 0x18) = 0;
     *(uintptr_t*)(this + 0x10) = 0;
     *(uintptr_t*)(this + 8) = 0;
     *(uintptr_t*)(this + 0x20) = 0;
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_ClearAndRelease_Render_VertexPath_2
+}   // namespace ns_Scaleform_Render_ArrayPaged_ClearAndRelease_VertexBasic
 
 // @f4 0x14242fa50
 namespace ns_Scaleform_Render_VertexPath_ClosePath {

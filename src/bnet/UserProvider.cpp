@@ -2,10 +2,15 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
-#include <atomic>
-#include <stdexcept>
-#include <bitset>
+#include "BSSpinLock.h"
+#include "BSTArray.h"
 #include <memory>
+#include <windows.h>
+#include <bitset>
+#include <atomic>
+#include <vector>
+#include <chrono>
+#include <stdexcept>
 #include <new>
 
 // @f4 0x142616e70
@@ -35,8 +40,37 @@ void bnet_UserProvider_dtor(Holder* holder)
 }
 }   // namespace ns_bnet_UserProvider_dtor
 
+// @f4 0x14264ab40
+namespace ns_bnet_UserProvider_Release {
+struct CountedObject
+{
+    virtual void unknown000();
+    virtual void unknown008();
+    uint8_t unknown010[2];
+    long refCount;
+};
+
+struct RefHolder
+{
+    CountedObject* object;
+    CountedObject* previous;
+};
+
+void bnet_UserProvider_Release(RefHolder* holder)
+{
+    CountedObject* object = holder->previous;
+    if (object != NULL)
+    {
+        if (_InterlockedDecrement(&object->refCount) == 0)
+            object->unknown008();
+    }
+    holder->previous = NULL;
+    holder->object = NULL;
+}
+}   // namespace ns_bnet_UserProvider_Release
+
 // @f4 0x14264bf70
-namespace ns_bnet_UserProvider_ctor_bnet_InternalUser {
+namespace ns_bnet_UserProvider_ctor_InternalUser {
 struct Object;
 struct Localm18;
 class Type2_8;
@@ -90,7 +124,7 @@ public:
 
 Result0* std_enable_shared_from_this_bnet_InternalUser_shared_from_this(unsigned __int64, void*);
 
-Object* bnet_UserProvider_ctor_bnet_InternalUser(Object* apThis, unsigned __int64 auiArg1)
+Object* bnet_UserProvider_ctor_InternalUser(Object* apThis, unsigned __int64 auiArg1)
 {
 	Localm18 kLocalm18;
 	Result0* r0 = std_enable_shared_from_this_bnet_InternalUser_shared_from_this(auiArg1, &kLocalm18);
@@ -126,18 +160,18 @@ Object* bnet_UserProvider_ctor_bnet_InternalUser(Object* apThis, unsigned __int6
 	}
 	return apThis;
 }
-}   // namespace ns_bnet_UserProvider_ctor_bnet_InternalUser
+}   // namespace ns_bnet_UserProvider_ctor_InternalUser
 
 // @f4 0x14264c010
-namespace ns_bnet_UserProvider_ctor_bnet_User {
+namespace ns_bnet_UserProvider_ctor_User {
 void bnet_GetWeakUser(void* apThis);
 
-void* bnet_UserProvider_ctor_bnet_User(void* apThis)
+void* bnet_UserProvider_ctor_User(void* apThis)
 {
 	bnet_GetWeakUser(apThis);
 	return apThis;
 }
-}   // namespace ns_bnet_UserProvider_ctor_bnet_User
+}   // namespace ns_bnet_UserProvider_ctor_User
 
 // @f4 0x14264c040
 namespace ns_bnet_UserProvider_GetUser {

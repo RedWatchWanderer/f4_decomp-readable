@@ -4,7 +4,7 @@
 #include <atomic>
 
 // @f4 0x141fc8730
-namespace ns_hkbAttachmentSetup_ctor_void {
+namespace ns_hkbAttachmentSetup_ctor {
 extern "C" void* hkbAttachmentSetup_vftable;
 
 struct hkbAttachmentSetup {
@@ -18,7 +18,7 @@ struct hkbAttachmentSetup {
     uint8_t unk2c;
 };
 
-extern "C" hkbAttachmentSetup* hkbAttachmentSetup_ctor_void(hkbAttachmentSetup* self)
+extern "C" hkbAttachmentSetup* hkbAttachmentSetup_ctor(hkbAttachmentSetup* self)
 {
     self->vtable = &hkbAttachmentSetup_vftable;
     self->unk08 = 0xffff0001;
@@ -31,10 +31,10 @@ extern "C" hkbAttachmentSetup* hkbAttachmentSetup_ctor_void(hkbAttachmentSetup* 
     self->unk2c = 0;
     return self;
 }
-}   // namespace ns_hkbAttachmentSetup_ctor_void
+}   // namespace ns_hkbAttachmentSetup_ctor
 
 // @f4 0x141fc8770
-namespace ns_hkbAttachmentSetup_ctor_hkbAttachmentSetup {
+namespace ns_hkbAttachmentSetup_ctor_2 {
 struct Object;
 struct Arg1;
 
@@ -65,11 +65,11 @@ struct Arg1
 extern void* hkbAttachmentSetup_vftable[];
 void hkString_memCpy(void*, void*, unsigned int);
 
-Object* hkbAttachmentSetup_ctor_hkbAttachmentSetup(Object* apThis, Arg1* apArg1)
+Object* hkbAttachmentSetup_ctor_2(Object* apThis, Arg1* apArg1)
 {
 	apThis->u8 = 0xffff0001;
 	apThis->pVtable = hkbAttachmentSetup_vftable;
 	hkString_memCpy(&apThis->k10, &apArg1->k10, 0x1d);
 	return apThis;
 }
-}   // namespace ns_hkbAttachmentSetup_ctor_hkbAttachmentSetup
+}   // namespace ns_hkbAttachmentSetup_ctor_2

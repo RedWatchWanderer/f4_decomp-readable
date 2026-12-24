@@ -8,7 +8,7 @@
 // src: PC_PDB_2019 0x14279adf0 (function name, parameter and local names)
 
 extern BSFixedString sEmptyStateNameC_BSScriptLinkerProcessor;   // sEmptyStateNameC
-extern unsigned char BSTScatterTableKernel_deadbeef_409[]; // scatter-table sentinel
+extern unsigned char BSTScatterTableKernel_deadbeef_UnlinkedTypes_Function[]; // scatter-table sentinel
 
 extern const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_71dece70_vftable[];   // CachedErrorMessageImpl<lambda_71de...> vftable
 extern const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_216c63ee_vftable[];   // CachedErrorMessageImpl<lambda_216c...> vftable
@@ -127,17 +127,17 @@ namespace BSScript
         IFunction* pPtr;
     };
 
-    void* BSTScrapHashMap_operator_new_BSScriptLinkerProcessor(size_t auiSize);   // BSTScrapHashMap<FunctionPtr>::operator new
-    void BSTScatterTableBase_ctor_u_int_BSScriptLinkerProcessor(ScrapTable<FunctionPtr>* apThis, unsigned int auiCount);   // BSTScatterTableBase ctor
-    void BSTScatterTableBase_ReserveImpl_BSScriptLinkerProcessor_2(ScrapTable<FunctionPtr>* apThis, unsigned int auiCount);   // BSTScatterTableBase::ReserveImpl
-    void BSTScatterTableBase_dtor_BSScriptCompiledScriptLoader_4(ScrapTable<UnlinkedTypes::Function*>* apThis);   // BSTScatterTableBase dtor
+    void* BSTScrapHashMap_operator_new_IFunction(size_t auiSize);   // BSTScrapHashMap<FunctionPtr>::operator new
+    void BSTScatterTableBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptLinkerProcessor(ScrapTable<FunctionPtr>* apThis, unsigned int auiCount);   // BSTScatterTableBase ctor
+    void BSTScatterTableBase_ReserveImpl_IFunction_BSTScatterTableScrapAllocator(ScrapTable<FunctionPtr>* apThis, unsigned int auiCount);   // BSTScatterTableBase::ReserveImpl
+    void BSTScatterTableBase_dtor_UnlinkedTypes_Function(ScrapTable<UnlinkedTypes::Function*>* apThis);   // BSTScatterTableBase dtor
 
     class FunctionMap : public ScrapMapPrefix, public ScrapTable<FunctionPtr>
     {
     public:
-        static void* operator new(size_t auiSize) { return BSTScrapHashMap_operator_new_BSScriptLinkerProcessor(auiSize); }
-        __forceinline FunctionMap(unsigned int auiCount) { BSTScatterTableBase_ctor_u_int_BSScriptLinkerProcessor(this, auiCount); }
-        void Reserve(unsigned int auiCount) { BSTScatterTableBase_ReserveImpl_BSScriptLinkerProcessor_2(this, auiCount); }
+        static void* operator new(size_t auiSize) { return BSTScrapHashMap_operator_new_IFunction(auiSize); }
+        __forceinline FunctionMap(unsigned int auiCount) { BSTScatterTableBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptLinkerProcessor(this, auiCount); }
+        void Reserve(unsigned int auiCount) { BSTScatterTableBase_ReserveImpl_IFunction_BSTScatterTableScrapAllocator(this, auiCount); }
     };
 
     class UnlinkedFunctionMap : public ScrapMapPrefix, public ScrapTable<UnlinkedTypes::Function*>
@@ -145,14 +145,14 @@ namespace BSScript
     public:
         __forceinline UnlinkedFunctionMap()
         {
-            pTerminator = (EntryType*)BSTScatterTableKernel_deadbeef_409;
+            pTerminator = (EntryType*)BSTScatterTableKernel_deadbeef_UnlinkedTypes_Function;
             uiSize = 0;
             uiFree = 0;
             uiLastFree = 0;
             pHeap = MemoryManager::Instance().GetThreadScrapHeap();
             pTable = 0;
         }
-        ~UnlinkedFunctionMap() { BSTScatterTableBase_dtor_BSScriptCompiledScriptLoader_4(this); }
+        ~UnlinkedFunctionMap() { BSTScatterTableBase_dtor_UnlinkedTypes_Function(this); }
         __forceinline UnlinkedFunctionMap& operator=(UnlinkedFunctionMap* apOther)
         {
             ScrapTable<UnlinkedTypes::Function*>::MoveFrom(apOther);
@@ -164,14 +164,14 @@ namespace BSScript
     {
     public:
         bool BSTScatterTableKernel_SetAt_BSScriptLinkerProcessor(EntryType* apTable, unsigned int auiHash, const BSFixedString& aKey, FunctionMap* const& aValue, NoOpPreviousValueFunctor& aFunctor);   // SetAt
-        void BSTScatterTableBase_Rehash_BSScriptLinkerProcessor();   // Rehash
+        void BSTScatterTableBase_Rehash_BSTScrapHashMap_IFunction();   // Rehash
 
         __forceinline void SetAt(const BSFixedString& aKey, FunctionMap* const& aValue)
         {
             unsigned int uiHash = Hash(aKey);
             NoOpPreviousValueFunctor kFunctor;
             while (!BSTScatterTableKernel_SetAt_BSScriptLinkerProcessor(pTable, uiHash, aKey, aValue, kFunctor))
-                BSTScatterTableBase_Rehash_BSScriptLinkerProcessor();
+                BSTScatterTableBase_Rehash_BSTScrapHashMap_IFunction();
         }
     };
 
@@ -281,13 +281,13 @@ namespace BSScript
 
 void ScrapHeap_Deallocate(ScrapHeap* apHeap, void* apMem);   // ScrapHeap::Deallocate
 void BSSwap_BSScript_PropertyTypeInfo_Permissions(const BSScript::ConvertFunctionLambda* apFunctor, const BSFixedString& aKey, BSScript::UnlinkedTypes::Function* apValue);
-void ClearArray_BSScriptUnlinkedTypes(BSFixedString* apKey);
+void ClearArray_FunctionDebugInfo(BSFixedString* apKey);
 
 // Same-unit stand-in bodies for the ForEach walk and the table dtor: with their bodies visible, VC2012's
 // interprocedural mod/ref sees that stateToConvert does not escape, so its size/free stay in registers.
-// BSSwap_BSScript_PropertyTypeInfo_Permissions/ClearArray_BSScriptUnlinkedTypes are placeholders for the lambda call and the key dtor, not game functions.
+// BSSwap_BSScript_PropertyTypeInfo_Permissions/ClearArray_FunctionDebugInfo are placeholders for the lambda call and the key dtor, not game functions.
 // BSTScatterTableBase<...UnlinkedTypes::Function*...>::ForEach-style walk (same unit)
-void BSTScatterTableBase_KillTable_lambda_0ab67797_bool(ScrapTable<BSScript::UnlinkedTypes::Function*>* apTable, BSScript::ConvertFunctionLambda& arFunctor, bool abFlag)
+void BSTScatterTableBase_KillTable_lambda_0ab67797(ScrapTable<BSScript::UnlinkedTypes::Function*>* apTable, BSScript::ConvertFunctionLambda& arFunctor, bool abFlag)
 {
     typedef ScrapTable<BSScript::UnlinkedTypes::Function*>::EntryType EntryType;
     EntryType* pEntry = apTable->pTable;
@@ -301,9 +301,9 @@ void BSTScatterTableBase_KillTable_lambda_0ab67797_bool(ScrapTable<BSScript::Unl
                 BSSwap_BSScript_PropertyTypeInfo_Permissions(&arFunctor, pEntry->Key, pEntry->Value);
                 if (abFlag)
                 {
-                    ClearArray_BSScriptUnlinkedTypes(&pEntry->Key);
+                    ClearArray_FunctionDebugInfo(&pEntry->Key);
                     BSSwap_BSScript_PropertyTypeInfo_Permissions(&arFunctor, pEntry->Key, pEntry->Value);
-                    ClearArray_BSScriptUnlinkedTypes(&pEntry->Key);
+                    ClearArray_FunctionDebugInfo(&pEntry->Key);
                 }
             }
         }
@@ -311,7 +311,7 @@ void BSTScatterTableBase_KillTable_lambda_0ab67797_bool(ScrapTable<BSScript::Unl
         {
             for (pEntry = apTable->pTable; pEntry != pEnd; ++pEntry)
             {
-                ClearArray_BSScriptUnlinkedTypes(&pEntry->Key);
+                ClearArray_FunctionDebugInfo(&pEntry->Key);
                 BSSwap_BSScript_PropertyTypeInfo_Permissions(&arFunctor, pEntry->Key, pEntry->Value);
             }
         }
@@ -319,7 +319,7 @@ void BSTScatterTableBase_KillTable_lambda_0ab67797_bool(ScrapTable<BSScript::Unl
         {
             for (pEntry = apTable->pTable; pEntry != pEnd; ++pEntry)
             {
-                ClearArray_BSScriptUnlinkedTypes(&pEntry->Key);
+                ClearArray_FunctionDebugInfo(&pEntry->Key);
                 BSSwap_BSScript_PropertyTypeInfo_Permissions(&arFunctor, pEntry->Key, pEntry->Value);
             }
         }
@@ -327,7 +327,7 @@ void BSTScatterTableBase_KillTable_lambda_0ab67797_bool(ScrapTable<BSScript::Unl
         {
             for (pEntry = apTable->pTable; pEntry != pEnd; ++pEntry)
             {
-                ClearArray_BSScriptUnlinkedTypes(&pEntry->Key);
+                ClearArray_FunctionDebugInfo(&pEntry->Key);
                 BSSwap_BSScript_PropertyTypeInfo_Permissions(&arFunctor, pEntry->Key, pEntry->Value);
             }
         }
@@ -335,7 +335,7 @@ void BSTScatterTableBase_KillTable_lambda_0ab67797_bool(ScrapTable<BSScript::Unl
         {
             for (pEntry = apTable->pTable; pEntry != pEnd; ++pEntry)
             {
-                ClearArray_BSScriptUnlinkedTypes(&pEntry->Key);
+                ClearArray_FunctionDebugInfo(&pEntry->Key);
                 BSSwap_BSScript_PropertyTypeInfo_Permissions(&arFunctor, pEntry->Key, pEntry->Value);
             }
         }
@@ -343,7 +343,7 @@ void BSTScatterTableBase_KillTable_lambda_0ab67797_bool(ScrapTable<BSScript::Unl
         {
             for (pEntry = apTable->pTable; pEntry != pEnd; ++pEntry)
             {
-                ClearArray_BSScriptUnlinkedTypes(&pEntry->Key);
+                ClearArray_FunctionDebugInfo(&pEntry->Key);
                 BSSwap_BSScript_PropertyTypeInfo_Permissions(&arFunctor, pEntry->Key, pEntry->Value);
             }
         }
@@ -351,7 +351,7 @@ void BSTScatterTableBase_KillTable_lambda_0ab67797_bool(ScrapTable<BSScript::Unl
         {
             for (pEntry = apTable->pTable; pEntry != pEnd; ++pEntry)
             {
-                ClearArray_BSScriptUnlinkedTypes(&pEntry->Key);
+                ClearArray_FunctionDebugInfo(&pEntry->Key);
                 BSSwap_BSScript_PropertyTypeInfo_Permissions(&arFunctor, pEntry->Key, pEntry->Value);
             }
         }
@@ -359,7 +359,7 @@ void BSTScatterTableBase_KillTable_lambda_0ab67797_bool(ScrapTable<BSScript::Unl
         {
             for (pEntry = apTable->pTable; pEntry != pEnd; ++pEntry)
             {
-                ClearArray_BSScriptUnlinkedTypes(&pEntry->Key);
+                ClearArray_FunctionDebugInfo(&pEntry->Key);
                 BSSwap_BSScript_PropertyTypeInfo_Permissions(&arFunctor, pEntry->Key, pEntry->Value);
             }
         }
@@ -367,14 +367,14 @@ void BSTScatterTableBase_KillTable_lambda_0ab67797_bool(ScrapTable<BSScript::Unl
         {
             for (pEntry = apTable->pTable; pEntry != pEnd; ++pEntry)
             {
-                ClearArray_BSScriptUnlinkedTypes(&pEntry->Key);
+                ClearArray_FunctionDebugInfo(&pEntry->Key);
                 BSSwap_BSScript_PropertyTypeInfo_Permissions(&arFunctor, pEntry->Key, pEntry->Value);
             }
         }
     }
 }
 
-void BSScript::BSTScatterTableBase_dtor_BSScriptCompiledScriptLoader_4(ScrapTable<UnlinkedTypes::Function*>* apThis)
+void BSScript::BSTScatterTableBase_dtor_UnlinkedTypes_Function(ScrapTable<UnlinkedTypes::Function*>* apThis)
 {
     typedef ScrapTable<UnlinkedTypes::Function*>::EntryType EntryType;
     EntryType* pEntry = apThis->pTable;
@@ -386,8 +386,8 @@ void BSScript::BSTScatterTableBase_dtor_BSScriptCompiledScriptLoader_4(ScrapTabl
             if (pEntry->pNext)
             {
                 pEntry->pNext = 0;
-                ClearArray_BSScriptUnlinkedTypes(&pEntry->Key);
-                ClearArray_BSScriptUnlinkedTypes(&pEntry->Key);
+                ClearArray_FunctionDebugInfo(&pEntry->Key);
+                ClearArray_FunctionDebugInfo(&pEntry->Key);
             }
         }
         ScrapHeap_Deallocate(apThis->pHeap, apThis->pTable);
@@ -451,7 +451,7 @@ bool BSScript::LinkerProcessor::ConvertState(UnlinkedTypes::Object& aUnlinkedCla
 
     {
         ConvertFunctionLambda kfunctor = { this, aUnlinkedClass, asStateName, arLinkerOutput, bfuncsValid };
-        BSTScatterTableBase_KillTable_lambda_0ab67797_bool(&stateToConvert, kfunctor, true);
+        BSTScatterTableBase_KillTable_lambda_0ab67797(&stateToConvert, kfunctor, true);
     }
     return bfuncsValid;
 }

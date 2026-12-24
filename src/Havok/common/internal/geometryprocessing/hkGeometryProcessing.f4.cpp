@@ -2,13 +2,563 @@
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
+#include <new>
 #include "hkPlanarPrelude.h"
+#include "havok_base.h"
+
+// @f4 0x141804d10
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+namespace ns_hkGeometryProcessing_generateUniformDistribution {
+// src: PC_PDB_2019 0x141804d10
+#define HK_DISABLE_MATH_CONSTRUCTORS
+
+// src: Havok 2014.1.0 SDK, Common/Base/Algorithm/PseudoRandom/hkPseudoRandomGenerator.h
+class hkPseudoRandomGenerator
+{
+public:
+    hkPseudoRandomGenerator(unsigned int s)
+    {
+        m_seed = hkUint32(s);
+        m_current = m_seed;
+    }
+    hkUint32 m_seed;
+    hkUint32 m_current;
+};
+
+struct hkGeometry;
+
+// src: Havok 2014.1.0 SDK, Common/Internal/GeometryProcessing/hkGeometryProcessing.h (IFunction, ConstFunction)
+struct hkGeometryProcessing
+{
+    template <typename IN_TYPE, typename OUT_TYPE>
+    struct IFunction
+    {
+        typedef IN_TYPE typeIn;
+        typedef OUT_TYPE typeOut;
+        virtual ~IFunction() {}
+        virtual typeOut evaluate(const typeIn&) const = 0;
+    };
+
+    template <typename FUNCTION_TYPE>
+    struct ConstFunction : public FUNCTION_TYPE
+    {
+        ConstFunction(const typename FUNCTION_TYPE::typeOut& value) : m_value(value) {}
+        typename FUNCTION_TYPE::typeOut evaluate(const typename FUNCTION_TYPE::typeIn&) const { return m_value; }
+        typename FUNCTION_TYPE::typeOut m_value;
+    };
+
+    static bool generateUniformDistribution(const hkGeometry& geometry, int numPoints, hkArray<hkVector4f, hkContainerHeapAllocator>& points, int maxIterations, int seed, const IFunction<hkVector4f, float>* densityFunction);
+};
+
+// Partial mesh layout from the controller and its mesh calls.
+class hkgpMesh : public hkReferencedObject
+{
+public:
+    hkgpMesh();
+    virtual ~hkgpMesh();
+    void appendFromGeometry(const hkGeometry& geometry, const hkTransformf& transform, int materialIndex, bool weldVertices, bool transformVertices);
+    void assignVertexNormals();
+    void rebuildTrianglesTree(float margin);
+    hkUint8 unknown010[0x30];
+    const void* m_iconvexoverlap;
+    void* m_trianglesTree;
+    hkArray<hkVector4f, hkContainerHeapAllocator> m_randSamples;
+    hkArray<hkVector4f, hkContainerHeapAllocator> m_planes;
+    hkArray<void*, hkContainerHeapAllocator> m_planeRoots;
+    void* m_convexHull;
+    char m_hasErrors;
+    bool m_hasPerVertexNormals;
+    hkUint8 unknown08A[2];
+    float m_epsMinEdgeSqLength;
+    float m_epsMinTwiceTriangleArea;
+};
+
+// src: Havok 2014.1.0 SDK, Geometry/Internal/DataStructures/DynamicTree/hkcdDynamicTree.h
+
+// Q14: The SDK inlines the tree insert, remove, update and local array operations.
+
+namespace hkcdDynamicTree
+{
+    struct AnisotropicMetric
+    {
+        struct MetricData
+        {
+            hkVector4f m_center;
+            hkVector4f m_extent;
+        };
+        void metricInitialize(const hkAabb& aabb, MetricData& data) const
+        {
+            aabb.getCenter2(data.m_center);
+            aabb.getExtents(data.m_extent);
+        }
+
+        template <typename CODEC>
+        int metricSelect(const hkAabb& aabb, const CODEC* nodeA, const CODEC* nodeB) const
+        {
+            MetricData data;
+            metricInitialize(aabb, data);
+            hkAabb aabbA, aabbB;
+            nodeA->getAabb(aabbA);
+            nodeB->getAabb(aabbB);
+            hkVector4f cA, cB, eA, eB;
+            aabbA.getExtents(eA);
+            aabbB.getExtents(eB);
+            aabbA.getCenter2(cA);
+            aabbB.getCenter2(cB);
+            cA.sub(data.m_center);
+            cB.sub(data.m_center);
+            eA.add(data.m_extent);
+            eB.add(data.m_extent);
+            // Q14: Both costs multiply squared separation by the sum of extents.
+            // Keep the second product broadcast until the scalar comparison.
+            const hkSimdFloat32 costA = eA.horizontalAdd<3>() * cA.lengthSquared<3>();
+            hkVector4f costB;
+            costB.setAll(cB.lengthSquared<3>());
+            costB.mul(eB.horizontalAdd<3>());
+            return (_mm_ucomigt_ss(costA.m_real, costB.m_quad)) ? 1 : 0;
+        }
+    };
+
+    template <typename HandleType>
+    struct CodecRaw
+    {
+        typedef HandleType Handle;
+        static const HandleType INVALID_NODE_HANDLE = 0;
+        hkBool::CompileTimeTrueType operator==(const hkTrait::TypeIsPod&) const;
+        hkBool32 isInternal() const { return static_cast<hkBool32>(m_children[0]); }
+        HandleType getParent() const { return m_parent; }
+        void setParent(const HandleType& p) { m_parent = p; }
+        HandleType getChild(int i) const { return m_children[i]; }
+        void setChild(int i, const HandleType& c) { m_children[i] = c; }
+        HandleType getData() const { return m_children[1]; }
+        void setData(HandleType d) { m_children[0] = 0; m_children[1] = d; }
+        void getAabb(hkAabb& out) const { out = m_aabb; }
+        void setAabb(const hkAabb& in) { m_aabb = in; }
+        void include(const hkAabb& aabb) { m_aabb.includeAabb(aabb); }
+        hkAabb m_aabb;
+        HandleType m_parent;
+        HandleType m_children[2];
+    };
+
+    struct CodecRawUlong : CodecRaw<hkUlong>
+    {
+        hkBool::CompileTimeTrueType operator==(const hkTrait::TypeIsPod&) const;
+    };
+
+    template <int STORAGE_FLAGS, typename METRIC, typename CODEC>
+    struct DynamicStorage : METRIC
+    {
+        typedef CODEC Codec;
+        typedef typename CODEC::Handle Handle;
+        hkArray<CODEC, hkContainerHeapAllocator> m_nodes;
+        Handle m_firstFree;
+        void releaseAll()
+        {
+            m_nodes.clearAndDeallocate();
+            m_firstFree = 0;
+        }
+        DynamicStorage() { releaseAll(); }
+        ~DynamicStorage() {}
+        hkResult reserveNodes(int numNodes);
+        void releaseNode(Handle idx)
+        {
+            *reinterpret_cast<Handle*>(&m_nodes[static_cast<int>(idx)]) = m_firstFree;
+            m_firstFree = idx;
+        }
+        Handle getNextFreeNode(Handle node) const
+        {
+            return *reinterpret_cast<const Handle*>(&m_nodes[static_cast<int>(node)]);
+        }
+        Handle allocateNode()
+        {
+            if (m_firstFree == 0)
+            {
+                reserveNodes(1);
+            }
+            const Handle index = m_firstFree;
+            m_firstFree = getNextFreeNode(m_firstFree);
+            return index;
+        }
+    };
+
+    template <typename CODEC>
+    struct DefaultDynamicStorage : DynamicStorage<0, AnisotropicMetric, CODEC>
+    {
+    };
+
+    struct DynamicStoragePtr : DefaultDynamicStorage<CodecRawUlong> {};
+    template <typename STORAGE>
+    struct Tree : STORAGE
+    {
+        typedef typename STORAGE::Codec Codec;
+        typedef typename STORAGE::Handle Handle;
+        Tree() { m_root = 0; m_numLeaves = 0; m_path = 0; }
+        hkUint32 m_numLeaves;
+        hkUint32 m_path;
+        Handle m_root;
+
+        Codec* getNode(const Handle& i)
+        {
+            Codec* const nodes = &this->m_nodes[0];
+            const hkLong offset = sizeof(Codec) * i;
+            return hkAddByteOffset(nodes, offset);
+        }
+        const Codec* getNode(const Handle& i) const
+        {
+            const Codec* const nodes = &this->m_nodes[0];
+            const hkLong offset = sizeof(Codec) * i;
+            return hkAddByteOffsetConst(nodes, offset);
+        }
+        Handle getIndex(const Codec* n) const { return static_cast<Handle>(n - this->m_nodes.begin()); }
+        uint32_t internalIndex(const Handle& parentIdx, const Handle& childIdx) const
+        {
+            return getNode(parentIdx)->getChild(1) == childIdx ? 1 : 0;
+        }
+        void replaceChild(const Handle& parentIdx, const Handle& oldChild, const Handle& newChild)
+        {
+            getNode(parentIdx)->setChild(internalIndex(parentIdx, oldChild), newChild);
+        }
+        Handle getRoot() const { return m_root; }
+        hkBool32 updateAabbFromChildrenAndCheckContainment(Handle node, const hkAabb& childAabb)
+        {
+            Codec* n = getNode(node);
+            hkAabb a, b;
+            getNode(n->getChild(0))->getAabb(a);
+            getNode(n->getChild(1))->getAabb(b);
+            hkAabb merged;
+            merged.setUnion(a, b);
+            n->setAabb(merged);
+            return merged.contains(childAabb);
+        }
+
+        __forceinline void internalRemove(Handle leaf)
+        {
+            const Codec* leafNode = getNode(leaf);
+            hkAabb leafAabb;
+            leafNode->getAabb(leafAabb);
+            if (leaf != m_root)
+            {
+                Codec* parent = getNode(leafNode->getParent());
+                Codec* sibling = getNode(parent->getChild(1 - internalIndex(leafNode->getParent(), leaf)));
+                if (parent->getParent() != 0)
+                {
+                    sibling->setParent(parent->getParent());
+                    replaceChild(parent->getParent(), leafNode->getParent(), getIndex(sibling));
+                    this->releaseNode(leafNode->getParent());
+                    Codec* node = getNode(sibling->getParent());
+                    do
+                    {
+                        const Handle next = node->getParent();
+                        if (updateAabbFromChildrenAndCheckContainment(getIndex(node), leafAabb))
+                        {
+                            return;
+                        }
+                        node = next ? getNode(next) : 0;
+                    } while (node);
+                }
+                else
+                {
+                    this->releaseNode(m_root);
+                    m_root = getIndex(sibling);
+                    sibling->setParent(0);
+                }
+            }
+            else
+            {
+                m_root = 0;
+            }
+        }
+
+        // Insert the leaf below the least costly sibling.
+        __forceinline void internalInsert(Handle leafIndex)
+        {
+            hkAabb leafAabb;
+            getNode(leafIndex)->getAabb(leafAabb);
+            // Q14: Preserve the current root across node allocation.
+            const Handle root = m_root;
+            if (root != 0)
+            {
+                Codec* newParent = getNode(this->allocateNode());
+                Codec* node = getNode(root);
+                while (node->isInternal())
+                {
+                    Codec* children[2] = { getNode(node->getChild(0)), getNode(node->getChild(1)) };
+                    node->include(leafAabb);
+                    node = children[this->metricSelect(leafAabb, children[0], children[1])];
+                }
+                const Handle newParentIndex = getIndex(newParent);
+                const Handle oldParent = node->getParent();
+                if (oldParent)
+                {
+                    replaceChild(oldParent, getIndex(node), newParentIndex);
+                }
+                else
+                {
+                    m_root = newParentIndex;
+                }
+                newParent->setParent(node->getParent());
+                newParent->setChild(0, getIndex(node));
+                newParent->setChild(1, leafIndex);
+                node->setParent(newParentIndex);
+                getNode(leafIndex)->setParent(newParentIndex);
+                hkAabb aabb;
+                node->getAabb(aabb);
+                hkAabb merged;
+                merged.setUnion(aabb, leafAabb);
+                newParent->setAabb(merged);
+            }
+            else
+            {
+                m_root = leafIndex;
+                getNode(leafIndex)->setParent(0);
+            }
+        }
+
+        template <typename DataType>
+        __forceinline Handle insert(const hkAabb& aabbToInsert, DataType data)
+        {
+            const Handle leafIndex = this->allocateNode();
+            // Q14: Address the newly allocated leaf in the current node buffer.
+            Codec* leaf = &this->m_nodes[0] + leafIndex;
+            leaf->setData(data);
+            leaf->setAabb(aabbToInsert);
+            internalInsert(leafIndex);
+            ++m_numLeaves;
+            return leafIndex;
+        }
+
+        __forceinline void update(Handle leaf, const hkAabb& aabb)
+        {
+            internalRemove(leaf);
+            getNode(leaf)->setAabb(aabb);
+            internalInsert(leaf);
+        }
+
+        hkResult rebuildBranchSAH(hkUlong handle, hkBool forceRebuild, int numLevels, int numSamples);
+        void compactIndices();
+    };
+}
+
+// src: Havok 2014.1.0 SDK, Common/Base/Container/LocalArray/hkLocalArray.h
+template <typename ElementType>
+class hkLocalArray : public hkArray<ElementType, hkContainerHeapAllocator>
+{
+public:
+    __forceinline hkLocalArray(int capacity) : m_initialCapacity(capacity)
+    {
+        this->m_data = hkAllocateStack<ElementType>(capacity);
+        this->m_capacityAndFlags = capacity | hkArray<ElementType, hkContainerHeapAllocator>::DONT_DEALLOCATE_FLAG;
+        m_localMemory = this->m_data;
+    }
+
+    __forceinline ~hkLocalArray()
+    {
+        if (m_localMemory == this->m_data)
+        {
+            this->m_size = 0;
+        }
+        hkDeallocateStack<ElementType>(m_localMemory, m_initialCapacity);
+    }
+    ElementType* m_localMemory;
+    int m_initialCapacity;
+};
+
+// src: Havok 2014.1.0 SDK, Geometry/Internal/Algorithms/TreeQueries/hkcdTreeQueries.h
+struct hkcdTreeQueriesStacks
+{
+    template <int StackSize, typename Element>
+    struct Dynamic
+    {
+        Dynamic() : m_stack(StackSize) {}
+        ~Dynamic() {}
+        hkLocalArray<Element> m_stack;
+    };
+};
+
+template <template <int, typename> class STACK_TYPE, int N_SIZE, int HAS_GET_LEAF_TREE>
+struct hkcdTreeQueries
+{
+    template <typename QUERY>
+    struct BaseWrapper
+    {
+        QUERY& m_query;
+        BaseWrapper(QUERY& q) : m_query(q) {}
+    };
+
+    template <typename QUERY>
+    struct ClosestFromPointWrapper : BaseWrapper<QUERY>
+    {
+        hkVector4f m_point;
+        hkSimdFloat32 m_distanceSquared;
+        unsigned int m_selectResult;
+        ClosestFromPointWrapper(QUERY& q) : BaseWrapper<QUERY>(q) {}
+    };
+
+    template <typename TREE, typename STACK, typename QUERY>
+    static void unary(const TREE& tree, STACK& stackInstance, QUERY& query);
+};
+
+struct hkGeometryProcessingInternals : hkGeometryProcessing
+{
+    struct NearestFeaturePolicy
+    {
+        const hkcdDynamicTree::CodecRawUlong* m_leaf;
+    };
+
+    static bool generateRandomDistribution(const hkgpMesh& mesh, int numPoints, hkArray<hkVector4f, hkContainerHeapAllocator>& points, hkPseudoRandomGenerator& rndGen);
+};
+
+// Storage, initialization flag, and cleanup callback for the default density.
+extern unsigned int S1_hkGeometryProcessing;
+extern unsigned char unityFunction[sizeof(hkGeometryProcessing::ConstFunction<hkGeometryProcessing::IFunction<hkVector4f, float> >)];
+extern void atexit_hkGeometryProcessing_generateUniformDistribution_unityFunction();
+
+// src: PC_PDB_2019 0x141804d10
+bool hkGeometryProcessing::generateUniformDistribution(const hkGeometry& geometry, int numPoints, hkArray<hkVector4f, hkContainerHeapAllocator>& points, int maxIterations, int seed, const IFunction<hkVector4f, float>* densityFunction)
+{
+    // Initialize the shared unit-density fallback on first use.
+    const unsigned int guard = S1_hkGeometryProcessing;
+    if ((guard & 1) == 0)
+    {
+        S1_hkGeometryProcessing = guard | 1;
+        new (unityFunction) ConstFunction<IFunction<hkVector4f, float> >(1.0f);
+        atexit(atexit_hkGeometryProcessing_generateUniformDistribution_unityFunction);
+    }
+
+    hkPseudoRandomGenerator rndGen(seed);
+    const IFunction<hkVector4f, float>* function = densityFunction
+        ? densityFunction
+        : reinterpret_cast<const IFunction<hkVector4f, float>*>(unityFunction);
+
+    hkgpMesh mesh;
+    mesh.appendFromGeometry(geometry, hkTransformf::getIdentity(), -1, false, true);
+    mesh.assignVertexNormals();
+    mesh.rebuildTrianglesTree(0.0f);
+
+    // Q14: Only relax the newly generated suffix of the array.
+    const int initialPointCount = points.getSize();
+    if (!hkGeometryProcessingInternals::generateRandomDistribution(mesh, numPoints, points, rndGen))
+    {
+        return false;
+    }
+
+    if (maxIterations > 0)
+    {
+        hkVector4f* newPoints = points.begin() + initialPointCount;
+        // Q14: Keep the SDK array ownership and expose its contiguous handle buffer.
+        struct LeafArray : hkArray<hkUlong, hkContainerHeapAllocator>
+        {
+            using hkArray<hkUlong, hkContainerHeapAllocator>::m_data;
+        };
+        LeafArray leaves;
+        hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr> tree;
+        leaves.setSize(numPoints);
+
+        // Each leaf points to the weighted centroid it accumulates.
+        for (int i = 0; i < numPoints; ++i)
+        {
+            hkAabb aabb;
+            aabb.m_min.setSub(newPoints[i], hkVector4f::getZero());
+            aabb.m_max.setAdd(newPoints[i], hkVector4f::getZero());
+            aabb.m_min.setXYZ_0(aabb.m_min);
+            aabb.m_max.setXYZ_0(aabb.m_max);
+            leaves[i] = tree.insert(aabb, reinterpret_cast<hkUlong>(newPoints + i));
+
+            const hkFloat32 densityValue = function->evaluate(newPoints[i]);
+            hkSimdFloat32 density;
+            density.load<1>(&densityValue);
+            newPoints[i].mul(density);
+            newPoints[i].setW(density);
+        }
+
+        {
+            // Q14: Keep the rebuild result local to the compaction step.
+            hkResult rebuildResult = tree.rebuildBranchSAH(tree.getRoot(), true, 32, 16);
+            if (rebuildResult == HK_SUCCESS)
+            {
+                tree.compactIndices();
+            }
+        }
+
+        typedef hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0> TreeQueries;
+        typedef hkGeometryProcessingInternals::NearestFeaturePolicy FeaturePolicy;
+        hkArray<hkVector4f, hkContainerHeapAllocator> probes;
+        const int numProbes = hkMath::clamp(2 * numPoints, 256, 8192);
+        probes.reserveExactly(numProbes);
+
+        for (int iteration = 0; iteration < maxIterations; ++iteration)
+        {
+            probes.clear();
+            if (hkGeometryProcessingInternals::generateRandomDistribution(mesh, numProbes, probes, rndGen))
+            {
+                // Each probe contributes to its closest existing centroid.
+                for (int i = 0; i < probes.getSize(); ++i)
+                {
+                    FeaturePolicy policy;
+                    TreeQueries::ClosestFromPointWrapper<FeaturePolicy> query(policy);
+                    policy.m_leaf = 0;
+                    {
+                        // Q14: The heap probe and the stack query are disjoint for this copy.
+                        const hkVector4f* __restrict point = &probes[i];
+                        query.m_point = *point;
+                    }
+                    query.m_distanceSquared = hkSimdFloat32::getConstant<HK_QUADREAL_MAX>();
+                    query.m_selectResult = 0;
+                    {
+                        hkcdTreeQueriesStacks::Dynamic<64, hkUlong> stack;
+                        TreeQueries::unary(tree, stack, query);
+                    }
+
+                    if (policy.m_leaf)
+                    {
+                        hkVector4f* target = reinterpret_cast<hkVector4f*>(policy.m_leaf->getData());
+                        const hkFloat32 densityValue = function->evaluate(probes[i]);
+                        hkSimdFloat32 density;
+                        density.load<1>(&densityValue);
+                        probes[i].mul(density);
+                        probes[i].setW(density);
+                        target->add(probes[i]);
+                    }
+                }
+
+                // Normalize centroids before refreshing leaf bounds and weights.
+                for (int i = 0; i < numPoints; ++i)
+                {
+                    hkSimdFloat32 invW;
+                    invW.setReciprocal<HK_ACC_FULL, HK_DIV_IGNORE>(newPoints[i].getW());
+                    newPoints[i].mul(invW);
+
+                    const hkUlong* slots = leaves.m_data;
+                    hkAabb aabb;
+                    aabb.m_min.setSub(newPoints[i], hkVector4f::getZero());
+                    aabb.m_max.setAdd(newPoints[i], hkVector4f::getZero());
+                    aabb.m_min.setXYZ_0(aabb.m_min);
+                    aabb.m_max.setXYZ_0(aabb.m_max);
+                    tree.update(slots[i], aabb);
+
+                    const hkFloat32 densityValue = function->evaluate(newPoints[i]);
+                    hkSimdFloat32 density;
+                    density.load<1>(&densityValue);
+                    newPoints[i].mul(density);
+                    newPoints[i].setW(density);
+                }
+            }
+            else
+            {
+                return false;
+            }
+        }
+    }
+    return true;
+}
+}   // namespace ns_hkGeometryProcessing_generateUniformDistribution
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141806c90
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
-namespace ns_hkGeometryProcessing_generateClusters_hkGeometryProcessing_3 {
+namespace ns_hkGeometryProcessing_generateClusters_hkAabb {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_OLD_VECTOR4_INTERFACE
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
@@ -603,7 +1153,7 @@ void hkGeometryProcessing::generateClusters(const hkAabb *aabbs, int numAabbs, i
         }
     }
 }
-}   // namespace ns_hkGeometryProcessing_generateClusters_hkGeometryProcessing_3
+}   // namespace ns_hkGeometryProcessing_generateClusters_hkAabb
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
@@ -1592,3 +2142,625 @@ void hkGeometryProcessing::fixTJunctions(hkGeometry& geometry, float maxDistance
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
+
+// @f4 0x141808880
+namespace ns_hkGeometryProcessing_subdivideGeometry {
+struct hkGeometry : public hkReferencedObject
+{
+    struct Triangle
+    {
+        int m_a;
+        int m_b;
+        int m_c;
+        int m_material;
+
+        void set(int a, int b, int c, int material)
+        {
+            m_a = a;
+            m_b = b;
+            m_c = c;
+            m_material = material;
+        }
+    };
+
+    hkArray<hkVector4> m_vertices;
+    hkArray<Triangle> m_triangles;
+};
+
+namespace hkGeometryProcessingInternals
+{
+struct HashedEdgeValue
+{
+    int m_a;
+    int m_b;
+    int m_vertex;
+
+    HashedEdgeValue() : m_a(-1), m_b(-1), m_vertex(-1) {}
+
+    HashedEdgeValue(int a, int b) : m_a(hkMath::min2(a, b)), m_b(hkMath::max2(a, b)), m_vertex(-1) {}
+
+    bool operator==(const HashedEdgeValue& other) const { return other.m_a == m_a && other.m_b == m_b; }
+
+    int getHash() const { return ((m_a * 423229u) ^ (m_b * 1808033u)) & 0x7fffffff; }
+};
+}
+
+class hkGeometryProcessing
+{
+public:
+    template <typename T, typename Allocator = hkContainerHeapAllocator>
+    class HashTable
+    {
+    public:
+        explicit __forceinline HashTable(int numBuckets) : m_numEntries(0) { setBucketsCount(numBuckets); }
+
+        __forceinline void setBucketsCount(int numBuckets)
+        {
+            m_buckets.clear();
+            m_numEntries = 0;
+            m_buckets.setSize(numBuckets);
+            for (int i = 0; i < numBuckets; ++i) {
+                m_buckets[i].clear();
+            }
+        }
+
+        T* find(int hash, const T& key)
+        {
+            hkArray<T, Allocator>& bucket = m_buckets[unsigned(hash) % m_buckets.getSize()];
+            const int index = bucket.indexOf(key);
+            T* result;
+            if (index == -1) {
+                result = 0;
+            } else {
+                result = &bucket[index];
+            }
+            return result;
+        }
+
+        __forceinline T* insert(int hash, const T& value)
+        {
+            ++m_numEntries;
+            hkArray<T, Allocator>& bucket = m_buckets[unsigned(hash) % m_buckets.getSize()];
+            bucket.expandOne() = value;
+            return &bucket.back();
+        }
+
+    private:
+        hkArray<hkArray<T, Allocator>, Allocator> m_buckets;
+        int m_numEntries;
+    };
+
+    static void subdivideGeometry(hkGeometry& geometry);
+};
+
+extern "C" const __m128 g_vectorfConstants_18_m128_f32_0;
+
+// src: PC_PDB_2019 0x141808880
+void hkGeometryProcessing::subdivideGeometry(hkGeometry& geometry)
+{
+    using hkGeometryProcessingInternals::HashedEdgeValue;
+    HashTable<HashedEdgeValue> edges(geometry.m_triangles.getSize());
+    const int numTriangles = geometry.m_triangles.getSize();
+    for (int i = 0; i < numTriangles; ++i) {
+        hkGeometry::Triangle* children = geometry.m_triangles.expandBy(3);
+        hkGeometry::Triangle& triangle = geometry.m_triangles[i];
+        int midpoints[3] = {-1, -1, -1};
+        const int vertices[3] = {triangle.m_a, triangle.m_b, triangle.m_c};
+        for (int current = 0, previous = 2; current < 3; previous = current++) {
+            HashedEdgeValue key(vertices[previous], vertices[current]);
+            const int hash = key.getHash();
+            HashedEdgeValue* edge = edges.find(hash, key);
+            if (!edge) {
+                key.m_vertex = geometry.m_vertices.getSize();
+                hkVector4 midpoint;
+                midpoint.setInterpolate(geometry.m_vertices[key.m_a], geometry.m_vertices[key.m_b],
+                                        hkSimdReal::convert(g_vectorfConstants_18_m128_f32_0));
+                geometry.m_vertices.pushBack(midpoint);
+                edge = edges.insert(hash, key);
+            }
+            midpoints[previous] = edge->m_vertex;
+        }
+        children[0].set(vertices[0], midpoints[0], midpoints[2], triangle.m_material);
+        children[1].set(vertices[1], midpoints[1], midpoints[0], triangle.m_material);
+        children[2].set(vertices[2], midpoints[2], midpoints[1], triangle.m_material);
+        triangle.m_a = midpoints[0];
+        triangle.m_b = midpoints[1];
+        triangle.m_c = midpoints[2];
+    }
+}
+}   // namespace ns_hkGeometryProcessing_subdivideGeometry
+
+// @f4 0x141808fd0
+namespace ns_hkGeometryProcessing_laplacianSmoothing {
+struct hkGeometry : hkReferencedObject {
+  struct Triangle {
+    int m_a, m_b, m_c, m_material;
+  };
+  hkArray<hkVector4f> m_vertices;
+  hkArray<Triangle> m_triangles;
+};
+namespace hkgpIndexedMeshDefinitions {
+struct Vertex {
+  Vertex *m_next, *m_prev;
+  union {
+    hkUlong m_uid;
+    int m_index;
+  };
+};
+struct Triangle {
+  Triangle *m_next, *m_prev;
+  Vertex *m_vertices[3];
+  hkUlong m_links[3];
+  int m_index;
+};
+struct Edge {
+  Triangle *triangle;
+  int index;
+  Vertex *start() const { return triangle->m_vertices[index]; }
+  Vertex *end() const {
+    return triangle->m_vertices[(hkLong(9) >> (2 * index)) & 3];
+  }
+  static int compareVertices(const Vertex *a, const Vertex *b) {
+    return a->m_uid < b->m_uid ? -1 : a->m_uid > b->m_uid ? 1 : 0;
+  }
+  Edge nextEdge() const {
+    Edge e = {triangle, (9 >> (2 * index)) & 3};
+    return e;
+  }
+  Edge nextFace() const {
+    Edge e = {triangle->m_next, 0};
+    return e;
+  }
+  bool hasTwin() const { return (triangle->m_links[index] & ~hkUlong(3)) != 0; }
+  bool isMaster() const {
+    int order = compareVertices(start(), end());
+    if (order < 0)
+      return true;
+    if (order > 0)
+      return false;
+    return true;
+  }
+};
+} // namespace hkgpIndexedMeshDefinitions
+template <class E, class V, class T, class A>
+class hkgpAbstractMesh : public hkReferencedObject {
+public:
+  template <class Item> struct List {
+    void *m_allocator;
+    Item *m_first;
+    int m_size;
+  };
+  List<V> m_vertices;
+  List<T> m_triangles;
+  class EdgeIterator {
+    void next();
+
+  public:
+    E m_edge;
+    EdgeIterator(E first) : m_edge(first) {
+      if (first.triangle && !first.isMaster() && first.hasTwin())
+        next();
+    }
+    operator const void *() const { return m_edge.triangle ? this : 0; }
+    void operator++() { next(); }
+  };
+  EdgeIterator getEdgeIterator() const {
+    E first = {m_triangles.m_first, 0};
+    return EdgeIterator(first);
+  }
+};
+class hkgpIndexedMesh
+    : public hkgpAbstractMesh<
+          hkgpIndexedMeshDefinitions::Edge, hkgpIndexedMeshDefinitions::Vertex,
+          hkgpIndexedMeshDefinitions::Triangle, hkContainerHeapAllocator> {
+public:
+  char m_mapsAndSets[0x50];
+  hkgpIndexedMesh();
+  virtual ~hkgpIndexedMesh();
+  void appendFromGeometry(const hkGeometry &);
+};
+typedef hkgpAbstractMesh<
+    hkgpIndexedMeshDefinitions::Edge, hkgpIndexedMeshDefinitions::Vertex,
+    hkgpIndexedMeshDefinitions::Triangle, hkContainerHeapAllocator>
+    Mesh;
+
+// @f4-second-body 0x14180ff80
+template <> void Mesh::EdgeIterator::next() {
+  if (!m_edge.triangle)
+    return;
+  do {
+    do {
+      m_edge = m_edge.nextEdge();
+    } while (m_edge.index && !m_edge.isMaster() && m_edge.hasTwin());
+    if (m_edge.index && (m_edge.isMaster() || !m_edge.hasTwin()))
+      return;
+    m_edge = m_edge.nextFace();
+  } while (m_edge.triangle && !m_edge.isMaster() && m_edge.hasTwin());
+}
+
+extern const hkVector4f g_vectorfConstants_2_m128_f32_0;
+
+class hkGeometryProcessing {
+public:
+  static void laplacianSmoothing(hkGeometry &, int, float);
+};
+
+// src: PC_PDB_2019 0x141808fd0
+void hkGeometryProcessing::laplacianSmoothing(hkGeometry &geometry,
+                                              int iterations, float factor) {
+  hkArray<hkVector4f> vertices;
+  vertices.setSize(geometry.m_vertices.getSize(), g_vectorfConstants_2_m128_f32_0);
+  hkArray<int> counts;
+  counts.setSize(geometry.m_vertices.getSize(), 0);
+  hkgpIndexedMesh mesh;
+  mesh.appendFromGeometry(geometry);
+  hkSimdFloat32 blend = hkSimdFloat32::fromFloat(factor);
+
+  for (int n = 0; n < iterations; ++n) {
+    for (Mesh::EdgeIterator it = mesh.getEdgeIterator(); it; ++it) {
+      const hkgpIndexedMeshDefinitions::Edge &edge = it.m_edge;
+      vertices[edge.start()->m_index].add(geometry.m_vertices[edge.end()->m_index]);
+      ++counts[edge.start()->m_index];
+      vertices[edge.end()->m_index].add(geometry.m_vertices[edge.start()->m_index]);
+      ++counts[edge.end()->m_index];
+    }
+
+    hkArray<hkVector4f> &sums = vertices;
+    hkArray<int> &neighborCounts = counts;
+    hkArray<hkVector4f> &positions = geometry.m_vertices;
+    for (int i = 0; i < sums.getSize(); ++i) {
+      if (neighborCounts[i] > 0) {
+        hkVector4f &sum = sums[i];
+        hkSimdFloat32 degree;
+        degree.setFromInt32(neighborCounts[i]);
+        hkSimdFloat32 scale;
+        scale.setReciprocal(degree);
+        sum.mul(scale);
+        positions[i].setInterpolate(positions[i], sums[i], blend);
+        neighborCounts[i] = 0;
+        sums[i].setZero();
+      }
+    }
+  }
+}
+}   // namespace ns_hkGeometryProcessing_laplacianSmoothing
+
+// @f4 0x14180bd80
+namespace ns_hkGeometryProcessing_HashTable_ctor_hkGeometryProcessingInternals {
+namespace hkGeometryProcessingInternals
+{
+    // An edge key and the value stored for it (12 bytes).
+    struct HashedEdgeValue
+    {
+        int m_vertexA;
+        int m_vertexB;
+        int m_value;
+    };
+}
+
+struct hkGeometryProcessing
+{
+    // A table of buckets, each an array of the items whose hash falls into it.
+    template <typename T, typename ALLOCATOR>
+    struct HashTable
+    {
+        HashTable(int numBuckets);
+
+        hkArray<hkArray<T, ALLOCATOR>, ALLOCATOR> m_buckets;
+        int m_numItems;
+    };
+};
+
+// src: PC_PDB_2019 0x14180bd80
+template <typename T, typename ALLOCATOR>
+hkGeometryProcessing::HashTable<T, ALLOCATOR>::HashTable(int numBuckets) : m_numItems(0)
+{
+    m_buckets.clear();
+    m_numItems = 0;
+    m_buckets.setSize(numBuckets);
+    for (int i = 0; i < numBuckets; i++)
+    {
+        m_buckets[i].clear();
+    }
+}
+
+template struct hkGeometryProcessing::HashTable<hkGeometryProcessingInternals::HashedEdgeValue, hkContainerHeapAllocator>;
+}   // namespace ns_hkGeometryProcessing_HashTable_ctor_hkGeometryProcessingInternals
+
+// @f4 0x14180c3f0
+namespace ns_hkcdTreeQueriesStacks_Dynamic_64_unsigned_int_dtor {
+extern "C" void* (__stdcall* __imp_TlsGetValue)(unsigned long dwTlsIndex);
+
+// src: PC_PDB_2019 0x14180c3f0
+extern unsigned int hkMemoryRouter_s_memoryRouter;
+
+class hkContainerHeapAllocator
+{
+public:
+	virtual void Unknown00();
+	virtual void Unknown01();
+	virtual void Unknown02();
+	virtual void Unknown03();
+	virtual void Free(void* p, int numBytes);
+};
+
+extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
+
+class hkLifoAllocator
+{
+public:
+	static void free(void* p, int numBytes)
+	{
+		int iSize = (numBytes + 0x7F) & ~0x7F;
+		hkLifoAllocator* pAlloc = (hkLifoAllocator*)__imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
+		int iSize16 = (iSize + 0xF) & ~0xF;
+		if (iSize <= pAlloc->m_iBlockSize
+			&& (char*)p + iSize16 == pAlloc->m_pCur
+			&& pAlloc->m_pBlockStart != p)
+		{
+			pAlloc->m_pCur = (char*)p;
+			return;
+		}
+		pAlloc->slowBlockFree(p, iSize16);
+	}
+
+	char m_pad0[0x10];
+	int m_iBlockSize;
+	char m_pad1[4];
+	char* m_pCur;
+	char m_pad2[8];
+	void* m_pBlockStart;
+
+protected:
+	void slowBlockFree(void* p, int numBytes);
+};
+
+struct Elem
+{
+	char m_pad[4];
+};
+
+template <typename T, typename A>
+class hkArray
+{
+public:
+	T* m_data;
+	int m_size;
+	int m_capacityAndFlags;
+
+	~hkArray()
+	{
+		m_size = 0;
+		if (m_capacityAndFlags >= 0)
+		{
+			A& alloc = hkContainerHeapAllocator_s_alloc;
+			alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
+		}
+		m_data = 0;
+		m_capacityAndFlags = 0x80000000;
+	}
+};
+
+template <typename T>
+class hkLocalArray : public hkArray<T, hkContainerHeapAllocator>
+{
+public:
+	T* m_pLocal;
+	int m_iLocalSize;
+
+	~hkLocalArray()
+	{
+		if (m_pLocal == this->m_data)
+			this->m_size = 0;
+
+		hkLifoAllocator::free(m_pLocal, m_iLocalSize * (int)sizeof(T));
+	}
+};
+
+template class hkLocalArray<Elem>;
+}   // namespace ns_hkcdTreeQueriesStacks_Dynamic_64_unsigned_int_dtor
+
+// @f4 0x14180c4b0
+namespace ns_hkcdTreeQueriesStacks_Dynamic_64_unsigned_int64_dtor {
+extern "C" void* (__stdcall* __imp_TlsGetValue)(unsigned long dwTlsIndex);
+
+// src: PC_PDB_2019 0x14180c4b0
+extern unsigned int hkMemoryRouter_s_memoryRouter;
+
+class hkContainerHeapAllocator
+{
+public:
+	virtual void Unknown00();
+	virtual void Unknown01();
+	virtual void Unknown02();
+	virtual void Unknown03();
+	virtual void Free(void* p, int numBytes);
+};
+
+extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
+
+class hkLifoAllocator
+{
+public:
+	static void free(void* p, int numBytes)
+	{
+		int iSize = (numBytes + 0x7F) & ~0x7F;
+		hkLifoAllocator* pAlloc = (hkLifoAllocator*)__imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
+		int iSize16 = (iSize + 0xF) & ~0xF;
+		if (iSize <= pAlloc->m_iBlockSize
+			&& (char*)p + iSize16 == pAlloc->m_pCur
+			&& pAlloc->m_pBlockStart != p)
+		{
+			pAlloc->m_pCur = (char*)p;
+			return;
+		}
+		pAlloc->slowBlockFree(p, iSize16);
+	}
+
+	char m_pad0[0x10];
+	int m_iBlockSize;
+	char m_pad1[4];
+	char* m_pCur;
+	char m_pad2[8];
+	void* m_pBlockStart;
+
+protected:
+	void slowBlockFree(void* p, int numBytes);
+};
+
+struct Elem
+{
+	char m_pad[8];
+};
+
+template <typename T, typename A>
+class hkArray
+{
+public:
+	T* m_data;
+	int m_size;
+	int m_capacityAndFlags;
+
+	~hkArray()
+	{
+		m_size = 0;
+		if (m_capacityAndFlags >= 0)
+		{
+			A& alloc = hkContainerHeapAllocator_s_alloc;
+			alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
+		}
+		m_data = 0;
+		m_capacityAndFlags = 0x80000000;
+	}
+};
+
+template <typename T>
+class hkLocalArray : public hkArray<T, hkContainerHeapAllocator>
+{
+public:
+	T* m_pLocal;
+	int m_iLocalSize;
+
+	~hkLocalArray()
+	{
+		if (m_pLocal == this->m_data)
+			this->m_size = 0;
+
+		hkLifoAllocator::free(m_pLocal, m_iLocalSize * (int)sizeof(T));
+	}
+};
+
+template class hkLocalArray<Elem>;
+}   // namespace ns_hkcdTreeQueriesStacks_Dynamic_64_unsigned_int64_dtor
+
+// @f4 0x14180cbe0
+namespace ns_hkLocalArray_unsigned_int64_dtor {
+// Havok array with an initial buffer taken from the thread's stack allocator: on destruction the local
+// buffer goes back to the stack allocator, then the heap buffer (if the array grew) is freed.
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* p, int numBytes);
+    virtual void* bufAlloc(int& reqNumBytesInOut);
+    virtual void bufFree(void* p, int numBytes);
+};
+
+// The container heap allocator's shared instance.
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
+
+struct hkContainerHeapAllocator
+{
+    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
+};
+
+// Last-in first-out allocator for short-lived per-thread buffers.
+class hkLifoAllocator
+{
+public:
+    void fastBlockFree(void* p, int numBytesIn)
+    {
+        int numBytes = (numBytesIn + 15) & ~15;
+        if (numBytesIn <= m_slabSize && static_cast<char*>(p) + numBytes == m_cur && m_firstNonLifoEnd != p)
+            m_cur = p;
+        else
+            slowBlockFree(p, numBytes);
+    }
+
+    void* vtable;
+    void* m_jobQueue;
+    int m_slabSize;
+    void* m_cur;
+    void* m_end;
+    void* m_firstNonLifoEnd;
+
+protected:
+    void slowBlockFree(void* p, int numBytes);
+};
+
+// The thread-local memory router index.
+extern unsigned long hkMemoryRouter_s_memoryRouter;
+
+class hkMemoryRouter
+{
+public:
+    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
+    hkLifoAllocator& stack() { return m_stack; }
+
+    hkLifoAllocator m_stack;
+};
+
+// Returns a buffer of n elements to the thread's stack allocator.
+template <class T>
+inline void hkDeallocateStack(T* p, int n)
+{
+    hkMemoryRouter::getInstance().stack().fastBlockFree(p, (sizeof(T) * n + 127) & ~127);
+}
+
+template <class T, class Allocator>
+class hkArray
+{
+public:
+    enum
+    {
+        CAPACITY_MASK = 0x3fffffff,
+        DONT_DEALLOCATE_FLAG = 0x80000000
+    };
+
+    ~hkArray()
+    {
+        m_size = 0;
+        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
+            Allocator::get().bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(T));
+        m_data = 0;
+        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
+    }
+
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+template <class T>
+class hkLocalArray : public hkArray<T, hkContainerHeapAllocator>
+{
+public:
+    ~hkLocalArray();
+
+    T* m_localMemory;
+    int m_initialCapacity;
+};
+
+// src: PC_PDB_2019 0x14180cbe0
+template <>
+hkLocalArray<unsigned __int64>::~hkLocalArray()
+{
+    if (m_localMemory == m_data)
+        m_size = 0;
+    hkDeallocateStack(m_localMemory, m_initialCapacity);
+}
+}   // namespace ns_hkLocalArray_unsigned_int64_dtor

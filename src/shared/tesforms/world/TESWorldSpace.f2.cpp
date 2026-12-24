@@ -3,12 +3,14 @@
 #include "NiPoint3.h"
 #include <math.h>
 #include <float.h>
+#include <emmintrin.h>
+#include <xmmintrin.h>
 
 // @f4 0x140491780
 namespace ns_TESWorldSpace_LoadPartial {
 // src: PC_PDB_2019 0x140491780
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct TESFile;
 struct TESWorldSpace;
@@ -40,7 +42,7 @@ struct TESWorldSpace
 
 extern "C" int TESFile_GetTESChunk(TESFile* file);
 extern "C" bool TESFile_NextChunk(TESFile* file);
-extern "C" bool TESFile_GetChunkData_void_u_int(TESFile* file, void* data, unsigned int size);
+extern "C" bool TESFile_GetChunkData_uint(TESFile* file, void* data, unsigned int size);
 extern "C" bool TESFile_GetMaster(const unsigned int* flags);
 extern "C" OFFSET_DATA* TESWorldSpace_CreateOffsetData(TESWorldSpace* self, TESFile* file);
 
@@ -52,8 +54,8 @@ inline float Upper2(float a, float b) { return (b <= a) ? b : a; }
 struct MemoryContext
 {
     uint32_t saved;
-    MemoryContext() : saved(etMemContextS_2) { etMemContextS_2 = 0x68; }
-    ~MemoryContext() { etMemContextS_2 = saved; }
+    MemoryContext() : saved(etMemContextS) { etMemContextS = 0x68; }
+    ~MemoryContext() { etMemContextS = saved; }
 };
 
 bool TESWorldSpace::LoadPartial(TESFile* apFile)
@@ -70,7 +72,7 @@ bool TESWorldSpace::LoadPartial(TESFile* apFile)
         {
         case 0x394d414e:
             ShortPoint highPoint;
-            TESFile_GetChunkData_void_u_int(apFile, &highPoint, 8);
+            TESFile_GetChunkData_uint(apFile, &highPoint, 8);
             maxX = (maxX > highPoint.x) ? maxX : highPoint.x;
             maxY = (maxY > highPoint.y) ? maxY : highPoint.y;
             if (TESFile_GetMaster((const unsigned int*)apFile))
@@ -81,7 +83,7 @@ bool TESWorldSpace::LoadPartial(TESFile* apFile)
             break;
         case 0x304d414e:
             ShortPoint lowPoint;
-            TESFile_GetChunkData_void_u_int(apFile, &lowPoint, 8);
+            TESFile_GetChunkData_uint(apFile, &lowPoint, 8);
             minX = (minX < lowPoint.x) ? minX : lowPoint.x;
             minY = (minY < lowPoint.y) ? minY : lowPoint.y;
             if (TESFile_GetMaster((const unsigned int*)apFile))
@@ -408,3 +410,39 @@ void TESWorldSpace::EnumReferencesCloseToPoint(const NiPoint3& aPoint1, float af
         pPersistentCell->EnumReferencesCloseToPoint(aPoint1, afRadius1, aPoint2, afRadius2, apfnEnumFunc, aiEnumData);
 }
 }   // namespace ns_TESWorldSpace_EnumReferencesCloseToPoint
+
+// @f4 0x14049bba0
+namespace ns_FindClosestPerchFunctor_operator_call {
+struct Object
+{
+    float x;
+    float y;
+    float z;
+    float radius;
+    void* target;
+};
+
+struct Other
+{
+    uint8_t unknown000[0xd0];
+    __m128 position;
+};
+
+bool FindClosestPerchFunctor_operator_call(Object* object, Other* other)
+{
+    __m128 objectPosition;
+    objectPosition.m128_f32[0] = object->x;
+    objectPosition.m128_f32[1] = object->y;
+    objectPosition.m128_f32[2] = object->z;
+    __m128 difference = _mm_sub_ps(other->position, objectPosition);
+    float distanceSquared = difference.m128_f32[0] * difference.m128_f32[0] +
+                            difference.m128_f32[1] * difference.m128_f32[1] +
+                            difference.m128_f32[2] * difference.m128_f32[2];
+    if (distanceSquared < object->radius)
+    {
+        object->radius = distanceSquared;
+        object->target = other;
+    }
+    return true;
+}
+}   // namespace ns_FindClosestPerchFunctor_operator_call

@@ -104,7 +104,7 @@ hclBendLinkConstraintSetMx::hclBendLinkConstraintSetMx()
 
 // @f4 0x141df48d0
 namespace ns_hkArray_hclBendLinkConstraintSetMx_Batch_hkContainerHeapAllocator_dtor {
-struct _141df48d0_Alloc {
+struct Alloc {
     virtual void v0() = 0;
     virtual void v1() = 0;
     virtual void v2() = 0;
@@ -114,7 +114,7 @@ struct _141df48d0_Alloc {
 
 extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
 
-struct _141df48d0_Array {
+struct Array {
     void* data;
     int32_t size;
     int32_t capAndFlags;
@@ -124,11 +124,11 @@ struct _141df48d0_Array {
     void ClearAndDeallocate();
 };
 
-void _141df48d0_Array::ClearAndDeallocate() {
+void Array::ClearAndDeallocate() {
     int32_t cap = capAndFlags;
     size = 0;
     if (cap >= 0) {
-        ((_141df48d0_Alloc*)hkContainerHeapAllocator_s_alloc)->Free(data, (cap & 0x3fffffff) * 0x1c0);
+        ((Alloc*)hkContainerHeapAllocator_s_alloc)->Free(data, (cap & 0x3fffffff) * 0x1c0);
         data = 0;
         capAndFlags = (int32_t)0x80000000u;
     } else {
@@ -373,8 +373,8 @@ void hkArrayBase<hclBendLinkConstraintSetMx::Single>::_clearAndDeallocate(hkMemo
 }   // namespace ns_hkArrayBase_hclBendLinkConstraintSetMx_Single_clearAndDeallocate
 
 // @f4 0x141df4c00
-namespace ns_hkArray_clearAndDeallocate_hclBendLinkConstraintSetMxReflection {
-struct _141df4c00_Alloc {
+namespace ns_hkArray_clearAndDeallocate_hclBendLinkConstraintSetMx_Batch {
+struct Alloc {
     virtual void v0() = 0;
     virtual void v1() = 0;
     virtual void v2() = 0;
@@ -384,7 +384,7 @@ struct _141df4c00_Alloc {
 
 extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
 
-struct _141df4c00_Array {
+struct Array {
     void* data;
     int32_t size;
     int32_t capAndFlags;
@@ -394,11 +394,11 @@ struct _141df4c00_Array {
     void ClearAndDeallocate();
 };
 
-void _141df4c00_Array::ClearAndDeallocate() {
+void Array::ClearAndDeallocate() {
     int32_t cap = capAndFlags;
     size = 0;
     if (cap >= 0) {
-        ((_141df4c00_Alloc*)hkContainerHeapAllocator_s_alloc)->Free(data, (cap & 0x3fffffff) * 0x1c0);
+        ((Alloc*)hkContainerHeapAllocator_s_alloc)->Free(data, (cap & 0x3fffffff) * 0x1c0);
         data = 0;
         capAndFlags = (int32_t)0x80000000u;
     } else {
@@ -406,10 +406,10 @@ void _141df4c00_Array::ClearAndDeallocate() {
         capAndFlags = (int32_t)0x80000000u;
     }
 }
-}   // namespace ns_hkArray_clearAndDeallocate_hclBendLinkConstraintSetMxReflection
+}   // namespace ns_hkArray_clearAndDeallocate_hclBendLinkConstraintSetMx_Batch
 
 // @f4 0x141df4c70
-namespace ns_hkArray_clearAndDeallocate_hclBendLinkConstraintSetMxReflection_2 {
+namespace ns_hkArray_clearAndDeallocate_hclBendLinkConstraintSetMx_Single {
 struct hkMemoryAllocator {
     virtual ~hkMemoryAllocator();
     virtual void* blockAlloc(int numBytes);
@@ -425,7 +425,7 @@ struct hkArray48 {
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_clearAndDeallocate_hclBendLinkConstraintSetMxReflection(hkArray48* self) {
+void hkArray_clearAndDeallocate_hclBendLinkConstraintSetMx(hkArray48* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
@@ -434,7 +434,7 @@ void hkArray_clearAndDeallocate_hclBendLinkConstraintSetMxReflection(hkArray48* 
     self->m_data = 0;
     self->m_capacityAndFlags = 0x80000000;
 }
-}   // namespace ns_hkArray_clearAndDeallocate_hclBendLinkConstraintSetMxReflection_2
+}   // namespace ns_hkArray_clearAndDeallocate_hclBendLinkConstraintSetMx_Single
 
 // @f4 0x142b0ad20
 namespace ns_init_hclBendLinkConstraintSetMxBatchClass {
@@ -462,14 +462,14 @@ void hkClass_ctor(hkClass* klass, const char* className, const hkClass* parentCl
                    int numDeclaredMembers, const void* defaults, const hkCustomAttributes* attributes,
                    uint32_t flags, uint32_t version);
 
-extern hkClass hclBendLinkConstraintSetMxClass_2;                // hclBendLinkConstraintSetMxClass
+extern hkClass hclBendLinkConstraintSetMxClass;                // hclBendLinkConstraintSetMxClass
 extern hkClass hclConstraintSetClass;                // its parent class
 extern const hkClassMember hclBendLinkConstraintSetMxClass_Members[]; // its member table
 
 // src: STRING "hclBendLinkConstraintSetMx" (static construction of its reflection class)
 void InitHclBendLinkConstraintSetMxClass()
 {
-    hkClass_ctor(&hclBendLinkConstraintSetMxClass_2, "hclBendLinkConstraintSetMx", &hclConstraintSetClass, 0x40, 0, 0, 0, 0, hclBendLinkConstraintSetMxClass_Members, 2, 0,
+    hkClass_ctor(&hclBendLinkConstraintSetMxClass, "hclBendLinkConstraintSetMx", &hclConstraintSetClass, 0x40, 0, 0, 0, 0, hclBendLinkConstraintSetMxClass_Members, 2, 0,
                   0, 0, 0);
 }
 }   // namespace ns_init_hclBendLinkConstraintSetMxClass
@@ -490,7 +490,7 @@ void init_hclBendLinkConstraintSetMxSingleClass()
 // @f4 0x142b0ae50
 namespace ns_init_hclBendLinkConstraintSetMxTypeInfo {
 // src: modding community (Havok hkTypeInfo)
-struct hkTypeInfo_142b0ae50
+struct LocalHkTypeInfo
 {
     const char* typeName;       // 0x00
     const char* scopedName;     // 0x08
@@ -500,7 +500,7 @@ struct hkTypeInfo_142b0ae50
     uint64_t    size;           // 0x28
 };
 
-extern hkTypeInfo_142b0ae50 hclBendLinkConstraintSetMxTypeInfo;
+extern LocalHkTypeInfo hclBendLinkConstraintSetMxTypeInfo;
 
 const void* getVtablehclBendLinkConstraintSetMx(); // the class's vtable
 void        finishLoadedObjecthclBendLinkConstraintSetMx(); // finishes a loaded object

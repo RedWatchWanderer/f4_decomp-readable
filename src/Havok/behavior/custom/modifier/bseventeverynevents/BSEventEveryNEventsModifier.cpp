@@ -8,7 +8,7 @@
 #include <type_traits>
 
 // @f4 0x141f66970
-namespace ns_BSEventEveryNEventsModifier_ctor_void {
+namespace ns_BSEventEveryNEventsModifier_ctor {
 class hkbNode;
 class hkbEventPayload;
 void hkbNode_ctor_hkbNodeType(hkbNode* node, int nodeType) throw();   // hkbNode::hkbNode(hkbNodeType)
@@ -67,7 +67,7 @@ BSEventEveryNEventsModifier::BSEventEveryNEventsModifier()
     m_numberOfEventsSeen = 0;
     m_calculatedNumberOfEventsBeforeSend = 1;
 }
-}   // namespace ns_BSEventEveryNEventsModifier_ctor_void
+}   // namespace ns_BSEventEveryNEventsModifier_ctor
 
 // @f4 0x141f669d0
 namespace ns_BSEventEveryNEventsModifier_ctor_hkFinishLoadedObjectFlag {
@@ -228,7 +228,7 @@ void Modifier::BSEventEveryNEventsModifier_handleEvent(Context* ctx, const int* 
 namespace ns_BSEventEveryNEventsModifier_cloneNode {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void* BSEventEveryNEventsModifier_ctor_BSEventEveryNEventsModifier(void* mem, void* arg);
+extern "C" void* BSEventEveryNEventsModifier_ctor(void* mem, void* arg);
 
 struct hkMemoryAllocator {
     virtual ~hkMemoryAllocator();
@@ -245,7 +245,7 @@ struct hkMemoryRouter {
 void* AllocAndConstruct(void* arg) {
     hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* mem = router->m_heap->blockAlloc(0x88);
-    return mem ? BSEventEveryNEventsModifier_ctor_BSEventEveryNEventsModifier(mem, arg) : 0;
+    return mem ? BSEventEveryNEventsModifier_ctor(mem, arg) : 0;
 }
 }   // namespace ns_BSEventEveryNEventsModifier_cloneNode
 
@@ -264,38 +264,38 @@ struct Object
 	unsigned char u79;
 };
 
-extern char string_2354[];
-extern char string_2355[];
-extern char string_2356[];
-extern char string_2357[];
-extern char string_2358[];
+extern char str_m_numberOfEventsBeforeSend_has_to_be_gre[];
+extern char str_m_minimumNumberOfEventsBeforeSend_has_to[];
+extern char str_m_minimumNumberOfEventsBeforeSend_has_to_2[];
+extern char str_Event_to_check_for_has_to_be_valid[];
+extern char str_Event_to_send_has_to_be_valid[];
 void hkStringPtr_operator_assign_char(unsigned __int64, void*);
 
 unsigned char BSEventEveryNEventsModifier_isValid(Object* apThis, void*, unsigned __int64 auiArg2)
 {
 	if ((signed char)((unsigned char)apThis->u78) <= 0)
 	{
-	hkStringPtr_operator_assign_char(auiArg2, string_2354);
+	hkStringPtr_operator_assign_char(auiArg2, str_m_numberOfEventsBeforeSend_has_to_be_gre);
 	return 0;
 	}
 	if ((signed char)((unsigned char)apThis->u79) <= 0)
 	{
-	hkStringPtr_operator_assign_char(auiArg2, string_2355);
+	hkStringPtr_operator_assign_char(auiArg2, str_m_minimumNumberOfEventsBeforeSend_has_to);
 	return 0;
 	}
 	if ((signed char)((unsigned char)apThis->u79) > (signed char)((unsigned char)apThis->u78))
 	{
-	hkStringPtr_operator_assign_char(auiArg2, string_2356);
+	hkStringPtr_operator_assign_char(auiArg2, str_m_minimumNumberOfEventsBeforeSend_has_to_2);
 	return 0;
 	}
 	if (apThis->u58 == 0xffffffff)
 	{
-	hkStringPtr_operator_assign_char(auiArg2, string_2357);
+	hkStringPtr_operator_assign_char(auiArg2, str_Event_to_check_for_has_to_be_valid);
 	return 0;
 	}
 	if (apThis->u68 == 0xffffffff)
 	{
-	hkStringPtr_operator_assign_char(auiArg2, string_2358);
+	hkStringPtr_operator_assign_char(auiArg2, str_Event_to_send_has_to_be_valid);
 	return 0;
 	}
 	return 1;

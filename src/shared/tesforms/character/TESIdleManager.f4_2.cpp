@@ -1,240 +1,585 @@
 // Functions of shared/tesforms/character/TESIdleManager in the original source (src: PDB 1.10.155).
-#define BSSCRAPARRAY_SPECIAL_MEMBERS
-#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include <stdlib.h>
+#include "BSTArray.h"
+#include "TESForm.h"
+#include "MemoryManager.h"
 #include "BSScrapArray.h"
-#include "BSTSingletonSDM.h"
-#include "BSFixedString.h"
+#include <new>
 
-// @f4 0x1405ab520
-#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_TESIdleManager_CollectIdles_TESIdleManager {
-// The lambda of this function, written out as the closure the compiler generates (its captures and its call operator), because the checker binds only placeholders.
-#define BSTARRAY_SPECIAL_MEMBERS
-#define BSSCRAPARRAY_SPECIAL_MEMBERS
+// @f4 0x1405aa120
+namespace ns_TESIdleManager_ctor {
+class TESIdleManager;
+extern TESIdleManager* BSTSingletonSDMBase_pinstanceS_TESIdleManager;
+struct IdleSingletonTraits {};
+struct IdleSingletonStaticBuffer {};
+class IdleManagerSingleton : public IdleSingletonTraits, public IdleSingletonStaticBuffer {
+public:
+    IdleManagerSingleton() { BSTSingletonSDMBase_pinstanceS_TESIdleManager = reinterpret_cast<TESIdleManager*>(this); }
+};
+void* NiMalloc(unsigned __int64);
+template<class K, class V> class NiTMapItem;
+template<class T> class DFALL {};
+template<class Allocator, class K, class V> class NiTMapBase {
+public:
+    virtual ~NiTMapBase();
+    unsigned int m_uiHashSize;
+    NiTMapItem<K,V>** m_ppkHashTable;
+    struct AntiBloatAllocator : Allocator {
+        unsigned int m_uiCount;
 
-class TESObjectREFR;
-class TESForm;
+    } m_kAllocator;
+    NiTMapBase(unsigned int hashSize) {
+        m_uiHashSize = hashSize;
+        m_kAllocator.m_uiCount = 0;
+        m_ppkHashTable = static_cast<NiTMapItem<K,V>**>(NiMalloc(hashSize * sizeof(NiTMapItem<K,V>*)));
+        memset(m_ppkHashTable, 0, m_uiHashSize * sizeof(NiTMapItem<K,V>*));
+    }
+};
+template<class K,class V> class NiTMap : public NiTMapBase<DFALL<NiTMapItem<K,V> >,K,V> {
+public:
+    NiTMap(unsigned int hashSize) : NiTMapBase<DFALL<NiTMapItem<K,V> >,K,V>(hashSize) {}
+};
+template<class Map,class V> class NiTStringTemplateMap : public Map {
+public:
+    bool m_bCopy;
+    NiTStringTemplateMap(unsigned int hashSize, bool copy) : Map(hashSize), m_bCopy(copy) {}
+};
+template<class V> class NiTStringMap : public NiTStringTemplateMap<NiTMap<const char*,V>,V> {
+public:
+    NiTStringMap(unsigned int hashSize, bool copy) : NiTStringTemplateMap<NiTMap<const char*,V>,V>(hashSize,copy) {}
+};
+template<class V> class BSTCaseInsensitiveStringMap : public NiTStringMap<V> {
+public:
+    BSTCaseInsensitiveStringMap(unsigned int hashSize=37, bool copy=true) : NiTStringMap<V>(hashSize,copy) {}
+    virtual ~BSTCaseInsensitiveStringMap();
+};
+void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
+void BSTArrayBase_ctor(BSTArrayBase*);
+template<class T> class IdleArray {
+public:
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+    IdleArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
+};
+class IDLE_ANIM_ROOT;
 class TESIdleForm;
-class BGSAction;
-struct ConditionCheckParams;
-struct TESConditionItem;
+class TESIdleManager : public IdleManagerSingleton {
+public:
+    BSTCaseInsensitiveStringMap<IDLE_ANIM_ROOT*> IdleArrayMap;
+    IdleArray<TESIdleForm*> LoadedIdleArray;
+    TESIdleManager();
+};
+// src: PC_PDB_2019 0x1405aa120
+TESIdleManager::TESIdleManager() {}
+}   // namespace ns_TESIdleManager_ctor
 
-class TESForm
+// @f4 0x1405aa1b0
+namespace ns_TESIdleManager_dtor {
+// src: PC_PDB_2019 0x1405aa1b0
+// TESIdleManager::~TESIdleManager
+
+class IDLE_ANIM_ROOT;
+
+extern "C" void* BSTSingletonSDMBase_pinstanceS_TESIdleManager;
+
+// The shared header does not declare the array destructors yet; they are
+// called through their placeholders, as the header says to.
+void BSTArrayBase_dtor(BSTArrayBase* self);
+void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* self);
+
+// ---- engine map types -------------------------------------------------
+
+template <class Key, class T>
+class NiTMap
 {
 public:
-    uint8_t unknown000[0x10];
-    uint32_t iFormFlags;		// 0x10
-    uint32_t iFormID;			// 0x14
-    uint16_t sInGameFormFlags;	// 0x18
-    uint8_t cFormType;			// 0x1a
-    uint8_t unknown01b[5];
+    virtual ~NiTMap();
+
+protected:
+    void* m_lists;        // +0x08
+    uint32_t m_hashSize;  // +0x10
+    uint32_t m_numItems;  // +0x14
+    void* m_freeList;     // +0x18
+    uint32_t m_numFree;   // +0x20
+    uint32_t m_pad;       // +0x24
 };
 
-struct ConditionCheckParams
-{
-    ConditionCheckParams(TESObjectREFR* apActionRef, TESObjectREFR* apTargetRef, const TESForm* apForm);
-    TESObjectREFR* pActionRef;					// 0x0
-    TESObjectREFR* pTargetRef;					// 0x8
-    const void* pScopeQuest;					// 0x10
-    const void* pScopeEvent;					// 0x18
-    void* pScopeActor;							// 0x20
-    const void* pRunningPackageData;			// 0x28
-    void* pObjectTemplateItem;					// 0x30
-    const TESForm* pExtraForms[5];				// 0x38
-    uint32_t uiExtraFormCount;					// 0x60
-    bool bOutDispFailure;						// 0x64
-    uint8_t unknown065[3];
-};
-
-class TESCondition
+template <class Parent, class T>
+class NiTStringTemplateMap : public Parent
 {
 public:
-    bool IsTrue(ConditionCheckParams& arParams) const;
-    TESConditionItem* pHead;	// 0x0
-};
-
-class NiFormArray
-{
-public:
-    virtual ~NiFormArray();
-    TESForm* GetFormAt(uint32_t auiIndex) const;
-
-    TESForm** pFormData;		// 0x8
-    uint32_t uiAllocSize;		// 0x10
-    uint32_t uiSize;			// 0x14
-    uint32_t unknown018;		// 0x18
-    uint32_t unknown01c;		// 0x1c
-};
-
-class IDLE_ANIM_ROOT
-{
-public:
-    NiFormArray ActionAnimA;				// 0x0
-    NiFormArray LooseAnimA;					// 0x20
-    BSFixedString BehaviorGraphName;		// 0x40
+    virtual ~NiTStringTemplateMap();
 };
 
 template <class T>
-class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase
+class BSTCaseInsensitiveStringMap
+    : public NiTStringTemplateMap<NiTMap<const char*, T>, T>
 {
 public:
-    BSScrapArray()
+    ~BSTCaseInsensitiveStringMap() {}
+};
+
+// ---- engine array type ------------------------------------------------
+
+template <class T>
+class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
+{
+public:
+    ~BSTArray()
     {
-        InitialReserve(BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(this), 17, sizeof(T));
-    }
-    ~BSScrapArray()
-    {
-        if (data)
-        {
+        if (data) {
             Deallocate();
             size = 0;
         }
+        BSTArrayBase_dtor(this);
+        BSTArrayHeapAllocator_dtor(this);
     }
-    struct Iterator
-    {
-        T* pCur;
-        Iterator(T* apCur = 0) : pCur(apCur) {}
-        T& operator*() const { return *pCur; }
-        Iterator& operator++() { ++pCur; return *this; }
-        bool operator!=(const Iterator& aRhs) const { return pCur != aRhs.pCur; }
-    };
-    Iterator begin() { return Iterator(size == 0 ? 0 : static_cast<T*>(data)); }
-    Iterator end() { return Iterator(size == 0 ? 0 : static_cast<T*>(data) + size); }
-    void Clear()
-    {
-        if (data)
-            size = 0;
-    }
-    uint32_t Add(const T& arItem)
-    {
-        uint32_t uiCapacity = capacity;
-        uint32_t uiIndex;
-        {
-            BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-            uiIndex = AddUninitialized(functor, uiCapacity, sizeof(T));
-        }
-        if (uiIndex != uint32_t(-1))
-        {
-            T* pSlot = static_cast<T*>(data) + uiIndex;
-            if (pSlot)
-                *pSlot = arItem;
-        }
-        return uiIndex;
-    }
+
+    T* m_items;
 };
 
-struct CollectIdleFunctor;
+// ---- the manager ------------------------------------------------------
 
-void TESIdleForm_ForEachIdle_lambda_75c70356(const TESIdleForm* apIdleForm, CollectIdleFunctor& arFunctor);	// TESIdleForm::ForEachIdle<lambda> (src: PDB 1.10.155 0x1405ac6e0)
-
-class TESIdleForm : public TESForm
+template <class T>
+class BSTSingletonSDM
 {
 public:
-    bool CheckIdleEvent() const;
-
-    TESCondition Conditions;		// 0x20
-    uint8_t unknown028[8];			// 0x28
-    NiFormArray* pChildIdles;		// 0x30
-    TESIdleForm* pParentIdle;		// 0x38
-    TESIdleForm* pPrevIdle;			// 0x40
-    uint8_t unknown048[0x28];		// 0x48
+    ~BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_TESIdleManager = 0; }
 };
 
-struct CollectIdleFunctor
-{
-    TESObjectREFR* actionRef;
-    TESObjectREFR** targetRef;
-    BSScrapArray<const TESIdleForm*>* idleArray;
-
-    bool operator()(const TESIdleForm* apIdleForm) const
-    {
-        ConditionCheckParams params(actionRef, *targetRef, 0);
-        int result = apIdleForm->Conditions.IsTrue(params) ? 1 : 0;
-        if (result == 1)
-        {
-            if (apIdleForm->CheckIdleEvent())
-                idleArray->Add(apIdleForm);
-        }
-        return result == 1;
-    }
-};
-
-class BGSAction
+class TESIdleManager : public BSTSingletonSDM<TESIdleManager>
 {
 public:
-    uint8_t unknown000[0x28];
-    uint32_t uiIndex;	// 0x28
-    uint8_t unknown02c[4];
+    ~TESIdleManager();
+
+    void DestroyRootIdleArrays();
+
+    uint64_t unk00;                                                // +0x00
+    BSTCaseInsensitiveStringMap<IDLE_ANIM_ROOT*> idleAnimRootMap;  // +0x08
+    BSTArray<IDLE_ANIM_ROOT*> idleAnimRoots;                       // +0x30
 };
 
-class TESIdleManager : public BSTSingletonSDM<TESIdleManager, BSTSingletonSDMOpStaticBuffer>
+TESIdleManager::~TESIdleManager()
 {
-public:
-    bool CollectIdles(TESObjectREFR& arActionRef, TESObjectREFR* apTargetRef, const BGSAction& arAction, BSScrapArray<const TESIdleForm*>& arIdleArray);	// src: PC_PDB_2019 0x1405ab520
-    bool GetIdleAnimRootOverrides(const TESObjectREFR& arActionRef, BSScrapArray<IDLE_ANIM_ROOT*>& arAnimRootArray) const;
-    IDLE_ANIM_ROOT* GetIdleAnimRoot(const TESObjectREFR& arActionRef) const;
-
-    uint8_t unknown008[0x28];	// 0x8 IdleArrayMap
-    uint8_t unknown030[0x18];	// 0x30 LoadedIdleArray
-};
-
-bool TESIdleManager::CollectIdles(TESObjectREFR& arActionRef, TESObjectREFR* apTargetRef, const BGSAction& arAction, BSScrapArray<const TESIdleForm*>& arIdleArray)
-{
-    arIdleArray.Clear();
-
-    BSScrapArray<IDLE_ANIM_ROOT*> animRootArray;
-    GetIdleAnimRootOverrides(arActionRef, animRootArray);
-
-    IDLE_ANIM_ROOT* animRoot = GetIdleAnimRoot(arActionRef);
-    if (animRoot)
-    {
-        int32_t iRootIndex = -1;
-        uint32_t i = 0;
-        if (animRootArray.size > 0)
-        {
-            IDLE_ANIM_ROOT** pAnimRoot = static_cast<IDLE_ANIM_ROOT**>(animRootArray.data);
-            for (; i < animRootArray.size && iRootIndex == -1; ++i, ++pAnimRoot)
-            {
-                if (*pAnimRoot == animRoot)
-                    iRootIndex = static_cast<int32_t>(i);
-            }
-        }
-        if (iRootIndex == -1)
-            animRootArray.Add(animRoot);
-    }
-
-    for (IDLE_ANIM_ROOT* pAnimRoot : animRootArray)
-    {
-        TESIdleForm* idleForm = static_cast<TESIdleForm*>(pAnimRoot->ActionAnimA.GetFormAt(arAction.uiIndex));
-        if (idleForm && ((uint8_t)(idleForm->iFormFlags >> 5) & 1) == 0)
-        {
-            CollectIdleFunctor functor = { &arActionRef, &apTargetRef, &arIdleArray };
-
-            bool result = functor(idleForm);
-            if (result == true)
-            {
-                if (idleForm->pChildIdles)
-                {
-                    uint32_t uiChildIndex = 0;
-                    bool bFinished = false;	// Q14: loop finished flag, kept for the bytes (the PDB lists no such local)
-                    do
-                    {
-                        if (uiChildIndex >= idleForm->pChildIdles->uiSize)
-                            break;
-                        TESIdleForm* childIdle = static_cast<TESIdleForm*>(idleForm->pChildIdles->pFormData[uiChildIndex]);
-                        if (childIdle)
-                            TESIdleForm_ForEachIdle_lambda_75c70356(childIdle, functor);
-                        ++uiChildIndex;
-                    } while (!bFinished);
-                }
-            }
-        }
-    }
-
-    return arIdleArray.size != 0;
+    DestroyRootIdleArrays();
 }
-}   // namespace ns_TESIdleManager_CollectIdles_TESIdleManager
-#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+}   // namespace ns_TESIdleManager_dtor
+
+// @f4 0x1405aad20
+namespace ns_TESIdleManager_GetIdleAnimRootOverrides {
+// The engine's pooled string handle.  src: f4decomp_symbols.json
+class BSFixedString {
+public:
+    ~BSFixedString();
+    const char* QString() const;
+
+    const char* data;
+};
+
+// BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
+extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
+extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
+
+// A BSTArrayAllocatorFunctor<BSScrapArrayAllocator>, its vtable set by hand.
+struct Unknown_Functor {
+    const void* const* vtable;
+    BSScrapArrayAllocator* allocator;
+};
+
+void BSTArrayBase_ctor(BSTArrayBase* base) throw();
+void BSTArrayBase_dtor(BSTArrayBase* base) throw();
+bool BSTArrayBase_InitialReserve(BSTArrayBase* base, Unknown_Functor& functor, uint32_t count, uint32_t itemSize);
+
+// A BSTArray on the scrap heap.  src: PC_PDB_2019 0x1405aad20 (parameter type)
+template <class T>
+class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
+public:
+
+    explicit BSScrapArray(uint32_t count)
+    {
+        heap = nullptr;
+        data = nullptr;
+        capacity = 0;
+        BSTArrayBase_ctor(this);
+        Unknown_Functor functor;
+        functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+        functor.allocator = this;
+        BSTArrayBase_InitialReserve(this, functor, count, sizeof(T));
+    }
+    ~BSScrapArray()
+    {
+        T* items = static_cast<T*>(data);
+        if (items) {
+            DestroyItems(items, size);
+            Deallocate();
+            size = 0;
+        }
+        BSTArrayBase_dtor(this);
+    }
+
+    static void DestroyItems(T* items, uint32_t count)
+    {
+        for (uint32_t i = 0; i < count; ++i) {
+            items[i].~T();
+        }
+    }
+
+    T& operator[](uint32_t index) { return static_cast<T*>(data)[index]; }
+
+    uint32_t GetItemIndex(const T& item) const
+    {
+        uint32_t index = 0xffffffff;
+        for (int i = 0; static_cast<uint32_t>(i) < size; ++i) {
+            if (index != 0xffffffff) {
+                break;
+            }
+            if (static_cast<T*>(data)[i] == item) {
+                index = i;
+            }
+        }
+        return index;
+    }
+
+
+    uint32_t Add(const T& item)
+    {
+        Unknown_Functor functor;
+        functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+        functor.allocator = this;
+        uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(T));
+        functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
+        if (index != 0xffffffff) {
+            new (static_cast<T*>(data) + index) T(item);
+        }
+        return index;
+    }
+};
+
+class IDLE_ANIM_ROOT;
+
+// A placed reference.  src: RTTI
+class TESObjectREFR {
+public:
+    virtual void Unk00();
+    virtual void Unk08();
+    virtual void Unk10();
+    virtual void Unk18();
+    virtual void Unk20();
+    virtual void Unk28();
+    virtual void Unk30();
+    virtual void Unk38();
+    virtual void Unk40();
+    virtual void Unk48();
+    virtual void Unk50();
+    virtual void Unk58();
+    virtual void Unk60();
+    virtual void Unk68();
+    virtual void Unk70();
+    virtual void Unk78();
+    virtual void Unk80();
+    virtual void Unk88();
+    virtual void Unk90();
+    virtual void Unk98();
+    virtual void UnkA0();
+    virtual void UnkA8();
+    virtual void UnkB0();
+    virtual void UnkB8();
+    virtual void UnkC0();
+    virtual void UnkC8();
+    virtual void UnkD0();
+    virtual void UnkD8();
+    virtual void UnkE0();
+    virtual void UnkE8();
+    virtual void UnkF0();
+    virtual void UnkF8();
+    virtual void Unk100();
+    virtual void Unk108();
+    virtual void Unk110();
+    virtual void Unk118();
+    virtual void Unk120();
+    virtual void Unk128();
+    virtual void Unk130();
+    virtual void Unk138();
+    virtual void Unk140();
+    virtual void Unk148();
+    virtual void Unk150();
+    virtual void Unk158();
+    virtual void Unk160();
+    virtual void Unk168();
+    virtual void Unk170();
+    virtual void Unk178();
+    virtual void Unk180();
+    virtual void Unk188();
+    virtual void Unk190();
+    virtual void Unk198();
+    virtual void Unk1A0();
+    virtual void Unk1A8();
+    virtual void Unk1B0();
+    virtual void Unk1B8();
+    virtual void Unk1C0();
+    virtual void Unk1C8();
+    virtual void Unk1D0();
+    virtual void Unk1D8();
+    virtual void Unk1E0();
+    virtual void Unk1E8();
+    virtual void Unk1F0();
+    virtual void Unk1F8();
+    virtual void Unk200();
+    virtual void Unk208();
+    virtual void Unk210();
+    virtual void Unk218();
+    virtual void Unk220();
+    virtual void Unk228();
+    virtual void Unk230();
+    virtual void Unk238();
+    virtual void Unk240();
+    virtual void Unk248();
+    virtual void Unk250();
+    virtual void Unk258();
+    virtual void Unk260();
+    virtual void Unk268();
+    virtual void Unk270();
+    virtual void Unk278();
+    virtual void Unk280();
+    virtual void Unk288();
+    virtual void Unk290();
+    virtual void Unk298();
+    virtual void Unk2A0();
+    virtual void Unk2A8();
+    virtual void Unk2B0();
+    virtual void Unk2B8();
+    virtual void Unk2C0();
+    virtual void Unk2C8();
+    virtual void Unk2D0();
+    virtual void Unk2D8();
+    virtual void Unk2E0();
+    virtual void Unk2E8();
+    virtual void Unk2F0();
+    virtual void Unk2F8();
+    virtual void Unk300();
+    virtual void Unk308();
+    virtual void Unk310();
+    virtual void Unk318();
+    virtual void Unk320();
+    virtual void Unk328();
+    virtual void Unk330();
+    virtual void Unk338();
+    virtual void Unk340();
+    virtual void Unk348();
+    virtual void Unk350();
+    virtual void Unk358();
+    virtual void Unk360();
+    virtual void Unk368();
+    virtual void Unk370();
+    virtual void Unk378();
+    virtual void Unk380();
+    virtual void Unk388();
+    virtual void Unk390();
+    virtual void Unk398();
+    virtual void Unk3A0();
+    virtual void Unk3A8();
+    virtual void Unk3B0();
+    virtual void Unk3B8();
+    virtual void Unk3C0();
+    virtual void Unk3C8();
+    virtual void Unk3D0();
+    virtual void Unk3D8();
+    virtual void Unk3E0();
+    virtual void Unk3E8();
+    virtual void Unk3F0();
+    virtual void Unk3F8();
+    virtual void Unk400();
+    virtual void Unk408();
+    virtual void Unk410();
+    virtual void Unk418();
+    virtual void Unk420();
+    virtual void Unk428();
+    virtual void Unk430();
+    virtual void Unk438();
+    virtual void Unk440();
+    virtual void Unk448();
+    virtual void Unk450();
+    virtual void Unk458();
+    virtual void Unk460();
+    virtual void Unk468();
+    virtual void Unk470();
+    virtual void Unk478();
+    virtual void Unk480();
+    virtual void Unk488();
+    virtual void Unk490();
+    virtual void Unk498();
+    virtual void Unk4A0();
+
+    // Fills overrides with the names of the reference's idle overrides.
+    virtual bool Unk4A8(BSScrapArray<BSFixedString>& overrides) const;
+};
+
+// The idle animation trees.  src: PC_PDB_2019 0x1405aad20
+class TESIdleManager {
+public:
+    IDLE_ANIM_ROOT* GetIdleAnimRoot(const char* name) const;
+    bool GetIdleAnimRootOverrides(const TESObjectREFR& arRefr, BSScrapArray<IDLE_ANIM_ROOT*>& arOverrideA) const;
+};
+
+// Collects the idle trees named by the reference's overrides into arOverrideA (each once); true when any was found.
+// src: PC_PDB_2019 0x1405aad20
+bool TESIdleManager::GetIdleAnimRootOverrides(const TESObjectREFR& arRefr, BSScrapArray<IDLE_ANIM_ROOT*>& arOverrideA) const
+{
+    BSScrapArray<BSFixedString> idleOverrideA(16);
+    bool result = false;
+    if (arRefr.Unk4A8(idleOverrideA)) {
+        for (uint32_t i = 0; i < idleOverrideA.size; ++i) {
+            IDLE_ANIM_ROOT* root = GetIdleAnimRoot(idleOverrideA[i].QString());
+            if (root) {
+                result = arOverrideA.GetItemIndex(root) != 0xffffffff || arOverrideA.Add(root) != 0xffffffff || result;
+            }
+        }
+    }
+    return result;
+}
+}   // namespace ns_TESIdleManager_GetIdleAnimRootOverrides
+
+// @f4 0x1405ab380
+namespace ns_TESIdleManager_HasAction {
+class ScrapHeap;      // src: PDB 1.10.155
+class TESForm;        // src: PDB 1.10.155
+class TESObjectREFR;  // src: PDB 1.10.155
+
+// BSTArrayAllocatorFunctor<BSScrapArrayAllocator>::`vftable`  // src: PDB 1.10.155
+extern const unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
+
+// BSScrapArrayAllocator: the heap block of an array taken from the thread's scrap heap.  // src: PDB 1.10.155
+struct BSScrapArrayAllocator
+{
+    ScrapHeap* pScrapHeap;  // +0x00
+    void* pBuffer;          // +0x08
+    uint32_t uiAllocSize;   // +0x10
+};
+
+// NiFormArray: a growing array of form pointers.  // src: PDB 1.10.155
+class NiFormArray
+{
+public:
+    void* __vftable;     // +0x00
+    TESForm** pBase;     // +0x08
+    uint32_t uiMaxSize;  // +0x10
+    uint32_t uiSize;     // +0x14
+    uint32_t uiElemSize; // +0x18
+    uint32_t uiGrowBy;   // +0x1c
+};
+
+// IDLE_ANIM_ROOT: the animation roots that belong to one idle.  // src: PDB 1.10.155
+struct IDLE_ANIM_ROOT
+{
+    NiFormArray ActionAnimA; // +0x00
+    NiFormArray LooseAnimA;  // +0x20
+    void* BehaviorGraphName; // +0x40
+};
+
+// BGSKeyword: the form half of an action.  // src: PDB 1.10.155
+struct BGSKeyword
+{
+    char form[0x28]; // TESForm base, not modelled here
+};
+
+// BGSAction: an actor action; uiIndex selects its entry in the animation tables.  // src: PDB 1.10.155
+struct BGSAction : BGSKeyword
+{
+    uint32_t uiIndex; // +0x28
+};
+
+// BSTArrayAllocatorFunctor<BSScrapArrayAllocator>  // src: PDB 1.10.155
+struct ScrapAllocatorFunctor
+{
+    const void* vftable;               // +0x00
+    BSScrapArrayAllocator* pAllocator; // +0x08
+
+    explicit ScrapAllocatorFunctor(BSScrapArrayAllocator* apAllocator)
+        : vftable(BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable), pAllocator(apAllocator)
+    {
+    }
+};
+
+// BSTArrayBase::BSTArrayBase  // src: PDB 1.10.155
+void BSTArrayBase_ctor(BSTArrayBase* apBase);
+// BSTArrayBase::InitialReserve  // src: PDB 1.10.155
+bool BSTArrayBase_InitialReserve(BSTArrayBase* apBase, ScrapAllocatorFunctor* arFunctor, uint32_t auiReserveSize, uint32_t auiElemSize);
+// BSTArrayBase::~BSTArrayBase  // src: PDB 1.10.155
+void BSTArrayBase_dtor(BSTArrayBase* apBase);
+// BSScrapArrayAllocator::Deallocate  // src: PDB 1.10.155
+void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* apAllocator);
+// NiFormArray::GetFormAt  // src: PDB 1.10.155
+TESForm* NiFormArray_GetFormAt(NiFormArray* apForms, uint32_t auiIndex);
+
+// BSTArray<IDLE_ANIM_ROOT*, BSScrapArrayAllocator>  // src: PDB 1.10.155
+struct IdleAnimRootArray : BSScrapArrayAllocator, BSTArrayBase
+{
+    explicit IdleAnimRootArray(uint32_t auiReserve)
+    {
+        pScrapHeap = nullptr;
+        pBuffer = nullptr;
+        uiAllocSize = 0;
+        BSTArrayBase_ctor(static_cast<BSTArrayBase*>(this));
+
+        ScrapAllocatorFunctor functor(this);
+        BSTArrayBase_InitialReserve(static_cast<BSTArrayBase*>(this), &functor, auiReserve, sizeof(IDLE_ANIM_ROOT*));
+    }
+
+    ~IdleAnimRootArray()
+    {
+        if (pBuffer != nullptr)
+        {
+            BSScrapArrayAllocator_Deallocate(this);
+            size = 0;
+        }
+        BSTArrayBase_dtor(static_cast<BSTArrayBase*>(this));
+    }
+
+    IDLE_ANIM_ROOT*& operator[](uint32_t auiIndex)
+    {
+        return static_cast<IDLE_ANIM_ROOT**>(pBuffer)[auiIndex];
+    }
+};
+
+class TESIdleManager;
+
+// TESIdleManager::GetIdleAnimRoot  // src: PDB 1.10.155
+IDLE_ANIM_ROOT* TESIdleManager_GetIdleAnimRoot_TESObjectREFR(TESIdleManager* apManager, const TESObjectREFR* apActionRef);
+// TESIdleManager::GetIdleAnimRootOverrides  // src: PDB 1.10.155
+void TESIdleManager_GetIdleAnimRootOverrides(TESIdleManager* apManager, const TESObjectREFR* apActionRef, IdleAnimRootArray* apRoots);
+
+class TESIdleManager
+{
+public:
+    bool HasAction(const TESObjectREFR* apActionRef, const BGSAction* apAction); // src: PC_PDB_2019 0x1405ab380
+
+private:
+    char idleArrayMap[0x40];   // IdleArrayMap
+    char loadedIdleArray[0x18]; // LoadedIdleArray
+};
+
+// Whether the action has an animation root on the reference or on one of its override roots.
+bool TESIdleManager::HasAction(const TESObjectREFR* apActionRef, const BGSAction* apAction)
+{
+    if (apActionRef == nullptr || apAction == nullptr)
+        return false;
+
+    IDLE_ANIM_ROOT* pIdleAnimRoot = TESIdleManager_GetIdleAnimRoot_TESObjectREFR(this, apActionRef);
+    if (pIdleAnimRoot != nullptr && NiFormArray_GetFormAt(&pIdleAnimRoot->ActionAnimA, apAction->uiIndex) != nullptr)
+        return true;
+
+    bool hasAction = false;
+    IdleAnimRootArray overrideA(0x10);
+    TESIdleManager_GetIdleAnimRootOverrides(this, apActionRef, &overrideA);
+    for (uint32_t i = 0; i < overrideA.size; ++i)
+    {
+        if (hasAction)
+            break;
+
+        IDLE_ANIM_ROOT* pRoot = overrideA[i];
+        hasAction = pRoot != nullptr && NiFormArray_GetFormAt(&pRoot->ActionAnimA, apAction->uiIndex) != nullptr;
+    }
+    return hasAction;
+}
+}   // namespace ns_TESIdleManager_HasAction

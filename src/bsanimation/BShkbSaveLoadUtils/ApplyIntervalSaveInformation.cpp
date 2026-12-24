@@ -81,7 +81,7 @@ struct SavedIntervalArray {
     unsigned int size;      // 0x18 (BSTArrayBase after the 24-byte allocator)
 };
 
-void ApplyIntervalSaveInformation_BShkbSaveLoadUtils(const hkbBehaviorGraph& arLocalBehavior, hkbStateMachine& arStateMachine,
+void ApplyIntervalSaveInformation(const hkbBehaviorGraph& arLocalBehavior, hkbStateMachine& arStateMachine,
                    const SavedIntervalArray& arIntervalDataA, unsigned short usStartIndex, unsigned short usNumDataToUse)
 {
     if (arLocalBehavior.m_data == 0)

@@ -6,7 +6,7 @@
 #include "havok_base.h"
 
 // @f4 0x141eef380
-namespace ns_hkbMirrorModifier_ctor_void {
+namespace ns_hkbMirrorModifier_ctor {
 struct Object;
 
 struct Object
@@ -21,7 +21,7 @@ struct Object
 extern unsigned char hkbMirrorModifier_vftable[];
 void hkbNode_ctor_hkbNodeType(void*, int);
 
-void* hkbMirrorModifier_ctor_void(Object* apArg1)
+void* hkbMirrorModifier_ctor(Object* apArg1)
 {
     hkbNode_ctor_hkbNodeType(apArg1, 0x51);
     apArg1->m50 = 1;
@@ -29,10 +29,10 @@ void* hkbMirrorModifier_ctor_void(Object* apArg1)
     apArg1->m58 = 0;
     return apArg1;
 }
-}   // namespace ns_hkbMirrorModifier_ctor_void
+}   // namespace ns_hkbMirrorModifier_ctor
 
 // @f4 0x141eef3c0
-namespace ns_hkbMirrorModifier_ctor_hkbMirrorModifier {
+namespace ns_hkbMirrorModifier_ctor_2 {
 struct Object;
 struct Object2;
 
@@ -55,25 +55,25 @@ struct Object2
 
 extern unsigned char hkbModifier_vftable[];
 extern unsigned char hkbMirrorModifier_vftable[];
-void hkbNode_ctor_hkbNode(void*, void*);
+void hkbNode_ctor(void*, void*);
 
-void* hkbMirrorModifier_ctor_hkbMirrorModifier(Object* apArg1, Object2* apArg2)
+void* hkbMirrorModifier_ctor_2(Object* apArg1, Object2* apArg2)
 {
-    hkbNode_ctor_hkbNode(apArg1, apArg2);
+    hkbNode_ctor(apArg1, apArg2);
     apArg1->m0 = hkbModifier_vftable;
     apArg1->m50 = apArg2->m50;
     apArg1->m0 = hkbMirrorModifier_vftable;
     apArg1->m58 = apArg2->m58;
     return apArg1;
 }
-}   // namespace ns_hkbMirrorModifier_ctor_hkbMirrorModifier
+}   // namespace ns_hkbMirrorModifier_ctor_2
 
 // @f4 0x141eef410
 namespace ns_hkbMirrorModifier_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkbMirrorModifier_ctor_hkbMirrorModifier(uint64_t, uint64_t);
+extern void hkbMirrorModifier_ctor_2(uint64_t, uint64_t);
 
 void hkbMirrorModifier_cloneNode(uint64_t argument1)
 {
@@ -84,7 +84,7 @@ void hkbMirrorModifier_cloneNode(uint64_t argument1)
   if (value1 == 0) {
     return;
   }
-  hkbMirrorModifier_ctor_hkbMirrorModifier((uint64_t)(value1), (uint64_t)(argument1));
+  hkbMirrorModifier_ctor_2((uint64_t)(value1), (uint64_t)(argument1));
   return;
 }
 }   // namespace ns_hkbMirrorModifier_cloneNode

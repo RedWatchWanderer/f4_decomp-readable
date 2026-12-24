@@ -1,9 +1,9 @@
 #include "BSFixedString.h"
 #include "Actor.h"
-extern void BSFixedString_ctor_void(BSFixedString *) throw();
+extern void BSFixedString_ctor(BSFixedString *) throw();
 extern void BSFixedString_dtor(BSFixedString *) throw();
 struct ActionEventName : BSFixedString {
-  ActionEventName() throw() { BSFixedString_ctor_void(this); }
+  ActionEventName() throw() { BSFixedString_ctor(this); }
   ~ActionEventName() throw() { BSFixedString_dtor(this); }
 };
 class TESIdleForm;
@@ -78,8 +78,8 @@ extern BGSDefaultObjectManager &BSTSingletonImplicit_BGSDefaultObjectManager_QIn
 
 
 extern BSFixedString *BSFixedString_ctor_char(BSFixedString *, const char *);
-extern BSFixedString &BSFixedString_operator_assign_BSFixedString_2(BSFixedString *, BSFixedString &&);
-extern BSFixedString &BSFixedString_operator_assign_BSFixedString(BSFixedString *, const BSFixedString &);
+extern BSFixedString &BSFixedString_operator_assign_2(BSFixedString *, BSFixedString &&);
+extern BSFixedString &BSFixedString_operator_assign(BSFixedString *, const BSFixedString &);
 extern BSFixedString FixedStrings_strAttackStopEvent;
 class TESObjectWEAP {
 public:
@@ -135,14 +135,14 @@ unsigned lambda_7ef71a16ea91ad4a432ce65b65d322a3::operator()(int aeAttackState,
     if (arWeapon.ReleasesAttack()) {
       action = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance().pObjectArray[39];
       BSFixedString release;
-      BSFixedString_operator_assign_BSFixedString_2(&eventString, static_cast<BSFixedString &&>(*BSFixedString_ctor_char(&release, "attackRelease")));
+      BSFixedString_operator_assign_2(&eventString, static_cast<BSFixedString &&>(*BSFixedString_ctor_char(&release, "attackRelease")));
       BSFixedString_dtor(&release);
     } else {
       action = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance().pObjectArray[53];
-      BSFixedString_operator_assign_BSFixedString(&eventString, FixedStrings_strAttackStopEvent);
+      BSFixedString_operator_assign(&eventString, FixedStrings_strAttackStopEvent);
     }
     TESActionData actionData(ActionInput::Queued, actor, action, 0, ActionInput::Data(0.0f));
-    BSFixedString_operator_assign_BSFixedString(&actionData.AnimEvent, eventString);
+    BSFixedString_operator_assign(&actionData.AnimEvent, eventString);
     actionData.DoIt();
   }
   }

@@ -5,6 +5,1126 @@
 #include "havok_base.h"
 #include <intrin.h>
 
+// @f4 0x1417e81b0
+namespace ns_hkBinaryTagfileWriter_save {
+typedef void (*Callback1V)(uint64_t);
+typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
+extern void Writer_ctor(uint64_t, uint64_t, uint64_t, uint64_t);
+extern void Writer_dtor(uint64_t);
+extern void Writer_writeObjectTree(uint64_t, uint64_t, uint64_t);
+
+uint32_t * hkBinaryTagfileWriter_save(uint64_t argument1,uint32_t *argument2,uint64_t argument3,int64_t *argument4, uint64_t argument5,uint64_t argument6)
+{
+  char *value1;
+  uint8_t buffer10 [8];
+  uint8_t bufferc8 [192];
+
+  Writer_ctor((uint64_t)(bufferc8), (uint64_t)(argument4), (uint64_t)(argument5), (uint64_t)(argument6));
+  Writer_writeObjectTree((uint64_t)(bufferc8), (uint64_t)(buffer10), (uint64_t)(argument3));
+  ((Callback1V)(*(uint64_t *)(*argument4 + 0x30)))((uint64_t)(argument4));
+  value1 = (char *)((Callback2R)(*(uint64_t *)(*argument4 + 0x20)))((uint64_t)(argument4), (uint64_t)(buffer10));
+  *argument2 = (uint32_t)(*value1 == '\0');
+  Writer_dtor((uint64_t)(bufferc8));
+  return argument2;
+}
+}   // namespace ns_hkBinaryTagfileWriter_save
+
+// @f4 0x1417e86a0
+namespace ns_hkMap_ctor_hkDataObject_Handle_Writer_HandleOps_hkBinaryTagfileWriter {
+extern char hkContainerHeapAllocator_s_alloc;
+
+void hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_reserve(void* self, const char* name, uint32_t length);
+
+struct State
+{
+    void* unk00;
+    uint32_t unk08;
+    uint32_t unk0C;
+};
+
+State* hkMap_ctor_hkDataObject_Handle_Writer_HandleOps_hkBinaryTagfileWriter(State* self, uint32_t length)
+{
+    self->unk0C = 0xffffffff;
+    self->unk00 = 0;
+    self->unk08 = 0;
+
+    if (length != 0)
+        hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_reserve(self, &hkContainerHeapAllocator_s_alloc, length);
+
+    return self;
+}
+}   // namespace ns_hkMap_ctor_hkDataObject_Handle_Writer_HandleOps_hkBinaryTagfileWriter
+
+// @f4 0x1417e86e0
+namespace ns_hkMap_ctor_hkDataObject_Handle_Writer_HandleOps_hkBinaryTagfileWriter_2 {
+void hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_ctor(void*);
+
+void* hkMap_ctor_hkDataObject_Handle_Writer_HandleOps_hkBinaryTagfileWriter_2(void* apArg1)
+{
+    hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_ctor(apArg1);
+    return apArg1;
+}
+}   // namespace ns_hkMap_ctor_hkDataObject_Handle_Writer_HandleOps_hkBinaryTagfileWriter_2
+
+// @f4 0x1417e8720
+namespace ns_hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_ctor {
+void hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_init(void*);
+
+void* hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_ctor(void* apArg1)
+{
+    hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_init(apArg1);
+    return apArg1;
+}
+}   // namespace ns_hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_ctor
+
+// @f4 0x1417e8a70
+namespace ns_hkArray_hkDataObject_hkContainerTempAllocator_dtor {
+// src: PC_PDB_2019 0x140060630 (twin 0x1417e8a70)
+
+struct hkMemoryAllocator {
+    virtual void V0() = 0;
+    virtual void* bufAlloc(int numBytes) = 0;
+    virtual void V2() = 0;
+    virtual void V3() = 0;
+    virtual void bufFree(void* p, int numBytes) = 0;
+};
+
+extern "C" void* hkContainerTempAllocator_s_alloc;
+
+struct Elem {
+    uint64_t f;
+};
+
+template <typename T>
+struct hkArray {
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+
+    void clearAndDeallocate() {
+        m_size = 0;
+        if ((m_capacityAndFlags & 0x80000000) == 0) {
+            reinterpret_cast<hkMemoryAllocator*>(&hkContainerTempAllocator_s_alloc)->bufFree(
+                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+        }
+        m_data = nullptr;
+        m_capacityAndFlags = 0x80000000;
+    }
+};
+
+template struct hkArray<Elem>;
+}   // namespace ns_hkArray_hkDataObject_hkContainerTempAllocator_dtor
+
+// @f4 0x1417e8ad0
+namespace ns_hkArray_Writer_ObjectDetails_hkContainerTempAllocator_dtor {
+// src: PC_PDB_2019 0x1400653a0 (twin 0x1417e8ad0)
+
+struct hkMemoryAllocator {
+    virtual void V0() = 0;
+    virtual void* bufAlloc(int numBytes) = 0;
+    virtual void V2() = 0;
+    virtual void V3() = 0;
+    virtual void bufFree(void* p, int numBytes) = 0;
+};
+
+extern "C" void* hkContainerTempAllocator_s_alloc;
+
+struct Elem {
+    uint64_t f[3];
+};
+
+template <typename T>
+struct hkArray {
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+
+    ~hkArray() {
+        m_size = 0;
+        if ((m_capacityAndFlags & 0x80000000) == 0) {
+            reinterpret_cast<hkMemoryAllocator*>(&hkContainerTempAllocator_s_alloc)->bufFree(
+                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+        }
+        m_data = nullptr;
+        m_capacityAndFlags = 0x80000000;
+    }
+};
+
+template struct hkArray<Elem>;
+}   // namespace ns_hkArray_Writer_ObjectDetails_hkContainerTempAllocator_dtor
+
+// @f4 0x1417e8b30
+namespace ns_hkArray_Writer_TodoItem_hkContainerTempAllocator_dtor {
+// src: PC_PDB_2019 0x1400653a0 (twin 0x1417e8b30)
+
+struct hkMemoryAllocator {
+    virtual void V0() = 0;
+    virtual void* bufAlloc(int numBytes) = 0;
+    virtual void V2() = 0;
+    virtual void V3() = 0;
+    virtual void bufFree(void* p, int numBytes) = 0;
+};
+
+extern "C" void* hkContainerTempAllocator_s_alloc;
+
+struct Elem {
+    uint64_t f[3];
+};
+
+template <typename T>
+struct hkArray {
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+
+    ~hkArray() {
+        m_size = 0;
+        if ((m_capacityAndFlags & 0x80000000) == 0) {
+            reinterpret_cast<hkMemoryAllocator*>(&hkContainerTempAllocator_s_alloc)->bufFree(
+                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+        }
+        m_data = nullptr;
+        m_capacityAndFlags = 0x80000000;
+    }
+};
+
+template struct hkArray<Elem>;
+}   // namespace ns_hkArray_Writer_TodoItem_hkContainerTempAllocator_dtor
+
+// @f4 0x1417e8cd0
+namespace ns_Writer_MemberWriteFlags_dtor {
+// addr: 0x1416dd8e0
+// src: reasoned from disassembly
+
+class Allocator {
+public:
+    virtual void unk00();
+    virtual void unk08();
+    virtual void unk10();
+    virtual void unk18();
+    virtual void unk20(void* block, uint32_t bytes);
+};
+
+extern Allocator hkContainerTempAllocator_s_alloc;
+
+struct ByteBuffer {
+    void* data;
+    uint32_t field08;
+    int32_t count;
+};
+
+void Writer_MemberWriteFlags_dtor(ByteBuffer* buffer)
+{
+    int32_t count = buffer->count;
+    buffer->field08 = 0;
+    if (count >= 0)
+    {
+        uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff);
+        Allocator* allocator = &hkContainerTempAllocator_s_alloc;
+        allocator->unk20(buffer->data, bytes);
+    }
+    buffer->data = 0;
+    buffer->count = static_cast<int32_t>(0x80000000u);
+}
+}   // namespace ns_Writer_MemberWriteFlags_dtor
+
+// @f4 0x1417e8d30
+namespace ns_Writer_dtor {
+struct Allocator
+{
+    virtual void vf0() {}
+    virtual void vf1() {}
+    virtual void vf2() {}
+    virtual void vf3() {}
+    virtual void Free(void*, int) {}
+};
+
+extern "C" void* hkContainerTempAllocator_s_alloc;
+extern "C" void* hkContainerHeapAllocator_s_alloc;
+extern "C" void hkOArchive_dtor(void*);
+extern "C" void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(void*);
+extern "C" void Writer_ListenerCache_dtor(void*);
+extern "C" void hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_clearAndDeallocate(void*, void*);
+
+template <typename T>
+struct hkArray
+{
+    T* data;
+    int32_t size;
+    int32_t capacityAndFlags;
+
+    ~hkArray() throw()
+    {
+        size = 0;
+        if (capacityAndFlags >= 0)
+        {
+            ((Allocator*)&hkContainerTempAllocator_s_alloc)->Free(data, (capacityAndFlags & 0x3fffffff) * (int)sizeof(T));
+        }
+        data = 0;
+        capacityAndFlags = (int32_t)0x80000000;
+    }
+};
+
+struct Elem24
+{
+    uint8_t pad[0x18];
+};
+
+struct Object
+{
+    uint8_t pad0[0x20];
+    unsigned char m20;
+    uint8_t pad21[0x17];
+    unsigned char m38;
+    uint8_t pad39[0x1f];
+    unsigned char m58;
+    uint8_t pad59[0xf];
+    hkArray<uint8_t> m68;
+    hkArray<Elem24> m78;
+    unsigned char m88;
+};
+
+void Writer_dtor(Object* apArg1)
+{
+    Writer_ListenerCache_dtor(&apArg1->m88);
+    apArg1->m78.~hkArray();
+    apArg1->m68.~hkArray();
+    hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_clearAndDeallocate(&apArg1->m58, &hkContainerHeapAllocator_s_alloc);
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(&apArg1->m38);
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(&apArg1->m20);
+    hkOArchive_dtor(apArg1);
+}
+}   // namespace ns_Writer_dtor
+
+// @f4 0x1417e8e00
+namespace ns_hkMap_operator_new_Writer {
+typedef unsigned char hkUint8;
+typedef unsigned short hkUint16;
+typedef unsigned int hkUint32;
+typedef unsigned long long hkUlong;
+typedef unsigned long long hk_size_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+template<typename T>
+class hkThreadLocalData
+{
+public:
+    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
+    unsigned long m_slotID;
+};
+
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void blockFree(void* p, int numBytes) = 0;
+};
+
+template<typename T> class hkThreadLocalData;
+class hkMemoryRouter;
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
+
+class hkMemoryRouter
+{
+public:
+    typedef hkMemoryAllocator Allocator;
+    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
+    Allocator& heap() { return *m_heap; }
+protected:
+    char m_stack[0x50];
+    Allocator* m_temp;
+    Allocator* m_heap;
+    Allocator* m_debug;
+    Allocator* m_solver;
+    void* m_userData;
+    hkUint32 m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
+};
+
+void* hkMap_operator_new_Writer()
+{
+    return hkMemoryRouter::getInstance().heap().blockAlloc(0x10);
+}
+}   // namespace ns_hkMap_operator_new_Writer
+
+// @f4 0x1417e8e40
+namespace ns_hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_operator_new {
+typedef unsigned char hkUint8;
+typedef unsigned short hkUint16;
+typedef unsigned int hkUint32;
+typedef unsigned long long hkUlong;
+typedef unsigned long long hk_size_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+template<typename T>
+class hkThreadLocalData
+{
+public:
+    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
+    unsigned long m_slotID;
+};
+
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void blockFree(void* p, int numBytes) = 0;
+};
+
+template<typename T> class hkThreadLocalData;
+class hkMemoryRouter;
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
+
+class hkMemoryRouter
+{
+public:
+    typedef hkMemoryAllocator Allocator;
+    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
+    Allocator& heap() { return *m_heap; }
+protected:
+    char m_stack[0x50];
+    Allocator* m_temp;
+    Allocator* m_heap;
+    Allocator* m_debug;
+    Allocator* m_solver;
+    void* m_userData;
+    hkUint32 m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
+};
+
+void* hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_operator_new()
+{
+    return hkMemoryRouter::getInstance().heap().blockAlloc(0x10);
+}
+}   // namespace ns_hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_operator_new
+
+// @f4 0x1417e8e80
+namespace ns_hkDataObject_operator_new {
+typedef void (*Callback2V)(uint64_t, uint64_t);
+extern uint32_t hkMemoryRouter_s_memoryRouter;
+extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
+
+void hkDataObject_operator_new(void)
+{
+  int64_t value1;
+
+  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+                     ((Callback2V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(8));
+  return;
+}
+}   // namespace ns_hkDataObject_operator_new
+
+// @f4 0x1417e8ec0
+namespace ns_hkMap_operator_delete_Writer {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+template<typename T>
+class hkThreadLocalData
+{
+public:
+    T getData() const { return (T)(uintptr_t)TlsGetValue(m_slotID); }
+    unsigned long m_slotID;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator() {}
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void blockFree(void* p, int numBytes) = 0;
+};
+
+template<typename T> class hkThreadLocalData;
+class hkMemoryRouter;
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
+
+class hkMemoryRouter
+{
+public:
+    typedef hkMemoryAllocator Allocator;
+    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
+    Allocator& heap() { return *m_heap; }
+protected:
+    char m_stack[0x50];
+    Allocator* m_temp;
+    Allocator* m_heap;
+    Allocator* m_debug;
+    Allocator* m_solver;
+    void* m_userData;
+    uint32_t m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, uint64_t __formal)
+    {
+        if (p)
+        {
+            hkMemoryRouter& memoryRouter = hkMemoryRouter::getInstance();
+            memoryRouter.heap().blockFree(p, 0x10);
+        }
+    }
+    virtual ~hkReferencedObject() {}
+};
+
+void hkMap_operator_delete_Writer(void* p, uint64_t __formal)
+{
+    hkReferencedObject::operator delete(p, __formal);
+}
+}   // namespace ns_hkMap_operator_delete_Writer
+
+// @f4 0x1417e8f10
+namespace ns_hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_operator_delete {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+template<typename T>
+class hkThreadLocalData
+{
+public:
+    T getData() const { return (T)(uintptr_t)TlsGetValue(m_slotID); }
+    unsigned long m_slotID;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator() {}
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void blockFree(void* p, int numBytes) = 0;
+};
+
+template<typename T> class hkThreadLocalData;
+class hkMemoryRouter;
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
+
+class hkMemoryRouter
+{
+public:
+    typedef hkMemoryAllocator Allocator;
+    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
+    Allocator& heap() { return *m_heap; }
+protected:
+    char m_stack[0x50];
+    Allocator* m_temp;
+    Allocator* m_heap;
+    Allocator* m_debug;
+    Allocator* m_solver;
+    void* m_userData;
+    uint32_t m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, uint64_t __formal)
+    {
+        if (p)
+        {
+            hkMemoryRouter& memoryRouter = hkMemoryRouter::getInstance();
+            memoryRouter.heap().blockFree(p, 0x10);
+        }
+    }
+    virtual ~hkReferencedObject() {}
+};
+
+void hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_operator_delete(void* p, uint64_t __formal)
+{
+    hkReferencedObject::operator delete(p, __formal);
+}
+}   // namespace ns_hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_operator_delete
+
+// @f4 0x1417e8f50
+namespace ns_hkDataObject_operator_delete {
+typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
+extern uint32_t hkMemoryRouter_s_memoryRouter;
+extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
+
+void hkDataObject_operator_delete(int64_t argument1)
+{
+  int64_t value1;
+
+  if (argument1 != 0) {
+    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(8));
+  }
+  return;
+}
+}   // namespace ns_hkDataObject_operator_delete
+
+// @f4 0x1417e8f90
+namespace ns_hkDataObject_operator_eq {
+struct hkDataObject_Handle
+{
+    void* p0;
+    void* p1;
+
+};
+
+inline bool operator==(const hkDataObject_Handle& a, const hkDataObject_Handle& b)
+{
+    return b.p0 == a.p0 && b.p1 == a.p1;
+}
+
+class hkDataObjectImpl
+{
+public:
+    virtual ~hkDataObjectImpl();
+    virtual hkDataObject_Handle getHandle() const = 0;
+};
+
+class hkDataObject
+{
+public:
+    hkDataObject_Handle getHandle() const
+    {
+        hkDataObject_Handle h = { 0, 0 };
+        return m_impl ? m_impl->getHandle() : h;
+    }
+
+    bool operator==(const hkDataObject& o);
+
+    bool operator!=(const hkDataObject& o);
+
+    hkDataObjectImpl* m_impl;
+};
+
+// src: PC_PDB_2019 0x1417e8f90
+bool hkDataObject::operator==(const hkDataObject& o)
+{
+    hkDataObject_Handle h = getHandle();
+    return o.getHandle() == h;
+}
+}   // namespace ns_hkDataObject_operator_eq
+
+// @f4 0x1417e9040
+namespace ns_hkDataObject_operator_ne {
+struct hkDataObject_Handle
+{
+    void* p0;
+    void* p1;
+
+};
+
+inline bool operator==(const hkDataObject_Handle& a, const hkDataObject_Handle& b)
+{
+    return b.p0 == a.p0 && b.p1 == a.p1;
+}
+
+class hkDataObjectImpl
+{
+public:
+    virtual ~hkDataObjectImpl();
+    virtual hkDataObject_Handle getHandle() const = 0;
+};
+
+class hkDataObject
+{
+public:
+    hkDataObject_Handle getHandle() const
+    {
+        hkDataObject_Handle h = { 0, 0 };
+        return m_impl ? m_impl->getHandle() : h;
+    }
+
+    bool operator==(const hkDataObject& o)
+    {
+        return getHandle() == o.getHandle();
+    }
+
+    bool operator!=(const hkDataObject& o);
+
+    hkDataObjectImpl* m_impl;
+};
+
+// src: PC_PDB_2019 0x1417e9040
+bool hkDataObject::operator!=(const hkDataObject& o)
+{
+    return !(o.getHandle() == getHandle());
+}
+}   // namespace ns_hkDataObject_operator_ne
+
+// @f4 0x1417e9120
+namespace ns_hkDataObject_scalar_deleting_dtor {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
+
+extern unsigned long hkMemoryRouter_s_memoryRouter;     // hkMemoryRouter::s_memoryRouter (TLS index)
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* p, int numBytes);     // 0x10
+};
+
+class hkMemoryRouter
+{
+public:
+    static hkMemoryRouter& getInstance() { return *(hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter); }
+    hkMemoryAllocator& heap() { return *m_heap; }
+
+    char pad00[0x58];
+    hkMemoryAllocator* m_heap;          // 0x58
+};
+
+class hkDataObjectImpl
+{
+public:
+    virtual ~hkDataObjectImpl() throw() {}
+
+    void removeReference() throw()
+    {
+        m_refFlags--;
+        if (--m_refCount == 0)
+            delete this;
+    }
+
+    uint16_t m_refFlags;    // 0x08
+    uint16_t pad0a;
+    int m_refCount;         // 0x0c
+};
+
+class hkDataObject
+{
+public:
+    ~hkDataObject() throw()
+    {
+        if (m_impl)
+            m_impl->removeReference();
+    }
+
+    void operator delete(void* p, size_t nbytes)
+    {
+        hkMemoryRouter::getInstance().heap().blockFree(p, (int)nbytes);
+    }
+
+    // src: PC_PDB_2019 0x1417e9120
+    void* hkDataObject_scalar_deleting_dtor(uint32_t flags);
+
+    hkDataObjectImpl* m_impl;   // 0x00
+};
+
+void* hkDataObject::hkDataObject_scalar_deleting_dtor(uint32_t flags)
+{
+    this->hkDataObject::~hkDataObject();
+    if (flags & 1)
+        operator delete(this, sizeof(*this));
+    return this;
+}
+}   // namespace ns_hkDataObject_scalar_deleting_dtor
+
+// @f4 0x1417e91d0
+namespace ns_hkArrayBase_hkDataObject_clearAndDeallocate_hkBinaryTagfileWriter {
+// addr: 0x141505ed0
+// src: reasoned name
+
+class Allocator {
+public:
+    virtual void Entry00();
+    virtual void Entry08();
+    virtual void Entry10();
+    virtual void Entry18();
+    virtual void Deallocate(void* block, uint32_t bytes);
+};
+
+struct ValueBuffer {
+    void* data;
+    uint32_t unk08;
+    int32_t count;
+};
+
+void hkArrayBase_hkDataObject_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+{
+    int32_t count = buffer->count;
+    buffer->unk08 = 0;
+    if (count >= 0)
+    {
+        uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
+        allocator->Deallocate(buffer->data, bytes);
+    }
+    buffer->data = 0;
+    buffer->count = static_cast<int32_t>(0x80000000u);
+}
+}   // namespace ns_hkArrayBase_hkDataObject_clearAndDeallocate_hkBinaryTagfileWriter
+
+// @f4 0x1417e9230
+namespace ns_hkArrayBase_Writer_ObjectDetails_clearAndDeallocate {
+// src: PC_PDB_2019 0x1417e9230
+
+struct hkMemoryAllocator {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void blockFree(void* p, int32_t numBytes);
+};
+
+struct hkArrayBase {
+    void* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
+};
+
+void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
+    self->m_size = 0;
+    if ((self->m_capacityAndFlags & 0x80000000u) == 0) {
+        alloc->blockFree(self->m_data, static_cast<int32_t>((self->m_capacityAndFlags & 0x3FFFFFFFu) * 24u));
+    }
+    self->m_data = nullptr;
+    self->m_capacityAndFlags = 0x80000000u;
+}
+}   // namespace ns_hkArrayBase_Writer_ObjectDetails_clearAndDeallocate
+
+// @f4 0x1417e9280
+namespace ns_hkArrayBase_Writer_TodoItem_clearAndDeallocate {
+// src: PC_PDB_2019 0x1417e9280
+
+struct hkMemoryAllocator {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void blockFree(void* p, int32_t numBytes);
+};
+
+struct hkArrayBase {
+    void* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
+};
+
+void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
+    self->m_size = 0;
+    if ((self->m_capacityAndFlags & 0x80000000u) == 0) {
+        alloc->blockFree(self->m_data, static_cast<int32_t>((self->m_capacityAndFlags & 0x3FFFFFFFu) * 24u));
+    }
+    self->m_data = nullptr;
+    self->m_capacityAndFlags = 0x80000000u;
+}
+}   // namespace ns_hkArrayBase_Writer_TodoItem_clearAndDeallocate
+
+// @f4 0x1417e92d0
+namespace ns_hkArrayBase_hkDataObject_expandOne_hkBinaryTagfileWriter {
+// src: PC_PDB_2019 0x1417e92d0
+class hkMemoryAllocator
+{
+public:
+	virtual void Unknown00();
+};
+
+class hkArrayUtil
+{
+public:
+	static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
+};
+
+struct Unnamed
+{
+	char m_pad[8];
+};
+
+template <typename T>
+class hkArrayBase
+{
+public:
+	T* m_data;
+	int m_size;
+	int m_capacityAndFlags;
+
+	T& _expandOne(hkMemoryAllocator& alloc);
+};
+
+// src: PC_PDB_2019 0x1417e92d0
+template <typename T>
+T& hkArrayBase<T>::_expandOne(hkMemoryAllocator& alloc)
+{
+	if (m_size == (m_capacityAndFlags & 0x3FFFFFFF))
+		hkArrayUtil::_reserveMore(alloc, this, sizeof(T));
+	T& ref = m_data[m_size];
+	++m_size;
+	return ref;
+}
+
+template class hkArrayBase<Unnamed>;
+}   // namespace ns_hkArrayBase_hkDataObject_expandOne_hkBinaryTagfileWriter
+
+// @f4 0x1417e9320
+namespace ns_hkArrayBase_Writer_ObjectDetails_expandOne {
+// src: PC_PDB_2019 0x1417e9320
+class hkMemoryAllocator
+{
+public:
+	virtual void Unknown00();
+};
+
+class hkArrayUtil
+{
+public:
+	static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
+};
+
+struct Unnamed
+{
+	char m_pad[24];
+};
+
+template <typename T>
+class hkArrayBase
+{
+public:
+	T* m_data;
+	int m_size;
+	int m_capacityAndFlags;
+
+	T& _expandOne(hkMemoryAllocator& alloc);
+};
+
+// src: PC_PDB_2019 0x1417e9320
+template <typename T>
+T& hkArrayBase<T>::_expandOne(hkMemoryAllocator& alloc)
+{
+	if (m_size == (m_capacityAndFlags & 0x3FFFFFFF))
+		hkArrayUtil::_reserveMore(alloc, this, sizeof(T));
+	T& ref = m_data[m_size];
+	++m_size;
+	return ref;
+}
+
+template class hkArrayBase<Unnamed>;
+}   // namespace ns_hkArrayBase_Writer_ObjectDetails_expandOne
+
+// @f4 0x1417e9370
+namespace ns_hkArrayBase_Writer_TodoItem_expandOne {
+// src: PC_PDB_2019 0x1417e9370
+class hkMemoryAllocator
+{
+public:
+	virtual void Unknown00();
+};
+
+class hkArrayUtil
+{
+public:
+	static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
+};
+
+struct Unnamed
+{
+	char m_pad[24];
+};
+
+template <typename T>
+class hkArrayBase
+{
+public:
+	T* m_data;
+	int m_size;
+	int m_capacityAndFlags;
+
+	T& _expandOne(hkMemoryAllocator& alloc);
+};
+
+// src: PC_PDB_2019 0x1417e9370
+template <typename T>
+T& hkArrayBase<T>::_expandOne(hkMemoryAllocator& alloc)
+{
+	if (m_size == (m_capacityAndFlags & 0x3FFFFFFF))
+		hkArrayUtil::_reserveMore(alloc, this, sizeof(T));
+	T& ref = m_data[m_size];
+	++m_size;
+	return ref;
+}
+
+template class hkArrayBase<Unnamed>;
+}   // namespace ns_hkArrayBase_Writer_TodoItem_expandOne
+
+// @f4 0x1417e93c0
+namespace ns_hkArrayBase_Writer_ObjectDetails_reserve {
+struct LocalHashSlot;
+struct LocalHashTable;
+
+struct HashSlot
+{
+    uint32_t value;
+};
+
+struct HashTable
+{
+    int unk00;
+    int unk04;
+    int unk08;
+    uint32_t count;
+};
+void hkArrayUtil_reserve(LocalHashSlot*,void*,LocalHashTable*,int,int);
+
+HashSlot* hkArrayBase_Writer_ObjectDetails_reserve(HashTable* table, HashSlot* slot, void* key, int capacity)
+{
+    const int count = table->count & 0x3FFFFFFF;
+    if (count < capacity)
+    {
+        const int doubled = count * 2;
+        if (capacity < doubled)
+            capacity = doubled;
+        hkArrayUtil_reserve((LocalHashSlot*)slot, key, (LocalHashTable*)table, capacity, 0x18);
+    }
+    else
+    {
+        slot->value = 0;
+    }
+    return slot;
+}
+}   // namespace ns_hkArrayBase_Writer_ObjectDetails_reserve
+
+// @f4 0x1417e9410
+namespace ns_hkArrayBase_Writer_TodoItem_reserve {
+struct LocalHashSlot;
+struct LocalHashTable;
+
+struct HashSlot
+{
+    uint32_t value;
+};
+
+struct HashTable
+{
+    int unk00;
+    int unk04;
+    int unk08;
+    uint32_t count;
+};
+void hkArrayUtil_reserve(LocalHashSlot*, void*, LocalHashTable*, int, int);
+
+HashSlot* hkArrayBase_Writer_TodoItem_reserve(HashTable* table, HashSlot* slot, void* key, int capacity)
+{
+    const int count = table->count & 0x3FFFFFFF;
+    if (count < capacity)
+    {
+        const int doubled = count * 2;
+        if (capacity < doubled)
+            capacity = doubled;
+        hkArrayUtil_reserve(reinterpret_cast<LocalHashSlot*>(slot), key, reinterpret_cast<LocalHashTable*>(table), capacity, 0x18);
+    }
+    else
+    {
+        slot->value = 0;
+    }
+    return slot;
+}
+}   // namespace ns_hkArrayBase_Writer_TodoItem_reserve
+
+// @f4 0x1417e9e40
+namespace ns_hkDataArray_Value_asObject {
+typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
+
+int64_t * hkDataArray_Value_asObject(uint64_t *argument1,int64_t *argument2)
+{
+  int64_t value1;
+
+  value1 = ((Callback2R)(*(uint64_t *)(*(int64_t *)*argument1 + 0xa8)))((uint64_t)((int64_t *)*argument1), (uint64_t)(*(uint32_t *)(argument1 + 1)));
+  *argument2 = value1;
+  if (value1 != 0) {
+    *(short *)(value1 + 8) = *(short *)(value1 + 8) + 1;
+    *(int *)(value1 + 0xc) = *(int *)(value1 + 0xc) + 1;
+  }
+  return argument2;
+}
+}   // namespace ns_hkDataArray_Value_asObject
+
+// @f4 0x1417e9e70
+namespace ns_hkDataObject_Value_asObject {
+typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
+
+int64_t * hkDataObject_Value_asObject(uint64_t *argument1,int64_t *argument2)
+{
+  int64_t value1;
+
+  value1 = ((Callback2R)(*(uint64_t *)(*(int64_t *)*argument1 + 0x68)))((uint64_t)((int64_t *)*argument1), (uint64_t)(argument1[1]));
+  *argument2 = value1;
+  if (value1 != 0) {
+    *(short *)(value1 + 8) = *(short *)(value1 + 8) + 1;
+    *(int *)(value1 + 0xc) = *(int *)(value1 + 0xc) + 1;
+  }
+  return argument2;
+}
+}   // namespace ns_hkDataObject_Value_asObject
+
 // @f4 0x1417ea1a0
 namespace ns_hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_clear {
 void hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_clear(int64_t *argument1)
@@ -362,7 +1482,7 @@ Dummy* hkMapBase::findKey(hkDataObject_Handle key) const
 }   // namespace ns_hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_findKey
 
 // @f4 0x1417ea530
-namespace ns_hkMap_findOrInsertKey_hkBinaryTagfileWriter {
+namespace ns_hkMap_findOrInsertKey_Writer {
 // The key a map stores: 16 bytes, always taken by value.
 class MapKey
 {
@@ -390,17 +1510,17 @@ public:
 class Map : public MapBase
 {
 public:
-    void hkMap_findOrInsertKey_hkBinaryTagfileWriter(MapKey key, int value);
+    void hkMap_findOrInsertKey_Writer(MapKey key, int value);
 };
 
 // src: PC_PDB_2019 0x1417ea530
 
 // src: PC_PDB_2019 0x1417ea530
-void Map::hkMap_findOrInsertKey_hkBinaryTagfileWriter(MapKey key, int value)
+void Map::hkMap_findOrInsertKey_Writer(MapKey key, int value)
 {
     hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_findOrInsertKey(hkContainerHeapAllocator_s_alloc, key, value);
 }
-}   // namespace ns_hkMap_findOrInsertKey_hkBinaryTagfileWriter
+}   // namespace ns_hkMap_findOrInsertKey_Writer
 
 // @f4 0x1417ea560
 namespace ns_hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_findOrInsertKey {
@@ -677,29 +1797,29 @@ int HandleMap::hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_getWithDefault
 
 // @f4 0x1417eab50
 namespace ns_Writer_getWrittenClassId {
-struct LookupSource_1417eab50
+struct LookupSource
 {
     virtual void unk00();
     virtual void unk08();
     virtual long long unk10();
 };
 
-struct SearchContext_1417eab50
+struct SearchContext
 {
     char unk00[0x38];
     long long unk38;
 };
 
-long long hkCachedHashMap_getWithDefault_hkStringMap(long long* slot, long long key, long long notFound);
+long long hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(long long* slot, long long key, long long notFound);
 
-long long Writer_getWrittenClassId(SearchContext_1417eab50* context, LookupSource_1417eab50** source)
+long long Writer_getWrittenClassId(SearchContext* context, LookupSource** source)
 {
-    LookupSource_1417eab50* provider = *source;
+    LookupSource* provider = *source;
     if (provider == 0)
         return 0;
 
     long long key = provider->unk10();
-    return hkCachedHashMap_getWithDefault_hkStringMap(&context->unk38, key, -1);
+    return hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(&context->unk38, key, -1);
 }
 }   // namespace ns_Writer_getWrittenClassId
 
@@ -775,7 +1895,7 @@ void hkWriterMap::init(void* ptr, int sizeInBytes)
 }   // namespace ns_hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_init
 
 // @f4 0x1417eac40
-namespace ns_hkMap_insert_hkBinaryTagfileWriter {
+namespace ns_hkMap_insert_Writer {
 // The interface of a Havok memory allocator.
 class hkMemoryAllocator {
 public:
@@ -798,11 +1918,11 @@ unsigned int hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_insert(void* map
 // src: PC_PDB_2019 0x1417eac40
 // hkMap<hkDataObject_Handle,int,Writer::HandleOps,hkContainerHeapAllocator>::insert:
 // inserts through the map base with the container heap allocator.
-unsigned int hkMap_insert_hkBinaryTagfileWriter(void* map, hkDataObject_Handle key, int val)
+unsigned int hkMap_insert_Writer(void* map, hkDataObject_Handle key, int val)
 {
     return hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_insert(map, hkContainerHeapAllocator_s_alloc, key, val);
 }
-}   // namespace ns_hkMap_insert_hkBinaryTagfileWriter
+}   // namespace ns_hkMap_insert_Writer
 
 // @f4 0x1417eac70
 namespace ns_hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_insert {
@@ -942,7 +2062,7 @@ unsigned int Writer_mayContainPointers(void* apWriter, hkTypeManager::Type* t) {
 }   // namespace ns_Writer_mayContainPointers
 
 // @f4 0x1417eae50
-namespace ns_hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_remove_hkDataObject_Handle {
+namespace ns_hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_remove_hkBinaryTagfileWriter {
 struct hkDataObject_Handle { long long p0; long long p1; };
 struct hkResult { int res; };
 class HandleMap
@@ -952,10 +2072,10 @@ public:
     int m_hashMod;
     unsigned long long hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_findKey(hkDataObject_Handle key) const;
     void hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_remove_Dummy(unsigned long long idx);
-    hkResult hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_remove_hkDataObject_Handle(hkDataObject_Handle key);
+    hkResult hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_remove_hkBinaryTagfileWriter(hkDataObject_Handle key);
 };
 // src: PC_PDB_2019 0x1417eae50
-hkResult HandleMap::hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_remove_hkDataObject_Handle(hkDataObject_Handle key)
+hkResult HandleMap::hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_remove_hkBinaryTagfileWriter(hkDataObject_Handle key)
 {
     unsigned long long idx = hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_findKey(key);
     hkResult r;
@@ -968,7 +2088,7 @@ hkResult HandleMap::hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_remove_hk
     r.res = 1;
     return r;
 }
-}   // namespace ns_hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_remove_hkDataObject_Handle
+}   // namespace ns_hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_remove_hkBinaryTagfileWriter
 
 // @f4 0x1417eaeb0
 namespace ns_hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_remove_Dummy {
@@ -1058,7 +2178,7 @@ struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
 extern "C" hkMemoryAllocator hkContainerTempAllocator_s_alloc;
-struct Alloc_1417eafd0 {
+struct LocalAlloc {
     static hkMemoryAllocator& get() { return hkContainerTempAllocator_s_alloc; }
 };
 struct Elem {
@@ -1079,19 +2199,225 @@ public:
 
 // src: PC_PDB_2019 0x1417eafd0
 template <>
-hkResult hkArray<Elem, Alloc_1417eafd0>::reserve(int n) {
+hkResult hkArray<Elem, LocalAlloc>::reserve(int n) {
     int cap = m_capacityAndFlags & 0x3fffffff;
     if (cap < n) {
         int cap2 = 2 * cap;
         int newCap = (n < cap2) ? cap2 : n;
-        return hkArrayUtil::_reserve(Alloc_1417eafd0::get(), this, newCap, static_cast<int>(sizeof(Elem)));
+        return hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
     return hkResult(0);
 }
 }   // namespace ns_hkArray_Writer_ObjectDetails_hkContainerTempAllocator_reserve
 
+// @f4 0x1417eb030
+namespace ns_hkArray_Writer_TodoItem_hkContainerTempAllocator_reserve {
+class hkMemoryAllocator {};
+struct hkResult {
+    int m_enum;
+    hkResult(int e = 0) : m_enum(e) {}
+};
+struct hkArrayUtil {
+    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
+};
+extern "C" hkMemoryAllocator hkContainerTempAllocator_s_alloc;
+struct LocalAlloc {
+    static hkMemoryAllocator& get() { return hkContainerTempAllocator_s_alloc; }
+};
+struct Elem {
+    uint8_t unk00[24];
+};
+template <typename T>
+class hkArrayBase {
+public:
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+template <typename T, typename Alloc>
+class hkArray : public hkArrayBase<T> {
+public:
+    hkResult reserve(int n);
+};
+
+// src: PC_PDB_2019 0x1417eb030
+template <>
+hkResult hkArray<Elem, LocalAlloc>::reserve(int n) {
+    int cap = m_capacityAndFlags & 0x3fffffff;
+    if (cap < n) {
+        int cap2 = 2 * cap;
+        int newCap = (n < cap2) ? cap2 : n;
+        return hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
+    }
+    return hkResult(0);
+}
+}   // namespace ns_hkArray_Writer_TodoItem_hkContainerTempAllocator_reserve
+
+// @f4 0x1417eb0a0
+namespace ns_hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_reserve {
+void hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_resizeTable(void* owner, uint32_t* result, void* arg, int32_t capacity);
+
+void hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_reserve(void* owner, void* arg, int32_t count)
+{
+    int32_t doubled = count + count;
+    int32_t capacity = 8;
+    while (capacity < doubled)
+        capacity += capacity;
+
+    uint32_t result;
+    hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_resizeTable(owner, &result, arg, capacity);
+}
+}   // namespace ns_hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_reserve
+
+// @f4 0x1417ebea0
+namespace ns_hkArray_unsigned_char_hkContainerTempAllocator_setSize_hkBinaryTagfileWriter {
+enum hkResultEnum
+{
+    HK_SUCCESS = 0,
+    HK_FAILURE = 1
+};
+
+struct hkResult
+{
+    hkResult(hkResultEnum b) : m_enum(b) {}
+
+    hkResultEnum m_enum;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+};
+
+class hkArrayUtil
+{
+public:
+    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqElem, int sizeElem);
+
+    // Copies tcopy into n elements (the POD path assigns).
+    template<typename T>
+    static void constructWithCopy(T* t, int n, const T& tcopy)
+    {
+        for (int i = 0; i < n; ++i)
+        {
+            t[i] = tcopy;
+        }
+    }
+};
+
+template<typename T>
+class hkArrayBase
+{
+public:
+    enum { CAPACITY_MASK = 0x3FFFFFFF };
+
+    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
+
+    void _reserve(hkMemoryAllocator& alloc, int n)
+    {
+        const int capacity = getCapacity();
+        if (capacity < n)
+        {
+            int cap2 = 2 * capacity;
+            int newSize = (n < cap2) ? cap2 : n;
+            hkArrayUtil::_reserve(alloc, this, newSize, sizeof(T));
+        }
+    }
+
+    // Resizes to n elements, filling new ones with a copy of fill.
+    // (Havok declares this HK_FORCE_INLINE.)
+    __forceinline void _setSize(hkMemoryAllocator& alloc, int n, const T& fill)
+    {
+        _reserve(alloc, n);
+        const int numToAdd = n - m_size;
+        hkArrayUtil::constructWithCopy<T>(m_data + m_size, numToAdd, fill);
+        m_size = n;
+    }
+
+    T*  m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+
+struct hkContainerTempAllocator
+{
+    struct Allocator : public hkMemoryAllocator
+    {
+    };
+
+    static hkMemoryAllocator& get(const void*);
+};
+
+// hkContainerTempAllocator::s_alloc
+extern hkContainerTempAllocator::Allocator hkContainerTempAllocator_s_alloc;
+
+inline hkMemoryAllocator& hkContainerTempAllocator::get(const void*)
+{
+    return hkContainerTempAllocator_s_alloc;
+}
+
+template<typename T, typename Allocator>
+class hkArray : public hkArrayBase<T>
+{
+public:
+    // src: PC_PDB_2019 0x1417ebea0
+    void setSize(int n, const T& fill)
+    {
+        this->_setSize(Allocator::get(this), n, fill);
+    }
+};
+
+template void hkArray<unsigned char, hkContainerTempAllocator>::setSize(int n, unsigned char const& fill);
+}   // namespace ns_hkArray_unsigned_char_hkContainerTempAllocator_setSize_hkBinaryTagfileWriter
+
+// @f4 0x1417ebf70
+namespace ns_Writer_MemberWriteFlags_toBytes {
+// src: PC_PDB_2019 0x1417ebf70
+extern "C" hkContainerHeapAllocator::Allocator hkContainerTempAllocator_s_alloc;
+namespace {
+class Writer { public: class MemberWriteFlags : public hkArray<unsigned char> {
+public: void toBytes(unsigned char* out); }; };
+static __forceinline void zfill(unsigned char* d, int n) {
+    for (int k = 0; k < n; ++k) d[k] = 0;
+}
+void Writer::MemberWriteFlags::toBytes(unsigned char* out)
+{
+    const int numFlags = m_size;
+    const int numPadded = (numFlags + 7) & ~7;
+    if (getCapacity() < numPadded) {
+        int cap2 = getCapacity() + getCapacity();
+        int newSize = (numPadded < cap2) ? cap2 : numPadded;
+        hkArrayUtil::_reserve(hkContainerTempAllocator_s_alloc, this, newSize, 1);
+    }
+    int extra = numPadded - m_size;
+    zfill(m_data + m_size, extra);
+    m_size = numPadded;
+    for (int i = 0; i < m_size; i += 8) {
+        unsigned char* d = m_data + i;
+        unsigned char packed = d[7];
+        packed = (unsigned char)((packed << 1) | d[6]);
+        packed = (unsigned char)((packed << 1) | d[5]);
+        packed = (unsigned char)((packed << 1) | d[4]);
+        packed = (unsigned char)((packed << 1) | d[3]);
+        packed = (unsigned char)((packed << 1) | d[2]);
+        packed = (unsigned char)((packed << 1) | d[1]);
+        packed = (unsigned char)((packed << 1) | d[0]);
+        *out++ = packed;
+    }
+    if (getCapacity() < numFlags) {
+        int cap2 = getCapacity() + getCapacity();
+        int newSize = (numFlags < cap2) ? cap2 : numFlags;
+        hkArrayUtil::_reserve(hkContainerTempAllocator_s_alloc, this, newSize, 1);
+    }
+    m_size = numFlags;
+}
+}
+}   // namespace ns_Writer_MemberWriteFlags_toBytes
+
 // @f4 0x1417ec080
-namespace ns_hkMap_tryInsert_hkBinaryTagfileWriter {
+namespace ns_hkMap_tryInsert_Writer {
 // The key a map stores: 16 bytes, always taken by value.
 class MapKey
 {
@@ -1126,15 +2452,15 @@ public:
 class Map : public MapBase
 {
 public:
-    unsigned int hkMap_tryInsert_hkBinaryTagfileWriter(MapKey key, int value, HkResult& result);
+    unsigned int hkMap_tryInsert_Writer(MapKey key, int value, HkResult& result);
 };
 
 // src: PC_PDB_2019 0x1417ec080
-unsigned int Map::hkMap_tryInsert_hkBinaryTagfileWriter(MapKey key, int value, HkResult& result)
+unsigned int Map::hkMap_tryInsert_Writer(MapKey key, int value, HkResult& result)
 {
     return hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_tryInsert(hkContainerHeapAllocator_s_alloc, key, value, result);
 }
-}   // namespace ns_hkMap_tryInsert_hkBinaryTagfileWriter
+}   // namespace ns_hkMap_tryInsert_Writer
 
 // @f4 0x1417ec0b0
 namespace ns_hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_tryInsert {
@@ -1379,7 +2705,7 @@ public:
 }
 
 void hkOArchive_write8u(hkOArchive* archive, hkUchar value);
-int hkCachedHashMap_getWithDefault_hkStringMap(hkCachedHashMap* map, const char* key, __int64 defaultValue);
+int hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(hkCachedHashMap* map, const char* key, __int64 defaultValue);
 void Writer_writeMembersCommon(Writer* writer, const hkDataObject* obj, const Writer::ObjectDetails* details);
 int hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_getWithDefault(hkMap<hkDataObject_Handle, int, Writer::HandleOps>* map, hkDataObject_Handle key, int defaultValue);
 void Writer_writeInt(Writer* writer, __int64 value);
@@ -1407,7 +2733,7 @@ void Writer::writeObjectReal(const hkDataObject& obj) {
 
     const hkDataClassImpl* dataClass = resolvedObj.m_impl->getClass();
     if (dataClass != 0) {
-        classIndex = hkCachedHashMap_getWithDefault_hkStringMap(&m_doneClasses.m_map, dataClass->getName(), -1);
+        classIndex = hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(&m_doneClasses.m_map, dataClass->getName(), -1);
     }
 
     Writer_writeInt(this, classIndex);
@@ -1472,7 +2798,7 @@ namespace ns_Writer_writeString {
 
 int32_t hkString_strLen(uint8_t*);
 int32_t hkOArchive_writeRaw(uint8_t*, uint8_t*, int32_t);
-uint64_t hkCachedHashMap_getWithDefault_hkStringMap(uint8_t*, uint64_t, uint64_t);
+uint64_t hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(uint8_t*, uint64_t, uint64_t);
 void hkOArchive_write8u(uint64_t, uint8_t);
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(uint8_t*, uint64_t, uint64_t);
 void Writer_writeInt(uint64_t, int64_t);
@@ -1482,7 +2808,7 @@ void Writer_writeString(uint64_t a0, uint64_t a1, uint64_t a2)
     uint64_t r0;
     int32_t r1;
     if ((a1 != (uint64_t)0)) {
-        r0 = hkCachedHashMap_getWithDefault_hkStringMap((uint8_t*)(a0 + (uint64_t)0x20), a1, (a2 | 0xffffffffffffffffull));
+        r0 = hkCachedHashMap_getWithDefault_hkContainerHeapAllocator((uint8_t*)(a0 + (uint64_t)0x20), a1, (a2 | 0xffffffffffffffffull));
         if (((uint32_t)r0 == 0xffffffffu)) {
             r1 = hkString_strLen((uint8_t*)a1);
             Writer_writeInt(a0, (int64_t)r1);

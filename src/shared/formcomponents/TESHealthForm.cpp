@@ -150,48 +150,48 @@ uint32_t TESHealthForm_GetFormHealth(TESForm* form, TBO_InstanceData* instance) 
 }   // namespace ns_TESHealthForm_GetFormHealth
 
 // @f4 0x14015ad70
-namespace ns_lambda_fdc99547_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESHealthForm_lambda_fdc99547_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_fdc99547_operator_call(const uint32_t& key, void* const& item)
+bool TESHealthForm_lambda_fdc99547_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_fdc99547_operator_call
+}   // namespace ns_TESHealthForm_lambda_fdc99547_operator_call
 
 // @f4 0x14015ae00
-namespace ns_lambda_3eceb5c6_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESHealthForm_lambda_3eceb5c6_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager (the first argument is not used); always returns true.
-bool lambda_3eceb5c6_operator_call(void* context, void* const& item)
+bool TESHealthForm_lambda_3eceb5c6_operator_call(void* context, void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_3eceb5c6_operator_call
+}   // namespace ns_TESHealthForm_lambda_3eceb5c6_operator_call
 
 // @f4 0x14015ae20
-namespace ns_lambda_3eceb5c6_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESHealthForm_lambda_3eceb5c6_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_3eceb5c6_helper_func_cdecl(void* const& item)
+bool TESHealthForm_lambda_3eceb5c6_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_3eceb5c6_helper_func_cdecl
+}   // namespace ns_TESHealthForm_lambda_3eceb5c6_helper_func_cdecl
 
 // @f4 0x14015ae50
 namespace ns_TESHealthForm_scalar_deleting_dtor {

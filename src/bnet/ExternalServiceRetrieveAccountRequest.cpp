@@ -11,8 +11,8 @@ extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 extern void* bnet_Logger_s_logFct;
 extern int bnet_Logger_s_minSeverity;
 extern int bnet_Logger_s_maxDetail;
-extern const char string_2710[];
-extern const char string_2939[];
+extern const char str_FixedString_Warning_s_Add_BNET_FIXED_STR[];
+extern const char str_Missing_Session_Id_Supply_a_user_authent[];
 
 size_t bnet_impl_StringUtil_CodePointLength_char(const char*);
 
@@ -40,13 +40,13 @@ struct SchemeString
     size_t length;
     char text[0x200];
 
-    void bnet_impl_detail_FixedString_Append_14(const char* source, size_t count);
+    void bnet_impl_detail_FixedString_Append_char_512_0_uint64(const char* source, size_t count);
 
     void Assign(const char* source)
     {
         length = 0;
         text[0] = '\0';
-        bnet_impl_detail_FixedString_Append_14(source, bnet_impl_StringUtil_CodePointLength_char(source));
+        bnet_impl_detail_FixedString_Append_char_512_0_uint64(source, bnet_impl_StringUtil_CodePointLength_char(source));
     }
 };
 
@@ -125,7 +125,7 @@ struct JsonWriter : bnet::_impl::JsonBuilder
 };
 
 void bnet_impl_JsonBuilder_ArrayBegin_char(JsonWriter*, const char*);
-void bnet_impl_detail_FixedString_Append_17(JsonWriter*, const char*, size_t);
+void bnet_impl_detail_FixedString_Append_4096_uint64(JsonWriter*, const char*, size_t);
 void bnet_impl_JsonBuilder_ArrayEnd(JsonWriter*);
 void bnet_impl_JsonBuilder_ObjectEnd(JsonWriter*);
 
@@ -171,7 +171,7 @@ typedef HttpRequest<Callback<UniquePtr<_impl::FixedVector<ExternalIdAccountInfo,
 
 void bnet_BaseHttpRequest_AddBNETorBEAMKey(RetrieveAccountHttpRequest*);
 void bnet_BaseHttpRequest_AddFingerprint(RetrieveAccountHttpRequest*);
-void bnet_BaseHttpRequest_AddUserToken_char_bool(RetrieveAccountHttpRequest*, const char*, bool);
+void bnet_BaseHttpRequest_AddUserToken_char(RetrieveAccountHttpRequest*, const char*, bool);
 void bnet_BaseHttpRequest_AddContentType(RetrieveAccountHttpRequest*, const char*);
 
 inline void AppendEscapedId(JsonWriter& json, const EscapedId& escaped)
@@ -180,12 +180,12 @@ inline void AppendEscapedId(JsonWriter& json, const EscapedId& escaped)
     if (!text)
     {
         if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= kWarning && bnet_Logger_s_maxDetail >= 0)
-            Logger::Log<BdkMemoryLogT>(kWarning, string_2710, "Appending FixedString with nullptr");
+            Logger::Log<BdkMemoryLogT>(kWarning, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Appending FixedString with nullptr");
     }
     else
     {
         const size_t length = bnet_impl_StringUtil_CodePointLength_char(text);
-        bnet_impl_detail_FixedString_Append_17(&json, text, length);
+        bnet_impl_detail_FixedString_Append_4096_uint64(&json, text, length);
     }
 }
 
@@ -207,12 +207,12 @@ ExternalServiceRetrieveAccountRequest::ExternalServiceRetrieveAccountRequest(
         flags = 0x1000000000002ULL;
         ExternalIdProvider* provider = response;
         if (provider->scheme.length == 0)
-            provider->scheme.Assign(string_2939);
+            provider->scheme.Assign(str_Missing_Session_Id_Supply_a_user_authent);
     }
 
     bnet_BaseHttpRequest_AddBNETorBEAMKey(this);
     bnet_BaseHttpRequest_AddFingerprint(this);
-    bnet_BaseHttpRequest_AddUserToken_char_bool(this, authorization, false);
+    bnet_BaseHttpRequest_AddUserToken_char(this, authorization, false);
     bnet_BaseHttpRequest_AddContentType(this, "application/json");
 
     JsonWriter& json = writer;
@@ -245,9 +245,9 @@ template <class T> class StdAllocator;
 }
 typedef _impl::FixedVector<const ElementNode *, 32, 1, _impl::StdAllocator<const ElementNode *> >
     AccountNodes;
-void std_vector_Reallocate_8(AccountNodes &, size_t);
-void std_vector_Reserve_9(AccountNodes &, size_t);
-void bnet_impl_FixedVector_CopyStaticToDynamic_16(AccountNodes &, size_t);
+void std_vector_Reallocate_ElementNode(AccountNodes &, size_t);
+void std_vector_Reserve_ElementNode(AccountNodes &, size_t);
+void bnet_impl_FixedVector_CopyStaticToDynamic_ElementNode_32(AccountNodes &, size_t);
 
 namespace _impl {
 template <class T> class StdAllocator {};
@@ -277,18 +277,18 @@ public:
     if (n > (first != last ? size_t(limit - first) : Capacity) && size_t(limit - first) < n) {
       if (n > size_t(-1) / sizeof(T))
         std::_Xlength_error("vector<T> too long");
-      std_vector_Reallocate_8(*this, n);
+      std_vector_Reallocate_ElementNode(*this, n);
     }
   }
   __forceinline void AppendDynamic(const T &value) {
     if (&value < last && first <= &value) {
       size_t index = &value - first;
       if (last == limit)
-        std_vector_Reserve_9(*this, 1);
+        std_vector_Reserve_ElementNode(*this, 1);
       new (last) T(first[index]);
     } else {
       if (last == limit)
-        std_vector_Reserve_9(*this, 1);
+        std_vector_Reserve_ElementNode(*this, 1);
       new (last) T(value);
     }
     ++last;
@@ -300,7 +300,7 @@ public:
     } else {
       size_t needed = count + 1;
       if (needed > Capacity) {
-        bnet_impl_FixedVector_CopyStaticToDynamic_16(*this, needed);
+        bnet_impl_FixedVector_CopyStaticToDynamic_ElementNode_32(*this, needed);
         AppendDynamic(value);
         count = last - first;
       } else {
@@ -331,15 +331,15 @@ public:
 };
 typedef const ElementNode *Node;
 struct MoveIteratorTag {};
-extern Node *std_Uninit_move_10(Node *first, Node *last, Node *dest, _impl::StdAllocator<Node> &allocator,
+extern Node *std_Uninit_move_ElementNode(Node *first, Node *last, Node *dest, _impl::StdAllocator<Node> &allocator,
                             Node *valueType, MoveIteratorTag category);
 
 // @f4-second-body 0x142626b60
-void std_vector_Reallocate_8(AccountNodes &nodes, size_t capacity) {
+void std_vector_Reallocate_ElementNode(AccountNodes &nodes, size_t capacity) {
   _impl::StdAllocator<Node> allocator;
   Node *block = static_cast<Node *>(bnet_impl_Memory_s_allocator(capacity * sizeof(Node)));
   try {
-    std_Uninit_move_10(nodes.first, nodes.last, block, allocator, 0, MoveIteratorTag());
+    std_Uninit_move_ElementNode(nodes.first, nodes.last, block, allocator, 0, MoveIteratorTag());
   } catch (...) {
     bnet_impl_detail_ToValue_ctor_helper(block);
     throw;
@@ -353,7 +353,7 @@ void std_vector_Reallocate_8(AccountNodes &nodes, size_t capacity) {
 }
 
 // @f4-second-body 0x142626cf0
-void std_vector_Reserve_9(AccountNodes &nodes, size_t extra) {
+void std_vector_Reserve_ElementNode(AccountNodes &nodes, size_t extra) {
   if (size_t(nodes.limit - nodes.last) < extra) {
     const size_t maxSize = size_t(-1) / sizeof(Node);
     size_t size = nodes.last - nodes.first;
@@ -364,16 +364,16 @@ void std_vector_Reserve_9(AccountNodes &nodes, size_t extra) {
     capacity = maxSize - capacity / 2 < capacity ? 0 : capacity + capacity / 2;
     if (capacity < needed)
       capacity = needed;
-    std_vector_Reallocate_8(nodes, capacity);
+    std_vector_Reallocate_ElementNode(nodes, capacity);
   }
 }
 
 // @f4-second-body 0x142666220
-void bnet_impl_FixedVector_CopyStaticToDynamic_16(AccountNodes &nodes, size_t needed) {
+void bnet_impl_FixedVector_CopyStaticToDynamic_ElementNode_32(AccountNodes &nodes, size_t needed) {
   if (size_t(nodes.limit - nodes.first) < needed) {
     if (needed > size_t(-1) / sizeof(Node))
       std::_Xlength_error("vector<T> too long");
-    std_vector_Reallocate_8(nodes, needed);
+    std_vector_Reallocate_ElementNode(nodes, needed);
   }
   for (size_t i = 0; i < nodes.count; ++i)
     nodes.AppendDynamic(nodes.LocalData()[i]);
@@ -382,7 +382,7 @@ void bnet_impl_FixedVector_CopyStaticToDynamic_16(AccountNodes &nodes, size_t ne
 extern ElementNode::ErrorCode bnet_ElementNode_GetNodeReference(const ElementNode *, const char *, const ElementNode **, unsigned);
 // The array reader receives the element as its first argument and fills the caller's node vector.
 // @f4-second-body 0x142662bd0
-ElementNode::ErrorCode bnet_ElementNode_GetElementNodeArray(const ElementNode *root, const char *key, AccountNodes &output) {
+ElementNode::ErrorCode bnet_ElementNode_GetElementNodeArray_32(const ElementNode *root, const char *key, AccountNodes &output) {
   if (output.first != output.last)
     output.last = output.first;
   output.count = 0;
@@ -415,11 +415,11 @@ struct ExternalIdAccountInfo {
 };
 // The resize call receives the vector base and a 64-bit count.
 class AccountList;
-extern void bnet_impl_FixedVector_resize_6(AccountList *, size_t);
+extern void bnet_impl_FixedVector_resize_ExternalIdAccountInfo(AccountList *, size_t);
 class AccountList : public _impl::FixedVector<ExternalIdAccountInfo, 4, 1,
                                               _impl::StdAllocator<ExternalIdAccountInfo> > {
 public:
-  explicit AccountList(size_t n) { bnet_impl_FixedVector_resize_6(this, n); }
+  explicit AccountList(size_t n) { bnet_impl_FixedVector_resize_ExternalIdAccountInfo(this, n); }
 };
 template <class T> class UniquePtr {
 public:
@@ -448,10 +448,10 @@ public:
   }
 };
 typedef UniquePtr<AccountList> OwnedAccounts;
-extern void bnet_impl_Memory_Deleter_51(AccountList *);
+extern void bnet_impl_Memory_Deleter_ExternalIdAccountInfo(AccountList *);
 // @f4-second-body 0x142662b30
-OwnedAccounts bnet_impl_UniquePtrFactory_Create_45(AccountList *list) {
-  return OwnedAccounts(list, bnet_impl_Memory_Deleter_51);
+OwnedAccounts bnet_impl_UniquePtrFactory_Create_ExternalIdAccountInfo(AccountList *list) {
+  return OwnedAccounts(list, bnet_impl_Memory_Deleter_ExternalIdAccountInfo);
 }
 class BaseCallback {
 public:
@@ -473,8 +473,8 @@ extern bool bnet_HttpResponse_HasError(const HttpResponse *);
 extern const ElementNode &bnet_HttpResponse_GetData(const HttpResponse &);
 extern ElementNode::ErrorCode bnet_ElementNode_GetString(const ElementNode *, const char *, JsonSubString &);
 // The two substring copies take distinct fixed-string destinations.
-extern void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char(const JsonSubString *, AccountId &);
-extern void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_64_1_0_bnet_impl_StdAllocator_char(const JsonSubString *, ExternalId &);
+extern void bnet_JsonSubString_CopyTo_40_1(const JsonSubString *, AccountId &);
+extern void bnet_JsonSubString_CopyTo_64_0(const JsonSubString *, ExternalId &);
 extern void std_Sort_bnet_ExternalIdAccountInfo_int64(ExternalIdAccountInfo *, ExternalIdAccountInfo *, ptrdiff_t);
 class ExternalServiceRetrieveAccountRequest {
 public:
@@ -486,7 +486,7 @@ public:
   virtual void Prepare();
   virtual void LogError(const char *);
   // The response arrives by reference after the request object.
-  void bnet_HttpRequest_SetResponseInfo_13(const HttpResponse &);
+  void bnet_HttpRequest_SetResponseInfo_ExternalIdAccountInfo(const HttpResponse &);
   virtual RequestResult ApplyResponse(HttpResponse &&response);
 
   char requestState[0x22640];
@@ -495,19 +495,19 @@ public:
 
 // src: PDB 1.10.155
 RequestResult ExternalServiceRetrieveAccountRequest::ApplyResponse(HttpResponse &&response) {
-  bnet_HttpRequest_SetResponseInfo_13(response);
+  bnet_HttpRequest_SetResponseInfo_ExternalIdAccountInfo(response);
   int status = response.status;
   BNetError error = StatusCodeToUslError(status, bnet_HttpResponse_GetCode(&response));
   if (bnet_HttpResponse_HasError(&response))
     return Error(error);
   AccountNodes nodes;
-  if (bnet_ElementNode_GetElementNodeArray(&bnet_HttpResponse_GetData(response), "accounts", nodes) != ElementNode::Success) {
+  if (bnet_ElementNode_GetElementNodeArray_32(&bnet_HttpResponse_GetData(response), "accounts", nodes) != ElementNode::Success) {
     LogError("\"accounts\" not found in response");
     return Error(MissingField);
   }
 
   OwnedAccounts accounts =
-      bnet_impl_UniquePtrFactory_Create_45(new (bnet_impl_Memory_s_allocator(sizeof(AccountList))) AccountList(nodes.count));
+      bnet_impl_UniquePtrFactory_Create_ExternalIdAccountInfo(new (bnet_impl_Memory_s_allocator(sizeof(AccountList))) AccountList(nodes.count));
   AccountList *list = accounts.data;
   for (size_t i = 0; i < nodes.count; ++i) {
     const ElementNode *node = nodes.At(i);
@@ -521,8 +521,8 @@ RequestResult ExternalServiceRetrieveAccountRequest::ApplyResponse(HttpResponse 
       LogError("\"external_id\" not found in \"accounts\"");
       return Error(MissingField);
     }
-    bnet_JsonSubString_CopyTo_bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char(&id, list->At(i).id);
-    bnet_JsonSubString_CopyTo_bnet_impl_FixedString_64_1_0_bnet_impl_StdAllocator_char(&externalId, list->At(i).externalId);
+    bnet_JsonSubString_CopyTo_40_1(&id, list->At(i).id);
+    bnet_JsonSubString_CopyTo_64_0(&externalId, list->At(i).externalId);
   }
 
   ExternalIdAccountInfo *end = list->End();

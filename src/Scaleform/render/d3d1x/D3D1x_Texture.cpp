@@ -4,9 +4,10 @@
 #include <new>
 #include <string.h>
 #include <stddef.h>
+#include <d3d11.h>
 
 // @f4 0x142142490
-namespace ns_Scaleform_ArrayBase_ctor_D3D1x_Texture {
+namespace ns_Scaleform_ArrayBase_ctor_ID3D11Resource {
 struct Object;
 
 struct Object
@@ -17,17 +18,17 @@ struct Object
 };
 
 
-Object* Scaleform_ArrayBase_ctor_D3D1x_Texture(Object* apArg1)
+Object* Scaleform_ArrayBase_ctor_ID3D11Resource(Object* apArg1)
 {
     apArg1->m0 = 0;
     apArg1->m8 = 0;
     apArg1->m10 = 0;
     return apArg1;
 }
-}   // namespace ns_Scaleform_ArrayBase_ctor_D3D1x_Texture
+}   // namespace ns_Scaleform_ArrayBase_ctor_ID3D11Resource
 
 // @f4 0x1421424b0
-namespace ns_Scaleform_ArrayBase_ctor_D3D1x_Texture_2 {
+namespace ns_Scaleform_ArrayBase_ctor_ID3D11View {
 struct Object;
 
 struct Object
@@ -38,14 +39,14 @@ struct Object
 };
 
 
-Object* Scaleform_ArrayBase_ctor_D3D1x_Texture_2(Object* apArg1)
+Object* Scaleform_ArrayBase_ctor_ID3D11View(Object* apArg1)
 {
     apArg1->m0 = 0;
     apArg1->m8 = 0;
     apArg1->m10 = 0;
     return apArg1;
 }
-}   // namespace ns_Scaleform_ArrayBase_ctor_D3D1x_Texture_2
+}   // namespace ns_Scaleform_ArrayBase_ctor_ID3D11View
 
 // @f4 0x1421424d0
 namespace ns_Scaleform_ArrayConstPolicy_8_8_0_ctor {
@@ -65,7 +66,7 @@ Object* Scaleform_ArrayConstPolicy_8_8_0_ctor(Object* apArg1)
 }   // namespace ns_Scaleform_ArrayConstPolicy_8_8_0_ctor
 
 // @f4 0x1421424e0
-namespace ns_Scaleform_ArrayData_ctor_D3D1x_Texture {
+namespace ns_Scaleform_ArrayData_ctor_ID3D11Resource {
 struct Object;
 
 struct Object
@@ -76,17 +77,17 @@ struct Object
 };
 
 
-Object* Scaleform_ArrayData_ctor_D3D1x_Texture(Object* apArg1)
+Object* Scaleform_ArrayData_ctor_ID3D11Resource(Object* apArg1)
 {
     apArg1->m0 = 0;
     apArg1->m8 = 0;
     apArg1->m10 = 0;
     return apArg1;
 }
-}   // namespace ns_Scaleform_ArrayData_ctor_D3D1x_Texture
+}   // namespace ns_Scaleform_ArrayData_ctor_ID3D11Resource
 
 // @f4 0x142142500
-namespace ns_Scaleform_ArrayData_ctor_D3D1x_Texture_2 {
+namespace ns_Scaleform_ArrayData_ctor_ID3D11View {
 struct Object;
 
 struct Object
@@ -97,17 +98,17 @@ struct Object
 };
 
 
-Object* Scaleform_ArrayData_ctor_D3D1x_Texture_2(Object* apArg1)
+Object* Scaleform_ArrayData_ctor_ID3D11View(Object* apArg1)
 {
     apArg1->m0 = 0;
     apArg1->m8 = 0;
     apArg1->m10 = 0;
     return apArg1;
 }
-}   // namespace ns_Scaleform_ArrayData_ctor_D3D1x_Texture_2
+}   // namespace ns_Scaleform_ArrayData_ctor_ID3D11View
 
 // @f4 0x142142520
-namespace ns_Scaleform_ArrayDataBase_ctor_D3D1x_Texture {
+namespace ns_Scaleform_ArrayDataBase_ctor_ID3D11Resource {
 struct Object;
 
 struct Object
@@ -118,17 +119,17 @@ struct Object
 };
 
 
-Object* Scaleform_ArrayDataBase_ctor_D3D1x_Texture(Object* apArg1)
+Object* Scaleform_ArrayDataBase_ctor_ID3D11Resource(Object* apArg1)
 {
     apArg1->m0 = 0;
     apArg1->m8 = 0;
     apArg1->m10 = 0;
     return apArg1;
 }
-}   // namespace ns_Scaleform_ArrayDataBase_ctor_D3D1x_Texture
+}   // namespace ns_Scaleform_ArrayDataBase_ctor_ID3D11Resource
 
 // @f4 0x142142540
-namespace ns_Scaleform_ArrayDataBase_ctor_D3D1x_Texture_2 {
+namespace ns_Scaleform_ArrayDataBase_ctor_ID3D11View {
 struct Object;
 
 struct Object
@@ -139,17 +140,17 @@ struct Object
 };
 
 
-Object* Scaleform_ArrayDataBase_ctor_D3D1x_Texture_2(Object* apArg1)
+Object* Scaleform_ArrayDataBase_ctor_ID3D11View(Object* apArg1)
 {
     apArg1->m0 = 0;
     apArg1->m8 = 0;
     apArg1->m10 = 0;
     return apArg1;
 }
-}   // namespace ns_Scaleform_ArrayDataBase_ctor_D3D1x_Texture_2
+}   // namespace ns_Scaleform_ArrayDataBase_ctor_ID3D11View
 
 // @f4 0x142142560
-namespace ns_Scaleform_ArrayLH_ctor_D3D1x_Texture {
+namespace ns_Scaleform_ArrayLH_ctor_ID3D11Resource {
 struct Object;
 
 struct Object
@@ -160,14 +161,14 @@ struct Object
 };
 
 
-Object* Scaleform_ArrayLH_ctor_D3D1x_Texture(Object* apArg1)
+Object* Scaleform_ArrayLH_ctor_ID3D11Resource(Object* apArg1)
 {
     apArg1->m0 = 0;
     apArg1->m8 = 0;
     apArg1->m10 = 0;
     return apArg1;
 }
-}   // namespace ns_Scaleform_ArrayLH_ctor_D3D1x_Texture
+}   // namespace ns_Scaleform_ArrayLH_ctor_ID3D11Resource
 
 // @f4 0x142142580
 namespace ns_Scaleform_ArrayLH_ID3D11View_72_Scaleform_ArrayConstPolicy_8_8_0_ctor {
@@ -291,7 +292,7 @@ Object* Scaleform_Render_D3D1x_DepthStencilSurface_ctor(Object* apArg1, void* ap
 }   // namespace ns_Scaleform_Render_D3D1x_DepthStencilSurface_ctor
 
 // @f4 0x1421427a0
-namespace ns_Scaleform_Render_D3D1x_Texture_ctor_D3D1x_Texture {
+namespace ns_Scaleform_Render_D3D1x_Texture_ctor_ID3D11Texture2D {
 struct Object;
 struct Object2;
 struct Object3;
@@ -336,7 +337,7 @@ struct Object5
 };
 
 extern "C" unsigned char Scaleform_Render_D3D1x_Texture_vftable[];
-extern "C" char string_2475[];
+extern "C" char str_Texture_CTOR_user_alloc[];
 extern "C" void Scaleform_Render_Texture_BGS_OnTextureConstructed(void*, const char*);
 extern "C" void Scaleform_Render_Texture_ctor(void*, void*, void*, uint32_t, unsigned short, void*, __int64);
 
@@ -344,7 +345,7 @@ void* Scaleform_Render_D3D1x_Texture_ctor(Object* apArg1, void* __restrict apArg
 {
     Scaleform_Render_Texture_ctor(apArg1, apArg2, apArg4, 0, 0, apArg5, 0);
     apArg1->m0 = Scaleform_Render_D3D1x_Texture_vftable;
-    Scaleform_Render_Texture_BGS_OnTextureConstructed(apArg1, string_2475);
+    Scaleform_Render_Texture_BGS_OnTextureConstructed(apArg1, str_Texture_CTOR_user_alloc);
     apArg1->m40 |= 4;
     apArg3->vf1();
     unsigned char* hoist0;
@@ -361,7 +362,7 @@ void* Scaleform_Render_D3D1x_Texture_ctor(Object* apArg1, void* __restrict apArg
     (&apArg1->m58->m18)[0] = 0;
     return apArg1;
 }
-}   // namespace ns_Scaleform_Render_D3D1x_Texture_ctor_D3D1x_Texture
+}   // namespace ns_Scaleform_Render_D3D1x_Texture_ctor_ID3D11Texture2D
 
 // @f4 0x142142da0
 namespace ns_Scaleform_Render_D3D1x_DepthStencilSurface_dtor {
@@ -700,8 +701,8 @@ struct Object4
 
 extern Object3* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_Render_MappedTextureBase_vftable[];
-extern unsigned char Scaleform_Render_D3D1x_TextureManager_vftable[];
-extern unsigned char Scaleform_Render_D3D1x_TextureManager_vftable_2[];
+extern unsigned char Scaleform_Render_D3D1x_TextureManager_vftable_RefCountBase[];
+extern unsigned char Scaleform_Render_D3D1x_TextureManager_vftable_ImageUpdateSync[];
 void Scaleform_Mutex_DoLock(void*);
 void Scaleform_Mutex_Unlock(void*);
 void Scaleform_Render_TextureManager_dtor(Object*);
@@ -710,8 +711,8 @@ void Scaleform_Render_D3D1x_TextureManager_Reset(Object*);
 
 void Object::Scaleform_Render_D3D1x_TextureManager_dtor()
 {
-    m0 = Scaleform_Render_D3D1x_TextureManager_vftable;
-    m10 = Scaleform_Render_D3D1x_TextureManager_vftable_2;
+    m0 = Scaleform_Render_D3D1x_TextureManager_vftable_RefCountBase;
+    m10 = Scaleform_Render_D3D1x_TextureManager_vftable_ImageUpdateSync;
     Object2* value = m48;
     Scaleform_Mutex_DoLock(&value->m40);
     Scaleform_Render_D3D1x_TextureManager_Reset(this);
@@ -734,7 +735,7 @@ void Object::Scaleform_Render_D3D1x_TextureManager_dtor()
 }   // namespace ns_Scaleform_Render_D3D1x_TextureManager_dtor
 
 // @f4 0x142143050
-namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_D3D1x_Texture {
+namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_DepthStencilSurface {
 struct Object;
 
 struct Object
@@ -757,7 +758,7 @@ struct Object
 extern Object* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*, int);
 
-void* Scaleform_RefCountBase_scalar_deleting_dtor_D3D1x_Texture(void* apArg1, int apArg2)
+void* Scaleform_RefCountBase_scalar_deleting_dtor_DepthStencilSurface(void* apArg1, int apArg2)
 {
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
@@ -766,7 +767,7 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_D3D1x_Texture(void* apArg1, in
     }
     return apArg1;
 }
-}   // namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_D3D1x_Texture
+}   // namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_DepthStencilSurface
 
 // @f4 0x142143090
 namespace ns_Scaleform_RefCountBase_Scaleform_Render_Texture_72_scalar_deleting_dtor {
@@ -1285,7 +1286,7 @@ void Scaleform_Render_D3D1x_TextureManager_BeginScene(int64_t argument1)
 }   // namespace ns_Scaleform_Render_D3D1x_TextureManager_BeginScene
 
 // @f4 0x142143500
-namespace ns_Scaleform_ArrayBase_Clear_D3D1x_Texture {
+namespace ns_Scaleform_ArrayBase_Clear_ID3D11Resource {
 // Scaleform array (SF_Array.h): clearing an array (resize to zero; the buffer shrinks to the policy minimum).
 
 namespace Scaleform {
@@ -1591,10 +1592,10 @@ namespace Scaleform {
 template void ArrayBase<ArrayData<ID3D11Resource*, AllocatorLH<ID3D11Resource*, 72>, ArrayConstPolicy<8, 8, 0> > >::Clear();
 
 }
-}   // namespace ns_Scaleform_ArrayBase_Clear_D3D1x_Texture
+}   // namespace ns_Scaleform_ArrayBase_Clear_ID3D11Resource
 
 // @f4 0x142143580
-namespace ns_Scaleform_ArrayBase_Clear_D3D1x_Texture_2 {
+namespace ns_Scaleform_ArrayBase_Clear_ID3D11View {
 struct ID3D11View;
 
 namespace Scaleform {
@@ -1715,10 +1716,10 @@ namespace Scaleform {
 
 	template class ArrayBase<ArrayData<ID3D11View*, AllocatorLH<ID3D11View*, 72>, ArrayConstPolicy<8, 8, 0> > >;
 }
-}   // namespace ns_Scaleform_ArrayBase_Clear_D3D1x_Texture_2
+}   // namespace ns_Scaleform_ArrayBase_Clear_ID3D11View
 
 // @f4 0x142143660
-namespace ns_Scaleform_Render_D3D1x_TextureManager_CreateDepthStencilSurface_Scaleform_Render_Size_u_long_Scaleform_Render_MemoryManager {
+namespace ns_Scaleform_Render_D3D1x_TextureManager_CreateDepthStencilSurface_Size {
 struct Object;
 struct Object2;
 
@@ -1773,10 +1774,10 @@ int32_t Scaleform_Render_D3D1x_TextureManager_CreateDepthStencilSurface(Object* 
     }
     return Scaleform_Render_TextureManager_postCreateDepthStencilSurface(apArg1, value3);
 }
-}   // namespace ns_Scaleform_Render_D3D1x_TextureManager_CreateDepthStencilSurface_Scaleform_Render_Size_u_long_Scaleform_Render_MemoryManager
+}   // namespace ns_Scaleform_Render_D3D1x_TextureManager_CreateDepthStencilSurface_Size
 
 // @f4 0x1421438a0
-namespace ns_Scaleform_Render_D3D1x_TextureManager_CreateTexture_D3D1x_Texture_2 {
+namespace ns_Scaleform_Render_D3D1x_TextureManager_CreateTexture_ImageFormat {
 namespace Scaleform {
 
 typedef unsigned __int64 UPInt;
@@ -1891,7 +1892,7 @@ Render::Texture* TextureManager::CreateTexture(ImageFormat format, unsigned mipL
 }
 }
 }
-}   // namespace ns_Scaleform_Render_D3D1x_TextureManager_CreateTexture_D3D1x_Texture_2
+}   // namespace ns_Scaleform_Render_D3D1x_TextureManager_CreateTexture_ImageFormat
 
 // @f4 0x142143af0
 namespace ns_Scaleform_Render_D3D1x_Texture_GetFormat {
@@ -2147,7 +2148,7 @@ int BGSActionData::Scaleform_Render_TextureFormat_GetScanlineUncopyFn() {
 }   // namespace ns_Scaleform_Render_TextureFormat_GetScanlineUncopyFn
 
 // @f4 0x142143bf0
-namespace ns_Scaleform_ArrayBase_GetSize_D3D1x_Texture {
+namespace ns_Scaleform_ArrayBase_GetSize_ID3D11Resource {
 class EnchantmentItem;
 
 // src: RTTI ?$ConcreteFormFactory@VEnchantmentItem@@$0BI@ ($0BI@ = 0x18 = 24).
@@ -2158,19 +2159,19 @@ class ConcreteFormFactory
 {
 public:
     virtual ~ConcreteFormFactory();
-    virtual void *Scaleform_ArrayBase_GetSize_D3D1x_Texture();
+    virtual void *Scaleform_ArrayBase_GetSize_ID3D11Resource();
 
     void *form;
 };
 
-void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_ArrayBase_GetSize_D3D1x_Texture()
+void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_ArrayBase_GetSize_ID3D11Resource()
 {
     return form;
 }
-}   // namespace ns_Scaleform_ArrayBase_GetSize_D3D1x_Texture
+}   // namespace ns_Scaleform_ArrayBase_GetSize_ID3D11Resource
 
 // @f4 0x142143c00
-namespace ns_Scaleform_ArrayBase_GetSize_D3D1x_Texture_2 {
+namespace ns_Scaleform_ArrayBase_GetSize_ID3D11View {
 class EnchantmentItem;
 
 // src: RTTI ?$ConcreteFormFactory@VEnchantmentItem@@$0BI@ ($0BI@ = 0x18 = 24).
@@ -2181,16 +2182,16 @@ class ConcreteFormFactory
 {
 public:
     virtual ~ConcreteFormFactory();
-    virtual void *Scaleform_ArrayBase_GetSize_D3D1x_Texture_2();
+    virtual void *Scaleform_ArrayBase_GetSize_ID3D11View();
 
     void *form;
 };
 
-void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_ArrayBase_GetSize_D3D1x_Texture_2()
+void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_ArrayBase_GetSize_ID3D11View()
 {
     return form;
 }
-}   // namespace ns_Scaleform_ArrayBase_GetSize_D3D1x_Texture_2
+}   // namespace ns_Scaleform_ArrayBase_GetSize_ID3D11View
 
 // @f4 0x142143c10
 namespace ns_Scaleform_Render_DepthStencilSurface_GetSize {
@@ -2493,7 +2494,7 @@ bool Scaleform_Render_D3D1x_IsD3DFormatRescaleCompatible(int key, int* first, in
 }   // namespace ns_Scaleform_Render_D3D1x_IsD3DFormatRescaleCompatible
 
 // @f4 0x142144370
-namespace ns_Scaleform_List_IsEmpty_D3D1x_Texture {
+namespace ns_Scaleform_List_IsEmpty_DepthStencilSurface {
 namespace Scaleform
 {
     template <class T>
@@ -2536,7 +2537,7 @@ namespace Scaleform
 }
 
 template bool Scaleform::List<Scaleform::Render::Texture, Scaleform::Render::Texture>::IsEmpty() const;
-}   // namespace ns_Scaleform_List_IsEmpty_D3D1x_Texture
+}   // namespace ns_Scaleform_List_IsEmpty_DepthStencilSurface
 
 // @f4 0x142144390
 namespace ns_Scaleform_List_Scaleform_Render_Texture_Scaleform_Render_Texture_IsEmpty {
@@ -2816,7 +2817,7 @@ void ArrayData<ID3D11View*, AllocatorLH<ID3D11View*, 72>, ArrayConstPolicy<8, 8,
 }   // namespace ns_Scaleform_ArrayData_PushBack_ID3D11View
 
 // @f4 0x142144900
-namespace ns_Scaleform_ArrayData_PushBack_Scaleform_Render_TextureFormat {
+namespace ns_Scaleform_ArrayData_PushBack_TextureFormat {
 namespace Scaleform
 {
     typedef size_t UPInt;
@@ -2890,7 +2891,7 @@ namespace Scaleform
 
     template void ArrayData<Render::TextureFormat*, AllocatorLH<Render::TextureFormat*, 2>, ArrayDefaultPolicy>::PushBack(Render::TextureFormat* const& val);
 }
-}   // namespace ns_Scaleform_ArrayData_PushBack_Scaleform_Render_TextureFormat
+}   // namespace ns_Scaleform_ArrayData_PushBack_TextureFormat
 
 // @f4 0x142144980
 namespace ns_Scaleform_Render_D3D1x_Texture_ReleaseHWTextures {
@@ -2901,8 +2902,8 @@ struct IUnknown {
 };
 struct ID3D11Resource : IUnknown {};
 struct ID3D11View : IUnknown {};
-extern void Scaleform_ArrayDataBase_Reserve_D3D1x_Texture(void*, const void*, size_t);
-extern void Scaleform_ArrayDataBase_Reserve_D3D1x_Texture_2(void*, const void*, size_t);
+extern void Scaleform_ArrayDataBase_Reserve_ID3D11Resource(void*, const void*, size_t);
+extern void Scaleform_ArrayDataBase_Reserve_ID3D11View(void*, const void*, size_t);
 namespace Scaleform {
 void* GetCurrentThreadId();
 template<class T> struct KillList {
@@ -2918,8 +2919,8 @@ template<class T> struct KillList {
         new (Data + n - 1) T(value);
     }
 };
-template<> inline void KillList<ID3D11Resource*>::Reserve(size_t n) { Scaleform_ArrayDataBase_Reserve_D3D1x_Texture(this,this,n); }
-template<> inline void KillList<ID3D11View*>::Reserve(size_t n) { Scaleform_ArrayDataBase_Reserve_D3D1x_Texture_2(this,this,n); }
+template<> inline void KillList<ID3D11Resource*>::Reserve(size_t n) { Scaleform_ArrayDataBase_Reserve_ID3D11Resource(this,this,n); }
+template<> inline void KillList<ID3D11View*>::Reserve(size_t n) { Scaleform_ArrayDataBase_Reserve_ID3D11View(this,this,n); }
 namespace Render {
 struct TextureManager {
     char managerState[48];
@@ -2982,7 +2983,7 @@ void Texture::ReleaseHWTextures(bool staging) {
 }   // namespace ns_Scaleform_Render_D3D1x_Texture_ReleaseHWTextures
 
 // @f4 0x142144bf0
-namespace ns_Scaleform_ArrayDataBase_Reserve_D3D1x_Texture {
+namespace ns_Scaleform_ArrayDataBase_Reserve_ID3D11Resource {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
 
@@ -3086,10 +3087,10 @@ void ArrayDataBase<ID3D11Resource*, AllocatorLH<ID3D11Resource*, 72>, ArrayConst
     }
 }
 }
-}   // namespace ns_Scaleform_ArrayDataBase_Reserve_D3D1x_Texture
+}   // namespace ns_Scaleform_ArrayDataBase_Reserve_ID3D11Resource
 
 // @f4 0x142144ca0
-namespace ns_Scaleform_ArrayDataBase_Reserve_D3D1x_Texture_2 {
+namespace ns_Scaleform_ArrayDataBase_Reserve_ID3D11View {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
 
@@ -3193,10 +3194,10 @@ void ArrayDataBase<ID3D11View*, AllocatorLH<ID3D11View*, 72>, ArrayConstPolicy<8
     }
 }
 }
-}   // namespace ns_Scaleform_ArrayDataBase_Reserve_D3D1x_Texture_2
+}   // namespace ns_Scaleform_ArrayDataBase_Reserve_ID3D11View
 
 // @f4 0x142144e30
-namespace ns_Scaleform_ArrayData_Resize_D3D1x_Texture {
+namespace ns_Scaleform_ArrayData_Resize_ID3D11Resource {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
 
@@ -3339,10 +3340,10 @@ void ArrayData<ID3D11Resource*, AllocatorLH<ID3D11Resource*, 72>, ArrayConstPoli
         AllocatorType::ConstructArray(this->Data + oldSize, newSize - oldSize);
 }
 }
-}   // namespace ns_Scaleform_ArrayData_Resize_D3D1x_Texture
+}   // namespace ns_Scaleform_ArrayData_Resize_ID3D11Resource
 
 // @f4 0x142144eb0
-namespace ns_Scaleform_ArrayData_Resize_D3D1x_Texture_2 {
+namespace ns_Scaleform_ArrayData_Resize_ID3D11View {
 struct ID3D11View;
 namespace Scaleform {
 template <int S, int G, bool NS> struct ArrayConstPolicy {
@@ -3378,48 +3379,756 @@ void ViewData::Resize(size_t newSize) {
     }
     this->Size = newSize;
 }
-}   // namespace ns_Scaleform_ArrayData_Resize_D3D1x_Texture_2
+}   // namespace ns_Scaleform_ArrayData_Resize_ID3D11View
 
 // @f4 0x142144f30
-namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_D3D1x_Texture {
+namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_ID3D11Resource {
 struct ArrData {
     void* data;
     uint64_t size;
     uint64_t cap;
 };
 
-extern "C" void Scaleform_ArrayDataBase_Reserve_D3D1x_Texture(ArrData* self, void* heap, uint64_t newCap);
+extern "C" void Scaleform_ArrayDataBase_Reserve_ID3D11Resource(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
-            Scaleform_ArrayDataBase_Reserve_D3D1x_Texture(self, heap, newSize);
+            Scaleform_ArrayDataBase_Reserve_ID3D11Resource(self, heap, newSize);
         }
     } else if (newSize > self->cap) {
-        Scaleform_ArrayDataBase_Reserve_D3D1x_Texture(self, heap, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_ID3D11Resource(self, heap, newSize + (newSize >> 2));
     }
     self->size = newSize;
 }
-}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_D3D1x_Texture
+}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_ID3D11Resource
 
 // @f4 0x142144f90
-namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_D3D1x_Texture_2 {
+namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_ID3D11View {
 struct ArrData {
     void* data;
     uint64_t size;
     uint64_t cap;
 };
 
-extern "C" void Scaleform_ArrayDataBase_Reserve_D3D1x_Texture_2(ArrData* self, void* heap, uint64_t newCap);
+extern "C" void Scaleform_ArrayDataBase_Reserve_ID3D11View(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
-            Scaleform_ArrayDataBase_Reserve_D3D1x_Texture_2(self, heap, newSize);
+            Scaleform_ArrayDataBase_Reserve_ID3D11View(self, heap, newSize);
         }
     } else if (newSize > self->cap) {
-        Scaleform_ArrayDataBase_Reserve_D3D1x_Texture_2(self, heap, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_ID3D11View(self, heap, newSize + (newSize >> 2));
     }
     self->size = newSize;
 }
-}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_D3D1x_Texture_2
+}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_ID3D11View
+
+// @f4 0x142145040
+namespace ns_Scaleform_Render_D3D1x_TextureManager_SetSamplerState {
+// src: PC_PDB_2019 0x142145040 (function name, parameter names)
+// src: PDB 1.10.155 (class, struct and member names, layouts of the stand-in types; the gaps are named by offset)
+namespace Scaleform
+{
+    namespace Render
+    {
+        namespace D3D1x
+        {
+            // src: PDB 1.10.155 (class TextureManager: the context at +0xb8 and the two caches of the bound sampler states and views)
+            class TextureManager
+            {
+            public:
+                void SetSamplerState(unsigned stage, unsigned viewCount, ID3D11ShaderResourceView** views, ID3D11SamplerState* state);
+
+                unsigned char unknown000[0xb8];
+                ID3D11DeviceContext* pDeviceContext;
+                unsigned char unknown0c0[0x128];
+                enum { MaximumStages = 4 };
+                ID3D11SamplerState* CurrentSamplers[MaximumStages];
+                ID3D11View* CurrentTextures[MaximumStages];
+            };
+
+            void TextureManager::SetSamplerState(unsigned stage, unsigned viewCount, ID3D11ShaderResourceView** views, ID3D11SamplerState* state)
+            {
+                bool loadSamplers = false;
+                bool loadTextures = false;
+                ID3D11SamplerState* states[16];
+                for (unsigned i = 0; i < viewCount; ++i)
+                {
+                    states[i] = state;
+                    if (CurrentSamplers[i + stage] != state)
+                    {
+                        loadSamplers = true;
+                    }
+
+                    if (CurrentTextures[i + stage] != views[i])
+                    {
+                        loadTextures = true;
+                    }
+                }
+                if (loadSamplers)
+                {
+                    pDeviceContext->PSSetSamplers(stage, viewCount, states);
+                    memcpy(&CurrentSamplers[stage], states, viewCount * sizeof(ID3D11SamplerState*));
+                }
+                if (loadTextures)
+                {
+                    pDeviceContext->PSSetShaderResources(stage, viewCount, views);
+                    memcpy(&CurrentTextures[stage], views, viewCount * sizeof(ID3D11ShaderResourceView*));
+                }
+            }
+        }
+    }
+}
+}   // namespace ns_Scaleform_Render_D3D1x_TextureManager_SetSamplerState
+
+// @f4 0x142145380
+namespace ns_Scaleform_Render_D3D1x_Texture_Update {
+// src: PC_PDB_2019 0x142145380 (function name, class names)
+// src: PDB 1.10.155 (member, parameter and helper names, layouts, base classes, template arguments, virtual slots)
+namespace Scaleform
+{
+    // src: PDB 1.10.155 (member, operator->)
+    template <class T>
+    class Ptr
+    {
+    public:
+        T* operator->() const { return pObject; }
+
+        T* pObject;
+    };
+
+    namespace Render
+    {
+        class Palette;
+        class Texture;
+
+        // src: PDB 1.10.155 (enum type)
+        enum ImageFormat
+        {
+        };
+
+        typedef void (*ScanlineCopyFn)(unsigned char* dest, const unsigned char* source, unsigned __int64 size,
+                                       Palette* palette, void* arg);
+
+        // src: PDB 1.10.155 (members)
+        template <class T>
+        class Size
+        {
+        public:
+            Size(T width, T height) : Width(width), Height(height) {}
+
+            T Width;
+            T Height;
+        };
+
+        // src: PDB 1.10.155 (members, GetSize)
+        template <class T>
+        class Rect
+        {
+        public:
+            Size<T> GetSize() const { return Size<T>(x2 - x1, y2 - y1); }
+
+            T x1;
+            T y1;
+            T x2;
+            T y2;
+        };
+
+        // src: PDB 1.10.155 (members, constructors, SetSize)
+        struct ImagePlane
+        {
+            ImagePlane() : Width(0), Height(0), Pitch(0), DataSize(0), pData(0) {}
+            ImagePlane(const ImagePlane& other)
+                : Width(other.Width), Height(other.Height), Pitch(other.Pitch), DataSize(other.DataSize),
+                  pData(other.pData)
+            {
+            }
+
+            void SetSize(const Size<unsigned long>& size)
+            {
+                Width = size.Width;
+                Height = size.Height;
+            }
+
+            unsigned long Width;
+            unsigned long Height;
+            unsigned __int64 Pitch;
+            unsigned __int64 DataSize;
+            unsigned char* pData;
+        };
+
+        // src: PDB 1.10.155 (GetPlane, layout)
+        class ImageData
+        {
+        public:
+            void GetPlane(unsigned int index, ImagePlane* plane) const;
+
+            uint8_t unknown000[0x40];
+        };
+
+        void ConvertImagePlane(const ImagePlane& dest, const ImagePlane& source, ImageFormat format,
+                               unsigned int formatPlaneIndex, ScanlineCopyFn copyScanline, Palette* palette,
+                               void* arg);
+
+        // src: PDB 1.10.155 (slot 0, member)
+        class MappedTextureBase
+        {
+        public:
+            virtual ~MappedTextureBase();
+
+            uint8_t unknown008[0x10];
+            ImageData Data;
+        };
+
+        // src: PDB 1.10.155 (slot 0, mapTexture's and unmapTexture's slots)
+        class TextureManager
+        {
+        public:
+            virtual ~TextureManager();
+            virtual void unknownVirtual008();
+            virtual void unknownVirtual010();
+            virtual void unknownVirtual018();
+            virtual void unknownVirtual020();
+            virtual void unknownVirtual028();
+            virtual void unknownVirtual030();
+            virtual void unknownVirtual038();
+            virtual void unknownVirtual040();
+            virtual void unknownVirtual048();
+            virtual void unknownVirtual050();
+            virtual void unknownVirtual058();
+            virtual void unknownVirtual060();
+            virtual void unknownVirtual068();
+            virtual void unknownVirtual070();
+            virtual void unknownVirtual078();
+            virtual void unknownVirtual080();
+            virtual void unknownVirtual088();
+            virtual void unknownVirtual090();
+            virtual void unknownVirtual098();
+            virtual void unknownVirtual0a0();
+            virtual MappedTextureBase* mapTexture(Texture* texture, unsigned int mipLevel, unsigned int levelCount);
+            virtual void unmapTexture(Texture* texture, bool applyUpdate);
+        };
+
+        // src: PDB 1.10.155 (members)
+        class TextureManagerLocks
+        {
+        public:
+            uint8_t unknown000[0x10];
+            TextureManager* pManager;
+        };
+
+        // src: PDB 1.10.155 (slots)
+        struct TextureFormat
+        {
+            virtual ~TextureFormat();
+            virtual ImageFormat GetImageFormat() const = 0;
+            virtual ScanlineCopyFn GetScanlineCopyFn() const = 0;
+        };
+
+        // src: PDB 1.10.155 (slots, members, UpdateDesc)
+        class Texture
+        {
+        public:
+            struct UpdateDesc
+            {
+                ImagePlane SourcePlane;
+                Rect<unsigned long> DestRect;
+                unsigned int PlaneIndex;
+            };
+
+            virtual ~Texture();
+            virtual void unknownVirtual008();
+            virtual void unknownVirtual010();
+            virtual void unknownVirtual018();
+            virtual void unknownVirtual020();
+            virtual ImageFormat GetImageFormat() const;
+
+            uint8_t unknown008[0x18];
+            Ptr<TextureManagerLocks> pManagerLocks;
+            uint8_t unknown028[0x20];
+            MappedTextureBase* pMap;
+            const TextureFormat* pFormat;
+            uint8_t unknown058[0x8];
+        };
+
+        namespace D3D1x
+        {
+            class TextureManager : public Render::TextureManager
+            {
+            };
+
+            // src: PDB 1.10.155 (base, members)
+            struct TextureFormat : public Render::TextureFormat
+            {
+                // src: PDB 1.10.155 (members)
+                struct Mapping
+                {
+                    ImageFormat Format;
+                    int D3DFormat;
+                    unsigned char BytesPerPixel;
+                };
+
+                const Mapping* pMapping;
+            };
+
+            // src: PDB 1.10.155 (base, Update, GetManager, GetTextureFormat)
+            class Texture : public Render::Texture
+            {
+            public:
+                TextureManager* GetManager() const { return static_cast<TextureManager*>(pManagerLocks->pManager); }
+                const TextureFormat* GetTextureFormat() const { return static_cast<const TextureFormat*>(pFormat); }
+
+                virtual bool Update(const UpdateDesc* updates, unsigned int count, unsigned int mipLevel);
+            };
+
+            bool Texture::Update(const UpdateDesc* updates, unsigned int count, unsigned int mipLevel)
+            {
+                if (!GetManager()->mapTexture(this, mipLevel, 1))
+                {
+                    return false;
+                }
+
+                ImageFormat imageFormat = GetImageFormat();
+                ImagePlane dplane;
+
+                // copy each update's source plane into its rectangle of the mapped texture
+                for (unsigned int index = 0; index < count; index++)
+                {
+                    const UpdateDesc& update = updates[index];
+                    ImagePlane splane(update.SourcePlane);
+
+                    pMap->Data.GetPlane(update.PlaneIndex, &dplane);
+                    dplane.pData += update.DestRect.y1 * dplane.Pitch +
+                                    update.DestRect.x1 * GetTextureFormat()->pMapping->BytesPerPixel;
+
+                    splane.SetSize(update.DestRect.GetSize());
+                    dplane.SetSize(update.DestRect.GetSize());
+                    ConvertImagePlane(dplane, splane, imageFormat, update.PlaneIndex, pFormat->GetScanlineCopyFn(), 0, 0);
+                }
+
+                GetManager()->unmapTexture(this, true);
+                return true;
+            }
+        }
+    }
+}
+}   // namespace ns_Scaleform_Render_D3D1x_Texture_Update
+
+// @f4 0x142145500
+namespace ns_Scaleform_Render_Texture_UpdateRenderTargetData {
+// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+bool Scaleform_Render_Texture_UpdateRenderTargetData()
+{
+    return false;
+}
+}   // namespace ns_Scaleform_Render_Texture_UpdateRenderTargetData
+
+// @f4 0x142145510
+namespace ns_Scaleform_Render_Texture_UpdateStagingData {
+// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+bool Scaleform_Render_Texture_UpdateStagingData()
+{
+    return false;
+}
+}   // namespace ns_Scaleform_Render_Texture_UpdateStagingData
+
+// @f4 0x142145520
+namespace ns_Scaleform_Render_D3D1x_Texture_computeUpdateConvertRescaleFlags {
+// src: PC_PDB_2019 0x142145520
+// Scaleform/Render/D3D1x/D3D1x_Texture.cpp: picks the rescale filter and buffer format for the texture's DXGI
+// format, and asks for a conversion when the format can't be rescaled or mip-mapped in software directly.
+
+// Whether software mip generation handles this DXGI format.
+bool Scaleform_Render_D3D1x_IsD3DFormatMipGenCompatible(unsigned int d3dFormat);
+
+namespace Scaleform
+{
+namespace Render
+{
+    enum ImageFormat
+    {
+        Image_None = 0,
+        Image_R8G8B8A8 = 1,
+        Image_A8 = 9
+    };
+
+    enum ResizeImageType
+    {
+        ResizeNone = 0,
+        ResizeRgbToRgb = 1,
+        ResizeRgbaToRgba = 2,
+        ResizeRgbToRgba = 3,
+        ResizeGray = 4
+    };
+
+    // src: Scaleform (TextureFormat, reduced)
+    struct TextureFormat
+    {
+        virtual ~TextureFormat();
+    };
+
+    // src: Scaleform (Render::Texture, reduced)
+    class Texture
+    {
+    public:
+        virtual ~Texture();
+
+        char m_pad[0x48];
+        const TextureFormat* pFormat;   // 50
+    };
+
+namespace D3D1x
+{
+    enum DXGI_FORMAT
+    {
+        DXGI_FORMAT_R8G8B8A8_UNORM = 28,
+        DXGI_FORMAT_A8_UNORM = 65,
+        DXGI_FORMAT_B8G8R8A8_UNORM = 87
+    };
+
+    // src: Scaleform (D3D1x::TextureFormat::Mapping, reduced)
+    struct TextureFormatMapping
+    {
+        ImageFormat Format;             // 00
+        DXGI_FORMAT D3DFormat;          // 04
+    };
+
+    // src: Scaleform (D3D1x::TextureFormat, reduced)
+    struct TextureFormat : public Render::TextureFormat
+    {
+        const TextureFormatMapping* pMapping;   // 08
+    };
+
+    // src: PC_PDB_2019 (Scaleform::Render::D3D1x::Texture, reduced)
+    class Texture : public Render::Texture
+    {
+    public:
+        const TextureFormat* GetTextureFormat() const { return static_cast<const TextureFormat*>(pFormat); }
+
+        virtual void computeUpdateConvertRescaleFlags(bool rescale, bool swMipGen, ImageFormat inputFormat,
+                                                      ResizeImageType& rescaleType, ImageFormat& rescaleBuffFromat,
+                                                      bool& convert);
+    };
+
+    void Texture::computeUpdateConvertRescaleFlags(bool rescale, bool swMipGen, ImageFormat inputFormat,
+                                                   ResizeImageType& rescaleType, ImageFormat& rescaleBuffFromat,
+                                                   bool& convert)
+    {
+        if (rescale)
+        {
+            switch (GetTextureFormat()->pMapping->D3DFormat)
+            {
+            case DXGI_FORMAT_R8G8B8A8_UNORM:
+            case DXGI_FORMAT_B8G8R8A8_UNORM:
+                rescaleBuffFromat = Image_R8G8B8A8;
+                rescaleType = ResizeRgbaToRgba;
+                break;
+            case DXGI_FORMAT_A8_UNORM:
+                rescaleBuffFromat = Image_A8;
+                rescaleType = ResizeGray;
+                break;
+            default:
+                convert = true;
+                break;
+            }
+        }
+        if (swMipGen && !Scaleform_Render_D3D1x_IsD3DFormatMipGenCompatible(GetTextureFormat()->pMapping->D3DFormat))
+        {
+            convert = true;
+        }
+    }
+}
+}
+}
+}   // namespace ns_Scaleform_Render_D3D1x_Texture_computeUpdateConvertRescaleFlags
+
+// @f4 0x1421455a0
+namespace ns_Scaleform_Render_D3D1x_TextureManager_initTextureFormats {
+extern const void* Scaleform_Render_D3D1x_TextureFormat_vftable[];
+namespace Scaleform {
+class MemoryHeap {
+public:
+    void* AllocAutoHeap(const void* owner, size_t bytes, const unsigned int* stat) {
+        typedef void* (*Allocate)(MemoryHeap*, const void*, size_t, const unsigned int*);
+        return reinterpret_cast<Allocate>((*reinterpret_cast<void***>(this))[14])(this, owner, bytes, stat);
+    }
+};
+template<class T, int Stat> struct AllocatorLH {};
+struct ArrayDefaultPolicy {};
+template<class T, class Allocator, class Policy> struct ArrayDataBase {
+    T* Data;
+    size_t Size, Capacity;
+    void Reserve(const void* heapAddress, size_t capacity);
+    void PushBack(T value) {
+        size_t size = Size + 1;
+        if (size < Size) {
+            if (size < Capacity / 2) Reserve(this, size);
+        } else if (size > Capacity) {
+            Reserve(this, size + size / 4);
+        }
+        Size = size;
+        new (Data + size - 1) T(value);
+    }
+};
+namespace Render {
+struct TextureFormat;
+namespace D3D1x {
+struct FormatMapping {
+    unsigned int Format;
+    DXGI_FORMAT D3DFormat;
+    unsigned int BytesPerPixel;
+    D3D_FEATURE_LEVEL FeatureLevel;
+    void* CopyFunction;
+    void* UncopyFunction;
+};
+struct NativeTextureFormat {
+    const void* VTable;
+    const FormatMapping* pMapping;
+    unsigned int Flags;
+    NativeTextureFormat(const FormatMapping* mapping) : VTable(Scaleform_Render_D3D1x_TextureFormat_vftable), pMapping(mapping), Flags(0) {}
+};
+class TextureManager {
+    void initTextureFormats();
+    ID3D11Device* Device() const { return *reinterpret_cast<ID3D11Device* const*>(reinterpret_cast<const char*>(this) + 0xb0); }
+    ArrayDataBase<TextureFormat*,AllocatorLH<TextureFormat*,2>,ArrayDefaultPolicy>& Formats() { return *reinterpret_cast<ArrayDataBase<TextureFormat*,AllocatorLH<TextureFormat*,2>,ArrayDefaultPolicy>*>(reinterpret_cast<char*>(this) + 0x68); }
+};
+}}}
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
+extern Scaleform::Render::D3D1x::FormatMapping Scaleform_Render_D3D1x_TextureFormatMapping[];
+extern const void* Scaleform_Render_D3D1x_TextureFormat_vftable[];
+// src: PC_PDB_2019 0x1421455a0
+void Scaleform::Render::D3D1x::TextureManager::initTextureFormats()
+{
+    D3D_FEATURE_LEVEL level = Device()->GetFeatureLevel();
+    for (FormatMapping* mapping = Scaleform_Render_D3D1x_TextureFormatMapping; mapping->Format; ++mapping) {
+        if (level < mapping->FeatureLevel) continue;
+        unsigned int support;
+        if (FAILED(Device()->CheckFormatSupport(mapping->D3DFormat, &support))) continue;
+        if (!(support & D3D11_FORMAT_SUPPORT_TEXTURE2D)) continue;
+        unsigned int stat = 72;
+        void* memory = Scaleform_Memory_pGlobalHeap->AllocAutoHeap(this, sizeof(NativeTextureFormat), &stat);
+        NativeTextureFormat* format = new (memory) NativeTextureFormat(mapping);
+        ArrayDataBase<TextureFormat*,AllocatorLH<TextureFormat*,2>,ArrayDefaultPolicy>& formats = Formats();
+        size_t size = formats.Size + 1;
+        if (size < formats.Size) {
+            if (size < formats.Capacity / 2) formats.Reserve(&formats, size);
+        } else if (size > formats.Capacity) {
+            formats.Reserve(&formats, size + size / 4);
+        }
+        formats.Size = size;
+        new (formats.Data + size - 1) TextureFormat*(reinterpret_cast<TextureFormat*>(format));
+        while ((mapping + 1)->Format == mapping->Format) ++mapping;
+    }
+}
+}   // namespace ns_Scaleform_Render_D3D1x_TextureManager_initTextureFormats
+
+// @f4 0x142145700
+namespace ns_Scaleform_Render_D3D1x_TextureManager_processInitTextures {
+namespace Scaleform {
+class WaitCondition {
+public:
+    void NotifyAll();
+};
+
+class RefCountImpl {
+public:
+    virtual ~RefCountImpl();
+
+private:
+    int RefCount;
+};
+
+template <class T>
+struct ListNode {
+    T* pPrev;
+    T* pNext;
+
+    void RemoveNode()
+    {
+        pPrev->pNext = pNext;
+        pNext->pPrev = pPrev;
+        pPrev = reinterpret_cast<T*>(-1);
+        pNext = reinterpret_cast<T*>(-1);
+    }
+};
+
+template <class T>
+class List {
+public:
+    bool IsEmpty() const { return Root.pNext == static_cast<const T*>(&Root); }
+    T* GetFirst() const { return Root.pNext; }
+
+    void PushBack(T* node)
+    {
+        node->pPrev = Root.pPrev;
+        node->pNext = static_cast<T*>(&Root);
+        Root.pPrev->pNext = node;
+        Root.pPrev = node;
+    }
+
+private:
+    ListNode<T> Root;
+};
+
+namespace Render {
+class Texture : public RefCountImpl, public ListNode<Texture> {
+public:
+    virtual bool Initialize();
+};
+
+class DepthStencilSurface : public RefCountImpl, public ListNode<DepthStencilSurface> {
+public:
+    virtual void GetSize() const;
+    virtual void LoseManager();
+    virtual bool Initialize();
+};
+
+class TextureManagerLocks {
+    char lockState[0x68];
+
+public:
+    WaitCondition TextureInitWC;
+};
+
+class TextureManager : public RefCountImpl {
+protected:
+    virtual void processInitTextures();
+
+    char managerState[0x38];
+    TextureManagerLocks* pLocks;
+    char textureState[0x30];
+    List<Texture> Textures;
+    List<Texture> TextureInitQueue;
+    List<DepthStencilSurface> DepthStencilInitQueue;
+};
+
+namespace D3D1x {
+class TextureManager : public Render::TextureManager {
+private:
+    virtual void processInitTextures();
+};
+
+// src: PC_PDB_2019 0x142145700
+void TextureManager::processInitTextures()
+{
+    if (TextureInitQueue.IsEmpty() && DepthStencilInitQueue.IsEmpty())
+        return;
+
+    while (!TextureInitQueue.IsEmpty()) {
+        Texture* texture = TextureInitQueue.GetFirst();
+        texture->RemoveNode();
+        texture->pPrev = texture->pNext = 0;
+        if (texture->Initialize())
+            Textures.PushBack(texture);
+    }
+
+    while (!DepthStencilInitQueue.IsEmpty()) {
+        DepthStencilSurface* surface = DepthStencilInitQueue.GetFirst();
+        surface->RemoveNode();
+        surface->pPrev = surface->pNext = 0;
+        surface->Initialize();
+    }
+
+    pLocks->TextureInitWC.NotifyAll();
+}
+} // namespace D3D1x
+} // namespace Render
+} // namespace Scaleform
+}   // namespace ns_Scaleform_Render_D3D1x_TextureManager_processInitTextures
+
+// @f4 0x142145850
+namespace ns_Scaleform_Render_D3D1x_TextureManager_processTextureKillList {
+namespace Scaleform {
+class SysAllocPaged;
+
+class MemoryHeap {
+public:
+    struct HeapDesc;
+    class LimitHandler;
+    struct AllocInfo { unsigned int StatId; };
+
+    virtual ~MemoryHeap();
+    virtual void CreateArena(size_t arena, SysAllocPaged* allocator);
+    virtual void DestroyArena(size_t arena);
+    virtual bool ArenaIsEmpty(size_t arena);
+    virtual MemoryHeap* CreateHeap(const char* name, const HeapDesc& desc);
+    virtual void SetLimitHandler(LimitHandler* handler);
+    virtual void SetLimit(size_t limit);
+    virtual void AddRef();
+    virtual void Release();
+    virtual void* Alloc(size_t size, const AllocInfo* info);
+    virtual void* Alloc(size_t size, size_t alignment, const AllocInfo* info);
+    virtual void* Realloc(void* allocation, size_t size);
+    virtual void Free(void* allocation);
+    virtual MemoryHeap* GetAllocHeap(const void* address);
+    virtual void* AllocAutoHeap(const void* address, size_t size, const AllocInfo* info);
+};
+
+extern "C" MemoryHeap* Scaleform_Memory_pGlobalHeap;
+
+template <unsigned Minimum, unsigned Granularity, bool NeverShrink> struct ArrayConstPolicy {
+    enum { MinCapacity = Minimum };
+    size_t Capacity;
+};
+
+template <class T, int Stat, class Policy> class ArrayLH {
+public:
+    size_t GetSize() const { return Size; }
+    T operator[](size_t index) const { return Data[index]; }
+
+    void Clear() {
+        if (Size > 0 && PolicyData.Capacity / 2 > 0)
+            Reserve(Policy::MinCapacity);
+        Size = 0;
+    }
+
+private:
+    void Reserve(size_t capacity) {
+        const size_t bytes = capacity * sizeof(T);
+        if (Data) {
+            Data = static_cast<T*>(Scaleform_Memory_pGlobalHeap->Realloc(Data, bytes));
+        } else {
+            const MemoryHeap::AllocInfo info = {Stat};
+            Data = static_cast<T*>(Scaleform_Memory_pGlobalHeap->AllocAutoHeap(this, bytes, &info));
+        }
+        PolicyData.Capacity = capacity;
+    }
+
+    T* Data;
+    size_t Size;
+    Policy PolicyData;
+};
+
+namespace Render {
+namespace D3D1x {
+class TextureManager {
+    virtual void processTextureKillList();
+
+    typedef ArrayConstPolicy<8, 8, false> KillListPolicy;
+    char TextureManagerState[0x190];
+    ArrayLH<ID3D11Resource*, 72, KillListPolicy> D3DTextureKillList;
+    ArrayLH<ID3D11View*, 72, KillListPolicy> D3DTexViewKillList;
+};
+
+// src: PC_PDB_2019 0x142145850
+void TextureManager::processTextureKillList() {
+    for (unsigned int i = 0; i < D3DTexViewKillList.GetSize(); ++i)
+        D3DTexViewKillList[i]->Release();
+    for (unsigned int i = 0; i < D3DTextureKillList.GetSize(); ++i)
+        D3DTextureKillList[i]->Release();
+    D3DTexViewKillList.Clear();
+    D3DTextureKillList.Clear();
+}
+}
+}
+}
+}   // namespace ns_Scaleform_Render_D3D1x_TextureManager_processTextureKillList
+
+// @f4 0x142145980
+namespace ns_Scaleform_Render_Texture_uploadImage {
+// Empty stub: returns immediately without touching any state.
+void Scaleform_Render_Texture_uploadImage() {
+}
+}   // namespace ns_Scaleform_Render_Texture_uploadImage

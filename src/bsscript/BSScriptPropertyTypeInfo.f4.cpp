@@ -22,14 +22,14 @@ protected:
 extern uint8_t BSScript_Internal_AutoPropGetFunction_vftable;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
-uint8_t BSFixedString_ctor_BSFixedString(uint8_t *, uint8_t *);
+uint8_t BSFixedString_ctor_2(uint8_t *, uint8_t *);
 
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 void BSScript_PropertyTypeInfo_GetGetFunction(uint8_t *self, uint8_t *a1)
@@ -70,8 +70,8 @@ void BSScript_PropertyTypeInfo_GetGetFunction(uint8_t *self, uint8_t *a1)
                 v3 = *(uint32_t *)(self + 0x30);
                 *(uint32_t *)(v6 + 1) = 0;
                 *v6 = (uint64_t)(&BSScript_Internal_AutoPropGetFunction_vftable);
-                BSFixedString_ctor_BSFixedString((uint8_t *)(v6 + 2),(uint8_t *)self);
-                BSFixedString_ctor_BSFixedString((uint8_t *)(v6 + 3),(uint8_t *)(self + 8));
+                BSFixedString_ctor_2((uint8_t *)(v6 + 2),(uint8_t *)self);
+                BSFixedString_ctor_2((uint8_t *)(v6 + 3),(uint8_t *)(self + 8));
                 v6[4] = w_v5.v;
                 *(uint32_t *)(v6 + 5) = v3;
             }
@@ -114,14 +114,14 @@ protected:
 extern uint8_t BSScript_Internal_AutoPropSetFunction_vftable;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
-uint8_t BSFixedString_ctor_BSFixedString(uint8_t *, uint8_t *);
+uint8_t BSFixedString_ctor_2(uint8_t *, uint8_t *);
 
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 void BSScript_PropertyTypeInfo_GetSetFunction(uint8_t *self, uint8_t *a1)
@@ -162,8 +162,8 @@ void BSScript_PropertyTypeInfo_GetSetFunction(uint8_t *self, uint8_t *a1)
                 v3 = *(uint32_t *)(self + 0x30);
                 *(uint32_t *)(v6 + 1) = 0;
                 *v6 = (uint64_t)(&BSScript_Internal_AutoPropSetFunction_vftable);
-                BSFixedString_ctor_BSFixedString((uint8_t *)(v6 + 2),(uint8_t *)self);
-                BSFixedString_ctor_BSFixedString((uint8_t *)(v6 + 3),(uint8_t *)(self + 8));
+                BSFixedString_ctor_2((uint8_t *)(v6 + 2),(uint8_t *)self);
+                BSFixedString_ctor_2((uint8_t *)(v6 + 3),(uint8_t *)(self + 8));
                 v6[4] = w_v5.v;
                 *(uint32_t *)(v6 + 5) = v3;
             }
@@ -194,13 +194,13 @@ namespace ns_BSScript_Internal_AutoPropGetFunction_Call {
 // AutoPropGetFunction::Call: ported from the AutoPropSetFunction::Call source (0x14276dcb0) with the hand-written
 // noneVar static (BSScript_Variable_QNoneValue_noneVar / guard BSScript_Variable_QNoneValue_local_static_guard / atexit stub atexit_BSScript_Variable_QNoneValue_noneVar).
 
-extern __declspec(thread) int etMemContextS_2;   // current memory context
+extern __declspec(thread) int etMemContextS;   // current memory context
 
 // stand-in for the scoped memory-context switch (as verified 0x14066dc80)
 struct AutoMemContext
 {
-    AutoMemContext(int aiContext) : iOld(etMemContextS_2) { etMemContextS_2 = aiContext; }
-    ~AutoMemContext() { etMemContextS_2 = iOld; }
+    AutoMemContext(int aiContext) : iOld(etMemContextS) { etMemContextS = aiContext; }
+    ~AutoMemContext() { etMemContextS = iOld; }
     int iOld;
 };
 
@@ -472,13 +472,13 @@ BSScript::IFunction::CallResult BSScript::Internal::AutoPropGetFunction::Call(co
 
 // @f4 0x14276dcb0
 namespace ns_BSScript_Internal_AutoPropSetFunction_Call {
-extern __declspec(thread) int etMemContextS_2;   // current memory context
+extern __declspec(thread) int etMemContextS;   // current memory context
 
 // stand-in for the scoped memory-context switch (as verified 0x14066dc80)
 struct AutoMemContext
 {
-    AutoMemContext(int aiContext) : iOld(etMemContextS_2) { etMemContextS_2 = aiContext; }
-    ~AutoMemContext() { etMemContextS_2 = iOld; }
+    AutoMemContext(int aiContext) : iOld(etMemContextS) { etMemContextS = aiContext; }
+    ~AutoMemContext() { etMemContextS = iOld; }
     int iOld;
 };
 
@@ -750,7 +750,7 @@ BSScript::IFunction::CallResult BSScript::Internal::AutoPropSetFunction::Call(co
 }   // namespace ns_BSScript_Internal_AutoPropSetFunction_Call
 
 // @f4 0x14276e160
-namespace ns_BSScript_TypeTraits_TypeMatches_BSScriptPropertyTypeInfo {
+namespace ns_BSScript_TypeTraits_TypeMatches_BSTSmartPointer {
 extern BSFixedString sBaseObjectNameC_BSScriptPropertyTypeInfo;
 
 template <class T>
@@ -895,4 +895,4 @@ namespace BSScript
         return akVar.VarType.GetRawType() == eExpected;
     }
 }
-}   // namespace ns_BSScript_TypeTraits_TypeMatches_BSScriptPropertyTypeInfo
+}   // namespace ns_BSScript_TypeTraits_TypeMatches_BSTSmartPointer

@@ -102,9 +102,9 @@ enum {
     XML_TOK_PROLOG_S = 15
 };
 
-int notation3_2(PROLOG_STATE *state, int tok, const char *ptr, const char *end, const struct encoding *enc);  /* notation3 */
+int notation3(PROLOG_STATE *state, int tok, const char *ptr, const char *end, const struct encoding *enc);  /* notation3 */
 int xmlrole_common(PROLOG_STATE *state, int tok);  /* common */
-int notation2_2(PROLOG_STATE *state, int tok, const char *ptr, const char *end, const struct encoding *enc);  /* notation2 */
+int notation2(PROLOG_STATE *state, int tok, const char *ptr, const char *end, const struct encoding *enc);  /* notation2 */
 
 /* src: Expat 2.1.0 xmlrole.c */
 int notation1(PROLOG_STATE *state,
@@ -118,11 +118,11 @@ int notation1(PROLOG_STATE *state,
     return XML_ROLE_NOTATION_NONE;
   case XML_TOK_NAME:
     if (enc->nameMatchesAscii(enc, ptr, end, "SYSTEM")) {
-      state->handler = notation3_2;
+      state->handler = notation3;
       return XML_ROLE_NOTATION_NONE;
     }
     if (enc->nameMatchesAscii(enc, ptr, end, "PUBLIC")) {
-      state->handler = notation2_2;
+      state->handler = notation2;
       return XML_ROLE_NOTATION_NONE;
     }
     break;

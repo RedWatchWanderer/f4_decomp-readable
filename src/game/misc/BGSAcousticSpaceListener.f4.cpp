@@ -185,8 +185,8 @@ struct AcousticSpaceEntry {
     uint8_t ucSpace;
 };
 
-extern BSTSmallArray<AcousticSpaceEntry, 8> SpaceStack_2;   // SpaceStack
-extern BSSpinLock SpaceDataLock_2;                             // SpaceDataLock
+extern BSTSmallArray<AcousticSpaceEntry, 8> SpaceStack;   // SpaceStack
+extern BSSpinLock SpaceDataLock;                             // SpaceDataLock
 
 namespace BGSAcousticSpaceListener {
 void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer);
@@ -194,9 +194,9 @@ void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer);
 
 void BGSAcousticSpaceListener::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 {
-    BSAutoLock<BSSpinLock> lock(SpaceDataLock_2);
-    BSScrapArray<ObjectRefHandle> refsToSave(SpaceStack_2.size);
-    for (AcousticSpaceEntry& entry : SpaceStack_2) {
+    BSAutoLock<BSSpinLock> lock(SpaceDataLock);
+    BSScrapArray<ObjectRefHandle> refsToSave(SpaceStack.size);
+    for (AcousticSpaceEntry& entry : SpaceStack) {
         if (entry.ucSpace == 0xff)
             refsToSave.push_back(entry.hRef);
     }
@@ -284,7 +284,7 @@ public:
     bool LoadFormID(BSPointerHandle<T, Handle>& aHandle) throw();
 };
 
-extern "C" BSSpinLock SpaceDataLock_2;
+extern "C" BSSpinLock SpaceDataLock;
 
 struct SpaceStackEntry { BSPointerHandleSmartPointer<TESObjectREFR, int> sp; };
 struct AcousticSpaceStack;
@@ -349,7 +349,7 @@ void BGSAcousticSpaceListener::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
         return;
 
     BSTArray<RefHandle, BSScrapArrayAllocator> loadedRefs;
-    SpaceDataLock_2.Lock();
+    SpaceDataLock.Lock();
 
     uint32_t count = apLoadGameBuffer->LoadVariableSizedValue();
     loadedRefs.SetSize(count);
@@ -369,7 +369,7 @@ void BGSAcousticSpaceListener::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
         }
     }
 
-    SpaceDataLock_2.Unlock();
+    SpaceDataLock.Unlock();
 }
 }   // namespace ns_BGSAcousticSpaceListener_LoadGame
 
@@ -527,15 +527,15 @@ public:
     }
 };
 
-extern SpaceStackArray SpaceStack_2;
-extern BSSpinLock SpaceDataLock_2;
+extern SpaceStackArray SpaceStack;
+extern BSSpinLock SpaceDataLock;
 
 namespace BGSAcousticSpaceListener {
     void ClearStack() {
-        BSAutoLock<BSSpinLock> lock(SpaceDataLock_2);
+        BSAutoLock<BSSpinLock> lock(SpaceDataLock);
 
-        SpaceStackArray::iterator it = SpaceStack_2.begin();
-        SpaceStackArray::iterator end = SpaceStack_2.end();
+        SpaceStackArray::iterator it = SpaceStack.begin();
+        SpaceStackArray::iterator end = SpaceStack.end();
         for (; it != end; ++it) {
             SpaceStackArray::iterator& cursor = it;
             SpaceStackEntry& entry = *cursor;
@@ -547,7 +547,7 @@ namespace BGSAcousticSpaceListener {
             }
         }
 
-        SpaceStack_2.Clear();
+        SpaceStack.Clear();
     }
 }
 }   // namespace ns_BGSAcousticSpaceListener_ClearStack

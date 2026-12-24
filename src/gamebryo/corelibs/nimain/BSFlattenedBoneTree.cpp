@@ -17,6 +17,8 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <type_traits>
+#include <windows.h>
+#include <new>
 
 // @f4 0x141ba13a0
 namespace ns_BSFlattenedBoneTree_GetBoneByTransform {
@@ -201,7 +203,7 @@ struct Arg1
 	Member10_Arg1 k10;
 };
 
-unsigned __int64 BSFlattenedBoneTree_Find_BSFlattenedBoneTree_2(unsigned __int64, unsigned int);
+unsigned __int64 BSFlattenedBoneTree_Find_2(unsigned __int64, unsigned int);
 unsigned int BSFlattenedBoneTree_GetBoneIndex(unsigned __int64, void*);
 void BSFlattenedBoneTree_RemoveBone(unsigned __int64, unsigned int);
 void NiAVObject_DetachFromScenegraph(Arg1*);
@@ -212,7 +214,7 @@ unsigned char BSFlattenedBoneTree_RemoveAVObjectFromScenegraph(unsigned __int64 
 	{
 	if (apArg1)
 	{
-	unsigned __int64 r0 = BSFlattenedBoneTree_Find_BSFlattenedBoneTree_2(auiArg0, 1);
+	unsigned __int64 r0 = BSFlattenedBoneTree_Find_2(auiArg0, 1);
 	if (r0)
 	{
 	unsigned int r1 = BSFlattenedBoneTree_GetBoneIndex(r0, &apArg1->k10);
@@ -314,7 +316,7 @@ struct ScatterTable
     ScatterTableKernel m_kernel;            // 0x08
 };
 
-bool BSTScatterTableKernel_ConditionalRemoveAt_BSFlattenedBoneTree(
+bool BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_int(
     ScatterTableKernel* kernel,
     ScatterTableEntry* entries,
     unsigned int hash,
@@ -329,7 +331,7 @@ inline bool ScatterTableKernel::Remove(const BSFixedString& a_key, unsigned int*
     *a_value = 0xFFFFFFFF;
     BSCRC32::GenerateCRC(crc, data, 0);
     unsigned int* functor = a_value;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BSFlattenedBoneTree(this, m_pkEntries, crc, &a_key, &functor);
+    return BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_int(this, m_pkEntries, crc, &a_key, &functor);
 }
 
 inline bool ScatterTableKernel::Remove(const BSFixedString& a_key, unsigned int* a_value, unsigned int** a_functor)
@@ -339,7 +341,7 @@ inline bool ScatterTableKernel::Remove(const BSFixedString& a_key, unsigned int*
     unsigned int crc;
     *a_value = 0xFFFFFFFF;
     BSCRC32::GenerateCRC(crc, data, 0);
-    return BSTScatterTableKernel_ConditionalRemoveAt_BSFlattenedBoneTree(this, m_pkEntries, crc, &a_key, a_functor);
+    return BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_int(this, m_pkEntries, crc, &a_key, a_functor);
 }
 
 class BSFlattenedBoneTree : public NiNode
@@ -466,9 +468,9 @@ struct BSAVObjectBase_NiNode_dtor
     char reserved[0x138];
 };
 
-struct BoneArrayMember_BSTScatterTableBase_dtor_BShkbHkxDB_2
+struct BoneArrayMember_BSTScatterTableBase_dtor_BSFixedString_int
 {
-    ~BoneArrayMember_BSTScatterTableBase_dtor_BShkbHkxDB_2() throw();
+    ~BoneArrayMember_BSTScatterTableBase_dtor_BSFixedString_int() throw();
     char reserved[8];
 };
 
@@ -482,7 +484,7 @@ public:
     uint32_t pad144;
     BoneEntry* bones;         // 0x148
     char pad150[8];
-    BoneArrayMember_BSTScatterTableBase_dtor_BShkbHkxDB_2 member;   // 0x158
+    BoneArrayMember_BSTScatterTableBase_dtor_BSFixedString_int member;   // 0x158
 };
 
 BSFlattenedBoneTree::~BSFlattenedBoneTree() throw()
@@ -597,19 +599,19 @@ int BSFlattenedBoneTree::GetBoneIndex(BSFixedString const& arBoneName) const {
 }   // namespace ns_BSFlattenedBoneTree_GetBoneIndex
 
 // @f4 0x141ba1bc0
-namespace ns_BSFlattenedBoneTree_GetOrCreateBoneNode_BSFixedString_bool {
+namespace ns_BSFlattenedBoneTree_GetOrCreateBoneNode_BSFixedString {
 extern "C" int BSFlattenedBoneTree_GetBoneIndex(void* self);
-extern "C" void* BSFlattenedBoneTree_GetOrCreateBoneNode_int_bool(void* self, uint32_t index, void* out);
+extern "C" void* BSFlattenedBoneTree_GetOrCreateBoneNode_int(void* self, uint32_t index, void* out);
 
-extern "C" void* BSFlattenedBoneTree_GetOrCreateBoneNode_BSFixedString_bool(void* self, void* out, void* out2)
+extern "C" void* BSFlattenedBoneTree_GetOrCreateBoneNode_BSFixedString(void* self, void* out, void* out2)
 {
     int index = BSFlattenedBoneTree_GetBoneIndex(self);
     if (index >= 0) {
-        return BSFlattenedBoneTree_GetOrCreateBoneNode_int_bool(self, static_cast<uint32_t>(index), out2);
+        return BSFlattenedBoneTree_GetOrCreateBoneNode_int(self, static_cast<uint32_t>(index), out2);
     }
     return nullptr;
 }
-}   // namespace ns_BSFlattenedBoneTree_GetOrCreateBoneNode_BSFixedString_bool
+}   // namespace ns_BSFlattenedBoneTree_GetOrCreateBoneNode_BSFixedString
 
 // @f4 0x141ba1c10
 namespace ns_BSFlattenedBoneTree_GetBoneNode_int {
@@ -823,7 +825,7 @@ NiAVObject* BSFlattenedBoneTree::GetObjectByName(const BSFixedString& arName)
 }   // namespace ns_BSFlattenedBoneTree_GetObjectByName
 
 // @f4 0x141ba1eb0
-namespace ns_BSFlattenedBoneTree_Find_BSFlattenedBoneTree {
+namespace ns_BSFlattenedBoneTree_Find {
 // Searches a scene graph, down to the given depth, for a flattened bone tree.
 
 class NiNode;
@@ -925,10 +927,10 @@ const BSFlattenedBoneTree* BSFlattenedBoneTree::Find(const NiAVObject* object, i
     }
     return found;
 }
-}   // namespace ns_BSFlattenedBoneTree_Find_BSFlattenedBoneTree
+}   // namespace ns_BSFlattenedBoneTree_Find
 
 // @f4 0x141ba1f70
-namespace ns_BSFlattenedBoneTree_Find_BSFlattenedBoneTree_2 {
+namespace ns_BSFlattenedBoneTree_Find_2 {
 class NiRTTI;
 class NiNode;
 
@@ -980,11 +982,11 @@ BSFlattenedBoneTree* BSFlattenedBoneTree::Find(NiAVObject* apRoot, int aDepth)
     }
     return result;
 }
-}   // namespace ns_BSFlattenedBoneTree_Find_BSFlattenedBoneTree_2
+}   // namespace ns_BSFlattenedBoneTree_Find_2
 
 // @f4 0x141ba2030
 namespace ns_BSFlattenedBoneTree_ctor {
-extern int BSTScatterTableKernel_deadbeef_314;
+extern int BSTScatterTableKernel_deadbeef_BSFixedString_int;
 
 // Stand-in for the NiNode base (no header in include/ yet). Only the virtual table pointer and the
 // base size are modelled.
@@ -1010,7 +1012,7 @@ public:
         unk15c = 0;
         unk160 = 0;
         unk164 = 0;
-        unk168 = &BSTScatterTableKernel_deadbeef_314;
+        unk168 = &BSTScatterTableKernel_deadbeef_BSFixedString_int;
         unk178 = 0;
     }
     virtual const void* GetRTTI() const;
@@ -1206,7 +1208,7 @@ struct Owner {
     Entry* entries;
 };
 
-Target* BSFlattenedBoneTree_GetOrCreateBoneNode_int_bool(Owner* owner, int id, uint8_t* flag);
+Target* BSFlattenedBoneTree_GetOrCreateBoneNode_int(Owner* owner, int id, uint8_t* flag);
 
 void BSFlattenedBoneTree_AttachDeferredNodes(Owner* owner)
 {
@@ -1215,7 +1217,7 @@ void BSFlattenedBoneTree_AttachDeferredNodes(Owner* owner)
         for (int i = 0; i < owner->entryCount; i++) {
             Entry* entry = &owner->entries[i];
             if (entry->pending98) {
-                Target* target = BSFlattenedBoneTree_GetOrCreateBoneNode_int_bool(owner, entry->id80, &flag);
+                Target* target = BSFlattenedBoneTree_GetOrCreateBoneNode_int(owner, entry->id80, &flag);
                 if (target && entry->data88)
                     target->Apply(entry->data88, true);
                 entry->pending98 = 0;
@@ -1251,7 +1253,7 @@ extern "C" void BSFlattenedBoneTree_FlattenedBone_dtor(BSFlattenedBoneTree_Flatt
 }   // namespace ns_BSFlattenedBoneTree_FlattenedBone_dtor
 
 // @f4 0x141ba2650
-namespace ns_lambda_697500f7_operator_call {
+namespace ns_BSFlattenedBoneTree_lambda_697500f7_operator_call {
 extern unsigned char BSFlattenedBoneTree_ms_RTTI[];
 
 namespace BSVisit
@@ -1294,7 +1296,7 @@ static void ReleaseReference(NiAVObject* pObject)
     }
 }
 
-BSVisit::BSVisitControl lambda_697500f7_operator_call(
+BSVisit::BSVisitControl BSFlattenedBoneTree_lambda_697500f7_operator_call(
     GetBoneByTransformLambda* apThis,
     NiAVObject* apObject)
 {
@@ -1375,10 +1377,10 @@ BSVisit::BSVisitControl lambda_697500f7_operator_call(
     }
     return BSVisit::Continue;
 }
-}   // namespace ns_lambda_697500f7_operator_call
+}   // namespace ns_BSFlattenedBoneTree_lambda_697500f7_operator_call
 
 // @f4 0x141ba2810
-namespace ns_lambda_0a73bcf7_operator_call {
+namespace ns_BSFlattenedBoneTree_lambda_0a73bcf7_operator_call {
 class NiRTTI;
 extern const NiRTTI BSFlattenedBoneTree_ms_RTTI;
 
@@ -1465,10 +1467,10 @@ int FindBoneVisitor::operator()(NiAVObject *apObject) const {
     }
     return found;
 }
-}   // namespace ns_lambda_0a73bcf7_operator_call
+}   // namespace ns_BSFlattenedBoneTree_lambda_0a73bcf7_operator_call
 
 // @f4 0x141ba2960
-namespace ns_lambda_d2f6edba_operator_call {
+namespace ns_BSFlattenedBoneTree_lambda_d2f6edba_operator_call {
 class BSFixedString
 {
 public:
@@ -1480,7 +1482,7 @@ struct ScatterTable;
 
 bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries,
                                    unsigned int hash, const BSFixedString* key, unsigned int** extract);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, const char* name, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const char* name, uint32_t seed);
 void NiAVObject_DetachFromScenegraph(void* node);
 void BSFlattenedBoneTree_FlattenedBone_Clear(void* obj);
 
@@ -1504,7 +1506,7 @@ struct ScatterTable
     bool Remove(const BSFixedString& key, unsigned int* out)
     {
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key.data, 0);
+        BSCRC32_GenerateCRC_uint64(&hash, key.data, 0);
         unsigned int* extract = out;
         return ScatterTable_Remove(this, entries, hash, &key, &extract);
     }
@@ -1520,10 +1522,10 @@ struct Owner
 {
     Manager* manager;
 
-    void lambda_d2f6edba_operator_call(Item* item, void* unused);
+    void BSFlattenedBoneTree_lambda_d2f6edba_operator_call(Item* item, void* unused);
 };
 
-void Owner::lambda_d2f6edba_operator_call(Item* item, void* unused)
+void Owner::BSFlattenedBoneTree_lambda_d2f6edba_operator_call(Item* item, void* unused)
 {
     if (item->node)
         NiAVObject_DetachFromScenegraph(item->node);
@@ -1531,10 +1533,10 @@ void Owner::lambda_d2f6edba_operator_call(Item* item, void* unused)
     manager->table.Remove(item->name, &index);
     BSFlattenedBoneTree_FlattenedBone_Clear(item);
 }
-}   // namespace ns_lambda_d2f6edba_operator_call
+}   // namespace ns_BSFlattenedBoneTree_lambda_d2f6edba_operator_call
 
 // @f4 0x141ba29f0
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSFlattenedBoneTree {
+namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_int {
 // BSFixedString: one pooled string pointer; equality compares the pointers.  src: symbol map (dtor name)
 class BSFixedString {
 public:
@@ -1594,10 +1596,10 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSFlattenedBoneTree
+}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_int
 
 // @f4 0x141ba2af0
-namespace ns_BSTHashMapBase_CopyTo_BSFlattenedBoneTree {
+namespace ns_BSTHashMapBase_CopyTo_int {
 // BSTHashMapBase<BSTHashMapTraits<BSFixedString,int,BSTDefaultScatterTable<BSFixedString,int> > >::CopyTo<...>
 // src: PC_PDB_2019 0x141ba2af0
 class BSFixedString
@@ -1617,7 +1619,7 @@ struct Entry
 void BSTScatterTableKernel_NoOpFunctor_BSFixedString_int(const BSFixedString& arKey, const int& arValue); // BSTScatterTableKernel<...>::NoOpFunctor
 
 struct HashMap;
-struct CopyKV_141ba2af0
+struct LocalCopyKV
 {
     HashMap& rTarget;
 };
@@ -1632,7 +1634,7 @@ struct ScatterTable
     void* pAllocator;          // +0x20
     Entry* pEntries; // +0x28
 
-    void BSTScatterTableBase_ForEachImpl_BSFlattenedBoneTree(const CopyKV_141ba2af0& arFunctor) const; // ForEachImpl<CopyKV>
+    void BSTScatterTableBase_ForEachImpl_int_BSTDefaultScatterTable(const LocalCopyKV& arFunctor) const; // ForEachImpl<CopyKV>
     __forceinline void Clear()
     {
         Entry* pEntry = pEntries;
@@ -1665,22 +1667,22 @@ struct HashMap
     void* pTraits;
     ScatterTable kTable;
 
-    void BSTHashMapBase_CopyTo_BSFlattenedBoneTree(HashMap& arRhs) const;
+    void BSTHashMapBase_CopyTo_int(HashMap& arRhs) const;
 };
 
-void HashMap::BSTHashMapBase_CopyTo_BSFlattenedBoneTree(HashMap& arRhs) const
+void HashMap::BSTHashMapBase_CopyTo_int(HashMap& arRhs) const
 {
     if (this != &arRhs)
     {
         arRhs.kTable.Clear();
-        CopyKV_141ba2af0 functor = { arRhs };
-        kTable.BSTScatterTableBase_ForEachImpl_BSFlattenedBoneTree(functor);
+        LocalCopyKV functor = { arRhs };
+        kTable.BSTScatterTableBase_ForEachImpl_int_BSTDefaultScatterTable(functor);
     }
 }
-}   // namespace ns_BSTHashMapBase_CopyTo_BSFlattenedBoneTree
+}   // namespace ns_BSTHashMapBase_CopyTo_int
 
 // @f4 0x141ba2ba0
-namespace ns_BSTScatterTableBase_ForEachImpl_BSFlattenedBoneTree {
+namespace ns_BSTScatterTableBase_ForEachImpl_int_BSTDefaultScatterTable {
 struct HashKey {
     uint32_t value;
 };
@@ -1713,9 +1715,9 @@ struct VisitOwner {
     VisitState state;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(HashKey* hash, uint64_t key, uint32_t flags);
-bool BSTScatterTableKernel_SetAt_BShkbUtils_2(VisitState* state, void* context, uint32_t hash, HashEntry* entry, uint64_t* value, void* out);
-void BSTScatterTableBase_Rehash_BShkbUtils_2(VisitState* state);
+void BSCRC32_GenerateCRC_uint64(HashKey* hash, uint64_t key, uint32_t flags);
+bool BSTScatterTableKernel_SetAt_BSFixedString_int_NoOpPreviousValueFunctor(VisitState* state, void* context, uint32_t hash, HashEntry* entry, uint64_t* value, void* out);
+void BSTScatterTableBase_Rehash_BSFixedString_int(VisitState* state);
 
 static inline bool IsEmpty(const HashEntry* current, const HashEntry* end) {
     return current < end && current->link == 0;
@@ -1723,18 +1725,18 @@ static inline bool IsEmpty(const HashEntry* current, const HashEntry* end) {
 
 static inline void VisitEntry(VisitState* state, HashEntry* current, uint64_t* value) {
     HashKey hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, current->key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, current->key, 0);
     uint32_t hashValue = hash.value;
     uint8_t discarded;
-    if (!BSTScatterTableKernel_SetAt_BShkbUtils_2(state, state->field_20, hashValue, current, value, &discarded)) {
+    if (!BSTScatterTableKernel_SetAt_BSFixedString_int_NoOpPreviousValueFunctor(state, state->field_20, hashValue, current, value, &discarded)) {
         do {
-            BSTScatterTableBase_Rehash_BShkbUtils_2(state);
-        } while (!BSTScatterTableKernel_SetAt_BShkbUtils_2(state, state->field_20, hashValue, current, value, &discarded));
+            BSTScatterTableBase_Rehash_BSFixedString_int(state);
+        } while (!BSTScatterTableKernel_SetAt_BSFixedString_int_NoOpPreviousValueFunctor(state, state->field_20, hashValue, current, value, &discarded));
     }
 }
 
 // Walks the occupied entries of a table, visiting each one.
-void BSTScatterTableBase_ForEachImpl_BSFlattenedBoneTree(HashTable* table, VisitOwner** ownerRef) {
+void BSTScatterTableBase_ForEachImpl_int_BSTDefaultScatterTable(HashTable* table, VisitOwner** ownerRef) {
     HashEntry* last = 0;
     HashEntry* current = 0;
     HashEntry* end = 0;
@@ -1755,7 +1757,7 @@ void BSTScatterTableBase_ForEachImpl_BSFlattenedBoneTree(HashTable* table, Visit
         } while (current < end && current->link == 0);
     }
 }
-}   // namespace ns_BSTScatterTableBase_ForEachImpl_BSFlattenedBoneTree
+}   // namespace ns_BSTScatterTableBase_ForEachImpl_int_BSTDefaultScatterTable
 
 // @f4 0x141ba2cc0
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_0a73bcf7 {
@@ -1776,7 +1778,7 @@ struct TraversalNode {
 
 struct TraversalVisitor;
 
-int lambda_0a73bcf7_operator_call(TraversalVisitor* visitor, TraversalNode* node);
+int BSFlattenedBoneTree_lambda_0a73bcf7_operator_call(TraversalVisitor* visitor, TraversalNode* node);
 
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
 int BSVisit_TraverseScenegraphAVObjects_lambda_0a73bcf7(TraversalNode* node, TraversalVisitor* visitor)
@@ -1784,7 +1786,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_0a73bcf7(TraversalNode* node, Tra
     unsigned int index = 0;
     int result = 0;
     if (node) {
-        result = lambda_0a73bcf7_operator_call(visitor, node);
+        result = BSFlattenedBoneTree_lambda_0a73bcf7_operator_call(visitor, node);
         if (result == 2) {
             result = 0;
         } else {
@@ -1821,7 +1823,7 @@ struct TraversalNode {
 
 struct TraversalVisitor;
 
-int lambda_697500f7_operator_call(TraversalVisitor* visitor, TraversalNode* node);
+int BSFlattenedBoneTree_lambda_697500f7_operator_call(TraversalVisitor* visitor, TraversalNode* node);
 
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
 int BSVisit_TraverseScenegraphAVObjects_lambda_697500f7(TraversalNode* node, TraversalVisitor* visitor)
@@ -1829,7 +1831,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_697500f7(TraversalNode* node, Tra
     unsigned int index = 0;
     int result = 0;
     if (node) {
-        result = lambda_697500f7_operator_call(visitor, node);
+        result = BSFlattenedBoneTree_lambda_697500f7_operator_call(visitor, node);
         if (result == 2) {
             result = 0;
         } else {
@@ -1907,7 +1909,7 @@ Anonymous_namespace_ChildBoneAccumScrapBSTArray* Anonymous_namespace_ChildBoneAc
 
 // @f4 0x141ba2f80
 namespace ns_BSFlattenedBoneTree_FlattenedBone_ctor {
-void BSFixedString_ctor_void(void*);
+void BSFixedString_ctor(void*);
 
 void* BSFlattenedBoneTree_FlattenedBone_ctor(void* apArg1)
 {
@@ -1918,7 +1920,7 @@ void* BSFlattenedBoneTree_FlattenedBone_ctor(void* apArg1)
     *(uintptr_t*)(pThis + 0x88) = 0;
     *(float*)(pThis + 0x7c) = 1.0f;
     pThis += 0x90;
-    BSFixedString_ctor_void(pThis);
+    BSFixedString_ctor(pThis);
     return apArg1;
 }
 }   // namespace ns_BSFlattenedBoneTree_FlattenedBone_ctor
@@ -2120,17 +2122,17 @@ BSFlattenedBoneTree::FlattenedBone& BSFlattenedBoneTree::FlattenedBone::operator
 }   // namespace ns_BSFlattenedBoneTree_FlattenedBone_operator_assign
 
 // @f4 0x141ba3200
-namespace ns_BSTHashMapBase_CopyKV_operator_call_BSFixedString_int {
-void BSTScatterTableBase_SetAtImpl_BSFixedString_int(void*);
+namespace ns_BSTHashMapBase_CopyKV_operator_call_int {
+void BSTScatterTableBase_SetAtImpl_BSFixedString_int_BSTScatterTableHeapAllocator(void*);
 
-int BSTHashMapBase_CopyKV_operator_call_BSFixedString_int(void* apArg1)
+int BSTHashMapBase_CopyKV_operator_call_int(void* apArg1)
 {
     void* v1 = *(void**)apArg1;
     v1 = (void*)((uintptr_t)v1 + 8);
-    BSTScatterTableBase_SetAtImpl_BSFixedString_int(v1);
+    BSTScatterTableBase_SetAtImpl_BSFixedString_int_BSTScatterTableHeapAllocator(v1);
     return 1;
 }
-}   // namespace ns_BSTHashMapBase_CopyKV_operator_call_BSFixedString_int
+}   // namespace ns_BSTHashMapBase_CopyKV_operator_call_int
 
 // @f4 0x141ba3230
 namespace ns_BSFlattenedBoneTree_scalar_deleting_dtor {
@@ -2450,23 +2452,23 @@ bool IsCollapsibleNodeType(TargetOwner* self)
 }   // namespace ns_IsCollapsibleNodeType
 
 // @f4 0x141ba3510
-namespace ns_NiObject_IsFinalKindOf_NiRTTI {
-struct TypeInfo; struct Object { virtual void slot0(); virtual void slot1(); virtual const TypeInfo* GetType(); bool NiObject_IsFinalKindOf_NiRTTI(const TypeInfo* type); };
-bool Object::NiObject_IsFinalKindOf_NiRTTI(const TypeInfo* type) { return GetType()==type; }
-}   // namespace ns_NiObject_IsFinalKindOf_NiRTTI
+namespace ns_NiObject_IsFinalKindOf_BSFlattenedBoneTree {
+struct TypeInfo; struct Object { virtual void slot0(); virtual void slot1(); virtual const TypeInfo* GetType(); bool NiObject_IsFinalKindOf_BSFlattenedBoneTree(const TypeInfo* type); };
+bool Object::NiObject_IsFinalKindOf_BSFlattenedBoneTree(const TypeInfo* type) { return GetType()==type; }
+}   // namespace ns_NiObject_IsFinalKindOf_BSFlattenedBoneTree
 
 // @f4 0x141ba3530
-namespace ns_NiObject_IsFinalKindOf_NiRTTI_NiObject {
+namespace ns_NiObject_IsFinalKindOf_BSFlattenedBoneTree_2 {
 struct TypeInfo; struct Object { virtual void slot0(); virtual void slot1(); virtual const TypeInfo* GetType() const; };
-bool NiObject_IsFinalKindOf_NiRTTI_NiObject(const TypeInfo* type,const Object* object) { if(!object) return false; return object->GetType()==type; }
-}   // namespace ns_NiObject_IsFinalKindOf_NiRTTI_NiObject
+bool NiObject_IsFinalKindOf_BSFlattenedBoneTree_2(const TypeInfo* type,const Object* object) { if(!object) return false; return object->GetType()==type; }
+}   // namespace ns_NiObject_IsFinalKindOf_BSFlattenedBoneTree_2
 
 // @f4 0x141ba35d0
 namespace ns_BSTHashMapBase_RemoveAt_BSFixedString_int {
 // BSTHashMapBase_RemoveAt_BSFixedString_int: hashes a pointer key and inserts (key, value) into the hash table at +0x08.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* a_out, void* a_data, uint32_t a_seed);  // hashes a pointer-sized key
+void BSCRC32_GenerateCRC_uint64(uint32_t* a_out, void* a_data, uint32_t a_seed);  // hashes a pointer-sized key
 
 struct Table_141ba35d0
 {
@@ -2476,7 +2478,7 @@ struct Table_141ba35d0
 	uint64_t unk18;
 	void*    entries;  // 20
 
-	void BSTScatterTableKernel_ConditionalRemoveAt_BSFlattenedBoneTree(void* a_entries, uint32_t a_hash, void* const& a_key, void* const& a_value);
+	void BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_int(void* a_entries, uint32_t a_hash, void* const& a_key, void* const& a_value);
 };
 
 struct Owner_141ba35d0
@@ -2490,14 +2492,14 @@ void Owner_141ba35d0::BSTHashMapBase_RemoveAt_BSFixedString_int(void* const& a_k
 {
 	Table_141ba35d0* t = &table;
 	uint32_t hash;
-	BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, a_key, 0);
+	BSCRC32_GenerateCRC_uint64(&hash, a_key, 0);
 	void* value = a_value;
-	t->BSTScatterTableKernel_ConditionalRemoveAt_BSFlattenedBoneTree(t->entries, hash, a_key, value);
+	t->BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_int(t->entries, hash, a_key, value);
 }
 }   // namespace ns_BSTHashMapBase_RemoveAt_BSFixedString_int
 
 // @f4 0x141ba3630
-namespace ns_BSTScatterTableKernel_RemoveAt_BSFlattenedBoneTree {
+namespace ns_BSTScatterTableKernel_RemoveAt_BSFixedString_int {
 struct Arg;
 
 // An 8-byte value passed by copy.  src: reasoned name
@@ -2505,23 +2507,23 @@ struct Value {
     void* data;
 };
 
-void BSTScatterTableKernel_ConditionalRemoveAt_BSFlattenedBoneTree(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
+void BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_int(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_BSFlattenedBoneTree(Arg* a, Arg* b, Arg* c, Arg* d, void* data)
+void BSTScatterTableKernel_RemoveAt_BSFixedString_int(Arg* a, Arg* b, Arg* c, Arg* d, void* data)
 {
     Value value;
     value.data = data;
-    BSTScatterTableKernel_ConditionalRemoveAt_BSFlattenedBoneTree(a, b, c, d, &value);
+    BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_int(a, b, c, d, &value);
 }
-}   // namespace ns_BSTScatterTableKernel_RemoveAt_BSFlattenedBoneTree
+}   // namespace ns_BSTScatterTableKernel_RemoveAt_BSFixedString_int
 
 // @f4 0x141ba3660
 namespace ns_BSTScatterTableBase_RemoveAtImpl_BSFixedString_int {
 // BSTScatterTableBase_RemoveAtImpl_BSFixedString_int: hashes a pointer key and inserts (key, value) into this hash table.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* a_out, void* a_data, uint32_t a_seed);  // hashes a pointer-sized key
+void BSCRC32_GenerateCRC_uint64(uint32_t* a_out, void* a_data, uint32_t a_seed);  // hashes a pointer-sized key
 
 struct Table_141ba3660
 {
@@ -2531,7 +2533,7 @@ struct Table_141ba3660
 	uint64_t unk18;
 	void*    entries;  // 20
 
-	void BSTScatterTableKernel_ConditionalRemoveAt_BSFlattenedBoneTree(void* a_entries, uint32_t a_hash, void* const& a_key, void* const& a_value);
+	void BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_int(void* a_entries, uint32_t a_hash, void* const& a_key, void* const& a_value);
 	void BSTScatterTableBase_RemoveAtImpl_BSFixedString_int(void* const& a_key, void* a_value);
 };
 
@@ -2539,8 +2541,23 @@ void Table_141ba3660::BSTScatterTableBase_RemoveAtImpl_BSFixedString_int(void* c
 {
 	Table_141ba3660* t = this;
 	uint32_t hash;
-	BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, a_key, 0);
+	BSCRC32_GenerateCRC_uint64(&hash, a_key, 0);
 	void* value = a_value;
-	t->BSTScatterTableKernel_ConditionalRemoveAt_BSFlattenedBoneTree(t->entries, hash, a_key, value);
+	t->BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_int(t->entries, hash, a_key, value);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_BSFixedString_int
+
+// @f4 0x142aeeb50
+namespace ns_init_BSFlattenedBoneTree_ms_RTTI {
+struct TypeRegistration;
+struct TypeInfo;
+extern TypeRegistration BSFlattenedBoneTree_ms_RTTI;
+extern TypeInfo NiNode_ms_RTTI;
+void NiRTTI_ctor(TypeRegistration* registration, const char* name, TypeInfo* info);
+
+// Registers the BSFlattenedBoneTree type by name.  src: STRING "BSFlattenedBoneTree"
+void init_BSFlattenedBoneTree_ms_RTTI()
+{
+    NiRTTI_ctor(&BSFlattenedBoneTree_ms_RTTI, "BSFlattenedBoneTree", &NiNode_ms_RTTI);
+}
+}   // namespace ns_init_BSFlattenedBoneTree_ms_RTTI

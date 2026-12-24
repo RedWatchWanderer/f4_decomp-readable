@@ -160,7 +160,7 @@ public:
 
 }  // namespace BSScript
 
-struct CachedMessage_142776b30 {
+struct CachedMessage {
     const void* vtable;
     const void* captured;
     char textBuf[8];
@@ -169,25 +169,25 @@ struct CachedMessage_142776b30 {
 namespace BSScript {
 
 #pragma pack(push, 1)
-struct ScrapTop_142776b30 {
+struct ScrapTop {
     ByteCode::Argument arrayArg;
     unsigned int pad0c;
 };
 #pragma pack(pop)
 
-struct ScrapFrame_142776b30 {
-    ScrapFrame_142776b30()
+struct ScrapFrame {
+    ScrapFrame()
     {
         top.arrayArg.Init();
     }
-    ~ScrapFrame_142776b30()
+    ~ScrapFrame()
     {
         top.arrayArg.Destroy();
     }
 
-    ScrapTop_142776b30 top;
-    CachedMessage_142776b30 kMsgNone;
-    CachedMessage_142776b30 kMsgBad;
+    ScrapTop top;
+    CachedMessage kMsgNone;
+    CachedMessage kMsgBad;
     const void* pCapBad;
     unsigned __int64 pad48;
     char serrorText[0x400];
@@ -227,7 +227,7 @@ extern const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_cb6ba69
 // src: PC_PDB_2019 0x142776b30
 void BSScript::Internal::CodeTasklet::HandleArrayClearElements(BSBitReader& arArgStream)
 {
-    ScrapFrame_142776b30 f;
+    ScrapFrame f;
 
     if (!ByteCode::Argument::ReadBitStream(f.top.arrayArg, arArgStream, ubLocalVarBitCount, ubMemberVarBitCount))
         return;

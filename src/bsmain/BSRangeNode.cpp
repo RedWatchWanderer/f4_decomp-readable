@@ -18,20 +18,20 @@ void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, boo
 
 class NiCloningProcess;
 
-// Stand-in for the BSRangeNode base class (constructor BSNiNode_ctor_void, copy helper BSNiNode_CopyMembers).
-class BSRangeNodeBase_BSNiNode_ctor_void
+// Stand-in for the BSRangeNode base class (constructor BSNiNode_ctor, copy helper BSNiNode_CopyMembers).
+class BSRangeNodeBase_BSNiNode_ctor
 {
 public:
-    BSRangeNodeBase_BSNiNode_ctor_void() throw();
-    virtual ~BSRangeNodeBase_BSNiNode_ctor_void() throw();
+    BSRangeNodeBase_BSNiNode_ctor() throw();
+    virtual ~BSRangeNodeBase_BSNiNode_ctor() throw();
 
-    void BSNiNode_CopyMembers(BSRangeNodeBase_BSNiNode_ctor_void* clone, NiCloningProcess* process) throw();
+    void BSNiNode_CopyMembers(BSRangeNodeBase_BSNiNode_ctor* clone, NiCloningProcess* process) throw();
 
     char pad08[0x140 - 0x8];
 };
 
 // src: RTTI (vtable ??_7BSRangeNode@@6B@)
-class BSRangeNode : public BSRangeNodeBase_BSNiNode_ctor_void
+class BSRangeNode : public BSRangeNodeBase_BSNiNode_ctor
 {
 public:
     BSRangeNode() throw() : value(0xff000001) {}
@@ -264,7 +264,7 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* BSRangeNode_vftable[];
 void MemoryManager_UpdateInitState(void*, void*);
-void BSNiNode_ctor_void(Result1*);
+void BSNiNode_ctor(Result1*);
 
 Result1* BSRangeNode_CreateObject()
 {
@@ -275,7 +275,7 @@ Result1* BSRangeNode_CreateObject()
 	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x150, 0x10, true));
 	if (r1)
 	{
-	BSNiNode_ctor_void(r1);
+	BSNiNode_ctor(r1);
 	r1->u140 = 0xff000001;
 	r1->pVtable = BSRangeNode_vftable;
 	return r1;
@@ -285,36 +285,36 @@ Result1* BSRangeNode_CreateObject()
 }   // namespace ns_BSRangeNode_CreateObject
 
 // @f4 0x141cc0060
-namespace ns_BSRangeNode_ctor_void {
-struct BSRangeNode_ctor_void_Object {
+namespace ns_BSRangeNode_ctor {
+struct BSRangeNode_ctor_Object {
     void** vtable;
     uint8_t base[0x138];
     uint32_t flags;
 };
 
-void BSNiNode_ctor_void(BSRangeNode_ctor_void_Object* object);
+void BSNiNode_ctor(BSRangeNode_ctor_Object* object);
 
 extern void* BSRangeNode_vftable[];
 
 // Constructor: runs the base constructor, installs the vtable and sets the initial flags.
-BSRangeNode_ctor_void_Object* BSRangeNode_ctor_void(BSRangeNode_ctor_void_Object* object)
+BSRangeNode_ctor_Object* BSRangeNode_ctor(BSRangeNode_ctor_Object* object)
 {
-    BSNiNode_ctor_void(object);
+    BSNiNode_ctor(object);
     object->vtable = BSRangeNode_vftable;
     object->flags = 0xff000001;
     return object;
 }
-}   // namespace ns_BSRangeNode_ctor_void
+}   // namespace ns_BSRangeNode_ctor
 
 // @f4 0x141cc00a0
 namespace ns_BSRangeNode_ctor_NiNode {
-uint64_t BSNiNode_ctor_NiNode_bool(uint64_t, uint64_t, uint8_t);
+uint64_t BSNiNode_ctor_NiNode(uint64_t, uint64_t, uint8_t);
 
 extern unsigned char BSRangeNode_vftable[];
 
 uint64_t BSRangeNode_ctor_NiNode(uint64_t arg1, uint64_t arg2)
 {
-    BSNiNode_ctor_NiNode_bool(arg1, arg2, 1);
+    BSNiNode_ctor_NiNode(arg1, arg2, 1);
     *reinterpret_cast<uint32_t*>(arg1 + 0x140) = 0xff000001u;
     *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BSRangeNode_vftable);
     return arg1;
@@ -462,7 +462,7 @@ bool BSRangeNode::SetCurrent(unsigned char acVal) {
 namespace ns_BSRangeNode_ParseNameForRanges {
 extern const char* (*imp_strstr)(const char*, const char*);   // strstr
 extern int (*imp_atoi)(const char*);                         // atoi
-extern const char string_139[];
+extern const char str_empty_19[];
 
 const char* BSFixedString_QString(void* fixedString) throw();
 
@@ -496,7 +496,7 @@ void BSRangeNode::ParseNameForRanges()
     text += length - i + 1;
     int low = 0;
     int high = 255;
-    const char* dash = imp_strstr(text, string_139);
+    const char* dash = imp_strstr(text, str_empty_19);
     if (dash)
     {
         if (dash != text)

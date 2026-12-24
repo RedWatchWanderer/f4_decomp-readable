@@ -31,7 +31,7 @@ public:
     bool HasSubgraphData(unsigned int auiRaceFormID, const Role& arRole, const IKeywordFormBase& arActorKeywords, const BSScrapArray<const IKeywordFormBase*>& arExtraKeywords, bool abFirstPerson);
     bool HasSubgraphData(unsigned int auiRaceFormID, const Role& arRole, bool abFirstPerson);
 };
-extern "C" BGSAnimationSubGraphDataSingleton* BSTSingletonSDMBase_pinstanceS_12;
+extern "C" BGSAnimationSubGraphDataSingleton* BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton;
 
 #include <stddef.h>
 
@@ -178,8 +178,8 @@ __forceinline void ActorWithWeapon::CanUseImpl(const BGSObjectInstanceT<TESObjec
             BGSAnimationSubGraphDataSingleton::Role eRole = BGSAnimationSubGraphDataSingleton::SGR_WEAPON;
             // Q14: The fallback call takes a distinct role temporary.
             BGSAnimationSubGraphDataSingleton::Role eFallbackRole;
-            bool bHasSubgraph = BSTSingletonSDMBase_pinstanceS_12->HasSubgraphData(pRace->iFormID, eRole, static_cast<const IKeywordFormBase&>(*this), keywordBaseArray, false)
-                || !BSTSingletonSDMBase_pinstanceS_12->HasSubgraphData(pRace->iFormID, (eFallbackRole = BGSAnimationSubGraphDataSingleton::SGR_WEAPON, eFallbackRole), false);
+            bool bHasSubgraph = BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton->HasSubgraphData(pRace->iFormID, eRole, static_cast<const IKeywordFormBase&>(*this), keywordBaseArray, false)
+                || !BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton->HasSubgraphData(pRace->iFormID, (eFallbackRole = BGSAnimationSubGraphDataSingleton::SGR_WEAPON, eFallbackRole), false);
             arResult = bHasSubgraph;
             return;
         }

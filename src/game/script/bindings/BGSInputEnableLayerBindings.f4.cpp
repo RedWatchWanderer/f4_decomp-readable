@@ -57,7 +57,7 @@ public:
     bool AllocateNewLayerImpl(IntrusivePointer<BSInputEnableLayer>& layer, const StackNameFunctor& name);
 };
 
-extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_20;
+extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
 namespace GameScript {
 class HandlePolicy {
@@ -79,7 +79,7 @@ struct VirtualMachine {
     HandlePolicy handlePolicy;
 };
 
-extern VirtualMachine* BSTSingletonSDMBase_pinstanceS_45;
+extern VirtualMachine* BSTSingletonSDMBase_pinstanceS_GameVM;
 
 namespace {
 // src: PC_PDB_2019 0x1413cfe20
@@ -88,10 +88,10 @@ BSInputEnableLayer* st_InputEnableLayer_Create(BSScript::IVirtualMachine* virtua
     StackNameCapture capture = { auiStackID };
     StackNameFunctor name(capture);
     IntrusivePointer<BSInputEnableLayer> layer;
-    BSTSingletonSDMBase_pinstanceS_20->AllocateNewLayerImpl(layer, name);
+    BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->AllocateNewLayerImpl(layer, name);
 
     if (layer.get()) {
-        VirtualMachine* machine = BSTSingletonSDMBase_pinstanceS_45;
+        VirtualMachine* machine = BSTSingletonSDMBase_pinstanceS_GameVM;
         const uint64_t handle = machine->handlePolicy.GetHandleForObject(0xa4, layer.get());
         machine->handlePolicy.TemporaryPersistHandle(handle);
     }
@@ -102,24 +102,24 @@ BSInputEnableLayer* st_InputEnableLayer_Create(BSScript::IVirtualMachine* virtua
 }   // namespace ns_GameScript_st_InputEnableLayer_Create
 
 // @f4 0x1413d3410
-namespace ns_BSScript_TypeTraits_QTypeInfo_BGSInputEnableLayerBindings {
-struct _1413d3410_TypeInfo {
+namespace ns_BSScript_TypeTraits_QTypeInfo_GameScript_Internal_BSInputEnableLayerWrapper_BGSInputEnableLayerBindings {
+struct TypeInfo {
     virtual void DeleteThis(uint32_t flags);
     long refCount;
 };
 
-struct _1413d3410_TypePtr {
-    _1413d3410_TypeInfo* ptr;
-    _1413d3410_TypePtr() : ptr(0) {}
-    ~_1413d3410_TypePtr() {
-        _1413d3410_TypeInfo* p = ptr;
+struct TypePtr {
+    TypeInfo* ptr;
+    TypePtr() : ptr(0) {}
+    ~TypePtr() {
+        TypeInfo* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             p->DeleteThis(1);
         }
     }
 };
 
-struct _1413d3410_VM {
+struct LocalVM {
     virtual void v0();
     virtual void v1();
     virtual void v2();
@@ -129,25 +129,25 @@ struct _1413d3410_VM {
     virtual void v6();
     virtual void v7();
     virtual void v8();
-    virtual bool ResolveType(uint32_t kind, _1413d3410_TypeInfo** out);
+    virtual bool ResolveType(uint32_t kind, TypeInfo** out);
 };
 
-struct _1413d3410_VarType {
+struct VarType {
     uint32_t raw;
     uint32_t pad;
 };
 
-extern "C" _1413d3410_VarType* BSScript_TypeInfo_ctor_BSScriptTypeInfo(_1413d3410_VarType* out, _1413d3410_TypePtr* ptr, bool arr);
+extern "C" VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, TypePtr* ptr, bool arr);
 
 // Resolves script object type 0xa4 with fallback to raw type 1.
 // src: reasoned name
-_1413d3410_VarType* ResolveScriptVarType(_1413d3410_VarType* out, _1413d3410_VM* vm) {
-    _1413d3410_TypePtr tp;
-    _1413d3410_VarType tmp;
-    _1413d3410_VarType def;
-    _1413d3410_VarType* p;
+VarType* ResolveScriptVarType(VarType* out, LocalVM* vm) {
+    TypePtr tp;
+    VarType tmp;
+    VarType def;
+    VarType* p;
     if (vm->ResolveType(0xa4, &tp.ptr)) {
-        p = BSScript_TypeInfo_ctor_BSScriptTypeInfo(&tmp, &tp, false);
+        p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
     } else {
         *(uint64_t*)&def = 0;
         def.raw = 1;
@@ -156,27 +156,27 @@ _1413d3410_VarType* ResolveScriptVarType(_1413d3410_VarType* out, _1413d3410_VM*
     *out = *p;
     return out;
 }
-}   // namespace ns_BSScript_TypeTraits_QTypeInfo_BGSInputEnableLayerBindings
+}   // namespace ns_BSScript_TypeTraits_QTypeInfo_GameScript_Internal_BSInputEnableLayerWrapper_BGSInputEnableLayerBindings
 
 // @f4 0x1413d34b0
-namespace ns_BSScript_TypeTraits_QTypeInfo_BGSInputEnableLayerBindings_2 {
-struct _1413d34b0_TypeInfo {
+namespace ns_BSScript_TypeTraits_QTypeInfo_GameScript_Internal_BSInputEnableLayerWrapper_BGSInputEnableLayerBindings_2 {
+struct TypeInfo {
     virtual void DeleteThis(uint32_t flags);
     long refCount;
 };
 
-struct _1413d34b0_TypePtr {
-    _1413d34b0_TypeInfo* ptr;
-    _1413d34b0_TypePtr() : ptr(0) {}
-    ~_1413d34b0_TypePtr() {
-        _1413d34b0_TypeInfo* p = ptr;
+struct TypePtr {
+    TypeInfo* ptr;
+    TypePtr() : ptr(0) {}
+    ~TypePtr() {
+        TypeInfo* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             p->DeleteThis(1);
         }
     }
 };
 
-struct _1413d34b0_VM {
+struct LocalVM {
     virtual void v0();
     virtual void v1();
     virtual void v2();
@@ -186,25 +186,25 @@ struct _1413d34b0_VM {
     virtual void v6();
     virtual void v7();
     virtual void v8();
-    virtual bool ResolveType(uint32_t kind, _1413d34b0_TypeInfo** out);
+    virtual bool ResolveType(uint32_t kind, TypeInfo** out);
 };
 
-struct _1413d34b0_VarType {
+struct VarType {
     uint32_t raw;
     uint32_t pad;
 };
 
-extern "C" _1413d34b0_VarType* BSScript_TypeInfo_ctor_BSScriptTypeInfo(_1413d34b0_VarType* out, _1413d34b0_TypePtr* ptr, bool arr);
+extern "C" VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, TypePtr* ptr, bool arr);
 
 // Resolves script object type 0xa4 with fallback to raw type 1.
 // src: reasoned name
-_1413d34b0_VarType* ResolveScriptVarType(_1413d34b0_VarType* out, _1413d34b0_VM* vm) {
-    _1413d34b0_TypePtr tp;
-    _1413d34b0_VarType tmp;
-    _1413d34b0_VarType def;
-    _1413d34b0_VarType* p;
+VarType* ResolveScriptVarType(VarType* out, LocalVM* vm) {
+    TypePtr tp;
+    VarType tmp;
+    VarType def;
+    VarType* p;
     if (vm->ResolveType(0xa4, &tp.ptr)) {
-        p = BSScript_TypeInfo_ctor_BSScriptTypeInfo(&tmp, &tp, false);
+        p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
     } else {
         *(uint64_t*)&def = 0;
         def.raw = 1;
@@ -213,4 +213,4 @@ _1413d34b0_VarType* ResolveScriptVarType(_1413d34b0_VarType* out, _1413d34b0_VM*
     *out = *p;
     return out;
 }
-}   // namespace ns_BSScript_TypeTraits_QTypeInfo_BGSInputEnableLayerBindings_2
+}   // namespace ns_BSScript_TypeTraits_QTypeInfo_GameScript_Internal_BSInputEnableLayerWrapper_BGSInputEnableLayerBindings_2

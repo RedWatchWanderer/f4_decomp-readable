@@ -10,12 +10,12 @@ public:
     void Deallocate(void* apMemory);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 
 class AutoMemContext {
 public:
-    AutoMemContext(uint32_t context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~AutoMemContext() { etMemContextS_2 = previous; }
+    AutoMemContext(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
+    ~AutoMemContext() { etMemContextS = previous; }
 
     uint32_t previous;
 };
@@ -68,7 +68,7 @@ struct BSTScatterTableDefaultHashPolicy {
     }
 };
 
-void BSTScatterTableKernel_NoOpFunctor_u_short_u_int(void* apEntry, void* apValue);
+void BSTScatterTableKernel_NoOpFunctor_ushort_uint_BSTScatterTableScrapAllocator(void* apEntry, void* apValue);
 
 template <class E>
 class BSTScatterTableScrapAllocator {
@@ -265,7 +265,7 @@ protected:
 private:
     void Rehash();
     static bool bFreeOnClear() { return true; }
-    void DestroyEntry(typename Kernel::Entry* entry) { BSTScatterTableKernel_NoOpFunctor_u_short_u_int(entry, &entry->second); }
+    void DestroyEntry(typename Kernel::Entry* entry) { BSTScatterTableKernel_NoOpFunctor_ushort_uint_BSTScatterTableScrapAllocator(entry, &entry->second); }
 };
 
 
@@ -292,7 +292,7 @@ void BSTScatterTableKernel<Traits>::InsertEntry(Entry* table, unsigned int hash,
     }
 }
 
-extern char BSTScatterTableKernel_deadbeef_383;
+extern char BSTScatterTableKernel_deadbeef_ushort_uint_BSTScatterTableScrapAllocator;
 
 template <class Traits>
 BSTScatterTableBase<Traits>::BSTScatterTableBase(unsigned int initialSize)
@@ -306,7 +306,7 @@ BSTScatterTableBase<Traits>::BSTScatterTableBase(unsigned int initialSize)
     }
     this->size = newSize;
     this->freeCount = newSize;
-    this->sentinel = reinterpret_cast<typename Kernel::Entry*>(&BSTScatterTableKernel_deadbeef_383);
+    this->sentinel = reinterpret_cast<typename Kernel::Entry*>(&BSTScatterTableKernel_deadbeef_ushort_uint_BSTScatterTableScrapAllocator);
     this->lastFree = newSize;
     this->scrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
     this->entries = initialSize ? static_cast<typename Kernel::Entry*>(this->scrapHeap->Allocate(static_cast<size_t>(this->size) << 4, 16)) : 0;

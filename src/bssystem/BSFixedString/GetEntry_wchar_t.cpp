@@ -24,11 +24,11 @@ namespace BSStringPool
     };
 }
 
-struct Sleeper_141b443c0
+struct Sleeper
 {
     uint32_t uiSleepCount;
 
-    Sleeper_141b443c0() : uiSleepCount(0) {}
+    Sleeper() : uiSleepCount(0) {}
 
     void DoSleep()
     {
@@ -44,12 +44,12 @@ struct Sleeper_141b443c0
     }
 };
 
-struct AlignedLock_141b443c0
+struct AlignedLock
 {
     volatile long uiLock;
     uint8_t pad[12];
 
-    void AcquireRead(Sleeper_141b443c0& arSleeper)
+    void AcquireRead(Sleeper& arSleeper)
     {
         int32_t value = uiLock;
         for (;;)
@@ -73,7 +73,7 @@ struct AlignedLock_141b443c0
     }
 
     template <typename F>
-    bool WithTryPromoteToWrite(Sleeper_141b443c0& arSleeper, const F& arFunctor)
+    bool WithTryPromoteToWrite(Sleeper& arSleeper, const F& arFunctor)
     {
         bool ok = _InterlockedCompareExchange(&uiLock, (long)0x80000000, 1) == 1;
         if (ok)
@@ -92,26 +92,26 @@ struct AlignedLock_141b443c0
     }
 };
 
-struct BucketTable_141b443c0
+struct BucketTable
 {
     BSStringPool::Entry* pBuckets[0x10000];
-    AlignedLock_141b443c0 Locks[128];
+    AlignedLock Locks[128];
     uint8_t bInitialized;
 
-    AlignedLock_141b443c0& GetLock(uint16_t ausCRC)
+    AlignedLock& GetLock(uint16_t ausCRC)
     {
         return Locks[(uint32_t)ausCRC & 0x7f];
     }
 };
 
-extern const uint16_t usCRCTable_BSFixedString[256];
+extern const uint16_t usCRCTable[256];
 extern BSStringPool::Entry* instance_BSFixedString[0x10000];
-extern AlignedLock_141b443c0 instance_Locks_0_uiVal[128];
+extern AlignedLock instance_Locks_0_uiVal[128];
 extern uint32_t S1_BSFixedString;
 extern uint8_t instance_bInitialized;
 extern uint8_t atexit_anonymous_namespace_GetBucketTable_instance;
 
-BucketTable_141b443c0* GetBucketTable_void();
+BucketTable* GetBucketTable_BSFixedString();
 void atexit_atonexit(void* arg);
 bool FindEntry_wchar_t(BSStringPool::Entry*& result, const wchar_t* text, uint16_t hash, bool caseSensitive);
 void BSStringPool_Entry_Create(BSStringPool::Entry*& result, const wchar_t* text, uint16_t hash, uint32_t charCount, uint32_t byteLength, bool flag);
@@ -209,8 +209,8 @@ void GetEntry(BSStringPool::Entry*& apResult, const T* apString, bool abCaseSens
 template <>
 void GetEntry<wchar_t>(BSStringPool::Entry*& apResult, const wchar_t* apString, bool abCaseSensitive)
 {
-    const uint16_t* table = usCRCTable_BSFixedString;
-    BucketTable_141b443c0* pool = GetBucketTable_void();
+    const uint16_t* table = usCRCTable;
+    BucketTable* pool = GetBucketTable_BSFixedString();
     const uint16_t* text = (const uint16_t*)apString;
 
     uint32_t count = 0;
@@ -220,10 +220,10 @@ void GetEntry<wchar_t>(BSStringPool::Entry*& apResult, const wchar_t* apString, 
     uint32_t byteLength = count * 2 + 2;
 
     BSStringPool::Entry* pentry = 0;
-    AlignedLock_141b443c0& csBucket = pool->GetLock(csHash);
+    AlignedLock& csBucket = pool->GetLock(csHash);
 
     {
-        Sleeper_141b443c0 sleeper;
+        Sleeper sleeper;
         for (;;)
         {
             csBucket.AcquireRead(sleeper);
@@ -250,11 +250,11 @@ void GetEntry<wchar_t>(BSStringPool::Entry*& apResult, const wchar_t* apString, 
     HashCaseInsensitiveOut(text, table, ciHashFull);
     uint16_t ciHash = (uint16_t)ciHashFull;
     BSStringPool::Entry* pCIEntry;
-    AlignedLock_141b443c0& ciBucket = pool->GetLock(ciHash);
+    AlignedLock& ciBucket = pool->GetLock(ciHash);
     bool bCSStringIsIndirect = false;
 
     {
-        Sleeper_141b443c0 sleeper;
+        Sleeper sleeper;
         for (;;)
         {
             ciBucket.AcquireRead(sleeper);
@@ -262,7 +262,7 @@ void GetEntry<wchar_t>(BSStringPool::Entry*& apResult, const wchar_t* apString, 
             if ((S1_BSFixedString & 1) == 0)
             {
                 S1_BSFixedString |= 1;
-                AlignedLock_141b443c0* p = instance_Locks_0_uiVal;
+                AlignedLock* p = instance_Locks_0_uiVal;
                 int i = 127;
                 do
                 {
@@ -304,7 +304,7 @@ void GetEntry<wchar_t>(BSStringPool::Entry*& apResult, const wchar_t* apString, 
     }
 
     {
-        Sleeper_141b443c0 sleeper;
+        Sleeper sleeper;
         bool done;
         do
         {

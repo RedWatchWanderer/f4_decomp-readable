@@ -8,7 +8,7 @@
 // The two vtables a scrap array's allocator functor switches between.  // src: RTTI
 extern "C" const unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];   // BSTArrayAllocatorFunctor<BSScrapArrayAllocator>::`vftable'
 extern "C" const unsigned char BSTArrayBase_IAllocatorFunctor_vftable[];   // BSTArrayBase::IAllocatorFunctor::`vftable'
-extern "C" unsigned __int64 BSTSingletonSDMBase_pinstanceS_71;        // ActorEquipManager singleton instance
+extern "C" unsigned __int64 BSTSingletonSDMBase_pinstanceS_ActorEquipManager;        // ActorEquipManager singleton instance
 
 class Actor;
 class TESGlobal;
@@ -221,7 +221,7 @@ void TESObjectREFR_AddInventoryItem(Actor* apReference, TESForm* apItem,
     const void* apUnusedA, const void* apUnusedB, const void* apUnusedC);
 
 // BGSObjectInstance::BGSObjectInstance
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(BGSObjectInstance* apInstance, TESForm* apObject, TBO_InstanceData* apData);
+void BGSObjectInstance_ctor_TESForm(BGSObjectInstance* apInstance, TESForm* apObject, TBO_InstanceData* apData);
 
 // ActorEquipManager::EquipObject
 bool ActorEquipManager_EquipObject(void* apManager, Actor* apActor, BGSObjectInstance* apInstance, int aiStackID,
@@ -232,10 +232,10 @@ bool ActorEquipManager_EquipObject(void* apManager, Actor* apActor, BGSObjectIns
 bool PowerArmor_IsPowerArmorBattery(TESForm* apObject);
 
 // `anonymous namespace'::HandleBatteryAddedToEnteringActor
-void HandleBatteryAddedToEnteringActor_PowerArmor(TESForm* apObject, ExtraDataList* apExtra);
+void HandleBatteryAddedToEnteringActor(TESForm* apObject, ExtraDataList* apExtra);
 
 // <lambda_0c015b9e2f523639f2e2c4146b6bb570>::operator()
-int lambda_0c015b9e_operator_call(const BatteryTransfer& arTransfer, const CALCED_OBJECT& arObject);
+int PowerArmor_lambda_0c015b9e_operator_call(const BatteryTransfer& arTransfer, const CALCED_OBJECT& arObject);
 
 // ---- the container ----
 
@@ -297,7 +297,7 @@ unsigned int TESContainer::ForEachContainerObject(const ContainerWalkFunc& arFun
             CalcedObjectIterator* p = &it;
             for (; *p != last; ++*p)
             {
-                if (lambda_0c015b9e_operator_call(arTransfer, **p) != 1)
+                if (PowerArmor_lambda_0c015b9e_operator_call(arTransfer, **p) != 1)
                     break;
             }
 
@@ -318,8 +318,8 @@ unsigned int TESContainer::ForEachContainerObject(const ContainerWalkFunc& arFun
             TESObjectREFR_AddInventoryItem(arFunc.arWearer, pEntry->pObj, aspExtra, 1u, nullptr, nullptr, nullptr);
 
             BGSObjectInstance instance;
-            BGSObjectInstance_ctor_TESForm_TBO_InstanceData(&instance, pEntry->pObj, nullptr);
-            ActorEquipManager_EquipObject(reinterpret_cast<void*>(BSTSingletonSDMBase_pinstanceS_71), arFunc.arWearer, &instance, 0, 1u, nullptr,
+            BGSObjectInstance_ctor_TESForm(&instance, pEntry->pObj, nullptr);
+            ActorEquipManager_EquipObject(reinterpret_cast<void*>(BSTSingletonSDMBase_pinstanceS_ActorEquipManager), arFunc.arWearer, &instance, 0, 1u, nullptr,
                 false, false, false, false, false);
 
             TBO_InstanceData* pInstanceData = instance.spInstanceData;
@@ -328,7 +328,7 @@ unsigned int TESContainer::ForEachContainerObject(const ContainerWalkFunc& arFun
         }
         else if (PowerArmor_IsPowerArmorBattery(pEntry->pObj) && *arFunc.uibatteryCount == 0)
         {
-            HandleBatteryAddedToEnteringActor_PowerArmor(pEntry->pObj, arFunc.spnewArmorExtra);
+            HandleBatteryAddedToEnteringActor(pEntry->pObj, arFunc.spnewArmorExtra);
             ++*arFunc.uibatteryCount;
         }
     }

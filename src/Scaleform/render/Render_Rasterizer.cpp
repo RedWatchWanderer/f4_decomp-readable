@@ -139,7 +139,7 @@ Scaleform::Render::Rasterizer::Rasterizer(Scaleform::MemoryHeap* heap)
 // @f4 0x142452170
 namespace ns_Scaleform_Render_Rasterizer_scalar_deleting_dtor {
 extern "C" void Scaleform_Render_LinearHeap_ClearAndRelease(void* self);
-extern "C" void operator_delete_void(void* ptr);
+extern "C" void operator_delete_BGSAIWorldLocation(void* ptr);
 extern "C" void* Scaleform_Render_TessBase_vftable;
 
 struct Cls {
@@ -152,7 +152,7 @@ extern "C" Cls* Scaleform_Render_Rasterizer_scalar_deleting_dtor(Cls* self, uint
     Scaleform_Render_LinearHeap_ClearAndRelease(reinterpret_cast<uint8_t*>(self) + 8);
     self->vtable = &Scaleform_Render_TessBase_vftable;
     if (flags & 1) {
-        operator_delete_void(self);
+        operator_delete_BGSAIWorldLocation(self);
     }
     return self;
 }
@@ -429,16 +429,16 @@ void* Scaleform_Alg_ArrayAdaptor_Scaleform_Render_Rasterizer_Cell_GetSize(UnkObj
 }   // namespace ns_Scaleform_Alg_ArrayAdaptor_Scaleform_Render_Rasterizer_Cell_GetSize
 
 // @f4 0x1424523a0
-namespace ns_Scaleform_Render_ArrayPaged_GetSize_Render_Rasterizer {
+namespace ns_Scaleform_Render_ArrayPaged_GetSize_Rasterizer {
 struct UnkObject {
     uint64_t unk00;
     void* unk08;
 };
 
-void* Scaleform_Render_ArrayPaged_GetSize_Render_Rasterizer(UnkObject* self) {
+void* Scaleform_Render_ArrayPaged_GetSize_Rasterizer(UnkObject* self) {
     return self->unk08;
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_GetSize_Render_Rasterizer
+}   // namespace ns_Scaleform_Render_ArrayPaged_GetSize_Rasterizer
 
 // @f4 0x1424523b0
 namespace ns_Scaleform_Render_Rasterizer_GetTrianglesI16 {
@@ -531,7 +531,7 @@ extern "C" void Scaleform_Render_Rasterizer_MoveTo(Scaleform_Render_Rasterizer_M
 }   // namespace ns_Scaleform_Render_Rasterizer_MoveTo
 
 // @f4 0x1424524a0
-namespace ns_Scaleform_Render_ArrayPaged_PushBack_Scaleform_Render_Rasterizer_Cell {
+namespace ns_Scaleform_Render_ArrayPaged_PushBack_Rasterizer {
 struct Element
 {
     uint32_t fields[4];
@@ -546,21 +546,21 @@ struct Object
     Element** blocks;
 };
 
-void Scaleform_Render_ArrayPaged_allocPage_Render_Rasterizer(Object* object, uint64_t blockIndex);
+void Scaleform_Render_ArrayPaged_allocPage_Rasterizer(Object* object, uint64_t blockIndex);
 
-void Scaleform_Render_ArrayPaged_PushBack_Scaleform_Render_Rasterizer_Cell(Object* object, const Element* value)
+void Scaleform_Render_ArrayPaged_PushBack_Rasterizer(Object* object, const Element* value)
 {
     uint64_t blockIndex = object->count >> 4;
     if (blockIndex >= object->capacity)
     {
-        Scaleform_Render_ArrayPaged_allocPage_Render_Rasterizer(object, blockIndex);
+        Scaleform_Render_ArrayPaged_allocPage_Rasterizer(object, blockIndex);
     }
     uint32_t slot = (uint32_t)object->count & 0xf;
     Element* block = object->blocks[blockIndex];
     block[slot] = *value;
     ++object->count;
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_Scaleform_Render_Rasterizer_Cell
+}   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_Rasterizer
 
 // @f4 0x142452510
 namespace ns_Scaleform_Render_ArrayUnsafe_Scaleform_Render_Rasterizer_Cell_Resize {
@@ -1211,7 +1211,7 @@ void Scaleform_Render_ArrayUnsafe_Scaleform_Render_Rasterizer_SortedY_Zero(Targe
 }   // namespace ns_Scaleform_Render_ArrayUnsafe_Scaleform_Render_Rasterizer_SortedY_Zero
 
 // @f4 0x142452c60
-namespace ns_Scaleform_Render_ArrayPaged_allocPage_Render_Rasterizer {
+namespace ns_Scaleform_Render_ArrayPaged_allocPage_Rasterizer {
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
 // src: REASONED allocates or grows the arena-backed pointer table and installs the allocated block at the requested index.
@@ -1231,7 +1231,7 @@ void InsertArenaPointerTableBlockOfSize100(uintptr_t* fields, size_t index) {
     reinterpret_cast<void**>(fields[4])[index] = entry;
     ++fields[2];
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_Render_Rasterizer
+}   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_Rasterizer
 
 // @f4 0x142452d90
 namespace ns_Scaleform_Render_Rasterizer_cellXLess {
@@ -1242,7 +1242,7 @@ bool Scaleform_Render_Rasterizer_cellXLess(const int* left, const int* right)
 }   // namespace ns_Scaleform_Render_Rasterizer_cellXLess
 
 // @f4 0x142452da0
-namespace ns_Scaleform_Render_ArrayPaged_dataPtr_Render_Rasterizer {
+namespace ns_Scaleform_Render_ArrayPaged_dataPtr_Rasterizer {
 struct Element
 {
     uint8_t unknown000[0x10];
@@ -1257,20 +1257,20 @@ struct Object
     Element** blocks;
 };
 
-void Scaleform_Render_ArrayPaged_allocPage_Render_Rasterizer(Object* object, uint64_t blockIndex);
+void Scaleform_Render_ArrayPaged_allocPage_Rasterizer(Object* object, uint64_t blockIndex);
 
-Element* Scaleform_Render_ArrayPaged_dataPtr_Render_Rasterizer(Object* object)
+Element* Scaleform_Render_ArrayPaged_dataPtr_Rasterizer(Object* object)
 {
     uint64_t blockIndex = object->count >> 4;
     if (blockIndex >= object->blockCount)
     {
-        Scaleform_Render_ArrayPaged_allocPage_Render_Rasterizer(object, blockIndex);
+        Scaleform_Render_ArrayPaged_allocPage_Rasterizer(object, blockIndex);
     }
     uint32_t slot = (uint32_t)object->count & 0xf;
     Element* block = object->blocks[blockIndex];
     return &block[slot];
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_dataPtr_Render_Rasterizer
+}   // namespace ns_Scaleform_Render_ArrayPaged_dataPtr_Rasterizer
 
 // @f4 0x142452de0
 namespace ns_Scaleform_Render_Rasterizer_horLine {
@@ -1282,7 +1282,7 @@ struct RasterizerCell
     int Area;
 };
 
-void Scaleform_Render_ArrayPaged_PushBack_Scaleform_Render_Rasterizer_Cell(void* cells, RasterizerCell* cell);
+void Scaleform_Render_ArrayPaged_PushBack_Rasterizer(void* cells, RasterizerCell* cell);
 
 struct Rasterizer
 {
@@ -1296,7 +1296,7 @@ struct Rasterizer
         {
             if (CurrCell.Area | CurrCell.Cover)
             {
-                Scaleform_Render_ArrayPaged_PushBack_Scaleform_Render_Rasterizer_Cell(Cells, &CurrCell);
+                Scaleform_Render_ArrayPaged_PushBack_Rasterizer(Cells, &CurrCell);
             }
             CurrCell.x = cellX;
             CurrCell.y = cellY;
@@ -1418,7 +1418,7 @@ struct CellStorage
     uint8_t unk00[0x58];
 };
 
-void Scaleform_Render_ArrayPaged_PushBack_Scaleform_Render_Rasterizer_Cell(CellStorage* storage, RasterCell* cell);
+void Scaleform_Render_ArrayPaged_PushBack_Rasterizer(CellStorage* storage, RasterCell* cell);
 
 class CellRasterizer
 {
@@ -1461,7 +1461,7 @@ void CellRasterizer::Scaleform_Render_Rasterizer_line(int32_t x1, int32_t y1, in
 
         if (current.cover | current.area)
 
-            Scaleform_Render_ArrayPaged_PushBack_Scaleform_Render_Rasterizer_Cell(&storage, &current);
+            Scaleform_Render_ArrayPaged_PushBack_Rasterizer(&storage, &current);
 
         current.x = ex1;
 
@@ -1497,7 +1497,7 @@ void CellRasterizer::Scaleform_Render_Rasterizer_line(int32_t x1, int32_t y1, in
         ey1 += incr;
         if ((current.x - (ex)) | (current.y - ey1)) {
             if (current.cover | current.area)
-                Scaleform_Render_ArrayPaged_PushBack_Scaleform_Render_Rasterizer_Cell(&storage, &current);
+                Scaleform_Render_ArrayPaged_PushBack_Rasterizer(&storage, &current);
             current.x = ex;
             current.y = ey1;
             current.cover = 0;
@@ -1512,7 +1512,7 @@ void CellRasterizer::Scaleform_Render_Rasterizer_line(int32_t x1, int32_t y1, in
             ey1 += incr;
             if ((current.x - (ex)) | (current.y - ey1)) {
                 if (current.cover | current.area)
-                    Scaleform_Render_ArrayPaged_PushBack_Scaleform_Render_Rasterizer_Cell(&storage, &current);
+                    Scaleform_Render_ArrayPaged_PushBack_Rasterizer(&storage, &current);
                 current.x = ex;
                 current.y = ey1;
                 current.cover = 0;
@@ -1549,7 +1549,7 @@ void CellRasterizer::Scaleform_Render_Rasterizer_line(int32_t x1, int32_t y1, in
     ey1 += incr;
     if ((current.x - (x_from >> 8)) | (current.y - ey1)) {
         if (current.cover | current.area)
-            Scaleform_Render_ArrayPaged_PushBack_Scaleform_Render_Rasterizer_Cell(&storage, &current);
+            Scaleform_Render_ArrayPaged_PushBack_Rasterizer(&storage, &current);
         current.x = x_from >> 8;
         current.y = ey1;
         current.cover = 0;
@@ -1582,7 +1582,7 @@ void CellRasterizer::Scaleform_Render_Rasterizer_line(int32_t x1, int32_t y1, in
             ey1 += incr;
             if ((current.x - (x_from >> 8)) | (current.y - ey1)) {
                 if (current.cover | current.area)
-                    Scaleform_Render_ArrayPaged_PushBack_Scaleform_Render_Rasterizer_Cell(&storage, &current);
+                    Scaleform_Render_ArrayPaged_PushBack_Rasterizer(&storage, &current);
                 current.x = x_from >> 8;
                 current.y = ey1;
                 current.cover = 0;
@@ -1611,14 +1611,14 @@ struct Obj
     void Scaleform_Render_Rasterizer_setCurrCell(uint32_t newA, uint32_t newB);
 };
 
-void Scaleform_Render_ArrayPaged_PushBack_Scaleform_Render_Rasterizer_Cell(Sub* sub, uint32_t* key);
+void Scaleform_Render_ArrayPaged_PushBack_Rasterizer(Sub* sub, uint32_t* key);
 
 void Obj::Scaleform_Render_Rasterizer_setCurrCell(uint32_t newA, uint32_t newB)
 {
     if ((a - newA) | (b - newB))
     {
         if (c0 | c1)
-            Scaleform_Render_ArrayPaged_PushBack_Scaleform_Render_Rasterizer_Cell(&sub, &a);
+            Scaleform_Render_ArrayPaged_PushBack_Rasterizer(&sub, &a);
         a = newA;
         b = newB;
         c0 = 0;

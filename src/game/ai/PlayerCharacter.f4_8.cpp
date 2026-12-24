@@ -8,12 +8,12 @@
 
 // @f4 0x140eaff80
 namespace ns_PlayerCharacter_DestroyMouseSprings {
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
 struct MemoryContext {
   unsigned previous;
-  MemoryContext(unsigned context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  MemoryContext(unsigned context) : previous(etMemContextS) { etMemContextS = context; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 struct hknpBodyId {
   unsigned value;
@@ -136,9 +136,9 @@ struct GlobalEvents {
   char eventState[16];
   char shutdown;
 };
-extern GlobalEvents *BSTSingletonSDMBase_pinstanceS_8;
-extern EventSource *BSTSingletonSDMBase_pinstanceS_47;
-extern EventSource BSTSingletonSDMOpStaticBuffer_cBuffer_5;
+extern GlobalEvents *BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern EventSource *BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent;
+extern EventSource BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PickRefStateChangedEvent;
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
 extern void PlayerCharacter_RemovePlayerAction(PlayerCharacter *, int, TESObjectREFR *) throw();
 extern bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const unsigned &, RefPtr &) throw();
@@ -148,9 +148,9 @@ extern void BSTEventSource_PickRefStateChangedEvent_Notify(void *, const PickRef
 extern void Actor_ForceUpdateCachedMovementType(PlayerCharacter *) throw();
 
 inline void NotifyPickChanged(const PickRefStateChangedEvent &event) {
-  if (!BSTSingletonSDMBase_pinstanceS_47)
-    BSTSingletonSDMBase_pinstanceS_47 = BSTGlobalEvent_EventSource_PickRefStateChangedEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_5, &BSTSingletonSDMBase_pinstanceS_8->shutdown);
-  BSTEventSource_PickRefStateChangedEvent_Notify(&BSTSingletonSDMBase_pinstanceS_47->listeners, event);
+  if (!BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent)
+    BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent = BSTGlobalEvent_EventSource_PickRefStateChangedEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PickRefStateChangedEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->shutdown);
+  BSTEventSource_PickRefStateChangedEvent_Notify(&BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent->listeners, event);
 }
 // src: PC_PDB_2019 0x140eaff80
 void PlayerCharacter::DestroyMouseSprings() {

@@ -9,7 +9,7 @@ inline void operator delete(void* apPtr)
     MemoryManager::Instance().Deallocate(apPtr, false);
 }
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 
 class BSFixedString
 {
@@ -27,14 +27,14 @@ public:
 extern unsigned int BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
 void atexit_BSFixedString_QEmptyString_empty();
-extern const char string_2[];
+extern const char str_empty[];
 inline void* operator new(size_t, BSFixedString* p) throw() { return p; }
 inline const BSFixedString& BSShaderDataEmptyPath() throw()
 {
     if (!(BSFixedString_QEmptyString_local_static_guard & 1))
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        new (&BSFixedString_QEmptyString_empty) BSFixedString(string_2);
+        new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
         atexit(atexit_BSFixedString_QEmptyString_empty);
     }
     return BSFixedString_QEmptyString_empty;
@@ -42,12 +42,12 @@ inline const BSFixedString& BSShaderDataEmptyPath() throw()
 
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...) throw();
 
-extern const char string_3271[];
-extern const char string_3272[];
-extern const char string_3274[];
-extern const char string_3273[];
+extern const char str_s_does_not_have_a_property_named_s[];
+extern const char str_Property_s_on_object_s_is_read_only_cann[];
+extern const char str_Cannot_set_property_s_on_a_None_object[];
+extern const char str_The_type_of_property_s_on_object_s_does_2[];
 extern const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_5b5da570_vftable[];
-extern const void* const std_Func_impl_vftable_198[];
+extern const void* const std_Func_impl_vftable_lambda_b16391e4[];
 
 namespace BSScript
 {
@@ -83,7 +83,7 @@ public:
             pPtr = p;
         }
     }
-    void Attach_142734970(T* p) throw()
+    void Attach(T* p) throw()
     {
         if (p)
         {
@@ -151,8 +151,8 @@ namespace BSScript
         virtual ~IStackCallbackFunctor() throw();
         virtual void v01();
         virtual void v02();
-        virtual void OnBegin_142734970() throw();
-        virtual void OnEnd_142734970() throw();
+        virtual void OnBegin() throw();
+        virtual void OnEnd() throw();
 
         long refCount;
     };
@@ -280,30 +280,30 @@ namespace BSScript
         };
     }
 
-    struct ConstPropLambda_142734970
+    struct ConstPropLambda
     {
         const char* asPropName;
         const BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount>* pkactualObjType;
     };
 
-    class __declspec(novtable) CachedErrorMessageBase_142734970 : public ICachedErrorMessage
+    class __declspec(novtable) CachedErrorMessageBase : public ICachedErrorMessage
     {
     public:
-        explicit CachedErrorMessageBase_142734970(const void* const* apVftable) throw()
+        explicit CachedErrorMessageBase(const void* const* apVftable) throw()
         {
             *(const void* const**)this = apVftable;
         }
     };
 
-    class __declspec(novtable) ConstPropCachedError_142734970 : public CachedErrorMessageBase_142734970
+    class __declspec(novtable) ConstPropCachedError : public CachedErrorMessageBase
     {
     public:
-        explicit ConstPropCachedError_142734970(const ConstPropLambda_142734970& arFunctor) throw()
-            : CachedErrorMessageBase_142734970(BSScript_Internal_CachedErrorMessageImpl_lambda_5b5da570_vftable), rFunctor(arFunctor)
+        explicit ConstPropCachedError(const ConstPropLambda& arFunctor) throw()
+            : CachedErrorMessageBase(BSScript_Internal_CachedErrorMessageImpl_lambda_5b5da570_vftable), rFunctor(arFunctor)
         {
         }
 
-        const ConstPropLambda_142734970& rFunctor;
+        const ConstPropLambda& rFunctor;
         BSFixedString sCachedValue;
     };
 
@@ -317,15 +317,15 @@ namespace BSScript
             kError
         };
 
-        void PostError_142734970(char* message, Severity severity)
+        void PostError(char* message, Severity severity)
         {
             Internal::CachedErrorMessageImpl<char*> cached(message);
             PostCachedError(cached, severity);
         }
 
-        void PostConstError_142734970(const ConstPropLambda_142734970& f, Severity severity)
+        void PostConstError(const ConstPropLambda& f, Severity severity)
         {
-            ConstPropCachedError_142734970 cached(f);
+            ConstPropCachedError cached(f);
             PostCachedError(cached, severity);
         }
 
@@ -333,7 +333,7 @@ namespace BSScript
         void PostCachedError(const ICachedErrorMessage& message, Severity severity) throw();
     };
 
-    struct FuncImplBase_142734970
+    struct FuncImplBase
     {
         virtual void v00();
         virtual void v01();
@@ -342,19 +342,19 @@ namespace BSScript
         virtual void DeleteThis(bool deallocate) throw();
     };
 
-    class SetVarFunction_142734970
+    class SetVarFunction
     {
     public:
-        SetVarFunction_142734970(Variable& arVar) throw()
+        SetVarFunction(Variable& arVar) throw()
         {
-            pVftable = std_Func_impl_vftable_198;
+            pVftable = std_Func_impl_vftable_lambda_b16391e4;
             pVar = &arVar;
-            pImpl = reinterpret_cast<FuncImplBase_142734970*>(this);
+            pImpl = reinterpret_cast<FuncImplBase*>(this);
         }
-        ~SetVarFunction_142734970() throw()
+        ~SetVarFunction() throw()
         {
             if (pImpl)
-                pImpl->DeleteThis(pImpl != reinterpret_cast<FuncImplBase_142734970*>(this));
+                pImpl->DeleteThis(pImpl != reinterpret_cast<FuncImplBase*>(this));
         }
         operator const BSTThreadScrapFunction<bool(BSScrapArray<Variable>&)>&() const throw()
         {
@@ -364,37 +364,37 @@ namespace BSScript
         const void* const* pVftable;
         Variable* pVar;
         void* pPad;
-        FuncImplBase_142734970* pImpl;
+        FuncImplBase* pImpl;
     };
 
     namespace Internal
     {
-        class AutoMemoryContext_142734970
+        class AutoMemoryContext
         {
         public:
-            AutoMemoryContext_142734970(unsigned int context) throw() : previous(etMemContextS_2)
+            AutoMemoryContext(unsigned int context) throw() : previous(etMemContextS)
             {
-                etMemContextS_2 = context;
+                etMemContextS = context;
             }
-            ~AutoMemoryContext_142734970() throw() { etMemContextS_2 = previous; }
+            ~AutoMemoryContext() throw() { etMemContextS = previous; }
 
             unsigned int previous;
         };
 
-        class AutoDispatch_142734970
+        class AutoDispatch
         {
         public:
-            AutoDispatch_142734970(
+            AutoDispatch(
                 const BSTSmartPointer<IStackCallbackFunctor, BSTSmartPointerIntrusiveRefCount>& c) throw()
                 : callback(c)
             {
                 if (callback.pPtr)
-                    callback.pPtr->OnBegin_142734970();
+                    callback.pPtr->OnBegin();
             }
-            ~AutoDispatch_142734970() throw()
+            ~AutoDispatch() throw()
             {
                 if (callback.pPtr)
-                    callback.pPtr->OnEnd_142734970();
+                    callback.pPtr->OnEnd();
             }
 
             BSTSmartPointer<IStackCallbackFunctor, BSTSmartPointerIntrusiveRefCount> callback;
@@ -438,36 +438,36 @@ bool BSScript::Internal::VirtualMachine::SetPropertyValue(
     const Variable& akNewValue,
     const BSTSmartPointer<IStackCallbackFunctor, BSTSmartPointerIntrusiveRefCount>& aspCallback)
 {
-    AutoMemoryContext_142734970 memoryContext(0x12);
-    AutoDispatch_142734970 autoDispatch(aspCallback);
+    AutoMemoryContext memoryContext(0x12);
+    AutoDispatch autoDispatch(aspCallback);
     bool result = false;
     struct Z0 { ~Z0() {} };
     if (apSelf.pPtr)
     {
         (void)(apSelf.pPtr ? Z0() : Z0());
         BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> kactualObjType;
-        kactualObjType.Attach_142734970(apSelf.pPtr->type);
+        kactualObjType.Attach(apSelf.pPtr->type);
         PropertyTypeInfo kpropInfo;
         BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> pobjType;
         BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount>* apObj[1] = { &pobjType };
         if (!GetProperty(kactualObjType, asPropName, *apObj[0], kpropInfo))
         {
             char serrorText[1024];
-            FormatTextBuffer(serrorText, sizeof(serrorText), string_3271,
+            FormatTextBuffer(serrorText, sizeof(serrorText), str_s_does_not_have_a_property_named_s,
                 kactualObjType.pPtr->name.QString(), asPropName);
-            errorLogger.PostError_142734970(serrorText, ErrorLogger::kError);
+            errorLogger.PostError(serrorText, ErrorLogger::kError);
         }
         else if (kpropInfo.mode == 1)
         {
             char serrorText[1024];
-            FormatTextBuffer(serrorText, sizeof(serrorText), string_3272, asPropName,
+            FormatTextBuffer(serrorText, sizeof(serrorText), str_Property_s_on_object_s_is_read_only_cann, asPropName,
                 kactualObjType.pPtr->name.QString());
-            errorLogger.PostError_142734970(serrorText, ErrorLogger::kError);
+            errorLogger.PostError(serrorText, ErrorLogger::kError);
         }
         else if (kpropInfo.autoVarIndex != 0xFFFFFFFFu && pobjType.pPtr->GetVariableIsConst(kpropInfo.autoVarIndex, true))
         {
-            ConstPropLambda_142734970 kLambda = { asPropName, &kactualObjType };
-            errorLogger.PostConstError_142734970(kLambda, ErrorLogger::kError);
+            ConstPropLambda kLambda = { asPropName, &kactualObjType };
+            errorLogger.PostConstError(kLambda, ErrorLogger::kError);
         }
         else
         {
@@ -488,23 +488,23 @@ bool BSScript::Internal::VirtualMachine::SetPropertyValue(
             }
             if (bOK)
             {
-                result = DispatchPropCallImpl(false, apSelf, BSFixedString(asPropName), SetVarFunction_142734970(ksetVar), aspCallback);
+                result = DispatchPropCallImpl(false, apSelf, BSFixedString(asPropName), SetVarFunction(ksetVar), aspCallback);
             }
             else
             {
                 char serrorText[1024];
-                FormatTextBuffer(serrorText, sizeof(serrorText), string_3273, asPropName,
+                FormatTextBuffer(serrorText, sizeof(serrorText), str_The_type_of_property_s_on_object_s_does_2, asPropName,
                     kactualObjType.pPtr->name.QString());
-                errorLogger.PostError_142734970(serrorText, ErrorLogger::kError);
+                errorLogger.PostError(serrorText, ErrorLogger::kError);
             }
         }
     }
     else
     {
         char serrorText[1024];
-        FormatTextBuffer(serrorText, sizeof(serrorText), string_3274,
+        FormatTextBuffer(serrorText, sizeof(serrorText), str_Cannot_set_property_s_on_a_None_object,
             asPropName);
-        errorLogger.PostError_142734970(serrorText, ErrorLogger::kError);
+        errorLogger.PostError(serrorText, ErrorLogger::kError);
     }
     return result;
 }

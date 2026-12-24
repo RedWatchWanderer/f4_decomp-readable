@@ -148,8 +148,8 @@ struct Handle {
 
 extern void AIProcess_RemoveQueuedItem(AIProcess* self, TESBoundObject* apObject, unsigned int auiStackIndex);
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock* self);
-extern bool BGSInventoryItem_IsEquipped_u_int(BGSInventoryItem const* self, unsigned int auiStackID);
-extern int TESObjectREFR_IsObjectStackEquippedFunctor_operator_call_BGSInventoryItem(void* self, BGSInventoryItem const& arEquippedItem);
+extern bool BGSInventoryItem_IsEquipped_uint(BGSInventoryItem const* self, unsigned int auiStackID);
+extern int TESObjectREFR_IsObjectStackEquippedFunctor_operator_call(void* self, BGSInventoryItem const& arEquippedItem);
 extern void BSReadWriteLock_UnlockRead(BSReadWriteLock* self);
 extern unsigned int AIProcess_GetCurrentAmmoCount(AIProcess const* self, BGSEquipIndex aEquipIndex);
 extern bool ActorEquipManager_UnequipObject(ActorEquipManager* self, Actor* apActor, BGSObjectInstance const& arObject, unsigned int auiNumber, BGSEquipSlot const* apSlot, unsigned int auiStackID, bool abQueueEquip, bool abForceEquip, bool abPlaySounds, bool abApplyNow, BGSEquipSlot const* apSlotBeingReplaced);
@@ -176,8 +176,8 @@ extern void BSTArrayBase_dtor(BSTArrayBase* self);
 
 extern ObjectRefHandle BSUntypedPointerHandle_21_5_hNull;
 extern BGSEquipIndex BGSEquipIndex_INVALID;
-extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_71;
-extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_49;
+extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
+extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 extern TESObjectREFR* pPlayer_2;
 extern Actor* TESObjectREFR_pPlayerRefr;
 extern SettingT<GameSettingCollection> fValueofItemForNoOwnership;
@@ -342,7 +342,7 @@ struct RemoveItemData {
 
 struct IsObjectStackEquippedFunctor {
     IsObjectStackEquippedFunctor(TESBoundObject* apObject) : uiStackID(0), bEquipped(false) { pObject = apObject; }
-    int operator()(const BGSInventoryItem& arItem) { return TESObjectREFR_IsObjectStackEquippedFunctor_operator_call_BGSInventoryItem(this, arItem); }
+    int operator()(const BGSInventoryItem& arItem) { return TESObjectREFR_IsObjectStackEquippedFunctor_operator_call(this, arItem); }
     TESBoundObject* pObject;
     unsigned int uiStackID;
     bool bEquipped;
@@ -401,7 +401,7 @@ public:
             BGSInventoryList::Iterator iter = pList->begin();
             BGSInventoryList::Iterator last = pList->end();
             for (; iter != last; ++iter) {
-                if (BGSInventoryItem_IsEquipped_u_int(&*iter, 0)) {
+                if (BGSInventoryItem_IsEquipped_uint(&*iter, 0)) {
                     if (arFunctor(*iter) != 1)
                         break;
                 }
@@ -490,7 +490,7 @@ ObjectRefHandle Actor::DropObject(const BGSObjectInstance& arObject, SmallUIntAr
         if (func.bEquipped) {
             equipIndex = arObject.pObject->cFormType == FORM_WEAP ? GetWeaponEquipIndex(arObject) : BGSEquipIndex_INVALID;
             uiAmmoCount = equipIndex.IsValid() ? GetCurrentAmmoCount(equipIndex) : 0;
-            ActorEquipManager_UnequipObject(BSTSingletonSDMBase_pinstanceS_71, this, arObject, aiNumber, 0, 0xffffffffu, false, false, true, false, 0);
+            ActorEquipManager_UnequipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, this, arObject, aiNumber, 0, 0xffffffffu, false, false, true, false, 0);
         }
     }
     TESObjectCELL* pcell = pParentCell;
@@ -511,7 +511,7 @@ ObjectRefHandle Actor::DropObject(const BGSObjectInstance& arObject, SmallUIntAr
         if (pownerCell && TESObjectCELL_GetOwner(pownerCell)) {
             TESBoundObject* pobject = static_cast<TESBoundObject*>(arObject.pObject);
             InventoryInterface::Handle hitem(GetHandle(), pobject);
-            const TBO_InstanceData* pinstanceData = BGSInventoryInterface_GetInstanceData(BSTSingletonSDMBase_pinstanceS_49, hitem.id, 0);
+            const TBO_InstanceData* pinstanceData = BGSInventoryInterface_GetInstanceData(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, hitem.id, 0);
             float fmaxValue = fValueofItemForNoOwnership.uValue.f;
             if (!(static_cast<float>(TESValueForm_GetFormValue(arObject.pObject, pinstanceData)) > fmaxValue))
                 TESObjectREFR_SetItemOwnership(this, static_cast<TESBoundObject*>(arObject.pObject), 0, pPlayer_2->pObjectReference);
@@ -537,7 +537,7 @@ ObjectRefHandle Actor::DropObject(const BGSObjectInstance& arObject, SmallUIntAr
         switch (pobject->GetFormType()) {
         case FORM_WEAP: {
             InventoryInterface::Handle hitem(GetHandle(), pobject);
-            const TESObjectWEAP_InstanceData* pinstanceData = static_cast<const TESObjectWEAP_InstanceData*>(BGSInventoryInterface_GetInstanceData(BSTSingletonSDMBase_pinstanceS_49, hitem.id, 0));
+            const TESObjectWEAP_InstanceData* pinstanceData = static_cast<const TESObjectWEAP_InstanceData*>(BGSInventoryInterface_GetInstanceData(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, hitem.id, 0));
             bool bfound = false;
             if (pinstanceData) {
                 ActorFlagFunctor functor = { this, &bfound };
@@ -546,7 +546,7 @@ ObjectRefHandle Actor::DropObject(const BGSObjectInstance& arObject, SmallUIntAr
             if (!IsInCombat()) {
                 BGSObjectInstanceT<TESObjectWEAP> bestWeapon = GetBestWeapon(COMBAT_WEAPON_TYPE_ANY, WEAPON_TYPE_NONE, false, 0);
                 if (bestWeapon.pObject) {
-                    ActorEquipManager* pequipManager = BSTSingletonSDMBase_pinstanceS_71;
+                    ActorEquipManager* pequipManager = BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
                     ActorEquipManager_EquipObject(pequipManager, this, bestWeapon, TESObjectREFR_GetInventoryItemStack(this, bestWeapon), 1, 0, false, false, true, false, false);
                 }
             }
@@ -554,7 +554,7 @@ ObjectRefHandle Actor::DropObject(const BGSObjectInstance& arObject, SmallUIntAr
         }
         case FORM_ARMO: {
             InventoryInterface::Handle hitem(GetHandle(), pobject);
-            const TESObjectARMO_InstanceData* pinstanceData = static_cast<const TESObjectARMO_InstanceData*>(BGSInventoryInterface_GetInstanceData(BSTSingletonSDMBase_pinstanceS_49, hitem.id, 0));
+            const TESObjectARMO_InstanceData* pinstanceData = static_cast<const TESObjectARMO_InstanceData*>(BGSInventoryInterface_GetInstanceData(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, hitem.id, 0));
             bool bfound = false;
             if (pinstanceData) {
                 ActorFlagFunctor functor = { this, &bfound };

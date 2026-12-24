@@ -56,7 +56,7 @@ namespace Workshop
 
 struct lambda_f900566ad1640050df7fcc79fa00cf16;
 
-BSContainer::ForEachResult lambda_f900566a_operator_call(
+BSContainer::ForEachResult WorkshopMenu_lambda_f900566a_operator_call(
     const lambda_f900566ad1640050df7fcc79fa00cf16& arFunc,
     TESForm* apForm,
     unsigned short ausRow,
@@ -97,10 +97,10 @@ class TESDataHandler
 {
 public:
     template <typename T>
-    void ForEachFormOfType_140bfc7d0(ENUM_FORM_ID aFormType, const T& arFunc);
+    void ForEachFormOfType(ENUM_FORM_ID aFormType, const T& arFunc);
 };
 
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 inline bool IsFormDeleted(const TESForm* apForm)
 {
@@ -135,12 +135,12 @@ BSContainer::ForEachResult lambda_d1ab9ddcb7088005ab87464afe58528c::operator()(T
                 {
                     TESForm* pItemForm = static_cast<BGSListForm*>(pobj->pCreatedItem)->GetItemAtIndex(0);
                     bool hasArtObj = false;
-                    BSTSingletonSDMBase_pinstanceS_17->ForEachFormOfType_140bfc7d0(
+                    BSTSingletonSDMBase_pinstanceS_TESDataHandler->ForEachFormOfType(
                         static_cast<ENUM_FORM_ID>(0x81),
                         lambda_364e9d120db458f83811d7eccd6fed47(pobj, hasArtObj, arForEachFunc, pThis, uiindex, uicolumn, abVisible));
                     if (!hasArtObj)
                     {
-                        lambda_f900566a_operator_call(
+                        WorkshopMenu_lambda_f900566a_operator_call(
                             arForEachFunc,
                             pItemForm,
                             static_cast<Workshop::WorkshopMenuNode**>(pThis->ChildA.QBuffer())[uiindex]->uiRow,
@@ -154,7 +154,7 @@ BSContainer::ForEachResult lambda_d1ab9ddcb7088005ab87464afe58528c::operator()(T
                     TESForm* pItemForm = (pnode->ChildA.size > 0 && static_cast<Workshop::WorkshopMenuNode**>(pnode->ChildA.QBuffer())[0]->pForm)
                         ? static_cast<Workshop::WorkshopMenuNode**>(pnode->ChildA.QBuffer())[0]->pForm
                         : pobj->pCreatedItem;
-                    lambda_f900566a_operator_call(
+                    WorkshopMenu_lambda_f900566a_operator_call(
                         arForEachFunc,
                         pItemForm,
                         static_cast<Workshop::WorkshopMenuNode**>(pThis->ChildA.QBuffer())[uiindex]->uiRow,

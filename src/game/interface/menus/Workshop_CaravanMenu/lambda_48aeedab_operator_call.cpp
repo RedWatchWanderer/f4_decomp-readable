@@ -245,12 +245,12 @@ namespace Workshop
 }
 
 // The menu-populating callback lambda of nsWS_Caravan that this lambda reaches through its capture.
-// Called via lambda_830a8caa_operator_call because the 1.10.163 caller passes the 8-byte pointer directly in r9.
+// Called via Workshop_CaravanMenu_lambda_830a8caa_operator_call because the 1.10.163 caller passes the 8-byte pointer directly in r9.
 // src: PC_PDB_2019 0x140c019b0
 class lambda_830a8caa0c7b4d97ea59150812389743
 {
 };
-bool lambda_830a8caa_operator_call(const lambda_830a8caa0c7b4d97ea59150812389743* apClosure, TESObjectREFR* apWorkshop, BGSLocation* apLocation, TESObjectREFR* apScriptRef);
+bool Workshop_CaravanMenu_lambda_830a8caa_operator_call(const lambda_830a8caa0c7b4d97ea59150812389743* apClosure, TESObjectREFR* apWorkshop, BGSLocation* apLocation, TESObjectREFR* apScriptRef);
 
 // The inner vassal-check lambda, written out as the closure the compiler generates (its captures and call operator,
 // bound by its map name). Its body is provided as a second body below because the compiler's interprocedural analysis
@@ -402,7 +402,7 @@ BSContainer::ForEachResult lambda_48aeedab92ba05d92af2b3787a010dd6::operator()(
                 }
 
                 if (pWorkshopLocation && bWorkshopValid)
-                    bContinue = lambda_830a8caa_operator_call(&arFunc, spownedWorkshop, pWorkshopLocation, spscriptNPCRef);
+                    bContinue = Workshop_CaravanMenu_lambda_830a8caa_operator_call(&arFunc, spownedWorkshop, pWorkshopLocation, spscriptNPCRef);
             }
         }
     }

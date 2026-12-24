@@ -8,7 +8,7 @@
 #include "Setting.h"
 
 // @f4 0x140391390
-namespace ns_CellLoaderTask_ctor_ExteriorCellLoader {
+namespace ns_CellLoaderTask_ctor_int {
 enum IO_TASK_PRIORITY : int;
 enum BS_TASK_STATE : int;
 
@@ -124,7 +124,7 @@ CellLoaderTask::CellLoaderTask(ExteriorCellLoader* loader, int x, int y, TESWorl
                                                   preloadRequest, priority);
     }
 }
-}   // namespace ns_CellLoaderTask_ctor_ExteriorCellLoader
+}   // namespace ns_CellLoaderTask_ctor_int
 
 // @f4 0x140391c10
 namespace ns_ExteriorCellLoader_CellIsQueued_TESObjectCELL {
@@ -548,7 +548,7 @@ void ExteriorCellLoader::GetQueuedCell(short aiCellX, short aiCellY, NiPointer<C
 }   // namespace ns_ExteriorCellLoader_GetQueuedCell
 
 // @f4 0x140391db0
-namespace ns_ExteriorCellLoader_QueueCellLoad_ExteriorCellLoader {
+namespace ns_ExteriorCellLoader_QueueCellLoad_TESObjectCELL {
 class ExteriorCellLoader;
 class TESObjectCELL;
 class TESWorldSpace;
@@ -662,13 +662,13 @@ public:
 protected:
     static void UpdateInitState(char *, unsigned int *);
 };
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 // src: PC_PDB_2019 AutoMemContext
 class AutoMemContext
 {
 public:
-    AutoMemContext(MEM_CONTEXT context) : iOldMemContext(etMemContextS_2) { etMemContextS_2 = context; }
-    ~AutoMemContext() { etMemContextS_2 = iOldMemContext; }
+    AutoMemContext(MEM_CONTEXT context) : iOldMemContext(etMemContextS) { etMemContextS = context; }
+    ~AutoMemContext() { etMemContextS = iOldMemContext; }
     MEM_CONTEXT iOldMemContext;
 };
 // src: PC_PDB_2019 CELL_LOAD_DATA
@@ -960,7 +960,7 @@ void ExteriorCellLoader::QueueCellLoad(TESObjectCELL *apInterior, TESWorldSpace 
         pIOManager_2->AddTask(sptask);
     }
 }
-}   // namespace ns_ExteriorCellLoader_QueueCellLoad_ExteriorCellLoader
+}   // namespace ns_ExteriorCellLoader_QueueCellLoad_TESObjectCELL
 
 // @f4 0x1403922a0
 namespace ns_ExteriorCellLoader_TryCancelTasks {
@@ -994,7 +994,7 @@ struct BSAutoLockWriteLockPolicy
 };
 
 // the thread-local iteration flag of ExteriorCellLoader.cpp (bExteriorCellIteration, src: PDB 1.10.155)
-extern __declspec(thread) bool bExteriorCellIteration_2;
+extern __declspec(thread) bool bExteriorCellIteration;
 
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
@@ -1348,7 +1348,7 @@ unsigned int ExteriorCellLoader::TryCancelTasks()
     BSTHashMap<unsigned int, NiPointer<CellLoaderTask>, BSTDefaultScatterTable>::Iterator iterEnd = QueuedCellMap.end();
     unsigned int uiRemainingCount = 0;
     NiPointer<CellLoaderTask> spTask;
-    bExteriorCellIteration_2 = true;
+    bExteriorCellIteration = true;
     for (; pIterCurr != iterEnd.pCurr;)
     {
         if (pIterCurr)
@@ -1364,7 +1364,7 @@ unsigned int ExteriorCellLoader::TryCancelTasks()
             ++uiRemainingCount;
         }
     }
-    bExteriorCellIteration_2 = false;
+    bExteriorCellIteration = false;
     return uiRemainingCount;
 }
 }   // namespace ns_ExteriorCellLoader_TryCancelTasks
@@ -1443,7 +1443,7 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned &aiCRC, unsigned auiData, unsigned aInitialValue);
 }
 extern IOManager *pIOManager_2;
-extern __declspec(thread) bool bExteriorCellIteration_2;
+extern __declspec(thread) bool bExteriorCellIteration;
 template <class T> class NiPointer {
 public:
   T *ptr;
@@ -1694,7 +1694,7 @@ void ExteriorCellLoader::WaitForTasks() {
       delayedremoveA.push_back(task);
   }
   BSWriteLockGuard guard(&MapLock);
-  bExteriorCellIteration_2 = true;
+  bExteriorCellIteration = true;
   for (TaskArena::const_iterator it = delayedremoveA.begin(),
                                  last = delayedremoveA.end();
        it != last; ++it) {
@@ -1702,13 +1702,13 @@ void ExteriorCellLoader::WaitForTasks() {
     task.ptr->Finalize();
     QueuedCellMap.Remove(task.ptr->Key());
   }
-  bExteriorCellIteration_2 = false;
+  bExteriorCellIteration = false;
 }
 }   // namespace ns_ExteriorCellLoader_WaitForTasks
 
 // @f4 0x140392af0
 namespace ns_ExteriorCellLoader_PostProcessCompletedTasks {
-extern __declspec(thread) bool bExteriorCellIteration_2;
+extern __declspec(thread) bool bExteriorCellIteration;
 
 namespace BSCRC32 {
     void GenerateCRC(unsigned int& auiCRC, unsigned int auiData, unsigned int auiSeed);
@@ -1952,7 +1952,7 @@ void ExteriorCellLoader::PostProcessCompletedTasks() {
     BSTScatterTable<unsigned int, NiPointer<CellLoaderTask> >::Iterator iter = QueuedCellMap.begin();
     BSTScatterTable<unsigned int, NiPointer<CellLoaderTask> >::Iterator kEnd = QueuedCellMap.end();
     NiPointer<CellLoaderTask> spTask;
-    bExteriorCellIteration_2 = true;
+    bExteriorCellIteration = true;
     while (iter != kEnd) {
         if (iter.pCurr) {
             spTask = iter.pCurr->value.m_pObject;
@@ -1969,13 +1969,13 @@ void ExteriorCellLoader::PostProcessCompletedTasks() {
             break;
         }
     }
-    bExteriorCellIteration_2 = false;
+    bExteriorCellIteration = false;
 }
 }   // namespace ns_ExteriorCellLoader_PostProcessCompletedTasks
 
 // @f4 0x140392da0
-namespace ns_ExteriorCellLoader_RemoveCell_short_short {
-extern __declspec(thread) bool bExteriorCellIteration_2;
+namespace ns_ExteriorCellLoader_RemoveCell_short {
+extern __declspec(thread) bool bExteriorCellIteration;
 
 class BSReadWriteLock {
 public:
@@ -2254,17 +2254,17 @@ public:
 // src: PC_PDB_2019 0x140392da0
 void ExteriorCellLoader::RemoveCell(short aiCellX, short aiCellY)
 {
-    if (!bExteriorCellIteration_2) {
+    if (!bExteriorCellIteration) {
         BSAutoWriteLock lock(MapLock);
         unsigned int ikey = (aiCellX << 16) | static_cast<unsigned short>(aiCellY);
         QueuedCellMap.RemoveAt(ikey);
     }
 }
-}   // namespace ns_ExteriorCellLoader_RemoveCell_short_short
+}   // namespace ns_ExteriorCellLoader_RemoveCell_short
 
 // @f4 0x140392e40
-namespace ns_ExteriorCellLoader_RemoveCell_u_int {
-extern __declspec(thread) bool bExteriorCellIteration_2;
+namespace ns_ExteriorCellLoader_RemoveCell_uint {
+extern __declspec(thread) bool bExteriorCellIteration;
 
 namespace BSCRC32 {
     void GenerateCRC(unsigned int&, unsigned int, unsigned int);
@@ -2373,11 +2373,11 @@ public:
 
 // src: PC_PDB_2019 0x140392e40
 void ExteriorCellLoader::RemoveCell(const unsigned int auiInteriorID) {
-    if (bExteriorCellIteration_2) return;
+    if (bExteriorCellIteration) return;
     BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> guard(MapLock);
     QueuedCellMap.kernel.RemoveImpl(auiInteriorID);
 }
-}   // namespace ns_ExteriorCellLoader_RemoveCell_u_int
+}   // namespace ns_ExteriorCellLoader_RemoveCell_uint
 
 // @f4 0x140393e90
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_67051cf4 {

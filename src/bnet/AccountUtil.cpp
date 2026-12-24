@@ -12,7 +12,7 @@ typedef bnet_Url_dtor Url;
 
 void bnet_Url_ctor_char(Url* url, const char* text);
 void bnet_Url_AppendPath(Url* url, const char* segment);
-extern const char string_3077[];
+extern const char str_fingerprints[];
 
 class bnet_Url_dtor
 {
@@ -42,7 +42,7 @@ Url bnet::AccountUtil::GenerateAddFingerprintUrl(const char* basePath, const cha
 {
     Url url(basePath);
     bnet_Url_AppendPath(&url, account);
-    bnet_Url_AppendPath(&url, string_3077);
+    bnet_Url_AppendPath(&url, str_fingerprints);
     return url;
 }
 }   // namespace ns_bnet_AccountUtil_GenerateAddFingerprintUrl
@@ -130,23 +130,23 @@ Url bnet::AccountUtil::GenerateDeletionUrl(const char* basePath, const char* acc
 }   // namespace ns_bnet_AccountUtil_GenerateDeletionUrl
 
 // @f4 0x1426bc6b0
-namespace ns_bnet_AccountUtil_GenerateLinkAccountUrl_char_bnet_ExternalAuthInfo {
+namespace ns_bnet_AccountUtil_GenerateLinkAccountUrl_ExternalAuthInfo {
 struct Source {
     char pad00[8];
     uint32_t id;  // 08
 };
-void bnet_AccountUtil_GenerateLinkAccountUrl_char_bnet_AuthScheme(void* result, void* a, uint32_t id, void* b, uint32_t c);
+void bnet_AccountUtil_GenerateLinkAccountUrl_AuthScheme(void* result, void* a, uint32_t id, void* b, uint32_t c);
 
 // Builds the result from a and the source's id.
-void* bnet_AccountUtil_GenerateLinkAccountUrl_char_bnet_ExternalAuthInfo(void* result, void* a, Source* source, void* b)
+void* bnet_AccountUtil_GenerateLinkAccountUrl_ExternalAuthInfo(void* result, void* a, Source* source, void* b)
 {
-    bnet_AccountUtil_GenerateLinkAccountUrl_char_bnet_AuthScheme(result, a, source->id, b, 0);
+    bnet_AccountUtil_GenerateLinkAccountUrl_AuthScheme(result, a, source->id, b, 0);
     return result;
 }
-}   // namespace ns_bnet_AccountUtil_GenerateLinkAccountUrl_char_bnet_ExternalAuthInfo
+}   // namespace ns_bnet_AccountUtil_GenerateLinkAccountUrl_ExternalAuthInfo
 
 // @f4 0x1426bc6e0
-namespace ns_bnet_AccountUtil_GenerateLinkAccountUrl_char_bnet_AuthScheme {
+namespace ns_bnet_AccountUtil_GenerateLinkAccountUrl_AuthScheme {
 // bnet::Url, named after its destructor.
 class bnet_Url_dtor;
 typedef bnet_Url_dtor Url;
@@ -201,7 +201,7 @@ Url bnet::AccountUtil::GenerateLinkAccountUrl(const char* basePath, AuthScheme s
     bnet_Url_AppendPath(&url, name);
     return url;
 }
-}   // namespace ns_bnet_AccountUtil_GenerateLinkAccountUrl_char_bnet_AuthScheme
+}   // namespace ns_bnet_AccountUtil_GenerateLinkAccountUrl_AuthScheme
 
 // @f4 0x1426bc770
 namespace ns_bnet_AccountUtil_GenerateUnlinkAccountUrl {
@@ -209,9 +209,9 @@ namespace ns_bnet_AccountUtil_GenerateUnlinkAccountUrl {
 class bnet_Url_dtor;
 typedef bnet_Url_dtor Url;
 
-extern const char string_2[];
-extern const char string_2931[];
-extern const char string_2930[];
+extern const char str_empty[];
+extern const char str_ps4[];
+extern const char str_xb1[];
 
 void bnet_Url_ctor_char(Url* url, const char* text);
 void bnet_Url_AppendPath(Url* url, const char* segment);
@@ -254,11 +254,11 @@ Url bnet::AccountUtil::GenerateUnlinkAccountUrl(const char* basePath, const Auth
     const char* name;
     switch (scheme)
     {
-    case AuthScheme_0: name = string_2930; break;
-    case AuthScheme_1: name = string_2931; break;
+    case AuthScheme_0: name = str_xb1; break;
+    case AuthScheme_1: name = str_ps4; break;
     case AuthScheme_Steam: name = "steam"; break;
     case AuthScheme_Google: name = "google"; break;
-    default: name = string_2; break;
+    default: name = str_empty; break;
     }
     bnet_Url_AppendPath(&url, name);
     return url;

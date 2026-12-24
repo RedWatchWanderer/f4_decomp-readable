@@ -228,7 +228,7 @@ extern ObjectRefHandle BSUntypedPointerHandle_21_5_hNull;   // the invalid refer
 inline bool operator==(const ObjectRefHandle& arLeft, const ObjectRefHandle& arRight) { return arLeft.iBits == arRight.iBits; }
 
 // TESForm::GetFormComponent (PC_PDB_2019 0x140154b60; private in TESForm, no map name)
-TESContainer* TESForm_GetFormComponent_TESForm_2(const TESBoundObject* apForm, unsigned int auiComponentType);
+TESContainer* TESForm_GetFormComponent_2(const TESBoundObject* apForm, unsigned int auiComponentType);
 
 // the captures of the lambda TESObjectREFR::ForEachInventoryItem hands to TESContainer::ForEachContainerObject
 template<class Functor> struct ContainerObjectClosure   // src: reasoned (the lambda's capture block)
@@ -335,7 +335,7 @@ bool TESObjectREFR::GetItemCount(unsigned int& arRetVal, TESForm* apItem, bool a
                 }
             }
         } else {
-            TESContainer* pContainer = data.pObjectReference ? TESForm_GetFormComponent_TESForm_2(data.pObjectReference, 'TNCC') : 0;   // src: reasoned (the container component's type, as the game passes it)
+            TESContainer* pContainer = data.pObjectReference ? TESForm_GetFormComponent_2(data.pObjectReference, 'TNCC') : 0;   // src: reasoned (the container component's type, as the game passes it)
             if (pContainer) {
                 ContainerObjectClosure<lambda_12f4dc6f0acd1375e8369e306765b120> kClosure = { BGSInventoryItem::GetScratchItem(), kFunctor };
                 TESContainer_ForEachContainerObject_lambda_12f4dc6f(pContainer, kClosure);

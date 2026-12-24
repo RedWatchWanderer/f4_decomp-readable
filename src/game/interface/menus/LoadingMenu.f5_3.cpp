@@ -48,7 +48,7 @@ class BackgroundScreenModel {
 public:
   Interface3D::Renderer *GetRenderer();
 };
-extern BackgroundScreenModel *BSTSingletonSDMBase_pinstanceS_119;
+extern BackgroundScreenModel *BSTSingletonSDMBase_pinstanceS_BackgroundScreenModel;
 
 static inline NiPoint2 operator+(const NiPoint2 &left, const NiPoint2 &right) {
   return NiPoint2(left.x + right.x, left.y + right.y);
@@ -62,7 +62,7 @@ static inline NiPoint2 operator*(const NiPoint2 &point, float scale) {
 
 // src: PC_PDB_2019 0x141298ed0
 void LoadingMenu::AdjustPan(const NiPoint2 &arDelta) {
-  Interface3D::Renderer *renderer = BSTSingletonSDMBase_pinstanceS_119->GetRenderer();
+  Interface3D::Renderer *renderer = BSTSingletonSDMBase_pinstanceS_BackgroundScreenModel->GetRenderer();
   NiPointer<NiNode> model = getEntry() && getEntry()->ready()
                                 ? NiPointer<NiNode>(getEntry()->model)
                                 : NiPointer<NiNode>();

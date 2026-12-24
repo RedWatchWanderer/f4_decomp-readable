@@ -47,8 +47,8 @@ extern "C" void bnet_Entitlements_ConsumeResponse_dtor(Cls_142672ed0* self)
 // @f4 0x142673580
 namespace ns_bnet_Entitlements_ConsumeResponse_operator_assign {
 extern "C" void bnet_EntitlementsType_BaseMapping_operator_assign(void* self, void* other);
-extern "C" void bnet_impl_detail_FixedString_Append_39(void* self, void* a, void* b);
-extern "C" void bnet_impl_detail_FixedString_Append_3(void* self, void* a, void* b);
+extern "C" void bnet_impl_detail_FixedString_Append_33_uint64(void* self, void* a, void* b);
+extern "C" void bnet_impl_detail_FixedString_Append_40_uint64(void* self, void* a, void* b);
 
 struct Cls {
     uint8_t unk00[0x728];
@@ -86,7 +86,7 @@ extern "C" Cls* bnet_Entitlements_ConsumeResponse_operator_assign(Cls* self, Src
     if (other->unk740 == rdx1) {
         rdx1 = other->unk750;
     }
-    bnet_impl_detail_FixedString_Append_39(dst1, rdx1, other->unk748);
+    bnet_impl_detail_FixedString_Append_33_uint64(dst1, rdx1, other->unk748);
 
     uint8_t* dst2 = self->unk778;
     *reinterpret_cast<void**>(dst2 + 0x18) = nullptr;
@@ -96,9 +96,9 @@ extern "C" Cls* bnet_Entitlements_ConsumeResponse_operator_assign(Cls* self, Src
     void* rdx2 = *reinterpret_cast<void**>(other->unk778);
     void* r8b = other->unk790;
     if (other->unk788 != rdx2) {
-        bnet_impl_detail_FixedString_Append_3(dst2, rdx2, r8b);
+        bnet_impl_detail_FixedString_Append_40_uint64(dst2, rdx2, r8b);
     } else {
-        bnet_impl_detail_FixedString_Append_3(dst2, other->unk798, r8b);
+        bnet_impl_detail_FixedString_Append_40_uint64(dst2, other->unk798, r8b);
     }
 
     return self;

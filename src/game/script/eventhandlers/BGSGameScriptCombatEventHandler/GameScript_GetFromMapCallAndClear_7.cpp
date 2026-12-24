@@ -166,7 +166,7 @@ public:
     };
 
     // the set's NoOpFunctor, which the shared symbol map knows only by its address
-    static void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler(const KeyType&, const ValueType&);
+    static void BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy(const KeyType&, const ValueType&);
     static void NoOpFunctor(const KeyType&, const ValueType&);
 
     unsigned int HashToIndex(unsigned int aHash) const { return aHash & (uiSize - 1); }
@@ -322,7 +322,7 @@ namespace GameScript
 }
 
 // the registration set's NoOpFunctor is only in the map at its address, so this instance's ClearImpl names it
-// BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler
+// BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy
 template <>
 inline void BSTScatterTableBase<BSTScatterTableTraits<ScriptObjectPtr, ScriptObjectPtr, BSTSetKeyValuePolicy,
                                                       BSTScatterTableDefaultHashPolicy<ScriptObjectPtr>,
@@ -332,7 +332,7 @@ inline void BSTScatterTableBase<BSTScatterTableTraits<ScriptObjectPtr, ScriptObj
     KillTable(BSTScatterTableKernel<BSTScatterTableTraits<ScriptObjectPtr, ScriptObjectPtr, BSTSetKeyValuePolicy,
                                                           BSTScatterTableDefaultHashPolicy<ScriptObjectPtr>,
                                                           BSTScatterTableHeapAllocator<BSTScatterTableEntry<ScriptObjectPtr, ScriptObjectPtr, BSTSetKeyValuePolicy> >,
-                                                          8> >::BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler,
+                                                          8> >::BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy,
               abFreeMemory);
 }
 

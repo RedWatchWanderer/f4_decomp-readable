@@ -31,7 +31,7 @@ struct BSTSingletonSDM {
 
 class MovementAvoidBoxManager;
 // The one MovementAvoidBoxManager.  src: reasoned (.data)
-extern MovementAvoidBoxManager* BSTSingletonSDMBase_pinstanceS_267;
+extern MovementAvoidBoxManager* BSTSingletonSDMBase_pinstanceS_MovementAvoidBoxManager;
 
 // A lock that many readers or one writer can hold.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
 struct BSReadWriteLock {
@@ -42,7 +42,7 @@ struct BSReadWriteLock {
 };
 
 // Keeps the boxes moving actors avoid.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-class MovementAvoidBoxManager : public BSTSingletonSDM<MovementAvoidBoxManager, &BSTSingletonSDMBase_pinstanceS_267> {
+class MovementAvoidBoxManager : public BSTSingletonSDM<MovementAvoidBoxManager, &BSTSingletonSDMBase_pinstanceS_MovementAvoidBoxManager> {
 public:
     MovementAvoidBoxManager();
 
@@ -59,18 +59,18 @@ MovementAvoidBoxManager::MovementAvoidBoxManager()
 
 // @f4 0x142530a40
 namespace ns_MovementAvoidBoxManager_dtor {
-extern void* BSTSingletonSDMBase_pinstanceS_267;  // the current instance
+extern void* BSTSingletonSDMBase_pinstanceS_MovementAvoidBoxManager;  // the current instance
 
 void MovementAvoidBoxManager_RemoveAllPendingOperations(void* object, uint32_t mode);
 void BSTArray_MovementAvoidBoxOperation_BSTArrayHeapAllocator_dtor(void* member);
 
 // Shuts the object down: MovementAvoidBoxManager_RemoveAllPendingOperations with mode 0, BSTArray_MovementAvoidBoxOperation_BSTArrayHeapAllocator_dtor on the member at +0x10, then clears the instance
-// pointer BSTSingletonSDMBase_pinstanceS_267.
+// pointer BSTSingletonSDMBase_pinstanceS_MovementAvoidBoxManager.
 void MovementAvoidBoxManager_dtor(char* object)
 {
     MovementAvoidBoxManager_RemoveAllPendingOperations(object, 0);
     BSTArray_MovementAvoidBoxOperation_BSTArrayHeapAllocator_dtor(object + 0x10);
-    BSTSingletonSDMBase_pinstanceS_267 = 0;
+    BSTSingletonSDMBase_pinstanceS_MovementAvoidBoxManager = 0;
 }
 }   // namespace ns_MovementAvoidBoxManager_dtor
 
@@ -108,7 +108,7 @@ struct ElemArray {
 };
 
 extern "C" {
-    void __fastcall BSPathingLocation_ctor_BSPathingLocation(void* dst, Arg* arg);
+    void __fastcall BSPathingLocation_ctor_2(void* dst, Arg* arg);
     void __fastcall BSTArray_MovementAvoidBoxOperation_BSTArrayHeapAllocator_Add(void* arr, Elem* e);
     void __fastcall BSPathingLocation_dtor(void* p);
 }
@@ -136,7 +136,7 @@ bool Obj::target(uint32_t id, Arg* arg, void* p4) {
     if (add) {
         Elem e;
         e.id = id;
-        BSPathingLocation_ctor_BSPathingLocation(e.m_08, arg);
+        BSPathingLocation_ctor_2(e.m_08, arg);
         e.f38 = arg->f30;
         e.f3c = arg->f34;
         e.f40 = arg->f38;
@@ -209,7 +209,7 @@ bool MovementAvoidBoxManager::RemoveOperation(uint32_t aiSenderID)
 }   // namespace ns_MovementAvoidBoxManager_RemoveOperation
 
 // @f4 0x142531670
-namespace ns_Find_MovementAvoidBoxManager {
+namespace ns_Find_MovementAvoidBoxOperation {
 // src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
 uint32_t FindDwordKeyAt0Stride50FromIndex(const BSTArrayHeapAllocator* entries, const uint32_t* key, uint32_t start) {
     const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
@@ -222,7 +222,7 @@ uint32_t FindDwordKeyAt0Stride50FromIndex(const BSTArrayHeapAllocator* entries, 
     }
     return result;
 }
-}   // namespace ns_Find_MovementAvoidBoxManager
+}   // namespace ns_Find_MovementAvoidBoxOperation
 
 // @f4 0x1425316c0
 namespace ns_BSTArray_MovementAvoidBoxOperation_BSTArrayHeapAllocator_ctor {
@@ -247,7 +247,7 @@ RecordArray* BSTArray_MovementAvoidBoxOperation_BSTArrayHeapAllocator_ctor(Recor
 }   // namespace ns_BSTArray_MovementAvoidBoxOperation_BSTArrayHeapAllocator_ctor
 
 // @f4 0x142531710
-namespace ns_MovementAvoidBoxOperation_ctor_MovementAvoidBoxOperation {
+namespace ns_MovementAvoidBoxOperation_ctor_MovementAvoidBoxManager {
 class BSPathingLocation
 {
 public:
@@ -290,10 +290,10 @@ MovementAvoidBoxOperation::MovementAvoidBoxOperation(MovementAvoidBoxOperation c
     , pResult(arOperation.pResult)
 {
 }
-}   // namespace ns_MovementAvoidBoxOperation_ctor_MovementAvoidBoxOperation
+}   // namespace ns_MovementAvoidBoxOperation_ctor_MovementAvoidBoxManager
 
 // @f4 0x142531780
-namespace ns_MovementAvoidBoxOperation_ctor_u_int_MovementAvoidBoxQuery_MovementAvoidBoxResultSignal {
+namespace ns_MovementAvoidBoxOperation_ctor_uint {
 class BSPathingLocation
 {
 public:
@@ -337,16 +337,16 @@ MovementAvoidBoxOperation::MovementAvoidBoxOperation(unsigned int aiSenderID, Mo
     , pResult(&arResult)
 {
 }
-}   // namespace ns_MovementAvoidBoxOperation_ctor_u_int_MovementAvoidBoxQuery_MovementAvoidBoxResultSignal
+}   // namespace ns_MovementAvoidBoxOperation_ctor_uint
 
 // @f4 0x1425317e0
-namespace ns_MovementAvoidBoxQuery_ctor_MovementAvoidBoxQuery {
-void BSPathingLocation_ctor_BSPathingLocation(void* object, const void* source);
+namespace ns_MovementAvoidBoxQuery_ctor_MovementAvoidBoxManager {
+void BSPathingLocation_ctor_2(void* object, const void* source);
 
-// Copies the common part from the source (BSPathingLocation_ctor_BSPathingLocation) and the three 32-bit values at +0x30; returns the object.
-char* MovementAvoidBoxQuery_ctor_MovementAvoidBoxQuery(char* object, const char* source)
+// Copies the common part from the source (BSPathingLocation_ctor_2) and the three 32-bit values at +0x30; returns the object.
+char* MovementAvoidBoxQuery_ctor_MovementAvoidBoxManager(char* object, const char* source)
 {
-    BSPathingLocation_ctor_BSPathingLocation(object, source);
+    BSPathingLocation_ctor_2(object, source);
     uint32_t* target = reinterpret_cast<uint32_t*>(object + 0x30);
     const uint32_t* values = reinterpret_cast<const uint32_t*>(source + 0x30);
     target[0] = values[0];
@@ -354,7 +354,7 @@ char* MovementAvoidBoxQuery_ctor_MovementAvoidBoxQuery(char* object, const char*
     target[2] = values[2];
     return object;
 }
-}   // namespace ns_MovementAvoidBoxQuery_ctor_MovementAvoidBoxQuery
+}   // namespace ns_MovementAvoidBoxQuery_ctor_MovementAvoidBoxManager
 
 // @f4 0x142531840
 namespace ns_BSTArray_MovementAvoidBoxOperation_BSTArrayHeapAllocator_dtor {
@@ -470,7 +470,7 @@ void* MovementAvoidBoxOperation_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_MovementAvoidBoxOperation_scalar_deleting_dtor
 
 // @f4 0x142531ae0
-namespace ns_BSTArray_AddUninitialized_MovementAvoidBoxManager {
+namespace ns_BSTArray_AddUninitialized_MovementAvoidBoxOperation {
 struct MovementAvoidBoxOperation;  // MovementAvoidBoxOperation
 
 // BSTArray<MovementAvoidBoxOperation, BSTArrayHeapAllocator>
@@ -485,22 +485,22 @@ uint32_t MovementAvoidBoxOperationArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 80  /* sizeof(MovementAvoidBoxOperation) */);
 }
-}   // namespace ns_BSTArray_AddUninitialized_MovementAvoidBoxManager
+}   // namespace ns_BSTArray_AddUninitialized_MovementAvoidBoxOperation
 
 // @f4 0x142531b20
 namespace ns_BSTArray_MovementAvoidBoxOperation_BSTArrayHeapAllocator_Clear {
 extern "C" void BSPathingLocation_dtor(void* member);
 
-struct _142531b20_Elem {
+struct Elem {
     uint8_t pad00[0x8];
     uint8_t member[0x48];
-    ~_142531b20_Elem() { BSPathingLocation_dtor(member); }
+    ~Elem() { BSPathingLocation_dtor(member); }
 };
 
-struct _ElementArray_142531b20 : BSTArrayHeapAllocator, BSTArrayBase {
-    static __forceinline void DestroyItems(_142531b20_Elem* p, uint32_t count) {
+struct ElementArray : BSTArrayHeapAllocator, BSTArrayBase {
+    static __forceinline void DestroyItems(Elem* p, uint32_t count) {
         for (size_t i = count; i > 0; --i) {
-            p->~_142531b20_Elem();
+            p->~Elem();
             ++p;
         }
     }
@@ -510,10 +510,10 @@ struct _ElementArray_142531b20 : BSTArrayHeapAllocator, BSTArrayBase {
 
 // Destroys all array elements via BSPathingLocation_dtor and optionally frees the buffer.
 // src: reasoned name
-void _ElementArray_142531b20::ClearElements(bool dealloc) {
+void ElementArray::ClearElements(bool dealloc) {
     if (data) {
         if (size) {
-            DestroyItems((_142531b20_Elem*)data, size);
+            DestroyItems((Elem*)data, size);
         }
         if (dealloc) {
             Deallocate();
@@ -740,22 +740,22 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
-extern Setting iMaxAvoidBoxCheckPerFrame_2;   // INISetting "iMaxAvoidBoxCheckPerFrame:Pathfinding"
+extern Setting iMaxAvoidBoxCheckPerFrame;   // INISetting "iMaxAvoidBoxCheckPerFrame:Pathfinding"
 void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
 void atexit_iMaxAvoidBoxCheckPerFrame();   // the setting's atexit destructor
 int atexit_atonexit(void (*apFunc)());   // atexit
 
 // Dynamic initializer of the INISetting "iMaxAvoidBoxCheckPerFrame:Pathfinding": registers it with the INISettingCollection.
-// src: STRING "iMaxAvoidBoxCheckPerFrame:Pathfinding" (the key of the setting at iMaxAvoidBoxCheckPerFrame_2)
+// src: STRING "iMaxAvoidBoxCheckPerFrame:Pathfinding" (the key of the setting at iMaxAvoidBoxCheckPerFrame)
 void InitINISetting_iMaxAvoidBoxCheckPerFrame_Pathfinding()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->Add(&iMaxAvoidBoxCheckPerFrame_2);
-    etMemContextS_2 = uiSaved;
+    SettingT_INISettingCollection_pCollection->Add(&iMaxAvoidBoxCheckPerFrame);
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_iMaxAvoidBoxCheckPerFrame);
 }
 }   // namespace ns_init_iMaxAvoidBoxCheckPerFrame
@@ -804,17 +804,17 @@ public:
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
-extern void* iMaxAvoidBoxCheckPerFrame_2;
+extern void* iMaxAvoidBoxCheckPerFrame;
 extern unsigned char SettingT_INISettingCollection_vftable[];
 void SettingT_INISettingCollection_InitCollection();
 void Setting_dtor(void* apSetting);
 
-// src: STRING "iMaxAvoidBoxCheckPerFrame:Pathfinding" (the key of the setting at iMaxAvoidBoxCheckPerFrame_2)
+// src: STRING "iMaxAvoidBoxCheckPerFrame:Pathfinding" (the key of the setting at iMaxAvoidBoxCheckPerFrame)
 void DestroyINISetting_iMaxAvoidBoxCheckPerFrame_Pathfinding()
 {
-	iMaxAvoidBoxCheckPerFrame_2 = SettingT_INISettingCollection_vftable;
+	iMaxAvoidBoxCheckPerFrame = SettingT_INISettingCollection_vftable;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&iMaxAvoidBoxCheckPerFrame_2));
-	Setting_dtor(&iMaxAvoidBoxCheckPerFrame_2);
+	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&iMaxAvoidBoxCheckPerFrame));
+	Setting_dtor(&iMaxAvoidBoxCheckPerFrame);
 }
 }   // namespace ns_atexit_iMaxAvoidBoxCheckPerFrame

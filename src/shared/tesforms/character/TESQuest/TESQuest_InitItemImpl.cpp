@@ -22,21 +22,21 @@ enum MEM_CONTEXT
 
 // the thread's memory context (src: PDB 1.10.155): a thread-local global the shared map does not name, read
 // through its placeholder
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 // src: PDB 1.10.155 (AutoMemContext: saving and restoring the thread's memory context, with their parameters)
 class AutoMemContext
 {
 public:
     AutoMemContext(MEM_CONTEXT memContext, bool overridable, const char* apFile, int aiLine)
-        : iOldMemContext(etMemContextS_2)
+        : iOldMemContext(etMemContextS)
     {
-        etMemContextS_2 = memContext;
+        etMemContextS = memContext;
     }
 
     ~AutoMemContext()
     {
-        etMemContextS_2 = iOldMemContext;
+        etMemContextS = iOldMemContext;
     }
 
 private:
@@ -450,7 +450,7 @@ public:
 };
 
 // pSaveLoadGame (src: PDB 1.10.155): a global the shared map does not name, read through its placeholder
-extern BGSSaveLoadGame* pSaveLoadGame_2;
+extern BGSSaveLoadGame* pSaveLoadGame;
 
 // src: PC_PDB_2019 0x1407fa850 (HandleGoDormant with its parameter); src: PDB 1.10.155 (class)
 class BGSStoryTeller
@@ -460,7 +460,7 @@ public:
 };
 
 // the story teller (src: PDB 1.10.155): a global the shared map does not name, read through its placeholder
-extern BGSStoryTeller* BSTSingletonSDMBase_pinstanceS_19;
+extern BGSStoryTeller* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
 
 // src: PC_PDB_2019 0x1405d57f0
 void TESQuest::InitItemImpl()
@@ -473,7 +473,7 @@ void TESQuest::InitItemImpl()
     if (GetInitialized())
         return;
 
-    if (pSaveLoadGame_2->GetSaveGameLoading())
+    if (pSaveLoadGame->GetSaveGameLoading())
         InitSearchTables();
 
     if (uiEventID != 0xffffffff)
@@ -551,7 +551,7 @@ void TESQuest::InitItemImpl()
     if (pNonDormantLocation && !QWantDormant())
     {
         data.usFlags |= 0x4000;
-        BSTSingletonSDMBase_pinstanceS_19->HandleGoDormant(*this);
+        BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->HandleGoDormant(*this);
         AddChange(2);
     }
 

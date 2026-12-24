@@ -94,11 +94,11 @@ struct Furniture
 };
 
 extern Player* pPlayer_2;
-extern Input* BSTSingletonSDMBase_pinstanceS_85;
-extern void* BSTSingletonSDMBase_pinstanceS_20;
+extern Input* BSTSingletonSDMBase_pinstanceS_PlayerControls;
+extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
 bool PlayerCharacter_GetUnderAIControl(Player* player);
-bool BSInputEnableManager_UserEventEnabled_u_int(void* controls, int context);
+bool BSInputEnableManager_UserEventEnabled(void* controls, int context);
 Furniture* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 
 struct SittingLook
@@ -118,7 +118,7 @@ void SittingLook::FirstPersonState_UpdateSittingRotation()
 {
     if (!disabled && (pPlayer_2->sitState.GetSitSleepState() == 3 || PlayerCharacter_GetUnderAIControl(pPlayer_2)))
     {
-        if (!BSInputEnableManager_UserEventEnabled_u_int(BSTSingletonSDMBase_pinstanceS_20, 2))
+        if (!BSInputEnableManager_UserEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, 2))
         {
             float current = yaw;
             if (current != 0.0f)
@@ -139,8 +139,8 @@ void SittingLook::FirstPersonState_UpdateSittingRotation()
         }
         else
         {
-            yaw += fFirstPersonSittingRotationSpeedX_G.uValue.f * BSTSingletonSDMBase_pinstanceS_85->lookX;
-            pitch -= fFirstPersonSittingRotationSpeedY_G.uValue.f * BSTSingletonSDMBase_pinstanceS_85->lookY;
+            yaw += fFirstPersonSittingRotationSpeedX_G.uValue.f * BSTSingletonSDMBase_pinstanceS_PlayerControls->lookX;
+            pitch -= fFirstPersonSittingRotationSpeedY_G.uValue.f * BSTSingletonSDMBase_pinstanceS_PlayerControls->lookY;
         }
         float maxYaw = fFirstPersonSittingAngleLimit_G.uValue.f;
         Seat* seat = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->seat;
@@ -258,7 +258,7 @@ public:
     float GetPlayerUpdateMult() const;
 };
 
-extern "C" VATS* BSTSingletonSDMBase_pinstanceS_57;
+extern "C" VATS* BSTSingletonSDMBase_pinstanceS_VATS;
 extern "C" float appTimer_fDelta;
 extern SettingT<INISettingCollection> f1stPitchOffsetTarget_G;
 extern SettingT<INISettingCollection> f1stPitchOffsetMultOnAccel_G;
@@ -284,7 +284,7 @@ private:
 // src: PC_PDB_2019 0x141244940
 void FirstPersonState::CalculatePitchOffsetMult(float target) {
     const float frameTime = appTimer_fDelta;
-    const float updateMult = BSTSingletonSDMBase_pinstanceS_57->GetPlayerUpdateMult();
+    const float updateMult = BSTSingletonSDMBase_pinstanceS_VATS->GetPlayerUpdateMult();
     const float deltaTime = updateMult * frameTime;
     if (!(deltaTime >= FLT_EPSILON))
         return;
@@ -341,7 +341,7 @@ extern char strPitchOffset[];
 void NiMatrix3_ToEulerAnglesZXY(void* rotate, float* x, float* y, float* z);
 float Actor_GetLooking(PlayerCharacter* player);
 void FirstPersonState_CalculatePitchOffsetChaseValue(HeadingTracker* tracker);
-void IAnimationGraphManagerHolder_SetGraphVariable_BSFixedString_float(void* holder, void* variable, float value);
+void IAnimationGraphManagerHolder_SetGraphVariable_float(void* holder, void* variable, float value);
 
 // src: reasoned name (turns the node's heading plus the player's angle into a scaled heading and pushes the value)
 void UpdateHeading(HeadingTracker* tracker)
@@ -354,7 +354,7 @@ void UpdateHeading(HeadingTracker* tracker)
         y += Actor_GetLooking(pPlayer_2);
         tracker->heading = -(y * tracker->scale * RAD_TO_DEG_FirstPersonState);
         FirstPersonState_CalculatePitchOffsetChaseValue(tracker);
-        IAnimationGraphManagerHolder_SetGraphVariable_BSFixedString_float(pPlayer_2->animGraphHolder, strPitchOffset, tracker->value);
+        IAnimationGraphManagerHolder_SetGraphVariable_float(pPlayer_2->animGraphHolder, strPitchOffset, tracker->value);
     }
 }
 }   // namespace ns_FirstPersonState_UpdatePitchOffset
@@ -363,7 +363,7 @@ void UpdateHeading(HeadingTracker* tracker)
 namespace ns_FirstPersonState_CalculatePitchOffsetChaseValue {
 struct StateOwner;
 
-extern StateOwner* BSTSingletonSDMBase_pinstanceS_116;
+extern StateOwner* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
 extern float f1stPitchOffsetMouseFollowSpeed_uValue_str;   // approach rate per second
 extern float appTimer_fRealTimeDelta;   // frame time
 extern float f1stPitchOffsetMouseMaxLag_uValue_str;   // largest allowed lag behind the target
@@ -395,7 +395,7 @@ struct SmoothedValue {
 // BSInputDeviceManager_QUsingGamepad reports true, and keeps it within the allowed lag of the target.
 void SmoothedValue::FirstPersonState_CalculatePitchOffsetChaseValue() {
     if (current != target) {
-        if (!BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_116)) {
+        if (!BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)) {
             float step = appTimer_fRealTimeDelta * f1stPitchOffsetMouseFollowSpeed_uValue_str;
             if (fabsf(step) > fabsf(target - current)) {
                 current = target;

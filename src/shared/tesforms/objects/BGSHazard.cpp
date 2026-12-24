@@ -7,7 +7,7 @@
 #include <new>
 
 // @f4 0x1402ee370
-namespace ns_lambda_3763db3e_ctor_BGSHazard {
+namespace ns_BGSHazard_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -15,16 +15,16 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* lambda_3763db3e_ctor_BGSHazard(PairB220* self, void* first, void* second)
+PairB220* BGSHazard_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
 {
     self->first = first;
     self->second = second;
     return self;
 }
-}   // namespace ns_lambda_3763db3e_ctor_BGSHazard
+}   // namespace ns_BGSHazard_lambda_3763db3e_ctor
 
 // @f4 0x1402ee390
-namespace ns_lambda_3763db3e_operator_call_BGSHazard {
+namespace ns_BGSHazard_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -34,10 +34,10 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool lambda_3763db3e_operator_call_BGSHazard(void **item);
+    bool BGSHazard_lambda_3763db3e_operator_call(void **item);
 };
 
-bool HolderStub::lambda_3763db3e_operator_call_BGSHazard(void **item)
+bool HolderStub::BGSHazard_lambda_3763db3e_operator_call(void **item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
     void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
@@ -47,36 +47,36 @@ bool HolderStub::lambda_3763db3e_operator_call_BGSHazard(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_lambda_3763db3e_operator_call_BGSHazard
+}   // namespace ns_BGSHazard_lambda_3763db3e_operator_call
 
 // @f4 0x1402ee3d0
-namespace ns_lambda_3917b636_ctor_BGSHazard {
+namespace ns_BGSHazard_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_3917b636_ctor_BGSHazard(unsigned int* self, const unsigned int* source)
+unsigned int* BGSHazard_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_3917b636_ctor_BGSHazard
+}   // namespace ns_BGSHazard_lambda_3917b636_ctor
 
 // @f4 0x1402ee3e0
-namespace ns_lambda_3917b636_operator_call_BGSHazard {
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+namespace ns_BGSHazard_lambda_3917b636_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_3917b636_operator_call_BGSHazard(const uint32_t& key, void* const& item)
+bool BGSHazard_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_BGSHazard
+}   // namespace ns_BGSHazard_lambda_3917b636_operator_call
 
 // @f4 0x1402ee430
-namespace ns_lambda_4b841932_operator_call_BGSHazard {
+namespace ns_BGSHazard_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -84,26 +84,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_BGSHazard(void* context, ManagedObject* const& object)
+bool BGSHazard_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_BGSHazard
+}   // namespace ns_BGSHazard_lambda_4b841932_operator_call
 
 // @f4 0x1402ee4a0
-namespace ns_lambda_b4f61d57_operator_call_BGSHazard {
+namespace ns_BGSHazard_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -116,7 +116,7 @@ struct FlagHolder14b5 {
     MaskResponder14b5* consulted;    // 0x08
 };
 
-int lambda_b4f61d57_operator_call_BGSHazard(FlagHolder14b5* self, void* unused, void* arg)
+int BGSHazard_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
@@ -127,10 +127,10 @@ int lambda_b4f61d57_operator_call_BGSHazard(FlagHolder14b5* self, void* unused, 
     }
     return true;
 }
-}   // namespace ns_lambda_b4f61d57_operator_call_BGSHazard
+}   // namespace ns_BGSHazard_lambda_b4f61d57_operator_call
 
 // @f4 0x1402ee500
-namespace ns_lambda_8070c6ed_operator_call_BGSHazard {
+namespace ns_BGSHazard_lambda_8070c6ed_operator_call {
 struct Item;
 struct Unused;
 // Tests items.  src: reasoned name
@@ -149,13 +149,13 @@ struct CheckAll {
 };
 
 // Folds the checker's answer for the item into the result; always continues.
-int lambda_8070c6ed_operator_call_BGSHazard(CheckAll* state, Unused* unused, Item* item)
+int BGSHazard_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused, Item* item)
 {
     if (item)
         *state->result &= state->checker->Check(item);
     return 1;
 }
-}   // namespace ns_lambda_8070c6ed_operator_call_BGSHazard
+}   // namespace ns_BGSHazard_lambda_8070c6ed_operator_call
 
 // @f4 0x1402ee580
 namespace ns_BGSHazardData_LoadFrom {
@@ -211,33 +211,33 @@ void ReadMixedWidthRecord(packed_record::Record* output, packed_record::Reader* 
 
 // @f4 0x1402ee8c0
 namespace ns_BGSHazard_ctor {
-extern unsigned char TESFullName_vftable_2[];
+extern unsigned char TESFullName_vftable[];
 extern unsigned char BGSPreloadable_vftable[];
-extern unsigned char BGSHazard_vftable[];
-extern unsigned char BGSHazard_vftable_2[];
-extern unsigned char BGSHazard_vftable_3[];
-extern unsigned char BGSHazard_vftable_4[];
-extern unsigned char BGSHazard_vftable_5[];
+extern unsigned char BGSHazard_vftable_TESBoundObject[];
+extern unsigned char BGSHazard_vftable_TESFullName[];
+extern unsigned char BGSHazard_vftable_TESModel[];
+extern unsigned char BGSHazard_vftable_BGSPreloadable[];
+extern unsigned char BGSHazard_vftable_TESImageSpaceModifiableForm[];
 extern float fHazardDefaultTargetInterval_uValue_str;
 
 void TESImageSpaceModifiableForm_ctor(void*);
 void TESModel_ctor(void*);
-void BGSLocalizedString_ctor_void(void*);
+void BGSLocalizedString_ctor(void*);
 void TESBoundObject_ctor(void*);
 
 void* BGSHazard_ctor(void* rsi)
 {
     TESBoundObject_ctor(rsi);
-    *(void**)((uint8_t*)rsi + 0x68) = (void*)TESFullName_vftable_2;
-    BGSLocalizedString_ctor_void((uint8_t*)rsi + 0x70);
+    *(void**)((uint8_t*)rsi + 0x68) = (void*)TESFullName_vftable;
+    BGSLocalizedString_ctor((uint8_t*)rsi + 0x70);
     TESModel_ctor((uint8_t*)rsi + 0x78);
     *(void**)((uint8_t*)rsi + 0xa8) = (void*)BGSPreloadable_vftable;
     TESImageSpaceModifiableForm_ctor((uint8_t*)rsi + 0xb0);
-    *(void**)rsi = (void*)BGSHazard_vftable;
-    *(void**)((uint8_t*)rsi + 0x68) = (void*)BGSHazard_vftable_2;
-    *(void**)((uint8_t*)rsi + 0x78) = (void*)BGSHazard_vftable_3;
-    *(void**)((uint8_t*)rsi + 0xa8) = (void*)BGSHazard_vftable_4;
-    *(void**)((uint8_t*)rsi + 0xb0) = (void*)BGSHazard_vftable_5;
+    *(void**)rsi = (void*)BGSHazard_vftable_TESBoundObject;
+    *(void**)((uint8_t*)rsi + 0x68) = (void*)BGSHazard_vftable_TESFullName;
+    *(void**)((uint8_t*)rsi + 0x78) = (void*)BGSHazard_vftable_TESModel;
+    *(void**)((uint8_t*)rsi + 0xa8) = (void*)BGSHazard_vftable_BGSPreloadable;
+    *(void**)((uint8_t*)rsi + 0xb0) = (void*)BGSHazard_vftable_TESImageSpaceModifiableForm;
     uint64_t rax = 0;
     (&*(uint64_t*)((uint8_t*)rsi + 0xd0))[0] = rax;
     (&*(uint64_t*)((uint8_t*)rsi + 0xd8))[0] = rax;
@@ -400,7 +400,7 @@ namespace ns_BGSHazard_Load {
 // BGSHazard::Load  // src: PDB 1.10.155
 
 // Cell's temporary loading data, stored in thread-local storage.  // src: PDB 1.10.155
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 // src: PDB 1.10.155
 struct TESFile
@@ -443,7 +443,7 @@ struct AutoScrapBuffer
 struct AllocationTagScope
 {
     int saved;
-    AllocationTagScope(int tag) : saved(etMemContextS_2) { etMemContextS_2 = tag; }
+    AllocationTagScope(int tag) : saved(etMemContextS) { etMemContextS = tag; }
 };
 
 // BGSHazard vtable order  // src: PDB 1.10.155
@@ -532,13 +532,13 @@ void TESForm_LoadForm(BGSHazard* self, TESFile* file);
 void TESForm_SetInitialized(BGSHazard* self, bool initialized);
 int TESFile_GetTESChunk(TESFile* file);
 bool TESFile_NextChunk(TESFile* file);
-void TESFile_GetChunkData_void_u_int(TESFile* file, void* buffer, uint32_t size);
+void TESFile_GetChunkData_uint(TESFile* file, void* buffer, uint32_t size);
 void TESForm_LoadVMData(BGSHazard* self, TESFile* file);
 void TESForm_LoadSoundTagComponent(BGSHazard* self, TESFile* file);
 void TESFullName_LoadFullNameChunk(TESFullName* name, TESFile* file);
 void TESModel_LoadModelChunk(TESModel* model, TESFile* file);
 void TESFile_GetChunkDataStructStream_BGSHazardData(TESFile* file, BGSHazardData* data);
-void MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(AutoScrapBuffer* buffer, uint32_t size, uint32_t alignment);
+void MemoryManager_AutoScrapBuffer_ctor_uint64(AutoScrapBuffer* buffer, uint32_t size, uint32_t alignment);
 void MemoryManager_AutoScrapBuffer_dtor(AutoScrapBuffer* buffer);
 void BGSMod_Template_Items_Load(BGSModTemplateItems* items, TESFile* file);
 
@@ -567,12 +567,12 @@ char BGSHazard_Load(BGSHazard* self, TESFile* apFile)
             AutoScrapBuffer buffer;
             AllocationTagScope scope(0x62);
 
-            MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(&buffer, apFile->m_actualChunkSize, 8);
+            MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, apFile->m_actualChunkSize, 8);
             char* text = buffer.pPtr;
-            TESFile_GetChunkData_void_u_int(apFile, text, apFile->m_actualChunkSize);
+            TESFile_GetChunkData_uint(apFile, text, apFile->m_actualChunkSize);
             self->SetFormEditorID(text);
             MemoryManager_AutoScrapBuffer_dtor(&buffer);
-            etMemContextS_2 = scope.saved;
+            etMemContextS = scope.saved;
             break;
         }
 
@@ -606,7 +606,7 @@ char BGSHazard_Load(BGSHazard* self, TESFile* apFile)
         case 0x4d414e4d: // IMPS
         {
             uint32_t imageModifier = 0;
-            TESFile_GetChunkData_void_u_int(apFile, &imageModifier, 4);
+            TESFile_GetChunkData_uint(apFile, &imageModifier, 4);
             self->pFormImageSpaceModifying = (void*)(uint64_t)imageModifier;
             break;
         }
@@ -640,21 +640,21 @@ char BGSHazard_Load(BGSHazard* self, TESFile* apFile)
 namespace ns_BGSHazard_InitItemImpl {
 class TESForm{public:virtual ~TESForm();unsigned f8,fc,flags,f14;bool IsDeleted()const{return (flags>>3)&1;}void* GetFile(int);void TESForm_SetInitialized(bool);};
 class TESObjectLIGH:public TESForm{};class MagicItem:public TESForm{};class BGSImpactDataSet:public TESForm{};
-void TESForm_AddCompileIndex(unsigned&,void*);TESForm* TESForm_GetFormByNumericID(unsigned);void* BGSAudio_GetSoundDescriptor_u_int(unsigned);
+void TESForm_AddCompileIndex(unsigned&,void*);TESForm* TESForm_GetFormByNumericID(unsigned);void* BGSAudio_GetSoundDescriptor_uint(unsigned);
 class Object:public TESForm{public:
 void* p18;void* p20;void* p28;void* p30;void* p38;void* p40;void* p48;void* p50;void* p58;void* p60;void* p68;void* p70;void* p78;void* p80;void* p88;void* p90;void* p98;void* pa0;void* pa8;void* pb0;void* pb8;void* pc0;void* pc8;void* pd0;MagicItem* d8;TESObjectLIGH* e0;BGSImpactDataSet* e8;void* f0;void BGSHazard_InitItemImpl();};
-void Object::BGSHazard_InitItemImpl(){if(IsDeleted())return;unsigned id;id=(unsigned)(size_t)e0;if(id){TESForm_AddCompileIndex(id,GetFile(-1));e0=dynamic_cast<TESObjectLIGH*>(TESForm_GetFormByNumericID(id));}id=(unsigned)(size_t)f0;if(id){TESForm_AddCompileIndex(id,GetFile(-1));f0=BGSAudio_GetSoundDescriptor_u_int(id);}id=(unsigned)(size_t)d8;if(id){TESForm_AddCompileIndex(id,GetFile(-1));d8=dynamic_cast<MagicItem*>(TESForm_GetFormByNumericID(id));}id=(unsigned)(size_t)e8;if(id){TESForm_AddCompileIndex(id,GetFile(-1));e8=dynamic_cast<BGSImpactDataSet*>(TESForm_GetFormByNumericID(id));}TESForm_SetInitialized(true);}
+void Object::BGSHazard_InitItemImpl(){if(IsDeleted())return;unsigned id;id=(unsigned)(size_t)e0;if(id){TESForm_AddCompileIndex(id,GetFile(-1));e0=dynamic_cast<TESObjectLIGH*>(TESForm_GetFormByNumericID(id));}id=(unsigned)(size_t)f0;if(id){TESForm_AddCompileIndex(id,GetFile(-1));f0=BGSAudio_GetSoundDescriptor_uint(id);}id=(unsigned)(size_t)d8;if(id){TESForm_AddCompileIndex(id,GetFile(-1));d8=dynamic_cast<MagicItem*>(TESForm_GetFormByNumericID(id));}id=(unsigned)(size_t)e8;if(id){TESForm_AddCompileIndex(id,GetFile(-1));e8=dynamic_cast<BGSImpactDataSet*>(TESForm_GetFormByNumericID(id));}TESForm_SetInitialized(true);}
 }   // namespace ns_BGSHazard_InitItemImpl
 
 // @f4 0x1402eeed0
 namespace ns_BGSHazard_GetDecalTextureSet {
-uint64_t BGSImpactDataSet_GetImpactData_u_int(uint64_t);
+uint64_t BGSImpactDataSet_GetImpactData_uint(uint64_t);
 
 uint64_t BGSHazard_GetDecalTextureSet(uint64_t arg1)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0xe8);
     if (!(value1 == 0)) {
-        const uint64_t callResult1 = BGSImpactDataSet_GetImpactData_u_int(value1);
+        const uint64_t callResult1 = BGSImpactDataSet_GetImpactData_uint(value1);
         if (!(callResult1 == 0)) {
             const uint64_t value3 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x68);
             return value3;
@@ -722,8 +722,8 @@ struct Context {
 
 int BSFixedString_QLength(void* object);
 int TES_GetLODMult(void* object);
-void* BSAutoQueuedResourceCollection_operator_arrow_MagicItem(void* object);
-void TESModelDB_TESQueuedHandles_AddRequest_TESModel_BSModelDB_DBTraits_ArgsType(void* target, void* arg, Context* context);
+void* BSAutoQueuedResourceCollection_operator_arrow_AnimationSystemUtils(void* object);
+void TESModelDB_TESQueuedHandles_AddRequest(void* target, void* arg, Context* context);
 
 void BGSHazard_QueueModelsImpl(uint8_t* self, void* data, uint32_t flags, void* extra)
 {
@@ -742,8 +742,8 @@ void BGSHazard_QueueModelsImpl(uint8_t* self, void* data, uint32_t flags, void* 
         context.unk04 = 0;
         context.unk08 = (uint8_t)((context.unk08 & 0xfd) | 0x3d);
 
-        void* holder = BSAutoQueuedResourceCollection_operator_arrow_MagicItem(data);
-        TESModelDB_TESQueuedHandles_AddRequest_TESModel_BSModelDB_DBTraits_ArgsType(*(void**)holder, target, &context);
+        void* holder = BSAutoQueuedResourceCollection_operator_arrow_AnimationSystemUtils(data);
+        TESModelDB_TESQueuedHandles_AddRequest(*(void**)holder, target, &context);
     }
 
     Handler* handler = ((Owner*)self)->handler;
@@ -754,80 +754,80 @@ void BGSHazard_QueueModelsImpl(uint8_t* self, void* data, uint32_t flags, void* 
 }   // namespace ns_BGSHazard_QueueModelsImpl
 
 // @f4 0x1402ef040
-namespace ns_lambda_726ab670_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSHazard_lambda_726ab670_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_726ab670_operator_call(const uint32_t& key, void* const& item)
+bool BGSHazard_lambda_726ab670_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_726ab670_operator_call
+}   // namespace ns_BGSHazard_lambda_726ab670_operator_call
 
 // @f4 0x1402ef0c0
-namespace ns_lambda_521056c5_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+namespace ns_BGSHazard_lambda_521056c5_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_521056c5_operator_call(const uint32_t& key, void* const& item)
+bool BGSHazard_lambda_521056c5_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_521056c5_operator_call
+}   // namespace ns_BGSHazard_lambda_521056c5_operator_call
 
 // @f4 0x1402ef140
-namespace ns_lambda_37e52a2e_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS;
+namespace ns_BGSHazard_lambda_37e52a2e_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_37e52a2e_operator_call(const uint32_t& key, void* const& item)
+bool BGSHazard_lambda_37e52a2e_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(static_cast<char*>(BSTSingletonSDMBase_pinstanceS) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_37e52a2e_operator_call
+}   // namespace ns_BGSHazard_lambda_37e52a2e_operator_call
 
 // @f4 0x1402ef1d0
-namespace ns_lambda_4ddbb828_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSHazard_lambda_4ddbb828_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_4ddbb828_operator_call(void*, void* entry)
+bool BGSHazard_lambda_4ddbb828_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_4ddbb828_operator_call
+}   // namespace ns_BGSHazard_lambda_4ddbb828_operator_call
 
 // @f4 0x1402ef1f0
-namespace ns_lambda_4ddbb828_helper_func_cdecl {
+namespace ns_BGSHazard_lambda_4ddbb828_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_4ddbb828_helper_func_cdecl(void** handle)
+bool BGSHazard_lambda_4ddbb828_helper_func_cdecl(void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_4ddbb828_helper_func_cdecl
+}   // namespace ns_BGSHazard_lambda_4ddbb828_helper_func_cdecl
 
 // @f4 0x1402ef220
-namespace ns_lambda_55c80bbc_operator_call {
+namespace ns_BGSHazard_lambda_55c80bbc_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -835,26 +835,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_55c80bbc_operator_call(void* context, ManagedObject* const& object)
+bool BGSHazard_lambda_55c80bbc_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_55c80bbc_operator_call
+}   // namespace ns_BGSHazard_lambda_55c80bbc_operator_call
 
 // @f4 0x1402ef270
-namespace ns_lambda_55c80bbc_helper_func_cdecl {
+namespace ns_BGSHazard_lambda_55c80bbc_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -862,26 +862,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_55c80bbc_helper_func_cdecl(ManagedObject* const& object)
+bool BGSHazard_lambda_55c80bbc_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_55c80bbc_helper_func_cdecl
+}   // namespace ns_BGSHazard_lambda_55c80bbc_helper_func_cdecl
 
 // @f4 0x1402ef2f0
-namespace ns_lambda_c4b19af5_operator_call {
+namespace ns_BGSHazard_lambda_c4b19af5_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -889,26 +889,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_c4b19af5_operator_call(void* context, ManagedObject* const& object)
+bool BGSHazard_lambda_c4b19af5_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_c4b19af5_operator_call
+}   // namespace ns_BGSHazard_lambda_c4b19af5_operator_call
 
 // @f4 0x1402ef340
-namespace ns_lambda_c4b19af5_helper_func_cdecl {
+namespace ns_BGSHazard_lambda_c4b19af5_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -916,23 +916,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_c4b19af5_helper_func_cdecl(ManagedObject* const& object)
+bool BGSHazard_lambda_c4b19af5_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_c4b19af5_helper_func_cdecl
+}   // namespace ns_BGSHazard_lambda_c4b19af5_helper_func_cdecl
 
 // @f4 0x1402ef420
 namespace ns_ConcreteFormFactory_BGSHazard_52_ctor {
@@ -1256,11 +1256,11 @@ void* BGSHazard_QImpactDataSet(Obj* self) { return self->m_value; }
 // @f4 0x1429c1690
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSHazard {
 extern unsigned char EmptyIdentifierSC_BGSHazard[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_BGSHazard()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BGSHazard, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSHazard, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSHazard
 

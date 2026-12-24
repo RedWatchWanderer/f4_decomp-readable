@@ -3,7 +3,7 @@
 #include <stdlib.h>
 
 // @f4 0x1425b03d0
-namespace ns_bnet_BNet_Initialize_3 {
+namespace ns_bnet_BNet_Initialize_ServerInfo_Allocator_Callback {
 // src: reasoned from construction and forwarding of a request.
 struct RequestContext
 {
@@ -18,7 +18,7 @@ struct RequestContext
     char requestStorage[0x330];
 };
 
-RequestContext bnet_BNetOption_ctor(const void* request, const void* options, unsigned int flags, bool asynchronous);
+RequestContext bnet_BNetOption_ctor_Allocator(const void* request, const void* options, unsigned int flags, bool asynchronous);
 
 // src: reasoned from the one-byte dispatch status.
 struct RequestStatus
@@ -30,7 +30,7 @@ struct RequestStatus
 class RequestDispatcher
 {
 public:
-    void bnet_BNet_Initialize_3(int operation, void* result, const void* request, void* destination, void* completion,
+    void bnet_BNet_Initialize_Allocator(int operation, void* result, const void* request, void* destination, void* completion,
                       const void* options, uint64_t userData, unsigned int flags, bool asynchronous);
 
 private:
@@ -38,19 +38,19 @@ private:
                       bool* completed);
 };
 
-void RequestDispatcher::bnet_BNet_Initialize_3(int operation, void* result, const void* request, void* destination,
+void RequestDispatcher::bnet_BNet_Initialize_Allocator(int operation, void* result, const void* request, void* destination,
                                     void* completion, const void* options, uint64_t userData, unsigned int flags,
                                     bool asynchronous)
 {
-    RequestContext context = bnet_BNetOption_ctor(request, options, flags, asynchronous);
+    RequestContext context = bnet_BNetOption_ctor_Allocator(request, options, flags, asynchronous);
     context.userData = userData;
     RequestStatus status = RequestStatus();
     bnet_BNet_DoInitialize(operation, result, destination, completion, &context, &status.completed);
 }
-}   // namespace ns_bnet_BNet_Initialize_3
+}   // namespace ns_bnet_BNet_Initialize_ServerInfo_Allocator_Callback
 
 // @f4 0x1425b04a0
-namespace ns_bnet_BNet_Initialize_4 {
+namespace ns_bnet_BNet_Initialize_ServerInfo_Allocator_Callback_2 {
 // src: reasoned from construction and forwarding of a request.
 struct RequestContext
 {
@@ -65,7 +65,7 @@ struct RequestContext
     char requestStorage[0x330];
 };
 
-RequestContext bnet_BNetOption_ctor(const void* request, const void* options, unsigned int flags, bool asynchronous);
+RequestContext bnet_BNetOption_ctor_Allocator(const void* request, const void* options, unsigned int flags, bool asynchronous);
 
 // src: reasoned from the one-byte dispatch status.
 struct RequestStatus
@@ -77,7 +77,7 @@ struct RequestStatus
 class RequestDispatcher
 {
 public:
-    void bnet_BNet_Initialize_3(int operation, void* result, const void* request, void* destination, void* completion,
+    void bnet_BNet_Initialize_Allocator(int operation, void* result, const void* request, void* destination, void* completion,
                       const void* options, uint64_t userData, unsigned int flags, bool asynchronous);
 
 private:
@@ -85,23 +85,23 @@ private:
                       bool* completed);
 };
 
-void RequestDispatcher::bnet_BNet_Initialize_3(int operation, void* result, const void* request, void* destination,
+void RequestDispatcher::bnet_BNet_Initialize_Allocator(int operation, void* result, const void* request, void* destination,
                                     void* completion, const void* options, uint64_t userData, unsigned int flags,
                                     bool asynchronous)
 {
-    RequestContext context = bnet_BNetOption_ctor(request, options, flags, asynchronous);
+    RequestContext context = bnet_BNetOption_ctor_Allocator(request, options, flags, asynchronous);
     context.userData = userData;
     RequestStatus status = RequestStatus();
     bnet_BNet_DoInitialize(operation, result, destination, completion, &context, &status.completed);
 }
-}   // namespace ns_bnet_BNet_Initialize_4
+}   // namespace ns_bnet_BNet_Initialize_ServerInfo_Allocator_Callback_2
 
 // @f4 0x1425b0570
-namespace ns_bnet_BNet_Initialize_bnet_Product_bnet_Language_char_u_short {
+namespace ns_bnet_BNet_Initialize_ushort {
 extern "C" {
-    void* bnet_ServerInfo_ctor_char_u_short(void* dst, const char* host, uint16_t port) throw(...);
-    void* bnet_Allocator_ctor_void_u_int64_void_void(void* dst, void* allocFn, void* freeFn);
-    void bnet_BNetOption_ctor(void* dst, void* alloc, void* a3, uint32_t a4, uint8_t a5) throw(...);
+    void* bnet_ServerInfo_ctor_char(void* dst, const char* host, uint16_t port) throw(...);
+    void* bnet_Allocator_ctor_uint64(void* dst, void* allocFn, void* freeFn);
+    void bnet_BNetOption_ctor_Allocator(void* dst, void* alloc, void* a3, uint32_t a4, uint8_t a5) throw(...);
     int bnet_BNet_DoInitialize(void* a1, uint32_t a2, void* arr, void* cb, void* a5, void* opt, uint8_t* a7) throw(...);
     bool bnet_DefaultAssertHandler(void* a1, void* a2);
 }
@@ -175,8 +175,8 @@ struct BNetOption {
     uint8_t pad201[0x15f];
 
     BNetOption(Allocator* alloc) {
-        void* a = bnet_Allocator_ctor_void_u_int64_void_void(alloc, (void*)&malloc, (void*)&free);
-        bnet_BNetOption_ctor(this, a, 0, 4, 0);
+        void* a = bnet_Allocator_ctor_uint64(alloc, (void*)&malloc, (void*)&free);
+        bnet_BNetOption_ctor_Allocator(this, a, 0, 4, 0);
     }
     BNetOption* setCb(bool (*fn)(void*, void*)) {
         cb = fn;
@@ -201,8 +201,8 @@ static __forceinline int CallStart(void* a1, uint32_t a2, void* sv, void* cb, vo
 int BNetInitHelper(void* a1, uint32_t a2, const char* host, uint16_t port) {
     bnet::EmptyTerminationCB cb;
     bnet::ServerInfoWrap servers;
-    void* sv = bnet_ServerInfo_ctor_char_u_short(&servers, host, port);
+    void* sv = bnet_ServerInfo_ctor_char(&servers, host, port);
     bnet::Allocator alloc;
     return CallStart(a1, a2, sv, &cb, 0, bnet::BNetOption(&alloc).setCb(&bnet_DefaultAssertHandler));
 }
-}   // namespace ns_bnet_BNet_Initialize_bnet_Product_bnet_Language_char_u_short
+}   // namespace ns_bnet_BNet_Initialize_ushort

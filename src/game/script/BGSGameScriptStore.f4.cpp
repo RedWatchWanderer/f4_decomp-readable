@@ -56,11 +56,11 @@ typedef BSTSmartPointer<Stream, BSTSmartPointerIntrusiveRefCount> StreamPtr;
 } // namespace BSResource
 
 struct BSFixedString;
-void BSFixedString_ctor_void(BSFixedString *);
+void BSFixedString_ctor(BSFixedString *);
 
 struct BSFixedString {
   const char *entry;
-  BSFixedString() { BSFixedString_ctor_void(this); }
+  BSFixedString() { BSFixedString_ctor(this); }
   ~BSFixedString();
 };
 
@@ -95,14 +95,14 @@ extern int FormatTextBuffer(char *, size_t, const char *, ...);
 extern int BSResource_GetOrCreateStream(const char *, void *, bool, void *);
 extern void GameScript_ConvertObjPathToName(const char *, BSFixedString &);
 extern const char *BSFixedString_QString(const BSFixedString *);
-extern const char string_1090[];
+extern const char str_Failed_to_load_script_order_file_initial[];
 class MemoryManager {
 public:
   struct AutoScrapBuffer {
     char *pPtr;
-    void MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(size_t, size_t);
+    void MemoryManager_AutoScrapBuffer_ctor_uint64(size_t, size_t);
     void MemoryManager_AutoScrapBuffer_dtor();
-    AutoScrapBuffer(size_t size, size_t align) { MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(size, align); }
+    AutoScrapBuffer(size_t size, size_t align) { MemoryManager_AutoScrapBuffer_ctor_uint64(size, align); }
     ~AutoScrapBuffer() { MemoryManager_AutoScrapBuffer_dtor(); }
   };
 };
@@ -179,7 +179,7 @@ void PreloadScriptArchive(BSScript::IVirtualMachine &arkVM) {
       }
     }
   } else {
-    BSScript::Internal::CachedErrorMessageImpl<const char *> error(string_1090);
+    BSScript::Internal::CachedErrorMessageImpl<const char *> error(str_Failed_to_load_script_order_file_initial);
     arkVM.methods->PostError(&arkVM, error, 1);
   }
 }
@@ -323,10 +323,10 @@ struct ScopedMemoryContext
 
     explicit ScopedMemoryContext(uint32_t auiContext)
     {
-        uiSaved = etMemContextS_2;
-        etMemContextS_2 = auiContext;
+        uiSaved = etMemContextS;
+        etMemContextS = auiContext;
     }
-    ~ScopedMemoryContext() { etMemContextS_2 = uiSaved; }
+    ~ScopedMemoryContext() { etMemContextS = uiSaved; }
 };
 
 // GameScript::`anonymous namespace'::ConvertObjNameToPath
@@ -507,21 +507,21 @@ namespace GameScript
 }
 
 // The thread's current memory context.
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 
 // Sets the thread's memory context for a scope and restores the old one at the end of it.
 class ScopedMemoryContext
 {
 public:
     ScopedMemoryContext(unsigned int a_context)
-        : m_oldContext(etMemContextS_2)
+        : m_oldContext(etMemContextS)
     {
-        etMemContextS_2 = a_context;
+        etMemContextS = a_context;
     }
 
     ~ScopedMemoryContext()
     {
-        etMemContextS_2 = m_oldContext;
+        etMemContextS = m_oldContext;
     }
 
 private:

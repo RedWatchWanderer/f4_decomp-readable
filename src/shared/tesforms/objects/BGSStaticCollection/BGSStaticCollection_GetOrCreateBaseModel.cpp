@@ -118,7 +118,7 @@ struct ModelCreateParams
     bool bLOD;
 };
 
-extern BSResource::EntryDB<BSModelDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_4;
+extern BSResource::EntryDB<BSModelDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 bool BSResource_EntryDB_BSModelDB_DBTraits_DemandUserCreate_lambda_fc72efbd(BSResource::EntryDB<BSModelDB::DBTraits>* apDB, ModelHandle& aHandle, ModelCreateParams& aParams);
 
@@ -136,7 +136,7 @@ bool BGSStaticCollection::GetOrCreateBaseModel(ModelHandle& aHandle, bool abMerg
     GenerateNIFID(id, abMergeShapes);
 
     BSResource::ErrorCode eResult = BSResource::EC_UNSUPPORTED;
-    ModelEntry* pEntry = BSTSingletonSDMBase_pinstanceS_4->kCache.Acquire(id, ModelCache::NoOpFunctor);
+    ModelEntry* pEntry = BSTSingletonSDMBase_pinstanceS_BSModelDB->kCache.Acquire(id, ModelCache::NoOpFunctor);
     if (pEntry)
     {
         if (aHandle.pEntry == pEntry)
@@ -148,7 +148,7 @@ bool BGSStaticCollection::GetOrCreateBaseModel(ModelHandle& aHandle, bool abMerg
     if (eResult != BSResource::EC_NONE)
     {
         ModelCreateParams kParams = { this, abMergeShapes, abLOD };
-        if (BSResource_EntryDB_BSModelDB_DBTraits_DemandUserCreate_lambda_fc72efbd(BSTSingletonSDMBase_pinstanceS_4, aHandle, kParams))
+        if (BSResource_EntryDB_BSModelDB_DBTraits_DemandUserCreate_lambda_fc72efbd(BSTSingletonSDMBase_pinstanceS_BSModelDB, aHandle, kParams))
             return true;
     }
     return false;

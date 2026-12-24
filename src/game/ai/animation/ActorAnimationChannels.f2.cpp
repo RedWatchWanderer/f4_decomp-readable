@@ -112,7 +112,7 @@ public:
 };
 namespace BGSAnimationSystemUtils { bool UseSpeedContoursForMovementCalculations(const Actor&); }
 namespace AnimationSystemUtils { bool GetActiveContourFromHolder(const IAnimationGraphManagerHolder&, BSTSmartPointer<AnimationSpeedContour>&); }
-extern void AnimationSpeedInformationTypes_GraphSpeedInput_ctor_void(GraphSpeedInput*);
+extern void AnimationSpeedInformationTypes_GraphSpeedInput_ctor(GraphSpeedInput*);
 template<class T, class V> class ActorSpeedChannel {
     V LastSpeed;
     float fScale;
@@ -136,7 +136,7 @@ template<> void ActorSpeedChannel<Actor,float>::operator()(const BSFixedString&,
         AdjustmentArena lastAdjustmentA;
         if (arActorC.pCurrentProcess) arActorC.pCurrentProcess->GetLastQueuedAnimationGraphAdjustments(lastAdjustmentA);
         GraphSpeedInput graphInput;
-        AnimationSpeedInformationTypes_GraphSpeedInput_ctor_void(&graphInput);
+        AnimationSpeedInformationTypes_GraphSpeedInput_ctor(&graphInput);
         AdjustmentArena adjustmentA;
         if (spcontour->GetGraphSpeedForRequestedSpeedAndDirection(RequestedSpeed(arfVal), Actor_GetDirection(&arActorC), lastAdjustmentA, graphInput, adjustmentA) != NoResponse) {
             if (abAllowEventQueuesC && arActorC.pCurrentProcess) arActorC.pCurrentProcess->QueueAnimationGraphAdjustments(adjustmentA);
@@ -465,7 +465,7 @@ extern float appTimer_fDelta;
 extern float fControllerIronSightMultSC_uValue_str;
 extern float fControllerXMaxSC_uValue_str;
 extern float fControllerXOffsetSC_uValue_str;
-extern PlayerControls* BSTSingletonSDMBase_pinstanceS_85;
+extern PlayerControls* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 
 template <class T, class V>
 class PlayerControllerXSumChannel {
@@ -483,7 +483,7 @@ void PlayerControllerXSumChannel<Actor, float>::operator()(const BSFixedString&,
         float fDelta = appTimer_fDelta * fControllerXSpeedSC_uValue_str;
         if (arfVariableToSet.GetSitSleepState() == 6 || arfVariableToSet.GetSitSleepState() == 8)
             fDelta *= fControllerIronSightMultSC_uValue_str;
-        XSum += fDelta * BSTSingletonSDMBase_pinstanceS_85->fLookSpeed;
+        XSum += fDelta * BSTSingletonSDMBase_pinstanceS_PlayerControls->fLookSpeed;
         float fMax = fControllerXMaxSC_uValue_str;
         float fMin = -fMax;
         if (XSum > fMax)
@@ -539,7 +539,7 @@ extern float fPitchSpeedRatioSC_uValue_str;
 extern float fControllerIronSightMultSC_uValue_str;
 extern float fControllerYMaxSC_uValue_str;
 extern float fControllerYOffsetSC_uValue_str;
-extern FrameTimer* BSTSingletonSDMBase_pinstanceS_85;
+extern FrameTimer* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 
 // Drains the value over the frame while the graph flag is set (faster in states 6 and 8), clamps it to
 // +/- the limit, clears it otherwise, and writes the offset value to result.
@@ -551,7 +551,7 @@ void PlayerControllerYSumChannel_Actor_float_operator_call(float* value, void*, 
         float rate = appTimer_fDelta * fControllerYSpeedSC_uValue_str * fPitchSpeedRatioSC_uValue_str;
         if (actor->GetState() == 6 || actor->GetState() == 8)
             rate *= fControllerIronSightMultSC_uValue_str;
-        *value -= rate * BSTSingletonSDMBase_pinstanceS_85->GetDelta();
+        *value -= rate * BSTSingletonSDMBase_pinstanceS_PlayerControls->GetDelta();
         float maximum = fControllerYMaxSC_uValue_str;
         float minimum = -maximum;
         if (*value > maximum)

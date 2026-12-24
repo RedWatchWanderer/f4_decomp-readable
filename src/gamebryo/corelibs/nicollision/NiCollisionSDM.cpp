@@ -33,7 +33,7 @@ enum VolumeKind { Sphere, Box, Capsule, Lozenge, Union, HalfSpace, VolumeCount }
 typedef CollisionRoutine VolumeRow[VolumeCount];
 
 typedef VolumeRow VolumePairs[VolumeCount];
-void* NiMalloc_u_int64(size_t bytes);
+void* NiMalloc_uint64(size_t bytes);
 void NiStream_RegisterLoader(const char* name, CollisionRoutine factory);
 extern bool NiCollisionSDM_ms_bInitialized;
 extern VolumeRow* NiBoundingVolume_ms_pfnTestFuncTable;
@@ -93,7 +93,7 @@ void InitializeCollisionTypes()
     NiBoundingVolume_ms_apfnLoaders = NiSphereBV_CreateFromStream;
     NiBoundingVolume_ms_apfnLoaders_4 = NiUnionBV_CreateFromStream;
 
-    VolumeRow* tests = static_cast<VolumeRow*>(NiMalloc_u_int64(sizeof(VolumePairs)));
+    VolumeRow* tests = static_cast<VolumeRow*>(NiMalloc_uint64(sizeof(VolumePairs)));
     tests[Sphere][Sphere] = NiSphereBV_SphereSphereTestIntersect;
     tests[Sphere][Box] = 0;
     tests[Sphere][Capsule] = 0;
@@ -136,7 +136,7 @@ void InitializeCollisionTypes()
     tests[HalfSpace][Union] = 0;
     tests[HalfSpace][HalfSpace] = NiHalfSpaceBV_HalfSpaceHalfSpaceTestIntersect;
 
-    VolumeRow* intersections = static_cast<VolumeRow*>(NiMalloc_u_int64(sizeof(VolumePairs)));
+    VolumeRow* intersections = static_cast<VolumeRow*>(NiMalloc_uint64(sizeof(VolumePairs)));
     intersections[Sphere][Sphere] = NiSphereBV_SphereSphereFindIntersect;
     intersections[Sphere][Box] = 0;
     intersections[Sphere][Capsule] = 0;
@@ -179,14 +179,14 @@ void InitializeCollisionTypes()
     intersections[HalfSpace][Union] = 0;
     intersections[HalfSpace][HalfSpace] = 0;
 
-    VolumeRow* triangleTests = static_cast<VolumeRow*>(NiMalloc_u_int64(sizeof(VolumeRow)));
+    VolumeRow* triangleTests = static_cast<VolumeRow*>(NiMalloc_uint64(sizeof(VolumeRow)));
     (*triangleTests)[Sphere] = NiSphereBV_SphereTriTestIntersect;
     (*triangleTests)[Box] = NiBoxBV_BoxTriTestIntersect;
     (*triangleTests)[Capsule] = NiCapsuleBV_CapsuleTriTestIntersect;
     (*triangleTests)[Lozenge] = 0;
     (*triangleTests)[Union] = NiUnionBV_UnionTriTestIntersect;
     (*triangleTests)[HalfSpace] = NiHalfSpaceBV_HalfSpaceTriTestIntersect;
-    VolumeRow* triangleIntersections = static_cast<VolumeRow*>(NiMalloc_u_int64(sizeof(VolumeRow)));
+    VolumeRow* triangleIntersections = static_cast<VolumeRow*>(NiMalloc_uint64(sizeof(VolumeRow)));
     (*triangleIntersections)[Sphere] = 0;
     (*triangleIntersections)[Box] = 0;
     (*triangleIntersections)[Capsule] = 0;
@@ -220,7 +220,7 @@ extern void* NiBoundingVolume_ms_apfnLoaders_2;
 extern void* NiBoundingVolume_ms_apfnLoaders_3;
 extern void* NiBoundingVolume_ms_apfnLoaders_4;
 extern void* NiBoundingVolume_ms_apfnLoaders_5;
-void NiFree_void(void*);
+void NiFree_NiMemoryDefines(void*);
 void NiStream_UnregisterLoader(const char*);
 
 void NiCollisionSDM_Shutdown()
@@ -235,10 +235,10 @@ void NiCollisionSDM_Shutdown()
         NiBoundingVolume_ms_apfnLoaders_3 = 0;
         NiBoundingVolume_ms_apfnLoaders = 0;
         NiBoundingVolume_ms_apfnLoaders_4 = 0;
-        NiFree_void(NiBoundingVolume_ms_pfnTestFuncTable);
-        NiFree_void(NiBoundingVolume_ms_pfnFindFuncTable);
-        NiFree_void(NiBoundingVolume_ms_pfnTriTestFuncTable);
-        NiFree_void(NiBoundingVolume_ms_pfnTriFindFuncTable);
+        NiFree_NiMemoryDefines(NiBoundingVolume_ms_pfnTestFuncTable);
+        NiFree_NiMemoryDefines(NiBoundingVolume_ms_pfnFindFuncTable);
+        NiFree_NiMemoryDefines(NiBoundingVolume_ms_pfnTriTestFuncTable);
+        NiFree_NiMemoryDefines(NiBoundingVolume_ms_pfnTriFindFuncTable);
         NiBoundingVolume_ms_pfnTestFuncTable = 0;
         NiBoundingVolume_ms_pfnFindFuncTable = 0;
         NiBoundingVolume_ms_pfnTriTestFuncTable = 0;

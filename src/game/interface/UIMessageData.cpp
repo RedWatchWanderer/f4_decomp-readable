@@ -7,20 +7,20 @@
 #include <new>
 
 // @f4 0x1412b92a0
-namespace ns_lambda_3917b636_operator_call_UIMessageData {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_UIMessageData_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_UIMessageData(unsigned int* apValue, void** appObject)
+bool UIMessageData_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_UIMessageData
+}   // namespace ns_UIMessageData_lambda_3917b636_operator_call
 
 // @f4 0x1412b92f0
-namespace ns_lambda_4b841932_operator_call_UIMessageData {
+namespace ns_UIMessageData_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -32,24 +32,24 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b841932_operator_call_UIMessageData(void* context, Entry** item)
+bool UIMessageData_lambda_4b841932_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_UIMessageData
+}   // namespace ns_UIMessageData_lambda_4b841932_operator_call
 
 // @f4 0x1412b9340
 namespace ns_ConsoleData_dtor {
@@ -164,19 +164,19 @@ struct FaderMessage : UIMessage
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern const MessageDispatch FaderData_vftable;
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
-extern __declspec(thread) int32_t etMemContextS_2;
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
+extern __declspec(thread) int32_t etMemContextS;
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-UIMessage* UIMessage_ctor_void(UIMessage* message);
+UIMessage* UIMessage_ctor(UIMessage* message);
 const FixedString* InterfaceStrings_QFaderMenu();
 void UIMessageQueue_AddMessage_FaderData(UIMessageQueue* queue, const FixedString* menu, uint32_t operation,
     FaderMessage** message);
 
 inline FaderMessage* InitializeFaderMessage(FaderMessage* message)
 {
-    UIMessage_ctor_void(message);
+    UIMessage_ctor(message);
     message->dispatch = &FaderData_vftable;
     message->state.Clear();
     message->opacity = 1.0f;
@@ -194,10 +194,10 @@ struct AllocationContextScope
     int32_t previous;
     void Enter(int32_t context)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = context;
+        previous = etMemContextS;
+        etMemContextS = context;
     }
-    void Leave() { etMemContextS_2 = previous; }
+    void Leave() { etMemContextS = previous; }
 };
 
 void SendUIMessage_SetImmediateWhiteFullFade()
@@ -211,7 +211,7 @@ void SendUIMessage_SetImmediateWhiteFullFade()
     FaderMessage* data = memory ? InitializeFaderMessage(memory) : 0;
     data->state.flags |= 2;
     FaderMessage* message = data;
-    UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_35;
+    UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     const FixedString* menu = InterfaceStrings_QFaderMenu();
     UIMessageQueue_AddMessage_FaderData(queue, menu, 1, &message);
     if (message)
@@ -254,15 +254,15 @@ public:
     static void CloseWorkshop(bool force) throw();
 };
 
-extern UI* BSTSingletonSDMBase_pinstanceS_26;
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
+extern __declspec(thread) unsigned int etMemContextS;
 
 class ScopedMemoryContext
 {
 public:
-    explicit ScopedMemoryContext(unsigned int context) throw() : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = previous; }
+    explicit ScopedMemoryContext(unsigned int context) throw() : previous(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = previous; }
 
 private:
     unsigned int previous;
@@ -274,82 +274,82 @@ namespace DialogueMenuUtils
 void OpenMenu()
 {
     const ScopedMemoryContext context(0x42);
-    UI* ui = BSTSingletonSDMBase_pinstanceS_26;
+    UI* ui = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     if (ui->GetMenuOpen(InterfaceStrings::QWorkshopMenu()))
         WorkshopMenu::CloseWorkshop(false);
-    UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_35;
+    UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     queue->AddMessage(InterfaceStrings::QDialogueMenu(), UI_MESSAGE_TYPE_SHOW);
 }
 }
 }   // namespace ns_DialogueMenuUtils_OpenMenu
 
 // @f4 0x1412ba3d0
-namespace ns_lambda_2a1f3e69_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_UIMessageData_lambda_2a1f3e69_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_2a1f3e69_operator_call(unsigned int* apValue, void** appObject)
+bool UIMessageData_lambda_2a1f3e69_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_2a1f3e69_operator_call
+}   // namespace ns_UIMessageData_lambda_2a1f3e69_operator_call
 
 // @f4 0x1412ba450
-namespace ns_lambda_9bb256e5_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_UIMessageData_lambda_9bb256e5_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_9bb256e5_operator_call(unsigned int* apValue, void** appObject)
+bool UIMessageData_lambda_9bb256e5_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_9bb256e5_operator_call
+}   // namespace ns_UIMessageData_lambda_9bb256e5_operator_call
 
 // @f4 0x1412ba4d0
-namespace ns_lambda_4617e4ed_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_UIMessageData_lambda_4617e4ed_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_4617e4ed_operator_call(unsigned int* apValue, void** appObject)
+bool UIMessageData_lambda_4617e4ed_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_4617e4ed_operator_call
+}   // namespace ns_UIMessageData_lambda_4617e4ed_operator_call
 
 // @f4 0x1412ba550
-namespace ns_lambda_b35d5f2f_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
-void BSResource_Streamer_RescheduleEntry_TES_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_UIMessageData_lambda_b35d5f2f_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_b35d5f2f_operator_call(unsigned int* apValue, void** appObject)
+bool UIMessageData_lambda_b35d5f2f_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_TES_2(BSTSingletonSDMBase_pinstanceS_23 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_b35d5f2f_operator_call
+}   // namespace ns_UIMessageData_lambda_b35d5f2f_operator_call
 
 // @f4 0x1412ba5d0
-namespace ns_lambda_0049365a_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_16;
-void BSResource_Streamer_RescheduleEntry_TES(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_UIMessageData_lambda_0049365a_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
+void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_0049365a_operator_call(unsigned int* apValue, void** appObject)
+bool UIMessageData_lambda_0049365a_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_TES(BSTSingletonSDMBase_pinstanceS_16 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_0049365a_operator_call
+}   // namespace ns_UIMessageData_lambda_0049365a_operator_call
 
 // @f4 0x1412ba660
-namespace ns_lambda_0221c6aa_operator_call {
+namespace ns_UIMessageData_lambda_0221c6aa_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -357,26 +357,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_0221c6aa_operator_call(void* context, ManagedObject* const& object)
+bool UIMessageData_lambda_0221c6aa_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_0221c6aa_operator_call
+}   // namespace ns_UIMessageData_lambda_0221c6aa_operator_call
 
 // @f4 0x1412ba6b0
-namespace ns_lambda_0221c6aa_helper_func_cdecl {
+namespace ns_UIMessageData_lambda_0221c6aa_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -384,54 +384,54 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_0221c6aa_helper_func_cdecl(ManagedObject* const& object)
+bool UIMessageData_lambda_0221c6aa_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_0221c6aa_helper_func_cdecl
+}   // namespace ns_UIMessageData_lambda_0221c6aa_helper_func_cdecl
 
 // @f4 0x1412ba730
-namespace ns_lambda_b054ebab_operator_call {
+namespace ns_UIMessageData_lambda_b054ebab_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_b054ebab_operator_call(void*, void** handle)
+bool UIMessageData_lambda_b054ebab_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_b054ebab_operator_call
+}   // namespace ns_UIMessageData_lambda_b054ebab_operator_call
 
 // @f4 0x1412ba750
-namespace ns_lambda_b054ebab_helper_func_cdecl {
-extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_UIMessageData_lambda_b054ebab_helper_func_cdecl {
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 // BSResource::EntryDB<BSStaticTriShapeDB::DBTraits>::Force // src: PDB 1.10.155
 void __fastcall BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(unsigned __int64 instance, const void* handle);
 
 // <lambda_b054ebabbe446e1aa9fccf3fc9228e37>::<helper_func_cdecl> // src: PDB 1.10.155
-char __fastcall lambda_b054ebab_helper_func_cdecl(const void* handle)
+char __fastcall UIMessageData_lambda_b054ebab_helper_func_cdecl(const void* handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return 1;
 }
-}   // namespace ns_lambda_b054ebab_helper_func_cdecl
+}   // namespace ns_UIMessageData_lambda_b054ebab_helper_func_cdecl
 
 // @f4 0x1412ba780
-namespace ns_lambda_86ef61b1_operator_call {
+namespace ns_UIMessageData_lambda_86ef61b1_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -439,26 +439,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_86ef61b1_operator_call(void* context, ManagedObject* const& object)
+bool UIMessageData_lambda_86ef61b1_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_86ef61b1_operator_call
+}   // namespace ns_UIMessageData_lambda_86ef61b1_operator_call
 
 // @f4 0x1412ba7d0
-namespace ns_lambda_86ef61b1_helper_func_cdecl {
+namespace ns_UIMessageData_lambda_86ef61b1_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -466,73 +466,73 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_86ef61b1_helper_func_cdecl(ManagedObject* const& object)
+bool UIMessageData_lambda_86ef61b1_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_86ef61b1_helper_func_cdecl
+}   // namespace ns_UIMessageData_lambda_86ef61b1_helper_func_cdecl
 
 // @f4 0x1412ba830
-namespace ns_lambda_155c5172_operator_call {
+namespace ns_UIMessageData_lambda_155c5172_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_155c5172_operator_call(void*, void** handle)
+bool UIMessageData_lambda_155c5172_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_lambda_155c5172_operator_call
+}   // namespace ns_UIMessageData_lambda_155c5172_operator_call
 
 // @f4 0x1412ba850
-namespace ns_lambda_155c5172_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_23;
+namespace ns_UIMessageData_lambda_155c5172_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* owner, void* entry);
 
-bool lambda_155c5172_helper_func_cdecl(void* entry)
+bool UIMessageData_lambda_155c5172_helper_func_cdecl(void* entry)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, entry);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, entry);
     return true;
 }
-}   // namespace ns_lambda_155c5172_helper_func_cdecl
+}   // namespace ns_UIMessageData_lambda_155c5172_helper_func_cdecl
 
 // @f4 0x1412ba880
-namespace ns_lambda_267a5cbf_operator_call {
+namespace ns_UIMessageData_lambda_267a5cbf_operator_call {
 // The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_16;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_267a5cbf_operator_call(void*, void** handle)
+bool UIMessageData_lambda_267a5cbf_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_16, handle);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, handle);
     return true;
 }
-}   // namespace ns_lambda_267a5cbf_operator_call
+}   // namespace ns_UIMessageData_lambda_267a5cbf_operator_call
 
 // @f4 0x1412ba8a0
-namespace ns_lambda_267a5cbf_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_16;
+namespace ns_UIMessageData_lambda_267a5cbf_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* owner, void* entry);
 
-bool lambda_267a5cbf_helper_func_cdecl(void* entry)
+bool UIMessageData_lambda_267a5cbf_helper_func_cdecl(void* entry)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_16, entry);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, entry);
     return true;
 }
-}   // namespace ns_lambda_267a5cbf_helper_func_cdecl
+}   // namespace ns_UIMessageData_lambda_267a5cbf_helper_func_cdecl
 
 // @f4 0x1412baec0
 namespace ns_UIMessageDataFactory_CreateT_FaderData {
@@ -562,7 +562,7 @@ extern bool FaderData_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 Object2* MemoryManager_Allocate(void*, int, int, int);
 void* MemoryManager_UpdateInitState(void*, void*);
-void* UIMessage_ctor_void(Object2*);
+void* UIMessage_ctor(Object2*);
 
 void* Object::UIMessageDataFactory_CreateT_FaderData()
 {
@@ -573,7 +573,7 @@ void* Object::UIMessageDataFactory_CreateT_FaderData()
     Object2* __restrict result2 = (Object2*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x38, 0, 0));
     if (result2)
     {
-        UIMessage_ctor_void(result2);
+        UIMessage_ctor(result2);
         this->m0 = result2;
         result2->m0 = FaderData_vftable;
         (&result2->m18)[0] = 0;
@@ -613,7 +613,7 @@ extern unsigned char InventoryUpdateData_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 Object2* MemoryManager_Allocate(void*, int, int32_t, int);
 void* MemoryManager_UpdateInitState(void*, void*);
-void* UIMessage_ctor_void(Object2*);
+void* UIMessage_ctor(Object2*);
 
 void* UIMessageDataFactory_CreateT_InventoryUpdateData(Object* __restrict apArg1)
 {
@@ -625,7 +625,7 @@ void* UIMessageDataFactory_CreateT_InventoryUpdateData(Object* __restrict apArg1
     result2 = (Object2*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0));
     if (0 != result2)
     {
-        UIMessage_ctor_void(result2);
+        UIMessage_ctor(result2);
         (&apArg1->m0)[0] = result2;
         result2->m0 = InventoryUpdateData_vftable;
         (&result2->m18)[0] = BSUntypedPointerHandle_21_5_hNull;
@@ -663,14 +663,14 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 extern const void* LoadingMenuData_vftable[];
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-UIMessage* UIMessage_ctor_void(UIMessage* message);
-FixedString* BSFixedString_ctor_void(FixedString* string);
+UIMessage* UIMessage_ctor(UIMessage* message);
+FixedString* BSFixedString_ctor(FixedString* string);
 
 inline LoadingMenuData* InitializeLoadingMenuData(LoadingMenuData* data)
 {
-    UIMessage_ctor_void(&data->message);
+    UIMessage_ctor(&data->message);
     data->message.vtable = LoadingMenuData_vftable;
-    BSFixedString_ctor_void(&data->loadingText);
+    BSFixedString_ctor(&data->loadingText);
     return data;
 }
 
@@ -706,7 +706,7 @@ struct RefHandleUIData
 
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void* MemoryManager_Allocate(uint64_t* heap, size_t size, int alignment, int flags);
-void UIMessage_ctor_void(ConstructedObject*);
+void UIMessage_ctor(ConstructedObject*);
 
 RefHandleUIData** UIMessageDataFactory_CreateT_RefHandleUIData(RefHandleUIData** out)
 {
@@ -716,7 +716,7 @@ RefHandleUIData** UIMessageDataFactory_CreateT_RefHandleUIData(RefHandleUIData**
     RefHandleUIData* data = (RefHandleUIData*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
     if (data)
     {
-        UIMessage_ctor_void((ConstructedObject*)data);
+        UIMessage_ctor((ConstructedObject*)data);
         *out = data;
         data->vtable = RefHandleUIData_vftable;
         data->unk18 = 0;
@@ -748,7 +748,7 @@ struct ConstructedObject;
 
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void* MemoryManager_Allocate(uint64_t* heap, size_t size, int alignment, int flags);
-void UIMessage_ctor_void(ConstructedObject* data);
+void UIMessage_ctor(ConstructedObject* data);
 
 TESFormUIData** UIMessageDataFactory_CreateT_TESFormUIData(TESFormUIData** out)
 {
@@ -758,7 +758,7 @@ TESFormUIData** UIMessageDataFactory_CreateT_TESFormUIData(TESFormUIData** out)
     TESFormUIData* data = (TESFormUIData*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
     if (data)
     {
-        UIMessage_ctor_void((ConstructedObject*)data);
+        UIMessage_ctor((ConstructedObject*)data);
         *out = data;
         data->vtable = (const void* const*)&TESFormUIData_vftable;
     }
@@ -790,19 +790,19 @@ struct Settings {
 };
 
 struct HolderTable;
-extern HolderTable BSTSingletonSDMOpStaticBuffer_cBuffer_144;
-extern Settings* BSTSingletonSDMBase_pinstanceS_8;
-extern Holder* BSTSingletonSDMBase_pinstanceS_246;
+extern HolderTable BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_InventoryUpdateEvent;
+extern Settings* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern Holder* BSTSingletonSDMBase_pinstanceS_EventSource_InventoryUpdateEvent;
 
 Holder* BSTGlobalEvent_EventSource_InventoryUpdateEvent_ctor(HolderTable* table, uint64_t* name);
 
 // The shared holder, looked up by the settings' name on first use.
 inline Holder* GetHolder()
 {
-    if (!BSTSingletonSDMBase_pinstanceS_246) {
-        BSTSingletonSDMBase_pinstanceS_246 = BSTGlobalEvent_EventSource_InventoryUpdateEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_144, &BSTSingletonSDMBase_pinstanceS_8->name);
+    if (!BSTSingletonSDMBase_pinstanceS_EventSource_InventoryUpdateEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_InventoryUpdateEvent = BSTGlobalEvent_EventSource_InventoryUpdateEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_InventoryUpdateEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->name);
     }
-    return BSTSingletonSDMBase_pinstanceS_246;
+    return BSTSingletonSDMBase_pinstanceS_EventSource_InventoryUpdateEvent;
 }
 
 // Passes the item on to the shared holder's registry.
@@ -873,15 +873,15 @@ struct Object
 	char pad08[0x10];
 	Member18 k18;
 };
-void UIMessage_ctor_void(Object* apThis);
+void UIMessage_ctor(Object* apThis);
 extern void* LoadingMenuData_vftable[];
-void BSFixedString_ctor_void(void* apThis);
+void BSFixedString_ctor(void* apThis);
 
 Object* LoadingMenuData_ctor(Object* apThis)
 {
-	UIMessage_ctor_void(apThis);
+	UIMessage_ctor(apThis);
 	apThis->pVtable = LoadingMenuData_vftable;
-	BSFixedString_ctor_void(&apThis->k18);
+	BSFixedString_ctor(&apThis->k18);
 	return apThis;
 }
 }   // namespace ns_LoadingMenuData_ctor
@@ -895,11 +895,11 @@ struct Object
 	volatile unsigned int uiValue;
 };
 extern void* RefHandleUIData_vftable[];
-void UIMessage_ctor_void(Object* apThis);
+void UIMessage_ctor(Object* apThis);
 
 Object* RefHandleUIData_ctor(Object* apThis)
 {
-	UIMessage_ctor_void(apThis);
+	UIMessage_ctor(apThis);
 	apThis->pVtable = RefHandleUIData_vftable;
 	apThis->uiValue = 0;
 	return apThis;
@@ -915,14 +915,14 @@ struct ConstructedObject
 };
 
 // Base constructor of the object.
-void UIMessage_ctor_void(ConstructedObject* object);
+void UIMessage_ctor(ConstructedObject* object);
 
 extern const char TESFormUIData_vftable;
 
 // Constructor: builds the base part, then installs this class's vtable.
 ConstructedObject* TESFormUIData_ctor(ConstructedObject* object)
 {
-    UIMessage_ctor_void(object);
+    UIMessage_ctor(object);
     object->vtable = &TESFormUIData_vftable;
     return object;
 }
@@ -1412,11 +1412,11 @@ void init_DEG_1_UIMessageData()
 // @f4 0x142ad1270
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_UIMessageData {
 extern unsigned char EmptyIdentifierSC_UIMessageData[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_UIMessageData()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_UIMessageData, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_UIMessageData, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_UIMessageData
 
@@ -1508,12 +1508,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

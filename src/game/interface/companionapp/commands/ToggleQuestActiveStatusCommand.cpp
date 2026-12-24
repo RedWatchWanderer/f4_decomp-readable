@@ -3,7 +3,7 @@
 #include "MemoryManager.h"
 
 // @f4 0x1409fb690
-namespace ns_lambda_81e2778a_operator_call {
+namespace ns_ToggleQuestActiveStatusCommand_lambda_81e2778a_operator_call {
 // src: reasoned name. An object whose virtual function at slot 6 is the one the walk calls.
 class SlotSixObject {
 public:
@@ -19,20 +19,20 @@ public:
 // src: reasoned name (one instance of a visitor functor template). Calls the object's slot 6 virtual when there
 // is an object, and asks for the next one; the functor itself is unused.
 struct SlotSixVisitor {
-    uint32_t lambda_81e2778a_operator_call(SlotSixObject* object) const;
+    uint32_t ToggleQuestActiveStatusCommand_lambda_81e2778a_operator_call(SlotSixObject* object) const;
 };
 
-uint32_t SlotSixVisitor::lambda_81e2778a_operator_call(SlotSixObject* object) const
+uint32_t SlotSixVisitor::ToggleQuestActiveStatusCommand_lambda_81e2778a_operator_call(SlotSixObject* object) const
 {
     if (object) {
         object->Slot06();
     }
     return 1;
 }
-}   // namespace ns_lambda_81e2778a_operator_call
+}   // namespace ns_ToggleQuestActiveStatusCommand_lambda_81e2778a_operator_call
 
 // @f4 0x1409fb6c0
-namespace ns_lambda_81e2778a_helper_func_cdecl {
+namespace ns_ToggleQuestActiveStatusCommand_lambda_81e2778a_helper_func_cdecl {
 // src: reasoned name. An object whose virtual function at slot 6 is the one the walk calls.
 class SlotSixObject {
 public:
@@ -47,14 +47,14 @@ public:
 
 // src: reasoned name (one instance of a visitor template). Calls the object's slot 6 virtual when there is an
 // object, and asks for the next one.
-uint32_t lambda_81e2778a_helper_func_cdecl(SlotSixObject* object)
+uint32_t ToggleQuestActiveStatusCommand_lambda_81e2778a_helper_func_cdecl(SlotSixObject* object)
 {
     if (object) {
         object->Slot06();
     }
     return 1;
 }
-}   // namespace ns_lambda_81e2778a_helper_func_cdecl
+}   // namespace ns_ToggleQuestActiveStatusCommand_lambda_81e2778a_helper_func_cdecl
 
 // @f4 0x1409fb6f0
 namespace ns_ToggleQuestActiveStatusCommand_ctor {
@@ -90,22 +90,22 @@ struct Object
 	unsigned int u30;
 };
 
-unsigned __int64 Json_Value_operator_index_jsoncpp(unsigned __int64, unsigned int);
+unsigned __int64 Json_Value_operator_index_uint_jsoncpp(unsigned __int64, unsigned int);
 unsigned int Json_Value_asUInt(unsigned __int64);
 
 void ToggleQuestActiveStatusCommand_Init(Object* apThis, unsigned __int64 auiArg1)
 {
-	unsigned __int64 r0 = Json_Value_operator_index_jsoncpp(auiArg1, 0);
+	unsigned __int64 r0 = Json_Value_operator_index_uint_jsoncpp(auiArg1, 0);
 	unsigned __int64 v0 = r0;
 	unsigned int r1 = Json_Value_asUInt(v0);
 	apThis->u28 = (unsigned int)r1;
 	unsigned __int64 v1 = r1;
-	unsigned __int64 r2 = Json_Value_operator_index_jsoncpp(auiArg1, 1);
+	unsigned __int64 r2 = Json_Value_operator_index_uint_jsoncpp(auiArg1, 1);
 	unsigned __int64 v2 = r2;
 	unsigned int r3 = Json_Value_asUInt(v2);
 	apThis->u2c = (unsigned int)r3;
 	unsigned __int64 v3 = r3;
-	unsigned __int64 r4 = Json_Value_operator_index_jsoncpp(auiArg1, 2);
+	unsigned __int64 r4 = Json_Value_operator_index_uint_jsoncpp(auiArg1, 2);
 	unsigned __int64 v4 = r4;
 	unsigned int r5 = Json_Value_asUInt(v4);
 	unsigned __int64 v5 = r5;

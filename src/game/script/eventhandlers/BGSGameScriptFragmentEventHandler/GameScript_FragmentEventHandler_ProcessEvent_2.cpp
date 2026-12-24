@@ -5,7 +5,7 @@
 #include <functional>
 #include <memory>
 #include <new>
-extern void BSFixedString_ctor_void(BSFixedString *) throw();
+extern void BSFixedString_ctor(BSFixedString *) throw();
 extern void BSFixedString_dtor(BSFixedString *) throw();
 class BSHandleRefObject : public NiRefObject {
 public:
@@ -21,28 +21,28 @@ struct TESPackageEvent {
   unsigned eType;
 };
 struct TerminalMenuItemRunEvent;
-extern BSFixedString OnStartEventC, OnEndEventC_BGSGameScriptFragmentEventHandler, OnChangeEventC;
-extern BSFixedString &BSFixedString_operator_assign_BSFixedString(BSFixedString *, const BSFixedString &);
+extern BSFixedString OnStartEventC, OnEndEventC, OnChangeEventC;
+extern BSFixedString &BSFixedString_operator_assign(BSFixedString *, const BSFixedString &);
 extern TESForm *TESForm_GetFormByNumericID(unsigned);
 template <class T> class BSTEventSource;
 enum BSEventNotifyControl { kContinue };
 class TESQuest;
 extern unsigned short TESQuestStage_usInvalidStageIndexC;
 
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 enum MEM_CONTEXT { kScript = 18 };
 class AutoMemContext {
   MEM_CONTEXT iOldMemContext;
 
 public:
   AutoMemContext(MEM_CONTEXT ctx, bool, const char *, int)
-      : iOldMemContext(static_cast<MEM_CONTEXT>(etMemContextS_2)) {
-    etMemContextS_2 = ctx;
+      : iOldMemContext(static_cast<MEM_CONTEXT>(etMemContextS)) {
+    etMemContextS = ctx;
   }
-  ~AutoMemContext() { etMemContextS_2 = iOldMemContext; }
+  ~AutoMemContext() { etMemContextS = iOldMemContext; }
 };
 class ScrapHeap;
-extern void *ScrapHeap_Allocate_u_int64_u_int64(ScrapHeap *, size_t, size_t);
+extern void *ScrapHeap_Allocate(ScrapHeap *, size_t, size_t);
 struct FunctionMethods;
 struct FunctionBody {
   FunctionMethods *methods;
@@ -51,7 +51,7 @@ struct FunctionMethods {
   void *callMethods[4];
   void (*Delete)(FunctionBody *, bool);
 };
-extern FunctionMethods std_Func_impl_vftable_69;
+extern FunctionMethods std_Func_impl_vftable_lambda_79fdf6b8;
 class GameVM;
 namespace GameScript {
 class FragmentEventHandler;
@@ -76,7 +76,7 @@ public:
   BSTThreadScrapSTLAllocator(const BSTThreadScrapSTLAllocator<U> &) {}
   ~BSTThreadScrapSTLAllocator() {}
   T *allocate(size_t n) {
-    return static_cast<T *>(ScrapHeap_Allocate_u_int64_u_int64(
+    return static_cast<T *>(ScrapHeap_Allocate(
         MemoryManager::Instance().GetThreadScrapHeap(), n * sizeof(T), 8));
   }
   void deallocate(T *, size_t);
@@ -93,7 +93,7 @@ public:
   ~BSTThreadScrapSTLAllocator() {}
 };
 static inline FunctionMethods *tableOf(const Captures &) {
-  return &std_Func_impl_vftable_69;
+  return &std_Func_impl_vftable_lambda_79fdf6b8;
 }
 template <class F> struct BoundFunction {
   union {
@@ -192,8 +192,8 @@ struct SingleActorArgument {
   void *vm;
   ~SingleActorArgument() { if (actor) actor->ReleaseHandleRef(); }
 };
-extern SingleActorArgument *GameScript_SingleActorArgument_ctor_NiPointer_TESObjectREFR_BSScript_IVirtualMachine(SingleActorArgument *, TESObjectREFR *const &, void *);
-extern EventFunction BSCore_CreateThreadScrapFunction_GameScript_SingleActorArgument(SingleActorArgument &&);
+extern SingleActorArgument *GameScript_SingleActorArgument_ctor_NiPointer(SingleActorArgument *, TESObjectREFR *const &, void *);
+extern EventFunction BSCore_CreateThreadScrapFunction_SingleActorArgument(SingleActorArgument &&);
 extern void GameVM_SendEventToObjectAndRelated(GameVM *, unsigned __int64, const BSFixedString &, const EventFunction &, const EventFunction &, const Callback &);
 class FragmentSystem {
 public:
@@ -224,17 +224,17 @@ BSEventNotifyControl FragmentEventHandler::ProcessEvent(
     const TESPackageEvent &aEvt, BSTEventSource<TESPackageEvent> *) {
   AutoMemContext context(kScript, true, 0, 0);
   BSFixedString objName, funcName, eventName;
-  BSFixedString_ctor_void(&objName);
-  BSFixedString_ctor_void(&funcName);
-  BSFixedString_ctor_void(&eventName);
+  BSFixedString_ctor(&objName);
+  BSFixedString_ctor(&funcName);
+  BSFixedString_ctor(&eventName);
   if (aEvt.eType == 0) {
-    BSFixedString_operator_assign_BSFixedString(&eventName, OnStartEventC);
+    BSFixedString_operator_assign(&eventName, OnStartEventC);
     rFragmentSystem.GetPackageBeginFragment(aEvt.uiPackageFormID, objName, funcName);
   } else if (aEvt.eType == 1) {
-    BSFixedString_operator_assign_BSFixedString(&eventName, OnEndEventC_BGSGameScriptFragmentEventHandler);
+    BSFixedString_operator_assign(&eventName, OnEndEventC);
     rFragmentSystem.GetPackageEndFragment(aEvt.uiPackageFormID, objName, funcName);
   } else {
-    BSFixedString_operator_assign_BSFixedString(&eventName, OnChangeEventC);
+    BSFixedString_operator_assign(&eventName, OnChangeEventC);
     rFragmentSystem.GetPackageChangeFragment(aEvt.uiPackageFormID, objName, funcName);
   }
   TESForm *form = TESForm_GetFormByNumericID(aEvt.uiPackageFormID);
@@ -242,11 +242,11 @@ BSEventNotifyControl FragmentEventHandler::ProcessEvent(
   {
     SetterFunction setter;
     SingleActorArgument eventActor;
-    EventFunction eventArgs = BSCore_CreateThreadScrapFunction_GameScript_SingleActorArgument(static_cast<SingleActorArgument &&>(
-        *GameScript_SingleActorArgument_ctor_NiPointer_TESObjectREFR_BSScript_IVirtualMachine(&eventActor, aEvt.actor, spVM)));
+    EventFunction eventArgs = BSCore_CreateThreadScrapFunction_SingleActorArgument(static_cast<SingleActorArgument &&>(
+        *GameScript_SingleActorArgument_ctor_NiPointer(&eventActor, aEvt.actor, spVM)));
     SingleActorArgument fragmentActor;
-    EventFunction args = BSCore_CreateThreadScrapFunction_GameScript_SingleActorArgument(static_cast<SingleActorArgument &&>(
-        *GameScript_SingleActorArgument_ctor_NiPointer_TESObjectREFR_BSScript_IVirtualMachine(&fragmentActor, aEvt.actor, spVM)));
+    EventFunction args = BSCore_CreateThreadScrapFunction_SingleActorArgument(static_cast<SingleActorArgument &&>(
+        *GameScript_SingleActorArgument_ctor_NiPointer(&fragmentActor, aEvt.actor, spVM)));
     GameVM_DispatchFragment(&rGameVM, aEvt.uiPackageFormID, objName, funcName, args,
                   eventName, eventArgs, 0, TESQuestStage_usInvalidStageIndexC, Callback(), setter);
   }

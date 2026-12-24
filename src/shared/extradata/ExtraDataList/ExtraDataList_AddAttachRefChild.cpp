@@ -110,8 +110,8 @@ enum MEM_CONTEXT {
     kAttachRefChildrenContext = 0x5e // src: reasoned from the allocation scope
 };
 
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
-#define activeMemContext etMemContextS_2 // src: reasoned from the thread-local context access
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
+#define activeMemContext etMemContextS // src: reasoned from the thread-local context access
 
 // src: PC_PDB_2019 0x1400078e0
 class AutoMemContext {

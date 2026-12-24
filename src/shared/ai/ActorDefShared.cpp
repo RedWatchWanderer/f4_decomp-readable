@@ -111,14 +111,14 @@ void init_KeywordActorTypeDogDO_SC()
 
 // @f4 0x142a55750
 namespace ns_init_KeywordPlayerCanStimpak {
-extern unsigned char KeywordPlayerCanStimpak_2[];
+extern unsigned char KeywordPlayerCanStimpak[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
 void atexit_KeywordPlayerCanStimpak();
 
 void init_KeywordPlayerCanStimpak()
 {
-    BGSDefaultObject_ctor(KeywordPlayerCanStimpak_2, "KeywordPlayerCanStimpak", 4, "This identifies an actor that can get a stimpak from the player when in bleedout.");
+    BGSDefaultObject_ctor(KeywordPlayerCanStimpak, "KeywordPlayerCanStimpak", 4, "This identifies an actor that can get a stimpak from the player when in bleedout.");
     atexit_atonexit(atexit_KeywordPlayerCanStimpak);
 }
 }   // namespace ns_init_KeywordPlayerCanStimpak
@@ -153,28 +153,28 @@ void init_NoPathFailureWarpingKeyword_SC()
 
 // @f4 0x142a55810
 namespace ns_init_PerkGrenadeTrajectoryObject_DO {
-extern unsigned char PerkGrenadeTrajectoryObject_DO_2[];
+extern unsigned char PerkGrenadeTrajectoryObject_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
 void atexit_PerkGrenadeTrajectoryObject_DO();
 
 void init_PerkGrenadeTrajectoryObject_DO()
 {
-    BGSDefaultObject_ctor(PerkGrenadeTrajectoryObject_DO_2, "PerkGrenadeTrajectoryObject_DO", 0x24, "The object used for the grenade trajectory perk");
+    BGSDefaultObject_ctor(PerkGrenadeTrajectoryObject_DO, "PerkGrenadeTrajectoryObject_DO", 0x24, "The object used for the grenade trajectory perk");
     atexit_atonexit(atexit_PerkGrenadeTrajectoryObject_DO);
 }
 }   // namespace ns_init_PerkGrenadeTrajectoryObject_DO
 
 // @f4 0x142a55850
 namespace ns_init_PerkGrenadeTrajectoryShader_DO {
-extern unsigned char PerkGrenadeTrajectoryShader_DO_2[];
+extern unsigned char PerkGrenadeTrajectoryShader_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
 void atexit_PerkGrenadeTrajectoryShader_DO();
 
 void init_PerkGrenadeTrajectoryShader_DO()
 {
-    BGSDefaultObject_ctor(PerkGrenadeTrajectoryShader_DO_2, "PerkGrenadeTrajectoryShader_DO", 0x58, "The effect shader used for the grenade trajectory perk");
+    BGSDefaultObject_ctor(PerkGrenadeTrajectoryShader_DO, "PerkGrenadeTrajectoryShader_DO", 0x58, "The effect shader used for the grenade trajectory perk");
     atexit_atonexit(atexit_PerkGrenadeTrajectoryShader_DO);
 }
 }   // namespace ns_init_PerkGrenadeTrajectoryShader_DO
@@ -243,10 +243,10 @@ void atexit_KeywordActorTypeDogDO_SC() { BGSDefaultObject_dtor(&KeywordActorType
 namespace ns_atexit_KeywordPlayerCanStimpak {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char KeywordPlayerCanStimpak_2;
+extern char KeywordPlayerCanStimpak;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_KeywordPlayerCanStimpak() { BGSDefaultObject_dtor(&KeywordPlayerCanStimpak_2); }
+void atexit_KeywordPlayerCanStimpak() { BGSDefaultObject_dtor(&KeywordPlayerCanStimpak); }
 }   // namespace ns_atexit_KeywordPlayerCanStimpak
 
 // @f4 0x142bb8050
@@ -273,18 +273,18 @@ void atexit_NoPathFailureWarpingKeyword_SC() { BGSDefaultObject_dtor(&NoPathFail
 namespace ns_atexit_PerkGrenadeTrajectoryObject_DO {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char PerkGrenadeTrajectoryObject_DO_2;
+extern char PerkGrenadeTrajectoryObject_DO;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_PerkGrenadeTrajectoryObject_DO() { BGSDefaultObject_dtor(&PerkGrenadeTrajectoryObject_DO_2); }
+void atexit_PerkGrenadeTrajectoryObject_DO() { BGSDefaultObject_dtor(&PerkGrenadeTrajectoryObject_DO); }
 }   // namespace ns_atexit_PerkGrenadeTrajectoryObject_DO
 
 // @f4 0x142bb8080
 namespace ns_atexit_PerkGrenadeTrajectoryShader_DO {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char PerkGrenadeTrajectoryShader_DO_2;
+extern char PerkGrenadeTrajectoryShader_DO;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_PerkGrenadeTrajectoryShader_DO() { BGSDefaultObject_dtor(&PerkGrenadeTrajectoryShader_DO_2); }
+void atexit_PerkGrenadeTrajectoryShader_DO() { BGSDefaultObject_dtor(&PerkGrenadeTrajectoryShader_DO); }
 }   // namespace ns_atexit_PerkGrenadeTrajectoryShader_DO

@@ -67,7 +67,7 @@ bool BSPathManagerUtils::QIsTaskletThread()
 }   // namespace ns_BSPathManagerUtils_QIsTaskletThread
 
 // @f4 0x1424a4430
-namespace ns_BSActorPathingMessage_ctor_void {
+namespace ns_BSActorPathingMessage_ctor_BSPathManager {
 struct TargetStruct
 {
     int32_t unk00;
@@ -75,7 +75,7 @@ struct TargetStruct
     uint64_t unk10;
 };
 
-extern "C" TargetStruct* BSActorPathingMessage_ctor_void(TargetStruct* self)
+extern "C" TargetStruct* BSActorPathingMessage_ctor_BSPathManager(TargetStruct* self)
 {
     self->unk00 = -1;
     self->unk08 = 0;
@@ -83,10 +83,10 @@ extern "C" TargetStruct* BSActorPathingMessage_ctor_void(TargetStruct* self)
 
     return self;
 }
-}   // namespace ns_BSActorPathingMessage_ctor_void
+}   // namespace ns_BSActorPathingMessage_ctor_BSPathManager
 
 // @f4 0x1424a4450
-namespace ns_BSActorPathingMessage_ctor_BSPathManager {
+namespace ns_BSActorPathingMessage_ctor_PATHING_MESSAGE_TYPE {
 extern "C" long _InterlockedIncrement(long* addend);
 
 struct RefCountedFirst
@@ -108,7 +108,7 @@ struct Object
     RefCountedSecond* unknown010;
 };
 
-Object* BSActorPathingMessage_ctor_BSPathManager(Object* object, uint32_t value, RefCountedFirst** first, RefCountedSecond** second)
+Object* BSActorPathingMessage_ctor_PATHING_MESSAGE_TYPE(Object* object, uint32_t value, RefCountedFirst** first, RefCountedSecond** second)
 {
     object->unknown000 = value;
     object->unknown008 = *first;
@@ -121,10 +121,10 @@ Object* BSActorPathingMessage_ctor_BSPathManager(Object* object, uint32_t value,
         _InterlockedIncrement(&secondRef->unknown000);
     return object;
 }
-}   // namespace ns_BSActorPathingMessage_ctor_BSPathManager
+}   // namespace ns_BSActorPathingMessage_ctor_PATHING_MESSAGE_TYPE
 
 // @f4 0x1424a4490
-namespace ns_BSActorPathingMessage_ctor_BSActorPathingMessage {
+namespace ns_BSActorPathingMessage_ctor_BSPathManager_2 {
 struct RefCountedA
 {
     void* vtable;
@@ -150,7 +150,7 @@ struct DestData
     RefCountedB* second;
 };
 
-DestData* BSActorPathingMessage_ctor_BSActorPathingMessage(DestData* dest, const SourceData* src)
+DestData* BSActorPathingMessage_ctor_BSPathManager_2(DestData* dest, const SourceData* src)
 {
     dest->value = src->value;
     dest->first = src->first;
@@ -163,11 +163,11 @@ DestData* BSActorPathingMessage_ctor_BSActorPathingMessage(DestData* dest, const
         _InterlockedIncrement(&second->refCount);
     return dest;
 }
-}   // namespace ns_BSActorPathingMessage_ctor_BSActorPathingMessage
+}   // namespace ns_BSActorPathingMessage_ctor_BSPathManager_2
 
 // @f4 0x1424a44d0
 namespace ns_BSActorPathingMessage_operator_assign {
-extern "C" void BSTSmartPointer_operator_assign_BGSDeferredPathHelper_2(void* a, void* b);
+extern "C" void BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(void* a, void* b);
 
 struct RefCounted {
     void** vtable;
@@ -199,7 +199,7 @@ extern "C" Cls* BSActorPathingMessage_operator_assign(Cls* self, Cls* other)
             }
         }
     }
-    BSTSmartPointer_operator_assign_BGSDeferredPathHelper_2(&self->unk10, &other->unk10);
+    BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(&self->unk10, &other->unk10);
     return self;
 }
 }   // namespace ns_BSActorPathingMessage_operator_assign
@@ -320,7 +320,7 @@ uint8_t* InitializeFields8And10And19And0(uint8_t* fields) {
 namespace ns_BSPathManager_Release {
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void* event);
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObjectEx(void* handle, unsigned long milliseconds, int alertable);
@@ -329,8 +329,8 @@ void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -379,18 +379,18 @@ void WorkerHolder::BSPathManager_Release()
 }   // namespace ns_BSPathManager_Release
 
 // @f4 0x1424a4e90
-namespace ns_BSPathManager_DrawPath_NiPointer_NiAVObject_bool {
+namespace ns_BSPathManager_DrawPath_NiAVObject {
 // Under memory context 8, hands the block to one of the owner's two allocators (+0x100 when the flag is set,
 // +0x2e00 otherwise) through its virtual slot 1; always returns true. Real name unknown.
 
 // The thread's current memory context id.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for a scope.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() throw() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() throw() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -413,23 +413,23 @@ struct AllocatorPair
 
 struct AllocatorOwner
 {
-    bool BSPathManager_DrawPath_NiPointer_NiAVObject_bool(void* block, bool useFirst);
+    bool BSPathManager_DrawPath_NiAVObject(void* block, bool useFirst);
 
     AllocatorPair* allocators;
 };
 
-bool AllocatorOwner::BSPathManager_DrawPath_NiPointer_NiAVObject_bool(void* block, bool useFirst)
+bool AllocatorOwner::BSPathManager_DrawPath_NiAVObject(void* block, bool useFirst)
 {
     MemoryContextScope scope(8);
     BlockAllocator& allocator = useFirst ? allocators->first : allocators->second;
     allocator.ReleaseBlock(block);
     return true;
 }
-}   // namespace ns_BSPathManager_DrawPath_NiPointer_NiAVObject_bool
+}   // namespace ns_BSPathManager_DrawPath_NiAVObject
 
 // @f4 0x1424a4f00
-namespace ns_BSPathManager_DrawPath_NiPointer_NiNode_bool {
-extern __declspec(thread) uint32_t etMemContextS_2;
+namespace ns_BSPathManager_DrawPath_NiNode {
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct SavedContext
 {
@@ -454,19 +454,19 @@ struct PoolOwner
 {
     PoolSet* pools;
 
-    bool BSPathManager_DrawPath_NiPointer_NiNode_bool(void* block, bool usePrimary);
+    bool BSPathManager_DrawPath_NiNode(void* block, bool usePrimary);
 };
 
-bool PoolOwner::BSPathManager_DrawPath_NiPointer_NiNode_bool(void* block, bool usePrimary)
+bool PoolOwner::BSPathManager_DrawPath_NiNode(void* block, bool usePrimary)
 {
-    SavedContext saved = { etMemContextS_2 };
-    etMemContextS_2 = 8;
+    SavedContext saved = { etMemContextS };
+    etMemContextS = 8;
     Pool* pool = usePrimary ? &pools->primary : &pools->secondary;
     pool->Unk01(block);
-    etMemContextS_2 = saved.value;
+    etMemContextS = saved.value;
     return true;
 }
-}   // namespace ns_BSPathManager_DrawPath_NiPointer_NiNode_bool
+}   // namespace ns_BSPathManager_DrawPath_NiNode
 
 // @f4 0x1424a4f70
 namespace ns_BSPathManager_GetRayCastPath {
@@ -477,15 +477,15 @@ struct Object
 	unsigned __int64 u0;
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void PathManagerImpl_GetRayCastPath(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
 
 void BSPathManager_GetRayCastPath(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
 {
-	unsigned int v0 = etMemContextS_2;
-	etMemContextS_2 = 0x4a;
+	unsigned int v0 = etMemContextS;
+	etMemContextS = 0x4a;
 	PathManagerImpl_GetRayCastPath(apThis->u0, auiArg1, auiArg2, auiArg3, auiArg4);
-	etMemContextS_2 = v0;
+	etMemContextS = v0;
 }
 }   // namespace ns_BSPathManager_GetRayCastPath
 
@@ -498,15 +498,15 @@ struct Object
 	unsigned __int64 u0;
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void PathManagerImpl_GetRayCastPathToNavmesh(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned char);
 
 void BSPathManager_GetRayCastPathToNavMesh(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4, unsigned char auiArg5)
 {
-	unsigned int v0 = etMemContextS_2;
-	etMemContextS_2 = 0x4a;
+	unsigned int v0 = etMemContextS;
+	etMemContextS = 0x4a;
 	PathManagerImpl_GetRayCastPathToNavmesh(apThis->u0, auiArg1, auiArg2, auiArg3, auiArg4, (unsigned char)((unsigned char)auiArg5));
-	etMemContextS_2 = v0;
+	etMemContextS = v0;
 }
 }   // namespace ns_BSPathManager_GetRayCastPathToNavMesh
 
@@ -526,13 +526,13 @@ namespace ns_BSPathManager_Update {
 // Real names unknown.
 
 // The thread's current memory context id (a field of the thread-local block).
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for a scope.  Reasoned name.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -634,7 +634,7 @@ void BSPathManager_GetRequestPathBuilder(void* apArg1)
 }   // namespace ns_BSPathManager_GetRequestPathBuilder
 
 // @f4 0x1424a5280
-namespace ns_PathingTaskData_ctor_void {
+namespace ns_PathingTaskData_ctor_BSPathManager {
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(void* array);
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
@@ -684,10 +684,10 @@ PathingTaskData::PathingTaskData() : state(0), request(0), messageQueue(0), path
 {
     ++ActivePathingTaskDatas;
 }
-}   // namespace ns_PathingTaskData_ctor_void
+}   // namespace ns_PathingTaskData_ctor_BSPathManager
 
 // @f4 0x1424a5300
-namespace ns_PathingTaskData_ctor_BSPathManager {
+namespace ns_PathingTaskData_ctor_BSTSmartPointer {
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(void* array);
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
@@ -747,7 +747,7 @@ PathingTaskData::PathingTaskData(BSTSmartPointer& request, BSTSmartPointer& mess
     ++ActivePathingTaskDatas;
     PathingTaskData_Setup(request, messageQueue);
 }
-}   // namespace ns_PathingTaskData_ctor_BSPathManager
+}   // namespace ns_PathingTaskData_ctor_BSTSmartPointer
 
 // @f4 0x1424a5790
 namespace ns_PathingTaskData_Setup {
@@ -819,8 +819,8 @@ void MaterialBinding::PathingTaskData_Setup(const PropertyPointer& newProperty, 
 }   // namespace ns_PathingTaskData_Setup
 
 // @f4 0x1424a7570
-namespace ns_PathManagerImpl_DrawPath_NiPointer_NiAVObject_bool {
-extern "C" bool PathManagerImpl_DrawPath_NiPointer_NiAVObject_bool(void* self, uint32_t a2, uint8_t flag)
+namespace ns_PathManagerImpl_DrawPath_NiAVObject {
+extern "C" bool PathManagerImpl_DrawPath_NiAVObject(void* self, uint32_t a2, uint8_t flag)
 {
     uint8_t* p = static_cast<uint8_t*>(self);
     void** obj;
@@ -835,11 +835,11 @@ extern "C" bool PathManagerImpl_DrawPath_NiPointer_NiAVObject_bool(void* self, u
     fn(obj);
     return true;
 }
-}   // namespace ns_PathManagerImpl_DrawPath_NiPointer_NiAVObject_bool
+}   // namespace ns_PathManagerImpl_DrawPath_NiAVObject
 
 // @f4 0x1424a75b0
-namespace ns_PathManagerImpl_DrawPath_NiPointer_NiNode_bool {
-extern "C" bool PathManagerImpl_DrawPath_NiPointer_NiNode_bool(void* self, uint32_t unused, bool flag)
+namespace ns_PathManagerImpl_DrawPath_NiNode {
+extern "C" bool PathManagerImpl_DrawPath_NiNode(void* self, uint32_t unused, bool flag)
 {
     uint8_t* p = static_cast<uint8_t*>(self);
     if (flag) {
@@ -853,7 +853,7 @@ extern "C" bool PathManagerImpl_DrawPath_NiPointer_NiNode_bool(void* self, uint3
     fn(p);
     return true;
 }
-}   // namespace ns_PathManagerImpl_DrawPath_NiPointer_NiNode_bool
+}   // namespace ns_PathManagerImpl_DrawPath_NiNode
 
 // @f4 0x1424a79b0
 namespace ns_PathManagerImpl_RequestPause {
@@ -863,10 +863,10 @@ namespace ns_PathManagerImpl_RequestPause {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name) throw();   // BSSpinLock::Lock
 
 // Holds a BSSpinLock for a scope.  src: modding community (BSAutoLock)
-struct BSAutoLock1424a79b0
+struct LocalBSAutoLock
 {
-    BSAutoLock1424a79b0(BSSpinLock* lock) : lock(lock) { BSSpinLock_Lock(lock, 0); }
-    ~BSAutoLock1424a79b0()
+    LocalBSAutoLock(BSSpinLock* lock) : lock(lock) { BSSpinLock_Lock(lock, 0); }
+    ~LocalBSAutoLock()
     {
         if (lock) {
             uint32_t count = lock->lockCount;
@@ -897,7 +897,7 @@ struct StatefulObject
 
 void StatefulObject::Request()
 {
-    BSAutoLock1424a79b0 locker(&lock);
+    LocalBSAutoLock locker(&lock);
     switch (state) {
     case 0:
         state = 1;
@@ -1465,12 +1465,12 @@ void PathManagerImpl_TaskUnlock(Obj* self) {
 }   // namespace ns_PathManagerImpl_TaskUnlock
 
 // @f4 0x1424a8610
-namespace ns_lambda_86052b62_operator_call {
+namespace ns_BSPathManager_lambda_86052b62_operator_call {
 uint64_t BSJobs_JobList_AddJob(uint64_t, uint64_t, uint64_t, uint32_t);
 
 extern unsigned char PathingTaskData_ProcessPhysicsPathingTask_address[];
 
-uint32_t lambda_86052b62_operator_call(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint32_t BSPathManager_lambda_86052b62_operator_call(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg3);
     const uint8_t value2 = *reinterpret_cast<const uint8_t*>(value1 + 0x68);
@@ -1501,10 +1501,10 @@ uint32_t lambda_86052b62_operator_call(uint64_t arg1, uint64_t arg2, uint64_t ar
     *reinterpret_cast<uint32_t*>(value11) = (*reinterpret_cast<const uint32_t*>(value11) + 1);
     return 1;
 }
-}   // namespace ns_lambda_86052b62_operator_call
+}   // namespace ns_BSPathManager_lambda_86052b62_operator_call
 
 // @f4 0x1424a8670
-namespace ns_lambda_51e1baeb_operator_call {
+namespace ns_BSPathManager_lambda_51e1baeb_operator_call {
 int64_t BSPrecisionTimer_GetTimer();
 int atexit_atonexit(void (*func)());
 
@@ -1560,7 +1560,7 @@ struct TimedOwner {
 void PathingTaskData_ProcessPhysicsPathingTask(TimedOwner* owner);
 
 // Flushes the owner's pending work, then returns nonzero while the shared timer has not run out.
-int lambda_51e1baeb_operator_call(void*, void*, TimedOwner** ownerRef)
+int BSPathManager_lambda_51e1baeb_operator_call(void*, void*, TimedOwner** ownerRef)
 {
     TimedOwner* owner = *ownerRef;
     if (owner->unk68 || owner->unk69) {
@@ -1568,13 +1568,13 @@ int lambda_51e1baeb_operator_call(void*, void*, TimedOwner** ownerRef)
     }
     return !GetTimer().IsExpired();
 }
-}   // namespace ns_lambda_51e1baeb_operator_call
+}   // namespace ns_BSPathManager_lambda_51e1baeb_operator_call
 
 // @f4 0x1424a8740
-namespace ns_lambda_0e022c9f_operator_call {
+namespace ns_BSPathManager_lambda_0e022c9f_operator_call {
 uint64_t PathManagerServer_AttachTask(uint64_t, uint64_t);
 
-uint32_t lambda_0e022c9f_operator_call(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint32_t BSPathManager_lambda_0e022c9f_operator_call(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg3);
     const uint8_t value2 = *reinterpret_cast<const uint8_t*>(value1 + 0x68);
@@ -1593,37 +1593,37 @@ uint32_t lambda_0e022c9f_operator_call(uint64_t arg1, uint64_t arg2, uint64_t ar
     PathManagerServer_AttachTask(value5, arg3);
     return 1;
 }
-}   // namespace ns_lambda_0e022c9f_operator_call
+}   // namespace ns_BSPathManager_lambda_0e022c9f_operator_call
 
 // @f4 0x1424a8770
-namespace ns_BSCRC32_CRC_BSPathingRequest_BSPathingRequest_u_int_BSPathManager {
+namespace ns_BSCRC32_CRC_BSPathingRequest_BSPathManager {
 extern "C" {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* out, uint64_t value, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
-// BSCRC32_CRC_BSPathingRequest_BSPathingRequest_u_int_BSPathManager: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_BSPathingRequest_BSPathingRequest_u_int_BSPathManager(uint64_t* value, uint32_t seed)
+// BSCRC32_CRC_BSPathingRequest_BSPathManager: hash a 64-bit value with the supplied seed.
+uint32_t BSCRC32_CRC_BSPathingRequest_BSPathManager(uint64_t* value, uint32_t seed)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_BSPathingRequest_BSPathingRequest_u_int_BSPathManager
+}   // namespace ns_BSCRC32_CRC_BSPathingRequest_BSPathManager
 
 // @f4 0x1424a8790
-namespace ns_BSCRC32_CRC_BSPathingRequest_BSPathingRequest_u_int_BSIntToType_8_BSPathManager {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t*, uint64_t, uint32_t);
+namespace ns_BSCRC32_CRC_BSPathingRequest_BSIntToType_BSPathManager {
+void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
-uint32_t BSCRC32_CRC_BSPathingRequest_BSPathingRequest_u_int_BSIntToType_8_BSPathManager(uint64_t* source, uint32_t scale, uint32_t count)
+uint32_t BSCRC32_CRC_BSPathingRequest_BSIntToType_BSPathManager(uint64_t* source, uint32_t scale, uint32_t count)
 {
     uint32_t value;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&value, *source, scale);
+    BSCRC32_GenerateCRC_uint64(&value, *source, scale);
     return value;
 }
-}   // namespace ns_BSCRC32_CRC_BSPathingRequest_BSPathingRequest_u_int_BSIntToType_8_BSPathManager
+}   // namespace ns_BSCRC32_CRC_BSPathingRequest_BSIntToType_BSPathManager
 
 // @f4 0x1424a87d0
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSPathManager {
+namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_PathingTaskData {
 // Releases the entry's value object.  src: reasoned (call on removal)
 extern void BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release(void* value);
 
@@ -1676,21 +1676,21 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSPathManager
+}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_PathingTaskData
 
 // @f4 0x1424a8990
-namespace ns_BSTArray_ConstructItems_BSPathManager {
+namespace ns_BSTArray_ConstructItems_BSPathingNode_BSScrapArrayAllocator {
 struct FormatResource;
 struct FormatName;
 
 struct FormatStyle;
-FormatStyle* BSPathingNode_ctor_BSPathingNode(FormatStyle* destination, const FormatStyle& source) throw();
+FormatStyle* BSPathingNode_ctor_2(FormatStyle* destination, const FormatStyle& source) throw();
 
 struct FormatStyle
 {
     __forceinline FormatStyle(const FormatStyle& source) throw()
     {
-        BSPathingNode_ctor_BSPathingNode(this, source);
+        BSPathingNode_ctor_2(this, source);
     }
 
     uint32_t color;
@@ -1715,7 +1715,7 @@ struct StyleArray
 };
 
 
-void BSTArray_ConstructItems_BSPathManager(StyleArray* array, uint32_t start, uint32_t count, const FormatStyle& source)
+void BSTArray_ConstructItems_BSPathingNode_BSScrapArrayAllocator(StyleArray* array, uint32_t start, uint32_t count, const FormatStyle& source)
 {
     FormatStyle* destination = array->entries + start;
     if (count != 0)
@@ -1729,10 +1729,10 @@ void BSTArray_ConstructItems_BSPathManager(StyleArray* array, uint32_t start, ui
         while (--remaining != 0);
     }
 }
-}   // namespace ns_BSTArray_ConstructItems_BSPathManager
+}   // namespace ns_BSTArray_ConstructItems_BSPathingNode_BSScrapArrayAllocator
 
 // @f4 0x1424a8a30
-namespace ns_BSTArray_CopyTo_BSTArray_BSPathingNode_BSScrapArrayAllocator {
+namespace ns_BSTArray_CopyTo_BSPathManager {
 // Reference counter of the engine's intrusive smart pointers.  // src: PC_PDB_2019
 struct BSIntrusiveRefCounted
 {
@@ -1881,7 +1881,7 @@ bool BSTArray<BSPathingNode, BSTArrayHeapAllocator>::CopyTo<BSPathingNode, BSScr
     }
     return bResult;
 }
-}   // namespace ns_BSTArray_CopyTo_BSTArray_BSPathingNode_BSScrapArrayAllocator
+}   // namespace ns_BSTArray_CopyTo_BSPathManager
 
 // @f4 0x1424a8c40
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_0e022c9f {
@@ -2287,7 +2287,7 @@ void TaskTable::BSTScatterTableBase_ForEachImpl_lambda_86052b62<AddPhysicsJobs>(
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_86052b62
 
 // @f4 0x1424a8ee0
-namespace ns_BSTScatterTableKernel_GetAt_BSPathManager {
+namespace ns_BSTScatterTableKernel_GetAt_BSPathingRequest_PathingTaskData_NoOpPreviousValueFunctor {
 struct HashEntry
 {
     unsigned long long key;     // 00
@@ -2303,7 +2303,7 @@ struct HashTableHeader
     HashEntry* sentinel;        // 10
 };
 
-bool BSTScatterTableKernel_GetAt_BSPathManager(HashTableHeader* table, HashEntry* entries, unsigned int hash, const unsigned long long* key)
+bool BSTScatterTableKernel_GetAt_BSPathingRequest_PathingTaskData_NoOpPreviousValueFunctor(HashTableHeader* table, HashEntry* entries, unsigned int hash, const unsigned long long* key)
 {
     HashEntry* found = 0;
     if (entries) {
@@ -2323,15 +2323,15 @@ bool BSTScatterTableKernel_GetAt_BSPathManager(HashTableHeader* table, HashEntry
     }
     return found ? true : false;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSPathManager
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSPathingRequest_PathingTaskData_NoOpPreviousValueFunctor
 
 // @f4 0x1424a8f50
-namespace ns_BSTScatterTableKernel_GetAt_BSPathManager_2 {
+namespace ns_BSTScatterTableKernel_GetAt_BSPathManager {
 struct ScatterValue {
     void* object;
 };
 
-void BSTSmartPointer_operator_assign_BSPathManager(ScatterValue& out, const ScatterValue* value);
+void BSTSmartPointer_operator_assign_PathingTaskData_BSTSmartPointerIntrusiveRefCount_BSPathManager(ScatterValue& out, const ScatterValue* value);
 
 struct ScatterEntry {
     uint64_t key;
@@ -2368,13 +2368,13 @@ bool ScatterTable::GetImpl(ScatterEntry* entries, uint32_t hash, const uint64_t&
     }
     bool found = result != 0;
     if (found)
-        BSTSmartPointer_operator_assign_BSPathManager(out, &result->value);
+        BSTSmartPointer_operator_assign_PathingTaskData_BSTSmartPointerIntrusiveRefCount_BSPathManager(out, &result->value);
     return found;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSPathManager_2
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSPathManager
 
 // @f4 0x1424a8fc0
-namespace ns_BSTScatterTableBase_KillTable_BSPathManager {
+namespace ns_BSTScatterTableBase_KillTable_BSPathingRequest_PathingTaskData {
 // Clears a hash map's buckets: runs the entry callback on every chained entry,
 // releases its stored value, then frees the bucket block when asked to.
 // src: reasoned name (hash map clear)
@@ -2405,7 +2405,7 @@ struct HashMap {
 
 typedef void (*EntryCallback)(MapEntry* entry, void** value);
 
-int BSTScatterTableBase_KillTable_BSPathManager(HashMap* map, EntryCallback callback, bool freeBuckets)
+int BSTScatterTableBase_KillTable_BSPathingRequest_PathingTaskData(HashMap* map, EntryCallback callback, bool freeBuckets)
 {
     MapEntry* entry = map->buckets;
     if (entry != 0) {
@@ -2437,10 +2437,10 @@ int BSTScatterTableBase_KillTable_BSPathManager(HashMap* map, EntryCallback call
     map->unk0c = map->count;
     return map->count;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_BSPathManager
+}   // namespace ns_BSTScatterTableBase_KillTable_BSPathingRequest_PathingTaskData
 
 // @f4 0x1424a90a0
-namespace ns_BSTScatterTableBase_KillTable_ClearDataMapFunctor_bool {
+namespace ns_BSTScatterTableBase_KillTable_ClearDataMapFunctor {
 // Clears a hash map's buckets: runs the entry callback on every chained entry,
 // releases its stored value, then frees the bucket block when asked to.
 // src: reasoned name (hash map clear)
@@ -2470,7 +2470,7 @@ struct HashMap {
     MapEntry* buckets;   // 0x20
 };
 
-int BSTScatterTableBase_KillTable_ClearDataMapFunctor_bool(HashMap* map, void* owner, bool freeBuckets)
+int BSTScatterTableBase_KillTable_ClearDataMapFunctor(HashMap* map, void* owner, bool freeBuckets)
 {
     MapEntry* entry = map->buckets;
     if (entry != 0) {
@@ -2502,7 +2502,7 @@ int BSTScatterTableBase_KillTable_ClearDataMapFunctor_bool(HashMap* map, void* o
     map->unk0c = map->count;
     return map->count;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_ClearDataMapFunctor_bool
+}   // namespace ns_BSTScatterTableBase_KillTable_ClearDataMapFunctor
 
 // @f4 0x1424a9180
 namespace ns_BSTScatterTableKernel_SetAt_BSPathManager {
@@ -2556,8 +2556,8 @@ struct ScatterEntry {
 };
 
 struct ScatterTable;
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSPathManager(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_PathingTaskData(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 
 struct ScatterTable {
     uint32_t flagsOrReserved;
@@ -2590,10 +2590,10 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* k
             } while (cur != sentinel);
 
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSPathManager(this, entries);
+                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_PathingTaskData(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&existingHash, entry->key, 0);
+                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
                         new (freeEntry) ScatterEntry(*key, *value, entry->next);
@@ -2625,18 +2625,18 @@ struct ScatterTable {
     void* entries;
 };
 
-void BSTScatterTableBase_Rehash_BSPathManager(ScatterTable* table);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t mode);
+void BSTScatterTableBase_Rehash_PathingTaskData(ScatterTable* table);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSPathManager(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
 void BSTScatterTableBase_SetAtImpl_BSPathManager(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
     while (!BSTScatterTableKernel_SetAt_BSPathManager(table, table->entries, keyHash, key, value, extra)) {
-        BSTScatterTableBase_Rehash_BSPathManager(table);
+        BSTScatterTableBase_Rehash_PathingTaskData(table);
     }
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSPathManager
@@ -2691,7 +2691,7 @@ void* BSTArray_PathManagerMessage_BSTArrayHeapAllocator_ctor(void* array)
 
 // @f4 0x1424a9460
 namespace ns_BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_ctor {
-extern "C" void BSTLocklessQueue_ObjQueueBase_ctor_BSPathManager(void* queue);
+extern "C" void BSTLocklessQueue_ObjQueueBase_ctor_NiAVObject_512(void* queue);
 extern "C" char BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_vftable[];  // vtable of BSTCommonStaticMessageQueue<NiPointer<NiAVObject>, 0xBAA>
 
 // The queue storage embedded in the object.  src: reasoned name
@@ -2715,7 +2715,7 @@ StaticMessageQueue* BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_ctor(St
 
     MessageQueue* queue = &self->queue;
     if (queue != NULL) {
-        BSTLocklessQueue_ObjQueueBase_ctor_BSPathManager(queue);
+        BSTLocklessQueue_ObjQueueBase_ctor_NiAVObject_512(queue);
         self->pQueue = queue;
     } else {
         self->pQueue = NULL;
@@ -2726,7 +2726,7 @@ StaticMessageQueue* BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_ctor(St
 }   // namespace ns_BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_ctor
 
 // @f4 0x1424a9530
-namespace ns_BSTObjectArena_ctor_BSPathManager {
+namespace ns_BSTObjectArena_ctor_PathingTaskData {
 void BSTObjectArenaScrapAllocBase_ctor(void*);
 
 struct Object
@@ -2741,7 +2741,7 @@ struct Object
     int32_t field7;
 };
 
-void* BSTObjectArena_ctor_BSPathManager(void* apArg1)
+void* BSTObjectArena_ctor_PathingTaskData(void* apArg1)
 {
     BSTObjectArenaScrapAllocBase_ctor(apArg1);
     Object* obj = static_cast<Object*>(apArg1);
@@ -2754,21 +2754,21 @@ void* BSTObjectArena_ctor_BSPathManager(void* apArg1)
     obj->field7 = 0;
     return apArg1;
 }
-}   // namespace ns_BSTObjectArena_ctor_BSPathManager
+}   // namespace ns_BSTObjectArena_ctor_PathingTaskData
 
 // @f4 0x1424a9670
 namespace ns_BSTLocklessQueue_ObjMultiProdCons_NiPointer_NiAVObject_256_0_ctor {
-void BSTLocklessQueue_ObjQueueBase_ctor_BSPathManager(void* apThis);
+void BSTLocklessQueue_ObjQueueBase_ctor_NiAVObject_512(void* apThis);
 
 void* BSTLocklessQueue_ObjMultiProdCons_NiPointer_NiAVObject_256_0_ctor(void* apThis)
 {
-	BSTLocklessQueue_ObjQueueBase_ctor_BSPathManager(apThis);
+	BSTLocklessQueue_ObjQueueBase_ctor_NiAVObject_512(apThis);
 	return apThis;
 }
 }   // namespace ns_BSTLocklessQueue_ObjMultiProdCons_NiPointer_NiAVObject_256_0_ctor
 
 // @f4 0x1424a9690
-namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_BSPathManager {
+namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_NiAVObject_512 {
 class NiAVObject;
 template <class T>
 class NiPointer {
@@ -2836,7 +2836,7 @@ ObjQueueBase<
 }
 
 }  // namespace BSTLocklessQueue
-}   // namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_BSPathManager
+}   // namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_NiAVObject_512
 
 // @f4 0x1424a9860
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_ctor {
@@ -2992,15 +2992,15 @@ void BSTArray_PathManagerMessage_BSTArrayHeapAllocator_dtor(int64_t *argument1)
 }   // namespace ns_BSTArray_PathManagerMessage_BSTArrayHeapAllocator_dtor
 
 // @f4 0x1424a9c40
-namespace ns_BSTScatterTableBase_dtor_BSPathManager {
+namespace ns_BSTScatterTableBase_dtor_PathingTaskData {
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
-void BSTScatterTableKernel_NoOpFunctor_BSPathManager(uint64_t, uint64_t);
+void BSTScatterTableKernel_NoOpFunctor_PathingTaskData(uint64_t, uint64_t);
 void BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release(uint64_t);
 void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 
-void BSTScatterTableBase_dtor_BSPathManager(int64_t argument1)
+void BSTScatterTableBase_dtor_PathingTaskData(int64_t argument1)
 
 {
   uint64_t value1;
@@ -3013,7 +3013,7 @@ void BSTScatterTableBase_dtor_BSPathManager(int64_t argument1)
     while (value3 != 0) {
       value3 = value3 + -1;
       if (*(int64_t *)(value2 + 0x10) != 0) {
-        BSTScatterTableKernel_NoOpFunctor_BSPathManager((uint64_t)(value2),(uint64_t)(value2 + 8));
+        BSTScatterTableKernel_NoOpFunctor_PathingTaskData((uint64_t)(value2),(uint64_t)(value2 + 8));
         *(uint64_t *)(value2 + 0x10) = 0;
         BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release((uint64_t)(*(uint64_t *)(value2 + 8)));
       }
@@ -3033,7 +3033,7 @@ void BSTScatterTableBase_dtor_BSPathManager(int64_t argument1)
   *(uint32_t *)(argument1 + 0xc) = 0;
   return;
 }
-}   // namespace ns_BSTScatterTableBase_dtor_BSPathManager
+}   // namespace ns_BSTScatterTableBase_dtor_PathingTaskData
 
 // @f4 0x1424a9d70
 namespace ns_BSTSmartPointer_PathingTaskData_BSTSmartPointerIntrusiveRefCount_dtor {
@@ -3072,7 +3072,7 @@ void BSTSmartPointer_PathingTaskData_BSTSmartPointerIntrusiveRefCount_dtor(RefCo
 }   // namespace ns_BSTSmartPointer_PathingTaskData_BSTSmartPointerIntrusiveRefCount_dtor
 
 // @f4 0x1424a9dd0
-namespace ns_BSTLocklessQueue_ObjQueueBase_dtor_BSPathManager {
+namespace ns_BSTLocklessQueue_ObjQueueBase_dtor_NiAVObject_512 {
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
 class NiRefObject
 {
@@ -3107,15 +3107,15 @@ public:
 };
 
 
-// Two hundred and fifty-six reference-counted pointers; BSTLocklessQueue_ObjQueueBase_dtor_BSPathManager releases them last to first.
+// Two hundred and fifty-six reference-counted pointers; BSTLocklessQueue_ObjQueueBase_dtor_NiAVObject_512 releases them last to first.
 struct PointerArray256
 {
 	NiPointer<NiRefObject> m_items[256];  // 000
 
-	void BSTLocklessQueue_ObjQueueBase_dtor_BSPathManager();
+	void BSTLocklessQueue_ObjQueueBase_dtor_NiAVObject_512();
 };
 
-void PointerArray256::BSTLocklessQueue_ObjQueueBase_dtor_BSPathManager()
+void PointerArray256::BSTLocklessQueue_ObjQueueBase_dtor_NiAVObject_512()
 {
 	NiPointer<NiRefObject>* item = m_items + 256;
 	for (int i = 255; i >= 0; --i) {
@@ -3123,7 +3123,7 @@ void PointerArray256::BSTLocklessQueue_ObjQueueBase_dtor_BSPathManager()
 		item->Release();
 	}
 }
-}   // namespace ns_BSTLocklessQueue_ObjQueueBase_dtor_BSPathManager
+}   // namespace ns_BSTLocklessQueue_ObjQueueBase_dtor_NiAVObject_512
 
 // @f4 0x1424a9e40
 namespace ns_PathManagerServer_dtor {
@@ -3148,7 +3148,7 @@ extern "C" void PathManagerServer_dtor(PathManagerServer* self)
 }   // namespace ns_PathManagerServer_dtor
 
 // @f4 0x1424a9e80
-namespace ns_BSTSmartPointer_operator_assign_BSPathManager {
+namespace ns_BSTSmartPointer_operator_assign_PathingTaskData_BSTSmartPointerIntrusiveRefCount_BSPathManager {
 // src: PDB 1.10.155
 struct BSIntrusiveRefCounted
 {
@@ -3174,7 +3174,7 @@ void MemoryManager_UpdateInitState(void* apBuffer, unsigned int* apInitState);
 void MemoryManager_Deallocate(void* apBuffer, void* apMemory, bool abUnk);
 
 // BSTSmartPointer<PathingTaskData,BSTSmartPointerIntrusiveRefCount>::operator=  // src: PDB 1.10.155
-BSTSmartPointerPathingTaskData* BSTSmartPointer_operator_assign_BSPathManager(BSTSmartPointerPathingTaskData* self, const BSTSmartPointerPathingTaskData* aRhs)
+BSTSmartPointerPathingTaskData* BSTSmartPointer_operator_assign_PathingTaskData_BSTSmartPointerIntrusiveRefCount_BSPathManager(BSTSmartPointerPathingTaskData* self, const BSTSmartPointerPathingTaskData* aRhs)
 {
     if (aRhs->pPtr != self->pPtr)
     {
@@ -3193,10 +3193,10 @@ BSTSmartPointerPathingTaskData* BSTSmartPointer_operator_assign_BSPathManager(BS
     }
     return self;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_BSPathManager
+}   // namespace ns_BSTSmartPointer_operator_assign_PathingTaskData_BSTSmartPointerIntrusiveRefCount_BSPathManager
 
 // @f4 0x1424a9f00
-namespace ns_BSTSmartPointer_operator_assign_PathingTaskData {
+namespace ns_BSTSmartPointer_operator_assign_PathingTaskData_BSTSmartPointerIntrusiveRefCount_BSPathManager_2 {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -3212,7 +3212,7 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void** BSTSmartPointer_operator_assign_PathingTaskData(void** self, long* rhs) {
+void** BSTSmartPointer_operator_assign_PathingTaskData_BSTSmartPointerIntrusiveRefCount_BSPathManager_2(void** self, long* rhs) {
     long* old = static_cast<long*>(*self);
     if (rhs != old) {
         if (rhs != nullptr) {
@@ -3226,7 +3226,7 @@ void** BSTSmartPointer_operator_assign_PathingTaskData(void** self, long* rhs) {
     }
     return self;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_PathingTaskData
+}   // namespace ns_BSTSmartPointer_operator_assign_PathingTaskData_BSTSmartPointerIntrusiveRefCount_BSPathManager_2
 
 // @f4 0x142b38d40
 namespace ns_init_DEG_15_BSPathManager {

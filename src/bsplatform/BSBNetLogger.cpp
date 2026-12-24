@@ -20,13 +20,13 @@ int64_t BSPlatform_BSBNetLogger_GetCurrentTimestamp()
 
 // @f4 0x1425c31e0
 namespace ns_BSPlatform_BSBNetLogger_SubmitRequestForLogging {
-extern "C" void* BSTSingletonSDMBase_pinstanceS_256;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_BSPlatform;
 extern "C" void* BSPlatform_BSBethesdaPlatform_GetRequest(void* self, void* arg);
 extern "C" void BSPlatform_BSAsyncRequestBase_SetName(void* self, void* arg);
 
 extern "C" void BSPlatform_BSBNetLogger_SubmitRequestForLogging(void* arg1, void* arg2)
 {
-    void* obj = BSTSingletonSDMBase_pinstanceS_256;
+    void* obj = BSTSingletonSDMBase_pinstanceS_BSPlatform;
     if (*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(obj) + 0x54) != 0) {
         void* result = BSPlatform_BSBethesdaPlatform_GetRequest(obj, arg1);
         if (result != nullptr) {
@@ -37,7 +37,7 @@ extern "C" void BSPlatform_BSBNetLogger_SubmitRequestForLogging(void* arg1, void
 }   // namespace ns_BSPlatform_BSBNetLogger_SubmitRequestForLogging
 
 // @f4 0x1425c3220
-namespace ns_BSPlatform_BSBNetLogger_SubmitResponseForLogging_u_int64_bnet_BNetError_bnet_BNetErrorResult {
+namespace ns_BSPlatform_BSBNetLogger_SubmitResponseForLogging_BNetErrorResult {
 namespace bnet
 {
     enum BNetError : uint64_t { BNetError_None };
@@ -87,14 +87,14 @@ struct EnvHolder
     uint8_t enabled;                        // 0x54
 };
 
-extern EnvHolder* BSTSingletonSDMBase_pinstanceS_256;
+extern EnvHolder* BSTSingletonSDMBase_pinstanceS_BSPlatform;
 
-void BSPlatform_BSBNetLogger_SubmitResponseForLogging_u_int64_bnet_BNetError_bnet_BNetErrorResult(void* source, bnet::BNetError error)
+void BSPlatform_BSBNetLogger_SubmitResponseForLogging_BNetErrorResult(void* source, bnet::BNetError error)
 {
-    if (BSTSingletonSDMBase_pinstanceS_256->enabled)
+    if (BSTSingletonSDMBase_pinstanceS_BSPlatform->enabled)
     {
         BSPlatform::BNetResult result = BSPlatform::GetBNetResult(error);
-        if (BSTSingletonSDMBase_pinstanceS_256->env.QMinHttpResonseStatusToLog() < 0 || (result != 0x6b && result != 0xf && result != 0x78))
+        if (BSTSingletonSDMBase_pinstanceS_BSPlatform->env.QMinHttpResonseStatusToLog() < 0 || (result != 0x6b && result != 0xf && result != 0x78))
         {
             char message[0x300] = { 0 };
             BSPlatform::BSErrorLogInfo info(error, result, source);
@@ -102,10 +102,10 @@ void BSPlatform_BSBNetLogger_SubmitResponseForLogging_u_int64_bnet_BNetError_bne
         }
     }
 }
-}   // namespace ns_BSPlatform_BSBNetLogger_SubmitResponseForLogging_u_int64_bnet_BNetError_bnet_BNetErrorResult
+}   // namespace ns_BSPlatform_BSBNetLogger_SubmitResponseForLogging_BNetErrorResult
 
 // @f4 0x1425c3320
-namespace ns_BSPlatform_BSBNetLogger_SubmitResponseForLogging_u_int64_bnet_BNetError_bnet_AccountAuthenticationStatus {
+namespace ns_BSPlatform_BSBNetLogger_SubmitResponseForLogging_AccountAuthenticationStatus {
 namespace bnet {
 enum BNetError { BNET_OK = 0 };
 }
@@ -163,7 +163,7 @@ struct BSBNetLogger {
 };
 } // namespace BSPlatform
 
-extern BSPlatform::BSBethesdaPlatform *BSTSingletonSDMBase_pinstanceS_256;
+extern BSPlatform::BSBethesdaPlatform *BSTSingletonSDMBase_pinstanceS_BSPlatform;
 extern BSPlatform::AsyncRequest *BSPlatform_BSBethesdaPlatform_GetRequest(
     BSPlatform::BSBethesdaPlatform *self, unsigned __int64 auiRequestId);
 extern int BSPlatform_BSBNetEnvironment_QMinHttpResonseStatusToLog(BSPlatform::BSBNetEnvironment *self);
@@ -176,12 +176,12 @@ namespace BSPlatform {
 void BSBNetLogger::SubmitResponseForLogging(
     unsigned __int64 aOperationId, bnet::BNetError aeErrorCode,
     const AccountAuthenticationStatus &arAuthenticationStatus) {
-  if (!BSTSingletonSDMBase_pinstanceS_256->bInitialized)
+  if (!BSTSingletonSDMBase_pinstanceS_BSPlatform->bInitialized)
     return;
   unsigned int uiCode = 0;
   __int64 iTimestamp = 0;
   char szLocalMessage[768] = "";
-  AsyncRequest *pRequest = BSPlatform_BSBethesdaPlatform_GetRequest(BSTSingletonSDMBase_pinstanceS_256, aOperationId);
+  AsyncRequest *pRequest = BSPlatform_BSBethesdaPlatform_GetRequest(BSTSingletonSDMBase_pinstanceS_BSPlatform, aOperationId);
   if (pRequest) {
     uiCode = pRequest->uiCode;
     iTimestamp = pRequest->iTimestamp;
@@ -194,12 +194,12 @@ void BSBNetLogger::SubmitResponseForLogging(
       if (eState != 0)
         continue;
       int iHttpStatus = rResponse.iHttpStatus;
-      if (iHttpStatus < BSPlatform_BSBNetEnvironment_QMinHttpResonseStatusToLog(&BSTSingletonSDMBase_pinstanceS_256->Environment))
+      if (iHttpStatus < BSPlatform_BSBNetEnvironment_QMinHttpResonseStatusToLog(&BSTSingletonSDMBase_pinstanceS_BSPlatform->Environment))
         continue;
     }
     {
       BNetResult eResult = BSPlatform_GetBNetResult(rResponse.iBNetError);
-      if (BSPlatform_BSBNetEnvironment_QMinHttpResonseStatusToLog(&BSTSingletonSDMBase_pinstanceS_256->Environment) < 0 ||
+      if (BSPlatform_BSBNetEnvironment_QMinHttpResonseStatusToLog(&BSTSingletonSDMBase_pinstanceS_BSPlatform->Environment) < 0 ||
           (eResult != 0x6b && eResult != 0xf && eResult != 0x78)) {
         BSErrorLogInfo logErrorInfo = {2,
                                        i,
@@ -216,10 +216,10 @@ void BSBNetLogger::SubmitResponseForLogging(
   }
 }
 } // namespace BSPlatform
-}   // namespace ns_BSPlatform_BSBNetLogger_SubmitResponseForLogging_u_int64_bnet_BNetError_bnet_AccountAuthenticationStatus
+}   // namespace ns_BSPlatform_BSBNetLogger_SubmitResponseForLogging_AccountAuthenticationStatus
 
 // @f4 0x1425c34b0
-namespace ns_BSPlatform_BSBNetLogger_SubmitResponseForLogging_u_int64_bnet_BNetError_bnet_HttpResponseInfo {
+namespace ns_BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo {
 namespace bnet {
 enum BNetError : __int64 { BNET_OK = 0 };
 
@@ -271,7 +271,7 @@ struct BSBNetLogger {
 };
 } // namespace BSPlatform
 
-extern BSPlatform::BSBethesdaPlatform *BSTSingletonSDMBase_pinstanceS_256;
+extern BSPlatform::BSBethesdaPlatform *BSTSingletonSDMBase_pinstanceS_BSPlatform;
 extern BSPlatform::AsyncRequest *BSPlatform_BSBethesdaPlatform_GetRequest(BSPlatform::BSBethesdaPlatform *self,
                                                unsigned __int64 auiRequestId);
 extern int BSPlatform_BSBNetEnvironment_QMinHttpResonseStatusToLog(BSPlatform::BSBNetEnvironment *self);
@@ -284,21 +284,21 @@ namespace BSPlatform {
 void BSBNetLogger::SubmitResponseForLogging(unsigned __int64 aOperationId,
                                             bnet::BNetError aeErrorCode,
                                             const bnet::HttpResponseInfo &arHttpResponseInfo) {
-  if (!BSTSingletonSDMBase_pinstanceS_256->bInitialized)
+  if (!BSTSingletonSDMBase_pinstanceS_BSPlatform->bInitialized)
     return;
   if (aeErrorCode == 0) {
     int iHttpStatus = arHttpResponseInfo.iHttpStatus;
-    if (iHttpStatus < BSPlatform_BSBNetEnvironment_QMinHttpResonseStatusToLog(&BSTSingletonSDMBase_pinstanceS_256->Environment))
+    if (iHttpStatus < BSPlatform_BSBNetEnvironment_QMinHttpResonseStatusToLog(&BSTSingletonSDMBase_pinstanceS_BSPlatform->Environment))
       return;
   }
   BNetResult eResult = BSPlatform_GetBNetResult(aeErrorCode);
-  if (BSPlatform_BSBNetEnvironment_QMinHttpResonseStatusToLog(&BSTSingletonSDMBase_pinstanceS_256->Environment) >= 0 &&
+  if (BSPlatform_BSBNetEnvironment_QMinHttpResonseStatusToLog(&BSTSingletonSDMBase_pinstanceS_BSPlatform->Environment) >= 0 &&
       (eResult == 0x6b || eResult == 0xf || eResult == 0x78))
     return;
   unsigned int uiCode = 0;
   __int64 iTimestamp = 0;
   char szLocalMessage[768] = "";
-  AsyncRequest *pRequest = BSPlatform_BSBethesdaPlatform_GetRequest(BSTSingletonSDMBase_pinstanceS_256, aOperationId);
+  AsyncRequest *pRequest = BSPlatform_BSBethesdaPlatform_GetRequest(BSTSingletonSDMBase_pinstanceS_BSPlatform, aOperationId);
   if (pRequest) {
     uiCode = pRequest->uiCode;
     iTimestamp = pRequest->iTimestamp;
@@ -315,14 +315,14 @@ void BSBNetLogger::SubmitResponseForLogging(unsigned __int64 aOperationId,
   BSPlatform_LogErrorToBNet(logErrorInfo, szLocalMessage);
 }
 } // namespace BSPlatform
-}   // namespace ns_BSPlatform_BSBNetLogger_SubmitResponseForLogging_u_int64_bnet_BNetError_bnet_HttpResponseInfo
+}   // namespace ns_BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo
 
 // @f4 0x1425c3610
-namespace ns_BSPlatform_BSBNetLogger_SubmitResponseForLogging_u_int64_BSPlatform_BNetResult_char {
+namespace ns_BSPlatform_BSBNetLogger_SubmitResponseForLogging_BNetResult {
 namespace BSPlatform {
 struct BSBethesdaPlatform;
 }
-extern BSPlatform::BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_256;
+extern BSPlatform::BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_BSPlatform;
 namespace BSPlatform {
 enum BNetResult { BNET_RESULT_NONE = 0 };
 
@@ -369,16 +369,16 @@ struct BSBNetLogger {
 // src: PC_PDB_2019 0x1425c3610
 void BSBNetLogger::SubmitResponseForLogging(unsigned __int64 aOperationId, BNetResult aeResult, const char* apResponseMessage)
 {
-	if (!BSTSingletonSDMBase_pinstanceS_256->loggingEnabled)
+	if (!BSTSingletonSDMBase_pinstanceS_BSPlatform->loggingEnabled)
 		return;
-	if (reinterpret_cast<const BSBNetEnvironment*>(BSTSingletonSDMBase_pinstanceS_256->envStorage)->QMinHttpResonseStatusToLog() >= 0 && (aeResult == 0x6b || aeResult == 0xf || aeResult == 0x78))
+	if (reinterpret_cast<const BSBNetEnvironment*>(BSTSingletonSDMBase_pinstanceS_BSPlatform->envStorage)->QMinHttpResonseStatusToLog() >= 0 && (aeResult == 0x6b || aeResult == 0xf || aeResult == 0x78))
 		return;
 	int requestType = 0;
 	const char* url = 0;
 	char szLocalMessage[0x300];
 	szLocalMessage[0] = 0;
 	memset(szLocalMessage + 1, 0, 0x2ff);
-	BSAsyncRequestBase* request = BSTSingletonSDMBase_pinstanceS_256->GetRequest(aOperationId);
+	BSAsyncRequestBase* request = BSTSingletonSDMBase_pinstanceS_BSPlatform->GetRequest(aOperationId);
 	if (request) {
 		requestType = request->requestType;
 		url = request->url;
@@ -396,16 +396,16 @@ void BSBNetLogger::SubmitResponseForLogging(unsigned __int64 aOperationId, BNetR
 	LogErrorToBNet(logErrorInfo, szLocalMessage);
 }
 }
-}   // namespace ns_BSPlatform_BSBNetLogger_SubmitResponseForLogging_u_int64_BSPlatform_BNetResult_char
+}   // namespace ns_BSPlatform_BSBNetLogger_SubmitResponseForLogging_BNetResult
 
 // @f4 0x1425c3740
 namespace ns_BSPlatform_BSBNetLogger_ShouldLogBNetResult {
-extern "C" void* BSTSingletonSDMBase_pinstanceS_256;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_BSPlatform;
 extern "C" int32_t BSPlatform_BSBNetEnvironment_QMinHttpResonseStatusToLog(void* self);
 
 extern "C" bool BSPlatform_BSBNetLogger_ShouldLogBNetResult(uint32_t code)
 {
-    int32_t result = BSPlatform_BSBNetEnvironment_QMinHttpResonseStatusToLog(reinterpret_cast<uint8_t*>(BSTSingletonSDMBase_pinstanceS_256) + 0x10);
+    int32_t result = BSPlatform_BSBNetEnvironment_QMinHttpResonseStatusToLog(reinterpret_cast<uint8_t*>(BSTSingletonSDMBase_pinstanceS_BSPlatform) + 0x10);
     if (result >= 0) {
         if (code == 0xF || code == 0x6B || code == 0x78) {
             return false;
@@ -425,7 +425,7 @@ struct BNetState {
   char configuration[73];
   bool logErrors;
 };
-extern BNetState *BSTSingletonSDMBase_pinstanceS_256;
+extern BNetState *BSTSingletonSDMBase_pinstanceS_BSPlatform;
 struct BNetError {
   unsigned type;
   __int64 id;
@@ -442,16 +442,16 @@ struct LogRequest {
   void *entry, *context, *owner;
 };
 extern void BSPlatform_LogLocalOnlyMessage(const char *);
-extern void BSsprintf_char_u_int64_char(char *, size_t, const char *, ...);
+extern void BSsprintf_char_uint64(char *, size_t, const char *, ...);
 extern void bnet_EventLog_CollectErrorData(LogRequest *, const char *);
 extern void bnet_impl_Observer_Release(LogRequest *);
 extern void WriteLocalLogMessage_char_bool(const char *, bool);
 
 // src: LogErrorToBNet diagnostic and serialized error formats
 void BSPlatform_LogErrorToBNet(const BNetError &error, const char *message) {
-  if (!BSTSingletonSDMBase_pinstanceS_256->initialized)
+  if (!BSTSingletonSDMBase_pinstanceS_BSPlatform->initialized)
     BSPlatform_LogLocalOnlyMessage("LogErrorToBNet: BNet not initialized");
-  if (!BSTSingletonSDMBase_pinstanceS_256->logErrors)
+  if (!BSTSingletonSDMBase_pinstanceS_BSPlatform->logErrors)
     return;
   char report[1280] = "";
   __int64 timestamp =
@@ -460,13 +460,13 @@ void BSPlatform_LogErrorToBNet(const BNetError &error, const char *message) {
   case 1:
   case 2:
   case 3:
-    BSsprintf_char_u_int64_char(report, sizeof(report),
+    BSsprintf_char_uint64(report, sizeof(report),
                   "%u.%u.%I64i.%u.%d.%d.%u.%u.%I64u.%I64i", 1u, error.type,
                   error.id, error.code, error.result, error.detail,
                   error.service, error.request, error.identifier, timestamp);
     break;
   case 99:
-    BSsprintf_char_u_int64_char(report, sizeof(report),
+    BSsprintf_char_uint64(report, sizeof(report),
                   "%u.%u.%I64i.%u.%I64u.%I64u.%I64u.%I64u.%I64u.%I64i", 1u,
                   error.type, error.id, error.code, error.parameters[0],
                   error.parameters[1], error.parameters[2], error.parameters[3],
@@ -519,7 +519,7 @@ struct LogRequest {
   void *state;
 };
 } // namespace BSPlatform
-extern BSPlatform::LogState * __restrict BSTSingletonSDMBase_pinstanceS_256;
+extern BSPlatform::LogState * __restrict BSTSingletonSDMBase_pinstanceS_BSPlatform;
 extern void BSPlatform_LogLocalOnlyMessage(const char *);
 extern int BSPlatform_QBizIntPlatformId();
 extern const char *bnet_EventLogType_EnvironmentEnumToString(uint32_t);
@@ -533,9 +533,9 @@ namespace BSPlatform {
 // src: PC_PDB_2019 0x1425c39c0
 void LogEventToBNet(const BSEventLogInfo &aEventInfo,
                     const char *apLocalOnlyMessage) {
-  if (!BSTSingletonSDMBase_pinstanceS_256->initialized)
+  if (!BSTSingletonSDMBase_pinstanceS_BSPlatform->initialized)
     BSPlatform_LogLocalOnlyMessage("LogEventToBNet: BNet not initialized");
-  if (BSTSingletonSDMBase_pinstanceS_256->loggingEnabled && !BSTSingletonSDMBase_pinstanceS_256->disabled) {
+  if (BSTSingletonSDMBase_pinstanceS_BSPlatform->loggingEnabled && !BSTSingletonSDMBase_pinstanceS_BSPlatform->disabled) {
     __int64 timestamp = aEventInfo.timestamp;
     if (!timestamp)
       timestamp = std::chrono::duration_cast<std::chrono::milliseconds>(
@@ -547,8 +547,8 @@ void LogEventToBNet(const BSEventLogInfo &aEventInfo,
       if (aEventInfo.sessionId && *aEventInfo.sessionId)
         FormatTextBuffer(szSessionId, sizeof(szSessionId), "\"%s\"",
                          aEventInfo.sessionId);
-      bool production = BSTSingletonSDMBase_pinstanceS_256->production;
-      int productId = BSTSingletonSDMBase_pinstanceS_256->productId;
+      bool production = BSTSingletonSDMBase_pinstanceS_BSPlatform->production;
+      int productId = BSTSingletonSDMBase_pinstanceS_BSPlatform->productId;
       __int64 milliseconds;
       const char *eventType = aEventInfo.eventType ? aEventInfo.eventType : "";
       milliseconds = timestamp % 1000;
@@ -564,7 +564,7 @@ void LogEventToBNet(const BSEventLogInfo &aEventInfo,
       const char * data;
       auto t1 = aEventInfo.payload;
       data = aEventInfo.payload ? t1 : "";
-      bool live = BSTSingletonSDMBase_pinstanceS_256->production;
+      bool live = BSTSingletonSDMBase_pinstanceS_BSPlatform->production;
       const char *name = aEventInfo.eventType ? aEventInfo.eventType : "";
       LogRequest request;
       bnet_EventLog_CollectLogData(&request, name, live ? 1 : 0, szHeader, data);
@@ -641,14 +641,14 @@ namespace BSPlatform
     };
 }
 
-extern BSPlatform::BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_256;
+extern BSPlatform::BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_BSPlatform;
 
 namespace BSPlatform
 {
     // src: PC_PDB_2019 0x1425c3c50
     void LogLocalOnlyMessage(const char* apFormat, ...)
     {
-        BSBethesdaPlatform* pinstanceS = BSTSingletonSDMBase_pinstanceS_256;
+        BSBethesdaPlatform* pinstanceS = BSTSingletonSDMBase_pinstanceS_BSPlatform;
         if (pinstanceS->forceLocalLog || !pinstanceS->suppressLocalLog) {
             char szBuffer[1280] = { 0 };
             va_list ap;
@@ -939,7 +939,7 @@ void init_DEG_90_BSBNetLogger()
 namespace ns_init_bEnableLocalLogging {
 // src: placeholder name init_bEnableLocalLogging (dynamic initializer for 'bEnableBNetPlatform', PC_PDB_2019 0x142b42cb0)
 
-extern SettingT<INISettingCollection> bEnableLocalLogging_2;
+extern SettingT<INISettingCollection> bEnableLocalLogging;
 extern void atexit_bEnableLocalLogging();
 
 struct IniSettingAccess : SettingT<INISettingCollection> {
@@ -952,8 +952,8 @@ struct IniSettingAccess : SettingT<INISettingCollection> {
 
 struct ContextScope {
     uint32_t previous;
-    ContextScope(uint32_t value) : previous(etMemContextS_2) { etMemContextS_2 = value; }
-    ~ContextScope() { etMemContextS_2 = previous; }
+    ContextScope(uint32_t value) : previous(etMemContextS) { etMemContextS = value; }
+    ~ContextScope() { etMemContextS = previous; }
 };
 
 struct SettingLifetime {
@@ -964,13 +964,13 @@ struct SettingInit : SettingLifetime {
     __forceinline SettingInit()
     {
         ContextScope scope(99);
-        IniSettingAccess::AddToCollection(&bEnableLocalLogging_2);
+        IniSettingAccess::AddToCollection(&bEnableLocalLogging);
     }
 };
 
 int init_bEnableLocalLogging()
 {
-    reinterpret_cast<SettingInit &>(bEnableLocalLogging_2).SettingInit::SettingInit();
+    reinterpret_cast<SettingInit &>(bEnableLocalLogging).SettingInit::SettingInit();
     return atexit(atexit_bEnableLocalLogging);
 }
 }   // namespace ns_init_bEnableLocalLogging
@@ -990,13 +990,13 @@ void atexit_std_Error_objects_int_Iostream_object_BSBNetLogger()
 
 // @f4 0x142c04b30
 namespace ns_atexit_bEnableLocalLogging {
-extern SettingT<INISettingCollection> bEnableLocalLogging_2;
+extern SettingT<INISettingCollection> bEnableLocalLogging;
 
 // Atexit destructor of the INI setting bEnableLocalLogging (BSBNetLogger.cpp).
 // src: PC_PDB_2019 0x142c04b30
 void atexit_bEnableLocalLogging()
 {
-    bEnableLocalLogging_2.~SettingT();
+    bEnableLocalLogging.~SettingT();
 }
 }   // namespace ns_atexit_bEnableLocalLogging
 

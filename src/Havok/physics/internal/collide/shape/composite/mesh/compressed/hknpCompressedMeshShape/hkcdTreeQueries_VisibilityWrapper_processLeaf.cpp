@@ -1,5 +1,5 @@
 // Q14: original assertion source text bound by its pack data address.
-extern "C" const char string_1398[];
+extern "C" const char str_P_P4_Other_DevRel_Clients_Bethesda_Insti[];
 #define HK_DISABLE_ALL_MATH_CONSTRUCTORS
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hknpCompressedMeshShape
 #define HKMASKALIGN_SPECIAL_MEMBERS
@@ -1030,7 +1030,7 @@ struct hkcdStaticMeshTree : public hkcdStaticMeshTreeBase
 					char assertBuf[512];
 					hkErrStream ostr(assertBuf, sizeof(assertBuf));
 					ostr << "Compression method #" << getCustomPrimitiveCompressionMode(localIndex) << " not implemented";
-					if (hkError::messageError(0x902f09ed, assertBuf, string_1398, 499))
+					if (hkError::messageError(0x902f09ed, assertBuf, str_P_P4_Other_DevRel_Clients_Bethesda_Insti, 499))
 					{
 						__debugbreak();
 					}

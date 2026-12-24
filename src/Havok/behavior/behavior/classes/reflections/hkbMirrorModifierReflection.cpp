@@ -66,14 +66,14 @@ void *getVtablehkbMirrorModifier()
 namespace ns_init_hkbMirrorModifierClass {
 extern unsigned char hkbMirrorModifierClass_Members[];
 extern unsigned char hkbMirrorModifier_Default[];
-extern unsigned char hkbModifierClass_2[];
+extern unsigned char hkbModifierClass[];
 extern unsigned char hkbMirrorModifierClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, void*, int64_t, int, int);
 
 void init_hkbMirrorModifierClass()
 {
-    hkClass_ctor(hkbMirrorModifierClass, "hkbMirrorModifier", hkbModifierClass_2, 96, 0, 0, 0, 0, hkbMirrorModifierClass_Members, 1, hkbMirrorModifier_Default, 0, 0, 0);
+    hkClass_ctor(hkbMirrorModifierClass, "hkbMirrorModifier", hkbModifierClass, 96, 0, 0, 0, 0, hkbMirrorModifierClass_Members, 1, hkbMirrorModifier_Default, 0, 0, 0);
 }
 }   // namespace ns_init_hkbMirrorModifierClass
 

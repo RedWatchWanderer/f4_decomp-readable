@@ -1,12 +1,168 @@
 // Functions of Havok/geometry/internal/datastructures/simdtree/hkcdSimdTreeOutOfLine in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include <intrin.h>
 #include "hkPlanarPrelude.h"
+#include <intrin.h>
+#include <xmmintrin.h>
 #include <nmmintrin.h>
 #include <cstdint>
 
+// @f4 0x14184be40
+namespace ns_hkcdSimdTree_aabbOverlaps_OutOfLine {
+struct CallbackTarget
+{
+    virtual void unk00() = 0;
+    virtual void unk08(void* buffer, int32_t count) = 0;
+};
+
+struct WorkBuffer
+{
+    uint8_t data[0x100];
+    int32_t count;
+    CallbackTarget* target;
+};
+
+void hkcdSimdTree_aabbOverlaps_hkcdSimdTreeUtils_LeafCollectorQuery_hkAabb(void* arg0, void* arg1, WorkBuffer* buffer);
+
+void hkcdSimdTree_aabbOverlaps_OutOfLine(void* arg0, void* arg1, CallbackTarget* target)
+{
+    WorkBuffer buffer;
+    buffer.target = target;
+    buffer.count = 0;
+    hkcdSimdTree_aabbOverlaps_hkcdSimdTreeUtils_LeafCollectorQuery_hkAabb(arg0, arg1, &buffer);
+    int32_t count = buffer.count;
+    if (count > 0)
+        buffer.target->unk08(&buffer, count);
+}
+}   // namespace ns_hkcdSimdTree_aabbOverlaps_OutOfLine
+
+// @f4 0x14184be90
+namespace ns_hkcdSimdTree_aabbOverlapsNearMiss_OutOfLine {
+struct Handler {
+    virtual void unk00() = 0;
+    virtual void unk08(void* data, int32_t count) = 0;
+};
+
+struct Context {
+    uint8_t buffer[0x100];
+    int32_t count;
+    Handler* handler;
+};
+
+extern "C" void hkcdSimdTree_aabbOverlapsNearMiss_hkcdSimdTreeUtils_LeafCollectorQuery(void* first, void* second, void* buffer, void* fourth, uint32_t value);
+
+void hkcdSimdTree_aabbOverlapsNearMiss_OutOfLine(void* first, void* second, Handler* handler, void* fourth, uint32_t value)
+{
+    Context context;
+    context.handler = handler;
+    context.count = 0;
+    hkcdSimdTree_aabbOverlapsNearMiss_hkcdSimdTreeUtils_LeafCollectorQuery(first, second, context.buffer, fourth, value);
+    int32_t count = context.count;
+    if (count > 0)
+        context.handler->unk08(context.buffer, count);
+}
+}   // namespace ns_hkcdSimdTree_aabbOverlapsNearMiss_OutOfLine
+
+// @f4 0x14184bef0
+namespace ns_hkcdSimdTree_treeOverlaps {
+struct Object;
+
+struct Object
+{
+    uint8_t pad0[0x14];
+    int m14; // +0x14
+};
+
+extern Object* hkSingleton_hkHardwareInfo_s_instance;
+void hkcdSimdTreeUtils_treeOverlaps(void*, void*, void*, void*, int);
+void hkcdSimdTreeUtils_treeOverlaps_hkcdSimdTreeUtils_CompactAndCount_SSE42(void*, void*, void*, void*, int);
+
+void hkcdSimdTree_treeOverlaps(void* apArg1, void* apArg2, void* apArg3, void* apArg4, int apArg5)
+{
+    if ((hkSingleton_hkHardwareInfo_s_instance->m14 & 0x820040) == 0x820040)
+    {
+        hkcdSimdTreeUtils_treeOverlaps_hkcdSimdTreeUtils_CompactAndCount_SSE42(apArg1, apArg2, apArg3, apArg4, apArg5);
+        return;
+    }
+    hkcdSimdTreeUtils_treeOverlaps(apArg1, apArg2, apArg3, apArg4, apArg5);
+}
+}   // namespace ns_hkcdSimdTree_treeOverlaps
+
+// @f4 0x14184bf30
+namespace ns_hkcdSimdTree_aabbOverlaps_hkcdSimdTreeUtils_LeafCollectorQuery_TransposedAabb {
+void hkcdSimdTreeUtils_aabbOverlaps_Trampoline_LeafCollectorQuery();
+
+void hkcdSimdTree_aabbOverlaps_hkcdSimdTreeUtils_LeafCollectorQuery_TransposedAabb(void)
+{
+    hkcdSimdTreeUtils_aabbOverlaps_Trampoline_LeafCollectorQuery();
+    return;
+}
+}   // namespace ns_hkcdSimdTree_aabbOverlaps_hkcdSimdTreeUtils_LeafCollectorQuery_TransposedAabb
+
+// @f4 0x14184bf40
+namespace ns_hkcdSimdTree_aabbOverlaps_hkcdSimdTreeUtils_LeafCollectorQuery_hkAabb {
+struct hkVector4f
+{
+    __m128 v;
+};
+
+struct hkAabb
+{
+    hkVector4f m_min;
+    hkVector4f m_max;
+};
+
+namespace hkcdSimdTreeUtils
+{
+struct LeafCollectorQuery
+{
+    unsigned int m_leaves[256];
+    int m_numLeaves;
+    unsigned int pad108;
+    void* m_collector;
+};
+}
+
+struct hkcdSimdTree
+{
+    unsigned char pad00[8];
+    unsigned char m_nodes[16];
+
+    struct TransposedAabb
+    {
+        __m128 m_x0;
+        __m128 m_x1;
+        __m128 m_y0;
+        __m128 m_y1;
+        __m128 m_z0;
+        __m128 m_z1;
+    };
+
+    void aabbOverlaps(const hkAabb& aabb, hkcdSimdTreeUtils::LeafCollectorQuery& query, unsigned int root) const;
+};
+
+void hkcdSimdTree_aabbOverlaps_hkcdSimdTreeUtils_LeafCollectorQuery_TransposedAabb(const hkcdSimdTree* tree, const hkcdSimdTree::TransposedAabb& aabbT, hkcdSimdTreeUtils::LeafCollectorQuery& query, unsigned int root);
+
+// src: PC_PDB_2019 0x14184bf40
+void hkcdSimdTree::aabbOverlaps(const hkAabb& aabb, hkcdSimdTreeUtils::LeafCollectorQuery& query, unsigned int root) const
+{
+    TransposedAabb aabbT;
+    __m128 min = aabb.m_min.v;
+    __m128 max = aabb.m_max.v;
+
+    aabbT.m_x0 = _mm_shuffle_ps(min, min, 0x00);
+    aabbT.m_y0 = _mm_shuffle_ps(min, min, 0x55);
+    aabbT.m_z0 = _mm_shuffle_ps(min, min, 0xaa);
+
+    aabbT.m_x1 = _mm_shuffle_ps(max, max, 0x00);
+    aabbT.m_y1 = _mm_shuffle_ps(max, max, 0x55);
+    aabbT.m_z1 = _mm_shuffle_ps(max, max, 0xaa);
+
+    hkcdSimdTree_aabbOverlaps_hkcdSimdTreeUtils_LeafCollectorQuery_TransposedAabb(this, aabbT, query, root);
+}
+}   // namespace ns_hkcdSimdTree_aabbOverlaps_hkcdSimdTreeUtils_LeafCollectorQuery_hkAabb
+
 // @f4 0x14184f240
-namespace ns_hkcdSimdTreeUtils_aabbOverlaps_Internal_hkcdSimdTreeOutOfLine_5 {
+namespace ns_hkcdSimdTreeUtils_aabbOverlaps_Internal_hkcdSimdTreeOutOfLine_3 {
 struct hkcdFourAabb
 
 {
@@ -209,10 +365,10 @@ namespace hkcdSimdTreeUtils
 	template void aabbOverlaps_Internal<CompactAndCount_SSE42, 0, 0, 1, PairwiseQueryWrapper<1, BufferedQuery> >(const hkcdSimdTree::TransposedAabb&, const hkcdSimdTree::Node*, PairwiseQueryWrapper<1, BufferedQuery>&, const unsigned int*, unsigned int* __restrict);
 
 }
-}   // namespace ns_hkcdSimdTreeUtils_aabbOverlaps_Internal_hkcdSimdTreeOutOfLine_5
+}   // namespace ns_hkcdSimdTreeUtils_aabbOverlaps_Internal_hkcdSimdTreeOutOfLine_3
 
 // @f4 0x14184f3f0
-namespace ns_hkcdSimdTreeUtils_aabbOverlaps_Internal_hkcdSimdTreeOutOfLine_6 {
+namespace ns_hkcdSimdTreeUtils_aabbOverlaps_Internal_hkcdSimdTreeOutOfLine_4 {
 struct hkcdFourAabb
 
 {
@@ -415,10 +571,10 @@ namespace hkcdSimdTreeUtils
 	template void aabbOverlaps_Internal<CompactAndCount_SSE42, 0, 0, 1, PairwiseQueryWrapper<0, BufferedQuery> >(const hkcdSimdTree::TransposedAabb&, const hkcdSimdTree::Node*, PairwiseQueryWrapper<0, BufferedQuery>&, const unsigned int*, unsigned int* __restrict);
 
 }
-}   // namespace ns_hkcdSimdTreeUtils_aabbOverlaps_Internal_hkcdSimdTreeOutOfLine_6
+}   // namespace ns_hkcdSimdTreeUtils_aabbOverlaps_Internal_hkcdSimdTreeOutOfLine_4
 
 // @f4 0x14184fef0
-namespace ns_hkcdSimdTreeUtils_queryHasFlush_flushIfNeeded_hkcdSimdTreeOutOfLine {
+namespace ns_hkcdSimdTreeUtils_queryHasFlush_flushIfNeeded_1 {
 struct Object;
 struct Object2;
 struct Object3;
@@ -445,7 +601,7 @@ struct Object3
 };
 
 
-void hkcdSimdTreeUtils_queryHasFlush_flushIfNeeded_hkcdSimdTreeOutOfLine(Object* apArg1)
+void hkcdSimdTreeUtils_queryHasFlush_flushIfNeeded_1(Object* apArg1)
 {
     void* value2 = apArg1->m10;
     if (apArg1->m10->m808 >= 0xc0)
@@ -456,10 +612,10 @@ void hkcdSimdTreeUtils_queryHasFlush_flushIfNeeded_hkcdSimdTreeOutOfLine(Object*
         value2 = value;
     }
 }
-}   // namespace ns_hkcdSimdTreeUtils_queryHasFlush_flushIfNeeded_hkcdSimdTreeOutOfLine
+}   // namespace ns_hkcdSimdTreeUtils_queryHasFlush_flushIfNeeded_1
 
 // @f4 0x14184ff40
-namespace ns_hkcdSimdTreeUtils_queryHasFlush_flushIfNeeded_hkcdSimdTreeOutOfLine_2 {
+namespace ns_hkcdSimdTreeUtils_queryHasFlush_flushIfNeeded_0 {
 struct Object;
 struct Object2;
 struct Object3;
@@ -486,7 +642,7 @@ struct Object3
 };
 
 
-void hkcdSimdTreeUtils_queryHasFlush_flushIfNeeded_hkcdSimdTreeOutOfLine_2(Object* apArg1)
+void hkcdSimdTreeUtils_queryHasFlush_flushIfNeeded_0(Object* apArg1)
 {
     void* value2 = apArg1->m10;
     if (apArg1->m10->m808 >= 0xc0)
@@ -497,11 +653,11 @@ void hkcdSimdTreeUtils_queryHasFlush_flushIfNeeded_hkcdSimdTreeOutOfLine_2(Objec
         value2 = value;
     }
 }
-}   // namespace ns_hkcdSimdTreeUtils_queryHasFlush_flushIfNeeded_hkcdSimdTreeOutOfLine_2
+}   // namespace ns_hkcdSimdTreeUtils_queryHasFlush_flushIfNeeded_0
 
 // @f4 0x14185d5a0
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_hkcdSimdTreeUtils_processAxBs_hkcdSimdTreeOutOfLine {
+namespace ns_hkcdSimdTreeUtils_processAxBs_CompactAndCount_GenericSimd_1 {
 // src: PC_PDB_2019 0x14185d5a0
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTreeOutOfLine
 
@@ -729,12 +885,12 @@ namespace hkcdSimdTreeUtils
         hkUint32* __restrict&, const hkcdSimdTree::Node&, const hkIntVector&,
         const hkVector4fComparison&, int&);
 }
-}   // namespace ns_hkcdSimdTreeUtils_processAxBs_hkcdSimdTreeOutOfLine
+}   // namespace ns_hkcdSimdTreeUtils_processAxBs_CompactAndCount_GenericSimd_1
 #pragma pop_macro("HK_MASKTOCMP_F")
 
 // @f4 0x14185dbe0
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_hkcdSimdTreeUtils_processAxBs_hkcdSimdTreeOutOfLine_2 {
+namespace ns_hkcdSimdTreeUtils_processAxBs_CompactAndCount_GenericSimd_2 {
 // src: PC_PDB_2019 0x14185dbe0
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTreeOutOfLine
 
@@ -962,12 +1118,12 @@ namespace hkcdSimdTreeUtils
         hkUint32* __restrict&, const hkcdSimdTree::Node&, const hkIntVector&,
         const hkVector4fComparison&, int&);
 }
-}   // namespace ns_hkcdSimdTreeUtils_processAxBs_hkcdSimdTreeOutOfLine_2
+}   // namespace ns_hkcdSimdTreeUtils_processAxBs_CompactAndCount_GenericSimd_2
 #pragma pop_macro("HK_MASKTOCMP_F")
 
 // @f4 0x14185e220
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_hkcdSimdTreeUtils_processAxBs_hkcdSimdTreeOutOfLine_3 {
+namespace ns_hkcdSimdTreeUtils_processAxBs_CompactAndCount_GenericSimd_3 {
 // src: PC_PDB_2019 0x14185e220
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTreeOutOfLine
 
@@ -1195,12 +1351,12 @@ namespace hkcdSimdTreeUtils
         hkUint32* __restrict&, const hkcdSimdTree::Node&, const hkIntVector&,
         const hkVector4fComparison&, int&);
 }
-}   // namespace ns_hkcdSimdTreeUtils_processAxBs_hkcdSimdTreeOutOfLine_3
+}   // namespace ns_hkcdSimdTreeUtils_processAxBs_CompactAndCount_GenericSimd_3
 #pragma pop_macro("HK_MASKTOCMP_F")
 
 // @f4 0x14185e860
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_hkcdSimdTreeUtils_processAxBs_hkcdSimdTreeOutOfLine_4 {
+namespace ns_hkcdSimdTreeUtils_processAxBs_CompactAndCount_GenericSimd_0 {
 // src: PC_PDB_2019 0x14185e860
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTreeOutOfLine
 
@@ -1428,12 +1584,12 @@ namespace hkcdSimdTreeUtils
         hkUint32* __restrict&, const hkcdSimdTree::Node&, const hkIntVector&,
         const hkVector4fComparison&, int&);
 }
-}   // namespace ns_hkcdSimdTreeUtils_processAxBs_hkcdSimdTreeOutOfLine_4
+}   // namespace ns_hkcdSimdTreeUtils_processAxBs_CompactAndCount_GenericSimd_0
 #pragma pop_macro("HK_MASKTOCMP_F")
 
 // @f4 0x14185eea0
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_hkcdSimdTreeUtils_processAxBs_hkcdSimdTreeOutOfLine_5 {
+namespace ns_hkcdSimdTreeUtils_processAxBs_CompactAndCount_SSE42_1 {
 // src: PC_PDB_2019 0x14185eea0
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTreeOutOfLine
 
@@ -1623,12 +1779,12 @@ namespace hkcdSimdTreeUtils
         hkUint32* __restrict&, const hkcdSimdTree::Node&, const hkIntVector&,
         const hkVector4fComparison&, int&);
 }
-}   // namespace ns_hkcdSimdTreeUtils_processAxBs_hkcdSimdTreeOutOfLine_5
+}   // namespace ns_hkcdSimdTreeUtils_processAxBs_CompactAndCount_SSE42_1
 #pragma pop_macro("HK_MASKTOCMP_F")
 
 // @f4 0x14185f280
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_hkcdSimdTreeUtils_processAxBs_hkcdSimdTreeOutOfLine_6 {
+namespace ns_hkcdSimdTreeUtils_processAxBs_CompactAndCount_SSE42_2 {
 // src: PC_PDB_2019 0x14185f280
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTreeOutOfLine
 
@@ -1818,12 +1974,12 @@ namespace hkcdSimdTreeUtils
         hkUint32* __restrict&, const hkcdSimdTree::Node&, const hkIntVector&,
         const hkVector4fComparison&, int&);
 }
-}   // namespace ns_hkcdSimdTreeUtils_processAxBs_hkcdSimdTreeOutOfLine_6
+}   // namespace ns_hkcdSimdTreeUtils_processAxBs_CompactAndCount_SSE42_2
 #pragma pop_macro("HK_MASKTOCMP_F")
 
 // @f4 0x14185f660
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_hkcdSimdTreeUtils_processAxBs_hkcdSimdTreeOutOfLine_7 {
+namespace ns_hkcdSimdTreeUtils_processAxBs_CompactAndCount_SSE42_3 {
 // src: PC_PDB_2019 0x14185f660
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTreeOutOfLine
 
@@ -2013,12 +2169,12 @@ namespace hkcdSimdTreeUtils
         hkUint32* __restrict&, const hkcdSimdTree::Node&, const hkIntVector&,
         const hkVector4fComparison&, int&);
 }
-}   // namespace ns_hkcdSimdTreeUtils_processAxBs_hkcdSimdTreeOutOfLine_7
+}   // namespace ns_hkcdSimdTreeUtils_processAxBs_CompactAndCount_SSE42_3
 #pragma pop_macro("HK_MASKTOCMP_F")
 
 // @f4 0x14185fa40
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_hkcdSimdTreeUtils_processAxBs_hkcdSimdTreeOutOfLine_8 {
+namespace ns_hkcdSimdTreeUtils_processAxBs_CompactAndCount_SSE42_0 {
 // src: PC_PDB_2019 0x14185fa40
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTreeOutOfLine
 
@@ -2208,12 +2364,12 @@ namespace hkcdSimdTreeUtils
         hkUint32* __restrict&, const hkcdSimdTree::Node&, const hkIntVector&,
         const hkVector4fComparison&, int&);
 }
-}   // namespace ns_hkcdSimdTreeUtils_processAxBs_hkcdSimdTreeOutOfLine_8
+}   // namespace ns_hkcdSimdTreeUtils_processAxBs_CompactAndCount_SSE42_0
 #pragma pop_macro("HK_MASKTOCMP_F")
 
 // @f4 0x141861010
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_hkcdSimdTreeUtils_processBxAs_hkcdSimdTreeOutOfLine_5 {
+namespace ns_hkcdSimdTreeUtils_processBxAs_CompactAndCount_SSE42_1 {
 // src: PC_PDB_2019 0x141861010
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTreeOutOfLine
 
@@ -2351,12 +2507,12 @@ namespace hkcdSimdTreeUtils
         hkUint32* __restrict, BufferedQuery&, int, const hkcdSimdTree::Node*,
         const hkIntVector&, const hkcdSimdTree::Node&, const hkIntVector&);
 }
-}   // namespace ns_hkcdSimdTreeUtils_processBxAs_hkcdSimdTreeOutOfLine_5
+}   // namespace ns_hkcdSimdTreeUtils_processBxAs_CompactAndCount_SSE42_1
 #pragma pop_macro("HK_MASKTOCMP_F")
 
 // @f4 0x141861280
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_hkcdSimdTreeUtils_processBxAs_hkcdSimdTreeOutOfLine_6 {
+namespace ns_hkcdSimdTreeUtils_processBxAs_CompactAndCount_SSE42_2 {
 // src: PC_PDB_2019 0x141861280
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTreeOutOfLine
 
@@ -2494,12 +2650,12 @@ namespace hkcdSimdTreeUtils
         hkUint32* __restrict, BufferedQuery&, int, const hkcdSimdTree::Node*,
         const hkIntVector&, const hkcdSimdTree::Node&, const hkIntVector&);
 }
-}   // namespace ns_hkcdSimdTreeUtils_processBxAs_hkcdSimdTreeOutOfLine_6
+}   // namespace ns_hkcdSimdTreeUtils_processBxAs_CompactAndCount_SSE42_2
 #pragma pop_macro("HK_MASKTOCMP_F")
 
 // @f4 0x1418614f0
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_hkcdSimdTreeUtils_processBxAs_hkcdSimdTreeOutOfLine_7 {
+namespace ns_hkcdSimdTreeUtils_processBxAs_CompactAndCount_SSE42_3 {
 // src: PC_PDB_2019 0x1418614f0
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTreeOutOfLine
 
@@ -2637,12 +2793,12 @@ namespace hkcdSimdTreeUtils
         hkUint32* __restrict, BufferedQuery&, int, const hkcdSimdTree::Node*,
         const hkIntVector&, const hkcdSimdTree::Node&, const hkIntVector&);
 }
-}   // namespace ns_hkcdSimdTreeUtils_processBxAs_hkcdSimdTreeOutOfLine_7
+}   // namespace ns_hkcdSimdTreeUtils_processBxAs_CompactAndCount_SSE42_3
 #pragma pop_macro("HK_MASKTOCMP_F")
 
 // @f4 0x141861760
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_hkcdSimdTreeUtils_processBxAs_hkcdSimdTreeOutOfLine_8 {
+namespace ns_hkcdSimdTreeUtils_processBxAs_CompactAndCount_SSE42_0 {
 // src: PC_PDB_2019 0x141861760
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTreeOutOfLine
 
@@ -2780,7 +2936,7 @@ namespace hkcdSimdTreeUtils
         hkUint32* __restrict, BufferedQuery&, int, const hkcdSimdTree::Node*,
         const hkIntVector&, const hkcdSimdTree::Node&, const hkIntVector&);
 }
-}   // namespace ns_hkcdSimdTreeUtils_processBxAs_hkcdSimdTreeOutOfLine_8
+}   // namespace ns_hkcdSimdTreeUtils_processBxAs_CompactAndCount_SSE42_0
 #pragma pop_macro("HK_MASKTOCMP_F")
 
 // @f4 0x14186ed10
@@ -2888,7 +3044,7 @@ void hkcdSimdTreeUtils_BufferedQuery_flush(Object* apArg1)
 }   // namespace ns_hkcdSimdTreeUtils_BufferedQuery_flush
 
 // @f4 0x14186efe0
-namespace ns_hkcdSimdTreeUtils_PairwiseQueryWrapper_flushIfNeeded_hkcdSimdTreeOutOfLine {
+namespace ns_hkcdSimdTreeUtils_PairwiseQueryWrapper_flushIfNeeded_1 {
 struct Object;
 struct Object2;
 struct Object3;
@@ -2915,7 +3071,7 @@ struct Object3
 };
 
 
-void hkcdSimdTreeUtils_PairwiseQueryWrapper_flushIfNeeded_hkcdSimdTreeOutOfLine(Object* apArg1)
+void hkcdSimdTreeUtils_PairwiseQueryWrapper_flushIfNeeded_1(Object* apArg1)
 {
     void* value2 = apArg1->m10;
     if (apArg1->m10->m808 >= 0xc0)
@@ -2926,10 +3082,10 @@ void hkcdSimdTreeUtils_PairwiseQueryWrapper_flushIfNeeded_hkcdSimdTreeOutOfLine(
         value2 = value;
     }
 }
-}   // namespace ns_hkcdSimdTreeUtils_PairwiseQueryWrapper_flushIfNeeded_hkcdSimdTreeOutOfLine
+}   // namespace ns_hkcdSimdTreeUtils_PairwiseQueryWrapper_flushIfNeeded_1
 
 // @f4 0x14186f030
-namespace ns_hkcdSimdTreeUtils_PairwiseQueryWrapper_flushIfNeeded_hkcdSimdTreeOutOfLine_2 {
+namespace ns_hkcdSimdTreeUtils_PairwiseQueryWrapper_flushIfNeeded_0 {
 struct Object;
 struct Object2;
 struct Object3;
@@ -2956,7 +3112,7 @@ struct Object3
 };
 
 
-void hkcdSimdTreeUtils_PairwiseQueryWrapper_flushIfNeeded_hkcdSimdTreeOutOfLine_2(Object* apArg1)
+void hkcdSimdTreeUtils_PairwiseQueryWrapper_flushIfNeeded_0(Object* apArg1)
 {
     void* value2 = apArg1->m10;
     if (apArg1->m10->m808 >= 0xc0)
@@ -2967,7 +3123,7 @@ void hkcdSimdTreeUtils_PairwiseQueryWrapper_flushIfNeeded_hkcdSimdTreeOutOfLine_
         value2 = value;
     }
 }
-}   // namespace ns_hkcdSimdTreeUtils_PairwiseQueryWrapper_flushIfNeeded_hkcdSimdTreeOutOfLine_2
+}   // namespace ns_hkcdSimdTreeUtils_PairwiseQueryWrapper_flushIfNeeded_0
 
 // @f4 0x14186f080
 namespace ns_hkcdSimdTreeUtils_BufferedQuery_flushIfNeeded {

@@ -3,13 +3,13 @@
 
 // @f4 0x14265d4e0
 namespace ns_bnet_VerifyLinkRequest_ApplyResponse {
-extern const char string_2[];
-extern const char string_2933[]; // "account.authentications."
-extern const char string_2934[]; // ".service_account_id"
-extern const char string_2931[]; // "ps4"
-extern const char string_2930[]; // "xb1"
-extern const char string_2929[]; // "steam"
-extern const char string_2932[]; // "google"
+extern const char str_empty[];
+extern const char str_account_authentications[]; // "account.authentications."
+extern const char str_service_account_id[]; // ".service_account_id"
+extern const char str_ps4[]; // "ps4"
+extern const char str_xb1[]; // "xb1"
+extern const char str_steam[]; // "steam"
+extern const char str_google[]; // "google"
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 size_t bnet_impl_StringUtil_CodePointLength_char(const char* text);
 
@@ -137,7 +137,7 @@ struct JsonString
 };
 }
 
-void bnet_HttpRequest_SetResponseInfo_9(bnet::VerifyLinkRequest* request, bnet::HttpResponse* response);
+void bnet_HttpRequest_SetResponseInfo_bool(bnet::VerifyLinkRequest* request, bnet::HttpResponse* response);
 void* bnet_StatusCodeToUslError(uint32_t status, uint32_t error);
 int bnet_ElementNode_GetString(void* json, const char* key, bnet::JsonString* result);
 
@@ -151,7 +151,7 @@ inline bool JsonString::read(void* json, const char* key)
 // src: PDB 1.10.155 0x14265d4e0
 UniquePtr<BaseCallback> VerifyLinkRequest::ApplyResponse(HttpResponse&& response)
 {
-    bnet_HttpRequest_SetResponseInfo_9(this, &response);
+    bnet_HttpRequest_SetResponseInfo_bool(this, &response);
     const uint32_t status = response.status;
     void* error = bnet_StatusCodeToUslError(status, response.GetCode());
     if (response.HasError())
@@ -160,18 +160,18 @@ UniquePtr<BaseCallback> VerifyLinkRequest::ApplyResponse(HttpResponse&& response
         return Fail(error);
     }
 
-    _impl::_detail::FixedString<char, 64, true, true, _impl::StdAllocator<char> > key(string_2933);
+    _impl::_detail::FixedString<char, 64, true, true, _impl::StdAllocator<char> > key(str_account_authentications);
     const char* provider;
     switch (m_provider)
     {
-    case 0: provider = string_2930; break;
-    case 1: provider = string_2931; break;
-    case 2: provider = string_2929; break;
-    case 3: provider = string_2932; break;
-    default: provider = string_2; break;
+    case 0: provider = str_xb1; break;
+    case 1: provider = str_ps4; break;
+    case 2: provider = str_steam; break;
+    case 3: provider = str_google; break;
+    default: provider = str_empty; break;
     }
     key.append(provider);
-    key.append(string_2934);
+    key.append(str_service_account_id);
 
     JsonString accountId = { 0, 0 };
     const char* path = key.c_str();

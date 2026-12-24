@@ -54,7 +54,7 @@ struct RequestArray {
     char buffer[28];
     uint32_t size;
 };
-extern bool BSTArray_CopyTo_BGSCompoundSoundDef(const RequestArray* self, RequestArray* arDestArray) throw();
+extern bool BSTArray_CopyTo_BSAudioMonitor(const RequestArray* self, RequestArray* arDestArray) throw();
 
 struct Pair8 {
     uint32_t a;
@@ -81,7 +81,7 @@ struct BSISoundDescriptor::Resolution {
         unk18 = other.unk18;
         pOutputModel = other.pOutputModel;
         unk28 = other.unk28;
-        BSTArray_CopyTo_BGSCompoundSoundDef(&other.requests, &requests);
+        BSTArray_CopyTo_BSAudioMonitor(&other.requests, &requests);
         return *this;
     }
 };
@@ -162,7 +162,7 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {};
 typedef BSTArray<BSMultisoundComponent, BSTArrayHeapAllocator> ComponentArray;
 typedef BSTArray<AttenIndexPair, BSScrapArrayAllocator> AttenArray;
 
-extern void ArrayQuickSortRecursive_BSMultisound(AttenArray* arArray, const AttenSort* arFunctor, uint32_t aiLowIndex, uint32_t aiHighIndex) throw();
+extern void ArrayQuickSortRecursive_AttenIndexPair(AttenArray* arArray, const AttenSort* arFunctor, uint32_t aiLowIndex, uint32_t aiHighIndex) throw();
 extern bool BSTArray_BSMultisoundComponent_BSTArrayHeapAllocator_InitialSetup(ComponentArray* self, unsigned int aiReserveSize, unsigned int aiInitialSize) throw();
 
 template <>
@@ -240,9 +240,9 @@ BSMultisound::BSMultisound(const BSScrapArray<BSISoundDescriptor::Resolution>& a
         if (high != 0) {
             uint32_t pivot = ArrayPartitionRecursive(currentAttenA, cmp, 0, high);
             if (pivot != 0)
-                ArrayQuickSortRecursive_BSMultisound(&currentAttenA, &cmp, 0, pivot - 1);
+                ArrayQuickSortRecursive_AttenIndexPair(&currentAttenA, &cmp, 0, pivot - 1);
             if (pivot < currentAttenA.size - 1)
-                ArrayQuickSortRecursive_BSMultisound(&currentAttenA, &cmp, pivot + 1, high);
+                ArrayQuickSortRecursive_AttenIndexPair(&currentAttenA, &cmp, pivot + 1, high);
         }
     }
 

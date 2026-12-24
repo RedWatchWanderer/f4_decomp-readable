@@ -14,7 +14,7 @@ class ActorEquipManager {
 public:
     bool UnequipSlot(Actor* actor, const BGSEquipSlot* slot, bool a3, bool a4);   // 0x140e1c390
 };
-extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_71;
+extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 
 struct BGSObjectInstance {
     void* object;
@@ -38,7 +38,7 @@ struct UnequipFunctor {
         BSContainer::ForEachResult ret = BSContainer::kContinue;
         const BGSEquipSlot* slot = item.equipSlot;
         if (item.equipSlot->ConditionRequired(conditionValue)) {   // Q14: read through item, not the local, to get the bytes.
-            BSTSingletonSDMBase_pinstanceS_71->UnequipSlot(actor, slot, true, false);
+            BSTSingletonSDMBase_pinstanceS_ActorEquipManager->UnequipSlot(actor, slot, true, false);
             ret = BSContainer::kStop;
         }
         return ret;

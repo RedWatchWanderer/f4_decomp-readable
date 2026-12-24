@@ -90,8 +90,8 @@ class PlayerCharacter : public Actor {};
 extern NiAVObject *UIUtils_pScreenTarget;
 extern PlayerCharacter *pPlayer_2;
 extern BSSceneGraph *Main_spWorldRoot;
-extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_6;
-extern Cursor *BSTSingletonSDMBase_pinstanceS_254;
+extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_PlayerCamera;
+extern Cursor *BSTSingletonSDMBase_pinstanceS_MenuCursor;
 extern unsigned BSGraphics_gState_uiScreenHeight, BSGraphics_gState_uiScreenWidth;
 extern bool UIUtils_bMouseOverScreen;
 extern NiPoint2 UIUtils_fMouseScreenX;
@@ -118,16 +118,16 @@ bool PickScreen(NiCamera *pCamera, bool pickFirstPersonSceneGraph,
   UIUtils_fMouseScreenX.y = FLT_MIN;
   UIUtils_fRefractionOffsetX = 0;
   UIUtils_fRefractionOffsetY = 0;
-  if (!root || !(BSTSingletonSDMBase_pinstanceS_254->count > 0))
+  if (!root || !(BSTSingletonSDMBase_pinstanceS_MenuCursor->count > 0))
     return false;
   float fov = Main_spWorldRoot->fov;
   BSShaderUtil::SetCameraFOV(Main_spWorldRoot,
                              pickFirstPersonSceneGraph
-                                 ? BSTSingletonSDMBase_pinstanceS_6->GetAdjusted1stPersonFOV()
-                                 : BSTSingletonSDMBase_pinstanceS_6->worldFOV,
+                                 ? BSTSingletonSDMBase_pinstanceS_PlayerCamera->GetAdjusted1stPersonFOV()
+                                 : BSTSingletonSDMBase_pinstanceS_PlayerCamera->worldFOV,
                              false, 0, true);
   NiPoint3 cursorDir, cameraPoint;
-  pCamera->WindowPointToRay(BSTSingletonSDMBase_pinstanceS_254->x, BSTSingletonSDMBase_pinstanceS_254->y, cameraPoint,
+  pCamera->WindowPointToRay(BSTSingletonSDMBase_pinstanceS_MenuCursor->x, BSTSingletonSDMBase_pinstanceS_MenuCursor->y, cameraPoint,
                             cursorDir, static_cast<float>(BSGraphics_gState_uiScreenWidth),
                             static_cast<float>(BSGraphics_gState_uiScreenHeight));
   if (pickFirstPersonSceneGraph) {

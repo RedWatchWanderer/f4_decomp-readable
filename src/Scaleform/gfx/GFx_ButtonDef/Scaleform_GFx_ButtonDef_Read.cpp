@@ -97,7 +97,7 @@ template<class T> struct ArrayLH
     UPInt  Size;
     UPInt  Capacity;
 
-    void Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_ButtonDef_2(const void* pheapAddr, UPInt newSize);
+    void Scaleform_ArrayDataBase_ResizeNoConstruct_ButtonRecord(const void* pheapAddr, UPInt newSize);
 
     UPInt GetSize() const { return Size; }
     T& operator[](UPInt i) { return Data[i]; }
@@ -106,7 +106,7 @@ template<class T> struct ArrayLH
     {
         UPInt oldSize = Size;
         UPInt newSize = Size + 1;
-        Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_ButtonDef_2(this, newSize);
+        Scaleform_ArrayDataBase_ResizeNoConstruct_ButtonRecord(this, newSize);
         if (newSize > oldSize)
         {
             T* p = Data + oldSize;

@@ -55,14 +55,14 @@ void* getVtableBSEventEveryNEventsModifier()
 namespace ns_init_BSEventEveryNEventsModifierClass {
 extern unsigned char BSEventEveryNEventsModifier_Members[];
 extern unsigned char BSEventEveryNEventsModifier_Default[];
-extern unsigned char hkbModifierClass_2[];
+extern unsigned char hkbModifierClass[];
 extern unsigned char BSEventEveryNEventsModifierClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, void*, int64_t, int, uint32_t);
 
 void init_BSEventEveryNEventsModifierClass()
 {
-    hkClass_ctor(BSEventEveryNEventsModifierClass, "BSEventEveryNEventsModifier", hkbModifierClass_2, 136, 0, 0, 0, 0, BSEventEveryNEventsModifier_Members, 7, BSEventEveryNEventsModifier_Default, 0, 0, 1);
+    hkClass_ctor(BSEventEveryNEventsModifierClass, "BSEventEveryNEventsModifier", hkbModifierClass, 136, 0, 0, 0, 0, BSEventEveryNEventsModifier_Members, 7, BSEventEveryNEventsModifier_Default, 0, 0, 1);
 }
 }   // namespace ns_init_BSEventEveryNEventsModifierClass
 
@@ -74,8 +74,8 @@ extern void (*BSEventEveryNEventsModifierTypeInfo_m_finishLoadedObjectFunction)(
 extern void (*BSEventEveryNEventsModifierTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* BSEventEveryNEventsModifierTypeInfo_m_vtable;
 extern unsigned __int64 BSEventEveryNEventsModifierTypeInfo_m_size;
-extern char string_2128[];
-extern char string_2129[];
+extern char str_BSEventEveryNEventsModifier[];
+extern char str_BSEventEveryNEventsModifier_2[];
 void* getVtableBSEventEveryNEventsModifier();
 void finishLoadedObjectBSEventEveryNEventsModifier();
 void cleanupLoadedObjectBSEventEveryNEventsModifier();
@@ -83,8 +83,8 @@ void cleanupLoadedObjectBSEventEveryNEventsModifier();
 void init_BSEventEveryNEventsModifierTypeInfo()
 {
 	void* pResult = getVtableBSEventEveryNEventsModifier();
-	BSEventEveryNEventsModifierTypeInfo = string_2128;
-	BSEventEveryNEventsModifierTypeInfo_m_scopedName = string_2129;
+	BSEventEveryNEventsModifierTypeInfo = str_BSEventEveryNEventsModifier;
+	BSEventEveryNEventsModifierTypeInfo_m_scopedName = str_BSEventEveryNEventsModifier_2;
 	BSEventEveryNEventsModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjectBSEventEveryNEventsModifier;
 	BSEventEveryNEventsModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjectBSEventEveryNEventsModifier;
 	BSEventEveryNEventsModifierTypeInfo_m_vtable = pResult;

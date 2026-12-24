@@ -293,12 +293,12 @@ public:
 };
 
 // fArccastAngleIncC, read through its placeholder
-extern float fArccastAngleIncC_BSPathSmootherRayCast;
+extern float fArccastAngleIncC;
 // BSNavmeshRaycast::fEpsilonSC, read through its placeholder
 extern float BSNavmeshRaycast_fEpsilonSC;
 // uiArccastAngleCountC, read through its placeholder; Q14: internal linkage, as the unit's own constant has, so the
 // count stays in a register across the arc test
-static unsigned int uiArccastAngleCountC_BSPathSmootherRayCast;
+static unsigned int uiArccastAngleCountC;
 
 // Q14: the arc test's body, defined in the unit so the caller knows it only reads its arguments
 inline int GetAngleQuadrant(float afCross, float afDot)
@@ -337,7 +337,7 @@ namespace
     template <>
     bool CheckArcAgainstNavMesh<PathSmootherActorWidthCast::ArcCastFunctor>(PathSmootherActorWidthCast::ArcCastFunctor& arRayCheckFunctor, const BSFastNavmeshEdgeLocation& arEntryLocation, const Sphere& arSphere, const AngleSinCosArc& arArc, BSFastNavmeshEdgeLocation& arReturnLocation)
     {
-        AngleSinCos arcAngleIncrement(arArc.Dir == AD_CCW ? fArccastAngleIncC_BSPathSmootherRayCast : -fArccastAngleIncC_BSPathSmootherRayCast);
+        AngleSinCos arcAngleIncrement(arArc.Dir == AD_CCW ? fArccastAngleIncC : -fArccastAngleIncC);
         AngleSinCos currentGoalAngle = arArc.Start + arcAngleIncrement;
         NiPoint3 currentCenter = arSphere.Center;
         float fRadius = arSphere.fRadius;
@@ -348,7 +348,7 @@ namespace
         unsigned int uiAngleCount = 0;
         float fEpsilonSqr = BSNavmeshRaycast_fEpsilonSC * BSNavmeshRaycast_fEpsilonSC;
 
-        while (arArc.WithinRange(currentGoalAngle) && uiAngleCount < uiArccastAngleCountC_BSPathSmootherRayCast)
+        while (arArc.WithinRange(currentGoalAngle) && uiAngleCount < uiArccastAngleCountC)
         {
             // Q14: the functor's owner is read before the edge index is reset
             const PathSmootherActorWidthCast& rActorWidthCast = arRayCheckFunctor.rActorWidthCast;
@@ -364,7 +364,7 @@ namespace
             if (!bCastResult)
             {
                 arReturnLocation = currentEndLocation;
-                uiAngleCount = uiArccastAngleCountC_BSPathSmootherRayCast;
+                uiAngleCount = uiArccastAngleCountC;
             }
             else
             {
@@ -383,7 +383,7 @@ namespace
 
         // Q14: one result for both exits, each copying the end location
         bool bCastResult;
-        if (uiAngleCount == uiArccastAngleCountC_BSPathSmootherRayCast)
+        if (uiAngleCount == uiArccastAngleCountC)
         {
             bCastResult = false;
             arReturnLocation = currentEndLocation;

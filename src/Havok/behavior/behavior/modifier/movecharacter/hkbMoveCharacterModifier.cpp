@@ -8,7 +8,7 @@
 #include <xmmintrin.h>
 
 // @f4 0x141ef16b0
-namespace ns_hkbMoveCharacterModifier_ctor_void {
+namespace ns_hkbMoveCharacterModifier_ctor {
 class hkbBehaviorGraph;
 class hkbBindableCollector;
 class hkbContext;
@@ -84,11 +84,11 @@ hkbMoveCharacterModifier::hkbMoveCharacterModifier()
       m_timeSinceLastModify(0.0f)
 {
 }
-}   // namespace ns_hkbMoveCharacterModifier_ctor_void
+}   // namespace ns_hkbMoveCharacterModifier_ctor
 
 // @f4 0x141ef16f0
 #pragma push_macro("HK_FORCE_INLINE")
-namespace ns_hkbMoveCharacterModifier_ctor_hkbMoveCharacterModifier {
+namespace ns_hkbMoveCharacterModifier_ctor_2 {
 // Havok's forced inlining.  src: modding community (Havok headers)
 #define HK_FORCE_INLINE __forceinline
 
@@ -382,7 +382,7 @@ hkbMoveCharacterModifier::hkbMoveCharacterModifier(const hkbMoveCharacterModifie
     hkbModifier(mod), m_offsetPerSecondMS(mod.m_offsetPerSecondMS), m_timeSinceLastModify(0.0f)
 {
 }
-}   // namespace ns_hkbMoveCharacterModifier_ctor_hkbMoveCharacterModifier
+}   // namespace ns_hkbMoveCharacterModifier_ctor_2
 #pragma pop_macro("HK_FORCE_INLINE")
 
 // @f4 0x141ef1750
@@ -447,7 +447,7 @@ namespace ns_hkbMoveCharacterModifier_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkbMoveCharacterModifier_ctor_hkbMoveCharacterModifier(uint64_t, uint64_t);
+extern void hkbMoveCharacterModifier_ctor(uint64_t, uint64_t);
 
 void hkbMoveCharacterModifier_cloneNode(uint64_t argument1)
 {
@@ -458,7 +458,7 @@ void hkbMoveCharacterModifier_cloneNode(uint64_t argument1)
   if (value1 == 0) {
     return;
   }
-  hkbMoveCharacterModifier_ctor_hkbMoveCharacterModifier((uint64_t)(value1), (uint64_t)(argument1));
+  hkbMoveCharacterModifier_ctor((uint64_t)(value1), (uint64_t)(argument1));
   return;
 }
 }   // namespace ns_hkbMoveCharacterModifier_cloneNode

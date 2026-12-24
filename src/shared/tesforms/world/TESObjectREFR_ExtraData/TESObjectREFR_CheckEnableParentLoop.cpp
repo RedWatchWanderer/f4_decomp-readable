@@ -10,7 +10,7 @@
 #include <string.h>
 #include <new>
 
-extern unsigned char BSTScatterTableKernel_deadbeef_97[];
+extern unsigned char BSTScatterTableKernel_deadbeef_TESObjectREFR_bool_BSTScatterTableScrapAllocator[];
 
 namespace BSCRC32
 {
@@ -19,8 +19,8 @@ void GenerateCRC(unsigned int& aruiCRC, unsigned __int64 auiData, unsigned int a
 
 TESForm* TESForm_GetFormByNumericID(unsigned int auiFormID);
 struct ScatterTableBase;
-void BSTScatterTableBase_dtor_TESObjectREFR_ExtraData_2(ScatterTableBase* apTable);
-void BSTScatterTableBase_Rehash_TESObjectREFR_ExtraData_2(ScatterTableBase* apTable);
+void BSTScatterTableBase_dtor_TESObjectREFR_bool_BSTScatterTableScrapAllocator(ScatterTableBase* apTable);
+void BSTScatterTableBase_Rehash_TESObjectREFR_bool_BSTScatterTableScrapAllocator(ScatterTableBase* apTable);
 
 class ExtraDataList
 {
@@ -92,15 +92,15 @@ struct ScatterTableBase
         uiSize = 0;
         uiFree = 0;
         uiLastFree = 0;
-        pTerminator = reinterpret_cast<ScatterEntry*>(&BSTScatterTableKernel_deadbeef_97[0]);
+        pTerminator = reinterpret_cast<ScatterEntry*>(&BSTScatterTableKernel_deadbeef_TESObjectREFR_bool_BSTScatterTableScrapAllocator[0]);
         pThreadScrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
         pTable = nullptr;
     }
-    ~ScatterTableBase() { BSTScatterTableBase_dtor_TESObjectREFR_ExtraData_2(this); }
+    ~ScatterTableBase() { BSTScatterTableBase_dtor_TESObjectREFR_bool_BSTScatterTableScrapAllocator(this); }
 
     __forceinline unsigned int GetHash(TESObjectREFR* apKey) const { return hashPolicy.GetHash(apKey); }
     // Q14: Keep the inline map and kernel layers around the out-of-line rehash.
-    __forceinline void Rehash() { BSTScatterTableBase_Rehash_TESObjectREFR_ExtraData_2(this); }
+    __forceinline void Rehash() { BSTScatterTableBase_Rehash_TESObjectREFR_bool_BSTScatterTableScrapAllocator(this); }
     __forceinline ScatterEntry* GetNewEntry(ScatterEntry* apEntries)
     {
         ScatterEntry* pNewEntry = nullptr;
@@ -220,14 +220,14 @@ class ScrapHeap
 };
 
 // @f4-second-body 0x140486810
-ScatterEntry* BSTScatterTableKernel_GetNewEntry_TESObjectREFR_ExtraData_2(ScatterTableBase* apTable, ScatterEntry* apEntries)
+ScatterEntry* BSTScatterTableKernel_GetNewEntry_TESObjectREFR_bool_BSTScatterTableScrapAllocator(ScatterTableBase* apTable, ScatterEntry* apEntries)
 {
     return apTable->GetNewEntry(apEntries);
 }
 
 // Q14: SetAt has a single result and only reads the kernel when storage exists.
 // @f4-second-body 0x140486f70
-bool BSTScatterTableKernel_SetAt_TESObjectREFR_ExtraData_4(ScatterTableBase* apTable, ScatterEntry* apEntries, unsigned int auiHash, ScatterEntry* apSource)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectREFR_bool_TESObjectREFR_ExtraData_2(ScatterTableBase* apTable, ScatterEntry* apEntries, unsigned int auiHash, ScatterEntry* apSource)
 {
     bool bResult = false;
     if (apEntries)
@@ -241,7 +241,7 @@ bool BSTScatterTableKernel_SetAt_TESObjectREFR_ExtraData_4(ScatterTableBase* apT
         }
         else
         {
-            ScatterEntry* pNewEntry = BSTScatterTableKernel_GetNewEntry_TESObjectREFR_ExtraData_2(apTable, apEntries);
+            ScatterEntry* pNewEntry = BSTScatterTableKernel_GetNewEntry_TESObjectREFR_bool_BSTScatterTableScrapAllocator(apTable, apEntries);
             ScatterEntry* pHome = &apEntries[apTable->GetHash(pEntry->Key) & (apTable->uiSize - 1)];
             if (pEntry == pHome)
             {
@@ -286,7 +286,7 @@ __forceinline void ScatterTableBase::AllocateTable(unsigned int uiNewSize)
 }
 
 // @f4-second-body 0x140486b80
-void BSTScatterTableBase_Rehash_TESObjectREFR_ExtraData_2(ScatterTableBase* apTable)
+void BSTScatterTableBase_Rehash_TESObjectREFR_bool_BSTScatterTableScrapAllocator(ScatterTableBase* apTable)
 {
     unsigned int uiOldSize = apTable->uiSize;
     ScatterEntry* pOldTable = apTable->pTable;
@@ -299,17 +299,17 @@ void BSTScatterTableBase_Rehash_TESObjectREFR_ExtraData_2(ScatterTableBase* apTa
         {
             --uiOldSize;
             if (pEntry->pNext)
-                BSTScatterTableKernel_SetAt_TESObjectREFR_ExtraData_4(apTable, apTable->pTable, apTable->GetHash(pEntry->Key), pEntry);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectREFR_bool_TESObjectREFR_ExtraData_2(apTable, apTable->pTable, apTable->GetHash(pEntry->Key), pEntry);
             ++pEntry;
         }
         apTable->pThreadScrapHeap->Deallocate(pOldTable);
     }
 }
 
-void BSTScatterTableKernel_NoOpFunctor_TESObjectREFR_bool_TESObjectREFR_ExtraData(ScatterEntry* apEntry, bool* apValue);
+void BSTScatterTableKernel_NoOpFunctor_TESObjectREFR_bool_BSTScatterTableScrapAllocator(ScatterEntry* apEntry, bool* apValue);
 
 // @f4-second-body 0x140486090
-void BSTScatterTableBase_dtor_TESObjectREFR_ExtraData_2(ScatterTableBase* apTable)
+void BSTScatterTableBase_dtor_TESObjectREFR_bool_BSTScatterTableScrapAllocator(ScatterTableBase* apTable)
 {
     if (apTable->pTable)
     {
@@ -319,7 +319,7 @@ void BSTScatterTableBase_dtor_TESObjectREFR_ExtraData_2(ScatterTableBase* apTabl
             --i;
             if (pEntry->pNext)
             {
-                BSTScatterTableKernel_NoOpFunctor_TESObjectREFR_bool_TESObjectREFR_ExtraData(pEntry, &pEntry->Value);
+                BSTScatterTableKernel_NoOpFunctor_TESObjectREFR_bool_BSTScatterTableScrapAllocator(pEntry, &pEntry->Value);
                 pEntry->pNext = nullptr;
             }
             ++pEntry;
@@ -351,8 +351,8 @@ class AutoMemContext
 {
   public:
     // Q14: Take only the context number; the PDB constructor also takes a flag, a file and a line.
-    explicit AutoMemContext(uint32_t aiMemContext) : iOldMemContext(etMemContextS_2) { etMemContextS_2 = aiMemContext; }
-    ~AutoMemContext() { etMemContextS_2 = iOldMemContext; }
+    explicit AutoMemContext(uint32_t aiMemContext) : iOldMemContext(etMemContextS) { etMemContextS = aiMemContext; }
+    ~AutoMemContext() { etMemContextS = iOldMemContext; }
 
   private:
     uint32_t iOldMemContext;

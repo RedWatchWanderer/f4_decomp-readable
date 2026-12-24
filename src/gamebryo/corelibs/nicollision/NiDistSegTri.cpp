@@ -12,7 +12,7 @@
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_NiSqrDistance_Compute_NiSegment_NiTrigon_float_float_float {
+namespace ns_NiSqrDistance_Compute_NiSegment_NiTrigon {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3MATH_SPECIAL_MEMBERS
@@ -643,7 +643,7 @@ float NiSqrDistance::Compute(const NiSegment& kSeg, const NiTrigon& kTri,
 
     return fMin;
 }
-}   // namespace ns_NiSqrDistance_Compute_NiSegment_NiTrigon_float_float_float
+}   // namespace ns_NiSqrDistance_Compute_NiSegment_NiTrigon
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

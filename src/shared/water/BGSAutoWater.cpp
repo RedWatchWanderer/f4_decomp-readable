@@ -7,7 +7,7 @@
 #include <cfloat>
 
 // @f4 0x1407d1020
-namespace ns_lambda_3763db3e_ctor_BGSAutoWater {
+namespace ns_BGSAutoWater_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -15,38 +15,38 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* lambda_3763db3e_ctor_BGSAutoWater(PairB220* self, void* first, void* second)
+PairB220* BGSAutoWater_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
 {
     self->first = first;
     self->second = second;
     return self;
 }
-}   // namespace ns_lambda_3763db3e_ctor_BGSAutoWater
+}   // namespace ns_BGSAutoWater_lambda_3763db3e_ctor
 
 // @f4 0x1407d1040
-namespace ns_lambda_3763db3e_operator_call_BGSAutoWater {
+namespace ns_BGSAutoWater_lambda_3763db3e_operator_call {
 extern char BSTSmartPointerPrivate_IfHelperDummy;
 typedef char* BoolType;
 
-struct Handle_lambda_3763db3e_operator_call_BGSAutoWater
+struct Handle_BGSAutoWater_lambda_3763db3e_operator_call
 {
     void* ptr;
     operator BoolType() const { return ptr == 0 ? 0 : &BSTSmartPointerPrivate_IfHelperDummy; }
 };
 
-struct Finder_lambda_3763db3e_operator_call_BGSAutoWater
+struct Finder_BGSAutoWater_lambda_3763db3e_operator_call
 {
-    Handle_lambda_3763db3e_operator_call_BGSAutoWater* target;
-    Handle_lambda_3763db3e_operator_call_BGSAutoWater** found;
+    Handle_BGSAutoWater_lambda_3763db3e_operator_call* target;
+    Handle_BGSAutoWater_lambda_3763db3e_operator_call** found;
 };
 
-bool lambda_3763db3e_operator_call_BGSAutoWater(Finder_lambda_3763db3e_operator_call_BGSAutoWater* f, Handle_lambda_3763db3e_operator_call_BGSAutoWater* h)
+bool BGSAutoWater_lambda_3763db3e_operator_call(Finder_BGSAutoWater_lambda_3763db3e_operator_call* f, Handle_BGSAutoWater_lambda_3763db3e_operator_call* h)
 {
     if ((BoolType)*h == (BoolType)*f->target)
         *f->found = h;
     return *f->found == 0;
 }
-}   // namespace ns_lambda_3763db3e_operator_call_BGSAutoWater
+}   // namespace ns_BGSAutoWater_lambda_3763db3e_operator_call
 
 // @f4 0x1407d1250
 namespace ns_BGSAutoWater_dtor {
@@ -78,7 +78,7 @@ struct Object3
 };
 
 
-extern void* BSTSingletonSDMBase_pinstanceS_33;
+extern void* BSTSingletonSDMBase_pinstanceS_BGSAutoWater;
 void BSTArray_NiPointer_BSMultiBoundAABB_BSTArrayHeapAllocator_dtor(void*);
 
 void BGSAutoWater_dtor(Object* apArg1)
@@ -119,7 +119,7 @@ void BGSAutoWater_dtor(Object* apArg1)
         }
     }
     BSTArray_NiPointer_BSMultiBoundAABB_BSTArrayHeapAllocator_dtor(&apArg1->m8);
-    BSTSingletonSDMBase_pinstanceS_33 = 0;
+    BSTSingletonSDMBase_pinstanceS_BGSAutoWater = 0;
 }
 }   // namespace ns_BGSAutoWater_dtor
 
@@ -152,11 +152,11 @@ extern WaterMesh *BSGraphics_Utility_CreateTriShape(unsigned triangleCount, cons
                                 const void *skinData, bool dynamic);
 extern MeshPoint waterNormal;
 extern unsigned S22_BGSAutoWater;
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MeshMemoryScope {
     unsigned previous;
-    explicit MeshMemoryScope(unsigned mode) : previous(etMemContextS_2) { etMemContextS_2 = mode; }
-    void restore() const { etMemContextS_2 = previous; }
+    explicit MeshMemoryScope(unsigned mode) : previous(etMemContextS) { etMemContextS = mode; }
+    void restore() const { etMemContextS = previous; }
 };
 // src: reasoned from the water mesh fallback in the caller
 WaterMesh *CreateWaterQuad(float width, float height, unsigned repeats, bool useNormals, bool useColors) {
@@ -197,7 +197,7 @@ WaterMesh *CreateWaterQuad(float width, float height, unsigned repeats, bool use
 // @f4 0x1407d16f0
 namespace ns_BGSAutoWater_CloneWaterRipples {
 struct Part;
-int NiObject_Clone_void(Part* part);
+int NiObject_Clone(Part* part);
 
 // An object with an optional part at +0x28.  src: reasoned name
 struct Owner {
@@ -211,53 +211,53 @@ struct Owner {
 int Owner::BGSAutoWater_CloneWaterRipples()
 {
     if (part)
-        return NiObject_Clone_void(part);
+        return NiObject_Clone(part);
     return 0;
 }
 }   // namespace ns_BGSAutoWater_CloneWaterRipples
 
 // @f4 0x1407d1de0
-namespace ns_lambda_4f536c80_operator_call {
+namespace ns_BGSAutoWater_lambda_4f536c80_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_4f536c80_operator_call(uint32_t* key, uint64_t* value) {
+bool BGSAutoWater_lambda_4f536c80_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_4f536c80_operator_call
+}   // namespace ns_BGSAutoWater_lambda_4f536c80_operator_call
 
 // @f4 0x1407d1e60
-namespace ns_lambda_6cce5e85_operator_call {
+namespace ns_BGSAutoWater_lambda_6cce5e85_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_6cce5e85_operator_call(uint32_t* key, uint64_t* value) {
+bool BGSAutoWater_lambda_6cce5e85_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(&BSTSingletonSDMBase_pinstanceS_2->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_6cce5e85_operator_call
+}   // namespace ns_BGSAutoWater_lambda_6cce5e85_operator_call
 
 // @f4 0x1407d1ef0
-namespace ns_lambda_be002b9e_operator_call {
+namespace ns_BGSAutoWater_lambda_be002b9e_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -265,26 +265,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_be002b9e_operator_call(void* context, ManagedObject* const& object)
+bool BGSAutoWater_lambda_be002b9e_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_be002b9e_operator_call
+}   // namespace ns_BGSAutoWater_lambda_be002b9e_operator_call
 
 // @f4 0x1407d1f40
-namespace ns_lambda_be002b9e_helper_func_cdecl {
+namespace ns_BGSAutoWater_lambda_be002b9e_helper_func_cdecl {
 struct RefTarget {
     uint32_t unk00;
     uint32_t unk04;
@@ -292,48 +292,48 @@ struct RefTarget {
     volatile uint32_t flags;
 };
 
-extern char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* owner, RefTarget* target);
+extern char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* owner, RefTarget* target);
 
-bool lambda_be002b9e_helper_func_cdecl(RefTarget** targetRef)
+bool BGSAutoWater_lambda_be002b9e_helper_func_cdecl(RefTarget** targetRef)
 {
-    char* owner = BSTSingletonSDMBase_pinstanceS;
+    char* owner = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     RefTarget* target = *targetRef;
     uint32_t kind = target->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(owner + 0x100, target);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(owner + 0x100, target);
         target->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_be002b9e_helper_func_cdecl
+}   // namespace ns_BGSAutoWater_lambda_be002b9e_helper_func_cdecl
 
 // @f4 0x1407d1fc0
-namespace ns_lambda_dc76ac0c_operator_call {
+namespace ns_BGSAutoWater_lambda_dc76ac0c_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_dc76ac0c_operator_call(void*, void** handle)
+bool BGSAutoWater_lambda_dc76ac0c_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_dc76ac0c_operator_call
+}   // namespace ns_BGSAutoWater_lambda_dc76ac0c_operator_call
 
 // @f4 0x1407d1fe0
-namespace ns_lambda_dc76ac0c_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSAutoWater_lambda_dc76ac0c_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_dc76ac0c_helper_func_cdecl(void* const& item)
+bool BGSAutoWater_lambda_dc76ac0c_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_dc76ac0c_helper_func_cdecl
+}   // namespace ns_BGSAutoWater_lambda_dc76ac0c_helper_func_cdecl
 
 // @f4 0x1407d2050
 namespace ns_BSTArray_Add_BSMultiBoundAABB {
@@ -698,7 +698,7 @@ uint32_t Array::BSTArray_SubBound_BSTArrayHeapAllocator_AddUninitialized()
 }   // namespace ns_BSTArray_SubBound_BSTArrayHeapAllocator_AddUninitialized
 
 // @f4 0x1407d2820
-namespace ns_BSTArray_AddUninitialized_BGSAutoWater {
+namespace ns_BSTArray_AddUninitialized_BSMultiBoundAABB {
 struct NiPointerBSMultiBoundAABB;  // NiPointer<BSMultiBoundAABB>
 
 // BSTArray<NiPointer<BSMultiBoundAABB>, BSTArrayHeapAllocator>
@@ -713,7 +713,7 @@ uint32_t NiPointerBSMultiBoundAABBArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(NiPointer<BSMultiBoundAABB>) */);
 }
-}   // namespace ns_BSTArray_AddUninitialized_BGSAutoWater
+}   // namespace ns_BSTArray_AddUninitialized_BSMultiBoundAABB
 
 // @f4 0x1407d2860
 namespace ns_BSTArray_SubBound_BSTArrayHeapAllocator_Clear {
@@ -1139,53 +1139,53 @@ template BSTArrayIterator<FACTION_RANK> BSTArray<FACTION_RANK, BSTArrayHeapAlloc
 }   // namespace ns_BSTArray_SubBound_BSTArrayHeapAllocator_RemoveAt
 
 // @f4 0x142a67e40
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSAutoWater {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAutoWater;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAutoWater {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAutoWater;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSAutoWater(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAutoWater);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAutoWater(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAutoWater);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSAutoWater
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAutoWater
 
 // @f4 0x142a67e50
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSAutoWater_2 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAutoWater_2;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSAutoWater {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSAutoWater;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSAutoWater_2(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAutoWater_2);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSAutoWater(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSAutoWater);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSAutoWater_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSAutoWater
 
 // @f4 0x142a67e60
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSAutoWater_3 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAutoWater_3;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAutoWater {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAutoWater;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSAutoWater_3(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAutoWater_3);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAutoWater(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAutoWater);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSAutoWater_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAutoWater
 
 // @f4 0x142a67e70
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSAutoWater_4 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAutoWater_4;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSAutoWater {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSAutoWater;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSAutoWater_4(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAutoWater_4);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSAutoWater(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSAutoWater);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSAutoWater_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSAutoWater
 
 // @f4 0x142a67e80
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSAutoWater {
 extern unsigned char EmptyIdentifierSC_BGSAutoWater[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_BGSAutoWater()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BGSAutoWater, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSAutoWater, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSAutoWater
 
@@ -1214,37 +1214,37 @@ void init_fVertSpanC()
 }   // namespace ns_init_fVertSpanC
 
 // @f4 0x142bbf2a0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAutoWater {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAutoWater {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAutoWater()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAutoWater()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAutoWater
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAutoWater
 
 // @f4 0x142bbf2b0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAutoWater_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSAutoWater {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAutoWater_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSAutoWater()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAutoWater_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSAutoWater
 
 // @f4 0x142bbf2c0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAutoWater_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAutoWater {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAutoWater_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAutoWater()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAutoWater_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAutoWater
 
 // @f4 0x142bbf2d0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAutoWater_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSAutoWater {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAutoWater_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSAutoWater()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAutoWater_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSAutoWater

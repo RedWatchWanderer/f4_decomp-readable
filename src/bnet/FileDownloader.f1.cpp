@@ -26,8 +26,8 @@ __declspec(dllimport) int __stdcall WinHttpSendRequest(
 
 void __stdcall bnet_FileDownloader_StatusCallback(HttpHandle, uintptr_t, unsigned long, void*, unsigned long);
 size_t bnet_impl_StringUtil_CodePointLength_wchar_t(const wchar_t* text);
-int bnet_impl_StringUtil_Compare_char_char_u_int64(const char* text, const char* prefix, size_t prefixLength);
-void bnet_Logger_Log_bnet_BdkNetworkLogT_bnet_LoggerSeverity_wchar_t(int level, const wchar_t* format, ...);
+int bnet_impl_StringUtil_Compare_char_uint64(const char* text, const char* prefix, size_t prefixLength);
+void bnet_Logger_Log_bnet_BdkNetworkLogT_wchar_t(int level, const wchar_t* format, ...);
 struct DownloadError { int64_t code; }; // src: reasoned
 DownloadError bnet_WindowsToSDKError_GetLastError();
 bool bnet_GlobalInfo_IsSslCertificateIgnored(bool* settings);
@@ -39,9 +39,9 @@ extern int bnet_Logger_s_minSeverity;
 extern int bnet_Logger_s_maxDetail;
 extern const char* bnet_ConnectionInfo_HTTPS_PREFIX;
 extern int bnet_ConnectionInfo_HTTPS_PREFIX_SIZE;
-extern const char string_2[];
-extern const wchar_t string_2819[];
-extern const wchar_t string_2820[];
+extern const char str_empty[];
+extern const wchar_t str_Start_downloading_file_ls[];
+extern const wchar_t str_GET_2[];
 
 // src: reasoned names for string storage and its inline character buffer.
 template <class Char, size_t Capacity>
@@ -93,8 +93,8 @@ struct FixedString : DownloadStringBuffer<char, 256> {
 namespace bnet {
 
 struct DownloadEndpoint;
-extern "C" void bnet_ConnectionInfo_Server_ctor_void(DownloadEndpoint* endpoint);
-extern "C" void bnet_ConnectionInfo_SetServer_char_u_short_char_bnet_ConnectionInfo_Server(const char* url, unsigned short port, const char* defaultPath,
+extern "C" void bnet_ConnectionInfo_Server_ctor_3(DownloadEndpoint* endpoint);
+extern "C" void bnet_ConnectionInfo_SetServer_2(const char* url, unsigned short port, const char* defaultPath,
                              DownloadEndpoint* endpoint);
 
 // src: reasoned names for the parsed URL and connection parameters.
@@ -108,7 +108,7 @@ struct DownloadEndpoint {
     size_t resourceLength;
 
     DownloadEndpoint() {
-        bnet_ConnectionInfo_Server_ctor_void(this);
+        bnet_ConnectionInfo_Server_ctor_3(this);
     }
 
     ~DownloadEndpoint() {
@@ -177,10 +177,10 @@ void FileDownloader::DoStart() {
     int port = 80;
     const wchar_t* urlText = url.GetText();
     FixedString requestUrl(urlText);
-    if (bnet_impl_StringUtil_Compare_char_char_u_int64(requestUrl.GetText(), bnet_ConnectionInfo_HTTPS_PREFIX, bnet_ConnectionInfo_HTTPS_PREFIX_SIZE) == 0) {
+    if (bnet_impl_StringUtil_Compare_char_uint64(requestUrl.GetText(), bnet_ConnectionInfo_HTTPS_PREFIX, bnet_ConnectionInfo_HTTPS_PREFIX_SIZE) == 0) {
         port = 443;
     }
-    bnet_ConnectionInfo_SetServer_char_u_short_char_bnet_ConnectionInfo_Server(requestUrl.GetText(), static_cast<unsigned short>(port), string_2, &endpoint);
+    bnet_ConnectionInfo_SetServer_2(requestUrl.GetText(), static_cast<unsigned short>(port), str_empty, &endpoint);
 
     DownloadError error = bnet_HttpConnection_Connect(&http, &endpoint, &http.statusContext);
     if (error.code) {
@@ -196,10 +196,10 @@ void FileDownloader::DoStart() {
         requestFlags = 0x800000;
     }
     if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 2 && bnet_Logger_s_maxDetail >= 1) {
-        bnet_Logger_Log_bnet_BdkNetworkLogT_bnet_LoggerSeverity_wchar_t(2, string_2819, url.GetText());
+        bnet_Logger_Log_bnet_BdkNetworkLogT_wchar_t(2, str_Start_downloading_file_ls, url.GetText());
     }
 
-    http.request = WinHttpOpenRequest(http.connection, string_2820, url.GetText() + objectOffset,
+    http.request = WinHttpOpenRequest(http.connection, str_GET_2, url.GetText() + objectOffset,
                                      0, 0, 0, requestFlags);
     if (!http.request) {
         ReportError(bnet_WindowsToSDKError_GetLastError().code);

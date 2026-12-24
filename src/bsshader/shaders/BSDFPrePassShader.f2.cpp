@@ -496,7 +496,7 @@ extern BSGraphics::VertexShader* BSShader_pCurrentVertexShader;  // BSShader::pC
 extern BSGraphics::HullShader* BSShader_pCurrentHullShader;    // BSShader::pCurrentHullShader (src: PDB 1.10.155)
 extern BSGraphics::DomainShader* BSShader_pCurrentDomainShader;  // BSShader::pCurrentDomainShader (src: PDB 1.10.155)
 extern BSGraphics::PixelShader* BSShader_pCurrentPixelShader;   // BSShader::pCurrentPixelShader (src: PDB 1.10.155)
-extern bool bTextureTransformOff_2;                       // bTextureTransformOff, a global of this file (src: PDB 1.10.155)
+extern bool bTextureTransformOff;                       // bTextureTransformOff, a global of this file (src: PDB 1.10.155)
 
 class BSShader
 {
@@ -543,7 +543,7 @@ void BSDFPrePassShader::SetupMaterial(const BSShaderMaterial* apMaterial)
         if (apMaterial->QTexCoordOffset().x == 0.0f && apMaterial->QTexCoordOffset().y == 0.0f &&
             apMaterial->QTexCoordScale().x == 1.0f && apMaterial->QTexCoordScale().y == 1.0f) {
             // the identity transform is written once and then remembered
-            if (!bTextureTransformOff_2) {
+            if (!bTextureTransformOff) {
                 BSGraphics::ConstantGroup* pvertexGroup =
                     BSGraphics_gRenderer.GetShaderConstantGroup(BSShader_pCurrentVertexShader, BSGraphics::CONSTANT_GROUP_LEVEL_MATERIAL);
                 float* ptransform = BSGraphics_gRenderer.GetShaderConstantPointer(BSShader_pCurrentVertexShader, pvertexGroup, 5, 1);
@@ -553,7 +553,7 @@ void BSDFPrePassShader::SetupMaterial(const BSShaderMaterial* apMaterial)
                 ptransform[3] = 1.0f;
                 BSGraphics_gRenderer.FlushConstantGroup(pvertexGroup);
                 BSGraphics_gRenderer.ApplyConstantGroupVS(pvertexGroup, BSGraphics::CONSTANT_GROUP_LEVEL_MATERIAL);
-                bTextureTransformOff_2 = true;
+                bTextureTransformOff = true;
             }
         } else {
             BSGraphics::ConstantGroup* pvertexGroup =
@@ -565,7 +565,7 @@ void BSDFPrePassShader::SetupMaterial(const BSShaderMaterial* apMaterial)
             ptransform[3] = apMaterial->QTexCoordScale().y;
             BSGraphics_gRenderer.FlushConstantGroup(pvertexGroup);
             BSGraphics_gRenderer.ApplyConstantGroupVS(pvertexGroup, BSGraphics::CONSTANT_GROUP_LEVEL_MATERIAL);
-            bTextureTransformOff_2 = false;
+            bTextureTransformOff = false;
         }
         BSGraphics_gRenderer.SetTexture(0, QBSGraphicsTexture(plighting->QDiffuseTexture()));
         BSGraphics_gRenderer.SetTextureMode(0, plighting->eTextureClampMode, BSGraphics::TEXTURE_FILTER_MODE_ANISO);

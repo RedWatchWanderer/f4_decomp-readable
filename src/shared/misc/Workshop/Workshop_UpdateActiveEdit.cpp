@@ -217,7 +217,7 @@ class hkCriticalSection;
 struct hkEnum_enum_hknpWorldCinfo__LeavingBroadPhaseBehavior_unsigned_char_;
 struct hkEnum_enum_hknpWorldCinfo__SimulationType_unsigned_char_;
 struct hkEnum_enum_hknpWorld__SimulationStage_unsigned_int_;
-struct hkHandle_unsigned_int_2147483647_hknpConstraintIdDiscriminant_;
+struct hkHandle_unsigned_int_2_hknpConstraintIdDiscriminant;
 struct hkInplaceArrayAligned16_hkBlockStreamBase__Block___24_hkContainerHeapAllocator_;
 struct hkIntSpaceUtil;
 struct hkMapBase_unsigned_short_hknpBodyManager__PropertyBuffer___hkMapOperations_unsigned_short_____Pair;
@@ -1178,7 +1178,7 @@ struct hkEnum_enum_hknpWorldCinfo__SimulationType_unsigned_char_ {
 struct hkEnum_enum_hknpWorld__SimulationStage_unsigned_int_ {
     uint32_t m_storage;
 };
-struct hkHandle_unsigned_int_2147483647_hknpConstraintIdDiscriminant_ {
+struct hkHandle_unsigned_int_2_hknpConstraintIdDiscriminant {
     uint32_t m_value;
 };
 struct hkIntSpaceUtil {
@@ -1275,11 +1275,11 @@ struct hknpConstraintManager {
     uint32_t m_capacity;
     hkBool m_constraintBufferIsUserOwned;
     uint8_t pad_15[3];
-    hkHandle_unsigned_int_2147483647_hknpConstraintIdDiscriminant_ m_firstDestroyedConstraintId;
-    hkHandle_unsigned_int_2147483647_hknpConstraintIdDiscriminant_ m_firstFreeConstraintId;
+    hkHandle_unsigned_int_2_hknpConstraintIdDiscriminant m_firstDestroyedConstraintId;
+    hkHandle_unsigned_int_2_hknpConstraintIdDiscriminant m_firstFreeConstraintId;
     uint32_t m_numAllocatedConstraints;
     uint32_t m_numDestroyedConstraints;
-    hkHandle_unsigned_int_2147483647_hknpConstraintIdDiscriminant_ m_peakConstraintId;
+    hkHandle_unsigned_int_2_hknpConstraintIdDiscriminant m_peakConstraintId;
     uint8_t pad_2c[4];
 };
 struct hknpWorldSignals__WorldDestroyedSignal {
@@ -1581,8 +1581,8 @@ extern uint32_t Workshop_ScrappableItemsMap_uiSize;
 extern uint64_t Workshop_ScrappableItemsMap_pTerminator;
 extern uint64_t Workshop_ScrappableItemsMap_pTable;
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
-extern uint64_t BSTSingletonSDMBase_pinstanceS_41;
-extern uint64_t BSTSingletonSDMBase_pinstanceS_48;
+extern uint64_t BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager;
+extern uint64_t BSTSingletonSDMBase_pinstanceS_BGSDecalManager;
 extern bool Workshop_bActiveEdit;
 extern bool Workshop_MultiSelect;
 extern bool Workshop_EditItemAABBSet;
@@ -1611,9 +1611,9 @@ extern Workshop__PlacementItemData Workshop_CurrentPlacementItemData;
 extern uint8_t Workshop_CurrentPlacementItemData_ForwardCast;
 extern uint8_t Workshop_CurrentPlacementItemData_StacksWhenSnapped;
 extern BGSKeyword *Workshop_WorkshopItemKeyword_pForm;
-extern DynamicNavmesh *BSTSingletonSDMBase_pinstanceS_55;
+extern DynamicNavmesh *BSTSingletonSDMBase_pinstanceS_DynamicNavmesh;
 extern PlayerCharacter *pPlayer_2;
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_z;
 extern float ImageSpaceEffectVatsTarget_fBurstAmount;
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
@@ -1663,7 +1663,7 @@ extern void Workshop_ExtraData_RemoveConnection(Workshop__ExtraData*, TESObjectR
 extern PowerUtils__PowerGrid* Workshop_ExtraData_GetPowerGrid(Workshop__ExtraData*, TESObjectREFR*);
 extern void Workshop_MakeReferenceStatic(TESObjectREFR*);
 extern bool PowerUtils_ItemIsPowerReceiver(TESObjectREFR*);
-extern void CalcPreferredGrabPtWS_TESObjectREFR_NiPoint3(TESObjectREFR*, NiPoint3*);
+extern void CalcPreferredGrabPtWS(TESObjectREFR*, NiPoint3*);
 extern void SplineUtils_DisconnectSpline(TESObjectREFR*);
 extern bool PowerUtils_ItemIsPowerConnection(TESObjectREFR*);
 extern void PowerUtils_EnableSparks(bool, const Workshop__ContextData&);
@@ -1719,7 +1719,7 @@ extern void Actor_SetUnconscious(Actor*, bool);
 extern void Actor_SetProcessMe(Actor*, bool, bool);
 extern void hknpWorld_activateBodiesInAabb_hkAabb(hknpWorld*, hkAabb*);
 extern bool hkAabb_isValid(hkAabb*);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t*, uint32_t, uint32_t);
+extern void BSCRC32_GenerateCRC_2(uint32_t*, uint32_t, uint32_t);
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock*);
 extern void BSReadWriteLock_UnlockRead(BSReadWriteLock*);
 extern void BSTObjectArenaScrapAllocBase_ctor(BSTObjectArenaScrapAllocBase*);
@@ -2152,7 +2152,7 @@ void UpdateActiveEdit(const ContextData& arContext, bool aMultiSelect)
     }
     TESBoundObject *baseObj = (spref->data).pObjectReference;
     if ((baseObj != 0) && (baseObj->cFormType == 0x20)) {
-      NavMeshObstacleManager_OnDoorRemove((NavMeshObstacleManager*)(BSTSingletonSDMBase_pinstanceS_41), spref);
+      NavMeshObstacleManager_OnDoorRemove((NavMeshObstacleManager*)(BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager), spref);
     }
     if (TESObjectREFR_IsSpline(spref)) {
       uint32_t linkType1 = 0;
@@ -2213,7 +2213,7 @@ void UpdateActiveEdit(const ContextData& arContext, bool aMultiSelect)
       p3D->m_uFlags.Flags &= ~8ULL;
     }
     NiPoint3 grabPtWS;
-    CalcPreferredGrabPtWS_TESObjectREFR_NiPoint3(spref, &grabPtWS);
+    CalcPreferredGrabPtWS(spref, &grabPtWS);
     Workshop_fItemZRotation = (spref->data).Angle.z - arContext.fZAngle;
     if (!Workshop_IsWorkshopItem(spref)) {
       TESObjectREFR_SetAngleOnReferenceX(spref, 0.0f);
@@ -2259,11 +2259,11 @@ void UpdateActiveEdit(const ContextData& arContext, bool aMultiSelect)
     if (!TESObjectREFR_IsSpline(spref)) {
       Workshop_UpdatePlacementItemTransl(&grabPtWS, arContext);
     } else {
-      Workshop_PlacementItemTranslLS = NiPoint3_ZERO_2;
+      Workshop_PlacementItemTranslLS = NiPoint3_ZERO;
       Workshop_PlacementItemTranslLS_z = NiPoint3_ZERO_z;
       Workshop_PlacementItemTranslLS_y = real_43960000;
     }
-    BGSDecalManager_RemoveStaticDecalsIntersecting((BGSDecalManager*)(BSTSingletonSDMBase_pinstanceS_48), (void*)(&spref));
+    BGSDecalManager_RemoveStaticDecalsIntersecting((BGSDecalManager*)(BSTSingletonSDMBase_pinstanceS_BGSDecalManager), (void*)(&spref));
     if (!aMultiSelect) {
       Workshop_ClearSnappedPowerConnections(spref);
     }
@@ -2305,7 +2305,7 @@ void UpdateActiveEdit(const ContextData& arContext, bool aMultiSelect)
       Workshop_EditItemAABB.setEmpty();
       Workshop_EditItemAABBSet = false;
     }
-    Workshop_PlacementItemTranslLS = NiPoint3_ZERO_2;
+    Workshop_PlacementItemTranslLS = NiPoint3_ZERO;
     Workshop_PlacementItemTranslLS_z = NiPoint3_ZERO_z;
     Workshop_PlacementItemTranslLS_y = real_43960000;
     if (!spref) {
@@ -2334,7 +2334,7 @@ void UpdateActiveEdit(const ContextData& arContext, bool aMultiSelect)
           TESObjectREFR *const actorRef = pChildRef->cFormType == 0x41 ? pChildRef : nullptr;
           pBaseObj = actorRef ? TESObjectREFR_GetOriginalObjectReference(pChildRef) : pChildRef->data.pObjectReference;
           uBaseFormID = pBaseObj->iFormID;
-          BSCRC32_GenerateCRC_u_int_u_int_u_int(&uHashCRC, uBaseFormID, 0);
+          BSCRC32_GenerateCRC_2(&uHashCRC, uBaseFormID, 0);
           bool bInSet = false;
           if (((Workshop_ScrappableItemsMap_pTable != 0) &&
               (pHashEntry = (NavMeshHashEntry *)((uint64_t)(Workshop_ScrappableItemsMap_uiSize - 1U & uHashCRC) * 0x10 +
@@ -2377,7 +2377,7 @@ void UpdateActiveEdit(const ContextData& arContext, bool aMultiSelect)
           LocalNiTransform parentXF1;
           TESObjectREFR_GetTransform(spref, &parentXF1);
           pRef = spref;
-          pDynNavmesh = BSTSingletonSDMBase_pinstanceS_55;
+          pDynNavmesh = BSTSingletonSDMBase_pinstanceS_DynamicNavmesh;
           uNavFlag = Workshop_GetNavmeshLayer(spref);
           DynamicNavmesh_UpdateNavmeshTransformsForObject(pDynNavmesh, pRef, &parentXF1, uNavFlag);
         }
@@ -2403,7 +2403,7 @@ void UpdateActiveEdit(const ContextData& arContext, bool aMultiSelect)
             BGSNavmeshableObject_GetEmbeddedNavmesh(pNavmeshable, (void*)(&pEmbeddedNavmesh));
           }
           pRef = spref;
-          pDynNavmesh = BSTSingletonSDMBase_pinstanceS_55;
+          pDynNavmesh = BSTSingletonSDMBase_pinstanceS_DynamicNavmesh;
           uNavFlag = Workshop_GetNavmeshLayer(spref);
           DynamicNavmesh_AddNavmeshForObject(pDynNavmesh, pRef, (void*)(&pEmbeddedNavmesh), &obb, uNavFlag);
           if (Workshop_WorkshopCanScrapRef(spref, false) || Workshop_WorkshopCanCreateRef(spworkshop, spref)) {
@@ -2412,7 +2412,7 @@ void UpdateActiveEdit(const ContextData& arContext, bool aMultiSelect)
             originalObb.Transform.m_Translate.y = Workshop_EditItemLoc_y;
             originalObb.Transform.m_Translate.z = Workshop_EditItemLoc_z;
             NiMatrix3_FromEulerAnglesZXY(&originalObb.Transform.m_Rotate, Workshop_EditItemRot_z, Workshop_EditItemRot, Workshop_EditItemRot_y);
-            DynamicNavmesh_SetPrecutActivation(BSTSingletonSDMBase_pinstanceS_55, spref->iFormID, &originalObb, false);
+            DynamicNavmesh_SetPrecutActivation(BSTSingletonSDMBase_pinstanceS_DynamicNavmesh, spref->iFormID, &originalObb, false);
           }
           uint64_t *navmesh = pEmbeddedNavmesh;
           if (navmesh != (uint64_t *)0x0) {

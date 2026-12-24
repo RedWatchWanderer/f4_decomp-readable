@@ -76,18 +76,18 @@ ImageSpaceModifierInstanceForm::~ImageSpaceModifierInstanceForm()
 }   // namespace ns_ImageSpaceModifierInstanceForm_dtor
 
 // @f4 0x140396840
-namespace ns_ImageSpaceModifierInstanceForm_Trigger_TESImageSpaceModifier_float_NiAVObject {
+namespace ns_ImageSpaceModifierInstanceForm_Trigger_TESImageSpaceModifier {
 class MemoryManager;
 extern void MemoryManager_UpdateInitState(char*, unsigned*);
 extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 class MemoryContext {
     unsigned previous;
 public:
-    explicit MemoryContext(unsigned id) : previous(etMemContextS_2) { etMemContextS_2 = id; }
-    ~MemoryContext() { etMemContextS_2 = previous; }
+    explicit MemoryContext(unsigned id) : previous(etMemContextS) { etMemContextS = id; }
+    ~MemoryContext() { etMemContextS = previous; }
 };
 static inline void* Allocate(size_t size) {
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -170,7 +170,7 @@ ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm::Trigger(
     }
     return instance;
 }
-}   // namespace ns_ImageSpaceModifierInstanceForm_Trigger_TESImageSpaceModifier_float_NiAVObject
+}   // namespace ns_ImageSpaceModifierInstanceForm_Trigger_TESImageSpaceModifier
 
 // @f4 0x140396a70
 namespace ns_ImageSpaceModifierInstanceForm_TriggerIfNotActive {
@@ -179,12 +179,12 @@ extern void MemoryManager_UpdateInitState(char*, unsigned*);
 extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 class MemoryContext {
     unsigned previous;
 public:
-    explicit MemoryContext(unsigned id) : previous(etMemContextS_2) { etMemContextS_2 = id; }
-    ~MemoryContext() { etMemContextS_2 = previous; }
+    explicit MemoryContext(unsigned id) : previous(etMemContextS) { etMemContextS = id; }
+    ~MemoryContext() { etMemContextS = previous; }
 };
 static __forceinline void* Allocate(size_t size) {
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -458,10 +458,10 @@ ImageSpaceModifierInstanceRB::ImageSpaceModifierInstanceRB(float afStrength, NiA
 }   // namespace ns_ImageSpaceModifierInstanceRB_ctor
 
 // @f4 0x140397b70
-namespace ns_ImageSpaceModifierInstanceRB_Trigger_float_float_float_float_float_NiAVObject_float {
+namespace ns_ImageSpaceModifierInstanceRB_Trigger_NiAVObject {
 extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Allocator MemoryManager_Instance_cbuffer;
 inline void* Allocate(size_t n){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate(n,0,false);}
-extern __declspec(thread) unsigned etMemContextS_2;struct MemoryContext{unsigned old;MemoryContext(unsigned n):old(etMemContextS_2){etMemContextS_2=n;}~MemoryContext(){etMemContextS_2=old;}};
+extern __declspec(thread) unsigned etMemContextS;struct MemoryContext{unsigned old;MemoryContext(unsigned n):old(etMemContextS){etMemContextS=n;}~MemoryContext(){etMemContextS=old;}};
 class NiPoint2{public:float x,y;NiPoint2():x(0),y(0){}};class NiAVObject;
 class ImageSpaceModifierInstanceRB{public:virtual void Delete(unsigned);virtual void Release();long refs;unsigned unk0c;unsigned long long unk10;unsigned long long unk18;unsigned long long unk20;unsigned long long unk28;unsigned long long unk30;unsigned long long unk38;unsigned long long unk40;unsigned long long unk48;unsigned long long unk50;unsigned long long unk58;unsigned long long unk60;unsigned long long unk68;unsigned long long unk70;unsigned long long unk78;
 ImageSpaceModifierInstanceRB(float,NiAVObject*,float,float,float,float,float,const NiPoint2&);static void* operator new(size_t n){return Allocate(n);}static ImageSpaceModifierInstanceRB* Trigger(float,float,float,float,float,NiAVObject*,float);
@@ -471,4 +471,4 @@ typedef BSSimpleList<Smart> List; struct Node:List{Node(ImageSpaceModifierInstan
 struct Manager{unsigned long long unk00;unsigned long long unk08;unsigned long long unk10;unsigned long long unk18;unsigned long long unk20;unsigned long long unk28;unsigned long long unk30;unsigned long long unk38;unsigned long long unk40;unsigned long long unk48;unsigned long long unk50;unsigned long long unk58;unsigned long long unk60;unsigned long long unk68;unsigned long long unk70;unsigned long long unk78;unsigned long long unk80;unsigned long long unk88;unsigned long long unk90;unsigned long long unk98;List list;};extern Manager* tes_2;
 // src: PC_PDB_2019 0x140397b70
 ImageSpaceModifierInstanceRB* ImageSpaceModifierInstanceRB::Trigger(float strength,float rampup,float start,float rampdown,float downstart,NiAVObject* target,float duration){MemoryContext context(0x1f);ImageSpaceModifierInstanceRB* p=new ImageSpaceModifierInstanceRB(strength,target,duration,rampup,start,rampdown,downstart,NiPoint2());if(p){p->Add();List* last=&tes_2->list;while(last->m_pkNext)last=last->m_pkNext;if(last->m_item.ptr){last->m_pkNext=new Node(p);}else{p->Add();last->m_item.ptr=p;}p->Drop();}return p;}
-}   // namespace ns_ImageSpaceModifierInstanceRB_Trigger_float_float_float_float_float_NiAVObject_float
+}   // namespace ns_ImageSpaceModifierInstanceRB_Trigger_NiAVObject

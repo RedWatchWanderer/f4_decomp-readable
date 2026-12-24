@@ -5,13 +5,96 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 
+// @f4 0x141f42ed0
+namespace ns_hkbAnimatedSkeletonGenerator_ctor {
+// src: PC_PDB_2019 0x141f42ed0
+// hkbAnimatedSkeletonGenerator default constructor: the node part with node type 0xe, the generator part (partition
+// info and no sync info), then no animated skeleton.
+
+enum hkbNodeType
+{
+    HKB_NODE_TYPE_ANIMATED_SKELETON_GENERATOR = 0xe
+};
+
+// src: Havok (hkReferencedObject / hkbBindable / hkbNode layout)
+class hkbNode
+{
+public:
+    hkbNode(hkbNodeType nodeType);
+    virtual ~hkbNode();
+
+    uint32_t m_memSizeAndRefCount;        // 08
+    void* m_variableBindingSet;           // 10
+    void* m_cachedBindablesData;          // 18
+    int32_t m_cachedBindablesSize;        // 20
+    int32_t m_cachedBindablesCapacity;    // 24
+    bool m_areBindablesCached;            // 28
+    bool m_hasEnableChanged;              // 29
+    uint64_t m_userData;                  // 30
+    const char* m_name;                   // 38
+    int16_t m_id;                         // 40
+    int8_t m_cloneState;                  // 42
+    uint8_t m_type;                       // 43
+    void* m_nodeInfo;                     // 48
+};
+
+// src: Havok (hkbGeneratorPartitionInfo)
+class hkbGeneratorPartitionInfo
+{
+public:
+    hkbGeneratorPartitionInfo();
+
+    uint32_t m_boneMask[8];               // 00
+    uint32_t m_partitionMask[1];          // 20
+    int16_t m_numBones;                   // 24
+    int16_t m_numMaxPartitions;           // 26
+};
+
+// src: Havok (hkbGenerator)
+class hkbGenerator : public hkbNode
+{
+public:
+    hkbGenerator(hkbNodeType nodeType) : hkbNode(nodeType), m_syncInfo(0) {}
+    virtual ~hkbGenerator();
+
+    hkbGeneratorPartitionInfo m_partitionInfo;   // 50
+    void* m_syncInfo;                            // 78
+    int8_t m_pad[4];                             // 80
+};
+
+class hkaAnimatedSkeleton;
+
+// src: Havok (hkRefPtr)
+template <class T>
+class hkRefPtr
+{
+public:
+    hkRefPtr() : m_pntr(0) {}
+
+    T* m_pntr;
+};
+
+class hkbAnimatedSkeletonGenerator : public hkbGenerator
+{
+public:
+    hkbAnimatedSkeletonGenerator();
+    virtual ~hkbAnimatedSkeletonGenerator();
+
+    hkRefPtr<hkaAnimatedSkeleton> m_animatedSkeleton;   // 88
+};
+
+hkbAnimatedSkeletonGenerator::hkbAnimatedSkeletonGenerator() : hkbGenerator(HKB_NODE_TYPE_ANIMATED_SKELETON_GENERATOR)
+{
+}
+}   // namespace ns_hkbAnimatedSkeletonGenerator_ctor
+
 // @f4 0x141f430b0
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hkbAnimatedSkeletonGenerator_generate {
 #define g_vectorfConstants g_vectorfConstants_2
 
 extern unsigned long hkMonitorStream_m_instance;
-extern const char string_92[];
+extern const char str_Et[];
 struct hkMonitorStream {
     struct TimerCommand {
         const char *name;
@@ -105,7 +188,7 @@ void hkbAnimatedSkeletonGenerator::generate(const hkbContext& context,const hkbG
     float *weights=reinterpret_cast<float*>(output.transforms(2)+output.getNumPoseLocal());
     for (int i=0;i<count;++i) weights[i]=1.0f;
     output.m_tracks->m_trackHeaders[2].m_onFraction=1.0f;
-    hkMonitorStream::getInstance().timer(string_92);
+    hkMonitorStream::getInstance().timer(str_Et);
   }
   output.m_tracks->m_trackHeaders[0].m_onFraction=1.0f;
   if (output.hasTrack(1)) {

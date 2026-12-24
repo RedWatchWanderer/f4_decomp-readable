@@ -2,7 +2,7 @@
 #include "f4_common.h"
 
 // @f4 0x14123ba50
-namespace ns_CombatAIFormulas_Interpolate_float_float_float_float_float {
+namespace ns_CombatAIFormulas_Interpolate_2 {
 // Maps value from [inMin, inMax] onto [outMin, outMax], clamping to the output range.
 // src: reasoned name (a clamped linear range remap)
 float MapRangeClamped(float value, float inMin, float inMax, float outMin, float outMax)
@@ -14,13 +14,13 @@ float MapRangeClamped(float value, float inMin, float inMax, float outMin, float
         t = 0.0f;
     return (outMax - outMin) * t + outMin;
 }
-}   // namespace ns_CombatAIFormulas_Interpolate_float_float_float_float_float
+}   // namespace ns_CombatAIFormulas_Interpolate_2
 
 // @f4 0x14123bad0
-namespace ns_CombatAIFormulas_Interpolate_float_float_float_float_float_float_float {
+namespace ns_CombatAIFormulas_Interpolate_4 {
 extern float real_3f800000;
 
-float CombatAIFormulas_Interpolate_float_float_float_float_float_float_float(float value, float lowBound, float midBound, float highBound,
+float CombatAIFormulas_Interpolate_4(float value, float lowBound, float midBound, float highBound,
                     float lowResult, float midResult, float highResult)
 {
     float factor;
@@ -44,4 +44,4 @@ float CombatAIFormulas_Interpolate_float_float_float_float_float_float_float(flo
         return (midResult - lowResult) * factor + lowResult;
     }
 }
-}   // namespace ns_CombatAIFormulas_Interpolate_float_float_float_float_float_float_float
+}   // namespace ns_CombatAIFormulas_Interpolate_4

@@ -12,8 +12,8 @@ extern const void* const Scaleform_Render_ContextImpl_RenderNotify_vftable[];
 // Render::ContextImpl::RenderNotify::ServiceCommand vftable
 extern const void* const Scaleform_Render_ContextImpl_RenderNotify_ServiceCommand_vftable[];
 // Render::Renderer2DImpl vftables (RenderNotify part, HALNotify part)
-extern const void* const Scaleform_Render_Renderer2DImpl_vftable[];
-extern const void* const Scaleform_Render_Renderer2DImpl_vftable_2[];
+extern const void* const Scaleform_Render_Renderer2DImpl_vftable_ContextImpl[];
+extern const void* const Scaleform_Render_Renderer2DImpl_vftable_HALNotify[];
 // Render::PrimitiveFillManager vftable
 extern const void* const Scaleform_Render_PrimitiveFillManager_vftable[];
 
@@ -378,7 +378,7 @@ namespace Scaleform
         // src: PC_PDB_2019 0x142323600
         Renderer2DImpl::Renderer2DImpl(HAL* hal)
             : RenderNotify(hal->pRTCommandQueue),
-              pHal((RenderNotify::vfptr = Scaleform_Render_Renderer2DImpl_vftable, HALNotify::vfptr = Scaleform_Render_Renderer2DImpl_vftable_2, hal)),
+              pHal((RenderNotify::vfptr = Scaleform_Render_Renderer2DImpl_vftable_ContextImpl, HALNotify::vfptr = Scaleform_Render_Renderer2DImpl_vftable_HALNotify, hal)),
               MeshGen(Memory::GetHeapByAddress(this)), StrokeGen(Memory::GetHeapByAddress(this)), FillManager(hal), MPool(Memory::GetHeapByAddress(this))
         {
             hal->AddNotify(this);
@@ -398,8 +398,8 @@ namespace ns_Scaleform_Render_Renderer2DImpl_dtor {
 #define SF_NOVTABLE __declspec(novtable)
 
 // Render::Renderer2DImpl vftables (RenderNotify part, HALNotify part)
-extern const void* const Scaleform_Render_Renderer2DImpl_vftable[];
-extern const void* const Scaleform_Render_Renderer2DImpl_vftable_2[];
+extern const void* const Scaleform_Render_Renderer2DImpl_vftable_ContextImpl[];
+extern const void* const Scaleform_Render_Renderer2DImpl_vftable_HALNotify[];
 // Render::HALNotify vftable
 extern const void* const Scaleform_Render_HALNotify_vftable[];
 // vftable restored by the generators' inner members' destructors (no symbol-map name)
@@ -622,8 +622,8 @@ namespace Scaleform
         // src: PC_PDB_2019 0x1423240c0
         Renderer2DImpl::~Renderer2DImpl()
         {
-            *reinterpret_cast<const void* const**>(static_cast<ContextImpl::RenderNotify*>(this)) = Scaleform_Render_Renderer2DImpl_vftable;
-            HALNotify::vfptr = Scaleform_Render_Renderer2DImpl_vftable_2;
+            *reinterpret_cast<const void* const**>(static_cast<ContextImpl::RenderNotify*>(this)) = Scaleform_Render_Renderer2DImpl_vftable_ContextImpl;
+            HALNotify::vfptr = Scaleform_Render_Renderer2DImpl_vftable_HALNotify;
             ReleaseAllContextData();
             pMeshKeyManager->DestroyAllKeys();
             RemoveNode();

@@ -20,7 +20,7 @@ public:
     ::BGSAction const * FindActionForRootIdle(::TESIdleForm * apIdle, ::IDLE_ANIM_ROOT * apRoot) const;
 };
 
-extern uint8_t * BSTSingletonSDMBase_pinstanceS_17;
+extern uint8_t * BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 // src: PC_PDB_2019 0x1405aa5e0
 ::BGSAction const * TESIdleManager::FindActionForRootIdle(::TESIdleForm * apIdle, ::IDLE_ANIM_ROOT * apRoot) const
@@ -41,7 +41,7 @@ extern uint8_t * BSTSingletonSDMBase_pinstanceS_17;
     v4 = 0;
     if (v1 != 0) {
         do {
-            if (v3 != 0xffffffff) goto LAB_1405aa641;
+            if (v3 != 0xffffffff) goto LAB;
             v2 = ((uint8_t *)(((::NiFormArray *)((uint8_t *)a2))->GetFormAt(v4)));
             if (v2 == (uint8_t *)a1) {
                 v3 = v4;
@@ -49,8 +49,8 @@ extern uint8_t * BSTSingletonSDMBase_pinstanceS_17;
             v4 = v4 + 1;
         } while (v4 < v1);
         if (v3 != 0xffffffff) {
-LAB_1405aa641:
-            v2 = ((uint8_t *)(((::TESDataHandler *)(BSTSingletonSDMBase_pinstanceS_17))->GetFormOfTypeAtIndex('\x06', v3)));
+LAB:
+            v2 = ((uint8_t *)(((::TESDataHandler *)(BSTSingletonSDMBase_pinstanceS_TESDataHandler))->GetFormOfTypeAtIndex('\x06', v3)));
             return (::BGSAction const *)((uint8_t *)v2);
         }
     }

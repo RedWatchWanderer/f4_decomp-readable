@@ -5,6 +5,9 @@
 #include <malloc.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include <stdint.h>
+#include <xmmintrin.h>
+#include <emmintrin.h>
 
 // @f4 0x1417fb1e0
 namespace ns_hkVtableClassRegistry_registerVtable {
@@ -17,11 +20,11 @@ struct Object
 };
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
-void hkMapBase_insert_hkMemoryAllocator_u_int64_u_int64(void*, void*, void*, void*);
+void hkMapBase_insert_uint64(void*, void*, void*, void*);
 
 void hkVtableClassRegistry_registerVtable(Object* apArg1, void* apArg2, void* apArg3)
 {
-    hkMapBase_insert_hkMemoryAllocator_u_int64_u_int64(&apArg1->m10, hkContainerHeapAllocator_s_alloc, apArg2, apArg3);
+    hkMapBase_insert_uint64(&apArg1->m10, hkContainerHeapAllocator_s_alloc, apArg2, apArg3);
 }
 }   // namespace ns_hkVtableClassRegistry_registerVtable
 
@@ -110,3 +113,18 @@ hkVtableClassRegistry* hkVtableClassRegistrycreate() {
     return new hkVtableClassRegistry();
 }
 }   // namespace ns_hkVtableClassRegistrycreate
+
+// @f4 0x142ae1eb0
+namespace ns_init_hkSingletonRegisterhkVtableClassRegistry {
+extern "C" {
+    extern void* hkSingletonInitList_2;
+    extern void* hkSingletonRegisterhkVtableClassRegistry_m_next;
+    extern float hkSingletonRegisterhkVtableClassRegistry;
+}
+
+void init_hkSingletonRegisterhkVtableClassRegistry() {
+    void* temp = hkSingletonInitList_2;
+    hkSingletonRegisterhkVtableClassRegistry_m_next = temp;
+    hkSingletonInitList_2 = (void*)&hkSingletonRegisterhkVtableClassRegistry;
+}
+}   // namespace ns_init_hkSingletonRegisterhkVtableClassRegistry

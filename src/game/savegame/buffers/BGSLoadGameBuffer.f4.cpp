@@ -5,7 +5,7 @@
 // @f4 0x140d06c40
 namespace ns_BGSLoadGameBuffer_LoadStringA_char {
 // The calling thread's current allocation context id.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -35,8 +35,8 @@ inline void* BSMalloc(size_t auiSize)
 
 // Switches the thread's allocation context for as long as it lives.
 struct MemoryContextScope {
-    MemoryContextScope(uint32_t auiContext) : m_uiSaved(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = m_uiSaved; }
+    MemoryContextScope(uint32_t auiContext) : m_uiSaved(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = m_uiSaved; }
 
     uint32_t m_uiSaved;
 };

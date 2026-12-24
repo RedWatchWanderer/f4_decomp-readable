@@ -6,7 +6,7 @@
 #include <new>
 
 // @f4 0x141ef2140
-namespace ns_hkbRigidBodyRagdollControlsModifier_ctor_void {
+namespace ns_hkbRigidBodyRagdollControlsModifier_ctor {
 // src: PC_PDB_2019 0x141ef2140 (Havok/Behavior/Behavior/Modifier/Ragdoll/hkbRigidBodyRagdollControlsModifier.cpp)
 
 enum hkbNodeType {
@@ -105,7 +105,7 @@ hkbRigidBodyRagdollControlsModifier::hkbRigidBodyRagdollControlsModifier()
 {
     m_flags |= 1;
 }
-}   // namespace ns_hkbRigidBodyRagdollControlsModifier_ctor_void
+}   // namespace ns_hkbRigidBodyRagdollControlsModifier_ctor
 
 // @f4 0x141ef23a0
 namespace ns_hkbRigidBodyRagdollControlsModifier_dtor {
@@ -204,7 +204,7 @@ namespace ns_hkbRigidBodyRagdollControlsModifier_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkbRigidBodyRagdollControlsModifier_ctor_hkbRigidBodyRagdollControlsModifier(uint64_t, uint64_t);
+extern void hkbRigidBodyRagdollControlsModifier_ctor(uint64_t, uint64_t);
 
 void hkbRigidBodyRagdollControlsModifier_cloneNode(uint64_t argument1)
 {
@@ -215,7 +215,7 @@ void hkbRigidBodyRagdollControlsModifier_cloneNode(uint64_t argument1)
   if (value1 == 0) {
     return;
   }
-  hkbRigidBodyRagdollControlsModifier_ctor_hkbRigidBodyRagdollControlsModifier((uint64_t)(value1), (uint64_t)(argument1));
+  hkbRigidBodyRagdollControlsModifier_ctor((uint64_t)(value1), (uint64_t)(argument1));
   return;
 }
 }   // namespace ns_hkbRigidBodyRagdollControlsModifier_cloneNode

@@ -108,7 +108,7 @@ void BSPathingRequest::RemoveAvoidNodes(BSPathingAvoidNode::AVOID_NODE_TYPE type
 }   // namespace ns_BSPathingRequest_RemoveAvoidNodes
 
 // @f4 0x1424c2c20
-namespace ns_BSTArray_ConditionalRemove_lambda_6dea40eb_bool {
+namespace ns_BSTArray_ConditionalRemove_BSPathingAvoidNode {
 struct BSPathingAvoidNode
 {
     NiPoint3 kPosition;
@@ -227,4 +227,4 @@ void BSTArray<T, Allocator>::ConditionalRemove(const Functor& aFunctor, bool abR
 }
 
 template void BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>::ConditionalRemove(const MatchAvoidNodeID& aFunctor, bool abRemoveFast);
-}   // namespace ns_BSTArray_ConditionalRemove_lambda_6dea40eb_bool
+}   // namespace ns_BSTArray_ConditionalRemove_BSPathingAvoidNode

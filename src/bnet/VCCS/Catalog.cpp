@@ -8,7 +8,7 @@
 #include <cstdint>
 
 // @f4 0x1426133c0
-namespace ns_bnet_VCCS_Catalog_GetItem {
+namespace ns_bnet_VCCS_Catalog_GetItem_char {
 namespace bnet {
 class AsyncOperationProxy {
 public:
@@ -98,17 +98,17 @@ extern bnet::VCCS::Catalog* bnet_g_bnet;
 UniquePtr2 bnet_impl_UniquePtrFactory_Create_bnet_VCCS_Catalog_GetItemRequest(bnet::VCCS::Catalog::GetItemRequest* request);
 
 // src: PC_PDB_2019 0x1426133c0 (no symbol-map name)
-bnet::AsyncOperationProxy bnet_VCCS_Catalog_GetItem(const bnet::CatalogAddress& a, unsigned __int64 b, const CbBase& c)
+bnet::AsyncOperationProxy bnet_VCCS_Catalog_GetItem_char(const bnet::CatalogAddress& a, unsigned __int64 b, const CbBase& c)
 {
     RequestContext context;
     // src: sizeof(bnet::VCCS::Catalog::GetItemRequest) in the game's build
     return bnet_g_bnet->bnet_Network_Push(UniquePtr(bnet_impl_UniquePtrFactory_Create_bnet_VCCS_Catalog_GetItemRequest(
         new ((*bnet_impl_Memory_s_allocator)(0x22668)) bnet::VCCS::Catalog::GetItemRequest(&context, a, b, c))));
 }
-}   // namespace ns_bnet_VCCS_Catalog_GetItem
+}   // namespace ns_bnet_VCCS_Catalog_GetItem_char
 
 // @f4 0x1426134b0
-namespace ns_bnet_VCCS_Catalog_GetItem_2 {
+namespace ns_bnet_VCCS_Catalog_GetItem_char_IncludeFulfillmentsT {
 // src: reasoned bnet request factory 0x1426134b0
 extern void* (*bnet_impl_Memory_s_allocator)(unsigned __int64 size);
 
@@ -127,7 +127,7 @@ namespace bnet
         bool bValue;
     };
 
-    namespace bnet_VCCS_Catalog_GetItemRequest_ctor_2
+    namespace bnet_VCCS_Catalog_GetItemRequest_ctor_char_IncludeFulfillmentsT
     {
         struct Request
         {
@@ -136,7 +136,7 @@ namespace bnet
             char data[0x22668];
         };
     }
-    using bnet_VCCS_Catalog_GetItemRequest_ctor_2::Request;
+    using bnet_VCCS_Catalog_GetItemRequest_ctor_char_IncludeFulfillmentsT::Request;
 
     namespace bnet_impl_UniquePtrFactory_Create_bnet_VCCS_Catalog_GetItemRequest
     {
@@ -194,15 +194,15 @@ extern bnet::JobManager* bnet_g_bnet;
 
 namespace bnet
 {
-AsyncOperationProxy bnet_VCCS_Catalog_GetItem_2(const void* apFirst, const void* apSecond, Option akOption, const void* apExtra)
+AsyncOperationProxy bnet_VCCS_Catalog_GetItem_char_IncludeFulfillmentsT(const void* apFirst, const void* apSecond, Option akOption, const void* apExtra)
 {
     return bnet_g_bnet->bnet_Network_Push(JobPtr(RequestPtr(new (bnet_impl_Memory_s_allocator(sizeof(Request))) Request(Tag(), apFirst, apSecond, akOption, apExtra))));
 }
 }
-}   // namespace ns_bnet_VCCS_Catalog_GetItem_2
+}   // namespace ns_bnet_VCCS_Catalog_GetItem_char_IncludeFulfillmentsT
 
 // @f4 0x1426135b0
-namespace ns_bnet_VCCS_Catalog_GetItem_3 {
+namespace ns_bnet_VCCS_Catalog_GetItem_char_CatalogId {
 void operator delete(void*, void*) throw();
 
 namespace bnet {
@@ -265,16 +265,16 @@ extern Service* bnet_g_bnet;
 
 JobHolder bnet_impl_UniquePtrFactory_Create_bnet_VCCS_Catalog_GetItemRequest(bnet::VCCS::Catalog::GetItemRequest* request);
 
-bnet::AsyncOperationProxy bnet_VCCS_Catalog_GetItem_3(const char* id, unsigned int count, const CbBase& callback)
+bnet::AsyncOperationProxy bnet_VCCS_Catalog_GetItem_char_CatalogId(const char* id, unsigned int count, const CbBase& callback)
 {
     Tag tag;
     void* memory = bnet_impl_Memory_s_allocator(sizeof(bnet::VCCS::Catalog::GetItemRequest));
     return bnet_g_bnet->bnet_Network_Push(bnet_impl_UniquePtrFactory_Create_bnet_VCCS_Catalog_GetItemRequest(new (memory) bnet::VCCS::Catalog::GetItemRequest(&tag, id, count, callback)));
 }
-}   // namespace ns_bnet_VCCS_Catalog_GetItem_3
+}   // namespace ns_bnet_VCCS_Catalog_GetItem_char_CatalogId
 
 // @f4 0x1426136a0
-namespace ns_bnet_VCCS_Catalog_GetItem_4 {
+namespace ns_bnet_VCCS_Catalog_GetItem_CatalogId_IncludeFulfillmentsT {
 // src: PC_PDB_2019 0x1426136a0
 
 struct CbBase;
@@ -342,15 +342,15 @@ struct OptionalBool {
     operator bool() const { return bValue; }
 };
 
-bnet::AsyncOperationProxy bnet_VCCS_Catalog_GetItem_4(const char* apItemId, unsigned int auiCount, OptionalBool abFlag, const CbBase& arCallback)
+bnet::AsyncOperationProxy bnet_VCCS_Catalog_GetItem_CatalogId_IncludeFulfillmentsT(const char* apItemId, unsigned int auiCount, OptionalBool abFlag, const CbBase& arCallback)
 {
     char kUnused;
     return bnet_g_bnet->bnet_Network_Push(RequestHolder(bnet_impl_UniquePtrFactory_Create_bnet_VCCS_Catalog_GetItemRequest(new (bnet_impl_Memory_s_allocator(sizeof(bnet::VCCS::Catalog::GetItemRequest))) bnet::VCCS::Catalog::GetItemRequest(&kUnused, apItemId, auiCount, abFlag, arCallback))));
 }
-}   // namespace ns_bnet_VCCS_Catalog_GetItem_4
+}   // namespace ns_bnet_VCCS_Catalog_GetItem_CatalogId_IncludeFulfillmentsT
 
 // @f4 0x1426137a0
-namespace ns_bnet_VCCS_Catalog_GetItem_5 {
+namespace ns_bnet_VCCS_Catalog_GetItem_ItemId {
 // src: reasoned bnet request factory 0x1426137a0
 extern void* (*bnet_impl_Memory_s_allocator)(unsigned __int64 size);
 
@@ -364,7 +364,7 @@ namespace bnet
 
     class Job;
 
-    namespace bnet_VCCS_Catalog_GetItemRequest_ctor_5
+    namespace bnet_VCCS_Catalog_GetItemRequest_ctor_ItemId
     {
         struct Request
         {
@@ -373,7 +373,7 @@ namespace bnet
             char data[0x22668];
         };
     }
-    using bnet_VCCS_Catalog_GetItemRequest_ctor_5::Request;
+    using bnet_VCCS_Catalog_GetItemRequest_ctor_ItemId::Request;
 
     namespace bnet_impl_UniquePtrFactory_Create_bnet_VCCS_Catalog_GetItemRequest
     {
@@ -431,15 +431,15 @@ extern bnet::JobManager* bnet_g_bnet;
 
 namespace bnet
 {
-AsyncOperationProxy bnet_VCCS_Catalog_GetItem_5(int aiType, const void* apData)
+AsyncOperationProxy bnet_VCCS_Catalog_GetItem_ItemId(int aiType, const void* apData)
 {
     return bnet_g_bnet->bnet_Network_Push(JobPtr(RequestPtr(new (bnet_impl_Memory_s_allocator(sizeof(Request))) Request(Tag(), aiType, apData))));
 }
 }
-}   // namespace ns_bnet_VCCS_Catalog_GetItem_5
+}   // namespace ns_bnet_VCCS_Catalog_GetItem_ItemId
 
 // @f4 0x142613880
-namespace ns_bnet_VCCS_Catalog_GetItem_6 {
+namespace ns_bnet_VCCS_Catalog_GetItem_ItemId_IncludeFulfillmentsT {
 namespace bnet {
 class AsyncOperationProxy {
 public:
@@ -528,7 +528,7 @@ namespace bnet
 extern bnet::JobManager* bnet_g_bnet;
 
 // src: reasoned (allocates bnet::VCCS::Catalog::GetItemRequest, wraps in RequestPtr/JobPtr, and queues on JobManager)
-bnet::AsyncOperationProxy bnet_VCCS_Catalog_GetItem_6(unsigned int auiType, bnet::VCCS::Catalog::GetItemFlag akFlag, const CbBase& arCb)
+bnet::AsyncOperationProxy bnet_VCCS_Catalog_GetItem_ItemId_IncludeFulfillmentsT(unsigned int auiType, bnet::VCCS::Catalog::GetItemFlag akFlag, const CbBase& arCb)
 {
     bnet::Tag kTag;
     return bnet_g_bnet->bnet_Network_Push(
@@ -540,10 +540,10 @@ bnet::AsyncOperationProxy bnet_VCCS_Catalog_GetItem_6(unsigned int auiType, bnet
         )
     );
 }
-}   // namespace ns_bnet_VCCS_Catalog_GetItem_6
+}   // namespace ns_bnet_VCCS_Catalog_GetItem_ItemId_IncludeFulfillmentsT
 
 // @f4 0x142613970
-namespace ns_bnet_VCCS_Catalog_ListItems {
+namespace ns_bnet_VCCS_Catalog_ListItems_char {
 // src: RTTI (bnet::VCCS::Catalog::ListItemsRequest) and the string "/catalog/v4/catalog-item/list" in its constructor;
 // reasoned name bnet::VCCS::Catalog::ListItems.
 // Queues a Bethesda.net catalog item list request (0x22678 bytes) on the global job manager and returns its proxy.
@@ -594,7 +594,7 @@ namespace bnet
 
     namespace VCCS { namespace Catalog {
         // src: RTTI (bnet::VCCS::Catalog::ListItemsRequest)
-        namespace bnet_VCCS_Catalog_ListItemsRequest_ctor
+        namespace bnet_VCCS_Catalog_ListItemsRequest_ctor_char
         {
             struct ListItemsRequest
             {
@@ -603,7 +603,7 @@ namespace bnet
                 char data[0x22678];
             };
         }
-        using bnet_VCCS_Catalog_ListItemsRequest_ctor::ListItemsRequest;
+        using bnet_VCCS_Catalog_ListItemsRequest_ctor_char::ListItemsRequest;
 
         namespace bnet_impl_UniquePtrFactory_Create_bnet_VCCS_Catalog_ListItemsRequest
         {
@@ -636,10 +636,10 @@ AsyncOperationProxy ListItems(const void* apArg1, const void* apArg2, const void
 }
 
 }}}
-}   // namespace ns_bnet_VCCS_Catalog_ListItems
+}   // namespace ns_bnet_VCCS_Catalog_ListItems_char
 
 // @f4 0x142613a60
-namespace ns_bnet_VCCS_Catalog_ListItems_2 {
+namespace ns_bnet_VCCS_Catalog_ListItems_char_IncludeFulfillmentsT {
 namespace bnet
 {
     class AsyncOperationProxy
@@ -719,11 +719,11 @@ extern void* (*bnet_impl_Memory_s_allocator)(size_t);
 extern CatalogManager* bnet_g_bnet;
 }
 
-struct bnet_VCCS_Catalog_ListItemsRequest_ctor_2_
+struct bnet_VCCS_Catalog_ListItemsRequest_ctor_char_IncludeFulfillmentsT_
 {
     uint8_t unk00[0x22678];
 
-    bnet_VCCS_Catalog_ListItemsRequest_ctor_2_(
+    bnet_VCCS_Catalog_ListItemsRequest_ctor_char_IncludeFulfillmentsT_(
         const Tag&,
         const char*,
         const bnet::VCCS::Catalog::PageInfo&,
@@ -740,7 +740,7 @@ struct bnet_VCCS_Catalog_ListItemsRequest_ctor_2_
     }
 };
 
-TempPtr bnet_impl_UniquePtrFactory_Create_bnet_VCCS_Catalog_ListItemsRequest(bnet_VCCS_Catalog_ListItemsRequest_ctor_2_*);
+TempPtr bnet_impl_UniquePtrFactory_Create_bnet_VCCS_Catalog_ListItemsRequest(bnet_VCCS_Catalog_ListItemsRequest_ctor_char_IncludeFulfillmentsT_*);
 
 namespace bnet
 {
@@ -756,16 +756,16 @@ namespace bnet
                 const Callback<ListItemsResult, HttpResponseInfo>& callback)
             {
                 return bnet_g_bnet->bnet_Network_Push(MovePtr(bnet_impl_UniquePtrFactory_Create_bnet_VCCS_Catalog_ListItemsRequest(
-                    new (bnet_impl_Memory_s_allocator(sizeof(bnet_VCCS_Catalog_ListItemsRequest_ctor_2_)))
-                        bnet_VCCS_Catalog_ListItemsRequest_ctor_2_(Tag(), path, pageInfo, includeFulfillments, callback))));
+                    new (bnet_impl_Memory_s_allocator(sizeof(bnet_VCCS_Catalog_ListItemsRequest_ctor_char_IncludeFulfillmentsT_)))
+                        bnet_VCCS_Catalog_ListItemsRequest_ctor_char_IncludeFulfillmentsT_(Tag(), path, pageInfo, includeFulfillments, callback))));
             }
         }
     }
 }
-}   // namespace ns_bnet_VCCS_Catalog_ListItems_2
+}   // namespace ns_bnet_VCCS_Catalog_ListItems_char_IncludeFulfillmentsT
 
 // @f4 0x142613b60
-namespace ns_bnet_VCCS_Catalog_ListItems_3 {
+namespace ns_bnet_VCCS_Catalog_ListItems_CatalogId {
 extern void* (*bnet_impl_Memory_s_allocator)(unsigned __int64 size);
 
 namespace bnet
@@ -811,7 +811,7 @@ namespace bnet
     };
 
     namespace VCCS { namespace Catalog {
-        namespace bnet_VCCS_Catalog_ListItemsRequest_ctor_3
+        namespace bnet_VCCS_Catalog_ListItemsRequest_ctor_CatalogId
         {
             struct CatalogRequest
             {
@@ -825,7 +825,7 @@ namespace bnet
         {
             struct CatalogRequestPtr
             {
-                CatalogRequestPtr(bnet_VCCS_Catalog_ListItemsRequest_ctor_3::CatalogRequest* apRequest);
+                CatalogRequestPtr(bnet_VCCS_Catalog_ListItemsRequest_ctor_CatalogId::CatalogRequest* apRequest);
                 ~CatalogRequestPtr()
                 {
                     if (pDeleter)
@@ -833,8 +833,8 @@ namespace bnet
                     pRequest = 0;
                 }
 
-                bnet_VCCS_Catalog_ListItemsRequest_ctor_3::CatalogRequest* pRequest;
-                void (*pDeleter)(bnet_VCCS_Catalog_ListItemsRequest_ctor_3::CatalogRequest*);
+                bnet_VCCS_Catalog_ListItemsRequest_ctor_CatalogId::CatalogRequest* pRequest;
+                void (*pDeleter)(bnet_VCCS_Catalog_ListItemsRequest_ctor_CatalogId::CatalogRequest*);
             };
         }
     }}
@@ -846,15 +846,15 @@ namespace bnet { namespace VCCS { namespace Catalog {
 
 AsyncOperationProxy ListItems(unsigned int auiArg1, const void* apArg2, const void* apArg3)
 {
-    return bnet_g_bnet->bnet_Network_Push(JobPtr(bnet_impl_UniquePtrFactory_Create_bnet_VCCS_Catalog_ListItemsRequest::CatalogRequestPtr(new (bnet_impl_Memory_s_allocator(sizeof(bnet_VCCS_Catalog_ListItemsRequest_ctor_3::CatalogRequest)))
-        bnet_VCCS_Catalog_ListItemsRequest_ctor_3::CatalogRequest(Tag(), auiArg1, apArg2, apArg3))));
+    return bnet_g_bnet->bnet_Network_Push(JobPtr(bnet_impl_UniquePtrFactory_Create_bnet_VCCS_Catalog_ListItemsRequest::CatalogRequestPtr(new (bnet_impl_Memory_s_allocator(sizeof(bnet_VCCS_Catalog_ListItemsRequest_ctor_CatalogId::CatalogRequest)))
+        bnet_VCCS_Catalog_ListItemsRequest_ctor_CatalogId::CatalogRequest(Tag(), auiArg1, apArg2, apArg3))));
 }
 
 }}}
-}   // namespace ns_bnet_VCCS_Catalog_ListItems_3
+}   // namespace ns_bnet_VCCS_Catalog_ListItems_CatalogId
 
 // @f4 0x142613c50
-namespace ns_bnet_VCCS_Catalog_ListItems_4 {
+namespace ns_bnet_VCCS_Catalog_ListItems_CatalogId_IncludeFulfillmentsT {
 struct Items; // src: constructor symbol
 
 namespace bnet
@@ -939,7 +939,7 @@ namespace bnet
         }
     }
 }
-}   // namespace ns_bnet_VCCS_Catalog_ListItems_4
+}   // namespace ns_bnet_VCCS_Catalog_ListItems_CatalogId_IncludeFulfillmentsT
 
 // @f4 0x14268ab80
 namespace ns_bnet_VCCS_Catalog_BuildUrl_char {
@@ -948,7 +948,7 @@ class bnet_Url_dtor;
 typedef bnet_Url_dtor Url;
 
 void bnet_Url_ctor_char(Url* url, const char* text);
-void bnet_Url_AppendQuery_char_char(Url* url, const char* key, const char* value);
+void bnet_Url_AppendQuery(Url* url, const char* key, const char* value);
 
 class bnet_Url_dtor
 {
@@ -995,9 +995,9 @@ Url BuildUrl<const char*&>(const char* itemExternalId, const char*& catalogId, O
 {
     Url url("/catalog/v4/catalog-item");
     if (includeFulfillments.present)
-        bnet_Url_AppendQuery_char_char(&url, "include_fulfillments", includeFulfillments.value ? "true" : "false");
-    bnet_Url_AppendQuery_char_char(&url, "catalog_item_external_id", itemExternalId);
-    bnet_Url_AppendQuery_char_char(&url, "catalog_external_id", catalogId);
+        bnet_Url_AppendQuery(&url, "include_fulfillments", includeFulfillments.value ? "true" : "false");
+    bnet_Url_AppendQuery(&url, "catalog_item_external_id", itemExternalId);
+    bnet_Url_AppendQuery(&url, "catalog_external_id", catalogId);
     return url;
 }
 }
@@ -1007,13 +1007,13 @@ Url BuildUrl<const char*&>(const char* itemExternalId, const char*& catalogId, O
 }   // namespace ns_bnet_VCCS_Catalog_BuildUrl_char
 
 // @f4 0x14268ac40
-namespace ns_bnet_VCCS_Catalog_BuildUrl_bnet_VCCS_Catalog_CatalogId {
+namespace ns_bnet_VCCS_Catalog_BuildUrl_bnet_VCCS_Catalog_CatalogId_char {
 // bnet::Url, named after its destructor.
 class bnet_Url_dtor;
 typedef bnet_Url_dtor Url;
 
 void bnet_Url_ctor_char(Url* url, const char* text);
-void bnet_Url_AppendQuery_char_char(Url* url, const char* key, const char* value);
+void bnet_Url_AppendQuery(Url* url, const char* key, const char* value);
 
 class bnet_Url_dtor
 {
@@ -1073,8 +1073,8 @@ Url BuildUrl<CatalogId&>(const char* itemExternalId, CatalogId& catalogId, Optio
 {
     Url url("/catalog/v4/catalog-item");
     if (includeFulfillments.present)
-        bnet_Url_AppendQuery_char_char(&url, "include_fulfillments", includeFulfillments.value ? "true" : "false");
-    bnet_Url_AppendQuery_char_char(&url, "catalog_item_external_id", itemExternalId);
+        bnet_Url_AppendQuery(&url, "include_fulfillments", includeFulfillments.value ? "true" : "false");
+    bnet_Url_AppendQuery(&url, "catalog_item_external_id", itemExternalId);
     bnet_VCCS_Catalog_AppendCatalogId(&url, catalogId);
     return url;
 }
@@ -1082,12 +1082,12 @@ Url BuildUrl<CatalogId&>(const char* itemExternalId, CatalogId& catalogId, Optio
 }
 }
 }
-}   // namespace ns_bnet_VCCS_Catalog_BuildUrl_bnet_VCCS_Catalog_CatalogId
+}   // namespace ns_bnet_VCCS_Catalog_BuildUrl_bnet_VCCS_Catalog_CatalogId_char
 
 // @f4 0x14268c2d0
 namespace ns_bnet_VCCS_Catalog_GetItemRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -1117,7 +1117,7 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
@@ -1146,7 +1146,7 @@ class bnet_Url_dtor;
 typedef bnet_Url_dtor Url;
 
 void bnet_Url_ctor_char(Url* url, const char* text);
-void bnet_Url_AppendQuery_char_char(Url* url, const char* key, const char* value);
+void bnet_Url_AppendQuery(Url* url, const char* key, const char* value);
 
 class bnet_Url_dtor
 {
@@ -1202,7 +1202,7 @@ Url BuildUrl(ItemId itemId, OptionalBool includeFulfillments)
 {
     Url url("/catalog/v4/catalog-item");
     if (includeFulfillments.present)
-        bnet_Url_AppendQuery_char_char(&url, "include_fulfillments", includeFulfillments.value ? "true" : "false");
+        bnet_Url_AppendQuery(&url, "include_fulfillments", includeFulfillments.value ? "true" : "false");
     bnet_VCCS_Catalog_AppendItemId(&url, itemId);
     return url;
 }
@@ -1215,7 +1215,7 @@ Url BuildUrl(ItemId itemId, OptionalBool includeFulfillments)
 // @f4 0x142690df0
 namespace ns_bnet_VCCS_Catalog_ListItemsRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -1245,7 +1245,7 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }

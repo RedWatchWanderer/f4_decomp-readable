@@ -4,24 +4,24 @@
 #include <cstdint>
 
 // @f4 0x1423f1750
-namespace ns_Scaleform_ConstructAlt_Render_TreeText {
-uint64_t Scaleform_Render_TreeText_NodeData_ctor_Render_TreeText(uint64_t, uint64_t);
+namespace ns_Scaleform_ConstructAlt_TreeText {
+uint64_t Scaleform_Render_TreeText_NodeData_ctor_ContextImpl(uint64_t, uint64_t);
 
-uint64_t Scaleform_ConstructAlt_Render_TreeText(uint64_t arg1, uint64_t arg2)
+uint64_t Scaleform_ConstructAlt_TreeText(uint64_t arg1, uint64_t arg2)
 {
     uint64_t outputValue1;
     if (!(arg1 == 0)) {
         const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
         outputValue1 = value1;
-        const uint64_t callResult1 = Scaleform_Render_TreeText_NodeData_ctor_Render_TreeText(arg1, reinterpret_cast<uintptr_t>(&outputValue1));
+        const uint64_t callResult1 = Scaleform_Render_TreeText_NodeData_ctor_ContextImpl(arg1, reinterpret_cast<uintptr_t>(&outputValue1));
         return callResult1;
     }
     return static_cast<uint64_t>(0);
 }
-}   // namespace ns_Scaleform_ConstructAlt_Render_TreeText
+}   // namespace ns_Scaleform_ConstructAlt_TreeText
 
 // @f4 0x1423f1790
-namespace ns_Scaleform_Render_ContextImpl_Context_CreateEntry_Render_TreeText {
+namespace ns_Scaleform_Render_ContextImpl_Context_CreateEntry_TreeText_NonlocalCloneArg {
 struct Factory;
 
 // The factory's virtual interface; the allocation entry point is at +0x50.
@@ -47,7 +47,7 @@ struct CreationArg {
 };
 
 // Initialises the newly allocated object from the argument.  src: reasoned name
-extern "C" void Scaleform_Render_TreeText_NodeData_ctor_Render_TreeText(void* created, void** value);
+extern "C" void Scaleform_Render_TreeText_NodeData_ctor_ContextImpl(void* created, void** value);
 
 // Finishes the creation through the owner.  src: reasoned name
 extern "C" void Scaleform_Render_ContextImpl_Context_createEntryHelper(FactoryOwner* self, void* created);
@@ -60,51 +60,51 @@ void CreateObject(FactoryOwner* self, CreationArg* arg)
 
     if (created != NULL) {
         void* value = arg->value;
-        Scaleform_Render_TreeText_NodeData_ctor_Render_TreeText(created, &value);
+        Scaleform_Render_TreeText_NodeData_ctor_ContextImpl(created, &value);
     }
 
     Scaleform_Render_ContextImpl_Context_createEntryHelper(self, created);
 }
-}   // namespace ns_Scaleform_Render_ContextImpl_Context_CreateEntry_Render_TreeText
+}   // namespace ns_Scaleform_Render_ContextImpl_Context_CreateEntry_TreeText_NonlocalCloneArg
 
 // @f4 0x1423f17f0
-namespace ns_Scaleform_Render_ContextImpl_ContextData_ImplMixin_ctor_Render_TreeText {
+namespace ns_Scaleform_Render_ContextImpl_ContextData_ImplMixin_ctor_TreeText_ContextData_ImplMixin {
 // Scaleform copy constructor: calls base ctor, sets vftable, returns this // src: PDB 1.10.155
 
 struct TreeNode_NodeData { // src: PDB 1.10.155
     void *vftable;
 };
 
-void *Scaleform_Render_TreeNode_NodeData_ctor_Scaleform_Render_TreeNode_NodeData(void *thisptr, const void *that); // TreeNode::NodeData::NodeData // src: PDB 1.10.155
+void *Scaleform_Render_TreeNode_NodeData_ctor_AS3_All(void *thisptr, const void *that); // TreeNode::NodeData::NodeData // src: PDB 1.10.155
 
-extern const unsigned char Scaleform_Render_ContextImpl_ContextData_ImplMixin_vftable_4[];
+extern const unsigned char Scaleform_Render_ContextImpl_ContextData_ImplMixin_vftable_TreeText[];
 
-void *Scaleform_Render_ContextImpl_ContextData_ImplMixin_ctor_Render_TreeText(void *thisptr, const void *that) { // ContextData_ImplMixin copy ctor // src: PDB 1.10.155
-    Scaleform_Render_TreeNode_NodeData_ctor_Scaleform_Render_TreeNode_NodeData(thisptr, that);
-    *(void **)thisptr = (void *)&Scaleform_Render_ContextImpl_ContextData_ImplMixin_vftable_4;
+void *Scaleform_Render_ContextImpl_ContextData_ImplMixin_ctor_TreeText_ContextData_ImplMixin(void *thisptr, const void *that) { // ContextData_ImplMixin copy ctor // src: PDB 1.10.155
+    Scaleform_Render_TreeNode_NodeData_ctor_AS3_All(thisptr, that);
+    *(void **)thisptr = (void *)&Scaleform_Render_ContextImpl_ContextData_ImplMixin_vftable_TreeText;
     return thisptr;
 }
-}   // namespace ns_Scaleform_Render_ContextImpl_ContextData_ImplMixin_ctor_Render_TreeText
+}   // namespace ns_Scaleform_Render_ContextImpl_ContextData_ImplMixin_ctor_TreeText_ContextData_ImplMixin
 
 // @f4 0x1423f1820
-namespace ns_Scaleform_Render_ContextImpl_ContextData_ImplMixin_ctor_Render_TreeText_2 {
-uint64_t Scaleform_Render_TreeNode_NodeData_ctor_Render_TreeNode(uint64_t, uint64_t);
+namespace ns_Scaleform_Render_ContextImpl_ContextData_ImplMixin_ctor_TreeText_NonlocalCloneArg {
+uint64_t Scaleform_Render_TreeNode_NodeData_ctor_NonlocalCloneArg(uint64_t, uint64_t);
 
-extern unsigned char Scaleform_Render_ContextImpl_ContextData_ImplMixin_vftable_4[];
+extern unsigned char Scaleform_Render_ContextImpl_ContextData_ImplMixin_vftable_TreeText[];
 
-uint64_t Scaleform_Render_ContextImpl_ContextData_ImplMixin_ctor_Render_TreeText_2(uint64_t arg1, uint64_t arg2)
+uint64_t Scaleform_Render_ContextImpl_ContextData_ImplMixin_ctor_TreeText_NonlocalCloneArg(uint64_t arg1, uint64_t arg2)
 {
     uint64_t outputValue1;
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
     outputValue1 = value1;
-    Scaleform_Render_TreeNode_NodeData_ctor_Render_TreeNode(arg1, reinterpret_cast<uintptr_t>(&outputValue1));
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(Scaleform_Render_ContextImpl_ContextData_ImplMixin_vftable_4);
+    Scaleform_Render_TreeNode_NodeData_ctor_NonlocalCloneArg(arg1, reinterpret_cast<uintptr_t>(&outputValue1));
+    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(Scaleform_Render_ContextImpl_ContextData_ImplMixin_vftable_TreeText);
     return arg1;
 }
-}   // namespace ns_Scaleform_Render_ContextImpl_ContextData_ImplMixin_ctor_Render_TreeText_2
+}   // namespace ns_Scaleform_Render_ContextImpl_ContextData_ImplMixin_ctor_TreeText_NonlocalCloneArg
 
 // @f4 0x1423f1850
-namespace ns_Scaleform_Render_ContextImpl_ContextData_ImplMixin_ctor_Render_TreeText_3 {
+namespace ns_Scaleform_Render_ContextImpl_ContextData_ImplMixin_ctor_TreeText_EntryData {
 // The object under construction: its vtable pointer comes first.
 struct ConstructedObject
 {
@@ -112,21 +112,21 @@ struct ConstructedObject
 };
 
 // Base constructor of the object.
-void Scaleform_Render_TreeNode_NodeData_ctor_Scaleform_Render_ContextImpl_EntryData_EntryType(ConstructedObject* object);
+void Scaleform_Render_TreeNode_NodeData_ctor_EntryData(ConstructedObject* object);
 
-extern const char Scaleform_Render_ContextImpl_ContextData_ImplMixin_vftable_4;
+extern const char Scaleform_Render_ContextImpl_ContextData_ImplMixin_vftable_TreeText;
 
 // Constructor: builds the base part, then installs this class's vtable.
-ConstructedObject* Scaleform_Render_ContextImpl_ContextData_ImplMixin_ctor_Render_TreeText_3(ConstructedObject* object)
+ConstructedObject* Scaleform_Render_ContextImpl_ContextData_ImplMixin_ctor_TreeText_EntryData(ConstructedObject* object)
 {
-    Scaleform_Render_TreeNode_NodeData_ctor_Scaleform_Render_ContextImpl_EntryData_EntryType(object);
-    object->vtable = &Scaleform_Render_ContextImpl_ContextData_ImplMixin_vftable_4;
+    Scaleform_Render_TreeNode_NodeData_ctor_EntryData(object);
+    object->vtable = &Scaleform_Render_ContextImpl_ContextData_ImplMixin_vftable_TreeText;
     return object;
 }
-}   // namespace ns_Scaleform_Render_ContextImpl_ContextData_ImplMixin_ctor_Render_TreeText_3
+}   // namespace ns_Scaleform_Render_ContextImpl_ContextData_ImplMixin_ctor_TreeText_EntryData
 
 // @f4 0x1423f18b0
-namespace ns_Scaleform_Ptr_Scaleform_Render_Text_DocView_ctor_Scaleform_Ptr_Scaleform_Render_Text_DocView {
+namespace ns_Scaleform_Ptr_Scaleform_Render_Text_DocView_ctor_Render_TreeText {
 struct Object;
 void Scaleform_RefCountImpl_AddRef(Object* object);
 
@@ -134,18 +134,18 @@ void Scaleform_RefCountImpl_AddRef(Object* object);
 struct ObjectPtr {
     Object* object;
 
-    ObjectPtr* Scaleform_Ptr_Scaleform_Render_Text_DocView_ctor_Scaleform_Ptr_Scaleform_Render_Text_DocView(const ObjectPtr& other);
+    ObjectPtr* Scaleform_Ptr_Scaleform_Render_Text_DocView_ctor_Render_TreeText(const ObjectPtr& other);
 };
 
 // Copies the other pointer, taking a reference.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_Text_DocView_ctor_Scaleform_Ptr_Scaleform_Render_Text_DocView(const ObjectPtr& other)
+ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_Text_DocView_ctor_Render_TreeText(const ObjectPtr& other)
 {
     if (other.object)
         Scaleform_RefCountImpl_AddRef(other.object);
     object = other.object;
     return this;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_Render_Text_DocView_ctor_Scaleform_Ptr_Scaleform_Render_Text_DocView
+}   // namespace ns_Scaleform_Ptr_Scaleform_Render_Text_DocView_ctor_Render_TreeText
 
 // @f4 0x1423f18f0
 namespace ns_Scaleform_Ptr_Scaleform_Render_TextLayout_ctor {
@@ -170,7 +170,7 @@ ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_TextLayout_ctor(const Objec
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_TextLayout_ctor
 
 // @f4 0x1423f1940
-namespace ns_Scaleform_Render_TreeText_NodeData_ctor_Scaleform_Render_TreeText_NodeData {
+namespace ns_Scaleform_Render_TreeText_NodeData_ctor {
 // A reference-counted object: the base subobject, two smart pointers and a flag.
 // src: reasoned name
 struct RefCountedThing {
@@ -182,7 +182,7 @@ struct RefCountedThing {
 };
 
 // Copies the base subobject.  src: traced callee
-extern "C" void Scaleform_Render_TreeNode_NodeData_ctor_Scaleform_Render_TreeNode_NodeData(void* self, const void* other);
+extern "C" void Scaleform_Render_TreeNode_NodeData_ctor_AS3_All(void* self, const void* other);
 
 // Takes a reference on the object.  src: traced callee
 extern "C" void Scaleform_RefCountImpl_AddRef(void* object);
@@ -192,9 +192,9 @@ extern "C" char Scaleform_Render_TreeText_NodeData_vftable[];
 
 // Copies the object, keeping references on the two smart pointers.
 // src: reasoned name
-RefCountedThing* Scaleform_Render_TreeText_NodeData_ctor_Scaleform_Render_TreeText_NodeData(RefCountedThing* self, const RefCountedThing* other)
+RefCountedThing* Scaleform_Render_TreeText_NodeData_ctor(RefCountedThing* self, const RefCountedThing* other)
 {
-    Scaleform_Render_TreeNode_NodeData_ctor_Scaleform_Render_TreeNode_NodeData(self, other);
+    Scaleform_Render_TreeNode_NodeData_ctor_AS3_All(self, other);
     self->m_pVtable = (void**)Scaleform_Render_TreeText_NodeData_vftable;
 
     if (other->m_pRef90)
@@ -208,22 +208,22 @@ RefCountedThing* Scaleform_Render_TreeText_NodeData_ctor_Scaleform_Render_TreeTe
     self->m_bFlagA0 = other->m_bFlagA0;
     return self;
 }
-}   // namespace ns_Scaleform_Render_TreeText_NodeData_ctor_Scaleform_Render_TreeText_NodeData
+}   // namespace ns_Scaleform_Render_TreeText_NodeData_ctor
 
 // @f4 0x1423f19c0
-namespace ns_Scaleform_Render_TreeText_NodeData_ctor_Render_TreeText {
-uint64_t Scaleform_Render_TreeNode_NodeData_ctor_Render_TreeNode(uint64_t, uint64_t, uint64_t, uint64_t);
+namespace ns_Scaleform_Render_TreeText_NodeData_ctor_ContextImpl {
+uint64_t Scaleform_Render_TreeNode_NodeData_ctor_NonlocalCloneArg(uint64_t, uint64_t, uint64_t, uint64_t);
 uint64_t Scaleform_RefCountImpl_AddRef(uint64_t);
 
 extern unsigned char Scaleform_Render_TreeText_NodeData_vftable[];
 
-uint64_t Scaleform_Render_TreeText_NodeData_ctor_Render_TreeText(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint64_t Scaleform_Render_TreeText_NodeData_ctor_ContextImpl(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
     uint64_t outputValue1;
     uint64_t result;
     const uint64_t value151 = *reinterpret_cast<const uint64_t*>(arg2);
     outputValue1 = value151;
-    Scaleform_Render_TreeNode_NodeData_ctor_Render_TreeNode(arg1, reinterpret_cast<uintptr_t>(&outputValue1), arg3, arg4);
+    Scaleform_Render_TreeNode_NodeData_ctor_NonlocalCloneArg(arg1, reinterpret_cast<uintptr_t>(&outputValue1), arg3, arg4);
     *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(Scaleform_Render_TreeText_NodeData_vftable);
     const uint64_t value491 = *reinterpret_cast<const uint64_t*>(arg2);
     const uint64_t value521 = *reinterpret_cast<const uint64_t*>(value491 + 0x90);
@@ -245,10 +245,10 @@ uint64_t Scaleform_Render_TreeText_NodeData_ctor_Render_TreeText(uint64_t arg1, 
     result = arg1;
     return result;
 }
-}   // namespace ns_Scaleform_Render_TreeText_NodeData_ctor_Render_TreeText
+}   // namespace ns_Scaleform_Render_TreeText_NodeData_ctor_ContextImpl
 
 // @f4 0x1423f1a60
-namespace ns_Scaleform_Render_TreeText_NodeData_ctor_void {
+namespace ns_Scaleform_Render_TreeText_NodeData_ctor_2 {
 struct Object;
 
 struct Object
@@ -261,34 +261,34 @@ struct Object
 };
 
 extern char Scaleform_Render_TreeText_NodeData_vftable[];
-void Scaleform_Render_TreeNode_NodeData_ctor_Scaleform_Render_ContextImpl_EntryData_EntryType(Object*, unsigned int);
+void Scaleform_Render_TreeNode_NodeData_ctor_EntryData(Object*, unsigned int);
 
-Object* Scaleform_Render_TreeText_NodeData_ctor_void(Object* apThis)
+Object* Scaleform_Render_TreeText_NodeData_ctor_2(Object* apThis)
 {
-	Scaleform_Render_TreeNode_NodeData_ctor_Scaleform_Render_ContextImpl_EntryData_EntryType(apThis, 5);
+	Scaleform_Render_TreeNode_NodeData_ctor_EntryData(apThis, 5);
 	apThis->p0 = Scaleform_Render_TreeText_NodeData_vftable;
 	apThis->u90 = 0;
 	apThis->u98 = 0;
 	apThis->ua0 = 0;
 	return apThis;
 }
-}   // namespace ns_Scaleform_Render_TreeText_NodeData_ctor_void
+}   // namespace ns_Scaleform_Render_TreeText_NodeData_ctor_2
 
 // @f4 0x1423f1aa0
-namespace ns_Scaleform_Render_ContextImpl_ContextData_ImplMixin_dtor_Render_TreeText {
+namespace ns_Scaleform_Render_ContextImpl_ContextData_ImplMixin_dtor_TreeText {
 extern "C" {
     void Scaleform_Render_StateData_destroyBag_NotEmpty(void* param);
     void Scaleform_Render_ContextImpl_EntryData_dtor(void* param);
 }
 
-void Scaleform_Render_ContextImpl_ContextData_ImplMixin_dtor_Render_TreeText(void* param) {
+void Scaleform_Render_ContextImpl_ContextData_ImplMixin_dtor_TreeText(void* param) {
     void* rcx_ptr = (uint8_t*)param + 0x40;
     if (*(uint64_t*)rcx_ptr != 0) {
         Scaleform_Render_StateData_destroyBag_NotEmpty(rcx_ptr);
     }
     Scaleform_Render_ContextImpl_EntryData_dtor(param);
 }
-}   // namespace ns_Scaleform_Render_ContextImpl_ContextData_ImplMixin_dtor_Render_TreeText
+}   // namespace ns_Scaleform_Render_ContextImpl_ContextData_ImplMixin_dtor_TreeText
 
 // @f4 0x1423f1ae0
 namespace ns_Scaleform_Render_TreeText_NodeData_dtor {
@@ -323,18 +323,18 @@ extern "C" void Scaleform_Render_TreeText_NodeData_dtor(Cls* self)
 }   // namespace ns_Scaleform_Render_TreeText_NodeData_dtor
 
 // @f4 0x1423f1b40
-namespace ns_Scaleform_Render_ContextImpl_ContextData_ImplMixin_operator_assign_Render_TreeText {
+namespace ns_Scaleform_Render_ContextImpl_ContextData_ImplMixin_operator_assign_TreeText {
 void Scaleform_Render_TreeNode_NodeData_operator_assign(void* apThis);
 
-void* Scaleform_Render_ContextImpl_ContextData_ImplMixin_operator_assign_Render_TreeText(void* apThis)
+void* Scaleform_Render_ContextImpl_ContextData_ImplMixin_operator_assign_TreeText(void* apThis)
 {
 	Scaleform_Render_TreeNode_NodeData_operator_assign(apThis);
 	return apThis;
 }
-}   // namespace ns_Scaleform_Render_ContextImpl_ContextData_ImplMixin_operator_assign_Render_TreeText
+}   // namespace ns_Scaleform_Render_ContextImpl_ContextData_ImplMixin_operator_assign_TreeText
 
 // @f4 0x1423f1b60
-namespace ns_Scaleform_Ptr_Scaleform_Render_Text_DocView_operator_assign_Scaleform_Ptr_Scaleform_Render_Text_DocView {
+namespace ns_Scaleform_Ptr_Scaleform_Render_Text_DocView_operator_assign_Render_TreeText {
 void Scaleform_RefCountImpl_AddRef(void* object);
 void Scaleform_RefCountImpl_Release(void* object);
 
@@ -343,7 +343,7 @@ struct ObjectSlot
     void* object;
 };
 
-ObjectSlot* Scaleform_Ptr_Scaleform_Render_Text_DocView_operator_assign_Scaleform_Ptr_Scaleform_Render_Text_DocView(ObjectSlot* destination, ObjectSlot* source)
+ObjectSlot* Scaleform_Ptr_Scaleform_Render_Text_DocView_operator_assign_Render_TreeText(ObjectSlot* destination, ObjectSlot* source)
 {
     void* sourceObject = source->object;
     if (sourceObject)
@@ -354,10 +354,10 @@ ObjectSlot* Scaleform_Ptr_Scaleform_Render_Text_DocView_operator_assign_Scalefor
     destination->object = source->object;
     return destination;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_Render_Text_DocView_operator_assign_Scaleform_Ptr_Scaleform_Render_Text_DocView
+}   // namespace ns_Scaleform_Ptr_Scaleform_Render_Text_DocView_operator_assign_Render_TreeText
 
 // @f4 0x1423f1ba0
-namespace ns_Scaleform_Ptr_Scaleform_Render_Text_DocView_operator_assign_Render_TreeText {
+namespace ns_Scaleform_Ptr_Scaleform_Render_Text_DocView_operator_assign_Render_TreeText_2 {
 struct Object;
 void Scaleform_RefCountImpl_AddRef(Object* object);
 void Scaleform_RefCountImpl_Release(Object* object);
@@ -365,11 +365,11 @@ void Scaleform_RefCountImpl_Release(Object* object);
 struct ObjectPtr {
     Object* object;
 
-    ObjectPtr* Scaleform_Ptr_Scaleform_Render_Text_DocView_operator_assign_Scaleform_Render_Text_DocView(Object* other);
+    ObjectPtr* Scaleform_Ptr_Scaleform_Render_Text_DocView_operator_assign_Render_TreeText_2(Object* other);
 };
 
 // Takes a reference to the new object and drops the old one.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_Text_DocView_operator_assign_Scaleform_Render_Text_DocView(Object* other)
+ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_Text_DocView_operator_assign_Render_TreeText_2(Object* other)
 {
     if (other)
         Scaleform_RefCountImpl_AddRef(other);
@@ -378,10 +378,10 @@ ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_Text_DocView_operator_assig
     object = other;
     return this;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_Render_Text_DocView_operator_assign_Render_TreeText
+}   // namespace ns_Scaleform_Ptr_Scaleform_Render_Text_DocView_operator_assign_Render_TreeText_2
 
 // @f4 0x1423f1be0
-namespace ns_Scaleform_Ptr_Scaleform_Render_TextLayout_operator_assign_Scaleform_Render_TextLayout {
+namespace ns_Scaleform_Ptr_Scaleform_Render_TextLayout_operator_assign_Render_TreeText {
 struct Object;
 void Scaleform_RefCountImpl_Release(Object* object);
 
@@ -389,21 +389,21 @@ void Scaleform_RefCountImpl_Release(Object* object);
 struct ObjectPtr {
     Object* object;
 
-    ObjectPtr* Scaleform_Ptr_Scaleform_Render_TextLayout_operator_assign_Scaleform_Render_TextLayout(Object* other);
+    ObjectPtr* Scaleform_Ptr_Scaleform_Render_TextLayout_operator_assign_Render_TreeText(Object* other);
 };
 
 // Releases the current object and takes the new one.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_TextLayout_operator_assign_Scaleform_Render_TextLayout(Object* other)
+ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_TextLayout_operator_assign_Render_TreeText(Object* other)
 {
     if (object)
         Scaleform_RefCountImpl_Release(object);
     object = other;
     return this;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_Render_TextLayout_operator_assign_Scaleform_Render_TextLayout
+}   // namespace ns_Scaleform_Ptr_Scaleform_Render_TextLayout_operator_assign_Render_TreeText
 
 // @f4 0x1423f1c20
-namespace ns_Scaleform_Ptr_Scaleform_Render_TextLayout_operator_assign_Scaleform_Ptr_Scaleform_Render_TextLayout {
+namespace ns_Scaleform_Ptr_Scaleform_Render_TextLayout_operator_assign_Render_TreeText_2 {
 void Scaleform_RefCountImpl_AddRef(void* object);
 void Scaleform_RefCountImpl_Release(void* object);
 
@@ -412,7 +412,7 @@ struct ObjectSlot
     void* object;
 };
 
-ObjectSlot* Scaleform_Ptr_Scaleform_Render_TextLayout_operator_assign_Scaleform_Ptr_Scaleform_Render_TextLayout(ObjectSlot* destination, ObjectSlot* source)
+ObjectSlot* Scaleform_Ptr_Scaleform_Render_TextLayout_operator_assign_Render_TreeText_2(ObjectSlot* destination, ObjectSlot* source)
 {
     void* sourceObject = source->object;
     if (sourceObject)
@@ -423,7 +423,7 @@ ObjectSlot* Scaleform_Ptr_Scaleform_Render_TextLayout_operator_assign_Scaleform_
     destination->object = source->object;
     return destination;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_Render_TextLayout_operator_assign_Scaleform_Ptr_Scaleform_Render_TextLayout
+}   // namespace ns_Scaleform_Ptr_Scaleform_Render_TextLayout_operator_assign_Render_TreeText_2
 
 // @f4 0x1423f1c60
 namespace ns_Scaleform_Render_TreeText_NodeData_operator_assign {
@@ -481,28 +481,28 @@ Object* Scaleform_Render_TreeText_NodeData_operator_assign(Object* apThis, Arg1*
 }   // namespace ns_Scaleform_Render_TreeText_NodeData_operator_assign
 
 // @f4 0x1423f1d20
-namespace ns_Scaleform_Render_ContextImpl_ContextData_ImplMixin_scalar_deleting_dtor_Render_TreeText {
+namespace ns_Scaleform_Render_ContextImpl_ContextData_ImplMixin_scalar_deleting_dtor_TreeText {
 extern "C" void Scaleform_Render_StateData_destroyBag_NotEmpty(void* self);
 extern "C" void Scaleform_Render_ContextImpl_EntryData_dtor(void* self);
-extern "C" void operator_delete_void(void* ptr);
+extern "C" void operator_delete_BGSAIWorldLocation(void* ptr);
 
 struct Cls {
     uint8_t unk00[0x40];
     void* unk40;
 };
 
-extern "C" Cls* Scaleform_Render_ContextImpl_ContextData_ImplMixin_scalar_deleting_dtor_Render_TreeText(Cls* self, uint32_t flags)
+extern "C" Cls* Scaleform_Render_ContextImpl_ContextData_ImplMixin_scalar_deleting_dtor_TreeText(Cls* self, uint32_t flags)
 {
     if (self->unk40 != nullptr) {
         Scaleform_Render_StateData_destroyBag_NotEmpty(&self->unk40);
     }
     Scaleform_Render_ContextImpl_EntryData_dtor(self);
     if (flags & 1) {
-        operator_delete_void(self);
+        operator_delete_BGSAIWorldLocation(self);
     }
     return self;
 }
-}   // namespace ns_Scaleform_Render_ContextImpl_ContextData_ImplMixin_scalar_deleting_dtor_Render_TreeText
+}   // namespace ns_Scaleform_Render_ContextImpl_ContextData_ImplMixin_scalar_deleting_dtor_TreeText
 
 // @f4 0x1423f1d70
 namespace ns_Scaleform_Render_TreeText_NodeData_scalar_deleting_dtor {
@@ -519,7 +519,7 @@ extern const void* const Scaleform_Render_TreeText_NodeData_vftable[];
 void Scaleform_RefCountImpl_Release(ReferenceCounted* value);
 void Scaleform_Render_StateData_destroyBag_NotEmpty(ManagedValue* value);
 void Scaleform_Render_ContextImpl_EntryData_dtor(ObjectContainer* object);
-void operator_delete_void(void* memory);
+void operator_delete_BGSAIWorldLocation(void* memory);
 
 struct ObjectContainer
 {
@@ -545,7 +545,7 @@ ObjectContainer* ObjectContainer::Scaleform_Render_TreeText_NodeData_scalar_dele
     Scaleform_Render_ContextImpl_EntryData_dtor(this);
 
     if (destructionFlags & 1)
-        operator_delete_void(this);
+        operator_delete_BGSAIWorldLocation(this);
     return this;
 }
 }   // namespace ns_Scaleform_Render_TreeText_NodeData_scalar_deleting_dtor
@@ -565,37 +565,37 @@ extern "C" void Scaleform_Render_TreeText_ClearFilters(void* self)
 }   // namespace ns_Scaleform_Render_TreeText_ClearFilters
 
 // @f4 0x1423f1e80
-namespace ns_Scaleform_Render_ContextImpl_ContextData_ImplMixin_ConstructCopy_Render_TreeText {
+namespace ns_Scaleform_Render_ContextImpl_ContextData_ImplMixin_ConstructCopy_TreeText {
 extern uint32_t Scaleform_Render_ContextImpl_ConstructCopyCalls;
 
 void* Scaleform_Render_LinearHeap_Alloc(void*, int);
-void Scaleform_Render_TreeText_NodeData_ctor_Scaleform_Render_TreeText_NodeData(void*, void*);
+void Scaleform_Render_TreeText_NodeData_ctor(void*, void*);
 
-void Scaleform_Render_ContextImpl_ContextData_ImplMixin_ConstructCopy_Render_TreeText(void* object, void* object2)
+void Scaleform_Render_ContextImpl_ContextData_ImplMixin_ConstructCopy_TreeText(void* object, void* object2)
 {
     Scaleform_Render_ContextImpl_ConstructCopyCalls++;
     void* result = Scaleform_Render_LinearHeap_Alloc(object2, 176);
     if (result != 0) {
-        Scaleform_Render_TreeText_NodeData_ctor_Scaleform_Render_TreeText_NodeData(result, object);
+        Scaleform_Render_TreeText_NodeData_ctor(result, object);
     }
 }
-}   // namespace ns_Scaleform_Render_ContextImpl_ContextData_ImplMixin_ConstructCopy_Render_TreeText
+}   // namespace ns_Scaleform_Render_ContextImpl_ContextData_ImplMixin_ConstructCopy_TreeText
 
 // @f4 0x1423f1ec0
-namespace ns_Scaleform_Render_ContextImpl_ContextData_ImplMixin_CopyTo_Render_TreeText {
+namespace ns_Scaleform_Render_ContextImpl_ContextData_ImplMixin_CopyTo_TreeText {
 extern uint32_t Scaleform_Render_ContextImpl_CopyCalls;
 
 void Scaleform_Render_TreeText_NodeData_operator_assign(void*, void*);
 
-void Scaleform_Render_ContextImpl_ContextData_ImplMixin_CopyTo_Render_TreeText(void* object, void* object2)
+void Scaleform_Render_ContextImpl_ContextData_ImplMixin_CopyTo_TreeText(void* object, void* object2)
 {
     Scaleform_Render_TreeText_NodeData_operator_assign(object2, object);
     Scaleform_Render_ContextImpl_CopyCalls++;
 }
-}   // namespace ns_Scaleform_Render_ContextImpl_ContextData_ImplMixin_CopyTo_Render_TreeText
+}   // namespace ns_Scaleform_Render_ContextImpl_ContextData_ImplMixin_CopyTo_TreeText
 
 // @f4 0x1423f1ee0
-namespace ns_Scaleform_Render_ContextImpl_ContextData_ImplMixin_Destroy_Render_TreeText {
+namespace ns_Scaleform_Render_ContextImpl_ContextData_ImplMixin_Destroy_TreeText {
 class Object;
 
 class Object
@@ -607,12 +607,12 @@ public:
 
 extern unsigned int Scaleform_Render_ContextImpl_DestroyCalls;
 
-void Scaleform_Render_ContextImpl_ContextData_ImplMixin_Destroy_Render_TreeText(Object* apThis)
+void Scaleform_Render_ContextImpl_ContextData_ImplMixin_Destroy_TreeText(Object* apThis)
 {
 	++Scaleform_Render_ContextImpl_DestroyCalls;
 	apThis->V0(0);
 }
-}   // namespace ns_Scaleform_Render_ContextImpl_ContextData_ImplMixin_Destroy_Render_TreeText
+}   // namespace ns_Scaleform_Render_ContextImpl_ContextData_ImplMixin_Destroy_TreeText
 
 // @f4 0x1423f1ef0
 namespace ns_Scaleform_Render_TreeText_GetAAMode {
@@ -988,7 +988,7 @@ unsigned __int64 TreeText::GetFilters(Filter* filtersBuf, unsigned __int64 filte
 
 // @f4 0x1423f2440
 namespace ns_Scaleform_Render_TreeText_GetHtmlText {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 
 struct Entry
 {
@@ -1009,7 +1009,7 @@ struct Page
 };
 
 void Scaleform_Render_Text_DocView_GetHtml(void* value, void* entry);
-void Scaleform_String_ctor_char(void* entry, unsigned char* name);
+void Scaleform_String_ctor_char_SF_String_2(void* entry, unsigned char* name);
 
 void* Scaleform_Render_TreeText_GetHtmlText(void* object, void* entry)
 {
@@ -1025,14 +1025,14 @@ void* Scaleform_Render_TreeText_GetHtmlText(void* object, void* entry)
         Scaleform_Render_Text_DocView_GetHtml(value, entry);
         return entry;
     }
-    Scaleform_String_ctor_char(entry, string_2);
+    Scaleform_String_ctor_char_SF_String_2(entry, str_empty);
     return entry;
 }
 }   // namespace ns_Scaleform_Render_TreeText_GetHtmlText
 
 // @f4 0x1423f2500
 namespace ns_Scaleform_Render_TreeText_GetText {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 
 struct Entry
 {
@@ -1052,8 +1052,8 @@ struct Page
     Table* table;
 };
 
-void Scaleform_Render_Text_DocView_GetText_void(void* value, void* entry);
-void Scaleform_String_ctor_char(void* entry, unsigned char* name);
+void Scaleform_Render_Text_DocView_GetText(void* value, void* entry);
+void Scaleform_String_ctor_char_SF_String_2(void* entry, unsigned char* name);
 
 void* Scaleform_Render_TreeText_GetText(void* object, void* entry)
 {
@@ -1066,10 +1066,10 @@ void* Scaleform_Render_TreeText_GetText(void* object, void* entry)
     void* value = found->unknown090;
     if (value != NULL)
     {
-        Scaleform_Render_Text_DocView_GetText_void(value, entry);
+        Scaleform_Render_Text_DocView_GetText(value, entry);
         return entry;
     }
-    Scaleform_String_ctor_char(entry, string_2);
+    Scaleform_String_ctor_char_SF_String_2(entry, str_empty);
     return entry;
 }
 }   // namespace ns_Scaleform_Render_TreeText_GetText
@@ -1182,7 +1182,7 @@ void Scaleform_Render_TreeText_GetWritableData(void)
 }   // namespace ns_Scaleform_Render_TreeText_GetWritableData
 
 // @f4 0x1423f26b0
-namespace ns_Scaleform_Render_TreeText_Init_Render_TreeText {
+namespace ns_Scaleform_Render_TreeText_Init_Allocator {
 struct Allocator;
 struct FontManager;
 struct Log;
@@ -1191,8 +1191,8 @@ struct ParagraphFormat;
 
 struct StyledText
 {
-    void Scaleform_Render_Text_StyledText_SetDefaultTextFormat_Text_StyledText(const TextFormat* format);
-    void Scaleform_Render_Text_StyledText_SetDefaultParagraphFormat_Text_StyledText(const ParagraphFormat* format);
+    void Scaleform_Render_Text_StyledText_SetDefaultTextFormat(const TextFormat* format);
+    void Scaleform_Render_Text_StyledText_SetDefaultParagraphFormat(const ParagraphFormat* format);
 };
 
 struct DocView
@@ -1264,7 +1264,7 @@ struct TextFormat
 {
     uint8_t unk00[0x50];
 
-    void Scaleform_Render_Text_TextFormat_ctor_Scaleform_MemoryHeap(void* heap);
+    void Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(void* heap);
     void Scaleform_Render_Text_TextFormat_InitByDefaultValues();
     void Scaleform_Render_Text_TextFormat_dtor();
 };
@@ -1287,7 +1287,7 @@ extern GlobalAllocator* Scaleform_Memory_pGlobalHeap;
 DocView* Scaleform_Render_Text_DocView_ctor(void* memory, Allocator* allocator,
                                  FontManager* fontManager, Log* log);
 
-void Scaleform_Render_TreeText_Init_Render_TreeText(Entry* entry, Allocator* allocator,
+void Scaleform_Render_TreeText_Init_Allocator(Entry* entry, Allocator* allocator,
                    FontManager* fontManager, Log* log)
 {
     EntryData* data = entry->Scaleform_Render_ContextImpl_Entry_getWritableData(0x400);
@@ -1306,9 +1306,9 @@ void Scaleform_Render_TreeText_Init_Render_TreeText(Entry* entry, Allocator* all
         previousView->Scaleform_RefCountImpl_Release();
     data->docView = newView;
 
-    textFormat.Scaleform_Render_Text_TextFormat_ctor_Scaleform_MemoryHeap(Scaleform_Memory_pGlobalHeap->unk78(entry));
+    textFormat.Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(Scaleform_Memory_pGlobalHeap->unk78(entry));
     textFormat.Scaleform_Render_Text_TextFormat_InitByDefaultValues();
-    data->docView->styledText->Scaleform_Render_Text_StyledText_SetDefaultTextFormat_Text_StyledText(&textFormat);
+    data->docView->styledText->Scaleform_Render_Text_StyledText_SetDefaultTextFormat(&textFormat);
 
     paragraph.unk00 = 0;
     paragraph.value08 = 1;
@@ -1316,7 +1316,7 @@ void Scaleform_Render_TreeText_Init_Render_TreeText(Entry* entry, Allocator* all
     paragraph.unk18 = 0;
     paragraph.unk20 = 0;
     paragraph.Scaleform_Render_Text_ParagraphFormat_InitByDefaultValues();
-    data->docView->styledText->Scaleform_Render_Text_StyledText_SetDefaultParagraphFormat_Text_StyledText(&paragraph);
+    data->docView->styledText->Scaleform_Render_Text_StyledText_SetDefaultParagraphFormat(&paragraph);
 
     uintptr_t entryAddress = reinterpret_cast<uintptr_t>(entry);
     uintptr_t pageAddress = entryAddress & 0xfffffffffffff000ULL;
@@ -1336,10 +1336,10 @@ void Scaleform_Render_TreeText_Init_Render_TreeText(Entry* entry, Allocator* all
     paragraph.Scaleform_Render_Text_ParagraphFormat_dtor();
     textFormat.Scaleform_Render_Text_TextFormat_dtor();
 }
-}   // namespace ns_Scaleform_Render_TreeText_Init_Render_TreeText
+}   // namespace ns_Scaleform_Render_TreeText_Init_Allocator
 
 // @f4 0x1423f2870
-namespace ns_Scaleform_Render_TreeText_Init_Scaleform_Render_Text_DocView {
+namespace ns_Scaleform_Render_TreeText_Init_DocView {
 extern "C" void* Scaleform_Render_ContextImpl_Entry_getWritableData(void* self, uint32_t size);
 extern "C" void Scaleform_RefCountImpl_AddRef(void* ptr);
 extern "C" void Scaleform_RefCountImpl_Release(void* ptr);
@@ -1349,7 +1349,7 @@ struct Cls {
     void* ptr90;
 };
 
-extern "C" void Scaleform_Render_TreeText_Init_Scaleform_Render_Text_DocView(Cls* self, void* arg)
+extern "C" void Scaleform_Render_TreeText_Init_DocView(Cls* self, void* arg)
 {
     void* obj = Scaleform_Render_ContextImpl_Entry_getWritableData(self, 0x400);
     Cls* p = static_cast<Cls*>(obj);
@@ -1362,7 +1362,7 @@ extern "C" void Scaleform_Render_TreeText_Init_Scaleform_Render_Text_DocView(Cls
     }
     p->ptr90 = arg;
 }
-}   // namespace ns_Scaleform_Render_TreeText_Init_Scaleform_Render_Text_DocView
+}   // namespace ns_Scaleform_Render_TreeText_Init_DocView
 
 // @f4 0x1423f29d0
 namespace ns_Scaleform_Render_TreeText_IsMultiline {
@@ -1470,18 +1470,18 @@ void Scaleform_Render_TreeText_SetAAMode(uint64_t argument1,int argument2)
 }   // namespace ns_Scaleform_Render_TreeText_SetAAMode
 
 // @f4 0x1423f2f60
-namespace ns_Scaleform_Render_TreeText_SetBackgroundColor_Scaleform_Render_Color {
-void Scaleform_Render_TreeText_SetBackgroundColor_u_long(void* block, uint32_t value);
+namespace ns_Scaleform_Render_TreeText_SetBackgroundColor_Color {
+void Scaleform_Render_TreeText_SetBackgroundColor_ulong(void* block, uint32_t value);
 
 // Forwards the value pointed to by the second argument to the block handler.
-void Scaleform_Render_TreeText_SetBackgroundColor_Scaleform_Render_Color(void* block, uint32_t* value)
+void Scaleform_Render_TreeText_SetBackgroundColor_Color(void* block, uint32_t* value)
 {
-    Scaleform_Render_TreeText_SetBackgroundColor_u_long(block, *value);
+    Scaleform_Render_TreeText_SetBackgroundColor_ulong(block, *value);
 }
-}   // namespace ns_Scaleform_Render_TreeText_SetBackgroundColor_Scaleform_Render_Color
+}   // namespace ns_Scaleform_Render_TreeText_SetBackgroundColor_Color
 
 // @f4 0x1423f2f70
-namespace ns_Scaleform_Render_TreeText_SetBackgroundColor_u_long {
+namespace ns_Scaleform_Render_TreeText_SetBackgroundColor_ulong {
 struct ChunkHeader;
 
 struct PageHeader {
@@ -1509,7 +1509,7 @@ extern "C" {
     void Scaleform_Render_ContextImpl_Entry_addToPropagateImpl(void* object);
 }
 
-void Scaleform_Render_TreeText_SetBackgroundColor_u_long(Node* node, uint32_t index)
+void Scaleform_Render_TreeText_SetBackgroundColor_ulong(Node* node, uint32_t index)
 {
     int64_t address = (int64_t)node;
     PageHeader* page = (PageHeader*)(address & 0xFFFFFFFFFFFFF000LL);
@@ -1526,23 +1526,23 @@ void Scaleform_Render_TreeText_SetBackgroundColor_u_long(Node* node, uint32_t in
     if (node->payload == 0)
         Scaleform_Render_ContextImpl_Entry_addToPropagateImpl(node);
 }
-}   // namespace ns_Scaleform_Render_TreeText_SetBackgroundColor_u_long
+}   // namespace ns_Scaleform_Render_TreeText_SetBackgroundColor_ulong
 
 // @f4 0x1423f3000
-namespace ns_Scaleform_Render_TreeText_SetBorderColor_Scaleform_Render_Color {
-extern void Scaleform_Render_TreeText_SetBorderColor_u_long(void* context, unsigned int value);
-void Scaleform_Render_TreeText_SetBorderColor_Scaleform_Render_Color(void* context, const unsigned int* value)
+namespace ns_Scaleform_Render_TreeText_SetBorderColor_Color {
+extern void Scaleform_Render_TreeText_SetBorderColor_ulong(void* context, unsigned int value);
+void Scaleform_Render_TreeText_SetBorderColor_Color(void* context, const unsigned int* value)
 {
-    Scaleform_Render_TreeText_SetBorderColor_u_long(context, *value);
+    Scaleform_Render_TreeText_SetBorderColor_ulong(context, *value);
 }
-}   // namespace ns_Scaleform_Render_TreeText_SetBorderColor_Scaleform_Render_Color
+}   // namespace ns_Scaleform_Render_TreeText_SetBorderColor_Color
 
 // @f4 0x1423f3010
-namespace ns_Scaleform_Render_TreeText_SetBorderColor_u_long {
+namespace ns_Scaleform_Render_TreeText_SetBorderColor_ulong {
 extern void Scaleform_Render_ContextImpl_Entry_addToPropagateImpl(uint64_t);
 extern uint64_t Scaleform_Render_ContextImpl_Entry_getWritableData(uint64_t, uint64_t);
 
-void Scaleform_Render_TreeText_SetBorderColor_u_long(uint64_t argument1,uint32_t argument2)
+void Scaleform_Render_TreeText_SetBorderColor_ulong(uint64_t argument1,uint32_t argument2)
 {
   int64_t value1;
 
@@ -1562,7 +1562,7 @@ void Scaleform_Render_TreeText_SetBorderColor_u_long(uint64_t argument1,uint32_t
   }
   return;
 }
-}   // namespace ns_Scaleform_Render_TreeText_SetBorderColor_u_long
+}   // namespace ns_Scaleform_Render_TreeText_SetBorderColor_ulong
 
 // @f4 0x1423f30a0
 namespace ns_Scaleform_Render_TreeText_SetBounds {
@@ -1596,7 +1596,7 @@ extern "C" void Scaleform_Render_TreeText_SetBounds(Cls* self, void* a)
 }   // namespace ns_Scaleform_Render_TreeText_SetBounds
 
 // @f4 0x1423f3ba0
-namespace ns_Scaleform_Render_TreeText_SetHtmlText_Render_TreeText {
+namespace ns_Scaleform_Render_TreeText_SetHtmlText_String {
 struct Target
 {
     char pad00[0xa0];
@@ -1629,7 +1629,7 @@ struct Text
 class Object
 {
 public:
-    void Scaleform_Render_TreeText_SetHtmlText_Render_TreeText(Text* text, void* arg);
+    void Scaleform_Render_TreeText_SetHtmlText_String(Text* text, void* arg);
 
     char pad00[0x28];
     void* field28;                      // 0x28
@@ -1637,11 +1637,11 @@ public:
 };
 
 void* Scaleform_String_GetLength(Text* text);
-void Scaleform_Render_Text_DocView_ParseHtml_Text_DocView(void* handler, void* text, void* a, void* b, void* c, void* d, void* e, void* f);
+void Scaleform_Render_Text_DocView_ParseHtml_char(void* handler, void* text, void* a, void* b, void* c, void* d, void* e, void* f);
 Target* Scaleform_Render_ContextImpl_Entry_getWritableData(Object* self, uint32_t value);
 void Scaleform_Render_ContextImpl_Entry_addToPropagateImpl(Object* self);
 
-void Object::Scaleform_Render_TreeText_SetHtmlText_Render_TreeText(Text* text, void* arg)
+void Object::Scaleform_Render_TreeText_SetHtmlText_String(Text* text, void* arg)
 {
     PageHeader* page = (PageHeader*)((uintptr_t)this & ~(uintptr_t)0xfff);
     int64_t offset = (char*)this - (char*)page - 0x38;
@@ -1650,21 +1650,21 @@ void Object::Scaleform_Render_TreeText_SetHtmlText_Render_TreeText(Text* text, v
     if (handler)
     {
         char* data = (char*)(text->bits & ~(uint64_t)3);
-        Scaleform_Render_Text_DocView_ParseHtml_Text_DocView(handler, data + 0xc, Scaleform_String_GetLength(text), 0, arg, 0, 0, 0);
+        Scaleform_Render_Text_DocView_ParseHtml_char(handler, data + 0xc, Scaleform_String_GetLength(text), 0, arg, 0, 0, 0);
     }
     Scaleform_Render_ContextImpl_Entry_getWritableData(this, 0x400)->flags |= 1;
     if (!field28)
         Scaleform_Render_ContextImpl_Entry_addToPropagateImpl(this);
 }
-}   // namespace ns_Scaleform_Render_TreeText_SetHtmlText_Render_TreeText
+}   // namespace ns_Scaleform_Render_TreeText_SetHtmlText_String
 
 // @f4 0x1423f3c80
-namespace ns_Scaleform_Render_TreeText_SetHtmlText_Render_TreeText_2 {
-void Scaleform_Render_Text_DocView_ParseHtml_Text_DocView(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
+namespace ns_Scaleform_Render_TreeText_SetHtmlText_char {
+void Scaleform_Render_Text_DocView_ParseHtml_char(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 uint64_t Scaleform_Render_ContextImpl_Entry_getWritableData(uint64_t, uint64_t);
 void Scaleform_Render_ContextImpl_Entry_addToPropagateImpl(uint64_t);
 
-void Scaleform_Render_TreeText_SetHtmlText_Render_TreeText_2(uint64_t argument1,uint64_t argument2,uint64_t argument3,uint64_t argument4)
+void Scaleform_Render_TreeText_SetHtmlText_char(uint64_t argument1,uint64_t argument2,uint64_t argument3,uint64_t argument4)
 
 {
   int64_t value1;
@@ -1675,7 +1675,7 @@ void Scaleform_Render_TreeText_SetHtmlText_Render_TreeText_2(uint64_t argument1,
              ((int64_t)((argument1 - (argument1 & 0xfffffffffffff000)) + -0x38) / 0x38 & 0xffffffffU) *
              8) + 0x90);
   if (value1 != 0) {
-    Scaleform_Render_Text_DocView_ParseHtml_Text_DocView((uint64_t)(value1),(uint64_t)(argument2),(uint64_t)(argument3),(uint64_t)(0),(uint64_t)(argument4),(uint64_t)(0),(uint64_t)(0),(uint64_t)(0));
+    Scaleform_Render_Text_DocView_ParseHtml_char((uint64_t)(value1),(uint64_t)(argument2),(uint64_t)(argument3),(uint64_t)(0),(uint64_t)(argument4),(uint64_t)(0),(uint64_t)(0),(uint64_t)(0));
   }
   value1 = Scaleform_Render_ContextImpl_Entry_getWritableData((uint64_t)(argument1),(uint64_t)(0x400));
   *(uint8_t *)(value1 + 0xa0) = *(uint8_t *)(value1 + 0xa0) | 1;
@@ -1684,15 +1684,15 @@ void Scaleform_Render_TreeText_SetHtmlText_Render_TreeText_2(uint64_t argument1,
   }
   return;
 }
-}   // namespace ns_Scaleform_Render_TreeText_SetHtmlText_Render_TreeText_2
+}   // namespace ns_Scaleform_Render_TreeText_SetHtmlText_char
 
 // @f4 0x1423f3d30
-namespace ns_Scaleform_Render_TreeText_SetHtmlText_Render_TreeText_3 {
-void Scaleform_Render_Text_DocView_ParseHtml_Text_DocView_2(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
+namespace ns_Scaleform_Render_TreeText_SetHtmlText_wchar_t {
+void Scaleform_Render_Text_DocView_ParseHtml_wchar_t(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 uint64_t Scaleform_Render_ContextImpl_Entry_getWritableData(uint64_t, uint64_t);
 void Scaleform_Render_ContextImpl_Entry_addToPropagateImpl(uint64_t);
 
-void Scaleform_Render_TreeText_SetHtmlText_Render_TreeText_3(uint64_t argument1,uint64_t argument2,uint64_t argument3,uint64_t argument4)
+void Scaleform_Render_TreeText_SetHtmlText_wchar_t(uint64_t argument1,uint64_t argument2,uint64_t argument3,uint64_t argument4)
 
 {
   int64_t value1;
@@ -1703,7 +1703,7 @@ void Scaleform_Render_TreeText_SetHtmlText_Render_TreeText_3(uint64_t argument1,
              ((int64_t)((argument1 - (argument1 & 0xfffffffffffff000)) + -0x38) / 0x38 & 0xffffffffU) *
              8) + 0x90);
   if (value1 != 0) {
-    Scaleform_Render_Text_DocView_ParseHtml_Text_DocView_2((uint64_t)(value1),(uint64_t)(argument2),(uint64_t)(argument3),(uint64_t)(0),(uint64_t)(argument4),(uint64_t)(0),(uint64_t)(0),(uint64_t)(0));
+    Scaleform_Render_Text_DocView_ParseHtml_wchar_t((uint64_t)(value1),(uint64_t)(argument2),(uint64_t)(argument3),(uint64_t)(0),(uint64_t)(argument4),(uint64_t)(0),(uint64_t)(0),(uint64_t)(0));
   }
   value1 = Scaleform_Render_ContextImpl_Entry_getWritableData((uint64_t)(argument1),(uint64_t)(0x400));
   *(uint8_t *)(value1 + 0xa0) = *(uint8_t *)(value1 + 0xa0) | 1;
@@ -1712,7 +1712,7 @@ void Scaleform_Render_TreeText_SetHtmlText_Render_TreeText_3(uint64_t argument1,
   }
   return;
 }
-}   // namespace ns_Scaleform_Render_TreeText_SetHtmlText_Render_TreeText_3
+}   // namespace ns_Scaleform_Render_TreeText_SetHtmlText_wchar_t
 
 // @f4 0x1423f3de0
 namespace ns_Scaleform_Render_TreeText_SetLayout {
@@ -1976,7 +1976,7 @@ public:
 }
 }
 
-extern "C" void Scaleform_Render_Text_TextFormat_ctor_Scaleform_MemoryHeap(Scaleform::Render::Text::TextFormat* fmt, Scaleform::MemoryHeap* pheap);  // TextFormat::TextFormat
+extern "C" void Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(Scaleform::Render::Text::TextFormat* fmt, Scaleform::MemoryHeap* pheap);  // TextFormat::TextFormat
 extern "C" void Scaleform_Render_Text_TextFormat_dtor(Scaleform::Render::Text::TextFormat* fmt);                                 // TextFormat::~TextFormat
 // TextFormat::Merge, returning the merged format it wrote
 extern "C" Scaleform::Render::Text::TextFormat* Scaleform_Render_Text_TextFormat_Merge(Scaleform::Render::Text::TextFormat* pthis,
@@ -1993,7 +1993,7 @@ void Scaleform::Render::TreeText::SetLetterSpacing(float letterSpacing, unsigned
     if (pnode->pDocView)
     {
         Text::TextFormat fmt;
-        Scaleform_Render_Text_TextFormat_ctor_Scaleform_MemoryHeap(&fmt, pnode->pDocView->pText->GetHeap());
+        Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(&fmt, pnode->pDocView->pText->GetHeap());
 
         fmt.PresentMask |= Text::TextFormat::Present_LetterSpacing;
         fmt.LetterSpacing = (__int16)(letterSpacing * 20.0f);
@@ -2042,7 +2042,7 @@ void Scaleform_Render_TreeText_SetMultiline(void* self, bool multiline)
 }   // namespace ns_Scaleform_Render_TreeText_SetMultiline
 
 // @f4 0x1423f4070
-namespace ns_Scaleform_Render_TreeText_SetText_Scaleform_String {
+namespace ns_Scaleform_Render_TreeText_SetText_String {
 struct Source {
     uint64_t value;
 };
@@ -2073,11 +2073,11 @@ struct Result {
 };
 
 void* Scaleform_String_GetLength(Source* source);
-void Scaleform_Render_Text_DocView_SetText_char_u_int64(void* target, uint8_t* data, void* value);
+void Scaleform_Render_Text_DocView_SetText_char(void* target, uint8_t* data, void* value);
 Result* Scaleform_Render_ContextImpl_Entry_getWritableData(Object* object, uint32_t flags);
 Result* Scaleform_Render_ContextImpl_Entry_addToPropagateImpl(Object* object);
 
-Result* Scaleform_Render_TreeText_SetText_Scaleform_String(Object* object, Source* source)
+Result* Scaleform_Render_TreeText_SetText_String(Object* object, Source* source)
 {
     PageHeader* page = (PageHeader*)((uintptr_t)object & ~(uintptr_t)0xfff);
     uint32_t index = (uint32_t)(((char*)object - (char*)page - 0x38) / 0x38);
@@ -2086,7 +2086,7 @@ Result* Scaleform_Render_TreeText_SetText_Scaleform_String(Object* object, Sourc
     if (allocator != 0) {
         uint8_t* aligned = (uint8_t*)(source->value & ~(uint64_t)3);
         void* extra = Scaleform_String_GetLength(source);
-        Scaleform_Render_Text_DocView_SetText_char_u_int64(allocator, aligned + 0xc, extra);
+        Scaleform_Render_Text_DocView_SetText_char(allocator, aligned + 0xc, extra);
     }
 
     Result* result = Scaleform_Render_ContextImpl_Entry_getWritableData(object, 0x400);
@@ -2095,10 +2095,10 @@ Result* Scaleform_Render_TreeText_SetText_Scaleform_String(Object* object, Sourc
         return Scaleform_Render_ContextImpl_Entry_addToPropagateImpl(object);
     return result;
 }
-}   // namespace ns_Scaleform_Render_TreeText_SetText_Scaleform_String
+}   // namespace ns_Scaleform_Render_TreeText_SetText_String
 
 // @f4 0x1423f4130
-namespace ns_Scaleform_Render_TreeText_SetText_char_u_int64 {
+namespace ns_Scaleform_Render_TreeText_SetText_char {
 // src: PC_PDB_2019 0x1423f4130
 // void Scaleform::Render::TreeText::SetText(char const* putf8Str, unsigned __int64 lengthInBytes)
 // (Scaleform/Render/Render_TreeText.cpp): hands the text to the node's document view, then marks the text layout
@@ -2118,7 +2118,7 @@ namespace Scaleform
 }
 
 // src: PC_PDB_2019 (Scaleform::Render::Text::DocView::SetText; not bound in the symbol map yet)
-void Scaleform_Render_Text_DocView_SetText_char_u_int64(Scaleform::Render::Text::DocView* apView, const char* putf8Str, Scaleform::UPInt lengthInBytes);
+void Scaleform_Render_Text_DocView_SetText_char(Scaleform::Render::Text::DocView* apView, const char* putf8Str, Scaleform::UPInt lengthInBytes);
 
 namespace Scaleform
 {
@@ -2130,7 +2130,7 @@ namespace Scaleform
             class DocView
             {
             public:
-                void SetText(const char* putf8Str, UPInt lengthInBytes) { Scaleform_Render_Text_DocView_SetText_char_u_int64(this, putf8Str, lengthInBytes); }
+                void SetText(const char* putf8Str, UPInt lengthInBytes) { Scaleform_Render_Text_DocView_SetText_char(this, putf8Str, lengthInBytes); }
             };
         }
 
@@ -2238,10 +2238,10 @@ namespace Scaleform
         }
     }
 }
-}   // namespace ns_Scaleform_Render_TreeText_SetText_char_u_int64
+}   // namespace ns_Scaleform_Render_TreeText_SetText_char
 
 // @f4 0x1423f41c0
-namespace ns_Scaleform_Render_TreeText_SetText_wchar_t_u_int64 {
+namespace ns_Scaleform_Render_TreeText_SetText_wchar_t {
 struct Target
 {
     char pad00[0xa0];
@@ -2269,30 +2269,30 @@ struct PageHeader
 class Object
 {
 public:
-    void Scaleform_Render_TreeText_SetText_wchar_t_u_int64(void* arg, void* arg2);
+    void Scaleform_Render_TreeText_SetText_wchar_t(void* arg, void* arg2);
 
     char pad00[0x28];
     void* field28;                      // 0x28
     char pad30[8];
 };
 
-void Scaleform_Render_Text_DocView_SetText_wchar_t_u_int64(void* handler, void* arg, void* arg2);
+void Scaleform_Render_Text_DocView_SetText_wchar_t(void* handler, void* arg, void* arg2);
 Target* Scaleform_Render_ContextImpl_Entry_getWritableData(Object* self, uint32_t value);
 void Scaleform_Render_ContextImpl_Entry_addToPropagateImpl(Object* self);
 
-void Object::Scaleform_Render_TreeText_SetText_wchar_t_u_int64(void* arg, void* arg2)
+void Object::Scaleform_Render_TreeText_SetText_wchar_t(void* arg, void* arg2)
 {
     PageHeader* page = (PageHeader*)((uintptr_t)this & ~(uintptr_t)0xfff);
     int64_t offset = (char*)this - (char*)page - 0x38;
     uint32_t index = (uint32_t)(offset / 0x38);
     void* handler = page->owner->slots[index]->handler;
     if (handler)
-        Scaleform_Render_Text_DocView_SetText_wchar_t_u_int64(handler, arg, arg2);
+        Scaleform_Render_Text_DocView_SetText_wchar_t(handler, arg, arg2);
     Scaleform_Render_ContextImpl_Entry_getWritableData(this, 0x400)->flags |= 1;
     if (!field28)
         Scaleform_Render_ContextImpl_Entry_addToPropagateImpl(this);
 }
-}   // namespace ns_Scaleform_Render_TreeText_SetText_wchar_t_u_int64
+}   // namespace ns_Scaleform_Render_TreeText_SetText_wchar_t
 
 // @f4 0x1423f43a0
 namespace ns_Scaleform_Render_TreeText_SetVAlignment {
@@ -2448,7 +2448,7 @@ void TreeText::SetWordWrap(bool set)
 // @f4 0x1423f4500
 namespace ns_Scaleform_Render_TreeText_UpdateDefaultParagraphFormat {
 extern "C" void* Scaleform_Render_Text_ParagraphFormat_Merge(void* self, void* out);
-extern "C" void Scaleform_Render_Text_StyledText_SetDefaultParagraphFormat_Text_StyledText(void* self, void* in);
+extern "C" void Scaleform_Render_Text_StyledText_SetDefaultParagraphFormat(void* self, void* in);
 extern "C" void Scaleform_Render_Text_ParagraphFormat_dtor(void* self);
 
 struct Cls {
@@ -2462,7 +2462,7 @@ extern "C" void Scaleform_Render_TreeText_UpdateDefaultParagraphFormat(void* sel
     void* p = arg->ptr10;
     void* q = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x30);
     void* r = Scaleform_Render_Text_ParagraphFormat_Merge(q, buf);
-    Scaleform_Render_Text_StyledText_SetDefaultParagraphFormat_Text_StyledText(arg->ptr10, r);
+    Scaleform_Render_Text_StyledText_SetDefaultParagraphFormat(arg->ptr10, r);
     Scaleform_Render_Text_ParagraphFormat_dtor(buf);
 }
 }   // namespace ns_Scaleform_Render_TreeText_UpdateDefaultParagraphFormat
@@ -2470,7 +2470,7 @@ extern "C" void Scaleform_Render_TreeText_UpdateDefaultParagraphFormat(void* sel
 // @f4 0x1423f4540
 namespace ns_Scaleform_Render_TreeText_UpdateDefaultTextFormat {
 extern "C" void* Scaleform_Render_Text_TextFormat_Merge(void* self, void* out);
-extern "C" void Scaleform_Render_Text_StyledText_SetDefaultTextFormat_Text_StyledText(void* self, void* in);
+extern "C" void Scaleform_Render_Text_StyledText_SetDefaultTextFormat(void* self, void* in);
 extern "C" void Scaleform_Render_Text_TextFormat_dtor(void* self);
 
 struct Cls {
@@ -2484,7 +2484,7 @@ extern "C" void Scaleform_Render_TreeText_UpdateDefaultTextFormat(void* self, Cl
     void* p = arg->ptr10;
     void* q = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x38);
     void* r = Scaleform_Render_Text_TextFormat_Merge(q, buf);
-    Scaleform_Render_Text_StyledText_SetDefaultTextFormat_Text_StyledText(arg->ptr10, r);
+    Scaleform_Render_Text_StyledText_SetDefaultTextFormat(arg->ptr10, r);
     Scaleform_Render_Text_TextFormat_dtor(buf);
 }
 }   // namespace ns_Scaleform_Render_TreeText_UpdateDefaultTextFormat

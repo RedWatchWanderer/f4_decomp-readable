@@ -40,8 +40,8 @@ struct JsonFieldReader {
 
 bool bnet_ConversionUtil_ConvertIntegerT_operator_call(JsonFieldReader* reader, const char* key, void* value, bool optional);
 int bnet_ElementNode_GetString(const JsonValue* json, const char* key, JsonString* value);
-void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_80_1_1_bnet_impl_StdAllocator_char(JsonString* value, void* destination);
-void bnet_impl_detail_FixedString_format_8(Logger* log, const char* format, ...);
+void bnet_JsonSubString_CopyTo_80_1(JsonString* value, void* destination);
+void bnet_impl_detail_FixedString_format_512_0(Logger* log, const char* format, ...);
 
 // Reads a wallet entry (currency id, external id, balance) from its JSON object.
 void bnet_VCCS_Wallet_Converter_ConvertBalance(const JsonValue* json, Wallet* wallet, ErrorCode* result, Logger* log)
@@ -53,11 +53,11 @@ void bnet_VCCS_Wallet_Converter_ConvertBalance(const JsonValue* json, Wallet* wa
 
     JsonString externalId;
     if (bnet_ElementNode_GetString(json, "currency_external_id", &externalId) == 0) {
-        bnet_JsonSubString_CopyTo_bnet_impl_FixedString_80_1_1_bnet_impl_StdAllocator_char(&externalId, wallet->externalId);
+        bnet_JsonSubString_CopyTo_80_1(&externalId, wallet->externalId);
         if (bnet_ConversionUtil_ConvertIntegerT_operator_call(&reader, "balance", &wallet->balance, false))
             *result = 0;
     } else {
-        bnet_impl_detail_FixedString_format_8(log, "%s: \"%s\" not found in JSON", functionName, "currency_external_id");
+        bnet_impl_detail_FixedString_format_512_0(log, "%s: \"%s\" not found in JSON", functionName, "currency_external_id");
         *result = ERROR_FIELD_NOT_FOUND;
     }
 }
@@ -111,7 +111,7 @@ public:
     __forceinline T& operator[](size_t auiIndex) { return !UsesFixed() ? m_pFirst[auiIndex] : Fixed()[auiIndex]; }
 
     // Resizes to the count.
-    void bnet_impl_FixedVector_resize_8(size_t auiCount);
+    void bnet_impl_FixedVector_resize_CdpChunk(size_t auiCount);
 
     T* m_pFirst;        // 00
     T* m_pLast;         // 08
@@ -238,13 +238,13 @@ template <size_t Capacity>
 class TextBuffer {
 public:
     // Appends text (FixedString::Append).
-    void bnet_impl_detail_FixedString_Append_14(const char* apText, size_t auiLength);
+    void bnet_impl_detail_FixedString_Append_char_512_0_uint64(const char* apText, size_t auiLength);
 
     TextBuffer& operator=(const char* apText)
     {
         m_uiSize = 0;
         m_acBuffer[0] = 0;
-        bnet_impl_detail_FixedString_Append_14(apText, bnet_impl_StringUtil_CodePointLength_char(apText));
+        bnet_impl_detail_FixedString_Append_char_512_0_uint64(apText, bnet_impl_StringUtil_CodePointLength_char(apText));
         return *this;
     }
 
@@ -290,7 +290,7 @@ struct StringRef {
     StringRef() : pText(0), uiLength(0) {}
 
     // Copies into the transaction id.
-    void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_37_1_1_bnet_impl_StdAllocator_char(_impl::TextBuffer<0x40>* apText) const;
+    void bnet_JsonSubString_CopyTo_37_1(_impl::TextBuffer<0x40>* apText) const;
 
     const char* pText;
     size_t uiLength;
@@ -344,9 +344,9 @@ public:
 
 // A unique pointer built by the SDK's out-of-line constructor.
 template <class T>
-class UniquePtrTemp_bnet_impl_UniquePtrFactory_Create_65 : public UniquePtr<T> {
+class UniquePtrTemp_bnet_impl_UniquePtrFactory_Create_Mapping : public UniquePtr<T> {
 public:
-    explicit UniquePtrTemp_bnet_impl_UniquePtrFactory_Create_65(T* apObject);
+    explicit UniquePtrTemp_bnet_impl_UniquePtrFactory_Create_Mapping(T* apObject);
 };
 
 namespace VCCS {
@@ -381,10 +381,10 @@ struct Unknown_Context {
 };
 
 // "%s: \"%s\" not found in JSON".
-extern const char string_2967[];
+extern const char str_s_s_not_found_in_JSON[];
 
 // Formats into the error text.
-void bnet_impl_detail_FixedString_format_8(Unknown_ErrorText* apText, const char* apFormat, ...);
+void bnet_impl_detail_FixedString_format_512_0(Unknown_ErrorText* apText, const char* apFormat, ...);
 
 typedef bool (*Unknown_Parser)(const bnet::ElementNode* apNode, bnet::VCCS::Wallet::EntitlementMapping* apItem,
     bnet::BNetError* apError, Unknown_ErrorText* apErrorText);
@@ -394,22 +394,22 @@ bool bnet_Entitlements_Converter_ConvertMapping(const bnet::ElementNode* apNode,
     bnet::BNetError* apError, Unknown_ErrorText* apErrorText);
 
 // Parses the named array of the reply with the given element parser.
-bool bnet_ConversionUtil_ConvertArrayT_operator_call_6(const Unknown_Context& arContext, const char* apName, Unknown_Parser apParse,
+bool bnet_ConversionUtil_ConvertArrayT_operator_call_Entitlements_Mapping_bool(const Unknown_Context& arContext, const char* apName, Unknown_Parser apParse,
     bnet::VCCS::Wallet::EntitlementMappingArray& arItems, bool abOptional);
 
 // "VCCS::Wallet::ConvertPurchaseResult", "mtx_transaction_id", "entitlement_mappings".
-extern const char string_3122[];
-extern const char string_3123[];
-extern const char string_3124[];
+extern const char str_VCCS_Wallet_ConvertPurchaseResult[];
+extern const char str_mtx_transaction_id[];
+extern const char str_entitlement_mappings[];
 
 // Reads the transaction id into the result.
 inline bool ReadTransactionId(const bnet::ElementNode* apRoot, bnet::VCCS::Wallet::PurchaseResult* apResult)
 {
     bnet::StringRef kTransactionId;
-    if (apRoot->bnet_ElementNode_GetString(string_3123, &kTransactionId) != bnet::ElementNode::kOK) {
+    if (apRoot->bnet_ElementNode_GetString(str_mtx_transaction_id, &kTransactionId) != bnet::ElementNode::kOK) {
         return false;
     }
-    kTransactionId.bnet_JsonSubString_CopyTo_bnet_impl_FixedString_37_1_1_bnet_impl_StdAllocator_char(&apResult->kTransactionId);
+    kTransactionId.bnet_JsonSubString_CopyTo_37_1(&apResult->kTransactionId);
     return true;
 }
 
@@ -418,15 +418,15 @@ inline bool ReadTransactionId(const bnet::ElementNode* apRoot, bnet::VCCS::Walle
 void bnet_VCCS_Wallet_Converter_ConvertPurchaseResult(const bnet::ElementNode* apRoot, bnet::VCCS::Wallet::PurchaseResult* apResult,
     bnet::BNetError* apError, Unknown_ErrorText* apErrorText)
 {
-    Unknown_Context kContext = { string_3122, apRoot, apError, apErrorText };
+    Unknown_Context kContext = { str_VCCS_Wallet_ConvertPurchaseResult, apRoot, apError, apErrorText };
     if (ReadTransactionId(apRoot, apResult)) {
-        apResult->spMappings = bnet::UniquePtrTemp_bnet_impl_UniquePtrFactory_Create_65<bnet::VCCS::Wallet::EntitlementMappingArray>(
+        apResult->spMappings = bnet::UniquePtrTemp_bnet_impl_UniquePtrFactory_Create_Mapping<bnet::VCCS::Wallet::EntitlementMappingArray>(
             new (bnet::_impl::bnet_impl_Memory_s_allocator(sizeof(bnet::VCCS::Wallet::EntitlementMappingArray))) bnet::VCCS::Wallet::EntitlementMappingArray);
-        if (bnet_ConversionUtil_ConvertArrayT_operator_call_6(kContext, string_3124, bnet_Entitlements_Converter_ConvertMapping, *apResult->spMappings, false)) {
+        if (bnet_ConversionUtil_ConvertArrayT_operator_call_Entitlements_Mapping_bool(kContext, str_entitlement_mappings, bnet_Entitlements_Converter_ConvertMapping, *apResult->spMappings, false)) {
             *apError = bnet::BNET_OK;
         }
     } else {
-        bnet_impl_detail_FixedString_format_8(apErrorText, string_2967, string_3122, string_3123);
+        bnet_impl_detail_FixedString_format_512_0(apErrorText, str_s_s_not_found_in_JSON, str_VCCS_Wallet_ConvertPurchaseResult, str_mtx_transaction_id);
         *apError = static_cast<bnet::BNetError>(0x0002000000000005ull);
     }
 }

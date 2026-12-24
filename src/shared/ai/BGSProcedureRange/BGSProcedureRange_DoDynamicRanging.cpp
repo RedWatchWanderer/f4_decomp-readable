@@ -729,11 +729,11 @@ public:
 };
 
 class BGSRangeFormationsSingleton;
-extern BGSRangeFormationsSingleton* BSTSingletonSDMBase_pinstanceS_5;   // BGSRangeFormationsSingleton::pinstanceS
+extern BGSRangeFormationsSingleton* BSTSingletonSDMBase_pinstanceS_BGSRangeFormationsSingleton;   // BGSRangeFormationsSingleton::pinstanceS
 class BGSRangeFormationsSingleton
 {
 public:
-    static BGSRangeFormationsSingleton* QInstance() { return BSTSingletonSDMBase_pinstanceS_5; }
+    static BGSRangeFormationsSingleton* QInstance() { return BSTSingletonSDMBase_pinstanceS_BGSRangeFormationsSingleton; }
     RangeFollowerInfo* QFollowerInfo(ActorHandle ahFollower);
     void AddFollower(ActorHandle ahFollower, ActorHandle ahLeader, int aiFormation, float afSpacing);
 };
@@ -940,8 +940,8 @@ public:
     void UpdateSpeed(BGSProcessContext& arContext, const Actor& arLeader, float afSqrGoalDistance, bool abWasVisible) const;
 };
 
-extern "C" float CalculateRangingSpeed_Actor_Actor_float_float_bool(Actor& arActor, const Actor& arLeader, float afSeconds, float afGoalDistance, bool abWasVisible);   // CalculateRangingSpeed
-extern "C" bool IsPlayerInDialogue_void();                     // IsPlayerInDialogue
+extern "C" float CalculateRangingSpeed(Actor& arActor, const Actor& arLeader, float afSeconds, float afGoalDistance, bool abWasVisible);   // CalculateRangingSpeed
+extern "C" bool IsPlayerInDialogue();                     // IsPlayerInDialogue
 
 static_assert(sizeof(BSPathingLocation) == 0x30, "BSPathingLocation");
 static_assert(sizeof(BSPathingNode) == 0x48, "BSPathingNode");
@@ -1056,7 +1056,7 @@ void BGSProcedureRange::DoDynamicRanging(BGSProcessContext& arContext) const
             fMaxRange += pInfo->fAbsoluteRowSpacing;
         }
 
-        const bool bInDialogue = pLeader == pPlayer_2 && pLeader->GetMovementSpeed() < fDialogueMaxSpeed && IsPlayerInDialogue_void();
+        const bool bInDialogue = pLeader == pPlayer_2 && pLeader->GetMovementSpeed() < fDialogueMaxSpeed && IsPlayerInDialogue();
         const bool bDialogueStarted = bInDialogue && rState.eState != BGSProcedureRangeExecState::RM_WAIT_FOR_DIALOGUE;
         if (bDialogueStarted)
             rState.eState = BGSProcedureRangeExecState::RM_WAIT_FOR_DIALOGUE;
@@ -1212,7 +1212,7 @@ void BGSProcedureRange::DoDynamicRanging(BGSProcessContext& arContext) const
                     break;
                 }
 
-                if (bPickPoint && (pLeader != pPlayer_2 || !IsPlayerInDialogue_void()))
+                if (bPickPoint && (pLeader != pPlayer_2 || !IsPlayerInDialogue()))
                 {
                     const float fMinRadius = QFloatParam(arContext, PARAM_MIN_IDLE_RADIUS, fDefaultMinIdleRadius);
                     const float fMaxRadius = QFloatParam(arContext, PARAM_MAX_IDLE_RADIUS, fDefaultMaxIdleRadius);
@@ -1385,7 +1385,7 @@ void BGSProcedureRange::DoDynamicRanging(BGSProcessContext& arContext) const
                         {
                             // Q14: The arc cutoff and speed calculation each compute this distance in the original.
                             const float fGoalDistance = GetOffset(rState.CurrentTargetLocation.Location, pActor->GetLocation()).Length();
-                            rState.spParameters->fSpeed = CalculateRangingSpeed_Actor_Actor_float_float_bool(*pActor, *pLeader, arContext.QSeconds(),
+                            rState.spParameters->fSpeed = CalculateRangingSpeed(*pActor, *pLeader, arContext.QSeconds(),
                                 GetOffset(rState.CurrentTargetLocation.Location, pActor->GetLocation()).Length(), bWasVisible);
                             rState.spParameters->kRotationSpeedMult = DefaultRotationSpeedMultS_BGSProcedureRange;
                             rState.spParameters->fAcceleration = pActor->GetNormalizedAcceleration();

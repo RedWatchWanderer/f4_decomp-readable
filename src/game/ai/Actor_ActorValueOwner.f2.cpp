@@ -188,7 +188,7 @@ void Actor_RestoreActorValue(__int64 obj, __int64 obj2, float x)
 }   // namespace ns_Actor_RestoreActorValue
 
 // @f4 0x140df7140
-namespace ns_Actor_ModActorValue_ACTOR_VALUE_MODIFIER_ActorValueInfo_float_Actor {
+namespace ns_Actor_ModActorValue_Actor_ActorValueOwner_2 {
 enum ACTOR_VALUE_MODIFIER {
     AVM_PERMANENT,
     AVM_TEMPORARY,
@@ -300,7 +300,7 @@ checkEpsilon:
         actorValues.DeleteModifiers(value);
     }
 }
-}   // namespace ns_Actor_ModActorValue_ACTOR_VALUE_MODIFIER_ActorValueInfo_float_Actor
+}   // namespace ns_Actor_ModActorValue_Actor_ActorValueOwner_2
 
 // @f4 0x140df7350
 namespace ns_Actor_HandleActorValueModified {
@@ -314,7 +314,7 @@ struct ActorValueChangedEvent
     Actor* actor;
 };
 
-struct Actor140df7350
+struct LocalActor
 {
     uint8_t pad00[0x60];
     uint8_t eventSource[0xb0];
@@ -322,7 +322,7 @@ struct Actor140df7350
     AIProcess* process;
 };
 
-struct ActorValueInfo140df7350
+struct LocalActorValueInfo
 {
     uint8_t pad00[0x16c];
     uint32_t flags;
@@ -345,7 +345,7 @@ struct Actor
 void Actor::HandleActorValueModified(ActorValueInfo const& arInfo, float afOriginalValue, float afDelta, Actor* apSource)
 {
     float delay = Actor_GetDamagedActorValueRegenDelay(this, arInfo);
-    ActorValueInfo140df7350* info = (ActorValueInfo140df7350*)&arInfo;
+    LocalActorValueInfo* info = (LocalActorValueInfo*)&arInfo;
     bool positive = ((info->flags >> 26) & 1) != 0;
     bool shouldUpdate;
     if (positive)
@@ -353,7 +353,7 @@ void Actor::HandleActorValueModified(ActorValueInfo const& arInfo, float afOrigi
     else
         shouldUpdate = afDelta < 0.0f;
 
-    Actor140df7350* actor = (Actor140df7350*)this;
+    LocalActor* actor = (LocalActor*)this;
     if (actor->process && shouldUpdate)
     {
         float current = AIProcess_GetRegenDelay(actor->process, arInfo);
@@ -508,7 +508,7 @@ struct Settings
     unsigned int uiFlags; // +0x360
     bool IsFlag1() const { return (uiFlags >> 1) & 1; }
 };
-extern Settings* pSaveLoadGame_2;
+extern Settings* pSaveLoadGame;
 
 class TESObjectREFR
 {
@@ -535,7 +535,7 @@ extern PlayerCharacter* pPlayer_2; // PlayerCharacter singleton
 
 void Actor::CarryWeightModifiedCallback(Actor* apActor, const ActorValueInfo& arInfo, float afOriginalValue, float afDelta, Actor*)
 {
-    if (!pSaveLoadGame_2->IsFlag1())
+    if (!pSaveLoadGame->IsFlag1())
         apActor->ForceUpdateCachedMovementType();
     if (apActor == TESObjectREFR_pPlayerRefr && afDelta < 0.0f)
     {
@@ -884,7 +884,7 @@ void Actor_ResetArmorRating(void* a, void* b, void* c, float d);
 struct Inner { void** a; };
 struct Outer { Inner* inner; };
 void BSTArray_ForEach_lambda_9e2b9b08(void* list, Outer* f);
-extern char* BSTSingletonSDMBase_pinstanceS_15;
+extern char* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
 void Actor_DamageResistanceModifiedCallback(void* a, void* b, void* c, float d)
 {
@@ -894,7 +894,7 @@ void Actor_DamageResistanceModifiedCallback(void* a, void* b, void* c, float d)
 		inner.a = &a;
 		Outer outer;
 		outer.inner = &inner;
-		BSTArray_ForEach_lambda_9e2b9b08(BSTSingletonSDMBase_pinstanceS_15 + 0x40, &outer);
+		BSTArray_ForEach_lambda_9e2b9b08(BSTSingletonSDMBase_pinstanceS_ProcessLists + 0x40, &outer);
 	}
 }
 }   // namespace ns_Actor_DamageResistanceModifiedCallback
@@ -1094,7 +1094,7 @@ float Actor::CheckClampDamageModifier(const ActorValueInfo &arInfo,
 }   // namespace ns_Actor_CheckClampDamageModifier
 
 // @f4 0x140df9500
-namespace ns_Actor_CheckActorValueDamaged_Actor_ActorValueInfo_float_float {
+namespace ns_Actor_CheckActorValueDamaged_float {
 class AIProcess;
 
 class ActorValueInfo {
@@ -1176,10 +1176,10 @@ void Actor::CheckActorValueDamaged(Actor* actor, const ActorValueInfo& info, flo
         }
     }
 }
-}   // namespace ns_Actor_CheckActorValueDamaged_Actor_ActorValueInfo_float_float
+}   // namespace ns_Actor_CheckActorValueDamaged_float
 
 // @f4 0x140dfa1f0
-namespace ns_lambda_2ce5df49_operator_call {
+namespace ns_Actor_ActorValueOwner_lambda_2ce5df49_operator_call {
 struct Iface58 {
     virtual void v00();
     virtual float Check(void* obj);
@@ -1200,12 +1200,12 @@ struct CheckFunctor {
     Owner* owner;
 };
 
-extern "C" bool lambda_2ce5df49_operator_call(CheckFunctor* self, const Target* target) {
+extern "C" bool Actor_ActorValueOwner_lambda_2ce5df49_operator_call(CheckFunctor* self, const Target* target) {
     void* obj = target->obj100;
     *self->flag = obj && self->owner->iface.Check(obj) <= 0.0f;
     return !*self->flag;
 }
-}   // namespace ns_lambda_2ce5df49_operator_call
+}   // namespace ns_Actor_ActorValueOwner_lambda_2ce5df49_operator_call
 
 // @f4 0x140dfa9b0
 namespace ns_Actor_AlterActorValue_ModActorValueFunctor {

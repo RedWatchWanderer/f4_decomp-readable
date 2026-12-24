@@ -1,1399 +1,662 @@
 // Functions of shared/tesforms/world/TESObjectREFR in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSSpinLock.h"
 #include <stdint.h>
-#include "NiPoint3.h"
-#include "hkPlanarPrelude.h"
-#include <intrin.h>
-#include "BSScrapArray.h"
-#include "BSTArray.h"
-#include <cstdint>
 
-// @f4 0x140426010
-namespace ns_RemoveOutfitItemsFunctor_ctor {
-extern char RemoveOutfitItemsFunctor_vftable;
+// @f4 0x1403fd7c0
+namespace ns_TESObjectREFR_InitInventoryIfRequired {
+class BGSKeyword;
+class TESNPC;
+class TBO_InstanceData;
+class BGSInventoryList;
+class LOADED_REF_DATA;
+class TESBoundObject;
+class TESContainer;
 
-struct VtableObject {
-    void* vtable;
+enum ENUM_FORM_ID {
+    kFORM_ID_MISC = 0x1d
 };
 
-void TESObjectREFR_HandleOutfitItemsFunctor_ctor(VtableObject* object);
+template <class T> class BSScrapArray;
 
-// Initializes the base part, then stores this type's vtable.
-VtableObject* RemoveOutfitItemsFunctor_ctor(VtableObject* object)
-{
-    TESObjectREFR_HandleOutfitItemsFunctor_ctor(object);
-    object->vtable = &RemoveOutfitItemsFunctor_vftable;
-    return object;
-}
-}   // namespace ns_RemoveOutfitItemsFunctor_ctor
+// A component's keyword list: the count is all this function reads.
+struct BGSKeywordForm {
+    void* vtbl;           // +0x00
+    void* pad08;          // +0x08
+    BGSKeyword** pKeywords; // +0x10
+    uint32_t uiNumKeywords; // +0x18
+};
 
-// @f4 0x140426050
-namespace ns_TESObjectREFRFactory_ctor {
-uint64_t IFormFactory_RegisterFormFactory(uint8_t, uint64_t);
-
-extern unsigned char TESObjectREFRFactory_vftable[];
-
-uint64_t TESObjectREFRFactory_ctor(uint64_t arg1)
-{
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(TESObjectREFRFactory_vftable);
-    IFormFactory_RegisterFormFactory(0x40, arg1);
-    return arg1;
-}
-}   // namespace ns_TESObjectREFRFactory_ctor
-
-// @f4 0x140426080
-namespace ns_bhkPickData_ctor_CFilter_NiPoint3_NiPoint3_float {
-// The startup initializer computes this translation unit's fBS2HkScaleSC.
-extern float fHk2BSScaleSC_TESObjectREFR;
-static const float fBS2HkScaleSC_TESObjectREFR = 1.0f / fHk2BSScaleSC_TESObjectREFR;
-
-class CFilter
-{
+class BaseFormComponent {
 public:
-    unsigned int uiFilter;
+    virtual ~BaseFormComponent();
 };
 
-// src: PC_PDB_2019 0x14005b300 and 0x14027bd40 (world base classes)
-class hknpWorld : public hkReferencedObject
-{
-};
-
-class hknpBSWorld : public hknpWorld
-{
-};
-class hknpCollisionQueryCollector;
-
-// src: PC_PDB_2019 0x1415e8300 (ray fields)
-struct hkcdRay
-{
-    void setOriginDirection(const hkVector4f& origin, const hkVector4f& direction, const hkSimdFloat32& fraction);
-
-    hkVector4f m_origin;
-    hkVector4f m_direction;
-    hkVector4f m_invDirection;
-};
-
-// @f4-second-body 0x14042fcf0
-inline void hkcdRay::setOriginDirection(const hkVector4f& origin, const hkVector4f& direction,
-    const hkSimdFloat32& fraction)
-{
-    hkVector4f rayDirection;
-    rayDirection.setXYZ_W(direction, fraction);
-    rayDirection.zeroIfTrue(rayDirection.equalZero());
-    hkVector4f invDirection;
-    invDirection.setReciprocal<HK_ACC_23_BIT, HK_DIV_SET_MAX>(rayDirection);
-    invDirection.setInt24W(rayDirection.greaterEqualZero().getMask<hkVector4ComparisonMask::MASK_XYZ>());
-    m_direction = rayDirection;
-    m_invDirection = invDirection;
-    m_origin = origin;
-}
-
-// Material handle type and tag are named in the PC PDB.
-struct hknpMaterialIdBaseDiscriminant;
-
-struct hknpMaterialId : hkHandle<uint16_t, 0xffff, hknpMaterialIdBaseDiscriminant>
-{
-    using hkHandle<uint16_t, 0xffff, hknpMaterialIdBaseDiscriminant>::operator=;
-};
-
-// src: PC_PDB_2019 0x140828ed0
-struct hknpQueryFilterData
-{
-    hknpQueryFilterData()
-    {
-        m_materialId = hknpMaterialId::invalid();
-        m_collisionFilterInfo = 0;
-        m_userData = 0;
-    }
-
-    hknpMaterialId m_materialId;
-    hkPadSpu<unsigned int> m_collisionFilterInfo;
-    hkPadSpu<unsigned __int64> m_userData;
-};
-
-struct hknpCollisionQuery
-{
-    hknpCollisionQuery()
-    {
-        uiUnknown00 = 0;
-        ucUnknown18 = 0;
-    }
-
-    uint64_t uiUnknown00;  // meaning unknown
-    hknpQueryFilterData filterData;  // name is a guess, from its type
-    uint8_t ucUnknown18;   // meaning unknown
-};
-
-struct hkcdRayQueryFlags
-{
-    enum Enum {};
-};
-
-// src: PC_PDB_2019 0x1415227b0
-struct hknpRayCastQuery : hknpCollisionQuery
-{
-    hknpRayCastQuery()
-    {
-        m_flags.clear();
-    }
-
-    hkcdRay m_ray;
-    hkFlags<hkcdRayQueryFlags::Enum, unsigned int> m_flags;
-};
-
-struct hknpCollisionQueryType
-{
-    enum Enum
-    {
-        kUnknown0 = 0  // name is a guess
-    };
-};
-
-// src: PC_PDB_2019 0x14062f7a0
-struct hknpBodyIdBaseDiscriminant;
-
-struct hknpBodyId : hkHandle<unsigned int, 0x7fffffff, hknpBodyIdBaseDiscriminant>
-{
-    using hkHandle<unsigned int, 0x7fffffff, hknpBodyIdBaseDiscriminant>::operator=;
-};
-
-// src: PC_PDB_2019 0x1402515c0 (result fields)
-struct hknpCollisionResult
-{
-    struct BodyInfo
-    {
-        hknpBodyId uiUnknown00;  // meaning unknown
-        hknpMaterialId uiUnknown04;  // meaning unknown
-        uint32_t uiUnknown08;  // meaning unknown
-        uint32_t uiUnknown0C;  // meaning unknown
-        uint64_t uiUnknown10;  // meaning unknown
-    };
-
-    hknpCollisionResult()
-    {
-        m_position.setZero();
-        m_normal.setZero();
-        m_queryType = hknpCollisionQueryType::kUnknown0;
-        m_hitResult = 0;
-        m_fraction = 3.40282e38f;
-        m_queryBodyInfo.uiUnknown00 = hknpBodyId::invalid();
-        m_queryBodyInfo.uiUnknown08 = 0xffffffff;
-        m_queryBodyInfo.uiUnknown04 = hknpMaterialId::invalid();
-        m_queryBodyInfo.uiUnknown0C = 0;
-        m_queryBodyInfo.uiUnknown10 = 0;
-        m_hitBodyInfo.uiUnknown00 = hknpBodyId::invalid();
-        m_hitBodyInfo.uiUnknown08 = 0xffffffff;
-        m_hitBodyInfo.uiUnknown04 = hknpMaterialId::invalid();
-        m_hitBodyInfo.uiUnknown0C = 0;
-        m_hitBodyInfo.uiUnknown10 = 0;
-    }
-
-    hkVector4f m_position;
-    hkVector4f m_normal;
-    hkPadSpu<float> m_fraction;
-    BodyInfo m_queryBodyInfo;
-    BodyInfo m_hitBodyInfo;
-    hknpCollisionQueryType::Enum m_queryType;
-    hkPadSpu<uint32_t> m_hitResult;
-};
-
-struct hknpRayCastQueryResult : hknpCollisionResult
-{
-};
-
-class bhkPickData
-{
+class TESForm : public BaseFormComponent {
 public:
-    enum COLLECTOR_TYPE
-    {
-        kUnknown3 = 3  // name is a guess
-    };
 
-    bhkPickData(CFilter aiFilter, const NiPoint3& arStart, const NiPoint3& arDir, float afLen);
-
-    hknpRayCastQuery npCastQuery;
-    hknpRayCastQueryResult npResult;
-    hkRefPtr<const hknpBSWorld> spCastWorld;
-    unsigned __int64 CustomCollideLayers;
-    hknpCollisionQueryCollector* pnpCollector;
-    COLLECTOR_TYPE eCollectorType;
-    bool IncrementPickTime;
-    bool AllowFailedPicks;
-    bool bPickFailed;
+    void* pSourceFiles;   // +0x08
+    uint32_t iFormFlags;  // +0x10
+    uint32_t iFormID;     // +0x14
+    uint16_t sInGameFormFlags; // +0x18
+    uint8_t cFormType;    // +0x1a
 };
 
-// src: PC_PDB_2019 0x140426080
-bhkPickData::bhkPickData(CFilter aiFilter, const NiPoint3& arStart, const NiPoint3& arDir, float afLen)
-    : CustomCollideLayers(0), pnpCollector(0), eCollectorType(kUnknown3),
-      IncrementPickTime(true), AllowFailedPicks(true), bPickFailed(false)
-{
-    hkVector4f start;
-    start(0) = arStart.x * fBS2HkScaleSC_TESObjectREFR;
-    start(1) = arStart.y * fBS2HkScaleSC_TESObjectREFR;
-    start(2) = arStart.z * fBS2HkScaleSC_TESObjectREFR;
-    start(3) = 0.0f;
-
-    hkVector4f dir;
-    dir(0) = arDir.x;
-    dir(1) = arDir.y;
-    dir(2) = arDir.z;
-    dir(3) = 0.0f;
-
-    npCastQuery.m_ray.setOriginDirection(start, dir, hkSimdFloat32(afLen * fBS2HkScaleSC_TESObjectREFR));
-    npCastQuery.filterData.m_collisionFilterInfo = aiFilter.uiFilter;
-}
-}   // namespace ns_bhkPickData_ctor_CFilter_NiPoint3_NiPoint3_float
-
-// @f4 0x140426240
-namespace ns_HandleDetail_AsKeyStorage_dtor_TESObjectREFR {
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
-// Shared heap block whose first field is its reference count.
-struct SharedBlock
-{
-    long refCount;
+struct ContainerObject {
+    int32_t iCount;           // +0x00
+    TESBoundObject* pObj;     // +0x08
 };
 
-// Holder of a reference to a shared block.
-struct SharedBlockHolder
-{
-    uint64_t header;
-    SharedBlock* block;  // 0x08
-
-    void HandleDetail_AsKeyStorage_dtor_TESObjectREFR();
-};
-
-// Drops the reference; the last one returns the block to the game heap.
-void SharedBlockHolder::HandleDetail_AsKeyStorage_dtor_TESObjectREFR()
-{
-    SharedBlock* shared = block;
-    if (shared && _InterlockedDecrement(&shared->refCount) == 0)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, shared, false);
-    }
-}
-}   // namespace ns_HandleDetail_AsKeyStorage_dtor_TESObjectREFR
-
-// @f4 0x140426290
-namespace ns_BSScrapArray_BSTEventSource_BSAnimationGraphEvent_dtor {
-struct BSTEventSourceBSAnimationGraphEvent;  // BSTEventSource<BSAnimationGraphEvent>
-class ScrapHeap;
-
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-
-// BSTArray<BSTEventSource<BSAnimationGraphEvent>*, BSScrapArrayAllocator>
-struct BSTEventSourceBSAnimationGraphEventPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    void BSScrapArray_BSTEventSource_BSAnimationGraphEvent_dtor();  // BSScrapArray::~BSScrapArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructor.
-void BSTEventSourceBSAnimationGraphEventPtrArrayScrap::BSScrapArray_BSTEventSource_BSAnimationGraphEvent_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-}
-}   // namespace ns_BSScrapArray_BSTEventSource_BSAnimationGraphEvent_dtor
-
-// @f4 0x1404262c0
-namespace ns_BSScrapArray_NiAVObject_dtor {
-struct NiAVObject;  // NiAVObject
-class ScrapHeap;
-
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-
-// BSTArray<NiAVObject*, BSScrapArrayAllocator>
-struct NiAVObjectPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    void BSScrapArray_NiAVObject_dtor();  // BSScrapArray::~BSScrapArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructor.
-void NiAVObjectPtrArrayScrap::BSScrapArray_NiAVObject_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-}
-}   // namespace ns_BSScrapArray_NiAVObject_dtor
-
-// @f4 0x1404262f0
-namespace ns_BSScrapArray_TESBoundObject_dtor {
-struct TESBoundObject;  // TESBoundObject
-class ScrapHeap;
-
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-
-// BSTArray<TESBoundObject*, BSScrapArrayAllocator>
-struct TESBoundObjectPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    void BSScrapArray_TESBoundObject_dtor();  // BSScrapArray::~BSScrapArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructor.
-void TESBoundObjectPtrArrayScrap::BSScrapArray_TESBoundObject_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-}
-}   // namespace ns_BSScrapArray_TESBoundObject_dtor
-
-// @f4 0x140426320
-namespace ns_BSScrapArray_BSTTuple_bhkNPCollisionObject_bhkNPCollisionObject_dtor {
-struct BSTTupleBhkNPCollisionObjectBhkNPCollisionObject;  // BSTTuple<bhkNPCollisionObject*,bhkNPCollisionObject*>
-class ScrapHeap;
-
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-
-// BSTArray<BSTTuple<bhkNPCollisionObject*,bhkNPCollisionObject*>, BSScrapArrayAllocator>
-struct BSTTupleBhkNPCollisionObjectBhkNPCollisionObjectArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    void BSScrapArray_BSTTuple_bhkNPCollisionObject_bhkNPCollisionObject_dtor();  // BSScrapArray::~BSScrapArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructor.
-void BSTTupleBhkNPCollisionObjectBhkNPCollisionObjectArrayScrap::BSScrapArray_BSTTuple_bhkNPCollisionObject_bhkNPCollisionObject_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-}
-}   // namespace ns_BSScrapArray_BSTTuple_bhkNPCollisionObject_bhkNPCollisionObject_dtor
-
-// @f4 0x140426350
-namespace ns_BSScrapArray_ColObjSaveLoad_dtor {
-struct Anonymous_namespace_ColObjSaveLoad;  // `anonymous_namespace'::ColObjSaveLoad
-class ScrapHeap;
-
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-
-// BSTArray<`anonymous_namespace'::ColObjSaveLoad, BSScrapArrayAllocator>
-struct Anonymous_namespace_ColObjSaveLoadArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    void BSScrapArray_ColObjSaveLoad_dtor();  // BSScrapArray::~BSScrapArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructor.
-void Anonymous_namespace_ColObjSaveLoadArrayScrap::BSScrapArray_ColObjSaveLoad_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-}
-}   // namespace ns_BSScrapArray_ColObjSaveLoad_dtor
-
-// @f4 0x140426380
-namespace ns_BSScrapArray_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_dtor {
-struct BSPointerHandleActorBSUntypedPointerHandle215;  // BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>
-class ScrapHeap;
-
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-
-// BSTArray<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>, BSScrapArrayAllocator>
-struct BSPointerHandleActorBSUntypedPointerHandle215ArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    void BSScrapArray_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_dtor();  // BSScrapArray::~BSScrapArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructor.
-void BSPointerHandleActorBSUntypedPointerHandle215ArrayScrap::BSScrapArray_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-}
-}   // namespace ns_BSScrapArray_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_dtor
-
-// @f4 0x1404263b0
-namespace ns_BSScrapArray_dtor_TESObjectREFR {
-void BSTArray_Clear_TESObjectREFR_4(void*, unsigned char);
-void BSTArrayBase_dtor(void*);
-
-void BSScrapArray_dtor_TESObjectREFR(void* apArg1)
-{
-    BSTArray_Clear_TESObjectREFR_4(apArg1, 1);
-    BSTArrayBase_dtor(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) + 0x18));
-}
-}   // namespace ns_BSScrapArray_dtor_TESObjectREFR
-
-// @f4 0x140426410
-namespace ns_BSTArray_dtor_TESObjectREFR {
-struct BSTEventSinkActorValueEvents_ActorValueChangedEvent;  // BSTEventSink<ActorValueEvents::ActorValueChangedEvent>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<ActorValueEvents::ActorValueChangedEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkActorValueEvents_ActorValueChangedEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_TESObjectREFR();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkActorValueEvents_ActorValueChangedEventPtrArray::BSTArray_dtor_TESObjectREFR()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_dtor_TESObjectREFR
-
-// @f4 0x140426450
-namespace ns_BSTArray_BSTEventSink_Activation_Event_BSTArrayHeapAllocator_dtor {
-struct BSTEventSinkActivation_Event;  // BSTEventSink<Activation::Event>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<Activation::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkActivation_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSTEventSink_Activation_Event_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkActivation_EventPtrArray::BSTArray_BSTEventSink_Activation_Event_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BSTEventSink_Activation_Event_BSTArrayHeapAllocator_dtor
-
-// @f4 0x140426490
-namespace ns_BSTArray_BSTEventSource_BSAnimationGraphEvent_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_BSTEventSource_BSAnimationGraphEvent_BSScrapArrayAllocator_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSTArray_BSTEventSource_BSAnimationGraphEvent_BSScrapArrayAllocator_dtor()
-{
-    if (data) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSTArray_BSTEventSource_BSAnimationGraphEvent_BSScrapArrayAllocator_dtor
-
-// @f4 0x1404264c0
-namespace ns_BSTArray_NiAVObject_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_NiAVObject_BSScrapArrayAllocator_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSTArray_NiAVObject_BSScrapArrayAllocator_dtor()
-{
-    if (data) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSTArray_NiAVObject_BSScrapArrayAllocator_dtor
-
-// @f4 0x1404264f0
-namespace ns_BSTArray_TBO_InstanceData_BSTSmallArrayHeapAllocator_512_dtor {
-// BSTArray_TBO_InstanceData_BSTSmallArrayHeapAllocator_512_dtor: the destructor body of a small array: frees its block and zeroes the count if it has one, then destroys the BSTArrayBase part (BSTArrayBase_dtor).
-// src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
-
-// The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
-struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
-    void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
-
-    uint32_t flags;  // 00
-    uint32_t unk04;  // 04
-    union {
-        void*    heap;   // 08
-        uint64_t local;  // 08, the start of the inline buffer
-    };
-    uint64_t buffer10;  // 10
-    uint64_t buffer18;  // 18
-    uint64_t buffer20;  // 20
-    uint64_t buffer28;  // 28
-    uint64_t buffer30;  // 30
-    uint64_t buffer38;  // 38
-    uint64_t buffer40;  // 40
-    uint64_t buffer48;  // 48
-    uint64_t buffer50;  // 50
-    uint64_t buffer58;  // 58
-    uint64_t buffer60;  // 60
-    uint64_t buffer68;  // 68
-    uint64_t buffer70;  // 70
-    uint64_t buffer78;  // 78
-    uint64_t buffer80;  // 80
-    uint64_t buffer88;  // 88
-    uint64_t buffer90;  // 90
-    uint64_t buffer98;  // 98
-    uint64_t bufferA0;  // A0
-    uint64_t bufferA8;  // A8
-    uint64_t bufferB0;  // B0
-    uint64_t bufferB8;  // B8
-    uint64_t bufferC0;  // C0
-    uint64_t bufferC8;  // C8
-    uint64_t bufferD0;  // D0
-    uint64_t bufferD8;  // D8
-    uint64_t bufferE0;  // E0
-    uint64_t bufferE8;  // E8
-    uint64_t bufferF0;  // F0
-    uint64_t bufferF8;  // F8
-    uint64_t buffer100;  // 100
-    uint64_t buffer108;  // 108
-    uint64_t buffer110;  // 110
-    uint64_t buffer118;  // 118
-    uint64_t buffer120;  // 120
-    uint64_t buffer128;  // 128
-    uint64_t buffer130;  // 130
-    uint64_t buffer138;  // 138
-    uint64_t buffer140;  // 140
-    uint64_t buffer148;  // 148
-    uint64_t buffer150;  // 150
-    uint64_t buffer158;  // 158
-    uint64_t buffer160;  // 160
-    uint64_t buffer168;  // 168
-    uint64_t buffer170;  // 170
-    uint64_t buffer178;  // 178
-    uint64_t buffer180;  // 180
-    uint64_t buffer188;  // 188
-    uint64_t buffer190;  // 190
-    uint64_t buffer198;  // 198
-    uint64_t buffer1A0;  // 1A0
-    uint64_t buffer1A8;  // 1A8
-    uint64_t buffer1B0;  // 1B0
-    uint64_t buffer1B8;  // 1B8
-    uint64_t buffer1C0;  // 1C0
-    uint64_t buffer1C8;  // 1C8
-    uint64_t buffer1D0;  // 1D0
-    uint64_t buffer1D8;  // 1D8
-    uint64_t buffer1E0;  // 1E0
-    uint64_t buffer1E8;  // 1E8
-    uint64_t buffer1F0;  // 1F0
-    uint64_t buffer1F8;  // 1F8
-    uint64_t buffer200;  // 200
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* a_base);  // BSTArrayBase's destructor
-
-struct SmallArray {
-    void BSTArray_TBO_InstanceData_BSTSmallArrayHeapAllocator_512_dtor();
-
-    SmallArrayAllocator allocator;  // 00
-    BSTArrayBase              base;       // 208
-};
-
-void SmallArray::BSTArray_TBO_InstanceData_BSTSmallArrayHeapAllocator_512_dtor()
-{
-    if (allocator.Data()) {
-        allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
-        base.size = 0;
-    }
-    BSTArrayBase_dtor(&base);
-}
-}   // namespace ns_BSTArray_TBO_InstanceData_BSTSmallArrayHeapAllocator_512_dtor
-
-// @f4 0x140426530
-namespace ns_BSTArray_TESBoundObject_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_TESBoundObject_BSScrapArrayAllocator_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSTArray_TESBoundObject_BSScrapArrayAllocator_dtor()
-{
-    if (data) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSTArray_TESBoundObject_BSScrapArrayAllocator_dtor
-
-// @f4 0x140426560
-namespace ns_BSTArray_dtor_TESObjectREFR_2 {
-struct BSTTupleTESBoundObjectTESObjectREFR_HandleOutfitItemsFunctor_SecondData;  // BSTTuple<TESBoundObject*,TESObjectREFR::HandleOutfitItemsFunctor::SecondData>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTTuple<TESBoundObject*,TESObjectREFR::HandleOutfitItemsFunctor::SecondData>, BSTArrayHeapAllocator>
-struct BSTTupleTESBoundObjectTESObjectREFR_HandleOutfitItemsFunctor_SecondDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_TESObjectREFR_2();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTTupleTESBoundObjectTESObjectREFR_HandleOutfitItemsFunctor_SecondDataArray::BSTArray_dtor_TESObjectREFR_2()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_dtor_TESObjectREFR_2
-
-// @f4 0x1404265a0
-namespace ns_BSTArray_dtor_TESObjectREFR_3 {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_dtor_TESObjectREFR_3();
-};
-
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSTArray_dtor_TESObjectREFR_3()
-{
-    if (data) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSTArray_dtor_TESObjectREFR_3
-
-// @f4 0x1404265d0
-namespace ns_BSTArray_ColObjSaveLoad_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_ColObjSaveLoad_BSScrapArrayAllocator_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSTArray_ColObjSaveLoad_BSScrapArrayAllocator_dtor()
-{
-    if (data) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSTArray_ColObjSaveLoad_BSScrapArrayAllocator_dtor
-
-// @f4 0x140426600
-namespace ns_BSTArray_dtor_TESObjectREFR_4 {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_dtor_TESObjectREFR_4();
-};
-
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSTArray_dtor_TESObjectREFR_4()
-{
-    if (data) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSTArray_dtor_TESObjectREFR_4
-
-// @f4 0x140426630
-namespace ns_BSTArray_dtor_TESObjectREFR_5 {
-void BSTArray_Clear_TESObjectREFR_4(void*, unsigned char);
-void BSTArrayBase_dtor(void*);
-
-void BSTArray_dtor_TESObjectREFR_5(void* apArg1)
-{
-    BSTArray_Clear_TESObjectREFR_4(apArg1, 1);
-    BSTArrayBase_dtor(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) + 0x18));
-}
-}   // namespace ns_BSTArray_dtor_TESObjectREFR_5
-
-// @f4 0x140426830
-namespace ns_BSTEventSource_ActorValueEvents_ActorValueChangedEvent_dtor {
-struct ActorValueEvents_ActorValueChangedEventSink;  // BSTEventSink<ActorValueEvents::ActorValueChangedEvent>
-
-// BSTArrayHeapAllocator: the heap block of a BSTArray.
-struct BSTArrayHeapAllocator {
-    void* data;
-    uint32_t capacity;
-
-    void Deallocate();  // BSTArrayHeapAllocator::Deallocate  // src: modding community (Buffout 4 PDB)
-    void BSTArrayHeapAllocator_dtor();  // BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-};
-
-// BSTArrayBase: the element count of a BSTArray.
-struct BSTArrayBase {
-    uint32_t size;
-
-    void BSTArrayBase_dtor();  // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-};
-
-// BSTArray<BSTEventSink<ActorValueEvents::ActorValueChangedEvent>*, BSTArrayHeapAllocator>
-struct ActorValueEvents_ActorValueChangedEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    // ~BSTArray: frees the block, then runs the base destructors.
-    void Destroy()
-    {
-        if (data) {
-            Deallocate();
-            size = 0;
-        }
-        BSTArrayBase_dtor();
-        BSTArrayHeapAllocator_dtor();
-    }
-};
-
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
-
-// BSTEventSource<ActorValueEvents::ActorValueChangedEvent>
-struct ActorValueEvents_ActorValueChangedEventSource {
-    BSSpinLock lock;
-    ActorValueEvents_ActorValueChangedEventSinkPtrArray sinks;
-    ActorValueEvents_ActorValueChangedEventSinkPtrArray pendingRegisters;
-    ActorValueEvents_ActorValueChangedEventSinkPtrArray pendingUnregisters;
-    bool notifying;
-
-    void BSTEventSource_ActorValueEvents_ActorValueChangedEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the three sink lists in reverse order of declaration.
-void ActorValueEvents_ActorValueChangedEventSource::BSTEventSource_ActorValueEvents_ActorValueChangedEvent_dtor()
-{
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
-}
-}   // namespace ns_BSTEventSource_ActorValueEvents_ActorValueChangedEvent_dtor
-
-// @f4 0x1404268d0
-namespace ns_BSTEventSource_Activation_Event_dtor {
-struct Activation_EventSink;  // BSTEventSink<Activation::Event>
-
-// BSTArrayHeapAllocator: the heap block of a BSTArray.
-struct BSTArrayHeapAllocator {
-    void* data;
-    uint32_t capacity;
-
-    void Deallocate();  // BSTArrayHeapAllocator::Deallocate  // src: modding community (Buffout 4 PDB)
-    void BSTArrayHeapAllocator_dtor();  // BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-};
-
-// BSTArrayBase: the element count of a BSTArray.
-struct BSTArrayBase {
-    uint32_t size;
-
-    void BSTArrayBase_dtor();  // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-};
-
-// BSTArray<BSTEventSink<Activation::Event>*, BSTArrayHeapAllocator>
-struct Activation_EventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    // ~BSTArray: frees the block, then runs the base destructors.
-    void Destroy()
-    {
-        if (data) {
-            Deallocate();
-            size = 0;
-        }
-        BSTArrayBase_dtor();
-        BSTArrayHeapAllocator_dtor();
-    }
-};
-
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
-
-// BSTEventSource<Activation::Event>
-struct Activation_EventSource {
-    BSSpinLock lock;
-    Activation_EventSinkPtrArray sinks;
-    Activation_EventSinkPtrArray pendingRegisters;
-    Activation_EventSinkPtrArray pendingUnregisters;
-    bool notifying;
-
-    void BSTEventSource_Activation_Event_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the three sink lists in reverse order of declaration.
-void Activation_EventSource::BSTEventSource_Activation_Event_dtor()
-{
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
-}
-}   // namespace ns_BSTEventSource_Activation_Event_dtor
-
-// @f4 0x1404269d0
-namespace ns_BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaScrapAlloc_32_dtor {
-extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
-extern "C" void BSTObjectArenaScrapAllocBase_dtor(void* q);
-
-struct Item {
-    uint8_t data[56];
-};
-
-struct Page {
-    Item items[32];
-    Page* next;
-};
-
-struct ChunkQueue {
-    uint64_t unk00;
-    Page* head;
-    Page** tailNext;
-    Page* tail;
-    Page* freeList;
-    Item* headPtr;
-    Item* curItem;
-    uint32_t count;
-
-    void PopFrontPage(Page* cur, Page* next) {
-        if (cur == tail) {
-            headPtr = NULL;
-            curItem = NULL;
-            tailNext = &head;
-            tail = NULL;
-        } else {
-            curItem = next->items;
-        }
-        BSTObjectArenaScrapAlloc_Deallocate(this, cur);
-        head = next;
-    }
-
-    ~ChunkQueue();
-};
-
-// Drains remaining 56-byte items and releases active and free-list pages.
-// src: reasoned name
-ChunkQueue::~ChunkQueue() {
-    while (count != 0) {
-        Page* cur = head;
-        ++curItem;
-        if (curItem >= &cur->items[32]) {
-            PopFrontPage(cur, cur->next);
-        }
-        --count;
-    }
-    while (head != NULL) {
-        PopFrontPage(head, head->next);
-    }
-    tail = NULL;
-    headPtr = NULL;
-    curItem = NULL;
-    tailNext = &head;
-    while (freeList != NULL) {
-        Page* next = freeList->next;
-        BSTObjectArenaScrapAlloc_Deallocate(this, freeList);
-        freeList = next;
-    }
-    BSTObjectArenaScrapAllocBase_dtor(this);
-}
-}   // namespace ns_BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaScrapAlloc_32_dtor
-
-// @f4 0x140426b10
-namespace ns_BSTScatterTableBase_dtor_TESObjectREFR {
-extern "C" {
-void BSTScatterTableKernel_NoOpFunctor_u_short_bool(void* entry, void* val);
-void MemoryManager_UpdateInitState(void* a, void* b);
-void MemoryManager_Deallocate(void* a, void* b, uint64_t c);
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint32_t MemoryManager_Instance_cbuffer;
-}
-
-void BSTScatterTableBase_dtor_TESObjectREFR(uint8_t* self)
-{
-    uint8_t* entries = *reinterpret_cast<uint8_t**>(self + 0x20);
-    if (entries) {
-        uint32_t count = *reinterpret_cast<uint32_t*>(self + 4);
-        while (count) {
-            --count;
-            if (*reinterpret_cast<void**>(entries + 8)) {
-                BSTScatterTableKernel_NoOpFunctor_u_short_bool(entries, entries + 2);
-                *reinterpret_cast<void**>(entries + 8) = nullptr;
-            }
-            entries += 16;
-        }
-        void* buf = *reinterpret_cast<void**>(self + 0x20);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, buf, 0);
-        *reinterpret_cast<uint64_t*>(self + 4) = 0;
-        *reinterpret_cast<void**>(self + 0x20) = nullptr;
-        *reinterpret_cast<uint32_t*>(self + 0xc) = 0;
-    } else {
-        *reinterpret_cast<uint64_t*>(self + 4) = 0;
-        *reinterpret_cast<uint32_t*>(self + 0xc) = 0;
-    }
-}
-}   // namespace ns_BSTScatterTableBase_dtor_TESObjectREFR
-
-// @f4 0x140426bf0
-namespace ns_BSTScatterTableDefaultKVStorage_dtor_TESObjectREFR {
-extern "C" int32_t MemoryManager_Instance_uiinitFence;
-extern "C" int32_t MemoryManager_Instance_cbuffer;
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-
-struct BSTScatterTableDefaultKVStorage_dtor_TESObjectREFR_Struct
-{
-    uint64_t unk00;
-    long* refCount;
-};
-
-extern "C" void BSTScatterTableDefaultKVStorage_dtor_TESObjectREFR(BSTScatterTableDefaultKVStorage_dtor_TESObjectREFR_Struct* self)
-{
-    long* refCount = self->refCount;
-    if (refCount != nullptr)
-    {
-        if (_InterlockedDecrement(refCount) == 0)
-        {
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, refCount, false);
-        }
-    }
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_dtor_TESObjectREFR
-
-// @f4 0x140426c50
-namespace ns_BSTScatterTableEntry_dtor_TESObjectREFR {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-// Reference-counted block whose count is the first word.
-struct RefCountedBlock {
-    long refCount;
-};
-
-// Holder of one reference: the counted block at offset 8 and a second pointer at offset 0x10.
-struct ReferenceHolder {
-    uint64_t field_0;
-    RefCountedBlock* block;
-    void* field_10;
-};
-
-// Drops the holder's reference and clears the holder's second pointer. The block is freed when its count reaches zero.
-void BSTScatterTableEntry_dtor_TESObjectREFR(ReferenceHolder* holder)
-{
-    RefCountedBlock* block = holder->block;
-    holder->field_10 = nullptr;
-    if (block != nullptr && _InterlockedDecrement(&block->refCount) == 0)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, 0);
-    }
-}
-}   // namespace ns_BSTScatterTableEntry_dtor_TESObjectREFR
-
-// @f4 0x140426ce0
-namespace ns_BSTScatterTableKernel_dtor_TESObjectREFR {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_dtor_TESObjectREFR()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_dtor_TESObjectREFR
-
-// @f4 0x140426cf0
-namespace ns_BSTSmallArray_TBO_InstanceData_64_dtor {
-// BSTSmallArray_TBO_InstanceData_64_dtor: the destructor body of a small array: frees its block and zeroes the count if it has one, then destroys the BSTArrayBase part (BSTArrayBase_dtor).
-// src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
-
-// The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
-struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
-    void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
-
-    uint32_t flags;  // 00
-    uint32_t unk04;  // 04
-    union {
-        void*    heap;   // 08
-        uint64_t local;  // 08, the start of the inline buffer
-    };
-    uint64_t buffer10;  // 10
-    uint64_t buffer18;  // 18
-    uint64_t buffer20;  // 20
-    uint64_t buffer28;  // 28
-    uint64_t buffer30;  // 30
-    uint64_t buffer38;  // 38
-    uint64_t buffer40;  // 40
-    uint64_t buffer48;  // 48
-    uint64_t buffer50;  // 50
-    uint64_t buffer58;  // 58
-    uint64_t buffer60;  // 60
-    uint64_t buffer68;  // 68
-    uint64_t buffer70;  // 70
-    uint64_t buffer78;  // 78
-    uint64_t buffer80;  // 80
-    uint64_t buffer88;  // 88
-    uint64_t buffer90;  // 90
-    uint64_t buffer98;  // 98
-    uint64_t bufferA0;  // A0
-    uint64_t bufferA8;  // A8
-    uint64_t bufferB0;  // B0
-    uint64_t bufferB8;  // B8
-    uint64_t bufferC0;  // C0
-    uint64_t bufferC8;  // C8
-    uint64_t bufferD0;  // D0
-    uint64_t bufferD8;  // D8
-    uint64_t bufferE0;  // E0
-    uint64_t bufferE8;  // E8
-    uint64_t bufferF0;  // F0
-    uint64_t bufferF8;  // F8
-    uint64_t buffer100;  // 100
-    uint64_t buffer108;  // 108
-    uint64_t buffer110;  // 110
-    uint64_t buffer118;  // 118
-    uint64_t buffer120;  // 120
-    uint64_t buffer128;  // 128
-    uint64_t buffer130;  // 130
-    uint64_t buffer138;  // 138
-    uint64_t buffer140;  // 140
-    uint64_t buffer148;  // 148
-    uint64_t buffer150;  // 150
-    uint64_t buffer158;  // 158
-    uint64_t buffer160;  // 160
-    uint64_t buffer168;  // 168
-    uint64_t buffer170;  // 170
-    uint64_t buffer178;  // 178
-    uint64_t buffer180;  // 180
-    uint64_t buffer188;  // 188
-    uint64_t buffer190;  // 190
-    uint64_t buffer198;  // 198
-    uint64_t buffer1A0;  // 1A0
-    uint64_t buffer1A8;  // 1A8
-    uint64_t buffer1B0;  // 1B0
-    uint64_t buffer1B8;  // 1B8
-    uint64_t buffer1C0;  // 1C0
-    uint64_t buffer1C8;  // 1C8
-    uint64_t buffer1D0;  // 1D0
-    uint64_t buffer1D8;  // 1D8
-    uint64_t buffer1E0;  // 1E0
-    uint64_t buffer1E8;  // 1E8
-    uint64_t buffer1F0;  // 1F0
-    uint64_t buffer1F8;  // 1F8
-    uint64_t buffer200;  // 200
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* a_base);  // BSTArrayBase's destructor
-
-struct SmallArray {
-    void BSTSmallArray_TBO_InstanceData_64_dtor();
-
-    SmallArrayAllocator allocator;  // 00
-    BSTArrayBase              base;       // 208
-};
-
-void SmallArray::BSTSmallArray_TBO_InstanceData_64_dtor()
-{
-    if (allocator.Data()) {
-        allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
-        base.size = 0;
-    }
-    BSTArrayBase_dtor(&base);
-}
-}   // namespace ns_BSTSmallArray_TBO_InstanceData_64_dtor
-
-// @f4 0x140426d30
-namespace ns_BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCount_dtor_TESObjectREFR {
-// Allocator instance used for the block and the lock word that guards it.
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-// Intrusive reference count of the block released below.
-struct RefCountedBlock
-{
-    volatile long refCount;
-};
-
-void ExtraDataList_dtor(RefCountedBlock* object);
-void MemoryManager_UpdateInitState(void* allocator, int* lockState);
-void MemoryManager_Deallocate(void* allocator, void* object, bool aligned);
-
-// Drops the count of the held block; the last owner runs its finaliser and
-// hands the block to the default allocator.
-void BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCount_dtor_TESObjectREFR(RefCountedBlock** slot)
-{
-    RefCountedBlock* object = *slot;
-    if (object == nullptr)
-        return;
-
-    if (_InterlockedDecrement(&object->refCount) != 0)
-        return;
-
-    ExtraDataList_dtor(object);
-
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
-}
-}   // namespace ns_BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCount_dtor_TESObjectREFR
-
-// @f4 0x140426d90
-namespace ns_BSTSmartPointer_dtor_TESObjectREFR {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-
-extern "C" void MemoryManager_UpdateInitState(void* buffer, unsigned* fence);   // MemoryManager::UpdateInitState  // src: PDB 1.10.155
-extern "C" void MemoryManager_Deallocate(void* buffer, void* object, bool release); // MemoryManager::Deallocate  // src: PDB 1.10.155
-
-// BSTSmartPointer<RefrAudioUtils::RefrLoopingSoundEntry,BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer  // src: PDB 1.10.155
-void BSTSmartPointer_dtor_TESObjectREFR(long** smartPtr)
-{
-    long* pPtr = *smartPtr;                 // intrusive ref count lives at the start of the pointed-to object
-    if (pPtr != nullptr && _InterlockedDecrement(pPtr) == 0)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pPtr, false);
-    }
-}
-}   // namespace ns_BSTSmartPointer_dtor_TESObjectREFR
-
-// @f4 0x140426e30
-namespace ns_NiTMap_dtor_TESObjectREFR {
-// NiTMap<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>> (Gamebryo hash map; hash table at +0x10).  src: RTTI
-struct NiTMap_140426e30 {
-    const void* const* vtable;
-    uint32_t m_uiHashSize;
-    void** m_ppkHashTable;
-};
-
-// vtables of NiTMap and of its NiTMapBase (src: RTTI)
-extern const void* const NiTMap_vftable_2[];
-extern const void* const NiTMapBase_vftable_3[];
-// RemoveAll of this map type
-void NiTMapBase_RemoveAll_TESObjectREFR(NiTMap_140426e30* map);
-// NiFree
-void NiFree_void(void* memory);
-
-// src: RTTI: destructor of NiTMap<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>> (NiTMapBase destructor inlined)
-void DestroyNiTMap(NiTMap_140426e30* map)
-{
-    map->vtable = NiTMap_vftable_2;
-    NiTMapBase_RemoveAll_TESObjectREFR(map);
-    map->vtable = NiTMapBase_vftable_3;
-    NiTMapBase_RemoveAll_TESObjectREFR(map);
-    NiFree_void(map->m_ppkHashTable);
-}
-}   // namespace ns_NiTMap_dtor_TESObjectREFR
-
-// @f4 0x140426e70
-namespace ns_NiTMapBase_dtor_TESObjectREFR {
-uint64_t NiTMapBase_RemoveAll_TESObjectREFR();
-uint64_t NiFree_void(uint64_t);
-
-extern unsigned char NiTMapBase_vftable_3[];
-
-uint64_t NiTMapBase_dtor_TESObjectREFR(uint64_t arg1)
-{
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(NiTMapBase_vftable_3);
-    NiTMapBase_RemoveAll_TESObjectREFR();
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
-    return NiFree_void(value3);
-}
-}   // namespace ns_NiTMapBase_dtor_TESObjectREFR
-
-// @f4 0x140426ed0
-namespace ns_BSAnimationGraphEvent_dtor {
-// Reference slot released by the shared ref-counted release routine.
-struct RefSlot
-{
-    void* pointer;   // +0x00
-};
-
-// Object holding two released slots at +0x08 and +0x10.
-struct RefSlotHolder
-{
-    void*   unk00;    // +0x00
-    RefSlot first;    // +0x08
-    RefSlot second;   // +0x10
-};
-
-void BSFixedString_dtor(RefSlot* slot);
-
-// Releases both held references, the second one in tail position.
-void BSAnimationGraphEvent_dtor(RefSlotHolder* self)
-{
-    BSFixedString_dtor(&self->second);
-    return BSFixedString_dtor(&self->first);
-}
-}   // namespace ns_BSAnimationGraphEvent_dtor
-
-// @f4 0x140426f10
-namespace ns_BSTextureExtra_dtor {
-class NiRefObject
-{
+class TESContainer : public BaseFormComponent {
 public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-	volatile long m_uiRefCount;
+    ContainerObject** pContainerObjectA; // +0x08
+    uint32_t uiNumContainerObjects;      // +0x10
 };
-struct Object
-{
-	char pad00[0x18];
-	NiRefObject* p18;
+
+// TESForm::GetFormComponent (not in the shared symbol map yet)
+BaseFormComponent* TESForm_GetFormComponent_2(const TESForm* apForm, uint32_t auiComponentType);
+
+class TESBoundObject : public TESForm {
+public:
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint64_t unk38;
+    uint64_t unk40;
+    uint64_t unk48;
+    uint64_t unk50;
+    uint64_t unk58;
+    uint64_t unk60;
+    uint64_t unk68;
+    uint64_t unk70;
+    uint64_t unk78;
+    uint64_t unk80;
+    uint64_t unk88;
+    uint64_t unk90;
+    uint64_t unk98;
+    uint64_t unka0;
+    uint64_t unka8;
+    uint64_t unkb0;
+    uint64_t unkb8;
+    uint64_t unkc0;
+    uint64_t unkc8;
+    uint64_t unkd0;
+    uint64_t unkd8;
+    uint64_t unke0;
+    uint64_t unke8;
+    uint64_t unkf0;
+    uint64_t unkf8;
+    uint64_t unk100;
+    uint64_t unk108;
+    uint64_t unk110;
+    uint64_t unk118;
+    uint64_t unk120;
+    uint64_t unk128;
+    uint64_t unk130;
+    uint64_t unk138;
+    uint64_t unk140;
+    uint64_t unk148;
+    uint64_t unk150;
+    uint64_t unk158;
+    uint64_t unk160;
+    uint64_t unk168;
+    uint64_t unk170;
+    uint64_t unk178;
+    uint64_t unk180;
+    uint64_t unk188;
+    uint64_t unk190;
+    uint64_t unk198;
+    uint64_t unk1a0;
+    uint64_t unk1a8;
+    uint64_t unk1b0;
+    uint64_t unk1b8;
+    uint64_t unk1c0;
+    uint64_t unk1c8;
+    uint64_t unk1d0;
+    uint64_t unk1d8;
+    uint64_t unk1e0;
+    uint64_t unk1e8;
+    uint64_t unk1f0;
+    void* pTemplateData;      // +0x1f8 (weapon/armor object template)
 };
-void NiExtraData_dtor(Object* apThis);
 
-void BSTextureExtra_dtor(Object* apThis)
-{
-	if (NiRefObject* p18 = apThis->p18)
-	{
-		if (_InterlockedDecrement(&p18->m_uiRefCount) == 0)
-			p18->DeleteThis();
-	}
-	NiExtraData_dtor(apThis);
-}
-}   // namespace ns_BSTextureExtra_dtor
+struct TBO_InstanceData_Keywords {
+    void* vtbl;               // +0x00
+    void* pad08;              // +0x08
+    uint32_t uiNumKeywords;   // +0x10
+};
 
-// @f4 0x140426f80
-namespace ns_CurrentPlaneCollector_dtor {
-extern "C" void BSScrapArrayAllocator_Deallocate(void* self);
-extern "C" void BSTArrayBase_dtor(void* self);
+class TBO_InstanceData {
+public:
+    void* vtbl;                         // +0x00
+    void* pad08;                        // +0x08
+    TBO_InstanceData_Keywords* pKeywordData; // +0x10
+};
 
-struct CurrentPlaneCollector_dtor_Struct {
-    uint64_t unk00;
-    uint64_t unk08;
+class ExtraDataList {
+public:
+    TBO_InstanceData* GetInstanceData() const;
+    class TESObjectREFR* GetLinkedRef(BGSKeyword* apKeyword, bool abAllowSelf) const;
+};
+
+template <class T, class RefCount>
+class BSTSmartPointer {
+public:
+    T* operator->() const { return pObject; }
+    T* pObject;
+};
+struct BSTSmartPointerIntrusiveRefCount;
+
+enum CELL_STATE {
+    CS_NOT_LOADED = 0
+};
+
+class TESObjectCELL {
+public:
+    uint64_t unk0;
+    uint64_t unk8;
     uint64_t unk10;
-    uint32_t unk18;
-    uint32_t unk1c;
-    void* unk20;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint64_t unk38;
+    uint32_t unk40;
+    CELL_STATE GetCellState() const { return (CELL_STATE)cCellState; }
+
+    uint8_t cCellState;   // +0x44
 };
 
-extern "C" void CurrentPlaneCollector_dtor(CurrentPlaneCollector_dtor_Struct* self)
+__declspec(align(16)) struct NiPoint3A { float x, y, z, w; };
+
+struct OBJ_REFR {
+    NiPoint3A Angle;               // +0x00
+    NiPoint3A Location;            // +0x10
+    TESBoundObject* pObjectReference; // +0x20
+};
+
+class TESObjectREFR : public TESForm {
+public:
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13();
+    virtual void Unk_14();
+    virtual void Unk_15();
+    virtual void Unk_16();
+    virtual void Unk_17();
+    virtual void Unk_18();
+    virtual void Unk_19();
+    virtual void Unk_1A();
+    virtual void Unk_1B();
+    virtual void Unk_1C();
+    virtual void Unk_1D();
+    virtual void Unk_1E();
+    virtual void Unk_1F();
+    virtual void Unk_20();
+    virtual void Unk_21();
+    virtual void Unk_22();
+    virtual void Unk_23();
+    virtual void Unk_24();
+    virtual void Unk_25();
+    virtual void Unk_26();
+    virtual void Unk_27();
+    virtual void Unk_28();
+    virtual void Unk_29();
+    virtual void Unk_2A();
+    virtual void Unk_2B();
+    virtual void Unk_2C();
+    virtual void Unk_2D();
+    virtual void Unk_2E();
+    virtual void Unk_2F();
+    virtual void Unk_30();
+    virtual void Unk_31();
+    virtual void Unk_32();
+    virtual void Unk_33();
+    virtual void Unk_34();
+    virtual void Unk_35();
+    virtual void Unk_36();
+    virtual void Unk_37();
+    virtual void Unk_38();
+    virtual void Unk_39();
+    virtual void Unk_3A();
+    virtual void Unk_3B();
+    virtual void Unk_3C();
+    virtual void Unk_3D();
+    virtual void Unk_3E();
+    virtual void Unk_3F();
+    virtual void Unk_40();
+    virtual void Unk_41();
+    virtual void Unk_42();
+    virtual void Unk_43();
+    virtual void Unk_44();
+    virtual void Unk_45();
+    virtual void Unk_46();
+    virtual void Unk_47();
+    virtual void Unk_48();
+    virtual void Unk_49();
+    virtual void Unk_4A();
+    virtual void Unk_4B();
+    virtual void Unk_4C();
+    virtual void Unk_4D();
+    virtual void Unk_4E();
+    virtual void Unk_4F();
+    virtual void Unk_50();
+    virtual void Unk_51();
+    virtual void Unk_52();
+    virtual void Unk_53();
+    virtual void Unk_54();
+    virtual void Unk_55();
+    virtual void Unk_56();
+    virtual void Unk_57();
+    virtual void Unk_58();
+    virtual void Unk_59();
+    virtual void Unk_5A();
+    virtual void Unk_5B();
+    virtual void Unk_5C();
+    virtual void Unk_5D();
+    virtual void Unk_5E();
+    virtual void Unk_5F();
+    virtual void Unk_60();
+    virtual void Unk_61();
+    virtual void Unk_62();
+    virtual void Unk_63();
+    virtual void Unk_64();
+    virtual void Unk_65();
+    virtual void Unk_66();
+    virtual void Unk_67();
+    virtual void Unk_68();
+    virtual void Unk_69();
+    virtual void Unk_6A();
+    virtual void Unk_6B();
+    virtual void Unk_6C();
+    virtual void Unk_6D();
+    virtual void Unk_6E();
+    virtual void Unk_6F();
+    virtual void Unk_70();
+    virtual void Unk_71();
+    virtual void Unk_72();
+    virtual void Unk_73();
+    virtual void Unk_74();
+    virtual void Unk_75();
+    virtual void Unk_76();
+    virtual void Unk_77();
+    virtual void Unk_78();
+    virtual void Unk_79();
+    virtual void Unk_7A();
+    virtual void Unk_7B();
+    virtual void Unk_7C();
+    virtual void Unk_7D();
+    virtual void Unk_7E();
+    virtual void Unk_7F();
+    virtual void Unk_80();
+    virtual void Unk_81();
+    virtual void Unk_82();
+    virtual void Unk_83();
+    virtual void Unk_84();
+    virtual void Unk_85();
+    virtual void Unk_86();
+    virtual void Unk_87();
+    virtual void Unk_88();
+    virtual void Unk_89();
+    virtual void Unk_8A();
+    virtual void Unk_8B();
+    virtual void Unk_8C();
+    virtual void Unk_8D();
+    virtual void Unk_8E();
+    virtual void Unk_8F();
+    virtual void Unk_90();
+    virtual void Unk_91();
+    virtual void Unk_92();
+    virtual void Unk_93();
+    virtual void Unk_94();
+    virtual void Unk_95();
+    virtual void Unk_96();
+    virtual void Unk_97();
+    virtual void Unk_98();
+    virtual void Unk_99();
+    virtual void Unk_9A();
+    virtual void Unk_9B();
+    virtual void Unk_9C();
+    virtual void Unk_9D();
+    virtual void Unk_9E();
+    virtual void Unk_9F();
+    virtual void Unk_A0();
+    virtual void Unk_A1();
+    virtual void Unk_A2();
+    virtual void Unk_A3();
+    virtual void Unk_A4();
+    virtual void Unk_A5();
+    virtual void Unk_A6();
+    virtual void ResetInventory(TESContainer* apContainer); // slot 0xa7
+
+    bool InitInventoryIfRequired(bool abIgnoreContainerExtraData);
+    void RemoveAllOutfitItems();
+    void InitLeveledItems();
+    void InitFromContainerExtra();
+    void InitScripts();
+    uint32_t GetKeywordItemCount(const BGSKeyword* apKeyword, ENUM_FORM_ID aeType, bool abIncludeEquipped, BSScrapArray<TESForm*>* apList) const;
+
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint64_t unk38;
+    uint64_t unk40;
+    uint64_t unk48;
+    uint64_t unk50;
+    uint64_t unk58;
+    uint64_t unk60;
+    uint64_t unk68;
+    uint64_t unk70;
+    uint64_t unk78;
+    uint64_t unk80;
+    uint64_t unk88;
+    uint64_t unk90;
+    uint64_t unk98;
+    uint64_t unka0;
+    uint64_t unka8;
+    uint64_t unkb0;
+    TESObjectCELL* pParentCell;    // +0xb8
+    OBJ_REFR data;                 // +0xc0
+    LOADED_REF_DATA* pLoadedData;  // +0xf0
+    BGSInventoryList* pInventoryList; // +0xf8
+    BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> spExtraList; // +0x100
+    uint16_t usRefScale;  // +0x108
+    uint8_t eModelState;  // +0x10a
+    bool bPredestroyed;   // +0x10b
+};
+
+class Actor : public TESObjectREFR {
+public:
+    TESNPC* GetNPC() const;
+
+    uint64_t unk110;
+    uint64_t unk118;
+    uint64_t unk120;
+    uint64_t unk128;
+    uint64_t unk130;
+    uint64_t unk138;
+    uint64_t unk140;
+    uint64_t unk148;
+    uint64_t unk150;
+    uint64_t unk158;
+    uint64_t unk160;
+    uint64_t unk168;
+    uint64_t unk170;
+    uint64_t unk178;
+    uint64_t unk180;
+    uint64_t unk188;
+    uint64_t unk190;
+    uint64_t unk198;
+    uint64_t unk1a0;
+    uint64_t unk1a8;
+    uint64_t unk1b0;
+    uint64_t unk1b8;
+    uint64_t unk1c0;
+    uint64_t unk1c8;
+    uint64_t unk1d0;
+    uint64_t unk1d8;
+    uint64_t unk1e0;
+    uint64_t unk1e8;
+    uint64_t unk1f0;
+    uint64_t unk1f8;
+    uint64_t unk200;
+    uint64_t unk208;
+    uint64_t unk210;
+    uint64_t unk218;
+    uint64_t unk220;
+    uint64_t unk228;
+    uint64_t unk230;
+    uint64_t unk238;
+    uint64_t unk240;
+    uint64_t unk248;
+    uint64_t unk250;
+    uint64_t unk258;
+    uint64_t unk260;
+    uint64_t unk268;
+    uint64_t unk270;
+    uint64_t unk278;
+    uint64_t unk280;
+    uint64_t unk288;
+    uint64_t unk290;
+    uint64_t unk298;
+    uint64_t unk2a0;
+    uint64_t unk2a8;
+    uint64_t unk2b0;
+    uint64_t unk2b8;
+    uint64_t unk2c0;
+    uint64_t unk2c8;
+    uint64_t unk2d0;
+    uint64_t unk2d8;
+    uint64_t unk2e0;
+    uint64_t unk2e8;
+    uint64_t unk2f0;
+    uint64_t unk2f8;
+    uint64_t unk300;
+    uint64_t unk308;
+    uint64_t unk310;
+    uint64_t unk318;
+    uint64_t unk320;
+    uint64_t unk328;
+    uint64_t unk330;
+    uint64_t unk338;
+    uint64_t unk340;
+    uint64_t unk348;
+    uint64_t unk350;
+    uint64_t unk358;
+    uint64_t unk360;
+    uint64_t unk368;
+    uint64_t unk370;
+    uint64_t unk378;
+    uint64_t unk380;
+    uint64_t unk388;
+    uint64_t unk390;
+    uint64_t unk398;
+    uint64_t unk3a0;
+    uint64_t unk3a8;
+    uint64_t unk3b0;
+    uint64_t unk3b8;
+    uint64_t unk3c0;
+    uint64_t unk3c8;
+    uint64_t unk3d0;
+    uint64_t unk3d8;
+    uint64_t unk3e0;
+    uint64_t unk3e8;
+    uint64_t unk3f0;
+    uint64_t unk3f8;
+    uint64_t unk400;
+    uint64_t unk408;
+    uint64_t unk410;
+    uint64_t unk418;
+    uint64_t unk420;
+    uint64_t unk428;
+    uint64_t unk430;
+    uint64_t unk438;
+    bool GetBoolBit12() const { return (uiBoolBits >> 12) & 1; }
+
+    uint32_t uiBoolBits;  // +0x440
+};
+
+class TESNPC {
+public:
+    uint64_t unk0;
+    uint64_t unk8;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint64_t unk38;
+    uint64_t unk40;
+    uint64_t unk48;
+    uint64_t unk50;
+    uint64_t unk58;
+    uint64_t unk60;
+    uint64_t unk68;
+    uint64_t unk70;
+    uint64_t unk78;
+    uint64_t unk80;
+    uint64_t unk88;
+    uint64_t unk90;
+    uint64_t unk98;
+    uint64_t unka0;
+    uint64_t unka8;
+    uint64_t unkb0;
+    uint64_t unkb8;
+    uint64_t unkc0;
+    uint64_t unkc8;
+    uint64_t unkd0;
+    uint64_t unkd8;
+    uint64_t unke0;
+    uint64_t unke8;
+    uint64_t unkf0;
+    uint64_t unkf8;
+    uint64_t unk100;
+    uint64_t unk108;
+    uint64_t unk110;
+    uint64_t unk118;
+    uint64_t unk120;
+    uint64_t unk128;
+    uint64_t unk130;
+    uint64_t unk138;
+    uint64_t unk140;
+    uint64_t unk148;
+    uint64_t unk150;
+    uint64_t unk158;
+    uint64_t unk160;
+    uint64_t unk168;
+    uint64_t unk170;
+    uint64_t unk178;
+    uint64_t unk180;
+    uint64_t unk188;
+    uint64_t unk190;
+    uint64_t unk198;
+    uint64_t unk1a0;
+    uint64_t unk1a8;
+    uint64_t unk1b0;
+    uint64_t unk1b8;
+    uint64_t unk1c0;
+    uint64_t unk1c8;
+    uint64_t unk1d0;
+    uint64_t unk1d8;
+    uint64_t unk1e0;
+    uint64_t unk1e8;
+    uint64_t unk1f0;
+    uint64_t unk1f8;
+    uint64_t unk200;
+    uint64_t unk208;
+    uint64_t unk210;
+    uint64_t unk218;
+    uint64_t unk220;
+    uint64_t unk228;
+    uint64_t unk230;
+    uint64_t unk238;
+    uint64_t unk240;
+    uint64_t unk248;
+    uint64_t unk250;
+    uint64_t unk258;
+    uint64_t unk260;
+    uint64_t unk268;
+    uint64_t unk270;
+    uint64_t unk278;
+    uint64_t unk280;
+    uint64_t unk288;
+    uint64_t unk290;
+    uint64_t unk298;
+    uint64_t unk2a0;
+    void* pPowerArmorFurniture; // +0x2a8
+};
+
+// PowerArmor::GetFrameKeyword and PowerArmor::GetBatteryKeyword (not in the shared symbol map yet)
+BGSKeyword* PowerArmor_GetFrameKeyword();
+BGSKeyword* PowerArmor_GetLinkedFurnitureKeyword();
+
+namespace PowerArmor {
+    void SwitchToPowerArmor(Actor& arActor, TESObjectREFR* apFurniture, bool abAnimate);
+}
+
+// src: PC_PDB_2019 0x1403fd7c0
+bool TESObjectREFR::InitInventoryIfRequired(bool abIgnoreContainerExtraData)
 {
-    void* ref = self->unk20;
-    if (ref != nullptr) {
-        long* counter = reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8);
-        if (_InterlockedDecrement(counter) == 0) {
-            void** vtable = *reinterpret_cast<void***>(ref);
-            reinterpret_cast<void(*)(void*)>(vtable[1])(ref);
+    bool bInit = false;
+    TESContainer* pContainer = 0;
+    if (data.pObjectReference)
+        pContainer = (TESContainer*)TESForm_GetFormComponent_2(data.pObjectReference, 0x544e4343);
+    Actor* pActor = cFormType == 0x41 ? (Actor*)this : 0;
+    if (pContainer) {
+        ContainerObject** pEntries = pContainer->pContainerObjectA;
+        uint32_t uiCount = pContainer->uiNumContainerObjects;
+        // A qualifying entry ends the scan by moving the index past the end.
+        for (uint32_t i = 0; i < uiCount; ++i) {
+            ContainerObject* pEntry = pEntries[i];
+            if (pEntry && pEntry->pObj) {
+                BGSKeywordForm* pKeywords;
+                if (pEntry->pObj->cFormType == 0x38) {
+                    bInit = true;
+                    i = uiCount;
+                } else if ((pKeywords = (BGSKeywordForm*)TESForm_GetFormComponent_2(pEntry->pObj, 0x544a424f)) != 0 && pKeywords->uiNumKeywords) {
+                    bInit = true;
+                    i = uiCount;
+                } else if (!bInit && pEntry->pObj->cFormType == 0x2b) {
+                    bInit = pEntry->pObj->pTemplateData != 0;
+                }
+            }
+        }
+
+        if (pActor) {
+            if (!pActor->GetBoolBit12()) {
+                RemoveAllOutfitItems();
+                bool bAttached = false;
+                if (pParentCell) {
+                    switch (pParentCell->GetCellState()) {
+                    case 2: case 3: case 4: case 7: case 8:
+                        bAttached = true;
+                        break;
+                    }
+                }
+                if (bAttached) {
+                    bInit = true;
+                } else if (!bInit) {
+                    TBO_InstanceData* pInstance = spExtraList->GetInstanceData();
+                    if (pInstance)
+                        bInit = pInstance->pKeywordData && pInstance->pKeywordData->uiNumKeywords;
+                }
+            }
+        }
+
+        if (bInit) {
+            if (!pInventoryList && data.pObjectReference) {
+                TESContainer* pBaseContainer = (TESContainer*)TESForm_GetFormComponent_2(data.pObjectReference, 0x544e4343);
+                if (pBaseContainer)
+                    ResetInventory(pBaseContainer);
+            }
+            InitLeveledItems();
+            if (!abIgnoreContainerExtraData)
+                InitFromContainerExtra();
+            InitScripts();
+        }
+
+        if (pActor && pActor->GetNPC() && pActor->GetNPC()->pPowerArmorFurniture) {
+            if (!GetKeywordItemCount(PowerArmor_GetFrameKeyword(), kFORM_ID_MISC, true, 0) &&
+                !spExtraList->GetLinkedRef(PowerArmor_GetLinkedFurnitureKeyword(), true))
+                PowerArmor::SwitchToPowerArmor(*pActor, 0, false);
         }
     }
-    if (self->unk08 != 0) {
-        BSScrapArrayAllocator_Deallocate(self);
-        self->unk18 = 0;
-    }
-    BSTArrayBase_dtor(reinterpret_cast<uint8_t*>(self) + 0x18);
+    return bInit;
 }
-}   // namespace ns_CurrentPlaneCollector_dtor
+}   // namespace ns_TESObjectREFR_InitInventoryIfRequired

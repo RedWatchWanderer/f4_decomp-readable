@@ -649,7 +649,7 @@ public:
 // The singleton's instance pointer, read at its use through its placeholder because the checker binds only placeholders: the
 // zero-initialised function-local static pinstanceS of the singleton base's QInstancePtr (src: PDB 1.10.155), which the game
 // reads where the code calls QInstance().
-extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_49;  // BGSInventoryInterface's pinstanceS (src: PDB 1.10.155)
+extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;  // BGSInventoryInterface's pinstanceS (src: PDB 1.10.155)
 
 namespace InventoryInterface
 {
@@ -857,7 +857,7 @@ struct UnequipSelectedItemVisit
 void PowerArmorModMenu::UnequipSelectedItem()
 {
     PlayerCharacter::ScopedInventoryChangeMessageContext scopedMessageContext(true, false);
-    const BGSInventoryItem* pitem = BSTSingletonSDMBase_pinstanceS_49->RequestInventoryItem(InvInterface.GetEntry(GetSelectedIndex()).QInvHandle());
+    const BGSInventoryItem* pitem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(InvInterface.GetEntry(GetSelectedIndex()).QInvHandle());
     if (pitem)
     {
         const BGSInventoryItem* pequippedItem = 0;

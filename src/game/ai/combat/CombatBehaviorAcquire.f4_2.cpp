@@ -1,336 +1,434 @@
 // Functions of game/ai/combat/CombatBehaviorAcquire in the original source (src: PDB 1.10.155).
-#define BSSCRAPARRAY_SPECIAL_MEMBERS
-#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "Actor.h"
-#include "BSScrapArray.h"
-#include "Setting.h"
+#include "MemoryManager.h"
+#include "BSTArray.h"
 #include <new>
+#include <float.h>
+#include <intrin.h>
 
-// @f4 0x1410cd210
-#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_CombatBehaviorFindObject_Enter {
-#define BSTARRAY_SPECIAL_MEMBERS
-#define BSSCRAPARRAY_SPECIAL_MEMBERS
-extern SettingT<GameSettingCollection> fCombatAcquireItemReachMult;
-extern SettingT<GameSettingCollection> fCombatAcquireObjectAvoidTargetRadius;
-extern SettingT<GameSettingCollection> fCombatAcquireObjectScoreCostMult;
-extern SettingT<GameSettingCollection> fCombatAcquireObjectSearchDistanceBuffer;
-extern SettingT<GameSettingCollection> fCombatAcquireObjectSearchRadiusBuffer;
-extern const float real_7f7fffff;
+// @f4 0x1410d0fe0
+namespace ns_CombatBehaviorTreeAcquireObject_Initialize {
+// Acquire-object combat behavior tree, virtual function slot 0: builds the acquire-object behavior tree.
+// src: RTTI (node, expression and behavior class names), strings in the executable (node names)
 
-// GetRadius takes the actor as its only argument.
-extern float Actor_GetRadius(const Actor* self);
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int32_t MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state) throw();
+
+class BSFixedString {
+public:
+    BSFixedString(const char* text) throw();
+    BSFixedString(const BSFixedString& other) throw();
+    ~BSFixedString() throw();
+    BSFixedString& BSFixedString_operator_assign_2(const BSFixedString& other) throw();
+    const char* data;
+};
+int FormatTextBuffer(char* buffer, size_t size, const char* format, ...) throw();
+
+class CombatAcquireObject;
+class CombatPath;
 template <class T> class NiPointer;
-template <> class NiPointer<Actor> {
-  typedef Actor T;
 
+class AIProcess {
 public:
-  T *ptr;
-  NiPointer() : ptr(0) {}
-  ~NiPointer() {
-    if (ptr)
-      ptr->DecRefCount();
-  }
-  void reset() {
-    if (ptr) {
-      NiPointer<Actor> previous;
-      previous.ptr = ptr;
-      ptr = 0;
-    }
-  }
-  void Set(T *value) {
-    T *old = ptr;
-    if (old != value) {
-      if (value)
-        value->IncRefCount();
-      ptr = value;
-      if (old)
-        old->DecRefCount();
-    }
-  }
+    bool IsInCombatFurniture() const;
 };
-typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
-struct HandleEntry {
-  unsigned state;
-  BSHandleRefObject *object;
-};
-extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-// GetSmartPointer reads a handle and writes the owning actor pointer through its second argument.
-// @f4-second-body 0x140023870
-bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(const ActorHandle& aHandle, NiPointer<Actor>& spSmartPointerOut) {
-    const unsigned bits = aHandle.iBits;
-    if (bits) {
-        unsigned index = bits & 0x1fffff;
-        unsigned age = bits & 0x3e00000;
-        HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
-        spSmartPointerOut.Set(static_cast<Actor*>(entry.object));
-        if (!(entry.state & 0x4000000) ||
-            (entry.state & 0x3e00000) != age ||
-            (spSmartPointerOut.ptr->m_uiRefCount >> 11) != index)
-            spSmartPointerOut.Set(0);
-    } else {
-        spSmartPointerOut.reset();
+class CombatBehaviorContextAcquireObject {
+public:
+    bool CombatBehaviorContextAcquireObject_IsFurniture();
+    bool CombatBehaviorContextAcquireObject_QHasSecondaryObject() const;
+    const CombatAcquireObject& CombatBehaviorContextAcquireObject_QObject() const;
+    const CombatAcquireObject& CombatBehaviorContextAcquireObject_QSecondaryObject() const;
+    NiPointer<CombatPath> RetrievePath();
+};
+
+class CombatBehaviorResource {
+public:
+    enum PRIORITY { PRIORITY_0, PRIORITY_1, PRIORITY_2, PRIORITY_3 };
+};
+
+class CombatBehaviorAcquireResource {
+public:
+    enum FLAGS { FLAGS_0, FLAGS_1, FLAGS_2, FLAGS_3, FLAGS_4 };
+};
+
+extern BSFixedString CombatActionResource;
+extern BSFixedString CombatMovementResource;
+
+class CombatBehaviorTreeNode_ctor_;
+void CombatBehaviorTreeNode_AddChild(CombatBehaviorTreeNode_ctor_* parent, CombatBehaviorTreeNode_ctor_* child) throw();
+
+// The base tree node; its constructor is the function at 0x1410cb900.
+class CombatBehaviorTreeNode_ctor_ {
+public:
+    CombatBehaviorTreeNode_ctor_() throw();
+    virtual void Unk00();
+
+    void* operator new(size_t size) throw() {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
     }
-    return spSmartPointerOut.ptr != 0;
+
+    BSFixedString name;
+    CombatBehaviorTreeNode_ctor_* parent;
+    CombatBehaviorTreeNode_ctor_** children;
+    uint32_t childCount;
+    uint32_t childCapacity;
+};
+typedef CombatBehaviorTreeNode_ctor_ TreeNode;
+
+class CombatBehaviorTree {
+public:
+    class CombatBehaviorAttacker {};
+    class CombatBehaviorTarget {};
+};
+
+class CombatBehaviorAcquireFurniture;
+class CombatBehaviorAcquireItem;
+class CombatBehaviorFollowPath;
+class CombatBehaviorFindObject;
+class CombatBehaviorUseTurret;
+class CombatBehaviorSequence;
+class CombatBehaviorRepeat;
+class CombatBehaviorIdle;
+class IndexChildSelector;
+template <class S> class CombatBehaviorChildSelector;
+struct OpEquals;
+
+template <class C, class F, class A>
+class CombatBehaviorMemberFunc1 {
+public:
+    CombatBehaviorMemberFunc1(F f) : func(f) {}
+    F func;
+    A arg;
+};
+template <class E, class V, class Op>
+class CombatBehaviorBinaryExpression {
+public:
+    CombatBehaviorBinaryExpression(const E& e, V v) : expr(e), value(v) {}
+    E expr;
+    V value;
+};
+template <class C, class F>
+class CombatBehaviorMemberFunc {
+public:
+    CombatBehaviorMemberFunc(F f) : func(f) {}
+    F func;
+};
+template <class F, class A>
+class CombatBehaviorFunc1 {
+public:
+    CombatBehaviorFunc1(F f) : func(f) {}
+    CombatBehaviorFunc1(F f, const A& a) : func(f), arg(a) {}
+    F func;
+    A arg;
+};
+template <class E, class Op>
+class CombatBehaviorUnaryExpression {
+public:
+    CombatBehaviorUnaryExpression(const E& e) : expr(e) {}
+    E expr;
+};
+template <class E>
+class CombatBehaviorExpression : public E {
+public:
+    CombatBehaviorExpression(const E& e) : E(e) {}
+};
+
+template <class T>
+class CombatBehaviorTreeNodeObject : public TreeNode {
+public:
+    CombatBehaviorTreeNodeObject() {}
+    virtual void Unk00();
+};
+template <class T, class A>
+class CombatBehaviorTreeNodeObject1 : public TreeNode {
+public:
+    CombatBehaviorTreeNodeObject1(A a) : arg(a) {}
+    virtual void Unk00();
+    A arg;
+};
+template <class T, class A, class B>
+class CombatBehaviorTreeNodeObject2 : public TreeNode {
+public:
+    CombatBehaviorTreeNodeObject2(const A& a, B b) : arg1(a), arg2(b) {}
+    virtual void Unk00();
+    A arg1;
+    B arg2;
+};
+template <class T, class A, class B, class C>
+class CombatBehaviorTreeNodeObject3 : public TreeNode {
+public:
+    CombatBehaviorTreeNodeObject3(const A& a, B b, C c) : arg1(a), arg2(b), arg3(c) {}
+    virtual void Unk00();
+    A arg1;
+    B arg2;
+    C arg3;
+};
+template <class C>
+class CombatBehaviorTreeCreateContextNode : public TreeNode {
+public:
+    CombatBehaviorTreeCreateContextNode() {}
+    virtual void Unk00();
+};
+// The part of a value node that does not depend on the value type.
+class CombatBehaviorTreeValueNode : public TreeNode {
+public:
+    CombatBehaviorTreeValueNode(TreeNode* c) : child(c) {}
+    TreeNode* child;
+};
+template <class V, class E>
+class CombatBehaviorTreeValueNodeT : public CombatBehaviorTreeValueNode {
+public:
+    CombatBehaviorTreeValueNodeT(TreeNode* c, E e) : CombatBehaviorTreeValueNode(c), expr(e) {}
+    virtual void Unk00();
+    E expr;
+};
+template <class E>
+class CombatBehaviorTreeConditionalNode : public TreeNode {
+public:
+    CombatBehaviorTreeConditionalNode(const E& e, bool f) : expr(e), flag(f) {}
+    virtual void Unk00();
+    E expr;
+    bool flag;
+};
+
+void BSTArrayBase_dtor(BSTArrayBase* base) throw();
+void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator) throw();
+
+// A tree under construction: the node plus the children collected so far.
+// Its constructor is the function at 0x1410c95a0.
+class TreeBuilder_CombatBehaviorTree_AddNode {
+public:
+    TreeBuilder_CombatBehaviorTree_AddNode(const char* name, TreeNode* node) throw();
+    ~TreeBuilder_CombatBehaviorTree_AddNode() {
+        if (allocator.data) {
+            allocator.Deallocate();
+            base.size = 0;
+        }
+        BSTArrayBase_dtor(&base);
+        BSTArrayHeapAllocator_dtor(&allocator);
+    }
+    TreeBuilder_CombatBehaviorTree_AddNode& CombatBehaviorTree_TreeBuilder_operator_comma(const TreeBuilder_CombatBehaviorTree_AddNode& sibling) throw();
+    TreeBuilder_CombatBehaviorTree_AddNode& CombatBehaviorTree_TreeBuilder_operator_index(const TreeBuilder_CombatBehaviorTree_AddNode& children) throw();
+    TreeNode* CombatBehaviorTree_TreeBuilder_GetNode() throw();
+
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+};
+typedef TreeBuilder_CombatBehaviorTree_AddNode TreeBuilder;
+void CombatBehaviorTree_CreateTree(CombatBehaviorTree* tree, TreeNode* root) throw();
+TreeNode* CombatBehaviorTree_CreateLink(const char* name) throw();
+
+template <class T>
+inline TreeNode* CreateObject() {
+    return new CombatBehaviorTreeNodeObject<T>;
 }
-extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;
-struct ActorSource {
-  Actor *direct;
-  ActorHandle handle;
-  ActorSource(Actor *ptr, const ActorHandle &h)
-      : direct(ptr), handle() { handle.iBits = (ptr ? BSUntypedPointerHandle_21_5_hNull : h).iBits; }
-};
-struct ActorRef {
-  NiPointer<Actor> held;
-  Actor *actor;
-  explicit ActorRef(const ActorSource &source) {
-    if (source.handle.iBits) {
-      BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle, held);
-      actor = held.ptr;
-    } else {
-      actor = source.direct;
-    }
-  }
-};
-class CombatController {
-public:
-  char controllerState[0x68];
-  ActorHandle hAttacker, hTarget;
-  char combatState[0x178 - 0x70];
-  Actor *spCachedAttacker, *spCachedTarget;
-};
-class CombatBehaviorController {
-public:
-  char state[0x68];
-  CombatController *pCombatController;
-};
-class CombatBehaviorThread {
-public:
-  char stackAndExecutionState[0x158];
-  CombatBehaviorController *pController;
-  void SetFailed(bool abFailed);
-  void Ascend();
-};
-extern __declspec(thread) CombatBehaviorThread *CombatBehaviorController_pCurrentThread;
 
+template <class C>
+inline TreeNode* CreateContext() {
+    return new CombatBehaviorTreeCreateContextNode<C>;
+}
+
+class NodeHolder {
+public:
+    NodeHolder(TreeNode* n) : node(n) {}
+    operator TreeNode*() const { return node; }
+    TreeNode* node;
+};
+
+template <class T, class A>
+inline NodeHolder CreateHeld1(A arg) {
+    return NodeHolder(new CombatBehaviorTreeNodeObject1<T, A>(arg));
+}
+
+template <class T, class A, class B>
+inline NodeHolder CreateHeld2(const A& arg1, B arg2) {
+    return NodeHolder(new CombatBehaviorTreeNodeObject2<T, A, B>(arg1, arg2));
+}
+
+template <class T, class V, class E>
+inline TreeBuilder CreateValueNode(const char* name, const E& e, TreeNode* child) {
+    TreeNode* node = new CombatBehaviorTreeValueNodeT<V, E>(child, e);
+    child->name.BSFixedString_operator_assign_2(BSFixedString(name));
+    char buffer[260];
+    FormatTextBuffer(buffer, sizeof(buffer), "ValueNode - %s", name);
+    return TreeBuilder(buffer, node);
+}
+
+template <class T, class E>
+inline TreeBuilder CreateConditional(const char* name, const E& e, bool flag, TreeNode* child) {
+    TreeNode* node = new CombatBehaviorTreeConditionalNode<E>(e, flag);
+    char buffer[260];
+    FormatTextBuffer(buffer, sizeof(buffer), "ConditionalNode - %s", name);
+    node->name.BSFixedString_operator_assign_2(BSFixedString(buffer));
+    CombatBehaviorTreeNode_AddChild(node, child);
+    return TreeBuilder(name, child);
+}
+
+typedef CombatBehaviorContextAcquireObject Context;
+typedef CombatBehaviorMemberFunc<Context, bool (Context::*)()> ContextFunc;
+typedef CombatBehaviorBinaryExpression<ContextFunc, bool, OpEquals> ContextEqualsOp;
+typedef CombatBehaviorExpression<ContextEqualsOp> ContextEquals;
+typedef CombatBehaviorMemberFunc<Context, bool (Context::*)() const> ContextConstFunc;
+typedef CombatBehaviorExpression<ContextConstFunc> ContextTest;
+typedef CombatBehaviorMemberFunc<AIProcess, bool (AIProcess::*)() const> ProcessFunc;
+typedef CombatBehaviorExpression<ProcessFunc> ProcessTest;
+typedef CombatBehaviorMemberFunc<Context, const CombatAcquireObject& (Context::*)() const> ObjectFunc;
+typedef CombatBehaviorExpression<ObjectFunc> ObjectValue;
+typedef CombatBehaviorMemberFunc<Context, NiPointer<CombatPath> (Context::*)()> PathFunc;
+typedef CombatBehaviorExpression<PathFunc> PathValue;
+typedef CombatBehaviorChildSelector<IndexChildSelector> IndexSelector;
+
+template <class T, class A>
+inline NodeHolder CreateHeldRef1(const A& arg) {
+    return NodeHolder(new CombatBehaviorTreeNodeObject1<T, A>(arg));
+}
+
+template <class T, class A, class B, class C>
+inline NodeHolder CreateHeld3(const A& arg1, B arg2, C arg3) {
+    return NodeHolder(new CombatBehaviorTreeNodeObject3<T, A, B, C>(arg1, arg2, arg3));
+}
+
+inline ContextEquals ContextIs(bool (Context::*func)(), bool value) {
+    return ContextEqualsOp(ContextFunc(func), value);
+}
+
+inline ContextTest ContextCall(bool (Context::*func)() const) {
+    return ContextConstFunc(func);
+}
+
+inline ProcessTest ProcessCall(bool (AIProcess::*func)() const) {
+    return ProcessFunc(func);
+}
+
+inline ObjectValue ObjectCall(const CombatAcquireObject& (Context::*func)() const) {
+    return ObjectFunc(func);
+}
+
+inline PathValue PathCall(NiPointer<CombatPath> (Context::*func)()) {
+    return PathFunc(func);
+}
+
+void CombatBehaviorTreeAcquireObject_Initialize(CombatBehaviorTree* tree) {
+    CombatBehaviorTree_CreateTree(tree,
+        TreeBuilder("!Acquire Object Repeat", CreateHeld1<CombatBehaviorRepeat, float>(0.25f)).CombatBehaviorTree_TreeBuilder_operator_index(
+            TreeBuilder("Acquire Object Context", CreateContext<Context>()).CombatBehaviorTree_TreeBuilder_operator_index(
+                TreeBuilder("Find Object Sequence", CreateObject<CombatBehaviorSequence>()).CombatBehaviorTree_TreeBuilder_operator_index(
+                    TreeBuilder("Find Object", CreateObject<CombatBehaviorFindObject>()).CombatBehaviorTree_TreeBuilder_operator_comma(
+                        TreeBuilder("Acquire Movement Resource", CreateHeld3<CombatBehaviorAcquireResource, BSFixedString, CombatBehaviorResource::PRIORITY, CombatBehaviorAcquireResource::FLAGS>(CombatMovementResource, CombatBehaviorResource::PRIORITY_3, CombatBehaviorAcquireResource::FLAGS_4)).CombatBehaviorTree_TreeBuilder_operator_index(
+                            CreateValueNode<IndexSelector, unsigned int, ContextEquals>("Acquire Object Selector", ContextIs(&Context::CombatBehaviorContextAcquireObject_IsFurniture, true), CreateObject<IndexSelector>()).CombatBehaviorTree_TreeBuilder_operator_index(
+                                TreeBuilder("Acquire Weapon Sequence", CreateObject<CombatBehaviorSequence>()).CombatBehaviorTree_TreeBuilder_operator_index(
+                                    TreeBuilder("Move to Weapon", CreateHeldRef1<CombatBehaviorFollowPath, PathValue>(PathCall(&Context::RetrievePath))).CombatBehaviorTree_TreeBuilder_operator_comma(
+                                        TreeBuilder("Acquire Action Resource", CreateHeld3<CombatBehaviorAcquireResource, BSFixedString, CombatBehaviorResource::PRIORITY, CombatBehaviorAcquireResource::FLAGS>(CombatActionResource, CombatBehaviorResource::PRIORITY_3, CombatBehaviorAcquireResource::FLAGS_4)).CombatBehaviorTree_TreeBuilder_operator_index(
+                                            TreeBuilder("Acquire Weapon/Ammo Sequence", CreateObject<CombatBehaviorSequence>()).CombatBehaviorTree_TreeBuilder_operator_index(
+                                                TreeBuilder("Acquire Weapon", CreateHeldRef1<CombatBehaviorAcquireItem, ObjectValue>(ObjectCall(&Context::CombatBehaviorContextAcquireObject_QObject))).CombatBehaviorTree_TreeBuilder_operator_comma(
+                                                    CreateConditional<CombatBehaviorAcquireItem, ContextTest>("Acquire Ammo", ContextCall(&Context::CombatBehaviorContextAcquireObject_QHasSecondaryObject), false, CreateHeldRef1<CombatBehaviorAcquireItem, ObjectValue>(ObjectCall(&Context::CombatBehaviorContextAcquireObject_QSecondaryObject)))).CombatBehaviorTree_TreeBuilder_operator_comma(
+                                                    TreeBuilder("Acquire Idle", CreateHeld1<CombatBehaviorIdle, float>(0.01f)))))))
+                                .CombatBehaviorTree_TreeBuilder_operator_comma(
+                                    TreeBuilder("Acquire Furniture Sequence", CreateObject<CombatBehaviorSequence>()).CombatBehaviorTree_TreeBuilder_operator_index(
+                                        CreateConditional<CombatBehaviorAcquireItem, ContextTest>("Acquire Furniture Object", ContextCall(&Context::CombatBehaviorContextAcquireObject_QHasSecondaryObject), false, CreateHeldRef1<CombatBehaviorAcquireItem, ObjectValue>(ObjectCall(&Context::CombatBehaviorContextAcquireObject_QSecondaryObject))).CombatBehaviorTree_TreeBuilder_operator_comma(
+                                            TreeBuilder("Acquire Furniture", CreateHeldRef1<CombatBehaviorAcquireFurniture, ObjectValue>(ObjectCall(&Context::CombatBehaviorContextAcquireObject_QObject)))).CombatBehaviorTree_TreeBuilder_operator_comma(
+                                            CreateConditional<CombatBehaviorUseTurret, ProcessTest>("Use Turret", ProcessCall(&AIProcess::IsInCombatFurniture), false, CreateObject<CombatBehaviorUseTurret>())).CombatBehaviorTree_TreeBuilder_operator_comma(
+                                            TreeBuilder("Acquire Idle", CreateHeld1<CombatBehaviorIdle, float>(0.01f)))))))))))
+        .CombatBehaviorTree_TreeBuilder_GetNode());
+}
+}   // namespace ns_CombatBehaviorTreeAcquireObject_Initialize
+
+// @f4 0x1410d76a0
+namespace ns_BSTDerivedCreator_CombatAcquireSearchDebugData_CombatObjectBase_Create {
+class MemoryManager;
+extern char MemoryManager_Instance_cbuffer[];
+extern unsigned MemoryManager_Instance_uiinitFence;
+extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned* apuiInitFence);
+extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
+
+extern long NiRefObject_ms_uiObjects;
+
+class NiRefObject {
+public:
+    NiRefObject() : refCount(0) { _InterlockedIncrement(&NiRefObject_ms_uiObjects); }
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+    unsigned refCount;
+};
+
+class CombatObjectBase : public NiRefObject {
+public:
+    virtual ~CombatObjectBase();
+};
+
+class CombatObjectSaveLoadManager;
 class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
-class BSPathingLocation;
-class CombatPathingRequest;
-class CombatPath : public NiRefObject {
-public:
-  virtual unsigned GetObjectType() const;
-  virtual void SaveGame(BGSSaveGameBuffer *) const;
-  virtual void LoadGame(BGSLoadGameBuffer *);
-  virtual void Update();
-  virtual void Queue();
-  virtual void Start();
-  virtual void vf8();
-  virtual bool GetPathDestination(BSPathingLocation &) const;
-  virtual bool GetPathDistance(float &) const;
-  virtual bool CheckFinalPathSegment() const;
-  virtual bool CalculatePathLocation(float, NiPoint3 &) const;
-  virtual void vf13();
-  virtual void vf14();
-  virtual void SetAccelerationDecelerationMult(float, float);
-  virtual void vf16();
-  virtual CombatPathingRequest *GetPathingRequest();
-  void AddAvoidNode(const class BSPathingAvoidNode &);
-};
-class CombatPathingRequest {
-public:
-  char pathingData[0x83];
-  unsigned char flags;
-};
-class BSPathingAvoidNode {
-public:
-  NiPoint3 Point1, Point2;
-  float fRadius, fCost;
-  int eType;
-  BSPathingAvoidNode(const NiPoint3 &center, float radius)
-      : Point1(center), fRadius(radius), fCost(real_7f7fffff), eType(0) {}
-};
-typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
-    ReferenceHandle;
-template <class First, class Second> struct BSTTuple {
-  First first;
-  Second second;
-  BSTTuple(const First &a, const Second &b) : first(a), second(b) {}
-};
-// Array insertion copies the handle by value before the buffer can grow.
-struct ObjectRefHandle : ReferenceHandle {
-    ObjectRefHandle() { iBits = 0; }
-    ObjectRefHandle(const ObjectRefHandle& handle) { iBits = handle.iBits; }
-};
-typedef BSTTuple<ObjectRefHandle, float> ObjectDistance;
-extern const void *BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-extern const void *BSTArrayBase_IAllocatorFunctor_vftable[];
-struct ScrapFunctor {
-  const void *const *vtable;
-  BSScrapArrayAllocator *allocator;
-};
-template <class T>
-class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {
-public:
-  explicit BSScrapArray(unsigned reserve) {
-    ScrapFunctor functor = {BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, this};
-    InitialReserve(reinterpret_cast<const IAllocatorFunctor &>(functor),
-                   reserve, sizeof(T));
-  }
-  ~BSScrapArray() {
-    if (data) {
-      Deallocate();
-      size = 0;
-    }
-  }
-  template <class A, class B>
-  void ConstructItems(unsigned index, unsigned count, A first, B second) {
-    T *next = static_cast<T *>(data) + index;
-    for (unsigned i = 0; i < count; ++i, ++next)
-      new (next) T(first, second);
-  }
-  template <class A, class B> unsigned Add(A first, B second) {
-    ScrapFunctor functor = {BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, this};
-    unsigned index =
-        AddUninitialized(reinterpret_cast<const IAllocatorFunctor &>(functor),
-                         capacity, sizeof(T));
-    functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-    if (index != ~0u)
-      ConstructItems(index, 1, first, second);
-    return index;
-  }
-  void Add(const T &value) {
-    ScrapFunctor functor = {BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, this};
-    unsigned index = AddUninitialized(
-        reinterpret_cast<IAllocatorFunctor &>(functor), capacity, sizeof(T));
-    functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-    if (index != ~0u)
-      new (static_cast<T *>(data) + index) T(value);
-  }
-};
-struct CombatAcquireObject {
-  ObjectRefHandle hRef;
-  struct BGSObjectInstance {
-    void *pObject, *spInstanceData;
-  } Object;
-  float fRadius;
-  NiPoint3 Location;
-  float fAngle;
-};
-class CombatBehaviorFindObject {
-public:
-  class SearchData {
-  public:
-    CombatController *pCombatController;
-    Actor *pAttacker;
-    float fAttackerRadius, fAttackerSpeed;
-    char worldLocations[48];
-    float fCurrentOffensiveScore, fCurrentDefensiveScore;
-    struct {
-      float fMinRange, fMaxRange;
-    } AcquireRange;
-    bool bTargetUnreachable;
-    SearchData(CombatController *);
-  };
-  class ObjectData {
-  public:
-    CombatAcquireObject Object, SecondaryObject;
-    float fScore;
-  };
-  BSTArray<ObjectData, BSTArrayHeapAllocator> ObjectArray;
-  CombatPath *spPath;
-  void Enter();
+template<class T, class Manager, class Save, class Load>
+class CombatObjectT : public CombatObjectBase {};
+class CombatObject : public CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer> {};
 
-protected:
-  void FindWeapons(const SearchData &);
-  void FindFurniture(const SearchData &);
-};
-extern float Actor_GetForwardLength(const Actor *);
-// QuickSort receives the object array by reference.
-template<class T, class A> void QuickSort(BSTArray<T, A>& arArray);
-struct CombatPathFlag {
-  long long flags;
-  CombatPathFlag(long long n) : flags(n) {}
-};
-template <class Storage> struct CombatFlagsT {
-  Storage flags;
-  template <class Flags> CombatFlagsT(const Flags &f) : flags(f.flags) {}
-};
-typedef CombatFlagsT<long long> CombatFlags;
-// CreatePath reads pairs with a four-byte handle copy followed by a float.
-extern CombatPath *CombatPathUtilities_CreatePath_CombatPathUtilities_2(Actor *, const BSScrapArray<ObjectDistance> &,
-                                 BSScrapArray<float> &, CombatFlags);
-extern void CombatPath_SetSearchRadius(CombatPath *, float);
-extern void CombatPath_SetSearchDistance(CombatPath *, float);
-static inline CombatController *GetController() {
-  return CombatBehaviorController_pCurrentThread->pController->pCombatController;
-}
+extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
+extern void BSTArrayBase_ctor(BSTArrayBase*);
 
-// src: PC_PDB_2019 0x1410cd210
-void CombatBehaviorFindObject::Enter() {
-  SearchData searchData(GetController());
-  FindWeapons(searchData);
-  FindFurniture(searchData);
-  if (ObjectArray.size) {
-    CombatController *controller = GetController();
-    ActorRef spattacker(ActorSource(controller->spCachedAttacker,
-                                    ActorHandle(controller->hAttacker)));
-    float attackerRadius = Actor_GetRadius(spattacker.actor);
-    float forwardLength = Actor_GetForwardLength(spattacker.actor);
-    QuickSort<ObjectData, BSTArrayHeapAllocator>(ObjectArray);
-    BSScrapArray<ObjectDistance> objectArray(ObjectArray.size);
-    BSScrapArray<float> costArray(ObjectArray.size);
-    float previous = static_cast<ObjectData*>(ObjectArray.data)[0].fScore;
-    float cost = 0.0f;
-    for (unsigned i = 0; i < ObjectArray.size; ++i) {
-      ObjectData &entry = static_cast<ObjectData*>(ObjectArray.data)[i];
-      cost += (1.0f - entry.fScore / previous) *
-              fCombatAcquireObjectScoreCostMult.uValue.f;
-      previous = entry.fScore;
-      float radius = entry.Object.fRadius;
-      float reach = fCombatAcquireItemReachMult.Float() * forwardLength;
-      objectArray.Add(entry.Object.hRef, (radius + attackerRadius) + reach);
-      costArray.Add(cost);
+template<class T, class A>
+class BSTArray {
+    A allocator;
+    BSTArrayBase elements;
+public:
+    ~BSTArray();
+    BSTArray() {
+        BSTArrayHeapAllocator_ctor(&allocator);
+        BSTArrayBase_ctor(&elements);
     }
-    controller = GetController();
-    ActorRef sptarget(ActorSource(controller->spCachedTarget,
-                                  ActorHandle(controller->hTarget)));
-    CombatPath *path = CombatPathUtilities_CreatePath_CombatPathUtilities_2(spattacker.actor, objectArray, costArray,
-                                     CombatPathFlag(0x100005));
-    CombatPath *old = spPath;
-    if (old != path) {
-      if (path)
-        path->IncRefCount();
-      spPath = path;
-      if (old)
-        old->DecRefCount();
-    }
-    CombatPathingRequest *request = spPath->GetPathingRequest();
-    request->flags &= ~1;
-    request->flags |= 2;
-    {
-      float maxRange = searchData.AcquireRange.fMaxRange;
-      maxRange += fCombatAcquireObjectSearchRadiusBuffer.uValue.f;
-      CombatPath_SetSearchRadius(spPath, maxRange);
-    }
-    {
-      float maxRange = searchData.AcquireRange.fMaxRange;
-      maxRange += fCombatAcquireObjectSearchDistanceBuffer.uValue.f;
-      CombatPath_SetSearchDistance(spPath, maxRange);
-    }
-    float margin = fCombatAcquireObjectAvoidTargetRadius.uValue.f;
-    spPath->AddAvoidNode(BSPathingAvoidNode(
-        sptarget.actor->data.Location, Actor_GetRadius(sptarget.actor) + margin));
-    spPath->Queue();
-  } else {
-    CombatBehaviorThread *thread = CombatBehaviorController_pCurrentThread;
-    thread->SetFailed(true);
-    thread->Ascend();
-  }
+};
+
+class NiPoint3 {
+public:
+    float x, y, z;
+    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
+};
+extern const NiPoint3 NiPoint3_ZERO;
+struct CombatRange { float fMinRange, fMaxRange; };
+extern const CombatRange CombatRange_ZERO;
+
+class Actor {
+public:
+    const NiPoint3& GetPosition() const;
+};
+
+class CombatAcquireSearchDebugData : public CombatObject {
+public:
+    virtual ~CombatAcquireSearchDebugData();
+    struct ObjectData;
+    BSTArray<ObjectData, BSTArrayHeapAllocator> ObjectDataArray;
+    NiPoint3 AttackerLocation, TargetLocation;
+    CombatRange AcquireRange;
+    CombatAcquireSearchDebugData(Actor* apAttacker = 0, Actor* apTarget = 0,
+                                const CombatRange& arAcquireRange = CombatRange_ZERO)
+        : AttackerLocation(apAttacker ? apAttacker->GetPosition() : NiPoint3_ZERO),
+          TargetLocation(apTarget ? apTarget->GetPosition() : NiPoint3_ZERO), AcquireRange(arAcquireRange) {}
+};
+
+template<class Base>
+class IBSTCreator {
+public:
+    virtual ~IBSTCreator();
+    virtual Base* Create() const = 0;
+};
+
+template<class Derived, class Base>
+class BSTDerivedCreator : public IBSTCreator<Base> {
+public:
+    virtual Base* Create() const;
+};
+
+template<>
+// src: PC_PDB_2019 0x1410d76a0
+CombatObjectBase* BSTDerivedCreator<CombatAcquireSearchDebugData, CombatObjectBase>::Create() const {
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+    void* storage = MemoryManager_Allocate(reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer), sizeof(CombatAcquireSearchDebugData), 0, false);
+    return new (storage) CombatAcquireSearchDebugData;
 }
-}   // namespace ns_CombatBehaviorFindObject_Enter
-#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+}   // namespace ns_BSTDerivedCreator_CombatAcquireSearchDebugData_CombatObjectBase_Create

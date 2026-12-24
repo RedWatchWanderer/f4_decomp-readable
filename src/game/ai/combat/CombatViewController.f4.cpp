@@ -7,7 +7,7 @@
 #include "TESForm.h"
 
 // @f4 0x1409bc4a0
-namespace ns_CombatViewControllerGlance_ctor_CombatViewController_2 {
+namespace ns_CombatViewControllerGlance_ctor_BSPointerHandle {
 extern long NiRefObject_ms_uiObjects;
 extern float AITimer_fTimer;
 class NiRefObject {
@@ -59,7 +59,7 @@ CombatViewControllerGlance::CombatViewControllerGlance(CombatController* control
  if(!(time>0)) time=BSRandom::Float(0.25f,0.4f);
  Timer.Start(time,start);
 }
-}   // namespace ns_CombatViewControllerGlance_ctor_CombatViewController_2
+}   // namespace ns_CombatViewControllerGlance_ctor_BSPointerHandle
 
 // @f4 0x1409bc5e0
 namespace ns_CombatViewControllerGlance_SaveGame {
@@ -99,18 +99,18 @@ struct AITimer {
     float fTarget;
 };
 
-struct CombatViewControllerGlance_1409bc5e0 {
+struct LocalCombatViewControllerGlance {
     char pad00[0x30];
     BSPointerHandle hTarget;
     AITimer Timer;
 };
 
-void CombatViewController_SaveGame(const CombatViewControllerGlance_1409bc5e0* apThis, void* apSaveGameBuffer);
+void CombatViewController_SaveGame(const LocalCombatViewControllerGlance* apThis, void* apSaveGameBuffer);
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(BSPointerHandle& ahRef, TESObjectREFR*& aspOut);
-void BGSSaveGameBuffer_SaveFormID_TESForm_u_int(void* apSaveGameBuffer, const TESObjectREFR* apForm, uint32_t auiFlags);
+void BGSSaveGameBuffer_SaveFormID_TESForm(void* apSaveGameBuffer, const TESObjectREFR* apForm, uint32_t auiFlags);
 void AITimer_SaveGame(const AITimer* apTimer, void* apSaveGameBuffer);
 
-void CombatViewControllerGlance_SaveGame(const CombatViewControllerGlance_1409bc5e0* apThis, void* apSaveGameBuffer) {
+void CombatViewControllerGlance_SaveGame(const LocalCombatViewControllerGlance* apThis, void* apSaveGameBuffer) {
     CombatViewController_SaveGame(apThis, apSaveGameBuffer);
     {
         BSPointerHandle hRef = apThis->hTarget;
@@ -118,7 +118,7 @@ void CombatViewControllerGlance_SaveGame(const CombatViewControllerGlance_1409bc
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(hRef, raw);
         NiPointer spRef;
         spRef.m_pObject = raw;
-        BGSSaveGameBuffer_SaveFormID_TESForm_u_int(apSaveGameBuffer, spRef.m_pObject, 0);
+        BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, spRef.m_pObject, 0);
     }
     AITimer_SaveGame(&apThis->Timer, apSaveGameBuffer);
 }
@@ -507,7 +507,7 @@ public:
 };
 
 // NiPoint3::ZERO
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 
 class TESFile;
 
@@ -793,7 +793,7 @@ void CombatViewControllerPath::Update()
             Timer.Start(BSRandom::Float(fCombatViewPathWaitTimeMin_uValue_str, fCombatViewPathWaitTimeMax_uValue_str));
         } else {
             CombatHandlePtr<Actor> spattacker(pCombatController->GetAttacker());
-            NiPoint3A viewLocation(NiPoint3_ZERO_2);
+            NiPoint3A viewLocation(NiPoint3_ZERO);
             if (spattacker->ComputePathLookAtPoint(fCombatViewPathDistanceMin_uValue_str, fCombatViewPathDistanceMax_uValue_str, fCombatViewPathLookAheadTime_uValue_str, viewLocation)) {
                 ViewLocation = viewLocation;
                 Flags.Set(1);

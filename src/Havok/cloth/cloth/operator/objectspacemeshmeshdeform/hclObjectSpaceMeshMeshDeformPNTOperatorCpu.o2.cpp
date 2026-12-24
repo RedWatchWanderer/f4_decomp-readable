@@ -7,46 +7,46 @@
 #include <intrin.h>
 
 // @f4 0x141eb95c0
-namespace ns_hclObjectSpaceMeshMeshDeformPNTOperator_ctor_void {
+namespace ns_hclObjectSpaceMeshMeshDeformPNTOperator_ctor_hclObjectSpaceMeshMeshDeformPNTOperatorC {
 extern "C" {
     extern void* hclObjectSpaceMeshMeshDeformPNTOperator_vftable[];
     void __fastcall hclObjectSpaceMeshMeshDeformOperator_ctor(void* p, uint32_t id);
     void __fastcall hkStringPtr_operator_assign_char(void* dst, const char* s);
 }
 
-struct _141eb95c0_Arr {
+struct Arr {
     void* data;
     uint32_t size;
     uint32_t cap;
-    _141eb95c0_Arr() : data(0), size(0), cap(0x80000000u) {}
+    Arr() : data(0), size(0), cap(0x80000000u) {}
 };
 
-struct _141eb95c0_Base {
+struct Base {
     void* vtbl;
     uint8_t pad08[8];
     uint8_t nameSlot[0x98];
-    _141eb95c0_Base(uint32_t id) { hclObjectSpaceMeshMeshDeformOperator_ctor(this, id); }
+    Base(uint32_t id) { hclObjectSpaceMeshMeshDeformOperator_ctor(this, id); }
 };
 
-struct _141eb95c0_Mid : public _141eb95c0_Base {
-    _141eb95c0_Mid(uint32_t id) : _141eb95c0_Base(id) {
+struct Mid : public Base {
+    Mid(uint32_t id) : Base(id) {
         vtbl = hclObjectSpaceMeshMeshDeformPNTOperator_vftable;
     }
 };
 
-struct _141eb95c0_Op : public _141eb95c0_Mid {
-    _141eb95c0_Arr a1;
-    _141eb95c0_Arr a2;
+struct LocalOp : public Mid {
+    Arr a1;
+    Arr a2;
 
     // Constructs mesh operator with identifier, empty arrays, and operator name.
     // src: reasoned name
-    _141eb95c0_Op();
+    LocalOp();
 };
 
-_141eb95c0_Op::_141eb95c0_Op() : _141eb95c0_Mid(0x20) {
+LocalOp::LocalOp() : Mid(0x20) {
     hkStringPtr_operator_assign_char(nameSlot, "Object-Space Mesh Mesh Deform Operator (PNT)");
 }
-}   // namespace ns_hclObjectSpaceMeshMeshDeformPNTOperator_ctor_void
+}   // namespace ns_hclObjectSpaceMeshMeshDeformPNTOperator_ctor_hclObjectSpaceMeshMeshDeformPNTOperatorC
 
 // @f4 0x141eb9630
 namespace ns_hclObjectSpaceMeshMeshDeformPNTOperator_dtor {
@@ -247,16 +247,16 @@ struct FlagsObject
 };
 
 extern uint32_t hkMonitorStream_m_instance;
-extern const char string_92[];
+extern const char str_Et[];
 
+void hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockPNT_PackedBlockData_FloatComponent(MeshObject* mesh, void* data, void* arg2, FlagsObject* arg3);
+void hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_IgnoreComponent(MeshObject* mesh, void* data, void* arg2, FlagsObject* arg3);
+void hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_hclObjectSpaceMesh(MeshObject* mesh, void* data, void* arg2, FlagsObject* arg3);
+void hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_hclObjectSpaceMesh_2(MeshObject* mesh, void* data, void* arg2, FlagsObject* arg3);
+void hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockUnpackedPNT_UnpackedBlockData_FloatComponent(MeshObject* mesh, void* data, void* arg2, FlagsObject* arg3);
+void hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockUnpackedPNT_UnpackedBlockData_SIMDComponent_IgnoreComponent(MeshObject* mesh, void* data, void* arg2, FlagsObject* arg3);
 void hclObjectSpaceMeshMeshDeformOperator_executeCpu_hclObjectSpaceMeshMeshDeformPNTOperatorC(MeshObject* mesh, void* data, void* arg2, FlagsObject* arg3);
 void hclObjectSpaceMeshMeshDeformOperator_executeCpu_hclObjectSpaceMeshMeshDeformPNTOperatorC_2(MeshObject* mesh, void* data, void* arg2, FlagsObject* arg3);
-void hclObjectSpaceMeshMeshDeformOperator_executeCpu_hclObjectSpaceMeshMeshDeformPNTOperatorC_3(MeshObject* mesh, void* data, void* arg2, FlagsObject* arg3);
-void hclObjectSpaceMeshMeshDeformOperator_executeCpu_hclObjectSpaceMeshMeshDeformPNTOperatorC_4(MeshObject* mesh, void* data, void* arg2, FlagsObject* arg3);
-void hclObjectSpaceMeshMeshDeformOperator_executeCpu_hclObjectSpaceMeshMeshDeformPNTOperatorC_5(MeshObject* mesh, void* data, void* arg2, FlagsObject* arg3);
-void hclObjectSpaceMeshMeshDeformOperator_executeCpu_hclObjectSpaceMeshMeshDeformPNTOperatorC_6(MeshObject* mesh, void* data, void* arg2, FlagsObject* arg3);
-void hclObjectSpaceMeshMeshDeformOperator_executeCpu_hclObjectSpaceMeshMeshDeformPNTOperatorC_7(MeshObject* mesh, void* data, void* arg2, FlagsObject* arg3);
-void hclObjectSpaceMeshMeshDeformOperator_executeCpu_hclObjectSpaceMeshMeshDeformPNTOperatorC_8(MeshObject* mesh, void* data, void* arg2, FlagsObject* arg3);
 
 void hclObjectSpaceMeshMeshDeformPNTOperator_executeCpu(MeshObject* mesh, void* arg2, FlagsObject* arg3)
 {
@@ -273,16 +273,16 @@ void hclObjectSpaceMeshMeshDeformPNTOperator_executeCpu(MeshObject* mesh, void* 
         switch (code)
         {
         case 0x100:
-            hclObjectSpaceMeshMeshDeformOperator_executeCpu_hclObjectSpaceMeshMeshDeformPNTOperatorC_4(mesh, data, arg2, arg3);
+            hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_hclObjectSpaceMesh_2(mesh, data, arg2, arg3);
             break;
         case 0x110:
-            hclObjectSpaceMeshMeshDeformOperator_executeCpu_hclObjectSpaceMeshMeshDeformPNTOperatorC_3(mesh, data, arg2, arg3);
+            hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_hclObjectSpaceMesh(mesh, data, arg2, arg3);
             break;
         case 0x111:
-            hclObjectSpaceMeshMeshDeformOperator_executeCpu_hclObjectSpaceMeshMeshDeformPNTOperatorC_2(mesh, data, arg2, arg3);
+            hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_IgnoreComponent(mesh, data, arg2, arg3);
             break;
         default:
-            hclObjectSpaceMeshMeshDeformOperator_executeCpu_hclObjectSpaceMeshMeshDeformPNTOperatorC(mesh, data, arg2, arg3);
+            hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockPNT_PackedBlockData_FloatComponent(mesh, data, arg2, arg3);
             break;
         }
     }
@@ -292,20 +292,20 @@ void hclObjectSpaceMeshMeshDeformPNTOperator_executeCpu(MeshObject* mesh, void* 
         switch (code)
         {
         case 0x100:
-            hclObjectSpaceMeshMeshDeformOperator_executeCpu_hclObjectSpaceMeshMeshDeformPNTOperatorC_8(mesh, data, arg2, arg3);
+            hclObjectSpaceMeshMeshDeformOperator_executeCpu_hclObjectSpaceMeshMeshDeformPNTOperatorC_2(mesh, data, arg2, arg3);
             break;
         case 0x110:
-            hclObjectSpaceMeshMeshDeformOperator_executeCpu_hclObjectSpaceMeshMeshDeformPNTOperatorC_7(mesh, data, arg2, arg3);
+            hclObjectSpaceMeshMeshDeformOperator_executeCpu_hclObjectSpaceMeshMeshDeformPNTOperatorC(mesh, data, arg2, arg3);
             break;
         case 0x111:
-            hclObjectSpaceMeshMeshDeformOperator_executeCpu_hclObjectSpaceMeshMeshDeformPNTOperatorC_6(mesh, data, arg2, arg3);
+            hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockUnpackedPNT_UnpackedBlockData_SIMDComponent_IgnoreComponent(mesh, data, arg2, arg3);
             break;
         default:
-            hclObjectSpaceMeshMeshDeformOperator_executeCpu_hclObjectSpaceMeshMeshDeformPNTOperatorC_5(mesh, data, arg2, arg3);
+            hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockUnpackedPNT_UnpackedBlockData_FloatComponent(mesh, data, arg2, arg3);
             break;
         }
     }
 
-    context->Push(string_92);
+    context->Push(str_Et);
 }
 }   // namespace ns_hclObjectSpaceMeshMeshDeformPNTOperator_executeCpu

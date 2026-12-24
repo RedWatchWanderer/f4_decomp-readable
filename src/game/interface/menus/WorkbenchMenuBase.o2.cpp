@@ -32,11 +32,11 @@ void init_DEG_1_WorkbenchMenuBase()
 // @f4 0x142a8d850
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_WorkbenchMenuBase {
 extern unsigned char EmptyIdentifierSC_WorkbenchMenuBase[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_WorkbenchMenuBase()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_WorkbenchMenuBase, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_WorkbenchMenuBase, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_WorkbenchMenuBase
 
@@ -89,7 +89,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_WorkbenchMenuBase()
 namespace ns_init_strWorkbenchItem3D {
 class BSFixedString;
 
-extern BSFixedString strWorkbenchItem3D_WorkbenchMenuBase;
+extern BSFixedString strWorkbenchItem3D;
 extern BSFixedString* BSFixedString_ctor_char(BSFixedString* string, const char* text);
 extern int atexit_atonexit(void (*callback)());
 extern void atexit_strWorkbenchItem3D();
@@ -97,7 +97,7 @@ extern void atexit_strWorkbenchItem3D();
 // src: The initializer's string literal supplies the name.
 void InitializeWorkbenchItem3DFixedString()
 {
-    BSFixedString_ctor_char(&strWorkbenchItem3D_WorkbenchMenuBase, "WorkbenchItem3D");
+    BSFixedString_ctor_char(&strWorkbenchItem3D, "WorkbenchItem3D");
     atexit_atonexit(atexit_strWorkbenchItem3D);
 }
 }   // namespace ns_init_strWorkbenchItem3D
@@ -147,12 +147,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -177,8 +177,8 @@ void atexit_InterfaceStrings_QRobotModMenu_RobotModMenuStr() { BSFixedString_dto
 namespace ns_atexit_strWorkbenchItem3D {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char strWorkbenchItem3D_WorkbenchMenuBase;
+extern char strWorkbenchItem3D;
 void BSFixedString_dtor(void *object);
 
-void atexit_strWorkbenchItem3D() { BSFixedString_dtor(&strWorkbenchItem3D_WorkbenchMenuBase); }
+void atexit_strWorkbenchItem3D() { BSFixedString_dtor(&strWorkbenchItem3D); }
 }   // namespace ns_atexit_strWorkbenchItem3D

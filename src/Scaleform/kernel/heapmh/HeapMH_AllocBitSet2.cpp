@@ -13,7 +13,7 @@ void* Scaleform_HeapMH_AllocBitSet2MH_ctor(void* apArg1)
 }   // namespace ns_Scaleform_HeapMH_AllocBitSet2MH_ctor
 
 // @f4 0x1422f03c0
-namespace ns_Scaleform_HeapMH_AllocBitSet2MH_Alloc_u_int64_u_int64_Scaleform_HeapMH_MagicHeadersInfo {
+namespace ns_Scaleform_HeapMH_AllocBitSet2MH_Alloc {
 // src: Scaleform GFx 4.3.28, Src/Kernel/HeapMH/HeapMH_AllocBitSet2.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
 // src: PC_PDB_2019 0x1422f03c0
@@ -193,10 +193,10 @@ void* AllocBitSet2MH::Alloc(UPInt bytes, UPInt alignSize,
     return 0;
 }
 }}
-}   // namespace ns_Scaleform_HeapMH_AllocBitSet2MH_Alloc_u_int64_u_int64_Scaleform_HeapMH_MagicHeadersInfo
+}   // namespace ns_Scaleform_HeapMH_AllocBitSet2MH_Alloc
 
 // @f4 0x1422f05c0
-namespace ns_Scaleform_HeapMH_AllocBitSet2MH_Alloc_u_int64_Scaleform_HeapMH_MagicHeadersInfo {
+namespace ns_Scaleform_HeapMH_AllocBitSet2MH_Alloc_2 {
 // src: Scaleform GFx 4.3.28, Src/Kernel/HeapMH/HeapMH_AllocBitSet2.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
 // src: PC_PDB_2019 0x1422f05c0
@@ -362,7 +362,7 @@ void* AllocBitSet2MH::Alloc(UPInt bytes, MagicHeadersInfo* headers)
     return best;
 }
 }}
-}   // namespace ns_Scaleform_HeapMH_AllocBitSet2MH_Alloc_u_int64_Scaleform_HeapMH_MagicHeadersInfo
+}   // namespace ns_Scaleform_HeapMH_AllocBitSet2MH_Alloc_2
 
 // @f4 0x1422f0740
 namespace ns_Scaleform_HeapMH_AllocBitSet2MH_Free {
@@ -827,7 +827,7 @@ Scaleform::HeapMH::BinNodeMH* Scaleform_HeapMH_BinNodeMH_MakeNode(Scaleform::Hea
 }   // namespace ns_Scaleform_HeapMH_BinNodeMH_MakeNode
 
 // @f4 0x1422f0d80
-namespace ns_Scaleform_Heap_BitSet2_MarkBusy_u_long_u_int64_u_int64 {
+namespace ns_Scaleform_Heap_BitSet2_MarkBusy_HeapMH_AllocBitSet2 {
 namespace Scaleform {
 namespace Heap {
 
@@ -894,7 +894,7 @@ void BitSet2::MarkBusy(unsigned long* buf, unsigned __int64 start, unsigned __in
 
 }  // namespace Heap
 }  // namespace Scaleform
-}   // namespace ns_Scaleform_Heap_BitSet2_MarkBusy_u_long_u_int64_u_int64
+}   // namespace ns_Scaleform_Heap_BitSet2_MarkBusy_HeapMH_AllocBitSet2
 
 // @f4 0x1422f1040
 namespace ns_Scaleform_HeapMH_AllocBitSet2MH_ReallocInPlace {

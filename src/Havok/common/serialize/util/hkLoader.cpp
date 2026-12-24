@@ -84,11 +84,11 @@ struct Object
     virtual void vf5(void*, void*, void*);
 };
 
-extern unsigned char hkRootLevelContainerClass_2[];
+extern unsigned char hkRootLevelContainerClass[];
 
 void hkLoader_load_char_hkTypeInfoRegistry(Object* apArg1, void* apArg2, void* apArg3)
 {
-    apArg1->vf5(apArg2, hkRootLevelContainerClass_2, apArg3);
+    apArg1->vf5(apArg2, hkRootLevelContainerClass, apArg3);
 }
 }   // namespace ns_hkLoader_load_char_hkTypeInfoRegistry
 
@@ -105,11 +105,11 @@ struct Object
     virtual void vf4(void*, void*, void*);
 };
 
-extern unsigned char hkRootLevelContainerClass_2[];
+extern unsigned char hkRootLevelContainerClass[];
 
 void hkLoader_load_hkStreamReader_hkTypeInfoRegistry(Object* apArg1, void* apArg2, void* apArg3)
 {
-    apArg1->vf4(apArg2, hkRootLevelContainerClass_2, apArg3);
+    apArg1->vf4(apArg2, hkRootLevelContainerClass, apArg3);
 }
 }   // namespace ns_hkLoader_load_hkStreamReader_hkTypeInfoRegistry
 
@@ -244,12 +244,12 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void hkStringPtr_ctor_void(void*);
+void hkStringPtr_ctor(void*);
 
 void* hkSerializeUtil_ErrorDetails_ctor(Object* apArg1)
 {
     apArg1->m0 = 0;
-    hkStringPtr_ctor_void(&apArg1->m8);
+    hkStringPtr_ctor(&apArg1->m8);
     return apArg1;
 }
 }   // namespace ns_hkSerializeUtil_ErrorDetails_ctor
@@ -335,7 +335,7 @@ struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
 extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct Alloc_141748be0 {
+struct LocalAlloc {
     static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
 };
 struct Elem {
@@ -356,12 +356,12 @@ public:
 
 // src: PC_PDB_2019 0x141748be0
 template <>
-void hkArray<Elem, Alloc_141748be0>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int n) {
     int cap = m_capacityAndFlags & 0x3fffffff;
     if (cap < n) {
         int cap2 = 2 * cap;
         int newCap = (n < cap2) ? cap2 : n;
-        hkArrayUtil::_reserve(Alloc_141748be0::get(), this, newCap, static_cast<int>(sizeof(Elem)));
+        hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
     m_size = n;
 }

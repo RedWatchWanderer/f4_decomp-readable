@@ -8,17 +8,17 @@
 #include <new>
 #include <stdlib.h>
 
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 extern unsigned BSScript_Variable_QNoneValue_local_static_guard;
 extern void atexit_BSScript_Variable_QNoneValue_noneVar();
-extern const char string_3294[];
+extern const char str_Unable_to_resume_function_missing_taskle[];
 
 class BSMemoryContextScope {
     unsigned previous;
 
   public:
-    BSMemoryContextScope(unsigned next) : previous(etMemContextS_2) { etMemContextS_2 = next; }
-    ~BSMemoryContextScope() { etMemContextS_2 = previous; }
+    BSMemoryContextScope(unsigned next) : previous(etMemContextS) { etMemContextS = next; }
+    ~BSMemoryContextScope() { etMemContextS = previous; }
 };
 
 template <class T, template <class> class Policy> class BSTSmartPointer {
@@ -336,7 +336,7 @@ bool VirtualMachine::AttemptFunctionReturn(Stack *apStack, bool abPopFrame, bool
         }
     } else {
         char serrorString[1024];
-        FormatError(apStack, string_3294, ErrorLogger::ERR_ERROR, serrorString, sizeof(serrorString));
+        FormatError(apStack, str_Unable_to_resume_function_missing_taskle, ErrorLogger::ERR_ERROR, serrorString, sizeof(serrorString));
         ErrorLogger &logger = rkErrorLogger;
         logger.PostCachedError(CachedErrorMessageImpl<char *>(serrorString), ErrorLogger::ERR_ERROR);
         // Without a tasklet the pending return has to be queued with an empty value.

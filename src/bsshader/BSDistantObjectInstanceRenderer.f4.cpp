@@ -363,7 +363,7 @@ BSDistantObjectInstanceRenderer::InstancedGeom::~InstancedGeom()
 }   // namespace ns_BSDistantObjectInstanceRenderer_InstancedGeom_dtor
 
 // @f4 0x142831250
-namespace ns_BSTArray_Add_BSDistantObjectInstanceRenderer_InstancedGeom {
+namespace ns_BSTArray_Add_InstancedGeom {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -423,10 +423,10 @@ public:
 class Unknown_Array : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
     // BSTArray<BSDistantObjectInstanceRenderer::InstancedGeom, BSTArrayHeapAllocator>::Add.  src: PC_PDB_2019 0x142831250
-    uint32_t BSTArray_Add_BSDistantObjectInstanceRenderer_InstancedGeom(const BSDistantObjectInstanceRenderer::InstancedGeom& aValue);
+    uint32_t BSTArray_Add_BSDistantObjectInstanceRenderer(const BSDistantObjectInstanceRenderer::InstancedGeom& aValue);
 };
 
-uint32_t Unknown_Array::BSTArray_Add_BSDistantObjectInstanceRenderer_InstancedGeom(const BSDistantObjectInstanceRenderer::InstancedGeom& aValue)
+uint32_t Unknown_Array::BSTArray_Add_BSDistantObjectInstanceRenderer(const BSDistantObjectInstanceRenderer::InstancedGeom& aValue)
 {
     Unknown_Functor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
@@ -438,7 +438,7 @@ uint32_t Unknown_Array::BSTArray_Add_BSDistantObjectInstanceRenderer_InstancedGe
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSDistantObjectInstanceRenderer_InstancedGeom
+}   // namespace ns_BSTArray_Add_InstancedGeom
 
 // @f4 0x142831450
 namespace ns_BSTArray_DestructItems_BSDistantObjectInstanceRenderer {

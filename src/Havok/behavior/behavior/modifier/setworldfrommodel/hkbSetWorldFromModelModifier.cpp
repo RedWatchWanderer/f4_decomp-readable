@@ -4,7 +4,7 @@
 #include <xmmintrin.h>
 
 // @f4 0x141ef5d20
-namespace ns_hkbSetWorldFromModelModifier_ctor_void {
+namespace ns_hkbSetWorldFromModelModifier_ctor {
 class hkbNode_ctor_hkbNodeType_ {
 public:
     explicit hkbNode_ctor_hkbNodeType_(int nodeType) throw();
@@ -69,10 +69,10 @@ hkbSetWorldFromModelModifier::hkbSetWorldFromModelModifier() throw()
     m_setTranslation = true;
     m_setRotation = true;
 }
-}   // namespace ns_hkbSetWorldFromModelModifier_ctor_void
+}   // namespace ns_hkbSetWorldFromModelModifier_ctor
 
 // @f4 0x141ef5d70
-namespace ns_hkbSetWorldFromModelModifier_ctor_hkbSetWorldFromModelModifier {
+namespace ns_hkbSetWorldFromModelModifier_ctor_2 {
 struct Object;
 struct Object2;
 
@@ -96,18 +96,18 @@ struct Object2
 extern unsigned char hkbModifier_vftable[];
 extern unsigned char hkbSetWorldFromModelModifier_vftable[];
 void hkString_memCpy(void*, void*, int);
-void hkbNode_ctor_hkbNode(void*, void*);
+void hkbNode_ctor(void*, void*);
 
 void* hkbSetWorldFromModelModifier_ctor(Object2* apArg1, Object* apArg2)
 {
-    hkbNode_ctor_hkbNode(apArg1, apArg2);
+    hkbNode_ctor(apArg1, apArg2);
     apArg1->m0 = hkbModifier_vftable;
     apArg1->m50 = apArg2->m50;
     apArg1->m0 = hkbSetWorldFromModelModifier_vftable;
     hkString_memCpy(&apArg1->m60, &apArg2->m60, 0x22);
     return apArg1;
 }
-}   // namespace ns_hkbSetWorldFromModelModifier_ctor_hkbSetWorldFromModelModifier
+}   // namespace ns_hkbSetWorldFromModelModifier_ctor_2
 
 // @f4 0x141ef5dd0
 namespace ns_hkbSetWorldFromModelModifier_cloneNode {

@@ -5,20 +5,20 @@
 #include "TESForm.h"
 #include <new>
 
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
   unsigned previous;
-  explicit MemoryContext(unsigned context) : previous(etMemContextS_2) {
-    etMemContextS_2 = context;
+  explicit MemoryContext(unsigned context) : previous(etMemContextS) {
+    etMemContextS = context;
   }
-  ~MemoryContext() throw() { etMemContextS_2 = previous; }
+  ~MemoryContext() throw() { etMemContextS = previous; }
 };
 struct BGSSaveLoadGame {
   char saveLoadState[0x360];
   unsigned flags;
   bool IsLoading() const { return ((flags >> 1) & 1) != 0; }
 };
-extern BGSSaveLoadGame *pSaveLoadGame_2;
+extern BGSSaveLoadGame *pSaveLoadGame;
 class BSReadWriteLock {
 public:
   unsigned uiWriterThread, uiLock;
@@ -44,7 +44,7 @@ class ExtraDataList;
 class TESContainer : public BaseFormComponent {};
 class TESBoundObject : public TESForm {};
 inline bool IsBoundForm(TESForm *form) throw() { return form->IsBoundObject(); }
-extern BaseFormComponent *TESForm_GetFormComponent_TESForm_2(TESForm *, unsigned) throw();
+extern BaseFormComponent *TESForm_GetFormComponent_2(TESForm *, unsigned) throw();
 class BGSInventoryList {
 public:
   char eventSource[0x58];
@@ -182,7 +182,7 @@ public:
   };
   Methods *methods() const { return *reinterpret_cast<Methods *const *>(this); }
   TESContainer *GetContainer() const throw() {
-    return data.pObjectReference ? static_cast<TESContainer *>(TESForm_GetFormComponent_TESForm_2(
+    return data.pObjectReference ? static_cast<TESContainer *>(TESForm_GetFormComponent_2(
                                        data.pObjectReference, 'TNCC'))
                                  : 0;
   }
@@ -217,7 +217,7 @@ inline void DroppedItems::RemoveFront() throw() {
 // src: PC_PDB_2019 0x14040e690
 void TESObjectREFR::ResetInventory(bool abLeveledOnly) throw() {
   MemoryContext context(0x5f);
-  if (!pSaveLoadGame_2->IsLoading()) {
+  if (!pSaveLoadGame->IsLoading()) {
     HasQuestObjectFunctor functor;
     BGSInventoryList *inventory = pInventoryList;
     if (inventory) {
@@ -231,7 +231,7 @@ void TESObjectREFR::ResetInventory(bool abLeveledOnly) throw() {
   }
   if (!GetContainer())
     return;
-  if (!pSaveLoadGame_2->IsLoading()) {
+  if (!pSaveLoadGame->IsLoading()) {
     if (abLeveledOnly) {
       if (pInventoryList)
         pInventoryList->RemoveDefaultLeveledItems();
@@ -247,7 +247,7 @@ void TESObjectREFR::ResetInventory(bool abLeveledOnly) throw() {
   Actor *actor = cFormType == 0x41 ? static_cast<Actor *>(this) : 0;
   if (actor)
     actor->ClearProcessItems();
-  if (pSaveLoadGame_2->IsLoading() ||
+  if (pSaveLoadGame->IsLoading() ||
       (pInventoryList && !pInventoryList->DataA.size))
     ClearInventoryList();
   InitInventoryIfRequired(!abLeveledOnly);

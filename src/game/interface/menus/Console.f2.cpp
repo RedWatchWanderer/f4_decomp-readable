@@ -64,8 +64,8 @@ struct ConsoleBlockState {
 };
 
 extern bool bUseConsoleHotkeys_uValue_str;
-extern MenuModeState *BSTSingletonSDMBase_pinstanceS_26;
-extern ConsoleBlockState *BSTSingletonSDMBase_pinstanceS_84;
+extern MenuModeState *BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
+extern ConsoleBlockState *BSTSingletonSDMBase_pinstanceS_ControlMap;
 extern BSTArray<ConsoleHotkey, BSTArrayHeapAllocator> ConsoleHotkeyArray_2;
 
 class BSInputEventUser {
@@ -85,7 +85,7 @@ protected:
 
 // src: PC_PDB_2019 0x141262770
 void ConsoleHotkeyManager::PerformInputProcessing(const InputEvent *apQueueHead) {
-    if (!bUseConsoleHotkeys_uValue_str || BSTSingletonSDMBase_pinstanceS_26->uiMenuMode > 0 || BSTSingletonSDMBase_pinstanceS_84->ucBlocked > 0 || !ConsoleHotkeyArray_2.size)
+    if (!bUseConsoleHotkeys_uValue_str || BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->uiMenuMode > 0 || BSTSingletonSDMBase_pinstanceS_ControlMap->ucBlocked > 0 || !ConsoleHotkeyArray_2.size)
         return;
     unsigned modifiers = 0;
     for (const InputEvent *event = apQueueHead; event; event = event->next) {

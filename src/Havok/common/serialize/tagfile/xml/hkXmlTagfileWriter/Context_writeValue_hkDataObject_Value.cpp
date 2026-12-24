@@ -202,8 +202,8 @@ public:
     hkDataArrayImpl* m_impl;
 };
 
-int calcWrapMod_hkXmlTagfileWriter(const hkTypeManager::Type* type);
-const char* nameFromType_hkXmlTagfileWriter(const hkTypeManager::Type* type);
+int calcWrapMod(const hkTypeManager::Type* type);
+const char* nameFromType(const hkTypeManager::Type* type);
 
 namespace
 {
@@ -331,10 +331,10 @@ void Context::writeValue(const Value& value, hkOstream& os)
 inline void Context::writeArray(const hkDataArray& arr, hkOstream& os)
 {
     hkTypeManager::Type* type = arr.getType();
-    int wrapMod = calcWrapMod_hkXmlTagfileWriter(type);
+    int wrapMod = calcWrapMod(type);
     int column = 1;
     int size = arr.getSize();
-    const char* tag = nameFromType_hkXmlTagfileWriter(type);
+    const char* tag = nameFromType(type);
     hkTypeManager::SubType st = type->getSubType();
     if (unsigned(st - hkTypeManager::SUB_TYPE_BYTE) <= unsigned(hkTypeManager::SUB_TYPE_INT - hkTypeManager::SUB_TYPE_BYTE))
     {

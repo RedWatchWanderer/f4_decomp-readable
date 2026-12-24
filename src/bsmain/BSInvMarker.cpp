@@ -379,7 +379,7 @@ namespace ns_BSInvMarker_CreateObject {
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
-extern char string_2;
+extern char str_empty;
 extern uint8_t atexit_BSFixedString_QEmptyString_empty_address;
 extern uint8_t BSInvMarker_TagS;
 
@@ -395,7 +395,7 @@ struct Marker
     uint16_t unk20;
 };
 
-void NiExtraData_ctor_void(Marker* marker);
+void NiExtraData_ctor(Marker* marker);
 extern const void* const BSInvMarker_vftable[];
 void NiExtraData_SetName(Marker* marker, const void* arg);
 
@@ -416,7 +416,7 @@ Marker* BSInvMarker_CreateObject()
     Marker* marker = (Marker*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);
     if (marker)
     {
-        NiExtraData_ctor_void(marker);
+        NiExtraData_ctor(marker);
         marker->vtable = BSInvMarker_vftable;
         marker->unk20 = 0;
         marker->unk18 = 0x3f800000;
@@ -430,7 +430,7 @@ Marker* BSInvMarker_CreateObject()
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &string_2);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
         atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty_address);
     }
 
@@ -453,12 +453,12 @@ struct Object
 
 extern char BSInvMarker_TagS[];
 extern void* BSInvMarker_vftable[];
-void NiExtraData_ctor_void();
+void NiExtraData_ctor();
 void NiExtraData_SetName(Object*, void*);
 
 Object* BSInvMarker_ctor(Object* apThis)
 {
-	NiExtraData_ctor_void();
+	NiExtraData_ctor();
 	apThis->pVtable = BSInvMarker_vftable;
 	apThis->u18 = 0x3f800000;
 	apThis->u20 = 0;
@@ -518,7 +518,7 @@ class NiRTTI;
 class BSInvMarker;
 extern const NiRTTI BSInvMarker_ms_RTTI;
 
-// src: RTTI identifies the receiver of BSInvMarker_GetRTTI_void. The modding community identifies slot 2 as GetRTTI.
+// src: RTTI identifies the receiver of BSInvMarker_GetRTTI_2. The modding community identifies slot 2 as GetRTTI.
 const NiRTTI* BSInvMarker_GetRTTI(const BSInvMarker*)
 {
     return &BSInvMarker_ms_RTTI;

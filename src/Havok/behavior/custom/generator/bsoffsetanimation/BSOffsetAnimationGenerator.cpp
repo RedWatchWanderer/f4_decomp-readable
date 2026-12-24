@@ -1,8 +1,263 @@
 // Functions of Havok/behavior/custom/generator/bsoffsetanimation/BSOffsetAnimationGenerator in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
+#include <stdint.h>
 #include <windows.h>
 #include <intrin.h>
-#include "hkPlanarPrelude.h"
+
+// @f4 0x141f6fd90
+namespace ns_BSOffsetAnimationGenerator_ctor {
+// src: RTTI (BSOffsetAnimationGenerator : hkbGenerator : hkbNode) and Havok's class shape. Constructor: the
+// generator part for node type 0x12, the offset-animation data part (stored before the final vtable, so it is a
+// base), two empty arrays, an empty frame range, flag word 1, and the node flags at +0x30 cleared.
+
+class hkbNode;
+void hkbNode_ctor_hkbNodeType(hkbNode* node, int nodeType) throw();   // hkbNode(hkbNodeType)
+
+// src: Havok (hkbNode)
+class __declspec(novtable) hkbNode
+{
+public:
+    hkbNode(int nodeType) { hkbNode_ctor_hkbNodeType(this, nodeType); }
+    virtual ~hkbNode();
+
+    char unk08[0x30 - 0x08];
+    uint64_t flags;   // 30
+    char unk38[0x50 - 0x38];
+};
+
+struct Member
+{
+    Member() { hkbGeneratorPartitionInfo_ctor(); }
+    void hkbGeneratorPartitionInfo_ctor() throw();
+
+    char unk00[0x28];
+};
+
+// src: Havok (hkbGenerator)
+class hkbGenerator : public hkbNode
+{
+public:
+    hkbGenerator(int nodeType) : hkbNode(nodeType), unk78(0) { flags |= 1; }
+    virtual ~hkbGenerator();
+
+    Member unk50;          // 50
+    void* unk78;                    // 78
+};
+
+// The offset data part of the generator: the animation generator, the offset clip and the playback rate.
+struct OffsetData
+{
+    OffsetData() : animationGenerator(0), offsetClip(0), unkA8(0), rate(1.0f) {}
+
+    char unk80[0x90 - 0x80];
+    void* animationGenerator;   // 90
+    char unk98[0xa0 - 0x98];
+    void* offsetClip;           // a0
+    void* unkA8;                // a8
+    float rate;                 // b0
+};
+
+// src: Havok (hkArray<T>)
+template <class T>
+struct LocalHkArray
+{
+    LocalHkArray() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
+
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+struct State
+{
+    State() : active(true), unkE1(false) {}
+
+    bool active;                         // 00
+    bool unkE1;                          // 01
+};
+
+// src: RTTI (BSOffsetAnimationGenerator)
+class BSOffsetAnimationGenerator : public hkbGenerator, public OffsetData
+{
+public:
+    BSOffsetAnimationGenerator();
+    virtual ~BSOffsetAnimationGenerator();
+
+    LocalHkArray<float> offsets;     // b8
+    LocalHkArray<float> times;       // c8
+    int32_t currentFrame;                // d8
+    int32_t lastFrame;                   // dc
+    State state;                // e0
+};
+
+BSOffsetAnimationGenerator::BSOffsetAnimationGenerator()
+    : hkbGenerator(0x12), currentFrame(0), lastFrame(-1)
+{
+    flags = 0;
+}
+}   // namespace ns_BSOffsetAnimationGenerator_ctor
+
+// @f4 0x141f6fe40
+namespace ns_BSOffsetAnimationGenerator_ctor_hkFinishLoadedObjectFlag {
+extern const void* hkbGenerator_vftable[];
+extern const void* BSOffsetAnimationGenerator_vftable[];
+
+struct hkFinishLoadedObjectFlag
+{
+    int finishing;
+};
+
+struct OffsetAnimationGenerator;
+void hkbNode_ctor_hkFinishLoadedObjectFlag(OffsetAnimationGenerator* generator, hkFinishLoadedObjectFlag flag);
+void hkbGeneratorPartitionInfo_ctor(void* object);
+
+struct GeneratorArray
+{
+    void* data;
+    int32_t size;
+    uint32_t capacityAndFlags;
+
+    void Init()
+    {
+        data = 0;
+        size = 0;
+        capacityAndFlags = 0x80000000;
+    }
+};
+
+struct OffsetAnimationGenerator
+{
+    const void* const* vtable;
+    uint8_t unk08[0x28];
+    void* unk30;
+    uint8_t unk38[0xb];
+    uint8_t unk43;
+    uint8_t unk44[0xc];
+    void* unk50;
+    uint8_t unk58[0x60];
+    GeneratorArray unkB8;
+    GeneratorArray unkC8;
+    uint32_t unkD8;
+    uint32_t unkDC;
+    bool unkE0;
+    bool unkE1;
+
+    OffsetAnimationGenerator* BSOffsetAnimationGenerator_ctor_hkFinishLoadedObjectFlag(hkFinishLoadedObjectFlag flag);
+};
+
+OffsetAnimationGenerator* OffsetAnimationGenerator::BSOffsetAnimationGenerator_ctor_hkFinishLoadedObjectFlag(hkFinishLoadedObjectFlag flag)
+{
+    hkbNode_ctor_hkFinishLoadedObjectFlag(this, flag);
+    vtable = hkbGenerator_vftable;
+    hkbGeneratorPartitionInfo_ctor(&unk50);
+    vtable = BSOffsetAnimationGenerator_vftable;
+    unkB8.Init();
+    unkC8.Init();
+    unkD8 = 0;
+    unkDC = 0xffffffff;
+    unkE0 = true;
+    unkE1 = false;
+    void** slot = &unk30;
+    *slot = 0;
+    if (flag.finishing)
+        unk43 = 0x12;
+    return this;
+}
+}   // namespace ns_BSOffsetAnimationGenerator_ctor_hkFinishLoadedObjectFlag
+
+// @f4 0x141f6fee0
+namespace ns_BSOffsetAnimationGenerator_activate {
+void BSOffsetAnimationGenerator_SetupOffset();
+
+void BSOffsetAnimationGenerator_activate(void)
+{
+    BSOffsetAnimationGenerator_SetupOffset();
+    return;
+}
+}   // namespace ns_BSOffsetAnimationGenerator_activate
+
+// @f4 0x141f6fef0
+namespace ns_BSOffsetAnimationGenerator_deactivate {
+// src: REASONED initializes the selected object fields to their observed default values.
+void InitializeFieldsD0AndC0AndE1(uint8_t* fields) {
+    *reinterpret_cast<uint32_t*>(fields + 208) = 0;
+    *reinterpret_cast<uint32_t*>(fields + 192) = 0;
+    fields[225] = 0;
+}
+}   // namespace ns_BSOffsetAnimationGenerator_deactivate
+
+// @f4 0x141f6ff10
+namespace ns_BSOffsetAnimationGenerator_cloneNode {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
+extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
+extern "C" void* BSOffsetAnimationGenerator_ctor(void* mem, void* arg);
+
+struct hkMemoryAllocator {
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* p, int numBytes);
+};
+
+struct hkMemoryRouter {
+    uint64_t unk00[11];
+    hkMemoryAllocator* m_heap;
+};
+
+// src: Havok SDK (hkMemoryRouter heap alloc + construct)
+void* AllocAndConstruct(void* arg) {
+    hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    void* mem = router->m_heap->blockAlloc(0xf0);
+    return mem ? BSOffsetAnimationGenerator_ctor(mem, arg) : 0;
+}
+}   // namespace ns_BSOffsetAnimationGenerator_cloneNode
+
+// @f4 0x141f6ff60
+namespace ns_BSOffsetAnimationGenerator_getMaxNumChildren {
+void GetNumberOfChildren();
+
+void BSOffsetAnimationGenerator_getMaxNumChildren(void)
+{
+    GetNumberOfChildren();
+    return;
+}
+}   // namespace ns_BSOffsetAnimationGenerator_getMaxNumChildren
+
+// @f4 0x141f6ff70
+namespace ns_BSOffsetAnimationGenerator_getChildren {
+class hkbNode;
+struct hkbNodeChildInfo {
+  hkbNode *m_node;
+  hkbNode *m_nodeClone;
+  hkBool m_ignoreEvents, m_reset, m_syncToParent, m_stopped;
+  hkbNodeChildInfo()
+      : m_node(0), m_nodeClone(0), m_ignoreEvents(false), m_reset(false), m_syncToParent(false),
+        m_stopped(false) {}
+};
+struct ChildrenInfo {
+  hkArray<hkbNodeChildInfo> &m_childInfos;
+};
+class BSOffsetAnimationGenerator {
+public:
+  char m_pad0[0x90];
+  hkbNode *m_generator;
+  char m_pad1[0xa0 - 0x98];
+  hkbNode *m_offsetGenerator;
+};
+extern int GetNumberOfChildren(BSOffsetAnimationGenerator &arOffsetGen, int aFlags);
+// src: PC_PDB_2019 0x141f6ff70
+void BSOffsetAnimationGenerator_getChildren(BSOffsetAnimationGenerator *self, int flags, ChildrenInfo &childrenInfo) {
+  int numChildren = GetNumberOfChildren(*self, flags);
+  childrenInfo.m_childInfos.setSize(numChildren);
+  childrenInfo.m_childInfos[0].m_node = self->m_generator;
+  childrenInfo.m_childInfos[0].m_syncToParent = true;
+  if (numChildren > 1) {
+    childrenInfo.m_childInfos[1].m_node = self->m_offsetGenerator;
+    childrenInfo.m_childInfos[1].m_syncToParent = false;
+  }
+}
+}   // namespace ns_BSOffsetAnimationGenerator_getChildren
 
 // @f4 0x141f70070
 namespace ns_BSOffsetAnimationGenerator_isValid {
@@ -68,8 +323,8 @@ bool BSOffsetAnimationGenerator_isValid(OffsetAnimationGeneratorView* generator,
 // @f4 0x141f700f0
 namespace ns_BSOffsetAnimationGenerator_update {
 extern DWORD hkMonitorStream_m_instance;
-extern const char string_92[];
-extern const char string_2373[];
+extern const char str_Et[];
+extern const char str_TtBSOffsetAnimationGenerator_update[];
 
 struct ProfilerEntry {
     const char* name;
@@ -92,7 +347,7 @@ void BSOffsetAnimationGenerator_update(void* self, void* arg)
     ProfilerEntry* entry = ctx->cursor;
     if (entry < ctx->end)
     {
-        entry->name = string_2373;
+        entry->name = str_TtBSOffsetAnimationGenerator_update;
         uint64_t stamp = __rdtsc();
         entry->unk08 = (uint32_t)stamp;
         ctx->cursor = entry + 1;
@@ -104,7 +359,7 @@ void BSOffsetAnimationGenerator_update(void* self, void* arg)
     entry = ctx->cursor;
     if (entry < ctx->end)
     {
-        entry->name = string_92;
+        entry->name = str_Et;
         uint64_t stamp = __rdtsc();
         entry->unk08 = (uint32_t)stamp;
         ctx->cursor = entry + 1;
@@ -232,7 +487,7 @@ struct Host {
 };
 
 extern "C" SubObj* hkbBehaviorGraph_getNodeClone(void* a, void* b);
-extern "C" SubObj* hkbGeneratorSyncInfo_ctor_void(void* mem);
+extern "C" SubObj* hkbGeneratorSyncInfo_ctor(void* mem);
 extern "C" void hkString_memCpy(SubObj* dst, void* src, uint32_t sz);
 extern "C" void hkbGenerator_updateSync(Host* self);
 
@@ -247,7 +502,7 @@ void BSOffsetAnimationGenerator_updateSync(Host* self, Arg2* arg2) {
         if (!self->obj78) {
             hkMemoryRouter* r = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             void* mem = r->m_heap->blockAlloc(0xa8);
-            self->obj78 = mem ? hkbGeneratorSyncInfo_ctor_void(mem) : 0;
+            self->obj78 = mem ? hkbGeneratorSyncInfo_ctor(mem) : 0;
         }
         SubObj* dst = self->obj78;
         hkString_memCpy(dst, src, 0xa8);
@@ -311,7 +566,7 @@ hkBool BSOffsetAnimationGenerator::SampleOffsetData(const hkaAnimationBinding& b
 #pragma pop_macro("g_vectorfConstants")
 
 // @f4 0x141f70a80
-namespace ns_BSOffsetAnimationGenerator_ctor_BSOffsetAnimationGenerator {
+namespace ns_BSOffsetAnimationGenerator_ctor_2 {
 class hkbGeneratorPartitionInfo {
 public:
     hkbGeneratorPartitionInfo();
@@ -409,7 +664,7 @@ BSOffsetAnimationGenerator::BSOffsetAnimationGenerator(const BSOffsetAnimationGe
 {
     m_userData = 0;
 }
-}   // namespace ns_BSOffsetAnimationGenerator_ctor_BSOffsetAnimationGenerator
+}   // namespace ns_BSOffsetAnimationGenerator_ctor_2
 
 // @f4 0x141f70b60
 namespace ns_GetNumberOfChildren {

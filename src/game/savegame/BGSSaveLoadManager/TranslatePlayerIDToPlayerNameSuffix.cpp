@@ -17,14 +17,14 @@ public:
 extern "C" BSFixedString BSFixedString_QEmptyString_empty;
 extern "C" unsigned int BSFixedString_QEmptyString_local_static_guard;
 extern "C" void atexit_BSFixedString_QEmptyString_empty();
-extern "C" char string_2[];
-extern "C" char string_778[];
-extern "C" char string_27[];
-extern "C" char string_779[];
+extern "C" char str_empty[];
+extern "C" char str_empty_34[];
+extern "C" char str_empty_11[];
+extern "C" char str_empty_35[];
 extern "C" const char* sModdedString_uValue_str;
 extern "C" const char* sSurvivalString_uValue_str;
-extern "C" unsigned int ModdedSaveFlag_2;
-extern "C" unsigned int SurvivalSaveFlag_2;
+extern "C" unsigned int ModdedSaveFlag;
+extern "C" unsigned int SurvivalSaveFlag;
 
 namespace {
 void TranslatePlayerIDToPlayerNameSuffix(unsigned __int64 aPlayerID, BSFixedString& arNameSuffix)
@@ -32,7 +32,7 @@ void TranslatePlayerIDToPlayerNameSuffix(unsigned __int64 aPlayerID, BSFixedStri
     if (!(BSFixedString_QEmptyString_local_static_guard & 1))
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        new (&BSFixedString_QEmptyString_empty) BSFixedString(string_2);
+        new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
         atexit(&atexit_BSFixedString_QEmptyString_empty);
     }
 
@@ -44,23 +44,23 @@ void TranslatePlayerIDToPlayerNameSuffix(unsigned __int64 aPlayerID, BSFixedStri
 
     char buffer[0x104];
     memset(buffer, 0, 0x104);
-    strcat_s(buffer, 0x104, string_778);
+    strcat_s(buffer, 0x104, str_empty_34);
 
     bool hasFirst = false;
-    if (highFlags & ModdedSaveFlag_2)
+    if (highFlags & ModdedSaveFlag)
     {
         strcat_s(buffer, 0x104, sModdedString_uValue_str);
         hasFirst = true;
     }
 
-    if (highFlags & SurvivalSaveFlag_2)
+    if (highFlags & SurvivalSaveFlag)
     {
         if (hasFirst)
-            strcat_s(buffer, 0x104, string_27);
+            strcat_s(buffer, 0x104, str_empty_11);
         strcat_s(buffer, 0x104, sSurvivalString_uValue_str);
     }
 
-    strcat_s(buffer, 0x104, string_779);
+    strcat_s(buffer, 0x104, str_empty_35);
     arNameSuffix = buffer;
 }
 } // namespace

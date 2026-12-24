@@ -26,7 +26,7 @@ class TESWorldSpace;
 class BSPathingAvoidNodeArray;
 class HandleManager;
 struct ObjectstoAcquire;
-struct Owner_140e33e70;
+struct Owner;
 class TESPackage;
 
 enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_0 = 0 };
@@ -623,7 +623,7 @@ public:
     BSPathingLocation MakePathingLocation(const Actor* apActor);
     BSPathingLocation MakePathingLocation(const BGSWorldLocation& arLocation);
 };
-extern Pathing* BSTSingletonSDMBase_pinstanceS_3;
+extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
 
 class IMovementInterface
 {
@@ -1106,16 +1106,16 @@ public:
     int iMode;   // 0x40
     uint32_t unk044;
 };
-extern VATS* BSTSingletonSDMBase_pinstanceS_57;
+extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;
 
 class BGSSynchronizedAnimationManager
 {
 public:
     bool IsReferenceInSynchronizedScene(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> > aRef) const;
 };
-extern BGSSynchronizedAnimationManager* BSTSingletonSDMBase_pinstanceS_73;
+extern BGSSynchronizedAnimationManager* BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
 // Q14: the manager's singleton accessor (inline in the engine).
-inline BGSSynchronizedAnimationManager* GetSynchronizedAnimationManager() { return BSTSingletonSDMBase_pinstanceS_73; }
+inline BGSSynchronizedAnimationManager* GetSynchronizedAnimationManager() { return BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager; }
 
 class BGSDefaultObjectManager
 {
@@ -1594,7 +1594,7 @@ extern int Main_iSceneIsComplex;
 extern float fAIIdleWaitTimeComplexScene_uValue_str;
 extern float fAIIdleWaitTime_uValue_str;
 
-TESPackage* AIProcess_GetPackageThatIsRunning_AIProcess_2(AIProcess* apProcess, Actor* apActor);
+TESPackage* AIProcess_GetPackageThatIsRunning_2(AIProcess* apProcess, Actor* apActor);
 bool ActorState_DoGetMoveModeBits(const ActorState& arState, unsigned short ausBits);
 bool Actor_DidPathingFail(Actor* apActor);
 bool Actor_IsWaitingOnPath(Actor* apActor);
@@ -1630,7 +1630,7 @@ typedef BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREF
 // teleport door, and cower once it is cornered or safe.
 void AIProcess::ProcessFlee_High(Actor* apActor)
 {
-    FleePackage* pfleePackage = static_cast<FleePackage*>(AIProcess_GetPackageThatIsRunning_AIProcess_2(this, apActor));
+    FleePackage* pfleePackage = static_cast<FleePackage*>(AIProcess_GetPackageThatIsRunning_2(this, apActor));
     if (!pfleePackage || pfleePackage->GetPackType() != 0x16)
         return;
 
@@ -1689,7 +1689,7 @@ void AIProcess::ProcessFlee_High(Actor* apActor)
             pHigh->uiFleeCount = 0;
         apActor->StopMoving(1.0f);
         pfleePackage->SetFleeing(true);
-        if (pHigh && !(apActor == pPlayer && BSTSingletonSDMBase_pinstanceS_57->iMode == 1) &&
+        if (pHigh && !(apActor == pPlayer && BSTSingletonSDMBase_pinstanceS_VATS->iMode == 1) &&
             !GetSynchronizedAnimationManager()->IsReferenceInSynchronizedScene(apActor->GetHandle()))
         {
             unsigned int uisitState = apActor->unknown120();
@@ -1758,7 +1758,7 @@ void AIProcess::ProcessFlee_High(Actor* apActor)
             sprequest = spfleeRequest;
         }
         sprequest->SetTraversalFlags(apActor->GetTraversalFlags());
-        sprequest->SetStartLocation(BSTSingletonSDMBase_pinstanceS_3->MakePathingLocation(apActor));
+        sprequest->SetStartLocation(BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(apActor));
         sprequest->SetStartRadius(apActor->unknown638());
         sprequest->SetDoorMode(!apActor->GetRace()->GetRaceFlag(20));
         float fgoalRadius = (float)pfleePackage->GetLocationRadius(apActor);
@@ -1843,7 +1843,7 @@ void AIProcess::ProcessFlee_High(Actor* apActor)
                         sprequest = spfleeRequest;
                     }
                     sprequest->SetTraversalFlags(apActor->GetTraversalFlags());
-                    sprequest->SetStartLocation(BSTSingletonSDMBase_pinstanceS_3->MakePathingLocation(apActor));
+                    sprequest->SetStartLocation(BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(apActor));
                     sprequest->fStartRadius = apActor->unknown638();
                     sprequest->kStart.uiClientData &= ~2;
                     sprequest->kStart.uiClientData |= 1;
@@ -1902,7 +1902,7 @@ void AIProcess::ProcessFlee_High(Actor* apActor)
         {
             BSTSmartPointer<PathingRequestFlee> sprequest(new PathingRequestFlee);
             sprequest->SetTraversalFlags(apActor->GetTraversalFlags());
-            sprequest->SetStartLocation(BSTSingletonSDMBase_pinstanceS_3->MakePathingLocation(apActor));
+            sprequest->SetStartLocation(BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(apActor));
             sprequest->fStartRadius = apActor->unknown638();
             sprequest->kStart.uiClientData &= ~2;
             sprequest->kStart.uiClientData |= 1;
@@ -1915,7 +1915,7 @@ void AIProcess::ProcessFlee_High(Actor* apActor)
             DoorTeleportData* pteleport = spteleportDoor->GetTeleport();
             BGSWorldLocation teleportWorldLoc;
             pteleport->GetTeleportWorldLocation(teleportWorldLoc);
-            sprequest->SetDestination(BSTSingletonSDMBase_pinstanceS_3->MakePathingLocation(teleportWorldLoc));
+            sprequest->SetDestination(BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(teleportWorldLoc));
             pfleePackage->SetTeleportDoor(0);
             sprequest->fStartRadius = apActor->unknown638();
             sprequest->kStart.uiClientData &= ~2;
@@ -1941,7 +1941,7 @@ void AIProcess::ProcessFlee_High(Actor* apActor)
             }
             else
             {
-                if (pHigh && !(apActor == pPlayer && BSTSingletonSDMBase_pinstanceS_57->iMode == 1) &&
+                if (pHigh && !(apActor == pPlayer && BSTSingletonSDMBase_pinstanceS_VATS->iMode == 1) &&
                     !GetSynchronizedAnimationManager()->IsReferenceInSynchronizedScene(apActor->GetHandle()))
                 {
                     unsigned int uisitState = apActor->unknown120();

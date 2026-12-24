@@ -7,9 +7,9 @@
 extern void* (*bnet_impl_Memory_s_allocator)(size_t uiSize);
 
 // Slots from the callback base vtable (slot 1 is the call entry point).
-struct CbBase_142625850
+struct CbBase
 {
-    virtual ~CbBase_142625850();
+    virtual ~CbBase();
     virtual void Call();
 };
 
@@ -48,10 +48,10 @@ public:
     void (*pDeleter)(T*);
 };
 
-template<class Result, class Info> class Callback : public ::CbBase_142625850
+template<class Result, class Info> class Callback : public ::CbBase
 {
 public:
-    virtual UniquePtr<::CbBase_142625850> BaseClone() const;
+    virtual UniquePtr<::CbBase> BaseClone() const;
     virtual void UnknownVirtual18();
     virtual UniquePtr<Callback> Clone() const;
 
@@ -132,7 +132,7 @@ public:
     _impl::FixedVector<NetworkError, 3> errors;
     CRITICAL_SECTION errorLock;
     bool winsockStarted;
-    ProducerConsumerQueue<UniquePtr<::CbBase_142625850>, ta::ThreadSafe> callbacks;
+    ProducerConsumerQueue<UniquePtr<::CbBase>, ta::ThreadSafe> callbacks;
     char m_pad0[0x1a6f0 - 0x3b8];
     char m_emptyName[1];
 
@@ -170,7 +170,7 @@ struct LogEventRequest : BaseHttpRequest
 {
     LogEventRequest(void const* pAllocator, unsigned __int64 uiProductId, unsigned __int64 uiProductName,
         unsigned __int64 uiEventType, unsigned __int64 uiOperationId, unsigned __int64 uiTime,
-        char const* pszDataA, char const* pszDataB, CbBase_142625850 const& arCallback);
+        char const* pszDataA, char const* pszDataB, CbBase const& arCallback);
 
     char m_body[0x23628];
 };
@@ -181,7 +181,7 @@ typedef bnet::Callback<bnet_std::void_t, bnet::HttpResponseInfo> LogCallback;
 typedef bnet::UniquePtr<bnet::BaseHttpRequest> RequestPtr;
 
 // src: PDB 1.10.155 bnet::AsyncOperationProxy::AsyncOperationProxy(void)
-bnet::AsyncOperationProxy bnet_AsyncOperationProxy_ctor_void();
+bnet::AsyncOperationProxy bnet_AsyncOperationProxy_ctor_2();
 
 // src: PDB 1.10.155 bnet::GlobalInfo::GetProduct
 extern bnet::Product* bnet_GlobalInfo_GetProduct(bnet::GlobalInfo* pInfo);
@@ -193,7 +193,7 @@ extern size_t bnet_impl_StringUtil_CodePointLength_char(char* pszText);
 extern RequestPtr bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest(bnet::BaseHttpRequest* pRequest);
 
 // src: PDB 1.10.155 bnet::EventLog::anonymous_namespace::DoLogEvent
-bnet::AsyncOperationProxy bnet_EventLog_DoLogEvent_2(unsigned __int64 uiEventType, unsigned __int64 uiOperationId,
+bnet::AsyncOperationProxy bnet_EventLog_DoLogEvent_chrono(unsigned __int64 uiEventType, unsigned __int64 uiOperationId,
     bnet::EventLog::EventTime kTime, char* pszDataA, char* pszDataB, LogCallback& arCallback)
 {
     if (!bnet::bnet_g_bnet->CanConnect(14))
@@ -202,16 +202,16 @@ bnet::AsyncOperationProxy bnet_EventLog_DoLogEvent_2(unsigned __int64 uiEventTyp
         pResult->eError = bnet::BNetError(0x1000000000001);
         pResult->uiOperationId = (uint64_t)-3;
         {
-            bnet::UniquePtr<::CbBase_142625850> pPosted(
-                reinterpret_cast<bnet::UniquePtr<::CbBase_142625850>&&>(pResult));
+            bnet::UniquePtr<::CbBase> pPosted(
+                reinterpret_cast<bnet::UniquePtr<::CbBase>&&>(pResult));
             // Q14: the queue address goes through a temporary so the null test is on the address itself.
-            struct QRef { bnet::IProducerConsumerQueue<bnet::UniquePtr<::CbBase_142625850> >* p; } q = { &bnet::bnet_g_bnet->callbacks };
+            struct QRef { bnet::IProducerConsumerQueue<bnet::UniquePtr<::CbBase> >* p; } q = { &bnet::bnet_g_bnet->callbacks };
             if (q.p)
-                q.p->Enqueue(static_cast<bnet::UniquePtr<::CbBase_142625850>&&>(pPosted));
+                q.p->Enqueue(static_cast<bnet::UniquePtr<::CbBase>&&>(pPosted));
             else
                 pPosted->Call();
         }
-        return bnet_AsyncOperationProxy_ctor_void();
+        return bnet_AsyncOperationProxy_ctor_2();
     }
 
     bnet::GlobalInfo kInfo;

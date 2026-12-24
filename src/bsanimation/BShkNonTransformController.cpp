@@ -103,7 +103,7 @@ bool BShkNonTransformController_ConstructionInfo_SetString(char* dest, const cha
 }   // namespace ns_BShkNonTransformController_ConstructionInfo_SetString
 
 // @f4 0x1416e6a60
-namespace ns_BShkNonTransformController_Create_hkStringPtr_u_int_NiAVObject {
+namespace ns_BShkNonTransformController_Create_hkStringPtr {
 struct ConstructionInfo
 {
     void* m0;
@@ -127,13 +127,13 @@ struct Object2
     virtual bool vf1(ConstructionInfo*);
 };
 
-void* BSTSingletonImplicit_QInstance_BGShkPhonemeController() throw();
+void* BSTSingletonImplicit_QInstance_BShkNonTransformController() throw();
 void BShkNonTransformController_ConstructionInfo_ParseName(ConstructionInfo*) throw();
 Object* BSTFactoryManager_GetFactory_BShkNonTransformController(void*, void*) throw();
 void* BSFixedString_ctor_char(BSFixedString*, const char*) throw();
 void BSFixedString_dtor(BSFixedString*) throw();
 
-Object2* BShkNonTransformController_Create_hkStringPtr_u_int_NiAVObject(void* apArg1, int apArg2, void* apArg3)
+Object2* BShkNonTransformController_Create_hkStringPtr(void* apArg1, int apArg2, void* apArg3)
 {
     ConstructionInfo tmp;
     tmp.m0 = apArg1;
@@ -143,7 +143,7 @@ Object2* BShkNonTransformController_Create_hkStringPtr_u_int_NiAVObject(void* ap
     BSFixedString tmp3;
     void* result2 = BSFixedString_ctor_char(&tmp3, tmp.name);
     Object2* value6 = 0;
-    void* result3 = BSTSingletonImplicit_QInstance_BGShkPhonemeController();
+    void* result3 = BSTSingletonImplicit_QInstance_BShkNonTransformController();
     Object* result4 = BSTFactoryManager_GetFactory_BShkNonTransformController(result3, result2);
     if (result4 != 0)
     {
@@ -160,10 +160,10 @@ Object2* BShkNonTransformController_Create_hkStringPtr_u_int_NiAVObject(void* ap
     }
     return value6;
 }
-}   // namespace ns_BShkNonTransformController_Create_hkStringPtr_u_int_NiAVObject
+}   // namespace ns_BShkNonTransformController_Create_hkStringPtr
 
 // @f4 0x1416e6b30
-namespace ns_BShkNonTransformController_Create_BShkNonTransformController_ConstructionInfo {
+namespace ns_BShkNonTransformController_Create_ConstructionInfo {
 struct Context
 {
     uint64_t unk00;
@@ -172,7 +172,7 @@ struct Context
     char name[4];
 };
 
-struct BSFixedString_1416e6b30
+struct LocalBSFixedString
 {
     const char* data;
 };
@@ -189,17 +189,17 @@ struct Resolver
     virtual Handler* resolve() = 0;
 };
 
-BSFixedString_1416e6b30* BSFixedString_ctor_char(BSFixedString_1416e6b30* string, const char* text);
-void BSFixedString_dtor(BSFixedString_1416e6b30* string);
-void* BSTSingletonImplicit_QInstance_BGShkPhonemeController();
-Resolver* BSTFactoryManager_GetFactory_BShkNonTransformController(void* manager, BSFixedString_1416e6b30* name);
+LocalBSFixedString* BSFixedString_ctor_char(LocalBSFixedString* string, const char* text);
+void BSFixedString_dtor(LocalBSFixedString* string);
+void* BSTSingletonImplicit_QInstance_BShkNonTransformController();
+Resolver* BSTFactoryManager_GetFactory_BShkNonTransformController(void* manager, LocalBSFixedString* name);
 
-Handler* BShkNonTransformController_Create_BShkNonTransformController_ConstructionInfo(Context* context)
+Handler* BShkNonTransformController_Create_ConstructionInfo(Context* context)
 {
-    BSFixedString_1416e6b30 name;
-    BSFixedString_1416e6b30* namePtr = BSFixedString_ctor_char(&name, context->name);
+    LocalBSFixedString name;
+    LocalBSFixedString* namePtr = BSFixedString_ctor_char(&name, context->name);
     Handler* handler = 0;
-    Resolver* resolver = BSTFactoryManager_GetFactory_BShkNonTransformController(BSTSingletonImplicit_QInstance_BGShkPhonemeController(), namePtr);
+    Resolver* resolver = BSTFactoryManager_GetFactory_BShkNonTransformController(BSTSingletonImplicit_QInstance_BShkNonTransformController(), namePtr);
     if (resolver != 0)
         handler = resolver->resolve();
     BSFixedString_dtor(&name);
@@ -214,10 +214,10 @@ Handler* BShkNonTransformController_Create_BShkNonTransformController_Constructi
     }
     return handler;
 }
-}   // namespace ns_BShkNonTransformController_Create_BShkNonTransformController_ConstructionInfo
+}   // namespace ns_BShkNonTransformController_Create_ConstructionInfo
 
 // @f4 0x1416e6bd0
-namespace ns_BShkNonTransformController_FindTarget_char_NiAVObject {
+namespace ns_BShkNonTransformController_FindTarget_char {
 class BSFixedString;
 class BSUtilities;
 class BShkNonTransformController;
@@ -272,10 +272,10 @@ bool BShkNonTransformController::FindTarget(char const * apName, NiAVObject * ap
     }
     return *(int64_t *)(self + 0x10) != 0;
 }
-}   // namespace ns_BShkNonTransformController_FindTarget_char_NiAVObject
+}   // namespace ns_BShkNonTransformController_FindTarget_char
 
 // @f4 0x1416e6c50
-namespace ns_BSTScatterTableKernel_GetAt_BShkNonTransformController {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkNonTransformController {
 struct Resource;
 struct ResourceKey;
 
@@ -294,10 +294,10 @@ struct ResourceTable
     uint32_t freeHint;
     const ResourceEntry* chainEnd;
 
-    bool BSTScatterTableKernel_GetAt_BShkNonTransformController(ResourceEntry* entries, uint32_t hash, const ResourceKey* const& key, Resource*& result);
+    bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkNonTransformController(ResourceEntry* entries, uint32_t hash, const ResourceKey* const& key, Resource*& result);
 };
 
-bool ResourceTable::BSTScatterTableKernel_GetAt_BShkNonTransformController(ResourceEntry* entries, uint32_t hash, const ResourceKey* const& key, Resource*& result)
+bool ResourceTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkNonTransformController(ResourceEntry* entries, uint32_t hash, const ResourceKey* const& key, Resource*& result)
 {
     ResourceEntry* found = 0;
     if (entries)
@@ -323,7 +323,7 @@ bool ResourceTable::BSTScatterTableKernel_GetAt_BShkNonTransformController(Resou
         result = found->resource;
     return present;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BShkNonTransformController
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkNonTransformController
 
 // @f4 0x1416e6ce0
 namespace ns_BSTCreateFactoryManager_Create_BShkNonTransformController {
@@ -337,14 +337,14 @@ public:
     virtual void* Create();
 };
 
-FactoryManager* BSTSingletonImplicit_QInstance_BGShkPhonemeController();
+FactoryManager* BSTSingletonImplicit_QInstance_BShkNonTransformController();
 FactoryCreator* BSTFactoryManager_GetFactory_BShkNonTransformController(FactoryManager* manager, const BSFixedString& name);
 
 // src: reasoned name (singleton creator table lookup by name, then the creator's Create slot)
 void* CreateByName(const BSFixedString& name)
 {
     void* result = 0;
-    FactoryCreator* creator = BSTFactoryManager_GetFactory_BShkNonTransformController(BSTSingletonImplicit_QInstance_BGShkPhonemeController(), name);
+    FactoryCreator* creator = BSTFactoryManager_GetFactory_BShkNonTransformController(BSTSingletonImplicit_QInstance_BShkNonTransformController(), name);
     if (creator)
         result = creator->Create();
     return result;
@@ -352,7 +352,7 @@ void* CreateByName(const BSFixedString& name)
 }   // namespace ns_BSTCreateFactoryManager_Create_BShkNonTransformController
 
 // @f4 0x1416e6d30
-namespace ns_BSTScatterTableKernel_GetAt_BShkNonTransformController_2 {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkNonTransformController_2 {
 struct TableEntry {
     uint64_t key;
     uint64_t value;
@@ -365,10 +365,10 @@ struct HashTable {
     uint64_t unk08;
     TableEntry* sentinel;
 
-    TableEntry* BSTScatterTableKernel_GetAt_BShkNonTransformController_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
+    TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkNonTransformController_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BShkNonTransformController_2(TableEntry* table, uint32_t hash, const uint64_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkNonTransformController_2(TableEntry* table, uint32_t hash, const uint64_t& key) const {
     TableEntry* res = 0;
     if (table) {
         TableEntry* entry = &table[hash & (capacity - 1)];
@@ -385,11 +385,11 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BShkNonTransformController_2(
     }
     return res;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BShkNonTransformController_2
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkNonTransformController_2
 
 // @f4 0x1416e6d90
-namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_IBSTCreator_BShkNonTransformController {
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
+namespace ns_BSTScatterTableBase_GetAtImpl_BShkNonTransformController {
+extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
 struct Entry { uint64_t key; void* value; Entry* next; };
 
@@ -404,7 +404,7 @@ struct Table {
     __forceinline Entry* find(const uint64_t& key)
     {
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key, 0);
+        BSCRC32_GenerateCRC_uint64(&hash, key, 0);
         Entry* result = 0;
         if (entries) {
             Entry* e = &entries[hash & (capacity - 1)];
@@ -428,11 +428,11 @@ bool ScatterTableGet(Table* table, const uint64_t& key, void*& value)
         value = entry->value;
     return found;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_IBSTCreator_BShkNonTransformController
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_BShkNonTransformController
 
 // @f4 0x1416e6e30
 namespace ns_BSTFactoryManager_GetFactory_BShkNonTransformController {
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
+extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
 struct Entry { uint64_t key; void* value; Entry* next; };
 
@@ -447,7 +447,7 @@ struct Table {
     __forceinline Entry* find(const uint64_t& key)
     {
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key, 0);
+        BSCRC32_GenerateCRC_uint64(&hash, key, 0);
         Entry* result = 0;
         if (entries) {
             Entry* e = &entries[hash & (capacity - 1)];

@@ -22,25 +22,25 @@ extern SampleSource *BSXAudio2GameSound_pAudioImplementation;
 extern Sample *pDefaultMonoOutputMatrix, *pDefaultStereoOutputMatrix;
 extern const SampleParameters DefaultMonoOutputC, DefaultStereoOutputLeftC, DefaultStereoOutputRightC;
 unsigned BSXAudio2Audio_QChannelMask(SampleSource *);
-void MixToSpeakerConfig_float_8_u_int_float(const SampleParameters *, unsigned, Sample *);
+void MixToSpeakerConfig(const SampleParameters *, unsigned, Sample *);
 struct ScratchSamples {
   Sample *data;
 };
-void MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(ScratchSamples *, size_t, unsigned);
+void MemoryManager_AutoScrapBuffer_ctor_uint64(ScratchSamples *, size_t, unsigned);
 void MemoryManager_AutoScrapBuffer_dtor(ScratchSamples *);
 
 void BSXAudio2GameSound_SetupDefaultOutputMatrices() {
   unsigned count = BSXAudio2GameSound_pAudioImplementation->count;
   pDefaultMonoOutputMatrix = new (sampleHeap) Sample[count];
   pDefaultStereoOutputMatrix = new (sampleHeap) Sample[count * 2];
-  MixToSpeakerConfig_float_8_u_int_float(&DefaultMonoOutputC, BSXAudio2Audio_QChannelMask(BSXAudio2GameSound_pAudioImplementation), pDefaultMonoOutputMatrix);
+  MixToSpeakerConfig(&DefaultMonoOutputC, BSXAudio2Audio_QChannelMask(BSXAudio2GameSound_pAudioImplementation), pDefaultMonoOutputMatrix);
   ScratchSamples scratch;
-  MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(&scratch, sizeof(Sample) * count, 8);
+  MemoryManager_AutoScrapBuffer_ctor_uint64(&scratch, sizeof(Sample) * count, 8);
   Sample *values = scratch.data;
-  MixToSpeakerConfig_float_8_u_int_float(&DefaultStereoOutputLeftC, BSXAudio2Audio_QChannelMask(BSXAudio2GameSound_pAudioImplementation), scratch.data);
+  MixToSpeakerConfig(&DefaultStereoOutputLeftC, BSXAudio2Audio_QChannelMask(BSXAudio2GameSound_pAudioImplementation), scratch.data);
   for (unsigned i = 0; i < count; ++i)
     pDefaultStereoOutputMatrix[2 * i] = values[i];
-  MixToSpeakerConfig_float_8_u_int_float(&DefaultStereoOutputRightC, BSXAudio2Audio_QChannelMask(BSXAudio2GameSound_pAudioImplementation), values);
+  MixToSpeakerConfig(&DefaultStereoOutputRightC, BSXAudio2Audio_QChannelMask(BSXAudio2GameSound_pAudioImplementation), values);
   for (unsigned i = 0; i < count; ++i)
     pDefaultStereoOutputMatrix[2 * i + 1] = values[i];
   MemoryManager_AutoScrapBuffer_dtor(&scratch);

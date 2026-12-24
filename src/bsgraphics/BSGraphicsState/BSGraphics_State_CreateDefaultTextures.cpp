@@ -5,7 +5,7 @@
 #include "NiRefObject.h"
 #include "NiPointer_NiTexture.h"
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 namespace BSRandom {
 unsigned int UnsignedInt(unsigned int minimum, unsigned int limit);
@@ -56,8 +56,8 @@ namespace {
 class ScopedMemoryContext {
 public:
     ScopedMemoryContext(uint32_t value)
-        : previous(etMemContextS_2) { etMemContextS_2 = value; }
-    ~ScopedMemoryContext() { etMemContextS_2 = previous; }
+        : previous(etMemContextS) { etMemContextS = value; }
+    ~ScopedMemoryContext() { etMemContextS = previous; }
 private:
     uint32_t previous;
 };

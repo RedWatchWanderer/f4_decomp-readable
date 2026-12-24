@@ -5,7 +5,7 @@
 #include <emmintrin.h>
 
 // @f4 0x1420055e0
-namespace ns_hkQTransformf_setInverse_hkQTransformf {
+namespace ns_hkQTransformf_setInverse {
 // src: PC_PDB_2019 0x1420055e0
 // hkQTransformf::setInverse(hkQTransformf const& qt)
 
@@ -116,7 +116,7 @@ void hkQTransformf::setInverse(const hkQTransformf& qt)
     t._setRotatedDir(m_rotation, qt.m_translation);
     m_translation.m_quad = _mm_xor_ps(t.m_quad, _mm_castsi128_ps(_mm_shuffle_epi32(sign, 0)));
 }
-}   // namespace ns_hkQTransformf_setInverse_hkQTransformf
+}   // namespace ns_hkQTransformf_setInverse
 
 // @f4 0x142006f30
 namespace ns_hkQTransformf_isOk {

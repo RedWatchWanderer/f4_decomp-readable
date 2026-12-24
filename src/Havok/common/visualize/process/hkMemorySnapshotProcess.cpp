@@ -55,15 +55,15 @@ struct Object
     unsigned char m18; // +0x18
 };
 
-extern unsigned char hkMemorySnapshotProcess_vftable[];
-extern unsigned char hkMemorySnapshotProcess_vftable_2[];
+extern unsigned char hkMemorySnapshotProcess_vftable_hkReferencedObject[];
+extern unsigned char hkMemorySnapshotProcess_vftable_hkProcess[];
 
 Object* hkMemorySnapshotProcess_ctor(Object* apArg1)
 {
     apArg1->m8 = 0xffff0001;
     apArg1->m18 = 1;
-    apArg1->m0 = hkMemorySnapshotProcess_vftable;
-    apArg1->m10 = hkMemorySnapshotProcess_vftable_2;
+    apArg1->m0 = hkMemorySnapshotProcess_vftable_hkReferencedObject;
+    apArg1->m10 = hkMemorySnapshotProcess_vftable_hkProcess;
     return apArg1;
 }
 }   // namespace ns_hkMemorySnapshotProcess_ctor

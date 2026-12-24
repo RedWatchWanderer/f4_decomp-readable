@@ -125,9 +125,9 @@ void ConvertUByteToFloatStream(float* destination, unsigned int components, cons
 }
 
 extern "C" const unsigned short* BSDynamicTriShape_LockDynamicDataForRead(BSDynamicTriShape* shape);
-extern "C" void ApplyDifferentialMorph_FffTriDiffMorphS_float_NiPoint3_u_int(FffTriMorphS* morph, float weight, NiPoint3* positions, unsigned int vertexCount);
-extern "C" void ApplyWrinkleWeightsToGeometry_WrinkleWeightData_float_float_u_int(WrinkleWeightData* wrinkle, float weight, float* eyeData, unsigned int vertexCount);
-extern "C" void ApplyStatisticalMorphToGeometry_FffTriStatMorphS_float_NiPoint3_NiPoint3(FffTriMorphS* morph, float weight, NiPoint3* positions, NiPoint3* basePositions);
+extern "C" void ApplyDifferentialMorph_FffTriDiffMorphS_float(FffTriMorphS* morph, float weight, NiPoint3* positions, unsigned int vertexCount);
+extern "C" void ApplyWrinkleWeightsToGeometry(WrinkleWeightData* wrinkle, float weight, float* eyeData, unsigned int vertexCount);
+extern "C" void ApplyStatisticalMorphToGeometry(FffTriMorphS* morph, float weight, NiPoint3* positions, NiPoint3* basePositions);
 extern "C" bool BSFaceGenManager_bApplyWrinkles_uValue_str;
 extern "C" const BSFixedString BSFaceGenBaseMorphExtraData_sTag;
 
@@ -169,9 +169,9 @@ void ApplyMorphs(unsigned int morphCount, FffTriMorphS** morphs, WrinkleWeightDa
         const float weight = weights[i];
         if (morph->type == 0)
         {
-            ApplyDifferentialMorph_FffTriDiffMorphS_float_NiPoint3_u_int(morph, weight, positions, shape->GetVertexCount());
+            ApplyDifferentialMorph_FffTriDiffMorphS_float(morph, weight, positions, shape->GetVertexCount());
             if (wrinkle && hasEyeData && BSFaceGenManager_bApplyWrinkles_uValue_str)
-                ApplyWrinkleWeightsToGeometry_WrinkleWeightData_float_float_u_int(wrinkle, weight, eyeData, shape->GetVertexCount());
+                ApplyWrinkleWeightsToGeometry(wrinkle, weight, eyeData, shape->GetVertexCount());
         }
         else
         {
@@ -181,7 +181,7 @@ void ApplyMorphs(unsigned int morphCount, FffTriMorphS** morphs, WrinkleWeightDa
                     shape->GetExtraData(BSFaceGenBaseMorphExtraData_sTag));
                 basePositions = baseMorph->AccessBaseVerts(baseAccessor);
             }
-            ApplyStatisticalMorphToGeometry_FffTriStatMorphS_float_NiPoint3_NiPoint3(morph, weight, positions, basePositions);
+            ApplyStatisticalMorphToGeometry(morph, weight, positions, basePositions);
         }
     }
 
@@ -235,7 +235,7 @@ struct DenseTriMorph : FffTriMorphS {
     unsigned int vertexCount;
 };
 extern "C" BSFixedString BSFaceGenBaseMorphExtraData_sTag;
-extern "C" void ApplyDifferentialMorph_FffTriDiffMorphS_float_NiPoint3_u_int(SparseTriMorph*, float, NiPoint3*, unsigned int);
+extern "C" void ApplyDifferentialMorph_FffTriDiffMorphS_float(SparseTriMorph*, float, NiPoint3*, unsigned int);
 extern "C" void ApplyStatisticalMorphToBase(DenseTriMorph*, float, NiPoint3*, unsigned int);
 
 namespace BSFaceGenMorph {
@@ -254,7 +254,7 @@ void ApplyMorphsToBase(unsigned int count, FffTriMorphS** morphs, float* weights
         float weight = *weights;
         if (morph->format == 0 && weight >= -1.0f && !(weight > 1.0f) &&
             vertexCount >= static_cast<SparseTriMorph*>(morph)->requiredVertexCount) {
-            ApplyDifferentialMorph_FffTriDiffMorphS_float_NiPoint3_u_int(static_cast<SparseTriMorph*>(morph), weight, verts, vertexCount);
+            ApplyDifferentialMorph_FffTriDiffMorphS_float(static_cast<SparseTriMorph*>(morph), weight, verts, vertexCount);
         } else if (morph->format == 1) {
             DenseTriMorph* dense = static_cast<DenseTriMorph*>(morph);
             ApplyStatisticalMorphToBase(dense, weight, verts, vertexCount < dense->vertexCount ? vertexCount : dense->vertexCount);

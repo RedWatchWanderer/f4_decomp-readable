@@ -14,12 +14,12 @@ namespace ns_DetectionManager_QueueDetectionRequest {
 extern float real_ff7fffff;
 extern char BSTArrayBase_IAllocatorFunctor_vftable[], BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 class MemoryContext {
     unsigned previous;
 public:
-    explicit MemoryContext(unsigned context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContext() { etMemContextS_2 = previous; }
+    explicit MemoryContext(unsigned context) : previous(etMemContextS) { etMemContextS = context; }
+    ~MemoryContext() { etMemContextS = previous; }
 };
 class AITimeStamp {
 public:
@@ -127,8 +127,8 @@ public:
         return index;
     }
 };
-extern unsigned BSTBinaryHeap_MoveUp_DetectionManager(DetectionQueueHeap *, unsigned) throw();
-extern unsigned BSTBinaryHeap_MoveDown_DetectionManager(DetectionQueueHeap *, unsigned) throw();
+extern unsigned BSTBinaryHeap_MoveUp_NiPointer(DetectionQueueHeap *, unsigned) throw();
+extern unsigned BSTBinaryHeap_MoveDown_NiPointer(DetectionQueueHeap *, unsigned) throw();
 class DetectionManager {
     DetectionQueueHeap DetectionQueue;
     BSSpinLock DetectionQueueLock;
@@ -149,7 +149,7 @@ void DetectionManager::QueueDetectionRequest(ActorKnowledge *apActorKnowledge, A
             unsigned index = DetectionQueue.AppendSlot(allocator);
             if (index != ~0u) {
                 new (static_cast<NiPointer<ActorKnowledge> *>(DetectionQueue.data) + index) NiPointer<ActorKnowledge>(knowledge);
-                BSTBinaryHeap_MoveUp_DetectionManager(&DetectionQueue, index);
+                BSTBinaryHeap_MoveUp_NiPointer(&DetectionQueue, index);
             }
         }
         const ActorHandle handle = apActorKnowledge->hTarget;
@@ -164,8 +164,8 @@ void DetectionManager::QueueDetectionRequest(ActorKnowledge *apActorKnowledge, A
         for (unsigned i = 0; i < DetectionQueue.size && index == ~0u; ++i)
             if (static_cast<NiPointer<ActorKnowledge> *>(DetectionQueue.data)[i].m_pObject == knowledge.m_pObject)
                 index = i;
-        if (index < DetectionQueue.size && BSTBinaryHeap_MoveUp_DetectionManager(&DetectionQueue, index) == index)
-            BSTBinaryHeap_MoveDown_DetectionManager(&DetectionQueue, index);
+        if (index < DetectionQueue.size && BSTBinaryHeap_MoveUp_NiPointer(&DetectionQueue, index) == index)
+            BSTBinaryHeap_MoveDown_NiPointer(&DetectionQueue, index);
     }
 }
 }   // namespace ns_DetectionManager_QueueDetectionRequest

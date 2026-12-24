@@ -1,11 +1,18 @@
 // Functions of bsscript/BSScriptStack in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include <new>
 #include <intrin.h>
-#include <stdint.h>
+#include "MemoryManager.h"
+#include <utility>
+#include "BSFixedString.h"
+#include "BSIntrusiveRefCounted.h"
 #include <stdlib.h>
+#include <stdint.h>
 
 // @f4 0x142701ff0
 namespace ns_BSScript_StackFrame_PreSave {
@@ -260,12 +267,12 @@ public:
   }
 };
 
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 extern const BSFixedString sEmptyStackTraceC_BSScriptStack;
 struct MemoryContext {
   unsigned previous;
-  MemoryContext() : previous(etMemContextS_2) { etMemContextS_2 = 18; }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  MemoryContext() : previous(etMemContextS) { etMemContextS = 18; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 namespace BSScript {
 class StackFrame {
@@ -505,10 +512,384 @@ bool BSScript_Stack_SaveEmptyStack(BSStorage &stream, BSScript::IVMSaveLoadInter
 }
 }   // namespace ns_BSScript_Stack_SaveEmptyStack
 
+// @f4 0x1427053e0
+#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BSScript_Stack_DumpDebugInfo_BSTSmartPointer {
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+
+int BSsprintf(char* apBuffer, unsigned __int64 auiSize, const char* apFormat, ...);
+
+namespace BSStringPool
+{
+    class Entry;
+}
+
+// src: PDB 1.10.155 (class BSFixedString, member pData, the constructors, the destructor and QString; the
+// size, 0x8; the shared header does not declare its members yet)
+class BSFixedString
+{
+public:
+    BSFixedString();
+    ~BSFixedString();
+    const char* QString() const;
+
+    BSStringPool::Entry* pData;   // 0x00
+};
+
+// src: PDB 1.10.155 (struct BSIntrusiveRefCounted, member uiRefCount, IncRef and DecRef; the size, 0x4)
+struct BSIntrusiveRefCounted
+{
+    unsigned int IncRef() { return _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
+    unsigned int DecRef() { return _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)); }
+
+    unsigned int uiRefCount;   // 0x00
+};
+
+// src: PDB 1.10.155 (struct template BSTSmartPointerIntrusiveRefCount, Acquire and Release with their parameter)
+template <class T>
+struct BSTSmartPointerIntrusiveRefCount
+{
+    static T* Acquire(T* apPtr)
+    {
+        if (apPtr) apPtr->IncRef();
+        return apPtr;
+    }
+
+    static void Release(T* apPtr)
+    {
+        if (apPtr && apPtr->DecRef() == 0)
+            delete apPtr;
+    }
+};
+
+// src: PDB 1.10.155 (class template BSTSmartPointer, member pPtr, the default and copy constructors, the
+// destructor, GetPtr and operator->; the size, 0x8)
+template <class T, template <class> class RefCountPolicy>
+class BSTSmartPointer
+{
+public:
+    BSTSmartPointer() : pPtr(0) {}
+    BSTSmartPointer(const BSTSmartPointer& arOther) { pPtr = RefCountPolicy<T>::Acquire(arOther.pPtr); }
+    ~BSTSmartPointer() { RefCountPolicy<T>::Release(pPtr); }
+
+    T* GetPtr() const { return pPtr; }
+    T* operator->() const { return pPtr; }
+
+    T* pPtr;   // 0x00
+};
+
+// src: PDB 1.10.155 (class template BSTArray over its allocator and base: the default constructor, the
+// destructor, Clear with its parameter and operator[]; the bases at 0x0 and 0x18)
+template <class T, class TAllocator>
+class BSTArray : protected TAllocator, public BSTArrayBase
+{
+public:
+    BSTArray() {}
+    ~BSTArray() { Clear(true); }
+
+    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
+
+    void Clear(bool abFreeMemory)
+    {
+        T* pElement = static_cast<T*>(this->QBuffer());
+        if (pElement)
+        {
+            const unsigned int uiCount = size;
+            for (unsigned int uiElement = 0; uiElement < uiCount; ++uiElement)
+            {
+                pElement->~T();
+                ++pElement;
+            }
+            if (abFreeMemory) this->Deallocate();
+            size = 0;
+        }
+    }
+};
+
+// src: PDB 1.10.155 (class template BSScrapArray, base BSTArray<T, BSScrapArrayAllocator> at 0x0; the size, 0x20)
+template <class T>
+class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
+{
+public:
+    BSScrapArray() {}
+};
+
+namespace BSScript
+{
+    class IComplexType;
+    class ObjectTypeInfo;
+
+    // src: PDB 1.10.155 (class TypeInfo, the union member uData and its members, the enumeration RawType with
+    // its enumerators, the default constructor and GetRawType; the size, 0x8)
+    class TypeInfo
+    {
+    public:
+        enum RawType
+        {
+            NONE = 0,
+            OBJECT = 1,
+            STRING = 2,
+            INT = 3,
+            FLOAT = 4,
+            BOOL = 5,
+            VAR = 6,
+            STRUCT = 7,
+            TYPE_MAX = 8,
+            ARRAY_TYPE_START = 10,
+            ARRAY_OBJECT = 11,
+            ARRAY_STRING = 12,
+            ARRAY_INT = 13,
+            ARRAY_FLOAT = 14,
+            ARRAY_BOOL = 15,
+            ARRAY_VAR = 0x10,
+            ARRAY_STRUCT = 0x11,
+            ARRAY_TYPE_MAX = 0x12,
+            RAWTYPE_FORCE_UINT32_SIZE = -1
+        };
+
+        TypeInfo()
+        {
+            uData.pComplexTypeInfo = 0;
+            uData.eRawType = NONE;
+        }
+
+        RawType GetRawType() const;
+
+        union
+        {
+            RawType eRawType;
+            IComplexType* pComplexTypeInfo;
+        } uData;   // 0x00
+    };
+
+    // src: PDB 1.10.155 (struct IObjectHandlePolicy, the virtual destructor and the virtual slots in declaration order with their
+    // parameters; the size, 0x8)
+    class IObjectHandlePolicy
+    {
+    public:
+        virtual ~IObjectHandlePolicy();
+        virtual bool HandleIsType(unsigned int auiType, unsigned __int64 auiHandle) const = 0;
+        virtual bool GetHandleType(unsigned __int64 auiHandle, unsigned int& aruiType) const = 0;
+        virtual bool IsHandleLoaded(unsigned __int64 auiHandle) const = 0;
+        virtual bool IsHandleObjectAvailable(unsigned __int64 auiHandle) const = 0;
+        virtual bool ShouldAttemptToCleanHandle(unsigned __int64 auiHandle) const = 0;
+        virtual unsigned __int64 EmptyHandle() const = 0;
+        virtual unsigned __int64 GetHandleForObject(unsigned int auiType, const void* apObject) const = 0;
+        virtual bool HasParent(unsigned __int64 auiHandle) const = 0;
+        virtual unsigned __int64 GetParentHandle(unsigned __int64 auiHandle) const = 0;
+        virtual unsigned __int64 GetHandleScriptsMovedFrom(unsigned __int64 auiHandle) const = 0;
+        virtual unsigned __int64 GetSaveRemappedHandle(unsigned __int64 auiHandle) const = 0;
+        virtual void* GetObjectForHandle(unsigned int auiType, unsigned __int64 auiHandle) const = 0;
+        virtual void PersistHandle(unsigned __int64 auiHandle) = 0;
+        virtual void ReleaseHandle(unsigned __int64 auiHandle) = 0;
+        virtual void ConvertHandleToString(unsigned __int64 auiHandle, BSFixedString& arsString) const = 0;
+    };
+
+    // src: PDB 1.10.155 (class Object, the bit fields and members at their offsets, the destructor, GetHandle, IncRef, DecRef, the static
+    // operator delete and pHandlePolicy; the size, 0x30)
+    class Object
+    {
+    public:
+        ~Object();
+        unsigned __int64 GetHandle() const;
+        void IncRef();
+        unsigned int DecRef();
+
+        static void operator delete(void* apMem) { if (apMem) MemoryManager::Instance().Deallocate(apMem, false); }
+        static IObjectHandlePolicy* pHandlePolicy;
+
+        unsigned int bConstructed : 1;          // 0x00 bit 0
+        unsigned int bInitialized : 1;          // 0x00 bit 1
+        unsigned int bValid : 1;                // 0x00 bit 2
+        unsigned int uiRemainingPropsToInit : 29;   // 0x00 bit 3
+        BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> pType;   // 0x08
+        BSFixedString sCurrentState;            // 0x10
+        void* pLockStructure;                   // 0x18
+        unsigned __int64 hHandle;               // 0x20
+        unsigned int uiRefCountAndHandleLock;   // 0x28
+    };
+
+    // src: PDB 1.10.155 (class Variable, VarType and uiValue at their offsets, the default constructor, the destructor, QType,
+    // AsObjectReference, CastToString and Cleanup with their parameters; the size, 0x10)
+    class Variable
+    {
+    public:
+        Variable() : VarType(), uiValue(0) {}
+        ~Variable() { Cleanup(); }
+
+        const TypeInfo& QType() const { return VarType; }
+        const BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount>& AsObjectReference() const;
+        void CastToString(char* asBuffer, unsigned int auiBufferSize, bool abQuoteStringType, bool abObjectHandleOnly) const;
+
+    private:
+        void Cleanup();
+
+        TypeInfo VarType;           // 0x00
+        unsigned __int64 uiValue;   // 0x08
+    };
+
+    // src: PDB 1.10.155 (class IComplexType, base BSIntrusiveRefCounted at 0x8, the destructor and virtual
+    // slot 1; the size, 0x10)
+    class IComplexType : public BSIntrusiveRefCounted
+    {
+    public:
+        virtual ~IComplexType();
+        virtual TypeInfo::RawType GetRawType() const = 0;
+    };
+
+    // src: PDB 1.10.155 (class ObjectTypeInfo, base IComplexType, the destructor, virtual slot 1, QName and
+    // sName at 0x10; the size, 0x58)
+    class ObjectTypeInfo : public IComplexType
+    {
+    public:
+        virtual ~ObjectTypeInfo();
+        virtual TypeInfo::RawType GetRawType() const;
+
+        const BSFixedString& QName() const { return sName; }
+
+        BSFixedString sName;    // 0x10
+        uint8_t unknown018[0x40];
+    };
+
+    // src: PDB 1.10.155 (class ICachedErrorMessage, the constructor, the virtual destructor and GetErrorMsg with its parameter; the size, 0x8)
+    class ICachedErrorMessage
+    {
+    public:
+        ICachedErrorMessage();
+        virtual ~ICachedErrorMessage();
+        virtual void GetErrorMsg(BSFixedString& arsMessage) const = 0;
+    };
+
+    namespace Internal
+    {
+        // src: PDB 1.10.155 (class template CachedErrorMessageImpl, base ICachedErrorMessage, members Message
+        // at 0x8 and sCachedValue at 0x10, the constructor taking the message and GetErrorMsg; the size, 0x18)
+        template <class T>
+        class CachedErrorMessageImpl : public ICachedErrorMessage
+        {
+        public:
+            CachedErrorMessageImpl(T aMessage) : Message(aMessage) {}
+            virtual void GetErrorMsg(BSFixedString& arsMessage) const;
+
+            T Message;                  // 0x08
+            BSFixedString sCachedValue;   // 0x10
+        };
+
+        // src: PDB 1.10.155 (class IFuncCallQuery, base BSIntrusiveRefCounted at 0x8, the enumeration CallType
+        // with its enumerators, the destructor and virtual slot 1; the size, 0x10)
+        class IFuncCallQuery : public BSIntrusiveRefCounted
+        {
+        public:
+            enum CallType
+            {
+                METHOD = 0,
+                STATIC = 1,
+                PROP_GET = 2,
+                PROP_SET = 3,
+                TYPE_MAX = 4
+            };
+
+            virtual ~IFuncCallQuery();
+            virtual bool GetFunctionCallInfo(CallType& aeCallType, BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount>& arkObjType, BSFixedString& arsFuncName, Variable& arkSelf, BSScrapArray<Variable>& arkArgs) const = 0;
+        };
+    }
+
+    // src: PDB 1.10.155 (class ErrorLogger, the enumeration Severity with its enumerators and the PostCachedError overload used here with its
+    // parameters; the members and virtual slots a call here does not use are left out)
+    class ErrorLogger
+    {
+    public:
+        enum Severity
+        {
+            ERR_INFO = 0,
+            ERR_WARNING = 1,
+            ERR_ERROR = 2,
+            ERR_FATAL = 3,
+            ERR_COUNT = 4
+        };
+
+    private:
+        // private in the game: the decorated name of the call target is the private form (src: PDB 1.10.155, the public symbol); Stack calls it
+        friend class Stack;
+        void PostCachedError(const ICachedErrorMessage& aErrorFunctor, Severity aeSeverity);
+    };
+
+    // src: PDB 1.10.155 (class Stack, the DumpDebugInfo overload used here and DumpBaseDebugInfo with their parameters; the members a call
+    // here does not use are left out)
+    class Stack
+    {
+    public:
+        void DumpDebugInfo(const BSTSmartPointer<Internal::IFuncCallQuery, BSTSmartPointerIntrusiveRefCount>& akCallQuery, ErrorLogger& arkErrorLogger) const;
+
+    private:
+        void DumpBaseDebugInfo(ErrorLogger& arkErrorLogger) const;
+    };
+}
+
+// BSScript::Object::pHandlePolicy (src: PDB 1.10.155), read through its placeholder.
+extern BSScript::IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
+
+
+// src: PC_PDB_2019 0x1427053e0
+void BSScript::Stack::DumpDebugInfo(const BSTSmartPointer<BSScript::Internal::IFuncCallQuery, BSTSmartPointerIntrusiveRefCount>& akCallQuery, BSScript::ErrorLogger& arkErrorLogger) const
+{
+    DumpBaseDebugInfo(arkErrorLogger);
+
+    BSScript::Internal::IFuncCallQuery::CallType ecallType = BSScript::Internal::IFuncCallQuery::METHOD;
+    BSTSmartPointer<BSScript::ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> pobjType;
+    BSFixedString sfuncName;
+    BSScript::Variable kself;
+    BSScrapArray<BSScript::Variable> kargs;
+
+    if (akCallQuery.GetPtr() != 0 && akCallQuery->GetFunctionCallInfo(ecallType, pobjType, sfuncName, kself, kargs))
+    {
+        char sbuffer[1024];
+
+        if (kself.QType().GetRawType() == BSScript::TypeInfo::OBJECT)
+        {
+            BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> spSelfObj(kself.AsObjectReference());
+            BSFixedString sselfObj;
+            BSScript_Object_pHandlePolicy->ConvertHandleToString(spSelfObj->GetHandle(), sselfObj);
+            BSsprintf(sbuffer, 1024, "\t\t[%s].", sselfObj.QString());
+        }
+        else
+        {
+            strcpy_s(sbuffer, 1024, "\t\t<unknown self>.");
+        }
+
+        if (pobjType.GetPtr() != 0)
+        {
+            strcat_s(sbuffer, 1024, pobjType->QName().QString());
+            strcat_s(sbuffer, 1024, ".");
+        }
+        else
+        {
+            strcat_s(sbuffer, 1024, "<unknown object>.");
+        }
+
+        strcat_s(sbuffer, 1024, sfuncName.QString());
+        strcat_s(sbuffer, 1024, "() - (requested call)");
+        arkErrorLogger.PostCachedError(BSScript::Internal::CachedErrorMessageImpl<char*>(sbuffer), BSScript::ErrorLogger::ERR_INFO);
+
+        for (unsigned int i = 0; i < kargs.size; ++i)
+        {
+            char svarString[994];
+            kargs[i].CastToString(svarString, 994, true, false);
+            BSsprintf(sbuffer, 1024, "\t\t\t[param %u]: %s", i, svarString);
+            arkErrorLogger.PostCachedError(BSScript::Internal::CachedErrorMessageImpl<char*>(sbuffer), BSScript::ErrorLogger::ERR_INFO);
+        }
+    }
+}
+}   // namespace ns_BSScript_Stack_DumpDebugInfo_BSTSmartPointer
+#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
 // @f4 0x142705790
-namespace ns_BSScript_Stack_DumpDebugInfo_u_int_BSScript_ErrorLogger_bool {
+namespace ns_BSScript_Stack_DumpDebugInfo_uint {
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
-extern const char string_2[];
+extern const char str_empty[];
 
 class BSFixedString {
 public:
@@ -519,12 +900,12 @@ private:
     const char* data;
 };
 
-void BSFixedString_ctor_void(BSFixedString* string) throw();
+void BSFixedString_ctor(BSFixedString* string) throw();
 void BSFixedString_dtor(BSFixedString* string) throw();
 
 inline BSFixedString::BSFixedString() throw()
 {
-    BSFixedString_ctor_void(this);
+    BSFixedString_ctor(this);
 }
 
 inline BSFixedString::~BSFixedString() throw()
@@ -604,7 +985,7 @@ void Stack::DumpDebugInfo(unsigned int auiFrameOffset, ErrorLogger& arkErrorLogg
     unsigned int index = 0;
     for (const StackFrame* frame = pTop; frame; frame = frame->pNext) {
         if (index == auiFrameOffset) {
-            DumpFrameDebugInfo(*frame, string_2, arkErrorLogger, abVerbose);
+            DumpFrameDebugInfo(*frame, str_empty, arkErrorLogger, abVerbose);
             return;
         }
         ++index;
@@ -616,7 +997,443 @@ void Stack::DumpDebugInfo(unsigned int auiFrameOffset, ErrorLogger& arkErrorLogg
 }
 
 }
-}   // namespace ns_BSScript_Stack_DumpDebugInfo_u_int_BSScript_ErrorLogger_bool
+}   // namespace ns_BSScript_Stack_DumpDebugInfo_uint
+
+// @f4 0x142705d40
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BSScript_Stack_PushBlankFrame {
+#define BSTARRAY_SPECIAL_MEMBERS
+
+// src: PC_PDB_2019 0x142705d40 (function name and the locals)
+// src: PDB 1.10.155 (namespace, class, struct, enumeration, member, method, virtual function and template argument names, the
+// layouts of the stand-in types; untouched ranges are gaps named by their offset)
+
+// src: PDB 1.10.155 (class, member, IncRef and DecRef)
+struct BSIntrusiveRefCounted
+{
+    unsigned int IncRef() { return _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
+    unsigned int DecRef() { return _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)); }
+
+    unsigned int uiRefCount;  // 00
+};
+
+// src: PDB 1.10.155 (policy, Acquire and Release with their parameters)
+template <class T>
+struct BSTSmartPointerIntrusiveRefCount
+{
+    static T* Acquire(T* apPtr)
+    {
+        if (apPtr) apPtr->IncRef();
+        return apPtr;
+    }
+
+    static void Release(T* apPtr)
+    {
+        if (apPtr && apPtr->DecRef() == 0) delete apPtr;
+    }
+};
+
+// src: PDB 1.10.155 (policy, Acquire and Release with their parameters)
+template <class T>
+struct BSTSmartPointerAutoPtr
+{
+    static T* Acquire(T*& arPtr)
+    {
+        T* pPtr = arPtr;
+        arPtr = 0;
+        return pPtr;
+    }
+
+    static void Release(T* apPtr)
+    {
+        if (apPtr) MemoryManager::Instance().Deallocate(apPtr, false);
+    }
+};
+
+// src: PDB 1.10.155 (class template, member, the constructors, the destructor, the assignment, GetPtr and the dereference)
+template <class T, template <class> class RefCountPolicy>
+class BSTSmartPointer
+{
+public:
+    BSTSmartPointer() : pPtr(0) {}
+    BSTSmartPointer(const BSTSmartPointer& arOther) : pPtr(arOther.pPtr) { RefCountPolicy<T>::Acquire(pPtr); }
+    BSTSmartPointer(BSTSmartPointer&& arOther) : pPtr(RefCountPolicy<T>::Acquire(arOther.pPtr)) {}
+    ~BSTSmartPointer() { RefCountPolicy<T>::Release(pPtr); }
+
+    const BSTSmartPointer& operator=(T* apPtr)
+    {
+        T* pOldPtr = pPtr;
+        if (apPtr != pOldPtr)
+        {
+            RefCountPolicy<T>::Acquire(apPtr);
+            pPtr = apPtr;
+            RefCountPolicy<T>::Release(pOldPtr);
+        }
+        return *this;
+    }
+
+    T* GetPtr() const { return pPtr; }
+    T* operator->() const { return pPtr; }
+
+    T* pPtr;  // 00
+};
+
+// src: PDB 1.10.155 (class BSTArray over the kit's allocator and base: the constructors, the destructor, operator[],
+// Add with its parameter, AddUninitialized, Clear with its parameter, RemoveLast, InitialReserve, InitialSetup,
+// ConstructDefaultItems and DestructItems with their parameters)
+template <class T, class BlockAllocator>
+class BSTArray : protected BlockAllocator, public BSTArrayBase
+{
+public:
+    BSTArray() {}
+    BSTArray(unsigned int aiReserveSize, unsigned int aiInitialSize) { InitialSetup(aiReserveSize, aiInitialSize); }
+    ~BSTArray() { Clear(true); }
+
+    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
+    const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(this->QBuffer())[auiIndex]; }
+
+    unsigned int Add(T&& arItem)
+    {
+        unsigned int uiIndex = AddUninitialized();
+        new (&(*this)[uiIndex]) T(std::move(arItem));
+        return uiIndex;
+    }
+
+    void RemoveLast()
+    {
+        DestructItems(BSTArrayBase::size - 1, 1);
+        --BSTArrayBase::size;
+    }
+
+    void Clear(bool abFreeMemory)
+    {
+        if (this->QBuffer())
+        {
+            DestructItems(0, BSTArrayBase::size);
+            if (abFreeMemory) this->Deallocate();
+            BSTArrayBase::size = 0;
+        }
+    }
+
+private:
+    unsigned int AddUninitialized()
+    {
+        return BSTArrayBase::AddUninitialized(BSTArrayAllocatorFunctor<BlockAllocator>(this), this->QAllocSize(), sizeof(T));
+    }
+
+    void ConstructDefaultItems(unsigned int aiStartIndex, unsigned int aiCount)
+    {
+        T* item = static_cast<T*>(this->QBuffer()) + aiStartIndex;
+        for (unsigned int i = 0; i < aiCount; ++i)
+        {
+            new (item) T;
+            ++item;
+        }
+    }
+
+    void DestructItems(unsigned int aiStartIndex, unsigned int aiCount)
+    {
+        T* item = static_cast<T*>(this->QBuffer()) + aiStartIndex;
+        for (unsigned int i = 0; i < aiCount; ++i)
+        {
+            item->~T();
+            ++item;
+        }
+    }
+
+    bool InitialReserve(unsigned int aiReserveSize)
+    {
+        return BSTArrayBase::InitialReserve(BSTArrayAllocatorFunctor<BlockAllocator>(this), aiReserveSize, sizeof(T));
+    }
+
+    bool InitialSetup(unsigned int aiReserveSize, unsigned int aiInitialSize)
+    {
+        BSTArrayBase::size = 0;
+        unsigned int reserveSize = aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize;
+        bool result = InitialReserve(reserveSize);
+        if (result && aiInitialSize)
+        {
+            ConstructDefaultItems(0, aiInitialSize);
+            BSTArrayBase::size = aiInitialSize;
+        }
+        return result;
+    }
+};
+
+// src: PDB 1.10.155 (class, members, Initialize, QAllocSize, QBuffer and Deallocate with their parameters)
+class BSTSmallArrayHeapAllocatorCore
+{
+public:
+    void Initialize()
+    {
+        uiAllocSize = 0;
+        uiUsingInternalBuffer = 1;
+    }
+
+    unsigned int QAllocSize() const { return uiAllocSize; }
+
+    void* QBuffer() { return uiUsingInternalBuffer ? Buffer.InternalA : Buffer.pExternal; }
+    const void* QBuffer() const { return uiUsingInternalBuffer ? Buffer.InternalA : Buffer.pExternal; }
+
+    void Deallocate();
+
+    unsigned int uiAllocSize : 31;          // 00
+    unsigned int uiUsingInternalBuffer : 1;
+    union
+    {
+        unsigned char InternalA[8];
+        void* pExternal;
+    } Buffer;  // 08
+};
+
+// src: PDB 1.10.155 (class template over the core: the constructor, QAllocSize, QBuffer and Deallocate)
+template <unsigned int BufferBytes>
+class BSTSmallArrayHeapAllocator
+{
+public:
+    BSTSmallArrayHeapAllocator() { ExtendedBuffer.Core.Initialize(); }
+
+    unsigned int QAllocSize() const { return ExtendedBuffer.Core.QAllocSize(); }
+    void* QBuffer() { return ExtendedBuffer.Core.QBuffer(); }
+    const void* QBuffer() const { return ExtendedBuffer.Core.QBuffer(); }
+    void Deallocate() { ExtendedBuffer.Core.Deallocate(); }
+
+    union
+    {
+        BSTSmallArrayHeapAllocatorCore Core;
+        uint8_t unknown000[BufferBytes + 0x8];
+    } ExtendedBuffer;  // 00
+};
+
+// src: PDB 1.10.155 (class template over BSTArray with the small-array allocator)
+template <class T, unsigned int ItemCount>
+class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * ItemCount> >
+{
+public:
+    BSTSmallArray() {}
+};
+
+namespace BSScript
+{
+    class Stack;
+    class StackFrame;
+
+    // src: PDB 1.10.155 (class, the union member)
+    class TypeInfo
+    {
+    public:
+        union
+        {
+            unsigned int unknown000;
+            void* unknownPtr;
+        };
+    };
+
+    // src: PDB 1.10.155 (class, members)
+    class Variable
+    {
+    public:
+        TypeInfo VarType;          // 00
+        unsigned __int64 uiValue;  // 08
+    };
+
+    // src: PDB 1.10.155 (class, member, QSize and QPageMemory)
+    class MemoryPage
+    {
+    public:
+        unsigned int QSize() const { return uiPageSize; }
+        unsigned char* QPageMemory() { return reinterpret_cast<unsigned char*>(this + 1); }
+        const unsigned char* QPageMemory() const { return reinterpret_cast<const unsigned char*>(this + 1); }
+
+        unsigned int uiPageSize;  // 00
+    };
+
+    // src: PDB 1.10.155 (struct, the nested enumerations and their enumerators, virtual slots 0 to 5)
+    struct IMemoryPagePolicy
+    {
+        enum AllocationStatus
+        {
+            ALLOC_SUCCESS = 0,
+            ALLOC_FAILED = 1,
+            ALLOC_WAIT = 2
+        };
+
+        enum NewPageStrategy
+        {
+            STRATEGY_ALLOC_CAN_WAIT = 0,
+            STRATEGY_ALLOC_IF_NEEDED = 1
+        };
+
+        virtual ~IMemoryPagePolicy();
+        virtual unsigned int MaximumPageSize() const = 0;
+        virtual unsigned int MaximumStackDepth() const = 0;
+        virtual AllocationStatus AllocatePage(unsigned int auiSize, NewPageStrategy aeStrategy, BSTSmartPointer<MemoryPage, BSTSmartPointerAutoPtr>& aspPage) = 0;
+        virtual AllocationStatus GetLargestAvailablePage(BSTSmartPointer<MemoryPage, BSTSmartPointerAutoPtr>& aspPage) = 0;
+        virtual void DisposePage(BSTSmartPointer<MemoryPage, BSTSmartPointerAutoPtr>& aspPage) = 0;
+    };
+
+    // src: PDB 1.10.155 (class, members, the constructor with its parameters)
+    class StackFrame
+    {
+        friend class Stack;
+
+        StackFrame(Stack& arkParent, unsigned int auiSize);
+
+    public:
+        Stack& rkParent;             // 00
+        StackFrame* pPreviousFrame;  // 08
+        uint8_t unknown010[0x30];    // 10
+    };
+
+    // src: PDB 1.10.155 (class, the nested struct MemoryPageData with its members and constructors, the nested enumeration
+    // PushResult and its enumerators, members, PushBlankFrame with its parameters)
+    class Stack : public BSIntrusiveRefCounted
+    {
+    public:
+        struct MemoryPageData
+        {
+            MemoryPageData(BSTSmartPointer<MemoryPage, BSTSmartPointerAutoPtr>&& aspPage, unsigned int auiAvailableMemoryInBytes)
+                : pPage(std::move(aspPage)), uiAvailableMemoryInBytes(auiAvailableMemoryInBytes)
+            {
+            }
+
+            MemoryPageData(MemoryPageData&& arOther)
+                : pPage(std::move(arOther.pPage)), uiAvailableMemoryInBytes(arOther.uiAvailableMemoryInBytes)
+            {
+                arOther.uiAvailableMemoryInBytes = 0;
+            }
+
+            BSTSmartPointer<MemoryPage, BSTSmartPointerAutoPtr> pPage;  // 00
+            unsigned int uiAvailableMemoryInBytes;                      // 08
+            uint32_t unknown00c;                                        // 0c
+        };
+
+        enum PushResult
+        {
+            PUSH_SUCCESS = 0,
+            PUSH_FAIL = 1,
+            PUSH_WAIT = 2
+        };
+
+        PushResult PushBlankFrame(unsigned int auiFrameSize, bool abForceAlloc);
+
+        IMemoryPagePolicy& rkPolicy;                   // 08
+        uint8_t unknown010[0x8];                        // 10
+        BSTSmallArray<MemoryPageData, 3> kPages;        // 18
+        unsigned int uiFrames;                          // 58
+        uint32_t unknown05c;                            // 5c
+        StackFrame* pTop;                               // 60
+        uint8_t unknown068[0x40];                       // 68
+    };
+}
+
+// src: PC_PDB_2019 0x142705d40
+BSScript::Stack::PushResult BSScript::Stack::PushBlankFrame(unsigned int auiFrameSize, bool abForceAlloc)
+{
+    PushResult eResult = PUSH_SUCCESS;
+    unsigned int uiOldPageCount = kPages.size;
+    unsigned int uiAvailableMemoryInBytes = uiOldPageCount ? kPages[uiOldPageCount - 1].uiAvailableMemoryInBytes : 0;
+    unsigned int uiSavedAvailableMemoryInBytes = uiAvailableMemoryInBytes;
+    unsigned char* pFrameMemory = 0;
+
+    if (uiAvailableMemoryInBytes < sizeof(StackFrame))
+    {
+        BSTSmartPointer<MemoryPage, BSTSmartPointerAutoPtr> knewPage;
+        IMemoryPagePolicy::AllocationStatus eStatus = rkPolicy.AllocatePage((auiFrameSize + 4) * sizeof(Variable),
+            abForceAlloc ? IMemoryPagePolicy::STRATEGY_ALLOC_IF_NEEDED : IMemoryPagePolicy::STRATEGY_ALLOC_CAN_WAIT, knewPage);
+        if (eStatus != IMemoryPagePolicy::ALLOC_SUCCESS)
+        {
+            eStatus = rkPolicy.GetLargestAvailablePage(knewPage);
+            if (eStatus != IMemoryPagePolicy::ALLOC_SUCCESS)
+                eResult = eStatus == IMemoryPagePolicy::ALLOC_FAILED ? PUSH_FAIL : PUSH_WAIT;
+            else if (knewPage->QSize() < sizeof(StackFrame))
+            {
+                rkPolicy.DisposePage(knewPage);
+                eResult = PUSH_WAIT;
+            }
+        }
+        if (eResult == PUSH_SUCCESS)
+        {
+            uiAvailableMemoryInBytes = knewPage->QSize() - sizeof(StackFrame);
+            pFrameMemory = knewPage->QPageMemory();
+            kPages.Add(MemoryPageData(std::move(knewPage), uiAvailableMemoryInBytes));
+        }
+    }
+    else
+    {
+        unsigned int uiLast1 = kPages.size;
+        unsigned int uiOffset = kPages[uiLast1 - 1].pPage->QSize() - uiAvailableMemoryInBytes;
+        unsigned int uiLast2 = kPages.size;
+        pFrameMemory = kPages[uiLast2 - 1].pPage->QPageMemory() + uiOffset;
+        uiAvailableMemoryInBytes -= sizeof(StackFrame);
+        unsigned int uiLast3 = kPages.size;
+        kPages[uiLast3 - 1].uiAvailableMemoryInBytes = uiAvailableMemoryInBytes;
+    }
+
+    if (eResult == PUSH_SUCCESS)
+    {
+    unsigned int uiAvailableFrames = uiAvailableMemoryInBytes >> 4;
+    unsigned int uiTakenFrames = uiAvailableFrames < auiFrameSize ? uiAvailableFrames : auiFrameSize;
+    unsigned int uiRemainingFrames = auiFrameSize - uiTakenFrames;
+    unsigned int uiLast = kPages.size; kPages[uiLast - 1].uiAvailableMemoryInBytes = uiAvailableMemoryInBytes - uiTakenFrames * sizeof(Variable);
+
+    while (uiRemainingFrames != 0 && eResult == PUSH_SUCCESS)
+    {
+        BSTSmartPointer<MemoryPage, BSTSmartPointerAutoPtr> knewPage;
+        IMemoryPagePolicy::AllocationStatus eStatus = rkPolicy.AllocatePage(uiRemainingFrames * sizeof(Variable),
+            abForceAlloc ? IMemoryPagePolicy::STRATEGY_ALLOC_IF_NEEDED : IMemoryPagePolicy::STRATEGY_ALLOC_CAN_WAIT, knewPage);
+        if (eStatus == IMemoryPagePolicy::ALLOC_SUCCESS)
+        {
+            unsigned int uiPageAvailableMemoryInBytes = knewPage->QSize() - uiRemainingFrames * sizeof(Variable);
+            kPages.Add(MemoryPageData(std::move(knewPage), uiPageAvailableMemoryInBytes));
+            uiRemainingFrames = 0;
+        }
+        else
+        {
+            eStatus = rkPolicy.GetLargestAvailablePage(knewPage);
+            if (eStatus != IMemoryPagePolicy::ALLOC_SUCCESS)
+            {
+                eResult = eStatus == IMemoryPagePolicy::ALLOC_FAILED ? PUSH_FAIL : PUSH_WAIT;
+            }
+            else if (knewPage->QSize() < sizeof(Variable))
+            {
+                rkPolicy.DisposePage(knewPage);
+                eResult = PUSH_WAIT;
+            }
+            else
+            {
+                unsigned int uiPageFrames = knewPage->QSize() >> 4;
+                unsigned int uiTakenPageFrames = uiPageFrames < uiRemainingFrames ? uiPageFrames : uiRemainingFrames;
+                unsigned int uiPageAvailableMemoryInBytes = knewPage->QSize() - uiTakenPageFrames * sizeof(Variable);
+                uiRemainingFrames -= uiTakenPageFrames;
+                kPages.Add(MemoryPageData(std::move(knewPage), uiPageAvailableMemoryInBytes));
+            }
+        }
+    }
+
+    }
+
+    if (eResult == PUSH_SUCCESS)
+    {
+        StackFrame* pNewFrame = new (pFrameMemory) StackFrame(*this, auiFrameSize);
+        pNewFrame->pPreviousFrame = pTop;
+        ++uiFrames;
+        pTop = pNewFrame;
+    }
+    else
+    {
+        while (kPages.size > uiOldPageCount)
+        {
+            unsigned int uiLast = kPages.size; rkPolicy.DisposePage(kPages[uiLast - 1].pPage);
+            kPages.RemoveLast();
+        }
+        if (kPages.size != 0)
+            kPages[kPages.size - 1].uiAvailableMemoryInBytes = uiSavedAvailableMemoryInBytes;
+    }
+    return eResult;
+}
+}   // namespace ns_BSScript_Stack_PushBlankFrame
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x1427062f0
 namespace ns_BSScript_Stack_DumpBaseDebugInfo {
@@ -624,34 +1441,34 @@ struct Scratch;
 // src: symbol map
 struct CachedErrorMessage;
 
-void BSFixedString_ctor_void(Scratch* scratch);
+void BSFixedString_ctor(Scratch* scratch);
 void BSFixedString_dtor(Scratch* scratch);
-void BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(void* items, CachedErrorMessage* message, uint32_t count);
+void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(void* items, CachedErrorMessage* message, uint32_t count);
 
 // The message's cached text: a string handle built and released around the report.
 struct CachedText
 {
     const char* entry;
-    CachedText() { BSFixedString_ctor_void((Scratch*)this); }
+    CachedText() { BSFixedString_ctor((Scratch*)this); }
     ~CachedText() { BSFixedString_dtor((Scratch*)this); }
 };
 
 namespace BSScript
 {
-class ICachedErrorMessage_1427062f0;
+class LocalICachedErrorMessage;
 }
 
-void BSScript_ICachedErrorMessage_ctor(BSScript::ICachedErrorMessage_1427062f0* message);
-void BSScript_ICachedErrorMessage_dtor(BSScript::ICachedErrorMessage_1427062f0* message);
+void BSScript_ICachedErrorMessage_ctor(BSScript::LocalICachedErrorMessage* message);
+void BSScript_ICachedErrorMessage_dtor(BSScript::LocalICachedErrorMessage* message);
 
 namespace BSScript
 {
 // src: RTTI BSScript::ICachedErrorMessage
-class __declspec(novtable) ICachedErrorMessage_1427062f0
+class __declspec(novtable) LocalICachedErrorMessage
 {
 public:
-    ICachedErrorMessage_1427062f0() { BSScript_ICachedErrorMessage_ctor(this); }
-    virtual ~ICachedErrorMessage_1427062f0() { BSScript_ICachedErrorMessage_dtor(this); }
+    LocalICachedErrorMessage() { BSScript_ICachedErrorMessage_ctor(this); }
+    virtual ~LocalICachedErrorMessage() { BSScript_ICachedErrorMessage_dtor(this); }
     virtual void unk08(CachedText& text) const = 0;
 };
 
@@ -659,7 +1476,7 @@ namespace Internal
 {
 // src: RTTI BSScript::Internal::CachedErrorMessageImpl
 template <class T>
-class CachedErrorMessageImpl : public ICachedErrorMessage_1427062f0
+class CachedErrorMessageImpl : public LocalICachedErrorMessage
 {
     T message;
     CachedText cache;
@@ -695,7 +1512,7 @@ struct ScriptStack
     void* objectToUnbind;            // 0x98
 };
 
-int BSsprintf_char_u_int64_char(char* buffer, size_t size, const char* format, ...);
+int BSsprintf_char_uint64(char* buffer, size_t size, const char* format, ...);
 const char* BSScript_StackStateToString(uint32_t state);
 void BSScript_Variable_CastToString(const StackValue* value, char* buffer, uint32_t size, bool first, bool second);
 extern const char* sNormalC;
@@ -703,9 +1520,9 @@ extern const char* sPropInitC;
 extern const char* sInitEventC;
 extern const char* sInvalidC;
 
-static inline void Report(void* logger, const BSScript::ICachedErrorMessage_1427062f0& message)
+static inline void Report(void* logger, const BSScript::LocalICachedErrorMessage& message)
 {
-    BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(logger, (CachedErrorMessage*)&message, 0);
+    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(logger, (CachedErrorMessage*)&message, 0);
 }
 
 // Writes a script stack's summary to the error logger, one line per property.
@@ -713,9 +1530,9 @@ void BSScript_Stack_DumpBaseDebugInfo(const ScriptStack* stack, void* logger)
 {
     using BSScript::Internal::CachedErrorMessageImpl;
     char text[1024];
-    BSsprintf_char_u_int64_char(text, sizeof(text), "Dumping stack %u:", stack->stackID);
+    BSsprintf_char_uint64(text, sizeof(text), "Dumping stack %u:", stack->stackID);
     Report(logger, CachedErrorMessageImpl<char*>(text));
-    BSsprintf_char_u_int64_char(text, sizeof(text), "\tFrame count: %u (Page count: %u)", stack->frameCount, stack->pageCount);
+    BSsprintf_char_uint64(text, sizeof(text), "\tFrame count: %u (Page count: %u)", stack->frameCount, stack->pageCount);
     Report(logger, CachedErrorMessageImpl<char*>(text));
 
     const char* freeze = "<invalid freeze state>";
@@ -725,7 +1542,7 @@ void BSScript_Stack_DumpBaseDebugInfo(const ScriptStack* stack, void* logger)
     case 1: freeze = "Freezing"; break;
     case 2: freeze = "Frozen"; break;
     }
-    BSsprintf_char_u_int64_char(text, sizeof(text), "\tState: %s (Freeze state: %s)", BSScript_StackStateToString(stack->state), freeze);
+    BSsprintf_char_uint64(text, sizeof(text), "\tState: %s (Freeze state: %s)", BSScript_StackStateToString(stack->state), freeze);
     Report(logger, CachedErrorMessageImpl<char*>(text));
 
     const char* type = sInvalidC;
@@ -735,16 +1552,16 @@ void BSScript_Stack_DumpBaseDebugInfo(const ScriptStack* stack, void* logger)
     case 1: type = sPropInitC; break;
     case 2: type = sInitEventC; break;
     }
-    BSsprintf_char_u_int64_char(text, sizeof(text), "\tType: %s", type);
+    BSsprintf_char_uint64(text, sizeof(text), "\tType: %s", type);
     Report(logger, CachedErrorMessageImpl<char*>(text));
 
     char value[1024];
     BSScript_Variable_CastToString(&stack->returnValue, value, sizeof(value), true, false);
-    BSsprintf_char_u_int64_char(text, sizeof(text), "\tReturn register: %s", value);
+    BSsprintf_char_uint64(text, sizeof(text), "\tReturn register: %s", value);
     Report(logger, CachedErrorMessageImpl<char*>(text));
-    BSsprintf_char_u_int64_char(text, sizeof(text), "\tHas stack callback: %s", stack->callback ? "Yes" : "No");
+    BSsprintf_char_uint64(text, sizeof(text), "\tHas stack callback: %s", stack->callback ? "Yes" : "No");
     Report(logger, CachedErrorMessageImpl<char*>(text));
-    BSsprintf_char_u_int64_char(text, sizeof(text), "\tHas unbind object: %s", stack->objectToUnbind ? "Yes" : "No");
+    BSsprintf_char_uint64(text, sizeof(text), "\tHas unbind object: %s", stack->objectToUnbind ? "Yes" : "No");
     Report(logger, CachedErrorMessageImpl<char*>(text));
     Report(logger, CachedErrorMessageImpl<const char*>("\tStack trace:"));
 }
@@ -766,10 +1583,10 @@ public:
 };
 
 // Empty string, built by its own constructor.
-class CachedString_BSFixedString_ctor_void : public BSFixedString
+class CachedString_BSFixedString_ctor : public BSFixedString
 {
 public:
-	CachedString_BSFixedString_ctor_void();
+	CachedString_BSFixedString_ctor();
 };
 
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
@@ -797,7 +1614,7 @@ namespace BSScript
 			CachedErrorMessageImpl(T value) : message(value) {}
 
 			T message;
-			CachedString_BSFixedString_ctor_void cached;
+			CachedString_BSFixedString_ctor cached;
 		};
 	}
 }
@@ -805,7 +1622,7 @@ namespace BSScript
 class ErrorLog
 {
 public:
-	void BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(const BSScript::BSScript_ICachedErrorMessage_ctor_& message, int severity);
+	void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(const BSScript::BSScript_ICachedErrorMessage_ctor_& message, int severity);
 };
 
 // Script function (native or compiled), reference counted.
@@ -933,39 +1750,39 @@ public:
 	uint32_t pageCount;
 };
 
-extern "C" const char string_46[];
-extern "C" const char string_3192[];
-extern "C" const char string_3193[];
-extern "C" const char string_3194[];
-extern "C" const char string_3195[];
-extern "C" const char string_3196[];
+extern "C" const char str_s_s[];
+extern "C" const char str_s_IP_u[];
+extern "C" const char str_Instruction_u[];
+extern "C" const char str_Line_u[];
+extern "C" const char str_s_s_s_5[];
+extern "C" const char str_s_index_u_s[];
 
 void Stack::DumpFrameDebugInfo(StackFrame* frame, const char* prefix, ErrorLog* log, bool full)
 {
 	char buffer[0x400];
-	CachedString_BSFixedString_ctor_void name;
+	CachedString_BSFixedString_ctor name;
 	TranslateStackFrame(frame, &name, full);
-	FormatTextBuffer(buffer, 0x400, string_46, prefix, name.QString());
-	log->BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(BSScript::Internal::CachedErrorMessageImpl<char*>(buffer), 0);
+	FormatTextBuffer(buffer, 0x400, str_s_s, prefix, name.QString());
+	log->BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(BSScript::Internal::CachedErrorMessageImpl<char*>(buffer), 0);
 
 	BSTSmartPointer<IFunction> function(frame->owningFunction);
 	if (full)
 	{
 		uint32_t ip = frame->ip;
-		FormatTextBuffer(buffer, 0x400, string_3192, prefix, ip);
+		FormatTextBuffer(buffer, 0x400, str_s_IP_u, prefix, ip);
 		if (!function.ptr->GetIsNative() && !function.ptr->GetIsStatic())
 		{
 			uint32_t line = static_cast<ScriptFunction*>(function.ptr)->code.BSScript_ByteCode_PackedInstructionStream_GetInstructionNumberForOffset(ip);
 			uint32_t len = (uint32_t)strlen(buffer);
-			FormatTextBuffer(buffer + len, sizeof(buffer) - len, string_3193, line);
+			FormatTextBuffer(buffer + len, sizeof(buffer) - len, str_Instruction_u, line);
 		}
 		uint32_t lineNumber = 0;
 		if (function.ptr->TranslateIPToLineNumber(ip, &lineNumber))
 		{
 			uint32_t len = (uint32_t)strlen(buffer);
-			FormatTextBuffer(buffer + len, sizeof(buffer) - len, string_3194, lineNumber);
+			FormatTextBuffer(buffer + len, sizeof(buffer) - len, str_Line_u, lineNumber);
 		}
-		log->BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(BSScript::Internal::CachedErrorMessageImpl<char*>(buffer), 0);
+		log->BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(BSScript::Internal::CachedErrorMessageImpl<char*>(buffer), 0);
 	}
 
 	uint32_t count = frame->size;
@@ -982,7 +1799,7 @@ void Stack::DumpFrameDebugInfo(StackFrame* frame, const char* prefix, ErrorLog* 
 			++page;
 		}
 	}
-	CachedString_BSFixedString_ctor_void varName;
+	CachedString_BSFixedString_ctor varName;
 	uint32_t i = 0;
 	if (count)
 	{
@@ -1022,184 +1839,211 @@ void Stack::DumpFrameDebugInfo(StackFrame* frame, const char* prefix, ErrorLog* 
 				char shortName[0x1e];
 				strncpy_s(shortName, varName.QString(), 0x1d);
 				shortName[0x1d] = 0;
-				FormatTextBuffer(buffer, 0x400, string_3195, prefix, shortName, valueText);
+				FormatTextBuffer(buffer, 0x400, str_s_s_s_5, prefix, shortName, valueText);
 			}
 			else
 			{
-				FormatTextBuffer(buffer, 0x400, string_3196, prefix, i, valueText);
+				FormatTextBuffer(buffer, 0x400, str_s_index_u_s, prefix, i, valueText);
 			}
-			log->BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(BSScript::Internal::CachedErrorMessageImpl<char*>(buffer), 0);
+			log->BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(BSScript::Internal::CachedErrorMessageImpl<char*>(buffer), 0);
 		} while (++i, varOffset += sizeof(Variable), i < count);
 	}
 }
 }   // namespace ns_BSScript_Stack_DumpFrameDebugInfo
 
-// @f4 0x1427074b0
-namespace ns_BSScript_BuildUnlinkedFunction {
-// The engine's interned string handle.  src: modding community
-class BSFixedString
+// @f4 0x142707180
+#pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
+namespace ns_BSScript_AreFunctionsIdenticalForStack {
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+
+template<class T, template<class> class RefCountPolicy>
+class BSTSmartPointer
 {
 public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    BSFixedString& operator=(const char* string);
-
-    const char* data;
+    T* pPtr;
 };
 
-void BSTArrayBase_ctor(BSTArrayBase* base);   // BSTArrayBase constructor
-void BSTArrayBase_dtor(BSTArrayBase* base);   // BSTArrayBase destructor
+template<class T>
+struct BSTSmartPointerIntrusiveRefCount;
 
-// BSScrapArray<BSFixedString>.
-struct NameArray
+template<class T0, class T1>
+struct BSTTuple
 {
-    BSScrapArrayAllocator allocator;   // 0x00
-    BSTArrayBase base;                 // 0x18
-
-    NameArray()
-    {
-        allocator.heap = 0;
-        allocator.data = 0;
-        allocator.capacity = 0;
-        BSTArrayBase_ctor(&base);
-    }
-    ~NameArray()
-    {
-        BSFixedString* items = (BSFixedString*)allocator.data;
-        if (items)
-        {
-            uint32_t count = base.size;
-            if (count)
-            {
-                uint64_t n = count;
-                do
-                {
-                    items->~BSFixedString();
-                    ++items;
-                } while (--n);
-            }
-            allocator.Deallocate();
-            base.size = 0;
-        }
-        BSTArrayBase_dtor(&base);
-    }
+    T0 First;
+    T1 Second;
 };
 
-// A reference-counted list node with a name.
-class Node
+namespace BSScript
+{
+class TypeInfo
 {
 public:
-    virtual ~Node();
-    volatile long refCount;            // 0x08
-    BSFixedString name;                // 0x10
-    Node* next;              // 0x18
+    TypeInfo()
+    {
+        uData = 0;
+        uiUnknown0 = 0;
+    }
+
+    union
+    {
+        uint64_t uData;
+        uint32_t uiUnknown0;  // meaning unknown
+    };
 };
 
-// Strong pointer to a node.
-struct NodePtr
-{
-    Node* object;
-
-    explicit NodePtr(Node* p) : object(p)
-    {
-        if (object)
-            _InterlockedIncrement(&object->refCount);
-    }
-    ~NodePtr()
-    {
-        if (object && _InterlockedDecrement(&object->refCount) == 0)
-            delete object;
-    }
-    NodePtr& operator=(Node* p)
-    {
-        if (p != object)
-        {
-            Node* old = object;
-            object = p;
-            if (p)
-                _InterlockedIncrement(&p->refCount);
-            if (old && _InterlockedDecrement(&old->refCount) == 0)
-                delete old;
-        }
-        return *this;
-    }
-};
-
-void BSScript_ObjectTypeInfo_GetVariableNameArray(Node* node, NameArray* names);
-
-class Source
+class IFunction : public BSIntrusiveRefCounted
 {
 public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual const BSFixedString& GetName();     // 0x10
-    virtual void Unk03(); virtual void Unk04(); virtual void Unk05(); virtual void Unk06(); virtual void Unk07();
-    virtual void Unk08();
-    virtual bool IsDefault();                   // 0x48
+    virtual ~IFunction();
+    virtual void UnknownVirtual01() = 0;
+    virtual void UnknownVirtual02() = 0;
+    virtual void UnknownVirtual03() = 0;
+    virtual TypeInfo UnknownVirtual04() const = 0;
+    virtual uint32_t GetParamCount() const = 0;
+    virtual void GetParam(uint32_t auiIndex, BSFixedString& arName, TypeInfo& arType) const = 0;
+    virtual void UnknownVirtual07() = 0;
+    virtual bool GetIsNative() const = 0;
+    virtual bool GetIsStatic() const = 0;
 };
 
-class Target
+namespace ByteCode
+{
+// The instruction stream has pointer alignment.
+class __declspec(align(8)) PackedInstructionStream
 {
 public:
-    virtual void Unk00(); virtual void Unk01(); virtual void Unk02(); virtual void Unk03(); virtual void Unk04();
-    virtual void Unk05(); virtual void Unk06(); virtual void Unk07(); virtual void Unk08(); virtual void Unk09();
-    virtual void Unk10(); virtual void Unk11(); virtual void Unk12(); virtual void Unk13(); virtual void Unk14();
-    virtual void Unk15(); virtual void Unk16(); virtual void Unk17(); virtual void Unk18(); virtual void Unk19();
-    virtual void Unk20(); virtual void Unk21(); virtual void Unk22(); virtual void Unk23(); virtual void Unk24();
-    virtual void Unk25(); virtual void Unk26(); virtual void Unk27(); virtual void Unk28(); virtual void Unk29();
-    virtual void Unk30(); virtual void Unk31(); virtual void Unk32(); virtual void Unk33(); virtual void Unk34();
-    virtual void Unk35(); virtual void Unk36(); virtual void Unk37(); virtual void Unk38(); virtual void Unk39();
-    virtual void Unk40(); virtual void Unk41(); virtual void Unk42(); virtual void Unk43(); virtual void Unk44();
-    virtual void Unk45(); virtual void Unk46(); virtual void Unk47(); virtual void Unk48(); virtual void Unk49();
-    virtual void* GetHandle();                  // 0x190
+    uint32_t GetChecksum() const;
 };
-
-struct Binder;
-struct Result;
-void BSScript_UnlinkedTypes_Function_SetFromFunction(Result* result, Binder* binder, NameArray* names, void* handle);
-
-struct Binder
-{
-    Source* source;          // 0x00
-
-    bool BSScript_BuildUnlinkedFunction(Node** list, Target* target, Result* result_);
-};
-
-// Binds target: directly when the source is the default one, otherwise through the list node named like the source.
-bool Binder::BSScript_BuildUnlinkedFunction(Node** list, Target* target, Result* result_)
-{
-    bool result = true;
-    if (source->IsDefault())
-    {
-        BSScript_UnlinkedTypes_Function_SetFromFunction(result_, this, 0, target->GetHandle());
-    }
-    else
-    {
-        NodePtr node(*list);
-        BSFixedString name(source->GetName());
-        for (;;)
-        {
-            if (!node.object)
-            {
-                result = false;
-                break;
-            }
-            if (node.object->name.data == name.data)
-            {
-                NameArray names;
-                BSScript_ObjectTypeInfo_GetVariableNameArray(node.object, &names);
-                BSScript_UnlinkedTypes_Function_SetFromFunction(result_, this, &names, target->GetHandle());
-                break;
-            }
-            node = node.object->next;
-        }
-    }
-    return result;
 }
-}   // namespace ns_BSScript_BuildUnlinkedFunction
+
+namespace Internal
+{
+class VDescTable
+{
+    typedef BSTTuple<BSFixedString, TypeInfo> Entry;
+
+    static const Entry& QEmpty();
+
+public:
+    void GetLocal(uint32_t auiIndex, BSFixedString& arName, TypeInfo& arType) const;
+
+    Entry* pEntries;
+    uint16_t usParamCount;
+    uint16_t usTotalEntries;
+};
+
+extern BSTTuple<BSFixedString, TypeInfo> BSScript_Internal_VDescTable_QEmpty_instance;
+extern uint32_t BSScript_Internal_VDescTable_QEmpty_local_static_guard;
+void atexit_BSScript_Internal_VDescTable_QEmpty_instance();
+
+inline const VDescTable::Entry& VDescTable::QEmpty()
+{
+    if (!(BSScript_Internal_VDescTable_QEmpty_local_static_guard & 1))
+    {
+        BSScript_Internal_VDescTable_QEmpty_local_static_guard |= 1;
+        new (&BSScript_Internal_VDescTable_QEmpty_instance) Entry();
+        atexit(atexit_BSScript_Internal_VDescTable_QEmpty_instance);
+    }
+    return BSScript_Internal_VDescTable_QEmpty_instance;
+}
+
+// @f4-second-body 0x1427094e0
+inline void VDescTable::GetLocal(uint32_t auiIndex, BSFixedString& arName, TypeInfo& arType) const
+{
+    uint32_t uiIndex = usParamCount + auiIndex;
+    const Entry& entry = uiIndex < usTotalEntries ? pEntries[uiIndex] : QEmpty();
+    arName = entry.First;
+    arType = entry.Second;
+}
+
+class ScriptFunction : public IFunction
+{
+public:
+    BSFixedString uiUnknown10;  // meaning unknown
+    BSFixedString uiUnknown18;  // meaning unknown
+    BSFixedString uiUnknown20;  // meaning unknown
+    TypeInfo uiUnknown28;  // meaning unknown
+    VDescTable uiUnknown30;  // meaning unknown
+    uint32_t uiUnknown40;  // meaning unknown
+    ByteCode::PackedInstructionStream uiUnknown48;  // meaning unknown
+};
+}
+
+namespace
+{
+// src: PC_PDB_2019 0x142707180
+bool AreFunctionsIdenticalForStack(
+    const BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount>& apFunction1,
+    const BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount>& apFunction2)
+{
+    IFunction* pFirst = apFunction1.pPtr;
+    if (pFirst && apFunction2.pPtr)
+    {
+        bool bIdentical;
+        // Q14: Operand order preserves the call and compare order.
+        if (apFunction2.pPtr->UnknownVirtual04().uData == pFirst->UnknownVirtual04().uData
+            && apFunction1.pPtr->GetParamCount() == apFunction2.pPtr->GetParamCount())
+        {
+            const IFunction* pNative1 = apFunction1.pPtr;  // Cache before the other virtual call.
+            const bool bNative2 = apFunction2.pPtr->GetIsNative();
+            bIdentical = pNative1->GetIsNative() == bNative2
+                && apFunction1.pPtr->GetIsStatic() == apFunction2.pPtr->GetIsStatic();
+        }
+        else
+            bIdentical = false;
+
+        for (uint32_t uiParam = 0; bIdentical && uiParam < apFunction1.pPtr->GetParamCount(); ++uiParam)
+        {
+            BSFixedString sparamName1;
+            BSFixedString sparamName2;
+            TypeInfo kparamType1;
+            TypeInfo kparamType2;
+            apFunction1.pPtr->GetParam(uiParam, sparamName1, kparamType1);
+            apFunction2.pPtr->GetParam(uiParam, sparamName2, kparamType2);
+            bIdentical = sparamName1.pData == sparamName2.pData
+                && kparamType2.uData == kparamType1.uData;  // Q14: Compare in the target operand order.
+        }
+
+        if (!bIdentical || apFunction1.pPtr->GetIsNative())
+            return bIdentical;
+
+        const Internal::ScriptFunction* pFunction1 = static_cast<const Internal::ScriptFunction*>(apFunction1.pPtr);
+        const Internal::ScriptFunction* pFunction2 = static_cast<const Internal::ScriptFunction*>(apFunction2.pPtr);
+        const Internal::VDescTable& table1 = pFunction1->uiUnknown30;
+        const Internal::VDescTable& table2 = pFunction2->uiUnknown30;
+        // Q14: Keep the first count on the ScriptFunction access path for load scheduling.
+        bIdentical = pFunction1->uiUnknown30.usTotalEntries - pFunction1->uiUnknown30.usParamCount
+            == table2.usTotalEntries - table2.usParamCount;
+
+        for (uint32_t uiLocal = 0; bIdentical && uiLocal < static_cast<uint32_t>(table1.usTotalEntries - table1.usParamCount); ++uiLocal)
+        {
+            BSFixedString slocalName1;
+            BSFixedString slocalName2;
+            TypeInfo klocalType1;
+            TypeInfo klocalType2;
+            table1.GetLocal(uiLocal, slocalName1, klocalType1);
+            table2.GetLocal(uiLocal, slocalName2, klocalType2);
+            bIdentical = slocalName1.pData == slocalName2.pData
+                && klocalType2.uData == klocalType1.uData;  // Q14: Compare in the target operand order.
+        }
+
+        // Q14: Operand order preserves the checksum call order.
+        if (bIdentical && pFunction1->uiUnknown48.GetChecksum() == pFunction2->uiUnknown48.GetChecksum())
+            return true;
+        return false;
+    }
+
+    if (!pFirst && !apFunction2.pPtr)
+        return true;
+    return false;
+}
+}
+}
+}   // namespace ns_BSScript_AreFunctionsIdenticalForStack
+#pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
 // @f4 0x1427076c0
-namespace ns_lambda_299489c7_operator_call {
+namespace ns_BSScriptStack_lambda_299489c7_operator_call {
 namespace BSStringPool
 {
     class Entry;
@@ -1417,17 +2261,17 @@ void lambda_299489c7fc39f925edd3aa5540d66d13::operator()(BSFixedString& arPrefix
                    spFunction->GetName().QString(), varName.QString());
     arPrefix << buffer.QString();
 }
-}   // namespace ns_lambda_299489c7_operator_call
+}   // namespace ns_BSScriptStack_lambda_299489c7_operator_call
 
 // @f4 0x142709140
 namespace ns_BSScript_StackFrame_Clear {
-extern __declspec(thread) int etMemContextS_2;   // current memory context
+extern __declspec(thread) int etMemContextS;   // current memory context
 
 // stand-in for the scoped memory-context switch (as verified 0x14066dc80)
 struct AutoMemContext
 {
-    AutoMemContext(int aiContext) : iOld(etMemContextS_2) { etMemContextS_2 = aiContext; }
-    ~AutoMemContext() { etMemContextS_2 = iOld; }
+    AutoMemContext(int aiContext) : iOld(etMemContextS) { etMemContextS = aiContext; }
+    ~AutoMemContext() { etMemContextS = iOld; }
     int iOld;
 };
 
@@ -1480,7 +2324,7 @@ public:
 
 // stand-in for BSTSmallArray<T, N> (heap allocator with an in-place buffer; the high capacity bit marks local storage)
 template <class T, unsigned int N>
-class BSTSmallArray_142709140
+class LocalBSTSmallArray
 {
 public:
     T* GetData() { return bLocal ? reinterpret_cast<T*>(kLocal) : pHeap; }
@@ -1626,7 +2470,7 @@ namespace BSScript
         }
 
         uint8_t pad00[0x18];
-        BSTSmallArray_142709140<StackMemoryPageData, 3> kStackMemoryPages;   // 18
+        LocalBSTSmallArray<StackMemoryPageData, 3> kStackMemoryPages;   // 18
     };
 }
 

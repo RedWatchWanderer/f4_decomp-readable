@@ -60,7 +60,7 @@ static_assert(offsetof(NiAVObject, m_kWorld) + offsetof(NiTransform, m_Translate
 static_assert(offsetof(NiNode, m_kChildren) + offsetof(NiTArray<NiPointer<NiAVObject> >, m_pBase) == 0x128, "child base");
 static_assert(offsetof(NiNode, m_kChildren) + offsetof(NiTArray<NiPointer<NiAVObject> >, m_usSize) == 0x132, "child count");
 
-extern unsigned short EyeTrackingState_2[];
+extern unsigned short EyeTrackingState[];
 extern NiPoint3 WorldSaccadeTargets[];
 extern bool EyeTrackingService_bLookAtCamera;
 extern NiPointer<NiNode> Main_spWorldRoot;
@@ -78,7 +78,7 @@ void GetNormalizedEyeToTargetInEyeSpace(const NiPointer<NiAVObject>* apTargets,
     {
         NiPoint3& kNorm = apNormalized[i];
         const NiPoint3& kSaccadeTarget = WorldSaccadeTargets[i];
-        if ((static_cast<unsigned char>(EyeTrackingState_2[i]) & 0xF0) == 0x10 ||
+        if ((static_cast<unsigned char>(EyeTrackingState[i]) & 0xF0) == 0x10 ||
             kSaccadeTarget == NiPoint3::ZERO)
         {
             const NiAVObject* pTarget = apTargets[i];

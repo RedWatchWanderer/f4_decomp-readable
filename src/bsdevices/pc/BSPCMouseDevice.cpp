@@ -33,7 +33,7 @@ public:
     void AddCursorMoveEvent(int deviceId, int x, int y);
 };
 
-extern "C" BSInputEventQueue* BSTSingletonSDMBase_pinstanceS_120;
+extern "C" BSInputEventQueue* BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
 
 class BSInputDevice {
 public:
@@ -62,7 +62,7 @@ public:
 
 void BSPCMouseDevice::Poll(float dt) {
     if (m_dx != 0 || m_dy != 0) {
-        BSTSingletonSDMBase_pinstanceS_120->AddMouseMoveEvent(m_deviceId, m_dx, m_dy);
+        BSTSingletonSDMBase_pinstanceS_BSInputEventQueue->AddMouseMoveEvent(m_deviceId, m_dx, m_dy);
     }
     unsigned int mask = 1;
     for (int i = 0; i < 5; ++i) {
@@ -78,7 +78,7 @@ void BSPCMouseDevice::Poll(float dt) {
         CreateButtonEvent(m_wheel > 0 ? 0x800 : 0x900, dt, (float)m_wheel, 0.0f);
     }
     if (m_cursorX != -1 && m_cursorY != -1) {
-        BSTSingletonSDMBase_pinstanceS_120->AddCursorMoveEvent(m_deviceId, m_cursorX, m_cursorY);
+        BSTSingletonSDMBase_pinstanceS_BSInputEventQueue->AddCursorMoveEvent(m_deviceId, m_cursorX, m_cursorY);
     }
     m_wheel = 0;
     m_dx = 0;

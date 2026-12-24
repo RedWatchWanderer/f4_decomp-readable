@@ -1,8 +1,11 @@
 // Functions of lib/NiSystem/NiSystemPCH in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <stdint.h>
-#include <intrin.h>
+#include <windows.h>
+#include <new>
 #include "BSTArray.h"
+#include "BSSpinLock.h"
+#include <intrin.h>
 
 // @f4 0x142aeddf0
 namespace f4m_142aeddf0 {
@@ -19,21 +22,21 @@ int RegisterExitDestructor_std_System_error_category()
 
 // @f4 0x142aede00
 namespace ns_heap_term {
-extern void* std_num_put_id;
+extern void* std_num_put_id_char;
 
 void heap_term()
 {
-    std_num_put_id = 0;
+    std_num_put_id_char = 0;
 }
 }   // namespace ns_heap_term
 
 // @f4 0x142aede10
 namespace ns_init_std_num_put_id {
-extern void* std_num_put_id_2;
+extern void* std_num_put_id_wchar_t;
 
 void init_std_num_put_id()
 {
-    std_num_put_id_2 = 0;
+    std_num_put_id_wchar_t = 0;
 }
 }   // namespace ns_init_std_num_put_id
 
@@ -77,7 +80,7 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_NiSystemPCH
 
 // @f4 0x142aede50
-namespace ns_init_std_num_put_id_NiSystemPCH {
+namespace ns_init_std_num_put_id_char_NiSystemPCH {
 namespace std
 {
 class locale
@@ -91,14 +94,14 @@ public:
 };
 }
 
-extern std::locale::id std_num_put_id;
+extern std::locale::id std_num_put_id_char;
 
 // src: PDB 1.10.155 dynamic initializer for std::num_put<char, std::back_insert_iterator<std::string> >::id
-void init_std_num_put_id_NiSystemPCH()
+void init_std_num_put_id_char_NiSystemPCH()
 {
-    std_num_put_id.std::locale::id::id(0);
+    std_num_put_id_char.std::locale::id::id(0);
 }
-}   // namespace ns_init_std_num_put_id_NiSystemPCH
+}   // namespace ns_init_std_num_put_id_char_NiSystemPCH
 
 // @f4 0x142aede70
 namespace ns_init_DEG_10_NiSystemPCH {
@@ -256,6 +259,30 @@ void init_DEG_60_NiSystemPCH()
     DEG_60_NiSystemPCH = DEG_1_NiSystemPCH * 60.0f;
 }
 }   // namespace ns_init_DEG_60_NiSystemPCH
+
+// @f4 0x142aee010
+namespace ns_init_DEG_75_NiSystemPCH {
+extern float DEG_1_NiSystemPCH;
+extern float DEG_75_NiSystemPCH;
+
+// Derives one global setting from another at startup.
+void init_DEG_75_NiSystemPCH()
+{
+    DEG_75_NiSystemPCH = DEG_1_NiSystemPCH * 75.0f;
+}
+}   // namespace ns_init_DEG_75_NiSystemPCH
+
+// @f4 0x142aee030
+namespace ns_init_DEG_90_NiSystemPCH {
+extern float DEG_1_NiSystemPCH;
+extern float DEG_90_NiSystemPCH;
+
+// Derives one global setting from another at startup.
+void init_DEG_90_NiSystemPCH()
+{
+    DEG_90_NiSystemPCH = DEG_1_NiSystemPCH * 90.0f;
+}
+}   // namespace ns_init_DEG_90_NiSystemPCH
 
 // @f4 0x142bfdce0
 namespace ns_atexit_std_Error_objects_int_System_object {

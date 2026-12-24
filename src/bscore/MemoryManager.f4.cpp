@@ -5,14 +5,14 @@
 
 // @f4 0x141b0ee10
 namespace ns_MemoryManager_ctor {
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 extern char zeroReturns[];
-extern void* pZeroAddress_2;
+extern void* pZeroAddress;
 class ScopedHeapContext {
     unsigned previous;
 public:
-    explicit ScopedHeapContext(unsigned context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedHeapContext() { etMemContextS_2 = previous; }
+    explicit ScopedHeapContext(unsigned context) : previous(etMemContextS) { etMemContextS = context; }
+    ~ScopedHeapContext() { etMemContextS = previous; }
 };
 class BSThreadEvent { public: static void InitSDM(); };
 class IMemoryHeap;
@@ -62,7 +62,7 @@ MemoryManager::MemoryManager() : bInitialized(false), iNumHeaps(0), iNumPhysical
     SpecifyMemoryLayout();
     bInitialized = true;
     SpecifyPools();
-    pZeroAddress_2 = []() -> void* {
+    pZeroAddress = []() -> void* {
         ScopedHeapContext zeroAllocationContext(0);
         return zeroReturns;
     }();

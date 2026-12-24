@@ -56,7 +56,7 @@ class PlayerCharacter : public Actor {
 #define GetPipboyLightOverrideKeyword PowerArmor_GetFurnitureKeyword
 #define GetCanDoFavor Actor_GetCanDoFavor
 #define GetActorCommandWorkshopState Actor_GetCommandState
-#define IsFollowing Actor_IsFollowing_Actor
+#define IsFollowing Actor_IsFollowing_2
 #define GetNPC Actor_GetNPC
 #define ComputePlayerOnElevatorOverridePackage TESNPC_ComputeFollowerCommandPackage
 #define GetPackageSetAsPcurrent Actor_GetPackageSetAsPcurrent

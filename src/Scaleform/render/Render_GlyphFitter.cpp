@@ -97,7 +97,7 @@ Object* Scaleform_Render_GlyphFitter_ctor(Object* apArg1, void* apArg2, int apAr
 }   // namespace ns_Scaleform_Render_GlyphFitter_ctor
 
 // @f4 0x1424765a0
-namespace ns_Scaleform_Render_ArrayPaged_operator_index_Render_GlyphFitter {
+namespace ns_Scaleform_Render_ArrayPaged_operator_index_ContourType {
 // Eight-byte queue element.
 struct QueueSlot
 {
@@ -112,21 +112,21 @@ struct BlockedQueue
 };
 
 // Address of the slot at index.
-QueueSlot* Scaleform_Render_ArrayPaged_operator_index_Render_GlyphFitter(BlockedQueue* queue, size_t index)
+QueueSlot* Scaleform_Render_ArrayPaged_operator_index_ContourType(BlockedQueue* queue, size_t index)
 {
     return &queue->blocks[index >> 2][index & 3];
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_Render_GlyphFitter
+}   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_ContourType
 
 // @f4 0x1424765c0
-namespace ns_Scaleform_Render_ArrayPaged_operator_index_Render_GlyphFitter_2 {
-uint64_t Scaleform_Render_ArrayPaged_operator_index_Render_GlyphFitter_2(uint64_t arg1, uint64_t arg2)
+namespace ns_Scaleform_Render_ArrayPaged_operator_index_GlyphFitter_VertexType {
+uint64_t Scaleform_Render_ArrayPaged_operator_index_GlyphFitter_VertexType(uint64_t arg1, uint64_t arg2)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + ((arg2 >> 4) * 8));
     return value2 + (static_cast<uint64_t>((static_cast<uint32_t>(arg2) & 15)) * 4);
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_Render_GlyphFitter_2
+}   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_GlyphFitter_VertexType
 
 // @f4 0x1424765e0
 namespace ns_Scaleform_Render_ArrayUnsafe_unsigned_char_operator_index {
@@ -147,7 +147,7 @@ uint64_t Scaleform_Render_ArrayUnsafe_unsigned_char_operator_index(UnkRecord* re
 namespace ns_Scaleform_Render_GlyphFitter_scalar_deleting_dtor {
 extern uint8_t Scaleform_Render_TessBase_vftable[];
 void Scaleform_Render_LinearHeap_ClearAndRelease(uint64_t);
-void operator_delete_void(uint64_t);
+void operator_delete_BGSAIWorldLocation(uint64_t);
 
 uint64_t * Scaleform_Render_GlyphFitter_scalar_deleting_dtor(uint64_t *argument1,uint32_t argument2)
 
@@ -155,7 +155,7 @@ uint64_t * Scaleform_Render_GlyphFitter_scalar_deleting_dtor(uint64_t *argument1
   Scaleform_Render_LinearHeap_ClearAndRelease((uint64_t)(argument1 + 2));
   *argument1 = (uint64_t)Scaleform_Render_TessBase_vftable;
   if ((argument2 & 1) != 0) {
-    operator_delete_void((uint64_t)(argument1));
+    operator_delete_BGSAIWorldLocation((uint64_t)(argument1));
   }
   return argument1;
 }
@@ -173,7 +173,7 @@ void Scaleform_Render_GlyphFitter_AddVertex(void)
 }   // namespace ns_Scaleform_Render_GlyphFitter_AddVertex
 
 // @f4 0x142476640
-namespace ns_Scaleform_Render_ArrayPaged_Back_Render_GlyphFitter {
+namespace ns_Scaleform_Render_ArrayPaged_Back_ContourType {
 struct Object
 {
     uint8_t unknown000[8];
@@ -182,17 +182,17 @@ struct Object
     uint64_t** unknown020;
 };
 
-uint64_t* Scaleform_Render_ArrayPaged_Back_Render_GlyphFitter(Object* object)
+uint64_t* Scaleform_Render_ArrayPaged_Back_ContourType(Object* object)
 {
     uint64_t index = object->count008 - 1;
     uint64_t bucket = index >> 2;
     uint64_t slot = index & 3;
     return object->unknown020[bucket] + slot;
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_Back_Render_GlyphFitter
+}   // namespace ns_Scaleform_Render_ArrayPaged_Back_ContourType
 
 // @f4 0x142476660
-namespace ns_Scaleform_Render_ArrayPaged_Back_Render_GlyphFitter_2 {
+namespace ns_Scaleform_Render_ArrayPaged_Back_VertexType {
 struct SegmentedStack
 {
     void* allocator;
@@ -202,12 +202,12 @@ struct SegmentedStack
     uint32_t** blocks;
 };
 
-uint32_t* Scaleform_Render_ArrayPaged_Back_Render_GlyphFitter_2(SegmentedStack* stack)
+uint32_t* Scaleform_Render_ArrayPaged_Back_VertexType(SegmentedStack* stack)
 {
     const size_t index = stack->size - 1;
     return &stack->blocks[index / 16][index % 16];
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_Back_Render_GlyphFitter_2
+}   // namespace ns_Scaleform_Render_ArrayPaged_Back_VertexType
 
 // @f4 0x142476680
 namespace ns_Scaleform_Render_ArrayPaged_Clear {
@@ -264,36 +264,36 @@ void Scaleform_Render_GlyphFitter_Clear(Owner* self)
 }   // namespace ns_Scaleform_Render_GlyphFitter_Clear
 
 // @f4 0x142476710
-namespace ns_Scaleform_Render_ArrayPaged_ClearAndRelease_Render_GlyphFitter {
+namespace ns_Scaleform_Render_ArrayPaged_ClearAndRelease_ContourType {
 class StandInClass {
 public:
-    void Scaleform_Render_ArrayPaged_ClearAndRelease_Render_GlyphFitter();
+    void Scaleform_Render_ArrayPaged_ClearAndRelease_ContourType();
 };
 
-void StandInClass::Scaleform_Render_ArrayPaged_ClearAndRelease_Render_GlyphFitter()
+void StandInClass::Scaleform_Render_ArrayPaged_ClearAndRelease_ContourType()
 {
     *(uintptr_t*)(this + 0x18) = 0;
     *(uintptr_t*)(this + 0x10) = 0;
     *(uintptr_t*)(this + 8) = 0;
     *(uintptr_t*)(this + 0x20) = 0;
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_ClearAndRelease_Render_GlyphFitter
+}   // namespace ns_Scaleform_Render_ArrayPaged_ClearAndRelease_ContourType
 
 // @f4 0x142476730
-namespace ns_Scaleform_Render_ArrayPaged_ClearAndRelease_Render_GlyphFitter_2 {
+namespace ns_Scaleform_Render_ArrayPaged_ClearAndRelease_GlyphFitter_VertexType {
 class StandInClass {
 public:
-    void Scaleform_Render_ArrayPaged_ClearAndRelease_Render_GlyphFitter_2();
+    void Scaleform_Render_ArrayPaged_ClearAndRelease_GlyphFitter_VertexType();
 };
 
-void StandInClass::Scaleform_Render_ArrayPaged_ClearAndRelease_Render_GlyphFitter_2()
+void StandInClass::Scaleform_Render_ArrayPaged_ClearAndRelease_GlyphFitter_VertexType()
 {
     *(uintptr_t*)(this + 0x18) = 0;
     *(uintptr_t*)(this + 0x10) = 0;
     *(uintptr_t*)(this + 8) = 0;
     *(uintptr_t*)(this + 0x20) = 0;
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_ClearAndRelease_Render_GlyphFitter_2
+}   // namespace ns_Scaleform_Render_ArrayPaged_ClearAndRelease_GlyphFitter_VertexType
 
 // @f4 0x142476750
 namespace ns_Scaleform_Render_ArrayUnsafe_unsigned_char_ClearAndRelease {
@@ -453,16 +453,16 @@ int Scaleform_Render_GlyphFitter_GetMeshVertexCount()
 }   // namespace ns_Scaleform_Render_GlyphFitter_GetMeshVertexCount
 
 // @f4 0x142476980
-namespace ns_Scaleform_Render_ArrayPaged_GetSize_Render_GlyphFitter {
+namespace ns_Scaleform_Render_ArrayPaged_GetSize_GlyphFitter_VertexType {
 struct UnkObject {
     uint64_t unk00;
     void* unk08;
 };
 
-void* Scaleform_Render_ArrayPaged_GetSize_Render_GlyphFitter(UnkObject* self) {
+void* Scaleform_Render_ArrayPaged_GetSize_GlyphFitter_VertexType(UnkObject* self) {
     return self->unk08;
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_GetSize_Render_GlyphFitter
+}   // namespace ns_Scaleform_Render_ArrayPaged_GetSize_GlyphFitter_VertexType
 
 // @f4 0x142476990
 namespace ns_Scaleform_Render_ArrayUnsafe_unsigned_char_GetSize {
@@ -531,7 +531,7 @@ struct VertexArray
     GlyphVertex** pages;         // 0x20
 };
 
-void Scaleform_Render_ArrayPaged_allocPage_Render_GlyphFitter_2(void* vertices, uint64_t block);
+void Scaleform_Render_ArrayPaged_allocPage_GlyphFitter_VertexType(void* vertices, uint64_t block);
 
 class GlyphFitter
 {
@@ -561,7 +561,7 @@ void GlyphFitter::LineTo(float x, float y)
     {
         uint64_t block = size >> 4;
         if (block >= pVertices->numPages)
-            Scaleform_Render_ArrayPaged_allocPage_Render_GlyphFitter_2(pVertices, block);
+            Scaleform_Render_ArrayPaged_allocPage_GlyphFitter_VertexType(pVertices, block);
         pVertices->pages[block][pVertices->size & 0xf] = tv;
         ++pVertices->size;
 
@@ -592,7 +592,7 @@ struct PathVertex
 	int16_t y;  // 02
 };
 
-struct HashTbl_142476dd0
+struct HashTbl
 {
 	void PushBack(const PathCommand& a_value);
 
@@ -603,7 +603,7 @@ struct HashTbl_142476dd0
 	PathCommand** pages;     // 20
 };
 
-struct HashTbl_142476e70
+struct LocalHashTbl
 {
 	void PushBack(const PathVertex& a_value);
 
@@ -614,23 +614,23 @@ struct HashTbl_142476e70
 	PathVertex** pages;     // 20
 };
 
-void* ReserveSlot_142476dd0(HashTbl_142476dd0* a_table, size_t a_page);
-void* ReserveSlot_142476e70(HashTbl_142476e70* a_table, size_t a_page);
+void* ReserveSlot(HashTbl* a_table, size_t a_page);
+void* LocalReserveSlot(LocalHashTbl* a_table, size_t a_page);
 
-inline void HashTbl_142476dd0::PushBack(const PathCommand& a_value)
+inline void HashTbl::PushBack(const PathCommand& a_value)
 {
 	size_t page = size >> 2;
 	if (page >= numPages)
-		ReserveSlot_142476dd0(this, page);
+		ReserveSlot(this, page);
 	pages[page][size & 3] = a_value;
 	++size;
 }
 
-inline void HashTbl_142476e70::PushBack(const PathVertex& a_value)
+inline void LocalHashTbl::PushBack(const PathVertex& a_value)
 {
 	size_t page = size >> 4;
 	if (page >= numPages)
-		ReserveSlot_142476e70(this, page);
+		LocalReserveSlot(this, page);
 	pages[page][size & 0xF] = a_value;
 	++size;
 }
@@ -641,8 +641,8 @@ public:
 	void Scaleform_Render_GlyphFitter_MoveTo(float a_x, float a_y);
 
 	uint8_t           unk000[0x38];
-	HashTbl_142476dd0 commands;  // 38
-	HashTbl_142476e70 vertices;  // 60
+	HashTbl commands;  // 38
+	LocalHashTbl vertices;  // 60
 	uint8_t           unk088[0x88];
 	float             lastX;     // 110
 	float             lastY;     // 114
@@ -668,7 +668,7 @@ void PathBuilder::Scaleform_Render_GlyphFitter_MoveTo(float a_x, float a_y)
 }   // namespace ns_Scaleform_Render_GlyphFitter_MoveTo
 
 // @f4 0x142476bc0
-namespace ns_Scaleform_Render_ArrayPaged_PushBack_Scaleform_Render_GlyphFitter_ContourType {
+namespace ns_Scaleform_Render_ArrayPaged_PushBack_ContourType {
 struct Object
 {
     uint8_t unknown000[0x8];
@@ -678,29 +678,29 @@ struct Object
     uint64_t** blocks;
 };
 
-void Scaleform_Render_ArrayPaged_allocPage_Render_GlyphFitter(Object* object, uint64_t blockIndex);
+void Scaleform_Render_ArrayPaged_allocPage_ContourType(Object* object, uint64_t blockIndex);
 
-void Scaleform_Render_ArrayPaged_PushBack_Scaleform_Render_GlyphFitter_ContourType(Object* object, uint64_t* value)
+void Scaleform_Render_ArrayPaged_PushBack_ContourType(Object* object, uint64_t* value)
 {
     uint64_t blockIndex = object->count >> 2;
     if (blockIndex >= object->capacity)
-        Scaleform_Render_ArrayPaged_allocPage_Render_GlyphFitter(object, blockIndex);
+        Scaleform_Render_ArrayPaged_allocPage_ContourType(object, blockIndex);
     uint32_t slot = (uint32_t)object->count & 3;
     object->blocks[blockIndex][slot] = *value;
     ++object->count;
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_Scaleform_Render_GlyphFitter_ContourType
+}   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_ContourType
 
 // @f4 0x142476c20
-namespace ns_Scaleform_Render_ArrayPaged_PushBack_Scaleform_Render_GlyphFitter_VertexType {
-uint64_t Scaleform_Render_ArrayPaged_allocPage_Render_GlyphFitter_2(uint64_t, uint64_t);
+namespace ns_Scaleform_Render_ArrayPaged_PushBack_GlyphFitter_VertexType {
+uint64_t Scaleform_Render_ArrayPaged_allocPage_GlyphFitter_VertexType(uint64_t, uint64_t);
 
-uint32_t Scaleform_Render_ArrayPaged_PushBack_Scaleform_Render_GlyphFitter_VertexType(uint64_t arg1, uint64_t arg2)
+uint32_t Scaleform_Render_ArrayPaged_PushBack_GlyphFitter_VertexType(uint64_t arg1, uint64_t arg2)
 {
     const uint64_t value151 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
     const uint64_t value291 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
     if (!((value151 >> 4) < value291)) {
-        Scaleform_Render_ArrayPaged_allocPage_Render_GlyphFitter_2(arg1, (value151 >> 4));
+        Scaleform_Render_ArrayPaged_allocPage_GlyphFitter_VertexType(arg1, (value151 >> 4));
     }
     const uint32_t value431 = *reinterpret_cast<const uint32_t*>(arg1 + 0x8);
     const uint64_t value461 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
@@ -710,7 +710,7 @@ uint32_t Scaleform_Render_ArrayPaged_PushBack_Scaleform_Render_GlyphFitter_Verte
     *reinterpret_cast<uint64_t*>(arg1 + 0x8) = (*reinterpret_cast<const uint64_t*>(arg1 + 0x8) + 1);
     return value501;
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_Scaleform_Render_GlyphFitter_VertexType
+}   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_GlyphFitter_VertexType
 
 // @f4 0x142476c80
 namespace ns_Scaleform_Render_ArrayUnsafe_unsigned_char_Resize {
@@ -834,9 +834,9 @@ void Scaleform_Render_ArrayUnsafe_unsigned_char_Zero(ByteBuffer* self)
 }   // namespace ns_Scaleform_Render_ArrayUnsafe_unsigned_char_Zero
 
 // @f4 0x142476dd0
-namespace ns_Scaleform_Render_ArrayPaged_allocPage_Render_GlyphFitter {
+namespace ns_Scaleform_Render_ArrayPaged_allocPage_ContourType {
 // Bucket directory table: entry count at +0x10, capacity at +0x18, slot array at +0x20.
-struct HashTbl_142476dd0 {
+struct HashTbl {
     void* allocator;
     unsigned char pad08[8];
     unsigned long long count;
@@ -848,7 +848,7 @@ extern "C" void* Scaleform_Render_LinearHeap_Alloc(void* allocator, unsigned lon
 extern "C" void* memcpy_2(void* dst, const void* src, unsigned long long size);
 
 // src: reasoned name
-void* ReserveSlot_142476dd0(HashTbl_142476dd0* table, unsigned long long index)
+void* ReserveSlot(HashTbl* table, unsigned long long index)
 {
     if (index >= table->capacity) {
         if (table->slots != 0) {
@@ -866,12 +866,12 @@ void* ReserveSlot_142476dd0(HashTbl_142476dd0* table, unsigned long long index)
     table->count = table->count + 1;
     return slot;
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_Render_GlyphFitter
+}   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_ContourType
 
 // @f4 0x142476e70
-namespace ns_Scaleform_Render_ArrayPaged_allocPage_Render_GlyphFitter_2 {
+namespace ns_Scaleform_Render_ArrayPaged_allocPage_GlyphFitter_VertexType {
 // Bucket directory table: entry count at +0x10, capacity at +0x18, slot array at +0x20.
-struct HashTbl_142476e70 {
+struct LocalHashTbl {
     void* allocator;
     unsigned char pad08[8];
     unsigned long long count;
@@ -883,7 +883,7 @@ extern "C" void* Scaleform_Render_LinearHeap_Alloc(void* allocator, unsigned lon
 extern "C" void* memcpy_2(void* dst, const void* src, unsigned long long size);
 
 // src: reasoned name
-void* ReserveSlot_142476e70(HashTbl_142476e70* table, unsigned long long index)
+void* LocalReserveSlot(LocalHashTbl* table, unsigned long long index)
 {
     if (index >= table->capacity) {
         if (table->slots != 0) {
@@ -901,7 +901,7 @@ void* ReserveSlot_142476e70(HashTbl_142476e70* table, unsigned long long index)
     table->count = table->count + 1;
     return slot;
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_Render_GlyphFitter_2
+}   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_GlyphFitter_VertexType
 
 // @f4 0x142476f10
 namespace ns_Scaleform_Render_GlyphFitter_computeBounds {
@@ -1093,12 +1093,12 @@ template<class T, int PageShift, int PtrPoolInc> class ArrayPaged
 {
 public:
     enum { PageSize = 1 << PageShift, PageMask = PageSize - 1 };
-    void Scaleform_Render_ArrayPaged_allocPage_Render_GlyphFitter_2(UPInt nb);
+    void Scaleform_Render_ArrayPaged_allocPage_GlyphFitter_VertexType(UPInt nb);
     inline T* acquireDataPtr()
     {
         UPInt np = Size >> PageShift;
         if(np >= NumPages)
-            Scaleform_Render_ArrayPaged_allocPage_Render_GlyphFitter_2(np);
+            Scaleform_Render_ArrayPaged_allocPage_GlyphFitter_VertexType(np);
         return Pages[np] + (Size & PageMask);
     }
     void Clear() { Size = 0; }
@@ -1264,7 +1264,7 @@ void GlyphFitter::computeLerpRamp(FitDir dir, int unitsPerPixel, int middle,
 }   // namespace ns_Scaleform_Render_GlyphFitter_computeLerpRamp
 
 // @f4 0x142477540
-namespace ns_Scaleform_Render_ArrayPaged_dataPtr_Render_GlyphFitter {
+namespace ns_Scaleform_Render_ArrayPaged_dataPtr_ContourType {
 struct Element
 {
     uint64_t unknown000;
@@ -1279,23 +1279,23 @@ struct Object
     Element** blocks;
 };
 
-void Scaleform_Render_ArrayPaged_allocPage_Render_GlyphFitter(Object* object, uint64_t blockIndex);
+void Scaleform_Render_ArrayPaged_allocPage_ContourType(Object* object, uint64_t blockIndex);
 
-Element* Scaleform_Render_ArrayPaged_dataPtr_Render_GlyphFitter(Object* object)
+Element* Scaleform_Render_ArrayPaged_dataPtr_ContourType(Object* object)
 {
     uint64_t blockIndex = object->count >> 2;
     if (blockIndex >= object->capacity)
     {
-        Scaleform_Render_ArrayPaged_allocPage_Render_GlyphFitter(object, blockIndex);
+        Scaleform_Render_ArrayPaged_allocPage_ContourType(object, blockIndex);
     }
     uint32_t slot = (uint32_t)object->count & 3;
     Element* block = object->blocks[blockIndex];
     return &block[slot];
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_dataPtr_Render_GlyphFitter
+}   // namespace ns_Scaleform_Render_ArrayPaged_dataPtr_ContourType
 
 // @f4 0x142477580
-namespace ns_Scaleform_Render_ArrayPaged_dataPtr_Render_GlyphFitter_2 {
+namespace ns_Scaleform_Render_ArrayPaged_dataPtr_GlyphFitter_VertexType {
 struct Element
 {
     uint32_t unknown000;
@@ -1310,20 +1310,20 @@ struct Object
     Element** blocks;
 };
 
-void Scaleform_Render_ArrayPaged_allocPage_Render_GlyphFitter_2(Object* object, uint64_t blockIndex);
+void Scaleform_Render_ArrayPaged_allocPage_GlyphFitter_VertexType(Object* object, uint64_t blockIndex);
 
-Element* Scaleform_Render_ArrayPaged_dataPtr_Render_GlyphFitter_2(Object* object)
+Element* Scaleform_Render_ArrayPaged_dataPtr_GlyphFitter_VertexType(Object* object)
 {
     uint64_t blockIndex = object->count >> 4;
     if (blockIndex >= object->capacity)
     {
-        Scaleform_Render_ArrayPaged_allocPage_Render_GlyphFitter_2(object, blockIndex);
+        Scaleform_Render_ArrayPaged_allocPage_GlyphFitter_VertexType(object, blockIndex);
     }
     uint32_t slot = (uint32_t)object->count & 0xf;
     Element* block = object->blocks[blockIndex];
     return &block[slot];
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_dataPtr_Render_GlyphFitter_2
+}   // namespace ns_Scaleform_Render_ArrayPaged_dataPtr_GlyphFitter_VertexType
 
 // @f4 0x1424775c0
 namespace ns_Scaleform_Render_GlyphFitter_detectEvents {

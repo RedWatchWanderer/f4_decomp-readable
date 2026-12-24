@@ -1,8 +1,8 @@
 #include "f4_common.h"
 
-struct HINSTANCE_14296c730;
+struct HINSTANCE;
 
-struct SHELLEXECUTEINFOW_14296c730 {
+struct SHELLEXECUTEINFOW {
     unsigned long cbSize;
     unsigned long fMask;
     void* hwnd;
@@ -11,21 +11,21 @@ struct SHELLEXECUTEINFOW_14296c730 {
     const wchar_t* lpParameters;    // 0x20
 };
 
-typedef int (__stdcall* ShellExecuteExW_14296c730)(SHELLEXECUTEINFOW_14296c730* pExecInfo);
+typedef int (__stdcall* LocalShellExecuteExW)(SHELLEXECUTEINFOW* pExecInfo);
 
 extern "C" __declspec(dllimport) void __stdcall SetLastError(unsigned long dwErrCode);
-extern "C" __declspec(dllimport) void* __stdcall GetProcAddress(HINSTANCE_14296c730* hModule, const char* lpProcName);
-extern "C" HINSTANCE_14296c730* __cdecl nvLoadSystemLibraryExW(const wchar_t* pszFileName, unsigned long dwFlags);
+extern "C" __declspec(dllimport) void* __stdcall GetProcAddress(HINSTANCE* hModule, const char* lpProcName);
+extern "C" HINSTANCE* __cdecl nvLoadSystemLibraryExW(const wchar_t* pszFileName, unsigned long dwFlags);
 
 // Checks that the executable named by the file name or command line may be started
 int ValidateCreateProcessParameters(const wchar_t* lpApplicationName, const wchar_t* lpCommandLine, unsigned long dwSecureFlags);
 
 extern const wchar_t nvShellExecuteExW_data[];                    // L"shell32.dll"
-extern HINSTANCE_14296c730* hModShell32;               // shell32, loaded on first use
-extern ShellExecuteExW_14296c730 pfnShellExecuteExW;          // its ShellExecuteExW
+extern HINSTANCE* hModShell32;               // shell32, loaded on first use
+extern LocalShellExecuteExW pfnShellExecuteExW;          // its ShellExecuteExW
 
 // src: PC_PDB_2019 0x14296c730 (ShellExecuteExW after the secure-load checks)
-extern "C" int __cdecl nvShellExecuteExW(SHELLEXECUTEINFOW_14296c730* pExecInfo, unsigned long dwSecureFlags)
+extern "C" int __cdecl nvShellExecuteExW(SHELLEXECUTEINFOW* pExecInfo, unsigned long dwSecureFlags)
 {
     SetLastError(0);
 
@@ -51,7 +51,7 @@ extern "C" int __cdecl nvShellExecuteExW(SHELLEXECUTEINFOW_14296c730* pExecInfo,
 
     if (pfnShellExecuteExW == 0)
     {
-        pfnShellExecuteExW = (ShellExecuteExW_14296c730)GetProcAddress(hModShell32, "ShellExecuteExW");
+        pfnShellExecuteExW = (LocalShellExecuteExW)GetProcAddress(hModShell32, "ShellExecuteExW");
         if (pfnShellExecuteExW == 0)
         {
             return 0;

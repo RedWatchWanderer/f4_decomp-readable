@@ -11,10 +11,10 @@ namespace ns_TESGrass_ctor {
 
 extern void TESBoundObject_ctor(void* object);
 extern void TESModel_ctor(void* model);
-extern void* TESGrass_vftable[];
-extern void* TESGrass_vftable_2[];
+extern void* TESGrass_vftable_TESBoundObject[];
+extern void* TESGrass_vftable_TESModel[];
 
-struct TESGrass_14031a7b0
+struct LocalTESGrass
 {
     void* vtableTESBoundObject;         // 00
     uint8_t unk08[0x1a - 0x08];         // 08
@@ -36,12 +36,12 @@ struct TESGrass_14031a7b0
     uint8_t flags;                      // b4
 };
 
-TESGrass_14031a7b0* TESGrass_ctor(TESGrass_14031a7b0* self)
+LocalTESGrass* TESGrass_ctor(LocalTESGrass* self)
 {
     TESBoundObject_ctor(self);
     TESModel_ctor(&self->vtableTESModel);
-    self->vtableTESBoundObject = TESGrass_vftable;
-    self->vtableTESModel = TESGrass_vftable_2;
+    self->vtableTESBoundObject = TESGrass_vftable_TESBoundObject;
+    self->vtableTESModel = TESGrass_vftable_TESModel;
     self->formType = 0x27;
     self->density = 30;
     self->minSlopeDegrees = 0;
@@ -59,16 +59,16 @@ TESGrass_14031a7b0* TESGrass_ctor(TESGrass_14031a7b0* self)
 
 // @f4 0x14031a850
 namespace ns_TESGrass_dtor {
-extern "C" void* TESGrass_vftable;
-extern "C" void* TESGrass_vftable_2;
+extern "C" void* TESGrass_vftable_TESBoundObject;
+extern "C" void* TESGrass_vftable_TESModel;
 extern "C" void TESModel_dtor(void* self);
 extern "C" void TESBoundObject_dtor(void* self);
 
 extern "C" void TESGrass_dtor(void* self)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    *reinterpret_cast<void**>(p) = &TESGrass_vftable;
-    *reinterpret_cast<void**>(p + 0x68) = &TESGrass_vftable_2;
+    *reinterpret_cast<void**>(p) = &TESGrass_vftable_TESBoundObject;
+    *reinterpret_cast<void**>(p + 0x68) = &TESGrass_vftable_TESModel;
     TESModel_dtor(p + 0x68);
     TESBoundObject_dtor(p);
 }
@@ -422,18 +422,18 @@ public:
 
 struct ScrapBuffer
 {
-    void MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(uint32_t size, uint32_t alignment);       // constructor: allocates the buffer
+    void MemoryManager_AutoScrapBuffer_ctor_uint64(uint32_t size, uint32_t alignment);       // constructor: allocates the buffer
     void MemoryManager_AutoScrapBuffer_dtor();                                         // destructor: frees it
 
     char* m_data;
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;  // memory context of this thread
+extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
 struct FormTypeScope
 {
-    FormTypeScope(uint32_t type) : m_saved(etMemContextS_2) { etMemContextS_2 = type; }
-    void Restore() { etMemContextS_2 = m_saved; }
+    FormTypeScope(uint32_t type) : m_saved(etMemContextS) { etMemContextS = type; }
+    void Restore() { etMemContextS = m_saved; }
     uint32_t m_saved;
 };
 
@@ -564,7 +564,7 @@ bool TESGrass::Load(TESFile* file)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(file->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
             char* editorID = buffer.m_data;
             file->GetChunkData(editorID, file->m_chunkSize);
             SetFormEditorID(editorID);
@@ -811,17 +811,17 @@ struct TESGrass {
 };
 
 // src: RTTI vtable ??_7TESGrass@@6B@
-extern const void* const TESGrass_vftable[];
+extern const void* const TESGrass_vftable_TESBoundObject[];
 // src: RTTI vtable ??_7TESGrass@@6BTESModel@@@
-extern const void* const TESGrass_vftable_2[];
+extern const void* const TESGrass_vftable_TESModel[];
 void TESModel_dtor(void* object);
 void TESBoundObject_dtor(void* object);
 
 // src: RTTI (scalar deleting destructor, slot 0 of the TESGrass vtable)
 TESGrass* TESGrass_ScalarDeletingDestructor(TESGrass* object, uint32_t flags)
 {
-    object->vtable = TESGrass_vftable;
-    object->vtableTESModel = TESGrass_vftable_2;
+    object->vtable = TESGrass_vftable_TESBoundObject;
+    object->vtableTESModel = TESGrass_vftable_TESModel;
     TESModel_dtor(&object->vtableTESModel);
     TESBoundObject_dtor(object);
     if (flags & 1) {
@@ -1231,7 +1231,7 @@ void TESGrass_SetVertexLighting(void *object, bool value) {
 namespace ns_init_TESGrass_fWaveOffsetRange {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
 
 class INISettingCollection
@@ -1246,11 +1246,11 @@ extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 inline void INISettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
 extern Setting TESGrass_fWaveOffsetRange;

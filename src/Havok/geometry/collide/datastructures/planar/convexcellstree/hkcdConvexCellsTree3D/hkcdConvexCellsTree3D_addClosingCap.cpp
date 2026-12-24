@@ -8,7 +8,7 @@ class hkBitField;
 struct hkGeometry;
 class hkPseudoRandomGenerator;
 extern "C" char hkContainerHeapAllocator_s_alloc[64];
-struct HkHeapAlloc_14382a4d0 { hkMemoryAllocator& get(const void*) { return *(hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc; } };
+struct HkHeapAlloc { hkMemoryAllocator& get(const void*) { return *(hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc; } };
 template <typename T>
 struct hkDefaultFreeListArrayOperations
 {
@@ -855,7 +855,7 @@ __forceinline void hkcdConvexCellsTree3D::createSplittingPolygon(PlaneId splitPl
 __forceinline hkcdConvexCellsTree3D::PolygonId hkcdConvexCellsTree3D::addClosingCap(const PlaneId* clippingPlanes, int numPlanes, PlaneId splitPlaneId)
 {
 	const hkUint32 maxNumBounds	= 4 + numPlanes;
-	hkInplaceArray<PlaneId, 1024, HkHeapAlloc_14382a4d0> boundsBuffer;
+	hkInplaceArray<PlaneId, 1024, HkHeapAlloc> boundsBuffer;
 	boundsBuffer.setSize(maxNumBounds << 1);
 	PlaneId* inputBounds	= &boundsBuffer[0];
 	PlaneId* clippedBounds	= &boundsBuffer[maxNumBounds];

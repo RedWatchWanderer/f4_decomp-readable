@@ -317,7 +317,7 @@ class DynamicNavmesh::BuildThread : public BSThread
         bool Exiting;
 };
 
-extern "C" void GatherOpenEdges_BSDynamicNavmesh(const BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount>& navmesh, BSScrapArray<BSFastNavmeshEdgeHandle>& openEdges, const unsigned short firstTri, const unsigned short lastTri);
+extern "C" void GatherOpenEdges_BSTSmartPointer(const BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount>& navmesh, BSScrapArray<BSFastNavmeshEdgeHandle>& openEdges, const unsigned short firstTri, const unsigned short lastTri);
 
 // Q14: Point transform inline body from the retained NiTransform operator.
 NiPoint3A NiTransform::operator*(const NiPoint3& kPoint) const
@@ -527,8 +527,8 @@ void DynamicNavmesh::BuildThread::AppendNavmeshToNavmesh(const BSTSmartPointer<N
     NiPoint3 closestPoint;
     BSScrapArray<BSFastNavmeshEdgeHandle> openEdgesB;
 
-    GatherOpenEdges_BSDynamicNavmesh(arspDestNavmesh, openEdgesA, oldDestTriCount, 0xffff);
-    GatherOpenEdges_BSDynamicNavmesh(arspDestNavmesh, openEdgesB, 0, (unsigned short)(oldDestTriCount - 1));
+    GatherOpenEdges_BSTSmartPointer(arspDestNavmesh, openEdgesA, oldDestTriCount, 0xffff);
+    GatherOpenEdges_BSTSmartPointer(arspDestNavmesh, openEdgesB, 0, (unsigned short)(oldDestTriCount - 1));
 
     closestPoint.x = FLT_MAX;
     closestPoint.y = FLT_MAX;

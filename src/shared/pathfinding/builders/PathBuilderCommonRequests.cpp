@@ -35,44 +35,44 @@ struct P9960Capture {
     char* source;   // 00
 };
 
-extern float NiPoint3_ZERO_2;  // the default point's x
+extern float NiPoint3_ZERO;  // the default point's x
 extern float NiPoint3_ZERO_y;  // the default point's y
 extern float NiPoint3_ZERO_z;  // the default point's z
 
-void* BSPathingLocation_ctor_BSPathingLocation(P9960Key* key, const void* name);                 // makes a key from a name
-void BSTArray_Add_QuestPathingRequest(void* part, void* key);                            // clears the part's entry for a key
+void* BSPathingLocation_ctor_2(P9960Key* key, const void* name);                 // makes a key from a name
+void BSTArray_Add_BSVirtualPathingNode_112_BSPathingLocation(void* part, void* key);                            // clears the part's entry for a key
 void BSPathingSolution_SetLoadedVirtualNodeIndices(P9960Target* target, uint32_t unk1, uint32_t unk2); // refreshes the target
-void BSTArray_Add_PathBuilderClosePoint(void* points, void* key, P9960Point* point);       // sets the point for a key
+void BSTArray_Add_BSPathingNode(void* points, void* key, P9960Point* point);       // sets the point for a key
 
 // src: reasoned name (a capturing visitor; the real name is not known yet).
 // Clears the target's entries for the source's name twice, refreshes the target, then sets the name's point to the
 // default point twice. Always continues.
-bool BuildZeroLengthPath_PathBuilderCommonRequests(P9960Capture* capture, P9960Target** target)
+bool BuildZeroLengthPath(P9960Capture* capture, P9960Target** target)
 {
     const void* name = capture->source + 0x10;
     P9960Key key;
     P9960Target* object = *target;
-    BSTArray_Add_QuestPathingRequest(object->part, BSPathingLocation_ctor_BSPathingLocation(&key, name));
+    BSTArray_Add_BSVirtualPathingNode_112_BSPathingLocation(object->part, BSPathingLocation_ctor_2(&key, name));
     object = *target;
-    BSTArray_Add_QuestPathingRequest(object->part, BSPathingLocation_ctor_BSPathingLocation(&key, name));
+    BSTArray_Add_BSVirtualPathingNode_112_BSPathingLocation(object->part, BSPathingLocation_ctor_2(&key, name));
     BSPathingSolution_SetLoadedVirtualNodeIndices(*target, 0, 1);
     {
         object = *target;
-        P9960Point point(NiPoint3_ZERO_2, NiPoint3_ZERO_y, NiPoint3_ZERO_z);
-        BSTArray_Add_PathBuilderClosePoint(object->points, BSPathingLocation_ctor_BSPathingLocation(&key, name), &point);
+        P9960Point point(NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z);
+        BSTArray_Add_BSPathingNode(object->points, BSPathingLocation_ctor_2(&key, name), &point);
     }
     {
         object = *target;
-        P9960Point point(NiPoint3_ZERO_2, NiPoint3_ZERO_y, NiPoint3_ZERO_z);
-        BSTArray_Add_PathBuilderClosePoint(object->points, BSPathingLocation_ctor_BSPathingLocation(&key, name), &point);
+        P9960Point point(NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z);
+        BSTArray_Add_BSPathingNode(object->points, BSPathingLocation_ctor_2(&key, name), &point);
     }
     return true;
 }
 }   // namespace ns_BuildZeroLengthPath
 
 // @f4 0x140799ab0
-namespace ns_AutoRegisterPathBuilderFactory_ctor_PathBuilderCommonRequests {
-extern const unsigned char AutoRegisterPathBuilderFactory_vftable_2[];
+namespace ns_AutoRegisterPathBuilderFactory_ctor_PathingRequest {
+extern const unsigned char AutoRegisterPathBuilderFactory_vftable_PathingRequest[];
 
 struct IPathBuilderFactoryBase
 {
@@ -103,12 +103,12 @@ struct NoOpPreviousValueFunctor
 {
 };
 
-extern "C" void* BSTSingletonImplicit_QInstance_QuestPathingRequest_2();
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* aiCRC, unsigned int aData, unsigned int aiCRCStart);
+extern "C" void* BSTSingletonImplicit_QInstance_IPathBuilderFactoryBase();
+extern "C" void BSCRC32_GenerateCRC_2(unsigned int* aiCRC, unsigned int aData, unsigned int aiCRCStart);
 extern "C" bool BSTScatterTableKernel_SetAt_QuestPathingRequest_2(PathBuilderFactoryMap* map, PathBuilderFactoryEntry* entries, unsigned int hash,
                               const unsigned int* key, const IPathBuilderFactoryBase* const* value,
                               NoOpPreviousValueFunctor* previous);
-extern "C" void BSTScatterTableBase_Rehash_QuestPathingRequest_2(PathBuilderFactoryMap* map);
+extern "C" void BSTScatterTableBase_Rehash_IPathBuilderFactoryBase(PathBuilderFactoryMap* map);
 
 struct AutoRegisterPathBuilderFactory
 {
@@ -121,22 +121,22 @@ struct AutoRegisterPathBuilderFactory
 AutoRegisterPathBuilderFactory::AutoRegisterPathBuilderFactory(unsigned int aIdentifier)
 {
     unsigned int identifier = aIdentifier;
-    vftable = AutoRegisterPathBuilderFactory_vftable_2;
+    vftable = AutoRegisterPathBuilderFactory_vftable_PathingRequest;
     const IPathBuilderFactoryBase* factory = reinterpret_cast<const IPathBuilderFactoryBase*>(this);
-    PathBuilderFactoryMap* map = reinterpret_cast<PathBuilderFactoryMap*>(static_cast<uint8_t*>(BSTSingletonImplicit_QInstance_QuestPathingRequest_2()) + 8);
+    PathBuilderFactoryMap* map = reinterpret_cast<PathBuilderFactoryMap*>(static_cast<uint8_t*>(BSTSingletonImplicit_QInstance_IPathBuilderFactoryBase()) + 8);
 
     unsigned int crc;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&crc, identifier, 0);
+    BSCRC32_GenerateCRC_2(&crc, identifier, 0);
     unsigned int hash = crc;
 
     NoOpPreviousValueFunctor previous;
     while (!BSTScatterTableKernel_SetAt_QuestPathingRequest_2(map, map->entries, hash, &aIdentifier, &factory, &previous))
-        BSTScatterTableBase_Rehash_QuestPathingRequest_2(map);
+        BSTScatterTableBase_Rehash_IPathBuilderFactoryBase(map);
 }
-}   // namespace ns_AutoRegisterPathBuilderFactory_ctor_PathBuilderCommonRequests
+}   // namespace ns_AutoRegisterPathBuilderFactory_ctor_PathingRequest
 
 // @f4 0x140799b70
-namespace ns_AutoRegisterPathBuilderFactory_ctor_PathBuilderCommonRequests_2 {
+namespace ns_AutoRegisterPathBuilderFactory_ctor_PathingRequestRotate {
 // The builder table the factory registers into; only the fields the factory
 // touches are modelled.  src: reasoned name
 struct PathBuilderBase {
@@ -154,37 +154,37 @@ struct PathingFactory {
     void* vtable;        // 0x000
 };
 
-extern "C" void* BSTSingletonImplicit_QInstance_QuestPathingRequest_2();
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
+extern "C" void* BSTSingletonImplicit_QInstance_IPathBuilderFactoryBase();
+extern "C" void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 extern "C" bool BSTScatterTableKernel_SetAt_QuestPathingRequest_2(PathBuilderBase* self, void* buckets, uint32_t hash,
                               const int* key, void** owner, uint8_t* flag);
-extern "C" void BSTScatterTableBase_Rehash_QuestPathingRequest_2(PathBuilderBase* self);
-extern "C" char AutoRegisterPathBuilderFactory_vftable_4[];
+extern "C" void BSTScatterTableBase_Rehash_IPathBuilderFactoryBase(PathBuilderBase* self);
+extern "C" char AutoRegisterPathBuilderFactory_vftable_PathingRequestRotate[];
 
 // Registers the path-builder factory in the global builder table and returns it.
 // src: RTTI (AutoRegisterPathBuilderFactory<PathingRequestRotate, PathBuilderRotatePath>)
-PathingFactory* AutoRegisterPathBuilderFactory_ctor_PathBuilderCommonRequests_2(PathingFactory* self, int kind)
+PathingFactory* AutoRegisterPathBuilderFactory_ctor_PathingRequestRotate(PathingFactory* self, int kind)
 {
     int key = kind;
-    self->vtable = AutoRegisterPathBuilderFactory_vftable_4;
+    self->vtable = AutoRegisterPathBuilderFactory_vftable_PathingRequestRotate;
     void* owner = self;
 
-    PathBuilderBase* base = (PathBuilderBase*)((char*)BSTSingletonImplicit_QInstance_QuestPathingRequest_2() + 8);
+    PathBuilderBase* base = (PathBuilderBase*)((char*)BSTSingletonImplicit_QInstance_IPathBuilderFactoryBase() + 8);
 
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, (uint32_t)key, 0);
+    BSCRC32_GenerateCRC_2(&hash, (uint32_t)key, 0);
     uint32_t id = hash;
 
     uint8_t flag;
     while (!BSTScatterTableKernel_SetAt_QuestPathingRequest_2(base, base->buckets, id, &kind, &owner, &flag))
-        BSTScatterTableBase_Rehash_QuestPathingRequest_2(base);
+        BSTScatterTableBase_Rehash_IPathBuilderFactoryBase(base);
 
     return self;
 }
-}   // namespace ns_AutoRegisterPathBuilderFactory_ctor_PathBuilderCommonRequests_2
+}   // namespace ns_AutoRegisterPathBuilderFactory_ctor_PathingRequestRotate
 
 // @f4 0x140799c30
-namespace ns_AutoRegisterPathBuilderFactory_ctor_PathBuilderCommonRequests_3 {
+namespace ns_AutoRegisterPathBuilderFactory_ctor_PathingRequestStopMoving {
 // src: PC_PDB_2019 0x140799c30
 
 class PathingRequestStopMoving {};
@@ -213,8 +213,8 @@ struct PathBuilderFactoryManager {
 };
 
 extern "C" {
-extern void* AutoRegisterPathBuilderFactory_vftable_3[];
-PathBuilderFactoryManager* BSTSingletonImplicit_QInstance_QuestPathingRequest_2();
+extern void* AutoRegisterPathBuilderFactory_vftable_PathingRequestStopMoving[];
+PathBuilderFactoryManager* BSTSingletonImplicit_QInstance_IPathBuilderFactoryBase();
 bool BSTScatterTableKernel_SetAt_QuestPathingRequest_2(
     PathBuilderFactoryScatterTable* apTable,
     PathBuilderFactoryEntry* apEntries,
@@ -222,8 +222,8 @@ bool BSTScatterTableKernel_SetAt_QuestPathingRequest_2(
     const uint32_t& arKey,
     const IPathBuilderFactoryBase* const& arValue,
     PathBuilderFactoryScatterTable::NoOpPreviousValueFunctor& arFunctor);
-void BSTScatterTableBase_Rehash_QuestPathingRequest_2(PathBuilderFactoryScatterTable* apTable);
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t& arCRC, uint32_t aData, uint32_t aSeed);
+void BSTScatterTableBase_Rehash_IPathBuilderFactoryBase(PathBuilderFactoryScatterTable* apTable);
+void BSCRC32_GenerateCRC_2(uint32_t& arCRC, uint32_t aData, uint32_t aSeed);
 }
 
 template <class TRequest, class TBuilder>
@@ -235,22 +235,22 @@ public:
 // src: PC_PDB_2019 0x140799c30
 template <>
 AutoRegisterPathBuilderFactory<PathingRequestStopMoving, PathBuilderStopMovingPath>::AutoRegisterPathBuilderFactory(unsigned int aIdentifier) {
-    vftable = AutoRegisterPathBuilderFactory_vftable_3;
+    vftable = AutoRegisterPathBuilderFactory_vftable_PathingRequestStopMoving;
     uint32_t uiId = aIdentifier;
     const IPathBuilderFactoryBase* pFactory = this;
-    PathBuilderFactoryScatterTable* pTable = &BSTSingletonImplicit_QInstance_QuestPathingRequest_2()->kTable;
+    PathBuilderFactoryScatterTable* pTable = &BSTSingletonImplicit_QInstance_IPathBuilderFactoryBase()->kTable;
     uint32_t uiCRC;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(uiCRC, uiId, 0);
+    BSCRC32_GenerateCRC_2(uiCRC, uiId, 0);
     uint32_t uiHash = uiCRC;
     PathBuilderFactoryScatterTable::NoOpPreviousValueFunctor kFunctor;
     while (!BSTScatterTableKernel_SetAt_QuestPathingRequest_2(pTable, pTable->pEntries, uiHash, aIdentifier, pFactory, kFunctor)) {
-        BSTScatterTableBase_Rehash_QuestPathingRequest_2(pTable);
+        BSTScatterTableBase_Rehash_IPathBuilderFactoryBase(pTable);
     }
 }
-}   // namespace ns_AutoRegisterPathBuilderFactory_ctor_PathBuilderCommonRequests_3
+}   // namespace ns_AutoRegisterPathBuilderFactory_ctor_PathingRequestStopMoving
 
 // @f4 0x140799da0
-namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathBuilderCommonRequests {
+namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequest {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -264,7 +264,7 @@ struct PolymorphicObject {
 };
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
-void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathBuilderCommonRequests(PolymorphicObject* object, uint32_t flags)
+void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequest(PolymorphicObject* object, uint32_t flags)
 {
     object->vtable = &IPathBuilderFactoryBase_vftable;
 
@@ -280,10 +280,10 @@ void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathBuilderCommonReque
 
     return object;
 }
-}   // namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathBuilderCommonRequests
+}   // namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequest
 
 // @f4 0x140799df0
-namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathBuilderCommonRequests_2 {
+namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestRotate {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -297,7 +297,7 @@ struct PolymorphicObject {
 };
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
-void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathBuilderCommonRequests_2(PolymorphicObject* object, uint32_t flags)
+void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestRotate(PolymorphicObject* object, uint32_t flags)
 {
     object->vtable = &IPathBuilderFactoryBase_vftable;
 
@@ -313,10 +313,10 @@ void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathBuilderCommonReque
 
     return object;
 }
-}   // namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathBuilderCommonRequests_2
+}   // namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestRotate
 
 // @f4 0x140799e40
-namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathBuilderCommonRequests_3 {
+namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestStopMoving {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -330,7 +330,7 @@ struct PolymorphicObject {
 };
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
-void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathBuilderCommonRequests_3(PolymorphicObject* object, uint32_t flags)
+void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestStopMoving(PolymorphicObject* object, uint32_t flags)
 {
     object->vtable = &IPathBuilderFactoryBase_vftable;
 
@@ -346,10 +346,10 @@ void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathBuilderCommonReque
 
     return object;
 }
-}   // namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathBuilderCommonRequests_3
+}   // namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestStopMoving
 
 // @f4 0x140799eb0
-namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathBuilderCommonRequests {
+namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathingRequest {
 extern unsigned MemoryManager_Instance_uiinitFence;  // src: PC_PDB_2019, uiinitFence
 
 // src: PC_PDB_2019
@@ -492,7 +492,7 @@ bool AutoRegisterPathBuilderFactory<PathingRequest, PathBuilderPathingRequest>::
     }
     return builtPath;
 }
-}   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathBuilderCommonRequests
+}   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathingRequest
 
 // @f4 0x14079a1e0
 namespace ns_PathBuilderPathingRequest_BuildPath {
@@ -571,7 +571,7 @@ struct Object3
 };
 
 
-unsigned char BuildZeroLengthPath_PathBuilderCommonRequests(void*, void*, void*);
+unsigned char BuildZeroLengthPath(void*, void*, void*);
 
 int PathBuilderRotatePath_BuildPath(void* apArg1, Object* apArg2, void* apArg3)
 {
@@ -583,7 +583,7 @@ int PathBuilderRotatePath_BuildPath(void* apArg1, Object* apArg2, void* apArg3)
         _InterlockedIncrement((long*)&apArg2->m0->m8);
         value2 = (Object2*)tmp;
     }
-    unsigned char result = BuildZeroLengthPath_PathBuilderCommonRequests(&tmp, apArg3, apArg3);
+    unsigned char result = BuildZeroLengthPath(&tmp, apArg3, apArg3);
     if (value2 != 0)
     {
         if (_InterlockedDecrement((long*)&value2->m8) == 0)
@@ -597,7 +597,7 @@ int PathBuilderRotatePath_BuildPath(void* apArg1, Object* apArg2, void* apArg3)
 
 // @f4 0x14079a2b0
 namespace ns_PathBuilderStopMovingPath_BuildPath {
-extern "C" bool BuildZeroLengthPath_PathBuilderCommonRequests(void* self, void* arg);
+extern "C" bool BuildZeroLengthPath(void* self, void* arg);
 
 struct RefCounted {
     void* vtable;
@@ -616,7 +616,7 @@ extern "C" uint8_t PathBuilderStopMovingPath_BuildPath(Cls* self, void* arg, voi
         _InterlockedIncrement(&rbx->refCount);
         rbx = local;
     }
-    uint8_t edi = BuildZeroLengthPath_PathBuilderCommonRequests(&local, r8);
+    uint8_t edi = BuildZeroLengthPath(&local, r8);
     if (rbx != nullptr) {
         if (_InterlockedDecrement(&rbx->refCount) == 0) {
             RefCounted* p = local;
@@ -657,7 +657,7 @@ namespace ns_init_autoRegisterPathBuilderPathingRequest {
 // class id of PathingRequest, builds the registrar object, and hands the
 // registrar's teardown to the runtime's exit table.
 uint32_t PathingRequest_GetClassType();
-void AutoRegisterPathBuilderFactory_ctor_PathBuilderCommonRequests(void* registrar, uint32_t classID);
+void AutoRegisterPathBuilderFactory_ctor_PathingRequest(void* registrar, uint32_t classID);
 int atexit_atonexit(void* teardown);
 
 extern unsigned char autoRegisterPathBuilderPathingRequest[];
@@ -668,7 +668,7 @@ extern unsigned char atexit_autoRegisterPathBuilderPathingRequest[];
 int RegisterPathingRequestBuilderFactory()
 {
     uint32_t classID = PathingRequest_GetClassType();
-    AutoRegisterPathBuilderFactory_ctor_PathBuilderCommonRequests(autoRegisterPathBuilderPathingRequest, classID);
+    AutoRegisterPathBuilderFactory_ctor_PathingRequest(autoRegisterPathBuilderPathingRequest, classID);
     return atexit_atonexit(atexit_autoRegisterPathBuilderPathingRequest);
 }
 }   // namespace ns_init_autoRegisterPathBuilderPathingRequest
@@ -677,13 +677,13 @@ int RegisterPathingRequestBuilderFactory()
 namespace ns_init_autoRegisterPathBuilderRotatePath {
 extern char autoRegisterPathBuilderRotatePath;
 int PathingRequestRotate_GetClassType();
-void AutoRegisterPathBuilderFactory_ctor_PathBuilderCommonRequests_2(void* apThis, int aiValue);
+void AutoRegisterPathBuilderFactory_ctor_PathingRequestRotate(void* apThis, int aiValue);
 void atexit_autoRegisterPathBuilderRotatePath();
 int atexit_atonexit(void (*apFunc)());
 
 void init_autoRegisterPathBuilderRotatePath()
 {
-	AutoRegisterPathBuilderFactory_ctor_PathBuilderCommonRequests_2(&autoRegisterPathBuilderRotatePath, PathingRequestRotate_GetClassType());
+	AutoRegisterPathBuilderFactory_ctor_PathingRequestRotate(&autoRegisterPathBuilderRotatePath, PathingRequestRotate_GetClassType());
 	atexit_atonexit(atexit_autoRegisterPathBuilderRotatePath);
 }
 }   // namespace ns_init_autoRegisterPathBuilderRotatePath
@@ -692,13 +692,13 @@ void init_autoRegisterPathBuilderRotatePath()
 namespace ns_init_autoRegisterPathBuilderStopMovingPath {
 extern char autoRegisterPathBuilderStopMovingPath;
 int PathingRequestStopMoving_GetClassType();
-void AutoRegisterPathBuilderFactory_ctor_PathBuilderCommonRequests_3(void* apThis, int aiValue);
+void AutoRegisterPathBuilderFactory_ctor_PathingRequestStopMoving(void* apThis, int aiValue);
 void atexit_autoRegisterPathBuilderStopMovingPath();
 int atexit_atonexit(void (*apFunc)());
 
 void init_autoRegisterPathBuilderStopMovingPath()
 {
-	AutoRegisterPathBuilderFactory_ctor_PathBuilderCommonRequests_3(&autoRegisterPathBuilderStopMovingPath, PathingRequestStopMoving_GetClassType());
+	AutoRegisterPathBuilderFactory_ctor_PathingRequestStopMoving(&autoRegisterPathBuilderStopMovingPath, PathingRequestStopMoving_GetClassType());
 	atexit_atonexit(atexit_autoRegisterPathBuilderStopMovingPath);
 }
 }   // namespace ns_init_autoRegisterPathBuilderStopMovingPath

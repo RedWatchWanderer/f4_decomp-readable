@@ -1,4 +1,8 @@
 // Functions of bspathfinding/BSPathfind in the original source (src: PDB 1.10.155).
+#define NIPOINT3A_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
@@ -6,6 +10,10 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <cstdint>
+#include "BSTArray_inst.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSPathingLocation.h"
+#include "NiPoint3A.h"
 #include <new>
 #include "BSScrapArray.h"
 #include "NiRefObject.h"
@@ -234,12 +242,12 @@ struct Object
 extern unsigned __int64 BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
 extern void* BSPathing_vftable[];
 extern void* FindTriangleForLocationFilter_vftable[];
-void BSTArray_dtor_NavMeshSearchFitSphere_2(void*);
+void BSTArray_dtor_BSTSmartPointer_BSNavmesh(void*);
 
 void BSPathing_dtor(Object* apThis)
 {
 	apThis->pVtable = BSPathing_vftable;
-	BSTArray_dtor_NavMeshSearchFitSphere_2(&apThis->k18);
+	BSTArray_dtor_BSTSmartPointer_BSNavmesh(&apThis->k18);
 	apThis->pVtable8 = FindTriangleForLocationFilter_vftable;
 	BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS = 0;
 }
@@ -247,11 +255,11 @@ void BSPathing_dtor(Object* apThis)
 
 // @f4 0x14248ca40
 namespace ns_BSPathing_UpdateSolutionMoveToLow {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct ContextSave {
-    explicit ContextSave(uint32_t context) : old(etMemContextS_2) { etMemContextS_2 = context; }
-    void Restore() { etMemContextS_2 = old; }
+    explicit ContextSave(uint32_t context) : old(etMemContextS) { etMemContextS = context; }
+    void Restore() { etMemContextS = old; }
     uint32_t old;
 };
 
@@ -292,13 +300,13 @@ namespace ns_BSPathing_UpdateSolutionMoveToHigh {
 // restored afterwards. The first argument isn't used. Real names unknown.
 
 // The thread's current memory context id (a field of the thread-local block).
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for a scope.  Reasoned name.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -340,30 +348,30 @@ extern "C" uint8_t BSPathing_Pathfind()
 }   // namespace ns_BSPathing_Pathfind
 
 // @f4 0x14248ccd0
-namespace ns_BSPathing_FindClosestEdges_BSPathfind_2 {
+namespace ns_BSPathing_FindClosestEdges_BSTSmartPointer_BSNavmesh {
 void FindClosestEdgesInternal_BSPathfind(void* a, uint8_t b, uint32_t c, void* d, float e, void* f);
 
-void BSPathing_FindClosestEdges_BSPathfind_2(void* unused, void* a, uint8_t b, uint32_t c, void* d, float e, void* f)
+void BSPathing_FindClosestEdges_BSTSmartPointer_BSNavmesh(void* unused, void* a, uint8_t b, uint32_t c, void* d, float e, void* f)
 {
     FindClosestEdgesInternal_BSPathfind(a, b, c, d, e, f);
 }
-}   // namespace ns_BSPathing_FindClosestEdges_BSPathfind_2
+}   // namespace ns_BSPathing_FindClosestEdges_BSTSmartPointer_BSNavmesh
 
 // @f4 0x14248cd20
-namespace ns_BSPathing_FindClosestEdges_BSPathfind_3 {
-void FindClosestEdgesInternal_BSPathfind_2(void* a, bool b, uint32_t c, void* d, float e, void* f);
+namespace ns_BSPathing_FindClosestEdges_BSTObjectArena {
+void FindClosestEdgesInternal_BSTObjectArena(void* a, bool b, uint32_t c, void* d, float e, void* f);
 
 struct Object
 {
-    void BSPathing_FindClosestEdges_BSPathfind_3(void* a, bool b, uint32_t c, void* d, float e, void* f);
+    void BSPathing_FindClosestEdges_BSTObjectArena(void* a, bool b, uint32_t c, void* d, float e, void* f);
 };
 
 // Forwards everything but the object.
-void Object::BSPathing_FindClosestEdges_BSPathfind_3(void* a, bool b, uint32_t c, void* d, float e, void* f)
+void Object::BSPathing_FindClosestEdges_BSTObjectArena(void* a, bool b, uint32_t c, void* d, float e, void* f)
 {
-    FindClosestEdgesInternal_BSPathfind_2(a, b, c, d, e, f);
+    FindClosestEdgesInternal_BSTObjectArena(a, b, c, d, e, f);
 }
-}   // namespace ns_BSPathing_FindClosestEdges_BSPathfind_3
+}   // namespace ns_BSPathing_FindClosestEdges_BSTObjectArena
 
 // @f4 0x14248cf80
 namespace ns_BSPathing_FindIntersectingOpenEdges {
@@ -418,22 +426,22 @@ struct EdgeLocation {
 
 typedef bool (*EdgeFilter)(BSNavmesh*, unsigned short, int, const BSNavmeshTriangle&, unsigned char);
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern unsigned char SortIntersectingEdgesFunctor_vftable[];
 
 extern "C" void SortIntersectingEdgesFunctor_ctor(void* self, const NiPoint3& location, float radius, float heightBelow,
                                float heightAbove, BSScrapArray<BSFastNavmeshEdgeLocation>* ret);
-extern "C" bool ForEachEdgeWithinRadius_BSPathfind_2(EdgeFilter filter,
+extern "C" bool ForEachEdgeWithinRadius_BSTSmartPointer(EdgeFilter filter,
                                const BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>& mesh,
                                const NiPoint3& location, float radius, unsigned char flags, EdgeLocation* edges);
-extern "C" bool GatherOpenEdges_BSNavmesh_u_short_int_BSNavmeshTriangle_u_char(BSNavmesh*, unsigned short, int, const BSNavmeshTriangle&, unsigned char);
+extern "C" bool GatherOpenEdges_BSNavmesh(BSNavmesh*, unsigned short, int, const BSNavmeshTriangle&, unsigned char);
 extern "C" void BSScrapArrayAllocator_Deallocate(void* allocator);
 extern "C" void BSTArrayBase_dtor(void* arrayBase);
 
 struct ScrapContextGuard {
     uint32_t old;
-    ScrapContextGuard() : old(etMemContextS_2) { etMemContextS_2 = 0x47; }
-    ~ScrapContextGuard() { etMemContextS_2 = old; }
+    ScrapContextGuard() : old(etMemContextS) { etMemContextS = 0x47; }
+    ~ScrapContextGuard() { etMemContextS = old; }
 };
 
 
@@ -447,7 +455,7 @@ bool BSPathing::FindIntersectingOpenEdges(const BSTSmartPointer<BSNavmesh, BSTSm
     EdgeLocation collectEdges;
     SortIntersectingEdgesFunctor_ctor(&collectEdges, arLocation, afMaxRadius, afMaxHeightBelow, afMaxHeightAbove, &arRetEdges);
 
-    ForEachEdgeWithinRadius_BSPathfind_2(GatherOpenEdges_BSNavmesh_u_short_int_BSNavmeshTriangle_u_char, aspMesh, arLocation, afMaxRadius, aucActorTraversalFlags, &collectEdges);
+    ForEachEdgeWithinRadius_BSTSmartPointer(GatherOpenEdges_BSNavmesh, aspMesh, arLocation, afMaxRadius, aucActorTraversalFlags, &collectEdges);
 
     const bool found = arRetEdges.count != 0;
     collectEdges.vptr = SortIntersectingEdgesFunctor_vftable;
@@ -472,28 +480,28 @@ void BSPathing_CanCreatePath(unsigned __int64 auiArg0, unsigned __int64 auiArg1,
 
 // @f4 0x14248ddd0
 namespace ns_BSPathing_CheckLineOfSight_BSPathfind {
-extern __declspec(thread) unsigned int etMemContextS_2;
-void BSPathing_CheckLineOfSight_BSPathfind_2(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
+extern __declspec(thread) unsigned int etMemContextS;
+void BSPathing_CheckLineOfSight_NiPoint3(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
 
 void BSPathing_CheckLineOfSight_BSPathfind(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
 {
-	unsigned int v0 = etMemContextS_2;
-	etMemContextS_2 = 0x47;
-	BSPathing_CheckLineOfSight_BSPathfind_2(auiArg0, auiArg1, auiArg2, auiArg3, auiArg4);
-	etMemContextS_2 = v0;
+	unsigned int v0 = etMemContextS;
+	etMemContextS = 0x47;
+	BSPathing_CheckLineOfSight_NiPoint3(auiArg0, auiArg1, auiArg2, auiArg3, auiArg4);
+	etMemContextS = v0;
 }
 }   // namespace ns_BSPathing_CheckLineOfSight_BSPathfind
 
 // @f4 0x14248e610
 namespace ns_BSPathing_CheckLineOfSightRadius_BSPathfind_2 {
-void BSPathingLocation_ctor_void(void*, void*, void*);
+void BSPathingLocation_ctor(void*, void*, void*);
 void BSPathingLocation_dtor(void*);
 unsigned char BSPathing_CheckLineOfSightRadius_BSPathfind(void*, void*, void*, float, void*, void*, void*, unsigned char);
 
 unsigned char BSPathing_CheckLineOfSightRadius_BSPathfind_2(void* apArg1, void* apArg2, void* apArg3, float apArg4, void* apArg5, void* apArg6, unsigned char apArg7)
 {
     unsigned char tmp[40];
-    BSPathingLocation_ctor_void(tmp, apArg2, apArg3);
+    BSPathingLocation_ctor(tmp, apArg2, apArg3);
     unsigned char result2 = BSPathing_CheckLineOfSightRadius_BSPathfind(apArg1, apArg2, apArg3, apArg4, tmp, apArg5, apArg6, apArg7);
     BSPathingLocation_dtor(tmp);
     return result2;
@@ -545,8 +553,8 @@ public:
     bool GetNavmeshNormalForLocation(BSPathingLocation& aLocation, NiPoint3& aRetNormal);
 };
 
-extern "C" bool BSPathingLocation_ResolveNavMeshInfo_void(BSPathingLocation* location);
-extern "C" bool BSPathingLocation_GetNavMeshAndTriangle_BSPathingLocation(BSPathingLocation* location,
+extern "C" bool BSPathingLocation_ResolveNavMeshInfo(BSPathingLocation* location);
+extern "C" bool BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(BSPathingLocation* location,
     BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>* spmesh, unsigned short* itriangle);
 extern "C" NiPoint3* BSNavmesh_GetNormal(BSNavmesh* mesh, NiPoint3* result, unsigned short itriangle);
 
@@ -554,11 +562,11 @@ extern "C" NiPoint3* BSNavmesh_GetNormal(BSNavmesh* mesh, NiPoint3* result, unsi
 bool BSPathing::GetNavmeshNormalForLocation(BSPathingLocation& aLocation, NiPoint3& aRetNormal)
 {
     bool result = false;
-    if (BSPathingLocation_ResolveNavMeshInfo_void(&aLocation))
+    if (BSPathingLocation_ResolveNavMeshInfo(&aLocation))
     {
         BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> spmesh;
         unsigned short itriangle = 0;
-        if (BSPathingLocation_GetNavMeshAndTriangle_BSPathingLocation(&aLocation, &spmesh, &itriangle))
+        if (BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(&aLocation, &spmesh, &itriangle))
         {
             NiPoint3 normal;
             NiPoint3* ret = BSNavmesh_GetNormal(spmesh.pointer, &normal, itriangle);
@@ -588,7 +596,7 @@ uint8_t BSPathing_DoAABBsOverlap(void* unused, const Vec3* a, const Vec3* b, con
 }   // namespace ns_BSPathing_DoAABBsOverlap
 
 // @f4 0x14248f900
-namespace ns_BSPathing_CheckArc_BSPathfind {
+namespace ns_BSPathing_CheckArc_BSTSmartPointer {
 struct Object;
 struct Object2;
 
@@ -604,9 +612,9 @@ struct Object2
 };
 
 
-unsigned char BSPathing_CheckArc_BSPathfind_2(void*, void*, void*, void*, void*, void*, void*, void*, void*);
+unsigned char BSPathing_CheckArc_BSPathfind(void*, void*, void*, void*, void*, void*, void*, void*, void*);
 
-int BSPathing_CheckArc_BSPathfind(void* apArg1, Object* apArg2, void* apArg3, void* apArg4, void* apArg5, void* apArg6, void* apArg7, void* apArg8, void* apArg9)
+int BSPathing_CheckArc_BSTSmartPointer(void* apArg1, Object* apArg2, void* apArg3, void* apArg4, void* apArg5, void* apArg6, void* apArg7, void* apArg8, void* apArg9)
 {
     Object2* value2 = apArg2->m0;
     if (apArg2->m0 != 0)
@@ -615,7 +623,7 @@ int BSPathing_CheckArc_BSPathfind(void* apArg1, Object* apArg2, void* apArg3, vo
         _InterlockedIncrement((long*)&apArg2->m0->m8);
         value2 = (Object2*)value;
     }
-    unsigned char result = BSPathing_CheckArc_BSPathfind_2(apArg1, value2, apArg3, apArg4, apArg5, apArg6, apArg7, apArg8, apArg9);
+    unsigned char result = BSPathing_CheckArc_BSPathfind(apArg1, value2, apArg3, apArg4, apArg5, apArg6, apArg7, apArg8, apArg9);
     if (value2 != 0)
     {
         if (_InterlockedDecrement((long*)&value2->m8) == 0)
@@ -625,7 +633,7 @@ int BSPathing_CheckArc_BSPathfind(void* apArg1, Object* apArg2, void* apArg3, vo
     }
     return result;
 }
-}   // namespace ns_BSPathing_CheckArc_BSPathfind
+}   // namespace ns_BSPathing_CheckArc_BSTSmartPointer
 
 // @f4 0x142491100
 namespace ns_BSPathing_CheckSphere {
@@ -649,8 +657,8 @@ struct StackObj30
 };
 
 extern unsigned char CheckSphereVisitor_vftable[];
-void ForEachEdgeWithinRadius_BSPathfind(void (*)(), float, float, void*, void*);
-void GatherOpenEdges_BSNavmesh_u_short_int_BSNavmeshTriangle_u_char();
+void ForEachEdgeWithinRadius_BSPathingLocation(void (*)(), float, float, void*, void*);
+void GatherOpenEdges_BSNavmesh();
 
 int BSPathing_CheckSphere(void* apThis, Object* arLocation, float afRadius, void* aucActorTraversalFlags)
 {
@@ -664,7 +672,7 @@ int BSPathing_CheckSphere(void* apThis, Object* arLocation, float afRadius, void
     tmp.m18 = 1;
     tmp.m10 = value3;
     tmp.m14 = afRadius;
-    ForEachEdgeWithinRadius_BSPathfind(GatherOpenEdges_BSNavmesh_u_short_int_BSNavmeshTriangle_u_char, value2, afRadius, aucActorTraversalFlags, &tmp);
+    ForEachEdgeWithinRadius_BSPathingLocation(GatherOpenEdges_BSNavmesh, value2, afRadius, aucActorTraversalFlags, &tmp);
     return tmp.m18;
 }
 }   // namespace ns_BSPathing_CheckSphere
@@ -684,8 +692,8 @@ struct CheckSphereVisitor
     bool bResult;
 };
 
-bool GatherOpenOrWaterEdges_BSNavmesh_u_short_int_BSNavmeshTriangle_u_char(BSNavmesh* apNavmesh, uint16_t ausTriangle, int aiEdge, const BSNavmeshTriangle& arTriangle, uint8_t aucFlags);
-void ForEachEdgeWithinRadius_BSPathfind(bool (*apfnFilter)(BSNavmesh*, uint16_t, int, const BSNavmeshTriangle&, uint8_t), const NiPoint3& arLocation, float afRadius, uint8_t aucFlags, CheckSphereVisitor& arVisitor);
+bool GatherOpenOrWaterEdges(BSNavmesh* apNavmesh, uint16_t ausTriangle, int aiEdge, const BSNavmeshTriangle& arTriangle, uint8_t aucFlags);
+void ForEachEdgeWithinRadius_BSPathingLocation(bool (*apfnFilter)(BSNavmesh*, uint16_t, int, const BSNavmeshTriangle&, uint8_t), const NiPoint3& arLocation, float afRadius, uint8_t aucFlags, CheckSphereVisitor& arVisitor);
 
 class BSPathing
 {
@@ -703,7 +711,7 @@ bool BSPathing::CheckSphereNoWater(const NiPoint3& arLocation, float afRadius, u
     kVisitor.kCenter.z = arLocation.z;
     kVisitor.fRadius = afRadius;
     kVisitor.bResult = true;
-    ForEachEdgeWithinRadius_BSPathfind(GatherOpenOrWaterEdges_BSNavmesh_u_short_int_BSNavmeshTriangle_u_char, arLocation, afRadius, aucActorTraversalFlags, kVisitor);
+    ForEachEdgeWithinRadius_BSPathingLocation(GatherOpenOrWaterEdges, arLocation, afRadius, aucActorTraversalFlags, kVisitor);
     return kVisitor.bResult;
 }
 }   // namespace ns_BSPathing_CheckSphereNoWater
@@ -723,18 +731,18 @@ void BSPathing_EdgeFoundVisitor_dtor(void* self)
 }   // namespace ns_BSPathing_EdgeFoundVisitor_dtor
 
 // @f4 0x1424919c0
-namespace ns_BSPathing_ForEachOpenEdgeWithinRadius_BSPathingLocation_float_u_char_BSPathing_EdgeFoundVisitor {
-void GatherOpenEdges_BSNavmesh_u_short_int_BSNavmeshTriangle_u_char();
-void ForEachEdgeWithinRadius_BSPathfind(void (*function)());
+namespace ns_BSPathing_ForEachOpenEdgeWithinRadius_BSPathingLocation {
+void GatherOpenEdges_BSNavmesh();
+void ForEachEdgeWithinRadius_BSPathingLocation(void (*function)());
 
 void BSPathing_ForEachOpenEdgeWithinRadius()
 {
-    ForEachEdgeWithinRadius_BSPathfind(GatherOpenEdges_BSNavmesh_u_short_int_BSNavmeshTriangle_u_char);
+    ForEachEdgeWithinRadius_BSPathingLocation(GatherOpenEdges_BSNavmesh);
 }
-}   // namespace ns_BSPathing_ForEachOpenEdgeWithinRadius_BSPathingLocation_float_u_char_BSPathing_EdgeFoundVisitor
+}   // namespace ns_BSPathing_ForEachOpenEdgeWithinRadius_BSPathingLocation
 
 // @f4 0x1424919e0
-namespace ns_BSPathing_ForEachOpenEdgeWithinRadius_BSPathfind {
+namespace ns_BSPathing_ForEachOpenEdgeWithinRadius_BSTSmartPointer {
 class BSNavmesh;
 class NiPoint3;
 class BSNavmeshTriangle;
@@ -746,18 +754,18 @@ public:
     struct EdgeFoundVisitor;
     void ForEachOpenEdgeWithinRadius(const BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>& mesh, const NiPoint3& location, float radius, unsigned char traversalFlags, EdgeFoundVisitor& visitor) const;
 };
-extern bool GatherOpenEdges_BSNavmesh_u_short_int_BSNavmeshTriangle_u_char(BSNavmesh*, unsigned short, int, const BSNavmeshTriangle&, unsigned char);
-extern void ForEachEdgeWithinRadius_BSPathfind_2(bool (*callback)(BSNavmesh*, unsigned short, int, const BSNavmeshTriangle&, unsigned char), const BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>& mesh, const NiPoint3& location, float radius, unsigned char traversalFlags, BSPathing::EdgeFoundVisitor& visitor);
+extern bool GatherOpenEdges_BSNavmesh(BSNavmesh*, unsigned short, int, const BSNavmeshTriangle&, unsigned char);
+extern void ForEachEdgeWithinRadius_BSTSmartPointer(bool (*callback)(BSNavmesh*, unsigned short, int, const BSNavmeshTriangle&, unsigned char), const BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>& mesh, const NiPoint3& location, float radius, unsigned char traversalFlags, BSPathing::EdgeFoundVisitor& visitor);
 
 // src: PC_PDB_2019 0x1424919e0
 void BSPathing::ForEachOpenEdgeWithinRadius(const BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>& mesh, const NiPoint3& location, float radius, unsigned char traversalFlags, EdgeFoundVisitor& visitor) const
 {
-    ForEachEdgeWithinRadius_BSPathfind_2(GatherOpenEdges_BSNavmesh_u_short_int_BSNavmeshTriangle_u_char, mesh, location, radius, traversalFlags, visitor);
+    ForEachEdgeWithinRadius_BSTSmartPointer(GatherOpenEdges_BSNavmesh, mesh, location, radius, traversalFlags, visitor);
 }
-}   // namespace ns_BSPathing_ForEachOpenEdgeWithinRadius_BSPathfind
+}   // namespace ns_BSPathing_ForEachOpenEdgeWithinRadius_BSTSmartPointer
 
 // @f4 0x1424928e0
-namespace ns_BSPathing_PiecewiseSmoothPath_BSPathfind_2 {
+namespace ns_BSPathing_PiecewiseSmoothPath_IPathSmootherRayCast_BSPathfind {
 // Forward declarations
 struct BSPathingRequest {};
 struct BSPathingSolution {};
@@ -782,7 +790,7 @@ extern "C" {
     void BSTArrayBase_ctor(BSTArrayBase* pArrayBase);
     void BSTArrayBase_dtor(BSTArrayBase* pArrayBase);
     void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* pAlloc);
-    bool BSPathing_PiecewiseSmoothPath_BSPathfind_3(
+    bool BSPathing_PiecewiseSmoothPath_IPathSmootherRayCast_BSPathfind_2(
         void* pThis,
         BSPathingRequest* arRequest,
         BSPathingSolution* arSolution,
@@ -811,7 +819,7 @@ bool BSPathing_PiecewiseSmoothPath(
     ignoreBadNodes.uiAllocSize = 0;
     BSTArrayBase* pBase = (BSTArrayBase*)((char*)&ignoreBadNodes + 0x18);
     BSTArrayBase_ctor(pBase);
-    bool result = BSPathing_PiecewiseSmoothPath_BSPathfind_3(
+    bool result = BSPathing_PiecewiseSmoothPath_IPathSmootherRayCast_BSPathfind_2(
         pThis,
         arRequest,
         arSolution,
@@ -829,7 +837,7 @@ bool BSPathing_PiecewiseSmoothPath(
     BSTArrayBase_dtor(pBase);
     return result;
 }
-}   // namespace ns_BSPathing_PiecewiseSmoothPath_BSPathfind_2
+}   // namespace ns_BSPathing_PiecewiseSmoothPath_IPathSmootherRayCast_BSPathfind
 
 // @f4 0x1424941b0
 namespace ns_BSPathing_TryLockExpiredNavMeshesForWrite {
@@ -1027,7 +1035,7 @@ struct Obj2494290 {
 };
 
 // src: PC_PDB_2019 0x142494290
-void fn_142494290(Obj2494290* self, RefObj* item) {
+void LocalFn(Obj2494290* self, RefObj* item) {
     BSReadWriteLock_LockForRead(&BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->lock30);
     self->arr18.Add(item);
     BSPathing_UnlockExpiredNavMeshesForRead(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS);
@@ -1140,6 +1148,172 @@ bool TangentScalerEdgeTraversalFunctor(BSFastNavmeshEdgeLocation& location, BSFa
 }
 }   // namespace ns_TangentScalerEdgeTraversalFunctor
 
+// @f4 0x142494e10
+#pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_GatherTangentSmoothingData {
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3A_SPECIAL_MEMBERS
+
+// src: PC_PDB_2019 edec9b8, BSPathingSolution and nested types
+class MovementMessage;
+template<> class BSTSmartPointer<MovementMessage, BSTSmartPointerIntrusiveRefCount> {
+public:
+    MovementMessage* pPtr;
+};
+struct BSVirtualPathingNode {
+    BSPathingLocation Location;
+    BSTSmartPointer<MovementMessage, BSTSmartPointerIntrusiveRefCount> spActionAtNode;
+};
+struct BSPathingNode {
+    BSPathingLocation Location;
+    BSTSmartPointer<MovementMessage, BSTSmartPointerIntrusiveRefCount> spActionAtNode;
+    NiPoint3 Tangent;
+};
+class BSPathingSolution : public BSIntrusiveRefCounted {
+public:
+    BSTArray<BSVirtualPathingNode,BSTSmallArrayHeapAllocator<112> > VirtualPathingNodes;
+    int iFirstLoadedVirtualNodeIndex, iLastLoadedVirtualNodeIndex;
+    BSTArray<BSPathingNode,BSTArrayHeapAllocator> CurrentPathingNodes;
+    float fGoalRadius;
+    bool bIncompletePath, bRequestGoalUnused;
+
+    BSPathingNode& node(unsigned i) { return static_cast<BSPathingNode*>(CurrentPathingNodes.data)[i]; }
+};
+struct __declspec(align(16)) SegmentData {
+    NiPoint3A Position, PrevNodeDir, NextNodeDir;
+    float fPrevNodeDist, fNextNodeDist;
+};
+struct __declspec(align(16)) TangentData {
+    NiPoint3A UnitTangent;
+    float fTangentLength;
+};
+class BSTAlignedScrapArrayAllocatorBase {
+public:
+    class ScrapHeap* pScrapHeap;
+    void* pBuffer;
+    unsigned iAllocSize;
+};
+// The 16-byte-aligned scrap allocator adds no fields to its base.
+typedef BSTArray<SegmentData,BSTAlignedScrapArrayAllocatorBase> SegmentArray;
+typedef BSTArray<TangentData,BSTAlignedScrapArrayAllocatorBase> TangentArray;
+static_assert(sizeof(BSPathingSolution)==176 && sizeof(BSPathingNode)==72,"path");
+static_assert(sizeof(SegmentData)==64 && sizeof(TangentData)==32,"scratch");
+// SetSize for the two anonymous namespace arrays
+bool BSTArray_SegmentData_BSTAlignedScrapArrayAllocator_16_Allocator_SetSize(SegmentArray*,unsigned);
+bool BSTArray_TangentData_BSTAlignedScrapArrayAllocator_16_Allocator_SetSize(TangentArray*,unsigned);
+
+extern const __m128 DirectX_g_XMInfinity;
+extern const __m128 DirectX_g_XMOne;
+static __forceinline float length3(__m128 v) {
+    __m128 sq = _mm_mul_ps(v,v);
+    __m128 zy = _mm_shuffle_ps(sq,sq,0x66);
+    sq = _mm_add_ss(sq,zy);
+    zy = _mm_shuffle_ps(zy,zy,0x55);
+    sq = _mm_add_ss(sq,zy);
+    __m128 len = _mm_sqrt_ps(_mm_shuffle_ps(sq,sq,0));
+    const __m128 infinity = DirectX_g_XMInfinity;
+    return _mm_cvtss_f32(_mm_and_ps(_mm_cmpneq_ps(len,infinity),len));
+}
+static __forceinline __m128 normalized(__m128 v,const float& len) {
+    __m128 scale = _mm_set1_ps(len);
+    return _mm_mul_ps(_mm_div_ps(DirectX_g_XMOne,_mm_shuffle_ps(scale,scale,0)),v);
+}
+static __forceinline bool direction(__m128 v, NiPoint3A& unit, float& distance) {
+    float len = length3(v);
+    if (!(len >= 0.001f)) return false;
+    _mm_store_ps(&unit.x,normalized(v,len));
+    distance = len;
+    return true;
+}
+static __forceinline NiPoint3 xyz(__m128 v) {
+    return NiPoint3(v.m128_f32[0],v.m128_f32[1],v.m128_f32[2]);
+}
+
+// src: PC_PDB_2019 0x142494e10 GatherTangentSmoothingData
+void GatherTangentSmoothingData(BSPathingSolution& arPath, bool abLockStartTangent, bool abLockGoalTangent,
+                   SegmentArray& arOutSegmentsA, TangentArray& arOutTangentsA)
+{
+    unsigned count = arPath.CurrentPathingNodes.size;
+    BSTArray_SegmentData_BSTAlignedScrapArrayAllocator_16_Allocator_SetSize(&arOutSegmentsA,count);
+    BSTArray_TangentData_BSTAlignedScrapArrayAllocator_16_Allocator_SetSize(&arOutTangentsA,count);
+    unsigned i=0;
+    for (__int64 k=0; k<count; ++k, ++i) {
+        bool locked = abLockGoalTangent;
+        BSPathingNode& node = static_cast<BSPathingNode*>(arPath.CurrentPathingNodes.data)[k];
+        SegmentData& segment = static_cast<SegmentData*>(arOutSegmentsA.pBuffer)[k];
+        segment.Position = node.Location.Location;
+        segment.PrevNodeDir = NiPoint3::ZERO;
+        segment.fPrevNodeDist = 0;
+        segment.NextNodeDir = NiPoint3::ZERO;
+        segment.fNextNodeDist = 0;
+        __declspec(align(16)) NiPoint3A tangentDir(NiPoint3::UNIT_Z);
+        float scale = 1.0f;
+
+        if (k==0) {
+            locked = abLockStartTangent;
+            __declspec(align(16)) NiPoint3A nextPosition(arPath.node(i+1).Location.Location);
+            if (direction(_mm_sub_ps(_mm_load_ps(&nextPosition.x),_mm_load_ps(&segment.Position.x)),segment.NextNodeDir,segment.fNextNodeDist)) {
+                _mm_store_ps(&tangentDir.x,_mm_load_ps(&segment.NextNodeDir.x));
+                scale = !(segment.fNextNodeDist >= 1.0f) ? 1.0f : segment.fNextNodeDist;
+            }
+        } else if (i==count-1) {
+            __declspec(align(16)) NiPoint3A prevPosition(arPath.node(i-1).Location.Location);
+            if (direction(_mm_sub_ps(segment.Position,prevPosition),segment.PrevNodeDir,segment.fPrevNodeDist)) {
+                _mm_store_ps(&tangentDir.x,_mm_load_ps(&segment.PrevNodeDir.x));
+                scale = !(segment.fPrevNodeDist >= 1.0f) ? 1.0f : segment.fPrevNodeDist;
+            }
+        } else {
+            locked = false;
+            __declspec(align(16)) NiPoint3A prevPosition(arPath.node(i-1).Location.Location);
+            direction(_mm_sub_ps(segment.Position,prevPosition),segment.PrevNodeDir,segment.fPrevNodeDist);
+            __declspec(align(16)) NiPoint3A nextPosition(arPath.node(i+1).Location.Location);
+            direction(_mm_sub_ps(_mm_load_ps(&nextPosition.x),_mm_load_ps(&segment.Position.x)),segment.NextNodeDir,segment.fNextNodeDist);
+
+            const float& prev = segment.fPrevNodeDist;
+            const float& next = segment.fNextNodeDist;
+            float total = prev + next;
+            if (total >= 0.001f) {
+                float a = prev > 0.001f ? 1.0f - prev / total : 0.0f;
+                float b = 1.0f - a;
+                __m128 blend = _mm_add_ps(_mm_mul_ps(_mm_load_ps(&segment.NextNodeDir.x),_mm_set1_ps(b)),
+                                          _mm_mul_ps(_mm_load_ps(&segment.PrevNodeDir.x),_mm_set1_ps(a)));
+                float len = length3(blend);
+                tangentDir = len > 0.001f ? xyz(normalized(blend,len)) : NiPoint3(NiPoint3::UNIT_Z);
+                scale = prev * a + next * b;
+                if (scale > next) scale = next;
+                else if (!(scale >= 1.0f)) scale = 1.0f;
+            }
+        }
+        TangentData& tangent = static_cast<TangentData*>(arOutTangentsA.pBuffer)[k];
+        if (!locked) {
+            _mm_store_ps(&tangent.UnitTangent.x,_mm_load_ps(&tangentDir.x));
+            tangent.fTangentLength = scale;
+            const __m128 dir = _mm_load_ps(&tangent.UnitTangent.x);
+            __m128 weight = _mm_set1_ps(tangent.fTangentLength);
+            const __m128 result = _mm_mul_ps(dir, weight);
+            node.Tangent = xyz(result);
+        } else {
+            __declspec(align(16)) NiPoint3A currentTangent(node.Tangent);
+            float size = length3(currentTangent);
+            if (size >= 0.001f) {
+                __m128 len = _mm_set1_ps(size);
+                _mm_store_ps(&tangent.UnitTangent.x,_mm_mul_ps(_mm_div_ps(DirectX_g_XMOne,_mm_shuffle_ps(len,len,0)),_mm_load_ps(&currentTangent.x)));
+                tangent.fTangentLength = size;
+            } else {
+                tangent.UnitTangent = NiPoint3::UNIT_Z;
+                tangent.fTangentLength = 1.0f;
+            }
+        }
+    }
+}
+}   // namespace ns_GatherTangentSmoothingData
+#pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
+
 // @f4 0x142495430
 namespace ns_TripleCheckRayFromEdge {
 struct BSNavmesh;
@@ -1176,7 +1350,7 @@ private:
     const NiPoint3& End;
 };
 
-bool BSNavmeshRaycast_Cast_BGSProcedureRange(const BSNavmeshRaycast& raycast, const EdgeRaycastPolicy& match,
+bool BSNavmeshRaycast_Cast_NullEdgeTraversalFunctor(const BSNavmeshRaycast& raycast, const EdgeRaycastPolicy& match,
                    const EdgeRaycastPolicy& traverse, BSFastNavmeshEdgeLocation& location);
 
 namespace {
@@ -1231,13 +1405,13 @@ bool TripleCheckRayFromEdge(const TripleCheckRayData& arInData,
     NiPoint3 centerPoint = arInData.UnitPerpVector;
     ScalePoint(centerPoint, arInData.fActorRadius);
     AddPoint(centerPoint, arInData.StartLocation.Location);
-    bool passed = BSNavmeshRaycast_Cast_BGSProcedureRange(BSNavmeshRaycast(arInData.StartLocation, centerPoint),
+    bool passed = BSNavmeshRaycast_Cast_NullEdgeTraversalFunctor(BSNavmeshRaycast(arInData.StartLocation, centerPoint),
                                   policy, policy, hcenterLocation);
     if (passed) {
         NiPoint3 centerCheckPoint = arInData.UnitPerpVector;
         ScalePoint(centerCheckPoint, arInData.fActorRadius);
         AddPoint(centerCheckPoint, centerPoint);
-        passed = BSNavmeshRaycast_Cast_BGSProcedureRange(BSNavmeshRaycast(hcenterLocation, centerCheckPoint),
+        passed = BSNavmeshRaycast_Cast_NullEdgeTraversalFunctor(BSNavmeshRaycast(hcenterLocation, centerCheckPoint),
                               policy, policy, hignore);
         if (passed) {
             NiPoint3 across = arInData.UnitEdgeVector;
@@ -1251,8 +1425,8 @@ bool TripleCheckRayFromEdge(const TripleCheckRayData& arInData,
             {
                 BSNavmeshRaycast castToRight(arInData.StartLocation, rightEdgePoint);
                 BSNavmeshRaycast castToLeft(arInData.StartLocation, leftEdgePoint);
-                passed = BSNavmeshRaycast_Cast_BGSProcedureRange(castToLeft, policy, policy, hleftEdgeLocation) &&
-                         BSNavmeshRaycast_Cast_BGSProcedureRange(castToRight, policy, policy, hrightEdgeLocation);
+                passed = BSNavmeshRaycast_Cast_NullEdgeTraversalFunctor(castToLeft, policy, policy, hleftEdgeLocation) &&
+                         BSNavmeshRaycast_Cast_NullEdgeTraversalFunctor(castToRight, policy, policy, hrightEdgeLocation);
             }
             if (passed)
 
@@ -1269,8 +1443,8 @@ bool TripleCheckRayFromEdge(const TripleCheckRayData& arInData,
                 AddPoint(rightPoint, rightEdgePoint);
                 BSNavmeshRaycast rightCast(hrightEdgeLocation, rightPoint);
                 BSNavmeshRaycast leftCast(hleftEdgeLocation, leftPoint);
-                passed = BSNavmeshRaycast_Cast_BGSProcedureRange(leftCast, policy, policy, hignore) &&
-                         BSNavmeshRaycast_Cast_BGSProcedureRange(rightCast, policy, policy, hignore);
+                passed = BSNavmeshRaycast_Cast_NullEdgeTraversalFunctor(leftCast, policy, policy, hignore) &&
+                         BSNavmeshRaycast_Cast_NullEdgeTraversalFunctor(rightCast, policy, policy, hignore);
                 if (passed)
                 {
                     arOutLocation.pNavMesh = hcenterLocation.pNavMesh;
@@ -1288,7 +1462,7 @@ bool TripleCheckRayFromEdge(const TripleCheckRayData& arInData,
 }   // namespace ns_TripleCheckRayFromEdge
 
 // @f4 0x1424957a0
-namespace ns_BSTArray_Add_BSNavmesh {
+namespace ns_BSTArray_Add_BSPathfind {
 struct RefCounted {
     void* field_00;
     unsigned int refCount;
@@ -1310,7 +1484,7 @@ struct RefArray {
 };
 
 // Appends a reference-counted pointer to an array, taking a reference, and returns its index.
-unsigned int BSTArray_Add_BSNavmesh(RefArray* array, RefCounted* item)
+unsigned int BSTArray_Add_BSPathfind(RefArray* array, RefCounted* item)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     unsigned int index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
@@ -1319,11 +1493,11 @@ unsigned int BSTArray_Add_BSNavmesh(RefArray* array, RefCounted* item)
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSNavmesh
+}   // namespace ns_BSTArray_Add_BSPathfind
 
 // @f4 0x142495810
-namespace ns_BSTArray_Add_BSNavmesh_u_short_int_NiPoint3 {
-struct NiPoint3_142495810
+namespace ns_BSTArray_Add_BSFastNavmeshEdgeLocation_BSNavmesh {
+struct LocalNiPoint3
 {
     float x, y, z;
 };
@@ -1355,7 +1529,7 @@ public:
     BSTArrayBase base;               // 0x18
 };
 
-uint32_t BSTArray_Add_BSNavmesh_u_short_int_NiPoint3(ScrapArray* array, void* owner, uint16_t kind, int flags, NiPoint3_142495810 pos)
+uint32_t BSTArray_Add_BSFastNavmeshEdgeLocation_BSNavmesh(ScrapArray* array, void* owner, uint16_t kind, int flags, LocalNiPoint3 pos)
 {
     uint32_t capacity = array->capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
@@ -1377,10 +1551,10 @@ uint32_t BSTArray_Add_BSNavmesh_u_short_int_NiPoint3(ScrapArray* array, void* ow
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSNavmesh_u_short_int_NiPoint3
+}   // namespace ns_BSTArray_Add_BSFastNavmeshEdgeLocation_BSNavmesh
 
 // @f4 0x1424958c0
-namespace ns_BSTArray_Add_BSFastNavmeshEdgeHandle_NiPoint3 {
+namespace ns_BSTArray_Add_BSFastNavmeshEdgeLocation_BSFastNavmeshEdgeHandle {
 struct NiPoint3
 {
     float x, y, z;
@@ -1447,7 +1621,7 @@ uint32_t BSTArray<T, Allocator>::Add(P1 aP0, P2 aP1)
 }
 
 template uint32_t BSTArray<BSFastNavmeshEdgeLocation, BSScrapArrayAllocator>::Add<BSFastNavmeshEdgeHandle, NiPoint3>(BSFastNavmeshEdgeHandle, NiPoint3);
-}   // namespace ns_BSTArray_Add_BSFastNavmeshEdgeHandle_NiPoint3
+}   // namespace ns_BSTArray_Add_BSFastNavmeshEdgeLocation_BSFastNavmeshEdgeHandle
 
 // @f4 0x142495970
 namespace ns_BSPathingSolution_AddPathingNodes_BSScrapArrayAllocator {
@@ -1465,11 +1639,11 @@ struct Object
 	unsigned int ua0;
 };
 
-void BSTArray_AppendTo_BSTArray_BSPathingNode_BSTArrayHeapAllocator(unsigned __int64, void*);
+void BSTArray_AppendTo_BSPathingNode(unsigned __int64, void*);
 
 unsigned int BSPathingSolution_AddPathingNodes_BSScrapArrayAllocator(Object* apThis, unsigned __int64 auiArg1)
 {
-	BSTArray_AppendTo_BSTArray_BSPathingNode_BSTArrayHeapAllocator(auiArg1, &apThis->k90);
+	BSTArray_AppendTo_BSPathingNode(auiArg1, &apThis->k90);
 	return apThis->ua0 - 1;
 }
 }   // namespace ns_BSPathingSolution_AddPathingNodes_BSScrapArrayAllocator
@@ -1499,7 +1673,7 @@ void AllocateSufficient(BSFastNavmeshEdgeLocationArrayScrap& array, uint32_t cou
 }   // namespace ns_AllocateSufficient_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator
 
 // @f4 0x142495ae0
-namespace ns_BSNavmeshRaycast_Cast_BSPathfind {
+namespace ns_BSNavmeshRaycast_Cast_bool {
 // A point or vector in game space.  src: modding community (Buffout 4 PDB)
 class NiPoint3 {
 public:
@@ -1571,7 +1745,7 @@ public:
     // BSNavmesh::GetEdgeType  // src: modding community (Buffout 4 PDB)
     static EDGE_EXTRA_INFO_TYPE GetEdgeType(BSFastNavmeshEdgeHandle& edge);
     // BSNavmesh::GetMatchingEdge  // src: modding community (Buffout 4 PDB)
-    static bool BSNavmesh_GetMatchingEdge_BSFastNavmeshEdgeHandle_BSFastNavmeshEdgeHandle(BSFastNavmeshEdgeHandle& edge, BSFastNavmeshEdgeHandle& matchingEdge);
+    static bool BSNavmesh_GetMatchingEdge_BSFastNavmeshEdgeHandle(BSFastNavmeshEdgeHandle& edge, BSFastNavmeshEdgeHandle& matchingEdge);
 
     BSNavmeshVertexArray vertices;
     BSNavmeshTriangleArray triangles;
@@ -1611,7 +1785,7 @@ bool LineSegmentToLine2DIntersection(NiPoint3& segmentStart, NiPoint3& segmentEn
 struct FindMatchingEdgeFunctorUseHandles {
     bool operator()(BSFastNavmeshEdgeHandle& edge, BSFastNavmeshEdgeHandle& matchingEdge)
     {
-        return BSNavmesh::BSNavmesh_GetMatchingEdge_BSFastNavmeshEdgeHandle_BSFastNavmeshEdgeHandle(edge, matchingEdge);
+        return BSNavmesh::BSNavmesh_GetMatchingEdge_BSFastNavmeshEdgeHandle(edge, matchingEdge);
     }
 };
 
@@ -1717,10 +1891,465 @@ bool BSNavmeshRaycast::Cast(MatchEdgeFunctor& matchEdge, TraversalFunctor& canTr
 
 template bool BSNavmeshRaycast::Cast<FindMatchingEdgeFunctorKeepSmartPointers, bool(BSFastNavmeshEdgeLocation&, BSFastNavmeshEdgeHandle&, EDGE_EXTRA_INFO_TYPE)>(
     FindMatchingEdgeFunctorKeepSmartPointers& matchEdge, bool(&canTraverse)(BSFastNavmeshEdgeLocation&, BSFastNavmeshEdgeHandle&, EDGE_EXTRA_INFO_TYPE), BSFastNavmeshEdgeLocation& result);
-}   // namespace ns_BSNavmeshRaycast_Cast_BSPathfind
+}   // namespace ns_BSNavmeshRaycast_Cast_bool
+
+// @f4 0x142495f60
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_BSNavmeshRaycast_Cast_FindMatchingEdgeFunctorKeepSmartPointers_CheckLineOfSightFilterAdapter {
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+
+// One navmesh triangle: its three vertex indices and the triangles across its three edges.
+struct BSNavmeshTriangle {
+    uint16_t vertices[3];
+    uint16_t neighbours[3];
+    uint32_t flags;
+    uint32_t coverFlags;
+    uint32_t extraInfo;
+};
+
+struct BSNavmeshVertexArray : BSTArrayHeapAllocator, BSTArrayBase {
+};
+
+struct BSNavmeshTriangleArray : BSTArrayHeapAllocator, BSTArrayBase {
+};
+
+struct BSFastNavmeshEdgeHandle;
+
+// The kind of extra information an edge carries; -1 when it has none.  src: modding community (Buffout 4 PDB)
+enum EDGE_EXTRA_INFO_TYPE {
+    EDGE_EXTRA_INFO_NONE = -1
+};
+
+// A navmesh of one cell.  src: RTTI
+class BSNavmesh : public NiRefObject {
+public:
+    // BSNavmesh::FindExitEdge  // src: modding community (Buffout 4 PDB)
+    int FindExitEdge(uint16_t triangle, NiPoint3& from, NiPoint3& to, NiPoint3& exitPoint);
+    // BSNavmesh::GetEdgeVertices  // src: modding community (Buffout 4 PDB)
+    bool GetEdgeVertices(uint16_t triangle, int edge, NiPoint3* start, NiPoint3* end);
+    // BSNavmesh::ComputeTriangleZForLocation  // src: modding community (Buffout 4 PDB)
+    bool ComputeTriangleZForLocation(uint16_t triangle, const NiPoint3& location, float& z) const;
+    // BSNavmesh::GetEdgeType  // src: modding community (Buffout 4 PDB)
+    static EDGE_EXTRA_INFO_TYPE GetEdgeType(BSFastNavmeshEdgeHandle& edge);
+    // BSNavmesh::GetMatchingEdge  // src: modding community (Buffout 4 PDB)
+    static bool BSNavmesh_GetMatchingEdge_BSFastNavmeshEdgeHandle(BSFastNavmeshEdgeHandle& edge, BSFastNavmeshEdgeHandle& matchingEdge);
+
+    BSNavmeshVertexArray vertices;
+    BSNavmeshTriangleArray triangles;
+};
+
+// A triangle of a navmesh.  src: modding community (Buffout 4 PDB)
+struct BSFastNavmeshTriHandle {
+    BSFastNavmeshTriHandle() {}
+    BSFastNavmeshTriHandle(const BSFastNavmeshTriHandle& other) : navmesh(other.navmesh), triangle(other.triangle) {}
+    BSFastNavmeshTriHandle& operator=(const BSFastNavmeshTriHandle& other)
+    {
+        navmesh = other.navmesh;
+        triangle = other.triangle;
+        return *this;
+    }
+
+    BSNavmesh* navmesh;
+    uint16_t triangle;
+};
+
+// One edge (0-2) of a navmesh triangle.  src: modding community (Buffout 4 PDB)
+struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
+    int edge;
+};
+
+// An edge and a point on it.  src: modding community (Buffout 4 PDB)
+struct BSFastNavmeshEdgeLocation : BSFastNavmeshEdgeHandle {
+    NiPoint3 location;
+};
+
+namespace BSNavmeshMath {
+// BSNavmeshMath::LineSegmentToLine2DIntersection  // src: modding community (Buffout 4 PDB)
+bool LineSegmentToLine2DIntersection(NiPoint3& segmentStart, NiPoint3& segmentEnd, NiPoint3& lineStart, NiPoint3& lineEnd, float& t);
+}
+
+// Finds the matching edge of the neighbouring triangle, keeping smart pointers to the navmeshes.
+// src: modding community (Buffout 4 PDB)
+template<class T> class BSScrapArray;
+template<class T, template<class> class RefCount> class BSTSmartPointer;
+template<class T> struct BSTSmartPointerIntrusiveRefCount;
+
+struct FindMatchingEdgeFunctorKeepSmartPointers {
+    bool operator()(BSFastNavmeshEdgeHandle& edge, BSFastNavmeshEdgeHandle& matchingEdge)
+    {
+        return FindMatchingEdgeFunctorKeepSmartPointers_operator_call(edge, matchingEdge);
+    }
+
+    BSScrapArray<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> >& rKeepMeshes;
+    // FindMatchingEdgeFunctorKeepSmartPointers::operator()  // src: modding community (Buffout 4 PDB)
+    bool FindMatchingEdgeFunctorKeepSmartPointers_operator_call(BSFastNavmeshEdgeHandle& edge, BSFastNavmeshEdgeHandle& matchingEdge);
+};
+
+// A ray along a navmesh, from a location on it to a point.  src: modding community (Buffout 4 PDB)
+class CheckLineOfSightFilter {
+public:
+    virtual ~CheckLineOfSightFilter();
+    virtual bool CanCross(BSFastNavmeshEdgeLocation& arFrom, BSFastNavmeshEdgeHandle& arTo) = 0;
+};
+
+namespace {
+class CheckLineOfSightFilterAdapter {
+public:
+    bool operator()(BSFastNavmeshEdgeLocation& arFrom, BSFastNavmeshEdgeHandle& arTo, EDGE_EXTRA_INFO_TYPE aeType)
+    {
+        bool bResult = !pFilter || pFilter->CanCross(arFrom, arTo);
+        if (bResult) {
+            bResult = aeType != 1;
+        }
+        return bResult;
+    }
+    CheckLineOfSightFilter* pFilter;
+};
+}
+
+class BSNavmeshRaycast {
+public:
+    // BSNavmeshRaycast::Cast  // src: modding community (Buffout 4 PDB)
+    template <class MatchEdgeFunctor, class TraversalFunctor>
+    bool Cast(MatchEdgeFunctor& matchEdge, TraversalFunctor& canTraverse, BSFastNavmeshEdgeLocation& result);
+
+    const BSFastNavmeshEdgeLocation& rStartLocation;
+    const NiPoint3& rGoalLocation;
+};
+
+// How far past an edge the ray steps into the next triangle, as a fraction of the way to its centre.
+extern const float BSNavmeshRaycast_fEpsilonSC;
+
+// Walks the ray from triangle to triangle until it reaches the end point, a closed edge, or the step limit; result
+// gets the last edge reached (or the end point, with its height on the navmesh, when the walk succeeds).
+// src: PC_PDB_2019 0x142495f60
+template<class MatchEdgeFunctor, class TraversalFunctor>
+bool BSNavmeshRaycast::Cast(MatchEdgeFunctor& matchEdge, TraversalFunctor& canTraverse, BSFastNavmeshEdgeLocation& result)
+{
+    bool success = rStartLocation.navmesh != NULL;
+    if (success) {
+        NiPoint3 position = rStartLocation.location;
+        NiPoint3 target = rGoalLocation;
+        BSFastNavmeshEdgeLocation current = rStartLocation;
+        uint32_t steps = 0;
+        do {
+            current.edge = current.navmesh->FindExitEdge(current.triangle, position, target, current.location);
+            if (current.edge == -1) {
+                break;
+            }
+            success = ++steps < 1000;
+            if (!success) {
+                break;
+            }
+            EDGE_EXTRA_INFO_TYPE edgeType = BSNavmesh::GetEdgeType(current);
+            BSFastNavmeshEdgeHandle next;
+            success = matchEdge(current, next) && canTraverse(current, next, edgeType);
+            if (!success) {
+                break;
+            }
+            if (edgeType != EDGE_EXTRA_INFO_NONE) {
+                NiPoint3 edgeStart;
+                NiPoint3 edgeEnd;
+                success = next.navmesh->GetEdgeVertices(next.triangle, next.edge, &edgeStart, &edgeEnd);
+                if (!success) {
+                    break;
+                }
+                float t = 0.5f;
+                BSNavmeshMath::LineSegmentToLine2DIntersection(edgeStart, edgeEnd, position, target, t);
+                if (t > 1.0f) {
+                    t = 1.0f;
+                } else if (!(t >= 0.0f)) {
+                    t = 0.0f;
+                }
+                position = edgeStart + (edgeEnd - edgeStart) * t;
+
+                // Step slightly into the new triangle, toward its centre.
+                BSNavmeshTriangle& triangle = static_cast<BSNavmeshTriangle*>(next.navmesh->triangles.data)[next.triangle];
+                NiPoint3* vertices = static_cast<NiPoint3*>(next.navmesh->vertices.data);
+                NiPoint3 centre = vertices[triangle.vertices[0]];
+                centre += vertices[triangle.vertices[1]];
+                centre += vertices[triangle.vertices[2]];
+                centre *= 0.333333f;
+                position += (centre - position) * BSNavmeshRaycast_fEpsilonSC;
+
+                // When the end point is behind the edge, the walk ends here.
+                NiPoint3 edgeDirection = edgeEnd - edgeStart;
+                NiPoint3 toTarget = target - position;
+                if (!(toTarget.y * edgeDirection.x - toTarget.x * edgeDirection.y > 0.0f)) {
+                    target = position;
+                }
+            }
+            static_cast<BSFastNavmeshEdgeHandle&>(current) = next;
+        } while (current.edge != -1);
+
+        result = current;
+        if (success) {
+            result.edge = -1;
+            float z = target.z;
+            result.navmesh->ComputeTriangleZForLocation(result.triangle, target, z);
+            result.location.x = target.x;
+            result.location.y = target.y;
+            result.location.z = z;
+        }
+    }
+    return success;
+}
+
+template bool BSNavmeshRaycast::Cast<FindMatchingEdgeFunctorKeepSmartPointers, CheckLineOfSightFilterAdapter>(FindMatchingEdgeFunctorKeepSmartPointers&, CheckLineOfSightFilterAdapter&, BSFastNavmeshEdgeLocation&);
+
+
+}   // namespace ns_BSNavmeshRaycast_Cast_FindMatchingEdgeFunctorKeepSmartPointers_CheckLineOfSightFilterAdapter
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
+
+// @f4 0x142496400
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_BSNavmeshRaycast_Cast_EdgeTraversal3FunctorWrapper {
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+
+// Fraction by which a crossing point is pulled towards the next triangle's centre.
+static const float fEdgeNudge = 0.01f;
+
+enum EDGE_EXTRA_INFO_TYPE
+{
+    EDGE_EXTRA_INFO_NONE = -1,
+    EDGE_EXTRA_INFO_PORTAL = 0,
+    EDGE_EXTRA_INFO_LEDGE = 1
+};
+
+struct BSNavmeshTriangle
+{
+    unsigned short usVertices[3];
+    unsigned short usTriangles[3];
+    unsigned char pad0C[8];
+    unsigned char ucFlags;
+    unsigned char pad15[3];
+};
+
+class BSNavmesh;
+
+struct BSFastNavmeshTriangleHandle
+{
+    BSNavmesh* pNavmesh;
+    unsigned short usTriangle;
+
+    BSFastNavmeshTriangleHandle() {}
+    BSFastNavmeshTriangleHandle(const BSFastNavmeshTriangleHandle& arOther) : pNavmesh(arOther.pNavmesh), usTriangle(arOther.usTriangle) {}
+    BSFastNavmeshTriangleHandle& operator=(const BSFastNavmeshTriangleHandle& arOther)
+    {
+        pNavmesh = arOther.pNavmesh;
+        usTriangle = arOther.usTriangle;
+        return *this;
+    }
+};
+
+struct BSFastNavmeshEdgeHandle : public BSFastNavmeshTriangleHandle
+{
+    int iEdge;
+};
+
+struct BSFastNavmeshEdgeLocation : public BSFastNavmeshEdgeHandle
+{
+    NiPoint3 Location;
+};
+
+class BSNavmesh
+{
+public:
+    int FindExitEdge(unsigned short ausTriangle, const NiPoint3& arStart, const NiPoint3& arEnd, NiPoint3& arOut);
+    static EDGE_EXTRA_INFO_TYPE GetEdgeType(const BSFastNavmeshEdgeHandle& arEdge);
+    static bool GetMatchingEdge(const BSFastNavmeshEdgeHandle& arEdge, BSFastNavmeshEdgeHandle& arMatch);
+    bool GetEdgeVertices(unsigned short ausTriangle, int aiEdge, NiPoint3* apVert0, NiPoint3* apVert1);
+    bool ComputeTriangleZForLocation(unsigned short ausTriangle, const NiPoint3& arLocation, float& arZ) const;
+
+    unsigned char pad00[0x10];
+    NiPoint3* pVertices;
+    unsigned char pad18[0x10];
+    BSNavmeshTriangle* pTriangles;
+};
+
+class BSNavmeshMath
+{
+public:
+    static bool LineSegmentToLine2DIntersection(const NiPoint3& arA, const NiPoint3& arB, const NiPoint3& arC, const NiPoint3& arD, float& arT);
+};
+
+class PathSmootherAddNodeForLargeZDeltaFunctor
+{
+public:
+    bool operator()(const BSFastNavmeshEdgeLocation& arEdge, const BSFastNavmeshEdgeHandle& arMatch, EDGE_EXTRA_INFO_TYPE aeType);
+};
+
+struct EdgeFilterFunctor_NoLedgesNoWater
+{
+    unsigned char ucFlags;
+
+    bool operator()(const BSFastNavmeshEdgeLocation& arEdge, const BSFastNavmeshEdgeHandle& arMatch, EDGE_EXTRA_INFO_TYPE aeType)
+    {
+        const BSNavmeshTriangle* pFrom = arEdge.pNavmesh ? &arEdge.pNavmesh->pTriangles[arEdge.usTriangle] : 0;
+        const BSNavmeshTriangle* pTo = arMatch.pNavmesh ? &arMatch.pNavmesh->pTriangles[arMatch.usTriangle] : 0;
+        if (!pFrom || !pTo)
+            return false;
+
+        bool bFromBlocked = ((pFrom->ucFlags >> 2) & 1) != 0;
+        bool bToBit0 = (pTo->ucFlags & 1) != 0;
+        bool bToBlocked = ((pTo->ucFlags >> 2) & 1) != 0;
+        bool bToBit4 = ((pTo->ucFlags >> 4) & 1) != 0;
+        bool bAllowBit0 = ((ucFlags >> 4) & 1) == 0;
+        bool bAllowBit4 = ((ucFlags >> 3) & 1) != 0;
+
+        if (aeType != EDGE_EXTRA_INFO_NONE && aeType != EDGE_EXTRA_INFO_PORTAL)
+            return false;
+        if (bFromBlocked || bToBlocked)
+            return false;
+        if (!bAllowBit0 && bToBit0)
+            return false;
+        if (!bAllowBit4 && bToBit4)
+            return false;
+        return true;
+    }
+};
+
+class NavmeshEdgeValidator
+{
+public:
+    virtual void Unk00();
+    virtual bool Validate(const BSFastNavmeshEdgeLocation& arEdge, const BSFastNavmeshEdgeHandle& arMatch);
+};
+
+struct CheckLineOfSightFilterAdapter
+{
+    NavmeshEdgeValidator* pValidator;
+
+    bool operator()(const BSFastNavmeshEdgeLocation& arEdge, const BSFastNavmeshEdgeHandle& arMatch)
+    {
+        return !pValidator || pValidator->Validate(arEdge, arMatch);
+    }
+};
+
+template <class Filter, class AddNode, class LineOfSight>
+struct EdgeTraversal3FunctorWrapper
+{
+    Filter* pFilter;
+    AddNode* pAddNode;
+    LineOfSight* pLineOfSight;
+
+    bool operator()(const BSFastNavmeshEdgeLocation& arEdge, const BSFastNavmeshEdgeHandle& arMatch, EDGE_EXTRA_INFO_TYPE aeType)
+    {
+        bool bResult = (*pFilter)(arEdge, arMatch, aeType) && (*pAddNode)(arEdge, arMatch, aeType) && (*pLineOfSight)(arEdge, arMatch);
+        if (bResult)
+            bResult = aeType != EDGE_EXTRA_INFO_LEDGE;
+        return bResult;
+    }
+};
+
+struct FindMatchingEdgeFunctorUseHandles
+{
+    bool operator()(const BSFastNavmeshEdgeHandle& arEdge, BSFastNavmeshEdgeHandle& arMatch)
+    {
+        return BSNavmesh::GetMatchingEdge(arEdge, arMatch);
+    }
+};
+
+class BSNavmeshRaycast
+{
+public:
+    const BSFastNavmeshEdgeLocation& rStartLocation;
+    const NiPoint3& rGoalLocation;
+
+};
+
+typedef EdgeTraversal3FunctorWrapper<EdgeFilterFunctor_NoLedgesNoWater, PathSmootherAddNodeForLargeZDeltaFunctor, CheckLineOfSightFilterAdapter> TraverseFunctor;
+
+// src: PC_PDB_2019 0x142496400
+bool BSNavmeshRaycast_Cast_EdgeTraversal3FunctorWrapper(BSNavmeshRaycast& arRay, FindMatchingEdgeFunctorUseHandles& arFindMatchingEdgeFunctor, TraverseFunctor& arTraverseFunctor, BSFastNavmeshEdgeLocation& arOutLocation)
+{
+    bool bSuccess = arRay.rStartLocation.pNavmesh != 0;
+    if (bSuccess)
+    {
+        NiPoint3 rayStart = arRay.rStartLocation.Location;
+        NiPoint3 rayEnd = arRay.rGoalLocation;
+        BSFastNavmeshEdgeLocation hcurrentEdge = arRay.rStartLocation;
+        unsigned int uiCount = 0;
+
+        do
+        {
+            hcurrentEdge.iEdge = hcurrentEdge.pNavmesh->FindExitEdge(hcurrentEdge.usTriangle, rayStart, rayEnd, hcurrentEdge.Location);
+            if (hcurrentEdge.iEdge == -1)
+                break;
+            bSuccess = ++uiCount < 1000;
+            if (!bSuccess)
+                break;
+
+            EDGE_EXTRA_INFO_TYPE eType = BSNavmesh::GetEdgeType(hcurrentEdge);
+            BSFastNavmeshEdgeHandle hmatchingEdge;
+            bSuccess = arFindMatchingEdgeFunctor(hcurrentEdge, hmatchingEdge) && arTraverseFunctor(hcurrentEdge, hmatchingEdge, eType);
+            if (!bSuccess)
+                break;
+
+            if (eType != EDGE_EXTRA_INFO_NONE)
+            {
+                NiPoint3 edgeVert0;
+                NiPoint3 edgeVert1;
+                bSuccess = hmatchingEdge.pNavmesh->GetEdgeVertices(hmatchingEdge.usTriangle, hmatchingEdge.iEdge, &edgeVert0, &edgeVert1);
+                if (!bSuccess)
+                    break;
+
+                float fsegmentParameter = 0.5f;
+                BSNavmeshMath::LineSegmentToLine2DIntersection(edgeVert0, edgeVert1, rayStart, rayEnd, fsegmentParameter);
+                if (fsegmentParameter > 1.0f)
+                    fsegmentParameter = 1.0f;
+                else if (!(fsegmentParameter >= 0.0f))
+                    fsegmentParameter = 0.0f;
+
+                NiPoint3 edgeDir = edgeVert1 - edgeVert0;
+                rayStart = edgeDir * fsegmentParameter + edgeVert0;
+
+                BSNavmesh* pNavmesh = hmatchingEdge.pNavmesh;
+                const BSNavmeshTriangle& rTri = pNavmesh->pTriangles[hmatchingEdge.usTriangle];
+                NiPoint3 center = pNavmesh->pVertices[rTri.usVertices[0]];
+                center += pNavmesh->pVertices[rTri.usVertices[1]];
+                center += pNavmesh->pVertices[rTri.usVertices[2]];
+                center *= 0.333333f;
+                center -= rayStart;
+                center *= fEdgeNudge;
+                rayStart += center;
+
+                NiPoint3 toEnd = rayEnd - rayStart;
+                if (!(toEnd.y * edgeDir.x - toEnd.x * edgeDir.y > 0.0f))
+                    rayEnd = rayStart;
+            }
+
+            static_cast<BSFastNavmeshEdgeHandle&>(hcurrentEdge) = hmatchingEdge;
+        } while (hcurrentEdge.iEdge != -1);
+
+        arOutLocation = hcurrentEdge;
+        if (bSuccess)
+        {
+            arOutLocation.iEdge = -1;
+            float ftriZ = rayEnd.z;
+            hcurrentEdge.pNavmesh->ComputeTriangleZForLocation(hcurrentEdge.usTriangle, rayEnd, ftriZ);
+            arOutLocation.Location = NiPoint3(rayEnd.x, rayEnd.y, ftriZ);
+        }
+    }
+    return bSuccess;
+}
+}   // namespace ns_BSNavmeshRaycast_Cast_EdgeTraversal3FunctorWrapper
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x142496db0
-namespace ns_BSTArray_ConstructItems_u_int_u_int_FastNavMeshEdgeLocationProxy {
+namespace ns_BSTArray_ConstructItems_FastNavMeshEdgeLocationProxy {
 // src: PC_PDB_2019 0x142496db0
 // BSTArray<FastNavMeshEdgeLocationProxy,BSScrapArrayAllocator>::ConstructItems<FastNavMeshEdgeLocationProxy const&>
 // (BSPathfinding/BSPathfind.cpp)
@@ -1773,10 +2402,10 @@ void BSTArray<T, Allocator>::ConstructItems(unsigned int aiStartIndex, unsigned 
 }
 
 template void BSTArray<FastNavMeshEdgeLocationProxy, BSScrapArrayAllocator>::ConstructItems<const FastNavMeshEdgeLocationProxy&>(unsigned int, unsigned int, const FastNavMeshEdgeLocationProxy&);
-}   // namespace ns_BSTArray_ConstructItems_u_int_u_int_FastNavMeshEdgeLocationProxy
+}   // namespace ns_BSTArray_ConstructItems_FastNavMeshEdgeLocationProxy
 
 // @f4 0x142496fa0
-namespace ns_BSTArray_ConstructItems_u_int_u_int_BSNavmesh_u_short_int_NiPoint3 {
+namespace ns_BSTArray_ConstructItems_BSNavmesh {
 class NiPoint3 {
 public:
     float x, y, z;
@@ -1826,10 +2455,10 @@ void BSTArray<BSFastNavmeshEdgeLocation, BSScrapArrayAllocator>::ConstructItems<
     for (unsigned i = 0; i < aiCount; ++i, ++next)
         new (next) BSFastNavmeshEdgeLocation(aP0, aP1, aP2, aP3);
 }
-}   // namespace ns_BSTArray_ConstructItems_u_int_u_int_BSNavmesh_u_short_int_NiPoint3
+}   // namespace ns_BSTArray_ConstructItems_BSNavmesh
 
 // @f4 0x1424970f0
-namespace ns_BSTArray_ConstructItems_u_int_u_int_BSFastNavmeshEdgeHandle_NiPoint3 {
+namespace ns_BSTArray_ConstructItems_BSFastNavmeshEdgeLocation_BSFastNavmeshEdgeHandle {
 class NiPoint3 {
 public:
     float x, y, z;
@@ -1878,10 +2507,10 @@ void BSTArray<BSFastNavmeshEdgeLocation, BSScrapArrayAllocator>::ConstructItems<
     for (unsigned i = 0; i < aiCount; ++i, ++next)
         new (next) BSFastNavmeshEdgeLocation(aP0, aP1);
 }
-}   // namespace ns_BSTArray_ConstructItems_u_int_u_int_BSFastNavmeshEdgeHandle_NiPoint3
+}   // namespace ns_BSTArray_ConstructItems_BSFastNavmeshEdgeLocation_BSFastNavmeshEdgeHandle
 
 // @f4 0x142497260
-namespace ns_BSTArray_CopyTo_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_BSPathfind {
+namespace ns_BSTArray_CopyTo_BSPathfind {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -1993,10 +2622,10 @@ bool Unknown_Array::CopyTo(Unknown_Array& other) const
     }
     return true;
 }
-}   // namespace ns_BSTArray_CopyTo_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_BSPathfind
+}   // namespace ns_BSTArray_CopyTo_BSPathfind
 
 // @f4 0x1424973e0
-namespace ns_BSTArray_CopyTo_BSPathfind {
+namespace ns_BSTArray_CopyTo_BSPathingDoor {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -2074,17 +2703,17 @@ struct Unknown_Array {
         return last;
     }
 
-    bool BSTArray_CopyTo_BSPathfind(Unknown_Array* dest) const;
+    bool BSTArray_CopyTo_BSPathingDoor(Unknown_Array* dest) const;
 
     BSScrapArrayAllocator allocator;
     BSTArrayBase base;
 };
 
-void BSTArray_SetSize_BSPathfind(Unknown_Array* array, uint32_t count);
+void BSTArray_SetSize_BSPathingDoor(Unknown_Array* array, uint32_t count);
 
 // Copies the references into dest: over its items when it has enough of them (then cutting it to length),
 // otherwise growing it first and appending the rest. Fails when dest cannot grow.
-bool Unknown_Array::BSTArray_CopyTo_BSPathfind(Unknown_Array* dest) const
+bool Unknown_Array::BSTArray_CopyTo_BSPathingDoor(Unknown_Array* dest) const
 {
     uint32_t count = base.size;
     if (dest->base.size >= count) {
@@ -2092,7 +2721,7 @@ bool Unknown_Array::BSTArray_CopyTo_BSPathfind(Unknown_Array* dest) const
         for (auto& item : *this) {
             dest->Data()[i++] = item;
         }
-        BSTArray_SetSize_BSPathfind(dest, base.size);
+        BSTArray_SetSize_BSPathingDoor(dest, base.size);
         return true;
     }
     if (dest->allocator.capacity < count) {
@@ -2125,7 +2754,7 @@ bool Unknown_Array::BSTArray_CopyTo_BSPathfind(Unknown_Array* dest) const
     }
     return true;
 }
-}   // namespace ns_BSTArray_CopyTo_BSPathfind
+}   // namespace ns_BSTArray_CopyTo_BSPathingDoor
 
 // @f4 0x1424975d0
 namespace ns_BSNavmeshInfoPathBase_BSScrapArrayAllocator_CopyTo_BSScrapArrayAllocator {
@@ -2154,18 +2783,18 @@ struct Object
 	Member20_Object k20;
 };
 
-void BSTArray_CopyTo_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_BSPathfind();
-void BSTArray_CopyTo_BSPathfind(void*, void*);
+void BSTArray_CopyTo_BSPathfind();
+void BSTArray_CopyTo_BSPathingDoor(void*, void*);
 
 void BSNavmeshInfoPathBase_BSScrapArrayAllocator_CopyTo_BSScrapArrayAllocator(Object* apThis, Arg1* apArg1)
 {
-	BSTArray_CopyTo_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_BSPathfind();
-	BSTArray_CopyTo_BSPathfind(&apThis->k20, &apArg1->k20);
+	BSTArray_CopyTo_BSPathfind();
+	BSTArray_CopyTo_BSPathingDoor(&apThis->k20, &apArg1->k20);
 }
 }   // namespace ns_BSNavmeshInfoPathBase_BSScrapArrayAllocator_CopyTo_BSScrapArrayAllocator
 
 // @f4 0x142498360
-namespace ns_FindFirstGreaterEqualSorted_BSPathfind {
+namespace ns_FindFirstGreaterEqualSorted_ArrayQuickSortFunctor_BSScrapArrayAllocator {
 // The engine's dynamic array: the allocator holds the buffer, BSTArrayBase the element count.  src: PC_PDB_2019 (layout)
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -2223,7 +2852,7 @@ unsigned int FindFirstGreaterEqualSorted<float, ArrayQuickSortFunctor<float>, BS
     }
     return uiResult;
 }
-}   // namespace ns_FindFirstGreaterEqualSorted_BSPathfind
+}   // namespace ns_FindFirstGreaterEqualSorted_ArrayQuickSortFunctor_BSScrapArrayAllocator
 
 // @f4 0x142498400
 namespace ns_FindFirstGreaterEqualSorted_float_BSScrapArrayAllocator {
@@ -2340,7 +2969,7 @@ bool BSTScatterTableKernel_GetAt_BSPathfind(TableHeader* table, TableEntry* entr
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSPathfind
 
 // @f4 0x142498990
-namespace ns_BSTArray_Insert_u_int_BSNavmesh_u_short_int_NiPoint3 {
+namespace ns_BSTArray_Insert_BSFastNavmeshEdgeLocation {
 struct Vec3
 {
     Vec3(float x, float y, float z) throw() : x(x), y(y), z(z) {}
@@ -2368,12 +2997,12 @@ class ScrapArray : public BSScrapArrayAllocator
 public:
     BSTArrayBase base;          // 0x18
 
-    bool BSTArray_Insert_u_int_BSNavmesh_u_short_int_NiPoint3(uint32_t index, void* target, uint16_t kind, uint32_t flags, const Vec3* vec);
+    bool BSTArray_Insert_BSFastNavmeshEdgeLocation(uint32_t index, void* target, uint16_t kind, uint32_t flags, const Vec3* vec);
 };
 
 bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, void* data, uint32_t capacity, uint32_t index, uint32_t itemSize);
 
-bool ScrapArray::BSTArray_Insert_u_int_BSNavmesh_u_short_int_NiPoint3(uint32_t index, void* target, uint16_t kind, uint32_t flags, const Vec3* vec)
+bool ScrapArray::BSTArray_Insert_BSFastNavmeshEdgeLocation(uint32_t index, void* target, uint16_t kind, uint32_t flags, const Vec3* vec)
 {
     uint32_t cap = capacity;
     void* oldData = data;
@@ -2388,7 +3017,7 @@ bool ScrapArray::BSTArray_Insert_u_int_BSNavmesh_u_short_int_NiPoint3(uint32_t i
     }
     return ok;
 }
-}   // namespace ns_BSTArray_Insert_u_int_BSNavmesh_u_short_int_NiPoint3
+}   // namespace ns_BSTArray_Insert_BSFastNavmeshEdgeLocation
 
 // @f4 0x142498a70
 namespace ns_BSNavmeshInfoPathBase_BSScrapArrayAllocator_ctor {
@@ -2462,7 +3091,7 @@ PointerListB* BSScrapArray_ISmoothingRayValidator_ctor(PointerListB* self)
 }   // namespace ns_BSScrapArray_ISmoothingRayValidator_ctor
 
 // @f4 0x142498b20
-namespace ns_BSScrapArray_BSFastNavmeshEdgeLocation_ctor_u_int {
+namespace ns_BSScrapArray_BSFastNavmeshEdgeLocation_ctor_uint {
 class ScrapHeap;
 
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -2488,7 +3117,7 @@ BSFastNavmeshEdgeLocationScrapArray* BSFastNavmeshEdgeLocationScrapArray::BSScra
     BSTArrayBase_InitialReserve(this, functor, count, 40  /* sizeof(BSFastNavmeshEdgeLocation) */);
     return this;
 }
-}   // namespace ns_BSScrapArray_BSFastNavmeshEdgeLocation_ctor_u_int
+}   // namespace ns_BSScrapArray_BSFastNavmeshEdgeLocation_ctor_uint
 
 // @f4 0x142498b90
 namespace ns_BSScrapArray_CrossedTriangle_ctor {
@@ -2542,7 +3171,7 @@ Obj_BSScrapArray_TrianglePathSegment_ctor::Obj_BSScrapArray_TrianglePathSegment_
 }   // namespace ns_BSScrapArray_TrianglePathSegment_ctor
 
 // @f4 0x142498c30
-namespace ns_BSScrapArray_ctor_BSPathfind {
+namespace ns_BSScrapArray_ctor_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_uint {
 class ScrapHeap;
 
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -2568,10 +3197,10 @@ BSTSmartPointerBSNavmeshBSTSmartPointerIntrusiveRefCountScrapArray* BSTSmartPoin
     BSTArrayBase_InitialReserve(this, functor, count, 8  /* sizeof(BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount>) */);
     return this;
 }
-}   // namespace ns_BSScrapArray_ctor_BSPathfind
+}   // namespace ns_BSScrapArray_ctor_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_uint
 
 // @f4 0x142498ca0
-namespace ns_BSScrapArray_BSPathingNode_ctor_u_int {
+namespace ns_BSScrapArray_BSPathingNode_ctor_uint {
 class ScrapHeap;
 
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -2597,7 +3226,7 @@ BSPathingNodeScrapArray* BSPathingNodeScrapArray::BSScrapArray(uint32_t count)
     BSTArrayBase_InitialReserve(this, functor, count, 72  /* sizeof(BSPathingNode) */);
     return this;
 }
-}   // namespace ns_BSScrapArray_BSPathingNode_ctor_u_int
+}   // namespace ns_BSScrapArray_BSPathingNode_ctor_uint
 
 // @f4 0x142498d10
 namespace ns_BSTArray_IPathingNodeGenerator_BSScrapArrayAllocator_ctor {
@@ -2630,7 +3259,7 @@ InitializedOwner* BSTArray_ISmoothingRayValidator_BSScrapArrayAllocator_ctor(Ini
 }   // namespace ns_BSTArray_ISmoothingRayValidator_BSScrapArrayAllocator_ctor
 
 // @f4 0x142498d70
-namespace ns_BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_ctor_u_int {
+namespace ns_BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_ctor_uint {
 class ScrapHeap;
 
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -2656,7 +3285,7 @@ BSFastNavmeshEdgeLocationScrapBSTArray* BSFastNavmeshEdgeLocationScrapBSTArray::
     BSTArrayBase_InitialReserve(this, functor, count, 40  /* sizeof(BSFastNavmeshEdgeLocation) */);
     return this;
 }
-}   // namespace ns_BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_ctor_u_int
+}   // namespace ns_BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_ctor_uint
 
 // @f4 0x142498de0
 namespace ns_BSTArray_CrossedTriangle_BSScrapArrayAllocator_ctor {
@@ -2812,7 +3441,7 @@ Object* BSTArray_TrianglePathSegment_BSScrapArrayAllocator_ctor(Object* object, 
 }   // namespace ns_BSTArray_TrianglePathSegment_BSScrapArrayAllocator_ctor
 
 // @f4 0x142498fb0
-namespace ns_BSTArray_ctor_BSPathfind {
+namespace ns_BSTArray_ctor_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator_uint {
 class ScrapHeap;
 
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -2838,10 +3467,10 @@ BSTSmartPointerBSNavmeshBSTSmartPointerIntrusiveRefCountScrapBSTArray* BSTSmartP
     BSTArrayBase_InitialReserve(this, functor, count, 8  /* sizeof(BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount>) */);
     return this;
 }
-}   // namespace ns_BSTArray_ctor_BSPathfind
+}   // namespace ns_BSTArray_ctor_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator_uint
 
 // @f4 0x142499020
-namespace ns_BSTArray_BSPathingNode_BSScrapArrayAllocator_ctor_u_int {
+namespace ns_BSTArray_BSPathingNode_BSScrapArrayAllocator_ctor_uint {
 void BSTArrayBase_ctor(void* array);
 void BSTArrayBase_InitialReserve(void* array, void* functor, uint32_t count, uint32_t itemSize);
 
@@ -2867,7 +3496,7 @@ ScrapArray* InitRecordScrapArray(ScrapArray* self, uint32_t count)
     BSTArrayBase_InitialReserve(&self->array, &functor, count, 0x48);
     return self;
 }
-}   // namespace ns_BSTArray_BSPathingNode_BSScrapArrayAllocator_ctor_u_int
+}   // namespace ns_BSTArray_BSPathingNode_BSScrapArrayAllocator_ctor_uint
 
 // @f4 0x142499130
 namespace ns_BSTAlignedScrapArrayAllocator_Allocator_ctor {
@@ -3811,7 +4440,7 @@ struct Vector16 {
     float w;
 };
 
-bool BSNavmesh_GetEdgeVertices_u_short_int_NiPoint3_NiPoint3(void* source, uint16_t index, uint32_t flags, Vector16* first, Vector16* second);
+bool BSNavmesh_GetEdgeVertices_NiPoint3(void* source, uint16_t index, uint32_t flags, Vector16* first, Vector16* second);
 bool BSNavmeshMath_DoCircleAndSegmentIntersect(void* shape, float radius, Vector16* first, Vector16* second);
 
 struct ClearanceVisitor {
@@ -3827,7 +4456,7 @@ struct ClearanceVisitor {
 uint32_t ClearanceVisitor::CheckSphereVisitor_operator_call(void* source, uint16_t index, uint32_t flags) {
     Vector16 second;
     Vector16 first;
-    blocked = BSNavmesh_GetEdgeVertices_u_short_int_NiPoint3_NiPoint3(source, index, flags, &first, &second) && !BSNavmeshMath_DoCircleAndSegmentIntersect(shape, radius, &first, &second);
+    blocked = BSNavmesh_GetEdgeVertices_NiPoint3(source, index, flags, &first, &second) && !BSNavmeshMath_DoCircleAndSegmentIntersect(shape, radius, &first, &second);
     return blocked != false;
 }
 }   // namespace ns_CheckSphereVisitor_operator_call
@@ -4051,14 +4680,14 @@ extern unsigned char FindTriangleForLocationFilter_vftable[];
 extern unsigned char BSPathing_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
-void* BSTArray_dtor_NavMeshSearchFitSphere_2(void*, int);
+void* BSTArray_dtor_BSTSmartPointer_BSNavmesh(void*, int);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
 void* BSPathing_scalar_deleting_dtor(Object* apArg1, int apArg2)
 {
     apArg1->m0 = BSPathing_vftable;
-    BSTArray_dtor_NavMeshSearchFitSphere_2(&apArg1->m18, apArg2);
+    BSTArray_dtor_BSTSmartPointer_BSNavmesh(&apArg1->m18, apArg2);
     apArg1->m8 = FindTriangleForLocationFilter_vftable;
     BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS = 0;
     if ((apArg2 & 1) != 0)
@@ -4645,7 +5274,7 @@ uint32_t ISmoothingRayValidatorPtrArrayScrap::AddUninitialized()
 }   // namespace ns_BSTArray_ISmoothingRayValidator_BSScrapArrayAllocator_AddUninitialized
 
 // @f4 0x14249ad60
-namespace ns_BSTArray_AddUninitialized_BSPathfind {
+namespace ns_BSTArray_AddUninitialized_BSFastNavmeshEdgeLocation {
 struct BSFastNavmeshEdgeLocation;  // BSFastNavmeshEdgeLocation
 class ScrapHeap;
 
@@ -4661,7 +5290,7 @@ uint32_t BSFastNavmeshEdgeLocationArrayScrap::AddUninitialized()
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 40  /* sizeof(BSFastNavmeshEdgeLocation) */);
 }
-}   // namespace ns_BSTArray_AddUninitialized_BSPathfind
+}   // namespace ns_BSTArray_AddUninitialized_BSFastNavmeshEdgeLocation
 
 // @f4 0x14249ada0
 namespace ns_BSTArray_BSNavmeshEdgeLocation_BSScrapArrayAllocator_AddUninitialized {
@@ -4702,7 +5331,7 @@ uint32_t CrossedTriangleArrayScrap::AddUninitialized()
 }   // namespace ns_BSTArray_CrossedTriangle_BSScrapArrayAllocator_AddUninitialized
 
 // @f4 0x14249ae20
-namespace ns_BSTArray_AddUninitialized_BSPathfind_2 {
+namespace ns_BSTArray_AddUninitialized_FastNavMeshEdgeLocationProxy {
 struct FastNavMeshEdgeLocationProxy;  // FastNavMeshEdgeLocationProxy
 class ScrapHeap;
 
@@ -4718,7 +5347,7 @@ uint32_t FastNavMeshEdgeLocationProxyArrayScrap::AddUninitialized()
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 48  /* sizeof(FastNavMeshEdgeLocationProxy) */);
 }
-}   // namespace ns_BSTArray_AddUninitialized_BSPathfind_2
+}   // namespace ns_BSTArray_AddUninitialized_FastNavMeshEdgeLocationProxy
 
 // @f4 0x14249ae60
 namespace ns_BSTArray_TrianglePathSegment_BSScrapArrayAllocator_AddUninitialized {
@@ -4781,7 +5410,7 @@ struct Obj {
     uint8_t b60;
 };
 
-extern bool BSNavmeshRaycast_Cast_BSPathfind_3(Pair2* p, uint8_t* b08, Triple* t);
+extern bool BSNavmeshRaycast_Cast_EdgeTraversal3FunctorWrapper(Pair2* p, uint8_t* b08, Triple* t);
 extern void PathSmootherAddNodeForLargeZDeltaFunctor_GenerateLocationsAndTangents(uint8_t* b10);
 
 // src: reasoned from disassembly
@@ -4794,7 +5423,7 @@ bool PathSmootherRayCastBuildNodesForLargeZDelta_CheckSegmentAgainstNavMesh(Obj*
     t.a = &obj->b09;
     t.b = &obj->b10;
     t.c = &obj->b60;
-    bool ok = BSNavmeshRaycast_Cast_BSPathfind_3(&p, &obj->b08, &t);
+    bool ok = BSNavmeshRaycast_Cast_EdgeTraversal3FunctorWrapper(&p, &obj->b08, &t);
     if (ok) {
         PathSmootherAddNodeForLargeZDeltaFunctor_GenerateLocationsAndTangents(&obj->b10);
     }
@@ -5129,28 +5758,28 @@ void BSTArray_CrossedTriangle_BSScrapArrayAllocator_DestructItems()
 }   // namespace ns_BSTArray_CrossedTriangle_BSScrapArrayAllocator_DestructItems
 
 // @f4 0x14249b320
-namespace ns_BSTArray_DestructItems_BSPathfind {
+namespace ns_BSTArray_DestructItems_FastNavMeshEdgeLocationProxy {
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_BSPathfind()
+void BSTArray_DestructItems_FastNavMeshEdgeLocationProxy()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_BSPathfind
+}   // namespace ns_BSTArray_DestructItems_FastNavMeshEdgeLocationProxy
 
 // @f4 0x14249b330
-namespace ns_BSTArray_DestructItems_BSPathfind_2 {
+namespace ns_BSTArray_DestructItems_SegmentData {
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_BSPathfind_2()
+void BSTArray_DestructItems_SegmentData()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_BSPathfind_2
+}   // namespace ns_BSTArray_DestructItems_SegmentData
 
 // @f4 0x14249b340
-namespace ns_BSTArray_DestructItems_BSPathfind_3 {
+namespace ns_BSTArray_DestructItems_TangentData {
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_BSPathfind_3()
+void BSTArray_DestructItems_TangentData()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_BSPathfind_3
+}   // namespace ns_BSTArray_DestructItems_TangentData
 
 // @f4 0x14249b350
 namespace ns_BSTArray_TrianglePathSegment_BSScrapArrayAllocator_DestructItems {
@@ -5179,7 +5808,7 @@ void BSTArray_TrianglePathSegment_BSScrapArrayAllocator_DestructItems(ElementOwn
 }   // namespace ns_BSTArray_TrianglePathSegment_BSScrapArrayAllocator_DestructItems
 
 // @f4 0x14249b390
-namespace ns_BSNavmeshMath_Find2DIntersection_NiPoint3_NiPoint3_NiPoint3_NiPoint3 {
+namespace ns_BSNavmeshMath_Find2DIntersection_BSPathfind {
 // A 2D point of floats.
 struct Point2 {
     Point2(const Point2& other) : x(other.x), y(other.y) {}
@@ -5187,13 +5816,13 @@ struct Point2 {
     float y;
 };
 
-void BSNavmeshMath_Find2DIntersection_NiPoint2_NiPoint2_NiPoint2_NiPoint2(Point2 a, Point2 b, Point2 c, Point2 d);
+void BSNavmeshMath_Find2DIntersection_NiPoint2_2(Point2 a, Point2 b, Point2 c, Point2 d);
 
-// Forwards four points to BSNavmeshMath_Find2DIntersection_NiPoint2_NiPoint2_NiPoint2_NiPoint2 by value.
-void BSNavmeshMath_Find2DIntersection_NiPoint3_NiPoint3_NiPoint3_NiPoint3(const Point2& a, const Point2& b, const Point2& c, const Point2& d) {
-    BSNavmeshMath_Find2DIntersection_NiPoint2_NiPoint2_NiPoint2_NiPoint2(a, b, c, d);
+// Forwards four points to BSNavmeshMath_Find2DIntersection_NiPoint2_2 by value.
+void BSNavmeshMath_Find2DIntersection_BSPathfind(const Point2& a, const Point2& b, const Point2& c, const Point2& d) {
+    BSNavmeshMath_Find2DIntersection_NiPoint2_2(a, b, c, d);
 }
-}   // namespace ns_BSNavmeshMath_Find2DIntersection_NiPoint3_NiPoint3_NiPoint3_NiPoint3
+}   // namespace ns_BSNavmeshMath_Find2DIntersection_BSPathfind
 
 // @f4 0x14249b4c0
 namespace ns_GatherOpenOrWaterEdges {
@@ -5334,13 +5963,13 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSPathfind_2(TableEntry* tabl
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSPathfind_2
 
 // @f4 0x14249b630
-namespace ns_BSTScatterTableBase_GetAtImpl_u_int_IPathBuilderFactoryBase {
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* outHash, uint32_t key, uint32_t seed);
+namespace ns_BSTScatterTableBase_GetAtImpl_IPathBuilderFactoryBase {
+extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
-bool BSTScatterTableBase_GetAtImpl_u_int_IPathBuilderFactoryBase(const void* table, const uint32_t* key, uint64_t* outValue)
+bool BSTScatterTableBase_GetAtImpl_IPathBuilderFactoryBase(const void* table, const uint32_t* key, uint64_t* outValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_2(&hash, *key, 0);
 
     const uint8_t* base = static_cast<const uint8_t*>(table);
     const uint8_t* entries = *reinterpret_cast<const uint8_t* const*>(base + 0x618);
@@ -5366,11 +5995,11 @@ bool BSTScatterTableBase_GetAtImpl_u_int_IPathBuilderFactoryBase(const void* tab
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_u_int_IPathBuilderFactoryBase
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_IPathBuilderFactoryBase
 
 // @f4 0x14249b720
-namespace ns_BSTFactoryManager_GetFactory_BSPathfind {
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
+namespace ns_BSTFactoryManager_GetFactory_IPathBuilderFactoryBase {
+extern "C" void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
 struct ScatterEntry { uint32_t key; void* value; ScatterEntry* next; };
 
@@ -5385,7 +6014,7 @@ struct ScatterTable {
     __forceinline ScatterEntry* find(const uint32_t& key)
     {
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+        BSCRC32_GenerateCRC_2(&hash, key, 0);
         ScatterEntry* result = 0;
         if (entries) {
             ScatterEntry* e = &entries[hash & (capacity - 1)];
@@ -5414,7 +6043,7 @@ void* ScatterTableFindValue(Owner* self, const uint32_t& key)
         value = e->value;
     return value;
 }
-}   // namespace ns_BSTFactoryManager_GetFactory_BSPathfind
+}   // namespace ns_BSTFactoryManager_GetFactory_IPathBuilderFactoryBase
 
 // @f4 0x14249b8e0
 namespace ns_BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_InitialReserve {
@@ -5467,7 +6096,7 @@ bool ScrapPointerArray::BSTArray_CrossedTriangle_BSScrapArrayAllocator_InitialRe
 }   // namespace ns_BSTArray_CrossedTriangle_BSScrapArrayAllocator_InitialReserve
 
 // @f4 0x14249b960
-namespace ns_BSTArray_InitialReserve_BSPathfind {
+namespace ns_BSTArray_InitialReserve_SegmentData {
 extern const void* const BSTAlignedScrapArrayAllocator_AllocatorFunctor_vftable[];
 extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, void*, uint32_t, uint32_t);
 
@@ -5476,10 +6105,10 @@ bool ReserveAlignedScrapArrayFor40ByteEntries(uint8_t* fields, uint32_t count) {
     const void* callback[] = {BSTAlignedScrapArrayAllocator_AllocatorFunctor_vftable, fields};
     return BSTArrayBase_InitialReserve(reinterpret_cast<BSTArrayBase*>(fields + 0x18), callback, count, 0x40);
 }
-}   // namespace ns_BSTArray_InitialReserve_BSPathfind
+}   // namespace ns_BSTArray_InitialReserve_SegmentData
 
 // @f4 0x14249b9a0
-namespace ns_BSTArray_InitialReserve_BSPathfind_2 {
+namespace ns_BSTArray_InitialReserve_TangentData {
 extern const void* const BSTAlignedScrapArrayAllocator_AllocatorFunctor_vftable[];
 extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, void*, uint32_t, uint32_t);
 
@@ -5488,7 +6117,7 @@ bool ReserveAlignedScrapArrayFor20ByteEntries(uint8_t* fields, uint32_t count) {
     const void* callback[] = {BSTAlignedScrapArrayAllocator_AllocatorFunctor_vftable, fields};
     return BSTArrayBase_InitialReserve(reinterpret_cast<BSTArrayBase*>(fields + 0x18), callback, count, 0x20);
 }
-}   // namespace ns_BSTArray_InitialReserve_BSPathfind_2
+}   // namespace ns_BSTArray_InitialReserve_TangentData
 
 // @f4 0x14249b9e0
 namespace ns_BSTArray_TrianglePathSegment_BSScrapArrayAllocator_InitialReserve {
@@ -5520,7 +6149,7 @@ void Array::BSTArray_TrianglePathSegment_BSScrapArrayAllocator_InitialReserve(ui
 }   // namespace ns_BSTArray_TrianglePathSegment_BSScrapArrayAllocator_InitialReserve
 
 // @f4 0x14249ba20
-namespace ns_BSTArray_InitialReserve_BSPathfind_3 {
+namespace ns_BSTArray_InitialReserve_BSNavmesh {
 // Reserve the first block through the allocator functor.
 bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
 
@@ -5529,16 +6158,16 @@ struct ScrapPointerArray {
     BSScrapArrayAllocator allocator;  // 00
     BSTArrayBase base;                // 18
 
-    bool BSTArray_InitialReserve_BSPathfind(uint32_t capacity);
+    bool BSTArray_InitialReserve_BSNavmesh(uint32_t capacity);
 };
 
 // Reserve room for `capacity` pointers.
-bool ScrapPointerArray::BSTArray_InitialReserve_BSPathfind(uint32_t capacity)
+bool ScrapPointerArray::BSTArray_InitialReserve_BSNavmesh(uint32_t capacity)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
     return BSTArrayBase_InitialReserve(&base, functor, capacity, sizeof(void*));
 }
-}   // namespace ns_BSTArray_InitialReserve_BSPathfind_3
+}   // namespace ns_BSTArray_InitialReserve_BSNavmesh
 
 // @f4 0x14249ba60
 namespace ns_BSTArray_BSPathingNode_BSScrapArrayAllocator_InitialReserve {
@@ -5592,7 +6221,7 @@ extern "C" void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
 extern "C" void BSTArrayBase_InitialReserve(void* self, void* functor, uint32_t count, uint32_t itemSize);
 extern "C" void BSTArray_TrianglePathSegment_BSScrapArrayAllocator_ConstructDefaultItems(void* self, uint32_t index, uint32_t count);
 
-struct BSTArray_14249bb00 {
+struct LocalBSTArray {
     void* data;
     uint32_t capacity;
     uint32_t pad0c;
@@ -5603,7 +6232,7 @@ struct BSTArray_14249bb00 {
     void* allocator;
 };
 
-extern "C" bool BSTArray_TrianglePathSegment_BSScrapArrayAllocator_InitialSetup(BSTArray_14249bb00* self, uint32_t count, uint32_t required)
+extern "C" bool BSTArray_TrianglePathSegment_BSScrapArrayAllocator_InitialSetup(LocalBSTArray* self, uint32_t count, uint32_t required)
 {
     uint32_t cap = (count > required) ? count : required;
     self->pad18 = 0;
@@ -5623,7 +6252,7 @@ extern "C" bool BSTArray_TrianglePathSegment_BSScrapArrayAllocator_InitialSetup(
 }   // namespace ns_BSTArray_TrianglePathSegment_BSScrapArrayAllocator_InitialSetup
 
 // @f4 0x14249bb90
-namespace ns_BSTArray_InsertUninitialized_BSPathfind {
+namespace ns_BSTArray_InsertUninitialized_BSFastNavmeshEdgeLocation {
 class ScrapArray : public BSScrapArrayAllocator
 {
 public:
@@ -5633,14 +6262,14 @@ public:
 bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, void* data, uint32_t capacity, uint32_t index, uint32_t itemSize);
 
 // Makes room for one 0x28-byte element at the index without constructing it.
-bool BSTArray_InsertUninitialized_BSPathfind(ScrapArray* array, uint32_t index)
+bool BSTArray_InsertUninitialized_BSFastNavmeshEdgeLocation(ScrapArray* array, uint32_t index)
 {
     uint32_t capacity = array->capacity;
     void* data = array->data;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
     return BSTArrayBase_InsertUninitialized(&array->base, functor, data, capacity, index, 0x28);
 }
-}   // namespace ns_BSTArray_InsertUninitialized_BSPathfind
+}   // namespace ns_BSTArray_InsertUninitialized_BSFastNavmeshEdgeLocation
 
 // @f4 0x14249bbf0
 namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_MoveItems {
@@ -5755,7 +6384,7 @@ void Array::BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_SetAllocSiz
 }   // namespace ns_BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_SetAllocSize
 
 // @f4 0x14249be90
-namespace ns_BSTArray_SetAllocSize_BSPathfind {
+namespace ns_BSTArray_SetAllocSize_BSPathingDoor {
 // The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
 class BSScrapArrayAllocator {
 public:
@@ -5768,19 +6397,19 @@ public:
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSScrapArrayAllocator, public BSTArrayBase {
 public:
-    void BSTArray_SetAllocSize_BSPathfind(uint32_t count);
+    void BSTArray_SetAllocSize_BSPathingDoor(uint32_t count);
 };
 
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize_BSPathfind(uint32_t count)
+void Array::BSTArray_SetAllocSize_BSPathingDoor(uint32_t count)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
     BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 8);
 }
-}   // namespace ns_BSTArray_SetAllocSize_BSPathfind
+}   // namespace ns_BSTArray_SetAllocSize_BSPathingDoor
 
 // @f4 0x14249bf10
 namespace ns_BSTArray_SegmentData_BSTAlignedScrapArrayAllocator_16_Allocator_SetSize {
@@ -5890,11 +6519,11 @@ bool TangentDataArray::BSTArray_TangentData_BSTAlignedScrapArrayAllocator_16_All
 }   // namespace ns_BSTArray_TangentData_BSTAlignedScrapArrayAllocator_16_Allocator_SetSize
 
 // @f4 0x14249c050
-namespace ns_BSTArray_SetSize_BSPathfind {
+namespace ns_BSTArray_SetSize_BSPathingDoor {
 extern "C" {
 bool __fastcall BSScrapArrayAllocator_Allocate(void*, uint32_t, uint32_t);
 bool __fastcall BSScrapArrayAllocator_Reallocate(void*, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t);
-void __fastcall BSTArray_DestructItems_TESScriptFunctions(void*, uint32_t, uint32_t);
+void __fastcall BSTArray_DestructItems_BSPathingDoor(void*, uint32_t, uint32_t);
 }
 
 struct RefObj {
@@ -5952,10 +6581,10 @@ struct SmartPtrArray : public SmartPtrScrapAlloc {
     }
 
     // src: PC_PDB_2019 0x14249c050
-    bool BSTArray_SetSize_BSPathfind(uint32_t newSize);
+    bool BSTArray_SetSize_BSPathingDoor(uint32_t newSize);
 };
 
-bool SmartPtrArray::BSTArray_SetSize_BSPathfind(uint32_t newSize) {
+bool SmartPtrArray::BSTArray_SetSize_BSPathingDoor(uint32_t newSize) {
     bool ok = true;
     if (newSize == 0) {
         Clear();
@@ -5971,7 +6600,7 @@ bool SmartPtrArray::BSTArray_SetSize_BSPathfind(uint32_t newSize) {
             ConstructItems(size, newSize - size);
         }
     } else if (newSize < size) {
-        BSTArray_DestructItems_TESScriptFunctions(this, newSize, size - newSize);
+        BSTArray_DestructItems_BSPathingDoor(this, newSize, size - newSize);
     } else {
         ConstructItems(size, newSize - size);
     }
@@ -5980,7 +6609,7 @@ bool SmartPtrArray::BSTArray_SetSize_BSPathfind(uint32_t newSize) {
     }
     return ok;
 }
-}   // namespace ns_BSTArray_SetSize_BSPathfind
+}   // namespace ns_BSTArray_SetSize_BSPathingDoor
 
 // @f4 0x142b388b0
 namespace ns_init_DEG_15_BSPathfind {
@@ -6052,18 +6681,18 @@ public:
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
-extern void* fFindClosestEdgesRadius_2;
+extern void* fFindClosestEdgesRadius;
 extern unsigned char SettingT_INISettingCollection_vftable[];
 void SettingT_INISettingCollection_InitCollection();
 void Setting_dtor(void* apSetting);
 
-// src: STRING "fFindClosestEdgesRadius:BSPathing" (the key of the setting at fFindClosestEdgesRadius_2)
+// src: STRING "fFindClosestEdgesRadius:BSPathing" (the key of the setting at fFindClosestEdgesRadius)
 void DestroyINISetting_fFindClosestEdgesRadius_BSPathing()
 {
-	fFindClosestEdgesRadius_2 = SettingT_INISettingCollection_vftable;
+	fFindClosestEdgesRadius = SettingT_INISettingCollection_vftable;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fFindClosestEdgesRadius_2));
-	Setting_dtor(&fFindClosestEdgesRadius_2);
+	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fFindClosestEdgesRadius));
+	Setting_dtor(&fFindClosestEdgesRadius);
 }
 }   // namespace ns_atexit_fFindClosestEdgesRadius
 
@@ -6110,18 +6739,18 @@ public:
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
-extern void* fPseudoSweptSegmentMinObstacleWidth_2;
+extern void* fPseudoSweptSegmentMinObstacleWidth;
 extern unsigned char SettingT_INISettingCollection_vftable[];
 void SettingT_INISettingCollection_InitCollection();
 void Setting_dtor(void* apSetting);
 
-// src: STRING "fPseudoSweptSegmentMinObstacleWidth:BSPathing" (the key of the setting at fPseudoSweptSegmentMinObstacleWidth_2)
+// src: STRING "fPseudoSweptSegmentMinObstacleWidth:BSPathing" (the key of the setting at fPseudoSweptSegmentMinObstacleWidth)
 void DestroyINISetting_fPseudoSweptSegmentMinObstacleWidth_BSPathing()
 {
-	fPseudoSweptSegmentMinObstacleWidth_2 = SettingT_INISettingCollection_vftable;
+	fPseudoSweptSegmentMinObstacleWidth = SettingT_INISettingCollection_vftable;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fPseudoSweptSegmentMinObstacleWidth_2));
-	Setting_dtor(&fPseudoSweptSegmentMinObstacleWidth_2);
+	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fPseudoSweptSegmentMinObstacleWidth));
+	Setting_dtor(&fPseudoSweptSegmentMinObstacleWidth);
 }
 }   // namespace ns_atexit_fPseudoSweptSegmentMinObstacleWidth
 

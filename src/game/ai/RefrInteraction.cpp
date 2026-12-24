@@ -14,22 +14,23 @@
 #include <emmintrin.h>
 #include "MemoryManager.h"
 #include <stddef.h>
+#include <windows.h>
 
 // @f4 0x140f1c550
-namespace ns_lambda_3917b636_operator_call_RefrInteraction {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_RefrInteraction_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_RefrInteraction(unsigned int* apValue, void** appObject)
+bool RefrInteraction_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_RefrInteraction
+}   // namespace ns_RefrInteraction_lambda_3917b636_operator_call
 
 // @f4 0x140f1c5a0
-namespace ns_lambda_4b841932_operator_call_RefrInteraction {
+namespace ns_RefrInteraction_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -37,26 +38,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_RefrInteraction(void* context, ManagedObject* const& object)
+bool RefrInteraction_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_RefrInteraction
+}   // namespace ns_RefrInteraction_lambda_4b841932_operator_call
 
 // @f4 0x140f1c610
-namespace ns_RefrInteraction_ctor_void {
+namespace ns_RefrInteraction_ctor {
 // The invalid handle value.  src: reasoned (.data)
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
@@ -91,10 +92,10 @@ public:
 RefrInteraction::RefrInteraction() : active(false)
 {
 }
-}   // namespace ns_RefrInteraction_ctor_void
+}   // namespace ns_RefrInteraction_ctor
 
 // @f4 0x140f1c650
-namespace ns_RefrInteraction_ctor_Actor_TESObjectREFR {
+namespace ns_RefrInteraction_ctor_Actor {
 extern "C" uint32_t& Actor_GetActorHandle(void* object, uint32_t& storage);
 extern "C" uint32_t& TESObjectREFR_GetHandle(void* object, uint32_t& storage);
 
@@ -134,7 +135,7 @@ RefrInteraction::RefrInteraction(void* first, void* second)
     m_uiIds[0] = Actor_GetActorHandle(first, storage);
     m_uiIds[1] = TESObjectREFR_GetHandle(second, storage);
 }
-}   // namespace ns_RefrInteraction_ctor_Actor_TESObjectREFR
+}   // namespace ns_RefrInteraction_ctor_Actor
 
 // @f4 0x140f1c6c0
 namespace ns_RefrInteraction_dtor {
@@ -179,7 +180,7 @@ bool RefrInteraction_operator_eq(Object* object, Object* const& source)
 }   // namespace ns_RefrInteraction_operator_eq
 
 // @f4 0x140f1c7d0
-namespace ns_RefrInteraction_IsInteractionTarget_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5 {
+namespace ns_RefrInteraction_IsInteractionTarget_BSPointerHandle {
 struct Arg1;
 struct Object;
 
@@ -196,7 +197,7 @@ struct Object
 
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
 
-unsigned char RefrInteraction_IsInteractionTarget_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5(Object* apThis, Arg1* apArg1)
+unsigned char RefrInteraction_IsInteractionTarget_BSPointerHandle(Object* apThis, Arg1* apArg1)
 {
 	unsigned int v0 = apArg1->u0;
 	if (v0 != BSUntypedPointerHandle_21_5_hNull)
@@ -208,7 +209,7 @@ unsigned char RefrInteraction_IsInteractionTarget_BSPointerHandle_TESObjectREFR_
 	}
 	return 0;
 }
-}   // namespace ns_RefrInteraction_IsInteractionTarget_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5
+}   // namespace ns_RefrInteraction_IsInteractionTarget_BSPointerHandle
 
 // @f4 0x140f1c7f0
 namespace ns_RefrInteraction_SaveGame {
@@ -655,10 +656,10 @@ template <class T, class M> class BSPointerHandleManagerInterface {
         return out.ptr != 0;
     }
 };
-extern void BSFixedString_ctor_void(BSFixedString *) throw();
+extern void BSFixedString_ctor(BSFixedString *) throw();
 extern void BSFixedString_dtor(BSFixedString *) throw();
 struct ActionEventName : BSFixedString {
-    ActionEventName() throw() { BSFixedString_ctor_void(this); }
+    ActionEventName() throw() { BSFixedString_ctor(this); }
     ~ActionEventName() throw() { BSFixedString_dtor(this); }
 };
 class BGSAction;
@@ -907,10 +908,10 @@ public:
     return out.ptr != 0;
   }
 };
-extern void BSFixedString_ctor_void(BSFixedString *) throw();
+extern void BSFixedString_ctor(BSFixedString *) throw();
 extern void BSFixedString_dtor(BSFixedString *) throw();
 struct ActionEventName : BSFixedString {
-  ActionEventName() throw() { BSFixedString_ctor_void(this); }
+  ActionEventName() throw() { BSFixedString_ctor(this); }
   ~ActionEventName() throw() { BSFixedString_dtor(this); }
 };
 class BGSAction;
@@ -1404,13 +1405,13 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& arCRC, uint32_t auiKey, uint32_t auiSeed);
 }
 
-extern __declspec(thread) uint32_t etMemContextS_2;  // memory context (form type) of this thread
+extern __declspec(thread) uint32_t etMemContextS;  // memory context (form type) of this thread
 
 // Saves the thread's form type and sets a new one.  src: reasoned name
 struct FormTypeScope
 {
-    FormTypeScope(uint32_t type) : m_saved(etMemContextS_2) { etMemContextS_2 = type; }
-    void Restore() { etMemContextS_2 = m_saved; }
+    FormTypeScope(uint32_t type) : m_saved(etMemContextS) { etMemContextS = type; }
+    void Restore() { etMemContextS = m_saved; }
     uint32_t m_saved;
 };
 
@@ -2015,84 +2016,84 @@ bool RefrInteraction_EndInteractionImpl_Object::RefrInteraction_EndInteractionIm
 }   // namespace ns_RefrInteraction_EndInteractionImpl
 
 // @f4 0x140f1dc20
-namespace ns_lambda_b6d79f2b_operator_call {
+namespace ns_RefrInteraction_lambda_b6d79f2b_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_b6d79f2b_operator_call(Target** slot)
+int RefrInteraction_lambda_b6d79f2b_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_b6d79f2b_operator_call
+}   // namespace ns_RefrInteraction_lambda_b6d79f2b_operator_call
 
 // @f4 0x140f1dc50
-namespace ns_lambda_aaa3fe5d_operator_call {
+namespace ns_RefrInteraction_lambda_aaa3fe5d_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_aaa3fe5d_operator_call(Target** slot)
+int RefrInteraction_lambda_aaa3fe5d_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_aaa3fe5d_operator_call
+}   // namespace ns_RefrInteraction_lambda_aaa3fe5d_operator_call
 
 // @f4 0x140f1de20
-namespace ns_lambda_f2ecfc69_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_RefrInteraction_lambda_f2ecfc69_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_f2ecfc69_operator_call(unsigned int* apValue, void** appObject)
+bool RefrInteraction_lambda_f2ecfc69_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_f2ecfc69_operator_call
+}   // namespace ns_RefrInteraction_lambda_f2ecfc69_operator_call
 
 // @f4 0x140f1dea0
-namespace ns_lambda_4384c8c1_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_RefrInteraction_lambda_4384c8c1_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_4384c8c1_operator_call(unsigned int* apValue, void** appObject)
+bool RefrInteraction_lambda_4384c8c1_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_4384c8c1_operator_call
+}   // namespace ns_RefrInteraction_lambda_4384c8c1_operator_call
 
 // @f4 0x140f1df30
-namespace ns_lambda_87dad9ef_operator_call {
+namespace ns_RefrInteraction_lambda_87dad9ef_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_87dad9ef_operator_call(void*, void** handle)
+bool RefrInteraction_lambda_87dad9ef_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_87dad9ef_operator_call
+}   // namespace ns_RefrInteraction_lambda_87dad9ef_operator_call
 
 // @f4 0x140f1df50
-namespace ns_lambda_87dad9ef_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_RefrInteraction_lambda_87dad9ef_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool lambda_87dad9ef_helper_func_cdecl(void* entry)
+bool RefrInteraction_lambda_87dad9ef_helper_func_cdecl(void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_87dad9ef_helper_func_cdecl
+}   // namespace ns_RefrInteraction_lambda_87dad9ef_helper_func_cdecl
 
 // @f4 0x140f1dfa0
-namespace ns_lambda_9ba70e48_operator_call {
+namespace ns_RefrInteraction_lambda_9ba70e48_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -2100,26 +2101,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_9ba70e48_operator_call(void* context, ManagedObject* const& object)
+bool RefrInteraction_lambda_9ba70e48_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_9ba70e48_operator_call
+}   // namespace ns_RefrInteraction_lambda_9ba70e48_operator_call
 
 // @f4 0x140f1dff0
-namespace ns_lambda_9ba70e48_helper_func_cdecl {
+namespace ns_RefrInteraction_lambda_9ba70e48_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -2127,26 +2128,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_9ba70e48_helper_func_cdecl(ManagedObject* const& object)
+bool RefrInteraction_lambda_9ba70e48_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_9ba70e48_helper_func_cdecl
+}   // namespace ns_RefrInteraction_lambda_9ba70e48_helper_func_cdecl
 
 // @f4 0x140f1e0d0
-namespace ns_lambda_2643dc39_operator_call {
+namespace ns_RefrInteraction_lambda_2643dc39_operator_call {
 // The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
 struct Form {
     char unknown000[0x1a];
@@ -2164,28 +2165,28 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int lambda_2643dc39_operator_call(TypeMatcher* matcher, Form** slot)
+int RefrInteraction_lambda_2643dc39_operator_call(TypeMatcher* matcher, Form** slot)
 {
     if ((*slot)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
     return 1;
 }
-}   // namespace ns_lambda_2643dc39_operator_call
+}   // namespace ns_RefrInteraction_lambda_2643dc39_operator_call
 
 // @f4 0x140f1e110
-namespace ns_lambda_4b9b8b0e_operator_call {
+namespace ns_RefrInteraction_lambda_4b9b8b0e_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
-int lambda_4b9b8b0e_operator_call(void* apArg1)
+int RefrInteraction_lambda_4b9b8b0e_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
     return 1;
 }
-}   // namespace ns_lambda_4b9b8b0e_operator_call
+}   // namespace ns_RefrInteraction_lambda_4b9b8b0e_operator_call
 
 // @f4 0x140f1e150
-namespace ns_lambda_8dfe3dfc_operator_call {
+namespace ns_RefrInteraction_lambda_8dfe3dfc_operator_call {
 struct Form
 {
     uint64_t unk00;
@@ -2215,11 +2216,11 @@ struct Functor
     }
 };
 
-uint32_t lambda_8dfe3dfc_operator_call(Functor* self, Form** form)
+uint32_t RefrInteraction_lambda_8dfe3dfc_operator_call(Functor* self, Form** form)
 {
     return (*self)(form);
 }
-}   // namespace ns_lambda_8dfe3dfc_operator_call
+}   // namespace ns_RefrInteraction_lambda_8dfe3dfc_operator_call
 
 // @f4 0x140f1e180
 namespace ns_BSTArray_ForEach_lambda_e333792d {
@@ -2276,13 +2277,13 @@ struct EntryArray
 	uint32_t size;
 };
 
-uint32_t lambda_e333792d_operator_call(void* visitor, NiPointer<RefCounted> entry);
+uint32_t RefrInteraction_lambda_e333792d_operator_call(void* visitor, NiPointer<RefCounted> entry);
 
 uint32_t BSTArray_ForEach_lambda_e333792d(EntryArray* entries, void* visitor)
 {
 	uint32_t result = 1;
 	for (EntryArray::iterator it = entries->begin(), last = entries->end(); it != last; ++it) {
-		result = [&it, visitor]() { return lambda_e333792d_operator_call(visitor, NiPointer<RefCounted>(*it)); }();
+		result = [&it, visitor]() { return RefrInteraction_lambda_e333792d_operator_call(visitor, NiPointer<RefCounted>(*it)); }();
 		if (result != 1)
 			break;
 	}
@@ -2504,7 +2505,7 @@ void* ScalarDeletingDestructor(SyncQueueObj* object, unsigned int flags)
 }   // namespace ns_SyncQueueObj_scalar_deleting_dtor
 
 // @f4 0x140f1e450
-namespace ns_BSTCreateFactoryManager_Create_RefrInteraction_INTERACT_METHOD {
+namespace ns_BSTCreateFactoryManager_Create_RefrInteraction {
 class BSFixedString;
 class FactoryManager;
 
@@ -2515,19 +2516,19 @@ public:
     virtual void* Create();
 };
 
-FactoryManager* BSTSingletonImplicit_QInstance_PassengerInteraction();
-FactoryCreator* BSTFactoryManager_GetFactory_RefrInteraction_INTERACT_METHOD(FactoryManager* manager, const BSFixedString& name);
+FactoryManager* BSTSingletonImplicit_QInstance_RefrInteraction();
+FactoryCreator* BSTFactoryManager_GetFactory_RefrInteraction(FactoryManager* manager, const BSFixedString& name);
 
 // src: reasoned name (singleton creator table lookup by name, then the creator's Create slot)
 void* CreateByName(const BSFixedString& name)
 {
     void* result = 0;
-    FactoryCreator* creator = BSTFactoryManager_GetFactory_RefrInteraction_INTERACT_METHOD(BSTSingletonImplicit_QInstance_PassengerInteraction(), name);
+    FactoryCreator* creator = BSTFactoryManager_GetFactory_RefrInteraction(BSTSingletonImplicit_QInstance_RefrInteraction(), name);
     if (creator)
         result = creator->Create();
     return result;
 }
-}   // namespace ns_BSTCreateFactoryManager_Create_RefrInteraction_INTERACT_METHOD
+}   // namespace ns_BSTCreateFactoryManager_Create_RefrInteraction
 
 // @f4 0x140f1e4a0
 namespace ns_BSTScatterTableKernel_GetAt_RefrInteraction_2 {
@@ -2567,13 +2568,13 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_RefrInteraction_2(TableEntry*
 }   // namespace ns_BSTScatterTableKernel_GetAt_RefrInteraction_2
 
 // @f4 0x140f1e500
-namespace ns_BSTScatterTableBase_GetAtImpl_RefrInteraction_INTERACT_METHOD_IBSTCreator_RefrInteraction {
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* outHash, uint32_t key, uint32_t seed);
+namespace ns_BSTScatterTableBase_GetAtImpl_RefrInteraction {
+extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
-bool BSTScatterTableBase_GetAtImpl_RefrInteraction_INTERACT_METHOD_IBSTCreator_RefrInteraction(const void* table, const uint32_t* key, uint64_t* outValue)
+bool BSTScatterTableBase_GetAtImpl_RefrInteraction(const void* table, const uint32_t* key, uint64_t* outValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_2(&hash, *key, 0);
 
     const uint8_t* base = static_cast<const uint8_t*>(table);
     const uint8_t* entries = *reinterpret_cast<const uint8_t* const*>(base + 0xd8);
@@ -2599,11 +2600,11 @@ bool BSTScatterTableBase_GetAtImpl_RefrInteraction_INTERACT_METHOD_IBSTCreator_R
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_RefrInteraction_INTERACT_METHOD_IBSTCreator_RefrInteraction
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_RefrInteraction
 
 // @f4 0x140f1e5a0
-namespace ns_BSTFactoryManager_GetFactory_RefrInteraction_INTERACT_METHOD {
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
+namespace ns_BSTFactoryManager_GetFactory_RefrInteraction {
+extern "C" void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
 struct Entry { uint32_t key; void* value; Entry* next; };
 
@@ -2618,7 +2619,7 @@ struct Table {
     __forceinline Entry* find(const uint32_t& key)
     {
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+        BSCRC32_GenerateCRC_2(&hash, key, 0);
         Entry* result = 0;
         if (entries) {
             Entry* e = &entries[hash & (capacity - 1)];
@@ -2647,7 +2648,224 @@ void* ScatterTableFindValue(Owner* table, const uint32_t& key)
         value = e->value;
     return value;
 }
-}   // namespace ns_BSTFactoryManager_GetFactory_RefrInteraction_INTERACT_METHOD
+}   // namespace ns_BSTFactoryManager_GetFactory_RefrInteraction
+
+// @f4 0x142aadc60
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_RefrInteraction {
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
+void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_RefrInteraction();
+int atexit_atonexit(void (*callback)());
+
+// src: REASONED; clears the entry pointers and registers the exit callback.
+int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_RefrInteraction() {
+    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
+    const int entryCount = 0x200000;
+    int remaining = entryCount - 1;
+    auto entry = reinterpret_cast<StaticPointerTableEntry*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject);
+    do {
+        entry->pointer = nullptr;
+        ++entry;
+    } while (--remaining >= 0);
+    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_RefrInteraction);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_RefrInteraction
+
+// @f4 0x142aadc90
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_RefrInteraction {
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
+void BSReadWriteLock_ctor(void*);
+
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_RefrInteraction()
+{
+    BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_RefrInteraction
+
+// @f4 0x142aadca0
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_RefrInteraction {
+void atexit_atonexit(void (*)());
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_RefrInteraction();
+
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_RefrInteraction()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_RefrInteraction);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_RefrInteraction
+
+// @f4 0x142aadcb0
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_RefrInteraction {
+void atexit_atonexit(void (*)());
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_RefrInteraction();
+
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_RefrInteraction()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_RefrInteraction);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_RefrInteraction
+
+// @f4 0x142aadcc0
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_RefrInteraction {
+void atexit_atonexit(void (*)());
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_RefrInteraction();
+
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_RefrInteraction()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_RefrInteraction);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_RefrInteraction
+
+// @f4 0x142aadcd0
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_RefrInteraction {
+void atexit_atonexit(void (*)());
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_RefrInteraction();
+
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_RefrInteraction()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_RefrInteraction);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_RefrInteraction
+
+// @f4 0x142aadce0
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_RefrInteraction {
+void atexit_atonexit(void (*)());
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_RefrInteraction();
+
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_RefrInteraction()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_RefrInteraction);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_RefrInteraction
+
+// @f4 0x142aadcf0
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_RefrInteraction {
+void atexit_atonexit(void (*)());
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_RefrInteraction();
+
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_RefrInteraction()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_RefrInteraction);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_RefrInteraction
+
+// @f4 0x142aadd00
+namespace ns_init_DEG_15_RefrInteraction {
+extern float DEG_1_RefrInteraction;
+extern float real_41700000;
+extern float DEG_15_RefrInteraction;
+
+void init_DEG_15_RefrInteraction()
+{
+	DEG_15_RefrInteraction = real_41700000 * DEG_1_RefrInteraction;
+}
+}   // namespace ns_init_DEG_15_RefrInteraction
+
+// @f4 0x142aadd20
+namespace ns_init_DEG_1_RefrInteraction {
+extern float DEG_TO_RAD_RefrInteraction;
+extern float DEG_1_RefrInteraction;
+
+void init_DEG_1_RefrInteraction()
+{
+    DEG_1_RefrInteraction = DEG_TO_RAD_RefrInteraction;
+}
+}   // namespace ns_init_DEG_1_RefrInteraction
+
+// @f4 0x142aadd40
+namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_RefrInteraction {
+extern unsigned char EmptyIdentifierSC_RefrInteraction[];
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
+
+void init_SubgraphDataUtils_EmptyIdentifierSC_RefrInteraction()
+{
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_RefrInteraction, 0);
+}
+}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_RefrInteraction
+
+// @f4 0x142aadd50
+namespace ns_init_bhkConvert_fBS2HkScaleSC_RefrInteraction {
+extern float fHk2BSScaleSC_RefrInteraction;
+extern float fBS2HkScaleSC_RefrInteraction;
+
+float init_bhkConvert_fBS2HkScaleSC_RefrInteraction()
+{
+    fBS2HkScaleSC_RefrInteraction = 1.0f / fHk2BSScaleSC_RefrInteraction;
+    return 1.0f / fHk2BSScaleSC_RefrInteraction;
+}
+}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_RefrInteraction
+
+// @f4 0x142aadd70
+namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_RefrInteraction {
+extern float DEG_15_RefrInteraction;
+extern float fMaxAngleToConsiderForwardC_RefrInteraction;
+
+void init_Movement_Constants_fMaxAngleToConsiderForwardC_RefrInteraction()
+{
+    fMaxAngleToConsiderForwardC_RefrInteraction = DEG_15_RefrInteraction;
+}
+}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_RefrInteraction
+
+// @f4 0x142aadd90
+namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_RefrInteraction {
+extern float DEG_15_RefrInteraction;
+extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_RefrInteraction;
+
+void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_RefrInteraction()
+{
+    fMaxDirectionAngleDifferenceToDetermineAlignedSC_RefrInteraction = DEG_15_RefrInteraction;
+}
+}   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_RefrInteraction
+
+// @f4 0x142aaddb0
+namespace ns_init_Movement_Constants_fSmallAngleS_RefrInteraction {
+extern float DEG_1_RefrInteraction;
+extern float fSmallAngleS_RefrInteraction;
+
+void init_Movement_Constants_fSmallAngleS_RefrInteraction()
+{
+    fSmallAngleS_RefrInteraction = DEG_1_RefrInteraction;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleS_RefrInteraction
+
+// @f4 0x142aaddd0
+namespace ns_init_Movement_Constants_fSmallAngleSpeedS_RefrInteraction {
+extern float DEG_1_RefrInteraction;
+extern float fSmallAngleSpeedS_RefrInteraction;
+
+void init_Movement_Constants_fSmallAngleSpeedS_RefrInteraction()
+{
+    fSmallAngleSpeedS_RefrInteraction = DEG_1_RefrInteraction;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_RefrInteraction
+
+// @f4 0x142aaddf0
+namespace ns_init_bhkConvert_vBS2HkScaleSC_RefrInteraction {
+extern float fBS2HkScaleSC_RefrInteraction;
+extern float vBS2HkScaleSC_RefrInteraction;
+extern float vBS2HkScaleSC_m128_f32_1_RefrInteraction;
+extern float vBS2HkScaleSC_m128_f32_2_RefrInteraction;
+
+void init_bhkConvert_vBS2HkScaleSC_RefrInteraction()
+{
+	vBS2HkScaleSC_RefrInteraction = fBS2HkScaleSC_RefrInteraction;
+	vBS2HkScaleSC_m128_f32_1_RefrInteraction = fBS2HkScaleSC_RefrInteraction;
+	vBS2HkScaleSC_m128_f32_2_RefrInteraction = fBS2HkScaleSC_RefrInteraction;
+}
+}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_RefrInteraction
+
+// @f4 0x142aade20
+namespace ns_init_bhkConvert_vHk2BSScaleSC_RefrInteraction {
+extern float fHk2BSScaleSC_RefrInteraction;
+extern float vHk2BSScaleSC_RefrInteraction;
+extern float vHk2BSScaleSC_m128_f32_1_RefrInteraction;
+extern float vHk2BSScaleSC_m128_f32_2_RefrInteraction;
+
+void init_bhkConvert_vHk2BSScaleSC_RefrInteraction()
+{
+	vHk2BSScaleSC_RefrInteraction = fHk2BSScaleSC_RefrInteraction;
+	vHk2BSScaleSC_m128_f32_1_RefrInteraction = fHk2BSScaleSC_RefrInteraction;
+	vHk2BSScaleSC_m128_f32_2_RefrInteraction = fHk2BSScaleSC_RefrInteraction;
+}
+}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_RefrInteraction
 
 // @f4 0x142be4c10
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_RefrInteraction {
@@ -2662,12 +2880,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -2679,55 +2897,55 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_RefrInteraction
 
 // @f4 0x142be4c70
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_RefrInteraction {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_RefrInteraction {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_RefrInteraction()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_RefrInteraction()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_RefrInteraction
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_RefrInteraction
 
 // @f4 0x142be4c80
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_RefrInteraction_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_RefrInteraction {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_RefrInteraction_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_RefrInteraction()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_RefrInteraction_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_RefrInteraction
 
 // @f4 0x142be4c90
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_RefrInteraction_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_RefrInteraction {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_RefrInteraction_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_RefrInteraction()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_RefrInteraction_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_RefrInteraction
 
 // @f4 0x142be4ca0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_RefrInteraction_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_RefrInteraction {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_RefrInteraction_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_RefrInteraction()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_RefrInteraction_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_RefrInteraction
 
 // @f4 0x142be4cb0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_RefrInteraction_5 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_RefrInteraction {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_RefrInteraction_5()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_RefrInteraction()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_RefrInteraction_5
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_RefrInteraction
 
 // @f4 0x142be4cc0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_RefrInteraction_6 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_RefrInteraction {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_RefrInteraction_6()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_RefrInteraction()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_RefrInteraction_6
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_RefrInteraction

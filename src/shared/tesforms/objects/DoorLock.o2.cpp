@@ -5,7 +5,7 @@
 #include <string.h>
 
 // @f4 0x14030a610
-namespace ns_DoorLock_CanActorUnlockDoorLock_Actor_TESObjectREFR_bool {
+namespace ns_DoorLock_CanActorUnlockDoorLock_Actor {
 class TESForm;
 class TESBoundObject;
 
@@ -243,4 +243,4 @@ bool DoorLock::CanActorUnlockDoorLock(Actor* apActor, TESObjectREFR* apDoorRef, 
 return_true:
     return true;
 }
-}   // namespace ns_DoorLock_CanActorUnlockDoorLock_Actor_TESObjectREFR_bool
+}   // namespace ns_DoorLock_CanActorUnlockDoorLock_Actor

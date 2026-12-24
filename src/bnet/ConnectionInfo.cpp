@@ -6,9 +6,11 @@
 #include <memory>
 #include <vector>
 #include <string.h>
+#include <windows.h>
+#include <stdint.h>
+#include <assert.h>
 #include <stddef.h>
 #include <algorithm>
-#include <assert.h>
 
 // @f4 0x1425f2270
 namespace ns_bnet_ConnectionInfo_dtor {
@@ -20,6 +22,203 @@ void bnet_ConnectionInfo_dtor(void* apArg1)
     eh_vector_destructor_iterator(apArg1, 0xa68, 0x14, bnet_ConnectionInfo_Server_dtor);
 }
 }   // namespace ns_bnet_ConnectionInfo_dtor
+
+// @f4 0x142643cf0
+namespace ns_bnet_ConnectionInfo_ctor {
+void bnet_ConnectionInfo_Server_operator_assign(__int64, __int64);
+
+// A server entry of the connection info: 0xa68 bytes whose members are opaque
+// here, because the function only constructs and tears the array down.
+struct bnet_ConnectionInfo_Server_ctor_3_
+{
+    unsigned char bytes[0xa68];
+
+    bnet_ConnectionInfo_Server_ctor_3_();
+    ~bnet_ConnectionInfo_Server_ctor_3_();
+};
+
+// The array element adds no members to the server entry, so the array
+// construction runs the entry constructor and the teardown runs the element
+// destructor.
+struct ServerElem_bnet_ConnectionInfo_Server_dtor : bnet_ConnectionInfo_Server_ctor_3_
+{
+    using bnet_ConnectionInfo_Server_ctor_3_::bnet_ConnectionInfo_Server_ctor_3_;
+    ~ServerElem_bnet_ConnectionInfo_Server_dtor();
+};
+
+// src: reasoned - the owner of a 20-entry server array
+struct LocalC
+{
+    ServerElem_bnet_ConnectionInfo_Server_dtor m_servers[20];
+
+    LocalC(__int64 source);
+};
+
+LocalC::LocalC(__int64 source) : m_servers()
+{
+    __int64 self = (__int64)this;
+    __int64 index = self;
+    __int64 count = 20;
+    __int64 sourceOffset = source - self;
+    do
+    {
+        bnet_ConnectionInfo_Server_operator_assign(index, sourceOffset + index);
+        index += 2664;
+        --count;
+    } while (count != 0);
+}
+}   // namespace ns_bnet_ConnectionInfo_ctor
+
+// @f4 0x142643d80
+namespace ns_bnet_ConnectionInfo_ctor_2 {
+void bnet_ConnectionInfo_Server_operator_assign_2(__int64, __int64);
+
+// A server entry of the connection info: 0xa68 bytes whose members are opaque
+// here, because the function only constructs and tears the array down.
+struct bnet_ConnectionInfo_Server_ctor_3_
+{
+    unsigned char bytes[0xa68];
+
+    bnet_ConnectionInfo_Server_ctor_3_();
+    ~bnet_ConnectionInfo_Server_ctor_3_();
+};
+
+// The array element adds no members to the server entry, so the array
+// construction runs the entry constructor and the teardown runs the element
+// destructor.
+struct ServerElem_bnet_ConnectionInfo_Server_dtor : bnet_ConnectionInfo_Server_ctor_3_
+{
+    using bnet_ConnectionInfo_Server_ctor_3_::bnet_ConnectionInfo_Server_ctor_3_;
+    ~ServerElem_bnet_ConnectionInfo_Server_dtor();
+};
+
+// src: reasoned - the owner of a 20-entry server array
+struct LocalC
+{
+    ServerElem_bnet_ConnectionInfo_Server_dtor m_servers[20];
+
+    LocalC(__int64 source);
+};
+
+LocalC::LocalC(__int64 source) : m_servers()
+{
+    __int64 self = (__int64)this;
+    __int64 index = self;
+    __int64 count = 20;
+    __int64 sourceOffset = source - self;
+    do
+    {
+        bnet_ConnectionInfo_Server_operator_assign_2(index, sourceOffset + index);
+        index += 2664;
+        --count;
+    } while (count != 0);
+}
+}   // namespace ns_bnet_ConnectionInfo_ctor_2
+
+// @f4 0x142643e10
+namespace ns_bnet_ConnectionInfo_ctor_ServerInfo {
+extern const char str_empty[];   // empty string
+
+unsigned __int64 bnet_impl_StringUtil_CodePointLength_char(const char* apText);   // strlen
+void bnet_ConnectionInfo_Server_ctor_3(void* apInfo);   // ConnectionInfo::ConnectionInfo
+void bnet_ConnectionInfo_Server_dtor(void* apInfo);   // ConnectionInfo::~ConnectionInfo
+void eh_vector_constructor_iterator(void* apArray, unsigned __int64 auiSize, int aiCount, void (*apConstructor)(void*), void (*apDestructor)(void*));   // eh vector constructor iterator
+void eh_vector_destructor_iterator(void* apArray, unsigned __int64 auiSize, int aiCount, void (*apDestructor)(void*));   // eh vector destructor iterator
+
+// The server's name as wide text.
+class FixedWString {
+public:
+    void AssignChar(const char* apText, unsigned __int64 auiLength);
+};
+
+// The game's unnamed ConnectionInfo constructor is at 0x142644180 and its unnamed destructor is at
+// 0x1425f24f0; the namespace names make the compiler's constructor and destructor symbols resolve to them.
+namespace _bnet_ConnectionInfo_Server_ctor_3 {
+    struct ConnectionInfoBase {
+        ConnectionInfoBase();
+        unsigned char m_000[0x120];             // 0x000
+        FixedWString m_name;          // 0x120
+        unsigned char m_121[0xa68 - 0x121];
+    };
+}
+
+namespace _bnet_ConnectionInfo_Server_dtor {
+    struct ConnectionInfo : public _bnet_ConnectionInfo_Server_ctor_3::ConnectionInfoBase {
+        using _bnet_ConnectionInfo_Server_ctor_3::ConnectionInfoBase::ConnectionInfoBase;
+        ~ConnectionInfo();
+    };
+}
+
+namespace bnet {
+
+// The services the library talks to.
+enum class BNetServer {
+    Count = 20
+};
+
+// src: PDB 1.10.155
+// How to reach one server (0xa68 bytes).
+typedef _bnet_ConnectionInfo_Server_dtor::ConnectionInfo ConnectionInfo;
+
+void bnet_ConnectionInfo_SetServer_ServerInfo_Protocol_2(const char* apHost, unsigned short ausProtocol, unsigned int auiPort, const char* apPath, ConnectionInfo* apInfo);
+void bnet_ConnectionInfo_SetServer_2(const char* apHost, unsigned short ausProtocol, const char* apPath, ConnectionInfo* apInfo);
+
+// One server as the configuration gives it (0x230 bytes).
+struct ServerInfoEntry {
+    char acHost[0x110];                     // 0x000
+    char acName[0x100];                     // 0x110
+    unsigned short usProtocol;              // 0x210
+    unsigned int uiPort;                    // 0x214
+    bool bHasPort;                          // 0x218
+    unsigned char m_219[0x230 - 0x219];
+};
+
+// src: PDB 1.10.155
+struct ServerInfo {
+    unsigned char m_00[0x10];               // 0x00
+    ServerInfoEntry kServers[20];           // 0x10
+};
+
+// The connection of every server, made from the configuration.
+class ServerConnections {
+public:
+    explicit ServerConnections(const ServerInfo& arInfo);
+
+private:
+    ConnectionInfo m_kServers[20];
+};
+
+}   // namespace bnet
+
+using namespace bnet;
+
+// src: reasoned name 0x142643e10: makes the connection of every server from the configuration (ConnectionInfo.cpp).
+ServerConnections::ServerConnections(const ServerInfo& arInfo)
+{
+    for (unsigned __int64 i = 0; i < static_cast<unsigned __int64>(BNetServer::Count); ++i) {
+        const ServerInfoEntry& kEntry = arInfo.kServers[i];
+        BNetServer server = static_cast<BNetServer>(i);
+        if (kEntry.bHasPort) {
+            unsigned int uiPort = kEntry.uiPort;
+            unsigned short usProtocol = kEntry.usProtocol;
+#line 200 "src\\network\\ConnectionInfo.cpp"
+            assert(static_cast< int >( server ) >= 0 && server < BNetServer::Count);
+            ConnectionInfo& kInfo = m_kServers[static_cast<int>(server)];
+            FixedWString* pName = &kInfo.m_name;
+            pName->AssignChar(kEntry.acName, bnet_impl_StringUtil_CodePointLength_char(kEntry.acName) + 1);
+            bnet_ConnectionInfo_SetServer_ServerInfo_Protocol_2(kEntry.acHost, usProtocol, uiPort, str_empty, &kInfo);
+        } else {
+            unsigned short usProtocol = kEntry.usProtocol;
+#line 195 "src\\network\\ConnectionInfo.cpp"
+            assert(static_cast< int >( server ) >= 0 && server < BNetServer::Count);
+            ConnectionInfo& kInfo = m_kServers[static_cast<int>(server)];
+            FixedWString* pName = &kInfo.m_name;
+            pName->AssignChar(kEntry.acName, bnet_impl_StringUtil_CodePointLength_char(kEntry.acName) + 1);
+            bnet_ConnectionInfo_SetServer_2(kEntry.acHost, usProtocol, str_empty, &kInfo);
+        }
+    }
+}
+}   // namespace ns_bnet_ConnectionInfo_ctor_ServerInfo
 
 // @f4 0x142644610
 namespace ns_bnet_ConnectionInfo_operator_assign {
@@ -102,13 +301,13 @@ template <class T, class Buffer, unsigned N> struct InlineString {
 };
 typedef InlineString<wchar_t, WideBuffer, 128> WideString;
 typedef InlineString<char, ByteBuffer, 2048> ByteString;
-extern void bnet_impl_detail_FixedString_Append_42(WideString *, const wchar_t *, size_t);
-extern void bnet_impl_detail_FixedString_Append_41(ByteString *, const char *, size_t);
+extern void bnet_impl_detail_FixedString_Append_wchar_t_128(WideString *, const wchar_t *, size_t);
+extern void bnet_impl_detail_FixedString_Append_2048_uint64(ByteString *, const char *, size_t);
 template <> inline void WideString::assign(const wchar_t *data, size_t size) {
-    bnet_impl_detail_FixedString_Append_42(this, data, size);
+    bnet_impl_detail_FixedString_Append_wchar_t_128(this, data, size);
 }
 template <> inline void ByteString::assign(const char *data, size_t size) {
-    bnet_impl_detail_FixedString_Append_41(this, data, size);
+    bnet_impl_detail_FixedString_Append_2048_uint64(this, data, size);
 }
 struct Record {
     WideString first, second;
@@ -163,7 +362,7 @@ public:
 };
 
 struct FixedWString;
-void bnet_impl_detail_FixedString_Append_42(FixedWString* a_this, const wchar_t* a_str, size_t a_len);
+void bnet_impl_detail_FixedString_Append_wchar_t_128(FixedWString* a_this, const wchar_t* a_str, size_t a_len);
 
 struct FixedWString
 {
@@ -176,7 +375,7 @@ struct FixedWString
         length = 0;
         inlineBuffer[0] = 0;
         cursor = data;
-        bnet_impl_detail_FixedString_Append_42(this, a_rhs.c_str(), a_rhs.length);
+        bnet_impl_detail_FixedString_Append_wchar_t_128(this, a_rhs.c_str(), a_rhs.length);
         return *this;
     }
 
@@ -225,7 +424,7 @@ EntryTable& EntryTable::operator=(const EntryTable& a_rhs)
 }   // namespace ns_bnet_ConnectionInfo_operator_assign_2
 
 // @f4 0x1426453a0
-namespace ns_bnet_ConnectionInfo_DoSetServer_bnet_BNetServer_char_char_u_short_char {
+namespace ns_bnet_ConnectionInfo_DoSetServer {
 // src: string in the exe ("server < BNetServer::Count" assertion in src\network\ConnectionInfo.cpp)
 namespace BNetServer
 {
@@ -238,11 +437,11 @@ namespace BNetServer
 struct ServerEndpoint;
 
 size_t bnet_impl_StringUtil_CodePointLength_char(const char* string);                                              // string length
-void bnet_impl_FixedWString_128_1_1_bnet_impl_StdAllocator_wchar_t_Set_char_u_int64(void* buffer, const char* string, size_t size);                   // copies a string into a buffer
-void bnet_ConnectionInfo_SetServer_char_u_short_char_bnet_ConnectionInfo_Server(const char* url, uint16_t port, const char* extra, ServerEndpoint* endpoint);  // parses the URL into the endpoint
+void bnet_impl_FixedWString_128_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64(void* buffer, const char* string, size_t size);                   // copies a string into a buffer
+void bnet_ConnectionInfo_SetServer_2(const char* url, uint16_t port, const char* extra, ServerEndpoint* endpoint);  // parses the URL into the endpoint
 
-extern const wchar_t string_2764[];  // L"static_cast< int >( server ) >= 0 && server < BNetServer::Count"
-extern const wchar_t string_2873[];  // L"src\\network\\ConnectionInfo.cpp"
+extern const wchar_t str_static_cast_int_server[];  // L"static_cast< int >( server ) >= 0 && server < BNetServer::Count"
+extern const wchar_t str_src_network_ConnectionInfo_cpp[];  // L"src\\network\\ConnectionInfo.cpp"
 
 // src: string in the exe (src\network\ConnectionInfo.cpp)
 class ConnectionInfo
@@ -261,20 +460,20 @@ struct ServerEndpoint
 void ConnectionInfo::SetServer(BNetServer::Type server, const char* url, const char* name, uint16_t port, const char* extra)
 {
     if (!(static_cast< int >( server ) >= 0 && server < BNetServer::Count))
-        _wassert(string_2764, string_2873, 195);
+        _wassert(str_static_cast_int_server, str_src_network_ConnectionInfo_cpp, 195);
     ServerEndpoint* endpoint = (ServerEndpoint*)((char*)this + (ptrdiff_t)server * 0xA68);
-    bnet_impl_FixedWString_128_1_1_bnet_impl_StdAllocator_wchar_t_Set_char_u_int64(endpoint->GetName(), name, bnet_impl_StringUtil_CodePointLength_char(name) + 1);
-    bnet_ConnectionInfo_SetServer_char_u_short_char_bnet_ConnectionInfo_Server(url, port, extra, endpoint);
+    bnet_impl_FixedWString_128_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64(endpoint->GetName(), name, bnet_impl_StringUtil_CodePointLength_char(name) + 1);
+    bnet_ConnectionInfo_SetServer_2(url, port, extra, endpoint);
 }
-}   // namespace ns_bnet_ConnectionInfo_DoSetServer_bnet_BNetServer_char_char_u_short_char
+}   // namespace ns_bnet_ConnectionInfo_DoSetServer
 
 // @f4 0x142645430
-namespace ns_bnet_ConnectionInfo_DoSetServer {
+namespace ns_bnet_ConnectionInfo_DoSetServer_ServerInfo {
 size_t bnet_impl_StringUtil_CodePointLength_char(const char* text);
 
-// A text buffer filled by bnet_impl_FixedWString_128_1_1_bnet_impl_StdAllocator_wchar_t_Set_char_u_int64.
+// A text buffer filled by bnet_impl_FixedWString_128_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64.
 struct TextBuffer {
-    void bnet_impl_FixedWString_128_1_1_bnet_impl_StdAllocator_wchar_t_Set_char_u_int64(const char* text, size_t size);
+    void bnet_impl_FixedWString_128_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64(const char* text, size_t size);
 };
 
 // What is known about one of the servers.
@@ -618,7 +817,7 @@ struct ServerInfo {
 };
 
 struct Connector;
-void* bnet_ConnectionInfo_SetServer_2(Connector* connector, uint16_t port, uint32_t options, void* context, ServerInfo* server);
+void* bnet_ConnectionInfo_SetServer_ServerInfo_Protocol_2(Connector* connector, uint16_t port, uint32_t options, void* context, ServerInfo* server);
 
 // The servers of the online service, by number.
 struct ConnectionInfo {
@@ -639,10 +838,10 @@ void* ConnectionInfo::DoSetServer(int32_t server, Connector* connector, const ch
                         L"src\\network\\ConnectionInfo.cpp", 200),
                0));
     ServerInfo* info = &servers[server];
-    info->address.bnet_impl_FixedWString_128_1_1_bnet_impl_StdAllocator_wchar_t_Set_char_u_int64(address, bnet_impl_StringUtil_CodePointLength_char(address) + 1);
-    return bnet_ConnectionInfo_SetServer_2(connector, port, options, context, info);
+    info->address.bnet_impl_FixedWString_128_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64(address, bnet_impl_StringUtil_CodePointLength_char(address) + 1);
+    return bnet_ConnectionInfo_SetServer_ServerInfo_Protocol_2(connector, port, options, context, info);
 }
-}   // namespace ns_bnet_ConnectionInfo_DoSetServer
+}   // namespace ns_bnet_ConnectionInfo_DoSetServer_ServerInfo
 
 // @f4 0x1426454e0
 namespace ns_bnet_ConnectionInfo_GetServer {
@@ -669,36 +868,36 @@ ConnectionInfo* bnet_ConnectionInfo_GetServer(ConnectionInfo* entries, BNetServe
 // @f4 0x142645560
 namespace ns_bnet_ConnectionInfo_MoveServer {
 extern "C" void* imp_wassert;
-extern "C" const char string_2873[];
-extern "C" const char string_2764[];
+extern "C" const char str_src_network_ConnectionInfo_cpp[];
+extern "C" const char str_static_cast_int_server[];
 
 extern "C" uint8_t* bnet_ConnectionInfo_MoveServer(uint8_t* self, int32_t index)
 {
     int32_t idx = index;
     if ((uint32_t)idx > 0x13) {
         typedef void (__cdecl *WassertFn)(const char*, const char*, uint32_t);
-        reinterpret_cast<WassertFn>(imp_wassert)(string_2764, string_2873, 0x83);
+        reinterpret_cast<WassertFn>(imp_wassert)(str_static_cast_int_server, str_src_network_ConnectionInfo_cpp, 0x83);
     }
     return self + (int64_t)idx * 0xA68;
 }
 }   // namespace ns_bnet_ConnectionInfo_MoveServer
 
 // @f4 0x1426457d0
-namespace ns_bnet_ConnectionInfo_SetServer_char_char_u_short_char_bnet_ConnectionInfo_Server {
+namespace ns_bnet_ConnectionInfo_SetServer {
 extern "C" uint64_t bnet_impl_StringUtil_CodePointLength_char(void* self);
-extern "C" void bnet_impl_FixedWString_128_1_1_bnet_impl_StdAllocator_wchar_t_Set_char_u_int64(void* self, void* a, uint64_t b);
-extern "C" void bnet_ConnectionInfo_SetServer_char_u_short_char_bnet_ConnectionInfo_Server(void* self, uint16_t a, void* b, void* c);
+extern "C" void bnet_impl_FixedWString_128_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64(void* self, void* a, uint64_t b);
+extern "C" void bnet_ConnectionInfo_SetServer_2(void* self, uint16_t a, void* b, void* c);
 
-extern "C" void bnet_ConnectionInfo_SetServer_char_char_u_short_char_bnet_ConnectionInfo_Server(void* self, void* a, uint16_t b, void* c, void* d)
+extern "C" void bnet_ConnectionInfo_SetServer(void* self, void* a, uint16_t b, void* c, void* d)
 {
     uint64_t len = bnet_impl_StringUtil_CodePointLength_char(a);
-    bnet_impl_FixedWString_128_1_1_bnet_impl_StdAllocator_wchar_t_Set_char_u_int64(static_cast<uint8_t*>(d) + 0x120, a, len + 1);
-    bnet_ConnectionInfo_SetServer_char_u_short_char_bnet_ConnectionInfo_Server(self, b, c, d);
+    bnet_impl_FixedWString_128_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64(static_cast<uint8_t*>(d) + 0x120, a, len + 1);
+    bnet_ConnectionInfo_SetServer_2(self, b, c, d);
 }
-}   // namespace ns_bnet_ConnectionInfo_SetServer_char_char_u_short_char_bnet_ConnectionInfo_Server
+}   // namespace ns_bnet_ConnectionInfo_SetServer
 
 // @f4 0x142645850
-namespace ns_bnet_ConnectionInfo_SetServer {
+namespace ns_bnet_ConnectionInfo_SetServer_ServerInfo_Protocol {
 struct FormatArguments;
 struct FormatBuffer
 {
@@ -716,21 +915,21 @@ struct FormatState
 };
 
 size_t bnet_impl_StringUtil_CodePointLength_char(const char* text);
-void bnet_impl_FixedWString_128_1_1_bnet_impl_StdAllocator_wchar_t_Set_char_u_int64(FormatBuffer* buffer, const char* text, size_t count);
-void bnet_ConnectionInfo_SetServer_2(const char* format, uint16_t flags, uint32_t mode,
+void bnet_impl_FixedWString_128_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64(FormatBuffer* buffer, const char* text, size_t count);
+void bnet_ConnectionInfo_SetServer_ServerInfo_Protocol_2(const char* format, uint16_t flags, uint32_t mode,
                   const FormatArguments* arguments, FormatState* state);
 
-void bnet_ConnectionInfo_SetServer(const char* format, const char* source, uint16_t flags,
+void bnet_ConnectionInfo_SetServer_ServerInfo_Protocol(const char* format, const char* source, uint16_t flags,
                   uint32_t mode, const FormatArguments* arguments, FormatState* state)
 {
     const size_t length = bnet_impl_StringUtil_CodePointLength_char(source);
-    bnet_impl_FixedWString_128_1_1_bnet_impl_StdAllocator_wchar_t_Set_char_u_int64(&state->source, source, length + 1);
-    return bnet_ConnectionInfo_SetServer_2(format, flags, mode, arguments, state);
+    bnet_impl_FixedWString_128_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64(&state->source, source, length + 1);
+    return bnet_ConnectionInfo_SetServer_ServerInfo_Protocol_2(format, flags, mode, arguments, state);
 }
-}   // namespace ns_bnet_ConnectionInfo_SetServer
+}   // namespace ns_bnet_ConnectionInfo_SetServer_ServerInfo_Protocol
 
 // @f4 0x1426458d0
-namespace ns_bnet_ConnectionInfo_SetServer_char_u_short_char_bnet_ConnectionInfo_Server {
+namespace ns_bnet_ConnectionInfo_SetServer_2 {
 
 extern void* bnet_ConnectionInfo_HTTP_PREFIX;
 extern void* bnet_ConnectionInfo_HTTPS_PREFIX;
@@ -738,14 +937,14 @@ extern void* bnet_ConnectionInfo_WS_PREFIX;
 extern void* bnet_ConnectionInfo_WSS_PREFIX;
 
 extern "C" uint64_t bnet_impl_StringUtil_CodePointLength_char(uint64_t obj);
-extern "C" uint32_t bnet_impl_StringUtil_Compare_char_char_u_int64(uint64_t obj, const void* key, uint32_t size);
-extern "C" void bnet_UrlUtil_FindDomain_bnet_BasicSubString_char(void* dst, void* src);
-extern "C" void bnet_UrlUtil_FindProtocol_bnet_BasicSubString_char(void* dst, void* src);
-extern "C" void bnet_impl_detail_FixedString_Append_40(void* obj, uint64_t value);
-extern "C" void bnet_impl_FixedWString_128_1_1_bnet_impl_StdAllocator_wchar_t_Set_char_u_int64(uint64_t obj, uint64_t a2, uint64_t a3);
+extern "C" uint32_t bnet_impl_StringUtil_Compare_char_uint64(uint64_t obj, const void* key, uint32_t size);
+extern "C" void bnet_UrlUtil_FindDomain_char(void* dst, void* src);
+extern "C" void bnet_UrlUtil_FindProtocol_char(void* dst, void* src);
+extern "C" void bnet_impl_detail_FixedString_Append_char_2048(void* obj, uint64_t value);
+extern "C" void bnet_impl_FixedWString_128_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64(uint64_t obj, uint64_t a2, uint64_t a3);
 
-// The sub-object at +0x248 that bnet_impl_detail_FixedString_Append_40 fills; fields are named by their offsets.
-struct bnet_ConnectionInfo_SetServer_char_u_short_char_bnet_ConnectionInfo_Server_Block
+// The sub-object at +0x248 that bnet_impl_detail_FixedString_Append_char_2048 fills; fields are named by their offsets.
+struct bnet_ConnectionInfo_SetServer_2_Block
 {
     uint64_t field00;
     uint64_t field08;
@@ -754,18 +953,18 @@ struct bnet_ConnectionInfo_SetServer_char_u_short_char_bnet_ConnectionInfo_Serve
     uint8_t field20;
 };
 
-struct bnet_ConnectionInfo_SetServer_char_u_short_char_bnet_ConnectionInfo_Server_Target
+struct bnet_ConnectionInfo_SetServer_2_Target
 {
     uint8_t pad00[0x240];
     uint16_t field240;
     uint8_t field242;
     uint8_t pad243;
     uint32_t field244;
-    bnet_ConnectionInfo_SetServer_char_u_short_char_bnet_ConnectionInfo_Server_Block block248;
+    bnet_ConnectionInfo_SetServer_2_Block block248;
 };
 
 // src: PC_PDB_2019 0x1426458d0
-void bnet_ConnectionInfo_SetServer_char_u_short_char_bnet_ConnectionInfo_Server(uint64_t obj, uint16_t value, uint64_t arg3, bnet_ConnectionInfo_SetServer_char_u_short_char_bnet_ConnectionInfo_Server_Target* target)
+void bnet_ConnectionInfo_SetServer_2(uint64_t obj, uint16_t value, uint64_t arg3, bnet_ConnectionInfo_SetServer_2_Target* target)
 {
     uint64_t result[2];
     uint64_t count;
@@ -775,22 +974,22 @@ void bnet_ConnectionInfo_SetServer_char_u_short_char_bnet_ConnectionInfo_Server(
         uint64_t pair[2];
         pair[0] = obj;
         pair[1] = bnet_impl_StringUtil_CodePointLength_char(obj);
-        bnet_UrlUtil_FindProtocol_bnet_BasicSubString_char(result, pair);
+        bnet_UrlUtil_FindProtocol_char(result, pair);
     }
     count = result[1];
 
     if (count == 0)
     {
-        bnet_ConnectionInfo_SetServer_char_u_short_char_bnet_ConnectionInfo_Server_Block* block = &target->block248;
+        bnet_ConnectionInfo_SetServer_2_Block* block = &target->block248;
         target->field240 = value;
         target->field244 = (uint32_t)count;
         target->field242 = (uint8_t)count;
         block->field18 = count;
         block->field20 = (uint8_t)count;
         block->field08 = block->field00;
-        bnet_impl_detail_FixedString_Append_40(block, arg3);
+        bnet_impl_detail_FixedString_Append_char_2048(block, arg3);
 
-        status = bnet_impl_StringUtil_Compare_char_char_u_int64(obj, bnet_ConnectionInfo_HTTPS_PREFIX, 8);
+        status = bnet_impl_StringUtil_Compare_char_uint64(obj, bnet_ConnectionInfo_HTTPS_PREFIX, 8);
         if (status == 0)
             target->field242 = 1;
 
@@ -798,27 +997,27 @@ void bnet_ConnectionInfo_SetServer_char_u_short_char_bnet_ConnectionInfo_Server(
         pair[0] = obj;
         pair[1] = bnet_impl_StringUtil_CodePointLength_char(obj);
         uint64_t out[2];
-        bnet_UrlUtil_FindDomain_bnet_BasicSubString_char(out, pair);
-        bnet_impl_FixedWString_128_1_1_bnet_impl_StdAllocator_wchar_t_Set_char_u_int64((uint64_t)target, out[0], out[1]);
+        bnet_UrlUtil_FindDomain_char(out, pair);
+        bnet_impl_FixedWString_128_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64((uint64_t)target, out[0], out[1]);
         return;
     }
 
     if (count >= 4)
     {
-        status = bnet_impl_StringUtil_Compare_char_char_u_int64(result[0], bnet_ConnectionInfo_HTTP_PREFIX, 4);
+        status = bnet_impl_StringUtil_Compare_char_uint64(result[0], bnet_ConnectionInfo_HTTP_PREFIX, 4);
         if (status != 0)
             count = result[1];
         else
         {
-            bnet_ConnectionInfo_SetServer_char_u_short_char_bnet_ConnectionInfo_Server_Block* block = &target->block248;
+            bnet_ConnectionInfo_SetServer_2_Block* block = &target->block248;
             target->field240 = value;
             target->field244 = 0;
             target->field242 = 0;
             block->field18 = 0;
             block->field20 = 0;
             block->field08 = block->field00;
-            bnet_impl_detail_FixedString_Append_40(block, arg3);
-            status = bnet_impl_StringUtil_Compare_char_char_u_int64(obj, bnet_ConnectionInfo_HTTPS_PREFIX, 8);
+            bnet_impl_detail_FixedString_Append_char_2048(block, arg3);
+            status = bnet_impl_StringUtil_Compare_char_uint64(obj, bnet_ConnectionInfo_HTTPS_PREFIX, 8);
             if (status == 0)
                 target->field242 = 1;
 
@@ -826,26 +1025,26 @@ void bnet_ConnectionInfo_SetServer_char_u_short_char_bnet_ConnectionInfo_Server(
             uint64_t src[2];
             src[0] = obj;
             src[1] = bnet_impl_StringUtil_CodePointLength_char(obj);
-            bnet_UrlUtil_FindDomain_bnet_BasicSubString_char(pair, src);
-            bnet_impl_FixedWString_128_1_1_bnet_impl_StdAllocator_wchar_t_Set_char_u_int64((uint64_t)target, pair[0], pair[1]);
+            bnet_UrlUtil_FindDomain_char(pair, src);
+            bnet_impl_FixedWString_128_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64((uint64_t)target, pair[0], pair[1]);
             return;
         }
     }
 
     if (count >= 2)
     {
-        status = bnet_impl_StringUtil_Compare_char_char_u_int64(result[0], bnet_ConnectionInfo_WS_PREFIX, 2);
+        status = bnet_impl_StringUtil_Compare_char_uint64(result[0], bnet_ConnectionInfo_WS_PREFIX, 2);
         if (status == 0)
         {
-            bnet_ConnectionInfo_SetServer_char_u_short_char_bnet_ConnectionInfo_Server_Block* block = &target->block248;
+            bnet_ConnectionInfo_SetServer_2_Block* block = &target->block248;
             target->field242 = (uint8_t)status;
             target->field240 = value;
             target->field244 = 1;
             block->field18 = 0;
             block->field20 = 0;
             block->field08 = block->field00;
-            bnet_impl_detail_FixedString_Append_40(block, arg3);
-            status = bnet_impl_StringUtil_Compare_char_char_u_int64(obj, bnet_ConnectionInfo_WSS_PREFIX, 6);
+            bnet_impl_detail_FixedString_Append_char_2048(block, arg3);
+            status = bnet_impl_StringUtil_Compare_char_uint64(obj, bnet_ConnectionInfo_WSS_PREFIX, 6);
             if (status == 0)
                 target->field242 = 1;
 
@@ -853,15 +1052,15 @@ void bnet_ConnectionInfo_SetServer_char_u_short_char_bnet_ConnectionInfo_Server(
             uint64_t src[2];
             src[0] = obj;
             src[1] = bnet_impl_StringUtil_CodePointLength_char(obj);
-            bnet_UrlUtil_FindDomain_bnet_BasicSubString_char(pair, src);
-            bnet_impl_FixedWString_128_1_1_bnet_impl_StdAllocator_wchar_t_Set_char_u_int64((uint64_t)target, pair[0], pair[1]);
+            bnet_UrlUtil_FindDomain_char(pair, src);
+            bnet_impl_FixedWString_128_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64((uint64_t)target, pair[0], pair[1]);
         }
     }
 }
-}   // namespace ns_bnet_ConnectionInfo_SetServer_char_u_short_char_bnet_ConnectionInfo_Server
+}   // namespace ns_bnet_ConnectionInfo_SetServer_2
 
 // @f4 0x142645ad0
-namespace ns_bnet_ConnectionInfo_SetServer_2 {
+namespace ns_bnet_ConnectionInfo_SetServer_ServerInfo_Protocol_2 {
 struct Target {
     uint8_t unk000[0x240];
     uint16_t field240;
@@ -881,13 +1080,13 @@ struct Object {
 extern void* bnet_ConnectionInfo_WSS_PREFIX;
 extern void* bnet_ConnectionInfo_HTTPS_PREFIX;
 
-void bnet_impl_detail_FixedString_Append_40(void* part, void* arg);
-int bnet_impl_StringUtil_Compare_char_char_u_int64(void* obj, void* str, int len);
+void bnet_impl_detail_FixedString_Append_char_2048(void* part, void* arg);
+int bnet_impl_StringUtil_Compare_char_uint64(void* obj, void* str, int len);
 void* bnet_impl_StringUtil_CodePointLength_char(void* obj);
-void bnet_UrlUtil_FindDomain_bnet_BasicSubString_char(Object* out, Object* in);
-void bnet_impl_FixedWString_128_1_1_bnet_impl_StdAllocator_wchar_t_Set_char_u_int64(Target* target, uint64_t a, uint64_t b);
+void bnet_UrlUtil_FindDomain_char(Object* out, Object* in);
+void bnet_impl_FixedWString_128_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64(Target* target, uint64_t a, uint64_t b);
 
-void bnet_ConnectionInfo_SetServer_2(void* obj, uint16_t a, int mode, void* arg, Target* target)
+void bnet_ConnectionInfo_SetServer_ServerInfo_Protocol_2(void* obj, uint16_t a, int mode, void* arg, Target* target)
 {
     void* part = &target->unk248[0];
 
@@ -900,15 +1099,15 @@ void bnet_ConnectionInfo_SetServer_2(void* obj, uint16_t a, int mode, void* arg,
     ((uint8_t*)part)[0x20] = 0;
     header[1] = header[0];
 
-    bnet_impl_detail_FixedString_Append_40(part, arg);
+    bnet_impl_detail_FixedString_Append_char_2048(part, arg);
 
     switch (mode) {
     case 0:
-        if (!bnet_impl_StringUtil_Compare_char_char_u_int64(obj, bnet_ConnectionInfo_HTTPS_PREFIX, 8))
+        if (!bnet_impl_StringUtil_Compare_char_uint64(obj, bnet_ConnectionInfo_HTTPS_PREFIX, 8))
             target->field242 = 1;
         break;
     case 1:
-        if (!bnet_impl_StringUtil_Compare_char_char_u_int64(obj, bnet_ConnectionInfo_WSS_PREFIX, 6))
+        if (!bnet_impl_StringUtil_Compare_char_uint64(obj, bnet_ConnectionInfo_WSS_PREFIX, 6))
             target->field242 = 1;
         break;
     }
@@ -918,7 +1117,7 @@ void bnet_ConnectionInfo_SetServer_2(void* obj, uint16_t a, int mode, void* arg,
     in.second = (uint64_t)bnet_impl_StringUtil_CodePointLength_char(obj);
 
     Object out;
-    bnet_UrlUtil_FindDomain_bnet_BasicSubString_char(&out, &in);
-    bnet_impl_FixedWString_128_1_1_bnet_impl_StdAllocator_wchar_t_Set_char_u_int64(target, out.first, out.second);
+    bnet_UrlUtil_FindDomain_char(&out, &in);
+    bnet_impl_FixedWString_128_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64(target, out.first, out.second);
 }
-}   // namespace ns_bnet_ConnectionInfo_SetServer_2
+}   // namespace ns_bnet_ConnectionInfo_SetServer_ServerInfo_Protocol_2

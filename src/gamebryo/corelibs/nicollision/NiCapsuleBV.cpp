@@ -1,4 +1,5 @@
 // Functions of gamebryo/corelibs/nicollision/NiCapsuleBV in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <new>
@@ -25,12 +26,12 @@ public:
 
 void MemoryManager_UpdateInitState(void* pool, int* initState);
 void* MemoryManager_Allocate(void* pool, size_t size, uint32_t alignment, bool aligned);
-PointPairObject* NiCapsuleBV_ctor_float_float_NiPoint3_NiPoint3(void* memory, float scaleA, float scaleB, const NiPoint3& offset, const NiPoint3& direction);
+PointPairObject* NiCapsuleBV_ctor_float(void* memory, float scaleA, float scaleB, const NiPoint3& offset, const NiPoint3& direction);
 
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern NiPoint3 NiPoint3_UNIT_X;
-extern NiPoint3 NiPoint3_ZERO_2;
+extern NiPoint3 NiPoint3_ZERO;
 
 // src: reasoned name (allocates and constructs the object with unit scales, then initialises it with the owner)
 PointPairObject* NiCapsuleBV_CreateFromStream(void* owner)
@@ -42,8 +43,8 @@ PointPairObject* NiCapsuleBV_CreateFromStream(void* owner)
     PointPairObject* object;
     if (memory) {
         NiPoint3 direction = NiPoint3_UNIT_X;
-        NiPoint3 offset = NiPoint3_ZERO_2;
-        object = NiCapsuleBV_ctor_float_float_NiPoint3_NiPoint3(memory, 1.0f, 1.0f, offset, direction);
+        NiPoint3 offset = NiPoint3_ZERO;
+        object = NiCapsuleBV_ctor_float(memory, 1.0f, 1.0f, offset, direction);
     } else {
         object = nullptr;
     }
@@ -55,7 +56,7 @@ PointPairObject* NiCapsuleBV_CreateFromStream(void* owner)
 // @f4 0x141becb20
 namespace ns_NiCapsuleBV_LoadBinary {
 uint64_t NiBoundingVolume_LoadBinary();
-uint64_t NiPoint3_LoadBinary_NiStream(uint64_t, uint64_t);
+uint64_t NiPoint3_LoadBinary(uint64_t, uint64_t);
 class DispatchInterface_49 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -79,8 +80,8 @@ uint64_t NiCapsuleBV_CalculateCapsule(uint64_t);
 uint64_t NiCapsuleBV_LoadBinary(uint64_t arg1, uint64_t arg2)
 {
     NiBoundingVolume_LoadBinary();
-    NiPoint3_LoadBinary_NiStream(arg1 + 0x8, arg2);
-    NiPoint3_LoadBinary_NiStream(arg1 + 0x14, arg2);
+    NiPoint3_LoadBinary(arg1 + 0x8, arg2);
+    NiPoint3_LoadBinary(arg1 + 0x14, arg2);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg2 + 0x398);
     const uint64_t callResult4 = reinterpret_cast<DispatchInterface_49*>(value4)->Invoke(arg1 + 0x20, 4);
     *reinterpret_cast<uint64_t*>(value4 + 0x8) = (*reinterpret_cast<const uint64_t*>(value4 + 0x8) + callResult4);
@@ -123,7 +124,7 @@ struct NiCapsuleBV {
 };
 
 extern "C" void NiBoundingVolume_SaveBinary(NiCapsuleBV* apSelf, SaveWriter* apWriter);
-extern "C" void NiPoint3_SaveBinary_NiStream(float* apVector, SaveWriter* apWriter);
+extern "C" void NiPoint3_SaveBinary(float* apVector, SaveWriter* apWriter);
 
 inline void SaveWriter_Write(SaveWriter* apWriter, const void* apData, uint32_t aSize)
 {
@@ -136,12 +137,94 @@ inline void SaveWriter_Write(SaveWriter* apWriter, const void* apData, uint32_t 
 void NiCapsuleBV_Save(NiCapsuleBV* self, SaveWriter* apWriter)
 {
     NiBoundingVolume_SaveBinary(self, apWriter);
-    NiPoint3_SaveBinary_NiStream(self->vector1, apWriter);
-    NiPoint3_SaveBinary_NiStream(self->vector2, apWriter);
+    NiPoint3_SaveBinary(self->vector1, apWriter);
+    NiPoint3_SaveBinary(self->vector2, apWriter);
     SaveWriter_Write(apWriter, &self->value20, 4);
     SaveWriter_Write(apWriter, &self->value3c, 4);
 }
 }   // namespace ns_NiCapsuleBV_SaveBinary
+
+// @f4 0x141becd00
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_NiCapsuleBV_UpdateWorldData {
+#define NIPOINT3_SPECIAL_MEMBERS
+
+class NiMatrix3 {
+public:
+    float m_pEntry[3][4];
+};
+
+static inline NiPoint3 operator*(const NiPoint3& kPt, const NiMatrix3& kMat) {
+    return NiPoint3(
+        kMat.m_pEntry[0][0] * kPt.x + kMat.m_pEntry[1][0] * kPt.y + kMat.m_pEntry[2][0] * kPt.z,
+        kMat.m_pEntry[0][1] * kPt.x + kMat.m_pEntry[1][1] * kPt.y + kMat.m_pEntry[2][1] * kPt.z,
+        kMat.m_pEntry[0][2] * kPt.x + kMat.m_pEntry[1][2] * kPt.y + kMat.m_pEntry[2][2] * kPt.z);
+}
+
+class NiTransform {
+public:
+    NiMatrix3 m_Rotate;
+    NiPoint3 m_Translate;
+    float m_fScale;
+};
+
+class NiBoundingVolume {
+public:
+    virtual ~NiBoundingVolume();
+};
+
+class NiCapsule {
+public:
+    NiPoint3 m_kOrigin;
+    NiPoint3 m_kDirection;
+    float m_fRadius;
+};
+
+class NiCapsuleBV : public NiBoundingVolume {
+public:
+    // src: PC_PDB_2019 0x141becd00
+    virtual void UpdateWorldData(const NiBoundingVolume& kModelABV, const NiTransform& kWorld);
+
+protected:
+    void CalculateCapsule();
+
+public:
+    NiPoint3 m_kCenter;
+    NiPoint3 m_kAxis;
+    float m_fExtent;
+    NiCapsule m_kCapsule;
+};
+
+// src: PC_PDB_2019 0x141becd00
+void NiCapsuleBV::UpdateWorldData(const NiBoundingVolume& kModelABV, const NiTransform& kWorld) {
+    const NiCapsuleBV* pkModel = static_cast<const NiCapsuleBV*>(&kModelABV);
+
+    const NiPoint3& kModelAxis = pkModel->m_kAxis;
+
+    NiPoint3 kCenter = pkModel->m_kCenter * kWorld.m_Rotate;
+    m_kCenter.x = kCenter.x;
+    m_kCenter.y = kCenter.y;
+    m_kCenter.z = kCenter.z;
+    float fScale = kWorld.m_fScale;
+    kCenter.x *= fScale;
+    kCenter.y *= fScale;
+    kCenter.z *= fScale;
+    m_kCenter.x = kCenter.x;
+    m_kCenter.y = kCenter.y;
+    m_kCenter.z = kCenter.z;
+    m_kCenter.x = kCenter.x + kWorld.m_Translate.x;
+    m_kCenter.y = kCenter.y + kWorld.m_Translate.y;
+    m_kCenter.z = kCenter.z + kWorld.m_Translate.z;
+
+    m_kAxis = kModelAxis * kWorld.m_Rotate;
+
+    m_fExtent = pkModel->m_fExtent * kWorld.m_fScale;
+    m_kCapsule.m_fRadius = pkModel->m_kCapsule.m_fRadius * kWorld.m_fScale;
+
+    CalculateCapsule();
+}
+}   // namespace ns_NiCapsuleBV_UpdateWorldData
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x141bece80
 namespace ns_NiCapsuleBV_Copy {
@@ -199,7 +282,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 
 void* MemoryManager_Allocate(void*, int, int, int);
 void MemoryManager_UpdateInitState(void*, void*);
-void NiCapsuleBV_ctor_NiCapsuleBV(void*, void*);
+void NiCapsuleBV_ctor(void*, void*);
 
 void NiCapsuleBV_Clone(void* object)
 {
@@ -208,7 +291,7 @@ void NiCapsuleBV_Clone(void* object)
     }
     void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 64, 0, 0);
     if (result != 0) {
-        NiCapsuleBV_ctor_NiCapsuleBV(result, object);
+        NiCapsuleBV_ctor(result, object);
     }
 }
 }   // namespace ns_NiCapsuleBV_Clone
@@ -281,88 +364,15 @@ bool NiCapsuleBV_operator_ne(Object* object)
 }
 }   // namespace ns_NiCapsuleBV_operator_ne
 
-// @f4 0x141bed720
-namespace ns_NiCapsuleBV_CapsuleCapsuleFindIntersect {
-class NiBoundingVolume
-{
-public:
-    char pad[8];
-};
-
-class NiCapsuleBV
-{
-public:
-    // src: PC_PDB_2019 0x141bed720
-    static bool CapsuleCapsuleFindIntersect(float fTime,
-                                           const NiBoundingVolume& kABV0, const NiPoint3& kV0,
-                                           const NiBoundingVolume& kABV1, const NiPoint3& kV1,
-                                           float& fIntrTime, NiPoint3& kIntrPt, bool bCalcNormals,
-                                           NiPoint3& kNormal0, NiPoint3& kNormal1);
-};
-
-class NiIntersectorStorage
-{
-public:
-    char data[0x60];
-};
-
-extern "C" {
-void NiCapsuleCapsuleIntersector_ctor(void* pThis, const NiBoundingVolume& cap0, const NiBoundingVolume& cap1,
-                   float fTime, float tolerance0, float tolerance1, int maxIterations);
-void NiIntersector_Find(void* pThis, const NiPoint3& v0, const NiPoint3& v1);
-float NiIntersector_GetContactTime(void* pThis);
-int NiIntersector_GetIntersectionType(void* pThis);
-const NiPoint3* NiIntersector_GetContactPoint(void* pThis);
-const NiPoint3* NiIntersector_GetContactNormal(void* pThis);
-void NiIntersector_dtor(void* pThis);
-}
-
-// src: PC_PDB_2019 0x141bed720
-bool NiCapsuleBV::CapsuleCapsuleFindIntersect(float fTime,
-                                             const NiBoundingVolume& kABV0, const NiPoint3& kV0,
-                                             const NiBoundingVolume& kABV1, const NiPoint3& kV1,
-                                             float& fIntrTime, NiPoint3& kIntrPt, bool bCalcNormals,
-                                             NiPoint3& kNormal0, NiPoint3& kNormal1)
-{
-    NiIntersectorStorage intersector;
-    NiCapsuleCapsuleIntersector_ctor(&intersector, kABV0, kABV1, fTime, 0.001f, 0.0001f, 32);
-    NiIntersector_Find(&intersector, kV0, kV1);
-    fIntrTime = NiIntersector_GetContactTime(&intersector);
-    bool found;
-    if (NiIntersector_GetIntersectionType(&intersector) == 3 || NiIntersector_GetIntersectionType(&intersector) == 2)
-    {
-        const NiPoint3* contactPoint = NiIntersector_GetContactPoint(&intersector);
-        kIntrPt = *contactPoint;
-        if (bCalcNormals)
-        {
-            const NiPoint3& normal = *NiIntersector_GetContactNormal(&intersector);
-            kNormal0.x = normal.x;
-            const float x = kNormal0.x;
-            kNormal0.y = normal.y;
-            const float z = normal.z;
-            const float y = kNormal0.y;
-            kNormal0.z = z;
-            NiPoint3 negated = { -x, -y, -z };
-            kNormal1 = negated;
-        }
-        found = true;
-    }
-    else
-        found = false;
-    NiIntersector_dtor(&intersector);
-    return found;
-}
-}   // namespace ns_NiCapsuleBV_CapsuleCapsuleFindIntersect
-
 // @f4 0x141bedfa0
-namespace ns_NiCapsuleBV_ctor_NiCapsuleBV {
-extern float NiPoint3_ZERO_2;
+namespace ns_NiCapsuleBV_ctor {
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
-struct Pt_141bedfa0
+struct LocalPt
 {
-    Pt_141bedfa0() : x(NiPoint3_ZERO_2), y(NiPoint3_ZERO_y), z(NiPoint3_ZERO_z) {}
+    LocalPt() : x(NiPoint3_ZERO), y(NiPoint3_ZERO_y), z(NiPoint3_ZERO_z) {}
     float x, y, z;
 };
 
@@ -374,8 +384,8 @@ public:
     void CalculateCapsule();
 
     uint32_t f08, f0c, f10, f14, f18, f1c, f20;
-    Pt_141bedfa0 a;
-    Pt_141bedfa0 b;
+    LocalPt a;
+    LocalPt b;
     uint32_t f3c;
 };
 
@@ -393,7 +403,7 @@ NiCapsuleBV::NiCapsuleBV(const NiCapsuleBV& other)
     f3c = other.f3c;
     this->CalculateCapsule();
 }
-}   // namespace ns_NiCapsuleBV_ctor_NiCapsuleBV
+}   // namespace ns_NiCapsuleBV_ctor
 
 // @f4 0x141bee290
 namespace ns_NiCapsuleBV_scalar_deleting_dtor {
@@ -508,10 +518,10 @@ struct CapsulePoint3 {
 
 class NiCapsuleBV;
 class NiCapsuleBVView;
-extern CapsulePoint3 NiPoint3_ZERO_2;   // NiPoint3::ZERO
+extern CapsulePoint3 NiPoint3_ZERO;   // NiPoint3::ZERO
 extern CapsulePoint3 NiPoint3_UNIT_X;   // the default axis
 extern float real_3f800000;           // 1.0
-NiCapsuleBV* NiCapsuleBV_ctor_float_float_NiPoint3_NiPoint3(void* memory, float radius, float extent, CapsulePoint3 center, CapsulePoint3 axis);  // the constructor; returns it
+NiCapsuleBV* NiCapsuleBV_ctor_float(void* memory, float radius, float extent, CapsulePoint3 center, CapsulePoint3 axis);  // the constructor; returns it
 
 // src: RTTI (slot 6 of NiCapsuleBV's vtable) and Gamebryo (Create): a new unit capsule on the engine heap (radius
 // and extent 1, centered at the origin on the default axis).
@@ -522,7 +532,7 @@ NiCapsuleBV* Create(NiCapsuleBVView* volume)
     }
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x40, 0, false);
     if (memory) {
-        return NiCapsuleBV_ctor_float_float_NiPoint3_NiPoint3(memory, real_3f800000, real_3f800000, NiPoint3_ZERO_2, NiPoint3_UNIT_X);
+        return NiCapsuleBV_ctor_float(memory, real_3f800000, real_3f800000, NiPoint3_ZERO, NiPoint3_UNIT_X);
     }
     return 0;
 }

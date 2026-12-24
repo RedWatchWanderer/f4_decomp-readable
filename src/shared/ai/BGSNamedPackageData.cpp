@@ -289,7 +289,7 @@ namespace ns_BGSPackageDataList_MoveTowardEnd {
 
 class IPackageData;
 
-class BGSPackageDataList_1406a75d0
+class LocalBGSPackageDataList
 {
 public:
     IPackageData** pDataA;   // +0x00
@@ -330,7 +330,7 @@ public:
 };
 
 // BGSPackageDataList::MoveTowardEnd
-bool BGSPackageDataList_1406a75d0::BGSPackageDataList_MoveTowardEnd(const IPackageData* apData)
+bool LocalBGSPackageDataList::BGSPackageDataList_MoveTowardEnd(const IPackageData* apData)
 {
     unsigned int uiIndex = GetIndex(apData);
     if (uiIndex == 0xFFFFFFFF || uiIndex + 1 >= uiDataSize) {
@@ -746,11 +746,11 @@ struct LoadedObjectName {
 };
 
 uint32_t BGSLoadGameBuffer_LoadVariableSizedValue(void* stream) throw();                                                  // reads a count
-void BSFixedString_ctor_void(LoadedObjectName* name) throw();                                           // BSFixedString's constructor
+void BSFixedString_ctor(LoadedObjectName* name) throw();                                           // BSFixedString's constructor
 void BGSLoadGameBuffer_LoadDataEndian(void* stream, void* data, uint32_t size, uint32_t count) throw();          // reads raw data
 void BGSLoadGameBuffer_LoadStringA_BSFixedString(void* stream, LoadedObjectName* name) throw();                              // reads a name
-FactoryRegistry* BSTSingletonImplicit_QInstance_BGSNamedPackageData() throw();                                                      // the factory registry
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, const char* key, uint32_t seed) throw();                   // hashes a pooled name
+FactoryRegistry* BSTSingletonImplicit_QInstance_IPackageData() throw();                                                      // the factory registry
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const char* key, uint32_t seed) throw();                   // hashes a pooled name
 void BGSPackageDataList_Add(LoadedObjectOwner* owner, LoadedObject* object, uint8_t type) throw();      // adds an object
 void BSFixedString_dtor(LoadedObjectName* name) throw();                                            // BSFixedString's destructor
 
@@ -758,7 +758,7 @@ void BSFixedString_dtor(LoadedObjectName* name) throw();                        
 inline FactoryEntry* FactoryFind(FactoryRegistry* registry, const LoadedObjectName& key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key.data, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, key.data, 0);
     FactoryEntry* result = NULL;
     if (registry->entries) {
         FactoryEntry* entry = &registry->entries[hash & (registry->capacity - 1)];
@@ -785,12 +785,12 @@ void BGSPackageDataList_LoadGame(LoadedObjectOwner* owner, void* stream)
         size_t remaining = count;
         do {
             LoadedObjectName name;
-            BSFixedString_ctor_void(&name);
+            BSFixedString_ctor(&name);
             uint8_t type;
             BGSLoadGameBuffer_LoadDataEndian(stream, &type, 1, 1);
             BGSLoadGameBuffer_LoadStringA_BSFixedString(stream, &name);
             LoadedObject* object = NULL;
-            FactoryEntry* entry = FactoryFind(BSTSingletonImplicit_QInstance_BGSNamedPackageData(), name);
+            FactoryEntry* entry = FactoryFind(BSTSingletonImplicit_QInstance_IPackageData(), name);
             if (entry && entry->factory) {
                 object = entry->factory->Create();
             }
@@ -1254,7 +1254,7 @@ struct Registry
     BSFixedString& BGSPackageDataNameMap_SetName(uint8_t key, const char* name);
 };
 
-uint32_t BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAllocator_Add_void(EntryArray<Entry>* list);
+uint32_t BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAllocator_Add_BGSNamedPackageData_2(EntryArray<Entry>* list);
 
 // Finds (or adds) the entry for key and assigns its name.
 BSFixedString& Registry::BGSPackageDataNameMap_SetName(uint8_t key, const char* name)
@@ -1262,7 +1262,7 @@ BSFixedString& Registry::BGSPackageDataNameMap_SetName(uint8_t key, const char* 
     uint32_t index = entries.Find(key);
     if (index == 0xffffffff)
     {
-        index = BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAllocator_Add_void(&entries);
+        index = BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAllocator_Add_BGSNamedPackageData_2(&entries);
         entries[index].key = key;
     }
     return entries[index].name = name;
@@ -1270,13 +1270,13 @@ BSFixedString& Registry::BGSPackageDataNameMap_SetName(uint8_t key, const char* 
 }   // namespace ns_BGSPackageDataNameMap_SetName
 
 // @f4 0x1406a8340
-namespace ns_BSTArray_ConstructItems_u_int_u_int_BGSPackageDataNameMap_NameMapData {
+namespace ns_BSTArray_ConstructItems_BGSPackageDataNameMap {
 class BSFixedString;
-extern void BSFixedString_ctor_BSFixedString(BSFixedString* destination, const BSFixedString& source) throw();
+extern void BSFixedString_ctor_2(BSFixedString* destination, const BSFixedString& source) throw();
 
 class BSFixedString {
 public:
-    BSFixedString(const BSFixedString& other) { BSFixedString_ctor_BSFixedString(this, other); }
+    BSFixedString(const BSFixedString& other) { BSFixedString_ctor_2(this, other); }
 private:
     const char* data;
 };
@@ -1306,10 +1306,10 @@ void BSTArray<T, Allocator>::ConstructItems(unsigned aiStartIndex, unsigned aiCo
 
 template void BSTArray<BGSPackageDataNameMap::NameMapData, BSTArrayHeapAllocator>::ConstructItems<const BGSPackageDataNameMap::NameMapData&>(
     unsigned, unsigned, const BGSPackageDataNameMap::NameMapData&);
-}   // namespace ns_BSTArray_ConstructItems_u_int_u_int_BGSPackageDataNameMap_NameMapData
+}   // namespace ns_BSTArray_ConstructItems_BGSPackageDataNameMap
 
 // @f4 0x1406a83a0
-namespace ns_Find_BGSNamedPackageData {
+namespace ns_Find_BGSPackageDataNameMap {
 struct SearchEntry
 {
     void* value;
@@ -1329,7 +1329,7 @@ struct SearchValue
     uint8_t key;
 };
 
-int Find_BGSNamedPackageData(SearchObject* object, SearchValue* target, uint32_t startIndex)
+int Find_BGSPackageDataNameMap(SearchObject* object, SearchValue* target, uint32_t startIndex)
 {
     uint32_t count = object->count;
     int result = -1;
@@ -1343,10 +1343,10 @@ int Find_BGSNamedPackageData(SearchObject* object, SearchValue* target, uint32_t
     }
     return result;
 }
-}   // namespace ns_Find_BGSNamedPackageData
+}   // namespace ns_Find_BGSPackageDataNameMap
 
 // @f4 0x1406a83f0
-namespace ns_BSTScatterTableKernel_GetAt_BGSNamedPackageData {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSNamedPackageData {
 // Hash lookup: walks one bucket chain of 24-byte entries and hands back the
 // value of the entry whose key matches.
 // src: reasoned name (hash bucket lookup)
@@ -1365,7 +1365,7 @@ struct HashTable {
     HashEntry* end;       // 0x10
 };
 
-bool BSTScatterTableKernel_GetAt_BGSNamedPackageData(HashTable* table, HashEntry* buckets, uint32_t hash, void** key, void** out)
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSNamedPackageData(HashTable* table, HashEntry* buckets, uint32_t hash, void** key, void** out)
 {
     HashEntry* found = 0;
     if (buckets != 0) {
@@ -1386,11 +1386,11 @@ bool BSTScatterTableKernel_GetAt_BGSNamedPackageData(HashTable* table, HashEntry
         *out = found->value;
     return ok;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSNamedPackageData
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSNamedPackageData
 
 // @f4 0x1406a8460
-namespace ns_BSTScatterTableBase_KillTable_void_BSFixedString_IBSTCreator_IPackageData_bool {
-// BSTScatterTableBase_KillTable_void_BSFixedString_IBSTCreator_IPackageData_bool: empties a scatter table keyed by fixed strings that keeps its entries in a fixed block inside the
+namespace ns_BSTScatterTableBase_KillTable_IPackageData {
+// BSTScatterTableBase_KillTable_IPackageData: empties a scatter table keyed by fixed strings that keeps its entries in a fixed block inside the
 // table: hands each entry in use (its key and value) to the callback, marks it free and destroys its key; when asked,
 // also lets go of the entry block. Every slot is free afterwards. The table is a private stand-in of BSTScatterTable
 // (field names after CommonLibF4 BSTHashMap.h); BSFixedString's destructor is bound by name.
@@ -1420,7 +1420,7 @@ public:
 
     typedef void (*EntryCallback)(BSFixedString* key, void** value);
 
-    void BSTScatterTableBase_KillTable_void_BSFixedString_IBSTCreator_IPackageData_bool(EntryCallback callback, bool release);
+    void BSTScatterTableBase_KillTable_IPackageData(EntryCallback callback, bool release);
 
     unsigned char unknown000[4];
     uint32_t capacity;
@@ -1430,7 +1430,7 @@ public:
     Entry* entries;
 };
 
-void ScatterTable::BSTScatterTableBase_KillTable_void_BSFixedString_IBSTCreator_IPackageData_bool(EntryCallback callback, bool release)
+void ScatterTable::BSTScatterTableBase_KillTable_IPackageData(EntryCallback callback, bool release)
 {
     if (entries)
     {
@@ -1459,7 +1459,7 @@ void ScatterTable::BSTScatterTableBase_KillTable_void_BSFixedString_IBSTCreator_
     freeCount = capacity;
     freeIndex = capacity;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_void_BSFixedString_IBSTCreator_IPackageData_bool
+}   // namespace ns_BSTScatterTableBase_KillTable_IPackageData
 
 // @f4 0x1406a8500
 namespace ns_BSScrapArray_IPackageData_ctor {
@@ -1522,8 +1522,8 @@ IPackageDataPtrScrapBSTArray* IPackageDataPtrScrapBSTArray::BSTArray(uint32_t co
 }   // namespace ns_BSTArray_IPackageData_BSScrapArrayAllocator_ctor
 
 // @f4 0x1406a8710
-namespace ns_BGSPackageDataNameMap_NameMapData_ctor_BGSPackageDataNameMap_NameMapData {
-extern "C" void BSFixedString_ctor_BSFixedString(void* self, const void* other);
+namespace ns_BGSPackageDataNameMap_NameMapData_ctor_BGSNamedPackageData {
+extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
 struct BSFixedString {
     void* data;
@@ -1531,38 +1531,38 @@ struct BSFixedString {
     uint8_t unk09;
 };
 
-extern "C" BSFixedString* BGSPackageDataNameMap_NameMapData_ctor_BGSPackageDataNameMap_NameMapData(BSFixedString* self, const BSFixedString* other)
+extern "C" BSFixedString* BGSPackageDataNameMap_NameMapData_ctor_BGSNamedPackageData(BSFixedString* self, const BSFixedString* other)
 {
-    BSFixedString_ctor_BSFixedString(self, other);
+    BSFixedString_ctor_2(self, other);
     self->unk08 = other->unk08;
     self->unk09 = other->unk09;
     return self;
 }
-}   // namespace ns_BGSPackageDataNameMap_NameMapData_ctor_BGSPackageDataNameMap_NameMapData
+}   // namespace ns_BGSPackageDataNameMap_NameMapData_ctor_BGSNamedPackageData
 
 // @f4 0x1406a8750
-namespace ns_BGSPackageDataNameMap_NameMapData_ctor_void {
-struct BGSPackageDataNameMap_NameMapData_ctor_void_Object;
-void BSFixedString_ctor_void(BGSPackageDataNameMap_NameMapData_ctor_void_Object* object);
+namespace ns_BGSPackageDataNameMap_NameMapData_ctor_BGSNamedPackageData_2 {
+struct BGSPackageDataNameMap_NameMapData_ctor_BGSNamedPackageData_2_Object;
+void BSFixedString_ctor(BGSPackageDataNameMap_NameMapData_ctor_BGSNamedPackageData_2_Object* object);
 
 // Reasoned: constructor; after the base part, sets the two bytes at 0x08 (0xff, 0x01).
-struct BGSPackageDataNameMap_NameMapData_ctor_void_Object
+struct BGSPackageDataNameMap_NameMapData_ctor_BGSNamedPackageData_2_Object
 {
-    BGSPackageDataNameMap_NameMapData_ctor_void_Object* BGSPackageDataNameMap_NameMapData_ctor_void();
+    BGSPackageDataNameMap_NameMapData_ctor_BGSNamedPackageData_2_Object* BGSPackageDataNameMap_NameMapData_ctor_BGSNamedPackageData_2();
 
     uint64_t unk00;
     uint8_t  low;  // 0x08
     uint8_t  high; // 0x09
 };
 
-BGSPackageDataNameMap_NameMapData_ctor_void_Object* BGSPackageDataNameMap_NameMapData_ctor_void_Object::BGSPackageDataNameMap_NameMapData_ctor_void()
+BGSPackageDataNameMap_NameMapData_ctor_BGSNamedPackageData_2_Object* BGSPackageDataNameMap_NameMapData_ctor_BGSNamedPackageData_2_Object::BGSPackageDataNameMap_NameMapData_ctor_BGSNamedPackageData_2()
 {
-    BSFixedString_ctor_void(this);
+    BSFixedString_ctor(this);
     low = 0xff;
     high = 1;
     return this;
 }
-}   // namespace ns_BGSPackageDataNameMap_NameMapData_ctor_void
+}   // namespace ns_BGSPackageDataNameMap_NameMapData_ctor_BGSNamedPackageData_2
 
 // @f4 0x1406a8770
 namespace ns_BSScrapArray_IPackageData_dtor {
@@ -1620,7 +1620,7 @@ void AllocatorArray::BSTArray_IPackageData_BSScrapArrayAllocator_dtor()
 }   // namespace ns_BSTArray_IPackageData_BSScrapArrayAllocator_dtor
 
 // @f4 0x1406a8830
-namespace ns_BSTScatterTableBase_dtor_BGSNamedPackageData {
+namespace ns_BSTScatterTableBase_dtor_IPackageData {
 class BSFixedString {
 public:
     ~BSFixedString();
@@ -1634,10 +1634,10 @@ struct NamedEntry {
     NamedEntry* next;
 };
 
-void BSTScatterTableKernel_NoOpFunctor_BSFixedString_IBSTCreator_IPackageData(NamedEntry* entry, uint64_t* value);
+void BSTScatterTableKernel_NoOpFunctor_IPackageData(NamedEntry* entry, uint64_t* value);
 
 struct NamedTable {
-    void BSTScatterTableBase_dtor_BGSNamedPackageData();
+    void BSTScatterTableBase_dtor_IPackageData();
 
     uint32_t unk00;
     uint32_t capacity;
@@ -1648,14 +1648,14 @@ struct NamedTable {
 };
 
 // Destroys every used entry and resets the table.
-void NamedTable::BSTScatterTableBase_dtor_BGSNamedPackageData() {
+void NamedTable::BSTScatterTableBase_dtor_IPackageData() {
     NamedEntry* entry = entries;
     if (entry) {
         uint32_t remaining = capacity;
         while (remaining) {
             --remaining;
             if (entry->next) {
-                BSTScatterTableKernel_NoOpFunctor_BSFixedString_IBSTCreator_IPackageData(entry, &entry->value);
+                BSTScatterTableKernel_NoOpFunctor_IPackageData(entry, &entry->value);
                 entry->next = 0;
                 entry->key.~BSFixedString();
             }
@@ -1671,17 +1671,17 @@ void NamedTable::BSTScatterTableBase_dtor_BGSNamedPackageData() {
         freeIndex = 0;
     }
 }
-}   // namespace ns_BSTScatterTableBase_dtor_BGSNamedPackageData
+}   // namespace ns_BSTScatterTableBase_dtor_IPackageData
 
 // @f4 0x1406a89d0
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSNamedPackageData {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_IPackageData {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*, int);
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_BGSNamedPackageData(void* apArg1, int apArg2)
+void* BSTScatterTableEntry_scalar_deleting_dtor_IPackageData(void* apArg1, int apArg2)
 {
     *(void**)((char*)apArg1 + 0x10) = 0;
     BSFixedString_dtor(apArg1, apArg2);
@@ -1695,7 +1695,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSNamedPackageData(void* apArg1
     }
     return apArg1;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSNamedPackageData
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_IPackageData
 
 // @f4 0x1406a8a30
 namespace ns_BGSPackageDataNameMap_NameMapData_scalar_deleting_dtor {
@@ -1761,12 +1761,12 @@ uint32_t BSTArray_IPackageData_BSScrapArrayAllocator_Add(ScrapPointerArray* arra
 }   // namespace ns_BSTArray_IPackageData_BSScrapArrayAllocator_Add
 
 // @f4 0x1406a8af0
-namespace ns_BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAllocator_Add_BGSPackageDataNameMap_NameMapData {
+namespace ns_BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAllocator_Add_BGSNamedPackageData {
 extern void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
 extern void* BSTArrayBase_IAllocatorFunctor_vftable;
 
 extern "C" uint32_t BSTArrayBase_AddUninitialized(void* a1, void* a2, uint32_t a3, uint32_t a4);
-extern "C" void BSFixedString_ctor_BSFixedString(void* a1, const void* a2);
+extern "C" void BSFixedString_ctor_2(void* a1, const void* a2);
 
 struct Functor {
     void* vftable;
@@ -1785,10 +1785,10 @@ struct Obj {
     Elem* m_o0;
     uint32_t m_o8;
 
-    uint32_t BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAllocator_Add_BGSPackageDataNameMap_NameMapData(const Elem* src);
+    uint32_t BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAllocator_Add_BGSNamedPackageData(const Elem* src);
 };
 
-uint32_t Obj::BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAllocator_Add_BGSPackageDataNameMap_NameMapData(const Elem* src) {
+uint32_t Obj::BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAllocator_Add_BGSNamedPackageData(const Elem* src) {
     uint32_t idx;
     {
         Functor f(this);
@@ -1797,17 +1797,17 @@ uint32_t Obj::BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAllocator_A
     if (idx != 0xFFFFFFFF) {
         Elem* dst = reinterpret_cast<Elem*>(reinterpret_cast<char*>(m_o0) + (static_cast<uint64_t>(idx) << 4));
         if (dst) {
-            BSFixedString_ctor_BSFixedString(dst, src);
+            BSFixedString_ctor_2(dst, src);
             dst->m_o8 = src->m_o8;
             dst->m_o9 = src->m_o9;
         }
     }
     return idx;
 }
-}   // namespace ns_BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAllocator_Add_BGSPackageDataNameMap_NameMapData
+}   // namespace ns_BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAllocator_Add_BGSNamedPackageData
 
 // @f4 0x1406a8ba0
-namespace ns_BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAllocator_Add_void {
+namespace ns_BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAllocator_Add_BGSNamedPackageData_2 {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -1840,10 +1840,10 @@ class Unknown_Array : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
     // Adds a default entry and returns its index.
     // src: PC_PDB_2019 0x1406a8ba0 (BSTArray<BGSPackageDataNameMap::NameMapData,BSTArrayHeapAllocator>::Add)
-    uint32_t BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAllocator_Add_void();
+    uint32_t BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAllocator_Add_BGSNamedPackageData_2();
 };
 
-uint32_t Unknown_Array::BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAllocator_Add_void()
+uint32_t Unknown_Array::BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAllocator_Add_BGSNamedPackageData_2()
 {
     Unknown_Functor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
@@ -1855,7 +1855,7 @@ uint32_t Unknown_Array::BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapA
     }
     return index;
 }
-}   // namespace ns_BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAllocator_Add_void
+}   // namespace ns_BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAllocator_Add_BGSNamedPackageData_2
 
 // @f4 0x1406a8c30
 namespace ns_BSTArray_IPackageData_BSScrapArrayAllocator_AddUninitialized {
@@ -1877,7 +1877,7 @@ uint32_t IPackageDataPtrArrayScrap::AddUninitialized()
 }   // namespace ns_BSTArray_IPackageData_BSScrapArrayAllocator_AddUninitialized
 
 // @f4 0x1406a8c70
-namespace ns_BSTArray_AddUninitialized_BGSNamedPackageData {
+namespace ns_BSTArray_AddUninitialized_BGSPackageDataNameMap {
 struct BGSPackageDataNameMap_NameMapData;  // BGSPackageDataNameMap::NameMapData
 
 // BSTArray<BGSPackageDataNameMap::NameMapData, BSTArrayHeapAllocator>
@@ -1892,7 +1892,7 @@ uint32_t BGSPackageDataNameMap_NameMapDataArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BGSPackageDataNameMap::NameMapData) */);
 }
-}   // namespace ns_BSTArray_AddUninitialized_BGSNamedPackageData
+}   // namespace ns_BSTArray_AddUninitialized_BGSPackageDataNameMap
 
 // @f4 0x1406a8cb0
 namespace ns_BSTArray_IPackageData_BSScrapArrayAllocator_Clear {
@@ -1955,9 +1955,9 @@ void BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAllocator_Clear(Arr*
 }   // namespace ns_BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAllocator_Clear
 
 // @f4 0x1406a8d50
-namespace ns_BSTArray_ConstructDefaultItems_BGSNamedPackageData {
+namespace ns_BSTArray_ConstructDefaultItems_BGSPackageDataNameMap {
 class BSFixedString { const void* entry; };
-extern void BSFixedString_ctor_void(BSFixedString* string) throw();
+extern void BSFixedString_ctor(BSFixedString* string) throw();
 
 class BGSPackageDataNameMap {
 public:
@@ -1967,7 +1967,7 @@ public:
         bool enabled;
 
         NameMapData() {
-            BSFixedString_ctor_void(&name);
+            BSFixedString_ctor(&name);
             index = 0xff;
             enabled = true;
         }
@@ -1988,7 +1988,7 @@ void BSTArray<BGSPackageDataNameMap::NameMapData, BSTArrayHeapAllocator>::Constr
     for (unsigned int i = 0; i < aiCount; ++i, ++next)
         new (next) Element;
 }
-}   // namespace ns_BSTArray_ConstructDefaultItems_BGSNamedPackageData
+}   // namespace ns_BSTArray_ConstructDefaultItems_BGSPackageDataNameMap
 
 // @f4 0x1406a8da0
 namespace ns_BSTCreateFactoryManager_BSFixedString_IPackageData_256_Create {
@@ -2002,14 +2002,14 @@ public:
     virtual void* Create();
 };
 
-FactoryManager* BSTSingletonImplicit_QInstance_BGSNamedPackageData();
-FactoryCreator* BSTFactoryManager_GetFactory_BGSNamedPackageData(FactoryManager* manager, const BSFixedString& name);
+FactoryManager* BSTSingletonImplicit_QInstance_IPackageData();
+FactoryCreator* BSTFactoryManager_GetFactory_IPackageData(FactoryManager* manager, const BSFixedString& name);
 
 // src: reasoned name (singleton creator table lookup by name, then the creator's Create slot)
 void* CreateByName(const BSFixedString& name)
 {
     void* result = 0;
-    FactoryCreator* creator = BSTFactoryManager_GetFactory_BGSNamedPackageData(BSTSingletonImplicit_QInstance_BGSNamedPackageData(), name);
+    FactoryCreator* creator = BSTFactoryManager_GetFactory_IPackageData(BSTSingletonImplicit_QInstance_IPackageData(), name);
     if (creator)
         result = creator->Create();
     return result;
@@ -2017,7 +2017,7 @@ void* CreateByName(const BSFixedString& name)
 }   // namespace ns_BSTCreateFactoryManager_BSFixedString_IPackageData_256_Create
 
 // @f4 0x1406a8e10
-namespace ns_BSTArray_DestructItems_BGSNamedPackageData {
+namespace ns_BSTArray_DestructItems_BGSPackageDataNameMap {
 void BSFixedString_dtor(void* entry);
 
 struct Entry
@@ -2031,7 +2031,7 @@ struct Owner
     Entry* entries;
 };
 
-void BSTArray_DestructItems_BGSNamedPackageData(Owner* owner, uint32_t index, uint32_t count)
+void BSTArray_DestructItems_BGSPackageDataNameMap(Owner* owner, uint32_t index, uint32_t count)
 {
     Entry* entry = &owner->entries[index];
     for (uint32_t i = 0; i < count; ++i)
@@ -2040,10 +2040,10 @@ void BSTArray_DestructItems_BGSNamedPackageData(Owner* owner, uint32_t index, ui
         ++entry;
     }
 }
-}   // namespace ns_BSTArray_DestructItems_BGSNamedPackageData
+}   // namespace ns_BSTArray_DestructItems_BGSPackageDataNameMap
 
 // @f4 0x1406a8e70
-namespace ns_BSTScatterTableKernel_GetAt_BGSNamedPackageData_2 {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSNamedPackageData_2 {
 // One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
 struct ScatterEntry24 {
     uint64_t key;          // 00
@@ -2067,7 +2067,7 @@ inline ScatterEntry24* SlotFor(const ScatterTable24* table, ScatterEntry24* entr
 }
 
 // src: reasoned name. Looks up key in the chain for hash; returns its entry, or NULL.
-ScatterEntry24* BSTScatterTableKernel_GetAt_BGSNamedPackageData_2(ScatterTable24* table, ScatterEntry24* entries, uint32_t hash, const uint64_t* key)
+ScatterEntry24* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSNamedPackageData_2(ScatterTable24* table, ScatterEntry24* entries, uint32_t hash, const uint64_t* key)
 {
     ScatterEntry24* result = NULL;
     if (entries) {
@@ -2084,22 +2084,22 @@ ScatterEntry24* BSTScatterTableKernel_GetAt_BGSNamedPackageData_2(ScatterTable24
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSNamedPackageData_2
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSNamedPackageData_2
 
 // @f4 0x1406a8ed0
-namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_IBSTCreator_IPackageData {
-// BSTScatterTableBase_GetAtImpl_BSFixedString_IBSTCreator_IPackageData: looks a 64-bit key up in a scatter table that keeps its entries in a fixed block inside the table;
+namespace ns_BSTScatterTableBase_GetAtImpl_IPackageData {
+// BSTScatterTableBase_GetAtImpl_IPackageData: looks a 64-bit key up in a scatter table that keeps its entries in a fixed block inside the table;
 // when it is there, copies its value out. Returns whether it was found.
 
 typedef unsigned int uint32_t;
 typedef unsigned long long uint64_t;
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);  // the engine's hash of a 64-bit key
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);  // the engine's hash of a 64-bit key
 
 inline uint32_t HashKey(const uint64_t& key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, key, 0);
     return hash;
 }
 
@@ -2115,7 +2115,7 @@ public:
         Entry* next;
     };
 
-    bool BSTScatterTableBase_GetAtImpl_BSFixedString_IBSTCreator_IPackageData(const uint64_t& key, uint64_t& value) const;
+    bool BSTScatterTableBase_GetAtImpl_IPackageData(const uint64_t& key, uint64_t& value) const;
 
     unsigned char unknown000[4];
     uint32_t capacity;
@@ -2126,7 +2126,7 @@ public:
     Entry* entries;
 };
 
-bool ScatterTable::BSTScatterTableBase_GetAtImpl_BSFixedString_IBSTCreator_IPackageData(const uint64_t& key, uint64_t& value) const
+bool ScatterTable::BSTScatterTableBase_GetAtImpl_IPackageData(const uint64_t& key, uint64_t& value) const
 {
     uint32_t hash = HashKey(key);
     Entry* result = 0;
@@ -2152,11 +2152,11 @@ bool ScatterTable::BSTScatterTableBase_GetAtImpl_BSFixedString_IBSTCreator_IPack
         value = result->value;
     return found;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_IBSTCreator_IPackageData
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_IPackageData
 
 // @f4 0x1406a8f70
-namespace ns_BSTFactoryManager_GetFactory_BGSNamedPackageData {
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
+namespace ns_BSTFactoryManager_GetFactory_IPackageData {
+extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
 struct Entry { uint64_t key; void* value; Entry* next; };
 
@@ -2171,7 +2171,7 @@ struct Table {
     __forceinline Entry* find(const uint64_t& key)
     {
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key, 0);
+        BSCRC32_GenerateCRC_uint64(&hash, key, 0);
         Entry* result = 0;
         if (entries) {
             Entry* e = &entries[hash & (capacity - 1)];
@@ -2200,7 +2200,7 @@ void* ScatterTableFindValue(Owner* table, const uint64_t& key)
         value = e->value;
     return value;
 }
-}   // namespace ns_BSTFactoryManager_GetFactory_BGSNamedPackageData
+}   // namespace ns_BSTFactoryManager_GetFactory_IPackageData
 
 // @f4 0x1406a9030
 namespace ns_BSTArray_IPackageData_BSScrapArrayAllocator_InitialReserve {
@@ -2216,7 +2216,7 @@ void BSTArray_IPackageData_BSScrapArrayAllocator_InitialReserve(void* self, uint
 }   // namespace ns_BSTArray_IPackageData_BSScrapArrayAllocator_InitialReserve
 
 // @f4 0x1406a9070
-namespace ns_BSTArray_MoveItems_BGSNamedPackageData {
+namespace ns_BSTArray_MoveItems_BGSPackageDataNameMap {
 struct BGSPackageDataNameMap_NameMapData;  // BGSPackageDataNameMap::NameMapData
 
 // BSTArray<BGSPackageDataNameMap::NameMapData, BSTArrayHeapAllocator>
@@ -2229,18 +2229,18 @@ void BGSPackageDataNameMap_NameMapDataArray::MoveItems(uint32_t destIndex, uint3
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 16  /* sizeof(BGSPackageDataNameMap::NameMapData) */);
 }
-}   // namespace ns_BSTArray_MoveItems_BGSNamedPackageData
+}   // namespace ns_BSTArray_MoveItems_BGSPackageDataNameMap
 
 // @f4 0x1406a90a0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedString_IBSTCreator_IPackageData {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_IPackageData {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_BSFixedString_IBSTCreator_IPackageData()
+void BSTScatterTableKernel_NoOpFunctor_IPackageData()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedString_IBSTCreator_IPackageData
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_IPackageData
 
 // @f4 0x1406a90b0
-namespace ns_BSTSingletonImplicit_QInstance_BGSNamedPackageData {
+namespace ns_BSTSingletonImplicit_QInstance_IPackageData {
 // src: PC_PDB_2019 0x1406a90b0
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<IPackageData>,64,BSTSingletonImplicit> >::QInstance
 
@@ -2268,7 +2268,7 @@ struct FactoryMapEntry
 };
 
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
-extern char BSTScatterTableKernel_deadbeef_146;
+extern char BSTScatterTableKernel_deadbeef_IPackageData;
 
 // src: PC_PDB_2019 (BSTFactoryManager: a BSTStaticHashMap<Key, const Creator*, N>, reduced)
 template <class Key, class Creator, int N, template <class> class Singleton>
@@ -2277,7 +2277,7 @@ class BSTFactoryManager
 public:
     typedef FactoryMapEntry<Key, Creator> Entry;
 
-    BSTFactoryManager() : uiCapacity(0), uiFree(0), uiGood(0), pSentinel((Entry*)&BSTScatterTableKernel_deadbeef_146), pEntries(0) {}
+    BSTFactoryManager() : uiCapacity(0), uiFree(0), uiGood(0), pSentinel((Entry*)&BSTScatterTableKernel_deadbeef_IPackageData), pEntries(0) {}
     ~BSTFactoryManager();
 
     uint64_t uiHashPad;                 // 00
@@ -2299,19 +2299,19 @@ public:
 
 typedef BSTFactoryManager<BSFixedString, IBSTCreator<IPackageData>, 256, BSTSingletonImplicit> FactoryInstance;
 
-extern unsigned int BSTSingletonImplicit_initBarrier_12;
-extern uint32_t BSTSingletonImplicit_local_static_guard_16;
-extern FactoryInstance BSTSingletonImplicit_instance_12;
-void atexit_BSTSingletonImplicit_instance_BGSNamedPackageData();
+extern unsigned int BSTSingletonImplicit_initBarrier_IPackageData;
+extern uint32_t BSTSingletonImplicit_local_static_guard_IPackageData;
+extern FactoryInstance BSTSingletonImplicit_instance_IPackageData;
+void atexit_BSTSingletonImplicit_instance_IPackageData();
 
 template <>
 FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
 {
     struct SpinCounter { unsigned int uiCount; };
-    unsigned int uiBarrier = BSTSingletonImplicit_initBarrier_12;
+    unsigned int uiBarrier = BSTSingletonImplicit_initBarrier_IPackageData;
     if (uiBarrier != 2)
     {
-        uiBarrier = (unsigned int)_InterlockedCompareExchange((long*)&BSTSingletonImplicit_initBarrier_12, 1, 0);
+        uiBarrier = (unsigned int)_InterlockedCompareExchange((long*)&BSTSingletonImplicit_initBarrier_IPackageData, 1, 0);
         if (uiBarrier == 1)
         {
             SpinCounter spin = { 0 };
@@ -2326,26 +2326,26 @@ FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
                 {
                     Sleep(1);
                 }
-                uiBarrier = BSTSingletonImplicit_initBarrier_12;
+                uiBarrier = BSTSingletonImplicit_initBarrier_IPackageData;
             } while (uiBarrier == 1);
         }
     }
 
-    if (!(BSTSingletonImplicit_local_static_guard_16 & 1))
+    if (!(BSTSingletonImplicit_local_static_guard_IPackageData & 1))
     {
-        BSTSingletonImplicit_local_static_guard_16 |= 1;
-        new (&BSTSingletonImplicit_instance_12) FactoryInstance;
-        atexit(atexit_BSTSingletonImplicit_instance_BGSNamedPackageData);
+        BSTSingletonImplicit_local_static_guard_IPackageData |= 1;
+        new (&BSTSingletonImplicit_instance_IPackageData) FactoryInstance;
+        atexit(atexit_BSTSingletonImplicit_instance_IPackageData);
     }
 
     if (uiBarrier == 0)
     {
         _mm_mfence();
-        BSTSingletonImplicit_initBarrier_12 = 2;
+        BSTSingletonImplicit_initBarrier_IPackageData = 2;
     }
-    return BSTSingletonImplicit_instance_12;
+    return BSTSingletonImplicit_instance_IPackageData;
 }
-}   // namespace ns_BSTSingletonImplicit_QInstance_BGSNamedPackageData
+}   // namespace ns_BSTSingletonImplicit_QInstance_IPackageData
 
 // @f4 0x1406a91e0
 namespace ns_BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAllocator_Remove {
@@ -2409,30 +2409,30 @@ void StringPairArray::BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAll
 }   // namespace ns_BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAllocator_Remove
 
 // @f4 0x1406a92a0
-namespace ns_BSTArray_SetAllocSize_BGSNamedPackageData {
+namespace ns_BSTArray_SetAllocSize_BGSPackageDataNameMap {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
-    void BSTArray_SetAllocSize_BGSNamedPackageData(uint32_t count);
+    void BSTArray_SetAllocSize_BGSPackageDataNameMap(uint32_t count);
 };
 
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize_BGSNamedPackageData(uint32_t count)
+void Array::BSTArray_SetAllocSize_BGSPackageDataNameMap(uint32_t count)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
     BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 16);
 }
-}   // namespace ns_BSTArray_SetAllocSize_BGSNamedPackageData
+}   // namespace ns_BSTArray_SetAllocSize_BGSPackageDataNameMap
 
 // @f4 0x142bb8420
-namespace ns_atexit_BSTSingletonImplicit_instance_BGSNamedPackageData {
+namespace ns_atexit_BSTSingletonImplicit_instance_IPackageData {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char instance_at_8_BGSNamedPackageData;
-void BSTScatterTableBase_dtor_BGSNamedPackageData(void *object);
+void BSTScatterTableBase_dtor_IPackageData(void *object);
 
-void atexit_BSTSingletonImplicit_instance_BGSNamedPackageData() { BSTScatterTableBase_dtor_BGSNamedPackageData(&instance_at_8_BGSNamedPackageData); }
-}   // namespace ns_atexit_BSTSingletonImplicit_instance_BGSNamedPackageData
+void atexit_BSTSingletonImplicit_instance_IPackageData() { BSTScatterTableBase_dtor_IPackageData(&instance_at_8_BGSNamedPackageData); }
+}   // namespace ns_atexit_BSTSingletonImplicit_instance_IPackageData

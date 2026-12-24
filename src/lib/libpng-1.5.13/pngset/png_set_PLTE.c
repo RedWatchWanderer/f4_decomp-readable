@@ -189,8 +189,8 @@ PNG_EXPORT(98, void, png_free_data,
     (png_structp png_ptr, png_infop info_ptr, png_uint_32 free_me, int num));
 #define PNG_FREE_PLTE 0x1000
 
-// png_error (src: libpng 1.5.13 png.h), declared and called through its placeholder png_error_2: the shared symbol map does not name it
-PNG_EXPORTA(102, void, png_error_2,
+// png_error (src: libpng 1.5.13 png.h), declared and called through its placeholder png_error: the shared symbol map does not name it
+PNG_EXPORTA(102, void, png_error,
     (png_structp png_ptr, png_const_charp error_message),
     PNG_NORETURN);
 
@@ -680,7 +680,7 @@ png_set_PLTE(png_structp png_ptr, png_infop info_ptr,
    if (num_palette < 0 || num_palette > PNG_MAX_PALETTE_LENGTH)
    {
       if (info_ptr->color_type == PNG_COLOR_TYPE_PALETTE)
-         png_error_2(png_ptr, "Invalid palette length");
+         png_error(png_ptr, "Invalid palette length");
 
       else
       {

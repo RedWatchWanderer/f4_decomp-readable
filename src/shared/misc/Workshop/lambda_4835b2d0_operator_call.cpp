@@ -136,7 +136,7 @@ public:
 
 // src: PC_PDB_2019 (FindFirstGreaterEqualSorted<WorkshopMenuNode*, lambda_2225447fb66634e855bb228ad83b0164,
 // BSTArrayHeapAllocator, WorkshopMenuNode*>; the map has no name for this instance)
-unsigned int FindFirstGreaterEqualSorted_Workshop_2(const BSTArray<WorkshopMenuNode*, BSTArrayHeapAllocator>& arArray, WorkshopMenuNode* const& arItem,
+unsigned int FindFirstGreaterEqualSorted_Workshop_WorkshopMenuNode_lambda_2225447f_bool(const BSTArray<WorkshopMenuNode*, BSTArrayHeapAllocator>& arArray, WorkshopMenuNode* const& arItem,
                            const lambda_2225447fb66634e855bb228ad83b0164& arFunctor, bool& arbFound)
 {
     arbFound = false;
@@ -189,7 +189,7 @@ void lambda_4835b2d0aa8797c0bfe721fd3aa8e789::operator()(BGSConstructibleObject*
     pendChild->pForm = apForm;
     bool bFound;
     BSTArray<WorkshopMenuNode*, BSTArrayHeapAllocator>& kChildren = pchild->ChildA;
-    const unsigned int uiIndex = FindFirstGreaterEqualSorted_Workshop_2(kChildren, pendChild, lambda_2225447fb66634e855bb228ad83b0164(), bFound);
+    const unsigned int uiIndex = FindFirstGreaterEqualSorted_Workshop_WorkshopMenuNode_lambda_2225447f_bool(kChildren, pendChild, lambda_2225447fb66634e855bb228ad83b0164(), bFound);
     if (uiIndex != 0xFFFFFFFF)
         kChildren.Insert(uiIndex, pendChild);
 }

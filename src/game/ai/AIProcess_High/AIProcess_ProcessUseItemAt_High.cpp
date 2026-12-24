@@ -1015,7 +1015,7 @@ extern const float TWOPI_AIProcess_High;
 // DEG_TO_RAD (src: PDB 1.10.155), a .data float with no name in the shared map, read through its placeholder
 extern const float DEG_TO_RAD_AIProcess_High;
 // ActorEquipManager's singleton instance pointer, read through its placeholder (src: PDB 1.10.155)
-extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_71;
+extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 
 // src: PC_PDB_2019 0x140e57110
 bool AIProcess::ProcessUseItemAt_High(Actor* apActor)
@@ -1287,7 +1287,7 @@ bool AIProcess::ProcessUseItemAt_High(Actor* apActor)
         if (pItemBeingUsed)
         {
             BGSObjectInstance objectInstance(pItemBeingUsed, 0);
-            BSTSingletonSDMBase_pinstanceS_71->EquipObject(apActor, objectInstance, 0, 1, 0, true, false, true, false, false);
+            BSTSingletonSDMBase_pinstanceS_ActorEquipManager->EquipObject(apActor, objectInstance, 0, 1, 0, true, false, true, false, false);
         }
         if (pPackage->GetOncePerDay() && pPackage->packSched.PSData.iDuration == 0)
         {

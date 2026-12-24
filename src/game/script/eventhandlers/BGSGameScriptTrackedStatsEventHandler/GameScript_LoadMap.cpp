@@ -45,13 +45,13 @@ public:
 extern unsigned BSFixedStringCS_QEmptyString_local_static_guard;
 extern BSFixedStringCS BSFixedStringCS_QEmptyString_empty;
 extern void atexit_BSFixedStringCS_QEmptyString_empty();
-extern const char string_2[];
+extern const char str_empty[];
 
 __forceinline const BSFixedStringCS& BSFixedStringCS::QEmptyString()
 {
     if (!(BSFixedStringCS_QEmptyString_local_static_guard & 1)) {
         BSFixedStringCS_QEmptyString_local_static_guard |= 1;
-        new (&BSFixedStringCS_QEmptyString_empty) BSFixedStringCS(string_2);
+        new (&BSFixedStringCS_QEmptyString_empty) BSFixedStringCS(str_empty);
         atexit(atexit_BSFixedStringCS_QEmptyString_empty);
     }
     return BSFixedStringCS_QEmptyString_empty;
@@ -91,7 +91,7 @@ public:
 }
 }
 
-extern void BSTSmartPointerIntrusiveRefCount_Release_GameScript_Internal_StatsEventList(GameScript::Internal::StatsEventList* apPtr);
+extern void BSTSmartPointerIntrusiveRefCount_Release_StatsEventList(GameScript::Internal::StatsEventList* apPtr);
 
 using GameScript::Internal::StatsEventList;
 class StatsEventListPtr {
@@ -122,17 +122,17 @@ struct StatsEventMap {
     StatsEventTable table;
 };
 
-extern void BSTScatterTableBase_ReserveImpl_BGSGameScriptTrackedStatsEventHandler(StatsEventTable* self, unsigned auiSize);
+extern void BSTScatterTableBase_ReserveImpl_StatsEventList(StatsEventTable* self, unsigned auiSize);
 extern bool BSTScatterTableKernel_SetAt_BGSGameScriptTrackedStatsEventHandler(StatsEventTable* self, void* apTable, unsigned auiHashValue,
                           const BSFixedString& aKey, const StatsEventListPtr& aValue,
                           NoOpPreviousValueFunctor& arPreviousValueHandler);
-extern void BSTScatterTableBase_Rehash_BGSGameScriptTrackedStatsEventHandler(StatsEventTable* self);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned& aiCRC, unsigned __int64 auiData, unsigned aInitialValue);
+extern void BSTScatterTableBase_Rehash_StatsEventList(StatsEventTable* self);
+extern void BSCRC32_GenerateCRC_uint64(unsigned& aiCRC, unsigned __int64 auiData, unsigned aInitialValue);
 
 static __forceinline unsigned HashKey(const BSFixedString& aKey)
 {
     unsigned hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, reinterpret_cast<unsigned __int64>(aKey.pData), 0);
+    BSCRC32_GenerateCRC_uint64(hash, reinterpret_cast<unsigned __int64>(aKey.pData), 0);
     return hash;
 }
 
@@ -141,7 +141,7 @@ static __forceinline void SetAt(StatsEventTable& arTable, const BSFixedString& a
     NoOpPreviousValueFunctor previous;
     unsigned hash = HashKey(aKey);
     while (!BSTScatterTableKernel_SetAt_BGSGameScriptTrackedStatsEventHandler(&arTable, arTable.entries, hash, aKey, aValue, previous))
-        BSTScatterTableBase_Rehash_BGSGameScriptTrackedStatsEventHandler(&arTable);
+        BSTScatterTableBase_Rehash_StatsEventList(&arTable);
 }
 
 static __forceinline unsigned LoadString(const BSStorage& aStorage, BSFixedString& arString)
@@ -179,7 +179,7 @@ bool LoadMap(StatsEventMap& aMapToLoad, const LoadKeyClosure& aLoadKeyFunctor,
 {
     unsigned count = 0;
     bool result = aStorage.Read(count) == 0;
-    BSTScatterTableBase_ReserveImpl_BGSGameScriptTrackedStatsEventHandler(&aMapToLoad.table, count);
+    BSTScatterTableBase_ReserveImpl_StatsEventList(&aMapToLoad.table, count);
     BSFixedString key;
     for (unsigned i = 0; result && i < count; ++i) {
         bool entryValid = true;
@@ -193,7 +193,7 @@ bool LoadMap(StatsEventMap& aMapToLoad, const LoadKeyClosure& aLoadKeyFunctor,
             if (result && entryValid && list->Objects.size != 0)
                 SetAt(aMapToLoad.table, key, spnewValue);
             // Release the local reference whether or not the table kept a copy.
-            BSTSmartPointerIntrusiveRefCount_Release_GameScript_Internal_StatsEventList(list);
+            BSTSmartPointerIntrusiveRefCount_Release_StatsEventList(list);
         }
         arDataValid = arDataValid && entryValid;
     }

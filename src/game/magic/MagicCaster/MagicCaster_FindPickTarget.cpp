@@ -466,7 +466,7 @@ public:
 class ViewCaster : public ViewCasterBase
 {
 };
-extern ViewCaster* BSTSingletonSDMBase_pinstanceS_58;  // the view caster singleton instance (src: PDB 1.10.155)
+extern ViewCaster* BSTSingletonSDMBase_pinstanceS_ViewCaster;  // the view caster singleton instance (src: PDB 1.10.155)
 extern NiPointer<PlayerCharacter> pPlayer;  // src: PC_PDB_2019 0x145aa4388
 
 // src: PDB 1.10.155 (class CombatController, GetAimTarget)
@@ -506,7 +506,7 @@ public:
 };
 
 // src: PDB 1.10.155 (the Havok conversion, HK2NI)
-NiPoint3& HK2NI_NiPoint3_hkVector4f(NiPoint3& arNiP, const hkVector4f& arhkV);
+NiPoint3& HK2NI_NiPoint3(NiPoint3& arNiP, const hkVector4f& arhkV);
 
 // src: PDB 1.10.155 (class TESObjectCELL, Pick)
 class TESObjectCELL
@@ -676,7 +676,7 @@ MagicTarget* MagicCaster::FindPickTarget(NiPoint3& atargetLocation, TESObjectCEL
             Actor* pactor = 0;
             if (pspell && pspell->GetDelivery() == MagicSystem::TARGET_ACTOR)
             {
-                BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > sppickRef(BSTSingletonSDMBase_pinstanceS_58->QActivatePickRef());
+                BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > sppickRef(BSTSingletonSDMBase_pinstanceS_ViewCaster->QActivatePickRef());
                 if (sppickRef) pactor = sppickRef->cFormType == ACHR_ID ? static_cast<Actor*>(static_cast<TESObjectREFR*>(sppickRef)) : 0;
             }
             if (pactor)
@@ -733,13 +733,13 @@ MagicTarget* MagicCaster::FindPickTarget(NiPoint3& atargetLocation, TESObjectCEL
                         }
                         else
                         {
-                            HK2NI_NiPoint3_hkVector4f(atargetLocation, arPickData.npResult.m_position);
+                            HK2NI_NiPoint3(atargetLocation, arPickData.npResult.m_position);
                             *apTargetCell = pref->pParentCell;
                         }
                     }
                     else
                     {
-                        HK2NI_NiPoint3_hkVector4f(atargetLocation, arPickData.npResult.m_position);
+                        HK2NI_NiPoint3(atargetLocation, arPickData.npResult.m_position);
                         if (pPlayer->GetInterior())
                         {
                             *apTargetCell = pPlayer->pParentCell;

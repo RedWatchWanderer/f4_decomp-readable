@@ -10,7 +10,7 @@
 namespace ns_NiFile_dtor {
 extern "C" void* NiFile_vftable;
 extern "C" void NiFile_Flush(void* self);
-extern "C" void NiFree_void(void* self);
+extern "C" void NiFree_NiMemoryDefines(void* self);
 extern "C" void BSSystemFile_dtor(void* self);
 extern "C" void NiBinaryStream_dtor(void* self);
 
@@ -28,14 +28,14 @@ extern "C" void NiFile_dtor(NiFile* self)
     if (self->flag4c != 0) {
         NiFile_Flush(self);
     }
-    NiFree_void(self->ptr30);
+    NiFree_NiMemoryDefines(self->ptr30);
     BSSystemFile_dtor(&self->unk38);
     NiBinaryStream_dtor(self);
 }
 }   // namespace ns_NiFile_dtor
 
 // @f4 0x141b3e940
-namespace ns_NiFile_Seek_int64_int {
+namespace ns_NiFile_Seek_int {
 // src: RTTI (.?AVNiFile@@, a NiBinaryStream); fields from this function, names from the modding community (Gamebryo NiFile)
 struct NiFileSeekView {
     void* vtable;                // 00
@@ -85,7 +85,7 @@ void Seek(NiFileSeekView* file, int64_t offset, int whence)
         file->absolutePosition = newPosition;
     }
 }
-}   // namespace ns_NiFile_Seek_int64_int
+}   // namespace ns_NiFile_Seek_int
 
 // @f4 0x141b3ea00
 namespace ns_NiFile_GetFileSize {
@@ -265,7 +265,7 @@ extern "C" uint64_t NiFile_GetActualFilePosition(void* self)
 }   // namespace ns_NiFile_GetActualFilePosition
 
 // @f4 0x141b3eca0
-namespace ns_NiFile_ctor_void {
+namespace ns_NiFile_ctor_NiFile_Win32 {
 struct Object;
 
 struct Member38_Object
@@ -289,9 +289,9 @@ struct Object
 
 extern void* NiFile_vftable[];
 void NiBinaryStream_ctor();
-void BSSystemFile_ctor_void(void*);
+void BSSystemFile_ctor_BSSystemFile_Win32(void*);
 
-Object* NiFile_ctor_void(Object* apThis)
+Object* NiFile_ctor_NiFile_Win32(Object* apThis)
 {
 	NiBinaryStream_ctor();
 	apThis->u10 = 0;
@@ -300,12 +300,12 @@ Object* NiFile_ctor_void(Object* apThis)
 	apThis->u28 = 0;
 	apThis->pVtable = NiFile_vftable;
 	apThis->u30 = 0;
-	BSSystemFile_ctor_void(&apThis->k38);
+	BSSystemFile_ctor_BSSystemFile_Win32(&apThis->k38);
 	apThis->u48 = 0;
 	apThis->u4c = 0;
 	return apThis;
 }
-}   // namespace ns_NiFile_ctor_void
+}   // namespace ns_NiFile_ctor_NiFile_Win32
 
 // @f4 0x141b3ed00
 namespace ns_NiFile_Flush {
@@ -419,7 +419,7 @@ extern unsigned char NiFile_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_Deallocate(void*, Object*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
-void* NiFree_void(void*);
+void* NiFree_NiMemoryDefines(void*);
 void* NiFile_Flush(Object*, int);
 void* NiBinaryStream_dtor(Object*);
 void* BSSystemFile_dtor(void*);
@@ -431,7 +431,7 @@ Object* NiFile_scalar_deleting_dtor(Object* apArg1, int apArg2)
     {
         NiFile_Flush(apArg1, apArg2);
     }
-    NiFree_void(apArg1->m30);
+    NiFree_NiMemoryDefines(apArg1->m30);
     BSSystemFile_dtor(&apArg1->m38);
     NiBinaryStream_dtor(apArg1);
     if ((apArg2 & 1) != 0)

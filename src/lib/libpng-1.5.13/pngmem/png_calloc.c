@@ -125,8 +125,8 @@ PNG_EXPORTA(94, png_voidp, png_malloc,
 PNG_EXPORTA(100, png_voidp, png_malloc_default, (png_structp png_ptr,
     png_alloc_size_t size), PNG_ALLOCATED);
 
-// png_error (src: libpng 1.5.13 png.h), declared and called through its placeholder png_error_2: the shared symbol map does not name it
-PNG_EXPORTA(102, void, png_error_2,
+// png_error (src: libpng 1.5.13 png.h), declared and called through its placeholder png_error: the shared symbol map does not name it
+PNG_EXPORTA(102, void, png_error,
     (png_structp png_ptr, png_const_charp error_message),
     PNG_NORETURN);
 
@@ -448,7 +448,7 @@ png_malloc,(png_structp png_ptr, png_alloc_size_t size),PNG_ALLOCATED)
       ret = (png_malloc_default(png_ptr, size));
 
    if (ret == NULL && (png_ptr->flags&PNG_FLAG_MALLOC_NULL_MEM_OK) == 0)
-       png_error_2(png_ptr, "Out of Memory");
+       png_error(png_ptr, "Out of Memory");
 
    return (ret);
 }

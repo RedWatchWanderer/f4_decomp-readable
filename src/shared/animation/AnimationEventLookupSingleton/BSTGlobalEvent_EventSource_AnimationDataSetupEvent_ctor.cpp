@@ -17,7 +17,7 @@ extern "C" void* BSTArrayBase_ctor(void* base);
 extern "C" void BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(void* mgr, void* source);
 // The singleton instance pointer this source registers itself in.
 // src: reasoned name (the global the event-source accessors test and cache)
-extern "C" void* BSTSingletonSDMBase_pinstanceS_10;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_AnimationDataSetupEvent;
 
 // The engine's spin lock for event-source lists.  The two fields are volatile
 // (spin locks are polled), which is what the two separate zero stores show.
@@ -74,9 +74,9 @@ struct BSTSingletonSDM {
     BSTSingletonSDM()
     {
         if (this)
-            BSTSingletonSDMBase_pinstanceS_10 = reinterpret_cast<T*>(reinterpret_cast<char*>(this) - 8);
+            BSTSingletonSDMBase_pinstanceS_AnimationDataSetupEvent = reinterpret_cast<T*>(reinterpret_cast<char*>(this) - 8);
         else
-            BSTSingletonSDMBase_pinstanceS_10 = NULL;
+            BSTSingletonSDMBase_pinstanceS_AnimationDataSetupEvent = NULL;
     }
 };
 

@@ -10,20 +10,20 @@
 #include "BSTArray.h"
 
 // @f4 0x140d071c0
-namespace ns_lambda_3917b636_operator_call_BGSLoadGameSubBuffer {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BGSLoadGameSubBuffer_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_BGSLoadGameSubBuffer(unsigned int* apValue, void** appObject)
+bool BGSLoadGameSubBuffer_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_BGSLoadGameSubBuffer
+}   // namespace ns_BGSLoadGameSubBuffer_lambda_3917b636_operator_call
 
 // @f4 0x140d07210
-namespace ns_lambda_4b841932_operator_call_BGSLoadGameSubBuffer {
+namespace ns_BGSLoadGameSubBuffer_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -35,24 +35,24 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b841932_operator_call_BGSLoadGameSubBuffer(void* context, Entry** item)
+bool BGSLoadGameSubBuffer_lambda_4b841932_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_BGSLoadGameSubBuffer
+}   // namespace ns_BGSLoadGameSubBuffer_lambda_4b841932_operator_call
 
 // @f4 0x140d07260
 namespace ns_BGSLoadGameSubBuffer_ctor {
@@ -78,7 +78,7 @@ extern "C" void TESObjectREFR_LoadAnimation(void* self, void* buf);
 extern "C" void SaveGameWarning_char(const char* fmt, const char* name, uint32_t id);
 extern "C" void BGSLoadGameBuffer_dtor(void* self);
 extern "C" uint8_t BGSLoadFormBuffer_vftable[];
-extern "C" const char string_804[];
+extern "C" const char str_Form_s_08X_with_queued_havok_data_is_not[];
 
 struct BGSLoadFormBuffer {
     void* vtable;
@@ -105,7 +105,7 @@ extern "C" void BGSLoadGameSubBuffer_LoadAnimation(void* self, Arg* arg)
         void** vtbl2 = *reinterpret_cast<void***>(arg);
         uint32_t id = arg->unk14;
         const char* name = reinterpret_cast<const char*(*)(void*)>(vtbl2[0x3a])(arg);
-        SaveGameWarning_char(string_804, name, id);
+        SaveGameWarning_char(str_Form_s_08X_with_queued_havok_data_is_not, name, id);
     }
     BGSLoadGameBuffer_dtor(&buf);
 }
@@ -114,7 +114,7 @@ extern "C" void BGSLoadGameSubBuffer_LoadAnimation(void* self, Arg* arg)
 // @f4 0x140d07420
 namespace ns_BGSLoadGameSubBuffer_LoadHavokData {
 extern uint8_t BGSLoadFormBuffer_vftable;
-extern const char string_804;
+extern const char str_Form_s_08X_with_queued_havok_data_is_not;
 
 struct FlagObject
 {
@@ -206,7 +206,7 @@ void BGSLoadGameSubBuffer_LoadHavokData(SubBuffer* self, FormObject* apForm)
     {
         uint32_t formId = apForm->formId;
         const char* name = apForm->vptr->unk1d0(apForm);
-        SaveGameWarning_char(&string_804, name, formId);
+        SaveGameWarning_char(&str_Form_s_08X_with_queued_havok_data_is_not, name, formId);
     }
 
     BGSLoadGameBuffer_dtor(&lfb);
@@ -304,8 +304,8 @@ void TESObjectREFR_SaveAnimation(void* target, void* buffer);
 void BGSLoadGameSubBuffer_CopyBuffer(void* self, void* buffer);
 bool BGSSaveLoadManager_GetMinorVersion(void* mgr);
 void SaveGameWarning_char(void* log, const char* name, uint32_t id);
-extern void* pSaveLoadManager_2;
-extern char string_805;
+extern void* pSaveLoadManager;
+extern char str_Form_s_08X_passed_to_BGSLoadGameSubBuffe;
 
 void Saver::BGSLoadGameSubBuffer_SaveAnimation(Form* form)
 {
@@ -317,7 +317,7 @@ void Saver::BGSLoadGameSubBuffer_SaveAnimation(Form* form)
         BGSSaveFormBuffer_ctor(buffer);
         uint8_t flag = form->flag;
         uint32_t id = form->formID;
-        bool extra = BGSSaveLoadManager_GetMinorVersion(pSaveLoadManager_2);
+        bool extra = BGSSaveLoadManager_GetMinorVersion(pSaveLoadManager);
         BGSSaveFormBuffer_SetHeader(buffer, id, 0x10000000, flag, extra);
         buffer->form = form;
         TESObjectREFR_SaveAnimation(target, buffer);
@@ -327,7 +327,7 @@ void Saver::BGSLoadGameSubBuffer_SaveAnimation(Form* form)
     else
     {
         uint32_t id = form->formID;
-        SaveGameWarning_char(&string_805, form->GetName(), id);
+        SaveGameWarning_char(&str_Form_s_08X_passed_to_BGSLoadGameSubBuffe, form->GetName(), id);
     }
 }
 }   // namespace ns_BGSLoadGameSubBuffer_SaveAnimation
@@ -335,8 +335,8 @@ void Saver::BGSLoadGameSubBuffer_SaveAnimation(Form* form)
 // @f4 0x140d075d0
 namespace ns_BGSLoadGameSubBuffer_SaveHavokData {
 typedef __int64 (*Callback)(__int64);
-extern unsigned char string_806[];
-extern unsigned char pSaveLoadManager_2[];
+extern unsigned char str_Form_s_08X_passed_to_BGSLoadGameSubBuffe_2[];
+extern unsigned char pSaveLoadManager[];
 void TESObjectREFR_SaveHavokData(__int64, __int64);
 void SaveGameWarning_char(__int64, __int64, int);
 unsigned char BGSSaveLoadManager_GetMinorVersion(__int64);
@@ -364,7 +364,7 @@ void BGSLoadGameSubBuffer_SaveHavokData(__int64 value, __int64 obj)
     __int64 value2 = ((Callback)*(__int64*)((char*)*(__int64*)obj + 0x198))(obj);
     if (value2 != 0) {
         BGSSaveFormBuffer_ctor((__int64)&locals);
-        value3 = *(__int64*)pSaveLoadManager_2;
+        value3 = *(__int64*)pSaveLoadManager;
         value4 = *(unsigned char*)((char*)obj + 0x1a);
         value5 = *(int*)((char*)obj + 0x14);
         BGSSaveFormBuffer_SetHeader((__int64)&locals, value5, 4, value4, BGSSaveLoadManager_GetMinorVersion(value3));
@@ -376,7 +376,7 @@ void BGSLoadGameSubBuffer_SaveHavokData(__int64 value, __int64 obj)
     } else {
         ptr = *(__int64*)obj;
         value7 = *(int*)((char*)obj + 0x14);
-        SaveGameWarning_char((__int64)string_806, ((Callback)*(__int64*)((char*)ptr + 0x1d0))(obj), value7);
+        SaveGameWarning_char((__int64)str_Form_s_08X_passed_to_BGSLoadGameSubBuffe_2, ((Callback)*(__int64*)((char*)ptr + 0x1d0))(obj), value7);
     }
 }
 }   // namespace ns_BGSLoadGameSubBuffer_SaveHavokData
@@ -390,17 +390,17 @@ struct ByteBufferWriter {
     uint32_t position;
 };
 
-uint32_t LoadVariableSizedValueFromBuffer_char_u_int(const char* data, uint32_t* outLength);
+uint32_t LoadVariableSizedValueFromBuffer(const char* data, uint32_t* outLength);
 void BGSSaveGameBuffer_ExpandBuffer(ByteBufferWriter* buffer, uint32_t newSize);
-void BGSSaveGameBuffer_SaveVariableSizedValue_u_int(ByteBufferWriter* buffer, uint32_t length);
-void BGSSaveGameBuffer_SaveDataToBuffer_void_u_int_u_int_bool(ByteBufferWriter* buffer, const char* data, uint32_t length, uint32_t position, uint8_t flag);
+void BGSSaveGameBuffer_SaveVariableSizedValue(ByteBufferWriter* buffer, uint32_t length);
+void BGSSaveGameBuffer_SaveDataToBuffer(ByteBufferWriter* buffer, const char* data, uint32_t length, uint32_t position, uint8_t flag);
 
 void BGSLoadGameSubBuffer_SaveGame(ByteBufferWriter** source, ByteBufferWriter* buffer)
 {
     const char* data = (const char*)*source;
     uint32_t length = 0;
     const char* payload = data + 1;
-    uint32_t consumed = LoadVariableSizedValueFromBuffer_char_u_int(payload, &length);
+    uint32_t consumed = LoadVariableSizedValueFromBuffer(payload, &length);
     uint8_t tag = (uint8_t)data[0];
     payload += consumed;
 
@@ -410,11 +410,11 @@ void BGSLoadGameSubBuffer_SaveGame(ByteBufferWriter** source, ByteBufferWriter* 
     buffer->data[buffer->position] = tag;
     buffer->position = newPosition;
 
-    BGSSaveGameBuffer_SaveVariableSizedValue_u_int(buffer, length);
+    BGSSaveGameBuffer_SaveVariableSizedValue(buffer, length);
 
     uint32_t position = buffer->position;
     uint32_t len = length;
-    BGSSaveGameBuffer_SaveDataToBuffer_void_u_int_u_int_bool(buffer, payload, len, position, 1);
+    BGSSaveGameBuffer_SaveDataToBuffer(buffer, payload, len, position, 1);
 }
 }   // namespace ns_BGSLoadGameSubBuffer_SaveGame
 
@@ -422,9 +422,9 @@ void BGSLoadGameSubBuffer_SaveGame(ByteBufferWriter** source, ByteBufferWriter* 
 namespace ns_BGSLoadGameSubBuffer_LoadGame {
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* self, void* out, uint32_t a, uint32_t b);
 extern "C" uint32_t BGSLoadGameBuffer_LoadVariableSizedValue(void* self);
-extern "C" int GetVariableSizedValueSize_u_int(uint32_t value);
+extern "C" int GetVariableSizedValueSize(uint32_t value);
 extern "C" void BGSSaveLoadBuffer_AllocateBuffer(void* self, uint32_t count);
-extern "C" void SaveVariableSizedValueToBuffer_char_u_int(void* dst, uint32_t value);
+extern "C" void SaveVariableSizedValueToBuffer(void* dst, uint32_t value);
 extern "C" void* memcpy_2(void* dst, const void* src, size_t count);
 
 struct Cls {
@@ -440,12 +440,12 @@ extern "C" void BGSLoadGameSubBuffer_LoadGame(void** out, Cls* self)
     BGSLoadGameBuffer_LoadDataEndian(self, &tag, 1, 1);
     uint32_t len = BGSLoadGameBuffer_LoadVariableSizedValue(self);
     if (len != 0) {
-        uint32_t sz = static_cast<uint32_t>(GetVariableSizedValueSize_u_int(len));
+        uint32_t sz = static_cast<uint32_t>(GetVariableSizedValueSize(len));
         BGSSaveLoadBuffer_AllocateBuffer(out, len + 1 + sz);
         uint8_t* dst = static_cast<uint8_t*>(*out);
         *dst = tag;
         ++dst;
-        SaveVariableSizedValueToBuffer_char_u_int(dst, len);
+        SaveVariableSizedValueToBuffer(dst, len);
         memcpy_2(dst + sz, self->data + self->unk24, len);
         self->unk24 += len;
     }
@@ -454,7 +454,7 @@ extern "C" void BGSLoadGameSubBuffer_LoadGame(void** out, Cls* self)
 
 // @f4 0x140d07960
 namespace ns_BGSLoadGameSubBuffer_CopyBuffer {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 int GetPackedUIntSize(unsigned int value);
 
@@ -472,13 +472,13 @@ struct Blob_BGSLoadGameSubBuffer_CopyBuffer {
 };
 
 struct ContextSave {
-    explicit ContextSave(uint32_t value) : old(etMemContextS_2) { etMemContextS_2 = value; }
-    void Restore() { etMemContextS_2 = old; }
+    explicit ContextSave(uint32_t value) : old(etMemContextS) { etMemContextS = value; }
+    void Restore() { etMemContextS = old; }
     uint32_t old;
 };
 
 void BGSSaveLoadBuffer_AllocateBuffer(Buffer_BGSLoadGameSubBuffer_CopyBuffer* buffer, uint32_t size);
-void SaveVariableSizedValueToBuffer_char_u_int(uint8_t* dest, uint32_t value);
+void SaveVariableSizedValueToBuffer(uint8_t* dest, uint32_t value);
 
 void BGSLoadGameSubBuffer_CopyBuffer(Buffer_BGSLoadGameSubBuffer_CopyBuffer* buffer, Blob_BGSLoadGameSubBuffer_CopyBuffer* blob) {
     ContextSave context(0x58);
@@ -489,7 +489,7 @@ void BGSLoadGameSubBuffer_CopyBuffer(Buffer_BGSLoadGameSubBuffer_CopyBuffer* buf
         uint8_t* p = buffer->data;
         *p = blob->type;
         ++p;
-        SaveVariableSizedValueToBuffer_char_u_int(p, size);
+        SaveVariableSizedValueToBuffer(p, size);
         memcpy(p + packed, blob->bytes, size);
     }
     context.Restore();
@@ -501,7 +501,7 @@ namespace ns_BGSSaveLoadQueuedSubBufferMap_ctor {
 // src: PC_PDB_2019 0x140d07a10 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
-extern char BSTScatterTableKernel_deadbeef_229[];
+extern char BSTScatterTableKernel_deadbeef_BGSLoadGameSubBuffer[];
 
 struct BSTHashMap_TESForm_BGSLoadGameSubBuffer_BSTDefau_85e4
 {
@@ -541,17 +541,17 @@ BGSSaveLoadQueuedSubBufferMap::BGSSaveLoadQueuedSubBufferMap()
     QueuedSubBuffers.unk0C = 0;
     QueuedSubBuffers.unk10 = 0;
     QueuedSubBuffers.unk14 = 0;
-    QueuedSubBuffers.unk18 = (void*)BSTScatterTableKernel_deadbeef_229;
+    QueuedSubBuffers.unk18 = (void*)BSTScatterTableKernel_deadbeef_BGSLoadGameSubBuffer;
     QueuedSubBuffers.unk28 = 0;
     QueuedSubBuffers.unk3C = 0;
     QueuedSubBuffers.unk40 = 0;
     (&QueuedSubBuffers.unk44)[0] = 0;
-    QueuedSubBuffers.unk48 = (void*)BSTScatterTableKernel_deadbeef_229;
+    QueuedSubBuffers.unk48 = (void*)BSTScatterTableKernel_deadbeef_BGSLoadGameSubBuffer;
     QueuedSubBuffers.unk58 = 0;
     QueuedSubBuffers.unk6C = 0;
     QueuedSubBuffers.unk70 = 0;
     QueuedSubBuffers.unk74 = 0;
-    (&QueuedSubBuffers.unk78)[0] = (void*)BSTScatterTableKernel_deadbeef_229;
+    (&QueuedSubBuffers.unk78)[0] = (void*)BSTScatterTableKernel_deadbeef_BGSLoadGameSubBuffer;
     QueuedSubBuffers.unk88 = 0;
 }
 }   // namespace ns_BGSSaveLoadQueuedSubBufferMap_ctor
@@ -783,84 +783,84 @@ void BGSSaveLoadQueuedSubBufferMap_LoadQueuedSubBuffers(PendingTable* table, int
 }   // namespace ns_BGSSaveLoadQueuedSubBufferMap_LoadQueuedSubBuffers
 
 // @f4 0x140d07ef0
-namespace ns_lambda_d1e87784_operator_call {
+namespace ns_BGSLoadGameSubBuffer_lambda_d1e87784_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_d1e87784_operator_call(Target** slot)
+int BGSLoadGameSubBuffer_lambda_d1e87784_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_d1e87784_operator_call
+}   // namespace ns_BGSLoadGameSubBuffer_lambda_d1e87784_operator_call
 
 // @f4 0x140d07f20
-namespace ns_lambda_117e0635_operator_call {
+namespace ns_BGSLoadGameSubBuffer_lambda_117e0635_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void *object);
 
-int lambda_117e0635_operator_call(void *object) {
+int BGSLoadGameSubBuffer_lambda_117e0635_operator_call(void *object) {
   BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*reinterpret_cast<void **>(object));
   return 1;
 }
-}   // namespace ns_lambda_117e0635_operator_call
+}   // namespace ns_BGSLoadGameSubBuffer_lambda_117e0635_operator_call
 
 // @f4 0x140d07f50
-namespace ns_lambda_6440b08e_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BGSLoadGameSubBuffer_lambda_6440b08e_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_6440b08e_operator_call(unsigned int* apValue, void** appObject)
+bool BGSLoadGameSubBuffer_lambda_6440b08e_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_6440b08e_operator_call
+}   // namespace ns_BGSLoadGameSubBuffer_lambda_6440b08e_operator_call
 
 // @f4 0x140d07fd0
-namespace ns_lambda_190d833f_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BGSLoadGameSubBuffer_lambda_190d833f_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_190d833f_operator_call(unsigned int* apValue, void** appObject)
+bool BGSLoadGameSubBuffer_lambda_190d833f_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_190d833f_operator_call
+}   // namespace ns_BGSLoadGameSubBuffer_lambda_190d833f_operator_call
 
 // @f4 0x140d08080
-namespace ns_lambda_73db1553_operator_call {
+namespace ns_BGSLoadGameSubBuffer_lambda_73db1553_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_73db1553_operator_call(void*, void** handle)
+bool BGSLoadGameSubBuffer_lambda_73db1553_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_73db1553_operator_call
+}   // namespace ns_BGSLoadGameSubBuffer_lambda_73db1553_operator_call
 
 // @f4 0x140d080a0
-namespace ns_lambda_73db1553_helper_func_cdecl {
+namespace ns_BGSLoadGameSubBuffer_lambda_73db1553_helper_func_cdecl {
 extern "C" {
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* global, void* self);
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 }
 
-// lambda_73db1553_helper_func_cdecl: forward this object to the global dispatcher.
-bool lambda_73db1553_helper_func_cdecl(void* self)
+// BGSLoadGameSubBuffer_lambda_73db1553_helper_func_cdecl: forward this object to the global dispatcher.
+bool BGSLoadGameSubBuffer_lambda_73db1553_helper_func_cdecl(void* self)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, self);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, self);
     return true;
 }
-}   // namespace ns_lambda_73db1553_helper_func_cdecl
+}   // namespace ns_BGSLoadGameSubBuffer_lambda_73db1553_helper_func_cdecl
 
 // @f4 0x140d080f0
-namespace ns_lambda_2c846b4e_operator_call {
+namespace ns_BGSLoadGameSubBuffer_lambda_2c846b4e_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -872,27 +872,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_2c846b4e_operator_call(void* context, Entry** item)
+bool BGSLoadGameSubBuffer_lambda_2c846b4e_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_2c846b4e_operator_call
+}   // namespace ns_BGSLoadGameSubBuffer_lambda_2c846b4e_operator_call
 
 // @f4 0x140d08140
-namespace ns_lambda_2c846b4e_helper_func_cdecl {
+namespace ns_BGSLoadGameSubBuffer_lambda_2c846b4e_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -900,26 +900,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_2c846b4e_helper_func_cdecl(ManagedObject* const& object)
+bool BGSLoadGameSubBuffer_lambda_2c846b4e_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_2c846b4e_helper_func_cdecl
+}   // namespace ns_BGSLoadGameSubBuffer_lambda_2c846b4e_helper_func_cdecl
 
 // @f4 0x140d081c0
-namespace ns_lambda_0eb4a25b_operator_call {
+namespace ns_BGSLoadGameSubBuffer_lambda_0eb4a25b_operator_call {
 // The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
 struct Form {
     char unknown000[0x1a];
@@ -937,27 +937,27 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int lambda_0eb4a25b_operator_call(TypeMatcher* matcher, Form** slot)
+int BGSLoadGameSubBuffer_lambda_0eb4a25b_operator_call(TypeMatcher* matcher, Form** slot)
 {
     if ((*slot)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
     return 1;
 }
-}   // namespace ns_lambda_0eb4a25b_operator_call
+}   // namespace ns_BGSLoadGameSubBuffer_lambda_0eb4a25b_operator_call
 
 // @f4 0x140d08200
-namespace ns_lambda_94773b21_operator_call {
+namespace ns_BGSLoadGameSubBuffer_lambda_94773b21_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apObject);
 
-int lambda_94773b21_operator_call(void*** apppObject)
+int BGSLoadGameSubBuffer_lambda_94773b21_operator_call(void*** apppObject)
 {
 	BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**apppObject);
 	return 1;
 }
-}   // namespace ns_lambda_94773b21_operator_call
+}   // namespace ns_BGSLoadGameSubBuffer_lambda_94773b21_operator_call
 
 // @f4 0x140d08240
-namespace ns_lambda_6dcb0e41_operator_call {
+namespace ns_BGSLoadGameSubBuffer_lambda_6dcb0e41_operator_call {
 struct Form
 {
     uint64_t unk00;
@@ -987,11 +987,11 @@ struct Functor
     }
 };
 
-uint32_t lambda_6dcb0e41_operator_call(Functor* self, Form** form)
+uint32_t BGSLoadGameSubBuffer_lambda_6dcb0e41_operator_call(Functor* self, Form** form)
 {
     return (*self)(form);
 }
-}   // namespace ns_lambda_6dcb0e41_operator_call
+}   // namespace ns_BGSLoadGameSubBuffer_lambda_6dcb0e41_operator_call
 
 // @f4 0x140d082b0
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSLoadGameSubBuffer {
@@ -1046,7 +1046,7 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSLoadGameSubBuffer
 
 // @f4 0x140d08390
-namespace ns_BSTScatterTableBase_KillTable_void_TESForm_BGSLoadGameSubBuffer_bool {
+namespace ns_BSTScatterTableBase_KillTable_TESForm_BGSLoadGameSubBuffer {
 struct PoolEntry {
     char field_00[8];
     char payload[8];
@@ -1070,7 +1070,7 @@ extern PoolAllocator MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
 void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
-void BSTScatterTableBase_KillTable_void_TESForm_BGSLoadGameSubBuffer_bool(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
+void BSTScatterTableBase_KillTable_TESForm_BGSLoadGameSubBuffer(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
@@ -1098,10 +1098,10 @@ void BSTScatterTableBase_KillTable_void_TESForm_BGSLoadGameSubBuffer_bool(PoolOw
     owner->field_08 = owner->count;
     owner->field_0C = owner->count;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_void_TESForm_BGSLoadGameSubBuffer_bool
+}   // namespace ns_BSTScatterTableBase_KillTable_TESForm_BGSLoadGameSubBuffer
 
 // @f4 0x140d08450
-namespace ns_BSTScatterTableBase_KillTable_QueuedSubBufferClearFunctor_bool {
+namespace ns_BSTScatterTableBase_KillTable_QueuedSubBufferClearFunctor {
 extern char MemoryManager_Instance_cbuffer[];          // storage of the MemoryManager singleton
 extern unsigned int MemoryManager_Instance_uiinitFence;    // its init state (2 = ready)
 
@@ -1226,10 +1226,10 @@ typedef BSTScatterTableEntry<TESForm*, BGSLoadGameSubBuffer, BSTScatterTableDefa
 typedef BSTScatterTableTraits<TESForm*, BGSLoadGameSubBuffer, BSTScatterTableDefaultKVStorage,
     BSTScatterTableDefaultHashPolicy<TESForm*>, BSTScatterTableHeapAllocator<QueuedEntry>, 8> QueuedTraits;
 template void BSTScatterTableBase<QueuedTraits>::KillTable<QueuedSubBufferClearFunctor>(QueuedSubBufferClearFunctor&, bool);
-}   // namespace ns_BSTScatterTableBase_KillTable_QueuedSubBufferClearFunctor_bool
+}   // namespace ns_BSTScatterTableBase_KillTable_QueuedSubBufferClearFunctor
 
 // @f4 0x140d08540
-namespace ns_BSTScatterTableBase_KillTable_QueuedSubBufferLoadFunctor_bool {
+namespace ns_BSTScatterTableBase_KillTable_QueuedSubBufferLoadFunctor {
 // One chained hash-map slot.  src: reasoned name
 struct MapEntry
 {
@@ -1262,7 +1262,7 @@ void MemoryManager_UpdateInitState(void* global, int* flag);
 void MemoryManager_Deallocate(void* global, void* block, bool mode);
 
 // Hands every chained entry to the owner, then frees the bucket block when asked to.
-void BSTScatterTableBase_KillTable_QueuedSubBufferLoadFunctor_bool(HashMap* map, EntryOwner* owner, bool freeBuckets)
+void BSTScatterTableBase_KillTable_QueuedSubBufferLoadFunctor(HashMap* map, EntryOwner* owner, bool freeBuckets)
 {
     MapEntry* entry = map->buckets;
     if (entry != 0) {
@@ -1291,10 +1291,10 @@ void BSTScatterTableBase_KillTable_QueuedSubBufferLoadFunctor_bool(HashMap* map,
     map->unk08 = map->count;
     map->unk0c = map->count;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_QueuedSubBufferLoadFunctor_bool
+}   // namespace ns_BSTScatterTableBase_KillTable_QueuedSubBufferLoadFunctor
 
 // @f4 0x140d08600
-namespace ns_BSTScatterTableKernel_SetAt_BGSLoadGameSubBuffer {
+namespace ns_BSTScatterTableKernel_SetAt_TESForm_BGSLoadGameSubBuffer_NoOpPreviousValueFunctor {
 // BSTScatterTable<uint64_t, uint64_t>  // src: modding community
 struct ScatterTableEntry {
     uint64_t           key;
@@ -1311,7 +1311,7 @@ struct ScatterTableEntry {
 struct BSTScatterTable;
 
 extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BGSLoadGameSubBuffer(BSTScatterTable* table, ScatterTableEntry* entries);
-extern "C" void               BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
+extern "C" void               BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 
 struct BSTScatterTable {
     uint32_t           flagsOrReserved;
@@ -1321,14 +1321,14 @@ struct BSTScatterTable {
     ScatterTableEntry* sentinel;
 
     // BSTScatterTable<uint64_t, uint64_t>::InsertEntry instantiation; exact owner unverified
-    bool BSTScatterTableKernel_SetAt_BGSLoadGameSubBuffer(
+    bool BSTScatterTableKernel_SetAt_TESForm_BGSLoadGameSubBuffer_NoOpPreviousValueFunctor(
         ScatterTableEntry* entries,
         uint32_t           hash,
         const uint64_t*    key,
         const uint64_t*    value);
 };
 
-bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSLoadGameSubBuffer(
+bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESForm_BGSLoadGameSubBuffer_NoOpPreviousValueFunctor(
     ScatterTableEntry* entries,
     uint32_t           hash,
     const uint64_t*    key,
@@ -1355,7 +1355,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSLoadGameSubBuffer(
                 ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSLoadGameSubBuffer(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&existingHash, entry->key, 0);
+                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
                     ScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
                         freeEntry->Set(*key, *value, entry->next);
@@ -1379,10 +1379,10 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSLoadGameSubBuffer(
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSLoadGameSubBuffer
+}   // namespace ns_BSTScatterTableKernel_SetAt_TESForm_BGSLoadGameSubBuffer_NoOpPreviousValueFunctor
 
 // @f4 0x140d08770
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSLoadGameSubBuffer {
+namespace ns_BSTScatterTableBase_SetAtImpl_TESForm_BGSLoadGameSubBuffer_BSTScatterTableKernel {
 struct ScatterTable {
     uint64_t state;
     uint64_t count;
@@ -1392,20 +1392,20 @@ struct ScatterTable {
 };
 
 void BSTScatterTableBase_Rehash_BGSLoadGameSubBuffer(ScatterTable* table);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt_BGSLoadGameSubBuffer(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
+bool BSTScatterTableKernel_SetAt_TESForm_BGSLoadGameSubBuffer_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BGSLoadGameSubBuffer(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+void BSTScatterTableBase_SetAtImpl_TESForm_BGSLoadGameSubBuffer_BSTScatterTableKernel(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BGSLoadGameSubBuffer(table, table->entries, keyHash, key, value, extra)) {
+    while (!BSTScatterTableKernel_SetAt_TESForm_BGSLoadGameSubBuffer_NoOpPreviousValueFunctor(table, table->entries, keyHash, key, value, extra)) {
         BSTScatterTableBase_Rehash_BGSLoadGameSubBuffer(table);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSLoadGameSubBuffer
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_TESForm_BGSLoadGameSubBuffer_BSTScatterTableKernel
 
 // @f4 0x140d08970
 namespace ns_BSTScatterTableBase_dtor_BGSLoadGameSubBuffer {
@@ -1425,7 +1425,7 @@ struct Collection {
     Entry* entries;
 };
 
-void BSTScatterTableKernel_NoOpFunctor_TESForm_BGSLoadGameSubBuffer(Entry* entry, void** owner);
+void BSTScatterTableKernel_NoOpFunctor_BGSLoadGameSubBuffer(Entry* entry, void** owner);
 extern char MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* heap, uint32_t* flags);
@@ -1439,7 +1439,7 @@ void BSTScatterTableBase_dtor_BGSLoadGameSubBuffer(Collection* object)
         uint32_t count = object->size;
         while (count-- != 0) {
             if (entry->data) {
-                BSTScatterTableKernel_NoOpFunctor_TESForm_BGSLoadGameSubBuffer(entry, &entry->owner);
+                BSTScatterTableKernel_NoOpFunctor_BGSLoadGameSubBuffer(entry, &entry->owner);
                 entry->data = 0;
             }
             ++entry;
@@ -1512,7 +1512,7 @@ typedef TESObjectREFR* (__fastcall *IsReferenceFn)(TESForm* self);
 extern "C" void ExtraDataList_SetSavedAnimation(void* extraList, BGSLoadGameSubBuffer* buffer);
 extern "C" void ExtraDataList_SetSavedHavokData(void* extraList, BGSLoadGameSubBuffer* buffer);
 extern "C" void BGSLoadGameSubBuffer_DeleteBuffer(BGSLoadGameSubBuffer* buffer);
-extern "C" void* TESObjectREFR_Get3D_void(TESObjectREFR* self);
+extern "C" void* TESObjectREFR_Get3D(TESObjectREFR* self);
 extern "C" void BGSLoadGameSubBuffer_LoadAnimation(BGSLoadGameSubBuffer* self, TESForm* apForm);
 extern "C" void BGSLoadGameSubBuffer_LoadCharController(BGSLoadGameSubBuffer* self, TESForm* apForm);
 extern "C" void BGSLoadGameSubBuffer_LoadHavokData(BGSLoadGameSubBuffer* self, TESForm* apForm);
@@ -1537,7 +1537,7 @@ void QueuedSubBufferLoadFunctor::operator()(TESForm* apForm, BGSLoadGameSubBuffe
     if (reference == nullptr)
         goto loadBuffer;
 
-    bool has3D = TESObjectREFR_Get3D_void(reference) != nullptr;
+    bool has3D = TESObjectREFR_Get3D(reference) != nullptr;
     void* form65 = (reference->cFormType == 65) ? (void*)reference : nullptr;
     if (has3D)
         goto loadBuffer;
@@ -1689,12 +1689,12 @@ BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntry
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSLoadGameSubBuffer
 
 // @f4 0x140d08e00
-namespace ns_BSTScatterTableKernel_NoOpFunctor_TESForm_BGSLoadGameSubBuffer {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSLoadGameSubBuffer {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_TESForm_BGSLoadGameSubBuffer()
+void BSTScatterTableKernel_NoOpFunctor_BGSLoadGameSubBuffer()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_TESForm_BGSLoadGameSubBuffer
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSLoadGameSubBuffer
 
 // @f4 0x140d08e10
 namespace ns_BSTScatterTableDefaultKVStorage_TESForm_BGSLoadGameSubBuffer_QKey {
@@ -1714,7 +1714,7 @@ void* BSTScatterTableEntry_QKey_BGSLoadGameSubBuffer(void* value)
 
 // @f4 0x140d08e30
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSLoadGameSubBuffer {
-extern char BSTScatterTableKernel_deadbeef_229;
+extern char BSTScatterTableKernel_deadbeef_BGSLoadGameSubBuffer;
 
 class BGSProcedureRangeExecState
 {
@@ -1724,7 +1724,7 @@ public:
 
 const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BGSLoadGameSubBuffer() const
 {
-    return &BSTScatterTableKernel_deadbeef_229;
+    return &BSTScatterTableKernel_deadbeef_BGSLoadGameSubBuffer;
 }
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSLoadGameSubBuffer
 
@@ -1763,7 +1763,7 @@ extern "C" void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uin
 // src: reasoned
 extern "C" void MemoryManager_Deallocate(MemoryManager* manager, void* ptr, bool aligned);
 // src: reasoned
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
+extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 
 // src: reasoned
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
@@ -1790,7 +1790,7 @@ struct ScatterEntry {
 // src: modding community
 struct BSTScatterTable;
 // src: reasoned
-extern "C" void BSTScatterTableKernel_SetAt_BGSLoadGameSubBuffer_2(
+extern "C" void BSTScatterTableKernel_SetAt_TESForm_BGSLoadGameSubBuffer_BSTScatterTableHeapAllocator(
     BSTScatterTable* table,
     ScatterEntry* entries,
     uint32_t hash,
@@ -1841,8 +1841,8 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_BGSLoadGameSubBuffer() {
             --remaining;
             if (entry->next != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, entry->key, 0);
-                BSTScatterTableKernel_SetAt_BGSLoadGameSubBuffer_2(this, entries, hash, entry);
+                BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
+                BSTScatterTableKernel_SetAt_TESForm_BGSLoadGameSubBuffer_BSTScatterTableHeapAllocator(this, entries, hash, entry);
             }
             ++entry;
         }
@@ -1852,11 +1852,11 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_BGSLoadGameSubBuffer() {
 }   // namespace ns_BSTScatterTableBase_Rehash_BGSLoadGameSubBuffer
 
 // @f4 0x140d08f70
-namespace ns_BSTHashMapBase_RemoveAt_TESForm_BGSLoadGameSubBuffer {
-// BSTHashMapBase_RemoveAt_TESForm_BGSLoadGameSubBuffer: hashes a pointer key and inserts (key, value) into the hash table at +0x08.
+namespace ns_BSTHashMapBase_RemoveAt_BGSLoadGameSubBuffer {
+// BSTHashMapBase_RemoveAt_BGSLoadGameSubBuffer: hashes a pointer key and inserts (key, value) into the hash table at +0x08.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* a_out, void* a_data, uint32_t a_seed);  // hashes a pointer-sized key
+void BSCRC32_GenerateCRC_uint64(uint32_t* a_out, void* a_data, uint32_t a_seed);  // hashes a pointer-sized key
 
 struct Table
 {
@@ -1874,17 +1874,17 @@ struct Owner
 	void*           vtbl;   // 00
 	Table table;  // 08
 
-	void BSTHashMapBase_RemoveAt_TESForm_BGSLoadGameSubBuffer(void* const& a_key, void* a_value);
+	void BSTHashMapBase_RemoveAt_BGSLoadGameSubBuffer(void* const& a_key, void* a_value);
 };
-void Owner::BSTHashMapBase_RemoveAt_TESForm_BGSLoadGameSubBuffer(void* const& a_key, void* a_value)
+void Owner::BSTHashMapBase_RemoveAt_BGSLoadGameSubBuffer(void* const& a_key, void* a_value)
 {
 	Table* t = &table;
 	uint32_t hash;
-	BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, a_key, 0);
+	BSCRC32_GenerateCRC_uint64(&hash, a_key, 0);
 	void* value = a_value;
 	t->BSTScatterTableKernel_ConditionalRemoveAt_BGSLoadGameSubBuffer(t->entries, hash, a_key, value);
 }
-}   // namespace ns_BSTHashMapBase_RemoveAt_TESForm_BGSLoadGameSubBuffer
+}   // namespace ns_BSTHashMapBase_RemoveAt_BGSLoadGameSubBuffer
 
 // @f4 0x140d08fd0
 namespace ns_BSTScatterTableKernel_RemoveAt_BGSLoadGameSubBuffer {
@@ -1907,11 +1907,11 @@ void BSTScatterTableKernel_RemoveAt_BGSLoadGameSubBuffer(Arg* a, Arg* b, Arg* c,
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_BGSLoadGameSubBuffer
 
 // @f4 0x140d09000
-namespace ns_BSTScatterTableBase_RemoveAtImpl_TESForm_BGSLoadGameSubBuffer {
-// BSTScatterTableBase_RemoveAtImpl_TESForm_BGSLoadGameSubBuffer: hashes a pointer key and inserts (key, value) into this hash table.
+namespace ns_BSTScatterTableBase_RemoveAtImpl_BGSLoadGameSubBuffer {
+// BSTScatterTableBase_RemoveAtImpl_BGSLoadGameSubBuffer: hashes a pointer key and inserts (key, value) into this hash table.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* a_out, void* a_data, uint32_t a_seed);  // hashes a pointer-sized key
+void BSCRC32_GenerateCRC_uint64(uint32_t* a_out, void* a_data, uint32_t a_seed);  // hashes a pointer-sized key
 
 struct Table
 {
@@ -1922,33 +1922,33 @@ struct Table
 	void*    entries;  // 20
 
 	void BSTScatterTableKernel_ConditionalRemoveAt_BGSLoadGameSubBuffer(void* a_entries, uint32_t a_hash, void* const& a_key, void* const& a_value);
-	void BSTScatterTableBase_RemoveAtImpl_TESForm_BGSLoadGameSubBuffer(void* const& a_key, void* a_value);
+	void BSTScatterTableBase_RemoveAtImpl_BGSLoadGameSubBuffer(void* const& a_key, void* a_value);
 };
 
-void Table::BSTScatterTableBase_RemoveAtImpl_TESForm_BGSLoadGameSubBuffer(void* const& a_key, void* a_value)
+void Table::BSTScatterTableBase_RemoveAtImpl_BGSLoadGameSubBuffer(void* const& a_key, void* a_value)
 {
 	Table* t = this;
 	uint32_t hash;
-	BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, a_key, 0);
+	BSCRC32_GenerateCRC_uint64(&hash, a_key, 0);
 	void* value = a_value;
 	t->BSTScatterTableKernel_ConditionalRemoveAt_BGSLoadGameSubBuffer(t->entries, hash, a_key, value);
 }
-}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_TESForm_BGSLoadGameSubBuffer
+}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_BGSLoadGameSubBuffer
 
 // @f4 0x140d09060
-namespace ns_BGSSaveGameBuffer_SaveDataToBuffer_void_u_int_bool {
-void BGSSaveGameBuffer_SaveDataToBuffer_void_u_int_u_int_bool(char*, void*, void*, uint32_t, uint8_t);
+namespace ns_BGSSaveGameBuffer_SaveDataToBuffer_BGSLoadGameSubBuffer {
+void BGSSaveGameBuffer_SaveDataToBuffer(char*, void*, void*, uint32_t, uint8_t);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void BGSSaveGameBuffer_SaveDataToBuffer_void_u_int_bool(char* arg0, void* arg1, void* arg2, uint8_t arg3)
+void BGSSaveGameBuffer_SaveDataToBuffer_BGSLoadGameSubBuffer(char* arg0, void* arg1, void* arg2, uint8_t arg3)
 {
     uint32_t value1 = *reinterpret_cast<uint32_t*>((arg0 + 0x14));
-    BGSSaveGameBuffer_SaveDataToBuffer_void_u_int_u_int_bool(arg0, arg1, arg2, value1, arg3);
+    BGSSaveGameBuffer_SaveDataToBuffer(arg0, arg1, arg2, value1, arg3);
 }
-}   // namespace ns_BGSSaveGameBuffer_SaveDataToBuffer_void_u_int_bool
+}   // namespace ns_BGSSaveGameBuffer_SaveDataToBuffer_BGSLoadGameSubBuffer
 
 // @f4 0x140d09090
-namespace ns_BSTScatterTableKernel_SetAt_BGSLoadGameSubBuffer_2 {
+namespace ns_BSTScatterTableKernel_SetAt_TESForm_BGSLoadGameSubBuffer_BSTScatterTableHeapAllocator {
 struct ScatterEntry
 {
     uint64_t key;
@@ -1966,10 +1966,10 @@ struct ScatterTable
 };
 
 extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BGSLoadGameSubBuffer(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t key, uint32_t seed);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BGSLoadGameSubBuffer_2(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_TESForm_BGSLoadGameSubBuffer_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
 {
     bool inserted = false;
     if (entries) {
@@ -1982,7 +1982,7 @@ bool BSTScatterTableKernel_SetAt_BGSLoadGameSubBuffer_2(ScatterTable* table, Sca
         } else {
             ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSLoadGameSubBuffer(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
@@ -2002,10 +2002,10 @@ bool BSTScatterTableKernel_SetAt_BGSLoadGameSubBuffer_2(ScatterTable* table, Sca
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSLoadGameSubBuffer_2
+}   // namespace ns_BSTScatterTableKernel_SetAt_TESForm_BGSLoadGameSubBuffer_BSTScatterTableHeapAllocator
 
 // @f4 0x140d091e0
-namespace ns_BSTScatterTableBase_SetAtImpl_TESForm_BGSLoadGameSubBuffer {
+namespace ns_BSTScatterTableBase_SetAtImpl_TESForm_BGSLoadGameSubBuffer_BSTScatterTableHeapAllocator {
 struct HashMap
 {
     uint64_t unk00;
@@ -2015,20 +2015,20 @@ struct HashMap
     void* entries;  // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BGSLoadGameSubBuffer(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_TESForm_BGSLoadGameSubBuffer_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BGSLoadGameSubBuffer(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_TESForm_BGSLoadGameSubBuffer(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_TESForm_BGSLoadGameSubBuffer_BSTScatterTableHeapAllocator(HashMap* map, void** key, void** value)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BGSLoadGameSubBuffer(map, map->entries, keyHash, key, value, &result))
+    while (!BSTScatterTableKernel_SetAt_TESForm_BGSLoadGameSubBuffer_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
         BSTScatterTableBase_Rehash_BGSLoadGameSubBuffer(map);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_TESForm_BGSLoadGameSubBuffer
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_TESForm_BGSLoadGameSubBuffer_BSTScatterTableHeapAllocator
 
 // @f4 0x142a9dab0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSLoadGameSubBuffer {
@@ -2062,52 +2062,52 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSLoadGameSubBuffer
 
 // @f4 0x142a9daf0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSLoadGameSubBuffer {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSLoadGameSubBuffer();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSLoadGameSubBuffer {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSLoadGameSubBuffer();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_BGSLoadGameSubBuffer()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSLoadGameSubBuffer()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSLoadGameSubBuffer);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSLoadGameSubBuffer);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSLoadGameSubBuffer
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSLoadGameSubBuffer
 
 // @f4 0x142a9db00
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSLoadGameSubBuffer_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSLoadGameSubBuffer_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSLoadGameSubBuffer {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSLoadGameSubBuffer();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_BGSLoadGameSubBuffer_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSLoadGameSubBuffer()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSLoadGameSubBuffer_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSLoadGameSubBuffer);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSLoadGameSubBuffer_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSLoadGameSubBuffer
 
 // @f4 0x142a9db10
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSLoadGameSubBuffer_3 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSLoadGameSubBuffer_3();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSLoadGameSubBuffer {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSLoadGameSubBuffer();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_BGSLoadGameSubBuffer_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSLoadGameSubBuffer()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSLoadGameSubBuffer_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSLoadGameSubBuffer);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSLoadGameSubBuffer_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSLoadGameSubBuffer
 
 // @f4 0x142a9db20
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSLoadGameSubBuffer_4 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSLoadGameSubBuffer_4();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSLoadGameSubBuffer {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSLoadGameSubBuffer();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_BGSLoadGameSubBuffer_4()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSLoadGameSubBuffer()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSLoadGameSubBuffer_4);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSLoadGameSubBuffer);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSLoadGameSubBuffer_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSLoadGameSubBuffer
 
 // @f4 0x142a9db30
 namespace ns_init_DEG_15_BGSLoadGameSubBuffer {
@@ -2135,11 +2135,11 @@ void init_DEG_1_BGSLoadGameSubBuffer()
 // @f4 0x142a9db70
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSLoadGameSubBuffer {
 extern unsigned char EmptyIdentifierSC_BGSLoadGameSubBuffer[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_BGSLoadGameSubBuffer()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BGSLoadGameSubBuffer, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSLoadGameSubBuffer, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSLoadGameSubBuffer
 
@@ -2271,37 +2271,37 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSLoadGameSubBuffer
 
 // @f4 0x142bd8ac0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSLoadGameSubBuffer {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSLoadGameSubBuffer {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSLoadGameSubBuffer()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSLoadGameSubBuffer()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSLoadGameSubBuffer
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSLoadGameSubBuffer
 
 // @f4 0x142bd8ad0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSLoadGameSubBuffer_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSLoadGameSubBuffer {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSLoadGameSubBuffer_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSLoadGameSubBuffer()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSLoadGameSubBuffer_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSLoadGameSubBuffer
 
 // @f4 0x142bd8ae0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSLoadGameSubBuffer_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSLoadGameSubBuffer {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSLoadGameSubBuffer_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSLoadGameSubBuffer()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSLoadGameSubBuffer_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSLoadGameSubBuffer
 
 // @f4 0x142bd8af0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSLoadGameSubBuffer_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSLoadGameSubBuffer {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSLoadGameSubBuffer_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSLoadGameSubBuffer()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSLoadGameSubBuffer_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSLoadGameSubBuffer

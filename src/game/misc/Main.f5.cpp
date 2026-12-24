@@ -4,7 +4,7 @@
 
 // @f4 0x142aa0bc0
 namespace ns_init_fAudioRumblePowerAttackAdj {
-extern __declspec(thread) int32_t etMemContextS_2;  // allocation context
+extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
 class SettingCollection
 {
@@ -14,7 +14,7 @@ public:
 };
 
 extern SettingCollection* SettingT_INISettingCollection_pCollection;
-extern uint8_t fAudioRumblePowerAttackAdj_2;
+extern uint8_t fAudioRumblePowerAttackAdj;
 
 void SettingT_INISettingCollection_InitCollection();
 void DestroyINISetting_fAudioRumblePowerAttackAdj_audio();  // src: symbol name
@@ -23,11 +23,11 @@ int atexit_atonexit(void (*a_func)());
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
 int init_fAudioRumblePowerAttackAdj()
 {
-	int32_t saved = etMemContextS_2;
-	etMemContextS_2 = 99;
+	int32_t saved = etMemContextS;
+	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Register(&fAudioRumblePowerAttackAdj_2);
-	etMemContextS_2 = saved;
+	SettingT_INISettingCollection_pCollection->Register(&fAudioRumblePowerAttackAdj);
+	etMemContextS = saved;
 	return atexit_atonexit(DestroyINISetting_fAudioRumblePowerAttackAdj_audio);
 }
 }   // namespace ns_init_fAudioRumblePowerAttackAdj
@@ -41,21 +41,21 @@ SettingT<INISettingCollection> fDefaultMasterVolume("fDefaultMasterVolume:Audio"
 
 // @f4 0x142aa0cc0
 namespace ns_init_fHavokTauRatio {
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_GameSettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_fHavokTauRatio();
-extern "C" uint8_t fHavokTauRatio_2[];
+extern "C" uint8_t fHavokTauRatio[];
 extern "C" void** SettingT_GameSettingCollection_pCollection;
 
 // Initializes and registers the static GameSetting entry.
 // src: reasoned name
 void RegisterGameSetting() {
-    uint32_t prev = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    uint32_t prev = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_GameSettingCollection_pCollection[0])[1])(SettingT_GameSettingCollection_pCollection, &fHavokTauRatio_2);
-    etMemContextS_2 = prev;
+    ((void (__fastcall *)(void*, void*))((void**)SettingT_GameSettingCollection_pCollection[0])[1])(SettingT_GameSettingCollection_pCollection, &fHavokTauRatio);
+    etMemContextS = prev;
     atexit_atonexit(atexit_fHavokTauRatio);
 }
 }   // namespace ns_init_fHavokTauRatio
@@ -153,21 +153,21 @@ SettingT<INISettingCollection> fLocalTreeMipMapLODBiasINI("fLocalTreeMipMapLODBi
 
 // @f4 0x142aa12e0
 namespace ns_init_fMaxActorVegetationCollisionDistance {
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_fMaxActorVegetationCollisionDistance();
-extern "C" uint8_t fMaxActorVegetationCollisionDistance_2[];
+extern "C" uint8_t fMaxActorVegetationCollisionDistance[];
 extern "C" void** SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
 // src: reasoned name
 void RegisterINISetting() {
-    uint32_t prev = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    uint32_t prev = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &fMaxActorVegetationCollisionDistance_2);
-    etMemContextS_2 = prev;
+    ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &fMaxActorVegetationCollisionDistance);
+    etMemContextS = prev;
     atexit_atonexit(atexit_fMaxActorVegetationCollisionDistance);
 }
 }   // namespace ns_init_fMaxActorVegetationCollisionDistance

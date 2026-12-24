@@ -6,7 +6,7 @@
 // @f4 0x14268c4e0
 namespace ns_bnet_VCCS_Catalog_AppendCatalogId {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
-extern const char string_15[];
+extern const char str_d[];
 
 struct CatalogNumber {
     char* first;
@@ -22,21 +22,21 @@ struct CatalogNumber {
         if (first) bnet_impl_detail_ToValue_ctor_helper(first);
     }
     const char* Data() const { return limit == first ? local : first; }
-    CatalogNumber& bnet_impl_detail_FixedString_format_3(const char*, ...);
+    CatalogNumber& bnet_impl_detail_FixedString_format_32_1(const char*, ...);
 };
 class DynFixedString;
-void bnet_Url_AppendQuery_char_char(DynFixedString*, const char*, const char*);
+void bnet_Url_AppendQuery(DynFixedString*, const char*, const char*);
 // src: the catalog_id query key and numeric formatter in the target.
 void bnet_VCCS_Catalog_AppendCatalogId(DynFixedString* path, int id)
 {
-    bnet_Url_AppendQuery_char_char(path, "catalog_id", CatalogNumber().bnet_impl_detail_FixedString_format_3(string_15, id).Data());
+    bnet_Url_AppendQuery(path, "catalog_id", CatalogNumber().bnet_impl_detail_FixedString_format_32_1(str_d, id).Data());
 }
 }   // namespace ns_bnet_VCCS_Catalog_AppendCatalogId
 
 // @f4 0x14268c590
 namespace ns_bnet_VCCS_Catalog_AppendItemId {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
-extern const char string_15[];
+extern const char str_d[];
 
 struct CatalogNumber {
     char* first;
@@ -52,25 +52,25 @@ struct CatalogNumber {
         if (first) bnet_impl_detail_ToValue_ctor_helper(first);
     }
     const char* Data() const { return limit == first ? local : first; }
-    CatalogNumber& bnet_impl_detail_FixedString_format_3(const char*, ...);
+    CatalogNumber& bnet_impl_detail_FixedString_format_32_1(const char*, ...);
 };
 class DynFixedString;
-void bnet_Url_AppendQuery_char_char(DynFixedString*, const char*, const char*);
+void bnet_Url_AppendQuery(DynFixedString*, const char*, const char*);
 // src: the catalog_item_id query key and numeric formatter in the target.
 void bnet_VCCS_Catalog_AppendItemId(DynFixedString* path, int id)
 {
-    bnet_Url_AppendQuery_char_char(path, "catalog_item_id", CatalogNumber().bnet_impl_detail_FixedString_format_3(string_15, id).Data());
+    bnet_Url_AppendQuery(path, "catalog_item_id", CatalogNumber().bnet_impl_detail_FixedString_format_32_1(str_d, id).Data());
 }
 }   // namespace ns_bnet_VCCS_Catalog_AppendItemId
 
 // @f4 0x14268d1f0
-namespace ns_bnet_VCCS_Catalog_BuildUrl_char_2 {
+namespace ns_bnet_VCCS_Catalog_BuildUrl_char_PageInfo {
 // src: reasoned from the strings: builds the bnet VCCS catalog request URL
 // "/catalog/v4/catalog-item/list" with include_fulfillments, catalog_external_id,
 // start_row and stop_row query parameters.
 
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* ptr);        // bnet heap free hook
-extern "C" const char string_2954[];          // "%llu"-style row format
+extern "C" const char str_Iu[];          // "%llu"-style row format
 
 namespace bnet
 {
@@ -90,7 +90,7 @@ namespace bnet
 	public:
 		DynFixedString() : m_length(0) { m_buffer[0] = 0; m_heap.clear(); }
 
-		DynFixedString& bnet_impl_detail_FixedString_format_3(const char* format, ...);   // Format
+		DynFixedString& bnet_impl_detail_FixedString_format_32_1(const char* format, ...);   // Format
 
 		const char* c_str() const { return m_heap.capacity() ? m_heap.data() : m_buffer; }
 
@@ -123,7 +123,7 @@ namespace bnet
 		~Url() { reinterpret_cast<DynFixedString<4000>*>(m_storage)->~DynFixedString(); }
 
 		void bnet_Url_ctor_char(const char* path);                          // constructor body
-		void bnet_Url_AppendQuery_char_char(const char* key, const char* value);        // AddQueryParameter
+		void bnet_Url_AppendQuery(const char* key, const char* value);        // AddQueryParameter
 
 	private:
 		char m_storage[0x1000];
@@ -147,26 +147,26 @@ namespace bnet
 	}
 }
 
-bnet::Url bnet_VCCS_Catalog_BuildUrl_char_2(const char* const& catalogExternalId, const bnet::VCCS::Catalog::PageInfo& page,
+bnet::Url bnet_VCCS_Catalog_BuildUrl_char_PageInfo(const char* const& catalogExternalId, const bnet::VCCS::Catalog::PageInfo& page,
 	bnet::Optional<bool> includeFulfillments)
 {
 	bnet::Url url("/catalog/v4/catalog-item/list");
 	if (includeFulfillments.IsSet())
-		url.bnet_Url_AppendQuery_char_char("include_fulfillments", includeFulfillments.Get() ? "true" : "false");
-	url.bnet_Url_AppendQuery_char_char("catalog_external_id", catalogExternalId);
+		url.bnet_Url_AppendQuery("include_fulfillments", includeFulfillments.Get() ? "true" : "false");
+	url.bnet_Url_AppendQuery("catalog_external_id", catalogExternalId);
 	if (page.count > 0)
 	{
-		url.bnet_Url_AppendQuery_char_char("start_row", bnet::DynFixedString<32>().bnet_impl_detail_FixedString_format_3(string_2954, page.start).c_str());
-		url.bnet_Url_AppendQuery_char_char("stop_row", bnet::DynFixedString<32>().bnet_impl_detail_FixedString_format_3(string_2954, page.GetLast()).c_str());
+		url.bnet_Url_AppendQuery("start_row", bnet::DynFixedString<32>().bnet_impl_detail_FixedString_format_32_1(str_Iu, page.start).c_str());
+		url.bnet_Url_AppendQuery("stop_row", bnet::DynFixedString<32>().bnet_impl_detail_FixedString_format_32_1(str_Iu, page.GetLast()).c_str());
 	}
 	return url;
 }
-}   // namespace ns_bnet_VCCS_Catalog_BuildUrl_char_2
+}   // namespace ns_bnet_VCCS_Catalog_BuildUrl_char_PageInfo
 
 // @f4 0x14268d380
-namespace ns_bnet_VCCS_Catalog_BuildUrl_bnet_VCCS_Catalog_CatalogId_2 {
+namespace ns_bnet_VCCS_Catalog_BuildUrl_bnet_VCCS_Catalog_CatalogId_PageInfo {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
-extern const char string_2954[];
+extern const char str_Iu[];
 
 // A row number formatted as text for a query value.
 struct RowNumber {
@@ -185,14 +185,14 @@ struct RowNumber {
         }
     }
     const char* Data() const { return limit == first ? local : first; }
-    RowNumber& bnet_impl_detail_FixedString_format_3(const char*, ...);
+    RowNumber& bnet_impl_detail_FixedString_format_32_1(const char*, ...);
 };
 // bnet::Url, named after its destructor.
 class bnet_Url_dtor;
 typedef bnet_Url_dtor Url;
 
 void bnet_Url_ctor_char(Url* url, const char* text);
-void bnet_Url_AppendQuery_char_char(Url* url, const char* key, const char* value);
+void bnet_Url_AppendQuery(Url* url, const char* key, const char* value);
 
 class bnet_Url_dtor
 {
@@ -253,21 +253,21 @@ Url bnet::VCCS::Catalog::BuildUrl<bnet::VCCS::Catalog::CatalogId&>(CatalogId& ca
 {
     Url url("/catalog/v4/catalog-item/list");
     if (includeFulfillments.present) {
-        bnet_Url_AppendQuery_char_char(&url, "include_fulfillments", includeFulfillments.value ? "true" : "false");
+        bnet_Url_AppendQuery(&url, "include_fulfillments", includeFulfillments.value ? "true" : "false");
     }
     bnet_VCCS_Catalog_AppendCatalogId_2(&url, catalogId);
     if (page.RowCount() > 0) {
-        bnet_Url_AppendQuery_char_char(&url, "start_row", RowNumber().bnet_impl_detail_FixedString_format_3(string_2954, page.FirstRow()).Data());
-        bnet_Url_AppendQuery_char_char(&url, "stop_row", RowNumber().bnet_impl_detail_FixedString_format_3(string_2954, page.LastRow()).Data());
+        bnet_Url_AppendQuery(&url, "start_row", RowNumber().bnet_impl_detail_FixedString_format_32_1(str_Iu, page.FirstRow()).Data());
+        bnet_Url_AppendQuery(&url, "stop_row", RowNumber().bnet_impl_detail_FixedString_format_32_1(str_Iu, page.LastRow()).Data());
     }
     return url;
 }
-}   // namespace ns_bnet_VCCS_Catalog_BuildUrl_bnet_VCCS_Catalog_CatalogId_2
+}   // namespace ns_bnet_VCCS_Catalog_BuildUrl_bnet_VCCS_Catalog_CatalogId_PageInfo
 
 // @f4 0x142691290
 namespace ns_bnet_VCCS_Catalog_AppendCatalogId_2 {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
-extern const char string_15[];
+extern const char str_d[];
 
 struct CatalogNumber {
     char* first;
@@ -283,13 +283,13 @@ struct CatalogNumber {
         if (first) bnet_impl_detail_ToValue_ctor_helper(first);
     }
     const char* Data() const { return limit == first ? local : first; }
-    CatalogNumber& bnet_impl_detail_FixedString_format_3(const char*, ...);
+    CatalogNumber& bnet_impl_detail_FixedString_format_32_1(const char*, ...);
 };
 class DynFixedString;
-void bnet_Url_AppendQuery_char_char(DynFixedString*, const char*, const char*);
+void bnet_Url_AppendQuery(DynFixedString*, const char*, const char*);
 // src: the catalog_id query key and numeric formatter in the target.
 void bnet_VCCS_Catalog_AppendCatalogId_2(DynFixedString* path, int id)
 {
-    bnet_Url_AppendQuery_char_char(path, "catalog_id", CatalogNumber().bnet_impl_detail_FixedString_format_3(string_15, id).Data());
+    bnet_Url_AppendQuery(path, "catalog_id", CatalogNumber().bnet_impl_detail_FixedString_format_32_1(str_d, id).Data());
 }
 }   // namespace ns_bnet_VCCS_Catalog_AppendCatalogId_2

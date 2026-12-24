@@ -69,7 +69,7 @@ void BSPathingRestrictions_Write(BSPathingRestrictions* restrictions, BSPathingS
 }   // namespace ns_BSPathingRestrictions_Write
 
 // @f4 0x1425623e0
-namespace ns_NiPointer_BSPathingAvoidNodeArray_operator_assign_BSPathingAvoidNodeArray {
+namespace ns_NiPointer_BSPathingAvoidNodeArray_operator_assign_BSPathingRestrictions {
 struct Counted {
     char unused0[0x18];
     volatile long refCount;
@@ -79,7 +79,7 @@ void BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_DecRefCount(Cou
 
 // Assigns a reference-counted pointer to the holder: takes a reference on the new object and drops the old one;
 // returns the holder.
-Counted** NiPointer_BSPathingAvoidNodeArray_operator_assign_BSPathingAvoidNodeArray(Counted** holder, Counted* object)
+Counted** NiPointer_BSPathingAvoidNodeArray_operator_assign_BSPathingRestrictions(Counted** holder, Counted* object)
 {
     Counted* old = *holder;
     if (old != object) {
@@ -93,4 +93,4 @@ Counted** NiPointer_BSPathingAvoidNodeArray_operator_assign_BSPathingAvoidNodeAr
     }
     return holder;
 }
-}   // namespace ns_NiPointer_BSPathingAvoidNodeArray_operator_assign_BSPathingAvoidNodeArray
+}   // namespace ns_NiPointer_BSPathingAvoidNodeArray_operator_assign_BSPathingRestrictions

@@ -100,8 +100,8 @@ public:
 // src: Havok (class name)
 class hkDataClass;
 
-extern const char string_1407[];  // "{"
-extern const char string_722[];  // "}"
+extern const char str_C[];  // "{"
+extern const char str_empty_32[];  // "}"
 
 // src: Havok (class name)
 class hkDataWorld {
@@ -138,9 +138,9 @@ void hkDataWorld::addClassMemberTypeExpression(hkDataClass& klass, const char* n
     if (className) {
         hkStringBuf buf;
         buf.append(expr);
-        buf.append(string_1407);
+        buf.append(str_C);
         buf.append(className);
-        buf.append(string_722);
+        buf.append(str_empty_32);
         type = typeManager.parseTypeExpression(buf.cString());
     } else {
         type = typeManager.parseTypeExpression(expr);

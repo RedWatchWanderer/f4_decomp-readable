@@ -433,8 +433,8 @@ struct png_struct_def
 #define PNG_CHUNK(b1,b2,b3,b4) (PNG_32b(b1,24) | PNG_32b(b2,16) | PNG_32b(b3,8) | PNG_32b(b4,0))
 #define png_iTXt PNG_CHUNK(105,  84,  88, 116)
 
-// png_write_data (src: libpng 1.5.13 pngpriv.h), declared and called through its placeholder png_write_data_2: the shared symbol map does not name it
-PNG_EXTERN void png_write_data_2 PNGARG((png_structp png_ptr,
+// png_write_data (src: libpng 1.5.13 pngpriv.h), declared and called through its placeholder png_write_data: the shared symbol map does not name it
+PNG_EXTERN void png_write_data PNGARG((png_structp png_ptr,
     png_const_bytep data, png_size_t length));
 
 PNG_EXTERN void png_calculate_crc PNGARG((png_structp png_ptr,
@@ -469,9 +469,9 @@ typedef struct
    png_bytep *output_ptr;   /* Array of pointers to output */
 } compression_state;
 /* libpng declares png_text_compress static (file-local); the game calls it out of line, so it is declared here without static, because C cannot declare a static function without its body. */
-// png_text_compress (src: libpng 1.5.13 pngwutil.c), declared and called through its placeholder png_text_compress_2: the shared symbol map does not name it
+// png_text_compress (src: libpng 1.5.13 pngwutil.c), declared and called through its placeholder png_text_compress: the shared symbol map does not name it
 int /* PRIVATE */
-png_text_compress_2(png_structp png_ptr,
+png_text_compress(png_structp png_ptr,
     png_const_charp text, png_size_t text_len, int compression,
     compression_state *comp);
 /* libpng declares png_write_chunk_header static (file-local); the game calls it out of line, so it is declared here without static, because C cannot declare a static function without its body. */
@@ -479,9 +479,9 @@ void
 png_write_chunk_header(png_structp png_ptr, png_uint_32 chunk_name,
     png_uint_32 length);
 /* libpng declares png_write_compressed_data_out static (file-local); the game calls it out of line, so it is declared here without static, because C cannot declare a static function without its body. */
-// png_write_compressed_data_out (src: libpng 1.5.13 pngwutil.c), declared and called through its placeholder png_write_compressed_data_out_2: the shared symbol map does not name it
+// png_write_compressed_data_out (src: libpng 1.5.13 pngwutil.c), declared and called through its placeholder png_write_compressed_data_out: the shared symbol map does not name it
 void /* PRIVATE */
-png_write_compressed_data_out_2(png_structp png_ptr, compression_state *comp,
+png_write_compressed_data_out(png_structp png_ptr, compression_state *comp,
    png_size_t data_len);
 
 // src: libpng 1.5.13 pngwutil.c
@@ -514,7 +514,7 @@ png_write_chunk_data(png_structp png_ptr, png_const_bytep data,
 
    if (data != NULL && length > 0)
    {
-      png_write_data_2(png_ptr, data, length);
+      png_write_data(png_ptr, data, length);
 
       /* Update the CRC after writing the data,
        * in case that the user I/O routine alters it.
@@ -542,7 +542,7 @@ png_write_chunk_end(png_structp png_ptr)
    /* Write the crc in a single operation */
    png_save_uint_32(buf, png_ptr->crc);
 
-   png_write_data_2(png_ptr, buf, (png_size_t)4);
+   png_write_data(png_ptr, buf, (png_size_t)4);
 }
 
 // src: libpng 1.5.13 pngwutil.c
@@ -717,7 +717,7 @@ png_write_iTXt(png_structp png_ptr, int compression, png_const_charp key,
       text_len = png_strlen(text);
 
    /* Compute the compressed data; do it now for the length */
-   text_len = png_text_compress_2(png_ptr, text, text_len, compression - 2,
+   text_len = png_text_compress(png_ptr, text, text_len, compression - 2,
        &comp);
 
 
@@ -759,7 +759,7 @@ png_write_iTXt(png_structp png_ptr, int compression, png_const_charp key,
    png_write_chunk_data(png_ptr, (lang_key ? (png_const_bytep)lang_key : cbuf),
        (png_size_t)(lang_key_len + 1));
 
-   png_write_compressed_data_out_2(png_ptr, &comp, text_len);
+   png_write_compressed_data_out(png_ptr, &comp, text_len);
 
    png_write_chunk_end(png_ptr);
 

@@ -137,7 +137,7 @@ public:
         Scaleform::GFx::Movie::ScaleModeType scaleMode, float backgroundAlpha);
 };
 // The Scaleform manager singleton.  src: PC_PDB_2019 (BSScaleformManager* pinstanceS)
-extern BSScaleformManager* BSTSingletonSDMBase_pinstanceS_52;
+extern BSScaleformManager* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
 
 // What a message to a menu asks.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum UI_MESSAGE_TYPE {
@@ -153,7 +153,7 @@ public:
     void AddMessage(const BSFixedString& menu, UI_MESSAGE_TYPE type);
 };
 // The UI message queue.  src: PC_PDB_2019 (UIMessageQueue* pinstanceS)
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 // The alpha of the shaded objects.  src: reasoned
 extern float real_3f800000;
@@ -263,7 +263,7 @@ LevelUpMenu::LevelUpMenu(const UIMessage&)
 {
     uiMenuFlags |= 0x4010481;
     ucDepthPriority = 9;
-    BSTSingletonSDMBase_pinstanceS_52->LoadMovie(*this, pUIMovie, "LevelUpMenu", "root1.Menu_mc", Scaleform::GFx::Movie::kShowAll, 0.0f);
+    BSTSingletonSDMBase_pinstanceS_BSScaleformManager->LoadMovie(*this, pUIMovie, "LevelUpMenu", "root1.Menu_mc", Scaleform::GFx::Movie::kShowAll, 0.0f);
     BSGFxObject::make_unique_ptr(filterHolder, *pUIMovie.pObject, "root1.Menu_mc");
     BSGFxShaderFXTarget& menu = *filterHolder;
     shaderFXObjects.push_back(filterHolder.get());
@@ -450,7 +450,7 @@ public:
     void AddMessage(const BSFixedString& menu, UI_MESSAGE_TYPE type);
 };
 // The message queue singleton.  src: reasoned
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 namespace InterfaceStrings {
     // src: PC_PDB_2019 (bound name)
@@ -517,7 +517,7 @@ public:
     void CenterCursor();
 };
 // The menu cursor singleton.  src: reasoned
-extern MenuCursor* BSTSingletonSDMBase_pinstanceS_254;
+extern MenuCursor* BSTSingletonSDMBase_pinstanceS_MenuCursor;
 
 // The level-up menu.  src: PC_PDB_2019 (class name); layout src: reasoned (the uses below)
 class LevelUpMenu {
@@ -583,10 +583,10 @@ void LevelUpMenu::Call(const Scaleform::GFx::FunctionHandler::Params& params)
         }
         break;
     case 8:
-        BSTSingletonSDMBase_pinstanceS_254->CenterCursor();
+        BSTSingletonSDMBase_pinstanceS_MenuCursor->CenterCursor();
         break;
     case 9: {
-        UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_35;
+        UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         queue->AddMessage(InterfaceStrings::QLevelUpMenu(), kMessage_Hide);
         UIUtils::PlayMenuSound("UIMenuCancel");
         break;
@@ -635,17 +635,17 @@ struct MenuContents {
 struct LevelUpMenu {
     void LevelUpMenu_InitTextures() const;
 };
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 struct ScopedMemoryContext {
     int saved;
-    explicit ScopedMemoryContext(int context) : saved(etMemContextS_2) {
-        etMemContextS_2 = context;
+    explicit ScopedMemoryContext(int context) : saved(etMemContextS) {
+        etMemContextS = context;
     }
-    ~ScopedMemoryContext() { etMemContextS_2 = saved; }
+    ~ScopedMemoryContext() { etMemContextS = saved; }
 };
 extern unsigned int S3_LevelUpMenu;
 void BSFixedString_ctor_char(void*, const char*);
-void BSFixedString_operator_assign_BSFixedString(void*, void*);
+void BSFixedString_operator_assign(void*, void*);
 void BSShaderManager_GetTexture(const char*, bool, NiPointer<NiTexture>&, bool, bool, bool);
 extern "C" int atexit(void (*)());
 extern BSFixedString topTextureID;
@@ -665,7 +665,7 @@ static inline void loadTexture(BSScaleformExternalTexture& target, NiPointer<NiT
             atexit(cleanup);
         }
         BSShaderManager_GetTexture(path, true, output, false, false, false);
-        BSFixedString_operator_assign_BSFixedString(&output.m_pObject->m_kName, &name);
+        BSFixedString_operator_assign(&output.m_pObject->m_kName, &name);
         NiPointer<NiTexture> texture(output);
         target.BSScaleformExternalTexture_SetTexture(texture.m_pObject);
     }
@@ -729,12 +729,12 @@ private:
 }
 
 enum MEM_CONTEXT { kMenuMemoryContext = 0x44 };
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 class AutoMemContext {
 public:
-    explicit AutoMemContext(MEM_CONTEXT context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~AutoMemContext() { etMemContextS_2 = previous; }
+    explicit AutoMemContext(MEM_CONTEXT context) : previous(etMemContextS) { etMemContextS = context; }
+    ~AutoMemContext() { etMemContextS = previous; }
 
 private:
     MEM_CONTEXT previous;
@@ -802,19 +802,19 @@ private:
 }
 
 enum MEM_CONTEXT { kMenuMemoryContext = 0x44 };
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 class AutoMemContext {
 public:
-    explicit AutoMemContext(MEM_CONTEXT context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~AutoMemContext() { etMemContextS_2 = previous; }
+    explicit AutoMemContext(MEM_CONTEXT context) : previous(etMemContextS) { etMemContextS = context; }
+    ~AutoMemContext() { etMemContextS = previous; }
 
 private:
     MEM_CONTEXT previous;
 };
 
 class BSInputDeviceManager;
-extern BSInputDeviceManager* BSTSingletonSDMBase_pinstanceS_116;
+extern BSInputDeviceManager* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
 extern "C" bool BSInputDeviceManager_QUsingGamepad(const BSInputDeviceManager* manager); // IsGamepadEnabled
 extern const float fPipboyGridZoomSpeed_uValue_str; // Grid zoom speed.
 extern const float fPipboyGridZoomWheelSpeed_uValue_str; // Non-gamepad zoom multiplier.
@@ -833,7 +833,7 @@ private:
 void LevelUpMenu::ZoomGrid(float amount) {
     AutoMemContext context(kMenuMemoryContext);
     float inputScale = 1.0f;
-    if (!BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_116))
+    if (!BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager))
         inputScale = fPipboyGridZoomWheelSpeed_uValue_str;
     Scaleform::GFx::Value args[1] = {inputScale * amount * fPipboyGridZoomSpeed_uValue_str * appTimer_fDelta};
     perkGrid.Invoke("ZoomGrid", nullptr, args, 1);
@@ -1029,7 +1029,7 @@ protected:
 };
 
 // The empty string.  src: reasoned
-extern const char string_2[];
+extern const char str_empty[];
 
 // The heap policy of BSStringT.  src: PC_PDB_2019 (class name)
 class DynamicMemoryManagementPol;
@@ -1048,7 +1048,7 @@ public:
     }
     // src: PC_PDB_2019 (bound name)
     bool Set(const C* string, uint64_t maxLength);
-    const C* c_str() const { return pString ? pString : string_2; }
+    const C* c_str() const { return pString ? pString : str_empty; }
     __forceinline unsigned int GetLength() const { return sLen == 0xffff ? static_cast<unsigned int>(strlen(pString)) : sLen; }
 
     C* pString;
@@ -1170,12 +1170,12 @@ public:
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 

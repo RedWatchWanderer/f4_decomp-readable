@@ -3,6 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include <cstdint>
 #include <intrin.h>
+#include <stdint.h>
 
 // @f4 0x1418e1bc0
 namespace ns_finishLoadedObjecthkbBehaviorReferenceGenerator {
@@ -48,3 +49,44 @@ void* getVtablehkbBehaviorReferenceGenerator()
     return obj.vtable;
 }
 }   // namespace ns_getVtablehkbBehaviorReferenceGenerator
+
+// @f4 0x142ae2a70
+namespace ns_init_hkbBehaviorReferenceGeneratorClass {
+extern unsigned char hkbBehaviorReferenceGenerator_Members[];
+extern unsigned char hkbGeneratorClass[];
+extern unsigned char hkbBehaviorReferenceGeneratorClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
+
+void init_hkbBehaviorReferenceGeneratorClass()
+{
+    hkClass_ctor(hkbBehaviorReferenceGeneratorClass, "hkbBehaviorReferenceGenerator", hkbGeneratorClass, 152, 0, 0, 0, 0, hkbBehaviorReferenceGenerator_Members, 2, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hkbBehaviorReferenceGeneratorClass
+
+// @f4 0x142ae2ae0
+namespace ns_init_hkbBehaviorReferenceGeneratorTypeInfo {
+// The dynamic initializer of a static object, written out as the function the compiler generates, because the
+// checker binds only placeholders.
+
+void* getVtablehkbBehaviorReferenceGenerator();
+extern unsigned char finishLoadedObjecthkbBehaviorReferenceGenerator[];
+extern unsigned char cleanupLoadedObjecthkbBehaviorReferenceGenerator[];
+extern const char* hkbBehaviorReferenceGeneratorTypeInfo;
+extern const char* hkbBehaviorReferenceGeneratorTypeInfo_m_scopedName;
+extern void* hkbBehaviorReferenceGeneratorTypeInfo_m_finishLoadedObjectFunction;
+extern void* hkbBehaviorReferenceGeneratorTypeInfo_m_cleanupLoadedObjectFunction;
+extern void* hkbBehaviorReferenceGeneratorTypeInfo_m_vtable;
+extern uint64_t hkbBehaviorReferenceGeneratorTypeInfo_m_size;
+
+void init_hkbBehaviorReferenceGeneratorTypeInfo()
+{
+    void* parent = getVtablehkbBehaviorReferenceGenerator();
+    hkbBehaviorReferenceGeneratorTypeInfo_m_size = 0x98;
+    hkbBehaviorReferenceGeneratorTypeInfo = "hkbBehaviorReferenceGenerator";
+    hkbBehaviorReferenceGeneratorTypeInfo_m_scopedName = "!hkbBehaviorReferenceGenerator";
+    hkbBehaviorReferenceGeneratorTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbBehaviorReferenceGenerator;
+    hkbBehaviorReferenceGeneratorTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbBehaviorReferenceGenerator;
+    hkbBehaviorReferenceGeneratorTypeInfo_m_vtable = parent;
+}
+}   // namespace ns_init_hkbBehaviorReferenceGeneratorTypeInfo

@@ -1,10 +1,2160 @@
 // Functions of game/misc/DeferredDeleter in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSSpinLock.h"
-#include <intrin.h>
-#include <new>
 #include "BSTArray.h"
+#include <intrin.h>
+#include "TESForm.h"
+#include <emmintrin.h>
+#include <new>
 #include <cstdint>
+
+// @f4 0x140d307b0
+namespace ns_BSTArray_MoveItems_DeferredDeleter {
+struct BSTEventSinkDeferredDeleter_QueueStatusEvent;  // BSTEventSink<DeferredDeleter::QueueStatusEvent>
+
+// BSTArray<BSTEventSink<DeferredDeleter::QueueStatusEvent>*, BSTArrayHeapAllocator>
+struct BSTEventSinkDeferredDeleter_QueueStatusEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
+    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+};
+
+// Moves count items from srcIndex to destIndex inside the block.
+void BSTEventSinkDeferredDeleter_QueueStatusEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+{
+    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkDeferredDeleter_QueueStatusEvent*));
+}
+}   // namespace ns_BSTArray_MoveItems_DeferredDeleter
+
+// @f4 0x140d307e0
+namespace ns_BSTLocklessQueue_PtrMultiProdCons_TESBoundObject_128_0_Next {
+// Lock-free bounded ring queue: claim a slot at the head index with a CAS,
+// detach the entry, then advance the reclaim index while released slots are empty.
+// src: reasoned name
+struct DshRing {
+    void* slots[128];
+    volatile long head;
+    char pad1[124];
+    volatile long reclaim;
+    char pad2[124];
+    volatile long tail;
+};
+
+void* RingQueuePop(DshRing* q)
+{
+    long head = q->head;
+    long tail = q->tail;
+    for (;;) {
+        if (head == tail)
+            return nullptr;
+        if (_InterlockedCompareExchange(&q->head, head + 1, head) == head)
+            break;
+        head = q->head;
+        tail = q->tail;
+    }
+
+    void** slot = q->slots + ((unsigned long)head & 0x7f);
+    void* item = *slot;
+    *slot = nullptr;
+
+    long n = q->reclaim;
+    for (;;) {
+        if (q->slots[q->reclaim & 0x7f] != nullptr)
+            break;
+        if (q->reclaim == q->head)
+            break;
+        if (_InterlockedCompareExchange(&q->reclaim, n + 1, n) != n)
+            break;
+        n = q->reclaim;
+    }
+    return item;
+}
+}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_TESBoundObject_128_0_Next
+
+// @f4 0x140d30890
+namespace ns_BSTLocklessQueue_PtrMultiProdCons_MuzzleFlash_64_0_Next {
+// Lock-free bounded ring queue: claim a slot at the head index with a CAS,
+// detach the entry, then advance the reclaim index while released slots are empty.
+// src: reasoned name
+struct DshRing {
+    void* slots[64];
+    volatile long head;
+    char pad1[124];
+    volatile long reclaim;
+    char pad2[124];
+    volatile long tail;
+};
+
+void* RingQueuePop(DshRing* q)
+{
+    long head = q->head;
+    long tail = q->tail;
+    for (;;) {
+        if (head == tail)
+            return nullptr;
+        if (_InterlockedCompareExchange(&q->head, head + 1, head) == head)
+            break;
+        head = q->head;
+        tail = q->tail;
+    }
+
+    void** slot = q->slots + ((unsigned long)head & 0x3f);
+    void* item = *slot;
+    *slot = nullptr;
+
+    long n = q->reclaim;
+    for (;;) {
+        if (q->slots[q->reclaim & 0x3f] != nullptr)
+            break;
+        if (q->reclaim == q->head)
+            break;
+        if (_InterlockedCompareExchange(&q->reclaim, n + 1, n) != n)
+            break;
+        n = q->reclaim;
+    }
+    return item;
+}
+}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_MuzzleFlash_64_0_Next
+
+// @f4 0x140d30940
+namespace ns_BSTLocklessQueue_PtrMultiProdCons_MovieResource_8_0_Next {
+// A lock-free ring of 8 pointers; each cursor sits on its own cache line.
+struct PointerRing8 {
+    void* slots[8];
+    uint64_t pad40;
+    uint64_t pad48;
+    uint64_t pad50;
+    uint64_t pad58;
+    uint64_t pad60;
+    uint64_t pad68;
+    uint64_t pad70;
+    uint64_t pad78;
+    volatile long readCursor;
+    uint32_t pad84;
+    uint64_t pad88;
+    uint64_t pad90;
+    uint64_t pad98;
+    uint64_t padA0;
+    uint64_t padA8;
+    uint64_t padB0;
+    uint64_t padB8;
+    uint64_t padC0;
+    uint64_t padC8;
+    uint64_t padD0;
+    uint64_t padD8;
+    uint64_t padE0;
+    uint64_t padE8;
+    uint64_t padF0;
+    uint64_t padF8;
+    volatile long releaseCursor;
+    uint32_t pad104;
+    uint64_t pad108;
+    uint64_t pad110;
+    uint64_t pad118;
+    uint64_t pad120;
+    uint64_t pad128;
+    uint64_t pad130;
+    uint64_t pad138;
+    uint64_t pad140;
+    uint64_t pad148;
+    uint64_t pad150;
+    uint64_t pad158;
+    uint64_t pad160;
+    uint64_t pad168;
+    uint64_t pad170;
+    uint64_t pad178;
+    volatile long writeCursor;
+};
+
+// Takes the next pointer, or null when the ring is empty; then moves the release cursor past emptied slots.
+void* BSTLocklessQueue_PtrMultiProdCons_MovieResource_8_0_Next(PointerRing8* ring) {
+    long read = ring->readCursor;
+    while (read != ring->writeCursor) {
+        if (_InterlockedCompareExchange(&ring->readCursor, read + 1, read) == read) {
+            void* item = ring->slots[read & 7];
+            ring->slots[read & 7] = 0;
+            long release = ring->releaseCursor;
+            while (ring->slots[ring->releaseCursor & 7] == 0) {
+                if (ring->releaseCursor == ring->readCursor) {
+                    break;
+                }
+                if (_InterlockedCompareExchange(&ring->releaseCursor, release + 1, release) != release) {
+                    break;
+                }
+                release = ring->releaseCursor;
+            }
+            return item;
+        }
+        read = ring->readCursor;
+    }
+    return 0;
+}
+}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_MovieResource_8_0_Next
+
+// @f4 0x140d309f0
+namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_4096 {
+struct LockFreeQueue {
+    void* items[0x1000];
+    volatile long readHead;
+    uint32_t pad00;
+    uint64_t gap1_00;
+    uint64_t gap1_01;
+    uint64_t gap1_02;
+    uint64_t gap1_03;
+    uint64_t gap1_04;
+    uint64_t gap1_05;
+    uint64_t gap1_06;
+    uint64_t gap1_07;
+    uint64_t gap1_08;
+    uint64_t gap1_09;
+    uint64_t gap1_10;
+    uint64_t gap1_11;
+    uint64_t gap1_12;
+    uint64_t gap1_13;
+    uint64_t gap1_14;
+    volatile long readTail;
+    uint32_t pad01;
+    uint64_t gap2_00;
+    uint64_t gap2_01;
+    uint64_t gap2_02;
+    uint64_t gap2_03;
+    uint64_t gap2_04;
+    uint64_t gap2_05;
+    uint64_t gap2_06;
+    uint64_t gap2_07;
+    uint64_t gap2_08;
+    uint64_t gap2_09;
+    uint64_t gap2_10;
+    uint64_t gap2_11;
+    uint64_t gap2_12;
+    uint64_t gap2_13;
+    uint64_t gap2_14;
+    volatile long writeHead;
+
+    void* BSTLocklessQueue_PtrMultiProdCons_Next_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_4096();
+};
+
+// Pops the next item from a lock-free ring buffer and advances the read tail.
+// src: reasoned name
+void* LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Next_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_4096() {
+    for (;;) {
+        long head = readHead;
+        if (head == writeHead) {
+            return nullptr;
+        }
+        if (_InterlockedCompareExchange(&readHead, head + 1, head) == head) {
+            void* item = items[head & 0xfff];
+            items[head & 0xfff] = nullptr;
+            long tail = readTail;
+            if (!items[readTail & 0xfff]) {
+                do {
+                    if (readTail == readHead) {
+                        break;
+                    }
+                    if (_InterlockedCompareExchange(&readTail, tail + 1, tail) != tail) {
+                        break;
+                    }
+                    tail = readTail;
+                } while (!items[readTail & 0xfff]);
+            }
+            return item;
+        }
+    }
+}
+}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_4096
+
+// @f4 0x140d30ab0
+namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_128 {
+// Lock-free bounded ring queue: claim a slot at the head index with a CAS,
+// detach the entry, then advance the reclaim index while released slots are empty.
+// src: reasoned name
+struct DshRing {
+    void* slots[128];
+    volatile long head;
+    char pad1[124];
+    volatile long reclaim;
+    char pad2[124];
+    volatile long tail;
+};
+
+void* RingQueuePop(DshRing* q)
+{
+    long head = q->head;
+    long tail = q->tail;
+    for (;;) {
+        if (head == tail)
+            return nullptr;
+        if (_InterlockedCompareExchange(&q->head, head + 1, head) == head)
+            break;
+        head = q->head;
+        tail = q->tail;
+    }
+
+    void** slot = q->slots + ((unsigned long)head & 0x7f);
+    void* item = *slot;
+    *slot = nullptr;
+
+    long n = q->reclaim;
+    for (;;) {
+        if (q->slots[q->reclaim & 0x7f] != nullptr)
+            break;
+        if (q->reclaim == q->head)
+            break;
+        if (_InterlockedCompareExchange(&q->reclaim, n + 1, n) != n)
+            break;
+        n = q->reclaim;
+    }
+    return item;
+}
+}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_128
+
+// @f4 0x140d30b60
+namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_BSAnimationGraphManager {
+// Lock-free bounded ring queue: claim a slot at the head index with a CAS,
+// detach the entry, then advance the reclaim index while released slots are empty.
+// src: reasoned name
+struct DshRing {
+    void* slots[128];
+    volatile long head;
+    char pad1[124];
+    volatile long reclaim;
+    char pad2[124];
+    volatile long tail;
+};
+
+void* RingQueuePop(DshRing* q)
+{
+    long head = q->head;
+    long tail = q->tail;
+    for (;;) {
+        if (head == tail)
+            return nullptr;
+        if (_InterlockedCompareExchange(&q->head, head + 1, head) == head)
+            break;
+        head = q->head;
+        tail = q->tail;
+    }
+
+    void** slot = q->slots + ((unsigned long)head & 0x7f);
+    void* item = *slot;
+    *slot = nullptr;
+
+    long n = q->reclaim;
+    for (;;) {
+        if (q->slots[q->reclaim & 0x7f] != nullptr)
+            break;
+        if (q->reclaim == q->head)
+            break;
+        if (_InterlockedCompareExchange(&q->reclaim, n + 1, n) != n)
+            break;
+        n = q->reclaim;
+    }
+    return item;
+}
+}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_BSAnimationGraphManager
+
+// @f4 0x140d30c10
+namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_BipedAnim {
+// Lock-free bounded ring queue: claim a slot at the head index with a CAS,
+// detach the entry, then advance the reclaim index while released slots are empty.
+// src: reasoned name
+struct RingQueue {
+    void* slots[128];
+    volatile long head;
+    char pad1[124];
+    volatile long reclaim;
+    char pad2[124];
+    volatile long tail;
+};
+
+void* RingQueuePop(RingQueue* q)
+{
+    long head = q->head;
+    long tail = q->tail;
+    for (;;) {
+        if (head == tail)
+            return nullptr;
+        if (_InterlockedCompareExchange(&q->head, head + 1, head) == head)
+            break;
+        head = q->head;
+        tail = q->tail;
+    }
+
+    void** slot = q->slots + ((unsigned long)head & 0x7f);
+    void* item = *slot;
+    *slot = nullptr;
+
+    long n = q->reclaim;
+    for (;;) {
+        if (q->slots[q->reclaim & 0x7f] != nullptr)
+            break;
+        if (q->reclaim == q->head)
+            break;
+        if (_InterlockedCompareExchange(&q->reclaim, n + 1, n) != n)
+            break;
+        n = q->reclaim;
+    }
+    return item;
+}
+}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_BipedAnim
+
+// @f4 0x140d30cc0
+namespace ns_BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSCloneReserver_128_0_Next {
+// Lock-free bounded ring queue: claim a slot at the head index with a CAS,
+// detach the entry, then advance the reclaim index while released slots are empty.
+// src: reasoned name
+struct RingQueue {
+    void* slots[128];
+    volatile long head;
+    char pad1[124];
+    volatile long reclaim;
+    char pad2[124];
+    volatile long tail;
+};
+
+void* RingQueuePop(RingQueue* q)
+{
+    long head = q->head;
+    long tail = q->tail;
+    for (;;) {
+        if (head == tail)
+            return nullptr;
+        if (_InterlockedCompareExchange(&q->head, head + 1, head) == head)
+            break;
+        head = q->head;
+        tail = q->tail;
+    }
+
+    void** slot = q->slots + ((unsigned long)head & 0x7f);
+    void* item = *slot;
+    *slot = nullptr;
+
+    long n = q->reclaim;
+    for (;;) {
+        if (q->slots[q->reclaim & 0x7f] != nullptr)
+            break;
+        if (q->reclaim == q->head)
+            break;
+        if (_InterlockedCompareExchange(&q->reclaim, n + 1, n) != n)
+            break;
+        n = q->reclaim;
+    }
+    return item;
+}
+}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSCloneReserver_128_0_Next
+
+// @f4 0x140d30d70
+namespace ns_BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_4096_0_Next {
+struct LockFreeQueue {
+    void* items[0x1000];
+    volatile long readHead;
+    uint32_t pad00;
+    uint64_t gap1_00;
+    uint64_t gap1_01;
+    uint64_t gap1_02;
+    uint64_t gap1_03;
+    uint64_t gap1_04;
+    uint64_t gap1_05;
+    uint64_t gap1_06;
+    uint64_t gap1_07;
+    uint64_t gap1_08;
+    uint64_t gap1_09;
+    uint64_t gap1_10;
+    uint64_t gap1_11;
+    uint64_t gap1_12;
+    uint64_t gap1_13;
+    uint64_t gap1_14;
+    volatile long readTail;
+    uint32_t pad01;
+    uint64_t gap2_00;
+    uint64_t gap2_01;
+    uint64_t gap2_02;
+    uint64_t gap2_03;
+    uint64_t gap2_04;
+    uint64_t gap2_05;
+    uint64_t gap2_06;
+    uint64_t gap2_07;
+    uint64_t gap2_08;
+    uint64_t gap2_09;
+    uint64_t gap2_10;
+    uint64_t gap2_11;
+    uint64_t gap2_12;
+    uint64_t gap2_13;
+    uint64_t gap2_14;
+    volatile long writeHead;
+
+    void* BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_4096_0_Next();
+};
+
+// Pops the next item from a lock-free ring buffer and advances the read tail.
+// src: reasoned name
+void* LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_4096_0_Next() {
+    for (;;) {
+        long head = readHead;
+        if (head == writeHead) {
+            return nullptr;
+        }
+        if (_InterlockedCompareExchange(&readHead, head + 1, head) == head) {
+            void* item = items[head & 0xfff];
+            items[head & 0xfff] = nullptr;
+            long tail = readTail;
+            if (!items[readTail & 0xfff]) {
+                do {
+                    if (readTail == readHead) {
+                        break;
+                    }
+                    if (_InterlockedCompareExchange(&readTail, tail + 1, tail) != tail) {
+                        break;
+                    }
+                    tail = readTail;
+                } while (!items[readTail & 0xfff]);
+            }
+            return item;
+        }
+    }
+}
+}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_4096_0_Next
+
+// @f4 0x140d30e30
+namespace ns_BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_32_0_Next {
+// Lock-free bounded ring queue: claim a slot at the head index with a CAS,
+// detach the entry, then advance the reclaim index while released slots are empty.
+// src: reasoned name
+struct RingQueue {
+    void* slots[32];
+    volatile long head;
+    char pad1[124];
+    volatile long reclaim;
+    char pad2[124];
+    volatile long tail;
+};
+
+void* RingQueuePop(RingQueue* q)
+{
+    long head = q->head;
+    long tail = q->tail;
+    for (;;) {
+        if (head == tail)
+            return nullptr;
+        if (_InterlockedCompareExchange(&q->head, head + 1, head) == head)
+            break;
+        head = q->head;
+        tail = q->tail;
+    }
+
+    void** slot = q->slots + ((unsigned long)head & 0x1f);
+    void* item = *slot;
+    *slot = nullptr;
+
+    long n = q->reclaim;
+    for (;;) {
+        if (q->slots[q->reclaim & 0x1f] != nullptr)
+            break;
+        if (q->reclaim == q->head)
+            break;
+        if (_InterlockedCompareExchange(&q->reclaim, n + 1, n) != n)
+            break;
+        n = q->reclaim;
+    }
+    return item;
+}
+}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_32_0_Next
+
+// @f4 0x140d30ee0
+namespace ns_BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_128_0_Next {
+// Lock-free bounded ring queue: claim a slot at the head index with a CAS,
+// detach the entry, then advance the reclaim index while released slots are empty.
+// src: reasoned name
+struct RingQueue {
+    void* slots[128];
+    volatile long head;
+    char pad1[124];
+    volatile long reclaim;
+    char pad2[124];
+    volatile long tail;
+};
+
+void* RingQueuePop(RingQueue* q)
+{
+    long head = q->head;
+    long tail = q->tail;
+    for (;;) {
+        if (head == tail)
+            return nullptr;
+        if (_InterlockedCompareExchange(&q->head, head + 1, head) == head)
+            break;
+        head = q->head;
+        tail = q->tail;
+    }
+
+    void** slot = q->slots + ((unsigned long)head & 0x7f);
+    void* item = *slot;
+    *slot = nullptr;
+
+    long n = q->reclaim;
+    for (;;) {
+        if (q->slots[q->reclaim & 0x7f] != nullptr)
+            break;
+        if (q->reclaim == q->head)
+            break;
+        if (_InterlockedCompareExchange(&q->reclaim, n + 1, n) != n)
+            break;
+        n = q->reclaim;
+    }
+    return item;
+}
+}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_128_0_Next
+
+// @f4 0x140d30f90
+namespace ns_BSTLocklessQueue_PtrMultiProdCons_NiPointer_QueuedFile_128_0_Next {
+struct LFQueue {
+    void* slots[128];       // 0x000
+    volatile uint32_t head;          // 0x400
+    char pad404[0x7c];
+    volatile uint32_t cleanup;       // 0x480
+    char pad484[0x7c];
+    volatile uint32_t limit;         // 0x500
+
+    void* BSTLocklessQueue_PtrMultiProdCons_NiPointer_QueuedFile_128_0_Next();
+};
+
+void* LFQueue::BSTLocklessQueue_PtrMultiProdCons_NiPointer_QueuedFile_128_0_Next() {
+    uint32_t index = head;
+    while (index != limit) {
+        if ((uint32_t)_InterlockedCompareExchange((long*)&head, index + 1, index) == index) {
+            void* item = slots[index & 0x7f];
+            slots[index & 0x7f] = 0;
+            uint32_t c = cleanup;
+            while (slots[cleanup & 0x7f] == 0) {
+                if (cleanup == head)
+                    break;
+                if ((uint32_t)_InterlockedCompareExchange((long*)&cleanup, c + 1, c) != c)
+                    break;
+                c = cleanup;
+            }
+            return item;
+        }
+        index = head;
+    }
+    return 0;
+}
+}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_NiPointer_QueuedFile_128_0_Next
+
+// @f4 0x140d31040
+namespace ns_BSTEventSource_DeferredDeleter_QueueStatusEvent_Notify {
+void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
+
+// BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
+extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
+extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
+
+// A BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>, its vtable set by hand.
+struct Unknown_Functor {
+    const void* const* vtable;
+    BSTArrayHeapAllocator* allocator;
+};
+
+template <class T>
+inline T Min(T a, T b) { return a < b ? a : b; }
+
+// A position in a BSTArray.
+template <class T>
+class BSTArrayIterator {
+public:
+    explicit BSTArrayIterator(T* item) : item(item) {}
+    T*& Get() { return item; }
+    T& operator*() const { return *item; }
+    BSTArrayIterator& operator++()
+    {
+        ++Get();
+        return *this;
+    }
+    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
+
+    T* item;
+};
+
+// A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
+template <class T>
+class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
+public:
+    BSTArrayIterator<T> begin()
+    {
+        T* first = nullptr;
+        if (size) {
+            first = static_cast<T*>(data);
+        }
+        return BSTArrayIterator<T>(first);
+    }
+    BSTArrayIterator<T> end()
+    {
+        T* last;
+        if (size == 0) {
+            last = nullptr;
+        } else {
+            last = static_cast<T*>(data) + size;
+        }
+        return BSTArrayIterator<T>(last);
+    }
+
+    uint32_t GetItemIndex(const T& item) const
+    {
+        uint32_t index = (uint32_t)-1;
+        for (uint32_t i = 0; i < size && index == (uint32_t)-1; ++i) {
+            if (static_cast<T*>(data)[i] == item) {
+                index = i;
+            }
+        }
+        return index;
+    }
+
+    void Add(const T& item)
+    {
+        Unknown_Functor functor;
+        functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+        functor.allocator = this;
+        uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(T));
+        functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
+        if (index != (uint32_t)-1) {
+            T* slot = static_cast<T*>(data) + index;
+            if (slot) {
+                *slot = item;
+            }
+        }
+    }
+
+    void Clear()
+    {
+        if (data) {
+            size = 0;
+        }
+    }
+
+    void RemoveFast(uint32_t index)
+    {
+        uint32_t moved = 1;
+        uint32_t count = size - index - 1;
+        if (count < moved) {
+            moved = count;
+        }
+        MoveItems(data, index, size - moved, moved, sizeof(T));
+        --size;
+    }
+};
+
+class UnknownEvent;
+class Unknown;
+
+// A receiver of events.  src: RTTI (BSTEventSink)
+class UnknownSink {
+public:
+    virtual ~UnknownSink();
+    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+};
+
+// An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
+// src: RTTI (BSTEventSource)
+class Unknown {
+public:
+    BSSpinLock lock;
+    BSTArray<UnknownSink*> sinks;
+    BSTArray<UnknownSink*> pendingRegisters;
+    BSTArray<UnknownSink*> pendingUnregisters;
+    int8_t notifying;
+
+    void BSTEventSource_DeferredDeleter_QueueStatusEvent_Notify(const UnknownEvent* event);
+};
+
+// Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
+// unregistered meanwhile; a sink that returns non-zero stops the notification.
+void Unknown::BSTEventSource_DeferredDeleter_QueueStatusEvent_Notify(const UnknownEvent* event)
+{
+    BSSpinLock_Lock(&lock, nullptr);
+    if (!notifying && pendingRegisters.size) {
+        for (auto& sink : pendingRegisters) {
+            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
+                sinks.Add(sink);
+            }
+        }
+        pendingRegisters.Clear();
+    }
+    ++notifying;
+    for (auto& sink : sinks) {
+        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+            if (sink->ProcessEvent(event, this)) {
+                break;
+            }
+        }
+    }
+    if (!--notifying && pendingUnregisters.size) {
+        for (auto& sink : pendingUnregisters) {
+            uint32_t index = sinks.GetItemIndex(sink);
+            if (index != (uint32_t)-1) {
+                sinks.RemoveFast(index);
+            }
+        }
+        pendingUnregisters.Clear();
+    }
+    lock.Unlock();
+}
+}   // namespace ns_BSTEventSource_DeferredDeleter_QueueStatusEvent_Notify
+
+// @f4 0x140d325a0
+namespace ns_ProcessQueuePolicyBase_ReferenceQueuePolicy_PopProcessedItem {
+struct KeyHandler
+{
+    virtual bool Handle(uint32_t& key, void* argument);
+
+    uint8_t unknown008[0x78];
+    uint8_t table;
+};
+
+bool QueueWithOverflow_Pop_BSPointerHandle_2048(void* table, uint32_t& key);
+
+// 2 when the table yields no key, otherwise 0 when the handler accepts it and 1 when it does not.
+int ProcessQueuePolicyBase_ReferenceQueuePolicy_PopProcessedItem(KeyHandler* handler, void* argument)
+{
+    uint32_t key = 0;
+    int result = 2;
+    if (QueueWithOverflow_Pop_BSPointerHandle_2048(&handler->table, key))
+        result = handler->Handle(key, argument) ? 0 : 1;
+    return result;
+}
+}   // namespace ns_ProcessQueuePolicyBase_ReferenceQueuePolicy_PopProcessedItem
+
+// @f4 0x140d32690
+namespace ns_CleanupQueue_PostCleanup_Actor3DQueuePolicy {
+extern __declspec(thread) volatile int etMemContextS;
+
+// src: reasoned; touches the thread-local value (reads it and writes it back). Name unknown.
+void CleanupQueue_PostCleanup_Actor3DQueuePolicy()
+{
+    etMemContextS = etMemContextS;
+}
+}   // namespace ns_CleanupQueue_PostCleanup_Actor3DQueuePolicy
+
+// @f4 0x140d326b0
+namespace ns_CleanupQueue_PostCleanup_AnimationQueuePolicy {
+extern __declspec(thread) volatile int etMemContextS;
+
+// src: reasoned; touches the thread-local value (reads it and writes it back). Name unknown.
+void CleanupQueue_PostCleanup_AnimationQueuePolicy()
+{
+    etMemContextS = etMemContextS;
+}
+}   // namespace ns_CleanupQueue_PostCleanup_AnimationQueuePolicy
+
+// @f4 0x140d326d0
+namespace ns_CleanupQueue_PostCleanup_BaseObjectQueuePolicy {
+extern __declspec(thread) volatile int etMemContextS;
+
+// src: reasoned; touches the thread-local value (reads it and writes it back). Name unknown.
+void CleanupQueue_PostCleanup_BaseObjectQueuePolicy()
+{
+    etMemContextS = etMemContextS;
+}
+}   // namespace ns_CleanupQueue_PostCleanup_BaseObjectQueuePolicy
+
+// @f4 0x140d326f0
+namespace ns_CleanupQueue_PostCleanup_BipedAnimQueuePolicy {
+extern __declspec(thread) volatile int etMemContextS;
+
+// src: reasoned; touches the thread-local value (reads it and writes it back). Name unknown.
+void CleanupQueue_PostCleanup_BipedAnimQueuePolicy()
+{
+    etMemContextS = etMemContextS;
+}
+}   // namespace ns_CleanupQueue_PostCleanup_BipedAnimQueuePolicy
+
+// @f4 0x140d32710
+namespace ns_CleanupQueue_PostCleanup_CloneReserverQueuePolicy {
+// Per-thread 32-bit slot of the animation cleanup queue. It is volatile, so
+// the read and the write-back below both stay in the generated code.
+extern __declspec(thread) volatile int32_t etMemContextS;
+
+void CleanupQueue_PostCleanup_CloneReserverQueuePolicy()
+{
+    etMemContextS = etMemContextS;
+}
+}   // namespace ns_CleanupQueue_PostCleanup_CloneReserverQueuePolicy
+
+// @f4 0x140d32940
+namespace ns_CleanupQueue_PostCleanup_MuzzleFlashQueuePolicy {
+extern __declspec(thread) volatile int etMemContextS;
+
+// src: reasoned; touches the thread-local value (reads it and writes it back). Name unknown.
+void CleanupQueue_PostCleanup_MuzzleFlashQueuePolicy()
+{
+    etMemContextS = etMemContextS;
+}
+}   // namespace ns_CleanupQueue_PostCleanup_MuzzleFlashQueuePolicy
+
+// @f4 0x140d32960
+namespace ns_CleanupQueue_PostCleanup_QueuedFileQueuePolicy {
+extern __declspec(thread) volatile int etMemContextS;
+
+// src: reasoned; touches the thread-local value (reads it and writes it back). Name unknown.
+void CleanupQueue_PostCleanup_QueuedFileQueuePolicy()
+{
+    etMemContextS = etMemContextS;
+}
+}   // namespace ns_CleanupQueue_PostCleanup_QueuedFileQueuePolicy
+
+// @f4 0x140d32b70
+namespace ns_CleanupQueue_PostCleanup_TempEffectQueuePolicy {
+extern __declspec(thread) volatile int etMemContextS;
+
+// src: reasoned; touches the thread-local value (reads it and writes it back). Name unknown.
+void CleanupQueue_PostCleanup_TempEffectQueuePolicy()
+{
+    etMemContextS = etMemContextS;
+}
+}   // namespace ns_CleanupQueue_PostCleanup_TempEffectQueuePolicy
+
+// @f4 0x140d32d60
+namespace ns_TempEffectProcessPolicy_TempEffectQueuePolicy_ProcessItemImpl {
+extern "C" void BSTempEffect_HandleDeferredDelete(void* self);
+
+struct RefCounted {
+    void* vtable;
+    volatile long refCount;
+};
+
+extern "C" bool TempEffectProcessPolicy_TempEffectQueuePolicy_ProcessItemImpl(void* self, RefCounted** src, RefCounted** dst)
+{
+    BSTempEffect_HandleDeferredDelete(*src);
+    RefCounted* oldPtr = *dst;
+    RefCounted* newPtr = *src;
+    if (oldPtr != newPtr) {
+        if (newPtr != nullptr) {
+            _InterlockedIncrement(&newPtr->refCount);
+        }
+        *dst = newPtr;
+        if (oldPtr != nullptr) {
+            long prev = _InterlockedExchangeAdd(&oldPtr->refCount, -1);
+            if (prev - 1 == 0) {
+                void** vtbl = *reinterpret_cast<void***>(oldPtr);
+                reinterpret_cast<void(*)(RefCounted*)>(vtbl[1])(oldPtr);
+            }
+        }
+    }
+    return true;
+}
+}   // namespace ns_TempEffectProcessPolicy_TempEffectQueuePolicy_ProcessItemImpl
+
+// @f4 0x140d32e40
+namespace ns_CleanupQueue_ProcessNextItem_ReferenceQueuePolicy {
+struct BSPointerHandle
+{
+    uint32_t uiHandle;
+    BSPointerHandle() : uiHandle(0) {}
+};
+
+struct OverflowQueue64
+{
+    uint8_t pad[0xE00];
+};
+
+struct OverflowQueue2048
+{
+    uint8_t pad[0x100];
+};
+
+extern "C" bool QueueWithOverflow_Pop_BSPointerHandle_2048(OverflowQueue2048* apQueue, BSPointerHandle& arOut);
+extern "C" void QueueWithOverflow_Push_BSPointerHandle_TESObjectREFR(OverflowQueue64* apQueue, const BSPointerHandle& arIn);
+
+class ReferenceHandleProcessPolicy
+{
+public:
+    virtual bool Process(const BSPointerHandle& arIn, BSPointerHandle& arOut);
+    uint8_t pad08[0x78];
+};
+
+class CleanupQueue
+{
+public:
+    enum ProcessResult
+    {
+        kSuccess = 0,
+        kFailure = 1,
+        kEmpty = 2
+    };
+
+    uint8_t pad00[0x80];
+    OverflowQueue64 kPostQueue;
+    ReferenceHandleProcessPolicy kProcessPolicy;
+    OverflowQueue2048 kInputQueue;
+
+    bool ProcessNextItem();
+};
+
+// src: PC_PDB_2019 0x140d32e40
+bool CleanupQueue::ProcessNextItem()
+{
+    BSPointerHandle kOutHandle;
+    BSPointerHandle kInHandle;
+    ProcessResult eResult = kEmpty;
+    ReferenceHandleProcessPolicy& rProcess = kProcessPolicy;
+    OverflowQueue64& rPost = kPostQueue;
+
+    if (QueueWithOverflow_Pop_BSPointerHandle_2048(&kInputQueue, kInHandle))
+    {
+        eResult = rProcess.Process(kInHandle, kOutHandle) ? kSuccess : kFailure;
+        if (eResult == kSuccess)
+        {
+            QueueWithOverflow_Push_BSPointerHandle_TESObjectREFR(&rPost, kOutHandle);
+        }
+    }
+
+    return eResult != kEmpty;
+}
+}   // namespace ns_CleanupQueue_ProcessNextItem_ReferenceQueuePolicy
+
+// @f4 0x140d32ec0
+namespace ns_CleanupQueue_ProcessNextItem_TempEffectQueuePolicy {
+struct TempEffect
+{
+    virtual void unk00();
+    virtual void Release();
+
+    long refCount;
+};
+
+static inline void IncRef(TempEffect* object)
+{
+    if (object)
+        _InterlockedIncrement(&object->refCount);
+}
+
+static inline void DecRef(TempEffect* object)
+{
+    if (object)
+    {
+        long remaining = _InterlockedDecrement(&object->refCount);
+        if (remaining == 0)
+            object->Release();
+    }
+}
+
+struct OverflowQueue
+{
+    uint8_t unk00[0x80];
+};
+
+struct Filter
+{
+    virtual bool unk00(TempEffect** popped, TempEffect** output);
+
+    uint8_t unk08[0x78];
+    OverflowQueue overflow;
+};
+
+struct PrimaryQueue
+{
+    uint8_t unk00[0x100];
+};
+
+struct NextQueue
+{
+    uint8_t unk00[0x300];
+};
+
+struct Arena
+{
+    uint8_t unk00[0x80];
+};
+
+bool QueueWithOverflow_NiPointer_BSTempEffect_2048_Pop(OverflowQueue* queue, TempEffect** result);
+TempEffect** BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_32_0_Next(NextQueue* queue);
+void BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_32_0_Add(PrimaryQueue* queue, TempEffect** slot);
+TempEffect** BSTObjectArena_Reserve_BSTempEffect(Arena* arena);
+
+struct Processor
+{
+    uint8_t unk000[0x100];
+    PrimaryQueue primaryQueue;
+    uint8_t unk200[0x200];
+    NextQueue nextQueue;
+    BSSpinLock lock;
+    Arena arena;
+    uint8_t unk788[0x78];
+    Filter filter;
+};
+
+// src: PC_PDB_2019 0x140d32ec0
+bool CleanupQueue_ProcessNextItem_TempEffectQueuePolicy(Processor* processor)
+{
+    Filter* filter = &processor->filter;
+    TempEffect* output = 0;
+    TempEffect* popped = 0;
+    int status = 2;
+
+    if (QueueWithOverflow_NiPointer_BSTempEffect_2048_Pop(&filter->overflow, &popped))
+        status = !filter->unk00(&popped, &output);
+    DecRef(popped);
+
+    if (status == 0)
+    {
+        TempEffect** slot = BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_32_0_Next(&processor->nextQueue);
+        if (slot)
+        {
+            TempEffect* previous = (&slot[0])[0];
+            TempEffect* outgoing = (&output)[0];
+            if (previous != outgoing)
+            {
+                IncRef(outgoing);
+                (&slot[0])[0] = outgoing;
+                DecRef(previous);
+            }
+            BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_32_0_Add(&processor->primaryQueue, slot);
+        }
+        else
+        {
+            BSSpinLock* lock = &processor->lock;
+            lock->Lock();
+            TempEffect** freeSlot = BSTObjectArena_Reserve_BSTempEffect(&processor->arena);
+            if (freeSlot)
+            {
+                (&freeSlot[0])[0] = output;
+                TempEffect* held = output;
+                IncRef(held);
+                (&freeSlot[0])[0] = held;
+            }
+            if (lock)
+                lock->Unlock();
+        }
+    }
+
+    bool result = status != 2;
+    DecRef(output);
+    return result;
+}
+}   // namespace ns_CleanupQueue_ProcessNextItem_TempEffectQueuePolicy
+
+// @f4 0x140d33020
+namespace ns_DoNothingProcessPolicy_Actor3DQueuePolicy_ProcessNow {
+// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+uint32_t DoNothingProcessPolicy_Actor3DQueuePolicy_ProcessNow(char* arg0, char* arg1, char* arg2)
+{
+    char* value1 = *reinterpret_cast<char**>(arg2);
+    char* value2 = *reinterpret_cast<char**>(arg1);
+    if (value1 != value2) {
+        if (value2 != 0) {
+            long value3 = _InterlockedIncrement(reinterpret_cast<long*>((value2 + 0x8)));
+        }
+        *reinterpret_cast<char**>(arg2) = value2;
+        if (value1 != 0) {
+            long value4 = _InterlockedDecrement(reinterpret_cast<long*>((value1 + 0x8)));
+            if (value4 == 0) {
+                char* value5 = *reinterpret_cast<char**>(value1);
+                (*reinterpret_cast<void (***)(char*)>(value1))[1](value1);
+            }
+        }
+    }
+    return 0;
+}
+}   // namespace ns_DoNothingProcessPolicy_Actor3DQueuePolicy_ProcessNow
+
+// @f4 0x140d33060
+namespace ns_DoNothingProcessPolicy_AnimationQueuePolicy_ProcessNow {
+// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+uint32_t DoNothingProcessPolicy_AnimationQueuePolicy_ProcessNow(char* arg0, char* arg1, char* arg2)
+{
+    char* value1 = *reinterpret_cast<char**>(arg1);
+    char* value2 = *reinterpret_cast<char**>(arg2);
+    if (value1 != value2) {
+        if (value1 != 0) {
+            long value3 = _InterlockedIncrement(reinterpret_cast<long*>((value1 + 0x8)));
+        }
+        *reinterpret_cast<char**>(arg2) = value1;
+        if (value2 != 0) {
+            long value4 = _InterlockedDecrement(reinterpret_cast<long*>((value2 + 0x8)));
+            if (value4 == 0) {
+                char* value5 = *reinterpret_cast<char**>(value2);
+                (*reinterpret_cast<void (***)(char*, uint32_t)>(value2))[0](value2, 1);
+            }
+        }
+    }
+    return 0;
+}
+}   // namespace ns_DoNothingProcessPolicy_AnimationQueuePolicy_ProcessNow
+
+// @f4 0x140d330b0
+namespace ns_DoNothingProcessPolicy_BipedAnimQueuePolicy_ProcessNow {
+void BSTSmartPointer_operator_assign_BipedAnim_ExtraDataList(void*, void*, void*);
+
+int DoNothingProcessPolicy_BipedAnimQueuePolicy_ProcessNow(void* apArg1, void* apArg2, void* apArg3)
+{
+    BSTSmartPointer_operator_assign_BipedAnim_ExtraDataList(apArg3, apArg2, apArg3);
+    return 0;
+}
+}   // namespace ns_DoNothingProcessPolicy_BipedAnimQueuePolicy_ProcessNow
+
+// @f4 0x140d330d0
+namespace ns_DoNothingProcessPolicy_CloneReserverQueuePolicy_ProcessNow {
+// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+uint32_t DoNothingProcessPolicy_CloneReserverQueuePolicy_ProcessNow(char* arg0, char* arg1, char* arg2)
+{
+    char* value1 = *reinterpret_cast<char**>(arg2);
+    char* value2 = *reinterpret_cast<char**>(arg1);
+    if (value1 != value2) {
+        if (value2 != 0) {
+            long value3 = _InterlockedIncrement(reinterpret_cast<long*>((value2 + 0x8)));
+        }
+        *reinterpret_cast<char**>(arg2) = value2;
+        if (value1 != 0) {
+            long value4 = _InterlockedDecrement(reinterpret_cast<long*>((value1 + 0x8)));
+            if (value4 == 0) {
+                char* value5 = *reinterpret_cast<char**>(value1);
+                (*reinterpret_cast<void (***)(char*)>(value1))[1](value1);
+            }
+        }
+    }
+    return 0;
+}
+}   // namespace ns_DoNothingProcessPolicy_CloneReserverQueuePolicy_ProcessNow
+
+// @f4 0x140d33140
+namespace ns_DoNothingProcessPolicy_QueuedFileQueuePolicy_ProcessNow {
+// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+uint32_t DoNothingProcessPolicy_QueuedFileQueuePolicy_ProcessNow(char* arg0, char* arg1, char* arg2)
+{
+    char* value1 = *reinterpret_cast<char**>(arg2);
+    char* value2 = *reinterpret_cast<char**>(arg1);
+    if (value1 != value2) {
+        if (value2 != 0) {
+            long value3 = _InterlockedIncrement(reinterpret_cast<long*>((value2 + 0x30)));
+        }
+        *reinterpret_cast<char**>(arg2) = value2;
+        if (value1 != 0) {
+            long value4 = _InterlockedDecrement(reinterpret_cast<long*>((value1 + 0x30)));
+            if (value4 == 0) {
+                char* value5 = *reinterpret_cast<char**>(value1);
+                (*reinterpret_cast<void (***)(char*, uint32_t)>(value1))[0](value1, 1);
+            }
+        }
+    }
+    return 0;
+}
+}   // namespace ns_DoNothingProcessPolicy_QueuedFileQueuePolicy_ProcessNow
+
+// @f4 0x140d33180
+namespace ns_ProcessQueuePolicyBase_ReferenceQueuePolicy_ProcessNow {
+// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+uint32_t ProcessQueuePolicyBase_ReferenceQueuePolicy_ProcessNow(char* arg0)
+{
+    char* value1 = *reinterpret_cast<char**>(arg0);
+    uint8_t result2 = (*reinterpret_cast<uint8_t (***)(char*)>(arg0))[0](arg0);
+    bool value3 = result2 == 0;
+    return value3;
+}
+}   // namespace ns_ProcessQueuePolicyBase_ReferenceQueuePolicy_ProcessNow
+
+// @f4 0x140d331a0
+namespace ns_ProcessQueuePolicyBase_TempEffectQueuePolicy_ProcessNow {
+// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+uint32_t ProcessQueuePolicyBase_TempEffectQueuePolicy_ProcessNow(char* arg0)
+{
+    char* value1 = *reinterpret_cast<char**>(arg0);
+    uint8_t result2 = (*reinterpret_cast<uint8_t (***)(char*)>(arg0))[0](arg0);
+    bool value3 = result2 == 0;
+    return value3;
+}
+}   // namespace ns_ProcessQueuePolicyBase_TempEffectQueuePolicy_ProcessNow
+
+// @f4 0x140d33390
+namespace ns_CleanupQueue_PumpQueue_BaseObjectQueuePolicy {
+extern __declspec(thread) int etMemContextS;
+
+struct TESBoundObject : TESForm
+{
+};
+
+struct QueueWithOverflowTESBoundObject64
+{
+    bool Pop(TESBoundObject** item);
+};
+
+struct IGCQueue
+{
+    unsigned char pad[0x80];
+    QueueWithOverflowTESBoundObject64 ItemQueue;
+};
+
+bool QueueWithOverflow_TESBoundObject_64_Pop(void* queue, TESBoundObject** item);
+void TESDataHandler_ReleaseForm(void* manager, TESForm* form);
+extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+
+struct SavedMarker
+{
+    int value;
+};
+
+struct PoppedItem
+{
+    TESBoundObject* value;
+};
+
+// Real name: CleanupQueue<BaseObjectQueuePolicy,FormPointerCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::PumpQueue  // src: PC_PDB_2019 0x140d33390
+bool CleanupQueue_PumpQueue_BaseObjectQueuePolicy(IGCQueue* self)
+{
+    SavedMarker marker;
+    marker.value = etMemContextS;
+    etMemContextS = 0x56;
+
+    PoppedItem popped;
+    if (QueueWithOverflow_TESBoundObject_64_Pop(&self->ItemQueue, &popped.value))
+    {
+        TESBoundObject* savedItem = popped.value;
+        TESDataHandler_ReleaseForm(BSTSingletonSDMBase_pinstanceS_TESDataHandler, savedItem);
+        delete savedItem;
+        etMemContextS = marker.value;
+        return true;
+    }
+    etMemContextS = marker.value;
+    return false;
+}
+}   // namespace ns_CleanupQueue_PumpQueue_BaseObjectQueuePolicy
+
+// @f4 0x140d33420
+namespace ns_CleanupQueue_PumpQueue_BipedAnimQueuePolicy {
+// Per-thread mode word at .tls offset 0x9c0.  src: reasoned name
+extern "C" { extern __declspec(thread) int32_t etMemContextS; }
+
+// Runs the operation in the alternate mode.  src: reasoned name
+bool CleanupQueue_CleanNextItem_BipedAnimQueuePolicy(void* self);
+
+// Runs the operation with the mode word switched to 0x56.  src: reasoned name
+bool CleanupQueue_PumpQueue_BipedAnimQueuePolicy(void* self)
+{
+    int32_t saved = etMemContextS;
+    etMemContextS = 0x56;
+    bool result = CleanupQueue_CleanNextItem_BipedAnimQueuePolicy(self);
+    etMemContextS = saved;
+    return result != 0;
+}
+}   // namespace ns_CleanupQueue_PumpQueue_BipedAnimQueuePolicy
+
+// @f4 0x140d334f0
+namespace ns_CleanupQueue_PumpQueue_MovieResourceQueuePolicy {
+// The calling thread's current allocation context id.
+extern __declspec(thread) uint32_t etMemContextS;
+
+// Switches the thread's allocation context for as long as it lives.
+struct AllocationContextScope {
+    AllocationContextScope(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~AllocationContextScope() throw() { etMemContextS = saved; }
+
+    uint32_t saved;
+};
+
+struct CleanupQueue;
+uint8_t CleanupQueue_CleanNextItem_MovieResourceQueuePolicy(CleanupQueue* queue) throw();
+
+// A queue of resources waiting to be cleaned up.
+struct CleanupQueue {
+    bool PumpQueue() throw();
+};
+
+// Processes the queue with the thread's allocation context set to 0x46; true when anything was done.
+bool CleanupQueue::PumpQueue() throw()
+{
+    AllocationContextScope scope(0x46);
+    return CleanupQueue_CleanNextItem_MovieResourceQueuePolicy(this) != 0;
+}
+}   // namespace ns_CleanupQueue_PumpQueue_MovieResourceQueuePolicy
+
+// @f4 0x140d33620
+namespace ns_CleanupQueue_PumpQueue_ReferenceQueuePolicy {
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
+
+struct Queue;
+uint8_t CleanupQueue_ProcessNextItem_ReferenceQueuePolicy(Queue* queue) throw();
+uint8_t CleanupQueue_CleanNextItem_ReferenceQueuePolicy(Queue* queue) throw();
+
+struct Scope
+{
+    uint32_t saved;
+    Scope(uint32_t v) throw() { saved = etMemContextS; etMemContextS = v; }
+    ~Scope() throw() { etMemContextS = saved; }
+};
+
+uint8_t CleanupQueue_PumpQueue_ReferenceQueuePolicy(Queue* queue)
+{
+    Scope scope(0x56);
+    uint8_t first = CleanupQueue_ProcessNextItem_ReferenceQueuePolicy(queue);
+    uint8_t second = CleanupQueue_CleanNextItem_ReferenceQueuePolicy(queue);
+    return second || first;
+}
+}   // namespace ns_CleanupQueue_PumpQueue_ReferenceQueuePolicy
+
+// @f4 0x140d33840
+namespace ns_ProcessQueuePolicyBase_ReferenceQueuePolicy_Push {
+// ProcessQueuePolicyBase_ReferenceQueuePolicy_Push: 20 bytes.
+// Forwarder: steps the incoming pointer 0x80 bytes forward to the subobject
+// the callee works on. Always returns true.
+
+struct Subobject;
+
+void QueueWithOverflow_Push_BSPointerHandle_2048(Subobject* object);
+
+bool ProcessQueuePolicyBase_ReferenceQueuePolicy_Push(Subobject* object)
+{
+    QueueWithOverflow_Push_BSPointerHandle_2048(reinterpret_cast<Subobject*>(reinterpret_cast<char*>(object) + 0x80));
+    return true;
+}
+}   // namespace ns_ProcessQueuePolicyBase_ReferenceQueuePolicy_Push
+
+// @f4 0x140d33860
+namespace ns_ProcessQueuePolicyBase_TempEffectQueuePolicy_Push {
+void QueueWithOverflow_NiPointer_BSTempEffect_2048_Push(char*);
+
+// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+uint8_t ProcessQueuePolicyBase_TempEffectQueuePolicy_Push(char* arg0)
+{
+    QueueWithOverflow_NiPointer_BSTempEffect_2048_Push((arg0 + 0x80));
+    return 1;
+}
+}   // namespace ns_ProcessQueuePolicyBase_TempEffectQueuePolicy_Push
+
+// @f4 0x140d33880
+namespace ns_QueuePostCleanupPolicy_MovieResourceQueuePolicy_Push {
+// src: reasoned name
+
+void QueueWithOverflow_MovieResource_4_Push();
+
+bool QueuePostCleanupPolicy_MovieResourceQueuePolicy_Push()
+{
+    QueueWithOverflow_MovieResource_4_Push();
+    return 1;
+}
+}   // namespace ns_QueuePostCleanupPolicy_MovieResourceQueuePolicy_Push
+
+// @f4 0x140d33890
+namespace ns_QueuePostCleanupPolicy_ReferenceQueuePolicy_Push {
+// src: reasoned name
+
+void QueueWithOverflow_Push_BSPointerHandle_TESObjectREFR();
+
+bool QueuePostCleanupPolicy_ReferenceQueuePolicy_Push()
+{
+    QueueWithOverflow_Push_BSPointerHandle_TESObjectREFR();
+    return 1;
+}
+}   // namespace ns_QueuePostCleanupPolicy_ReferenceQueuePolicy_Push
+
+// @f4 0x140d338a0
+namespace ns_QueueWithOverflow_TESBoundObject_64_Push {
+void BSSpinLock_Lock(BSSpinLock* lock, const char* name) throw();     // BSSpinLock::Lock
+
+struct BSAutoLock
+{
+    explicit BSAutoLock(BSSpinLock* lock) throw() : lock(lock) { BSSpinLock_Lock(lock, 0); }
+    ~BSAutoLock() throw()
+    {
+        if (lock)
+        {
+            uint32_t expected = lock->lockCount;
+            uint32_t count = expected - 1;
+            if (0 == count)
+            {
+                lock->owningThread = 0;
+                _mm_mfence();
+                _InterlockedCompareExchange((long*)&lock->lockCount, count, expected);
+            }
+            else
+            {
+                _InterlockedDecrement((long*)&lock->lockCount);
+            }
+        }
+    }
+
+    BSSpinLock* lock;
+};
+
+struct Node
+{
+    void* value;
+};
+
+struct Pool
+{
+    char data[8];
+};
+
+Node* BSTLocklessQueue_PtrMultiProdCons_TESBoundObject_128_0_Next(void* pool) throw();
+Node* BSTObjectArena_TESBoundObject_BSTObjectArenaHeapAlloc_256_Reserve(void* pool) throw();
+void BSTLocklessQueue_PtrMultiProdCons_TESBoundObject_128_0_Add(void* list, Node* node) throw();
+
+struct Owner
+{
+    void QueueWithOverflow_TESBoundObject_64_Push(void** value) throw();
+
+    char pad000[0x200];
+    char list[0x600];           // 0x200
+    char pool[0x600];           // 0x800
+    BSSpinLock lock;            // 0xe00
+    char overflow[8];           // 0xe08
+};
+
+void Owner::QueueWithOverflow_TESBoundObject_64_Push(void** value) throw()
+{
+    Node* node = BSTLocklessQueue_PtrMultiProdCons_TESBoundObject_128_0_Next(pool);
+    if (node)
+    {
+        node->value = *value;
+        BSTLocklessQueue_PtrMultiProdCons_TESBoundObject_128_0_Add(list, node);
+        return;
+    }
+    BSAutoLock guard(&lock);
+    node = BSTObjectArena_TESBoundObject_BSTObjectArenaHeapAlloc_256_Reserve(overflow);
+    if (node)
+        node->value = *value;
+}
+}   // namespace ns_QueueWithOverflow_TESBoundObject_64_Push
+
+// @f4 0x140d33ac0
+namespace ns_QueueWithOverflow_Push_BSPointerHandle_TESObjectREFR {
+// One pool slot.  src: reasoned name
+struct Slot
+{
+    uint32_t m_uiValue;  // 0x00
+};
+
+// A pool of slots.  src: reasoned name
+struct SlotPool
+{
+    uint8_t m_auUnk000[0x10];
+};
+
+// The queue the slots are pushed onto.  src: reasoned name
+struct SlotQueue
+{
+    uint8_t m_auUnk000[0x10];
+};
+
+// The owner of the pools, the queue and the lock.  src: reasoned name
+struct Owner
+{
+    uint8_t m_auUnk000[0x100];
+    SlotQueue m_kQueue;      // 0x100
+    uint8_t m_auUnk110[0x5f0];
+    SlotPool m_kPoolA;       // 0x700
+    uint8_t m_auUnk710[0x5f0];
+    BSSpinLock m_kLock;      // 0xd00
+    SlotPool m_kPoolB;       // 0xd08
+};
+
+extern "C" Slot* BSTLocklessQueue_PtrMultiProdCons_Next_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_128(SlotPool* pPool);
+extern "C" Slot* BSTObjectArena_Reserve_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaHeapAlloc(SlotPool* pPool);
+extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_128(SlotQueue* pQueue, Slot* pSlot);
+extern "C" void BSSpinLock_Lock(BSSpinLock* pLock, uint32_t uiFlags);
+
+// Releases one level of the recursive lock.  src: reasoned name
+static __forceinline void Unlock(BSSpinLock* pLock)
+{
+    uint32_t uiOldCount = pLock->lockCount;
+    uint32_t uiNewCount = uiOldCount - 1;
+    if (uiNewCount == 0)
+    {
+        pLock->owningThread = 0;
+        _mm_mfence();
+        _InterlockedCompareExchange((long*)&pLock->lockCount, uiNewCount, uiOldCount);
+    }
+    else
+    {
+        _InterlockedDecrement((long*)&pLock->lockCount);
+    }
+}
+
+// Pushes a value onto the queue, or stores it into a fresh pool slot.  src: reasoned name
+void QueueWithOverflow_Push_BSPointerHandle_TESObjectREFR(Owner* pOwner, const uint32_t* puiValue)
+{
+    Slot* pSlot = BSTLocklessQueue_PtrMultiProdCons_Next_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_128(&pOwner->m_kPoolA);
+    if (pSlot != NULL)
+    {
+        pSlot->m_uiValue = *puiValue;
+        BSTLocklessQueue_PtrMultiProdCons_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_128(&pOwner->m_kQueue, pSlot);
+        return;
+    }
+
+    BSSpinLock* pLock = &pOwner->m_kLock;
+    BSSpinLock_Lock(pLock, 0);
+    Slot* pOther = BSTObjectArena_Reserve_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaHeapAlloc(&pOwner->m_kPoolB);
+    if (pOther != NULL)
+        pOther->m_uiValue = *puiValue;
+    if (pLock != NULL)
+        Unlock(pLock);
+}
+}   // namespace ns_QueueWithOverflow_Push_BSPointerHandle_TESObjectREFR
+
+// @f4 0x140d33c20
+namespace ns_QueueWithOverflow_Push_BSAnimationGraphManager {
+extern "C" bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BSAnimationGraphManager(void* self, void* a);
+extern "C" void BSSpinLock_Lock(BSSpinLock* lock, uint32_t a);
+extern "C" void* BSTObjectArena_Reserve_BSAnimationGraphManager(void* self);
+
+struct Cls {
+    uint8_t unk00[0xe00];
+    BSSpinLock lock;
+    uint8_t unk_e08[8];
+};
+
+struct RefCounted {
+    uint8_t unk00[8];
+    volatile long refCount;
+};
+
+extern "C" void QueueWithOverflow_Push_BSAnimationGraphManager(Cls* self, void** value)
+{
+    if (BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BSAnimationGraphManager(self, value)) {
+        return;
+    }
+    BSSpinLock* lock = &self->lock;
+    BSSpinLock_Lock(lock, 0);
+    void* slot = BSTObjectArena_Reserve_BSAnimationGraphManager(&self->unk_e08);
+    if (slot != nullptr) {
+        *static_cast<void**>(slot) = *value;
+        void* obj = *value;
+        if (obj != nullptr) {
+            _InterlockedIncrement(&reinterpret_cast<RefCounted*>(obj)->refCount);
+        }
+    }
+    if (lock != nullptr) {
+        uint32_t count = lock->lockCount;
+        uint32_t next = count - 1;
+        if (next == 0) {
+            lock->owningThread = next;
+            _mm_mfence();
+            _InterlockedCompareExchange((long*)&lock->lockCount, static_cast<long>(next), static_cast<long>(count));
+        } else {
+            _InterlockedDecrement((long*)&lock->lockCount);
+        }
+    }
+}
+}   // namespace ns_QueueWithOverflow_Push_BSAnimationGraphManager
+
+// @f4 0x140d33cb0
+namespace ns_QueueWithOverflow_Push_BipedAnim {
+// QueueWithOverflow<BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount>,64>::Push  // src: PDB 1.10.155
+
+struct BipedAnimSmartPointer  // src: PDB 1.10.155
+{
+    long* pPtr;
+};
+
+struct LocklessItemQueue  // src: PDB 1.10.155
+{
+    char pad00[0x200];
+    char Queued[0x600];  // +0x200 (absolute 0x200)
+    char Free[0x600];    // +0x800 (absolute 0x800)
+};
+
+struct QueueWithOverflow  // src: PDB 1.10.155
+{
+    LocklessItemQueue ItemQueue;  // 0x000
+    BSSpinLock OverflowLock;      // 0xe00
+    char OverflowA[8];            // 0xe08
+};
+
+extern "C" BipedAnimSmartPointer* BSTLocklessQueue_PtrMultiProdCons_Next_BipedAnim(void* apFree);
+extern "C" void BSTSmartPointer_operator_assign_BipedAnim_ExtraDataList(BipedAnimSmartPointer* apDest, const BipedAnimSmartPointer* apItem);
+extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add_BipedAnim(void* apQueued, BipedAnimSmartPointer* apItem);
+extern "C" void BSSpinLock_Lock(BSSpinLock* apLock, const char* apId);  // BSSpinLock::Lock  // src: PDB 1.10.155
+extern "C" BipedAnimSmartPointer* BSTObjectArena_Reserve_BipedAnim(void* apArena);
+
+void QueueWithOverflow_Push_BipedAnim(QueueWithOverflow* apQueue, const BipedAnimSmartPointer* apItem)
+{
+    BipedAnimSmartPointer* slot = BSTLocklessQueue_PtrMultiProdCons_Next_BipedAnim(&apQueue->ItemQueue.Free);
+    if (slot != nullptr)
+    {
+        BSTSmartPointer_operator_assign_BipedAnim_ExtraDataList(slot, apItem);
+        BSTLocklessQueue_PtrMultiProdCons_Add_BipedAnim(&apQueue->ItemQueue.Queued, slot);
+        return;
+    }
+
+    BSSpinLock* lock = &apQueue->OverflowLock;
+    BSSpinLock_Lock(lock, nullptr);
+
+    BipedAnimSmartPointer* overflow = BSTObjectArena_Reserve_BipedAnim(&apQueue->OverflowA);
+    if (overflow != nullptr)
+    {
+        overflow->pPtr = apItem->pPtr;
+        if (apItem->pPtr != nullptr)
+            _InterlockedIncrement(apItem->pPtr);
+    }
+
+    if (lock != nullptr)
+    {
+        long lockCount = lock->lockCount;
+        long decremented = lockCount - 1;
+        if (decremented == 0)
+        {
+            lock->owningThread = decremented;
+            _mm_mfence();
+            _InterlockedCompareExchange((long*)&lock->lockCount, decremented, lockCount);
+        }
+        else
+        {
+            _InterlockedDecrement((long*)&lock->lockCount);
+        }
+    }
+}
+}   // namespace ns_QueueWithOverflow_Push_BipedAnim
+
+// @f4 0x140d33d80
+namespace ns_QueueWithOverflow_NiPointer_BSCloneReserver_64_Push {
+// Takes the spin lock (0: no timeout).  src: reasoned name
+void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spins) throw();
+
+// Releases one hold of the lock; the last hold clears the owner first.  src: modding community (BSSpinLock::Unlock)
+inline void UnlockSpin(BSSpinLock* lock)
+{
+    lock->Unlock();
+}
+
+// Holds a spin lock for a scope.  src: modding community (BSAutoLock)
+struct AutoLock {
+    BSSpinLock* lock;
+    AutoLock(BSSpinLock* l) : lock(l) { BSSpinLock_Lock(lock, 0); }
+    ~AutoLock() { if (lock) UnlockSpin(lock); }
+};
+
+// A reference-counted object.  src: reasoned name
+struct Counted {
+    char unknown000[8];
+    volatile long refCount;
+};
+
+// A counted pointer.  src: reasoned name
+struct CountedPtr {
+    Counted* object;
+    static Counted* Acquire(Counted* o)
+    {
+        if (o)
+            _InterlockedIncrement(&o->refCount);
+        return o;
+    }
+    CountedPtr(const CountedPtr& other) : object(other.object)
+    {
+        object = Acquire(other.object);
+    }
+};
+
+// A pool of queued pointers.  src: reasoned name
+struct PointerPool {
+    char unknown000[8];
+};
+
+// A queue of pointers guarded by a lock.  src: reasoned name
+struct PointerQueue {
+    char unknown000[0xe00];
+    BSSpinLock lock;
+    PointerPool pool;
+};
+
+bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BSCloneReserver(PointerQueue* queue) throw();
+CountedPtr* BSTObjectArena_Reserve_BSCloneReserver(PointerPool* pool) throw();
+
+// Queues a copy of the pointer unless the queue is shut down.
+void QueueWithOverflow_NiPointer_BSCloneReserver_64_Push(PointerQueue* queue, const CountedPtr* item)
+{
+    if (BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BSCloneReserver(queue))
+        return;
+    AutoLock guard(&queue->lock);
+    CountedPtr* slot = BSTObjectArena_Reserve_BSCloneReserver(&queue->pool);
+    if (slot)
+        new (slot) CountedPtr(*item);
+}
+}   // namespace ns_QueueWithOverflow_NiPointer_BSCloneReserver_64_Push
+
+// @f4 0x140d33e20
+namespace ns_QueueWithOverflow_NiPointer_BSTempEffect_16_Push {
+struct Observer
+{
+    const void* dispatch;
+    volatile long references;
+};
+
+struct ObserverPointer
+{
+    Observer* observer;
+
+    ObserverPointer(const ObserverPointer& source) : observer(source.observer)
+    {
+        Observer* retained = source.observer;
+        if (retained)
+            _InterlockedIncrement(&retained->references);
+        observer = retained;
+    }
+};
+
+struct ObserverArray;
+struct ObserverRegistry
+{
+    unsigned char registryState[0x680];
+    BSSpinLock lock;
+    void* observerArrayStorage;
+};
+
+bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BSTempEffect_16(ObserverRegistry* registry, const ObserverPointer& observer);
+void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spinCount);
+ObserverPointer* BSTObjectArena_Reserve_BSTempEffect(ObserverArray* array);
+
+void QueueWithOverflow_NiPointer_BSTempEffect_16_Push(ObserverRegistry* registry, const ObserverPointer& observer)
+{
+    if (!BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BSTempEffect_16(registry, observer))
+    {
+        BSSpinLock* lock = &registry->lock;
+        BSSpinLock_Lock(lock, 0);
+        ObserverArray* array = reinterpret_cast<ObserverArray*>(&registry->observerArrayStorage);
+        ObserverPointer* added = BSTObjectArena_Reserve_BSTempEffect(array);
+        if (added)
+        {
+            added->ObserverPointer::ObserverPointer(observer);
+        }
+
+        if (lock)
+        {
+            long* lockCount = (long*)&lock->lockCount;
+            const long count = lock->lockCount;
+            const long remaining = count - 1;
+            if (remaining == 0)
+            {
+                lock->owningThread = remaining;
+                _mm_mfence();
+                _InterlockedCompareExchange(lockCount, remaining, count);
+            }
+            else
+            {
+                _InterlockedDecrement(lockCount);
+            }
+        }
+    }
+}
+}   // namespace ns_QueueWithOverflow_NiPointer_BSTempEffect_16_Push
+
+// @f4 0x140d33ec0
+namespace ns_QueueWithOverflow_NiPointer_BSTempEffect_2048_Push {
+// Takes the spin lock (0: no timeout).  src: reasoned name
+void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spins) throw();
+
+// Releases one hold of the lock; the last hold clears the owner first.  src: modding community (BSSpinLock::Unlock)
+inline void UnlockSpin(BSSpinLock* lock)
+{
+    lock->Unlock();
+}
+
+// Holds a spin lock for a scope.  src: modding community (BSAutoLock)
+struct AutoLock {
+    BSSpinLock* lock;
+    AutoLock(BSSpinLock* l) : lock(l) { BSSpinLock_Lock(lock, 0); }
+    ~AutoLock() { if (lock) UnlockSpin(lock); }
+};
+
+// A reference-counted object.  src: reasoned name
+struct Counted {
+    char unknown000[0x8];
+    volatile long refCount;
+};
+
+// A counted pointer.  src: reasoned name
+struct CountedPtr {
+    Counted* object;
+    static Counted* Acquire(Counted* o)
+    {
+        if (o)
+            _InterlockedIncrement(&o->refCount);
+        return o;
+    }
+    CountedPtr(const CountedPtr& other) : object(other.object)
+    {
+        object = Acquire(other.object);
+    }
+};
+
+// A pool of queued pointers.  src: reasoned name
+struct PointerPool {
+    char unknown000[8];
+};
+
+// A queue of pointers guarded by a lock.  src: reasoned name
+struct PointerQueue {
+    char unknown000[0x14400];
+    BSSpinLock lock;
+    PointerPool pool;
+};
+
+bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BSTempEffect_4096(PointerQueue* queue) throw();
+CountedPtr* BSTObjectArena_Reserve_BSTempEffect(PointerPool* pool) throw();
+
+// Queues a copy of the pointer unless the queue is shut down.
+void QueueWithOverflow_NiPointer_BSTempEffect_2048_Push(PointerQueue* queue, const CountedPtr* item)
+{
+    if (BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BSTempEffect_4096(queue))
+        return;
+    AutoLock guard(&queue->lock);
+    CountedPtr* slot = BSTObjectArena_Reserve_BSTempEffect(&queue->pool);
+    if (slot)
+        new (slot) CountedPtr(*item);
+}
+}   // namespace ns_QueueWithOverflow_NiPointer_BSTempEffect_2048_Push
+
+// @f4 0x140d33f60
+namespace ns_QueueWithOverflow_NiPointer_NiAVObject_64_Push {
+// Takes the spin lock (0: no timeout).  src: reasoned name
+void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spins) throw();
+
+// Releases one hold of the lock; the last hold clears the owner first.  src: modding community (BSSpinLock::Unlock)
+inline void UnlockSpin(BSSpinLock* lock)
+{
+    lock->Unlock();
+}
+
+// Holds a spin lock for a scope.  src: modding community (BSAutoLock)
+struct AutoLock {
+    BSSpinLock* lock;
+    AutoLock(BSSpinLock* l) : lock(l) { BSSpinLock_Lock(lock, 0); }
+    ~AutoLock() { if (lock) UnlockSpin(lock); }
+};
+
+// A reference-counted object.  src: reasoned name
+struct Counted {
+    char unknown000[0x8];
+    volatile long refCount;
+};
+
+// A counted pointer.  src: reasoned name
+struct CountedPtr {
+    Counted* object;
+    static Counted* Acquire(Counted* o)
+    {
+        if (o)
+            _InterlockedIncrement(&o->refCount);
+        return o;
+    }
+    CountedPtr(const CountedPtr& other) : object(other.object)
+    {
+        object = Acquire(other.object);
+    }
+};
+
+// A pool of queued pointers.  src: reasoned name
+struct PointerPool {
+    char unknown000[8];
+};
+
+// A queue of pointers guarded by a lock.  src: reasoned name
+struct PointerQueue {
+    char unknown000[0xe00];
+    BSSpinLock lock;
+    PointerPool pool;
+};
+
+bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_NiAVObject(PointerQueue* queue) throw();
+CountedPtr* BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_256_Reserve(PointerPool* pool) throw();
+
+// Queues a copy of the pointer unless the queue is shut down.
+void QueueWithOverflow_NiPointer_NiAVObject_64_Push(PointerQueue* queue, const CountedPtr* item)
+{
+    if (BSTLocklessQueue_ObjQueueBase_AllocAndProduce_NiAVObject(queue))
+        return;
+    AutoLock guard(&queue->lock);
+    CountedPtr* slot = BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_256_Reserve(&queue->pool);
+    if (slot)
+        new (slot) CountedPtr(*item);
+}
+}   // namespace ns_QueueWithOverflow_NiPointer_NiAVObject_64_Push
+
+// @f4 0x140d34000
+namespace ns_QueueWithOverflow_NiPointer_QueuedFile_64_Push {
+// Takes the spin lock (0: no timeout).  src: reasoned name
+void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spins) throw();
+
+// Releases one hold of the lock; the last hold clears the owner first.  src: modding community (BSSpinLock::Unlock)
+inline void UnlockSpin(BSSpinLock* lock)
+{
+    lock->Unlock();
+}
+
+// Holds a spin lock for a scope.  src: modding community (BSAutoLock)
+struct AutoLock {
+    BSSpinLock* lock;
+    AutoLock(BSSpinLock* l) : lock(l) { BSSpinLock_Lock(lock, 0); }
+    ~AutoLock() { if (lock) UnlockSpin(lock); }
+};
+
+// A reference-counted object.  src: reasoned name
+struct Counted {
+    char unknown000[0x30];
+    volatile long refCount;
+};
+
+// A counted pointer.  src: reasoned name
+struct CountedPtr {
+    Counted* object;
+    static Counted* Acquire(Counted* o)
+    {
+        if (o)
+            _InterlockedIncrement(&o->refCount);
+        return o;
+    }
+    CountedPtr(const CountedPtr& other) : object(other.object)
+    {
+        object = Acquire(other.object);
+    }
+};
+
+// A pool of queued pointers.  src: reasoned name
+struct PointerPool {
+    char unknown000[8];
+};
+
+// A queue of pointers guarded by a lock.  src: reasoned name
+struct PointerQueue {
+    char unknown000[0xe00];
+    BSSpinLock lock;
+    PointerPool pool;
+};
+
+bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_QueuedFile(PointerQueue* queue) throw();
+CountedPtr* BSTObjectArena_NiPointer_QueuedFile_BSTObjectArenaHeapAlloc_256_Reserve(PointerPool* pool) throw();
+
+// Queues a copy of the pointer unless the queue is shut down.
+void QueueWithOverflow_NiPointer_QueuedFile_64_Push(PointerQueue* queue, const CountedPtr* item)
+{
+    if (BSTLocklessQueue_ObjQueueBase_AllocAndProduce_QueuedFile(queue))
+        return;
+    AutoLock guard(&queue->lock);
+    CountedPtr* slot = BSTObjectArena_NiPointer_QueuedFile_BSTObjectArenaHeapAlloc_256_Reserve(&queue->pool);
+    if (slot)
+        new (slot) CountedPtr(*item);
+}
+}   // namespace ns_QueueWithOverflow_NiPointer_QueuedFile_64_Push
+
+// @f4 0x140d34630
+namespace ns_CleanupQueue_QueueSize_Actor3DQueuePolicy {
+// Reports the fixed block size of 64 bytes.
+int CleanupQueue_QueueSize_Actor3DQueuePolicy()
+{
+    return 0x40;
+}
+}   // namespace ns_CleanupQueue_QueueSize_Actor3DQueuePolicy
+
+// @f4 0x140d34640
+namespace ns_CleanupQueue_QueueSize_AnimationQueuePolicy {
+// Reports the fixed block size of 64 bytes.
+int CleanupQueue_QueueSize_AnimationQueuePolicy()
+{
+    return 0x40;
+}
+}   // namespace ns_CleanupQueue_QueueSize_AnimationQueuePolicy
+
+// @f4 0x140d34650
+namespace ns_CleanupQueue_QueueSize_BaseObjectQueuePolicy {
+// Reports the fixed block size of 64 bytes.
+int CleanupQueue_QueueSize_BaseObjectQueuePolicy()
+{
+    return 0x40;
+}
+}   // namespace ns_CleanupQueue_QueueSize_BaseObjectQueuePolicy
+
+// @f4 0x140d34660
+namespace ns_CleanupQueue_QueueSize_BipedAnimQueuePolicy {
+// src: reasoned — constant 0x40
+int CleanupQueue_QueueSize_BipedAnimQueuePolicy()
+{
+    return 0x40;
+}
+}   // namespace ns_CleanupQueue_QueueSize_BipedAnimQueuePolicy
+
+// @f4 0x140d34670
+namespace ns_CleanupQueue_QueueSize_CloneReserverQueuePolicy {
+// src: reasoned name - the queue's element capacity, a compile-time policy value.
+int CleanupQueue_QueueSize_CloneReserverQueuePolicy()
+{
+    return 0x40;
+}
+}   // namespace ns_CleanupQueue_QueueSize_CloneReserverQueuePolicy
+
+// @f4 0x140d34680
+namespace ns_CleanupQueue_QueueSize_MovieResourceQueuePolicy {
+// Reports the fixed element size of 4 bytes.
+int CleanupQueue_QueueSize_MovieResourceQueuePolicy()
+{
+    return 4;
+}
+}   // namespace ns_CleanupQueue_QueueSize_MovieResourceQueuePolicy
+
+// @f4 0x140d34690
+namespace ns_CleanupQueue_QueueSize_MuzzleFlashQueuePolicy {
+// src: reasoned name - the queue's element capacity, a compile-time policy value.
+int CleanupQueue_QueueSize_MuzzleFlashQueuePolicy()
+{
+    return 0x20;
+}
+}   // namespace ns_CleanupQueue_QueueSize_MuzzleFlashQueuePolicy
+
+// @f4 0x140d346a0
+namespace ns_CleanupQueue_QueueSize_QueuedFileQueuePolicy {
+// src: reasoned name - the queue's element capacity, a compile-time policy value.
+int CleanupQueue_QueueSize_QueuedFileQueuePolicy()
+{
+    return 0x40;
+}
+}   // namespace ns_CleanupQueue_QueueSize_QueuedFileQueuePolicy
+
+// @f4 0x140d346b0
+namespace ns_CleanupQueue_QueueSize_ReferenceQueuePolicy {
+// src: reasoned name - the queue's element capacity, a compile-time policy value.
+int CleanupQueue_QueueSize_ReferenceQueuePolicy()
+{
+    return 0x840;
+}
+}   // namespace ns_CleanupQueue_QueueSize_ReferenceQueuePolicy
+
+// @f4 0x140d346c0
+namespace ns_CleanupQueue_QueueSize_TempEffectQueuePolicy {
+// Returns the fixed value 0x810; what the value means is not known yet.
+int CleanupQueue_QueueSize_TempEffectQueuePolicy()
+{
+    return 0x810;
+}
+}   // namespace ns_CleanupQueue_QueueSize_TempEffectQueuePolicy
+
+// @f4 0x140d346d0
+namespace ns_DoNothingProcessPolicy_Actor3DQueuePolicy_QueueSize {
+// Returns zero.
+int DoNothingProcessPolicy_Actor3DQueuePolicy_QueueSize() { return 0; }
+}   // namespace ns_DoNothingProcessPolicy_Actor3DQueuePolicy_QueueSize
+
+// @f4 0x140d346e0
+namespace ns_DoNothingProcessPolicy_AnimationQueuePolicy_QueueSize {
+// Returns zero.
+int DoNothingProcessPolicy_AnimationQueuePolicy_QueueSize() { return 0; }
+}   // namespace ns_DoNothingProcessPolicy_AnimationQueuePolicy_QueueSize
+
+// @f4 0x140d346f0
+namespace ns_DoNothingProcessPolicy_BaseObjectQueuePolicy_QueueSize {
+// Returns zero.
+int DoNothingProcessPolicy_BaseObjectQueuePolicy_QueueSize() { return 0; }
+}   // namespace ns_DoNothingProcessPolicy_BaseObjectQueuePolicy_QueueSize
+
+// @f4 0x140d34700
+namespace ns_DoNothingProcessPolicy_BipedAnimQueuePolicy_QueueSize {
+// Returns zero.
+int DoNothingProcessPolicy_BipedAnimQueuePolicy_QueueSize() { return 0; }
+}   // namespace ns_DoNothingProcessPolicy_BipedAnimQueuePolicy_QueueSize
+
+// @f4 0x140d34710
+namespace ns_DoNothingProcessPolicy_CloneReserverQueuePolicy_QueueSize {
+// Returns zero.
+int DoNothingProcessPolicy_CloneReserverQueuePolicy_QueueSize() { return 0; }
+}   // namespace ns_DoNothingProcessPolicy_CloneReserverQueuePolicy_QueueSize
+
+// @f4 0x140d34720
+namespace ns_DoNothingProcessPolicy_MovieResourceQueuePolicy_QueueSize {
+// Returns zero.
+int DoNothingProcessPolicy_MovieResourceQueuePolicy_QueueSize() { return 0; }
+}   // namespace ns_DoNothingProcessPolicy_MovieResourceQueuePolicy_QueueSize
 
 // @f4 0x140d34730
 namespace ns_DoNothingProcessPolicy_MuzzleFlashQueuePolicy_QueueSize {
@@ -266,7 +2416,7 @@ void BSTObjectArena_MovieResource_BSTObjectArenaHeapAlloc_256_RemoveHeadPage(Que
 }   // namespace ns_BSTObjectArena_MovieResource_BSTObjectArenaHeapAlloc_256_RemoveHeadPage
 
 // @f4 0x140d34b20
-namespace ns_BSTObjectArena_RemoveHeadPage_DeferredDeleter {
+namespace ns_BSTObjectArena_RemoveHeadPage_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaHeapAlloc {
 extern "C" void BSTObjectArenaHeapAlloc_Deallocate(void* q, void* blk);
 struct Block {
     char data[0x400];
@@ -280,7 +2430,7 @@ struct Queue {
     char* cur;
     char* first;
 };
-void BSTObjectArena_RemoveHeadPage_DeferredDeleter(Queue* q, bool freeBlk) {
+void BSTObjectArena_RemoveHeadPage_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaHeapAlloc(Queue* q, bool freeBlk) {
     Block* h = q->head;
     Block* next = h->next;
     if (h == q->tail) {
@@ -300,10 +2450,10 @@ void BSTObjectArena_RemoveHeadPage_DeferredDeleter(Queue* q, bool freeBlk) {
         q->head = next;
     }
 }
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_DeferredDeleter
+}   // namespace ns_BSTObjectArena_RemoveHeadPage_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaHeapAlloc
 
 // @f4 0x140d34ba0
-namespace ns_BSTObjectArena_RemoveHeadPage_DeferredDeleter_2 {
+namespace ns_BSTObjectArena_RemoveHeadPage_BSAnimationGraphManager {
 struct QueuePage2048 {
     void* entries[256];
     QueuePage2048* next;
@@ -344,10 +2494,10 @@ void DiscardFrontQueuePage2048(PagedPointerQueue2048* queue, bool releaseMemory)
         queue->recycled = recycledPage;
     }
 }
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_DeferredDeleter_2
+}   // namespace ns_BSTObjectArena_RemoveHeadPage_BSAnimationGraphManager
 
 // @f4 0x140d34c20
-namespace ns_BSTObjectArena_RemoveHeadPage_DeferredDeleter_3 {
+namespace ns_BSTObjectArena_RemoveHeadPage_BipedAnim {
 struct QueuePage2048 {
     void* entries[256];
     QueuePage2048* next;
@@ -388,10 +2538,10 @@ void DiscardFrontQueuePage2048(PagedPointerQueue2048* queue, bool releaseMemory)
         queue->recycled = recycledPage;
     }
 }
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_DeferredDeleter_3
+}   // namespace ns_BSTObjectArena_RemoveHeadPage_BipedAnim
 
 // @f4 0x140d34ca0
-namespace ns_BSTObjectArena_RemoveHeadPage_DeferredDeleter_4 {
+namespace ns_BSTObjectArena_RemoveHeadPage_BSCloneReserver {
 // BSTObjectArena<NiPointer<BSCloneReserver>,BSTObjectArenaHeapAlloc,256>::RemoveHeadPage  // src: PDB 1.10.155
 
 void BSTObjectArenaHeapAlloc_Deallocate(__int64, __int64);  // BSTObjectArenaHeapAlloc::Deallocate
@@ -449,10 +2599,10 @@ void BSTObjectArena::RemoveHeadPage(bool abFreeMemory)
         this->pAvail = oldHead;
     }
 }
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_DeferredDeleter_4
+}   // namespace ns_BSTObjectArena_RemoveHeadPage_BSCloneReserver
 
 // @f4 0x140d34d20
-namespace ns_BSTObjectArena_RemoveHeadPage_DeferredDeleter_5 {
+namespace ns_BSTObjectArena_RemoveHeadPage_BSTempEffect {
 struct QueuePage2048 {
     void* entries[256];
     QueuePage2048* next;
@@ -493,10 +2643,10 @@ void DiscardFrontQueuePage2048(PagedPointerQueue2048* queue, bool releaseMemory)
         queue->recycled = recycledPage;
     }
 }
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_DeferredDeleter_5
+}   // namespace ns_BSTObjectArena_RemoveHeadPage_BSTempEffect
 
 // @f4 0x140d34da0
-namespace ns_BSTObjectArena_RemoveHeadPage_DeferredDeleter_6 {
+namespace ns_BSTObjectArena_RemoveHeadPage_NiAVObject_256 {
 struct QueuePage2048 {
     void* entries[256];
     QueuePage2048* next;
@@ -537,10 +2687,10 @@ void DiscardFrontQueuePage2048(PagedPointerQueue2048* queue, bool releaseMemory)
         queue->recycled = recycledPage;
     }
 }
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_DeferredDeleter_6
+}   // namespace ns_BSTObjectArena_RemoveHeadPage_NiAVObject_256
 
 // @f4 0x140d34e20
-namespace ns_BSTObjectArena_RemoveHeadPage_DeferredDeleter_7 {
+namespace ns_BSTObjectArena_RemoveHeadPage_QueuedFile {
 struct QueuePage2048 {
     void* entries[256];
     QueuePage2048* next;
@@ -581,7 +2731,7 @@ void DiscardFrontQueuePage2048(PagedPointerQueue2048* queue, bool releaseMemory)
         queue->recycled = recycledPage;
     }
 }
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_DeferredDeleter_7
+}   // namespace ns_BSTObjectArena_RemoveHeadPage_QueuedFile
 
 // @f4 0x140d34ea0
 namespace ns_BSTObjectArena_TESBoundObject_BSTObjectArenaHeapAlloc_256_Reserve {
@@ -702,7 +2852,7 @@ void* BSTObjectArena_MovieResource_BSTObjectArenaHeapAlloc_256_Reserve(uint8_t* 
 }   // namespace ns_BSTObjectArena_MovieResource_BSTObjectArenaHeapAlloc_256_Reserve
 
 // @f4 0x140d35050
-namespace ns_BSTObjectArena_Reserve_DeferredDeleter {
+namespace ns_BSTObjectArena_Reserve_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaHeapAlloc {
 extern "C" void* BSTObjectArenaHeapAlloc_Allocate(void*, uint32_t sz);
 struct Block {
     char data[0x400];
@@ -717,7 +2867,7 @@ struct Queue {
     char* first;
     uint32_t count;
 };
-void* BSTObjectArena_Reserve_DeferredDeleter(Queue* q) {
+void* BSTObjectArena_Reserve_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaHeapAlloc(Queue* q) {
     Block* t = q->tail;
     if (!t || q->cur == (char*)t + 0x400) {
         Block* blk = q->freeList;
@@ -742,10 +2892,10 @@ void* BSTObjectArena_Reserve_DeferredDeleter(Queue* q) {
     q->cur += 0x4;
     return slot;
 }
-}   // namespace ns_BSTObjectArena_Reserve_DeferredDeleter
+}   // namespace ns_BSTObjectArena_Reserve_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaHeapAlloc
 
 // @f4 0x140d350e0
-namespace ns_BSTObjectArena_Reserve_DeferredDeleter_2 {
+namespace ns_BSTObjectArena_Reserve_BSAnimationGraphManager {
 extern "C" void* BSTObjectArenaHeapAlloc_Allocate(void*, uint32_t sz);
 struct Block {
     char data[0x800];
@@ -760,7 +2910,7 @@ struct Queue {
     char* first;
     uint32_t count;
 };
-void* BSTObjectArena_Reserve_DeferredDeleter_2(Queue* q) {
+void* BSTObjectArena_Reserve_BSAnimationGraphManager(Queue* q) {
     Block* t = q->tail;
     if (!t || q->cur == (char*)t + 0x800) {
         Block* blk = q->freeList;
@@ -785,10 +2935,10 @@ void* BSTObjectArena_Reserve_DeferredDeleter_2(Queue* q) {
     q->cur += 0x8;
     return slot;
 }
-}   // namespace ns_BSTObjectArena_Reserve_DeferredDeleter_2
+}   // namespace ns_BSTObjectArena_Reserve_BSAnimationGraphManager
 
 // @f4 0x140d35170
-namespace ns_BSTObjectArena_Reserve_DeferredDeleter_3 {
+namespace ns_BSTObjectArena_Reserve_BipedAnim {
 extern "C" void* BSTObjectArenaHeapAlloc_Allocate(void*, uint32_t sz);
 struct Block {
     char data[0x800];
@@ -803,7 +2953,7 @@ struct Queue {
     char* first;
     uint32_t count;
 };
-void* BSTObjectArena_Reserve_DeferredDeleter_3(Queue* q) {
+void* BSTObjectArena_Reserve_BipedAnim(Queue* q) {
     Block* t = q->tail;
     if (!t || q->cur == (char*)t + 0x800) {
         Block* blk = q->freeList;
@@ -828,10 +2978,10 @@ void* BSTObjectArena_Reserve_DeferredDeleter_3(Queue* q) {
     q->cur += 0x8;
     return slot;
 }
-}   // namespace ns_BSTObjectArena_Reserve_DeferredDeleter_3
+}   // namespace ns_BSTObjectArena_Reserve_BipedAnim
 
 // @f4 0x140d35200
-namespace ns_BSTObjectArena_Reserve_DeferredDeleter_4 {
+namespace ns_BSTObjectArena_Reserve_BSCloneReserver {
 extern "C" void* BSTObjectArenaHeapAlloc_Allocate(void*, uint32_t sz);
 struct Block {
     char data[0x800];
@@ -846,7 +2996,7 @@ struct Queue {
     char* first;
     uint32_t count;
 };
-void* BSTObjectArena_Reserve_DeferredDeleter_4(Queue* q) {
+void* BSTObjectArena_Reserve_BSCloneReserver(Queue* q) {
     Block* t = q->tail;
     if (!t || q->cur == (char*)t + 0x800) {
         Block* blk = q->freeList;
@@ -871,10 +3021,10 @@ void* BSTObjectArena_Reserve_DeferredDeleter_4(Queue* q) {
     q->cur += 0x8;
     return slot;
 }
-}   // namespace ns_BSTObjectArena_Reserve_DeferredDeleter_4
+}   // namespace ns_BSTObjectArena_Reserve_BSCloneReserver
 
 // @f4 0x140d35290
-namespace ns_BSTObjectArena_Reserve_DeferredDeleter_5 {
+namespace ns_BSTObjectArena_Reserve_BSTempEffect {
 extern "C" void* BSTObjectArenaHeapAlloc_Allocate(void*, uint32_t sz);
 struct Block {
     char data[0x800];
@@ -889,7 +3039,7 @@ struct Queue {
     char* first;
     uint32_t count;
 };
-void* BSTObjectArena_Reserve_DeferredDeleter_5(Queue* q) {
+void* BSTObjectArena_Reserve_BSTempEffect(Queue* q) {
     Block* t = q->tail;
     if (!t || q->cur == (char*)t + 0x800) {
         Block* blk = q->freeList;
@@ -914,7 +3064,7 @@ void* BSTObjectArena_Reserve_DeferredDeleter_5(Queue* q) {
     q->cur += 0x8;
     return slot;
 }
-}   // namespace ns_BSTObjectArena_Reserve_DeferredDeleter_5
+}   // namespace ns_BSTObjectArena_Reserve_BSTempEffect
 
 // @f4 0x140d35320
 namespace ns_BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_256_Reserve {
@@ -1028,7 +3178,7 @@ void ClearItem<MovieResource, 1>::Run(MovieResource& item)
 }   // namespace ns_QueueInternals_ClearItem_MovieResource_1_Run
 
 // @f4 0x140d354c0
-namespace ns_QueueInternals_ClearItem_Run_BSTSmartPointer_BipedAnim_BSTSmartPointerIntrusiveRefCount {
+namespace ns_QueueInternals_ClearItem_Run_BSTSmartPointer {
 extern "C" void BipedAnim_dtor(void* self);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
@@ -1039,7 +3189,7 @@ struct RefCounted {
     volatile long refCount;
 };
 
-extern "C" void QueueInternals_ClearItem_Run_BSTSmartPointer_BipedAnim_BSTSmartPointerIntrusiveRefCount(RefCounted** self)
+extern "C" void QueueInternals_ClearItem_Run_BSTSmartPointer(RefCounted** self)
 {
     RefCounted* obj = *self;
     if (obj == nullptr) {
@@ -1055,7 +3205,7 @@ extern "C" void QueueInternals_ClearItem_Run_BSTSmartPointer_BipedAnim_BSTSmartP
     }
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, obj, false);
 }
-}   // namespace ns_QueueInternals_ClearItem_Run_BSTSmartPointer_BipedAnim_BSTSmartPointerIntrusiveRefCount
+}   // namespace ns_QueueInternals_ClearItem_Run_BSTSmartPointer
 
 // @f4 0x140d356a0
 namespace ns_BSTEventSource_DeferredDeleter_QueueStatusEvent_UnregisterSink {
@@ -1191,76 +3341,76 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_D
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_DeferredDeleter
 
 // @f4 0x142a9f020
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DeferredDeleter {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_DeferredDeleter();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DeferredDeleter {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DeferredDeleter();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_DeferredDeleter()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DeferredDeleter()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_DeferredDeleter);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DeferredDeleter);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DeferredDeleter
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DeferredDeleter
 
 // @f4 0x142a9f030
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DeferredDeleter_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_DeferredDeleter_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DeferredDeleter {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DeferredDeleter();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_DeferredDeleter_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DeferredDeleter()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_DeferredDeleter_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DeferredDeleter);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DeferredDeleter_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DeferredDeleter
 
 // @f4 0x142a9f040
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DeferredDeleter_3 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_DeferredDeleter_3();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DeferredDeleter {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DeferredDeleter();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_DeferredDeleter_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DeferredDeleter()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_DeferredDeleter_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DeferredDeleter);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DeferredDeleter_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DeferredDeleter
 
 // @f4 0x142a9f050
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DeferredDeleter_4 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_DeferredDeleter_4();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_DeferredDeleter {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_DeferredDeleter();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_DeferredDeleter_4()
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_DeferredDeleter()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_DeferredDeleter_4);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_DeferredDeleter);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DeferredDeleter_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_DeferredDeleter
 
 // @f4 0x142a9f060
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DeferredDeleter_5 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_DeferredDeleter_5();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DeferredDeleter {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DeferredDeleter();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_DeferredDeleter_5()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DeferredDeleter()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_DeferredDeleter_5);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DeferredDeleter);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DeferredDeleter_5
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DeferredDeleter
 
 // @f4 0x142a9f070
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DeferredDeleter_6 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_DeferredDeleter_6();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DeferredDeleter {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DeferredDeleter();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_DeferredDeleter_6()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DeferredDeleter()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_DeferredDeleter_6);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DeferredDeleter);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DeferredDeleter_6
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DeferredDeleter
 
 // @f4 0x142a9f080
 namespace ns_init_DEG_15_DeferredDeleter {
@@ -1288,11 +3438,11 @@ void init_DEG_1_DeferredDeleter()
 // @f4 0x142a9f0c0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DeferredDeleter {
 extern unsigned char EmptyIdentifierSC_DeferredDeleter[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_DeferredDeleter()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_DeferredDeleter, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_DeferredDeleter, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DeferredDeleter
 
@@ -1384,12 +3534,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -1401,55 +3551,55 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DeferredDeleter
 
 // @f4 0x142bd9610
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DeferredDeleter {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DeferredDeleter {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_DeferredDeleter()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DeferredDeleter()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DeferredDeleter
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DeferredDeleter
 
 // @f4 0x142bd9620
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DeferredDeleter_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DeferredDeleter {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_DeferredDeleter_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DeferredDeleter()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DeferredDeleter_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DeferredDeleter
 
 // @f4 0x142bd9630
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DeferredDeleter_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DeferredDeleter {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_DeferredDeleter_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DeferredDeleter()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DeferredDeleter_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DeferredDeleter
 
 // @f4 0x142bd9640
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DeferredDeleter_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_DeferredDeleter {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_DeferredDeleter_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_DeferredDeleter()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DeferredDeleter_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_DeferredDeleter
 
 // @f4 0x142bd9650
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DeferredDeleter_5 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DeferredDeleter {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_DeferredDeleter_5()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DeferredDeleter()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DeferredDeleter_5
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DeferredDeleter
 
 // @f4 0x142bd9660
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DeferredDeleter_6 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DeferredDeleter {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_DeferredDeleter_6()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DeferredDeleter()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DeferredDeleter_6
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DeferredDeleter

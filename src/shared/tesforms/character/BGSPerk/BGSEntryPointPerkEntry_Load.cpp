@@ -166,7 +166,7 @@ public:
 class BGSEntryPointFunctionData {
 public:
     enum ENTRY_POINT_FUNCTION_DATA {
-        Unknown14056ffc0FunctionDataInvalid = 0
+        Unknown_FunctionDataInvalid = 0
     };
 
     static BGSEntryPointFunctionData* CreateFunctionDataOfType(ENTRY_POINT_FUNCTION_DATA aeType, BGSPerk* apPerk, uint16_t ausIndex);

@@ -7,10 +7,10 @@
 namespace ns_bnet_EventLoggingLogT_GetName {
 // src: reasoned name
 
-extern unsigned char string_2792[];
+extern unsigned char str_EventLogging[];
 
 void* bnet_EventLoggingLogT_GetName()
 {
-    return string_2792;
+    return str_EventLogging;
 }
 }   // namespace ns_bnet_EventLoggingLogT_GetName

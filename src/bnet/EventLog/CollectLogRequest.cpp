@@ -8,7 +8,7 @@
 
 // @f4 0x14260b570
 namespace ns_bnet_EventLog_CollectLogRequest_ctor {
-extern const char string_2;
+extern const char str_empty;
 extern const char bnet_EventLog_CollectLogRequest_vftable;
 
 struct CollectLogRequest
@@ -22,11 +22,11 @@ struct CollectLogRequest
     uint16_t unk22688;
 };
 
-void bnet_HttpRequest_ctor(CollectLogRequest* self, int id, void* context, const char* text, int count, void* extra, bool flag);
+void bnet_HttpRequest_ctor_bnet_std(CollectLogRequest* self, int id, void* context, const char* text, int count, void* extra, bool flag);
 
 CollectLogRequest* bnet_EventLog_CollectLogRequest_ctor(CollectLogRequest* self, void* context, void* extra)
 {
-    bnet_HttpRequest_ctor(self, 14, context, &string_2, 1, extra, false);
+    bnet_HttpRequest_ctor_bnet_std(self, 14, context, &str_empty, 1, extra, false);
 
     self->vtable = &bnet_EventLog_CollectLogRequest_vftable;
     memset(&self->unk22668, 0, 0x22);
@@ -134,16 +134,16 @@ struct Owner
     Target* target;
 };
 
-void bnet_HttpRequest_SetResponseInfo(Owner* owner, Input* input, Input* again, void* extra, int flags);
+void bnet_HttpRequest_SetResponseInfo_bnet_std(Owner* owner, Input* input, Input* again, void* extra, int flags);
 uint32_t bnet_HttpResponse_GetCode(Input* input);
 void* bnet_StatusCodeToUslError(uint32_t first, uint32_t second);
 char bnet_HttpResponse_HasError(Input* input);
-void bnet_impl_UniquePtrFactory_StaticCast_6(void* output, Target** target);
+void bnet_impl_UniquePtrFactory_StaticCast_bnet_std_void_t(void* output, Target** target);
 
 // Reads an input record, derives a value from it, then hands it to a virtual call or stores it in the target.
 void* bnet_EventLog_CollectLogRequest_ApplyResponse(Owner* owner, void* output, Input* input, void* extra)
 {
-    bnet_HttpRequest_SetResponseInfo(owner, input, input, extra, 0);
+    bnet_HttpRequest_SetResponseInfo_bnet_std(owner, input, input, extra, 0);
     uint32_t first = input->field_4;
     uint32_t second = bnet_HttpResponse_GetCode(input);
     void* value = bnet_StatusCodeToUslError(first, second);
@@ -154,7 +154,7 @@ void* bnet_EventLog_CollectLogRequest_ApplyResponse(Owner* owner, void* output, 
     else
     {
         owner->target->field_18 = value;
-        bnet_impl_UniquePtrFactory_StaticCast_6(output, &owner->target);
+        bnet_impl_UniquePtrFactory_StaticCast_bnet_std_void_t(output, &owner->target);
     }
     return output;
 }
@@ -167,7 +167,7 @@ class bnet_Url_dtor;
 typedef bnet_Url_dtor Url;
 
 void bnet_Url_ctor_char(Url* url, const char* text);
-void bnet_Url_AppendQuery_char_char(Url* url, const char* key, const char* value);
+void bnet_Url_AppendQuery(Url* url, const char* key, const char* value);
 
 class bnet_Url_dtor
 {
@@ -199,7 +199,7 @@ public:
 Url bnet::EventLog::CollectLogRequest::BuildUrl(const char* signatureHash)
 {
     Url url("/log/v3/collect_logdata");
-    bnet_Url_AppendQuery_char_char(&url, "signature_hash", signatureHash);
+    bnet_Url_AppendQuery(&url, "signature_hash", signatureHash);
     return url;
 }
 }   // namespace ns_bnet_EventLog_CollectLogRequest_BuildUrl

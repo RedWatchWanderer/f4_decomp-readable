@@ -304,7 +304,7 @@ void Array::hkArrayBase_hclBendStiffnessConstraintSet_Link_clearAndDeallocate(Al
 }   // namespace ns_hkArrayBase_hclBendStiffnessConstraintSet_Link_clearAndDeallocate
 
 // @f4 0x141df5050
-namespace ns_hkArray_clearAndDeallocate_hclBendStiffnessConstraintSetReflection {
+namespace ns_hkArray_clearAndDeallocate_hclBendStiffnessConstraintSet {
 struct PhysicsArrayStorage {
     void* data;
     int32_t size;
@@ -314,7 +314,7 @@ typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
 extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
 
 // src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_clearAndDeallocate_hclBendStiffnessConstraintSetReflection(PhysicsArrayStorage* array) {
+void hkArray_clearAndDeallocate_hclBendStiffnessConstraintSet(PhysicsArrayStorage* array) {
     const int32_t capacityAndFlags = array->capacityAndFlags;
     array->size = 0;
     if (capacityAndFlags >= 0) {
@@ -323,7 +323,7 @@ void hkArray_clearAndDeallocate_hclBendStiffnessConstraintSetReflection(PhysicsA
     array->data = nullptr;
     array->capacityAndFlags = INT32_MIN;
 }
-}   // namespace ns_hkArray_clearAndDeallocate_hclBendStiffnessConstraintSetReflection
+}   // namespace ns_hkArray_clearAndDeallocate_hclBendStiffnessConstraintSet
 
 // @f4 0x142b0aeb0
 namespace ns_init_hclBendStiffnessConstraintSetClass {
@@ -367,8 +367,8 @@ extern void (*hclBendStiffnessConstraintSetTypeInfo_m_finishLoadedObjectFunction
 extern void (*hclBendStiffnessConstraintSetTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hclBendStiffnessConstraintSetTypeInfo_m_vtable;
 extern unsigned __int64 hclBendStiffnessConstraintSetTypeInfo_m_size;
-extern char string_2187[];
-extern char string_2188[];
+extern char str_hclBendStiffnessConstraintSet[];
+extern char str_hclBendStiffnessConstraintSet_2[];
 void* getVtablehclBendStiffnessConstraintSet();
 void finishLoadedObjecthclBendStiffnessConstraintSet();
 void cleanupLoadedObjecthclBendStiffnessConstraintSet();
@@ -376,8 +376,8 @@ void cleanupLoadedObjecthclBendStiffnessConstraintSet();
 void init_hclBendStiffnessConstraintSetTypeInfo()
 {
 	void* pResult = getVtablehclBendStiffnessConstraintSet();
-	hclBendStiffnessConstraintSetTypeInfo = string_2187;
-	hclBendStiffnessConstraintSetTypeInfo_m_scopedName = string_2188;
+	hclBendStiffnessConstraintSetTypeInfo = str_hclBendStiffnessConstraintSet;
+	hclBendStiffnessConstraintSetTypeInfo_m_scopedName = str_hclBendStiffnessConstraintSet_2;
 	hclBendStiffnessConstraintSetTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthclBendStiffnessConstraintSet;
 	hclBendStiffnessConstraintSetTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthclBendStiffnessConstraintSet;
 	hclBendStiffnessConstraintSetTypeInfo_m_vtable = pResult;

@@ -7,6 +7,7 @@
 #include <cstdint>
 #include <emmintrin.h>
 #include <xmmintrin.h>
+#include <stddef.h>
 
 // @f4 0x141e050d0
 namespace ns_cleanupLoadedObjecthclVolumeConstraintMxFrameBatchData {
@@ -97,8 +98,8 @@ hclVolumeConstraintMx::hclVolumeConstraintMx()
 }   // namespace ns_hclVolumeConstraintMx_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141e05290
-namespace ns_hkArray_dtor_hclVolumeConstraintMxReflection {
-struct _141e05290_Alloc {
+namespace ns_hkArray_dtor_ApplyBatchData {
+struct Alloc {
     virtual void v0() = 0;
     virtual void v1() = 0;
     virtual void v2() = 0;
@@ -108,7 +109,7 @@ struct _141e05290_Alloc {
 
 extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
 
-struct _141e05290_Array {
+struct Array {
     void* data;
     int32_t size;
     int32_t capAndFlags;
@@ -118,11 +119,11 @@ struct _141e05290_Array {
     void ClearAndDeallocate();
 };
 
-void _141e05290_Array::ClearAndDeallocate() {
+void Array::ClearAndDeallocate() {
     int32_t cap = capAndFlags;
     size = 0;
     if (cap >= 0) {
-        ((_141e05290_Alloc*)hkContainerHeapAllocator_s_alloc)->Free(data, (cap & 0x3fffffff) * 0x160);
+        ((Alloc*)hkContainerHeapAllocator_s_alloc)->Free(data, (cap & 0x3fffffff) * 0x160);
         data = 0;
         capAndFlags = (int32_t)0x80000000u;
     } else {
@@ -130,10 +131,10 @@ void _141e05290_Array::ClearAndDeallocate() {
         capAndFlags = (int32_t)0x80000000u;
     }
 }
-}   // namespace ns_hkArray_dtor_hclVolumeConstraintMxReflection
+}   // namespace ns_hkArray_dtor_ApplyBatchData
 
 // @f4 0x141e05300
-namespace ns_hkArray_dtor_hclVolumeConstraintMxReflection_2 {
+namespace ns_hkArray_dtor_ApplySingleData {
 struct PhysicsArrayStorage {
     void* data;
     int32_t size;
@@ -143,7 +144,7 @@ typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
 extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
 
 // src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_dtor_hclVolumeConstraintMxReflection(PhysicsArrayStorage* array) {
+void hkArray_dtor_ApplySingleData(PhysicsArrayStorage* array) {
     const int32_t capacityAndFlags = array->capacityAndFlags;
     array->size = 0;
     if (capacityAndFlags >= 0) {
@@ -152,11 +153,11 @@ void hkArray_dtor_hclVolumeConstraintMxReflection(PhysicsArrayStorage* array) {
     array->data = nullptr;
     array->capacityAndFlags = INT32_MIN;
 }
-}   // namespace ns_hkArray_dtor_hclVolumeConstraintMxReflection_2
+}   // namespace ns_hkArray_dtor_ApplySingleData
 
 // @f4 0x141e05360
-namespace ns_hkArray_dtor_hclVolumeConstraintMxReflection_3 {
-struct _141e05360_Alloc {
+namespace ns_hkArray_dtor_FrameBatchData {
+struct Alloc {
     virtual void v0() = 0;
     virtual void v1() = 0;
     virtual void v2() = 0;
@@ -166,7 +167,7 @@ struct _141e05360_Alloc {
 
 extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
 
-struct _141e05360_Array {
+struct Array {
     void* data;
     int32_t size;
     int32_t capAndFlags;
@@ -176,11 +177,11 @@ struct _141e05360_Array {
     void ClearAndDeallocate();
 };
 
-void _141e05360_Array::ClearAndDeallocate() {
+void Array::ClearAndDeallocate() {
     int32_t cap = capAndFlags;
     size = 0;
     if (cap >= 0) {
-        ((_141e05360_Alloc*)hkContainerHeapAllocator_s_alloc)->Free(data, (cap & 0x3fffffff) * 0x160);
+        ((Alloc*)hkContainerHeapAllocator_s_alloc)->Free(data, (cap & 0x3fffffff) * 0x160);
         data = 0;
         capAndFlags = (int32_t)0x80000000u;
     } else {
@@ -188,10 +189,10 @@ void _141e05360_Array::ClearAndDeallocate() {
         capAndFlags = (int32_t)0x80000000u;
     }
 }
-}   // namespace ns_hkArray_dtor_hclVolumeConstraintMxReflection_3
+}   // namespace ns_hkArray_dtor_FrameBatchData
 
 // @f4 0x141e053d0
-namespace ns_hkArray_dtor_hclVolumeConstraintMxReflection_4 {
+namespace ns_hkArray_dtor_FrameSingleData {
 struct PhysicsArrayStorage {
     void* data;
     int32_t size;
@@ -201,7 +202,7 @@ typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
 extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
 
 // src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_dtor_hclVolumeConstraintMxReflection_2(PhysicsArrayStorage* array) {
+void hkArray_dtor_FrameSingleData(PhysicsArrayStorage* array) {
     const int32_t capacityAndFlags = array->capacityAndFlags;
     array->size = 0;
     if (capacityAndFlags >= 0) {
@@ -210,7 +211,7 @@ void hkArray_dtor_hclVolumeConstraintMxReflection_2(PhysicsArrayStorage* array) 
     array->data = nullptr;
     array->capacityAndFlags = INT32_MIN;
 }
-}   // namespace ns_hkArray_dtor_hclVolumeConstraintMxReflection_4
+}   // namespace ns_hkArray_dtor_FrameSingleData
 
 // @f4 0x141e05470
 namespace ns_hclVolumeConstraintMx_dtor {
@@ -496,8 +497,8 @@ void Array::hkArrayBase_hclVolumeConstraintMx_FrameSingleData_clearAndDeallocate
 }   // namespace ns_hkArrayBase_hclVolumeConstraintMx_FrameSingleData_clearAndDeallocate
 
 // @f4 0x141e05800
-namespace ns_hkArray_clearAndDeallocate_hclVolumeConstraintMxReflection {
-struct _141e05800_Alloc {
+namespace ns_hkArray_clearAndDeallocate_ApplyBatchData {
+struct Alloc {
     virtual void v0() = 0;
     virtual void v1() = 0;
     virtual void v2() = 0;
@@ -507,7 +508,7 @@ struct _141e05800_Alloc {
 
 extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
 
-struct _141e05800_Array {
+struct Array {
     void* data;
     int32_t size;
     int32_t capAndFlags;
@@ -517,11 +518,11 @@ struct _141e05800_Array {
     void ClearAndDeallocate();
 };
 
-void _141e05800_Array::ClearAndDeallocate() {
+void Array::ClearAndDeallocate() {
     int32_t cap = capAndFlags;
     size = 0;
     if (cap >= 0) {
-        ((_141e05800_Alloc*)hkContainerHeapAllocator_s_alloc)->Free(data, (cap & 0x3fffffff) * 0x160);
+        ((Alloc*)hkContainerHeapAllocator_s_alloc)->Free(data, (cap & 0x3fffffff) * 0x160);
         data = 0;
         capAndFlags = (int32_t)0x80000000u;
     } else {
@@ -529,10 +530,10 @@ void _141e05800_Array::ClearAndDeallocate() {
         capAndFlags = (int32_t)0x80000000u;
     }
 }
-}   // namespace ns_hkArray_clearAndDeallocate_hclVolumeConstraintMxReflection
+}   // namespace ns_hkArray_clearAndDeallocate_ApplyBatchData
 
 // @f4 0x141e05870
-namespace ns_hkArray_clearAndDeallocate_hclVolumeConstraintMxReflection_2 {
+namespace ns_hkArray_clearAndDeallocate_ApplySingleData {
 struct PhysicsArrayStorage {
     void* data;
     int32_t size;
@@ -542,7 +543,7 @@ typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
 extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
 
 // src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_clearAndDeallocate_hclVolumeConstraintMxReflection(PhysicsArrayStorage* array) {
+void hkArray_clearAndDeallocate_ApplySingleData(PhysicsArrayStorage* array) {
     const int32_t capacityAndFlags = array->capacityAndFlags;
     array->size = 0;
     if (capacityAndFlags >= 0) {
@@ -551,11 +552,11 @@ void hkArray_clearAndDeallocate_hclVolumeConstraintMxReflection(PhysicsArrayStor
     array->data = nullptr;
     array->capacityAndFlags = INT32_MIN;
 }
-}   // namespace ns_hkArray_clearAndDeallocate_hclVolumeConstraintMxReflection_2
+}   // namespace ns_hkArray_clearAndDeallocate_ApplySingleData
 
 // @f4 0x141e058d0
-namespace ns_hkArray_clearAndDeallocate_hclVolumeConstraintMxReflection_3 {
-struct _141e058d0_Alloc {
+namespace ns_hkArray_clearAndDeallocate_FrameBatchData {
+struct Alloc {
     virtual void v0() = 0;
     virtual void v1() = 0;
     virtual void v2() = 0;
@@ -565,7 +566,7 @@ struct _141e058d0_Alloc {
 
 extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
 
-struct _141e058d0_Array {
+struct Array {
     void* data;
     int32_t size;
     int32_t capAndFlags;
@@ -575,11 +576,11 @@ struct _141e058d0_Array {
     void ClearAndDeallocate();
 };
 
-void _141e058d0_Array::ClearAndDeallocate() {
+void Array::ClearAndDeallocate() {
     int32_t cap = capAndFlags;
     size = 0;
     if (cap >= 0) {
-        ((_141e058d0_Alloc*)hkContainerHeapAllocator_s_alloc)->Free(data, (cap & 0x3fffffff) * 0x160);
+        ((Alloc*)hkContainerHeapAllocator_s_alloc)->Free(data, (cap & 0x3fffffff) * 0x160);
         data = 0;
         capAndFlags = (int32_t)0x80000000u;
     } else {
@@ -587,10 +588,10 @@ void _141e058d0_Array::ClearAndDeallocate() {
         capAndFlags = (int32_t)0x80000000u;
     }
 }
-}   // namespace ns_hkArray_clearAndDeallocate_hclVolumeConstraintMxReflection_3
+}   // namespace ns_hkArray_clearAndDeallocate_FrameBatchData
 
 // @f4 0x141e05940
-namespace ns_hkArray_clearAndDeallocate_hclVolumeConstraintMxReflection_4 {
+namespace ns_hkArray_clearAndDeallocate_FrameSingleData {
 struct EntryAllocator
 {
     virtual void ReservedSlot0();
@@ -608,7 +609,7 @@ struct EntryBuffer
     uint32_t count;
     int32_t capacityFlags;
 
-    void hkArray_clearAndDeallocate_hclVolumeConstraintMxReflection_2();
+    void hkArray_clearAndDeallocate_FrameSingleData();
 };
 
 inline void FreeEntries(void* entries, uint32_t bytes)
@@ -617,7 +618,7 @@ inline void FreeEntries(void* entries, uint32_t bytes)
     allocator->FreeBlock(entries, bytes);
 }
 
-void EntryBuffer::hkArray_clearAndDeallocate_hclVolumeConstraintMxReflection_2()
+void EntryBuffer::hkArray_clearAndDeallocate_FrameSingleData()
 {
     const int32_t flags = capacityFlags;
     count = 0;
@@ -629,4 +630,123 @@ void EntryBuffer::hkArray_clearAndDeallocate_hclVolumeConstraintMxReflection_2()
     entries = 0;
     capacityFlags = INT32_MIN;
 }
-}   // namespace ns_hkArray_clearAndDeallocate_hclVolumeConstraintMxReflection_4
+}   // namespace ns_hkArray_clearAndDeallocate_FrameSingleData
+
+// @f4 0x142b10110
+namespace ns_init_hclVolumeConstraintMxApplyBatchDataClass {
+struct HkClass;
+struct HkClassInterface;
+struct HkClassEnum;
+struct HkClassMember;
+struct HkCustomAttributes;
+
+extern HkClass hclVolumeConstraintMxApplyBatchDataClass;
+extern const HkClassMember hclVolumeConstraintMx_ApplyBatchDataClass_Members[];
+
+HkClass* hkClass_ctor(HkClass* descriptor, const char* name, const HkClass* parent,
+                      int32_t objectSize, const HkClassInterface* interfaces, int32_t interfaceCount,
+                      const HkClassEnum* enums, int32_t enumCount,
+                      const HkClassMember* members, int32_t memberCount,
+                      const void* defaults, const HkCustomAttributes* attributes,
+                      uint32_t flags, int32_t version);
+
+void init_hclVolumeConstraintMxApplyBatchDataClass()
+{
+    hkClass_ctor(&hclVolumeConstraintMxApplyBatchDataClass, "hclVolumeConstraintMxApplyBatchData", 0, 0x160,
+                  0, 0, 0, 0, hclVolumeConstraintMx_ApplyBatchDataClass_Members, 3, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hclVolumeConstraintMxApplyBatchDataClass
+
+// @f4 0x142b10170
+namespace ns_init_hclVolumeConstraintMxApplySingleDataClass {
+extern unsigned char hclVolumeConstraintMx_ApplySingleDataClass_Members[];
+extern unsigned char hclVolumeConstraintMxApplySingleDataClass[];
+
+void hkClass_ctor(void*, const char*, int, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
+
+void init_hclVolumeConstraintMxApplySingleDataClass()
+{
+    hkClass_ctor(hclVolumeConstraintMxApplySingleDataClass, "hclVolumeConstraintMxApplySingleData", 0, 32, 0, 0, 0, 0, hclVolumeConstraintMx_ApplySingleDataClass_Members, 3, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hclVolumeConstraintMxApplySingleDataClass
+
+// @f4 0x142b101d0
+namespace ns_init_hclVolumeConstraintMxClass {
+class hkClass;
+class hkClassEnum;
+class hkClassMember;
+class hkCustomAttributes;
+
+extern hkClass hclVolumeConstraintMxClass;
+extern const hkClass hclConstraintSetClass;
+extern const hkClassMember hclVolumeConstraintMxClass_Members;
+
+hkClass* hkClass_ctor(hkClass* destination, const char* name, const hkClass* parent, int objectSize,
+                     const hkClass* const* interfaces, int interfaceCount, const hkClassEnum* enums,
+                     int enumCount, const hkClassMember* members, int memberCount, const void* defaults,
+                     const hkCustomAttributes* attributes, unsigned int flags, int version);
+
+// src: string "hclVolumeConstraintMx" in the reflection descriptor.
+void InitializeHclVolumeConstraintMxClass()
+{
+    hkClass_ctor(&hclVolumeConstraintMxClass, "hclVolumeConstraintMx", &hclConstraintSetClass, 0x60,
+                 nullptr, 0, nullptr, 0, &hclVolumeConstraintMxClass_Members, 4, nullptr, nullptr, 0, 0);
+}
+}   // namespace ns_init_hclVolumeConstraintMxClass
+
+// @f4 0x142b10240
+namespace ns_init_hclVolumeConstraintMxFrameBatchDataClass {
+// The dynamic initializer of a static object, written out as the function the compiler generates, because the
+// checker binds only placeholders.
+
+extern unsigned char hclVolumeConstraintMx_FrameBatchDataClass_Members[];
+extern unsigned char hclVolumeConstraintMxFrameBatchDataClass[];
+
+void hkClass_ctor(void* registry, const char* name, void* typeInfo, int typeSize,
+                   void* primary, int primaryFlags, void* secondary, int secondaryFlags,
+                   void* tertiary, int tertiaryFlags, void* auxiliary, void* context,
+                   int auxiliaryFlags, int contextFlags);
+
+void init_hclVolumeConstraintMxFrameBatchDataClass()
+{
+    hkClass_ctor(hclVolumeConstraintMxFrameBatchDataClass, "hclVolumeConstraintMxFrameBatchData", 0, 352,
+                  0, 0, 0, 0, hclVolumeConstraintMx_FrameBatchDataClass_Members, 3, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hclVolumeConstraintMxFrameBatchDataClass
+
+// @f4 0x142b102a0
+namespace ns_init_hclVolumeConstraintMxFrameSingleDataClass {
+extern unsigned char hclVolumeConstraintMx_FrameSingleDataClass_Members[];
+extern unsigned char hclVolumeConstraintMxFrameSingleDataClass[];
+
+void hkClass_ctor(void*, const char*, int, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
+
+void init_hclVolumeConstraintMxFrameSingleDataClass()
+{
+    hkClass_ctor(hclVolumeConstraintMxFrameSingleDataClass, "hclVolumeConstraintMxFrameSingleData", 0, 32, 0, 0, 0, 0, hclVolumeConstraintMx_FrameSingleDataClass_Members, 3, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hclVolumeConstraintMxFrameSingleDataClass
+
+// @f4 0x142b10300
+namespace ns_init_hclVolumeConstraintMxTypeInfo {
+extern const char* hclVolumeConstraintMxTypeInfo;
+extern const char* hclVolumeConstraintMxTypeInfo_m_scopedName;
+extern void* hclVolumeConstraintMxTypeInfo_m_finishLoadedObjectFunction;
+extern void* hclVolumeConstraintMxTypeInfo_m_cleanupLoadedObjectFunction;
+extern void* hclVolumeConstraintMxTypeInfo_m_vtable;
+extern unsigned __int64 hclVolumeConstraintMxTypeInfo_m_size;
+void* getVtablehclVolumeConstraintMx();
+void finishLoadedObjecthclVolumeConstraintMx(void* apObject);
+void cleanupLoadedObjecthclVolumeConstraintMx(void* apObject);
+
+void init_hclVolumeConstraintMxTypeInfo()
+{
+	void* pType = getVtablehclVolumeConstraintMx();
+	hclVolumeConstraintMxTypeInfo = "hclVolumeConstraintMx";
+	hclVolumeConstraintMxTypeInfo_m_scopedName = "!hclVolumeConstraintMx";
+	hclVolumeConstraintMxTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthclVolumeConstraintMx;
+	hclVolumeConstraintMxTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthclVolumeConstraintMx;
+	hclVolumeConstraintMxTypeInfo_m_vtable = pType;
+	hclVolumeConstraintMxTypeInfo_m_size = 0x60;
+}
+}   // namespace ns_init_hclVolumeConstraintMxTypeInfo

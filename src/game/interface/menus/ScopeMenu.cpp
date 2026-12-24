@@ -10,20 +10,20 @@
 #include "Setting.h"
 
 // @f4 0x140bb6d50
-namespace ns_lambda_3917b636_operator_call_ScopeMenu {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_ScopeMenu_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_ScopeMenu(unsigned int* apValue, void** appObject)
+bool ScopeMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_ScopeMenu
+}   // namespace ns_ScopeMenu_lambda_3917b636_operator_call
 
 // @f4 0x140bb6da0
-namespace ns_lambda_4b841932_operator_call_ScopeMenu {
+namespace ns_ScopeMenu_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -35,24 +35,24 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b841932_operator_call_ScopeMenu(void* context, Entry** item)
+bool ScopeMenu_lambda_4b841932_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_ScopeMenu
+}   // namespace ns_ScopeMenu_lambda_4b841932_operator_call
 
 // @f4 0x140bb7160
 namespace ns_ScopeMenu_dtor {
@@ -67,15 +67,15 @@ void Interface3D_Renderer_Release(char*);
 void ImageSpaceModifierInstance_Stop(char*);
 uint32_t BSInputEnableLayer_DecRef(char*);
 void GameMenuBase_dtor(char*);
-extern char ScopeMenu_vftable[];
-extern char ScopeMenu_vftable_2[];
+extern char ScopeMenu_vftable_SWFToCodeFunctionHandler[];
+extern char ScopeMenu_vftable_BSInputEventUser[];
 extern char* pPlayer_2;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void ScopeMenu_dtor(char* arg0)
 {
-    *reinterpret_cast<char**>(((arg0 + 0x48) - 0x48)) = ScopeMenu_vftable;
-    *reinterpret_cast<char**>(((arg0 + 0x48) - 0x38)) = ScopeMenu_vftable_2;
+    *reinterpret_cast<char**>(((arg0 + 0x48) - 0x48)) = ScopeMenu_vftable_SWFToCodeFunctionHandler;
+    *reinterpret_cast<char**>(((arg0 + 0x48) - 0x38)) = ScopeMenu_vftable_BSInputEventUser;
     char* value1 = pPlayer_2;
     *reinterpret_cast<uint8_t*>((value1 + 0xE01)) &= 0xF7;
     char* result2 = Interface3D_Renderer_GetByName((arg0 + 0x48));
@@ -218,7 +218,7 @@ extern void IMenu_SetMenuCanBeVisible(IMenu *self, bool abMenuCanBeVisible) thro
 extern class ImageSpaceModifierInstanceForm *
 ImageSpaceModifierInstanceForm_Trigger(class TESImageSpaceModifier *apMod, float afStrength,
               class NiAVObject *apTarget) throw();
-extern void *NiPointer_ImageSpaceModifierInstance_operator_assign_ImageSpaceModifierInstance(void *self,
+extern void *NiPointer_ImageSpaceModifierInstance_operator_assign(void *self,
                            class ImageSpaceModifierInstance *apObject) throw();
 extern bool BSInputDeviceManager_QUsingGamepad(BSInputDeviceManager const *self) throw();
 extern class BSKeyboardDevice *
@@ -229,7 +229,7 @@ public:
   bool UI_GetMenuOpen_BSFixedString(const BSFixedString &) throw();
 };
 extern void *operator_new(unsigned __int64 aSize) throw();
-extern void *BSTSmartPointer_operator_assign_ScopeMenuUtil_FadeCallback(void *self,
+extern void *BSTSmartPointer_operator_assign_ScopeMenuUtil(void *self,
                            ScopeMenuUtil::FadeCallback *psrc) throw();
 extern void ScopeMenuUtil_FadeCallback_Transition(void *self, int aeTargetState) throw();
 extern void ScopeMenu_OnExitingFade(ScopeMenu *self) throw();
@@ -346,18 +346,18 @@ using ScopeMenuUtil::FadeCallback;
 extern void ScopeMenuUtil_FadeCallback_Disable(FadeCallback *) throw();
 extern Actor *pPlayer_2;
 extern BGSEquipIndex BGSEquipIndex_DEFAULT;
-extern BSInputDeviceManager *BSTSingletonSDMBase_pinstanceS_116;
-extern UI *BSTSingletonSDMBase_pinstanceS_26;
-extern UIMessageQueue *BSTSingletonSDMBase_pinstanceS_35;
+extern BSInputDeviceManager *BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
+extern UI *BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
+extern UIMessageQueue *BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern bool BSFadeNode_bMeshLODEnabled;
 extern float fScopeExitingFadeOutSec_uValue_str;
 struct CameraState {
   char camera[0x40];
   unsigned state;
 };
-extern CameraState *BSTSingletonSDMBase_pinstanceS_57;
+extern CameraState *BSTSingletonSDMBase_pinstanceS_VATS;
 static inline bool IsVATSOpen() {
-  UI *ui = BSTSingletonSDMBase_pinstanceS_26;
+  UI *ui = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
   return ui->UI_GetMenuOpen_BSFixedString(InterfaceStrings_QVATSMenu());
 }
 class IMenu {
@@ -388,7 +388,7 @@ UI_MESSAGE_RESULTS ScopeMenu::ProcessMessage(UIMessage &arMessage) throw() {
       if (data->action == 0 && !IsVATSOpen()) {
         if (spFadeCallback)
           ScopeMenuUtil_FadeCallback_Disable(spFadeCallback);
-        BSTSmartPointer_operator_assign_ScopeMenuUtil_FadeCallback(&spFadeCallback, new FadeCallback(this));
+        BSTSmartPointer_operator_assign_ScopeMenuUtil(&spFadeCallback, new FadeCallback(this));
         ScopeMenuUtil_FadeCallback_Transition(spFadeCallback, 1);
       } else if (data->action == 1 && spFadeCallback) {
         FadeCallback *callback = spFadeCallback;
@@ -408,8 +408,8 @@ UI_MESSAGE_RESULTS ScopeMenu::ProcessMessage(UIMessage &arMessage) throw() {
           BSFadeNode_bMeshLODEnabled = true;
         }
       } else if (!spFadeCallback && data->action == 1 &&
-                 !BSTSingletonSDMBase_pinstanceS_57->state) {
-        UIMessageQueue *queue = BSTSingletonSDMBase_pinstanceS_35;
+                 !BSTSingletonSDMBase_pinstanceS_VATS->state) {
+        UIMessageQueue *queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         queue->AddMessage(InterfaceStrings_QScopeMenu(), kHide);
         if (spImageSpaceMod) {
           ImageSpaceModifierInstance_Stop(spImageSpaceMod);
@@ -442,12 +442,12 @@ UI_MESSAGE_RESULTS ScopeMenu::ProcessMessage(UIMessage &arMessage) throw() {
         if (data->action == 2) {
           IMenu_SetMenuCanBeVisible(this, true);
           if (!spImageSpaceMod && zoom && zoom->imageSpace)
-            NiPointer_ImageSpaceModifierInstance_operator_assign_ImageSpaceModifierInstance(&spImageSpaceMod,
+            NiPointer_ImageSpaceModifierInstance_operator_assign(&spImageSpaceMod,
                           ImageSpaceModifierInstanceForm_Trigger(zoom->imageSpace, 1.0f, 0));
         }
-        Value bIsVita(BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_116) &&
-                      BSInputDeviceManager_QGamepad(BSTSingletonSDMBase_pinstanceS_116) &&
-                      BSInputDeviceManager_QGamepad(BSTSingletonSDMBase_pinstanceS_116)->IsVita());
+        Value bIsVita(BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) &&
+                      BSInputDeviceManager_QGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) &&
+                      BSInputDeviceManager_QGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)->IsVita());
         menuObj.Invoke("SetIsVita", 0, &bIsVita, 1);
       }
       break;
@@ -544,7 +544,7 @@ extern "C" void* Actor_GetCurrentWeapon(void*, void*, int);
 extern "C" void* ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(void*);
 extern "C" void* ImageSpaceModifierInstanceForm_Trigger(void*, float, void*);
 
-extern "C" void* BSTSingletonSDMBase_pinstanceS_6;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern "C" void* TaskQueueInterface_pInstance;
 extern "C" int BGSEquipIndex_DEFAULT;
 extern "C" Object7* pPlayer_2;
@@ -566,7 +566,7 @@ void ScopeMenu_OnEnteringFade(ScopeMenu* apThis)
     result = IMenu_SetMenuCanBeVisible(apThis, true);
     if (0 != apThis->mf8)
     {
-        result2 = PlayerCamera_Force1stPerson(BSTSingletonSDMBase_pinstanceS_6);
+        result2 = PlayerCamera_Force1stPerson(BSTSingletonSDMBase_pinstanceS_PlayerCamera);
     }
     result3 = TaskQueueInterface_QueueCullPlayerGeometry(TaskQueueInterface_pInstance, true, true);
     result4 = Actor_GetCurrentWeapon(pPlayer_2, &weapon, BGSEquipIndex_DEFAULT);
@@ -625,8 +625,8 @@ L_82:
 namespace ns_ScopeMenu_OnExitingFade {
 // src: PC_PDB_2019 0x140bb79c0 (declaration types; members are read and written at byte offsets)
 
-extern uint64_t BSTSingletonSDMBase_pinstanceS_6;
-extern uint64_t BSTSingletonSDMBase_pinstanceS_26;
+extern uint64_t BSTSingletonSDMBase_pinstanceS_PlayerCamera;
+extern uint64_t BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern uint64_t pPlayer_2;
 extern uint64_t TaskQueueInterface_pInstance;
 bool PlayerCamera_QCameraEquals(uint8_t*, uint32_t);
@@ -650,10 +650,10 @@ void ScopeMenu_OnExitingFade(uint8_t* self)
     uint64_t t8;
     int32_t r9;
     IMenu_SetMenuCanBeVisible(self, false);
-    t0 = BSTSingletonSDMBase_pinstanceS_6;
+    t0 = BSTSingletonSDMBase_pinstanceS_PlayerCamera;
     r1 = PlayerCamera_QCameraEquals((uint8_t*)t0, 0xc);
     if (((uint8_t)r1 == (uint8_t)0x0)) {
-        t2 = BSTSingletonSDMBase_pinstanceS_26;
+        t2 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
         r3 = InterfaceStrings_QVATSMenu();
         r4 = UI_GetMenuOpen_BSFixedString((uint8_t*)t2, r3);
         if (((uint8_t)r4 == (uint8_t)0x0)) {
@@ -662,7 +662,7 @@ void ScopeMenu_OnExitingFade(uint8_t* self)
             r7 = ((uint64_t (*)(uint64_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)t6 + 0x600))(t5, 0);
             if (((uint8_t)r7 == (uint8_t)0x0)) {
                 if ((*(uint8_t*)(self + 0xf8) != (uint8_t)0x0)) {
-                    PlayerCamera_Force3rdPerson((uint8_t*)BSTSingletonSDMBase_pinstanceS_6);
+                    PlayerCamera_Force3rdPerson((uint8_t*)BSTSingletonSDMBase_pinstanceS_PlayerCamera);
                 } else {
                     TaskQueueInterface_QueueCullPlayerGeometry((uint8_t*)TaskQueueInterface_pInstance, true, false);
                 }
@@ -740,8 +740,8 @@ struct IronSightsSoundEntry
     BGSDefaultObject* pExitSound;   // 10
 };
 extern const IronSightsSoundEntry IronSightsSoundData[6];
-extern BGSDefaultObject IronSightsSoundDefaultIn_2;   // default scope enter sound
-extern BGSDefaultObject IronSightsSoundDefaultOut_2;   // default scope exit sound
+extern BGSDefaultObject IronSightsSoundDefaultIn;   // default scope enter sound
+extern BGSDefaultObject IronSightsSoundDefaultOut;   // default scope exit sound
 
 // src: PC_PDB_2019 0x140bb7aa0 (Game/Interface/Menus/ScopeMenu.cpp)
 void ScopeMenu::PlayIronSightsSound(const TESObjectWEAP& arWeapon, ScopeReason aeReason)
@@ -759,7 +759,7 @@ void ScopeMenu::PlayIronSightsSound(const TESObjectWEAP& arWeapon, ScopeReason a
         }
     }
     if (!pSound)
-        pSound = aeReason == kReason_Enter ? &IronSightsSoundDefaultIn_2 : &IronSightsSoundDefaultOut_2;
+        pSound = aeReason == kReason_Enter ? &IronSightsSoundDefaultIn : &IronSightsSoundDefaultOut;
     const BGSSoundDescriptorForm* pDescriptor = (const BGSSoundDescriptorForm*)pSound->pForm;
     if (pDescriptor)
         UIUtils::PlayMenuSound(pDescriptor, true);
@@ -767,33 +767,33 @@ void ScopeMenu::PlayIronSightsSound(const TESObjectWEAP& arWeapon, ScopeReason a
 }   // namespace ns_ScopeMenu_PlayIronSightsSound
 
 // @f4 0x140bb7b70
-namespace ns_lambda_6e1e5978_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_ScopeMenu_lambda_6e1e5978_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_6e1e5978_operator_call(unsigned int* apValue, void** appObject)
+bool ScopeMenu_lambda_6e1e5978_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_6e1e5978_operator_call
+}   // namespace ns_ScopeMenu_lambda_6e1e5978_operator_call
 
 // @f4 0x140bb7bf0
-namespace ns_lambda_ec016271_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_ScopeMenu_lambda_ec016271_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_ec016271_operator_call(unsigned int* apValue, void** appObject)
+bool ScopeMenu_lambda_ec016271_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_ec016271_operator_call
+}   // namespace ns_ScopeMenu_lambda_ec016271_operator_call
 
 // @f4 0x140bb7c80
-namespace ns_lambda_58a4c6b5_operator_call {
+namespace ns_ScopeMenu_lambda_58a4c6b5_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -801,26 +801,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_58a4c6b5_operator_call(void* context, ManagedObject* const& object)
+bool ScopeMenu_lambda_58a4c6b5_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_58a4c6b5_operator_call
+}   // namespace ns_ScopeMenu_lambda_58a4c6b5_operator_call
 
 // @f4 0x140bb7cd0
-namespace ns_lambda_58a4c6b5_helper_func_cdecl {
+namespace ns_ScopeMenu_lambda_58a4c6b5_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -828,52 +828,52 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_58a4c6b5_helper_func_cdecl(ManagedObject* const& object)
+bool ScopeMenu_lambda_58a4c6b5_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_58a4c6b5_helper_func_cdecl
+}   // namespace ns_ScopeMenu_lambda_58a4c6b5_helper_func_cdecl
 
 // @f4 0x140bb7d50
-namespace ns_lambda_7082840b_operator_call {
+namespace ns_ScopeMenu_lambda_7082840b_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_7082840b_operator_call(void*, void** handle)
+bool ScopeMenu_lambda_7082840b_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_7082840b_operator_call
+}   // namespace ns_ScopeMenu_lambda_7082840b_operator_call
 
 // @f4 0x140bb7d70
-namespace ns_lambda_7082840b_helper_func_cdecl {
+namespace ns_ScopeMenu_lambda_7082840b_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
 
-extern EventSource* BSTSingletonSDMBase_pinstanceS_2;
+extern EventSource* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool lambda_7082840b_helper_func_cdecl(EventSink* sink)
+bool ScopeMenu_lambda_7082840b_helper_func_cdecl(EventSink* sink)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, sink);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
     return true;
 }
-}   // namespace ns_lambda_7082840b_helper_func_cdecl
+}   // namespace ns_ScopeMenu_lambda_7082840b_helper_func_cdecl
 
 // @f4 0x140bb7dc0
 namespace ns_Scaleform_Ptr_ScopeMenu_ctor {
@@ -905,7 +905,7 @@ struct Menu;
 struct Registration;
 struct Argument;
 
-extern UI* BSTSingletonSDMBase_pinstanceS_26;
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern UIPool BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
 UI* UI_ctor(UIPool* pool);
 Menu* TMenuFactory_ScopeMenu_g_pScopeMenuNameA_CreateMenu(Argument* argument);
@@ -914,9 +914,9 @@ void UI_RegisterMenu(UI* ui, const char* name, Menu* (*create)(Argument*), Argum
 // Registers the ScopeMenu creator with the UI, creating the UI on first use.  src: STRING "ScopeMenu"
 Registration* TMenuFactory_ScopeMenu_g_pScopeMenuNameA_ctor(Registration* registration, Argument* argument)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_26)
-        BSTSingletonSDMBase_pinstanceS_26 = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
-    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_26, "ScopeMenu", TMenuFactory_ScopeMenu_g_pScopeMenuNameA_CreateMenu, argument);
+    if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
+        BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "ScopeMenu", TMenuFactory_ScopeMenu_g_pScopeMenuNameA_CreateMenu, argument);
     return registration;
 }
 }   // namespace ns_TMenuFactory_ScopeMenu_g_pScopeMenuNameA_ctor
@@ -975,7 +975,7 @@ void ScopeMenuUtil_FadeCallback_dtor(char* arg0)
 }   // namespace ns_ScopeMenuUtil_FadeCallback_dtor
 
 // @f4 0x140bb7f10
-namespace ns_BSTSmartPointer_operator_assign_ScopeMenuUtil_FadeCallback {
+namespace ns_BSTSmartPointer_operator_assign_ScopeMenuUtil {
 // A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
 struct RefObject {
     virtual ~RefObject();
@@ -986,11 +986,11 @@ struct RefObject {
 struct RefPtr {
     RefObject* object;
 
-    RefPtr* BSTSmartPointer_operator_assign_ScopeMenuUtil_FadeCallback(RefObject* other);
+    RefPtr* BSTSmartPointer_operator_assign_ScopeMenuUtil(RefObject* other);
 };
 
 // Takes a reference to the new object and releases the old one.
-RefPtr* RefPtr::BSTSmartPointer_operator_assign_ScopeMenuUtil_FadeCallback(RefObject* other)
+RefPtr* RefPtr::BSTSmartPointer_operator_assign_ScopeMenuUtil(RefObject* other)
 {
     RefObject* old = object;
     if (other != old) {
@@ -1002,7 +1002,7 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_ScopeMenuUtil_FadeCallback(RefOb
     }
     return this;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_ScopeMenuUtil_FadeCallback
+}   // namespace ns_BSTSmartPointer_operator_assign_ScopeMenuUtil
 
 // @f4 0x140bb7f50
 namespace ns_Scaleform_Ptr_ScopeMenu_operator_assign {
@@ -1169,7 +1169,7 @@ void* HUDMode_QScopeMenu();
 void SendHUDMessage_PushHudMode(void* p);
 void* InterfaceStrings_QScopeMenu();
 void UIMessageQueue_AddMessage(void* a, void* b, int c);
-extern void* BSTSingletonSDMBase_pinstanceS_35;
+extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern float fScopeEnteringFadeOutSec_uValue_str;
 
 namespace ScopeMenuUtil {
@@ -1204,7 +1204,7 @@ void FadeCallback::ScopeMenuUtil_FadeCallback_OnFadeComplete()
         break;
     case 4:
         state = 5;
-        void* d = BSTSingletonSDMBase_pinstanceS_35;
+        void* d = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         ns_ScopeMenuUtil_FadeCallback_OnFadeComplete::UIMessageQueue_AddMessage(d, ns_ScopeMenuUtil_FadeCallback_OnFadeComplete::InterfaceStrings_QScopeMenu(), 3);
         break;
     }
@@ -1281,7 +1281,7 @@ extern "C" {
 extern int8_t BSFadeNode_bMeshLODEnabled;
 extern int32_t BGSEquipIndex_DEFAULT;
 extern Object2_140bb8340* pPlayer_2;
-extern Object3_140bb8340* BSTSingletonSDMBase_pinstanceS_35;
+extern Object3_140bb8340* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern float fScopeExitingFadeOutSec_uValue_str;
 extern float fScopeEnteringFadeOutSec_uValue_str;
 extern float TESObjectWEAP_fDefaultSightedTransitionSeconds;
@@ -1368,7 +1368,7 @@ void ScopeMenuUtil_FadeCallback_Transition(FadeCallback_140bb8340* callback, int
 
     case 5:
         {
-            Object3_140bb8340* queue = BSTSingletonSDMBase_pinstanceS_35;
+            Object3_140bb8340* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
             const Object4_140bb8340& text = InterfaceStrings_QScopeMenu();
             return UIMessageQueue_AddMessage(queue, text, 3u);
         }
@@ -1424,37 +1424,37 @@ void InitIdentityMatrix()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_ScopeMenu
 
 // @f4 0x142a8a600
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ScopeMenu {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ScopeMenu {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ScopeMenu();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ScopeMenu();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_ScopeMenu()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ScopeMenu()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ScopeMenu);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ScopeMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ScopeMenu
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ScopeMenu
 
 // @f4 0x142a8a610
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ScopeMenu_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ScopeMenu {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ScopeMenu_2();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ScopeMenu();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_ScopeMenu_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ScopeMenu()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ScopeMenu_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ScopeMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ScopeMenu_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ScopeMenu
 
 // @f4 0x142a8a620
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ScopeMenu_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ScopeMenu {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ScopeMenu_3();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ScopeMenu();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_ScopeMenu_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ScopeMenu()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ScopeMenu_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ScopeMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ScopeMenu_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ScopeMenu
 
 // @f4 0x142a8a630
 namespace ns_init_DEG_15_ScopeMenu {
@@ -1482,11 +1482,11 @@ void init_DEG_1_ScopeMenu()
 // @f4 0x142a8a670
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ScopeMenu {
 extern unsigned char EmptyIdentifierSC_ScopeMenu[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_ScopeMenu()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_ScopeMenu, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ScopeMenu, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ScopeMenu
 
@@ -1537,7 +1537,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_ScopeMenu()
 
 // @f4 0x142a8a700
 namespace ns_init_g_ScopeMenuFactory {
-extern void* BSTSingletonSDMBase_pinstanceS_26;
+extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
 void* UI_ctor(const char* registry);
 uint64_t UI_RegisterMenu(void* manager, const char* name, void* callback, int flags);
@@ -1545,12 +1545,12 @@ void TMenuFactory_ScopeMenu_g_pScopeMenuNameA_CreateMenu();
 
 uint64_t init_g_ScopeMenuFactory()
 {
-    if (!BSTSingletonSDMBase_pinstanceS_26)
+    if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
     {
-        BSTSingletonSDMBase_pinstanceS_26 = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
+        BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
     }
 
-    return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_26, "ScopeMenu", (void*)&TMenuFactory_ScopeMenu_g_pScopeMenuNameA_CreateMenu, 0);
+    return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "ScopeMenu", (void*)&TMenuFactory_ScopeMenu_g_pScopeMenuNameA_CreateMenu, 0);
 }
 }   // namespace ns_init_g_ScopeMenuFactory
 
@@ -1599,12 +1599,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -1616,31 +1616,31 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ScopeMenu
 
 // @f4 0x142bcfe70
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ScopeMenu {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ScopeMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ScopeMenu()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ScopeMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ScopeMenu
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ScopeMenu
 
 // @f4 0x142bcfe80
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ScopeMenu_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ScopeMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ScopeMenu_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ScopeMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ScopeMenu_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ScopeMenu
 
 // @f4 0x142bcfe90
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ScopeMenu_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ScopeMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ScopeMenu_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ScopeMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ScopeMenu_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ScopeMenu
 
 // @f4 0x142bcfea0
 namespace ns_atexit_UserEvents_QSteady_SteadyStr {

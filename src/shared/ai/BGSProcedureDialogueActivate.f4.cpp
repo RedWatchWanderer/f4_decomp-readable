@@ -10,12 +10,12 @@
 
 // @f4 0x1406c9800
 namespace ns_BGSProcedureDialogueActivate_Process {
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 
 struct MemoryContext {
   unsigned previous;
-  explicit MemoryContext(unsigned id) : previous(etMemContextS_2) { etMemContextS_2 = id; }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  explicit MemoryContext(unsigned id) : previous(etMemContextS) { etMemContextS = id; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 
 class BSHandleRefObject {
@@ -354,8 +354,8 @@ public:
 class MemoryContextScope
 {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 
     uint32_t uiPrevious;
 };
@@ -621,15 +621,15 @@ class BSTFactoryManager
 typedef BSTFactoryManager<BSFixedString, IBSTCreator<IAIWorldLocation>, 16, BSTSingletonImplicit> WorldLocationFactoryManager;
 typedef BSTFactoryManager<BSFixedString, IBSTCreator<IProcedureTreeExecState>, 256, BSTSingletonImplicit> ExecStateFactoryManager;
 
-IBSTCreator<IAIWorldLocation>* BSTFactoryManager_GetFactory_BGSAIWorldLocation(WorldLocationFactoryManager* mgr, const BSFixedString& key);
-IBSTCreator<IProcedureTreeExecState>* BSTFactoryManager_GetFactory_BGSPackageProcedureSDM(ExecStateFactoryManager* mgr, const BSFixedString& key);
+IBSTCreator<IAIWorldLocation>* BSTFactoryManager_GetFactory_IAIWorldLocation(WorldLocationFactoryManager* mgr, const BSFixedString& key);
+IBSTCreator<IProcedureTreeExecState>* BSTFactoryManager_GetFactory_IProcedureTreeExecState(ExecStateFactoryManager* mgr, const BSFixedString& key);
 
 static inline void RecycleWorldLocation(const IAIWorldLocation* location)
 {
     if (location != 0)
     {
         const BSFixedString& typeName = location->GetTypeName();
-        IBSTCreator<IAIWorldLocation>* creator = BSTFactoryManager_GetFactory_BGSAIWorldLocation(&BSTSingletonImplicit<WorldLocationFactoryManager>::QInstance(), typeName);
+        IBSTCreator<IAIWorldLocation>* creator = BSTFactoryManager_GetFactory_IAIWorldLocation(&BSTSingletonImplicit<WorldLocationFactoryManager>::QInstance(), typeName);
         if (creator != 0)
             creator->Destroy(location);
     }
@@ -640,7 +640,7 @@ static inline void RecycleExecState(const IProcedureTreeExecState* state)
     if (state != 0)
     {
         const BSFixedString& typeName = state->GetTypeName();
-        IBSTCreator<IProcedureTreeExecState>* creator = BSTFactoryManager_GetFactory_BGSPackageProcedureSDM(&BSTSingletonImplicit<ExecStateFactoryManager>::QInstance(), typeName);
+        IBSTCreator<IProcedureTreeExecState>* creator = BSTFactoryManager_GetFactory_IProcedureTreeExecState(&BSTSingletonImplicit<ExecStateFactoryManager>::QInstance(), typeName);
         if (creator != 0)
             creator->Destroy(state);
     }
@@ -780,7 +780,7 @@ class BGSTypedItem : public Base
 };
 
 // type name of BGSProcedureDialogueExecState (the factory key it registers under); not bound in the symbol map
-extern BSFixedString BGSTypedItem_TypeName_14;
+extern BSFixedString BGSTypedItem_TypeName_BGSProcedureDialogueExecState;
 
 // src: PC_PDB_2019 (BGSProcedureDialogueExecState)
 class BGSProcedureDialogueExecState : public BGSTypedItem<BGSProcedureDialogueExecState, IProcedureTreeExecState>
@@ -1015,7 +1015,7 @@ void BGSProcedureDialogueActivateExecState::LoadGame(BGSLoadFormBuffer* apLoadGa
     if (bhasDialogueExecState) {
         IProcedureTreeExecState* pExecState = 0;
         const IBSTCreator<IProcedureTreeExecState>* pCreator;
-        if (ExecStateFactory::QInstance().creators.GetAt(BGSTypedItem_TypeName_14, pCreator) && pCreator)
+        if (ExecStateFactory::QInstance().creators.GetAt(BGSTypedItem_TypeName_BGSProcedureDialogueExecState, pCreator) && pCreator)
             pExecState = pCreator->Create();
         pDialogueExecState = static_cast<BGSProcedureDialogueExecState*>(pExecState);
         pDialogueExecState->LoadGame(apLoadGameBuffer, apCustomData);

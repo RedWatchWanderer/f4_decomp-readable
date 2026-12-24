@@ -2,7 +2,7 @@
 
 extern void *Scaleform_GFx_AS3_VM_GetClassVectorNumber(void *);
 extern bool Scaleform_GFx_AS3_ASVM_constructInstance(void *, void *, void *, unsigned, const void *);
-extern void Scaleform_ArrayDataDH_Resize_AS3_Obj_Vec_All_2(void *, size_t);
+extern void Scaleform_ArrayDataDH_Resize_double(void *, size_t);
 extern void Scaleform_GFx_AS3_Value_ReleaseWeakRef(void *);
 extern void Scaleform_GFx_AS3_Value_ReleaseInternal(void *);
 extern void Scaleform_GFx_ASStringNode_ReleaseNode(void *);
@@ -120,7 +120,7 @@ public:
       if (!CheckFixed())
         return false;
       size_t old = Values.Size;
-      Scaleform_ArrayDataDH_Resize_AS3_Obj_Vec_All_2(&Values, next);
+      Scaleform_ArrayDataDH_Resize_double(&Values, next);
       for (; old < next; ++old)
         Values.Data[old] = 0.0;
     }

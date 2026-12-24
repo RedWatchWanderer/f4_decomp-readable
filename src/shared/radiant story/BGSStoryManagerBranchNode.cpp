@@ -220,13 +220,13 @@ extern "C" uint32_t BGSStoryManagerBranchNode_GetQuestsStarted(Cls* self)
 }   // namespace ns_BGSStoryManagerBranchNode_GetQuestsStarted
 
 // @f4 0x1407f1480
-namespace ns_Find_BGSStoryManagerBranchNode {
+namespace ns_Find_BGSStoryManagerNodeBase_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-int32_t Find_BGSStoryManagerBranchNode(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BGSStoryManagerNodeBase_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -235,17 +235,17 @@ int32_t Find_BGSStoryManagerBranchNode(BSTPointerArray* array, void* const* key,
     }
     return index;
 }
-}   // namespace ns_Find_BGSStoryManagerBranchNode
+}   // namespace ns_Find_BGSStoryManagerNodeBase_ArrayEqualFunctor
 
 // @f4 0x1407f14d0
-namespace ns_Find_BGSStoryManagerBranchNode_2 {
+namespace ns_Find_BGSStoryManagerNodeBase_BSTArray {
 struct PointerArray {
     void** elements;
     uint32_t capacity;
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BGSStoryManagerBranchNode_2(PointerArray* array, void* const& item)
+int32_t Find_BGSStoryManagerNodeBase_BSTArray(PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -255,7 +255,7 @@ int32_t Find_BGSStoryManagerBranchNode_2(PointerArray* array, void* const& item)
     }
     return index;
 }
-}   // namespace ns_Find_BGSStoryManagerBranchNode_2
+}   // namespace ns_Find_BGSStoryManagerNodeBase_BSTArray
 
 // @f4 0x1407f1520
 namespace ns_ConcreteFormFactory_BGSStoryManagerBranchNode_116_ctor {
@@ -488,24 +488,24 @@ bool BSTArray_BGSStoryManagerNodeBase_BSTArrayHeapAllocator_Insert(ItemArray* ar
 }   // namespace ns_BSTArray_BGSStoryManagerNodeBase_BSTArrayHeapAllocator_Insert
 
 // @f4 0x1407f17a0
-namespace ns_BSTArray_InsertUninitialized_BGSStoryManagerBranchNode {
+namespace ns_BSTArray_InsertUninitialized_BGSStoryManagerNodeBase {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
-    void BSTArray_InsertUninitialized_BGSStoryManagerBranchNode(uint32_t count);
+    void BSTArray_InsertUninitialized_BGSStoryManagerNodeBase(uint32_t count);
 };
 
 void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* data, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Changes the array to the count, growing through the allocator.
-void Array::BSTArray_InsertUninitialized_BGSStoryManagerBranchNode(uint32_t count)
+void Array::BSTArray_InsertUninitialized_BGSStoryManagerNodeBase(uint32_t count)
 {
     uint32_t oldCapacity = capacity;
     void* oldData = data;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
     BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, count, 8);
 }
-}   // namespace ns_BSTArray_InsertUninitialized_BGSStoryManagerBranchNode
+}   // namespace ns_BSTArray_InsertUninitialized_BGSStoryManagerNodeBase
 
 // @f4 0x1407f17e0
 namespace ns_BSTArray_BGSStoryManagerNodeBase_BSTArrayHeapAllocator_MoveItems {

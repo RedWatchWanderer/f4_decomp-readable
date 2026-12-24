@@ -169,13 +169,13 @@ extern NiPointer<PlayerCharacter> pPlayer;
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
 extern SettingT<INISettingCollection> fWorkshopSplineMinSlack;
-extern SettingT<INISettingCollection> fWireConnectEffectColorR_2;  // fWireConnectEffectColorR
-extern SettingT<INISettingCollection> fWireConnectEffectColorG_2;  // fWireConnectEffectColorG
-extern SettingT<INISettingCollection> fWireConnectEffectColorB_2;  // fWireConnectEffectColorB
-extern SettingT<INISettingCollection> bWorkshopForceGreenDefaultShader_2;  // bWorkshopForceGreenDefaultShader
-extern SettingT<INISettingCollection> bWorkshopShaderOutlineByDefault_2;  // bWorkshopShaderOutlineByDefault
-extern SettingT<INISettingCollection> fWorkshopShaderOutlineBurstAmount_2;  // fWorkshopShaderOutlineBurstAmount
-extern SettingT<INISettingCollection> fWorkshopShaderSolidBurstAmount_2;  // fWorkshopShaderSolidBurstAmount
+extern SettingT<INISettingCollection> fWireConnectEffectColorR;  // fWireConnectEffectColorR
+extern SettingT<INISettingCollection> fWireConnectEffectColorG;  // fWireConnectEffectColorG
+extern SettingT<INISettingCollection> fWireConnectEffectColorB;  // fWireConnectEffectColorB
+extern SettingT<INISettingCollection> bWorkshopForceGreenDefaultShader;  // bWorkshopForceGreenDefaultShader
+extern SettingT<INISettingCollection> bWorkshopShaderOutlineByDefault;  // bWorkshopShaderOutlineByDefault
+extern SettingT<INISettingCollection> fWorkshopShaderOutlineBurstAmount;  // fWorkshopShaderOutlineBurstAmount
+extern SettingT<INISettingCollection> fWorkshopShaderSolidBurstAmount;  // fWorkshopShaderSolidBurstAmount
 extern float ImageSpaceEffectVatsTarget_fBurstAmount;
 extern void ImageSpaceEffectVatsTarget_ClearOverrideColor();  // Clears the shader override color.
 
@@ -240,7 +240,7 @@ extern void HighlightPowerConnections(TESObjectCELL* cell);
 void CreateNewReference(const ContextData& arContext, bool abWire);
 }
 
-extern void SetVATShaderColor_VS_COLOR(Workshop::HighlightMode mode);
+extern void SetVATShaderColor(Workshop::HighlightMode mode);
 extern ObjectRefHandle Workshop_hPlacementItem;  // current placement reference
 extern ObjectRefHandle Workshop_hCurrentWorkshop;  // active workshop reference
 extern ObjectRefHandle Workshop_hSharedWorkshopContainer;  // shared workshop inventory
@@ -259,16 +259,16 @@ static void SetPlacementHighlightMode(Workshop::HighlightMode mode) {
     if (pPlayer->workshopTargetHandle != BSUntypedPointerHandle_21_5_hNull) {
         mode = Workshop::kInverseOutlineHighlight;
     }
-    const bool outline = bWorkshopShaderOutlineByDefault_2.uValue.b;
-    const float solidBurst = fWorkshopShaderSolidBurstAmount_2.uValue.f;
-    const float outlineBurst = fWorkshopShaderOutlineBurstAmount_2.uValue.f;
+    const bool outline = bWorkshopShaderOutlineByDefault.uValue.b;
+    const float solidBurst = fWorkshopShaderSolidBurstAmount.uValue.f;
+    const float outlineBurst = fWorkshopShaderOutlineBurstAmount.uValue.f;
     ImageSpaceEffectVatsTarget_fBurstAmount = outline ? outlineBurst : solidBurst;
     switch (mode) {
     case Workshop::kInverseOutlineHighlight:
         ImageSpaceEffectVatsTarget_fBurstAmount = outline ? solidBurst : outlineBurst;
         // Fall through to the default highlight color.
     case Workshop::kDefaultHighlight:
-        if (!bWorkshopForceGreenDefaultShader_2.uValue.b) {
+        if (!bWorkshopForceGreenDefaultShader.uValue.b) {
             ImageSpaceEffectVatsTarget_ClearOverrideColor();
             break;
         }
@@ -276,11 +276,11 @@ static void SetPlacementHighlightMode(Workshop::HighlightMode mode) {
         break;
     case Workshop::kWireHighlight:
         ImageSpaceEffectVatsTarget::SetOverrideColor(
-            fWireConnectEffectColorR_2.uValue.f, fWireConnectEffectColorG_2.uValue.f, fWireConnectEffectColorB_2.uValue.f);
+            fWireConnectEffectColorR.uValue.f, fWireConnectEffectColorG.uValue.f, fWireConnectEffectColorB.uValue.f);
         break;
     case Workshop::kDimmedWireHighlight:
         ImageSpaceEffectVatsTarget::SetOverrideColor(
-            fWireConnectEffectColorR_2.uValue.f - 0.1f, fWireConnectEffectColorG_2.uValue.f - 0.1f, fWireConnectEffectColorB_2.uValue.f - 0.1f);
+            fWireConnectEffectColorR.uValue.f - 0.1f, fWireConnectEffectColorG.uValue.f - 0.1f, fWireConnectEffectColorB.uValue.f - 0.1f);
         break;
     case Workshop::kInvalidHighlight:
         ImageSpaceEffectVatsTarget::SetOverrideColor(0.93f, 0.337f, 0.2157f);
@@ -388,6 +388,6 @@ void Workshop::CreateNewReference(const ContextData& arContext, bool abWire) {
         SetPlacementHighlightMode(kWireHighlight);
         HighlightPowerConnections(spref->pParentCell);
     } else {
-        SetVATShaderColor_VS_COLOR(kDefaultHighlight);
+        SetVATShaderColor(kDefaultHighlight);
     }
 }

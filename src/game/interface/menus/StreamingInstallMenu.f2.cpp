@@ -245,27 +245,27 @@ private:
     BSTArray<BSString, BSTArrayHeapAllocator> RandomMoviePlaylistA;
 };
 
-extern MoviePlayer* pMoviePlayer_2;   // the movie player singleton pointer
+extern MoviePlayer* pMoviePlayer;   // the movie player singleton pointer
 extern bool StreamingInstallMenu_MovieIsPreLoading;   // MovieIsPreLoading, the static member by its PDB name
 extern BSString StreamingInstallMenu_VideoToPlay;   // VideoToPlay, the static member by its PDB name
 extern BSString StreamingInstallMenu_VideoToPlaySuffixToTry;   // VideoToPlaySuffixToTry, the static member by its PDB name
 extern Movie::PlaybackSettings StreamingInstallMenu_VideoToPlaySettings;   // VideoToPlaySettings, the static member by its PDB name
 extern bool bLoadVideoAsync_uValue_str;   // the preload-on-thread flag read here
 extern const char* sLanguage_uValue_str;   // the language name string passed to GetLanguage
-extern const char string_64[];   // the suffix prefix string
+extern const char str_empty_15[];   // the suffix prefix string
 
 void StreamingInstallMenu::UpdateVideoPlaylist(float afTimeDelta)
 {
-    if (!pMoviePlayer_2->GetPlayingBackground())
+    if (!pMoviePlayer->GetPlayingBackground())
     {
         if (MovieDelayTimer >= MovieDelayTimerConfig)
             MenuObj.Invoke("ShowBackground", 0, 0, 0);
     }
 
-    if (!pMoviePlayer_2->GetPlayingBackground() && MovieDelayTimer > 0.0f)
+    if (!pMoviePlayer->GetPlayingBackground() && MovieDelayTimer > 0.0f)
         MovieDelayTimer -= afTimeDelta;
 
-    if (!pMoviePlayer_2->GetPlayingBackground() && MovieDelayTimer <= 0.0f && !StreamingInstallMenu_MovieIsPreLoading)
+    if (!pMoviePlayer->GetPlayingBackground() && MovieDelayTimer <= 0.0f && !StreamingInstallMenu_MovieIsPreLoading)
     {
         MovieDelayTimer = MovieDelayTimerConfig;
         ++MoviePlayIndex;
@@ -279,7 +279,7 @@ void StreamingInstallMenu::UpdateVideoPlaylist(float afTimeDelta)
 
         BSSysInfoSystemUtility::LANGUAGE language =
             BSSystemUtility::QInstance().QSystemInfoUtility().GetLanguage(sLanguage_uValue_str);
-        StreamingInstallMenu_VideoToPlaySuffixToTry.Set(string_64, 0);
+        StreamingInstallMenu_VideoToPlaySuffixToTry.Set(str_empty_15, 0);
         StreamingInstallMenu_VideoToPlaySuffixToTry += BSSystemUtility::QInstance().QSystemInfoUtility().QLanguageStrings()[language];
 
         if (bLoadVideoAsync_uValue_str)
@@ -290,7 +290,7 @@ void StreamingInstallMenu::UpdateVideoPlaylist(float afTimeDelta)
                 0x30,
                 StreamingInstallMenu_VideoToPlaySuffixToTry.QString(),
                 BSSystemUtility::QInstance().QSystemInfoUtility().GetEFIGSLanguage(language));
-            pMoviePlayer_2->ThreadLoadMovieWithSettings(&StreamingInstallMenu_VideoToPlaySettings, &StreamingInstallMenu::OnThreadVideoLoaded);
+            pMoviePlayer->ThreadLoadMovieWithSettings(&StreamingInstallMenu_VideoToPlaySettings, &StreamingInstallMenu::OnThreadVideoLoaded);
         }
         else
         {
@@ -301,7 +301,7 @@ void StreamingInstallMenu::UpdateVideoPlaylist(float afTimeDelta)
                 StreamingInstallMenu_VideoToPlaySuffixToTry.QString(),
                 BSSystemUtility::QInstance().QSystemInfoUtility().GetEFIGSLanguage(language));
             settings.Options |= 4;
-            pMoviePlayer_2->PlayBackground(settings);
+            pMoviePlayer->PlayBackground(settings);
             MenuObj.Invoke("HideBackground", 0, 0, 0);
         }
     }

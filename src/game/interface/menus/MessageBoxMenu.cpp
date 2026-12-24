@@ -21,7 +21,7 @@ void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* a_allocator);           /
 void BSTArrayBase_ctor(BSTArrayBase* a_base);                         // BSTArrayBase ctor
 
 class MessageMenuManager;
-extern MessageMenuManager* BSTSingletonSDMBase_pinstanceS_39;  // the singleton
+extern MessageMenuManager* BSTSingletonSDMBase_pinstanceS_MessageMenuManager;  // the singleton
 
 // src: reasoned name (singleton next to MessageBoxDataPtrArray's functions; lock + array of message boxes)
 class MessageMenuManager
@@ -42,7 +42,7 @@ public:
 
 MessageMenuManager::MessageMenuManager()
 {
-    BSTSingletonSDMBase_pinstanceS_39 = this;
+    BSTSingletonSDMBase_pinstanceS_MessageMenuManager = this;
     *BSReadWriteLock_ctor(&lock);  // the original reads the constructed lock back (its fields are volatile)
     BSTArrayHeapAllocator_ctor(&messages.allocator);
     BSTArrayBase_ctor(&messages.base);
@@ -72,7 +72,7 @@ public:
 						 WARNING_TYPES aWarningContext, bool aEnsureUnique);
 };
 
-extern const char string_624[];
+extern const char str_OK[];
 
 void MessageMenuManager_Create(MessageMenuManager *apManager, const char *apHeaderText, const char *apBodyText,
 				   IMessageBoxCallback *apCallback, WARNING_TYPES aWarningContext, const char *apButton1,
@@ -83,7 +83,7 @@ void MessageMenuManager::CreateOKMessage(const char *apHeaderText, const char *a
 										 IMessageBoxCallback *apCallback, WARNING_TYPES aWarningContext,
 										 bool aEnsureUnique)
 {
-	MessageMenuManager_Create(this, apHeaderText, apBodyText, apCallback, aWarningContext, string_624, nullptr, nullptr,
+	MessageMenuManager_Create(this, apHeaderText, apBodyText, apCallback, aWarningContext, str_OK, nullptr, nullptr,
 				  nullptr, aEnsureUnique);
 }
 }   // namespace ns_MessageMenuManager_CreateOKMessage
@@ -100,16 +100,16 @@ public:
 };
 
 extern "C" {
-extern const char string_710[];
-extern const char string_711[];
+extern const char str_Yes_2[];
+extern const char str_No_2[];
 }
 
 extern "C" void MessageMenuManager_CreateYesNoMessage(MessageMenuManager* self, const char* header, const char* body,
                               IMessageBoxCallback* cb, WARNING_TYPES warn, bool swapYesNo, bool flag) {
     if (!swapYesNo) {
-        self->Create(header, body, cb, warn, string_710, string_711, 0, 0, flag);
+        self->Create(header, body, cb, warn, str_Yes_2, str_No_2, 0, 0, flag);
     } else {
-        self->Create(header, body, cb, warn, string_711, string_710, 0, 0, flag);
+        self->Create(header, body, cb, warn, str_No_2, str_Yes_2, 0, 0, flag);
     }
 }
 }   // namespace ns_MessageMenuManager_CreateYesNoMessage
@@ -145,7 +145,7 @@ struct Global
 };
 
 extern Global* tes_2;
-extern void* BSTSingletonSDMBase_pinstanceS_35;
+extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 struct Table
 {
@@ -165,7 +165,7 @@ bool Table::MessageMenuManager_CanShowMessage(int index)
     Global* g = tes_2;
     if (g && !g->flagA && !g->flagB)
         return true;
-    if (BSTSingletonSDMBase_pinstanceS_35 && (count < 0x14 || index == 0x1a) && index != 0x22 && !flags[index])
+    if (BSTSingletonSDMBase_pinstanceS_UIMessageQueue && (count < 0x14 || index == 0x1a) && index != 0x22 && !flags[index])
         return true;
     return false;
 }
@@ -178,7 +178,7 @@ struct SelectionState {
     int32_t activeIndex;
 };
 
-extern SelectionState* BSTSingletonSDMBase_pinstanceS_39;
+extern SelectionState* BSTSingletonSDMBase_pinstanceS_MessageMenuManager;
 
 struct SelectionFlags {
     uint8_t selectionContext[0x2c];
@@ -188,7 +188,7 @@ struct SelectionFlags {
 };
 
 void SelectionFlags::MessageMenuManager_DisableCurrentWarningContext() {
-    const int32_t index = BSTSingletonSDMBase_pinstanceS_39->activeIndex;
+    const int32_t index = BSTSingletonSDMBase_pinstanceS_MessageMenuManager->activeIndex;
     if (index != 34) {
         marked[index] = true;
     }
@@ -197,8 +197,8 @@ void SelectionFlags::MessageMenuManager_DisableCurrentWarningContext() {
 
 // @f4 0x1412adbd0
 namespace ns_MessageMenuManager_ShowMessages {
-extern "C" void* BSTSingletonSDMBase_pinstanceS_26;
-extern "C" void* BSTSingletonSDMBase_pinstanceS_35;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern "C" void* InterfaceStrings_QLoadingMenu();
 extern "C" bool UI_GetMenuOpen_BSFixedString(void* a, void* b);
 extern "C" void* InterfaceStrings_QMessageBoxMenu();
@@ -209,12 +209,12 @@ extern "C" void MessageMenuManager_ShowMessages(void* self)
     if (*reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x20) == 0) {
         return;
     }
-    void* rbx = BSTSingletonSDMBase_pinstanceS_26;
+    void* rbx = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     void* rax = InterfaceStrings_QLoadingMenu();
     if (UI_GetMenuOpen_BSFixedString(rbx, rax)) {
         return;
     }
-    void* rbx2 = BSTSingletonSDMBase_pinstanceS_35;
+    void* rbx2 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     void* rax2 = InterfaceStrings_QMessageBoxMenu();
     UIMessageQueue_AddMessage(rbx2, rax2, 1);
 }
@@ -297,18 +297,18 @@ namespace ns_MessageBoxMenu_dtor {
 void BSTEventSource_MenuModeChangeEvent_UnregisterSink(char*, char*);
 void GameMenuBase_dtor(char*);
 extern char BSTEventSink_MenuModeChangeEvent_vftable[];
+extern char MessageBoxMenu_vftable_SWFToCodeFunctionHandler[];
+extern char MessageBoxMenu_vftable_BSInputEventUser[];
 extern char MessageBoxMenu_vftable[];
-extern char MessageBoxMenu_vftable_2[];
-extern char MessageBoxMenu_vftable_3[];
-extern char* BSTSingletonSDMBase_pinstanceS_26;
+extern char* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 void MessageBoxMenu_dtor(char* p0)
 {
-    *reinterpret_cast<char**>(p0) = MessageBoxMenu_vftable;
-    *reinterpret_cast<char**>((p0 + 0x10)) = MessageBoxMenu_vftable_2;
-    *reinterpret_cast<char**>((p0 + 0xE0)) = MessageBoxMenu_vftable_3;
-    char* v1 = BSTSingletonSDMBase_pinstanceS_26;
+    *reinterpret_cast<char**>(p0) = MessageBoxMenu_vftable_SWFToCodeFunctionHandler;
+    *reinterpret_cast<char**>((p0 + 0x10)) = MessageBoxMenu_vftable_BSInputEventUser;
+    *reinterpret_cast<char**>((p0 + 0xE0)) = MessageBoxMenu_vftable;
+    char* v1 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     BSTEventSource_MenuModeChangeEvent_UnregisterSink((v1 + 0x70), (p0 + 0xE0));
     *reinterpret_cast<char**>((p0 + 0xE0)) = BSTEventSink_MenuModeChangeEvent_vftable;
     GameMenuBase_dtor(p0);
@@ -337,7 +337,7 @@ struct GFxValue {
 };
 
 // src: PC_PDB_2019 0x1412ade80 (Scaleform::GFx::FunctionHandler::Params)
-struct Params_1412ade80 {
+struct LocalParams {
     void* pRetVal;
     void* pMovie;
     void* pThis;
@@ -351,16 +351,16 @@ struct Params_1412ade80 {
 extern const char* sMenuFocusSoundFile_uValue_str;
 extern uint32_t uMenuPreESMAttenmB_uValue_str;
 
-struct MessageBoxMenu_1412ade80;
-void MessageBoxMenu_OnButtonPress(MessageBoxMenu_1412ade80* menu, uint32_t buttonIndex);  // src: PC_PDB_2019 MessageBoxMenu::OnButtonPress
+struct LocalMessageBoxMenu;
+void MessageBoxMenu_OnButtonPress(LocalMessageBoxMenu* menu, uint32_t buttonIndex);  // src: PC_PDB_2019 MessageBoxMenu::OnButtonPress
 void UIUtils_PlayMenuSound_PreESM(const char* name, uint32_t flags);                      // src: PC_PDB_2019 UIUtils::PlayMenuSound_PreESM
 
-struct MessageBoxMenu_1412ade80 {
-    void MessageBoxMenu_Call(const Params_1412ade80& params);
+struct LocalMessageBoxMenu {
+    void MessageBoxMenu_Call(const LocalParams& params);
 };
 
 // src: PC_PDB_2019 0x1412ade80 (MessageBoxMenu::Call)
-void MessageBoxMenu_1412ade80::MessageBoxMenu_Call(const Params_1412ade80& params) {
+void LocalMessageBoxMenu::MessageBoxMenu_Call(const LocalParams& params) {
     switch (params.pUserData) {
     case 0:
         if (params.ArgCount == 1) {
@@ -429,7 +429,7 @@ public:
     unsigned int count;           // +20: how many messages wait
 };
 // The message menu manager.  src: PC_PDB_2019 (MessageMenuManager* pinstanceS)
-extern MessageMenuManager* BSTSingletonSDMBase_pinstanceS_39;
+extern MessageMenuManager* BSTSingletonSDMBase_pinstanceS_MessageMenuManager;
 // Whether message boxes are held back.  src: reasoned
 extern bool TES_bLoadingMenuOpen;
 
@@ -469,14 +469,14 @@ UI_MESSAGE_RESULTS MessageBoxMenu::ProcessMessage(UIMessage& arMessage)
 {
     switch (arMessage.eType) {
     case kMessage_Show:
-        if (BSTSingletonSDMBase_pinstanceS_39->count == 0 || TES_bLoadingMenuOpen) {
+        if (BSTSingletonSDMBase_pinstanceS_MessageMenuManager->count == 0 || TES_bLoadingMenuOpen) {
             return kMessageResult_Ignore;
         }
         SendHUDMessage_PushHudMode(HUDMode::QMessageMode());
         ShowMessage();
         return kMessageResult_Handled;
     case kMessage_Hide:
-        if (BSTSingletonSDMBase_pinstanceS_39->count != 0) {
+        if (BSTSingletonSDMBase_pinstanceS_MessageMenuManager->count != 0) {
             ShowMessage();
             return kMessageResult_Ignore;
         }
@@ -573,7 +573,7 @@ void BSTArrayHeapAllocator_ctor(void*);
 void BSTArrayBase_ctor(void*);
 void BSTArrayBase_InitialReserve(void*, void*, int, int);
 int BSTArrayBase_AddUninitialized(void*, void*, int, int);
-extern "C" void BSFixedString_ctor_BSFixedString(void* dest, const void* src);
+extern "C" void BSFixedString_ctor_2(void* dest, const void* src);
 void atexit_anonymous_namespace_GetMenuModeMenuNames_UseMenuModeIfOpenA_S();
 extern "C" void* InterfaceStrings_QBarterMenu();
 extern "C" void* InterfaceStrings_QContainerMenu();
@@ -586,7 +586,7 @@ extern "C" void* InterfaceStrings_QSleepWaitMenu();
 extern "C" void* InterfaceStrings_QTerminalMenu() throw();
 extern "C" void* InterfaceStrings_QWorkshopMenu();
 
-void* GetMenuModeMenuNames_void()
+void* GetMenuModeMenuNames()
 {
     uint32_t init = S9_MessageBoxMenu;
     void** vftable = (void**)&BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
@@ -613,7 +613,7 @@ void* GetMenuModeMenuNames_void()
         functor[0] = (void*)&BSTArrayBase_IAllocatorFunctor_vftable;
         if (index != 0xffffffff) {
             base = (uint8_t*)*(void**)&UseMenuModeIfOpenA_S + (uint64_t)index * 8;
-            if (base != nullptr) BSFixedString_ctor_BSFixedString(base, name);
+            if (base != nullptr) BSFixedString_ctor_2(base, name);
         }
 
         name = InterfaceStrings_QContainerMenu();
@@ -623,7 +623,7 @@ void* GetMenuModeMenuNames_void()
         functor[0] = (void*)&BSTArrayBase_IAllocatorFunctor_vftable;
         if (index != 0xffffffff) {
             base = (uint8_t*)*(void**)&UseMenuModeIfOpenA_S + (uint64_t)index * 8;
-            if (base != nullptr) BSFixedString_ctor_BSFixedString(base, name);
+            if (base != nullptr) BSFixedString_ctor_2(base, name);
         }
 
         name = InterfaceStrings_QExamineMenu();
@@ -633,7 +633,7 @@ void* GetMenuModeMenuNames_void()
         functor[0] = (void*)&BSTArrayBase_IAllocatorFunctor_vftable;
         if (index != 0xffffffff) {
             base = (uint8_t*)*(void**)&UseMenuModeIfOpenA_S + (uint64_t)index * 8;
-            if (base != nullptr) BSFixedString_ctor_BSFixedString(base, name);
+            if (base != nullptr) BSFixedString_ctor_2(base, name);
         }
 
         name = InterfaceStrings_QLockpickingMenu();
@@ -643,7 +643,7 @@ void* GetMenuModeMenuNames_void()
         functor[0] = (void*)&BSTArrayBase_IAllocatorFunctor_vftable;
         if (index != 0xffffffff) {
             base = (uint8_t*)*(void**)&UseMenuModeIfOpenA_S + (uint64_t)index * 8;
-            if (base != nullptr) BSFixedString_ctor_BSFixedString(base, name);
+            if (base != nullptr) BSFixedString_ctor_2(base, name);
         }
 
         name = InterfaceStrings_QMainMenu();
@@ -653,7 +653,7 @@ void* GetMenuModeMenuNames_void()
         functor[0] = (void*)&BSTArrayBase_IAllocatorFunctor_vftable;
         if (index != 0xffffffff) {
             base = (uint8_t*)*(void**)&UseMenuModeIfOpenA_S + (uint64_t)index * 8;
-            if (base != nullptr) BSFixedString_ctor_BSFixedString(base, name);
+            if (base != nullptr) BSFixedString_ctor_2(base, name);
         }
 
         name = InterfaceStrings_QPauseMenu();
@@ -663,7 +663,7 @@ void* GetMenuModeMenuNames_void()
         functor[0] = (void*)&BSTArrayBase_IAllocatorFunctor_vftable;
         if (index != 0xffffffff) {
             base = (uint8_t*)*(void**)&UseMenuModeIfOpenA_S + (uint64_t)index * 8;
-            if (base != nullptr) BSFixedString_ctor_BSFixedString(base, name);
+            if (base != nullptr) BSFixedString_ctor_2(base, name);
         }
 
         name = InterfaceStrings_QSPECIALMenu();
@@ -673,7 +673,7 @@ void* GetMenuModeMenuNames_void()
         functor[0] = (void*)&BSTArrayBase_IAllocatorFunctor_vftable;
         if (index != 0xffffffff) {
             base = (uint8_t*)*(void**)&UseMenuModeIfOpenA_S + (uint64_t)index * 8;
-            if (base != nullptr) BSFixedString_ctor_BSFixedString(base, name);
+            if (base != nullptr) BSFixedString_ctor_2(base, name);
         }
 
         name = InterfaceStrings_QSleepWaitMenu();
@@ -683,7 +683,7 @@ void* GetMenuModeMenuNames_void()
         functor[0] = (void*)&BSTArrayBase_IAllocatorFunctor_vftable;
         if (index != 0xffffffff) {
             base = (uint8_t*)*(void**)&UseMenuModeIfOpenA_S + (uint64_t)index * 8;
-            if (base != nullptr) BSFixedString_ctor_BSFixedString(base, name);
+            if (base != nullptr) BSFixedString_ctor_2(base, name);
         }
 
         name = InterfaceStrings_QTerminalMenu();
@@ -693,7 +693,7 @@ void* GetMenuModeMenuNames_void()
         functor[0] = (void*)&BSTArrayBase_IAllocatorFunctor_vftable;
         if (index != 0xffffffff) {
             base = (uint8_t*)*(void**)&UseMenuModeIfOpenA_S + (uint64_t)index * 8;
-            if (base != nullptr) BSFixedString_ctor_BSFixedString(base, name);
+            if (base != nullptr) BSFixedString_ctor_2(base, name);
         }
 
         name = InterfaceStrings_QWorkshopMenu();
@@ -703,7 +703,7 @@ void* GetMenuModeMenuNames_void()
         functor[0] = (void*)&BSTArrayBase_IAllocatorFunctor_vftable;
         if (index != 0xffffffff) {
             base = (uint8_t*)*(void**)&UseMenuModeIfOpenA_S + (uint64_t)index * 8;
-            if (base != nullptr) BSFixedString_ctor_BSFixedString(base, name);
+            if (base != nullptr) BSFixedString_ctor_2(base, name);
         }
     }
     return &UseMenuModeIfOpenA_S;
@@ -711,20 +711,20 @@ void* GetMenuModeMenuNames_void()
 }   // namespace ns_GetMenuModeMenuNames
 
 // @f4 0x1412aeb50
-namespace ns_lambda_3330387d_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_MessageBoxMenu_lambda_3330387d_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3330387d_operator_call(unsigned int* apValue, void** appObject)
+bool MessageBoxMenu_lambda_3330387d_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3330387d_operator_call
+}   // namespace ns_MessageBoxMenu_lambda_3330387d_operator_call
 
 // @f4 0x1412aebd0
-namespace ns_lambda_2d7773e0_operator_call {
+namespace ns_MessageBoxMenu_lambda_2d7773e0_operator_call {
 struct Entry;
 struct EntryTable;
 
@@ -737,21 +737,21 @@ struct Registry
     }
 };
 
-extern Registry* BSTSingletonSDMBase_pinstanceS_2;
+extern Registry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(EntryTable* table, Entry* entry, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(EntryTable* table, Entry* entry, uint32_t key);
 
-bool lambda_2d7773e0_operator_call(const uint32_t* key, Entry* const* entry)
+bool MessageBoxMenu_lambda_2d7773e0_operator_call(const uint32_t* key, Entry* const* entry)
 {
     Entry* value = *entry;
     if (value)
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2->GetTable(), value, *key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->GetTable(), value, *key);
     return false;
 }
-}   // namespace ns_lambda_2d7773e0_operator_call
+}   // namespace ns_MessageBoxMenu_lambda_2d7773e0_operator_call
 
 // @f4 0x1412aec60
-namespace ns_lambda_5d3e0a15_operator_call {
+namespace ns_MessageBoxMenu_lambda_5d3e0a15_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -759,26 +759,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_5d3e0a15_operator_call(void* context, ManagedObject* const& object)
+bool MessageBoxMenu_lambda_5d3e0a15_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_5d3e0a15_operator_call
+}   // namespace ns_MessageBoxMenu_lambda_5d3e0a15_operator_call
 
 // @f4 0x1412aecb0
-namespace ns_lambda_5d3e0a15_helper_func_cdecl {
+namespace ns_MessageBoxMenu_lambda_5d3e0a15_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -786,48 +786,48 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_5d3e0a15_helper_func_cdecl(ManagedObject* const& object)
+bool MessageBoxMenu_lambda_5d3e0a15_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_5d3e0a15_helper_func_cdecl
+}   // namespace ns_MessageBoxMenu_lambda_5d3e0a15_helper_func_cdecl
 
 // @f4 0x1412aed30
-namespace ns_lambda_148d110e_operator_call {
+namespace ns_MessageBoxMenu_lambda_148d110e_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_148d110e_operator_call(void*, void** handle)
+bool MessageBoxMenu_lambda_148d110e_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_148d110e_operator_call
+}   // namespace ns_MessageBoxMenu_lambda_148d110e_operator_call
 
 // @f4 0x1412aed50
-namespace ns_lambda_148d110e_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_MessageBoxMenu_lambda_148d110e_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool lambda_148d110e_helper_func_cdecl(void* entry)
+bool MessageBoxMenu_lambda_148d110e_helper_func_cdecl(void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_148d110e_helper_func_cdecl
+}   // namespace ns_MessageBoxMenu_lambda_148d110e_helper_func_cdecl
 
 // @f4 0x1412aeea0
 namespace ns_ClearArray_MessageBoxData_BSTArrayHeapAllocator {
@@ -865,13 +865,13 @@ void ItemArray::ClearArray_MessageBoxData_BSTArrayHeapAllocator(bool release)
 }   // namespace ns_ClearArray_MessageBoxData_BSTArrayHeapAllocator
 
 // @f4 0x1412aef60
-namespace ns_FindFirstGreaterEqualSorted_MessageBoxMenu {
+namespace ns_FindFirstGreaterEqualSorted_MessageBoxData {
 // addr: 0x140cf51f0
 // src: Fallout 4 PC_PDB_2019 0x140cf51f0 (FindFirstGreaterEqualSorted, BGSSaveLoadFileEntry pointer array with a comparison function)
 
 class BGSSaveLoadFileEntry;
 
-struct BSTArray_140cf51f0 {
+struct LocalBSTArray {
     BGSSaveLoadFileEntry** data;
     uint32_t capacity;
     uint32_t pad0c;
@@ -882,7 +882,7 @@ struct BSTArray_140cf51f0 {
 
 // Binary search of a sorted array with a three-way comparison (value against element): the index of an equal
 // element, else the index where the value would be inserted.
-unsigned int FindFirstGreaterEqualSorted_MessageBoxMenu(const BSTArray_140cf51f0& arArray, BGSSaveLoadFileEntry* const& arValue,
+unsigned int FindFirstGreaterEqualSorted_MessageBoxData(const LocalBSTArray& arArray, BGSSaveLoadFileEntry* const& arValue,
                            int (&arFunctor)(BGSSaveLoadFileEntry*, BGSSaveLoadFileEntry*))
 {
     int iFound = -1;
@@ -908,10 +908,10 @@ unsigned int FindFirstGreaterEqualSorted_MessageBoxMenu(const BSTArray_140cf51f0
     }
     return iFound;
 }
-}   // namespace ns_FindFirstGreaterEqualSorted_MessageBoxMenu
+}   // namespace ns_FindFirstGreaterEqualSorted_MessageBoxData
 
 // @f4 0x1412af000
-namespace ns_FindFirstGreaterEqualSorted_MessageBoxMenu_2 {
+namespace ns_FindFirstGreaterEqualSorted_MessageBoxData_int_bool {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 
 template <class T, class Allocator>
@@ -961,10 +961,10 @@ unsigned int FindFirstGreaterEqualSorted<BGSSaveLoadFileEntry*, CompareSaveEntri
 
     return match;
 }
-}   // namespace ns_FindFirstGreaterEqualSorted_MessageBoxMenu_2
+}   // namespace ns_FindFirstGreaterEqualSorted_MessageBoxData_int_bool
 
 // @f4 0x1412af0a0
-namespace ns_BSTArray_ForEach_BSContainer_ArrayElementDeleter_MessageBoxData {
+namespace ns_BSTArray_ForEach_MessageBoxData {
 class Item
 {
 public:
@@ -978,14 +978,14 @@ public:
     Item** begin() const { return empty() ? 0 : data; }
     Item** end() const { return empty() ? 0 : data + count; }
 
-    uint32_t BSTArray_ForEach_BSContainer_ArrayElementDeleter_MessageBoxData();
+    uint32_t BSTArray_ForEach_MessageBoxData();
 
     Item** data;
     uint8_t unknown010[0x8];
     uint32_t count;
 };
 
-uint32_t ItemArray::BSTArray_ForEach_BSContainer_ArrayElementDeleter_MessageBoxData()
+uint32_t ItemArray::BSTArray_ForEach_MessageBoxData()
 {
     for (Item* item : *this)
     {
@@ -994,25 +994,25 @@ uint32_t ItemArray::BSTArray_ForEach_BSContainer_ArrayElementDeleter_MessageBoxD
     }
     return 1;
 }
-}   // namespace ns_BSTArray_ForEach_BSContainer_ArrayElementDeleter_MessageBoxData
+}   // namespace ns_BSTArray_ForEach_MessageBoxData
 
 // @f4 0x1412af100
-namespace ns_SortedInsert_MessageBoxMenu {
+namespace ns_SortedInsert_MessageBoxData {
 class SortedPointerArray;
 class ArrayEntry;
 typedef int (*EntryCompare)(const ArrayEntry*, const ArrayEntry*);
 
-extern int32_t FindFirstGreaterEqualSorted_MessageBoxMenu(const SortedPointerArray* entries, ArrayEntry* const& entry, EntryCompare compare);
+extern int32_t FindFirstGreaterEqualSorted_MessageBoxData(const SortedPointerArray* entries, ArrayEntry* const& entry, EntryCompare compare);
 extern void BSTArray_MessageBoxData_BSTArrayHeapAllocator_Insert(SortedPointerArray* entries, uint32_t index, ArrayEntry* const& entry);
 
-int32_t SortedInsert_MessageBoxMenu(SortedPointerArray* entries, ArrayEntry* const& entry, EntryCompare compare)
+int32_t SortedInsert_MessageBoxData(SortedPointerArray* entries, ArrayEntry* const& entry, EntryCompare compare)
 {
-    const int32_t index = FindFirstGreaterEqualSorted_MessageBoxMenu(entries, entry, compare);
+    const int32_t index = FindFirstGreaterEqualSorted_MessageBoxData(entries, entry, compare);
     if (index != -1)
         BSTArray_MessageBoxData_BSTArrayHeapAllocator_Insert(entries, index, entry);
     return index;
 }
-}   // namespace ns_SortedInsert_MessageBoxMenu
+}   // namespace ns_SortedInsert_MessageBoxData
 
 // @f4 0x1412af140
 namespace ns_BSGFxObject_make_unique_ptr_MessageBoxMenu {
@@ -1097,7 +1097,7 @@ struct Menu;
 struct Registration;
 struct Argument;
 
-extern UI* BSTSingletonSDMBase_pinstanceS_26;
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern UIPool BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
 UI* UI_ctor(UIPool* pool);
 Menu* TMenuFactory_MessageBoxMenu_g_pMessageBoxMenuNameA_CreateMenu(Argument* argument);
@@ -1106,30 +1106,30 @@ void UI_RegisterMenu(UI* ui, const char* name, Menu* (*create)(Argument*), Argum
 // Registers the MessageBoxMenu creator with the UI, creating the UI on first use.  src: STRING "MessageBoxMenu"
 Registration* TMenuFactory_MessageBoxMenu_g_pMessageBoxMenuNameA_ctor(Registration* registration, Argument* argument)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_26)
-        BSTSingletonSDMBase_pinstanceS_26 = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
-    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_26, "MessageBoxMenu", TMenuFactory_MessageBoxMenu_g_pMessageBoxMenuNameA_CreateMenu, argument);
+    if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
+        BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "MessageBoxMenu", TMenuFactory_MessageBoxMenu_g_pMessageBoxMenuNameA_CreateMenu, argument);
     return registration;
 }
 }   // namespace ns_TMenuFactory_MessageBoxMenu_g_pMessageBoxMenuNameA_ctor
 
 // @f4 0x1412af320
 namespace ns_MessageBoxData_ctor {
-extern const char string_2[];
+extern const char str_empty[];
 struct BSStringT;
 void BSStringT_char_1_DynamicMemoryManagementPol_Set(BSStringT* text, const char* source, unsigned int maxLen) throw();
 struct BSStringT {
     BSStringT() throw() {}
-    BSStringT(const BSStringT* source) throw() : pString(0), sLen(0) { BSStringT_char_1_DynamicMemoryManagementPol_Set(this, source->pString ? source->pString : string_2, 0); }
+    BSStringT(const BSStringT* source) throw() : pString(0), sLen(0) { BSStringT_char_1_DynamicMemoryManagementPol_Set(this, source->pString ? source->pString : str_empty, 0); }
     char* pString;      // 0x00
     uint32_t sLen;      // 0x08
 };
 
-class UIDataBase_UIMessage_ctor_void
+class UIDataBase_UIMessage_ctor
 {
 public:
-    UIDataBase_UIMessage_ctor_void() throw();
-    virtual ~UIDataBase_UIMessage_ctor_void() throw();
+    UIDataBase_UIMessage_ctor() throw();
+    virtual ~UIDataBase_UIMessage_ctor() throw();
     uint8_t pad[0x10];
 };
 
@@ -1148,7 +1148,7 @@ struct SmartRef {
     RefObject* object;
 };
 
-class MessageBoxData : public UIDataBase_UIMessage_ctor_void
+class MessageBoxData : public UIDataBase_UIMessage_ctor
 {
 public:
     MessageBoxData(const BSStringT* title, const BSStringT* message, const ButtonList* buttons,
@@ -1303,7 +1303,7 @@ void MessageBoxData_dtor(MessageBoxData* thisPtr)
 }   // namespace ns_MessageBoxData_dtor
 
 // @f4 0x1412af590
-namespace ns_BSTSmartPointer_operator_assign_MessageBoxMenu {
+namespace ns_BSTSmartPointer_operator_assign_IMessageBoxCallback {
 // A reference-counted object; slot 0 is its deleting destructor.
 struct RefCounted {
     virtual void DeleteThis(uint32_t flags);
@@ -1314,11 +1314,11 @@ struct RefCounted {
 struct SmartPointer {
     RefCounted* object;
 
-    SmartPointer* BSTSmartPointer_operator_assign_MessageBoxMenu(const SmartPointer& other);
+    SmartPointer* BSTSmartPointer_operator_assign_IMessageBoxCallback(const SmartPointer& other);
 };
 
 // operator=: take a reference to the other pointer's object and release the old one.
-SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_MessageBoxMenu(const SmartPointer& other)
+SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_IMessageBoxCallback(const SmartPointer& other)
 {
     RefCounted* newObject = other.object;
     RefCounted* oldObject = object;
@@ -1336,7 +1336,7 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_MessageBoxMenu(const
     }
     return this;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_MessageBoxMenu
+}   // namespace ns_BSTSmartPointer_operator_assign_IMessageBoxCallback
 
 // @f4 0x1412af650
 namespace ns_BSContainer_ArrayElementDeleter_MessageBoxData_operator_call {
@@ -1622,37 +1622,37 @@ void InitIdentityMatrix()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_MessageBoxMenu
 
 // @f4 0x142ace910
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MessageBoxMenu {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_MessageBoxMenu();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MessageBoxMenu {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MessageBoxMenu();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_MessageBoxMenu()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MessageBoxMenu()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_MessageBoxMenu);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MessageBoxMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MessageBoxMenu
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MessageBoxMenu
 
 // @f4 0x142ace920
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MessageBoxMenu_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_MessageBoxMenu_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MessageBoxMenu {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MessageBoxMenu();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_MessageBoxMenu_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MessageBoxMenu()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_MessageBoxMenu_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MessageBoxMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MessageBoxMenu_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MessageBoxMenu
 
 // @f4 0x142ace930
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MessageBoxMenu {
 extern unsigned char EmptyIdentifierSC_MessageBoxMenu[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_MessageBoxMenu()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_MessageBoxMenu, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_MessageBoxMenu, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MessageBoxMenu
 
@@ -1660,7 +1660,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_MessageBoxMenu()
 namespace ns_init_g_MessageBoxMenuFactory {
 struct MenuRegistry;
 
-extern MenuRegistry* BSTSingletonSDMBase_pinstanceS_26;
+extern MenuRegistry* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
 
 MenuRegistry* UI_ctor(void* source);
@@ -1670,9 +1670,9 @@ void UI_RegisterMenu(MenuRegistry* registry, const char* name, void (*creator)()
 // Registers the "MessageBoxMenu" creator with the lazily fetched registry.
 void init_g_MessageBoxMenuFactory()
 {
-    if (!BSTSingletonSDMBase_pinstanceS_26)
-        BSTSingletonSDMBase_pinstanceS_26 = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
-    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_26, "MessageBoxMenu", TMenuFactory_MessageBoxMenu_g_pMessageBoxMenuNameA_CreateMenu, 0);
+    if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
+        BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "MessageBoxMenu", TMenuFactory_MessageBoxMenu_g_pMessageBoxMenuNameA_CreateMenu, 0);
 }
 }   // namespace ns_init_g_MessageBoxMenuFactory
 
@@ -1689,12 +1689,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -1706,22 +1706,22 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MessageBoxMenu
 
 // @f4 0x142bf5230
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MessageBoxMenu {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MessageBoxMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_MessageBoxMenu()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MessageBoxMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MessageBoxMenu
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MessageBoxMenu
 
 // @f4 0x142bf5240
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MessageBoxMenu_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MessageBoxMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_MessageBoxMenu_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MessageBoxMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MessageBoxMenu_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MessageBoxMenu
 
 // @f4 0x142bf5250
 namespace ns_atexit_anonymous_namespace_GetMenuModeMenuNames_UseMenuModeIfOpenA_S {

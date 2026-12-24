@@ -52,17 +52,17 @@ struct NullEdgeTraversalFunctor : FindMatchingEdgeFunctorUseHandles
 };
 
 // BSPathingLocation::BSPathingLocation (src: PDB 1.10.155)
-BSPathingLocation* BSPathingLocation_ctor_NiPoint3_BSPathingLocation(BSPathingLocation* pThis, const NiPoint3& arLocation, const BSPathingLocation& arOther);
+BSPathingLocation* BSPathingLocation_ctor_NiPoint3(BSPathingLocation* pThis, const NiPoint3& arLocation, const BSPathingLocation& arOther);
 // BSPathingLocation::~BSPathingLocation (src: PDB 1.10.155)
 void BSPathingLocation_dtor(BSPathingLocation* pThis);
 // BSPathingLocation::operator= (src: PDB 1.10.155)
 void BSPathingLocation_operator_assign(BSPathingLocation* pThis, const BSPathingLocation* apOther);
 // BSPathingLocation::ResolveNavMeshInfo (src: PDB 1.10.155)
-void BSPathingLocation_ResolveNavMeshInfo_void(BSPathingLocation* pThis);
+void BSPathingLocation_ResolveNavMeshInfo(BSPathingLocation* pThis);
 // BSNavmeshRaycast::Cast<FindMatchingEdgeFunctorUseHandles, NullEdgeTraversalFunctor> (src: PDB 1.10.155)
 // Q14: noalias on the declaration; with it the scheduler keeps the rGoalLocation store ahead of the two loads and the
 // traverse functor's address after them, as in the original.
-bool __declspec(noalias) BSNavmeshRaycast_Cast_BGSProcedureRange(BSNavmeshRaycast* pThis, const FindMatchingEdgeFunctorUseHandles& arFindMatchingEdgeFunctor,
+bool __declspec(noalias) BSNavmeshRaycast_Cast_NullEdgeTraversalFunctor(BSNavmeshRaycast* pThis, const FindMatchingEdgeFunctorUseHandles& arFindMatchingEdgeFunctor,
                    const NullEdgeTraversalFunctor& arTraverseFunctor, BSFastNavmeshEdgeLocation& arOutLocation);
 // BSNavmesh::ComputeTriangleZForLocation (src: PDB 1.10.155)
 void BSNavmesh_ComputeTriangleZForLocation(BSNavmesh* pThis, unsigned short usTriangle, NiPoint3* apLocation, float* apZ);
@@ -85,16 +85,16 @@ namespace
         rayCast.rStartLocation = &startEdgeLocation;
         startEdgeLocation.iEdgeIndex = -1;
 
-        if (!BSNavmeshRaycast_Cast_BGSProcedureRange(&rayCast, traverseFunctor, traverseFunctor, intersectionEdgeLocation))
+        if (!BSNavmeshRaycast_Cast_NullEdgeTraversalFunctor(&rayCast, traverseFunctor, traverseFunctor, intersectionEdgeLocation))
         {
             BSNavmesh_ComputeTriangleZForLocation(intersectionEdgeLocation.pNavMesh, intersectionEdgeLocation.usTriangle,
                           &intersectionEdgeLocation.Location, &intersectionEdgeLocation.Location.z);
         }
 
         BSPathingLocation newLocation;
-        BSPathingLocation* pNewLocation = BSPathingLocation_ctor_NiPoint3_BSPathingLocation(&newLocation, intersectionEdgeLocation.Location, arStartLoc);
+        BSPathingLocation* pNewLocation = BSPathingLocation_ctor_NiPoint3(&newLocation, intersectionEdgeLocation.Location, arStartLoc);
         BSPathingLocation_operator_assign(&arOUTTargetLoc, pNewLocation);
         BSPathingLocation_dtor(&newLocation);
-        BSPathingLocation_ResolveNavMeshInfo_void(&arOUTTargetLoc);
+        BSPathingLocation_ResolveNavMeshInfo(&arOUTTargetLoc);
     }
 }

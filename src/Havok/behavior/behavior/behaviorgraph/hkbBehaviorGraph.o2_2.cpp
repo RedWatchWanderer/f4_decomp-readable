@@ -601,14 +601,14 @@ struct Object8
 
 extern int hkMemoryRouter_s_memoryRouter;
 extern void* (*imp_TlsGetValue)(int);
-void hkStringPtr_ctor_void(void*);
+void hkStringPtr_ctor(void*);
 void hkStringPtr_dtor(void*);
-void* hkbGeneratorSyncInfo_ctor_void(void*);
+void* hkbGeneratorSyncInfo_ctor(void*);
 
 void hkbBehaviorGraph_updateSyncOnActiveNodesImplementation_1(Object* apArg1, Object4* apArg2)
 {
     __int64 errorString;
-    hkStringPtr_ctor_void(&errorString);
+    hkStringPtr_ctor(&errorString);
     int count = apArg1->me0->m8;
     int index = 0;
     if (count > 0)
@@ -633,7 +633,7 @@ void hkbBehaviorGraph_updateSyncOnActiveNodesImplementation_1(Object* apArg1, Ob
                         void* syncInfo = allocated;
                         if (allocated != 0)
                         {
-                            syncInfo = hkbGeneratorSyncInfo_ctor_void(allocated);
+                            syncInfo = hkbGeneratorSyncInfo_ctor(allocated);
                         }
                         else
                         {
@@ -658,7 +658,7 @@ void hkbBehaviorGraph_updateSyncOnActiveNodesImplementation_1(Object* apArg1, Ob
 
 // @f4 0x141743e10
 namespace ns_hkbBehaviorGraph_updateSyncOnActiveNodesImplementation_0 {
-uint8_t hkStringPtr_ctor_void(uint8_t *);
+uint8_t hkStringPtr_ctor(uint8_t *);
 void hkStringPtr_dtor(uint8_t *);
 inline bool bit_1(uint32_t f) { return (f >> 1) & 1; }
 
@@ -670,7 +670,7 @@ void hkbBehaviorGraph_updateSyncOnActiveNodesImplementation_0(uint8_t *self,uint
     int64_t v4;
     uint64_t home_8;
 
-    hkStringPtr_ctor_void((uint8_t *)(&home_8));
+    hkStringPtr_ctor((uint8_t *)(&home_8));
     v1 = *(int *)(*(int64_t *)(self + 0xe0) + 8);
     for (v4 = 0; v4 < v1; v4 = v4 + 1) {
         v2 = *(int64_t *)(**(int64_t **)(self + 0xe0) + v4 * 8);

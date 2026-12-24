@@ -1,19 +1,14 @@
 #include "f4_common.h"
+#include "MemoryManager.h"
 #include <functional>
 
 class ScrapHeap;
-
-class MemoryManager
-{
-public:
-    ScrapHeap* GetThreadScrapHeap() throw();
-};
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state) throw();
-void* ScrapHeap_Allocate_u_int64_u_int64(ScrapHeap* heap, size_t size, uint32_t alignment) throw();
+void* ScrapHeap_Allocate(ScrapHeap* heap, size_t size, uint32_t alignment) throw();
 
 namespace BSScript { class Variable; }
 
@@ -42,7 +37,7 @@ public:
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return (pointer)ScrapHeap_Allocate_u_int64_u_int64(MemoryManager_Instance_cbuffer.GetThreadScrapHeap(), count * sizeof(T), __alignof(T));
+        return (pointer)ScrapHeap_Allocate(MemoryManager_Instance_cbuffer.GetThreadScrapHeap(), count * sizeof(T), __alignof(T));
     }
     void deallocate(pointer p, size_type count);
     void destroy(pointer p) { p->~T(); }

@@ -34,7 +34,7 @@ inline void StreamRead(NiStream* stream, void* value, size_t bytes)
 }
 
 void NiStream_ReadLinkID(NiStream* stream);
-void NiPoint3_LoadBinary_NiStream(NiPoint3* point, NiStream* stream);
+void NiPoint3_LoadBinary(NiPoint3* point, NiStream* stream);
 struct NiPSysRadialFieldModifier
 {
 	char pad00[0x50];
@@ -135,7 +135,7 @@ namespace ns_NiPSysRadialFieldModifier_ProcessClone {
 
 struct NiObject;
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* out, uint64_t value, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 void NiPSysModifier_ProcessClone(NiObject* self, void* cloning);
 
 struct CloneMap {
@@ -148,7 +148,7 @@ struct CloneMap {
     bool Lookup(NiObject* k, NiObject*& v) const
     {
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, (uint64_t)k, 0);
+        BSCRC32_GenerateCRC_uint64(&hash, (uint64_t)k, 0);
         Entry* result = 0;
         if (entries) {
             Entry* e = &entries[hash & (capacity - 1)];
@@ -202,7 +202,7 @@ void NiPSysRadialFieldModifier_ProcessClone(NiPSysRadialFieldModifier* self, NiC
 }   // namespace ns_NiPSysRadialFieldModifier_ProcessClone
 
 // @f4 0x141c77870
-namespace ns_NiPSysRadialFieldModifier_ctor_void {
+namespace ns_NiPSysRadialFieldModifier_ctor {
 // The constructor of NiPSysRadialFieldModifier: builds the base part, sets its own vtable and clears the 32-bit value at +0x50.
 // src: RTTI (the vtable it stores)
 
@@ -210,10 +210,10 @@ namespace ns_NiPSysRadialFieldModifier_ctor_void {
 // this stand-in only forwards to it.
 class __declspec(novtable) Base {
 public:
-    Base() { NiPSysFieldModifier_ctor_void(); }
+    Base() { NiPSysFieldModifier_ctor(); }
     virtual ~Base();
 
-    void NiPSysFieldModifier_ctor_void();  // the base part's constructor body
+    void NiPSysFieldModifier_ctor();  // the base part's constructor body
 
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
@@ -238,7 +238,7 @@ public:
 NiPSysRadialFieldModifier::NiPSysRadialFieldModifier() : value(0)
 {
 }
-}   // namespace ns_NiPSysRadialFieldModifier_ctor_void
+}   // namespace ns_NiPSysRadialFieldModifier_ctor
 
 // @f4 0x141c77b70
 namespace ns_CreateNS_NiPSysRadialFieldModifier_Create {

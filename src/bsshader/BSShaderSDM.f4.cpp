@@ -3,11 +3,11 @@
 
 // @f4 0x14289c2b0
 namespace ns_BSShaderSDM_InitSDM {
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 extern unsigned char gShaderResourceManagerInstance[];
 extern unsigned char bShaderInitialized;
 extern unsigned char BSTSingletonSDMOpStaticBuffer_BSMaterialManager_QBuffer_cBuffer[];
-extern void* BSTSingletonSDMBase_pinstanceS_74;
+extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialManager;
 extern void* IRendererResourceManager_pInstance;
 void BSMaterialDB_InitSDM();
 void BSPrecomputedVisibility_InitSDM();
@@ -28,11 +28,11 @@ void BSEffectShaderPropertyColorController_InitSDM();
 struct ScopedTracker {
     int old;
     ScopedTracker(int val) {
-        old = etMemContextS_2;
-        etMemContextS_2 = val;
+        old = etMemContextS;
+        etMemContextS = val;
     }
     ~ScopedTracker() {
-        etMemContextS_2 = old;
+        etMemContextS = old;
     }
 };
 
@@ -49,9 +49,9 @@ void BSShaderSDM_InitSDM()
         BSEffectShaderPropertyFloatController_InitSDM();
         BSEffectShaderPropertyColorController_InitSDM();
         BSRenderPass_InitSDM();
-        if (BSTSingletonSDMBase_pinstanceS_74 == 0)
+        if (BSTSingletonSDMBase_pinstanceS_BSMaterialManager == 0)
         {
-            BSTSingletonSDMBase_pinstanceS_74 = BSMaterialManager_ctor(BSTSingletonSDMOpStaticBuffer_BSMaterialManager_QBuffer_cBuffer);
+            BSTSingletonSDMBase_pinstanceS_BSMaterialManager = BSMaterialManager_ctor(BSTSingletonSDMOpStaticBuffer_BSMaterialManager_QBuffer_cBuffer);
         }
         bShaderInitialized = 1;
         BSShaderMaterial_CreateDefault();

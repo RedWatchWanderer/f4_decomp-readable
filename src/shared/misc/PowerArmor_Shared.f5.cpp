@@ -10,7 +10,7 @@ struct SettingMgr {
 };
 
 extern "C" {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern SettingMgr* SettingT_GameSettingCollection_pCollection;
 extern uint8_t PowerArmor_fWorkbenchMaxPowerArmorDistance;
 void SettingT_GameSettingCollection_InitCollection();
@@ -21,11 +21,11 @@ int atexit_atonexit(void (*fn)());
 // Initializes and registers an INI setting under TLS context 0x63.
 // src: reasoned name
 int init_PowerArmor_fWorkbenchMaxPowerArmorDistance() {
-    uint32_t prev = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    uint32_t prev = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(&PowerArmor_fWorkbenchMaxPowerArmorDistance);
-    etMemContextS_2 = prev;
+    etMemContextS = prev;
     return atexit_atonexit(atexit_PowerArmor_fWorkbenchMaxPowerArmorDistance);
 }
 }   // namespace ns_init_PowerArmor_fWorkbenchMaxPowerArmorDistance

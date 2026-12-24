@@ -18,7 +18,7 @@ template <>
 RequestTreeNode* RequestTreeAllocator::_Buynode0();
 
 // src: reasoned name for the tree allocator's node-release helper at 0x14257b620 (real name unknown)
-void std_Tree_buy_Freenode0_Tree_node_pair_u_int64_BSPlatform_BSAsyncRequestBase_void(RequestTreeAllocator* alloc, RequestTreeNode* node);
+void std_Tree_buy_Freenode0_uint64(RequestTreeAllocator* alloc, RequestTreeNode* node);
 
 // src: PC_PDB_2019 0x142577ac0
 template <>
@@ -36,7 +36,7 @@ RequestTreeNode* RequestTreeAllocator::_Buynode<RequestEntry>(RequestEntry&& _V0
 	}
 	catch (...)
 	{
-		std_Tree_buy_Freenode0_Tree_node_pair_u_int64_BSPlatform_BSAsyncRequestBase_void(this, _Pnode);
+		std_Tree_buy_Freenode0_uint64(this, _Pnode);
 		throw;
 	}
 	return _Pnode;

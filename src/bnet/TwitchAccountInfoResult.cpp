@@ -66,7 +66,7 @@ typedef FixedString<char, 40, true, true, StdAllocator<char> > AccountId;
 }
 }
 
-void bnet_impl_detail_FixedString_Append_2(_impl::_detail::AccountId* string, const char* text);
+void bnet_impl_detail_FixedString_Append_char_40(_impl::_detail::AccountId* string, const char* text);
 
 template <class T>
 class UniquePtr
@@ -93,7 +93,7 @@ namespace _detail
 template <>
 inline void AccountId::Append(const char* text)
 {
-    bnet_impl_detail_FixedString_Append_2(this, text);
+    bnet_impl_detail_FixedString_Append_char_40(this, text);
 }
 }
 }

@@ -100,7 +100,7 @@ void BSOcclusionShape_CopyMembers(Object* apArg1, Object2* apArg2)
 }   // namespace ns_BSOcclusionShape_CopyMembers
 
 // @f4 0x141cbeef0
-namespace ns_BSOcclusionShape_ctor_void {
+namespace ns_BSOcclusionShape_ctor {
 class NiObject {
 public:
     virtual ~NiObject();
@@ -127,7 +127,7 @@ public:
     }
     NiPoint4 m_pEntry[3];
 };
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 extern const NiMatrix3 NiMatrix3_IDENTITY;
 class BSOcclusionShape : public NiObject {
 public:
@@ -140,8 +140,8 @@ public:
 };
 // src: PC_PDB_2019 0x141cbeef0
 BSOcclusionShape::BSOcclusionShape()
-    : kCenter(NiPoint3_ZERO_2),kRotation(NiMatrix3_IDENTITY),kCullResult(0),bDirtyVertices(true) {}
-}   // namespace ns_BSOcclusionShape_ctor_void
+    : kCenter(NiPoint3_ZERO),kRotation(NiMatrix3_IDENTITY),kCullResult(0),bDirtyVertices(true) {}
+}   // namespace ns_BSOcclusionShape_ctor
 
 // @f4 0x141cbfb00
 namespace ns_BSOcclusionShape_SetAdjustedViewPlanes {
@@ -285,14 +285,14 @@ enum { FrustumPlaneCount = 6 };
 extern Plane BSOcclusionShape_kAdjustedViewPlanes[FrustumPlaneCount];
 extern uint32_t BSOcclusionShape_kAdjustedViewPlanes_m_uiActivePlanes;
 extern uint32_t BSOcclusionShape_kAdjustedViewPlanes_m_uiBasePlaneStates;
-Plane* NiPlane_ctor_void(Plane* plane);
+Plane* NiPlane_ctor(Plane* plane);
 
 void init_BSOcclusionShape_kAdjustedViewPlanes()
 {
     Plane* plane = BSOcclusionShape_kAdjustedViewPlanes;
     for (int32_t remaining = FrustumPlaneCount - 1; remaining >= 0; --remaining)
     {
-        NiPlane_ctor_void(plane);
+        NiPlane_ctor(plane);
         ++plane;
     }
 

@@ -153,7 +153,7 @@ public:
   }
 };
 extern unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 namespace CombatMathUtilities {
 class Shape {
 public:
@@ -166,8 +166,8 @@ public:
   NiPoint3 start, direction;
   float lengthSquared, radius;
   Capsule()
-      : start(NiPoint3_ZERO_2.x, NiPoint3_ZERO_2.y, NiPoint3_ZERO_2.z),
-        direction(NiPoint3_ZERO_2.x, NiPoint3_ZERO_2.y, NiPoint3_ZERO_2.z),
+      : start(NiPoint3_ZERO.x, NiPoint3_ZERO.y, NiPoint3_ZERO.z),
+        direction(NiPoint3_ZERO.x, NiPoint3_ZERO.y, NiPoint3_ZERO.z),
         lengthSquared(0), radius(0) {}
 };
 void CreateCapsule(Actor *, Capsule &,
@@ -187,7 +187,7 @@ public:
                     const CombatThreat *) const
       throw(); // Q14: nonthrowing during threat processing
 };
-extern CombatThreatMap *BSTSingletonSDMBase_pinstanceS_46;
+extern CombatThreatMap *BSTSingletonSDMBase_pinstanceS_CombatThreatMap;
 extern float fCombatThreatMissedThreatRadius_uValue_str, fCombatThreatMissedThreatAnticipateTime_uValue_str;
 class CombatState {
 public:
@@ -198,7 +198,7 @@ public:
 
 // src: PC_PDB_2019 0x14108dda0
 void CombatState::UpdateMissedThreats() {
-  const CombatThreatMap::ThreatTable &map = BSTSingletonSDMBase_pinstanceS_46->ThreatMap;
+  const CombatThreatMap::ThreatTable &map = BSTSingletonSDMBase_pinstanceS_CombatThreatMap->ThreatMap;
   if (map.Empty())
     return;
   ActorRef spattacker(ActorSource(pCombatController->spCachedAttacker.ptr,
@@ -207,7 +207,7 @@ void CombatState::UpdateMissedThreats() {
   CombatMathUtilities::Capsule attackerCapsule;
   CombatMathUtilities::CreateCapsule(spattacker.actor, attackerCapsule,
                                      fCombatThreatMissedThreatRadius_uValue_str);
-  if (BSTSingletonSDMBase_pinstanceS_46->FindThreats(spattacker.actor, attackerCapsule, 0,
+  if (BSTSingletonSDMBase_pinstanceS_CombatThreatMap->FindThreats(spattacker.actor, attackerCapsule, 0,
                                  fCombatThreatMissedThreatAnticipateTime_uValue_str, threatArray, 0) > 0) {
     typedef BSTArrayIterator<NiPointer<CombatThreat>> Iter;
     for (Iter it(threatArray.begin()), last(threatArray.end()); it != last;

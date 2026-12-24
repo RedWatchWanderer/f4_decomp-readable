@@ -191,19 +191,19 @@ public:
     void CollideAndFadeOutActor(NiPoint3& arPosition, Actor*& arpActor, bool abFade);
 };
 
-extern NiPoint3 NiPoint3_ZERO_2;   // NiPoint3::ZERO
+extern NiPoint3 NiPoint3_ZERO;   // NiPoint3::ZERO
 extern Actor* TESObjectREFR_pPlayerRefr;     // the player
 extern float fDefaultAutoVanityZoom_G_uValue_str;
 extern float fVertibirdAutoVanityZoom_G_uValue_str;
 
 // AutoVanityState::GetTranslation (out of line in the game). Defined here so the compiler sees its body:
 // it reads the rotation and passes the translation on to the PlayerCamera.
-void AutoVanityState_GetTranslation_NiPoint3_NiMatrix3(const TESCameraState* apState, NiPoint3& arTranslation, const NiMatrix3& arRotation)
+void AutoVanityState_GetTranslation_NiMatrix3(const TESCameraState* apState, NiPoint3& arTranslation, const NiMatrix3& arRotation)
 {
     PlayerCamera* pCamera = static_cast<PlayerCamera*>(apState->camera);
     NiPointer<Actor> spTarget;
     if (!pCamera->GetCameraTarget(spTarget)) {
-        arTranslation = NiPoint3_ZERO_2;
+        arTranslation = NiPoint3_ZERO;
         return;
     }
 
@@ -215,7 +215,7 @@ void AutoVanityState_GetTranslation_NiPoint3_NiMatrix3(const TESCameraState* apS
     arTranslation.z += spTarget->GetEyeLevel();
     const NiPoint3 kOrigin = arTranslation;
 
-    NiPoint3 kOffset = NiPoint3_ZERO_2;
+    NiPoint3 kOffset = NiPoint3_ZERO;
     if (spTarget == TESObjectREFR_pPlayerRefr)
         kOffset.y -= fDefaultAutoVanityZoom_G_uValue_str;
     else
@@ -235,7 +235,7 @@ public:
     virtual void Update(BSTSmartPointer<TESCameraState>& nextState);
 
 protected:
-    void GetTranslation(NiPoint3& arTranslation, const NiMatrix3& arRotation) const { AutoVanityState_GetTranslation_NiPoint3_NiMatrix3(this, arTranslation, arRotation); }
+    void GetTranslation(NiPoint3& arTranslation, const NiMatrix3& arRotation) const { AutoVanityState_GetTranslation_NiMatrix3(this, arTranslation, arRotation); }
 
     float fAutoVanityRot;   // 0x28
 };

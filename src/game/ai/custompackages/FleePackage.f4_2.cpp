@@ -1,114 +1,191 @@
 // Functions of game/ai/custompackages/FleePackage in the original source (src: PDB 1.10.155).
-#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "BSTArray.h"
-#include "TESForm.h"
-#include "MemoryManager.h"
+#include "BSSimpleList.h"
+#include <intrin.h>
 #include "NiPoint3.h"
+#include "BSTArray.h"
 
-// @f4 0x140f53c40
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_FleePackage_ctor {
-#define BSTARRAY_SPECIAL_MEMBERS
+// @f4 0x140f53e90
+namespace ns_FleePackage_dtor {
+// FleePackage_dtor: 116 bytes.
+// Real name (PC_PDB_2019): FleePackage::~FleePackage
+// Declaration: virtual FleePackage::~FleePackage()
+// Decorated: ??1FleePackage@@UEAA@XZ
+// Original source file: Game/Ai/CustomPackages/FleePackage.cpp
+// Tag it: // src: PC_PDB_2019 0x140f53e90   (pack.json "pdb" has the layouts of the classes involved)
+// Read it with `python3 f4check.py --disasm 0x140f53e90` (from your own executable),
+// write it below, then check with `python3 f4check.py starter.cpp --pack .`
 
-class TESObjectCELL : public TESForm {};
-class PackageLocation {
+
+void BSTArrayBase_dtor(BSTArrayBase* apBase);                     // BSTArrayBase::~BSTArrayBase
+void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* apAllocator);       // BSTArrayHeapAllocator::~BSTArrayHeapAllocator
+
+template <class T>
+class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
+{
 public:
-    PackageLocation();
-    virtual ~PackageLocation();
-    char eLocType;
-    unsigned iRad, uiRefCollectionIndex;
-    TESForm* pObject;
-    void SetLocReference(TESObjectREFR*);
-    void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-};
-extern void PackageLocation_SetLocCell(PackageLocation*, TESForm*);
+    ~BSTArray()
+    {
+        Clear();
+        BSTArrayBase_dtor(this);
+        BSTArrayHeapAllocator_dtor(this);
+    }
 
-enum PACK_TARG_TYPE { kReference };
+    void Clear()
+    {
+        if (data) {
+            Deallocate();
+            size = 0;
+        }
+    }
+};
+
+class TESObjectREFR;
+
+template <class T>
+class BSPointerHandle
+{
+public:
+    unsigned int uiHandle;
+};
+
+class TESPackage
+{
+public:
+    virtual ~TESPackage();
+
+    char unk08[0xC8 - 0x08];
+};
+
+class FleePackage : public TESPackage
+{
+public:
+    virtual ~FleePackage();
+
+    BSTArray<BSPointerHandle<TESObjectREFR> > AvoidRefsA;   // C8
+    NiPoint3 pFleePoint;                                      // E0
+    float fFleeTimer;                                         // EC
+    BSPointerHandle<TESObjectREFR> hTeleportDoor;             // F0
+    BSPointerHandle<TESObjectREFR> hRefFleeTo;                // F4
+    bool bEvaluatePoint;                                      // F8
+    bool bCombatMode;                                         // F9
+    bool bFleeSucceeded;                                      // FA
+    bool bknowstarget;                                        // FB
+    bool busehorse;                                           // FC
+};
+
+// src: PC_PDB_2019 0x140f53e90
+FleePackage::~FleePackage()
+{
+    AvoidRefsA.Clear();
+    hTeleportDoor.uiHandle = 0;
+    hRefFleeTo.uiHandle = 0;
+}
+}   // namespace ns_FleePackage_dtor
+
+// @f4 0x140f55350
+namespace ns_FleePackage_CreateAvoidNodeArray {
+class MemoryManager;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern unsigned MemoryManager_Instance_uiinitFence;
+extern void MemoryManager_UpdateInitState(MemoryManager* apInstanceBuffer, unsigned* apuiInitFence) throw();
+extern void* MemoryManager_Allocate(MemoryManager* self, unsigned __int64 aSize, unsigned auiAlignment, bool abAlignmentRequired) throw();
+extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* self) throw();
+extern void BSTArrayBase_ctor(BSTArrayBase* self) throw();
+
 class PackageTarget {
 public:
-    PackageTarget();
-    void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    unsigned char eTargType;
-    TESForm* pObject;
-    int iValue;
-    ~PackageTarget();
-    void SetTargType(PACK_TARG_TYPE);
-    void SetTargReference(TESObjectREFR*);
-    void operator delete(void* mem) { MemoryManager::Instance().Deallocate(mem, false); }
+    int GetTargValue() const throw();
 };
-enum PTYPE { kFlee = 22 };
-class TESPackage : public TESForm {
-public:
-protected:
-    TESPackage();
-public:
-    void SetPackageLocation(const PackageLocation*);
-    void SetPackageTarget(PackageTarget*);
-    void SetPackType(PTYPE);
-    void SetIsCreated(bool);
-    struct { unsigned flags; char data[12]; } PackData;
-    void* pPackData;
-    PackageLocation* pPackLoc;
-    PackageTarget* pPackTarg;
-    void* pIdleCollection;
-    char packSched[16];
-    void *packConditions, *pCombatStyle, *pOwnerQuest;
-    char OnBegin[24], OnEnd[24], OnChange[24];
-    int ePROCEDURE_TYPE;
+
+struct BSPathingAvoidNodeArray {
+    static void* operator new(size_t) {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(BSPathingAvoidNodeArray), 0, false);
+    }
+    BSPathingAvoidNodeArray() {
+        BSTArrayHeapAllocator_ctor(&allocator);
+        BSTArrayBase_ctor(&base);
+        uiRefCount = 0;
+    }
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+    unsigned unk14;
     unsigned uiRefCount;
 };
 
-class FleePackage : public TESPackage {
-public:
-    FleePackage(TESObjectREFR* apActor, TESObjectCELL* pcell, TESObjectREFR* apRef);
-    virtual ~FleePackage();
-    struct AvoidRefs : BSTArrayHeapAllocator, BSTArrayBase {} AvoidRefsA;
-    NiPoint3 pFleePoint;
-    float fFleeTimer;
-    unsigned hTeleportDoor, hRefFleeTo;
-    bool bEvaluatePoint, bCombatMode, bFleeSucceeded, bknowstarget, busehorse;
-};
-extern NiPoint3 NiPoint3_ZERO_2;
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {};
+typedef BSTArray<unsigned, BSTArrayHeapAllocator> AvoidRefs;
 
-// src: PC_PDB_2019 0x140f53c40
-FleePackage::FleePackage(TESObjectREFR* apActor, TESObjectCELL* pcell, TESObjectREFR* apRef)
-    : hTeleportDoor(0), hRefFleeTo(0)
-{
-    SetPackType(kFlee);
-    PackData.flags |= 6;
-    bEvaluatePoint = true;
-    if (apActor) {
-        PackageLocation* location = new PackageLocation;
-        if (!pcell && !apRef) {
-            location->SetLocReference(apActor);
-            bEvaluatePoint = true;
-        } else {
-            if (apRef)
-                location->SetLocReference(apRef);
-            else
-                PackageLocation_SetLocCell(location, pcell);
-            bEvaluatePoint = false;
-        }
-        SetPackageLocation(location);
-        delete location;
-        PackageTarget* target = new PackageTarget;
-        SetPackageTarget(target);
-        delete target;
-        ePROCEDURE_TYPE = 17;
-        pPackTarg->SetTargType(kReference);
-        pPackTarg->SetTargReference(apActor);
+struct AvoidIterator {
+    AvoidIterator(AvoidRefs& refs, bool atEnd) {
+        pointer = refs.size == 0 ? 0 : static_cast<unsigned*>(refs.data) + (atEnd ? refs.size : 0);
     }
-    SetIsCreated(true);
-    pFleePoint.x = NiPoint3_ZERO_2.x;
-    pFleePoint.y = NiPoint3_ZERO_2.y;
-    // Q14: The component subscript preserves the order of the final point store.
-    (&pFleePoint.z)[0] = NiPoint3_ZERO_2.z;
-    fFleeTimer = -1.0f;
-    bFleeSucceeded = bknowstarget = false;
-    hTeleportDoor = hRefFleeTo = 0;
-    busehorse = false;
-    bCombatMode = true;
+    AvoidIterator(const AvoidIterator& other) : pointer(other.pointer) {}
+    ~AvoidIterator() {}
+    bool operator!=(const AvoidIterator& other) const { return pointer != other.pointer; }
+    void Erase(AvoidRefs& refs) {
+        unsigned* data = static_cast<unsigned*>(refs.data);
+        unsigned index = static_cast<unsigned>(pointer - data);
+        if (refs.size == 1) {
+            if (data)
+                refs.size = 0;
+        } else {
+            unsigned remaining = refs.size - index - 1;
+            refs.MoveItems(data, index, index + 1, remaining, sizeof(unsigned));
+            --refs.size;
+        }
+        pointer = !refs.size ? 0 : static_cast<unsigned*>(refs.data) + index;
+    }
+    unsigned* pointer;
+};
+
+class FleePackage {
+public:
+    BSPathingAvoidNodeArray* CreateAvoidNodeArray();
+
+    char pad[0x40];
+    PackageTarget* pTarget;
+    char pad48[0xc8 - 0x48];
+    AvoidRefs AvoidRefsA;
+};
+
+struct AvoidVisitor {
+    BSPathingAvoidNodeArray** ppavoidNodeArray;
+    float* pfavoidNodeRadius;
+    AvoidVisitor(BSPathingAvoidNodeArray** a, float* r) : ppavoidNodeArray(a), pfavoidNodeRadius(r) {}
+};
+enum VisitAction { Stop, Continue };
+extern VisitAction FleePackage_lambda_9205c370_operator_call(AvoidVisitor* visitor, unsigned* handle, bool* remove) throw();
+
+// src: PC_PDB_2019 0x140f55350
+BSPathingAvoidNodeArray* FleePackage::CreateAvoidNodeArray()
+{
+    BSPathingAvoidNodeArray* pavoidNodeArray = new BSPathingAvoidNodeArray;
+    float favoidNodeRadius;
+    if (pTarget) {
+        favoidNodeRadius = (float)pTarget->GetTargValue();
+        if (!(favoidNodeRadius > 256.0f))
+            favoidNodeRadius = 256.0f;
+    } else {
+        favoidNodeRadius = 512.0f;
+    }
+    {
+        AvoidVisitor visitor(&pavoidNodeArray, &favoidNodeRadius);
+        AvoidIterator it(AvoidRefsA, false);
+        VisitAction action = Continue;
+        while (it != AvoidIterator(AvoidRefsA, true) && action == Continue) {
+            bool remove = false;
+            action = FleePackage_lambda_9205c370_operator_call(&visitor, it.pointer, &remove);
+            if (remove) {
+                it.Erase(AvoidRefsA);
+            } else {
+                ++it.pointer;
+            }
+        }
+    }
+    return pavoidNodeArray;
 }
-}   // namespace ns_FleePackage_ctor
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+}   // namespace ns_FleePackage_CreateAvoidNodeArray

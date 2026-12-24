@@ -97,7 +97,7 @@ struct Object
 
 extern int MemoryManager_Instance_uiinitFence;
 extern int BSFixedString_QEmptyString_local_static_guard;
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char BSXFlags_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
@@ -105,7 +105,7 @@ extern unsigned char BSXFlags_TagS[];
 Object* MemoryManager_Allocate(void*, int, int, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_ctor_char(void*, void*);
-void* NiExtraData_ctor_void(Object*);
+void* NiExtraData_ctor(Object*);
 void* NiExtraData_SetName(Object*, void*);
 void* atexit_atonexit(void (*)());
 void atexit_BSFixedString_QEmptyString_empty();
@@ -120,7 +120,7 @@ Object* BSXFlags_CreateObject()
     Object* value6;
     if (result2 != 0)
     {
-        NiExtraData_ctor_void(result2);
+        NiExtraData_ctor(result2);
         result2->m0 = BSXFlags_vftable;
         result2->m18 = 0;
         NiExtraData_SetName(result2, BSXFlags_TagS);
@@ -133,7 +133,7 @@ Object* BSXFlags_CreateObject()
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, string_2);
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     NiExtraData_SetName(value6, BSFixedString_QEmptyString_empty);
@@ -142,7 +142,7 @@ Object* BSXFlags_CreateObject()
 }   // namespace ns_BSXFlags_CreateObject
 
 // @f4 0x141cade40
-namespace ns_BSXFlags_ctor_void {
+namespace ns_BSXFlags_ctor {
 struct Object;
 
 struct Object
@@ -154,18 +154,18 @@ struct Object
 
 extern char BSXFlags_TagS[];
 extern void* BSXFlags_vftable[];
-void NiExtraData_ctor_void();
+void NiExtraData_ctor();
 void NiExtraData_SetName(Object*, void*);
 
-Object* BSXFlags_ctor_void(Object* apThis)
+Object* BSXFlags_ctor(Object* apThis)
 {
-	NiExtraData_ctor_void();
+	NiExtraData_ctor();
 	apThis->u18 = 0;
 	apThis->pVtable = BSXFlags_vftable;
 	NiExtraData_SetName(apThis, BSXFlags_TagS);
 	return apThis;
 }
-}   // namespace ns_BSXFlags_ctor_void
+}   // namespace ns_BSXFlags_ctor
 
 // @f4 0x141cade80
 namespace ns_BSXFlags_ctor_int {
@@ -180,12 +180,12 @@ struct Object
 
 extern char BSXFlags_TagS[];
 extern void* BSXFlags_vftable[];
-void NiExtraData_ctor_void();
+void NiExtraData_ctor();
 void NiExtraData_SetName(Object*, void*);
 
 Object* BSXFlags_ctor_int(Object* apThis, unsigned int auiArg1)
 {
-	NiExtraData_ctor_void();
+	NiExtraData_ctor();
 	apThis->pVtable = BSXFlags_vftable;
 	apThis->u18 = (unsigned int)auiArg1;
 	NiExtraData_SetName(apThis, BSXFlags_TagS);
@@ -243,11 +243,11 @@ struct Object
 };
 
 extern void* NiIntegerExtraData_vftable[];
-void NiExtraData_ctor_void();
+void NiExtraData_ctor();
 
 Object* NiIntegerExtraData_ctor(Object* apThis, unsigned int auiArg1)
 {
-	NiExtraData_ctor_void();
+	NiExtraData_ctor();
 	apThis->u18 = (unsigned int)auiArg1;
 	apThis->pVtable = NiIntegerExtraData_vftable;
 	return apThis;

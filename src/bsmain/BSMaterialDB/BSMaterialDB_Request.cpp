@@ -4,7 +4,7 @@
 #include <string.h>
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);   // Windows API
-extern char BSResource_REntryCache_deadbeef_15[];   // the cache's empty-slot marker object
+extern char BSResource_REntryCache_deadbeef_BSShaderData[];   // the cache's empty-slot marker object
 
 // Layouts: PC_PDB_2019 class facts (credit mathisto), names and offsets as the PDB gives them.
 
@@ -168,7 +168,7 @@ namespace BSResource {
         Entry<S, C>** Search(const ID& arID, Entry<S, C>* const apTombstone) const;   // src: map (exe symbol name); parameter names src: reasoned
         Entry<S, C>* Create(const ID& arID);   // src: map (exe symbol name); parameter name src: reasoned
         void RemoveTombstones();   // src: map (exe symbol name)
-        static Entry<S, C>* QTombstone() { return reinterpret_cast<Entry<S, C>*>(&BSResource_REntryCache_deadbeef_15); }   // src: reasoned (the empty-slot marker); Q14: marker object read by its address
+        static Entry<S, C>* QTombstone() { return reinterpret_cast<Entry<S, C>*>(&BSResource_REntryCache_deadbeef_BSShaderData); }   // src: reasoned (the empty-slot marker); Q14: marker object read by its address
         static void InsertEntry(Entry<S, C>** appTable, unsigned int auiMask, Entry<S, C>* apEntry)   // src: reasoned (open-address insert, step i*5+1)
         {
             unsigned int uiIndex = apEntry->NameID.uiFile & auiMask;
@@ -372,7 +372,7 @@ namespace BSResource {
     };
 }
 
-extern BSResource::EntryDB<BSMaterialDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_16;   // the material database instance
+extern BSResource::EntryDB<BSMaterialDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;   // the material database instance
 
 namespace BSResource {
     template <class E, class DB>
@@ -386,7 +386,7 @@ namespace BSResource {
             if (apRhs != pOldEntry) {
                 pEntry = apRhs;
                 if (pOldEntry) {
-                    DB* pDB = BSTSingletonSDMBase_pinstanceS_16;   // src: reasoned (database instance)
+                    DB* pDB = BSTSingletonSDMBase_pinstanceS_BSMaterialDB;   // src: reasoned (database instance)
                     if (EntryDBBaseUtil::ReleaseEntryAction(pOldEntry))
                         pDB->ReleaseQueue.Push(pOldEntry, 31);
                 }
@@ -397,7 +397,7 @@ namespace BSResource {
         {
             E* pOldEntry = pEntry;   // src: reasoned
             if (pOldEntry) {
-                DB* pDB = BSTSingletonSDMBase_pinstanceS_16;   // src: reasoned (database instance)
+                DB* pDB = BSTSingletonSDMBase_pinstanceS_BSMaterialDB;   // src: reasoned (database instance)
                 if (EntryDBBaseUtil::ReleaseEntryAction(pOldEntry))
                     pDB->ReleaseQueue.Push(pOldEntry, 31);
             }
@@ -418,7 +418,7 @@ namespace BSResource {
 
 extern unsigned int BSMaterialDB_MaterialIDBGEM_uiExt;   // the effect material file extension id
 extern void (*BSResource_IEntryDB_QRequestQueuedCB_instance)();   // an imported function, called when the request is pending
-void BSResource_REntryCache_NoOpFunctor_BSMaterialDB(const BSResource::EntryDBBase<BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits> > >::EntryType& arEntry);   // the cache entry init callback
+void BSResource_REntryCache_NoOpFunctor_BSShaderData(const BSResource::EntryDBBase<BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits> > >::EntryType& arEntry);   // the cache entry init callback
 
 namespace BSResource {
     typedef EntryDBBase<EntryDBTraits<BSMaterialDB::DBTraits, EntryDB<BSMaterialDB::DBTraits> > > MaterialDBBase;   // src: reasoned (short name for the material database base)
@@ -450,7 +450,7 @@ namespace BSResource {
         ErrorCode result = ErrorCode(1);   // src: reasoned (result)
         EntryType* pEntry;   // src: reasoned
         if (abCreateIfNotExist) {
-            pEntry = ECache.Acquire(arNameID, BSResource_REntryCache_NoOpFunctor_BSMaterialDB);
+            pEntry = ECache.Acquire(arNameID, BSResource_REntryCache_NoOpFunctor_BSShaderData);
         } else {
             pEntry = ECache.AcquireIfExist(arNameID);
             if (!pEntry) {
@@ -492,6 +492,6 @@ namespace BSMaterialDB {
         BSResource::ID srcID(ctx.pName);
         DBTraits::ArgsType args;
         args.IsEffectMaterial = srcID.uiExt == BSMaterialDB_MaterialIDBGEM_uiExt;
-        return BSTSingletonSDMBase_pinstanceS_16->Request(srcID, arResult, aAllowSearch, aPriority, args);
+        return BSTSingletonSDMBase_pinstanceS_BSMaterialDB->Request(srcID, arResult, aAllowSearch, aPriority, args);
     }
 }

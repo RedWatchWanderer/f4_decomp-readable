@@ -193,14 +193,14 @@ class TESDataHandler;
 extern bool TESDataHandler_IsFormIDCreated(TESDataHandler *, unsigned);
 extern void TESObjectREFR_DetachFromParentRef3D(TESObjectREFR *);
 extern void TESObjectREFR_DetachAllChildRef3D(TESObjectREFR *);
-extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern unsigned iExtraChangeFlags[];
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 static inline bool TestFlag(unsigned short flags, unsigned bit) { return (flags >> bit) & 1; }
 struct MemoryContext {
     unsigned previous;
-    MemoryContext(unsigned value) : previous(etMemContextS_2) { etMemContextS_2 = value; }
-    ~MemoryContext() { etMemContextS_2 = previous; }
+    MemoryContext(unsigned value) : previous(etMemContextS) { etMemContextS = value; }
+    ~MemoryContext() { etMemContextS = previous; }
 };
 
 enum ExtraType {
@@ -347,7 +347,7 @@ void ExtraDataList::Revert(BGSLoadFormBuffer *apLoadGameBuffer) {
                 RemoveExtra(kWorkshop);
             }
         }
-        created = TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_17, ref->iFormID);
+        created = TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, ref->iFormID);
         if (created && TestFlag(ref->sInGameFormFlags, 2)) {
             TESObjectREFR_DetachFromParentRef3D(ref);
             TESObjectREFR_DetachAllChildRef3D(ref);

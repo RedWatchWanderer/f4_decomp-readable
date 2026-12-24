@@ -7,7 +7,7 @@
 #include <new>
 
 // @f4 0x140722760
-namespace ns_TESDialoguePackageData_ctor_void {
+namespace ns_TESDialoguePackageData_ctor_PackageDataDialogue {
 struct Object
 {
 	void** pVtable;
@@ -24,7 +24,7 @@ struct Object
 };
 extern void* TESDialoguePackageData_vftable[];
 
-Object* TESDialoguePackageData_ctor_void(Object* apThis)
+Object* TESDialoguePackageData_ctor_PackageDataDialogue(Object* apThis)
 {
 	apThis->u8 = 0x42c80000;
 	apThis->pVtable = TESDialoguePackageData_vftable;
@@ -36,7 +36,7 @@ Object* TESDialoguePackageData_ctor_void(Object* apThis)
 	apThis->u24 = 0;
 	return apThis;
 }
-}   // namespace ns_TESDialoguePackageData_ctor_void
+}   // namespace ns_TESDialoguePackageData_ctor_PackageDataDialogue
 
 // @f4 0x1407227a0
 namespace ns_TESDialoguePackageData_ctor_PACK_DIALOGUE_DATA {
@@ -165,7 +165,7 @@ extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char TESPackageData_RTTI_Type_Descriptor[];
 extern unsigned char TESDialoguePackageData_RTTI_Type_Descriptor[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void* PackageLocation_ctor_void(void*);
+void* PackageLocation_ctor(void*);
 void* PackageLocation_Copy(void*, void*, int);
 void* MemoryManager_Allocate(void*, int, int, int);
 void* MemoryManager_UpdateInitState(void*, void*);
@@ -196,7 +196,7 @@ void TESDialoguePackageData_Copy(Object2* apArg1, void* apArg2)
             void* value7 = 0;
             if (result4 != 0)
             {
-                void* result5 = PackageLocation_ctor_void(result4);
+                void* result5 = PackageLocation_ctor(result4);
                 value7 = result5;
             }
             apArg1->m18 = (Object3*)value7;

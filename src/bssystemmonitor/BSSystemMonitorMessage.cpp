@@ -920,7 +920,7 @@ void BSSystemMonitorMessagePageFault::DoEndianConvert()
 // @f4 0x14292b7d0
 namespace ns_Swap {
 // Swaps two bytes.
-void Swap_char_char(uint8_t* a, uint8_t* b)
+void Swap(uint8_t* a, uint8_t* b)
 {
     uint8_t t = *a;
     *a = *b;
@@ -930,13 +930,13 @@ void Swap_char_char(uint8_t* a, uint8_t* b)
 
 // @f4 0x14292b7f0
 namespace ns_Swap32 {
-inline void swapByte(char& a,char& b){char hi=b;char lo=a;a=hi;b=lo;} void Swap32_char(char* p){swapByte(p[0],p[3]);swapByte(p[1],p[2]);}
+inline void swapByte(char& a,char& b){char hi=b;char lo=a;a=hi;b=lo;} void Swap32(char* p){swapByte(p[0],p[3]);swapByte(p[1],p[2]);}
 }   // namespace ns_Swap32
 
 // @f4 0x14292b820
 namespace ns_Swap64 {
 // Reverses the eight bytes of the buffer in place.
-void Swap64_char(uint8_t* a)
+void Swap64(uint8_t* a)
 {
     std::swap(a[0], a[7]);
     std::swap(a[1], a[6]);

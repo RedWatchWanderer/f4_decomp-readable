@@ -32,7 +32,7 @@ struct Object
     unsigned char m40;
 };
 
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 extern int MemoryManager_Instance_uiinitFence;
@@ -67,7 +67,7 @@ int BSProceduralGeometry_Geometry_Clear(Object* apArg1)
     apArg1->m20 = 0;
     apArg1->m28 = 0;
     apArg1->m0 = 0;
-    apArg1->m30 = NiPoint3_ZERO_2;
+    apArg1->m30 = NiPoint3_ZERO;
     apArg1->m34 = NiPoint3_ZERO_y;
     (&apArg1->m38)[0] = NiPoint3_ZERO_z;
     apArg1->m3c = 0;
@@ -228,7 +228,7 @@ uint64_t BSProceduralGeometry_Lightning_GenerationParams_LoadBinary(uint64_t arg
 }   // namespace ns_BSProceduralGeometry_Lightning_GenerationParams_LoadBinary
 
 // @f4 0x141cdabb0
-namespace ns_BSProceduralGeometry_Lightning_operator_eq_BSProceduralGeometry {
+namespace ns_BSProceduralGeometry_Lightning_operator_eq_GenerationParams {
 struct Arg1;
 struct Object;
 
@@ -246,7 +246,7 @@ struct Object
 	unsigned short u4;
 };
 
-unsigned char BSProceduralGeometry_Lightning_operator_eq_BSProceduralGeometry(Object* apThis, Arg1* apArg1)
+unsigned char BSProceduralGeometry_Lightning_operator_eq_GenerationParams(Object* apThis, Arg1* apArg1)
 {
 	if (apThis->u0 == (unsigned short)apArg1->u0)
 	{
@@ -261,7 +261,7 @@ unsigned char BSProceduralGeometry_Lightning_operator_eq_BSProceduralGeometry(Ob
 	}
 	return 0;
 }
-}   // namespace ns_BSProceduralGeometry_Lightning_operator_eq_BSProceduralGeometry
+}   // namespace ns_BSProceduralGeometry_Lightning_operator_eq_GenerationParams
 
 // @f4 0x141cdabe0
 namespace ns_BSProceduralGeometry_Lightning_ProcessParams_SaveBinary {
@@ -496,9 +496,9 @@ public:
   T *data;
   TPtrAllocation() : data(0) {}
 };
-extern TPtrAllocation<NiPoint3> NiGeometryData_AllocateVertices_u_int_u_int_bool(unsigned, unsigned, bool);
-extern TPtrAllocation<NiPoint2> NiGeometryData_AllocateTextures_u_int_u_int_bool(unsigned, unsigned, bool);
-extern TPtrAllocation<NiColorA> NiGeometryData_AllocateColors_u_int_u_int_bool(unsigned, unsigned, bool);
+extern TPtrAllocation<NiPoint3> NiGeometryData_AllocateVertices_bool(unsigned, unsigned, bool);
+extern TPtrAllocation<NiPoint2> NiGeometryData_AllocateTextures_bool(unsigned, unsigned, bool);
+extern TPtrAllocation<NiColorA> NiGeometryData_AllocateColors_bool(unsigned, unsigned, bool);
 extern void NiGeometryData_DeallocateVertices(TPtrAllocation<NiPoint3> &);
 extern void NiGeometryData_DeallocateTextures(TPtrAllocation<NiPoint2> &);
 extern void NiGeometryData_DeallocateColors(TPtrAllocation<NiColorA> &);
@@ -567,17 +567,17 @@ bool CreateInstance(const GenerationParams &arParams, Instance &arInstance) {
     numVertices += branch.vertices();
     numTriangles += branch.triangles();
   }
-  TPtrAllocation<NiPoint3> vertAlloc = NiGeometryData_AllocateVertices_u_int_u_int_bool(numVertices, 4, false);
-  TPtrAllocation<NiPoint2> textAlloc = NiGeometryData_AllocateTextures_u_int_u_int_bool(numVertices, 4, false);
-  TPtrAllocation<NiColorA> colorAlloc = NiGeometryData_AllocateColors_u_int_u_int_bool(numVertices, 4, false);
+  TPtrAllocation<NiPoint3> vertAlloc = NiGeometryData_AllocateVertices_bool(numVertices, 4, false);
+  TPtrAllocation<NiPoint2> textAlloc = NiGeometryData_AllocateTextures_bool(numVertices, 4, false);
+  TPtrAllocation<NiColorA> colorAlloc = NiGeometryData_AllocateColors_bool(numVertices, 4, false);
   if (!vertAlloc.data || !textAlloc.data || !colorAlloc.data) {
     MemoryManager_CompactCompactingStore(&MemoryManager::Instance());
     if (!vertAlloc.data)
-      vertAlloc = NiGeometryData_AllocateVertices_u_int_u_int_bool(numVertices, 4, false);
+      vertAlloc = NiGeometryData_AllocateVertices_bool(numVertices, 4, false);
     if (!textAlloc.data)
-      textAlloc = NiGeometryData_AllocateTextures_u_int_u_int_bool(numVertices, 4, false);
+      textAlloc = NiGeometryData_AllocateTextures_bool(numVertices, 4, false);
     if (!colorAlloc.data)
-      colorAlloc = NiGeometryData_AllocateColors_u_int_u_int_bool(numVertices, 4, false);
+      colorAlloc = NiGeometryData_AllocateColors_bool(numVertices, 4, false);
   }
   if (!vertAlloc.data || !textAlloc.data || !colorAlloc.data) {
     NiGeometryData_DeallocateVertices(vertAlloc);
@@ -836,7 +836,7 @@ struct Functor {
 };
 
 extern "C" uint32_t BSTArrayBase_AddUninitialized(BSTArrayBase* array, void* functor, uint32_t capacity, uint32_t elementSize);
-extern "C" uint32_t BSRandom_UnsignedInt_u_int_u_int(uint32_t difference, uint32_t total);
+extern "C" uint32_t BSRandom_UnsignedInt_uint_2(uint32_t difference, uint32_t total);
 extern "C" uint16_t BSProceduralGeometry_Lightning_GetBranchSubdivisions(uint16_t value);
 extern "C" void BSProceduralGeometry_Lightning_CreateBranches(Array* array, uint32_t index, uint16_t arg3, uint16_t arg4,
                               uint16_t arg5, uint16_t arg6);
@@ -861,7 +861,7 @@ void BSProceduralGeometry_Lightning_CreateBranches(Array* array, uint32_t index,
     uint32_t difference = arg3 > arg4 ? (uint32_t)(arg3 - arg4) : 0;
     uint32_t high = (uint32_t)arg4 + 1;
     uint32_t total = (uint32_t)arg3 + high;
-    uint16_t n = (uint16_t)BSRandom_UnsignedInt_u_int_u_int(difference, total);
+    uint16_t n = (uint16_t)BSRandom_UnsignedInt_uint_2(difference, total);
     entry->fourth = n;
     entry->third = arg5;
     entry->fifth = arg6;
@@ -884,7 +884,7 @@ void BSProceduralGeometry_Lightning_CreateBranches(Array* array, uint32_t index,
 }   // namespace ns_BSProceduralGeometry_Lightning_CreateBranches
 
 // @f4 0x141cdca70
-namespace ns_lambda_05a7882d_operator_call {
+namespace ns_BSProceduralGeometry_lambda_05a7882d_operator_call {
 struct Item;
 
 // Manager singleton with an item registry at 0x200.
@@ -894,47 +894,47 @@ struct ItemManager
     uint8_t registry[0x8];  // 0x200
 };
 
-extern ItemManager* BSTSingletonSDMBase_pinstanceS_23;
+extern ItemManager* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
-void BSResource_Streamer_RescheduleEntry_TES_2(void* registry, Item* item, uint32_t id);
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* registry, Item* item, uint32_t id);
 
 // Visitor: registers each present item under the visitor's id; never stops the walk.
-bool lambda_05a7882d_operator_call(const uint32_t* id, Item* const* itemSlot)
+bool BSProceduralGeometry_lambda_05a7882d_operator_call(const uint32_t* id, Item* const* itemSlot)
 {
     Item* item = *itemSlot;
     if (item)
-        BSResource_Streamer_RescheduleEntry_TES_2(BSTSingletonSDMBase_pinstanceS_23->registry, item, *id);
+        BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB->registry, item, *id);
     return false;
 }
-}   // namespace ns_lambda_05a7882d_operator_call
+}   // namespace ns_BSProceduralGeometry_lambda_05a7882d_operator_call
 
 // @f4 0x141cdcb00
-namespace ns_lambda_7afe24af_operator_call {
+namespace ns_BSProceduralGeometry_lambda_7afe24af_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_7afe24af_operator_call(void*, void** handle)
+bool BSProceduralGeometry_lambda_7afe24af_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_lambda_7afe24af_operator_call
+}   // namespace ns_BSProceduralGeometry_lambda_7afe24af_operator_call
 
 // @f4 0x141cdcb20
-namespace ns_lambda_7afe24af_helper_func_cdecl {
+namespace ns_BSProceduralGeometry_lambda_7afe24af_helper_func_cdecl {
 // The engine-wide object the registration is sent to.
-extern void* BSTSingletonSDMBase_pinstanceS_23;
+extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* registry, void* item);
 
 // Registers the caller's object with the engine-wide registry and reports success.
-bool lambda_7afe24af_helper_func_cdecl(void* item)
+bool BSProceduralGeometry_lambda_7afe24af_helper_func_cdecl(void* item)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, item);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, item);
     return true;
 }
-}   // namespace ns_lambda_7afe24af_helper_func_cdecl
+}   // namespace ns_BSProceduralGeometry_lambda_7afe24af_helper_func_cdecl
 
 // @f4 0x141cdcb90
 namespace ns_BSTArray_CopyTo_BSProceduralGeometry {
@@ -1014,7 +1014,7 @@ bool BSTArray<BSProceduralGeometry::Lightning::Instance::BranchInfo, BSTArrayHea
 }   // namespace ns_BSTArray_CopyTo_BSProceduralGeometry
 
 // @f4 0x141cdcf20
-namespace ns_BSTArray_Add_BSProceduralGeometry_Lightning_Instance_BranchInfo {
+namespace ns_BSTArray_Add_BSProceduralGeometry_Lightning_Instance_BSProceduralGeometry {
 // BSProceduralGeometry::Lightning::Instance::BranchInfo
 struct BSProceduralGeometry_Lightning_Instance_BranchInfo {
     uint32_t value0;
@@ -1038,10 +1038,10 @@ uint32_t BSProceduralGeometry_Lightning_Instance_BranchInfoArray::Add(const BSPr
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSProceduralGeometry_Lightning_Instance_BranchInfo
+}   // namespace ns_BSTArray_Add_BSProceduralGeometry_Lightning_Instance_BSProceduralGeometry
 
 // @f4 0x141cdcfa0
-namespace ns_BSTArray_Add_BSProceduralGeometry {
+namespace ns_BSTArray_Add_BSProceduralGeometry_Lightning_Instance_BSProceduralGeometry_2 {
 // BSProceduralGeometry::Lightning::Instance::BranchInfo  src: modding community (Buffout 4 PDB, name); layout src: reasoned (from the default constructor)
 struct BranchInfo {
     BranchInfo() : parent(-1), first(0), count(0) {}
@@ -1067,7 +1067,7 @@ uint32_t BranchInfoArray::Add()
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSProceduralGeometry
+}   // namespace ns_BSTArray_Add_BSProceduralGeometry_Lightning_Instance_BSProceduralGeometry_2
 
 // @f4 0x141cdd000
 namespace ns_BSTArray_AddUninitialized_BSProceduralGeometry {
@@ -1439,18 +1439,18 @@ public:
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
-extern void* fBendableSplineSagPct_2;
+extern void* fBendableSplineSagPct;
 extern unsigned char SettingT_INISettingCollection_vftable[];
 void SettingT_INISettingCollection_InitCollection();
 void Setting_dtor(void* apSetting);
 
-// src: STRING "fBendableSplineSagPct:General" (the key of the setting at fBendableSplineSagPct_2)
+// src: STRING "fBendableSplineSagPct:General" (the key of the setting at fBendableSplineSagPct)
 void DestroyINISetting_fBendableSplineSagPct_General()
 {
-	fBendableSplineSagPct_2 = SettingT_INISettingCollection_vftable;
+	fBendableSplineSagPct = SettingT_INISettingCollection_vftable;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fBendableSplineSagPct_2));
-	Setting_dtor(&fBendableSplineSagPct_2);
+	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fBendableSplineSagPct));
+	Setting_dtor(&fBendableSplineSagPct);
 }
 }   // namespace ns_atexit_fBendableSplineSagPct
 

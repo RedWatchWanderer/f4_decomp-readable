@@ -11,12 +11,12 @@ enum MEM_CONTEXT {
     MEM_CONTEXT_WORLD = 0x67
 };
 
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 extern "C" {
 __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 
-extern TESWorldSpace* pLastLoadedWorld_2;
+extern TESWorldSpace* pLastLoadedWorld;
 extern IOManager* pIOManager_2;
 
 void TESForm_InitializeDataAllComponents(TESForm* apForm);
@@ -27,12 +27,12 @@ TESFile* TESForm_GetFile(TESForm* apForm, int aiIndex);
 
 struct AutoMemContext {
     AutoMemContext(MEM_CONTEXT eNewContext) {
-        m_eOldContext = etMemContextS_2;
-        etMemContextS_2 = eNewContext;
+        m_eOldContext = etMemContextS;
+        etMemContextS = eNewContext;
     }
 
     ~AutoMemContext() {
-        etMemContextS_2 = m_eOldContext;
+        etMemContextS = m_eOldContext;
     }
 
     MEM_CONTEXT m_eOldContext;
@@ -199,7 +199,7 @@ TESObjectCELL* TESWorldSpace::LoadCell(int aiInX, int aiInY) {
     int32_t iX = static_cast<int16_t>(aiInX);
     uint32_t uiKey = (static_cast<uint32_t>(iX) << 16) | static_cast<uint16_t>(aiInY);
     TESObjectCELL* pCell = GetCellFromKey(uiKey);
-    pLastLoadedWorld_2 = this;
+    pLastLoadedWorld = this;
 
     if (pCell != NULL && pCell->GetHasTempData()) {
         return pCell;

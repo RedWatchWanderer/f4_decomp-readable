@@ -241,12 +241,12 @@ public:
 };
 
 // Movie clip names.  src: reasoned (strings in the executable)
-extern const char string_601[];  // "RolloverName_tf"
-extern const char string_594[];  // "ButtonHintBar_mc"
-extern const char string_572[];  // "LegendaryIcon_mc"
-extern const char string_602[];  // "TaggedForSearchIcon_mc"
-extern const char string_603[];  // "ActivateButton"
-extern const char string_604[];  // "PlayHolotapeButton"
+extern const char str_RolloverName_tf[];  // "RolloverName_tf"
+extern const char str_ButtonHintBar_mc[];  // "ButtonHintBar_mc"
+extern const char str_LegendaryIcon_mc[];  // "LegendaryIcon_mc"
+extern const char str_TaggedForSearchIcon_mc[];  // "TaggedForSearchIcon_mc"
+extern const char str_ActivateButton[];  // "ActivateButton"
+extern const char str_PlayHolotapeButton[];  // "PlayHolotapeButton"
 
 // The HUD's name and buttons for what the crosshair is on.  src: PC_PDB_2019 (class name); layout src: reasoned
 // (the constructor)
@@ -276,12 +276,12 @@ public:
 // src: PC_PDB_2019 0x140ab1500
 HUDRollover::HUDRollover(const Scaleform::GFx::Value& arFlashObject, const char* apMemberName)
     : HUDComponentBase(arFlashObject, apMemberName, nsHUDModes_QActivatePromptModesA()),
-      RolloverName_tf(*GetChildElement(this, GFxValue(), string_601)),
-      ButtonHintbar_mc(*GetChildElement(this, GFxValue(), string_594)),
-      LegendaryIcon_mc(*GetChildElement(this, GFxValue(), string_572)),
-      TaggedForSearchIcon_mc(*GetChildElement(this, GFxValue(), string_602)),
-      ActivateButton(*GetChildElement(this, GFxValue(), string_603)),
-      SecondaryButton(*GetChildElement(this, GFxValue(), string_604))
+      RolloverName_tf(*GetChildElement(this, GFxValue(), str_RolloverName_tf)),
+      ButtonHintbar_mc(*GetChildElement(this, GFxValue(), str_ButtonHintBar_mc)),
+      LegendaryIcon_mc(*GetChildElement(this, GFxValue(), str_LegendaryIcon_mc)),
+      TaggedForSearchIcon_mc(*GetChildElement(this, GFxValue(), str_TaggedForSearchIcon_mc)),
+      ActivateButton(*GetChildElement(this, GFxValue(), str_ActivateButton)),
+      SecondaryButton(*GetChildElement(this, GFxValue(), str_PlayHolotapeButton))
 {
     BSGFxShaderFXTarget& nameText = RolloverName_tf;
     shaderFXObjects.Add(&nameText);
@@ -435,7 +435,7 @@ void HUDRollover::UpdateDisplayObject()
 }   // namespace ns_HUDRollover_UpdateDisplayObject
 
 // @f4 0x140ab3230
-namespace ns_BSTGlobalEvent_EventSource_ctor_HUDRollover {
+namespace ns_BSTGlobalEvent_EventSource_ctor_HUDRolloverStateEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(void* manager, void* source);
@@ -460,7 +460,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDRolloverStateEvent> >* BSTSingletonSDMBase_pinstanceS_235;
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDRolloverStateEvent> >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDRolloverStateEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -502,17 +502,17 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_235 = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDRolloverStateEvent> >*>(this);
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDRolloverStateEvent = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDRolloverStateEvent> >*>(this);
 }
 
 // src: RTTI (vtable)
 BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDRolloverStateEvent> >::EventSource(void* manager) {
     BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(manager, this);
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ctor_HUDRollover
+}   // namespace ns_BSTGlobalEvent_EventSource_ctor_HUDRolloverStateEvent
 
 // @f4 0x140ab32e0
-namespace ns_BSTGlobalEvent_EventSource_ctor_HUDRollover_2 {
+namespace ns_BSTGlobalEvent_EventSource_ctor_MultiActivateUseRolloverEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(void* manager, void* source);
@@ -537,7 +537,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<MultiActivateUseRolloverEvent> >* BSTSingletonSDMBase_pinstanceS_237;
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<MultiActivateUseRolloverEvent> >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_MultiActivateUseRolloverEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -579,14 +579,14 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_237 = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<MultiActivateUseRolloverEvent> >*>(this);
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_MultiActivateUseRolloverEvent = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<MultiActivateUseRolloverEvent> >*>(this);
 }
 
 // src: RTTI (vtable)
 BSTGlobalEvent::EventSource<BSTValueRequestEvent<MultiActivateUseRolloverEvent> >::EventSource(void* manager) {
     BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(manager, this);
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ctor_HUDRollover_2
+}   // namespace ns_BSTGlobalEvent_EventSource_ctor_MultiActivateUseRolloverEvent
 
 // @f4 0x140ab3390
 namespace ns_BSTGlobalEvent_EventSource_HUDRolloverStateEvent_ctor {
@@ -613,7 +613,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<HUDRolloverStateEvent>* BSTSingletonSDMBase_pinstanceS_234;
+extern BSTGlobalEvent::EventSource<HUDRolloverStateEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_HUDRolloverStateEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -655,7 +655,7 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_234 = static_cast<BSTGlobalEvent::EventSource<HUDRolloverStateEvent>*>(this);
+    BSTSingletonSDMBase_pinstanceS_EventSource_HUDRolloverStateEvent = static_cast<BSTGlobalEvent::EventSource<HUDRolloverStateEvent>*>(this);
 }
 
 // src: RTTI (vtable)
@@ -689,7 +689,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<MultiActivateUseRolloverEvent>* BSTSingletonSDMBase_pinstanceS_236;
+extern BSTGlobalEvent::EventSource<MultiActivateUseRolloverEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_MultiActivateUseRolloverEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -731,7 +731,7 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_236 = static_cast<BSTGlobalEvent::EventSource<MultiActivateUseRolloverEvent>*>(this);
+    BSTSingletonSDMBase_pinstanceS_EventSource_MultiActivateUseRolloverEvent = static_cast<BSTGlobalEvent::EventSource<MultiActivateUseRolloverEvent>*>(this);
 }
 
 // src: RTTI (vtable)
@@ -812,25 +812,25 @@ public:
     BSFixedString(const BSFixedString& other);
     ~BSFixedString();
 
-    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign_BSFixedString(other); }
+    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign(other); }
 
     // BSFixedString::operator=(BSFixedString&)  // src: modding community (Buffout 4 PDB)
-    BSFixedString& BSFixedString_operator_assign_BSFixedString(const BSFixedString& other);
+    BSFixedString& BSFixedString_operator_assign(const BSFixedString& other);
 
     void* data;
 };
 // A case-sensitive shared string.  src: modding community (Buffout 4 PDB)
 class BSFixedStringCS {
 public:
-    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_BSFixedString(other); }
+    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_2(other); }
     ~BSFixedStringCS() { BSFixedStringCS_dtor(); }
-    BSFixedStringCS& operator=(BSFixedStringCS& other) { return BSFixedStringCS_operator_assign_BSFixedString(other); }
+    BSFixedStringCS& operator=(BSFixedStringCS& other) { return BSFixedStringCS_operator_assign(other); }
 
     // BSFixedStringCS::operator=(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    BSFixedStringCS& BSFixedStringCS_operator_assign_BSFixedString(BSFixedStringCS& other);
+    BSFixedStringCS& BSFixedStringCS_operator_assign(BSFixedStringCS& other);
 
     // BSFixedStringCS::BSFixedStringCS(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    void BSFixedStringCS_ctor_BSFixedString(BSFixedStringCS& other);
+    void BSFixedStringCS_ctor_2(BSFixedStringCS& other);
     // BSFixedStringCS::~BSFixedStringCS  // src: modding community (Buffout 4 PDB)
     void BSFixedStringCS_dtor();
 
@@ -883,7 +883,7 @@ public:
 }
 
 // The global source of HUDRolloverStateEvent, when it exists.  src: reasoned
-extern BSTGlobalEvent::EventSource<HUDRolloverStateEvent>* BSTSingletonSDMBase_pinstanceS_234;
+extern BSTGlobalEvent::EventSource<HUDRolloverStateEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_HUDRolloverStateEvent;
 
 // Receives a value event and keeps the latest value.  src: RTTI
 template <class Event>
@@ -905,8 +905,8 @@ public:
 template <>
 BSTValueEventSink<HUDRolloverStateEvent>::~BSTValueEventSink()
 {
-    if (BSTSingletonSDMBase_pinstanceS_234) {
-        BSTSingletonSDMBase_pinstanceS_234->source.UnregisterSink(this);
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_HUDRolloverStateEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_HUDRolloverStateEvent->source.UnregisterSink(this);
     }
 }
 }   // namespace ns_BSTValueEventSink_HUDRolloverStateEvent_dtor

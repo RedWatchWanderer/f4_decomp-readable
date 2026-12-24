@@ -1452,39 +1452,39 @@ int IsWhitespaceCharacter(int c)
 
 // @f4 0x14244c230
 namespace ns_XmlGetUtf8InternalEncoding {
-extern char internal_utf8_encoding_2;
+extern char internal_utf8_encoding;
 
 class BGSProcedureRangeExecState
 {
 public:
-    const void* XmlGetUtf8InternalEncoding_2() const;
+    const void* XmlGetUtf8InternalEncoding() const;
 };
 
-const void* BGSProcedureRangeExecState::XmlGetUtf8InternalEncoding_2() const
+const void* BGSProcedureRangeExecState::XmlGetUtf8InternalEncoding() const
 {
-    return &internal_utf8_encoding_2;
+    return &internal_utf8_encoding;
 }
 }   // namespace ns_XmlGetUtf8InternalEncoding
 
 // @f4 0x14244c240
 namespace ns_XmlGetUtf16InternalEncoding {
-extern char internal_little2_encoding_2;
+extern char internal_little2_encoding;
 
 class BGSProcedureRangeExecState
 {
 public:
-    const void* XmlGetUtf16InternalEncoding_2() const;
+    const void* XmlGetUtf16InternalEncoding() const;
 };
 
-const void* BGSProcedureRangeExecState::XmlGetUtf16InternalEncoding_2() const
+const void* BGSProcedureRangeExecState::XmlGetUtf16InternalEncoding() const
 {
-    return &internal_little2_encoding_2;
+    return &internal_little2_encoding;
 }
 }   // namespace ns_XmlGetUtf16InternalEncoding
 
 // @f4 0x14244c2b0
 namespace ns_XmlInitEncoding {
-extern "C" int32_t getEncodingIndex_2(void* self);
+extern "C" int32_t getEncodingIndex(void* self);
 extern "C" void initScanProlog();
 extern "C" void initScanContent();
 extern "C" void initUpdatePosition();
@@ -1500,9 +1500,9 @@ struct Target {
     void* field90;
 };
 
-extern "C" int32_t XmlInitEncoding_2(Target* self, void* param_rdx, void* param_r8)
+extern "C" int32_t XmlInitEncoding(Target* self, void* param_rdx, void* param_r8)
 {
-    int32_t result = getEncodingIndex_2(param_r8);
+    int32_t result = getEncodingIndex(param_r8);
     if (result == -1) {
         return 0;
     }
@@ -1523,17 +1523,17 @@ struct XmlEncoding;
 typedef const XmlEncoding* (*FindEncoding)(const XmlEncoding*, const char*, const char*);
 
 const XmlEncoding* findEncoding_2(const XmlEncoding* encoding, const char* name, const char* nameEnd);
-int doParseXmlDecl_2(FindEncoding findEncoding, int isTextDeclaration,
+int doParseXmlDecl(FindEncoding findEncoding, int isTextDeclaration,
                   const XmlEncoding* encoding, const char* begin, const char* end,
                   const char** errorPosition, const char** version, const char** versionEnd,
                   const char** encodingName, const XmlEncoding** declaredEncoding, int* standalone);
 
-int XmlParseXmlDecl_2(int isTextDeclaration, const XmlEncoding* encoding, const char* begin,
+int XmlParseXmlDecl(int isTextDeclaration, const XmlEncoding* encoding, const char* begin,
                   const char* end, const char** errorPosition, const char** version,
                   const char** versionEnd, const char** encodingName,
                   const XmlEncoding** declaredEncoding, int* standalone)
 {
-    return doParseXmlDecl_2(findEncoding_2, isTextDeclaration, encoding, begin, end,
+    return doParseXmlDecl(findEncoding_2, isTextDeclaration, encoding, begin, end,
                          errorPosition, version, versionEnd, encodingName, declaredEncoding,
                          standalone);
 }
@@ -1541,39 +1541,39 @@ int XmlParseXmlDecl_2(int isTextDeclaration, const XmlEncoding* encoding, const 
 
 // @f4 0x14244c460
 namespace ns_XmlGetUtf8InternalEncodingNS {
-extern char internal_utf8_encoding_ns_2;
+extern char internal_utf8_encoding_ns;
 
 class BGSProcedureRangeExecState
 {
 public:
-    const void* XmlGetUtf8InternalEncodingNS_2() const;
+    const void* XmlGetUtf8InternalEncodingNS() const;
 };
 
-const void* BGSProcedureRangeExecState::XmlGetUtf8InternalEncodingNS_2() const
+const void* BGSProcedureRangeExecState::XmlGetUtf8InternalEncodingNS() const
 {
-    return &internal_utf8_encoding_ns_2;
+    return &internal_utf8_encoding_ns;
 }
 }   // namespace ns_XmlGetUtf8InternalEncodingNS
 
 // @f4 0x14244c470
 namespace ns_XmlGetUtf16InternalEncodingNS {
-extern char internal_little2_encoding_ns_2;
+extern char internal_little2_encoding_ns;
 
 class BGSProcedureRangeExecState
 {
 public:
-    const void* XmlGetUtf16InternalEncodingNS_2() const;
+    const void* XmlGetUtf16InternalEncodingNS() const;
 };
 
-const void* BGSProcedureRangeExecState::XmlGetUtf16InternalEncodingNS_2() const
+const void* BGSProcedureRangeExecState::XmlGetUtf16InternalEncodingNS() const
 {
-    return &internal_little2_encoding_ns_2;
+    return &internal_little2_encoding_ns;
 }
 }   // namespace ns_XmlGetUtf16InternalEncodingNS
 
 // @f4 0x14244c4e0
 namespace ns_XmlInitEncodingNS {
-extern "C" int32_t getEncodingIndex_2(void* self);
+extern "C" int32_t getEncodingIndex(void* self);
 extern "C" void initScanPrologNS();
 extern "C" void initScanContentNS();
 extern "C" void initUpdatePosition();
@@ -1589,9 +1589,9 @@ struct Target {
     void* field90;
 };
 
-extern "C" int32_t XmlInitEncodingNS_2(Target* self, void* param_rdx, void* param_r8)
+extern "C" int32_t XmlInitEncodingNS(Target* self, void* param_rdx, void* param_r8)
 {
-    int32_t result = getEncodingIndex_2(param_r8);
+    int32_t result = getEncodingIndex(param_r8);
     if (result == -1) {
         return 0;
     }
@@ -1607,13 +1607,13 @@ extern "C" int32_t XmlInitEncodingNS_2(Target* self, void* param_rdx, void* para
 
 // @f4 0x14244c620
 namespace ns_XmlParseXmlDeclNS {
-void findEncodingNS_2(unsigned int first, void* second, void* third, void* fourth, void* fifth, void* sixth, void* seventh, void* eighth, void* ninth, void* tenth);
+void findEncodingNS(unsigned int first, void* second, void* third, void* fourth, void* fifth, void* sixth, void* seventh, void* eighth, void* ninth, void* tenth);
 
-void doParseXmlDecl_2(void* object, unsigned int first, void* second, void* third, void* fourth, void* fifth, void* sixth, void* seventh, void* eighth, void* ninth, void* tenth);
+void doParseXmlDecl(void* object, unsigned int first, void* second, void* third, void* fourth, void* fifth, void* sixth, void* seventh, void* eighth, void* ninth, void* tenth);
 
-void XmlParseXmlDeclNS_2(unsigned int first, void* second, void* third, void* fourth, void* fifth, void* sixth, void* seventh, void* eighth, void* ninth, void* tenth)
+void XmlParseXmlDeclNS(unsigned int first, void* second, void* third, void* fourth, void* fifth, void* sixth, void* seventh, void* eighth, void* ninth, void* tenth)
 {
-    doParseXmlDecl_2(&findEncodingNS_2, first, second, third, fourth, fifth, sixth, seventh, eighth, ninth, tenth);
+    doParseXmlDecl(&findEncodingNS, first, second, third, fourth, fifth, sixth, seventh, eighth, ninth, tenth);
 }
 }   // namespace ns_XmlParseXmlDeclNS
 
@@ -1659,7 +1659,7 @@ typedef struct FactoryContext {
 
 extern "C" void prolog1(void);
 extern "C" void xmlrole_error(void);
-extern "C" char doctype0_2_address[];
+extern "C" char doctype0_address[];
 extern "C" int xmlrole_common(void *object, int reason);
 
 int create_node(void *object, int reason, void *cursor, void *value,
@@ -1690,7 +1690,7 @@ int create_node(void *object, int reason, void *cursor, void *value,
    case 0x10:
       if (context->compare(context,
             (char *)cursor + context->field088 * 2, value, "DOCTYPE")) {
-         factory->dispatch = doctype0_2_address;
+         factory->dispatch = doctype0_address;
          return 3;
       }
       break;
@@ -1803,7 +1803,7 @@ struct StackObj20
 
 extern unsigned char Scaleform_Render_MaskEffect_vftable[];
 extern unsigned char Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle[];
-Object2* Scaleform_Render_SortKey_ctor_Scaleform_Render_SortKeyMaskType(void*, int);
+Object2* Scaleform_Render_SortKey_ctor_SortKeyMaskType(void*, int);
 
 Object* Scaleform_Render_MaskEffect_ctor(Object* apArg1, void* apArg2, int apArg3, Object5* apArg4, void* apArg5)
 {
@@ -1813,7 +1813,7 @@ Object* Scaleform_Render_MaskEffect_ctor(Object* apArg1, void* apArg2, int apArg
     (&apArg1->m0)[0] = (void*)Scaleform_Render_MaskEffect_vftable;
     int zero = 0;
     (&apArg1->m10)[0] = zero;
-    Object2* result = Scaleform_Render_SortKey_ctor_Scaleform_Render_SortKeyMaskType(&tmp, zero);
+    Object2* result = Scaleform_Render_SortKey_ctor_SortKeyMaskType(&tmp, zero);
     apArg1->m18 = 0;
     apArg1->m20 = 0;
     apArg1->m28 = 0;
@@ -1825,7 +1825,7 @@ Object* Scaleform_Render_MaskEffect_ctor(Object* apArg1, void* apArg2, int apArg
     apArg1->m50 = apArg2;
     apArg1->m48 = 0;
     tmp.m0->vf2(tmp.m8);
-    Object2* result4 = Scaleform_Render_SortKey_ctor_Scaleform_Render_SortKeyMaskType(&tmp, zero + 1);
+    Object2* result4 = Scaleform_Render_SortKey_ctor_SortKeyMaskType(&tmp, zero + 1);
     apArg1->m58 = 0;
     apArg1->m60 = 0;
     apArg1->m68 = 0;
@@ -1837,7 +1837,7 @@ Object* Scaleform_Render_MaskEffect_ctor(Object* apArg1, void* apArg2, int apArg
     apArg1->m90 = apArg2;
     apArg1->m88 = 0;
     tmp.m0->vf2(tmp.m8);
-    Object2* result7 = Scaleform_Render_SortKey_ctor_Scaleform_Render_SortKeyMaskType(&tmp, zero + 2);
+    Object2* result7 = Scaleform_Render_SortKey_ctor_SortKeyMaskType(&tmp, zero + 2);
     apArg1->m98 = 0;
     apArg1->ma0 = 0;
     apArg1->ma8 = 0;
@@ -1863,7 +1863,7 @@ Object* Scaleform_Render_MaskEffect_ctor(Object* apArg1, void* apArg2, int apArg
 // @f4 0x14244ec50
 namespace ns_Scaleform_Render_ProjectionMatrix3DEffect_ctor {
 extern uint8_t* Scaleform_Render_ProjectionMatrix3DEffect_vftable;
-uint64_t Scaleform_Render_SortKey_ctor_Render_PrimitiveBundle_3(uint8_t *, uint32_t, uint8_t *);
+uint64_t Scaleform_Render_SortKey_ctor_Matrix4x4Ref(uint8_t *, uint32_t, uint8_t *);
 
 uint8_t * Scaleform_Render_ProjectionMatrix3DEffect_ctor(uint8_t *self,uint8_t *a1,uint8_t *a2, uint8_t *a3)
 {
@@ -1875,7 +1875,7 @@ uint8_t * Scaleform_Render_ProjectionMatrix3DEffect_ctor(uint8_t *self,uint8_t *
     *(uint8_t **)(self + 8) = a3;
     *(uint8_t ***)self = &Scaleform_Render_ProjectionMatrix3DEffect_vftable;
     *(uint32_t *)(self + 0x10) = 0;
-    v3 = (uint64_t *)Scaleform_Render_SortKey_ctor_Render_PrimitiveBundle_3((uint8_t *)&m_s18.f0,0xc,*(uint8_t **)(a2 + 8));
+    v3 = (uint64_t *)Scaleform_Render_SortKey_ctor_Matrix4x4Ref((uint8_t *)&m_s18.f0,0xc,*(uint8_t **)(a2 + 8));
     *(uint64_t *)(self + 0x18) = 0;
     *(uint64_t *)(self + 0x20) = 0;
     *(uint32_t *)(self + 0x28) = 0;
@@ -1888,7 +1888,7 @@ uint8_t * Scaleform_Render_ProjectionMatrix3DEffect_ctor(uint8_t *self,uint8_t *
     *(uint8_t **)(self + 0x50) = a1;
     self[0x48] = (uint8_t)0x0;
     (*(void (**)(int64_t *, uint64_t))(*m_s18.f0 + 0x10))(m_s18.f0,m_s18.f1);
-    v3 = (uint64_t *)Scaleform_Render_SortKey_ctor_Render_PrimitiveBundle_3((uint8_t *)&m_s18.f0,0xd,(uint8_t *)0x0);
+    v3 = (uint64_t *)Scaleform_Render_SortKey_ctor_Matrix4x4Ref((uint8_t *)&m_s18.f0,0xd,(uint8_t *)0x0);
     *(uint64_t *)(self + 0x58) = 0;
     *(uint64_t *)(self + 0x60) = 0;
     *(uint32_t *)(self + 0x68) = 0;
@@ -1981,7 +1981,7 @@ struct StackObj20
 };
 
 extern unsigned char Scaleform_Render_UserDataEffect_vftable[];
-Object2* Scaleform_Render_SortKey_ctor_Render_PrimitiveBundle(void*, int, void*);
+Object2* Scaleform_Render_SortKey_ctor_UserDataState(void*, int, void*);
 
 Object* Scaleform_Render_UserDataEffect_ctor(Object* apArg1, void* apArg2, Object5* apArg3, void* apArg4)
 {
@@ -1990,7 +1990,7 @@ Object* Scaleform_Render_UserDataEffect_ctor(Object* apArg1, void* apArg2, Objec
     apArg1->m8 = apArg4;
     apArg1->m10 = 0;
     int zero = 0;
-    Object2* result = Scaleform_Render_SortKey_ctor_Render_PrimitiveBundle(&tmp, zero + 14, 0);
+    Object2* result = Scaleform_Render_SortKey_ctor_UserDataState(&tmp, zero + 14, 0);
     apArg1->m18 = 0;
     apArg1->m20 = 0;
     apArg1->m28 = 0;
@@ -2002,7 +2002,7 @@ Object* Scaleform_Render_UserDataEffect_ctor(Object* apArg1, void* apArg2, Objec
     apArg1->m50 = apArg2;
     apArg1->m48 = 0;
     tmp.m0->vf2(tmp.m8);
-    Object2* result4 = Scaleform_Render_SortKey_ctor_Render_PrimitiveBundle(&tmp, zero + 15, 0);
+    Object2* result4 = Scaleform_Render_SortKey_ctor_UserDataState(&tmp, zero + 15, 0);
     apArg1->m58 = 0;
     apArg1->m60 = 0;
     apArg1->m68 = 0;
@@ -2014,7 +2014,7 @@ Object* Scaleform_Render_UserDataEffect_ctor(Object* apArg1, void* apArg2, Objec
     apArg1->m90 = apArg2;
     apArg1->m88 = 0;
     tmp.m0->vf2(tmp.m8);
-    Object2* result7 = Scaleform_Render_SortKey_ctor_Render_PrimitiveBundle(&tmp, zero + 14, apArg3->m8);
+    Object2* result7 = Scaleform_Render_SortKey_ctor_UserDataState(&tmp, zero + 14, apArg3->m8);
     result7->m0->vf1(result7->m8);
     apArg1->m30->vf2(apArg1->m38);
     apArg1->m30 = (Object6*)(&result7->m0)[0];
@@ -3587,12 +3587,12 @@ struct Owner
     Pair stored;
 };
 
-Pair* Scaleform_Render_SortKey_ctor_Render_PrimitiveBundle(void* buffer, uint32_t code, void* value);
+Pair* Scaleform_Render_SortKey_ctor_UserDataState(void* buffer, uint32_t code, void* value);
 
 void Scaleform_Render_UserDataEffect_rebuildBundles(Owner* owner, Source* source)
 {
     void* buffer[2];
-    Pair* pair = Scaleform_Render_SortKey_ctor_Render_PrimitiveBundle(buffer, 14, source->pair);
+    Pair* pair = Scaleform_Render_SortKey_ctor_UserDataState(buffer, 14, source->pair);
 
     VTable* sourceVtable = *(VTable**)pair->first;
     void* sourceArg = pair->second;

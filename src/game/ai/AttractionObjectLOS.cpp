@@ -1,15 +1,20 @@
 // Functions of game/ai/AttractionObjectLOS in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "hkPlanarPrelude.h"
+#include <xmmintrin.h>
+#include "BSTArray.h"
+#include "BSSpinLock.h"
 #include <intrin.h>
+#include <windows.h>
 #include <string.h>
 #include "MemoryManager.h"
 #include <new>
-#include "BSTArray.h"
-#include "BSSpinLock.h"
+#include "BSFixedString.h"
+#include "NiPoint3.h"
 #include <stdint.h>
 
-// @f4 0x140835af0
-namespace ns_lambda_81dd6ffd_operator_call {
+// @f4 0x140834e20
+namespace ns_AttractionObjectLOS_lambda_3917b636_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -23,81 +28,350 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS_2;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BSModelDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* table, RegistryItem* item, uint32_t id);  // registers item under id
-
-// src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
-// host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_81dd6ffd_operator_call(const RegistryKey* key, RegistryItem* const& item)
-{
-    RegistryItem* entry = item;
-    if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2->table, entry, key->id);
-    }
-    return false;
-}
-}   // namespace ns_lambda_81dd6ffd_operator_call
-
-// @f4 0x140835b70
-namespace ns_lambda_248191de_operator_call {
-class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS;  // the host singleton
-
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_NiNode(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_248191de_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool AttractionObjectLOS_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_248191de_operator_call
+}   // namespace ns_AttractionObjectLOS_lambda_3917b636_operator_call
 
-// @f4 0x140835c00
-namespace ns_lambda_9182a2a1_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
-extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
+// @f4 0x140834e70
+namespace ns_AttractionObjectLOS_lambda_4b841932_operator_call {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
 
-bool lambda_9182a2a1_operator_call(void*, void* entry)
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool AttractionObjectLOS_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
     return true;
 }
-}   // namespace ns_lambda_9182a2a1_operator_call
+}   // namespace ns_AttractionObjectLOS_lambda_4b841932_operator_call
+
+// @f4 0x140834ec0
+namespace ns_AttractionObjectLOSManager_ctor {
+class AttractionObjectLOSManager;
+extern AttractionObjectLOSManager* BSTSingletonSDMBase_pinstanceS_AttractionObjectLOSManager;
+extern unsigned char BSTScatterTableKernel_deadbeef_AttractionObjectLOSUtils;
+struct AttractionCacheEntry;
+struct AttractionCacheMap
+{
+    unsigned char mapTraits[8];
+    unsigned char tableTraits[4];
+    unsigned int uiSize, uiFree, uiLastFree;
+    void* pTerminator;
+    unsigned char allocator[8];
+    AttractionCacheEntry* pTable;
+    AttractionCacheMap() : uiSize(0), uiFree(0), uiLastFree(0), pTerminator(&BSTScatterTableKernel_deadbeef_AttractionObjectLOSUtils), pTable(0) {}
+};
+extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
+extern void BSTArrayBase_ctor(BSTArrayBase*);
+struct ConstructedHeapAllocator : BSTArrayHeapAllocator { ConstructedHeapAllocator() { BSTArrayHeapAllocator_ctor(this); } };
+struct ConstructedArrayBase : BSTArrayBase { ConstructedArrayBase() { BSTArrayBase_ctor(this); } };
+struct AttractionCacheArray : ConstructedHeapAllocator, ConstructedArrayBase {};
+struct ConstructedSpinLock : BSSpinLock { ConstructedSpinLock() { owningThread=0;lockCount=0; } };
+struct AttractionSingleton
+{
+    unsigned char storage;
+    AttractionSingleton() { BSTSingletonSDMBase_pinstanceS_AttractionObjectLOSManager = reinterpret_cast<AttractionObjectLOSManager*>(this); }
+};
+class AttractionObjectLOSManager : public AttractionSingleton
+{
+    AttractionCacheMap CachedAttractionObjectLOSMap;
+    AttractionCacheArray QueuedCachedAttractionObjectLOSArray;
+    ConstructedSpinLock AttractionObjectLOSQueueLock;
+public:
+    AttractionObjectLOSManager();
+    void Clear();
+};
+// src: PC_PDB_2019 0x140834ec0
+AttractionObjectLOSManager::AttractionObjectLOSManager() : AttractionObjectLOSQueueLock(ConstructedSpinLock()) { Clear(); }
+}   // namespace ns_AttractionObjectLOSManager_ctor
+
+// @f4 0x140834f30
+namespace ns_AttractionObjectLOSManager_dtor {
+struct Object;
+
+struct Member10_Object
+{
+	char data[0x28];
+};
+
+struct Member38_Object
+{
+	char data[0x8];
+};
+
+struct Object
+{
+	char pad00[0x10];
+	Member10_Object k10;
+	Member38_Object k38;
+};
+
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_AttractionObjectLOSManager;
+void AttractionObjectLOSManager_Clear();
+unsigned __int64 BSTArray_dtor_AttractionObjectLOSUtils(void*);
+unsigned __int64 BSTScatterTableBase_dtor_AttractionObjectLOSUtils(void*);
+
+void AttractionObjectLOSManager_dtor(Object* apThis)
+{
+	AttractionObjectLOSManager_Clear();
+	unsigned __int64 r1 = BSTArray_dtor_AttractionObjectLOSUtils(&apThis->k38);
+	unsigned __int64 v0 = r1;
+	unsigned __int64 r2 = BSTScatterTableBase_dtor_AttractionObjectLOSUtils(&apThis->k10);
+	unsigned __int64 v1 = r2;
+	BSTSingletonSDMBase_pinstanceS_AttractionObjectLOSManager = 0;
+}
+}   // namespace ns_AttractionObjectLOSManager_dtor
+
+// @f4 0x140834f70
+namespace ns_AttractionObjectLOSManager_Clear {
+extern "C" {
+    extern uint32_t AttractMapLock;
+    extern uint32_t AttractMapLock_uiLockCount;
+}
+
+struct RefObject
+{
+    virtual void unk00() = 0;
+    virtual void unk08() = 0;
+    long refCount;
+};
+
+struct TargetEntry
+{
+    uint64_t unk00;
+    RefObject* ref;
+    uint64_t handle;
+};
+
+// src: PC_PDB_2019 0x140834f70
+class AttractionObjectLOSManager
+{
+public:
+    void Clear();
+
+    uint8_t unk00[0x14];
+    uint32_t count;
+    uint32_t count18;
+    uint32_t count1c;
+    uint8_t unk20[0x10];
+    TargetEntry* entries;
+    BSTArrayHeapAllocator items;
+    uint32_t itemCount;
+    uint32_t unk4c;
+    BSSpinLock lock;
+};
+
+extern "C" void BSTScatterTableKernel_NoOpFunctor_AttractionObjectLOSUtils(TargetEntry* entry, RefObject** ref);
+
+static inline void ReleaseRef(RefObject* ref)
+{
+    if (ref) {
+        uint32_t newRefCount = (uint32_t)_InterlockedDecrement(&ref->refCount);
+        if (newRefCount == 0)
+            ref->unk08();
+    }
+}
+
+void AttractionObjectLOSManager::Clear()
+{
+    this->lock.Lock();
+
+    RefObject** items = static_cast<RefObject**>(this->items.data);
+    if (items)
+    {
+        uint32_t count = this->itemCount;
+        if (count)
+        {
+            for (uint64_t index = count; index != 0; --index)
+            {
+                ReleaseRef(*items);
+                ++items;
+            }
+        }
+        this->items.Deallocate();
+        this->itemCount = 0;
+    }
+    this->lock.Unlock();
+
+    uint32_t threadId = GetCurrentThreadId();
+    if (AttractMapLock == threadId)
+    {
+        _InterlockedIncrement((long*)&AttractMapLock_uiLockCount);
+    }
+    else
+    {
+        uint32_t spinCount = 0;
+        while (_InterlockedCompareExchange((long*)&AttractMapLock_uiLockCount, 1, 0) != 0)
+        {
+            if (spinCount < 10000)
+            {
+                ++spinCount;
+                Sleep(0);
+            }
+            else
+            {
+                Sleep(1);
+            }
+        }
+        AttractMapLock = threadId;
+        _mm_mfence();
+    }
+
+    TargetEntry* entry = this->entries;
+    if (entry)
+    {
+        uint32_t count = this->count;
+        while (count)
+        {
+            --count;
+            if (entry->handle)
+            {
+                BSTScatterTableKernel_NoOpFunctor_AttractionObjectLOSUtils(entry, &entry->ref);
+                RefObject* ref = entry->ref;
+                entry->handle = 0;
+                ReleaseRef(ref);
+            }
+            ++entry;
+        }
+    }
+    else
+    {
+        this->count = 0;
+    }
+    this->count18 = this->count;
+    this->count1c = this->count;
+
+    uint32_t lockCount = AttractMapLock_uiLockCount;
+    uint32_t remaining = lockCount - 1;
+    if (remaining == 0)
+    {
+        AttractMapLock = 0;
+        _mm_mfence();
+        _InterlockedCompareExchange((long*)&AttractMapLock_uiLockCount, 0, lockCount);
+    }
+    else
+    {
+        _InterlockedDecrement((long*)&AttractMapLock_uiLockCount);
+    }
+}
+}   // namespace ns_AttractionObjectLOSManager_Clear
+
+// @f4 0x140835af0
+namespace ns_AttractionObjectLOS_lambda_81dd6ffd_operator_call {
+class RegistryItem;
+
+// src: reasoned name. A singleton whose table at +0x200 receives registrations.
+struct RegistryHost {
+    char unk000[0x200];
+    char table[1];  // 200
+};
+
+// src: reasoned name. A functor carrying the id under which items are registered.
+struct RegistryKey {
+    uint32_t id;  // 00
+};
+
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;  // the host singleton
+
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+
+// src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
+// host's table under the functor's id; returns false so the caller's walk goes on.
+bool AttractionObjectLOS_lambda_81dd6ffd_operator_call(const RegistryKey* key, RegistryItem* const& item)
+{
+    RegistryItem* entry = item;
+    if (entry) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->table, entry, key->id);
+    }
+    return false;
+}
+}   // namespace ns_AttractionObjectLOS_lambda_81dd6ffd_operator_call
+
+// @f4 0x140835b70
+namespace ns_AttractionObjectLOS_lambda_248191de_operator_call {
+class RegistryItem;
+
+// src: reasoned name. A singleton whose table at +0x200 receives registrations.
+struct RegistryHost {
+    char unk000[0x200];
+    char table[1];  // 200
+};
+
+// src: reasoned name. A functor carrying the id under which items are registered.
+struct RegistryKey {
+    uint32_t id;  // 00
+};
+
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
+
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+
+// src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
+// host's table under the functor's id; returns false so the caller's walk goes on.
+bool AttractionObjectLOS_lambda_248191de_operator_call(const RegistryKey* key, RegistryItem* const& item)
+{
+    RegistryItem* entry = item;
+    if (entry) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
+    }
+    return false;
+}
+}   // namespace ns_AttractionObjectLOS_lambda_248191de_operator_call
+
+// @f4 0x140835c00
+namespace ns_AttractionObjectLOS_lambda_9182a2a1_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
+
+bool AttractionObjectLOS_lambda_9182a2a1_operator_call(void*, void* entry)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    return true;
+}
+}   // namespace ns_AttractionObjectLOS_lambda_9182a2a1_operator_call
 
 // @f4 0x140835c20
-namespace ns_lambda_9182a2a1_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_AttractionObjectLOS_lambda_9182a2a1_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_9182a2a1_helper_func_cdecl(void* const& item)
+bool AttractionObjectLOS_lambda_9182a2a1_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_9182a2a1_helper_func_cdecl
+}   // namespace ns_AttractionObjectLOS_lambda_9182a2a1_helper_func_cdecl
 
 // @f4 0x140835c70
-namespace ns_lambda_21799a7c_operator_call {
+namespace ns_AttractionObjectLOS_lambda_21799a7c_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -105,26 +379,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_21799a7c_operator_call(void* context, ManagedObject* const& object)
+bool AttractionObjectLOS_lambda_21799a7c_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_21799a7c_operator_call
+}   // namespace ns_AttractionObjectLOS_lambda_21799a7c_operator_call
 
 // @f4 0x140835cc0
-namespace ns_lambda_21799a7c_helper_func_cdecl {
+namespace ns_AttractionObjectLOS_lambda_21799a7c_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -132,26 +406,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_21799a7c_helper_func_cdecl(ManagedObject* const& object)
+bool AttractionObjectLOS_lambda_21799a7c_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_21799a7c_helper_func_cdecl
+}   // namespace ns_AttractionObjectLOS_lambda_21799a7c_helper_func_cdecl
 
 // @f4 0x140835d60
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_AttractionObjectLOS {
+namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_AttractionObjectLOSUtils {
 struct RefObj {
     virtual ~RefObj();
     virtual void DeleteThis();
@@ -226,10 +500,10 @@ bool ScatterTable::ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, con
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_AttractionObjectLOS
+}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_AttractionObjectLOSUtils
 
 // @f4 0x140835ec0
-namespace ns_BSTScatterTableKernel_GetAt_AttractionObjectLOS {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_NiPointer_AttractionObjectLOS {
 struct NiRefObject
 {
     virtual ~NiRefObject();
@@ -298,10 +572,10 @@ bool HashTable::Get(HashEntry* entries, unsigned int hash, const unsigned __int6
         out = found->value;
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_AttractionObjectLOS
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_NiPointer_AttractionObjectLOS
 
 // @f4 0x140835f60
-namespace ns_BSTScatterTableBase_KillTable_AttractionObjectLOS {
+namespace ns_BSTScatterTableBase_KillTable_AttractionObjectLOSUtils {
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the memory manager
 extern int MemoryManager_Instance_uiinitFence;            // its initialisation state (2 once set up)
 void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
@@ -363,12 +637,12 @@ struct HashMap
 	void* m_allocator;                  // 18
 	HashMapEntry* m_entries;  // 20
 
-	void BSTScatterTableBase_KillTable_AttractionObjectLOS(void (*a_visit)(HashMapEntry*, RefPointer*), bool a_freeEntries);
+	void BSTScatterTableBase_KillTable_AttractionObjectLOSUtils(void (*a_visit)(HashMapEntry*, RefPointer*), bool a_freeEntries);
 };
 
 // Empties the map: every used entry is handed to a_visit, unlinked and its value released; with a_freeEntries the
 // entry array goes back to the memory manager and the capacity becomes zero. The free and good counts are reset.
-void HashMap::BSTScatterTableBase_KillTable_AttractionObjectLOS(void (*a_visit)(HashMapEntry*, RefPointer*), bool a_freeEntries)
+void HashMap::BSTScatterTableBase_KillTable_AttractionObjectLOSUtils(void (*a_visit)(HashMapEntry*, RefPointer*), bool a_freeEntries)
 {
 	if (m_entries)
 	{
@@ -398,10 +672,10 @@ void HashMap::BSTScatterTableBase_KillTable_AttractionObjectLOS(void (*a_visit)(
 	m_free = m_capacity;
 	m_good = m_capacity;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_AttractionObjectLOS
+}   // namespace ns_BSTScatterTableBase_KillTable_AttractionObjectLOSUtils
 
 // @f4 0x140836030
-namespace ns_BSTScatterTableKernel_SetAt_AttractionObjectLOS {
+namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_NiPointer_AttractionObjectLOS {
 struct NiRefObj {
     virtual ~NiRefObj();
     virtual void DeleteThis();
@@ -445,8 +719,8 @@ struct ScatterEntry {
 };
 
 struct ScatterTable;
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_AttractionObjectLOS(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_AttractionObjectLOSUtils(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 
 struct ScatterTable {
     uint32_t flagsOrReserved;
@@ -479,10 +753,10 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* k
             } while (cur != sentinel);
 
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_AttractionObjectLOS(this, entries);
+                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_AttractionObjectLOSUtils(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&existingHash, entry->key, 0);
+                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
                         new (freeEntry) ScatterEntry(*key, *value, entry->next);
@@ -502,10 +776,10 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* k
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_AttractionObjectLOS
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_NiPointer_AttractionObjectLOS
 
 // @f4 0x140836200
-namespace ns_BSTScatterTableBase_SetAtImpl_AttractionObjectLOS {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_NiPointer_AttractionObjectLOS {
 struct ScatterTable {
     uint64_t state;
     uint64_t count;
@@ -514,38 +788,38 @@ struct ScatterTable {
     void* entries;
 };
 
-void BSTScatterTableBase_Rehash_AttractionObjectLOS(ScatterTable* table);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt_AttractionObjectLOS(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
+void BSTScatterTableBase_Rehash_AttractionObjectLOSUtils(ScatterTable* table);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_NiPointer_AttractionObjectLOS(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_AttractionObjectLOS(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_NiPointer_AttractionObjectLOS(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_AttractionObjectLOS(table, table->entries, keyHash, key, value, extra)) {
-        BSTScatterTableBase_Rehash_AttractionObjectLOS(table);
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_NiPointer_AttractionObjectLOS(table, table->entries, keyHash, key, value, extra)) {
+        BSTScatterTableBase_Rehash_AttractionObjectLOSUtils(table);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_AttractionObjectLOS
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_NiPointer_AttractionObjectLOS
 
 // @f4 0x140836290
-namespace ns_BSTArray_ctor_AttractionObjectLOS {
+namespace ns_BSTArray_ctor_AttractionObjectLOSUtils {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_ctor_AttractionObjectLOS(Obj* self)
+Obj* BSTArray_ctor_AttractionObjectLOSUtils(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_AttractionObjectLOS
+}   // namespace ns_BSTArray_ctor_AttractionObjectLOSUtils
 
 // @f4 0x140836580
-namespace ns_BSTArray_dtor_AttractionObjectLOS {
+namespace ns_BSTArray_dtor_AttractionObjectLOSUtils {
 struct RefBase {
     virtual void Delete0();
     virtual void Destroy();
@@ -568,13 +842,13 @@ struct ScrapArr {
 
     void BSTArrayHeapAllocator_Deallocate();
     void BSTArrayHeapAllocator_dtor();
-    void BSTArray_dtor_AttractionObjectLOS();
+    void BSTArray_dtor_AttractionObjectLOSUtils();
 };
 
 void BSTArrayBase_dtor(uint32_t* pSize);
 
 // src: reasoned name (clear refcounted scrap array and release allocator)
-void ScrapArr::BSTArray_dtor_AttractionObjectLOS() {
+void ScrapArr::BSTArray_dtor_AttractionObjectLOSUtils() {
     Elem* p = data;
     if (p) {
         if (size) {
@@ -593,10 +867,10 @@ void ScrapArr::BSTArray_dtor_AttractionObjectLOS() {
     BSTArrayBase_dtor(&size);
     BSTArrayHeapAllocator_dtor();
 }
-}   // namespace ns_BSTArray_dtor_AttractionObjectLOS
+}   // namespace ns_BSTArray_dtor_AttractionObjectLOSUtils
 
 // @f4 0x140836630
-namespace ns_BSTScatterTableBase_dtor_AttractionObjectLOS {
+namespace ns_BSTScatterTableBase_dtor_AttractionObjectLOSUtils {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
 extern char MemoryManager_Instance_cbuffer;
@@ -619,7 +893,7 @@ struct Entry
     RefCounted* ref;   // 0x08
     void* handle;                // 0x10
 
-    void BSTScatterTableKernel_NoOpFunctor_u_int64_NiPointer_AttractionObjectLOSUtils_CacheEntry(RefCounted** ref) throw();
+    void BSTScatterTableKernel_NoOpFunctor_AttractionObjectLOSUtils(RefCounted** ref) throw();
 };
 
 struct Table
@@ -631,10 +905,10 @@ struct Table
     char pad10[0x10];
     Entry* entries;    // 0x20
 
-    void BSTScatterTableBase_dtor_AttractionObjectLOS() throw();
+    void BSTScatterTableBase_dtor_AttractionObjectLOSUtils() throw();
 };
 
-void Table::BSTScatterTableBase_dtor_AttractionObjectLOS() throw()
+void Table::BSTScatterTableBase_dtor_AttractionObjectLOSUtils() throw()
 {
     Entry* entry = entries;
     if (entry)
@@ -644,7 +918,7 @@ void Table::BSTScatterTableBase_dtor_AttractionObjectLOS() throw()
             --remaining;
             if (entry->handle)
             {
-                entry->BSTScatterTableKernel_NoOpFunctor_u_int64_NiPointer_AttractionObjectLOSUtils_CacheEntry(&entry->ref);
+                entry->BSTScatterTableKernel_NoOpFunctor_AttractionObjectLOSUtils(&entry->ref);
                 RefCounted* ref = entry->ref;
                 entry->handle = 0;
                 if (ref && AtomicDecrement(&ref->refCount) == 0)
@@ -668,10 +942,10 @@ void Table::BSTScatterTableBase_dtor_AttractionObjectLOS() throw()
         unk0c = 0;
     }
 }
-}   // namespace ns_BSTScatterTableBase_dtor_AttractionObjectLOS
+}   // namespace ns_BSTScatterTableBase_dtor_AttractionObjectLOSUtils
 
 // @f4 0x1408367d0
-namespace ns_NiPointer_AttractionObjectLOSUtils_CacheEntry_operator_assign_NiPointer_AttractionObjectLOSUtils_CacheEntry {
+namespace ns_NiPointer_AttractionObjectLOSUtils_CacheEntry_operator_assign {
 class OwnedRef {
 public:
     virtual ~OwnedRef();
@@ -680,7 +954,7 @@ public:
 };
 
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_AttractionObjectLOSUtils_CacheEntry_operator_assign_NiPointer_AttractionObjectLOSUtils_CacheEntry(OwnedRef** destination, OwnedRef* const* source) {
+OwnedRef** NiPointer_AttractionObjectLOSUtils_CacheEntry_operator_assign(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
     auto previous = *destination;
     if (previous != next) {
@@ -694,10 +968,10 @@ OwnedRef** NiPointer_AttractionObjectLOSUtils_CacheEntry_operator_assign_NiPoint
     }
     return destination;
 }
-}   // namespace ns_NiPointer_AttractionObjectLOSUtils_CacheEntry_operator_assign_NiPointer_AttractionObjectLOSUtils_CacheEntry
+}   // namespace ns_NiPointer_AttractionObjectLOSUtils_CacheEntry_operator_assign
 
 // @f4 0x140836810
-namespace ns_NiPointer_AttractionObjectLOSUtils_CacheEntry_operator_assign_AttractionObjectLOSUtils_CacheEntry {
+namespace ns_NiPointer_AttractionObjectLOSUtils_CacheEntry_operator_assign_2 {
 // src: modding community (NiRefObject: virtual destructor, DeleteThis at slot 1, reference count at +8)
 class NiRefObject {
 public:
@@ -714,7 +988,7 @@ struct NiPointer {
 
 // src: reasoned name (NiPointer<T>::operator=(T*), one instance of the template). Takes a reference to other,
 // stores it and drops the old reference, deleting the old object when it was the last.
-NiPointer* NiPointer_AttractionObjectLOSUtils_CacheEntry_operator_assign_AttractionObjectLOSUtils_CacheEntry(NiPointer* self, NiRefObject* other)
+NiPointer* NiPointer_AttractionObjectLOSUtils_CacheEntry_operator_assign_2(NiPointer* self, NiRefObject* other)
 {
     NiRefObject* old = self->object;
     if (old != other) {
@@ -728,10 +1002,10 @@ NiPointer* NiPointer_AttractionObjectLOSUtils_CacheEntry_operator_assign_Attract
     }
     return self;
 }
-}   // namespace ns_NiPointer_AttractionObjectLOSUtils_CacheEntry_operator_assign_AttractionObjectLOSUtils_CacheEntry
+}   // namespace ns_NiPointer_AttractionObjectLOSUtils_CacheEntry_operator_assign_2
 
 // @f4 0x1408368a0
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_AttractionObjectLOS {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_AttractionObjectLOSUtils {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -746,7 +1020,7 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_AttractionObjectLOS(void** self, uint32_t flags) {
+void* BSTScatterTableEntry_scalar_deleting_dtor_AttractionObjectLOSUtils(void** self, uint32_t flags) {
     self[2] = nullptr;
     void** ref = static_cast<void**>(self[1]);
     if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
@@ -758,7 +1032,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_AttractionObjectLOS(void** self,
     }
     return self;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_AttractionObjectLOS
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_AttractionObjectLOSUtils
 
 // @f4 0x140836910
 namespace ns_NiPointer_AttractionObjectLOSUtils_CacheEntry_scalar_deleting_dtor {
@@ -832,7 +1106,7 @@ Cls* Cls::AttractionObjectLOSUtils_CacheEntry_scalar_deleting_dtor(int flags)
 }   // namespace ns_AttractionObjectLOSUtils_CacheEntry_scalar_deleting_dtor
 
 // @f4 0x1408369f0
-namespace ns_BSTScatterTableHeapAllocator_Allocate_AttractionObjectLOS {
+namespace ns_BSTScatterTableHeapAllocator_Allocate_AttractionObjectLOSUtils {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -842,7 +1116,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_AttractionObjectLOS(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_AttractionObjectLOSUtils(ArrayAllocator*, uint32_t count)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -850,10 +1124,10 @@ void* BSTScatterTableHeapAllocator_Allocate_AttractionObjectLOS(ArrayAllocator*,
     const size_t elementSize = 24;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_AttractionObjectLOS
+}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_AttractionObjectLOSUtils
 
 // @f4 0x140836a40
-namespace ns_BSTArray_Clear_AttractionObjectLOS {
+namespace ns_BSTArray_Clear_AttractionObjectLOSUtils {
 struct RefBase {
     virtual void Delete0();
     virtual void Destroy();
@@ -881,11 +1155,11 @@ struct ScrapArr {
     uint32_t size;
 
     void BSTArrayHeapAllocator_Deallocate();
-    void BSTArray_Clear_AttractionObjectLOS(bool freeMem);
+    void BSTArray_Clear_AttractionObjectLOSUtils(bool freeMem);
 };
 
 // src: reasoned name (clear 24-byte refcounted scrap array, optionally freeing buffer)
-void ScrapArr::BSTArray_Clear_AttractionObjectLOS(bool freeMem) {
+void ScrapArr::BSTArray_Clear_AttractionObjectLOSUtils(bool freeMem) {
     Elem8* p = data;
     if (p) {
         if (size) {
@@ -904,10 +1178,10 @@ void ScrapArr::BSTArray_Clear_AttractionObjectLOS(bool freeMem) {
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_AttractionObjectLOS
+}   // namespace ns_BSTArray_Clear_AttractionObjectLOSUtils
 
 // @f4 0x140836b20
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_AttractionObjectLOS {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_AttractionObjectLOSUtils {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -916,17 +1190,17 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_AttractionObjectLOS(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_AttractionObjectLOSUtils(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_AttractionObjectLOS
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_AttractionObjectLOSUtils
 
 // @f4 0x140836b80
-namespace ns_BSTArray_DestructItems_AttractionObjectLOS {
+namespace ns_BSTArray_DestructItems_AttractionObjectLOSUtils {
 // src: reasoned name. A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
 class CountedSlotObject {
 public:
@@ -956,7 +1230,7 @@ struct CountedSlotArray {
 
 // src: reasoned name (one instance of a BSTArray template: destroys count items from the index on, each one
 // releasing its reference).
-void BSTArray_DestructItems_AttractionObjectLOS(CountedSlotArray* array, uint32_t index, uint32_t count)
+void BSTArray_DestructItems_AttractionObjectLOSUtils(CountedSlotArray* array, uint32_t index, uint32_t count)
 {
     CountedSlot* slot = array->data + index;
     if (count) {
@@ -967,22 +1241,22 @@ void BSTArray_DestructItems_AttractionObjectLOS(CountedSlotArray* array, uint32_
         } while (--i);
     }
 }
-}   // namespace ns_BSTArray_DestructItems_AttractionObjectLOS
+}   // namespace ns_BSTArray_DestructItems_AttractionObjectLOSUtils
 
 // @f4 0x140836bd0
-namespace ns_BSTHashMapBase_GetAt_u_int64_NiPointer_AttractionObjectLOSUtils_CacheEntry {
+namespace ns_BSTHashMapBase_GetAt_AttractionObjectLOSUtils {
 struct HashTable;
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t& hash, void* key, uint32_t seed);  // CalculateCRC32_64 (src: F4SE 0.6.23 GameUtilities.cpp)
-bool BSTScatterTableKernel_GetAt_AttractionObjectLOS(HashTable* table, void* entries, uint32_t hash, void* const& key, void*& value);
+void BSCRC32_GenerateCRC_uint64(uint32_t& hash, void* key, uint32_t seed);  // CalculateCRC32_64 (src: F4SE 0.6.23 GameUtilities.cpp)
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_NiPointer_AttractionObjectLOS(HashTable* table, void* entries, uint32_t hash, void* const& key, void*& value);
 
 struct HashTable
 {
     bool Lookup(void* const& key, void*& value)
     {
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, key, 0);
-        return BSTScatterTableKernel_GetAt_AttractionObjectLOS(this, entries, hash, key, value);
+        BSCRC32_GenerateCRC_uint64(hash, key, 0);
+        return BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_NiPointer_AttractionObjectLOS(this, entries, hash, key, value);
     }
 
     uint8_t unknown000[0x20];
@@ -996,14 +1270,14 @@ struct TableOwner
 };
 
 // Looks a key up in the owner's table and returns whether it was found.
-bool BSTHashMapBase_GetAt_u_int64_NiPointer_AttractionObjectLOSUtils_CacheEntry(TableOwner* owner, void* const& key, void*& value)
+bool BSTHashMapBase_GetAt_AttractionObjectLOSUtils(TableOwner* owner, void* const& key, void*& value)
 {
     return owner->table.Lookup(key, value);
 }
-}   // namespace ns_BSTHashMapBase_GetAt_u_int64_NiPointer_AttractionObjectLOSUtils_CacheEntry
+}   // namespace ns_BSTHashMapBase_GetAt_AttractionObjectLOSUtils
 
 // @f4 0x140836c30
-namespace ns_BSTScatterTableKernel_GetAt_AttractionObjectLOS_2 {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_NiPointer_AttractionObjectLOS_2 {
 struct TableEntry {
     uint64_t key;
     uint64_t value;
@@ -1016,10 +1290,10 @@ struct HashTable {
     uint64_t unk08;
     TableEntry* sentinel;
 
-    TableEntry* BSTScatterTableKernel_GetAt_AttractionObjectLOS_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
+    TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_NiPointer_AttractionObjectLOS_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_AttractionObjectLOS_2(TableEntry* table, uint32_t hash, const uint64_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_NiPointer_AttractionObjectLOS_2(TableEntry* table, uint32_t hash, const uint64_t& key) const {
     TableEntry* res = 0;
     if (table) {
         TableEntry* entry = &table[hash & (capacity - 1)];
@@ -1036,14 +1310,14 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_AttractionObjectLOS_2(TableEn
     }
     return res;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_AttractionObjectLOS_2
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_NiPointer_AttractionObjectLOS_2
 
 // @f4 0x140836c90
-namespace ns_BSTScatterTableBase_GetAtImpl_u_int64_NiPointer_AttractionObjectLOSUtils_CacheEntry {
-// BSTScatterTableBase_GetAtImpl_u_int64_NiPointer_AttractionObjectLOSUtils_CacheEntry: hashes a pointer key and inserts (key, value) into this hash table.
+namespace ns_BSTScatterTableBase_GetAtImpl_AttractionObjectLOSUtils {
+// BSTScatterTableBase_GetAtImpl_AttractionObjectLOSUtils: hashes a pointer key and inserts (key, value) into this hash table.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* a_out, void* a_data, uint32_t a_seed);  // hashes a pointer-sized key
+void BSCRC32_GenerateCRC_uint64(uint32_t* a_out, void* a_data, uint32_t a_seed);  // hashes a pointer-sized key
 
 struct Table
 {
@@ -1053,21 +1327,21 @@ struct Table
 	uint64_t unk18;
 	void*    entries;  // 20
 
-	void BSTScatterTableKernel_GetAt_AttractionObjectLOS(void* a_entries, uint32_t a_hash, void* const& a_key, void* a_value);
-	void BSTScatterTableBase_GetAtImpl_u_int64_NiPointer_AttractionObjectLOSUtils_CacheEntry(void* const& a_key, void* a_value);
+	void BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_NiPointer_AttractionObjectLOS(void* a_entries, uint32_t a_hash, void* const& a_key, void* a_value);
+	void BSTScatterTableBase_GetAtImpl_AttractionObjectLOSUtils(void* const& a_key, void* a_value);
 };
 
-void Table::BSTScatterTableBase_GetAtImpl_u_int64_NiPointer_AttractionObjectLOSUtils_CacheEntry(void* const& a_key, void* a_value)
+void Table::BSTScatterTableBase_GetAtImpl_AttractionObjectLOSUtils(void* const& a_key, void* a_value)
 {
 	Table* t = this;
 	uint32_t hash;
-	BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, a_key, 0);
-	t->BSTScatterTableKernel_GetAt_AttractionObjectLOS(t->entries, hash, a_key, a_value);
+	BSCRC32_GenerateCRC_uint64(&hash, a_key, 0);
+	t->BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_NiPointer_AttractionObjectLOS(t->entries, hash, a_key, a_value);
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_u_int64_NiPointer_AttractionObjectLOSUtils_CacheEntry
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_AttractionObjectLOSUtils
 
 // @f4 0x140836d00
-namespace ns_BSTScatterTableKernel_GetNewEntry_AttractionObjectLOS {
+namespace ns_BSTScatterTableKernel_GetNewEntry_AttractionObjectLOSUtils {
 // BSTScatterTableEntry<unsigned___int64, NiPointer<AttractionObjectLOSUtils::CacheEntry>>: one slot of the hash table.
 struct UInt64NiPointerAttractionObjectLOSUtils_CacheEntryEntry {
     uint64_t key;
@@ -1102,10 +1376,10 @@ UInt64NiPointerAttractionObjectLOSUtils_CacheEntryEntry* UInt64NiPointerAttracti
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_AttractionObjectLOS
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_AttractionObjectLOSUtils
 
 // @f4 0x140836dd0
-namespace ns_BSTArray_Insert_u_int_NiPointer_AttractionObjectLOSUtils_CacheEntry {
+namespace ns_BSTArray_Insert_AttractionObjectLOSUtils {
 // addr: 0x140836dd0
 // src: PC_PDB_2019 0x140836dd0
 // src: reasoned layouts from the disassembly
@@ -1135,7 +1409,7 @@ public:
 bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, void* items,
                    uint32_t capacity, uint32_t position, uint32_t itemSize);
 
-bool BSTArray_Insert_u_int_NiPointer_AttractionObjectLOSUtils_CacheEntry(CacheArray* array, uint32_t aiIndex, const CachePtr& aValue)
+bool BSTArray_Insert_AttractionObjectLOSUtils(CacheArray* array, uint32_t aiIndex, const CachePtr& aValue)
 {
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
 	bool inserted = BSTArrayBase_InsertUninitialized(&array->base, allocator, array->data, array->capacity, aiIndex, 8);
@@ -1145,85 +1419,85 @@ bool BSTArray_Insert_u_int_NiPointer_AttractionObjectLOSUtils_CacheEntry(CacheAr
 	}
 	return inserted;
 }
-}   // namespace ns_BSTArray_Insert_u_int_NiPointer_AttractionObjectLOSUtils_CacheEntry
+}   // namespace ns_BSTArray_Insert_AttractionObjectLOSUtils
 
 // @f4 0x140836e50
-namespace ns_BSTArray_InsertUninitialized_AttractionObjectLOS {
+namespace ns_BSTArray_InsertUninitialized_AttractionObjectLOSUtils {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
-    void BSTArray_InsertUninitialized_AttractionObjectLOS(uint32_t count);
+    void BSTArray_InsertUninitialized_AttractionObjectLOSUtils(uint32_t count);
 };
 
 void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* data, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Changes the array to the count, growing through the allocator.
-void Array::BSTArray_InsertUninitialized_AttractionObjectLOS(uint32_t count)
+void Array::BSTArray_InsertUninitialized_AttractionObjectLOSUtils(uint32_t count)
 {
     uint32_t oldCapacity = capacity;
     void* oldData = data;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
     BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, count, 8);
 }
-}   // namespace ns_BSTArray_InsertUninitialized_AttractionObjectLOS
+}   // namespace ns_BSTArray_InsertUninitialized_AttractionObjectLOSUtils
 
 // @f4 0x140836e90
-namespace ns_BSTScatterTableKernel_NoOpFunctor_u_int64_NiPointer_AttractionObjectLOSUtils_CacheEntry {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_AttractionObjectLOSUtils {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_u_int64_NiPointer_AttractionObjectLOSUtils_CacheEntry()
+void BSTScatterTableKernel_NoOpFunctor_AttractionObjectLOSUtils()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_u_int64_NiPointer_AttractionObjectLOSUtils_CacheEntry
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_AttractionObjectLOSUtils
 
 // @f4 0x140836ea0
-namespace ns_BSTSingletonSDMBase_QInstancePtr_AttractionObjectLOS {
+namespace ns_BSTSingletonSDMBase_QInstancePtr_AttractionObjectLOSManager {
 struct StaticObject;
 
-extern StaticObject BSTSingletonSDMBase_pinstanceS_110;  // a static object
+extern StaticObject BSTSingletonSDMBase_pinstanceS_AttractionObjectLOSManager;  // a static object
 
 // src: reasoned name (one instance of a singleton getter). Returns the static object.
-StaticObject* BSTSingletonSDMBase_QInstancePtr_AttractionObjectLOS()
+StaticObject* BSTSingletonSDMBase_QInstancePtr_AttractionObjectLOSManager()
 {
-    return &BSTSingletonSDMBase_pinstanceS_110;
+    return &BSTSingletonSDMBase_pinstanceS_AttractionObjectLOSManager;
 }
-}   // namespace ns_BSTSingletonSDMBase_QInstancePtr_AttractionObjectLOS
+}   // namespace ns_BSTSingletonSDMBase_QInstancePtr_AttractionObjectLOSManager
 
 // @f4 0x140836eb0
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_AttractionObjectLOS {
+namespace ns_BSTScatterTableDefaultKVStorage_QKey_AttractionObjectLOSUtils {
 // Returns the object pointer handed to it.
 // src: reasoned name from the instruction sequence (returns its first argument)
 struct UnkObject;
 
-UnkObject* BSTScatterTableDefaultKVStorage_QKey_AttractionObjectLOS(UnkObject* self)
+UnkObject* BSTScatterTableDefaultKVStorage_QKey_AttractionObjectLOSUtils(UnkObject* self)
 {
     return self;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_AttractionObjectLOS
+}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_AttractionObjectLOSUtils
 
 // @f4 0x140836ec0
-namespace ns_BSTScatterTableEntry_QKey_AttractionObjectLOS {
+namespace ns_BSTScatterTableEntry_QKey_AttractionObjectLOSUtils {
 // Returns the object it is given, unchanged.
-void* BSTScatterTableEntry_QKey_AttractionObjectLOS(void* object)
+void* BSTScatterTableEntry_QKey_AttractionObjectLOSUtils(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_AttractionObjectLOS
+}   // namespace ns_BSTScatterTableEntry_QKey_AttractionObjectLOSUtils
 
 // @f4 0x140836ed0
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_AttractionObjectLOS {
+namespace ns_BSTScatterTableKernel_QTerminatorAddr_AttractionObjectLOSUtils {
 struct StaticObject;
 
-extern StaticObject BSTScatterTableKernel_deadbeef_171;  // a static object
+extern StaticObject BSTScatterTableKernel_deadbeef_AttractionObjectLOSUtils;  // a static object
 
 // src: reasoned name (one instance of a singleton getter). Returns the static object.
-StaticObject* BSTScatterTableKernel_QTerminatorAddr_AttractionObjectLOS()
+StaticObject* BSTScatterTableKernel_QTerminatorAddr_AttractionObjectLOSUtils()
 {
-    return &BSTScatterTableKernel_deadbeef_171;
+    return &BSTScatterTableKernel_deadbeef_AttractionObjectLOSUtils;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_AttractionObjectLOS
+}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_AttractionObjectLOSUtils
 
 // @f4 0x140836ee0
-namespace ns_BSTScatterTableDefaultKVStorage_QValue_AttractionObjectLOS {
+namespace ns_BSTScatterTableDefaultKVStorage_QValue_AttractionObjectLOSUtils {
 // src: reasoned name. An owner with an embedded member at +0x8.
 struct MemberOwner8 {
     char unk00[0x8];
@@ -1231,14 +1505,14 @@ struct MemberOwner8 {
 };
 
 // src: reasoned name (one instance of a member getter). Returns the address of the embedded member.
-void* BSTScatterTableDefaultKVStorage_QValue_AttractionObjectLOS(MemberOwner8* owner)
+void* BSTScatterTableDefaultKVStorage_QValue_AttractionObjectLOSUtils(MemberOwner8* owner)
 {
     return owner->member;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_AttractionObjectLOS
+}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_AttractionObjectLOSUtils
 
 // @f4 0x140836ef0
-namespace ns_BSTScatterTableEntry_QValue_AttractionObjectLOS {
+namespace ns_BSTScatterTableEntry_QValue_AttractionObjectLOSUtils {
 // src: reasoned name. An owner with an embedded member at +0x8.
 struct MemberOwner8 {
     char unk00[0x8];
@@ -1246,14 +1520,14 @@ struct MemberOwner8 {
 };
 
 // src: reasoned name (one instance of a member getter). Returns the address of the embedded member.
-void* BSTScatterTableEntry_QValue_AttractionObjectLOS(MemberOwner8* owner)
+void* BSTScatterTableEntry_QValue_AttractionObjectLOSUtils(MemberOwner8* owner)
 {
     return owner->member;
 }
-}   // namespace ns_BSTScatterTableEntry_QValue_AttractionObjectLOS
+}   // namespace ns_BSTScatterTableEntry_QValue_AttractionObjectLOSUtils
 
 // @f4 0x140836f00
-namespace ns_BSTScatterTableBase_Rehash_AttractionObjectLOS {
+namespace ns_BSTScatterTableBase_Rehash_AttractionObjectLOSUtils {
 // src: modding community
 struct MemoryManager;
 // src: reasoned
@@ -1263,7 +1537,7 @@ extern "C" void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uin
 // src: reasoned
 extern "C" void MemoryManager_Deallocate(MemoryManager* manager, void* ptr, bool aligned);
 // src: reasoned
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
+extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 
 // src: reasoned
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
@@ -1290,7 +1564,7 @@ struct ScatterEntry {
 // src: modding community
 struct BSTScatterTable;
 // src: reasoned
-extern "C" void BSTScatterTableKernel_SetAt_AttractionObjectLOS_2(
+extern "C" void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_NiPointer_AttractionObjectLOS_2(
     BSTScatterTable* table,
     ScatterEntry* entries,
     uint32_t hash,
@@ -1307,10 +1581,10 @@ struct BSTScatterTable {
     ScatterEntry* entries;
 
     // BSTScatterTable<uint64_t, uint64_t>::Grow instantiation; exact owner unverified
-    void BSTScatterTableBase_Rehash_AttractionObjectLOS();
+    void BSTScatterTableBase_Rehash_AttractionObjectLOSUtils();
 };
 
-void BSTScatterTable::BSTScatterTableBase_Rehash_AttractionObjectLOS() {
+void BSTScatterTable::BSTScatterTableBase_Rehash_AttractionObjectLOSUtils() {
     uint32_t oldCapacity = capacity;
     ScatterEntry* oldEntries = entries;
     uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
@@ -1341,15 +1615,262 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_AttractionObjectLOS() {
             --remaining;
             if (entry->next != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, entry->key, 0);
-                BSTScatterTableKernel_SetAt_AttractionObjectLOS_2(this, entries, hash, entry);
+                BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_NiPointer_AttractionObjectLOS_2(this, entries, hash, entry);
             }
             ++entry;
         }
         MemoryManager_Deallocate(MemoryManager::GetSingleton(), oldEntries, false);
     }
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_AttractionObjectLOS
+}   // namespace ns_BSTScatterTableBase_Rehash_AttractionObjectLOSUtils
+
+// @f4 0x140837030
+namespace ns_BSTHashMapBase_Remove_AttractionObjectLOSUtils {
+struct UnkTable
+{
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    void* unk20;
+};
+
+struct UnkOwner
+{
+    uint64_t unk00;
+    UnkTable table;
+};
+
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
+void BSTScatterTableKernel_ConditionalRemoveAt_AttractionObjectLOSUtils(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
+
+void BSTHashMapBase_Remove_AttractionObjectLOSUtils(UnkOwner* owner, uint64_t* key)
+{
+    UnkTable* table = &owner->table;
+    uint32_t hash;
+    bool result;
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSTScatterTableKernel_ConditionalRemoveAt_AttractionObjectLOSUtils(table, table->unk20, hash, key, &result);
+}
+}   // namespace ns_BSTHashMapBase_Remove_AttractionObjectLOSUtils
+
+// @f4 0x140837080
+namespace ns_BSTScatterTableKernel_Remove_AttractionObjectLOSUtils {
+struct ScatterTable64;
+struct ScatterTableEntry64;
+
+// The removed entry's copy.  src: reasoned name
+struct RemovedEntry {
+    uint64_t key;
+    uint64_t value;
+};
+
+bool BSTScatterTableKernel_ConditionalRemoveAt_AttractionObjectLOSUtils(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
+
+// Removes the key, discarding the removed entry.
+bool BSTScatterTableKernel_Remove_AttractionObjectLOSUtils(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key)
+{
+    RemovedEntry removed;
+    return BSTScatterTableKernel_ConditionalRemoveAt_AttractionObjectLOSUtils(table, entries, count, key, &removed);
+}
+}   // namespace ns_BSTScatterTableKernel_Remove_AttractionObjectLOSUtils
+
+// @f4 0x1408370a0
+namespace ns_BSTScatterTableBase_RemoveImpl_AttractionObjectLOSUtils {
+struct HashMap
+{
+	uint64_t unk00;  // 00
+	uint64_t unk08;  // 08
+	uint64_t unk10;  // 10
+	uint64_t unk18;  // 18
+	void* entries;   // 20
+};
+
+void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
+bool BSTScatterTableKernel_ConditionalRemoveAt_AttractionObjectLOSUtils(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
+
+bool BSTScatterTableBase_RemoveImpl_AttractionObjectLOSUtils(HashMap* a_map, void** a_key)
+{
+	uint32_t hash;
+	bool result;
+	BSCRC32_GenerateCRC_uint64(&hash, *a_key, 0);
+	return BSTScatterTableKernel_ConditionalRemoveAt_AttractionObjectLOSUtils(a_map, a_map->entries, hash, a_key, &result);
+}
+}   // namespace ns_BSTScatterTableBase_RemoveImpl_AttractionObjectLOSUtils
+
+// @f4 0x1408370f0
+namespace ns_BSTArray_RemoveLast_AttractionObjectLOSUtils {
+class Ref {
+public:
+    virtual void Unk00();
+    virtual void DeleteThis();  // slot 1
+    volatile long refCount;     // 08
+};
+struct Stack {
+    Ref** items;  // 00
+    char pad08[8];
+    uint32_t count;         // 10
+};
+
+// Pops the top reference, releasing it.
+void BSTArray_RemoveLast_AttractionObjectLOSUtils(Stack* stack)
+{
+    Ref* top = stack->items[stack->count - 1];
+    if (top && _InterlockedDecrement(&top->refCount) == 0) {
+        top->DeleteThis();
+    }
+    --stack->count;
+}
+}   // namespace ns_BSTArray_RemoveLast_AttractionObjectLOSUtils
+
+// @f4 0x140837130
+namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_NiPointer_AttractionObjectLOS_2 {
+// BSTScatterTable<uint64_t, uint64_t>  // src: modding community
+class BSTScatterTable {
+public:
+    // src: modding community
+    struct Entry {
+        uint64_t key;
+        uint64_t value;
+        Entry* next;
+    };
+
+    uint32_t tableFlags;
+    uint32_t capacity;
+    uint32_t freeCount;
+    uint32_t freeOffset;
+    Entry* sentinel;
+
+    // BSTScatterTable<uint64_t, uint64_t>::InsertNoGrow instantiation; exact owner unverified
+    bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_NiPointer_AttractionObjectLOS_2(Entry* entries, uint32_t hash, const Entry* entry);
+};
+
+extern "C" {
+// src: reasoned
+BSTScatterTable::Entry* BSTScatterTableKernel_GetNewEntry_AttractionObjectLOSUtils(BSTScatterTable* table, BSTScatterTable::Entry* entries);
+// src: reasoned
+void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
+}
+
+bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_NiPointer_AttractionObjectLOS_2(Entry* entries, uint32_t hash, const Entry* entry) {
+    bool result = false;
+    if (entries) {
+        Entry* bucket = &entries[hash & (capacity - 1)];
+        if (!bucket->next) {
+            memcpy_s(bucket, sizeof(Entry), entry, sizeof(Entry));
+            bucket->next = sentinel;
+            --freeCount;
+        } else {
+            Entry* freeSlot = BSTScatterTableKernel_GetNewEntry_AttractionObjectLOSUtils(this, entries);
+            uint32_t existingHash;
+            BSCRC32_GenerateCRC_uint64(&existingHash, bucket->key, 0);
+            Entry* home = &entries[existingHash & (capacity - 1)];
+            if (bucket == home) {
+                memcpy_s(freeSlot, sizeof(Entry), entry, sizeof(Entry));
+                freeSlot->next = bucket->next;
+                bucket->next = freeSlot;
+            } else {
+                while (home->next != bucket) {
+                    home = home->next;
+                }
+                memcpy_s(freeSlot, sizeof(Entry), bucket, sizeof(Entry));
+                home->next = freeSlot;
+                memcpy_s(bucket, sizeof(Entry), entry, sizeof(Entry));
+                bucket->next = sentinel;
+            }
+        }
+        result = true;
+    }
+    return result;
+}
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_NiPointer_AttractionObjectLOS_2
+
+// @f4 0x140837280
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_NiPointer_AttractionObjectLOS_2 {
+struct HashMap
+{
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    void* entries;  // 20
+};
+
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_NiPointer_AttractionObjectLOS(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
+void BSTScatterTableBase_Rehash_AttractionObjectLOSUtils(HashMap* map);
+
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_NiPointer_AttractionObjectLOS_2(HashMap* map, void** key, void** value)
+{
+    bool result;
+    uint32_t hash;
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    const uint32_t keyHash = hash;
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_NiPointer_AttractionObjectLOS(map, map->entries, keyHash, key, value, &result))
+        BSTScatterTableBase_Rehash_AttractionObjectLOSUtils(map);
+}
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_NiPointer_AttractionObjectLOS_2
+
+// @f4 0x140837310
+#pragma push_macro("hkSse_floatTwo")
+namespace ns_bhkPickData_SetStartEnd_hkVector4f {
+// hkMath::hkSse_floatTwo is the game's (2, 2, 2, 2) reciprocal constant; here it
+// is bound under its address in the executable.
+#define hkSse_floatTwo hkMath_hkSse_floatTwo
+
+class hknpCollisionFilter;
+
+struct hkcdRay
+{
+	hkVector4f m_origin;
+	hkVector4f m_direction;
+	hkVector4f m_invDirection;
+}; // src: PDB 1.10.155
+
+class hknpRayCastQuery
+{
+public:
+	hknpCollisionFilter* m_filter;
+	unsigned int m_materialId;
+	unsigned int m_collisionFilterInfo;
+	unsigned __int64 m_userData;
+	unsigned char m_levelOfDetail;
+	unsigned char m_headerPad[7];
+	hkcdRay m_ray;
+}; // src: PDB 1.10.155
+
+class bhkPickData
+{
+public:
+	hknpRayCastQuery npCastQuery;
+
+	void SetStartEnd(const hkVector4f& arStart, const hkVector4f& arEnd);
+}; // src: PDB 1.10.155
+
+// Sets the pick ray's origin and direction and the per-component reciprocal of
+// the direction; the low 24 bits of the reciprocal's w lane carry the sign mask
+// of the direction's components.
+// src: PC_PDB_2019 0x140837310
+void bhkPickData::SetStartEnd(const hkVector4f& arStart, const hkVector4f& arEnd)
+{
+	hkVector4f dir;
+	dir.setSub(arEnd, arStart);
+	dir.setComponent<3>(hkSimdFloat32::getConstant<HK_QUADREAL_1>()); // the (1, 1, 1, 1) constant
+	dir.zeroIfTrue(dir.equalZero());
+
+	hkVector4f invDir;
+	invDir.setReciprocal<HK_ACC_23_BIT, HK_DIV_SET_MAX>(dir);
+
+	const int signBits = dir.greaterEqualZero().getMask<hkVector4ComparisonMask::MASK_XYZ>();
+	invDir.setInt24W(signBits);
+
+	npCastQuery.m_ray.m_direction = dir;
+	npCastQuery.m_ray.m_invDirection = invDir;
+	npCastQuery.m_ray.m_origin = arStart;
+}
+}   // namespace ns_bhkPickData_SetStartEnd_hkVector4f
+#pragma pop_macro("hkSse_floatTwo")
 
 // @f4 0x142a6e4a0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AttractionObjectLOS {
@@ -1382,60 +1903,60 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_AttractionObjectLOS
 
 // @f4 0x142a6e4e0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AttractionObjectLOS {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_AttractionObjectLOS();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AttractionObjectLOS {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AttractionObjectLOS();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_AttractionObjectLOS()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AttractionObjectLOS()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_AttractionObjectLOS);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AttractionObjectLOS);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AttractionObjectLOS
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AttractionObjectLOS
 
 // @f4 0x142a6e4f0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AttractionObjectLOS_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_AttractionObjectLOS_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_AttractionObjectLOS {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_AttractionObjectLOS();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_AttractionObjectLOS_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_AttractionObjectLOS()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_AttractionObjectLOS_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_AttractionObjectLOS);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AttractionObjectLOS_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_AttractionObjectLOS
 
 // @f4 0x142a6e500
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AttractionObjectLOS_3 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_AttractionObjectLOS_3;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AttractionObjectLOS {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AttractionObjectLOS;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_AttractionObjectLOS_3(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_AttractionObjectLOS_3);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AttractionObjectLOS(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AttractionObjectLOS);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AttractionObjectLOS_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AttractionObjectLOS
 
 // @f4 0x142a6e510
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AttractionObjectLOS_4 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_AttractionObjectLOS_4();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_AttractionObjectLOS {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_AttractionObjectLOS();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_AttractionObjectLOS_4()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_AttractionObjectLOS()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_AttractionObjectLOS_4);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_AttractionObjectLOS);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AttractionObjectLOS_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_AttractionObjectLOS
 
 // @f4 0x142a6e520
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AttractionObjectLOS_5 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_AttractionObjectLOS_5;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AttractionObjectLOS {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AttractionObjectLOS;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_AttractionObjectLOS_5(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_AttractionObjectLOS_5);
+void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AttractionObjectLOS(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AttractionObjectLOS);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AttractionObjectLOS_5
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AttractionObjectLOS
 
 // @f4 0x142a6e530
 namespace ns_init_AttractMapLock {
@@ -1485,11 +2006,11 @@ void init_DEG_360_AttractionObjectLOS()
 // @f4 0x142a6e5a0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AttractionObjectLOS {
 extern unsigned char EmptyIdentifierSC_AttractionObjectLOS[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_AttractionObjectLOS()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_AttractionObjectLOS, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_AttractionObjectLOS, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AttractionObjectLOS
 
@@ -1583,12 +2104,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -1600,46 +2121,46 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AttractionObjectLOS
 
 // @f4 0x142bc3700
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AttractionObjectLOS {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AttractionObjectLOS {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_AttractionObjectLOS()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AttractionObjectLOS()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AttractionObjectLOS
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AttractionObjectLOS
 
 // @f4 0x142bc3710
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AttractionObjectLOS_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_AttractionObjectLOS {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_AttractionObjectLOS_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_AttractionObjectLOS()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AttractionObjectLOS_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_AttractionObjectLOS
 
 // @f4 0x142bc3720
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AttractionObjectLOS_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AttractionObjectLOS {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_AttractionObjectLOS_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AttractionObjectLOS()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AttractionObjectLOS_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AttractionObjectLOS
 
 // @f4 0x142bc3730
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AttractionObjectLOS_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_AttractionObjectLOS {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_AttractionObjectLOS_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_AttractionObjectLOS()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AttractionObjectLOS_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_AttractionObjectLOS
 
 // @f4 0x142bc3740
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AttractionObjectLOS_5 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AttractionObjectLOS {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_AttractionObjectLOS_5()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AttractionObjectLOS()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AttractionObjectLOS_5
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AttractionObjectLOS

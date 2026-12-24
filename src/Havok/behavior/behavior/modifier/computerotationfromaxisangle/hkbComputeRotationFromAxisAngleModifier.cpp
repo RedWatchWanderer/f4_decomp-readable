@@ -6,7 +6,7 @@
 #include <new>
 
 // @f4 0x141ece440
-namespace ns_hkbComputeRotationFromAxisAngleModifier_ctor_void {
+namespace ns_hkbComputeRotationFromAxisAngleModifier_ctor {
 struct Object;
 
 struct Object
@@ -25,7 +25,7 @@ extern __m128 g_vectorfConstants_32_m128_f32_0;
 extern unsigned char hkbComputeRotationFromAxisAngleModifier_vftable[];
 void hkbNode_ctor_hkbNodeType(void*, int);
 
-void* hkbComputeRotationFromAxisAngleModifier_ctor_void(Object* apArg1)
+void* hkbComputeRotationFromAxisAngleModifier_ctor(Object* apArg1)
 {
     hkbNode_ctor_hkbNodeType(apArg1, 0x45);
     apArg1->m50 = 1;
@@ -36,13 +36,13 @@ void* hkbComputeRotationFromAxisAngleModifier_ctor_void(Object* apArg1)
     (&apArg1->m80)[0] = 0;
     return apArg1;
 }
-}   // namespace ns_hkbComputeRotationFromAxisAngleModifier_ctor_void
+}   // namespace ns_hkbComputeRotationFromAxisAngleModifier_ctor
 
 // @f4 0x141ece490
-namespace ns_hkbComputeRotationFromAxisAngleModifier_ctor_hkbComputeRotationFromAxisAngleModifier {
+namespace ns_hkbComputeRotationFromAxisAngleModifier_ctor_2 {
 struct ModifierObject;
 
-void hkbNode_ctor_hkbNode(ModifierObject* self, const ModifierObject* source);
+void hkbNode_ctor(ModifierObject* self, const ModifierObject* source);
 
 extern char hkbModifier_vftable;
 extern char hkbComputeRotationFromAxisAngleModifier_vftable;
@@ -58,9 +58,9 @@ struct ModifierObject
     uint32_t unk80;
 };
 
-ModifierObject* hkbComputeRotationFromAxisAngleModifier_ctor_hkbComputeRotationFromAxisAngleModifier(ModifierObject* self, const ModifierObject* source)
+ModifierObject* hkbComputeRotationFromAxisAngleModifier_ctor_2(ModifierObject* self, const ModifierObject* source)
 {
-    hkbNode_ctor_hkbNode(self, source);
+    hkbNode_ctor(self, source);
     self->vtable = &hkbModifier_vftable;
     self->unk50 = source->unk50;
     self->vtable = &hkbComputeRotationFromAxisAngleModifier_vftable;
@@ -69,7 +69,7 @@ ModifierObject* hkbComputeRotationFromAxisAngleModifier_ctor_hkbComputeRotationF
     self->unk80 = source->unk80;
     return self;
 }
-}   // namespace ns_hkbComputeRotationFromAxisAngleModifier_ctor_hkbComputeRotationFromAxisAngleModifier
+}   // namespace ns_hkbComputeRotationFromAxisAngleModifier_ctor_2
 
 // @f4 0x141ece4f0
 namespace ns_hkbComputeRotationFromAxisAngleModifier_activate {
@@ -92,7 +92,7 @@ namespace ns_hkbComputeRotationFromAxisAngleModifier_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkbComputeRotationFromAxisAngleModifier_ctor_hkbComputeRotationFromAxisAngleModifier(uint64_t, uint64_t);
+extern void hkbComputeRotationFromAxisAngleModifier_ctor_2(uint64_t, uint64_t);
 
 void hkbComputeRotationFromAxisAngleModifier_cloneNode(uint64_t argument1)
 {
@@ -103,7 +103,7 @@ void hkbComputeRotationFromAxisAngleModifier_cloneNode(uint64_t argument1)
   if (value1 == 0) {
     return;
   }
-  hkbComputeRotationFromAxisAngleModifier_ctor_hkbComputeRotationFromAxisAngleModifier((uint64_t)(value1), (uint64_t)(argument1));
+  hkbComputeRotationFromAxisAngleModifier_ctor_2((uint64_t)(value1), (uint64_t)(argument1));
   return;
 }
 }   // namespace ns_hkbComputeRotationFromAxisAngleModifier_cloneNode

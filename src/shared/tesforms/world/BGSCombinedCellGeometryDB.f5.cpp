@@ -213,13 +213,13 @@ template <class T> class NiPointer {
     }
     T *m_pObject;
 };
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 class MemoryContext {
     unsigned previous;
 
   public:
-    MemoryContext(unsigned context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContext() { etMemContextS_2 = previous; }
+    MemoryContext(unsigned context) : previous(etMemContextS) { etMemContextS = context; }
+    ~MemoryContext() { etMemContextS = previous; }
 };
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 namespace BSCRC32 {
@@ -240,7 +240,7 @@ struct CloneTable {
 };
 struct NoOpPreviousValueFunctor {};
 // GetNewEntry takes the kernel and its current entry array.
-extern CloneEntry *BSTScatterTableKernel_GetNewEntry_BGSCombinedCellGeometryDB_2(CloneTable *, CloneEntry *);
+extern CloneEntry *BSTScatterTableKernel_GetNewEntry_BSFadeNode(CloneTable *, CloneEntry *);
 static inline unsigned Hash(BSGeometry *geom) {
     unsigned crc;
     BSCRC32::GenerateCRC(crc, reinterpret_cast<unsigned __int64>(geom), 0);
@@ -248,7 +248,7 @@ static inline unsigned Hash(BSGeometry *geom) {
 }
 // GetNewEntry, Rehash and SetAt receive the table kernel as its first argument.
 // @f4-second-body 0x140361bf0
-bool BSTScatterTableKernel_SetAt_BGSCombinedCellGeometryDB_2(CloneTable *self, CloneEntry *apTable, unsigned auiHashValue, BSGeometry *const &aKey,
+bool BSTScatterTableKernel_SetAt_BSGeometry_NiPointer_BSFadeNode_NoOpPreviousValueFunctor(CloneTable *self, CloneEntry *apTable, unsigned auiHashValue, BSGeometry *const &aKey,
                    const NiPointer<BSFadeNode> &aValue, NoOpPreviousValueFunctor &arPreviousValueHandler) {
     bool inserted = false;
     if (apTable) {
@@ -268,7 +268,7 @@ bool BSTScatterTableKernel_SetAt_BGSCombinedCellGeometryDB_2(CloneTable *self, C
                 iter = iter->next;
             } while (iter != self->sentinel);
             if (!inserted) {
-                CloneEntry *fresh = BSTScatterTableKernel_GetNewEntry_BGSCombinedCellGeometryDB_2(self, apTable);
+                CloneEntry *fresh = BSTScatterTableKernel_GetNewEntry_BSFadeNode(self, apTable);
                 if (fresh) {
                     CloneEntry *home = &apTable[Hash(target->key) & size_t(self->capacity - 1)];
                     if (target == home) {
@@ -289,7 +289,7 @@ bool BSTScatterTableKernel_SetAt_BGSCombinedCellGeometryDB_2(CloneTable *self, C
     return inserted;
 }
 // Rehash takes the same kernel on insertion failure.
-extern void BSTScatterTableBase_Rehash_BGSCombinedCellGeometryDB_2(CloneTable *);
+extern void BSTScatterTableBase_Rehash_BSFadeNode(CloneTable *);
 struct SpinWait {
     unsigned retries;
     SpinWait() : retries(0) {}
@@ -344,8 +344,8 @@ void BGSCombinedCellGeometryDB_LoadTask_StoreClone(BGSCombinedCellGeometryDB::Lo
     CloneTable &table = self->CloneMap.kernel;
     const unsigned hash = Hash(apGeom);
     NoOpPreviousValueFunctor ignore;
-    while (!BSTScatterTableKernel_SetAt_BGSCombinedCellGeometryDB_2(&table, table.entries, hash, apGeom, arspClone, ignore))
-        BSTScatterTableBase_Rehash_BGSCombinedCellGeometryDB_2(&table);
+    while (!BSTScatterTableKernel_SetAt_BSGeometry_NiPointer_BSFadeNode_NoOpPreviousValueFunctor(&table, table.entries, hash, apGeom, arspClone, ignore))
+        BSTScatterTableBase_Rehash_BSFadeNode(&table);
 }
 
 // src: PC_PDB_2019 0x14036cc50

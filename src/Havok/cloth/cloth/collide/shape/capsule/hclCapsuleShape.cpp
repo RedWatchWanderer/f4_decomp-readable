@@ -37,7 +37,7 @@ __m128 hkMath_quadReciprocalSquareRoot_hclCapsuleShape(__m128 input)
 }   // namespace ns_hkMath_quadReciprocalSquareRoot_hclCapsuleShape
 
 // @f4 0x141f807e0
-namespace ns_hclCapsuleShape_ctor_hkVector4f_hkVector4f_float {
+namespace ns_hclCapsuleShape_ctor_hkVector4f {
 // The class vtable.  src: symbol (??_7hclCapsuleShape@@6B@)
 extern "C" char hclCapsuleShape_vftable[];
 
@@ -58,7 +58,7 @@ struct hclCapsuleShape {
 // Binding a reference to the vtable field pins the store order: the vtable
 // store then stays after the two field stores, and rbx is saved just before
 // the call.
-hclCapsuleShape* hclCapsuleShape_ctor_hkVector4f_hkVector4f_float(hclCapsuleShape* self, void* pCenter,
+hclCapsuleShape* hclCapsuleShape_ctor_hkVector4f(hclCapsuleShape* self, void* pCenter,
                                void* pDirection, float fRadius)
 {
     void*& pVTable = self->m_pVTable;
@@ -72,7 +72,7 @@ hclCapsuleShape* hclCapsuleShape_ctor_hkVector4f_hkVector4f_float(hclCapsuleShap
 
     return self;
 }
-}   // namespace ns_hclCapsuleShape_ctor_hkVector4f_hkVector4f_float
+}   // namespace ns_hclCapsuleShape_ctor_hkVector4f
 
 // @f4 0x141f80820
 namespace ns_hclCapsuleShape_init {

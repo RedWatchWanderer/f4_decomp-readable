@@ -456,7 +456,7 @@ void hkArrayBase::clear() {
 }   // namespace ns_hkArrayBase_hkRefPtr_hkxVertexAnimation_clear
 
 // @f4 0x141a874f0
-namespace ns_hkArray_clearAndDeallocate_hkxMeshSectionReflection {
+namespace ns_hkArray_clearAndDeallocate_hkMeshBoneIndexMapping {
 class hkContainerHeapAllocator
 {
 public:
@@ -536,10 +536,10 @@ void hkArray<T, A>::clearAndDeallocate()
 }
 
 template void hkArray<hkaMeshBinding::hkMeshBoneIndexMapping, hkContainerHeapAllocator>::clearAndDeallocate();
-}   // namespace ns_hkArray_clearAndDeallocate_hkxMeshSectionReflection
+}   // namespace ns_hkArray_clearAndDeallocate_hkMeshBoneIndexMapping
 
 // @f4 0x141a875b0
-namespace ns_hkArray_clearAndDeallocate_hkxMeshSectionReflection_2 {
+namespace ns_hkArray_clearAndDeallocate_hkxIndexBuffer {
 // Havok array of reference-counted pointers: releases every element, newest first, then frees the
 // buffer unless the array does not own it.
 
@@ -667,10 +667,10 @@ void hkArray<hkRefPtr<hkxIndexBuffer>, hkContainerHeapAllocator>::clearAndDeallo
     m_data = 0;
     m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
 }
-}   // namespace ns_hkArray_clearAndDeallocate_hkxMeshSectionReflection_2
+}   // namespace ns_hkArray_clearAndDeallocate_hkxIndexBuffer
 
 // @f4 0x141a87680
-namespace ns_hkArray_clearAndDeallocate_hkxMeshSectionReflection_3 {
+namespace ns_hkArray_clearAndDeallocate_hkRefPtr_hkxVertexAnimation {
 // Havok array of reference-counted pointers: releases every element, newest first, then frees the
 // buffer unless the array does not own it.
 
@@ -798,4 +798,4 @@ void hkArray<hkRefPtr<hkxVertexAnimation>, hkContainerHeapAllocator>::clearAndDe
     m_data = 0;
     m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
 }
-}   // namespace ns_hkArray_clearAndDeallocate_hkxMeshSectionReflection_3
+}   // namespace ns_hkArray_clearAndDeallocate_hkRefPtr_hkxVertexAnimation

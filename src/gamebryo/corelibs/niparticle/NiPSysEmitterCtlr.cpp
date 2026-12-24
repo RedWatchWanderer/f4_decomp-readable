@@ -227,7 +227,7 @@ bool NiPSysEmitterCtlr_IsEqual(NiPSysEmitterCtlr* self, NiPSysEmitterCtlr* other
 // @f4 0x141c5d400
 namespace ns_NiPSysEmitterCtlr_CreateObject {
 // The calling thread's current allocation context id.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct MemoryManager;
 
@@ -247,13 +247,13 @@ inline MemoryManager* GetMemoryManager() throw()
 }
 
 class NiPSysModifierCtlr;
-void NiPSysModifierCtlr_ctor_void(NiPSysModifierCtlr* controller) throw();
+void NiPSysModifierCtlr_ctor(NiPSysModifierCtlr* controller) throw();
 
 // The controller base.  src: Gamebryo naming
 // Its own constructor is out of line in the game; here it is the one call.
 class __declspec(novtable) NiPSysModifierCtlr {
 public:
-    NiPSysModifierCtlr() throw() { NiPSysModifierCtlr_ctor_void(this); }
+    NiPSysModifierCtlr() throw() { NiPSysModifierCtlr_ctor(this); }
     virtual ~NiPSysModifierCtlr() throw();
 
     void* operator new(size_t size) throw() { return MemoryManager_Allocate(GetMemoryManager(), size, 0, false); }
@@ -303,8 +303,8 @@ public:
 
 // Switches the thread's allocation context for as long as it lives.
 struct AllocationContextScope {
-    AllocationContextScope(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~AllocationContextScope() throw() { etMemContextS_2 = saved; }
+    AllocationContextScope(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~AllocationContextScope() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -652,8 +652,8 @@ namespace ns_NiPSysEmitterCtlr_CreateBlendInterpolator {
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void*, void*);
-unsigned int NiBlendFloatInterpolator_ctor_bool_float_u_char(unsigned __int64, unsigned int, float, unsigned int);
-unsigned int NiBlendBoolInterpolator_ctor_bool_float_u_char(unsigned __int64, unsigned int, float, unsigned int);
+unsigned int NiBlendFloatInterpolator_ctor_bool(unsigned __int64, unsigned int, float, unsigned int);
+unsigned int NiBlendBoolInterpolator_ctor_bool(unsigned __int64, unsigned int, float, unsigned int);
 
 unsigned int NiPSysEmitterCtlr_CreateBlendInterpolator(void*, unsigned short auiArg1, unsigned char auiArg2, void*, float afArg4, unsigned char auiArg5)
 {
@@ -668,7 +668,7 @@ unsigned int NiPSysEmitterCtlr_CreateBlendInterpolator(void*, unsigned short aui
 	{
 	return 0;
 	}
-	return NiBlendFloatInterpolator_ctor_bool_float_u_char(r1, (unsigned char)((unsigned char)auiArg2), afArg4, (unsigned char)auiArg5);
+	return NiBlendFloatInterpolator_ctor_bool(r1, (unsigned char)((unsigned char)auiArg2), afArg4, (unsigned char)auiArg5);
 
 	}
 	if ((unsigned short)auiArg1 == 1)
@@ -680,7 +680,7 @@ unsigned int NiPSysEmitterCtlr_CreateBlendInterpolator(void*, unsigned short aui
 	unsigned __int64 r4 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x50, 0, false);
 	if (r4)
 	{
-	return NiBlendBoolInterpolator_ctor_bool_float_u_char(r4, (unsigned char)((unsigned char)auiArg2), afArg4, (unsigned char)auiArg5);
+	return NiBlendBoolInterpolator_ctor_bool(r4, (unsigned char)((unsigned char)auiArg2), afArg4, (unsigned char)auiArg5);
 
 	}
 	}
@@ -741,7 +741,7 @@ uint64_t NiPSysEmitterCtlr_ProcessClone(uint64_t arg1, uint64_t arg2)
 }   // namespace ns_NiPSysEmitterCtlr_ProcessClone
 
 // @f4 0x141c5e270
-namespace ns_NiPSysEmitterCtlr_ctor_void {
+namespace ns_NiPSysEmitterCtlr_ctor {
 struct Object
 {
 	void** pVtable;
@@ -753,11 +753,11 @@ struct Object
 	volatile unsigned char u78;
 };
 extern void* NiPSysEmitterCtlr_vftable[];
-void NiPSysModifierCtlr_ctor_void(Object* apThis);
+void NiPSysModifierCtlr_ctor(Object* apThis);
 
-Object* NiPSysEmitterCtlr_ctor_void(Object* apThis)
+Object* NiPSysEmitterCtlr_ctor(Object* apThis)
 {
-	NiPSysModifierCtlr_ctor_void(apThis);
+	NiPSysModifierCtlr_ctor(apThis);
 	apThis->pVtable = NiPSysEmitterCtlr_vftable;
 	apThis->u60 = 0;
 	apThis->u68 = 0;
@@ -766,7 +766,7 @@ Object* NiPSysEmitterCtlr_ctor_void(Object* apThis)
 	apThis->u70 = 0xff7fffff;
 	return apThis;
 }
-}   // namespace ns_NiPSysEmitterCtlr_ctor_void
+}   // namespace ns_NiPSysEmitterCtlr_ctor
 
 // @f4 0x141c5e2b0
 namespace ns_NiPSysEmitterCtlr_InterpolatorIsCorrectType {

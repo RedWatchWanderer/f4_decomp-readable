@@ -98,7 +98,7 @@ struct ObjectTypeMap {
     ObjectTypeTable table;
 };
 // The map passes the address of the string key and the captured machine and array index.
-extern bool BSTScatterTableKernel_ConditionalRemoveAt_BSScriptInternalVirtualMachine_7(ObjectTypeTable* self, ObjectTypeEntry* entries, unsigned crc,
+extern bool BSTScatterTableKernel_ConditionalRemoveAt_ObjectTypeInfo(ObjectTypeTable* self, ObjectTypeEntry* entries, unsigned crc,
                           const BSFixedString& key, RemovalMatch& fn);
 
 struct TypePtr {
@@ -237,7 +237,7 @@ void VirtualMachine::Update(float afUpdateBudget) {
                         ObjectTypeTable& table = kObjectTypeMap.table;
                         unsigned crc;
                         BSCRC32::GenerateCRC(crc, reinterpret_cast<uint64_t>(type->sName.pData), 0);
-                        BSTScatterTableKernel_ConditionalRemoveAt_BSScriptInternalVirtualMachine_7(&table, table.entries, crc, type->sName, fn);
+                        BSTScatterTableKernel_ConditionalRemoveAt_ObjectTypeInfo(&table, table.entries, crc, type->sName, fn);
                         kTypesToUnload.RemoveAt(i);
                     } else {
                         ++i;

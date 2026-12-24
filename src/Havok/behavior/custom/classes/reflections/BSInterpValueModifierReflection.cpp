@@ -55,14 +55,14 @@ void* getVtableBSInterpValueModifier()
 namespace ns_init_BSInterpValueModifierClass {
 extern unsigned char BSInterpValueModifierClass_Members[];
 extern unsigned char BSInterpValueModifier_Default[];
-extern unsigned char hkbModifierClass_2[];
+extern unsigned char hkbModifierClass[];
 extern unsigned char BSInterpValueModifierClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, void*, int64_t, int, int);
 
 void init_BSInterpValueModifierClass()
 {
-    hkClass_ctor(BSInterpValueModifierClass, "BSInterpValueModifier", hkbModifierClass_2, 112, 0, 0, 0, 0, BSInterpValueModifierClass_Members, 5, BSInterpValueModifier_Default, 0, 0, 0);
+    hkClass_ctor(BSInterpValueModifierClass, "BSInterpValueModifier", hkbModifierClass, 112, 0, 0, 0, 0, BSInterpValueModifierClass_Members, 5, BSInterpValueModifier_Default, 0, 0, 0);
 }
 }   // namespace ns_init_BSInterpValueModifierClass
 

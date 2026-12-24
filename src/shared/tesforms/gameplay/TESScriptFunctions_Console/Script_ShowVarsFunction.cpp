@@ -150,7 +150,7 @@ public:
     BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> spVM;   // 0xb0
 };
 
-extern GameVM* BSTSingletonSDMBase_pinstanceS_45;
+extern GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;
 
 // The console's alias walk takes one of these.  // src: reasoned
 class TESObjectREFRDef
@@ -318,7 +318,7 @@ bool Script::ShowVarsFunction(const SCRIPT_PARAMETER* apParameters, const char* 
     if (apRefObject != nullptr)
     {
         PrintHeader printHeader;
-        BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pvm(BSTSingletonSDMBase_pinstanceS_45->spVM);
+        BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pvm(BSTSingletonSDMBase_pinstanceS_GameVM->spVM);
         MagicEffectPrintHeader printEffectHeader;
 
         PrintPapyrusValues_lambda_5aba31ef(pvm->GetObjectHandlePolicy().GetHandleForObject(apRefObject->cFormType, apRefObject),

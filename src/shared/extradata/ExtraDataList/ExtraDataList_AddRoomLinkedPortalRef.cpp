@@ -19,14 +19,14 @@ protected:
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern int BSUntypedPointerHandle_21_5_hNull;
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 uint64_t GetOrCreateRoomRefData();
 
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 void ExtraDataList_AddRoomLinkedPortalRef(uint8_t *self,int *a2)
@@ -43,14 +43,14 @@ void ExtraDataList_AddRoomLinkedPortalRef(uint8_t *self,int *a2)
     }
     else {
         v4 = ((uint8_t *)(((::ExtraDataList *)(self))->GetExtraData('w')));
-        if (v4 == (uint8_t *)0x0) goto LAB_140091794;
+        if (v4 == (uint8_t *)0x0) goto LAB;
         v3 = *(int **)(v4 + 0x18);
     }
     if (v3 != (int *)0x0) {
         v2 = *a2;
         v5 = v3;
         do {
-            if (*v5 == v2) goto LAB_140091794;
+            if (*v5 == v2) goto LAB;
             v5 = *(int **)(v5 + 2);
         } while (v5 != (int *)0x0);
         if (v2 != 0) {
@@ -76,7 +76,7 @@ void ExtraDataList_AddRoomLinkedPortalRef(uint8_t *self,int *a2)
             }
         }
     }
-LAB_140091794:
+LAB:
     ;
     return;
 }

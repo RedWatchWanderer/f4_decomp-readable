@@ -246,14 +246,14 @@ static inline float ExtractHavokComponent(const __m128& v, int i)
     return _mm_cvtss_f32(s);
 }
 
-extern BGSDecalManager* BSTSingletonSDMBase_pinstanceS_48;
+extern BGSDecalManager* BSTSingletonSDMBase_pinstanceS_BGSDecalManager;
 extern uint64_t customDecalLayerCollision_TESObjectREFR;
 extern uint32_t S51_TESObjectREFR;
 
 struct BSAutoMemContext
 {
-    explicit BSAutoMemContext(unsigned int auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~BSAutoMemContext() { etMemContextS_2 = uiPrevious; }
+    explicit BSAutoMemContext(unsigned int auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~BSAutoMemContext() { etMemContextS = uiPrevious; }
     unsigned int uiPrevious;
 };
 
@@ -407,7 +407,7 @@ void TESObjectREFR::ApplyDecal()
                     static_cast<float>(parameters->red),
                     static_cast<float>(parameters->green),
                     static_cast<float>(parameters->blue)) * (1.0f / 255.0f);
-                BSTSingletonSDMBase_pinstanceS_48->AddDecal(decalData, true, group);
+                BSTSingletonSDMBase_pinstanceS_BGSDecalManager->AddDecal(decalData, true, group);
             }
         }
     }

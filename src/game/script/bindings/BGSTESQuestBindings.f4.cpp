@@ -157,11 +157,11 @@ public:
     unsigned short sMaxLen;
 };
 
-extern const char string_2[];
+extern const char str_empty[];
 
 template <class T, unsigned int N, class Policy> inline const T* BSStringT<T, N, Policy>::c_str() const
 {
-    return pString ? pString : string_2;
+    return pString ? pString : str_empty;
 }
 
 // src: PC_PDB_2019 (TESForm)
@@ -208,9 +208,9 @@ private:
 };
 } // namespace GameScript
 
-extern GameScript::QuestCallbackMgr* BSTSingletonSDMBase_pinstanceS_317;
-extern const char string_1299[];
-extern const char string_1300[];
+extern GameScript::QuestCallbackMgr* BSTSingletonSDMBase_pinstanceS_QuestCallbackMgr;
+extern const char str_attempting_to_start_event_scoped_quest_o[];
+extern const char str_d_is_an_invalid_value_for_a_stage_ignori[];
 
 namespace GameScript
 {
@@ -224,7 +224,7 @@ bool latentMem_Quest_SetCurrentStageID(BSScript::IVirtualMachine* apVM, unsigned
     bool willBeStartingQuest = false;
     if (apSelf->IsStopping())
     {
-        LogFormError(apSelf, string_1299, apVM, auiStackID, BSScript::ErrorLogger::kError);
+        LogFormError(apSelf, str_attempting_to_start_event_scoped_quest_o, apVM, auiStackID, BSScript::ErrorLogger::kError);
     }
     else if ((unsigned int)arg1 <= 0xffff)
     {
@@ -234,28 +234,28 @@ bool latentMem_Quest_SetCurrentStageID(BSScript::IVirtualMachine* apVM, unsigned
             if (willBeStartingQuest)
             {
                 bWaiting = true;
-                BSTSingletonSDMBase_pinstanceS_317->WaitForQuestStart(apSelf->GetFormID(), usStage, auiStackID, apVM);
+                BSTSingletonSDMBase_pinstanceS_QuestCallbackMgr->WaitForQuestStart(apSelf->GetFormID(), usStage, auiStackID, apVM);
             }
             else
             {
-                BSTSingletonSDMBase_pinstanceS_317->WaitForQuestStage(apSelf->GetFormID(), usStage, auiStackID, apVM);
+                BSTSingletonSDMBase_pinstanceS_QuestCallbackMgr->WaitForQuestStage(apSelf->GetFormID(), usStage, auiStackID, apVM);
                 bWaiting = apSelf->SetStage(usStage);
                 if (!bWaiting)
-                    BSTSingletonSDMBase_pinstanceS_317->ClearStageWait(apSelf->GetFormID(), usStage, auiStackID);
+                    BSTSingletonSDMBase_pinstanceS_QuestCallbackMgr->ClearStageWait(apSelf->GetFormID(), usStage, auiStackID);
             }
         }
     }
     else
     {
         BSStringT<char, 1024, FixedLengthMemoryManagementPol> errorBuffer;
-        errorBuffer.SPrintF(string_1300, arg1);
+        errorBuffer.SPrintF(str_d_is_an_invalid_value_for_a_stage_ignori, arg1);
         LogFormError(apSelf, errorBuffer.c_str(), apVM, auiStackID, BSScript::ErrorLogger::kError);
     }
 
     if (GetQuestFormIDToTrack(*apVM) == apSelf->GetFormID())
     {
         BSStringT<char, 1024, FixedLengthMemoryManagementPol> messageBuffer;
-        messageBuffer.SPrintF("Stage %d set%s", arg1, willBeStartingQuest ? " (quest will be started first)" : string_2);
+        messageBuffer.SPrintF("Stage %d set%s", arg1, willBeStartingQuest ? " (quest will be started first)" : str_empty);
         LogFormError(apSelf, messageBuffer.c_str(), apVM, auiStackID, BSScript::ErrorLogger::kInfo);
     }
 
@@ -422,11 +422,11 @@ public:
     unsigned short sMaxLen;
 };
 
-extern const char string_2[];
+extern const char str_empty[];
 
 template <class T, unsigned int N, class Policy> inline const T* BSStringT<T, N, Policy>::c_str() const
 {
-    return pString ? pString : string_2;
+    return pString ? pString : str_empty;
 }
 
 // src: PC_PDB_2019 (TESForm)
@@ -475,8 +475,8 @@ private:
 };
 } // namespace GameScript
 
-extern GameScript::QuestCallbackMgr* BSTSingletonSDMBase_pinstanceS_317;
-extern const char string_1299[];
+extern GameScript::QuestCallbackMgr* BSTSingletonSDMBase_pinstanceS_QuestCallbackMgr;
+extern const char str_attempting_to_start_event_scoped_quest_o[];
 
 namespace GameScript
 {
@@ -491,7 +491,7 @@ bool latentMem_Quest_Start(BSScript::IVirtualMachine* apVM, unsigned int auiStac
     bool bwillBeStartingQuest = false;
     if (apSelf->HasPendingStop())
     {
-        LogFormError(apSelf, string_1299, apVM, auiStackID, BSScript::ErrorLogger::kError);
+        LogFormError(apSelf, str_attempting_to_start_event_scoped_quest_o, apVM, auiStackID, BSScript::ErrorLogger::kError);
     }
     else if (apSelf->EnsureQuestStarted(bwillBeStartingQuest, false))
     {
@@ -499,7 +499,7 @@ bool latentMem_Quest_Start(BSScript::IVirtualMachine* apVM, unsigned int auiStac
         if (bwillBeStartingQuest)
         {
             bReturnNow = false;
-            BSTSingletonSDMBase_pinstanceS_317->WaitForQuestStart(apSelf->GetFormID(), auiStackID, apVM);
+            BSTSingletonSDMBase_pinstanceS_QuestCallbackMgr->WaitForQuestStart(apSelf->GetFormID(), auiStackID, apVM);
         }
     }
 
@@ -562,12 +562,12 @@ struct BSAutoMemContext {
     uint32_t prev;
     explicit BSAutoMemContext(uint32_t ctx)
     {
-        prev = etMemContextS_2;
-        etMemContextS_2 = ctx;
+        prev = etMemContextS;
+        etMemContextS = ctx;
     }
     ~BSAutoMemContext()
     {
-        etMemContextS_2 = prev;
+        etMemContextS = prev;
     }
 };
 
@@ -803,7 +803,7 @@ template NativeFunction1<TESQuest, BGSBaseAlias*, unsigned int>::NativeFunction1
 // @f4 0x14144b610
 namespace ns_BSScript_NativeFunction1_TESQuest_bool_TESGlobal_ctor {
 // Thread-local state word saved, set to 0x12 while the parameter types are filled in, and restored.
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 struct ScriptStateScope_14144b610
 {
@@ -811,10 +811,10 @@ struct ScriptStateScope_14144b610
 
 	ScriptStateScope_14144b610()
 	{
-		m_savedState = etMemContextS_2;
-		etMemContextS_2 = 0x12;
+		m_savedState = etMemContextS;
+		etMemContextS = 0x12;
 	}
-	void Restore() { etMemContextS_2 = m_savedState; }
+	void Restore() { etMemContextS = m_savedState; }
 };
 
 // A script value type: the raw type code in the low dword of one pointer-sized word.
@@ -836,7 +836,7 @@ struct ScriptTypeInfo_14144b610
 
 };
 
-ScriptTypeInfo_14144b610 BSScript_TypeInfo_ctor_BSScriptTypeInfo(void* a_objectType, bool a_isArray);
+ScriptTypeInfo_14144b610 BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(void* a_objectType, bool a_isArray);
 
 // Reference-counted script object type information.
 struct ScriptObjectTypeInfo_14144b610
@@ -896,7 +896,7 @@ struct ScriptNativeFunctionBase_14144b610
 	bool m_isStatic;
 	void* m_docString;
 
-	ScriptNativeFunctionBase_14144b610* BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
+	ScriptNativeFunctionBase_14144b610* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
 };
 
 extern const void* BSScript_NativeFunction1_TESQuest_bool_TESGlobal_vftable;
@@ -909,7 +909,7 @@ static ScriptTypeInfo_14144b610 RawParameterType(int a_rawType, bool a_isArray)
 static ScriptTypeInfo_14144b610 ObjectParameterType(ScriptVirtualMachine_14144b610* a_vm, unsigned int a_formType)
 {
 	ScriptObjectTypePtr_14144b610 objectType;
-	return a_vm->GetScriptObjectType(a_formType, objectType) ? BSScript_TypeInfo_ctor_BSScriptTypeInfo(&objectType, false) : ScriptTypeInfo_14144b610(1);
+	return a_vm->GetScriptObjectType(a_formType, objectType) ? BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&objectType, false) : ScriptTypeInfo_14144b610(1);
 }
 
 // A native function of one object parameter (BSScript::NativeFunction1, template arguments VTESQuest@@_NPEAVTESGlobal@@);
@@ -923,7 +923,7 @@ struct ScriptNativeFunction1_14144b610 : ScriptNativeFunctionBase_14144b610
 
 ScriptNativeFunction1_14144b610* ScriptNativeFunction1_14144b610::BSScript_NativeFunction1_TESQuest_bool_TESGlobal_ctor(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine_14144b610** a_vm)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(a_name, a_objectName, false, 1);
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(a_name, a_objectName, false, 1);
 	m_callback = a_callback;
 	m_vtable = &BSScript_NativeFunction1_TESQuest_bool_TESGlobal_vftable;
 	ScriptStateScope_14144b610 stateScope;
@@ -935,7 +935,7 @@ ScriptNativeFunction1_14144b610* ScriptNativeFunction1_14144b610::BSScript_Nativ
 }   // namespace ns_BSScript_NativeFunction1_TESQuest_bool_TESGlobal_ctor
 
 // @f4 0x14144be70
-namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSTESQuestBindings {
+namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESQuest_0_BGSTESQuestBindings {
 // src: PC_PDB_2019 0x14144be70
 
 class BSFixedString {
@@ -1399,10 +1399,10 @@ template bool NativeFunction0<TESQuest, unsigned int>::StubHandler<unsigned int,
 
 
 } // namespace BSScript
-}   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSTESQuestBindings
+}   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESQuest_0_BGSTESQuestBindings
 
 // @f4 0x14144bf30
-namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSTESQuestBindings {
+namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSBaseAlias {
 // The object the native function is bound to.
 struct Self_14144bf30;
 // The object the native function returns.
@@ -1457,7 +1457,7 @@ typedef void* (*CreateVariable_14144bf30)(void* apResult, void* apValue, void* a
 
 // Resolves the bound object, calls the native stub on it with the one argument and stores the
 // result in arRetValue. Returns false when the object cannot be resolved.
-bool BSScript_NativeFunction1_StubHandler_CallStub_BGSTESQuestBindings(Variable_14144bf30& arSelf,
+bool BSScript_NativeFunction1_StubHandler_CallStub_BGSBaseAlias(Variable_14144bf30& arSelf,
 	Return_14144bf30* (*apStub)(IVirtualMachine_14144bf30*, unsigned int, Self_14144bf30*, unsigned int), unsigned int p1,
 	VirtualMachine_14144bf30* apVM, unsigned int auiStackID, Variable_14144bf30& arRetValue)
 {
@@ -1471,10 +1471,10 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_BGSTESQuestBindings(Variable_
 	}
 	return bSuccess;
 }
-}   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSTESQuestBindings
+}   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSBaseAlias
 
 // @f4 0x14144c460
-namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSTESQuestBindings_3 {
+namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESQuest_int {
 // src: PC_PDB_2019 0x14144c460
 
 class BSFixedString {
@@ -1938,10 +1938,10 @@ template bool NativeFunction1<TESQuest, bool, int>::StubHandler<bool, int, false
 
 
 } // namespace BSScript
-}   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSTESQuestBindings_3
+}   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESQuest_int
 
 // @f4 0x14144c530
-namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSTESQuestBindings_4 {
+namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESQuest_bool_0_BGSTESQuestBindings_2 {
 // src: PC_PDB_2019 0x14144c530
 
 class BSFixedString {
@@ -2405,4 +2405,4 @@ template bool NativeFunction1<TESQuest, bool, unsigned int>::StubHandler<bool, u
 
 
 } // namespace BSScript
-}   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSTESQuestBindings_4
+}   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESQuest_bool_0_BGSTESQuestBindings_2

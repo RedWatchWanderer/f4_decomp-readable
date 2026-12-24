@@ -35,7 +35,7 @@ bnet_AuthenticationFlow_dtor::~bnet_AuthenticationFlow_dtor(){bnet_impl_Observab
 
 // @f4 0x1426bf970
 namespace ns_bnet_AuthenticationFlow_AssignSystem {
-extern "C" void bnet_impl_detail_FixedString_Append_BSModsManager_3(void* self, void* src);
+extern "C" void bnet_impl_detail_FixedString_Append_char_256(void* self, void* src);
 
 struct Cls {
     uint8_t unk00[8];
@@ -56,29 +56,29 @@ extern "C" void bnet_AuthenticationFlow_AssignSystem(Cls* self, void* a2, uint8_
     *reinterpret_cast<uint64_t*>(p + 0x18) = 0;
     p[0x20] = 0;
     *reinterpret_cast<uint64_t*>(p + 8) = *reinterpret_cast<uint64_t*>(p);
-    bnet_impl_detail_FixedString_Append_BSModsManager_3(p, a3 + 0x18);
+    bnet_impl_detail_FixedString_Append_char_256(p, a3 + 0x18);
     uint8_t* q = reinterpret_cast<uint8_t*>(self) + 0x138;
     *reinterpret_cast<uint64_t*>(q + 0x18) = 0;
     q[0x20] = 0;
     *reinterpret_cast<uint64_t*>(q + 8) = *reinterpret_cast<uint64_t*>(q);
-    bnet_impl_detail_FixedString_Append_BSModsManager_3(q, a3 + 0x228);
+    bnet_impl_detail_FixedString_Append_char_256(q, a3 + 0x228);
 }
 }   // namespace ns_bnet_AuthenticationFlow_AssignSystem
 
 // @f4 0x1426bfa00
-namespace ns_bnet_AuthenticationFlow_AssignSystem_2 {
+namespace ns_bnet_AuthenticationFlow_AssignSystem_Status {
 struct Object {
     uint32_t id;
 };
 void bnet_AuthenticationFlow_AssignSystem(Object* object, void* a, void* b);
 
 // Builds the object through bnet_AuthenticationFlow_AssignSystem and stores the id.
-void bnet_AuthenticationFlow_AssignSystem_2(Object* object, uint32_t id, void* a, void* b)
+void bnet_AuthenticationFlow_AssignSystem_Status(Object* object, uint32_t id, void* a, void* b)
 {
     bnet_AuthenticationFlow_AssignSystem(object, a, b);
     object->id = id;
 }
-}   // namespace ns_bnet_AuthenticationFlow_AssignSystem_2
+}   // namespace ns_bnet_AuthenticationFlow_AssignSystem_Status
 
 // @f4 0x1426bfc90
 namespace ns_bnet_AuthenticationFlow_Cancel {
@@ -137,7 +137,7 @@ struct ResultInner
 
 struct Handler;
 
-// Holds a result object and its release function; built by bnet_impl_UniquePtrFactory_StaticCast_90.
+// Holds a result object and its release function; built by bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_AccountResult_AccountAuthenticationStatus.
 struct PendingCall
 {
 	~PendingCall() { if (pFunc) pFunc(pInner); }
@@ -189,7 +189,7 @@ inline void PendingCall::Dispatch(Handler* apHandler)
 
 void bnet_Job_Abort(Task* apTask);
 void bnet_Sequence_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_DoPump(Task* apTask);
-PendingCall bnet_impl_UniquePtrFactory_StaticCast_90(SubObject** appSub);
+PendingCall bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_AccountResult_AccountAuthenticationStatus(SubObject** appSub);
 
 void bnet_AuthenticationFlow_DoPump(Task* apTask)
 {
@@ -202,7 +202,7 @@ void bnet_AuthenticationFlow_DoPump(Task* apTask)
 		if (apTask->bFlag)
 			apTask->pSub->uiFlags = 0x3000000000008;
 		apTask->pResult = apTask->pSub->GetResult();
-		bnet_impl_UniquePtrFactory_StaticCast_90(&apTask->pSub).Dispatch(apTask->pHandler);
+		bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_AccountResult_AccountAuthenticationStatus(&apTask->pSub).Dispatch(apTask->pHandler);
 	}
 }
 }   // namespace ns_bnet_AuthenticationFlow_DoPump
@@ -347,9 +347,9 @@ namespace ns_bnet_AuthenticationFlow_OnSessionResumeToken {
 // write it below, then check with `python3 f4check.py starter.cpp --pack .`
 
 class DynFixedString;
-void bnet_impl_detail_FixedString_Append_3(DynFixedString* apThis, const char* apText, size_t auiLength);   // Append
+void bnet_impl_detail_FixedString_Append_40_uint64(DynFixedString* apThis, const char* apText, size_t auiLength);   // Append
 
-// src: reasoned name, after its Append (bnet_impl_detail_FixedString_Append_3): text kept in a 40-byte buffer that moves to a heap vector
+// src: reasoned name, after its Append (bnet_impl_detail_FixedString_Append_40_uint64): text kept in a 40-byte buffer that moves to a heap vector
 // once it outgrows it
 class DynFixedString
 {
@@ -360,7 +360,7 @@ public:
         cBuffer[0] = 0;
         kHeap.clear();
         size_t uiRhsLength = arRhs.uiLength;
-        bnet_impl_detail_FixedString_Append_3(this, arRhs.GetString(), uiRhsLength);
+        bnet_impl_detail_FixedString_Append_40_uint64(this, arRhs.GetString(), uiRhsLength);
         return *this;
     }
 

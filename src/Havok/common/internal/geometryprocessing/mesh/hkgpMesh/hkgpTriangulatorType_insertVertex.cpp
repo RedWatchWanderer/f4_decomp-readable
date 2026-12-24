@@ -356,30 +356,30 @@ typedef char hkl_size_loc[sizeof(hkgpTri::Location) == 24 ? 1 : -1];
 
 typedef hkgpTri::hkgpTriangulatorType_Vertex hkgpTriVertex;
 // Bound by address (their decorated names spell the nested Vertex type, which a private copy cannot define here):
-extern "C" hkgpTriVertex* hkgpAbstractMeshDefinitions_List_allocate_hkgpMesh_3(hkgpTri::VertList* list);        // hkgpAbstractMeshDefinitions::List<Vertex,...>::allocate (hkgpAbstractMesh.h:51)
+extern "C" hkgpTriVertex* hkgpAbstractMeshDefinitions_List_allocate_hkgpMesh_2(hkgpTri::VertList* list);        // hkgpAbstractMeshDefinitions::List<Vertex,...>::allocate (hkgpAbstractMesh.h:51)
 extern "C" hkgpTri::Triangle* hkgpAbstractMeshDefinitions_List_allocate_hkgpMesh(hkgpTri::TriList* list);    // hkgpAbstractMeshDefinitions::List<Triangle,...>::allocate (map name AcquireMeshTriangle)
 
-extern unsigned int hkgpTopology_Edge_local_static_guard_3;
-extern hkgpTri::Edge hkgpTopology_Edge_e_3;
+extern unsigned int hkgpTopology_Edge_local_static_guard_hkgpTriangulatorType;
+extern hkgpTri::Edge hkgpTopology_Edge_e_hkgpTriangulatorType;
 
-// Q14: hkgpTopology.h:79 `static const EDGE e(0, 0); return e;` bound to the game's hkgpTopology_Edge_local_static_guard_3/hkgpTopology_Edge_e_3
+// Q14: hkgpTopology.h:79 `static const EDGE e(0, 0); return e;` bound to the game's hkgpTopology_Edge_local_static_guard_hkgpTriangulatorType/hkgpTopology_Edge_e_hkgpTriangulatorType
 //      (absent from f4decomp_symbols.json; hkgpTriangulatorType_Vertex also changes the local-static mangling).
 //      Direct Edge::Edge(0, 0) ctor call reproduces MSVC 2012's exact local-static initialization (and matches
 //      verbatim `static const EDGE e(0, 0);` byte-for-byte with 0 diff on all 5,058 B).
 __forceinline const hkgpTri::Edge& hkgpTri::Edge::null()
 {
-    if (!(hkgpTopology_Edge_local_static_guard_3 & 1))
+    if (!(hkgpTopology_Edge_local_static_guard_hkgpTriangulatorType & 1))
     {
-        hkgpTopology_Edge_local_static_guard_3 |= 1;
-        hkgpTopology_Edge_e_3.Edge::Edge(0, 0);
+        hkgpTopology_Edge_local_static_guard_hkgpTriangulatorType |= 1;
+        hkgpTopology_Edge_e_hkgpTriangulatorType.Edge::Edge(0, 0);
     }
-    return hkgpTopology_Edge_e_3;
+    return hkgpTopology_Edge_e_hkgpTriangulatorType;
 }
 
 // hkgpTriangulator.inl:430-443
 __forceinline hkgpTriVertex* hkgpTri::newVertex(hkInt32 x, hkInt32 y, hkBool32 constraint)
 {
-    hkgpTriVertex* v = hkgpAbstractMeshDefinitions_List_allocate_hkgpMesh_3(&m_mesh.m_vertices);
+    hkgpTriVertex* v = hkgpAbstractMeshDefinitions_List_allocate_hkgpMesh_2(&m_mesh.m_vertices);
     if (v)
     {
         v->m_x = x;

@@ -1,7 +1,265 @@
 // Functions of game/ai/custompackages/FleePackage in the original source (src: PDB 1.10.155).
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSTArray.h"
+#include "NiPoint3.h"
+#include "NiRefObject.h"
+#include "Setting.h"
+#include "TESForm.h"
 #include <intrin.h>
 #include <math.h>
+
+// @f4 0x140f53f10
+#pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+#pragma push_macro("pcombatActor")
+#pragma push_macro("spstaticTeleportDoor")
+namespace ns_FleePackage_CalculateFleePointInterior {
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+template <unsigned, unsigned> class BSUntypedPointerHandle;
+template <class, class> class BSPointerHandle;
+class TESObjectREFR;
+typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
+    ObjectRefHandle;
+class TESObjectCELL;
+class TESWorldSpace;
+class TESDataHandler;
+class Pathing;
+class BSHandleRefObject : public NiRefObject {
+public:
+  void Release() {
+    if (!(_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) &
+          0x3ff))
+      DeleteThis();
+  }
+};
+struct __declspec(align(16)) NiPoint3A : NiPoint3 {};
+struct __declspec(align(16)) OBJ_REFR {
+  NiPoint3A Angle, Location;
+  void *pObjectReference;
+};
+class TESObjectREFR : public TESForm, public BSHandleRefObject {
+public:
+  char referenceState[0xb8 - 0x30];
+  TESObjectCELL *parentCell;
+  OBJ_REFR data;
+  ObjectRefHandle GetHandle();
+  TESWorldSpace *GetWorldSpace() const
+      throw(); // Q14: no exception frame while the door reference is in scope
+};
+class Actor : public TESObjectREFR {};
+template <class T> class NiPointer {
+public:
+  NiPointer() throw() : m_pObject(0) {}
+  ~NiPointer() throw() {
+    if (m_pObject)
+      m_pObject->Release();
+  }
+  NiPointer &operator=(T *apObject) throw() {
+    T *pOld = m_pObject;
+    if (pOld != apObject) {
+      if (apObject)
+        apObject->IncRefCount();
+      m_pObject = apObject;
+      if (pOld)
+        pOld->Release();
+    }
+    return *this;
+  }
+  T *operator->() const throw() { return m_pObject; }
+  operator T *() const throw() { return m_pObject; }
+  T *m_pObject;
+};
+
+template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
+public:
+  unsigned int iBits;
+};
+template <class T, class Handle> class BSPointerHandle : public Handle {
+public:
+  explicit BSPointerHandle(unsigned bits) { this->iBits = bits; }
+  BSPointerHandle() {}
+  BSPointerHandle(const BSPointerHandle &src) { this->iBits = src.iBits; }
+};
+template <class Handle> class BSPointerHandleManager {
+public:
+  struct Entry {
+    unsigned int iHandleEntryBits;
+    NiPointer<BSHandleRefObject> spPointer;
+  };
+};
+class HandleManager
+    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5>> {};
+extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry
+    BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
+
+template <class T, class Manager> class BSPointerHandleManagerInterface {
+public:
+  static BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> CreateHandle(T *);
+  static bool
+  GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &aHandle,
+                  NiPointer<T> &spSmartPointerOut) throw();
+};
+template <class T, class Manager>
+bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
+    BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &aHandle,
+    NiPointer<T> &spSmartPointerOut) throw() {
+  const unsigned int iBits = aHandle.iBits;
+  if (iBits) {
+    const unsigned int iIndex = iBits & 0x1fffff;
+    const unsigned int iAge = iBits & 0x3e00000;
+    BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry &rEntry =
+        BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
+    spSmartPointerOut = static_cast<T *>(rEntry.spPointer.m_pObject);
+    if (!(rEntry.iHandleEntryBits & 0x4000000) ||
+        (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
+        (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
+      aHandle.iBits = 0;
+      spSmartPointerOut = 0;
+    }
+  } else {
+    spSmartPointerOut = 0;
+  }
+  return spSmartPointerOut.m_pObject != 0;
+}
+typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
+    ObjectRefHandle;
+
+extern unsigned BSUntypedPointerHandle_21_5_hNull;
+inline ObjectRefHandle TESObjectREFR::GetHandle() {
+  if (!(m_uiRefCount & 0x3ff))
+    return ObjectRefHandle(BSUntypedPointerHandle_21_5_hNull);
+  return BSPointerHandleManagerInterface<TESObjectREFR,
+                                         HandleManager>::CreateHandle(this);
+}
+
+#define pcombatActor pcombatActor_FleePackage
+#define spstaticTeleportDoor spstaticTeleportDoor_FleePackage
+extern TESObjectREFR *pcombatActor;
+extern NiPointer<TESObjectREFR> spstaticTeleportDoor;
+extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+extern Pathing *BSTSingletonSDMBase_pinstanceS_Pathing;
+extern SettingT<GameSettingCollection> fFleeDistanceInterior;
+
+extern bool TESObjectREFR_GetRefPersists(const TESObjectREFR *);
+extern const NiPoint3 &
+TESObjectREFR_GetLinkedDoorTeleportPosition(TESObjectREFR *) throw(); // Q14: no exception frame while the
+                                        // door reference is in scope
+class TESDataHandler {
+public:
+  void EnumReferencesCloseToPoint(TESObjectCELL *, const NiPoint3 &, float,
+                                  const NiPoint3 &, float,
+                                  bool (*)(TESObjectREFR *, __int64), __int64);
+};
+class Pathing {
+public:
+  bool FindPointOnNavMesh(TESWorldSpace *, TESObjectCELL *, const NiPoint3 &,
+                          float, NiPoint3 *) throw();
+}; // Q14: no exception frame while the door reference is in scope
+class PackageLocation;
+class PackageTarget;
+enum PTYPE { kFlee = 22 };
+class TESPackage : public TESForm {
+public:
+protected:
+  TESPackage();
+
+public:
+  const NiPoint3 GetLocationCoord(Actor *);
+
+public:
+  void SetPackageLocation(const PackageLocation *);
+  void SetPackageTarget(PackageTarget *);
+  void SetPackType(PTYPE);
+  void SetIsCreated(bool);
+  struct {
+    unsigned flags;
+    char data[12];
+  } PackData;
+  void *pPackData;
+  PackageLocation *pPackLoc;
+  PackageTarget *pPackTarg;
+  void *pIdleCollection;
+  char packSched[16];
+  void *packConditions, *pCombatStyle, *pOwnerQuest;
+  char OnBegin[24], OnEnd[24], OnChange[24];
+  int ePROCEDURE_TYPE;
+  unsigned uiRefCount;
+};
+
+class FleePackage : public TESPackage {
+public:
+  NiPoint3 CalculateFleePointInterior(Actor *, TESObjectREFR *, bool);
+  static bool EvaluateReferenceforTeleportDoor(TESObjectREFR *, __int64);
+  virtual ~FleePackage();
+  struct AvoidRefs : BSTArrayHeapAllocator, BSTArrayBase {
+  } AvoidRefsA;
+  NiPoint3 pFleePoint;
+  float fFleeTimer;
+  ObjectRefHandle hTeleportDoor, hRefFleeTo;
+  bool bEvaluatePoint, bCombatMode, bFleeSucceeded, bknowstarget, busehorse;
+};
+// src: PC_PDB_2019 0x140f53f10
+NiPoint3 FleePackage::CalculateFleePointInterior(Actor *apActor,
+                                                 TESObjectREFR *aptarget,
+                                                 bool abusedoor) {
+  NiPoint3 fleepoint;
+  if (bEvaluatePoint) {
+    if (aptarget) {
+      pcombatActor = aptarget;
+      hTeleportDoor.iBits = 0;
+      if (abusedoor && TESObjectREFR_GetRefPersists(apActor))
+        BSTSingletonSDMBase_pinstanceS_TESDataHandler->EnumReferencesCloseToPoint(
+            apActor->parentCell, apActor->data.Location, 4000.f,
+            apActor->data.Location, 4000.f, EvaluateReferenceforTeleportDoor,
+            reinterpret_cast<__int64>(apActor));
+      pcombatActor = 0;
+      if (spstaticTeleportDoor) {
+        hTeleportDoor = spstaticTeleportDoor->GetHandle();
+        spstaticTeleportDoor = 0;
+      }
+      NiPointer<TESObjectREFR> spteldoor;
+      BSPointerHandleManagerInterface<
+          TESObjectREFR, HandleManager>::GetSmartPointer(hTeleportDoor,
+                                                         spteldoor);
+      if (!spteldoor) {
+        const NiPoint3 origin = apActor->data.Location;
+        const NiPoint3 &target = aptarget->data.Location;
+        const float distance = fFleeDistanceInterior.uValue.f;
+        NiPoint3 direction = origin - target;
+        float length =
+            sqrtf(direction.x * direction.x + direction.y * direction.y +
+                  direction.z * direction.z);
+        if (length > 1.e-6f)
+          direction *= 1.f / length;
+        else {
+          direction.x = 0;
+          direction.y = 0;
+          direction.z = 0;
+        }
+        fleepoint = origin + distance * direction;
+        NiPoint3 probe = fleepoint;
+        TESObjectCELL *cell = apActor->parentCell;
+        Pathing *pathing = BSTSingletonSDMBase_pinstanceS_Pathing;
+        TESWorldSpace *world = apActor->GetWorldSpace();
+        pathing->FindPointOnNavMesh(world, cell, probe, 200.f, &fleepoint);
+      } else {
+        fleepoint = TESObjectREFR_GetLinkedDoorTeleportPosition(spteldoor);
+      }
+    }
+  } else {
+    fleepoint = GetLocationCoord(apActor);
+  }
+  pFleePoint = fleepoint;
+  return fleepoint;
+}
+}   // namespace ns_FleePackage_CalculateFleePointInterior
+#pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
+#pragma pop_macro("pcombatActor")
+#pragma pop_macro("spstaticTeleportDoor")
 
 // @f4 0x140f541f0
 namespace ns_FleePackage_CalculateFleePointExterior {
@@ -67,10 +325,10 @@ struct Reference {
 extern void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(unsigned *, Reference *);
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
 extern Reference *pcombatActor_FleePackage, *spstaticTeleportDoor_FleePackage;
-extern void *BSTSingletonSDMBase_pinstanceS_17, *BSTSingletonSDMBase_pinstanceS_3;
+extern void *BSTSingletonSDMBase_pinstanceS_TESDataHandler, *BSTSingletonSDMBase_pinstanceS_Pathing;
 extern float fFleeDistanceExterior_uValue_str;
 extern void FleePackage_EvaluateReferenceforTeleportDoor();
-extern void TESDataHandler_EnumReferencesCloseToPoint_TESDataHandler(void *, void *, const NiPoint3 &, float,
+extern void TESDataHandler_EnumReferencesCloseToPoint_TESObjectCELL(void *, void *, const NiPoint3 &, float,
                           const NiPoint3 &, float, void (*)(), Reference *);
 extern void Pathing_FindPointOnNavMesh(void *, void *, void *, const NiPoint3 &, float,
                           NiPoint3 &);
@@ -90,7 +348,7 @@ NiPoint3 PositionQuery::FleePackage_CalculateFleePointExterior(Reference *origin
   if (mode == 1) {
     pcombatActor_FleePackage = other;
     if (search && origin->TESObjectREFR_GetRefPersists())
-      TESDataHandler_EnumReferencesCloseToPoint_TESDataHandler(BSTSingletonSDMBase_pinstanceS_17, origin->cell, origin->position, 4000.0f,
+      TESDataHandler_EnumReferencesCloseToPoint_TESObjectCELL(BSTSingletonSDMBase_pinstanceS_TESDataHandler, origin->cell, origin->position, 4000.0f,
                     origin->position, 4000.0f, FleePackage_EvaluateReferenceforTeleportDoor, origin);
     pcombatActor_FleePackage = 0;
     if (spstaticTeleportDoor_FleePackage) {
@@ -115,7 +373,7 @@ NiPoint3 PositionQuery::FleePackage_CalculateFleePointExterior(Reference *origin
       result = direction * weight + originPosition;
       NiPoint3 probe = result;
       void *cell = origin->cell;
-      void *manager = BSTSingletonSDMBase_pinstanceS_3;
+      void *manager = BSTSingletonSDMBase_pinstanceS_Pathing;
       void *world = origin->TESObjectREFR_GetWorldSpace();
       Pathing_FindPointOnNavMesh(manager, world, cell, probe, 200.0f, result);
       if (probe == result) {
@@ -123,7 +381,7 @@ NiPoint3 PositionQuery::FleePackage_CalculateFleePointExterior(Reference *origin
         NiPoint3 reverse = otherPosition - originPosition;
         reverse.unitize();
         result = reverse * weight + originPosition;
-        void *manager = BSTSingletonSDMBase_pinstanceS_3;
+        void *manager = BSTSingletonSDMBase_pinstanceS_Pathing;
         probe = result;
         void *world = origin->TESObjectREFR_GetWorldSpace();
         Pathing_FindPointOnNavMesh(manager, world, cell, probe, 200.0f, result);
@@ -138,7 +396,7 @@ NiPoint3 PositionQuery::FleePackage_CalculateFleePointExterior(Reference *origin
 }   // namespace ns_FleePackage_CalculateFleePointExterior
 
 // @f4 0x140f55a00
-namespace ns_lambda_41e3272f_operator_call {
+namespace ns_FleePackage_lambda_41e3272f_operator_call {
 // The remove-reference callback used by FleePackage's target pruning.
 // src: PDB 1.10.155 - <lambda_41e3272f1f56f0340fab86ef8250fa28>::operator()
 
@@ -192,7 +450,7 @@ BSPointerHandleY* PackageTarget_GetTargReference(PackageTargetY* target, BSPoint
 typedef bool (__fastcall* IsDeadFn)(TESObjectREFRY*, bool);
 typedef void (__fastcall* DeleteThisFn)(BSHandleRefObjectY*);
 
-extern "C" __int64 lambda_41e3272f_operator_call(FleeContextY* ctx, const BSPointerHandleY* abRemove, unsigned char* outFlag)
+extern "C" __int64 FleePackage_lambda_41e3272f_operator_call(FleeContextY* ctx, const BSPointerHandleY* abRemove, unsigned char* outFlag)
 {
     SmartPointerY spref;
     spref.m_pObject = nullptr;
@@ -234,4 +492,4 @@ extern "C" __int64 lambda_41e3272f_operator_call(FleeContextY* ctx, const BSPoin
     }
     return 1;
 }
-}   // namespace ns_lambda_41e3272f_operator_call
+}   // namespace ns_FleePackage_lambda_41e3272f_operator_call

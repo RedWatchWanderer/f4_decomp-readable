@@ -65,7 +65,7 @@ Object* hkbPoseMatchingGeneratorInternalState_ctor(Object* apArg1)
 }   // namespace ns_hkbPoseMatchingGeneratorInternalState_ctor
 
 // @f4 0x141de5cd0
-namespace ns_hkbPoseMatchingGeneratorInternalState_operator_new_u_int64_void {
+namespace ns_hkbPoseMatchingGeneratorInternalState_operator_new_hkbPoseMatchingGeneratorInternalStateRef {
 class hkbPoseMatchingGeneratorInternalState {
 public:
     static void * operator new(unsigned __int64, void *);
@@ -75,7 +75,7 @@ void * hkbPoseMatchingGeneratorInternalState::operator new(unsigned __int64, voi
 {
     return arg1;
 }
-}   // namespace ns_hkbPoseMatchingGeneratorInternalState_operator_new_u_int64_void
+}   // namespace ns_hkbPoseMatchingGeneratorInternalState_operator_new_hkbPoseMatchingGeneratorInternalStateRef
 
 // @f4 0x142afe3e0
 namespace ns_init_hkbPoseMatchingGeneratorInternalStateClass {

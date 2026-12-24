@@ -104,7 +104,7 @@ struct LoadedInventoryModel {
 extern void BSTArray_LoadedInventoryModel_BSTArrayHeapAllocator_Remove(void *self, unsigned int aiIndex, unsigned int aiHowMany);
 // Add receives the address of a by-value NiPointer. The caller acquires the reference
 // before the only pointer store, and Add releases the transferred reference.
-extern unsigned int BSTArray_Add_Inventory3DManager(void *self, TESForm *itemBase, TESBoundObject *model,
+extern unsigned int BSTArray_Add_LoadedInventoryModel(void *self, TESForm *itemBase, TESBoundObject *model,
                                   NiAVObject **object, float radius, unsigned __int64 hash,
                                   NiCamera *camera);
 // The empty array path passes null to the transform update, so the model is a pointer here.
@@ -112,12 +112,12 @@ extern void Inventory3DManager_UpdateModelTransform(Inventory3DManager *self, Lo
 
 extern NiMatrix3 NiMatrix3_IDENTITY;
 
-extern Setting fInventoryMenuLightX_2, fInventoryMenuLightY_2, fInventoryMenuLightZ_2, fInventoryLightDiffuseColorR_2, fInventoryLightDiffuseColorG_2,
-    fInventoryLightDiffuseColorB_2, fInventoryLightRadius_2, fInventoryLightDimmerValue_2;
-extern Setting fInventoryMenuLight2X_2, fInventoryMenuLight2Y_2, fInventoryMenuLight2Z_2, fInventoryLight2DiffuseColorR_2, fInventoryLight2DiffuseColorG_2,
-    fInventoryLight2DiffuseColorB_2, fInventoryLight2Radius_2, fInventoryLight2DimmerValue_2;
-extern Setting fInventoryMenuLight3X_2, fInventoryMenuLight3Y_2, fInventoryMenuLight3Z_2, fInventoryLight3DiffuseColorR_2, fInventoryLight3DiffuseColorG_2,
-    fInventoryLight3DiffuseColorB_2, fInventoryLight3Radius_2, fInventoryLight3DimmerValue_2;
+extern Setting fInventoryMenuLightX, fInventoryMenuLightY, fInventoryMenuLightZ, fInventoryLightDiffuseColorR, fInventoryLightDiffuseColorG,
+    fInventoryLightDiffuseColorB, fInventoryLightRadius, fInventoryLightDimmerValue;
+extern Setting fInventoryMenuLight2X, fInventoryMenuLight2Y, fInventoryMenuLight2Z, fInventoryLight2DiffuseColorR, fInventoryLight2DiffuseColorG,
+    fInventoryLight2DiffuseColorB, fInventoryLight2Radius, fInventoryLight2DimmerValue;
+extern Setting fInventoryMenuLight3X, fInventoryMenuLight3Y, fInventoryMenuLight3Z, fInventoryLight3DiffuseColorR, fInventoryLight3DiffuseColorG,
+    fInventoryLight3DiffuseColorB, fInventoryLight3Radius, fInventoryLight3DimmerValue;
 
 class Inventory3DManager {
 protected:
@@ -220,7 +220,7 @@ void Inventory3DManager::AddLoadedModel(TESForm *apItemBase, TESBoundObject *apM
       pModel->IncRefCount();
     NiAVObject *retained = pModel;
     fRadius = bound.radius;
-    BSTArray_Add_Inventory3DManager(&models, apItemBase, apModelObj, &retained, fRadius, aHash, pCamera);
+    BSTArray_Add_LoadedInventoryModel(&models, apItemBase, apModelObj, &retained, fRadius, aHash, pCamera);
   } else {
     fRadius = bound.radius;
   }
@@ -241,24 +241,24 @@ void Inventory3DManager::AddLoadedModel(TESForm *apItemBase, TESBoundObject *apM
     // The red component of each specular color carries the light radius.
     {
       const NiPoint3 position =
-          NiPoint3(fInventoryMenuLightX_2.Float(), fInventoryMenuLightY_2.Float(), fInventoryMenuLightZ_2.Float());
+          NiPoint3(fInventoryMenuLightX.Float(), fInventoryMenuLightY.Float(), fInventoryMenuLightZ.Float());
       pRenderer->Offscreen_AddLight(
-          position, NiColor(fInventoryLightDiffuseColorR_2.Float(), fInventoryLightDiffuseColorG_2.Float(), fInventoryLightDiffuseColorB_2.Float()),
-          NiColor(fInventoryLightRadius_2.Float(), 0.0f, 0.0f), fInventoryLightDimmerValue_2.Float());
+          position, NiColor(fInventoryLightDiffuseColorR.Float(), fInventoryLightDiffuseColorG.Float(), fInventoryLightDiffuseColorB.Float()),
+          NiColor(fInventoryLightRadius.Float(), 0.0f, 0.0f), fInventoryLightDimmerValue.Float());
     }
     {
       const NiPoint3 position =
-          NiPoint3(fInventoryMenuLight2X_2.Float(), fInventoryMenuLight2Y_2.Float(), fInventoryMenuLight2Z_2.Float());
+          NiPoint3(fInventoryMenuLight2X.Float(), fInventoryMenuLight2Y.Float(), fInventoryMenuLight2Z.Float());
       pRenderer->Offscreen_AddLight(
-          position, NiColor(fInventoryLight2DiffuseColorR_2.Float(), fInventoryLight2DiffuseColorG_2.Float(), fInventoryLight2DiffuseColorB_2.Float()),
-          NiColor(fInventoryLight2Radius_2.Float(), 0.0f, 0.0f), fInventoryLight2DimmerValue_2.Float());
+          position, NiColor(fInventoryLight2DiffuseColorR.Float(), fInventoryLight2DiffuseColorG.Float(), fInventoryLight2DiffuseColorB.Float()),
+          NiColor(fInventoryLight2Radius.Float(), 0.0f, 0.0f), fInventoryLight2DimmerValue.Float());
     }
     {
       const NiPoint3 position =
-          NiPoint3(fInventoryMenuLight3X_2.Float(), fInventoryMenuLight3Y_2.Float(), fInventoryMenuLight3Z_2.Float());
+          NiPoint3(fInventoryMenuLight3X.Float(), fInventoryMenuLight3Y.Float(), fInventoryMenuLight3Z.Float());
       pRenderer->Offscreen_AddLight(
-          position, NiColor(fInventoryLight3DiffuseColorR_2.Float(), fInventoryLight3DiffuseColorG_2.Float(), fInventoryLight3DiffuseColorB_2.Float()),
-          NiColor(fInventoryLight3Radius_2.Float(), 0.0f, 0.0f), fInventoryLight3DimmerValue_2.Float());
+          position, NiColor(fInventoryLight3DiffuseColorR.Float(), fInventoryLight3DiffuseColorG.Float(), fInventoryLight3DiffuseColorB.Float()),
+          NiColor(fInventoryLight3Radius.Float(), 0.0f, 0.0f), fInventoryLight3DimmerValue.Float());
     }
     AddedLightsToScene = true;
   }

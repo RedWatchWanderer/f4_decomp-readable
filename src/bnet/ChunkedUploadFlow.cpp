@@ -46,15 +46,15 @@ template <class T> class IProducerConsumerQueue {
 public:
   virtual ~IProducerConsumerQueue() {}
 };
-class QueueBuffer_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor {
+class QueueBuffer_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor_Job {
   char elements[0x40];
 
 public:
-  ~QueueBuffer_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor();
+  ~QueueBuffer_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor_Job();
 };
 class JobQueue : public IProducerConsumerQueue<UniquePtr<Job> > {
   size_t cursor;
-  QueueBuffer_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor buffers[2];
+  QueueBuffer_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor_Job buffers[2];
 };
 enum BNetError { success };
 namespace _impl {
@@ -199,7 +199,7 @@ struct TaskGuard {
   }
 };
 
-void bnet_impl_detail_FixedString_Append_14(struct NameBuf* dst, const char* src, unsigned long long len);
+void bnet_impl_detail_FixedString_Append_char_512_0_uint64(struct NameBuf* dst, const char* src, unsigned long long len);
 
 struct NameBuf {
   void* data;
@@ -243,7 +243,7 @@ struct Sink {
   virtual void Add(TaskGuard* h);
 };
 
-TaskGuard bnet_impl_UniquePtrFactory_StaticCast_16(Guard* src);
+TaskGuard bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_UgcChunkUploadResult(Guard* src);
 
 
 struct Owner {
@@ -285,13 +285,13 @@ void Owner::bnet_ChunkedUploadFlow_CompleteWithError(void* p, Info* info) {
   NameBuf* name = &item->name;
   name->length = 0;
   name->owned = false;
-  bnet_impl_detail_FixedString_Append_14(name, info->name, info->nameLen);
+  bnet_impl_detail_FixedString_Append_char_512_0_uint64(name, info->name, info->nameLen);
   NameBuf* path = &item->path;
   path->length = 0;
   path->owned = false;
-  bnet_impl_detail_FixedString_Append_14(path, info->path, info->pathLen);
+  bnet_impl_detail_FixedString_Append_char_512_0_uint64(path, info->path, info->pathLen);
   Set(p);
-  bnet_impl_UniquePtrFactory_StaticCast_16(&created).Submit(sink);
+  bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_UgcChunkUploadResult(&created).Submit(sink);
   flag = true;
 }
 }   // namespace ns_bnet_ChunkedUploadFlow_CompleteWithError
@@ -511,8 +511,8 @@ struct CancelRequest {
 extern void bnet_impl_Mutex_lock(bnet::Lock *);
 extern void bnet_impl_Mutex_unlock(bnet::Lock *);
 extern bnet::Owned<bnet::Job> bnet_impl_UniquePtrFactory_Create_bnet_UgcChunkUploadResult(bnet::CancelRequest *);
-extern bnet::Owned<bnet::Runnable> bnet_impl_UniquePtrFactory_StaticCast_16(const bnet::Owned<bnet::UploadCallback> &);
-extern void bnet_impl_detail_FixedString_Append_14(bnet::FixedString512 *, const char *, size_t);
+extern bnet::Owned<bnet::Runnable> bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_UgcChunkUploadResult(const bnet::Owned<bnet::UploadCallback> &);
+extern void bnet_impl_detail_FixedString_Append_char_512_0_uint64(bnet::FixedString512 *, const char *, size_t);
 
 namespace bnet {
 
@@ -555,7 +555,7 @@ private:
 inline void FixedString512::assign(const FixedString512 &source) {
     length = 0;
     text[0] = 0;
-    bnet_impl_detail_FixedString_Append_14(this, source.text, source.length);
+    bnet_impl_detail_FixedString_Append_char_512_0_uint64(this, source.text, source.length);
 }
 
 // src: PC_PDB_2019 0x142618040 (bnet::ChunkedUploadFlow::OnCurrentUploadCancelled)
@@ -573,7 +573,7 @@ void ChunkedUploadFlow::OnCurrentUploadCancelled(unsigned long long, bnet_std::v
         }
     }
     callback.p->Start(bnet_impl_UniquePtrFactory_Create_bnet_UgcChunkUploadResult(new (bnet_impl_Memory_s_allocator(sizeof(CancelRequest))) CancelRequest(chunkSize, owner)));
-    Dispatch(bnet_impl_UniquePtrFactory_StaticCast_16(callback));
+    Dispatch(bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_UgcChunkUploadResult(callback));
     finished = true;
 }
 } // namespace bnet
@@ -642,11 +642,11 @@ struct ResultObject {
 };
 
 void bnet_ChunkedUploadFlow_CompleteWithError(void* context, void* arg4, void* arg5);
-void bnet_Callback_SetStatus(void* object, void* arg5);
+void bnet_Callback_SetStatus_UgcChunkUploadResult(void* object, void* arg5);
 void bnet_impl_Mutex_lock(void* data);
 void bnet_impl_Mutex_unlock(void* data);
 void* bnet_impl_UniquePtrFactory_Create_bnet_UgcChunkUploadResult(ObjectGuard* guard, void* object);
-ObjectGuard bnet_impl_UniquePtrFactory_StaticCast_16(void** object);
+ObjectGuard bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_UgcChunkUploadResult(void** object);
 
 struct Context {
     uint8_t unk000[0x1a0];
@@ -686,7 +686,7 @@ void bnet_ChunkedUploadFlow_OnFileCompleted(Context* context, void* arg2, void* 
     else
     {
         ObjectGuard state = context->provider->getObject();
-        bnet_Callback_SetStatus(state.object, arg5);
+        bnet_Callback_SetStatus_UgcChunkUploadResult(state.object, arg5);
 
         struct WRef { Watched* p; };
         WRef w = { context->watched };
@@ -740,7 +740,7 @@ void bnet_ChunkedUploadFlow_OnFileCompleted(Context* context, void* arg2, void* 
             pending->item = 0;
         }
 
-        dispatchResult(context, bnet_impl_UniquePtrFactory_StaticCast_16(&state.object));
+        dispatchResult(context, bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_UgcChunkUploadResult(&state.object));
     }
 
     context->flag361 = 1;

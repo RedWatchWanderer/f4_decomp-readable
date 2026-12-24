@@ -2,7 +2,7 @@
 #include "f4_common.h"
 
 // @f4 0x1422b23a0
-namespace ns_Scaleform_Alg_QuickSortSlicedSafe_AS3_Obj_Vec_All {
+namespace ns_Scaleform_Alg_QuickSortSlicedSafe_long {
 namespace Scaleform {
 
 struct ArrayDefaultPolicy {};
@@ -142,10 +142,10 @@ bool QuickSortSlicedSafe(
 
 }  // namespace Alg
 }  // namespace Scaleform
-}   // namespace ns_Scaleform_Alg_QuickSortSlicedSafe_AS3_Obj_Vec_All
+}   // namespace ns_Scaleform_Alg_QuickSortSlicedSafe_long
 
 // @f4 0x1422b2660
-namespace ns_Scaleform_Alg_QuickSortSlicedSafe_AS3_Obj_Vec_All_2 {
+namespace ns_Scaleform_Alg_QuickSortSlicedSafe_VectorBase_CompareValuePtr {
 namespace Scaleform {
 
 struct ArrayDefaultPolicy {};
@@ -285,10 +285,10 @@ bool QuickSortSlicedSafe(
 
 }  // namespace Alg
 }  // namespace Scaleform
-}   // namespace ns_Scaleform_Alg_QuickSortSlicedSafe_AS3_Obj_Vec_All_2
+}   // namespace ns_Scaleform_Alg_QuickSortSlicedSafe_VectorBase_CompareValuePtr
 
 // @f4 0x1422b2920
-namespace ns_Scaleform_Alg_QuickSortSlicedSafe_AS3_Obj_Vec_All_3 {
+namespace ns_Scaleform_Alg_QuickSortSlicedSafe_double_VectorBase {
 namespace Scaleform {
 
 struct ArrayDefaultPolicy {};
@@ -428,10 +428,10 @@ bool QuickSortSlicedSafe(
 
 }  // namespace Alg
 }  // namespace Scaleform
-}   // namespace ns_Scaleform_Alg_QuickSortSlicedSafe_AS3_Obj_Vec_All_3
+}   // namespace ns_Scaleform_Alg_QuickSortSlicedSafe_double_VectorBase
 
 // @f4 0x1422b2be0
-namespace ns_Scaleform_Alg_QuickSortSlicedSafe_AS3_Obj_Vec_All_4 {
+namespace ns_Scaleform_Alg_QuickSortSlicedSafe_Ptr {
 namespace Scaleform {
 
 struct ArrayDefaultPolicy {};
@@ -574,10 +574,10 @@ bool QuickSortSlicedSafe(
 
 }  // namespace Alg
 }  // namespace Scaleform
-}   // namespace ns_Scaleform_Alg_QuickSortSlicedSafe_AS3_Obj_Vec_All_4
+}   // namespace ns_Scaleform_Alg_QuickSortSlicedSafe_Ptr
 
 // @f4 0x1422b2ea0
-namespace ns_Scaleform_Alg_QuickSortSlicedSafe_AS3_Obj_Vec_All_5 {
+namespace ns_Scaleform_Alg_QuickSortSlicedSafe_Value_VectorBase {
 namespace Scaleform {
 
 struct ArrayDefaultPolicy {};
@@ -726,10 +726,10 @@ bool QuickSortSlicedSafe(
 
 }  // namespace Alg
 }  // namespace Scaleform
-}   // namespace ns_Scaleform_Alg_QuickSortSlicedSafe_AS3_Obj_Vec_All_5
+}   // namespace ns_Scaleform_Alg_QuickSortSlicedSafe_Value_VectorBase
 
 // @f4 0x1422b3180
-namespace ns_Scaleform_Alg_QuickSortSlicedSafe_AS3_Obj_Vec_All_6 {
+namespace ns_Scaleform_Alg_QuickSortSlicedSafe_CompareAsNumberInd {
 // src: PC_PDB_2019 0x1422b3180
 
 namespace Scaleform {
@@ -962,10 +962,10 @@ template bool Alg::QuickSortSlicedSafe<
     UPInt, UPInt, GFx::AS3::Impl::CompareAsNumberInd);
 
 } // namespace Scaleform
-}   // namespace ns_Scaleform_Alg_QuickSortSlicedSafe_AS3_Obj_Vec_All_6
+}   // namespace ns_Scaleform_Alg_QuickSortSlicedSafe_CompareAsNumberInd
 
 // @f4 0x1422b3560
-namespace ns_Scaleform_Alg_QuickSortSlicedSafe_AS3_Obj_Vec_All_7 {
+namespace ns_Scaleform_Alg_QuickSortSlicedSafe_CompareAsStringInd {
 // src: PC_PDB_2019 0x1422b3560
 
 namespace Scaleform {
@@ -1221,4 +1221,4 @@ template bool Alg::QuickSortSlicedSafe<
     UPInt, UPInt, GFx::AS3::Impl::CompareAsStringInd);
 
 } // namespace Scaleform
-}   // namespace ns_Scaleform_Alg_QuickSortSlicedSafe_AS3_Obj_Vec_All_7
+}   // namespace ns_Scaleform_Alg_QuickSortSlicedSafe_CompareAsStringInd

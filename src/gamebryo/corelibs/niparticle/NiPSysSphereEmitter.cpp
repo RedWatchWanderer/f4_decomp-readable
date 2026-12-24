@@ -61,7 +61,7 @@ inline void StreamRead(NiStream* stream, void* value, size_t bytes)
 }
 
 void NiStream_ReadLinkID(NiStream* stream);
-void NiPoint3_LoadBinary_NiStream(NiPoint3* point, NiStream* stream);
+void NiPoint3_LoadBinary(NiPoint3* point, NiStream* stream);
 struct NiPSysSphereEmitter
 {
 	char pad00[0x78];
@@ -139,7 +139,7 @@ void Record::NiPSysSphereEmitter_SaveBinary(File* file)
 }   // namespace ns_NiPSysSphereEmitter_SaveBinary
 
 // @f4 0x141c796e0
-namespace ns_NiPSysSphereEmitter_ctor_NiPSysSphereEmitter {
+namespace ns_NiPSysSphereEmitter_ctor_char {
 class NiAVObject;
 
 class NiColorA
@@ -177,7 +177,7 @@ NiPSysSphereEmitter::NiPSysSphereEmitter(const char* pcName, NiAVObject* pkEmitt
     , m_fEmitterRadius(fEmitterRadius)
 {
 }
-}   // namespace ns_NiPSysSphereEmitter_ctor_NiPSysSphereEmitter
+}   // namespace ns_NiPSysSphereEmitter_ctor_char
 
 // @f4 0x141c797d0
 namespace ns_NiPSysSphereEmitter_ProcessClone {
@@ -191,7 +191,7 @@ void NiPSysSphereEmitter_ProcessClone(void)
 }   // namespace ns_NiPSysSphereEmitter_ProcessClone
 
 // @f4 0x141c797e0
-namespace ns_NiPSysSphereEmitter_ctor_void {
+namespace ns_NiPSysSphereEmitter_ctor {
 // The constructor of NiPSysSphereEmitter: builds the base part, sets its own vtable and clears the 32-bit value at +0x78.
 // src: RTTI (the vtable it stores)
 
@@ -199,10 +199,10 @@ namespace ns_NiPSysSphereEmitter_ctor_void {
 // this stand-in only forwards to it.
 class __declspec(novtable) Base {
 public:
-    Base() { NiPSysVolumeEmitter_ctor_void(); }
+    Base() { NiPSysVolumeEmitter_ctor(); }
     virtual ~Base();
 
-    void NiPSysVolumeEmitter_ctor_void();  // the base part's constructor body
+    void NiPSysVolumeEmitter_ctor();  // the base part's constructor body
 
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
@@ -232,7 +232,7 @@ public:
 NiPSysSphereEmitter::NiPSysSphereEmitter() : value(0)
 {
 }
-}   // namespace ns_NiPSysSphereEmitter_ctor_void
+}   // namespace ns_NiPSysSphereEmitter_ctor
 
 // @f4 0x141c79a40
 namespace ns_CreateNS_NiPSysSphereEmitter_Create {

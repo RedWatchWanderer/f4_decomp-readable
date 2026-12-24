@@ -32,14 +32,14 @@ struct Owner {
     void NiSegment_LoadBinary(Arg* arg);
 };
 
-void NiPoint3_LoadBinary_NiStream(Owner* owner, Arg* arg);
-void NiPoint3_LoadBinary_NiStream(Member* member, Arg* arg);
+void NiPoint3_LoadBinary(Owner* owner, Arg* arg);
+void NiPoint3_LoadBinary(Member* member, Arg* arg);
 
 // Lets the object and then its member handle the argument.
 void Owner::NiSegment_LoadBinary(Arg* arg)
 {
-    NiPoint3_LoadBinary_NiStream(this, arg);
-    NiPoint3_LoadBinary_NiStream(&member, arg);
+    NiPoint3_LoadBinary(this, arg);
+    NiPoint3_LoadBinary(&member, arg);
 }
 }   // namespace ns_NiSegment_LoadBinary
 
@@ -60,13 +60,13 @@ struct Owner {
     void NiSegment_SaveBinary(Arg* arg);
 };
 
-void NiPoint3_SaveBinary_NiStream(Owner* owner, Arg* arg);
-void NiPoint3_SaveBinary_NiStream(Member* member, Arg* arg);
+void NiPoint3_SaveBinary(Owner* owner, Arg* arg);
+void NiPoint3_SaveBinary(Member* member, Arg* arg);
 
 // Lets the object and then its member handle the argument.
 void Owner::NiSegment_SaveBinary(Arg* arg)
 {
-    NiPoint3_SaveBinary_NiStream(this, arg);
-    NiPoint3_SaveBinary_NiStream(&member, arg);
+    NiPoint3_SaveBinary(this, arg);
+    NiPoint3_SaveBinary(&member, arg);
 }
 }   // namespace ns_NiSegment_SaveBinary

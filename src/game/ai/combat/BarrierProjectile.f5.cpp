@@ -14,8 +14,8 @@ namespace ns_BarrierProjectile_Load3D {
 
 extern unsigned NiObjectNET_ms_eCopyType;        // NiObjectNET::ms_eCopyType
 extern unsigned char NiObjectNET_ms_cAppendCharacter;   // NiObjectNET::ms_cAppendCharacter
-extern unsigned char BSTScatterTableKernel_deadbeef_38[]; // scatter table terminator for the clone map
-extern unsigned char BSTScatterTableKernel_deadbeef_39[]; // scatter table terminator for the process map
+extern unsigned char BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256[]; // scatter table terminator for the clone map
+extern unsigned char BSTScatterTableKernel_deadbeef_NiObject_bool_256[]; // scatter table terminator for the process map
 
 class NiNode;
 class NiAVObject;
@@ -227,8 +227,8 @@ class NiCloningProcess
 {
 public:
 	NiCloningProcess()
-		: m_kCloneMap(reinterpret_cast<BSTHashMap<NiObject*, NiObject*>::entry_type*>(BSTScatterTableKernel_deadbeef_38)),
-		  m_kProcessMap(reinterpret_cast<BSTHashMap<NiObject*, bool>::entry_type*>(BSTScatterTableKernel_deadbeef_39)),
+		: m_kCloneMap(reinterpret_cast<BSTHashMap<NiObject*, NiObject*>::entry_type*>(BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256)),
+		  m_kProcessMap(reinterpret_cast<BSTHashMap<NiObject*, bool>::entry_type*>(BSTScatterTableKernel_deadbeef_NiObject_bool_256)),
 		  m_eCopyType(NiObjectNET_ms_eCopyType),
 		  m_cAppendChar(NiObjectNET_ms_cAppendCharacter)
 	{

@@ -268,9 +268,9 @@ bool hkbVariableBindingSetUtils::copyVariableToMemberInternal<bool>(hkbSyncVaria
 }   // namespace ns_hkbVariableBindingSetUtils_copyVariableToMemberInternal_bool
 
 // @f4 0x1418d2620
-namespace ns_hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_hkbVariableBindingSetUtils_20 {
-bool hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_hkbVariableBindingSetUtils_19(const float* value)
+namespace ns_hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_bool_float {
+bool hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_bool_float(const float* value)
 {
     return 0.0f != *value;
 }
-}   // namespace ns_hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_hkbVariableBindingSetUtils_20
+}   // namespace ns_hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_bool_float

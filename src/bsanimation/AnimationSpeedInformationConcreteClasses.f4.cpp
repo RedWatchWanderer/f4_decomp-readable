@@ -1,7 +1,9 @@
 // Functions of bsanimation/AnimationSpeedInformationConcreteClasses in the original source (src: PDB 1.10.155).
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include <stdlib.h>
+#include "BSTArray.h"
 
 // @f4 0x1416eecb0
 namespace ns_AnimationSpeedInformationConcreteClasses_InitSDM {
@@ -230,9 +232,9 @@ struct AutoRegisterCreator : public AutoRegisterFactory<BSTDerivedCreator<Concre
 
 typedef BSTCreateFactoryManager<BSFixedString, AnimationSpeedContour, 32> AnimationSpeedContourFactory;
 
-extern BSFixedString IndividualClipAnimationSpeedContourNameSC_AnimationSpeedInformationConcreteClasses;   // IndividualClipAnimationSpeedContourNameSC (src: PDB 1.10.155)
-extern BSFixedString SpeedSampledAnimationSpeedContourNameSC_AnimationSpeedInformationConcreteClasses;   // SpeedSampledAnimationSpeedContourNameSC (src: PDB 1.10.155)
-extern BSFixedString CollectionAnimationSpeedContourNameSC_AnimationSpeedInformationConcreteClasses;   // CollectionAnimationSpeedContourNameSC (src: PDB 1.10.155)
+extern BSFixedString IndividualClipAnimationSpeedContourNameSC;   // IndividualClipAnimationSpeedContourNameSC (src: PDB 1.10.155)
+extern BSFixedString SpeedSampledAnimationSpeedContourNameSC;   // SpeedSampledAnimationSpeedContourNameSC (src: PDB 1.10.155)
+extern BSFixedString CollectionAnimationSpeedContourNameSC;   // CollectionAnimationSpeedContourNameSC (src: PDB 1.10.155)
 
 // src: PC_PDB_2019 0x1416eecb0 (namespace and function name)
 namespace AnimationSpeedInformationConcreteClasses
@@ -242,9 +244,9 @@ namespace AnimationSpeedInformationConcreteClasses
 
 extern unsigned int S1_AnimationSpeedInformationConcreteClasses;   // InitSDM's guard bits, one for each of its statics
 // src: PDB 1.10.155 (the three statics' names)
-extern AutoRegisterCreator<IndividualClipAnimationSpeedContour, AnimationSpeedContourFactory> registerIndividualClipAnimationSpeedContour_AnimationSpeedInformationConcreteClasses;   // registerIndividualClipAnimationSpeedContour
-extern AutoRegisterCreator<SpeedSampledAnimationSpeedContour, AnimationSpeedContourFactory> registerSpeedSampledAnimationSpeedContour_AnimationSpeedInformationConcreteClasses;     // registerSpeedSampledAnimationSpeedContour
-extern AutoRegisterCreator<CollectionAnimationSpeedContour, AnimationSpeedContourFactory> registerCollectionAnimationSpeedContour_AnimationSpeedInformationConcreteClasses;       // registerCollectionAnimationSpeedContour
+extern AutoRegisterCreator<IndividualClipAnimationSpeedContour, AnimationSpeedContourFactory> registerIndividualClipAnimationSpeedContour;   // registerIndividualClipAnimationSpeedContour
+extern AutoRegisterCreator<SpeedSampledAnimationSpeedContour, AnimationSpeedContourFactory> registerSpeedSampledAnimationSpeedContour;     // registerSpeedSampledAnimationSpeedContour
+extern AutoRegisterCreator<CollectionAnimationSpeedContour, AnimationSpeedContourFactory> registerCollectionAnimationSpeedContour;       // registerCollectionAnimationSpeedContour
 void atexit_AnimationSpeedInformationConcreteClasses_InitSDM_registerIndividualClipAnimationSpeedContour();   // registerIndividualClipAnimationSpeedContour's destructor, run at exit
 void atexit_AnimationSpeedInformationConcreteClasses_InitSDM_registerSpeedSampledAnimationSpeedContour();   // registerSpeedSampledAnimationSpeedContour's destructor, run at exit
 void atexit_AnimationSpeedInformationConcreteClasses_InitSDM_registerCollectionAnimationSpeedContour();   // registerCollectionAnimationSpeedContour's destructor, run at exit
@@ -257,23 +259,106 @@ void AnimationSpeedInformationConcreteClasses::InitSDM()
     if ((S1_AnimationSpeedInformationConcreteClasses & 1) == 0)
     {
         S1_AnimationSpeedInformationConcreteClasses |= 1;
-        new (&registerIndividualClipAnimationSpeedContour_AnimationSpeedInformationConcreteClasses) AutoRegisterCreator<IndividualClipAnimationSpeedContour, AnimationSpeedContourFactory>(
-            IndividualClipAnimationSpeedContourNameSC_AnimationSpeedInformationConcreteClasses);
+        new (&registerIndividualClipAnimationSpeedContour) AutoRegisterCreator<IndividualClipAnimationSpeedContour, AnimationSpeedContourFactory>(
+            IndividualClipAnimationSpeedContourNameSC);
         atexit(atexit_AnimationSpeedInformationConcreteClasses_InitSDM_registerIndividualClipAnimationSpeedContour);
     }
     if ((S1_AnimationSpeedInformationConcreteClasses & 2) == 0)
     {
         S1_AnimationSpeedInformationConcreteClasses |= 2;
-        new (&registerSpeedSampledAnimationSpeedContour_AnimationSpeedInformationConcreteClasses) AutoRegisterCreator<SpeedSampledAnimationSpeedContour, AnimationSpeedContourFactory>(
-            SpeedSampledAnimationSpeedContourNameSC_AnimationSpeedInformationConcreteClasses);
+        new (&registerSpeedSampledAnimationSpeedContour) AutoRegisterCreator<SpeedSampledAnimationSpeedContour, AnimationSpeedContourFactory>(
+            SpeedSampledAnimationSpeedContourNameSC);
         atexit(atexit_AnimationSpeedInformationConcreteClasses_InitSDM_registerSpeedSampledAnimationSpeedContour);
     }
     if ((S1_AnimationSpeedInformationConcreteClasses & 4) == 0)
     {
         S1_AnimationSpeedInformationConcreteClasses |= 4;
-        new (&registerCollectionAnimationSpeedContour_AnimationSpeedInformationConcreteClasses) AutoRegisterCreator<CollectionAnimationSpeedContour, AnimationSpeedContourFactory>(
-            CollectionAnimationSpeedContourNameSC_AnimationSpeedInformationConcreteClasses);
+        new (&registerCollectionAnimationSpeedContour) AutoRegisterCreator<CollectionAnimationSpeedContour, AnimationSpeedContourFactory>(
+            CollectionAnimationSpeedContourNameSC);
         atexit(atexit_AnimationSpeedInformationConcreteClasses_InitSDM_registerCollectionAnimationSpeedContour);
     }
 }
 }   // namespace ns_AnimationSpeedInformationConcreteClasses_InitSDM
+
+// @f4 0x1416f0dd0
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BSTArray_AppendTo_float {
+#define BSTARRAY_SPECIAL_MEMBERS
+
+namespace AnimationSpeedInformationTypes {
+struct RequestedSpeed {
+    float value;
+};
+}
+
+template <class T1, class T2>
+struct BSTTuple {
+    T1 first;
+    T2 second;
+
+    BSTTuple(const BSTTuple& other) : first(other.first), second(other.second) {}
+};
+
+template <class T>
+class BSTArrayConstIterator {
+public:
+    BSTArrayConstIterator(const T* ptr) : current(ptr) {}
+    const T& operator*() const { return *current; }
+    BSTArrayConstIterator& operator++() { ++current; return *this; }
+    bool operator!=(BSTArrayConstIterator rhs) const { return current != rhs.current; }
+private:
+    const T* current;
+};
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    BSTArrayConstIterator<T> begin() const {
+        if (!size) return nullptr;
+        return static_cast<const T*>(this->data);
+    }
+    BSTArrayConstIterator<T> end() const {
+        return size ? static_cast<const T*>(this->data) + size : nullptr;
+    }
+    bool SetAllocSize(uint32_t count) {
+        BSTArrayAllocatorFunctor<Allocator> allocator(this);
+        return BSTArrayBase::SetAllocSize(allocator, this->capacity, count, sizeof(T));
+    }
+    uint32_t Add(const T& item) {
+        uint32_t index = AddUninitialized();
+        if (index != UINT32_MAX)
+            ConstructItems(index, 1, item);
+        return index;
+    }
+    template <class U, class A>
+    bool AppendTo(BSTArray<U, A>& arDestArray) const;
+
+private:
+    uint32_t AddUninitialized() {
+        BSTArrayAllocatorFunctor<Allocator> allocator(this);
+        return BSTArrayBase::AddUninitialized(allocator, this->capacity, sizeof(T));
+    }
+    void ConstructItems(uint32_t index, uint32_t count, const T& item) {
+        T* slot = static_cast<T*>(this->data) + index;
+        for (uint32_t i = 0; i < count; ++i, ++slot)
+            new (slot) T(item);
+    }
+};
+
+// src: PC_PDB_2019 0x1416f0dd0
+template <>
+template <>
+bool BSTArray<BSTTuple<float, AnimationSpeedInformationTypes::RequestedSpeed>, BSTArrayHeapAllocator>::AppendTo<
+    BSTTuple<float, AnimationSpeedInformationTypes::RequestedSpeed>, BSTArrayHeapAllocator>(
+    BSTArray<BSTTuple<float, AnimationSpeedInformationTypes::RequestedSpeed>, BSTArrayHeapAllocator>& arDestArray) const
+{
+    const uint32_t needed = size + arDestArray.size;
+    const bool reserved = arDestArray.capacity >= needed || arDestArray.SetAllocSize(needed);
+    if (reserved) {
+        for (const auto& item : *this)
+            arDestArray.Add(item);
+    }
+    return reserved;
+}
+}   // namespace ns_BSTArray_AppendTo_float
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

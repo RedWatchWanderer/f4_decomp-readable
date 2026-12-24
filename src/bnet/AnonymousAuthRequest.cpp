@@ -34,7 +34,7 @@ namespace bnet
             m_uiLength = 0;
             m_acBuffer[0] = 0;
         }
-        void bnet_impl_detail_FixedString_Append_14(const char* apText, size_t auiLength);   // assigns the text
+        void bnet_impl_detail_FixedString_Append_char_512_0_uint64(const char* apText, size_t auiLength);   // assigns the text
 
         void* m_pHeap;           // 00
         uint64_t m_uiLength;     // 08
@@ -49,7 +49,7 @@ namespace bnet
     };
 
     class JsonWriter;
-    void bnet_impl_JsonBuilder_ObjectBegin_void(JsonWriter* apThis);                                         // begins the body object
+    void bnet_impl_JsonBuilder_ObjectBegin(JsonWriter* apThis);                                         // begins the body object
     void bnet_impl_JsonBuilder_AddKeyValue_char(JsonWriter* apThis, const char* apName, const char* apValue); // adds a string member
     void bnet_impl_JsonBuilder_ObjectEnd(JsonWriter* apThis);                                         // ends the body object
 
@@ -58,7 +58,7 @@ namespace bnet
 
     class BaseHttpRequest;
     class HttpRequestAnonymousAuth_bnet_SessionTokenRequest_ctor;
-    void bnet_BaseHttpRequest_AddPlatform_void(BaseHttpRequest* apThis);
+    void bnet_BaseHttpRequest_AddPlatform(BaseHttpRequest* apThis);
     bool bnet_BaseHttpRequest_HasBNETKey(BaseHttpRequest* apThis);
 
     class __declspec(novtable) BaseHttpRequest
@@ -91,7 +91,7 @@ namespace bnet
             if (pInfo->kMessage.empty())
             {
                 pInfo->kMessage.clear();
-                pInfo->kMessage.bnet_impl_detail_FixedString_Append_14(apMessage, bnet_impl_StringUtil_CodePointLength_char(apMessage));
+                pInfo->kMessage.bnet_impl_detail_FixedString_Append_char_512_0_uint64(apMessage, bnet_impl_StringUtil_CodePointLength_char(apMessage));
             }
         }
 
@@ -110,8 +110,8 @@ namespace bnet
             Fail(BNET_ERROR_MISSING_CLIENT_ID, "Missing OAuth client id");
             return;
         }
-        bnet_BaseHttpRequest_AddPlatform_void(this);
-        bnet_impl_JsonBuilder_ObjectBegin_void(&Body());
+        bnet_BaseHttpRequest_AddPlatform(this);
+        bnet_impl_JsonBuilder_ObjectBegin(&Body());
         bnet_impl_JsonBuilder_AddKeyValue_char(&Body(), "account_id", apAccountId);
         if (apClientId && *apClientId)
             bnet_impl_JsonBuilder_AddKeyValue_char(&Body(), "client_id", apClientId);

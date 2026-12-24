@@ -8,14 +8,14 @@ namespace ns_bnet_UgcRateRequest_ctor {
 extern const char* bnet_UgcRateRequest_ENDPOINT;
 
 struct RequestBase {
-    void bnet_HttpRequest_ctor(int kind, void* session, const char* host, int secure, void* options, bool flag);
+    void bnet_HttpRequest_ctor_bnet_std(int kind, void* session, const char* host, int secure, void* options, bool flag);
 };
 
 void bnet_BaseHttpRequest_AddBNETKey(void* request);
 void bnet_BaseHttpRequest_AddFingerprint(void* request);
-void bnet_BaseHttpRequest_AddUserToken_bnet_User_bool(void* request, const char* url, bool value);
+void bnet_BaseHttpRequest_AddUserToken_User_bool(void* request, const char* url, bool value);
 void bnet_BaseHttpRequest_AddContentType(void* request, const char* contentType);
-void bnet_impl_JsonBuilder_ObjectBegin_void(void* writer);
+void bnet_impl_JsonBuilder_ObjectBegin(void* writer);
 void bnet_impl_JsonBuilder_AddKeyValue_char(void* writer, const char* key, const char* value);
 void bnet_impl_JsonBuilder_AddKeyValue_int(void* writer, const char* key, int value);
 void bnet_impl_JsonBuilder_ObjectEnd(void* writer);
@@ -26,7 +26,7 @@ class __declspec(novtable) Request {
 public:
     Request(int kind, void* session, const char* host, int secure, void* options, bool flag)
     {
-        reinterpret_cast<RequestBase*>(this)->bnet_HttpRequest_ctor(kind, session, host, secure, options, flag);
+        reinterpret_cast<RequestBase*>(this)->bnet_HttpRequest_ctor_bnet_std(kind, session, host, secure, options, flag);
     }
     virtual ~Request();
     char pad[0x215d0];
@@ -45,9 +45,9 @@ UgcRateRequest::UgcRateRequest(const char* url, void* session, const char* conte
 {
     bnet_BaseHttpRequest_AddBNETKey(this);
     bnet_BaseHttpRequest_AddFingerprint(this);
-    bnet_BaseHttpRequest_AddUserToken_bnet_User_bool(this, url, true);
+    bnet_BaseHttpRequest_AddUserToken_User_bool(this, url, true);
     bnet_BaseHttpRequest_AddContentType(this, "application/json");
-    bnet_impl_JsonBuilder_ObjectBegin_void(writer);
+    bnet_impl_JsonBuilder_ObjectBegin(writer);
     bnet_impl_JsonBuilder_AddKeyValue_char(writer, "content_id", contentId);
     bnet_impl_JsonBuilder_AddKeyValue_int(writer, "rating", rating);
     bnet_impl_JsonBuilder_ObjectEnd(writer);
@@ -110,16 +110,16 @@ struct Owner
     Target* target;
 };
 
-void bnet_HttpRequest_SetResponseInfo(Owner* owner, Input* input, Input* again, void* extra, int flags);
+void bnet_HttpRequest_SetResponseInfo_bnet_std(Owner* owner, Input* input, Input* again, void* extra, int flags);
 uint32_t bnet_HttpResponse_GetCode(Input* input);
 void* bnet_StatusCodeToUslError(uint32_t first, uint32_t second);
 char bnet_HttpResponse_HasError(Input* input);
-void bnet_impl_UniquePtrFactory_StaticCast_6(void* output, Target** target);
+void bnet_impl_UniquePtrFactory_StaticCast_bnet_std_void_t(void* output, Target** target);
 
 // Reads an input record, derives a value from it, then hands it to a virtual call or stores it in the target.
 void* bnet_UgcRateRequest_ApplyResponse(Owner* owner, void* output, Input* input, void* extra)
 {
-    bnet_HttpRequest_SetResponseInfo(owner, input, input, extra, 0);
+    bnet_HttpRequest_SetResponseInfo_bnet_std(owner, input, input, extra, 0);
     uint32_t first = input->field_4;
     uint32_t second = bnet_HttpResponse_GetCode(input);
     void* value = bnet_StatusCodeToUslError(first, second);
@@ -130,7 +130,7 @@ void* bnet_UgcRateRequest_ApplyResponse(Owner* owner, void* output, Input* input
     else
     {
         owner->target->field_18 = value;
-        bnet_impl_UniquePtrFactory_StaticCast_6(output, &owner->target);
+        bnet_impl_UniquePtrFactory_StaticCast_bnet_std_void_t(output, &owner->target);
     }
     return output;
 }

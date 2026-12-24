@@ -1,9 +1,13 @@
 // Functions of bspathfinding/VelocityObstacle in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include <float.h>
 #include <math.h>
+#include "BSScrapArray.h"
 #include <new>
 
 // @f4 0x142563480
@@ -120,7 +124,7 @@ bool VelocityObstacle_Polygon_GetSide(Polygon* self, const NiPoint3& point)
 }   // namespace ns_VelocityObstacle_Polygon_GetSide
 
 // @f4 0x142563670
-namespace ns_VelocityObstacle_Polygon_CheckRay_VelocityObstacle {
+namespace ns_VelocityObstacle_Polygon_CheckRay_bool {
 static const float s_kfDenomEpsilon = 0.001f;
 
 // Private: the shared headers do not define the engine's small-array allocator or its 120-byte size yet.
@@ -235,10 +239,273 @@ namespace VelocityObstacle
         return uiCrossings;
     }
 }
-}   // namespace ns_VelocityObstacle_Polygon_CheckRay_VelocityObstacle
+}   // namespace ns_VelocityObstacle_Polygon_CheckRay_bool
+
+// @f4 0x142563bc0
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+namespace ns_VelocityObstacle_ObstacleMovingSphere_CheckVelocity {
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+
+// src: PC_PDB_2019 (BSNavmeshMath: navmesh geometry helpers)
+class BSNavmeshMath
+{
+public:
+    // The number of points where the ray from the start along the direction meets the sphere, with the entry and exit
+    // times.
+    static unsigned int RaySphereIntersection(const NiPoint3& arStart, const NiPoint3& arDirection, const NiPoint3& arCenter, float afRadius, float& arfEnter, float& arfExit);
+};
+
+// The least squared length of a vector worth testing against the sphere (0.01; read-only data with no name in the
+// symbol map).
+extern const float real_3c23d70b;
+
+namespace VelocityObstacle
+{
+    // src: PC_PDB_2019 (MovingSphere, 0x1C bytes: a sphere (centre and radius) moving at a velocity)
+    struct MovingSphere
+    {
+        NiPoint3 kCenter;    // 0x00
+        float fRadius;       // 0x0C
+        NiPoint3 kVelocity;  // 0x10
+    };
+
+    // src: PC_PDB_2019 (ObstacleMovingSphere: the moving sphere to keep clear of)
+    class ObstacleMovingSphere
+    {
+    public:
+        bool CheckVelocity(const NiPoint3& arActorPos, const NiPoint3& arVector, float& arfRetFirstIntersection, float& arfRetLastIntersection) const;
+
+        MovingSphere SphereData;   // 0x00
+    };
+}
+
+// Whether moving from the actor's position along the vector (relative to the sphere's velocity) stays clear of the
+// sphere; otherwise the first and last intersection times are returned (the first clamped to 0..last). For a vector
+// too short to test, the times say only whether the actor overlaps the sphere now (in the plane) and false is returned.
+// src: PC_PDB_2019 0x142563bc0
+bool VelocityObstacle::ObstacleMovingSphere::CheckVelocity(const NiPoint3& arActorPos, const NiPoint3& arVector, float& arfRetFirstIntersection, float& arfRetLastIntersection) const
+{
+    bool bClear = false;
+    if (arVector.x * arVector.x + arVector.y * arVector.y + arVector.z * arVector.z > real_3c23d70b)
+    {
+        const NiPoint3 kRelative = arActorPos + arVector - SphereData.kVelocity - arActorPos;
+        bClear = BSNavmeshMath::RaySphereIntersection(arActorPos, kRelative, SphereData.kCenter, SphereData.fRadius, arfRetFirstIntersection, arfRetLastIntersection) == 0;
+        if (!bClear)
+        {
+            bClear = arfRetLastIntersection < 0.0f;
+            if (!bClear)
+            {
+                if (arfRetFirstIntersection > arfRetLastIntersection)
+                    arfRetFirstIntersection = arfRetLastIntersection;
+                else if (arfRetFirstIntersection < 0.0f)
+                    arfRetFirstIntersection = 0.0f;
+            }
+        }
+    }
+    else
+    {
+        const float fDeltaX = arActorPos.x - SphereData.kCenter.x;
+        const float fDeltaY = arActorPos.y - SphereData.kCenter.y;
+        if (fDeltaX * fDeltaX + fDeltaY * fDeltaY > SphereData.fRadius * SphereData.fRadius)
+            arfRetFirstIntersection = FLT_MAX;
+        else
+            arfRetFirstIntersection = 0.0f;
+        arfRetLastIntersection = FLT_MAX;
+    }
+    return bClear;
+}
+}   // namespace ns_VelocityObstacle_ObstacleMovingSphere_CheckVelocity
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+
+// @f4 0x1425643b0
+#pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_VelocityObstacle_Utilities_AddVerticesForCorner {
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+
+// src: PC_PDB_2019 bscore/bstarray.h:255 (BSTArray<T, Allocator> : Allocator, BSTArrayBase)
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    // src: reasoned (adds one item at the end, as the inlined adds show)
+    uint32_t Add(const T& arItem) {
+        BSTArrayAllocatorFunctor<Allocator> functor(this);
+        uint32_t index = AddUninitialized(functor, Allocator::capacity, sizeof(T));
+        if (index != (uint32_t)-1)
+            new (static_cast<T*>(Allocator::data) + index) T(arItem);
+        return index;
+    }
+    // src: reasoned (adds one item at the end without the failure check, as the first three inlined adds show)
+    void PushBack(const T& arItem) {
+        BSTArrayAllocatorFunctor<Allocator> functor(this);
+        uint32_t index = AddUninitialized(functor, Allocator::capacity, sizeof(T));
+        new (static_cast<T*>(Allocator::data) + index) T(arItem);
+    }
+};
+
+// src: PC_PDB_2019 BSScrapArray<T> (decorated name)
+template <class T>
+class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {
+};
+
+// src: PC_PDB_2019 AngleSinCos (bspathfinding/anglesincos.h)
+struct AngleSinCos {
+    AngleSinCos() {}   // src: reasoned
+    AngleSinCos(float afAngle) { fCos = cosf(afAngle); fSin = sinf(afAngle); }   // src: reasoned (cosf then sinf, as the calls show)
+    AngleSinCos(float afCos, float afSin) { fCos = afCos; fSin = afSin; }        // src: reasoned
+    // src: reasoned (angle sum)
+    AngleSinCos operator+(const AngleSinCos& arOther) const {
+        AngleSinCos result;   // src: reasoned
+        result.fSin = fSin * arOther.fCos + fCos * arOther.fSin;
+        result.fCos = fCos * arOther.fCos - fSin * arOther.fSin;
+        return result;
+    }
+    // src: reasoned (angle difference)
+    AngleSinCos operator-(const AngleSinCos& arOther) const {
+        AngleSinCos result;   // src: reasoned
+        result.fCos = fCos * arOther.fCos + fSin * arOther.fSin;
+        result.fSin = fSin * arOther.fCos - fCos * arOther.fSin;
+        return result;
+    }
+    // src: reasoned (quadrant 0..3 counter-clockwise)
+    int GetQuadrant() const {
+        int q = 0;
+        if (!(fSin >= 0.0f))
+            q = 3;
+        if (fCos >= 0.0f)
+            return q;
+        return q ^ 1;
+    }
+    // src: reasoned (compares by quadrant, then by sine)
+    bool operator>(const AngleSinCos& arOther) const {
+        int q = GetQuadrant();
+        int qOther = arOther.GetQuadrant();
+        if (q < qOther)
+            return false;
+        if (q == qOther) {
+            if ((q == 0 || q == 3) && !(fSin > arOther.fSin))
+                return false;
+            if ((q == 1 || q == 2) && fSin >= arOther.fSin)
+                return false;
+        }
+        return true;
+    }
+    void DivideBy2();   // src: PC_PDB_2019 (map 0x1424d52a0)
+
+    float fCos;
+    float fSin;
+};
+
+extern float DEG_45_VelocityObstacle;   // src: reasoned placeholder (45 degrees in radians, set by a startup initializer)
+
+extern float AngleSinCos_fAngleSinCosDefaultToleranceC;   // src: reasoned placeholder (the smallest length the halving accepts, squared at use)
+
+// src: reasoned (fast inverse square root, one Newton step)
+inline float InvSqrtFast(float afValue)
+{
+    float fHalf = afValue * 0.5f;   // src: reasoned
+    int iBits = *(int*)&afValue;    // src: reasoned
+    iBits = 0x5f3759df - (iBits >> 1);
+    afValue = *(float*)&iBits;
+    afValue = afValue * (1.5f - fHalf * afValue * afValue);
+    return afValue;
+}
+
+// src: PC_PDB_2019 AngleSinCos::DivideBy2 (map name of 0x1424d52a0), body from its disassembly
+// @f4-second-body 0x1424d52a0
+void AngleSinCos::DivideBy2()
+{
+    float fHalfCos = fCos + 1.0f;   // src: reasoned (cosine plus one: the half angle's unscaled cosine)
+    float fHalfSin = fSin;          // src: reasoned (the half angle's unscaled sine)
+    float fLenSq = fHalfSin * fHalfSin + fHalfCos * fHalfCos;   // src: reasoned (squared length to normalize)
+    float fInv = InvSqrtFast(fLenSq);   // src: reasoned
+    if (fInv >= AngleSinCos_fAngleSinCosDefaultToleranceC * AngleSinCos_fAngleSinCosDefaultToleranceC) {
+        fCos = fInv * fHalfCos;
+        fSin = fInv * fHalfSin;
+    } else {
+        fCos = 0.0f;
+        fSin = 1.0f;
+    }
+}
+
+namespace VelocityObstacle {
+namespace Utilities {
+
+// src: PC_PDB_2019 VelocityObstacle::Utilities::EdgeData
+struct EdgeData {
+    NiPoint3 Edge;
+    float fLength;
+    float finvLength;
+    bool bZeroLength;
+};
+
+// src: PC_PDB_2019 0x1425643b0
+void AddVerticesForCorner(const EdgeData& arPrevEdge, const NiPoint3& arCurrentvertLoc, const EdgeData& arNextEdge, float afOffset, BSScrapArray<NiPoint3>& arOutOffsetVerts)
+{
+    AngleSinCos prevAngle;   // src: reasoned (heading of the previous edge's outward side)
+    AngleSinCos nextAngle;   // src: reasoned (heading of the next edge's outward side)
+    if (!arPrevEdge.bZeroLength) {
+        prevAngle.fSin = arPrevEdge.finvLength * arPrevEdge.Edge.y;   // Q14: sine first, as the register order shows
+        prevAngle.fCos = -(arPrevEdge.finvLength * arPrevEdge.Edge.x);
+        if (!arNextEdge.bZeroLength) {
+            nextAngle.fSin = -(arNextEdge.finvLength * arNextEdge.Edge.y);   // Q14: sine first, as the register order shows
+            nextAngle.fCos = arNextEdge.finvLength * arNextEdge.Edge.x;
+        } else {
+            nextAngle.fCos = -prevAngle.fSin;
+            nextAngle.fSin = prevAngle.fCos;
+        }
+    } else {
+        if (arNextEdge.bZeroLength)
+            return;
+        nextAngle.fSin = -(arNextEdge.finvLength * arNextEdge.Edge.y);   // Q14: sine first, as the register order shows
+        nextAngle.fCos = arNextEdge.finvLength * arNextEdge.Edge.x;
+        prevAngle.fCos = nextAngle.fSin;
+        prevAngle.fSin = -nextAngle.fCos;
+    }
+
+    NiPoint3 prevOffset(prevAngle.fSin * afOffset, prevAngle.fCos * afOffset, 0.0f);   // src: reasoned
+    NiPoint3 nextOffset(nextAngle.fSin * afOffset, nextAngle.fCos * afOffset, 0.0f);   // src: reasoned
+
+    AngleSinCos prev45 = prevAngle + AngleSinCos(DEG_45_VelocityObstacle);           // src: reasoned
+    AngleSinCos anglePI(3.14159265f);   // src: reasoned
+    AngleSinCos prevBack;    // src: reasoned
+    prevBack.fSin = prevAngle.fSin * anglePI.fCos - prevAngle.fCos * anglePI.fSin;
+    prevBack.fCos = prevAngle.fCos * anglePI.fCos + prevAngle.fSin * anglePI.fSin;
+    AngleSinCos toBack;   // src: reasoned
+    toBack.fCos = prev45.fCos * prevBack.fCos + prev45.fSin * prevBack.fSin;
+    toBack.fSin = prev45.fSin * prevBack.fCos - prev45.fCos * prevBack.fSin;
+    AngleSinCos toNext = prev45 - nextAngle;   // src: reasoned
+    if (toNext > toBack) {
+        AngleSinCos deltaAngle = nextAngle - prevAngle;   // src: PC_PDB_2019 local deltaAngle
+        deltaAngle.DivideBy2();
+        AngleSinCos midAngle;   // src: reasoned
+        midAngle.fSin = nextAngle.fSin * deltaAngle.fCos - nextAngle.fCos * deltaAngle.fSin;
+        midAngle.fCos = nextAngle.fSin * deltaAngle.fSin + nextAngle.fCos * deltaAngle.fCos;
+        arOutOffsetVerts.PushBack(arCurrentvertLoc + prevOffset);
+        arOutOffsetVerts.PushBack(arCurrentvertLoc + NiPoint3(midAngle.fSin * afOffset, midAngle.fCos * afOffset, 0.0f));
+        arOutOffsetVerts.PushBack(arCurrentvertLoc + nextOffset);
+    } else {
+        float fDet = nextAngle.fSin * prevAngle.fCos - nextAngle.fCos * prevAngle.fSin;   // src: reasoned
+        if (fabsf(fDet) > 0.1f) {
+            float fScale = afOffset / fDet;   // src: reasoned
+            prevOffset = NiPoint3(prevAngle.fCos - nextAngle.fCos, nextAngle.fSin - prevAngle.fSin, prevOffset.z) * fScale;
+        }
+        arOutOffsetVerts.Add(arCurrentvertLoc + prevOffset);
+    }
+}
+
+}
+}
+}   // namespace ns_VelocityObstacle_Utilities_AddVerticesForCorner
+#pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x1425655f0
-namespace ns_VelocityObstacle_Utilities_DoBuildVOsFromNavmeshEdges_VelocityObstacle_2 {
+namespace ns_VelocityObstacle_Utilities_DoBuildVOsFromNavmeshEdges_BSScrapArrayAllocator {
 struct NiPoint3 {
   float x, y, z;
   NiPoint3() {}
@@ -324,7 +591,7 @@ struct VertHandle;
 typedef ScrapArray<VertHandle> EdgeList;
 struct Arena;
 extern void BSTObjectArenaScrapAllocBase_ctor(void *) throw();
-extern void BSTObjectArena_dtor_BGSProcedureRange(Arena *) throw();
+extern void BSTObjectArena_dtor_BSNavmesh(Arena *) throw();
 struct Arena {
   void *heap, *head, **next, *tail, *free, *endValue, *firstValue;
   unsigned size;
@@ -338,7 +605,7 @@ struct Arena {
     firstValue = 0;
     size = 0;
   }
-  ~Arena() { BSTObjectArena_dtor_BGSProcedureRange(this); }
+  ~Arena() { BSTObjectArena_dtor_BSNavmesh(this); }
 };
 struct EdgeVisitor;
 extern void BSPathing_EdgeFoundVisitor_dtor(EdgeVisitor *) throw();
@@ -425,4 +692,4 @@ bool DoBuildVOsFromNavmeshEdges<BSScrapArrayAllocator>(
 }
 } // namespace Utilities
 } // namespace VelocityObstacle
-}   // namespace ns_VelocityObstacle_Utilities_DoBuildVOsFromNavmeshEdges_VelocityObstacle_2
+}   // namespace ns_VelocityObstacle_Utilities_DoBuildVOsFromNavmeshEdges_BSScrapArrayAllocator

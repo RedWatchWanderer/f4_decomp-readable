@@ -8,10 +8,10 @@
 struct AnimationDataSetupEvent;
 struct AnimationDataCleanupEvent;
 class AnimationClipDataSingleton;
-extern AnimationClipDataSingleton* BSTSingletonSDMBase_pinstanceS_18;
+extern AnimationClipDataSingleton* BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton;
 struct SingletonRegistration : BSTSingletonSDM<AnimationClipDataSingleton, BSTSingletonSDMOpStaticBuffer>
 {
-    ~SingletonRegistration() { BSTSingletonSDMBase_pinstanceS_18 = 0; }
+    ~SingletonRegistration() { BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton = 0; }
 };
 // Both sink base destructors restore the base vtable inline.
 template <class E> inline BSTEventSink<E>::~BSTEventSink() {}
@@ -20,8 +20,8 @@ template <class E> struct EventDispatcher
     char state[16];
     BSTEventSource<E> source;
 };
-extern EventDispatcher<AnimationDataSetupEvent>* BSTSingletonSDMBase_pinstanceS_10;
-extern EventDispatcher<AnimationDataCleanupEvent>* BSTSingletonSDMBase_pinstanceS_11;
+extern EventDispatcher<AnimationDataSetupEvent>* BSTSingletonSDMBase_pinstanceS_AnimationDataSetupEvent;
+extern EventDispatcher<AnimationDataCleanupEvent>* BSTSingletonSDMBase_pinstanceS_AnimationDataCleanupEvent;
 extern void BSTEventSource_AnimationDataSetupEvent_UnregisterSink(BSTEventSource<AnimationDataSetupEvent>*, BSTEventSink<AnimationDataSetupEvent>*);
 extern void BSTEventSource_AnimationDataCleanupEvent_UnregisterSink(BSTEventSource<AnimationDataCleanupEvent>*,
                           BSTEventSink<AnimationDataCleanupEvent>*);
@@ -47,23 +47,23 @@ class BoundAnimationData;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 template <class T, template <class> class RefCount> class BSTSmartPointer;
 typedef BSTSmartPointer<BoundAnimationData, BSTSmartPointerIntrusiveRefCount> BoundAnimationPtr;
-extern void BSTScatterTableKernel_NoOpFunctor_BGSSaveLoadManager(const BSFixedString&, const BSFixedString&);
-extern void BSTScatterTableKernel_NoOpFunctor_BSFixedString_BoundAnimationData(const BSFixedString&, BoundAnimationData* const&);
+extern void BSTScatterTableKernel_NoOpFunctor_BSFixedString_BSTScatterTableHeapAllocator(const BSFixedString&, const BSFixedString&);
+extern void BSTScatterTableKernel_NoOpFunctor_BoundAnimationData(const BSFixedString&, BoundAnimationData* const&);
 struct SubgraphClipData;
 template <class K, class V> struct ClipTable;
-extern void BSTScatterTableBase_dtor_AnimationClipDataSingleton(ClipTable<SubgraphIdentifier, SubgraphClipData*>*);
-extern void BSTScatterTableBase_dtor_AnimationClipDataSingleton_2(ClipTable<BSFixedString, BoundAnimationData*>*);
-extern void BSTScatterTableBase_dtor_AnimationClipDataSingleton_3(ClipTable<BSFixedString, const LoadedGraphData*>*);
-extern void BSTArray_Clear_AnimationClipDataSingleton(BSTArray<BoundAnimationPtr, BSTArrayHeapAllocator>*, bool);
+extern void BSTScatterTableBase_dtor_SubgraphClipData(ClipTable<SubgraphIdentifier, SubgraphClipData*>*);
+extern void BSTScatterTableBase_dtor_BoundAnimationData(ClipTable<BSFixedString, BoundAnimationData*>*);
+extern void BSTScatterTableBase_dtor_LoadedGraphData(ClipTable<BSFixedString, const LoadedGraphData*>*);
+extern void BSTArray_Clear_BoundAnimationData(BSTArray<BoundAnimationPtr, BSTArrayHeapAllocator>*, bool);
 struct ReleaseEntry
 {
     static __forceinline void apply(const BSFixedString& key, BSFixedString& value)
     {
-        BSTScatterTableKernel_NoOpFunctor_BGSSaveLoadManager(key, value);
+        BSTScatterTableKernel_NoOpFunctor_BSFixedString_BSTScatterTableHeapAllocator(key, value);
     }
     static __forceinline void apply(const BSFixedString& key, BoundAnimationData*& value)
     {
-        BSTScatterTableKernel_NoOpFunctor_BSFixedString_BoundAnimationData(key, value);
+        BSTScatterTableKernel_NoOpFunctor_BoundAnimationData(key, value);
     }
     static __forceinline void apply(const BSFixedString&, const LoadedGraphData*& value)
     {
@@ -132,7 +132,7 @@ struct SubgraphClipData
     ClipMap<BSFixedString, BSFixedString> mAnimationToAnimationFilepath;
     struct BoundArray : BSTArray<BoundAnimationPtr, BSTArrayHeapAllocator>
     {
-        ~BoundArray() { BSTArray_Clear_AnimationClipDataSingleton(this, true); }
+        ~BoundArray() { BSTArray_Clear_BoundAnimationData(this, true); }
     } spBoundAnimHolderA;
     __forceinline void releaseMembers()
     {
@@ -166,14 +166,14 @@ class AnimationClipDataSingleton : public SingletonRegistration,
 // src: PC_PDB_2019 0x14160e390
 AnimationClipDataSingleton::~AnimationClipDataSingleton()
 {
-    if (BSTSingletonSDMBase_pinstanceS_10)
-        BSTEventSource_AnimationDataSetupEvent_UnregisterSink(&BSTSingletonSDMBase_pinstanceS_10->source, this);
-    if (BSTSingletonSDMBase_pinstanceS_11)
-        BSTEventSource_AnimationDataCleanupEvent_UnregisterSink(&BSTSingletonSDMBase_pinstanceS_11->source, this);
+    if (BSTSingletonSDMBase_pinstanceS_AnimationDataSetupEvent)
+        BSTEventSource_AnimationDataSetupEvent_UnregisterSink(&BSTSingletonSDMBase_pinstanceS_AnimationDataSetupEvent->source, this);
+    if (BSTSingletonSDMBase_pinstanceS_AnimationDataCleanupEvent)
+        BSTEventSource_AnimationDataCleanupEvent_UnregisterSink(&BSTSingletonSDMBase_pinstanceS_AnimationDataCleanupEvent->source, this);
     mClipGeneratorData.table.clear();
     mSubgraphData.table.clear();
     mAnimationOffsetData.table.clear();
-    BSTScatterTableBase_dtor_AnimationClipDataSingleton(&mSubgraphData.table);
-    BSTScatterTableBase_dtor_AnimationClipDataSingleton_2(&mAnimationOffsetData.table);
-    BSTScatterTableBase_dtor_AnimationClipDataSingleton_3(&mClipGeneratorData.table);
+    BSTScatterTableBase_dtor_SubgraphClipData(&mSubgraphData.table);
+    BSTScatterTableBase_dtor_BoundAnimationData(&mAnimationOffsetData.table);
+    BSTScatterTableBase_dtor_LoadedGraphData(&mClipGeneratorData.table);
 }

@@ -754,7 +754,7 @@ void* BSStripPSysData_GetPointNorms(Owner_141c7e090* owner, unsigned short group
 }   // namespace ns_BSStripPSysData_GetPointNorms
 
 // @f4 0x141c7e0c0
-namespace ns_BSStripPSysData_ctor_void {
+namespace ns_BSStripPSysData_ctor {
 extern "C" void NiPSysData_ctor(void* self);
 extern "C" void* BSStripPSysData_vftable;
 
@@ -768,7 +768,7 @@ struct BSStripPSysData_141c7e0c0 {
     uint8_t unk0c6;
 };
 
-extern "C" BSStripPSysData_141c7e0c0* BSStripPSysData_ctor_void(BSStripPSysData_141c7e0c0* self)
+extern "C" BSStripPSysData_141c7e0c0* BSStripPSysData_ctor(BSStripPSysData_141c7e0c0* self)
 {
     NiPSysData_ctor(self);
     self->vtable = &BSStripPSysData_vftable;
@@ -779,7 +779,7 @@ extern "C" BSStripPSysData_141c7e0c0* BSStripPSysData_ctor_void(BSStripPSysData_
     self->unk0c6 = 0;
     return self;
 }
-}   // namespace ns_BSStripPSysData_ctor_void
+}   // namespace ns_BSStripPSysData_ctor
 
 // @f4 0x141c7e110
 namespace ns_CreateNS_BSStripPSysData_Create {
@@ -818,7 +818,7 @@ void* BSStripPSysData_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141c7e940
 namespace ns_BSStripPSysData_CreatePointData {
-void* NiMalloc_u_int64(uint64_t bytes);
+void* NiMalloc_uint64(uint64_t bytes);
 
 struct Block_141c7e940 {
     void* data;         // 0x00
@@ -842,7 +842,7 @@ struct Particles_141c7e940 {
 void BSStripPSysData_CreatePointData(Particles_141c7e940* self, uint16_t count)
 {
     for (uint16_t i = 0; i < count; i++) {
-        self->blocks[i].data = NiMalloc_u_int64((uint64_t)self->stride * 0xb8);
+        self->blocks[i].data = NiMalloc_uint64((uint64_t)self->stride * 0xb8);
         self->blocks[i].unk08 = 0;
         self->blocks[i].unk0c = 0;
         self->blocks[i].stride = self->stride;

@@ -4,13 +4,13 @@
 
 // @f4 0x142b39ba0
 namespace ns_init_fMaxAcceptablePercentDesiredSpeedS {
-extern __declspec(thread) uint32_t etMemContextS_2;   // the thread's memory-context id
+extern __declspec(thread) uint32_t etMemContextS;   // the thread's memory-context id
 
 // Sets the thread's memory context for its lifetime and restores the previous one.
 struct MemoryContextScope
 {
-	explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-	~MemoryContextScope() { etMemContextS_2 = saved; }
+	explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+	~MemoryContextScope() { etMemContextS = saved; }
 	uint32_t saved;
 };
 
@@ -42,7 +42,7 @@ void InitINISetting_fMaxAcceptablePercentDesiredSpeed_Pathfinding()
 
 // @f4 0x142b39c10
 namespace ns_init_fMaxAcceptablePercentStartSpeedS {
-extern __declspec(thread) int32_t etMemContextS_2;  // allocation context
+extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
 class SettingCollection
 {
@@ -61,18 +61,18 @@ int atexit_atonexit(void (*a_func)());
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
 int init_fMaxAcceptablePercentStartSpeedS()
 {
-	int32_t saved = etMemContextS_2;
-	etMemContextS_2 = 99;
+	int32_t saved = etMemContextS;
+	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Register(&fMaxAcceptablePercentStartSpeedS);
-	etMemContextS_2 = saved;
+	etMemContextS = saved;
 	return atexit_atonexit(DestroyINISetting_fMaxAcceptablePercentStartSpeed_Pathfinding);
 }
 }   // namespace ns_init_fMaxAcceptablePercentStartSpeedS
 
 // @f4 0x142b39ca0
 namespace ns_init_fMaxOffsetFromPathToIgnoreSqrSC {
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_fMaxOffsetFromPathToIgnoreSqrSC();
@@ -82,18 +82,18 @@ extern "C" void** SettingT_INISettingCollection_pCollection;
 // Initializes and registers the static INISetting entry.
 // src: reasoned name
 void RegisterINISetting() {
-    uint32_t prev = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    uint32_t prev = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &fMaxOffsetFromPathToIgnoreSqrSC);
-    etMemContextS_2 = prev;
+    etMemContextS = prev;
     atexit_atonexit(atexit_fMaxOffsetFromPathToIgnoreSqrSC);
 }
 }   // namespace ns_init_fMaxOffsetFromPathToIgnoreSqrSC
 
 // @f4 0x142b39d10
 namespace ns_init_fMaxPercentDesiredOrientationAngleToTweenS {
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_fMaxPercentDesiredOrientationAngleToTweenS();
@@ -103,18 +103,18 @@ extern "C" void** SettingT_INISettingCollection_pCollection;
 // Initializes and registers the static INISetting entry.
 // src: reasoned name
 void RegisterINISetting() {
-    uint32_t prev = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    uint32_t prev = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &fMaxPercentDesiredOrientationAngleToTweenS);
-    etMemContextS_2 = prev;
+    etMemContextS = prev;
     atexit_atonexit(atexit_fMaxPercentDesiredOrientationAngleToTweenS);
 }
 }   // namespace ns_init_fMaxPercentDesiredOrientationAngleToTweenS
 
 // @f4 0x142b39da0
 namespace ns_init_fPathToAnimLengthMaxMultiplierSC {
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_fPathToAnimLengthMaxMultiplierSC();
@@ -124,18 +124,18 @@ extern "C" void** SettingT_INISettingCollection_pCollection;
 // Initializes and registers the static INISetting entry.
 // src: reasoned name
 void RegisterINISetting() {
-    uint32_t prev = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    uint32_t prev = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &fPathToAnimLengthMaxMultiplierSC);
-    etMemContextS_2 = prev;
+    etMemContextS = prev;
     atexit_atonexit(atexit_fPathToAnimLengthMaxMultiplierSC);
 }
 }   // namespace ns_init_fPathToAnimLengthMaxMultiplierSC
 
 // @f4 0x142b39e50
 namespace ns_init_fWeightOfMovementAnglePercentageToTiesS {
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_fWeightOfMovementAnglePercentageToTiesS();
@@ -145,18 +145,18 @@ extern "C" void** SettingT_INISettingCollection_pCollection;
 // Initializes and registers the static INISetting entry.
 // src: reasoned name
 void RegisterINISetting() {
-    uint32_t prev = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    uint32_t prev = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &fWeightOfMovementAnglePercentageToTiesS);
-    etMemContextS_2 = prev;
+    etMemContextS = prev;
     atexit_atonexit(atexit_fWeightOfMovementAnglePercentageToTiesS);
 }
 }   // namespace ns_init_fWeightOfMovementAnglePercentageToTiesS
 
 // @f4 0x142b39ec0
 namespace ns_init_fWeightOfOrientationPercentageToTiesS {
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_fWeightOfOrientationPercentageToTiesS();
@@ -166,18 +166,18 @@ extern "C" void** SettingT_INISettingCollection_pCollection;
 // Initializes and registers the static INISetting entry.
 // src: reasoned name
 void RegisterINISetting() {
-    uint32_t prev = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    uint32_t prev = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &fWeightOfOrientationPercentageToTiesS);
-    etMemContextS_2 = prev;
+    etMemContextS = prev;
     atexit_atonexit(atexit_fWeightOfOrientationPercentageToTiesS);
 }
 }   // namespace ns_init_fWeightOfOrientationPercentageToTiesS
 
 // @f4 0x142b39f30
 namespace ns_init_fWeightOfSpeedPercentageToTiesS {
-extern __declspec(thread) int32_t etMemContextS_2;  // allocation context
+extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
 class SettingCollection
 {
@@ -196,18 +196,18 @@ int atexit_atonexit(void (*a_func)());
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
 int init_fWeightOfSpeedPercentageToTiesS()
 {
-	int32_t saved = etMemContextS_2;
-	etMemContextS_2 = 99;
+	int32_t saved = etMemContextS;
+	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Register(&fWeightOfSpeedPercentageToTiesS);
-	etMemContextS_2 = saved;
+	etMemContextS = saved;
 	return atexit_atonexit(DestroyINISetting_fWeightOfSpeedPercentageToTies_Pathfinding);
 }
 }   // namespace ns_init_fWeightOfSpeedPercentageToTiesS
 
 // @f4 0x142b39fa0
 namespace ns_init_fWrongRotationalDirectionAdditiveToTiesS {
-extern __declspec(thread) int32_t etMemContextS_2;  // allocation context
+extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
 class SettingCollection
 {
@@ -226,11 +226,11 @@ int atexit_atonexit(void (*a_func)());
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
 int init_fWrongRotationalDirectionAdditiveToTiesS()
 {
-	int32_t saved = etMemContextS_2;
-	etMemContextS_2 = 99;
+	int32_t saved = etMemContextS;
+	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Register(&fWrongRotationalDirectionAdditiveToTiesS);
-	etMemContextS_2 = saved;
+	etMemContextS = saved;
 	return atexit_atonexit(DestroyINISetting_fWrongRotationalDirectionAdditiveToTies_Pathfinding);
 }
 }   // namespace ns_init_fWrongRotationalDirectionAdditiveToTiesS

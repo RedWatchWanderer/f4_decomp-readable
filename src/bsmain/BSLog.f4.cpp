@@ -1,8 +1,10 @@
 // Functions of bsmain/BSLog in the original source (src: PDB 1.10.155).
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 #include <time.h>
+#include <windows.h>
 #include "BSTArray.h"
 
 // @f4 0x141cf37f0
@@ -128,7 +130,7 @@ public:
 extern bool CreateFolderAndParents(const char *);
 extern int BSSystemFile_DeleteFileA(const char *);
 extern int BSSystemFile_RenameFile(const char *, const char *, bool);
-extern int BSsprintf_char_u_int64_char(char *, size_t, const char *, ...);
+extern int BSsprintf_char_uint64(char *, size_t, const char *, ...);
 class BSLog {
     BSFixedString sLogName, sLogPath;
     bool bAddTimestamps;
@@ -175,7 +177,7 @@ void BSLog::CycleLog() {
             }
             char sep[2] = { separated ? '\0' : '\\', '\0' };
             char buf[260];
-            BSsprintf_char_u_int64_char(buf, sizeof buf, "%s%s%s.%u.log", path, sep, name, i);
+            BSsprintf_char_uint64(buf, sizeof buf, "%s%s%s.%u.log", path, sep, name, i);
             for (char *c = buf; c != buf + sizeof buf && *c; ++c) {
                 if (*c == '/') *c = '\\';
             }
@@ -190,8 +192,8 @@ void BSLog::CycleLog() {
     if (!(kLog.uiFlags & 0x3fffffff)) {
         bFileOpen = true;
         char smsg[260];
-        if (cycled) BSsprintf_char_u_int64_char(smsg, sizeof smsg, "%s log cycled open (%s)", sLogName.QString(), "PC-64");
-        else BSsprintf_char_u_int64_char(smsg, sizeof smsg, "%s log opened (%s)", sLogName.QString(), "PC-64");
+        if (cycled) BSsprintf_char_uint64(smsg, sizeof smsg, "%s log cycled open (%s)", sLogName.QString(), "PC-64");
+        else BSsprintf_char_uint64(smsg, sizeof smsg, "%s log opened (%s)", sLogName.QString(), "PC-64");
         WriteEntry(smsg, false);
     } else {
         kLog = BSSystemFile();
@@ -208,8 +210,8 @@ extern unsigned MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned *apuiInitFence);
 extern ScrapHeap *MemoryManager_GetThreadScrapHeap(MemoryManager *self);
-extern void *ScrapHeap_Allocate_u_int64_u_int64(ScrapHeap *self, size_t aSize, size_t aAlignment);
-extern int BSsprintf_char_u_int64_char(char *apDest, size_t auiSize, const char *apFormat, ...);
+extern void *ScrapHeap_Allocate(ScrapHeap *self, size_t aSize, size_t aAlignment);
+extern int BSsprintf_char_uint64(char *apDest, size_t auiSize, const char *apFormat, ...);
 extern bool BSLog_WriteData(BSLog *self, char *apBuffer, unsigned auiBytes, bool abFlush);
 extern void ScrapHeap_Deallocate(ScrapHeap *self, void *apMem);
 
@@ -255,12 +257,12 @@ bool BSLog::WriteEntry(const char *asEntry, bool abFlush) {
             strftime(stimestamp, sizeof(stimestamp), "[%m/%d/%Y - %I:%M:%S%p]", &local);
             bytes += static_cast<unsigned>(strlen(stimestamp)) + 1;
             unsigned capacity = bytes + 1;
-            buffer = static_cast<char *>(ScrapHeap_Allocate_u_int64_u_int64(GetThreadScrapHeap(), capacity, 8));
-            BSsprintf_char_u_int64_char(buffer, capacity, "%s %s%s", stimestamp, asEntry, addNewline ? "\n" : "");
+            buffer = static_cast<char *>(ScrapHeap_Allocate(GetThreadScrapHeap(), capacity, 8));
+            BSsprintf_char_uint64(buffer, capacity, "%s %s%s", stimestamp, asEntry, addNewline ? "\n" : "");
         } else {
             unsigned capacity = bytes + 1;
-            buffer = static_cast<char *>(ScrapHeap_Allocate_u_int64_u_int64(GetThreadScrapHeap(), capacity, 8));
-            BSsprintf_char_u_int64_char(buffer, capacity, "%s%s", asEntry, addNewline ? "\n" : "");
+            buffer = static_cast<char *>(ScrapHeap_Allocate(GetThreadScrapHeap(), capacity, 8));
+            BSsprintf_char_uint64(buffer, capacity, "%s%s", asEntry, addNewline ? "\n" : "");
         }
         BSLog_WriteData(this, buffer, bytes, abFlush);
         ScrapHeap_Deallocate(GetThreadScrapHeap(), buffer);
@@ -268,6 +270,80 @@ bool BSLog::WriteEntry(const char *asEntry, bool abFlush) {
     return false;
 }
 }   // namespace ns_BSLog_WriteEntry
+
+// @f4 0x141cf4480
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_LogWriteThread_ctor {
+#define BSTARRAY_SPECIAL_MEMBERS
+
+// The game builds its lock members with BSSpinLock() : owningThread(0), lockCount(0) {}, a constructor the shared
+// header does not declare yet; this member type does the same.
+struct InitializedSpinLock : BSSpinLock
+{
+    InitializedSpinLock()
+    {
+        owningThread = 0;
+        lockCount = 0;
+    }
+};
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+};
+
+class BSThread
+{
+public:
+    enum StackSize
+    {
+        STACK_16K = 0x4000
+    };
+    BSThread();
+    virtual ~BSThread();
+    bool Initialize(StackSize aeStackSize, const char* apName);
+    void SetThreadPriority(int aiPriority);
+    // the thread's debug name
+    void SetName(const char* apName);
+    // the thread's processor
+    void SetThreadProcessor(int aiProcessor);
+    char cUnk08[0x48];
+};
+
+class BSLog;
+
+struct WriteFlags
+{
+    WriteFlags() : bUnk00(true), bUnk01(true) {}
+    bool bUnk00;
+    bool bUnk01;
+};
+
+namespace
+{
+class LogWriteThread : public BSThread
+{
+public:
+    LogWriteThread();
+    virtual ~LogWriteThread();
+
+    HANDLE hWriteEvent;                 // +0x50
+    WriteFlags kFlags;
+    InitializedSpinLock kLock;          // +0x5C
+    BSTArray<BSLog*, BSTArrayHeapAllocator> kLogs;   // +0x68
+};
+
+// src: PC_PDB_2019 0x141cf4480
+LogWriteThread::LogWriteThread() : hWriteEvent(CreateEventA(0, FALSE, FALSE, 0))
+{
+    Initialize(STACK_16K, "BSLogWriteThread");
+    SetName("BSLogWriteThread");
+    SetThreadProcessor(5);
+    SetThreadPriority(-2);
+}
+}
+}   // namespace ns_LogWriteThread_ctor
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x141cf45e0
 namespace ns_LogWriteThread_AddLog {

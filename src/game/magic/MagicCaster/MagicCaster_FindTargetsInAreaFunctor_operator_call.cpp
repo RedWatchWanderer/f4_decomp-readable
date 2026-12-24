@@ -19,10 +19,10 @@ int EffectItem_GetArea(const EffectItem* apEffect);                         // E
 float TESObjectREFR_GetDistanceSqFromPoint(const TESObjectREFR* apRef, const NiPoint3& arPoint); // TESObjectREFR::GetDistanceSqFromPoint
 bool Actor_GetGhost(const Actor* apActor);                              // Actor::GetGhost
 void MagicTarget_IPostCreationModification_dtor(void* apThis);                                      // MagicTarget::IPostCreationModification::~IPostCreationModification
-extern NiPoint3 NiPoint3_ZERO_2;                                         // NiPoint3::ZERO
+extern NiPoint3 NiPoint3_ZERO;                                         // NiPoint3::ZERO
 extern void* MagicCaster_PostCreationCallback_vftable;                                            // MagicCaster::PostCreationCallback vftable
 
-struct REFRVirtuals_140c68790
+struct REFRVirtuals
 {
     virtual void vf_0();
     virtual void vf_1();
@@ -167,11 +167,11 @@ struct REFRVirtuals_140c68790
     virtual void* GetCurrentProcess();       // slot 140 (+0x460)
 };
 
-template<class T> class NiPointer_140c68790
+template<class T> class LocalNiPointer
 {
 public:
-    NiPointer_140c68790(T* apObject) : m_pObject(apObject) { if (apObject) apObject->IncRefCount(); }
-    ~NiPointer_140c68790() { if (m_pObject) m_pObject->DecRefCount(); }
+    LocalNiPointer(T* apObject) : m_pObject(apObject) { if (apObject) apObject->IncRefCount(); }
+    ~LocalNiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
     operator T*() const { return m_pObject; }
     T* operator->() const { return m_pObject; }
     T* m_pObject;
@@ -276,12 +276,12 @@ struct MagicCaster::FindTargetsInAreaFunctor
 
 BSContainer::ForEachResult MagicCaster::FindTargetsInAreaFunctor::operator()(TESObjectREFR* apObject)
 {
-    NiPointer_140c68790<Actor> spActor(apObject->cFormType == 0x41 ? static_cast<Actor*>(apObject) : 0);
-    MagicTarget* pMagicTarget = reinterpret_cast<REFRVirtuals_140c68790*>(apObject)->GetMagicTarget();
+    LocalNiPointer<Actor> spActor(apObject->cFormType == 0x41 ? static_cast<Actor*>(apObject) : 0);
+    MagicTarget* pMagicTarget = reinterpret_cast<REFRVirtuals*>(apObject)->GetMagicTarget();
     bool bIsCaster = spActor && spActor == pActorCaster;
     if (pMagicTarget && !bIsCaster && pMagicTarget != pTarget)
     {
-        if (!spActor || (reinterpret_cast<REFRVirtuals_140c68790*>(static_cast<Actor*>(spActor))->GetCurrentProcess() && !Actor_GetGhost(spActor)))
+        if (!spActor || (reinterpret_cast<REFRVirtuals*>(static_cast<Actor*>(spActor))->GetCurrentProcess() && !Actor_GetGhost(spActor)))
         {
             if (bSkipAreaCheck || !(TESObjectREFR_GetDistanceSqFromPoint(apObject, rLocation) > fAreaSq))
             {
@@ -296,7 +296,7 @@ BSContainer::ForEachResult MagicCaster::FindTargetsInAreaFunctor::operator()(TES
                 MagicTarget::AddTargetData data;
                 data.pCaster = pActorCaster;
                 data.eCastingSource = eSource;
-                data.kExplosionLocation = NiPoint3_ZERO_2;
+                data.kExplosionLocation = NiPoint3_ZERO;
                 data.pSpell = pSpellLocal;
                 data.fMagnitude = fMagnitude;
                 data.pEffectItem = pEffectLocal;

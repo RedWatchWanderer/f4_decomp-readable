@@ -27,7 +27,7 @@ public:
     virtual ~HttpRequest();
     void bnet_BaseHttpRequest_AddBNETKey();
     void bnet_BaseHttpRequest_AddFingerprint();
-    void bnet_BaseHttpRequest_AddUserToken_bnet_User_bool(const void* options, bool enabled);
+    void bnet_BaseHttpRequest_AddUserToken_User_bool(const void* options, bool enabled);
     void bnet_BaseHttpRequest_AddLanguage();
 };
 typedef HttpRequest<Callback<UgcContentResultType,HttpResponseInfo> > UgcListContentRequestBase;
@@ -42,7 +42,7 @@ UgcListContentRequest::UgcListContentRequest(const void* options, const void* se
 {
     bnet_BaseHttpRequest_AddBNETKey();
     bnet_BaseHttpRequest_AddFingerprint();
-    bnet_BaseHttpRequest_AddUserToken_bnet_User_bool(options, true);
+    bnet_BaseHttpRequest_AddUserToken_User_bool(options, true);
     bnet_BaseHttpRequest_AddLanguage();
 }
 }

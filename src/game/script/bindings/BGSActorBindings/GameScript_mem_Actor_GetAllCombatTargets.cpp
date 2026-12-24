@@ -68,7 +68,7 @@ class Variable
 public:
     Variable() : uiValue(0) {}
     ~Variable() { Cleanup(); }
-    void ChangeType_1413887f0(const TypeInfo& arType)
+    void ChangeType(const TypeInfo& arType)
     {
         Variable kOld;
         kOld.kType.uiData = kType.uiData;
@@ -87,14 +87,14 @@ template <class T> class ArrayWrapper : public Variable
 {
 public:
     static TypeInfo QTypeInfo(IVirtualMachine& arVM);
-    ArrayWrapper(IVirtualMachine& arVM) { ChangeType_1413887f0(QTypeInfo(arVM)); }
+    ArrayWrapper(IVirtualMachine& arVM) { ChangeType(QTypeInfo(arVM)); }
     template <class A> void ReplaceArray(const ::BSTArray<T, A>& arArray, IVirtualMachine& arVM);
 };
 
 }
 
 class CombatGroup;
-struct TargetsLambda_1413887f0
+struct TargetsLambda
 {
     BSScrapArray<Actor*>* pTargets;
 };
@@ -102,7 +102,7 @@ struct TargetsLambda_1413887f0
 class CombatGroup
 {
 public:
-    void ForEachTargetT(const TargetsLambda_1413887f0& arFunctor, bool abFlag); // CombatGroup::ForEachTargetT<lambda const>
+    void ForEachTargetT(const TargetsLambda& arFunctor, bool abFlag); // CombatGroup::ForEachTargetT<lambda const>
     char pad00[0x18];
     uint32_t uiTargetCount; // +0x18
 };
@@ -352,18 +352,18 @@ public:
     virtual void v778();
     virtual void v780();
     virtual void v788();
-    virtual CombatGroup* GetCombatGroup_1413887f0() const; // slot 242 (+0x790)
+    virtual CombatGroup* GetCombatGroup() const; // slot 242 (+0x790)
 };
 
 namespace GameScript { namespace {
 BSScript::ArrayWrapper<Actor*> mem_Actor_GetAllCombatTargets(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, Actor* apSelf)
 {
     BSScript::ArrayWrapper<Actor*> kResult(*apVM);
-    CombatGroup* pGroup = apSelf->GetCombatGroup_1413887f0();
+    CombatGroup* pGroup = apSelf->GetCombatGroup();
     if (pGroup)
     {
         BSScrapArray<Actor*> targets(pGroup->uiTargetCount);
-        TargetsLambda_1413887f0 kFunctor = { &targets };
+        TargetsLambda kFunctor = { &targets };
         pGroup->ForEachTargetT(kFunctor, false);
         kResult.ReplaceArray(targets, *apVM);
     }
@@ -371,4 +371,4 @@ BSScript::ArrayWrapper<Actor*> mem_Actor_GetAllCombatTargets(BSScript::IVirtualM
 }
 } }
 
-BSScript::ArrayWrapper<Actor*> (*keep_1413887f0)(BSScript::IVirtualMachine*, unsigned int, Actor*) = &GameScript::mem_Actor_GetAllCombatTargets;
+BSScript::ArrayWrapper<Actor*> (*LocalKeep)(BSScript::IVirtualMachine*, unsigned int, Actor*) = &GameScript::mem_Actor_GetAllCombatTargets;

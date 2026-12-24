@@ -7,20 +7,20 @@
 #include <intrin.h>
 
 // @f4 0x140f24450
-namespace ns_lambda_3917b636_operator_call_CharacterCollisionHandler {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_CharacterCollisionHandler_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_CharacterCollisionHandler(unsigned int* apValue, void** appObject)
+bool CharacterCollisionHandler_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_CharacterCollisionHandler
+}   // namespace ns_CharacterCollisionHandler_lambda_3917b636_operator_call
 
 // @f4 0x140f244a0
-namespace ns_lambda_4b841932_operator_call_CharacterCollisionHandler {
+namespace ns_CharacterCollisionHandler_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -28,23 +28,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_CharacterCollisionHandler(void* context, ManagedObject* const& object)
+bool CharacterCollisionHandler_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_CharacterCollisionHandler
+}   // namespace ns_CharacterCollisionHandler_lambda_4b841932_operator_call
 
 // @f4 0x140f244f0
 namespace ns_CharacterCollisionHandler_ctor {
@@ -60,17 +60,17 @@ struct CharacterCollisionHandler
     uint8_t unk0a;
 };
 
-extern CharacterCollisionHandler* BSTSingletonExplicit_pInstanceS_27;
-extern CharacterCollisionHandler* BSTSingletonSDMBase_pinstanceS_289;
+extern CharacterCollisionHandler* BSTSingletonExplicit_pInstanceS_bhkCharacterCollisionHandler;
+extern CharacterCollisionHandler* BSTSingletonSDMBase_pinstanceS_CharacterCollisionHandler;
 
 CharacterCollisionHandler* CharacterCollisionHandler_ctor(CharacterCollisionHandler* object)
 {
     uint8_t* first = &object->unk08;
-    BSTSingletonExplicit_pInstanceS_27 = first ? (CharacterCollisionHandler*)(first - 8) : 0;
+    BSTSingletonExplicit_pInstanceS_bhkCharacterCollisionHandler = first ? (CharacterCollisionHandler*)(first - 8) : 0;
     object->vtable = bhkCharacterCollisionHandler_vftable;
 
     uint8_t* second = &object->unk09;
-    BSTSingletonSDMBase_pinstanceS_289 = second ? (CharacterCollisionHandler*)(second - 9) : 0;
+    BSTSingletonSDMBase_pinstanceS_CharacterCollisionHandler = second ? (CharacterCollisionHandler*)(second - 9) : 0;
     object->unk0a = 1;
     object->vtable = CharacterCollisionHandler_vftable;
     return object;
@@ -86,71 +86,71 @@ struct Object
 	void** pVtable;
 };
 
-extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_289;
-extern unsigned __int64 BSTSingletonExplicit_pInstanceS_27;
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_CharacterCollisionHandler;
+extern unsigned __int64 BSTSingletonExplicit_pInstanceS_bhkCharacterCollisionHandler;
 extern void* bhkCharacterCollisionHandler_vftable[];
 
 void CharacterCollisionHandler_dtor(Object* apThis)
 {
-	BSTSingletonSDMBase_pinstanceS_289 = 0;
+	BSTSingletonSDMBase_pinstanceS_CharacterCollisionHandler = 0;
 	apThis->pVtable = bhkCharacterCollisionHandler_vftable;
-	BSTSingletonExplicit_pInstanceS_27 = 0;
+	BSTSingletonExplicit_pInstanceS_bhkCharacterCollisionHandler = 0;
 }
 }   // namespace ns_CharacterCollisionHandler_dtor
 
 // @f4 0x140f24730
-namespace ns_lambda_be5a35c2_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_CharacterCollisionHandler_lambda_be5a35c2_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_be5a35c2_operator_call(unsigned int* apValue, void** appObject)
+bool CharacterCollisionHandler_lambda_be5a35c2_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_be5a35c2_operator_call
+}   // namespace ns_CharacterCollisionHandler_lambda_be5a35c2_operator_call
 
 // @f4 0x140f247b0
-namespace ns_lambda_9f2e6169_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_CharacterCollisionHandler_lambda_9f2e6169_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_9f2e6169_operator_call(unsigned int* apValue, void** appObject)
+bool CharacterCollisionHandler_lambda_9f2e6169_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_9f2e6169_operator_call
+}   // namespace ns_CharacterCollisionHandler_lambda_9f2e6169_operator_call
 
 // @f4 0x140f24840
-namespace ns_lambda_5c8dcedd_operator_call {
+namespace ns_CharacterCollisionHandler_lambda_5c8dcedd_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_5c8dcedd_operator_call(void*, void** handle)
+bool CharacterCollisionHandler_lambda_5c8dcedd_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_5c8dcedd_operator_call
+}   // namespace ns_CharacterCollisionHandler_lambda_5c8dcedd_operator_call
 
 // @f4 0x140f24860
-namespace ns_lambda_5c8dcedd_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_CharacterCollisionHandler_lambda_5c8dcedd_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool lambda_5c8dcedd_helper_func_cdecl(void* entry)
+bool CharacterCollisionHandler_lambda_5c8dcedd_helper_func_cdecl(void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_5c8dcedd_helper_func_cdecl
+}   // namespace ns_CharacterCollisionHandler_lambda_5c8dcedd_helper_func_cdecl
 
 // @f4 0x140f248b0
-namespace ns_lambda_96ac7c3f_operator_call {
+namespace ns_CharacterCollisionHandler_lambda_96ac7c3f_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -158,26 +158,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_96ac7c3f_operator_call(void* context, ManagedObject* const& object)
+bool CharacterCollisionHandler_lambda_96ac7c3f_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_96ac7c3f_operator_call
+}   // namespace ns_CharacterCollisionHandler_lambda_96ac7c3f_operator_call
 
 // @f4 0x140f24900
-namespace ns_lambda_96ac7c3f_helper_func_cdecl {
+namespace ns_CharacterCollisionHandler_lambda_96ac7c3f_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -185,23 +185,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_96ac7c3f_helper_func_cdecl(ManagedObject* const& object)
+bool CharacterCollisionHandler_lambda_96ac7c3f_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_96ac7c3f_helper_func_cdecl
+}   // namespace ns_CharacterCollisionHandler_lambda_96ac7c3f_helper_func_cdecl
 
 // @f4 0x140f24b00
 namespace ns_CharacterCollisionHandler_scalar_deleting_dtor {
@@ -215,16 +215,16 @@ struct Object
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char bhkCharacterCollisionHandler_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
-extern void* BSTSingletonSDMBase_pinstanceS_289;
-extern void* BSTSingletonExplicit_pInstanceS_27;
+extern void* BSTSingletonSDMBase_pinstanceS_CharacterCollisionHandler;
+extern void* BSTSingletonExplicit_pInstanceS_bhkCharacterCollisionHandler;
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
 void* CharacterCollisionHandler_scalar_deleting_dtor(Object* apArg1, unsigned char apArg2)
 {
-    BSTSingletonSDMBase_pinstanceS_289 = 0;
+    BSTSingletonSDMBase_pinstanceS_CharacterCollisionHandler = 0;
     apArg1->m0 = bhkCharacterCollisionHandler_vftable;
-    BSTSingletonExplicit_pInstanceS_27 = 0;
+    BSTSingletonExplicit_pInstanceS_bhkCharacterCollisionHandler = 0;
     if ((apArg2 & 1) != 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -245,13 +245,13 @@ extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager single
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 extern char bhkCharacterCollisionHandler_vftable[];
-extern char* BSTSingletonExplicit_pInstanceS_27;
+extern char* BSTSingletonExplicit_pInstanceS_bhkCharacterCollisionHandler;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* bhkCharacterCollisionHandler_scalar_deleting_dtor(char* arg0, uint8_t arg1)
 {
     *reinterpret_cast<char**>(arg0) = bhkCharacterCollisionHandler_vftable;
-    BSTSingletonExplicit_pInstanceS_27 = 0;
+    BSTSingletonExplicit_pInstanceS_bhkCharacterCollisionHandler = 0;
     if ((arg1 & 1) != 0) {
         int value1 = MemoryManager_Instance_uiinitFence;
         if (value1 != 2) {
@@ -295,37 +295,37 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CharacterCollisionHandler
 
 // @f4 0x142aae460
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CharacterCollisionHandler {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CharacterCollisionHandler {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CharacterCollisionHandler();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CharacterCollisionHandler();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CharacterCollisionHandler()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CharacterCollisionHandler()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_CharacterCollisionHandler);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CharacterCollisionHandler);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CharacterCollisionHandler
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CharacterCollisionHandler
 
 // @f4 0x142aae470
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CharacterCollisionHandler_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CharacterCollisionHandler {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CharacterCollisionHandler_2();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CharacterCollisionHandler();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CharacterCollisionHandler_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CharacterCollisionHandler()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_CharacterCollisionHandler_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CharacterCollisionHandler);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CharacterCollisionHandler_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CharacterCollisionHandler
 
 // @f4 0x142aae480
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CharacterCollisionHandler_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CharacterCollisionHandler {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CharacterCollisionHandler_3();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CharacterCollisionHandler();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CharacterCollisionHandler_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CharacterCollisionHandler()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_CharacterCollisionHandler_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CharacterCollisionHandler);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CharacterCollisionHandler_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CharacterCollisionHandler
 
 // @f4 0x142aae490
 namespace ns_init_DEG_15_CharacterCollisionHandler {
@@ -353,11 +353,11 @@ void init_DEG_1_CharacterCollisionHandler()
 // @f4 0x142aae4d0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CharacterCollisionHandler {
 extern unsigned char EmptyIdentifierSC_CharacterCollisionHandler[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_CharacterCollisionHandler()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_CharacterCollisionHandler, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CharacterCollisionHandler, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CharacterCollisionHandler
 
@@ -472,28 +472,28 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Cha
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CharacterCollisionHandler
 
 // @f4 0x142be4f90
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CharacterCollisionHandler {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CharacterCollisionHandler {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CharacterCollisionHandler()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CharacterCollisionHandler()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CharacterCollisionHandler
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CharacterCollisionHandler
 
 // @f4 0x142be4fa0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CharacterCollisionHandler_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CharacterCollisionHandler {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CharacterCollisionHandler_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CharacterCollisionHandler()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CharacterCollisionHandler_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CharacterCollisionHandler
 
 // @f4 0x142be4fb0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CharacterCollisionHandler_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CharacterCollisionHandler {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CharacterCollisionHandler_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CharacterCollisionHandler()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CharacterCollisionHandler_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CharacterCollisionHandler

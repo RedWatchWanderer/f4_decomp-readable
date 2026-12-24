@@ -6,20 +6,20 @@
 #include "BSTArray.h"
 
 // @f4 0x140c772b0
-namespace ns_lambda_3917b636_operator_call_NonActorMagicCaster {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_NonActorMagicCaster_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_NonActorMagicCaster(unsigned int* apValue, void** appObject)
+bool NonActorMagicCaster_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_NonActorMagicCaster
+}   // namespace ns_NonActorMagicCaster_lambda_3917b636_operator_call
 
 // @f4 0x140c77300
-namespace ns_lambda_4b841932_operator_call_NonActorMagicCaster {
+namespace ns_NonActorMagicCaster_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -27,23 +27,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_NonActorMagicCaster(void* context, ManagedObject* const& object)
+bool NonActorMagicCaster_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_NonActorMagicCaster
+}   // namespace ns_NonActorMagicCaster_lambda_4b841932_operator_call
 
 // @f4 0x140c77350
 namespace ns_NonActorMagicCaster_dtor {
@@ -51,7 +51,7 @@ extern "C" void NonActorMagicCaster_Manager_Remove(void* a1, void* a2);
 extern "C" void ExtraMagicCaster_dtor(void* a1);
 
 extern char NonActorMagicCaster_vftable;
-extern void* BSTSingletonSDMBase_pinstanceS_261;
+extern void* BSTSingletonSDMBase_pinstanceS_NonActorMagicCaster;
 
 struct NonActorMagicCaster {
     virtual void update() {}
@@ -67,7 +67,7 @@ struct NonActorMagicCaster {
 // src: RTTI
 NonActorMagicCaster::~NonActorMagicCaster() {
     field_18 = &NonActorMagicCaster_vftable;
-    NonActorMagicCaster_Manager_Remove(BSTSingletonSDMBase_pinstanceS_261, field_60);
+    NonActorMagicCaster_Manager_Remove(BSTSingletonSDMBase_pinstanceS_NonActorMagicCaster, field_60);
     ExtraMagicCaster_dtor(this);
 }
 }   // namespace ns_NonActorMagicCaster_dtor
@@ -238,7 +238,7 @@ public:
     uint32_t hBlameActor;
 };
 
-extern NonActorMagicCaster::Manager* BSTSingletonSDMBase_pinstanceS_261;
+extern NonActorMagicCaster::Manager* BSTSingletonSDMBase_pinstanceS_NonActorMagicCaster;
 
 void NonActorMagicCaster::CastSpellImmediate(MagicItem* apSpell, bool abLoadCast, TESObjectREFR* apDesiredTarget,
                                              float afEffectivenessMult, bool abAdjustOnlyHostileEffectiveness,
@@ -262,7 +262,7 @@ void NonActorMagicCaster::CastSpellImmediate(MagicItem* apSpell, bool abLoadCast
         this->PlayReleaseSound(apSpell);
         if (((MagicItemObj*)apSpell)->getEffectTypeA() == 2 && ((MagicItemObj*)apSpell)->getEffectTypeB() == 2)
         {
-            NonActorMagicCaster::Manager* manager = BSTSingletonSDMBase_pinstanceS_261;
+            NonActorMagicCaster::Manager* manager = BSTSingletonSDMBase_pinstanceS_NonActorMagicCaster;
             manager->Add(this->GetCasterObject());
         }
     }
@@ -362,7 +362,7 @@ inline void ReleaseNonActorCasterReference(NonActorCasterReference* reference) t
 }
 
 bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(const uint32_t& handle, NonActorCasterReferencePointer& reference) throw();     // looks the handle up (modding community: LookupREFRByHandle)
-void BGSSaveGameBuffer_SaveFormID_TESForm_u_int(NonActorCasterSaveBuffer* buffer, void* form, uint32_t flags) throw();   // saves a form as its ID
+void BGSSaveGameBuffer_SaveFormID_TESForm(NonActorCasterSaveBuffer* buffer, void* form, uint32_t flags) throw();   // saves a form as its ID
 
 // src: RTTI (.?AVNonActorMagicCaster@@, a MagicCaster); fields from this function
 struct NonActorMagicCasterSaveView {
@@ -378,13 +378,13 @@ void MagicCaster_SaveGame(NonActorMagicCasterSaveView* caster, NonActorCasterSav
 void NonActorMagicCaster_SaveGame(NonActorMagicCasterSaveView* caster, NonActorCasterSaveBuffer* buffer)
 {
     MagicCaster_SaveGame(caster, buffer);
-    BGSSaveGameBuffer_SaveFormID_TESForm_u_int(buffer, caster->unk48, 0);
+    BGSSaveGameBuffer_SaveFormID_TESForm(buffer, caster->unk48, 0);
     uint32_t handle = caster->casterHandle;
     NonActorCasterReferencePointer pointer;
     pointer.object = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(handle, pointer);
     NonActorCasterReference* reference = pointer.object;
-    BGSSaveGameBuffer_SaveFormID_TESForm_u_int(buffer, reference, 0);
+    BGSSaveGameBuffer_SaveFormID_TESForm(buffer, reference, 0);
     ReleaseNonActorCasterReference(reference);
 }
 }   // namespace ns_NonActorMagicCaster_SaveGame
@@ -399,7 +399,7 @@ void BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(char*, char*
 void NonActorMagicCaster_Manager_Add(char*, char*);
 extern char TESForm_RTTI_Type_Descriptor[];
 extern char TESObjectREFR_RTTI_Type_Descriptor[];
-extern char* BSTSingletonSDMBase_pinstanceS_261;
+extern char* BSTSingletonSDMBase_pinstanceS_NonActorMagicCaster;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void NonActorMagicCaster_LoadGame(char* arg0, char* arg1)
@@ -425,7 +425,7 @@ void NonActorMagicCaster_LoadGame(char* arg0, char* arg1)
                 char* result13 = (*reinterpret_cast<char* (***)(char*)>(arg0))[12](arg0);
                 if (result13 != 0) {
                     char* value14 = *reinterpret_cast<char**>(arg0);
-                    char* value15 = BSTSingletonSDMBase_pinstanceS_261;
+                    char* value15 = BSTSingletonSDMBase_pinstanceS_NonActorMagicCaster;
                     char* result16 = (*reinterpret_cast<char* (***)(char*)>(arg0))[12](arg0);
                     NonActorMagicCaster_Manager_Add(value15, result16);
                 }
@@ -442,36 +442,36 @@ namespace ns_NonActorMagicCaster_GetMagicNode {
 // src: public symbol name, PC_PDB_2019 0x140c77680
 
 // NiNode
-class NiNode_140c77680;
+class LocalNiNode;
 
 // BSFixedString
-struct BSFixedString_140c77680
+struct LocalBSFixedString
 {
     const char* pData;
 };
 
 // NiAVObject
-class NiAVObject_140c77680
+class LocalNiAVObject
 {
 public:
     virtual void Unk00();
     virtual void Unk01();
     virtual void Unk02();
     virtual void Unk03();
-    virtual NiNode_140c77680* IsNode();
+    virtual LocalNiNode* IsNode();
 };
 
 // BSUtilities::GetObjectByName
-NiAVObject_140c77680* BSUtilities_GetObjectByName(NiAVObject_140c77680* apRoot, const BSFixedString_140c77680& arName, bool abTestScenegraph, bool abDefer);
+LocalNiAVObject* BSUtilities_GetObjectByName(LocalNiAVObject* apRoot, const LocalBSFixedString& arName, bool abTestScenegraph, bool abDefer);
 
 // TESObjectREFR
-class TESObjectREFR_140c77680
+class LocalTESObjectREFR
 {
 public:
     // virtual at table offset 0x460
-    NiAVObject_140c77680* Get3D()
+    LocalNiAVObject* Get3D()
     {
-        typedef NiAVObject_140c77680* (*Get3DFn)(TESObjectREFR_140c77680*);
+        typedef LocalNiAVObject* (*Get3DFn)(LocalTESObjectREFR*);
         return ((Get3DFn)vtbl[140])(this);
     }
 
@@ -479,25 +479,25 @@ public:
 };
 
 // name of the magic node
-extern BSFixedString_140c77680 FixedStrings_strProjectileNode;
+extern LocalBSFixedString FixedStrings_strProjectileNode;
 
 // NonActorMagicCaster
-class NonActorMagicCaster_140c77680
+class LocalNonActorMagicCaster
 {
 public:
     char pad00[0x48];
-    TESObjectREFR_140c77680* pCasterObject;
+    LocalTESObjectREFR* pCasterObject;
 
     // GetMagicNode
-    NiNode_140c77680* NonActorMagicCaster_GetMagicNode();
+    LocalNiNode* NonActorMagicCaster_GetMagicNode();
 };
 
-NiNode_140c77680* NonActorMagicCaster_140c77680::NonActorMagicCaster_GetMagicNode()
+LocalNiNode* LocalNonActorMagicCaster::NonActorMagicCaster_GetMagicNode()
 {
     if (pCasterObject && pCasterObject->Get3D())
     {
         bool bTest = true;
-        NiAVObject_140c77680* pObj = BSUtilities_GetObjectByName(pCasterObject->Get3D(), FixedStrings_strProjectileNode, bTest, bTest);
+        LocalNiAVObject* pObj = BSUtilities_GetObjectByName(pCasterObject->Get3D(), FixedStrings_strProjectileNode, bTest, bTest);
         if (pObj)
             return pObj->IsNode();
     }
@@ -531,10 +531,10 @@ namespace NonActorMagicCaster {
 
 class Manager;
 // The one Manager.  src: reasoned (.data)
-extern Manager* BSTSingletonSDMBase_pinstanceS_261;
+extern Manager* BSTSingletonSDMBase_pinstanceS_NonActorMagicCaster;
 
 // Keeps the magic casters of objects that are not actors.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-class Manager : public BSTSingletonSDM<Manager, &BSTSingletonSDMBase_pinstanceS_261> {
+class Manager : public BSTSingletonSDM<Manager, &BSTSingletonSDMBase_pinstanceS_NonActorMagicCaster> {
 public:
     Manager();
 
@@ -572,13 +572,13 @@ void* NonActorMagicCaster_GetCasterStatsObject(UnkObject* self) {
 // @f4 0x140c77ae0
 namespace ns_NonActorMagicCaster_FinishCastImpl {
 void NonActorMagicCaster_Manager_Remove(char*, char*);
-extern char* BSTSingletonSDMBase_pinstanceS_261;
+extern char* BSTSingletonSDMBase_pinstanceS_NonActorMagicCaster;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void NonActorMagicCaster_FinishCastImpl(char* arg0)
 {
     char* value1 = *reinterpret_cast<char**>(arg0);
-    char* value2 = BSTSingletonSDMBase_pinstanceS_261;
+    char* value2 = BSTSingletonSDMBase_pinstanceS_NonActorMagicCaster;
     char* result3 = (*reinterpret_cast<char* (***)(char*)>(arg0))[12](arg0);
     NonActorMagicCaster_Manager_Remove(value2, result3);
 }
@@ -609,46 +609,46 @@ extern "C" bool SpellRequiresUpdate(Obj* self)
 }   // namespace ns_SpellRequiresUpdate
 
 // @f4 0x140c77d50
-namespace ns_lambda_05b114fb_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_NonActorMagicCaster_lambda_05b114fb_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_05b114fb_operator_call(unsigned int* apValue, void** appObject)
+bool NonActorMagicCaster_lambda_05b114fb_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_05b114fb_operator_call
+}   // namespace ns_NonActorMagicCaster_lambda_05b114fb_operator_call
 
 // @f4 0x140c77dd0
-namespace ns_lambda_1bd1d248_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_NonActorMagicCaster_lambda_1bd1d248_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_1bd1d248_operator_call(unsigned int* apValue, void** appObject)
+bool NonActorMagicCaster_lambda_1bd1d248_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_1bd1d248_operator_call
+}   // namespace ns_NonActorMagicCaster_lambda_1bd1d248_operator_call
 
 // @f4 0x140c77e50
-namespace ns_lambda_b587ea4e_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_NonActorMagicCaster_lambda_b587ea4e_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_b587ea4e_operator_call(unsigned int* apValue, void** appObject)
+bool NonActorMagicCaster_lambda_b587ea4e_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_b587ea4e_operator_call
+}   // namespace ns_NonActorMagicCaster_lambda_b587ea4e_operator_call
 
 // @f4 0x140c77ee0
-namespace ns_lambda_b5409008_operator_call {
+namespace ns_NonActorMagicCaster_lambda_b5409008_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -656,26 +656,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_b5409008_operator_call(void* context, ManagedObject* const& object)
+bool NonActorMagicCaster_lambda_b5409008_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_b5409008_operator_call
+}   // namespace ns_NonActorMagicCaster_lambda_b5409008_operator_call
 
 // @f4 0x140c77f30
-namespace ns_lambda_b5409008_helper_func_cdecl {
+namespace ns_NonActorMagicCaster_lambda_b5409008_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -683,55 +683,55 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_b5409008_helper_func_cdecl(ManagedObject* const& object)
+bool NonActorMagicCaster_lambda_b5409008_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_b5409008_helper_func_cdecl
+}   // namespace ns_NonActorMagicCaster_lambda_b5409008_helper_func_cdecl
 
 // @f4 0x140c77fb0
-namespace ns_lambda_93dd8150_operator_call {
+namespace ns_NonActorMagicCaster_lambda_93dd8150_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_93dd8150_operator_call(void*, void** handle)
+bool NonActorMagicCaster_lambda_93dd8150_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_93dd8150_operator_call
+}   // namespace ns_NonActorMagicCaster_lambda_93dd8150_operator_call
 
 // @f4 0x140c77fd0
-namespace ns_lambda_93dd8150_helper_func_cdecl {
+namespace ns_NonActorMagicCaster_lambda_93dd8150_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
 
-extern EventSource* BSTSingletonSDMBase_pinstanceS_2;
+extern EventSource* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool lambda_93dd8150_helper_func_cdecl(EventSink* sink)
+bool NonActorMagicCaster_lambda_93dd8150_helper_func_cdecl(EventSink* sink)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, sink);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
     return true;
 }
-}   // namespace ns_lambda_93dd8150_helper_func_cdecl
+}   // namespace ns_NonActorMagicCaster_lambda_93dd8150_helper_func_cdecl
 
 // @f4 0x140c78020
-namespace ns_lambda_792b6fa5_operator_call {
+namespace ns_NonActorMagicCaster_lambda_792b6fa5_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -739,26 +739,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_792b6fa5_operator_call(void* context, ManagedObject* const& object)
+bool NonActorMagicCaster_lambda_792b6fa5_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_792b6fa5_operator_call
+}   // namespace ns_NonActorMagicCaster_lambda_792b6fa5_operator_call
 
 // @f4 0x140c78070
-namespace ns_lambda_792b6fa5_helper_func_cdecl {
+namespace ns_NonActorMagicCaster_lambda_792b6fa5_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -766,26 +766,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_792b6fa5_helper_func_cdecl(ManagedObject* const& object)
+bool NonActorMagicCaster_lambda_792b6fa5_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_792b6fa5_helper_func_cdecl
+}   // namespace ns_NonActorMagicCaster_lambda_792b6fa5_helper_func_cdecl
 
 // @f4 0x140c78150
-namespace ns_BSTArray_ConditionalRemove_lambda_ada12217_bool {
+namespace ns_BSTArray_ConditionalRemove_lambda_ada12217 {
 struct FormIDArray : BSTArrayHeapAllocator, BSTArrayBase {
     uint32_t* begin() { return size == 0 ? 0 : static_cast<uint32_t*>(data); }
     uint32_t* end() { return size == 0 ? 0 : static_cast<uint32_t*>(data) + size; }
@@ -808,7 +808,7 @@ public:
     uint32_t* ptr;
 };
 
-int lambda_ada12217_operator_call(void* context, uint32_t* item, int flags);
+int NonActorMagicCaster_lambda_ada12217_operator_call(void* context, uint32_t* item, int flags);
 
 // src: reasoned name (visits each element until the visitor stops returning 1)
 void VisitArrayElements(FormIDArray* items, void* context)
@@ -816,10 +816,10 @@ void VisitArrayElements(FormIDArray* items, void* context)
     FormIDArrayIterator it = items->begin();
     int result = 1;
     for (; it != FormIDArrayIterator(*items) && result == 1; ++it) {
-        result = lambda_ada12217_operator_call(context, it.ptr, 0);
+        result = NonActorMagicCaster_lambda_ada12217_operator_call(context, it.ptr, 0);
     }
 }
-}   // namespace ns_BSTArray_ConditionalRemove_lambda_ada12217_bool
+}   // namespace ns_BSTArray_ConditionalRemove_lambda_ada12217
 
 // @f4 0x142a97450
 namespace ns_init_DEG_15_NonActorMagicCaster {
@@ -847,11 +847,11 @@ void init_DEG_1_NonActorMagicCaster()
 // @f4 0x142a97490
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_NonActorMagicCaster {
 extern unsigned char EmptyIdentifierSC_NonActorMagicCaster[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_NonActorMagicCaster()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_NonActorMagicCaster, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_NonActorMagicCaster, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_NonActorMagicCaster
 

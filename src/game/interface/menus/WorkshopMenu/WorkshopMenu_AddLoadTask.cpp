@@ -5,8 +5,8 @@
 #include "TESForm.h"
 
 // vftables of nsInventory3DManager::WorkshopMenuItemLoadTask (PostFlushNotify and QueuedFile bases)
-extern uint64_t nsInventory3DManager_WorkshopMenuItemLoadTask_vftable_2;
-extern uint64_t nsInventory3DManager_WorkshopMenuItemLoadTask_vftable;
+extern uint64_t nsInventory3DManager_WorkshopMenuItemLoadTask_vftable_BSResource;
+extern uint64_t nsInventory3DManager_WorkshopMenuItemLoadTask_vftable_QueuedFile;
 extern uint64_t pPlayer_2;
 extern float fWorkshopFadeOut3DAlpha_uValue_str;
 
@@ -74,7 +74,7 @@ void nsInventory3DManager_NewInventoryMenuItemLoadTask_ctor(nsInventory3DManager
                    TESObjectREFR* apRef, unsigned int auiUniqueIndex, float afScale, unsigned int auiMode);
 extern "C" {
 void TESForm_SetTemporary(TESForm* form);
-uint32_t BSTArray_Add_nsInventory3DManager_WorkshopMenuItemLoadTask_NiPoint3(WorkshopLoadTaskArray* array, nsInventory3DManager::NewInventoryMenuItemLoadTask* task,
+uint32_t BSTArray_Add_WorkshopMenuItemLoadTask(WorkshopLoadTaskArray* array, nsInventory3DManager::NewInventoryMenuItemLoadTask* task,
                        const NiPoint3& position);
 }
 
@@ -102,8 +102,8 @@ void WorkshopMenu::AddLoadTask(WorkshopLoadTaskArray& arLoadTaskA, TESForm* apFo
         float scale = auiAvailableCount > 0 ? 0.0f : fWorkshopFadeOut3DAlpha_uValue_str;
         task = static_cast<nsInventory3DManager::NewInventoryMenuItemLoadTask*>(taskMemory);
         nsInventory3DManager_NewInventoryMenuItemLoadTask_ctor(task, apForm, bound, reference, auiUniqueIndex, scale, 1);
-        task->pQueuedFileVtbl = &nsInventory3DManager_WorkshopMenuItemLoadTask_vftable;
-        task->pPostFlushNotifyVtbl = &nsInventory3DManager_WorkshopMenuItemLoadTask_vftable_2;
+        task->pQueuedFileVtbl = &nsInventory3DManager_WorkshopMenuItemLoadTask_vftable_QueuedFile;
+        task->pPostFlushNotifyVtbl = &nsInventory3DManager_WorkshopMenuItemLoadTask_vftable_BSResource;
     } else {
         task = 0;
     }
@@ -112,7 +112,7 @@ void WorkshopMenu::AddLoadTask(WorkshopLoadTaskArray& arLoadTaskA, TESForm* apFo
     point.x = static_cast<float>(auiRow);
     point.y = static_cast<float>(auiPos);
     point.z = static_cast<float>(auiUnadjustedColumn);
-    BSTArray_Add_nsInventory3DManager_WorkshopMenuItemLoadTask_NiPoint3(&arLoadTaskA, task, point);
+    BSTArray_Add_WorkshopMenuItemLoadTask(&arLoadTaskA, task, point);
 
     WorkshopLoadTaskEntry* elements = static_cast<WorkshopLoadTaskEntry*>(arLoadTaskA.allocator.data);
     elements[arLoadTaskA.base.size - 1].task->AsQueuedFile()->QueueMe();

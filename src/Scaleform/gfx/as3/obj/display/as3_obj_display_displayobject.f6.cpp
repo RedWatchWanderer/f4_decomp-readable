@@ -3,7 +3,7 @@
 #include <new>
 
 // @f4 0x14223fa60
-namespace ns_Scaleform_Alg_QuickSortSliced_AS3_Obj_Display_All {
+namespace ns_Scaleform_Alg_QuickSortSliced_AS3 {
 // src: PC_PDB_2019 0x14223fa60 (function name)
 // src: PDB 1.10.155 (class, struct, union, member, method, enumerator, parameter and local names, layouts, template
 // arguments)
@@ -301,7 +301,7 @@ namespace Scaleform
         }
     }
 }
-}   // namespace ns_Scaleform_Alg_QuickSortSliced_AS3_Obj_Display_All
+}   // namespace ns_Scaleform_Alg_QuickSortSliced_AS3
 
 // @f4 0x142257bb0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_BitmapData_compare {

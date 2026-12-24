@@ -4,20 +4,20 @@
 struct BSTArrayBase;
 struct IAllocatorFunctor;
 
-struct ScrapAllocator_141d8d980 {
+struct ScrapAllocator {
     uint64_t unk00;
     uint64_t unk08;
     uint32_t unk10;
 };
 
-struct Functor_141d8d980 {
+struct Functor {
     void* vtable;
-    ScrapAllocator_141d8d980* allocator;
+    ScrapAllocator* allocator;
 };
 
-struct LocalState_141d8d980 {
-    Functor_141d8d980 functor;
-    ScrapAllocator_141d8d980 allocator;
+struct LocalState {
+    Functor functor;
+    ScrapAllocator allocator;
     BSTArrayBase array;
 };
 
@@ -25,13 +25,13 @@ extern void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 void* BSTArrayBase_ctor(BSTArrayBase*);
 bool BSTArrayBase_InitialReserve(BSTArrayBase*,BSTArrayBase::IAllocatorFunctor*,uint32_t,uint32_t);
 void BSTArrayBase_dtor(BSTArrayBase* array);
-void BSScrapArrayAllocator_Deallocate(ScrapAllocator_141d8d980* allocator);
-void* FindCollisionObjectBFSRec(void* self, ScrapAllocator_141d8d980* allocator, uint32_t count, uint32_t flags);
+void BSScrapArrayAllocator_Deallocate(ScrapAllocator* allocator);
+void* FindCollisionObjectBFSRec(void* self, ScrapAllocator* allocator, uint32_t count, uint32_t flags);
 
 void* bhkUtilFunctions_FindCollisionObjectBFS(void* self, uint32_t count)
 {
     uint32_t zero = 0;
-    LocalState_141d8d980 state;
+    LocalState state;
 
     state.allocator.unk00 = zero;
     state.allocator.unk08 = zero;

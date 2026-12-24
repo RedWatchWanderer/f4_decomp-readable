@@ -390,7 +390,7 @@ namespace BGSMod
 typedef BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32> ModInstanceArena;
 
 extern BGSKeyword* EpicLootEpicKeyword_pForm;
-extern BGSAttachParentArray* TESForm_GetFormComponent_TESForm_2(TESForm* apForm, unsigned int auiComponentType);
+extern BGSAttachParentArray* TESForm_GetFormComponent_2(TESForm* apForm, unsigned int auiComponentType);
 extern unsigned int AddUnique_BGSKeyword_BSScrapArrayAllocator_BGSMod_Container(BSScrapArray<const BGSKeyword*>& arArray, const BGSKeyword* const& arItem);
 extern void BGSMod_CollectModsFromModInstance(const BGSMod::Attachment::Instance& arInstance, const INSTANCE_FILTER& arFilter,
                           BSScrapArray<BGSMod::Attachment::Instance>& arAttachmentA,
@@ -424,7 +424,7 @@ BSTDataBuffer<1, BSDataBufferHeapAllocator>* BGSMod::Container::MakeInstance(
             BSScrapArray<const BGSKeyword*> parentA;
             if (apParentForm)
             {
-                BGSAttachParentArray* pParents = TESForm_GetFormComponent_TESForm_2(apParentForm, 'APPA');
+                BGSAttachParentArray* pParents = TESForm_GetFormComponent_2(apParentForm, 'APPA');
                 if (pParents)
                 {
                     for (unsigned int i = 0; i < pParents->kKeywords.uiSize; ++i)
@@ -453,7 +453,7 @@ BSTDataBuffer<1, BSDataBufferHeapAllocator>* BGSMod::Container::MakeInstance(
                     if (Find(parentA, pKeyword) == 0xFFFFFFFF)
                     {
                         TESForm* pModForm = inst.pMod;
-                        BGSAttachParentArray* pParents = TESForm_GetFormComponent_TESForm_2(pModForm, 'APPA');
+                        BGSAttachParentArray* pParents = TESForm_GetFormComponent_2(pModForm, 'APPA');
                         RemoveParentFunctor kRemoveParent(parentA);
                         BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_d8d906d4(&pParents->kKeywords, &kRemoveParent);
                         attachmentA.RemoveFast(i);
@@ -655,8 +655,8 @@ struct PickIndexFromArray {
 
 template <class T, class Allocator> unsigned AddUnique(BSTArray<T, Allocator> &, const T &);
 extern unsigned BSTArray_BGSMod_Attachment_Instance_BSScrapArrayAllocator_Add(BSTArray<ModInstance, BSScrapArrayAllocator> &, const ModInstance &);
-extern BaseFormComponent *TESForm_GetFormComponent_TESForm_2(TESForm *, unsigned);
-extern unsigned lambda_bb911f9f_operator_call(const PickIndexFromArray *, const BSScrapArray<unsigned> &);
+extern BaseFormComponent *TESForm_GetFormComponent_2(TESForm *, unsigned);
+extern unsigned BGSMod_Container_lambda_bb911f9f_operator_call(const PickIndexFromArray *, const BSScrapArray<unsigned> &);
 
 namespace BGSMod {
 // Both recursive calls enter this function directly. External linkage keeps the entry visible.
@@ -690,7 +690,7 @@ void CollectModsFromModInstance(const Attachment::Instance &arInstance, const IN
         BSTArray_BGSMod_Attachment_Instance_BSScrapArrayAllocator_Add(arOutModA, arInstance);
     }
     BGSAttachParentArray *parents =
-        static_cast<BGSAttachParentArray *>(TESForm_GetFormComponent_TESForm_2(arInstance.pMod, 0x41505041));
+        static_cast<BGSAttachParentArray *>(TESForm_GetFormComponent_2(arInstance.pMod, 0x41505041));
     if (parents) {
         for (unsigned i = 0; i < parents->uiSize; ++i) {
             const BGSKeyword *keyword =
@@ -745,16 +745,16 @@ void CollectModsFromModInstance(const Attachment::Instance &arInstance, const IN
     {
         const PickIndexFromArray pickindexfromarrayfunc = {arFilter, pmoddata};
         if (mustpickA.size)
-            child = &pmoddata[lambda_bb911f9f_operator_call(&pickindexfromarrayfunc, mustpickA)];
+            child = &pmoddata[BGSMod_Container_lambda_bb911f9f_operator_call(&pickindexfromarrayfunc, mustpickA)];
         else if (pickA.size)
-            child = &pmoddata[lambda_bb911f9f_operator_call(&pickindexfromarrayfunc, pickA)];
+            child = &pmoddata[BGSMod_Container_lambda_bb911f9f_operator_call(&pickindexfromarrayfunc, pickA)];
         else if (!arInstance.bOptional) {
             if (etcA.size)
-                child = &pmoddata[lambda_bb911f9f_operator_call(&pickindexfromarrayfunc, etcA)];
+                child = &pmoddata[BGSMod_Container_lambda_bb911f9f_operator_call(&pickindexfromarrayfunc, etcA)];
             else if (lvlkeyvalidA.size)
-                child = &pmoddata[lambda_bb911f9f_operator_call(&pickindexfromarrayfunc, lvlkeyvalidA)];
+                child = &pmoddata[BGSMod_Container_lambda_bb911f9f_operator_call(&pickindexfromarrayfunc, lvlkeyvalidA)];
             else if (lvlvalidA.size)
-                child = &pmoddata[lambda_bb911f9f_operator_call(&pickindexfromarrayfunc, lvlvalidA)];
+                child = &pmoddata[BGSMod_Container_lambda_bb911f9f_operator_call(&pickindexfromarrayfunc, lvlvalidA)];
             else
                 child = &pmoddata[static_cast<unsigned>(BSRandom::Int(0, count))];
         }

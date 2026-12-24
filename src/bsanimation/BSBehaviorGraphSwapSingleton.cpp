@@ -1,13 +1,1172 @@
 // Functions of bsanimation/BSBehaviorGraphSwapSingleton in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "hkPlanarPrelude.h"
-#include <stdint.h>
 #include "BSTArray.h"
+#include <stdint.h>
+#include "MemoryManager.h"
+#include "BSSpinLock.h"
+#include <intrin.h>
+#include <emmintrin.h>
+#include "hkPlanarPrelude.h"
+#include "BSTArray_inst.h"
+#include "BSFixedString.h"
+#include <stdlib.h>
 #include <new>
 #include <string.h>
-#include <intrin.h>
+#include <windows.h>
 #include "Setting.h"
-#include "BSSpinLock.h"
+#include <atomic>
+#include <xmmintrin.h>
+#include <locale.h>
+
+// @f4 0x1416f3220
+namespace ns_BSBehaviorGraphSwapSingleton_dtor {
+uint64_t IBehaviorGraphSymbolSwapSingleton_dtor(uint64_t);
+uint64_t IBehaviorGraphSwapSingleton_dtor(uint64_t);
+
+extern unsigned char BSBehaviorGraphSwapSingleton_vftable_IBehaviorGraphSwapSingleton[];
+extern unsigned char BSBehaviorGraphSwapSingleton_vftable_IBehaviorGraphSymbolSwapSingleton[];
+extern uint64_t BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton;
+
+uint64_t BSBehaviorGraphSwapSingleton_dtor(uint64_t arg1)
+{
+    *reinterpret_cast<uint64_t*>((arg1 + 8) - 0x8) = reinterpret_cast<uintptr_t>(BSBehaviorGraphSwapSingleton_vftable_IBehaviorGraphSwapSingleton);
+    *reinterpret_cast<uint64_t*>((arg1 + 8)) = reinterpret_cast<uintptr_t>(BSBehaviorGraphSwapSingleton_vftable_IBehaviorGraphSymbolSwapSingleton);
+    BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton = 0;
+    IBehaviorGraphSymbolSwapSingleton_dtor((arg1 + 8));
+    return IBehaviorGraphSwapSingleton_dtor(arg1);
+}
+}   // namespace ns_BSBehaviorGraphSwapSingleton_dtor
+
+// @f4 0x1416f32f0
+namespace ns_BSBehaviorGraphSwapSingleton_KillSDM {
+class DispatchInterface_41 {
+public:
+
+    virtual uint64_t Invoke(uint32_t) = 0;
+};
+class DispatchInterface_27 {
+public:
+
+    virtual uint64_t Invoke(uint32_t) = 0;
+};
+
+extern uint64_t BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton;
+extern uint64_t IBehaviorGraphSwapSingleton_pInstance;
+extern uint64_t IBehaviorGraphSymbolSwapSingleton_pInstance;
+extern uint64_t BSTSingletonSDMBase_pinstanceS_GlobalTransitionDataQueuePolicy;
+
+void BSBehaviorGraphSwapSingleton_KillSDM()
+{
+    const uint64_t value1 = BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton;
+    IBehaviorGraphSwapSingleton_pInstance = static_cast<uint64_t>(0);
+    IBehaviorGraphSymbolSwapSingleton_pInstance = static_cast<uint64_t>(0);
+    if (value1 == 0) {
+        const uint64_t value4 = BSTSingletonSDMBase_pinstanceS_GlobalTransitionDataQueuePolicy;
+        if (value4 == 0) {
+            return;
+        }
+        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4);
+        const uint64_t callResult1 = reinterpret_cast<DispatchInterface_41*>(value4)->Invoke(0);
+        BSTSingletonSDMBase_pinstanceS_GlobalTransitionDataQueuePolicy = static_cast<uint64_t>(0);
+        return;
+    }
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value1);
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_27*>(value1)->Invoke(0);
+    BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton = static_cast<uint64_t>(0);
+    const uint64_t value7 = BSTSingletonSDMBase_pinstanceS_GlobalTransitionDataQueuePolicy;
+    if (value7 == 0) {
+        return;
+    }
+    reinterpret_cast<DispatchInterface_41*>(value7)->Invoke(0);
+    BSTSingletonSDMBase_pinstanceS_GlobalTransitionDataQueuePolicy = static_cast<uint64_t>(0);
+    return;
+}
+}   // namespace ns_BSBehaviorGraphSwapSingleton_KillSDM
+
+// @f4 0x1416f3d50
+namespace ns_BSBehaviorGraphSwapSingleton_ReleaseAllSubGraphs {
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager*, uint32_t*) throw();
+
+struct Entry
+{
+    char pad00[0x40];
+    uint8_t pending;            // 0x40
+    uint8_t started;            // 0x41
+    char pad42[0x48 - 0x42];
+
+    bool IsActive() const { return pending > 0 || started; }
+};
+
+struct ManagedArray
+{
+    Entry* entries;   // 0x00
+    char pad08[0x10 - 0x08];
+    uint32_t count;             // 0x10
+    char pad14[0x28 - 0x14];
+    BSSpinLock* lock;           // 0x28
+};
+
+void DestroyManagedArray(ManagedArray* array);
+
+struct Owner
+{
+    char pad00[0x3a0];
+    ManagedArray* array;        // 0x3a0
+};
+
+struct Processor
+{
+    void BSSubBehaviorGraphSingleton_RemoveSubGraph(Entry* entry) throw();
+};
+extern Processor* BSTSingletonSDMBase_pinstanceS_BSSubBehaviorGraphSingleton;
+
+struct AutoLock
+{
+    BSSpinLock* lock;
+    AutoLock(BSSpinLock* l) throw() : lock(l) { lock->Lock(); }
+    ~AutoLock() throw() { if (lock) lock->Unlock(); }
+};
+
+uint32_t TryRemoveBehaviorGraphSwap(Owner* owner, ManagedArray* array, uint32_t index) throw();
+
+struct Manager
+{
+    void BSBehaviorGraphSwapSingleton_ReleaseAllSubGraphs(Owner* owner);
+};
+
+void Manager::BSBehaviorGraphSwapSingleton_ReleaseAllSubGraphs(Owner* owner)
+{
+    if (owner->array)
+    {
+        AutoLock guard(owner->array->lock);
+        for (uint32_t i = 0; i < owner->array->count; )
+        {
+            if (owner->array->entries[i].IsActive())
+            {
+                for (uint32_t j = 1; j < owner->array->entries[i].pending; ++j)
+                    BSTSingletonSDMBase_pinstanceS_BSSubBehaviorGraphSingleton->BSSubBehaviorGraphSingleton_RemoveSubGraph(&owner->array->entries[i]);
+                owner->array->entries[i].started = 1;
+                if (!(TryRemoveBehaviorGraphSwap(owner, owner->array, i) & 2))
+                    ++i;
+            }
+        }
+    }
+    ManagedArray* array = owner->array;
+    if (array)
+    {
+        DestroyManagedArray(array);
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Instance_cbuffer.Deallocate(array, false);
+    }
+    owner->array = 0;
+}
+}   // namespace ns_BSBehaviorGraphSwapSingleton_ReleaseAllSubGraphs
+
+// @f4 0x1416f4160
+namespace ns_BSBehaviorGraphSwapSingleton_GetSubGraphID {
+struct SpinLock
+{
+    uint32_t owner;
+    volatile long depth;
+};
+
+void BSSpinLock_Lock(SpinLock* lock, uint32_t spinBudget);
+
+struct SpinLockScope
+{
+    SpinLock* lock;
+
+    void Enter(SpinLock* target)
+    {
+        lock = target;
+        BSSpinLock_Lock(lock, 0);
+    }
+
+    void Leave()
+    {
+        if (lock)
+        {
+            const long depth = lock->depth;
+            if (depth - 1 == 0)
+            {
+                lock->owner = 0;
+                _mm_mfence();
+                _InterlockedCompareExchange(&lock->depth, 0, depth);
+            }
+            else
+            {
+                _InterlockedDecrement(&lock->depth);
+            }
+        }
+    }
+};
+
+struct QueryKey;
+struct QueryResult;
+
+struct RegistryEntry
+{
+    uint64_t payload[9];
+};
+
+bool BehaviorGraphSwapDataRootGraphComparisonFunctor(const RegistryEntry* entry, const QueryKey* key);
+bool BSBehaviorGraphSwapUtils_ConvertFromSubGraphHandleToID(const RegistryEntry* entry, QueryResult* result);
+
+struct EntryRegistry
+{
+    RegistryEntry* entries;
+
+    RegistryEntry* At(size_t index)
+    {
+        RegistryEntry* base = entries;
+        return base + index;
+    }
+    uint32_t capacity;
+    uint32_t allocationFlags;
+    uint32_t count;
+    void* allocator;
+    void* owner;
+    SpinLock* lock;
+};
+
+struct RegistryOwner
+{
+    uint8_t ownerState[0x3a0];
+    EntryRegistry* registry;
+};
+
+struct RegistryQuery
+{
+    bool BSBehaviorGraphSwapSingleton_GetSubGraphID(const RegistryOwner& owner, const QueryKey* key, QueryResult* result);
+};
+
+bool RegistryQuery::BSBehaviorGraphSwapSingleton_GetSubGraphID(const RegistryOwner& owner, const QueryKey* key,
+    QueryResult* result)
+{
+    EntryRegistry* registry = owner.registry;
+    bool found = false;
+    if (registry)
+    {
+        SpinLockScope scope;
+        scope.Enter(registry->lock);
+        const uint32_t count = registry->count;
+        uint32_t match = uint32_t(-1);
+        for (uint32_t index = 0; index < count && match == uint32_t(-1); ++index)
+        {
+            if (BehaviorGraphSwapDataRootGraphComparisonFunctor(registry->At(index), key))
+            {
+                match = index;
+            }
+        }
+        if (match != uint32_t(-1))
+        {
+            found = BSBehaviorGraphSwapUtils_ConvertFromSubGraphHandleToID(registry->At(match), result);
+        }
+        scope.Leave();
+    }
+    return found;
+}
+}   // namespace ns_BSBehaviorGraphSwapSingleton_GetSubGraphID
+
+// @f4 0x1416f4250
+namespace ns_BSBehaviorGraphSwapSingleton_PerformQueuedGlobalTransitionRelink {
+struct SwapRelinkData
+{
+    uint8_t cHeaderData[0x18];      // 0x00
+    uint64_t uiTransitionData0;     // 0x18
+    uint64_t uiTransitionData1;     // 0x20
+    BSSpinLock* pLock;              // 0x28
+};
+
+class BShkbAnimationGraph
+{
+public:
+    uint8_t cGraphData[0x3A0];      // 0x000
+    SwapRelinkData* pQueuedRelinkData;  // 0x3A0
+};
+
+extern "C" void RelinkGlobalTransitions(BShkbAnimationGraph* apGraph, SwapRelinkData* apData, uint64_t* apTransitions);
+
+class BSBehaviorGraphSwapSingleton
+{
+public:
+    bool PerformQueuedGlobalTransitionRelink(BShkbAnimationGraph& arAnimationGraph);
+};
+
+// src: PC_PDB_2019 0x1416f4250
+bool BSBehaviorGraphSwapSingleton::PerformQueuedGlobalTransitionRelink(BShkbAnimationGraph& arAnimationGraph)
+{
+    bool bResult = false;
+    SwapRelinkData* pData = arAnimationGraph.pQueuedRelinkData;
+    if (pData)
+    {
+        BSAutoLock<BSSpinLock> lock(*pData->pLock);
+        RelinkGlobalTransitions(&arAnimationGraph, pData, &pData->uiTransitionData0);
+        bResult = true;
+    }
+    return bResult;
+}
+}   // namespace ns_BSBehaviorGraphSwapSingleton_PerformQueuedGlobalTransitionRelink
+
+// @f4 0x1416f42f0
+namespace ns_BSBehaviorGraphSwapSingleton_GetInternalEventID {
+struct A3
+{
+    uint8_t m_auGap00[0x30];
+    void*   m_pField30;
+};
+
+struct T
+{
+    virtual void V0();
+    virtual void V1();
+    virtual void V2();
+    virtual void V3();
+    virtual void V4();
+    virtual int  V5(uint32_t a);
+};
+
+extern "C" void* BSBehaviorGraphSwapSingleton_GetEventSymbolMapHelper(void* a1, void* a2, void* a3);
+
+int BSBehaviorGraphSwapSingleton_GetInternalEventID(void* a1, void* a2, A3* a3, uint32_t a4)
+{
+    if (a3->m_pField30)
+    {
+        T* p = (T*)BSBehaviorGraphSwapSingleton_GetEventSymbolMapHelper(a1, a2, a3);
+        if (p)
+            return p->V5(a4);
+    }
+    return a4;
+}
+}   // namespace ns_BSBehaviorGraphSwapSingleton_GetInternalEventID
+
+// @f4 0x1416f4bc0
+namespace ns_BSBehaviorGraphSwapSingleton_GetExternalEventIDImpl {
+extern "C" void* BSBehaviorGraphSwapSingleton_GetEventSymbolMapHelper(void* self, uint32_t a2, uint32_t a3, uint32_t a4);
+
+// src: reasoned name
+typedef uint32_t (*VFunc)(void* self, uint32_t arg);
+
+// src: reasoned name
+uint32_t BSBehaviorGraphSwapSingleton_GetExternalEventIDImpl(void* self, uint32_t a2, uint32_t a3, uint32_t a4)
+{
+    void* p = BSBehaviorGraphSwapSingleton_GetEventSymbolMapHelper((char*)self - 8, a2, a3, a4);
+    if (p)
+        return ((VFunc*)*(void***)p)[4](p, a4);
+
+    return a4;
+}
+}   // namespace ns_BSBehaviorGraphSwapSingleton_GetExternalEventIDImpl
+
+// @f4 0x1416f4c00
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+namespace ns_BSBehaviorGraphSwapSingleton_GetEventSymbolMapHelper {
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+
+class hkbStateMachine;
+
+// src: PC_PDB_2019 (hkbSymbolIdMap, 0x30 bytes)
+class hkbSymbolIdMap : public hkReferencedObject
+{
+public:
+    virtual ~hkbSymbolIdMap();
+
+    hkArray<int, hkContainerHeapAllocator> m_internalToExternalMap;             // 0x10
+    hkPointerMap<int, int, hkContainerHeapAllocator> m_externalToInternalMap;   // 0x20
+};
+
+// src: PC_PDB_2019 (hkbNode: m_userData at its offset)
+class hkbNode : public hkReferencedObject
+{
+public:
+    uint8_t pad_010[0x30 - 0x10];
+    hkUlong m_userData;   // 0x30
+};
+
+// src: PC_PDB_2019 (hkbBehaviorGraph: m_eventIdMap at its offset; getNodeClone is bound in the map)
+class hkbBehaviorGraph : public hkbNode
+{
+public:
+    hkbNode* getNodeClone(hkbNode* apTemplate) const;
+
+    uint8_t pad_038[0xf0 - 0x38];
+    hkRefPtr<hkbSymbolIdMap> m_eventIdMap;   // 0xf0
+};
+
+// src: PC_PDB_2019 (BSTSmallArrayHeapAllocator<N>: the allocation size with the local-buffer flag in its top bit, then
+// the heap pointer or the local buffer); QBuffer: reasoned name, as the kit's BSTArrayHeapAllocator (verified sibling
+// SetupNewSharedData 0x1416f5a50)
+template <int N>
+class BSTSmallArrayHeapAllocator
+{
+public:
+    const void* QBuffer() const
+    {
+        return (uiAllocSize & 0x80000000) ? static_cast<const void*>(Buffer.LocalBuffer) : Buffer.pHeapBuffer;
+    }
+
+    unsigned int uiAllocSize;   // 00
+    union
+    {
+        void* pHeapBuffer;
+        char LocalBuffer[N];
+    } Buffer;                   // 08
+};
+
+// src: PC_PDB_2019 (BSTArray<T, Allocator>: the members this function uses)
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(this->QBuffer())[auiIndex]; }
+};
+
+// src: PC_PDB_2019 (BSTTuple<T, U>)
+template <class T, class U>
+struct BSTTuple
+{
+    T First;
+    U Second;
+};
+
+// src: PC_PDB_2019 (SharedBehaviorGraphData: pRootSubGraph at its offset)
+struct SharedBehaviorGraphData
+{
+    uint8_t pad_000[0xc0];
+    hkbBehaviorGraph* pRootSubGraph;   // c0
+};
+
+namespace
+{
+// src: PC_PDB_2019 (the three sub-graph symbol maps, as in the verified SetupNewSharedData 0x1416f5a50; only the base is
+// used here)
+class SubGraphEventSymbolMap : public hkbSymbolIdMap
+{
+};
+
+class SubGraphVariableSymbolMap : public hkbSymbolIdMap
+{
+};
+
+class SubGraphCharacterPropertySymbolMap : public hkbSymbolIdMap
+{
+};
+
+// src: PC_PDB_2019 (SymbolMapCollection: the three maps, as in the verified 0x1416f5a50)
+struct SymbolMapCollection
+{
+    hkRefPtr<SubGraphEventSymbolMap> spEventMap;                          // 00
+    hkRefPtr<SubGraphVariableSymbolMap> spVariableMap;                    // 08
+    hkRefPtr<SubGraphCharacterPropertySymbolMap> spCharacterPropertyMap;   // 10
+};
+
+typedef BSTTuple<const hkbBehaviorGraph*, SymbolMapCollection> SymbolMapTuple;
+
+// src: PC_PDB_2019 (BehaviorGraphSwapData, 0x48 bytes: the sub-graph handle, the shared data and the symbol maps per
+// sub-graph, as the verified 0x1416f5a50 and 0x1416f3a80)
+struct BehaviorGraphSwapData
+{
+    unsigned __int64 uiSubgraphHandle;                                      // 00
+    const SharedBehaviorGraphData* pSharedData;                             // 08
+    BSTArray<SymbolMapTuple, BSTSmallArrayHeapAllocator<32> > SymbolMapsA;   // 10
+    uint8_t pad_040[0x8];
+};
+}
+
+// src: PC_PDB_2019 (BShkbAnimationGraphSwapData, 0x30 bytes)
+struct BShkbAnimationGraphSwapData
+{
+    BSTArray<BehaviorGraphSwapData, BSTArrayHeapAllocator> SubBehaviorA;   // 00
+    hkRefPtr<hkbStateMachine> spSwapStateMachineClone;                     // 18
+    hkRefPtr<hkbBehaviorGraph> spLocalBehavior;                            // 20
+    BSSpinLock& rInstanceDataLock;                                          // 28
+};
+
+// src: PC_PDB_2019 (BShkbAnimationGraph: pSwapData at its offset)
+class BShkbAnimationGraph
+{
+public:
+    uint8_t pad_000[0x3a0];
+    BShkbAnimationGraphSwapData* pSwapData;   // 3a0
+};
+
+namespace BShkbAnimationGraphHelpers
+{
+BShkbAnimationGraph* GetGraphFromRootBehavior(const hkbBehaviorGraph& arRootBehavior);
+}
+
+class BSBehaviorGraphSwapSingleton
+{
+public:
+    hkbSymbolIdMap* GetEventSymbolMapHelper(const hkbBehaviorGraph& arRootBehavior, hkbBehaviorGraph& arLocalTemplate);
+};
+
+// src: PC_PDB_2019 0x1416f4c00
+hkbSymbolIdMap* BSBehaviorGraphSwapSingleton::GetEventSymbolMapHelper(const hkbBehaviorGraph& arRootBehavior, hkbBehaviorGraph& arLocalTemplate)
+{
+    hkbSymbolIdMap* pResult = 0;
+    hkbNode* pClone = arRootBehavior.getNodeClone(&arLocalTemplate);
+    if (pClone)
+    {
+        pResult = static_cast<hkbBehaviorGraph*>(pClone)->m_eventIdMap;
+    }
+    else
+    {
+        const BShkbAnimationGraph* pAnimationGraph = BShkbAnimationGraphHelpers::GetGraphFromRootBehavior(arRootBehavior);
+        if (pAnimationGraph)
+        {
+            BShkbAnimationGraphSwapData* pSwapData = pAnimationGraph->pSwapData;
+            if (pSwapData)
+            {
+                BSAutoLock<BSSpinLock> lock(pSwapData->rInstanceDataLock);
+                const unsigned int uiCount = pSwapData->SubBehaviorA.size;
+                bool bFound = false;
+                for (unsigned int i = 0; !bFound && i < uiCount; ++i)
+                {
+                    const BehaviorGraphSwapData& rData = pSwapData->SubBehaviorA[i];
+                    // src: reasoned (a local template's m_userData holds the root sub-graph it was loaded for)
+                    if (rData.pSharedData &&
+                        rData.pSharedData->pRootSubGraph == reinterpret_cast<hkbBehaviorGraph*>(arLocalTemplate.m_userData))
+                    {
+                        bFound = true;
+                        unsigned int uiIndex = 0xFFFFFFFF;
+                        const unsigned int uiMapCount = rData.SymbolMapsA.size;
+                        for (unsigned int j = 0; j < uiMapCount && uiIndex == 0xFFFFFFFF; ++j)
+                        {
+                            if (&arLocalTemplate == rData.SymbolMapsA[j].First)
+                                uiIndex = j;
+                        }
+                        if (uiIndex != 0xFFFFFFFF)
+                            pResult = rData.SymbolMapsA[uiIndex].Second.spEventMap;
+                        else
+                            pResult = arLocalTemplate.m_eventIdMap;
+                    }
+                }
+            }
+        }
+    }
+    return pResult;
+}
+}   // namespace ns_BSBehaviorGraphSwapSingleton_GetEventSymbolMapHelper
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+
+// @f4 0x1416f4eb0
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+namespace ns_SubGraphEventSymbolMap_getInternal {
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+
+namespace BSCRC32
+{
+// src: PC_PDB_2019 0x141b10830
+void GenerateCRC(uint32_t& crc, uint64_t data, uint32_t seed);
+
+// src: reasoned from CRC hashing of interned string handles
+inline uint32_t GetStringHandleCRC(const BSFixedString& key)
+{
+    uint32_t hash;
+    GenerateCRC(hash, reinterpret_cast<uint64_t>(key.pData), 0);
+    return hash;
+}
+}
+
+extern const char str_empty[];
+extern uint32_t BSFixedString_QEmptyString_local_static_guard;
+extern BSFixedString BSFixedString_QEmptyString_empty;
+extern "C" void atexit_BSFixedString_QEmptyString_empty();
+extern "C" void BSFixedString_ctor_char(BSFixedString* string, const char* text);
+
+// src: PC_PDB_2019 static initializer and destructor symbols
+inline const BSFixedString& BSShaderDataEmptyPath()
+{
+    // Q14: Expand the shared empty-string initialization and its exit-time cleanup.
+    if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
+        BSFixedString_QEmptyString_local_static_guard |= 1;
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
+        atexit(atexit_BSFixedString_QEmptyString_empty);
+    }
+    return BSFixedString_QEmptyString_empty;
+}
+
+// src: RTTI and PC_PDB_2019 member names
+class hkbSymbolIdMap : public hkReferencedObject
+{
+public:
+    virtual int getExternal(int internalId) const;
+    virtual int getInternal(int externalId) const;
+
+private:
+    hkArray<int, hkContainerHeapAllocator> m_externalToInternal;
+    hkArray<int, hkContainerHeapAllocator> m_internalToExternal;
+};
+
+// src: PC_PDB_2019 type and setEventIdMap
+class hkbBehaviorGraph : public hkReferencedObject
+{
+public:
+    uint64_t unknown_010;
+    uint64_t unknown_018;
+    uint64_t unknown_020;
+    uint64_t unknown_028;
+    uint64_t unknown_030;
+    uint64_t unknown_038;
+    uint64_t unknown_040;
+    uint64_t unknown_048;
+    uint64_t unknown_050;
+    uint64_t unknown_058;
+    uint64_t unknown_060;
+    uint64_t unknown_068;
+    uint64_t unknown_070;
+    uint64_t unknown_078;
+    uint64_t unknown_080;
+    uint64_t unknown_088;
+    uint64_t unknown_090;
+    uint64_t unknown_098;
+    uint64_t unknown_0a0;
+    uint64_t unknown_0a8;
+    uint64_t unknown_0b0;
+    uint64_t unknown_0b8;
+    uint64_t unknown_0c0;
+    uint64_t unknown_0c8;
+    uint64_t unknown_0d0;
+    uint64_t unknown_0d8;
+    uint64_t unknown_0e0;
+    uint64_t unknown_0e8;
+    hkRefPtr<hkbSymbolIdMap> m_eventIdMap;
+
+    const hkbSymbolIdMap* getEventIdMap() const { return m_eventIdMap; }
+};
+
+namespace BShkbHkxDB
+{
+// src: PC_PDB_2019 BeginPopulateHandles and layout inferred from event name lookup
+class ProjectDBData
+{
+public:
+    uint64_t unknown_000;
+    uint64_t unknown_008;
+    uint64_t unknown_010;
+    uint64_t unknown_018;
+    uint64_t unknown_020;
+    uint64_t unknown_028;
+    uint64_t unknown_030;
+    uint64_t unknown_038;
+    uint64_t unknown_040;
+    uint64_t unknown_048;
+    uint64_t unknown_050;
+    uint64_t unknown_058;
+    uint64_t unknown_060;
+    uint64_t unknown_068;
+    uint64_t unknown_070;
+    uint64_t unknown_078;
+    uint64_t unknown_080;
+    uint64_t unknown_088;
+    uint64_t unknown_090;
+    uint64_t unknown_098;
+    uint64_t unknown_0a0;
+    uint64_t unknown_0a8;
+    uint64_t unknown_0b0;
+    uint64_t unknown_0b8;
+    uint64_t unknown_0c0;
+    uint64_t unknown_0c8;
+    uint64_t unknown_0d0;
+    BSTArray<BSFixedString, BSTArrayHeapAllocator> EventNamesA;
+};
+}
+
+// src: RTTI and project database access
+class BShkbAnimationGraph
+{
+public:
+    const BSTArray<BSFixedString, BSTArrayHeapAllocator>* QEventNameA() const
+    {
+        return pProjectDBData ? &pProjectDBData->EventNamesA : nullptr;
+    }
+
+private:
+    uint64_t unknown_000;
+    uint64_t unknown_008;
+    uint64_t unknown_010;
+    uint64_t unknown_018;
+    uint64_t unknown_020;
+    uint64_t unknown_028;
+    uint64_t unknown_030;
+    uint64_t unknown_038;
+    uint64_t unknown_040;
+    uint64_t unknown_048;
+    uint64_t unknown_050;
+    uint64_t unknown_058;
+    uint64_t unknown_060;
+    uint64_t unknown_068;
+    uint64_t unknown_070;
+    uint64_t unknown_078;
+    uint64_t unknown_080;
+    uint64_t unknown_088;
+    uint64_t unknown_090;
+    uint64_t unknown_098;
+    uint64_t unknown_0a0;
+    uint64_t unknown_0a8;
+    uint64_t unknown_0b0;
+    uint64_t unknown_0b8;
+    uint64_t unknown_0c0;
+    uint64_t unknown_0c8;
+    uint64_t unknown_0d0;
+    uint64_t unknown_0d8;
+    uint64_t unknown_0e0;
+    uint64_t unknown_0e8;
+    uint64_t unknown_0f0;
+    uint64_t unknown_0f8;
+    uint64_t unknown_100;
+    uint64_t unknown_108;
+    uint64_t unknown_110;
+    uint64_t unknown_118;
+    uint64_t unknown_120;
+    uint64_t unknown_128;
+    uint64_t unknown_130;
+    uint64_t unknown_138;
+    uint64_t unknown_140;
+    uint64_t unknown_148;
+    uint64_t unknown_150;
+    uint64_t unknown_158;
+    uint64_t unknown_160;
+    uint64_t unknown_168;
+    uint64_t unknown_170;
+    uint64_t unknown_178;
+    uint64_t unknown_180;
+    uint64_t unknown_188;
+    uint64_t unknown_190;
+    uint64_t unknown_198;
+    uint64_t unknown_1a0;
+    uint64_t unknown_1a8;
+    uint64_t unknown_1b0;
+    uint64_t unknown_1b8;
+    uint64_t unknown_1c0;
+    uint64_t unknown_1c8;
+    uint64_t unknown_1d0;
+    uint64_t unknown_1d8;
+    uint64_t unknown_1e0;
+    uint64_t unknown_1e8;
+    uint64_t unknown_1f0;
+    uint64_t unknown_1f8;
+    uint64_t unknown_200;
+    uint64_t unknown_208;
+    uint64_t unknown_210;
+    uint64_t unknown_218;
+    uint64_t unknown_220;
+    uint64_t unknown_228;
+    uint64_t unknown_230;
+    uint64_t unknown_238;
+    uint64_t unknown_240;
+    uint64_t unknown_248;
+    uint64_t unknown_250;
+    uint64_t unknown_258;
+    uint64_t unknown_260;
+    uint64_t unknown_268;
+    uint64_t unknown_270;
+    uint64_t unknown_278;
+    uint64_t unknown_280;
+    uint64_t unknown_288;
+    uint64_t unknown_290;
+    uint64_t unknown_298;
+    uint64_t unknown_2a0;
+    uint64_t unknown_2a8;
+    uint64_t unknown_2b0;
+    uint64_t unknown_2b8;
+    uint64_t unknown_2c0;
+    uint64_t unknown_2c8;
+    uint64_t unknown_2d0;
+    uint64_t unknown_2d8;
+    uint64_t unknown_2e0;
+    uint64_t unknown_2e8;
+    uint64_t unknown_2f0;
+    uint64_t unknown_2f8;
+    uint64_t unknown_300;
+    uint64_t unknown_308;
+    uint64_t unknown_310;
+    uint64_t unknown_318;
+    uint64_t unknown_320;
+    uint64_t unknown_328;
+    uint64_t unknown_330;
+    uint64_t unknown_338;
+    uint64_t unknown_340;
+    uint64_t unknown_348;
+    uint64_t unknown_350;
+    uint64_t unknown_358;
+    uint64_t unknown_360;
+    uint64_t unknown_368;
+    const BShkbHkxDB::ProjectDBData* pProjectDBData;
+};
+
+namespace
+{
+// src: reasoned from the interned string keys and collision chains
+struct EventSymbolTable
+{
+    struct Entry
+    {
+        BSFixedString key;
+        int eventId;
+        const Entry* next;
+    };
+
+    uint64_t unknown_000;
+    uint32_t unknown_008;
+    uint32_t capacity;
+    uint32_t freeEntries;
+    uint32_t lastFreeEntry;
+    const Entry* sentinel;
+    uint64_t unknown_020;
+    const Entry* entries;
+
+    const Entry* Find(const BSFixedString& key, uint32_t hash) const
+    {
+        const Entry* found = nullptr;
+        if (entries) {
+            const Entry* entry = &entries[hash & (capacity - 1)];
+            if (entry && entry->next) {
+                do {
+                    if (entry->key.pData == key.pData) {
+                        found = entry;
+                        break;
+                    }
+                    entry = entry->next;
+                } while (entry && entry != sentinel);
+            }
+        }
+        return found;
+    }
+};
+
+// src: RTTI and PC_PDB_2019 getExternal and getInternal
+class SubGraphEventSymbolMap : public hkbSymbolIdMap
+{
+public:
+    virtual int getExternal(int aiInternalID) const;
+    virtual int getInternal(int aiExternalID) const;
+
+private:
+    const BShkbAnimationGraph& rAnimationGraph;
+    const hkbBehaviorGraph& rTemplateSubGraphRoot;
+    const EventSymbolTable& rmSubGraphNameToEventID;
+    hkRefPtr<hkbBehaviorGraph> pTemplateGraphToReinterpret;
+};
+
+// src: PC_PDB_2019 0x1416f4eb0
+int SubGraphEventSymbolMap::getInternal(int aiExternalID) const
+{
+    const BSFixedString& eventName =
+        rAnimationGraph.QEventNameA() && aiExternalID >= 0 &&
+                aiExternalID < static_cast<int>(rAnimationGraph.QEventNameA()->size)
+            ? static_cast<const BSFixedString*>(rAnimationGraph.QEventNameA()->QBuffer())[
+                  static_cast<unsigned int>(aiExternalID)]
+            : BSShaderDataEmptyPath();
+
+    const EventSymbolTable& symbols = rmSubGraphNameToEventID;
+    const EventSymbolTable::Entry* found = symbols.Find(eventName, BSCRC32::GetStringHandleCRC(eventName));
+    if (!found) {
+        return -1;
+    }
+
+    const int eventId = found->eventId;
+    if (eventId < 0) {
+        return -1;
+    }
+
+    const hkbSymbolIdMap* eventIdMap = pTemplateGraphToReinterpret->getEventIdMap();
+    if (eventIdMap == nullptr) {
+        return found->eventId;
+    }
+    return eventIdMap->getInternal(eventId);
+}
+}
+}   // namespace ns_SubGraphEventSymbolMap_getInternal
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+
+// @f4 0x1416f5420
+namespace ns_BehaviorGraphSwapDataIdentifierComparisonFunctor {
+class NiObject {
+public:
+    bool BehaviorGraphSwapDataIdentifierComparisonFunctor(const NiObject* other);
+
+    void* vtable;
+};
+
+bool NiObject::BehaviorGraphSwapDataIdentifierComparisonFunctor(const NiObject* other)
+{
+    return vtable == other->vtable;
+}
+}   // namespace ns_BehaviorGraphSwapDataIdentifierComparisonFunctor
+
+// @f4 0x1416f5430
+namespace ns_BehaviorGraphSwapDataRootGraphComparisonFunctor {
+// The object being compared.  src: reasoned name
+struct Member {
+    uint8_t m_auGap[0xc0];
+    void* m_pTarget;   // 0xc0
+};
+
+// A holder whose second pointer is the object under test.  src: reasoned name
+struct Holder {
+    void* m_pField0;
+    Member* m_pMember;  // 0x08
+};
+
+// Reports whether the holder's member exists and targets the given object.
+// src: reasoned name
+bool IsTarget(const Holder* self, const void* target)
+{
+    Member* member = self->m_pMember;
+    return member != NULL && member->m_pTarget == target;
+}
+}   // namespace ns_BehaviorGraphSwapDataRootGraphComparisonFunctor
+
+// @f4 0x1416f5450
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+namespace ns_TryRemoveBehaviorGraphSwap {
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+
+struct ChainC
+{
+    uint8_t pad0[0x40];
+    uint16_t m40;
+};
+
+struct ChainB
+{
+    uint8_t pad0[0xc0];
+    ChainC* mC0;
+};
+
+struct ChainA
+{
+    uint8_t pad0[0xc0];
+    ChainB* mC0;
+};
+
+struct SwapEntry
+{
+    void* m0;
+    ChainA* m8;
+    uint8_t pad10[0x31];
+    uint8_t m41;
+    uint8_t pad42[6];
+};
+
+struct BShkbAnimationGraph
+{
+};
+
+struct SwapArray : BSTArray<SwapEntry, BSTArrayHeapAllocator>
+{
+    SwapEntry& operator[](unsigned int auiIndex) { return ((SwapEntry*)QBuffer())[auiIndex]; }
+};
+
+struct BShkbAnimationGraphSwapData
+{
+    SwapArray m_swapData;
+    void* pStateMachine;
+};
+
+struct hkbStateMachine
+{
+    struct ActiveTransitionInfo
+    {
+        uint64_t field0;
+        uint64_t field8;
+        uint64_t field10;
+        uint64_t field18;
+        uint64_t field20;
+    };
+};
+
+struct Object4
+{
+};
+
+struct TransitionArray
+{
+    hkbStateMachine::ActiveTransitionInfo* mData;
+    int32_t mSize;
+    int32_t mCapacity;
+
+    int64_t GetSize() const { return mSize; }
+    hkbStateMachine::ActiveTransitionInfo* End() const { return mData + mSize; }
+};
+
+struct StateMachineClone
+{
+    uint8_t padF0[0xf0];
+    TransitionArray active;
+};
+
+Object4* hkbBehaviorGraph_getNodeClone(void*, void*);
+void* hkbBehaviorGraph_getGlobalTransitionData(void*);
+void* BSBehaviorGraphSwapUtils_GetTemplateStateMachine(void);
+uint64_t hkMapBase_getWithDefault_uint64(void*, void*, uint64_t);
+void hkbStateMachine_ActiveTransitionInfo_dtor(void*);
+void hkbStateMachine_removeState(void*, int);
+void BSTArray_BehaviorGraphSwapData_BSTArrayHeapAllocator_RemoveFast(void*, unsigned int, unsigned int);
+void BehaviorGraphSwapData_Clear(void*);
+
+unsigned int TryRemoveBehaviorGraphSwap(const BShkbAnimationGraph& arAnimationGraph, BShkbAnimationGraphSwapData& arSwapData, unsigned int auiIndex)
+{
+    unsigned int result = 0;
+
+    if (arSwapData.m_swapData[auiIndex].m41 != 0)
+    {
+        void* pState = *(void**)((uint8_t*)&arAnimationGraph + 0x280);
+        if (pState == 0 || *(int32_t*)((uint8_t*)pState + 0x14) == 0)
+        {
+            void* pBehaviorGraph = *(void**)((uint8_t*)&arAnimationGraph + 0x248);
+            bool bRemove;
+            Object4* pNodeClone;
+
+            if (pBehaviorGraph != 0 && arSwapData.m_swapData[auiIndex].m8 != 0 && arSwapData.m_swapData[auiIndex].m8->mC0 != 0)
+            {
+                pNodeClone = hkbBehaviorGraph_getNodeClone(pBehaviorGraph, arSwapData.m_swapData[auiIndex].m8->mC0);
+            }
+            else
+            {
+                pNodeClone = 0;
+            }
+
+            bRemove = pNodeClone == 0;
+            if (bRemove)
+            {
+                if (arSwapData.pStateMachine != 0 &&
+                    pBehaviorGraph != 0 &&
+                    arSwapData.m_swapData[auiIndex].m8 != 0 &&
+                    arSwapData.m_swapData[auiIndex].m8->mC0 != 0)
+                {
+                    void* pGlobalTransitionData = hkbBehaviorGraph_getGlobalTransitionData(pBehaviorGraph);
+                    if (pGlobalTransitionData != 0)
+                    {
+                        void* pTemplateStateMachine = BSBehaviorGraphSwapUtils_GetTemplateStateMachine();
+                        int stateMapIndex = (int)hkMapBase_getWithDefault_uint64(
+                            (uint8_t*)pGlobalTransitionData + 0x30,
+                            pTemplateStateMachine,
+                            UINT64_MAX);
+
+                        if (stateMapIndex != -1)
+                        {
+                            void* pStates = *(void**)((uint8_t*)pGlobalTransitionData + 0x10);
+                            int stateIndex = *(int32_t*)((uint8_t*)pStates + (int64_t)stateMapIndex * 0x30 + 0x28);
+
+                            if (stateIndex != -1)
+                            {
+                                void* pStateInfo = *(void**)((uint8_t*)pStates + (int64_t)stateIndex * 0x30);
+                                if (pStateInfo != 0)
+                                {
+                                    Object4* pStateClone = hkbBehaviorGraph_getNodeClone(pBehaviorGraph, pStateInfo);
+                                    if (pStateClone != 0 &&
+                                        *(int32_t*)((uint8_t*)pStateClone + 0xf8) > 0 &&
+                                        arSwapData.m_swapData[auiIndex].m8->mC0->mC0 != 0)
+                                    {
+                                        hkbStateMachine::ActiveTransitionInfo* pTransition = ((StateMachineClone*)pStateClone)->active.mData;
+                                        hkbStateMachine::ActiveTransitionInfo* pEnd =
+                                            ((StateMachineClone*)pStateClone)->active.End();
+
+                                        if (pTransition != pEnd)
+                                        {
+                                            do
+                                            {
+                                                hkbStateMachine::ActiveTransitionInfo activeTransitionInfo = *pTransition;
+                                                if (bRemove && (((arSwapData.m_swapData[auiIndex].m8->mC0->mC0->m40) ^ (uint16_t)(activeTransitionInfo.field10 >> 32)) & 0xfe00) != 0)
+                                                {
+                                                    bRemove = true;
+                                                }
+                                                else
+                                                {
+                                                    bRemove = false;
+                                                }
+
+                                                hkbStateMachine_ActiveTransitionInfo_dtor(&activeTransitionInfo);
+                                                ++pTransition;
+                                            } while (pTransition != pEnd);
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                if (bRemove)
+                {
+                    if (arSwapData.pStateMachine != 0 &&
+                        arSwapData.m_swapData[auiIndex].m8 != 0)
+                    {
+                        hkbStateMachine_removeState(arSwapData.pStateMachine, (int)(auiIndex + 1));
+                        result = 1;
+                    }
+
+                    if (arSwapData.pStateMachine == 0)
+                    {
+                        BSTArray_BehaviorGraphSwapData_BSTArrayHeapAllocator_RemoveFast(&arSwapData, auiIndex, 1);
+                        result |= 2;
+                    }
+                    else
+                    {
+                        BehaviorGraphSwapData_Clear(&arSwapData.m_swapData[auiIndex]);
+                    }
+                }
+            }
+        }
+    }
+
+    return result;
+}
+}   // namespace ns_TryRemoveBehaviorGraphSwap
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+
+// @f4 0x1416f59b0
+namespace ns_RetrieveAndSetupSharedData {
+struct Inner
+{
+    char pad[0x38];
+    uint64_t tagged;
+};
+
+struct Created
+{
+    char pad[0xc0];
+    Inner* inner;
+};
+
+struct Request
+{
+    char pad[8];
+    Created* created;
+};
+
+struct Owner
+{
+    bool RetrieveAndSetupSharedData(int id, Request* request, void* target, void* extra, void* arg);
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS_BSSubBehaviorGraphSingleton;
+
+Created* BSSubBehaviorGraphSingleton_GetDataIfLoaded(void* pool, Request* request, void* arg) throw();
+void SetupNewSharedData(Owner* owner, Request* request) throw();
+void SetAnimationSkeletons(Owner* owner, Created* created) throw();
+void hkbStateMachine_addState(void* target, int id, Inner* inner, uint64_t tag) throw();
+
+bool Owner::RetrieveAndSetupSharedData(int id, Request* request, void* target, void* extra, void* arg)
+{
+    request->created = BSSubBehaviorGraphSingleton_GetDataIfLoaded(BSTSingletonSDMBase_pinstanceS_BSSubBehaviorGraphSingleton, request, arg);
+    if (!request->created)
+        return false;
+    SetupNewSharedData(this, request);
+    SetAnimationSkeletons(this, request->created);
+    Inner* inner = request->created->inner;
+    if (inner && target && extra)
+        hkbStateMachine_addState(target, id, inner, inner->tagged & ~1ULL);
+    return true;
+}
+}   // namespace ns_RetrieveAndSetupSharedData
 
 // @f4 0x1416f6170
 namespace ns_CompareBehaviorGraphSwapDataToSubBehaviorRoot {
@@ -41,19 +1200,19 @@ unsigned char CompareBehaviorGraphSwapDataToSubBehaviorRoot(Object* apThis, unsi
 }   // namespace ns_CompareBehaviorGraphSwapDataToSubBehaviorRoot
 
 // @f4 0x1416f6190
-namespace ns_lambda_9f609f42_ctor {
-void* lambda_9f609f42_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_lambda_9f609f42_ctor
+namespace ns_BSBehaviorGraphSwapSingleton_lambda_9f609f42_ctor {
+void* BSBehaviorGraphSwapSingleton_lambda_9f609f42_ctor(void** self, void* value) { *self = value; return self; }
+}   // namespace ns_BSBehaviorGraphSwapSingleton_lambda_9f609f42_ctor
 
 // @f4 0x1416f61a0
-namespace ns_lambda_9f609f42_operator_call {
+namespace ns_BSBehaviorGraphSwapSingleton_lambda_9f609f42_operator_call {
 extern "C" {
 void* BShkbAnimationGraph_GetGraphTypeImpl(void* aObject);
 void* BSTObjectArena_BShkbAnimationGraph_BSTObjectArenaScrapAlloc_32_Reserve(void* aOwner);
 extern void* BShkbAnimationGraph_GraphTypeName;
 }
 
-int lambda_9f609f42_operator_call(void** aOwner, void** aObject)
+int BSBehaviorGraphSwapSingleton_lambda_9f609f42_operator_call(void** aOwner, void** aObject)
 {
     void* object = *aObject;
     if (object) {
@@ -68,7 +1227,7 @@ int lambda_9f609f42_operator_call(void** aOwner, void** aObject)
     }
     return 1;
 }
-}   // namespace ns_lambda_9f609f42_operator_call
+}   // namespace ns_BSBehaviorGraphSwapSingleton_lambda_9f609f42_operator_call
 
 // @f4 0x1416f6200
 namespace ns_CalculateStateIndexLookup {
@@ -110,7 +1269,7 @@ struct Object5
 };
 
 Object3* BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_Reserve(void*) throw();
-void CalculateStateIndexLookup_BSBehaviorGraphSwapSingleton(Object4* apArg1, Object* __restrict apArg2, void* apArg3)
+void CalculateStateIndexLookup(Object4* apArg1, Object* __restrict apArg2, void* apArg3)
 {
     if (apArg2)
     {
@@ -384,7 +1543,7 @@ struct BSTDefaultScatterTable;
 
 // `anonymous namespace'::AddStateMachineTemplateToMap (the anonymous namespace cannot be named in a matching symbol).
 // src: PC_PDB_2019 0x1416f6c40
-void AddStateMachineTemplateToMap_BSBehaviorGraphSwapSingleton(const BSTHashMap<unsigned short, hkbStateMachine*, BSTDefaultScatterTable>& arStoredMap,
+void AddStateMachineTemplateToMap(const BSTHashMap<unsigned short, hkbStateMachine*, BSTDefaultScatterTable>& arStoredMap,
                    hkPointerMap<unsigned short, hkbStateMachine*, hkContainerHeapAllocator>& arIdToStateMachineTemplateMap)
 {
     AddToIdMapFunctor kFunctor = {arIdToStateMachineTemplateMap};
@@ -393,7 +1552,7 @@ void AddStateMachineTemplateToMap_BSBehaviorGraphSwapSingleton(const BSTHashMap<
 }   // namespace ns_AddStateMachineTemplateToMap
 
 // @f4 0x1416f6d00
-namespace ns_lambda_30b19b2a_operator_call {
+namespace ns_BSBehaviorGraphSwapSingleton_lambda_30b19b2a_operator_call {
 struct Object;
 
 struct Object
@@ -402,17 +1561,17 @@ struct Object
 };
 
 extern char hkContainerHeapAllocator_s_alloc[];
-void hkMapBase_insert_hkMemoryAllocator_u_int64_u_int64(unsigned __int64, void*, unsigned int, unsigned __int64);
+void hkMapBase_insert_uint64(unsigned __int64, void*, unsigned int, unsigned __int64);
 
-unsigned int lambda_30b19b2a_operator_call(Object* apThis, unsigned short auiArg1, unsigned __int64 auiArg2)
+unsigned int BSBehaviorGraphSwapSingleton_lambda_30b19b2a_operator_call(Object* apThis, unsigned short auiArg1, unsigned __int64 auiArg2)
 {
-	hkMapBase_insert_hkMemoryAllocator_u_int64_u_int64(apThis->u0, hkContainerHeapAllocator_s_alloc, (unsigned short)auiArg1, auiArg2);
+	hkMapBase_insert_uint64(apThis->u0, hkContainerHeapAllocator_s_alloc, (unsigned short)auiArg1, auiArg2);
 	return 1;
 }
-}   // namespace ns_lambda_30b19b2a_operator_call
+}   // namespace ns_BSBehaviorGraphSwapSingleton_lambda_30b19b2a_operator_call
 
 // @f4 0x1416f6d40
-namespace ns_lambda_cfda2a66_operator_call {
+namespace ns_BSBehaviorGraphSwapSingleton_lambda_cfda2a66_operator_call {
 // Object whose first word keys the handle it owns.
 struct HandleOwner
 {
@@ -423,24 +1582,24 @@ struct HandleOwner
 struct HandleEntry;
 
 // The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* BSTSingletonSDMBase_pinstanceS;
+extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* table, void* entry, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool lambda_cfda2a66_operator_call(HandleOwner* owner, void** handle)
+bool BSBehaviorGraphSwapSingleton_lambda_cfda2a66_operator_call(HandleOwner* owner, void** handle)
 {
     void* entry = *handle;
     if (entry)
     {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2((char*)BSTSingletonSDMBase_pinstanceS + 0x200, entry, owner->key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, entry, owner->key);
     }
     return false;
 }
-}   // namespace ns_lambda_cfda2a66_operator_call
+}   // namespace ns_BSBehaviorGraphSwapSingleton_lambda_cfda2a66_operator_call
 
 // @f4 0x1416f6dd0
-namespace ns_lambda_f72d7ad5_operator_call {
+namespace ns_BSBehaviorGraphSwapSingleton_lambda_f72d7ad5_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -448,26 +1607,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_f72d7ad5_operator_call(void* context, ManagedObject* const& object)
+bool BSBehaviorGraphSwapSingleton_lambda_f72d7ad5_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_f72d7ad5_operator_call
+}   // namespace ns_BSBehaviorGraphSwapSingleton_lambda_f72d7ad5_operator_call
 
 // @f4 0x1416f6e20
-namespace ns_lambda_f72d7ad5_helper_func_cdecl {
+namespace ns_BSBehaviorGraphSwapSingleton_lambda_f72d7ad5_helper_func_cdecl {
 struct Object
 {
     const void* dispatch;
@@ -486,22 +1645,22 @@ struct RegistryOwner
     ObjectRegistry registry;
 };
 
-extern RegistryOwner* BSTSingletonSDMBase_pinstanceS;
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(ObjectRegistry* registry, Object* object);
+extern RegistryOwner* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(ObjectRegistry* registry, Object* object);
 
-bool lambda_f72d7ad5_helper_func_cdecl(Object* const& entry)
+bool BSBehaviorGraphSwapSingleton_lambda_f72d7ad5_helper_func_cdecl(Object* const& entry)
 {
-    RegistryOwner* owner = BSTSingletonSDMBase_pinstanceS;
+    RegistryOwner* owner = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Object* object = entry;
     const uint32_t state = object->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(&owner->registry, object);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&owner->registry, object);
         (void)object->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_f72d7ad5_helper_func_cdecl
+}   // namespace ns_BSBehaviorGraphSwapSingleton_lambda_f72d7ad5_helper_func_cdecl
 
 // @f4 0x1416f6e80
 namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_Add_int {
@@ -534,10 +1693,10 @@ unsigned int BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_Add_int(Obj
 }   // namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_Add_int
 
 // @f4 0x1416f6eb0
-namespace ns_BSTObjectArena_Add_BShkbAnimationGraph {
+namespace ns_BSTObjectArena_Add_BShkbAnimationGraph_32 {
 uint64_t BSTObjectArena_BShkbAnimationGraph_BSTObjectArenaScrapAlloc_32_Reserve();
 
-uint32_t BSTObjectArena_Add_BShkbAnimationGraph(uint64_t arg1, uint64_t arg2)
+uint32_t BSTObjectArena_Add_BShkbAnimationGraph_32(uint64_t arg1, uint64_t arg2)
 {
     const uint64_t callResult1 = BSTObjectArena_BShkbAnimationGraph_BSTObjectArenaScrapAlloc_32_Reserve();
     if (callResult1 == 0) {
@@ -548,7 +1707,7 @@ uint32_t BSTObjectArena_Add_BShkbAnimationGraph(uint64_t arg1, uint64_t arg2)
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg1 + 0x38);
     return (value3 - 1);
 }
-}   // namespace ns_BSTObjectArena_Add_BShkbAnimationGraph
+}   // namespace ns_BSTObjectArena_Add_BShkbAnimationGraph_32
 
 // @f4 0x1416f6ee0
 namespace ns_BSTArray_BehaviorGraphSwapData_BSTArrayHeapAllocator_Add_SubgraphHandle {
@@ -631,7 +1790,7 @@ uint32_t Unknown_Array::BSTArray_BehaviorGraphSwapData_BSTArrayHeapAllocator_Add
 }   // namespace ns_BSTArray_BehaviorGraphSwapData_BSTArrayHeapAllocator_Add_SubgraphHandle
 
 // @f4 0x1416f6f80
-namespace ns_IDDQueueCollection_AddToQueue_BSBehaviorGraphSwapSingleton {
+namespace ns_IDDQueueCollection_AddToQueue_hkRefPtr {
 class Object;
 struct Arg2;
 
@@ -653,27 +1812,27 @@ struct Arg2
 	Member80_Arg2 k80;
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void QueueWithOverflow_hkRefPtr_hkbBehaviorGraph_GlobalTransitionData_64_Push(void*, unsigned __int64);
-void CleanupQueue_CleanupNow_hkRefPtr_hkbBehaviorGraph_GlobalTransitionData(Arg2*, unsigned __int64);
+void CleanupQueue_CleanupNow_GlobalTransitionDataQueuePolicy(Arg2*, unsigned __int64);
 
-void IDDQueueCollection_AddToQueue_BSBehaviorGraphSwapSingleton(Object* apThis, unsigned __int64 auiArg1, Arg2* apArg2)
+void IDDQueueCollection_AddToQueue_hkRefPtr(Object* apThis, unsigned __int64 auiArg1, Arg2* apArg2)
 {
 	unsigned char r0 = apThis->V0();
 	if ((unsigned char)r0)
 	{
-	unsigned int v0 = etMemContextS_2;
-	etMemContextS_2 = 0x73;
+	unsigned int v0 = etMemContextS;
+	etMemContextS = 0x73;
 	QueueWithOverflow_hkRefPtr_hkbBehaviorGraph_GlobalTransitionData_64_Push(&apArg2->k80, auiArg1);
-	etMemContextS_2 = v0;
+	etMemContextS = v0;
 	return;
 	}
-	CleanupQueue_CleanupNow_hkRefPtr_hkbBehaviorGraph_GlobalTransitionData(apArg2, auiArg1);
+	CleanupQueue_CleanupNow_GlobalTransitionDataQueuePolicy(apArg2, auiArg1);
 }
-}   // namespace ns_IDDQueueCollection_AddToQueue_BSBehaviorGraphSwapSingleton
+}   // namespace ns_IDDQueueCollection_AddToQueue_hkRefPtr
 
 // @f4 0x1416f7080
-namespace ns_BSTArray_ConstructItems_u_int_u_int_SubgraphHandle {
+namespace ns_BSTArray_ConstructItems_BehaviorGraphSwapData {
 extern void BSTArrayBase_ctor(BSTArrayBase*) throw();
 
 struct SubgraphHandle { unsigned __int64 value; };
@@ -715,10 +1874,10 @@ void BSTArray<BehaviorGraphSwapData, BSTArrayHeapAllocator>::ConstructItems<Subg
     for (unsigned i = 0; i < aiCount; ++i, ++next)
         new (next) BehaviorGraphSwapData(aP0);
 }
-}   // namespace ns_BSTArray_ConstructItems_u_int_u_int_SubgraphHandle
+}   // namespace ns_BSTArray_ConstructItems_BehaviorGraphSwapData
 
 // @f4 0x1416f7190
-namespace ns_Find_BSBehaviorGraphSwapSingleton {
+namespace ns_Find_SubgraphHandle {
 struct Entry
 {
     char data[0x48];
@@ -734,7 +1893,7 @@ struct EntryArray
 
 typedef bool (*Predicate)(Entry* entry, void* key);
 
-uint32_t Find_BSBehaviorGraphSwapSingleton(EntryArray* array, void* key, uint32_t start, Predicate pred)
+uint32_t Find_BehaviorGraphSwapData(EntryArray* array, void* key, uint32_t start, Predicate pred)
 {
     uint32_t result = 0xFFFFFFFF;
     uint32_t size = array->size;
@@ -746,10 +1905,10 @@ uint32_t Find_BSBehaviorGraphSwapSingleton(EntryArray* array, void* key, uint32_
     }
     return result;
 }
-}   // namespace ns_Find_BSBehaviorGraphSwapSingleton
+}   // namespace ns_Find_SubgraphHandle
 
 // @f4 0x1416f7200
-namespace ns_Find_BSBehaviorGraphSwapSingleton_2 {
+namespace ns_Find_hkbBehaviorGraph {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 
 template<class T, class Allocator>
@@ -778,10 +1937,10 @@ unsigned Find(const BSTArray<T, Allocator>& arArray, const Value& arValue,
 typedef bool SwapPredicate(const BehaviorGraphSwapData&, unsigned __int64);
 template unsigned Find<BehaviorGraphSwapData, SwapPredicate, BSTArrayHeapAllocator, unsigned __int64>(
     const BSTArray<BehaviorGraphSwapData, BSTArrayHeapAllocator>&, const unsigned __int64&, unsigned, SwapPredicate&);
-}   // namespace ns_Find_BSBehaviorGraphSwapSingleton_2
+}   // namespace ns_Find_hkbBehaviorGraph
 
 // @f4 0x1416f7270
-namespace ns_Find_BSBehaviorGraphSwapSingleton_3 {
+namespace ns_Find_BehaviorGraphSwapData_uint64 {
 template<class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {};
 
@@ -808,10 +1967,10 @@ unsigned Find(const BSTArray<T, Allocator>& arArray, const Value& arValue,
 typedef bool SwapPredicate(const BehaviorGraphSwapData&, unsigned __int64);
 template unsigned Find<BehaviorGraphSwapData, SwapPredicate, BSTArrayHeapAllocator, unsigned __int64>(
     const BSTArray<BehaviorGraphSwapData, BSTArrayHeapAllocator>&, const unsigned __int64&, unsigned, SwapPredicate&);
-}   // namespace ns_Find_BSBehaviorGraphSwapSingleton_3
+}   // namespace ns_Find_BehaviorGraphSwapData_uint64
 
 // @f4 0x1416f7400
-namespace ns_BSTScatterTableBase_ForEachImpl_lambda_30b19b2a {
+namespace ns_BSTScatterTableBase_ForEachImpl_hkbStateMachine {
 class hkbStateMachine;
 
 namespace BSCRC32
@@ -1034,11 +2193,11 @@ typedef BSTScatterTableBase<BSTScatterTableTraits<unsigned short, hkbStateMachin
 // BSTScatterTableBase<...>::ForEachImpl<AddToIdMapFunctor>; the functor type cannot be named in a matching symbol
 // (lambda or anonymous namespace), so the instantiation is written out here.
 // src: PC_PDB_2019 0x1416f7400
-void BSTScatterTableBase_ForEachImpl_lambda_30b19b2a(const TargetTable* apTable, const AddToIdMapFunctor& aFunctor)
+void BSTScatterTableBase_ForEachImpl_hkbStateMachine(const TargetTable* apTable, const AddToIdMapFunctor& aFunctor)
 {
     apTable->ForEachImpl(aFunctor);
 }
-}   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_30b19b2a
+}   // namespace ns_BSTScatterTableBase_ForEachImpl_hkbStateMachine
 
 // @f4 0x1416f74b0
 namespace ns_BSTScatterTableKernel_GetAt_BSBehaviorGraphSwapSingleton {
@@ -1099,16 +2258,16 @@ void* hkMemoryAllocator_bufAlloc_int(Object* object, int& value)
 }   // namespace ns_hkMemoryAllocator_bufAlloc_int
 
 // @f4 0x1416f76e0
-namespace ns_BSTArray_ctor_BSBehaviorGraphSwapSingleton {
+namespace ns_BSTArray_ctor_hkbBehaviorGraph {
 void BSTArrayBase_ctor(void*);
 
-void* BSTArray_ctor_BSBehaviorGraphSwapSingleton(void* apArg1)
+void* BSTArray_ctor_hkbBehaviorGraph(void* apArg1)
 {
     *reinterpret_cast<int32_t*>(apArg1) = 0x80000000;
     BSTArrayBase_ctor(reinterpret_cast<uint8_t*>(apArg1) + 0x28);
     return apArg1;
 }
-}   // namespace ns_BSTArray_ctor_BSBehaviorGraphSwapSingleton
+}   // namespace ns_BSTArray_ctor_hkbBehaviorGraph
 
 // @f4 0x1416f7710
 namespace ns_BSTArray_BehaviorGraphSwapData_BSTArrayHeapAllocator_ctor {
@@ -1209,7 +2368,7 @@ struct RefPtr {
 };
 
 // Assigns the reference-counted pointer member at offset 8 from another object.
-void SymbolMapCollection_ctor_SymbolMapCollection(RefPtr* self, const RefPtr* rhs);
+void SymbolMapCollection_ctor_BSBehaviorGraphSwapSingleton(RefPtr* self, const RefPtr* rhs);
 
 struct RefCountedHolder {
     int64_t unk00;
@@ -1220,25 +2379,25 @@ struct RefCountedHolder {
 RefCountedHolder* BSTTuple_hkbBehaviorGraph_SymbolMapCollection_ctor(RefCountedHolder* self, const RefCountedHolder* rhs)
 {
     self->unk00 = rhs->unk00;
-    SymbolMapCollection_ctor_SymbolMapCollection(&self->unk08, &rhs->unk08);
+    SymbolMapCollection_ctor_BSBehaviorGraphSwapSingleton(&self->unk08, &rhs->unk08);
     return self;
 }
 }   // namespace ns_BSTTuple_hkbBehaviorGraph_SymbolMapCollection_ctor
 
 // @f4 0x1416f7960
-namespace ns_CleanupQueue_ctor_BSBehaviorGraphSwapSingleton {
+namespace ns_CleanupQueue_ctor_GlobalTransitionDataQueuePolicy {
 // addr: 0x140d261c0
 // src: PC_PDB_2019 0x140d261c0
 // src: public symbol name, PC_PDB_2019 0x140d261c0
 // CleanupQueue<AnimationQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::CleanupQueue
 
 extern const void* const IGCQueue_vftable;   // IGCQueue vftable
-extern const void* const CleanupQueue_vftable_8;   // CleanupQueue vftable
-extern void* BSTSingletonSDMBase_pinstanceS_329;               // singleton instance
+extern const void* const CleanupQueue_vftable_GlobalTransitionDataQueuePolicy;   // CleanupQueue vftable
+extern void* BSTSingletonSDMBase_pinstanceS_GlobalTransitionDataQueuePolicy;               // singleton instance
 extern void* BSTSingletonExplicit_IDDQueueCollection_QinstancePtr_pInstanceS;               // queue collection
 
 struct ItemQueue { char data[0xe00]; };
-void BSTLocklessQueue_ObjQueueBase_ctor_BSBehaviorGraphSwapSingleton(ItemQueue* queue);
+void BSTLocklessQueue_ObjQueueBase_ctor_hkRefPtr(ItemQueue* queue);
 void IDDQueueCollection_RegisterQueue(void* collection, void* queue);
 
 struct SingletonBase { char pad[0x78]; };
@@ -1281,7 +2440,7 @@ struct QueueWithOverflow
 
     void Init()
     {
-        BSTLocklessQueue_ObjQueueBase_ctor_BSBehaviorGraphSwapSingleton(&itemQueue);
+        BSTLocklessQueue_ObjQueueBase_ctor_hkRefPtr(&itemQueue);
         lockA = 0;
         lockB = 0;
         lockAll;
@@ -1289,41 +2448,41 @@ struct QueueWithOverflow
     }
 };
 
-struct CleanupQueue_140d261c0
+struct LocalCleanupQueue
 {
     const void* vtable;
     SingletonBase singleton;
     QueueWithOverflow queue;
 
-    CleanupQueue_140d261c0* CleanupQueue_ctor_BSBehaviorGraphSwapSingleton();
+    LocalCleanupQueue* CleanupQueue_ctor_GlobalTransitionDataQueuePolicy();
 };
 
-CleanupQueue_140d261c0* CleanupQueue_140d261c0::CleanupQueue_ctor_BSBehaviorGraphSwapSingleton()
+LocalCleanupQueue* LocalCleanupQueue::CleanupQueue_ctor_GlobalTransitionDataQueuePolicy()
 {
     vtable = &IGCQueue_vftable;
     SingletonBase* base = &singleton;
-    BSTSingletonSDMBase_pinstanceS_329 = base ? (CleanupQueue_140d261c0*)((char*)base - 8) : 0;
-    vtable = &CleanupQueue_vftable_8;
+    BSTSingletonSDMBase_pinstanceS_GlobalTransitionDataQueuePolicy = base ? (LocalCleanupQueue*)((char*)base - 8) : 0;
+    vtable = &CleanupQueue_vftable_GlobalTransitionDataQueuePolicy;
     queue.Init();
     if (BSTSingletonExplicit_IDDQueueCollection_QinstancePtr_pInstanceS)
         IDDQueueCollection_RegisterQueue(BSTSingletonExplicit_IDDQueueCollection_QinstancePtr_pInstanceS, this);
     return this;
 }
-}   // namespace ns_CleanupQueue_ctor_BSBehaviorGraphSwapSingleton
+}   // namespace ns_CleanupQueue_ctor_GlobalTransitionDataQueuePolicy
 
 // @f4 0x1416f7a20
-namespace ns_BSTLocklessQueue_ObjMultiProdCons_ctor_BSBehaviorGraphSwapSingleton {
-void BSTLocklessQueue_ObjQueueBase_ctor_BSBehaviorGraphSwapSingleton(void* apThis);
+namespace ns_BSTLocklessQueue_ObjMultiProdCons_ctor_hkRefPtr {
+void BSTLocklessQueue_ObjQueueBase_ctor_hkRefPtr(void* apThis);
 
-void* BSTLocklessQueue_ObjMultiProdCons_ctor_BSBehaviorGraphSwapSingleton(void* apThis)
+void* BSTLocklessQueue_ObjMultiProdCons_ctor_hkRefPtr(void* apThis)
 {
-	BSTLocklessQueue_ObjQueueBase_ctor_BSBehaviorGraphSwapSingleton(apThis);
+	BSTLocklessQueue_ObjQueueBase_ctor_hkRefPtr(apThis);
 	return apThis;
 }
-}   // namespace ns_BSTLocklessQueue_ObjMultiProdCons_ctor_BSBehaviorGraphSwapSingleton
+}   // namespace ns_BSTLocklessQueue_ObjMultiProdCons_ctor_hkRefPtr
 
 // @f4 0x1416f7a40
-namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_BSBehaviorGraphSwapSingleton {
+namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_hkRefPtr {
 struct GlobalTransitionDataQueueItem {
     void* object;
 
@@ -1346,7 +2505,7 @@ struct GlobalTransitionDataPointerQueue {
     }
 };
 
-extern void BSTLocklessQueue_PtrMultiProdCons_Add_hkRefPtr_hkbBehaviorGraph_GlobalTransitionData(GlobalTransitionDataPointerQueue* queue, GlobalTransitionDataQueueItem* item);
+extern void BSTLocklessQueue_PtrMultiProdCons_Add_hkRefPtr(GlobalTransitionDataPointerQueue* queue, GlobalTransitionDataQueueItem* item);
 
 // src: Reasoned from the GlobalTransitionDataQueuePolicy caller and the BSTLocklessQueue object layout.
 struct GlobalTransitionDataObjectQueue {
@@ -1359,12 +2518,12 @@ struct GlobalTransitionDataObjectQueue {
 
 GlobalTransitionDataObjectQueue::GlobalTransitionDataObjectQueue() {
     for (unsigned int i = 0; i != 64; ++i)
-        BSTLocklessQueue_PtrMultiProdCons_Add_hkRefPtr_hkbBehaviorGraph_GlobalTransitionData(&free, &data[i]);
+        BSTLocklessQueue_PtrMultiProdCons_Add_hkRefPtr(&free, &data[i]);
 }
-}   // namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_BSBehaviorGraphSwapSingleton
+}   // namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_hkRefPtr
 
 // @f4 0x1416f7c50
-namespace ns_BSTLocklessQueue_PtrMultiProdCons_ctor_BSBehaviorGraphSwapSingleton {
+namespace ns_BSTLocklessQueue_PtrMultiProdCons_ctor_hkRefPtr {
 // BSTLocklessQueue::PtrMultiProdCons<hkRefPtr<hkbBehaviorGraph::GlobalTransitionData>,128,0>
 // src: PDB 1.10.155
 struct GlobalTransitionDataQueue
@@ -1384,7 +2543,7 @@ void memset_2(__int64, int, int);
 
 // BSTLocklessQueue::PtrMultiProdCons<hkRefPtr<hkbBehaviorGraph::GlobalTransitionData>,128,0>::
 // PtrMultiProdCons<hkRefPtr<hkbBehaviorGraph::GlobalTransitionData>,128,0>  // src: PDB 1.10.155
-GlobalTransitionDataQueue* BSTLocklessQueue_PtrMultiProdCons_ctor_BSBehaviorGraphSwapSingleton(GlobalTransitionDataQueue* queue)
+GlobalTransitionDataQueue* BSTLocklessQueue_PtrMultiProdCons_ctor_hkRefPtr(GlobalTransitionDataQueue* queue)
 {
     memset_2((__int64)queue, 0, 0x400);
     queue->uiQueueStart = 0;
@@ -1393,24 +2552,24 @@ GlobalTransitionDataQueue* BSTLocklessQueue_PtrMultiProdCons_ctor_BSBehaviorGrap
     queue->uiQueueAlloced = 0;
     return queue;
 }
-}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_ctor_BSBehaviorGraphSwapSingleton
+}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_ctor_hkRefPtr
 
 // @f4 0x1416f7c90
 namespace ns_QueueWithOverflow_hkRefPtr_hkbBehaviorGraph_GlobalTransitionData_64_ctor {
-extern "C" void __fastcall BSTLocklessQueue_ObjQueueBase_ctor_BSBehaviorGraphSwapSingleton(void* self);
+extern "C" void __fastcall BSTLocklessQueue_ObjQueueBase_ctor_hkRefPtr(void* self);
 
-struct _1416f7c90_Base {
-    _1416f7c90_Base() { BSTLocklessQueue_ObjQueueBase_ctor_BSBehaviorGraphSwapSingleton(this); }
+struct Base {
+    Base() { BSTLocklessQueue_ObjQueueBase_ctor_hkRefPtr(this); }
     uint8_t pad[0xe00];
 };
 
-struct _1416f7c90_Lock {
+struct Lock {
     volatile uint32_t threadId;
     volatile uint32_t lockCount;
-    _1416f7c90_Lock() : threadId(0), lockCount(0) {}
+    Lock() : threadId(0), lockCount(0) {}
 };
 
-struct _1416f7c90_Sub {
+struct Sub {
     uint64_t f0;
     void* f8;
     uint64_t f10;
@@ -1418,22 +2577,22 @@ struct _1416f7c90_Sub {
     uint64_t f20;
     uint64_t f28;
     uint32_t f30;
-    _1416f7c90_Sub() : f0(0), f8(this), f10(0), f18(0), f20(0), f28(0), f30(0) {}
+    Sub() : f0(0), f8(this), f10(0), f18(0), f20(0), f28(0), f30(0) {}
 };
 
 
-class _1416f7c90_Cls : public _1416f7c90_Base {
+class Cls : public Base {
 public:
     // src: reasoned name
-    _1416f7c90_Cls();
+    Cls();
 private:
-    _1416f7c90_Lock lock_;
-    _1416f7c90_Sub sub_;
+    Lock lock_;
+    Sub sub_;
 };
 
 
 // Initializes base state, lock header, and intrusive sub-table.
-_1416f7c90_Cls::_1416f7c90_Cls() : _1416f7c90_Base(), lock_(), sub_() {}
+Cls::Cls() : Base(), lock_(), sub_() {}
 }   // namespace ns_QueueWithOverflow_hkRefPtr_hkbBehaviorGraph_GlobalTransitionData_64_ctor
 
 // @f4 0x1416f8050
@@ -1494,7 +2653,7 @@ Self* BehaviorGraphSwapData_ctor(Self* self, void* a2)
 }   // namespace ns_BehaviorGraphSwapData_ctor
 
 // @f4 0x1416f8320
-namespace ns_SymbolMapCollection_ctor_SymbolMapCollection {
+namespace ns_SymbolMapCollection_ctor_BSBehaviorGraphSwapSingleton {
 struct Object;
 struct Object2;
 
@@ -1536,7 +2695,7 @@ static inline void HkAddReference(void* p)
     }
 }
 
-void* SymbolMapCollection_ctor_SymbolMapCollection(Object2* apArg1, Object* apArg2)
+void* SymbolMapCollection_ctor_BSBehaviorGraphSwapSingleton(Object2* apArg1, Object* apArg2)
 {
     if (apArg2->m0 != 0)
     {
@@ -1555,10 +2714,10 @@ void* SymbolMapCollection_ctor_SymbolMapCollection(Object2* apArg1, Object* apAr
     apArg1->m10 = apArg2->m10;
     return apArg1;
 }
-}   // namespace ns_SymbolMapCollection_ctor_SymbolMapCollection
+}   // namespace ns_SymbolMapCollection_ctor_BSBehaviorGraphSwapSingleton
 
 // @f4 0x1416f83e0
-namespace ns_SymbolMapCollection_ctor_void {
+namespace ns_SymbolMapCollection_ctor_BSBehaviorGraphSwapSingleton_2 {
 struct BufferEntry;
 
 struct BufferRange
@@ -1567,17 +2726,17 @@ struct BufferRange
     BufferEntry* end;
     BufferEntry* capacityEnd;
 
-    BufferRange* SymbolMapCollection_ctor_void();
+    BufferRange* SymbolMapCollection_ctor_BSBehaviorGraphSwapSingleton_2();
 };
 
-BufferRange* BufferRange::SymbolMapCollection_ctor_void()
+BufferRange* BufferRange::SymbolMapCollection_ctor_BSBehaviorGraphSwapSingleton_2()
 {
     begin = 0;
     end = 0;
     capacityEnd = 0;
     return this;
 }
-}   // namespace ns_SymbolMapCollection_ctor_void
+}   // namespace ns_SymbolMapCollection_ctor_BSBehaviorGraphSwapSingleton_2
 
 // @f4 0x1416f8400
 namespace ns_hkbSymbolIdMap_ctor {
@@ -1610,7 +2769,7 @@ Object* hkbSymbolIdMap_ctor(Object* apThis)
 }   // namespace ns_hkbSymbolIdMap_ctor
 
 // @f4 0x1416f8440
-namespace ns_BSTArray_dtor_BSBehaviorGraphSwapSingleton {
+namespace ns_BSTArray_dtor_hkbBehaviorGraph {
 // src: PC_PDB_2019 0x1416f8440
 // BSTArray<BSTTuple<const hkbBehaviorGraph*, (anonymous)::SymbolMapCollection>, BSTSmallArrayHeapAllocator<32> >
 // ::~BSTArray() (BSAnimation/BSBehaviorGraphSwapSingleton.cpp): destroys the elements, frees the storage and the
@@ -1630,9 +2789,9 @@ struct BSTTuple
 };
 
 // The swap singleton's symbol map set (anonymous namespace in the original; its destructor is SymbolMapCollection_dtor).
-struct SymbolMapCollection1416f8440
+struct LocalSymbolMapCollection
 {
-    ~SymbolMapCollection1416f8440() { SymbolMapCollection_dtor(); }
+    ~LocalSymbolMapCollection() { SymbolMapCollection_dtor(); }
     void SymbolMapCollection_dtor();
 
     char data[0x18];
@@ -1681,8 +2840,8 @@ public:
     }
 };
 
-template class BSTArray<BSTTuple<const hkbBehaviorGraph*, SymbolMapCollection1416f8440>, BSTSmallArrayHeapAllocator<32> >;
-}   // namespace ns_BSTArray_dtor_BSBehaviorGraphSwapSingleton
+template class BSTArray<BSTTuple<const hkbBehaviorGraph*, LocalSymbolMapCollection>, BSTSmallArrayHeapAllocator<32> >;
+}   // namespace ns_BSTArray_dtor_hkbBehaviorGraph
 
 // @f4 0x1416f84c0
 namespace ns_BSTArray_BehaviorGraphSwapData_BSTArrayHeapAllocator_dtor {
@@ -1853,7 +3012,7 @@ void BSTObjectArena_BShkbAnimationGraph_BSTObjectArenaScrapAlloc_32_dtor(ObjectA
 }   // namespace ns_BSTObjectArena_BShkbAnimationGraph_BSTObjectArenaScrapAlloc_32_dtor
 
 // @f4 0x1416f8760
-namespace ns_BSTObjectArena_dtor_BSBehaviorGraphSwapSingleton {
+namespace ns_BSTObjectArena_dtor_hkRefPtr {
 struct BSTObjectArenaHeapAlloc {
 	void Deallocate(void* apBlock) const;
 };
@@ -1923,16 +3082,16 @@ GlobalTransitionArena::~BSTObjectArena()
 		freePages = n;
 	}
 }
-}   // namespace ns_BSTObjectArena_dtor_BSBehaviorGraphSwapSingleton
+}   // namespace ns_BSTObjectArena_dtor_hkRefPtr
 
 // @f4 0x1416f8ae0
 namespace ns_QueueWithOverflow_hkRefPtr_hkbBehaviorGraph_GlobalTransitionData_64_dtor {
-// QueueWithOverflow_hkRefPtr_hkbBehaviorGraph_GlobalTransitionData_64_dtor: runs BSTObjectArena_dtor_BSBehaviorGraphSwapSingleton on its part at +0xE08, then BSTLocklessQueue_ObjQueueBase_dtor_BSBehaviorGraphSwapSingleton on itself.
+// QueueWithOverflow_hkRefPtr_hkbBehaviorGraph_GlobalTransitionData_64_dtor: runs BSTObjectArena_dtor_hkRefPtr on its part at +0xE08, then BSTLocklessQueue_ObjQueueBase_dtor_hkRefPtr on itself.
 // src: reasoned (name unknown)
 struct Inner {
     uint64_t unk00;  // 00
 
-    void BSTObjectArena_dtor_BSBehaviorGraphSwapSingleton();
+    void BSTObjectArena_dtor_hkRefPtr();
 };
 
 struct Object {
@@ -2387,14 +3546,14 @@ struct Object {
     uint64_t unkE00;  // E00
     Inner part;  // E08
 
-    void BSTLocklessQueue_ObjQueueBase_dtor_BSBehaviorGraphSwapSingleton();
+    void BSTLocklessQueue_ObjQueueBase_dtor_hkRefPtr();
     void QueueWithOverflow_hkRefPtr_hkbBehaviorGraph_GlobalTransitionData_64_dtor();
 };
 
 void Object::QueueWithOverflow_hkRefPtr_hkbBehaviorGraph_GlobalTransitionData_64_dtor()
 {
-    part.BSTObjectArena_dtor_BSBehaviorGraphSwapSingleton();
-    BSTLocklessQueue_ObjQueueBase_dtor_BSBehaviorGraphSwapSingleton();
+    part.BSTObjectArena_dtor_hkRefPtr();
+    BSTLocklessQueue_ObjQueueBase_dtor_hkRefPtr();
 }
 }   // namespace ns_QueueWithOverflow_hkRefPtr_hkbBehaviorGraph_GlobalTransitionData_64_dtor
 
@@ -2449,41 +3608,41 @@ void hkArray_ClearAndDeallocate(hkArray<hkArrayElement>* array)
 }   // namespace ns_hkArray_hkbBehaviorGraph_StateMachineInfo_hkContainerHeapAllocator_dtor
 
 // @f4 0x1416f8b80
-namespace ns_hkPointerMap_dtor_BSBehaviorGraphSwapSingleton {
+namespace ns_hkPointerMap_dtor_ushort_hkbStateMachine {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
-void hkMapBase_dtor_hkMap(void*);
-void hkMapBase_clearAndDeallocate_hkMap(void*, void*);
+void hkMapBase_dtor_uint64(void*);
+void hkMapBase_clearAndDeallocate_uint64(void*, void*);
 
-void hkPointerMap_dtor_BSBehaviorGraphSwapSingleton(void* apArg1)
+void hkPointerMap_dtor_ushort_hkbStateMachine(void* apArg1)
 {
-    hkMapBase_clearAndDeallocate_hkMap(apArg1, hkContainerHeapAllocator_s_alloc);
-    hkMapBase_dtor_hkMap(apArg1);
+    hkMapBase_clearAndDeallocate_uint64(apArg1, hkContainerHeapAllocator_s_alloc);
+    hkMapBase_dtor_uint64(apArg1);
 }
-}   // namespace ns_hkPointerMap_dtor_BSBehaviorGraphSwapSingleton
+}   // namespace ns_hkPointerMap_dtor_ushort_hkbStateMachine
 
 // @f4 0x1416f8bb0
-namespace ns_hkPointerMap_dtor_BSBehaviorGraphSwapSingleton_2 {
+namespace ns_hkPointerMap_dtor_hkArray {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
-void hkMapBase_dtor_hkMap(void*);
-void hkMapBase_clearAndDeallocate_hkMap(void*, void*);
+void hkMapBase_dtor_uint64(void*);
+void hkMapBase_clearAndDeallocate_uint64(void*, void*);
 
-void hkPointerMap_dtor_BSBehaviorGraphSwapSingleton_2(void* apArg1)
+void hkPointerMap_dtor_hkArray(void* apArg1)
 {
-    hkMapBase_clearAndDeallocate_hkMap(apArg1, hkContainerHeapAllocator_s_alloc);
-    hkMapBase_dtor_hkMap(apArg1);
+    hkMapBase_clearAndDeallocate_uint64(apArg1, hkContainerHeapAllocator_s_alloc);
+    hkMapBase_dtor_uint64(apArg1);
 }
-}   // namespace ns_hkPointerMap_dtor_BSBehaviorGraphSwapSingleton_2
+}   // namespace ns_hkPointerMap_dtor_hkArray
 
 // @f4 0x1416f8be0
 namespace ns_hkPointerMap_hkbStateMachine_int_hkContainerHeapAllocator_dtor {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
-void hkMapBase_dtor_hkMap(void*);
-void hkMapBase_clearAndDeallocate_hkMap(void*, void*);
+void hkMapBase_dtor_uint64(void*);
+void hkMapBase_clearAndDeallocate_uint64(void*, void*);
 
 void hkPointerMap_hkbStateMachine_int_hkContainerHeapAllocator_dtor(void* apArg1)
 {
-    hkMapBase_clearAndDeallocate_hkMap(apArg1, hkContainerHeapAllocator_s_alloc);
-    hkMapBase_dtor_hkMap(apArg1);
+    hkMapBase_clearAndDeallocate_uint64(apArg1, hkContainerHeapAllocator_s_alloc);
+    hkMapBase_dtor_uint64(apArg1);
 }
 }   // namespace ns_hkPointerMap_hkbStateMachine_int_hkContainerHeapAllocator_dtor
 
@@ -2749,29 +3908,1784 @@ void DestroyManagedArray(ManagedArray* self)
 // @f4 0x1416f8ed0
 namespace ns_BehaviorGraphSwapData_dtor {
 uint64_t BSSubBehaviorGraphSingleton_RemoveSubGraph(uint64_t, uint64_t);
-uint64_t BSTArray_dtor_BSBehaviorGraphSwapSingleton(uint64_t);
+uint64_t BSTArray_dtor_hkbBehaviorGraph(uint64_t);
 
-extern uint64_t BSTSingletonSDMBase_pinstanceS_328;
+extern uint64_t BSTSingletonSDMBase_pinstanceS_BSSubBehaviorGraphSingleton;
 
 uint64_t BehaviorGraphSwapData_dtor(uint64_t arg1)
 {
     const uint8_t value61 = *reinterpret_cast<const uint8_t*>(arg1 + 0x40);
     if (value61 > 0) {
-        const uint64_t value241 = BSTSingletonSDMBase_pinstanceS_328;
+        const uint64_t value241 = BSTSingletonSDMBase_pinstanceS_BSSubBehaviorGraphSingleton;
         const uint64_t callResult311 = BSSubBehaviorGraphSingleton_RemoveSubGraph(value241, arg1);
     } else {
         const uint8_t value151 = *reinterpret_cast<const uint8_t*>(arg1 + 0x41);
         if (!(value151 == 0)) {
-            const uint64_t value241 = BSTSingletonSDMBase_pinstanceS_328;
+            const uint64_t value241 = BSTSingletonSDMBase_pinstanceS_BSSubBehaviorGraphSingleton;
             const uint64_t callResult311 = BSSubBehaviorGraphSingleton_RemoveSubGraph(value241, arg1);
         }
     }
-    return BSTArray_dtor_BSBehaviorGraphSwapSingleton(arg1 + 0x10);
+    return BSTArray_dtor_hkbBehaviorGraph(arg1 + 0x10);
 }
 }   // namespace ns_BehaviorGraphSwapData_dtor
 
+// @f4 0x1416f9040
+namespace ns_hkbSymbolIdMap_dtor {
+class MemoryAllocator {
+public:
+    virtual ~MemoryAllocator();
+    virtual void* BlockAlloc(int n);
+    virtual void BlockFree(void* p, int n);
+    virtual void* BufAlloc(int& n);
+    virtual void BufFree(void* p, int n);
+};
+extern char hkContainerHeapAllocator_s_alloc[];
+
+template <class T>
+struct HkArray {
+    T* data;
+    int32_t size;
+    int32_t capacityAndFlags;
+    ~HkArray()
+    {
+        size = 0;
+        if (capacityAndFlags >= 0)
+            ((MemoryAllocator*)hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacityAndFlags & 0x3fffffff) * (int)sizeof(T));
+        data = 0;
+        capacityAndFlags = 0x80000000;
+    }
+};
+
+class hkBaseObject {
+public:
+    virtual ~hkBaseObject() {}
+};
+
+struct SubObject {
+    uint8_t bytes[0x10];
+};
+extern void hkMapBase_clearAndDeallocate_uint64(SubObject* s, void* allocator);
+extern void hkMapBase_dtor_uint64(SubObject* s);
+
+class Holder : public hkBaseObject {
+public:
+    uint64_t unk08;
+    HkArray<uint32_t> values;     // +0x10
+    SubObject sub;                // +0x20
+};
+
+void hkbSymbolIdMap_dtor(Holder* self)
+{
+    hkMapBase_clearAndDeallocate_uint64(&self->sub, hkContainerHeapAllocator_s_alloc);
+    hkMapBase_dtor_uint64(&self->sub);
+    self->values.~HkArray();
+    self->hkBaseObject::~hkBaseObject();
+}
+}   // namespace ns_hkbSymbolIdMap_dtor
+
+// @f4 0x1416f90c0
+namespace ns_hkArrayBase_short_operator_new {
+// Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
+// hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
+// code needs; offsets as in the x64 build.
+typedef unsigned char hkUint8;
+typedef unsigned short hkUint16;
+typedef unsigned int hkUint32;
+typedef unsigned long long hkUlong;
+typedef unsigned long long hk_size_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+template<typename T>
+class hkThreadLocalData
+{
+public:
+    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
+    unsigned long m_slotID;
+};
+
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void blockFree(void* p, int numBytes) = 0;
+};
+
+template<typename T> class hkThreadLocalData;
+class hkMemoryRouter;
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
+
+class hkMemoryRouter
+{
+public:
+    typedef hkMemoryAllocator Allocator;
+    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
+    Allocator& heap() { return *m_heap; }
+protected:
+    char m_stack[0x50];         // hkLifoAllocator
+    Allocator* m_temp;          // +0x50
+    Allocator* m_heap;          // +0x58
+    Allocator* m_debug;
+    Allocator* m_solver;
+    void* m_userData;
+    hkUint32 m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
+};
+
+// operator new of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
+void* hkArrayBase_short_operator_new()
+{
+    return hkMemoryRouter::getInstance().heap().blockAlloc(0x10);
+}
+}   // namespace ns_hkArrayBase_short_operator_new
+
+// @f4 0x1416f90f0
+namespace ns_hkArrayBase_int_operator_new {
+// Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
+// hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
+// code needs; offsets as in the x64 build.
+typedef unsigned char hkUint8;
+typedef unsigned short hkUint16;
+typedef unsigned int hkUint32;
+typedef unsigned long long hkUlong;
+typedef unsigned long long hk_size_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+template<typename T>
+class hkThreadLocalData
+{
+public:
+    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
+    unsigned long m_slotID;
+};
+
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void blockFree(void* p, int numBytes) = 0;
+};
+
+template<typename T> class hkThreadLocalData;
+class hkMemoryRouter;
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
+
+class hkMemoryRouter
+{
+public:
+    typedef hkMemoryAllocator Allocator;
+    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
+    Allocator& heap() { return *m_heap; }
+protected:
+    char m_stack[0x50];         // hkLifoAllocator
+    Allocator* m_temp;          // +0x50
+    Allocator* m_heap;          // +0x58
+    Allocator* m_debug;
+    Allocator* m_solver;
+    void* m_userData;
+    hkUint32 m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
+};
+
+// operator new of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
+void* hkArrayBase_int_operator_new()
+{
+    return hkMemoryRouter::getInstance().heap().blockAlloc(0x10);
+}
+}   // namespace ns_hkArrayBase_int_operator_new
+
+// @f4 0x1416f9120
+namespace ns_hkPointerMap_int_short_hkContainerHeapAllocator_operator_new {
+// Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
+// hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
+// code needs; offsets as in the x64 build.
+typedef unsigned char hkUint8;
+typedef unsigned short hkUint16;
+typedef unsigned int hkUint32;
+typedef unsigned long long hkUlong;
+typedef unsigned long long hk_size_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+template<typename T>
+class hkThreadLocalData
+{
+public:
+    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
+    unsigned long m_slotID;
+};
+
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void blockFree(void* p, int numBytes) = 0;
+};
+
+template<typename T> class hkThreadLocalData;
+class hkMemoryRouter;
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
+
+class hkMemoryRouter
+{
+public:
+    typedef hkMemoryAllocator Allocator;
+    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
+    Allocator& heap() { return *m_heap; }
+protected:
+    char m_stack[0x50];         // hkLifoAllocator
+    Allocator* m_temp;          // +0x50
+    Allocator* m_heap;          // +0x58
+    Allocator* m_debug;
+    Allocator* m_solver;
+    void* m_userData;
+    hkUint32 m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
+};
+
+// operator new of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
+void* hkPointerMap_int_short_hkContainerHeapAllocator_operator_new()
+{
+    return hkMemoryRouter::getInstance().heap().blockAlloc(0x10);
+}
+}   // namespace ns_hkPointerMap_int_short_hkContainerHeapAllocator_operator_new
+
+// @f4 0x1416f9160
+namespace ns_hkbBehaviorGraph_GlobalTransitionData_operator_new {
+// Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
+// hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
+// code needs; offsets as in the x64 build.
+typedef unsigned char hkUint8;
+typedef unsigned short hkUint16;
+typedef unsigned int hkUint32;
+typedef unsigned long long hkUlong;
+typedef unsigned long long hk_size_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+template<typename T>
+class hkThreadLocalData
+{
+public:
+    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
+    unsigned long m_slotID;
+};
+
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void blockFree(void* p, int numBytes) = 0;
+};
+
+template<typename T> class hkThreadLocalData;
+class hkMemoryRouter;
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
+
+class hkMemoryRouter
+{
+public:
+    typedef hkMemoryAllocator Allocator;
+    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
+    Allocator& heap() { return *m_heap; }
+protected:
+    char m_stack[0x50];         // hkLifoAllocator
+    Allocator* m_temp;          // +0x50
+    Allocator* m_heap;          // +0x58
+    Allocator* m_debug;
+    Allocator* m_solver;
+    void* m_userData;
+    hkUint32 m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
+};
+
+// operator new of a Havok class: a heap block of nbytes (hkMemoryRouter.h), out of line
+void* hkbBehaviorGraph_GlobalTransitionData_operator_new(hk_size_t nbytes)
+{
+    return hkMemoryRouter::getInstance().heap().blockAlloc(static_cast<int>(nbytes));
+}
+}   // namespace ns_hkbBehaviorGraph_GlobalTransitionData_operator_new
+
+// @f4 0x1416f9190
+namespace ns_hkbSymbolIdMap_operator_new {
+// Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
+// hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
+// code needs; offsets as in the x64 build.
+typedef unsigned char hkUint8;
+typedef unsigned short hkUint16;
+typedef unsigned int hkUint32;
+typedef unsigned long long hkUlong;
+typedef unsigned long long hk_size_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+template<typename T>
+class hkThreadLocalData
+{
+public:
+    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
+    unsigned long m_slotID;
+};
+
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void blockFree(void* p, int numBytes) = 0;
+};
+
+template<typename T> class hkThreadLocalData;
+class hkMemoryRouter;
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
+
+class hkMemoryRouter
+{
+public:
+    typedef hkMemoryAllocator Allocator;
+    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
+    Allocator& heap() { return *m_heap; }
+protected:
+    char m_stack[0x50];         // hkLifoAllocator
+    Allocator* m_temp;          // +0x50
+    Allocator* m_heap;          // +0x58
+    Allocator* m_debug;
+    Allocator* m_solver;
+    void* m_userData;
+    hkUint32 m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
+};
+
+// operator new of a Havok class: a heap block of nbytes (hkMemoryRouter.h), out of line
+void* hkbSymbolIdMap_operator_new(hk_size_t nbytes)
+{
+    return hkMemoryRouter::getInstance().heap().blockAlloc(static_cast<int>(nbytes));
+}
+}   // namespace ns_hkbSymbolIdMap_operator_new
+
+// @f4 0x1416f91d0
+namespace ns_hkbSymbolIdMap_operator_delete {
+// Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
+// hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
+// code needs; offsets as in the x64 build.
+typedef unsigned char hkUint8;
+typedef unsigned short hkUint16;
+typedef unsigned int hkUint32;
+typedef unsigned long long hkUlong;
+typedef unsigned long long hk_size_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+template<typename T>
+class hkThreadLocalData
+{
+public:
+    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
+    unsigned long m_slotID;
+};
+
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void blockFree(void* p, int numBytes) = 0;
+};
+
+template<typename T> class hkThreadLocalData;
+class hkMemoryRouter;
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
+
+class hkMemoryRouter
+{
+public:
+    typedef hkMemoryAllocator Allocator;
+    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
+    Allocator& heap() { return *m_heap; }
+protected:
+    char m_stack[0x50];         // hkLifoAllocator
+    Allocator* m_temp;          // +0x50
+    Allocator* m_heap;          // +0x58
+    Allocator* m_debug;
+    Allocator* m_solver;
+    void* m_userData;
+    hkUint32 m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
+};
+
+// hkReferencedObject::operator delete (HK_DECLARE_CLASS_ALLOCATOR, hkMemoryRouter.h), out of line
+void hkbSymbolIdMap_operator_delete(void* p, hk_size_t nbytes)
+{
+    hkReferencedObject::operator delete(p, nbytes);
+}
+}   // namespace ns_hkbSymbolIdMap_operator_delete
+
+// @f4 0x1416f9220
+namespace ns_BSTSmartPointer_operator_assign_BSBehaviorGraphSwapSingleton {
+struct Object;
+struct Object2;
+
+struct Object
+{
+    void* m0; // +0x0
+};
+
+struct Object2
+{
+    void* m0; // +0x0
+};
+
+struct HkReferencedObject
+{
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    unsigned int m8; // +0x8
+};
+
+static inline void HkAddReference(void* p)
+{
+    HkReferencedObject* o = (HkReferencedObject*)p;
+    if (((o->m8 >> 16) & 0xffff) != 0)
+    {
+        long* word = (long*)&o->m8;
+        long oldVal, newVal;
+        do
+        {
+            oldVal = *word;
+            newVal = (oldVal & 0xffff0000) | ((oldVal + 1) & 0xffff);
+        } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
+    }
+}
+
+static inline void HkRemoveReference(void* p)
+{
+    HkReferencedObject* o = (HkReferencedObject*)p;
+    if (((o->m8 >> 16) & 0xffff) != 0)
+    {
+        long* word = (long*)&o->m8;
+        long oldVal, newVal;
+        do
+        {
+            oldVal = *word;
+            newVal = (oldVal & 0xffff0000) | ((oldVal - 1) & 0xffff);
+        } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
+        if ((newVal & 0xffff) == 0)
+        {
+            o->vf3();
+        }
+    }
+}
+
+Object2* BSTSmartPointer_operator_assign_BSBehaviorGraphSwapSingleton(Object2* apArg1, Object* apArg2)
+{
+    if ((void*)apArg2->m0 != (void*)apArg1->m0)
+    {
+        void* value3 = apArg2->m0;
+        void* value4 = apArg1->m0;
+        if (apArg2->m0 != 0)
+        {
+            void* value = apArg2->m0;
+            void* value2 = apArg1->m0;
+            HkAddReference(apArg2->m0);
+            value3 = value;
+            value4 = value2;
+        }
+        apArg1->m0 = value3;
+        if (value4 != 0)
+        {
+            HkRemoveReference(value4);
+        }
+    }
+    return apArg1;
+}
+}   // namespace ns_BSTSmartPointer_operator_assign_BSBehaviorGraphSwapSingleton
+
+// @f4 0x1416f92b0
+namespace ns_hkRefPtr_hkbBehaviorGraph_GlobalTransitionData_operator_assign_BSBehaviorGraphSwapSingleton {
+// src: Havok (hkReferencedObject: reference count in the low 16 bits of the dword at 0x08, size in the high 16 bits;
+// size 0 means not reference counted; deleteThisReferencedObject in slot 3)
+class LocalHkReferencedObject
+{
+public:
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void DeleteThisReferencedObject(); // slot 3
+
+    void AddReference()
+    {
+        if (memSize != 0)
+        {
+            long old;
+            do
+            {
+                old = countAndSize;
+            } while (_InterlockedCompareExchange(&countAndSize, ((old + 1) ^ old) & 0xFFFF ^ old, old) != old);
+        }
+    }
+    void RemoveReference()
+    {
+        if (memSize != 0)
+        {
+            long old;
+            long updated;
+            do
+            {
+                old = countAndSize;
+                updated = ((old - 1) ^ old) & 0xFFFF ^ old;
+            } while (_InterlockedCompareExchange(&countAndSize, updated, old) != old);
+            if ((uint16_t)updated == 0)
+                DeleteThisReferencedObject();
+        }
+    }
+
+    union
+    {
+        volatile long countAndSize; // 0x08
+        struct
+        {
+            uint16_t count;   // 0x08
+            uint16_t memSize; // 0x0A
+        };
+    };
+};
+
+// src: Havok (hkRefPtr)
+struct LocalHkRefPtr
+{
+    void hkRefPtr_hkbBehaviorGraph_GlobalTransitionData_operator_assign(const LocalHkRefPtr& other);
+
+    LocalHkReferencedObject* object;
+};
+
+// operator=: takes a reference to the other object, drops the old one.
+void LocalHkRefPtr::hkRefPtr_hkbBehaviorGraph_GlobalTransitionData_operator_assign(const LocalHkRefPtr& other)
+{
+    if (other.object)
+        other.object->AddReference();
+    if (object)
+        object->RemoveReference();
+    object = other.object;
+
+}
+}   // namespace ns_hkRefPtr_hkbBehaviorGraph_GlobalTransitionData_operator_assign_BSBehaviorGraphSwapSingleton
+
+// @f4 0x1416f9350
+namespace ns_hkRefPtr_hkbStateMachine_operator_assign {
+struct SharedObject {
+    void (**vtable)(SharedObject*);
+    union {
+        long bits;
+        struct {
+            unsigned short count;
+            unsigned short owners;
+        };
+    };
+};
+
+void hkRefPtr_hkbStateMachine_operator_assign(SharedObject** slot, SharedObject* object)
+{
+    if (object && object->owners) {
+        long old;
+        long updated;
+        do {
+            old = object->bits;
+            updated = (((old + 1) ^ old) & 0xFFFF) ^ old;
+        } while (_InterlockedCompareExchange(&object->bits, updated, old) != old);
+    }
+    SharedObject* previous = *slot;
+    if (previous && previous->owners) {
+        long old;
+        long updated;
+        do {
+            old = previous->bits;
+            updated = (((old - 1) ^ old) & 0xFFFF) ^ old;
+        } while (_InterlockedCompareExchange(&previous->bits, updated, old) != old);
+        if ((unsigned short)updated == 0)
+            previous->vtable[3](previous);
+    }
+    *slot = object;
+}
+}   // namespace ns_hkRefPtr_hkbStateMachine_operator_assign
+
+// @f4 0x1416f9760
+namespace ns_BSTTuple_hkbBehaviorGraph_SymbolMapCollection_scalar_deleting_dtor {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+void SymbolMapCollection_dtor(void*, int);
+
+void* BSTTuple_hkbBehaviorGraph_SymbolMapCollection_scalar_deleting_dtor(void* apArg1, int apArg2)
+{
+    SymbolMapCollection_dtor((char*)apArg1 + 8, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_BSTTuple_hkbBehaviorGraph_SymbolMapCollection_scalar_deleting_dtor
+
+// @f4 0x1416f97c0
+namespace ns_CleanupQueue_scalar_deleting_dtor_GlobalTransitionDataQueuePolicy {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void CleanupQueue_dtor_GlobalTransitionDataQueuePolicy(void*, int);
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+
+void* CleanupQueue_scalar_deleting_dtor_GlobalTransitionDataQueuePolicy(void* apArg1, int apArg2)
+{
+    CleanupQueue_dtor_GlobalTransitionDataQueuePolicy(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_CleanupQueue_scalar_deleting_dtor_GlobalTransitionDataQueuePolicy
+
+// @f4 0x1416f9820
+namespace ns_hkRefPtr_hkbBehaviorGraph_GlobalTransitionData_scalar_deleting_dtor {
+// src: reasoned (Havok hkReferencedObject: the low 16 bits of the word count references, the high 16 bits hold the
+// memory size, 0 for objects that are not reference counted)
+class hkReferencedObject {
+public:
+    virtual ~hkReferencedObject();
+    virtual void unk08();
+    virtual void unk10();
+    virtual void deleteThisReferencedObject();
+
+    void removeReference()
+    {
+        if (memSize != 0) {
+            long oldValue, newValue;
+            do {
+                oldValue = memSizeAndRefCount;
+                newValue = oldValue ^ ((oldValue ^ (oldValue - 1)) & 0xffff);
+            } while (_InterlockedCompareExchange(&memSizeAndRefCount, newValue, oldValue) != oldValue);
+            if ((uint16_t)newValue == 0)
+                deleteThisReferencedObject();
+        }
+    }
+
+    union {
+        volatile long memSizeAndRefCount;
+        struct {
+            uint16_t refCount;
+            uint16_t memSize;
+        };
+    };
+};
+
+// An hkRefPtr<T> (one reference-counted Havok object pointer).  src: reasoned
+struct LocalHkRefPtr {
+    LocalHkRefPtr& Clear();
+
+    hkReferencedObject* object;
+};
+
+// src: reasoned name (drops the reference and clears the pointer)
+LocalHkRefPtr& LocalHkRefPtr::Clear()
+{
+    if (object)
+        object->removeReference();
+    object = 0;
+    return *this;
+}
+}   // namespace ns_hkRefPtr_hkbBehaviorGraph_GlobalTransitionData_scalar_deleting_dtor
+
+// @f4 0x1416f9890
+namespace ns_BSBehaviorGraphSwapSingleton_scalar_deleting_dtor {
+extern int MemoryManager_Instance_uiinitFence;
+extern char MemoryManager_Instance_cbuffer[];
+void MemoryManager_UpdateInitState(void* pool, int* initFlag);
+void MemoryManager_Deallocate(void* pool, void* block, int flags);
+
+// BSBehaviorGraphSwapSingleton (src: RTTI)
+struct BSBehaviorGraphSwapSingleton {
+    const void* const* vtable;
+    const void* const* vtableIBehaviorGraphSymbolSwapSingleton;
+};
+
+// src: RTTI vtable ??_7BSBehaviorGraphSwapSingleton@@6B@
+extern const void* const BSBehaviorGraphSwapSingleton_vftable_IBehaviorGraphSwapSingleton[];
+// src: RTTI vtable ??_7BSBehaviorGraphSwapSingleton@@6BIBehaviorGraphSymbolSwapSingleton@@@
+extern const void* const BSBehaviorGraphSwapSingleton_vftable_IBehaviorGraphSymbolSwapSingleton[];
+extern void* BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton;
+void IBehaviorGraphSymbolSwapSingleton_dtor(void* object);
+void IBehaviorGraphSwapSingleton_dtor(void* object);
+
+// src: RTTI (scalar deleting destructor, slot 0 of the BSBehaviorGraphSwapSingleton vtable)
+BSBehaviorGraphSwapSingleton* BSBehaviorGraphSwapSingleton_ScalarDeletingDestructor(BSBehaviorGraphSwapSingleton* object, uint32_t flags)
+{
+    object->vtable = BSBehaviorGraphSwapSingleton_vftable_IBehaviorGraphSwapSingleton;
+    object->vtableIBehaviorGraphSymbolSwapSingleton = BSBehaviorGraphSwapSingleton_vftable_IBehaviorGraphSymbolSwapSingleton;
+    BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton = 0;
+    IBehaviorGraphSymbolSwapSingleton_dtor(&object->vtableIBehaviorGraphSymbolSwapSingleton);
+    IBehaviorGraphSwapSingleton_dtor(object);
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+    }
+    return object;
+}
+}   // namespace ns_BSBehaviorGraphSwapSingleton_scalar_deleting_dtor
+
+// @f4 0x1416f9920
+namespace ns_BShkbAnimationGraphSwapData_scalar_deleting_dtor {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void BShkbAnimationGraphSwapData_dtor(void*, int);
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+
+void* BShkbAnimationGraphSwapData_scalar_deleting_dtor(void* apArg1, int apArg2)
+{
+    BShkbAnimationGraphSwapData_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_BShkbAnimationGraphSwapData_scalar_deleting_dtor
+
+// @f4 0x1416f9980
+namespace ns_BehaviorGraphSwapData_scalar_deleting_dtor {
+struct Object;
+
+struct Object
+{
+    uint8_t pad0[0x10];
+    unsigned char m10; // +0x10
+    uint8_t pad11[0x2f];
+    unsigned char m40; // +0x40
+    unsigned char m41; // +0x41
+};
+
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+extern void* BSTSingletonSDMBase_pinstanceS_BSSubBehaviorGraphSingleton;
+void* BSTArray_dtor_hkbBehaviorGraph(void*);
+void* BSSubBehaviorGraphSingleton_RemoveSubGraph(void*, Object*);
+void* MemoryManager_Deallocate(void*, Object*, int);
+void* MemoryManager_UpdateInitState(void*, void*);
+
+Object* BehaviorGraphSwapData_scalar_deleting_dtor(Object* apArg1, int apArg2)
+{
+    if (apArg1->m40 > 0 || apArg1->m41 != 0)
+    {
+        BSSubBehaviorGraphSingleton_RemoveSubGraph(BSTSingletonSDMBase_pinstanceS_BSSubBehaviorGraphSingleton, apArg1);
+    }
+    BSTArray_dtor_hkbBehaviorGraph(&apArg1->m10);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_BehaviorGraphSwapData_scalar_deleting_dtor
+
+// @f4 0x1416f9a00
+namespace ns_hkbBehaviorGraph_GlobalTransitionData_scalar_deleting_dtor {
+typedef unsigned char hkUint8;
+typedef unsigned short hkUint16;
+typedef unsigned int hkUint32;
+typedef unsigned long long hkUlong;
+typedef unsigned long long hk_size_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+template<typename T>
+class hkThreadLocalData
+{
+public:
+    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
+    unsigned long m_slotID;
+};
+
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void blockFree(void* p, int numBytes) = 0;
+};
+
+template<typename T> class hkThreadLocalData;
+class hkMemoryRouter;
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
+
+class hkMemoryRouter
+{
+public:
+    typedef hkMemoryAllocator Allocator;
+    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
+    Allocator& heap() { return *m_heap; }
+protected:
+    char m_stack[0x50];
+    Allocator* m_temp;
+    Allocator* m_heap;
+    Allocator* m_debug;
+    Allocator* m_solver;
+    void* m_userData;
+    hkUint32 m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
+};
+
+extern void hkbBehaviorGraph_GlobalTransitionData_dtor(hkReferencedObject* self);
+
+void* hkbBehaviorGraph_GlobalTransitionData_scalar_deleting_dtor(hkReferencedObject* self, unsigned int flags)
+{
+    hkbBehaviorGraph_GlobalTransitionData_dtor(self);
+    if (flags & 1)
+    {
+        hkReferencedObject::operator delete(self, 0x60);
+    }
+    return self;
+}
+}   // namespace ns_hkbBehaviorGraph_GlobalTransitionData_scalar_deleting_dtor
+
+// @f4 0x1416f9a60
+namespace ns_IBehaviorGraphSwapSingleton_scalar_deleting_dtor {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void IBehaviorGraphSwapSingleton_dtor(void*, int);
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+
+void* IBehaviorGraphSwapSingleton_scalar_deleting_dtor(void* apArg1, int apArg2)
+{
+    IBehaviorGraphSwapSingleton_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_IBehaviorGraphSwapSingleton_scalar_deleting_dtor
+
+// @f4 0x1416f9ac0
+namespace ns_IBehaviorGraphSymbolSwapSingleton_scalar_deleting_dtor {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void IBehaviorGraphSymbolSwapSingleton_dtor(void*, int);
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+
+void* IBehaviorGraphSymbolSwapSingleton_scalar_deleting_dtor(void* apArg1, int apArg2)
+{
+    IBehaviorGraphSymbolSwapSingleton_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_IBehaviorGraphSymbolSwapSingleton_scalar_deleting_dtor
+
+// @f4 0x1416f9b20
+namespace ns_SubGraphCharacterPropertySymbolMap_scalar_deleting_dtor {
+// Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
+// hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
+// code needs; offsets as in the x64 build.
+typedef unsigned char hkUint8;
+typedef unsigned short hkUint16;
+typedef unsigned int hkUint32;
+typedef unsigned long long hkUlong;
+typedef unsigned long long hk_size_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+template<typename T>
+class hkThreadLocalData
+{
+public:
+    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
+    unsigned long m_slotID;
+};
+
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void blockFree(void* p, int numBytes) = 0;
+};
+
+template<typename T> class hkThreadLocalData;
+class hkMemoryRouter;
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
+
+class hkMemoryRouter
+{
+public:
+    typedef hkMemoryAllocator Allocator;
+    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
+    Allocator& heap() { return *m_heap; }
+protected:
+    char m_stack[0x50];         // hkLifoAllocator
+    Allocator* m_temp;          // +0x50
+    Allocator* m_heap;          // +0x58
+    Allocator* m_debug;
+    Allocator* m_solver;
+    void* m_userData;
+    hkUint32 m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
+};
+
+extern void hkbSymbolIdMap_dtor(hkReferencedObject* self);   // the class's destructor, out of line
+
+// scalar deleting destructor of a Havok referenced object (HK_DECLARE_CLASS_ALLOCATOR delete)
+void* SubGraphCharacterPropertySymbolMap_scalar_deleting_dtor(hkReferencedObject* self, unsigned int flags)
+{
+    hkbSymbolIdMap_dtor(self);
+    if (flags & 1)
+    {
+        hkReferencedObject::operator delete(self, 0x50);
+    }
+    return self;
+}
+}   // namespace ns_SubGraphCharacterPropertySymbolMap_scalar_deleting_dtor
+
+// @f4 0x1416f9b80
+namespace ns_SubGraphEventSymbolMap_scalar_deleting_dtor {
+// Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
+// hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
+// code needs; offsets as in the x64 build.
+typedef unsigned char hkUint8;
+typedef unsigned short hkUint16;
+typedef unsigned int hkUint32;
+typedef unsigned long long hkUlong;
+typedef unsigned long long hk_size_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+template<typename T>
+class hkThreadLocalData
+{
+public:
+    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
+    unsigned long m_slotID;
+};
+
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void blockFree(void* p, int numBytes) = 0;
+};
+
+template<typename T> class hkThreadLocalData;
+class hkMemoryRouter;
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
+
+class hkMemoryRouter
+{
+public:
+    typedef hkMemoryAllocator Allocator;
+    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
+    Allocator& heap() { return *m_heap; }
+protected:
+    char m_stack[0x50];         // hkLifoAllocator
+    Allocator* m_temp;          // +0x50
+    Allocator* m_heap;          // +0x58
+    Allocator* m_debug;
+    Allocator* m_solver;
+    void* m_userData;
+    hkUint32 m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
+};
+
+extern void hkbSymbolIdMap_dtor(hkReferencedObject* self);   // the class's destructor, out of line
+
+// scalar deleting destructor of a Havok referenced object (HK_DECLARE_CLASS_ALLOCATOR delete)
+void* SubGraphEventSymbolMap_scalar_deleting_dtor(hkReferencedObject* self, unsigned int flags)
+{
+    hkbSymbolIdMap_dtor(self);
+    if (flags & 1)
+    {
+        hkReferencedObject::operator delete(self, 0x50);
+    }
+    return self;
+}
+}   // namespace ns_SubGraphEventSymbolMap_scalar_deleting_dtor
+
+// @f4 0x1416f9be0
+namespace ns_SubGraphVariableSymbolMap_scalar_deleting_dtor {
+// Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
+// hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
+// code needs; offsets as in the x64 build.
+typedef unsigned char hkUint8;
+typedef unsigned short hkUint16;
+typedef unsigned int hkUint32;
+typedef unsigned long long hkUlong;
+typedef unsigned long long hk_size_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+template<typename T>
+class hkThreadLocalData
+{
+public:
+    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
+    unsigned long m_slotID;
+};
+
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void blockFree(void* p, int numBytes) = 0;
+};
+
+template<typename T> class hkThreadLocalData;
+class hkMemoryRouter;
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
+
+class hkMemoryRouter
+{
+public:
+    typedef hkMemoryAllocator Allocator;
+    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
+    Allocator& heap() { return *m_heap; }
+protected:
+    char m_stack[0x50];         // hkLifoAllocator
+    Allocator* m_temp;          // +0x50
+    Allocator* m_heap;          // +0x58
+    Allocator* m_debug;
+    Allocator* m_solver;
+    void* m_userData;
+    hkUint32 m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
+};
+
+extern void hkbSymbolIdMap_dtor(hkReferencedObject* self);   // the class's destructor, out of line
+
+// scalar deleting destructor of a Havok referenced object (HK_DECLARE_CLASS_ALLOCATOR delete)
+void* SubGraphVariableSymbolMap_scalar_deleting_dtor(hkReferencedObject* self, unsigned int flags)
+{
+    hkbSymbolIdMap_dtor(self);
+    if (flags & 1)
+    {
+        hkReferencedObject::operator delete(self, 0x50);
+    }
+    return self;
+}
+}   // namespace ns_SubGraphVariableSymbolMap_scalar_deleting_dtor
+
+// @f4 0x1416f9c40
+namespace ns_hkbSymbolIdMap_scalar_deleting_dtor {
+struct Object;
+struct Object2;
+struct Object3;
+
+struct Object
+{
+    uint8_t pad0[0xa];
+    unsigned short ma; // +0xa
+};
+
+struct Object2
+{
+    uint8_t pad0[0x58];
+    Object3* m58; // +0x58
+};
+
+struct Object3
+{
+    virtual void unk0();
+    virtual void unk8();
+    virtual void* unk10(void*, int);
+};
+
+extern int hkMemoryRouter_s_memoryRouter;
+void* hkbSymbolIdMap_dtor(void*, int);
+
+void* hkbSymbolIdMap_scalar_deleting_dtor(Object* apArg1, int apArg2)
+{
+    hkbSymbolIdMap_dtor(apArg1, apArg2);
+    int value5 = apArg2;
+    if ((apArg2 & 1) != 0)
+    {
+        int value2 = 0x30;
+        if (apArg1->ma != 0xffff)
+        {
+            value2 = apArg1->ma;
+        }
+        Object2* result2 = (Object2*)((Object2*)TlsGetValue(hkMemoryRouter_s_memoryRouter));
+        result2->m58->unk10(apArg1, value2);
+        value5 = value2;
+    }
+    return apArg1;
+}
+}   // namespace ns_hkbSymbolIdMap_scalar_deleting_dtor
+
+// @f4 0x1416f9cd0
+namespace ns_BSTArray_Add_SymbolMapCollection {
+extern const unsigned char BSTArrayBase_IAllocatorFunctor_vftable[];
+extern const unsigned char BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32_vftable[];
+
+// src: PDB 1.10.155
+struct SubGraphCharacterPropertySymbolMap;
+
+// src: PDB 1.10.155
+struct SymbolMapCollection {
+    void* spEventSymbolMap;
+    void* spVariableSymbolMap;
+    SubGraphCharacterPropertySymbolMap* spCharacterPropertySymbolMap;
+};
+
+// src: PDB 1.10.155
+struct SymbolMapTuple {
+    const void* First;
+    SymbolMapCollection Second;
+};
+
+extern "C" void SymbolMapCollection_ctor_BSBehaviorGraphSwapSingleton(SymbolMapCollection* dest, const SymbolMapCollection& src);
+
+// src: PDB 1.10.155
+struct SmallArrayCore {
+    unsigned int uiAllocSize : 31;
+    unsigned int uiUsingInternalBuffer : 1;
+    union {
+        unsigned char InternalA[8];
+        void* pExternal;
+    } Buffer;
+};
+
+// src: PDB 1.10.155
+template <int N>
+class BSTSmallArrayHeapAllocator {
+public:
+    union {
+        SmallArrayCore Core;
+        unsigned char BufferSpaceExtension[40];
+    } ExtendedBuffer;
+};
+
+// src: PDB 1.10.155
+struct SymbolMapArray : BSTSmallArrayHeapAllocator<32>, BSTArrayBase {
+};
+
+uint32_t BSTArray_Add_SymbolMapCollection(SymbolMapArray* thisPtr, const SymbolMapTuple& value)  // src: PDB 1.10.155
+{
+    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<32>> functor(thisPtr);
+    uint32_t index = thisPtr->BSTArrayBase::AddUninitialized(
+        functor, thisPtr->ExtendedBuffer.Core.uiAllocSize, sizeof(SymbolMapTuple));
+    *reinterpret_cast<const void**>(&functor) = BSTArrayBase_IAllocatorFunctor_vftable;
+    if (index != 0xFFFFFFFFu)
+    {
+        SmallArrayCore& core = thisPtr->ExtendedBuffer.Core;
+        void* storage = core.uiUsingInternalBuffer ? static_cast<void*>(&core.Buffer) : core.Buffer.pExternal;
+        SymbolMapTuple* element = reinterpret_cast<SymbolMapTuple*>(
+            static_cast<unsigned char*>(storage) + index * sizeof(SymbolMapTuple));
+        if (element != nullptr)
+        {
+            element->First = value.First;
+            SymbolMapCollection_ctor_BSBehaviorGraphSwapSingleton(&element->Second, value.Second);
+        }
+    }
+    return index;
+}
+}   // namespace ns_BSTArray_Add_SymbolMapCollection
+
+// @f4 0x1416f9d70
+namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_Add_BSBehaviorGraphSwapSingleton {
+void* BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_Reserve(void*, void*);
+
+int BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_Add_BSBehaviorGraphSwapSingleton(void* apArg1, void* apArg2)
+{
+    void* result = BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_Reserve(apArg1, apArg2);
+    if (result != 0)
+    {
+        *(int*)result = *(int*)apArg2;
+    }
+    int value = *(int*)((uint8_t*)apArg1 + 0x38);
+    value--;
+    return value;
+}
+}   // namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_Add_BSBehaviorGraphSwapSingleton
+
+// @f4 0x1416f9da0
+namespace ns_BSTObjectArena_Add_hkRefPtr {
+class Shared
+{
+public:
+    char pad00[8];
+    union
+    {
+        volatile long state;        // 0x08
+        struct
+        {
+            uint16_t count;
+            uint16_t extra;
+        };
+    };
+
+    void AddRef() throw()
+    {
+        if (extra)
+        {
+            long old, desired;
+            do
+            {
+                old = state;
+                desired = old ^ (((old + 1) ^ old) & 0xffff);
+            } while (_InterlockedCompareExchange(&state, desired, old) != old);
+        }
+    }
+};
+
+struct Ref
+{
+    Shared* object;
+};
+
+struct Pool
+{
+    char pad00[0x30];
+    int count;                      // 0x30
+};
+
+void* PoolAlloc(Pool* pool);
+
+int BSTObjectArena_Add_hkRefPtr(Pool* pool, Ref* ref)
+{
+    Ref* slot = (Ref*)PoolAlloc(pool);
+    if (slot)
+    {
+        Shared* p = ref->object;
+        if (p)
+            p->AddRef();
+        slot->object = ref->object;
+    }
+    return pool->count - 1;
+}
+}   // namespace ns_BSTObjectArena_Add_hkRefPtr
+
+// @f4 0x1416f9e00
+namespace ns_CleanupQueue_Add_GlobalTransitionDataQueuePolicy {
+// CleanupQueue_Add_GlobalTransitionDataQueuePolicy: 69 bytes. Saves the thread-local memory context tag, sets it
+// to 0x73 for the duration of one call, then restores it.
+
+void QueueWithOverflow_hkRefPtr_hkbBehaviorGraph_GlobalTransitionData_64_Push(void* object, void* argument);
+extern __declspec(thread) int etMemContextS;
+
+void CleanupQueue_Add_GlobalTransitionDataQueuePolicy(char* object, void* argument)
+{
+    int previous = etMemContextS;
+    etMemContextS = 0x73;
+    QueueWithOverflow_hkRefPtr_hkbBehaviorGraph_GlobalTransitionData_64_Push(object + 0x80, argument);
+    etMemContextS = previous;
+}
+}   // namespace ns_CleanupQueue_Add_GlobalTransitionDataQueuePolicy
+
+// @f4 0x1416f9e50
+namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_hkRefPtr {
+extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
+
+// Lock-free ring of 128 pointers with separate reserve and publish cursors.
+struct LockFreePointerRing {
+    void* slots[128];
+    char pad400[0x80];
+    volatile long readIndex;
+    char pad884[0x7c];
+    volatile long publishIndex;
+    char pad904[0x7c];
+    volatile long reserveIndex;
+};
+
+// src: reasoned name (reserves a slot, stores the item, then advances the publish cursor over filled slots)
+void PushPointer(LockFreePointerRing* ring, void* item)
+{
+    long reserved = ring->reserveIndex;
+    for (;;) {
+        if (((ring->readIndex ^ (reserved + 1)) & 0x7f) == 0) {
+            Sleep(0);
+            reserved = ring->reserveIndex;
+            continue;
+        }
+        if (_InterlockedCompareExchange(&ring->reserveIndex, reserved + 1, reserved) == reserved) {
+            break;
+        }
+        reserved = ring->reserveIndex;
+    }
+    ring->slots[reserved & 0x7f] = item;
+    long published = ring->publishIndex;
+    while (ring->slots[published & 0x7f]) {
+        if (ring->publishIndex == ring->reserveIndex) {
+            break;
+        }
+        if (_InterlockedCompareExchange(&ring->publishIndex, published + 1, published) != published) {
+            break;
+        }
+        published = ring->publishIndex;
+    }
+}
+}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_hkRefPtr
+
+// @f4 0x1416f9f10
+namespace ns_BSTArray_AddUninitialized_SymbolMapCollection {
+uint64_t BSTArrayBase_AddUninitialized(uint64_t, uint64_t, uint32_t, uint32_t);
+
+extern unsigned char BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32_vftable[];
+
+uint64_t BSTArray_AddUninitialized_hkbBehaviorGraph(uint64_t arg1)
+{
+    struct LocalHelperState1 {
+        uint64_t value1;
+        uint64_t value2;
+    };
+    LocalHelperState1 localState1;
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1);
+    localState1.value2 = arg1;
+    localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32_vftable);
+    const uint64_t callResult1 = BSTArrayBase_AddUninitialized((arg1 + 0x28), reinterpret_cast<uintptr_t>(&localState1), (value1 & ~(1u << 31)), 0x20);
+    return callResult1;
+}
+}   // namespace ns_BSTArray_AddUninitialized_SymbolMapCollection
+
+// @f4 0x1416f9f50
+namespace ns_BSTArray_BehaviorGraphSwapData_BSTArrayHeapAllocator_AddUninitialized {
+struct Anonymous_namespace_BehaviorGraphSwapData;  // `anonymous_namespace'::BehaviorGraphSwapData
+
+// BSTArray<`anonymous_namespace'::BehaviorGraphSwapData, BSTArrayHeapAllocator>
+struct Anonymous_namespace_BehaviorGraphSwapDataArray : BSTArrayHeapAllocator, BSTArrayBase {
+    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+};
+
+// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
+uint32_t Anonymous_namespace_BehaviorGraphSwapDataArray::AddUninitialized()
+{
+    uint32_t currentCapacity = capacity;
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
+    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 72  /* sizeof(`anonymous_namespace'::BehaviorGraphSwapData) */);
+}
+}   // namespace ns_BSTArray_BehaviorGraphSwapData_BSTArrayHeapAllocator_AddUninitialized
+
+// @f4 0x1416f9f90
+namespace ns_BSTLocklessQueue_ObjQueueBase_AllocAndProduce_hkRefPtr {
+// generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
+struct Object;
+struct Object2;
+struct Object3;
+
+struct Object
+{
+    uint8_t pad0[0x200];
+    unsigned char m200; // +0x200
+    uint8_t pad201[0x5ff];
+    unsigned char m800; // +0x800
+};
+
+struct Object2
+{
+    void* m0; // +0x0
+};
+
+struct Object3
+{
+    void* m0; // +0x0
+};
+
+
+void* BSTLocklessQueue_PtrMultiProdCons_Add_hkRefPtr(void*, Object3*);
+Object3* BSTLocklessQueue_PtrMultiProdCons_Next_hkRefPtr(void*, void*);
+
+struct HkReferencedObject
+{
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    unsigned int m8; // +0x8
+};
+
+static inline void HkAddReference(void* p)
+{
+    HkReferencedObject* o = (HkReferencedObject*)p;
+    if (((o->m8 >> 16) & 0xffff) != 0)
+    {
+        long* word = (long*)&o->m8;
+        long oldVal, newVal;
+        do
+        {
+            oldVal = *word;
+            newVal = (oldVal & 0xffff0000) | ((oldVal + 1) & 0xffff);
+        } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
+    }
+}
+
+static inline void HkRemoveReference(void* p)
+{
+    HkReferencedObject* o = (HkReferencedObject*)p;
+    if (((o->m8 >> 16) & 0xffff) != 0)
+    {
+        long* word = (long*)&o->m8;
+        long oldVal, newVal;
+        do
+        {
+            oldVal = *word;
+            newVal = (oldVal & 0xffff0000) | ((oldVal - 1) & 0xffff);
+        } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
+        if ((newVal & 0xffff) == 0)
+        {
+            o->vf3();
+        }
+    }
+}
+
+// BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<hkRefPtr<hkbBehaviorGraph::GlobalTransitionData>,128,0>,hkRefPtr<hkbBehaviorGraph::GlobalTrans in the 2019 PC symbols; placeholder name kept (template: BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<hkRefPtr<hkbBehaviorGraph::GlobalTransitionD)
+bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_hkRefPtr(Object* apArg1, Object2* apArg2)
+{
+    Object3* result = (Object3*)(BSTLocklessQueue_PtrMultiProdCons_Next_hkRefPtr(&apArg1->m800, apArg2));
+    if (result == 0)
+    {
+        return 0;
+    }
+    if (apArg2->m0 != 0)
+    {
+        HkAddReference(apArg2->m0);
+    }
+    if (result->m0 != 0)
+    {
+        HkRemoveReference(result->m0);
+    }
+    result->m0 = apArg2->m0;
+    BSTLocklessQueue_PtrMultiProdCons_Add_hkRefPtr(&apArg1->m200, result);
+    return true;
+}
+}   // namespace ns_BSTLocklessQueue_ObjQueueBase_AllocAndProduce_hkRefPtr
+
 // @f4 0x1416fa0b0
-namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_Begin_void {
+namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_Begin {
 struct ChunkedQueueOwner;
 
 // Position in a chunked queue; a position without an owner is a raw chunk cursor.
@@ -2814,10 +5728,10 @@ ChunkedQueueCursor ChunkedQueue::Begin()
 {
     return tail == head ? ChunkedQueueCursor(HeadPosition()) : ChunkedQueueCursor(tail, owner);
 }
-}   // namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_Begin_void
+}   // namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_Begin
 
 // @f4 0x1416fa120
-namespace ns_BSTObjectArena_BShkbAnimationGraph_BSTObjectArenaScrapAlloc_32_Begin_void {
+namespace ns_BSTObjectArena_BShkbAnimationGraph_BSTObjectArenaScrapAlloc_32_Begin {
 struct Cursor {
     char* position;
     void* owner;
@@ -2858,15 +5772,15 @@ inline Cursor FilledCursor(Container* container)
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
-Cursor* BSTObjectArena_BShkbAnimationGraph_BSTObjectArenaScrapAlloc_32_Begin_void(Container* container, Cursor* result)
+Cursor* BSTObjectArena_BShkbAnimationGraph_BSTObjectArenaScrapAlloc_32_Begin(Container* container, Cursor* result)
 {
     *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
-}   // namespace ns_BSTObjectArena_BShkbAnimationGraph_BSTObjectArenaScrapAlloc_32_Begin_void
+}   // namespace ns_BSTObjectArena_BShkbAnimationGraph_BSTObjectArenaScrapAlloc_32_Begin
 
 // @f4 0x1416fa210
-namespace ns_CleanupQueue_CleanNextItem_BSBehaviorGraphSwapSingleton {
+namespace ns_CleanupQueue_CleanNextItem_GlobalTransitionDataQueuePolicy {
 // src: PC_PDB_2019 0x141719aa0
 
 class hkbBehaviorGraph;
@@ -2929,7 +5843,7 @@ public:
 bool QueueWithOverflow_hkRefPtr_hkbBehaviorGraph_GlobalTransitionData_64_Pop(void* queue, void* item);
 
 // src: PC_PDB_2019 0x141719aa0
-bool CleanupQueue_CleanNextItem_BSBehaviorGraphSwapSingleton(CleanupQueue* self)
+bool CleanupQueue_CleanNextItem_GlobalTransitionDataQueuePolicy(CleanupQueue* self)
 {
     BSTSmartPointer<hkbBehaviorGraph, BSTSmartPointerHavokRefCount> topItem;
     topItem.pPtr = 0;
@@ -2937,14 +5851,14 @@ bool CleanupQueue_CleanNextItem_BSBehaviorGraphSwapSingleton(CleanupQueue* self)
     topItem.release();
     return popped;
 }
-}   // namespace ns_CleanupQueue_CleanNextItem_BSBehaviorGraphSwapSingleton
+}   // namespace ns_CleanupQueue_CleanNextItem_GlobalTransitionDataQueuePolicy
 
 // @f4 0x1416fa2a0
-namespace ns_CleanupQueue_CleanupNow_hkRefPtr_hkbBehaviorGraph_GlobalTransitionData {
+namespace ns_CleanupQueue_CleanupNow_GlobalTransitionDataQueuePolicy {
 // Files the allocations of a scope under one memory context.
 struct MemoryContextScope {
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 
     uint32_t uiPrevious;
 };
@@ -3007,10 +5921,10 @@ void CleanupQueue<QueuePolicy, CleanupPolicy, ProcessPolicy, PostCleanupPolicy>:
 }
 
 template class CleanupQueue<GlobalTransitionDataQueuePolicy, DoNothingCleanupPolicy, DoNothingProcessPolicy, DoNothingPostCleanupPolicy>;
-}   // namespace ns_CleanupQueue_CleanupNow_hkRefPtr_hkbBehaviorGraph_GlobalTransitionData
+}   // namespace ns_CleanupQueue_CleanupNow_GlobalTransitionDataQueuePolicy
 
 // @f4 0x1416fa370
-namespace ns_BSTArray_Clear_BSBehaviorGraphSwapSingleton {
+namespace ns_BSTArray_Clear_hkbBehaviorGraph {
 struct ReferencedObject;
 struct EntryReferences
 {
@@ -3049,7 +5963,7 @@ struct ReferenceArray
 void SymbolMapCollection_dtor(EntryReferences* references);
 void BSTSmallArrayHeapAllocatorCore_Deallocate(ReferenceArray* array);
 
-void BSTArray_Clear_BSBehaviorGraphSwapSingleton(ReferenceArray* array, bool releaseStorage)
+void BSTArray_Clear_hkbBehaviorGraph(ReferenceArray* array, bool releaseStorage)
 {
     const uint32_t usesInlineStorage = array->capacityAndFlags >> 31;
     if (array->Data(usesInlineStorage))
@@ -3071,7 +5985,7 @@ void BSTArray_Clear_BSBehaviorGraphSwapSingleton(ReferenceArray* array, bool rel
         array->count = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_BSBehaviorGraphSwapSingleton
+}   // namespace ns_BSTArray_Clear_hkbBehaviorGraph
 
 // @f4 0x1416fa400
 namespace ns_BSTArray_BehaviorGraphSwapData_BSTArrayHeapAllocator_Clear {
@@ -3245,7 +6159,7 @@ void BSTObjectArena_BShkbAnimationGraph_BSTObjectArenaScrapAlloc_32_Clear(BlockL
 }   // namespace ns_BSTObjectArena_BShkbAnimationGraph_BSTObjectArenaScrapAlloc_32_Clear
 
 // @f4 0x1416fa6e0
-namespace ns_BSTObjectArena_Clear_BSBehaviorGraphSwapSingleton {
+namespace ns_BSTObjectArena_Clear_hkRefPtr {
 struct BSTObjectArenaHeapAlloc {
 	void Deallocate(void* apBlock) const;
 };
@@ -3318,13 +6232,13 @@ void GlobalTransitionArena::Clear(bool abFreeMemory)
 		}
 	}
 }
-}   // namespace ns_BSTObjectArena_Clear_BSBehaviorGraphSwapSingleton
+}   // namespace ns_BSTObjectArena_Clear_hkRefPtr
 
 // @f4 0x1416fa870
-namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_BSBehaviorGraphSwapSingleton {
+namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_hkRefPtr {
 extern "C" __declspec(dllimport) void* __stdcall memset(void*, int, size_t);
 
-void BSTLocklessQueue_PtrMultiProdCons_Clear_BSBehaviorGraphSwapSingleton(void* apArg1)
+void BSTLocklessQueue_PtrMultiProdCons_Clear_hkRefPtr(void* apArg1)
 {
     memset(apArg1, 0, 0x400);
     *(int*)((uint8_t*)apArg1 + 0x400) = 0;
@@ -3332,7 +6246,7 @@ void BSTLocklessQueue_PtrMultiProdCons_Clear_BSBehaviorGraphSwapSingleton(void* 
     *(int*)((uint8_t*)apArg1 + 0x480) = 0;
     *(int*)((uint8_t*)apArg1 + 0x580) = 0;
 }
-}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_BSBehaviorGraphSwapSingleton
+}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_hkRefPtr
 
 // @f4 0x1416fa8b0
 namespace ns_BehaviorGraphSwapData_Clear {
@@ -3415,10 +6329,10 @@ public:
     void RemoveSubGraph(const SubgraphHandle& arHandle);
 };
 
-extern BSSubBehaviorGraphSingleton* BSTSingletonSDMBase_pinstanceS_328;   // BSSubBehaviorGraphSingleton::pinstanceS
+extern BSSubBehaviorGraphSingleton* BSTSingletonSDMBase_pinstanceS_BSSubBehaviorGraphSingleton;   // BSSubBehaviorGraphSingleton::pinstanceS
 
 // The swap data (anonymous namespace in the original; reduced).
-struct BehaviorGraphSwapData1416fa8b0
+struct LocalBehaviorGraphSwapData
 {
     void BehaviorGraphSwapData_Clear();   // Clear
 
@@ -3429,9 +6343,9 @@ struct BehaviorGraphSwapData1416fa8b0
     bool bActive;                                                                                         // 41
 };
 
-void BehaviorGraphSwapData1416fa8b0::BehaviorGraphSwapData_Clear()
+void LocalBehaviorGraphSwapData::BehaviorGraphSwapData_Clear()
 {
-    BSTSingletonSDMBase_pinstanceS_328->RemoveSubGraph(hSubGraph);
+    BSTSingletonSDMBase_pinstanceS_BSSubBehaviorGraphSingleton->RemoveSubGraph(hSubGraph);
     hSubGraph.uiHandle = 0;
     pGraph = 0;
     SymbolMapsA.Clear(true);
@@ -3510,8 +6424,8 @@ void BSTObjectArena<UintItem, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool fre
 }   // namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_ClearFront
 
 // @f4 0x1416faa00
-namespace ns_BSTObjectArena_ClearFront_BSBehaviorGraphSwapSingleton {
-// BSTObjectArena_ClearFront_BSBehaviorGraphSwapSingleton: drops the oldest slot of a pool that keeps its slots in linked blocks of 32. When the first block is
+namespace ns_BSTObjectArena_ClearFront_BShkbAnimationGraph_32 {
+// BSTObjectArena_ClearFront_BShkbAnimationGraph_32: drops the oldest slot of a pool that keeps its slots in linked blocks of 32. When the first block is
 // used up it is unlinked and either given back to the allocator or kept on the free list; the pool starts over
 // when that block was also the last. The pool is a private stand-in.
 
@@ -3523,7 +6437,7 @@ struct SlotBlock
 
 struct SlotPool
 {
-    void BSTObjectArena_ClearFront_BSBehaviorGraphSwapSingleton(bool releaseBlock);
+    void BSTObjectArena_ClearFront_BShkbAnimationGraph_32(bool releaseBlock);
 
     uint8_t unknown000[8];
     SlotBlock* head;
@@ -3537,7 +6451,7 @@ struct SlotPool
 
 void BSTObjectArenaScrapAlloc_Deallocate(SlotPool* pool, SlotBlock* block);
 
-void SlotPool::BSTObjectArena_ClearFront_BSBehaviorGraphSwapSingleton(bool releaseBlock)
+void SlotPool::BSTObjectArena_ClearFront_BShkbAnimationGraph_32(bool releaseBlock)
 {
     ++readCursor;
     if (readCursor >= head->slots + 32)
@@ -3567,10 +6481,10 @@ void SlotPool::BSTObjectArena_ClearFront_BSBehaviorGraphSwapSingleton(bool relea
     }
     --count;
 }
-}   // namespace ns_BSTObjectArena_ClearFront_BSBehaviorGraphSwapSingleton
+}   // namespace ns_BSTObjectArena_ClearFront_BShkbAnimationGraph_32
 
 // @f4 0x1416faa90
-namespace ns_BSTObjectArena_ClearFront_BSBehaviorGraphSwapSingleton_2 {
+namespace ns_BSTObjectArena_ClearFront_hkRefPtr {
 struct Object;
 struct Object2;
 struct Object3;
@@ -3595,7 +6509,7 @@ struct Object3
 };
 
 
-void* BSTObjectArena_RemoveHeadPage_BSBehaviorGraphSwapSingleton_2(Object*, int);
+void* BSTObjectArena_RemoveHeadPage_hkRefPtr(Object*, int);
 
 struct HkReferencedObject
 {
@@ -3625,7 +6539,7 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void BSTObjectArena_ClearFront_BSBehaviorGraphSwapSingleton_2(Object* apArg1, unsigned char apArg2)
+void BSTObjectArena_ClearFront_hkRefPtr(Object* apArg1, unsigned char apArg2)
 {
     Object2* value2 = apArg1->m28;
     if (apArg1->m28->m0 != 0)
@@ -3639,14 +6553,14 @@ void BSTObjectArena_ClearFront_BSBehaviorGraphSwapSingleton_2(Object* apArg1, un
     (*(__int64*)&apArg1->m28) += 8;
     if ((void*)apArg1->m28 >= (void*)&value3->m800)
     {
-        BSTObjectArena_RemoveHeadPage_BSBehaviorGraphSwapSingleton_2(apArg1, apArg2);
+        BSTObjectArena_RemoveHeadPage_hkRefPtr(apArg1, apArg2);
     }
     --apArg1->m30;
 }
-}   // namespace ns_BSTObjectArena_ClearFront_BSBehaviorGraphSwapSingleton_2
+}   // namespace ns_BSTObjectArena_ClearFront_hkRefPtr
 
 // @f4 0x1416fab90
-namespace ns_BSTArray_DestructItems_BSBehaviorGraphSwapSingleton {
+namespace ns_BSTArray_DestructItems_hkbBehaviorGraph {
 struct SlotEntry
 {
     uint64_t unk00;
@@ -3671,7 +6585,7 @@ static inline SlotEntry* GetSlotEntries(SlotArrayHeader* header)
 
 void SymbolMapCollection_dtor(uint64_t* value);
 
-void BSTArray_DestructItems_BSBehaviorGraphSwapSingleton(SlotArrayHeader* header, uint32_t index, uint32_t count)
+void BSTArray_DestructItems_hkbBehaviorGraph(SlotArrayHeader* header, uint32_t index, uint32_t count)
 {
     SlotEntry* entry = &GetSlotEntries(header)[index];
     for (uint32_t i = 0; i < count; ++i)
@@ -3680,7 +6594,7 @@ void BSTArray_DestructItems_BSBehaviorGraphSwapSingleton(SlotArrayHeader* header
         ++entry;
     }
 }
-}   // namespace ns_BSTArray_DestructItems_BSBehaviorGraphSwapSingleton
+}   // namespace ns_BSTArray_DestructItems_hkbBehaviorGraph
 
 // @f4 0x1416fabe0
 namespace ns_BSTArray_BehaviorGraphSwapData_BSTArrayHeapAllocator_DestructItems {
@@ -3707,7 +6621,7 @@ struct BSTSmallArrayHeapAllocatorCore {
     uint8_t inlineStorage[0x18];
 };
 
-extern BSSubBehaviorGraphSingleton* BSTSingletonSDMBase_pinstanceS_328;
+extern BSSubBehaviorGraphSingleton* BSTSingletonSDMBase_pinstanceS_BSSubBehaviorGraphSingleton;
 void SymbolMapCollection_dtor(void* apSymbolMap);
 void BSTArrayBase_dtor(BSTArrayBase* apBase);
 
@@ -3724,7 +6638,7 @@ struct BehaviorGraphSwapData {
     void Destroy()
     {
         if (swapState > 0 || swapFlag != 0) {
-            BSTSingletonSDMBase_pinstanceS_328->RemoveSubGraph(handle);
+            BSTSingletonSDMBase_pinstanceS_BSSubBehaviorGraphSingleton->RemoveSubGraph(handle);
         }
         SymbolMapEntry* block = (allocator.capacityAndFlags >> 31)
             ? reinterpret_cast<SymbolMapEntry*>(&allocator.data)
@@ -3827,14 +6741,14 @@ struct HashTable {
     HashEntry* entries;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 void BSTSmartPointer_operator_assign_BSBehaviorGraphSwapSingleton(void* destination, void* source);
 
 // Looks up a key in a chained hash table and copies the found value to the destination.
 bool BSTScatterTableBase_GetAtImpl_BSBehaviorGraphSwapSingleton(HashTable* table, uint64_t* key, void* destination)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
 
     HashEntry* found = 0;
     if (table->entries) {
@@ -3858,24 +6772,24 @@ bool BSTScatterTableBase_GetAtImpl_BSBehaviorGraphSwapSingleton(HashTable* table
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BSBehaviorGraphSwapSingleton
 
 // @f4 0x1416faf30
-namespace ns_CleanupQueue_GetName_BSBehaviorGraphSwapSingleton {
-extern char string_1425;
+namespace ns_CleanupQueue_GetName_GlobalTransitionDataQueuePolicy {
+extern char str_DeferredDeleter_hkbBehaviorGraph_GlobalT;
 
 class BGSProcedureRangeExecState
 {
 public:
-    const void* CleanupQueue_GetName_BSBehaviorGraphSwapSingleton() const;
+    const void* CleanupQueue_GetName_GlobalTransitionDataQueuePolicy() const;
 };
 
-const void* BGSProcedureRangeExecState::CleanupQueue_GetName_BSBehaviorGraphSwapSingleton() const
+const void* BGSProcedureRangeExecState::CleanupQueue_GetName_GlobalTransitionDataQueuePolicy() const
 {
-    return &string_1425;
+    return &str_DeferredDeleter_hkbBehaviorGraph_GlobalT;
 }
-}   // namespace ns_CleanupQueue_GetName_BSBehaviorGraphSwapSingleton
+}   // namespace ns_CleanupQueue_GetName_GlobalTransitionDataQueuePolicy
 
 // @f4 0x1416faf40
-namespace ns_BSTLocklessQueue_PtrMultiProdCons_GetNumElements_BSBehaviorGraphSwapSingleton {
-uint32_t BSTLocklessQueue_PtrMultiProdCons_GetNumElements_BSBehaviorGraphSwapSingleton(uint64_t arg1)
+namespace ns_BSTLocklessQueue_PtrMultiProdCons_GetNumElements_hkRefPtr {
+uint32_t BSTLocklessQueue_PtrMultiProdCons_GetNumElements_hkRefPtr(uint64_t arg1)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x500);
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + 0x400);
@@ -3884,11 +6798,11 @@ uint32_t BSTLocklessQueue_PtrMultiProdCons_GetNumElements_BSBehaviorGraphSwapSin
     }
     return (((value1 & 0x7f) - (value2 & 0x7f)) - 0xffffff80u);
 }
-}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_GetNumElements_BSBehaviorGraphSwapSingleton
+}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_GetNumElements_hkRefPtr
 
 // @f4 0x1416faf60
-namespace ns_BSTLocklessQueue_ObjQueueBase_GetNumQueuedElements_BSBehaviorGraphSwapSingleton {
-uint32_t BSTLocklessQueue_ObjQueueBase_GetNumQueuedElements_BSBehaviorGraphSwapSingleton(uint64_t arg1)
+namespace ns_BSTLocklessQueue_ObjQueueBase_GetNumQueuedElements_hkRefPtr {
+uint32_t BSTLocklessQueue_ObjQueueBase_GetNumQueuedElements_hkRefPtr(uint64_t arg1)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x700);
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + 0x600);
@@ -3897,10 +6811,10 @@ uint32_t BSTLocklessQueue_ObjQueueBase_GetNumQueuedElements_BSBehaviorGraphSwapS
     }
     return (((value1 & 0x7f) - (value2 & 0x7f)) - 0xffffff80u);
 }
-}   // namespace ns_BSTLocklessQueue_ObjQueueBase_GetNumQueuedElements_BSBehaviorGraphSwapSingleton
+}   // namespace ns_BSTLocklessQueue_ObjQueueBase_GetNumQueuedElements_hkRefPtr
 
 // @f4 0x1416faf80
-namespace ns_BSTScatterTableKernel_GetOccupied_BSBehaviorGraphSwapSingleton {
+namespace ns_BSTScatterTableKernel_GetOccupied_hkbStateMachine {
 // addr: 0x140cd2190
 // src: reasoned name
 
@@ -3909,7 +6823,7 @@ struct Node {
     void* field10;
 };
 
-Node* BSTScatterTableKernel_GetOccupied_BSBehaviorGraphSwapSingleton(Node* cur, Node* end)
+Node* BSTScatterTableKernel_GetOccupied_hkbStateMachine(Node* cur, Node* end)
 {
     auto keepGoing = [](Node* c, Node* e) {
         return c < e && c->field10 == nullptr;
@@ -3918,10 +6832,10 @@ Node* BSTScatterTableKernel_GetOccupied_BSBehaviorGraphSwapSingleton(Node* cur, 
         cur = (Node*)((char*)cur + 0x18);
     return cur;
 }
-}   // namespace ns_BSTScatterTableKernel_GetOccupied_BSBehaviorGraphSwapSingleton
+}   // namespace ns_BSTScatterTableKernel_GetOccupied_hkbStateMachine
 
 // @f4 0x1416fafa0
-namespace ns_BSTScatterTableKernel_GetOccupied_BSBehaviorGraphSwapSingleton_2 {
+namespace ns_BSTScatterTableKernel_GetOccupied_hkbAnimationBindingWithTriggers {
 // addr: 0x140cd2190
 // src: reasoned name
 
@@ -3930,7 +6844,7 @@ struct Node {
     void* field10;
 };
 
-Node* BSTScatterTableKernel_GetOccupied_BSBehaviorGraphSwapSingleton_2(Node* cur, Node* end)
+Node* BSTScatterTableKernel_GetOccupied_hkbAnimationBindingWithTriggers(Node* cur, Node* end)
 {
     auto keepGoing = [](Node* c, Node* e) {
         return c < e && c->field10 == nullptr;
@@ -3939,18 +6853,18 @@ Node* BSTScatterTableKernel_GetOccupied_BSBehaviorGraphSwapSingleton_2(Node* cur
         cur = (Node*)((char*)cur + 0x18);
     return cur;
 }
-}   // namespace ns_BSTScatterTableKernel_GetOccupied_BSBehaviorGraphSwapSingleton_2
+}   // namespace ns_BSTScatterTableKernel_GetOccupied_hkbAnimationBindingWithTriggers
 
 // @f4 0x1416fafc0
-namespace ns_GetPtr_BSBehaviorGraphSwapSingleton {
-__int64 GetPtr_BSBehaviorGraphSwapSingleton(const __int64* value)
+namespace ns_GetPtr_hkbAnimationBindingWithTriggers {
+__int64 GetPtr_hkbAnimationBindingWithTriggers(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_GetPtr_BSBehaviorGraphSwapSingleton
+}   // namespace ns_GetPtr_hkbAnimationBindingWithTriggers
 
 // @f4 0x1416fafd0
-namespace ns_BSTHashMapBase_GetValue_BSBehaviorGraphSwapSingleton {
+namespace ns_BSTHashMapBase_GetValue_BSTSmartPointer {
 struct Node
 {
     uint8_t unknown000[8];
@@ -3959,16 +6873,16 @@ struct Node
 
 void BSTSmartPointer_operator_assign_BSBehaviorGraphSwapSingleton(void* target, uint8_t* field);
 
-void BSTHashMapBase_GetValue_BSBehaviorGraphSwapSingleton(void* object, Node* const& node, void* target)
+void BSTHashMapBase_GetValue_BSTSmartPointer(void* object, Node* const& node, void* target)
 {
     if (node == nullptr)
         return;
     BSTSmartPointer_operator_assign_BSBehaviorGraphSwapSingleton(target, &node->unknown008);
 }
-}   // namespace ns_BSTHashMapBase_GetValue_BSBehaviorGraphSwapSingleton
+}   // namespace ns_BSTHashMapBase_GetValue_BSTSmartPointer
 
 // @f4 0x1416faff0
-namespace ns_BSTScatterTableBase_GetValueImpl_BSBehaviorGraphSwapSingleton {
+namespace ns_BSTScatterTableBase_GetValueImpl_BSTSmartPointer {
 struct Node
 {
     uint8_t unknown000[8];
@@ -3977,16 +6891,16 @@ struct Node
 
 void BSTSmartPointer_operator_assign_BSBehaviorGraphSwapSingleton(void* target, uint8_t* field);
 
-void BSTScatterTableBase_GetValueImpl_BSBehaviorGraphSwapSingleton(void* object, Node* const& node, void* target)
+void BSTScatterTableBase_GetValueImpl_BSTSmartPointer(void* object, Node* const& node, void* target)
 {
     if (node == nullptr)
         return;
     BSTSmartPointer_operator_assign_BSBehaviorGraphSwapSingleton(target, &node->unknown008);
 }
-}   // namespace ns_BSTScatterTableBase_GetValueImpl_BSBehaviorGraphSwapSingleton
+}   // namespace ns_BSTScatterTableBase_GetValueImpl_BSTSmartPointer
 
 // @f4 0x1416fb010
-namespace ns_CleanupQueue_HasItems_BSBehaviorGraphSwapSingleton {
+namespace ns_CleanupQueue_HasItems_GlobalTransitionDataQueuePolicy {
 // A 128-entry ring buffer.  src: reasoned name
 struct Owner {
     char unknown000[0x680];
@@ -3996,11 +6910,11 @@ struct Owner {
     char unknown_end[0x734];
     int base;
 
-    bool CleanupQueue_HasItems_BSBehaviorGraphSwapSingleton() const;
+    bool CleanupQueue_HasItems_GlobalTransitionDataQueuePolicy() const;
 };
 
 // Whether anything is queued between head and tail, or the buffer is live.
-bool Owner::CleanupQueue_HasItems_BSBehaviorGraphSwapSingleton() const
+bool Owner::CleanupQueue_HasItems_GlobalTransitionDataQueuePolicy() const
 {
     int h = head;
     int t = tail;
@@ -4013,7 +6927,7 @@ bool Owner::CleanupQueue_HasItems_BSBehaviorGraphSwapSingleton() const
         return true;
     return false;
 }
-}   // namespace ns_CleanupQueue_HasItems_BSBehaviorGraphSwapSingleton
+}   // namespace ns_CleanupQueue_HasItems_GlobalTransitionDataQueuePolicy
 
 // @f4 0x1416fb050
 namespace ns_DoNothingProcessPolicy_GlobalTransitionDataQueuePolicy_HasItems {
@@ -4025,7 +6939,7 @@ bool DoNothingProcessPolicy_GlobalTransitionDataQueuePolicy_HasItems()
 }   // namespace ns_DoNothingProcessPolicy_GlobalTransitionDataQueuePolicy_HasItems
 
 // @f4 0x1416fb060
-namespace ns_QueueWithOverflow_HasItems_BSBehaviorGraphSwapSingleton {
+namespace ns_QueueWithOverflow_HasItems_hkRefPtr {
 // 128-slot ring buffer shared between threads; the indices are volatile shared state.
 struct Queue
 {
@@ -4053,10 +6967,10 @@ bool Queue::QueueWithOverflow_HasItems() const
         has = extra != 0;
     return has;
 }
-}   // namespace ns_QueueWithOverflow_HasItems_BSBehaviorGraphSwapSingleton
+}   // namespace ns_QueueWithOverflow_HasItems_hkRefPtr
 
 // @f4 0x1416fb0a0
-namespace ns_BSTScatterTableKernel_HashToEntry_BSBehaviorGraphSwapSingleton {
+namespace ns_BSTScatterTableKernel_HashToEntry_hkbAnimationBindingWithTriggers {
 struct Entry18
 {
 	void* pA;
@@ -4064,53 +6978,53 @@ struct Entry18
 	void* pC;
 };
 
-Entry18* BSTScatterTableKernel_HashToEntry_BSBehaviorGraphSwapSingleton(char* apThis, Entry18* apBase, unsigned int auiIndex)
+Entry18* BSTScatterTableKernel_HashToEntry_hkbAnimationBindingWithTriggers(char* apThis, Entry18* apBase, unsigned int auiIndex)
 {
 	return &apBase[auiIndex & (*reinterpret_cast<unsigned int*>(apThis + 4) - 1)];
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BSBehaviorGraphSwapSingleton
+}   // namespace ns_BSTScatterTableKernel_HashToEntry_hkbAnimationBindingWithTriggers
 
 // @f4 0x1416fb0c0
-namespace ns_BSTScatterTableKernel_HashToIndex_BSBehaviorGraphSwapSingleton {
+namespace ns_BSTScatterTableKernel_HashToIndex_hkbAnimationBindingWithTriggers {
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_BSBehaviorGraphSwapSingleton(unsigned int* ring, unsigned int index)
+unsigned int BSTScatterTableKernel_HashToIndex_hkbAnimationBindingWithTriggers(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToIndex_BSBehaviorGraphSwapSingleton
+}   // namespace ns_BSTScatterTableKernel_HashToIndex_hkbAnimationBindingWithTriggers
 
 // @f4 0x1416fb0d0
-namespace ns_BSTSingletonSDM_InitSDM_BSBehaviorGraphSwapSingleton {
-extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_205[];
-extern void* BSTSingletonSDMBase_pinstanceS_329;
-void* CleanupQueue_ctor_BSBehaviorGraphSwapSingleton(void*);
+namespace ns_BSTSingletonSDM_InitSDM_GlobalTransitionDataQueuePolicy {
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_GlobalTransitionDataQueuePolicy[];
+extern void* BSTSingletonSDMBase_pinstanceS_GlobalTransitionDataQueuePolicy;
+void* CleanupQueue_ctor_GlobalTransitionDataQueuePolicy(void*);
 
-void BSTSingletonSDM_InitSDM_BSBehaviorGraphSwapSingleton()
+void BSTSingletonSDM_InitSDM_GlobalTransitionDataQueuePolicy()
 {
-    if (BSTSingletonSDMBase_pinstanceS_329 == 0)
+    if (BSTSingletonSDMBase_pinstanceS_GlobalTransitionDataQueuePolicy == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_329 = CleanupQueue_ctor_BSBehaviorGraphSwapSingleton(BSTSingletonSDMOpStaticBuffer_cBuffer_205);
+        BSTSingletonSDMBase_pinstanceS_GlobalTransitionDataQueuePolicy = CleanupQueue_ctor_GlobalTransitionDataQueuePolicy(BSTSingletonSDMOpStaticBuffer_cBuffer_GlobalTransitionDataQueuePolicy);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_BSBehaviorGraphSwapSingleton
+}   // namespace ns_BSTSingletonSDM_InitSDM_GlobalTransitionDataQueuePolicy
 
 // @f4 0x1416fb140
-namespace ns_BSTSingletonSDMBase_InitSDM_BSBehaviorGraphSwapSingleton {
-extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_205[];
-extern void* BSTSingletonSDMBase_pinstanceS_329;
-void* CleanupQueue_ctor_BSBehaviorGraphSwapSingleton(void*);
+namespace ns_BSTSingletonSDMBase_InitSDM_GlobalTransitionDataQueuePolicy {
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_GlobalTransitionDataQueuePolicy[];
+extern void* BSTSingletonSDMBase_pinstanceS_GlobalTransitionDataQueuePolicy;
+void* CleanupQueue_ctor_GlobalTransitionDataQueuePolicy(void*);
 
-void BSTSingletonSDMBase_InitSDM_BSBehaviorGraphSwapSingleton()
+void BSTSingletonSDMBase_InitSDM_GlobalTransitionDataQueuePolicy()
 {
-    if (BSTSingletonSDMBase_pinstanceS_329 == 0)
+    if (BSTSingletonSDMBase_pinstanceS_GlobalTransitionDataQueuePolicy == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_329 = CleanupQueue_ctor_BSBehaviorGraphSwapSingleton(BSTSingletonSDMOpStaticBuffer_cBuffer_205);
+        BSTSingletonSDMBase_pinstanceS_GlobalTransitionDataQueuePolicy = CleanupQueue_ctor_GlobalTransitionDataQueuePolicy(BSTSingletonSDMOpStaticBuffer_cBuffer_GlobalTransitionDataQueuePolicy);
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_BSBehaviorGraphSwapSingleton
+}   // namespace ns_BSTSingletonSDMBase_InitSDM_GlobalTransitionDataQueuePolicy
 
 // @f4 0x1416fb1b0
-namespace ns_CleanupQueue_ItemCount_BSBehaviorGraphSwapSingleton {
+namespace ns_CleanupQueue_ItemCount_GlobalTransitionDataQueuePolicy {
 // A 128-entry ring buffer.  src: reasoned name
 struct Owner {
     char unknown000[0x680];
@@ -4120,18 +7034,18 @@ struct Owner {
     char unknown_end[0x734];
     int base;
 
-    int CleanupQueue_ItemCount_BSBehaviorGraphSwapSingleton() const;
+    int CleanupQueue_ItemCount_GlobalTransitionDataQueuePolicy() const;
 };
 
 // The base plus the number of entries queued between head and tail.
-int Owner::CleanupQueue_ItemCount_BSBehaviorGraphSwapSingleton() const
+int Owner::CleanupQueue_ItemCount_GlobalTransitionDataQueuePolicy() const
 {
     int h = head;
     int t = tail;
     return base + ((h & 0x7f) >= (t & 0x7f) ? (h & 0x7f) - (t & 0x7f)
                                             : (h & 0x7f) - (t & 0x7f) + 0x80);
 }
-}   // namespace ns_CleanupQueue_ItemCount_BSBehaviorGraphSwapSingleton
+}   // namespace ns_CleanupQueue_ItemCount_GlobalTransitionDataQueuePolicy
 
 // @f4 0x1416fb1e0
 namespace ns_DoNothingProcessPolicy_GlobalTransitionDataQueuePolicy_ItemCount {
@@ -4143,7 +7057,7 @@ int DoNothingProcessPolicy_GlobalTransitionDataQueuePolicy_ItemCount()
 }   // namespace ns_DoNothingProcessPolicy_GlobalTransitionDataQueuePolicy_ItemCount
 
 // @f4 0x1416fb1f0
-namespace ns_QueueWithOverflow_ItemCount_BSBehaviorGraphSwapSingleton {
+namespace ns_QueueWithOverflow_ItemCount_hkRefPtr {
 // A 128-entry ring buffer.  src: reasoned name
 struct Owner {
     char unknown000[0x600];
@@ -4153,44 +7067,44 @@ struct Owner {
     char unknown_end[0x734];
     int base;
 
-    int QueueWithOverflow_ItemCount_BSBehaviorGraphSwapSingleton() const;
+    int QueueWithOverflow_ItemCount_hkRefPtr() const;
 };
 
-int Owner::QueueWithOverflow_ItemCount_BSBehaviorGraphSwapSingleton() const
+int Owner::QueueWithOverflow_ItemCount_hkRefPtr() const
 {
     int h = head;
     int t = tail;
     return base + ((h & 0x7f) >= (t & 0x7f) ? (h & 0x7f) - (t & 0x7f)
                                             : (h & 0x7f) - (t & 0x7f) + 0x80);
 }
-}   // namespace ns_QueueWithOverflow_ItemCount_BSBehaviorGraphSwapSingleton
+}   // namespace ns_QueueWithOverflow_ItemCount_hkRefPtr
 
 // @f4 0x1416fb220
-namespace ns_BSTSingletonSDM_KillSDM_BSBehaviorGraphSwapSingleton {
+namespace ns_BSTSingletonSDM_KillSDM_GlobalTransitionDataQueuePolicy {
 class SharedObjectForShutdown {
 public:
     virtual void Destroy(bool releaseStorage);
 };
-extern SharedObjectForShutdown* BSTSingletonSDMBase_pinstanceS_329;
+extern SharedObjectForShutdown* BSTSingletonSDMBase_pinstanceS_GlobalTransitionDataQueuePolicy;
 
 // src: REASONED; Runs the virtual destructor and clears the static pointer.
-void BSTSingletonSDM_KillSDM_BSBehaviorGraphSwapSingleton() {
-    if (BSTSingletonSDMBase_pinstanceS_329) {
-        BSTSingletonSDMBase_pinstanceS_329->Destroy(false);
-        BSTSingletonSDMBase_pinstanceS_329 = nullptr;
+void BSTSingletonSDM_KillSDM_GlobalTransitionDataQueuePolicy() {
+    if (BSTSingletonSDMBase_pinstanceS_GlobalTransitionDataQueuePolicy) {
+        BSTSingletonSDMBase_pinstanceS_GlobalTransitionDataQueuePolicy->Destroy(false);
+        BSTSingletonSDMBase_pinstanceS_GlobalTransitionDataQueuePolicy = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDM_KillSDM_BSBehaviorGraphSwapSingleton
+}   // namespace ns_BSTSingletonSDM_KillSDM_GlobalTransitionDataQueuePolicy
 
 // @f4 0x1416fb250
-namespace ns_BSTSingletonSDM_KillSDM_BSBehaviorGraphSwapSingleton_2 {
+namespace ns_BSTSingletonSDM_KillSDM_BSBehaviorGraphSwapSingleton {
 // BSBehaviorGraphSwapSingleton: the singleton object (destroyed through its virtual destructor).
 class BSBehaviorGraphSwapSingleton {
 public:
     virtual ~BSBehaviorGraphSwapSingleton();
 };
 
-extern BSBehaviorGraphSwapSingleton* BSTSingletonSDMBase_pinstanceS_100;  // the singleton, constructed in a static buffer
+extern BSBehaviorGraphSwapSingleton* BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<BSBehaviorGraphSwapSingleton,BSTSingletonSDMOpStaticBuffer>
 struct BSBehaviorGraphSwapSingletonSDM {
@@ -4201,39 +7115,39 @@ struct BSBehaviorGraphSwapSingletonSDM {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSBehaviorGraphSwapSingletonSDM::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_100) {
-        BSTSingletonSDMBase_pinstanceS_100->~BSBehaviorGraphSwapSingleton();
-        BSTSingletonSDMBase_pinstanceS_100 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton) {
+        BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton->~BSBehaviorGraphSwapSingleton();
+        BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDM_KillSDM_BSBehaviorGraphSwapSingleton_2
+}   // namespace ns_BSTSingletonSDM_KillSDM_BSBehaviorGraphSwapSingleton
 
 // @f4 0x1416fb280
-namespace ns_BSTSingletonSDMBase_KillSDM_BSBehaviorGraphSwapSingleton {
+namespace ns_BSTSingletonSDMBase_KillSDM_GlobalTransitionDataQueuePolicy {
 struct GlobalService {
     virtual void Destroy(unsigned flags);
 };
 
-extern "C" GlobalService* BSTSingletonSDMBase_pinstanceS_329;
+extern "C" GlobalService* BSTSingletonSDMBase_pinstanceS_GlobalTransitionDataQueuePolicy;
 
-void BSTSingletonSDMBase_KillSDM_BSBehaviorGraphSwapSingleton()
+void BSTSingletonSDMBase_KillSDM_GlobalTransitionDataQueuePolicy()
 {
-    if (BSTSingletonSDMBase_pinstanceS_329) {
-        BSTSingletonSDMBase_pinstanceS_329->Destroy(0);
-        BSTSingletonSDMBase_pinstanceS_329 = 0;
+    if (BSTSingletonSDMBase_pinstanceS_GlobalTransitionDataQueuePolicy) {
+        BSTSingletonSDMBase_pinstanceS_GlobalTransitionDataQueuePolicy->Destroy(0);
+        BSTSingletonSDMBase_pinstanceS_GlobalTransitionDataQueuePolicy = 0;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_BSBehaviorGraphSwapSingleton
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_GlobalTransitionDataQueuePolicy
 
 // @f4 0x1416fb2b0
-namespace ns_BSTSingletonSDMBase_KillSDM_BSBehaviorGraphSwapSingleton_2 {
+namespace ns_BSTSingletonSDMBase_KillSDM_BSBehaviorGraphSwapSingleton {
 // BSBehaviorGraphSwapSingleton: the singleton object (destroyed through its virtual destructor).
 class BSBehaviorGraphSwapSingleton {
 public:
     virtual ~BSBehaviorGraphSwapSingleton();
 };
 
-extern BSBehaviorGraphSwapSingleton* BSTSingletonSDMBase_pinstanceS_100;  // the singleton, constructed in a static buffer
+extern BSBehaviorGraphSwapSingleton* BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSBehaviorGraphSwapSingleton,BSTSingletonSDMOpStaticBuffer<BSBehaviorGraphSwapSingleton>>>
 struct BSBehaviorGraphSwapSingletonSDMBase {
@@ -4244,12 +7158,12 @@ struct BSBehaviorGraphSwapSingletonSDMBase {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSBehaviorGraphSwapSingletonSDMBase::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_100) {
-        BSTSingletonSDMBase_pinstanceS_100->~BSBehaviorGraphSwapSingleton();
-        BSTSingletonSDMBase_pinstanceS_100 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton) {
+        BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton->~BSBehaviorGraphSwapSingleton();
+        BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_BSBehaviorGraphSwapSingleton_2
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_BSBehaviorGraphSwapSingleton
 
 // @f4 0x1416fb300
 namespace ns_BSTArray_BehaviorGraphSwapData_BSTArrayHeapAllocator_MoveItems {
@@ -4268,7 +7182,7 @@ void Anonymous_namespace_BehaviorGraphSwapDataArray::MoveItems(uint32_t destInde
 }   // namespace ns_BSTArray_BehaviorGraphSwapData_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x1416fb330
-namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_BSBehaviorGraphSwapSingleton {
+namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_hkRefPtr {
 // Lock-free ring of 128 pointers: reader reserve and publish cursors, writer publish cursor.  src: reasoned (layout from use; push side 0x140186f80)
 struct LockFreePointerRing {
     void* slots[128];
@@ -4302,7 +7216,7 @@ void* PopPointer(LockFreePointerRing* ring)
     }
     return item;
 }
-}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_BSBehaviorGraphSwapSingleton
+}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_hkRefPtr
 
 // @f4 0x1416fb3e0
 namespace ns_BSTEventSource_BSSubGraphActivationUpdate_Notify {
@@ -4474,10 +7388,10 @@ public:
 };
 typedef hkRefPtr<hkbBehaviorGraph::GlobalTransitionData> TransitionPtr;
 
-extern void *BSTLocklessQueue_PtrMultiProdCons_Next_BSBehaviorGraphSwapSingleton(void *self) throw();
-extern void QueueInternals_ClearItem_Run_hkRefPtr_hkbBehaviorGraph_GlobalTransitionData(TransitionPtr &arItem) throw();
-extern void BSTLocklessQueue_PtrMultiProdCons_Add_hkRefPtr_hkbBehaviorGraph_GlobalTransitionData(void *self, void *apElement) throw();
-extern void BSTObjectArena_ClearFront_BSBehaviorGraphSwapSingleton_2(void *self, bool abFreeMemory) throw();
+extern void *BSTLocklessQueue_PtrMultiProdCons_Next_hkRefPtr(void *self) throw();
+extern void QueueInternals_ClearItem_Run_hkRefPtr(TransitionPtr &arItem) throw();
+extern void BSTLocklessQueue_PtrMultiProdCons_Add_hkRefPtr(void *self, void *apElement) throw();
+extern void BSTObjectArena_ClearFront_hkRefPtr(void *self, bool abFreeMemory) throw();
 
 struct ItemQueueData {
     char m_pad[0x200];
@@ -4485,11 +7399,11 @@ struct ItemQueueData {
     char m_free[0x600];
 
     __forceinline bool Pop(TransitionPtr &arItem) throw() {
-        TransitionPtr *p = static_cast<TransitionPtr *>(BSTLocklessQueue_PtrMultiProdCons_Next_BSBehaviorGraphSwapSingleton(m_items));
+        TransitionPtr *p = static_cast<TransitionPtr *>(BSTLocklessQueue_PtrMultiProdCons_Next_hkRefPtr(m_items));
         if (p) {
             arItem = *p;
-            QueueInternals_ClearItem_Run_hkRefPtr_hkbBehaviorGraph_GlobalTransitionData(*p);
-            BSTLocklessQueue_PtrMultiProdCons_Add_hkRefPtr_hkbBehaviorGraph_GlobalTransitionData(m_free, p);
+            QueueInternals_ClearItem_Run_hkRefPtr(*p);
+            BSTLocklessQueue_PtrMultiProdCons_Add_hkRefPtr(m_free, p);
             return true;
         }
         return false;
@@ -4518,7 +7432,7 @@ bool QueueWithOverflow::Pop(TransitionPtr &arItem) {
         BSAutoLock<BSSpinLock> guard(OverflowLock);
         if (OverflowA.m_size) {
             arItem = *OverflowA.m_pBegin;
-            BSTObjectArena_ClearFront_BSBehaviorGraphSwapSingleton_2(&OverflowA, true);
+            BSTObjectArena_ClearFront_hkRefPtr(&OverflowA, true);
             popped = true;
         }
     }
@@ -4527,19 +7441,19 @@ bool QueueWithOverflow::Pop(TransitionPtr &arItem) {
 }   // namespace ns_QueueWithOverflow_hkRefPtr_hkbBehaviorGraph_GlobalTransitionData_64_Pop
 
 // @f4 0x1416fb910
-namespace ns_CleanupQueue_PostCleanup_BSBehaviorGraphSwapSingleton {
-extern __declspec(thread) volatile int etMemContextS_2;
-void CleanupQueue_GlobalTransitionData_TouchMemoryContext() { etMemContextS_2 = etMemContextS_2; }
-}   // namespace ns_CleanupQueue_PostCleanup_BSBehaviorGraphSwapSingleton
+namespace ns_CleanupQueue_PostCleanup_GlobalTransitionDataQueuePolicy {
+extern __declspec(thread) volatile int etMemContextS;
+void CleanupQueue_GlobalTransitionData_TouchMemoryContext() { etMemContextS = etMemContextS; }
+}   // namespace ns_CleanupQueue_PostCleanup_GlobalTransitionDataQueuePolicy
 
 // @f4 0x1416fb930
-namespace ns_CleanupQueue_ProcessNextItem_BSBehaviorGraphSwapSingleton {
+namespace ns_CleanupQueue_ProcessNextItem_GlobalTransitionDataQueuePolicy {
 // Always false (a trivial override).
-bool CleanupQueue_ProcessNextItem_BSBehaviorGraphSwapSingleton()
+bool CleanupQueue_ProcessNextItem_GlobalTransitionDataQueuePolicy()
 {
     return false;
 }
-}   // namespace ns_CleanupQueue_ProcessNextItem_BSBehaviorGraphSwapSingleton
+}   // namespace ns_CleanupQueue_ProcessNextItem_GlobalTransitionDataQueuePolicy
 
 // @f4 0x1416fb940
 namespace ns_DoNothingProcessPolicy_GlobalTransitionDataQueuePolicy_ProcessNow {
@@ -4586,9 +7500,9 @@ public:
 };
 
 // An hkRefPtr<T> (one reference-counted Havok object pointer).  src: reasoned
-struct hkRefPtr_1416fb940 {
+struct LocalHkRefPtr {
     // Takes the new reference, drops the old one.
-    __forceinline hkRefPtr_1416fb940& operator=(const hkRefPtr_1416fb940& other)
+    __forceinline LocalHkRefPtr& operator=(const LocalHkRefPtr& other)
     {
         if (other.object)
             other.object->addReference();
@@ -4601,7 +7515,7 @@ struct hkRefPtr_1416fb940 {
 };
 
 // src: reasoned name (copy callback: assigns source to destination and reports success; the context is unused)
-int AssignHavokReference(void* context, const hkRefPtr_1416fb940& source, hkRefPtr_1416fb940& destination)
+int AssignHavokReference(void* context, const LocalHkRefPtr& source, LocalHkRefPtr& destination)
 {
     destination = source;
     return 0;
@@ -4609,13 +7523,13 @@ int AssignHavokReference(void* context, const hkRefPtr_1416fb940& source, hkRefP
 }   // namespace ns_DoNothingProcessPolicy_GlobalTransitionDataQueuePolicy_ProcessNow
 
 // @f4 0x1416fbd00
-namespace ns_CleanupQueue_QueueSize_BSBehaviorGraphSwapSingleton {
+namespace ns_CleanupQueue_QueueSize_GlobalTransitionDataQueuePolicy {
 // src: reasoned - constant getter
-int CleanupQueue_QueueSize_BSBehaviorGraphSwapSingleton()
+int CleanupQueue_QueueSize_GlobalTransitionDataQueuePolicy()
 {
     return 0x40;
 }
-}   // namespace ns_CleanupQueue_QueueSize_BSBehaviorGraphSwapSingleton
+}   // namespace ns_CleanupQueue_QueueSize_GlobalTransitionDataQueuePolicy
 
 // @f4 0x1416fbd10
 namespace ns_DoNothingProcessPolicy_GlobalTransitionDataQueuePolicy_QueueSize {
@@ -4763,7 +7677,7 @@ void BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_RemoveHeadPage(Obje
 }   // namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_RemoveHeadPage
 
 // @f4 0x1416fbe60
-namespace ns_BSTObjectArena_RemoveHeadPage_BSBehaviorGraphSwapSingleton {
+namespace ns_BSTObjectArena_RemoveHeadPage_BShkbAnimationGraph_32 {
 struct QueueNode
 {
 	uint8_t unk00[0x100];
@@ -4784,7 +7698,7 @@ struct NodeQueue
 void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
 
 // Removes the head node; frees it, or keeps it on the free list for reuse.
-void BSTObjectArena_RemoveHeadPage_BSBehaviorGraphSwapSingleton(NodeQueue* queue, bool release)
+void BSTObjectArena_RemoveHeadPage_BShkbAnimationGraph_32(NodeQueue* queue, bool release)
 {
 	QueueNode* node = queue->head;
 	QueueNode* next = node->next;
@@ -4812,10 +7726,10 @@ void BSTObjectArena_RemoveHeadPage_BSBehaviorGraphSwapSingleton(NodeQueue* queue
 		queue->freeList = reused;
 	}
 }
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_BSBehaviorGraphSwapSingleton
+}   // namespace ns_BSTObjectArena_RemoveHeadPage_BShkbAnimationGraph_32
 
 // @f4 0x1416fbee0
-namespace ns_BSTObjectArena_RemoveHeadPage_BSBehaviorGraphSwapSingleton_2 {
+namespace ns_BSTObjectArena_RemoveHeadPage_hkRefPtr {
 struct QueuePage2048 {
     void* entries[256];
     QueuePage2048* next;
@@ -4856,7 +7770,7 @@ void DiscardFrontQueuePage2048(PagedPointerQueue2048* queue, bool releaseMemory)
         queue->recycled = recycledPage;
     }
 }
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_BSBehaviorGraphSwapSingleton_2
+}   // namespace ns_BSTObjectArena_RemoveHeadPage_hkRefPtr
 
 // @f4 0x1416fbf60
 namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_Reserve {
@@ -4960,3 +7874,1134 @@ void** BSTObjectArena_BShkbAnimationGraph_BSTObjectArenaScrapAlloc_32_Reserve(Bl
     return slot;
 }
 }   // namespace ns_BSTObjectArena_BShkbAnimationGraph_BSTObjectArenaScrapAlloc_32_Reserve
+
+// @f4 0x1416fc080
+namespace ns_BSTObjectArena_Reserve_hkRefPtr {
+struct Pool;
+
+extern "C" void* BSTObjectArenaHeapAlloc_Allocate(Pool* pool, unsigned int size);
+
+struct Block
+{
+    unsigned char data[0x800];
+    Block* next;
+};
+
+struct Pool
+{
+    unsigned char pad_0[0x8];
+    Block** tail;
+    Block* current;
+    Block* recycled;
+    unsigned char* cursor;
+    Block* first;
+    unsigned int allocCount;
+};
+
+// src: reasoned name
+void* PoolAlloc(Pool* pool)
+{
+    Block* block = pool->current;
+    if (block == 0 || pool->cursor == block->data + 0x800)
+    {
+        Block* fresh = pool->recycled;
+        if (fresh != 0)
+        {
+            pool->recycled = fresh->next;
+        }
+        else
+        {
+            fresh = (Block*)BSTObjectArenaHeapAlloc_Allocate(pool, 0x808);
+        }
+        if (fresh != 0)
+        {
+            Block** link = &fresh->next;
+            *link = 0;
+            Block** oldTail = pool->tail;
+            *oldTail = fresh;
+            pool->tail = link;
+        }
+        pool->current = fresh;
+        pool->cursor = fresh->data;
+        if (pool->first == 0)
+        {
+            pool->first = fresh;
+        }
+    }
+    unsigned char* result = pool->cursor;
+    ++pool->allocCount;
+    pool->cursor = result + 0x8;
+    return result;
+}
+}   // namespace ns_BSTObjectArena_Reserve_hkRefPtr
+
+// @f4 0x1416fc110
+namespace ns_QueueInternals_ClearItem_Run_hkRefPtr {
+struct SharedObject {
+    void (**vtable)(SharedObject*);
+    union {
+        long bits;
+        struct {
+            unsigned short count;
+            unsigned short owners;
+        };
+    };
+};
+
+// Drops one owner from the object held in the slot, frees it through its vtable when the last owner
+// goes, then clears the slot.
+void QueueInternals_ClearItem_Run_hkRefPtr(SharedObject** slot)
+{
+    SharedObject* previous = *slot;
+    if (previous && previous->owners) {
+        long old;
+        long updated;
+        do {
+            old = previous->bits;
+            updated = (((old - 1) ^ old) & 0xFFFF) ^ old;
+        } while (_InterlockedCompareExchange(&previous->bits, updated, old) != old);
+        if ((unsigned short)updated == 0)
+            previous->vtable[3](previous);
+    }
+    *slot = nullptr;
+}
+}   // namespace ns_QueueInternals_ClearItem_Run_hkRefPtr
+
+// @f4 0x1416fc1e0
+namespace ns_hkArrayBase_short_append {
+// _append: appends a run of 16-bit elements to a Havok array (the SDK's hkArrayBase::_append): the array grows
+// first when the new size passes its capacity (to the larger of the new size and twice the capacity, through
+// hkArrayUtil::_reserve, hkArrayUtil_reserve), then the elements are copied in and the size grows. Written after the Havok
+// 2014.1.0 SDK headers (hkArray.h/.inl, hkArrayUtil.h/.inl, hkBaseTypes.h), whose HK_FORCE_INLINE is __forceinline
+// on this compiler; private stand-ins of those classes until include/ has them. The element type is 16-bit plain
+// data; which one cannot be told from this code.
+
+typedef unsigned short hkUint16;   // src: Havok 2014.1.0 SDK, Common/Base/Types/hkBaseTypes.h
+
+// src: Havok 2014.1.0 SDK, Common/Base/Types/hkBaseTypes.h
+enum hkResultEnum
+{
+    HK_SUCCESS = 0,
+    HK_FAILURE = 1
+};
+
+struct hkResult
+{
+    __forceinline hkResult() {}
+    __forceinline hkResult(hkResultEnum b) { m_enum = b; }
+
+    hkResultEnum m_enum;
+};
+
+class hkMemoryAllocator;
+
+// The SDK's type traits, as far as this plain-data element needs them.
+namespace hkTrait
+{
+    struct TypeIsPod {};
+
+    template <typename T>
+    struct IsPodType
+    {
+        typedef TypeIsPod type;
+    };
+}
+
+// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArrayUtil.h and .inl
+struct hkArrayUtil
+{
+    template <typename T>
+    static __forceinline void constructWithArray(T* t, int n, const T* tcopy, hkTrait::TypeIsPod)
+    {
+        for (int i = 0; i < n; ++i)
+        {
+            t[i] = tcopy[i];
+        }
+    }
+
+    static hkResult hkArrayUtil_reserve(hkMemoryAllocator& a, void* array, int reqElem, int sizeElem);   // hkArrayUtil::_reserve
+};
+
+// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArray.h and .inl
+template <typename T>
+class hkArrayBase
+{
+public:
+    enum
+    {
+        CAPACITY_MASK = int(0x3FFFFFFF),
+        DONT_DEALLOCATE_FLAG = int(0x80000000)
+    };
+
+    __forceinline int getCapacity() const { return (m_capacityAndFlags & static_cast<int>(CAPACITY_MASK)); }
+
+    __forceinline hkResult _reserve(hkMemoryAllocator& alloc, int n)
+    {
+        const int capacity = getCapacity();
+        if (capacity < n)
+        {
+            int cap2 = 2 * capacity;
+            int newSize = (n < cap2) ? cap2 : n;
+            return hkArrayUtil::hkArrayUtil_reserve(alloc, this, newSize, sizeof(T));
+        }
+
+        return HK_SUCCESS;
+    }
+
+    // The SDK's _append.
+    void _append(hkMemoryAllocator& alloc, const T* a, int numtoinsert);
+
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+template <typename T>
+void hkArrayBase<T>::_append(hkMemoryAllocator& alloc, const T* a, int numtoinsert)
+{
+    const int newsize = m_size + numtoinsert;
+    if (newsize > getCapacity())
+    {
+        _reserve(alloc, newsize);
+    }
+    hkArrayUtil::constructWithArray(m_data + m_size, numtoinsert, a, typename hkTrait::IsPodType<T>::type());
+    m_size = newsize;
+}
+
+template void hkArrayBase<hkUint16>::_append(hkMemoryAllocator& alloc, const hkUint16* a, int numtoinsert);
+}   // namespace ns_hkArrayBase_short_append
+
+// @f4 0x1416fc280
+namespace ns_hkArrayBase_hkbBehaviorGraph_StateMachineInfo_clearAndDeallocate {
+// Havok's heap allocator interface.  src: modding community (Buffout 4 PDB)
+class hkMemoryAllocator {
+public:
+    // Slot order: src: reasoned (bufFree is slot 4)
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* block, int numBytes);
+    virtual void* bufAlloc(int& numBytes);
+    virtual void bufFree(void* buffer, int numBytes);
+};
+
+// src: RTTI (class key)
+class hkbBehaviorGraph {
+public:
+    // class key unknown (no RTTI)
+    struct StateMachineInfo {
+        uint8_t data[0x30];  // src: reasoned (the size the code uses)
+    };
+};
+
+// The storage of Havok's dynamic array.  src: modding community (Buffout 4 PDB)
+template <class T>
+class hkArrayBase {
+public:
+    enum { CAPACITY_MASK = 0x3FFFFFFF, DONT_DEALLOCATE_FLAG = 0x80000000 };
+
+    void _clearAndDeallocate(hkMemoryAllocator& allocator);
+
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+// Empties the array and frees its heap block (unless it does not own it).  src: modding community (Buffout 4 PDB)
+template <>
+void hkArrayBase<hkbBehaviorGraph::StateMachineInfo>::_clearAndDeallocate(hkMemoryAllocator& allocator)
+{
+    m_size = 0;
+    if (m_capacityAndFlags >= 0) {
+        allocator.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * static_cast<int>(sizeof(hkbBehaviorGraph::StateMachineInfo)));
+    }
+    m_data = 0;
+    m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
+}
+}   // namespace ns_hkArrayBase_hkbBehaviorGraph_StateMachineInfo_clearAndDeallocate
+
+// @f4 0x1416fc350
+namespace ns_hkArrayBase_short_reserve {
+// Moves the elements of the container into a new block.  src: reasoned name
+extern "C" void hkArrayUtil_reserve(void* container, void* source, void* table, int32_t count,
+                              int32_t elementSize);
+
+// The table whose capacity word is at 0x0c.  src: reasoned name
+struct Table {
+    uint8_t pad000[0x0c];
+    uint32_t capacityFlags;  // 0x0c
+};
+
+// The container being grown: its element count is the first word.  src: reasoned name
+struct Container {
+    uint32_t count;  // 0x00
+};
+
+// Appends one element, doubling the table capacity when it is too small.  src: reasoned name
+Container* hkArrayBase_short_reserve(Table* table, Container* container, void* source, int32_t count)
+{
+    int32_t capacity = (int32_t)(table->capacityFlags & 0x3fffffff);
+    if (capacity < count) {
+        int32_t grown = capacity + capacity;
+        if (count < grown)
+            count = grown;
+
+        hkArrayUtil_reserve(container, source, table, count, 2);
+        return container;
+    }
+
+    container->count = 0;
+    return container;
+}
+}   // namespace ns_hkArrayBase_short_reserve
+
+// @f4 0x1416fc3a0
+namespace ns_hkArrayBase_int_reserveExactly {
+uint64_t hkArrayUtil_reserve(uint64_t, uint64_t, uint64_t, uint64_t, uint32_t);
+
+uint64_t hkArrayBase_int_reserveExactly(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+{
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0xc);
+    if (!(static_cast<int32_t>((value1 & 0x3fffffff)) >= static_cast<int32_t>(static_cast<uint32_t>(arg4)))) {
+        hkArrayUtil_reserve(arg2, arg3, arg1, arg4, 4);
+        return arg2;
+    }
+    *reinterpret_cast<uint32_t*>(arg2) = 0;
+    return arg2;
+}
+}   // namespace ns_hkArrayBase_int_reserveExactly
+
+// @f4 0x1416fc440
+namespace ns_BSTObjectArena_BShkbAnimationGraph_BSTObjectArenaScrapAlloc_32_begin {
+struct Cursor {
+    char* position;
+    void* owner;
+
+    Cursor() {}
+    Cursor(char* positionValue, void* ownerValue) : position(positionValue), owner(ownerValue) {}
+};
+
+struct Container {
+    char pad_00[8];
+    void* field_08;
+    char pad_10[8];
+    char* field_18;
+    char pad_20[8];
+    char* field_28;
+    char* field_30;
+};
+
+inline Cursor EmptyCursor(Container* container)
+{
+    char* begin = container->field_28;
+    if (container->field_18 != 0) {
+        char* limit = container->field_18 + 0x100;
+        if (begin >= limit) {
+            char* target = *reinterpret_cast<char**>(limit);
+            if (target != 0) {
+                begin = target;
+            }
+        }
+    }
+    return Cursor(begin, 0);
+}
+
+inline Cursor FilledCursor(Container* container)
+{
+    void* owner = container->field_08;
+    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+}
+
+// Builds a cursor from the container's two position fields and stores it in the result.
+Cursor* BSTObjectArena_BShkbAnimationGraph_BSTObjectArenaScrapAlloc_32_begin(Container* container, Cursor* result)
+{
+    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    return result;
+}
+}   // namespace ns_BSTObjectArena_BShkbAnimationGraph_BSTObjectArenaScrapAlloc_32_begin
+
+// @f4 0x1416fc4e0
+namespace ns_hkArray_clearAndDeallocate_StateMachineInfo {
+// src: Havok SDK (hkMemoryAllocator virtual order)
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* p, int numBytes);
+    virtual void* bufAlloc(int& reqNumBytesInOut);
+    virtual void bufFree(void* p, int numBytes);           // 0x20
+};
+
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;     // hkContainerHeapAllocator::s_alloc
+
+struct Element
+{
+    char data[0x30];
+};
+
+// src: Havok SDK (hkArray layout and flags)
+template <class T>
+class hkArray
+{
+public:
+    enum
+    {
+        CAPACITY_MASK = 0x3FFFFFFF,
+        DONT_DEALLOCATE_FLAG = 0x80000000
+    };
+
+    void clearAndDeallocate()
+    {
+        m_size = 0;
+        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
+        {
+            hkMemoryAllocator& allocator = hkContainerHeapAllocator_s_alloc;
+            allocator.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(T));
+        }
+        m_data = 0;
+        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
+    }
+
+    T* m_data;                  // 0x00
+    int m_size;                 // 0x08
+    int m_capacityAndFlags;     // 0x0C
+};
+
+void hkArray_clearAndDeallocate_hkbBehaviorGraph(hkArray<Element>* array)
+{
+    array->clearAndDeallocate();
+}
+}   // namespace ns_hkArray_clearAndDeallocate_StateMachineInfo
+
+// @f4 0x1416fc620
+namespace ns_hkbSymbolIdMap_getExternal {
+int hkbSymbolIdMap_getExternal(int64_t argument1,int argument2)
+{
+  if (argument2 < 0) {
+    return argument2;
+  }
+  return *(int *)(*(int64_t *)(argument1 + 0x10) + (int64_t)argument2 * 4);
+}
+}   // namespace ns_hkbSymbolIdMap_getExternal
+
+// @f4 0x1416fc640
+namespace ns_hkbBehaviorGraph_getExternalEventId {
+class Target
+{
+public:
+    virtual void unknown000();
+    virtual void unknown008();
+    virtual void unknown010();
+    virtual void unknown018();
+    virtual uint32_t unknown020(uint32_t value);
+};
+
+class Object
+{
+public:
+    uint8_t unknown000[0xf0];
+    Target* target;
+};
+
+uint32_t hkbBehaviorGraph_getExternalEventId(Object* object, uint32_t value)
+{
+    Target* target = object->target;
+    if (target == NULL)
+        return value;
+    return target->unknown020(value);
+}
+}   // namespace ns_hkbBehaviorGraph_getExternalEventId
+
+// @f4 0x1416fc660
+namespace ns_hkbSymbolIdMap_getInternal {
+int64_t hkMapBase_getWithDefault_uint64(void* self, int64_t index, int64_t count);
+
+int hkbSymbolIdMap_getInternal(void* self, int index, int64_t count)
+{
+    if (index < 0)
+        return index;
+
+    return (int)hkMapBase_getWithDefault_uint64((char*)self + 0x20, index, -1);
+}
+}   // namespace ns_hkbSymbolIdMap_getInternal
+
+// @f4 0x1416fc680
+namespace ns_hkbBehaviorGraph_getInternalEventId {
+struct Node
+{
+    virtual void unknown000();
+    virtual void unknown008();
+    virtual void unknown010();
+    virtual void unknown018();
+    virtual void unknown020();
+    virtual uint32_t unknown028();
+};
+
+struct Object
+{
+    uint8_t unknown000[0xf0];
+    Node* node;
+};
+
+uint32_t hkbBehaviorGraph_getInternalEventId(Object* object, uint32_t value)
+{
+    Node* node = object->node;
+    if (node == NULL)
+        return value;
+    return node->unknown028();
+}
+}   // namespace ns_hkbBehaviorGraph_getInternalEventId
+
+// @f4 0x1416fc6a0
+namespace ns_hkPointerMap_int_short_hkContainerHeapAllocator_getIterator {
+struct Entry
+{
+    uint64_t value;
+    uint8_t unknown008[0x8];
+};
+
+struct Container
+{
+    Entry* entries;
+    uint8_t unknown008[0x4];
+    int32_t count;
+};
+
+int64_t hkPointerMap_int_short_hkContainerHeapAllocator_getIterator(Container* object)
+{
+    int64_t count = object->count;
+    int32_t index = 0;
+    int64_t i = 0;
+    if (count >= 0)
+    {
+        Entry* entry = object->entries;
+        do
+        {
+            if (entry->value != -1)
+                break;
+            ++i;
+            ++index;
+            ++entry;
+        } while (i <= count);
+    }
+    return index;
+}
+}   // namespace ns_hkPointerMap_int_short_hkContainerHeapAllocator_getIterator
+
+// @f4 0x1416fc6d0
+namespace ns_hkPointerMap_int_short_hkContainerHeapAllocator_getKey {
+uint32_t hkPointerMap_int_short_hkContainerHeapAllocator_getKey(uint64_t arg1, uint64_t arg2)
+{
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + ((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(arg2)))) + static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(arg2))))) * 8));
+    return value2;
+}
+}   // namespace ns_hkPointerMap_int_short_hkContainerHeapAllocator_getKey
+
+// @f4 0x1416fc6e0
+namespace ns_hkPointerMap_int_short_hkContainerHeapAllocator_getNext {
+struct Entry
+{
+    uint64_t value;
+    uint8_t unknown008[0x8];
+};
+
+struct Container
+{
+    Entry* entries;
+    uint8_t unknown008[0x4];
+    int32_t count;
+};
+
+int64_t hkPointerMap_int_short_hkContainerHeapAllocator_getNext(Container* object, int32_t startIndex)
+{
+    int64_t count = object->count;
+    int32_t nextIndex = startIndex + 1;
+    int64_t index = nextIndex;
+    if (index <= count)
+    {
+        Entry* entry = object->entries + index;
+        do
+        {
+            if (entry->value != -1)
+                break;
+            ++index;
+            ++nextIndex;
+            ++entry;
+        } while (index <= count);
+    }
+    return nextIndex;
+}
+}   // namespace ns_hkPointerMap_int_short_hkContainerHeapAllocator_getNext
+
+// @f4 0x1416fc720
+namespace ns_hkbStateMachine_getNumStates {
+struct Obj {
+    char m_pad[0xd8];
+    int m_value;
+};
+
+int hkbStateMachine_getNumStates(Obj* self) { return self->m_value; }
+}   // namespace ns_hkbStateMachine_getNumStates
+
+// @f4 0x1416fc730
+namespace ns_hkbBehaviorGraph_getRootGenerator {
+struct Obj {
+    char m_pad_0x0[0xc0];
+    void* m_value;
+};
+
+void* hkbBehaviorGraph_getRootGenerator(Obj* self) { return self->m_value; }
+}   // namespace ns_hkbBehaviorGraph_getRootGenerator
+
+// @f4 0x1416fc740
+namespace ns_hkArrayBase_hkbStateMachine_StateInfo_getSize {
+struct UnknownRecord
+{
+    int unk00;
+    int unk04;
+    int unk08;
+};
+int hkArrayBase_hkbStateMachine_StateInfo_getSize(const UnknownRecord* record)
+{
+    return record->unk08;
+}
+}   // namespace ns_hkArrayBase_hkbStateMachine_StateInfo_getSize
+
+// @f4 0x1416fc750
+namespace ns_hkArrayBase_hkbStateMachine_ActiveTransitionInfo_getSize {
+struct UnknownRecord
+{
+    int unk00;
+    int unk04;
+    int unk08;
+};
+int hkArrayBase_hkbStateMachine_ActiveTransitionInfo_getSize(const UnknownRecord* record)
+{
+    return record->unk08;
+}
+}   // namespace ns_hkArrayBase_hkbStateMachine_ActiveTransitionInfo_getSize
+
+// @f4 0x1416fc760
+namespace ns_hkArrayBase_hkbBehaviorGraph_StateMachineInfo_getSize {
+struct UnknownRecord
+{
+    int unk00;
+    int unk04;
+    int unk08;
+};
+int hkArrayBase_hkbBehaviorGraph_StateMachineInfo_getSize(const UnknownRecord* record)
+{
+    return record->unk08;
+}
+}   // namespace ns_hkArrayBase_hkbBehaviorGraph_StateMachineInfo_getSize
+
+// @f4 0x1416fc770
+namespace ns_hkbStateMachine_StateInfo_getStateId {
+struct UnknownRecord
+{
+    int unk00;
+    int unk04;
+    int unk08;
+    int unk0c;
+    int unk10;
+    int unk14;
+    int unk18;
+    int unk1c;
+    int unk20;
+    int unk24;
+    int unk28;
+    int unk2c;
+    int unk30;
+    int unk34;
+    int unk38;
+    int unk3c;
+    int unk40;
+    int unk44;
+    int unk48;
+    int unk4c;
+    int unk50;
+    int unk54;
+    int unk58;
+    int unk5c;
+    int unk60;
+    int unk64;
+    int unk68;
+};
+int hkbStateMachine_StateInfo_getStateId(const UnknownRecord* record)
+{
+    return record->unk68;
+}
+}   // namespace ns_hkbStateMachine_StateInfo_getStateId
+
+// @f4 0x1416fc780
+namespace ns_hkbStateMachine_getStateInfoByIndex {
+// Forward declarations for Havok Behavior types (not in shared headers yet) // src: PDB 1.10.155
+
+struct hkbStateMachine__StateInfo; // src: PDB 1.10.155
+
+struct hkArrayPtr_StateInfo // src: PDB 1.10.155
+{
+    hkbStateMachine__StateInfo **m_data;
+};
+
+struct hkbStateMachine // src: PDB 1.10.155
+{
+    char _pad[0xd0];
+    const hkbStateMachine__StateInfo **m_states;
+};
+
+/* hkbStateMachine::getStateInfoByIndex // src: PDB 1.10.155 */
+const hkbStateMachine__StateInfo *hkbStateMachine_getStateInfoByIndex(hkbStateMachine *pThis, int stateIndex)
+{
+    return pThis->m_states[stateIndex];
+}
+}   // namespace ns_hkbStateMachine_getStateInfoByIndex
+
+// @f4 0x1416fc790
+namespace ns_hkPointerMap_int_short_hkContainerHeapAllocator_getValue {
+// Reads the 16-bit value at offset 8 of entry `index` in the table the object points to.
+uint16_t hkPointerMap_int_short_hkContainerHeapAllocator_getValue(uint8_t** owner, int index) {
+    return *(uint16_t*)(*owner + (int64_t)index * 16 + 8);
+}
+}   // namespace ns_hkPointerMap_int_short_hkContainerHeapAllocator_getValue
+
+// @f4 0x1416fc7a0
+namespace ns_hkbBehaviorGraph_getVariableIdMap {
+struct Obj {
+    char m_pad_0x0[0x100];
+    void* m_value;
+};
+
+void* hkbBehaviorGraph_getVariableIdMap(Obj* self) { return self->m_value; }
+}   // namespace ns_hkbBehaviorGraph_getVariableIdMap
+
+// @f4 0x1416fc7b0
+namespace ns_hkPointerMap_getWithDefault_hkArray {
+// hkPointerMap_getWithDefault_hkArray: 8 bytes.
+// src: disasm analysis - sign-extend and tail call (member function, second param)
+struct SomeClass {
+    void hkMapBase_getWithDefault_uint64(int64_t);
+    void hkPointerMap_getWithDefault_hkArray(int32_t val);
+};
+
+void SomeClass::hkPointerMap_getWithDefault_hkArray(int32_t val)
+{
+    this->hkMapBase_getWithDefault_uint64(static_cast<int64_t>(val));
+}
+}   // namespace ns_hkPointerMap_getWithDefault_hkArray
+
+// @f4 0x1416fc7c0
+namespace ns_hkPointerMap_hkbStateMachine_int_hkContainerHeapAllocator_getWithDefault {
+__int64 hkMapBase_getWithDefault_uint64(void* table, unsigned __int64 key, __int64 defaultValue);
+
+// hkPointerMap_hkbStateMachine_int_hkContainerHeapAllocator_getWithDefault: widens the default value to 64 bits and forwards to the lookup.
+__int64 hkPointerMap_hkbStateMachine_int_hkContainerHeapAllocator_getWithDefault(void* table, unsigned __int64 key, int defaultValue)
+{
+    return hkMapBase_getWithDefault_uint64(table, key, defaultValue);
+}
+}   // namespace ns_hkPointerMap_hkbStateMachine_int_hkContainerHeapAllocator_getWithDefault
+
+// @f4 0x1416fc7d0
+namespace ns_hkPointerMap_insert_ushort {
+extern char hkContainerHeapAllocator_s_alloc[];
+void hkMapBase_insert_uint64(unsigned __int64, void*, unsigned int, unsigned __int64);
+
+void hkPointerMap_insert_ushort(unsigned __int64 auiArg0, unsigned short auiArg1, unsigned __int64 auiArg2)
+{
+	hkMapBase_insert_uint64(auiArg0, hkContainerHeapAllocator_s_alloc, (unsigned short)auiArg1, auiArg2);
+}
+}   // namespace ns_hkPointerMap_insert_ushort
+
+// @f4 0x1416fc7f0
+namespace ns_hkPointerMap_int_short_hkContainerHeapAllocator_insert {
+extern char hkContainerHeapAllocator_s_alloc[];
+void hkMapBase_insert_uint64(unsigned __int64, void*, unsigned __int64, unsigned __int64);
+
+void hkPointerMap_int_short_hkContainerHeapAllocator_insert(unsigned __int64 auiArg0, unsigned int auiArg1, unsigned short auiArg2)
+{
+	hkMapBase_insert_uint64(auiArg0, hkContainerHeapAllocator_s_alloc, (int)((unsigned int)auiArg1), (short)((unsigned short)auiArg2));
+}
+}   // namespace ns_hkPointerMap_int_short_hkContainerHeapAllocator_insert
+
+// @f4 0x1416fc810
+namespace ns_hkPointerMap_insert_int {
+extern char hkContainerHeapAllocator_s_alloc[];
+void hkMapBase_insert_uint64(unsigned __int64, void*, unsigned __int64, unsigned __int64);
+
+void hkPointerMap_insert_int(unsigned __int64 auiArg0, unsigned int auiArg1, unsigned __int64 auiArg2)
+{
+	hkMapBase_insert_uint64(auiArg0, hkContainerHeapAllocator_s_alloc, (int)((unsigned int)auiArg1), auiArg2);
+}
+}   // namespace ns_hkPointerMap_insert_int
+
+// @f4 0x1416fc830
+namespace ns_hkPointerMap_hkbStateMachine_int_hkContainerHeapAllocator_insert {
+extern char hkContainerHeapAllocator_s_alloc[];
+void hkMapBase_insert_uint64(unsigned __int64, void*, unsigned __int64, unsigned __int64);
+
+void hkPointerMap_hkbStateMachine_int_hkContainerHeapAllocator_insert(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned int auiArg2)
+{
+	hkMapBase_insert_uint64(auiArg0, hkContainerHeapAllocator_s_alloc, auiArg1, (int)((unsigned int)auiArg2));
+}
+}   // namespace ns_hkPointerMap_hkbStateMachine_int_hkContainerHeapAllocator_insert
+
+// @f4 0x1416fc850
+namespace ns_hkbStateMachine_isInTransition {
+struct Record
+{
+    unsigned __int64 unk00;
+    unsigned __int64 unk08;
+    unsigned __int64 unk10;
+    unsigned __int64 unk18;
+    unsigned __int64 unk20;
+    unsigned __int64 unk28;
+    unsigned __int64 unk30;
+    unsigned __int64 unk38;
+    unsigned __int64 unk40;
+    unsigned __int64 unk48;
+    unsigned __int64 unk50;
+    unsigned __int64 unk58;
+    unsigned __int64 unk60;
+    unsigned __int64 unk68;
+    unsigned __int64 unk70;
+    unsigned __int64 unk78;
+    unsigned __int64 unk80;
+    unsigned __int64 unk88;
+    unsigned __int64 unk90;
+    unsigned __int64 unk98;
+    unsigned __int64 unka0;
+    unsigned __int64 unka8;
+    unsigned __int64 unkb0;
+    unsigned __int64 unkb8;
+    unsigned __int64 unkc0;
+    unsigned __int64 unkc8;
+    unsigned __int64 unkd0;
+    unsigned __int64 unkd8;
+    unsigned __int64 unke0;
+    unsigned __int64 unke8;
+    unsigned __int64 unkf0;
+    int value;
+};
+unsigned int hkbStateMachine_isInTransition(const Record* record)
+{
+    return record->value > 0;
+}
+}   // namespace ns_hkbStateMachine_isInTransition
+
+// @f4 0x1416fc860
+namespace ns_hkPointerMap_int_short_hkContainerHeapAllocator_isValid {
+uint64_t hkPointerMap_int_short_hkContainerHeapAllocator_isValid(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+{
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0xc);
+    *reinterpret_cast<uint8_t*>(arg2) = static_cast<uint8_t>(static_cast<int32_t>(static_cast<uint32_t>(arg3)) <= static_cast<int32_t>(value1));
+    return arg2;
+}
+}   // namespace ns_hkPointerMap_int_short_hkContainerHeapAllocator_isValid
+
+// @f4 0x1416fc870
+namespace ns_hkArray_pushBack_StateMachineInfo {
+struct SixQwordEntry
+{
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+};
+
+struct SixQwordEntryArray
+{
+    SixQwordEntry* data;
+    int32_t size;
+    uint32_t capacityBits;
+};
+
+extern uint8_t hkContainerHeapAllocator_s_alloc;
+
+void hkArrayUtil_reserveMore(void* lock, void* owner, int size);
+
+void hkArray_pushBack_StateMachineInfo(SixQwordEntryArray* array, const SixQwordEntry* entry)
+{
+    if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
+        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x30);
+
+    SixQwordEntry* slot = array->data + array->size;
+    if (slot != 0)
+        *slot = *entry;
+
+    array->size++;
+}
+}   // namespace ns_hkArray_pushBack_StateMachineInfo
+
+// @f4 0x1416fc8f0
+namespace ns_hkArray_int_hkContainerHeapAllocator_reserveExactly {
+// Havok's heap allocator interface.  src: modding community (Buffout 4 PDB)
+class hkMemoryAllocator;
+
+// Success or failure.  src: modding community (Buffout 4 PDB)
+enum hkResultEnum {
+    HK_SUCCESS = 0,
+    HK_FAILURE = 1
+};
+
+// src: modding community (Buffout 4 PDB)
+struct hkResult {
+    hkResult(hkResultEnum value) : m_enum(value) {}
+
+    hkResultEnum m_enum;
+};
+
+// Havok's untyped array growth.  src: modding community (Buffout 4 PDB)
+struct hkArrayUtil {
+    // hkArrayUtil::_reserve  // src: modding community (Buffout 4 PDB)
+    static hkResult hkArrayUtil_reserve(hkMemoryAllocator& allocator, void* array, int requestedCapacity, int elementSize);
+    // hkArrayUtil::_reserveMore  // src: modding community (Buffout 4 PDB)
+    static void hkArrayUtil_reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
+};
+
+// The storage of Havok's dynamic array.  src: modding community (Buffout 4 PDB)
+template <class T>
+class hkArrayBase {
+public:
+    enum { CAPACITY_MASK = 0x3FFFFFFF };
+
+    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
+
+    hkResult _reserve(hkMemoryAllocator& allocator, int n);
+    T& _expandOne(hkMemoryAllocator& allocator);
+
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+// hkContainerHeapAllocator::s_alloc  // src: reasoned (the allocator Havok containers use)
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
+
+// The allocator Havok containers use.  src: modding community (Buffout 4 PDB)
+struct hkContainerHeapAllocator {
+    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
+};
+
+// Havok's dynamic array.  src: modding community (Buffout 4 PDB)
+template <class T, class Allocator>
+class hkArray : public hkArrayBase<T> {
+public:
+    hkResult reserve(int n);
+    hkResult reserveExactly(int n);
+    void setSize(int n);
+};
+
+// Grows the block to room for exactly n items.  src: modding community (Buffout 4 PDB)
+template <>
+hkResult hkArray<int, hkContainerHeapAllocator>::reserveExactly(int n)
+{
+    if (getCapacity() < n) {
+        return hkArrayUtil::hkArrayUtil_reserve(hkContainerHeapAllocator::get(), this, n, sizeof(int));
+    }
+    return HK_SUCCESS;
+}
+}   // namespace ns_hkArray_int_hkContainerHeapAllocator_reserveExactly
+
+// @f4 0x1416fc940
+namespace ns_hkRefPtr_setAndDontIncrementRefCount {
+// Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
+// while the object is counted.
+class RefCountedObject
+{
+public:
+    virtual ~RefCountedObject();
+    virtual void Unk_08();
+    virtual void Unk_10();
+    virtual void DeleteThis();
+
+    union
+    {
+        long refCountAndFlags;  // 08
+        struct
+        {
+            uint16_t refCount;  // 08
+            uint16_t flags;     // 0A
+        };
+    };
+};
+
+void hkRefPtr_setAndDontIncrementRefCount(RefCountedObject** slot, RefCountedObject* object)
+{
+    RefCountedObject* old = *slot;
+    if (old && old != object && old->flags != 0)
+    {
+        long expected;
+        long desired;
+        do
+        {
+            expected = old->refCountAndFlags;
+            desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
+        } while (_InterlockedCompareExchange(&old->refCountAndFlags, desired, expected) != expected);
+        if ((uint16_t)desired == 0)
+            old->DeleteThis();
+    }
+    *slot = object;
+}
+}   // namespace ns_hkRefPtr_setAndDontIncrementRefCount
+
+// @f4 0x1416fc9b0
+namespace ns_hkRefPtr_SubGraphCharacterPropertySymbolMap_setAndDontIncrementRefCount {
+// Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
+// while the object is counted.
+class RefCountedObject
+{
+public:
+    virtual ~RefCountedObject();
+    virtual void Unk_08();
+    virtual void Unk_10();
+    virtual void DeleteThis();
+
+    union
+    {
+        long refCountAndFlags;  // 08
+        struct
+        {
+            uint16_t refCount;  // 08
+            uint16_t flags;     // 0A
+        };
+    };
+};
+
+void hkRefPtr_SubGraphCharacterPropertySymbolMap_setAndDontIncrementRefCount(RefCountedObject** slot, RefCountedObject* object)
+{
+    RefCountedObject* old = *slot;
+    if (old && old != object && old->flags != 0)
+    {
+        long expected;
+        long desired;
+        do
+        {
+            expected = old->refCountAndFlags;
+            desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
+        } while (_InterlockedCompareExchange(&old->refCountAndFlags, desired, expected) != expected);
+        if ((uint16_t)desired == 0)
+            old->DeleteThis();
+    }
+    *slot = object;
+}
+}   // namespace ns_hkRefPtr_SubGraphCharacterPropertySymbolMap_setAndDontIncrementRefCount
+
+// @f4 0x1416fca20
+namespace ns_hkRefPtr_SubGraphEventSymbolMap_setAndDontIncrementRefCount {
+// Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
+// while the object is counted.
+class RefCountedObject
+{
+public:
+    virtual ~RefCountedObject();
+    virtual void Unk_08();
+    virtual void Unk_10();
+    virtual void DeleteThis();
+
+    union
+    {
+        long refCountAndFlags;  // 08
+        struct
+        {
+            uint16_t refCount;  // 08
+            uint16_t flags;     // 0A
+        };
+    };
+};
+
+void hkRefPtr_SubGraphEventSymbolMap_setAndDontIncrementRefCount(RefCountedObject** slot, RefCountedObject* object)
+{
+    RefCountedObject* old = *slot;
+    if (old && old != object && old->flags != 0)
+    {
+        long expected;
+        long desired;
+        do
+        {
+            expected = old->refCountAndFlags;
+            desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
+        } while (_InterlockedCompareExchange(&old->refCountAndFlags, desired, expected) != expected);
+        if ((uint16_t)desired == 0)
+            old->DeleteThis();
+    }
+    *slot = object;
+}
+}   // namespace ns_hkRefPtr_SubGraphEventSymbolMap_setAndDontIncrementRefCount
+
+// @f4 0x1416fca90
+namespace ns_hkRefPtr_SubGraphVariableSymbolMap_setAndDontIncrementRefCount {
+struct ReferencedObject
+{
+    virtual void Destroy();
+    virtual void GetClass();
+    virtual void GetStatistics();
+    virtual void DeleteThis();
+
+    union ReferenceState
+    {
+        long word;
+        volatile long atomic;
+        struct
+        {
+            uint16_t references;
+            uint16_t allocationSize;
+        } counts;
+        struct
+        {
+            unsigned long references : 16;
+            unsigned long allocationSize : 16;
+        } bits;
+    } state;
+
+    void Release()
+    {
+        if (state.counts.allocationSize)
+        {
+            long previous;
+            uint32_t next;
+            do
+            {
+                previous = state.atomic;
+                ReferenceState updated;
+                updated.word = previous;
+                --updated.bits.references;
+                next = updated.word;
+            } while (_InterlockedCompareExchange(&state.atomic, next, previous) != previous);
+
+            if (static_cast<uint16_t>(next) == 0)
+            {
+                DeleteThis();
+            }
+        }
+    }
+};
+
+struct ReferencePointer
+{
+    ReferencedObject* object;
+
+    void hkRefPtr_SubGraphVariableSymbolMap_setAndDontIncrementRefCount(ReferencedObject* replacement);
+};
+
+void ReferencePointer::hkRefPtr_SubGraphVariableSymbolMap_setAndDontIncrementRefCount(ReferencedObject* replacement)
+{
+    ReferencedObject* previous = object;
+    if (previous && previous != replacement)
+        previous->Release();
+    object = replacement;
+}
+}   // namespace ns_hkRefPtr_SubGraphVariableSymbolMap_setAndDontIncrementRefCount
+
+// @f4 0x142ae0fc0
+namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSBehaviorGraphSwapSingleton {
+extern unsigned char EmptyIdentifierSC_BSBehaviorGraphSwapSingleton[];
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
+
+void init_SubgraphDataUtils_EmptyIdentifierSC_BSBehaviorGraphSwapSingleton()
+{
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BSBehaviorGraphSwapSingleton, 0);
+}
+}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSBehaviorGraphSwapSingleton

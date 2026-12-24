@@ -73,7 +73,7 @@ struct Object4
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
-void* hkbGeneratorSyncInfo_ctor_void(void*);
+void* hkbGeneratorSyncInfo_ctor(void*);
 extern "C" __declspec(dllimport) Object2* __stdcall TlsGetValue(int);
 
 void* hkbGenerator_updateSync(Object* apArg1)
@@ -85,7 +85,7 @@ void* hkbGenerator_updateSync(Object* apArg1)
         void* value4 = result2;
         if (result2 != 0)
         {
-            void* result3 = hkbGeneratorSyncInfo_ctor_void(result2);
+            void* result3 = hkbGeneratorSyncInfo_ctor(result2);
             value4 = result3;
         }
         apArg1->m78 = (Object4*)value4;
@@ -219,3 +219,31 @@ void hkbGenerator_discardSyncInfo(Owner* owner)
     owner->buffer = 0;
 }
 }   // namespace ns_hkbGenerator_discardSyncInfo
+
+// @f4 0x1418a5050
+namespace ns_hkbGeneratorSyncInfo_operator_delete {
+extern uint32_t hkMemoryRouter_s_memoryRouter;
+
+struct TlsSlot
+{
+    void* unk00[0xb];
+    void* unk58;
+};
+
+struct Object
+{
+    virtual void unk00();
+    virtual void unk08();
+    virtual void unk10(void* pointer, uint32_t size);
+};
+
+void hkbGeneratorSyncInfo_operator_delete(void* pointer)
+{
+    if (pointer == 0)
+        return;
+
+    TlsSlot* tls = (TlsSlot*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    Object* allocator = (Object*)tls->unk58;
+    allocator->unk10(pointer, 0xa8);
+}
+}   // namespace ns_hkbGeneratorSyncInfo_operator_delete

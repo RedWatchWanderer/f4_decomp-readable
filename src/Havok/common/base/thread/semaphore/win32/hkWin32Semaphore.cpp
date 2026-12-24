@@ -52,15 +52,15 @@ hkSemaphore::~hkSemaphore()
 }   // namespace ns_hkSemaphore_dtor
 
 // @f4 0x1418e72d0
-namespace ns_hkSemaphore_acquire_void {
-void hkSemaphore_acquire_void(void** handleHolder)
+namespace ns_hkSemaphore_acquire_hkWin32Semaphore {
+void hkSemaphore_acquire_hkWin32Semaphore(void** handleHolder)
 {
     WaitForSingleObject(*handleHolder, INFINITE);
 }
-}   // namespace ns_hkSemaphore_acquire_void
+}   // namespace ns_hkSemaphore_acquire_hkWin32Semaphore
 
 // @f4 0x1418e72f0
-namespace ns_hkSemaphore_release_int {
+namespace ns_hkSemaphore_release_hkWin32Semaphore {
 // src: PC_PDB_2019 0x1418e72f0
 // hkSemaphore::release
 
@@ -79,26 +79,26 @@ void hkSemaphore::release(int count)
 {
     ReleaseSemaphore(m_semaphore, count, 0);
 }
-}   // namespace ns_hkSemaphore_release_int
+}   // namespace ns_hkSemaphore_release_hkWin32Semaphore
 
 // @f4 0x1418e7310
-namespace ns_hkSemaphore_acquire_hkSemaphore {
-void hkSemaphore_acquire_void();
+namespace ns_hkSemaphore_acquire_hkWin32Semaphore_2 {
+void hkSemaphore_acquire_hkWin32Semaphore();
 
-void hkSemaphore_acquire_hkSemaphore(void)
+void hkSemaphore_acquire_hkWin32Semaphore_2(void)
 {
-    hkSemaphore_acquire_void();
+    hkSemaphore_acquire_hkWin32Semaphore();
     return;
 }
-}   // namespace ns_hkSemaphore_acquire_hkSemaphore
+}   // namespace ns_hkSemaphore_acquire_hkWin32Semaphore_2
 
 // @f4 0x1418e7320
-namespace ns_hkSemaphore_release_hkSemaphore_int {
-void hkSemaphore_release_int();
+namespace ns_hkSemaphore_release_hkWin32Semaphore_2 {
+void hkSemaphore_release_hkWin32Semaphore();
 
-void hkSemaphore_release_hkSemaphore_int(void)
+void hkSemaphore_release_hkWin32Semaphore_2(void)
 {
-    hkSemaphore_release_int();
+    hkSemaphore_release_hkWin32Semaphore();
     return;
 }
-}   // namespace ns_hkSemaphore_release_hkSemaphore_int
+}   // namespace ns_hkSemaphore_release_hkWin32Semaphore_2

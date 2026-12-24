@@ -145,14 +145,14 @@ struct ItemSelection {
     uint64_t unk[4];
 };
 
-extern PipManager* BSTSingletonSDMBase_pinstanceS_76;
+extern PipManager* BSTSingletonSDMBase_pinstanceS_PipboyManager;
 extern uint32_t CurrPage;
 extern uint32_t StoredTabs[5];
-extern void* BSTSingletonSDMBase_pinstanceS_85;
-extern void* BSTSingletonSDMBase_pinstanceS_84;
-extern PipDataManager* BSTSingletonSDMBase_pinstanceS_40;
-extern void* BSTSingletonSDMBase_pinstanceS_35;
-extern Interface* BSTSingletonSDMBase_pinstanceS_26;
+extern void* BSTSingletonSDMBase_pinstanceS_PlayerControls;
+extern void* BSTSingletonSDMBase_pinstanceS_ControlMap;
+extern PipDataManager* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
+extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
+extern Interface* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
 void UIUtils_PlayPipboySound(const char* sound) throw();
 void UIUtils_PlayMenuSound_char(const char* sound) throw();
@@ -166,7 +166,7 @@ void PipboyMenu_OnEnterPage(PipboyMenu* menu, uint32_t page) throw();
 void PipboyMenu_UpdatePipboyData(PipboyMenu* menu) throw();
 void PlayerControls_DoAction(void* a, uint32_t b, uint32_t c) throw();
 void PipboyInventoryMenu_OnNewTab(InventoryPage* page, uint32_t tab) throw();
-void ProcessTutorialEvent_u_int(uint32_t a) throw();
+void ProcessTutorialEvent(uint32_t a) throw();
 void PipboyStatsMenu_UseStimpak(QuestPage* page) throw();
 void PipboyStatsMenu_UseRadaway(QuestPage* page) throw();
 void PipboyStatsMenu_StopPerkSound(QuestPage* page) throw();
@@ -178,7 +178,7 @@ void PipboyInventoryMenu_UpdateSelectionData(InventoryPage* page, int32_t a, Mov
 void PipboyInventoryMenu_UpdateItem3D(InventoryPage* page, int32_t a) throw();
 void PipboyInventoryMenu_SetQuickkey(InventoryPage* page, int32_t a, uint32_t b) throw();
 void PipboyInventoryMenu_DropCurrentItem(InventoryPage* page, int32_t a, uint32_t b) throw();
-ItemSelection Scaleform_GFx_Value_ctor_Scaleform_GFx_Value(const MovieValue* a) throw();
+ItemSelection Scaleform_GFx_Value_ctor_HUDCompassMarker(const MovieValue* a) throw();
 void PipboyInventoryMenu_ToggleNextValidSort(InventoryPage* page, const ItemSelection& a) throw();
 void PipboyInventoryMenu_ExamineCurrentItem(InventoryPage* page, int32_t a) throw();
 void PipboyInventoryMenu_DisableItem3D(InventoryPage* page) throw();
@@ -215,7 +215,7 @@ void PipboyMenu_Call(PipboyMenu* menu, CallParams* params)
         break;
 
     case 1:
-        PipboyManager_TriggerScreenEffect(BSTSingletonSDMBase_pinstanceS_76, 3);
+        PipboyManager_TriggerScreenEffect(BSTSingletonSDMBase_pinstanceS_PipboyManager, 3);
         UIUtils_PlayMenuSound_char("UIMenuPopUpGeneric");
         break;
 
@@ -225,7 +225,7 @@ void PipboyMenu_Call(PipboyMenu* menu, CallParams* params)
             Scaleform_GFx_Value_operator_assign(data, params->args);
             data->Set("CurrentPage", MovieValue(CurrPage));
             data->Set("CurrentTab", MovieValue(StoredTabs[CurrPage]));
-            PipboyManager_TriggerScreenEffect(BSTSingletonSDMBase_pinstanceS_76, 0);
+            PipboyManager_TriggerScreenEffect(BSTSingletonSDMBase_pinstanceS_PipboyManager, 0);
             PipboyInventoryMenu_UpdatePageFilter(&menu->inventory);
             PipboyInventoryMenu_UpdateStoredSelections(&menu->inventory);
             PipboyMenu_OnEnterPage(menu, CurrPage);
@@ -243,7 +243,7 @@ void PipboyMenu_Call(PipboyMenu* menu, CallParams* params)
                         UIUtils_PlayPipboySound("UIPipBoyRotaryVerticalDown");
                     else
                         UIUtils_PlayPipboySound("UIPipBoyRotaryVerticalUp");
-                    PipboyManager_TriggerScreenEffect(BSTSingletonSDMBase_pinstanceS_76, 2);
+                    PipboyManager_TriggerScreenEffect(BSTSingletonSDMBase_pinstanceS_PipboyManager, 2);
                     CurrPage = params->args->data.integer;
                     menu->dataObject.Set("CurrentPage", MovieValue(params->args->data.integer));
                     menu->dataObject.Set("CurrentTab", MovieValue(StoredTabs[CurrPage]));
@@ -260,14 +260,14 @@ void PipboyMenu_Call(PipboyMenu* menu, CallParams* params)
             if (arg->GetType() == MovieValue::UInt) {
                 const char* sound;
                 if (StoredTabs[CurrPage] < arg->data.integer) {
-                    PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_85, 0x82, 2);
+                    PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, 0x82, 2);
                     sound = "UIPipBoyRotaryHorizontalRight";
                 } else {
-                    PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_85, 0x83, 2);
+                    PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, 0x83, 2);
                     sound = "UIPipBoyRotaryHorizontalLeft";
                 }
                 UIUtils_PlayPipboySound(sound);
-                PipboyManager_TriggerScreenEffect(BSTSingletonSDMBase_pinstanceS_76, 1);
+                PipboyManager_TriggerScreenEffect(BSTSingletonSDMBase_pinstanceS_PipboyManager, 1);
                 StoredTabs[CurrPage] = params->args->data.integer;
                 menu->dataObject.Set("CurrentTab", MovieValue(params->args->data.integer));
                 switch (CurrPage) {
@@ -275,7 +275,7 @@ void PipboyMenu_Call(PipboyMenu* menu, CallParams* params)
                     PipboyInventoryMenu_OnNewTab(&menu->inventory, StoredTabs[1]);
                     break;
                 }
-                ProcessTutorialEvent_u_int(5);
+                ProcessTutorialEvent(5);
                 PipboyMenu_UpdatePipboyData(menu);
             }
         }
@@ -290,7 +290,7 @@ void PipboyMenu_Call(PipboyMenu* menu, CallParams* params)
         break;
 
     case 7:
-        PipboyManager_LowerPipboy(BSTSingletonSDMBase_pinstanceS_76, 2);
+        PipboyManager_LowerPipboy(BSTSingletonSDMBase_pinstanceS_PipboyManager, 2);
         PipboyStatsMenu_StopPerkSound(&menu->quest);
         UIUtils_PlayMenuSound_char("UIMenuOK");
         break;
@@ -299,7 +299,7 @@ void PipboyMenu_Call(PipboyMenu* menu, CallParams* params)
         if (params->argCount == 1) {
             MovieValue* arg = params->args;
             if (arg->GetType() == MovieValue::UInt) {
-                if (BSTSingletonSDMBase_pinstanceS_76->unk1A8 == 0)
+                if (BSTSingletonSDMBase_pinstanceS_PipboyManager->unk1A8 == 0)
                     PipboyStatsMenu_PlayPerkSound(&menu->quest, arg->data.integer);
             }
         }
@@ -310,11 +310,11 @@ void PipboyMenu_Call(PipboyMenu* menu, CallParams* params)
         break;
 
     case 10:
-        ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_84, 0x17);
+        ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 0x17);
         break;
 
     case 11:
-        ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_84, 0x17);
+        ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 0x17);
         break;
 
     case 12:
@@ -359,7 +359,7 @@ void PipboyMenu_Call(PipboyMenu* menu, CallParams* params)
 
     case 17:
         if (params->argCount == 1)
-            PipboyInventoryMenu_ToggleNextValidSort(&menu->inventory, Scaleform_GFx_Value_ctor_Scaleform_GFx_Value(params->args));
+            PipboyInventoryMenu_ToggleNextValidSort(&menu->inventory, Scaleform_GFx_Value_ctor_HUDCompassMarker(params->args));
         break;
 
     case 18:
@@ -378,7 +378,7 @@ void PipboyMenu_Call(PipboyMenu* menu, CallParams* params)
                     PipboyInventoryMenu_DisableItem3D(&menu->inventory);
                 else
                     PipboyInventoryMenu_EnableItem3D(&menu->inventory);
-                PipboyManager_TriggerScreenEffect(BSTSingletonSDMBase_pinstanceS_76, 3);
+                PipboyManager_TriggerScreenEffect(BSTSingletonSDMBase_pinstanceS_PipboyManager, 3);
             }
         }
         break;
@@ -450,9 +450,9 @@ void PipboyMenu_Call(PipboyMenu* menu, CallParams* params)
             MovieValue* arg = params->args;
             if (arg->GetType() == MovieValue::UInt) {
                 if (PipboyMapMenu_CheckFastTravel(&menu->map, arg->data.integer)) {
-                    MarkerHandle marker = BSTSingletonSDMBase_pinstanceS_40->map.PipboyMapData_GetTravelLocationRefr(params->args->data.integer);
-                    BSTSingletonSDMBase_pinstanceS_76->marker = marker;
-                    void* queue = BSTSingletonSDMBase_pinstanceS_35;
+                    MarkerHandle marker = BSTSingletonSDMBase_pinstanceS_PipboyDataManager->map.PipboyMapData_GetTravelLocationRefr(params->args->data.integer);
+                    BSTSingletonSDMBase_pinstanceS_PipboyManager->marker = marker;
+                    void* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
                     UIMessageQueue_AddMessage(queue, InterfaceStrings_QPipboyMenu(), 3);
                 }
             }
@@ -479,7 +479,7 @@ void PipboyMenu_Call(PipboyMenu* menu, CallParams* params)
         break;
 
     case 35:
-        PipboyManager_TriggerScreenEffect(BSTSingletonSDMBase_pinstanceS_76, 4);
+        PipboyManager_TriggerScreenEffect(BSTSingletonSDMBase_pinstanceS_PipboyManager, 4);
         PipboyMenu_SetMapTab(menu, StoredTabs[3] == 1);
         PipboyMenu_UpdatePipboyData(menu);
         break;
@@ -498,7 +498,7 @@ void PipboyMenu_Call(PipboyMenu* menu, CallParams* params)
             if (arg->GetType() == MovieValue::Boolean) {
                 menu->favorites = arg->data.boolean;
                 PipboyMenu_RefreshCursor(menu);
-                PipboyManager_TriggerScreenEffect(BSTSingletonSDMBase_pinstanceS_76, 3);
+                PipboyManager_TriggerScreenEffect(BSTSingletonSDMBase_pinstanceS_PipboyManager, 3);
             }
         }
         break;
@@ -511,7 +511,7 @@ void PipboyMenu_Call(PipboyMenu* menu, CallParams* params)
                 RadioManager_EnablePlayerRadio(false, true);
             } else {
                 RadioManager_EnablePlayerRadio(true, true);
-                BSTSingletonSDMBase_pinstanceS_76->unk1AC = (float)value.data.floating;
+                BSTSingletonSDMBase_pinstanceS_PipboyManager->unk1AC = (float)value.data.floating;
             }
         }
         break;
@@ -523,15 +523,15 @@ void PipboyMenu_Call(PipboyMenu* menu, CallParams* params)
                 if (arg->data.boolean) {
                     menu->favorites = true;
                     PipboyMenu_RefreshCursor(menu);
-                    PipboyManager_TriggerScreenEffect(BSTSingletonSDMBase_pinstanceS_76, 3);
+                    PipboyManager_TriggerScreenEffect(BSTSingletonSDMBase_pinstanceS_PipboyManager, 3);
                     UIUtils_PlayPipboySound("UIPipBoyFavoriteMenuUp");
-                    BSTEventSource_TutorialEvent_Notify(BSTSingletonSDMBase_pinstanceS_26->eventSource, &MenuModeEvent(BSFixedString("OnEnterPipBoyFavorites")));
+                    BSTEventSource_TutorialEvent_Notify(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->eventSource, &MenuModeEvent(BSFixedString("OnEnterPipBoyFavorites")));
                 } else {
                     menu->favorites = false;
                     PipboyMenu_RefreshCursor(menu);
-                    PipboyManager_TriggerScreenEffect(BSTSingletonSDMBase_pinstanceS_76, 3);
+                    PipboyManager_TriggerScreenEffect(BSTSingletonSDMBase_pinstanceS_PipboyManager, 3);
                     UIUtils_PlayPipboySound("UIPipBoyFavoriteMenuDown");
-                    BSTEventSource_TutorialEvent_Notify(BSTSingletonSDMBase_pinstanceS_26->eventSource, &MenuModeEvent(BSFixedString("OnExitPipBoyFavorites")));
+                    BSTEventSource_TutorialEvent_Notify(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->eventSource, &MenuModeEvent(BSFixedString("OnExitPipBoyFavorites")));
                 }
             }
         }
@@ -542,9 +542,9 @@ void PipboyMenu_Call(PipboyMenu* menu, CallParams* params)
             MovieValue* arg = params->args;
             if (arg->GetType() == MovieValue::Boolean) {
                 if (arg->data.boolean) {
-                    BSTSingletonSDMBase_pinstanceS_26->unk200++;
-                } else if (BSTSingletonSDMBase_pinstanceS_26->unk200 != 0) {
-                    BSTSingletonSDMBase_pinstanceS_26->unk200--;
+                    BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->unk200++;
+                } else if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->unk200 != 0) {
+                    BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->unk200--;
                 }
             }
         }
@@ -777,10 +777,10 @@ class BSInputDeviceManager;
 // BSInputDeviceManager: the gamepad handler getter.
 BSPCGamepadDeviceHandler* BSInputDeviceManager_QGamepad(BSInputDeviceManager* apManager);
 
-extern BSInputDeviceManager* BSTSingletonSDMBase_pinstanceS_116;
-extern PipboyManager* BSTSingletonSDMBase_pinstanceS_76;
-extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_20;
-extern BSTSmartPointer<BSInputEnableLayer> spInputLayer_3;
+extern BSInputDeviceManager* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
+extern PipboyManager* BSTSingletonSDMBase_pinstanceS_PipboyManager;
+extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
+extern BSTSmartPointer<BSInputEnableLayer> spInputLayer_2;
 
 // The function-local strings "Select" and "ZoomIn", their guards and their atexit destructors.
 extern BSFixedString UserEvents_QSelect_SelectStr;
@@ -793,7 +793,7 @@ void atexit_UserEvents_QZoomIn_ZoomInStr();
 // src: PC_PDB_2019 0x140b94eb0
 void PipboyMenu::HandleEvent(const ButtonEvent* apEvent)
 {
-    bool bGamepad = BSInputDeviceManager_QGamepad(BSTSingletonSDMBase_pinstanceS_116) && BSInputDeviceManager_QGamepad(BSTSingletonSDMBase_pinstanceS_116)->IsEnabled();
+    bool bGamepad = BSInputDeviceManager_QGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) && BSInputDeviceManager_QGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)->IsEnabled();
     if (!(UserEvents_QSelect_local_static_guard & 1))
     {
         UserEvents_QSelect_local_static_guard |= 1;
@@ -804,9 +804,9 @@ void PipboyMenu::HandleEvent(const ButtonEvent* apEvent)
     {
         if (apEvent->QJustPressed() && !bGamepad)
         {
-            BSTSingletonSDMBase_pinstanceS_76->StartExamineMode();
-            BSTSingletonSDMBase_pinstanceS_20->AllocateNewLayer(spInputLayer_3, "Pipboy Examine Mode Input Layer");
-            BSTSingletonSDMBase_pinstanceS_20->EnableOtherEvent(spInputLayer_3->uiLayerID, 0x200, false, UserEvents::SENDER_ID_PIPBOY);
+            BSTSingletonSDMBase_pinstanceS_PipboyManager->StartExamineMode();
+            BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->AllocateNewLayer(spInputLayer_2, "Pipboy Examine Mode Input Layer");
+            BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->EnableOtherEvent(spInputLayer_2->uiLayerID, 0x200, false, UserEvents::SENDER_ID_PIPBOY);
         }
         else if (apEvent->QReleased())
         {
@@ -819,14 +819,14 @@ void PipboyMenu::HandleEvent(const ButtonEvent* apEvent)
             }
             else
             {
-                BSTSingletonSDMBase_pinstanceS_76->StopExamineMode();
-                spInputLayer_3.Release();
+                BSTSingletonSDMBase_pinstanceS_PipboyManager->StopExamineMode();
+                spInputLayer_2.Release();
             }
         }
         apEvent->eHandled = HANDLED_RESULT_STOP;
     }
-    if (BSTSingletonSDMBase_pinstanceS_76->ShouldHandleEvent(apEvent))
-        BSTSingletonSDMBase_pinstanceS_76->HandleEvent(apEvent);
+    if (BSTSingletonSDMBase_pinstanceS_PipboyManager->ShouldHandleEvent(apEvent))
+        BSTSingletonSDMBase_pinstanceS_PipboyManager->HandleEvent(apEvent);
     if (IMenu_ShouldHandleEvent(this, apEvent))
         IMenu::HandleEvent(apEvent);
     if (apEvent->eHandled != HANDLED_RESULT_STOP)

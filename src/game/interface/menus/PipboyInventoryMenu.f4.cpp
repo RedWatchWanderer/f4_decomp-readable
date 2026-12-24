@@ -1,21 +1,26 @@
 // Functions of game/interface/menus/PipboyInventoryMenu in the original source (src: PDB 1.10.155).
+#define BSTARRAY_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include <new>
 #include <intrin.h>
+#include "NiPoint3.h"
+#include <emmintrin.h>
+#include "MemoryManager.h"
 
 // @f4 0x140b8d5c0
 namespace ns_PipboyInventoryMenu_UpdateData {
 // PipboyInventoryMenu virtual slot 2: rebuilds the inventory Scaleform data from the Pipboy data
 // store (item lists, sort mode, selection), each item as an object with its sub-entries.
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct ContextSlot
 {
-    explicit ContextSlot(uint32_t context) : old(etMemContextS_2) { etMemContextS_2 = context; }
-    void Restore() { etMemContextS_2 = old; }
+    explicit ContextSlot(uint32_t context) : old(etMemContextS) { etMemContextS = context; }
+    void Restore() { etMemContextS = old; }
     uint32_t  old;
 };
 
@@ -45,7 +50,7 @@ struct MemberEntry
     MemberEntry* next;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, const char* key, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const char* key, uint32_t seed);
 
 struct PipboyObject
 {
@@ -76,7 +81,7 @@ struct PipboyObject
     {
         MemberValue* result = 0;
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, name.data, 0);
+        BSCRC32_GenerateCRC_uint64(&hash, name.data, 0);
         if (entries) {
             MemberEntry* entry = FindEntry(name.data, hash);
             if (entry)
@@ -107,14 +112,14 @@ struct TextBase_BSFixedStringCS_dtor : FixedText
     ~TextBase_BSFixedStringCS_dtor();
 };
 
-struct TextCopy_BSFixedStringCS_ctor_BSFixedString : TextBase_BSFixedStringCS_dtor
+struct TextCopy_BSFixedStringCS_ctor_2 : TextBase_BSFixedStringCS_dtor
 {
-    TextCopy_BSFixedStringCS_ctor_BSFixedString(const TextCopy_BSFixedStringCS_ctor_BSFixedString& source);
+    TextCopy_BSFixedStringCS_ctor_2(const TextCopy_BSFixedStringCS_ctor_2& source);
 };
 
-struct TextRef_BSFixedStringCS_ctor_BSFixedString_2 : TextBase_BSFixedStringCS_dtor
+struct TextRef_BSFixedStringCS_ctor_3 : TextBase_BSFixedStringCS_dtor
 {
-    TextRef_BSFixedStringCS_ctor_BSFixedString_2(const FixedText& source);
+    TextRef_BSFixedStringCS_ctor_3(const FixedText& source);
     const char* c_str() const { return BSFixedStringCS_QString(this); }
 };
 
@@ -226,7 +231,7 @@ struct PipboyDataManager
     PipboyObjectList itemLists;  // 4a8
 };
 
-extern PipboyDataManager* BSTSingletonSDMBase_pinstanceS_40;
+extern PipboyDataManager* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
 
 struct InventoryContext
 {
@@ -236,7 +241,7 @@ struct InventoryContext
     GFxValue* root;
 };
 
-int lambda_c6399665_operator_call(InventoryContext* ctx, PipboyObject* list);
+int PipboyInventoryMenu_lambda_c6399665_operator_call(InventoryContext* ctx, PipboyObject* list);
 
 struct PipboyInventoryMenu
 {
@@ -288,15 +293,15 @@ void PipboyInventoryMenu::UpdateData()
     uint32_t count = 0;
     {
         InventoryContext ctx = { &movie, &lists, &count, &root };
-        PipboyObjectList& itemLists = BSTSingletonSDMBase_pinstanceS_40->itemLists;
+        PipboyObjectList& itemLists = BSTSingletonSDMBase_pinstanceS_PipboyDataManager->itemLists;
         PipboyObjectIterator it = itemLists.begin();
         PipboyObjectIterator last = itemLists.end();
         for (; it != last; ++it) {
-            if (lambda_c6399665_operator_call(&ctx, *it) != 1)
+            if (PipboyInventoryMenu_lambda_c6399665_operator_call(&ctx, *it) != 1)
                 break;
         }
     }
-    PipboyObject* inventory = BSTSingletonSDMBase_pinstanceS_40->inventory;
+    PipboyObject* inventory = BSTSingletonSDMBase_pinstanceS_PipboyDataManager->inventory;
     SetMemberFrom<uint32_t>(menuObj, PipboyInventoryMenu_ScaleformUnderwearKeySC, inventory, PipboyInventoryData_UnderwearTypeKeySC);
     SetMemberFrom<bool>(menuObj, PipboyInventoryMenu_ScaleformHolotapeKeySC, inventory, PipboyInventoryData_HolotapeKeySC);
     ObjectWithValue28* items = (ObjectWithValue28*)inventory->Find(PipboyInventoryData_InventoryComponentsKeySC);
@@ -309,8 +314,8 @@ void PipboyInventoryMenu::UpdateData()
             GFxValue entry;
             Scaleform_GFx_Movie_CreateObject(movie.movie, &entry, 0, 0, 0);
             {
-                TextCopy_BSFixedStringCS_ctor_BSFixedString name = FindMember<TextCopy_BSFixedStringCS_ctor_BSFixedString>(item, PipboyInventoryData_TextKeySC)->value;
-                entry.SetMember(BSFixedStringCS_QString(&PipboyInventoryMenu_ScaleformTextKeySC), GFxValue(TextRef_BSFixedStringCS_ctor_BSFixedString_2(name).c_str()));
+                TextCopy_BSFixedStringCS_ctor_2 name = FindMember<TextCopy_BSFixedStringCS_ctor_2>(item, PipboyInventoryData_TextKeySC)->value;
+                entry.SetMember(BSFixedStringCS_QString(&PipboyInventoryMenu_ScaleformTextKeySC), GFxValue(TextRef_BSFixedStringCS_ctor_3(name).c_str()));
             }
             SetMemberFrom<bool>(&entry, PipboyInventoryMenu_ScaleformTaggedForSearchKeySC, item, PipboyInventoryData_TaggedForSearchKeySC);
             SetMemberFrom<uint32_t>(&entry, PipboyInventoryMenu_ScaleformComponentFormIDKeySC, item, PipboyInventoryData_ComponentFormIDKeySC);
@@ -323,8 +328,8 @@ void PipboyInventoryMenu::UpdateData()
                 PipboyObject* subItem = subs->items[j];
                 Scaleform_GFx_Movie_CreateObject(movie.movie, &sub, 0, 0, 0);
                 {
-                    TextCopy_BSFixedStringCS_ctor_BSFixedString name = FindMember<TextCopy_BSFixedStringCS_ctor_BSFixedString>(subItem, PipboyInventoryData_TextKeySC)->value;
-                    sub.SetMember(BSFixedStringCS_QString(&PipboyInventoryMenu_ScaleformTextKeySC), GFxValue(TextRef_BSFixedStringCS_ctor_BSFixedString_2(name).c_str()));
+                    TextCopy_BSFixedStringCS_ctor_2 name = FindMember<TextCopy_BSFixedStringCS_ctor_2>(subItem, PipboyInventoryData_TextKeySC)->value;
+                    sub.SetMember(BSFixedStringCS_QString(&PipboyInventoryMenu_ScaleformTextKeySC), GFxValue(TextRef_BSFixedStringCS_ctor_3(name).c_str()));
                 }
                 subList.PushBack(sub);
             }
@@ -543,18 +548,18 @@ private:
 };
 
 // .data globals of the game with no name in the shared map.
-extern PipboyDataManager* BSTSingletonSDMBase_pinstanceS_40;   // the Pip-Boy data manager
-extern unsigned int CurrFilterIndex_2;         // the index into the selection array below
-extern int StoredSelections_3[];                // the remembered selection per index
+extern PipboyDataManager* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;   // the Pip-Boy data manager
+extern unsigned int CurrFilterIndex;         // the index into the selection array below
+extern int StoredSelections[];                // the remembered selection per index
 extern BSFixedString PipboyInventoryData_HPGainKeySC;        // the key of the item's float value read here
 extern BSFixedStringCS PipboyInventoryMenu_ScaleformHPGainKeySC;      // the name of the member set on the data object
 
 // src: PC_PDB_2019 0x140b8e200
 void PipboyInventoryMenu::UpdateSelectionData(int aSelectedIndex, Scaleform::GFx::Value& arItemInfoObj, Scaleform::GFx::Value& arPaperDollInfoObj, Scaleform::GFx::Value& arInventoryPage)
 {
-    const PipboyObject* pSelected = BSTSingletonSDMBase_pinstanceS_40->InventoryData.QItemDataEntryByIndex(aSelectedIndex);
+    const PipboyObject* pSelected = BSTSingletonSDMBase_pinstanceS_PipboyDataManager->InventoryData.QItemDataEntryByIndex(aSelectedIndex);
 
-    StoredSelections_3[CurrFilterIndex_2] = aSelectedIndex;
+    StoredSelections[CurrFilterIndex] = aSelectedIndex;
 
     PopulateItemcard(pSelected, arItemInfoObj);
     PopulatePaperdollInfo(pSelected, arPaperDollInfoObj);
@@ -658,9 +663,9 @@ public:
     PipboyInventoryData inventoryData;
 };
 
-extern "C" const PipboyDataManager* BSTSingletonSDMBase_pinstanceS_40;
-extern "C" unsigned CurrFilterIndex_2;
-extern "C" const int StoredSelections_3[];
+extern "C" const PipboyDataManager* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
+extern "C" unsigned CurrFilterIndex;
+extern "C" const int StoredSelections[];
 extern "C" const BSFixedString PipboyInventoryData_HandleIDKeySC;
 extern "C" const BSFixedString PipboyInventoryData_StackIDKeySC;
 
@@ -698,10 +703,10 @@ public:
 };
 }
 
-extern "C" InventoryInterface::Handle* InventoryInterface_Handle_ctor_u_int(InventoryInterface::Handle* handle, const unsigned& id);
+extern "C" InventoryInterface::Handle* InventoryInterface_Handle_ctor_uint(InventoryInterface::Handle* handle, const unsigned& id);
 inline InventoryInterface::Handle::Handle(const unsigned& id)
 {
-    InventoryInterface_Handle_ctor_u_int(this, id);
+    InventoryInterface_Handle_ctor_uint(this, id);
 }
 
 class BGSInventoryInterface {
@@ -724,9 +729,9 @@ public:
 bool PipboyInventoryMenu::ExamineCurrentItem(int itemIndex)
 {
     if (itemIndex == -1)
-        itemIndex = StoredSelections_3[CurrFilterIndex_2];
+        itemIndex = StoredSelections[CurrFilterIndex];
     if (itemIndex >= 0) {
-        const PipboyObject* item = BSTSingletonSDMBase_pinstanceS_40->inventoryData.GetItemAt(itemIndex);
+        const PipboyObject* item = BSTSingletonSDMBase_pinstanceS_PipboyDataManager->inventoryData.GetItemAt(itemIndex);
         const unsigned handle = item->GetPrimitiveMember<unsigned>(PipboyInventoryData_HandleIDKeySC)->value;
         const PipboyArray* stacks = item->GetMember<PipboyArray>(PipboyInventoryData_StackIDKeySC);
         const unsigned stackIndex = static_cast<const PipboyPrimitiveValue<unsigned>*>((*stacks)[0])->value;
@@ -740,461 +745,6 @@ bool PipboyInventoryMenu::ExamineCurrentItem(int itemIndex)
     return false;
 }
 }   // namespace ns_PipboyInventoryMenu_ExamineCurrentItem
-
-// @f4 0x140b8e5e0
-namespace ns_PipboyInventoryMenu_DropCurrentItem {
-// The engine's CRC-32.  src: f4decomp_symbols.json (BSCRC32::GenerateCRC)
-namespace BSCRC32 {
-void GenerateCRC(uint32_t& arCRC, uint64_t aValue, uint32_t aSeed);
-}
-
-// The engine's pooled string handle.
-class BSFixedString {
-public:
-    const char* pString;
-};
-
-// BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
-extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
-
-// A BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>, its vtable set by hand.
-struct Unknown_Functor {
-    const void* const* vtable;
-    BSTArrayHeapAllocator* allocator;
-};
-
-// BSTArrayHeapAllocator and BSTArrayBase constructors and destructors.  src: f4decomp_symbols.json
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator) throw();
-void BSTArrayBase_ctor(BSTArrayBase* base) throw();
-void BSTArrayBase_dtor(BSTArrayBase* base) throw();
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator) throw();
-
-// A BSTArray<uint32_t> on the heap allocator.  src: PC_PDB_2019 (BSTArray layout)
-struct Unknown_IDArray {
-    Unknown_IDArray()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-    ~Unknown_IDArray()
-    {
-        if (allocator.data) {
-            allocator.Deallocate();
-            base.size = 0;
-        }
-        BSTArrayBase_dtor(&base);
-        BSTArrayHeapAllocator_dtor(&allocator);
-    }
-
-    void Add(const uint32_t& item)
-    {
-        Unknown_Functor functor;
-        functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), allocator.capacity, sizeof(uint32_t));
-        functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-        if (index != (uint32_t)-1) {
-            uint32_t* slot = static_cast<uint32_t*>(allocator.data) + index;
-            if (slot) {
-                *slot = item;
-            }
-        }
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// A value of the Pipboy data model.  src: PC_PDB_2019 PipboyValue
-class PipboyValue {
-public:
-    virtual ~PipboyValue();
-
-    uint32_t uiId;
-    bool IsDirtyToGame;
-    bool IsDirtyToCompanion;
-    PipboyValue* pParentValue;
-};
-
-// src: PC_PDB_2019 PipboyPrimitiveValue<unsigned int>
-class Unknown_UIntValue : public PipboyValue {
-public:
-    uint32_t Value;
-};
-
-// One slot of a member map: the name, the value and the next slot of the chain.
-struct Unknown_Entry {
-    const char* key;
-    PipboyValue* value;
-    Unknown_Entry* next;
-};
-
-// A position in the map, or nowhere.
-struct Unknown_Iterator {
-    explicit Unknown_Iterator(Unknown_Entry* entry) : entry(entry) {}
-
-    Unknown_Entry* entry;
-};
-
-// A BSTHashMap<BSFixedString, PipboyValue*>.  src: PC_PDB_2019 (PipboyObject::MemberMap), modding community (BSTScatterTable layout)
-struct Unknown_MemberMap {
-    Unknown_Entry* GetBucket(uint32_t hash) { return &entries[hash & (capacity - 1)]; }
-
-    bool GetAt(const BSFixedString& key, PipboyValue*& value)
-    {
-        uint32_t hash;
-        BSCRC32::GenerateCRC(hash, reinterpret_cast<uint64_t>(key.pString), 0);
-        Unknown_Entry* found = nullptr;
-        if (entries) {
-            Unknown_Entry* entry = GetBucket(hash);
-            if (entry && entry->next) {
-                do {
-                    if (entry->key == key.pString) {
-                        found = entry;
-                        break;
-                    }
-                    entry = entry->next;
-                } while (entry && entry != sentinel);
-            }
-        }
-        Unknown_Iterator it(found);
-        bool result = it.entry != nullptr;
-        if (result) {
-            value = it.entry->value;
-        }
-        return result;
-    }
-
-    void* unk00;
-    uint32_t unk08;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t good;
-    Unknown_Entry* sentinel;
-    void* unk20;
-    Unknown_Entry* entries;
-};
-
-// src: PC_PDB_2019 PipboyObject
-class PipboyObject : public PipboyValue {
-public:
-    template <class T>
-    T* GetMember(const BSFixedString& arName)
-    {
-        PipboyValue* value = nullptr;
-        MemberMap.GetAt(arName, value);
-        return static_cast<T*>(value);
-    }
-
-    Unknown_MemberMap MemberMap;
-};
-
-// src: PC_PDB_2019 PipboyArray
-class PipboyArray : public PipboyValue {
-public:
-    uint32_t GetSize() const;
-
-    PipboyValue** Data() const { return static_cast<PipboyValue**>(Elements.allocator.data); }
-
-    struct ElementArray {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase base;
-    } Elements;
-};
-
-// A position in the sorted items.
-class Unknown_ItemIterator {
-public:
-    explicit Unknown_ItemIterator(PipboyObject** item) : item(item) {}
-    PipboyObject*& operator*() const { return *item; }
-    Unknown_ItemIterator& operator++()
-    {
-        ++item;
-        return *this;
-    }
-    bool operator!=(const Unknown_ItemIterator& other) const { return item != other.item; }
-
-    PipboyObject** item;
-};
-
-// A BSTArray<PipboyObject*>.  src: PC_PDB_2019 (PipboyInventoryData::SortedItems)
-class Unknown_ItemArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    PipboyObject* GetItem(int aiIndex)
-    {
-        uint32_t uiIndex = 0;
-        for (auto it = begin(); it != end(); ++it) {
-            if (uiIndex == aiIndex) {
-                return *it;
-            }
-            ++uiIndex;
-        }
-        return nullptr;
-    }
-
-    Unknown_ItemIterator begin() const    {
-        PipboyObject** first;
-        if (size == 0) {
-            first = nullptr;
-        } else {
-            first = static_cast<PipboyObject**>(data);
-        }
-        return Unknown_ItemIterator(first);
-    }
-    Unknown_ItemIterator end() const
-    {
-        PipboyObject** last;
-        if (size == 0) {
-            last = nullptr;
-        } else {
-            last = static_cast<PipboyObject**>(data) + size;
-        }
-        return Unknown_ItemIterator(last);
-    }
-};
-
-// The Pipboy's data model; the inventory's sorted items lie at 0x4a8.  src: PC_PDB_2019 (PipboyDataManager, PipboyInventoryData::SortedItems)
-struct Unknown_DataManager {
-    uint64_t unk000;
-    uint64_t unk008;
-    uint64_t unk010;
-    uint64_t unk018;
-    uint64_t unk020;
-    uint64_t unk028;
-    uint64_t unk030;
-    uint64_t unk038;
-    uint64_t unk040;
-    uint64_t unk048;
-    uint64_t unk050;
-    uint64_t unk058;
-    uint64_t unk060;
-    uint64_t unk068;
-    uint64_t unk070;
-    uint64_t unk078;
-    uint64_t unk080;
-    uint64_t unk088;
-    uint64_t unk090;
-    uint64_t unk098;
-    uint64_t unk0a0;
-    uint64_t unk0a8;
-    uint64_t unk0b0;
-    uint64_t unk0b8;
-    uint64_t unk0c0;
-    uint64_t unk0c8;
-    uint64_t unk0d0;
-    uint64_t unk0d8;
-    uint64_t unk0e0;
-    uint64_t unk0e8;
-    uint64_t unk0f0;
-    uint64_t unk0f8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
-    uint64_t unk118;
-    uint64_t unk120;
-    uint64_t unk128;
-    uint64_t unk130;
-    uint64_t unk138;
-    uint64_t unk140;
-    uint64_t unk148;
-    uint64_t unk150;
-    uint64_t unk158;
-    uint64_t unk160;
-    uint64_t unk168;
-    uint64_t unk170;
-    uint64_t unk178;
-    uint64_t unk180;
-    uint64_t unk188;
-    uint64_t unk190;
-    uint64_t unk198;
-    uint64_t unk1a0;
-    uint64_t unk1a8;
-    uint64_t unk1b0;
-    uint64_t unk1b8;
-    uint64_t unk1c0;
-    uint64_t unk1c8;
-    uint64_t unk1d0;
-    uint64_t unk1d8;
-    uint64_t unk1e0;
-    uint64_t unk1e8;
-    uint64_t unk1f0;
-    uint64_t unk1f8;
-    uint64_t unk200;
-    uint64_t unk208;
-    uint64_t unk210;
-    uint64_t unk218;
-    uint64_t unk220;
-    uint64_t unk228;
-    uint64_t unk230;
-    uint64_t unk238;
-    uint64_t unk240;
-    uint64_t unk248;
-    uint64_t unk250;
-    uint64_t unk258;
-    uint64_t unk260;
-    uint64_t unk268;
-    uint64_t unk270;
-    uint64_t unk278;
-    uint64_t unk280;
-    uint64_t unk288;
-    uint64_t unk290;
-    uint64_t unk298;
-    uint64_t unk2a0;
-    uint64_t unk2a8;
-    uint64_t unk2b0;
-    uint64_t unk2b8;
-    uint64_t unk2c0;
-    uint64_t unk2c8;
-    uint64_t unk2d0;
-    uint64_t unk2d8;
-    uint64_t unk2e0;
-    uint64_t unk2e8;
-    uint64_t unk2f0;
-    uint64_t unk2f8;
-    uint64_t unk300;
-    uint64_t unk308;
-    uint64_t unk310;
-    uint64_t unk318;
-    uint64_t unk320;
-    uint64_t unk328;
-    uint64_t unk330;
-    uint64_t unk338;
-    uint64_t unk340;
-    uint64_t unk348;
-    uint64_t unk350;
-    uint64_t unk358;
-    uint64_t unk360;
-    uint64_t unk368;
-    uint64_t unk370;
-    uint64_t unk378;
-    uint64_t unk380;
-    uint64_t unk388;
-    uint64_t unk390;
-    uint64_t unk398;
-    uint64_t unk3a0;
-    uint64_t unk3a8;
-    uint64_t unk3b0;
-    uint64_t unk3b8;
-    uint64_t unk3c0;
-    uint64_t unk3c8;
-    uint64_t unk3d0;
-    uint64_t unk3d8;
-    uint64_t unk3e0;
-    uint64_t unk3e8;
-    uint64_t unk3f0;
-    uint64_t unk3f8;
-    uint64_t unk400;
-    uint64_t unk408;
-    uint64_t unk410;
-    uint64_t unk418;
-    uint64_t unk420;
-    uint64_t unk428;
-    uint64_t unk430;
-    uint64_t unk438;
-    uint64_t unk440;
-    uint64_t unk448;
-    uint64_t unk450;
-    uint64_t unk458;
-    uint64_t unk460;
-    uint64_t unk468;
-    uint64_t unk470;
-    uint64_t unk478;
-    uint64_t unk480;
-    uint64_t unk488;
-    uint64_t unk490;
-    uint64_t unk498;
-    uint64_t unk4a0;
-    Unknown_ItemArray SortedItems;
-};
-
-extern Unknown_DataManager* BSTSingletonSDMBase_pinstanceS_40;
-
-// The keys of an inventory entry's handle id and stack ids.
-extern BSFixedString PipboyInventoryData_HandleIDKeySC;
-extern BSFixedString PipboyInventoryData_StackIDKeySC;
-
-// src: PC_PDB_2019 TESForm
-class TESBoundObject {
-public:
-    virtual ~TESBoundObject();
-
-    uint64_t unk08;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t unk18;
-    uint8_t formType;
-};
-
-// src: PC_PDB_2019 BGSInventoryItem
-class BGSInventoryItem {
-public:
-    // src: PC_PDB_2019 BGSInventoryItem::Stack
-    class Stack {
-    public:
-        virtual ~Stack();
-
-        uint32_t refCount;
-        Stack* spNextStack;
-        void* spExtra;
-        uint32_t uiCount;
-        uint16_t usFlags;
-    };
-
-    const Stack* GetStackAt(uint32_t auiIndex) const;
-
-    TESBoundObject* pObject;
-    Stack* spStackData;
-};
-
-// src: f4decomp_symbols.json (BGSInventoryInterface::RequestInventoryItem)
-class BGSInventoryInterface {
-public:
-    const BGSInventoryItem* RequestInventoryItem(const uint32_t& arHandleID) const;
-};
-
-extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_49;
-
-// src: PC_PDB_2019 PipboyInventoryMenu
-class PipboyInventoryMenu {
-public:
-    virtual ~PipboyInventoryMenu();
-
-    // PipboyInventoryMenu::DropItem.  src: PC_PDB_2019 0x140b8f370
-    static void DropItem(uint32_t auiHandleID, Unknown_IDArray& arStackIDs, uint32_t auiCount);
-    void UpdateItem3D(int aiSelectedIndex);
-    void DropCurrentItem(int aiSelectedIndex, uint32_t auiCount);
-
-    uint64_t unk08;
-    uint64_t unk10;
-};
-
-// Drops auiCount of the selected inventory entry, from all of its stacks, and updates the shown model when the
-// entry is gone or a single weapon is left.
-// src: PC_PDB_2019 0x140b8e5e0
-void PipboyInventoryMenu::DropCurrentItem(int aiSelectedIndex, uint32_t auiCount)
-{
-    PipboyObject* pItem = BSTSingletonSDMBase_pinstanceS_40->SortedItems.GetItem(aiSelectedIndex);
-    uint32_t handleID = pItem->GetMember<Unknown_UIntValue>(PipboyInventoryData_HandleIDKeySC)->Value;
-    PipboyArray* pStacks = pItem->GetMember<PipboyArray>(PipboyInventoryData_StackIDKeySC);
-    const BGSInventoryItem* pInvItem = BSTSingletonSDMBase_pinstanceS_49->RequestInventoryItem(handleID);
-    uint32_t uiTotal = 0;
-    Unknown_IDArray stackIDs;
-    for (uint32_t i = 0; i < pStacks->GetSize(); ++i) {
-        uint32_t uiStackID = static_cast<Unknown_UIntValue*>(pStacks->Data()[i])->Value;
-        const BGSInventoryItem::Stack* pStack = pInvItem->GetStackAt(uiStackID);
-        if (pStack) {
-            uiTotal += pStack->uiCount;
-            stackIDs.Add(uiStackID);
-        }
-    }
-    DropItem(handleID, stackIDs, auiCount);
-    uint32_t uiRemaining = uiTotal - auiCount;
-    if (uiRemaining == 0 || (pInvItem->pObject && pInvItem->pObject->formType == 0x2c && uiRemaining == 1)) {
-        UpdateItem3D(aiSelectedIndex);
-    }
-}
-}   // namespace ns_PipboyInventoryMenu_DropCurrentItem
 
 // @f4 0x140b8e890
 namespace ns_PipboyInventoryMenu_UpdatePageFilter {
@@ -1341,7 +891,7 @@ public:
 // The name of the filter member.  src: reasoned
 extern BSFixedStringCS PipboyInventoryMenu_ScaleformInvFilterNameSC;
 // The inventory page shown.  src: reasoned
-extern uint32_t CurrFilterIndex_2;
+extern uint32_t CurrFilterIndex;
 // The item filter of each inventory page.  src: reasoned
 extern const int32_t TabFiltersC[];
 
@@ -1358,7 +908,7 @@ public:
 // Gives the movie the item filter of the page shown.
 void PipboyInventoryMenu::UpdatePageFilter()
 {
-    Scaleform::GFx::Value filter(TabFiltersC[CurrFilterIndex_2]);
+    Scaleform::GFx::Value filter(TabFiltersC[CurrFilterIndex]);
     dataObj->SetMember(PipboyInventoryMenu_ScaleformInvFilterNameSC.QString(), filter);
 }
 }   // namespace ns_PipboyInventoryMenu_UpdatePageFilter
@@ -1447,7 +997,7 @@ public:
 // The name of the stored-selection array member.
 extern BSFixedStringCS PipboyInventoryMenu_ScaleformInvSelectedItemSC;
 // The saved list position of each inventory tab.
-extern int32_t StoredSelections_3[7];
+extern int32_t StoredSelections[7];
 
 // src: PC_PDB_2019
 class PipboyInventoryMenu {
@@ -1466,7 +1016,7 @@ void PipboyInventoryMenu::UpdateStoredSelections()
     selections.RemoveElements(0);
     selections.SetArraySize(7);
     for (uint32_t i = 0; i < 7; ++i) {
-        selections.SetElement(i, Scaleform::GFx::Value(StoredSelections_3[i]));
+        selections.SetElement(i, Scaleform::GFx::Value(StoredSelections[i]));
     }
 }
 }   // namespace ns_PipboyInventoryMenu_UpdateStoredSelections
@@ -1657,9 +1207,9 @@ public:
     PipboyArrayElements<PipboyValue*> InventoryItems;   // +0x4a8
 };
 
-extern "C" PipboyDataManager* BSTSingletonSDMBase_pinstanceS_40;
-extern "C" unsigned int StoredSelections_3[];   // StoredSelections
-extern "C" unsigned int CurrFilterIndex_2;     // CurrFilterIndex
+extern "C" PipboyDataManager* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
+extern "C" unsigned int StoredSelections[];   // StoredSelections
+extern "C" unsigned int CurrFilterIndex;     // CurrFilterIndex
 extern "C" BSFixedString PipboyInventoryData_SortModeKeySC;    // sort-field member name
 extern "C" BSFixedStringCS PipboyInventoryMenu_ScaleformSortModeSC;  // sort-field property name
 
@@ -1679,10 +1229,10 @@ public:
 
 void PipboyInventoryMenu::ToggleNextValidSort(Scaleform::GFx::Value aInvPage)
 {
-    unsigned int uiSelection = StoredSelections_3[CurrFilterIndex_2];
+    unsigned int uiSelection = StoredSelections[CurrFilterIndex];
     PipboyValue* pSelected = 0;
     unsigned int uiIndex = 0;
-    const PipboyArrayElements<PipboyValue*>& kItems = BSTSingletonSDMBase_pinstanceS_40->InventoryItems;
+    const PipboyArrayElements<PipboyValue*>& kItems = BSTSingletonSDMBase_pinstanceS_PipboyDataManager->InventoryItems;
     for (PipboyArrayElements<PipboyValue*>::iterator kIter = kItems.begin(); kIter != kItems.end(); ++uiIndex, ++kIter) {
         if (uiIndex == uiSelection) {
             pSelected = *kIter;
@@ -1695,16 +1245,16 @@ void PipboyInventoryMenu::ToggleNextValidSort(Scaleform::GFx::Value aInvPage)
     else
         uiSelectedID = 0xFFFFFFFF;
 
-    SortItems(CurrFilterIndex_2);
+    SortItems(CurrFilterIndex);
 
-    const PipboyObject* pInventory = BSTSingletonSDMBase_pinstanceS_40->pInventoryObject;
+    const PipboyObject* pInventory = BSTSingletonSDMBase_pinstanceS_PipboyDataManager->pInventoryObject;
     Scaleform::GFx::Value* pMenuObj = this->pMenuObj;
     {
         Scaleform::GFx::Value kSort(pInventory->GetPrimitiveMember<int>(PipboyInventoryData_SortModeKeySC)->Value);
         pMenuObj->SetMember(PipboyInventoryMenu_ScaleformSortModeSC.QString(), kSort);
     }
 
-    unsigned int uiNewIndex = BSTSingletonSDMBase_pinstanceS_40->InventoryData.GetIndexFromObjectID(uiSelectedID);
+    unsigned int uiNewIndex = BSTSingletonSDMBase_pinstanceS_PipboyDataManager->InventoryData.GetIndexFromObjectID(uiSelectedID);
     Scaleform::GFx::Value kArg(uiNewIndex != 0xFFFFFFFF ? static_cast<int>(uiNewIndex) : -1);
     aInvPage.Invoke("onSortComplete", &kArg, 1);
 }
@@ -1897,9 +1447,9 @@ public:
     PipboyArrayElements<PipboyValue*> InventoryItems;   // +0x4a8
 };
 
-extern "C" PipboyDataManager* BSTSingletonSDMBase_pinstanceS_40;
-extern "C" PipboyInventoryData::SORT_ON_FIELD StoredSortMethods_2[];   // StoredSortMethods
-extern "C" unsigned int CurrFilterIndex_2;     // CurrFilterIndex
+extern "C" PipboyDataManager* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
+extern "C" PipboyInventoryData::SORT_ON_FIELD StoredSortMethods[];   // StoredSortMethods
+extern "C" unsigned int CurrFilterIndex;     // CurrFilterIndex
 extern "C" BSFixedString PipboyInventoryData_SortModeKeySC;    // sort-field member name
 extern "C" BSFixedStringCS PipboyInventoryMenu_ScaleformSortModeSC;  // sort-field property name
 
@@ -1918,9 +1468,9 @@ public:
 
 void PipboyInventoryMenu::SetItemSortingForTab()
 {
-    BSTSingletonSDMBase_pinstanceS_40->InventoryData.SortItems(StoredSortMethods_2[CurrFilterIndex_2]);
+    BSTSingletonSDMBase_pinstanceS_PipboyDataManager->InventoryData.SortItems(StoredSortMethods[CurrFilterIndex]);
 
-    const PipboyObject* pInventory = BSTSingletonSDMBase_pinstanceS_40->pInventoryObject;
+    const PipboyObject* pInventory = BSTSingletonSDMBase_pinstanceS_PipboyDataManager->pInventoryObject;
     Scaleform::GFx::Value* pMenuObj = this->pMenuObj;
     Scaleform::GFx::Value kSort(pInventory->GetPrimitiveMember<int>(PipboyInventoryData_SortModeKeySC)->Value);
     pMenuObj->SetMember(PipboyInventoryMenu_ScaleformSortModeSC.QString(), kSort);
@@ -1979,8 +1529,8 @@ private:
 };
 }
 
-extern "C" InventoryInterface::Handle* InventoryInterface_Handle_ctor_u_int(InventoryInterface::Handle*, const unsigned int&);
-inline InventoryInterface::Handle::Handle(const unsigned int& id) { InventoryInterface_Handle_ctor_u_int(this, id); }
+extern "C" InventoryInterface::Handle* InventoryInterface_Handle_ctor_uint(InventoryInterface::Handle*, const unsigned int&);
+inline InventoryInterface::Handle::Handle(const unsigned int& id) { InventoryInterface_Handle_ctor_uint(this, id); }
 
 class ActorEquipManager {
 public:
@@ -1998,8 +1548,8 @@ void SendStatUpdateEvent(const BSFixedString& stat);
 
 extern "C" bool MiscStatManager_SetStat(unsigned int category, const BSFixedString& stat, const char* label, int delta, bool track);
 extern Actor* pPlayer_2;
-extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_71;
-extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_49;
+extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
+extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 extern BGSListForm* FutureRetroHolotapes_DO_pForm;
 extern const BSFixedString TESTrackedEvents_strPlayedFutureRetroHolotape;
 
@@ -2020,10 +1570,10 @@ void PipboyInventoryMenu::UseItem(unsigned int handleID, unsigned int stackIndex
     PlayerCharacter::ScopedInventoryChangeMessageContext suppressMessages(true, false);
     {
         const InventoryInterface::Handle handle(handleID);
-        used = BSTSingletonSDMBase_pinstanceS_71->ToggleEquipItem(pPlayer_2, handle, stackIndex, nullptr, true, false);
+        used = BSTSingletonSDMBase_pinstanceS_ActorEquipManager->ToggleEquipItem(pPlayer_2, handle, stackIndex, nullptr, true, false);
     }
     if (used) {
-        TESBoundObject* object = BSTSingletonSDMBase_pinstanceS_49->GetObjectA(handleID);
+        TESBoundObject* object = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->GetObjectA(handleID);
         if (object) {
             const TESForm::FormType formType = object->formType;
             if (formType == TESForm::kNote) {
@@ -2039,88 +1589,6 @@ void PipboyInventoryMenu::UseItem(unsigned int handleID, unsigned int stackIndex
     }
 }
 }   // namespace ns_PipboyInventoryMenu_UseItem
-
-// @f4 0x140b8f370
-namespace ns_PipboyInventoryMenu_DropItem {
-// src: PC_PDB_2019 0x140b8f370
-class TESForm { public: char formData[0x1a]; unsigned char formType; };
-class TESBoundObject : public TESForm {};
-class BGSInventoryItem { public: TESBoundObject* object; };
-class TBO_InstanceData { public: virtual ~TBO_InstanceData(); long refCount; };
-class BGSObjectInstance {
-public:
-    BGSObjectInstance(TESForm*,TBO_InstanceData*);
-    TESForm* form;
-    TBO_InstanceData* instance;
-    ~BGSObjectInstance() { TBO_InstanceData* data = instance; if (data && !_InterlockedDecrement(&data->refCount)) delete data; }
-};
-template<class T,class Alloc> class BSTArray : public Alloc, public BSTArrayBase {};
-void BSTArrayBase_ctor(BSTArrayBase*);
-void BSTArrayBase_dtor(BSTArrayBase*);
-class BSTSmallArrayHeapAllocatorCore {
-public:
-    unsigned capacity:31, local:1;
-    union { void* heap; unsigned inlineValues[4]; };
-    void Deallocate();
-};
-class StackData : public BSTSmallArrayHeapAllocatorCore, public BSTArrayBase {
-public:
-    StackData() { capacity = 0; local = 1; BSTArrayBase_ctor(this); }
-    ~StackData() { if (local || heap) { Deallocate(); size = 0; } BSTArrayBase_dtor(this); }
-};
-typedef BSTArray<unsigned,BSTArrayHeapAllocator> StackIDs;
-struct StackVisitor { StackData& output; };
-void BSTArray_unsigned_int_BSTArrayHeapAllocator_ForEach_lambda_c9117b68(StackIDs&,const StackVisitor&);
-struct DropHandle { unsigned value; };
-class PlayerCharacter {
-public:
-    class ScopedInventoryChangeMessageContext {
-    public:
-        bool previous[2];
-        ScopedInventoryChangeMessageContext(bool,bool);
-        ~ScopedInventoryChangeMessageContext();
-    };
-    struct Methods {
-        void* preceding[235];
-        DropHandle* (*Drop)(PlayerCharacter*,DropHandle*,const BGSObjectInstance&,StackData&,unsigned,void*,void*);
-    }* methods;
-};
-class BGSInventoryInterface {
-public:
-    TESBoundObject* GetObjectA(const unsigned&) const;
-    bool IsItemQuestObject(const unsigned&,unsigned) const;
-    const BGSInventoryItem* RequestInventoryItem(const unsigned&) const;
-};
-extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_49;
-extern PlayerCharacter* pPlayer_2;
-extern const char* sDropQuestItemWarning_uValue_str;
-extern const char* sNoKeyDropWarning_uValue_str;
-namespace SendHUDMessage { void ShowHUDMessage(const char*,const char*,bool,bool); }
-class PipboyInventoryMenu {
-public: static void DropItem(unsigned handleID,StackIDs& stackIDs,unsigned auiCount);
-};
-void PipboyInventoryMenu::DropItem(unsigned handleID,StackIDs& stackIDs,unsigned auiCount) {
-    PlayerCharacter::ScopedInventoryChangeMessageContext scopedMessageContext(true,false);
-    TESBoundObject* object = BSTSingletonSDMBase_pinstanceS_49->GetObjectA(handleID);
-    if (object) {
-        if (stackIDs.size && BSTSingletonSDMBase_pinstanceS_49->IsItemQuestObject(handleID,static_cast<unsigned*>(stackIDs.data)[0])) {
-            SendHUDMessage::ShowHUDMessage(sDropQuestItemWarning_uValue_str,0,true,true);
-        } else if (object->formType == 0x2f) {
-            SendHUDMessage::ShowHUDMessage(sNoKeyDropWarning_uValue_str,0,true,true);
-        } else {
-            const BGSInventoryItem* item = BSTSingletonSDMBase_pinstanceS_49->RequestInventoryItem(handleID);
-            if (item) {
-                StackData stackDataA;
-                StackVisitor visitor = {stackDataA};
-                BSTArray_unsigned_int_BSTArrayHeapAllocator_ForEach_lambda_c9117b68(stackIDs,visitor);
-                BGSObjectInstance instance(item->object,0);
-                DropHandle result;
-                pPlayer_2->methods->Drop(pPlayer_2,&result,instance,stackDataA,auiCount,0,0);
-            }
-        }
-    }
-}
-}   // namespace ns_PipboyInventoryMenu_DropItem
 
 // @f4 0x140b90690
 namespace ns_PipboyInventoryMenu_PopulatePaperdollInfo {
@@ -2182,21 +1650,21 @@ struct Unknown_State {
 
 class Unknown_Owner;
 class Unknown_Key;
-class Unknown1409cc980;
+class Unknown;
 extern Unknown_Key PipboyInventoryData_PaperdollKeySC;
 extern Unknown_Key PipboyInventoryData_IsPowerArmorItemKeySC;
-extern Unknown1409cc980* pPlayer_2;
+extern Unknown* pPlayer_2;
 ObjectWithValue28* PipboyObject_GetMember_PipboyArray_PipboyLogMenu(Unknown_Owner* owner, Unknown_Key* key);
 Unknown_State* PipboyObject_GetMember_PipboyPrimitiveValue_bool_PipboyInventoryMenu(Unknown_Owner* owner, Unknown_Key* key);
-bool PowerArmor_QActorInPowerArmor(Unknown1409cc980* object);
+bool PowerArmor_QActorInPowerArmor(Unknown* object);
 
-class Unknown140b90690 {
+class LocalUnknown {
 public:
     void PipboyInventoryMenu_PopulatePaperdollInfo(Unknown_Owner* owner, Unknown_Value* list);
 };
 
 // Refills the list with one flag per entry of the owner's collection.
-void Unknown140b90690::PipboyInventoryMenu_PopulatePaperdollInfo(Unknown_Owner* owner, Unknown_Value* list)
+void LocalUnknown::PipboyInventoryMenu_PopulatePaperdollInfo(Unknown_Owner* owner, Unknown_Value* list)
 {
     list->objectInterface->Scaleform_GFx_Value_ObjectInterface_RemoveElements(list->data.pointer, 0, -1);
     if (owner) {
@@ -2213,6 +1681,280 @@ void Unknown140b90690::PipboyInventoryMenu_PopulatePaperdollInfo(Unknown_Owner* 
     }
 }
 }   // namespace ns_PipboyInventoryMenu_PopulatePaperdollInfo
+
+// @f4 0x140b90970
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+namespace ns_PipboyInventoryMenu_ReadItem {
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+
+class BGSInventoryItem;
+class ExtraDataList;
+class TESForm;
+class TESObjectREFR;
+class TESObjectBOOK;
+
+class NiMatrix3 {
+public:
+    float entry[3][4];
+};
+
+class BGSInventoryInterface {
+public:
+    const BGSInventoryItem* RequestInventoryItem(const unsigned int& arHandleID) const;
+};
+extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
+extern const ExtraDataList* BGSInventoryItem_GetExtraDataAt(const BGSInventoryItem* self, unsigned int auiIndex);
+
+class DynamicMemoryManagementPol;
+template <class T, int N, class Pol>
+class BSStringT {
+public:
+    char* pString;
+    uint16_t usLen;
+    uint16_t usMaxLen;
+    BSStringT() : pString(0), usLen(0), usMaxLen(0) {}
+    ~BSStringT() {
+        char* pBuffer = pString;
+        if (pBuffer)
+            MemoryManager::Instance().Deallocate(pBuffer, false);
+    }
+};
+
+typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
+
+class TESDescription {
+public:
+    unsigned __int64 descriptionData[2];
+    void GetDescription(BSString& arOutString, const TESForm* apForm) const;
+};
+
+class Inventory3DManager {
+public:
+    float GetModelScale() const;
+    NiMatrix3 GetModelRotation() const;
+    NiPoint3 GetModelTranslate() const;
+};
+
+class PipboyManager {
+public:
+    unsigned __int64 managerData[8];
+    Inventory3DManager Inventory3D;
+};
+extern PipboyManager* BSTSingletonSDMBase_pinstanceS_PipboyManager;
+
+class BookMenu {
+public:
+    static void OpenBookMenu(const BSString& astrBookText, const ExtraDataList* apExtraDataList, TESObjectREFR* apBookREFR,
+                             TESObjectBOOK* apBookObject, NiPoint3 aLocation, const NiMatrix3& aRotation, float afScale,
+                             bool abInWorld);
+};
+
+struct ObjectRefHandle {
+    unsigned int id;
+    ObjectRefHandle() {}
+};
+
+class TESBoundObject {
+public:
+    unsigned __int64 formData[0x1d];
+};
+
+struct BSTSmallArrayHeapAllocatorCore {
+    unsigned int capacity : 31;
+    unsigned int bLocal : 1;
+    void* pHeap;
+    unsigned __int64 localBuffer;
+    BSTSmallArrayHeapAllocatorCore() { capacity = 0; bLocal = 1; }
+    void Deallocate();
+};
+
+struct StackArray : BSTSmallArrayHeapAllocatorCore, BSTArrayBase {
+    ~StackArray() {
+        if (bLocal || pHeap) {
+            Deallocate();
+            size = 0;
+        }
+    }
+};
+
+struct RemoveItemData {
+    StackArray stackData;
+    TESBoundObject* pItem;
+    unsigned int uiCount;
+    int eReason;
+    __m128i vTarget;
+    unsigned __int64 dropLoc;
+    explicit RemoveItemData(TESBoundObject* apItem)
+        : pItem(apItem), uiCount(1), eReason(0), vTarget(_mm_setzero_si128()), dropLoc(0) {}
+};
+
+class PlayerCharacter {
+public:
+    struct ScopedInventoryChangeMessageContext {
+        bool bFlagA;
+        bool bFlagB;
+        ScopedInventoryChangeMessageContext(bool abA, bool abB);
+        ~ScopedInventoryChangeMessageContext();
+    };
+};
+
+class TESObjectREFR {
+public:
+    virtual void ObjectMethod0();
+    virtual void ObjectMethod1();
+    virtual void ObjectMethod2();
+    virtual void ObjectMethod3();
+    virtual void ObjectMethod4();
+    virtual void ObjectMethod5();
+    virtual void ObjectMethod6();
+    virtual void ObjectMethod7();
+    virtual void ObjectMethod8();
+    virtual void ObjectMethod9();
+    virtual void ObjectMethod10();
+    virtual void ObjectMethod11();
+    virtual void ObjectMethod12();
+    virtual void ObjectMethod13();
+    virtual void ObjectMethod14();
+    virtual void ObjectMethod15();
+    virtual void ObjectMethod16();
+    virtual void ObjectMethod17();
+    virtual void ObjectMethod18();
+    virtual void ObjectMethod19();
+    virtual void ObjectMethod20();
+    virtual void ObjectMethod21();
+    virtual void ObjectMethod22();
+    virtual void ObjectMethod23();
+    virtual void ObjectMethod24();
+    virtual void ObjectMethod25();
+    virtual void ObjectMethod26();
+    virtual void ObjectMethod27();
+    virtual void ObjectMethod28();
+    virtual void ObjectMethod29();
+    virtual void ObjectMethod30();
+    virtual void ObjectMethod31();
+    virtual void ObjectMethod32();
+    virtual void ObjectMethod33();
+    virtual void ObjectMethod34();
+    virtual void ObjectMethod35();
+    virtual void ObjectMethod36();
+    virtual void ObjectMethod37();
+    virtual void ObjectMethod38();
+    virtual void ObjectMethod39();
+    virtual void ObjectMethod40();
+    virtual void ObjectMethod41();
+    virtual void ObjectMethod42();
+    virtual void ObjectMethod43();
+    virtual void ObjectMethod44();
+    virtual void ObjectMethod45();
+    virtual void ObjectMethod46();
+    virtual void ObjectMethod47();
+    virtual void ObjectMethod48();
+    virtual void ObjectMethod49();
+    virtual void ObjectMethod50();
+    virtual void ObjectMethod51();
+    virtual void ObjectMethod52();
+    virtual void ObjectMethod53();
+    virtual void ObjectMethod54();
+    virtual void ObjectMethod55();
+    virtual void ObjectMethod56();
+    virtual void ObjectMethod57();
+    virtual void ObjectMethod58();
+    virtual void ObjectMethod59();
+    virtual void ObjectMethod60();
+    virtual void ObjectMethod61();
+    virtual void ObjectMethod62();
+    virtual void ObjectMethod63();
+    virtual void ObjectMethod64();
+    virtual void ObjectMethod65();
+    virtual void ObjectMethod66();
+    virtual void ObjectMethod67();
+    virtual void ObjectMethod68();
+    virtual void ObjectMethod69();
+    virtual void ObjectMethod70();
+    virtual void ObjectMethod71();
+    virtual void ObjectMethod72();
+    virtual void ObjectMethod73();
+    virtual void ObjectMethod74();
+    virtual void ObjectMethod75();
+    virtual void ObjectMethod76();
+    virtual void ObjectMethod77();
+    virtual void ObjectMethod78();
+    virtual void ObjectMethod79();
+    virtual void ObjectMethod80();
+    virtual void ObjectMethod81();
+    virtual void ObjectMethod82();
+    virtual void ObjectMethod83();
+    virtual void ObjectMethod84();
+    virtual void ObjectMethod85();
+    virtual void ObjectMethod86();
+    virtual void ObjectMethod87();
+    virtual void ObjectMethod88();
+    virtual void ObjectMethod89();
+    virtual void ObjectMethod90();
+    virtual void ObjectMethod91();
+    virtual void ObjectMethod92();
+    virtual void ObjectMethod93();
+    virtual void ObjectMethod94();
+    virtual void ObjectMethod95();
+    virtual void ObjectMethod96();
+    virtual void ObjectMethod97();
+    virtual void ObjectMethod98();
+    virtual void ObjectMethod99();
+    virtual void ObjectMethod100();
+    virtual void ObjectMethod101();
+    virtual void ObjectMethod102();
+    virtual void ObjectMethod103();
+    virtual void ObjectMethod104();
+    virtual void ObjectMethod105();
+    virtual void ObjectMethod106();
+    virtual void ObjectMethod107();
+    virtual void ObjectMethod108();
+    virtual ObjectRefHandle RemoveItem(RemoveItemData& arData);
+};
+extern TESObjectREFR* pPlayer_2;
+
+class TESObjectBOOK : public TESBoundObject {
+public:
+    TESDescription description;
+    unsigned __int64 bookData[0x0f];
+    unsigned char ucFlags;
+    bool Read(TESObjectREFR* apActionRef);
+};
+
+class PipboyInventoryMenu {
+public:
+    static bool ReadItem(TESBoundObject* apObj, unsigned int aHandleID, unsigned int auiStackID, bool& arItemWasConsumed);
+};
+
+// src: PC_PDB_2019 0x140b90970
+bool PipboyInventoryMenu::ReadItem(TESBoundObject* apObj, unsigned int aHandleID, unsigned int auiStackID, bool& arItemWasConsumed)
+{
+    TESObjectBOOK* pBook = static_cast<TESObjectBOOK*>(apObj);
+    if (!(pBook->ucFlags & 4)) {
+        const BGSInventoryItem* pItem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(aHandleID);
+        const ExtraDataList* pExtra = pItem ? BGSInventoryItem_GetExtraDataAt(pItem, auiStackID) : 0;
+        BSString booktext;
+        pBook->description.GetDescription(booktext, 0);
+        Inventory3DManager* pManager = &BSTSingletonSDMBase_pinstanceS_PipboyManager->Inventory3D;
+        BookMenu::OpenBookMenu(booktext, pExtra, 0, pBook, pManager->GetModelTranslate(), pManager->GetModelRotation(),
+                               pManager->GetModelScale(), false);
+        arItemWasConsumed = false;
+        return true;
+    }
+    if (pBook->Read(pPlayer_2)) {
+        PlayerCharacter::ScopedInventoryChangeMessageContext scopedMessageContext(true, false);
+        RemoveItemData data(pBook);
+        pPlayer_2->RemoveItem(data);
+        arItemWasConsumed = true;
+        return true;
+    }
+    return false;
+}
+}   // namespace ns_PipboyInventoryMenu_ReadItem
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
 // @f4 0x140b92800
 namespace ns_PipboySubMenu_UpdateSimpleDataEntry_long_int {

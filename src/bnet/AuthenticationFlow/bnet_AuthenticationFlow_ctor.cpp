@@ -24,11 +24,11 @@ struct ErrorPropagation;
 
 // vftables the constructor stores: the Sequence base (Job at +0, IJobCollection at +0x18)
 // and the flow itself (Job, IJobCollection, and the Observable subobject at +0x120).
-extern const void* const bnet_Sequence_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_vftable[];
-extern const void* const bnet_Sequence_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_vftable_2[];
+extern const void* const bnet_Sequence_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_vftable_Job[];
+extern const void* const bnet_Sequence_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_vftable_IJobCollection[];
+extern const void* const bnet_AuthenticationFlow_vftable_Job[];
+extern const void* const bnet_AuthenticationFlow_vftable_IJobCollection[];
 extern const void* const bnet_AuthenticationFlow_vftable[];
-extern const void* const bnet_AuthenticationFlow_vftable_2[];
-extern const void* const bnet_AuthenticationFlow_vftable_3[];
 
 enum BNetError;
 
@@ -155,8 +155,8 @@ public:
     Sequence()
     {
         bnet_Composite_bnet_ta_NonThreadSafe_ctor(this);
-        vtableJob = bnet_Sequence_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_vftable;
-        vtableIJobCollection = bnet_Sequence_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_vftable_2;
+        vtableJob = bnet_Sequence_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_vftable_Job;
+        vtableIJobCollection = bnet_Sequence_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_vftable_IJobCollection;
     }
 
     ~Sequence();
@@ -182,9 +182,9 @@ class AuthenticationFlow : public Sequence<ta::NonThreadSafe, ErrorPropagation>
     // constructed and before the callback is cloned, where the game writes them.
     const Callback& InstallVTables(const Callback& callback)
     {
-        vtableJob = bnet_AuthenticationFlow_vftable;
-        vtableIJobCollection = bnet_AuthenticationFlow_vftable_2;
-        completion.vtable = bnet_AuthenticationFlow_vftable_3;
+        vtableJob = bnet_AuthenticationFlow_vftable_Job;
+        vtableIJobCollection = bnet_AuthenticationFlow_vftable_IJobCollection;
+        completion.vtable = bnet_AuthenticationFlow_vftable;
         return callback;
     }
 

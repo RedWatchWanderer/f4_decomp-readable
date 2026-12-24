@@ -62,14 +62,14 @@ const void* getVtableBSTimerModifier() {
 namespace ns_init_BSTimerModifierClass {
 extern unsigned char BSTimerModifierClass_Members[];
 extern unsigned char BSTimerModifier_Default[];
-extern unsigned char hkbModifierClass_2[];
+extern unsigned char hkbModifierClass[];
 extern unsigned char BSTimerModifierClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, void*, int64_t, int, int);
 
 void init_BSTimerModifierClass()
 {
-    hkClass_ctor(BSTimerModifierClass, "BSTimerModifier", hkbModifierClass_2, 120, 0, 0, 0, 0, BSTimerModifierClass_Members, 4, BSTimerModifier_Default, 0, 0, 0);
+    hkClass_ctor(BSTimerModifierClass, "BSTimerModifier", hkbModifierClass, 120, 0, 0, 0, 0, BSTimerModifierClass_Members, 4, BSTimerModifier_Default, 0, 0, 0);
 }
 }   // namespace ns_init_BSTimerModifierClass
 
@@ -81,17 +81,17 @@ extern void (*BSTimerModifierTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*BSTimerModifierTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* BSTimerModifierTypeInfo_m_vtable;
 extern unsigned __int64 BSTimerModifierTypeInfo_m_size;
-extern char string_2173[];
-extern char string_2174[];
-void* getVtableBSTimerModifier_BSTimerModifierReflection();
+extern char str_BSTimerModifier[];
+extern char str_BSTimerModifier_2[];
+void* getVtableBSTimerModifier();
 void finishLoadedObjectBSTimerModifier();
 void cleanupLoadedObjectBSTimerModifier();
 
 void init_BSTimerModifierTypeInfo()
 {
-	void* pResult = getVtableBSTimerModifier_BSTimerModifierReflection();
-	BSTimerModifierTypeInfo = string_2173;
-	BSTimerModifierTypeInfo_m_scopedName = string_2174;
+	void* pResult = getVtableBSTimerModifier();
+	BSTimerModifierTypeInfo = str_BSTimerModifier;
+	BSTimerModifierTypeInfo_m_scopedName = str_BSTimerModifier_2;
 	BSTimerModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjectBSTimerModifier;
 	BSTimerModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjectBSTimerModifier;
 	BSTimerModifierTypeInfo_m_vtable = pResult;

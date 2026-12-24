@@ -480,7 +480,7 @@ __forceinline bool hkcdPlanarSolid::Node::isAllocated() const
 __forceinline hkcdPlanarSolid::Node& hkcdPlanarSolid::accessNode(NodeId nodeId)	{	return m_nodes->accessNode(nodeId);	}
 
 // hkArray<PolygonId>::swap, an out-of-line member template instance
-void hkArray_swap_hkcdPlanarSolid(hkArray<hkcdPlanarGeometryPolygonCollection::PolygonId>* self, hkArray<hkcdPlanarGeometryPolygonCollection::PolygonId>& other);
+void hkArray_swap_uint(hkArray<hkcdPlanarGeometryPolygonCollection::PolygonId>* self, hkArray<hkcdPlanarGeometryPolygonCollection::PolygonId>& other);
 
 // src: Havok 2013.2 hkcdPlanarSolid.cpp:1185 (classifyInsideOrBoundaryPolygons)
 //	Special case of the classifies, where only the inside OR boundary polys are needed
@@ -611,7 +611,7 @@ void hkcdPlanarSolid::classifyInsideOrBoundaryPolygons(hkcdPlanarGeometry& polyS
 			}
 
 			// Swap poly ids
-			hkArray_swap_hkcdPlanarSolid(&currInsidePolyIds, nextInsidePolyIds);
+			hkArray_swap_uint(&currInsidePolyIds, nextInsidePolyIds);
 			nextInsidePolyIds.setSize(0);
 		}
 

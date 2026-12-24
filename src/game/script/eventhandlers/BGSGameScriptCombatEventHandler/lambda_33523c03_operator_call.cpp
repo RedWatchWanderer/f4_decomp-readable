@@ -74,7 +74,7 @@ public:
 	T* pPtr;
 };
 
-class ObjectPtr_1412ef700
+class ObjectPtr
 {
 public:
 	void* pPtr;
@@ -99,18 +99,18 @@ public:
 };
 
 // VS2012 std::_Func_base<bool, BSScrapArray<BSScript::Variable>&>: the slots std::function calls
-class FuncBase_1412ef700
+class FuncBase
 {
 public:
-	virtual FuncBase_1412ef700* _Copy(void* apWhere) = 0;
-	virtual FuncBase_1412ef700* _Move(void* apWhere) = 0;
+	virtual FuncBase* _Copy(void* apWhere) = 0;
+	virtual FuncBase* _Move(void* apWhere) = 0;
 	virtual bool _Do_call(BSScrapArray<BSScript::Variable>& arArgs) = 0;
 	virtual const void* _Target_type() const = 0;
 	virtual void _Delete_this(bool abDeallocate) = 0;
 };
 
 // The argument lambda's captures (copied from the event lambda: +0x08, +0x00, +0x10)
-struct ArgsClosure_1412ef700
+struct ArgsClosure
 {
 	void* pCapture0;
 	void* pCapture1;
@@ -119,64 +119,64 @@ struct ArgsClosure_1412ef700
 };
 
 // std::_Func_impl<_Callable_obj<(args lambda)>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<Variable>&>::`vftable'
-extern const void* const std_Func_impl_vftable_61[];
+extern const void* const std_Func_impl_vftable_lambda_b3fc61b5[];
 
 // std::_Callable_obj<lambda> (VS2012): the wrapped closure, built by a forwarding constructor
-struct CallableObj_1412ef700
+struct CallableObj
 {
-	template <class T> CallableObj_1412ef700(T&& aVal) : kObject(static_cast<T&&>(aVal)) {}
-	ArgsClosure_1412ef700 kObject;
+	template <class T> CallableObj(T&& aVal) : kObject(static_cast<T&&>(aVal)) {}
+	ArgsClosure kObject;
 };
 
 // std::_Func_impl<_Callable_obj<lambda>, BSTThreadScrapSTLAllocator<void>, ...> (vptr, callee, allocator)
-struct FuncImpl_1412ef700
+struct FuncImpl
 {
-	typedef BSTThreadScrapSTLAllocator<FuncImpl_1412ef700> Myalty;
+	typedef BSTThreadScrapSTLAllocator<FuncImpl> Myalty;
 
-	FuncImpl_1412ef700(ArgsClosure_1412ef700& arVal, const Myalty& arAx = Myalty()) : pVtbl(std_Func_impl_vftable_61), kCallee(arVal), kMyal(arAx) {}
+	FuncImpl(ArgsClosure& arVal, const Myalty& arAx = Myalty()) : pVtbl(std_Func_impl_vftable_lambda_b3fc61b5), kCallee(arVal), kMyal(arAx) {}
 
 	const void* const* pVtbl;
-	CallableObj_1412ef700 kCallee;
+	CallableObj kCallee;
 	Myalty kMyal;
 };
 
 // BSTThreadScrapFunction<bool (BSScrapArray<BSScript::Variable>&)>: std::function (VS2012) over the thread scrap heap
-class ScrapFunction_1412ef700
+class ScrapFunction
 {
 public:
 	template <class Alloc>
-	ScrapFunction_1412ef700(ArgsClosure_1412ef700 aFunc, const Alloc& aAx)
+	ScrapFunction(ArgsClosure aFunc, const Alloc& aAx)
 	{
 		Reset_alloc(aFunc, aAx);
 	}
-	~ScrapFunction_1412ef700()
+	~ScrapFunction()
 	{
 		Tidy();
 	}
 
 private:
 	template <class Alloc>
-	void Reset_alloc(ArgsClosure_1412ef700& aVal, Alloc aAx)
+	void Reset_alloc(ArgsClosure& aVal, Alloc aAx)
 	{
 		Do_alloc(aVal, aAx);
 	}
 	template <class Alloc>
-	void Do_alloc(ArgsClosure_1412ef700& aVal, Alloc aAx)
+	void Do_alloc(ArgsClosure& aVal, Alloc aAx)
 	{
 		void* pVptr = 0;
-		FuncImpl_1412ef700* pPtr = 0;
-		if (sizeof (FuncImpl_1412ef700) <= sizeof (kSpace))
+		FuncImpl* pPtr = 0;
+		if (sizeof (FuncImpl) <= sizeof (kSpace))
 		{
 			pVptr = &kSpace;
-			pPtr = ::new (pVptr) FuncImpl_1412ef700(aVal);
+			pPtr = ::new (pVptr) FuncImpl(aVal);
 		}
 		else
 		{
-			typename Alloc::template rebind<FuncImpl_1412ef700>::other kAl = aAx;
+			typename Alloc::template rebind<FuncImpl>::other kAl = aAx;
 			pVptr = kAl.allocate(1);
-			pPtr = ::new (pVptr) FuncImpl_1412ef700(aVal, kAl);
+			pPtr = ::new (pVptr) FuncImpl(aVal, kAl);
 		}
-		pImpl = reinterpret_cast<FuncBase_1412ef700*>(pPtr);
+		pImpl = reinterpret_cast<FuncBase*>(pPtr);
 	}
 	void Tidy()
 	{
@@ -196,7 +196,7 @@ private:
 		double dAlign;
 		char cPad[0x18];
 	} kSpace;
-	FuncBase_1412ef700* pImpl;
+	FuncBase* pImpl;
 };
 
 namespace BSScript
@@ -249,7 +249,7 @@ namespace BSScript
 		virtual void v2a();
 		virtual void v2b();
 		virtual void v2c();
-		virtual bool DispatchMethodCall(const ObjectPtr_1412ef700& apSelf, const BSFixedString& asFuncName, const ScrapFunction_1412ef700& akArguments,
+		virtual bool DispatchMethodCall(const ObjectPtr& apSelf, const BSFixedString& asFuncName, const ScrapFunction& akArguments,
 			const BSTSmartPointer<IStackCallbackFunctor>& aspCallback) = 0;   // 0x168
 		virtual void v2e();
 		virtual void v2f();
@@ -262,36 +262,36 @@ namespace BSScript
 
 extern BSFixedString sOnMagicEffectApplyEventC;   // combat event name
 
-struct Target_1412ef700
+struct Target
 {
 	char pad00[0x18];
 	int iCount;
 };
 
-bool GameScript_MagicEffectApplyFilterSet_CheckFilterAndRemove(Target_1412ef700* apTarget, void* apA, void* apB, void* apC);
+bool GameScript_MagicEffectApplyFilterSet_CheckFilterAndRemove(Target* apTarget, void* apA, void* apB, void* apC);
 
-struct EventClosure_1412ef700
+struct EventClosure
 {
 	void* pCapture0;
 	void** ppCapture1;
 	BSScript::IVirtualMachine* pVM;
 	void* pCapture3;
 
-	BSContainer::ForEachResult lambda_33523c03_operator_call(const ObjectPtr_1412ef700& apSelf, Target_1412ef700* const& arpTarget, bool& arbOut) const;
+	BSContainer::ForEachResult BGSGameScriptCombatEventHandler_lambda_33523c03_operator_call(const ObjectPtr& apSelf, Target* const& arpTarget, bool& arbOut) const;
 };
 
 // src: PC_PDB_2019 0x1412ef700
-BSContainer::ForEachResult EventClosure_1412ef700::lambda_33523c03_operator_call(const ObjectPtr_1412ef700& apSelf, Target_1412ef700* const& arpTarget, bool& arbOut) const
+BSContainer::ForEachResult EventClosure::BGSGameScriptCombatEventHandler_lambda_33523c03_operator_call(const ObjectPtr& apSelf, Target* const& arpTarget, bool& arbOut) const
 {
 	arbOut = true;
-	Target_1412ef700* pTarget = arpTarget;
+	Target* pTarget = arpTarget;
 	if (pTarget)
 	{
 		if (GameScript_MagicEffectApplyFilterSet_CheckFilterAndRemove(pTarget, pCapture0, *ppCapture1, pVM->GetSlot198()))
 		{
 			{
-			ArgsClosure_1412ef700 kArgs = { pCapture3, pVM, pCapture0, ppCapture1 };
-			ScrapFunction_1412ef700 kFunc(kArgs, BSTThreadScrapSTLAllocator<void>());
+			ArgsClosure kArgs = { pCapture3, pVM, pCapture0, ppCapture1 };
+			ScrapFunction kFunc(kArgs, BSTThreadScrapSTLAllocator<void>());
 			BSTSmartPointer<BSScript::IStackCallbackFunctor> spCallback;
 			pVM->DispatchMethodCall(apSelf, sOnMagicEffectApplyEventC, kFunc, spCallback);
 			}

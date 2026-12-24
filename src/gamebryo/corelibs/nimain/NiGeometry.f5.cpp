@@ -46,7 +46,7 @@ namespace DirectX {
     extern const XMVECTORF32 g_XMOne;
 }
 
-extern unsigned char BSTScatterTableKernel_deadbeef_365;
+extern unsigned char BSTScatterTableKernel_deadbeef_NiGeometry;
 
 void operator delete[](void* p);
 
@@ -188,7 +188,7 @@ public:
         this->uiSize = 0;
         this->uiFree = 0;
         this->uiLastFree = 0;
-        this->pTerminator = reinterpret_cast<entry_type*>(&BSTScatterTableKernel_deadbeef_365);
+        this->pTerminator = reinterpret_cast<entry_type*>(&BSTScatterTableKernel_deadbeef_NiGeometry);
         pTable = 0;
     }
 
@@ -200,7 +200,7 @@ public:
     // Q14: Inline the retry loop. Each attempt takes a temporary no-op functor.
     __forceinline void SetAt(const key_type& arKey, const mapped_type& arValue) {
         unsigned int uiHash = Hash(arKey);
-        while (!BSTScatterTableKernel_SetAt_NiGeometry(this, pTable, uiHash, arKey, arValue, typename kernel_type::NoOpPreviousValueFunctor()))
+        while (!BSTScatterTableKernel_SetAt_NiGeometry_VertexDist_NoOpPreviousValueFunctor(this, pTable, uiHash, arKey, arValue, typename kernel_type::NoOpPreviousValueFunctor()))
             BSTScatterTableBase_Rehash_NiGeometry(this);
     }
 
@@ -393,7 +393,7 @@ typedef BSTScatterTableBase<VertexKernel::traits_type> VertexTable;
 
 NiPoint3* NiGeometry_CreateWorldVertices(NiGeometry* geometry);
 
-void BSTScatterTableKernel_NoOpFunctor_u_int_NiGeometry_VertexDist(const unsigned int& key, const NiGeometry::VertexDist& value);
+void BSTScatterTableKernel_NoOpFunctor_NiGeometry(const unsigned int& key, const NiGeometry::VertexDist& value);
 
 // Q14: Keep the table destructor, free entry search, both insertions and rehash visible.
 // Cache the allocation before obtaining the memory manager.
@@ -405,7 +405,7 @@ void BSTScatterTableBase_dtor_NiGeometry(VertexTable* table) {
         while (count) {
             --count;
             if (current->pNext) {
-                BSTScatterTableKernel_NoOpFunctor_u_int_NiGeometry_VertexDist(current->first, current->second);
+                BSTScatterTableKernel_NoOpFunctor_NiGeometry(current->first, current->second);
                 current->pNext = 0;
             }
             ++current;
@@ -442,7 +442,7 @@ VertexEntry* BSTScatterTableKernel_GetNewEntry_NiGeometry(VertexKernel* kernel, 
 
 // Q14: Use a single success flag in both insertion overloads.
 // @f4-second-body 0x141bc97e0
-bool BSTScatterTableKernel_SetAt_NiGeometry_2(VertexKernel* kernel, VertexEntry* table, unsigned int hash, VertexEntry* entry) {
+bool BSTScatterTableKernel_SetAt_NiGeometry_VertexDist_BSTScatterTableHeapAllocator(VertexKernel* kernel, VertexEntry* table, unsigned int hash, VertexEntry* entry) {
     bool result = false;
     if (table) {
         VertexEntry* bucket = kernel->Bucket(table, hash);
@@ -497,7 +497,7 @@ void BSTScatterTableBase_Rehash_NiGeometry(VertexTable* table) {
             --oldSize;
             if (current->pNext) {
                 unsigned int h = table->Hash(current->first);
-                BSTScatterTableKernel_SetAt_NiGeometry_2(table, table->pTable, h, current);
+                BSTScatterTableKernel_SetAt_NiGeometry_VertexDist_BSTScatterTableHeapAllocator(table, table->pTable, h, current);
             }
             ++current;
         }
@@ -506,7 +506,7 @@ void BSTScatterTableBase_Rehash_NiGeometry(VertexTable* table) {
 }
 
 // @f4-second-body 0x141bc8a60
-bool BSTScatterTableKernel_SetAt_NiGeometry(VertexKernel* kernel, VertexEntry* apTable, unsigned int auiHash,
+bool BSTScatterTableKernel_SetAt_NiGeometry_VertexDist_NoOpPreviousValueFunctor(VertexKernel* kernel, VertexEntry* apTable, unsigned int auiHash,
                     const unsigned int& arKey, const NiGeometry::VertexDist& arValue,
                     VertexKernel::NoOpPreviousValueFunctor& previous) {
     bool result = false;

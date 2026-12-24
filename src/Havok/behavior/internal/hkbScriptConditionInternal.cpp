@@ -8,7 +8,7 @@
 // @f4 0x141ef29b0
 namespace ns_hkbScriptCondition_isTrue {
 extern "C" DWORD hkMonitorStream_m_instance;
-extern "C" const char string_92[];
+extern "C" const char str_Et[];
 
 struct TimerEntry
 {
@@ -90,7 +90,7 @@ bool hkbScriptCondition::isTrue(hkbContext const& context) const
     hkbLuaBase::callLua(&options, false, &returnValue);
 
     tls = (TimerBuf*)TlsGetValue(hkMonitorStream_m_instance);
-    timer_begin(tls, string_92);
+    timer_begin(tls, str_Et);
     return returnValue;
 }
 }   // namespace ns_hkbScriptCondition_isTrue

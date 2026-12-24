@@ -9,7 +9,7 @@ extern unsigned char Scaleform_RefCountImplCore_vftable[];
 extern unsigned char Scaleform_GFx_Task_vftable[];
 extern unsigned char Scaleform_GFx_LoadBinaryTask_vftable[];
 void Scaleform_RefCountImpl_AddRef(void*, void*);
-void Scaleform_String_ctor_Scaleform_String(void*, void*);
+void Scaleform_String_ctor_SF_String(void*, void*);
 
 struct Scaleform_GFx_LoadBinaryTask_ctor
 {
@@ -44,8 +44,8 @@ Scaleform_GFx_LoadBinaryTask_ctor::Scaleform_GFx_LoadBinaryTask_ctor(void* pls, 
         Scaleform_RefCountImpl_AddRef(pls, pls);
     }
     pLoadStates = pls;
-    Scaleform_String_ctor_Scaleform_String(&Level0Path, level0Path);
-    Scaleform_String_ctor_Scaleform_String(&Url, url);
+    Scaleform_String_ctor_SF_String(&Level0Path, level0Path);
+    Scaleform_String_ctor_SF_String(&Url, url);
     Data0 = 0;
     Data1 = 0;
     Data2 = 0;
@@ -859,8 +859,8 @@ unsigned __int64 Scaleform_GFx_MoviePreloadTask_GetMoiveDefImpl(const Record* re
 
 // @f4 0x142273190
 namespace ns_Scaleform_GFx_GetUrlStrGfx {
-extern char string_727[];
-extern char string_2446[];
+extern char str_swf[];
+extern char str_gfx[];
 
 struct String
 {
@@ -879,23 +879,23 @@ static inline uint64_t StringLength(const String* str)
     return str->length & 0x7fffffffffffffffULL;
 }
 
-void Scaleform_String_ctor_void(void* context);
-int Scaleform_String_CompareNoCase_char_char(const char* text, const char* suffix);
+void Scaleform_String_ctor_SF_String_2(void* context);
+int Scaleform_String_CompareNoCase_SF_String(const char* text, const char* suffix);
 void Scaleform_String_Clear(void* context);
-void Scaleform_String_AppendString_char_int64(void* context, const char* data, uint64_t length);
+void Scaleform_String_AppendString_char(void* context, const char* data, uint64_t length);
 
 void* Scaleform_GFx_GetUrlStrGfx(void* context, Holder* holder)
 {
-    Scaleform_String_ctor_void(context);
+    Scaleform_String_ctor_SF_String_2(context);
     String* first = (String*)((uintptr_t)holder->string & ~3ULL);
     if (StringLength(first) > 4)
     {
-        if (Scaleform_String_CompareNoCase_char_char((const char*)first + 8 + StringLength(first), string_727) == 0)
+        if (Scaleform_String_CompareNoCase_SF_String((const char*)first + 8 + StringLength(first), str_swf) == 0)
         {
             Scaleform_String_Clear(context);
             String* second = (String*)((uintptr_t)holder->string & ~3ULL);
-            Scaleform_String_AppendString_char_int64(context, second->data, StringLength(second) - 4);
-            Scaleform_String_AppendString_char_int64(context, string_2446, -1);
+            Scaleform_String_AppendString_char(context, second->data, StringLength(second) - 4);
+            Scaleform_String_AppendString_char(context, str_gfx, -1);
         }
     }
     return context;

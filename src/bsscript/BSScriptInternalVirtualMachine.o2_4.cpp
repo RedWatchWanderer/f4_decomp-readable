@@ -18,22 +18,22 @@ namespace ns_BSScript_Internal_VirtualMachine_DispatchStaticCall {
 
 void* AllocateDefaultAlignedBytes(size_t size);
 
-void BSFixedString_ctor_void(BSFixedString* string);
-void BSFixedString_ctor_BSFixedString(BSFixedString* string, const BSFixedString& source);
+void BSFixedString_ctor(BSFixedString* string);
+void BSFixedString_ctor_2(BSFixedString* string, const BSFixedString& source);
 void BSFixedString_dtor(BSFixedString* string);
 
 enum MEM_CONTEXT { kScriptDispatch = 18 };
 
-extern "C" __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern "C" __declspec(thread) MEM_CONTEXT etMemContextS;
 
 class AutoMemContext {
 public:
-    explicit AutoMemContext(MEM_CONTEXT context) : previousContext(etMemContextS_2)
+    explicit AutoMemContext(MEM_CONTEXT context) : previousContext(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
 
-    ~AutoMemContext() { etMemContextS_2 = previousContext; }
+    ~AutoMemContext() { etMemContextS = previousContext; }
 
 private:
     const MEM_CONTEXT previousContext;
@@ -236,7 +236,7 @@ public:
 
 class RawFuncCallQuery : public IFuncCallQuery {
     struct FunctionName {
-        explicit FunctionName(const BSFixedString& source) { BSFixedString_ctor_BSFixedString(&value, source); }
+        explicit FunctionName(const BSFixedString& source) { BSFixedString_ctor_2(&value, source); }
         ~FunctionName() { BSFixedString_dtor(&value); }
         BSFixedString value;
     };
@@ -275,7 +275,7 @@ public:
     {
         messageVTable = &table;
         formatter = &format;
-        BSFixedString_ctor_void(&message);
+        BSFixedString_ctor(&message);
     }
 
     ~CachedErrorMessageImpl() { BSFixedString_dtor(&message); }

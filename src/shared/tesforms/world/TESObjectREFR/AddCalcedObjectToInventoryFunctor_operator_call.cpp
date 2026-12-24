@@ -176,7 +176,7 @@ public:
   bool bSilent;
   BSContainer::ForEachResult operator()(const CALCED_OBJECT &arObject) throw();
 };
-extern int BSTArray_ForEach_AddCalcedObjectToInventoryFunctor(BSScrapArray<CALCED_OBJECT> *,
+extern int BSTArray_ForEach_CALCED_OBJECT(BSScrapArray<CALCED_OBJECT> *,
                          AddCalcedObjectToInventoryFunctor &) throw();
 // src: PC_PDB_2019 0x1404279d0
 BSContainer::ForEachResult AddCalcedObjectToInventoryFunctor::operator()(
@@ -229,7 +229,7 @@ BSContainer::ForEachResult AddCalcedObjectToInventoryFunctor::operator()(
             ammo->leveledList.CalculateCurrentFormListForRef(&rRef, objects,
                                                              false);
             AddCalcedObjectToInventoryFunctor addammo = {rRef, ammo, true};
-            BSTArray_ForEach_AddCalcedObjectToInventoryFunctor(&objects, addammo);
+            BSTArray_ForEach_CALCED_OBJECT(&objects, addammo);
           }
         }
       }

@@ -18,20 +18,20 @@
 #include <cstdint>
 
 // @f4 0x1412ea370
-namespace ns_lambda_3917b636_operator_call_BGSGameScriptCombatEventHandler {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BGSGameScriptCombatEventHandler_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_BGSGameScriptCombatEventHandler(unsigned int* apValue, void** appObject)
+bool BGSGameScriptCombatEventHandler_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_BGSGameScriptCombatEventHandler
+}   // namespace ns_BGSGameScriptCombatEventHandler_lambda_3917b636_operator_call
 
 // @f4 0x1412ea3c0
-namespace ns_lambda_4b841932_operator_call_BGSGameScriptCombatEventHandler {
+namespace ns_BGSGameScriptCombatEventHandler_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -43,27 +43,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b841932_operator_call_BGSGameScriptCombatEventHandler(void* context, Entry** item)
+bool BGSGameScriptCombatEventHandler_lambda_4b841932_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_BGSGameScriptCombatEventHandler
+}   // namespace ns_BGSGameScriptCombatEventHandler_lambda_4b841932_operator_call
 
 // @f4 0x1412ea410
-namespace ns_lambda_17cbab7f_operator_call {
+namespace ns_BGSGameScriptCombatEventHandler_lambda_17cbab7f_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -76,17 +76,17 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int lambda_17cbab7f_operator_call(void* self, Closable21e* target)
+int BGSGameScriptCombatEventHandler_lambda_17cbab7f_operator_call(void* self, Closable21e* target)
 {
     if (target != NULL) {
         target->close();
     }
     return 1;
 }
-}   // namespace ns_lambda_17cbab7f_operator_call
+}   // namespace ns_BGSGameScriptCombatEventHandler_lambda_17cbab7f_operator_call
 
 // @f4 0x1412ea440
-namespace ns_lambda_17cbab7f_helper_func_cdecl {
+namespace ns_BGSGameScriptCombatEventHandler_lambda_17cbab7f_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -99,24 +99,24 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int lambda_17cbab7f_helper_func_cdecl(Closable221* self)
+int BGSGameScriptCombatEventHandler_lambda_17cbab7f_helper_func_cdecl(Closable221* self)
 {
     if (self != NULL) {
         self->close();
     }
     return 1;
 }
-}   // namespace ns_lambda_17cbab7f_helper_func_cdecl
+}   // namespace ns_BGSGameScriptCombatEventHandler_lambda_17cbab7f_helper_func_cdecl
 
 // @f4 0x1412ea470
 namespace ns_GameScript_CombatEventHandler_ctor {
 extern "C"
 {
-    extern void* BSTSingletonSDMBase_pinstanceS_311;
-    extern void* BSTSingletonSDMBase_pinstanceS_45;
-    extern char BSTScatterTableKernel_deadbeef_280[];
-    extern char BSTScatterTableKernel_deadbeef_281[];
-    extern char BSTScatterTableKernel_deadbeef_282[];
+    extern void* BSTSingletonSDMBase_pinstanceS_CombatEventHandler;
+    extern void* BSTSingletonSDMBase_pinstanceS_GameVM;
+    extern char BSTScatterTableKernel_deadbeef_HitRegistrationList[];
+    extern char BSTScatterTableKernel_deadbeef_MagicEffectApplyRegistrationList[];
+    extern char BSTScatterTableKernel_deadbeef_RadiationDamageRegistrationList[];
 }
 
 class TESHitEvent;
@@ -188,11 +188,11 @@ struct BSTSingletonSDM
         void* base = this;
         if (base)
         {
-            BSTSingletonSDMBase_pinstanceS_311 = static_cast<T*>(this);
+            BSTSingletonSDMBase_pinstanceS_CombatEventHandler = static_cast<T*>(this);
         }
         else
         {
-            BSTSingletonSDMBase_pinstanceS_311 = 0;
+            BSTSingletonSDMBase_pinstanceS_CombatEventHandler = 0;
         }
     }
 };
@@ -218,11 +218,11 @@ public:
 };
 
 CombatEventHandler::CombatEventHandler()
-    : hit(BSTScatterTableKernel_deadbeef_280), magic(BSTScatterTableKernel_deadbeef_281), radiation(BSTScatterTableKernel_deadbeef_282)
+    : hit(BSTScatterTableKernel_deadbeef_HitRegistrationList), magic(BSTScatterTableKernel_deadbeef_MagicEffectApplyRegistrationList), radiation(BSTScatterTableKernel_deadbeef_RadiationDamageRegistrationList)
 // src: PC_PDB_2019 0x1412ea470
 {
     void* oldVm = pVM.ptr;
-    void* vm = BSTSingletonSDMBase_pinstanceS_45;
+    void* vm = BSTSingletonSDMBase_pinstanceS_GameVM;
     void* newVm = *reinterpret_cast<void**>(static_cast<char*>(vm) + 0xb0);
     if (newVm != oldVm)
     {
@@ -247,40 +247,40 @@ CombatEventHandler::CombatEventHandler()
 
 // @f4 0x1412ea580
 namespace ns_GameScript_CombatEventHandler_dtor {
-uint64_t BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler_6(uint64_t, uint64_t, uint8_t);
-uint64_t BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler_5(uint64_t, uint64_t, uint8_t);
-uint64_t BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler_4(uint64_t, uint64_t, uint8_t);
+uint64_t BSTScatterTableBase_KillTable_RadiationDamageRegistrationList(uint64_t, uint64_t, uint8_t);
+uint64_t BSTScatterTableBase_KillTable_MagicEffectApplyRegistrationList(uint64_t, uint64_t, uint8_t);
+uint64_t BSTScatterTableBase_KillTable_HitRegistrationList(uint64_t, uint64_t, uint8_t);
 class DispatchInterface_82 {
 public:
 
     virtual uint64_t Invoke(uint32_t) = 0;
 };
 
-extern unsigned char GameScript_CombatEventHandler_vftable[];
-extern unsigned char BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_6[];
-extern unsigned char GameScript_CombatEventHandler_vftable_2[];
-extern unsigned char GameScript_CombatEventHandler_vftable_3[];
-extern unsigned char BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_5[];
-extern unsigned char BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_4[];
+extern unsigned char GameScript_CombatEventHandler_vftable_TESHitEvent[];
+extern unsigned char BSTScatterTableKernel_NoOpFunctor_RadiationDamageRegistrationList[];
+extern unsigned char GameScript_CombatEventHandler_vftable_TESMagicEffectApplyEvent[];
+extern unsigned char GameScript_CombatEventHandler_vftable_BGSRadiationDamageEvent[];
+extern unsigned char BSTScatterTableKernel_NoOpFunctor_MagicEffectApplyRegistrationList[];
+extern unsigned char BSTScatterTableKernel_NoOpFunctor_HitRegistrationList[];
 extern unsigned char BSTEventSink_BGSRadiationDamageEvent_vftable[];
 extern unsigned char BSTEventSink_TESMagicEffectApplyEvent_vftable[];
 extern unsigned char BSTEventSink_TESHitEvent_vftable[];
-extern uint64_t BSTSingletonSDMBase_pinstanceS_311;
+extern uint64_t BSTSingletonSDMBase_pinstanceS_CombatEventHandler;
 
 uint64_t GameScript_CombatEventHandler_dtor(uint64_t arg1)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(GameScript_CombatEventHandler_vftable);
-    *reinterpret_cast<uint64_t*>((arg1 + 0xa8) - 0xa0) = reinterpret_cast<uintptr_t>(GameScript_CombatEventHandler_vftable_2);
-    *reinterpret_cast<uint64_t*>((arg1 + 0xa8) - 0x98) = reinterpret_cast<uintptr_t>(GameScript_CombatEventHandler_vftable_3);
-    BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler_6((arg1 + 0xa8), reinterpret_cast<uintptr_t>(BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_6), 1);
-    BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler_5(arg1 + 0x70, reinterpret_cast<uintptr_t>(BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_5), 1);
-    BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler_4(arg1 + 0x38, reinterpret_cast<uintptr_t>(BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_4), 1);
+    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(GameScript_CombatEventHandler_vftable_TESHitEvent);
+    *reinterpret_cast<uint64_t*>((arg1 + 0xa8) - 0xa0) = reinterpret_cast<uintptr_t>(GameScript_CombatEventHandler_vftable_TESMagicEffectApplyEvent);
+    *reinterpret_cast<uint64_t*>((arg1 + 0xa8) - 0x98) = reinterpret_cast<uintptr_t>(GameScript_CombatEventHandler_vftable_BGSRadiationDamageEvent);
+    BSTScatterTableBase_KillTable_RadiationDamageRegistrationList((arg1 + 0xa8), reinterpret_cast<uintptr_t>(BSTScatterTableKernel_NoOpFunctor_RadiationDamageRegistrationList), 1);
+    BSTScatterTableBase_KillTable_MagicEffectApplyRegistrationList(arg1 + 0x70, reinterpret_cast<uintptr_t>(BSTScatterTableKernel_NoOpFunctor_MagicEffectApplyRegistrationList), 1);
+    BSTScatterTableBase_KillTable_HitRegistrationList(arg1 + 0x38, reinterpret_cast<uintptr_t>(BSTScatterTableKernel_NoOpFunctor_HitRegistrationList), 1);
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
     if (value7 == 0) {
         *reinterpret_cast<uint64_t*>(arg1 + 0x10) = reinterpret_cast<uintptr_t>(BSTEventSink_BGSRadiationDamageEvent_vftable);
         *reinterpret_cast<uint64_t*>(arg1 + 0x8) = reinterpret_cast<uintptr_t>(BSTEventSink_TESMagicEffectApplyEvent_vftable);
         *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BSTEventSink_TESHitEvent_vftable);
-        BSTSingletonSDMBase_pinstanceS_311 = 0;
+        BSTSingletonSDMBase_pinstanceS_CombatEventHandler = 0;
         return reinterpret_cast<uintptr_t>(BSTEventSink_TESHitEvent_vftable);
     }
     const uint32_t atomicValue8 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value7 + 0x8)->fetch_sub(1) - 1);
@@ -288,14 +288,14 @@ uint64_t GameScript_CombatEventHandler_dtor(uint64_t arg1)
         *reinterpret_cast<uint64_t*>(arg1 + 0x10) = reinterpret_cast<uintptr_t>(BSTEventSink_BGSRadiationDamageEvent_vftable);
         *reinterpret_cast<uint64_t*>(arg1 + 0x8) = reinterpret_cast<uintptr_t>(BSTEventSink_TESMagicEffectApplyEvent_vftable);
         *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BSTEventSink_TESHitEvent_vftable);
-        BSTSingletonSDMBase_pinstanceS_311 = 0;
+        BSTSingletonSDMBase_pinstanceS_CombatEventHandler = 0;
         return reinterpret_cast<uintptr_t>(BSTEventSink_TESHitEvent_vftable);
     }
     reinterpret_cast<DispatchInterface_82*>(value7)->Invoke(1);
     *reinterpret_cast<uint64_t*>(arg1 + 0x10) = reinterpret_cast<uintptr_t>(BSTEventSink_BGSRadiationDamageEvent_vftable);
     *reinterpret_cast<uint64_t*>(arg1 + 0x8) = reinterpret_cast<uintptr_t>(BSTEventSink_TESMagicEffectApplyEvent_vftable);
     *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BSTEventSink_TESHitEvent_vftable);
-    BSTSingletonSDMBase_pinstanceS_311 = 0;
+    BSTSingletonSDMBase_pinstanceS_CombatEventHandler = 0;
     return reinterpret_cast<uintptr_t>(BSTEventSink_TESHitEvent_vftable);
 }
 }   // namespace ns_GameScript_CombatEventHandler_dtor
@@ -686,13 +686,13 @@ bool Owner::GameScript_CombatEventHandler_ValidHitProjectileFilter(const Form* a
 
 // @f4 0x1412eb150
 namespace ns_GameScript_CombatEventHandler_UnregisterForMagicEffectApplyEvent {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
 // Sets the thread's memory context for its scope.
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -725,7 +725,7 @@ struct Closure
 
 struct Table
 {
-    void GameScript_GetFromMapCallAndClear_BGSGameScriptCombatEventHandler_7(uint64_t* a, Closure* closure) throw();
+    void GameScript_GetFromMapCallAndClear_lambda_72d6bda3(uint64_t* a, Closure* closure) throw();
 };
 
 struct Owner
@@ -743,7 +743,7 @@ void Owner::GameScript_CombatEventHandler_UnregisterForMagicEffectApplyEvent(Key
         ScopedMemoryContext memoryContext(0x12);
         BSAutoLock guard(&lock);
         Closure closure = { key, &b, &c, &d };
-        table.GameScript_GetFromMapCallAndClear_BGSGameScriptCombatEventHandler_7(&a, &closure);
+        table.GameScript_GetFromMapCallAndClear_lambda_72d6bda3(&a, &closure);
     }
 }
 }   // namespace ns_GameScript_CombatEventHandler_UnregisterForMagicEffectApplyEvent
@@ -1116,15 +1116,15 @@ struct UpdateTarget {
 
 // The per-thread flag that is briefly changed; it lives at offset 0x9c0 of the
 // module's thread-local block.  src: reasoned name
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 
-extern "C" void GameScript_AddToMapAndCall_BGSGameScriptCombatEventHandler_5(void* field, void* out, void* argument);
+extern "C" void GameScript_AddToMapAndCall_RadiationDamageRegistrationList(void* field, void* out, void* argument);
 
 // Restores the per-thread flag when it goes out of scope.  src: reasoned name
 class ThreadFlagGuard {
 public:
-    explicit ThreadFlagGuard(uint32_t value) : m_saved(etMemContextS_2) { etMemContextS_2 = value; }
-    ~ThreadFlagGuard() { etMemContextS_2 = m_saved; }
+    explicit ThreadFlagGuard(uint32_t value) : m_saved(etMemContextS) { etMemContextS = value; }
+    ~ThreadFlagGuard() { etMemContextS = m_saved; }
 
 private:
     uint32_t m_saved;
@@ -1142,20 +1142,20 @@ void UpdateUnderLock(UpdateTarget* self, void** item, void** result)
     {
         LockGuard guard(self->lock);
         void** value = item;
-        GameScript_AddToMapAndCall_BGSGameScriptCombatEventHandler_5(self->field0a0, &result, &value);
+        GameScript_AddToMapAndCall_RadiationDamageRegistrationList(self->field0a0, &result, &value);
     }
 }
 }   // namespace ns_GameScript_CombatEventHandler_RegisterForRadiationDamageEvent
 
 // @f4 0x1412eb570
 namespace ns_GameScript_CombatEventHandler_UnregisterForRadiationDamageEvent {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
 // Sets the thread's memory context for its scope.
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -1180,7 +1180,7 @@ struct Entry
 
 struct Table
 {
-    void GameScript_GetFromMapCallAndClear_BGSGameScriptCombatEventHandler_9(void* const& key, const Entry* const& value) throw();
+    void GameScript_GetFromMapCallAndClear_lambda_dea6f23c(void* const& key, const Entry* const& value) throw();
 };
 
 struct Owner
@@ -1200,7 +1200,7 @@ void Owner::GameScript_CombatEventHandler_UnregisterForRadiationDamageEvent(cons
     ScopedMemoryContext memoryContext(0x12);
     BSAutoLock guard(&lock);
     const Entry* value = &entry;
-    table.GameScript_GetFromMapCallAndClear_BGSGameScriptCombatEventHandler_9(key, value);
+    table.GameScript_GetFromMapCallAndClear_lambda_dea6f23c(key, value);
 }
 }   // namespace ns_GameScript_CombatEventHandler_UnregisterForRadiationDamageEvent
 
@@ -1295,18 +1295,18 @@ bool CombatEventHandler::ValidRadiationDamageTarget(uint64_t handle)
 // @f4 0x1412ec210
 namespace ns_GameScript_CombatEventHandler_DumpEventInformationToLog {
 typedef __int64 (*Callback)(__int64);
-extern unsigned char string_1048[];
+extern unsigned char str_s_7[];
 extern unsigned char BSScript_Internal_CachedErrorMessageImpl_lambda_58947988_vftable[];
 void BSSpinLock_Lock(__int64, int);
 void BSStringT_char_64_FixedLengthMemoryManagementPol_SPrintF(__int64, __int64, __int64);
 void BSTScatterTableBase_ForEachImpl_lambda_3647a27c(__int64, __int64);
 void BSTScatterTableBase_ForEachImpl_lambda_37f4ed17(__int64, __int64);
 void BSTScatterTableBase_ForEachImpl_lambda_4c76fae2(__int64, __int64);
-void BSFixedString_ctor_void(__int64);
+void BSFixedString_ctor(__int64);
 void BSFixedString_dtor(__int64);
 void BSScript_ICachedErrorMessage_ctor(__int64);
 void BSScript_ICachedErrorMessage_dtor(__int64);
-void BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(__int64, __int64, int);
+void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(__int64, __int64, int);
 
 void GameScript_CombatEventHandler_DumpEventInformationToLog(__int64 obj, __int64 value, __int64 value2, __int64 value3, __int64 obj2)
 {
@@ -1365,7 +1365,7 @@ void GameScript_CombatEventHandler_DumpEventInformationToLog(__int64 obj, __int6
     value4 = (__int64)&locals.item17;
     locals.item25 = 0;
     locals.item26 = (unsigned int)0;
-    BSStringT_char_64_FixedLengthMemoryManagementPol_SPrintF(value4, (__int64)string_1048, value);
+    BSStringT_char_64_FixedLengthMemoryManagementPol_SPrintF(value4, (__int64)str_s_7, value);
     ptr = *(__int64*)obj2;
     value5 = value;
     value6 = ((Callback)*(__int64*)((char*)ptr + 0x190))(obj2);
@@ -1376,8 +1376,8 @@ void GameScript_CombatEventHandler_DumpEventInformationToLog(__int64 obj, __int6
     value9 = (__int64)&value5;
     value10 = (__int64)&locals.third;
     locals.second = value9;
-    BSFixedString_ctor_void(value10);
-    BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(value8, (__int64)&locals, 0);
+    BSFixedString_ctor(value10);
+    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(value8, (__int64)&locals, 0);
     BSFixedString_dtor((__int64)&locals.third);
     BSScript_ICachedErrorMessage_dtor((__int64)&locals);
     ptr2 = obj + 40;
@@ -1548,7 +1548,7 @@ bool GameScript_SimpleFormPassesFilter(Form* form, Form* other)
 }   // namespace ns_GameScript_SimpleFormPassesFilter
 
 // @f4 0x1412ec4f0
-namespace ns_GameScript_FormPassesFilter_TESForm_TESForm {
+namespace ns_GameScript_FormPassesFilter_BGSGameScriptCombatEventHandler {
 // The form fields the check reads: the form id and the form type.  src: reasoned name
 struct Form {
     char pad14[0x14];
@@ -1574,7 +1574,7 @@ extern "C" void BGSListForm_ForEachIDAndItemInList_lambda_cbdd186a(Form* list, V
 
 // Reports whether the source form matches the target form, following target
 // lists when there are any.  src: reasoned name
-bool GameScript_FormPassesFilter_TESForm_TESForm(Form* source, Form* target)
+bool GameScript_FormPassesFilter_BGSGameScriptCombatEventHandler(Form* source, Form* target)
 {
     bool ok = (target == NULL);
 
@@ -1588,10 +1588,10 @@ bool GameScript_FormPassesFilter_TESForm_TESForm(Form* source, Form* target)
 
     return ok;
 }
-}   // namespace ns_GameScript_FormPassesFilter_TESForm_TESForm
+}   // namespace ns_GameScript_FormPassesFilter_BGSGameScriptCombatEventHandler
 
 // @f4 0x1412ec570
-namespace ns_lambda_cbdd186a_operator_call {
+namespace ns_BGSGameScriptCombatEventHandler_lambda_cbdd186a_operator_call {
 // Applies the update and reports whether it took.  src: reasoned name
 extern "C" unsigned char GameScript_SimpleFormPassesFilter(void* a1, void* a2);
 
@@ -1604,12 +1604,12 @@ struct Self
 
 // Applies the update, stores the result and reports whether it was cleared.
 // src: reasoned name
-int lambda_cbdd186a_operator_call(Self* self, void* a2, void* a3)
+int BGSGameScriptCombatEventHandler_lambda_cbdd186a_operator_call(Self* self, void* a2, void* a3)
 {
     self->m_pOut[0] = GameScript_SimpleFormPassesFilter(*(void**)self->m_p8, a3);
     return self->m_pOut[0] == 0;
 }
-}   // namespace ns_lambda_cbdd186a_operator_call
+}   // namespace ns_BGSGameScriptCombatEventHandler_lambda_cbdd186a_operator_call
 
 // @f4 0x1412ec760
 namespace ns_GameScript_HitFilter_ctor {
@@ -1694,7 +1694,7 @@ struct GameScript_HitFilter_ctor_Result {
     uint8_t flag;
 };
 
-extern GameScript_HitFilter_ctor_Global* BSTSingletonSDMBase_pinstanceS_45;
+extern GameScript_HitFilter_ctor_Global* BSTSingletonSDMBase_pinstanceS_GameVM;
 
 // Constructor: clears the result and fills it from the global object's thing while holding a reference to the object.
 GameScript_HitFilter_ctor_Result* GameScript_HitFilter_ctor(GameScript_HitFilter_ctor_Result* result)
@@ -1704,7 +1704,7 @@ GameScript_HitFilter_ctor_Result* GameScript_HitFilter_ctor(GameScript_HitFilter
     result->third = 0;
     result->fourth = 0;
     GameScript_HitFilter_ctor_Object* object = 0;
-    GameScript_HitFilter_ctor_Object* source = BSTSingletonSDMBase_pinstanceS_45->object;
+    GameScript_HitFilter_ctor_Object* source = BSTSingletonSDMBase_pinstanceS_GameVM->object;
     if (source) {
         object = source;
         _InterlockedIncrement(&object->refCount);
@@ -1743,7 +1743,7 @@ struct FilterLambda
     void** target;
 };
 
-bool GameScript_FormPassesFilter_TESForm_u_int64_BSScript_IObjectHandlePolicy(void* context, void* source, void* extra);
+bool GameScript_FormPassesFilter_uint64(void* context, void* source, void* extra);
 FormObject* TESForm_GetFormByNumericID(uint32_t formId);
 bool GameScript_SimpleFormPassesFilter(void* target, void* form);
 void BGSListForm_ForEachIDAndItemInList_lambda_cbdd186a(void* form, const FilterLambda& lambda);
@@ -1790,7 +1790,7 @@ bool GameScript_HitFilter_PassesFilter(Filter* filter, void* context, void* firs
         && ModeMatches(filter->secondMode, secondFlag)
         && ModeMatches(filter->thirdMode, thirdFlag)
         && ModeMatches(filter->fourthMode, fourthFlag)
-        && GameScript_FormPassesFilter_TESForm_u_int64_BSScript_IObjectHandlePolicy(context, filter->source, extra)
+        && GameScript_FormPassesFilter_uint64(context, filter->source, extra)
         && TargetMatches(filter->primaryId, firstTarget)
         && TargetMatches(filter->secondaryId, secondTarget);
     return filter->invertResult ? matched : !matched;
@@ -2001,7 +2001,7 @@ bool GameScript::HitFilter::Load(const BSScript::IHandleReaderWriter& aHandleRea
 }   // namespace ns_GameScript_HitFilter_Load
 
 // @f4 0x1412ecde0
-namespace ns_lambda_88ddc075_operator_call {
+namespace ns_BGSGameScriptCombatEventHandler_lambda_88ddc075_operator_call {
 struct VObject {
     virtual void Unk_00();
     virtual void Unk_01();
@@ -2010,7 +2010,7 @@ struct VObject {
     virtual int Unk_04(int, __int64);
 };
 
-int lambda_88ddc075_operator_call(__int64 obj)
+int BGSGameScriptCombatEventHandler_lambda_88ddc075_operator_call(__int64 obj)
 {
     __int64 ptr;
     unsigned int value;
@@ -2039,7 +2039,7 @@ int lambda_88ddc075_operator_call(__int64 obj)
     }
     return 0;
 }
-}   // namespace ns_lambda_88ddc075_operator_call
+}   // namespace ns_BGSGameScriptCombatEventHandler_lambda_88ddc075_operator_call
 
 // @f4 0x1412ece70
 namespace ns_GameScript_HitFilterSet_AddFilter {
@@ -2158,7 +2158,7 @@ namespace GameScript
 // @f4 0x1412ecff0
 namespace ns_GameScript_HitFilterSet_RemoveFilter {
 // Builds an event from its arguments (the two forms become their form IDs, 0 when absent) and hands a pointer to
-// it to the dispatcher at +8 (BSTArray_ConditionalRemove_lambda_20562221_bool, flag true). Real names unknown.
+// it to the dispatcher at +8 (BSTArray_ConditionalRemove_lambda_20562221, flag true). Real names unknown.
 
 struct Form
 {
@@ -2189,7 +2189,7 @@ struct Event
 
 struct Dispatcher
 {
-    void BSTArray_ConditionalRemove_lambda_20562221_bool(const Event** event, bool immediate);
+    void BSTArray_ConditionalRemove_lambda_20562221(const Event** event, bool immediate);
 };
 
 struct Sender
@@ -2214,7 +2214,7 @@ void Sender::Send(void* source, Form* first, Form* second, int32_t value1,
     event.value4 = value4;
     event.flag = flag;
     const Event* eventPtr = &event;
-    dispatcher.BSTArray_ConditionalRemove_lambda_20562221_bool(&eventPtr, true);
+    dispatcher.BSTArray_ConditionalRemove_lambda_20562221(&eventPtr, true);
 }
 }   // namespace ns_GameScript_HitFilterSet_RemoveFilter
 
@@ -2226,7 +2226,7 @@ struct NativeThunk
     void* target;
 };
 
-void BSTArray_ConditionalRemove_lambda_d99059b8_bool(void* target, void** args, bool flag);
+void BSTArray_ConditionalRemove_lambda_d99059b8(void* target, void** args, bool flag);
 
 bool GameScript_HitFilterSet_CheckFilterAndRemove(NativeThunk* thunk, void* a2, void* a3, void* a4,
                    void* a5, void* a6, void* a7, void* a8, void* a9)
@@ -2242,7 +2242,7 @@ bool GameScript_HitFilterSet_CheckFilterAndRemove(NativeThunk* thunk, void* a2, 
     args[6] = &a7;
     args[7] = &a8;
     args[8] = a9;
-    BSTArray_ConditionalRemove_lambda_d99059b8_bool(&thunk->target, args, true);
+    BSTArray_ConditionalRemove_lambda_d99059b8(&thunk->target, args, true);
     return result;
 }
 }   // namespace ns_GameScript_HitFilterSet_CheckFilterAndRemove
@@ -2367,7 +2367,7 @@ bool GameScript_HitFilterSet_SaveEmpty(Object* object)
 }   // namespace ns_GameScript_HitFilterSet_SaveEmpty
 
 // @f4 0x1412ed650
-namespace ns_lambda_d99059b8_operator_call {
+namespace ns_BGSGameScriptCombatEventHandler_lambda_d99059b8_operator_call {
 struct Item;
 
 bool GameScript_HitFilter_PassesFilter(Item* item, void* first, void* second, void* third, bool flagA, bool flagB, bool flagC,
@@ -2376,7 +2376,7 @@ bool GameScript_HitFilter_PassesFilter(Item* item, void* first, void* second, vo
 // Tests each visited item with the captured settings; stops at the first one that passes.
 struct ItemTest
 {
-    int lambda_d99059b8_operator_call(Item* item, bool& passed);
+    int BGSGameScriptCombatEventHandler_lambda_d99059b8_operator_call(Item* item, bool& passed);
 
     bool& anyPassed;
     void*& first;           // 0x08
@@ -2390,32 +2390,32 @@ struct ItemTest
 };
 
 // Returns 1 to keep visiting, 0 once an item passes.
-int ItemTest::lambda_d99059b8_operator_call(Item* item, bool& passed)
+int ItemTest::BGSGameScriptCombatEventHandler_lambda_d99059b8_operator_call(Item* item, bool& passed)
 {
     bool result = GameScript_HitFilter_PassesFilter(item, first, second, third, flagA, flagB, flagC, flagD, context);
     anyPassed = result;
     passed = result;
     return !result;
 }
-}   // namespace ns_lambda_d99059b8_operator_call
+}   // namespace ns_BGSGameScriptCombatEventHandler_lambda_d99059b8_operator_call
 
 // @f4 0x1412ed720
-namespace ns_lambda_0d057ddc_operator_call {
+namespace ns_BGSGameScriptCombatEventHandler_lambda_0d057ddc_operator_call {
 extern "C" bool GameScript_HitFilter_Save(void* self, void* a, void* b);
 
-struct lambda_0d057ddc_operator_call_Struct {
+struct BGSGameScriptCombatEventHandler_lambda_0d057ddc_operator_call_Struct {
     uint8_t* unk00;
     void* unk08;
     void* unk10;
 };
 
-extern "C" bool lambda_0d057ddc_operator_call(lambda_0d057ddc_operator_call_Struct* self, void* param)
+extern "C" bool BGSGameScriptCombatEventHandler_lambda_0d057ddc_operator_call(BGSGameScriptCombatEventHandler_lambda_0d057ddc_operator_call_Struct* self, void* param)
 {
     uint8_t result = (uint8_t)GameScript_HitFilter_Save(param, self->unk08, self->unk10);
     *self->unk00 = result;
     return *self->unk00 != 0;
 }
-}   // namespace ns_lambda_0d057ddc_operator_call
+}   // namespace ns_BGSGameScriptCombatEventHandler_lambda_0d057ddc_operator_call
 
 // @f4 0x1412ed7d0
 namespace ns_GameScript_MagicEffectApplyFilter_ctor {
@@ -2511,7 +2511,7 @@ struct Manager
     uint8_t unk00;
 };
 
-extern Manager* BSTSingletonSDMBase_pinstanceS_45;
+extern Manager* BSTSingletonSDMBase_pinstanceS_GameVM;
 
 inline SourceObject* GetSource(Manager* manager)
 {
@@ -2533,7 +2533,7 @@ HandleHolder* HandleHolder::GameScript_MagicEffectApplyFilter_ctor()
     unk08 = 0;
     SourcePointer source;
     source.object = 0;
-    SourceObject* current = GetSource(BSTSingletonSDMBase_pinstanceS_45);
+    SourceObject* current = GetSource(BSTSingletonSDMBase_pinstanceS_GameVM);
     if (current)
     {
         source.object = current;
@@ -2567,7 +2567,7 @@ struct ListLambda
     const EffectSetting** ppEffect;
 };
 
-bool GameScript_FormPassesFilter_TESForm_u_int64_BSScript_IObjectHandlePolicy(const TESObjectREFR& aCaster, unsigned __int64 auiHandle, const BSScript::IObjectHandlePolicy& aHandlePolicy); // FormPassesFilter
+bool GameScript_FormPassesFilter_uint64(const TESObjectREFR& aCaster, unsigned __int64 auiHandle, const BSScript::IObjectHandlePolicy& aHandlePolicy); // FormPassesFilter
 bool GameScript_SimpleFormPassesFilter(const EffectSetting* apEffect, TESForm* apForm);                                                                  // SimpleFormPassesFilter
 void BGSListForm_ForEachIDAndItemInList_lambda_cbdd186a(TESForm* apList, ListLambda& arFunctor);                                                                // BGSListForm::ForEachIDAndItemInList<...>
 
@@ -2592,7 +2592,7 @@ static inline bool CheckList(TESForm* apForm, bool& arbFound, const EffectSettin
 bool MagicEffectApplyFilter::PassesFilter(const TESObjectREFR& aCaster, const EffectSetting* apEffect, const BSScript::IObjectHandlePolicy& aHandlePolicy) const
 {
     bool bPasses;
-    if (GameScript_FormPassesFilter_TESForm_u_int64_BSScript_IObjectHandlePolicy(aCaster, uiHandle, aHandlePolicy))
+    if (GameScript_FormPassesFilter_uint64(aCaster, uiHandle, aHandlePolicy))
     {
         TESForm* pForm = TESForm::GetFormByNumericID(uiFormID);
         const EffectSetting* pEffect = apEffect;
@@ -3073,7 +3073,7 @@ int GameScript_MagicEffectApplyFilterSet_ForceReleaseObject(EntryArray* self, __
 }   // namespace ns_GameScript_MagicEffectApplyFilterSet_ForceReleaseObject
 
 // @f4 0x1412ee260
-namespace ns_lambda_1fd12bb6_operator_call {
+namespace ns_BGSGameScriptCombatEventHandler_lambda_1fd12bb6_operator_call {
 struct Object;
 struct Type1_10;
 struct Type2_0;
@@ -3104,7 +3104,7 @@ struct Arg2
 
 unsigned char GameScript_MagicEffectApplyFilter_PassesFilter(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
 
-unsigned int lambda_1fd12bb6_operator_call(Object* apThis, unsigned __int64 auiArg1, Arg2* apArg2)
+unsigned int BGSGameScriptCombatEventHandler_lambda_1fd12bb6_operator_call(Object* apThis, unsigned __int64 auiArg1, Arg2* apArg2)
 {
 	unsigned char r0 = GameScript_MagicEffectApplyFilter_PassesFilter(auiArg1, apThis->u8, apThis->p10->u0, apThis->u18);
 	apThis->p0->u0 = (unsigned char)r0;
@@ -3112,25 +3112,25 @@ unsigned int lambda_1fd12bb6_operator_call(Object* apThis, unsigned __int64 auiA
 	apArg2->u0 = (unsigned char)r0;
 	return !(unsigned char)v0;
 }
-}   // namespace ns_lambda_1fd12bb6_operator_call
+}   // namespace ns_BGSGameScriptCombatEventHandler_lambda_1fd12bb6_operator_call
 
 // @f4 0x1412ee2d0
-namespace ns_lambda_816a1772_operator_call {
+namespace ns_BGSGameScriptCombatEventHandler_lambda_816a1772_operator_call {
 extern "C" bool GameScript_MagicEffectApplyFilter_Save(void* self, void* a, void* b);
 
-struct lambda_0d057ddc_operator_call_Struct {
+struct BGSGameScriptCombatEventHandler_lambda_0d057ddc_operator_call_Struct {
     uint8_t* unk00;
     void* unk08;
     void* unk10;
 };
 
-extern "C" bool lambda_816a1772_operator_call(lambda_0d057ddc_operator_call_Struct* self, void* param)
+extern "C" bool BGSGameScriptCombatEventHandler_lambda_816a1772_operator_call(BGSGameScriptCombatEventHandler_lambda_0d057ddc_operator_call_Struct* self, void* param)
 {
     uint8_t result = (uint8_t)GameScript_MagicEffectApplyFilter_Save(param, self->unk08, self->unk10);
     *self->unk00 = result;
     return *self->unk00 != 0;
 }
-}   // namespace ns_lambda_816a1772_operator_call
+}   // namespace ns_BGSGameScriptCombatEventHandler_lambda_816a1772_operator_call
 
 // @f4 0x1412ee380
 namespace ns_GameScript_OutputEventRegistrationToLog {
@@ -3158,9 +3158,9 @@ typedef BSScriptErrorLogger* (*GetErrorLoggerFn)(const BSScriptIVirtualMachine* 
 extern const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_466dd68b_vftable[];
 void BSScript_ICachedErrorMessage_ctor(CachedErrorMessage* error);
 void BSScript_ICachedErrorMessage_dtor(CachedErrorMessage* error);
-void BSFixedString_ctor_void(void** str);
+void BSFixedString_ctor(void** str);
 void BSFixedString_dtor(void** str);
-void BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(BSScriptErrorLogger* logger, CachedErrorMessage* error, uint32_t severity);
+void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(BSScriptErrorLogger* logger, CachedErrorMessage* error, uint32_t severity);
 
 namespace BSScript {
 class Object;
@@ -3197,8 +3197,8 @@ void OutputEventRegistrationToLog(char const* apLinePrefix, char const* apEventT
     BSScript_ICachedErrorMessage_ctor(&error);
     error.vtable = BSScript_Internal_CachedErrorMessageImpl_lambda_466dd68b_vftable;
     error.capture = &context;
-    BSFixedString_ctor_void(&error.message);
-    BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(logger, &error, 0);
+    BSFixedString_ctor(&error.message);
+    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(logger, &error, 0);
     BSFixedString_dtor(&error.message);
     BSScript_ICachedErrorMessage_dtor(&error);
 }
@@ -3227,7 +3227,7 @@ struct ArgList
     void* unknown038;
 };
 
-void GameScript_AddToMapAndCall_BGSGameScriptCombatEventHandler(void* object, void* context, ArgList* args);
+void GameScript_AddToMapAndCall_HitFilterSet(void* object, void* context, ArgList* args);
 
 void GameScript_Internal_HitRegistrationList_AddRegistration(Object* object, void* context, void* first, void* second, void* third, void* fourth, void* fifth, void* sixth, void* seventh, void* eighth)
 {
@@ -3240,7 +3240,7 @@ void GameScript_Internal_HitRegistrationList_AddRegistration(Object* object, voi
     args.unknown028 = &sixth;
     args.unknown030 = &seventh;
     args.unknown038 = &eighth;
-    GameScript_AddToMapAndCall_BGSGameScriptCombatEventHandler(&object->unknown008, context, &args);
+    GameScript_AddToMapAndCall_HitFilterSet(&object->unknown008, context, &args);
 }
 }   // namespace ns_GameScript_Internal_HitRegistrationList_AddRegistration
 
@@ -3264,7 +3264,7 @@ struct ArgList
     void* unknown038;
 };
 
-void GameScript_GetFromMapCallAndClear_BGSGameScriptCombatEventHandler(void* object, void* context, ArgList* args);
+void GameScript_GetFromMapCallAndClear_HitFilterSet(void* object, void* context, ArgList* args);
 
 void GameScript_Internal_HitRegistrationList_RemoveRegistration(Object* object, void* context, void* first, void* second, void* third, void* fourth, void* fifth, void* sixth, void* seventh, void* eighth)
 {
@@ -3277,7 +3277,7 @@ void GameScript_Internal_HitRegistrationList_RemoveRegistration(Object* object, 
     args.unknown028 = &sixth;
     args.unknown030 = &seventh;
     args.unknown038 = &eighth;
-    GameScript_GetFromMapCallAndClear_BGSGameScriptCombatEventHandler(&object->unknown008, context, &args);
+    GameScript_GetFromMapCallAndClear_HitFilterSet(&object->unknown008, context, &args);
 }
 }   // namespace ns_GameScript_Internal_HitRegistrationList_RemoveRegistration
 
@@ -3289,13 +3289,13 @@ namespace ns_GameScript_Internal_HitRegistrationList_HandleEvent {
 // removes the registrations whose hit filters the event satisfies (they get the event sent to them).
 
 // The thread's current memory context id.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for a scope.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -3393,7 +3393,7 @@ namespace GameScript
 
 // @f4 0x1412ee6d0
 namespace ns_GameScript_Internal_HitRegistrationList_Save {
-void GameScript_SaveMap_BGSGameScriptCombatEventHandler(char*, uint64_t*, void*, char*, char*, char*);
+void GameScript_SaveMap_HitFilterSet(char*, uint64_t*, void*, char*, char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void GameScript_Internal_HitRegistrationList_Save(char* arg0, char* arg1, char* arg2, char* arg3)
@@ -3406,19 +3406,19 @@ void GameScript_Internal_HitRegistrationList_Save(char* arg0, char* arg1, char* 
     uint64_t out2;
     out1.f0 = arg3;
     out1.f8 = arg1;
-    GameScript_SaveMap_BGSGameScriptCombatEventHandler((arg0 + 0x8), &out2, &out1, arg1, arg2, arg3);
+    GameScript_SaveMap_HitFilterSet((arg0 + 0x8), &out2, &out1, arg1, arg2, arg3);
 }
 }   // namespace ns_GameScript_Internal_HitRegistrationList_Save
 
 // @f4 0x1412ee720
 namespace ns_GameScript_Internal_HitRegistrationList_Load {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
 // Sets the thread's memory context for its scope.
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -3434,7 +3434,7 @@ struct Inner
     char data[8];
 };
 
-void GameScript_LoadMap_BGSGameScriptCombatEventHandler(Inner* self, Pair* pair, void* a, void* b, void* c, void* d) throw();
+void GameScript_LoadMap_HitFilterSet(Inner* self, Pair* pair, void* a, void* b, void* c, void* d) throw();
 
 struct Object
 {
@@ -3450,7 +3450,7 @@ void Object::GameScript_Internal_HitRegistrationList_Load(void* a, void* b, void
     Pair pair;
     pair.second = c;
     pair.first = a;
-    GameScript_LoadMap_BGSGameScriptCombatEventHandler(&inner, &pair, a, b, c, d);
+    GameScript_LoadMap_HitFilterSet(&inner, &pair, a, b, c, d);
 }
 }   // namespace ns_GameScript_Internal_HitRegistrationList_Load
 
@@ -3532,7 +3532,7 @@ void EntryOwner::GameScript_Internal_HitRegistrationList_DumpEventInformationToL
 }   // namespace ns_GameScript_Internal_HitRegistrationList_DumpEventInformationToLog
 
 // @f4 0x1412ee890
-namespace ns_lambda_e99a2455_operator_call {
+namespace ns_BGSGameScriptCombatEventHandler_lambda_e99a2455_operator_call {
 struct ScriptObject;
 struct HandleTarget;
 
@@ -3550,17 +3550,17 @@ struct ForwardCapture {
     uint32_t* d;
     uint8_t* flag;
 
-    void* lambda_e99a2455_operator_call(HandleTarget** target);
+    void* BGSGameScriptCombatEventHandler_lambda_e99a2455_operator_call(HandleTarget** target);
 };
 
-void* ForwardCapture::lambda_e99a2455_operator_call(HandleTarget** target)
+void* ForwardCapture::BGSGameScriptCombatEventHandler_lambda_e99a2455_operator_call(HandleTarget** target)
 {
     return GameScript_HitFilterSet_AddFilter(*target, *handle, *first, *second, *a, *b, *c, *d, *flag);
 }
-}   // namespace ns_lambda_e99a2455_operator_call
+}   // namespace ns_BGSGameScriptCombatEventHandler_lambda_e99a2455_operator_call
 
 // @f4 0x1412ee960
-namespace ns_lambda_cdd873e4_operator_call {
+namespace ns_BGSGameScriptCombatEventHandler_lambda_cdd873e4_operator_call {
 struct Object;
 struct Object2;
 struct Object3;
@@ -3662,9 +3662,9 @@ struct StackObj20
     unsigned char m20; // +0x20
 };
 
-void BSTArray_ConditionalRemove_lambda_20562221_bool(void*, void*, unsigned char, void*);
+void BSTArray_ConditionalRemove_lambda_20562221(void*, void*, unsigned char, void*);
 
-void lambda_cdd873e4_operator_call(Object* apArg1, Object2* apArg2)
+void BGSGameScriptCombatEventHandler_lambda_cdd873e4_operator_call(Object* apArg1, Object2* apArg2)
 {
     StackObj20 tmp;
     void* tmp2;
@@ -3699,13 +3699,13 @@ void lambda_cdd873e4_operator_call(Object* apArg1, Object2* apArg2)
     tmp.m18 = value4;
     tmp.m1c = value3;
     tmp.m20 = value2;
-    BSTArray_ConditionalRemove_lambda_20562221_bool(&value->m8, &tmp2, 1, value);
+    BSTArray_ConditionalRemove_lambda_20562221(&value->m8, &tmp2, 1, value);
 }
-}   // namespace ns_lambda_cdd873e4_operator_call
+}   // namespace ns_BGSGameScriptCombatEventHandler_lambda_cdd873e4_operator_call
 
 // @f4 0x1412eed60
-namespace ns_lambda_c09462a9_operator_call {
-extern __declspec(thread) unsigned etMemContextS_2;
+namespace ns_BGSGameScriptCombatEventHandler_lambda_c09462a9_operator_call {
+extern __declspec(thread) unsigned etMemContextS;
 
 struct ScriptType {
   union {
@@ -3753,10 +3753,10 @@ struct EventArguments {
 };
 struct MemoryContext {
   unsigned previous;
-  MemoryContext() : previous(etMemContextS_2) { etMemContextS_2 = 18; }
-  void restore() const { etMemContextS_2 = previous; }
+  MemoryContext() : previous(etMemContextS) { etMemContextS = 18; }
+  void restore() const { etMemContextS = previous; }
 };
-bool lambda_c09462a9_operator_call(const EventArguments &event, Arguments &arguments) {
+bool BGSGameScriptCombatEventHandler_lambda_c09462a9_operator_call(const EventArguments &event, Arguments &arguments) {
   MemoryContext context;
   BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(&arguments, 9);
   {
@@ -3820,10 +3820,10 @@ bool lambda_c09462a9_operator_call(const EventArguments &event, Arguments &argum
   context.restore();
   return true;
 }
-}   // namespace ns_lambda_c09462a9_operator_call
+}   // namespace ns_BGSGameScriptCombatEventHandler_lambda_c09462a9_operator_call
 
 // @f4 0x1412ef0f0
-namespace ns_lambda_d3ac9203_operator_call {
+namespace ns_BGSGameScriptCombatEventHandler_lambda_d3ac9203_operator_call {
 // A block of storage that appends 8-byte values at a moving cursor.
 struct WriteBlock {
     uint64_t unknown00;
@@ -3856,7 +3856,7 @@ struct Owner {
 
 int BSStorage_PrepareStreamBuffer(Buffer* buffer, uint32_t itemSize);
 
-bool lambda_d3ac9203_operator_call(Owner* owner, uint64_t* value)
+bool BGSGameScriptCombatEventHandler_lambda_d3ac9203_operator_call(Owner* owner, uint64_t* value)
 {
     uint64_t item = owner->source->Lookup(*value);
     Buffer* buffer = owner->buffer;
@@ -3873,10 +3873,10 @@ bool lambda_d3ac9203_operator_call(Owner* owner, uint64_t* value)
     }
     return status == 0;
 }
-}   // namespace ns_lambda_d3ac9203_operator_call
+}   // namespace ns_BGSGameScriptCombatEventHandler_lambda_d3ac9203_operator_call
 
 // @f4 0x1412ef1a0
-namespace ns_lambda_83f71752_operator_call {
+namespace ns_BGSGameScriptCombatEventHandler_lambda_83f71752_operator_call {
 struct Provider {
     virtual void unk00();
     virtual void unk08();
@@ -3997,15 +3997,15 @@ struct Global {
     ErrorHandler* handler;
 };
 
-extern Global* BSTSingletonSDMBase_pinstanceS_45;
+extern Global* BSTSingletonSDMBase_pinstanceS_GameVM;
 extern "C" char BSScript_Internal_CachedErrorMessageImpl_lambda_12ff1bd3_vftable[];
 
 void BSScript_ICachedErrorMessage_ctor(ErrorCapture* capture);
-void BSFixedString_ctor_void(ErrorString* message);
+void BSFixedString_ctor(ErrorString* message);
 void BSFixedString_dtor(ErrorString* message);
 void BSScript_ICachedErrorMessage_dtor(ErrorCapture* capture);
 
-bool lambda_83f71752_operator_call(Context* self, void* arg, bool* output)
+bool BGSGameScriptCombatEventHandler_lambda_83f71752_operator_call(Context* self, void* arg, bool* output)
 {
     void* found;
     void* captured = 0;
@@ -4018,7 +4018,7 @@ bool lambda_83f71752_operator_call(Context* self, void* arg, bool* output)
         *output = false;
 
         ErrorHandler* handler = 0;
-        ErrorHandler* candidate = BSTSingletonSDMBase_pinstanceS_45->handler;
+        ErrorHandler* candidate = BSTSingletonSDMBase_pinstanceS_GameVM->handler;
         if (candidate) {
             handler = candidate;
             _InterlockedIncrement(&candidate->refCount);
@@ -4029,7 +4029,7 @@ bool lambda_83f71752_operator_call(Context* self, void* arg, bool* output)
         BSScript_ICachedErrorMessage_ctor((ErrorCapture*)&msg.m_vtable);
         msg.m_vtable = BSScript_Internal_CachedErrorMessageImpl_lambda_12ff1bd3_vftable;
         msg.m_functor = &msg.m_captured;
-        BSFixedString_ctor_void((ErrorString*)&msg.m_msg);
+        BSFixedString_ctor((ErrorString*)&msg.m_msg);
 
         handler->report((ErrorCapture*)&msg.m_vtable, 2);
 
@@ -4042,10 +4042,10 @@ bool lambda_83f71752_operator_call(Context* self, void* arg, bool* output)
 
     return failed;
 }
-}   // namespace ns_lambda_83f71752_operator_call
+}   // namespace ns_BGSGameScriptCombatEventHandler_lambda_83f71752_operator_call
 
 // @f4 0x1412ef2d0
-namespace ns_lambda_12ff1bd3_operator_call {
+namespace ns_BGSGameScriptCombatEventHandler_lambda_12ff1bd3_operator_call {
 // src: modding community (shared symbol map)
 class BSFixedString
 {
@@ -4067,23 +4067,23 @@ struct LocalString
 
 void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(LocalString* string, const char* format, ...);
 
-void lambda_12ff1bd3_operator_call(uint64_t** id, BSFixedString* result)
+void BGSGameScriptCombatEventHandler_lambda_12ff1bd3_operator_call(uint64_t** id, BSFixedString* result)
 {
     LocalString text;
     BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&text, "Object with save ID 0x%016I64X is missing, discarding hit registrations", **id);
     *result = text.c_str();
 }
-}   // namespace ns_lambda_12ff1bd3_operator_call
+}   // namespace ns_BGSGameScriptCombatEventHandler_lambda_12ff1bd3_operator_call
 
 // @f4 0x1412ef360
-namespace ns_lambda_e7abf569_operator_call {
+namespace ns_BGSGameScriptCombatEventHandler_lambda_e7abf569_operator_call {
 extern "C" uint64_t BSScript_Object_GetHandle(uint64_t handle);
 extern "C" int BSFixedString_QLength(void* obj);
 extern "C" bool BSScript_IsTypeOrParentType(void* obj, uint64_t handle);
 extern "C" void GameScript_OutputEventRegistrationToLog(void* self, const char* name, void* r8, void* r9, uint64_t stackArg);
-extern "C" const char string_1052[];
+extern "C" const char str_hit[];
 
-struct lambda_e7abf569_operator_call_Struct {
+struct BGSGameScriptCombatEventHandler_lambda_e7abf569_operator_call_Struct {
     void* unk00;
     void* unk08;
     uint64_t unk10;
@@ -4091,19 +4091,19 @@ struct lambda_e7abf569_operator_call_Struct {
     uint64_t unk20;
 };
 
-extern "C" int lambda_e7abf569_operator_call(lambda_e7abf569_operator_call_Struct* self, uint64_t* handlePtr)
+extern "C" int BGSGameScriptCombatEventHandler_lambda_e7abf569_operator_call(BGSGameScriptCombatEventHandler_lambda_e7abf569_operator_call_Struct* self, uint64_t* handlePtr)
 {
     uint64_t handle = *handlePtr;
     if (handle != 0) {
         if (BSScript_Object_GetHandle(handle) == self->unk10) {
             if (BSFixedString_QLength(self->unk18) == 0 || BSScript_IsTypeOrParentType(self->unk18, *handlePtr)) {
-                GameScript_OutputEventRegistrationToLog(self->unk00, string_1052, self->unk08, handlePtr, self->unk20);
+                GameScript_OutputEventRegistrationToLog(self->unk00, str_hit, self->unk08, handlePtr, self->unk20);
             }
         }
     }
     return 1;
 }
-}   // namespace ns_lambda_e7abf569_operator_call
+}   // namespace ns_BGSGameScriptCombatEventHandler_lambda_e7abf569_operator_call
 
 // @f4 0x1412ef3e0
 namespace ns_GameScript_Internal_MagicEffectApplyRegistrationList_AddRegistration {
@@ -4120,7 +4120,7 @@ struct ArgList
     void* unknown010;
 };
 
-extern "C" void GameScript_AddToMapAndCall_BGSGameScriptCombatEventHandler_2(void* object, void* context, ArgList* args);
+extern "C" void GameScript_AddToMapAndCall_MagicEffectApplyFilterSet(void* object, void* context, ArgList* args);
 
 void GameScript_Internal_MagicEffectApplyRegistrationList_AddRegistration(Object* object, void* context, void* first, void* second, void* third)
 {
@@ -4128,7 +4128,7 @@ void GameScript_Internal_MagicEffectApplyRegistrationList_AddRegistration(Object
     args.unknown000 = &first;
     args.unknown008 = &second;
     args.unknown010 = &third;
-    GameScript_AddToMapAndCall_BGSGameScriptCombatEventHandler_2(&object->unknown008, context, &args);
+    GameScript_AddToMapAndCall_MagicEffectApplyFilterSet(&object->unknown008, context, &args);
 }
 }   // namespace ns_GameScript_Internal_MagicEffectApplyRegistrationList_AddRegistration
 
@@ -4159,13 +4159,13 @@ struct ListenerRemoval
     const bool* removeAll;
 };
 
-void GameScript_GetFromMapCallAndClear_BGSGameScriptCombatEventHandler_2(EventRegistry* registry, const FixedString& name, const ListenerRemoval& removal);
+void GameScript_GetFromMapCallAndClear_MagicEffectApplyFilterSet(EventRegistry* registry, const FixedString& name, const ListenerRemoval& removal);
 
 void GameScript_Internal_MagicEffectApplyRegistrationList_RemoveRegistration(EventOwner* owner, const FixedString& name, EventListener* listener,
                     EventContext* context, bool removeAll)
 {
     const ListenerRemoval removal = {&listener, &context, &removeAll};
-    GameScript_GetFromMapCallAndClear_BGSGameScriptCombatEventHandler_2(owner->Registry(), name, removal);
+    GameScript_GetFromMapCallAndClear_MagicEffectApplyFilterSet(owner->Registry(), name, removal);
 }
 }   // namespace ns_GameScript_Internal_MagicEffectApplyRegistrationList_RemoveRegistration
 
@@ -4187,16 +4187,16 @@ struct GameScript_Internal_MagicEffectApplyRegistrationList_HandleEvent_Owner {
 
 void BSTScatterTableBase_ConditionalRemoveImpl_lambda_33523c03(void* member, GameScript_Internal_MagicEffectApplyRegistrationList_HandleEvent_Arguments* arguments);
 
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 // Runs the member action with the per-thread mode set to 0x12 and the arguments bundled for it.
 void GameScript_Internal_MagicEffectApplyRegistrationList_HandleEvent_Owner::GameScript_Internal_MagicEffectApplyRegistrationList_HandleEvent(void* second, void* third, void* fourth, void* fifth)
 {
-    int saved = etMemContextS_2;
-    etMemContextS_2 = 0x12;
+    int saved = etMemContextS;
+    etMemContextS = 0x12;
     GameScript_Internal_MagicEffectApplyRegistrationList_HandleEvent_Arguments arguments = { fourth, &fifth, second, third };
     BSTScatterTableBase_ConditionalRemoveImpl_lambda_33523c03(member, &arguments);
-    etMemContextS_2 = saved;
+    etMemContextS = saved;
 }
 }   // namespace ns_GameScript_Internal_MagicEffectApplyRegistrationList_HandleEvent
 
@@ -4217,7 +4217,7 @@ struct TablePosition
     void* node;
 };
 
-void GameScript_SaveMap_BGSGameScriptCombatEventHandler_2(EntryTable* table, TablePosition* position, const TableEntry* entry, uint64_t key, uint64_t hint, uint64_t value);
+void GameScript_SaveMap_MagicEffectApplyFilterSet(EntryTable* table, TablePosition* position, const TableEntry* entry, uint64_t key, uint64_t hint, uint64_t value);
 
 // Owner of a table that sits after its header.
 struct TableOwner
@@ -4233,7 +4233,7 @@ void TableOwner::GameScript_Internal_MagicEffectApplyRegistrationList_Save(uint6
 {
     TableEntry entry = { value, key };
     TablePosition position;
-    GameScript_SaveMap_BGSGameScriptCombatEventHandler_2((EntryTable*)table, &position, &entry, key, hint, value);
+    GameScript_SaveMap_MagicEffectApplyFilterSet((EntryTable*)table, &position, &entry, key, hint, value);
 }
 }   // namespace ns_GameScript_Internal_MagicEffectApplyRegistrationList_Save
 
@@ -4259,18 +4259,18 @@ struct Object
 	Member8_Object k8;
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;
-void GameScript_LoadMap_BGSGameScriptCombatEventHandler_2(void*, void*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
+extern __declspec(thread) unsigned int etMemContextS;
+void GameScript_LoadMap_MagicEffectApplyFilterSet(void*, void*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
 
 void GameScript_Internal_MagicEffectApplyRegistrationList_Load(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
 {
 	Localm18 kLocalm18;
 	kLocalm18.u0 = auiArg3;
-	unsigned int v0 = etMemContextS_2;
+	unsigned int v0 = etMemContextS;
 	kLocalm18.u8 = auiArg1;
-	etMemContextS_2 = 0x12;
-	GameScript_LoadMap_BGSGameScriptCombatEventHandler_2(&apThis->k8, &kLocalm18, auiArg1, auiArg2, auiArg3, auiArg4);
-	etMemContextS_2 = v0;
+	etMemContextS = 0x12;
+	GameScript_LoadMap_MagicEffectApplyFilterSet(&apThis->k8, &kLocalm18, auiArg1, auiArg2, auiArg3, auiArg4);
+	etMemContextS = v0;
 }
 }   // namespace ns_GameScript_Internal_MagicEffectApplyRegistrationList_Load
 
@@ -4337,9 +4337,9 @@ void GameScript_Internal_MagicEffectApplyRegistrationList_DumpEventInformationTo
 }   // namespace ns_GameScript_Internal_MagicEffectApplyRegistrationList_DumpEventInformationToLog
 
 // @f4 0x1412ef8b0
-namespace ns_lambda_b3fc61b5_operator_call {
+namespace ns_BGSGameScriptCombatEventHandler_lambda_b3fc61b5_operator_call {
 extern "C" {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 void __fastcall BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(void* arr, uint32_t newSize);
 void __fastcall BSScript_Variable_Cleanup(void* var);
 void __fastcall BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptCombatEventHandler(void* var, const void* a1, const void* a2);
@@ -4348,8 +4348,8 @@ void __fastcall BSScript_Internal_CreateVarFromValue_EffectSetting_BGSGameScript
 
 struct MemCtx {
     uint32_t saved;
-    MemCtx(uint32_t ctx) : saved(etMemContextS_2) { etMemContextS_2 = ctx; }
-    ~MemCtx() { etMemContextS_2 = saved; }
+    MemCtx(uint32_t ctx) : saved(etMemContextS) { etMemContextS = ctx; }
+    ~MemCtx() { etMemContextS = saved; }
 };
 
 struct TypeInfo {
@@ -4408,10 +4408,10 @@ bool PackStruct(const Src& src, VarArray& outArr) {
     }
     return true;
 }
-}   // namespace ns_lambda_b3fc61b5_operator_call
+}   // namespace ns_BGSGameScriptCombatEventHandler_lambda_b3fc61b5_operator_call
 
 // @f4 0x1412efa10
-namespace ns_lambda_a93e9d24_operator_call {
+namespace ns_BGSGameScriptCombatEventHandler_lambda_a93e9d24_operator_call {
 // A block of storage that appends 8-byte values at a moving cursor.
 struct WriteBlock {
     uint64_t unknown00;
@@ -4444,7 +4444,7 @@ struct Owner {
 
 int BSStorage_PrepareStreamBuffer(Buffer* buffer, uint32_t itemSize);
 
-bool lambda_a93e9d24_operator_call(Owner* owner, uint64_t* value)
+bool BGSGameScriptCombatEventHandler_lambda_a93e9d24_operator_call(Owner* owner, uint64_t* value)
 {
     uint64_t item = owner->source->Lookup(*value);
     Buffer* buffer = owner->buffer;
@@ -4461,10 +4461,10 @@ bool lambda_a93e9d24_operator_call(Owner* owner, uint64_t* value)
     }
     return status == 0;
 }
-}   // namespace ns_lambda_a93e9d24_operator_call
+}   // namespace ns_BGSGameScriptCombatEventHandler_lambda_a93e9d24_operator_call
 
 // @f4 0x1412efac0
-namespace ns_lambda_f271e37b_operator_call {
+namespace ns_BGSGameScriptCombatEventHandler_lambda_f271e37b_operator_call {
 struct Provider {
     virtual void unk00();
     virtual void unk08();
@@ -4585,15 +4585,15 @@ struct Global {
     ErrorHandler* handler;
 };
 
-extern Global* BSTSingletonSDMBase_pinstanceS_45;
+extern Global* BSTSingletonSDMBase_pinstanceS_GameVM;
 extern "C" char BSScript_Internal_CachedErrorMessageImpl_lambda_06ae5809_vftable[];
 
 void BSScript_ICachedErrorMessage_ctor(ErrorCapture* capture);
-void BSFixedString_ctor_void(ErrorString* message);
+void BSFixedString_ctor(ErrorString* message);
 void BSFixedString_dtor(ErrorString* message);
 void BSScript_ICachedErrorMessage_dtor(ErrorCapture* capture);
 
-bool lambda_f271e37b_operator_call(Context* self, void* arg, bool* output)
+bool BGSGameScriptCombatEventHandler_lambda_f271e37b_operator_call(Context* self, void* arg, bool* output)
 {
     void* found;
     void* captured = 0;
@@ -4606,7 +4606,7 @@ bool lambda_f271e37b_operator_call(Context* self, void* arg, bool* output)
         *output = false;
 
         ErrorHandler* handler = 0;
-        ErrorHandler* candidate = BSTSingletonSDMBase_pinstanceS_45->handler;
+        ErrorHandler* candidate = BSTSingletonSDMBase_pinstanceS_GameVM->handler;
         if (candidate) {
             handler = candidate;
             _InterlockedIncrement(&candidate->refCount);
@@ -4617,7 +4617,7 @@ bool lambda_f271e37b_operator_call(Context* self, void* arg, bool* output)
         BSScript_ICachedErrorMessage_ctor((ErrorCapture*)&msg.m_vtable);
         msg.m_vtable = BSScript_Internal_CachedErrorMessageImpl_lambda_06ae5809_vftable;
         msg.m_functor = &msg.m_captured;
-        BSFixedString_ctor_void((ErrorString*)&msg.m_msg);
+        BSFixedString_ctor((ErrorString*)&msg.m_msg);
 
         handler->report((ErrorCapture*)&msg.m_vtable, 2);
 
@@ -4630,10 +4630,10 @@ bool lambda_f271e37b_operator_call(Context* self, void* arg, bool* output)
 
     return failed;
 }
-}   // namespace ns_lambda_f271e37b_operator_call
+}   // namespace ns_BGSGameScriptCombatEventHandler_lambda_f271e37b_operator_call
 
 // @f4 0x1412efbf0
-namespace ns_lambda_06ae5809_operator_call {
+namespace ns_BGSGameScriptCombatEventHandler_lambda_06ae5809_operator_call {
 struct RefObject {
     void* vtable;
     void* field_08;
@@ -4652,10 +4652,10 @@ struct NameBuffer {
 
 void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(void* out, const char* name, void* arg);
 BSFixedString& BSFixedString_operator_shl(BSFixedString* self, const char* rhs);
-extern char string_1053;
-extern char string_2;
+extern char str_Object_with_save_ID_0x_016I64X_is_missin_4;
+extern char str_empty;
 
-BSFixedString& lambda_06ae5809_operator_call(RefHandle* handle, BSFixedString* result)
+BSFixedString& BGSGameScriptCombatEventHandler_lambda_06ae5809_operator_call(RefHandle* handle, BSFixedString* result)
 {
     NameBuffer buffer;
     buffer.name = nullptr;
@@ -4663,22 +4663,22 @@ BSFixedString& lambda_06ae5809_operator_call(RefHandle* handle, BSFixedString* r
 
     RefObject* object = handle->object;
     void* inner = object->vtable;
-    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, &string_1053, inner);
+    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, &str_Object_with_save_ID_0x_016I64X_is_missin_4, inner);
 
-    const char* str = &string_2;
+    const char* str = &str_empty;
     if (buffer.name != 0)
         str = buffer.name;
     return BSFixedString_operator_shl(result, str);
 }
-}   // namespace ns_lambda_06ae5809_operator_call
+}   // namespace ns_BGSGameScriptCombatEventHandler_lambda_06ae5809_operator_call
 
 // @f4 0x1412efc80
-namespace ns_lambda_0468405c_operator_call {
+namespace ns_BGSGameScriptCombatEventHandler_lambda_0468405c_operator_call {
 extern "C" void* BSScript_Object_GetHandle(void* self);
 extern "C" int BSFixedString_QLength(void* self);
 extern "C" bool BSScript_IsTypeOrParentType(void* self, void* arg);
 extern "C" void GameScript_OutputEventRegistrationToLog(void* a, const char* name, void* c, void* d, void* e);
-extern "C" char string_1054[];
+extern "C" char str_magic_effect_apply[];
 
 struct Cls {
     void* unk00;
@@ -4688,20 +4688,20 @@ struct Cls {
     void* unk20;
 };
 
-extern "C" int lambda_0468405c_operator_call(Cls* self, void** arg)
+extern "C" int BGSGameScriptCombatEventHandler_lambda_0468405c_operator_call(Cls* self, void** arg)
 {
     void* p = *arg;
     if (p != nullptr) {
         void* r = BSScript_Object_GetHandle(p);
         if (r == self->unk10) {
             if (!BSFixedString_QLength(self->unk18) || BSScript_IsTypeOrParentType(self->unk18, *arg)) {
-                GameScript_OutputEventRegistrationToLog(self->unk00, string_1054, self->unk08, arg, self->unk20);
+                GameScript_OutputEventRegistrationToLog(self->unk00, str_magic_effect_apply, self->unk08, arg, self->unk20);
             }
         }
     }
     return 1;
 }
-}   // namespace ns_lambda_0468405c_operator_call
+}   // namespace ns_BGSGameScriptCombatEventHandler_lambda_0468405c_operator_call
 
 // @f4 0x1412efd20
 namespace ns_GameScript_Internal_RadiationDamageRegistrationList_RemoveRegistration {
@@ -4726,9 +4726,9 @@ struct TableOwner
 };
 
 // Hashes a 64-bit key.
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 // Removes the entry for key; removed receives a one-byte result.
-bool BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptCombatEventHandler(Table* table, TableEntry* entries, uint32_t hash, const uint64_t* key,
+bool BSTScatterTableKernel_ConditionalRemoveAt_Object_BSTSetKeyValuePolicy(Table* table, TableEntry* entries, uint32_t hash, const uint64_t* key,
                    uint8_t* removed);
 
 // Removes key from the owner's table.
@@ -4737,8 +4737,8 @@ bool GameScript_Internal_RadiationDamageRegistrationList_RemoveRegistration(Tabl
     Table* table = &owner->table;
     uint8_t removed;
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptCombatEventHandler(table, table->entries, hash, key, &removed);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    return BSTScatterTableKernel_ConditionalRemoveAt_Object_BSTSetKeyValuePolicy(table, table->entries, hash, key, &removed);
 }
 }   // namespace ns_GameScript_Internal_RadiationDamageRegistrationList_RemoveRegistration
 
@@ -4749,10 +4749,10 @@ namespace ns_GameScript_Internal_RadiationDamageRegistrationList_HandleEvent {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 // Thread-local allocation tag at .tls + 0x9c0.
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
-int lambda_3667a701_operator_call(void* aClosure, void* aEntry);
-void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler(void* aFirst, void* aSecond);
+int BGSGameScriptCombatEventHandler_lambda_3667a701_operator_call(void* aClosure, void* aEntry);
+void BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy(void* aFirst, void* aSecond);
 void MemoryManager_Deallocate(void* aPool, void* aObject, int aClear);
 void MemoryManager_UpdateInitState(void* aBuffer, void* aFence);
 void BSScript_Object_dtor(void* aObject);
@@ -4777,7 +4777,7 @@ struct RegistrationCallback
 struct TagScope
 {
     int saved;
-    TagScope(int aTag) : saved(etMemContextS_2) { etMemContextS_2 = aTag; }
+    TagScope(int aTag) : saved(etMemContextS) { etMemContextS = aTag; }
 };
 
 static inline bool IsEmptySlot(const RegistrationEntry* cur, const RegistrationEntry* end)
@@ -4829,7 +4829,7 @@ void GameScript_Internal_RadiationDamageRegistrationList_HandleEvent(RadiationDa
     {
         if (visitResult != 1)
             break;
-        visitResult = lambda_3667a701_operator_call(&callback, cursor);
+        visitResult = BGSGameScriptCombatEventHandler_lambda_3667a701_operator_call(&callback, cursor);
         do
         {
             ++cursor;
@@ -4844,7 +4844,7 @@ void GameScript_Internal_RadiationDamageRegistrationList_HandleEvent(RadiationDa
             --i;
             if (entry->pNext != nullptr)
             {
-                BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler(&entry->pObject, &entry->pObject);
+                BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy(&entry->pObject, &entry->pObject);
                 BSScriptObject* pObject = entry->pObject;
                 entry->pNext = nullptr;
                 if (pObject != nullptr && BSScript_Object_DecRef(pObject) == 0)
@@ -4865,14 +4865,14 @@ void GameScript_Internal_RadiationDamageRegistrationList_HandleEvent(RadiationDa
     unsigned int uiSize = aList->uiSize;
     aList->uiFree = uiSize;
     aList->uiLastFree = uiSize;
-    etMemContextS_2 = tagScope.saved;
+    etMemContextS = tagScope.saved;
 }
 }   // namespace ns_GameScript_Internal_RadiationDamageRegistrationList_HandleEvent
 
 // @f4 0x1412efef0
 namespace ns_GameScript_Internal_RadiationDamageRegistrationList_Save {
 extern "C" int BSStorage_PrepareStreamBuffer(void* self, int a);
-extern "C" void BSTScatterTableBase_ForEachImpl_BGSGameScriptCombatEventHandler_3(void* self, void** a);
+extern "C" void BSTScatterTableBase_ForEachImpl_lambda_60f920ac(void* self, void** a);
 
 struct Cls {
     uint8_t unk00[0x10];
@@ -4915,7 +4915,7 @@ extern "C" bool GameScript_Internal_RadiationDamageRegistrationList_Save(Cls* se
     bool ok = (result == 0);
     if (ok) {
         void* p = &local;
-        BSTScatterTableBase_ForEachImpl_BGSGameScriptCombatEventHandler_3(pbase, &p);
+        BSTScatterTableBase_ForEachImpl_lambda_60f920ac(pbase, &p);
     }
     return ok;
 }
@@ -4964,9 +4964,9 @@ struct RegistrationLoadClosure {
     const BSScript::IVMSaveLoadInterface* saveLoadInterface;
 };
 
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
-bool GameScript_LoadSet_BGSGameScriptCombatEventHandler(BSTSet<BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>,
+bool GameScript_LoadSet_lambda_85f69012(BSTSet<BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>,
                           BSTScatterTableDefaultHashPolicy>* set,
                    const RegistrationLoadClosure& closure, const BSStorage& storage, bool& dataValid);
 
@@ -4974,11 +4974,11 @@ bool GameScript_LoadSet_BGSGameScriptCombatEventHandler(BSTSet<BSTSmartPointer<B
 bool GameScript::Internal::RadiationDamageRegistrationList::Load(
     const BSScript::IVMSaveLoadInterface& aSaveLoadInterface, const BSScript::IHandleReaderWriter&,
     const BSStorage& aStorage, bool& arDataValid) {
-    int previousState = etMemContextS_2;
-    etMemContextS_2 = 0x12;
-    bool loaded = GameScript_LoadSet_BGSGameScriptCombatEventHandler(&RegistrationSet, RegistrationLoadClosure(&aStorage, &aSaveLoadInterface), aStorage,
+    int previousState = etMemContextS;
+    etMemContextS = 0x12;
+    bool loaded = GameScript_LoadSet_lambda_85f69012(&RegistrationSet, RegistrationLoadClosure(&aStorage, &aSaveLoadInterface), aStorage,
                                 arDataValid);
-    etMemContextS_2 = previousState;
+    etMemContextS = previousState;
     return loaded;
 }
 }   // namespace ns_GameScript_Internal_RadiationDamageRegistrationList_Load
@@ -4986,7 +4986,7 @@ bool GameScript::Internal::RadiationDamageRegistrationList::Load(
 // @f4 0x1412f0010
 namespace ns_GameScript_Internal_RadiationDamageRegistrationList_DumpEventInformationToLog {
 // Applies the arguments.  src: reasoned name
-extern "C" void BSTScatterTableBase_ForEachImpl_BGSGameScriptCombatEventHandler_2(void* a1, void* a2);
+extern "C" void BSTScatterTableBase_ForEachImpl_lambda_469a9070(void* a1, void* a2);
 
 // The argument block.  src: reasoned name
 struct Args
@@ -5016,12 +5016,12 @@ void GameScript_Internal_RadiationDamageRegistrationList_DumpEventInformationToL
     args.m_p4 = a6;
 
     Args* p = &args;
-    BSTScatterTableBase_ForEachImpl_BGSGameScriptCombatEventHandler_2((char*)self + 0x10, &p);
+    BSTScatterTableBase_ForEachImpl_lambda_469a9070((char*)self + 0x10, &p);
 }
 }   // namespace ns_GameScript_Internal_RadiationDamageRegistrationList_DumpEventInformationToLog
 
 // @f4 0x1412f01c0
-namespace ns_lambda_39ffcfa6_operator_call {
+namespace ns_BGSGameScriptCombatEventHandler_lambda_39ffcfa6_operator_call {
 // src: PC_PDB_2019 0x1412f01c0
 // <lambda_39ffcfa6da85b565c1035d777af94bf4>::operator()
 // Game/Script/EventHandlers/BGSGameScriptCombatEventHandler.cpp
@@ -5048,10 +5048,10 @@ struct BSTArray {
     T& operator[](unsigned int i) { return data[i]; }
 };
 
-bool lambda_39ffcfa6_operator_call(LambdaContext* self, BSTArray<BSScript::Variable, BSScrapArrayAllocator>* arArgs);
+bool BGSGameScriptCombatEventHandler_lambda_39ffcfa6_operator_call(LambdaContext* self, BSTArray<BSScript::Variable, BSScrapArrayAllocator>* arArgs);
 
 extern "C" void BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptCombatEventHandler(BSScript::Variable* result, TESObjectREFR* ref, void* type);
-extern "C" __declspec(thread) int etMemContextS_2;
+extern "C" __declspec(thread) int etMemContextS;
 
 namespace BSScript {
 
@@ -5077,7 +5077,7 @@ public:
     }
 private:
     void Cleanup();
-    friend bool ns_lambda_39ffcfa6_operator_call::lambda_39ffcfa6_operator_call(LambdaContext*, BSTArray<Variable, BSScrapArrayAllocator>*);
+    friend bool ns_BGSGameScriptCombatEventHandler_lambda_39ffcfa6_operator_call::BGSGameScriptCombatEventHandler_lambda_39ffcfa6_operator_call(LambdaContext*, BSTArray<Variable, BSScrapArrayAllocator>*);
     TypeInfo type;
     uint64_t value;
 };
@@ -5085,11 +5085,11 @@ private:
 } // namespace BSScript
 
 // src: PC_PDB_2019 0x1412f01c0
-bool lambda_39ffcfa6_operator_call(LambdaContext* self, BSTArray<BSScript::Variable, BSScrapArrayAllocator>* arArgs)
+bool BGSGameScriptCombatEventHandler_lambda_39ffcfa6_operator_call(LambdaContext* self, BSTArray<BSScript::Variable, BSScrapArrayAllocator>* arArgs)
 {
     struct SavedValue { int value; };
-    SavedValue saved = { etMemContextS_2 };
-    etMemContextS_2 = 18;
+    SavedValue saved = { etMemContextS };
+    etMemContextS = 18;
     struct ArgsHolder { BSTArray<BSScript::Variable, BSScrapArrayAllocator>* ptr; };
     ArgsHolder args = { arArgs };
     args.ptr->SetSize(2);
@@ -5111,13 +5111,13 @@ bool lambda_39ffcfa6_operator_call(LambdaContext* self, BSTArray<BSScript::Varia
     v.Swap((*args.ptr)[1]);
     v.Cleanup();
 
-    etMemContextS_2 = saved.value;
+    etMemContextS = saved.value;
     return true;
 }
-}   // namespace ns_lambda_39ffcfa6_operator_call
+}   // namespace ns_BGSGameScriptCombatEventHandler_lambda_39ffcfa6_operator_call
 
 // @f4 0x1412f0300
-namespace ns_lambda_60f920ac_operator_call {
+namespace ns_BGSGameScriptCombatEventHandler_lambda_60f920ac_operator_call {
 struct StreamBuffer
 {
     uint64_t base;              // 0x00
@@ -5170,18 +5170,18 @@ struct Writer
     BSStorage* stream;          // 0x00
     Source* source;   // 0x08
 
-    int lambda_60f920ac_operator_call(void** object);
+    int BGSGameScriptCombatEventHandler_lambda_60f920ac_operator_call(void** object);
 };
 
-int Writer::lambda_60f920ac_operator_call(void** object)
+int Writer::BGSGameScriptCombatEventHandler_lambda_60f920ac_operator_call(void** object)
 {
     uint64_t value = source->Convert(*object);
     return stream->Put(value);
 }
-}   // namespace ns_lambda_60f920ac_operator_call
+}   // namespace ns_BGSGameScriptCombatEventHandler_lambda_60f920ac_operator_call
 
 // @f4 0x1412f03b0
-namespace ns_lambda_85f69012_operator_call {
+namespace ns_BGSGameScriptCombatEventHandler_lambda_85f69012_operator_call {
 // src: PC_PDB_2019 0x1412f03b0
 
 struct Provider {
@@ -5304,15 +5304,15 @@ struct Global {
     ErrorHandler* handler;
 };
 
-extern Global* BSTSingletonSDMBase_pinstanceS_45;
+extern Global* BSTSingletonSDMBase_pinstanceS_GameVM;
 extern "C" char BSScript_Internal_CachedErrorMessageImpl_lambda_5f801f6d_vftable[];
 
 void BSScript_ICachedErrorMessage_ctor(ErrorCapture* capture);
-void BSFixedString_ctor_void(ErrorString* message);
+void BSFixedString_ctor(ErrorString* message);
 void BSFixedString_dtor(ErrorString* message);
 void BSScript_ICachedErrorMessage_dtor(ErrorCapture* capture);
 
-bool lambda_85f69012_operator_call(Context* self, void* arg, bool* output)
+bool BGSGameScriptCombatEventHandler_lambda_85f69012_operator_call(Context* self, void* arg, bool* output)
 {
     void* found;
     void* captured = 0;
@@ -5325,7 +5325,7 @@ bool lambda_85f69012_operator_call(Context* self, void* arg, bool* output)
         *output = false;
 
         ErrorHandler* handler = 0;
-        ErrorHandler* candidate = BSTSingletonSDMBase_pinstanceS_45->handler;
+        ErrorHandler* candidate = BSTSingletonSDMBase_pinstanceS_GameVM->handler;
         if (candidate) {
             handler = candidate;
             _InterlockedIncrement(&candidate->refCount);
@@ -5336,7 +5336,7 @@ bool lambda_85f69012_operator_call(Context* self, void* arg, bool* output)
         BSScript_ICachedErrorMessage_ctor((ErrorCapture*)&msg.m_vtable);
         msg.m_vtable = BSScript_Internal_CachedErrorMessageImpl_lambda_5f801f6d_vftable;
         msg.m_functor = &msg.m_captured;
-        BSFixedString_ctor_void((ErrorString*)&msg.m_msg);
+        BSFixedString_ctor((ErrorString*)&msg.m_msg);
 
         handler->report((ErrorCapture*)&msg.m_vtable, 2);
 
@@ -5349,44 +5349,44 @@ bool lambda_85f69012_operator_call(Context* self, void* arg, bool* output)
 
     return failed;
 }
-}   // namespace ns_lambda_85f69012_operator_call
+}   // namespace ns_BGSGameScriptCombatEventHandler_lambda_85f69012_operator_call
 
 // @f4 0x1412f04e0
-namespace ns_lambda_5f801f6d_operator_call {
+namespace ns_BGSGameScriptCombatEventHandler_lambda_5f801f6d_operator_call {
 extern "C" {
-    extern const char string_1055[];
-    extern const char string_2[];
+    extern const char str_Object_with_save_ID_0x_016I64X_is_missin_5[];
+    extern const char str_empty[];
     void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(void* buf, const char* fmt, void* arg);
     void BSFixedString_operator_shl(void* dst, const char* s);
 }
 
-struct _FmtBuf_1412f04e0 {
+struct FmtBuf {
     char buf[0x400];
     const char* ptr;
     uint32_t f408;
-    _FmtBuf_1412f04e0() : ptr(0), f408(0) {}
-    const char* CStr() const { return ptr ? ptr : string_2; }
+    FmtBuf() : ptr(0), f408(0) {}
+    const char* CStr() const { return ptr ? ptr : str_empty; }
 };
 
 // Formats the object tag string into a stack buffer and assigns the destination string.
 // src: reasoned name
 void FormatLabel(void*** a, void* dst) {
-    _FmtBuf_1412f04e0 b;
-    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&b, string_1055, **a);
+    FmtBuf b;
+    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&b, str_Object_with_save_ID_0x_016I64X_is_missin_5, **a);
     BSFixedString_operator_shl(dst, b.CStr());
 }
-}   // namespace ns_lambda_5f801f6d_operator_call
+}   // namespace ns_BGSGameScriptCombatEventHandler_lambda_5f801f6d_operator_call
 
 // @f4 0x1412f0570
-namespace ns_lambda_469a9070_operator_call {
+namespace ns_BGSGameScriptCombatEventHandler_lambda_469a9070_operator_call {
 uint64_t BSScript_Object_GetHandle(uint64_t);
 uint64_t BSFixedString_QLength(uint64_t);
 uint64_t GameScript_OutputEventRegistrationToLog(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 uint64_t BSScript_IsTypeOrParentType(uint64_t, uint64_t);
 
-extern unsigned char string_1056[];
+extern unsigned char str_radiation[];
 
-uint32_t lambda_469a9070_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t BGSGameScriptCombatEventHandler_lambda_469a9070_operator_call(uint64_t arg1, uint64_t arg2)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
     if (value1 == 0) {
@@ -5403,7 +5403,7 @@ uint32_t lambda_469a9070_operator_call(uint64_t arg1, uint64_t arg2)
         const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
         const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
         const uint64_t value8 = *reinterpret_cast<const uint64_t*>(arg1);
-        const uint64_t callResult3 = GameScript_OutputEventRegistrationToLog(value8, reinterpret_cast<uintptr_t>(string_1056), value7, arg2, value6);
+        const uint64_t callResult3 = GameScript_OutputEventRegistrationToLog(value8, reinterpret_cast<uintptr_t>(str_radiation), value7, arg2, value6);
         return 1;
     }
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg2);
@@ -5415,13 +5415,13 @@ uint32_t lambda_469a9070_operator_call(uint64_t arg1, uint64_t arg2)
     const uint64_t value9 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
     const uint64_t value10 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
     const uint64_t value11 = *reinterpret_cast<const uint64_t*>(arg1);
-    GameScript_OutputEventRegistrationToLog(value11, reinterpret_cast<uintptr_t>(string_1056), value10, arg2, value9);
+    GameScript_OutputEventRegistrationToLog(value11, reinterpret_cast<uintptr_t>(str_radiation), value10, arg2, value9);
     return 1;
 }
-}   // namespace ns_lambda_469a9070_operator_call
+}   // namespace ns_BGSGameScriptCombatEventHandler_lambda_469a9070_operator_call
 
 // @f4 0x1412f06f0
-namespace ns_lambda_83aafc93_operator_call {
+namespace ns_BGSGameScriptCombatEventHandler_lambda_83aafc93_operator_call {
 struct Args {
     void* fn;
     uint64_t* a1;
@@ -5437,7 +5437,7 @@ struct Args {
 struct Target {
 };
 
-extern "C" void GameScript_AddToMapAndCall_BGSGameScriptCombatEventHandler(void* target, void* fn, void** args);
+extern "C" void GameScript_AddToMapAndCall_HitFilterSet(void* target, void* fn, void** args);
 
 static inline void Dispatch(void* target, void* fn, uint64_t a1, uint64_t a2, uint64_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7, uint8_t a8)
 {
@@ -5450,17 +5450,17 @@ static inline void Dispatch(void* target, void* fn, uint64_t a1, uint64_t a2, ui
     ptrs[5] = &a6;
     ptrs[6] = &a7;
     ptrs[7] = &a8;
-    GameScript_AddToMapAndCall_BGSGameScriptCombatEventHandler(target, fn, ptrs);
+    GameScript_AddToMapAndCall_HitFilterSet(target, fn, ptrs);
 }
 
-void lambda_83aafc93_operator_call(Args* args, void** obj)
+void BGSGameScriptCombatEventHandler_lambda_83aafc93_operator_call(Args* args, void** obj)
 {
     Dispatch((uint8_t*)(*obj) + 8, args->fn, *args->a1, *args->a2, *args->a3, *args->a4, *args->a5, *args->a6, *args->a7, *args->a8);
 }
-}   // namespace ns_lambda_83aafc93_operator_call
+}   // namespace ns_BGSGameScriptCombatEventHandler_lambda_83aafc93_operator_call
 
 // @f4 0x1412f0810
-namespace ns_lambda_4bdb1f7d_operator_call {
+namespace ns_BGSGameScriptCombatEventHandler_lambda_4bdb1f7d_operator_call {
 struct Target {
     char pad[8];
     void* object;
@@ -5478,9 +5478,9 @@ struct Closure {
     uint8_t* a7;                    // 0x40
 };
 
-void GameScript_GetFromMapCallAndClear_BGSGameScriptCombatEventHandler(void* object, void* context, void** args) throw();
+void GameScript_GetFromMapCallAndClear_HitFilterSet(void* object, void* context, void** args) throw();
 
-void lambda_4bdb1f7d_operator_call(Closure* closure, Target** self)
+void BGSGameScriptCombatEventHandler_lambda_4bdb1f7d_operator_call(Closure* closure, Target** self)
 {
     uint8_t v7 = *closure->a7;
     uint32_t v6 = *closure->a6;
@@ -5491,12 +5491,12 @@ void lambda_4bdb1f7d_operator_call(Closure* closure, Target** self)
     uint64_t v1 = *closure->a1;
     uint64_t v0 = *closure->a0;
     void* args[8] = { &v0, &v1, &v2, &v3, &v4, &v5, &v6, &v7 };
-    GameScript_GetFromMapCallAndClear_BGSGameScriptCombatEventHandler(&(*self)->object, closure->target, args);
+    GameScript_GetFromMapCallAndClear_HitFilterSet(&(*self)->object, closure->target, args);
 }
-}   // namespace ns_lambda_4bdb1f7d_operator_call
+}   // namespace ns_BGSGameScriptCombatEventHandler_lambda_4bdb1f7d_operator_call
 
 // @f4 0x1412f0900
-namespace ns_lambda_ea9a7807_operator_call {
+namespace ns_BGSGameScriptCombatEventHandler_lambda_ea9a7807_operator_call {
 struct Object
 {
     void* unknown000;
@@ -5512,9 +5512,9 @@ struct ArgList
     void* unknown010;
 };
 
-extern "C" void GameScript_AddToMapAndCall_BGSGameScriptCombatEventHandler_2(uint64_t value, void* objectValue, ArgList* args);
+extern "C" void GameScript_AddToMapAndCall_MagicEffectApplyFilterSet(uint64_t value, void* objectValue, ArgList* args);
 
-void lambda_ea9a7807_operator_call(Object* object, const uint64_t& context)
+void BGSGameScriptCombatEventHandler_lambda_ea9a7807_operator_call(Object* object, const uint64_t& context)
 {
     uint8_t flag = *object->unknown018;
     void* value8;
@@ -5527,12 +5527,12 @@ void lambda_ea9a7807_operator_call(Object* object, const uint64_t& context)
     args.unknown000 = &value8;
     args.unknown008 = &value10;
     args.unknown010 = &flag;
-    GameScript_AddToMapAndCall_BGSGameScriptCombatEventHandler_2(target, base, &args);
+    GameScript_AddToMapAndCall_MagicEffectApplyFilterSet(target, base, &args);
 }
-}   // namespace ns_lambda_ea9a7807_operator_call
+}   // namespace ns_BGSGameScriptCombatEventHandler_lambda_ea9a7807_operator_call
 
 // @f4 0x1412f0990
-namespace ns_lambda_72d6bda3_operator_call {
+namespace ns_BGSGameScriptCombatEventHandler_lambda_72d6bda3_operator_call {
 struct Object
 {
     void* unknown000;
@@ -5548,9 +5548,9 @@ struct ArgList
     void* unknown010;
 };
 
-extern "C" void GameScript_GetFromMapCallAndClear_BGSGameScriptCombatEventHandler_2(uint64_t value, void* objectValue, ArgList* args);
+extern "C" void GameScript_GetFromMapCallAndClear_MagicEffectApplyFilterSet(uint64_t value, void* objectValue, ArgList* args);
 
-void lambda_72d6bda3_operator_call(Object* object, const uint64_t& context)
+void BGSGameScriptCombatEventHandler_lambda_72d6bda3_operator_call(Object* object, const uint64_t& context)
 {
     uint8_t flag = *object->unknown018;
     void* value8;
@@ -5563,12 +5563,12 @@ void lambda_72d6bda3_operator_call(Object* object, const uint64_t& context)
     args.unknown000 = &value8;
     args.unknown008 = &value10;
     args.unknown010 = &flag;
-    GameScript_GetFromMapCallAndClear_BGSGameScriptCombatEventHandler_2(target, base, &args);
+    GameScript_GetFromMapCallAndClear_MagicEffectApplyFilterSet(target, base, &args);
 }
-}   // namespace ns_lambda_72d6bda3_operator_call
+}   // namespace ns_BGSGameScriptCombatEventHandler_lambda_72d6bda3_operator_call
 
 // @f4 0x1412f0a40
-namespace ns_lambda_dea6f23c_operator_call {
+namespace ns_BGSGameScriptCombatEventHandler_lambda_dea6f23c_operator_call {
 // The hash source referenced by the first argument.  src: reasoned name
 struct HashSource {
     void* data;  // +0x00
@@ -5588,30 +5588,30 @@ struct HashTable {
 };
 
 // Computes the hash of the source value.  src: reasoned name
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, void* value, uint32_t seed);
+extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* value, uint32_t seed);
 
 // Looks the hash up in the table.  src: reasoned name
-extern "C" void BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptCombatEventHandler(void* table, void* buckets, uint32_t hash,
+extern "C" void BSTScatterTableKernel_ConditionalRemoveAt_Object_BSTSetKeyValuePolicy(void* table, void* buckets, uint32_t hash,
                               void* source, bool* result);
 
 // Looks up the first argument's value in the second argument's table.
 // src: reasoned name
-void lambda_dea6f23c_operator_call(void** sourceRef, void** tableRef)
+void BGSGameScriptCombatEventHandler_lambda_dea6f23c_operator_call(void** sourceRef, void** tableRef)
 {
     HashSource* source = static_cast<HashSource*>(*sourceRef);
     HashTable* table = static_cast<HashTable*>(*tableRef);
 
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, source->data, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, source->data, 0);
 
     bool result;
-    BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptCombatEventHandler(&table->base, table->buckets, hash, source, &result);
+    BSTScatterTableKernel_ConditionalRemoveAt_Object_BSTSetKeyValuePolicy(&table->base, table->buckets, hash, source, &result);
 }
-}   // namespace ns_lambda_dea6f23c_operator_call
+}   // namespace ns_BGSGameScriptCombatEventHandler_lambda_dea6f23c_operator_call
 
 // @f4 0x1412f0af0
-namespace ns_lambda_7afa60fa_operator_call {
-extern __declspec(thread) uint32_t etMemContextS_2;
+namespace ns_BGSGameScriptCombatEventHandler_lambda_7afa60fa_operator_call {
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct Context {
     uint8_t unk00[0x20];
@@ -5643,12 +5643,12 @@ struct Callback {
     uint8_t* flagD;              // 40
     void* source;                // 48
 
-    void lambda_7afa60fa_operator_call(Target*& target);
+    void BGSGameScriptCombatEventHandler_lambda_7afa60fa_operator_call(Target*& target);
 };
 
 // Copies the captured values and queues a job holding them (copies by address, the rest by value) on the target,
 // with the thread's allocation context set to 0x12 meanwhile.
-void Callback::lambda_7afa60fa_operator_call(Target*& target)
+void Callback::BGSGameScriptCombatEventHandler_lambda_7afa60fa_operator_call(Target*& target)
 {
     void* owner = context->owner;
     Target* destination = target;
@@ -5661,18 +5661,18 @@ void Callback::lambda_7afa60fa_operator_call(Target*& target)
     uint64_t s = *second;
     uint64_t f = *first;
     void* forwarded = extra;
-    uint32_t previous = etMemContextS_2;
-    etMemContextS_2 = 0x12;
+    uint32_t previous = etMemContextS;
+    etMemContextS = 0x12;
     destination->queue.Push([&f, &s, &t, &a, &b, &c, &d, owner, forwarded, result]() {
         // The job's work runs in its own function; this body only names the captures.
         (void)f, (void)s, (void)t, (void)a, (void)b, (void)c, (void)d, (void)owner, (void)forwarded, (void)result;
     });
-    etMemContextS_2 = previous;
+    etMemContextS = previous;
 }
-}   // namespace ns_lambda_7afa60fa_operator_call
+}   // namespace ns_BGSGameScriptCombatEventHandler_lambda_7afa60fa_operator_call
 
 // @f4 0x1412f0c20
-namespace ns_lambda_6ceeec5b_operator_call {
+namespace ns_BGSGameScriptCombatEventHandler_lambda_6ceeec5b_operator_call {
 struct CombatOwner { void* head[4]; void* field20; };
 struct EffectList { void* header[2]; char items[1]; };
 
@@ -5702,16 +5702,16 @@ void CombatLambda::operator()(EffectList** apEffectList) const
     void* thirdValue = *third;
     void* secondCopy = second;
     void* firstCopy = first;
-    const uint32_t previousContext = etMemContextS_2;
-    etMemContextS_2 = 0x12;
+    const uint32_t previousContext = etMemContextS;
+    etMemContextS = 0x12;
     const EffectClosure inner(firstCopy, &thirdValue, ownerField, secondCopy);
     BSTScatterTableBase_ConditionalRemoveImpl_lambda_33523c03(list->items, inner);
-    etMemContextS_2 = previousContext;
+    etMemContextS = previousContext;
 }
-}   // namespace ns_lambda_6ceeec5b_operator_call
+}   // namespace ns_BGSGameScriptCombatEventHandler_lambda_6ceeec5b_operator_call
 
 // @f4 0x1412f0d40
-namespace ns_lambda_58947988_operator_call {
+namespace ns_BGSGameScriptCombatEventHandler_lambda_58947988_operator_call {
 // A string backed by a fixed 0x400-byte buffer.  src: reasoned name
 struct FixedString
 {
@@ -5734,7 +5734,7 @@ struct BSFixedString
 
 extern "C" void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(FixedString* apString, const char* apFormat, ...);
 extern "C" BSFixedString* BSFixedString_operator_shl(BSFixedString* apDest, const char* apString);
-extern "C" char string_2[];
+extern "C" char str_empty[];
 
 // Formats "<name>Combat Events:" into the fixed buffer and assigns it to the
 // destination string.  src: reasoned name
@@ -5749,19 +5749,19 @@ BSFixedString* GetCombatEvents(NamedObject* self, BSFixedString* apDest)
 
     const char* pText = text.m_pData;
     if (!pText)
-        pText = string_2;
+        pText = str_empty;
 
     return BSFixedString_operator_shl(apDest, pText);
 }
-}   // namespace ns_lambda_58947988_operator_call
+}   // namespace ns_BGSGameScriptCombatEventHandler_lambda_58947988_operator_call
 
 // @f4 0x1412f0dd0
-namespace ns_lambda_3647a27c_operator_call {
+namespace ns_BGSGameScriptCombatEventHandler_lambda_3647a27c_operator_call {
 void BSTScatterTableBase_ForEachImpl_lambda_e7abf569(char*, void*, char*, char*);
-extern char string_2[];
+extern char str_empty[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t lambda_3647a27c_operator_call(char* arg0, char* arg1, char* arg2)
+uint32_t BGSGameScriptCombatEventHandler_lambda_3647a27c_operator_call(char* arg0, char* arg1, char* arg2)
 {
     struct Local20 {
         char* f0;
@@ -5776,7 +5776,7 @@ uint32_t lambda_3647a27c_operator_call(char* arg0, char* arg1, char* arg2)
         char* value2 = *reinterpret_cast<char**>(arg0);
         out1.f8 = arg1;
         char* value3 = *reinterpret_cast<char**>((value2 + 0x40));
-        char* value4 = value3 != 0 ? value3 : string_2;
+        char* value4 = value3 != 0 ? value3 : str_empty;
         out1.f0 = value4;
         char* value5 = *reinterpret_cast<char**>((arg0 + 0x8));
         out1.f10 = value5;
@@ -5788,15 +5788,15 @@ uint32_t lambda_3647a27c_operator_call(char* arg0, char* arg1, char* arg2)
     }
     return 1;
 }
-}   // namespace ns_lambda_3647a27c_operator_call
+}   // namespace ns_BGSGameScriptCombatEventHandler_lambda_3647a27c_operator_call
 
 // @f4 0x1412f0e70
-namespace ns_lambda_4c76fae2_operator_call {
+namespace ns_BGSGameScriptCombatEventHandler_lambda_4c76fae2_operator_call {
 void BSTScatterTableBase_ForEachImpl_lambda_0468405c(char*, void*, char*, char*);
-extern char string_2[];
+extern char str_empty[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t lambda_4c76fae2_operator_call(char* arg0, char* arg1, char* arg2)
+uint32_t BGSGameScriptCombatEventHandler_lambda_4c76fae2_operator_call(char* arg0, char* arg1, char* arg2)
 {
     struct Local20 {
         char* f0;
@@ -5811,7 +5811,7 @@ uint32_t lambda_4c76fae2_operator_call(char* arg0, char* arg1, char* arg2)
         char* value2 = *reinterpret_cast<char**>(arg0);
         out1.f8 = arg1;
         char* value3 = *reinterpret_cast<char**>((value2 + 0x40));
-        char* value4 = value3 != 0 ? value3 : string_2;
+        char* value4 = value3 != 0 ? value3 : str_empty;
         out1.f0 = value4;
         char* value5 = *reinterpret_cast<char**>((arg0 + 0x8));
         out1.f10 = value5;
@@ -5823,10 +5823,10 @@ uint32_t lambda_4c76fae2_operator_call(char* arg0, char* arg1, char* arg2)
     }
     return 1;
 }
-}   // namespace ns_lambda_4c76fae2_operator_call
+}   // namespace ns_BGSGameScriptCombatEventHandler_lambda_4c76fae2_operator_call
 
 // @f4 0x1412f0f10
-namespace ns_lambda_37f4ed17_operator_call {
+namespace ns_BGSGameScriptCombatEventHandler_lambda_37f4ed17_operator_call {
 struct Object;
 struct Object2;
 struct Object3;
@@ -5866,10 +5866,10 @@ struct StackObj20
     void* m20; // +0x20
 };
 
-extern unsigned char string_2[];
-void BSTScatterTableBase_ForEachImpl_BGSGameScriptCombatEventHandler_2(void*, void*, void*, void*);
+extern unsigned char str_empty[];
+void BSTScatterTableBase_ForEachImpl_lambda_469a9070(void*, void*, void*, void*);
 
-int lambda_37f4ed17_operator_call(Object2* apArg1, void* apArg2, Object* apArg3)
+int BGSGameScriptCombatEventHandler_lambda_37f4ed17_operator_call(Object2* apArg1, void* apArg2, Object* apArg3)
 {
     StackObj20 tmp;
     void* tmp2;
@@ -5879,19 +5879,19 @@ int lambda_37f4ed17_operator_call(Object2* apArg1, void* apArg2, Object* apArg3)
         Object3* value2 = apArg1->m0;
         tmp.m8 = apArg2;
         void* value3 = value2->m40;
-        tmp.m0 = (value2->m40 != 0 ? (void*)(value2->m40) : (void*)(string_2));
+        tmp.m0 = (value2->m40 != 0 ? (void*)(value2->m40) : (void*)(str_empty));
         tmp.m10 = apArg1->m8;
         tmp.m18 = apArg1->m10;
         tmp.m20 = apArg1->m18;
         tmp2 = &tmp;
-        BSTScatterTableBase_ForEachImpl_BGSGameScriptCombatEventHandler_2(&value->m10, &tmp2, value3, value);
+        BSTScatterTableBase_ForEachImpl_lambda_469a9070(&value->m10, &tmp2, value3, value);
     }
     return 1;
 }
-}   // namespace ns_lambda_37f4ed17_operator_call
+}   // namespace ns_BGSGameScriptCombatEventHandler_lambda_37f4ed17_operator_call
 
 // @f4 0x1412f0f90
-namespace ns_lambda_3da14e36_operator_call {
+namespace ns_BGSGameScriptCombatEventHandler_lambda_3da14e36_operator_call {
 // Object whose first word keys the handle it owns.
 struct HandleOwner
 {
@@ -5902,47 +5902,47 @@ struct HandleOwner
 struct HandleEntry;
 
 // The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* BSTSingletonSDMBase_pinstanceS_2;
+extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* table, void* entry, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool lambda_3da14e36_operator_call(HandleOwner* owner, void** handle)
+bool BGSGameScriptCombatEventHandler_lambda_3da14e36_operator_call(HandleOwner* owner, void** handle)
 {
     void* entry = *handle;
     if (entry)
     {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation((char*)BSTSingletonSDMBase_pinstanceS_2 + 0x200, entry, owner->key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
     }
     return false;
 }
-}   // namespace ns_lambda_3da14e36_operator_call
+}   // namespace ns_BGSGameScriptCombatEventHandler_lambda_3da14e36_operator_call
 
 // @f4 0x1412f1010
-namespace ns_lambda_8673ede6_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BGSGameScriptCombatEventHandler_lambda_8673ede6_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_8673ede6_operator_call(unsigned int* apValue, void** appObject)
+bool BGSGameScriptCombatEventHandler_lambda_8673ede6_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_8673ede6_operator_call
+}   // namespace ns_BGSGameScriptCombatEventHandler_lambda_8673ede6_operator_call
 
 // @f4 0x1412f1090
-namespace ns_lambda_e0c003c7_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BGSGameScriptCombatEventHandler_lambda_e0c003c7_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_e0c003c7_operator_call(unsigned int* apValue, void** appObject)
+bool BGSGameScriptCombatEventHandler_lambda_e0c003c7_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_e0c003c7_operator_call
+}   // namespace ns_BGSGameScriptCombatEventHandler_lambda_e0c003c7_operator_call
 
 // @f4 0x1412f1100
 namespace ns_BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptCombatEventHandler {
@@ -6000,8 +6000,8 @@ struct TypeInfo
     };
 };
 
-TypeInfo* BSScript_TypeInfo_ctor_BSScriptTypeInfo(TypeInfo* type, const ObjectTypeInfoPointer* typeInfo, bool isArray);
-TypeInfo* BSScript_TypeInfo_ctor_BSScript_ObjectTypeInfo_bool(TypeInfo* type, ObjectTypeInfo* typeInfo, bool isArray);
+TypeInfo* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(TypeInfo* type, const ObjectTypeInfoPointer* typeInfo, bool isArray);
+TypeInfo* BSScript_TypeInfo_ctor_ObjectTypeInfo(TypeInfo* type, ObjectTypeInfo* typeInfo, bool isArray);
 // Returns the class a type names, or null.
 ObjectTypeInfo* BSScript_TypeInfo_GetObjectTypeInfo(const TypeInfo* type);
 
@@ -6145,7 +6145,7 @@ Variable BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptCombatE
             TypeInfo fallback;
             const TypeInfo* source;
             if (vm->GetScriptObjectType(0x40, typeInfo))
-                source = BSScript_TypeInfo_ctor_BSScriptTypeInfo(&found, &typeInfo, false);
+                source = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&found, &typeInfo, false);
             else
             {
                 fallback.data = 0;
@@ -6170,7 +6170,7 @@ Variable BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptCombatE
         if (object.pointer)
         {
             TypeInfo objectType;
-            const TypeInfo* newType = BSScript_TypeInfo_ctor_BSScript_ObjectTypeInfo_bool(&objectType, typeInfo, false);
+            const TypeInfo* newType = BSScript_TypeInfo_ctor_ObjectTypeInfo(&objectType, typeInfo, false);
             Variable previous;
             TypeInfo oldType = result.type;
             result.type = *newType;
@@ -6187,32 +6187,32 @@ Variable BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptCombatE
 }   // namespace ns_BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptCombatEventHandler
 
 // @f4 0x1412f19e0
-namespace ns_lambda_5778f0f9_operator_call {
+namespace ns_BGSGameScriptCombatEventHandler_lambda_5778f0f9_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_5778f0f9_operator_call(void*, void** handle)
+bool BGSGameScriptCombatEventHandler_lambda_5778f0f9_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_5778f0f9_operator_call
+}   // namespace ns_BGSGameScriptCombatEventHandler_lambda_5778f0f9_operator_call
 
 // @f4 0x1412f1a00
-namespace ns_lambda_5778f0f9_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSGameScriptCombatEventHandler_lambda_5778f0f9_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool lambda_5778f0f9_helper_func_cdecl(void* entry)
+bool BGSGameScriptCombatEventHandler_lambda_5778f0f9_helper_func_cdecl(void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_5778f0f9_helper_func_cdecl
+}   // namespace ns_BGSGameScriptCombatEventHandler_lambda_5778f0f9_helper_func_cdecl
 
 // @f4 0x1412f1a30
-namespace ns_lambda_c9fd2939_operator_call {
+namespace ns_BGSGameScriptCombatEventHandler_lambda_c9fd2939_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -6220,26 +6220,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_c9fd2939_operator_call(void* context, ManagedObject* const& object)
+bool BGSGameScriptCombatEventHandler_lambda_c9fd2939_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_c9fd2939_operator_call
+}   // namespace ns_BGSGameScriptCombatEventHandler_lambda_c9fd2939_operator_call
 
 // @f4 0x1412f1a80
-namespace ns_lambda_c9fd2939_helper_func_cdecl {
+namespace ns_BGSGameScriptCombatEventHandler_lambda_c9fd2939_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -6247,26 +6247,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_c9fd2939_helper_func_cdecl(ManagedObject* const& object)
+bool BGSGameScriptCombatEventHandler_lambda_c9fd2939_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_c9fd2939_helper_func_cdecl
+}   // namespace ns_BGSGameScriptCombatEventHandler_lambda_c9fd2939_helper_func_cdecl
 
 // @f4 0x1412f1b00
-namespace ns_lambda_ed4239ce_operator_call {
+namespace ns_BGSGameScriptCombatEventHandler_lambda_ed4239ce_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -6274,26 +6274,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_ed4239ce_operator_call(void* context, ManagedObject* const& object)
+bool BGSGameScriptCombatEventHandler_lambda_ed4239ce_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_ed4239ce_operator_call
+}   // namespace ns_BGSGameScriptCombatEventHandler_lambda_ed4239ce_operator_call
 
 // @f4 0x1412f1b50
-namespace ns_lambda_ed4239ce_helper_func_cdecl {
+namespace ns_BGSGameScriptCombatEventHandler_lambda_ed4239ce_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -6301,37 +6301,37 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_ed4239ce_helper_func_cdecl(ManagedObject* const& object)
+bool BGSGameScriptCombatEventHandler_lambda_ed4239ce_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_ed4239ce_helper_func_cdecl
+}   // namespace ns_BGSGameScriptCombatEventHandler_lambda_ed4239ce_helper_func_cdecl
 
 // @f4 0x1412f1be0
-namespace ns_lambda_3cfc4638_operator_call {
+namespace ns_BGSGameScriptCombatEventHandler_lambda_3cfc4638_operator_call {
 struct Source;
 
-bool lambda_d3ac9203_operator_call(Source* source, void** value) throw();
+bool BGSGameScriptCombatEventHandler_lambda_d3ac9203_operator_call(Source* source, void** value) throw();
 bool GameScript_HitFilterSet_Save(void* target, void* a, void* b, void* c) throw();
 bool GameScript_HitFilterSet_SaveEmpty(void* c) throw();
 
 // Closure body: captures the success flag and the values it serializes.
-struct Closure_1412f1be0
+struct LocalClosure
 {
     int operator()(void** value, void** target);
-    int lambda_3cfc4638_operator_call(void** value, void** target);
+    int BGSGameScriptCombatEventHandler_lambda_3cfc4638_operator_call(void** value, void** target);
 
     char* ok;                    // 0x00
     Source* source;   // 0x08
@@ -6340,9 +6340,9 @@ struct Closure_1412f1be0
     void* capture20;            // 0x20
 };
 
-int Closure_1412f1be0::lambda_3cfc4638_operator_call(void** value, void** target)
+int LocalClosure::BGSGameScriptCombatEventHandler_lambda_3cfc4638_operator_call(void** value, void** target)
 {
-    *ok = (*ok && lambda_d3ac9203_operator_call(source, value)) ? 1 : 0;
+    *ok = (*ok && BGSGameScriptCombatEventHandler_lambda_d3ac9203_operator_call(source, value)) ? 1 : 0;
     void* object = *target;
     if (object)
         *ok = (*ok && GameScript_HitFilterSet_Save(object, capture10, capture18, capture20)) ? 1 : 0;
@@ -6350,14 +6350,14 @@ int Closure_1412f1be0::lambda_3cfc4638_operator_call(void** value, void** target
         *ok = (*ok && GameScript_HitFilterSet_SaveEmpty(capture20)) ? 1 : 0;
     return *ok != 0;
 }
-}   // namespace ns_lambda_3cfc4638_operator_call
+}   // namespace ns_BGSGameScriptCombatEventHandler_lambda_3cfc4638_operator_call
 
 // @f4 0x1412f1ca0
-namespace ns_lambda_9be39663_operator_call {
+namespace ns_BGSGameScriptCombatEventHandler_lambda_9be39663_operator_call {
 void GameScript_HitFilterSet_ForceReleaseObject(char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t lambda_9be39663_operator_call(char* arg0, char* arg1, char* arg2, char* arg3)
+uint32_t BGSGameScriptCombatEventHandler_lambda_9be39663_operator_call(char* arg0, char* arg1, char* arg2, char* arg3)
 {
     *reinterpret_cast<uint8_t*>(arg3) = 0;
     char* value1 = *reinterpret_cast<char**>(arg2);
@@ -6371,11 +6371,11 @@ uint32_t lambda_9be39663_operator_call(char* arg0, char* arg1, char* arg2, char*
     }
     return 1;
 }
-}   // namespace ns_lambda_9be39663_operator_call
+}   // namespace ns_BGSGameScriptCombatEventHandler_lambda_9be39663_operator_call
 
 // @f4 0x1412f1d90
-namespace ns_lambda_1d3288ab_operator_call {
-bool lambda_a93e9d24_operator_call(void* a);
+namespace ns_BGSGameScriptCombatEventHandler_lambda_1d3288ab_operator_call {
+bool BGSGameScriptCombatEventHandler_lambda_a93e9d24_operator_call(void* a);
 bool GameScript_MagicEffectApplyFilterSet_Save(void* a, void* b, void* c, void* d);
 bool GameScript_MagicEffectApplyFilterSet_SaveEmpty(void* a);
 
@@ -6388,9 +6388,9 @@ struct ValidationVisitor
     void* unk20;
 };
 
-uint32_t lambda_1d3288ab_operator_call(ValidationVisitor* visitor, void* unused, void** item)
+uint32_t BGSGameScriptCombatEventHandler_lambda_1d3288ab_operator_call(ValidationVisitor* visitor, void* unused, void** item)
 {
-    *visitor->result = (*visitor->result != 0 && lambda_a93e9d24_operator_call(visitor->unk08)) ? 1 : 0;
+    *visitor->result = (*visitor->result != 0 && BGSGameScriptCombatEventHandler_lambda_a93e9d24_operator_call(visitor->unk08)) ? 1 : 0;
     if (*item) {
         *visitor->result = (*visitor->result != 0 && GameScript_MagicEffectApplyFilterSet_Save(*item, visitor->unk10, visitor->unk18, visitor->unk20)) ? 1 : 0;
     } else {
@@ -6398,14 +6398,14 @@ uint32_t lambda_1d3288ab_operator_call(ValidationVisitor* visitor, void* unused,
     }
     return *visitor->result != 0;
 }
-}   // namespace ns_lambda_1d3288ab_operator_call
+}   // namespace ns_BGSGameScriptCombatEventHandler_lambda_1d3288ab_operator_call
 
 // @f4 0x1412f1e50
-namespace ns_lambda_75e24f64_operator_call {
+namespace ns_BGSGameScriptCombatEventHandler_lambda_75e24f64_operator_call {
 void GameScript_MagicEffectApplyFilterSet_ForceReleaseObject(char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t lambda_75e24f64_operator_call(char* arg0, char* arg1, char* arg2, char* arg3)
+uint32_t BGSGameScriptCombatEventHandler_lambda_75e24f64_operator_call(char* arg0, char* arg1, char* arg2, char* arg3)
 {
     *reinterpret_cast<uint8_t*>(arg3) = 0;
     char* value1 = *reinterpret_cast<char**>(arg2);
@@ -6419,10 +6419,10 @@ uint32_t lambda_75e24f64_operator_call(char* arg0, char* arg1, char* arg2, char*
     }
     return 1;
 }
-}   // namespace ns_lambda_75e24f64_operator_call
+}   // namespace ns_BGSGameScriptCombatEventHandler_lambda_75e24f64_operator_call
 
 // @f4 0x1412f1f40
-namespace ns_lambda_afa2e970_operator_call {
+namespace ns_BGSGameScriptCombatEventHandler_lambda_afa2e970_operator_call {
 struct Object;
 struct Object2;
 struct Object3;
@@ -6480,10 +6480,10 @@ struct StackObj30
     void* m8;
 };
 
-unsigned char GameScript_SaveMap_BGSGameScriptCombatEventHandler(void*, void*, void*, void*, void*, void*);
+unsigned char GameScript_SaveMap_HitFilterSet(void*, void*, void*, void*, void*, void*);
 unsigned char GameScript_SaveEmptyMap(void*);
 
-unsigned int lambda_afa2e970_operator_call(Object* apArg1, Object3* apArg2, Object6* apArg3)
+unsigned int BGSGameScriptCombatEventHandler_lambda_afa2e970_operator_call(Object* apArg1, Object3* apArg2, Object6* apArg3)
 {
     StackObj30 tmp;
     __int64 tmp2;
@@ -6515,7 +6515,7 @@ unsigned int lambda_afa2e970_operator_call(Object* apArg1, Object3* apArg2, Obje
             value5 = apArg1->m18;
             tmp.m0 = apArg1->m20;
             tmp.m8 = value4;
-            if ((GameScript_SaveMap_BGSGameScriptCombatEventHandler(value3, &tmp2, &tmp, value4, value5, apArg1->m20)) != 0)
+            if ((GameScript_SaveMap_HitFilterSet(value3, &tmp2, &tmp, value4, value5, apArg1->m20)) != 0)
             {
                 value6 = 0 + 1;
                 goto L_95;
@@ -6536,10 +6536,10 @@ unsigned int lambda_afa2e970_operator_call(Object* apArg1, Object3* apArg2, Obje
     }
     return (apArg1->m0->m0 != 0);
 }
-}   // namespace ns_lambda_afa2e970_operator_call
+}   // namespace ns_BGSGameScriptCombatEventHandler_lambda_afa2e970_operator_call
 
 // @f4 0x1412f2050
-namespace ns_lambda_8f48773a_operator_call {
+namespace ns_BGSGameScriptCombatEventHandler_lambda_8f48773a_operator_call {
 struct SaveStream;
 struct SaveTable { void* storage; };
 struct Form;
@@ -6585,17 +6585,17 @@ struct SaveVisitor
     SaveStream* stream;
 };
 
-bool GameScript_SaveMap_BGSGameScriptCombatEventHandler_2(SaveTable* table, const EntryTag& tag, const EntryWriter& writer,
+bool GameScript_SaveMap_MagicEffectApplyFilterSet(SaveTable* table, const EntryTag& tag, const EntryWriter& writer,
                    SaveContext* context, SavePolicy* policy, SaveStream* stream);
 bool GameScript_SaveEmptyMap(SaveStream* stream);
 
 inline bool WriteTable(SaveTable* table, SaveContext* context, SavePolicy* policy, SaveStream* stream)
 {
     EntryTag tag;
-    return GameScript_SaveMap_BGSGameScriptCombatEventHandler_2(table, tag, EntryWriter(stream, context), context, policy, stream);
+    return GameScript_SaveMap_MagicEffectApplyFilterSet(table, tag, EntryWriter(stream, context), context, policy, stream);
 }
 
-uint32_t lambda_8f48773a_operator_call(SaveVisitor* visitor, Form* const& form, SaveRecord* const& record)
+uint32_t BGSGameScriptCombatEventHandler_lambda_8f48773a_operator_call(SaveVisitor* visitor, Form* const& form, SaveRecord* const& record)
 {
     *visitor->success = *visitor->success && visitor->callback->callback->Visit(visitor->callback->context, form) ? 1 : 0;
     if (record)
@@ -6608,10 +6608,10 @@ uint32_t lambda_8f48773a_operator_call(SaveVisitor* visitor, Form* const& form, 
     }
     return *visitor->success ? 1 : 0;
 }
-}   // namespace ns_lambda_8f48773a_operator_call
+}   // namespace ns_BGSGameScriptCombatEventHandler_lambda_8f48773a_operator_call
 
 // @f4 0x1412f2160
-namespace ns_lambda_1de7aca9_operator_call {
+namespace ns_BGSGameScriptCombatEventHandler_lambda_1de7aca9_operator_call {
 struct Object;
 struct Object2;
 struct Object3;
@@ -6659,7 +6659,7 @@ struct Object6
 unsigned char GameScript_Internal_RadiationDamageRegistrationList_Save(void*, void*, void*, void*);
 unsigned char GameScript_SaveEmptySet(void*);
 
-unsigned int lambda_1de7aca9_operator_call(Object* apArg1, Object3* apArg2, Object6* apArg3)
+unsigned int BGSGameScriptCombatEventHandler_lambda_1de7aca9_operator_call(Object* apArg1, Object3* apArg2, Object6* apArg3)
 {
     int value;
     void* value2;
@@ -6697,10 +6697,10 @@ unsigned int lambda_1de7aca9_operator_call(Object* apArg1, Object3* apArg2, Obje
     }
     return (apArg1->m0->m0 != 0);
 }
-}   // namespace ns_lambda_1de7aca9_operator_call
+}   // namespace ns_BGSGameScriptCombatEventHandler_lambda_1de7aca9_operator_call
 
 // @f4 0x1412f2230
-namespace ns_lambda_8c136361_operator_call {
+namespace ns_BGSGameScriptCombatEventHandler_lambda_8c136361_operator_call {
 struct TableKey
 {
     uint64_t value;
@@ -6708,17 +6708,17 @@ struct TableKey
 
 struct TableEntry;
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t value, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t value, uint32_t seed);
 
 inline uint32_t HashKey(uint64_t value)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, value, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, value, 0);
     return hash;
 }
 
 struct ScatterTable;
-bool BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptCombatEventHandler_2(ScatterTable* table, TableEntry* entries, uint32_t hash, const TableKey* key, uint8_t* scratch);
+bool BSTScatterTableKernel_ConditionalRemoveAt_HitFilterSet(ScatterTable* table, TableEntry* entries, uint32_t hash, const TableKey* key, uint8_t* scratch);
 
 struct ScatterTable
 {
@@ -6733,7 +6733,7 @@ struct ScatterTable
     bool Remove(const TableKey* key)
     {
         uint8_t scratch;
-        return BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptCombatEventHandler_2(this, entries, HashKey(key->value), key, &scratch);
+        return BSTScatterTableKernel_ConditionalRemoveAt_HitFilterSet(this, entries, HashKey(key->value), key, &scratch);
     }
 
     uint32_t GetCount() const { return capacity - freeCount; }
@@ -6748,7 +6748,7 @@ struct TableOwner
 };
 
 // Removes the key from the owner's table (if there is one) and reports whether the table is now empty.
-uint32_t lambda_8c136361_operator_call(TableKey** key, void* unused, TableOwner** owner, bool* isEmpty)
+uint32_t BGSGameScriptCombatEventHandler_lambda_8c136361_operator_call(TableKey** key, void* unused, TableOwner** owner, bool* isEmpty)
 {
     *isEmpty = true;
     if (*owner) {
@@ -6757,10 +6757,10 @@ uint32_t lambda_8c136361_operator_call(TableKey** key, void* unused, TableOwner*
     }
     return 1;
 }
-}   // namespace ns_lambda_8c136361_operator_call
+}   // namespace ns_BGSGameScriptCombatEventHandler_lambda_8c136361_operator_call
 
 // @f4 0x1412f22c0
-namespace ns_lambda_b609bfa1_operator_call {
+namespace ns_BGSGameScriptCombatEventHandler_lambda_b609bfa1_operator_call {
 struct TableKey
 {
     uint64_t value;
@@ -6768,17 +6768,17 @@ struct TableKey
 
 struct TableEntry;
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t value, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t value, uint32_t seed);
 
 inline uint32_t HashKey(uint64_t value)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, value, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, value, 0);
     return hash;
 }
 
 struct ScatterTable;
-bool BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptCombatEventHandler_3(ScatterTable* table, TableEntry* entries, uint32_t hash, const TableKey* key, uint8_t* scratch);
+bool BSTScatterTableKernel_ConditionalRemoveAt_MagicEffectApplyFilterSet(ScatterTable* table, TableEntry* entries, uint32_t hash, const TableKey* key, uint8_t* scratch);
 
 struct ScatterTable
 {
@@ -6793,7 +6793,7 @@ struct ScatterTable
     bool Remove(const TableKey* key)
     {
         uint8_t scratch;
-        return BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptCombatEventHandler_3(this, entries, HashKey(key->value), key, &scratch);
+        return BSTScatterTableKernel_ConditionalRemoveAt_MagicEffectApplyFilterSet(this, entries, HashKey(key->value), key, &scratch);
     }
 
     uint32_t GetCount() const { return capacity - freeCount; }
@@ -6808,7 +6808,7 @@ struct TableOwner
 };
 
 // Removes the key from the owner's table (if there is one) and reports whether the table is now empty.
-uint32_t lambda_b609bfa1_operator_call(TableKey** key, void* unused, TableOwner** owner, bool* isEmpty)
+uint32_t BGSGameScriptCombatEventHandler_lambda_b609bfa1_operator_call(TableKey** key, void* unused, TableOwner** owner, bool* isEmpty)
 {
     *isEmpty = true;
     if (*owner) {
@@ -6817,10 +6817,10 @@ uint32_t lambda_b609bfa1_operator_call(TableKey** key, void* unused, TableOwner*
     }
     return 1;
 }
-}   // namespace ns_lambda_b609bfa1_operator_call
+}   // namespace ns_BGSGameScriptCombatEventHandler_lambda_b609bfa1_operator_call
 
 // @f4 0x1412f2350
-namespace ns_lambda_9b64f462_operator_call {
+namespace ns_BGSGameScriptCombatEventHandler_lambda_9b64f462_operator_call {
 struct RegistryKey
 {
     uintptr_t id;
@@ -6850,11 +6850,11 @@ struct Registry
     RegistryTable table;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uintptr_t key, uint32_t seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptCombatEventHandler(RegistryTable* table, RegistryEntry* entries, uint32_t hash,
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uintptr_t key, uint32_t seed);
+bool BSTScatterTableKernel_ConditionalRemoveAt_Object_BSTSetKeyValuePolicy(RegistryTable* table, RegistryEntry* entries, uint32_t hash,
                   const RegistryKey* key, bool* removed);
 
-uint32_t lambda_9b64f462_operator_call(const RegistryKey* const* keyReference, void*, Registry* const* registryReference,
+uint32_t BGSGameScriptCombatEventHandler_lambda_9b64f462_operator_call(const RegistryKey* const* keyReference, void*, Registry* const* registryReference,
                        bool* empty)
 {
     *empty = true;
@@ -6863,19 +6863,19 @@ uint32_t lambda_9b64f462_operator_call(const RegistryKey* const* keyReference, v
     {
         const RegistryKey* key = *keyReference;
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key->id, 0);
+        BSCRC32_GenerateCRC_uint64(&hash, key->id, 0);
         bool removed;
-        BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptCombatEventHandler(&registry->table, registry->table.entries, hash, key, &removed);
+        BSTScatterTableKernel_ConditionalRemoveAt_Object_BSTSetKeyValuePolicy(&registry->table, registry->table.entries, hash, key, &removed);
         const RegistryTable& table = (*registryReference)->table;
         const uint32_t usedCount = table.capacity - table.freeCount;
         *empty = usedCount == 0;
     }
     return 1;
 }
-}   // namespace ns_lambda_9b64f462_operator_call
+}   // namespace ns_BGSGameScriptCombatEventHandler_lambda_9b64f462_operator_call
 
 // @f4 0x1412f23e0
-namespace ns_lambda_0435c71e_operator_call {
+namespace ns_BGSGameScriptCombatEventHandler_lambda_0435c71e_operator_call {
 // A set of handles with a count of what is left to find.
 struct HandleSet
 {
@@ -6901,12 +6901,12 @@ struct HandleSearch
 {
 	void* m_handle;
 
-	uint32_t lambda_0435c71e_operator_call(void* a_handle, HandleOwner** a_owner, bool* a_done);
+	uint32_t BGSGameScriptCombatEventHandler_lambda_0435c71e_operator_call(void* a_handle, HandleOwner** a_owner, bool* a_done);
 };
 
 // Marks the search done when the handle is the one looked for; otherwise removes the handle looked for from the
 // owner's set and is done when the set's two counts meet. Always goes on (1).
-uint32_t HandleSearch::lambda_0435c71e_operator_call(void* a_handle, HandleOwner** a_owner, bool* a_done)
+uint32_t HandleSearch::BGSGameScriptCombatEventHandler_lambda_0435c71e_operator_call(void* a_handle, HandleOwner** a_owner, bool* a_done)
 {
 	*a_done = a_handle == m_handle;
 	if (!*a_done && *a_owner)
@@ -6917,10 +6917,10 @@ uint32_t HandleSearch::lambda_0435c71e_operator_call(void* a_handle, HandleOwner
 	}
 	return 1;
 }
-}   // namespace ns_lambda_0435c71e_operator_call
+}   // namespace ns_BGSGameScriptCombatEventHandler_lambda_0435c71e_operator_call
 
 // @f4 0x1412f2460
-namespace ns_lambda_f8aa3e0c_operator_call {
+namespace ns_BGSGameScriptCombatEventHandler_lambda_f8aa3e0c_operator_call {
 // A set of handles with a count of what is left to find.
 struct HandleSet
 {
@@ -6934,7 +6934,7 @@ struct HandleSet
 };
 
 // This search's set: the shared HandleSet with the removal routine it uses here.
-struct HandleSet_1412f2460 : HandleSet
+struct LocalHandleSet : HandleSet
 {
 	void BSTScatterTableBase_ConditionalRemoveImpl_lambda_75e24f64(void** a_handle);
 };
@@ -6944,7 +6944,7 @@ struct HandleOwner
 {
 	uint64_t m_unk00;
 	uint64_t m_unk08;
-	HandleSet_1412f2460 m_set;
+	LocalHandleSet m_set;
 };
 
 // The search: the handle looked for.
@@ -6952,12 +6952,12 @@ struct HandleSearch
 {
 	void* m_handle;
 
-	uint32_t lambda_f8aa3e0c_operator_call(void* a_handle, HandleOwner** a_owner, bool* a_done);
+	uint32_t BGSGameScriptCombatEventHandler_lambda_f8aa3e0c_operator_call(void* a_handle, HandleOwner** a_owner, bool* a_done);
 };
 
 // Marks the search done when the handle is the one looked for; otherwise removes the handle looked for from the
 // owner's set and is done when the set's two counts meet. Always goes on (1).
-uint32_t HandleSearch::lambda_f8aa3e0c_operator_call(void* a_handle, HandleOwner** a_owner, bool* a_done)
+uint32_t HandleSearch::BGSGameScriptCombatEventHandler_lambda_f8aa3e0c_operator_call(void* a_handle, HandleOwner** a_owner, bool* a_done)
 {
 	*a_done = a_handle == m_handle;
 	if (!*a_done && *a_owner)
@@ -6968,13 +6968,13 @@ uint32_t HandleSearch::lambda_f8aa3e0c_operator_call(void* a_handle, HandleOwner
 	}
 	return 1;
 }
-}   // namespace ns_lambda_f8aa3e0c_operator_call
+}   // namespace ns_BGSGameScriptCombatEventHandler_lambda_f8aa3e0c_operator_call
 
 // @f4 0x1412f24f0
-namespace ns_lambda_a7731ee0_operator_call {
+namespace ns_BGSGameScriptCombatEventHandler_lambda_a7731ee0_operator_call {
 extern "C" void BSTScatterTableBase_ForEachImpl_lambda_a7fcc10d(void* self, void* key);
 
-extern "C" int lambda_a7731ee0_operator_call(void* self, void* unused, void** handle)
+extern "C" int BGSGameScriptCombatEventHandler_lambda_a7731ee0_operator_call(void* self, void* unused, void** handle)
 {
     void* ptr = *handle;
     if (ptr != nullptr) {
@@ -6985,13 +6985,13 @@ extern "C" int lambda_a7731ee0_operator_call(void* self, void* unused, void** ha
     }
     return 1;
 }
-}   // namespace ns_lambda_a7731ee0_operator_call
+}   // namespace ns_BGSGameScriptCombatEventHandler_lambda_a7731ee0_operator_call
 
 // @f4 0x1412f2550
-namespace ns_lambda_61b0de2b_operator_call {
+namespace ns_BGSGameScriptCombatEventHandler_lambda_61b0de2b_operator_call {
 extern "C" void BSTScatterTableBase_ForEachImpl_lambda_34c6faf9(void* self, void* key);
 
-extern "C" int lambda_61b0de2b_operator_call(void* self, void* unused, void** handle)
+extern "C" int BGSGameScriptCombatEventHandler_lambda_61b0de2b_operator_call(void* self, void* unused, void** handle)
 {
     void* ptr = *handle;
     if (ptr != nullptr) {
@@ -7002,7 +7002,7 @@ extern "C" int lambda_61b0de2b_operator_call(void* self, void* unused, void** ha
     }
     return 1;
 }
-}   // namespace ns_lambda_61b0de2b_operator_call
+}   // namespace ns_BGSGameScriptCombatEventHandler_lambda_61b0de2b_operator_call
 
 // @f4 0x1412f2590
 namespace ns_BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptCombatEventHandler {
@@ -7443,50 +7443,50 @@ void BSScript_Internal_BindCObject_EffectSetting_BGSGameScriptCombatEventHandler
 }   // namespace ns_BSScript_Internal_BindCObject_EffectSetting_BGSGameScriptCombatEventHandler
 
 // @f4 0x1412f2f30
-namespace ns_BSTThreadScrapFunction_ctor_lambda_7afa60fa {
-void BSCore_CreateThreadScrapFunction_lambda_7afa60fa(void* apThis);
+namespace ns_BSTThreadScrapFunction_ctor_HitRegistrationList {
+void BSCore_CreateThreadScrapFunction_HitRegistrationList(void* apThis);
 
-void* BSTThreadScrapFunction_ctor_lambda_7afa60fa(void* apThis)
+void* BSTThreadScrapFunction_ctor_HitRegistrationList(void* apThis)
 {
-	BSCore_CreateThreadScrapFunction_lambda_7afa60fa(apThis);
+	BSCore_CreateThreadScrapFunction_HitRegistrationList(apThis);
 	return apThis;
 }
-}   // namespace ns_BSTThreadScrapFunction_ctor_lambda_7afa60fa
+}   // namespace ns_BSTThreadScrapFunction_ctor_HitRegistrationList
 
 // @f4 0x1412f32d0
-namespace ns_GameScript_DispatchAndClean_ctor_BGSGameScriptCombatEventHandler {
-void BSTThreadScrapFunction_ctor_lambda_6ceeec5b(char*, void*);
-extern char GameScript_DispatchAndClean_vftable_2[];
+namespace ns_GameScript_DispatchAndClean_ctor_MagicEffectApplyRegistrationList {
+void BSTThreadScrapFunction_ctor_MagicEffectApplyRegistrationList(char*, void*);
+extern char GameScript_DispatchAndClean_vftable_MagicEffectApplyRegistrationList[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* GameScript_DispatchAndClean_ctor_BGSGameScriptCombatEventHandler(char* p0, char* p1, char* p2, void* p3)
+char* GameScript_DispatchAndClean_ctor_MagicEffectApplyRegistrationList(char* p0, char* p1, char* p2, void* p3)
 {
     *reinterpret_cast<char**>((p0 + 0x8)) = p1;
     *reinterpret_cast<char**>((p0 + 0x10)) = p2;
-    *reinterpret_cast<char**>(p0) = GameScript_DispatchAndClean_vftable_2;
-    BSTThreadScrapFunction_ctor_lambda_6ceeec5b((p0 + 0x18), p3);
+    *reinterpret_cast<char**>(p0) = GameScript_DispatchAndClean_vftable_MagicEffectApplyRegistrationList;
+    BSTThreadScrapFunction_ctor_MagicEffectApplyRegistrationList((p0 + 0x18), p3);
     return p0;
 }
-}   // namespace ns_GameScript_DispatchAndClean_ctor_BGSGameScriptCombatEventHandler
+}   // namespace ns_GameScript_DispatchAndClean_ctor_MagicEffectApplyRegistrationList
 
 // @f4 0x1412f33e0
 namespace ns_GameScript_DispatchAndClean_GameScript_Internal_HitRegistrationList_ctor {
-void BSCore_CreateThreadScrapFunction_lambda_7afa60fa(char*, void*);
-extern char GameScript_DispatchAndClean_vftable[];
+void BSCore_CreateThreadScrapFunction_HitRegistrationList(char*, void*);
+extern char GameScript_DispatchAndClean_vftable_HitRegistrationList[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 char* GameScript_DispatchAndClean_GameScript_Internal_HitRegistrationList_ctor(char* p0, char* p1, char* p2, void* p3)
 {
     *reinterpret_cast<char**>((p0 + 0x8)) = p1;
     *reinterpret_cast<char**>((p0 + 0x10)) = p2;
-    *reinterpret_cast<char**>(p0) = GameScript_DispatchAndClean_vftable;
-    BSCore_CreateThreadScrapFunction_lambda_7afa60fa((p0 + 0x18), p3);
+    *reinterpret_cast<char**>(p0) = GameScript_DispatchAndClean_vftable_HitRegistrationList;
+    BSCore_CreateThreadScrapFunction_HitRegistrationList((p0 + 0x18), p3);
     return p0;
 }
 }   // namespace ns_GameScript_DispatchAndClean_GameScript_Internal_HitRegistrationList_ctor
 
 // @f4 0x1412f3470
-namespace ns_std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptCombatEventHandler_2 {
+namespace ns_std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_lambda_c09462a9 {
 struct Arg;
 
 // The helper's scratch output.  src: reasoned name
@@ -7498,35 +7498,35 @@ struct Scratch {
 struct Object {
     char unknown000[1];
 
-    Object* std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptCombatEventHandler_2(Arg* b, Arg* c, Arg* d);
+    Object* std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_lambda_c09462a9(Arg* b, Arg* c, Arg* d);
 };
 
-void std_Func_class_Do_alloc_lambda_c09462a9_BSTThreadScrapSTLAllocator_void(Object* object, Arg* source, Scratch* scratch);
+void std_Func_class_Do_alloc_lambda_c09462a9(Object* object, Arg* source, Scratch* scratch);
 
 // Builds the object from the last argument.
-Object* Object::std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptCombatEventHandler_2(Arg* b, Arg* c, Arg* d)
+Object* Object::std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_lambda_c09462a9(Arg* b, Arg* c, Arg* d)
 {
     Scratch scratch;
-    std_Func_class_Do_alloc_lambda_c09462a9_BSTThreadScrapSTLAllocator_void(this, d, &scratch);
+    std_Func_class_Do_alloc_lambda_c09462a9(this, d, &scratch);
     return this;
 }
-}   // namespace ns_std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptCombatEventHandler_2
+}   // namespace ns_std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_lambda_c09462a9
 
 // @f4 0x1412f3490
-namespace ns_GameScript_DispatchAndClean_ctor_BGSGameScriptCombatEventHandler_2 {
-void BSTThreadScrapFunction_ctor_lambda_898abd29(char*, void*);
-extern char GameScript_DispatchAndClean_vftable_3[];
+namespace ns_GameScript_DispatchAndClean_ctor_RadiationDamageRegistrationList {
+void BSTThreadScrapFunction_ctor_RadiationDamageRegistrationList(char*, void*);
+extern char GameScript_DispatchAndClean_vftable_RadiationDamageRegistrationList[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* GameScript_DispatchAndClean_ctor_BGSGameScriptCombatEventHandler_2(char* p0, char* p1, char* p2, void* p3)
+char* GameScript_DispatchAndClean_ctor_RadiationDamageRegistrationList(char* p0, char* p1, char* p2, void* p3)
 {
     *reinterpret_cast<char**>((p0 + 0x8)) = p1;
     *reinterpret_cast<char**>((p0 + 0x10)) = p2;
-    *reinterpret_cast<char**>(p0) = GameScript_DispatchAndClean_vftable_3;
-    BSTThreadScrapFunction_ctor_lambda_898abd29((p0 + 0x18), p3);
+    *reinterpret_cast<char**>(p0) = GameScript_DispatchAndClean_vftable_RadiationDamageRegistrationList;
+    BSTThreadScrapFunction_ctor_RadiationDamageRegistrationList((p0 + 0x18), p3);
     return p0;
 }
-}   // namespace ns_GameScript_DispatchAndClean_ctor_BGSGameScriptCombatEventHandler_2
+}   // namespace ns_GameScript_DispatchAndClean_ctor_RadiationDamageRegistrationList
 
 // @f4 0x1412f3700
 namespace ns_BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_lambda_c09462a9 {
@@ -7540,7 +7540,7 @@ void* BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_lamb
 }   // namespace ns_BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_lambda_c09462a9
 
 // @f4 0x1412f3780
-namespace ns_std_function_ctor_BGSGameScriptCombatEventHandler_3 {
+namespace ns_std_function_ctor_HitRegistrationList {
 struct Arg;
 
 // The helper's scratch output.  src: reasoned name
@@ -7552,28 +7552,28 @@ struct Scratch {
 struct Object {
     char unknown000[1];
 
-    Object* std_function_ctor_BGSGameScriptCombatEventHandler_3(Arg* b, Arg* c, Arg* d);
+    Object* std_function_ctor_HitRegistrationList(Arg* b, Arg* c, Arg* d);
 };
 
-void std_Func_class_Do_alloc_lambda_7afa60fa_BSTThreadScrapSTLAllocator_void(Object* object, Arg* source, Scratch* scratch);
+void std_Func_class_Do_alloc_HitRegistrationList(Object* object, Arg* source, Scratch* scratch);
 
 // Builds the object from the last argument.
-Object* Object::std_function_ctor_BGSGameScriptCombatEventHandler_3(Arg* b, Arg* c, Arg* d)
+Object* Object::std_function_ctor_HitRegistrationList(Arg* b, Arg* c, Arg* d)
 {
     Scratch scratch;
-    std_Func_class_Do_alloc_lambda_7afa60fa_BSTThreadScrapSTLAllocator_void(this, d, &scratch);
+    std_Func_class_Do_alloc_HitRegistrationList(this, d, &scratch);
     return this;
 }
-}   // namespace ns_std_function_ctor_BGSGameScriptCombatEventHandler_3
+}   // namespace ns_std_function_ctor_HitRegistrationList
 
 // @f4 0x1412f4210
 namespace ns_AddUnique_GameScript_HitFilter_BSTArrayHeapAllocator {
 void BSTArray_GameScript_HitFilter_BSTArrayHeapAllocator_Add(void*, void*);
-uint32_t Find_BGSGameScriptCombatEventHandler_2();
+uint32_t Find_GameScript_HitFilter_BSTArray();
 
 void AddUnique_GameScript_HitFilter_BSTArrayHeapAllocator(void* object, void* object2)
 {
-    if (Find_BGSGameScriptCombatEventHandler_2() == -1) {
+    if (Find_GameScript_HitFilter_BSTArray() == -1) {
         BSTArray_GameScript_HitFilter_BSTArrayHeapAllocator_Add(object, object2);
     }
 }
@@ -7624,39 +7624,39 @@ uint32_t AddUnique_GameScript_MagicEffectApplyFilter_BSTArrayHeapAllocator(Magic
 // @f4 0x1412f42c0
 namespace ns_BSCRC32_CRC_BGSGameScriptCombatEventHandler {
 extern "C" {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* out, uint64_t value, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
 // BSCRC32_CRC_BGSGameScriptCombatEventHandler: hash a 64-bit value with the supplied seed.
 uint32_t BSCRC32_CRC_BGSGameScriptCombatEventHandler(uint64_t* value, uint32_t seed)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
 }   // namespace ns_BSCRC32_CRC_BGSGameScriptCombatEventHandler
 
 // @f4 0x1412f42e0
-namespace ns_BSCRC32_CRC_BGSGameScriptCombatEventHandler_2 {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t*, uint64_t, uint32_t);
+namespace ns_BSCRC32_CRC_BSTSmartPointer_BSScript_Object_BSTSmartPointerIntrusiveRefCount_uint_BSIntToType {
+void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
-uint32_t BSCRC32_CRC_BGSGameScriptCombatEventHandler_2(uint64_t* source, uint32_t scale, uint32_t count)
+uint32_t BSCRC32_CRC_BSTSmartPointer_BSScript_Object_BSTSmartPointerIntrusiveRefCount_uint_BSIntToType(uint64_t* source, uint32_t scale, uint32_t count)
 {
     uint32_t value;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&value, *source, scale);
+    BSCRC32_GenerateCRC_uint64(&value, *source, scale);
     return value;
 }
-}   // namespace ns_BSCRC32_CRC_BGSGameScriptCombatEventHandler_2
+}   // namespace ns_BSCRC32_CRC_BSTSmartPointer_BSScript_Object_BSTSmartPointerIntrusiveRefCount_uint_BSIntToType
 
 // @f4 0x1412f4d80
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptCombatEventHandler {
+namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_Object_BSTSetKeyValuePolicy {
 struct ScatterTableEntry
 {
     uint64_t key;
     ScatterTableEntry* next;
 };
 
-extern void BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptCombatEventHandler(ScatterTableEntry* entry, int flags);   // entry destructor
+extern void BSTScatterTableEntry_scalar_deleting_dtor_BSScript_Object(ScatterTableEntry* entry, int flags);   // entry destructor
 
 struct ScatterTable
 {
@@ -7682,9 +7682,9 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32
                     if (next == table->sentinel) {
                         if (previous)
                             previous->next = table->sentinel;
-                        BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptCombatEventHandler(entry, 0);
+                        BSTScatterTableEntry_scalar_deleting_dtor_BSScript_Object(entry, 0);
                     } else {
-                        BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptCombatEventHandler(entry, 0);
+                        BSTScatterTableEntry_scalar_deleting_dtor_BSScript_Object(entry, 0);
                         memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
                         next->next = 0;
                     }
@@ -7698,16 +7698,16 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptCombatEventHandler
+}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_Object_BSTSetKeyValuePolicy
 
 // @f4 0x1412f4e70
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptCombatEventHandler_2 {
+namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_HitFilterSet {
 // Pooled key handle: equality compares the pointers; destroyed out of line.  src: reasoned (layout from use)
 struct ScatterTableKey {
     bool operator==(const ScatterTableKey& other) const { return data == other.data; }
     const void* data;
 };
-extern void BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptCombatEventHandler(ScatterTableKey* key);
+extern void BSTScatterTableDefaultKVStorage_dtor_HitFilterSet(ScatterTableKey* key);
 
 struct ScatterTableEntry
 {
@@ -7741,10 +7741,10 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32
                         if (previous)
                             previous->next = table->sentinel;
                         entry->next = 0;
-                        BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptCombatEventHandler(&entry->key);
+                        BSTScatterTableDefaultKVStorage_dtor_HitFilterSet(&entry->key);
                     } else {
                         entry->next = 0;
-                        BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptCombatEventHandler(&entry->key);
+                        BSTScatterTableDefaultKVStorage_dtor_HitFilterSet(&entry->key);
                         memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
                         next->next = 0;
                     }
@@ -7758,16 +7758,16 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptCombatEventHandler_2
+}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_HitFilterSet
 
 // @f4 0x1412f4f70
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptCombatEventHandler_3 {
+namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_MagicEffectApplyFilterSet {
 // Pooled key handle: equality compares the pointers; destroyed out of line.  src: reasoned (layout from use)
 struct ScatterTableKey {
     bool operator==(const ScatterTableKey& other) const { return data == other.data; }
     const void* data;
 };
-extern void BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptCombatEventHandler_2(ScatterTableKey* key);
+extern void BSTScatterTableDefaultKVStorage_dtor_MagicEffectApplyFilterSet(ScatterTableKey* key);
 
 struct ScatterTableEntry
 {
@@ -7801,10 +7801,10 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32
                         if (previous)
                             previous->next = table->sentinel;
                         entry->next = 0;
-                        BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptCombatEventHandler_2(&entry->key);
+                        BSTScatterTableDefaultKVStorage_dtor_MagicEffectApplyFilterSet(&entry->key);
                     } else {
                         entry->next = 0;
-                        BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptCombatEventHandler_2(&entry->key);
+                        BSTScatterTableDefaultKVStorage_dtor_MagicEffectApplyFilterSet(&entry->key);
                         memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
                         next->next = 0;
                     }
@@ -7818,10 +7818,10 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptCombatEventHandler_3
+}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_MagicEffectApplyFilterSet
 
 // @f4 0x1412f5070
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptCombatEventHandler_4 {
+namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_HitRegistrationList {
 struct ScatterTableEntry
 {
     uint64_t key;
@@ -7829,7 +7829,7 @@ struct ScatterTableEntry
     ScatterTableEntry* next;
 };
 
-extern void BSTScatterTableEntry_dtor_BGSGameScriptCombatEventHandler_2(ScatterTableEntry* entry);   // entry destructor
+extern void BSTScatterTableEntry_dtor_HitRegistrationList(ScatterTableEntry* entry);   // entry destructor
 
 struct ScatterTable
 {
@@ -7855,9 +7855,9 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32
                     if (next == table->sentinel) {
                         if (previous)
                             previous->next = table->sentinel;
-                        BSTScatterTableEntry_dtor_BGSGameScriptCombatEventHandler_2(entry);
+                        BSTScatterTableEntry_dtor_HitRegistrationList(entry);
                     } else {
-                        BSTScatterTableEntry_dtor_BGSGameScriptCombatEventHandler_2(entry);
+                        BSTScatterTableEntry_dtor_HitRegistrationList(entry);
                         memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
                         next->next = 0;
                     }
@@ -7871,10 +7871,10 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptCombatEventHandler_4
+}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_HitRegistrationList
 
 // @f4 0x1412f5160
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptCombatEventHandler_5 {
+namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_MagicEffectApplyRegistrationList {
 struct ScatterTableEntry
 {
     uint64_t key;
@@ -7882,7 +7882,7 @@ struct ScatterTableEntry
     ScatterTableEntry* next;
 };
 
-extern void BSTScatterTableEntry_dtor_BGSGameScriptCombatEventHandler_3(ScatterTableEntry* entry);   // entry destructor
+extern void BSTScatterTableEntry_dtor_MagicEffectApplyRegistrationList(ScatterTableEntry* entry);   // entry destructor
 
 struct ScatterTable
 {
@@ -7908,9 +7908,9 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32
                     if (next == table->sentinel) {
                         if (previous)
                             previous->next = table->sentinel;
-                        BSTScatterTableEntry_dtor_BGSGameScriptCombatEventHandler_3(entry);
+                        BSTScatterTableEntry_dtor_MagicEffectApplyRegistrationList(entry);
                     } else {
-                        BSTScatterTableEntry_dtor_BGSGameScriptCombatEventHandler_3(entry);
+                        BSTScatterTableEntry_dtor_MagicEffectApplyRegistrationList(entry);
                         memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
                         next->next = 0;
                     }
@@ -7924,10 +7924,10 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptCombatEventHandler_5
+}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_MagicEffectApplyRegistrationList
 
 // @f4 0x1412f5250
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptCombatEventHandler_6 {
+namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_RadiationDamageRegistrationList {
 struct ScatterTableEntry
 {
     uint64_t key;
@@ -7935,7 +7935,7 @@ struct ScatterTableEntry
     ScatterTableEntry* next;
 };
 
-extern void BSTScatterTableEntry_dtor_BGSGameScriptCombatEventHandler_4(ScatterTableEntry* entry);   // entry destructor
+extern void BSTScatterTableEntry_dtor_RadiationDamageRegistrationList(ScatterTableEntry* entry);   // entry destructor
 
 struct ScatterTable
 {
@@ -7961,9 +7961,9 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32
                     if (next == table->sentinel) {
                         if (previous)
                             previous->next = table->sentinel;
-                        BSTScatterTableEntry_dtor_BGSGameScriptCombatEventHandler_4(entry);
+                        BSTScatterTableEntry_dtor_RadiationDamageRegistrationList(entry);
                     } else {
-                        BSTScatterTableEntry_dtor_BGSGameScriptCombatEventHandler_4(entry);
+                        BSTScatterTableEntry_dtor_RadiationDamageRegistrationList(entry);
                         memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
                         next->next = 0;
                     }
@@ -7977,7 +7977,7 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptCombatEventHandler_6
+}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_RadiationDamageRegistrationList
 
 // @f4 0x1412f5340
 namespace ns_BSTScatterTableBase_ConditionalRemoveImpl_lambda_0435c71e {
@@ -8002,8 +8002,8 @@ struct HitFilterFunctor
 };
 
 void BSTScatterTableBase_ConditionalRemoveImpl_lambda_9be39663(HitFilterTable* table, const HitFilterFunctor& functor);
-void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_2(HitFilterEntry* entry, HitFilterValue* value);
-void BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler_2(HitFilterTable* table, void (*destroy)(HitFilterEntry*, HitFilterValue*), bool freeStorage);
+void BSTScatterTableKernel_NoOpFunctor_HitFilterSet(HitFilterEntry* entry, HitFilterValue* value);
+void BSTScatterTableBase_KillTable_HitFilterSet(HitFilterTable* table, void (*destroy)(HitFilterEntry*, HitFilterValue*), bool freeStorage);
 
 namespace GameScript
 {
@@ -8022,7 +8022,7 @@ namespace GameScript
             {
                 if (_InterlockedDecrement(&refCount) == 0)
                 {
-                    BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler_2(&filters, BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_2, true);
+                    BSTScatterTableBase_KillTable_HitFilterSet(&filters, BSTScatterTableKernel_NoOpFunctor_HitFilterSet, true);
                     MemoryManager::Instance().Deallocate(this, false);
                 }
             }
@@ -8222,12 +8222,12 @@ struct Entry {
 struct MemoryManager;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned &, unsigned __int64, unsigned);
-extern bool BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptCombatEventHandler_3(void *, Entry *, unsigned, const unsigned __int64 *,
+extern void BSCRC32_GenerateCRC_uint64(unsigned &, unsigned __int64, unsigned);
+extern bool BSTScatterTableKernel_ConditionalRemoveAt_MagicEffectApplyFilterSet(void *, Entry *, unsigned, const unsigned __int64 *,
                           void *);
-extern void *BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_4(void *, void *);
-extern void BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler_3(void *, void (*)(void *, void *), bool);
-extern void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_3(void *, void *);
+extern void *BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_5(void *, void *);
+extern void BSTScatterTableBase_KillTable_MagicEffectApplyFilterSet(void *, void (*)(void *, void *), bool);
+extern void BSTScatterTableKernel_NoOpFunctor_MagicEffectApplyFilterSet(void *, void *);
 extern void MemoryManager_UpdateInitState(char *, unsigned *);
 extern void MemoryManager_Deallocate(char *, void *, bool);
 struct InnerTable {
@@ -8237,9 +8237,9 @@ struct InnerTable {
   Entry *pTable;
   bool Remove(const unsigned __int64 &k) {
     unsigned hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, k, 0);
+    BSCRC32_GenerateCRC_uint64(hash, k, 0);
     char always;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptCombatEventHandler_3(this, pTable, hash, &k, &always);
+    return BSTScatterTableKernel_ConditionalRemoveAt_MagicEffectApplyFilterSet(this, pTable, hash, &k, &always);
   }
   unsigned size() const { return capacity - freeCount; }
   bool empty() const { return size() == 0; }
@@ -8299,7 +8299,7 @@ void BSTScatterTableBase_ConditionalRemoveImpl_lambda_b609bfa1(Table *table, con
           Entry *removed;
           if (next == table->sentinel) {
             unsigned hash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, curr->key, 0);
+            BSCRC32_GenerateCRC_uint64(hash, curr->key, 0);
             Entry *chain = table->pTable + (hash & (table->capacity - 1));
             if (chain != curr) {
               while (chain->next != curr)
@@ -8309,7 +8309,7 @@ void BSTScatterTableBase_ConditionalRemoveImpl_lambda_b609bfa1(Table *table, con
             removed = curr;
           } else {
             curr->key = next->key;
-            BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_4(&curr->value, &next->value);
+            BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_5(&curr->value, &next->value);
             curr->next = next->next;
             removed = next;
             if (next >= curr)
@@ -8321,7 +8321,7 @@ void BSTScatterTableBase_ConditionalRemoveImpl_lambda_b609bfa1(Table *table, con
           MagicEffectApplyRegistrationList *old = removed->value;
           if (old) {
             if (!_InterlockedDecrement(&old->references)) {
-              BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler_3(&old->table, BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_3, true);
+              BSTScatterTableBase_KillTable_MagicEffectApplyFilterSet(&old->table, BSTScatterTableKernel_NoOpFunctor_MagicEffectApplyFilterSet, true);
               if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
               MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, old, false);
@@ -8357,12 +8357,12 @@ struct Entry {
 struct MemoryManager;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned &, unsigned __int64, unsigned);
-extern bool BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptCombatEventHandler(void *, Entry *, unsigned, const unsigned __int64 *,
+extern void BSCRC32_GenerateCRC_uint64(unsigned &, unsigned __int64, unsigned);
+extern bool BSTScatterTableKernel_ConditionalRemoveAt_Object_BSTSetKeyValuePolicy(void *, Entry *, unsigned, const unsigned __int64 *,
                           void *);
-extern void *BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_5(void *, void *);
-extern void BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler(void *, void (*)(void *, void *), bool);
-extern void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler(void *, void *);
+extern void *BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_7(void *, void *);
+extern void BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(void *, void (*)(void *, void *), bool);
+extern void BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy(void *, void *);
 extern void MemoryManager_UpdateInitState(char *, unsigned *);
 extern void MemoryManager_Deallocate(char *, void *, bool);
 struct InnerTable {
@@ -8372,9 +8372,9 @@ struct InnerTable {
   Entry *pTable;
   bool Remove(const unsigned __int64 &k) {
     unsigned hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, k, 0);
+    BSCRC32_GenerateCRC_uint64(hash, k, 0);
     char always;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptCombatEventHandler(this, pTable, hash, &k, &always);
+    return BSTScatterTableKernel_ConditionalRemoveAt_Object_BSTSetKeyValuePolicy(this, pTable, hash, &k, &always);
   }
   unsigned size() const { return capacity - freeCount; }
   bool empty() const { return size() == 0; }
@@ -8434,7 +8434,7 @@ void BSTScatterTableBase_ConditionalRemoveImpl_lambda_9b64f462(Table *table, con
           Entry *removed;
           if (next == table->sentinel) {
             unsigned hash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, curr->key, 0);
+            BSCRC32_GenerateCRC_uint64(hash, curr->key, 0);
             Entry *chain = table->pTable + (hash & (table->capacity - 1));
             if (chain != curr) {
               while (chain->next != curr)
@@ -8444,7 +8444,7 @@ void BSTScatterTableBase_ConditionalRemoveImpl_lambda_9b64f462(Table *table, con
             removed = curr;
           } else {
             curr->key = next->key;
-            BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_5(&curr->value, &next->value);
+            BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_7(&curr->value, &next->value);
             curr->next = next->next;
             removed = next;
             if (next >= curr)
@@ -8456,7 +8456,7 @@ void BSTScatterTableBase_ConditionalRemoveImpl_lambda_9b64f462(Table *table, con
           RadiationDamageRegistrationList *old = removed->value;
           if (old) {
             if (!_InterlockedDecrement(&old->references)) {
-              BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler(&old->table, BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler, true);
+              BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(&old->table, BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy, true);
               if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
               MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, old, false);
@@ -8494,13 +8494,13 @@ template <class T> struct FilterEntry {
   FilterEntry *next;
 };
 typedef FilterEntry<MagicEffectApplyFilterSet> Entry;
-extern unsigned lambda_33523c03_operator_call(const MagicEffectApplyFilterVisitor *,
+extern unsigned BGSGameScriptCombatEventHandler_lambda_33523c03_operator_call(const MagicEffectApplyFilterVisitor *,
                               BSScript::Object *const &,
                               MagicEffectApplyFilterSet *const &, bool &);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned &, unsigned __int64, unsigned);
-extern void *BSTSmartPointer_operator_assign_BGSGameScriptAnimCallbackMgr_4(BSScript::Object **, BSScript::Object *const *);
+extern void BSCRC32_GenerateCRC_uint64(unsigned &, unsigned __int64, unsigned);
+extern void *BSTSmartPointer_operator_assign_BSScript_BGSGameScriptAnimCallbackMgr(BSScript::Object **, BSScript::Object *const *);
 extern void *GameScript_MagicEffectApplyFilterSet_scalar_deleting_dtor(MagicEffectApplyFilterSet *, unsigned);
-extern void BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptCombatEventHandler_2(Entry *);
+extern void BSTScatterTableDefaultKVStorage_dtor_MagicEffectApplyFilterSet(Entry *);
 struct Cursor {
   Entry *p, *limit;
   Cursor() : p(0), limit(0) {}
@@ -8534,7 +8534,7 @@ void BSTScatterTableBase_ConditionalRemoveImpl_lambda_33523c03(MagicEffectFilter
   unsigned result = 1;
   while (curr != end && result == 1) {
     bool bshouldDelete = false;
-    result = lambda_33523c03_operator_call(&aFunctor, curr->key, curr->value, bshouldDelete);
+    result = BGSGameScriptCombatEventHandler_lambda_33523c03_operator_call(&aFunctor, curr->key, curr->value, bshouldDelete);
     if (bshouldDelete) {
       Entry *following = curr;
       if (curr) {
@@ -8543,7 +8543,7 @@ void BSTScatterTableBase_ConditionalRemoveImpl_lambda_33523c03(MagicEffectFilter
           Entry *removed;
           if (next == table->sentinel) {
             unsigned hash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, reinterpret_cast<unsigned __int64>(curr->key),
+            BSCRC32_GenerateCRC_uint64(hash, reinterpret_cast<unsigned __int64>(curr->key),
                           0);
             Entry *chain = table->pTable + (hash & (table->capacity - 1));
             if (chain != curr) {
@@ -8553,7 +8553,7 @@ void BSTScatterTableBase_ConditionalRemoveImpl_lambda_33523c03(MagicEffectFilter
             }
             removed = curr;
           } else {
-            BSTSmartPointer_operator_assign_BGSGameScriptAnimCallbackMgr_4(&curr->key, &next->key);
+            BSTSmartPointer_operator_assign_BSScript_BGSGameScriptAnimCallbackMgr(&curr->key, &next->key);
             MagicEffectApplyFilterSet *replacement = next->value;
             MagicEffectApplyFilterSet *old = curr->value;
             if (replacement != old) {
@@ -8571,7 +8571,7 @@ void BSTScatterTableBase_ConditionalRemoveImpl_lambda_33523c03(MagicEffectFilter
           ++following;
         clearEntry:
           removed->next = 0;
-          BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptCombatEventHandler_2(removed);
+          BSTScatterTableDefaultKVStorage_dtor_MagicEffectApplyFilterSet(removed);
           ++table->freeCount;
         }
         following = Seek(following, limit);
@@ -8606,10 +8606,10 @@ template <class T> struct FilterEntry {
 };
 typedef FilterEntry<MagicEffectApplyFilterSet> Entry;
 extern void GameScript_MagicEffectApplyFilterSet_ForceReleaseObject(MagicEffectApplyFilterSet *, unsigned __int64);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned &, unsigned __int64, unsigned);
-extern void *BSTSmartPointer_operator_assign_BGSGameScriptAnimCallbackMgr_4(BSScript::Object **, BSScript::Object *const *);
+extern void BSCRC32_GenerateCRC_uint64(unsigned &, unsigned __int64, unsigned);
+extern void *BSTSmartPointer_operator_assign_BSScript_BGSGameScriptAnimCallbackMgr(BSScript::Object **, BSScript::Object *const *);
 extern void *GameScript_MagicEffectApplyFilterSet_scalar_deleting_dtor(MagicEffectApplyFilterSet *, unsigned);
-extern void BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptCombatEventHandler_2(Entry *);
+extern void BSTScatterTableDefaultKVStorage_dtor_MagicEffectApplyFilterSet(Entry *);
 struct ForceReleaseFilter {
   unsigned __int64 aObject;
   bool operator()(BSScript::Object *const &, MagicEffectApplyFilterSet *const &aspFilterSet) const {
@@ -8660,7 +8660,7 @@ void BSTScatterTableBase_ConditionalRemoveImpl_lambda_75e24f64(MagicEffectFilter
           Entry *removed;
           if (next == table->sentinel) {
             unsigned hash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, reinterpret_cast<unsigned __int64>(curr->key),
+            BSCRC32_GenerateCRC_uint64(hash, reinterpret_cast<unsigned __int64>(curr->key),
                           0);
             Entry *chain = table->pTable + (hash & (table->capacity - 1));
             if (chain != curr) {
@@ -8670,7 +8670,7 @@ void BSTScatterTableBase_ConditionalRemoveImpl_lambda_75e24f64(MagicEffectFilter
             }
             removed = curr;
           } else {
-            BSTSmartPointer_operator_assign_BGSGameScriptAnimCallbackMgr_4(&curr->key, &next->key);
+            BSTSmartPointer_operator_assign_BSScript_BGSGameScriptAnimCallbackMgr(&curr->key, &next->key);
             MagicEffectApplyFilterSet *replacement = next->value;
             MagicEffectApplyFilterSet *old = curr->value;
             if (replacement != old) {
@@ -8688,7 +8688,7 @@ void BSTScatterTableBase_ConditionalRemoveImpl_lambda_75e24f64(MagicEffectFilter
           ++following;
         clearEntry:
           removed->next = 0;
-          BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptCombatEventHandler_2(removed);
+          BSTScatterTableDefaultKVStorage_dtor_MagicEffectApplyFilterSet(removed);
           ++table->freeCount;
         }
         following = Seek(following, limit);
@@ -8725,9 +8725,9 @@ struct Entry {
   ListPtr value;
   Entry *next;
 };
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned &, unsigned __int64, unsigned);
-extern void BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler(void *, void (*)(void *, void *), bool);
-extern void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler(void *, void *);
+extern void BSCRC32_GenerateCRC_uint64(unsigned &, unsigned __int64, unsigned);
+extern void BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(void *, void (*)(void *, void *), bool);
+extern void BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy(void *, void *);
 namespace GameScript {
 namespace Internal {
 class RadiationDamageRegistrationList {
@@ -8780,7 +8780,7 @@ void BSTScatterTableBase_ConditionalRemoveImpl_lambda_889af603(ScatterTable *sel
           Entry *removed;
           if (next == self->sentinel) {
             unsigned hash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, curr->key, 0);
+            BSCRC32_GenerateCRC_uint64(hash, curr->key, 0);
             Entry *chain = self->pTable + (hash & (self->capacity - 1));
             if (chain != curr) {
               while (chain->next != curr)
@@ -8802,7 +8802,7 @@ void BSTScatterTableBase_ConditionalRemoveImpl_lambda_889af603(ScatterTable *sel
           RadiationDamageRegistrationList *old = removed->value.pPtr;
           if (old) {
             if (!_InterlockedDecrement(&old->references)) {
-              BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler(old->table, BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler, true);
+              BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(old->table, BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy, true);
               MemoryManager::Instance().Deallocate(old, false);
             }
           }
@@ -8838,13 +8838,13 @@ template <class T> struct FilterEntry {
   FilterEntry *next;
 };
 typedef FilterEntry<HitFilterSet> Entry;
-extern unsigned lambda_a355b9b4_operator_call(const HitFilterVisitor *,
+extern unsigned BGSGameScriptCombatEventHandler_lambda_a355b9b4_operator_call(const HitFilterVisitor *,
                               BSScript::Object *const &, HitFilterSet *const &,
                               bool &);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned &, unsigned __int64, unsigned);
-extern void *BSTSmartPointer_operator_assign_BGSGameScriptAnimCallbackMgr_4(BSScript::Object **, BSScript::Object *const *);
+extern void BSCRC32_GenerateCRC_uint64(unsigned &, unsigned __int64, unsigned);
+extern void *BSTSmartPointer_operator_assign_BSScript_BGSGameScriptAnimCallbackMgr(BSScript::Object **, BSScript::Object *const *);
 extern void *GameScript_HitFilterSet_scalar_deleting_dtor(HitFilterSet *, unsigned);
-extern void BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptCombatEventHandler(Entry *);
+extern void BSTScatterTableDefaultKVStorage_dtor_HitFilterSet(Entry *);
 struct Cursor {
   Entry *p, *limit;
   Cursor() : p(0), limit(0) {}
@@ -8904,7 +8904,7 @@ void BSTScatterTableBase<FilterTableTraits>::ConditionalRemoveImpl(
   unsigned result = 1;
   while (curr != end && result == 1) {
     bool bshouldDelete = false;
-    result = lambda_a355b9b4_operator_call(&aFunctor, curr->key, curr->value, bshouldDelete);
+    result = BGSGameScriptCombatEventHandler_lambda_a355b9b4_operator_call(&aFunctor, curr->key, curr->value, bshouldDelete);
     if (bshouldDelete) {
       Entry *following = curr;
       if (curr) {
@@ -8913,7 +8913,7 @@ void BSTScatterTableBase<FilterTableTraits>::ConditionalRemoveImpl(
           Entry *removed;
           if (next == sentinel) {
             unsigned hash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, reinterpret_cast<unsigned __int64>(curr->key),
+            BSCRC32_GenerateCRC_uint64(hash, reinterpret_cast<unsigned __int64>(curr->key),
                           0);
             Entry *chain = pTable + (hash & (capacity - 1));
             if (chain != curr) {
@@ -8923,7 +8923,7 @@ void BSTScatterTableBase<FilterTableTraits>::ConditionalRemoveImpl(
             }
             removed = curr;
           } else {
-            BSTSmartPointer_operator_assign_BGSGameScriptAnimCallbackMgr_4(&curr->key, &next->key);
+            BSTSmartPointer_operator_assign_BSScript_BGSGameScriptAnimCallbackMgr(&curr->key, &next->key);
             HitFilterSet *replacement = next->value;
             HitFilterSet *old = curr->value;
             if (replacement != old) {
@@ -8941,7 +8941,7 @@ void BSTScatterTableBase<FilterTableTraits>::ConditionalRemoveImpl(
           ++following;
         clearEntry:
           removed->next = 0;
-          BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptCombatEventHandler(removed);
+          BSTScatterTableDefaultKVStorage_dtor_HitFilterSet(removed);
           ++freeCount;
         }
         following = Seek(following, limit);
@@ -8972,12 +8972,12 @@ struct Entry {
 struct MemoryManager;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned &, unsigned __int64, unsigned);
-extern bool BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptCombatEventHandler_2(void *, Entry *, unsigned, const unsigned __int64 *,
+extern void BSCRC32_GenerateCRC_uint64(unsigned &, unsigned __int64, unsigned);
+extern bool BSTScatterTableKernel_ConditionalRemoveAt_HitFilterSet(void *, Entry *, unsigned, const unsigned __int64 *,
                           void *);
-extern void *BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_2(void *, void *);
-extern void BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler_2(void *, void (*)(void *, void *), bool);
-extern void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_2(void *, void *);
+extern void *BSTSmartPointer_operator_assign_GameScript_Internal_HitRegistrationList_BGSGameScriptCombatEventHandler(void *, void *);
+extern void BSTScatterTableBase_KillTable_HitFilterSet(void *, void (*)(void *, void *), bool);
+extern void BSTScatterTableKernel_NoOpFunctor_HitFilterSet(void *, void *);
 extern void MemoryManager_UpdateInitState(char *, unsigned *);
 extern void MemoryManager_Deallocate(char *, void *, bool);
 struct InnerTable {
@@ -8987,9 +8987,9 @@ struct InnerTable {
   Entry *pTable;
   bool Remove(const unsigned __int64 &k) {
     unsigned hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, k, 0);
+    BSCRC32_GenerateCRC_uint64(hash, k, 0);
     char always;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptCombatEventHandler_2(this, pTable, hash, &k, &always);
+    return BSTScatterTableKernel_ConditionalRemoveAt_HitFilterSet(this, pTable, hash, &k, &always);
   }
   unsigned size() const { return capacity - freeCount; }
   bool empty() const { return size() == 0; }
@@ -9076,7 +9076,7 @@ void BSTScatterTableBase<ListTableTraits>::ConditionalRemoveImpl(
           Entry *removed;
           if (next == sentinel) {
             unsigned hash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, curr->key, 0);
+            BSCRC32_GenerateCRC_uint64(hash, curr->key, 0);
             Entry *chain = pTable + (hash & (capacity - 1));
             if (chain != curr) {
               while (chain->next != curr)
@@ -9086,7 +9086,7 @@ void BSTScatterTableBase<ListTableTraits>::ConditionalRemoveImpl(
             removed = curr;
           } else {
             curr->key = next->key;
-            BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_2(&curr->value, &next->value);
+            BSTSmartPointer_operator_assign_GameScript_Internal_HitRegistrationList_BGSGameScriptCombatEventHandler(&curr->value, &next->value);
             curr->next = next->next;
             removed = next;
             if (next >= curr)
@@ -9098,7 +9098,7 @@ void BSTScatterTableBase<ListTableTraits>::ConditionalRemoveImpl(
           MagicEffectApplyRegistrationList *old = removed->value;
           if (old) {
             if (!_InterlockedDecrement(&old->references)) {
-              BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler_2(&old->table, BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_2, true);
+              BSTScatterTableBase_KillTable_HitFilterSet(&old->table, BSTScatterTableKernel_NoOpFunctor_HitFilterSet, true);
               if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
               MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, old, false);
@@ -9141,8 +9141,8 @@ struct HitFilterFunctor
 };
 
 void BSTScatterTableBase_ConditionalRemoveImpl_lambda_75e24f64(HitFilterTable* table, const HitFilterFunctor& functor);
-void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_3(HitFilterEntry* entry, HitFilterValue* value);
-void BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler_3(HitFilterTable* table, void (*destroy)(HitFilterEntry*, HitFilterValue*), bool freeStorage);
+void BSTScatterTableKernel_NoOpFunctor_MagicEffectApplyFilterSet(HitFilterEntry* entry, HitFilterValue* value);
+void BSTScatterTableBase_KillTable_MagicEffectApplyFilterSet(HitFilterTable* table, void (*destroy)(HitFilterEntry*, HitFilterValue*), bool freeStorage);
 
 namespace GameScript
 {
@@ -9161,7 +9161,7 @@ namespace GameScript
             {
                 if (_InterlockedDecrement(&refCount) == 0)
                 {
-                    BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler_3(&filters, BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_3, true);
+                    BSTScatterTableBase_KillTable_MagicEffectApplyFilterSet(&filters, BSTScatterTableKernel_NoOpFunctor_MagicEffectApplyFilterSet, true);
                     MemoryManager::Instance().Deallocate(this, false);
                 }
             }
@@ -9346,20 +9346,20 @@ void EffectRegistrationTable::ConditionalRemoveImpl(const RemoveTargetFunctor& a
 }   // namespace ns_BSTScatterTableBase_ConditionalRemoveImpl_lambda_f8aa3e0c
 
 // @f4 0x1412f6800
-namespace ns_BSCore_CreateThreadScrapFunction_lambda_7afa60fa {
+namespace ns_BSCore_CreateThreadScrapFunction_HitRegistrationList {
 // BSCore::CreateThreadScrapFunction<bool __cdecl(BSScrapArray<BSScript::Variable>&),
 //     lambda_5d8681848633998c5ca861884ca1c57f>  // src: PC_PDB_2019 0x1412f6b60
 
 extern "C"
 {
-    extern const unsigned char std_Func_impl_vftable_63[];
+    extern const unsigned char std_Func_impl_vftable_HitRegistrationList[];
     extern unsigned char MemoryManager_Instance_cbuffer[];
     extern unsigned MemoryManager_Instance_uiinitFence;
 }
 
 extern void MemoryManager_UpdateInitState(void* cbuffer, unsigned* fence);
 extern void* MemoryManager_GetThreadScrapHeap(void* cbuffer);
-extern void* ScrapHeap_Allocate_u_int64_u_int64(void* heap, unsigned __int64 size, unsigned alignment);
+extern void* ScrapHeap_Allocate(void* heap, unsigned __int64 size, unsigned alignment);
 
 // Guard whose zeroed state must be published before the init check.
 struct Guard
@@ -9380,7 +9380,7 @@ struct ScrapFunctionResult
     void* pImpl;                  // 0x18
 };
 
-ScrapFunctionResult* BSCore_CreateThreadScrapFunction_lambda_7afa60fa(
+ScrapFunctionResult* BSCore_CreateThreadScrapFunction_HitRegistrationList(
     ScrapFunctionResult* result,
     const Lambda_5d8681848633998c5ca861884ca1c57f* arFunctor)
 {
@@ -9394,10 +9394,10 @@ ScrapFunctionResult* BSCore_CreateThreadScrapFunction_lambda_7afa60fa(
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     void* heap = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-    void* impl = ScrapHeap_Allocate_u_int64_u_int64(heap, 0x60, 8);
+    void* impl = ScrapHeap_Allocate(heap, 0x60, 8);
     if (impl != nullptr)
     {
-        *(const void**)impl = (const void*)std_Func_impl_vftable_63;
+        *(const void**)impl = (const void*)std_Func_impl_vftable_HitRegistrationList;
         *(Lambda_5d8681848633998c5ca861884ca1c57f*)((unsigned char*)impl + 8) = v10;
         result->pImpl = impl;
     }
@@ -9407,7 +9407,7 @@ ScrapFunctionResult* BSCore_CreateThreadScrapFunction_lambda_7afa60fa(
     }
     return result;
 }
-}   // namespace ns_BSCore_CreateThreadScrapFunction_lambda_7afa60fa
+}   // namespace ns_BSCore_CreateThreadScrapFunction_HitRegistrationList
 
 // @f4 0x1412f6b60
 namespace ns_BSCore_CreateThreadScrapFunction_lambda_c09462a9 {
@@ -9416,14 +9416,14 @@ namespace ns_BSCore_CreateThreadScrapFunction_lambda_c09462a9 {
 
 extern "C"
 {
-    extern const unsigned char std_Func_impl_vftable_60[];
+    extern const unsigned char std_Func_impl_vftable_lambda_c09462a9[];
     extern unsigned char MemoryManager_Instance_cbuffer[];
     extern unsigned MemoryManager_Instance_uiinitFence;
 }
 
 extern void MemoryManager_UpdateInitState(void* cbuffer, unsigned* fence);
 extern void* MemoryManager_GetThreadScrapHeap(void* cbuffer);
-extern void* ScrapHeap_Allocate_u_int64_u_int64(void* heap, unsigned __int64 size, unsigned alignment);
+extern void* ScrapHeap_Allocate(void* heap, unsigned __int64 size, unsigned alignment);
 
 // Guard whose zeroed state must be published before the init check.
 struct Guard
@@ -9458,10 +9458,10 @@ ScrapFunctionResult* BSCore_CreateThreadScrapFunction_lambda_c09462a9(
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     void* heap = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-    void* impl = ScrapHeap_Allocate_u_int64_u_int64(heap, 0x60, 8);
+    void* impl = ScrapHeap_Allocate(heap, 0x60, 8);
     if (impl != nullptr)
     {
-        *(const void**)impl = (const void*)std_Func_impl_vftable_60;
+        *(const void**)impl = (const void*)std_Func_impl_vftable_lambda_c09462a9;
         *(Lambda_5d8681848633998c5ca861884ca1c57f*)((unsigned char*)impl + 8) = v10;
         result->pImpl = impl;
     }
@@ -9474,7 +9474,7 @@ ScrapFunctionResult* BSCore_CreateThreadScrapFunction_lambda_c09462a9(
 }   // namespace ns_BSCore_CreateThreadScrapFunction_lambda_c09462a9
 
 // @f4 0x1412f6c40
-namespace ns_Find_BGSGameScriptCombatEventHandler {
+namespace ns_Find_GameScript_HitFilter_ArrayEqualFunctor {
 // An array entry of 0x28 bytes compared field by field.
 struct Entry {
     void* unk00;
@@ -9502,7 +9502,7 @@ struct Array {
 
 // src: reasoned name unknown; kept as the placeholder.
 // Returns the index of the first entry at or after start that equals key, or -1.
-uint32_t Find_BGSGameScriptCombatEventHandler(Array* array, const Entry& key, uint32_t start)
+uint32_t Find_GameScript_HitFilter_ArrayEqualFunctor(Array* array, const Entry& key, uint32_t start)
 {
     uint32_t result = 0xffffffff;
     for (uint32_t i = start; i < array->size && result == 0xffffffff; ++i) {
@@ -9511,10 +9511,10 @@ uint32_t Find_BGSGameScriptCombatEventHandler(Array* array, const Entry& key, ui
     }
     return result;
 }
-}   // namespace ns_Find_BGSGameScriptCombatEventHandler
+}   // namespace ns_Find_GameScript_HitFilter_ArrayEqualFunctor
 
 // @f4 0x1412f6cf0
-namespace ns_Find_BGSGameScriptCombatEventHandler_2 {
+namespace ns_Find_GameScript_HitFilter_BSTArray {
 // One record of the array; two records are the same when every field is.
 struct Record {
     bool operator==(const Record& other) const throw()
@@ -9536,11 +9536,11 @@ struct Record {
 struct RecordArray : BSTArrayHeapAllocator, BSTArrayBase {
     Record& operator[](uint32_t index) throw() { return static_cast<Record*>(data)[index]; }
 
-    uint32_t Find_BGSGameScriptCombatEventHandler_2(const Record& record) throw();
+    uint32_t Find_GameScript_HitFilter_BSTArray(const Record& record) throw();
 };
 
 // Returns the index of the first record equal to the given one, or 0xFFFFFFFF when there is none.
-uint32_t RecordArray::Find_BGSGameScriptCombatEventHandler_2(const Record& record) throw()
+uint32_t RecordArray::Find_GameScript_HitFilter_BSTArray(const Record& record) throw()
 {
     uint32_t result = 0xFFFFFFFF;
     uint32_t count = size;
@@ -9551,10 +9551,10 @@ uint32_t RecordArray::Find_BGSGameScriptCombatEventHandler_2(const Record& recor
     }
     return result;
 }
-}   // namespace ns_Find_BGSGameScriptCombatEventHandler_2
+}   // namespace ns_Find_GameScript_HitFilter_BSTArray
 
 // @f4 0x1412f6d90
-namespace ns_Find_BGSGameScriptCombatEventHandler_3 {
+namespace ns_Find_GameScript_MagicEffectApplyFilter_ArrayEqualFunctor {
 struct Entry
 {
     void* unk00;
@@ -9569,7 +9569,7 @@ struct List
     uint32_t size;
 };
 
-uint32_t Find_BGSGameScriptCombatEventHandler_3(List* list, const Entry* key, uint32_t start)
+uint32_t Find_GameScript_MagicEffectApplyFilter_ArrayEqualFunctor(List* list, const Entry* key, uint32_t start)
 {
     uint32_t found = ~0u;
     uint32_t count = list->size;
@@ -9581,10 +9581,10 @@ uint32_t Find_BGSGameScriptCombatEventHandler_3(List* list, const Entry* key, ui
     }
     return found;
 }
-}   // namespace ns_Find_BGSGameScriptCombatEventHandler_3
+}   // namespace ns_Find_GameScript_MagicEffectApplyFilter_ArrayEqualFunctor
 
 // @f4 0x1412f6df0
-namespace ns_Find_BGSGameScriptCombatEventHandler_4 {
+namespace ns_Find_GameScript_MagicEffectApplyFilter_BSTArray {
 // Array element: an object, a count and a flag, compared field by field.
 struct KeyedEntry
 {
@@ -9605,11 +9605,11 @@ struct KeyedEntryArray : BSTArrayHeapAllocator, BSTArrayBase
 
     KeyedEntry* items() const { return (KeyedEntry*)data; }
 
-    uint32_t Find_BGSGameScriptCombatEventHandler_4(const KeyedEntry& entry) const;
+    uint32_t Find_GameScript_MagicEffectApplyFilter_BSTArray(const KeyedEntry& entry) const;
 };
 
 // Returns the index of the first element equal to entry, or NOT_FOUND.
-uint32_t KeyedEntryArray::Find_BGSGameScriptCombatEventHandler_4(const KeyedEntry& entry) const
+uint32_t KeyedEntryArray::Find_GameScript_MagicEffectApplyFilter_BSTArray(const KeyedEntry& entry) const
 {
     uint32_t index = NOT_FOUND;
     for (uint32_t i = 0; i < size && index == NOT_FOUND; ++i)
@@ -9619,10 +9619,10 @@ uint32_t KeyedEntryArray::Find_BGSGameScriptCombatEventHandler_4(const KeyedEntr
     }
     return index;
 }
-}   // namespace ns_Find_BGSGameScriptCombatEventHandler_4
+}   // namespace ns_Find_GameScript_MagicEffectApplyFilter_BSTArray
 
 // @f4 0x1412f6e60
-namespace ns_BSTArray_ForEach_lambda_0d057ddc {
+namespace ns_BSTArray_ForEach_HitFilter {
 struct Elem {
     char pad[0x28];
 };
@@ -9645,7 +9645,7 @@ struct Visitor {
 
 uint8_t GameScript_HitFilter_Save(Elem* e, void* a, void* b);
 
-int BSTArray_ForEach_lambda_0d057ddc(List* list, Visitor* v)
+int BSTArray_ForEach_HitFilter(List* list, Visitor* v)
 {
     Elem* it = list->begin();
     Elem* last = list->end();
@@ -9658,7 +9658,7 @@ int BSTArray_ForEach_lambda_0d057ddc(List* list, Visitor* v)
     }
     return result;
 }
-}   // namespace ns_BSTArray_ForEach_lambda_0d057ddc
+}   // namespace ns_BSTArray_ForEach_HitFilter
 
 // @f4 0x1412f6f70
 namespace ns_BSTSetBase_ForEach_lambda_3667a701 {
@@ -9679,7 +9679,7 @@ struct Table {
     Slot* slots;
 };
 
-extern int lambda_3667a701_operator_call(void* context, Slot* slot);
+extern int BGSGameScriptCombatEventHandler_lambda_3667a701_operator_call(void* context, Slot* slot);
 int BSTSetBase_ForEach_lambda_3667a701(Table* table, void* context) {
     Slot* begin = table->slots;
     Slot* current = nullptr;
@@ -9696,7 +9696,7 @@ int BSTSetBase_ForEach_lambda_3667a701(Table* table, void* context) {
     }
     int result = 1;
     while (current != last && result == 1) {
-        result = lambda_3667a701_operator_call(context, current);
+        result = BGSGameScriptCombatEventHandler_lambda_3667a701_operator_call(context, current);
         do {
             ++current;
         } while (current < end && current->key == 0);
@@ -9707,28 +9707,28 @@ int BSTSetBase_ForEach_lambda_3667a701(Table* table, void* context) {
 
 // @f4 0x1412f7020
 namespace ns_BSTSetBase_ForEach_lambda_469a9070 {
-void BSTScatterTableBase_ForEachImpl_BGSGameScriptCombatEventHandler_2(void* self, void** value);
+void BSTScatterTableBase_ForEachImpl_lambda_469a9070(void* self, void** value);
 
 void BSTSetBase_ForEach_lambda_469a9070(void* self, void* value)
 {
     void* saved = value;
-    BSTScatterTableBase_ForEachImpl_BGSGameScriptCombatEventHandler_2((uint8_t*)self + 8, &saved);
+    BSTScatterTableBase_ForEachImpl_lambda_469a9070((uint8_t*)self + 8, &saved);
 }
 }   // namespace ns_BSTSetBase_ForEach_lambda_469a9070
 
 // @f4 0x1412f7050
 namespace ns_BSTSetBase_ForEach_lambda_60f920ac {
-void BSTScatterTableBase_ForEachImpl_BGSGameScriptCombatEventHandler_3(void* self, void** value);
+void BSTScatterTableBase_ForEachImpl_lambda_60f920ac(void* self, void** value);
 
 void BSTSetBase_ForEach_lambda_60f920ac(void* self, void* value)
 {
     void* saved = value;
-    BSTScatterTableBase_ForEachImpl_BGSGameScriptCombatEventHandler_3((uint8_t*)self + 8, &saved);
+    BSTScatterTableBase_ForEachImpl_lambda_60f920ac((uint8_t*)self + 8, &saved);
 }
 }   // namespace ns_BSTSetBase_ForEach_lambda_60f920ac
 
 // @f4 0x1412f70e0
-namespace ns_BSTArray_ForEach_lambda_816a1772 {
+namespace ns_BSTArray_ForEach_MagicEffectApplyFilter {
 struct MagicEffectApplyFilter
 {
     uint64_t first;
@@ -9777,7 +9777,7 @@ public:
         return iterator(!size ? nullptr : data + size);
     }
 
-    ForEachResult BSTArray_ForEach_lambda_816a1772(const MatchesAllFiltersFunctor& functor) const;
+    ForEachResult BSTArray_ForEach_MagicEffectApplyFilter(const MatchesAllFiltersFunctor& functor) const;
 
     MagicEffectApplyFilter* data;
     uint32_t capacity;
@@ -9786,7 +9786,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x1412f70e0 (BSTArray<GameScript::MagicEffectApplyFilter>::ForEach<lambda>; placeholder name)
-ForEachResult MagicEffectApplyFilterArray::BSTArray_ForEach_lambda_816a1772(const MatchesAllFiltersFunctor& functor) const
+ForEachResult MagicEffectApplyFilterArray::BSTArray_ForEach_MagicEffectApplyFilter(const MatchesAllFiltersFunctor& functor) const
 {
     ForEachResult result = kContinue;
     for (iterator it = begin(), last = end(); it != last; ++it) {
@@ -9796,7 +9796,7 @@ ForEachResult MagicEffectApplyFilterArray::BSTArray_ForEach_lambda_816a1772(cons
     }
     return result;
 }
-}   // namespace ns_BSTArray_ForEach_lambda_816a1772
+}   // namespace ns_BSTArray_ForEach_MagicEffectApplyFilter
 
 // @f4 0x1412f71e0
 namespace ns_BGSListForm_ForEachIDAndItemInList_lambda_cbdd186a {
@@ -9906,15 +9906,15 @@ template <class K, class V, class S>
 struct BSTScatterTableEntry { K key; V value; BSTScatterTableEntry* next; };
 
 extern "C" {
-    extern char string_1054[];
+    extern char str_magic_effect_apply[];
     extern void* const BSScript_Internal_CachedErrorMessageImpl_lambda_466dd68b_vftable[];
     uint64_t BSScript_Object_GetHandle(void* obj);
     uint32_t BSFixedString_QLength(void* str);
     bool BSScript_IsTypeOrParentType(void* name, void* obj);
     void BSScript_ICachedErrorMessage_ctor(void* msg);
     void BSScript_ICachedErrorMessage_dtor(void* msg);
-    void BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(void* reporter, void* msg, uint32_t severity);
-    void BSFixedString_ctor_void(void* str);
+    void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(void* reporter, void* msg, uint32_t severity);
+    void BSFixedString_ctor(void* str);
     void BSFixedString_dtor(void* str);
 }
 
@@ -9990,7 +9990,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_0468405c(TableLocal const* tbl, Func
                 if (p->key.ptr != 0 && BSScript_Object_GetHandle(p->key.ptr) == aFunctor.handle) {
                     if (BSFixedString_QLength(aFunctor.name) == 0 || BSScript_IsTypeOrParentType(aFunctor.name, p->key.ptr)) {
                         CombineLocal blk;
-                        blk.global = string_1054;
+                        blk.global = str_magic_effect_apply;
                         blk.f00 = aFunctor.f00;
                         blk.entry = p;
                         blk.f08 = aFunctor.f08;
@@ -10003,8 +10003,8 @@ void BSTScatterTableBase_ForEachImpl_lambda_0468405c(TableLocal const* tbl, Func
                         BSScript_ICachedErrorMessage_ctor(&msg);
                         msg.vtable = (void*)BSScript_Internal_CachedErrorMessageImpl_lambda_466dd68b_vftable;
                         msg.captures = &blk.f00;
-                        BSFixedString_ctor_void((BSFixedStringLocal*)&blk.strData);
-                        BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(reporter, &msg, 0);
+                        BSFixedString_ctor((BSFixedStringLocal*)&blk.strData);
+                        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(reporter, &msg, 0);
                         BSFixedString_dtor((BSFixedStringLocal*)&blk.strData);
                         BSScript_ICachedErrorMessage_dtor(&msg);
                     }
@@ -10018,7 +10018,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_0468405c(TableLocal const* tbl, Func
 
 // @f4 0x1412f7410
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_1de7aca9 {
-int lambda_1de7aca9_operator_call(void* context, void* key, void* value);
+int BGSGameScriptCombatEventHandler_lambda_1de7aca9_operator_call(void* context, void* key, void* value);
 
 struct Entry {
     uint64_t field_00;
@@ -10057,7 +10057,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_1de7aca9(Table* table, void* context
     Entry* end = table->end();
     int result = 1;
     while (current != end && result == 1) {
-        result = lambda_1de7aca9_operator_call(context, current, &current->field_08);
+        result = BGSGameScriptCombatEventHandler_lambda_1de7aca9_operator_call(context, current, &current->field_08);
         do {
             ++current;
         } while (current < limit && current->field_10 == 0);
@@ -10068,7 +10068,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_1de7aca9(Table* table, void* context
 // @f4 0x1412f74b0
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_3647a27c {
 extern "C" {
-extern const unsigned char string_2[];
+extern const unsigned char str_empty[];
 }
 
 struct AnimCallbackEntry;
@@ -10181,7 +10181,7 @@ void ScatterTable::BSTScatterTableBase_ForEachImpl_lambda_3647a27c(const OuterFu
 
 // @f4 0x1412f7590
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_37f4ed17 {
-extern "C" const char string_2[];   // ""
+extern "C" const char str_empty[];   // ""
 
 namespace GameScript
 {
@@ -10262,11 +10262,11 @@ struct RadiationRegistrationVisitor
 	const RadiationRegistrationLogEntry* pLogEntry;  // +0x00
 };
 
-void BSTScatterTableBase_ForEachImpl_BGSGameScriptCombatEventHandler_2(const void* pRegistrationMap, const RadiationRegistrationVisitor& arVisitor);
+void BSTScatterTableBase_ForEachImpl_lambda_469a9070(const void* pRegistrationMap, const RadiationRegistrationVisitor& arVisitor);
 
 __forceinline void ForEachRegistration(const void* pRegistrationMap, const RadiationRegistrationLogEntry& arEntry)
 {
-	BSTScatterTableBase_ForEachImpl_BGSGameScriptCombatEventHandler_2(pRegistrationMap, RadiationRegistrationVisitor(arEntry));
+	BSTScatterTableBase_ForEachImpl_lambda_469a9070(pRegistrationMap, RadiationRegistrationVisitor(arEntry));
 }
 
 // A slot still holds a registration while the chain link of its hash bucket is unused.
@@ -10319,7 +10319,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_37f4ed17(const RadiationRegistration
 
 // @f4 0x1412f7680
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_4c76fae2 {
-extern "C" const char string_2[];   // ""
+extern "C" const char str_empty[];   // ""
 
 namespace GameScript
 {
@@ -10645,7 +10645,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_61b0de2b(const ListTable& arTable, c
 
 // @f4 0x1412f78c0
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_8f48773a {
-int lambda_8f48773a_operator_call(void* context, void* key, void* value);
+int BGSGameScriptCombatEventHandler_lambda_8f48773a_operator_call(void* context, void* key, void* value);
 
 struct Entry {
     uint64_t field_00;
@@ -10684,7 +10684,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_8f48773a(Table* table, void* context
     Entry* end = table->end();
     int result = 1;
     while (current != end && result == 1) {
-        result = lambda_8f48773a_operator_call(context, current, &current->field_08);
+        result = BGSGameScriptCombatEventHandler_lambda_8f48773a_operator_call(context, current, &current->field_08);
         do {
             ++current;
         } while (current < limit && current->field_10 == 0);
@@ -10978,7 +10978,7 @@ template void HitRegistrationTableBase::ForEachImpl<lambda_a7731ee06a55f93feffb0
 
 // @f4 0x1412f7ad0
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_afa2e970 {
-int lambda_afa2e970_operator_call(void* context, void* key, void* value);
+int BGSGameScriptCombatEventHandler_lambda_afa2e970_operator_call(void* context, void* key, void* value);
 
 struct Entry {
     uint64_t field_00;
@@ -11017,7 +11017,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_afa2e970(Table* table, void* context
     Entry* end = table->end();
     int result = 1;
     while (current != end && result == 1) {
-        result = lambda_afa2e970_operator_call(context, current, &current->field_08);
+        result = BGSGameScriptCombatEventHandler_lambda_afa2e970_operator_call(context, current, &current->field_08);
         do {
             ++current;
         } while (current < limit && current->field_10 == 0);
@@ -11176,7 +11176,7 @@ template void BSTScatterTableBase<HitFilterTableTraits>::ForEachImpl<HitFilterRe
 
 // @f4 0x1412f7c40
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_1d3288ab {
-int lambda_3cfc4638_operator_call(void* context, void* key, void* value);
+int BGSGameScriptCombatEventHandler_lambda_3cfc4638_operator_call(void* context, void* key, void* value);
 
 struct Entry {
     uint64_t field_00;
@@ -11215,7 +11215,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_1d3288ab(Table* table, void* context
     Entry* end = table->end();
     int result = 1;
     while (current != end && result == 1) {
-        result = lambda_3cfc4638_operator_call(context, current, &current->field_08);
+        result = BGSGameScriptCombatEventHandler_lambda_3cfc4638_operator_call(context, current, &current->field_08);
         do {
             ++current;
         } while (current < limit && current->field_10 == 0);
@@ -11359,7 +11359,7 @@ namespace GameScript
 
 // @f4 0x1412f7db0
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_3cfc4638 {
-int lambda_1d3288ab_operator_call(void* context, void* key, void* value);
+int BGSGameScriptCombatEventHandler_lambda_1d3288ab_operator_call(void* context, void* key, void* value);
 
 struct Entry {
     uint64_t field_00;
@@ -11398,7 +11398,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_3cfc4638(Table* table, void* context
     Entry* end = table->end();
     int result = 1;
     while (current != end && result == 1) {
-        result = lambda_1d3288ab_operator_call(context, current, &current->field_08);
+        result = BGSGameScriptCombatEventHandler_lambda_1d3288ab_operator_call(context, current, &current->field_08);
         do {
             ++current;
         } while (current < limit && current->field_10 == 0);
@@ -11432,15 +11432,15 @@ template <class K, class V, class S>
 struct BSTScatterTableEntry { K key; V value; BSTScatterTableEntry* next; };
 
 extern "C" {
-    extern char string_1052[];
+    extern char str_hit[];
     extern void* const BSScript_Internal_CachedErrorMessageImpl_lambda_466dd68b_vftable[];
     uint64_t BSScript_Object_GetHandle(void* obj);
     uint32_t BSFixedString_QLength(void* str);
     bool BSScript_IsTypeOrParentType(void* name, void* obj);
     void BSScript_ICachedErrorMessage_ctor(void* msg);
     void BSScript_ICachedErrorMessage_dtor(void* msg);
-    void BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(void* reporter, void* msg, uint32_t severity);
-    void BSFixedString_ctor_void(void* str);
+    void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(void* reporter, void* msg, uint32_t severity);
+    void BSFixedString_ctor(void* str);
     void BSFixedString_dtor(void* str);
 }
 
@@ -11516,7 +11516,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_e7abf569(TableLocal const* tbl, Func
                 if (p->key.ptr != 0 && BSScript_Object_GetHandle(p->key.ptr) == aFunctor.handle) {
                     if (BSFixedString_QLength(aFunctor.name) == 0 || BSScript_IsTypeOrParentType(aFunctor.name, p->key.ptr)) {
                         CombineLocal blk;
-                        blk.global = string_1052;
+                        blk.global = str_hit;
                         blk.f00 = aFunctor.f00;
                         blk.entry = p;
                         blk.f08 = aFunctor.f08;
@@ -11529,8 +11529,8 @@ void BSTScatterTableBase_ForEachImpl_lambda_e7abf569(TableLocal const* tbl, Func
                         BSScript_ICachedErrorMessage_ctor(&msg);
                         msg.vtable = (void*)BSScript_Internal_CachedErrorMessageImpl_lambda_466dd68b_vftable;
                         msg.captures = &blk.f00;
-                        BSFixedString_ctor_void((BSFixedStringLocal*)&blk.strData);
-                        BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(reporter, &msg, 0);
+                        BSFixedString_ctor((BSFixedStringLocal*)&blk.strData);
+                        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(reporter, &msg, 0);
                         BSFixedString_dtor((BSFixedStringLocal*)&blk.strData);
                         BSScript_ICachedErrorMessage_dtor(&msg);
                     }
@@ -11543,7 +11543,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_e7abf569(TableLocal const* tbl, Func
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_e7abf569
 
 // @f4 0x1412f7fd0
-namespace ns_BSTScatterTableBase_ForEachImpl_BGSGameScriptCombatEventHandler {
+namespace ns_BSTScatterTableBase_ForEachImpl_lambda_3667a701 {
 struct Slot {
     void* key;
     void* next;
@@ -11582,10 +11582,10 @@ struct SlotIterator {
     }
 };
 
-extern int lambda_3667a701_operator_call(void* context, Slot* slot);
+extern int BGSGameScriptCombatEventHandler_lambda_3667a701_operator_call(void* context, Slot* slot);
 
 // Calls a function on each occupied slot of a table until one returns something other than 1.
-void BSTScatterTableBase_ForEachImpl_BGSGameScriptCombatEventHandler(SlotTable* table, void** context)
+void BSTScatterTableBase_ForEachImpl_lambda_3667a701(SlotTable* table, void** context)
 {
     SlotIterator iterator(table);
     Slot* end = 0;
@@ -11594,13 +11594,13 @@ void BSTScatterTableBase_ForEachImpl_BGSGameScriptCombatEventHandler(SlotTable* 
     }
     int result = 1;
     for (; iterator.current != end && result == 1; iterator.advance()) {
-        result = lambda_3667a701_operator_call(*context, iterator.current);
+        result = BGSGameScriptCombatEventHandler_lambda_3667a701_operator_call(*context, iterator.current);
     }
 }
-}   // namespace ns_BSTScatterTableBase_ForEachImpl_BGSGameScriptCombatEventHandler
+}   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_3667a701
 
 // @f4 0x1412f8070
-namespace ns_BSTScatterTableBase_ForEachImpl_BGSGameScriptCombatEventHandler_2 {
+namespace ns_BSTScatterTableBase_ForEachImpl_lambda_469a9070 {
 namespace BSScript {
     class Object {
     public:
@@ -11615,13 +11615,13 @@ extern "C" {
     bool BSScript_IsTypeOrParentType(const BSFixedString* typeName, BSScript::Object* object);
     void BSScript_ICachedErrorMessage_ctor(void* message);
     void BSScript_ICachedErrorMessage_dtor(void* message);
-    void BSFixedString_ctor_void(BSFixedString* str);
+    void BSFixedString_ctor(BSFixedString* str);
     void BSFixedString_dtor(BSFixedString* str);
-    void BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(BSScript::ErrorLogger* logger, const void* message, uint32_t severity);
+    void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(BSScript::ErrorLogger* logger, const void* message, uint32_t severity);
 }
 
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_466dd68b_vftable[];
-extern const char string_1056[];
+extern const char str_radiation[];
 
 namespace BSScript {
     class ErrorLogger {
@@ -11639,7 +11639,7 @@ namespace BSScript {
                     BSScript_ICachedErrorMessage_ctor(this);
                     pVtable = BSScript_Internal_CachedErrorMessageImpl_lambda_466dd68b_vftable;
                     pFunctor = apFunctor;
-                    BSFixedString_ctor_void(&sCachedText);
+                    BSFixedString_ctor(&sCachedText);
                 }
 
                 ~CachedMessage()
@@ -11649,7 +11649,7 @@ namespace BSScript {
                 }
             } message(&aFunctor);
 
-            BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(this, &message, 0);
+            BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(this, &message, 0);
         }
     };
 }
@@ -11718,10 +11718,10 @@ struct ScatterTable {
     uint64_t unk18;
     ScatterEntry* pTable;
 
-    void BSTScatterTableBase_ForEachImpl_BGSGameScriptCombatEventHandler_2(const ConstShimFunctor& aFunctor) const;
+    void BSTScatterTableBase_ForEachImpl_lambda_469a9070(const ConstShimFunctor& aFunctor) const;
 };
 
-void ScatterTable::BSTScatterTableBase_ForEachImpl_BGSGameScriptCombatEventHandler_2(const ConstShimFunctor& aFunctor) const
+void ScatterTable::BSTScatterTableBase_ForEachImpl_lambda_469a9070(const ConstShimFunctor& aFunctor) const
 {
     ScatterIterator it;
     if (pTable)
@@ -11737,7 +11737,7 @@ void ScatterTable::BSTScatterTableBase_ForEachImpl_BGSGameScriptCombatEventHandl
             if (BSFixedString_QLength(pCtx->pTypeName) == 0 || BSScript_IsTypeOrParentType(pCtx->pTypeName, it.pCur->pObject))
             {
                 void* pArg00 = pCtx->pArg00;
-                const char* pEventName = string_1056;
+                const char* pEventName = str_radiation;
                 void* pArg08 = pCtx->pArg08;
                 const ScatterEntry* pEntry = it.pCur;
                 LoggerHolder* pHolder = pCtx->pLoggerHolder;
@@ -11747,10 +11747,10 @@ void ScatterTable::BSTScatterTableBase_ForEachImpl_BGSGameScriptCombatEventHandl
         }
     }
 }
-}   // namespace ns_BSTScatterTableBase_ForEachImpl_BGSGameScriptCombatEventHandler_2
+}   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_469a9070
 
 // @f4 0x1412f81f0
-namespace ns_BSTScatterTableBase_ForEachImpl_BGSGameScriptCombatEventHandler_3 {
+namespace ns_BSTScatterTableBase_ForEachImpl_lambda_60f920ac {
 namespace BSScript {
 class Object;
 class IVMSaveLoadInterface {
@@ -11896,68 +11896,68 @@ void BSTScatterTableBase<TableTraits>::ForEachImpl(const SaveFunctor& aFunctor) 
         } while (current < limit && !current->next);
     }
 }
-}   // namespace ns_BSTScatterTableBase_ForEachImpl_BGSGameScriptCombatEventHandler_3
+}   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_60f920ac
 
 // @f4 0x1412f8370
-namespace ns_GameScript_ForceReleaseObjectMap_BGSGameScriptCombatEventHandler {
+namespace ns_GameScript_ForceReleaseObjectMap_HitRegistrationList {
 void BSTScatterTableBase_ConditionalRemoveImpl_lambda_0435c71e(char*, uint64_t*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void GameScript_ForceReleaseObjectMap_BGSGameScriptCombatEventHandler(uint64_t p0, char* p1)
+void GameScript_ForceReleaseObjectMap_HitRegistrationList(uint64_t p0, char* p1)
 {
     uint64_t l30;
     l30 = p0;
     BSTScatterTableBase_ConditionalRemoveImpl_lambda_0435c71e((p1 + 0x8), &l30);
 }
-}   // namespace ns_GameScript_ForceReleaseObjectMap_BGSGameScriptCombatEventHandler
+}   // namespace ns_GameScript_ForceReleaseObjectMap_HitRegistrationList
 
 // @f4 0x1412f8390
-namespace ns_GameScript_ForceReleaseObjectMap_BGSGameScriptCombatEventHandler_2 {
+namespace ns_GameScript_ForceReleaseObjectMap_MagicEffectApplyRegistrationList {
 extern "C" {
     void BSTScatterTableBase_ConditionalRemoveImpl_lambda_f8aa3e0c(void* param_rcx, void* param_rdx);
 }
 
-void GameScript_ForceReleaseObjectMap_BGSGameScriptCombatEventHandler_2(void* param_rcx, void* param_rdx)
+void GameScript_ForceReleaseObjectMap_MagicEffectApplyRegistrationList(void* param_rcx, void* param_rdx)
 {
     void* param_rcx_local = param_rcx;
     void* param_rdx_ptr = (uint8_t*)param_rdx + 8;
 
     BSTScatterTableBase_ConditionalRemoveImpl_lambda_f8aa3e0c(param_rdx_ptr, &param_rcx_local);
 }
-}   // namespace ns_GameScript_ForceReleaseObjectMap_BGSGameScriptCombatEventHandler_2
+}   // namespace ns_GameScript_ForceReleaseObjectMap_MagicEffectApplyRegistrationList
 
 // @f4 0x1412f83b0
-namespace ns_GameScript_ForceReleaseObjectMap_BGSGameScriptCombatEventHandler_3 {
+namespace ns_GameScript_ForceReleaseObjectMap_HitFilterSet {
 extern "C" {
     void BSTScatterTableBase_ConditionalRemoveImpl_lambda_9be39663(void* param_rcx, void* param_rdx);
 }
 
-void GameScript_ForceReleaseObjectMap_BGSGameScriptCombatEventHandler_3(void* param_rcx, void* param_rdx)
+void GameScript_ForceReleaseObjectMap_HitFilterSet(void* param_rcx, void* param_rdx)
 {
     void* param_rcx_local = param_rcx;
     void* param_rdx_ptr = (uint8_t*)param_rdx + 8;
 
     BSTScatterTableBase_ConditionalRemoveImpl_lambda_9be39663(param_rdx_ptr, &param_rcx_local);
 }
-}   // namespace ns_GameScript_ForceReleaseObjectMap_BGSGameScriptCombatEventHandler_3
+}   // namespace ns_GameScript_ForceReleaseObjectMap_HitFilterSet
 
 // @f4 0x1412f83d0
-namespace ns_GameScript_ForceReleaseObjectMap_BGSGameScriptCombatEventHandler_4 {
+namespace ns_GameScript_ForceReleaseObjectMap_MagicEffectApplyFilterSet {
 extern "C" {
     void BSTScatterTableBase_ConditionalRemoveImpl_lambda_75e24f64(void* param_rcx, void* param_rdx);
 }
 
-void GameScript_ForceReleaseObjectMap_BGSGameScriptCombatEventHandler_4(void* param_rcx, void* param_rdx)
+void GameScript_ForceReleaseObjectMap_MagicEffectApplyFilterSet(void* param_rcx, void* param_rdx)
 {
     void* param_rcx_local = param_rcx;
     void* param_rdx_ptr = (uint8_t*)param_rdx + 8;
 
     BSTScatterTableBase_ConditionalRemoveImpl_lambda_75e24f64(param_rdx_ptr, &param_rcx_local);
 }
-}   // namespace ns_GameScript_ForceReleaseObjectMap_BGSGameScriptCombatEventHandler_4
+}   // namespace ns_GameScript_ForceReleaseObjectMap_MagicEffectApplyFilterSet
 
 // @f4 0x1412f83f0
-namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptCombatEventHandler {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler {
 struct RegistryValue
 {
     long references;
@@ -12020,10 +12020,10 @@ struct Registry
         return result;
     }
 
-    bool BSTScatterTableKernel_GetAt_BGSGameScriptCombatEventHandler(RegistryEntry* buckets, uint32_t hash, const void* const& key, RegistryValuePtr& output);
+    bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler(RegistryEntry* buckets, uint32_t hash, const void* const& key, RegistryValuePtr& output);
 };
 
-bool Registry::BSTScatterTableKernel_GetAt_BGSGameScriptCombatEventHandler(RegistryEntry* buckets, uint32_t hash, const void* const& key, RegistryValuePtr& output)
+bool Registry::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler(RegistryEntry* buckets, uint32_t hash, const void* const& key, RegistryValuePtr& output)
 {
     RegistryEntry* entry = Find(buckets, hash, key);
     const bool found = entry != 0;
@@ -12031,10 +12031,10 @@ bool Registry::BSTScatterTableKernel_GetAt_BGSGameScriptCombatEventHandler(Regis
         output.Assign(entry->value.value);
     return found;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptCombatEventHandler
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler
 
 // @f4 0x1412f8490
-namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptCombatEventHandler_2 {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler {
 struct ChainNode {
     uint64_t key;
     void* value;
@@ -12048,10 +12048,10 @@ struct ChainTable {
     ChainNode* end_marker;
 };
 
-void BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_2(void* context, void* value);
+void BSTSmartPointer_operator_assign_GameScript_Internal_HitRegistrationList_BGSGameScriptCombatEventHandler(void* context, void* value);
 
 // Looks up a key in a chained hash table; when the key is found, passes its stored value on.
-bool BSTScatterTableKernel_GetAt_BGSGameScriptCombatEventHandler_2(ChainTable* table, ChainNode* buckets, uint32_t hash, const uint64_t* key, void* context) {
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler(ChainTable* table, ChainNode* buckets, uint32_t hash, const uint64_t* key, void* context) {
     ChainNode* found = 0;
     if (buckets != 0) {
         ChainNode* node = &buckets[(table->bucket_count - 1) & hash];
@@ -12067,14 +12067,14 @@ bool BSTScatterTableKernel_GetAt_BGSGameScriptCombatEventHandler_2(ChainTable* t
     }
     bool ok = found != 0;
     if (ok) {
-        BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_2(context, &found->value);
+        BSTSmartPointer_operator_assign_GameScript_Internal_HitRegistrationList_BGSGameScriptCombatEventHandler(context, &found->value);
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptCombatEventHandler_2
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler
 
 // @f4 0x1412f8500
-namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptCombatEventHandler_3 {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_2 {
 struct RefCounted
 {
     long refCount;
@@ -12096,10 +12096,10 @@ struct HashTable
     uint64_t unk08;
     HashEntry* sentinel;
 
-    bool BSTScatterTableKernel_GetAt_BGSGameScriptCombatEventHandler_3(HashEntry* entries, uint32_t hash, const uint64_t* key, RefCounted** result);
+    bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_2(HashEntry* entries, uint32_t hash, const uint64_t* key, RefCounted** result);
 };
 
-bool HashTable::BSTScatterTableKernel_GetAt_BGSGameScriptCombatEventHandler_3(HashEntry* entries, uint32_t hash, const uint64_t* key, RefCounted** result)
+bool HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_2(HashEntry* entries, uint32_t hash, const uint64_t* key, RefCounted** result)
 {
     HashEntry* found = 0;
     if (entries) {
@@ -12129,10 +12129,10 @@ bool HashTable::BSTScatterTableKernel_GetAt_BGSGameScriptCombatEventHandler_3(Ha
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptCombatEventHandler_3
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_2
 
 // @f4 0x1412f85a0
-namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptCombatEventHandler_4 {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_2 {
 struct MapValue;
 
 // Hash map bucket: key, value, then the chain link.
@@ -12152,7 +12152,7 @@ struct MapHeader
     MapEntry* sentinel;  // 0x10
 };
 
-void BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_4(MapValue** destination, MapValue** source);
+void BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_5(MapValue** destination, MapValue** source);
 
 // Walks the chain for hash looking for key; returns the entry or null.
 inline MapEntry* FindEntry(const MapHeader* map, MapEntry* entries, uint32_t hash, const uint64_t* key)
@@ -12178,18 +12178,18 @@ inline MapEntry* FindEntry(const MapHeader* map, MapEntry* entries, uint32_t has
 }
 
 // Looks key up and assigns its value to the out pointer when present.
-bool BSTScatterTableKernel_GetAt_BGSGameScriptCombatEventHandler_4(const MapHeader* map, MapEntry* entries, uint32_t hash, const uint64_t* key, MapValue** value)
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_2(const MapHeader* map, MapEntry* entries, uint32_t hash, const uint64_t* key, MapValue** value)
 {
     MapEntry* entry = FindEntry(map, entries, hash, key);
     bool found = entry != 0;
     if (found)
-        BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_4(value, &entry->value);
+        BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_5(value, &entry->value);
     return found;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptCombatEventHandler_4
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_2
 
 // @f4 0x1412f8610
-namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptCombatEventHandler_5 {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_3 {
 struct ChainNode {
     uint64_t key;
     void* value;
@@ -12203,10 +12203,10 @@ struct ChainTable {
     ChainNode* end_marker;
 };
 
-void BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_5(void* context, void* value);
+void BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_7(void* context, void* value);
 
 // Looks up a key in a chained hash table; when the key is found, passes its stored value on.
-bool BSTScatterTableKernel_GetAt_BGSGameScriptCombatEventHandler_5(ChainTable* table, ChainNode* buckets, uint32_t hash, const uint64_t* key, void* context) {
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_3(ChainTable* table, ChainNode* buckets, uint32_t hash, const uint64_t* key, void* context) {
     ChainNode* found = 0;
     if (buckets != 0) {
         ChainNode* node = &buckets[(table->bucket_count - 1) & hash];
@@ -12222,18 +12222,18 @@ bool BSTScatterTableKernel_GetAt_BGSGameScriptCombatEventHandler_5(ChainTable* t
     }
     bool ok = found != 0;
     if (ok) {
-        BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_5(context, &found->value);
+        BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_7(context, &found->value);
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptCombatEventHandler_5
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_3
 
 // @f4 0x1412f9a00
-namespace ns_GameScript_HandleChangedMap_BGSGameScriptCombatEventHandler_3 {
+namespace ns_GameScript_HandleChangedMap_HitFilterSet {
 void BSTScatterTableBase_ForEachImpl_lambda_a7fcc10d(char*, void*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void GameScript_HandleChangedMap_BGSGameScriptCombatEventHandler(char* arg0, char* arg1, char* arg2)
+void GameScript_HandleChangedMap_HitFilterSet(char* arg0, char* arg1, char* arg2)
 {
     struct Local20 {
         char* f0;
@@ -12244,14 +12244,14 @@ void GameScript_HandleChangedMap_BGSGameScriptCombatEventHandler(char* arg0, cha
     out1.f8 = arg1;
     BSTScatterTableBase_ForEachImpl_lambda_a7fcc10d((arg2 + 0x8), &out1);
 }
-}   // namespace ns_GameScript_HandleChangedMap_BGSGameScriptCombatEventHandler_3
+}   // namespace ns_GameScript_HandleChangedMap_HitFilterSet
 
 // @f4 0x1412f9a30
-namespace ns_GameScript_HandleChangedMap_BGSGameScriptCombatEventHandler_4 {
+namespace ns_GameScript_HandleChangedMap_MagicEffectApplyFilterSet {
 void BSTScatterTableBase_ForEachImpl_lambda_34c6faf9(char*, void*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void GameScript_HandleChangedMap_BGSGameScriptCombatEventHandler_2(char* arg0, char* arg1, char* arg2)
+void GameScript_HandleChangedMap_MagicEffectApplyFilterSet(char* arg0, char* arg1, char* arg2)
 {
     struct Local20 {
         char* f0;
@@ -12262,10 +12262,10 @@ void GameScript_HandleChangedMap_BGSGameScriptCombatEventHandler_2(char* arg0, c
     out1.f8 = arg1;
     BSTScatterTableBase_ForEachImpl_lambda_34c6faf9((arg2 + 0x8), &out1);
 }
-}   // namespace ns_GameScript_HandleChangedMap_BGSGameScriptCombatEventHandler_4
+}   // namespace ns_GameScript_HandleChangedMap_MagicEffectApplyFilterSet
 
 // @f4 0x1412f9a60
-namespace ns_BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler {
+namespace ns_BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy {
 // Empties a hash set of object references: hands every used entry to a callback, releases its reference and optionally frees the entry block.
 
 // A reference-counted object; the class is not identified yet.
@@ -12344,10 +12344,10 @@ void Unknown_Table::Clear(EntryCallback callback, bool freeEntries)
     free = capacity;
     lastFree = capacity;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler
+}   // namespace ns_BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy
 
 // @f4 0x1412f9b80
-namespace ns_BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler_2 {
+namespace ns_BSTScatterTableBase_KillTable_HitFilterSet {
 // Empties a hash table: hands every used entry to a callback, releases its shared value and its key reference, and
 // optionally frees the entry block.
 
@@ -12481,10 +12481,10 @@ void Unknown_Table::Clear(EntryCallback callback, bool freeEntries)
     free = capacity;
     lastFree = capacity;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler_2
+}   // namespace ns_BSTScatterTableBase_KillTable_HitFilterSet
 
 // @f4 0x1412f9d00
-namespace ns_BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler_3 {
+namespace ns_BSTScatterTableBase_KillTable_MagicEffectApplyFilterSet {
 // Empties a hash table: hands every used entry to a callback, releases its shared value and its key reference, and
 // optionally frees the entry block.
 
@@ -12618,14 +12618,14 @@ void Unknown_Table::Clear(EntryCallback callback, bool freeEntries)
     free = capacity;
     lastFree = capacity;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler_3
+}   // namespace ns_BSTScatterTableBase_KillTable_MagicEffectApplyFilterSet
 
 // @f4 0x1412f9e80
-namespace ns_BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler_4 {
-extern char BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_2;
+namespace ns_BSTScatterTableBase_KillTable_HitRegistrationList {
+extern char BSTScatterTableKernel_NoOpFunctor_HitFilterSet;
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
-void BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler_2(void* object, void* table, bool flag);
+void BSTScatterTableBase_KillTable_HitFilterSet(void* object, void* table, bool flag);
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
 
@@ -12661,7 +12661,7 @@ static inline void HeapFree(void* memory) {
 }
 
 // Runs a callback over every live entry, releases its shared block, and optionally frees the storage.
-void BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler_4(EntryTable* table, EntryCallback callback, bool freeStorage) {
+void BSTScatterTableBase_KillTable_HitRegistrationList(EntryTable* table, EntryCallback callback, bool freeStorage) {
     Entry* entry = table->entries;
     if (entry) {
         uint32_t remaining = table->count;
@@ -12674,7 +12674,7 @@ void BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler_4(EntryTable*
                     entry->active = 0;
                     if (shared) {
                         if (_InterlockedDecrement(&shared->refCount) == 0) {
-                            BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler_2(&shared->payload, &BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_2, true);
+                            BSTScatterTableBase_KillTable_HitFilterSet(&shared->payload, &BSTScatterTableKernel_NoOpFunctor_HitFilterSet, true);
                             HeapFree(shared);
                         }
                     }
@@ -12693,14 +12693,14 @@ void BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler_4(EntryTable*
     table->field_08 = table->count;
     table->field_0c = table->count;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler_4
+}   // namespace ns_BSTScatterTableBase_KillTable_HitRegistrationList
 
 // @f4 0x1412f9fa0
-namespace ns_BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler_5 {
-extern char BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_3;
+namespace ns_BSTScatterTableBase_KillTable_MagicEffectApplyRegistrationList {
+extern char BSTScatterTableKernel_NoOpFunctor_MagicEffectApplyFilterSet;
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
-void BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler_3(void* object, void* table, bool flag);
+void BSTScatterTableBase_KillTable_MagicEffectApplyFilterSet(void* object, void* table, bool flag);
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
 
@@ -12736,7 +12736,7 @@ static inline void HeapFree(void* memory) {
 }
 
 // Runs a callback over every live entry, releases its shared block, and optionally frees the storage.
-void BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler_5(EntryTable* table, EntryCallback callback, bool freeStorage) {
+void BSTScatterTableBase_KillTable_MagicEffectApplyRegistrationList(EntryTable* table, EntryCallback callback, bool freeStorage) {
     Entry* entry = table->entries;
     if (entry) {
         uint32_t remaining = table->count;
@@ -12749,7 +12749,7 @@ void BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler_5(EntryTable*
                     entry->active = 0;
                     if (shared) {
                         if (_InterlockedDecrement(&shared->refCount) == 0) {
-                            BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler_3(&shared->payload, &BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_3, true);
+                            BSTScatterTableBase_KillTable_MagicEffectApplyFilterSet(&shared->payload, &BSTScatterTableKernel_NoOpFunctor_MagicEffectApplyFilterSet, true);
                             HeapFree(shared);
                         }
                     }
@@ -12768,14 +12768,14 @@ void BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler_5(EntryTable*
     table->field_08 = table->count;
     table->field_0c = table->count;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler_5
+}   // namespace ns_BSTScatterTableBase_KillTable_MagicEffectApplyRegistrationList
 
 // @f4 0x1412fa0c0
-namespace ns_BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler_6 {
-extern char BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler;
+namespace ns_BSTScatterTableBase_KillTable_RadiationDamageRegistrationList {
+extern char BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy;
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
-void BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler(void* object, void* table, bool flag);
+void BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(void* object, void* table, bool flag);
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
 
@@ -12811,7 +12811,7 @@ static inline void HeapFree(void* memory) {
 }
 
 // Runs a callback over every live entry, releases its shared block, and optionally frees the storage.
-void BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler_6(EntryTable* table, EntryCallback callback, bool freeStorage) {
+void BSTScatterTableBase_KillTable_RadiationDamageRegistrationList(EntryTable* table, EntryCallback callback, bool freeStorage) {
     Entry* entry = table->entries;
     if (entry) {
         uint32_t remaining = table->count;
@@ -12824,7 +12824,7 @@ void BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler_6(EntryTable*
                     entry->active = 0;
                     if (shared) {
                         if (_InterlockedDecrement(&shared->refCount) == 0) {
-                            BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler(&shared->payload, &BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler, true);
+                            BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(&shared->payload, &BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy, true);
                             HeapFree(shared);
                         }
                     }
@@ -12843,10 +12843,10 @@ void BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler_6(EntryTable*
     table->field_08 = table->count;
     table->field_0c = table->count;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler_6
+}   // namespace ns_BSTScatterTableBase_KillTable_RadiationDamageRegistrationList
 
 // @f4 0x1412facc0
-namespace ns_GameScript_LoadMap_BGSGameScriptCombatEventHandler_5 {
+namespace ns_GameScript_LoadMap_RadiationDamageRegistrationList {
 class BSStorage;
 
 namespace BSCRC32 {
@@ -12924,13 +12924,13 @@ struct BSTScatterTableTraits {
     typedef BSTScatterTableEntry<K, V, Storage> entry_type;
 };
 
-extern const uint32_t BSTScatterTableKernel_deadbeef_279;
+extern const uint32_t BSTScatterTableKernel_deadbeef_Object_BSTSetKeyValuePolicy;
 
-void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler(void* apEntry, void* apValue) throw();
-void BSTScatterTableBase_Rehash_BGSGameScriptCombatEventHandler_6(void* apTable) throw();
-void BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler(void* apTable, void (*apFunctor)(void*, void*), bool abFree) throw();
-void BSTScatterTableBase_ReserveImpl_BGSGameScriptCombatEventHandler_5(void* apTable, uint32_t auiCount) throw();
-bool BSTScatterTableKernel_SetAt_BGSGameScriptCombatEventHandler_6(void* apTable, void* apEntries, uint32_t auiHash, const unsigned __int64& arKey, const ListPtr& arValue,
+void BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy(void* apEntry, void* apValue) throw();
+void BSTScatterTableBase_Rehash_RadiationDamageRegistrationList(void* apTable) throw();
+void BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(void* apTable, void (*apFunctor)(void*, void*), bool abFree) throw();
+void BSTScatterTableBase_ReserveImpl_RadiationDamageRegistrationList(void* apTable, uint32_t auiCount) throw();
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_3(void* apTable, void* apEntries, uint32_t auiHash, const unsigned __int64& arKey, const ListPtr& arValue,
     void* apPreviousValueFunctor) throw();
 
 template <class Traits>
@@ -12942,7 +12942,7 @@ public:
     typedef typename Traits::entry_type entry_type;
 
     BSTScatterTableKernel() :
-        uiSize(0), uiFree(0), uiGood(0), pSentinel(reinterpret_cast<const entry_type*>(&BSTScatterTableKernel_deadbeef_279))
+        uiSize(0), uiFree(0), uiGood(0), pSentinel(reinterpret_cast<const entry_type*>(&BSTScatterTableKernel_deadbeef_Object_BSTSetKeyValuePolicy))
     {
     }
 
@@ -13008,8 +13008,8 @@ public:
         const typename Traits::mapped_type& arValue)
     {
         NoOpPreviousValueFunctor functor;
-        while (!BSTScatterTableKernel_SetAt_BGSGameScriptCombatEventHandler_6(this, pEntries, auiHash, arKey, arValue, &functor))
-            BSTScatterTableBase_Rehash_BGSGameScriptCombatEventHandler_6(this);
+        while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_3(this, pEntries, auiHash, arKey, arValue, &functor))
+            BSTScatterTableBase_Rehash_RadiationDamageRegistrationList(this);
     }
     __forceinline void SetAtImpl(const typename Traits::key_type& arKey, const typename Traits::mapped_type& arValue)
     {
@@ -13019,10 +13019,10 @@ public:
     void* unk18;
     entry_type* pEntries;
 
-    void Clear(void (*apFunctor)(void*, void*), bool abFree) { BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler(this, apFunctor, abFree); }
+    void Clear(void (*apFunctor)(void*, void*), bool abFree) { BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(this, apFunctor, abFree); }
 
 protected:
-    void ReserveImpl(uint32_t auiCount) { BSTScatterTableBase_ReserveImpl_BGSGameScriptCombatEventHandler_5(this, auiCount); }
+    void ReserveImpl(uint32_t auiCount) { BSTScatterTableBase_ReserveImpl_RadiationDamageRegistrationList(this, auiCount); }
 };
 
 // Q14: stand-in for BSTHashMap, with only the calls this function has inline
@@ -13078,15 +13078,15 @@ struct IHandleReaderWriter {
 };
 }  // namespace BSScript
 
-extern __declspec(thread) int32_t etMemContextS_2;   // per-thread marker at .tls + 0x9c0
+extern __declspec(thread) int32_t etMemContextS;   // per-thread marker at .tls + 0x9c0
 
 struct MemoryContextScope {
     MemoryContextScope(int32_t aiContext)
     {
-        iPrevious = etMemContextS_2;
-        etMemContextS_2 = aiContext;
+        iPrevious = etMemContextS;
+        etMemContextS = aiContext;
     }
-    ~MemoryContextScope() { etMemContextS_2 = iPrevious; }
+    ~MemoryContextScope() { etMemContextS = iPrevious; }
 
     int32_t iPrevious;
 };
@@ -13101,7 +13101,7 @@ public:
     typedef BSTScatterTableBase<Traits> table_type;
 
     RegistrationSetTable() : kTable() {}
-    ~RegistrationSetTable() { kTable.Clear(BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler, true); }
+    ~RegistrationSetTable() { kTable.Clear(BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy, true); }
 
     bool QEmpty() const { return kTable.QEmpty(); }
 
@@ -13132,7 +13132,7 @@ typedef RegistrationSetTable<set_traits> RegistrationSet;
 
 // Q14: noalias on this out-of-line callee is shaping: the game's compiler knew it keeps no address of entryValid,
 // so the store of that flag stays where the game has it, right before the key reader's call.
-__declspec(noalias) bool __declspec(nothrow) GameScript_LoadSet_BGSGameScriptCombatEventHandler(RegistrationSet& arSet, const SetLoadFunctor& arKeyFunctor,
+__declspec(noalias) bool __declspec(nothrow) GameScript_LoadSet_lambda_85f69012(RegistrationSet& arSet, const SetLoadFunctor& arKeyFunctor,
     const BSStorage& arStorage, bool& arDataValid);
 
 class RadiationDamageRegistrationList {
@@ -13146,7 +13146,7 @@ public:
         const BSScript::IHandleReaderWriter& arHandleReaderWriter, const BSStorage& arStorage, bool& arDataValid)
     {
         MemoryContextScope context(0x12);
-        return GameScript_LoadSet_BGSGameScriptCombatEventHandler(RegistrationSet, SetLoadFunctor(arStorage, arSaveLoadInterface), arStorage, arDataValid);
+        return GameScript_LoadSet_lambda_85f69012(RegistrationSet, SetLoadFunctor(arStorage, arSaveLoadInterface), arStorage, arDataValid);
     }
 
     uint32_t uiRefCount;
@@ -13164,7 +13164,7 @@ struct LoadKeyFunctor {
 };
 
 // src: PC_PDB_2019 0x1412facc0
-bool GameScript_LoadMap_BGSGameScriptCombatEventHandler_5(BSTHashMap<unsigned __int64, ListPtr>& aMapToLoad, const LoadKeyFunctor& aLoadKeyFunctor,
+bool GameScript_LoadMap_RadiationDamageRegistrationList(BSTHashMap<unsigned __int64, ListPtr>& aMapToLoad, const LoadKeyFunctor& aLoadKeyFunctor,
     const BSScript::IVMSaveLoadInterface& aSaveLoadInterface, const BSScript::IHandleReaderWriter& aHandleReaderWriter,
     const BSStorage& aStorage, bool& arDataValid)
 {
@@ -13190,10 +13190,10 @@ bool GameScript_LoadMap_BGSGameScriptCombatEventHandler_5(BSTHashMap<unsigned __
     }
     return bResult;
 }
-}   // namespace ns_GameScript_LoadMap_BGSGameScriptCombatEventHandler_5
+}   // namespace ns_GameScript_LoadMap_RadiationDamageRegistrationList
 
 // @f4 0x1412faf70
-namespace ns_GameScript_LoadSet_BGSGameScriptCombatEventHandler {
+namespace ns_GameScript_LoadSet_lambda_85f69012 {
 // src: PC_PDB_2019 0x1426ed160, 0x1426ed210, and 0x1426ebfa0
 namespace BSScript {
 class Object {
@@ -13270,7 +13270,7 @@ struct ScriptObjectTable {
     void Insert(const ScriptObjectPtr& key);
 };
 
-void BSTScatterTableBase_Rehash_BGSGameScriptCombatEventHandler(ScriptObjectTable* table);
+void BSTScatterTableBase_Rehash_Object_BSTSetKeyValuePolicy(ScriptObjectTable* table);
 
 // Q14: The table insertion is inlined at the load site.
 __forceinline void ScriptObjectTable::Insert(const ScriptObjectPtr& key)
@@ -13323,7 +13323,7 @@ __forceinline void ScriptObjectTable::Insert(const ScriptObjectPtr& key)
                 return;
             }
         }
-        BSTScatterTableBase_Rehash_BGSGameScriptCombatEventHandler(this);
+        BSTScatterTableBase_Rehash_Object_BSTSetKeyValuePolicy(this);
     }
 }
 
@@ -13356,18 +13356,18 @@ public:
 // src: reasoned name, captured function object for loading one object key
 class ScriptObjectKeyLoader {
 public:
-    bool lambda_85f69012_operator_call(ScriptObjectPtr& key, bool& keyValid) const;
+    bool BGSGameScriptCombatEventHandler_lambda_85f69012_operator_call(ScriptObjectPtr& key, bool& keyValid) const;
 
     bool ReadKey(ScriptObjectPtr& key, bool& loaded) const
     {
         bool keyValid = true;
-        loaded = lambda_85f69012_operator_call(key, keyValid);
+        loaded = BGSGameScriptCombatEventHandler_lambda_85f69012_operator_call(key, keyValid);
         return keyValid;
     }
 };
 
 // src: PC_PDB_2019 0x1412faf70, GameScript::LoadSet for script object keys
-bool GameScript_LoadSet_BGSGameScriptCombatEventHandler(ScriptObjectSet& aSetToLoad, const ScriptObjectKeyLoader& aLoadKeyFunctor,
+bool GameScript_LoadSet_lambda_85f69012(ScriptObjectSet& aSetToLoad, const ScriptObjectKeyLoader& aLoadKeyFunctor,
                    const BSStorage& aStorage, bool& arDataValid)
 {
     unsigned int status;
@@ -13387,7 +13387,7 @@ bool GameScript_LoadSet_BGSGameScriptCombatEventHandler(ScriptObjectSet& aSetToL
     key.Release();
     return success;
 }
-}   // namespace ns_GameScript_LoadSet_BGSGameScriptCombatEventHandler
+}   // namespace ns_GameScript_LoadSet_lambda_85f69012
 
 // @f4 0x1412fb240
 namespace ns_BSScript_ErrorLogger_PostError_lambda_466dd68b {
@@ -13402,9 +13402,9 @@ extern const void* BSScript_Internal_CachedErrorMessageImpl_lambda_466dd68b_vfta
 struct CachedErrorMessage;
 void BSScript_ICachedErrorMessage_ctor(CachedErrorMessage* message);
 void BSScript_ICachedErrorMessage_dtor(CachedErrorMessage* message);
-void BSFixedString_ctor_void(ErrorText* text);
+void BSFixedString_ctor(ErrorText* text);
 void BSFixedString_dtor(ErrorText* text);
-void BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(ScriptErrorLog* log, CachedErrorMessage* message, uint32_t severity);
+void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(ScriptErrorLog* log, CachedErrorMessage* message, uint32_t severity);
 
 struct CachedErrorMessage
 {
@@ -13417,7 +13417,7 @@ struct CachedErrorMessage
         BSScript_ICachedErrorMessage_ctor(this);
         context = source;
         vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_466dd68b_vftable;
-        BSFixedString_ctor_void(&text);
+        BSFixedString_ctor(&text);
     }
 
     void Release()
@@ -13430,7 +13430,7 @@ struct CachedErrorMessage
 void BSScript_ErrorLogger_PostError_lambda_466dd68b(ScriptErrorLog* log, const ScriptErrorContext* context, uint32_t severity)
 {
     CachedErrorMessage message(context);
-    BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(log, &message, severity);
+    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(log, &message, severity);
     message.Release();
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_466dd68b
@@ -13441,9 +13441,9 @@ extern char BSScript_Internal_CachedErrorMessageImpl_lambda_58947988_vftable;
 
 void BSScript_ICachedErrorMessage_ctor(void* object);
 void BSScript_ICachedErrorMessage_dtor(void* object);
-void BSFixedString_ctor_void(void* object);
+void BSFixedString_ctor(void* object);
 void BSFixedString_dtor(void* object);
-void BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(void* logger, void* message, uint32_t severity);
+void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(void* logger, void* message, uint32_t severity);
 
 struct CachedErrorMessageImpl {
     void* vtable;
@@ -13457,8 +13457,8 @@ void BSScript_ErrorLogger_PostError_lambda_58947988(void* logger, void* lambda, 
     BSScript_ICachedErrorMessage_ctor(&message);
     message.vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_58947988_vftable;
     message.lambda = lambda;
-    BSFixedString_ctor_void(&message.cachedMessage);
-    BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(logger, &message, severity);
+    BSFixedString_ctor(&message.cachedMessage);
+    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(logger, &message, severity);
     BSFixedString_dtor(&message.cachedMessage);
     BSScript_ICachedErrorMessage_dtor(&message);
 }
@@ -13543,7 +13543,7 @@ public:
 
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_06ae5809_vftable;
 void BSScript_ICachedErrorMessage_ctor(MessageObject* object);
-void BSFixedString_ctor_void(StringHandle* handle);
+void BSFixedString_ctor(StringHandle* handle);
 void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
@@ -13554,7 +13554,7 @@ void BSScript_IVirtualMachine_PostErrorToLogger_lambda_06ae5809(Target* target, 
     BSScript_ICachedErrorMessage_ctor(&message);
     message.vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_06ae5809_vftable;
     message.text = text;
-    BSFixedString_ctor_void(&message.name);
+    BSFixedString_ctor(&message.name);
     target->Report(&message, flags);
     BSFixedString_dtor(&message.name);
     BSScript_ICachedErrorMessage_dtor(&message);
@@ -13640,7 +13640,7 @@ public:
 
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_12ff1bd3_vftable;
 void BSScript_ICachedErrorMessage_ctor(MessageObject* object);
-void BSFixedString_ctor_void(StringHandle* handle);
+void BSFixedString_ctor(StringHandle* handle);
 void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
@@ -13651,7 +13651,7 @@ void BSScript_IVirtualMachine_PostErrorToLogger_lambda_12ff1bd3(Target* target, 
     BSScript_ICachedErrorMessage_ctor(&message);
     message.vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_12ff1bd3_vftable;
     message.text = text;
-    BSFixedString_ctor_void(&message.name);
+    BSFixedString_ctor(&message.name);
     target->Report(&message, flags);
     BSFixedString_dtor(&message.name);
     BSScript_ICachedErrorMessage_dtor(&message);
@@ -13737,7 +13737,7 @@ public:
 
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_5f801f6d_vftable;
 void BSScript_ICachedErrorMessage_ctor(MessageObject* object);
-void BSFixedString_ctor_void(StringHandle* handle);
+void BSFixedString_ctor(StringHandle* handle);
 void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
@@ -13748,7 +13748,7 @@ void BSScript_IVirtualMachine_PostErrorToLogger_lambda_5f801f6d(Target* target, 
     BSScript_ICachedErrorMessage_ctor(&message);
     message.vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_5f801f6d_vftable;
     message.text = text;
-    BSFixedString_ctor_void(&message.name);
+    BSFixedString_ctor(&message.name);
     target->Report(&message, flags);
     BSFixedString_dtor(&message.name);
     BSScript_ICachedErrorMessage_dtor(&message);
@@ -13756,7 +13756,7 @@ void BSScript_IVirtualMachine_PostErrorToLogger_lambda_5f801f6d(Target* target, 
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_5f801f6d
 
 // @f4 0x1412fb4c0
-namespace ns_GameScript_SaveMap_BGSGameScriptCombatEventHandler {
+namespace ns_GameScript_SaveMap_HitFilterSet {
 
 namespace BSContainer
 {
@@ -14018,10 +14018,10 @@ bool SaveMap(const BSTHashMap<ObjectPtr, HitFilterSetPtr, BSTDefaultScatterTable
     return bretVal;
 }
 }
-}   // namespace ns_GameScript_SaveMap_BGSGameScriptCombatEventHandler
+}   // namespace ns_GameScript_SaveMap_HitFilterSet
 
 // @f4 0x1412fb770
-namespace ns_GameScript_SaveMap_BGSGameScriptCombatEventHandler_2 {
+namespace ns_GameScript_SaveMap_MagicEffectApplyFilterSet {
 
 namespace BSContainer
 {
@@ -14283,10 +14283,10 @@ bool SaveMap(const BSTHashMap<ObjectPtr, MagicEffectApplyFilterSetPtr, BSTDefaul
     return bretVal;
 }
 }
-}   // namespace ns_GameScript_SaveMap_BGSGameScriptCombatEventHandler_2
+}   // namespace ns_GameScript_SaveMap_MagicEffectApplyFilterSet
 
 // @f4 0x1412fba20
-namespace ns_GameScript_SaveMap_BGSGameScriptCombatEventHandler_3 {
+namespace ns_GameScript_SaveMap_HitRegistrationList {
 namespace BSContainer
 {
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
@@ -14450,10 +14450,10 @@ struct lambda_afa2e97053b4a3b8869ee8086519c9d1
 
     BSContainer::ForEachResult operator()(const unsigned __int64& akKey, const HitRegistrationListPtr& aspValue) const
     {
-        return lambda_afa2e970_operator_call(akKey, aspValue);
+        return BGSGameScriptCombatEventHandler_lambda_afa2e970_operator_call(akKey, aspValue);
     }
     // The lambda's operator() (0x1412f1f40); the shared map has no name for it.
-    BSContainer::ForEachResult lambda_afa2e970_operator_call(const unsigned __int64& akKey, const HitRegistrationListPtr& aspValue) const;
+    BSContainer::ForEachResult BGSGameScriptCombatEventHandler_lambda_afa2e970_operator_call(const unsigned __int64& akKey, const HitRegistrationListPtr& aspValue) const;
 };
 
 // Saves the map's size, then every entry through the save lambda.
@@ -14489,10 +14489,10 @@ template bool SaveMap<unsigned __int64, Internal::HitRegistrationList, lambda_a0
     const BSScript::IVMSaveLoadInterface& aSaveLoadInterface, const BSScript::IHandleReaderWriter& aHandleReaderWriter,
     BSStorage& arStorage);
 }
-}   // namespace ns_GameScript_SaveMap_BGSGameScriptCombatEventHandler_3
+}   // namespace ns_GameScript_SaveMap_HitRegistrationList
 
 // @f4 0x1412fbb70
-namespace ns_GameScript_SaveMap_BGSGameScriptCombatEventHandler_4 {
+namespace ns_GameScript_SaveMap_MagicEffectApplyRegistrationList {
 namespace BSContainer
 {
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
@@ -14656,10 +14656,10 @@ struct lambda_8f48773a360e6f58f280288c18a1620c
 
     BSContainer::ForEachResult operator()(const unsigned __int64& akKey, const MagicEffectApplyRegistrationListPtr& aspValue) const
     {
-        return lambda_8f48773a_operator_call(akKey, aspValue);
+        return BGSGameScriptCombatEventHandler_lambda_8f48773a_operator_call(akKey, aspValue);
     }
     // The lambda's operator() (0x1412f2050); the shared map has no name for it.
-    BSContainer::ForEachResult lambda_8f48773a_operator_call(const unsigned __int64& akKey, const MagicEffectApplyRegistrationListPtr& aspValue) const;
+    BSContainer::ForEachResult BGSGameScriptCombatEventHandler_lambda_8f48773a_operator_call(const unsigned __int64& akKey, const MagicEffectApplyRegistrationListPtr& aspValue) const;
 };
 
 // Saves the map's size, then every entry through the save lambda.
@@ -14695,10 +14695,10 @@ template bool SaveMap<unsigned __int64, Internal::MagicEffectApplyRegistrationLi
     const BSScript::IVMSaveLoadInterface& aSaveLoadInterface, const BSScript::IHandleReaderWriter& aHandleReaderWriter,
     BSStorage& arStorage);
 }
-}   // namespace ns_GameScript_SaveMap_BGSGameScriptCombatEventHandler_4
+}   // namespace ns_GameScript_SaveMap_MagicEffectApplyRegistrationList
 
 // @f4 0x1412fbcc0
-namespace ns_GameScript_SaveMap_BGSGameScriptCombatEventHandler_5 {
+namespace ns_GameScript_SaveMap_RadiationDamageRegistrationList {
 namespace BSStorageDefs
 {
     enum ErrorCode
@@ -14904,10 +14904,10 @@ namespace GameScript
         return bSuccess;
     }
 }
-}   // namespace ns_GameScript_SaveMap_BGSGameScriptCombatEventHandler_5
+}   // namespace ns_GameScript_SaveMap_RadiationDamageRegistrationList
 
 // @f4 0x1412fbe50
-namespace ns_GameScript_SaveSet_BGSGameScriptCombatEventHandler {
+namespace ns_GameScript_SaveSet_lambda_60f920ac {
 // The buffer a save stream writes into directly; its cursor is at +0x10.
 struct SaveBuffer
 {
@@ -14975,25 +14975,25 @@ struct PoolOwner
 	void* unk00;
 	EntryPool pool;
 
-	bool GameScript_SaveSet_BGSGameScriptCombatEventHandler(void* a_unused, void* a_entry, SaveStream* a_stream);
+	bool GameScript_SaveSet_lambda_60f920ac(void* a_unused, void* a_entry, SaveStream* a_stream);
 };
 
 struct Entry;
 
-void BSTScatterTableBase_ForEachImpl_BGSGameScriptCombatEventHandler_3(EntryPool* a_pool, Entry* const& a_entry);
+void BSTScatterTableBase_ForEachImpl_lambda_60f920ac(EntryPool* a_pool, Entry* const& a_entry);
 
-// Saves the number of free entries of the pool and, when that went through, hands the entry on to BSTScatterTableBase_ForEachImpl_BGSGameScriptCombatEventHandler_3.
-bool PoolOwner::GameScript_SaveSet_BGSGameScriptCombatEventHandler(void* a_unused, void* a_entry, SaveStream* a_stream)
+// Saves the number of free entries of the pool and, when that went through, hands the entry on to BSTScatterTableBase_ForEachImpl_lambda_60f920ac.
+bool PoolOwner::GameScript_SaveSet_lambda_60f920ac(void* a_unused, void* a_entry, SaveStream* a_stream)
 {
 	bool ok = a_stream->Write(pool.FreeCount()) == 0;
 	if (ok)
-		BSTScatterTableBase_ForEachImpl_BGSGameScriptCombatEventHandler_3(&pool, static_cast<Entry*>(a_entry));
+		BSTScatterTableBase_ForEachImpl_lambda_60f920ac(&pool, static_cast<Entry*>(a_entry));
 	return ok;
 }
-}   // namespace ns_GameScript_SaveSet_BGSGameScriptCombatEventHandler
+}   // namespace ns_GameScript_SaveSet_lambda_60f920ac
 
 // @f4 0x1412fbef0
-namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptCombatEventHandler {
+namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler {
 namespace BSCRC32
 {
 void GenerateCRC(unsigned int& auiCRC, unsigned __int64 auiData, unsigned int auiSeed);
@@ -15168,10 +15168,10 @@ typedef BSTScatterTableKernel<ObjectSetTraits_t> ObjectSetKernel_t;
 // src: PC_PDB_2019 0x1412fbef0
 template bool ObjectSetKernel_t::SetAt<ObjectSetKernel_t::NoOpPreviousValueFunctor>(
     ObjectSetKernel_t::Entry* apTable, unsigned int auiHashValue, const ObjectSetKernel_t::Key& aKey, const ObjectSetKernel_t::Value& aValue, ObjectSetKernel_t::NoOpPreviousValueFunctor& arPreviousValueHandler);
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptCombatEventHandler
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler
 
 // @f4 0x1412fc3b0
-namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptCombatEventHandler_4 {
+namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler {
 struct RefObj {
     volatile long refCount;
 };
@@ -15194,9 +15194,9 @@ struct ScatterEntry {
 };
 
 struct ScatterTable;
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BGSGameScriptCombatEventHandler_4(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
-extern void BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_2(SmartPtr* dst, const SmartPtr* src);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_HitRegistrationList(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
+extern void BSTSmartPointer_operator_assign_GameScript_Internal_HitRegistrationList_BGSGameScriptCombatEventHandler(SmartPtr* dst, const SmartPtr* src);
 
 struct ScatterTable {
     uint32_t flagsOrReserved;
@@ -15220,17 +15220,17 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* k
             ScatterEntry* cur = entry;
             do {
                 if (cur->key == *key) {
-                    BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_2(&cur->value, value);
+                    BSTSmartPointer_operator_assign_GameScript_Internal_HitRegistrationList_BGSGameScriptCombatEventHandler(&cur->value, value);
                     result = true;
                     break;
                 }
                 cur = cur->next;
             } while (cur != sentinel);
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSGameScriptCombatEventHandler_4(this, entries);
+                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_HitRegistrationList(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&existingHash, entry->key, 0);
+                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
                         new (freeEntry) ScatterEntry(*key, *value, entry->next);
@@ -15250,10 +15250,10 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* k
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptCombatEventHandler_4
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler
 
 // @f4 0x1412fc550
-namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptCombatEventHandler_5 {
+namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_2 {
 struct RefObj {
     volatile long refCount;
 };
@@ -15276,90 +15276,8 @@ struct ScatterEntry {
 };
 
 struct ScatterTable;
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BGSGameScriptCombatEventHandler_5(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
-extern void BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_4(SmartPtr* dst, const SmartPtr* src);
-
-struct ScatterTable {
-    uint32_t flagsOrReserved;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFreeIndex;
-    ScatterEntry* sentinel;
-    bool BSTScatterTableKernel_SetAt_BGSGameScriptCombatEventHandler_5(ScatterEntry* entries, uint32_t hash, const uint64_t* key, const SmartPtr* value);
-};
-
-// src: PC_PDB_2019 0x1412fc3b0
-bool ScatterTable::BSTScatterTableKernel_SetAt_BGSGameScriptCombatEventHandler_5(ScatterEntry* entries, uint32_t hash, const uint64_t* key, const SmartPtr* value) {
-    bool result = false;
-    if (entries) {
-        ScatterEntry* entry = &entries[hash & (capacity - 1)];
-        if (!entry->next) {
-            new (entry) ScatterEntry(*key, *value, sentinel);
-            --freeCount;
-            result = true;
-        } else {
-            ScatterEntry* cur = entry;
-            do {
-                if (cur->key == *key) {
-                    BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_4(&cur->value, value);
-                    result = true;
-                    break;
-                }
-                cur = cur->next;
-            } while (cur != sentinel);
-            if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSGameScriptCombatEventHandler_5(this, entries);
-                if (freeEntry) {
-                    uint32_t existingHash;
-                    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&existingHash, entry->key, 0);
-                    ScatterEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        new (freeEntry) ScatterEntry(*key, *value, entry->next);
-                        entry->next = freeEntry;
-                    } else {
-                        while (home->next != entry) {
-                            home = home->next;
-                        }
-                        memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-                        home->next = freeEntry;
-                        new (entry) ScatterEntry(*key, *value, sentinel);
-                    }
-                    result = true;
-                }
-            }
-        }
-    }
-    return result;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptCombatEventHandler_5
-
-// @f4 0x1412fc6f0
-namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptCombatEventHandler_6 {
-struct RefObj {
-    volatile long refCount;
-};
-
-struct SmartPtr {
-    RefObj* ptr;
-    SmartPtr(const SmartPtr& other) : ptr(other.ptr) {
-        if (other.ptr) {
-            _InterlockedIncrement(&other.ptr->refCount);
-        }
-    }
-};
-
-struct ScatterEntry {
-    uint64_t key;
-    SmartPtr value;
-    ScatterEntry* next;
-    ScatterEntry(const uint64_t& newKey, const SmartPtr& newValue, ScatterEntry* nextEntry)
-        : key(newKey), value(newValue), next(nextEntry) {}
-};
-
-struct ScatterTable;
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BGSGameScriptCombatEventHandler_6(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_MagicEffectApplyRegistrationList(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 extern void BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_5(SmartPtr* dst, const SmartPtr* src);
 
 struct ScatterTable {
@@ -15368,11 +15286,11 @@ struct ScatterTable {
     uint32_t freeCount;
     uint32_t lastFreeIndex;
     ScatterEntry* sentinel;
-    bool BSTScatterTableKernel_SetAt_BGSGameScriptCombatEventHandler_6(ScatterEntry* entries, uint32_t hash, const uint64_t* key, const SmartPtr* value);
+    bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_2(ScatterEntry* entries, uint32_t hash, const uint64_t* key, const SmartPtr* value);
 };
 
 // src: PC_PDB_2019 0x1412fc3b0
-bool ScatterTable::BSTScatterTableKernel_SetAt_BGSGameScriptCombatEventHandler_6(ScatterEntry* entries, uint32_t hash, const uint64_t* key, const SmartPtr* value) {
+bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_2(ScatterEntry* entries, uint32_t hash, const uint64_t* key, const SmartPtr* value) {
     bool result = false;
     if (entries) {
         ScatterEntry* entry = &entries[hash & (capacity - 1)];
@@ -15391,10 +15309,10 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BGSGameScriptCombatEventHandler_6
                 cur = cur->next;
             } while (cur != sentinel);
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSGameScriptCombatEventHandler_6(this, entries);
+                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_MagicEffectApplyRegistrationList(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&existingHash, entry->key, 0);
+                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
                         new (freeEntry) ScatterEntry(*key, *value, entry->next);
@@ -15414,10 +15332,92 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BGSGameScriptCombatEventHandler_6
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptCombatEventHandler_6
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_2
+
+// @f4 0x1412fc6f0
+namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_3 {
+struct RefObj {
+    volatile long refCount;
+};
+
+struct SmartPtr {
+    RefObj* ptr;
+    SmartPtr(const SmartPtr& other) : ptr(other.ptr) {
+        if (other.ptr) {
+            _InterlockedIncrement(&other.ptr->refCount);
+        }
+    }
+};
+
+struct ScatterEntry {
+    uint64_t key;
+    SmartPtr value;
+    ScatterEntry* next;
+    ScatterEntry(const uint64_t& newKey, const SmartPtr& newValue, ScatterEntry* nextEntry)
+        : key(newKey), value(newValue), next(nextEntry) {}
+};
+
+struct ScatterTable;
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_RadiationDamageRegistrationList(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
+extern void BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_7(SmartPtr* dst, const SmartPtr* src);
+
+struct ScatterTable {
+    uint32_t flagsOrReserved;
+    uint32_t capacity;
+    uint32_t freeCount;
+    uint32_t lastFreeIndex;
+    ScatterEntry* sentinel;
+    bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_3(ScatterEntry* entries, uint32_t hash, const uint64_t* key, const SmartPtr* value);
+};
+
+// src: PC_PDB_2019 0x1412fc3b0
+bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_3(ScatterEntry* entries, uint32_t hash, const uint64_t* key, const SmartPtr* value) {
+    bool result = false;
+    if (entries) {
+        ScatterEntry* entry = &entries[hash & (capacity - 1)];
+        if (!entry->next) {
+            new (entry) ScatterEntry(*key, *value, sentinel);
+            --freeCount;
+            result = true;
+        } else {
+            ScatterEntry* cur = entry;
+            do {
+                if (cur->key == *key) {
+                    BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_7(&cur->value, value);
+                    result = true;
+                    break;
+                }
+                cur = cur->next;
+            } while (cur != sentinel);
+            if (!result) {
+                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_RadiationDamageRegistrationList(this, entries);
+                if (freeEntry) {
+                    uint32_t existingHash;
+                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
+                    ScatterEntry* home = &entries[existingHash & (capacity - 1)];
+                    if (entry == home) {
+                        new (freeEntry) ScatterEntry(*key, *value, entry->next);
+                        entry->next = freeEntry;
+                    } else {
+                        while (home->next != entry) {
+                            home = home->next;
+                        }
+                        memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
+                        home->next = freeEntry;
+                        new (entry) ScatterEntry(*key, *value, sentinel);
+                    }
+                    result = true;
+                }
+            }
+        }
+    }
+    return result;
+}
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_3
 
 // @f4 0x1412fc890
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSGameScriptCombatEventHandler {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler {
 struct ScatterTable {
     uint64_t state;
     uint64_t count;
@@ -15426,24 +15426,24 @@ struct ScatterTable {
     void* entries;
 };
 
-void BSTScatterTableBase_Rehash_BGSGameScriptCombatEventHandler(ScatterTable* table);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt_BGSGameScriptCombatEventHandler(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
+void BSTScatterTableBase_Rehash_Object_BSTSetKeyValuePolicy(ScatterTable* table);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BGSGameScriptCombatEventHandler(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BGSGameScriptCombatEventHandler(table, table->entries, keyHash, key, value, extra)) {
-        BSTScatterTableBase_Rehash_BGSGameScriptCombatEventHandler(table);
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler(table, table->entries, keyHash, key, value, extra)) {
+        BSTScatterTableBase_Rehash_Object_BSTSetKeyValuePolicy(table);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSGameScriptCombatEventHandler
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler
 
 // @f4 0x1412fc920
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSGameScriptCombatEventHandler_2 {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_2 {
 struct ScatterTable {
     uint64_t state;
     uint64_t count;
@@ -15452,24 +15452,24 @@ struct ScatterTable {
     void* entries;
 };
 
-void BSTScatterTableBase_Rehash_BGSGameScriptCombatEventHandler_2(ScatterTable* table);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt_BGSGameScriptCombatEventHandler_2(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
+void BSTScatterTableBase_Rehash_HitFilterSet(ScatterTable* table);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_2(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BGSGameScriptCombatEventHandler_2(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_2(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BGSGameScriptCombatEventHandler_2(table, table->entries, keyHash, key, value, extra)) {
-        BSTScatterTableBase_Rehash_BGSGameScriptCombatEventHandler_2(table);
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_2(table, table->entries, keyHash, key, value, extra)) {
+        BSTScatterTableBase_Rehash_HitFilterSet(table);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSGameScriptCombatEventHandler_2
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_2
 
 // @f4 0x1412fc9b0
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSGameScriptCombatEventHandler_3 {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_3 {
 struct ScatterTable {
     uint64_t state;
     uint64_t count;
@@ -15478,52 +15478,52 @@ struct ScatterTable {
     void* entries;
 };
 
-void BSTScatterTableBase_Rehash_BGSGameScriptCombatEventHandler_3(ScatterTable* table);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt_BGSGameScriptCombatEventHandler_3(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
+void BSTScatterTableBase_Rehash_MagicEffectApplyFilterSet(ScatterTable* table);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_3(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BGSGameScriptCombatEventHandler_3(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_3(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BGSGameScriptCombatEventHandler_3(table, table->entries, keyHash, key, value, extra)) {
-        BSTScatterTableBase_Rehash_BGSGameScriptCombatEventHandler_3(table);
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_3(table, table->entries, keyHash, key, value, extra)) {
+        BSTScatterTableBase_Rehash_MagicEffectApplyFilterSet(table);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSGameScriptCombatEventHandler_3
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_3
 
 // @f4 0x1412fca40
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSGameScriptCombatEventHandler_4 {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler {
 struct Table
 {
     char pad00[0x20];
     void* entries;              // 0x20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BGSGameScriptCombatEventHandler_4(Table* table, void* entries, uint32_t hash, const uint64_t* key, void* value, void* extra);
-void BSTScatterTableBase_Rehash_BGSGameScriptCombatEventHandler_4(Table* table);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler(Table* table, void* entries, uint32_t hash, const uint64_t* key, void* value, void* extra);
+void BSTScatterTableBase_Rehash_HitRegistrationList(Table* table);
 
 static inline uint32_t Hash(uint64_t key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, key, 0);
     return hash;
 }
 
-// Inserts the key, growing the table with BSTScatterTableBase_Rehash_BGSGameScriptCombatEventHandler_4 until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BGSGameScriptCombatEventHandler_4(Table* table, const uint64_t* key, void* value, void* extra)
+// Inserts the key, growing the table with BSTScatterTableBase_Rehash_HitRegistrationList until the insert succeeds.
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler(Table* table, const uint64_t* key, void* value, void* extra)
 {
     uint32_t hash = Hash(*key);
-    while (!BSTScatterTableKernel_SetAt_BGSGameScriptCombatEventHandler_4(table, table->entries, hash, key, value, extra))
-        BSTScatterTableBase_Rehash_BGSGameScriptCombatEventHandler_4(table);
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler(table, table->entries, hash, key, value, extra))
+        BSTScatterTableBase_Rehash_HitRegistrationList(table);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSGameScriptCombatEventHandler_4
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler
 
 // @f4 0x1412fcad0
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSGameScriptCombatEventHandler_5 {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_2 {
 struct ScatterTable {
     uint64_t state;
     uint64_t count;
@@ -15532,24 +15532,24 @@ struct ScatterTable {
     void* entries;
 };
 
-void BSTScatterTableBase_Rehash_BGSGameScriptCombatEventHandler_5(ScatterTable* table);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt_BGSGameScriptCombatEventHandler_5(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
+void BSTScatterTableBase_Rehash_MagicEffectApplyRegistrationList(ScatterTable* table);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_2(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BGSGameScriptCombatEventHandler_5(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_2(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BGSGameScriptCombatEventHandler_5(table, table->entries, keyHash, key, value, extra)) {
-        BSTScatterTableBase_Rehash_BGSGameScriptCombatEventHandler_5(table);
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_2(table, table->entries, keyHash, key, value, extra)) {
+        BSTScatterTableBase_Rehash_MagicEffectApplyRegistrationList(table);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSGameScriptCombatEventHandler_5
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_2
 
 // @f4 0x1412fcb60
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSGameScriptCombatEventHandler_6 {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_3 {
 struct ScatterTable {
     uint64_t state;
     uint64_t count;
@@ -15558,33 +15558,33 @@ struct ScatterTable {
     void* entries;
 };
 
-void BSTScatterTableBase_Rehash_BGSGameScriptCombatEventHandler_6(ScatterTable* table);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt_BGSGameScriptCombatEventHandler_6(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
+void BSTScatterTableBase_Rehash_RadiationDamageRegistrationList(ScatterTable* table);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_3(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BGSGameScriptCombatEventHandler_6(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_3(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BGSGameScriptCombatEventHandler_6(table, table->entries, keyHash, key, value, extra)) {
-        BSTScatterTableBase_Rehash_BGSGameScriptCombatEventHandler_6(table);
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_3(table, table->entries, keyHash, key, value, extra)) {
+        BSTScatterTableBase_Rehash_RadiationDamageRegistrationList(table);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSGameScriptCombatEventHandler_6
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_3
 
 // @f4 0x1412fd2e0
-namespace ns_std_Func_class_Do_alloc_lambda_898abd29_BSTThreadScrapSTLAllocator_void {
+namespace ns_std_Func_class_Do_alloc_RadiationDamageRegistrationList {
 // vtable of the _Func_impl for this lambda
-extern const void* const std_Func_impl_vftable_65;
+extern const void* const std_Func_impl_vftable_RadiationDamageRegistrationList;
 
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 
 void MemoryManager_UpdateInitState(void* pool, int* initState);
 void* MemoryManager_GetThreadScrapHeap(void* pool);
-void* ScrapHeap_Allocate_u_int64_u_int64(void* scrapHeap, size_t size, size_t alignment);
+void* ScrapHeap_Allocate(void* scrapHeap, size_t size, size_t alignment);
 
 // The thread scrap-heap STL allocator the function object is built with.
 struct ThreadScrapSTLAllocator {
@@ -15594,7 +15594,7 @@ struct ThreadScrapSTLAllocator {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        return ScrapHeap_Allocate_u_int64_u_int64(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
+        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
     }
     volatile uint32_t unused;
 };
@@ -15613,7 +15613,7 @@ struct ScriptArrayCallbackLambda3 {
 // The stored function object for this lambda: the vtable followed by a copy of the lambda.
 struct ScriptArrayCallbackImpl_898abd29 {
     explicit ScriptArrayCallbackImpl_898abd29(const ScriptArrayCallbackLambda3& lambda)
-        : vtable(&std_Func_impl_vftable_65), callee(lambda) {}
+        : vtable(&std_Func_impl_vftable_RadiationDamageRegistrationList), callee(lambda) {}
     const void* vtable;
     ScriptArrayCallbackLambda3 callee;
     ThreadScrapAllocatorCopy allocator;
@@ -15634,19 +15634,19 @@ void ThreadScrapFunction_898abd29_ResetAlloc(ScriptArrayCallbackFunction* functi
     void* block = allocator.allocate(sizeof(ScriptArrayCallbackImpl_898abd29));
     function->impl = new (block) ScriptArrayCallbackImpl_898abd29(*lambda);
 }
-}   // namespace ns_std_Func_class_Do_alloc_lambda_898abd29_BSTThreadScrapSTLAllocator_void
+}   // namespace ns_std_Func_class_Do_alloc_RadiationDamageRegistrationList
 
 // @f4 0x1412fd510
-namespace ns_std_Func_class_Reset_alloc_lambda_39ffcfa6_BSTThreadScrapSTLAllocator_void {
+namespace ns_std_Func_class_Reset_alloc_lambda_39ffcfa6 {
 // vtable of the _Func_impl for this lambda
-extern const void* const std_Func_impl_vftable_62;
+extern const void* const std_Func_impl_vftable_lambda_39ffcfa6;
 
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 
 void MemoryManager_UpdateInitState(void* pool, int* initState);
 void* MemoryManager_GetThreadScrapHeap(void* pool);
-void* ScrapHeap_Allocate_u_int64_u_int64(void* scrapHeap, size_t size, size_t alignment);
+void* ScrapHeap_Allocate(void* scrapHeap, size_t size, size_t alignment);
 
 // The thread scrap-heap STL allocator the function object is built with.
 struct ThreadScrapSTLAllocator {
@@ -15656,7 +15656,7 @@ struct ThreadScrapSTLAllocator {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        return ScrapHeap_Allocate_u_int64_u_int64(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
+        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
     }
     volatile uint32_t unused;
 };
@@ -15675,7 +15675,7 @@ struct ScriptArrayCallbackLambda3 {
 // The stored function object for this lambda: the vtable followed by a copy of the lambda.
 struct ScriptArrayCallbackImpl_39ffcfa6 {
     explicit ScriptArrayCallbackImpl_39ffcfa6(const ScriptArrayCallbackLambda3& lambda)
-        : vtable(&std_Func_impl_vftable_62), callee(lambda) {}
+        : vtable(&std_Func_impl_vftable_lambda_39ffcfa6), callee(lambda) {}
     const void* vtable;
     ScriptArrayCallbackLambda3 callee;
     ThreadScrapAllocatorCopy allocator;
@@ -15696,19 +15696,19 @@ void ThreadScrapFunction_39ffcfa6_ResetAlloc(ScriptArrayCallbackFunction* functi
     void* block = allocator.allocate(sizeof(ScriptArrayCallbackImpl_39ffcfa6));
     function->impl = new (block) ScriptArrayCallbackImpl_39ffcfa6(*lambda);
 }
-}   // namespace ns_std_Func_class_Reset_alloc_lambda_39ffcfa6_BSTThreadScrapSTLAllocator_void
+}   // namespace ns_std_Func_class_Reset_alloc_lambda_39ffcfa6
 
 // @f4 0x1412fd670
-namespace ns_std_Func_class_Reset_alloc_lambda_898abd29_BSTThreadScrapSTLAllocator_void {
+namespace ns_std_Func_class_Reset_alloc_RadiationDamageRegistrationList {
 // vtable of the _Func_impl for this lambda
-extern const void* const std_Func_impl_vftable_65;
+extern const void* const std_Func_impl_vftable_RadiationDamageRegistrationList;
 
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 
 void MemoryManager_UpdateInitState(void* pool, int* initState);
 void* MemoryManager_GetThreadScrapHeap(void* pool);
-void* ScrapHeap_Allocate_u_int64_u_int64(void* scrapHeap, size_t size, size_t alignment);
+void* ScrapHeap_Allocate(void* scrapHeap, size_t size, size_t alignment);
 
 // The thread scrap-heap STL allocator the function object is built with.
 struct ThreadScrapSTLAllocator {
@@ -15718,7 +15718,7 @@ struct ThreadScrapSTLAllocator {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        return ScrapHeap_Allocate_u_int64_u_int64(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
+        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
     }
     volatile uint32_t unused;
 };
@@ -15737,7 +15737,7 @@ struct ScriptArrayCallbackLambda3 {
 // The stored function object for this lambda: the vtable followed by a copy of the lambda.
 struct ScriptArrayCallbackImpl_898abd29 {
     explicit ScriptArrayCallbackImpl_898abd29(const ScriptArrayCallbackLambda3& lambda)
-        : vtable(&std_Func_impl_vftable_65), callee(lambda) {}
+        : vtable(&std_Func_impl_vftable_RadiationDamageRegistrationList), callee(lambda) {}
     const void* vtable;
     ScriptArrayCallbackLambda3 callee;
     ThreadScrapAllocatorCopy allocator;
@@ -15758,7 +15758,7 @@ void ThreadScrapFunction_898abd29_ResetAlloc(ScriptArrayCallbackFunction* functi
     void* block = allocator.allocate(sizeof(ScriptArrayCallbackImpl_898abd29));
     function->impl = new (block) ScriptArrayCallbackImpl_898abd29(*lambda);
 }
-}   // namespace ns_std_Func_class_Reset_alloc_lambda_898abd29_BSTThreadScrapSTLAllocator_void
+}   // namespace ns_std_Func_class_Reset_alloc_RadiationDamageRegistrationList
 
 // @f4 0x1412fda10
 namespace ns_BSTArray_GameScript_HitFilter_BSTArrayHeapAllocator_ctor {
@@ -15799,7 +15799,7 @@ void* BSTArray_GameScript_MagicEffectApplyFilter_BSTArrayHeapAllocator_ctor(void
 }   // namespace ns_BSTArray_GameScript_MagicEffectApplyFilter_BSTArrayHeapAllocator_ctor
 
 // @f4 0x1412fde60
-namespace ns_BSTScatterTableDefaultKVStorage_ctor_BGSGameScriptCombatEventHandler {
+namespace ns_BSTScatterTableDefaultKVStorage_ctor_HitFilterSet {
 extern "C" void BSScript_Object_IncRef(void* ptr);
 
 struct RefCounted {
@@ -15811,7 +15811,7 @@ struct Result {
     RefCounted* ptr8;
 };
 
-extern "C" Result* BSTScatterTableDefaultKVStorage_ctor_BGSGameScriptCombatEventHandler(Result* self, void** src, RefCounted** src2)
+extern "C" Result* BSTScatterTableDefaultKVStorage_ctor_HitFilterSet(Result* self, void** src, RefCounted** src2)
 {
     void* v = *src;
     self->ptr0 = v;
@@ -15827,10 +15827,10 @@ extern "C" Result* BSTScatterTableDefaultKVStorage_ctor_BGSGameScriptCombatEvent
     }
     return self;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_BGSGameScriptCombatEventHandler
+}   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_HitFilterSet
 
 // @f4 0x1412fdeb0
-namespace ns_BSTScatterTableDefaultKVStorage_ctor_BGSGameScriptCombatEventHandler_2 {
+namespace ns_BSTScatterTableDefaultKVStorage_ctor_MagicEffectApplyFilterSet {
 extern "C" void BSScript_Object_IncRef(void* ptr);
 
 struct RefCounted {
@@ -15842,7 +15842,7 @@ struct Result {
     RefCounted* ptr8;
 };
 
-extern "C" Result* BSTScatterTableDefaultKVStorage_ctor_BGSGameScriptCombatEventHandler_2(Result* self, void** src, RefCounted** src2)
+extern "C" Result* BSTScatterTableDefaultKVStorage_ctor_MagicEffectApplyFilterSet(Result* self, void** src, RefCounted** src2)
 {
     void* v = *src;
     self->ptr0 = v;
@@ -15858,18 +15858,18 @@ extern "C" Result* BSTScatterTableDefaultKVStorage_ctor_BGSGameScriptCombatEvent
     }
     return self;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_BGSGameScriptCombatEventHandler_2
+}   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_MagicEffectApplyFilterSet
 
 // @f4 0x1412fdf60
-namespace ns_BSTScatterTableEntry_ctor_BGSGameScriptCombatEventHandler {
+namespace ns_BSTScatterTableEntry_ctor_Object_BSTSetKeyValuePolicy {
 extern "C" void BSScript_Object_IncRef(void* self);
 
-struct BSTScatterTableEntry_ctor_BGSGameScriptCombatEventHandler_Result {
+struct BSTScatterTableEntry_ctor_Object_BSTSetKeyValuePolicy_Result {
     void* unk00;
     void* unk08;
 };
 
-extern "C" BSTScatterTableEntry_ctor_BGSGameScriptCombatEventHandler_Result* BSTScatterTableEntry_ctor_BGSGameScriptCombatEventHandler(BSTScatterTableEntry_ctor_BGSGameScriptCombatEventHandler_Result* self, void* param_rdx, void** param_r8)
+extern "C" BSTScatterTableEntry_ctor_Object_BSTSetKeyValuePolicy_Result* BSTScatterTableEntry_ctor_Object_BSTSetKeyValuePolicy(BSTScatterTableEntry_ctor_Object_BSTSetKeyValuePolicy_Result* self, void* param_rdx, void** param_r8)
 {
     void* value = *param_r8;
     self->unk00 = value;
@@ -15881,14 +15881,14 @@ extern "C" BSTScatterTableEntry_ctor_BGSGameScriptCombatEventHandler_Result* BST
     }
     return self;
 }
-}   // namespace ns_BSTScatterTableEntry_ctor_BGSGameScriptCombatEventHandler
+}   // namespace ns_BSTScatterTableEntry_ctor_Object_BSTSetKeyValuePolicy
 
 // @f4 0x1412fdfb0
-namespace ns_BSTScatterTableEntry_ctor_BGSGameScriptCombatEventHandler_2 {
+namespace ns_BSTScatterTableEntry_ctor_HitFilterSet {
 void BSScript_Object_IncRef(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* BSTScatterTableEntry_ctor_BGSGameScriptCombatEventHandler_2(char* arg0, char* arg1, char* arg2, char* arg3)
+char* BSTScatterTableEntry_ctor_HitFilterSet(char* arg0, char* arg1, char* arg2, char* arg3)
 {
     char* value1 = *reinterpret_cast<char**>(arg2);
     *reinterpret_cast<char**>(arg0) = value1;
@@ -15905,14 +15905,14 @@ char* BSTScatterTableEntry_ctor_BGSGameScriptCombatEventHandler_2(char* arg0, ch
     *reinterpret_cast<char**>((arg0 + 0x10)) = arg1;
     return arg0;
 }
-}   // namespace ns_BSTScatterTableEntry_ctor_BGSGameScriptCombatEventHandler_2
+}   // namespace ns_BSTScatterTableEntry_ctor_HitFilterSet
 
 // @f4 0x1412fe010
-namespace ns_BSTScatterTableEntry_ctor_BGSGameScriptCombatEventHandler_3 {
+namespace ns_BSTScatterTableEntry_ctor_MagicEffectApplyFilterSet {
 void BSScript_Object_IncRef(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* BSTScatterTableEntry_ctor_BGSGameScriptCombatEventHandler_3(char* arg0, char* arg1, char* arg2, char* arg3)
+char* BSTScatterTableEntry_ctor_MagicEffectApplyFilterSet(char* arg0, char* arg1, char* arg2, char* arg3)
 {
     char* value1 = *reinterpret_cast<char**>(arg2);
     *reinterpret_cast<char**>(arg0) = value1;
@@ -15929,7 +15929,7 @@ char* BSTScatterTableEntry_ctor_BGSGameScriptCombatEventHandler_3(char* arg0, ch
     *reinterpret_cast<char**>((arg0 + 0x10)) = arg1;
     return arg0;
 }
-}   // namespace ns_BSTScatterTableEntry_ctor_BGSGameScriptCombatEventHandler_3
+}   // namespace ns_BSTScatterTableEntry_ctor_MagicEffectApplyFilterSet
 
 // @f4 0x1412fe230
 namespace ns_BSTSetKeyValuePolicy_ctor {
@@ -15953,7 +15953,7 @@ namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_06ae5809_ctor {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_06ae5809_vftable;
 
 void BSScript_ICachedErrorMessage_ctor(void* object);
-void BSFixedString_ctor_void(void* object);
+void BSFixedString_ctor(void* object);
 
 struct CachedErrorMessageImpl {
     void* vtable;
@@ -15966,7 +15966,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_06ae5809_ctor(CachedErrorM
     BSScript_ICachedErrorMessage_ctor(object);
     object->lambda = lambda;
     object->vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_06ae5809_vftable;
-    BSFixedString_ctor_void(&object->cachedMessage);
+    BSFixedString_ctor(&object->cachedMessage);
     return object;
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_06ae5809_ctor
@@ -15976,7 +15976,7 @@ namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_12ff1bd3_ctor {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_12ff1bd3_vftable;
 
 void BSScript_ICachedErrorMessage_ctor(void* object);
-void BSFixedString_ctor_void(void* object);
+void BSFixedString_ctor(void* object);
 
 struct CachedErrorMessageImpl {
     void* vtable;
@@ -15989,7 +15989,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_12ff1bd3_ctor(CachedErrorM
     BSScript_ICachedErrorMessage_ctor(object);
     object->lambda = lambda;
     object->vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_12ff1bd3_vftable;
-    BSFixedString_ctor_void(&object->cachedMessage);
+    BSFixedString_ctor(&object->cachedMessage);
     return object;
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_12ff1bd3_ctor
@@ -15999,7 +15999,7 @@ namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_466dd68b_ctor {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_466dd68b_vftable;
 
 void BSScript_ICachedErrorMessage_ctor(void* object);
-void BSFixedString_ctor_void(void* object);
+void BSFixedString_ctor(void* object);
 
 struct CachedErrorMessageImpl {
     void* vtable;
@@ -16012,7 +16012,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_466dd68b_ctor(CachedErrorM
     BSScript_ICachedErrorMessage_ctor(object);
     object->lambda = lambda;
     object->vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_466dd68b_vftable;
-    BSFixedString_ctor_void(&object->cachedMessage);
+    BSFixedString_ctor(&object->cachedMessage);
     return object;
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_466dd68b_ctor
@@ -16022,7 +16022,7 @@ namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_58947988_ctor {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_58947988_vftable;
 
 void BSScript_ICachedErrorMessage_ctor(void* object);
-void BSFixedString_ctor_void(void* object);
+void BSFixedString_ctor(void* object);
 
 struct CachedErrorMessageImpl {
     void* vtable;
@@ -16035,7 +16035,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_58947988_ctor(CachedErrorM
     BSScript_ICachedErrorMessage_ctor(object);
     object->lambda = lambda;
     object->vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_58947988_vftable;
-    BSFixedString_ctor_void(&object->cachedMessage);
+    BSFixedString_ctor(&object->cachedMessage);
     return object;
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_58947988_ctor
@@ -16045,7 +16045,7 @@ namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_5f801f6d_ctor {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_5f801f6d_vftable;
 
 void BSScript_ICachedErrorMessage_ctor(void* object);
-void BSFixedString_ctor_void(void* object);
+void BSFixedString_ctor(void* object);
 
 struct CachedErrorMessageImpl {
     void* vtable;
@@ -16058,7 +16058,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_5f801f6d_ctor(CachedErrorM
     BSScript_ICachedErrorMessage_ctor(object);
     object->lambda = lambda;
     object->vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_5f801f6d_vftable;
-    BSFixedString_ctor_void(&object->cachedMessage);
+    BSFixedString_ctor(&object->cachedMessage);
     return object;
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_5f801f6d_ctor
@@ -16194,7 +16194,7 @@ void GameScript_Anonymous_namespace_MagicEffectApplyFilterArray::BSTArray_GameSc
 }   // namespace ns_BSTArray_GameScript_MagicEffectApplyFilter_BSTArrayHeapAllocator_dtor
 
 // @f4 0x1412feeb0
-namespace ns_BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptCombatEventHandler {
+namespace ns_BSTScatterTableDefaultKVStorage_dtor_HitFilterSet {
 extern "C" void GameScript_HitFilterSet_scalar_deleting_dtor(void* self, int flag);
 extern "C" int BSScript_Object_DecRef(void* self);
 extern "C" void BSScript_Object_dtor(void* self);
@@ -16203,12 +16203,12 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptCombatEventHandler_Struct {
+struct BSTScatterTableDefaultKVStorage_dtor_HitFilterSet_Struct {
     void* unk00;
     void* unk08;
 };
 
-extern "C" void BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptCombatEventHandler(BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptCombatEventHandler_Struct* self)
+extern "C" void BSTScatterTableDefaultKVStorage_dtor_HitFilterSet(BSTScatterTableDefaultKVStorage_dtor_HitFilterSet_Struct* self)
 {
     void* ref = self->unk08;
     if (ref != nullptr) {
@@ -16227,10 +16227,10 @@ extern "C" void BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptCombatEventHan
         }
     }
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptCombatEventHandler
+}   // namespace ns_BSTScatterTableDefaultKVStorage_dtor_HitFilterSet
 
 // @f4 0x1412fef30
-namespace ns_BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptCombatEventHandler_2 {
+namespace ns_BSTScatterTableDefaultKVStorage_dtor_MagicEffectApplyFilterSet {
 extern "C" void GameScript_MagicEffectApplyFilterSet_scalar_deleting_dtor(void* self, int flag);
 extern "C" int BSScript_Object_DecRef(void* self);
 extern "C" void BSScript_Object_dtor(void* self);
@@ -16239,12 +16239,12 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptCombatEventHandler_Struct {
+struct BSTScatterTableDefaultKVStorage_dtor_HitFilterSet_Struct {
     void* unk00;
     void* unk08;
 };
 
-extern "C" void BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptCombatEventHandler_2(BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptCombatEventHandler_Struct* self)
+extern "C" void BSTScatterTableDefaultKVStorage_dtor_MagicEffectApplyFilterSet(BSTScatterTableDefaultKVStorage_dtor_HitFilterSet_Struct* self)
 {
     void* ref = self->unk08;
     if (ref != nullptr) {
@@ -16263,40 +16263,40 @@ extern "C" void BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptCombatEventHan
         }
     }
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptCombatEventHandler_2
+}   // namespace ns_BSTScatterTableDefaultKVStorage_dtor_MagicEffectApplyFilterSet
 
 // @f4 0x1412fefb0
-namespace ns_BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptCombatEventHandler_3 {
+namespace ns_BSTScatterTableDefaultKVStorage_dtor_HitRegistrationList {
 extern int MemoryManager_Instance_uiinitFence; extern char MemoryManager_Instance_cbuffer[];
 void MemoryManager_UpdateInitState(void* pool, int* state);
-void BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler_2(void* p, void (*fn)(), bool flag); void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_2();
+void BSTScatterTableBase_KillTable_HitFilterSet(void* p, void (*fn)(), bool flag); void BSTScatterTableKernel_NoOpFunctor_HitFilterSet();
 struct SharedBlock { volatile long refCount; uint32_t pad; uint64_t pad2; char data[1]; };
 struct SharedHolder { void* owner; SharedBlock* block; void Release(); };
-void SharedHolder::Release() { SharedBlock* b = block; if (b && _InterlockedDecrement(&b->refCount) == 0) { BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler_2(b->data, &BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_2, true); if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence); ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(b, false); } }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptCombatEventHandler_3
+void SharedHolder::Release() { SharedBlock* b = block; if (b && _InterlockedDecrement(&b->refCount) == 0) { BSTScatterTableBase_KillTable_HitFilterSet(b->data, &BSTScatterTableKernel_NoOpFunctor_HitFilterSet, true); if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence); ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(b, false); } }
+}   // namespace ns_BSTScatterTableDefaultKVStorage_dtor_HitRegistrationList
 
 // @f4 0x1412ff010
-namespace ns_BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptCombatEventHandler_4 {
+namespace ns_BSTScatterTableDefaultKVStorage_dtor_MagicEffectApplyRegistrationList {
 extern int MemoryManager_Instance_uiinitFence; extern char MemoryManager_Instance_cbuffer[];
 void MemoryManager_UpdateInitState(void* pool, int* state);
-void BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler_3(void* p, void (*fn)(), bool flag); void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_3();
+void BSTScatterTableBase_KillTable_MagicEffectApplyFilterSet(void* p, void (*fn)(), bool flag); void BSTScatterTableKernel_NoOpFunctor_MagicEffectApplyFilterSet();
 struct SharedBlock { volatile long refCount; uint32_t pad; uint64_t pad2; char data[1]; };
 struct SharedHolder { void* owner; SharedBlock* block; void Release(); };
-void SharedHolder::Release() { SharedBlock* b = block; if (b && _InterlockedDecrement(&b->refCount) == 0) { BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler_3(b->data, &BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_3, true); if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence); ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(b, false); } }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptCombatEventHandler_4
+void SharedHolder::Release() { SharedBlock* b = block; if (b && _InterlockedDecrement(&b->refCount) == 0) { BSTScatterTableBase_KillTable_MagicEffectApplyFilterSet(b->data, &BSTScatterTableKernel_NoOpFunctor_MagicEffectApplyFilterSet, true); if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence); ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(b, false); } }
+}   // namespace ns_BSTScatterTableDefaultKVStorage_dtor_MagicEffectApplyRegistrationList
 
 // @f4 0x1412ff070
-namespace ns_BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptCombatEventHandler_5 {
+namespace ns_BSTScatterTableDefaultKVStorage_dtor_RadiationDamageRegistrationList {
 extern int MemoryManager_Instance_uiinitFence; extern char MemoryManager_Instance_cbuffer[];
 void MemoryManager_UpdateInitState(void* pool, int* state);
-void BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler(void* p, void (*fn)(), bool flag); void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler();
+void BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(void* p, void (*fn)(), bool flag); void BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy();
 struct SharedBlock { volatile long refCount; uint32_t pad; uint64_t pad2; char data[1]; };
 struct SharedHolder { void* owner; SharedBlock* block; void Release(); };
-void SharedHolder::Release() { SharedBlock* b = block; if (b && _InterlockedDecrement(&b->refCount) == 0) { BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler(b->data, &BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler, true); if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence); ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(b, false); } }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptCombatEventHandler_5
+void SharedHolder::Release() { SharedBlock* b = block; if (b && _InterlockedDecrement(&b->refCount) == 0) { BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(b->data, &BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy, true); if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence); ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(b, false); } }
+}   // namespace ns_BSTScatterTableDefaultKVStorage_dtor_RadiationDamageRegistrationList
 
 // @f4 0x1412ff0d0
-namespace ns_BSTScatterTableEntry_dtor_BGSGameScriptCombatEventHandler {
+namespace ns_BSTScatterTableEntry_dtor_Object_BSTSetKeyValuePolicy {
 uint32_t BSScript_Object_DecRef(char*);
 void BSScript_Object_dtor(char*);
 void MemoryManager_UpdateInitState(char*, uint32_t*);
@@ -16305,7 +16305,7 @@ extern char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTScatterTableEntry_dtor_BGSGameScriptCombatEventHandler(char* arg0)
+void BSTScatterTableEntry_dtor_Object_BSTSetKeyValuePolicy(char* arg0)
 {
     char* value1 = *reinterpret_cast<char**>(arg0);
     *reinterpret_cast<char**>((arg0 + 0x8)) = 0;
@@ -16322,10 +16322,10 @@ void BSTScatterTableEntry_dtor_BGSGameScriptCombatEventHandler(char* arg0)
         return;
     }
 }
-}   // namespace ns_BSTScatterTableEntry_dtor_BGSGameScriptCombatEventHandler
+}   // namespace ns_BSTScatterTableEntry_dtor_Object_BSTSetKeyValuePolicy
 
 // @f4 0x1412ff160
-namespace ns_BSTScatterTableEntry_dtor_BGSGameScriptCombatEventHandler_2 {
+namespace ns_BSTScatterTableEntry_dtor_HitRegistrationList {
 // Releases a reference to a shared hash map block and frees it when the last reference goes away.
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -16336,8 +16336,8 @@ struct SharedMap;
 
 typedef void (*SharedMapVisitor)(void* entry, void* value);
 
-void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_2(void* entry, void* value);
-void BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler_2(SharedMap* map, SharedMapVisitor visitor, bool freeEntries);
+void BSTScatterTableKernel_NoOpFunctor_HitFilterSet(void* entry, void* value);
+void BSTScatterTableBase_KillTable_HitFilterSet(SharedMap* map, SharedMapVisitor visitor, bool freeEntries);
 
 struct SharedMap {
     uint64_t unk00;
@@ -16356,22 +16356,22 @@ struct SharedMapHandle {
     uint64_t cursor;
 };
 
-void BSTScatterTableEntry_dtor_BGSGameScriptCombatEventHandler_2(SharedMapHandle* handle)
+void BSTScatterTableEntry_dtor_HitRegistrationList(SharedMapHandle* handle)
 {
     SharedMapBlock* block = handle->block;
     handle->cursor = 0;
     if (block && _InterlockedDecrement(&block->refCount) == 0) {
-        BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler_2(&block->map, BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_2, true);
+        BSTScatterTableBase_KillTable_HitFilterSet(&block->map, BSTScatterTableKernel_NoOpFunctor_HitFilterSet, true);
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(block, false);
     }
 }
-}   // namespace ns_BSTScatterTableEntry_dtor_BGSGameScriptCombatEventHandler_2
+}   // namespace ns_BSTScatterTableEntry_dtor_HitRegistrationList
 
 // @f4 0x1412ff1d0
-namespace ns_BSTScatterTableEntry_dtor_BGSGameScriptCombatEventHandler_3 {
+namespace ns_BSTScatterTableEntry_dtor_MagicEffectApplyRegistrationList {
 // Releases a reference to a shared hash map block and frees it when the last reference goes away.
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -16382,8 +16382,8 @@ struct SharedMap;
 
 typedef void (*SharedMapVisitor)(void* entry, void* value);
 
-void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_3(void* entry, void* value);
-void BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler_3(SharedMap* map, SharedMapVisitor visitor, bool freeEntries);
+void BSTScatterTableKernel_NoOpFunctor_MagicEffectApplyFilterSet(void* entry, void* value);
+void BSTScatterTableBase_KillTable_MagicEffectApplyFilterSet(SharedMap* map, SharedMapVisitor visitor, bool freeEntries);
 
 struct SharedMap {
     uint64_t unk00;
@@ -16402,22 +16402,22 @@ struct SharedMapHandle {
     uint64_t cursor;
 };
 
-void BSTScatterTableEntry_dtor_BGSGameScriptCombatEventHandler_3(SharedMapHandle* handle)
+void BSTScatterTableEntry_dtor_MagicEffectApplyRegistrationList(SharedMapHandle* handle)
 {
     SharedMapBlock* block = handle->block;
     handle->cursor = 0;
     if (block && _InterlockedDecrement(&block->refCount) == 0) {
-        BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler_3(&block->map, BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_3, true);
+        BSTScatterTableBase_KillTable_MagicEffectApplyFilterSet(&block->map, BSTScatterTableKernel_NoOpFunctor_MagicEffectApplyFilterSet, true);
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(block, false);
     }
 }
-}   // namespace ns_BSTScatterTableEntry_dtor_BGSGameScriptCombatEventHandler_3
+}   // namespace ns_BSTScatterTableEntry_dtor_MagicEffectApplyRegistrationList
 
 // @f4 0x1412ff240
-namespace ns_BSTScatterTableEntry_dtor_BGSGameScriptCombatEventHandler_4 {
+namespace ns_BSTScatterTableEntry_dtor_RadiationDamageRegistrationList {
 // Releases a reference to a shared hash map block and frees it when the last reference goes away.
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -16428,8 +16428,8 @@ struct SharedMap;
 
 typedef void (*SharedMapVisitor)(void* entry, void* value);
 
-void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler(void* entry, void* value);
-void BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler(SharedMap* map, SharedMapVisitor visitor, bool freeEntries);
+void BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy(void* entry, void* value);
+void BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(SharedMap* map, SharedMapVisitor visitor, bool freeEntries);
 
 struct SharedMap {
     uint64_t unk00;
@@ -16448,22 +16448,22 @@ struct SharedMapHandle {
     uint64_t cursor;
 };
 
-void BSTScatterTableEntry_dtor_BGSGameScriptCombatEventHandler_4(SharedMapHandle* handle)
+void BSTScatterTableEntry_dtor_RadiationDamageRegistrationList(SharedMapHandle* handle)
 {
     SharedMapBlock* block = handle->block;
     handle->cursor = 0;
     if (block && _InterlockedDecrement(&block->refCount) == 0) {
-        BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler(&block->map, BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler, true);
+        BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(&block->map, BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy, true);
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(block, false);
     }
 }
-}   // namespace ns_BSTScatterTableEntry_dtor_BGSGameScriptCombatEventHandler_4
+}   // namespace ns_BSTScatterTableEntry_dtor_RadiationDamageRegistrationList
 
 // @f4 0x1412ff3b0
-namespace ns_BSTSetKeyValuePolicy_dtor_BGSGameScriptCombatEventHandler {
+namespace ns_BSTSetKeyValuePolicy_dtor_BSTSmartPointer {
 extern "C" int BSScript_Object_DecRef(void* self);
 extern "C" void BSScript_Object_dtor(void* self);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
@@ -16476,7 +16476,7 @@ struct GameScript_CleanupListFunctor_dtor_Struct
     void* unk00;
 };
 
-extern "C" void BSTSetKeyValuePolicy_dtor_BGSGameScriptCombatEventHandler(GameScript_CleanupListFunctor_dtor_Struct* self)
+extern "C" void BSTSetKeyValuePolicy_dtor_BSTSmartPointer(GameScript_CleanupListFunctor_dtor_Struct* self)
 {
     void* ptr = self->unk00;
     if (ptr == nullptr) {
@@ -16491,10 +16491,10 @@ extern "C" void BSTSetKeyValuePolicy_dtor_BGSGameScriptCombatEventHandler(GameSc
     }
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, false);
 }
-}   // namespace ns_BSTSetKeyValuePolicy_dtor_BGSGameScriptCombatEventHandler
+}   // namespace ns_BSTSetKeyValuePolicy_dtor_BSTSmartPointer
 
 // @f4 0x1412ff460
-namespace ns_BSTSmartPointer_dtor_BGSGameScriptCombatEventHandler {
+namespace ns_BSTSmartPointer_dtor_HitRegistrationList {
 struct MemoryManager;
 
 struct RefCounted
@@ -16510,31 +16510,31 @@ struct Reference
 };
 
 extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_2_address[];
+extern unsigned char BSTScatterTableKernel_NoOpFunctor_HitFilterSet_address[];
 extern MemoryManager MemoryManager_Instance_cbuffer;
 
 extern "C" long _InterlockedDecrement(long* addend);
 
-void BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler_2(uint8_t* object, unsigned char* info, bool flag);
+void BSTScatterTableBase_KillTable_HitFilterSet(uint8_t* object, unsigned char* info, bool flag);
 void MemoryManager_UpdateInitState(MemoryManager* pool, int* state);
 void MemoryManager_Deallocate(MemoryManager* pool, void* object, int flags);
 
-void BSTSmartPointer_dtor_BGSGameScriptCombatEventHandler(Reference* reference)
+void BSTSmartPointer_dtor_HitRegistrationList(Reference* reference)
 {
     RefCounted* object = reference->object;
     if (object == NULL)
         return;
     if (_InterlockedDecrement(&object->refCount) != 0)
         return;
-    BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler_2(&object->unknown010, BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_2_address, true);
+    BSTScatterTableBase_KillTable_HitFilterSet(&object->unknown010, BSTScatterTableKernel_NoOpFunctor_HitFilterSet_address, true);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
 }
-}   // namespace ns_BSTSmartPointer_dtor_BGSGameScriptCombatEventHandler
+}   // namespace ns_BSTSmartPointer_dtor_HitRegistrationList
 
 // @f4 0x1412ff4e0
-namespace ns_BSTSmartPointer_dtor_BGSGameScriptCombatEventHandler_2 {
+namespace ns_BSTSmartPointer_dtor_MagicEffectApplyRegistrationList {
 struct MemoryManager;
 
 struct RefCounted
@@ -16550,31 +16550,31 @@ struct Reference
 };
 
 extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_3_address[];
+extern unsigned char BSTScatterTableKernel_NoOpFunctor_MagicEffectApplyFilterSet_address[];
 extern MemoryManager MemoryManager_Instance_cbuffer;
 
 extern "C" long _InterlockedDecrement(long* addend);
 
-void BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler_3(uint8_t* object, unsigned char* info, bool flag);
+void BSTScatterTableBase_KillTable_MagicEffectApplyFilterSet(uint8_t* object, unsigned char* info, bool flag);
 void MemoryManager_UpdateInitState(MemoryManager* pool, int* state);
 void MemoryManager_Deallocate(MemoryManager* pool, void* object, int flags);
 
-void BSTSmartPointer_dtor_BGSGameScriptCombatEventHandler_2(Reference* reference)
+void BSTSmartPointer_dtor_MagicEffectApplyRegistrationList(Reference* reference)
 {
     RefCounted* object = reference->object;
     if (object == NULL)
         return;
     if (_InterlockedDecrement(&object->refCount) != 0)
         return;
-    BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler_3(&object->unknown010, BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_3_address, true);
+    BSTScatterTableBase_KillTable_MagicEffectApplyFilterSet(&object->unknown010, BSTScatterTableKernel_NoOpFunctor_MagicEffectApplyFilterSet_address, true);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
 }
-}   // namespace ns_BSTSmartPointer_dtor_BGSGameScriptCombatEventHandler_2
+}   // namespace ns_BSTSmartPointer_dtor_MagicEffectApplyRegistrationList
 
 // @f4 0x1412ff540
-namespace ns_BSTSmartPointer_dtor_BGSGameScriptCombatEventHandler_3 {
+namespace ns_BSTSmartPointer_dtor_RadiationDamageRegistrationList {
 struct MemoryManager;
 
 struct RefCounted
@@ -16590,31 +16590,31 @@ struct Reference
 };
 
 extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_address[];
+extern unsigned char BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy_address[];
 extern MemoryManager MemoryManager_Instance_cbuffer;
 
 extern "C" long _InterlockedDecrement(long* addend);
 
-void BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler(uint8_t* object, unsigned char* info, bool flag);
+void BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(uint8_t* object, unsigned char* info, bool flag);
 void MemoryManager_UpdateInitState(MemoryManager* pool, int* state);
 void MemoryManager_Deallocate(MemoryManager* pool, void* object, int flags);
 
-void BSTSmartPointer_dtor_BGSGameScriptCombatEventHandler_3(Reference* reference)
+void BSTSmartPointer_dtor_RadiationDamageRegistrationList(Reference* reference)
 {
     RefCounted* object = reference->object;
     if (object == NULL)
         return;
     if (_InterlockedDecrement(&object->refCount) != 0)
         return;
-    BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler(&object->unknown010, BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_address, true);
+    BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(&object->unknown010, BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy_address, true);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
 }
-}   // namespace ns_BSTSmartPointer_dtor_BGSGameScriptCombatEventHandler_3
+}   // namespace ns_BSTSmartPointer_dtor_RadiationDamageRegistrationList
 
 // @f4 0x1412ff5a0
-namespace ns_BSTThreadScrapFunction_dtor_BGSGameScriptCombatEventHandler {
+namespace ns_BSTThreadScrapFunction_dtor_HitRegistrationList {
 struct RefStub
 {
     virtual void v0();
@@ -16632,10 +16632,10 @@ struct ObjectStub
     RefStub *ref;
 
     // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void BSTThreadScrapFunction_dtor_BGSGameScriptCombatEventHandler();
+    void BSTThreadScrapFunction_dtor_HitRegistrationList();
 };
 
-void ObjectStub::BSTThreadScrapFunction_dtor_BGSGameScriptCombatEventHandler()
+void ObjectStub::BSTThreadScrapFunction_dtor_HitRegistrationList()
 {
     RefStub *held = this->ref;
     if (held != 0) {
@@ -16649,10 +16649,10 @@ void ObjectStub::BSTThreadScrapFunction_dtor_BGSGameScriptCombatEventHandler()
         this->ref = 0;
     }
 }
-}   // namespace ns_BSTThreadScrapFunction_dtor_BGSGameScriptCombatEventHandler
+}   // namespace ns_BSTThreadScrapFunction_dtor_HitRegistrationList
 
 // @f4 0x1412ff5f0
-namespace ns_BSTThreadScrapFunction_dtor_BGSGameScriptCombatEventHandler_2 {
+namespace ns_BSTThreadScrapFunction_dtor_MagicEffectApplyRegistrationList {
 struct RefStub
 {
     virtual void v0();
@@ -16670,10 +16670,10 @@ struct ObjectStub
     RefStub *ref;
 
     // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void BSTThreadScrapFunction_dtor_BGSGameScriptCombatEventHandler_2();
+    void BSTThreadScrapFunction_dtor_MagicEffectApplyRegistrationList();
 };
 
-void ObjectStub::BSTThreadScrapFunction_dtor_BGSGameScriptCombatEventHandler_2()
+void ObjectStub::BSTThreadScrapFunction_dtor_MagicEffectApplyRegistrationList()
 {
     RefStub *held = this->ref;
     if (held != 0) {
@@ -16687,10 +16687,10 @@ void ObjectStub::BSTThreadScrapFunction_dtor_BGSGameScriptCombatEventHandler_2()
         this->ref = 0;
     }
 }
-}   // namespace ns_BSTThreadScrapFunction_dtor_BGSGameScriptCombatEventHandler_2
+}   // namespace ns_BSTThreadScrapFunction_dtor_MagicEffectApplyRegistrationList
 
 // @f4 0x1412ff640
-namespace ns_BSTThreadScrapFunction_dtor_BGSGameScriptCombatEventHandler_3 {
+namespace ns_BSTThreadScrapFunction_dtor_RadiationDamageRegistrationList {
 struct RefStub
 {
     virtual void v0();
@@ -16708,10 +16708,10 @@ struct ObjectStub
     RefStub *ref;
 
     // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void BSTThreadScrapFunction_dtor_BGSGameScriptCombatEventHandler_3();
+    void BSTThreadScrapFunction_dtor_RadiationDamageRegistrationList();
 };
 
-void ObjectStub::BSTThreadScrapFunction_dtor_BGSGameScriptCombatEventHandler_3()
+void ObjectStub::BSTThreadScrapFunction_dtor_RadiationDamageRegistrationList()
 {
     RefStub *held = this->ref;
     if (held != 0) {
@@ -16725,7 +16725,7 @@ void ObjectStub::BSTThreadScrapFunction_dtor_BGSGameScriptCombatEventHandler_3()
         this->ref = 0;
     }
 }
-}   // namespace ns_BSTThreadScrapFunction_dtor_BGSGameScriptCombatEventHandler_3
+}   // namespace ns_BSTThreadScrapFunction_dtor_RadiationDamageRegistrationList
 
 // @f4 0x1412ff6f0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_06ae5809_dtor {
@@ -16854,7 +16854,7 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_5f801f6d_dtor()
 
 // @f4 0x1412ff790
 namespace ns_GameScript_DispatchAndClean_GameScript_Internal_HitRegistrationList_dtor {
-extern "C" void* GameScript_DispatchAndClean_vftable;
+extern "C" void* GameScript_DispatchAndClean_vftable_HitRegistrationList;
 extern "C" void* TESObjectREFRDef_IAliasFunctor_vftable;
 
 typedef void (*FUN_VTABLE_FUNC)(void*, uint8_t);
@@ -16876,7 +16876,7 @@ struct Obj {
 extern "C" void GameScript_DispatchAndClean_GameScript_Internal_HitRegistrationList_dtor(Obj* self)
 {
     Node* node = &self->node;
-    self->vtable = &GameScript_DispatchAndClean_vftable;
+    self->vtable = &GameScript_DispatchAndClean_vftable_HitRegistrationList;
 
     Node* p = node->next;
     if (p != nullptr) {
@@ -16899,8 +16899,8 @@ extern "C" void GameScript_DispatchAndClean_GameScript_Internal_HitRegistrationL
 }   // namespace ns_GameScript_DispatchAndClean_GameScript_Internal_HitRegistrationList_dtor
 
 // @f4 0x1412ff800
-namespace ns_GameScript_DispatchAndClean_dtor_BGSGameScriptCombatEventHandler {
-extern "C" void* GameScript_DispatchAndClean_vftable_2;
+namespace ns_GameScript_DispatchAndClean_dtor_MagicEffectApplyRegistrationList {
+extern "C" void* GameScript_DispatchAndClean_vftable_MagicEffectApplyRegistrationList;
 extern "C" void* TESObjectREFRDef_IAliasFunctor_vftable;
 
 struct Cls {
@@ -16911,10 +16911,10 @@ struct Cls {
     void* ptr30;
 };
 
-extern "C" void GameScript_DispatchAndClean_dtor_BGSGameScriptCombatEventHandler(Cls* self)
+extern "C" void GameScript_DispatchAndClean_dtor_MagicEffectApplyRegistrationList(Cls* self)
 {
     uint8_t* base = reinterpret_cast<uint8_t*>(self) + 0x18;
-    self->vtable = &GameScript_DispatchAndClean_vftable_2;
+    self->vtable = &GameScript_DispatchAndClean_vftable_MagicEffectApplyRegistrationList;
     void* p = *reinterpret_cast<void**>(base + 0x18);
     if (p != nullptr) {
         void** vt = *reinterpret_cast<void***>(p);
@@ -16931,10 +16931,10 @@ extern "C" void GameScript_DispatchAndClean_dtor_BGSGameScriptCombatEventHandler
     }
     self->vtable = &TESObjectREFRDef_IAliasFunctor_vftable;
 }
-}   // namespace ns_GameScript_DispatchAndClean_dtor_BGSGameScriptCombatEventHandler
+}   // namespace ns_GameScript_DispatchAndClean_dtor_MagicEffectApplyRegistrationList
 
 // @f4 0x1412ff910
-namespace ns_std_Func_class_dtor_BGSGameScriptCombatEventHandler {
+namespace ns_std_Func_class_dtor_HitRegistrationList {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
     virtual void open();     // 0x00
@@ -16955,7 +16955,7 @@ struct OwnerBlock239D {
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_BGSGameScriptCombatEventHandler(OwnerBlock239D* self)
+void std_Func_class_dtor_HitRegistrationList(OwnerBlock239D* self)
 {
     OwnedBlock239D* block = self->owned;
 
@@ -16964,10 +16964,10 @@ void std_Func_class_dtor_BGSGameScriptCombatEventHandler(OwnerBlock239D* self)
         self->owned = NULL;
     }
 }
-}   // namespace ns_std_Func_class_dtor_BGSGameScriptCombatEventHandler
+}   // namespace ns_std_Func_class_dtor_HitRegistrationList
 
 // @f4 0x1412ff940
-namespace ns_std_Func_class_dtor_BGSGameScriptCombatEventHandler_2 {
+namespace ns_std_Func_class_dtor_MagicEffectApplyRegistrationList {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
     virtual void open();     // 0x00
@@ -16988,7 +16988,7 @@ struct OwnerBlock239D {
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_BGSGameScriptCombatEventHandler_2(OwnerBlock239D* self)
+void std_Func_class_dtor_MagicEffectApplyRegistrationList(OwnerBlock239D* self)
 {
     OwnedBlock239D* block = self->owned;
 
@@ -16997,10 +16997,10 @@ void std_Func_class_dtor_BGSGameScriptCombatEventHandler_2(OwnerBlock239D* self)
         self->owned = NULL;
     }
 }
-}   // namespace ns_std_Func_class_dtor_BGSGameScriptCombatEventHandler_2
+}   // namespace ns_std_Func_class_dtor_MagicEffectApplyRegistrationList
 
 // @f4 0x1412ff970
-namespace ns_std_Func_class_dtor_BGSGameScriptCombatEventHandler_3 {
+namespace ns_std_Func_class_dtor_RadiationDamageRegistrationList {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
     virtual void open();     // 0x00
@@ -17021,7 +17021,7 @@ struct OwnerBlock239D {
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_BGSGameScriptCombatEventHandler_3(OwnerBlock239D* self)
+void std_Func_class_dtor_RadiationDamageRegistrationList(OwnerBlock239D* self)
 {
     OwnedBlock239D* block = self->owned;
 
@@ -17030,10 +17030,10 @@ void std_Func_class_dtor_BGSGameScriptCombatEventHandler_3(OwnerBlock239D* self)
         self->owned = NULL;
     }
 }
-}   // namespace ns_std_Func_class_dtor_BGSGameScriptCombatEventHandler_3
+}   // namespace ns_std_Func_class_dtor_RadiationDamageRegistrationList
 
 // @f4 0x1412ffa00
-namespace ns_std_function_dtor_BGSGameScriptCombatEventHandler {
+namespace ns_std_function_dtor_HitRegistrationList {
 struct RefStub
 {
     virtual void v0();
@@ -17051,10 +17051,10 @@ struct ObjectStub
     RefStub *ref;
 
     // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_dtor_BGSGameScriptCombatEventHandler();
+    void std_function_dtor_HitRegistrationList();
 };
 
-void ObjectStub::std_function_dtor_BGSGameScriptCombatEventHandler()
+void ObjectStub::std_function_dtor_HitRegistrationList()
 {
     RefStub *held = this->ref;
     if (held != 0) {
@@ -17068,10 +17068,10 @@ void ObjectStub::std_function_dtor_BGSGameScriptCombatEventHandler()
         this->ref = 0;
     }
 }
-}   // namespace ns_std_function_dtor_BGSGameScriptCombatEventHandler
+}   // namespace ns_std_function_dtor_HitRegistrationList
 
 // @f4 0x1412ffa50
-namespace ns_std_function_dtor_BGSGameScriptCombatEventHandler_2 {
+namespace ns_std_function_dtor_MagicEffectApplyRegistrationList {
 struct RefStub
 {
     virtual void v0();
@@ -17089,10 +17089,10 @@ struct ObjectStub
     RefStub *ref;
 
     // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_dtor_BGSGameScriptCombatEventHandler_2();
+    void std_function_dtor_MagicEffectApplyRegistrationList();
 };
 
-void ObjectStub::std_function_dtor_BGSGameScriptCombatEventHandler_2()
+void ObjectStub::std_function_dtor_MagicEffectApplyRegistrationList()
 {
     RefStub *held = this->ref;
     if (held != 0) {
@@ -17106,10 +17106,10 @@ void ObjectStub::std_function_dtor_BGSGameScriptCombatEventHandler_2()
         this->ref = 0;
     }
 }
-}   // namespace ns_std_function_dtor_BGSGameScriptCombatEventHandler_2
+}   // namespace ns_std_function_dtor_MagicEffectApplyRegistrationList
 
 // @f4 0x1412ffaa0
-namespace ns_std_function_dtor_BGSGameScriptCombatEventHandler_3 {
+namespace ns_std_function_dtor_RadiationDamageRegistrationList {
 struct RefStub
 {
     virtual void v0();
@@ -17127,10 +17127,10 @@ struct ObjectStub
     RefStub *ref;
 
     // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_dtor_BGSGameScriptCombatEventHandler_3();
+    void std_function_dtor_RadiationDamageRegistrationList();
 };
 
-void ObjectStub::std_function_dtor_BGSGameScriptCombatEventHandler_3()
+void ObjectStub::std_function_dtor_RadiationDamageRegistrationList()
 {
     RefStub *held = this->ref;
     if (held != 0) {
@@ -17144,7 +17144,7 @@ void ObjectStub::std_function_dtor_BGSGameScriptCombatEventHandler_3()
         this->ref = 0;
     }
 }
-}   // namespace ns_std_function_dtor_BGSGameScriptCombatEventHandler_3
+}   // namespace ns_std_function_dtor_RadiationDamageRegistrationList
 
 // @f4 0x1412ffb50
 namespace ns_GameScript_HitFilterSet_dtor {
@@ -17195,8 +17195,8 @@ void GameScript_MagicEffectApplyFilterSet_dtor(char* apThis)
 }   // namespace ns_GameScript_MagicEffectApplyFilterSet_dtor
 
 // @f4 0x1412ffca0
-namespace ns_BSTScatterTableEntry_operator_assign_BGSGameScriptCombatEventHandler {
-extern "C" void BSTSmartPointer_operator_assign_BGSGameScriptAnimCallbackMgr_4(void* self);
+namespace ns_BSTScatterTableEntry_operator_assign_HitFilterSet {
+extern "C" void BSTSmartPointer_operator_assign_BSScript_BGSGameScriptAnimCallbackMgr(void* self);
 extern "C" void GameScript_HitFilterSet_scalar_deleting_dtor(void* self, int32_t flag);
 
 struct RefCounted {
@@ -17209,9 +17209,9 @@ struct Obj {
     uint64_t unk10;
 };
 
-extern "C" Obj* BSTScatterTableEntry_operator_assign_BGSGameScriptCombatEventHandler(Obj* self, Obj* other)
+extern "C" Obj* BSTScatterTableEntry_operator_assign_HitFilterSet(Obj* self, Obj* other)
 {
-    BSTSmartPointer_operator_assign_BGSGameScriptAnimCallbackMgr_4(self);
+    BSTSmartPointer_operator_assign_BSScript_BGSGameScriptAnimCallbackMgr(self);
 
     RefCounted* src = other->ptr08;
     RefCounted* old = self->ptr08;
@@ -17230,11 +17230,11 @@ extern "C" Obj* BSTScatterTableEntry_operator_assign_BGSGameScriptCombatEventHan
     self->unk10 = other->unk10;
     return self;
 }
-}   // namespace ns_BSTScatterTableEntry_operator_assign_BGSGameScriptCombatEventHandler
+}   // namespace ns_BSTScatterTableEntry_operator_assign_HitFilterSet
 
 // @f4 0x1412ffd00
-namespace ns_BSTScatterTableEntry_operator_assign_BGSGameScriptCombatEventHandler_2 {
-extern "C" void BSTSmartPointer_operator_assign_BGSGameScriptAnimCallbackMgr_4(void* self);
+namespace ns_BSTScatterTableEntry_operator_assign_MagicEffectApplyFilterSet {
+extern "C" void BSTSmartPointer_operator_assign_BSScript_BGSGameScriptAnimCallbackMgr(void* self);
 extern "C" void GameScript_MagicEffectApplyFilterSet_scalar_deleting_dtor(void* self, int32_t flag);
 
 struct RefCounted {
@@ -17247,9 +17247,9 @@ struct Obj {
     uint64_t unk10;
 };
 
-extern "C" Obj* BSTScatterTableEntry_operator_assign_BGSGameScriptCombatEventHandler_2(Obj* self, Obj* other)
+extern "C" Obj* BSTScatterTableEntry_operator_assign_MagicEffectApplyFilterSet(Obj* self, Obj* other)
 {
-    BSTSmartPointer_operator_assign_BGSGameScriptAnimCallbackMgr_4(self);
+    BSTSmartPointer_operator_assign_BSScript_BGSGameScriptAnimCallbackMgr(self);
 
     RefCounted* src = other->ptr08;
     RefCounted* old = self->ptr08;
@@ -17268,10 +17268,10 @@ extern "C" Obj* BSTScatterTableEntry_operator_assign_BGSGameScriptCombatEventHan
     self->unk10 = other->unk10;
     return self;
 }
-}   // namespace ns_BSTScatterTableEntry_operator_assign_BGSGameScriptCombatEventHandler_2
+}   // namespace ns_BSTScatterTableEntry_operator_assign_MagicEffectApplyFilterSet
 
 // @f4 0x1412ffd60
-namespace ns_BSTScatterTableEntry_operator_assign_BGSGameScriptCombatEventHandler_3 {
+namespace ns_BSTScatterTableEntry_operator_assign_HitRegistrationList {
 struct Object
 {
     uint64_t unknown000;
@@ -17279,39 +17279,19 @@ struct Object
     uint64_t unknown010;
 };
 
-void BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_2(uint64_t* destination, uint64_t* source);
+void BSTSmartPointer_operator_assign_GameScript_Internal_HitRegistrationList_BGSGameScriptCombatEventHandler(uint64_t* destination, uint64_t* source);
 
-Object* BSTScatterTableEntry_operator_assign_BGSGameScriptCombatEventHandler_3(Object* object, Object* source)
+Object* BSTScatterTableEntry_operator_assign_HitRegistrationList(Object* object, Object* source)
 {
     object->unknown000 = source->unknown000;
-    BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_2(&object->unknown008, &source->unknown008);
+    BSTSmartPointer_operator_assign_GameScript_Internal_HitRegistrationList_BGSGameScriptCombatEventHandler(&object->unknown008, &source->unknown008);
     object->unknown010 = source->unknown010;
     return object;
 }
-}   // namespace ns_BSTScatterTableEntry_operator_assign_BGSGameScriptCombatEventHandler_3
+}   // namespace ns_BSTScatterTableEntry_operator_assign_HitRegistrationList
 
 // @f4 0x1412ffda0
-namespace ns_BSTScatterTableEntry_operator_assign_BGSGameScriptCombatEventHandler_4 {
-struct Object
-{
-    uint64_t unknown000;
-    uint64_t unknown008;
-    uint64_t unknown010;
-};
-
-void BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_4(uint64_t* destination, uint64_t* source);
-
-Object* BSTScatterTableEntry_operator_assign_BGSGameScriptCombatEventHandler_4(Object* object, Object* source)
-{
-    object->unknown000 = source->unknown000;
-    BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_4(&object->unknown008, &source->unknown008);
-    object->unknown010 = source->unknown010;
-    return object;
-}
-}   // namespace ns_BSTScatterTableEntry_operator_assign_BGSGameScriptCombatEventHandler_4
-
-// @f4 0x1412ffde0
-namespace ns_BSTScatterTableEntry_operator_assign_BGSGameScriptCombatEventHandler_5 {
+namespace ns_BSTScatterTableEntry_operator_assign_MagicEffectApplyRegistrationList {
 struct Object
 {
     uint64_t unknown000;
@@ -17321,14 +17301,34 @@ struct Object
 
 void BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_5(uint64_t* destination, uint64_t* source);
 
-Object* BSTScatterTableEntry_operator_assign_BGSGameScriptCombatEventHandler_5(Object* object, Object* source)
+Object* BSTScatterTableEntry_operator_assign_MagicEffectApplyRegistrationList(Object* object, Object* source)
 {
     object->unknown000 = source->unknown000;
     BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_5(&object->unknown008, &source->unknown008);
     object->unknown010 = source->unknown010;
     return object;
 }
-}   // namespace ns_BSTScatterTableEntry_operator_assign_BGSGameScriptCombatEventHandler_5
+}   // namespace ns_BSTScatterTableEntry_operator_assign_MagicEffectApplyRegistrationList
+
+// @f4 0x1412ffde0
+namespace ns_BSTScatterTableEntry_operator_assign_RadiationDamageRegistrationList {
+struct Object
+{
+    uint64_t unknown000;
+    uint64_t unknown008;
+    uint64_t unknown010;
+};
+
+void BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_7(uint64_t* destination, uint64_t* source);
+
+Object* BSTScatterTableEntry_operator_assign_RadiationDamageRegistrationList(Object* object, Object* source)
+{
+    object->unknown000 = source->unknown000;
+    BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_7(&object->unknown008, &source->unknown008);
+    object->unknown010 = source->unknown010;
+    return object;
+}
+}   // namespace ns_BSTScatterTableEntry_operator_assign_RadiationDamageRegistrationList
 
 // @f4 0x1412ffe20
 namespace ns_BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler {
@@ -17364,14 +17364,14 @@ RefPointer* BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler(RefP
 }   // namespace ns_BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler
 
 // @f4 0x1412ffe60
-namespace ns_BSTSmartPointer_operator_assign_GameScript_HitFilterSet {
+namespace ns_BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_2 {
 void GameScript_HitFilterSet_scalar_deleting_dtor(void* obj, int mode);
 
 struct RefPtr {
     void* target;
 };
 
-RefPtr* BSTSmartPointer_operator_assign_GameScript_HitFilterSet(RefPtr* self, void* rdx)
+RefPtr* BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_2(RefPtr* self, void* rdx)
 {
     void* rcx = self->target;
     if (rdx != rcx) {
@@ -17387,14 +17387,14 @@ RefPtr* BSTSmartPointer_operator_assign_GameScript_HitFilterSet(RefPtr* self, vo
     }
     return self;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_GameScript_HitFilterSet
+}   // namespace ns_BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_2
 
 // @f4 0x1412ffea0
-namespace ns_BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_2 {
+namespace ns_BSTSmartPointer_operator_assign_GameScript_Internal_HitRegistrationList_BGSGameScriptCombatEventHandler {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint8_t BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_2;
+extern uint8_t BSTScatterTableKernel_NoOpFunctor_HitFilterSet;
 
 struct SharedBlock {
     int32_t refCount;
@@ -17404,12 +17404,12 @@ struct SharedBlock {
     uint8_t payload[1];
 };
 
-void BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler_2(void* payload, void* info, bool flag);
+void BSTScatterTableBase_KillTable_HitFilterSet(void* payload, void* info, bool flag);
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Assigns a counted reference, releasing the previous target and freeing it when its count reaches zero.
-SharedBlock** BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_2(SharedBlock** self, SharedBlock** source)
+SharedBlock** BSTSmartPointer_operator_assign_GameScript_Internal_HitRegistrationList_BGSGameScriptCombatEventHandler(SharedBlock** self, SharedBlock** source)
 {
     SharedBlock* block = *source;
     SharedBlock* previous = *self;
@@ -17418,7 +17418,7 @@ SharedBlock** BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_2(
             _InterlockedIncrement(reinterpret_cast<long*>(&block->refCount));
         *self = block;
         if (previous && _InterlockedDecrement(reinterpret_cast<long*>(&previous->refCount)) == 0) {
-            BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler_2(previous->payload, &BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_2, true);
+            BSTScatterTableBase_KillTable_HitFilterSet(previous->payload, &BSTScatterTableKernel_NoOpFunctor_HitFilterSet, true);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, previous, 0);
@@ -17426,12 +17426,12 @@ SharedBlock** BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_2(
     }
     return self;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_2
+}   // namespace ns_BSTSmartPointer_operator_assign_GameScript_Internal_HitRegistrationList_BGSGameScriptCombatEventHandler
 
 // @f4 0x1412fff20
-namespace ns_BSTSmartPointer_operator_assign_GameScript_Internal_HitRegistrationList {
-// BSTSmartPointer_operator_assign_GameScript_Internal_HitRegistrationList: assigns a raw pointer to a counted pointer: the new object gains a reference first; when the old one
-// loses its last reference it is deleted (its destructor empties its table, handing each entry to BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_2 and
+namespace ns_BSTSmartPointer_operator_assign_GameScript_Internal_HitRegistrationList_BGSGameScriptCombatEventHandler_2 {
+// BSTSmartPointer_operator_assign_GameScript_Internal_HitRegistrationList_BGSGameScriptCombatEventHandler_2: assigns a raw pointer to a counted pointer: the new object gains a reference first; when the old one
+// loses its last reference it is deleted (its destructor empties its table, handing each entry to BSTScatterTableKernel_NoOpFunctor_HitFilterSet and
 // releasing the entry block; the memory goes back to the heap). The pointer, the object and its table are private
 // stand-ins (the count at +0); MemoryManager::Deallocate is bound by name.
 
@@ -17448,18 +17448,18 @@ static inline MemoryManager& GetMemoryManager()
 
 typedef void (*EntryCallback)(void* key, void* value);
 
-void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_2(void* key, void* value);   // destroys one entry
+void BSTScatterTableKernel_NoOpFunctor_HitFilterSet(void* key, void* value);   // destroys one entry
 
 struct EntryTable
 {
-    void BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler_2(EntryCallback callback, bool release);   // empties the table
+    void BSTScatterTableBase_KillTable_HitFilterSet(EntryCallback callback, bool release);   // empties the table
 
     uint8_t unknown000[0x8];
 };
 
 struct CountedObject
 {
-    ~CountedObject() { table.BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler_2(BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_2, true); }
+    ~CountedObject() { table.BSTScatterTableBase_KillTable_HitFilterSet(BSTScatterTableKernel_NoOpFunctor_HitFilterSet, true); }
 
     static void operator delete(void* pointer) { GetMemoryManager().Deallocate(pointer, false); }
 
@@ -17471,12 +17471,12 @@ struct CountedObject
 class CountedPointer
 {
 public:
-    CountedPointer& BSTSmartPointer_operator_assign_GameScript_Internal_HitRegistrationList(CountedObject* ptr);
+    CountedPointer& BSTSmartPointer_operator_assign_GameScript_Internal_HitRegistrationList_BGSGameScriptCombatEventHandler_2(CountedObject* ptr);
 
     CountedObject* _ptr;
 };
 
-CountedPointer& CountedPointer::BSTSmartPointer_operator_assign_GameScript_Internal_HitRegistrationList(CountedObject* ptr)
+CountedPointer& CountedPointer::BSTSmartPointer_operator_assign_GameScript_Internal_HitRegistrationList_BGSGameScriptCombatEventHandler_2(CountedObject* ptr)
 {
     CountedObject* old = _ptr;
     if (ptr != old)
@@ -17489,7 +17489,7 @@ CountedPointer& CountedPointer::BSTSmartPointer_operator_assign_GameScript_Inter
     }
     return *this;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_GameScript_Internal_HitRegistrationList
+}   // namespace ns_BSTSmartPointer_operator_assign_GameScript_Internal_HitRegistrationList_BGSGameScriptCombatEventHandler_2
 
 // @f4 0x1412fffa0
 namespace ns_BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_3 {
@@ -17528,14 +17528,14 @@ CountedBlockPtr* CountedBlockPtr::BSTSmartPointer_operator_assign_BGSGameScriptC
 }   // namespace ns_BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_3
 
 // @f4 0x1412fffe0
-namespace ns_BSTSmartPointer_operator_assign_GameScript_MagicEffectApplyFilterSet {
+namespace ns_BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_4 {
 extern "C" void GameScript_MagicEffectApplyFilterSet_scalar_deleting_dtor(void* self, uint32_t flag);
 
 struct RefCounted {
     long refCount;
 };
 
-extern "C" RefCounted** BSTSmartPointer_operator_assign_GameScript_MagicEffectApplyFilterSet(RefCounted** self, RefCounted* ptr)
+extern "C" RefCounted** BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_4(RefCounted** self, RefCounted* ptr)
 {
     RefCounted* old = *self;
     if (ptr != old) {
@@ -17551,116 +17551,14 @@ extern "C" RefCounted** BSTSmartPointer_operator_assign_GameScript_MagicEffectAp
     }
     return self;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_GameScript_MagicEffectApplyFilterSet
-
-// @f4 0x141300020
-namespace ns_BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_4 {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint8_t BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_3;
-
-struct SharedBlock {
-    int32_t refCount;
-    int32_t field_04;
-    int32_t field_08;
-    int32_t field_0c;
-    uint8_t payload[1];
-};
-
-void BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler_3(void* payload, void* info, bool flag);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-// Assigns a counted reference, releasing the previous target and freeing it when its count reaches zero.
-SharedBlock** BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_4(SharedBlock** self, SharedBlock** source)
-{
-    SharedBlock* block = *source;
-    SharedBlock* previous = *self;
-    if (block != previous) {
-        if (block)
-            _InterlockedIncrement(reinterpret_cast<long*>(&block->refCount));
-        *self = block;
-        if (previous && _InterlockedDecrement(reinterpret_cast<long*>(&previous->refCount)) == 0) {
-            BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler_3(previous->payload, &BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_3, true);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, previous, 0);
-        }
-    }
-    return self;
-}
 }   // namespace ns_BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_4
 
-// @f4 0x1413000a0
-namespace ns_BSTSmartPointer_operator_assign_GameScript_Internal_MagicEffectApplyRegistrationList {
-// BSTSmartPointer_operator_assign_GameScript_Internal_MagicEffectApplyRegistrationList: assigns a raw pointer to a counted pointer: the new object gains a reference first; when the old one
-// loses its last reference it is deleted (its destructor empties its table, handing each entry to BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_3 and
-// releasing the entry block; the memory goes back to the heap). The pointer, the object and its table are private
-// stand-ins (the count at +0); MemoryManager::Deallocate is bound by name.
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-static inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
-typedef void (*EntryCallback)(void* key, void* value);
-
-void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_3(void* key, void* value);   // destroys one entry
-
-struct EntryTable
-{
-    void BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler_3(EntryCallback callback, bool release);   // empties the table
-
-    uint8_t unknown000[0x8];
-};
-
-struct CountedObject
-{
-    ~CountedObject() { table.BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler_3(BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_3, true); }
-
-    static void operator delete(void* pointer) { GetMemoryManager().Deallocate(pointer, false); }
-
-    long refCount;
-    uint8_t unknown004[0xc];
-    EntryTable table;
-};
-
-class CountedPointer
-{
-public:
-    CountedPointer& BSTSmartPointer_operator_assign_GameScript_Internal_MagicEffectApplyRegistrationList(CountedObject* ptr);
-
-    CountedObject* _ptr;
-};
-
-CountedPointer& CountedPointer::BSTSmartPointer_operator_assign_GameScript_Internal_MagicEffectApplyRegistrationList(CountedObject* ptr)
-{
-    CountedObject* old = _ptr;
-    if (ptr != old)
-    {
-        if (ptr)
-            _InterlockedIncrement(&ptr->refCount);
-        _ptr = ptr;
-        if (old && _InterlockedDecrement(&old->refCount) == 0)
-            delete old;
-    }
-    return *this;
-}
-}   // namespace ns_BSTSmartPointer_operator_assign_GameScript_Internal_MagicEffectApplyRegistrationList
-
-// @f4 0x141300120
+// @f4 0x141300020
 namespace ns_BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_5 {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint8_t BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler;
+extern uint8_t BSTScatterTableKernel_NoOpFunctor_MagicEffectApplyFilterSet;
 
 struct SharedBlock {
     int32_t refCount;
@@ -17670,7 +17568,7 @@ struct SharedBlock {
     uint8_t payload[1];
 };
 
-void BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler(void* payload, void* info, bool flag);
+void BSTScatterTableBase_KillTable_MagicEffectApplyFilterSet(void* payload, void* info, bool flag);
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
@@ -17684,7 +17582,7 @@ SharedBlock** BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_5(
             _InterlockedIncrement(reinterpret_cast<long*>(&block->refCount));
         *self = block;
         if (previous && _InterlockedDecrement(reinterpret_cast<long*>(&previous->refCount)) == 0) {
-            BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler(previous->payload, &BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler, true);
+            BSTScatterTableBase_KillTable_MagicEffectApplyFilterSet(previous->payload, &BSTScatterTableKernel_NoOpFunctor_MagicEffectApplyFilterSet, true);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, previous, 0);
@@ -17694,10 +17592,10 @@ SharedBlock** BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_5(
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_5
 
-// @f4 0x1413001a0
-namespace ns_BSTSmartPointer_operator_assign_GameScript_Internal_RadiationDamageRegistrationList {
-// BSTSmartPointer_operator_assign_GameScript_Internal_RadiationDamageRegistrationList: assigns a raw pointer to a counted pointer: the new object gains a reference first; when the old one
-// loses its last reference it is deleted (its destructor empties its table, handing each entry to BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler and
+// @f4 0x1413000a0
+namespace ns_BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_6 {
+// BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_6: assigns a raw pointer to a counted pointer: the new object gains a reference first; when the old one
+// loses its last reference it is deleted (its destructor empties its table, handing each entry to BSTScatterTableKernel_NoOpFunctor_MagicEffectApplyFilterSet and
 // releasing the entry block; the memory goes back to the heap). The pointer, the object and its table are private
 // stand-ins (the count at +0); MemoryManager::Deallocate is bound by name.
 
@@ -17714,18 +17612,18 @@ static inline MemoryManager& GetMemoryManager()
 
 typedef void (*EntryCallback)(void* key, void* value);
 
-void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler(void* key, void* value);   // destroys one entry
+void BSTScatterTableKernel_NoOpFunctor_MagicEffectApplyFilterSet(void* key, void* value);   // destroys one entry
 
 struct EntryTable
 {
-    void BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler(EntryCallback callback, bool release);   // empties the table
+    void BSTScatterTableBase_KillTable_MagicEffectApplyFilterSet(EntryCallback callback, bool release);   // empties the table
 
     uint8_t unknown000[0x8];
 };
 
 struct CountedObject
 {
-    ~CountedObject() { table.BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler(BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler, true); }
+    ~CountedObject() { table.BSTScatterTableBase_KillTable_MagicEffectApplyFilterSet(BSTScatterTableKernel_NoOpFunctor_MagicEffectApplyFilterSet, true); }
 
     static void operator delete(void* pointer) { GetMemoryManager().Deallocate(pointer, false); }
 
@@ -17737,12 +17635,12 @@ struct CountedObject
 class CountedPointer
 {
 public:
-    CountedPointer& BSTSmartPointer_operator_assign_GameScript_Internal_RadiationDamageRegistrationList(CountedObject* ptr);
+    CountedPointer& BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_6(CountedObject* ptr);
 
     CountedObject* _ptr;
 };
 
-CountedPointer& CountedPointer::BSTSmartPointer_operator_assign_GameScript_Internal_RadiationDamageRegistrationList(CountedObject* ptr)
+CountedPointer& CountedPointer::BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_6(CountedObject* ptr)
 {
     CountedObject* old = _ptr;
     if (ptr != old)
@@ -17755,10 +17653,112 @@ CountedPointer& CountedPointer::BSTSmartPointer_operator_assign_GameScript_Inter
     }
     return *this;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_GameScript_Internal_RadiationDamageRegistrationList
+}   // namespace ns_BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_6
+
+// @f4 0x141300120
+namespace ns_BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_7 {
+// Heap singleton and its initialisation state.
+extern uint32_t MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer;
+extern uint8_t BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy;
+
+struct SharedBlock {
+    int32_t refCount;
+    int32_t field_04;
+    int32_t field_08;
+    int32_t field_0c;
+    uint8_t payload[1];
+};
+
+void BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(void* payload, void* info, bool flag);
+void MemoryManager_UpdateInitState(void* heap, void* state);
+void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
+
+// Assigns a counted reference, releasing the previous target and freeing it when its count reaches zero.
+SharedBlock** BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_7(SharedBlock** self, SharedBlock** source)
+{
+    SharedBlock* block = *source;
+    SharedBlock* previous = *self;
+    if (block != previous) {
+        if (block)
+            _InterlockedIncrement(reinterpret_cast<long*>(&block->refCount));
+        *self = block;
+        if (previous && _InterlockedDecrement(reinterpret_cast<long*>(&previous->refCount)) == 0) {
+            BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(previous->payload, &BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy, true);
+            if (MemoryManager_Instance_uiinitFence != 2)
+                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, previous, 0);
+        }
+    }
+    return self;
+}
+}   // namespace ns_BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_7
+
+// @f4 0x1413001a0
+namespace ns_BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_8 {
+// BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_8: assigns a raw pointer to a counted pointer: the new object gains a reference first; when the old one
+// loses its last reference it is deleted (its destructor empties its table, handing each entry to BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy and
+// releasing the entry block; the memory goes back to the heap). The pointer, the object and its table are private
+// stand-ins (the count at +0); MemoryManager::Deallocate is bound by name.
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int32_t MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
+
+static inline MemoryManager& GetMemoryManager()
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    return MemoryManager_Instance_cbuffer;
+}
+
+typedef void (*EntryCallback)(void* key, void* value);
+
+void BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy(void* key, void* value);   // destroys one entry
+
+struct EntryTable
+{
+    void BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(EntryCallback callback, bool release);   // empties the table
+
+    uint8_t unknown000[0x8];
+};
+
+struct CountedObject
+{
+    ~CountedObject() { table.BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy, true); }
+
+    static void operator delete(void* pointer) { GetMemoryManager().Deallocate(pointer, false); }
+
+    long refCount;
+    uint8_t unknown004[0xc];
+    EntryTable table;
+};
+
+class CountedPointer
+{
+public:
+    CountedPointer& BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_8(CountedObject* ptr);
+
+    CountedObject* _ptr;
+};
+
+CountedPointer& CountedPointer::BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_8(CountedObject* ptr)
+{
+    CountedObject* old = _ptr;
+    if (ptr != old)
+    {
+        if (ptr)
+            _InterlockedIncrement(&ptr->refCount);
+        _ptr = ptr;
+        if (old && _InterlockedDecrement(&old->refCount) == 0)
+            delete old;
+    }
+    return *this;
+}
+}   // namespace ns_BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_8
 
 // @f4 0x141300780
-namespace ns_GameScript_DispatchAndClean_operator_call_BGSGameScriptCombatEventHandler {
+namespace ns_GameScript_DispatchAndClean_operator_call_HitRegistrationList {
 extern "C" const char* BGSRefAlias_CollType;
 
 namespace BSContainer {
@@ -17797,7 +17797,7 @@ namespace GameScript {
     struct RegistrationCallback;
 }
 
-extern "C" void GameScript_GetFromMapCallAndClear_BGSGameScriptCombatEventHandler_5(GameScript::RegistrationMap& arMap, const uint64_t& arHandle, const GameScript::RegistrationCallback& arCallback);
+extern "C" void GameScript_GetFromMapCallAndClear_HitRegistrationList_function(GameScript::RegistrationMap& arMap, const uint64_t& arHandle, const GameScript::RegistrationCallback& arCallback);
 
 namespace GameScript {
     template <typename T>
@@ -17818,14 +17818,14 @@ namespace GameScript {
             uiHandle = pHandlePolicy->GetHandleForObject(0xA5, &arRefAlias);
         else
             uiHandle = pHandlePolicy->GetHandleForObject(0xA1, &arRefAlias);
-        GameScript_GetFromMapCallAndClear_BGSGameScriptCombatEventHandler_5(*pMap, uiHandle, *reinterpret_cast<const RegistrationCallback*>(kCallback));
+        GameScript_GetFromMapCallAndClear_HitRegistrationList_function(*pMap, uiHandle, *reinterpret_cast<const RegistrationCallback*>(kCallback));
         return BSContainer::kContinue;
     }
 }
-}   // namespace ns_GameScript_DispatchAndClean_operator_call_BGSGameScriptCombatEventHandler
+}   // namespace ns_GameScript_DispatchAndClean_operator_call_HitRegistrationList
 
 // @f4 0x141300800
-namespace ns_GameScript_DispatchAndClean_operator_call_BGSGameScriptCombatEventHandler_2 {
+namespace ns_GameScript_DispatchAndClean_operator_call_MagicEffectApplyRegistrationList {
 extern "C" const char* BGSRefAlias_CollType;
 
 namespace BSContainer {
@@ -17864,7 +17864,7 @@ namespace GameScript {
     struct RegistrationCallback;
 }
 
-extern "C" void GameScript_GetFromMapCallAndClear_BGSGameScriptCombatEventHandler_8(GameScript::RegistrationMap& arMap, const uint64_t& arHandle, const GameScript::RegistrationCallback& arCallback);
+extern "C" void GameScript_GetFromMapCallAndClear_MagicEffectApplyRegistrationList_function(GameScript::RegistrationMap& arMap, const uint64_t& arHandle, const GameScript::RegistrationCallback& arCallback);
 
 namespace GameScript {
     template <typename T>
@@ -17885,14 +17885,14 @@ namespace GameScript {
             uiHandle = pHandlePolicy->GetHandleForObject(0xA5, &arRefAlias);
         else
             uiHandle = pHandlePolicy->GetHandleForObject(0xA1, &arRefAlias);
-        GameScript_GetFromMapCallAndClear_BGSGameScriptCombatEventHandler_8(*pMap, uiHandle, *reinterpret_cast<const RegistrationCallback*>(kCallback));
+        GameScript_GetFromMapCallAndClear_MagicEffectApplyRegistrationList_function(*pMap, uiHandle, *reinterpret_cast<const RegistrationCallback*>(kCallback));
         return BSContainer::kContinue;
     }
 }
-}   // namespace ns_GameScript_DispatchAndClean_operator_call_BGSGameScriptCombatEventHandler_2
+}   // namespace ns_GameScript_DispatchAndClean_operator_call_MagicEffectApplyRegistrationList
 
 // @f4 0x141300880
-namespace ns_GameScript_DispatchAndClean_operator_call_BGSGameScriptCombatEventHandler_3 {
+namespace ns_GameScript_DispatchAndClean_operator_call_RadiationDamageRegistrationList {
 extern "C" const char* BGSRefAlias_CollType;
 
 namespace BSContainer {
@@ -17931,7 +17931,7 @@ namespace GameScript {
     struct RegistrationCallback;
 }
 
-extern "C" void GameScript_GetFromMapCallAndClear_BGSGameScriptCombatEventHandler_10(GameScript::RegistrationMap& arMap, const uint64_t& arHandle, const GameScript::RegistrationCallback& arCallback);
+extern "C" void GameScript_GetFromMapCallAndClear_RadiationDamageRegistrationList_function(GameScript::RegistrationMap& arMap, const uint64_t& arHandle, const GameScript::RegistrationCallback& arCallback);
 
 namespace GameScript {
     template <typename T>
@@ -17952,14 +17952,14 @@ namespace GameScript {
             uiHandle = pHandlePolicy->GetHandleForObject(0xA5, &arRefAlias);
         else
             uiHandle = pHandlePolicy->GetHandleForObject(0xA1, &arRefAlias);
-        GameScript_GetFromMapCallAndClear_BGSGameScriptCombatEventHandler_10(*pMap, uiHandle, *reinterpret_cast<const RegistrationCallback*>(kCallback));
+        GameScript_GetFromMapCallAndClear_RadiationDamageRegistrationList_function(*pMap, uiHandle, *reinterpret_cast<const RegistrationCallback*>(kCallback));
         return BSContainer::kContinue;
     }
 }
-}   // namespace ns_GameScript_DispatchAndClean_operator_call_BGSGameScriptCombatEventHandler_3
+}   // namespace ns_GameScript_DispatchAndClean_operator_call_RadiationDamageRegistrationList
 
 // @f4 0x141300930
-namespace ns_std_Func_class_operator_call_BGSGameScriptCombatEventHandler {
+namespace ns_std_Func_class_operator_call_HitRegistrationList {
 namespace std
 {
 	__declspec(dllimport) __declspec(noreturn) void _Xbad_function_call();
@@ -17971,17 +17971,17 @@ struct Virtual3
 	virtual void F2();
 };
 
-void std_Func_class_operator_call_BGSGameScriptCombatEventHandler(char* apThis)
+void std_Func_class_operator_call_HitRegistrationList(char* apThis)
 {
 	Virtual3* pImpl = *reinterpret_cast<Virtual3**>(apThis + 0x18);
 	if (!pImpl)
 		std::_Xbad_function_call();
 	pImpl->F2();
 }
-}   // namespace ns_std_Func_class_operator_call_BGSGameScriptCombatEventHandler
+}   // namespace ns_std_Func_class_operator_call_HitRegistrationList
 
 // @f4 0x141300950
-namespace ns_std_Func_class_operator_call_BGSGameScriptCombatEventHandler_2 {
+namespace ns_std_Func_class_operator_call_MagicEffectApplyRegistrationList {
 namespace std
 {
 	__declspec(dllimport) __declspec(noreturn) void _Xbad_function_call();
@@ -17993,17 +17993,17 @@ struct Virtual3
 	virtual void F2();
 };
 
-void std_Func_class_operator_call_BGSGameScriptCombatEventHandler_2(char* apThis)
+void std_Func_class_operator_call_MagicEffectApplyRegistrationList(char* apThis)
 {
 	Virtual3* pImpl = *reinterpret_cast<Virtual3**>(apThis + 0x18);
 	if (!pImpl)
 		std::_Xbad_function_call();
 	pImpl->F2();
 }
-}   // namespace ns_std_Func_class_operator_call_BGSGameScriptCombatEventHandler_2
+}   // namespace ns_std_Func_class_operator_call_MagicEffectApplyRegistrationList
 
 // @f4 0x141300970
-namespace ns_std_Func_class_operator_call_BGSGameScriptCombatEventHandler_3 {
+namespace ns_std_Func_class_operator_call_RadiationDamageRegistrationList {
 namespace std
 {
 	__declspec(dllimport) __declspec(noreturn) void _Xbad_function_call();
@@ -18015,14 +18015,14 @@ struct Virtual3
 	virtual void F2();
 };
 
-void std_Func_class_operator_call_BGSGameScriptCombatEventHandler_3(char* apThis)
+void std_Func_class_operator_call_RadiationDamageRegistrationList(char* apThis)
 {
 	Virtual3* pImpl = *reinterpret_cast<Virtual3**>(apThis + 0x18);
 	if (!pImpl)
 		std::_Xbad_function_call();
 	pImpl->F2();
 }
-}   // namespace ns_std_Func_class_operator_call_BGSGameScriptCombatEventHandler_3
+}   // namespace ns_std_Func_class_operator_call_RadiationDamageRegistrationList
 
 // @f4 0x141300a00
 namespace ns_BSTEventSink_BGSRadiationDamageEvent_scalar_deleting_dtor {
@@ -18093,7 +18093,7 @@ void* BSTEventSink<TESMagicEffectApplyEvent>::BSTEventSink_TESMagicEffectApplyEv
 }   // namespace ns_BSTEventSink_TESMagicEffectApplyEvent_scalar_deleting_dtor
 
 // @f4 0x141300aa0
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptCombatEventHandler {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSScript_Object {
 struct Object;
 
 struct Object
@@ -18109,7 +18109,7 @@ void* MemoryManager_UpdateInitState(void*, void*);
 void* BSScript_Object_dtor(void*);
 int BSScript_Object_DecRef(void*, int);
 
-Object* BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptCombatEventHandler(Object* apArg1, int apArg2)
+Object* BSTScatterTableEntry_scalar_deleting_dtor_BSScript_Object(Object* apArg1, int apArg2)
 {
     void* value = apArg1->m0;
     apArg1->m8 = 0;
@@ -18136,20 +18136,20 @@ Object* BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptCombatEventHandle
     }
     return apArg1;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptCombatEventHandler
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSScript_Object
 
 // @f4 0x141300b50
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptCombatEventHandler_2 {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_HitFilterSet {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
-void BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptCombatEventHandler(void*, int);
+void BSTScatterTableDefaultKVStorage_dtor_HitFilterSet(void*, int);
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptCombatEventHandler_2(void* apArg1, int apArg2)
+void* BSTScatterTableEntry_scalar_deleting_dtor_HitFilterSet(void* apArg1, int apArg2)
 {
     *(void**)((char*)apArg1 + 0x10) = 0;
-    BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptCombatEventHandler(apArg1, apArg2);
+    BSTScatterTableDefaultKVStorage_dtor_HitFilterSet(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -18160,20 +18160,20 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptCombatEventHandler_
     }
     return apArg1;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptCombatEventHandler_2
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_HitFilterSet
 
 // @f4 0x141300bb0
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptCombatEventHandler_3 {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_MagicEffectApplyFilterSet {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
-void BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptCombatEventHandler_2(void*, int);
+void BSTScatterTableDefaultKVStorage_dtor_MagicEffectApplyFilterSet(void*, int);
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptCombatEventHandler_3(void* apArg1, int apArg2)
+void* BSTScatterTableEntry_scalar_deleting_dtor_MagicEffectApplyFilterSet(void* apArg1, int apArg2)
 {
     *(void**)((char*)apArg1 + 0x10) = 0;
-    BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptCombatEventHandler_2(apArg1, apArg2);
+    BSTScatterTableDefaultKVStorage_dtor_MagicEffectApplyFilterSet(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -18184,19 +18184,19 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptCombatEventHandler_
     }
     return apArg1;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptCombatEventHandler_3
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_MagicEffectApplyFilterSet
 
 // @f4 0x141300c10
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptCombatEventHandler_4 {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_HitRegistrationList {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void BSTScatterTableEntry_dtor_BGSGameScriptCombatEventHandler_2(void*, int);
+void BSTScatterTableEntry_dtor_HitRegistrationList(void*, int);
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptCombatEventHandler_4(void* apArg1, int apArg2)
+void* BSTScatterTableEntry_scalar_deleting_dtor_HitRegistrationList(void* apArg1, int apArg2)
 {
-    BSTScatterTableEntry_dtor_BGSGameScriptCombatEventHandler_2(apArg1, apArg2);
+    BSTScatterTableEntry_dtor_HitRegistrationList(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -18207,19 +18207,19 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptCombatEventHandler_
     }
     return apArg1;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptCombatEventHandler_4
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_HitRegistrationList
 
 // @f4 0x141300c70
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptCombatEventHandler_5 {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_MagicEffectApplyRegistrationList {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void BSTScatterTableEntry_dtor_BGSGameScriptCombatEventHandler_3(void*, int);
+void BSTScatterTableEntry_dtor_MagicEffectApplyRegistrationList(void*, int);
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptCombatEventHandler_5(void* apArg1, int apArg2)
+void* BSTScatterTableEntry_scalar_deleting_dtor_MagicEffectApplyRegistrationList(void* apArg1, int apArg2)
 {
-    BSTScatterTableEntry_dtor_BGSGameScriptCombatEventHandler_3(apArg1, apArg2);
+    BSTScatterTableEntry_dtor_MagicEffectApplyRegistrationList(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -18230,19 +18230,19 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptCombatEventHandler_
     }
     return apArg1;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptCombatEventHandler_5
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_MagicEffectApplyRegistrationList
 
 // @f4 0x141300cd0
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptCombatEventHandler_6 {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_RadiationDamageRegistrationList {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void BSTScatterTableEntry_dtor_BGSGameScriptCombatEventHandler_4(void*, int);
+void BSTScatterTableEntry_dtor_RadiationDamageRegistrationList(void*, int);
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptCombatEventHandler_6(void* apArg1, int apArg2)
+void* BSTScatterTableEntry_scalar_deleting_dtor_RadiationDamageRegistrationList(void* apArg1, int apArg2)
 {
-    BSTScatterTableEntry_dtor_BGSGameScriptCombatEventHandler_4(apArg1, apArg2);
+    BSTScatterTableEntry_dtor_RadiationDamageRegistrationList(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -18253,10 +18253,10 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptCombatEventHandler_
     }
     return apArg1;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptCombatEventHandler_6
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_RadiationDamageRegistrationList
 
 // @f4 0x141300d30
-namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_BGSGameScriptCombatEventHandler {
+namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_06ae5809 {
 extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
 extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
 
@@ -18264,19 +18264,19 @@ void MemoryManager_UpdateInitState(void* manager, int* initState);
 void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
-struct CachedErrorMessageImpl141300d30 {
+struct LocalCachedErrorMessageImpl {
     const void* const* vtable;
     void* capture;
     void* message;
 
-    CachedErrorMessageImpl141300d30* ScalarDeletingDestructor(uint32_t flags);
+    LocalCachedErrorMessageImpl* ScalarDeletingDestructor(uint32_t flags);
 };
 
 void BSFixedString_dtor(void** str);                            // BSFixedString destructor
-void BSScript_ICachedErrorMessage_dtor(CachedErrorMessageImpl141300d30* error); // ErrorMessage base destructor
+void BSScript_ICachedErrorMessage_dtor(LocalCachedErrorMessageImpl* error); // ErrorMessage base destructor
 
 // src: RTTI BSScript::Internal::CachedErrorMessageImpl<lambda>, virtual slot 0 (scalar deleting destructor)
-CachedErrorMessageImpl141300d30* CachedErrorMessageImpl141300d30::ScalarDeletingDestructor(uint32_t flags)
+LocalCachedErrorMessageImpl* LocalCachedErrorMessageImpl::ScalarDeletingDestructor(uint32_t flags)
 {
     BSFixedString_dtor(&message);
     BSScript_ICachedErrorMessage_dtor(this);
@@ -18288,10 +18288,10 @@ CachedErrorMessageImpl141300d30* CachedErrorMessageImpl141300d30::ScalarDeleting
     }
     return this;
 }
-}   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_BGSGameScriptCombatEventHandler
+}   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_06ae5809
 
 // @f4 0x141300da0
-namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_BGSGameScriptCombatEventHandler_2 {
+namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_12ff1bd3 {
 extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
 extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
 
@@ -18299,19 +18299,19 @@ void MemoryManager_UpdateInitState(void* manager, int* initState);
 void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
-struct CachedErrorMessageImpl141300da0 {
+struct LocalCachedErrorMessageImpl {
     const void* const* vtable;
     void* capture;
     void* message;
 
-    CachedErrorMessageImpl141300da0* ScalarDeletingDestructor(uint32_t flags);
+    LocalCachedErrorMessageImpl* ScalarDeletingDestructor(uint32_t flags);
 };
 
 void BSFixedString_dtor(void** str);                            // BSFixedString destructor
-void BSScript_ICachedErrorMessage_dtor(CachedErrorMessageImpl141300da0* error); // ErrorMessage base destructor
+void BSScript_ICachedErrorMessage_dtor(LocalCachedErrorMessageImpl* error); // ErrorMessage base destructor
 
 // src: RTTI BSScript::Internal::CachedErrorMessageImpl<lambda>, virtual slot 0 (scalar deleting destructor)
-CachedErrorMessageImpl141300da0* CachedErrorMessageImpl141300da0::ScalarDeletingDestructor(uint32_t flags)
+LocalCachedErrorMessageImpl* LocalCachedErrorMessageImpl::ScalarDeletingDestructor(uint32_t flags)
 {
     BSFixedString_dtor(&message);
     BSScript_ICachedErrorMessage_dtor(this);
@@ -18323,10 +18323,10 @@ CachedErrorMessageImpl141300da0* CachedErrorMessageImpl141300da0::ScalarDeleting
     }
     return this;
 }
-}   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_BGSGameScriptCombatEventHandler_2
+}   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_12ff1bd3
 
 // @f4 0x141300e10
-namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_BGSGameScriptCombatEventHandler_3 {
+namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_466dd68b {
 extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
 extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
 
@@ -18334,19 +18334,19 @@ void MemoryManager_UpdateInitState(void* manager, int* initState);
 void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
-struct CachedErrorMessageImpl141300e10 {
+struct LocalCachedErrorMessageImpl {
     const void* const* vtable;
     void* capture;
     void* message;
 
-    CachedErrorMessageImpl141300e10* ScalarDeletingDestructor(uint32_t flags);
+    LocalCachedErrorMessageImpl* ScalarDeletingDestructor(uint32_t flags);
 };
 
 void BSFixedString_dtor(void** str);                            // BSFixedString destructor
-void BSScript_ICachedErrorMessage_dtor(CachedErrorMessageImpl141300e10* error); // ErrorMessage base destructor
+void BSScript_ICachedErrorMessage_dtor(LocalCachedErrorMessageImpl* error); // ErrorMessage base destructor
 
 // src: RTTI BSScript::Internal::CachedErrorMessageImpl<lambda>, virtual slot 0 (scalar deleting destructor)
-CachedErrorMessageImpl141300e10* CachedErrorMessageImpl141300e10::ScalarDeletingDestructor(uint32_t flags)
+LocalCachedErrorMessageImpl* LocalCachedErrorMessageImpl::ScalarDeletingDestructor(uint32_t flags)
 {
     BSFixedString_dtor(&message);
     BSScript_ICachedErrorMessage_dtor(this);
@@ -18358,10 +18358,10 @@ CachedErrorMessageImpl141300e10* CachedErrorMessageImpl141300e10::ScalarDeleting
     }
     return this;
 }
-}   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_BGSGameScriptCombatEventHandler_3
+}   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_466dd68b
 
 // @f4 0x141300e80
-namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_BGSGameScriptCombatEventHandler_4 {
+namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_58947988 {
 extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
 extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
 
@@ -18369,19 +18369,19 @@ void MemoryManager_UpdateInitState(void* manager, int* initState);
 void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
-struct CachedErrorMessageImpl141300e80 {
+struct LocalCachedErrorMessageImpl {
     const void* const* vtable;
     void* capture;
     void* message;
 
-    CachedErrorMessageImpl141300e80* ScalarDeletingDestructor(uint32_t flags);
+    LocalCachedErrorMessageImpl* ScalarDeletingDestructor(uint32_t flags);
 };
 
 void BSFixedString_dtor(void** str);                            // BSFixedString destructor
-void BSScript_ICachedErrorMessage_dtor(CachedErrorMessageImpl141300e80* error); // ErrorMessage base destructor
+void BSScript_ICachedErrorMessage_dtor(LocalCachedErrorMessageImpl* error); // ErrorMessage base destructor
 
 // src: RTTI BSScript::Internal::CachedErrorMessageImpl<lambda>, virtual slot 0 (scalar deleting destructor)
-CachedErrorMessageImpl141300e80* CachedErrorMessageImpl141300e80::ScalarDeletingDestructor(uint32_t flags)
+LocalCachedErrorMessageImpl* LocalCachedErrorMessageImpl::ScalarDeletingDestructor(uint32_t flags)
 {
     BSFixedString_dtor(&message);
     BSScript_ICachedErrorMessage_dtor(this);
@@ -18393,10 +18393,10 @@ CachedErrorMessageImpl141300e80* CachedErrorMessageImpl141300e80::ScalarDeleting
     }
     return this;
 }
-}   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_BGSGameScriptCombatEventHandler_4
+}   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_58947988
 
 // @f4 0x141300ef0
-namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_BGSGameScriptCombatEventHandler_5 {
+namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_5f801f6d {
 extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
 extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
 
@@ -18404,19 +18404,19 @@ void MemoryManager_UpdateInitState(void* manager, int* initState);
 void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
-struct CachedErrorMessageImpl141300ef0 {
+struct LocalCachedErrorMessageImpl {
     const void* const* vtable;
     void* capture;
     void* message;
 
-    CachedErrorMessageImpl141300ef0* ScalarDeletingDestructor(uint32_t flags);
+    LocalCachedErrorMessageImpl* ScalarDeletingDestructor(uint32_t flags);
 };
 
 void BSFixedString_dtor(void** str);                            // BSFixedString destructor
-void BSScript_ICachedErrorMessage_dtor(CachedErrorMessageImpl141300ef0* error); // ErrorMessage base destructor
+void BSScript_ICachedErrorMessage_dtor(LocalCachedErrorMessageImpl* error); // ErrorMessage base destructor
 
 // src: RTTI BSScript::Internal::CachedErrorMessageImpl<lambda>, virtual slot 0 (scalar deleting destructor)
-CachedErrorMessageImpl141300ef0* CachedErrorMessageImpl141300ef0::ScalarDeletingDestructor(uint32_t flags)
+LocalCachedErrorMessageImpl* LocalCachedErrorMessageImpl::ScalarDeletingDestructor(uint32_t flags)
 {
     BSFixedString_dtor(&message);
     BSScript_ICachedErrorMessage_dtor(this);
@@ -18428,17 +18428,17 @@ CachedErrorMessageImpl141300ef0* CachedErrorMessageImpl141300ef0::ScalarDeleting
     }
     return this;
 }
-}   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_BGSGameScriptCombatEventHandler_5
+}   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_5f801f6d
 
 // @f4 0x141300f60
-namespace ns_GameScript_DispatchAndClean_scalar_deleting_dtor_BGSGameScriptCombatEventHandler {
+namespace ns_GameScript_DispatchAndClean_scalar_deleting_dtor_HitRegistrationList {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void GameScript_DispatchAndClean_GameScript_Internal_HitRegistrationList_dtor(void*, int);
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* GameScript_DispatchAndClean_scalar_deleting_dtor_BGSGameScriptCombatEventHandler(void* apArg1, int apArg2)
+void* GameScript_DispatchAndClean_scalar_deleting_dtor_HitRegistrationList(void* apArg1, int apArg2)
 {
     GameScript_DispatchAndClean_GameScript_Internal_HitRegistrationList_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
@@ -18451,19 +18451,19 @@ void* GameScript_DispatchAndClean_scalar_deleting_dtor_BGSGameScriptCombatEventH
     }
     return apArg1;
 }
-}   // namespace ns_GameScript_DispatchAndClean_scalar_deleting_dtor_BGSGameScriptCombatEventHandler
+}   // namespace ns_GameScript_DispatchAndClean_scalar_deleting_dtor_HitRegistrationList
 
 // @f4 0x141300fc0
-namespace ns_GameScript_DispatchAndClean_scalar_deleting_dtor_BGSGameScriptCombatEventHandler_2 {
+namespace ns_GameScript_DispatchAndClean_scalar_deleting_dtor_MagicEffectApplyRegistrationList {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void GameScript_DispatchAndClean_dtor_BGSGameScriptCombatEventHandler(void*, int);
+void GameScript_DispatchAndClean_dtor_MagicEffectApplyRegistrationList(void*, int);
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* GameScript_DispatchAndClean_scalar_deleting_dtor_BGSGameScriptCombatEventHandler_2(void* apArg1, int apArg2)
+void* GameScript_DispatchAndClean_scalar_deleting_dtor_MagicEffectApplyRegistrationList(void* apArg1, int apArg2)
 {
-    GameScript_DispatchAndClean_dtor_BGSGameScriptCombatEventHandler(apArg1, apArg2);
+    GameScript_DispatchAndClean_dtor_MagicEffectApplyRegistrationList(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -18474,19 +18474,19 @@ void* GameScript_DispatchAndClean_scalar_deleting_dtor_BGSGameScriptCombatEventH
     }
     return apArg1;
 }
-}   // namespace ns_GameScript_DispatchAndClean_scalar_deleting_dtor_BGSGameScriptCombatEventHandler_2
+}   // namespace ns_GameScript_DispatchAndClean_scalar_deleting_dtor_MagicEffectApplyRegistrationList
 
 // @f4 0x141301020
-namespace ns_GameScript_DispatchAndClean_scalar_deleting_dtor_BGSGameScriptCombatEventHandler_3 {
+namespace ns_GameScript_DispatchAndClean_scalar_deleting_dtor_RadiationDamageRegistrationList {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void GameScript_DispatchAndClean_dtor_BGSGameScriptCombatEventHandler_2(void*, int);
+void GameScript_DispatchAndClean_dtor_RadiationDamageRegistrationList(void*, int);
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* GameScript_DispatchAndClean_scalar_deleting_dtor_BGSGameScriptCombatEventHandler_3(void* apArg1, int apArg2)
+void* GameScript_DispatchAndClean_scalar_deleting_dtor_RadiationDamageRegistrationList(void* apArg1, int apArg2)
 {
-    GameScript_DispatchAndClean_dtor_BGSGameScriptCombatEventHandler_2(apArg1, apArg2);
+    GameScript_DispatchAndClean_dtor_RadiationDamageRegistrationList(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -18497,14 +18497,14 @@ void* GameScript_DispatchAndClean_scalar_deleting_dtor_BGSGameScriptCombatEventH
     }
     return apArg1;
 }
-}   // namespace ns_GameScript_DispatchAndClean_scalar_deleting_dtor_BGSGameScriptCombatEventHandler_3
+}   // namespace ns_GameScript_DispatchAndClean_scalar_deleting_dtor_RadiationDamageRegistrationList
 
 // @f4 0x141301080
-namespace ns_std_Func_base_scalar_deleting_dtor_BGSGameScriptCombatEventHandler {
+namespace ns_std_Func_base_scalar_deleting_dtor_HitRegistrationList {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t std_Func_base_vftable_25[];
+extern uint8_t std_Func_base_vftable_HitRegistrationList[];
 void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
 void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
@@ -18516,21 +18516,21 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* std_Func_base_scalar_deleting_dtor_BGSGameScriptCombatEventHandler(void** self, uint32_t flags) {
-    *self = std_Func_base_vftable_25;
+void* std_Func_base_scalar_deleting_dtor_HitRegistrationList(void** self, uint32_t flags) {
+    *self = std_Func_base_vftable_HitRegistrationList;
     if (flags & 1) {
         HeapFree(self);
     }
     return self;
 }
-}   // namespace ns_std_Func_base_scalar_deleting_dtor_BGSGameScriptCombatEventHandler
+}   // namespace ns_std_Func_base_scalar_deleting_dtor_HitRegistrationList
 
 // @f4 0x1413010d0
-namespace ns_std_Func_base_scalar_deleting_dtor_BGSGameScriptCombatEventHandler_2 {
+namespace ns_std_Func_base_scalar_deleting_dtor_MagicEffectApplyRegistrationList {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t std_Func_base_vftable_26[];
+extern uint8_t std_Func_base_vftable_MagicEffectApplyRegistrationList[];
 void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
 void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
@@ -18542,21 +18542,21 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* std_Func_base_scalar_deleting_dtor_BGSGameScriptCombatEventHandler_2(void** self, uint32_t flags) {
-    *self = std_Func_base_vftable_26;
+void* std_Func_base_scalar_deleting_dtor_MagicEffectApplyRegistrationList(void** self, uint32_t flags) {
+    *self = std_Func_base_vftable_MagicEffectApplyRegistrationList;
     if (flags & 1) {
         HeapFree(self);
     }
     return self;
 }
-}   // namespace ns_std_Func_base_scalar_deleting_dtor_BGSGameScriptCombatEventHandler_2
+}   // namespace ns_std_Func_base_scalar_deleting_dtor_MagicEffectApplyRegistrationList
 
 // @f4 0x141301120
-namespace ns_std_Func_base_scalar_deleting_dtor_BGSGameScriptCombatEventHandler_3 {
+namespace ns_std_Func_base_scalar_deleting_dtor_RadiationDamageRegistrationList {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t std_Func_base_vftable_27[];
+extern uint8_t std_Func_base_vftable_RadiationDamageRegistrationList[];
 void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
 void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
@@ -18568,21 +18568,21 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* std_Func_base_scalar_deleting_dtor_BGSGameScriptCombatEventHandler_3(void** self, uint32_t flags) {
-    *self = std_Func_base_vftable_27;
+void* std_Func_base_scalar_deleting_dtor_RadiationDamageRegistrationList(void** self, uint32_t flags) {
+    *self = std_Func_base_vftable_RadiationDamageRegistrationList;
     if (flags & 1) {
         HeapFree(self);
     }
     return self;
 }
-}   // namespace ns_std_Func_base_scalar_deleting_dtor_BGSGameScriptCombatEventHandler_3
+}   // namespace ns_std_Func_base_scalar_deleting_dtor_RadiationDamageRegistrationList
 
 // @f4 0x141301170
-namespace ns_std_Func_impl_scalar_deleting_dtor_BGSGameScriptCombatEventHandler {
+namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_39ffcfa6 {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t std_Func_base_vftable_9[];
+extern uint8_t std_Func_base_vftable_BSScrapArray[];
 void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
 void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
@@ -18594,21 +18594,21 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* std_Func_impl_scalar_deleting_dtor_BGSGameScriptCombatEventHandler(void** self, uint32_t flags) {
-    *self = std_Func_base_vftable_9;
+void* std_Func_impl_scalar_deleting_dtor_lambda_39ffcfa6(void** self, uint32_t flags) {
+    *self = std_Func_base_vftable_BSScrapArray;
     if (flags & 1) {
         HeapFree(self);
     }
     return self;
 }
-}   // namespace ns_std_Func_impl_scalar_deleting_dtor_BGSGameScriptCombatEventHandler
+}   // namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_39ffcfa6
 
 // @f4 0x1413011c0
-namespace ns_std_Func_impl_scalar_deleting_dtor_BGSGameScriptCombatEventHandler_2 {
+namespace ns_std_Func_impl_scalar_deleting_dtor_MagicEffectApplyRegistrationList {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t std_Func_base_vftable_26[];
+extern uint8_t std_Func_base_vftable_MagicEffectApplyRegistrationList[];
 void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
 void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
@@ -18620,21 +18620,21 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* std_Func_impl_scalar_deleting_dtor_BGSGameScriptCombatEventHandler_2(void** self, uint32_t flags) {
-    *self = std_Func_base_vftable_26;
+void* std_Func_impl_scalar_deleting_dtor_MagicEffectApplyRegistrationList(void** self, uint32_t flags) {
+    *self = std_Func_base_vftable_MagicEffectApplyRegistrationList;
     if (flags & 1) {
         HeapFree(self);
     }
     return self;
 }
-}   // namespace ns_std_Func_impl_scalar_deleting_dtor_BGSGameScriptCombatEventHandler_2
+}   // namespace ns_std_Func_impl_scalar_deleting_dtor_MagicEffectApplyRegistrationList
 
 // @f4 0x141301210
-namespace ns_std_Func_impl_scalar_deleting_dtor_BGSGameScriptCombatEventHandler_3 {
+namespace ns_std_Func_impl_scalar_deleting_dtor_HitRegistrationList {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t std_Func_base_vftable_25[];
+extern uint8_t std_Func_base_vftable_HitRegistrationList[];
 void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
 void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
@@ -18646,18 +18646,18 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* std_Func_impl_scalar_deleting_dtor_BGSGameScriptCombatEventHandler_3(void** self, uint32_t flags) {
-    *self = std_Func_base_vftable_25;
+void* std_Func_impl_scalar_deleting_dtor_HitRegistrationList(void** self, uint32_t flags) {
+    *self = std_Func_base_vftable_HitRegistrationList;
     if (flags & 1) {
         HeapFree(self);
     }
     return self;
 }
-}   // namespace ns_std_Func_impl_scalar_deleting_dtor_BGSGameScriptCombatEventHandler_3
+}   // namespace ns_std_Func_impl_scalar_deleting_dtor_HitRegistrationList
 
 // @f4 0x141301260
-namespace ns_std_Func_impl_scalar_deleting_dtor_BGSGameScriptCombatEventHandler_4 {
-extern const unsigned char std_Func_base_vftable_27[];  // base vtable (_Func_base)
+namespace ns_std_Func_impl_scalar_deleting_dtor_RadiationDamageRegistrationList {
+extern const unsigned char std_Func_base_vftable_RadiationDamageRegistrationList[];  // base vtable (_Func_base)
 extern unsigned char MemoryManager_Instance_cbuffer[];        // MemoryManager cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;           // MemoryManager initFence
 
@@ -18665,9 +18665,9 @@ extern void MemoryManager_UpdateInitState(void *cbuffer, unsigned int *fence);  
 extern void MemoryManager_Deallocate(void *cbuffer, void *ptr, bool zero); // MemoryManager::Deallocate  // src: PDB 1.10.155
 
 // std::_Func_impl<...>::`scalar deleting destructor'  // src: PDB 1.10.155
-void *std_Func_impl_scalar_deleting_dtor_BGSGameScriptCombatEventHandler_4(void *thisPtr, int shouldDeallocate)
+void *std_Func_impl_scalar_deleting_dtor_RadiationDamageRegistrationList(void *thisPtr, int shouldDeallocate)
 {
-    *reinterpret_cast<const void **>(thisPtr) = std_Func_base_vftable_27;
+    *reinterpret_cast<const void **>(thisPtr) = std_Func_base_vftable_RadiationDamageRegistrationList;
 
     if (shouldDeallocate & 1)
     {
@@ -18677,14 +18677,14 @@ void *std_Func_impl_scalar_deleting_dtor_BGSGameScriptCombatEventHandler_4(void 
     }
     return thisPtr;
 }
-}   // namespace ns_std_Func_impl_scalar_deleting_dtor_BGSGameScriptCombatEventHandler_4
+}   // namespace ns_std_Func_impl_scalar_deleting_dtor_RadiationDamageRegistrationList
 
 // @f4 0x1413012b0
-namespace ns_std_Func_impl_scalar_deleting_dtor_BGSGameScriptCombatEventHandler_5 {
+namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_b3fc61b5 {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t std_Func_base_vftable_9[];
+extern uint8_t std_Func_base_vftable_BSScrapArray[];
 void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
 void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
@@ -18696,21 +18696,21 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* std_Func_impl_scalar_deleting_dtor_BGSGameScriptCombatEventHandler_5(void** self, uint32_t flags) {
-    *self = std_Func_base_vftable_9;
+void* std_Func_impl_scalar_deleting_dtor_lambda_b3fc61b5(void** self, uint32_t flags) {
+    *self = std_Func_base_vftable_BSScrapArray;
     if (flags & 1) {
         HeapFree(self);
     }
     return self;
 }
-}   // namespace ns_std_Func_impl_scalar_deleting_dtor_BGSGameScriptCombatEventHandler_5
+}   // namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_b3fc61b5
 
 // @f4 0x141301300
-namespace ns_std_Func_impl_scalar_deleting_dtor_BGSGameScriptCombatEventHandler_6 {
+namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_c09462a9 {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t std_Func_base_vftable_9[];
+extern uint8_t std_Func_base_vftable_BSScrapArray[];
 void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
 void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
@@ -18722,14 +18722,14 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* std_Func_impl_scalar_deleting_dtor_BGSGameScriptCombatEventHandler_6(void** self, uint32_t flags) {
-    *self = std_Func_base_vftable_9;
+void* std_Func_impl_scalar_deleting_dtor_lambda_c09462a9(void** self, uint32_t flags) {
+    *self = std_Func_base_vftable_BSScrapArray;
     if (flags & 1) {
         HeapFree(self);
     }
     return self;
 }
-}   // namespace ns_std_Func_impl_scalar_deleting_dtor_BGSGameScriptCombatEventHandler_6
+}   // namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_c09462a9
 
 // @f4 0x141301350
 namespace ns_GameScript_CombatEventHandler_scalar_deleting_dtor {
@@ -18775,10 +18775,10 @@ struct BSTArrayBase_dtor_ : public BSTArrayBase
 };
 
 template <class T>
-class BSTArray_1413013b0 : public BSTArrayHeapAllocator_dtor_, public BSTArrayBase_dtor_
+class LocalBSTArray : public BSTArrayHeapAllocator_dtor_, public BSTArrayBase_dtor_
 {
 public:
-    ~BSTArray_1413013b0() throw()
+    ~LocalBSTArray() throw()
     {
         if (data)
         {
@@ -18801,7 +18801,7 @@ public:
     }
 
     void* unknown00;                    // 0x00
-    BSTArray_1413013b0<void*> items;    // 0x08
+    LocalBSTArray<void*> items;    // 0x08
 };
 
 void* Holder::GameScript_HitFilterSet_scalar_deleting_dtor(uint32_t flags)
@@ -18823,14 +18823,14 @@ struct ManagedObject {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 
-void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_2(void* member);
-void BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler_2(void* members, void (*destroy)(void*), bool flag);
+void BSTScatterTableKernel_NoOpFunctor_HitFilterSet(void* member);
+void BSTScatterTableBase_KillTable_HitFilterSet(void* members, void (*destroy)(void*), bool flag);
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 void* GameScript_Internal_HitRegistrationList_scalar_deleting_dtor(ManagedObject* object, uint32_t flags)
 {
-    BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler_2(object->members, BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_2, true);
+    BSTScatterTableBase_KillTable_HitFilterSet(object->members, BSTScatterTableKernel_NoOpFunctor_HitFilterSet, true);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -18861,10 +18861,10 @@ struct BSTArrayBase_dtor_ : public BSTArrayBase
 };
 
 template <class T>
-class BSTArray_1413014b0 : public BSTArrayHeapAllocator_dtor_, public BSTArrayBase_dtor_
+class LocalBSTArray : public BSTArrayHeapAllocator_dtor_, public BSTArrayBase_dtor_
 {
 public:
-    ~BSTArray_1413014b0() throw()
+    ~LocalBSTArray() throw()
     {
         if (data)
         {
@@ -18887,7 +18887,7 @@ public:
     }
 
     void* unknown00;                    // 0x00
-    BSTArray_1413014b0<void*> items;    // 0x08
+    LocalBSTArray<void*> items;    // 0x08
 };
 
 void* Holder::GameScript_MagicEffectApplyFilterSet_scalar_deleting_dtor(uint32_t flags)
@@ -18909,14 +18909,14 @@ struct ManagedObject {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 
-void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_3(void* member);
-void BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler_3(void* members, void (*destroy)(void*), bool flag);
+void BSTScatterTableKernel_NoOpFunctor_MagicEffectApplyFilterSet(void* member);
+void BSTScatterTableBase_KillTable_MagicEffectApplyFilterSet(void* members, void (*destroy)(void*), bool flag);
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 void* GameScript_Internal_MagicEffectApplyRegistrationList_scalar_deleting_dtor(ManagedObject* object, uint32_t flags)
 {
-    BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler_3(object->members, BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_3, true);
+    BSTScatterTableBase_KillTable_MagicEffectApplyFilterSet(object->members, BSTScatterTableKernel_NoOpFunctor_MagicEffectApplyFilterSet, true);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -18936,14 +18936,14 @@ struct ManagedObject {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 
-void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler(void* member);
-void BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler(void* members, void (*destroy)(void*), bool flag);
+void BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy(void* member);
+void BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(void* members, void (*destroy)(void*), bool flag);
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 void* GameScript_Internal_RadiationDamageRegistrationList_scalar_deleting_dtor(ManagedObject* object, uint32_t flags)
 {
-    BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler(object->members, BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler, true);
+    BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(object->members, BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy, true);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -19026,7 +19026,7 @@ uint32_t GameScript_Anonymous_namespace_HitFilterArray::AddUninitialized()
 }   // namespace ns_BSTArray_GameScript_HitFilter_BSTArrayHeapAllocator_AddUninitialized
 
 // @f4 0x1413017c0
-namespace ns_BSTArray_AddUninitialized_BGSGameScriptCombatEventHandler {
+namespace ns_BSTArray_AddUninitialized_MagicEffectApplyFilter {
 struct GameScript_Anonymous_namespace_MagicEffectApplyFilter;  // GameScript::`anonymous_namespace'::MagicEffectApplyFilter
 
 // BSTArray<GameScript::`anonymous_namespace'::MagicEffectApplyFilter, BSTArrayHeapAllocator>
@@ -19041,10 +19041,10 @@ uint32_t GameScript_Anonymous_namespace_MagicEffectApplyFilterArray::AddUninitia
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(GameScript::`anonymous_namespace'::MagicEffectApplyFilter) */);
 }
-}   // namespace ns_BSTArray_AddUninitialized_BGSGameScriptCombatEventHandler
+}   // namespace ns_BSTArray_AddUninitialized_MagicEffectApplyFilter
 
 // @f4 0x141301800
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSGameScriptCombatEventHandler {
+namespace ns_BSTScatterTableHeapAllocator_Allocate_BSScript_Object_BSTSetKeyValuePolicy {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -19054,7 +19054,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_BGSGameScriptCombatEventHandler(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_BSScript_Object_BSTSetKeyValuePolicy(ArrayAllocator*, uint32_t count)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -19062,10 +19062,10 @@ void* BSTScatterTableHeapAllocator_Allocate_BGSGameScriptCombatEventHandler(Arra
     const size_t elementSize = 16;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSGameScriptCombatEventHandler
+}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSScript_Object_BSTSetKeyValuePolicy
 
 // @f4 0x141301850
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSGameScriptCombatEventHandler_2 {
+namespace ns_BSTScatterTableHeapAllocator_Allocate_HitFilterSet {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -19075,7 +19075,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_BGSGameScriptCombatEventHandler_2(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_HitFilterSet(ArrayAllocator*, uint32_t count)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -19083,10 +19083,10 @@ void* BSTScatterTableHeapAllocator_Allocate_BGSGameScriptCombatEventHandler_2(Ar
     const size_t elementSize = 24;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSGameScriptCombatEventHandler_2
+}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_HitFilterSet
 
 // @f4 0x1413018a0
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSGameScriptCombatEventHandler_3 {
+namespace ns_BSTScatterTableHeapAllocator_Allocate_MagicEffectApplyFilterSet {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -19096,7 +19096,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_BGSGameScriptCombatEventHandler_3(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_MagicEffectApplyFilterSet(ArrayAllocator*, uint32_t count)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -19104,10 +19104,10 @@ void* BSTScatterTableHeapAllocator_Allocate_BGSGameScriptCombatEventHandler_3(Ar
     const size_t elementSize = 24;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSGameScriptCombatEventHandler_3
+}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_MagicEffectApplyFilterSet
 
 // @f4 0x1413018f0
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSGameScriptCombatEventHandler_4 {
+namespace ns_BSTScatterTableHeapAllocator_Allocate_HitRegistrationList {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -19117,7 +19117,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_BGSGameScriptCombatEventHandler_4(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_HitRegistrationList(ArrayAllocator*, uint32_t count)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -19125,10 +19125,10 @@ void* BSTScatterTableHeapAllocator_Allocate_BGSGameScriptCombatEventHandler_4(Ar
     const size_t elementSize = 24;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSGameScriptCombatEventHandler_4
+}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_HitRegistrationList
 
 // @f4 0x141301940
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSGameScriptCombatEventHandler_5 {
+namespace ns_BSTScatterTableHeapAllocator_Allocate_MagicEffectApplyRegistrationList {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -19138,7 +19138,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_BGSGameScriptCombatEventHandler_5(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_MagicEffectApplyRegistrationList(ArrayAllocator*, uint32_t count)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -19146,10 +19146,10 @@ void* BSTScatterTableHeapAllocator_Allocate_BGSGameScriptCombatEventHandler_5(Ar
     const size_t elementSize = 24;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSGameScriptCombatEventHandler_5
+}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_MagicEffectApplyRegistrationList
 
 // @f4 0x141301990
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSGameScriptCombatEventHandler_6 {
+namespace ns_BSTScatterTableHeapAllocator_Allocate_RadiationDamageRegistrationList {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -19159,7 +19159,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_BGSGameScriptCombatEventHandler_6(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_RadiationDamageRegistrationList(ArrayAllocator*, uint32_t count)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -19167,7 +19167,7 @@ void* BSTScatterTableHeapAllocator_Allocate_BGSGameScriptCombatEventHandler_6(Ar
     const size_t elementSize = 24;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSGameScriptCombatEventHandler_6
+}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_RadiationDamageRegistrationList
 
 // @f4 0x141301cc0
 namespace ns_BSTArray_GameScript_HitFilter_BSTArrayHeapAllocator_Clear {
@@ -19212,11 +19212,11 @@ void GameScript_Anonymous_namespace_MagicEffectApplyFilterArray::Clear(bool free
 }   // namespace ns_BSTArray_GameScript_MagicEffectApplyFilter_BSTArrayHeapAllocator_Clear
 
 // @f4 0x141301de0
-namespace ns_BSTScatterTableKernel_ConstructEntry_BGSGameScriptCombatEventHandler {
+namespace ns_BSTScatterTableKernel_ConstructEntry_Object_BSTSetKeyValuePolicy {
 void BSScript_Object_IncRef(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTScatterTableKernel_ConstructEntry_BGSGameScriptCombatEventHandler(char* arg0, char* arg1, char* arg2)
+void BSTScatterTableKernel_ConstructEntry_Object_BSTSetKeyValuePolicy(char* arg0, char* arg1, char* arg2)
 {
     if (arg0 != 0) {
         char* value1 = *reinterpret_cast<char**>(arg2);
@@ -19228,10 +19228,10 @@ void BSTScatterTableKernel_ConstructEntry_BGSGameScriptCombatEventHandler(char* 
         *reinterpret_cast<char**>((arg0 + 0x8)) = arg1;
     }
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_BGSGameScriptCombatEventHandler
+}   // namespace ns_BSTScatterTableKernel_ConstructEntry_Object_BSTSetKeyValuePolicy
 
 // @f4 0x141301e20
-namespace ns_BSTScatterTableKernel_ConstructEntry_BGSGameScriptCombatEventHandler_2 {
+namespace ns_BSTScatterTableKernel_ConstructEntry_HitFilterSet {
 struct TargetObject
 {
     void* unknown000;
@@ -19243,7 +19243,7 @@ void BSScript_Object_IncRef(void* ptr);
 
 extern "C" long _InterlockedIncrement(long* addend);
 
-void BSTScatterTableKernel_ConstructEntry_BGSGameScriptCombatEventHandler_2(TargetObject* object, void* value, void** source, void** refCount)
+void BSTScatterTableKernel_ConstructEntry_HitFilterSet(TargetObject* object, void* value, void** source, void** refCount)
 {
     if (object == NULL)
         return;
@@ -19255,10 +19255,10 @@ void BSTScatterTableKernel_ConstructEntry_BGSGameScriptCombatEventHandler_2(Targ
         _InterlockedIncrement((long*)*refCount);
     object->unknown010 = value;
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_BGSGameScriptCombatEventHandler_2
+}   // namespace ns_BSTScatterTableKernel_ConstructEntry_HitFilterSet
 
 // @f4 0x141301e80
-namespace ns_BSTScatterTableKernel_ConstructEntry_BGSGameScriptCombatEventHandler_3 {
+namespace ns_BSTScatterTableKernel_ConstructEntry_MagicEffectApplyFilterSet {
 struct Resource;
 struct CallbackTarget;
 
@@ -19300,7 +19300,7 @@ struct ResourceCallback
     CallbackTarget* target;
 };
 
-void BSTScatterTableKernel_ConstructEntry_BGSGameScriptCombatEventHandler_3(ResourceCallback* destination, CallbackTarget* target, const ResourceRef& resource, const CallbackLifetime& lifetime)
+void BSTScatterTableKernel_ConstructEntry_MagicEffectApplyFilterSet(ResourceCallback* destination, CallbackTarget* target, const ResourceRef& resource, const CallbackLifetime& lifetime)
 {
     if (destination)
     {
@@ -19309,7 +19309,7 @@ void BSTScatterTableKernel_ConstructEntry_BGSGameScriptCombatEventHandler_3(Reso
         destination->target = target;
     }
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_BGSGameScriptCombatEventHandler_3
+}   // namespace ns_BSTScatterTableKernel_ConstructEntry_MagicEffectApplyFilterSet
 
 // @f4 0x141301f70
 namespace ns_BSScript_TypeTraits_BGSProjectile_CreateVarFromValue {
@@ -19334,7 +19334,7 @@ void* BSScript_TypeTraits_EffectSetting_CreateVarFromValue_BGSGameScriptCombatEv
 }   // namespace ns_BSScript_TypeTraits_EffectSetting_CreateVarFromValue_BGSGameScriptCombatEventHandler
 
 // @f4 0x141301fb0
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSGameScriptCombatEventHandler {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSScript_Object_BSTSetKeyValuePolicy {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -19343,17 +19343,17 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BGSGameScriptCombatEventHandler(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_BSScript_Object_BSTSetKeyValuePolicy(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSGameScriptCombatEventHandler
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSScript_Object_BSTSetKeyValuePolicy
 
 // @f4 0x141301ff0
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSGameScriptCombatEventHandler_2 {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_HitFilterSet {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -19362,17 +19362,17 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BGSGameScriptCombatEventHandler_2(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_HitFilterSet(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSGameScriptCombatEventHandler_2
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_HitFilterSet
 
 // @f4 0x141302030
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSGameScriptCombatEventHandler_3 {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_MagicEffectApplyFilterSet {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -19381,17 +19381,17 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BGSGameScriptCombatEventHandler_3(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_MagicEffectApplyFilterSet(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSGameScriptCombatEventHandler_3
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_MagicEffectApplyFilterSet
 
 // @f4 0x141302070
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSGameScriptCombatEventHandler_4 {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_HitRegistrationList {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -19400,17 +19400,17 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BGSGameScriptCombatEventHandler_4(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_HitRegistrationList(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSGameScriptCombatEventHandler_4
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_HitRegistrationList
 
 // @f4 0x1413020b0
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSGameScriptCombatEventHandler_5 {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_MagicEffectApplyRegistrationList {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -19419,17 +19419,17 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BGSGameScriptCombatEventHandler_5(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_MagicEffectApplyRegistrationList(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSGameScriptCombatEventHandler_5
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_MagicEffectApplyRegistrationList
 
 // @f4 0x1413020f0
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSGameScriptCombatEventHandler_6 {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_RadiationDamageRegistrationList {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -19438,29 +19438,29 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BGSGameScriptCombatEventHandler_6(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_RadiationDamageRegistrationList(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSGameScriptCombatEventHandler_6
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_RadiationDamageRegistrationList
 
 // @f4 0x1413023c0
-namespace ns_BSTHashMapBase_GetAt_BGSGameScriptCombatEventHandler {
+namespace ns_BSTHashMapBase_GetAt_HitFilterSet {
 struct HashTable;
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t& hash, void* key, uint32_t seed);  // CalculateCRC32_64 (src: F4SE 0.6.23 GameUtilities.cpp)
-bool BSTScatterTableKernel_GetAt_BGSGameScriptCombatEventHandler(HashTable* table, void* entries, uint32_t hash, void* const& key, void*& value);
+void BSCRC32_GenerateCRC_uint64(uint32_t& hash, void* key, uint32_t seed);  // CalculateCRC32_64 (src: F4SE 0.6.23 GameUtilities.cpp)
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler(HashTable* table, void* entries, uint32_t hash, void* const& key, void*& value);
 
 struct HashTable
 {
     bool Lookup(void* const& key, void*& value)
     {
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, key, 0);
-        return BSTScatterTableKernel_GetAt_BGSGameScriptCombatEventHandler(this, entries, hash, key, value);
+        BSCRC32_GenerateCRC_uint64(hash, key, 0);
+        return BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler(this, entries, hash, key, value);
     }
 
     uint8_t unknown000[0x20];
@@ -19474,26 +19474,26 @@ struct TableOwner
 };
 
 // Looks a key up in the owner's table and returns whether it was found.
-bool BSTHashMapBase_GetAt_BGSGameScriptCombatEventHandler(TableOwner* owner, void* const& key, void*& value)
+bool BSTHashMapBase_GetAt_HitFilterSet(TableOwner* owner, void* const& key, void*& value)
 {
     return owner->table.Lookup(key, value);
 }
-}   // namespace ns_BSTHashMapBase_GetAt_BGSGameScriptCombatEventHandler
+}   // namespace ns_BSTHashMapBase_GetAt_HitFilterSet
 
 // @f4 0x141302420
-namespace ns_BSTHashMapBase_GetAt_BGSGameScriptCombatEventHandler_2 {
+namespace ns_BSTHashMapBase_GetAt_MagicEffectApplyFilterSet {
 struct HashTable;
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t& hash, void* key, uint32_t seed);  // CalculateCRC32_64 (src: F4SE 0.6.23 GameUtilities.cpp)
-bool BSTScatterTableKernel_GetAt_BGSGameScriptCombatEventHandler_3(HashTable* table, void* entries, uint32_t hash, void* const& key, void*& value);
+void BSCRC32_GenerateCRC_uint64(uint32_t& hash, void* key, uint32_t seed);  // CalculateCRC32_64 (src: F4SE 0.6.23 GameUtilities.cpp)
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_2(HashTable* table, void* entries, uint32_t hash, void* const& key, void*& value);
 
 struct HashTable
 {
     bool Lookup(void* const& key, void*& value)
     {
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, key, 0);
-        return BSTScatterTableKernel_GetAt_BGSGameScriptCombatEventHandler_3(this, entries, hash, key, value);
+        BSCRC32_GenerateCRC_uint64(hash, key, 0);
+        return BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_2(this, entries, hash, key, value);
     }
 
     uint8_t unknown000[0x20];
@@ -19507,14 +19507,14 @@ struct TableOwner
 };
 
 // Looks a key up in the owner's table and returns whether it was found.
-bool BSTHashMapBase_GetAt_BGSGameScriptCombatEventHandler_2(TableOwner* owner, void* const& key, void*& value)
+bool BSTHashMapBase_GetAt_MagicEffectApplyFilterSet(TableOwner* owner, void* const& key, void*& value)
 {
     return owner->table.Lookup(key, value);
 }
-}   // namespace ns_BSTHashMapBase_GetAt_BGSGameScriptCombatEventHandler_2
+}   // namespace ns_BSTHashMapBase_GetAt_MagicEffectApplyFilterSet
 
 // @f4 0x1413024b0
-namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptCombatEventHandler_6 {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_3 {
 // Hash table lookup: walks the chain of the bucket the hash selects and returns the entry holding the key, or null.
 
 struct KeyedEntry
@@ -19526,7 +19526,7 @@ struct KeyedEntry
 
 struct KeyedTable
 {
-	KeyedEntry* BSTScatterTableKernel_GetAt_BGSGameScriptCombatEventHandler_6(KeyedEntry* a_entries, uint32_t a_hash, const uint64_t& a_key);
+	KeyedEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_3(KeyedEntry* a_entries, uint32_t a_hash, const uint64_t& a_key);
 
 	uint32_t unk00;        // 00
 	uint32_t capacity;     // 04
@@ -19535,7 +19535,7 @@ struct KeyedTable
 	KeyedEntry* eolPtr;    // 10
 };
 
-KeyedEntry* KeyedTable::BSTScatterTableKernel_GetAt_BGSGameScriptCombatEventHandler_6(KeyedEntry* a_entries, uint32_t a_hash, const uint64_t& a_key)
+KeyedEntry* KeyedTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_3(KeyedEntry* a_entries, uint32_t a_hash, const uint64_t& a_key)
 {
 	KeyedEntry* result = 0;
 	if (a_entries) {
@@ -19552,10 +19552,10 @@ KeyedEntry* KeyedTable::BSTScatterTableKernel_GetAt_BGSGameScriptCombatEventHand
 	}
 	return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptCombatEventHandler_6
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_3
 
 // @f4 0x141302510
-namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptCombatEventHandler_7 {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_4 {
 struct ScatterEntry
 {
     const void* key;
@@ -19570,10 +19570,10 @@ struct ScatterTable
     uint32_t freeHint;
     ScatterEntry* endOfChain;
 
-    ScatterEntry* BSTScatterTableKernel_GetAt_BGSGameScriptCombatEventHandler_7(ScatterEntry* buckets, uint32_t hash, const void* const& key) const;
+    ScatterEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_4(ScatterEntry* buckets, uint32_t hash, const void* const& key) const;
 };
 
-ScatterEntry* ScatterTable::BSTScatterTableKernel_GetAt_BGSGameScriptCombatEventHandler_7(ScatterEntry* buckets, uint32_t hash, const void* const& key) const
+ScatterEntry* ScatterTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_4(ScatterEntry* buckets, uint32_t hash, const void* const& key) const
 {
     ScatterEntry* found = 0;
     if (buckets)
@@ -19595,10 +19595,10 @@ ScatterEntry* ScatterTable::BSTScatterTableKernel_GetAt_BGSGameScriptCombatEvent
     }
     return found;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptCombatEventHandler_7
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_4
 
 // @f4 0x141302570
-namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptCombatEventHandler_8 {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_4 {
 struct TableEntry {
     uint64_t key;
     uint64_t value;
@@ -19611,10 +19611,10 @@ struct HashTable {
     uint64_t unk08;
     TableEntry* sentinel;
 
-    TableEntry* BSTScatterTableKernel_GetAt_BGSGameScriptCombatEventHandler_8(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
+    TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_4(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSGameScriptCombatEventHandler_8(TableEntry* table, uint32_t hash, const uint64_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_4(TableEntry* table, uint32_t hash, const uint64_t& key) const {
     TableEntry* res = 0;
     if (table) {
         TableEntry* entry = &table[hash & (capacity - 1)];
@@ -19631,10 +19631,10 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSGameScriptCombatEventHandl
     }
     return res;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptCombatEventHandler_8
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_4
 
 // @f4 0x1413025d0
-namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptCombatEventHandler_9 {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_5 {
 struct TableEntry {
     uint64_t key;
     uint64_t value;
@@ -19647,10 +19647,10 @@ struct HashTable {
     uint64_t unk08;
     TableEntry* sentinel;
 
-    TableEntry* BSTScatterTableKernel_GetAt_BGSGameScriptCombatEventHandler_9(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
+    TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_5(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSGameScriptCombatEventHandler_9(TableEntry* table, uint32_t hash, const uint64_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_5(TableEntry* table, uint32_t hash, const uint64_t& key) const {
     TableEntry* res = 0;
     if (table) {
         TableEntry* entry = &table[hash & (capacity - 1)];
@@ -19667,10 +19667,10 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSGameScriptCombatEventHandl
     }
     return res;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptCombatEventHandler_9
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_5
 
 // @f4 0x141302630
-namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptCombatEventHandler_10 {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_6 {
 struct TableEntry {
     uint64_t key;
     uint64_t value;
@@ -19683,10 +19683,10 @@ struct HashTable {
     uint64_t unk08;
     TableEntry* sentinel;
 
-    TableEntry* BSTScatterTableKernel_GetAt_BGSGameScriptCombatEventHandler_10(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
+    TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_6(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSGameScriptCombatEventHandler_10(TableEntry* table, uint32_t hash, const uint64_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_6(TableEntry* table, uint32_t hash, const uint64_t& key) const {
     TableEntry* res = 0;
     if (table) {
         TableEntry* entry = &table[hash & (capacity - 1)];
@@ -19703,14 +19703,14 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSGameScriptCombatEventHandl
     }
     return res;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptCombatEventHandler_10
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_6
 
 // @f4 0x141302690
-namespace ns_BSTScatterTableBase_GetAtImpl_BGSGameScriptCombatEventHandler {
-// BSTScatterTableBase_GetAtImpl_BGSGameScriptCombatEventHandler: hashes a pointer key and inserts (key, value) into this hash table.
+namespace ns_BSTScatterTableBase_GetAtImpl_HitFilterSet {
+// BSTScatterTableBase_GetAtImpl_HitFilterSet: hashes a pointer key and inserts (key, value) into this hash table.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* a_out, void* a_data, uint32_t a_seed);  // hashes a pointer-sized key
+void BSCRC32_GenerateCRC_uint64(uint32_t* a_out, void* a_data, uint32_t a_seed);  // hashes a pointer-sized key
 
 struct Table
 {
@@ -19720,25 +19720,25 @@ struct Table
 	uint64_t unk18;
 	void*    entries;  // 20
 
-	void BSTScatterTableKernel_GetAt_BGSGameScriptCombatEventHandler(void* a_entries, uint32_t a_hash, void* const& a_key, void* a_value);
-	void BSTScatterTableBase_GetAtImpl_BGSGameScriptCombatEventHandler(void* const& a_key, void* a_value);
+	void BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler(void* a_entries, uint32_t a_hash, void* const& a_key, void* a_value);
+	void BSTScatterTableBase_GetAtImpl_HitFilterSet(void* const& a_key, void* a_value);
 };
 
-void Table::BSTScatterTableBase_GetAtImpl_BGSGameScriptCombatEventHandler(void* const& a_key, void* a_value)
+void Table::BSTScatterTableBase_GetAtImpl_HitFilterSet(void* const& a_key, void* a_value)
 {
 	Table* t = this;
 	uint32_t hash;
-	BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, a_key, 0);
-	t->BSTScatterTableKernel_GetAt_BGSGameScriptCombatEventHandler(t->entries, hash, a_key, a_value);
+	BSCRC32_GenerateCRC_uint64(&hash, a_key, 0);
+	t->BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler(t->entries, hash, a_key, a_value);
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSGameScriptCombatEventHandler
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_HitFilterSet
 
 // @f4 0x1413026f0
-namespace ns_BSTScatterTableBase_GetAtImpl_BGSGameScriptCombatEventHandler_2 {
-// BSTScatterTableBase_GetAtImpl_BGSGameScriptCombatEventHandler_2: hashes a pointer key and inserts (key, value) into this hash table.
+namespace ns_BSTScatterTableBase_GetAtImpl_MagicEffectApplyFilterSet {
+// BSTScatterTableBase_GetAtImpl_MagicEffectApplyFilterSet: hashes a pointer key and inserts (key, value) into this hash table.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* a_out, void* a_data, uint32_t a_seed);  // hashes a pointer-sized key
+void BSCRC32_GenerateCRC_uint64(uint32_t* a_out, void* a_data, uint32_t a_seed);  // hashes a pointer-sized key
 
 struct Table
 {
@@ -19748,21 +19748,21 @@ struct Table
 	uint64_t unk18;
 	void*    entries;  // 20
 
-	void BSTScatterTableKernel_GetAt_BGSGameScriptCombatEventHandler_3(void* a_entries, uint32_t a_hash, void* const& a_key, void* a_value);
-	void BSTScatterTableBase_GetAtImpl_BGSGameScriptCombatEventHandler_2(void* const& a_key, void* a_value);
+	void BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_2(void* a_entries, uint32_t a_hash, void* const& a_key, void* a_value);
+	void BSTScatterTableBase_GetAtImpl_MagicEffectApplyFilterSet(void* const& a_key, void* a_value);
 };
 
-void Table::BSTScatterTableBase_GetAtImpl_BGSGameScriptCombatEventHandler_2(void* const& a_key, void* a_value)
+void Table::BSTScatterTableBase_GetAtImpl_MagicEffectApplyFilterSet(void* const& a_key, void* a_value)
 {
 	Table* t = this;
 	uint32_t hash;
-	BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, a_key, 0);
-	t->BSTScatterTableKernel_GetAt_BGSGameScriptCombatEventHandler_3(t->entries, hash, a_key, a_value);
+	BSCRC32_GenerateCRC_uint64(&hash, a_key, 0);
+	t->BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_2(t->entries, hash, a_key, a_value);
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSGameScriptCombatEventHandler_2
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_MagicEffectApplyFilterSet
 
 // @f4 0x141302750
-namespace ns_BSTScatterTableBase_GetAtImpl_BGSGameScriptCombatEventHandler_3 {
+namespace ns_BSTScatterTableBase_GetAtImpl_HitRegistrationList {
 struct HashEntry {
     uint64_t key;
     uint64_t value;
@@ -19778,14 +19778,14 @@ struct HashTable {
     HashEntry* entries;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
-void BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_2(void* destination, void* source);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
+void BSTSmartPointer_operator_assign_GameScript_Internal_HitRegistrationList_BGSGameScriptCombatEventHandler(void* destination, void* source);
 
 // Looks up a key in a chained hash table and copies the found value to the destination.
-bool BSTScatterTableBase_GetAtImpl_BGSGameScriptCombatEventHandler_3(HashTable* table, uint64_t* key, void* destination)
+bool BSTScatterTableBase_GetAtImpl_HitRegistrationList(HashTable* table, uint64_t* key, void* destination)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
 
     HashEntry* found = 0;
     if (table->entries) {
@@ -19803,13 +19803,13 @@ bool BSTScatterTableBase_GetAtImpl_BGSGameScriptCombatEventHandler_3(HashTable* 
 
     bool result = found != 0;
     if (result)
-        BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_2(destination, &found->value);
+        BSTSmartPointer_operator_assign_GameScript_Internal_HitRegistrationList_BGSGameScriptCombatEventHandler(destination, &found->value);
     return result;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSGameScriptCombatEventHandler_3
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_HitRegistrationList
 
 // @f4 0x1413027f0
-namespace ns_BSTScatterTableBase_GetAtImpl_BGSGameScriptCombatEventHandler_4 {
+namespace ns_BSTScatterTableBase_GetAtImpl_MagicEffectApplyRegistrationList {
 struct HashEntry {
     uint64_t key;
     uint64_t value;
@@ -19825,61 +19825,14 @@ struct HashTable {
     HashEntry* entries;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
-void BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_4(void* destination, void* source);
-
-// Looks up a key in a chained hash table and copies the found value to the destination.
-bool BSTScatterTableBase_GetAtImpl_BGSGameScriptCombatEventHandler_4(HashTable* table, uint64_t* key, void* destination)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
-
-    HashEntry* found = 0;
-    if (table->entries) {
-        HashEntry* entry = &table->entries[hash & (table->capacity - 1)];
-        if (entry && entry->next) {
-            do {
-                if (entry->key == *key) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->next;
-            } while (entry && entry != table->sentinel);
-        }
-    }
-
-    bool result = found != 0;
-    if (result)
-        BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_4(destination, &found->value);
-    return result;
-}
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSGameScriptCombatEventHandler_4
-
-// @f4 0x141302890
-namespace ns_BSTScatterTableBase_GetAtImpl_BGSGameScriptCombatEventHandler_5 {
-struct HashEntry {
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable {
-    uint32_t field_00;
-    uint32_t capacity;
-    uint64_t field_08;
-    HashEntry* sentinel;
-    uint64_t field_18;
-    HashEntry* entries;
-};
-
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 void BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_5(void* destination, void* source);
 
 // Looks up a key in a chained hash table and copies the found value to the destination.
-bool BSTScatterTableBase_GetAtImpl_BGSGameScriptCombatEventHandler_5(HashTable* table, uint64_t* key, void* destination)
+bool BSTScatterTableBase_GetAtImpl_MagicEffectApplyRegistrationList(HashTable* table, uint64_t* key, void* destination)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
 
     HashEntry* found = 0;
     if (table->entries) {
@@ -19900,7 +19853,54 @@ bool BSTScatterTableBase_GetAtImpl_BGSGameScriptCombatEventHandler_5(HashTable* 
         BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_5(destination, &found->value);
     return result;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSGameScriptCombatEventHandler_5
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_MagicEffectApplyRegistrationList
+
+// @f4 0x141302890
+namespace ns_BSTScatterTableBase_GetAtImpl_RadiationDamageRegistrationList {
+struct HashEntry {
+    uint64_t key;
+    uint64_t value;
+    HashEntry* next;
+};
+
+struct HashTable {
+    uint32_t field_00;
+    uint32_t capacity;
+    uint64_t field_08;
+    HashEntry* sentinel;
+    uint64_t field_18;
+    HashEntry* entries;
+};
+
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
+void BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_7(void* destination, void* source);
+
+// Looks up a key in a chained hash table and copies the found value to the destination.
+bool BSTScatterTableBase_GetAtImpl_RadiationDamageRegistrationList(HashTable* table, uint64_t* key, void* destination)
+{
+    uint32_t hash;
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+
+    HashEntry* found = 0;
+    if (table->entries) {
+        HashEntry* entry = &table->entries[hash & (table->capacity - 1)];
+        if (entry && entry->next) {
+            do {
+                if (entry->key == *key) {
+                    found = entry;
+                    break;
+                }
+                entry = entry->next;
+            } while (entry && entry != table->sentinel);
+        }
+    }
+
+    bool result = found != 0;
+    if (result)
+        BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_7(destination, &found->value);
+    return result;
+}
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_RadiationDamageRegistrationList
 
 // @f4 0x141302950
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_06ae5809_GetErrorMsg {
@@ -19923,19 +19923,19 @@ struct FormattedMessageBuffer {
 
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
-extern char string_2[];
-extern char string_1053[];
+extern char str_empty[];
+extern char str_Object_with_save_ID_0x_016I64X_is_missin_4[];
 
 void BSFixedString_ctor_char(BSFixedString* message, const char* text);
 void BSFixedString_operator_shl(BSFixedString* message, const char* text);
 void atexit_atonexit(void (*function)());
 void atexit_BSFixedString_QEmptyString_empty();
 void* BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(FormattedMessageBuffer* buffer, const char* format, void* argument);
-void* BSFixedString_operator_assign_BSFixedString(void* name, BSFixedString* message);
+void* BSFixedString_operator_assign(void* name, BSFixedString* message);
 
 // Virtual slot 1: formats the message once and binds it when the name is still the default.
 void* BSScript_Internal_CachedErrorMessageImpl_lambda_06ae5809_GetErrorMsg(CachedErrorMessageStandIn* self, void* name) {
-    const char* text = string_2;
+    const char* text = str_empty;
     uint32_t guard = BSFixedString_QEmptyString_local_static_guard;
     if ((guard & 1) == 0) {
         guard |= 1;
@@ -19947,13 +19947,13 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_06ae5809_GetErrorMsg(Cache
         FormattedMessageBuffer buffer;
         buffer.formatted = 0;
         buffer.length = 0;
-        BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, string_1053, **self->field_08);
+        BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, str_Object_with_save_ID_0x_016I64X_is_missin_4, **self->field_08);
         if (buffer.formatted != 0) {
             text = buffer.formatted;
         }
         BSFixedString_operator_shl(&self->name, text);
     }
-    return BSFixedString_operator_assign_BSFixedString(name, &self->name);
+    return BSFixedString_operator_assign(name, &self->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_06ae5809_GetErrorMsg
 
@@ -19978,19 +19978,19 @@ struct FormattedMessageBuffer {
 
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
-extern char string_2[];
-extern char string_1051[];
+extern char str_empty[];
+extern char str_Object_with_save_ID_0x_016I64X_is_missin_3[];
 
 void BSFixedString_ctor_char(BSFixedString* message, const char* text);
 void BSFixedString_operator_shl(BSFixedString* message, const char* text);
 void atexit_atonexit(void (*function)());
 void atexit_BSFixedString_QEmptyString_empty();
 void* BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(FormattedMessageBuffer* buffer, const char* format, void* argument);
-void* BSFixedString_operator_assign_BSFixedString(void* name, BSFixedString* message);
+void* BSFixedString_operator_assign(void* name, BSFixedString* message);
 
 // Virtual slot 1: formats the message once and binds it when the name is still the default.
 void* BSScript_Internal_CachedErrorMessageImpl_lambda_12ff1bd3_GetErrorMsg(CachedErrorMessageStandIn* self, void* name) {
-    const char* text = string_2;
+    const char* text = str_empty;
     uint32_t guard = BSFixedString_QEmptyString_local_static_guard;
     if ((guard & 1) == 0) {
         guard |= 1;
@@ -20002,13 +20002,13 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_12ff1bd3_GetErrorMsg(Cache
         FormattedMessageBuffer buffer;
         buffer.formatted = 0;
         buffer.length = 0;
-        BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, string_1051, **self->field_08);
+        BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, str_Object_with_save_ID_0x_016I64X_is_missin_3, **self->field_08);
         if (buffer.formatted != 0) {
             text = buffer.formatted;
         }
         BSFixedString_operator_shl(&self->name, text);
     }
-    return BSFixedString_operator_assign_BSFixedString(name, &self->name);
+    return BSFixedString_operator_assign(name, &self->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_12ff1bd3_GetErrorMsg
 
@@ -20026,26 +20026,26 @@ struct MessageObject {
 
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
-extern char string_2;
+extern char str_empty;
 extern void atexit_BSFixedString_QEmptyString_empty_address();
 
 void BSFixedString_ctor_char(StringHandle* handle, const char* text);
 void atexit_atonexit(void (*function)());
-void lambda_466dd68b_operator_call(void* owner, StringHandle* name);
-void* BSFixedString_operator_assign_BSFixedString(void* destination, StringHandle* name);
+void BGSGameScriptCombatEventHandler_lambda_466dd68b_operator_call(void* owner, StringHandle* name);
+void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
 void* BSScript_Internal_CachedErrorMessageImpl_lambda_466dd68b_GetErrorMsg(MessageObject* object, void* destination)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &string_2);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
-        lambda_466dd68b_operator_call(object->owner, &object->name);
+        BGSGameScriptCombatEventHandler_lambda_466dd68b_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign_BSFixedString(destination, &object->name);
+    return BSFixedString_operator_assign(destination, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_466dd68b_GetErrorMsg
 
@@ -20169,17 +20169,17 @@ struct FormatBuffer {
 extern "C" {
     extern uint32_t BSFixedString_QEmptyString_local_static_guard;
     extern BSFixedString BSFixedString_QEmptyString_empty;
-    extern const char string_2[];
+    extern const char str_empty[];
     __declspec(nothrow) void atexit_BSFixedString_QEmptyString_empty_address();
-    extern const char string_1055[];
+    extern const char str_Object_with_save_ID_0x_016I64X_is_missin_5[];
     __declspec(nothrow) void atexit_atonexit(void (*fn)());
     __declspec(nothrow) void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(FormatBuffer* buffer, const char* format, uint64_t arg);
-    __declspec(nothrow) BSFixedString& BSFixedString_operator_assign_BSFixedString(BSFixedString& dst, const BSFixedString& src);
+    __declspec(nothrow) BSFixedString& BSFixedString_operator_assign(BSFixedString& dst, const BSFixedString& src);
 }
 
 __declspec(nothrow) BSFixedString& BSScript_Internal_CachedErrorMessageImpl_lambda_5f801f6d_GetErrorMsg(CachedErrorMessageImpl* self, BSFixedString& out)
 {
-    const char* fallback = string_2;
+    const char* fallback = str_empty;
     uint32_t guard = BSFixedString_QEmptyString_local_static_guard;
     if (!(guard & 1)) {
         BSFixedString_QEmptyString_local_static_guard = guard | 1;
@@ -20188,15 +20188,15 @@ __declspec(nothrow) BSFixedString& BSScript_Internal_CachedErrorMessageImpl_lamb
     }
     if (self->message.value == BSFixedString_QEmptyString_empty.value) {
         FormatBuffer buf;
-        BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buf, string_1055, (uint64_t)self->callback->vtbl->first);
+        BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buf, str_Object_with_save_ID_0x_016I64X_is_missin_5, (uint64_t)self->callback->vtbl->first);
         self->message = buf.result ? buf.result : fallback;
     }
-    return BSFixedString_operator_assign_BSFixedString(out, self->message);
+    return BSFixedString_operator_assign(out, self->message);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_5f801f6d_GetErrorMsg
 
 // @f4 0x141302d70
-namespace ns_BSTScatterTableKernel_GetNewEntry_BGSGameScriptCombatEventHandler {
+namespace ns_BSTScatterTableKernel_GetNewEntry_Object_BSTSetKeyValuePolicy {
 struct HashEntry
 {
     uint64_t value;     // 00
@@ -20212,7 +20212,7 @@ struct HashTable
 };
 
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
-HashEntry* BSTScatterTableKernel_GetNewEntry_BGSGameScriptCombatEventHandler(HashTable* table, HashEntry* entries)
+HashEntry* BSTScatterTableKernel_GetNewEntry_Object_BSTSetKeyValuePolicy(HashTable* table, HashEntry* entries)
 {
     HashEntry* result = 0;
     if (table->freeCount != 0) {
@@ -20228,10 +20228,10 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_BGSGameScriptCombatEventHandler(Has
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSGameScriptCombatEventHandler
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_Object_BSTSetKeyValuePolicy
 
 // @f4 0x141302dc0
-namespace ns_BSTScatterTableKernel_GetNewEntry_BGSGameScriptCombatEventHandler_2 {
+namespace ns_BSTScatterTableKernel_GetNewEntry_HitFilterSet {
 // BSTScatterTableEntry<BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<GameScript::`anonymous_namespace'::HitFilterSet,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
 struct BSTSmartPointerBSScript_ObjectBSTSmartPointerIntrusiveRefCountBSTSmartPointerGameScript_Anonymous_namespace_HitFilterSetBSTSmartPointerIntrusiveRefCountEntry {
     void* key;
@@ -20266,10 +20266,10 @@ BSTSmartPointerBSScript_ObjectBSTSmartPointerIntrusiveRefCountBSTSmartPointerGam
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSGameScriptCombatEventHandler_2
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_HitFilterSet
 
 // @f4 0x141302e20
-namespace ns_BSTScatterTableKernel_GetNewEntry_BGSGameScriptCombatEventHandler_3 {
+namespace ns_BSTScatterTableKernel_GetNewEntry_MagicEffectApplyFilterSet {
 struct ScatterSlot
 {
     uint64_t key;
@@ -20284,10 +20284,10 @@ struct ScatterTableState
     uint32_t freeCount;
     uint32_t freeHint;
 
-    ScatterSlot* BSTScatterTableKernel_GetNewEntry_BGSGameScriptCombatEventHandler_3(ScatterSlot* entries);
+    ScatterSlot* BSTScatterTableKernel_GetNewEntry_MagicEffectApplyFilterSet(ScatterSlot* entries);
 };
 
-ScatterSlot* ScatterTableState::BSTScatterTableKernel_GetNewEntry_BGSGameScriptCombatEventHandler_3(ScatterSlot* entries)
+ScatterSlot* ScatterTableState::BSTScatterTableKernel_GetNewEntry_MagicEffectApplyFilterSet(ScatterSlot* entries)
 {
     const uint32_t available = freeCount;
     ScatterSlot* result = 0;
@@ -20306,10 +20306,10 @@ ScatterSlot* ScatterTableState::BSTScatterTableKernel_GetNewEntry_BGSGameScriptC
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSGameScriptCombatEventHandler_3
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_MagicEffectApplyFilterSet
 
 // @f4 0x141302e80
-namespace ns_BSTScatterTableKernel_GetNewEntry_BGSGameScriptCombatEventHandler_4 {
+namespace ns_BSTScatterTableKernel_GetNewEntry_HitRegistrationList {
 // BSTScatterTableEntry<unsigned___int64, BSTSmartPointer<GameScript::Internal::HitRegistrationList,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
 struct UInt64BSTSmartPointerGameScript_Internal_HitRegistrationListBSTSmartPointerIntrusiveRefCountEntry {
     uint64_t key;
@@ -20344,10 +20344,10 @@ UInt64BSTSmartPointerGameScript_Internal_HitRegistrationListBSTSmartPointerIntru
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSGameScriptCombatEventHandler_4
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_HitRegistrationList
 
 // @f4 0x141302ee0
-namespace ns_BSTScatterTableKernel_GetNewEntry_BGSGameScriptCombatEventHandler_5 {
+namespace ns_BSTScatterTableKernel_GetNewEntry_MagicEffectApplyRegistrationList {
 // BSTScatterTableEntry<unsigned___int64, BSTSmartPointer<GameScript::Internal::MagicEffectApplyRegistrationList,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
 struct UInt64BSTSmartPointerGameScript_Internal_MagicEffectApplyRegistrationListBSTSmartPointerIntrusiveRefCountEntry {
     uint64_t key;
@@ -20382,10 +20382,10 @@ UInt64BSTSmartPointerGameScript_Internal_MagicEffectApplyRegistrationListBSTSmar
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSGameScriptCombatEventHandler_5
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_MagicEffectApplyRegistrationList
 
 // @f4 0x141302f40
-namespace ns_BSTScatterTableKernel_GetNewEntry_BGSGameScriptCombatEventHandler_6 {
+namespace ns_BSTScatterTableKernel_GetNewEntry_RadiationDamageRegistrationList {
 // BSTScatterTableEntry<unsigned___int64, BSTSmartPointer<GameScript::Internal::RadiationDamageRegistrationList,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
 struct UInt64BSTSmartPointerGameScript_Internal_RadiationDamageRegistrationListBSTSmartPointerIntrusiveRefCountEntry {
     uint64_t key;
@@ -20420,19 +20420,19 @@ UInt64BSTSmartPointerGameScript_Internal_RadiationDamageRegistrationListBSTSmart
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSGameScriptCombatEventHandler_6
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_RadiationDamageRegistrationList
 
 // @f4 0x1413030a0
-namespace ns_BSTScatterTableDefaultHashPolicy_Hash_BGSGameScriptCombatEventHandler {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t value, uint32_t seed);
+namespace ns_BSTScatterTableDefaultHashPolicy_Hash_BSScript {
+void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
 
-uint32_t BSTScatterTableDefaultHashPolicy_Hash_BGSGameScriptCombatEventHandler(void* unused, const uint64_t* value)
+uint32_t BSTScatterTableDefaultHashPolicy_Hash_BSScript(void* unused, const uint64_t* value)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *value, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *value, 0);
     return hash;
 }
-}   // namespace ns_BSTScatterTableDefaultHashPolicy_Hash_BGSGameScriptCombatEventHandler
+}   // namespace ns_BSTScatterTableDefaultHashPolicy_Hash_BSScript
 
 // @f4 0x141303340
 namespace ns_BSTArray_GameScript_HitFilter_BSTArrayHeapAllocator_MoveItems {
@@ -20443,7 +20443,7 @@ void MoveHeapArrayItemsOfSize28(uint8_t* array, uint32_t dest, uint32_t source, 
 }   // namespace ns_BSTArray_GameScript_HitFilter_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x141303370
-namespace ns_BSTArray_MoveItems_BGSGameScriptCombatEventHandler {
+namespace ns_BSTArray_MoveItems_MagicEffectApplyFilter {
 struct GameScript_Anonymous_namespace_MagicEffectApplyFilter;  // GameScript::`anonymous_namespace'::MagicEffectApplyFilter
 
 // BSTArray<GameScript::`anonymous_namespace'::MagicEffectApplyFilter, BSTArrayHeapAllocator>
@@ -20456,55 +20456,55 @@ void GameScript_Anonymous_namespace_MagicEffectApplyFilterArray::MoveItems(uint3
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 16  /* sizeof(GameScript::`anonymous_namespace'::MagicEffectApplyFilter) */);
 }
-}   // namespace ns_BSTArray_MoveItems_BGSGameScriptCombatEventHandler
+}   // namespace ns_BSTArray_MoveItems_MagicEffectApplyFilter
 
 // @f4 0x1413033a0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler()
+void BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy
 
 // @f4 0x1413033b0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_2 {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_HitFilterSet {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_2()
+void BSTScatterTableKernel_NoOpFunctor_HitFilterSet()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_2
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_HitFilterSet
 
 // @f4 0x1413033c0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_3 {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_MagicEffectApplyFilterSet {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_3()
+void BSTScatterTableKernel_NoOpFunctor_MagicEffectApplyFilterSet()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_3
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_MagicEffectApplyFilterSet
 
 // @f4 0x1413033d0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_4 {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_HitRegistrationList {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_4()
+void BSTScatterTableKernel_NoOpFunctor_HitRegistrationList()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_4
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_HitRegistrationList
 
 // @f4 0x1413033e0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_5 {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_MagicEffectApplyRegistrationList {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_5()
+void BSTScatterTableKernel_NoOpFunctor_MagicEffectApplyRegistrationList()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_5
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_MagicEffectApplyRegistrationList
 
 // @f4 0x1413033f0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_6 {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_RadiationDamageRegistrationList {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_6()
+void BSTScatterTableKernel_NoOpFunctor_RadiationDamageRegistrationList()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_6
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_RadiationDamageRegistrationList
 
 // @f4 0x141303400
 namespace ns_GameScript_MagicEffectApplyFilter_QCaster {
@@ -20616,153 +20616,153 @@ bool Counter::GameScript_Internal_RadiationDamageRegistrationList_QEmpty() const
 }   // namespace ns_GameScript_Internal_RadiationDamageRegistrationList_QEmpty
 
 // @f4 0x141303470
-namespace ns_BSTSingletonSDMBase_QInstancePtr_BGSGameScriptCombatEventHandler {
-extern char BSTSingletonSDMBase_pinstanceS_311;
+namespace ns_BSTSingletonSDMBase_QInstancePtr_CombatEventHandler {
+extern char BSTSingletonSDMBase_pinstanceS_CombatEventHandler;
 
 class BGSProcedureRangeExecState
 {
 public:
-    const void* BSTSingletonSDMBase_QInstancePtr_BGSGameScriptCombatEventHandler() const;
+    const void* BSTSingletonSDMBase_QInstancePtr_CombatEventHandler() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr_BGSGameScriptCombatEventHandler() const
+const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr_CombatEventHandler() const
 {
-    return &BSTSingletonSDMBase_pinstanceS_311;
+    return &BSTSingletonSDMBase_pinstanceS_CombatEventHandler;
 }
-}   // namespace ns_BSTSingletonSDMBase_QInstancePtr_BGSGameScriptCombatEventHandler
+}   // namespace ns_BSTSingletonSDMBase_QInstancePtr_CombatEventHandler
 
 // @f4 0x141303480
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_BGSGameScriptCombatEventHandler {
-void* BSTScatterTableDefaultKVStorage_QKey_BGSGameScriptCombatEventHandler(void* value)
+namespace ns_BSTScatterTableDefaultKVStorage_QKey_HitFilterSet {
+void* BSTScatterTableDefaultKVStorage_QKey_HitFilterSet(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_BGSGameScriptCombatEventHandler
+}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_HitFilterSet
 
 // @f4 0x141303490
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_BGSGameScriptCombatEventHandler_2 {
-void* BSTScatterTableDefaultKVStorage_QKey_BGSGameScriptCombatEventHandler_2(void* value)
+namespace ns_BSTScatterTableDefaultKVStorage_QKey_MagicEffectApplyFilterSet {
+void* BSTScatterTableDefaultKVStorage_QKey_MagicEffectApplyFilterSet(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_BGSGameScriptCombatEventHandler_2
+}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_MagicEffectApplyFilterSet
 
 // @f4 0x1413034a0
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_BGSGameScriptCombatEventHandler_3 {
-void* BSTScatterTableDefaultKVStorage_QKey_BGSGameScriptCombatEventHandler_3(void* value)
+namespace ns_BSTScatterTableDefaultKVStorage_QKey_HitRegistrationList {
+void* BSTScatterTableDefaultKVStorage_QKey_HitRegistrationList(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_BGSGameScriptCombatEventHandler_3
+}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_HitRegistrationList
 
 // @f4 0x1413034b0
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_BGSGameScriptCombatEventHandler_4 {
-void* BSTScatterTableDefaultKVStorage_QKey_BGSGameScriptCombatEventHandler_4(void* value)
+namespace ns_BSTScatterTableDefaultKVStorage_QKey_MagicEffectApplyRegistrationList {
+void* BSTScatterTableDefaultKVStorage_QKey_MagicEffectApplyRegistrationList(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_BGSGameScriptCombatEventHandler_4
+}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_MagicEffectApplyRegistrationList
 
 // @f4 0x1413034c0
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_BGSGameScriptCombatEventHandler_5 {
-void* BSTScatterTableDefaultKVStorage_QKey_BGSGameScriptCombatEventHandler_5(void* value)
+namespace ns_BSTScatterTableDefaultKVStorage_QKey_RadiationDamageRegistrationList {
+void* BSTScatterTableDefaultKVStorage_QKey_RadiationDamageRegistrationList(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_BGSGameScriptCombatEventHandler_5
+}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_RadiationDamageRegistrationList
 
 // @f4 0x1413034d0
-namespace ns_BSTScatterTableEntry_QKey_BGSGameScriptCombatEventHandler {
-void* BSTScatterTableEntry_QKey_BGSGameScriptCombatEventHandler(void* value)
+namespace ns_BSTScatterTableEntry_QKey_Object_BSTSetKeyValuePolicy {
+void* BSTScatterTableEntry_QKey_Object_BSTSetKeyValuePolicy(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_BGSGameScriptCombatEventHandler
+}   // namespace ns_BSTScatterTableEntry_QKey_Object_BSTSetKeyValuePolicy
 
 // @f4 0x1413034e0
-namespace ns_BSTScatterTableEntry_QKey_BGSGameScriptCombatEventHandler_2 {
-void* BSTScatterTableEntry_QKey_BGSGameScriptCombatEventHandler_2(void* value)
+namespace ns_BSTScatterTableEntry_QKey_HitFilterSet {
+void* BSTScatterTableEntry_QKey_HitFilterSet(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_BGSGameScriptCombatEventHandler_2
+}   // namespace ns_BSTScatterTableEntry_QKey_HitFilterSet
 
 // @f4 0x1413034f0
-namespace ns_BSTScatterTableEntry_QKey_BGSGameScriptCombatEventHandler_3 {
-void* BSTScatterTableEntry_QKey_BGSGameScriptCombatEventHandler_3(void* value)
+namespace ns_BSTScatterTableEntry_QKey_MagicEffectApplyFilterSet {
+void* BSTScatterTableEntry_QKey_MagicEffectApplyFilterSet(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_BGSGameScriptCombatEventHandler_3
+}   // namespace ns_BSTScatterTableEntry_QKey_MagicEffectApplyFilterSet
 
 // @f4 0x141303500
-namespace ns_BSTScatterTableEntry_QKey_BGSGameScriptCombatEventHandler_4 {
-void* BSTScatterTableEntry_QKey_BGSGameScriptCombatEventHandler_4(void* value)
+namespace ns_BSTScatterTableEntry_QKey_HitRegistrationList {
+void* BSTScatterTableEntry_QKey_HitRegistrationList(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_BGSGameScriptCombatEventHandler_4
+}   // namespace ns_BSTScatterTableEntry_QKey_HitRegistrationList
 
 // @f4 0x141303510
-namespace ns_BSTScatterTableEntry_QKey_BGSGameScriptCombatEventHandler_5 {
-void* BSTScatterTableEntry_QKey_BGSGameScriptCombatEventHandler_5(void* value)
+namespace ns_BSTScatterTableEntry_QKey_MagicEffectApplyRegistrationList {
+void* BSTScatterTableEntry_QKey_MagicEffectApplyRegistrationList(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_BGSGameScriptCombatEventHandler_5
+}   // namespace ns_BSTScatterTableEntry_QKey_MagicEffectApplyRegistrationList
 
 // @f4 0x141303520
-namespace ns_BSTScatterTableEntry_QKey_BGSGameScriptCombatEventHandler_6 {
-void* BSTScatterTableEntry_QKey_BGSGameScriptCombatEventHandler_6(void* value)
+namespace ns_BSTScatterTableEntry_QKey_RadiationDamageRegistrationList {
+void* BSTScatterTableEntry_QKey_RadiationDamageRegistrationList(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_BGSGameScriptCombatEventHandler_6
+}   // namespace ns_BSTScatterTableEntry_QKey_RadiationDamageRegistrationList
 
 // @f4 0x141303530
-namespace ns_BSTSetKeyValuePolicy_QKey_BGSGameScriptCombatEventHandler {
-void* BSTSetKeyValuePolicy_QKey_BGSGameScriptCombatEventHandler(void* value)
+namespace ns_BSTSetKeyValuePolicy_QKey_BSTSmartPointer {
+void* BSTSetKeyValuePolicy_QKey_BSTSmartPointer(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTSetKeyValuePolicy_QKey_BGSGameScriptCombatEventHandler
+}   // namespace ns_BSTSetKeyValuePolicy_QKey_BSTSmartPointer
 
 // @f4 0x141303540
-namespace ns_BSTHashMapBase_QSize_BGSGameScriptCombatEventHandler {
+namespace ns_BSTHashMapBase_QSize_HitFilterSet {
 struct Obj {
     char m_pad_0x0[0xc];
     int m_a;
     int m_b;
 };
-int BSTHashMapBase_QSize_BGSGameScriptCombatEventHandler(Obj* self) { return self->m_a - self->m_b; }
-}   // namespace ns_BSTHashMapBase_QSize_BGSGameScriptCombatEventHandler
+int BSTHashMapBase_QSize_HitFilterSet(Obj* self) { return self->m_a - self->m_b; }
+}   // namespace ns_BSTHashMapBase_QSize_HitFilterSet
 
 // @f4 0x141303550
-namespace ns_BSTHashMapBase_QSize_BGSGameScriptCombatEventHandler_2 {
+namespace ns_BSTHashMapBase_QSize_MagicEffectApplyFilterSet {
 struct Obj {
     char m_pad_0x0[0xc];
     int m_a;
     int m_b;
 };
-int BSTHashMapBase_QSize_BGSGameScriptCombatEventHandler_2(Obj* self) { return self->m_a - self->m_b; }
-}   // namespace ns_BSTHashMapBase_QSize_BGSGameScriptCombatEventHandler_2
+int BSTHashMapBase_QSize_MagicEffectApplyFilterSet(Obj* self) { return self->m_a - self->m_b; }
+}   // namespace ns_BSTHashMapBase_QSize_MagicEffectApplyFilterSet
 
 // @f4 0x141303560
-namespace ns_BSTHashMapBase_QSize_BGSGameScriptCombatEventHandler_3 {
+namespace ns_BSTHashMapBase_QSize_HitRegistrationList {
 struct Obj {
     char m_pad_0x0[0xc];
     int m_a;
     int m_b;
 };
-int BSTHashMapBase_QSize_BGSGameScriptCombatEventHandler_3(Obj* self) { return self->m_a - self->m_b; }
-}   // namespace ns_BSTHashMapBase_QSize_BGSGameScriptCombatEventHandler_3
+int BSTHashMapBase_QSize_HitRegistrationList(Obj* self) { return self->m_a - self->m_b; }
+}   // namespace ns_BSTHashMapBase_QSize_HitRegistrationList
 
 // @f4 0x141303570
-namespace ns_BSTHashMapBase_QSize_BGSGameScriptCombatEventHandler_4 {
+namespace ns_BSTHashMapBase_QSize_MagicEffectApplyRegistrationList {
 struct Obj {
     char m_pad_0x0[0xc];
     int m_a;
     int m_b;
 };
-int BSTHashMapBase_QSize_BGSGameScriptCombatEventHandler_4(Obj* self) { return self->m_a - self->m_b; }
-}   // namespace ns_BSTHashMapBase_QSize_BGSGameScriptCombatEventHandler_4
+int BSTHashMapBase_QSize_MagicEffectApplyRegistrationList(Obj* self) { return self->m_a - self->m_b; }
+}   // namespace ns_BSTHashMapBase_QSize_MagicEffectApplyRegistrationList

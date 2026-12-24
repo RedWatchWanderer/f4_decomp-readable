@@ -28,7 +28,7 @@ BSAudioManager& BSAudioManager_QInstance();
 bool BGSSoundDescriptorForm_GetIsLoop(const BGSSoundDescriptorForm* pDescriptor);
 
 extern float real_3f8ccccd;
-extern unsigned char BSTScatterTableKernel_deadbeef_29;
+extern unsigned char BSTScatterTableKernel_deadbeef_AnimSoundEntry;
 
 class BSISoundDescriptor
 {
@@ -241,7 +241,7 @@ public:
         this->uiSize = 0;
         this->uiFree = 0;
         this->uiLastFree = 0;
-        this->pTerminator = reinterpret_cast<EntryType*>(&BSTScatterTableKernel_deadbeef_29);
+        this->pTerminator = reinterpret_cast<EntryType*>(&BSTScatterTableKernel_deadbeef_AnimSoundEntry);
         this->pTable = 0;
     }
 
@@ -282,15 +282,15 @@ public:
     unsigned char unknown026[2];
 };
 
-void BSTScatterTableKernel_NoOpFunctor_BGSAnimAudioStateManager_2(const BSFixedString& rKey, const BSTSmartPointer<AnimSoundEntry>& rValue);
+void BSTScatterTableKernel_NoOpFunctor_AnimSoundEntry(const BSFixedString& rKey, const BSTSmartPointer<AnimSoundEntry>& rValue);
 
 typedef BSTScatterTableTraits<BSFixedString, BSTSmartPointer<AnimSoundEntry>, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSTSmartPointer<AnimSoundEntry>, BSTScatterTableDefaultKVStorage> >, 8> AnimSoundsTraits;
 
 class AnimSoundsTable : public BSTScatterTableBase<AnimSoundsTraits>
 {
 public:
-    void BSTScatterTableBase_KillTable_BGSAnimAudioStateManager_2(void (*pfnCallback)(const BSFixedString&, const BSTSmartPointer<AnimSoundEntry>&), bool bShouldFree);
-    ~AnimSoundsTable() { BSTScatterTableBase_KillTable_BGSAnimAudioStateManager_2(&BSTScatterTableKernel_NoOpFunctor_BGSAnimAudioStateManager_2, true); }
+    void BSTScatterTableBase_KillTable_AnimSoundEntry(void (*pfnCallback)(const BSFixedString&, const BSTSmartPointer<AnimSoundEntry>&), bool bShouldFree);
+    ~AnimSoundsTable() { BSTScatterTableBase_KillTable_AnimSoundEntry(&BSTScatterTableKernel_NoOpFunctor_AnimSoundEntry, true); }
 
     bool GetAt(const BSFixedString& rKey, BSTSmartPointer<AnimSoundEntry>& rValue)
     {

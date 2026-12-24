@@ -43,7 +43,7 @@ struct BSTScatterTableTraits
 {
 };
 
-void BSTScatterTableKernel_NoOpFunctor_NiDefaultAVObjectPalette(void* apEntry, void* apValue);
+void BSTScatterTableKernel_NoOpFunctor_BSFixedString_NiAVObject(void* apEntry, void* apValue);
 
 template <class Traits>
 class BSTScatterTableBase
@@ -95,7 +95,7 @@ BSBoneMap::~BSBoneMap()
             --remaining;
             if (entry->pNext)
             {
-                BSTScatterTableKernel_NoOpFunctor_NiDefaultAVObjectPalette(entry, &entry->value);
+                BSTScatterTableKernel_NoOpFunctor_BSFixedString_NiAVObject(entry, &entry->value);
                 entry->pNext = 0;
                 entry->key.~BSFixedString();
             }

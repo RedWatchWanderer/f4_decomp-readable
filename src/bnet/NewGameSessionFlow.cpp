@@ -177,7 +177,7 @@ struct NewGameSessionFlow
 };
 
 void bnet_Sequence_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_DoPump(NewGameSessionFlow* owner);
-Cleanup bnet_impl_UniquePtrFactory_StaticCast_6(SourceObject** src);
+Cleanup bnet_impl_UniquePtrFactory_StaticCast_bnet_std_void_t(SourceObject** src);
 
 static inline void DispatchResolved(ListenerObject* listener, const Cleanup& resolved)
 {
@@ -204,7 +204,7 @@ void NewGameSessionFlow::DoPump()
 
     this->cachedResult = this->source->unk18();
 
-    DispatchResolved(this->listener, bnet_impl_UniquePtrFactory_StaticCast_6(&this->source));
+    DispatchResolved(this->listener, bnet_impl_UniquePtrFactory_StaticCast_bnet_std_void_t(&this->source));
 }
 }   // namespace ns_bnet_NewGameSessionFlow_DoPump
 

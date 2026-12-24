@@ -14,7 +14,7 @@
 namespace ns_BSDynamicLines_dtor {
 extern "C" void* BSDynamicLines_vftable;
 extern "C" void* IRendererResourceManager_pInstance;
-extern "C" void NiFree_void(void* p);
+extern "C" void NiFree_NiMemoryDefines(void* p);
 extern "C" void BSGeometry_SetRendererData(void* self, void* p);
 extern "C" void BSLines_dtor(void* self);
 
@@ -30,7 +30,7 @@ extern "C" void BSDynamicLines_dtor(BSDynamicLines_142976d50* self)
 {
     self->vtable = &BSDynamicLines_vftable;
     if (self->ptr180 != nullptr) {
-        NiFree_void(self->ptr180);
+        NiFree_NiMemoryDefines(self->ptr180);
     }
     if (self->ptr148 != nullptr) {
         void* obj = IRendererResourceManager_pInstance;

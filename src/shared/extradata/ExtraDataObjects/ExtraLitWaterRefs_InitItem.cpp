@@ -116,8 +116,8 @@ struct RefrList : public BSSimpleList<TESObjectREFR*>
 
 struct ScopedMemoryContext
 {
-    __forceinline ScopedMemoryContext(uint32_t auiContext) throw() : uiOld(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    __forceinline ~ScopedMemoryContext() throw() { etMemContextS_2 = uiOld; }
+    __forceinline ScopedMemoryContext(uint32_t auiContext) throw() : uiOld(etMemContextS) { etMemContextS = auiContext; }
+    __forceinline ~ScopedMemoryContext() throw() { etMemContextS = uiOld; }
     uint32_t uiOld;
 };
 

@@ -49,13 +49,13 @@ extern "C" {
     void GameScript_mem_InstanceNamingRules_MergeWith(BSScript::IVirtualMachine*, unsigned int,
                        BGSInstanceNamingRules*, BGSInstanceNamingRules const*);
 }
-extern "C" __declspec(thread) unsigned int etMemContextS_2;
+extern "C" __declspec(thread) unsigned int etMemContextS;
 
 struct TlsGuard
 {
     unsigned int saved;
-    TlsGuard() { saved = etMemContextS_2; etMemContextS_2 = 0x17; }
-    ~TlsGuard() { etMemContextS_2 = saved; }
+    TlsGuard() { saved = etMemContextS; etMemContextS = 0x17; }
+    ~TlsGuard() { etMemContextS = saved; }
 };
 
 namespace GameScript {
@@ -88,7 +88,7 @@ void GameScript::BindBGSInstanceNamingRulesToScript(
 }   // namespace ns_GameScript_BindBGSInstanceNamingRulesToScript
 
 // @f4 0x1412c7ad0
-namespace ns_BSScript_NativeFunction1_ctor_BGSBGSInstanceNamingRulesBindings {
+namespace ns_BSScript_NativeFunction1_ctor_BGSInstanceNamingRules {
 // src: PC_PDB_2019 0x1412c7ad0
 
 struct BSIntrusiveRefCounted {
@@ -132,12 +132,12 @@ struct BSAutoMemContext {
     uint32_t prev;
     explicit BSAutoMemContext(uint32_t ctx)
     {
-        prev = etMemContextS_2;
-        etMemContextS_2 = ctx;
+        prev = etMemContextS;
+        etMemContextS = ctx;
     }
     ~BSAutoMemContext()
     {
-        etMemContextS_2 = prev;
+        etMemContextS = prev;
     }
 };
 
@@ -368,27 +368,27 @@ template NativeFunction1<BGSInstanceNamingRules, void, const BGSInstanceNamingRu
     const BSTSmartPointer<IVirtualMachine>&);
 
 } // namespace BSScript
-}   // namespace ns_BSScript_NativeFunction1_ctor_BGSBGSInstanceNamingRulesBindings
+}   // namespace ns_BSScript_NativeFunction1_ctor_BGSInstanceNamingRules
 
 // @f4 0x1412c8170
 namespace ns_BSScript_TypeTraits_BGSInstanceNamingRules_QTypeInfo {
-struct _1412c8170_TypeInfo {
+struct TypeInfo {
     virtual void DeleteThis(uint32_t flags);
     long refCount;
 };
 
-struct _1412c8170_TypePtr {
-    _1412c8170_TypeInfo* ptr;
-    _1412c8170_TypePtr() : ptr(0) {}
-    ~_1412c8170_TypePtr() {
-        _1412c8170_TypeInfo* p = ptr;
+struct TypePtr {
+    TypeInfo* ptr;
+    TypePtr() : ptr(0) {}
+    ~TypePtr() {
+        TypeInfo* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             p->DeleteThis(1);
         }
     }
 };
 
-struct _1412c8170_VM {
+struct LocalVM {
     virtual void v0();
     virtual void v1();
     virtual void v2();
@@ -398,25 +398,25 @@ struct _1412c8170_VM {
     virtual void v6();
     virtual void v7();
     virtual void v8();
-    virtual bool ResolveType(uint32_t kind, _1412c8170_TypeInfo** out);
+    virtual bool ResolveType(uint32_t kind, TypeInfo** out);
 };
 
-struct _1412c8170_VarType {
+struct VarType {
     uint32_t raw;
     uint32_t pad;
 };
 
-extern "C" _1412c8170_VarType* BSScript_TypeInfo_ctor_BSScriptTypeInfo(_1412c8170_VarType* out, _1412c8170_TypePtr* ptr, bool arr);
+extern "C" VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, TypePtr* ptr, bool arr);
 
 // Resolves script object type 0x93 with fallback to raw type 1.
 // src: reasoned name
-_1412c8170_VarType* ResolveScriptVarType(_1412c8170_VarType* out, _1412c8170_VM* vm) {
-    _1412c8170_TypePtr tp;
-    _1412c8170_VarType tmp;
-    _1412c8170_VarType def;
-    _1412c8170_VarType* p;
+VarType* ResolveScriptVarType(VarType* out, LocalVM* vm) {
+    TypePtr tp;
+    VarType tmp;
+    VarType def;
+    VarType* p;
     if (vm->ResolveType(0x93, &tp.ptr)) {
-        p = BSScript_TypeInfo_ctor_BSScriptTypeInfo(&tmp, &tp, false);
+        p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
     } else {
         *(uint64_t*)&def = 0;
         def.raw = 1;

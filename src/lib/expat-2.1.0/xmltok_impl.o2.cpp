@@ -3,7 +3,7 @@
 
 // @f4 0x142444820
 namespace ns_little2_scanCdataSection {
-extern "C" int little2_scanCdataSection_2(const char* begin, const char* end, const char** out)
+extern "C" int little2_scanCdataSection(const char* begin, const char* end, const char** out)
 {
     if (end - begin < 0xC) {
         return -1;
@@ -40,11 +40,11 @@ static inline bool Is(const char* p, char value)
 
 struct EntityDecoder
 {
-    int little2_predefinedEntityName_2(const char* begin, const char* end);
+    int little2_predefinedEntityName(const char* begin, const char* end);
 };
 
 // Named XML entity (between '&' and ';', UTF-16LE text) to its character.
-int EntityDecoder::little2_predefinedEntityName_2(const char* begin, const char* end)
+int EntityDecoder::little2_predefinedEntityName(const char* begin, const char* end)
 {
     switch ((end - begin) / 2)
     {
@@ -90,7 +90,7 @@ int EntityDecoder::little2_predefinedEntityName_2(const char* begin, const char*
 // @f4 0x142447840
 namespace ns_little2_nameMatchesAscii {
 // Compares a narrow NUL-terminated string against a byte pair string.
-int little2_nameMatchesAscii_2(void* context, const char* current, const char* end, const char* narrow)
+int little2_nameMatchesAscii(void* context, const char* current, const char* end, const char* narrow)
 {
     char ch = *narrow;
     while (ch != 0)

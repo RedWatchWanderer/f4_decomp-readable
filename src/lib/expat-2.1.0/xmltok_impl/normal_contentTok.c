@@ -137,9 +137,9 @@ enum {
 #define XML_TOK_DATA_CHARS 6
 #define XML_TOK_DATA_NEWLINE 7
 
-int normal_scanLt_2(const ENCODING *enc, const char *ptr, const char *end,
+int normal_scanLt(const ENCODING *enc, const char *ptr, const char *end,
                const char **nextTokPtr); /* normal_scanLt */
-int normal_scanRef_2(const ENCODING *enc, const char *ptr, const char *end,
+int normal_scanRef(const ENCODING *enc, const char *ptr, const char *end,
                 const char **nextTokPtr); /* normal_scanRef */
 /* src: Expat 2.1.0 xmltok_impl.c */
 int normal_contentTok(const ENCODING *enc, const char *ptr, const char *end,
@@ -157,9 +157,9 @@ int normal_contentTok(const ENCODING *enc, const char *ptr, const char *end,
   }
   switch ((((struct normal_encoding *)(enc))->type[(unsigned char)*(ptr)])) {
   case BT_LT:
-    return normal_scanLt_2(enc, ptr + 1, end, nextTokPtr);
+    return normal_scanLt(enc, ptr + 1, end, nextTokPtr);
   case BT_AMP:
-    return normal_scanRef_2(enc, ptr + 1, end, nextTokPtr);
+    return normal_scanRef(enc, ptr + 1, end, nextTokPtr);
   case BT_CR:
     ptr += 1;
     if (ptr == end)

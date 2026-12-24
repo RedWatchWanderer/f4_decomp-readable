@@ -167,7 +167,7 @@ bool FilePathUtilities::SplitExt(const char* apFilePath, BSStaticStringT<260>& a
 
 // @f4 0x141b459d0
 namespace ns_FilePathUtilities_NormPath {
-extern char string_2;
+extern char str_empty;
 
 void BSStringT_char_260_FixedLengthMemoryManagementPol_Set(void* dest, const char* src, int flags);
 
@@ -245,7 +245,7 @@ bool FilePathUtilities_NormPath(const char* path, void* dest, bool backslash)
 
         if (!ok)
         {
-            BSStringT_char_260_FixedLengthMemoryManagementPol_Set(dest, &string_2, 0);
+            BSStringT_char_260_FixedLengthMemoryManagementPol_Set(dest, &str_empty, 0);
             return ok;
         }
     }
@@ -427,10 +427,10 @@ bool MakePathIntoArray(const char* apFilePath, PathArena& arFilePathA)
 }   // namespace ns_MakePathIntoArray
 
 // @f4 0x141b46080
-namespace ns_BSTObjectArena_Add_char_int64 {
-extern "C" void* BSTObjectArena_Reserve_FilePathUtilities(void* self);
+namespace ns_BSTObjectArena_Add_int64 {
+extern "C" void* BSTObjectArena_Reserve_char(void* self);
 
-struct BSTObjectArena_Add_char_int64_Struct {
+struct BSTObjectArena_Add_int64_Struct {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -441,19 +441,19 @@ struct BSTObjectArena_Add_char_int64_Struct {
     uint32_t unk38;
 };
 
-extern "C" uint32_t BSTObjectArena_Add_char_int64(BSTObjectArena_Add_char_int64_Struct* self, uint64_t value, uint64_t extra)
+extern "C" uint32_t BSTObjectArena_Add_int64(BSTObjectArena_Add_int64_Struct* self, uint64_t value, uint64_t extra)
 {
-    void* slot = BSTObjectArena_Reserve_FilePathUtilities(self);
+    void* slot = BSTObjectArena_Reserve_char(self);
     if (slot != nullptr) {
         *reinterpret_cast<uint64_t*>(slot) = value;
         *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(slot) + 8) = extra;
     }
     return self->unk38 - 1;
 }
-}   // namespace ns_BSTObjectArena_Add_char_int64
+}   // namespace ns_BSTObjectArena_Add_int64
 
 // @f4 0x141b460c0
-namespace ns_BSTObjectArena_Add_char_u_int64 {
+namespace ns_BSTObjectArena_Add_char_uint64 {
 // A two-pointer entry returned by the lookup below.
 struct PairEntry
 {
@@ -475,13 +475,13 @@ public:
     int count;
 };
 
-void* BSTObjectArena_Reserve_FilePathUtilities(EntryTable* self, void* first, void* second);
+void* BSTObjectArena_Reserve_char(EntryTable* self, void* first, void* second);
 
 // src: reasoned name (reserves an entry and stores the pair in it, then reports
 // how many entries are left).
-int BSTObjectArena_Add_char_u_int64(EntryTable* self, void* first, void* second)
+int BSTObjectArena_Add_char_uint64(EntryTable* self, void* first, void* second)
 {
-    PairEntry* entry = (PairEntry*)BSTObjectArena_Reserve_FilePathUtilities(self, first, second);
+    PairEntry* entry = (PairEntry*)BSTObjectArena_Reserve_char(self, first, second);
     if (entry)
     {
         entry->first = first;
@@ -489,10 +489,10 @@ int BSTObjectArena_Add_char_u_int64(EntryTable* self, void* first, void* second)
     }
     return self->count - 1;
 }
-}   // namespace ns_BSTObjectArena_Add_char_u_int64
+}   // namespace ns_BSTObjectArena_Add_char_uint64
 
 // @f4 0x141b46170
-namespace ns_BSTObjectArena_ctor_FilePathUtilities {
+namespace ns_BSTObjectArena_ctor_char {
 void BSTObjectArenaScrapAllocBase_ctor(void*);
 
 struct Object
@@ -507,7 +507,7 @@ struct Object
     int32_t field7;
 };
 
-void* BSTObjectArena_ctor_FilePathUtilities(void* apArg1)
+void* BSTObjectArena_ctor_char(void* apArg1)
 {
     BSTObjectArenaScrapAllocBase_ctor(apArg1);
     Object* obj = static_cast<Object*>(apArg1);
@@ -520,10 +520,10 @@ void* BSTObjectArena_ctor_FilePathUtilities(void* apArg1)
     obj->field7 = 0;
     return apArg1;
 }
-}   // namespace ns_BSTObjectArena_ctor_FilePathUtilities
+}   // namespace ns_BSTObjectArena_ctor_char
 
 // @f4 0x141b46220
-namespace ns_BSTObjectArena_dtor_FilePathUtilities {
+namespace ns_BSTObjectArena_dtor_char {
 typedef uint64_t ArenaSlot[2];
 
 // One block of the arena: 32 slots, then the link to the next block.
@@ -563,7 +563,7 @@ inline void ReleaseHead(ObjectArena* arena, ArenaPage* page, ArenaPage* next)
 }
 
 // Drops every queued slot, frees all blocks (used and spare), then finishes the clear.
-void BSTObjectArena_dtor_FilePathUtilities(ObjectArena* arena)
+void BSTObjectArena_dtor_char(ObjectArena* arena)
 {
     while (arena->count) {
         ArenaPage* page = arena->head;
@@ -589,10 +589,10 @@ void BSTObjectArena_dtor_FilePathUtilities(ObjectArena* arena)
     }
     BSTObjectArenaScrapAllocBase_dtor(arena);
 }
-}   // namespace ns_BSTObjectArena_dtor_FilePathUtilities
+}   // namespace ns_BSTObjectArena_dtor_char
 
 // @f4 0x141b463a0
-namespace ns_BSTObjectArena_Begin_FilePathUtilities {
+namespace ns_BSTObjectArena_Begin_char {
 // Returns a pair of pointers taken from the object's cursor fields.
 struct CursorPair {
     void* first;
@@ -611,7 +611,7 @@ struct CursorRange {
     void* field_28;
     void* field_30;
 
-    CursorPair BSTObjectArena_Begin_FilePathUtilities();
+    CursorPair BSTObjectArena_Begin_char();
 };
 
 inline CursorPair CursorBeginPair(CursorRange* range) {
@@ -633,13 +633,13 @@ inline CursorPair CursorLinkPair(CursorRange* range) {
     return CursorPair(first, range->field_08);
 }
 
-CursorPair CursorRange::BSTObjectArena_Begin_FilePathUtilities() {
+CursorPair CursorRange::BSTObjectArena_Begin_char() {
     return field_30 == field_28 ? CursorBeginPair(this) : CursorLinkPair(this);
 }
-}   // namespace ns_BSTObjectArena_Begin_FilePathUtilities
+}   // namespace ns_BSTObjectArena_Begin_char
 
 // @f4 0x141b46410
-namespace ns_BSTObjectArena_Clear_FilePathUtilities {
+namespace ns_BSTObjectArena_Clear_char {
 typedef uint64_t ArenaSlot[2];
 
 // One block of the arena: 32 slots, then the link to the next block.
@@ -683,7 +683,7 @@ inline void ReleaseHead(ObjectArena* arena, ArenaPage* page, ArenaPage* next, bo
 }
 
 // Drops every queued slot; blocks are freed when release is set, else kept on the spare list.
-void BSTObjectArena_Clear_FilePathUtilities(ObjectArena* arena, bool release)
+void BSTObjectArena_Clear_char(ObjectArena* arena, bool release)
 {
     while (arena->count) {
         ArenaPage* page = arena->head;
@@ -710,10 +710,10 @@ void BSTObjectArena_Clear_FilePathUtilities(ObjectArena* arena, bool release)
     }
     }
 }
-}   // namespace ns_BSTObjectArena_Clear_FilePathUtilities
+}   // namespace ns_BSTObjectArena_Clear_char
 
 // @f4 0x141b46560
-namespace ns_BSTObjectArena_ClearFront_FilePathUtilities {
+namespace ns_BSTObjectArena_ClearFront_char {
 // The page allocator of an object arena: pages from the scrap heap.  src: modding community (Buffout 4 PDB)
 class BSTObjectArenaScrapAlloc {
 public:
@@ -780,10 +780,10 @@ void BSTObjectArena<BSTTupleCharUInt64Item, BSTObjectArenaScrapAlloc, 32>::Clear
     }
     --size;
 }
-}   // namespace ns_BSTObjectArena_ClearFront_FilePathUtilities
+}   // namespace ns_BSTObjectArena_ClearFront_char
 
 // @f4 0x141b46670
-namespace ns_BSTObjectArena_RemoveHeadPage_FilePathUtilities {
+namespace ns_BSTObjectArena_RemoveHeadPage_char {
 struct QueueBlock
 {
     uint8_t payload[0x200];
@@ -805,7 +805,7 @@ struct BlockQueue
 
 void BSTObjectArenaScrapAlloc_Deallocate(BlockQueue* queue, QueueBlock* block);
 
-void BSTObjectArena_RemoveHeadPage_FilePathUtilities(BlockQueue* queue, bool releaseBlock)
+void BSTObjectArena_RemoveHeadPage_char(BlockQueue* queue, bool releaseBlock)
 {
     QueueBlock*& head = queue->head;
     QueueBlock* block = head;
@@ -836,10 +836,10 @@ void BSTObjectArena_RemoveHeadPage_FilePathUtilities(BlockQueue* queue, bool rel
         queue->recycled = removed;
     }
 }
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_FilePathUtilities
+}   // namespace ns_BSTObjectArena_RemoveHeadPage_char
 
 // @f4 0x141b466f0
-namespace ns_BSTObjectArena_Reserve_FilePathUtilities {
+namespace ns_BSTObjectArena_Reserve_char {
 extern "C" void* BSTObjectArenaScrapAlloc_Allocate(void*, uint32_t sz);
 struct Block {
     char data[0x200];
@@ -855,7 +855,7 @@ struct Queue {
     char* first;
     uint32_t count;
 };
-void* BSTObjectArena_Reserve_FilePathUtilities(Queue* q) {
+void* BSTObjectArena_Reserve_char(Queue* q) {
     Block* t = q->tail;
     if (!t || q->cur == (char*)t + 0x200) {
         Block* blk = q->freeList;
@@ -880,4 +880,4 @@ void* BSTObjectArena_Reserve_FilePathUtilities(Queue* q) {
     q->cur += 0x10;
     return slot;
 }
-}   // namespace ns_BSTObjectArena_Reserve_FilePathUtilities
+}   // namespace ns_BSTObjectArena_Reserve_char

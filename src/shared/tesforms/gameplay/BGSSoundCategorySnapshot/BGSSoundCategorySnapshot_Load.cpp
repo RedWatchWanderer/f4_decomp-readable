@@ -15,16 +15,16 @@ extern void TESForm_SetInitialized(TESForm *, bool);
 extern void TESForm_LoadVMData(const TESForm *, TESFile *);
 extern void TESForm_LoadSoundTagComponent(TESForm *, TESFile *);
 extern void BGSMod_Template_Items_Load(BGSMod::Template::Items *, TESFile *);
-extern void BSTScatterTableBase_Rehash_BGSSoundCategorySnapshot(void *);
+extern void BSTScatterTableBase_Rehash_BGSSoundCategory_float(void *);
 class BGSSoundCategory;
 namespace BSCRC32 {
 void GenerateCRC(unsigned &, unsigned __int64, unsigned);
 }
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct FormMemoryScope {
   unsigned previous;
-  FormMemoryScope() : previous(etMemContextS_2) { etMemContextS_2 = 0x62; }
-  ~FormMemoryScope() { etMemContextS_2 = previous; }
+  FormMemoryScope() : previous(etMemContextS) { etMemContextS = 0x62; }
+  ~FormMemoryScope() { etMemContextS = previous; }
 };
 __forceinline unsigned HashKey(BGSSoundCategory *const &key) {
   unsigned crc;
@@ -95,7 +95,7 @@ struct CategoryTable {
     BSCRC32::GenerateCRC(crc, (unsigned __int64)key, 0);
     unsigned h = crc;
     while (!Insert(entries, h, key, value))
-      BSTScatterTableBase_Rehash_BGSSoundCategorySnapshot(this);
+      BSTScatterTableBase_Rehash_BGSSoundCategory_float(this);
   }
 };
 
@@ -113,7 +113,7 @@ public:
   };
   virtual bool Load(TESFile *);
 };
-extern bool TESFile_GetChunkDataStructStream_BGSSoundCategorySnapshot_CategoryMapTESFileHelper(TESFile *,
+extern bool TESFile_GetChunkDataStructStream_BGSSoundCategorySnapshot(TESFile *,
                           BGSSoundCategorySnapshot::CategoryMapTESFileHelper &);
 // src: PC_PDB_2019 0x1402d8f70
 bool BGSSoundCategorySnapshot::Load(TESFile *apFile) {
@@ -143,7 +143,7 @@ bool BGSSoundCategorySnapshot::Load(TESFile *apFile) {
       break;
     case 'MANC': {
       CategoryMapTESFileHelper helper = {0, 1.0f};
-      TESFile_GetChunkDataStructStream_BGSSoundCategorySnapshot_CategoryMapTESFileHelper(apFile, helper);
+      TESFile_GetChunkDataStructStream_BGSSoundCategorySnapshot(apFile, helper);
       CategoryMultM.table.SetAt(reinterpret_cast<BGSSoundCategory *>(
                                     static_cast<size_t>(helper.formID)),
                                 helper.multiplier);

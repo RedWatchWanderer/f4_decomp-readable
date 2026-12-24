@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <cstdint>
 #include "BSFixedString.h"
+#include "hkPlanarPrelude.h"
 
 // @f4 0x1414517c0
 namespace ns_GameScript_BindTESWordOfPowerTypeToScript {
@@ -50,7 +51,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSTESWordOfPowerBindings()
 
 // @f4 0x142add480
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESWordOfPowerBindings {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSTESWordOfPowerBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -58,7 +59,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESWordOfPowerBindings();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSTESWordOfPowerBindings()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSTESWordOfPowerBindings, string_2);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSTESWordOfPowerBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSTESWordOfPowerBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESWordOfPowerBindings
@@ -97,7 +98,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSTESWordOfPowerBindings()
 
 // @f4 0x142add510
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESWordOfPowerBindings {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSTESWordOfPowerBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -105,7 +106,57 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESWordOfPowerBin
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESWordOfPowerBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSTESWordOfPowerBindings, string_2);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSTESWordOfPowerBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESWordOfPowerBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESWordOfPowerBindings
+
+// @f4 0x142bfb2c0
+namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSTESWordOfPowerBindings {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char sBaseObjectNameC_BGSTESWordOfPowerBindings;
+void BSFixedString_dtor(void *object);
+
+void atexit_BSScript_Constants_sBaseObjectNameC_BGSTESWordOfPowerBindings() { BSFixedString_dtor(&sBaseObjectNameC_BGSTESWordOfPowerBindings); }
+}   // namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSTESWordOfPowerBindings
+
+// @f4 0x142bfb2d0
+namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSTESWordOfPowerBindings {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char sEmptyStateNameC_BGSTESWordOfPowerBindings;
+void BSFixedString_dtor(void *object);
+
+void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESWordOfPowerBindings() { BSFixedString_dtor(&sEmptyStateNameC_BGSTESWordOfPowerBindings); }
+}   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSTESWordOfPowerBindings
+
+// @f4 0x142bfb2e0
+namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSTESWordOfPowerBindings {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char sSelfVarNameC_BGSTESWordOfPowerBindings;
+void BSFixedString_dtor(void *object);
+
+void atexit_BSScript_Constants_sSelfVarNameC_BGSTESWordOfPowerBindings() { BSFixedString_dtor(&sSelfVarNameC_BGSTESWordOfPowerBindings); }
+}   // namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSTESWordOfPowerBindings
+
+// @f4 0x142bfb2f0
+namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSTESWordOfPowerBindings {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char sStateVarNameC_BGSTESWordOfPowerBindings;
+void BSFixedString_dtor(void *object);
+
+void atexit_BSScript_Constants_sStateVarNameC_BGSTESWordOfPowerBindings() { BSFixedString_dtor(&sStateVarNameC_BGSTESWordOfPowerBindings); }
+}   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSTESWordOfPowerBindings
+
+// @f4 0x142bfb300
+namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESWordOfPowerBindings {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char sUngroupedPropertyGroupNameC_BGSTESWordOfPowerBindings;
+void BSFixedString_dtor(void *object);
+
+void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESWordOfPowerBindings() { BSFixedString_dtor(&sUngroupedPropertyGroupNameC_BGSTESWordOfPowerBindings); }
+}   // namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESWordOfPowerBindings

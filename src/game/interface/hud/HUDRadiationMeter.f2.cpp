@@ -5,7 +5,7 @@
 
 // @f4 0x140aa76e0
 namespace ns_HUDRadiationMeter_OnDamagedByRadiation {
-extern "C" const char string_2[];
+extern "C" const char str_empty[];
 
 class FixedLengthMemoryManagementPol
 {
@@ -17,7 +17,7 @@ class BSStringT
 public:
     BSStringT() : pString(0), uiLength(0) {}
 
-    const char* c_str() const { return pString ? pString : string_2; }
+    const char* c_str() const { return pString ? pString : str_empty; }
     bool operator!=(const char* apString) const
     {
         const char* own = c_str();

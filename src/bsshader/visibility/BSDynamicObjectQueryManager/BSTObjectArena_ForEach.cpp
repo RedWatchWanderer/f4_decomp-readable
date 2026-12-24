@@ -2,13 +2,13 @@
 
 class BSFadeNode;
 class BSShaderPropertyLightData;
-uint64_t BSTObjectArena_ForEach_lambda_3f31a65d(int64_t *a1);
+uint64_t BSTObjectArena_ForEach_RemoveFencedLightsTask(int64_t *a1);
 class BSShaderPropertyLightData {
 public:
     void RemoveFencedLights(::BSFadeNode *);
 };
 
-uint64_t BSTObjectArena_ForEach_lambda_3f31a65d(int64_t *a1)
+uint64_t BSTObjectArena_ForEach_RemoveFencedLightsTask(int64_t *a1)
 {
     uint64_t *v1;
     uint64_t *v2;

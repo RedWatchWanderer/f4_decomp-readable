@@ -88,7 +88,7 @@ public:
     static bool HandleEntryPoint(ENTRY_POINT aeEntryPoint, Actor* apPerkOwner, ...);
 };
 
-extern VATS* BSTSingletonSDMBase_pinstanceS_57;
+extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;
 extern NiPointer<PlayerCharacter> pPlayer;
 extern SettingT<GameSettingCollection> fActionPointsPowerAttackMult;
 extern SettingT<GameSettingCollection> fActionPointsVATSMeleeMult;
@@ -117,7 +117,7 @@ float ActionPoints::AdjustActionPoints(Action aeAction, float afBaseActionPoints
             {
                 freloadAdjust = 1.0f;
                 // Q14: named attacker temporaries; the ternary inline in the call does not match
-                const NiPointer<Actor>& rspAttacker = BSTSingletonSDMBase_pinstanceS_57->spVATSAttacker;
+                const NiPointer<Actor>& rspAttacker = BSTSingletonSDMBase_pinstanceS_VATS->spVATSAttacker;
                 Actor* pAttacker = rspAttacker ? rspAttacker : NiPointer<Actor>(pPlayer);
                 BGSEntryPoint::HandleEntryPoint(static_cast<BGSEntryPoint::ENTRY_POINT>(0x75), pAttacker, &freloadAdjust);
                 fResult = freloadAdjust * fResult;

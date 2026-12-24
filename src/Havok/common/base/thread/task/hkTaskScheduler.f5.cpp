@@ -56,7 +56,7 @@ protected:
 };
 // The first swap operates on the task records and the second on their child IDs.
 typedef hkArray<hkTaskScheduler::TaskId> ChildArray;
-extern void hkArray_swap_hkTaskScheduler(ChildArray *children, ChildArray &other);
+extern void hkArray_swap_ushort(ChildArray *children, ChildArray &other);
 
 // @f4-second-body 0x1418e7240
 void hkArray_hkTaskScheduler_TaskInfo_hkContainerHeapAllocator_swap(hkTaskScheduler::TaskArray *tasks, hkTaskScheduler::TaskArray &other) {
@@ -91,6 +91,6 @@ void hkTaskScheduler::reshuffleTasks(hkArrayBase<int> &remapTable) {
       childrenRemap.pushBack(TaskId(static_cast<unsigned short>(remapTable[m_children[first + j].value()])));
   }
   hkArray_hkTaskScheduler_TaskInfo_hkContainerHeapAllocator_swap(&m_taskInfos, tasksRemap);
-  hkArray_swap_hkTaskScheduler(&m_children, childrenRemap);
+  hkArray_swap_ushort(&m_children, childrenRemap);
 }
 }   // namespace ns_hkTaskScheduler_reshuffleTasks

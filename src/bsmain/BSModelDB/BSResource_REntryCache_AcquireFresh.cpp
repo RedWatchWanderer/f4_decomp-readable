@@ -7,7 +7,7 @@
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 // The function-local static deadbeef (the cache's tombstone marker).
-extern unsigned char BSResource_REntryCache_deadbeef_6[4];
+extern unsigned char BSResource_REntryCache_deadbeef_NiNode[4];
 
 // src: PDB 1.10.155 (member, CAS, AtomicSet)
 template <class T>
@@ -85,7 +85,7 @@ namespace BSResource
 }
 
 // BSResource::EntryBase::EntryBase (pdb callee name; the symbol map does not bind it).
-void BSResource_EntryBase_ctor_BSResource_ID_u_int(BSResource::EntryBase* apEntry, const BSResource::ID& arID, unsigned int auiCtrl);
+void BSResource_EntryBase_ctor_uint(BSResource::EntryBase* apEntry, const BSResource::ID& arID, unsigned int auiCtrl);
 
 namespace BSResource
 {
@@ -96,7 +96,7 @@ namespace BSResource
     public:
         Entry(const ID& arID)
         {
-            BSResource_EntryBase_ctor_BSResource_ID_u_int(this, arID, 0xA0000000);
+            BSResource_EntryBase_ctor_uint(this, arID, 0xA0000000);
             pNext = 0;
             Data.m_pObject = 0;
             UserFlags = 0;
@@ -149,7 +149,7 @@ namespace BSResource
         ModelEntry* AcquireFresh(const ID& arID);
 
     private:
-        static ModelEntry* QTombstone() { return reinterpret_cast<ModelEntry*>(BSResource_REntryCache_deadbeef_6); }
+        static ModelEntry* QTombstone() { return reinterpret_cast<ModelEntry*>(BSResource_REntryCache_deadbeef_NiNode); }
 
         ModelEntry** Search(const ID& arID, const ModelEntry* const apTombstone) const;  // 0x140198660
 

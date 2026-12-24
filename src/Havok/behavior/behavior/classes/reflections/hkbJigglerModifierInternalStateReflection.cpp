@@ -4,6 +4,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include <cstdint>
+#include <stdint.h>
 
 // @f4 0x141de4a50
 namespace ns_finishLoadedObjecthkbJigglerModifierInternalState {
@@ -189,3 +190,43 @@ hkObj* target(hkObj* self, uint32_t flags) {
     return self;
 }
 }   // namespace ns_hkbJigglerModifierInternalState_scalar_deleting_dtor
+
+// @f4 0x142afd330
+namespace ns_init_hkbJigglerModifierInternalStateClass {
+extern unsigned char hkbJigglerModifierInternalStateClass_Members[];
+extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkbJigglerModifierInternalStateClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
+
+void init_hkbJigglerModifierInternalStateClass()
+{
+    hkClass_ctor(hkbJigglerModifierInternalStateClass, "hkbJigglerModifierInternalState", hkReferencedObjectClass_2, 56, 0, 0, 0, 0, hkbJigglerModifierInternalStateClass_Members, 4, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hkbJigglerModifierInternalStateClass
+
+// @f4 0x142afd3a0
+namespace ns_init_hkbJigglerModifierInternalStateTypeInfo {
+extern const void* hkbJigglerModifierInternalStateTypeInfo;
+extern const void* hkbJigglerModifierInternalStateTypeInfo_m_scopedName;
+extern void (*hkbJigglerModifierInternalStateTypeInfo_m_finishLoadedObjectFunction)();
+extern void (*hkbJigglerModifierInternalStateTypeInfo_m_cleanupLoadedObjectFunction)();
+extern void* hkbJigglerModifierInternalStateTypeInfo_m_vtable;
+extern unsigned __int64 hkbJigglerModifierInternalStateTypeInfo_m_size;
+extern char str_hkbJigglerModifierInternalState[];
+extern char str_hkbJigglerModifierInternalState_2[];
+void* getVtablehkbJigglerModifierInternalState();
+void finishLoadedObjecthkbJigglerModifierInternalState();
+void cleanupLoadedObjecthkbJigglerModifierInternalState();
+
+void init_hkbJigglerModifierInternalStateTypeInfo()
+{
+	void* pResult = getVtablehkbJigglerModifierInternalState();
+	hkbJigglerModifierInternalStateTypeInfo = str_hkbJigglerModifierInternalState;
+	hkbJigglerModifierInternalStateTypeInfo_m_scopedName = str_hkbJigglerModifierInternalState_2;
+	hkbJigglerModifierInternalStateTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbJigglerModifierInternalState;
+	hkbJigglerModifierInternalStateTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbJigglerModifierInternalState;
+	hkbJigglerModifierInternalStateTypeInfo_m_vtable = pResult;
+	hkbJigglerModifierInternalStateTypeInfo_m_size = 0x38;
+}
+}   // namespace ns_init_hkbJigglerModifierInternalStateTypeInfo

@@ -7,7 +7,7 @@
 #include "havok_base.h"
 
 extern unsigned long hkMonitorStream_m_instance;
-extern const char string_92[];
+extern const char str_Et[];
 struct hkMonitorStream {
   struct TimerCommand {
     const char *name;
@@ -171,5 +171,5 @@ void hkbPinBonesGenerator::generate(const hkbContext &context, const hkbGenerato
     }
   }
 
-  stream.timer(string_92);
+  stream.timer(str_Et);
 }

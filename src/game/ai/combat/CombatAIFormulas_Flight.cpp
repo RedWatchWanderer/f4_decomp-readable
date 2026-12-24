@@ -3,20 +3,20 @@
 #include <intrin.h>
 
 // @f4 0x14123d2a0
-namespace ns_lambda_3917b636_operator_call_CombatAIFormulas_Flight {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_CombatAIFormulas_Flight_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_CombatAIFormulas_Flight(unsigned int* apValue, void** appObject)
+bool CombatAIFormulas_Flight_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_CombatAIFormulas_Flight
+}   // namespace ns_CombatAIFormulas_Flight_lambda_3917b636_operator_call
 
 // @f4 0x14123d2f0
-namespace ns_lambda_4b841932_operator_call_CombatAIFormulas_Flight {
+namespace ns_CombatAIFormulas_Flight_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -24,23 +24,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_CombatAIFormulas_Flight(void* context, ManagedObject* const& object)
+bool CombatAIFormulas_Flight_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_CombatAIFormulas_Flight
+}   // namespace ns_CombatAIFormulas_Flight_lambda_4b841932_operator_call
 
 // @f4 0x14123d340
 namespace ns_CombatAIFormulas_CalcOrbitTime {
@@ -71,37 +71,37 @@ float CombatAIFormulas_CalcOrbitTime()
 // @f4 0x14123d380
 namespace ns_CombatAIFormulas_CalcDiveBombChance {
 char* Actor_GetCombatStyle(void* object);
-float CombatAIFormulas_Interpolate_float_float_float(float value, float low, float high);
+float CombatAIFormulas_Interpolate(float value, float low, float high);
 extern float fCombatDiveBombChanceMin_uValue_str;
 extern float fCombatDiveBombChanceMax_uValue_str;
 
 // src: reasoned name (passes the float at offset 0xC4 of the object Actor_GetCombatStyle returns, with the two global limits
-// fCombatDiveBombChanceMin_uValue_str and fCombatDiveBombChanceMax_uValue_str, on to CombatAIFormulas_Interpolate_float_float_float).
+// fCombatDiveBombChanceMin_uValue_str and fCombatDiveBombChanceMax_uValue_str, on to CombatAIFormulas_Interpolate).
 float CombatAIFormulas_CalcDiveBombChance(void* object)
 {
-    return CombatAIFormulas_Interpolate_float_float_float(*reinterpret_cast<float*>(Actor_GetCombatStyle(object) + 0xC4), fCombatDiveBombChanceMin_uValue_str, fCombatDiveBombChanceMax_uValue_str);
+    return CombatAIFormulas_Interpolate(*reinterpret_cast<float*>(Actor_GetCombatStyle(object) + 0xC4), fCombatDiveBombChanceMin_uValue_str, fCombatDiveBombChanceMax_uValue_str);
 }
 }   // namespace ns_CombatAIFormulas_CalcDiveBombChance
 
 // @f4 0x14123d3b0
 namespace ns_CombatAIFormulas_CalcHoverChance {
 char* Actor_GetCombatStyle(void* object);
-float CombatAIFormulas_Interpolate_float_float_float(float value, float low, float high);
+float CombatAIFormulas_Interpolate(float value, float low, float high);
 extern float fCombatHoverChanceMin_uValue_str;
 extern float fCombatHoverChanceMax_uValue_str;
 
 // src: reasoned name (passes the float at offset 0xC0 of the object Actor_GetCombatStyle returns, with the two global limits
-// fCombatHoverChanceMin_uValue_str and fCombatHoverChanceMax_uValue_str, on to CombatAIFormulas_Interpolate_float_float_float).
+// fCombatHoverChanceMin_uValue_str and fCombatHoverChanceMax_uValue_str, on to CombatAIFormulas_Interpolate).
 float CombatAIFormulas_CalcHoverChance(void* object)
 {
-    return CombatAIFormulas_Interpolate_float_float_float(*reinterpret_cast<float*>(Actor_GetCombatStyle(object) + 0xC0), fCombatHoverChanceMin_uValue_str, fCombatHoverChanceMax_uValue_str);
+    return CombatAIFormulas_Interpolate(*reinterpret_cast<float*>(Actor_GetCombatStyle(object) + 0xC0), fCombatHoverChanceMin_uValue_str, fCombatHoverChanceMax_uValue_str);
 }
 }   // namespace ns_CombatAIFormulas_CalcHoverChance
 
 // @f4 0x14123d3e0
 namespace ns_CombatAIFormulas_CalcHoverTime {
 extern "C" void* Actor_GetCombatStyle();
-extern "C" float CombatAIFormulas_Interpolate_float_float_float(float a, float b, float t);
+extern "C" float CombatAIFormulas_Interpolate(float a, float b, float t);
 extern "C" float BSRandom_Float(float a, float b);
 extern "C" float fCombatHoverTimeMax_uValue_str;
 extern "C" float fCombatHoverTimeMin_uValue_str;
@@ -110,7 +110,7 @@ extern "C" float CombatAIFormulas_CalcHoverTime()
 {
     void* obj = Actor_GetCombatStyle();
     float t = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(obj) + 0xCC);
-    float v = CombatAIFormulas_Interpolate_float_float_float(t, fCombatHoverTimeMin_uValue_str, fCombatHoverTimeMax_uValue_str);
+    float v = CombatAIFormulas_Interpolate(t, fCombatHoverTimeMin_uValue_str, fCombatHoverTimeMax_uValue_str);
     return BSRandom_Float(fCombatHoverTimeMin_uValue_str, v);
 }
 }   // namespace ns_CombatAIFormulas_CalcHoverTime
@@ -118,7 +118,7 @@ extern "C" float CombatAIFormulas_CalcHoverTime()
 // @f4 0x14123d420
 namespace ns_CombatAIFormulas_CalcHoverStrafeTime {
 extern "C" void* Actor_GetCombatStyle();
-extern "C" float CombatAIFormulas_Interpolate_float_float_float(float a, float b, float t);
+extern "C" float CombatAIFormulas_Interpolate(float a, float b, float t);
 extern "C" float BSRandom_Float(float a, float b);
 extern "C" float fCombatHoverStrafeTimeMax_uValue_str;
 extern "C" float fCombatHoverStrafeTimeMin_uValue_str;
@@ -127,7 +127,7 @@ extern "C" float CombatAIFormulas_CalcHoverStrafeTime()
 {
     void* obj = Actor_GetCombatStyle();
     float t = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(obj) + 0xCC);
-    float v = CombatAIFormulas_Interpolate_float_float_float(t, fCombatHoverStrafeTimeMin_uValue_str, fCombatHoverStrafeTimeMax_uValue_str);
+    float v = CombatAIFormulas_Interpolate(t, fCombatHoverStrafeTimeMin_uValue_str, fCombatHoverStrafeTimeMax_uValue_str);
     return BSRandom_Float(fCombatHoverStrafeTimeMin_uValue_str, v);
 }
 }   // namespace ns_CombatAIFormulas_CalcHoverStrafeTime
@@ -135,22 +135,22 @@ extern "C" float CombatAIFormulas_CalcHoverStrafeTime()
 // @f4 0x14123d460
 namespace ns_CombatAIFormulas_CalcGroundAttackChance {
 char* Actor_GetCombatStyle(void* object);
-float CombatAIFormulas_Interpolate_float_float_float(float value, float low, float high);
+float CombatAIFormulas_Interpolate(float value, float low, float high);
 extern float fCombatGroundAttackChanceMin_uValue_str;
 extern float fCombatGroundAttackChanceMax_uValue_str;
 
 // src: reasoned name (passes the float at offset 0xC8 of the object Actor_GetCombatStyle returns, with the two global limits
-// fCombatGroundAttackChanceMin_uValue_str and fCombatGroundAttackChanceMax_uValue_str, on to CombatAIFormulas_Interpolate_float_float_float).
+// fCombatGroundAttackChanceMin_uValue_str and fCombatGroundAttackChanceMax_uValue_str, on to CombatAIFormulas_Interpolate).
 float CombatAIFormulas_CalcGroundAttackChance(void* object)
 {
-    return CombatAIFormulas_Interpolate_float_float_float(*reinterpret_cast<float*>(Actor_GetCombatStyle(object) + 0xC8), fCombatGroundAttackChanceMin_uValue_str, fCombatGroundAttackChanceMax_uValue_str);
+    return CombatAIFormulas_Interpolate(*reinterpret_cast<float*>(Actor_GetCombatStyle(object) + 0xC8), fCombatGroundAttackChanceMin_uValue_str, fCombatGroundAttackChanceMax_uValue_str);
 }
 }   // namespace ns_CombatAIFormulas_CalcGroundAttackChance
 
 // @f4 0x14123d490
 namespace ns_CombatAIFormulas_CalcGroundAttackTime {
 extern "C" void* Actor_GetCombatStyle();
-extern "C" float CombatAIFormulas_Interpolate_float_float_float(float a, float b, float c);
+extern "C" float CombatAIFormulas_Interpolate(float a, float b, float c);
 extern "C" float BSRandom_Float(float a, float b);
 extern "C" float fCombatGroundAttackTimeMax_uValue_str;
 extern "C" float fCombatGroundAttackTimeMin_uValue_str;
@@ -159,7 +159,7 @@ extern "C" float CombatAIFormulas_CalcGroundAttackTime()
 {
     void* obj = Actor_GetCombatStyle();
     float xmm0 = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(obj) + 0xd0);
-    float result = CombatAIFormulas_Interpolate_float_float_float(xmm0, fCombatGroundAttackTimeMin_uValue_str, fCombatGroundAttackTimeMax_uValue_str);
+    float result = CombatAIFormulas_Interpolate(xmm0, fCombatGroundAttackTimeMin_uValue_str, fCombatGroundAttackTimeMax_uValue_str);
     return BSRandom_Float(fCombatGroundAttackTimeMin_uValue_str, result);
 }
 }   // namespace ns_CombatAIFormulas_CalcGroundAttackTime
@@ -167,15 +167,15 @@ extern "C" float CombatAIFormulas_CalcGroundAttackTime()
 // @f4 0x14123d4d0
 namespace ns_CombatAIFormulas_CalcPerchAttackChance {
 char* Actor_GetCombatStyle(void* object);
-float CombatAIFormulas_Interpolate_float_float_float(float value, float low, float high);
+float CombatAIFormulas_Interpolate(float value, float low, float high);
 extern float fCombatPerchAttackChanceMin_uValue_str;
 extern float fCombatPerchAttackChanceMax_uValue_str;
 
 // src: reasoned name (passes the float at offset 0xD4 of the object Actor_GetCombatStyle returns, with the two global limits
-// fCombatPerchAttackChanceMin_uValue_str and fCombatPerchAttackChanceMax_uValue_str, on to CombatAIFormulas_Interpolate_float_float_float).
+// fCombatPerchAttackChanceMin_uValue_str and fCombatPerchAttackChanceMax_uValue_str, on to CombatAIFormulas_Interpolate).
 float CombatAIFormulas_CalcPerchAttackChance(void* object)
 {
-    return CombatAIFormulas_Interpolate_float_float_float(*reinterpret_cast<float*>(Actor_GetCombatStyle(object) + 0xD4), fCombatPerchAttackChanceMin_uValue_str, fCombatPerchAttackChanceMax_uValue_str);
+    return CombatAIFormulas_Interpolate(*reinterpret_cast<float*>(Actor_GetCombatStyle(object) + 0xD4), fCombatPerchAttackChanceMin_uValue_str, fCombatPerchAttackChanceMax_uValue_str);
 }
 }   // namespace ns_CombatAIFormulas_CalcPerchAttackChance
 
@@ -205,71 +205,71 @@ float CombatAIFormulas_CalcPerchAttackTime()
 // @f4 0x14123d540
 namespace ns_CombatAIFormulas_CalcFlyingAttackChance {
 char* Actor_GetCombatStyle(void* object);
-float CombatAIFormulas_Interpolate_float_float_float(float value, float low, float high);
+float CombatAIFormulas_Interpolate(float value, float low, float high);
 extern float fCombatFlyingAttackChanceMin_uValue_str;
 extern float fCombatFlyingAttackChanceMax_uValue_str;
 
 // src: reasoned name (passes the float at offset 0xDC of the object Actor_GetCombatStyle returns, with the two global limits
-// fCombatFlyingAttackChanceMin_uValue_str and fCombatFlyingAttackChanceMax_uValue_str, on to CombatAIFormulas_Interpolate_float_float_float).
+// fCombatFlyingAttackChanceMin_uValue_str and fCombatFlyingAttackChanceMax_uValue_str, on to CombatAIFormulas_Interpolate).
 float CombatAIFormulas_CalcFlyingAttackChance(void* object)
 {
-    return CombatAIFormulas_Interpolate_float_float_float(*reinterpret_cast<float*>(Actor_GetCombatStyle(object) + 0xDC), fCombatFlyingAttackChanceMin_uValue_str, fCombatFlyingAttackChanceMax_uValue_str);
+    return CombatAIFormulas_Interpolate(*reinterpret_cast<float*>(Actor_GetCombatStyle(object) + 0xDC), fCombatFlyingAttackChanceMin_uValue_str, fCombatFlyingAttackChanceMax_uValue_str);
 }
 }   // namespace ns_CombatAIFormulas_CalcFlyingAttackChance
 
 // @f4 0x14123d580
-namespace ns_lambda_166e4d1c_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_CombatAIFormulas_Flight_lambda_166e4d1c_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_166e4d1c_operator_call(unsigned int* apValue, void** appObject)
+bool CombatAIFormulas_Flight_lambda_166e4d1c_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_166e4d1c_operator_call
+}   // namespace ns_CombatAIFormulas_Flight_lambda_166e4d1c_operator_call
 
 // @f4 0x14123d600
-namespace ns_lambda_a982ae81_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_CombatAIFormulas_Flight_lambda_a982ae81_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_a982ae81_operator_call(unsigned int* apValue, void** appObject)
+bool CombatAIFormulas_Flight_lambda_a982ae81_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_a982ae81_operator_call
+}   // namespace ns_CombatAIFormulas_Flight_lambda_a982ae81_operator_call
 
 // @f4 0x14123d690
-namespace ns_lambda_1cc41df1_operator_call {
+namespace ns_CombatAIFormulas_Flight_lambda_1cc41df1_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_1cc41df1_operator_call(void*, void** handle)
+bool CombatAIFormulas_Flight_lambda_1cc41df1_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_1cc41df1_operator_call
+}   // namespace ns_CombatAIFormulas_Flight_lambda_1cc41df1_operator_call
 
 // @f4 0x14123d6b0
-namespace ns_lambda_1cc41df1_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_CombatAIFormulas_Flight_lambda_1cc41df1_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool lambda_1cc41df1_helper_func_cdecl(void* entry)
+bool CombatAIFormulas_Flight_lambda_1cc41df1_helper_func_cdecl(void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_1cc41df1_helper_func_cdecl
+}   // namespace ns_CombatAIFormulas_Flight_lambda_1cc41df1_helper_func_cdecl
 
 // @f4 0x14123d700
-namespace ns_lambda_5ca2b285_operator_call {
+namespace ns_CombatAIFormulas_Flight_lambda_5ca2b285_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -281,27 +281,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_5ca2b285_operator_call(void* context, Entry** item)
+bool CombatAIFormulas_Flight_lambda_5ca2b285_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_5ca2b285_operator_call
+}   // namespace ns_CombatAIFormulas_Flight_lambda_5ca2b285_operator_call
 
 // @f4 0x14123d750
-namespace ns_lambda_5ca2b285_helper_func_cdecl {
+namespace ns_CombatAIFormulas_Flight_lambda_5ca2b285_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -309,23 +309,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_5ca2b285_helper_func_cdecl(ManagedObject* const& object)
+bool CombatAIFormulas_Flight_lambda_5ca2b285_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_5ca2b285_helper_func_cdecl
+}   // namespace ns_CombatAIFormulas_Flight_lambda_5ca2b285_helper_func_cdecl
 
 // @f4 0x142ac1c40
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatAIFormulas_Flight {
@@ -359,40 +359,40 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatAIFormulas_Flight
 
 // @f4 0x142ac1c80
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatAIFormulas_Flight {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatAIFormulas_Flight();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFormulas_Flight {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFormulas_Flight();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_CombatAIFormulas_Flight()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFormulas_Flight()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_CombatAIFormulas_Flight);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFormulas_Flight);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatAIFormulas_Flight
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFormulas_Flight
 
 // @f4 0x142ac1c90
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatAIFormulas_Flight_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatAIFormulas_Flight_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIFormulas_Flight {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIFormulas_Flight();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_CombatAIFormulas_Flight_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIFormulas_Flight()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_CombatAIFormulas_Flight_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIFormulas_Flight);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatAIFormulas_Flight_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIFormulas_Flight
 
 // @f4 0x142ac1ca0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatAIFormulas_Flight_3 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatAIFormulas_Flight_3();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAIFormulas_Flight {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAIFormulas_Flight();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_CombatAIFormulas_Flight_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAIFormulas_Flight()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_CombatAIFormulas_Flight_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAIFormulas_Flight);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatAIFormulas_Flight_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAIFormulas_Flight
 
 // @f4 0x142ac1cb0
 namespace ns_init_DEG_15_CombatAIFormulas_Flight {
@@ -420,11 +420,11 @@ void init_DEG_1_CombatAIFormulas_Flight()
 // @f4 0x142ac1cf0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatAIFormulas_Flight {
 extern unsigned char EmptyIdentifierSC_CombatAIFormulas_Flight[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_CombatAIFormulas_Flight()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_CombatAIFormulas_Flight, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatAIFormulas_Flight, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatAIFormulas_Flight
 
@@ -516,12 +516,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -533,28 +533,28 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatAIFormulas_Flight
 
 // @f4 0x142bee140
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatAIFormulas_Flight {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFormulas_Flight {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatAIFormulas_Flight()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFormulas_Flight()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatAIFormulas_Flight
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFormulas_Flight
 
 // @f4 0x142bee150
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatAIFormulas_Flight_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIFormulas_Flight {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatAIFormulas_Flight_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIFormulas_Flight()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatAIFormulas_Flight_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIFormulas_Flight
 
 // @f4 0x142bee160
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatAIFormulas_Flight_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAIFormulas_Flight {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatAIFormulas_Flight_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAIFormulas_Flight()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatAIFormulas_Flight_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAIFormulas_Flight

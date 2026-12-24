@@ -118,13 +118,13 @@ extern bool BSNavmeshInfoSearch_Pathfind(BSNavmeshInfoSearch *, BSPathingLockDat
                           const NiPoint3 &, const BSNavmeshInfo *,
                           const NiPoint3 &, const BSNavmeshInfo *,
                           BSScrapNavmeshInfoPath &, int, bool);
-extern bool BSTArray_CopyTo_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator(void *, void *);
-extern void BSTScatterTableKernel_NoOpFunctor_BSNavmeshInfo_u_int(const BSNavmeshInfo *const &, const unsigned &);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned &, unsigned __int64, unsigned);
-extern bool BSTScatterTableKernel_SetAt_BSPrecomputedNavmeshInfoPath(void *, void *, unsigned,
+extern bool BSTArray_CopyTo_BSPrecomputedNavmeshInfoPath(void *, void *);
+extern void BSTScatterTableKernel_NoOpFunctor_BSNavmeshInfo_uint(const BSNavmeshInfo *const &, const unsigned &);
+extern void BSCRC32_GenerateCRC_uint64(unsigned &, unsigned __int64, unsigned);
+extern bool BSTScatterTableKernel_SetAt_BSNavmeshInfo_NoOpPreviousValueFunctor(void *, void *, unsigned,
                           const BSNavmeshInfo *const &, const unsigned &,
                           void *);
-extern void BSTScatterTableBase_Rehash_BSPrecomputedNavmeshInfoPath(void *);
+extern void BSTScatterTableBase_Rehash_BSNavmeshInfo_uint(void *);
 struct IndexAllocator {
   void *allocator;
 };
@@ -144,7 +144,7 @@ struct Kernel {
       unsigned count = capacity;
       while (count--) {
         if (entry->next) {
-          BSTScatterTableKernel_NoOpFunctor_BSNavmeshInfo_u_int(entry->key, entry->value);
+          BSTScatterTableKernel_NoOpFunctor_BSNavmeshInfo_uint(entry->key, entry->value);
           entry->next = 0;
         }
         ++entry;
@@ -157,12 +157,12 @@ struct Kernel {
   __forceinline void SetAt(const BSNavmeshInfo *const &key,
                            const unsigned &value) {
     unsigned hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, reinterpret_cast<unsigned __int64>(key), 0);
+    BSCRC32_GenerateCRC_uint64(hash, reinterpret_cast<unsigned __int64>(key), 0);
     unsigned slotHash = hash;
     struct NoOpPreviousValueFunctor {
     } previous;
-    while (!BSTScatterTableKernel_SetAt_BSPrecomputedNavmeshInfoPath(this, entries, slotHash, key, value, &previous))
-      BSTScatterTableBase_Rehash_BSPrecomputedNavmeshInfoPath(this);
+    while (!BSTScatterTableKernel_SetAt_BSNavmeshInfo_NoOpPreviousValueFunctor(this, entries, slotHash, key, value, &previous))
+      BSTScatterTableBase_Rehash_BSNavmeshInfo_uint(this);
   }
   unsigned Count() const { return capacity - freeCount; }
 };
@@ -205,7 +205,7 @@ void BSPrecomputedNavmeshInfoPathMap::PrecomputePaths(
         if (BSNavmeshInfoSearch_Pathfind(&search, 0, startLocation, start,
                           goal->ApproxLocation, goal, tempPath, 0, false)) {
           Path *path = new Path();
-          BSTArray_CopyTo_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator(&tempPath.meshes, path);
+          BSTArray_CopyTo_BSPrecomputedNavmeshInfoPath(&tempPath.meshes, path);
           AllPaths[i * InfoToIndexMap.Count() + j] = path;
         }
       }

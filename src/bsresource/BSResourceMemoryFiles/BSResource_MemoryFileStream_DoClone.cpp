@@ -15,13 +15,13 @@ extern uint8_t BSResource_StreamBase_vftable;
 extern uint8_t BSResource_MemoryFileStream_vftable;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-extern __declspec(thread) uint32_t etMemContextS_2;
-uint8_t * BSTSmartPointer_operator_assign_BSResource_Stream(uint8_t *, uint8_t *);
+extern __declspec(thread) uint32_t etMemContextS;
+uint8_t * BSTSmartPointer_operator_assign_BGSLocalizedString(uint8_t *, uint8_t *);
 
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 void BSResource_MemoryFileStream_DoClone(uint8_t *self, uint8_t *a1)
@@ -48,6 +48,6 @@ void BSResource_MemoryFileStream_DoClone(uint8_t *self, uint8_t *a1)
         }
         *(uint64_t *)(v3 + 0x18) = 0;
     }
-    BSTSmartPointer_operator_assign_BSResource_Stream(a1,v3);
+    BSTSmartPointer_operator_assign_BGSLocalizedString(a1,v3);
     return;
 }

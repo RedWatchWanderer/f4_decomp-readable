@@ -1,15 +1,3887 @@
 // Functions of bsgraphics/win32/BSGraphicsRenderer in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include <d3d11.h>
-#include <intrin.h>
+#include <windows.h>
 #include <new>
+#include <stdint.h>
+#include <intrin.h>
+#include "NiRefObject.h"
+#include <d3d11.h>
+#include <xmmintrin.h>
 #include <string.h>
 #include <stdlib.h>
-#include <stdint.h>
 #include <atomic>
+#include <emmintrin.h>
+#include "Setting.h"
+#include "MemoryManager.h"
+#include <comdef.h>
+#include "NiTransform.h"
+#include "NiPoint3.h"
+#include <Windows.h>
+#include "BSSpinLock.h"
+#include <dxgiformat.h>
+#include "BSTArray.h"
+
+// @f4 0x141d097b0
+namespace ns_BSGraphics_WaitBufferUntilReady_bool {
+extern "C" __declspec(dllimport) unsigned long WaitForSingleObjectEx(void* handle, unsigned long ms, int alertable);
+
+extern "C" unsigned __int64 BSGraphics_pData;
+
+void BSD3DResourceCreator_EscalatePriorityForResource(void* creator, void* buffer, int priority);
+
+struct RequestEvent
+{
+    void* hEvent;
+};
+
+struct GraphicsBuffer
+{
+    char pad0[0x28];
+    RequestEvent* pRequestEventToWait;
+    char pad30[0x14];
+    unsigned int PendingRequests;
+};
+
+struct RendererData
+{
+    char pad0[8];
+    void* D3DResourceCreator;
+};
+
+// BSGraphics::WaitBufferUntilReady  // src: PDB 1.10.155
+void BSGraphics_WaitBufferUntilReady_bool(GraphicsBuffer* apBuffer, bool aShouldEscalateRequest)
+{
+    if (aShouldEscalateRequest && apBuffer->PendingRequests > 0)
+        BSD3DResourceCreator_EscalatePriorityForResource(((RendererData*)BSGraphics_pData)->D3DResourceCreator, apBuffer, 0);
+
+    if (apBuffer != nullptr && apBuffer->PendingRequests > 0)
+        WaitForSingleObjectEx(apBuffer->pRequestEventToWait->hEvent, 0xFFFFFFFF, 0);
+}
+}   // namespace ns_BSGraphics_WaitBufferUntilReady_bool
+
+// @f4 0x141d09810
+namespace ns_BSGraphics_WaitBufferUntilReady_ID3D11DeviceContext {
+struct ID3D11DeviceContext;
+
+struct BSEventFlag
+{
+    HANDLE handle;
+};
+
+namespace BSGraphics
+{
+struct Buffer
+{
+    void* pBuffer;
+    void* pData;
+    Buffer* pNext;
+    void* pShaderResource;
+    void* pUnorderedAccess;
+    BSEventFlag* pRequestEventToWait;
+    uint32_t uiMaxDataSize;
+    uint32_t uiDataSize;
+    uint32_t uiRefCount;
+    uint32_t SRAcquire;
+    uint32_t UAVAcquire;
+    uint32_t PendingRequests;
+    uint32_t DataOffset;
+    bool InvalidCpuData;
+    bool HeapAllocated;
+    volatile bool PendingCopy;
+};
+}
+
+struct BSD3DResourceCreator
+{
+    uint8_t unk00[8];
+};
+
+struct GlobalService
+{
+    void* unk00;
+    BSD3DResourceCreator* creator;
+};
+
+extern GlobalService* BSGraphics_pData;
+
+void BSD3DResourceCreator_EscalatePriorityForResource(BSD3DResourceCreator* creator, const BSGraphics::Buffer* buffer, uint32_t id);
+void BSD3DResourceCreator_Flush(BSD3DResourceCreator* creator, ID3D11DeviceContext* context);
+
+namespace BSGraphics
+{
+// src: PC_PDB_2019 0x141d09810
+void WaitBufferUntilReady(Buffer const* apBuffer, ID3D11DeviceContext* apContext)
+{
+    if (!apBuffer)
+        return;
+
+    if (apBuffer->PendingRequests > 0)
+        BSD3DResourceCreator_EscalatePriorityForResource(BSGraphics_pData->creator, apBuffer, 0);
+
+    while (apBuffer->PendingCopy)
+        BSD3DResourceCreator_Flush(BSGraphics_pData->creator, apContext);
+
+    if (apBuffer->PendingRequests > 0)
+        WaitForSingleObjectEx(apBuffer->pRequestEventToWait->handle, 0xFFFFFFFF, FALSE);
+}
+}
+}   // namespace ns_BSGraphics_WaitBufferUntilReady_ID3D11DeviceContext
+
+// @f4 0x141d098d0
+namespace ns_BSGraphics_WaitStructuredBufferUntilReady {
+// The manager pointer and its per-object list operation.  src: reasoned name
+extern "C" uint8_t* BSGraphics_pData;
+extern "C" void BSD3DResourceCreator_EscalatePriorityForResource(void* pManager, void* pObject, uint32_t uiKind);
+
+extern "C" __declspec(dllimport) uint32_t __stdcall WaitForSingleObjectEx(void* hHandle, uint32_t uiMilliseconds, int bAlertable);
+
+// A waitable handle holder.  src: reasoned name
+struct WaitTarget
+{
+    void* m_hHandle;  // 0x00
+};
+
+// The object tracked by the manager.  src: reasoned name
+struct TrackedObject
+{
+    uint8_t m_auUnk000[0x28];
+    WaitTarget* m_pWaitTarget;  // 0x28
+    uint32_t m_uiCount;         // 0x30
+};
+
+// Registers the object and waits for its handle.  src: reasoned name
+void BSGraphics_WaitStructuredBufferUntilReady(TrackedObject* pObject, bool bRegister)
+{
+    if (bRegister && pObject->m_uiCount > 0)
+        BSD3DResourceCreator_EscalatePriorityForResource(*(void**)(BSGraphics_pData + 8), pObject, 1);
+    if (pObject != NULL && pObject->m_uiCount > 0)
+        WaitForSingleObjectEx(pObject->m_pWaitTarget->m_hHandle, 0xFFFFFFFF, 0);
+}
+}   // namespace ns_BSGraphics_WaitStructuredBufferUntilReady
+
+// @f4 0x141d09930
+namespace ns_BSGraphics_WaitTextureUntilReady {
+void BSGraphics_WaitTextureUntilReady(uint64_t arg1, uint64_t arg2)
+{
+    if (arg1 == 0) {
+        return;
+    }
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x30);
+    if (value1 <= 0) {
+        return;
+    }
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2);
+    static_cast<uint32_t>(WaitForSingleObjectEx(reinterpret_cast<void*>(value3), static_cast<DWORD>((static_cast<uint32_t>(arg2) | 0xffffffffu)), static_cast<BOOL>(0)));
+    return;
+}
+}   // namespace ns_BSGraphics_WaitTextureUntilReady
+
+// @f4 0x141d099e0
+namespace ns_BSGraphics_Context_GetConstantBuffer_VertexShader {
+// Thread-local vertex-shader constant data block at .tls + 0xB30.
+extern __declspec(thread) float fscratchS_BSGraphicsRenderer;
+
+struct ID3D11Buffer;
+
+namespace BSGraphics
+{
+    enum ConstantGroupLevel : int
+    {
+        CONSTANT_GROUP_LEVEL_TECHNIQUE = 0,
+        CONSTANT_GROUP_LEVEL_MATERIAL = 1,
+        CONSTANT_GROUP_LEVEL_GEOMETRY = 2,
+        CONSTANT_GROUP_LEVEL_COUNT = 3,
+    };  // src: PDB 1.10.155
+
+    struct __declspec(align(8)) ConstantGroup  // src: PDB 1.10.155
+    {
+        ID3D11Buffer* pBuffer;
+        float* pData;
+        bool DataIsCpuWorkBuffer;
+    };
+
+    struct VertexShader  // src: PDB 1.10.155
+    {
+        unsigned int uiID;
+        void* pShader;
+        unsigned int uiByteCodeSize;
+        ConstantGroup ConstantBuffers[3];
+    };
+
+    struct __declspec(align(16)) Context  // src: PDB 1.10.155
+    {
+        void* pDeferredContext;
+        ID3D11Buffer* ShaderConstantBuffer[541];
+        ID3D11Buffer* VertexShaderConstantBufferTechnique[20];
+        ID3D11Buffer* VertexShaderConstantBufferMaterial[10];
+        ID3D11Buffer* VertexShaderConstantBufferGeometry[28];
+        ID3D11Buffer* HullShaderConstantBufferTechnique[20];
+        ID3D11Buffer* HullShaderConstantBufferMaterial[10];
+        ID3D11Buffer* HullShaderConstantBufferGeometry[20];
+        ID3D11Buffer* DomainShaderConstantBufferTechnique[20];
+        ID3D11Buffer* DomainShaderConstantBufferMaterial[10];
+        ID3D11Buffer* DomainShaderConstantBufferGeometry[20];
+        ID3D11Buffer* PixelShaderConstantBufferTechnique[36];
+        ID3D11Buffer* PixelShaderConstantBufferMaterial[20];
+        ID3D11Buffer* PixelShaderConstantBufferGeometry[40];
+        ID3D11Buffer* ComputeShaderConstantBufferTechnique[20];
+        ID3D11Buffer* ComputeShaderConstantBufferMaterial[20];
+        ID3D11Buffer* ComputeShaderConstantBufferGeometry[34];
+        ID3D11Buffer* AlphaTestConstantBuffer;
+        ID3D11Buffer* PerFrameConstantBuffer;
+        ID3D11Buffer* ComputeConstantBuffer;
+        ID3D11Buffer* InstanceTransformConstantBuffer;
+        ConstantGroup MiscConstantGroup;
+        unsigned char pad_1b68[0x2e48 - 0x1b68];
+        ConstantGroup VertexConstantBuffersA[3];
+    };
+}
+
+// BSGraphics::Context::GetConstantBuffer  // src: PDB 1.10.155
+BSGraphics::ConstantGroup* BSGraphics_Context_GetConstantBuffer_VertexShader(BSGraphics::Context* apContext,
+    BSGraphics::VertexShader* apShader, BSGraphics::ConstantGroupLevel aeLevel)
+{
+    float* pScratchData = &fscratchS_BSGraphicsRenderer;
+    BSGraphics::ConstantGroup* pGroup = &apContext->VertexConstantBuffersA[aeLevel];
+    unsigned int uiBuffer = (unsigned int)(uintptr_t)apShader->ConstantBuffers[aeLevel].pBuffer;
+
+    if (uiBuffer != 0)
+    {
+        switch (aeLevel)
+        {
+        case BSGraphics::CONSTANT_GROUP_LEVEL_TECHNIQUE:
+            pGroup->pBuffer = apContext->VertexShaderConstantBufferTechnique[uiBuffer];
+            break;
+        case BSGraphics::CONSTANT_GROUP_LEVEL_MATERIAL:
+            pGroup->pBuffer = apContext->VertexShaderConstantBufferMaterial[uiBuffer];
+            break;
+        case BSGraphics::CONSTANT_GROUP_LEVEL_GEOMETRY:
+            pGroup->pBuffer = apContext->VertexShaderConstantBufferGeometry[uiBuffer];
+            break;
+        default:
+            break;
+        }
+    }
+    else
+    {
+        pGroup->pBuffer = nullptr;
+        pGroup->pData = pScratchData;
+    }
+
+    return pGroup;
+}
+}   // namespace ns_BSGraphics_Context_GetConstantBuffer_VertexShader
+
+// @f4 0x141d09a70
+namespace ns_BSGraphics_Context_GetConstantBuffer_PixelShader {
+struct ThreadScratch
+{
+    unsigned char state;
+};
+
+struct BufferSlot
+{
+    void* buffer;
+    ThreadScratch* scratch;
+    uint32_t bufferIndex;
+    uint32_t flags;
+};
+
+extern __declspec(thread) ThreadScratch fscratchS_BSGraphicsRenderer_2;
+
+BufferSlot* BSGraphics_Context_GetConstantBuffer_PixelShader(unsigned char* cache, const BufferSlot* requests, int32_t bank)
+{
+    const size_t firstBankOffset = 0x15e0;
+    const size_t secondBankOffset = 0x1700;
+    const size_t thirdBankOffset = 0x17a0;
+    const size_t resultsOffset = 0x2e90;
+
+    ThreadScratch* scratch = &fscratchS_BSGraphicsRenderer_2;
+    BufferSlot* result = reinterpret_cast<BufferSlot*>(cache + resultsOffset) + bank;
+    const uint32_t index = requests[bank].bufferIndex;
+    if (index != 0)
+    {
+        switch (bank)
+        {
+        case 0:
+            result->buffer = reinterpret_cast<void**>(cache + firstBankOffset)[index];
+            break;
+        case 1:
+            result->buffer = reinterpret_cast<void**>(cache + secondBankOffset)[index];
+            break;
+        case 2:
+            result->buffer = reinterpret_cast<void**>(cache + thirdBankOffset)[index];
+            break;
+        }
+    }
+    else
+    {
+        result->buffer = 0;
+        result->scratch = scratch;
+    }
+    return result;
+}
+}   // namespace ns_BSGraphics_Context_GetConstantBuffer_PixelShader
+
+// @f4 0x141d09b00
+namespace ns_BSGraphics_Context_GetConstantBuffer_DomainShader {
+// src: PC_PDB_2019 0x141d09b00
+// BSGraphics::ConstantGroup& BSGraphics::Context::GetConstantBuffer(BSGraphics::DomainShader*, BSGraphics::ConstantGroupLevel)
+// (BSGraphics/Win32/BSGraphicsRenderer.cpp)
+
+struct ID3D11Buffer;
+struct ID3D11DomainShader;
+
+// The thread's CPU-side work buffer for constants that have no D3D buffer of their own.
+extern __declspec(thread) float fscratchS_BSGraphicsRenderer_3[];
+
+namespace BSGraphics
+{
+    enum ConstantGroupLevel
+    {
+        CONSTANT_GROUP_LEVEL_TECHNIQUE = 0,
+        CONSTANT_GROUP_LEVEL_MATERIAL = 1,
+        CONSTANT_GROUP_LEVEL_GEOMETRY = 2,
+        CONSTANT_GROUP_LEVEL_COUNT = 3
+    };
+
+    // src: PC_PDB_2019
+    class ConstantGroup
+    {
+    public:
+        ID3D11Buffer* pBuffer;              // 00
+        float* pData;                       // 08
+        bool DataIsCpuWorkBuffer;           // 10
+    };
+
+    // src: PC_PDB_2019 (reduced)
+    class DomainShader
+    {
+    public:
+        unsigned int uiID;                  // 00
+        ID3D11DomainShader* pShader;        // 08
+        unsigned int uiByteCodeSize;        // 10
+        ConstantGroup ConstantBuffers[CONSTANT_GROUP_LEVEL_COUNT];  // 18: pBuffer holds the buffer size index on load
+    };
+
+    // src: PC_PDB_2019 (reduced: only the fields this function reads)
+    class Context
+    {
+    public:
+        ConstantGroup& GetConstantBuffer(DomainShader* apShader, ConstantGroupLevel aeLevel);
+
+        char pad0000[0x1450];
+        ID3D11Buffer* DomainShaderConstantBufferTechnique[20];    // 1450
+        ID3D11Buffer* DomainShaderConstantBufferMaterial[10];     // 14f0
+        ID3D11Buffer* DomainShaderConstantBufferGeometry[20];     // 1540
+        char pad15e0[0x2ed8 - 0x15e0];
+        ConstantGroup DomainConstantBuffersA[CONSTANT_GROUP_LEVEL_COUNT];   // 2ed8
+    };
+
+    ConstantGroup& Context::GetConstantBuffer(DomainShader* apShader, ConstantGroupLevel aeLevel)
+    {
+        float* pWorkBuffer = fscratchS_BSGraphicsRenderer_3;
+        ConstantGroup& group = DomainConstantBuffersA[aeLevel];
+        unsigned int uiSize = (unsigned int)(uintptr_t)apShader->ConstantBuffers[aeLevel].pBuffer;
+        if (uiSize) {
+            switch (aeLevel) {
+            case CONSTANT_GROUP_LEVEL_TECHNIQUE:
+                group.pBuffer = DomainShaderConstantBufferTechnique[uiSize];
+                break;
+            case CONSTANT_GROUP_LEVEL_MATERIAL:
+                group.pBuffer = DomainShaderConstantBufferMaterial[uiSize];
+                break;
+            case CONSTANT_GROUP_LEVEL_GEOMETRY:
+                group.pBuffer = DomainShaderConstantBufferGeometry[uiSize];
+                break;
+            }
+        } else {
+            group.pBuffer = 0;
+            group.pData = pWorkBuffer;
+        }
+        return group;
+    }
+}
+}   // namespace ns_BSGraphics_Context_GetConstantBuffer_DomainShader
+
+// @f4 0x141d09b90
+namespace ns_BSGraphics_Context_GetConstantBuffer_HullShader {
+struct ID3D11Buffer;
+
+// Per-thread CPU work buffer the constant groups point at when no GPU buffer is used.
+extern __declspec(thread) float fscratchS_BSGraphicsRenderer_4[];
+
+namespace BSGraphics
+{
+    enum ConstantGroupLevel
+    {
+        CONSTANT_GROUP_LEVEL_TECHNIQUE = 0,
+        CONSTANT_GROUP_LEVEL_MATERIAL = 1,
+        CONSTANT_GROUP_LEVEL_GEOMETRY = 2,
+    };
+
+    class ConstantGroup
+    {
+    public:
+        ID3D11Buffer* pBuffer;          // 0x00
+        float* pData;                   // 0x08
+        bool DataIsCpuWorkBuffer;       // 0x10
+    };
+
+    class HullShader
+    {
+    public:
+        unsigned int uiID;              // 0x00
+        void* pShader;                  // 0x08 ID3D11HullShader*
+        unsigned int uiByteCodeSize;    // 0x10
+        ConstantGroup ConstantBuffers[3];   // 0x18
+        unsigned __int64 uiShaderDesc;  // 0x60
+        unsigned char ConstantTable[32];    // 0x68
+    };
+
+    class Context
+    {
+    public:
+        ConstantGroup& GetConstantBuffer(HullShader* apShader, ConstantGroupLevel aeLevel);
+
+        char pad0000[4800];
+        ID3D11Buffer* HullShaderConstantBufferTechnique[20];   // 4800
+        ID3D11Buffer* HullShaderConstantBufferMaterial[10];    // 4960
+        ID3D11Buffer* HullShaderConstantBufferGeometry[20];    // 5040
+        char pad1450[12064 - 5200];
+        ConstantGroup HullConstantBuffersA[3];                 // 12064
+    };
+
+    // src: PC_PDB_2019 0x141d09b90
+    ConstantGroup& Context::GetConstantBuffer(HullShader* apShader, ConstantGroupLevel aeLevel)
+    {
+        float* pWorkBuffer = fscratchS_BSGraphicsRenderer_4;
+        ConstantGroup& group = HullConstantBuffersA[aeLevel];
+        unsigned int uiIndex = (unsigned int)(unsigned __int64)apShader->ConstantBuffers[aeLevel].pBuffer;
+        if (uiIndex != 0)
+        {
+            switch (aeLevel)
+            {
+            case CONSTANT_GROUP_LEVEL_TECHNIQUE:
+                group.pBuffer = HullShaderConstantBufferTechnique[uiIndex];
+                break;
+            case CONSTANT_GROUP_LEVEL_MATERIAL:
+                group.pBuffer = HullShaderConstantBufferMaterial[uiIndex];
+                break;
+            case CONSTANT_GROUP_LEVEL_GEOMETRY:
+                group.pBuffer = HullShaderConstantBufferGeometry[uiIndex];
+                break;
+            }
+        }
+        else
+        {
+            group.pBuffer = 0;
+            group.pData = pWorkBuffer;
+        }
+        return group;
+    }
+}
+}   // namespace ns_BSGraphics_Context_GetConstantBuffer_HullShader
+
+// @f4 0x141d09c20
+namespace ns_BSGraphics_Context_GetConstantBuffer_ComputeShader {
+extern __declspec(thread) float fscratchS_BSGraphicsRenderer_5;
+
+namespace BSGraphics
+{
+    enum ConstantGroupLevel { Technique, Material, Geometry };
+    class ConstantGroup
+    {
+    public:
+        void* pBuffer;
+        float* pData;
+        bool DataIsCpuWorkBuffer;
+    };
+    class ComputeShader
+    {
+    public:
+        unsigned int uiID;
+        void* pShader;
+        unsigned int uiByteCodeSize;
+        ConstantGroup ConstantBuffers[3];
+    };
+    class Context
+    {
+    public:
+        ConstantGroup& GetConstantBuffer(ComputeShader* apShader, ConstantGroupLevel aeLevel);
+    };
+
+    // src: PC_PDB_2019 0x141d09c20
+    ConstantGroup& Context::GetConstantBuffer(ComputeShader* apShader, ConstantGroupLevel aeLevel)
+    {
+        float* workBuffer = &fscratchS_BSGraphicsRenderer_5;
+        unsigned char* data = reinterpret_cast<unsigned char*>(this);
+        ConstantGroup& group = reinterpret_cast<ConstantGroup*>(data + 0x2f68)[aeLevel];
+        const unsigned int bufferIndex = *reinterpret_cast<const unsigned int*>(
+            &apShader->ConstantBuffers[aeLevel].pBuffer);
+        if (bufferIndex)
+        {
+            switch (aeLevel)
+            {
+            case Technique:
+                group.pBuffer = reinterpret_cast<void**>(data + 0x18e0)[bufferIndex];
+                break;
+            case Material:
+                group.pBuffer = reinterpret_cast<void**>(data + 0x1980)[bufferIndex];
+                break;
+            case Geometry:
+                group.pBuffer = reinterpret_cast<void**>(data + 0x1a20)[bufferIndex];
+                break;
+            }
+        }
+        else
+        {
+            group.pBuffer = 0;
+            group.pData = workBuffer;
+        }
+        return group;
+    }
+}
+}   // namespace ns_BSGraphics_Context_GetConstantBuffer_ComputeShader
+
+// @f4 0x141d09cb0
+namespace ns_BSGraphics_Renderer_ctor {
+uint64_t BSGraphics_RendererData_ctor(uint64_t);
+
+extern uint64_t BSGraphics_pData;
+extern __declspec(thread) uint64_t BSGraphics_pCurContext;
+extern uint64_t BSGraphics_pDefaultContext;
+
+uint64_t BSGraphics_Renderer_ctor(uint64_t arg1)
+{
+    *reinterpret_cast<uint8_t*>(arg1) = 0;
+    BSGraphics_RendererData_ctor(arg1 + 0x10);
+    BSGraphics_pData = arg1 + 0x10;
+    const uint64_t value591 = BSGraphics_pCurContext;
+    if (value591 != 0) {
+        *reinterpret_cast<uint64_t*>(arg1 + 0x10) = (value591 + 0x1b70);
+    } else {
+        const uint64_t value681 = BSGraphics_pDefaultContext;
+        *reinterpret_cast<uint64_t*>(arg1 + 0x10) = (value681 + 0x1b70);
+    }
+    *reinterpret_cast<uint64_t*>(arg1 + 0x1d60) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x1d80) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x1da0) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x1dc0) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x1d68) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x1d88) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x1da8) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x1dc8) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x1d70) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x1d90) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x1db0) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x1dd0) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x1d78) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x1d98) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x1db8) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x1dd8) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x1de0) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x1de8) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x1d58) = static_cast<uint64_t>(0);
+    return arg1;
+}
+}   // namespace ns_BSGraphics_Renderer_ctor
+
+// @f4 0x141d0a370
+namespace ns_BSGraphics_Renderer_ClearResources {
+// Does nothing (an empty override or callback).
+void BSGraphics_Renderer_ClearResources()
+{
+}
+}   // namespace ns_BSGraphics_Renderer_ClearResources
+
+// @f4 0x141d0a380
+namespace ns_BSGraphics_Renderer_Shutdown {
+extern "C" __declspec(dllimport) int __stdcall DestroyWindow(void* window);
+extern "C" __declspec(dllimport) int __stdcall UnregisterClassA(const char* className, void* instance);
+
+// COM's base interface.  src: Windows SDK (method order)
+struct IUnknown {
+    virtual long __stdcall QueryInterface(const void* iid, void** object) = 0;
+    virtual unsigned long __stdcall AddRef() = 0;
+    virtual unsigned long __stdcall Release() = 0;
+};
+
+// The Direct3D 11 device context. Parameters are left out: this file only calls ClearState and Flush.
+// src: Windows SDK (method order)
+struct ID3D11DeviceContext : IUnknown {
+    virtual void __stdcall GetDevice() = 0;
+    virtual void __stdcall GetPrivateData() = 0;
+    virtual void __stdcall SetPrivateData() = 0;
+    virtual void __stdcall SetPrivateDataInterface() = 0;
+    virtual void __stdcall VSSetConstantBuffers() = 0;
+    virtual void __stdcall PSSetShaderResources() = 0;
+    virtual void __stdcall PSSetShader() = 0;
+    virtual void __stdcall PSSetSamplers() = 0;
+    virtual void __stdcall VSSetShader() = 0;
+    virtual void __stdcall DrawIndexed() = 0;
+    virtual void __stdcall Draw() = 0;
+    virtual void __stdcall Map() = 0;
+    virtual void __stdcall Unmap() = 0;
+    virtual void __stdcall PSSetConstantBuffers() = 0;
+    virtual void __stdcall IASetInputLayout() = 0;
+    virtual void __stdcall IASetVertexBuffers() = 0;
+    virtual void __stdcall IASetIndexBuffer() = 0;
+    virtual void __stdcall DrawIndexedInstanced() = 0;
+    virtual void __stdcall DrawInstanced() = 0;
+    virtual void __stdcall GSSetConstantBuffers() = 0;
+    virtual void __stdcall GSSetShader() = 0;
+    virtual void __stdcall IASetPrimitiveTopology() = 0;
+    virtual void __stdcall VSSetShaderResources() = 0;
+    virtual void __stdcall VSSetSamplers() = 0;
+    virtual void __stdcall Begin() = 0;
+    virtual void __stdcall End() = 0;
+    virtual void __stdcall GetData() = 0;
+    virtual void __stdcall SetPredication() = 0;
+    virtual void __stdcall GSSetShaderResources() = 0;
+    virtual void __stdcall GSSetSamplers() = 0;
+    virtual void __stdcall OMSetRenderTargets() = 0;
+    virtual void __stdcall OMSetRenderTargetsAndUnorderedAccessViews() = 0;
+    virtual void __stdcall OMSetBlendState() = 0;
+    virtual void __stdcall OMSetDepthStencilState() = 0;
+    virtual void __stdcall SOSetTargets() = 0;
+    virtual void __stdcall DrawAuto() = 0;
+    virtual void __stdcall DrawIndexedInstancedIndirect() = 0;
+    virtual void __stdcall DrawInstancedIndirect() = 0;
+    virtual void __stdcall Dispatch() = 0;
+    virtual void __stdcall DispatchIndirect() = 0;
+    virtual void __stdcall RSSetState() = 0;
+    virtual void __stdcall RSSetViewports() = 0;
+    virtual void __stdcall RSSetScissorRects() = 0;
+    virtual void __stdcall CopySubresourceRegion() = 0;
+    virtual void __stdcall CopyResource() = 0;
+    virtual void __stdcall UpdateSubresource() = 0;
+    virtual void __stdcall CopyStructureCount() = 0;
+    virtual void __stdcall ClearRenderTargetView() = 0;
+    virtual void __stdcall ClearUnorderedAccessViewUint() = 0;
+    virtual void __stdcall ClearUnorderedAccessViewFloat() = 0;
+    virtual void __stdcall ClearDepthStencilView() = 0;
+    virtual void __stdcall GenerateMips() = 0;
+    virtual void __stdcall SetResourceMinLOD() = 0;
+    virtual void __stdcall GetResourceMinLOD() = 0;
+    virtual void __stdcall ResolveSubresource() = 0;
+    virtual void __stdcall ExecuteCommandList() = 0;
+    virtual void __stdcall HSSetShaderResources() = 0;
+    virtual void __stdcall HSSetShader() = 0;
+    virtual void __stdcall HSSetSamplers() = 0;
+    virtual void __stdcall HSSetConstantBuffers() = 0;
+    virtual void __stdcall DSSetShaderResources() = 0;
+    virtual void __stdcall DSSetShader() = 0;
+    virtual void __stdcall DSSetSamplers() = 0;
+    virtual void __stdcall DSSetConstantBuffers() = 0;
+    virtual void __stdcall CSSetShaderResources() = 0;
+    virtual void __stdcall CSSetUnorderedAccessViews() = 0;
+    virtual void __stdcall CSSetShader() = 0;
+    virtual void __stdcall CSSetSamplers() = 0;
+    virtual void __stdcall CSSetConstantBuffers() = 0;
+    virtual void __stdcall VSGetConstantBuffers() = 0;
+    virtual void __stdcall PSGetShaderResources() = 0;
+    virtual void __stdcall PSGetShader() = 0;
+    virtual void __stdcall PSGetSamplers() = 0;
+    virtual void __stdcall VSGetShader() = 0;
+    virtual void __stdcall PSGetConstantBuffers() = 0;
+    virtual void __stdcall IAGetInputLayout() = 0;
+    virtual void __stdcall IAGetVertexBuffers() = 0;
+    virtual void __stdcall IAGetIndexBuffer() = 0;
+    virtual void __stdcall GSGetConstantBuffers() = 0;
+    virtual void __stdcall GSGetShader() = 0;
+    virtual void __stdcall IAGetPrimitiveTopology() = 0;
+    virtual void __stdcall VSGetShaderResources() = 0;
+    virtual void __stdcall VSGetSamplers() = 0;
+    virtual void __stdcall GetPredication() = 0;
+    virtual void __stdcall GSGetShaderResources() = 0;
+    virtual void __stdcall GSGetSamplers() = 0;
+    virtual void __stdcall OMGetRenderTargets() = 0;
+    virtual void __stdcall OMGetRenderTargetsAndUnorderedAccessViews() = 0;
+    virtual void __stdcall OMGetBlendState() = 0;
+    virtual void __stdcall OMGetDepthStencilState() = 0;
+    virtual void __stdcall SOGetTargets() = 0;
+    virtual void __stdcall RSGetState() = 0;
+    virtual void __stdcall RSGetViewports() = 0;
+    virtual void __stdcall RSGetScissorRects() = 0;
+    virtual void __stdcall HSGetShaderResources() = 0;
+    virtual void __stdcall HSGetShader() = 0;
+    virtual void __stdcall HSGetSamplers() = 0;
+    virtual void __stdcall HSGetConstantBuffers() = 0;
+    virtual void __stdcall DSGetShaderResources() = 0;
+    virtual void __stdcall DSGetShader() = 0;
+    virtual void __stdcall DSGetSamplers() = 0;
+    virtual void __stdcall DSGetConstantBuffers() = 0;
+    virtual void __stdcall CSGetShaderResources() = 0;
+    virtual void __stdcall CSGetUnorderedAccessViews() = 0;
+    virtual void __stdcall CSGetShader() = 0;
+    virtual void __stdcall CSGetSamplers() = 0;
+    virtual void __stdcall CSGetConstantBuffers() = 0;
+    virtual void __stdcall ClearState() = 0;
+    virtual void __stdcall Flush() = 0;
+};
+
+struct IDXGIOutput;
+
+// A DXGI swap chain. Parameters are left out except for SetFullscreenState.  src: Windows SDK (method order)
+struct IDXGISwapChain : IUnknown {
+    virtual void __stdcall SetPrivateData() = 0;
+    virtual void __stdcall SetPrivateDataInterface() = 0;
+    virtual void __stdcall GetPrivateData() = 0;
+    virtual void __stdcall GetParent() = 0;
+    virtual void __stdcall GetDevice() = 0;
+    virtual void __stdcall Present() = 0;
+    virtual void __stdcall GetBuffer() = 0;
+    virtual long __stdcall SetFullscreenState(int fullscreen, IDXGIOutput* target) = 0;
+};
+
+// The game's heap.  src: PC_PDB_2019 (class name)
+class MemoryManager {
+public:
+    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
+    static void UpdateInitState(MemoryManager* manager, uint32_t* state);
+    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
+    void Deallocate(void* block, bool aligned);
+};
+
+// The MemoryManager singleton.  src: PC_PDB_2019 (data name cbuffer)
+extern MemoryManager MemoryManager_Instance_cbuffer;
+// Its init state (2 when ready).  src: PC_PDB_2019 (data name uiinitFence)
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+inline MemoryManager& GetMemoryManager()
+{
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        MemoryManager::UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    return MemoryManager_Instance_cbuffer;
+}
+
+// The page allocator of an object arena: pages from the game heap.  src: PC_PDB_2019 (class name)
+struct BSTObjectArenaHeapAlloc {
+    // BSTObjectArenaHeapAlloc::Deallocate  // src: PC_PDB_2019 0x141b137e0
+    void Deallocate(void* block) const;
+};
+
+namespace BSGraphics {
+    class StructuredBuffer;
+}
+
+// An arena of objects in pages of N items, used as a queue.  src: PC_PDB_2019 (class name); layout src: reasoned
+template <class T, class Allocator, uint32_t N>
+class BSTObjectArena : public Allocator {
+public:
+    // One page: N items, then the link to the next page.  src: reasoned
+    struct Page {
+        T items[N];
+        Page* next;
+    };
+
+    ~BSTObjectArena();
+    static void operator delete(void* block) { GetMemoryManager().Deallocate(block, false); }
+
+    // Removes the first page and frees it.  src: reasoned
+    void RemoveHeadPage()
+    {
+        Page* next = head->next;
+        if (head == last) {
+            back = 0;
+            front = 0;
+            tail = &head;
+            last = 0;
+        } else {
+            front = next->items;
+        }
+        this->Deallocate(head);
+        head = next;
+    }
+
+    // Drops the front item (items need no destructor); past the end of the first page, frees that page.  src: reasoned
+    void ClearFront()
+    {
+        ++front;
+        Page* page = head;
+        Page** link = &page->next;
+        if (front >= reinterpret_cast<T*>(link)) {
+            Page* next = *link;
+            if (page == last) {
+                back = 0;
+                front = 0;
+                tail = &head;
+                last = 0;
+            } else {
+                front = next->items;
+            }
+            this->Deallocate(page);
+            head = next;
+        }
+        --size;
+    }
+
+    // Removes every item.  src: reasoned
+    void ClearAll()
+    {
+        while (size) {
+            ClearFront();
+        }
+    }
+
+    // Frees every page and empties the arena.  src: reasoned
+    void FreeAllPages()
+    {
+        while (head) {
+            RemoveHeadPage();
+        }
+        tail = &head;
+        last = 0;
+        back = 0;
+        front = 0;
+    }
+
+    // Frees the pages kept for reuse.  src: reasoned
+    void FreeSparePages()
+    {
+        while (freePages) {
+            Page* next = freePages->next;
+            this->Deallocate(freePages);
+            freePages = next;
+        }
+    }
+
+    // Removes every item and frees every page.  src: reasoned
+    void Clear()
+    {
+        ClearAll();
+        FreeAllPages();
+        FreeSparePages();
+    }
+
+    Page* head;
+    Page** tail;
+    Page* last;
+    Page* freePages;
+    T* back;
+    T* front;
+    uint32_t size;
+};
+
+typedef BSTObjectArena<BSGraphics::StructuredBuffer*, BSTObjectArenaHeapAlloc, 128> StructuredBufferArena;
+
+// An object the renderer owns and destroys in place.  src: reasoned
+class RendererObject {
+public:
+    virtual ~RendererObject();
+};
+
+// An object the renderer deletes.  src: reasoned
+class OwnedObject {
+public:
+    virtual ~OwnedObject();
+};
+
+// The object at NVHBAO_pAOContext: told to shut down.  src: reasoned
+class ShutdownTarget {
+public:
+    virtual void Unknown00() = 0;
+    virtual void Unknown01() = 0;
+    virtual void Unknown02() = 0;
+    virtual void Shutdown() = 0;
+};
+
+// Renderer creation settings (only the NVAPI flag is read here).  src: reasoned
+struct RendererSettings {
+    uint8_t pad0000[0x25b8];
+    bool nvapiLoaded;  // src: reasoned (+0x25b8)
+};
+
+// A COM object with a slot in a 16-byte table entry.  src: reasoned
+struct ResourceEntry {
+    IUnknown* resource;
+    void* unk08;
+};
+
+namespace BSGraphics {
+    class Context;
+
+    // The render target manager.  src: PC_PDB_2019 (class name)
+    class RenderTargetManager {
+    public:
+        // BSGraphics::RenderTargetManager::DestroyRenderTargets  // src: PC_PDB_2019 0x141d32d80
+        void DestroyRenderTargets();
+    };
+
+    // BSGraphics::ShutdownEventQueries  // src: PC_PDB_2019 0x141d166e0
+    void ShutdownEventQueries();
+    // BSGraphics::ReleaseStateObjects  // src: PC_PDB_2019 0x141d512b0
+    void ReleaseStateObjects();
+
+    // One output window and its swap chain (0x50 bytes).  src: reasoned
+    struct RendererWindow {
+        void* window;               // +0x00
+        uint8_t pad08[0x10];
+        IDXGISwapChain* swapChain;  // +0x18
+        uint8_t pad20[0x30];
+    };
+
+    // The renderer's state.  src: PC_PDB_2019 (class name); layout src: reasoned (offsets from the code)
+    struct RendererData {
+        uint8_t pad000[0x8];
+        OwnedObject* unk08;               // +0x08
+        uint8_t pad010[0x38];
+        IUnknown* device;                 // +0x48
+        IUnknown* factory;                // +0x50
+        RendererWindow windows[32];       // +0x58
+        IUnknown* unkA58;                 // +0xa58
+        IUnknown* unkA60;
+        IUnknown* unkA68;
+        IUnknown* unkA70;
+        IUnknown* unkA78;
+        IUnknown* unkA80;
+        uint8_t padA88[0x25a8 - 0xa88];
+        const char* className;            // +0x25a8
+        void* instance;                   // +0x25b0
+    };
+
+    // The renderer.  src: PC_PDB_2019
+    class Renderer {
+    public:
+        void Shutdown();
+        // BSGraphics::Renderer::DestroyContext  // src: PC_PDB_2019 0x141d14bc0
+        void DestroyContext(Context* context);
+
+        bool bSkipNextPresent;
+        void (*ResetRenderTargets)();
+        RendererData Data;
+    };
+}
+
+namespace NVGodrays {
+    // NVGodrays::Shutdown  // src: PC_PDB_2019 0x142878560
+    void Shutdown();
+}
+
+// NvAPI_Unload  // src: PC_PDB_2019 0x142938400
+extern "C" int NvAPI_Unload();
+
+// The thread's Direct3D context.  src: reasoned
+extern __declspec(thread) ID3D11DeviceContext* BSGraphics_pContext;
+
+extern RendererObject* BSGraphics_TriShapeCache_pAlloc;  // src: reasoned (five renderer-owned objects, 0x50 apart)
+extern RendererObject* BSGraphics_DynamicTriShapeCache_pAlloc;
+extern RendererObject* BSGraphics_LineShapeCache_pAlloc;
+extern RendererObject* BSGraphics_DynamicLineShapeCache_pAlloc;
+extern RendererObject* BSGraphics_TriShapeDataAccessCache_pAlloc;
+extern ResourceEntry BSGraphics_OcclusionQueryA[256];  // src: reasoned
+extern BSGraphics::RenderTargetManager BSGraphics_gRenderTargetManager;  // src: reasoned (the render target manager singleton)
+extern BSGraphics::Context* BSGraphics_pDefaultContext;  // src: reasoned (the immediate context)
+extern RendererSettings* BSGraphics_pData;     // src: reasoned
+extern ShutdownTarget* NVHBAO_pAOContext;       // src: reasoned
+extern void* BSGraphics_pUCodeBuffer;                 // src: reasoned
+extern StructuredBufferArena* BSGraphics_pPendingStructuredBuffer;  // src: reasoned
+extern StructuredBufferArena* BSGraphics_pPendingStructuredBufferSwap;  // src: reasoned
+
+// Releases everything the renderer created.  src: PC_PDB_2019 0x141d0a380
+void BSGraphics::Renderer::Shutdown()
+{
+    BSGraphics_TriShapeCache_pAlloc->~RendererObject();
+    BSGraphics_TriShapeCache_pAlloc = 0;
+    BSGraphics_DynamicTriShapeCache_pAlloc->~RendererObject();
+    BSGraphics_DynamicTriShapeCache_pAlloc = 0;
+    BSGraphics_LineShapeCache_pAlloc->~RendererObject();
+    BSGraphics_LineShapeCache_pAlloc = 0;
+    BSGraphics_DynamicLineShapeCache_pAlloc->~RendererObject();
+    BSGraphics_DynamicLineShapeCache_pAlloc = 0;
+    BSGraphics_TriShapeDataAccessCache_pAlloc->~RendererObject();
+    BSGraphics_TriShapeDataAccessCache_pAlloc = 0;
+    BSGraphics_pContext->ClearState();
+    BSGraphics_pContext->Flush();
+    for (uint32_t i = 0; i < 256; ++i) {
+        if (BSGraphics_OcclusionQueryA[i].resource) {
+            BSGraphics_OcclusionQueryA[i].resource->Release();
+        }
+    }
+    ShutdownEventQueries();
+    ReleaseStateObjects();
+    if (Data.unkA68) {
+        Data.unkA68->Release();
+        if (Data.unkA70) {
+            Data.unkA70->Release();
+        }
+        if (Data.unkA80) {
+            Data.unkA80->Release();
+        }
+        if (Data.unkA58) {
+            Data.unkA58->Release();
+        }
+        Data.unkA68 = 0;
+        Data.unkA70 = 0;
+        Data.unkA58 = 0;
+        if (Data.unkA60) {
+            Data.unkA60->Release();
+            if (Data.unkA78) {
+                Data.unkA78->Release();
+            }
+            Data.unkA60 = 0;
+            Data.unkA78 = 0;
+        }
+    }
+    BSGraphics_gRenderTargetManager.DestroyRenderTargets();
+    BSGraphics_pContext->ClearState();
+    BSGraphics_pContext->Flush();
+    DestroyContext(BSGraphics_pDefaultContext);
+    if (BSGraphics_pData->nvapiLoaded) {
+        NvAPI_Unload();
+    }
+    NVGodrays::Shutdown();
+    if (NVHBAO_pAOContext) {
+        NVHBAO_pAOContext->Shutdown();
+    }
+    delete Data.unk08;
+    Data.unk08 = 0;
+    Data.factory->Release();
+    for (uint32_t i = 0; i < 32; ++i) {
+        RendererWindow& w = Data.windows[i];
+        if (w.swapChain) {
+            w.swapChain->SetFullscreenState(0, 0);
+            w.swapChain->Release();
+            w.swapChain = 0;
+            DestroyWindow(w.window);
+        }
+    }
+    Data.device->Release();
+    UnregisterClassA(Data.className, Data.instance);
+    GetMemoryManager().Deallocate(BSGraphics_pUCodeBuffer, false);
+    if (BSGraphics_pPendingStructuredBuffer) {
+        BSGraphics_pPendingStructuredBuffer->Clear();
+        delete BSGraphics_pPendingStructuredBuffer;
+        BSGraphics_pPendingStructuredBuffer = 0;
+    }
+    if (BSGraphics_pPendingStructuredBufferSwap) {
+        BSGraphics_pPendingStructuredBufferSwap->Clear();
+        delete BSGraphics_pPendingStructuredBufferSwap;
+        BSGraphics_pPendingStructuredBufferSwap = 0;
+    }
+}
+}   // namespace ns_BSGraphics_Renderer_Shutdown
+
+// @f4 0x141d0a870
+namespace ns_BSGraphics_Renderer_PushDebugMarker {
+// Does nothing (an empty override or callback).
+void BSGraphics_Renderer_PushDebugMarker()
+{
+}
+}   // namespace ns_BSGraphics_Renderer_PushDebugMarker
+
+// @f4 0x141d0a880
+namespace ns_BSGraphics_Renderer_PopDebugMarker {
+// Does nothing (an empty override or callback).
+void BSGraphics_Renderer_PopDebugMarker()
+{
+}
+}   // namespace ns_BSGraphics_Renderer_PopDebugMarker
+
+// @f4 0x141d0a890
+namespace ns_BSGraphics_Renderer_QWindow {
+struct Entry
+{
+    void* value;
+    uint8_t unknown008[0x10];
+    void* other;
+    uint8_t unknown020[0x30];
+};
+
+struct Object
+{
+    uint8_t unknown000[0x68];
+    Entry entries[0x20];
+};
+
+int BSGraphics_Renderer_QWindow(Object* object, void** target)
+{
+    for (uint32_t index = 0; index < 0x20; ++index)
+    {
+        Entry* entry = &object->entries[index];
+        if (entry->other != 0 && entry->value == *target)
+            return (int)index;
+    }
+    return -1;
+}
+}   // namespace ns_BSGraphics_Renderer_QWindow
+
+// @f4 0x141d0a8d0
+namespace ns_BSGraphics_Renderer_SetWindowPosition {
+void BSGraphics_Renderer_SetWindowPosition(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+{
+    *reinterpret_cast<uint32_t*>(arg1 + ((static_cast<uint64_t>(static_cast<uint32_t>(arg2)) + (static_cast<uint64_t>(static_cast<uint32_t>(arg2)) * 4) + static_cast<uint64_t>(static_cast<uint32_t>(arg2)) + (static_cast<uint64_t>(static_cast<uint32_t>(arg2)) * 4)) * 8) + 0x70) = static_cast<uint32_t>(arg3);
+    *reinterpret_cast<uint32_t*>(arg1 + ((static_cast<uint64_t>(static_cast<uint32_t>(arg2)) + (static_cast<uint64_t>(static_cast<uint32_t>(arg2)) * 4) + static_cast<uint64_t>(static_cast<uint32_t>(arg2)) + (static_cast<uint64_t>(static_cast<uint32_t>(arg2)) * 4)) * 8) + 0x74) = static_cast<uint32_t>(arg4);
+}
+}   // namespace ns_BSGraphics_Renderer_SetWindowPosition
+
+// @f4 0x141d0a8f0
+namespace ns_BSGraphics_Renderer_ResizeWindow {
+// src: PDB 1.10.155 (names and layouts of this function and its classes)
+// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
+
+namespace BSGraphics
+{
+
+struct RendererData
+{
+    uint8_t unknown000[0x30];
+    bool fullscreen;
+    bool borderless;
+    uint8_t unknown032[0x36];
+    struct WindowDimension
+    {
+        uint32_t width;
+        uint32_t height;
+        uint8_t unknown008[0x48];
+    } windowDimensions[10];
+    uint8_t unknown388[0x2238];
+};
+
+class Renderer
+{
+public:
+    void ResizeWindow(unsigned int auiIndex, unsigned int auiWidth, unsigned int auiHeight, bool abFullscreen, bool abBorderless);
+    void ResetWindow(unsigned int auiIndex);
+    void WindowSizeChanged(unsigned int auiIndex);
+
+    bool bSkipNextPresent;
+    uint8_t unknown001[0x7];
+    void (*ResetRenderTargets)();
+    RendererData Data;
+};
+
+void Renderer::ResizeWindow(unsigned int auiIndex, unsigned int auiWidth, unsigned int auiHeight, bool abFullscreen, bool abBorderless)
+{
+    WindowSizeChanged(auiIndex);
+    Data.windowDimensions[auiIndex].height = auiHeight;
+    Data.windowDimensions[auiIndex].width = auiWidth;
+    Data.fullscreen = abFullscreen;
+    Data.borderless = abBorderless;
+    ResetWindow(auiIndex);
+}
+
+}
+}   // namespace ns_BSGraphics_Renderer_ResizeWindow
+
+// @f4 0x141d0a960
+namespace ns_BSGraphics_Renderer_ResizeWindow0 {
+// name: caller strings iLocation X/Y:Display
+
+// src: reasoned name (stores a new cell/coordinate pair unless already set or unchanged)
+void SetPendingWindowLocation(void* self, uint32_t x, uint32_t y)
+{
+    if (*(uint8_t*)((char*)self + 0x40) != 0)
+        return;
+    if (x == *(uint32_t*)((char*)self + 0x78) && y == *(uint32_t*)((char*)self + 0x7c))
+        return;
+    *(uint8_t*)((char*)self + 0x44) = 1;
+    *(uint32_t*)((char*)self + 0x48) = x;
+    *(uint32_t*)((char*)self + 0x4c) = y;
+}
+}   // namespace ns_BSGraphics_Renderer_ResizeWindow0
+
+// @f4 0x141d0a990
+namespace ns_BSGraphics_Renderer_SetWindowActiveState {
+struct Interface
+{
+    virtual void unknown000();
+    virtual void unknown008();
+    virtual void unknown010();
+    virtual void unknown018();
+    virtual void unknown020();
+    virtual void unknown028();
+    virtual void unknown030();
+    virtual void unknown038();
+    virtual void unknown040();
+    virtual void unknown048();
+    virtual void unknown050(uint64_t unknown, uint64_t value);
+};
+
+struct Object
+{
+    uint8_t unknown000[0x40];
+    uint8_t active;
+    uint8_t unknown041[0x27];
+    void* handle;
+    uint8_t unknown070[0x10];
+    Interface* target;
+};
+
+extern void (*imp_ShowWindow)(HWND window, int command);
+
+void BSGraphics_Renderer_SetWindowActiveState(Object* object, bool flag)
+{
+    if (object->active == 0)
+        return;
+
+    Interface* target = object->target;
+    if (target == NULL)
+        return;
+
+    if (flag)
+        return;
+
+    target->unknown050(0, 0);
+    imp_ShowWindow((HWND)object->handle, 0xb);
+}
+}   // namespace ns_BSGraphics_Renderer_SetWindowActiveState
+
+// @f4 0x141d0a9e0
+namespace ns_BSGraphics_Renderer_KillWindow {
+struct Resource;
+struct ResourceMethods {
+  void *query, *addRef;
+  unsigned long (*release)(Resource *);
+};
+struct Resource { ResourceMethods *methods; void release() { methods->release(this); } };
+struct Context;
+struct ContextMethods {
+  void *deviceMethods[33];
+  void (*setTargets)(Context *, unsigned, Resource **, Resource *);
+};
+struct Context { ContextMethods *methods; };
+struct Pipeline {
+  char state[0x14];
+  unsigned dirtyTextures, dirtySamplers;
+  char resources[0x360-0x1c];
+  unsigned addressModes[16], filters[16];
+  Resource *textures[16];
+};
+struct RenderState { char deviceData[0x1b70]; Pipeline pipeline; };
+extern __declspec(thread) Context *BSGraphics_pContext;
+extern __declspec(thread) RenderState *BSGraphics_pCurContext;
+extern RenderState *BSGraphics_pDefaultContext;
+struct RenderWindow {
+  void *window;
+  char clientData[16];
+  Resource *swapChain;
+  char presentationData[16];
+  Resource *backBuffer, *target;
+  void *targetData;
+  Resource *view;
+
+};
+struct Renderer {
+  char rendererData[0x68];
+  RenderWindow windows[32];
+  Resource *color, *depth, *colorView, *depthView, *depthTexture, *boundView;
+};
+extern int BSGraphics_gRenderTargetManager;
+extern void BSGraphics_RenderTargetManager_DestroyRenderTargets(int *);
+extern void BSGraphics_SetDirtyStates(bool,unsigned);
+extern "C" __declspec(dllimport) int DestroyWindow(void *);
+void BSGraphics_Renderer_KillWindow(Renderer *renderer, unsigned index) {
+  if (!renderer->windows[index].swapChain) return;
+  BSGraphics_pContext->methods->setTargets(BSGraphics_pContext, 0, 0, 0);
+  renderer->windows[index].backBuffer->release();
+  renderer->windows[index].target->release();
+  renderer->windows[index].view->release();
+  renderer->windows[index].backBuffer = 0;
+  renderer->windows[index].target = 0;
+  renderer->windows[index].view = 0;
+  renderer->colorView = 0;
+  renderer->depthView = 0;
+  renderer->boundView = 0;
+  for (unsigned slot = 0; slot < 16; ++slot) {
+    Pipeline &samplers = BSGraphics_pCurContext ? BSGraphics_pCurContext->pipeline : BSGraphics_pDefaultContext->pipeline;
+    if (samplers.addressModes[slot] != 0) {
+      samplers.addressModes[slot] = 0;
+      samplers.dirtySamplers |= 1u << slot;
+    }
+    if (samplers.filters[slot] != 3) {
+      samplers.filters[slot] = 3;
+      samplers.dirtySamplers |= 1u << slot;
+    }
+    Pipeline &resources = BSGraphics_pCurContext ? BSGraphics_pCurContext->pipeline : BSGraphics_pDefaultContext->pipeline;
+    if (resources.textures[slot]) {
+      resources.textures[slot] = 0;
+      resources.dirtyTextures |= 1u << slot;
+    }
+  }
+  BSGraphics_SetDirtyStates(true,0);
+  if (!index) {
+    if (renderer->colorView) {
+      renderer->colorView->release();
+      if (renderer->depthView) renderer->depthView->release();
+      if (renderer->color) renderer->color->release();
+      renderer->colorView = 0; renderer->depthView = 0; renderer->color = 0;
+      if (renderer->depth) {
+        renderer->depth->release();
+        if (renderer->depthTexture) renderer->depthTexture->release();
+        renderer->depth = 0; renderer->depthTexture = 0;
+      }
+    }
+    BSGraphics_RenderTargetManager_DestroyRenderTargets(&BSGraphics_gRenderTargetManager);
+  }
+  renderer->windows[index].swapChain->release();
+  renderer->windows[index].swapChain = 0;
+  DestroyWindow(renderer->windows[index].window);
+}
+}   // namespace ns_BSGraphics_Renderer_KillWindow
+
+// @f4 0x141d0ac00
+namespace ns_BSGraphics_Renderer_WindowSizeChanged {
+struct __declspec(align(16)) NiPoint3A { float x, y, z; };
+
+class BSD3DResourceCreator;
+
+namespace BSGraphics
+{
+    struct ViewData
+    {
+        struct { float left, right, top, bottom; } viewPort;
+        struct { float minDepth, maxDepth; } viewDepthRange;
+        __m128 viewUp, viewRight, viewDir;
+        __m128 viewMat[4], projMat[4], viewProjMat[4], viewProjUnjittered[4];
+        __m128 currentViewProjUnjittered[4], previousViewProjUnjittered[4], inv1stPersonProjMat[4];
+    };
+    class DomainShader;
+    class HullShader;
+    class PixelShader;
+    class VertexShader;
+    enum AlphaBlendAlphaToCoverage : int;
+    enum AlphaBlendMode : int;
+    enum AlphaBlendWriteMode : int;
+    enum DepthStencilDepthMode : int;
+    enum DepthStencilExtraMode : int;
+    enum DepthStencilStencilMode : int;
+    enum RasterStateCullMode : int;
+    enum RasterStateDepthBiasMode : int;
+    enum RasterStateFillMode : int;
+    enum RasterStateScissorMode : int;
+    enum SetRenderTargetMode : int;
+    enum TextureAddressMode : int;
+    enum TextureFilterMode : int;
+    struct __declspec(align(16)) RendererShadowState
+    {
+        void Invalidate();
+        int uiDirty;
+        int uiVSTextureDirty;
+        int uiVSTextureStateDirty;
+        int uiDSTextureDirty;
+        int uiDSTextureStateDirty;
+        int uiPSTextureDirty;
+        int uiPSTextureStateDirty;
+        int uiCSTextureDirty;
+        int uiCSTextureStateDirty;
+        int uiCSUAVDirty;
+        bool bReadOnlyDepth;
+        bool bReadOnlyStencil;
+        bool UsesVertexIndexBuffer;
+        int iRenderTargets[8];
+        int iDepthStencil;
+        int iDepthStencilSlice;
+        int iCubeMapRenderTarget;
+        int iCubeMapRenderTargetView;
+        SetRenderTargetMode eSetRenderTargetMode[8];
+        SetRenderTargetMode eSetDepthStencilMode;
+        SetRenderTargetMode eSetCubeMapRenderTargetMode;
+        int CurrentRenderTargetIndex;
+        int CurrentDepthStencilTargetIndex;
+        int CurrentCubeMapRenderTargetIndex;
+        D3D11_VIEWPORT ViewPort;
+        DepthStencilDepthMode eDepthStencilDepthMode;
+        DepthStencilStencilMode eDepthStencilStencilMode;
+        DepthStencilExtraMode eDepthStencilExMode;
+        unsigned int uiStencilRef;
+        RasterStateFillMode eRasterStateFillMode;
+        RasterStateCullMode eRasterStateCullMode;
+        RasterStateDepthBiasMode eRasterStateDepthBiasMode;
+        RasterStateScissorMode eRasterStateScissorMode;
+        AlphaBlendMode eAlphaBlendMode;
+        AlphaBlendAlphaToCoverage eAlphaBlendAlphaToCoverage;
+        AlphaBlendWriteMode eAlphaBlendWriteMode;
+        bool bAlphaTestEnabled;
+        float fAlphaTestRef;
+        TextureAddressMode eVSTextureAddressMode[16];
+        TextureFilterMode eVSTextureFilterMode[16];
+        ID3D11ShaderResourceView* pVSTexture[16];
+        unsigned int uiVSTextureMinLodMode[16];
+        TextureAddressMode eDSTextureAddressMode[16];
+        TextureFilterMode eDSTextureFilterMode[16];
+        ID3D11ShaderResourceView* pDSTexture[16];
+        unsigned int uiDSTextureMinLodMode[16];
+        TextureAddressMode ePSTextureAddressMode[16];
+        TextureFilterMode ePSTextureFilterMode[16];
+        ID3D11ShaderResourceView* pPSTexture[16];
+        unsigned int uiPSTextureMinLodMode[16];
+        TextureAddressMode eCSTextureAddressMode[16];
+        TextureFilterMode eCSTextureFilterMode[16];
+        ID3D11ShaderResourceView* pCSTexture[16];
+        unsigned int uiCSTextureMinLodMode[16];
+        ID3D11UnorderedAccessView* pCSUAV[8];
+        ID3D11Buffer* pVertexConstantBuffer[3];
+        ID3D11Buffer* pPixelConstantBuffer[3];
+        ID3D11Buffer* pDomainConstantBuffer[3];
+        ID3D11Buffer* pHullConstantBuffer[3];
+        unsigned __int64 uiVertexDesc;
+        VertexShader* pCurrentVertexShader;
+        DomainShader* pCurrentDomainShader;
+        HullShader* pCurrentHullShader;
+        PixelShader* pCurrentPixelShader;
+        D3D_PRIMITIVE_TOPOLOGY eTopology;
+        NiPoint3A PosAdjust;
+        NiPoint3A PreviousPosAdjust;
+        ViewData CameraData;
+        float ClearColor[4];
+        float PreviousClearColor[4];
+        unsigned char ClearStencil;
+    };
+
+    struct ConstantGroup
+    {
+        ID3D11Buffer* buffer;
+        float* data;
+        bool dataIsCPUWorkBuffer;
+    };
+
+    template<unsigned int Techniques, unsigned int Materials, unsigned int Geometries>
+    struct StageBuffers
+    {
+        ID3D11Buffer* technique[Techniques];
+        ID3D11Buffer* material[Materials];
+        ID3D11Buffer* geometry[Geometries];
+    };
+
+    class Context
+    {
+    public:
+        ID3D11DeviceContext* deferredContext;
+        ID3D11Buffer* shaderConstantBuffer[541];
+        StageBuffers<20, 10, 28> vertexBuffers;
+        StageBuffers<20, 10, 20> hullBuffers, domainBuffers;
+        StageBuffers<36, 20, 40> pixelBuffers;
+        StageBuffers<20, 20, 34> computeBuffers;
+        ID3D11Buffer* alphaTestConstantBuffer;
+        ID3D11Buffer* perFrameConstantBuffer;
+        ID3D11Buffer* computeConstantBuffer;
+        ID3D11Buffer* instanceTransformConstantBuffer;
+        ConstantGroup miscConstantGroup;
+        RendererShadowState shadowState;
+        RendererShadowState lastDrawCallShadowState;
+    };
+    struct RenderTarget
+    {
+        ID3D11Texture2D* texture;
+        ID3D11Texture2D* copyTexture;
+        ID3D11RenderTargetView* rtView;
+        ID3D11ShaderResourceView* srView;
+        ID3D11ShaderResourceView* copySRView;
+        ID3D11UnorderedAccessView* uaView;
+    };
+
+    struct RendererWindow
+    {
+        HWND window;
+        int x, y, width, height;
+        IDXGISwapChain* swapChain;
+        RenderTarget swapChainRenderTarget;
+    };
+
+    struct DepthStencilTarget
+    {
+        ID3D11Texture2D* texture;
+        ID3D11DepthStencilView* dsView[4];
+        ID3D11DepthStencilView* dsViewReadOnlyDepth[4];
+        ID3D11DepthStencilView* dsViewReadOnlyStencil[4];
+        ID3D11DepthStencilView* dsViewReadOnlyDepthStencil[4];
+        ID3D11ShaderResourceView* srViewDepth;
+        ID3D11ShaderResourceView* srViewStencil;
+    };
+
+
+    struct CubeMapRenderTarget
+    {
+        ID3D11Texture2D* texture;
+        ID3D11RenderTargetView* rtView[6];
+        ID3D11ShaderResourceView* srView;
+    };
+    enum Format : int { RGBA8 = DXGI_FORMAT_R8G8B8A8_UNORM };
+    struct RenderTargetProperties
+    {
+        unsigned int uiWidth, uiHeight;
+        Format eFormat;
+        unsigned int uiMultiSample;
+        bool bCopyable, bSupportUnorderedAccess, bAllowMipGeneration, bForceLinear;
+        int iMipLevel;
+        unsigned int uiTextureTarget;
+        bool bEnableFastClear;
+    };
+
+    struct RendererData
+    {
+        RendererShadowState* shadowState;
+        BSD3DResourceCreator* resourceCreator;
+        unsigned int adapter;
+        DXGI_RATIONAL desiredRefreshRate, actualRefreshRate;
+        DXGI_MODE_SCALING scaleMode;
+        DXGI_MODE_SCANLINE_ORDER scanlineMode;
+        int fullScreen;
+        bool appFullScreen, borderlessWindow, vsync, initialized, requestWindowSizeChange;
+        unsigned int newWidth, newHeight, presentInterval;
+        ID3D11Device* device;
+        ID3D11DeviceContext* context;
+        RendererWindow renderWindow[32];
+        RenderTarget renderTargets[101];
+        DepthStencilTarget depthStencilTargets[13];
+        CubeMapRenderTarget cubeMapRenderTargets[2];
+    };
+
+
+    class Renderer
+    {
+    public:
+        void UpdateViewPort(RendererShadowState&, unsigned int, unsigned int, bool);
+        void UpdatePendingBufferStatus();
+        void WindowSizeChanged(unsigned int);
+        void ResetWindow(unsigned int);
+        void SetPerFrameConstants();
+        bool bSkipNextPresent;
+        void (*ResetRenderTargets)();
+        RendererData Data;
+    };
+}
+
+
+class BSD3DResourceCreator
+{
+public:
+    void FrameUpdate(ID3D11DeviceContext*);
+};
+namespace BSGraphics
+{
+    class RenderTargetManager
+    {
+    public:
+        void DestroyRenderTargets();
+    };
+}
+extern BSGraphics::RenderTargetManager BSGraphics_gRenderTargetManager;
+extern __declspec(thread) ID3D11DeviceContext* BSGraphics_pContext;
+extern __declspec(thread) BSGraphics::Context* BSGraphics_pCurContext;
+extern BSGraphics::Context* BSGraphics_pDefaultContext;
+extern unsigned int BSGraphics_gState_uiFrameCount, BSGraphics_FrameIndex;
+extern unsigned int BSGraphics_ZPrePassDrawDataCount, BSGraphics_FPZPrePassDrawDataCount, BSGraphics_AlphaTestZPrePassDrawDataCount, BSGraphics_FPAlphaTestZPrePassDrawDataCount, BSGraphics_MergeInstancedZPrePassDrawDataCount, BSGraphics_AlphaTestMergeInstancedZPrePassDrawDataCount;
+
+
+namespace BSGraphics { void CreateSwapChainRenderTarget(unsigned int); }
+extern void (*BSGraphics_gRenderTargetManager_Create)();
+
+// src: PC_PDB_2019 0x141d0ac00
+void BSGraphics::Renderer::WindowSizeChanged(unsigned int auiIndex)
+{
+    if (!Data.renderWindow[auiIndex].swapChain)
+        return;
+
+    RECT rect;
+    GetWindowRect(Data.renderWindow[auiIndex].window, &rect);
+    int width = rect.right - rect.left;
+    int height = rect.bottom - rect.top;
+    BOOL bfullscreen;
+    Data.renderWindow[auiIndex].swapChain->GetFullscreenState(&bfullscreen, 0);
+    if (height > 0 && (bfullscreen != Data.fullScreen || width != Data.renderWindow[auiIndex].width ||
+                       height != Data.renderWindow[auiIndex].height)) {
+        BSGraphics_pContext->ClearState();
+        BSGraphics_pContext->Flush();
+        RendererShadowState& state = BSGraphics_pCurContext ? BSGraphics_pCurContext->shadowState : BSGraphics_pDefaultContext->shadowState;
+        state.Invalidate();
+        (BSGraphics_pCurContext ? BSGraphics_pCurContext->lastDrawCallShadowState : BSGraphics_pDefaultContext->lastDrawCallShadowState).Invalidate();
+
+        Data.renderWindow[auiIndex].swapChainRenderTarget.rtView->Release();
+        Data.renderWindow[auiIndex].swapChainRenderTarget.srView->Release();
+        Data.renderWindow[auiIndex].swapChainRenderTarget.uaView->Release();
+        Data.renderWindow[auiIndex].swapChainRenderTarget.rtView = 0;
+        Data.renderWindow[auiIndex].swapChainRenderTarget.srView = 0;
+        Data.renderWindow[auiIndex].swapChainRenderTarget.uaView = 0;
+        Data.renderTargets[0].rtView = 0;
+        Data.renderTargets[0].srView = 0;
+        Data.renderTargets[0].uaView = 0;
+        BSGraphics_gRenderTargetManager.DestroyRenderTargets();
+        BSGraphics_pContext->Flush();
+        Data.renderWindow[auiIndex].swapChain->ResizeBuffers(0, 0, 0, DXGI_FORMAT_UNKNOWN, DXGI_SWAP_CHAIN_FLAG_ALLOW_MODE_SWITCH);
+        CreateSwapChainRenderTarget(auiIndex);
+        BSGraphics_gRenderTargetManager.DestroyRenderTargets();
+        if (BSGraphics_gRenderTargetManager_Create)
+            BSGraphics_gRenderTargetManager_Create();
+
+        Data.renderTargets[0].rtView = Data.renderWindow[auiIndex].swapChainRenderTarget.rtView;
+        Data.renderTargets[0].srView = Data.renderWindow[auiIndex].swapChainRenderTarget.srView;
+        Data.renderTargets[0].uaView = Data.renderWindow[auiIndex].swapChainRenderTarget.uaView;
+        UpdateViewPort(state, 0, 0, false);
+        state.Invalidate();
+        (BSGraphics_pCurContext ? BSGraphics_pCurContext->lastDrawCallShadowState : BSGraphics_pDefaultContext->lastDrawCallShadowState).Invalidate();
+        Data.fullScreen = bfullscreen;
+        Data.renderWindow[auiIndex].width = width;
+        Data.renderWindow[auiIndex].height = height;
+    }
+}
+}   // namespace ns_BSGraphics_Renderer_WindowSizeChanged
+
+// @f4 0x141d0b020
+namespace ns_BSGraphics_Renderer_UpdateViewPort {
+struct __declspec(align(16)) NiPoint3A { float x, y, z; };
+
+namespace BSGraphics
+{
+    struct ViewData
+    {
+        struct { float left, right, top, bottom; } viewPort;
+        struct { float minDepth, maxDepth; } viewDepthRange;
+        __m128 viewUp, viewRight, viewDir;
+        __m128 viewMat[4], projMat[4], viewProjMat[4], viewProjUnjittered[4];
+        __m128 currentViewProjUnjittered[4], previousViewProjUnjittered[4], inv1stPersonProjMat[4];
+    };
+    class DomainShader;
+    class HullShader;
+    class PixelShader;
+    class VertexShader;
+    enum AlphaBlendAlphaToCoverage : int;
+    enum AlphaBlendMode : int;
+    enum AlphaBlendWriteMode : int;
+    enum DepthStencilDepthMode : int;
+    enum DepthStencilExtraMode : int;
+    enum DepthStencilStencilMode : int;
+    enum RasterStateCullMode : int;
+    enum RasterStateDepthBiasMode : int;
+    enum RasterStateFillMode : int;
+    enum RasterStateScissorMode : int;
+    enum SetRenderTargetMode : int;
+    enum TextureAddressMode : int;
+    enum TextureFilterMode : int;
+    struct __declspec(align(16)) RendererShadowState
+    {
+        int uiDirty;
+        int uiVSTextureDirty;
+        int uiVSTextureStateDirty;
+        int uiDSTextureDirty;
+        int uiDSTextureStateDirty;
+        int uiPSTextureDirty;
+        int uiPSTextureStateDirty;
+        int uiCSTextureDirty;
+        int uiCSTextureStateDirty;
+        int uiCSUAVDirty;
+        bool bReadOnlyDepth;
+        bool bReadOnlyStencil;
+        bool UsesVertexIndexBuffer;
+        int iRenderTargets[8];
+        int iDepthStencil;
+        int iDepthStencilSlice;
+        int iCubeMapRenderTarget;
+        int iCubeMapRenderTargetView;
+        SetRenderTargetMode eSetRenderTargetMode[8];
+        SetRenderTargetMode eSetDepthStencilMode;
+        SetRenderTargetMode eSetCubeMapRenderTargetMode;
+        int CurrentRenderTargetIndex;
+        int CurrentDepthStencilTargetIndex;
+        int CurrentCubeMapRenderTargetIndex;
+        D3D11_VIEWPORT ViewPort;
+        DepthStencilDepthMode eDepthStencilDepthMode;
+        DepthStencilStencilMode eDepthStencilStencilMode;
+        DepthStencilExtraMode eDepthStencilExMode;
+        unsigned int uiStencilRef;
+        RasterStateFillMode eRasterStateFillMode;
+        RasterStateCullMode eRasterStateCullMode;
+        RasterStateDepthBiasMode eRasterStateDepthBiasMode;
+        RasterStateScissorMode eRasterStateScissorMode;
+        AlphaBlendMode eAlphaBlendMode;
+        AlphaBlendAlphaToCoverage eAlphaBlendAlphaToCoverage;
+        AlphaBlendWriteMode eAlphaBlendWriteMode;
+        bool bAlphaTestEnabled;
+        float fAlphaTestRef;
+        TextureAddressMode eVSTextureAddressMode[16];
+        TextureFilterMode eVSTextureFilterMode[16];
+        ID3D11ShaderResourceView* pVSTexture[16];
+        unsigned int uiVSTextureMinLodMode[16];
+        TextureAddressMode eDSTextureAddressMode[16];
+        TextureFilterMode eDSTextureFilterMode[16];
+        ID3D11ShaderResourceView* pDSTexture[16];
+        unsigned int uiDSTextureMinLodMode[16];
+        TextureAddressMode ePSTextureAddressMode[16];
+        TextureFilterMode ePSTextureFilterMode[16];
+        ID3D11ShaderResourceView* pPSTexture[16];
+        unsigned int uiPSTextureMinLodMode[16];
+        TextureAddressMode eCSTextureAddressMode[16];
+        TextureFilterMode eCSTextureFilterMode[16];
+        ID3D11ShaderResourceView* pCSTexture[16];
+        unsigned int uiCSTextureMinLodMode[16];
+        ID3D11UnorderedAccessView* pCSUAV[8];
+        ID3D11Buffer* pVertexConstantBuffer[3];
+        ID3D11Buffer* pPixelConstantBuffer[3];
+        ID3D11Buffer* pDomainConstantBuffer[3];
+        ID3D11Buffer* pHullConstantBuffer[3];
+        unsigned __int64 uiVertexDesc;
+        VertexShader* pCurrentVertexShader;
+        DomainShader* pCurrentDomainShader;
+        HullShader* pCurrentHullShader;
+        PixelShader* pCurrentPixelShader;
+        D3D_PRIMITIVE_TOPOLOGY eTopology;
+        NiPoint3A PosAdjust;
+        NiPoint3A PreviousPosAdjust;
+        ViewData CameraData;
+        float ClearColor[4];
+        float PreviousClearColor[4];
+        unsigned char ClearStencil;
+    };
+
+    struct ConstantGroup
+    {
+        ID3D11Buffer* buffer;
+        float* data;
+        bool dataIsCPUWorkBuffer;
+    };
+
+    template<unsigned int Techniques, unsigned int Materials, unsigned int Geometries>
+    struct StageBuffers
+    {
+        ID3D11Buffer* technique[Techniques];
+        ID3D11Buffer* material[Materials];
+        ID3D11Buffer* geometry[Geometries];
+    };
+
+    class Context
+    {
+    public:
+        ID3D11DeviceContext* deferredContext;
+        ID3D11Buffer* shaderConstantBuffer[541];
+        StageBuffers<20, 10, 28> vertexBuffers;
+        StageBuffers<20, 10, 20> hullBuffers, domainBuffers;
+        StageBuffers<36, 20, 40> pixelBuffers;
+        StageBuffers<20, 20, 34> computeBuffers;
+        ID3D11Buffer* alphaTestConstantBuffer;
+        ID3D11Buffer* perFrameConstantBuffer;
+        ID3D11Buffer* computeConstantBuffer;
+        ID3D11Buffer* instanceTransformConstantBuffer;
+        ConstantGroup miscConstantGroup;
+        RendererShadowState shadowState;
+    };
+
+
+    class RenderTargetManager
+    {
+    public:
+        unsigned int QCurrentRenderTargetWidth() const;
+        unsigned int QCurrentRenderTargetHeight() const;
+        unsigned int QCurrentCubeMapRenderTargetWidth() const;
+        unsigned int QCurrentCubeMapRenderTargetHeight() const;
+    };
+
+    class Renderer
+    {
+    public:
+        void UpdateViewPort(RendererShadowState&, unsigned int, unsigned int, bool);
+    };
+}
+
+extern BSGraphics::RenderTargetManager BSGraphics_gRenderTargetManager;
+extern float BSGraphics_gRenderTargetManager_fDynamicWidthRatio, BSGraphics_gRenderTargetManager_fDynamicHeightRatio;
+extern __declspec(thread) BSGraphics::Context* BSGraphics_pCurContext;
+extern BSGraphics::Context* BSGraphics_pDefaultContext;
+
+// src: PC_PDB_2019 0x141d0b020
+void BSGraphics::Renderer::UpdateViewPort(RendererShadowState& arShadowState, unsigned int aiWidth,
+                                          unsigned int aiHeight, bool abForceMatchRenderTarget)
+{
+    float width, height;
+    float widthScale = 1.0f;
+    float heightScale = 1.0f;
+    if (aiWidth) {
+        width = static_cast<float>(aiWidth);
+        height = static_cast<float>(aiHeight);
+    } else {
+        if (!abForceMatchRenderTarget) {
+            widthScale = BSGraphics_gRenderTargetManager_fDynamicWidthRatio;
+            heightScale = BSGraphics_gRenderTargetManager_fDynamicHeightRatio;
+        }
+        if (arShadowState.iCubeMapRenderTarget != -1) {
+            width = static_cast<float>(BSGraphics_gRenderTargetManager.QCurrentCubeMapRenderTargetWidth());
+            height = static_cast<float>(BSGraphics_gRenderTargetManager.QCurrentCubeMapRenderTargetHeight());
+        } else {
+            width = static_cast<float>(BSGraphics_gRenderTargetManager.QCurrentRenderTargetWidth());
+            height = static_cast<float>(BSGraphics_gRenderTargetManager.QCurrentRenderTargetHeight());
+        }
+    }
+    const RendererShadowState& current = BSGraphics_pCurContext ? BSGraphics_pCurContext->shadowState : BSGraphics_pDefaultContext->shadowState;
+    const ViewData& camera = current.CameraData;
+    arShadowState.ViewPort.TopLeftX = width * camera.viewPort.left;
+    arShadowState.ViewPort.TopLeftY = (1.0f - camera.viewPort.top) * height;
+    arShadowState.ViewPort.Width = (camera.viewPort.right - camera.viewPort.left) * width * widthScale;
+    arShadowState.ViewPort.Height = (camera.viewPort.top - camera.viewPort.bottom) * height * heightScale;
+    arShadowState.ViewPort.MinDepth = camera.viewDepthRange.minDepth;
+    arShadowState.ViewPort.MaxDepth = camera.viewDepthRange.maxDepth;
+    arShadowState.uiDirty |= 2;
+}
+}   // namespace ns_BSGraphics_Renderer_UpdateViewPort
+
+// @f4 0x141d0b1b0
+namespace ns_BSGraphics_Renderer_CreateSwapChain {
+class BSD3DResourceCreator;
+namespace BSGraphics
+{
+    struct RendererShadowState;
+    struct RenderTarget
+    {
+        ID3D11Texture2D* texture;
+        ID3D11Texture2D* copyTexture;
+        ID3D11RenderTargetView* rtView;
+        ID3D11ShaderResourceView* srView;
+        ID3D11ShaderResourceView* copySRView;
+        ID3D11UnorderedAccessView* uaView;
+    };
+
+    struct RendererWindow
+    {
+        HWND window;
+        int x, y, width, height;
+        IDXGISwapChain* swapChain;
+        RenderTarget swapChainRenderTarget;
+    };
+
+    struct DepthStencilTarget
+    {
+        ID3D11Texture2D* texture;
+        ID3D11DepthStencilView* dsView[4];
+        ID3D11DepthStencilView* dsViewReadOnlyDepth[4];
+        ID3D11DepthStencilView* dsViewReadOnlyStencil[4];
+        ID3D11DepthStencilView* dsViewReadOnlyDepthStencil[4];
+        ID3D11ShaderResourceView* srViewDepth;
+        ID3D11ShaderResourceView* srViewStencil;
+    };
+
+
+    struct CubeMapRenderTarget
+    {
+        ID3D11Texture2D* texture;
+        ID3D11RenderTargetView* rtView[6];
+        ID3D11ShaderResourceView* srView;
+    };
+    enum Format : int { RGBA8 = DXGI_FORMAT_R8G8B8A8_UNORM };
+    struct RenderTargetProperties
+    {
+        unsigned int uiWidth, uiHeight;
+        Format eFormat;
+        unsigned int uiMultiSample;
+        bool bCopyable, bSupportUnorderedAccess, bAllowMipGeneration, bForceLinear;
+        int iMipLevel;
+        unsigned int uiTextureTarget;
+        bool bEnableFastClear;
+    };
+
+    struct RendererData
+    {
+        RendererShadowState* shadowState;
+        BSD3DResourceCreator* resourceCreator;
+        unsigned int adapter;
+        DXGI_RATIONAL desiredRefreshRate, actualRefreshRate;
+        DXGI_MODE_SCALING scaleMode;
+        DXGI_MODE_SCANLINE_ORDER scanlineMode;
+        int fullScreen;
+        bool appFullScreen, borderlessWindow, vsync, initialized, requestWindowSizeChange;
+        unsigned int newWidth, newHeight, presentInterval;
+        ID3D11Device* device;
+        ID3D11DeviceContext* context;
+        RendererWindow renderWindow[32];
+        RenderTarget renderTargets[101];
+        DepthStencilTarget depthStencilTargets[13];
+        CubeMapRenderTarget cubeMapRenderTargets[2];
+    };
+
+
+    struct RendererSwapChainData { HWND hWnd; };
+    void CreateSwapChainRenderTarget(unsigned int);
+    class Renderer
+    {
+    public:
+        unsigned int CreateSwapChain(RendererSwapChainData& aSCData, bool bCreateSwapChainRenderTarget);
+        bool bSkipNextPresent;
+        void (*ResetRenderTargets)();
+        RendererData Data;
+    };
+}
+
+extern const IID GUID_54ec77fa_1377_44e6_8c32_88fd5f44c84c;  // IID_IDXGIDevice
+extern const IID GUID_2411e7e1_12ac_4ccf_bd14_9798e8534dc0;  // IID_IDXGIAdapter
+extern const IID GUID_7b7166ec_21c7_44ae_b21a_c9ae321ae369;  // IID_IDXGIFactory
+extern ID3D11Device* BSGraphics_pDevice;
+extern BSGraphics::RendererWindow* BSGraphics_pCurrentRenderWindow;
+
+// src: PC_PDB_2019 0x141d0b1b0
+unsigned int BSGraphics::Renderer::CreateSwapChain(RendererSwapChainData& aSCData, bool bCreateSwapChainRenderTarget)
+{
+    IDXGIDevice* pDXGIDevice;
+    IDXGIAdapter* pDXGIAdapter;
+    IDXGIFactory* pIDXGIFactory;
+    BSGraphics_pDevice->QueryInterface(GUID_54ec77fa_1377_44e6_8c32_88fd5f44c84c, reinterpret_cast<void**>(&pDXGIDevice));
+    pDXGIDevice->GetParent(GUID_2411e7e1_12ac_4ccf_bd14_9798e8534dc0, reinterpret_cast<void**>(&pDXGIAdapter));
+    pDXGIAdapter->GetParent(GUID_7b7166ec_21c7_44ae_b21a_c9ae321ae369, reinterpret_cast<void**>(&pIDXGIFactory));
+
+    DXGI_SWAP_CHAIN_DESC swapChainDesc;
+    memset(&swapChainDesc, 0, sizeof(swapChainDesc));
+    swapChainDesc.OutputWindow = aSCData.hWnd ? aSCData.hWnd : Data.renderWindow[0].window;
+    RECT rect;
+    GetClientRect(swapChainDesc.OutputWindow, &rect);
+    swapChainDesc.BufferDesc.Width = rect.right;
+    swapChainDesc.BufferDesc.Height = rect.bottom;
+    swapChainDesc.BufferCount = 2;
+    swapChainDesc.BufferDesc.Format = DXGI_FORMAT_R8G8B8A8_UNORM;
+    swapChainDesc.BufferDesc.RefreshRate = Data.actualRefreshRate;
+    swapChainDesc.BufferUsage = DXGI_USAGE_SHADER_INPUT | DXGI_USAGE_RENDER_TARGET_OUTPUT | DXGI_USAGE_UNORDERED_ACCESS;
+    swapChainDesc.SampleDesc.Count = 1;
+    swapChainDesc.SampleDesc.Quality = 0;
+    swapChainDesc.SwapEffect = DXGI_SWAP_EFFECT_SEQUENTIAL;
+    swapChainDesc.Windowed = !Data.appFullScreen;
+    swapChainDesc.Flags = DXGI_SWAP_CHAIN_FLAG_ALLOW_MODE_SWITCH;
+
+    unsigned int index;
+    for (index = 0; index < 32; ++index) {
+        if (!Data.renderWindow[index].swapChain) {
+            if (SUCCEEDED(pIDXGIFactory->CreateSwapChain(BSGraphics_pDevice, &swapChainDesc, &Data.renderWindow[index].swapChain))) {
+                Data.renderWindow[index].window = aSCData.hWnd;
+                GetWindowRect(aSCData.hWnd, &rect);
+                Data.renderWindow[index].width = rect.right - rect.left;
+                Data.renderWindow[index].height = rect.bottom - rect.top;
+                break;
+            }
+            Data.renderWindow[index].swapChain = 0;
+        }
+    }
+    if (bCreateSwapChainRenderTarget) {
+        BSGraphics_pCurrentRenderWindow = &Data.renderWindow[index];
+        CreateSwapChainRenderTarget(index);
+    }
+    pIDXGIFactory->MakeWindowAssociation(Data.renderWindow[index].window, DXGI_MWA_NO_ALT_ENTER | DXGI_MWA_NO_WINDOW_CHANGES);
+    pDXGIAdapter->Release();
+    pIDXGIFactory->Release();
+    return index;
+}
+}   // namespace ns_BSGraphics_Renderer_CreateSwapChain
+
+// @f4 0x141d0b390
+namespace ns_BSGraphics_Renderer_Lock {
+struct Object;
+
+struct Object
+{
+    uint8_t pad0[0x2590];
+    unsigned char m2590; // +0x2590
+};
+
+extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
+
+void BSGraphics_Renderer_Lock(Object* apArg1)
+{
+    EnterCriticalSection(&apArg1->m2590);
+}
+}   // namespace ns_BSGraphics_Renderer_Lock
+
+// @f4 0x141d0b3b0
+namespace ns_BSGraphics_Renderer_Unlock {
+struct Object;
+
+struct Object
+{
+    uint8_t pad0[0x2590];
+    unsigned char m2590; // +0x2590
+};
+
+extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
+
+void BSGraphics_Renderer_Unlock(Object* apArg1)
+{
+    LeaveCriticalSection(&apArg1->m2590);
+}
+}   // namespace ns_BSGraphics_Renderer_Unlock
+
+// @f4 0x141d0b3d0
+namespace ns_BSGraphics_Renderer_TryLock {
+bool BSGraphics_Renderer_TryLock(uint64_t arg1)
+{
+    const uint32_t callResult1 = static_cast<uint32_t>(TryEnterCriticalSection(reinterpret_cast<CRITICAL_SECTION*>((arg1 + 0x2590))));
+    return callResult1 != 0;
+}
+}   // namespace ns_BSGraphics_Renderer_TryLock
+
+// @f4 0x141d0b400
+namespace ns_BSGraphics_Renderer_TryUnlockForDebugGeometry {
+// Always false (a trivial override).
+bool BSGraphics_Renderer_TryUnlockForDebugGeometry()
+{
+    return false;
+}
+}   // namespace ns_BSGraphics_Renderer_TryUnlockForDebugGeometry
+
+// @f4 0x141d0b410
+namespace ns_BSGraphics_Renderer_LockForDebugGeometry {
+// Does nothing (an empty override or callback).
+void BSGraphics_Renderer_LockForDebugGeometry()
+{
+}
+}   // namespace ns_BSGraphics_Renderer_LockForDebugGeometry
+
+// @f4 0x141d0b420
+namespace ns_BSGraphics_Renderer_Begin {
+struct __declspec(align(16)) NiPoint3A { float x, y, z; };
+
+class BSD3DResourceCreator;
+
+namespace BSGraphics
+{
+    struct ViewData
+    {
+        struct { float left, right, top, bottom; } viewPort;
+        struct { float minDepth, maxDepth; } viewDepthRange;
+        __m128 viewUp, viewRight, viewDir;
+        __m128 viewMat[4], projMat[4], viewProjMat[4], viewProjUnjittered[4];
+        __m128 currentViewProjUnjittered[4], previousViewProjUnjittered[4], inv1stPersonProjMat[4];
+    };
+    class DomainShader;
+    class HullShader;
+    class PixelShader;
+    class VertexShader;
+    enum AlphaBlendAlphaToCoverage : int;
+    enum AlphaBlendMode : int;
+    enum AlphaBlendWriteMode : int;
+    enum DepthStencilDepthMode : int;
+    enum DepthStencilExtraMode : int;
+    enum DepthStencilStencilMode : int;
+    enum RasterStateCullMode : int;
+    enum RasterStateDepthBiasMode : int;
+    enum RasterStateFillMode : int;
+    enum RasterStateScissorMode : int;
+    enum SetRenderTargetMode : int;
+    enum TextureAddressMode : int;
+    enum TextureFilterMode : int;
+    struct __declspec(align(16)) RendererShadowState
+    {
+        void Invalidate();
+        int uiDirty;
+        int uiVSTextureDirty;
+        int uiVSTextureStateDirty;
+        int uiDSTextureDirty;
+        int uiDSTextureStateDirty;
+        int uiPSTextureDirty;
+        int uiPSTextureStateDirty;
+        int uiCSTextureDirty;
+        int uiCSTextureStateDirty;
+        int uiCSUAVDirty;
+        bool bReadOnlyDepth;
+        bool bReadOnlyStencil;
+        bool UsesVertexIndexBuffer;
+        int iRenderTargets[8];
+        int iDepthStencil;
+        int iDepthStencilSlice;
+        int iCubeMapRenderTarget;
+        int iCubeMapRenderTargetView;
+        SetRenderTargetMode eSetRenderTargetMode[8];
+        SetRenderTargetMode eSetDepthStencilMode;
+        SetRenderTargetMode eSetCubeMapRenderTargetMode;
+        int CurrentRenderTargetIndex;
+        int CurrentDepthStencilTargetIndex;
+        int CurrentCubeMapRenderTargetIndex;
+        D3D11_VIEWPORT ViewPort;
+        DepthStencilDepthMode eDepthStencilDepthMode;
+        DepthStencilStencilMode eDepthStencilStencilMode;
+        DepthStencilExtraMode eDepthStencilExMode;
+        unsigned int uiStencilRef;
+        RasterStateFillMode eRasterStateFillMode;
+        RasterStateCullMode eRasterStateCullMode;
+        RasterStateDepthBiasMode eRasterStateDepthBiasMode;
+        RasterStateScissorMode eRasterStateScissorMode;
+        AlphaBlendMode eAlphaBlendMode;
+        AlphaBlendAlphaToCoverage eAlphaBlendAlphaToCoverage;
+        AlphaBlendWriteMode eAlphaBlendWriteMode;
+        bool bAlphaTestEnabled;
+        float fAlphaTestRef;
+        TextureAddressMode eVSTextureAddressMode[16];
+        TextureFilterMode eVSTextureFilterMode[16];
+        ID3D11ShaderResourceView* pVSTexture[16];
+        unsigned int uiVSTextureMinLodMode[16];
+        TextureAddressMode eDSTextureAddressMode[16];
+        TextureFilterMode eDSTextureFilterMode[16];
+        ID3D11ShaderResourceView* pDSTexture[16];
+        unsigned int uiDSTextureMinLodMode[16];
+        TextureAddressMode ePSTextureAddressMode[16];
+        TextureFilterMode ePSTextureFilterMode[16];
+        ID3D11ShaderResourceView* pPSTexture[16];
+        unsigned int uiPSTextureMinLodMode[16];
+        TextureAddressMode eCSTextureAddressMode[16];
+        TextureFilterMode eCSTextureFilterMode[16];
+        ID3D11ShaderResourceView* pCSTexture[16];
+        unsigned int uiCSTextureMinLodMode[16];
+        ID3D11UnorderedAccessView* pCSUAV[8];
+        ID3D11Buffer* pVertexConstantBuffer[3];
+        ID3D11Buffer* pPixelConstantBuffer[3];
+        ID3D11Buffer* pDomainConstantBuffer[3];
+        ID3D11Buffer* pHullConstantBuffer[3];
+        unsigned __int64 uiVertexDesc;
+        VertexShader* pCurrentVertexShader;
+        DomainShader* pCurrentDomainShader;
+        HullShader* pCurrentHullShader;
+        PixelShader* pCurrentPixelShader;
+        D3D_PRIMITIVE_TOPOLOGY eTopology;
+        NiPoint3A PosAdjust;
+        NiPoint3A PreviousPosAdjust;
+        ViewData CameraData;
+        float ClearColor[4];
+        float PreviousClearColor[4];
+        unsigned char ClearStencil;
+    };
+
+    struct ConstantGroup
+    {
+        ID3D11Buffer* buffer;
+        float* data;
+        bool dataIsCPUWorkBuffer;
+    };
+
+    template<unsigned int Techniques, unsigned int Materials, unsigned int Geometries>
+    struct StageBuffers
+    {
+        ID3D11Buffer* technique[Techniques];
+        ID3D11Buffer* material[Materials];
+        ID3D11Buffer* geometry[Geometries];
+    };
+
+    class Context
+    {
+    public:
+        ID3D11DeviceContext* deferredContext;
+        ID3D11Buffer* shaderConstantBuffer[541];
+        StageBuffers<20, 10, 28> vertexBuffers;
+        StageBuffers<20, 10, 20> hullBuffers, domainBuffers;
+        StageBuffers<36, 20, 40> pixelBuffers;
+        StageBuffers<20, 20, 34> computeBuffers;
+        ID3D11Buffer* alphaTestConstantBuffer;
+        ID3D11Buffer* perFrameConstantBuffer;
+        ID3D11Buffer* computeConstantBuffer;
+        ID3D11Buffer* instanceTransformConstantBuffer;
+        ConstantGroup miscConstantGroup;
+        RendererShadowState shadowState;
+        RendererShadowState lastDrawCallShadowState;
+    };
+    struct RenderTarget
+    {
+        ID3D11Texture2D* texture;
+        ID3D11Texture2D* copyTexture;
+        ID3D11RenderTargetView* rtView;
+        ID3D11ShaderResourceView* srView;
+        ID3D11ShaderResourceView* copySRView;
+        ID3D11UnorderedAccessView* uaView;
+    };
+
+    struct RendererWindow
+    {
+        HWND window;
+        int x, y, width, height;
+        IDXGISwapChain* swapChain;
+        RenderTarget swapChainRenderTarget;
+    };
+
+    struct DepthStencilTarget
+    {
+        ID3D11Texture2D* texture;
+        ID3D11DepthStencilView* dsView[4];
+        ID3D11DepthStencilView* dsViewReadOnlyDepth[4];
+        ID3D11DepthStencilView* dsViewReadOnlyStencil[4];
+        ID3D11DepthStencilView* dsViewReadOnlyDepthStencil[4];
+        ID3D11ShaderResourceView* srViewDepth;
+        ID3D11ShaderResourceView* srViewStencil;
+    };
+
+
+    struct CubeMapRenderTarget
+    {
+        ID3D11Texture2D* texture;
+        ID3D11RenderTargetView* rtView[6];
+        ID3D11ShaderResourceView* srView;
+    };
+    enum Format : int { RGBA8 = DXGI_FORMAT_R8G8B8A8_UNORM };
+    struct RenderTargetProperties
+    {
+        unsigned int uiWidth, uiHeight;
+        Format eFormat;
+        unsigned int uiMultiSample;
+        bool bCopyable, bSupportUnorderedAccess, bAllowMipGeneration, bForceLinear;
+        int iMipLevel;
+        unsigned int uiTextureTarget;
+        bool bEnableFastClear;
+    };
+
+    struct RendererData
+    {
+        RendererShadowState* shadowState;
+        BSD3DResourceCreator* resourceCreator;
+        unsigned int adapter;
+        DXGI_RATIONAL desiredRefreshRate, actualRefreshRate;
+        DXGI_MODE_SCALING scaleMode;
+        DXGI_MODE_SCANLINE_ORDER scanlineMode;
+        int fullScreen;
+        bool appFullScreen, borderlessWindow, vsync, initialized, requestWindowSizeChange;
+        unsigned int newWidth, newHeight, presentInterval;
+        ID3D11Device* device;
+        ID3D11DeviceContext* context;
+        RendererWindow renderWindow[32];
+        RenderTarget renderTargets[101];
+        DepthStencilTarget depthStencilTargets[13];
+        CubeMapRenderTarget cubeMapRenderTargets[2];
+    };
+
+
+    class Renderer
+    {
+    public:
+        void Begin(unsigned int auiSwapChain);
+        void UpdatePendingBufferStatus();
+        void WindowSizeChanged(unsigned int);
+        void ResetWindow(unsigned int);
+        void SetPerFrameConstants();
+        bool bSkipNextPresent;
+        void (*ResetRenderTargets)();
+        RendererData Data;
+    };
+}
+
+
+class BSD3DResourceCreator
+{
+public:
+    void FrameUpdate(ID3D11DeviceContext*);
+};
+namespace BSGraphics
+{
+    class RenderTargetManager
+    {
+    public:
+        void SetFrameBufferProperties(const RenderTargetProperties&);
+    };
+}
+extern BSGraphics::RenderTargetManager BSGraphics_gRenderTargetManager;
+extern __declspec(thread) ID3D11DeviceContext* BSGraphics_pContext;
+extern __declspec(thread) BSGraphics::Context* BSGraphics_pCurContext;
+extern ID3D11DeviceContext* BSGraphics_pImmediateContext;
+extern BSGraphics::Context* BSGraphics_pDefaultContext;
+extern unsigned int BSGraphics_gState_uiFrameCount, BSGraphics_FrameIndex;
+extern bool BSGraphics_gState_bInsideFrame;
+extern BSGraphics::RendererWindow* BSGraphics_pCurrentRenderWindow;
+extern unsigned int BSGraphics_ZPrePassDrawDataCount, BSGraphics_FPZPrePassDrawDataCount, BSGraphics_AlphaTestZPrePassDrawDataCount, BSGraphics_FPAlphaTestZPrePassDrawDataCount, BSGraphics_MergeInstancedZPrePassDrawDataCount, BSGraphics_AlphaTestMergeInstancedZPrePassDrawDataCount;
+
+// src: PC_PDB_2019 0x141d0b420
+void BSGraphics::Renderer::Begin(unsigned int auiSwapChain)
+{
+    UpdatePendingBufferStatus();
+    Data.resourceCreator->FrameUpdate(BSGraphics_pImmediateContext);
+    BOOL isFullScreen = FALSE;
+    if (Data.renderWindow[0].swapChain)
+        Data.renderWindow[0].swapChain->GetFullscreenState(&isFullScreen, 0);
+    HWND foreground = GetForegroundWindow();
+    if (Data.requestWindowSizeChange) {
+        bool borderless = Data.borderlessWindow;
+        bool fullScreen = Data.appFullScreen;
+        unsigned int height = Data.newHeight;
+        unsigned int width = Data.newWidth;
+        Data.requestWindowSizeChange = false;
+        WindowSizeChanged(0);
+        Data.renderWindow[0].height = height;
+        Data.renderWindow[0].width = width;
+        Data.appFullScreen = fullScreen;
+        Data.borderlessWindow = borderless;
+        ResetWindow(0);
+    } else if (Data.appFullScreen && !isFullScreen && foreground == Data.renderWindow[0].window) {
+        ResetWindow(0);
+    }
+    ++BSGraphics_gState_uiFrameCount;
+    BSGraphics_gState_bInsideFrame = true;
+    BSGraphics_pContext->ClearState();
+    (BSGraphics_pCurContext ? BSGraphics_pCurContext->shadowState : BSGraphics_pDefaultContext->shadowState).Invalidate();
+    (BSGraphics_pCurContext ? BSGraphics_pCurContext->lastDrawCallShadowState : BSGraphics_pDefaultContext->lastDrawCallShadowState).Invalidate();
+    BSGraphics_pCurrentRenderWindow = Data.renderWindow[auiSwapChain].swapChain ? &Data.renderWindow[auiSwapChain] : &Data.renderWindow[0];
+    Data.renderTargets[0].rtView = BSGraphics_pCurrentRenderWindow->swapChainRenderTarget.rtView;
+    Data.renderTargets[0].srView = BSGraphics_pCurrentRenderWindow->swapChainRenderTarget.srView;
+    Data.renderTargets[0].uaView = BSGraphics_pCurrentRenderWindow->swapChainRenderTarget.uaView;
+    RECT rect;
+    GetClientRect(BSGraphics_pCurrentRenderWindow->window, &rect);
+    RenderTargetProperties props;
+    props.uiHeight = rect.bottom;
+    props.uiWidth = rect.right;
+
+
+    props.bCopyable = false;
+    props.bSupportUnorderedAccess = true;
+    props.eFormat = RGBA8;
+    props.uiMultiSample = 0;
+    BSGraphics_gRenderTargetManager.SetFrameBufferProperties(props);
+    SetPerFrameConstants();
+    BSGraphics_ZPrePassDrawDataCount = 0;
+    BSGraphics_FPZPrePassDrawDataCount = 0;
+    BSGraphics_AlphaTestZPrePassDrawDataCount = 0;
+    BSGraphics_FPAlphaTestZPrePassDrawDataCount = 0;
+    BSGraphics_MergeInstancedZPrePassDrawDataCount = 0;
+    BSGraphics_AlphaTestMergeInstancedZPrePassDrawDataCount = 0;
+    if (++BSGraphics_FrameIndex == 5)
+        BSGraphics_FrameIndex = 0;
+}
+}   // namespace ns_BSGraphics_Renderer_Begin
+
+// @f4 0x141d0b670
+namespace ns_BSGraphics_Renderer_End {
+extern int (__stdcall *imp_SwitchToThread)(void);
+
+class SwapChain
+{
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual long Present(uint32_t syncInterval, uint32_t flags);
+};
+
+struct Renderer
+{
+    char pad[0x18];
+    SwapChain* swapChain;
+};
+
+struct Window
+{
+    char pad[0x40];
+    uint32_t syncInterval;
+};
+
+extern Renderer* BSGraphics_pCurrentRenderWindow;
+extern Window* BSGraphics_pData;
+extern uint32_t BSGraphics_gState_PresentFlag;
+extern uint32_t BSGraphics_PresentBarrier;
+extern uint8_t BSGraphics_gState_bInsideFrame;
+
+void BSSystemMonitor_StopTimer(int index) throw();
+void BSSystemMonitor_StartTimer(int index) throw();
+
+void BSGraphics_Renderer_End(uint8_t* skip)
+{
+    BSSystemMonitor_StopTimer(1);
+    BSSystemMonitor_StartTimer(2);
+    if (*skip == 0)
+    {
+        BSGraphics_PresentBarrier = 1;
+        long hr = BSGraphics_pCurrentRenderWindow->swapChain->Present(BSGraphics_pData->syncInterval, BSGraphics_gState_PresentFlag);
+        if (BSGraphics_gState_PresentFlag == 8 && hr == (long)0x887a000a)
+        {
+            do
+            {
+                imp_SwitchToThread();
+                hr = BSGraphics_pCurrentRenderWindow->swapChain->Present(BSGraphics_pData->syncInterval, BSGraphics_gState_PresentFlag);
+            } while (hr == (long)0x887a000a);
+        }
+        BSGraphics_PresentBarrier = 0;
+    }
+    else
+    {
+        *skip = 0;
+    }
+    BSSystemMonitor_StopTimer(2);
+    BSSystemMonitor_StartTimer(1);
+    BSGraphics_gState_bInsideFrame = 0;
+}
+}   // namespace ns_BSGraphics_Renderer_End
+
+// @f4 0x141d0b760
+namespace ns_BSGraphics_Renderer_Flush {
+void BSGraphics_SetDirtyStates(unsigned char, int);
+
+void BSGraphics_Renderer_Flush()
+{
+    BSGraphics_SetDirtyStates(1, 0);
+}
+}   // namespace ns_BSGraphics_Renderer_Flush
+
+// @f4 0x141d0b770
+namespace ns_BSGraphics_Renderer_SetClearColor {
+namespace BSGraphics {
+struct ClearColor {
+    float r, g, b, a;
+};
+
+struct RenderTargetState {
+    char targetSettings[0x8e0];
+    ClearColor current, previous;
+};
+
+struct RenderContext {
+    char renderSettings[0x1b70];
+    RenderTargetState targets;
+};
+
+class Renderer {
+public:
+    void SetClearColor(float r, float g, float b, float a);
+};
+}
+
+extern __declspec(thread) BSGraphics::RenderContext* BSGraphics_pCurContext;
+extern BSGraphics::RenderContext* BSGraphics_pDefaultContext;
+
+// src: PC_PDB_2019 0x141d0b770
+void BSGraphics::Renderer::SetClearColor(float r, float g, float b, float a)
+{
+    RenderTargetState& state = BSGraphics_pCurContext ? BSGraphics_pCurContext->targets : BSGraphics_pDefaultContext->targets;
+    state.previous.r = state.current.r;
+    state.previous.g = state.current.g;
+    state.current.r = r;
+    state.current.g = g;
+    state.previous.b = state.current.b;
+    state.previous.a = state.current.a;
+    state.current.b = b;
+    state.current.a = a;
+}
+}   // namespace ns_BSGraphics_Renderer_SetClearColor
+
+// @f4 0x141d0b800
+namespace ns_BSGraphics_Renderer_RestorePreviousClearColor {
+// The clear colour the renderer restores after a pass, and the copy saved before it.
+namespace BSGraphics
+{
+struct ClearColor
+{
+    unsigned int r;   // 00
+    unsigned int g;   // 04
+    unsigned int b;   // 08
+    unsigned int a;   // 0c
+};
+
+// Renderer state block holding the live clear colour and the previous one.
+struct ClearColorState
+{
+    unsigned int unk0000, unk0004, unk0008, unk000c, unk0010, unk0014, unk0018, unk001c, unk0020, unk0024, unk0028, unk002c;
+    unsigned int unk0030, unk0034, unk0038, unk003c, unk0040, unk0044, unk0048, unk004c, unk0050, unk0054, unk0058, unk005c;
+    unsigned int unk0060, unk0064, unk0068, unk006c, unk0070, unk0074, unk0078, unk007c, unk0080, unk0084, unk0088, unk008c;
+    unsigned int unk0090, unk0094, unk0098, unk009c, unk00a0, unk00a4, unk00a8, unk00ac, unk00b0, unk00b4, unk00b8, unk00bc;
+    unsigned int unk00c0, unk00c4, unk00c8, unk00cc, unk00d0, unk00d4, unk00d8, unk00dc, unk00e0, unk00e4, unk00e8, unk00ec;
+    unsigned int unk00f0, unk00f4, unk00f8, unk00fc, unk0100, unk0104, unk0108, unk010c, unk0110, unk0114, unk0118, unk011c;
+    unsigned int unk0120, unk0124, unk0128, unk012c, unk0130, unk0134, unk0138, unk013c, unk0140, unk0144, unk0148, unk014c;
+    unsigned int unk0150, unk0154, unk0158, unk015c, unk0160, unk0164, unk0168, unk016c, unk0170, unk0174, unk0178, unk017c;
+    unsigned int unk0180, unk0184, unk0188, unk018c, unk0190, unk0194, unk0198, unk019c, unk01a0, unk01a4, unk01a8, unk01ac;
+    unsigned int unk01b0, unk01b4, unk01b8, unk01bc, unk01c0, unk01c4, unk01c8, unk01cc, unk01d0, unk01d4, unk01d8, unk01dc;
+    unsigned int unk01e0, unk01e4, unk01e8, unk01ec, unk01f0, unk01f4, unk01f8, unk01fc, unk0200, unk0204, unk0208, unk020c;
+    unsigned int unk0210, unk0214, unk0218, unk021c, unk0220, unk0224, unk0228, unk022c, unk0230, unk0234, unk0238, unk023c;
+    unsigned int unk0240, unk0244, unk0248, unk024c, unk0250, unk0254, unk0258, unk025c, unk0260, unk0264, unk0268, unk026c;
+    unsigned int unk0270, unk0274, unk0278, unk027c, unk0280, unk0284, unk0288, unk028c, unk0290, unk0294, unk0298, unk029c;
+    unsigned int unk02a0, unk02a4, unk02a8, unk02ac, unk02b0, unk02b4, unk02b8, unk02bc, unk02c0, unk02c4, unk02c8, unk02cc;
+    unsigned int unk02d0, unk02d4, unk02d8, unk02dc, unk02e0, unk02e4, unk02e8, unk02ec, unk02f0, unk02f4, unk02f8, unk02fc;
+    unsigned int unk0300, unk0304, unk0308, unk030c, unk0310, unk0314, unk0318, unk031c, unk0320, unk0324, unk0328, unk032c;
+    unsigned int unk0330, unk0334, unk0338, unk033c, unk0340, unk0344, unk0348, unk034c, unk0350, unk0354, unk0358, unk035c;
+    unsigned int unk0360, unk0364, unk0368, unk036c, unk0370, unk0374, unk0378, unk037c, unk0380, unk0384, unk0388, unk038c;
+    unsigned int unk0390, unk0394, unk0398, unk039c, unk03a0, unk03a4, unk03a8, unk03ac, unk03b0, unk03b4, unk03b8, unk03bc;
+    unsigned int unk03c0, unk03c4, unk03c8, unk03cc, unk03d0, unk03d4, unk03d8, unk03dc, unk03e0, unk03e4, unk03e8, unk03ec;
+    unsigned int unk03f0, unk03f4, unk03f8, unk03fc, unk0400, unk0404, unk0408, unk040c, unk0410, unk0414, unk0418, unk041c;
+    unsigned int unk0420, unk0424, unk0428, unk042c, unk0430, unk0434, unk0438, unk043c, unk0440, unk0444, unk0448, unk044c;
+    unsigned int unk0450, unk0454, unk0458, unk045c, unk0460, unk0464, unk0468, unk046c, unk0470, unk0474, unk0478, unk047c;
+    unsigned int unk0480, unk0484, unk0488, unk048c, unk0490, unk0494, unk0498, unk049c, unk04a0, unk04a4, unk04a8, unk04ac;
+    unsigned int unk04b0, unk04b4, unk04b8, unk04bc, unk04c0, unk04c4, unk04c8, unk04cc, unk04d0, unk04d4, unk04d8, unk04dc;
+    unsigned int unk04e0, unk04e4, unk04e8, unk04ec, unk04f0, unk04f4, unk04f8, unk04fc, unk0500, unk0504, unk0508, unk050c;
+    unsigned int unk0510, unk0514, unk0518, unk051c, unk0520, unk0524, unk0528, unk052c, unk0530, unk0534, unk0538, unk053c;
+    unsigned int unk0540, unk0544, unk0548, unk054c, unk0550, unk0554, unk0558, unk055c, unk0560, unk0564, unk0568, unk056c;
+    unsigned int unk0570, unk0574, unk0578, unk057c, unk0580, unk0584, unk0588, unk058c, unk0590, unk0594, unk0598, unk059c;
+    unsigned int unk05a0, unk05a4, unk05a8, unk05ac, unk05b0, unk05b4, unk05b8, unk05bc, unk05c0, unk05c4, unk05c8, unk05cc;
+    unsigned int unk05d0, unk05d4, unk05d8, unk05dc, unk05e0, unk05e4, unk05e8, unk05ec, unk05f0, unk05f4, unk05f8, unk05fc;
+    unsigned int unk0600, unk0604, unk0608, unk060c, unk0610, unk0614, unk0618, unk061c, unk0620, unk0624, unk0628, unk062c;
+    unsigned int unk0630, unk0634, unk0638, unk063c, unk0640, unk0644, unk0648, unk064c, unk0650, unk0654, unk0658, unk065c;
+    unsigned int unk0660, unk0664, unk0668, unk066c, unk0670, unk0674, unk0678, unk067c, unk0680, unk0684, unk0688, unk068c;
+    unsigned int unk0690, unk0694, unk0698, unk069c, unk06a0, unk06a4, unk06a8, unk06ac, unk06b0, unk06b4, unk06b8, unk06bc;
+    unsigned int unk06c0, unk06c4, unk06c8, unk06cc, unk06d0, unk06d4, unk06d8, unk06dc, unk06e0, unk06e4, unk06e8, unk06ec;
+    unsigned int unk06f0, unk06f4, unk06f8, unk06fc, unk0700, unk0704, unk0708, unk070c, unk0710, unk0714, unk0718, unk071c;
+    unsigned int unk0720, unk0724, unk0728, unk072c, unk0730, unk0734, unk0738, unk073c, unk0740, unk0744, unk0748, unk074c;
+    unsigned int unk0750, unk0754, unk0758, unk075c, unk0760, unk0764, unk0768, unk076c, unk0770, unk0774, unk0778, unk077c;
+    unsigned int unk0780, unk0784, unk0788, unk078c, unk0790, unk0794, unk0798, unk079c, unk07a0, unk07a4, unk07a8, unk07ac;
+    unsigned int unk07b0, unk07b4, unk07b8, unk07bc, unk07c0, unk07c4, unk07c8, unk07cc, unk07d0, unk07d4, unk07d8, unk07dc;
+    unsigned int unk07e0, unk07e4, unk07e8, unk07ec, unk07f0, unk07f4, unk07f8, unk07fc, unk0800, unk0804, unk0808, unk080c;
+    unsigned int unk0810, unk0814, unk0818, unk081c, unk0820, unk0824, unk0828, unk082c, unk0830, unk0834, unk0838, unk083c;
+    unsigned int unk0840, unk0844, unk0848, unk084c, unk0850, unk0854, unk0858, unk085c, unk0860, unk0864, unk0868, unk086c;
+    unsigned int unk0870, unk0874, unk0878, unk087c, unk0880, unk0884, unk0888, unk088c, unk0890, unk0894, unk0898, unk089c;
+    unsigned int unk08a0, unk08a4, unk08a8, unk08ac, unk08b0, unk08b4, unk08b8, unk08bc, unk08c0, unk08c4, unk08c8, unk08cc;
+    unsigned int unk08d0, unk08d4, unk08d8, unk08dc;
+    ClearColor m_clearColor;          // 08e0
+    ClearColor m_previousClearColor;  // 08f0
+};
+
+// Data block of the renderer; the state sits at 1b60.
+struct RendererData
+{
+    unsigned int unk0000, unk0004, unk0008, unk000c, unk0010, unk0014, unk0018, unk001c, unk0020, unk0024, unk0028, unk002c;
+    unsigned int unk0030, unk0034, unk0038, unk003c, unk0040, unk0044, unk0048, unk004c, unk0050, unk0054, unk0058, unk005c;
+    unsigned int unk0060, unk0064, unk0068, unk006c, unk0070, unk0074, unk0078, unk007c, unk0080, unk0084, unk0088, unk008c;
+    unsigned int unk0090, unk0094, unk0098, unk009c, unk00a0, unk00a4, unk00a8, unk00ac, unk00b0, unk00b4, unk00b8, unk00bc;
+    unsigned int unk00c0, unk00c4, unk00c8, unk00cc, unk00d0, unk00d4, unk00d8, unk00dc, unk00e0, unk00e4, unk00e8, unk00ec;
+    unsigned int unk00f0, unk00f4, unk00f8, unk00fc, unk0100, unk0104, unk0108, unk010c, unk0110, unk0114, unk0118, unk011c;
+    unsigned int unk0120, unk0124, unk0128, unk012c, unk0130, unk0134, unk0138, unk013c, unk0140, unk0144, unk0148, unk014c;
+    unsigned int unk0150, unk0154, unk0158, unk015c, unk0160, unk0164, unk0168, unk016c, unk0170, unk0174, unk0178, unk017c;
+    unsigned int unk0180, unk0184, unk0188, unk018c, unk0190, unk0194, unk0198, unk019c, unk01a0, unk01a4, unk01a8, unk01ac;
+    unsigned int unk01b0, unk01b4, unk01b8, unk01bc, unk01c0, unk01c4, unk01c8, unk01cc, unk01d0, unk01d4, unk01d8, unk01dc;
+    unsigned int unk01e0, unk01e4, unk01e8, unk01ec, unk01f0, unk01f4, unk01f8, unk01fc, unk0200, unk0204, unk0208, unk020c;
+    unsigned int unk0210, unk0214, unk0218, unk021c, unk0220, unk0224, unk0228, unk022c, unk0230, unk0234, unk0238, unk023c;
+    unsigned int unk0240, unk0244, unk0248, unk024c, unk0250, unk0254, unk0258, unk025c, unk0260, unk0264, unk0268, unk026c;
+    unsigned int unk0270, unk0274, unk0278, unk027c, unk0280, unk0284, unk0288, unk028c, unk0290, unk0294, unk0298, unk029c;
+    unsigned int unk02a0, unk02a4, unk02a8, unk02ac, unk02b0, unk02b4, unk02b8, unk02bc, unk02c0, unk02c4, unk02c8, unk02cc;
+    unsigned int unk02d0, unk02d4, unk02d8, unk02dc, unk02e0, unk02e4, unk02e8, unk02ec, unk02f0, unk02f4, unk02f8, unk02fc;
+    unsigned int unk0300, unk0304, unk0308, unk030c, unk0310, unk0314, unk0318, unk031c, unk0320, unk0324, unk0328, unk032c;
+    unsigned int unk0330, unk0334, unk0338, unk033c, unk0340, unk0344, unk0348, unk034c, unk0350, unk0354, unk0358, unk035c;
+    unsigned int unk0360, unk0364, unk0368, unk036c, unk0370, unk0374, unk0378, unk037c, unk0380, unk0384, unk0388, unk038c;
+    unsigned int unk0390, unk0394, unk0398, unk039c, unk03a0, unk03a4, unk03a8, unk03ac, unk03b0, unk03b4, unk03b8, unk03bc;
+    unsigned int unk03c0, unk03c4, unk03c8, unk03cc, unk03d0, unk03d4, unk03d8, unk03dc, unk03e0, unk03e4, unk03e8, unk03ec;
+    unsigned int unk03f0, unk03f4, unk03f8, unk03fc, unk0400, unk0404, unk0408, unk040c, unk0410, unk0414, unk0418, unk041c;
+    unsigned int unk0420, unk0424, unk0428, unk042c, unk0430, unk0434, unk0438, unk043c, unk0440, unk0444, unk0448, unk044c;
+    unsigned int unk0450, unk0454, unk0458, unk045c, unk0460, unk0464, unk0468, unk046c, unk0470, unk0474, unk0478, unk047c;
+    unsigned int unk0480, unk0484, unk0488, unk048c, unk0490, unk0494, unk0498, unk049c, unk04a0, unk04a4, unk04a8, unk04ac;
+    unsigned int unk04b0, unk04b4, unk04b8, unk04bc, unk04c0, unk04c4, unk04c8, unk04cc, unk04d0, unk04d4, unk04d8, unk04dc;
+    unsigned int unk04e0, unk04e4, unk04e8, unk04ec, unk04f0, unk04f4, unk04f8, unk04fc, unk0500, unk0504, unk0508, unk050c;
+    unsigned int unk0510, unk0514, unk0518, unk051c, unk0520, unk0524, unk0528, unk052c, unk0530, unk0534, unk0538, unk053c;
+    unsigned int unk0540, unk0544, unk0548, unk054c, unk0550, unk0554, unk0558, unk055c, unk0560, unk0564, unk0568, unk056c;
+    unsigned int unk0570, unk0574, unk0578, unk057c, unk0580, unk0584, unk0588, unk058c, unk0590, unk0594, unk0598, unk059c;
+    unsigned int unk05a0, unk05a4, unk05a8, unk05ac, unk05b0, unk05b4, unk05b8, unk05bc, unk05c0, unk05c4, unk05c8, unk05cc;
+    unsigned int unk05d0, unk05d4, unk05d8, unk05dc, unk05e0, unk05e4, unk05e8, unk05ec, unk05f0, unk05f4, unk05f8, unk05fc;
+    unsigned int unk0600, unk0604, unk0608, unk060c, unk0610, unk0614, unk0618, unk061c, unk0620, unk0624, unk0628, unk062c;
+    unsigned int unk0630, unk0634, unk0638, unk063c, unk0640, unk0644, unk0648, unk064c, unk0650, unk0654, unk0658, unk065c;
+    unsigned int unk0660, unk0664, unk0668, unk066c, unk0670, unk0674, unk0678, unk067c, unk0680, unk0684, unk0688, unk068c;
+    unsigned int unk0690, unk0694, unk0698, unk069c, unk06a0, unk06a4, unk06a8, unk06ac, unk06b0, unk06b4, unk06b8, unk06bc;
+    unsigned int unk06c0, unk06c4, unk06c8, unk06cc, unk06d0, unk06d4, unk06d8, unk06dc, unk06e0, unk06e4, unk06e8, unk06ec;
+    unsigned int unk06f0, unk06f4, unk06f8, unk06fc, unk0700, unk0704, unk0708, unk070c, unk0710, unk0714, unk0718, unk071c;
+    unsigned int unk0720, unk0724, unk0728, unk072c, unk0730, unk0734, unk0738, unk073c, unk0740, unk0744, unk0748, unk074c;
+    unsigned int unk0750, unk0754, unk0758, unk075c, unk0760, unk0764, unk0768, unk076c, unk0770, unk0774, unk0778, unk077c;
+    unsigned int unk0780, unk0784, unk0788, unk078c, unk0790, unk0794, unk0798, unk079c, unk07a0, unk07a4, unk07a8, unk07ac;
+    unsigned int unk07b0, unk07b4, unk07b8, unk07bc, unk07c0, unk07c4, unk07c8, unk07cc, unk07d0, unk07d4, unk07d8, unk07dc;
+    unsigned int unk07e0, unk07e4, unk07e8, unk07ec, unk07f0, unk07f4, unk07f8, unk07fc, unk0800, unk0804, unk0808, unk080c;
+    unsigned int unk0810, unk0814, unk0818, unk081c, unk0820, unk0824, unk0828, unk082c, unk0830, unk0834, unk0838, unk083c;
+    unsigned int unk0840, unk0844, unk0848, unk084c, unk0850, unk0854, unk0858, unk085c, unk0860, unk0864, unk0868, unk086c;
+    unsigned int unk0870, unk0874, unk0878, unk087c, unk0880, unk0884, unk0888, unk088c, unk0890, unk0894, unk0898, unk089c;
+    unsigned int unk08a0, unk08a4, unk08a8, unk08ac, unk08b0, unk08b4, unk08b8, unk08bc, unk08c0, unk08c4, unk08c8, unk08cc;
+    unsigned int unk08d0, unk08d4, unk08d8, unk08dc, unk08e0, unk08e4, unk08e8, unk08ec, unk08f0, unk08f4, unk08f8, unk08fc;
+    unsigned int unk0900, unk0904, unk0908, unk090c, unk0910, unk0914, unk0918, unk091c, unk0920, unk0924, unk0928, unk092c;
+    unsigned int unk0930, unk0934, unk0938, unk093c, unk0940, unk0944, unk0948, unk094c, unk0950, unk0954, unk0958, unk095c;
+    unsigned int unk0960, unk0964, unk0968, unk096c, unk0970, unk0974, unk0978, unk097c, unk0980, unk0984, unk0988, unk098c;
+    unsigned int unk0990, unk0994, unk0998, unk099c, unk09a0, unk09a4, unk09a8, unk09ac, unk09b0, unk09b4, unk09b8, unk09bc;
+    unsigned int unk09c0, unk09c4, unk09c8, unk09cc, unk09d0, unk09d4, unk09d8, unk09dc, unk09e0, unk09e4, unk09e8, unk09ec;
+    unsigned int unk09f0, unk09f4, unk09f8, unk09fc, unk0a00, unk0a04, unk0a08, unk0a0c, unk0a10, unk0a14, unk0a18, unk0a1c;
+    unsigned int unk0a20, unk0a24, unk0a28, unk0a2c, unk0a30, unk0a34, unk0a38, unk0a3c, unk0a40, unk0a44, unk0a48, unk0a4c;
+    unsigned int unk0a50, unk0a54, unk0a58, unk0a5c, unk0a60, unk0a64, unk0a68, unk0a6c, unk0a70, unk0a74, unk0a78, unk0a7c;
+    unsigned int unk0a80, unk0a84, unk0a88, unk0a8c, unk0a90, unk0a94, unk0a98, unk0a9c, unk0aa0, unk0aa4, unk0aa8, unk0aac;
+    unsigned int unk0ab0, unk0ab4, unk0ab8, unk0abc, unk0ac0, unk0ac4, unk0ac8, unk0acc, unk0ad0, unk0ad4, unk0ad8, unk0adc;
+    unsigned int unk0ae0, unk0ae4, unk0ae8, unk0aec, unk0af0, unk0af4, unk0af8, unk0afc, unk0b00, unk0b04, unk0b08, unk0b0c;
+    unsigned int unk0b10, unk0b14, unk0b18, unk0b1c, unk0b20, unk0b24, unk0b28, unk0b2c, unk0b30, unk0b34, unk0b38, unk0b3c;
+    unsigned int unk0b40, unk0b44, unk0b48, unk0b4c, unk0b50, unk0b54, unk0b58, unk0b5c, unk0b60, unk0b64, unk0b68, unk0b6c;
+    unsigned int unk0b70, unk0b74, unk0b78, unk0b7c, unk0b80, unk0b84, unk0b88, unk0b8c, unk0b90, unk0b94, unk0b98, unk0b9c;
+    unsigned int unk0ba0, unk0ba4, unk0ba8, unk0bac, unk0bb0, unk0bb4, unk0bb8, unk0bbc, unk0bc0, unk0bc4, unk0bc8, unk0bcc;
+    unsigned int unk0bd0, unk0bd4, unk0bd8, unk0bdc, unk0be0, unk0be4, unk0be8, unk0bec, unk0bf0, unk0bf4, unk0bf8, unk0bfc;
+    unsigned int unk0c00, unk0c04, unk0c08, unk0c0c, unk0c10, unk0c14, unk0c18, unk0c1c, unk0c20, unk0c24, unk0c28, unk0c2c;
+    unsigned int unk0c30, unk0c34, unk0c38, unk0c3c, unk0c40, unk0c44, unk0c48, unk0c4c, unk0c50, unk0c54, unk0c58, unk0c5c;
+    unsigned int unk0c60, unk0c64, unk0c68, unk0c6c, unk0c70, unk0c74, unk0c78, unk0c7c, unk0c80, unk0c84, unk0c88, unk0c8c;
+    unsigned int unk0c90, unk0c94, unk0c98, unk0c9c, unk0ca0, unk0ca4, unk0ca8, unk0cac, unk0cb0, unk0cb4, unk0cb8, unk0cbc;
+    unsigned int unk0cc0, unk0cc4, unk0cc8, unk0ccc, unk0cd0, unk0cd4, unk0cd8, unk0cdc, unk0ce0, unk0ce4, unk0ce8, unk0cec;
+    unsigned int unk0cf0, unk0cf4, unk0cf8, unk0cfc, unk0d00, unk0d04, unk0d08, unk0d0c, unk0d10, unk0d14, unk0d18, unk0d1c;
+    unsigned int unk0d20, unk0d24, unk0d28, unk0d2c, unk0d30, unk0d34, unk0d38, unk0d3c, unk0d40, unk0d44, unk0d48, unk0d4c;
+    unsigned int unk0d50, unk0d54, unk0d58, unk0d5c, unk0d60, unk0d64, unk0d68, unk0d6c, unk0d70, unk0d74, unk0d78, unk0d7c;
+    unsigned int unk0d80, unk0d84, unk0d88, unk0d8c, unk0d90, unk0d94, unk0d98, unk0d9c, unk0da0, unk0da4, unk0da8, unk0dac;
+    unsigned int unk0db0, unk0db4, unk0db8, unk0dbc, unk0dc0, unk0dc4, unk0dc8, unk0dcc, unk0dd0, unk0dd4, unk0dd8, unk0ddc;
+    unsigned int unk0de0, unk0de4, unk0de8, unk0dec, unk0df0, unk0df4, unk0df8, unk0dfc, unk0e00, unk0e04, unk0e08, unk0e0c;
+    unsigned int unk0e10, unk0e14, unk0e18, unk0e1c, unk0e20, unk0e24, unk0e28, unk0e2c, unk0e30, unk0e34, unk0e38, unk0e3c;
+    unsigned int unk0e40, unk0e44, unk0e48, unk0e4c, unk0e50, unk0e54, unk0e58, unk0e5c, unk0e60, unk0e64, unk0e68, unk0e6c;
+    unsigned int unk0e70, unk0e74, unk0e78, unk0e7c, unk0e80, unk0e84, unk0e88, unk0e8c, unk0e90, unk0e94, unk0e98, unk0e9c;
+    unsigned int unk0ea0, unk0ea4, unk0ea8, unk0eac, unk0eb0, unk0eb4, unk0eb8, unk0ebc, unk0ec0, unk0ec4, unk0ec8, unk0ecc;
+    unsigned int unk0ed0, unk0ed4, unk0ed8, unk0edc, unk0ee0, unk0ee4, unk0ee8, unk0eec, unk0ef0, unk0ef4, unk0ef8, unk0efc;
+    unsigned int unk0f00, unk0f04, unk0f08, unk0f0c, unk0f10, unk0f14, unk0f18, unk0f1c, unk0f20, unk0f24, unk0f28, unk0f2c;
+    unsigned int unk0f30, unk0f34, unk0f38, unk0f3c, unk0f40, unk0f44, unk0f48, unk0f4c, unk0f50, unk0f54, unk0f58, unk0f5c;
+    unsigned int unk0f60, unk0f64, unk0f68, unk0f6c, unk0f70, unk0f74, unk0f78, unk0f7c, unk0f80, unk0f84, unk0f88, unk0f8c;
+    unsigned int unk0f90, unk0f94, unk0f98, unk0f9c, unk0fa0, unk0fa4, unk0fa8, unk0fac, unk0fb0, unk0fb4, unk0fb8, unk0fbc;
+    unsigned int unk0fc0, unk0fc4, unk0fc8, unk0fcc, unk0fd0, unk0fd4, unk0fd8, unk0fdc, unk0fe0, unk0fe4, unk0fe8, unk0fec;
+    unsigned int unk0ff0, unk0ff4, unk0ff8, unk0ffc, unk1000, unk1004, unk1008, unk100c, unk1010, unk1014, unk1018, unk101c;
+    unsigned int unk1020, unk1024, unk1028, unk102c, unk1030, unk1034, unk1038, unk103c, unk1040, unk1044, unk1048, unk104c;
+    unsigned int unk1050, unk1054, unk1058, unk105c, unk1060, unk1064, unk1068, unk106c, unk1070, unk1074, unk1078, unk107c;
+    unsigned int unk1080, unk1084, unk1088, unk108c, unk1090, unk1094, unk1098, unk109c, unk10a0, unk10a4, unk10a8, unk10ac;
+    unsigned int unk10b0, unk10b4, unk10b8, unk10bc, unk10c0, unk10c4, unk10c8, unk10cc, unk10d0, unk10d4, unk10d8, unk10dc;
+    unsigned int unk10e0, unk10e4, unk10e8, unk10ec, unk10f0, unk10f4, unk10f8, unk10fc, unk1100, unk1104, unk1108, unk110c;
+    unsigned int unk1110, unk1114, unk1118, unk111c, unk1120, unk1124, unk1128, unk112c, unk1130, unk1134, unk1138, unk113c;
+    unsigned int unk1140, unk1144, unk1148, unk114c, unk1150, unk1154, unk1158, unk115c, unk1160, unk1164, unk1168, unk116c;
+    unsigned int unk1170, unk1174, unk1178, unk117c, unk1180, unk1184, unk1188, unk118c, unk1190, unk1194, unk1198, unk119c;
+    unsigned int unk11a0, unk11a4, unk11a8, unk11ac, unk11b0, unk11b4, unk11b8, unk11bc, unk11c0, unk11c4, unk11c8, unk11cc;
+    unsigned int unk11d0, unk11d4, unk11d8, unk11dc, unk11e0, unk11e4, unk11e8, unk11ec, unk11f0, unk11f4, unk11f8, unk11fc;
+    unsigned int unk1200, unk1204, unk1208, unk120c, unk1210, unk1214, unk1218, unk121c, unk1220, unk1224, unk1228, unk122c;
+    unsigned int unk1230, unk1234, unk1238, unk123c, unk1240, unk1244, unk1248, unk124c, unk1250, unk1254, unk1258, unk125c;
+    unsigned int unk1260, unk1264, unk1268, unk126c, unk1270, unk1274, unk1278, unk127c, unk1280, unk1284, unk1288, unk128c;
+    unsigned int unk1290, unk1294, unk1298, unk129c, unk12a0, unk12a4, unk12a8, unk12ac, unk12b0, unk12b4, unk12b8, unk12bc;
+    unsigned int unk12c0, unk12c4, unk12c8, unk12cc, unk12d0, unk12d4, unk12d8, unk12dc, unk12e0, unk12e4, unk12e8, unk12ec;
+    unsigned int unk12f0, unk12f4, unk12f8, unk12fc, unk1300, unk1304, unk1308, unk130c, unk1310, unk1314, unk1318, unk131c;
+    unsigned int unk1320, unk1324, unk1328, unk132c, unk1330, unk1334, unk1338, unk133c, unk1340, unk1344, unk1348, unk134c;
+    unsigned int unk1350, unk1354, unk1358, unk135c, unk1360, unk1364, unk1368, unk136c, unk1370, unk1374, unk1378, unk137c;
+    unsigned int unk1380, unk1384, unk1388, unk138c, unk1390, unk1394, unk1398, unk139c, unk13a0, unk13a4, unk13a8, unk13ac;
+    unsigned int unk13b0, unk13b4, unk13b8, unk13bc, unk13c0, unk13c4, unk13c8, unk13cc, unk13d0, unk13d4, unk13d8, unk13dc;
+    unsigned int unk13e0, unk13e4, unk13e8, unk13ec, unk13f0, unk13f4, unk13f8, unk13fc, unk1400, unk1404, unk1408, unk140c;
+    unsigned int unk1410, unk1414, unk1418, unk141c, unk1420, unk1424, unk1428, unk142c, unk1430, unk1434, unk1438, unk143c;
+    unsigned int unk1440, unk1444, unk1448, unk144c, unk1450, unk1454, unk1458, unk145c, unk1460, unk1464, unk1468, unk146c;
+    unsigned int unk1470, unk1474, unk1478, unk147c, unk1480, unk1484, unk1488, unk148c, unk1490, unk1494, unk1498, unk149c;
+    unsigned int unk14a0, unk14a4, unk14a8, unk14ac, unk14b0, unk14b4, unk14b8, unk14bc, unk14c0, unk14c4, unk14c8, unk14cc;
+    unsigned int unk14d0, unk14d4, unk14d8, unk14dc, unk14e0, unk14e4, unk14e8, unk14ec, unk14f0, unk14f4, unk14f8, unk14fc;
+    unsigned int unk1500, unk1504, unk1508, unk150c, unk1510, unk1514, unk1518, unk151c, unk1520, unk1524, unk1528, unk152c;
+    unsigned int unk1530, unk1534, unk1538, unk153c, unk1540, unk1544, unk1548, unk154c, unk1550, unk1554, unk1558, unk155c;
+    unsigned int unk1560, unk1564, unk1568, unk156c, unk1570, unk1574, unk1578, unk157c, unk1580, unk1584, unk1588, unk158c;
+    unsigned int unk1590, unk1594, unk1598, unk159c, unk15a0, unk15a4, unk15a8, unk15ac, unk15b0, unk15b4, unk15b8, unk15bc;
+    unsigned int unk15c0, unk15c4, unk15c8, unk15cc, unk15d0, unk15d4, unk15d8, unk15dc, unk15e0, unk15e4, unk15e8, unk15ec;
+    unsigned int unk15f0, unk15f4, unk15f8, unk15fc, unk1600, unk1604, unk1608, unk160c, unk1610, unk1614, unk1618, unk161c;
+    unsigned int unk1620, unk1624, unk1628, unk162c, unk1630, unk1634, unk1638, unk163c, unk1640, unk1644, unk1648, unk164c;
+    unsigned int unk1650, unk1654, unk1658, unk165c, unk1660, unk1664, unk1668, unk166c, unk1670, unk1674, unk1678, unk167c;
+    unsigned int unk1680, unk1684, unk1688, unk168c, unk1690, unk1694, unk1698, unk169c, unk16a0, unk16a4, unk16a8, unk16ac;
+    unsigned int unk16b0, unk16b4, unk16b8, unk16bc, unk16c0, unk16c4, unk16c8, unk16cc, unk16d0, unk16d4, unk16d8, unk16dc;
+    unsigned int unk16e0, unk16e4, unk16e8, unk16ec, unk16f0, unk16f4, unk16f8, unk16fc, unk1700, unk1704, unk1708, unk170c;
+    unsigned int unk1710, unk1714, unk1718, unk171c, unk1720, unk1724, unk1728, unk172c, unk1730, unk1734, unk1738, unk173c;
+    unsigned int unk1740, unk1744, unk1748, unk174c, unk1750, unk1754, unk1758, unk175c, unk1760, unk1764, unk1768, unk176c;
+    unsigned int unk1770, unk1774, unk1778, unk177c, unk1780, unk1784, unk1788, unk178c, unk1790, unk1794, unk1798, unk179c;
+    unsigned int unk17a0, unk17a4, unk17a8, unk17ac, unk17b0, unk17b4, unk17b8, unk17bc, unk17c0, unk17c4, unk17c8, unk17cc;
+    unsigned int unk17d0, unk17d4, unk17d8, unk17dc, unk17e0, unk17e4, unk17e8, unk17ec, unk17f0, unk17f4, unk17f8, unk17fc;
+    unsigned int unk1800, unk1804, unk1808, unk180c, unk1810, unk1814, unk1818, unk181c, unk1820, unk1824, unk1828, unk182c;
+    unsigned int unk1830, unk1834, unk1838, unk183c, unk1840, unk1844, unk1848, unk184c, unk1850, unk1854, unk1858, unk185c;
+    unsigned int unk1860, unk1864, unk1868, unk186c, unk1870, unk1874, unk1878, unk187c, unk1880, unk1884, unk1888, unk188c;
+    unsigned int unk1890, unk1894, unk1898, unk189c, unk18a0, unk18a4, unk18a8, unk18ac, unk18b0, unk18b4, unk18b8, unk18bc;
+    unsigned int unk18c0, unk18c4, unk18c8, unk18cc, unk18d0, unk18d4, unk18d8, unk18dc, unk18e0, unk18e4, unk18e8, unk18ec;
+    unsigned int unk18f0, unk18f4, unk18f8, unk18fc, unk1900, unk1904, unk1908, unk190c, unk1910, unk1914, unk1918, unk191c;
+    unsigned int unk1920, unk1924, unk1928, unk192c, unk1930, unk1934, unk1938, unk193c, unk1940, unk1944, unk1948, unk194c;
+    unsigned int unk1950, unk1954, unk1958, unk195c, unk1960, unk1964, unk1968, unk196c, unk1970, unk1974, unk1978, unk197c;
+    unsigned int unk1980, unk1984, unk1988, unk198c, unk1990, unk1994, unk1998, unk199c, unk19a0, unk19a4, unk19a8, unk19ac;
+    unsigned int unk19b0, unk19b4, unk19b8, unk19bc, unk19c0, unk19c4, unk19c8, unk19cc, unk19d0, unk19d4, unk19d8, unk19dc;
+    unsigned int unk19e0, unk19e4, unk19e8, unk19ec, unk19f0, unk19f4, unk19f8, unk19fc, unk1a00, unk1a04, unk1a08, unk1a0c;
+    unsigned int unk1a10, unk1a14, unk1a18, unk1a1c, unk1a20, unk1a24, unk1a28, unk1a2c, unk1a30, unk1a34, unk1a38, unk1a3c;
+    unsigned int unk1a40, unk1a44, unk1a48, unk1a4c, unk1a50, unk1a54, unk1a58, unk1a5c, unk1a60, unk1a64, unk1a68, unk1a6c;
+    unsigned int unk1a70, unk1a74, unk1a78, unk1a7c, unk1a80, unk1a84, unk1a88, unk1a8c, unk1a90, unk1a94, unk1a98, unk1a9c;
+    unsigned int unk1aa0, unk1aa4, unk1aa8, unk1aac, unk1ab0, unk1ab4, unk1ab8, unk1abc, unk1ac0, unk1ac4, unk1ac8, unk1acc;
+    unsigned int unk1ad0, unk1ad4, unk1ad8, unk1adc, unk1ae0, unk1ae4, unk1ae8, unk1aec, unk1af0, unk1af4, unk1af8, unk1afc;
+    unsigned int unk1b00, unk1b04, unk1b08, unk1b0c, unk1b10, unk1b14, unk1b18, unk1b1c, unk1b20, unk1b24, unk1b28, unk1b2c;
+    unsigned int unk1b30, unk1b34, unk1b38, unk1b3c, unk1b40, unk1b44, unk1b48, unk1b4c, unk1b50, unk1b54, unk1b58, unk1b5c;
+    ClearColorState m_state;   // 1b60
+};
+
+class Renderer
+{
+public:
+    bool bSkipNextPresent;                    // 0000
+    unsigned char unk01;
+    unsigned char unk02;
+    unsigned char unk03;
+    unsigned char unk04;
+    unsigned char unk05;
+    unsigned char unk06;
+    unsigned char unk07;
+    void* ResetRenderTargets;                 // 0008
+    RendererData Data;                        // 0010
+
+    void RestorePreviousClearColor();
+};
+}
+
+extern __declspec(thread) BSGraphics::Renderer* BSGraphics_pCurContext;  // renderer bound to this thread
+extern BSGraphics::Renderer* BSGraphics_pDefaultContext;                     // default renderer
+
+// Restores the clear colour saved before the pass.
+// src: PC_PDB_2019 0x141d0b800
+
+void BSGraphics::Renderer::RestorePreviousClearColor()
+{
+    ClearColorState* pState;
+    if (BSGraphics_pCurContext)
+        pState = &BSGraphics_pCurContext->Data.m_state;
+    else
+        pState = &BSGraphics_pDefaultContext->Data.m_state;
+
+    pState->m_clearColor = pState->m_previousClearColor;
+}
+}   // namespace ns_BSGraphics_Renderer_RestorePreviousClearColor
+
+// @f4 0x141d0b870
+namespace ns_BSGraphics_Renderer_SetClearStencil {
+extern __declspec(thread) uint64_t BSGraphics_pCurContext;
+extern uint64_t BSGraphics_pDefaultContext;
+
+void BSGraphics_Renderer_SetClearStencil(uint64_t arg1, uint64_t arg2)
+{
+    const uint64_t value251 = BSGraphics_pCurContext;
+    if (!(value251 == 0)) {
+        *reinterpret_cast<uint8_t*>(value251 + 0x2470) = static_cast<uint8_t>(arg2);
+    } else {
+        const uint64_t value411 = BSGraphics_pDefaultContext;
+        *reinterpret_cast<uint8_t*>(value411 + 0x2470) = static_cast<uint8_t>(arg2);
+    }
+}
+}   // namespace ns_BSGraphics_Renderer_SetClearStencil
+
+// @f4 0x141d0b8b0
+namespace ns_BSGraphics_Renderer_ClearColor {
+struct __declspec(align(16)) NiPoint3A { float x, y, z; };
+
+class BSD3DResourceCreator;
+
+namespace BSGraphics
+{
+    struct ViewData
+    {
+        struct { float left, right, top, bottom; } viewPort;
+        struct { float minDepth, maxDepth; } viewDepthRange;
+        __m128 viewUp, viewRight, viewDir;
+        __m128 viewMat[4], projMat[4], viewProjMat[4], viewProjUnjittered[4];
+        __m128 currentViewProjUnjittered[4], previousViewProjUnjittered[4], inv1stPersonProjMat[4];
+    };
+    class DomainShader;
+    class HullShader;
+    class PixelShader;
+    class VertexShader;
+    enum AlphaBlendAlphaToCoverage : int;
+    enum AlphaBlendMode : int;
+    enum AlphaBlendWriteMode : int;
+    enum DepthStencilDepthMode : int;
+    enum DepthStencilExtraMode : int;
+    enum DepthStencilStencilMode : int;
+    enum RasterStateCullMode : int;
+    enum RasterStateDepthBiasMode : int;
+    enum RasterStateFillMode : int;
+    enum RasterStateScissorMode : int;
+    enum SetRenderTargetMode : int;
+    enum TextureAddressMode : int;
+    enum TextureFilterMode : int;
+    struct __declspec(align(16)) RendererShadowState
+    {
+        int uiDirty;
+        int uiVSTextureDirty;
+        int uiVSTextureStateDirty;
+        int uiDSTextureDirty;
+        int uiDSTextureStateDirty;
+        int uiPSTextureDirty;
+        int uiPSTextureStateDirty;
+        int uiCSTextureDirty;
+        int uiCSTextureStateDirty;
+        int uiCSUAVDirty;
+        bool bReadOnlyDepth;
+        bool bReadOnlyStencil;
+        bool UsesVertexIndexBuffer;
+        int iRenderTargets[8];
+        int iDepthStencil;
+        int iDepthStencilSlice;
+        int iCubeMapRenderTarget;
+        int iCubeMapRenderTargetView;
+        SetRenderTargetMode eSetRenderTargetMode[8];
+        SetRenderTargetMode eSetDepthStencilMode;
+        SetRenderTargetMode eSetCubeMapRenderTargetMode;
+        int CurrentRenderTargetIndex;
+        int CurrentDepthStencilTargetIndex;
+        int CurrentCubeMapRenderTargetIndex;
+        D3D11_VIEWPORT ViewPort;
+        DepthStencilDepthMode eDepthStencilDepthMode;
+        DepthStencilStencilMode eDepthStencilStencilMode;
+        DepthStencilExtraMode eDepthStencilExMode;
+        unsigned int uiStencilRef;
+        RasterStateFillMode eRasterStateFillMode;
+        RasterStateCullMode eRasterStateCullMode;
+        RasterStateDepthBiasMode eRasterStateDepthBiasMode;
+        RasterStateScissorMode eRasterStateScissorMode;
+        AlphaBlendMode eAlphaBlendMode;
+        AlphaBlendAlphaToCoverage eAlphaBlendAlphaToCoverage;
+        AlphaBlendWriteMode eAlphaBlendWriteMode;
+        bool bAlphaTestEnabled;
+        float fAlphaTestRef;
+        TextureAddressMode eVSTextureAddressMode[16];
+        TextureFilterMode eVSTextureFilterMode[16];
+        ID3D11ShaderResourceView* pVSTexture[16];
+        unsigned int uiVSTextureMinLodMode[16];
+        TextureAddressMode eDSTextureAddressMode[16];
+        TextureFilterMode eDSTextureFilterMode[16];
+        ID3D11ShaderResourceView* pDSTexture[16];
+        unsigned int uiDSTextureMinLodMode[16];
+        TextureAddressMode ePSTextureAddressMode[16];
+        TextureFilterMode ePSTextureFilterMode[16];
+        ID3D11ShaderResourceView* pPSTexture[16];
+        unsigned int uiPSTextureMinLodMode[16];
+        TextureAddressMode eCSTextureAddressMode[16];
+        TextureFilterMode eCSTextureFilterMode[16];
+        ID3D11ShaderResourceView* pCSTexture[16];
+        unsigned int uiCSTextureMinLodMode[16];
+        ID3D11UnorderedAccessView* pCSUAV[8];
+        ID3D11Buffer* pVertexConstantBuffer[3];
+        ID3D11Buffer* pPixelConstantBuffer[3];
+        ID3D11Buffer* pDomainConstantBuffer[3];
+        ID3D11Buffer* pHullConstantBuffer[3];
+        unsigned __int64 uiVertexDesc;
+        VertexShader* pCurrentVertexShader;
+        DomainShader* pCurrentDomainShader;
+        HullShader* pCurrentHullShader;
+        PixelShader* pCurrentPixelShader;
+        D3D_PRIMITIVE_TOPOLOGY eTopology;
+        NiPoint3A PosAdjust;
+        NiPoint3A PreviousPosAdjust;
+        ViewData CameraData;
+        float ClearColor[4];
+        float PreviousClearColor[4];
+        unsigned char ClearStencil;
+    };
+
+    struct ConstantGroup
+    {
+        ID3D11Buffer* buffer;
+        float* data;
+        bool dataIsCPUWorkBuffer;
+    };
+
+    template<unsigned int Techniques, unsigned int Materials, unsigned int Geometries>
+    struct StageBuffers
+    {
+        ID3D11Buffer* technique[Techniques];
+        ID3D11Buffer* material[Materials];
+        ID3D11Buffer* geometry[Geometries];
+    };
+
+    class Context
+    {
+    public:
+        ID3D11DeviceContext* deferredContext;
+        ID3D11Buffer* shaderConstantBuffer[541];
+        StageBuffers<20, 10, 28> vertexBuffers;
+        StageBuffers<20, 10, 20> hullBuffers, domainBuffers;
+        StageBuffers<36, 20, 40> pixelBuffers;
+        StageBuffers<20, 20, 34> computeBuffers;
+        ID3D11Buffer* alphaTestConstantBuffer;
+        ID3D11Buffer* perFrameConstantBuffer;
+        ID3D11Buffer* computeConstantBuffer;
+        ID3D11Buffer* instanceTransformConstantBuffer;
+        ConstantGroup miscConstantGroup;
+        RendererShadowState shadowState;
+    };
+
+
+    class RenderTargetManager
+    {
+    public:
+        int QCurrentPlatformRenderTarget() const;
+    };
+
+    struct RenderTarget
+    {
+        ID3D11Texture2D* texture;
+        ID3D11Texture2D* copyTexture;
+        ID3D11RenderTargetView* rtView;
+        ID3D11ShaderResourceView* srView;
+        ID3D11ShaderResourceView* copySRView;
+        ID3D11UnorderedAccessView* uaView;
+    };
+
+    struct RendererWindow
+    {
+        HWND window;
+        int x, y, width, height;
+        IDXGISwapChain* swapChain;
+        RenderTarget swapChainRenderTarget;
+    };
+
+    struct DepthStencilTarget
+    {
+        ID3D11Texture2D* texture;
+        ID3D11DepthStencilView* dsView[4];
+        ID3D11DepthStencilView* dsViewReadOnlyDepth[4];
+        ID3D11DepthStencilView* dsViewReadOnlyStencil[4];
+        ID3D11DepthStencilView* dsViewReadOnlyDepthStencil[4];
+        ID3D11ShaderResourceView* srViewDepth;
+        ID3D11ShaderResourceView* srViewStencil;
+    };
+
+
+    struct RendererData
+    {
+        RendererShadowState* shadowState;
+        BSD3DResourceCreator* resourceCreator;
+        unsigned int adapter;
+        DXGI_RATIONAL desiredRefreshRate, actualRefreshRate;
+        DXGI_MODE_SCALING scaleMode;
+        DXGI_MODE_SCANLINE_ORDER scanlineMode;
+        int fullScreen;
+        bool appFullScreen, borderlessWindow, vsync, initialized, requestWindowSizeChange;
+        unsigned int newWidth, newHeight, presentInterval;
+        ID3D11Device* device;
+        ID3D11DeviceContext* context;
+        RendererWindow renderWindow[32];
+        RenderTarget renderTargets[101];
+        DepthStencilTarget depthStencilTargets[13];
+    };
+
+
+    class Renderer
+    {
+    public:
+        void ClearColor();
+        bool bSkipNextPresent;
+        void (*ResetRenderTargets)();
+        RendererData Data;
+    };
+}
+
+extern BSGraphics::RenderTargetManager BSGraphics_gRenderTargetManager;
+extern __declspec(thread) BSGraphics::Context* BSGraphics_pCurContext;
+extern BSGraphics::Context* BSGraphics_pDefaultContext;
+extern __declspec(thread) ID3D11DeviceContext* BSGraphics_pContext;
+
+// src: PC_PDB_2019 0x141d0b8b0
+void BSGraphics::Renderer::ClearColor()
+{
+    RendererShadowState& state = BSGraphics_pCurContext ? BSGraphics_pCurContext->shadowState : BSGraphics_pDefaultContext->shadowState;
+    BSGraphics_pContext->ClearRenderTargetView(
+        Data.renderTargets[BSGraphics_gRenderTargetManager.QCurrentPlatformRenderTarget()].rtView, state.ClearColor);
+}
+}   // namespace ns_BSGraphics_Renderer_ClearColor
+
+// @f4 0x141d0b970
+namespace ns_BSGraphics_Renderer_ClearDepthStencil {
+struct __declspec(align(16)) NiPoint3A { float x, y, z; };
+
+class BSD3DResourceCreator;
+
+namespace BSGraphics
+{
+    struct ViewData
+    {
+        struct { float left, right, top, bottom; } viewPort;
+        struct { float minDepth, maxDepth; } viewDepthRange;
+        __m128 viewUp, viewRight, viewDir;
+        __m128 viewMat[4], projMat[4], viewProjMat[4], viewProjUnjittered[4];
+        __m128 currentViewProjUnjittered[4], previousViewProjUnjittered[4], inv1stPersonProjMat[4];
+    };
+    class DomainShader;
+    class HullShader;
+    class PixelShader;
+    class VertexShader;
+    enum AlphaBlendAlphaToCoverage : int;
+    enum AlphaBlendMode : int;
+    enum AlphaBlendWriteMode : int;
+    enum DepthStencilDepthMode : int;
+    enum DepthStencilExtraMode : int;
+    enum DepthStencilStencilMode : int;
+    enum RasterStateCullMode : int;
+    enum RasterStateDepthBiasMode : int;
+    enum RasterStateFillMode : int;
+    enum RasterStateScissorMode : int;
+    enum SetRenderTargetMode : int;
+    enum TextureAddressMode : int;
+    enum TextureFilterMode : int;
+    struct __declspec(align(16)) RendererShadowState
+    {
+        int uiDirty;
+        int uiVSTextureDirty;
+        int uiVSTextureStateDirty;
+        int uiDSTextureDirty;
+        int uiDSTextureStateDirty;
+        int uiPSTextureDirty;
+        int uiPSTextureStateDirty;
+        int uiCSTextureDirty;
+        int uiCSTextureStateDirty;
+        int uiCSUAVDirty;
+        bool bReadOnlyDepth;
+        bool bReadOnlyStencil;
+        bool UsesVertexIndexBuffer;
+        int iRenderTargets[8];
+        int iDepthStencil;
+        int iDepthStencilSlice;
+        int iCubeMapRenderTarget;
+        int iCubeMapRenderTargetView;
+        SetRenderTargetMode eSetRenderTargetMode[8];
+        SetRenderTargetMode eSetDepthStencilMode;
+        SetRenderTargetMode eSetCubeMapRenderTargetMode;
+        int CurrentRenderTargetIndex;
+        int CurrentDepthStencilTargetIndex;
+        int CurrentCubeMapRenderTargetIndex;
+        D3D11_VIEWPORT ViewPort;
+        DepthStencilDepthMode eDepthStencilDepthMode;
+        DepthStencilStencilMode eDepthStencilStencilMode;
+        DepthStencilExtraMode eDepthStencilExMode;
+        unsigned int uiStencilRef;
+        RasterStateFillMode eRasterStateFillMode;
+        RasterStateCullMode eRasterStateCullMode;
+        RasterStateDepthBiasMode eRasterStateDepthBiasMode;
+        RasterStateScissorMode eRasterStateScissorMode;
+        AlphaBlendMode eAlphaBlendMode;
+        AlphaBlendAlphaToCoverage eAlphaBlendAlphaToCoverage;
+        AlphaBlendWriteMode eAlphaBlendWriteMode;
+        bool bAlphaTestEnabled;
+        float fAlphaTestRef;
+        TextureAddressMode eVSTextureAddressMode[16];
+        TextureFilterMode eVSTextureFilterMode[16];
+        ID3D11ShaderResourceView* pVSTexture[16];
+        unsigned int uiVSTextureMinLodMode[16];
+        TextureAddressMode eDSTextureAddressMode[16];
+        TextureFilterMode eDSTextureFilterMode[16];
+        ID3D11ShaderResourceView* pDSTexture[16];
+        unsigned int uiDSTextureMinLodMode[16];
+        TextureAddressMode ePSTextureAddressMode[16];
+        TextureFilterMode ePSTextureFilterMode[16];
+        ID3D11ShaderResourceView* pPSTexture[16];
+        unsigned int uiPSTextureMinLodMode[16];
+        TextureAddressMode eCSTextureAddressMode[16];
+        TextureFilterMode eCSTextureFilterMode[16];
+        ID3D11ShaderResourceView* pCSTexture[16];
+        unsigned int uiCSTextureMinLodMode[16];
+        ID3D11UnorderedAccessView* pCSUAV[8];
+        ID3D11Buffer* pVertexConstantBuffer[3];
+        ID3D11Buffer* pPixelConstantBuffer[3];
+        ID3D11Buffer* pDomainConstantBuffer[3];
+        ID3D11Buffer* pHullConstantBuffer[3];
+        unsigned __int64 uiVertexDesc;
+        VertexShader* pCurrentVertexShader;
+        DomainShader* pCurrentDomainShader;
+        HullShader* pCurrentHullShader;
+        PixelShader* pCurrentPixelShader;
+        D3D_PRIMITIVE_TOPOLOGY eTopology;
+        NiPoint3A PosAdjust;
+        NiPoint3A PreviousPosAdjust;
+        ViewData CameraData;
+        float ClearColor[4];
+        float PreviousClearColor[4];
+        unsigned char ClearStencil;
+    };
+
+    struct ConstantGroup
+    {
+        ID3D11Buffer* buffer;
+        float* data;
+        bool dataIsCPUWorkBuffer;
+    };
+
+    template<unsigned int Techniques, unsigned int Materials, unsigned int Geometries>
+    struct StageBuffers
+    {
+        ID3D11Buffer* technique[Techniques];
+        ID3D11Buffer* material[Materials];
+        ID3D11Buffer* geometry[Geometries];
+    };
+
+    class Context
+    {
+    public:
+        ID3D11DeviceContext* deferredContext;
+        ID3D11Buffer* shaderConstantBuffer[541];
+        StageBuffers<20, 10, 28> vertexBuffers;
+        StageBuffers<20, 10, 20> hullBuffers, domainBuffers;
+        StageBuffers<36, 20, 40> pixelBuffers;
+        StageBuffers<20, 20, 34> computeBuffers;
+        ID3D11Buffer* alphaTestConstantBuffer;
+        ID3D11Buffer* perFrameConstantBuffer;
+        ID3D11Buffer* computeConstantBuffer;
+        ID3D11Buffer* instanceTransformConstantBuffer;
+        ConstantGroup miscConstantGroup;
+        RendererShadowState shadowState;
+    };
+
+
+    class RenderTargetManager
+    {
+    public:
+        int QCurrentPlatformDepthStencilTarget() const;
+    };
+
+    struct RenderTarget
+    {
+        ID3D11Texture2D* texture;
+        ID3D11Texture2D* copyTexture;
+        ID3D11RenderTargetView* rtView;
+        ID3D11ShaderResourceView* srView;
+        ID3D11ShaderResourceView* copySRView;
+        ID3D11UnorderedAccessView* uaView;
+    };
+
+    struct RendererWindow
+    {
+        HWND window;
+        int x, y, width, height;
+        IDXGISwapChain* swapChain;
+        RenderTarget swapChainRenderTarget;
+    };
+
+    struct DepthStencilTarget
+    {
+        ID3D11Texture2D* texture;
+        ID3D11DepthStencilView* dsView[4];
+        ID3D11DepthStencilView* dsViewReadOnlyDepth[4];
+        ID3D11DepthStencilView* dsViewReadOnlyStencil[4];
+        ID3D11DepthStencilView* dsViewReadOnlyDepthStencil[4];
+        ID3D11ShaderResourceView* srViewDepth;
+        ID3D11ShaderResourceView* srViewStencil;
+    };
+
+
+    struct RendererData
+    {
+        RendererShadowState* shadowState;
+        BSD3DResourceCreator* resourceCreator;
+        unsigned int adapter;
+        DXGI_RATIONAL desiredRefreshRate, actualRefreshRate;
+        DXGI_MODE_SCALING scaleMode;
+        DXGI_MODE_SCANLINE_ORDER scanlineMode;
+        int fullScreen;
+        bool appFullScreen, borderlessWindow, vsync, initialized, requestWindowSizeChange;
+        unsigned int newWidth, newHeight, presentInterval;
+        ID3D11Device* device;
+        ID3D11DeviceContext* context;
+        RendererWindow renderWindow[32];
+        RenderTarget renderTargets[101];
+        DepthStencilTarget depthStencilTargets[13];
+    };
+
+    enum ClearDepthStencilTarget : int;
+    class Renderer
+    {
+    public:
+        void ClearDepthStencil(ClearDepthStencilTarget aeClearFlags);
+        bool bSkipNextPresent;
+        void (*ResetRenderTargets)();
+        RendererData Data;
+    };
+}
+
+extern BSGraphics::RenderTargetManager BSGraphics_gRenderTargetManager;
+extern __declspec(thread) BSGraphics::Context* BSGraphics_pCurContext;
+extern BSGraphics::Context* BSGraphics_pDefaultContext;
+extern __declspec(thread) ID3D11DeviceContext* BSGraphics_pContext;
+
+// src: PC_PDB_2019 0x141d0b970
+void BSGraphics::Renderer::ClearDepthStencil(ClearDepthStencilTarget aeClearFlags)
+{
+    RendererShadowState& state = BSGraphics_pCurContext ? BSGraphics_pCurContext->shadowState : BSGraphics_pDefaultContext->shadowState;
+    state.bReadOnlyDepth = false;
+    BSGraphics_pContext->ClearDepthStencilView(
+        Data.depthStencilTargets[BSGraphics_gRenderTargetManager.QCurrentPlatformDepthStencilTarget()].dsView[state.iDepthStencilSlice],
+        aeClearFlags, 1.0f, state.ClearStencil);
+}
+}   // namespace ns_BSGraphics_Renderer_ClearDepthStencil
+
+// @f4 0x141d0ba30
+namespace ns_BSGraphics_Renderer_CreateTriShape_NiStream {
+class NiBinaryStream
+{
+public:
+    class BufferInfo;
+    virtual ~NiBinaryStream();
+    virtual operator bool() const = 0;
+    virtual void Seek(ptrdiff_t) = 0;
+    virtual size_t GetPosition() const = 0;
+    virtual void GetBufferInfo(BufferInfo&) = 0;
+    virtual size_t DoRead(void*, size_t) = 0;
+    size_t absoluteCurrentPos;
+    void Read(void* dest, size_t bytes) { absoluteCurrentPos += DoRead(dest, bytes); }
+};
+
+class NiStream
+{
+public:
+    virtual ~NiStream();
+    struct {
+        unsigned int version;
+        char author[64], processScript[64], exportScript[64], maxFilePath[260];
+    } m_BSStreamHeader;
+    unsigned char m_kGroups[48];
+    unsigned int m_uiNifFileVersion, m_uiNifFileUserDefinedVersion;
+    char m_acFileName[260];
+    bool m_bSaveLittleEndian, m_bSourceIsLittleEndian;
+    void* m_pkSearchPath;
+    unsigned char m_kObjects[32], m_kObjectSizes[32], m_kTopObjects[32], m_kFixedStrings[32];
+    NiBinaryStream* m_pkIstr;
+};
+
+class ScrapHeap
+{
+public:
+    void* Allocate(size_t, size_t);
+    void Deallocate(void*);
+};
+extern char MemoryManager_Instance_cbuffer;
+extern unsigned int MemoryManager_Instance_uiinitFence;
+
+class MemoryManager
+{
+protected:
+    static void UpdateInitState(char*, unsigned int*);
+public:
+    class AutoScrapBuffer
+    {
+    public:
+        AutoScrapBuffer(size_t, size_t);
+        ~AutoScrapBuffer();
+        void* data;
+    };
+    ScrapHeap* GetThreadScrapHeap();
+    void* Allocate(size_t, unsigned int, bool);
+    static MemoryManager* Get()
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        return reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer);
+    }
+};
+class BSNonReentrantSpinLock;
+
+namespace BSSmallBlockAllocatorUtil
+{
+    template <int Size, class Allocator, class Lock>
+    class TLockingUserPool
+    {
+    public:
+        void* Allocate();
+    };
+}
+
+namespace BSGraphics
+{
+    struct ResourceCacheAllocator;
+    class Buffer;
+    class IndexBuffer;
+    class VertexBuffer;
+}
+
+class BSD3DResourceCreator
+{
+public:
+    struct BufferCreationRequest
+    {
+        void* unk00;
+        unsigned int bufferType;
+        unsigned int byteSize;
+        unsigned char creationFlags;
+    };
+
+    BSGraphics::Buffer* AddBufferToCreate(const BufferCreationRequest&, const void*);
+};
+
+extern BSSmallBlockAllocatorUtil::TLockingUserPool<32, BSGraphics::ResourceCacheAllocator,
+                                                   BSNonReentrantSpinLock>* BSGraphics_TriShapeCache_pAlloc;
+extern __declspec(thread) unsigned char BSD3DResourceCreator_bCreateBypassHeap;
+
+namespace BSGraphics
+{
+    class TriShape
+    {
+    public:
+        TriShape() : uiVertexDesc(0), pVB(0), pIB(0), uiRefCount(0) {}
+
+        unsigned __int64 uiVertexDesc;
+        VertexBuffer* pVB;
+        IndexBuffer* pIB;
+        unsigned int uiRefCount;
+    };
+
+    struct RendererData
+    {
+        void* unk00;
+        BSD3DResourceCreator* resourceCreator;
+    };
+
+    class Renderer
+    {
+    public:
+        VertexBuffer* CreateVertexBuffer(unsigned int&, void*, unsigned int, unsigned __int64);
+        TriShape* CreateTriShape(NiStream&, unsigned __int64, unsigned int, unsigned int, char*&);
+
+        bool bSkipNextPresent;
+        void (*ResetRenderTargets)();
+        RendererData Data;
+    };
+}
+
+// src: PC_PDB_2019 0x141d0ba30
+BSGraphics::TriShape* BSGraphics::Renderer::CreateTriShape(NiStream& kStream, unsigned __int64 auiVertexDesc,
+                                                          unsigned int auiVertexCount, unsigned int auiIndexCount,
+                                                          char*& apDynData)
+{
+    const unsigned int stride = static_cast<unsigned int>((auiVertexDesc << 2) & 0x3C);
+    const unsigned int vertexBytes = stride * auiVertexCount;
+    unsigned int uidatasize = vertexBytes;
+    const unsigned int indexBytes = auiIndexCount * 2;
+    ScrapHeap* heap = MemoryManager::Get()->GetThreadScrapHeap();
+    void* vertexData = heap->Allocate(vertexBytes * 2, 8);
+    MemoryManager::AutoScrapBuffer ibbuf(indexBytes * 2, 8);
+    kStream.m_pkIstr->Read(vertexData, vertexBytes);
+    kStream.m_pkIstr->Read(ibbuf.data, indexBytes);
+    TriShape* shape = new (BSGraphics_TriShapeCache_pAlloc->Allocate()) TriShape;
+    shape->pVB = CreateVertexBuffer(uidatasize, vertexData, stride, auiVertexDesc);
+
+    if (uidatasize && !apDynData) {
+        const size_t bytes = uidatasize;
+        char* copy = static_cast<char*>(MemoryManager::Get()->Allocate(bytes, 0, false));
+        memcpy_s(copy, bytes, vertexData, bytes);
+        apDynData = copy;
+    }
+    MemoryManager::Get()->GetThreadScrapHeap()->Deallocate(vertexData);
+
+    BSD3DResourceCreator::BufferCreationRequest request;
+    request.bufferType = 1;
+    request.byteSize = indexBytes;
+    request.creationFlags = BSD3DResourceCreator_bCreateBypassHeap;
+    shape->pIB = reinterpret_cast<IndexBuffer*>(Data.resourceCreator->AddBufferToCreate(request, ibbuf.data));
+    shape->uiVertexDesc = auiVertexDesc;
+    shape->uiRefCount = 1;
+    return shape;
+}
+}   // namespace ns_BSGraphics_Renderer_CreateTriShape_NiStream
+
+// @f4 0x141d0bc70
+namespace ns_BSGraphics_Renderer_CreateTriShape_uint_ushort {
+class BSNonReentrantSpinLock;
+
+namespace BSSmallBlockAllocatorUtil
+{
+    template <int Size, class Allocator, class Lock>
+    class TLockingUserPool
+    {
+    public:
+        void* Allocate();
+    };
+}
+
+namespace BSGraphics
+{
+    struct ResourceCacheAllocator;
+    class Buffer;
+    class IndexBuffer;
+    class VertexBuffer;
+}
+
+class BSD3DResourceCreator
+{
+public:
+    struct BufferCreationRequest
+    {
+        void* unk00;
+        unsigned int bufferType;
+        unsigned int byteSize;
+        unsigned char creationFlags;
+    };
+
+    BSGraphics::Buffer* AddBufferToCreate(const BufferCreationRequest&, const void*);
+};
+
+extern BSSmallBlockAllocatorUtil::TLockingUserPool<32, BSGraphics::ResourceCacheAllocator,
+                                                   BSNonReentrantSpinLock>* BSGraphics_TriShapeCache_pAlloc;
+extern __declspec(thread) unsigned char BSD3DResourceCreator_bCreateBypassHeap;
+
+namespace BSGraphics
+{
+    class TriShape
+    {
+    public:
+        TriShape() : uiVertexDesc(0), pVB(0), pIB(0), uiRefCount(0) {}
+
+        unsigned __int64 uiVertexDesc;
+        VertexBuffer* pVB;
+        IndexBuffer* pIB;
+        unsigned int uiRefCount;
+    };
+
+    struct RendererData
+    {
+        void* unk00;
+        BSD3DResourceCreator* resourceCreator;
+    };
+
+    class Renderer
+    {
+    public:
+        VertexBuffer* CreateVertexBuffer(unsigned int&, void*, unsigned int, unsigned __int64);
+        TriShape* CreateTriShape(unsigned int&, void*, unsigned __int64, unsigned short*, unsigned int);
+
+        bool bSkipNextPresent;
+        void (*ResetRenderTargets)();
+        RendererData Data;
+    };
+}
+
+// src: PC_PDB_2019 0x141d0bc70
+BSGraphics::TriShape* BSGraphics::Renderer::CreateTriShape(unsigned int& arDataSize, void* apVertexData,
+                                                          unsigned __int64 auiVertexDesc,
+                                                          unsigned short* apIndices, unsigned int auiIndexCount)
+{
+    const unsigned int stride = static_cast<unsigned int>((auiVertexDesc << 2) & 0x3C);
+    TriShape* shape = new (BSGraphics_TriShapeCache_pAlloc->Allocate()) TriShape;
+    shape->pVB = CreateVertexBuffer(arDataSize, apVertexData, stride, auiVertexDesc);
+
+    BSD3DResourceCreator::BufferCreationRequest request;
+    request.bufferType = 1;
+    request.byteSize = auiIndexCount * sizeof(*apIndices);
+    request.creationFlags = BSD3DResourceCreator_bCreateBypassHeap;
+    shape->pIB = reinterpret_cast<IndexBuffer*>(Data.resourceCreator->AddBufferToCreate(request, apIndices));
+    shape->uiVertexDesc = auiVertexDesc;
+    shape->uiRefCount = 1;
+    return shape;
+}
+}   // namespace ns_BSGraphics_Renderer_CreateTriShape_uint_ushort
+
+// @f4 0x141d0bd60
+namespace ns_BSGraphics_Renderer_CreateTriShape_uint_IndexBuffer {
+class BSNonReentrantSpinLock;
+
+namespace BSSmallBlockAllocatorUtil
+{
+    template <int Size, class Allocator, class Lock>
+    class TLockingUserPool
+    {
+    public:
+        void* Allocate();
+    };
+}
+
+namespace BSGraphics
+{
+    struct ResourceCacheAllocator;
+
+    class Buffer
+    {
+    public:
+        void AddRef()
+        {
+            _InterlockedIncrement(reinterpret_cast<long*>(reinterpret_cast<char*>(this) + 0x38));
+        }
+    };
+    class IndexBuffer : public Buffer {};
+    class VertexBuffer;
+}
+
+extern BSSmallBlockAllocatorUtil::TLockingUserPool<32, BSGraphics::ResourceCacheAllocator,
+                                                   BSNonReentrantSpinLock>* BSGraphics_TriShapeCache_pAlloc;
+
+namespace BSGraphics
+{
+    class TriShape
+    {
+    public:
+        TriShape() : uiVertexDesc(0), pVB(0), pIB(0), uiRefCount(0) {}
+
+        unsigned __int64 uiVertexDesc;
+        VertexBuffer* pVB;
+        IndexBuffer* pIB;
+        unsigned int uiRefCount;
+    };
+
+    class Renderer
+    {
+    public:
+        VertexBuffer* CreateVertexBuffer(unsigned int&, void*, unsigned int, unsigned __int64);
+        TriShape* CreateTriShape(unsigned int&, void*, unsigned __int64, IndexBuffer*);
+
+    };
+}
+
+// src: PC_PDB_2019 0x141d0bd60
+BSGraphics::TriShape* BSGraphics::Renderer::CreateTriShape(unsigned int& arDataSize, void* apData,
+                                                          unsigned __int64 auiVertexDesc,
+                                                          IndexBuffer* apIndexBuffer)
+{
+    const unsigned int stride = static_cast<unsigned int>((auiVertexDesc << 2) & 0x3C);
+    TriShape* shape = new (BSGraphics_TriShapeCache_pAlloc->Allocate()) TriShape;
+    shape->pVB = CreateVertexBuffer(arDataSize, apData, stride, auiVertexDesc);
+
+    apIndexBuffer->AddRef();
+    shape->pIB = apIndexBuffer;
+    shape->uiVertexDesc = auiVertexDesc;
+    shape->uiRefCount = 1;
+    return shape;
+}
+}   // namespace ns_BSGraphics_Renderer_CreateTriShape_uint_IndexBuffer
+
+// @f4 0x141d0be10
+namespace ns_BSGraphics_Renderer_CreateTriShape_VertexBuffer_ushort {
+struct ID3D11Buffer;
+struct ID3D11ShaderResourceView;
+struct ID3D11UnorderedAccessView;
+class BSEventFlag;
+
+class BSNonReentrantSpinLock;
+
+namespace BSSmallBlockAllocatorUtil
+{
+    template <int Size, class Allocator, class Lock>
+    class TLockingUserPool
+    {
+    public:
+        void* Allocate();
+    };
+}
+
+namespace BSGraphics
+{
+    struct ResourceCacheAllocator;
+    class Buffer
+    {
+    public:
+        ID3D11Buffer* pBuffer;
+        void* pData;
+        Buffer* pNext;
+        ID3D11ShaderResourceView* pShaderResource;
+        ID3D11UnorderedAccessView* pUnorderedAccess;
+        BSEventFlag* pRequestEventToWait;
+        unsigned int uiMaxDataSize, uiDataSize, uiRefCount;
+    };
+    class IndexBuffer;
+    class VertexBuffer : public Buffer {};
+}
+
+class BSD3DResourceCreator
+{
+public:
+    struct BufferCreationRequest
+    {
+        void* unk00;
+        unsigned int bufferType;
+        unsigned int byteSize;
+        unsigned char creationFlags;
+    };
+
+    BSGraphics::Buffer* AddBufferToCreate(const BufferCreationRequest&, const void*);
+};
+
+extern BSSmallBlockAllocatorUtil::TLockingUserPool<32, BSGraphics::ResourceCacheAllocator,
+                                                   BSNonReentrantSpinLock>* BSGraphics_TriShapeCache_pAlloc;
+extern __declspec(thread) unsigned char BSD3DResourceCreator_bCreateBypassHeap;
+
+namespace BSGraphics
+{
+    class TriShape
+    {
+    public:
+        TriShape() : uiVertexDesc(0), pVB(0), pIB(0), uiRefCount(0) {}
+
+        unsigned __int64 uiVertexDesc;
+        VertexBuffer* pVB;
+        IndexBuffer* pIB;
+        unsigned int uiRefCount;
+    };
+
+    struct RendererData
+    {
+        void* unk00;
+        BSD3DResourceCreator* resourceCreator;
+    };
+
+    class Renderer
+    {
+    public:
+
+        TriShape* CreateTriShape(VertexBuffer*, unsigned __int64, unsigned short*, unsigned int);
+
+        IndexBuffer* CreateIndexBuffer(unsigned int auiIndexCount, const unsigned short* apIndices)
+        {
+            BSD3DResourceCreator::BufferCreationRequest request;
+            request.bufferType = 1;
+            request.byteSize = auiIndexCount * sizeof(*apIndices);
+            request.creationFlags = BSD3DResourceCreator_bCreateBypassHeap;
+            return reinterpret_cast<IndexBuffer*>(Data.resourceCreator->AddBufferToCreate(request, apIndices));
+        }
+        bool bSkipNextPresent;
+        void (*ResetRenderTargets)();
+        RendererData Data;
+    };
+}
+
+// src: PC_PDB_2019 0x141d0be10
+BSGraphics::TriShape* BSGraphics::Renderer::CreateTriShape(VertexBuffer* apVertexBuffer,
+                                                          unsigned __int64 auiVertexDesc,
+                                                          unsigned short* apIndices, unsigned int auiIndexCount)
+{
+
+    TriShape* shape = new (BSGraphics_TriShapeCache_pAlloc->Allocate()) TriShape;
+    _InterlockedIncrement(reinterpret_cast<long*>(&apVertexBuffer->uiRefCount));
+    shape->pVB = apVertexBuffer;
+
+    shape->pIB = CreateIndexBuffer(auiIndexCount, apIndices);
+    shape->uiVertexDesc = auiVertexDesc;
+    shape->uiRefCount = 1;
+    return shape;
+}
+}   // namespace ns_BSGraphics_Renderer_CreateTriShape_VertexBuffer_ushort
+
+// @f4 0x141d0bee0
+namespace ns_BSGraphics_Renderer_CreateTriShape_VertexBuffer_IndexBuffer {
+struct Object;
+struct Object2;
+struct Object3;
+
+struct Object
+{
+    void* m0; // +0x0
+    void* m8; // +0x8
+    void* m10; // +0x10
+    int m18; // +0x18
+};
+
+struct Object2
+{
+    uint8_t pad0[0x38];
+    int m38; // +0x38
+};
+
+struct Object3
+{
+    uint8_t pad0[0x38];
+    int m38; // +0x38
+};
+
+
+extern void* BSGraphics_TriShapeCache_pAlloc;
+Object* BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_32_BSGraphics(void*, void*, void*, void*);
+
+Object* BSGraphics_Renderer_CreateTriShape_IndexBuffer(void* apArg1, Object2* apArg2, void* apArg3, Object3* apArg4)
+{
+    Object* result = (Object*)(BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_32_BSGraphics(BSGraphics_TriShapeCache_pAlloc, apArg2, apArg3, apArg4));
+    Object* value2;
+    if (result != 0)
+    {
+        result->m0 = 0;
+        result->m8 = 0;
+        result->m10 = 0;
+        result->m18 = 0;
+        value2 = result;
+    }
+    else
+    {
+        value2 = 0;
+    }
+    _InterlockedIncrement((long*)&apArg2->m38);
+    _InterlockedIncrement((long*)&apArg4->m38);
+    value2->m10 = apArg4;
+    value2->m0 = apArg3;
+    value2->m8 = apArg2;
+    value2->m18 = 1;
+    return value2;
+}
+}   // namespace ns_BSGraphics_Renderer_CreateTriShape_VertexBuffer_IndexBuffer
+
+// @f4 0x141d0bf80
+namespace ns_BSGraphics_Renderer_SetTriShapeStreamDynamicFlags {
+extern __declspec(thread) int BSGraphics_uiStreamingDynamicFlags;
+void BSGraphics_Renderer_SetTriShapeStreamDynamicFlags(void*, int value)
+{
+    BSGraphics_uiStreamingDynamicFlags = value;
+}
+}   // namespace ns_BSGraphics_Renderer_SetTriShapeStreamDynamicFlags
+
+// @f4 0x141d0bfb0
+namespace ns_BSGraphics_Renderer_DrawTriShape_BSGraphicsRenderer {
+struct __declspec(align(16)) NiPoint3A { float x, y, z; };
+class BSEventFlag;
+
+namespace BSGraphics
+{
+    class Buffer
+    {
+    public:
+        ID3D11Buffer* pBuffer;
+        void* pData;
+        Buffer* pNext;
+        ID3D11ShaderResourceView* pShaderResource;
+        ID3D11UnorderedAccessView* pUnorderedAccess;
+        BSEventFlag* pRequestEventToWait;
+        unsigned int uiMaxDataSize, uiDataSize, uiRefCount;
+        unsigned int SRAcquire, UAVAcquire, PendingRequests, DataOffset;
+    };
+
+    class VertexBuffer : public Buffer {};
+    class IndexBuffer : public Buffer {};
+
+    class TriShape
+    {
+    public:
+        unsigned __int64 uiVertexDesc;
+        VertexBuffer* pVB;
+        IndexBuffer* pIB;
+        unsigned int uiRefCount;
+    };
+
+    struct ViewData
+    {
+        struct { float left, right, top, bottom; } viewPort;
+        struct { float minDepth, maxDepth; } viewDepthRange;
+        __m128 viewUp, viewRight, viewDir;
+        __m128 viewMat[4], projMat[4], viewProjMat[4], viewProjUnjittered[4];
+        __m128 currentViewProjUnjittered[4], previousViewProjUnjittered[4], inv1stPersonProjMat[4];
+    };
+    class DomainShader;
+    class HullShader;
+    class PixelShader;
+    class VertexShader;
+    enum AlphaBlendAlphaToCoverage : int;
+    enum AlphaBlendMode : int;
+    enum AlphaBlendWriteMode : int;
+    enum DepthStencilDepthMode : int;
+    enum DepthStencilExtraMode : int;
+    enum DepthStencilStencilMode : int;
+    enum RasterStateCullMode : int;
+    enum RasterStateDepthBiasMode : int;
+    enum RasterStateFillMode : int;
+    enum RasterStateScissorMode : int;
+    enum SetRenderTargetMode : int;
+    enum TextureAddressMode : int;
+    enum TextureFilterMode : int;
+    struct __declspec(align(16)) RendererShadowState
+    {
+        int uiDirty;
+        int uiVSTextureDirty;
+        int uiVSTextureStateDirty;
+        int uiDSTextureDirty;
+        int uiDSTextureStateDirty;
+        int uiPSTextureDirty;
+        int uiPSTextureStateDirty;
+        int uiCSTextureDirty;
+        int uiCSTextureStateDirty;
+        int uiCSUAVDirty;
+        bool bReadOnlyDepth;
+        bool bReadOnlyStencil;
+        bool UsesVertexIndexBuffer;
+        int iRenderTargets[8];
+        int iDepthStencil;
+        int iDepthStencilSlice;
+        int iCubeMapRenderTarget;
+        int iCubeMapRenderTargetView;
+        SetRenderTargetMode eSetRenderTargetMode[8];
+        SetRenderTargetMode eSetDepthStencilMode;
+        SetRenderTargetMode eSetCubeMapRenderTargetMode;
+        int CurrentRenderTargetIndex;
+        int CurrentDepthStencilTargetIndex;
+        int CurrentCubeMapRenderTargetIndex;
+        D3D11_VIEWPORT ViewPort;
+        DepthStencilDepthMode eDepthStencilDepthMode;
+        DepthStencilStencilMode eDepthStencilStencilMode;
+        DepthStencilExtraMode eDepthStencilExMode;
+        unsigned int uiStencilRef;
+        RasterStateFillMode eRasterStateFillMode;
+        RasterStateCullMode eRasterStateCullMode;
+        RasterStateDepthBiasMode eRasterStateDepthBiasMode;
+        RasterStateScissorMode eRasterStateScissorMode;
+        AlphaBlendMode eAlphaBlendMode;
+        AlphaBlendAlphaToCoverage eAlphaBlendAlphaToCoverage;
+        AlphaBlendWriteMode eAlphaBlendWriteMode;
+        bool bAlphaTestEnabled;
+        float fAlphaTestRef;
+        TextureAddressMode eVSTextureAddressMode[16];
+        TextureFilterMode eVSTextureFilterMode[16];
+        ID3D11ShaderResourceView* pVSTexture[16];
+        unsigned int uiVSTextureMinLodMode[16];
+        TextureAddressMode eDSTextureAddressMode[16];
+        TextureFilterMode eDSTextureFilterMode[16];
+        ID3D11ShaderResourceView* pDSTexture[16];
+        unsigned int uiDSTextureMinLodMode[16];
+        TextureAddressMode ePSTextureAddressMode[16];
+        TextureFilterMode ePSTextureFilterMode[16];
+        ID3D11ShaderResourceView* pPSTexture[16];
+        unsigned int uiPSTextureMinLodMode[16];
+        TextureAddressMode eCSTextureAddressMode[16];
+        TextureFilterMode eCSTextureFilterMode[16];
+        ID3D11ShaderResourceView* pCSTexture[16];
+        unsigned int uiCSTextureMinLodMode[16];
+        ID3D11UnorderedAccessView* pCSUAV[8];
+        ID3D11Buffer* pVertexConstantBuffer[3];
+        ID3D11Buffer* pPixelConstantBuffer[3];
+        ID3D11Buffer* pDomainConstantBuffer[3];
+        ID3D11Buffer* pHullConstantBuffer[3];
+        unsigned __int64 uiVertexDesc;
+        VertexShader* pCurrentVertexShader;
+        DomainShader* pCurrentDomainShader;
+        HullShader* pCurrentHullShader;
+        PixelShader* pCurrentPixelShader;
+        D3D_PRIMITIVE_TOPOLOGY eTopology;
+        NiPoint3A PosAdjust;
+        NiPoint3A PreviousPosAdjust;
+        ViewData CameraData;
+        float ClearColor[4];
+        float PreviousClearColor[4];
+        unsigned char ClearStencil;
+    };
+
+    struct ConstantGroup
+    {
+        ID3D11Buffer* buffer;
+        float* data;
+        bool dataIsCPUWorkBuffer;
+    };
+
+    template<unsigned int Techniques, unsigned int Materials, unsigned int Geometries>
+    struct StageBuffers
+    {
+        ID3D11Buffer* technique[Techniques];
+        ID3D11Buffer* material[Materials];
+        ID3D11Buffer* geometry[Geometries];
+    };
+
+    class Context
+    {
+    public:
+        ID3D11DeviceContext* deferredContext;
+        ID3D11Buffer* shaderConstantBuffer[541];
+        StageBuffers<20, 10, 28> vertexBuffers;
+        StageBuffers<20, 10, 20> hullBuffers, domainBuffers;
+        StageBuffers<36, 20, 40> pixelBuffers;
+        StageBuffers<20, 20, 34> computeBuffers;
+        ID3D11Buffer* alphaTestConstantBuffer;
+        ID3D11Buffer* perFrameConstantBuffer;
+        ID3D11Buffer* computeConstantBuffer;
+        ID3D11Buffer* instanceTransformConstantBuffer;
+        ConstantGroup miscConstantGroup;
+        RendererShadowState shadowState;
+    };
+
+    void SetDirtyStates(bool, bool);
+    void WaitBufferUntilReady(const Buffer*, ID3D11DeviceContext*);
+
+    class Renderer
+    {
+    public:
+        void DrawTriShape(TriShape*, unsigned int, unsigned int);
+    };
+}
+
+extern __declspec(thread) BSGraphics::Context* BSGraphics_pCurContext;
+extern BSGraphics::Context* BSGraphics_pDefaultContext;
+extern __declspec(thread) ID3D11DeviceContext* BSGraphics_pContext;
+
+// src: PC_PDB_2019 0x141d0bfb0
+void BSGraphics::Renderer::DrawTriShape(TriShape* apTriShape, unsigned int auiStartIndex,
+                                       unsigned int auiNumTriangles)
+{
+    RendererShadowState& state = BSGraphics_pCurContext ? BSGraphics_pCurContext->shadowState : BSGraphics_pDefaultContext->shadowState;
+    if (state.UsesVertexIndexBuffer) {
+        const unsigned __int64 vertexDesc = apTriShape->uiVertexDesc;
+        if (state.uiVertexDesc != vertexDesc) {
+            state.uiDirty |= 0x20;
+            state.uiVertexDesc = vertexDesc;
+        }
+    } else {
+        state.uiVertexDesc = ~0ULL;
+    }
+    if (state.eTopology != D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST &&
+        state.eTopology != D3D11_PRIMITIVE_TOPOLOGY_3_CONTROL_POINT_PATCHLIST) {
+        state.uiDirty |= 0x40;
+        state.eTopology = D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST;
+    }
+    SetDirtyStates(false, false);
+
+    if (state.UsesVertexIndexBuffer) {
+        WaitBufferUntilReady(apTriShape->pIB, BSGraphics_pContext);
+        BSGraphics_pContext->IASetIndexBuffer(apTriShape->pIB->pBuffer, DXGI_FORMAT_R16_UINT, apTriShape->pIB->DataOffset);
+        unsigned int uistride = static_cast<unsigned int>((apTriShape->uiVertexDesc << 2) & 0x3C);
+        unsigned int uioffset = apTriShape->pVB->DataOffset;
+        WaitBufferUntilReady(apTriShape->pVB, BSGraphics_pContext);
+        BSGraphics_pContext->IASetVertexBuffers(0, 1, &apTriShape->pVB->pBuffer, &uistride, &uioffset);
+        BSGraphics_pContext->DrawIndexed(auiNumTriangles * 3, auiStartIndex, 0);
+    } else {
+        BSGraphics_pContext->IASetIndexBuffer(0, DXGI_FORMAT_UNKNOWN, 0);
+        BSGraphics_pContext->IASetVertexBuffers(0, 0, 0, 0, 0);
+        BSGraphics_pContext->Draw(auiNumTriangles * 3, 0);
+    }
+}
+}   // namespace ns_BSGraphics_Renderer_DrawTriShape_BSGraphicsRenderer
 
 // @f4 0x141d0c160
-namespace ns_BSGraphics_Renderer_DrawTriShape_BSGraphics_TriShape_u_int_u_int_BSGraphics_IndexBuffer {
+namespace ns_BSGraphics_Renderer_DrawTriShape_IndexBuffer {
 namespace BSGraphics
 {
     class Buffer
@@ -100,7 +3972,7 @@ void BSGraphics::Renderer::DrawTriShape(TriShape* apTriShape, unsigned int auiSt
     BSGraphics_pContext->IASetVertexBuffers(0, 1, &apTriShape->pVB->buffer, &uistride, &uioffset);
     BSGraphics_pContext->DrawIndexed(auiNumTriangles * 3, auiStartIndex, 0);
 }
-}   // namespace ns_BSGraphics_Renderer_DrawTriShape_BSGraphics_TriShape_u_int_u_int_BSGraphics_IndexBuffer
+}   // namespace ns_BSGraphics_Renderer_DrawTriShape_IndexBuffer
 
 // @f4 0x141d0c2a0
 namespace ns_BSGraphics_Renderer_DrawTriShapeLargeIndices {
@@ -303,7 +4175,7 @@ void BSGraphics::Renderer::DrawInstancedTriShape(TriShape* apTriShape, unsigned 
 }   // namespace ns_BSGraphics_Renderer_DrawInstancedTriShape
 
 // @f4 0x141d0c5c0
-namespace ns_BSGraphics_Renderer_IncRef_BSGraphics_TriShape {
+namespace ns_BSGraphics_Renderer_IncRef_TriShape {
 // Object whose reference count is bumped; only the count field is known.
 struct RefCountTarget {
     void* unk00;
@@ -313,14 +4185,14 @@ struct RefCountTarget {
 };
 
 // src: reasoned name -- atomically increments the second argument's reference count
-void BSGraphics_Renderer_IncRef_BSGraphics_TriShape(void* context, RefCountTarget* target)
+void BSGraphics_Renderer_IncRef_TriShape(void* context, RefCountTarget* target)
 {
     _InterlockedIncrement(&target->refCount);
 }
-}   // namespace ns_BSGraphics_Renderer_IncRef_BSGraphics_TriShape
+}   // namespace ns_BSGraphics_Renderer_IncRef_TriShape
 
 // @f4 0x141d0c5d0
-namespace ns_BSGraphics_Renderer_DecRef_BSGraphics_TriShape {
+namespace ns_BSGraphics_Renderer_DecRef_TriShape {
 struct Arg1;
 struct Object;
 struct Type2_10;
@@ -354,9 +4226,9 @@ struct Type3_8
 
 extern unsigned __int64 BSGraphics_TriShapeCache_pAlloc;
 void BSD3DResourceCreator_AddBufferToRelease(unsigned __int64, void*);
-void BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_BSGraphicsRenderer(unsigned __int64, Arg1*);
+void BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_32_BSGraphics(unsigned __int64, Arg1*);
 
-void BSGraphics_Renderer_DecRef_BSGraphics_TriShape(Object* apThis, Arg1* apArg1)
+void BSGraphics_Renderer_DecRef_TriShape(Object* apThis, Arg1* apArg1)
 {
 	if (!_InterlockedDecrement(&apArg1->u18))
 	{
@@ -370,13 +4242,13 @@ void BSGraphics_Renderer_DecRef_BSGraphics_TriShape(Object* apThis, Arg1* apArg1
 	{
 	BSD3DResourceCreator_AddBufferToRelease(apThis->u18, v1);
 	}
-	BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_BSGraphicsRenderer(BSGraphics_TriShapeCache_pAlloc, apArg1);
+	BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_32_BSGraphics(BSGraphics_TriShapeCache_pAlloc, apArg1);
 	}
 }
-}   // namespace ns_BSGraphics_Renderer_DecRef_BSGraphics_TriShape
+}   // namespace ns_BSGraphics_Renderer_DecRef_TriShape
 
 // @f4 0x141d0c640
-namespace ns_BSGraphics_Renderer_CreateDynamicTriShape_void_u_int_u_int64_u_int_u_short_u_int {
+namespace ns_BSGraphics_Renderer_CreateDynamicTriShape_ushort {
 class BSNonReentrantSpinLock;
 
 namespace BSSmallBlockAllocatorUtil
@@ -472,10 +4344,10 @@ BSGraphics::DynamicTriShape* BSGraphics::Renderer::CreateDynamicTriShape(void* a
     shape->uiDynamicBufferSize = static_cast<unsigned int>((auiVertexDesc >> 2) & 0x3C) * auiVertexCount;
     return shape;
 }
-}   // namespace ns_BSGraphics_Renderer_CreateDynamicTriShape_void_u_int_u_int64_u_int_u_short_u_int
+}   // namespace ns_BSGraphics_Renderer_CreateDynamicTriShape_ushort
 
 // @f4 0x141d0c740
-namespace ns_BSGraphics_Renderer_CreateDynamicTriShape_u_int64_u_int {
+namespace ns_BSGraphics_Renderer_CreateDynamicTriShape_BSGraphicsRenderer {
 inline void* operator new(size_t, void* where) { return where; }
 
 struct Pool {
@@ -485,7 +4357,7 @@ struct Pool {
 
 struct Allocator;
 extern Allocator* BSGraphics_DynamicTriShapeCache_pAlloc;
-void* BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_BSGraphicsRenderer_2(Allocator* allocator);
+void* BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_40_BSGraphics(Allocator* allocator);
 
 struct CacheNode {
     CacheNode() : key(0), value(0), owner(0), refs(0), cost(0) {}
@@ -507,7 +4379,7 @@ struct Cache {
 // Creates a cache node for key.
 CacheNode* Cache::BSGraphics_Renderer_CreateDynamicTriShape(void* key, uint32_t scale) {
     Pool* pool = BSGraphics_Renderer_GetParticlesDynamicTriShape();
-    CacheNode* node = new (BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_BSGraphicsRenderer_2(BSGraphics_DynamicTriShapeCache_pAlloc)) CacheNode();
+    CacheNode* node = new (BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_40_BSGraphics(BSGraphics_DynamicTriShapeCache_pAlloc)) CacheNode();
     uint32_t status = 0;
     node->value = BSGraphics_Renderer_CreateVertexBuffer(&status, 0, 0, key);
     node->owner = pool->allocator;
@@ -516,7 +4388,7 @@ CacheNode* Cache::BSGraphics_Renderer_CreateDynamicTriShape(void* key, uint32_t 
     node->cost = ((reinterpret_cast<uintptr_t>(key) >> 2) & 0x3c) * scale;
     return node;
 }
-}   // namespace ns_BSGraphics_Renderer_CreateDynamicTriShape_u_int64_u_int
+}   // namespace ns_BSGraphics_Renderer_CreateDynamicTriShape_BSGraphicsRenderer
 
 // @f4 0x141d0c7f0
 namespace ns_BSGraphics_Renderer_GetParticlesDynamicTriShape {
@@ -583,7 +4455,7 @@ struct RENDERER_STATE
 // The particle geometry. The getter fills them in on first use; the mask records which of them are ready.
 extern __declspec(align(16)) BSGraphics::Buffer vb_BSGraphicsRenderer;   // vb
 extern __declspec(align(16)) BSGraphics::Buffer ib_BSGraphicsRenderer;   // ib
-extern BSGraphics::DynamicTriShape  trishape_BSGraphicsRenderer;   // trishape
+extern BSGraphics::DynamicTriShape  trishape;   // trishape
 extern unsigned int                 S19_BSGraphicsRenderer;   // initialised mask (bit 0 vb, bit 1 ib, bit 2 trishape)
 extern __declspec(thread) RENDERER_STATE* BSGraphics_pCurContext;
 
@@ -640,16 +4512,16 @@ BSGraphics::DynamicTriShape* BSGraphics::Renderer::GetParticlesDynamicTriShape()
 
     if (!(uiMask & 4))
     {
-        trishape_BSGraphicsRenderer.uiBufferIndex = 0xFFFFFFFF;
-        trishape_BSGraphicsRenderer.uiVertexDesc = 0x4840203002000041ULL;
+        trishape.uiBufferIndex = 0xFFFFFFFF;
+        trishape.uiVertexDesc = 0x4840203002000041ULL;
         uiMask |= 4;
         S19_BSGraphicsRenderer = uiMask;
-        trishape_BSGraphicsRenderer.pVertexBuffer = &vb_BSGraphicsRenderer;
-        trishape_BSGraphicsRenderer.uiDynamicBufferSize = 1;
-        trishape_BSGraphicsRenderer.pIndexBuffer = &ib_BSGraphicsRenderer;
+        trishape.pVertexBuffer = &vb_BSGraphicsRenderer;
+        trishape.uiDynamicBufferSize = 1;
+        trishape.pIndexBuffer = &ib_BSGraphicsRenderer;
     }
 
-    return &trishape_BSGraphicsRenderer;
+    return &trishape;
 }
 }   // namespace ns_BSGraphics_Renderer_GetParticlesDynamicTriShape
 
@@ -1009,7 +4881,7 @@ void BSGraphics_Renderer_DrawParticleShaderTriShape(void *, const QuadVertex *ve
 }   // namespace ns_BSGraphics_Renderer_DrawParticleShaderTriShape
 
 // @f4 0x141d0ce60
-namespace ns_BSGraphics_Renderer_IncRef_BSGraphics_DynamicTriShape {
+namespace ns_BSGraphics_Renderer_IncRef_DynamicTriShape {
 struct CounterContext
 {
     long* Count()
@@ -1018,14 +4890,14 @@ struct CounterContext
     }
 };
 
-void BSGraphics_Renderer_IncRef_BSGraphics_DynamicTriShape(void*, CounterContext* context)
+void BSGraphics_Renderer_IncRef_DynamicTriShape(void*, CounterContext* context)
 {
     _InterlockedIncrement(context->Count());
 }
-}   // namespace ns_BSGraphics_Renderer_IncRef_BSGraphics_DynamicTriShape
+}   // namespace ns_BSGraphics_Renderer_IncRef_DynamicTriShape
 
 // @f4 0x141d0ce70
-namespace ns_BSGraphics_Renderer_DecRef_BSGraphics_DynamicTriShape {
+namespace ns_BSGraphics_Renderer_DecRef_DynamicTriShape {
 struct Arg1;
 struct Object;
 struct Type2_10;
@@ -1059,9 +4931,9 @@ struct Type3_8
 
 extern unsigned __int64 BSGraphics_DynamicTriShapeCache_pAlloc;
 void BSD3DResourceCreator_AddBufferToRelease(unsigned __int64, void*);
-void BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_BSGraphicsRenderer_2(unsigned __int64, Arg1*);
+void BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_40_BSGraphics(unsigned __int64, Arg1*);
 
-void BSGraphics_Renderer_DecRef_BSGraphics_DynamicTriShape(Object* apThis, Arg1* apArg1)
+void BSGraphics_Renderer_DecRef_DynamicTriShape(Object* apThis, Arg1* apArg1)
 {
 	if (!_InterlockedDecrement(&apArg1->u18))
 	{
@@ -1075,10 +4947,10 @@ void BSGraphics_Renderer_DecRef_BSGraphics_DynamicTriShape(Object* apThis, Arg1*
 	{
 	BSD3DResourceCreator_AddBufferToRelease(apThis->u18, v1);
 	}
-	BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_BSGraphicsRenderer_2(BSGraphics_DynamicTriShapeCache_pAlloc, apArg1);
+	BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_40_BSGraphics(BSGraphics_DynamicTriShapeCache_pAlloc, apArg1);
 	}
 }
-}   // namespace ns_BSGraphics_Renderer_DecRef_BSGraphics_DynamicTriShape
+}   // namespace ns_BSGraphics_Renderer_DecRef_DynamicTriShape
 
 // @f4 0x141d0cee0
 namespace ns_BSGraphics_Renderer_CreateLineShape {
@@ -1119,7 +4991,7 @@ struct JobManager
 extern JobPool* BSGraphics_LineShapeCache_pAlloc;
 extern __declspec(thread) uint8_t BSD3DResourceCreator_bCreateBypassHeap;
 
-void* BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_BSGraphicsRenderer(JobPool* pool);
+void* BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_32_BSGraphics(JobPool* pool);
 JobPayload* BSGraphics_Renderer_CreateVertexBuffer(JobManager* manager, uint32_t* requestKey,
                           JobInput* input, uint32_t slotOffset, uintptr_t identifier);
 JobTicket* BSD3DResourceCreator_AddBufferToCreate(JobQueue* queue, const JobSubmitOptions& options, JobCompletion* completion);
@@ -1128,7 +5000,7 @@ JobEntry* BSGraphics_Renderer_CreateLineShape(JobManager* manager, JobInput* inp
                      uintptr_t identifier, void*, JobCompletion* completion, uint32_t count)
 {
     const size_t slotOffset = (identifier * 4) & 0x3c;
-    void* memory = BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_BSGraphicsRenderer(BSGraphics_LineShapeCache_pAlloc);
+    void* memory = BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_32_BSGraphics(BSGraphics_LineShapeCache_pAlloc);
     JobEntry* entry = memory ? new (memory) JobEntry : 0;
     entry->payload = BSGraphics_Renderer_CreateVertexBuffer(manager, &requestKey, input, static_cast<uint32_t>(slotOffset), identifier);
     JobSubmitOptions options;
@@ -1265,8 +5137,8 @@ void BSGraphics::Renderer::DrawLineShape(LineShape* apLineShape, unsigned int au
 }   // namespace ns_BSGraphics_Renderer_DrawLineShape
 
 // @f4 0x141d0d0f0
-namespace ns_BSGraphics_Renderer_IncRef_BSGraphics_LineShape {
-// Object whose word at offset 0x18 is bumped atomically by BSGraphics_Renderer_IncRef_BSGraphics_LineShape.
+namespace ns_BSGraphics_Renderer_IncRef_LineShape {
+// Object whose word at offset 0x18 is bumped atomically by BSGraphics_Renderer_IncRef_LineShape.
 struct UnkObject18
 {
     int unk00;
@@ -1281,14 +5153,14 @@ struct UnkObject18
 // 32-bit atomic increment intrinsic.
 extern "C" long _InterlockedIncrement(int volatile*);
 
-void BSGraphics_Renderer_IncRef_BSGraphics_LineShape(void* context, UnkObject18* object)
+void BSGraphics_Renderer_IncRef_LineShape(void* context, UnkObject18* object)
 {
     _InterlockedIncrement(&object->unk18);
 }
-}   // namespace ns_BSGraphics_Renderer_IncRef_BSGraphics_LineShape
+}   // namespace ns_BSGraphics_Renderer_IncRef_LineShape
 
 // @f4 0x141d0d100
-namespace ns_BSGraphics_Renderer_DecRef_BSGraphics_LineShape {
+namespace ns_BSGraphics_Renderer_DecRef_LineShape {
 struct Arg1;
 struct Object;
 struct Type2_10;
@@ -1322,9 +5194,9 @@ struct Type3_8
 
 extern unsigned __int64 BSGraphics_LineShapeCache_pAlloc;
 void BSD3DResourceCreator_AddBufferToRelease(unsigned __int64, void*);
-void BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_BSGraphicsRenderer(unsigned __int64, Arg1*);
+void BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_32_BSGraphics(unsigned __int64, Arg1*);
 
-void BSGraphics_Renderer_DecRef_BSGraphics_LineShape(Object* apThis, Arg1* apArg1)
+void BSGraphics_Renderer_DecRef_LineShape(Object* apThis, Arg1* apArg1)
 {
 	if (!_InterlockedDecrement(&apArg1->u18))
 	{
@@ -1338,22 +5210,22 @@ void BSGraphics_Renderer_DecRef_BSGraphics_LineShape(Object* apThis, Arg1* apArg
 	{
 	BSD3DResourceCreator_AddBufferToRelease(apThis->u18, v1);
 	}
-	BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_BSGraphicsRenderer(BSGraphics_LineShapeCache_pAlloc, apArg1);
+	BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_32_BSGraphics(BSGraphics_LineShapeCache_pAlloc, apArg1);
 	}
 }
-}   // namespace ns_BSGraphics_Renderer_DecRef_BSGraphics_LineShape
+}   // namespace ns_BSGraphics_Renderer_DecRef_LineShape
 
 // @f4 0x141d0d170
-namespace ns_BSGraphics_Renderer_CreateDynamicLineShape_NiStream_u_int64_u_int_u_int {
+namespace ns_BSGraphics_Renderer_CreateDynamicLineShape_NiStream {
 // Returns a null pointer.
 void *BSGraphics_Renderer_CreateDynamicLineShape()
 {
     return 0;
 }
-}   // namespace ns_BSGraphics_Renderer_CreateDynamicLineShape_NiStream_u_int64_u_int_u_int
+}   // namespace ns_BSGraphics_Renderer_CreateDynamicLineShape_NiStream
 
 // @f4 0x141d0d180
-namespace ns_BSGraphics_Renderer_CreateDynamicLineShape_void_u_int_u_int64_u_int_u_short_u_int {
+namespace ns_BSGraphics_Renderer_CreateDynamicLineShape_ushort {
 class BSNonReentrantSpinLock;
 
 namespace BSSmallBlockAllocatorUtil
@@ -1452,7 +5324,7 @@ BSGraphics::DynamicLineShape* BSGraphics::Renderer::CreateDynamicLineShape(void*
     shape->uiDynamicBufferSize = static_cast<unsigned int>((auiVertexDesc >> 2) & 0x3C) * auiVertexCount;
     return shape;
 }
-}   // namespace ns_BSGraphics_Renderer_CreateDynamicLineShape_void_u_int_u_int64_u_int_u_short_u_int
+}   // namespace ns_BSGraphics_Renderer_CreateDynamicLineShape_ushort
 
 // @f4 0x141d0d290
 namespace ns_BSGraphics_Renderer_MapDynamicLineShapeDynamicData {
@@ -1660,7 +5532,7 @@ void BSGraphics::Renderer::DrawDynamicLineShape(DynamicLineShape* apLineShape, u
 }   // namespace ns_BSGraphics_Renderer_DrawDynamicLineShape
 
 // @f4 0x141d0d4b0
-namespace ns_BSGraphics_Renderer_IncRef_BSGraphics_DynamicLineShape {
+namespace ns_BSGraphics_Renderer_IncRef_DynamicLineShape {
 struct ReferencePolicy;
 
 struct SharedState
@@ -1671,14 +5543,14 @@ struct SharedState
     volatile long referenceCount;
 };
 
-void BSGraphics_Renderer_IncRef_BSGraphics_DynamicLineShape(ReferencePolicy*, SharedState* state)
+void BSGraphics_Renderer_IncRef_DynamicLineShape(ReferencePolicy*, SharedState* state)
 {
     _InterlockedIncrement(&state->referenceCount);
 }
-}   // namespace ns_BSGraphics_Renderer_IncRef_BSGraphics_DynamicLineShape
+}   // namespace ns_BSGraphics_Renderer_IncRef_DynamicLineShape
 
 // @f4 0x141d0d4c0
-namespace ns_BSGraphics_Renderer_DecRef_BSGraphics_DynamicLineShape {
+namespace ns_BSGraphics_Renderer_DecRef_DynamicLineShape {
 struct Arg1;
 struct Object;
 struct Type2_10;
@@ -1712,9 +5584,9 @@ struct Type3_8
 
 extern unsigned __int64 BSGraphics_DynamicLineShapeCache_pAlloc;
 void BSD3DResourceCreator_AddBufferToRelease(unsigned __int64, void*);
-void BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_BSGraphicsRenderer_3(unsigned __int64, Arg1*);
+void BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_48_BSGraphics(unsigned __int64, Arg1*);
 
-void BSGraphics_Renderer_DecRef_BSGraphics_DynamicLineShape(Object* apThis, Arg1* apArg1)
+void BSGraphics_Renderer_DecRef_DynamicLineShape(Object* apThis, Arg1* apArg1)
 {
 	if (!_InterlockedDecrement(&apArg1->u18))
 	{
@@ -1728,13 +5600,13 @@ void BSGraphics_Renderer_DecRef_BSGraphics_DynamicLineShape(Object* apThis, Arg1
 	{
 	BSD3DResourceCreator_AddBufferToRelease(apThis->u18, v1);
 	}
-	BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_BSGraphicsRenderer_3(BSGraphics_DynamicLineShapeCache_pAlloc, apArg1);
+	BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_48_BSGraphics(BSGraphics_DynamicLineShapeCache_pAlloc, apArg1);
 	}
 }
-}   // namespace ns_BSGraphics_Renderer_DecRef_BSGraphics_DynamicLineShape
+}   // namespace ns_BSGraphics_Renderer_DecRef_DynamicLineShape
 
 // @f4 0x141d0d890
-namespace ns_BSGraphics_Renderer_IncRef_BSGraphics_VertexBuffer {
+namespace ns_BSGraphics_Renderer_IncRef_VertexBuffer {
 // Object whose shared counter lives at offset 0x38.
 struct RefCountedObject {
     uint64_t unk00;
@@ -1748,14 +5620,14 @@ struct RefCountedObject {
 };
 
 // Atomically raises the object's reference count.
-void BSGraphics_Renderer_IncRef_BSGraphics_VertexBuffer(void* unused, RefCountedObject* obj)
+void BSGraphics_Renderer_IncRef_VertexBuffer(void* unused, RefCountedObject* obj)
 {
     _InterlockedIncrement(&obj->refCount);
 }
-}   // namespace ns_BSGraphics_Renderer_IncRef_BSGraphics_VertexBuffer
+}   // namespace ns_BSGraphics_Renderer_IncRef_VertexBuffer
 
 // @f4 0x141d0d8a0
-namespace ns_BSGraphics_Renderer_DecRef_BSGraphics_VertexBuffer {
+namespace ns_BSGraphics_Renderer_DecRef_VertexBuffer {
 void BSD3DResourceCreator_AddBufferToRelease(void* object);
 
 struct Object
@@ -1766,15 +5638,15 @@ struct Object
     long refCount;
 };
 
-void BSGraphics_Renderer_DecRef_BSGraphics_VertexBuffer(Object* owner, Object* object)
+void BSGraphics_Renderer_DecRef_VertexBuffer(Object* owner, Object* object)
 {
     if (_InterlockedDecrement(&object->refCount) == 0)
         BSD3DResourceCreator_AddBufferToRelease(owner->target);
 }
-}   // namespace ns_BSGraphics_Renderer_DecRef_BSGraphics_VertexBuffer
+}   // namespace ns_BSGraphics_Renderer_DecRef_VertexBuffer
 
 // @f4 0x141d0d910
-namespace ns_BSGraphics_Renderer_IncRef_BSGraphics_IndexBuffer {
+namespace ns_BSGraphics_Renderer_IncRef_IndexBuffer {
 // A reference-counted object: its reference count is the 32-bit field at offset
 // 0x38. The fields before it are not identified yet.
 struct RefCountedObject {
@@ -1802,18 +5674,18 @@ static_assert(offsetof(RefCountedObject, refCount) == 0x38, "");
 // deletion.
 class RefCountedObjectHandle {
 public:
-    void BSGraphics_Renderer_IncRef_BSGraphics_IndexBuffer(RefCountedObject* object);
+    void BSGraphics_Renderer_IncRef_IndexBuffer(RefCountedObject* object);
 };
 
 // Takes an additional reference on the object.
-void RefCountedObjectHandle::BSGraphics_Renderer_IncRef_BSGraphics_IndexBuffer(RefCountedObject* object)
+void RefCountedObjectHandle::BSGraphics_Renderer_IncRef_IndexBuffer(RefCountedObject* object)
 {
     _InterlockedIncrement(&object->refCount);
 }
-}   // namespace ns_BSGraphics_Renderer_IncRef_BSGraphics_IndexBuffer
+}   // namespace ns_BSGraphics_Renderer_IncRef_IndexBuffer
 
 // @f4 0x141d0d920
-namespace ns_BSGraphics_Renderer_DecRef_BSGraphics_IndexBuffer {
+namespace ns_BSGraphics_Renderer_DecRef_IndexBuffer {
 void BSD3DResourceCreator_AddBufferToRelease(void* object);
 
 struct Object
@@ -1824,77 +5696,77 @@ struct Object
     long refCount;
 };
 
-void BSGraphics_Renderer_DecRef_BSGraphics_IndexBuffer(Object* owner, Object* object)
+void BSGraphics_Renderer_DecRef_IndexBuffer(Object* owner, Object* object)
 {
     if (_InterlockedDecrement(&object->refCount) == 0)
         BSD3DResourceCreator_AddBufferToRelease(owner->target);
 }
-}   // namespace ns_BSGraphics_Renderer_DecRef_BSGraphics_IndexBuffer
+}   // namespace ns_BSGraphics_Renderer_DecRef_IndexBuffer
 
 // @f4 0x141d0d940
-namespace ns_BSGraphics_Renderer_CSSetBufferUAV_u_int_BSGraphics_VertexBuffer {
+namespace ns_BSGraphics_Renderer_CSSetBufferUAV_VertexBuffer {
 extern void* BSGraphics_pImmediateContext;
-void BSGraphics_WaitBufferUntilReady_BSGraphics_Buffer_ID3D11DeviceContext(void*, void*, void*);
+void BSGraphics_WaitBufferUntilReady_ID3D11DeviceContext(void*, void*, void*);
 void BSGraphics_CSSetBufferUAV(int, void*);
 
-void BSGraphics_Renderer_CSSetBufferUAV_u_int_BSGraphics_VertexBuffer(void* apArg1, int apArg2, void* apArg3)
+void BSGraphics_Renderer_CSSetBufferUAV_VertexBuffer(void* apArg1, int apArg2, void* apArg3)
 {
-    BSGraphics_WaitBufferUntilReady_BSGraphics_Buffer_ID3D11DeviceContext(apArg3, BSGraphics_pImmediateContext, apArg3);
+    BSGraphics_WaitBufferUntilReady_ID3D11DeviceContext(apArg3, BSGraphics_pImmediateContext, apArg3);
     BSGraphics_CSSetBufferUAV(apArg2, apArg3);
 }
-}   // namespace ns_BSGraphics_Renderer_CSSetBufferUAV_u_int_BSGraphics_VertexBuffer
+}   // namespace ns_BSGraphics_Renderer_CSSetBufferUAV_VertexBuffer
 
 // @f4 0x141d0d980
-namespace ns_BSGraphics_Renderer_CSSetBufferSR_u_int_BSGraphics_VertexBuffer {
+namespace ns_BSGraphics_Renderer_CSSetBufferSR_VertexBuffer {
 extern void* BSGraphics_pImmediateContext;
-void BSGraphics_WaitBufferUntilReady_BSGraphics_Buffer_ID3D11DeviceContext(void*, void*, void*);
+void BSGraphics_WaitBufferUntilReady_ID3D11DeviceContext(void*, void*, void*);
 void BSGraphics_CSSetBufferSR(int, void*);
 
-void BSGraphics_Renderer_CSSetBufferSR_u_int_BSGraphics_VertexBuffer(void* apArg1, int apArg2, void* apArg3)
+void BSGraphics_Renderer_CSSetBufferSR_VertexBuffer(void* apArg1, int apArg2, void* apArg3)
 {
-    BSGraphics_WaitBufferUntilReady_BSGraphics_Buffer_ID3D11DeviceContext(apArg3, BSGraphics_pImmediateContext, apArg3);
+    BSGraphics_WaitBufferUntilReady_ID3D11DeviceContext(apArg3, BSGraphics_pImmediateContext, apArg3);
     BSGraphics_CSSetBufferSR(apArg2, apArg3);
 }
-}   // namespace ns_BSGraphics_Renderer_CSSetBufferSR_u_int_BSGraphics_VertexBuffer
+}   // namespace ns_BSGraphics_Renderer_CSSetBufferSR_VertexBuffer
 
 // @f4 0x141d0d9c0
-namespace ns_BSGraphics_Renderer_VSSetBufferSR_u_int_BSGraphics_VertexBuffer {
+namespace ns_BSGraphics_Renderer_VSSetBufferSR_VertexBuffer {
 extern void* BSGraphics_pImmediateContext;
-void BSGraphics_WaitBufferUntilReady_BSGraphics_Buffer_ID3D11DeviceContext(void*, void*, void*);
+void BSGraphics_WaitBufferUntilReady_ID3D11DeviceContext(void*, void*, void*);
 void BSGraphics_VSSetBufferSR(int, void*);
 
-void BSGraphics_Renderer_VSSetBufferSR_u_int_BSGraphics_VertexBuffer(void* apArg1, int apArg2, void* apArg3)
+void BSGraphics_Renderer_VSSetBufferSR_VertexBuffer(void* apArg1, int apArg2, void* apArg3)
 {
-    BSGraphics_WaitBufferUntilReady_BSGraphics_Buffer_ID3D11DeviceContext(apArg3, BSGraphics_pImmediateContext, apArg3);
+    BSGraphics_WaitBufferUntilReady_ID3D11DeviceContext(apArg3, BSGraphics_pImmediateContext, apArg3);
     BSGraphics_VSSetBufferSR(apArg2, apArg3);
 }
-}   // namespace ns_BSGraphics_Renderer_VSSetBufferSR_u_int_BSGraphics_VertexBuffer
+}   // namespace ns_BSGraphics_Renderer_VSSetBufferSR_VertexBuffer
 
 // @f4 0x141d0da00
-namespace ns_BSGraphics_Renderer_VSSetBufferSR_u_int_BSGraphics_IndexBuffer {
+namespace ns_BSGraphics_Renderer_VSSetBufferSR_IndexBuffer {
 extern void* BSGraphics_pImmediateContext;
-void BSGraphics_WaitBufferUntilReady_BSGraphics_Buffer_ID3D11DeviceContext(void*, void*, void*);
+void BSGraphics_WaitBufferUntilReady_ID3D11DeviceContext(void*, void*, void*);
 void BSGraphics_VSSetBufferSR(int, void*);
 
-void BSGraphics_Renderer_VSSetBufferSR_u_int_BSGraphics_IndexBuffer(void* apArg1, int apArg2, void* apArg3)
+void BSGraphics_Renderer_VSSetBufferSR_IndexBuffer(void* apArg1, int apArg2, void* apArg3)
 {
-    BSGraphics_WaitBufferUntilReady_BSGraphics_Buffer_ID3D11DeviceContext(apArg3, BSGraphics_pImmediateContext, apArg3);
+    BSGraphics_WaitBufferUntilReady_ID3D11DeviceContext(apArg3, BSGraphics_pImmediateContext, apArg3);
     BSGraphics_VSSetBufferSR(apArg2, apArg3);
 }
-}   // namespace ns_BSGraphics_Renderer_VSSetBufferSR_u_int_BSGraphics_IndexBuffer
+}   // namespace ns_BSGraphics_Renderer_VSSetBufferSR_IndexBuffer
 
 // @f4 0x141d0da40
-namespace ns_BSGraphics_Renderer_VSSetBufferSR_u_int_BSGraphics_ByteBuffer {
+namespace ns_BSGraphics_Renderer_VSSetBufferSR_ByteBuffer {
 extern void* BSGraphics_pImmediateContext;
-void BSGraphics_WaitBufferUntilReady_BSGraphics_Buffer_ID3D11DeviceContext(void*, void*, void*);
+void BSGraphics_WaitBufferUntilReady_ID3D11DeviceContext(void*, void*, void*);
 void BSGraphics_VSSetBufferSR(int, void*);
 
-void BSGraphics_Renderer_VSSetBufferSR_u_int_BSGraphics_ByteBuffer(void* apArg1, int apArg2, void* apArg3)
+void BSGraphics_Renderer_VSSetBufferSR_ByteBuffer(void* apArg1, int apArg2, void* apArg3)
 {
-    BSGraphics_WaitBufferUntilReady_BSGraphics_Buffer_ID3D11DeviceContext(apArg3, BSGraphics_pImmediateContext, apArg3);
+    BSGraphics_WaitBufferUntilReady_ID3D11DeviceContext(apArg3, BSGraphics_pImmediateContext, apArg3);
     BSGraphics_VSSetBufferSR(apArg2, apArg3);
 }
-}   // namespace ns_BSGraphics_Renderer_VSSetBufferSR_u_int_BSGraphics_ByteBuffer
+}   // namespace ns_BSGraphics_Renderer_VSSetBufferSR_ByteBuffer
 
 // @f4 0x141d0da80
 namespace ns_BSGraphics_Renderer_CreateByteBuffer {
@@ -1920,7 +5792,7 @@ public:
 extern int64_t BSGraphics_pData;
 extern __declspec(thread) uint8_t BSD3DResourceCreator_bCreateBypassHeap;
 
-void BSD3DResourceCreator_AddSRVToCreate_BSGraphics_Buffer(uint8_t *, uint8_t *);
+void BSD3DResourceCreator_AddSRVToCreate_Buffer(uint8_t *, uint8_t *);
 
 // src: PC_PDB_2019 0x141d0da80
 BSGraphics::ByteBuffer * BSGraphics::Renderer::CreateByteBuffer(unsigned int aDataSize, void const * apData)
@@ -1934,13 +5806,13 @@ BSGraphics::ByteBuffer * BSGraphics::Renderer::CreateByteBuffer(unsigned int aDa
     m_s28.f2 = aDataSize;
     m_s28.f3 = BSD3DResourceCreator_bCreateBypassHeap;
     v1 = ((uint8_t *)(((BSD3DResourceCreator *)(*(uint8_t **)(self + 0x18)))->AddBufferToCreate(*(BSD3DResourceCreator::BufferCreationRequest const *)(m_s28.f0), (void const *)(a2))));
-    BSD3DResourceCreator_AddSRVToCreate_BSGraphics_Buffer(*(uint8_t **)(BSGraphics_pData + 8),v1);
+    BSD3DResourceCreator_AddSRVToCreate_Buffer(*(uint8_t **)(BSGraphics_pData + 8),v1);
     return (BSGraphics::ByteBuffer *)((uint8_t *)v1);
 }
 }   // namespace ns_BSGraphics_Renderer_CreateByteBuffer
 
 // @f4 0x141d0daf0
-namespace ns_BSGraphics_Renderer_IncRef_BSGraphics_ByteBuffer {
+namespace ns_BSGraphics_Renderer_IncRef_ByteBuffer {
 // Object handed over in the second argument register; only its counter field is known here.
 struct RefCountedTarget {
     uint64_t unk00;
@@ -1956,13 +5828,13 @@ struct RefCountedTarget {
 static_assert(offsetof(RefCountedTarget, refCount) == 0x38, "counter sits at 0x38");
 
 // Atomically bumps the target's reference counter.
-void BSGraphics_Renderer_IncRef_BSGraphics_ByteBuffer(void* self, RefCountedTarget* target) {
+void BSGraphics_Renderer_IncRef_ByteBuffer(void* self, RefCountedTarget* target) {
     _InterlockedIncrement(&target->refCount);
 }
-}   // namespace ns_BSGraphics_Renderer_IncRef_BSGraphics_ByteBuffer
+}   // namespace ns_BSGraphics_Renderer_IncRef_ByteBuffer
 
 // @f4 0x141d0db00
-namespace ns_BSGraphics_Renderer_DecRef_BSGraphics_ByteBuffer {
+namespace ns_BSGraphics_Renderer_DecRef_ByteBuffer {
 void BSD3DResourceCreator_AddBufferToRelease(void* object);
 
 struct Object
@@ -1973,33 +5845,33 @@ struct Object
     long refCount;
 };
 
-void BSGraphics_Renderer_DecRef_BSGraphics_ByteBuffer(Object* owner, Object* object)
+void BSGraphics_Renderer_DecRef_ByteBuffer(Object* owner, Object* object)
 {
     if (_InterlockedDecrement(&object->refCount) == 0)
         BSD3DResourceCreator_AddBufferToRelease(owner->target);
 }
-}   // namespace ns_BSGraphics_Renderer_DecRef_BSGraphics_ByteBuffer
+}   // namespace ns_BSGraphics_Renderer_DecRef_ByteBuffer
 
 // @f4 0x141d0db20
-namespace ns_BSGraphics_Renderer_CreateBufferSR_BSGraphics_ByteBuffer {
+namespace ns_BSGraphics_Renderer_CreateBufferSR_ByteBuffer {
 extern "C" {
     extern void* BSGraphics_pData;
 }
 
-extern "C" void BSD3DResourceCreator_AddSRVToCreate_BSGraphics_Buffer(void* rcx);
+extern "C" void BSD3DResourceCreator_AddSRVToCreate_Buffer(void* rcx);
 
-void BSGraphics_Renderer_CreateBufferSR_BSGraphics_ByteBuffer() {
+void BSGraphics_Renderer_CreateBufferSR_ByteBuffer() {
     void* base = BSGraphics_pData;
     void* target = *(void**)((uint8_t*)base + 0x8);
 
-    BSD3DResourceCreator_AddSRVToCreate_BSGraphics_Buffer(target);
+    BSD3DResourceCreator_AddSRVToCreate_Buffer(target);
 }
-}   // namespace ns_BSGraphics_Renderer_CreateBufferSR_BSGraphics_ByteBuffer
+}   // namespace ns_BSGraphics_Renderer_CreateBufferSR_ByteBuffer
 
 // @f4 0x141d0db40
-namespace ns_BSGraphics_Renderer_ClearBufferUAVSRV_BSGraphics_ByteBuffer {
-void BSD3DResourceCreator_AddSRVToRelease_BSGraphics_Buffer(void* manager);
-void BSD3DResourceCreator_AddUAVToRelease_BSGraphics_Buffer(void* manager, void* object);
+namespace ns_BSGraphics_Renderer_ClearBufferUAVSRV_ByteBuffer {
+void BSD3DResourceCreator_AddSRVToRelease_Buffer(void* manager);
+void BSD3DResourceCreator_AddUAVToRelease_Buffer(void* manager, void* object);
 
 struct Context
 {
@@ -2018,51 +5890,51 @@ extern "C" {
     extern ManagerHolder* BSGraphics_pData;
 }
 
-void BSGraphics_Renderer_ClearBufferUAVSRV_BSGraphics_ByteBuffer(void* source, Context* context)
+void BSGraphics_Renderer_ClearBufferUAVSRV_ByteBuffer(void* source, Context* context)
 {
     if (context->firstCount > 0u)
-        BSD3DResourceCreator_AddSRVToRelease_BSGraphics_Buffer(BSGraphics_pData->unknown008);
+        BSD3DResourceCreator_AddSRVToRelease_Buffer(BSGraphics_pData->unknown008);
     if (context->secondCount > 0u)
-        BSD3DResourceCreator_AddUAVToRelease_BSGraphics_Buffer(BSGraphics_pData->unknown008, context);
+        BSD3DResourceCreator_AddUAVToRelease_Buffer(BSGraphics_pData->unknown008, context);
 }
-}   // namespace ns_BSGraphics_Renderer_ClearBufferUAVSRV_BSGraphics_ByteBuffer
+}   // namespace ns_BSGraphics_Renderer_ClearBufferUAVSRV_ByteBuffer
 
 // @f4 0x141d0db90
-namespace ns_BSGraphics_Renderer_CreateBufferSR_BSGraphics_VertexBuffer {
+namespace ns_BSGraphics_Renderer_CreateBufferSR_VertexBuffer {
 extern "C" {
     extern void* BSGraphics_pData;
 }
 
-extern "C" void BSD3DResourceCreator_AddSRVToCreate_BSGraphics_Buffer(void* rcx);
+extern "C" void BSD3DResourceCreator_AddSRVToCreate_Buffer(void* rcx);
 
-void BSGraphics_Renderer_CreateBufferSR_BSGraphics_VertexBuffer() {
+void BSGraphics_Renderer_CreateBufferSR_VertexBuffer() {
     void* base = BSGraphics_pData;
     void* target = *(void**)((uint8_t*)base + 0x8);
 
-    BSD3DResourceCreator_AddSRVToCreate_BSGraphics_Buffer(target);
+    BSD3DResourceCreator_AddSRVToCreate_Buffer(target);
 }
-}   // namespace ns_BSGraphics_Renderer_CreateBufferSR_BSGraphics_VertexBuffer
+}   // namespace ns_BSGraphics_Renderer_CreateBufferSR_VertexBuffer
 
 // @f4 0x141d0dbb0
-namespace ns_BSGraphics_Renderer_CreateBufferUAV_BSGraphics_VertexBuffer {
+namespace ns_BSGraphics_Renderer_CreateBufferUAV_VertexBuffer {
 extern "C" {
     extern void* BSGraphics_pData;
 }
 
-extern "C" void BSD3DResourceCreator_AddUAVToCreate_BSGraphics_Buffer(void* rcx);
+extern "C" void BSD3DResourceCreator_AddUAVToCreate_Buffer(void* rcx);
 
-void BSGraphics_Renderer_CreateBufferUAV_BSGraphics_VertexBuffer() {
+void BSGraphics_Renderer_CreateBufferUAV_VertexBuffer() {
     void* base = BSGraphics_pData;
     void* target = *(void**)((uint8_t*)base + 0x8);
 
-    BSD3DResourceCreator_AddUAVToCreate_BSGraphics_Buffer(target);
+    BSD3DResourceCreator_AddUAVToCreate_Buffer(target);
 }
-}   // namespace ns_BSGraphics_Renderer_CreateBufferUAV_BSGraphics_VertexBuffer
+}   // namespace ns_BSGraphics_Renderer_CreateBufferUAV_VertexBuffer
 
 // @f4 0x141d0dbd0
-namespace ns_BSGraphics_Renderer_ClearBufferUAVSRV_BSGraphics_VertexBuffer {
-void BSD3DResourceCreator_AddSRVToRelease_BSGraphics_Buffer(void* manager);
-void BSD3DResourceCreator_AddUAVToRelease_BSGraphics_Buffer(void* manager, void* object);
+namespace ns_BSGraphics_Renderer_ClearBufferUAVSRV_VertexBuffer {
+void BSD3DResourceCreator_AddSRVToRelease_Buffer(void* manager);
+void BSD3DResourceCreator_AddUAVToRelease_Buffer(void* manager, void* object);
 
 struct Context
 {
@@ -2081,76 +5953,76 @@ extern "C" {
     extern ManagerHolder* BSGraphics_pData;
 }
 
-void BSGraphics_Renderer_ClearBufferUAVSRV_BSGraphics_VertexBuffer(void* source, Context* context)
+void BSGraphics_Renderer_ClearBufferUAVSRV_VertexBuffer(void* source, Context* context)
 {
     if (context->firstCount > 0u)
-        BSD3DResourceCreator_AddSRVToRelease_BSGraphics_Buffer(BSGraphics_pData->unknown008);
+        BSD3DResourceCreator_AddSRVToRelease_Buffer(BSGraphics_pData->unknown008);
     if (context->secondCount > 0u)
-        BSD3DResourceCreator_AddUAVToRelease_BSGraphics_Buffer(BSGraphics_pData->unknown008, context);
+        BSD3DResourceCreator_AddUAVToRelease_Buffer(BSGraphics_pData->unknown008, context);
 }
-}   // namespace ns_BSGraphics_Renderer_ClearBufferUAVSRV_BSGraphics_VertexBuffer
+}   // namespace ns_BSGraphics_Renderer_ClearBufferUAVSRV_VertexBuffer
 
 // @f4 0x141d0dc20
-namespace ns_BSGraphics_Renderer_CSSetBufferUAV_u_int_BSGraphics_IndexBuffer {
+namespace ns_BSGraphics_Renderer_CSSetBufferUAV_IndexBuffer {
 extern void* BSGraphics_pImmediateContext;
-void BSGraphics_WaitBufferUntilReady_BSGraphics_Buffer_ID3D11DeviceContext(void*, void*, void*);
+void BSGraphics_WaitBufferUntilReady_ID3D11DeviceContext(void*, void*, void*);
 void BSGraphics_CSSetBufferUAV(int, void*);
 
-void BSGraphics_Renderer_CSSetBufferUAV_u_int_BSGraphics_IndexBuffer(void* apArg1, int apArg2, void* apArg3)
+void BSGraphics_Renderer_CSSetBufferUAV_IndexBuffer(void* apArg1, int apArg2, void* apArg3)
 {
-    BSGraphics_WaitBufferUntilReady_BSGraphics_Buffer_ID3D11DeviceContext(apArg3, BSGraphics_pImmediateContext, apArg3);
+    BSGraphics_WaitBufferUntilReady_ID3D11DeviceContext(apArg3, BSGraphics_pImmediateContext, apArg3);
     BSGraphics_CSSetBufferUAV(apArg2, apArg3);
 }
-}   // namespace ns_BSGraphics_Renderer_CSSetBufferUAV_u_int_BSGraphics_IndexBuffer
+}   // namespace ns_BSGraphics_Renderer_CSSetBufferUAV_IndexBuffer
 
 // @f4 0x141d0dc60
-namespace ns_BSGraphics_Renderer_CSSetBufferSR_u_int_BSGraphics_IndexBuffer {
+namespace ns_BSGraphics_Renderer_CSSetBufferSR_IndexBuffer {
 extern void* BSGraphics_pImmediateContext;
-void BSGraphics_WaitBufferUntilReady_BSGraphics_Buffer_ID3D11DeviceContext(void*, void*, void*);
+void BSGraphics_WaitBufferUntilReady_ID3D11DeviceContext(void*, void*, void*);
 void BSGraphics_CSSetBufferSR(int, void*);
 
-void BSGraphics_Renderer_CSSetBufferSR_u_int_BSGraphics_IndexBuffer(void* apArg1, int apArg2, void* apArg3)
+void BSGraphics_Renderer_CSSetBufferSR_IndexBuffer(void* apArg1, int apArg2, void* apArg3)
 {
-    BSGraphics_WaitBufferUntilReady_BSGraphics_Buffer_ID3D11DeviceContext(apArg3, BSGraphics_pImmediateContext, apArg3);
+    BSGraphics_WaitBufferUntilReady_ID3D11DeviceContext(apArg3, BSGraphics_pImmediateContext, apArg3);
     BSGraphics_CSSetBufferSR(apArg2, apArg3);
 }
-}   // namespace ns_BSGraphics_Renderer_CSSetBufferSR_u_int_BSGraphics_IndexBuffer
+}   // namespace ns_BSGraphics_Renderer_CSSetBufferSR_IndexBuffer
 
 // @f4 0x141d0dca0
-namespace ns_BSGraphics_Renderer_CreateBufferSR_BSGraphics_IndexBuffer {
-// BSGraphics_Renderer_CreateBufferSR_BSGraphics_IndexBuffer: 16 bytes.
+namespace ns_BSGraphics_Renderer_CreateBufferSR_IndexBuffer {
+// BSGraphics_Renderer_CreateBufferSR_IndexBuffer: 16 bytes.
 // src: disasm analysis - global pointer chain tail call
 extern "C" void* BSGraphics_pData;
-extern "C" void BSD3DResourceCreator_AddSRVToCreate_BSGraphics_Buffer(void*);
+extern "C" void BSD3DResourceCreator_AddSRVToCreate_Buffer(void*);
 
-void BSGraphics_Renderer_CreateBufferSR_BSGraphics_IndexBuffer(void)
+void BSGraphics_Renderer_CreateBufferSR_IndexBuffer(void)
 {
     void* rcx = *reinterpret_cast<void**>(&BSGraphics_pData);
     rcx = *reinterpret_cast<void**>(reinterpret_cast<char*>(rcx) + 8);
-    BSD3DResourceCreator_AddSRVToCreate_BSGraphics_Buffer(rcx);
+    BSD3DResourceCreator_AddSRVToCreate_Buffer(rcx);
 }
-}   // namespace ns_BSGraphics_Renderer_CreateBufferSR_BSGraphics_IndexBuffer
+}   // namespace ns_BSGraphics_Renderer_CreateBufferSR_IndexBuffer
 
 // @f4 0x141d0dcc0
-namespace ns_BSGraphics_Renderer_CreateBufferUAV_BSGraphics_IndexBuffer {
+namespace ns_BSGraphics_Renderer_CreateBufferUAV_IndexBuffer {
 extern "C" {
     extern void* BSGraphics_pData;
 }
 
-extern "C" void BSD3DResourceCreator_AddUAVToCreate_BSGraphics_Buffer(void* rcx);
+extern "C" void BSD3DResourceCreator_AddUAVToCreate_Buffer(void* rcx);
 
-void BSGraphics_Renderer_CreateBufferUAV_BSGraphics_IndexBuffer() {
+void BSGraphics_Renderer_CreateBufferUAV_IndexBuffer() {
     void* base = BSGraphics_pData;
     void* target = *(void**)((uint8_t*)base + 0x8);
 
-    BSD3DResourceCreator_AddUAVToCreate_BSGraphics_Buffer(target);
+    BSD3DResourceCreator_AddUAVToCreate_Buffer(target);
 }
-}   // namespace ns_BSGraphics_Renderer_CreateBufferUAV_BSGraphics_IndexBuffer
+}   // namespace ns_BSGraphics_Renderer_CreateBufferUAV_IndexBuffer
 
 // @f4 0x141d0dce0
-namespace ns_BSGraphics_Renderer_ClearBufferUAVSRV_BSGraphics_IndexBuffer {
-void BSD3DResourceCreator_AddSRVToRelease_BSGraphics_Buffer(void* manager);
-void BSD3DResourceCreator_AddUAVToRelease_BSGraphics_Buffer(void* manager, void* object);
+namespace ns_BSGraphics_Renderer_ClearBufferUAVSRV_IndexBuffer {
+void BSD3DResourceCreator_AddSRVToRelease_Buffer(void* manager);
+void BSD3DResourceCreator_AddUAVToRelease_Buffer(void* manager, void* object);
 
 struct Context
 {
@@ -2169,17 +6041,17 @@ extern "C" {
     extern ManagerHolder* BSGraphics_pData;
 }
 
-void BSGraphics_Renderer_ClearBufferUAVSRV_BSGraphics_IndexBuffer(void* source, Context* context)
+void BSGraphics_Renderer_ClearBufferUAVSRV_IndexBuffer(void* source, Context* context)
 {
     if (context->firstCount > 0u)
-        BSD3DResourceCreator_AddSRVToRelease_BSGraphics_Buffer(BSGraphics_pData->unknown008);
+        BSD3DResourceCreator_AddSRVToRelease_Buffer(BSGraphics_pData->unknown008);
     if (context->secondCount > 0u)
-        BSD3DResourceCreator_AddUAVToRelease_BSGraphics_Buffer(BSGraphics_pData->unknown008, context);
+        BSD3DResourceCreator_AddUAVToRelease_Buffer(BSGraphics_pData->unknown008, context);
 }
-}   // namespace ns_BSGraphics_Renderer_ClearBufferUAVSRV_BSGraphics_IndexBuffer
+}   // namespace ns_BSGraphics_Renderer_ClearBufferUAVSRV_IndexBuffer
 
 // @f4 0x141d0dd30
-namespace ns_BSGraphics_Renderer_GetTriShapeDataAccess_BSGraphics_TriShape_bool {
+namespace ns_BSGraphics_Renderer_GetTriShapeDataAccess_TriShape {
 struct Arg1;
 
 struct Arg1
@@ -2191,11 +6063,11 @@ struct Arg1
 
 void BSGraphics_CreateTriShapeDataAccess(unsigned __int64, unsigned __int64);
 
-void BSGraphics_Renderer_GetTriShapeDataAccess_BSGraphics_TriShape_bool(void*, Arg1* apArg1)
+void BSGraphics_Renderer_GetTriShapeDataAccess_TriShape(void*, Arg1* apArg1)
 {
 	BSGraphics_CreateTriShapeDataAccess(apArg1->u8, apArg1->u10);
 }
-}   // namespace ns_BSGraphics_Renderer_GetTriShapeDataAccess_BSGraphics_TriShape_bool
+}   // namespace ns_BSGraphics_Renderer_GetTriShapeDataAccess_TriShape
 
 // @f4 0x141d0dd50
 namespace ns_BSGraphics_Renderer_GetDynamicTriShapeStaticDataAccess {
@@ -2217,14 +6089,14 @@ void BSGraphics_Renderer_GetDynamicTriShapeStaticDataAccess(void*, Arg1* apArg1)
 }   // namespace ns_BSGraphics_Renderer_GetDynamicTriShapeStaticDataAccess
 
 // @f4 0x141d0dd70
-namespace ns_BSGraphics_Renderer_GetTriShapeDataAccess_BSGraphics_IndexBuffer_bool {
+namespace ns_BSGraphics_Renderer_GetTriShapeDataAccess_IndexBuffer {
 void BSGraphics_CreateTriShapeDataAccess(int);
 
-void BSGraphics_Renderer_GetTriShapeDataAccess_BSGraphics_IndexBuffer_bool()
+void BSGraphics_Renderer_GetTriShapeDataAccess_IndexBuffer()
 {
     BSGraphics_CreateTriShapeDataAccess(0);
 }
-}   // namespace ns_BSGraphics_Renderer_GetTriShapeDataAccess_BSGraphics_IndexBuffer_bool
+}   // namespace ns_BSGraphics_Renderer_GetTriShapeDataAccess_IndexBuffer
 
 // @f4 0x141d0dd80
 namespace ns_BSGraphics_Renderer_GetTriShapeDataIsReady {
@@ -2373,11 +6245,11 @@ public:
 
 extern Type* BSGraphics_pImmediateContext;
 extern unsigned __int64 BSGraphics_TriShapeDataAccessCache_pAlloc;
-extern char EventQueryPool_2[];
+extern char EventQueryPool[];
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 unsigned char BSTLocklessQueue_PtrMultiProdCons_ID3D11Query_256_0_TryAdd(void*, Type2_0*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
-void BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_BSGraphicsRenderer_4(unsigned __int64, Arg1*);
+void BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_56_BSGraphics(unsigned __int64, Arg1*);
 
 void BSGraphics_Renderer_ReleaseTriShapeDataAccess(Object* apThis, Arg1* apArg1)
 {
@@ -2385,7 +6257,7 @@ void BSGraphics_Renderer_ReleaseTriShapeDataAccess(Object* apThis, Arg1* apArg1)
 	{
 	EnterCriticalSection(&apThis->k2590);
 	Type2_0* v0 = apArg1->p0;
-	unsigned char r1 = BSTLocklessQueue_PtrMultiProdCons_ID3D11Query_256_0_TryAdd(EventQueryPool_2, apArg1->p0);
+	unsigned char r1 = BSTLocklessQueue_PtrMultiProdCons_ID3D11Query_256_0_TryAdd(EventQueryPool, apArg1->p0);
 	if (!(unsigned char)r1)
 	{
 	v0->V2();
@@ -2394,7 +6266,7 @@ void BSGraphics_Renderer_ReleaseTriShapeDataAccess(Object* apThis, Arg1* apArg1)
 	apArg1->p8->V2();
 	LeaveCriticalSection(&apThis->k2590);
 	}
-	BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_BSGraphicsRenderer_4(BSGraphics_TriShapeDataAccessCache_pAlloc, apArg1);
+	BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_56_BSGraphics(BSGraphics_TriShapeDataAccessCache_pAlloc, apArg1);
 }
 }   // namespace ns_BSGraphics_Renderer_ReleaseTriShapeDataAccess
 
@@ -2486,6 +6358,1770 @@ namespace BSGraphics
 }
 }   // namespace ns_BSGraphics_Renderer_ConvertTriShapeToDynamicTriShape
 
+// @f4 0x141d0e000
+namespace ns_BSGraphics_Renderer_UpdateIndexBufferForInstancing {
+struct InstanceBatch;
+struct RenderGeometry
+{
+    uint8_t geometryState[0x160];
+    uint32_t triangleCount;
+    uint16_t vertexCount;
+};
+
+uint32_t BSGraphics_Renderer_UpdateIndexBufferForInstancing(const InstanceBatch*, const RenderGeometry* geometry)
+{
+    const uint32_t maxIndexCount = UINT16_MAX;
+    const uint32_t indexLimit = maxIndexCount / (geometry->triangleCount * 3);
+    const uint32_t vertexLimit = maxIndexCount / geometry->vertexCount;
+    return vertexLimit < indexLimit ? vertexLimit : indexLimit;
+}
+}   // namespace ns_BSGraphics_Renderer_UpdateIndexBufferForInstancing
+
+// @f4 0x141d0e040
+namespace ns_BSGraphics_Renderer_CreateStructuredBuffer {
+uint64_t BSD3DResourceCreator_AddStructuredBufferToCreate(uint64_t, uint64_t, uint64_t);
+
+uint64_t BSGraphics_Renderer_CreateStructuredBuffer(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5, uint64_t arg6, uint64_t arg7, uint64_t arg8)
+{
+    struct LocalHelperState1 {
+        uint64_t value1;
+        uint64_t value2;
+        uint32_t value3;
+        uint32_t value4;
+        uint8_t value5;
+        uint8_t value6;
+        uint8_t value7;
+    };
+    LocalHelperState1 localState1;
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
+    localState1.value4 = static_cast<uint32_t>(arg3);
+    localState1.value1 = static_cast<uint64_t>(0);
+    localState1.value2 = static_cast<uint64_t>(0);
+    localState1.value3 = static_cast<uint32_t>(arg2);
+    localState1.value6 = static_cast<uint8_t>(static_cast<uint32_t>(static_cast<uint8_t>(arg5)));
+    localState1.value5 = static_cast<uint8_t>(arg4);
+    localState1.value7 = static_cast<uint8_t>(static_cast<uint32_t>(static_cast<uint8_t>(arg8)));
+    const uint64_t callResult1 = BSD3DResourceCreator_AddStructuredBufferToCreate(value1, reinterpret_cast<uintptr_t>(&localState1), arg6);
+    return callResult1;
+}
+}   // namespace ns_BSGraphics_Renderer_CreateStructuredBuffer
+
+// @f4 0x141d0e0a0
+namespace ns_BSGraphics_Renderer_CSSetStructuredBufferUAV {
+extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObjectEx(void* handle, unsigned long ms, int alertable);
+
+struct ID3D11UnorderedAccessView;
+
+struct DeviceContext
+{
+    struct Methods
+    {
+        void* before[68];
+        void (*CSSetUnorderedAccessViews)(DeviceContext* self, unsigned start, unsigned num, ID3D11UnorderedAccessView* const* views, const unsigned* counts);
+    };
+    Methods* methods;
+};
+
+struct EventFlag
+{
+    void* handle;
+};
+
+struct RenderState
+{
+    char pad[0x24];
+    unsigned dirtyMask;
+};
+
+struct Context
+{
+    char pad[0x1b70];
+    RenderState state;
+};
+
+namespace BSGraphics {
+
+class StructuredBuffer
+{
+public:
+    void* pBuffer;
+    void* pShaderResource;
+    ID3D11UnorderedAccessView* pUnorderedAccess;
+    void* pReadBackBuffer;
+    void* pQuery;
+    EventFlag* pRequestEventToWait;
+    unsigned PendingRequests;
+    unsigned uiElements;
+    unsigned uiRefCount;
+};
+
+class Renderer
+{
+public:
+    void CSSetStructuredBufferUAV(unsigned int auiSlot, StructuredBuffer* apBuffer);
+};
+
+}
+
+extern __declspec(thread) DeviceContext* BSGraphics_pContext;
+extern __declspec(thread) Context* BSGraphics_pCurContext;
+extern Context* BSGraphics_pDefaultContext;
+extern ID3D11UnorderedAccessView* pnullview_BSGraphicsRenderer_4;
+
+// src: PC_PDB_2019 0x141d0e0a0
+void BSGraphics::Renderer::CSSetStructuredBufferUAV(unsigned int auiSlot, StructuredBuffer* apBuffer)
+{
+    ID3D11UnorderedAccessView** view;
+    if (apBuffer) {
+        if (apBuffer->PendingRequests > 0)
+            WaitForSingleObjectEx(apBuffer->pRequestEventToWait->handle, 0xffffffff, 0);
+        view = &apBuffer->pUnorderedAccess;
+    } else {
+        view = &pnullview_BSGraphicsRenderer_4;
+    }
+    DeviceContext* ctx = BSGraphics_pContext;
+    ctx->methods->CSSetUnorderedAccessViews(ctx, auiSlot, 1, view, 0);
+    RenderState& state = BSGraphics_pCurContext ? BSGraphics_pCurContext->state : BSGraphics_pDefaultContext->state;
+    state.dirtyMask &= ~(1u << auiSlot);
+}
+}   // namespace ns_BSGraphics_Renderer_CSSetStructuredBufferUAV
+
+// @f4 0x141d0e160
+namespace ns_BSGraphics_Renderer_CSSetStructuredBufferSR {
+// src: PC_PDB_2019 0x141d0e160
+
+namespace BSGraphics {
+
+class StructuredBuffer
+{
+public:
+    void* pBuffer;                       // +0x00
+    void* pShaderResource;               // +0x08
+    void* pUnorderedAccess;              // +0x10
+    void* pReadBackBuffer;               // +0x18
+    void* pQuery;                        // +0x20
+    void* pRequestEventToWait;           // +0x28
+    unsigned int PendingRequests;        // +0x30
+};
+
+class Renderer
+{
+public:
+    void CSSetStructuredBufferSR(unsigned int auiSlot, StructuredBuffer* apBuffer);
+};
+
+} // namespace BSGraphics
+
+extern "C" __declspec(thread) void* BSGraphics_pContext;
+extern "C" __declspec(thread) void* BSGraphics_pCurContext;
+extern "C" unsigned char pnullview_BSGraphicsRenderer_5;
+extern "C" void* BSGraphics_pDefaultContext;
+extern "C" __declspec(dllimport) unsigned long WaitForSingleObjectEx(void* handle, unsigned long wait, unsigned long alertable);
+
+void BSGraphics::Renderer::CSSetStructuredBufferSR(unsigned int auiSlot, BSGraphics::StructuredBuffer* apBuffer)
+{
+    void* pView;
+    if (apBuffer)
+    {
+        if (apBuffer->PendingRequests > 0)
+            WaitForSingleObjectEx(*(void**)apBuffer->pRequestEventToWait, 0xffffffff, 0);
+        pView = &apBuffer->pShaderResource;
+    }
+    else
+    {
+        pView = &pnullview_BSGraphicsRenderer_5;
+    }
+
+    void* d3dDevice = BSGraphics_pContext;
+    unsigned int one = 1;
+    ((void (__fastcall **)(void*, unsigned int, unsigned int, void*))*(void**)((char*)d3dDevice))[0x218 / 8](
+        d3dDevice, auiSlot, one, pView);
+
+    void* pFinal;
+    if (BSGraphics_pCurContext)
+        pFinal = (void*)((char*)BSGraphics_pCurContext + 0x1b70);
+    else
+        pFinal = (void*)((char*)BSGraphics_pDefaultContext + 0x1b70);
+    unsigned int mask = ~(one << auiSlot);
+    *(unsigned int*)((char*)pFinal + 0x1c) &= mask;
+}
+}   // namespace ns_BSGraphics_Renderer_CSSetStructuredBufferSR
+
+// @f4 0x141d0e210
+namespace ns_BSGraphics_Renderer_VSSetStructuredBufferSR {
+// src: PC_PDB_2019 0x141d0e210
+
+// Private stand-ins until include/ has the types.
+
+// src: PDB 1.10.155 (the first member)
+class BSEventFlag
+{
+public:
+    HANDLE hEvent;
+};
+
+namespace BSGraphics
+{
+// src: PDB 1.10.155 (members)
+class StructuredBuffer
+{
+public:
+    uint8_t unknown000[8];
+    ID3D11ShaderResourceView* pShaderResource;
+    uint8_t unknown010[0x18];
+    BSEventFlag* pRequestEventToWait;
+    unsigned int PendingRequests;
+    uint8_t unknown034[0xC];
+};
+
+// src: PDB 1.10.155 (member, size 0x910)
+struct RendererShadowState
+{
+    uint8_t unknown000[4];
+    int uiVSTextureDirty;
+    uint8_t unknown008[0x908];
+};
+
+// src: PDB 1.10.155 (member)
+class Context
+{
+public:
+    uint8_t unknown0000[0x1B70];
+    RendererShadowState ShadowState;
+    uint8_t unknown2480[0xB70];
+};
+}
+
+extern __declspec(thread) BSGraphics::Context* BSGraphics_pCurContext;  // BSGraphics::pCurContext (src: PDB 1.10.155)
+extern BSGraphics::Context* BSGraphics_pDefaultContext;                     // BSGraphics::pDefaultContext (src: PDB 1.10.155)
+extern __declspec(thread) ID3D11DeviceContext* BSGraphics_pContext;  // this thread's device context
+extern ID3D11ShaderResourceView* pnullview_BSGraphicsRenderer_6;                // the null shader resource view
+
+namespace BSGraphics
+{
+// The renderer state of this thread's context, else of the default context.
+inline RendererShadowState& GetRendererShadowState()
+{
+    Context* pcontext = BSGraphics_pCurContext;
+    return pcontext ? pcontext->ShadowState : BSGraphics_pDefaultContext->ShadowState;
+}
+
+// src: PDB 1.10.155 (VSSetStructuredBufferSR and its parameters)
+class Renderer
+{
+public:
+    void VSSetStructuredBufferSR(unsigned int auiSlot, StructuredBuffer* apBuffer);
+};
+
+void Renderer::VSSetStructuredBufferSR(unsigned int auiSlot, StructuredBuffer* apBuffer)
+{
+    ID3D11ShaderResourceView** ppResource;
+    if (apBuffer)
+    {
+        if (apBuffer->PendingRequests > 0)
+            WaitForSingleObjectEx(apBuffer->pRequestEventToWait->hEvent, INFINITE, FALSE);
+        ppResource = &apBuffer->pShaderResource;
+    }
+    else
+    {
+        ppResource = &pnullview_BSGraphicsRenderer_6;
+    }
+    BSGraphics_pContext->VSSetShaderResources(auiSlot, 1, ppResource);
+    GetRendererShadowState().uiVSTextureDirty &= ~(1 << auiSlot);
+}
+}
+}   // namespace ns_BSGraphics_Renderer_VSSetStructuredBufferSR
+
+// @f4 0x141d0e2c0
+namespace ns_BSGraphics_Renderer_PSSetStructuredBufferSR {
+extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObjectEx(
+    void* event, unsigned long milliseconds, int alertable);
+
+struct GUID;
+struct IUnknown;
+struct ID3D11Device;
+
+struct ID3D11Buffer;
+struct ID3D11UnorderedAccessView;
+struct ID3D11Query;
+struct ID3D11ShaderResourceView;
+
+struct PixelShaderDeviceContext
+{
+    virtual long QueryInterface(const GUID& iid, void** object) = 0;
+    virtual unsigned long AddRef() = 0;
+    virtual unsigned long Release() = 0;
+    virtual void GetDevice(ID3D11Device** device) = 0;
+    virtual long GetPrivateData(const GUID& guid, unsigned int* size, void* data) = 0;
+    virtual long SetPrivateData(const GUID& guid, unsigned int size, const void* data) = 0;
+    virtual long SetPrivateDataInterface(const GUID& guid, const IUnknown* object) = 0;
+    virtual void VSSetConstantBuffers(unsigned int startSlot, unsigned int count, ID3D11Buffer* const* buffers) = 0;
+    virtual void PSSetShaderResources(unsigned int startSlot, unsigned int count, ID3D11ShaderResourceView* const* resources) = 0;
+};
+
+class BSEventFlag
+{
+public:
+    void* event;
+
+    void Wait() const
+    {
+        WaitForSingleObjectEx(event, 0xffffffffUL, 0);
+    }
+};
+
+namespace BSGraphics
+{
+    class StructuredBuffer
+    {
+    public:
+        ID3D11Buffer* pBuffer;
+        ID3D11ShaderResourceView* pShaderResource;
+        ID3D11UnorderedAccessView* pUnorderedAccess;
+        ID3D11Buffer* pReadBackBuffer;
+        ID3D11Query* pQuery;
+        BSEventFlag* pRequestEventToWait;
+        unsigned int PendingRequests;
+        unsigned int uiElements;
+        unsigned int uiRefCount;
+    };
+
+    class Renderer
+    {
+    public:
+        void PSSetStructuredBufferSR(unsigned int auiSlot, StructuredBuffer* apBuffer);
+    };
+}
+
+struct ShaderResourceBindings
+{
+    unsigned int dirtyState;
+    unsigned int dirtyVertexResources;
+    unsigned int dirtyPixelResources;
+    unsigned int dirtyVertexSamplers;
+    unsigned int dirtyPixelSamplers;
+    unsigned int pendingPixelResources;
+};
+
+struct RenderContext
+{
+    ShaderResourceBindings& Bindings()
+    {
+        const size_t bindingsOffset = 0x1b70;
+        return *reinterpret_cast<ShaderResourceBindings*>(reinterpret_cast<char*>(this) + bindingsOffset);
+    }
+};
+
+extern __declspec(thread) PixelShaderDeviceContext* BSGraphics_pContext;
+extern __declspec(thread) RenderContext* BSGraphics_pCurContext;
+extern RenderContext* BSGraphics_pDefaultContext;
+extern ID3D11ShaderResourceView* pnullview_BSGraphicsRenderer_7;
+
+void BSGraphics::Renderer::PSSetStructuredBufferSR(unsigned int auiSlot, StructuredBuffer* apBuffer)
+{
+    ID3D11ShaderResourceView* const* resources;
+    if (apBuffer)
+    {
+        if (apBuffer->PendingRequests > 0)
+            apBuffer->pRequestEventToWait->Wait();
+        resources = &apBuffer->pShaderResource;
+    }
+    else
+    {
+        resources = &pnullview_BSGraphicsRenderer_7;
+    }
+
+    const unsigned int count = 1;
+    BSGraphics_pContext->PSSetShaderResources(auiSlot, count, resources);
+
+    RenderContext* context = BSGraphics_pCurContext;
+    ShaderResourceBindings& bindings = context ? context->Bindings() : BSGraphics_pDefaultContext->Bindings();
+    bindings.pendingPixelResources &= ~(count << auiSlot);
+}
+}   // namespace ns_BSGraphics_Renderer_PSSetStructuredBufferSR
+
+// @f4 0x141d0e370
+namespace ns_BSGraphics_Renderer_MarkStructuredBufferForReadBack {
+class BSEventFlag
+{
+public:
+    HANDLE event;
+};
+
+template <class T>
+class BSTAtomicValue
+{
+public:
+    T value;
+};
+
+namespace BSTLocklessQueue
+{
+    template <class T, int Capacity, int Flags>
+    class PtrMultiProdCons
+    {
+    public:
+        T* Next();
+    };
+}
+
+struct BSTObjectArenaHeapAlloc;
+template <class T, class Allocator, int Count>
+class BSTObjectArena
+{
+public:
+    void Add(T value)
+    {
+        void* entry = Reserve();
+        if (entry)
+            new (entry) T(value);
+    }
+
+private:
+    void* Reserve();
+};
+
+namespace BSGraphics
+{
+    class StructuredBuffer
+    {
+    public:
+        ID3D11Buffer* pBuffer;
+        ID3D11ShaderResourceView* pShaderResource;
+        ID3D11UnorderedAccessView* pUnorderedAccess;
+        ID3D11Buffer* pReadBackBuffer;
+        ID3D11Query* pQuery;
+        BSEventFlag* pRequestEventToWait;
+        BSTAtomicValue<unsigned int> PendingRequests;
+        unsigned int uiElements;
+        unsigned int uiRefCount;
+    };
+
+    class Renderer
+    {
+    public:
+        void MarkStructuredBufferForReadBack(StructuredBuffer* apBuffer);
+    };
+}
+
+extern BSTLocklessQueue::PtrMultiProdCons<ID3D11Query, 256, 0> EventQueryPool;
+extern ID3D11Device* BSGraphics_pDevice;
+extern __declspec(thread) ID3D11DeviceContext* BSGraphics_pContext;
+extern ID3D11DeviceContext* BSGraphics_pImmediateContext;
+extern BSTObjectArena<BSGraphics::StructuredBuffer*, BSTObjectArenaHeapAlloc, 128>* BSGraphics_pPendingStructuredBuffer;
+
+// src: PC_PDB_2019 0x141d0e370
+void BSGraphics::Renderer::MarkStructuredBufferForReadBack(StructuredBuffer* apBuffer)
+{
+    if (apBuffer) {
+        ID3D11Query* query = EventQueryPool.Next();
+        if (!query) {
+            D3D11_QUERY_DESC desc = { D3D11_QUERY_EVENT, 0 };
+            BSGraphics_pDevice->CreateQuery(&desc, &query);
+        }
+        apBuffer->pQuery = query;
+        if (apBuffer->PendingRequests.value > 0)
+            WaitForSingleObjectEx(apBuffer->pRequestEventToWait->event, INFINITE, FALSE);
+
+        ID3D11Resource* presource;
+        apBuffer->pShaderResource->GetResource(&presource);
+        BSGraphics_pContext->CopyResource(apBuffer->pReadBackBuffer, presource);
+        BSGraphics_pImmediateContext->End(apBuffer->pQuery);
+        presource->Release();
+
+        if (BSGraphics_pPendingStructuredBuffer)
+            BSGraphics_pPendingStructuredBuffer->Add(apBuffer);
+    }
+}
+}   // namespace ns_BSGraphics_Renderer_MarkStructuredBufferForReadBack
+
+// @f4 0x141d0e460
+namespace ns_BSGraphics_Renderer_UpdateStructuredBuffer {
+// src: PC_PDB_2019 0x141d0e460
+
+extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObjectEx(void* hHandle, unsigned long dwMilliseconds, int bAlertable);
+extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dst, size_t dstSize, const void* src, size_t count);
+
+struct ID3D11Buffer;
+struct ID3D11Resource;
+
+// The mapped view of a resource.
+struct MappedSubresource {
+    void* pData;
+    unsigned int RowPitch;
+    unsigned int DepthPitch;
+};
+
+// The immediate device context: Map and Unmap by vtable position.
+class DeviceContext {
+public:
+    virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03(); virtual void V04();
+    virtual void V05(); virtual void V06(); virtual void V07(); virtual void V08(); virtual void V09();
+    virtual void V10(); virtual void V11(); virtual void V12(); virtual void V13();
+    virtual long Map(ID3D11Resource* pResource, unsigned int Subresource, int MapType, unsigned int MapFlags,
+                     MappedSubresource* pMappedResource);
+    virtual void Unmap(ID3D11Resource* pResource, unsigned int Subresource);
+};
+
+extern DeviceContext* BSGraphics_pImmediateContext;
+
+class BSD3DResourceCreator {
+public:
+    enum EscalationResourceId { };
+    void EscalatePriorityForResource(const void* apResource, EscalationResourceId aeId);
+};
+
+struct ResourceOwner {
+    uint8_t unk00[0x08];
+    BSD3DResourceCreator* pCreator;
+};
+
+extern ResourceOwner* BSGraphics_pData;
+
+// An event handle the loader signals when a request finishes.
+struct BSEventFlag {
+    void* hEvent;
+};
+
+namespace BSGraphics {
+
+class StructuredBuffer {
+public:
+    ID3D11Buffer* pBuffer;
+    void* pShaderResource;
+    void* pUnorderedAccess;
+    ID3D11Buffer* pReadBackBuffer;
+    void* pQuery;
+    BSEventFlag* pRequestEventToWait;
+    unsigned int PendingRequests;
+    unsigned int uiElements;
+    unsigned int uiRefCount;
+};
+
+class Renderer {
+public:
+    void UpdateStructuredBuffer(StructuredBuffer* apBuffer, const void* apSrc, unsigned int auiElementSize,
+                                unsigned int auiElementCount);
+};
+
+// Waits for any pending load of the buffer, then copies the elements into it.
+void Renderer::UpdateStructuredBuffer(StructuredBuffer* apBuffer, const void* apSrc, unsigned int auiElementSize,
+                                      unsigned int auiElementCount)
+{
+    if (apBuffer->PendingRequests > 0)
+        BSGraphics_pData->pCreator->EscalatePriorityForResource(apBuffer, (BSD3DResourceCreator::EscalationResourceId)1);
+    if (apBuffer->PendingRequests > 0)
+        WaitForSingleObjectEx(apBuffer->pRequestEventToWait->hEvent, 0xffffffff, 0);
+    unsigned int uiCount = auiElementCount;
+    if (!uiCount)
+        uiCount = apBuffer->uiElements;
+    MappedSubresource kmappedResource;
+    BSGraphics_pImmediateContext->Map((ID3D11Resource*)apBuffer->pBuffer, 0, 4, 0, &kmappedResource);
+    unsigned int uiBytes = uiCount * auiElementSize;
+    memcpy_s(kmappedResource.pData, uiBytes, apSrc, uiBytes);
+    BSGraphics_pImmediateContext->Unmap((ID3D11Resource*)apBuffer->pBuffer, 0);
+}
+
+}
+}   // namespace ns_BSGraphics_Renderer_UpdateStructuredBuffer
+
+// @f4 0x141d0e530
+namespace ns_BSGraphics_Renderer_ReadBackStructuredBuffer {
+struct Arg1;
+class Type;
+struct Localm18;
+
+struct Arg1
+{
+	char pad00[0x18];
+	unsigned __int64 u18;
+	char pad20[0x14];
+	unsigned int u34;
+};
+
+class Type
+{
+
+public:
+	virtual void V0();
+	virtual void V1();
+	virtual void V2();
+	virtual void V3();
+	virtual void V4();
+	virtual void V5();
+	virtual void V6();
+	virtual void V7();
+	virtual void V8();
+	virtual void V9();
+	virtual void V10();
+	virtual void V11();
+	virtual void V12();
+	virtual void V13();
+	virtual void V14(unsigned __int64, unsigned int, unsigned int, unsigned int, void*);
+	virtual void V15(unsigned __int64, unsigned int);
+};
+
+struct Localm18
+{
+	unsigned __int64 u0;
+	char pad08[0x8];
+};
+
+extern Type* BSGraphics_pImmediateContext;
+extern "C" __declspec(dllimport) int __cdecl memcpy_s(void*, size_t, const void*, size_t);
+
+void BSGraphics_Renderer_ReadBackStructuredBuffer(void*, Arg1* apArg1, unsigned __int64 auiArg2, unsigned int auiArg3, unsigned int auiArg4)
+{
+	Localm18 kLocalm18;
+	unsigned int v0;
+	v0 = (unsigned int)auiArg4;
+	if (!(unsigned int)auiArg4)
+	{
+	v0 = apArg1->u34;
+	}
+	BSGraphics_pImmediateContext->V14(apArg1->u18, 0, 1, 0, &kLocalm18);
+	memcpy_s((void*)auiArg2, v0 * (unsigned int)auiArg3, (const void*)kLocalm18.u0, v0 * (unsigned int)auiArg3);
+	BSGraphics_pImmediateContext->V15(apArg1->u18, 0);
+}
+}   // namespace ns_BSGraphics_Renderer_ReadBackStructuredBuffer
+
+// @f4 0x141d0e5d0
+namespace ns_BSGraphics_Renderer_WriteToStructuredBuffer {
+struct Arg1;
+struct Type1_28;
+struct Localm18;
+class Type;
+class Type4_8;
+struct Local10;
+class LocalType;
+class Type7_0;
+
+struct Arg1
+{
+	char pad00[0x8];
+	Type4_8* p8;
+	char pad10[0x8];
+	unsigned __int64 u18;
+	char pad20[0x8];
+	Type1_28* p28;
+	unsigned int u30;
+	unsigned int u34;
+};
+
+struct Type1_28
+{
+	unsigned __int64 u0;
+};
+
+struct Localm18
+{
+	unsigned __int64 u0;
+};
+
+class Type
+{
+
+public:
+	virtual void V0();
+	virtual void V1();
+	virtual void V2();
+	virtual void V3();
+	virtual void V4();
+	virtual void V5();
+	virtual void V6();
+	virtual void V7();
+	virtual void V8();
+	virtual void V9();
+	virtual void V10();
+	virtual void V11();
+	virtual void V12();
+	virtual void V13();
+	virtual void V14(unsigned __int64, unsigned int, unsigned int, unsigned int, void*);
+	virtual void V15(unsigned __int64, unsigned int);
+};
+
+class Type4_8
+{
+
+public:
+	virtual void V0();
+	virtual void V1();
+	virtual void V2();
+	virtual void V3();
+	virtual void V4();
+	virtual void V5();
+	virtual void V6();
+	virtual void V7(void*);
+};
+
+struct Local10
+{
+	Type7_0* p0;
+};
+
+class LocalType
+{
+
+public:
+	virtual void V0();
+	virtual void V1();
+	virtual void V2();
+	virtual void V3();
+	virtual void V4();
+	virtual void V5();
+	virtual void V6();
+	virtual void V7();
+	virtual void V8();
+	virtual void V9();
+	virtual void V10();
+	virtual void V11();
+	virtual void V12();
+	virtual void V13();
+	virtual void V14();
+	virtual void V15();
+	virtual void V16();
+	virtual void V17();
+	virtual void V18();
+	virtual void V19();
+	virtual void V20();
+	virtual void V21();
+	virtual void V22();
+	virtual void V23();
+	virtual void V24();
+	virtual void V25();
+	virtual void V26();
+	virtual void V27();
+	virtual void V28();
+	virtual void V29();
+	virtual void V30();
+	virtual void V31();
+	virtual void V32();
+	virtual void V33();
+	virtual void V34();
+	virtual void V35();
+	virtual void V36();
+	virtual void V37();
+	virtual void V38();
+	virtual void V39();
+	virtual void V40();
+	virtual void V41();
+	virtual void V42();
+	virtual void V43();
+	virtual void V44();
+	virtual void V45();
+	virtual void V46();
+	virtual void V47(Type7_0*, unsigned __int64);
+};
+
+class Type7_0
+{
+
+public:
+	virtual void V0();
+	virtual void V1();
+	virtual void V2();
+};
+
+extern Type* BSGraphics_pImmediateContext;
+extern __declspec(thread) LocalType* BSGraphics_pContext;
+extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObjectEx(void*, unsigned long, int);
+extern "C" __declspec(dllimport) int __cdecl memcpy_s(void*, size_t, const void*, size_t);
+
+void BSGraphics_Renderer_WriteToStructuredBuffer(void*, Arg1* apArg1, unsigned __int64 auiArg2, unsigned int auiArg3, unsigned int auiArg4)
+{
+	Localm18 kLocalm18;
+	Local10 kLocal10;
+	if (apArg1)
+	{
+	if (apArg1->u30 > 0)
+	{
+	WaitForSingleObjectEx((void*)apArg1->p28->u0, (unsigned int)apArg1 | 0xffffffff, 0);
+	}
+	}
+	unsigned int v0;
+	v0 = (unsigned int)auiArg4;
+	if (!(unsigned int)auiArg4)
+	{
+	v0 = apArg1->u34;
+	}
+	BSGraphics_pImmediateContext->V14(apArg1->u18, 0, 2, 0, &kLocalm18);
+	memcpy_s((void*)kLocalm18.u0, v0 * (unsigned int)auiArg3, (const void*)auiArg2, v0 * (unsigned int)auiArg3);
+	BSGraphics_pImmediateContext->V15(apArg1->u18, 0);
+	apArg1->p8->V7(&kLocal10);
+	BSGraphics_pContext->V47(kLocal10.p0, apArg1->u18);
+	kLocal10.p0->V2();
+}
+}   // namespace ns_BSGraphics_Renderer_WriteToStructuredBuffer
+
+// @f4 0x141d0e6d0
+namespace ns_BSGraphics_Renderer_UpdatePendingBufferStatus {
+struct EventQuery;
+struct QueryMethods {
+  void *unknown, *addRef;
+  unsigned (*release)(EventQuery *);
+};
+struct EventQuery {
+  QueryMethods *methods;
+};
+struct RenderJob {
+  char renderState[0x20];
+  EventQuery *query;
+};
+struct DeviceContext;
+struct ContextMethods {
+  void (*deviceMethods[29])();
+  long (*getData)(DeviceContext *, EventQuery *, int *, unsigned, unsigned);
+};
+struct DeviceContext {
+  ContextMethods *methods;
+};
+extern DeviceContext *BSGraphics_pImmediateContext;
+struct QueryPool {
+  bool BSTLocklessQueue_PtrMultiProdCons_ID3D11Query_256_0_TryAdd(EventQuery *);
+};
+extern QueryPool EventQueryPool;
+
+struct JobPage {
+  RenderJob *items[128];
+  JobPage *next;
+  RenderJob **end() { return items + 128; }
+};
+struct JobIterator {
+  RenderJob **item;
+  JobPage *page;
+  JobIterator(RenderJob **value, JobPage *p) : item(value), page(p) {}
+  JobIterator(const JobIterator &it) : item(it.item), page(it.page) {}
+  void advance() {
+    if (++item >= page->end()) {
+      page = page->next;
+      if (page)
+        item = page->items;
+    }
+  }
+};
+struct JobQueue {
+  JobPage *head, **tailLink, *tail, *spare;
+  RenderJob **back, **front;
+  unsigned size;
+  JobIterator end() const {
+    RenderJob **value = back;
+    if (tail && value >= tail->end() && tail->next)
+      value = tail->next->items;
+    return JobIterator(value, 0);
+  }
+  JobIterator begin() const {
+    return front == back ? end() : JobIterator(head ? front : 0, head);
+  }
+  RenderJob **BSTObjectArena_Reserve_BSGraphics();
+  void recycle(JobPage *page) {
+    JobPage *next = head->next;
+    if (page == tail) {
+      back = 0;
+      front = 0;
+      tailLink = &head;
+      tail = 0;
+    } else {
+      front = next->items;
+    }
+    head->next = spare;
+    spare = head;
+    head = next;
+  }
+};
+extern JobQueue *BSGraphics_pPendingStructuredBuffer, *BSGraphics_pPendingStructuredBufferSwap;
+struct Renderer {
+  void UpdatePendingBufferStatus();
+};
+void Renderer::UpdatePendingBufferStatus() {
+  if (BSGraphics_pPendingStructuredBuffer && BSGraphics_pPendingStructuredBufferSwap) {
+    for (JobIterator it = BSGraphics_pPendingStructuredBuffer->begin(), stop = BSGraphics_pPendingStructuredBuffer->end();
+         it.item != stop.item; it.advance()) {
+      RenderJob *job = *it.item;
+      if (job->query) {
+        int completed;
+        if (BSGraphics_pImmediateContext->methods->getData(BSGraphics_pImmediateContext, job->query,
+                                            &completed, sizeof(completed),
+                                            1) >= 0 &&
+            completed) {
+          EventQuery *query = job->query;
+          if (!EventQueryPool.BSTLocklessQueue_PtrMultiProdCons_ID3D11Query_256_0_TryAdd(query))
+            query->methods->release(query);
+          job->query = 0;
+        } else {
+          RenderJob **slot = BSGraphics_pPendingStructuredBufferSwap->BSTObjectArena_Reserve_BSGraphics();
+          if (slot)
+            *slot = job;
+        }
+      }
+    }
+    JobQueue *queue = BSGraphics_pPendingStructuredBuffer;
+    while (queue->size) {
+      ++queue->front;
+      if (queue->front >= queue->head->end())
+        queue->recycle(queue->head);
+      --queue->size;
+    }
+    while (queue->head)
+      queue->recycle(queue->head);
+    queue->tail = 0;
+    queue->back = 0;
+    queue->front = 0;
+    queue->tailLink = &queue->head;
+    JobQueue *old = BSGraphics_pPendingStructuredBuffer;
+    BSGraphics_pPendingStructuredBuffer = BSGraphics_pPendingStructuredBufferSwap;
+    BSGraphics_pPendingStructuredBufferSwap = old;
+  }
+}
+}   // namespace ns_BSGraphics_Renderer_UpdatePendingBufferStatus
+
+// @f4 0x141d0e930
+namespace ns_BSGraphics_Renderer_IncRef_StructuredBuffer {
+// Object whose reference count is kept at offset 0x38. The fields ahead of the
+// count are not known yet, so they are named by their offsets.
+struct RefCountedAt38 {
+    uint32_t unk00;
+    uint32_t unk04;
+    uint32_t unk08;
+    uint32_t unk0c;
+    uint32_t unk10;
+    uint32_t unk14;
+    uint32_t unk18;
+    uint32_t unk1c;
+    uint32_t unk20;
+    uint32_t unk24;
+    uint32_t unk28;
+    uint32_t unk2c;
+    uint32_t unk30;
+    uint32_t unk34;
+    long refCount;
+};
+
+// Atomically raises the reference count of the object passed in the second
+// argument; the first argument is not used.
+void BSGraphics_Renderer_IncRef_StructuredBuffer(void* unused, RefCountedAt38* object)
+{
+    _InterlockedIncrement(&object->refCount);
+}
+}   // namespace ns_BSGraphics_Renderer_IncRef_StructuredBuffer
+
+// @f4 0x141d0e940
+namespace ns_BSGraphics_Renderer_DecRef_StructuredBuffer {
+void BSD3DResourceCreator_AddStructuredBufferToRelease(void* object);
+
+struct Object
+{
+    uint8_t unknown000[0x18];
+    void* target;
+    uint8_t unknown020[0x18];
+    long refCount;
+};
+
+void BSGraphics_Renderer_DecRef_StructuredBuffer(Object* owner, Object* object)
+{
+    if (_InterlockedDecrement(&object->refCount) == 0)
+        BSD3DResourceCreator_AddStructuredBufferToRelease(owner->target);
+}
+}   // namespace ns_BSGraphics_Renderer_DecRef_StructuredBuffer
+
+// @f4 0x141d0e960
+namespace ns_BSGraphics_Renderer_CopyBuffer_VertexBuffer {
+struct ID3D11Resource;
+
+struct D3D11_BOX
+{
+    uint32_t left;
+    uint32_t top;
+    uint32_t front;
+    uint32_t right;
+    uint32_t bottom;
+    uint32_t back;
+};
+
+struct ID3D11DeviceContext
+{
+    virtual void Slot00() = 0;
+    virtual void Slot01() = 0;
+    virtual void Slot02() = 0;
+    virtual void Slot03() = 0;
+    virtual void Slot04() = 0;
+    virtual void Slot05() = 0;
+    virtual void Slot06() = 0;
+    virtual void Slot07() = 0;
+    virtual void Slot08() = 0;
+    virtual void Slot09() = 0;
+    virtual void Slot0A() = 0;
+    virtual void Slot0B() = 0;
+    virtual void Slot0C() = 0;
+    virtual void Slot0D() = 0;
+    virtual void Slot0E() = 0;
+    virtual void Slot0F() = 0;
+    virtual void Slot10() = 0;
+    virtual void Slot11() = 0;
+    virtual void Slot12() = 0;
+    virtual void Slot13() = 0;
+    virtual void Slot14() = 0;
+    virtual void Slot15() = 0;
+    virtual void Slot16() = 0;
+    virtual void Slot17() = 0;
+    virtual void Slot18() = 0;
+    virtual void Slot19() = 0;
+    virtual void Slot1A() = 0;
+    virtual void Slot1B() = 0;
+    virtual void Slot1C() = 0;
+    virtual void Slot1D() = 0;
+    virtual void Slot1E() = 0;
+    virtual void Slot1F() = 0;
+    virtual void Slot20() = 0;
+    virtual void Slot21() = 0;
+    virtual void Slot22() = 0;
+    virtual void Slot23() = 0;
+    virtual void Slot24() = 0;
+    virtual void Slot25() = 0;
+    virtual void Slot26() = 0;
+    virtual void Slot27() = 0;
+    virtual void Slot28() = 0;
+    virtual void Slot29() = 0;
+    virtual void Slot2A() = 0;
+    virtual void Slot2B() = 0;
+    virtual void Slot2C() = 0;
+    virtual void Slot2D() = 0;
+    virtual void CopySubresourceRegion(
+        ID3D11Resource* pDstResource,
+        uint32_t DstSubresource,
+        uint32_t DstX,
+        uint32_t DstY,
+        uint32_t DstZ,
+        ID3D11Resource* pSrcResource,
+        uint32_t SrcSubresource,
+        const D3D11_BOX* pSrcBox) = 0;
+};
+
+extern __declspec(thread) ID3D11DeviceContext* BSGraphics_pContext;
+
+namespace BSGraphics
+{
+    enum ComputeContextId
+    {
+        kDefaultComputeContext = 0
+    };
+
+    class Buffer
+    {
+    public:
+        ID3D11Resource* pResource;
+    };
+
+    class VertexBuffer : public Buffer
+    {
+    };
+
+    void WaitBufferUntilReady(const Buffer* apBuffer, ID3D11DeviceContext* apContext);
+
+    inline void CopyBufferRegion(
+        ID3D11DeviceContext* apContext,
+        Buffer* apDstBuffer,
+        unsigned int aDstOffsetBytes,
+        const Buffer* apSrcBuffer,
+        unsigned int aSrcOffsetBytes,
+        unsigned int aSizeInBytes)
+    {
+        D3D11_BOX srcBox;
+        srcBox.left = aSrcOffsetBytes;
+        srcBox.right = aSrcOffsetBytes + aSizeInBytes;
+        srcBox.top = 0;
+        srcBox.bottom = 1;
+        srcBox.front = 0;
+        srcBox.back = 1;
+
+        apContext->CopySubresourceRegion(
+            apDstBuffer->pResource,
+            0,
+            aDstOffsetBytes,
+            0,
+            0,
+            apSrcBuffer->pResource,
+            0,
+            &srcBox);
+    }
+
+    class Renderer
+    {
+    public:
+        void CopyBuffer(
+            VertexBuffer* apDstBuffer,
+            unsigned int aDstOffsetBytes,
+            const VertexBuffer* apSrcBuffer,
+            unsigned int aSrcOffsetBytes,
+            unsigned int aSizeInBytes,
+            bool aFlush,
+            ComputeContextId aContextId);
+    };
+}
+
+// src: PC_PDB_2019 0x141d0e960
+void BSGraphics::Renderer::CopyBuffer(
+    BSGraphics::VertexBuffer* apDstBuffer,
+    unsigned int aDstOffsetBytes,
+    const BSGraphics::VertexBuffer* apSrcBuffer,
+    unsigned int aSrcOffsetBytes,
+    unsigned int aSizeInBytes,
+    bool,
+    BSGraphics::ComputeContextId)
+{
+    WaitBufferUntilReady(apDstBuffer, BSGraphics_pContext);
+    WaitBufferUntilReady(apSrcBuffer, BSGraphics_pContext);
+    CopyBufferRegion(BSGraphics_pContext, apDstBuffer, aDstOffsetBytes, apSrcBuffer, aSrcOffsetBytes, aSizeInBytes);
+}
+}   // namespace ns_BSGraphics_Renderer_CopyBuffer_VertexBuffer
+
+// @f4 0x141d0ea30
+namespace ns_BSGraphics_Renderer_CopyBuffer_IndexBuffer {
+namespace BSGraphics {
+    enum ComputeContextId {
+        COMPUTE_CONTEXT_DEFAULT = 0,
+    };
+
+    class Buffer {
+    public:
+        ID3D11Buffer* pBuffer;
+    };
+
+    class IndexBuffer : public Buffer {
+    };
+
+    void WaitBufferUntilReady(const Buffer* apBuffer, ID3D11DeviceContext* apContext) throw();
+    // The renderer's per-thread state; only the device context at +0 is used here.
+    struct ThreadContext {
+        ID3D11DeviceContext* pContext;
+    };
+
+    class Renderer {
+    public:
+        void CopyBuffer(IndexBuffer* apDstBuffer, unsigned int aDstOffsetBytes, const IndexBuffer* apSrcBuffer,
+                        unsigned int aSrcOffsetBytes, unsigned int aSizeInBytes, bool, ComputeContextId);
+
+        int8_t bSkipNextPresent;
+    };
+}
+
+extern __declspec(thread) BSGraphics::ThreadContext BSGraphics_pContext;   // .tls + 0xb18
+
+// src: PC_PDB_2019 0x141d0ea30
+void BSGraphics::Renderer::CopyBuffer(IndexBuffer* apDstBuffer, uint32_t aDstOffsetBytes, const IndexBuffer* apSrcBuffer,
+                                      uint32_t aSrcOffsetBytes, uint32_t aSizeInBytes, bool, ComputeContextId)
+{
+    __declspec(align(8)) D3D11_BOX srcBox;
+    WaitBufferUntilReady(apDstBuffer, BSGraphics_pContext.pContext);
+    auto t1 = BSGraphics_pContext.pContext;
+    WaitBufferUntilReady(apSrcBuffer, t1);
+
+    ID3D11DeviceContext* __restrict pContext = (&BSGraphics_pContext.pContext)[0];
+
+    srcBox.left = aSrcOffsetBytes;
+    (&srcBox.right)[0] = aSrcOffsetBytes + aSizeInBytes;
+    srcBox.top = 0;
+    srcBox.front = 0;
+    (&srcBox.bottom)[0] = 1;
+    auto t3 = apSrcBuffer->pBuffer;
+    (&srcBox.back)[0] = 1;
+    pContext->CopySubresourceRegion((apDstBuffer->pBuffer), 0, aDstOffsetBytes, 0, 0, t3, 0, &srcBox);
+}
+}   // namespace ns_BSGraphics_Renderer_CopyBuffer_IndexBuffer
+
+// @f4 0x141d0eb00
+namespace ns_BSGraphics_Renderer_CreateEmptyTexture {
+class BSNonReentrantSpinLock;
+
+namespace BSSmallBlockAllocatorUtil
+{
+    template <int Size, class Allocator, class Lock>
+    class TLockingUserPool
+    {
+    public:
+        void* Allocate();
+    };
+}
+
+class BSEventFlag;
+extern unsigned int BSGraphics_gState_uiFrameCount;
+namespace BSGraphics { struct ResourceCacheAllocator; }
+class BSD3DResourceCreator
+{
+public:
+    unsigned char unk00[0x90];
+    BSSmallBlockAllocatorUtil::TLockingUserPool<64, BSGraphics::ResourceCacheAllocator, BSNonReentrantSpinLock>* texturePool;
+};
+namespace BSGraphics
+{
+    struct TextureHeader
+    {
+        TextureHeader() : height(0), width(0), mipCount(0), format(0), flags(0), tileMode(0) {}
+        unsigned short height, width;
+        unsigned char mipCount, format, flags, tileMode;
+    };
+
+    struct TextureStreamData;
+    struct RendererShadowState;
+    class Texture
+    {
+    public:
+        Texture() : pSRView(0), pTexture2D(0), pUAView(0), pStreamData(0), pRequestEventToWait(0),
+                    Header(), PendingRequests(0), uiRefCount(0), uiCreationFrame(BSGraphics_gState_uiFrameCount),
+                    uiMinLOD(0), uiDegradeLevel(0), usDesiredDegradeLevel(0), usFlags(0) {}
+
+        ID3D11ShaderResourceView* pSRView;
+        ID3D11Texture2D* pTexture2D;
+        ID3D11UnorderedAccessView* pUAView;
+        TextureStreamData* pStreamData;
+        BSEventFlag* pRequestEventToWait;
+        TextureHeader Header;
+        unsigned int PendingRequests, uiRefCount, uiCreationFrame;
+        unsigned char uiMinLOD, uiDegradeLevel, usDesiredDegradeLevel, usFlags;
+    };
+
+    struct RenderTarget
+    {
+        ID3D11Texture2D* texture;
+        ID3D11Texture2D* copyTexture;
+        ID3D11RenderTargetView* rtView;
+        ID3D11ShaderResourceView* srView;
+        ID3D11ShaderResourceView* copySRView;
+        ID3D11UnorderedAccessView* uaView;
+    };
+
+    struct RendererWindow
+    {
+        HWND window;
+        int x, y, width, height;
+        IDXGISwapChain* swapChain;
+        RenderTarget swapChainRenderTarget;
+    };
+
+    struct DepthStencilTarget
+    {
+        ID3D11Texture2D* texture;
+        ID3D11DepthStencilView* dsView[4];
+        ID3D11DepthStencilView* dsViewReadOnlyDepth[4];
+        ID3D11DepthStencilView* dsViewReadOnlyStencil[4];
+        ID3D11DepthStencilView* dsViewReadOnlyDepthStencil[4];
+        ID3D11ShaderResourceView* srViewDepth;
+        ID3D11ShaderResourceView* srViewStencil;
+    };
+
+
+    struct RendererData
+    {
+        RendererShadowState* shadowState;
+        BSD3DResourceCreator* resourceCreator;
+        unsigned int adapter;
+        DXGI_RATIONAL desiredRefreshRate, actualRefreshRate;
+        DXGI_MODE_SCALING scaleMode;
+        DXGI_MODE_SCANLINE_ORDER scanlineMode;
+        int fullScreen;
+        bool appFullScreen, borderlessWindow, vsync, initialized, requestWindowSizeChange;
+        unsigned int newWidth, newHeight, presentInterval;
+        ID3D11Device* device;
+        ID3D11DeviceContext* context;
+        RendererWindow renderWindow[32];
+        RenderTarget renderTargets[101];
+        DepthStencilTarget depthStencilTargets[13];
+    };
+
+
+    class Renderer
+    {
+    public:
+        Texture* CreateEmptyTexture(unsigned int auiWidth, unsigned int auiHeight);
+        bool bSkipNextPresent;
+        void (*ResetRenderTargets)();
+        RendererData Data;
+    };
+}
+
+extern ID3D11Device* BSGraphics_pDevice;
+
+namespace BSGraphics { void RegisterD3DTexture(ID3D11Texture2D*); }
+
+// src: PC_PDB_2019 0x141d0eb00
+BSGraphics::Texture* BSGraphics::Renderer::CreateEmptyTexture(unsigned int auiWidth, unsigned int auiHeight)
+{
+    Texture* texture = 0;
+    D3D11_SUBRESOURCE_DATA initial;
+    initial.pSysMem = 0;
+    initial.SysMemPitch = auiWidth * 4;
+    D3D11_TEXTURE2D_DESC desc;
+    desc.Width = auiWidth;
+    desc.Height = auiHeight;
+    desc.MipLevels = 1;
+    desc.ArraySize = 1;
+    desc.SampleDesc.Count = 1;
+    desc.SampleDesc.Quality = 0;
+    desc.Usage = D3D11_USAGE_DEFAULT;
+    desc.Format = DXGI_FORMAT_R8G8B8A8_UNORM;
+    desc.BindFlags = D3D11_BIND_SHADER_RESOURCE;
+    desc.CPUAccessFlags = 0;
+    desc.MiscFlags = 0;
+    ID3D11Texture2D* resource;
+    if (SUCCEEDED(BSGraphics_pDevice->CreateTexture2D(&desc, initial.pSysMem ? &initial : 0, &resource)) && resource) {
+        RegisterD3DTexture(resource);
+        texture = new (Data.resourceCreator->texturePool->Allocate()) Texture;
+        const DXGI_FORMAT format = desc.Format;
+        texture->Header.width = static_cast<unsigned short>(auiWidth);
+        texture->Header.height = static_cast<unsigned short>(auiHeight);
+        texture->Header.format = static_cast<unsigned char>(format);
+        texture->Header.mipCount = 1;
+        texture->Header.flags = 0;
+        texture->Header.tileMode = 0;
+        texture->uiRefCount = 1;
+        texture->pTexture2D = resource;
+        texture->uiMinLOD = 0;
+        D3D11_SHADER_RESOURCE_VIEW_DESC view = {};
+        view.Format = desc.Format;
+        view.ViewDimension = D3D11_SRV_DIMENSION_TEXTURE2D;
+        view.Texture2D.MipLevels = desc.MipLevels;
+        BSGraphics_pDevice->CreateShaderResourceView(resource, &view, &texture->pSRView);
+        texture->pUAView = 0;
+    }
+    return texture;
+}
+}   // namespace ns_BSGraphics_Renderer_CreateEmptyTexture
+
+// @f4 0x141d0ec70
+namespace ns_BSGraphics_Renderer_CreateTextureFromStream {
+void BSGraphics_CreateLooseDDSTexture(void* target, bool a, bool b);
+
+// Reasoned: an interface method that forwards to a free function; the owner and the third argument are not used.
+struct BSGraphics_Renderer_CreateTextureFromStream_Handler
+{
+    void BSGraphics_Renderer_CreateTextureFromStream(void* target, void*, bool a, bool b);
+};
+
+void BSGraphics_Renderer_CreateTextureFromStream_Handler::BSGraphics_Renderer_CreateTextureFromStream(void* target, void*, bool a, bool b)
+{
+    BSGraphics_CreateLooseDDSTexture(target, a, b);
+}
+}   // namespace ns_BSGraphics_Renderer_CreateTextureFromStream
+
+// @f4 0x141d0ec90
+namespace ns_BSGraphics_Renderer_CreateStreamingTexture {
+struct Node
+{
+    uint8_t pad0[0x18];
+    void* link;
+    uint8_t pad1[0x3f - 0x20];
+    uint8_t flags;
+};
+
+struct Src
+{
+    uint8_t pad[0xc];
+    uint8_t b;
+    uint8_t c;
+};
+
+struct Made
+{
+    uint8_t pad[6];
+    uint16_t word;
+};
+
+struct Owner
+{
+    Node* BSGraphics_Renderer_CreateStreamingTexture(Src* src, void* unused, uint8_t d, void** p, uint8_t e);
+};
+
+bool BSGraphics_CreateStreamingDDSTexture(Src* src, Node** out, uint8_t d, void** p, uint8_t e);
+void* BSTextureStreamer_TextureDescHeader_QChunkA(Src* src);
+Made* BSGraphics_Renderer_CreateTextureStreamData(Owner* self, void* a, void* b, uint32_t c, uint32_t d);
+
+Node* Owner::BSGraphics_Renderer_CreateStreamingTexture(Src* src, void* unused, uint8_t d, void** p, uint8_t e)
+{
+    Node* node = 0;
+    if (BSGraphics_CreateStreamingDDSTexture(src, &node, d, p, e))
+    {
+        if (node->flags & 1)
+        {
+            uint32_t b = src->b;
+            uint32_t c = src->c;
+            Made* made = BSGraphics_Renderer_CreateTextureStreamData(this, BSTextureStreamer_TextureDescHeader_QChunkA(src), *p, c, b);
+            node->link = made;
+            made->word = ((uint8_t*)node)[0x3c];
+        }
+        else
+        {
+            node->link = 0;
+        }
+    }
+    return node;
+}
+}   // namespace ns_BSGraphics_Renderer_CreateStreamingTexture
+
+// @f4 0x141d0ed50
+namespace ns_BSGraphics_Renderer_FinishStreamingTexture {
+// Does nothing (an empty override or callback).
+void BSGraphics_Renderer_FinishStreamingTexture()
+{
+}
+}   // namespace ns_BSGraphics_Renderer_FinishStreamingTexture
+
+// @f4 0x141d0ed60
+namespace ns_BSGraphics_Renderer_CreateTextureFromRenderTarget {
+class BSNonReentrantSpinLock;
+
+namespace BSSmallBlockAllocatorUtil
+{
+    template <int Size, class Allocator, class Lock>
+    class TLockingUserPool
+    {
+    public:
+        void* Allocate();
+    };
+}
+
+class BSEventFlag;
+extern unsigned int BSGraphics_gState_uiFrameCount;
+namespace BSGraphics { struct ResourceCacheAllocator; }
+class BSD3DResourceCreator
+{
+public:
+    unsigned char unk00[0x90];
+    BSSmallBlockAllocatorUtil::TLockingUserPool<64, BSGraphics::ResourceCacheAllocator, BSNonReentrantSpinLock>* texturePool;
+};
+namespace BSGraphics
+{
+    struct TextureHeader
+    {
+        TextureHeader() : height(0), width(0), mipCount(0), format(0), flags(0), tileMode(0) {}
+        unsigned short height, width;
+        unsigned char mipCount, format, flags, tileMode;
+    };
+
+    struct TextureStreamData;
+    struct RendererShadowState;
+    class Texture
+    {
+    public:
+        Texture() : pSRView(0), pTexture2D(0), pUAView(0), pStreamData(0), pRequestEventToWait(0),
+                    Header(), PendingRequests(0), uiRefCount(0), uiCreationFrame(BSGraphics_gState_uiFrameCount),
+                    uiMinLOD(0), uiDegradeLevel(0), usDesiredDegradeLevel(0), usFlags(0) {}
+
+        ID3D11ShaderResourceView* pSRView;
+        ID3D11Texture2D* pTexture2D;
+        ID3D11UnorderedAccessView* pUAView;
+        TextureStreamData* pStreamData;
+        BSEventFlag* pRequestEventToWait;
+        TextureHeader Header;
+        unsigned int PendingRequests, uiRefCount, uiCreationFrame;
+        unsigned char uiMinLOD, uiDegradeLevel, usDesiredDegradeLevel, usFlags;
+    };
+
+    struct RenderTarget
+    {
+        ID3D11Texture2D* texture;
+        ID3D11Texture2D* copyTexture;
+        ID3D11RenderTargetView* rtView;
+        ID3D11ShaderResourceView* srView;
+        ID3D11ShaderResourceView* copySRView;
+        ID3D11UnorderedAccessView* uaView;
+    };
+
+    struct RendererWindow
+    {
+        HWND window;
+        int x, y, width, height;
+        IDXGISwapChain* swapChain;
+        RenderTarget swapChainRenderTarget;
+    };
+
+    struct DepthStencilTarget
+    {
+        ID3D11Texture2D* texture;
+        ID3D11DepthStencilView* dsView[4];
+        ID3D11DepthStencilView* dsViewReadOnlyDepth[4];
+        ID3D11DepthStencilView* dsViewReadOnlyStencil[4];
+        ID3D11DepthStencilView* dsViewReadOnlyDepthStencil[4];
+        ID3D11ShaderResourceView* srViewDepth;
+        ID3D11ShaderResourceView* srViewStencil;
+    };
+
+
+    struct RendererData
+    {
+        RendererShadowState* shadowState;
+        BSD3DResourceCreator* resourceCreator;
+        unsigned int adapter;
+        DXGI_RATIONAL desiredRefreshRate, actualRefreshRate;
+        DXGI_MODE_SCALING scaleMode;
+        DXGI_MODE_SCANLINE_ORDER scanlineMode;
+        int fullScreen;
+        bool appFullScreen, borderlessWindow, vsync, initialized, requestWindowSizeChange;
+        unsigned int newWidth, newHeight, presentInterval;
+        ID3D11Device* device;
+        ID3D11DeviceContext* context;
+        RendererWindow renderWindow[32];
+        RenderTarget renderTargets[101];
+        DepthStencilTarget depthStencilTargets[13];
+    };
+
+
+    class Renderer
+    {
+    public:
+        Texture* CreateTextureFromRenderTarget(unsigned int aiRenderTarget);
+        bool bSkipNextPresent;
+        void (*ResetRenderTargets)();
+        RendererData Data;
+    };
+}
+
+extern ID3D11Device* BSGraphics_pDevice;
+
+// src: PC_PDB_2019 0x141d0ed60
+BSGraphics::Texture* BSGraphics::Renderer::CreateTextureFromRenderTarget(unsigned int aiRenderTarget)
+{
+    Texture* texture = new (Data.resourceCreator->texturePool->Allocate()) Texture;
+    RenderTarget& target = Data.renderTargets[aiRenderTarget];
+    BSGraphics_pDevice->CreateShaderResourceView(target.texture, 0, &texture->pSRView);
+    if (target.uaView)
+        BSGraphics_pDevice->CreateUnorderedAccessView(target.texture, 0, &texture->pUAView);
+    texture->uiRefCount = 1;
+    return texture;
+}
+}   // namespace ns_BSGraphics_Renderer_CreateTextureFromRenderTarget
+
+// @f4 0x141d0ee30
+namespace ns_BSGraphics_Renderer_CreateTextureFromBuffer {
+class BSNonReentrantSpinLock;
+
+namespace BSSmallBlockAllocatorUtil
+{
+    template <int Size, class Allocator, class Lock>
+    class TLockingUserPool
+    {
+    public:
+        void* Allocate();
+    };
+}
+
+class BSEventFlag;
+extern unsigned int BSGraphics_gState_uiFrameCount;
+
+namespace DirectX
+{
+    DXGI_FORMAT MakeSRGB(DXGI_FORMAT format);
+}
+
+namespace BSGraphics
+{
+    enum Usage
+    {
+        USAGE_DEFAULT = 0,
+        USAGE_IMMUTABLE = 1,
+        USAGE_DYNAMIC = 2,
+        USAGE_STAGING = 3
+    };
+
+    enum Format {};
+
+    unsigned int GetFormatBPP(Format aeFormat);
+    void RegisterD3DTexture(ID3D11Texture2D*);
+    struct ResourceCacheAllocator;
+}
+
+class BSD3DResourceCreator
+{
+public:
+    unsigned char unk00[0x90];
+    BSSmallBlockAllocatorUtil::TLockingUserPool<64, BSGraphics::ResourceCacheAllocator, BSNonReentrantSpinLock>* texturePool;
+};
+
+namespace BSGraphics
+{
+    struct TextureHeader
+    {
+        TextureHeader() : height(0), width(0), mipCount(0), format(0), flags(0), tileMode(0) {}
+        unsigned short height, width;
+        unsigned char mipCount, format, flags, tileMode;
+    };
+
+    struct TextureStreamData;
+    struct RendererShadowState;
+    class Texture
+    {
+    public:
+        Texture() : pSRView(0), pTexture2D(0), pUAView(0), pStreamData(0), pRequestEventToWait(0),
+                    Header(), PendingRequests(0), uiRefCount(0), uiCreationFrame(BSGraphics_gState_uiFrameCount),
+                    uiMinLOD(0), uiDegradeLevel(0), usDesiredDegradeLevel(0), usFlags(0) {}
+
+        ID3D11ShaderResourceView* pSRView;
+        ID3D11Texture2D* pTexture2D;
+        ID3D11UnorderedAccessView* pUAView;
+        TextureStreamData* pStreamData;
+        BSEventFlag* pRequestEventToWait;
+        TextureHeader Header;
+        unsigned int PendingRequests, uiRefCount, uiCreationFrame;
+        unsigned char uiMinLOD, uiDegradeLevel, usDesiredDegradeLevel, usFlags;
+    };
+
+    struct RenderTarget
+    {
+        ID3D11Texture2D* texture;
+        ID3D11Texture2D* copyTexture;
+        ID3D11RenderTargetView* rtView;
+        ID3D11ShaderResourceView* srView;
+        ID3D11ShaderResourceView* copySRView;
+        ID3D11UnorderedAccessView* uaView;
+    };
+
+    struct RendererWindow
+    {
+        HWND window;
+        int x, y, width, height;
+        IDXGISwapChain* swapChain;
+        RenderTarget swapChainRenderTarget;
+    };
+
+    struct DepthStencilTarget
+    {
+        ID3D11Texture2D* texture;
+        ID3D11DepthStencilView* dsView[4];
+        ID3D11DepthStencilView* dsViewReadOnlyDepth[4];
+        ID3D11DepthStencilView* dsViewReadOnlyStencil[4];
+        ID3D11DepthStencilView* dsViewReadOnlyDepthStencil[4];
+        ID3D11ShaderResourceView* srViewDepth;
+        ID3D11ShaderResourceView* srViewStencil;
+    };
+
+    struct RendererData
+    {
+        RendererShadowState* shadowState;
+        BSD3DResourceCreator* resourceCreator;
+        unsigned int adapter;
+        DXGI_RATIONAL desiredRefreshRate, actualRefreshRate;
+        DXGI_MODE_SCALING scaleMode;
+        DXGI_MODE_SCANLINE_ORDER scanlineMode;
+        int fullScreen;
+        bool appFullScreen, borderlessWindow, vsync, initialized, requestWindowSizeChange;
+        unsigned int newWidth, newHeight, presentInterval;
+        ID3D11Device* device;
+        ID3D11DeviceContext* context;
+        RendererWindow renderWindow[32];
+        RenderTarget renderTargets[101];
+        DepthStencilTarget depthStencilTargets[13];
+    };
+
+    class Renderer
+    {
+    public:
+        Texture* CreateTextureFromBuffer(
+            unsigned int auiWidth,
+            unsigned int auiHeight,
+            char* apBuffer,
+            bool abSRGB,
+            bool abUAV,
+            Usage aeUsage,
+            Format aeFormat,
+            bool abMipMaps);
+        bool bSkipNextPresent;
+        void (*ResetRenderTargets)();
+        RendererData Data;
+    };
+}
+
+extern ID3D11Device* BSGraphics_pDevice;
+
+static inline void InitTexHeader(BSGraphics::TextureHeader& h, unsigned int w, unsigned int ht, DXGI_FORMAT f)
+{
+    h.width = static_cast<unsigned short>(w);
+    h.height = static_cast<unsigned short>(ht);
+    h.mipCount = 1;
+    h.flags = 0;
+    h.tileMode = 0;
+    h.format = static_cast<unsigned char>(f);
+}
+
+// src: PC_PDB_2019 0x141d0ee30
+BSGraphics::Texture* BSGraphics::Renderer::CreateTextureFromBuffer(
+    unsigned int auiWidth,
+    unsigned int auiHeight,
+    char* apBuffer,
+    bool abSRGB,
+    bool abUAV,
+    Usage aeUsage,
+    Format aeFormat,
+    bool abMipMaps)
+{
+    Texture* texture = 0;
+    D3D11_SUBRESOURCE_DATA initial;
+    initial.pSysMem = apBuffer;
+    initial.SysMemPitch = (GetFormatBPP(aeFormat) >> 3) * auiWidth;
+
+    D3D11_TEXTURE2D_DESC desc;
+    desc.Width = auiWidth;
+    desc.Height = auiHeight;
+    desc.MipLevels = abMipMaps ? 0 : 1;
+    desc.ArraySize = 1;
+    desc.SampleDesc.Count = 1;
+    desc.SampleDesc.Quality = 0;
+    desc.Usage = static_cast<D3D11_USAGE>(aeUsage);
+    desc.Format = static_cast<DXGI_FORMAT>(aeFormat);
+    desc.BindFlags = (aeUsage == USAGE_STAGING) ? 0 : D3D11_BIND_SHADER_RESOURCE;
+
+    if (abSRGB) {
+        desc.Format = DirectX::MakeSRGB(static_cast<DXGI_FORMAT>(aeFormat));
+    }
+    if (abUAV) {
+        desc.BindFlags |= D3D11_BIND_UNORDERED_ACCESS;
+    }
+
+    switch (aeUsage) {
+    case USAGE_DEFAULT:
+        desc.CPUAccessFlags = 0;
+        break;
+    case USAGE_DYNAMIC:
+        desc.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;
+        break;
+    case USAGE_STAGING:
+        desc.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE | D3D11_CPU_ACCESS_READ;
+        break;
+    }
+    desc.MiscFlags = 0;
+
+    ID3D11Texture2D* resource;
+    HRESULT hr;
+    if (apBuffer) {
+        hr = BSGraphics_pDevice->CreateTexture2D(&desc, &initial, &resource);
+    } else {
+        hr = BSGraphics_pDevice->CreateTexture2D(&desc, 0, &resource);
+    }
+    if (SUCCEEDED(hr) && resource) {
+        RegisterD3DTexture(resource);
+        texture = new (Data.resourceCreator->texturePool->Allocate()) Texture;
+        InitTexHeader(texture->Header, auiWidth, auiHeight, desc.Format);
+        texture->uiRefCount = 1;
+        texture->pTexture2D = resource;
+        texture->uiMinLOD = 0;
+
+        if (aeUsage == USAGE_STAGING) {
+            texture->pSRView = 0;
+        } else {
+            D3D11_SHADER_RESOURCE_VIEW_DESC view = {};
+            view.Format = desc.Format;
+            view.ViewDimension = D3D11_SRV_DIMENSION_TEXTURE2D;
+            view.Texture2D.MipLevels = abMipMaps ? -1 : desc.MipLevels;
+            BSGraphics_pDevice->CreateShaderResourceView(resource, &view, &texture->pSRView);
+
+            if (abUAV) {
+                BSGraphics_pDevice->CreateUnorderedAccessView(resource, 0, &texture->pUAView);
+            } else {
+                texture->pUAView = 0;
+            }
+        }
+    }
+    return texture;
+}
+}   // namespace ns_BSGraphics_Renderer_CreateTextureFromBuffer
+
 // @f4 0x141d0f050
 namespace ns_BSGraphics_Renderer_CreateTextureFromFile {
 struct ID3D11Device;
@@ -2544,7 +8180,7 @@ namespace BSGraphics
 extern unsigned int BSGraphics_gState_uiFrameCount;
 extern void* BSGraphics_pDevice;
 extern "C" __declspec(dllimport) size_t __stdcall mbstowcs(wchar_t*, const char*, size_t);
-extern "C" void* BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_BSGraphicsRenderer_5(void*);
+extern "C" void* BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_64_BSGraphics(void*);
 
 // src: PC_PDB_2019 0x141d0f050
 BSGraphics::Texture* BSGraphics::Renderer::CreateTextureFromFile(char const* apFilename, BSGraphics::TextureFileFormat eFormat, bool abSupportUnorderedAccess)
@@ -2571,7 +8207,7 @@ BSGraphics::Texture* BSGraphics::Renderer::CreateTextureFromFile(char const* apF
     if (DirectX::CreateShaderResourceView(dev, (const DirectX::Image*)image.data[9], image.data[0], data, &pview) >= 0)
     {
         void* pool = *(void**)((char*)this + 0x18);
-        void* raw = BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_BSGraphicsRenderer_5(*(void**)((char*)pool + 0x90));
+        void* raw = BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_64_BSGraphics(*(void**)((char*)pool + 0x90));
         if (raw)
         {
             ((unsigned long long*)raw)[0] = 0;
@@ -2878,7 +8514,7 @@ void Forwarder::BSGraphics_Renderer_SaveTextureToFile(Source** a_source, void* a
 }   // namespace ns_BSGraphics_Renderer_SaveTextureToFile
 
 // @f4 0x141d0f4a0
-namespace ns_BSGraphics_Renderer_IncRef_BSGraphics_Texture {
+namespace ns_BSGraphics_Renderer_IncRef_Texture {
 // A reference-counted object. The 32-bit reference count sits at offset 0x34; the
 // state that precedes it is unknown.
 struct RefObject {
@@ -2902,17 +8538,17 @@ static_assert(offsetof(RefObject, refCount) == 0x34, "refCount is at 0x34");
 // Windows atomic increment; the compiler lowers a call to it to a locked increment.
 extern "C" long __cdecl _InterlockedIncrement(volatile long* Addend);
 
-// BSGraphics_Renderer_IncRef_BSGraphics_Texture: 5 bytes. Adds one reference to the object.
-void BSGraphics_Renderer_IncRef_BSGraphics_Texture(void* owner, RefObject* object) {
+// BSGraphics_Renderer_IncRef_Texture: 5 bytes. Adds one reference to the object.
+void BSGraphics_Renderer_IncRef_Texture(void* owner, RefObject* object) {
     _InterlockedIncrement(&object->refCount);
 }
-}   // namespace ns_BSGraphics_Renderer_IncRef_BSGraphics_Texture
+}   // namespace ns_BSGraphics_Renderer_IncRef_Texture
 
 // @f4 0x141d0f4b0
-namespace ns_BSGraphics_Renderer_DecRef_BSGraphics_Texture {
+namespace ns_BSGraphics_Renderer_DecRef_Texture {
 uint64_t BSD3DResourceCreator_AddTextureToRelease(uint64_t);
 
-void BSGraphics_Renderer_DecRef_BSGraphics_Texture(uint64_t arg1, uint64_t arg2)
+void BSGraphics_Renderer_DecRef_Texture(uint64_t arg1, uint64_t arg2)
 {
     const uint32_t atomicValue1 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(arg2 + 0x34)->fetch_sub(1) - 1);
     if (atomicValue1 != 0) {
@@ -2922,10 +8558,10 @@ void BSGraphics_Renderer_DecRef_BSGraphics_Texture(uint64_t arg1, uint64_t arg2)
     BSD3DResourceCreator_AddTextureToRelease(value2);
     return;
 }
-}   // namespace ns_BSGraphics_Renderer_DecRef_BSGraphics_Texture
+}   // namespace ns_BSGraphics_Renderer_DecRef_Texture
 
 // @f4 0x141d0f4d0
-namespace ns_BSGraphics_Renderer_GetTextureDimensions_BSGraphics_Texture_u_int_u_int {
+namespace ns_BSGraphics_Renderer_GetTextureDimensions_BSGraphicsRenderer {
 struct Pair { uint32_t first; uint32_t second; char pad[0x20]; };
 
 struct Inner
@@ -2944,7 +8580,7 @@ struct Outer
 	virtual void GetInner(Inner** out);   // +0x38 (slot 7)
 };
 
-void BSGraphics_Renderer_GetTextureDimensions_BSGraphics_Texture_u_int_u_int(void* unused, Outer** holder, uint32_t* a, uint32_t* b)
+void BSGraphics_Renderer_GetTextureDimensions_BSGraphicsRenderer(void* unused, Outer** holder, uint32_t* a, uint32_t* b)
 {
 	Outer* outer = *holder;
 	if (outer) {
@@ -2957,10 +8593,10 @@ void BSGraphics_Renderer_GetTextureDimensions_BSGraphics_Texture_u_int_u_int(voi
 		inner->Release();
 	}
 }
-}   // namespace ns_BSGraphics_Renderer_GetTextureDimensions_BSGraphics_Texture_u_int_u_int
+}   // namespace ns_BSGraphics_Renderer_GetTextureDimensions_BSGraphicsRenderer
 
 // @f4 0x141d0f530
-namespace ns_BSGraphics_Renderer_GetTextureDimensions_BSGraphics_Texture_u_int_u_int_u_int {
+namespace ns_BSGraphics_Renderer_GetTextureDimensions_BSGraphicsRenderer_2 {
 class BSEventFlag;
 namespace BSGraphics
 {
@@ -3006,10 +8642,10 @@ void BSGraphics::Renderer::GetTextureDimensions(Texture* apTexture, unsigned int
         resource->Release();
     }
 }
-}   // namespace ns_BSGraphics_Renderer_GetTextureDimensions_BSGraphics_Texture_u_int_u_int_u_int
+}   // namespace ns_BSGraphics_Renderer_GetTextureDimensions_BSGraphicsRenderer_2
 
 // @f4 0x141d0f5a0
-namespace ns_BSGraphics_Renderer_GetTextureDimensions_BSGraphics_Texture_u_int_u_int_u_int_u_int {
+namespace ns_BSGraphics_Renderer_GetTextureDimensions_BSGraphicsRenderer_3 {
 // D3D11 type declarations // src: reasoned
 
 struct ID3D11Resource
@@ -3043,7 +8679,7 @@ struct BSGraphics_Texture // src: PDB 1.10.155
 };
 
 // BSGraphics::Renderer::GetTextureDimensions // src: PDB 1.10.155
-void __fastcall BSGraphics_Renderer_GetTextureDimensions_BSGraphics_Texture_u_int_u_int_u_int_u_int(
+void __fastcall BSGraphics_Renderer_GetTextureDimensions_BSGraphicsRenderer_3(
     void *thisPtr,
     BSGraphics_Texture *apTexture,
     unsigned int *arWidth,
@@ -3066,7 +8702,7 @@ void __fastcall BSGraphics_Renderer_GetTextureDimensions_BSGraphics_Texture_u_in
         ((void(__fastcall *)(ID3D11Resource *))presource->vtable[2])(presource);
     }
 }
-}   // namespace ns_BSGraphics_Renderer_GetTextureDimensions_BSGraphics_Texture_u_int_u_int_u_int_u_int
+}   // namespace ns_BSGraphics_Renderer_GetTextureDimensions_BSGraphicsRenderer_3
 
 // @f4 0x141d0f620
 namespace ns_BSGraphics_Renderer_GetTextureFormat {
@@ -3212,7 +8848,7 @@ unsigned char BSGraphics_Renderer_GetTextureMinLOD(void* self, void* a2)
 }   // namespace ns_BSGraphics_Renderer_GetTextureMinLOD
 
 // @f4 0x141d0fd70
-namespace ns_BSGraphics_Renderer_CreateTextureArrayEmpty_BSGraphics_Texture_u_int_u_int {
+namespace ns_BSGraphics_Renderer_CreateTextureArrayEmpty_Texture_BSGraphicsRenderer {
 // src: PC_PDB_2019 0x141d0fd70
 struct D3D11_TEXTURE2D_DESC
 {
@@ -3289,10 +8925,10 @@ namespace BSGraphics
         return 0;
     }
 }
-}   // namespace ns_BSGraphics_Renderer_CreateTextureArrayEmpty_BSGraphics_Texture_u_int_u_int
+}   // namespace ns_BSGraphics_Renderer_CreateTextureArrayEmpty_Texture_BSGraphicsRenderer
 
 // @f4 0x141d0fdf0
-namespace ns_BSGraphics_Renderer_CreateTextureArrayEmpty_BSGraphics_Texture_u_int {
+namespace ns_BSGraphics_Renderer_CreateTextureArrayEmpty_Texture_BSGraphicsRenderer_2 {
 struct Arg1;
 struct Localm38;
 class Type2_8;
@@ -3336,7 +8972,7 @@ public:
 
 unsigned int BSGraphics_CreateTextureArrayHelper(void*, void*);
 
-unsigned int BSGraphics_Renderer_CreateTextureArrayEmpty_BSGraphics_Texture_u_int(void*, Arg1* apArg1, unsigned int auiArg2)
+unsigned int BSGraphics_Renderer_CreateTextureArrayEmpty_Texture(void*, Arg1* apArg1, unsigned int auiArg2)
 {
 	Localm38 kLocalm38;
 	if ((unsigned int)auiArg2)
@@ -3348,10 +8984,10 @@ unsigned int BSGraphics_Renderer_CreateTextureArrayEmpty_BSGraphics_Texture_u_in
 	}
 	return 0;
 }
-}   // namespace ns_BSGraphics_Renderer_CreateTextureArrayEmpty_BSGraphics_Texture_u_int
+}   // namespace ns_BSGraphics_Renderer_CreateTextureArrayEmpty_Texture_BSGraphicsRenderer_2
 
 // @f4 0x141d0fe50
-namespace ns_BSGraphics_Renderer_CreateTextureArrayEmpty_BSGraphics_TextureHeader_u_int_u_int {
+namespace ns_BSGraphics_Renderer_CreateTextureArrayEmpty_TextureHeader_BSGraphicsRenderer {
 struct DXGI_SAMPLE_DESC
 {
     uint32_t Count;
@@ -3417,10 +9053,10 @@ namespace BSGraphics
         return result;
     }
 }
-}   // namespace ns_BSGraphics_Renderer_CreateTextureArrayEmpty_BSGraphics_TextureHeader_u_int_u_int
+}   // namespace ns_BSGraphics_Renderer_CreateTextureArrayEmpty_TextureHeader_BSGraphicsRenderer
 
 // @f4 0x141d0fee0
-namespace ns_BSGraphics_Renderer_CreateTextureArrayEmpty_BSGraphics_TextureHeader_u_int {
+namespace ns_BSGraphics_Renderer_CreateTextureArrayEmpty_TextureHeader_BSGraphicsRenderer_2 {
 struct Arg1;
 
 struct Arg1
@@ -3429,13 +9065,13 @@ struct Arg1
 	unsigned char u4;
 };
 
-void BSGraphics_Renderer_CreateTextureArrayEmpty_BSGraphics_TextureHeader_u_int_u_int(unsigned __int64, Arg1*, unsigned __int64, unsigned int);
+void BSGraphics_Renderer_CreateTextureArrayEmpty_TextureHeader_BSGraphicsRenderer(unsigned __int64, Arg1*, unsigned __int64, unsigned int);
 
-void BSGraphics_Renderer_CreateTextureArrayEmpty_BSGraphics_TextureHeader_u_int(unsigned __int64 auiArg0, Arg1* apArg1, unsigned __int64 auiArg2)
+void BSGraphics_Renderer_CreateTextureArrayEmpty_TextureHeader_BSGraphicsRenderer_2(unsigned __int64 auiArg0, Arg1* apArg1, unsigned __int64 auiArg2)
 {
-	BSGraphics_Renderer_CreateTextureArrayEmpty_BSGraphics_TextureHeader_u_int_u_int(auiArg0, apArg1, auiArg2, apArg1->u4);
+	BSGraphics_Renderer_CreateTextureArrayEmpty_TextureHeader_BSGraphicsRenderer(auiArg0, apArg1, auiArg2, apArg1->u4);
 }
-}   // namespace ns_BSGraphics_Renderer_CreateTextureArrayEmpty_BSGraphics_TextureHeader_u_int
+}   // namespace ns_BSGraphics_Renderer_CreateTextureArrayEmpty_TextureHeader_BSGraphicsRenderer_2
 
 // @f4 0x141d0fef0
 namespace ns_BSGraphics_Renderer_CreateStreamingTextureArraySlice {
@@ -4878,8 +10514,8 @@ void BSGraphics_Renderer_RemoveTextureArraySlice()
 // @f4 0x141d100e0
 namespace ns_BSGraphics_Renderer_RunComputeShader {
 struct Arg1;
-class Type_146a8cb18;
-struct Type_146a8cb20;
+class Type;
+struct LocalType;
 
 struct Arg1
 {
@@ -4887,7 +10523,7 @@ struct Arg1
 	unsigned __int64 u8;
 };
 
-class Type_146a8cb18
+class Type
 {
 
 public:
@@ -4970,14 +10606,14 @@ struct Member1b40_Type
 	char data[0x8];
 };
 
-struct Type_146a8cb20
+struct LocalType
 {
 	char pad00[0x1b40];
 	Member1b40_Type k1b40;
 };
 
-extern __declspec(thread) Type_146a8cb18* BSGraphics_pContext;
-extern __declspec(thread) Type_146a8cb20* BSGraphics_pCurContext;
+extern __declspec(thread) Type* BSGraphics_pContext;
+extern __declspec(thread) LocalType* BSGraphics_pCurContext;
 void BSGraphics_SetDirtyStates(unsigned int, unsigned char);
 
 void BSGraphics_Renderer_RunComputeShader(void*, Arg1* apArg1, unsigned int auiArg2, unsigned int auiArg3, unsigned int auiArg4)
@@ -5251,7 +10887,7 @@ void BSGraphics::Renderer::SetShaders(BSGraphics::VertexShader * apVShader, BSGr
 
 // @f4 0x141d10580
 namespace ns_BSGraphics_Renderer_CreateVertexShaderFromStream {
-struct BSIStream_141d10580 {
+struct LocalBSIStream {
     uint64_t pad00;
     uint8_t streamTraits[8];
     uint8_t valid;
@@ -5291,10 +10927,10 @@ extern "C" {
 struct Renderer {
     // Reads compiled shader bytecode from a BSIStream and creates the D3D11 shader object.
     // src: PC_PDB_2019 0x141d10580
-    Shader* CreateShaderFromStream(BSIStream_141d10580* stream);
+    Shader* CreateShaderFromStream(LocalBSIStream* stream);
 };
 
-Shader* Renderer::CreateShaderFromStream(BSIStream_141d10580* stream) {
+Shader* Renderer::CreateShaderFromStream(LocalBSIStream* stream) {
     Shader* s = 0;
     if (stream->valid) {
         void* traits = stream->streamTraits;
@@ -5421,7 +11057,7 @@ BSGraphics::VertexShader* BSGraphics::Renderer::CreateVertexShaderFromBuffer(voi
 }   // namespace ns_BSGraphics_Renderer_CreateVertexShaderFromBuffer
 
 // @f4 0x141d10860
-namespace ns_BSGraphics_Renderer_DestroyShader_BSGraphics_VertexShader {
+namespace ns_BSGraphics_Renderer_DestroyShader_VertexShader {
 struct Listener {
     virtual void OnAttach();
     virtual void OnDetach();
@@ -5432,19 +11068,19 @@ struct ListenerEntry {
     Listener* listener;
 };
 struct NotificationDispatcher {
-    void BSGraphics_Renderer_DestroyShader_BSGraphics_VertexShader(const ListenerEntry& entry);
+    void BSGraphics_Renderer_DestroyShader_VertexShader(const ListenerEntry& entry);
 };
 
-void NotificationDispatcher::BSGraphics_Renderer_DestroyShader_BSGraphics_VertexShader(const ListenerEntry& entry)
+void NotificationDispatcher::BSGraphics_Renderer_DestroyShader_VertexShader(const ListenerEntry& entry)
 {
     if (entry.listener)
         entry.listener->Notify();
 }
-}   // namespace ns_BSGraphics_Renderer_DestroyShader_BSGraphics_VertexShader
+}   // namespace ns_BSGraphics_Renderer_DestroyShader_VertexShader
 
 // @f4 0x141d10880
 namespace ns_BSGraphics_Renderer_CreateHullShaderFromStream {
-struct BSIStream_141d10880 {
+struct LocalBSIStream {
     uint64_t pad00;
     uint8_t streamTraits[8];
     uint8_t valid;
@@ -5484,10 +11120,10 @@ extern "C" {
 struct Renderer {
     // Reads compiled shader bytecode from a BSIStream and creates the D3D11 shader object.
     // src: PC_PDB_2019 0x141d10880
-    Shader* CreateShaderFromStream(BSIStream_141d10880* stream);
+    Shader* CreateShaderFromStream(LocalBSIStream* stream);
 };
 
-Shader* Renderer::CreateShaderFromStream(BSIStream_141d10880* stream) {
+Shader* Renderer::CreateShaderFromStream(LocalBSIStream* stream) {
     Shader* s = 0;
     if (stream->valid) {
         void* traits = stream->streamTraits;
@@ -5531,7 +11167,7 @@ Shader* Renderer::CreateShaderFromStream(BSIStream_141d10880* stream) {
 }   // namespace ns_BSGraphics_Renderer_CreateHullShaderFromStream
 
 // @f4 0x141d10a10
-namespace ns_BSGraphics_Renderer_DestroyShader_BSGraphics_HullShader {
+namespace ns_BSGraphics_Renderer_DestroyShader_HullShader {
 struct VirtualObject
 {
     virtual void unknown000();
@@ -5545,17 +11181,17 @@ struct Container
     VirtualObject* object;
 };
 
-void BSGraphics_Renderer_DestroyShader_BSGraphics_HullShader(void* context, Container* container)
+void BSGraphics_Renderer_DestroyShader_HullShader(void* context, Container* container)
 {
     VirtualObject* object = container->object;
     if (object != NULL)
         object->unknown010();
 }
-}   // namespace ns_BSGraphics_Renderer_DestroyShader_BSGraphics_HullShader
+}   // namespace ns_BSGraphics_Renderer_DestroyShader_HullShader
 
 // @f4 0x141d10a30
 namespace ns_BSGraphics_Renderer_CreateDomainShaderFromStream {
-struct BSIStream_141d10a30 {
+struct LocalBSIStream {
     uint64_t pad00;
     uint8_t streamTraits[8];
     uint8_t valid;
@@ -5595,10 +11231,10 @@ extern "C" {
 struct Renderer {
     // Reads compiled shader bytecode from a BSIStream and creates the D3D11 shader object.
     // src: PC_PDB_2019 0x141d10a30
-    Shader* CreateShaderFromStream(BSIStream_141d10a30* stream);
+    Shader* CreateShaderFromStream(LocalBSIStream* stream);
 };
 
-Shader* Renderer::CreateShaderFromStream(BSIStream_141d10a30* stream) {
+Shader* Renderer::CreateShaderFromStream(LocalBSIStream* stream) {
     Shader* s = 0;
     if (stream->valid) {
         void* traits = stream->streamTraits;
@@ -5642,7 +11278,7 @@ Shader* Renderer::CreateShaderFromStream(BSIStream_141d10a30* stream) {
 }   // namespace ns_BSGraphics_Renderer_CreateDomainShaderFromStream
 
 // @f4 0x141d10bc0
-namespace ns_BSGraphics_Renderer_DestroyShader_BSGraphics_DomainShader {
+namespace ns_BSGraphics_Renderer_DestroyShader_DomainShader {
 // Forwards to the held object's third virtual when one is attached.
 struct HeldObject
 {
@@ -5657,12 +11293,12 @@ struct Holder
     HeldObject* object;
 };
 
-void BSGraphics_Renderer_DestroyShader_BSGraphics_DomainShader(void* context, Holder* holder)
+void BSGraphics_Renderer_DestroyShader_DomainShader(void* context, Holder* holder)
 {
     if (holder->object)
         holder->object->Unk02();
 }
-}   // namespace ns_BSGraphics_Renderer_DestroyShader_BSGraphics_DomainShader
+}   // namespace ns_BSGraphics_Renderer_DestroyShader_DomainShader
 
 // @f4 0x141d10be0
 namespace ns_BSGraphics_Renderer_CreatePixelShaderFromBuffer {
@@ -5783,7 +11419,7 @@ extern "C" {
     PixelShader* BSGraphics_CreatePixelShader();
     void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
     void* MemoryManager_GetThreadScrapHeap(void* mgr);
-    void* ScrapHeap_Allocate_u_int64_u_int64(void* heap, size_t size, size_t align);
+    void* ScrapHeap_Allocate(void* heap, size_t size, size_t align);
     void ScrapHeap_Deallocate(void* heap, void* ptr);
 }
 
@@ -5813,7 +11449,7 @@ PixelShader* Renderer::CreatePixelShaderFromStream(BSIStream* stream) {
             BSIOStreamTraits_Read(traits, s->f58, 0x20);
             uint8_t flags[4];
             BSIOStreamTraits_Read(traits, flags, 4);
-            void* bc = ScrapHeap_Allocate_u_int64_u_int64(MemoryManager_GetThreadScrapHeap(GetMemMgr()), size, 8);
+            void* bc = ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(GetMemMgr()), size, 8);
             BSIOStreamTraits_Read(traits, bc, size);
             if (flags[0]) {
                 s->f10 = flags[0];
@@ -5843,7 +11479,7 @@ PixelShader* Renderer::CreatePixelShaderFromStream(BSIStream* stream) {
 }   // namespace ns_BSGraphics_Renderer_CreatePixelShaderFromStream
 
 // @f4 0x141d10f10
-namespace ns_BSGraphics_Renderer_DestroyShader_BSGraphics_PixelShader {
+namespace ns_BSGraphics_Renderer_DestroyShader_PixelShader {
 struct VirtualObject
 {
     virtual void unknown000();
@@ -5857,13 +11493,13 @@ struct Container
     VirtualObject* object;
 };
 
-void BSGraphics_Renderer_DestroyShader_BSGraphics_PixelShader(void* context, Container* container)
+void BSGraphics_Renderer_DestroyShader_PixelShader(void* context, Container* container)
 {
     VirtualObject* object = container->object;
     if (object != NULL)
         object->unknown010();
 }
-}   // namespace ns_BSGraphics_Renderer_DestroyShader_BSGraphics_PixelShader
+}   // namespace ns_BSGraphics_Renderer_DestroyShader_PixelShader
 
 // @f4 0x141d10f30
 namespace ns_BSGraphics_Renderer_ClearPixelShader {
@@ -5882,9 +11518,9 @@ void BSGraphics_Renderer_ClearPixelShader()
 
 // @f4 0x141d10f70
 namespace ns_BSGraphics_Renderer_ClearComputeShader {
-class Type_146a8cb18;
+class Type;
 
-class Type_146a8cb18
+class Type
 {
 
 public:
@@ -5960,7 +11596,7 @@ public:
 	virtual void V69(unsigned int, unsigned int, unsigned int);
 };
 
-extern __declspec(thread) Type_146a8cb18* BSGraphics_pContext;
+extern __declspec(thread) Type* BSGraphics_pContext;
 
 void BSGraphics_Renderer_ClearComputeShader()
 {
@@ -5970,7 +11606,7 @@ void BSGraphics_Renderer_ClearComputeShader()
 
 // @f4 0x141d10fb0
 namespace ns_BSGraphics_Renderer_CreateComputeShaderFromStream {
-struct BSIStream_141d10fb0 {
+struct LocalBSIStream {
     uint64_t pad00;
     uint8_t streamTraits[8];
     uint8_t valid;
@@ -6010,10 +11646,10 @@ extern "C" {
 struct Renderer {
     // Reads compiled shader bytecode from a BSIStream and creates the D3D11 shader object.
     // src: PC_PDB_2019 0x141d10fb0
-    Shader* CreateShaderFromStream(BSIStream_141d10fb0* stream);
+    Shader* CreateShaderFromStream(LocalBSIStream* stream);
 };
 
-Shader* Renderer::CreateShaderFromStream(BSIStream_141d10fb0* stream) {
+Shader* Renderer::CreateShaderFromStream(LocalBSIStream* stream) {
     Shader* s = 0;
     if (stream->valid) {
         void* traits = stream->streamTraits;
@@ -6057,7 +11693,7 @@ Shader* Renderer::CreateShaderFromStream(BSIStream_141d10fb0* stream) {
 }   // namespace ns_BSGraphics_Renderer_CreateComputeShaderFromStream
 
 // @f4 0x141d11140
-namespace ns_BSGraphics_Renderer_DestroyShader_BSGraphics_ComputeShader {
+namespace ns_BSGraphics_Renderer_DestroyShader_ComputeShader {
 struct VirtualObject
 {
     virtual void unknown000();
@@ -6071,13 +11707,13 @@ struct Container
     VirtualObject* object;
 };
 
-void BSGraphics_Renderer_DestroyShader_BSGraphics_ComputeShader(void* context, Container* container)
+void BSGraphics_Renderer_DestroyShader_ComputeShader(void* context, Container* container)
 {
     VirtualObject* object = container->object;
     if (object != NULL)
         object->unknown010();
 }
-}   // namespace ns_BSGraphics_Renderer_DestroyShader_BSGraphics_ComputeShader
+}   // namespace ns_BSGraphics_Renderer_DestroyShader_ComputeShader
 
 // @f4 0x141d11a40
 namespace ns_BSGraphics_Renderer_SetComputeConstants {
@@ -6124,8 +11760,8 @@ void BSGraphics_Renderer_SetComputeConstants(void* unused, const void* src, uint
 // @f4 0x141d11b00
 namespace ns_BSGraphics_Renderer_SetInstanceTransformConstants {
 struct Localm18;
-class Type_146a8cb18;
-struct Type_146a8cb20;
+class Type;
+struct LocalType;
 
 struct Localm18
 {
@@ -6133,7 +11769,7 @@ struct Localm18
 	char pad08[0x8];
 };
 
-class Type_146a8cb18
+class Type
 {
 
 public:
@@ -6155,15 +11791,15 @@ public:
 	virtual void V15(unsigned __int64, unsigned int);
 };
 
-struct Type_146a8cb20
+struct LocalType
 {
 	char pad00[0x1b48];
 	unsigned __int64 u1b48;
 };
 
 extern unsigned char BSGraphics_gState_bInsideFrame;
-extern __declspec(thread) Type_146a8cb18* BSGraphics_pContext;
-extern __declspec(thread) Type_146a8cb20* BSGraphics_pCurContext;
+extern __declspec(thread) Type* BSGraphics_pContext;
+extern __declspec(thread) LocalType* BSGraphics_pCurContext;
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void*, size_t, const void*, size_t);
 
 void BSGraphics_Renderer_SetInstanceTransformConstants(void*, unsigned __int64 auiArg1, unsigned int auiArg2)
@@ -6182,9 +11818,9 @@ void BSGraphics_Renderer_SetInstanceTransformConstants(void*, unsigned __int64 a
 }   // namespace ns_BSGraphics_Renderer_SetInstanceTransformConstants
 
 // @f4 0x141d11bd0
-namespace ns_BSGraphics_Renderer_RasterStateSetScissorRect_u_int_u_int_u_int_u_int {
+namespace ns_BSGraphics_Renderer_RasterStateSetScissorRect_uint {
 struct Localm18;
-class Type_146a8cb18;
+class Type;
 
 struct Localm18
 {
@@ -6194,7 +11830,7 @@ struct Localm18
 	unsigned int uc;
 };
 
-class Type_146a8cb18
+class Type
 {
 
 public:
@@ -6246,9 +11882,9 @@ public:
 	virtual void V45(unsigned int, void*);
 };
 
-extern __declspec(thread) Type_146a8cb18* BSGraphics_pContext;
+extern __declspec(thread) Type* BSGraphics_pContext;
 
-void BSGraphics_Renderer_RasterStateSetScissorRect_u_int_u_int_u_int_u_int(void*, unsigned int auiArg1, unsigned int auiArg2, unsigned int auiArg3, unsigned int auiArg4)
+void BSGraphics_Renderer_RasterStateSetScissorRect_uint(void*, unsigned int auiArg1, unsigned int auiArg2, unsigned int auiArg3, unsigned int auiArg4)
 {
 	Localm18 kLocalm18;
 	kLocalm18.u0 = (unsigned int)auiArg1;
@@ -6257,7 +11893,7 @@ void BSGraphics_Renderer_RasterStateSetScissorRect_u_int_u_int_u_int_u_int(void*
 	kLocalm18.u4 = (unsigned int)auiArg2;
 	BSGraphics_pContext->V45(1, &kLocalm18);
 }
-}   // namespace ns_BSGraphics_Renderer_RasterStateSetScissorRect_u_int_u_int_u_int_u_int
+}   // namespace ns_BSGraphics_Renderer_RasterStateSetScissorRect_uint
 
 // @f4 0x141d11c30
 namespace ns_BSGraphics_Renderer_CreateOcclusionQuery {
@@ -6461,6 +12097,2848 @@ void ResetRenderContextState()
 }
 }   // namespace ns_BSGraphics_Renderer_ResetState
 
+// @f4 0x141d120f0
+namespace ns_BSGraphics_Renderer_LoadZPrePassShader {
+struct BinaryStream { void* implementation; };
+struct ShaderFile { void* owner; BinaryStream stream; };
+struct ShaderManager;
+struct Shader;
+struct Buffer;
+struct BufferDescription {
+    unsigned byteWidth, usage, bindFlags, cpuAccess, miscFlags, stride;
+};
+struct Device {
+    virtual long QueryInterface(const void*, void**) = 0;
+    virtual unsigned AddRef() = 0;
+    virtual unsigned Release() = 0;
+    virtual long CreateBuffer(const BufferDescription*, const void*, Buffer**) = 0;
+};
+
+extern Device* BSGraphics_pDevice;
+extern ShaderManager BSGraphics_gRenderer;
+extern Shader *BSGraphics_pZPrePassShader, *BSGraphics_pAlphaTestZPrePassShader, *BSGraphics_pAlphaTestZPrePassShaderPS, *BSGraphics_pInstancedZPrePassShader, *BSGraphics_pInstancedAlphaTestZPrePassShader, *BSGraphics_pInstancedAlphaTestZPrePassShaderPS, *BSGraphics_pZMergeInstancedZPrePassShader, *BSGraphics_pAlphaTestMergeInstancedZPrePassShader, *BSGraphics_pAlphaTestMergeInstancedZPrePassShaderPS;
+extern Buffer *BSGraphics_pZPrePassConstantBuffer, *BSGraphics_pAlphaTestZPrePassConstantBufferPS, *BSGraphics_pMergeInstancedZPrePassConstantBuffer;
+extern void BSIOStreamTraits_Read(BinaryStream*, void*, unsigned);
+extern Shader* BSGraphics_Renderer_CreateVertexShaderFromStream(ShaderManager*, ShaderFile*);
+extern Shader* BSGraphics_Renderer_CreatePixelShaderFromStream(ShaderManager*, ShaderFile*);
+
+
+static inline void CreateConstants(unsigned byteWidth, Buffer** result)
+{
+    BufferDescription desc;
+    desc.usage = 2;
+    desc.bindFlags = 4;
+    desc.cpuAccess = 0x10000;
+    desc.miscFlags = 0;
+    desc.stride = 0;
+    desc.byteWidth = byteWidth;
+    BSGraphics_pDevice->CreateBuffer(&desc, 0, result);
+}
+
+void BSGraphics_Renderer_LoadZPrePassShader(ShaderManager*, ShaderFile* file)
+{
+    unsigned version = 0, major = 0, minor = 0, stage = 0, flags = 0;
+    BSIOStreamTraits_Read(&file->stream, &version, sizeof(version));
+    BSIOStreamTraits_Read(&file->stream, &major, sizeof(major));
+    BSIOStreamTraits_Read(&file->stream, &minor, sizeof(minor));
+    BSIOStreamTraits_Read(&file->stream, &stage, sizeof(stage));
+    BSIOStreamTraits_Read(&file->stream, &flags, sizeof(flags));
+    if (version == 1 && major == 0 && minor == 0 && stage == 0) {
+        BSGraphics_pZPrePassShader = BSGraphics_Renderer_CreateVertexShaderFromStream(&BSGraphics_gRenderer, file);
+    } else {
+        BSGraphics_pZPrePassShader = 0;
+    }
+    CreateConstants(80, &BSGraphics_pZPrePassConstantBuffer);
+
+    version = 0;
+    major = 0;
+    minor = 0;
+    stage = 0;
+    flags = 0;
+    BSIOStreamTraits_Read(&file->stream, &version, sizeof(version));
+    BSIOStreamTraits_Read(&file->stream, &major, sizeof(major));
+    BSIOStreamTraits_Read(&file->stream, &minor, sizeof(minor));
+    BSIOStreamTraits_Read(&file->stream, &stage, sizeof(stage));
+    BSIOStreamTraits_Read(&file->stream, &flags, sizeof(flags));
+    if (version == 1 && major == 0 && minor == 0 && stage == 1) {
+        BSGraphics_pAlphaTestZPrePassShader = BSGraphics_Renderer_CreateVertexShaderFromStream(&BSGraphics_gRenderer, file);
+        BSGraphics_pAlphaTestZPrePassShaderPS = BSGraphics_Renderer_CreatePixelShaderFromStream(&BSGraphics_gRenderer, file);
+    } else {
+        BSGraphics_pAlphaTestZPrePassShader = 0;
+    }
+    CreateConstants(16, &BSGraphics_pAlphaTestZPrePassConstantBufferPS);
+
+    version = 0;
+    major = 0;
+    minor = 0;
+    stage = 0;
+    flags = 0;
+    BSIOStreamTraits_Read(&file->stream, &version, sizeof(version));
+    BSIOStreamTraits_Read(&file->stream, &major, sizeof(major));
+    BSIOStreamTraits_Read(&file->stream, &minor, sizeof(minor));
+    BSIOStreamTraits_Read(&file->stream, &stage, sizeof(stage));
+    BSIOStreamTraits_Read(&file->stream, &flags, sizeof(flags));
+    if (version == 1 && major == 0 && minor == 0 && stage == 0) {
+        BSGraphics_pInstancedZPrePassShader = BSGraphics_Renderer_CreateVertexShaderFromStream(&BSGraphics_gRenderer, file);
+    } else {
+        BSGraphics_pInstancedZPrePassShader = 0;
+    }
+
+    version = 0;
+    major = 0;
+    minor = 0;
+    stage = 0;
+    flags = 0;
+    BSIOStreamTraits_Read(&file->stream, &version, sizeof(version));
+    BSIOStreamTraits_Read(&file->stream, &major, sizeof(major));
+    BSIOStreamTraits_Read(&file->stream, &minor, sizeof(minor));
+    BSIOStreamTraits_Read(&file->stream, &stage, sizeof(stage));
+    BSIOStreamTraits_Read(&file->stream, &flags, sizeof(flags));
+    if (version == 1 && major == 0 && minor == 0 && stage == 1) {
+        BSGraphics_pInstancedAlphaTestZPrePassShader = BSGraphics_Renderer_CreateVertexShaderFromStream(&BSGraphics_gRenderer, file);
+        BSGraphics_pInstancedAlphaTestZPrePassShaderPS = BSGraphics_Renderer_CreatePixelShaderFromStream(&BSGraphics_gRenderer, file);
+    } else {
+        BSGraphics_pInstancedAlphaTestZPrePassShader = 0;
+        BSGraphics_pInstancedAlphaTestZPrePassShaderPS = 0;
+    }
+
+    version = 0;
+    major = 0;
+    minor = 0;
+    stage = 0;
+    flags = 0;
+    BSIOStreamTraits_Read(&file->stream, &version, sizeof(version));
+    BSIOStreamTraits_Read(&file->stream, &major, sizeof(major));
+    BSIOStreamTraits_Read(&file->stream, &minor, sizeof(minor));
+    BSIOStreamTraits_Read(&file->stream, &stage, sizeof(stage));
+    BSIOStreamTraits_Read(&file->stream, &flags, sizeof(flags));
+    if (version == 1 && major == 0 && minor == 0 && stage == 0) {
+        BSGraphics_pZMergeInstancedZPrePassShader = BSGraphics_Renderer_CreateVertexShaderFromStream(&BSGraphics_gRenderer, file);
+    }
+    CreateConstants(112, &BSGraphics_pMergeInstancedZPrePassConstantBuffer);
+
+    version = 0;
+    major = 0;
+    minor = 0;
+    stage = 0;
+    flags = 0;
+    BSIOStreamTraits_Read(&file->stream, &version, sizeof(version));
+    BSIOStreamTraits_Read(&file->stream, &major, sizeof(major));
+    BSIOStreamTraits_Read(&file->stream, &minor, sizeof(minor));
+    BSIOStreamTraits_Read(&file->stream, &stage, sizeof(stage));
+    BSIOStreamTraits_Read(&file->stream, &flags, sizeof(flags));
+    if (version == 1 && major == 0 && minor == 0 && stage == 1) {
+        BSGraphics_pAlphaTestMergeInstancedZPrePassShader = BSGraphics_Renderer_CreateVertexShaderFromStream(&BSGraphics_gRenderer, file);
+        BSGraphics_pAlphaTestMergeInstancedZPrePassShaderPS = BSGraphics_Renderer_CreatePixelShaderFromStream(&BSGraphics_gRenderer, file);
+    } else {
+        BSGraphics_pAlphaTestMergeInstancedZPrePassShader = 0;
+        BSGraphics_pAlphaTestMergeInstancedZPrePassShaderPS = 0;
+    }
+
+}
+}   // namespace ns_BSGraphics_Renderer_LoadZPrePassShader
+
+// @f4 0x141d125e0
+namespace ns_BSGraphics_Renderer_ResetZPrePass {
+extern int BSGraphics_ZPrePassDrawDataCount;
+extern int BSGraphics_FPZPrePassDrawDataCount;
+extern int BSGraphics_AlphaTestZPrePassDrawDataCount;
+extern int BSGraphics_FPAlphaTestZPrePassDrawDataCount;
+extern int BSGraphics_MergeInstancedZPrePassDrawDataCount;
+extern int BSGraphics_AlphaTestMergeInstancedZPrePassDrawDataCount;
+
+int BSGraphics_Renderer_ResetZPrePass()
+{
+    BSGraphics_ZPrePassDrawDataCount = 0;
+    BSGraphics_FPZPrePassDrawDataCount = 0;
+    BSGraphics_AlphaTestZPrePassDrawDataCount = 0;
+    BSGraphics_FPAlphaTestZPrePassDrawDataCount = 0;
+    BSGraphics_MergeInstancedZPrePassDrawDataCount = 0;
+    BSGraphics_AlphaTestMergeInstancedZPrePassDrawDataCount = 0;
+    return 0;
+}
+}   // namespace ns_BSGraphics_Renderer_ResetZPrePass
+
+// @f4 0x141d12610
+namespace ns_BSGraphics_Renderer_RegisterForZPrePass {
+extern std::atomic<uint32_t> BSGraphics_ZPrePassDrawDataCount;
+extern unsigned char lambda_1472f570_operator_call_helper[];
+extern std::atomic<uint32_t> BSGraphics_FPZPrePassDrawDataCount;
+
+void BSGraphics_Renderer_RegisterForZPrePass(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5, uint64_t arg6, uint64_t arg7, uint64_t arg8)
+{
+    if (!(static_cast<uint8_t>(arg2) == 0)) {
+        const uint32_t atomicValue1 = static_cast<uint32_t>((&BSGraphics_FPZPrePassDrawDataCount)->fetch_add(1));
+        if (!(atomicValue1 >= 0x4000)) {
+            *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(atomicValue1) << 5) + reinterpret_cast<uintptr_t>(lambda_1472f570_operator_call_helper) + 0x611dbf8) = arg5;
+            *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(atomicValue1) << 5) + reinterpret_cast<uintptr_t>(lambda_1472f570_operator_call_helper) + 0x611dbf0) = arg3;
+            *reinterpret_cast<uint16_t*>((static_cast<uint64_t>(atomicValue1) << 5) + reinterpret_cast<uintptr_t>(lambda_1472f570_operator_call_helper) + 0x611dc0c) = static_cast<uint16_t>(static_cast<uint32_t>(static_cast<uint16_t>(arg6)));
+            *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(atomicValue1) << 5) + reinterpret_cast<uintptr_t>(lambda_1472f570_operator_call_helper) + 0x611dc08) = static_cast<uint32_t>(arg4);
+            *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(atomicValue1) << 5) + reinterpret_cast<uintptr_t>(lambda_1472f570_operator_call_helper) + 0x611dc00) = arg7;
+            *reinterpret_cast<uint16_t*>((static_cast<uint64_t>(atomicValue1) << 5) + reinterpret_cast<uintptr_t>(lambda_1472f570_operator_call_helper) + 0x611dc0e) = static_cast<uint16_t>(static_cast<uint32_t>(static_cast<uint16_t>(arg8)));
+            return;
+        }
+        return;
+    }
+    const uint32_t atomicValue1 = static_cast<uint32_t>((&BSGraphics_ZPrePassDrawDataCount)->fetch_add(1));
+    if (!(atomicValue1 >= 0x4000)) {
+        *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(atomicValue1) << 5) + reinterpret_cast<uintptr_t>(lambda_1472f570_operator_call_helper) + 0x609dbf8) = arg5;
+        *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(atomicValue1) << 5) + reinterpret_cast<uintptr_t>(lambda_1472f570_operator_call_helper) + 0x609dbf0) = arg3;
+        *reinterpret_cast<uint16_t*>((static_cast<uint64_t>(atomicValue1) << 5) + reinterpret_cast<uintptr_t>(lambda_1472f570_operator_call_helper) + 0x609dc0c) = static_cast<uint16_t>(static_cast<uint32_t>(static_cast<uint16_t>(arg6)));
+        *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(atomicValue1) << 5) + reinterpret_cast<uintptr_t>(lambda_1472f570_operator_call_helper) + 0x609dc08) = static_cast<uint32_t>(arg4);
+        *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(atomicValue1) << 5) + reinterpret_cast<uintptr_t>(lambda_1472f570_operator_call_helper) + 0x609dc00) = arg7;
+        *reinterpret_cast<uint16_t*>((static_cast<uint64_t>(atomicValue1) << 5) + reinterpret_cast<uintptr_t>(lambda_1472f570_operator_call_helper) + 0x609dc0e) = static_cast<uint16_t>(static_cast<uint32_t>(static_cast<uint16_t>(arg8)));
+        return;
+    }
+    return;
+}
+}   // namespace ns_BSGraphics_Renderer_RegisterForZPrePass
+
+// @f4 0x141d126f0
+namespace ns_BSGraphics_Renderer_RegisterForAlphaTestZPrePass {
+// rewrite: sign (insights R1780)
+
+// src: PC_PDB_2019 0x141d126f0 (declaration types; members are read and written at byte offsets)
+
+extern uint8_t lambda_1472f570_operator_call_helper[];
+extern uint8_t BSGraphics_AlphaTestZPrePassDrawDataCount[];
+extern uint8_t BSGraphics_FPAlphaTestZPrePassDrawDataCount[];
+
+void BSGraphics_Renderer_RegisterForAlphaTestZPrePass(uint8_t* self, bool a1, uint8_t* a2, uint32_t a3, uint8_t* a4, uint16_t a5, uint8_t* a6, uint8_t* a7, uint8_t* a8, uint32_t a9, uint16_t a10, uint8_t* a11)
+{
+    uint32_t v0;
+    uint32_t r0;
+    uint32_t r1;
+    if (((uint8_t)a1 != (uint8_t)0x0)) {
+        r0 = _InterlockedExchangeAdd((long*)BSGraphics_FPAlphaTestZPrePassDrawDataCount, 1);
+        if (((uint32_t)r0 < 0x4000)) {
+            *(uint64_t*)(((uint8_t*)(uint8_t*)(((uint64_t)r0 + ((uint64_t)r0 * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x6305308) = (uint64_t)a4;
+            *(uint64_t*)(((uint8_t*)(uint8_t*)(((uint64_t)r0 + ((uint64_t)r0 * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x6305300) = (uint64_t)a2;
+            *(uint16_t*)(((uint8_t*)(uint8_t*)(((uint64_t)r0 + ((uint64_t)r0 * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x630531c) = (uint16_t)a5;
+            *(uint32_t*)(((uint8_t*)(uint8_t*)(((uint64_t)r0 + ((uint64_t)r0 * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x6305318) = a3;
+            *(uint64_t*)(((uint8_t*)(uint8_t*)(((uint64_t)r0 + ((uint64_t)r0 * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x6305310) = (uint64_t)a6;
+            *(uint64_t*)(((uint8_t*)(uint8_t*)(((uint64_t)r0 + ((uint64_t)r0 * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x6305320) = (uint64_t)a7;
+            *(uint32_t*)(((uint8_t*)(uint8_t*)(((uint64_t)r0 + ((uint64_t)r0 * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x6305330) = *(uint32_t*)((uint8_t*)(uint8_t*)a11);
+            *(uint32_t*)(((uint8_t*)(uint8_t*)(((uint64_t)r0 + ((uint64_t)r0 * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x6305334) = *(uint32_t*)((uint8_t*)(uint8_t*)a11 + 0x4);
+            *(uint32_t*)(((uint8_t*)(uint8_t*)(((uint64_t)r0 + ((uint64_t)r0 * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x6305338) = *(uint32_t*)((uint8_t*)(uint8_t*)a11 + 0x8);
+            *(uint32_t*)(((uint8_t*)(uint8_t*)(((uint64_t)r0 + ((uint64_t)r0 * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x630533c) = *(uint32_t*)((uint8_t*)(uint8_t*)a11 + 0xc);
+            *(uint64_t*)(((uint8_t*)(uint8_t*)(((uint64_t)r0 + ((uint64_t)r0 * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x6305328) = (uint64_t)a8;
+            *(uint32_t*)(((uint8_t*)(uint8_t*)(((uint64_t)r0 + ((uint64_t)r0 * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x6305340) = a9;
+            *(uint16_t*)(((uint8_t*)(uint8_t*)(((uint64_t)r0 + ((uint64_t)r0 * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x630531e) = (uint16_t)a10;
+            return;
+        } else {
+            return;
+        }
+    } else {
+        r1 = _InterlockedExchangeAdd((long*)BSGraphics_AlphaTestZPrePassDrawDataCount, 1);
+        if (((uint32_t)r1 < 0x4000)) {
+            *(uint64_t*)(((uint8_t*)(uint8_t*)(((uint64_t)r1 + ((uint64_t)r1 * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x61e5308) = (uint64_t)a4;
+            *(uint64_t*)(((uint8_t*)(uint8_t*)(((uint64_t)r1 + ((uint64_t)r1 * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x61e5300) = (uint64_t)a2;
+            *(uint16_t*)(((uint8_t*)(uint8_t*)(((uint64_t)r1 + ((uint64_t)r1 * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x61e531c) = (uint16_t)a5;
+            *(uint32_t*)(((uint8_t*)(uint8_t*)(((uint64_t)r1 + ((uint64_t)r1 * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x61e5318) = a3;
+            *(uint64_t*)(((uint8_t*)(uint8_t*)(((uint64_t)r1 + ((uint64_t)r1 * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x61e5310) = (uint64_t)a6;
+            *(uint64_t*)(((uint8_t*)(uint8_t*)(((uint64_t)r1 + ((uint64_t)r1 * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x61e5320) = (uint64_t)a7;
+            *(uint32_t*)(((uint8_t*)(uint8_t*)(((uint64_t)r1 + ((uint64_t)r1 * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x61e5330) = *(uint32_t*)((uint8_t*)(uint8_t*)a11);
+            *(uint32_t*)(((uint8_t*)(uint8_t*)(((uint64_t)r1 + ((uint64_t)r1 * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x61e5334) = *(uint32_t*)((uint8_t*)(uint8_t*)a11 + 0x4);
+            *(uint32_t*)(((uint8_t*)(uint8_t*)(((uint64_t)r1 + ((uint64_t)r1 * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x61e5338) = *(uint32_t*)((uint8_t*)(uint8_t*)a11 + 0x8);
+            *(uint32_t*)(((uint8_t*)(uint8_t*)(((uint64_t)r1 + ((uint64_t)r1 * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x61e533c) = *(uint32_t*)((uint8_t*)(uint8_t*)a11 + 0xc);
+            *(uint64_t*)(((uint8_t*)(uint8_t*)(((uint64_t)r1 + ((uint64_t)r1 * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x61e5328) = (uint64_t)a8;
+            *(uint32_t*)(((uint8_t*)(uint8_t*)(((uint64_t)r1 + ((uint64_t)r1 * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x61e5340) = a9;
+            *(uint16_t*)(((uint8_t*)(uint8_t*)(((uint64_t)r1 + ((uint64_t)r1 * (uint64_t)8)) * (uint64_t)8) + (int64_t)lambda_1472f570_operator_call_helper) + 0x61e531e) = (uint16_t)a10;
+            v0 = (uint32_t)a10;
+        } else {
+            v0 = (uint32_t)r1;
+        }
+        return;
+    }
+}
+}   // namespace ns_BSGraphics_Renderer_RegisterForAlphaTestZPrePass
+
+// @f4 0x141d128a0
+namespace ns_BSGraphics_Renderer_RegisterForMergeInstancedZPrePass {
+extern std::atomic<uint32_t> BSGraphics_MergeInstancedZPrePassDrawDataCount;
+extern unsigned char BSGraphics_pMergeInstancedZPrePassDrawDataA[];
+
+void BSGraphics_Renderer_RegisterForMergeInstancedZPrePass(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5)
+{
+    const uint32_t atomicValue1 = static_cast<uint32_t>((&BSGraphics_MergeInstancedZPrePassDrawDataCount)->fetch_add(1));
+    if (atomicValue1 >= 0x4000) {
+        return;
+    }
+    *reinterpret_cast<uint64_t*>(reinterpret_cast<uintptr_t>(BSGraphics_pMergeInstancedZPrePassDrawDataA) + ((static_cast<uint64_t>(atomicValue1) + static_cast<uint64_t>(atomicValue1)) * 8)) = arg2;
+    *reinterpret_cast<uint16_t*>(reinterpret_cast<uintptr_t>(BSGraphics_pMergeInstancedZPrePassDrawDataA) + ((static_cast<uint64_t>(atomicValue1) + static_cast<uint64_t>(atomicValue1)) * 8) + 0xc) = static_cast<uint16_t>(arg4);
+    *reinterpret_cast<uint16_t*>(reinterpret_cast<uintptr_t>(BSGraphics_pMergeInstancedZPrePassDrawDataA) + ((static_cast<uint64_t>(atomicValue1) + static_cast<uint64_t>(atomicValue1)) * 8) + 0xe) = static_cast<uint16_t>(static_cast<uint32_t>(static_cast<uint16_t>(arg5)));
+    *reinterpret_cast<uint32_t*>(reinterpret_cast<uintptr_t>(BSGraphics_pMergeInstancedZPrePassDrawDataA) + ((static_cast<uint64_t>(atomicValue1) + static_cast<uint64_t>(atomicValue1)) * 8) + 0x8) = static_cast<uint32_t>(arg3);
+    return;
+}
+}   // namespace ns_BSGraphics_Renderer_RegisterForMergeInstancedZPrePass
+
+// @f4 0x141d128f0
+namespace ns_BSGraphics_Renderer_RegisterForAlphaTestMergeInstancedZPrePass {
+extern std::atomic<uint32_t> BSGraphics_AlphaTestMergeInstancedZPrePassDrawDataCount;
+extern unsigned char BSGraphics_pAlphaTestMergeInstancedZPrePassDrawDataA[];
+
+void BSGraphics_Renderer_RegisterForAlphaTestMergeInstancedZPrePass(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5, uint64_t arg6, uint64_t arg7, uint64_t arg8, uint64_t arg9)
+{
+    const uint32_t atomicValue1 = static_cast<uint32_t>((&BSGraphics_AlphaTestMergeInstancedZPrePassDrawDataCount)->fetch_add(1));
+    if (atomicValue1 >= 0x4000) {
+        return;
+    }
+    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(atomicValue1) * 0x38) + reinterpret_cast<uintptr_t>(BSGraphics_pAlphaTestMergeInstancedZPrePassDrawDataA)) = arg2;
+    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(atomicValue1) * 0x38) + reinterpret_cast<uintptr_t>(BSGraphics_pAlphaTestMergeInstancedZPrePassDrawDataA) + 0x18) = arg5;
+    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(atomicValue1) * 0x38) + reinterpret_cast<uintptr_t>(BSGraphics_pAlphaTestMergeInstancedZPrePassDrawDataA) + 0x10) = arg4;
+    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arg9);
+    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(atomicValue1) * 0x38) + reinterpret_cast<uintptr_t>(BSGraphics_pAlphaTestMergeInstancedZPrePassDrawDataA) + 0x20) = value5;
+    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(arg9 + 0x4);
+    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(atomicValue1) * 0x38) + reinterpret_cast<uintptr_t>(BSGraphics_pAlphaTestMergeInstancedZPrePassDrawDataA) + 0x24) = value7;
+    const uint32_t value9 = *reinterpret_cast<const uint32_t*>(arg9 + 0x8);
+    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(atomicValue1) * 0x38) + reinterpret_cast<uintptr_t>(BSGraphics_pAlphaTestMergeInstancedZPrePassDrawDataA) + 0x28) = value9;
+    const uint32_t value11 = *reinterpret_cast<const uint32_t*>(arg9 + 0xc);
+    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(atomicValue1) * 0x38) + reinterpret_cast<uintptr_t>(BSGraphics_pAlphaTestMergeInstancedZPrePassDrawDataA) + 0x8) = static_cast<uint32_t>(arg3);
+    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(atomicValue1) * 0x38) + reinterpret_cast<uintptr_t>(BSGraphics_pAlphaTestMergeInstancedZPrePassDrawDataA) + 0x2c) = value11;
+    *reinterpret_cast<uint16_t*>((static_cast<uint64_t>(atomicValue1) * 0x38) + reinterpret_cast<uintptr_t>(BSGraphics_pAlphaTestMergeInstancedZPrePassDrawDataA) + 0xc) = static_cast<uint16_t>(static_cast<uint32_t>(static_cast<uint16_t>(arg6)));
+    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(atomicValue1) * 0x38) + reinterpret_cast<uintptr_t>(BSGraphics_pAlphaTestMergeInstancedZPrePassDrawDataA) + 0x30) = static_cast<uint32_t>(arg7);
+    *reinterpret_cast<uint16_t*>((static_cast<uint64_t>(atomicValue1) * 0x38) + reinterpret_cast<uintptr_t>(BSGraphics_pAlphaTestMergeInstancedZPrePassDrawDataA) + 0xe) = static_cast<uint16_t>(static_cast<uint32_t>(static_cast<uint16_t>(arg8)));
+    return;
+}
+}   // namespace ns_BSGraphics_Renderer_RegisterForAlphaTestMergeInstancedZPrePass
+
+// @f4 0x141d12980
+namespace ns_BSGraphics_Renderer_DoZPrePass {
+// Direct3D 11 layouts (public API facts: vtable slot order and struct fields).
+struct BufferDesc
+{
+    uint32_t byteWidth;
+    uint32_t usage;
+    uint32_t bindFlags;
+    uint32_t cpuAccessFlags;
+    uint32_t miscFlags;
+    uint32_t structureByteStride;
+};
+
+struct MappedSubresource
+{
+    void* data;
+    uint32_t rowPitch;
+    uint32_t depthPitch;
+};
+
+class GraphicsBuffer
+{
+public:
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual void Release();
+    virtual void GetDevice();
+    virtual void GetPrivateData();
+    virtual void SetPrivateData();
+    virtual void SetPrivateDataInterface();
+    virtual void GetType();
+    virtual void SetEvictionPriority();
+    virtual void GetEvictionPriority();
+    virtual void GetDesc(BufferDesc* desc);
+};
+
+class DeviceContext
+{
+public:
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual void Release();
+    virtual void GetDevice();
+    virtual void GetPrivateData();
+    virtual void SetPrivateData();
+    virtual void SetPrivateDataInterface();
+    virtual void VSSetConstantBuffers(uint32_t slot, uint32_t count, GraphicsBuffer* const* buffers);
+    virtual void PSSetShaderResources(uint32_t slot, uint32_t count, void* const* views);
+    virtual void PSSetShader(void* shader, void* const* instances, uint32_t count);
+    virtual void PSSetSamplers(uint32_t slot, uint32_t count, void* const* samplers);
+    virtual void VSSetShader(void* shader, void* const* instances, uint32_t count);
+    virtual void DrawIndexed();
+    virtual void Draw(uint32_t vertexCount, uint32_t startVertex);
+    virtual void Map(GraphicsBuffer* resource, uint32_t subresource, uint32_t mapType, uint32_t mapFlags, MappedSubresource* mapped);
+    virtual void Unmap(GraphicsBuffer* resource, uint32_t subresource);
+    virtual void PSSetConstantBuffers(uint32_t slot, uint32_t count, GraphicsBuffer* const* buffers);
+    virtual void IASetInputLayout(void* layout);
+    virtual void IASetVertexBuffers(uint32_t slot, uint32_t count, void* const* buffers, const uint32_t* strides, const uint32_t* offsets);
+    virtual void IASetIndexBuffer(void* buffer, uint32_t format, uint32_t offset);
+    virtual void DrawIndexedInstanced();
+    virtual void DrawInstanced();
+    virtual void GSSetConstantBuffers();
+    virtual void GSSetShader();
+    virtual void IASetPrimitiveTopology(uint32_t topology);
+    virtual void VSSetShaderResources(uint32_t slot, uint32_t count, void* const* views);
+    virtual void VSSetSamplers();
+    virtual void Begin();
+    virtual void End();
+    virtual void GetData();
+    virtual void SetPredication();
+    virtual void GSSetShaderResources();
+    virtual void GSSetSamplers();
+    virtual void OMSetRenderTargets();
+    virtual void OMSetRenderTargetsAndUnorderedAccessViews();
+    virtual void OMSetBlendState();
+    virtual void OMSetDepthStencilState();
+    virtual void SOSetTargets();
+    virtual void DrawAuto();
+    virtual void DrawIndexedInstancedIndirect();
+    virtual void DrawInstancedIndirect();
+    virtual void Dispatch();
+    virtual void DispatchIndirect();
+    virtual void RSSetState(void* state);
+};
+
+struct ShaderObject
+{
+    void* unk00;
+    void* shader;
+};
+
+struct ShadowState
+{
+    uint32_t flags;          // 000
+    uint32_t unk004;         // 004
+    uint32_t unk008[3];      // 008
+    uint32_t unk014;         // 014
+    uint32_t unk018;         // 018
+    uint32_t unk01C[39];     // 01C
+    int32_t unk0B8;          // 0B8
+    uint32_t unk0BC[2];      // 0BC
+    int32_t unk0C4;          // 0C4
+    uint32_t unk0C8[346];    // 0C8
+    GraphicsBuffer* vertexConstants2;   // 630
+    void* unk638[2];         // 638
+    GraphicsBuffer* pixelConstants2;    // 648
+    void* unk650[6];         // 650
+    int64_t unk680;          // 680
+    ShaderObject* vertexShader;   // 688
+    void* unk690[2];         // 690
+    ShaderObject* pixelShader;    // 6A0
+    uint32_t topology;       // 6A8
+};
+
+struct RenderContext
+{
+    uint8_t unk0000[0x1B70];
+    ShadowState state;       // 1B70
+};
+
+struct StreamedTexture
+{
+    void* unk00[3];          // 00
+    void* view;              // 18
+    void* unk20;             // 20
+    void** event;            // 28
+    uint32_t unk30[5];       // 30
+    uint32_t pending;        // 44
+    uint8_t unk48[6];        // 48
+    volatile uint8_t busy;   // 4E
+};
+
+struct StreamedBuffer
+{
+    void* unk00;             // 00
+    void* view;              // 08
+    void* unk10[3];          // 10
+    void** event;            // 28
+    uint32_t pending;        // 30
+};
+
+struct TexturePair
+{
+    void* unk00;             // 00
+    StreamedTexture* first;  // 08
+    StreamedTexture* second; // 10
+};
+
+struct DrawObject
+{
+    uint8_t unk000[0x70];
+    __m128 rotate[3];        // 070
+    __m128 translate;        // 0A0
+    uint8_t unk0B0[0x98];
+    TexturePair* textures;   // 148
+    uint8_t unk150[0x20];
+    StreamedBuffer* buffer;  // 170
+    StreamedTexture* texture;// 178
+    uint32_t unk180[8];      // 180
+};
+
+struct BatchA { uint64_t unk00[4]; };
+struct BatchB { uint64_t unk00[9]; };
+
+struct BatchC
+{
+    DrawObject* object;      // 00
+    uint32_t vertexCount;    // 08
+    uint16_t fill;           // 0C
+    uint16_t cull;           // 0E
+};
+
+struct SurfaceInfo
+{
+    void* view;              // 00
+    uint8_t unk08[0x34];
+    uint8_t samplerMode;     // 3C
+};
+
+struct LayerInfo
+{
+    uint8_t unk00[0x2A];
+    uint8_t level;           // 2A
+};
+
+struct BatchD
+{
+    DrawObject* object;      // 00
+    uint32_t vertexCount;    // 08
+    uint16_t fill;           // 0C
+    uint16_t cull;           // 0E
+    SurfaceInfo* surface;    // 10
+    LayerInfo* layer;        // 18
+    uint32_t color[4];       // 20
+    uint32_t sampler;        // 30
+};
+
+struct ConstantsC
+{
+    __m128 world[4];         // 00
+    uint32_t extra[8];       // 40
+};
+
+struct ConstantsD
+{
+    __m128 world[4];         // 00
+    uint32_t color[4];       // 40
+    uint32_t extra[8];       // 50
+};
+
+struct PixelConstantsD
+{
+    float level;
+    float range;
+};
+
+struct LoaderOwner
+{
+    void* unk00;
+    void* loader;
+};
+
+extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObjectEx(void* handle, unsigned long ms, int alertable);
+
+extern __declspec(thread) DeviceContext* BSGraphics_pContext;
+extern __declspec(thread) RenderContext* BSGraphics_pCurContext;
+extern RenderContext* BSGraphics_pDefaultContext;
+
+extern uint32_t BSGraphics_ZPrePassDrawDataCount;
+extern uint32_t BSGraphics_FPZPrePassDrawDataCount;
+extern uint32_t BSGraphics_AlphaTestZPrePassDrawDataCount;
+extern uint32_t BSGraphics_FPAlphaTestZPrePassDrawDataCount;
+extern uint32_t BSGraphics_MergeInstancedZPrePassDrawDataCount;
+extern uint32_t BSGraphics_AlphaTestMergeInstancedZPrePassDrawDataCount;
+
+extern ShaderObject* BSGraphics_pZPrePassShader;
+extern ShaderObject* BSGraphics_pAlphaTestZPrePassShader;
+extern ShaderObject* BSGraphics_pAlphaTestZPrePassShaderPS;
+extern ShaderObject* BSGraphics_pZMergeInstancedZPrePassShader;
+extern ShaderObject* BSGraphics_pAlphaTestMergeInstancedZPrePassShader;
+extern ShaderObject* BSGraphics_pAlphaTestMergeInstancedZPrePassShaderPS;
+extern GraphicsBuffer* BSGraphics_pZPrePassConstantBuffer;
+extern GraphicsBuffer* BSGraphics_pAlphaTestZPrePassConstantBufferPS;
+extern GraphicsBuffer* BSGraphics_pMergeInstancedZPrePassConstantBuffer;
+
+extern BatchA BSGraphics_pZPrePassDrawDataA[];
+extern BatchA BSGraphics_pFPZPrePassDrawDataA[];
+extern BatchC BSGraphics_pMergeInstancedZPrePassDrawDataA[];
+extern BatchB BSGraphics_pAlphaTestZPrePassDrawDataA[];
+extern BatchB BSGraphics_pFPAlphaTestZPrePassDrawDataA[];
+extern BatchD BSGraphics_pAlphaTestMergeInstancedZPrePassDrawDataA[];
+
+extern void* BSGraphics_RasterStateObject[][3][9][2];
+extern void* BSGraphics_SamplerStateObject_0_3_0[][80];
+extern LoaderOwner* BSGraphics_pData;
+extern uint8_t BSGraphics_gState;
+extern const __m128 DirectX_g_XMMask3;
+extern const __m128i DirectX_g_XMIdentityR3;
+
+void BSGraphics_SetDirtyStates(int a, int b);
+void BSGraphics_State_SetCameraData(void* target, void* source, bool flag, float a, float b);
+__declspec(noalias) void BSGraphics_RenderZPrePass(ShadowState* state, BatchA* batch, uint64_t* last, uint16_t* fill, uint16_t* cull);
+__declspec(noalias) void BSGraphics_RenderAlphaTestZPrePass(ShadowState* state, BatchB* batch, uint64_t* last, uint16_t* fill, uint16_t* cull, uint64_t* lastTexture);
+void BSD3DResourceCreator_EscalatePriorityForResource(void* loader, void* resource, int flag);
+void BSD3DResourceCreator_Flush(void* loader, DeviceContext* context);
+
+static inline void WaitForTexture(StreamedTexture* texture, DeviceContext* context)
+{
+    if (texture)
+    {
+        if (texture->pending > 0)
+            BSD3DResourceCreator_EscalatePriorityForResource(BSGraphics_pData->loader, texture, 0);
+        while (texture->busy)
+            BSD3DResourceCreator_Flush(BSGraphics_pData->loader, context);
+        if (texture->pending > 0)
+            WaitForSingleObjectEx(*texture->event, 0xFFFFFFFF, 0);
+    }
+}
+
+static inline void WaitForBuffer(StreamedBuffer* buffer)
+{
+    if (buffer->pending > 0)
+    {
+        BSD3DResourceCreator_EscalatePriorityForResource(BSGraphics_pData->loader, buffer, 1);
+        if (buffer->pending > 0)
+            WaitForSingleObjectEx(*buffer->event, 0xFFFFFFFF, 0);
+    }
+}
+
+struct Matrix
+{
+    __m128 r[4];
+};
+
+static inline Matrix Transpose(const Matrix& m)
+{
+    __m128 t1 = _mm_shuffle_ps(m.r[0], m.r[1], 0x44);
+    __m128 t3 = _mm_shuffle_ps(m.r[0], m.r[1], 0xEE);
+    __m128 t2 = _mm_shuffle_ps(m.r[2], m.r[3], 0x44);
+    __m128 t4 = _mm_shuffle_ps(m.r[2], m.r[3], 0xEE);
+    Matrix result;
+    result.r[0] = _mm_shuffle_ps(t1, t2, 0x88);
+    result.r[1] = _mm_shuffle_ps(t1, t2, 0xDD);
+    result.r[2] = _mm_shuffle_ps(t3, t4, 0x88);
+    result.r[3] = _mm_shuffle_ps(t3, t4, 0xDD);
+    return result;
+}
+
+static inline void StoreWorld(__m128* out, const DrawObject* object)
+{
+    __m128 t = object->translate;
+    Matrix m;
+    m.r[3] = DirectX_g_XMMask3;
+    __m128 scale = _mm_shuffle_ps(t, t, 0xFF);
+    m.r[3] = _mm_and_ps(m.r[3], t);
+    m.r[3] = _mm_castsi128_ps(_mm_or_si128(_mm_castps_si128(m.r[3]), DirectX_g_XMIdentityR3));
+    m.r[0] = _mm_mul_ps(object->rotate[0], scale);
+    m.r[2] = _mm_mul_ps(object->rotate[2], scale);
+    m.r[1] = _mm_mul_ps(object->rotate[1], scale);
+    *(Matrix*)out = Transpose(m);
+}
+
+static inline ShadowState* GetState()
+{
+    RenderContext* rc = BSGraphics_pCurContext;
+    return rc ? &rc->state : &BSGraphics_pDefaultContext->state;
+}
+
+void BSGraphics_Renderer_DoZPrePass(void* unused, void* firstTarget, void* secondTarget, float a4, float a5, float a6, float a7)
+{
+    uint64_t last1, last2, lastTexture2, last3, last4, lastTexture4;
+    BufferDesc desc5, desc6;
+    MappedSubresource mapped5, mapped6;
+    void* views5[4];
+    void* views6[4];
+    if (BSGraphics_ZPrePassDrawDataCount + BSGraphics_FPZPrePassDrawDataCount + BSGraphics_AlphaTestZPrePassDrawDataCount + BSGraphics_FPAlphaTestZPrePassDrawDataCount + BSGraphics_MergeInstancedZPrePassDrawDataCount + BSGraphics_AlphaTestMergeInstancedZPrePassDrawDataCount == 0)
+        return;
+
+    ShadowState* state = GetState();
+    state->flags &= ~0x20;
+    BSGraphics_SetDirtyStates(0, 0);
+    if (state->topology != 4)
+    {
+        state->topology = 4;
+        BSGraphics_pContext->IASetPrimitiveTopology(4);
+    }
+
+    uint16_t fill = 0xFFFF;
+    uint16_t cull = 0xFFFF;
+
+    if (BSGraphics_FPAlphaTestZPrePassDrawDataCount + BSGraphics_FPZPrePassDrawDataCount != 0)
+    {
+        if (firstTarget)
+        {
+            BSGraphics_State_SetCameraData(&BSGraphics_gState, firstTarget, true, a4, a5);
+            BSGraphics_SetDirtyStates(0, 0);
+        }
+        if (BSGraphics_pAlphaTestZPrePassShader)
+        {
+            if (BSGraphics_FPZPrePassDrawDataCount)
+            {
+                BSGraphics_pContext->VSSetShader(BSGraphics_pZPrePassShader->shader, 0, 0);
+                state->vertexShader = BSGraphics_pZPrePassShader;
+                BSGraphics_pContext->PSSetShader(0, 0, 0);
+                state->pixelShader = 0;
+                BSGraphics_pContext->VSSetConstantBuffers(2, 1, &BSGraphics_pZPrePassConstantBuffer);
+                state->vertexConstants2 = BSGraphics_pZPrePassConstantBuffer;
+                last1 = 0;
+                uint32_t count = BSGraphics_FPZPrePassDrawDataCount < 0x4000 ? BSGraphics_FPZPrePassDrawDataCount : 0x4000;
+                for (uint32_t i = 0; i < count; ++i)
+                    BSGraphics_RenderZPrePass(state, &BSGraphics_pFPZPrePassDrawDataA[i], &last1, &fill, &cull);
+            }
+            if (BSGraphics_pAlphaTestZPrePassShader && BSGraphics_pAlphaTestZPrePassShaderPS && BSGraphics_FPAlphaTestZPrePassDrawDataCount > 0)
+            {
+                BSGraphics_pContext->VSSetShader(BSGraphics_pAlphaTestZPrePassShader->shader, 0, 0);
+                state->vertexShader = BSGraphics_pAlphaTestZPrePassShader;
+                BSGraphics_pContext->PSSetShader(BSGraphics_pAlphaTestZPrePassShaderPS->shader, 0, 0);
+                state->pixelShader = BSGraphics_pAlphaTestZPrePassShaderPS;
+                BSGraphics_pContext->VSSetConstantBuffers(2, 1, &BSGraphics_pZPrePassConstantBuffer);
+                state->vertexConstants2 = BSGraphics_pZPrePassConstantBuffer;
+                BSGraphics_pContext->PSSetConstantBuffers(2, 1, &BSGraphics_pAlphaTestZPrePassConstantBufferPS);
+                state->pixelConstants2 = BSGraphics_pAlphaTestZPrePassConstantBufferPS;
+                last2 = 0;
+                lastTexture2 = 0;
+                uint32_t count = BSGraphics_FPAlphaTestZPrePassDrawDataCount < 0x4000 ? BSGraphics_FPAlphaTestZPrePassDrawDataCount : 0x4000;
+                for (uint32_t i = 0; i < count; ++i)
+                    BSGraphics_RenderAlphaTestZPrePass(state, &BSGraphics_pFPAlphaTestZPrePassDrawDataA[i], &last2, &fill, &cull, &lastTexture2);
+                state->unk018 |= 1;
+                state->unk014 |= 1;
+            }
+        }
+    }
+
+    if (secondTarget)
+    {
+        BSGraphics_State_SetCameraData(&BSGraphics_gState, secondTarget, true, a6, a7);
+        BSGraphics_SetDirtyStates(0, 0);
+    }
+
+    if (BSGraphics_pZPrePassShader && BSGraphics_ZPrePassDrawDataCount > 0)
+    {
+        BSGraphics_pContext->VSSetShader(BSGraphics_pZPrePassShader->shader, 0, 0);
+        state->vertexShader = BSGraphics_pZPrePassShader;
+        BSGraphics_pContext->PSSetShader(0, 0, 0);
+        state->pixelShader = 0;
+        BSGraphics_pContext->VSSetConstantBuffers(2, 1, &BSGraphics_pZPrePassConstantBuffer);
+        state->vertexConstants2 = BSGraphics_pZPrePassConstantBuffer;
+        last3 = 0;
+        uint32_t count = BSGraphics_ZPrePassDrawDataCount < 0x4000 ? BSGraphics_ZPrePassDrawDataCount : 0x4000;
+        for (uint32_t i = 0; i < count; ++i)
+            BSGraphics_RenderZPrePass(state, &BSGraphics_pZPrePassDrawDataA[i], &last3, &fill, &cull);
+    }
+
+    if (BSGraphics_pAlphaTestZPrePassShader && BSGraphics_pAlphaTestZPrePassShaderPS && BSGraphics_AlphaTestZPrePassDrawDataCount > 0)
+    {
+        BSGraphics_pContext->VSSetShader(BSGraphics_pAlphaTestZPrePassShader->shader, 0, 0);
+        state->vertexShader = BSGraphics_pAlphaTestZPrePassShader;
+        BSGraphics_pContext->PSSetShader(BSGraphics_pAlphaTestZPrePassShaderPS->shader, 0, 0);
+        state->pixelShader = BSGraphics_pAlphaTestZPrePassShaderPS;
+        BSGraphics_pContext->VSSetConstantBuffers(2, 1, &BSGraphics_pZPrePassConstantBuffer);
+        state->vertexConstants2 = BSGraphics_pZPrePassConstantBuffer;
+        BSGraphics_pContext->PSSetConstantBuffers(2, 1, &BSGraphics_pAlphaTestZPrePassConstantBufferPS);
+        state->pixelConstants2 = BSGraphics_pAlphaTestZPrePassConstantBufferPS;
+        last4 = 0;
+        lastTexture4 = 0;
+        uint32_t count = BSGraphics_AlphaTestZPrePassDrawDataCount < 0x4000 ? BSGraphics_AlphaTestZPrePassDrawDataCount : 0x4000;
+        for (uint32_t i = 0; i < count; ++i)
+            BSGraphics_RenderAlphaTestZPrePass(state, &BSGraphics_pAlphaTestZPrePassDrawDataA[i], &last4, &fill, &cull, &lastTexture4);
+        state->unk018 |= 1;
+        state->unk014 |= 1;
+    }
+
+    if (BSGraphics_pZMergeInstancedZPrePassShader && BSGraphics_MergeInstancedZPrePassDrawDataCount > 0)
+    {
+        BSGraphics_pMergeInstancedZPrePassConstantBuffer->GetDesc(&desc5);
+        BSGraphics_pContext->VSSetShader(BSGraphics_pZMergeInstancedZPrePassShader->shader, 0, 0);
+        state->vertexShader = BSGraphics_pZMergeInstancedZPrePassShader;
+        BSGraphics_pContext->PSSetShader(0, 0, 0);
+        state->pixelShader = 0;
+        BSGraphics_pContext->VSSetConstantBuffers(2, 1, &BSGraphics_pMergeInstancedZPrePassConstantBuffer);
+        state->vertexConstants2 = BSGraphics_pMergeInstancedZPrePassConstantBuffer;
+        BSGraphics_pContext->IASetInputLayout(0);
+        BSGraphics_pContext->IASetIndexBuffer(0, 0, 0);
+        BSGraphics_pContext->IASetVertexBuffers(0, 0, 0, 0, 0);
+        uint32_t count = BSGraphics_MergeInstancedZPrePassDrawDataCount < 0x4000 ? BSGraphics_MergeInstancedZPrePassDrawDataCount : 0x4000;
+        for (uint32_t i = 0; i < count; ++i)
+        {
+            DrawObject* object = BSGraphics_pMergeInstancedZPrePassDrawDataA[i].object;
+            BSGraphics_pContext->Map(BSGraphics_pMergeInstancedZPrePassConstantBuffer, 0, 4, 0, &mapped5);
+            ConstantsC* constants = static_cast<ConstantsC*>(mapped5.data);
+            StoreWorld(constants->world, object);
+            memcpy_s(static_cast<ConstantsC*>(mapped5.data)->extra, desc5.byteWidth, object->unk180, 0x20);
+            BSGraphics_pContext->Unmap(BSGraphics_pMergeInstancedZPrePassConstantBuffer, 0);
+            TexturePair* pair = object->textures;
+            WaitForTexture(pair->first, BSGraphics_pContext);
+            views5[0] = pair->first->view;
+            WaitForTexture(pair->second, BSGraphics_pContext);
+            views5[1] = pair->second->view;
+            WaitForTexture(object->texture, BSGraphics_pContext);
+            views5[2] = object->texture->view;
+            WaitForBuffer(object->buffer);
+            views5[3] = object->buffer->view;
+            BSGraphics_pContext->VSSetShaderResources(4, 4, views5);
+            if (fill != BSGraphics_pMergeInstancedZPrePassDrawDataA[i].fill || cull != BSGraphics_pMergeInstancedZPrePassDrawDataA[i].cull)
+            {
+                fill = BSGraphics_pMergeInstancedZPrePassDrawDataA[i].fill;
+                cull = BSGraphics_pMergeInstancedZPrePassDrawDataA[i].cull;
+                BSGraphics_pContext->RSSetState(BSGraphics_RasterStateObject[state->unk0B8][fill][cull][state->unk0C4]);
+            }
+            BSGraphics_pContext->Draw(BSGraphics_pMergeInstancedZPrePassDrawDataA[i].vertexCount, 0);
+        }
+        state->unk004 &= 0xFFFFFF0F;
+    }
+
+    if (BSGraphics_pAlphaTestMergeInstancedZPrePassShader && BSGraphics_pAlphaTestMergeInstancedZPrePassShaderPS && BSGraphics_AlphaTestMergeInstancedZPrePassDrawDataCount > 0)
+    {
+        BSGraphics_pContext->VSSetShader(BSGraphics_pAlphaTestMergeInstancedZPrePassShader->shader, 0, 0);
+        state->vertexShader = BSGraphics_pAlphaTestMergeInstancedZPrePassShader;
+        BSGraphics_pContext->PSSetShader(BSGraphics_pAlphaTestMergeInstancedZPrePassShaderPS->shader, 0, 0);
+        state->pixelShader = BSGraphics_pAlphaTestMergeInstancedZPrePassShaderPS;
+        BSGraphics_pContext->VSSetConstantBuffers(2, 1, &BSGraphics_pMergeInstancedZPrePassConstantBuffer);
+        state->vertexConstants2 = BSGraphics_pMergeInstancedZPrePassConstantBuffer;
+        BSGraphics_pContext->PSSetConstantBuffers(2, 1, &BSGraphics_pAlphaTestZPrePassConstantBufferPS);
+        state->pixelConstants2 = BSGraphics_pAlphaTestZPrePassConstantBufferPS;
+        BSGraphics_pMergeInstancedZPrePassConstantBuffer->GetDesc(&desc6);
+        void* lastSampler = 0;
+        uint32_t count = BSGraphics_AlphaTestMergeInstancedZPrePassDrawDataCount < 0x4000 ? BSGraphics_AlphaTestMergeInstancedZPrePassDrawDataCount : 0x4000;
+        for (uint32_t i = 0; i < count; ++i)
+        {
+            DrawObject* object = BSGraphics_pAlphaTestMergeInstancedZPrePassDrawDataA[i].object;
+            LayerInfo* layer = BSGraphics_pAlphaTestMergeInstancedZPrePassDrawDataA[i].layer;
+            SurfaceInfo* surface = BSGraphics_pAlphaTestMergeInstancedZPrePassDrawDataA[i].surface;
+            BSGraphics_pContext->Map(BSGraphics_pMergeInstancedZPrePassConstantBuffer, 0, 4, 0, &mapped6);
+            StoreWorld(static_cast<ConstantsD*>(mapped6.data)->world, object);
+            ConstantsD* constants = static_cast<ConstantsD*>(mapped6.data);
+            constants->color[0] = BSGraphics_pAlphaTestMergeInstancedZPrePassDrawDataA[i].color[0];
+            constants->color[1] = BSGraphics_pAlphaTestMergeInstancedZPrePassDrawDataA[i].color[1];
+            constants->color[2] = BSGraphics_pAlphaTestMergeInstancedZPrePassDrawDataA[i].color[2];
+            constants->color[3] = BSGraphics_pAlphaTestMergeInstancedZPrePassDrawDataA[i].color[3];
+            memcpy_s(static_cast<ConstantsD*>(mapped6.data)->extra, desc6.byteWidth, object->unk180, 0x20);
+            BSGraphics_pContext->Unmap(BSGraphics_pMergeInstancedZPrePassConstantBuffer, 0);
+            TexturePair* pair = object->textures;
+            WaitForTexture(pair->first, BSGraphics_pContext);
+            views6[0] = pair->first->view;
+            WaitForTexture(pair->second, BSGraphics_pContext);
+            views6[1] = pair->second->view;
+            WaitForTexture(object->texture, BSGraphics_pContext);
+            views6[2] = object->texture->view;
+            WaitForBuffer(object->buffer);
+            views6[3] = object->buffer->view;
+            BSGraphics_pContext->VSSetShaderResources(4, 4, views6);
+            bool fixed = object->unk180[3] != 0;
+            BSGraphics_pContext->Map(BSGraphics_pAlphaTestZPrePassConstantBufferPS, 0, 4, 0, &mapped6);
+            static_cast<PixelConstantsD*>(mapped6.data)->level = (float)layer->level * 0.00392156886f + 0.00392152928f;
+            static_cast<PixelConstantsD*>(mapped6.data)->range = fixed ? 0.0f : 10000.0f;
+            BSGraphics_pContext->Unmap(BSGraphics_pAlphaTestZPrePassConstantBufferPS, 0);
+            BSGraphics_pContext->PSSetShaderResources(0, 1, &surface->view);
+            void* sampler = BSGraphics_SamplerStateObject_0_3_0[BSGraphics_pAlphaTestMergeInstancedZPrePassDrawDataA[i].sampler][surface->samplerMode];
+            if (lastSampler != sampler)
+            {
+                lastSampler = sampler;
+                BSGraphics_pContext->PSSetSamplers(0, 1, &sampler);
+            }
+            if (fill != BSGraphics_pAlphaTestMergeInstancedZPrePassDrawDataA[i].fill || cull != BSGraphics_pAlphaTestMergeInstancedZPrePassDrawDataA[i].cull)
+            {
+                fill = BSGraphics_pAlphaTestMergeInstancedZPrePassDrawDataA[i].fill;
+                cull = BSGraphics_pAlphaTestMergeInstancedZPrePassDrawDataA[i].cull;
+                BSGraphics_pContext->RSSetState(BSGraphics_RasterStateObject[state->unk0B8][fill][cull][state->unk0C4]);
+            }
+            BSGraphics_pContext->Draw(BSGraphics_pAlphaTestMergeInstancedZPrePassDrawDataA[i].vertexCount, 0);
+        }
+        state->unk018 |= 1;
+        state->unk014 |= 1;
+    }
+
+    state->flags |= 8;
+    state->unk680 = -1;
+}
+}   // namespace ns_BSGraphics_Renderer_DoZPrePass
+
+// @f4 0x141d13960
+namespace ns_BSGraphics_Renderer_GetScaleformTextureType {
+class Source {
+public:
+    virtual void Slot00();
+    virtual void Slot01();
+    virtual void Slot02();
+    virtual void Slot03();
+    virtual void Slot04();
+    virtual void Slot05();
+    virtual void Slot06();
+    virtual void Slot07(void** result);
+};
+
+// src: reasoned; asks the source the argument points to for a value (slot 7) and returns it. Name unknown.
+void* BSGraphics_Renderer_GetScaleformTextureType(void* unused, Source* const* source)
+{
+    void* result;
+    (*source)->Slot07(&result);
+    return result;
+}
+}   // namespace ns_BSGraphics_Renderer_GetScaleformTextureType
+
+// @f4 0x141d13990
+namespace ns_BSGraphics_Renderer_GetScaleformTextureTypeFromRenderTarget {
+struct Entry {
+    void* value;     // 00
+    void* unk08[5];
+};
+
+struct Table {
+    char unk000[0xa68];
+    Entry entries[1];  // a68
+};
+
+// src: reasoned; the first pointer of 48-byte entry i. Name unknown.
+void* BSGraphics_Renderer_GetScaleformTextureTypeFromRenderTarget(const Table* table, unsigned int i)
+{
+    return table->entries[i].value;
+}
+}   // namespace ns_BSGraphics_Renderer_GetScaleformTextureTypeFromRenderTarget
+
+// @f4 0x141d139b0
+namespace ns_BSGraphics_Renderer_GetScaleformSurfaceType {
+struct Entry {
+    void* unk00;     // 00
+    void* unk08;     // 08
+    void* value;     // 10
+    void* unk18[3];
+};
+
+struct Table {
+    char unk000[0xa68];
+    Entry entries[1];  // a68
+};
+
+// src: reasoned; the third pointer of 48-byte entry i. Name unknown.
+void* BSGraphics_Renderer_GetScaleformSurfaceType(const Table* table, unsigned int i)
+{
+    return table->entries[i].value;
+}
+}   // namespace ns_BSGraphics_Renderer_GetScaleformSurfaceType
+
+// @f4 0x141d139d0
+namespace ns_BSGraphics_Renderer_GetScaleformDepthSurfaceType {
+struct Entry {
+    void* value;          // 00
+    char unk08[0x90];
+};
+
+struct Table {
+    char unk0000[0x1d60];
+    Entry entries[1];  // 1d60
+};
+
+// src: reasoned; the first pointer of 0x98-byte entry i. Name unknown.
+void* BSGraphics_Renderer_GetScaleformDepthSurfaceType(const Table* table, unsigned int i)
+{
+    return table->entries[i].value;
+}
+}   // namespace ns_BSGraphics_Renderer_GetScaleformDepthSurfaceType
+
+// @f4 0x141d139f0
+namespace ns_BSGraphics_Renderer_GetScaleformRendererParameters {
+// src: REASONED copies the observed fields in order.
+void CopyQword58To0And60To8(const uint64_t* src, uint64_t* dest) {
+    dest[0] = src[11];
+    dest[1] = src[12];
+}
+}   // namespace ns_BSGraphics_Renderer_GetScaleformRendererParameters
+
+// @f4 0x141d13a10
+namespace ns_BSGraphics_Renderer_ProcessCommandBuffer {
+// src: PC_PDB_2019 0x141d13a10
+
+// Private stand-ins until include/ has the renderer types. Member names are descriptive; bytes whose
+// meaning is unknown are named by their offset.
+
+// a waitable event: the handle comes first
+class BSEventFlag
+{
+public:
+    HANDLE hEvent;
+};
+
+class BSD3DResourceCreator
+{
+public:
+    enum EscalationResourceId
+    {
+        ESCALATE_VERTEX_INDEX = 0,
+        ESCALATE_SHADER_RESOURCE = 1
+    };
+
+    void EscalatePriorityForResource(const void* apResource, EscalationResourceId aeId);
+    void Flush(ID3D11DeviceContext* apContext);
+};
+
+class BSDynamicTriShape;
+
+template <class T>
+struct BSTAtomicValue
+{
+    T Value;
+};
+
+namespace BSGraphics
+{
+    void SetDirtyStates(bool abCompute, bool abForce);
+
+    // a vertex, index or raw buffer streamed in by the resource creator
+    struct Buffer
+    {
+        ID3D11Buffer* pBuffer;
+        void* pData;
+        Buffer* pNext;
+        ID3D11ShaderResourceView* pShaderResource;
+        ID3D11UnorderedAccessView* pUnorderedAccess;
+        BSEventFlag* pRequestEventToWait;
+        unsigned int uiMaxDataSize;
+        unsigned int uiDataSize;
+        unsigned int uiRefCount;
+        unsigned int SRAcquire;
+        unsigned int UAVAcquire;
+        BSTAtomicValue<unsigned int> PendingRequests;
+        unsigned int DataOffset;
+        bool InvalidCpuData;
+        bool HeapAllocated;
+        volatile bool PendingCopy;  // declared volatile in the game's PDB
+    };
+
+    // a structured buffer streamed in by the resource creator
+    struct StructuredBuffer
+    {
+        ID3D11Buffer* pBuffer;
+        ID3D11ShaderResourceView* pShaderResource;
+        ID3D11UnorderedAccessView* pUnorderedAccess;
+        ID3D11Buffer* pReadBackBuffer;
+        ID3D11Query* pQuery;
+        BSEventFlag* pRequestEventToWait;
+        BSTAtomicValue<unsigned int> PendingRequests;
+        unsigned int uiElements;
+        unsigned int uiRefCount;
+    };
+
+    // a constant buffer that may still be uploading
+    struct ConstantBuffer
+    {
+        ID3D11Buffer* pBuffer;
+        uint64_t unk008;
+        BSEventFlag* pRequestEvent;
+        unsigned int uiPending;
+    };
+
+    class DynamicTriShape
+    {
+    public:
+        uint64_t uiVertexDesc;
+        Buffer* pVertexBuffer;
+    };
+
+    class DynamicTriShapeDrawData
+    {
+    public:
+        ID3D11Buffer* pBuffer;
+        unsigned int uiOffset;
+    };
+
+    struct Texture
+    {
+        ID3D11ShaderResourceView* pShaderResourceView;
+uint64_t unk008, unk010, unk018, unk020, unk028, unk030;
+uint32_t unk038;
+        uint8_t ucSamplerIndex;
+    };
+
+    struct SamplerSource
+    {
+uint64_t unk000, unk008, unk010, unk018, unk020, unk028, unk030, unk038;
+uint64_t unk040;
+        unsigned int uiConstantCount;
+    };
+
+    struct RendererShadowState
+    {
+        unsigned int uiStateUpdateFlags;
+uint32_t unk004;
+uint64_t unk008;
+uint32_t unk010;
+        unsigned int uiVertexShaderState;
+        unsigned int uiPixelShaderState;
+uint32_t unk01c;
+uint64_t unk020;
+uint8_t unk028, unk029;
+        bool bIndexedDraw;
+uint8_t unk02b;
+uint32_t unk02c;
+uint64_t unk030, unk038, unk040, unk048, unk050, unk058, unk060, unk068;
+uint64_t unk070, unk078, unk080, unk088, unk090, unk098, unk0a0;
+        int iDepthStencilMode;
+        int iDepthStencilState;
+        unsigned int unk0b0;
+        unsigned int uiStencilRef;
+        int iRasterCullMode;
+        int iRasterState;
+        int iRasterFillMode;
+        int iRasterDepthBias;
+        unsigned int uiBlendState;
+uint32_t unk0cc;
+uint64_t unk0d0, unk0d8, unk0e0, unk0e8, unk0f0, unk0f8, unk100, unk108;
+uint64_t unk110, unk118, unk120, unk128, unk130, unk138, unk140, unk148;
+uint64_t unk150, unk158, unk160, unk168, unk170, unk178, unk180, unk188;
+uint64_t unk190, unk198, unk1a0, unk1a8, unk1b0, unk1b8, unk1c0, unk1c8;
+uint64_t unk1d0, unk1d8, unk1e0, unk1e8, unk1f0, unk1f8, unk200, unk208;
+uint64_t unk210, unk218, unk220, unk228, unk230, unk238, unk240, unk248;
+uint64_t unk250, unk258, unk260, unk268, unk270, unk278, unk280, unk288;
+uint64_t unk290, unk298, unk2a0, unk2a8, unk2b0, unk2b8, unk2c0, unk2c8;
+uint64_t unk2d0, unk2d8, unk2e0, unk2e8, unk2f0, unk2f8, unk300, unk308;
+uint64_t unk310, unk318, unk320, unk328, unk330, unk338, unk340, unk348;
+uint64_t unk350, unk358, unk360, unk368, unk370, unk378, unk380, unk388;
+uint64_t unk390, unk398, unk3a0, unk3a8, unk3b0, unk3b8, unk3c0, unk3c8;
+uint64_t unk3d0, unk3d8, unk3e0, unk3e8, unk3f0, unk3f8, unk400, unk408;
+uint64_t unk410, unk418, unk420, unk428, unk430, unk438, unk440, unk448;
+uint64_t unk450, unk458, unk460, unk468, unk470, unk478, unk480, unk488;
+uint64_t unk490, unk498, unk4a0, unk4a8, unk4b0, unk4b8, unk4c0, unk4c8;
+uint64_t unk4d0, unk4d8, unk4e0, unk4e8, unk4f0, unk4f8, unk500, unk508;
+uint64_t unk510, unk518, unk520, unk528, unk530, unk538, unk540, unk548;
+uint64_t unk550, unk558, unk560, unk568, unk570, unk578, unk580, unk588;
+uint64_t unk590, unk598, unk5a0, unk5a8, unk5b0, unk5b8, unk5c0, unk5c8;
+uint64_t unk5d0, unk5d8, unk5e0, unk5e8, unk5f0, unk5f8, unk600, unk608;
+uint64_t unk610, unk618;
+        ID3D11Buffer* pVertexConstantBuffer[3];
+        ID3D11Buffer* pPixelConstantBuffer[3];
+uint64_t unk650, unk658, unk660, unk668, unk670, unk678;
+        uint64_t uiVertexDesc;
+        SamplerSource* pSamplerSource;
+uint64_t unk690, unk698, unk6a0;
+        unsigned int uiTopology;
+        unsigned int unk6ac;
+    };
+
+    struct Context
+    {
+        uint64_t unk000;
+        ID3D11Buffer* pConstantBufferPool[540];
+        ID3D11Buffer* pPixelConstantBuffer;
+uint64_t unk10f0, unk10f8, unk1100, unk1108, unk1110, unk1118, unk1120, unk1128;
+uint64_t unk1130, unk1138, unk1140, unk1148, unk1150, unk1158, unk1160, unk1168;
+uint64_t unk1170, unk1178, unk1180, unk1188, unk1190, unk1198, unk11a0, unk11a8;
+uint64_t unk11b0, unk11b8, unk11c0, unk11c8, unk11d0, unk11d8;
+        ID3D11Buffer* pVertexConstantBufferPool[302];
+        ID3D11Buffer* pCurrentPixelConstantBuffer;
+uint64_t unk1b58, unk1b60, unk1b68;
+        RendererShadowState ShadowState;
+uint64_t unk2220, unk2228, unk2230, unk2238, unk2240, unk2248, unk2250, unk2258;
+uint64_t unk2260, unk2268, unk2270, unk2278, unk2280, unk2288, unk2290, unk2298;
+uint64_t unk22a0, unk22a8, unk22b0, unk22b8, unk22c0, unk22c8, unk22d0, unk22d8;
+uint64_t unk22e0, unk22e8, unk22f0, unk22f8, unk2300, unk2308, unk2310, unk2318;
+uint64_t unk2320, unk2328, unk2330, unk2338, unk2340, unk2348, unk2350, unk2358;
+uint64_t unk2360, unk2368, unk2370, unk2378, unk2380, unk2388, unk2390, unk2398;
+uint64_t unk23a0, unk23a8, unk23b0, unk23b8, unk23c0, unk23c8, unk23d0, unk23d8;
+uint64_t unk23e0, unk23e8, unk23f0, unk23f8, unk2400, unk2408, unk2410, unk2418;
+uint64_t unk2420, unk2428, unk2430, unk2438, unk2440, unk2448, unk2450, unk2458;
+uint64_t unk2460, unk2468, unk2470, unk2478, unk2480, unk2488, unk2490, unk2498;
+uint64_t unk24a0, unk24a8, unk24b0, unk24b8, unk24c0, unk24c8, unk24d0, unk24d8;
+uint64_t unk24e0, unk24e8, unk24f0, unk24f8, unk2500, unk2508, unk2510, unk2518;
+uint64_t unk2520, unk2528, unk2530, unk2538, unk2540, unk2548, unk2550, unk2558;
+uint64_t unk2560, unk2568, unk2570, unk2578, unk2580, unk2588, unk2590, unk2598;
+uint64_t unk25a0, unk25a8, unk25b0, unk25b8, unk25c0, unk25c8, unk25d0, unk25d8;
+uint64_t unk25e0, unk25e8, unk25f0, unk25f8, unk2600, unk2608, unk2610, unk2618;
+uint64_t unk2620, unk2628, unk2630, unk2638, unk2640, unk2648, unk2650, unk2658;
+uint64_t unk2660, unk2668, unk2670, unk2678, unk2680, unk2688, unk2690, unk2698;
+uint64_t unk26a0, unk26a8, unk26b0, unk26b8, unk26c0, unk26c8, unk26d0, unk26d8;
+uint64_t unk26e0, unk26e8, unk26f0, unk26f8, unk2700, unk2708, unk2710, unk2718;
+uint64_t unk2720, unk2728, unk2730, unk2738, unk2740, unk2748, unk2750, unk2758;
+uint64_t unk2760, unk2768, unk2770, unk2778, unk2780, unk2788, unk2790, unk2798;
+uint64_t unk27a0, unk27a8, unk27b0, unk27b8, unk27c0, unk27c8, unk27d0, unk27d8;
+uint64_t unk27e0, unk27e8, unk27f0, unk27f8, unk2800, unk2808, unk2810, unk2818;
+uint64_t unk2820, unk2828, unk2830, unk2838, unk2840, unk2848, unk2850, unk2858;
+uint64_t unk2860, unk2868, unk2870, unk2878, unk2880, unk2888, unk2890, unk2898;
+uint64_t unk28a0, unk28a8, unk28b0, unk28b8, unk28c0, unk28c8, unk28d0, unk28d8;
+uint64_t unk28e0, unk28e8, unk28f0, unk28f8, unk2900, unk2908, unk2910, unk2918;
+uint64_t unk2920, unk2928, unk2930, unk2938, unk2940, unk2948, unk2950, unk2958;
+uint64_t unk2960, unk2968, unk2970, unk2978, unk2980, unk2988, unk2990, unk2998;
+uint64_t unk29a0, unk29a8, unk29b0, unk29b8, unk29c0, unk29c8, unk29d0, unk29d8;
+uint64_t unk29e0, unk29e8, unk29f0, unk29f8, unk2a00, unk2a08, unk2a10, unk2a18;
+uint64_t unk2a20, unk2a28, unk2a30, unk2a38, unk2a40, unk2a48, unk2a50, unk2a58;
+uint64_t unk2a60, unk2a68, unk2a70, unk2a78, unk2a80, unk2a88, unk2a90, unk2a98;
+uint64_t unk2aa0, unk2aa8, unk2ab0, unk2ab8, unk2ac0, unk2ac8, unk2ad0, unk2ad8;
+uint64_t unk2ae0, unk2ae8, unk2af0, unk2af8, unk2b00, unk2b08, unk2b10, unk2b18;
+uint64_t unk2b20, unk2b28, unk2b30, unk2b38, unk2b40, unk2b48, unk2b50, unk2b58;
+uint64_t unk2b60, unk2b68, unk2b70, unk2b78, unk2b80, unk2b88, unk2b90, unk2b98;
+uint64_t unk2ba0, unk2ba8, unk2bb0, unk2bb8, unk2bc0, unk2bc8, unk2bd0, unk2bd8;
+uint64_t unk2be0, unk2be8, unk2bf0, unk2bf8, unk2c00, unk2c08, unk2c10, unk2c18;
+uint64_t unk2c20, unk2c28, unk2c30, unk2c38, unk2c40, unk2c48, unk2c50, unk2c58;
+uint64_t unk2c60, unk2c68, unk2c70, unk2c78, unk2c80, unk2c88, unk2c90, unk2c98;
+uint64_t unk2ca0, unk2ca8, unk2cb0, unk2cb8, unk2cc0, unk2cc8, unk2cd0, unk2cd8;
+uint64_t unk2ce0, unk2ce8, unk2cf0, unk2cf8, unk2d00, unk2d08, unk2d10, unk2d18;
+uint64_t unk2d20, unk2d28, unk2d30, unk2d38, unk2d40, unk2d48, unk2d50, unk2d58;
+uint64_t unk2d60, unk2d68, unk2d70, unk2d78, unk2d80, unk2d88, unk2d90, unk2d98;
+uint64_t unk2da0, unk2da8, unk2db0, unk2db8, unk2dc0, unk2dc8, unk2dd0, unk2dd8;
+uint64_t unk2de0, unk2de8, unk2df0, unk2df8, unk2e00, unk2e08, unk2e10, unk2e18;
+uint64_t unk2e20, unk2e28, unk2e30, unk2e38, unk2e40, unk2e48, unk2e50, unk2e58;
+uint64_t unk2e60, unk2e68, unk2e70;
+        ID3D11Buffer* pCurrentVertexConstantBuffer;
+        void* pCurrentVertexConstantData;
+    };
+
+    struct RendererData
+    {
+        RendererShadowState* pShadowState;
+        BSD3DResourceCreator* D3DResourceCreator;
+    };
+
+    class Renderer
+    {
+    public:
+        void ProcessCommandBuffer(char** apBuffer);
+        void* MapDynamicTriShapeDynamicData(BSDynamicTriShape* apShape, DynamicTriShape* apDynamicTriShape, DynamicTriShapeDrawData& arDrawData, unsigned int auiSize);
+
+        bool bSkipNextPresent;
+        void (*ResetRenderTargets)(void);
+        RendererData Data;
+    };
+
+    extern Renderer gRenderer;
+
+    // one texture slot: the texture and its sampler states
+    struct TextureCommand
+    {
+        unsigned int uiSlot;
+        Texture** ppTexture;
+        ID3D11SamplerState** ppSamplerStates;
+    };
+
+    // one buffer bound as a shader resource
+    struct BufferCommand
+    {
+        union
+        {
+            StructuredBuffer* pStructuredBuffer;
+            Buffer* pBuffer;
+        };
+        uint8_t ucSlot;
+        uint8_t ucStage;
+        uint8_t ucView;
+    };
+
+    // the state shared by all draws of one command
+    struct CommandState
+    {
+        ID3D11InputLayout* pInputLayout;
+        Buffer* pVertexBuffer;
+        Buffer* pIndexBuffer;
+        ConstantBuffer* pPixelConstants;
+        ID3D11BlendState* pBlendState;
+        unsigned int uiVertexStride;
+    };
+
+    // a command header, followed by constant data, texture commands, buffer commands and the state
+    struct Command
+    {
+        unsigned int uiVertexConstantSize;
+        uint8_t ucDrawCount;
+        uint8_t ucTextureCount;
+        uint8_t ucBufferCount;
+        uint8_t ucStencilRef;
+        unsigned int uiConstantSize;
+        int iRasterState;
+        int iDepthStencilState;
+        unsigned int uiStartIndex[10];
+        unsigned int uiIndexCount[10];
+        unsigned int unk064;
+        BSDynamicTriShape* pDynamicTriShape;
+        Buffer* pIndexBuffer;
+        uint64_t unk078;
+        uint64_t unk080;
+        char Data[1];
+    };
+}
+
+class BSDynamicTriShape
+{
+public:
+    void UnlockDynamicData();
+
+uint64_t unk000, unk008, unk010, unk018, unk020, unk028, unk030, unk038;
+uint64_t unk040, unk048, unk050, unk058, unk060, unk068, unk070, unk078;
+uint64_t unk080, unk088, unk090, unk098, unk0a0, unk0a8, unk0b0, unk0b8;
+uint64_t unk0c0, unk0c8, unk0d0, unk0d8, unk0e0, unk0e8, unk0f0, unk0f8;
+uint64_t unk100, unk108, unk110, unk118, unk120, unk128, unk130, unk138;
+uint64_t unk140;
+    BSGraphics::DynamicTriShape* pDynamicTriShape;
+uint64_t unk150, unk158, unk160, unk168;
+    unsigned int uiDynamicDataSize;
+    unsigned int uiFrameCount;
+uint64_t unk178, unk180, unk188, unk190, unk198;
+    BSGraphics::DynamicTriShapeDrawData DynamicDrawData;
+};
+
+extern __declspec(thread) ID3D11DeviceContext* BSGraphics_pContext;   // this thread's device context
+extern __declspec(thread) BSGraphics::Context* BSGraphics_pCurContext;   // this thread's renderer context
+extern BSGraphics::Context* BSGraphics_pDefaultContext;                      // the default renderer context
+extern __declspec(thread) uint64_t fscratchS_BSGraphicsRenderer;
+extern BSGraphics::RendererData* BSGraphics_pData;                 // the renderer data
+extern const float BlendFactor_BSGraphicsRenderer[4];                         // the blend factor
+const void* BSDynamicTriShape_LockDynamicDataForRead(BSDynamicTriShape* apShape);                // locks the dynamic data for reading
+extern unsigned int BSGraphics_gState_uiFrameCount;                              // the frame counter
+extern ID3D11DepthStencilState* BSGraphics_DepthStencilStateObject[][39];
+extern ID3D11RasterizerState* BSGraphics_RasterStateObject[][3][9][2];
+
+namespace BSGraphics
+{
+    // Q14: stand-in for the inline shadow-state accessor
+    inline RendererShadowState* GetRendererShadowState()
+    {
+        Context* pcontext = BSGraphics_pCurContext;
+        return pcontext ? &pcontext->ShadowState : &BSGraphics_pDefaultContext->ShadowState;
+    }
+
+    void WaitBufferUntilReady(Buffer* apBuffer, ID3D11DeviceContext* apContext);
+    void WaitStructuredBufferUntilReady(StructuredBuffer* apBuffer, bool aShouldEscalateRequest);
+}
+
+// @f4-second-body 0x141d09810
+void BSGraphics::WaitBufferUntilReady(Buffer* apBuffer, ID3D11DeviceContext* apContext)
+{
+    if (apBuffer)
+    {
+        if (apBuffer->PendingRequests.Value > 0)
+            BSGraphics_pData->D3DResourceCreator->EscalatePriorityForResource(apBuffer, BSD3DResourceCreator::ESCALATE_VERTEX_INDEX);
+        while (apBuffer->PendingCopy)
+            BSGraphics_pData->D3DResourceCreator->Flush(apContext);
+        if (apBuffer->PendingRequests.Value > 0)
+            WaitForSingleObjectEx(apBuffer->pRequestEventToWait->hEvent, INFINITE, FALSE);
+    }
+}
+
+// @f4-second-body 0x141d098d0
+void BSGraphics::WaitStructuredBufferUntilReady(StructuredBuffer* apBuffer, bool aShouldEscalateRequest)
+{
+    if (aShouldEscalateRequest && apBuffer->PendingRequests.Value > 0)
+        BSGraphics_pData->D3DResourceCreator->EscalatePriorityForResource(apBuffer, BSD3DResourceCreator::ESCALATE_SHADER_RESOURCE);
+    if (apBuffer && apBuffer->PendingRequests.Value > 0)
+        WaitForSingleObjectEx(apBuffer->pRequestEventToWait->hEvent, INFINITE, FALSE);
+}
+
+void BSGraphics::Renderer::ProcessCommandBuffer(char** apBuffer)
+{
+    RendererShadowState* pstate = GetRendererShadowState();
+    pstate->uiStateUpdateFlags &= ~0x20u;
+    SetDirtyStates(false, false);
+    if (pstate->uiTopology != D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST)
+    {
+        pstate->uiTopology = D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST;
+        BSGraphics_pContext->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
+    }
+
+    ID3D11Buffer* pbconstants = 0;
+    Context* pcontext = BSGraphics_pCurContext;
+    unsigned int uiConstantCount = pstate->pSamplerSource->uiConstantCount;
+    if (uiConstantCount)
+    {
+        pcontext->pCurrentVertexConstantBuffer = pcontext->pVertexConstantBufferPool[uiConstantCount];
+    }
+    else
+    {
+        pcontext->pCurrentVertexConstantBuffer = 0;
+        pcontext->pCurrentVertexConstantData = &fscratchS_BSGraphicsRenderer;
+    }
+    ID3D11Buffer* pvconstants = pcontext->pCurrentVertexConstantBuffer;
+
+    Command* pcommand = (Command*)*apBuffer;
+    if (pcommand->uiConstantSize)
+    {
+        pbconstants = BSGraphics_pCurContext->pPixelConstantBuffer;
+        BSGraphics_pContext->VSSetConstantBuffers(10, 1, &pbconstants);
+    }
+    BSGraphics_pContext->VSSetConstantBuffers(2, 1, &pvconstants);
+    pstate->pVertexConstantBuffer[2] = pvconstants;
+
+    D3D11_MAPPED_SUBRESOURCE mappedData;
+    ID3D11SamplerState* plastsampler[16] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+    ID3D11InputLayout* plastlayout = 0;
+    ID3D11BlendState* plastblend = 0;
+    int iDepthStencilState = pstate->iDepthStencilState;
+    int iRasterState = pstate->iRasterState;
+    unsigned int uiStencilRef = pstate->uiStencilRef;
+
+    do
+    {
+        ++apBuffer;
+        _mm_prefetch(*apBuffer, _MM_HINT_T0);
+
+        int iCommandRasterState = pcommand->iRasterState;
+        unsigned int uiDrawCount = pcommand->ucDrawCount;
+        unsigned int uiVertexConstantSize = pcommand->uiVertexConstantSize;
+        unsigned int uiTextureCount = pcommand->ucTextureCount;
+        unsigned int uiBufferCount = pcommand->ucBufferCount;
+        unsigned int uiCommandStencilRef = pcommand->ucStencilRef;
+        int iCommandDepthStencilState = pcommand->iDepthStencilState;
+        BSDynamicTriShape* pdynamic = pcommand->pDynamicTriShape;
+
+        if (uiDrawCount)
+        {
+            bool bdraw = false;
+            for (unsigned int i = 0; i < uiDrawCount && !bdraw; ++i)
+            {
+                if (pcommand->uiIndexCount[i] > 0)
+                    bdraw = true;
+            }
+            if (bdraw)
+        {
+            unsigned int uiConstantSize = pcommand->uiConstantSize;
+            char* pconstants = pcommand->Data;
+            char* pvertexconstants = pconstants + uiConstantSize;
+            // The texture commands are only read here; the device calls below never write the command stream.
+            TextureCommand* __restrict ptexture = (TextureCommand*)(pvertexconstants + uiVertexConstantSize);
+            BufferCommand* pbuffercommand = (BufferCommand*)(ptexture + uiTextureCount);
+            CommandState* pcommandstate = (CommandState*)(pbuffercommand + uiBufferCount);
+
+            if (pbconstants)
+            {
+                {
+                    Context* pcurrent = BSGraphics_pCurContext;
+                    pcurrent->pCurrentPixelConstantBuffer = pcurrent->pConstantBufferPool[uiConstantSize >> 5];
+                    D3D11_MAPPED_SUBRESOURCE mappedPixel;
+                    BSGraphics_pContext->Map(pcurrent->pCurrentPixelConstantBuffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &mappedPixel);
+                    memcpy_s(mappedPixel.pData, uiConstantSize >> 1, pconstants + (uiConstantSize >> 1), uiConstantSize >> 1);
+                    if (pcurrent->pCurrentPixelConstantBuffer)
+                        BSGraphics_pContext->Unmap(pcurrent->pCurrentPixelConstantBuffer, 0);
+                    BSGraphics_pContext->VSSetConstantBuffers(9, 1, &pcurrent->pCurrentPixelConstantBuffer);
+                }
+                BSGraphics_pContext->Map(pbconstants, 0, D3D11_MAP_WRITE_DISCARD, 0, &mappedData);
+                memcpy(mappedData.pData, pconstants, uiConstantSize >> 1);
+                BSGraphics_pContext->Unmap(pbconstants, 0);
+            }
+
+            if (pvconstants)
+            {
+                BSGraphics_pContext->Map(pvconstants, 0, D3D11_MAP_WRITE_DISCARD, 0, &mappedData);
+                memcpy(mappedData.pData, pvertexconstants, uiVertexConstantSize);
+                BSGraphics_pContext->Unmap(pvconstants, 0);
+            }
+
+            ConstantBuffer* ppixelconstants = pcommandstate->pPixelConstants;
+            if (ppixelconstants)
+            {
+                if (ppixelconstants->uiPending > 0)
+                    WaitForSingleObjectEx(ppixelconstants->pRequestEvent->hEvent, INFINITE, FALSE);
+                BSGraphics_pContext->PSSetConstantBuffers(2, 1, &ppixelconstants->pBuffer);
+            }
+
+            for (; ptexture != (TextureCommand*)pbuffercommand; ++ptexture)
+            {
+                BSGraphics_pContext->PSSetShaderResources(ptexture->uiSlot, 1, &(*ptexture->ppTexture)->pShaderResourceView);
+                ID3D11SamplerState* pss = ptexture->ppSamplerStates[(*ptexture->ppTexture)->ucSamplerIndex];
+                if (plastsampler[ptexture->uiSlot] != pss)
+                {
+                    plastsampler[ptexture->uiSlot] = pss;
+                    BSGraphics_pContext->PSSetSamplers(ptexture->uiSlot, 1, &pss);
+                }
+            }
+
+            for (; pbuffercommand != (BufferCommand*)pcommandstate; ++pbuffercommand)
+            {
+                ID3D11ShaderResourceView** ppview = 0;
+                switch (pbuffercommand->ucView)
+                {
+                case 0:
+                {
+                    StructuredBuffer* pbuffer = pbuffercommand->pStructuredBuffer;
+                    WaitStructuredBufferUntilReady(pbuffer, true);
+                    ppview = &pbuffer->pShaderResource;
+                    break;
+                }
+                case 1:
+                {
+                    Buffer* pbuffer = pbuffercommand->pBuffer;
+                    WaitBufferUntilReady(pbuffercommand->pBuffer, BSGraphics_pContext);
+                    ppview = &pbuffer->pShaderResource;
+                    break;
+                }
+                }
+                switch (pbuffercommand->ucStage)
+                {
+                case 0:
+                    BSGraphics_pContext->VSSetShaderResources(pbuffercommand->ucSlot, 1, ppview);
+                    break;
+                case 1:
+                    BSGraphics_pContext->PSSetShaderResources(pbuffercommand->ucSlot, 1, ppview);
+                    break;
+                }
+            }
+
+            ID3D11BlendState* pblend = pcommandstate->pBlendState;
+            if (pblend != plastblend)
+            {
+                BSGraphics_pContext->OMSetBlendState(pblend, BlendFactor_BSGraphicsRenderer, 0xFFFFFFFF);
+                plastblend = pblend;
+            }
+
+            if (iCommandRasterState != iRasterState)
+            {
+                iRasterState = iCommandRasterState;
+                BSGraphics_pContext->RSSetState(BSGraphics_RasterStateObject[pstate->iRasterCullMode][iCommandRasterState][pstate->iRasterFillMode][pstate->iRasterDepthBias]);
+            }
+
+            if (iCommandDepthStencilState != iDepthStencilState || uiCommandStencilRef != uiStencilRef)
+            {
+                iDepthStencilState = iCommandDepthStencilState;
+                uiStencilRef = uiCommandStencilRef;
+                BSGraphics_pContext->OMSetDepthStencilState(BSGraphics_DepthStencilStateObject[pstate->iDepthStencilMode][iCommandDepthStencilState], uiCommandStencilRef);
+            }
+
+            if (pdynamic)
+            {
+                pdynamic->uiFrameCount = BSGraphics_gState_uiFrameCount;
+                DynamicTriShape* pshape = pdynamic->pDynamicTriShape;
+                DynamicTriShapeDrawData& rdrawdata = pdynamic->DynamicDrawData;
+                void* pmapped = gRenderer.MapDynamicTriShapeDynamicData(pdynamic, pshape, rdrawdata, 0);
+                unsigned int uiSize = pdynamic->uiDynamicDataSize;
+                memcpy_s(pmapped, uiSize, BSDynamicTriShape_LockDynamicDataForRead(pdynamic), uiSize);
+                pdynamic->UnlockDynamicData();
+                ID3D11Buffer* pdynamicbuffer = rdrawdata.pBuffer;
+                BSGraphics_pContext->Unmap(pdynamicbuffer, 0);
+
+                unsigned int uioffsetA[2];
+                unsigned int uistride[2];
+                ID3D11Buffer* pbuffers[2];
+                uistride[0] = (unsigned int)(pshape->uiVertexDesc << 2) & 0x3C;
+                uistride[1] = (unsigned int)(pshape->uiVertexDesc >> 2) & 0x3C;
+                uioffsetA[0] = pshape->pVertexBuffer->DataOffset;
+                uioffsetA[1] = rdrawdata.uiOffset;
+                WaitBufferUntilReady(pshape->pVertexBuffer, BSGraphics_pContext);
+                pbuffers[0] = pshape->pVertexBuffer->pBuffer;
+                pbuffers[1] = pdynamicbuffer;
+                BSGraphics_pContext->IASetVertexBuffers(0, 2, pbuffers, uistride, uioffsetA);
+            }
+            else if (pstate->bIndexedDraw)
+            {
+                Buffer* pvertexbuffer = pcommandstate->pVertexBuffer;
+                WaitBufferUntilReady(pvertexbuffer, BSGraphics_pContext);
+                BSGraphics_pContext->IASetVertexBuffers(0, 1, &pvertexbuffer->pBuffer, &pcommandstate->uiVertexStride, &pvertexbuffer->DataOffset);
+            }
+            else
+            {
+                BSGraphics_pContext->IASetVertexBuffers(0, 0, 0, 0, 0);
+            }
+
+            if (pstate->bIndexedDraw)
+            {
+                ID3D11InputLayout* playout = pcommandstate->pInputLayout;
+                if (playout != plastlayout)
+                {
+                    plastlayout = playout;
+                    BSGraphics_pContext->IASetInputLayout(playout);
+                }
+                Buffer* pindexbuffer = pcommand->pIndexBuffer;
+                if (pindexbuffer)
+                {
+                    BSGraphics_pContext->IASetIndexBuffer(pindexbuffer->pBuffer, DXGI_FORMAT_R16_UINT, pindexbuffer->DataOffset);
+                }
+                else
+                {
+                    pindexbuffer = pcommandstate->pIndexBuffer;
+                    WaitBufferUntilReady(pindexbuffer, BSGraphics_pContext);
+                    BSGraphics_pContext->IASetIndexBuffer(pindexbuffer->pBuffer, DXGI_FORMAT_R16_UINT, pindexbuffer->DataOffset);
+                }
+                for (unsigned int i = 0; i < pcommand->ucDrawCount; ++i)
+                {
+                    if (pcommand->uiIndexCount[i])
+                        BSGraphics_pContext->DrawIndexed(pcommand->uiIndexCount[i], pcommand->uiStartIndex[i], 0);
+                }
+            }
+            else
+            {
+                plastlayout = 0;
+                BSGraphics_pContext->IASetIndexBuffer(0, DXGI_FORMAT_UNKNOWN, 0);
+                BSGraphics_pContext->IASetInputLayout(0);
+                for (unsigned int i = 0; i < pcommand->ucDrawCount; ++i)
+                {
+                    if (pcommand->uiIndexCount[i])
+                        BSGraphics_pContext->Draw(pcommand->uiIndexCount[i], 0);
+                }
+            }
+        }
+
+        }
+        pcommand = (Command*)*apBuffer;
+    } while (pcommand);
+
+    pstate->uiVertexShaderState = 0xFFFF;
+    pstate->uiPixelShaderState = 0xFFFF;
+    pstate->uiVertexDesc = 0xFFFFFFFFFFFFFFFFull;
+    pstate->pPixelConstantBuffer[2] = 0;
+    pstate->uiStateUpdateFlags |= 0x10;
+    pstate->iRasterState = iRasterState;
+    pstate->iDepthStencilState = iDepthStencilState;
+    pstate->uiBlendState = 0;
+    pstate->uiStencilRef = uiStencilRef;
+}
+}   // namespace ns_BSGraphics_Renderer_ProcessCommandBuffer
+
+// @f4 0x141d14410
+namespace ns_BSGraphics_Renderer_BuildTextureCommandBuffer {
+namespace BSGraphics
+{
+enum TextureAddressMode
+{
+    TAM_CLAMP = 0
+};
+
+enum TextureFilterMode
+{
+    TFM_POINT = 0
+};
+
+struct SamplerState
+{
+    unsigned char data[0x80];
+};
+
+class Texture
+{
+public:
+    Texture();
+
+    void* pRendererData;
+    void* pTexture;
+    __m128i qField10;
+    void* pField20;
+    void* pField28;
+    void* pField30;
+    unsigned int uiField38;
+    unsigned int uiField3c;
+};
+
+struct CommandBufferTexture
+{
+    unsigned int uiSlot;
+    Texture** ppTexture;
+    SamplerState* pSampler;
+};
+
+class Renderer_d14410
+{
+public:
+    void BuildTextureCommandBuffer(unsigned int auiSlot, Texture** apTexture, TextureAddressMode aeAddressMode, TextureFilterMode aeFilterMode, CommandBufferTexture* apBuffer);
+};
+}
+
+extern unsigned int S24_BSGraphicsRenderer;
+extern unsigned int BSGraphics_gState_uiFrameCount;
+extern BSGraphics::Texture Tex;
+extern BSGraphics::Texture* pTex;
+extern BSGraphics::SamplerState BSGraphics_SamplerStateObject[][5];
+
+// src: PC_PDB_2019 0x141d14410
+void BSGraphics::Renderer_d14410::BuildTextureCommandBuffer(unsigned int auiSlot, Texture** apTexture, TextureAddressMode aeAddressMode, TextureFilterMode aeFilterMode, CommandBufferTexture* apBuffer)
+{
+    unsigned int guard = S24_BSGraphicsRenderer;
+    if (!(guard & 1))
+    {
+        Tex.pTexture = nullptr;
+        S24_BSGraphicsRenderer = guard | 1;
+        unsigned int value = BSGraphics_gState_uiFrameCount;
+        Tex.pField20 = nullptr;
+        Tex.qField10 = _mm_setzero_si128();
+        Tex.pField28 = nullptr;
+        Tex.pField30 = nullptr;
+        Tex.uiField3c = 0;
+        Tex.uiField38 = value;
+    }
+    Tex.pRendererData = nullptr;
+    apBuffer->uiSlot = auiSlot;
+    if (!apTexture || !*apTexture)
+        apTexture = &pTex;
+    apBuffer->ppTexture = apTexture;
+    apBuffer->pSampler = &BSGraphics_SamplerStateObject[aeAddressMode][aeFilterMode];
+}
+}   // namespace ns_BSGraphics_Renderer_BuildTextureCommandBuffer
+
+// @f4 0x141d144b0
+namespace ns_BSGraphics_Renderer_BuildVSStructuredBufferSRCommandBuffer {
+struct Result {
+    void* value;          // 00
+    unsigned char kind;   // 08
+    unsigned char flagA;  // 09
+    unsigned char flagB;  // 0a
+};
+
+// src: reasoned; fills the result with the kind and value, both flags clear. Name unknown.
+void BSGraphics_Renderer_BuildVSStructuredBufferSRCommandBuffer(void* unused, unsigned char kind, void* value, Result* result)
+{
+    result->kind = kind;
+    result->flagA = 0;
+    result->flagB = 0;
+    result->value = value;
+}
+}   // namespace ns_BSGraphics_Renderer_BuildVSStructuredBufferSRCommandBuffer
+
+// @f4 0x141d144d0
+namespace ns_BSGraphics_Renderer_BuildVSBufferSRCommandBuffer_ByteBuffer {
+struct Result {
+    void* value;          // 00
+    unsigned char kind;   // 08
+    unsigned char flagA;  // 09
+    unsigned char flagB;  // 0a
+};
+
+// src: reasoned; fills the result with the kind and value, the second flag set. Name unknown.
+void BSGraphics_Renderer_BuildVSBufferSRCommandBuffer_ByteBuffer(void* unused, unsigned char kind, void* value, Result* result)
+{
+    result->kind = kind;
+    result->flagA = 0;
+    result->flagB = 1;
+    result->value = value;
+}
+}   // namespace ns_BSGraphics_Renderer_BuildVSBufferSRCommandBuffer_ByteBuffer
+
+// @f4 0x141d144f0
+namespace ns_BSGraphics_Renderer_BuildVSBufferSRCommandBuffer_VertexBuffer {
+extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObjectEx(void* handle, unsigned long milliseconds, int alertable);
+
+struct Waitable
+{
+    char pad00[0x28];
+    void** event;               // 0x28
+    char pad30[0x44 - 0x30];
+    uint32_t pending;           // 0x44
+};
+
+struct WaitResult
+{
+    Waitable* source; // 0x00
+    uint8_t mode;               // 0x08
+    uint8_t flag9;              // 0x09
+    uint8_t ready;              // 0x0A
+};
+
+// Waits for the source's event while it has pending work, then fills the result.
+void BSGraphics_Renderer_BuildVSBufferSRCommandBuffer_VertexBuffer(void* self, uint32_t mode, Waitable* source, WaitResult* result)
+{
+    if (source && source->pending > 0)
+        WaitForSingleObjectEx(*source->event, 0xffffffff, 0);
+    result->mode = (uint8_t)mode;
+    result->flag9 = 0;
+    result->ready = 1;
+    result->source = source;
+}
+}   // namespace ns_BSGraphics_Renderer_BuildVSBufferSRCommandBuffer_VertexBuffer
+
+// @f4 0x141d14550
+namespace ns_BSGraphics_Renderer_BuildVSBufferSRCommandBuffer_IndexBuffer {
+typedef uint32_t (__stdcall *FUN_WaitForSingleObjectEx_t)(void* handle, uint32_t milliseconds, int alertable);
+extern "C" FUN_WaitForSingleObjectEx_t imp_WaitForSingleObjectEx;
+
+struct BSGraphics_Renderer_BuildVSBufferSRCommandBuffer_IndexBuffer_Handle {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    void** unk28;
+    uint32_t unk30;
+    uint32_t unk34;
+    uint32_t unk38;
+    uint32_t unk3c;
+    uint32_t unk40;
+    uint32_t unk44;
+};
+
+struct BSGraphics_Renderer_BuildVSBufferSRCommandBuffer_IndexBuffer_Result {
+    BSGraphics_Renderer_BuildVSBufferSRCommandBuffer_IndexBuffer_Handle* handle;
+    uint8_t unk08;
+    uint8_t unk0a;
+    uint8_t unk09;
+};
+
+extern "C" void BSGraphics_Renderer_BuildVSBufferSRCommandBuffer_IndexBuffer(uint32_t flags, uint32_t value, BSGraphics_Renderer_BuildVSBufferSRCommandBuffer_IndexBuffer_Handle* obj, BSGraphics_Renderer_BuildVSBufferSRCommandBuffer_IndexBuffer_Result* out)
+{
+    if (obj != nullptr && obj->unk44 > 0) {
+        void* h = *obj->unk28;
+        imp_WaitForSingleObjectEx(h, 0xFFFFFFFF, 0);
+    }
+    out->unk08 = (uint8_t)value;
+    out->unk09 = 1;
+    out->unk0a = 0;
+    out->handle = obj;
+}
+}   // namespace ns_BSGraphics_Renderer_BuildVSBufferSRCommandBuffer_IndexBuffer
+
+// @f4 0x141d145f0
+namespace ns_BSGraphics_Renderer_BuildPSBufferSRCommandBuffer_VertexBuffer {
+struct Thread
+{
+    uint8_t unknown000[0x28];
+    void** handle;
+    uint8_t unknown030[0x14];
+    uint32_t count;
+};
+
+struct Result
+{
+    void* thread;
+    uint8_t flag;
+    uint8_t unknown009;
+    uint8_t unknown00a;
+};
+
+void BSGraphics_Renderer_BuildPSBufferSRCommandBuffer_VertexBuffer(uint32_t value, uint32_t flag, Thread* thread, Result* result)
+{
+    if (thread != NULL && thread->count > 0)
+    {
+        HANDLE handle = *thread->handle;
+        WaitForSingleObjectEx(handle, INFINITE, FALSE);
+    }
+    result->flag = flag;
+    result->unknown009 = 1;
+    result->unknown00a = 1;
+    result->thread = thread;
+}
+}   // namespace ns_BSGraphics_Renderer_BuildPSBufferSRCommandBuffer_VertexBuffer
+
+// @f4 0x141d14650
+namespace ns_BSGraphics_Renderer_BuildPSBufferSRCommandBuffer_IndexBuffer {
+struct Thread
+{
+    uint8_t unknown000[0x28];
+    void** handle;
+    uint8_t unknown030[0x14];
+    uint32_t count;
+};
+
+struct Result
+{
+    void* thread;
+    uint8_t flag;
+    uint8_t unknown009;
+    uint8_t unknown00a;
+};
+
+void BSGraphics_Renderer_BuildPSBufferSRCommandBuffer_IndexBuffer(uint32_t value, uint32_t flag, Thread* thread, Result* result)
+{
+    if (thread != NULL && thread->count > 0)
+    {
+        HANDLE handle = *thread->handle;
+        WaitForSingleObjectEx(handle, INFINITE, FALSE);
+    }
+    result->flag = flag;
+    result->unknown009 = 1;
+    result->unknown00a = 1;
+    result->thread = thread;
+}
+}   // namespace ns_BSGraphics_Renderer_BuildPSBufferSRCommandBuffer_IndexBuffer
+
+// @f4 0x141d146b0
+namespace ns_BSGraphics_Renderer_BuildDrawCommandBuffer {
+// src: PC_PDB_2019 0x141d146b0
+
+// Private stand-ins until include/ has the types. Layouts are from the
+// 1.10.155 PDB records quoted in the row pack where given; the scatter
+// table, context and request layouts below cover only the members this
+// function touches and are unproven.
+
+struct ID3D11BlendState;
+struct ID3D11InputLayout;
+
+namespace BSCRC32
+{
+void GenerateCRC(unsigned int& aCRC, unsigned __int64 aValue, unsigned int aSeed);
+}
+
+struct BSTScatterTableDefaultKVStorage
+{
+};
+
+template <typename TScatterKeyType, typename TScatterValueType, typename TScatterStorageType>
+struct BSTScatterTableEntry
+{
+    TScatterKeyType key;
+    TScatterValueType value;
+    BSTScatterTableEntry* pNext;
+};
+
+template <typename TScatterKeyType>
+struct BSTScatterTableDefaultHashPolicy
+{
+    static unsigned int Hash(const TScatterKeyType& aKey)
+    {
+        unsigned int uiHash;
+        BSCRC32::GenerateCRC(uiHash, aKey, 0);
+        return uiHash;
+    }
+};
+
+template <typename TScatterEntryType>
+struct BSTScatterTableHeapAllocator
+{
+};
+
+template <typename TScatterKeyType, typename TScatterValueType, typename TScatterStorageType, typename TScatterHashPolicyType, typename TScatterHeapAllocatorType, int TScatterTableParam>
+struct BSTScatterTableTraits
+{
+    typedef TScatterKeyType KeyType;
+    typedef TScatterValueType ValueType;
+    typedef BSTScatterTableEntry<TScatterKeyType, TScatterValueType, TScatterStorageType> EntryType;
+};
+
+template <typename TScatterTraitsType>
+class BSTScatterTableBase
+{
+public:
+    typedef typename TScatterTraitsType::EntryType EntryType;
+    typedef typename TScatterTraitsType::KeyType KeyType;
+    typedef typename TScatterTraitsType::ValueType ValueType;
+
+public:
+    void Insert(KeyType aHashKey, const KeyType& aKey, const ValueType& aValue);
+
+private:
+    void Rehash();
+
+protected:
+    uint32_t unknown000;
+    uint32_t uiBucketCount;
+    uint32_t unknown008;
+    uint32_t unknown00c;
+    EntryType* pSentinelEntry;
+    uint8_t unknown018[8];
+    EntryType* pEntries;
+};
+
+template <typename TScatterTraitsType>
+class BSTScatterTableKernel : public BSTScatterTableBase<TScatterTraitsType>
+{
+public:
+    struct NoOpPreviousValueFunctor
+    {
+    };
+
+    template <typename TScatterFunctorType>
+    bool SetAt(EntryType* apEntries, unsigned int aHash, const KeyType& aKey, const ValueType& aValue, TScatterFunctorType& aFunctor);
+
+    bool GetAt(KeyType aKey, ValueType& aValue)
+    {
+        const unsigned int uiHash = BSTScatterTableDefaultHashPolicy<KeyType>::Hash(aKey);
+        EntryType* pEntry = 0;
+        if (this->pEntries)
+        {
+            EntryType* pBucket = &this->pEntries[(this->uiBucketCount - 1) & uiHash];
+            if (pBucket && pBucket->pNext)
+            {
+                do
+                {
+                    if (pBucket->key == aKey)
+                    {
+                        pEntry = pBucket;
+                        break;
+                    }
+                    pBucket = pBucket->pNext;
+                } while (pBucket && pBucket != this->pSentinelEntry);
+            }
+        }
+        const bool bFound = pEntry != 0;
+        if (bFound)
+            aValue = pEntry->value;
+        return bFound;
+    }
+
+};
+
+template <typename TScatterTraitsType>
+inline void BSTScatterTableBase<TScatterTraitsType>::Insert(KeyType aHashKey, const KeyType& aKey, const ValueType& aValue)
+{
+    typedef BSTScatterTableKernel<TScatterTraitsType> KernelType;
+    KernelType* pKernel = static_cast<KernelType*>(this);
+    const unsigned int uiHash = BSTScatterTableDefaultHashPolicy<KeyType>::Hash(aHashKey);
+    typename KernelType::NoOpPreviousValueFunctor functor;
+    bool bInserted = pKernel->SetAt<typename KernelType::NoOpPreviousValueFunctor>(pEntries, uiHash, aKey, aValue, functor);
+    while (!bInserted)
+    {
+        Rehash();
+        bInserted = pKernel->SetAt<typename KernelType::NoOpPreviousValueFunctor>(pEntries, uiHash, aKey, aValue, functor);
+    }
+}
+
+namespace BSGraphics
+{
+struct ImmutableConstantBuffer;
+}
+
+class BSD3DResourceCreator
+{
+public:
+    struct BufferCreationRequest
+    {
+        uint8_t unknown000[8];
+        uint32_t unknown008;
+        uint32_t unknown00c;
+        uint8_t unknown010[8];
+    };
+
+    BSGraphics::ImmutableConstantBuffer* AddImmutableConstantBufferToCreate(const BufferCreationRequest& aRequest, const void* apData);
+};
+
+namespace BSGraphics
+{
+struct ImmutableConstantBuffer;
+
+class VertexBuffer
+{
+public:
+    uint8_t unknown000[0x38];
+    long unknown038;
+};
+
+class IndexBuffer
+{
+public:
+    uint8_t unknown000[0x38];
+    long unknown038;
+};
+
+// src: PDB 1.10.155 (member offsets)
+class TriShape
+{
+public:
+    unsigned __int64 uiVertexDesc;
+    VertexBuffer* pVB;
+    IndexBuffer* pIB;
+    uint8_t unknown018[8];
+};
+
+// src: PDB 1.10.155 (member offset)
+class VertexShader
+{
+public:
+    uint8_t unknown000[0x60];
+    unsigned __int64 uiShaderDesc;
+    uint8_t unknown068[0x20];
+};
+
+enum AlphaBlendMode
+{
+};
+
+enum AlphaBlendWriteMode
+{
+};
+
+// src: PDB 1.10.155 (member offsets)
+struct CommandBufferPlatform
+{
+    ID3D11InputLayout* pIl;
+    VertexBuffer* pVb;
+    IndexBuffer* pIb;
+    ImmutableConstantBuffer* pPSPerGeometryConstants;
+    ID3D11BlendState* pBlend;
+    unsigned int uiStride;
+    uint32_t unknown02c;
+};
+
+struct RendererShadowState
+{
+    uint8_t unknown000[0x688];
+    VertexShader* pVertexShader;
+};
+
+typedef BSTScatterTableTraits<unsigned __int64, ID3D11InputLayout*, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, ID3D11InputLayout*, BSTScatterTableDefaultKVStorage> >, 8> InputLayoutScatterTraits;
+typedef BSTScatterTableKernel<InputLayoutScatterTraits> InputLayoutScatterTable;
+
+// src: PDB 1.10.155 (the shadow state member at this offset)
+class Context
+{
+public:
+    uint8_t unknown0000[0x1B70];
+    RendererShadowState ShadowState;
+    uint8_t unknown2200[0xDB8];
+    InputLayoutScatterTable InputLayoutCache;
+};
+
+struct RendererData
+{
+    uint8_t unknown000[8];
+    BSD3DResourceCreator* D3DResourceCreator;
+    uint8_t unknown010[0x25b0];
+};
+
+// src: PDB 1.10.155 (members and size)
+class Renderer
+{
+public:
+    void BuildDrawCommandBuffer(TriShape* apTrishape, CommandBufferPlatform* apBuffer, VertexShader* apVShader, AlphaBlendMode aeAlphaBlendMode, AlphaBlendWriteMode aeWriteMode, const char* apVertexConstantBuffer, unsigned int aVertexConstantBufferSize, const char* apPixelConstantBuffer, unsigned int aPixelConstantBufferSize, unsigned int aBoneSize);
+
+    bool bSkipNextPresent;
+    uint8_t unknown001[0x7];
+    void (*ResetRenderTargets)(void);
+    RendererData Data;
+};
+
+ID3D11InputLayout* CreateInputLayout(unsigned __int64 aVertexDesc);
+
+}
+
+extern __declspec(thread) BSGraphics::Context* BSGraphics_pCurContext; // BSGraphics::pCurContext (src: PDB 1.10.155)
+extern BSGraphics::Context* BSGraphics_pDefaultContext;                     // BSGraphics::pDefaultContext (src: PDB 1.10.155)
+extern CRITICAL_SECTION BSGraphics_InputLayoutLock;
+extern ID3D11BlendState* BSGraphics_AlphaBlendStateObject[];
+
+namespace BSGraphics
+{
+
+// The renderer state of this thread's context, else of the default context.
+inline RendererShadowState& GetRendererShadowState()
+{
+    Context* pcontext = BSGraphics_pCurContext;
+    return pcontext ? pcontext->ShadowState : BSGraphics_pDefaultContext->ShadowState;
+}
+}
+
+namespace BSGraphics
+{
+
+// src: PC_PDB_2019 0x141d146b0
+void Renderer::BuildDrawCommandBuffer(TriShape* apTrishape, CommandBufferPlatform* apBuffer, VertexShader* apVShader, AlphaBlendMode aeAlphaBlendMode, AlphaBlendWriteMode aeWriteMode, const char* apVertexConstantBuffer, unsigned int aVertexConstantBufferSize, const char* apPixelConstantBuffer, unsigned int aPixelConstantBufferSize, unsigned int aBoneSize)
+{
+    Context* pContext = BSGraphics_pCurContext;
+    ID3D11InputLayout* pinputlayout;
+    // Q14: register copy of the masked vertex descriptor used across the lock, while uivertexdesc backs SetAt's const-ref key
+    unsigned __int64 uiKey = apTrishape->uiVertexDesc & apVShader->uiShaderDesc;
+    unsigned __int64 uivertexdesc = uiKey;
+    BSD3DResourceCreator::BufferCreationRequest request;
+    ID3D11InputLayout* pLayout;
+
+    EnterCriticalSection(&BSGraphics_InputLayoutLock);
+
+    InputLayoutScatterTable& inputLayoutCache = pContext->InputLayoutCache;
+
+    if (inputLayoutCache.GetAt(uiKey, pinputlayout))
+    {
+        pLayout = pinputlayout;
+    }
+    else
+    {
+        RendererShadowState& shadowState = GetRendererShadowState();
+        VertexShader* pPreviousVertexShader = shadowState.pVertexShader; // Q14: the shadow state's previous vertex shader, restored after the insertion (the PDB lists no such local)
+        shadowState.pVertexShader = apVShader;
+        pLayout = CreateInputLayout(uiKey);
+        pinputlayout = pLayout;
+        inputLayoutCache.Insert(uiKey, uivertexdesc, pinputlayout);
+        shadowState.pVertexShader = pPreviousVertexShader;
+    }
+
+    LeaveCriticalSection(&BSGraphics_InputLayoutLock);
+
+    ID3D11BlendState* pBlend = BSGraphics_AlphaBlendStateObject[aeAlphaBlendMode * 26 + aeWriteMode];
+    apBuffer->pIl = pLayout;
+    apBuffer->pBlend = pBlend;
+    apBuffer->pVb = apTrishape->pVB;
+    apBuffer->pIb = apTrishape->pIB;
+    InterlockedIncrement(&apTrishape->pIB->unknown038);
+    InterlockedIncrement(&apTrishape->pVB->unknown038);
+    apBuffer->uiStride = (unsigned int)((uivertexdesc << 2) & 0x3Cui64);
+
+    if (apPixelConstantBuffer && aPixelConstantBufferSize)
+    {
+        request.unknown00c = aPixelConstantBufferSize;
+        request.unknown008 = 3;
+        apBuffer->pPSPerGeometryConstants = Data.D3DResourceCreator->AddImmutableConstantBufferToCreate(request, apPixelConstantBuffer);
+    }
+    else
+    {
+        apBuffer->pPSPerGeometryConstants = 0;
+    }
+}
+}
+}   // namespace ns_BSGraphics_Renderer_BuildDrawCommandBuffer
+
+// @f4 0x141d14910
+namespace ns_BSGraphics_Renderer_CleanupCommandBuffer {
+class BSEventFlag;
+
+namespace BSGraphics
+{
+    class Buffer
+    {
+    public:
+        ID3D11Buffer* pBuffer;
+        void* pData;
+        Buffer* pNext;
+        ID3D11ShaderResourceView* pShaderResource;
+        ID3D11UnorderedAccessView* pUnorderedAccess;
+        BSEventFlag* pRequestEventToWait;
+        unsigned int uiMaxDataSize, uiDataSize;
+        LONG uiRefCount;
+        unsigned int SRAcquire, UAVAcquire, PendingRequests, DataOffset;
+    };
+
+    class VertexBuffer : public Buffer {};
+    class IndexBuffer : public Buffer {};
+
+    struct ImmutableConstantBuffer
+    {
+        char unk00[0x1c];
+        LONG uiRefCount;
+    };
+
+    struct CommandBufferPlatform
+    {
+        void* inputLayout;
+        VertexBuffer* vertexBuffer;
+        IndexBuffer* indexBuffer;
+        ImmutableConstantBuffer* constantBuffer;
+    };
+
+    struct CommandHeader
+    {
+        unsigned int dataSize;
+        unsigned char unk04, textureCount, shaderResourceCount, unk07;
+        unsigned int dataOffset;
+        char unk0C[0x88 - 0xc];
+    };
+
+    struct CommandBufferTexture { char data[24]; };
+    struct CommandBufferShaderResource { char data[16]; };
+}
+
+class BSD3DResourceCreator
+{
+public:
+    void AddBufferToRelease(BSGraphics::Buffer* __restrict);
+    void AddImmutableConstantBufferToRelease(BSGraphics::ImmutableConstantBuffer* __restrict);
+};
+
+namespace BSGraphics
+{
+    class Renderer
+    {
+    public:
+        void CleanupCommandBuffer(char* apBuffer);
+        bool bSkipNextPresent;
+        void (*ResetRenderTargets)();
+        struct {
+            void* shadowState;
+            BSD3DResourceCreator* resourceCreator;
+        } Data;
+    };
+}
+
+// src: PC_PDB_2019 0x141d14910
+void BSGraphics::Renderer::CleanupCommandBuffer(char* apBuffer)
+{
+    CommandHeader* header = reinterpret_cast<CommandHeader*>(apBuffer);
+    const size_t resourcesSize = sizeof(CommandBufferTexture) * header->textureCount +
+                                 sizeof(CommandBufferShaderResource) * header->shaderResourceCount;
+    CommandBufferPlatform* platform = reinterpret_cast<CommandBufferPlatform*>(
+        apBuffer + header->dataOffset + resourcesSize + header->dataSize + sizeof(CommandHeader));
+    Buffer* vertices = platform->vertexBuffer;
+    if (vertices && !InterlockedDecrement(&vertices->uiRefCount))
+        Data.resourceCreator->AddBufferToRelease(vertices);
+    Buffer* indices = platform->indexBuffer;
+    if (indices && !InterlockedDecrement(&indices->uiRefCount))
+        Data.resourceCreator->AddBufferToRelease(indices);
+    if (platform->constantBuffer && !InterlockedDecrement(&platform->constantBuffer->uiRefCount))
+        Data.resourceCreator->AddImmutableConstantBufferToRelease(platform->constantBuffer);
+}
+}   // namespace ns_BSGraphics_Renderer_CleanupCommandBuffer
+
+// @f4 0x141d149c0
+namespace ns_BSGraphics_Renderer_BuildDynamicTriShapeData {
+extern __declspec(thread) unsigned int etMemContextS;
+extern __declspec(thread) unsigned char BSD3DResourceCreator_bCreateBypassHeap;
+
+// Sets the thread's memory context and puts the old one back.
+class MemoryContextScope
+{
+public:
+    MemoryContextScope(unsigned int auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
+
+    unsigned int uiPrevious;
+};
+
+struct BufferCreationRequest
+{
+    unsigned char pad[8];
+    unsigned int field1;
+    unsigned int field2;
+    unsigned char field3;
+};
+
+void* BSD3DResourceCreator_AddBufferToCreate(void* creator, const BufferCreationRequest& request, void* data);
+
+namespace BSGraphics
+{
+    struct DynamicTriShapeData { void* pVB; unsigned int DataStride; };
+    class Renderer {};
+}
+
+// src: PC_PDB_2019 0x141d149c0
+void BSGraphics_Renderer_BuildDynamicTriShapeData(BSGraphics::Renderer* self, BSGraphics::DynamicTriShapeData& arDynTriShapeData, unsigned int aDynamicDataSize)
+{
+    MemoryContextScope context(0x28);
+
+    unsigned int stride = (aDynamicDataSize + 15) & ~15u;
+    arDynTriShapeData.DataStride = stride;
+
+    unsigned int scaled = stride * 5;
+    BufferCreationRequest request;
+    request.field1 = 4;
+    request.field2 = scaled;
+    request.field3 = BSD3DResourceCreator_bCreateBypassHeap;
+
+    arDynTriShapeData.pVB = BSD3DResourceCreator_AddBufferToCreate(*(void**)((char*)self + 0x18), request, nullptr);
+
+}
+}   // namespace ns_BSGraphics_Renderer_BuildDynamicTriShapeData
+
+// @f4 0x141d14a60
+namespace ns_BSGraphics_Renderer_CleanupDynamicTriShapeData {
+// The memory context of the calling thread: allocations are tagged with it.
+extern __declspec(thread) uint32_t etMemContextS;
+
+// Sets the thread's memory context for the lifetime of the scope.
+class MemoryContextScope
+{
+public:
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
+
+    uint32_t uiPrevious;
+};
+
+namespace BSGraphics
+{
+    class Buffer
+    {
+    public:
+        char unk00[0x38];
+        volatile long uiRefCount;  // 38
+    };
+
+    struct DynamicTriShapeData
+    {
+        Buffer* pVertexBuffer;
+    };
+
+    class Renderer
+    {
+    public:
+        void CleanupDynamicTriShapeData(DynamicTriShapeData& arDynTriShapeData);
+    };
+}
+
+class BSD3DResourceCreator
+{
+public:
+    void AddBufferToRelease(BSGraphics::Buffer* __restrict apBuffer);
+};
+
+extern BSD3DResourceCreator* BSGraphics_gRenderer_Data_D3DResourceCreator;
+
+// src: function signature from the pack
+void BSGraphics::Renderer::CleanupDynamicTriShapeData(DynamicTriShapeData& arDynTriShapeData)
+{
+    MemoryContextScope context(0x28);
+    Buffer* pBuffer = arDynTriShapeData.pVertexBuffer;
+    if (pBuffer)
+    {
+        if (_InterlockedDecrement(&pBuffer->uiRefCount) == 0)
+            BSGraphics_gRenderer_Data_D3DResourceCreator->AddBufferToRelease(pBuffer);
+        arDynTriShapeData.pVertexBuffer = 0;
+    }
+}
+}   // namespace ns_BSGraphics_Renderer_CleanupDynamicTriShapeData
+
+// @f4 0x141d14ae0
+namespace ns_BSGraphics_Renderer_CreateContext {
+extern "C" {
+    extern __declspec(thread) uint32_t etMemContextS;
+    extern char MemoryManager_Instance_cbuffer[];
+    extern uint32_t MemoryManager_Instance_uiinitFence;
+}
+
+struct ID3D11DeviceContext;
+
+struct ID3D11Device {
+    virtual void vfn00() = 0;
+    virtual void vfn01() = 0;
+    virtual void vfn02() = 0;
+    virtual void vfn03() = 0;
+    virtual void vfn04() = 0;
+    virtual void vfn05() = 0;
+    virtual void vfn06() = 0;
+    virtual void vfn07() = 0;
+    virtual void vfn08() = 0;
+    virtual void vfn09() = 0;
+    virtual void vfn10() = 0;
+    virtual void vfn11() = 0;
+    virtual void vfn12() = 0;
+    virtual void vfn13() = 0;
+    virtual void vfn14() = 0;
+    virtual void vfn15() = 0;
+    virtual void vfn16() = 0;
+    virtual void vfn17() = 0;
+    virtual void vfn18() = 0;
+    virtual void vfn19() = 0;
+    virtual void vfn20() = 0;
+    virtual void vfn21() = 0;
+    virtual void vfn22() = 0;
+    virtual void vfn23() = 0;
+    virtual void vfn24() = 0;
+    virtual void vfn25() = 0;
+    virtual void vfn26() = 0;
+    virtual int32_t CreateDeferredContext(uint32_t aContextFlags, ID3D11DeviceContext** ppDeferredContext) = 0;
+};
+
+extern ID3D11Device* BSGraphics_pDevice;
+
+class MemoryManager {
+protected:
+    static void UpdateInitState(char* apBuffer, uint32_t* apInitFence);
+public:
+    static MemoryManager* GetSingleton() {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
+    }
+
+    void* Allocate(size_t aSize, uint32_t aAlignment, bool aAligned);
+};
+
+struct ScopedContextGuard {
+    uint32_t uiPrevContext;
+
+    ScopedContextGuard(uint32_t aNewContext) {
+        uiPrevContext = etMemContextS;
+        etMemContextS = aNewContext;
+    }
+
+    ~ScopedContextGuard() {
+        etMemContextS = uiPrevContext;
+    }
+};
+
+namespace BSGraphics {
+    class Context {
+    public:
+        Context() throw();
+
+        static void* operator new(size_t aSize) {
+            return MemoryManager::GetSingleton()->Allocate(aSize, 0, false);
+        }
+
+        ID3D11DeviceContext* pDeferredContext;
+        uint8_t pad08[12272 - 8];
+    };
+
+    void CreateDynamicGeometryBuffer(Context* apContext);
+    void CreateConstantBuffers(Context* apContext);
+
+    class Renderer {
+    public:
+        Context* CreateContext(bool aCreateDeferredContext, bool aCreateComputeContext, bool aCreateAsyncComputeDeviceContext, unsigned __int64 aDynamicBufferHeapSize, bool aUseFastSemantics);
+    };
+}
+
+// src: PC_PDB_2019 0x141d14ae0
+BSGraphics::Context* BSGraphics::Renderer::CreateContext(bool aCreateDeferredContext, bool aCreateComputeContext, bool aCreateAsyncComputeDeviceContext, unsigned __int64 aDynamicBufferHeapSize, bool aUseFastSemantics) {
+    (void)aCreateComputeContext;
+    (void)aCreateAsyncComputeDeviceContext;
+    (void)aDynamicBufferHeapSize;
+    (void)aUseFastSemantics;
+
+    ScopedContextGuard tempMemContext26(0x18);
+
+    BSGraphics::Context* pContext = new BSGraphics::Context();
+
+    if (aCreateDeferredContext) {
+        BSGraphics_pDevice->CreateDeferredContext(0, &pContext->pDeferredContext);
+    }
+
+    BSGraphics::CreateDynamicGeometryBuffer(pContext);
+    BSGraphics::CreateConstantBuffers(pContext);
+    return pContext;
+}
+}   // namespace ns_BSGraphics_Renderer_CreateContext
+
+// @f4 0x141d14bc0
+namespace ns_BSGraphics_Renderer_DestroyContext {
+// src: PC_PDB_2019 0x141d14bc0
+namespace BSGraphics
+{
+    // Reference-counted device object: the interface method at vtable slot 2 drops one reference.
+    struct IRefCounted
+    {
+        virtual void QueryInterface() = 0;
+        virtual void AddRef() = 0;
+        virtual void Release() = 0;
+    };
+
+    struct ID3D11DeviceContext : IRefCounted
+    {
+    };
+
+    struct ID3D11Buffer : IRefCounted
+    {
+    };
+
+    struct ID3D11Query : IRefCounted
+    {
+    };
+
+    struct ConstantGroup
+    {
+        ID3D11Buffer* pBuffers[4];
+    };
+
+    struct RendererShadowState
+    {
+        ID3D11Buffer* pUnk00[290];
+    };
+
+    // One bucket of the input-layout scatter table.
+    struct InputLayoutEntry
+    {
+        unsigned int uiCRC;
+        unsigned int uiUnk04;
+        IRefCounted* pLayout;
+        void* pInUse;
+    };
+
+    struct InputLayoutMap
+    {
+        unsigned int uiUnk00;
+        unsigned int uiUnk04;
+        unsigned int uiUnk08;
+        unsigned int uiSize;
+        unsigned int uiUnk10;
+        unsigned int uiUnk14;
+        unsigned int uiUnk18;
+        unsigned int uiUnk1C;
+        unsigned int uiUnk20;
+        unsigned int uiUnk24;
+        InputLayoutEntry* pEntries;
+    };
+
+    class Context
+    {
+    public:
+        ID3D11DeviceContext* pDeferredContext;
+        ID3D11Buffer* ShaderConstantBuffer[541];
+        ID3D11Buffer* VertexShaderConstantBufferTechnique[20];
+        ID3D11Buffer* VertexShaderConstantBufferMaterial[10];
+        ID3D11Buffer* VertexShaderConstantBufferGeometry[28];
+        ID3D11Buffer* HullShaderConstantBufferTechnique[20];
+        ID3D11Buffer* HullShaderConstantBufferMaterial[10];
+        ID3D11Buffer* HullShaderConstantBufferGeometry[20];
+        ID3D11Buffer* DomainShaderConstantBufferTechnique[20];
+        ID3D11Buffer* DomainShaderConstantBufferMaterial[10];
+        ID3D11Buffer* DomainShaderConstantBufferGeometry[20];
+        ID3D11Buffer* PixelShaderConstantBufferTechnique[36];
+        ID3D11Buffer* PixelShaderConstantBufferMaterial[20];
+        ID3D11Buffer* PixelShaderConstantBufferGeometry[40];
+        ID3D11Buffer* ComputeShaderConstantBufferTechnique[20];
+        ID3D11Buffer* ComputeShaderConstantBufferMaterial[20];
+        ID3D11Buffer* ComputeShaderConstantBufferGeometry[34];
+        ID3D11Buffer* AlphaTestConstantBuffer;
+        ID3D11Buffer* PerFrameConstantBuffer;
+        ID3D11Buffer* ComputeConstantBuffer;
+        ID3D11Buffer* InstanceTransformConstantBuffer;
+        ConstantGroup MiscConstantGroup;
+        RendererShadowState ShadowState;
+        RendererShadowState LastDrawCallShadowState;
+        ID3D11Buffer* pDynamicVertexBuffer[8];
+        ID3D11Query* pDynamicVertexBufferAvailQuery[8];
+        int bDynamicVertexBufferAvail[8];
+        unsigned int uiCurrentDynamicVertexBuffer;
+        unsigned int uiCurrentDynamicVertexBufferOffset;
+        ID3D11Buffer* pSharedParticleIndexBuffer;
+        ID3D11Buffer* pSharedParticleStaticBuffer;
+        ID3D11Buffer* VertexConstantBuffersA[9];
+        ID3D11Buffer* PixelConstantBuffersA[9];
+        ID3D11Buffer* DomainConstantBuffersA[9];
+        ID3D11Buffer* HullConstantBuffersA[9];
+        ID3D11Buffer* ComputeConstantBuffersA[9];
+        InputLayoutMap InputLayoutMap;
+        ID3D11Buffer* pParticleShaderInputLayout;
+    };
+
+    extern "C" void BSGraphics_DestroyConstantBuffers(Context* apContext);
+
+    class Renderer
+    {
+    public:
+        void DestroyContext(Context* apContext);
+    };
+}
+
+void BSGraphics::Renderer::DestroyContext(BSGraphics::Context* apContext)
+{
+    if (apContext->pDeferredContext)
+    {
+        apContext->pDeferredContext->Release();
+        apContext->pDeferredContext = 0;
+    }
+
+    BSGraphics_DestroyConstantBuffers(apContext);
+
+    for (unsigned int i = 0; i < 8; i++)
+        apContext->pDynamicVertexBuffer[i]->Release();
+
+    apContext->pSharedParticleIndexBuffer->Release();
+    apContext->pSharedParticleStaticBuffer->Release();
+
+    BSGraphics::InputLayoutMap* pMap = &apContext->InputLayoutMap;
+    BSGraphics::InputLayoutEntry* pEntries = pMap->pEntries;
+
+    if (pEntries)
+    {
+        unsigned int uiCount = pMap->uiSize;
+
+        while (uiCount--)
+        {
+            if (pEntries->pInUse)
+            {
+                pEntries->pLayout->Release();
+                pEntries->pInUse = 0;
+            }
+
+            pEntries++;
+        }
+    }
+    else
+    {
+        pMap->uiSize = 0;
+    }
+
+    pMap->uiUnk10 = pMap->uiSize;
+    pMap->uiUnk14 = pMap->uiSize;
+
+    if (apContext->pParticleShaderInputLayout)
+        apContext->pParticleShaderInputLayout->Release();
+}
+}   // namespace ns_BSGraphics_Renderer_DestroyContext
+
+// @f4 0x141d14cb0
+namespace ns_BSGraphics_Renderer_SetContext {
+struct ID3D11DeviceContext;
+
+namespace BSGraphics {
+	class Context {
+	public:
+		ID3D11DeviceContext* pDeferredContext;   // 0x00
+	};
+
+	class Renderer {
+	public:
+		void SetContext(Context* apContext);
+	};
+}
+
+extern BSGraphics::Context* BSGraphics_pDefaultContext;           // default context
+extern ID3D11DeviceContext* BSGraphics_pMainContext;           // immediate device context
+extern __declspec(thread) BSGraphics::Context* BSGraphics_pCurContext;
+extern __declspec(thread) ID3D11DeviceContext* BSGraphics_pContext;
+
+// src: PC_PDB_2019 0x141d14cb0
+void BSGraphics::Renderer::SetContext(Context* apContext)
+{
+	Context* ctx = apContext ? apContext : BSGraphics_pDefaultContext;
+	BSGraphics_pCurContext = ctx;
+	BSGraphics_pContext = ctx->pDeferredContext ? ctx->pDeferredContext : BSGraphics_pMainContext;
+}
+}   // namespace ns_BSGraphics_Renderer_SetContext
+
+// @f4 0x141d14d00
+namespace ns_BSGraphics_Renderer_SetSRGB {
+extern "C" {
+    unsigned int BSGraphics_MakeSRGB(unsigned int fmt);
+}
+
+struct FormatDesc {
+    char unk00[5];
+    unsigned char fmt;
+};
+
+// src: PC_PDB_2019 0x141d14d00
+void LocalFn(FormatDesc* desc, bool srgb) {
+    int f = desc->fmt;
+    if (srgb) {
+        f = (int)BSGraphics_MakeSRGB((unsigned int)f);
+    } else {
+        switch (f) {
+        case 0x1d: f = 0x1c; break;
+        case 0x48: f = 0x47; break;
+        case 0x4b: f = 0x4a; break;
+        case 0x4e: f = 0x4d; break;
+        case 0x5b: f = 0x57; break;
+        case 0x5d: f = 0x58; break;
+        case 0x63: f = 0x62; break;
+        default: break;
+        }
+    }
+    desc->fmt = (unsigned char)f;
+}
+}   // namespace ns_BSGraphics_Renderer_SetSRGB
+
+// @f4 0x141d14e40
+namespace ns_BSGraphics_Renderer_IsBufferWritePending {
+// An object with a pointer at +0x20.
+struct Holder
+{
+	void* unk00;      // 00
+	void* unk08;      // 08
+	void* unk10;      // 10
+	void* unk18;      // 18
+	void* m_pointer;  // 20
+};
+
+// True when the object holds a pointer at +0x20. The first argument is not read.
+bool BSGraphics_Renderer_IsBufferWritePending(void* a_unused, const Holder* a_holder)
+{
+	return a_holder->m_pointer != 0;
+}
+}   // namespace ns_BSGraphics_Renderer_IsBufferWritePending
+
+// @f4 0x141d14e50
+namespace ns_BSGraphics_Renderer_CreateRenderTarget {
+// Sets the thread's memory context for as long as it lives.
+class ScopedMemoryContext
+{
+public:
+    explicit ScopedMemoryContext(uint32_t auiContext) : uiPreviousContext(etMemContextS) { etMemContextS = auiContext; }
+    ~ScopedMemoryContext() { etMemContextS = uiPreviousContext; }
+
+private:
+    uint32_t uiPreviousContext;
+};
+
+namespace BSTLocklessQueue
+{
+    template <class T, unsigned int SIZE, unsigned int FLAGS>
+    class PtrMultiProdCons
+    {
+    public:
+        void Add(T* apItem);
+        T* Next();
+    private:
+        char cData[0xa00];
+    };
+}
+
+extern BSTLocklessQueue::PtrMultiProdCons<unsigned int, 256, 0> FreeRenderTargets_Queued_QueueA_0;   // the render target indices given back
+extern BSTLocklessQueue::PtrMultiProdCons<unsigned int, 256, 0> FreeRenderTargets_Free_QueueA_0;   // the emptied index holders
+extern long RenderTargetCount;                           // the next new render target index
+extern ID3D11Device* BSGraphics_pDevice;                  // the device
+
+namespace BSGraphics
+{
+    // src: PC_PDB_2019 (RenderTargetProperties: size, format, the copy/unordered-access/mip flags, the mip level and
+    // the render target whose texture a mip view uses)
+    struct RenderTargetProperties
+    {
+        unsigned int uiWidth;              // 0x00
+        unsigned int uiHeight;             // 0x04
+        DXGI_FORMAT eFormat;               // 0x08
+        unsigned int uiClearColor;         // 0x0c
+        bool bCopyable;                    // 0x10
+        bool bSupportUnorderedAccess;      // 0x11
+        bool bAllowMipGeneration;          // 0x12
+        int iMipLevel;                     // 0x14
+        unsigned int uiTextureTarget;      // 0x18
+    };
+
+    // src: PC_PDB_2019 (RenderTarget, 0x30 bytes: its texture and copy, and their views)
+    struct RenderTarget
+    {
+        ID3D11Texture2D* pTexture;                 // 0x00
+        ID3D11Texture2D* pCopyTexture;             // 0x08
+        ID3D11RenderTargetView* pRTView;           // 0x10
+        ID3D11ShaderResourceView* pSRView;         // 0x18
+        ID3D11ShaderResourceView* pCopySRView;     // 0x20
+        ID3D11UnorderedAccessView* pUAView;        // 0x28
+    };
+
+    class Renderer
+    {
+    protected:
+        unsigned int CreateRenderTarget(int aId, const wchar_t* apName, const RenderTargetProperties& aProperties);
+
+    public:
+        char cData[0xa68];
+        RenderTarget pRenderTargets[1];   // 0xa68
+    };
+}
+
+// Creates a render target: a new texture with its views, or views on one mip level of another target's texture.
+// Returns the index the target was given.
+// src: PC_PDB_2019 0x141d14e50
+unsigned int BSGraphics::Renderer::CreateRenderTarget(int aId, const wchar_t* apName, const RenderTargetProperties& aProperties)
+{
+    ScopedMemoryContext tempMemContext23(0x25);
+    unsigned int uiIndex;
+    unsigned int* pFreeIndex = FreeRenderTargets_Queued_QueueA_0.Next();
+    if (pFreeIndex)
+    {
+        uiIndex = *pFreeIndex;
+        FreeRenderTargets_Free_QueueA_0.Add(pFreeIndex);
+    }
+    else
+    {
+        uiIndex = _InterlockedIncrement(&RenderTargetCount) - 1;
+    }
+
+    if (aProperties.iMipLevel == -1)
+    {
+        D3D11_TEXTURE2D_DESC desc;
+        desc.Width = aProperties.uiWidth;
+        desc.Height = aProperties.uiHeight;
+        desc.MipLevels = !aProperties.bAllowMipGeneration;
+        desc.ArraySize = 1;
+        desc.Format = aProperties.eFormat;
+        desc.SampleDesc.Count = 1;
+        desc.SampleDesc.Quality = 0;
+        desc.Usage = D3D11_USAGE_DEFAULT;
+        desc.BindFlags = aProperties.bSupportUnorderedAccess
+            ? D3D11_BIND_SHADER_RESOURCE | D3D11_BIND_RENDER_TARGET | D3D11_BIND_UNORDERED_ACCESS
+            : D3D11_BIND_SHADER_RESOURCE | D3D11_BIND_RENDER_TARGET;
+        desc.CPUAccessFlags = 0;
+        desc.MiscFlags = 0;
+        if (aProperties.bAllowMipGeneration)
+            desc.MiscFlags = D3D11_RESOURCE_MISC_GENERATE_MIPS;
+        BSGraphics_pDevice->CreateTexture2D(&desc, 0, &pRenderTargets[uiIndex].pTexture);
+        BSGraphics_pDevice->CreateRenderTargetView(pRenderTargets[uiIndex].pTexture, 0, &pRenderTargets[uiIndex].pRTView);
+        BSGraphics_pDevice->CreateShaderResourceView(pRenderTargets[uiIndex].pTexture, 0, &pRenderTargets[uiIndex].pSRView);
+        if (aProperties.bSupportUnorderedAccess)
+            BSGraphics_pDevice->CreateUnorderedAccessView(pRenderTargets[uiIndex].pTexture, 0, &pRenderTargets[uiIndex].pUAView);
+        if (aProperties.bCopyable)
+        {
+            desc.BindFlags = D3D11_BIND_SHADER_RESOURCE;
+            BSGraphics_pDevice->CreateTexture2D(&desc, 0, &pRenderTargets[uiIndex].pCopyTexture);
+            BSGraphics_pDevice->CreateShaderResourceView(pRenderTargets[uiIndex].pCopyTexture, 0, &pRenderTargets[uiIndex].pCopySRView);
+        }
+    }
+    else
+    {
+        D3D11_RENDER_TARGET_VIEW_DESC rtvDesc = {};
+        rtvDesc.Format = aProperties.eFormat;
+        rtvDesc.ViewDimension = D3D11_RTV_DIMENSION_TEXTURE2D;
+        rtvDesc.Texture2D.MipSlice = aProperties.iMipLevel;
+        BSGraphics_pDevice->CreateRenderTargetView(pRenderTargets[aProperties.uiTextureTarget].pTexture, &rtvDesc, &pRenderTargets[uiIndex].pRTView);
+
+        D3D11_SHADER_RESOURCE_VIEW_DESC srvDesc;
+        srvDesc.Format = aProperties.eFormat;
+        srvDesc.ViewDimension = D3D11_SRV_DIMENSION_TEXTURE2D;
+        srvDesc.Texture2D.MipLevels = 1;
+        srvDesc.Texture2D.MostDetailedMip = aProperties.iMipLevel;
+        BSGraphics_pDevice->CreateShaderResourceView(pRenderTargets[aProperties.uiTextureTarget].pTexture, &srvDesc, &pRenderTargets[uiIndex].pSRView);
+
+        if (aProperties.bSupportUnorderedAccess)
+        {
+            D3D11_UNORDERED_ACCESS_VIEW_DESC uavDesc = {};
+            uavDesc.Format = aProperties.eFormat;
+            uavDesc.ViewDimension = D3D11_UAV_DIMENSION_TEXTURE2D;
+            uavDesc.Texture2D.MipSlice = aProperties.iMipLevel;
+            BSGraphics_pDevice->CreateUnorderedAccessView(pRenderTargets[aProperties.uiTextureTarget].pTexture, &uavDesc, &pRenderTargets[uiIndex].pUAView);
+        }
+    }
+    return uiIndex;
+}
+}   // namespace ns_BSGraphics_Renderer_CreateRenderTarget
+
 // @f4 0x141d15160
 namespace ns_BSGraphics_Renderer_CreateDepthStencilTarget {
 class BSD3DResourceCreator;
@@ -6476,14 +14954,14 @@ namespace BSTLocklessQueue
 }
 extern BSTLocklessQueue::PtrMultiProdCons<unsigned int, 32, 0> FreeDepthStencilTargets_Queued_QueueA_0, FreeDepthStencilTargets_Free_QueueA_0;
 extern volatile long DepthStencilTargetCount;
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 extern ID3D11Device* BSGraphics_pDevice;
 
 class MemoryContextScope
 {
 public:
-    explicit MemoryContextScope(unsigned int context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = previous; }
+    explicit MemoryContextScope(unsigned int context) : previous(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = previous; }
 private:
     unsigned int previous;
 };
@@ -6663,14 +15141,14 @@ namespace BSTLocklessQueue
 }
 extern BSTLocklessQueue::PtrMultiProdCons<unsigned int, 4, 0> FreeCubeMapRenderTargets_Queued_QueueA_0, FreeCubeMapRenderTargets_Free_QueueA_0;
 extern volatile long CubeMapRenderTargetCount;
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 extern ID3D11Device* BSGraphics_pDevice;
 
 class MemoryContextScope
 {
 public:
-    explicit MemoryContextScope(unsigned int context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = previous; }
+    explicit MemoryContextScope(unsigned int context) : previous(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = previous; }
 private:
     unsigned int previous;
 };
@@ -7788,6 +16266,980 @@ ID3D11InputLayout* BSGraphics_CreateInputLayout(VertexDescriptor descriptor)
 }
 }   // namespace ns_BSGraphics_CreateInputLayout
 
+// @f4 0x141d16400
+namespace ns_BSGraphics_AllocateAndMapDynamicVertexBuffer {
+namespace BSGraphics
+{
+	// Per-thread render context. Real class name from the symbol map (Context::Context at 0x141d09960, which
+	// zeroes uiCurrentBuffer and uiCurrentOffset with one qword store). Only the fields this function uses.
+	struct Context
+	{
+		char                 unknown[0x2D90];   // a qword at 0, two RendererShadowState at 0x1B70 and 0x2480 (see ctor); not used here
+		ID3D11Buffer*        pBuffers[8];
+		ID3D11Query*         pQueries[8];
+		unsigned int         uiQueryDone[8];
+		unsigned int         uiCurrentBuffer;
+		unsigned int         uiCurrentOffset;
+	};
+}
+
+extern __declspec(thread) BSGraphics::Context* BSGraphics_pCurContext;
+
+namespace BSGraphics
+{
+	// src: PC_PDB_2019 0x141d16400
+	void* AllocateAndMapDynamicVertexBuffer(ID3D11DeviceContext* apContext, unsigned int aSize, unsigned int& aOutOffset, unsigned int& aOutBufferIndex)
+	{
+		unsigned int uiOffset = BSGraphics_pCurContext->uiCurrentOffset;
+		unsigned int uiIndex = BSGraphics_pCurContext->uiCurrentBuffer;
+		unsigned int uiEnd = uiOffset + aSize;
+
+		if (uiEnd > 0x100000) {
+			uiOffset = 0;
+			uiEnd = aSize;
+			BSGraphics_pCurContext->uiQueryDone[uiIndex] = 0;
+			apContext->End(BSGraphics_pCurContext->pQueries[uiIndex]);
+			uiIndex++;
+			if (uiIndex >= 8)
+				uiIndex = 0;
+		}
+
+		unsigned int* pQueryDone = &BSGraphics_pCurContext->uiQueryDone[uiIndex];
+		if (!*pQueryDone) {
+			ID3D11Query* pQuery = BSGraphics_pCurContext->pQueries[uiIndex];
+			unsigned int uiFlags = D3D11_ASYNC_GETDATA_DONOTFLUSH;
+			HRESULT hr = apContext->GetData(pQuery, pQueryDone, sizeof(unsigned int), uiFlags);
+			while (FAILED(hr) || !*pQueryDone) {
+				Sleep(1);
+				uiFlags = 0;
+				hr = apContext->GetData(pQuery, pQueryDone, sizeof(unsigned int), uiFlags);
+			}
+		}
+		D3D11_MAPPED_SUBRESOURCE mappedData;
+		apContext->Map(BSGraphics_pCurContext->pBuffers[uiIndex], 0, D3D11_MAP_WRITE_NO_OVERWRITE, 0, &mappedData);
+		BSGraphics_pCurContext->uiCurrentBuffer = uiIndex;
+		aOutOffset = uiOffset;
+		aOutBufferIndex = uiIndex;
+		BSGraphics_pCurContext->uiCurrentOffset = uiEnd;
+		return (char*)mappedData.pData + uiOffset;
+	}
+}
+}   // namespace ns_BSGraphics_AllocateAndMapDynamicVertexBuffer
+
+// @f4 0x141d16570
+namespace ns_BSGraphics_AllocateEventQuery {
+struct ID3D11Query;
+
+struct D3D11_QUERY_DESC { uint32_t Query; uint32_t MiscFlags; };
+
+struct ID3D11Device
+{
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08(); virtual void v09(); virtual void v0a(); virtual void v0b();
+    virtual void v0c(); virtual void v0d(); virtual void v0e(); virtual void v0f();
+    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
+    virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
+    virtual long CreateQuery(const D3D11_QUERY_DESC* pQueryDesc, ID3D11Query** ppQuery);    // 0xc0
+};
+
+namespace BSTLocklessQueue {
+template <class T, unsigned N, unsigned M>
+struct PtrMultiProdCons { T* Next(); };
+}
+
+extern BSTLocklessQueue::PtrMultiProdCons<ID3D11Query, 256, 0> EventQueryPool;
+extern ID3D11Device* BSGraphics_pDevice;
+
+inline ID3D11Device& GetDevice() { return *BSGraphics_pDevice; }
+
+namespace BSGraphics {
+// src: PC_PDB_2019 0x141d16570
+ID3D11Query* AllocateEventQuery()
+{
+    ID3D11Query* presult = EventQueryPool.Next();
+    if (!presult)
+    {
+        D3D11_QUERY_DESC queryDesc = {};
+        GetDevice().CreateQuery(&queryDesc, &presult);
+    }
+    return presult;
+}
+}
+}   // namespace ns_BSGraphics_AllocateEventQuery
+
+// @f4 0x141d165c0
+namespace ns_BSGraphics_ReleaseEventQuery {
+extern "C" uint8_t BSTLocklessQueue_PtrMultiProdCons_ID3D11Query_256_0_TryAdd(void* self, void* arg);
+extern "C" void* EventQueryPool;
+
+extern "C" void BSGraphics_ReleaseEventQuery(void* self)
+{
+    if (BSTLocklessQueue_PtrMultiProdCons_ID3D11Query_256_0_TryAdd(&EventQueryPool, self) == 0) {
+        void** vtable = *reinterpret_cast<void***>(self);
+        typedef void (*Func)(void*);
+        Func fn = reinterpret_cast<Func>(vtable[2]);
+        fn(self);
+    }
+}
+}   // namespace ns_BSGraphics_ReleaseEventQuery
+
+// @f4 0x141d16600
+namespace ns_BSGraphics_InitEventQueries {
+extern "C" ID3D11Device* BSGraphics_pDevice;
+struct EventQueryQueue {
+    ID3D11Query* entries[256];
+    volatile long start;
+    char padding0[124];
+    volatile long fetched;
+    char padding1[124];
+    volatile long published;
+    char padding2[124];
+    volatile long allocated;
+};
+extern "C" EventQueryQueue EventQueryPool;  // EventQueryPool
+
+namespace BSGraphics {
+    static inline void AddEventQuery(ID3D11Query* query)
+    {
+        unsigned int ticket = EventQueryPool.allocated;
+        for (;;) {
+            const unsigned int next = ticket + 1;
+            if (((next ^ EventQueryPool.fetched) & 255u) == 0) {
+                Sleep(0);
+            } else if (_InterlockedCompareExchange(&EventQueryPool.allocated, next, ticket) == ticket) {
+                break;
+            }
+            ticket = EventQueryPool.allocated;
+        }
+        EventQueryPool.entries[ticket & 255u] = query;
+
+        unsigned int ready = EventQueryPool.published;
+        while (EventQueryPool.entries[ready & 255u] && EventQueryPool.published != EventQueryPool.allocated &&
+               _InterlockedCompareExchange(&EventQueryPool.published, ready + 1, ready) == ready) {
+            ready = EventQueryPool.published;
+        }
+    }
+
+    // src: PC_PDB_2019 0x141d16600
+    void InitEventQueries()
+    {
+        for (size_t i = 0; i < 128; ++i) {
+            D3D11_QUERY_DESC queryDesc = { D3D11_QUERY_EVENT, 0 };
+            ID3D11Query* pquery = 0;
+            BSGraphics_pDevice->CreateQuery(&queryDesc, &pquery);
+            AddEventQuery(pquery);
+        }
+    }
+}
+}   // namespace ns_BSGraphics_InitEventQueries
+
+// @f4 0x141d166e0
+namespace ns_BSGraphics_ShutdownEventQueries {
+namespace BSTLocklessQueue {
+template <class T, unsigned Capacity, unsigned Flags> class PtrMultiProdCons {
+public:
+    T* Next();
+    T* Pop();
+
+    __declspec(align(128)) T* slots[Capacity];
+    __declspec(align(128)) volatile long readClaim;
+    __declspec(align(128)) volatile long readCommit;
+    __declspec(align(128)) volatile long writeCommit;
+};
+}
+
+typedef BSTLocklessQueue::PtrMultiProdCons<ID3D11Query, 256, 0> EventQueryQueue;
+extern "C" EventQueryQueue EventQueryPool;
+
+template <class T, unsigned Capacity, unsigned Flags>
+inline T* BSTLocklessQueue::PtrMultiProdCons<T, Capacity, Flags>::Pop()
+{
+    long claim = readClaim;
+    while (claim != writeCommit) {
+        const long nextClaim = static_cast<long>(static_cast<unsigned long>(claim) + 1);
+        if (_InterlockedCompareExchange(&readClaim, nextClaim, claim) == claim) {
+            const size_t slot = static_cast<size_t>(claim) & (Capacity - 1);
+            T* query = slots[slot];
+            slots[slot] = nullptr;
+
+            long commit = readCommit;
+            while (!slots[static_cast<size_t>(readCommit) & (Capacity - 1)] &&
+                   readCommit != readClaim &&
+                   _InterlockedCompareExchange(
+                       &readCommit, static_cast<long>(static_cast<unsigned long>(commit) + 1), commit) == commit)
+                commit = readCommit;
+            return query;
+        }
+        claim = readClaim;
+    }
+    return nullptr;
+}
+
+namespace BSGraphics {
+// src: PC_PDB_2019 0x141d166e0
+void ShutdownEventQueries()
+{
+    EventQueryQueue& queries = EventQueryPool;
+    for (ID3D11Query* query = queries.Next(); query; query = queries.Pop())
+        query->Release();
+}
+}
+}   // namespace ns_BSGraphics_ShutdownEventQueries
+
+// @f4 0x141d167e0
+namespace ns_BSGraphics_GetFormatBPP {
+namespace BSGraphics
+{
+    // Texture/render-target format; values follow DXGI_FORMAT.
+    enum Format
+    {
+        FORMAT_UNKNOWN = 0
+    };
+
+    unsigned int GetFormatBPP(Format aeFormat);
+}
+
+// src: PC_PDB_2019 0x141d167e0
+unsigned int BSGraphics::GetFormatBPP(BSGraphics::Format aeFormat)
+{
+    unsigned int uiBPP = 0;
+    switch (aeFormat)
+    {
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+        uiBPP = 128;
+        break;
+    case 5:
+    case 6:
+    case 7:
+    case 8:
+        uiBPP = 96;
+        break;
+    case 9:
+    case 10:
+    case 11:
+    case 12:
+    case 13:
+    case 14:
+    case 15:
+    case 16:
+    case 17:
+    case 18:
+    case 19:
+    case 20:
+    case 21:
+    case 22:
+        uiBPP = 64;
+        break;
+    case 23:
+    case 24:
+    case 25:
+    case 26:
+    case 27:
+    case 28:
+    case 29:
+    case 30:
+    case 31:
+    case 32:
+    case 33:
+    case 34:
+    case 35:
+    case 36:
+    case 37:
+    case 38:
+    case 39:
+    case 40:
+    case 41:
+    case 42:
+    case 43:
+    case 44:
+    case 45:
+        uiBPP = 32;
+        break;
+    case 48:
+    case 49:
+    case 50:
+    case 51:
+    case 52:
+    case 53:
+    case 54:
+    case 55:
+    case 56:
+    case 57:
+    case 58:
+    case 59:
+        uiBPP = 16;
+        break;
+    case 60:
+    case 61:
+    case 62:
+    case 63:
+    case 64:
+    case 65:
+        uiBPP = 8;
+        break;
+    }
+    return uiBPP;
+}
+}   // namespace ns_BSGraphics_GetFormatBPP
+
+// @f4 0x141d168a0
+namespace ns_BSGraphics_AllocateUCodeBuffer {
+// src: PC_PDB_2019 (MemoryManager, reduced)
+class MemoryManager
+{
+public:
+    void* Allocate(size_t auiSize, unsigned int auiAlignment, bool abAligned);
+
+    static MemoryManager& GetSingleton()
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        return *reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer);
+    }
+
+    static char MemoryManager_Instance_cbuffer;            // the singleton's storage (cbuffer)
+    static unsigned int MemoryManager_Instance_uiinitFence;    // its init fence
+
+protected:
+    static void UpdateInitState(char* apBuffer, unsigned int* apInitFence);
+};
+
+extern char* BSGraphics_pUCodeBuffer;           // the preallocated microcode buffer
+extern unsigned int uiOffset_BSGraphicsRenderer;    // uiOffset: bytes handed out so far
+
+namespace BSGraphics
+{
+    void* AllocateUCodeBuffer(unsigned int auiSize);
+
+    // src: PC_PDB_2019 0x141d168a0
+    // Hands out microcode space from the preallocated buffer, or from the heap once the buffer is used up.
+    void* AllocateUCodeBuffer(unsigned int auiSize)
+    {
+        void* pResult;
+        if (uiOffset_BSGraphicsRenderer + auiSize < 0x408800)
+            pResult = BSGraphics_pUCodeBuffer + uiOffset_BSGraphicsRenderer;
+        else
+            pResult = MemoryManager::GetSingleton().Allocate(auiSize, 0, false);
+        uiOffset_BSGraphicsRenderer += auiSize;
+        return pResult;
+    }
+}
+}   // namespace ns_BSGraphics_AllocateUCodeBuffer
+
+// @f4 0x141d16920
+namespace ns_BSGraphics_SetDirtyRenderTargets {
+namespace BSGraphics
+{
+    // src: PC_PDB_2019 enum BSGraphics::SetRenderTargetMode (enumerator names reasoned from their use here)
+    enum SetRenderTargetMode
+    {
+        SRTM_CLEAR = 0,
+        SRTM_CLEAR_DEPTH = 1,
+        SRTM_CLEAR_STENCIL = 2,
+        SRTM_RESTORE = 3,
+        SRTM_NO_CLEAR = 4,
+        SRTM_FORCE_COPY_RESTORE = 5,
+    };
+
+    // src: PC_PDB_2019 struct BSGraphics::RendererShadowState (2320 bytes; gaps for the members not used here)
+    struct RendererShadowState
+    {
+        int uiDirty;                                              // 0x000
+        int uiVSTextureDirty;                                     // 0x004
+        int uiVSTextureStateDirty;                                // 0x008
+        int uiDSTextureDirty;                                     // 0x00c
+        int uiDSTextureStateDirty;                                // 0x010
+        int uiPSTextureDirty;                                     // 0x014
+        int uiPSTextureStateDirty;                                // 0x018
+        int uiCSTextureDirty;                                     // 0x01c
+        int uiCSTextureStateDirty;                                // 0x020
+        int uiCSUAVDirty;                                         // 0x024
+        bool bReadOnlyDepth;                                      // 0x028
+        bool bReadOnlyStencil;                                    // 0x029
+        bool UsesVertexIndexBuffer;                               // 0x02a
+        int iRenderTargets[8];                                    // 0x02c
+        int iDepthStencil;                                        // 0x04c
+        int iDepthStencilSlice;                                   // 0x050
+        int iCubeMapRenderTarget;                                 // 0x054
+        int iCubeMapRenderTargetView;                             // 0x058
+        SetRenderTargetMode eSetRenderTargetMode[8];              // 0x05c
+        SetRenderTargetMode eSetDepthStencilMode;                 // 0x07c
+        SetRenderTargetMode eSetCubeMapRenderTargetMode;          // 0x080
+        unsigned char ucUnknown084[0x8e0 - 0x84];                 // 0x084: viewport, depth, raster, blend and texture states
+        float ClearColor[4];                                      // 0x8e0
+        float PreviousClearColor[4];                              // 0x8f0
+        unsigned char ClearStencil;                               // 0x900
+        unsigned char ucUnknown901[0x910 - 0x901];                // 0x901: the members after the clear values
+    };
+
+    // src: reasoned layout (the per-thread renderer context: its shadow state and the state saved for a restore)
+    struct RendererContext
+    {
+        unsigned char ucUnknown0000[0x1b70];                      // 0x0000: constant buffers and the rest of the context
+        RendererShadowState kShadowState;                         // 0x1b70
+        RendererShadowState kSavedShadowState;                    // 0x2480
+    };
+
+    // src: reasoned layout (render target views by target index, from the access offsets)
+    struct RenderTargetData
+    {
+        ID3D11Texture2D* pTexture;                                // 0x00
+        ID3D11Texture2D* pTextureCopy;                            // 0x08
+        ID3D11RenderTargetView* pRTV;                             // 0x10
+        ID3D11ShaderResourceView* pSRV;                           // 0x18
+        ID3D11ShaderResourceView* pSRVCopy;                       // 0x20
+        ID3D11UnorderedAccessView* pUAV;                          // 0x28
+    };
+
+    // src: reasoned layout (one depth view per slice for each read-only combination)
+    struct DepthStencilData
+    {
+        ID3D11Texture2D* pTexture;                                // 0x00
+        ID3D11DepthStencilView* pViews[4];                        // 0x08
+        ID3D11DepthStencilView* pReadOnlyDepthViews[4];           // 0x28
+        ID3D11DepthStencilView* pReadOnlyStencilViews[4];         // 0x48
+        ID3D11DepthStencilView* pReadOnlyViews[4];                // 0x68
+        ID3D11ShaderResourceView* pDepthSRV;                      // 0x88
+        ID3D11ShaderResourceView* pStencilSRV;                    // 0x90
+    };
+
+    // src: reasoned layout (one render target view per cube face)
+    struct CubeMapRenderTargetData
+    {
+        ID3D11Texture2D* pTexture;                                // 0x00
+        ID3D11RenderTargetView* pCubeSideRTV[6];                  // 0x08
+        ID3D11ShaderResourceView* pSRV;                           // 0x38
+    };
+
+    // src: reasoned layout (the renderer's target tables, from the access offsets)
+    struct RendererData
+    {
+        unsigned char ucUnknown000[0xa58];                        // 0x000: device, swap chains, windows
+        RenderTargetData pRenderTargets[101];                     // 0xa58
+        DepthStencilData pDepthStencils[13];                      // 0x1ee8
+        CubeMapRenderTargetData pCubeMapRenderTargets[2];         // 0x26b0
+    };
+
+    void SetDirtyRenderTargets();
+}
+
+extern __declspec(thread) BSGraphics::RendererContext* BSGraphics_pCurContext;
+extern __declspec(thread) ID3D11DeviceContext* BSGraphics_pContext;
+extern BSGraphics::RendererContext* BSGraphics_pDefaultContext;
+extern BSGraphics::RendererData* BSGraphics_pData;
+extern bool BSGraphics_Renderer_bContextRollOptimEnabledS;
+
+// src: PC_PDB_2019 0x141d16920
+void BSGraphics::SetDirtyRenderTargets()
+{
+    RendererShadowState& kState = BSGraphics_pCurContext ? BSGraphics_pCurContext->kShadowState : BSGraphics_pDefaultContext->kShadowState;
+    if (kState.uiDirty & 1)
+    {
+        ID3D11RenderTargetView* prt[8];
+        unsigned int uiCount;
+        if (kState.iCubeMapRenderTarget != -1)
+        {
+            uiCount = 1;
+            prt[0] = BSGraphics_pData->pCubeMapRenderTargets[kState.iCubeMapRenderTarget].pCubeSideRTV[kState.iCubeMapRenderTargetView];
+            if (kState.eSetCubeMapRenderTargetMode == SRTM_CLEAR)
+            {
+                BSGraphics_pContext->ClearRenderTargetView(prt[0], kState.ClearColor);
+                kState.eSetCubeMapRenderTargetMode = SRTM_RESTORE;
+            }
+        }
+        else
+        {
+            for (uiCount = 0; uiCount < 8 && kState.iRenderTargets[uiCount] != -1; ++uiCount)
+            {
+                prt[uiCount] = BSGraphics_pData->pRenderTargets[kState.iRenderTargets[uiCount]].pRTV;
+                if (kState.eSetRenderTargetMode[uiCount] == SRTM_CLEAR)
+                {
+                    BSGraphics_pContext->ClearRenderTargetView(prt[uiCount], kState.ClearColor);
+                    kState.eSetRenderTargetMode[uiCount] = SRTM_RESTORE;
+                }
+            }
+        }
+
+        if (kState.eSetDepthStencilMode == SRTM_CLEAR || kState.eSetDepthStencilMode == SRTM_FORCE_COPY_RESTORE)
+        {
+            kState.bReadOnlyDepth = false;
+            kState.bReadOnlyStencil = false;
+        }
+        else if (kState.eSetDepthStencilMode == SRTM_CLEAR_DEPTH)
+        {
+            kState.bReadOnlyDepth = false;
+        }
+        else if (kState.eSetDepthStencilMode == SRTM_CLEAR_STENCIL)
+        {
+            kState.bReadOnlyStencil = false;
+        }
+        ID3D11DepthStencilView** ppDepthViews;
+        if (kState.bReadOnlyDepth && kState.bReadOnlyStencil)
+            ppDepthViews = BSGraphics_pData->pDepthStencils[kState.iDepthStencil].pReadOnlyViews;
+        else if (kState.bReadOnlyDepth)
+            ppDepthViews = BSGraphics_pData->pDepthStencils[kState.iDepthStencil].pReadOnlyDepthViews;
+        else if (kState.bReadOnlyStencil)
+            ppDepthViews = BSGraphics_pData->pDepthStencils[kState.iDepthStencil].pReadOnlyStencilViews;
+        else
+            ppDepthViews = BSGraphics_pData->pDepthStencils[kState.iDepthStencil].pViews;
+
+        const int iSlice = kState.iDepthStencilSlice;
+        if (ppDepthViews[iSlice])
+        {
+            unsigned int uiClearFlags = 0;
+            if (kState.eSetDepthStencilMode == SRTM_CLEAR || kState.eSetDepthStencilMode == SRTM_FORCE_COPY_RESTORE)
+                uiClearFlags = D3D11_CLEAR_DEPTH | D3D11_CLEAR_STENCIL;
+            else if (kState.eSetDepthStencilMode == SRTM_CLEAR_STENCIL)
+                uiClearFlags = D3D11_CLEAR_STENCIL;
+            else if (kState.eSetDepthStencilMode == SRTM_CLEAR_DEPTH)
+                uiClearFlags = D3D11_CLEAR_DEPTH;
+            if (uiClearFlags)
+            {
+                BSGraphics_pContext->ClearDepthStencilView(ppDepthViews[iSlice], uiClearFlags, 1.0f, 0);
+                kState.eSetDepthStencilMode = SRTM_RESTORE;
+            }
+        }
+        if (uiCount)
+        {
+            BSGraphics_pContext->OMSetRenderTargets(uiCount, prt, ppDepthViews[iSlice]);
+        }
+        else
+        {
+            ID3D11RenderTargetView* pnullView = 0;
+            BSGraphics_pContext->OMSetRenderTargets(1, &pnullView, ppDepthViews[iSlice]);
+        }
+        if (BSGraphics_Renderer_bContextRollOptimEnabledS)
+        {
+            RendererShadowState& kSaved = BSGraphics_pCurContext ? BSGraphics_pCurContext->kSavedShadowState : BSGraphics_pDefaultContext->kSavedShadowState;
+            kSaved.bReadOnlyDepth = kState.bReadOnlyDepth;
+            memcpy_s(kSaved.iRenderTargets, sizeof(kSaved.iRenderTargets), kState.iRenderTargets, sizeof(kState.iRenderTargets));
+            kSaved.iDepthStencil = kState.iDepthStencil;
+            kSaved.iDepthStencilSlice = kState.iDepthStencilSlice;
+            kSaved.iCubeMapRenderTarget = kState.iCubeMapRenderTarget;
+            kSaved.iCubeMapRenderTargetView = kState.iCubeMapRenderTargetView;
+            memcpy_s(kSaved.eSetRenderTargetMode, sizeof(kSaved.eSetRenderTargetMode), kState.eSetRenderTargetMode,
+                     sizeof(kState.eSetRenderTargetMode));
+            kSaved.eSetDepthStencilMode = kState.eSetDepthStencilMode;
+            kSaved.eSetCubeMapRenderTargetMode = kState.eSetCubeMapRenderTargetMode;
+        }
+    }
+}
+}   // namespace ns_BSGraphics_SetDirtyRenderTargets
+
+// @f4 0x141d16c00
+namespace ns_BSGraphics_SetDirtyStates {
+// Flushes the dirty parts of the cached render state to the device context.
+
+struct Viewport
+{
+    float x, y, w, h, minZ, maxZ;
+};
+
+class DeviceContext
+{
+public:
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual void v05();
+    virtual void v06();
+    virtual void v07();
+    virtual void PSSetShaderResources(uint32_t start, uint32_t count, void* const* views); // 0x40
+    virtual void v09();
+    virtual void PSSetSamplers(uint32_t start, uint32_t count, void* const* samplers); // 0x50
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void IASetInputLayout(void* layout); // 0x88
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void v23();
+    virtual void IASetPrimitiveTopology(uint32_t topology); // 0xc0
+    virtual void VSSetShaderResources(uint32_t start, uint32_t count, void* const* views); // 0xc8
+    virtual void VSSetSamplers(uint32_t start, uint32_t count, void* const* samplers); // 0xd0
+    virtual void v27();
+    virtual void v28();
+    virtual void v29();
+    virtual void v30();
+    virtual void v31();
+    virtual void v32();
+    virtual void v33();
+    virtual void v34();
+    virtual void OMSetBlendState(void* state, const float* factor, uint32_t mask); // 0x118
+    virtual void OMSetDepthStencilState(void* state, uint32_t ref); // 0x120
+    virtual void v37();
+    virtual void v38();
+    virtual void v39();
+    virtual void v40();
+    virtual void v41();
+    virtual void v42();
+    virtual void RSSetState(void* state); // 0x158
+    virtual void RSSetViewports(uint32_t count, const Viewport* viewports); // 0x160
+    virtual void v45();
+    virtual void v46();
+    virtual void v47();
+    virtual void v48();
+    virtual void v49();
+    virtual void v50();
+    virtual void v51();
+    virtual void v52();
+    virtual void v53();
+    virtual void v54();
+    virtual void v55();
+    virtual void v56();
+    virtual void v57();
+    virtual void v58();
+    virtual void v59();
+    virtual void v60();
+    virtual void v61();
+    virtual void v62();
+    virtual void DSSetShaderResources(uint32_t start, uint32_t count, void* const* views); // 0x1f8
+    virtual void v64();
+    virtual void DSSetSamplers(uint32_t start, uint32_t count, void* const* samplers); // 0x208
+    virtual void v66();
+    virtual void CSSetShaderResources(uint32_t start, uint32_t count, void* const* views); // 0x218
+    virtual void CSSetUnorderedAccessViews(uint32_t start, uint32_t count, void* const* views, const uint32_t* counts); // 0x220
+    virtual void v69();
+    virtual void CSSetSamplers(uint32_t start, uint32_t count, void* const* samplers); // 0x230
+};
+
+struct VertexShader
+{
+    uint8_t  pad00[0x60];
+    uint64_t inputMask; // 0x60
+};
+
+struct RenderState
+{
+    uint32_t      dirty;            // 0x000
+    uint32_t      vsViewDirty;      // 0x004
+    uint32_t      vsSamplerDirty;   // 0x008
+    uint32_t      dsViewDirty;      // 0x00c
+    uint32_t      dsSamplerDirty;   // 0x010
+    uint32_t      psViewDirty;      // 0x014
+    uint32_t      psSamplerDirty;   // 0x018
+    uint32_t      csViewDirty;      // 0x01c
+    uint32_t      csSamplerDirty;   // 0x020
+    uint32_t      csAccessDirty;    // 0x024
+    uint8_t       pad028[2];
+    uint8_t       useLayout;        // 0x02a
+    uint8_t       pad02b[0x65];
+    Viewport      viewport;         // 0x090
+    int32_t       depthMode;        // 0x0a8
+    int32_t       stencilMode;      // 0x0ac
+    int32_t       depthOverride;    // 0x0b0
+    uint32_t      stencilRef;       // 0x0b4
+    int32_t       fillMode;         // 0x0b8
+    int32_t       cullMode;         // 0x0bc
+    int32_t       depthBias;        // 0x0c0
+    int32_t       scissor;          // 0x0c4
+    int32_t       blendMode;        // 0x0c8
+    int32_t       blendAlpha;       // 0x0cc
+    int32_t       blendWrite;       // 0x0d0
+    uint8_t       blendFlag;        // 0x0d4
+    uint32_t      blendExtra;       // 0x0d8
+    int32_t       vsAddress[16];    // 0x0dc
+    int32_t       vsFilter[16];     // 0x11c
+    void*         vsViews[16];      // 0x160
+    uint32_t      vsLevel[16];      // 0x1e0
+    int32_t       dsAddress[16];    // 0x220
+    int32_t       dsFilter[16];     // 0x260
+    void*         dsViews[16];      // 0x2a0
+    uint32_t      dsLevel[16];      // 0x320
+    int32_t       psAddress[16];    // 0x360
+    int32_t       psFilter[16];     // 0x3a0
+    void*         psViews[16];      // 0x3e0
+    uint32_t      psLevel[16];      // 0x460
+    int32_t       csAddress[16];    // 0x4a0
+    int32_t       csFilter[16];     // 0x4e0
+    void*         csViews[16];      // 0x520
+    uint32_t      csLevel[16];      // 0x5a0
+    void*         csAccess[20];     // 0x5e0
+    uint64_t      vertexDesc;       // 0x680
+    VertexShader* vertexShader;     // 0x688
+    uint8_t       pad690[0x18];
+    uint32_t      topology;         // 0x6a8
+    uint8_t       pad6ac[0x264];
+};
+
+bool BSTScatterTableKernel_SetAt_uint64_ID3D11InputLayout_NoOpPreviousValueFunctor(struct LayoutMap* map, struct LayoutEntry* entries, uint32_t hash, uint64_t* key, void** value, uint32_t* slot);
+void BSTScatterTableBase_Rehash_ID3D11InputLayout(struct LayoutMap* map);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
+
+struct LayoutEntry
+{
+    uint64_t     key;
+    void*        value;
+    LayoutEntry* next;
+};
+
+struct LayoutMap
+{
+    uint32_t     pad00;
+    uint32_t     capacity;  // 0x04
+    uint32_t     freeCount;
+    uint32_t     lastFree;
+    LayoutEntry* sentinel;  // 0x10
+    void*        pad18;
+    LayoutEntry* entries;   // 0x20
+
+    LayoutEntry* Find(LayoutEntry* table, uint32_t hash, uint64_t key) const
+    {
+        LayoutEntry* result = 0;
+        if (table) {
+            LayoutEntry* e = &table[size_t(hash) & (capacity - 1)];
+            if (e && e->next) {
+                do {
+                    if (e->key == key) {
+                        result = e;
+                        break;
+                    }
+                    e = e->next;
+                } while (e && e != sentinel);
+            }
+        }
+        return result;
+    }
+
+    bool Lookup(uint64_t key, void*& value, uint32_t& hash) const
+    {
+        BSCRC32_GenerateCRC_uint64(&hash, key, 0);
+        LayoutEntry* e = Find(entries, hash, key);
+        bool ok = e != 0;
+        if (ok)
+            value = e->value;
+        return ok;
+    }
+
+    void Insert(uint32_t hash, const uint64_t& key, void* const& value, uint32_t& slot)
+    {
+        while (!BSTScatterTableKernel_SetAt_uint64_ID3D11InputLayout_NoOpPreviousValueFunctor(this, entries, hash, const_cast<uint64_t*>(&key), const_cast<void**>(&value), &slot))
+            BSTScatterTableBase_Rehash_ID3D11InputLayout(this);
+    }
+};
+
+struct RendererData
+{
+    uint8_t     pad0000[0x1b70];
+    RenderState state;         // 0x1b70
+    RenderState shadow;        // 0x2480
+    uint8_t     pad2d90[0x228];
+    LayoutMap   layouts;       // 0x2fb8
+};
+
+struct RendererOwner
+{
+    void* unk00;
+    void* unk08;
+};
+
+extern __declspec(thread) RendererData* BSGraphics_pCurContext;
+extern RendererData* BSGraphics_pDefaultContext;
+extern RendererOwner* BSGraphics_pData;
+extern uint8_t BSGraphics_Renderer_bContextRollOptimEnabledS;
+extern void* BSGraphics_DepthStencilStateObject[][39];
+extern void* BSGraphics_DepthStencilExStateObject[];
+extern void* BSGraphics_RasterStateObject[][3][9][2];
+extern void* BSGraphics_AlphaBlendStateObject[][2][13];
+extern void* BSGraphics_SamplerStateObject[][5][16];
+extern const float BlendFactor_BSGraphicsRenderer_2[4];
+
+void BSD3DResourceCreator_Flush(void* a, DeviceContext* context);
+bool BSGraphics_RendererShadowState_QSameStates(RenderState* state, RenderState* shadow);
+void BSGraphics_SetDirtyRenderTargets();
+void* BSGraphics_CreateInputLayout(uint64_t desc);
+
+extern __declspec(thread) DeviceContext* BSGraphics_pContext;
+
+static inline RenderState* GetState()
+{
+    RendererData* d = BSGraphics_pCurContext;
+    if (d)
+        return &d->state;
+    return &BSGraphics_pDefaultContext->state;
+}
+
+static inline RenderState* GetShadow()
+{
+    RendererData* d = BSGraphics_pCurContext;
+    if (d)
+        return &d->shadow;
+    return &BSGraphics_pDefaultContext->shadow;
+}
+
+static inline void* GetDepthState(int32_t depth, int32_t stencil)
+{
+    return BSGraphics_DepthStencilStateObject[depth][stencil];
+}
+
+void BSGraphics_SetDirtyStates(bool shadersOnly, bool keepLayout)
+{
+    RenderState* __restrict state = GetState();
+    BSD3DResourceCreator_Flush(BSGraphics_pData->unk08, BSGraphics_pContext);
+    if (state->dirty) {
+        RenderState* shadow = GetShadow();
+        bool targets = (state->dirty & 1) != 0;
+        if (BSGraphics_Renderer_bContextRollOptimEnabledS && shadow->dirty != 0xffffffff && BSGraphics_RendererShadowState_QSameStates(state, shadow))
+            state->dirty = 0;
+        shadow->dirty = 0;
+        if ((shadersOnly && targets) || (state->dirty & 1))
+            BSGraphics_SetDirtyRenderTargets();
+        if (state->dirty & 2) {
+            Viewport* vp = &state->viewport;
+            BSGraphics_pContext->RSSetViewports(1, vp);
+            shadow->viewport.x = vp->x;
+            shadow->viewport.y = vp->y;
+            shadow->viewport.w = vp->w;
+            shadow->viewport.h = vp->h;
+            shadow->viewport.minZ = vp->minZ;
+            shadow->viewport.maxZ = vp->maxZ;
+        }
+        uint32_t flags = state->dirty;
+        if (flags & 4) {
+            int32_t over = state->depthOverride;
+            if (over == 0)
+                BSGraphics_pContext->OMSetDepthStencilState(GetDepthState(state->depthMode, state->stencilMode), state->stencilRef);
+            else
+                BSGraphics_pContext->OMSetDepthStencilState(BSGraphics_DepthStencilExStateObject[over], 0xff);
+            shadow->depthMode = state->depthMode;
+            shadow->depthOverride = over;
+            shadow->stencilMode = state->stencilMode;
+            shadow->stencilRef = state->stencilRef;
+        }
+        if (flags & 8) {
+            DeviceContext* context = BSGraphics_pContext;
+            int32_t fill = state->fillMode;
+            int32_t cull = state->cullMode;
+            int32_t bias = state->depthBias;
+            int32_t scissor = state->scissor;
+            context->RSSetState(BSGraphics_RasterStateObject[fill][cull][bias][scissor]);
+            shadow->fillMode = fill;
+            shadow->cullMode = cull;
+            shadow->depthBias = bias;
+            shadow->scissor = scissor;
+        }
+        if (flags & 0x10) {
+            DeviceContext* context = BSGraphics_pContext;
+            int32_t mode = state->blendMode;
+            int32_t alpha = state->blendAlpha;
+            int32_t write = state->blendWrite;
+            context->OMSetBlendState(BSGraphics_AlphaBlendStateObject[mode][alpha][write], BlendFactor_BSGraphicsRenderer_2, 0xffffffff);
+            shadow->blendFlag = state->blendFlag;
+            shadow->blendMode = mode;
+            shadow->blendExtra = state->blendExtra;
+            shadow->blendAlpha = alpha;
+            shadow->blendWrite = write;
+        }
+        if (!shadersOnly) {
+            if (!keepLayout && (flags & 0x20)) {
+                VertexShader* shader = state->vertexShader;
+                if (shader) {
+                    if (state->useLayout) {
+                        uint64_t desc = shader->inputMask & state->vertexDesc;
+                        uint64_t key = desc;
+                        RendererData* data = BSGraphics_pCurContext;
+                        void* layout;
+                        uint32_t slot;
+                        if (!data->layouts.Lookup(desc, layout, slot)) {
+                            layout = BSGraphics_CreateInputLayout(desc);
+                            void* created = layout;
+                            uint32_t hash;
+                            BSCRC32_GenerateCRC_uint64(&hash, desc, 0);
+                            data->layouts.Insert(hash, key, created, slot);
+                        }
+                        BSGraphics_pContext->IASetInputLayout(layout);
+                        shadow->vertexDesc = state->vertexDesc;
+                        shadow->vertexShader = shader;
+                    } else {
+                        BSGraphics_pContext->IASetInputLayout(0);
+                    }
+                }
+            }
+            if (flags & 0x40) {
+                uint32_t topology = state->topology;
+                BSGraphics_pContext->IASetPrimitiveTopology(topology);
+                shadow->topology = topology;
+            }
+            if (keepLayout)
+                flags &= 0x20;
+            else
+                flags = 0;
+            state->dirty = flags;
+        }
+    }
+
+    if (!shadersOnly) {
+        unsigned long i;
+        uint32_t mask;
+        while (state->csAccessDirty) {
+            _BitScanForward(&i, state->csAccessDirty);
+            state->csAccessDirty &= ~(1 << i);
+            BSGraphics_pContext->CSSetUnorderedAccessViews(i, 1, &state->csAccess[i], 0);
+        }
+        mask = state->vsSamplerDirty;
+        while (mask) {
+            _BitScanForward(&i, mask);
+            mask &= ~(1 << i);
+            state->vsSamplerDirty = mask;
+            BSGraphics_pContext->VSSetSamplers(i, 1, &BSGraphics_SamplerStateObject[state->vsAddress[i]][state->vsFilter[i]][state->vsLevel[i]]);
+        }
+        while (state->vsViewDirty) {
+            _BitScanForward(&i, state->vsViewDirty);
+            state->vsViewDirty &= ~(1 << i);
+            BSGraphics_pContext->VSSetShaderResources(i, 1, &state->vsViews[i]);
+        }
+        mask = state->dsSamplerDirty;
+        while (mask) {
+            _BitScanForward(&i, mask);
+            mask &= ~(1 << i);
+            state->dsSamplerDirty = mask;
+            BSGraphics_pContext->DSSetSamplers(i, 1, &BSGraphics_SamplerStateObject[state->dsAddress[i]][state->dsFilter[i]][state->dsLevel[i]]);
+        }
+        while (state->dsViewDirty) {
+            _BitScanForward(&i, state->dsViewDirty);
+            state->dsViewDirty &= ~(1 << i);
+            BSGraphics_pContext->DSSetShaderResources(i, 1, &state->dsViews[i]);
+        }
+        mask = state->psSamplerDirty;
+        while (mask) {
+            _BitScanForward(&i, mask);
+            mask &= ~(1 << i);
+            state->psSamplerDirty = mask;
+            BSGraphics_pContext->PSSetSamplers(i, 1, &BSGraphics_SamplerStateObject[state->psAddress[i]][state->psFilter[i]][state->psLevel[i]]);
+        }
+        mask = state->csSamplerDirty;
+        while (mask) {
+            _BitScanForward(&i, mask);
+            mask &= ~(1 << i);
+            state->csSamplerDirty = mask;
+            BSGraphics_pContext->CSSetSamplers(i, 1, &BSGraphics_SamplerStateObject[state->csAddress[i]][state->csFilter[i]][state->csLevel[i]]);
+        }
+        while (state->psViewDirty) {
+            _BitScanForward(&i, state->psViewDirty);
+            state->psViewDirty &= ~(1 << i);
+            BSGraphics_pContext->PSSetShaderResources(i, 1, &state->psViews[i]);
+        }
+        while (state->csViewDirty) {
+            _BitScanForward(&i, state->csViewDirty);
+            state->csViewDirty &= ~(1 << i);
+            BSGraphics_pContext->CSSetShaderResources(i, 1, &state->csViews[i]);
+        }
+    }
+}
+}   // namespace ns_BSGraphics_SetDirtyStates
+
 // @f4 0x141d17be0
 namespace ns_BSGraphics_CreateSwapChainRenderTarget {
 class BSD3DResourceCreator;
@@ -7905,3 +17357,8897 @@ void BSGraphics::CreateSwapChainRenderTarget(unsigned int auiIndex)
     ptex->Release();
 }
 }   // namespace ns_BSGraphics_CreateSwapChainRenderTarget
+
+// @f4 0x141d18040
+namespace ns_BSGraphics_CreateConstantBuffers {
+// Creates the renderer's pools of dynamic constant buffers: for each pool, one buffer for every multiple of 16 bytes
+// up to the pool's limit (slot 0 stays unused), then three single buffers of fixed sizes.
+
+typedef unsigned int UINT;
+
+enum D3D11_USAGE
+{
+    D3D11_USAGE_DEFAULT = 0,
+    D3D11_USAGE_IMMUTABLE = 1,
+    D3D11_USAGE_DYNAMIC = 2,
+    D3D11_USAGE_STAGING = 3,
+};
+
+enum D3D11_BIND_FLAG
+{
+    D3D11_BIND_CONSTANT_BUFFER = 0x4,
+};
+
+enum D3D11_CPU_ACCESS_FLAG
+{
+    D3D11_CPU_ACCESS_WRITE = 0x10000,
+};
+
+// The Direct3D 11 buffer description.  src: Windows SDK (d3d11.h)
+struct D3D11_BUFFER_DESC
+{
+    UINT ByteWidth;           // 00
+    D3D11_USAGE Usage;        // 04
+    UINT BindFlags;           // 08
+    UINT CPUAccessFlags;      // 0C
+    UINT MiscFlags;           // 10
+    UINT StructureByteStride; // 14
+};
+
+struct D3D11_SUBRESOURCE_DATA;
+struct ID3D11Buffer;
+
+// The start of the Direct3D 11 device interface.  src: Windows SDK (d3d11.h)
+class ID3D11Device
+{
+public:
+    virtual long __stdcall QueryInterface(const void* riid, void** object) = 0;
+    virtual unsigned long __stdcall AddRef() = 0;
+    virtual unsigned long __stdcall Release() = 0;
+    virtual long __stdcall CreateBuffer(const D3D11_BUFFER_DESC* desc, const D3D11_SUBRESOURCE_DATA* initialData,
+                                        ID3D11Buffer** buffer) = 0;
+};
+
+extern ID3D11Device* BSGraphics_pDevice;
+
+struct ConstantBufferCache
+{
+    uint64_t unk00; // 00
+    ID3D11Buffer* buffers8[541]; // 8: one buffer per 16-byte size below 0x21D0
+    ID3D11Buffer* buffers10F0[20]; // 10F0: one buffer per 16-byte size below 0x140
+    ID3D11Buffer* buffers1190[10]; // 1190: one buffer per 16-byte size below 0xA0
+    ID3D11Buffer* buffers11E0[28]; // 11E0: one buffer per 16-byte size below 0x1C0
+    ID3D11Buffer* buffers12C0[20]; // 12C0: one buffer per 16-byte size below 0x140
+    ID3D11Buffer* buffers1360[10]; // 1360: one buffer per 16-byte size below 0xA0
+    ID3D11Buffer* buffers13B0[20]; // 13B0: one buffer per 16-byte size below 0x140
+    ID3D11Buffer* buffers1450[20]; // 1450: one buffer per 16-byte size below 0x140
+    ID3D11Buffer* buffers14F0[10]; // 14F0: one buffer per 16-byte size below 0xA0
+    ID3D11Buffer* buffers1540[20]; // 1540: one buffer per 16-byte size below 0x140
+    ID3D11Buffer* buffers15E0[36]; // 15E0: one buffer per 16-byte size below 0x240
+    ID3D11Buffer* buffers1700[20]; // 1700: one buffer per 16-byte size below 0x140
+    ID3D11Buffer* buffers17A0[40]; // 17A0: one buffer per 16-byte size below 0x280
+    ID3D11Buffer* buffers18E0[20]; // 18E0: one buffer per 16-byte size below 0x140
+    ID3D11Buffer* buffers1980[20]; // 1980: one buffer per 16-byte size below 0x140
+    ID3D11Buffer* buffers1A20[34]; // 1A20: one buffer per 16-byte size below 0x220
+    ID3D11Buffer* unk1B30;   // 1B30
+    ID3D11Buffer* unk1B38;   // 1B38
+    ID3D11Buffer* unk1B40;   // 1B40
+    ID3D11Buffer* unk1B48;   // 1B48
+};
+
+void BSGraphics_CreateConstantBuffers(ConstantBufferCache* cache)
+{
+    D3D11_BUFFER_DESC desc;
+    desc.Usage = D3D11_USAGE_DYNAMIC;
+    desc.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
+    desc.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;
+    desc.MiscFlags = 0;
+    desc.StructureByteStride = 0;
+
+    for (uint32_t index = 1; index < 541; ++index) {
+        desc.ByteWidth = index * 16;
+        BSGraphics_pDevice->CreateBuffer(&desc, 0, &cache->buffers8[index]);
+    }
+    for (uint32_t index = 1; index < 20; ++index) {
+        desc.ByteWidth = index * 16;
+        BSGraphics_pDevice->CreateBuffer(&desc, 0, &cache->buffers10F0[index]);
+    }
+    for (uint32_t index = 1; index < 10; ++index) {
+        desc.ByteWidth = index * 16;
+        BSGraphics_pDevice->CreateBuffer(&desc, 0, &cache->buffers1190[index]);
+    }
+    for (uint32_t index = 1; index < 28; ++index) {
+        desc.ByteWidth = index * 16;
+        BSGraphics_pDevice->CreateBuffer(&desc, 0, &cache->buffers11E0[index]);
+    }
+    for (uint32_t index = 1; index < 20; ++index) {
+        desc.ByteWidth = index * 16;
+        BSGraphics_pDevice->CreateBuffer(&desc, 0, &cache->buffers12C0[index]);
+    }
+    for (uint32_t index = 1; index < 10; ++index) {
+        desc.ByteWidth = index * 16;
+        BSGraphics_pDevice->CreateBuffer(&desc, 0, &cache->buffers1360[index]);
+    }
+    for (uint32_t index = 1; index < 20; ++index) {
+        desc.ByteWidth = index * 16;
+        BSGraphics_pDevice->CreateBuffer(&desc, 0, &cache->buffers13B0[index]);
+    }
+    for (uint32_t index = 1; index < 20; ++index) {
+        desc.ByteWidth = index * 16;
+        BSGraphics_pDevice->CreateBuffer(&desc, 0, &cache->buffers1450[index]);
+    }
+    for (uint32_t index = 1; index < 10; ++index) {
+        desc.ByteWidth = index * 16;
+        BSGraphics_pDevice->CreateBuffer(&desc, 0, &cache->buffers14F0[index]);
+    }
+    for (uint32_t index = 1; index < 20; ++index) {
+        desc.ByteWidth = index * 16;
+        BSGraphics_pDevice->CreateBuffer(&desc, 0, &cache->buffers1540[index]);
+    }
+    for (uint32_t index = 1; index < 36; ++index) {
+        desc.ByteWidth = index * 16;
+        BSGraphics_pDevice->CreateBuffer(&desc, 0, &cache->buffers15E0[index]);
+    }
+    for (uint32_t index = 1; index < 20; ++index) {
+        desc.ByteWidth = index * 16;
+        BSGraphics_pDevice->CreateBuffer(&desc, 0, &cache->buffers1700[index]);
+    }
+    for (uint32_t index = 1; index < 40; ++index) {
+        desc.ByteWidth = index * 16;
+        BSGraphics_pDevice->CreateBuffer(&desc, 0, &cache->buffers17A0[index]);
+    }
+    for (uint32_t index = 1; index < 20; ++index) {
+        desc.ByteWidth = index * 16;
+        BSGraphics_pDevice->CreateBuffer(&desc, 0, &cache->buffers18E0[index]);
+    }
+    for (uint32_t index = 1; index < 20; ++index) {
+        desc.ByteWidth = index * 16;
+        BSGraphics_pDevice->CreateBuffer(&desc, 0, &cache->buffers1980[index]);
+    }
+    for (uint32_t index = 1; index < 34; ++index) {
+        desc.ByteWidth = index * 16;
+        BSGraphics_pDevice->CreateBuffer(&desc, 0, &cache->buffers1A20[index]);
+    }
+
+    desc.ByteWidth = 0x2F0;
+    BSGraphics_pDevice->CreateBuffer(&desc, 0, &cache->unk1B38);
+    desc.ByteWidth = 0x240;
+    BSGraphics_pDevice->CreateBuffer(&desc, 0, &cache->unk1B40);
+    desc.ByteWidth = 0xFFF0;
+    BSGraphics_pDevice->CreateBuffer(&desc, 0, &cache->unk1B48);
+}
+}   // namespace ns_BSGraphics_CreateConstantBuffers
+
+// @f4 0x141d18450
+namespace ns_BSGraphics_CreateDynamicGeometryBuffer {
+struct ID3D11Buffer;
+struct ID3D11Query;
+struct ID3D11Device;
+enum D3D11_USAGE { D3D11_USAGE_DEFAULT, D3D11_USAGE_IMMUTABLE, D3D11_USAGE_DYNAMIC };
+enum {
+  D3D11_BIND_VERTEX_BUFFER = 1,
+  D3D11_BIND_INDEX_BUFFER = 2,
+  D3D11_CPU_ACCESS_WRITE = 0x10000,
+  D3D11_QUERY_EVENT = 0
+};
+struct D3D11_BUFFER_DESC {
+  unsigned ByteWidth;
+  D3D11_USAGE Usage;
+  unsigned BindFlags, CPUAccessFlags, MiscFlags, StructureByteStride;
+};
+struct D3D11_SUBRESOURCE_DATA {
+  const void *pSysMem;
+  unsigned SysMemPitch, SysMemSlicePitch;
+};
+struct D3D11_QUERY_DESC {
+  unsigned Query, MiscFlags;
+};
+struct DeviceMethods {
+  void *unknownMethods[3];
+  long (*CreateBuffer)(ID3D11Device *, const D3D11_BUFFER_DESC *, const D3D11_SUBRESOURCE_DATA *,
+                       ID3D11Buffer **);
+  void *resourceAndStateMethods[20];
+  long (*CreateQuery)(ID3D11Device *, const D3D11_QUERY_DESC *, ID3D11Query **);
+};
+struct ID3D11Device {
+  const DeviceMethods *methods;
+};
+namespace DirectX {
+namespace PackedVector {
+inline unsigned short XMConvertFloatToHalf(float value) {
+  unsigned bits = *reinterpret_cast<const unsigned *>(&value);
+  unsigned sign = (bits >> 16) & 0x8000;
+  bits &= 0x7fffffff;
+  unsigned mantissa;
+  if (bits > 0x47ffefff) {
+    mantissa = 0x7fff;
+  } else {
+    if (bits < 0x38800000) {
+      unsigned shift = 113 - (bits >> 23);
+      bits = ((bits & 0x7fffff) | 0x800000) >> shift;
+    } else {
+      bits += 0xc8000000;
+    }
+    mantissa = ((bits + 0xfff + ((bits >> 13) & 1)) >> 13) & 0x7fff;
+  }
+  return static_cast<unsigned short>(sign | mantissa);
+}
+} // namespace PackedVector
+} // namespace DirectX
+
+extern ID3D11Device *BSGraphics_pDevice;
+namespace BSGraphics {
+class Context {
+public:
+  char rendererState[11664];
+  ID3D11Buffer *pDynamicVertexBuffer[8];
+  ID3D11Query *pDynamicVertexBufferAvailQuery[8];
+  int bDynamicVertexBufferAvail[8];
+  unsigned uiCurrentDynamicVertexBuffer, uiCurrentDynamicVertexBufferOffset;
+  ID3D11Buffer *pSharedParticleIndexBuffer, *pSharedParticleStaticBuffer;
+};
+
+// src: PC_PDB_2019 0x141d18450
+void CreateDynamicGeometryBuffer(Context *apContext) {
+  D3D11_BUFFER_DESC vbdesc;
+  vbdesc.ByteWidth = 1024 * 1024;
+  vbdesc.Usage = D3D11_USAGE_DYNAMIC;
+  vbdesc.BindFlags = D3D11_BIND_VERTEX_BUFFER;
+  vbdesc.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;
+  vbdesc.MiscFlags = 0;
+  vbdesc.StructureByteStride = 0;
+  for (unsigned i = 0; i < 8; ++i) {
+    BSGraphics_pDevice->methods->CreateBuffer(BSGraphics_pDevice, &vbdesc, 0,
+                                         &apContext->pDynamicVertexBuffer[i]);
+    D3D11_QUERY_DESC queryDesc = {D3D11_QUERY_EVENT, 0};
+    BSGraphics_pDevice->methods->CreateQuery(BSGraphics_pDevice, &queryDesc,
+                                        &apContext->pDynamicVertexBufferAvailQuery[i]);
+    apContext->bDynamicVertexBufferAvail[i] = 1;
+  }
+  MemoryManager::AutoScrapBuffer indices(1024 * 6 * sizeof(unsigned short), 8);
+  unsigned short *pindicesA = static_cast<unsigned short *>(indices.pPtr);
+  unsigned short vertex = 0;
+  for (unsigned i = 0; i < 1024; ++i) {
+    *pindicesA++ = vertex++;
+    *pindicesA++ = vertex++;
+    *pindicesA++ = vertex;
+    vertex -= 2;
+    *pindicesA++ = vertex;
+    vertex += 2;
+    *pindicesA++ = vertex++;
+    *pindicesA++ = vertex++;
+  }
+  D3D11_BUFFER_DESC ibdesc = {1024 * 12, D3D11_USAGE_DEFAULT, D3D11_BIND_INDEX_BUFFER, 0, 0, 0};
+  D3D11_SUBRESOURCE_DATA ibdata;
+  ibdata.pSysMem = indices.pPtr;
+  BSGraphics_pDevice->methods->CreateBuffer(BSGraphics_pDevice, &ibdesc, &ibdata,
+                                       &apContext->pSharedParticleIndexBuffer);
+  MemoryManager::AutoScrapBuffer texcoords(1024 * 8 * sizeof(unsigned short), 8);
+  unsigned short *ptexcoordsA = static_cast<unsigned short *>(texcoords.pPtr);
+  const unsigned short zero = DirectX::PackedVector::XMConvertFloatToHalf(0.0f);
+  const unsigned short one = DirectX::PackedVector::XMConvertFloatToHalf(1.0f);
+  for (unsigned i = 0; i < 1024; ++i) {
+    *ptexcoordsA++ = zero;
+    *ptexcoordsA++ = one;
+    *ptexcoordsA++ = one;
+    *ptexcoordsA++ = one;
+    *ptexcoordsA++ = one;
+    *ptexcoordsA++ = zero;
+    *ptexcoordsA++ = zero;
+    *ptexcoordsA++ = zero;
+  }
+  vbdesc.ByteWidth = 1024 * 16;
+  vbdesc.Usage = D3D11_USAGE_DEFAULT;
+  vbdesc.CPUAccessFlags = 0;
+  vbdesc.BindFlags = D3D11_BIND_VERTEX_BUFFER;
+  vbdesc.MiscFlags = 0;
+  vbdesc.StructureByteStride = 0;
+  D3D11_SUBRESOURCE_DATA vbdata;
+  vbdata.pSysMem = texcoords.pPtr;
+  BSGraphics_pDevice->methods->CreateBuffer(BSGraphics_pDevice, &vbdesc, &vbdata,
+                                       &apContext->pSharedParticleStaticBuffer);
+}
+} // namespace BSGraphics
+}   // namespace ns_BSGraphics_CreateDynamicGeometryBuffer
+
+// @f4 0x141d18740
+namespace ns_BSGraphics_DestroyConstantBuffers {
+struct _GUID;
+struct IUnknown {
+    virtual long QueryInterface(const _GUID& iid, void** object) = 0;
+    virtual unsigned long AddRef() = 0;
+    virtual unsigned long Release() = 0;
+};
+
+struct ID3D11Buffer : IUnknown {};
+
+struct ID3D11DeviceContext;
+
+namespace BSGraphics {
+struct Context {
+    ID3D11DeviceContext* deferredContext;
+    ID3D11Buffer* shaderConstantBuffer[541];
+    ID3D11Buffer* vertexShaderConstantBufferTechnique[20];
+    ID3D11Buffer* vertexShaderConstantBufferMaterial[10];
+    ID3D11Buffer* vertexShaderConstantBufferGeometry[28];
+    ID3D11Buffer* hullShaderConstantBufferTechnique[20];
+    ID3D11Buffer* hullShaderConstantBufferMaterial[10];
+    ID3D11Buffer* hullShaderConstantBufferGeometry[20];
+    ID3D11Buffer* domainShaderConstantBufferTechnique[20];
+    ID3D11Buffer* domainShaderConstantBufferMaterial[10];
+    ID3D11Buffer* domainShaderConstantBufferGeometry[20];
+    ID3D11Buffer* pixelShaderConstantBufferTechnique[36];
+    ID3D11Buffer* pixelShaderConstantBufferMaterial[20];
+    ID3D11Buffer* pixelShaderConstantBufferGeometry[40];
+    ID3D11Buffer* computeShaderConstantBufferTechnique[20];
+    ID3D11Buffer* computeShaderConstantBufferMaterial[20];
+    ID3D11Buffer* computeShaderConstantBufferGeometry[34];
+    ID3D11Buffer* alphaTestConstantBuffer;
+    ID3D11Buffer* perFrameConstantBuffer;
+    ID3D11Buffer* computeConstantBuffer;
+    ID3D11Buffer* instanceTransformConstantBuffer;
+};
+
+// src: REASONED from the constant buffer pools and the renderer context layout
+void ReleaseConstantBuffers(Context* context) {
+    for (size_t slot = 1; slot < _countof(context->shaderConstantBuffer); ++slot)
+        context->shaderConstantBuffer[slot]->Release();
+    for (size_t slot = 1; slot < _countof(context->vertexShaderConstantBufferTechnique); ++slot)
+        context->vertexShaderConstantBufferTechnique[slot]->Release();
+    for (size_t slot = 1; slot < _countof(context->vertexShaderConstantBufferMaterial); ++slot)
+        context->vertexShaderConstantBufferMaterial[slot]->Release();
+    for (size_t slot = 1; slot < _countof(context->vertexShaderConstantBufferGeometry); ++slot)
+        context->vertexShaderConstantBufferGeometry[slot]->Release();
+    for (size_t slot = 1; slot < _countof(context->hullShaderConstantBufferTechnique); ++slot)
+        context->hullShaderConstantBufferTechnique[slot]->Release();
+    for (size_t slot = 1; slot < _countof(context->hullShaderConstantBufferMaterial); ++slot)
+        context->hullShaderConstantBufferMaterial[slot]->Release();
+    for (size_t slot = 1; slot < _countof(context->hullShaderConstantBufferGeometry); ++slot)
+        context->hullShaderConstantBufferGeometry[slot]->Release();
+    for (size_t slot = 1; slot < _countof(context->domainShaderConstantBufferTechnique); ++slot)
+        context->domainShaderConstantBufferTechnique[slot]->Release();
+    for (size_t slot = 1; slot < _countof(context->domainShaderConstantBufferMaterial); ++slot)
+        context->domainShaderConstantBufferMaterial[slot]->Release();
+    for (size_t slot = 1; slot < _countof(context->domainShaderConstantBufferGeometry); ++slot)
+        context->domainShaderConstantBufferGeometry[slot]->Release();
+    for (size_t slot = 1; slot < _countof(context->pixelShaderConstantBufferTechnique); ++slot)
+        context->pixelShaderConstantBufferTechnique[slot]->Release();
+    for (size_t slot = 1; slot < _countof(context->pixelShaderConstantBufferMaterial); ++slot)
+        context->pixelShaderConstantBufferMaterial[slot]->Release();
+    for (size_t slot = 1; slot < _countof(context->pixelShaderConstantBufferGeometry); ++slot)
+        context->pixelShaderConstantBufferGeometry[slot]->Release();
+    for (size_t slot = 1; slot < _countof(context->computeShaderConstantBufferTechnique); ++slot)
+        context->computeShaderConstantBufferTechnique[slot]->Release();
+    for (size_t slot = 1; slot < _countof(context->computeShaderConstantBufferMaterial); ++slot)
+        context->computeShaderConstantBufferMaterial[slot]->Release();
+    for (size_t slot = 1; slot < _countof(context->computeShaderConstantBufferGeometry); ++slot)
+        context->computeShaderConstantBufferGeometry[slot]->Release();
+    context->perFrameConstantBuffer->Release();
+    context->computeConstantBuffer->Release();
+    context->instanceTransformConstantBuffer->Release();
+}
+}
+}   // namespace ns_BSGraphics_DestroyConstantBuffers
+
+// @f4 0x141d189b0
+namespace ns_BSGraphics_InitD3D {
+extern "C" void* memset(void*, int, uint64_t);
+
+struct Context;
+
+struct Renderer
+{
+    uint8_t pad0[0x88];
+    void* mBackBuffer;
+    void* mDepthBuffer;
+    uint8_t pad98[0x8];
+    void* mMSAABuffer;
+    uint8_t pada8[0x9c0];
+    void* mSwapChainTarget;
+    void* mSwapChainTarget2;
+    uint8_t pada78[0x8];
+    void* mSwapChainTarget3;
+};
+
+struct RendererInitOSData
+{
+    uint8_t pad0[0x2c];
+    uint32_t mCreateSwapChain;
+};
+
+extern Renderer* BSGraphics_pData;
+extern unsigned char BSGraphics_gRenderTargetManager[];
+extern void (*BSGraphics_gRenderTargetManager_Create)();
+extern Context* BSGraphics_pDefaultContext;
+extern __declspec(thread) int etMemContextS;
+extern __declspec(thread) Context* BSGraphics_pCurContext;
+
+void BSGraphics_CreateD3DAndSwapChain();
+void BSGraphics_CreateSwapChainRenderTarget(unsigned int);
+void BSGraphics_RenderTargetManager_DestroyRenderTargets(void*);
+void BSGraphics_CreateAlphaBlendStateObjects();
+void BSGraphics_CreateDepthStencilStateObjects();
+void BSGraphics_CreateRasterStateObjects();
+void BSGraphics_CreateSamplerStateObjects();
+Context* BSGraphics_Context_ctor(Context*);
+void BSGraphics_CreateDynamicGeometryBuffer(Context*);
+void BSGraphics_CreateConstantBuffers(Context*);
+
+static inline void* Allocate(uint64_t size, uint32_t alignment, bool aligned)
+{
+    return MemoryManager::Instance().Allocate(size, alignment, aligned);
+}
+
+enum MEM_CONTEXT
+{
+    kRenderer = 0x18
+};
+
+class AutoMemContext
+{
+public:
+    explicit AutoMemContext(MEM_CONTEXT context) : previousContext(etMemContextS)
+    {
+        etMemContextS = context;
+    }
+
+    ~AutoMemContext()
+    {
+        etMemContextS = previousContext;
+    }
+
+private:
+    int previousContext;
+};
+
+void BSGraphics_InitD3D(const RendererInitOSData& aOSData)
+{
+    memset((uint8_t*)BSGraphics_pData + 0x1d48, 0, 0x7b8);
+    BSGraphics_CreateD3DAndSwapChain();
+
+    if (aOSData.mCreateSwapChain != 0)
+    {
+        BSGraphics_CreateSwapChainRenderTarget(0);
+        BSGraphics_pData->mSwapChainTarget = BSGraphics_pData->mBackBuffer;
+        BSGraphics_pData->mSwapChainTarget2 = BSGraphics_pData->mDepthBuffer;
+        BSGraphics_pData->mSwapChainTarget3 = BSGraphics_pData->mMSAABuffer;
+    }
+
+    BSGraphics_RenderTargetManager_DestroyRenderTargets(BSGraphics_gRenderTargetManager);
+
+    if (BSGraphics_gRenderTargetManager_Create)
+        BSGraphics_gRenderTargetManager_Create();
+
+    BSGraphics_CreateAlphaBlendStateObjects();
+    BSGraphics_CreateDepthStencilStateObjects();
+    BSGraphics_CreateRasterStateObjects();
+    BSGraphics_CreateSamplerStateObjects();
+
+    Context* context = 0;
+    {
+        AutoMemContext memContext(kRenderer);
+        void* memory = Allocate(0x2ff0, 0, false);
+        if (memory)
+            context = BSGraphics_Context_ctor((Context*)memory);
+        else
+            context = 0;
+        BSGraphics_CreateDynamicGeometryBuffer(context);
+        BSGraphics_CreateConstantBuffers(context);
+    }
+
+    BSGraphics_pDefaultContext = context;
+    BSGraphics_pCurContext = context;
+}
+}   // namespace ns_BSGraphics_InitD3D
+
+// @f4 0x141d18b20
+namespace ns_BSGraphics_InitOcclusionQueries {
+// src: PC_PDB_2019 0x141d18b20
+
+namespace BSGraphics
+{
+    typedef struct
+    {
+        ID3D11Query* pQuery;
+        volatile long state;
+        unsigned int pad;
+    } OcclusionQuery;
+
+    void InitOcclusionQueries();
+}
+
+namespace BSTLocklessQueue
+{
+    typedef struct
+    {
+        BSGraphics::OcclusionQuery* m_slots[512];
+        char pad0[0x80];
+        volatile long m_tail;
+        char pad1[0x7c];
+        volatile long m_outHead;
+        char pad2[0x7c];
+        volatile long m_head;
+        char pad3[0x80];
+
+        void Add(BSGraphics::OcclusionQuery* apElement)
+        {
+            long head = m_head;
+            for (;;)
+            {
+                long next = head + 1;
+                if (((m_tail ^ next) & 0x1ff) == 0)
+                {
+                    Sleep(0);
+                    head = m_head;
+                    continue;
+                }
+                if (_InterlockedCompareExchange((long*)&m_head, next, head) == head)
+                    break;
+                head = m_head;
+            }
+            m_slots[head & 0x1ff] = apElement;
+            long outHead = m_outHead;
+            while (m_slots[outHead & 0x1ff] != 0)
+            {
+                if (m_outHead == m_head)
+                    break;
+                if (_InterlockedCompareExchange((long*)&m_outHead, outHead + 1, outHead) != outHead)
+                    break;
+                outHead = m_outHead;
+            }
+        }
+    } PtrMultiProdConsOcclusionQueue;
+}
+
+extern BSGraphics::OcclusionQuery BSGraphics_OcclusionQueryA[256];
+extern BSTLocklessQueue::PtrMultiProdConsOcclusionQueue BSGraphics_OcclusionQueryPool;
+extern ID3D11Device* BSGraphics_pDevice;
+
+void BSGraphics::InitOcclusionQueries()
+{
+    for (unsigned int i = 0; i < 256; ++i)
+    {
+        if (!BSGraphics_OcclusionQueryA[i].pQuery)
+        {
+            D3D11_QUERY_DESC queryDesc;
+            queryDesc.Query = D3D11_QUERY_OCCLUSION;
+            queryDesc.MiscFlags = 0;
+            BSGraphics_pDevice->CreateQuery(&queryDesc, &BSGraphics_OcclusionQueryA[i].pQuery);
+            _InterlockedExchange(&BSGraphics_OcclusionQueryA[i].state, 0);
+            BSGraphics_OcclusionQueryPool.Add(&BSGraphics_OcclusionQueryA[i]);
+        }
+    }
+}
+}   // namespace ns_BSGraphics_InitOcclusionQueries
+
+// @f4 0x141d18c40
+namespace ns_BSGraphics_CSSetBufferUAV {
+// The per-thread object that receives the flag update.  src: reasoned name
+class TlsObject {
+public:
+    virtual void Slot00();
+    virtual void Slot01();
+    virtual void Slot02();
+    virtual void Slot03();
+    virtual void Slot04();
+    virtual void Slot05();
+    virtual void Slot06();
+    virtual void Slot07();
+    virtual void Slot08();
+    virtual void Slot09();
+    virtual void Slot10();
+    virtual void Slot11();
+    virtual void Slot12();
+    virtual void Slot13();
+    virtual void Slot14();
+    virtual void Slot15();
+    virtual void Slot16();
+    virtual void Slot17();
+    virtual void Slot18();
+    virtual void Slot19();
+    virtual void Slot20();
+    virtual void Slot21();
+    virtual void Slot22();
+    virtual void Slot23();
+    virtual void Slot24();
+    virtual void Slot25();
+    virtual void Slot26();
+    virtual void Slot27();
+    virtual void Slot28();
+    virtual void Slot29();
+    virtual void Slot30();
+    virtual void Slot31();
+    virtual void Slot32();
+    virtual void Slot33();
+    virtual void Slot34();
+    virtual void Slot35();
+    virtual void Slot36();
+    virtual void Slot37();
+    virtual void Slot38();
+    virtual void Slot39();
+    virtual void Slot40();
+    virtual void Slot41();
+    virtual void Slot42();
+    virtual void Slot43();
+    virtual void Slot44();
+    virtual void Slot45();
+    virtual void Slot46();
+    virtual void Slot47();
+    virtual void Slot48();
+    virtual void Slot49();
+    virtual void Slot50();
+    virtual void Slot51();
+    virtual void Slot52();
+    virtual void Slot53();
+    virtual void Slot54();
+    virtual void Slot55();
+    virtual void Slot56();
+    virtual void Slot57();
+    virtual void Slot58();
+    virtual void Slot59();
+    virtual void Slot60();
+    virtual void Slot61();
+    virtual void Slot62();
+    virtual void Slot63();
+    virtual void Slot64();
+    virtual void Slot65();
+    virtual void Slot66();
+    virtual void Slot67();
+    virtual void Update(uint32_t bit, int one, void* argument, void* zero);  // slot 0x220
+
+    uint8_t m_pad08[8];
+};
+
+// The default argument when no object is supplied.  src: reasoned name
+extern "C" uint8_t pnullview_BSGraphicsRenderer[];
+// The default target object.  src: reasoned name
+extern "C" void* BSGraphics_pDefaultContext;
+
+// Thread-local state at .tls offsets 0xb18 and 0xb20.  src: reasoned name
+extern "C" __declspec(thread) TlsObject* BSGraphics_pContext;
+extern "C" __declspec(thread) void* BSGraphics_pCurContext;
+
+// The object carrying the flag word at +0x24.  src: reasoned name
+struct FlagObject {
+    uint8_t m_pad00[0x24];
+    uint32_t m_flags24;  // +0x24
+};
+
+// The thread's settings block, or the process-wide fallback.  src: reasoned name
+__forceinline FlagObject* GetFlagObject()
+{
+    void* base = BSGraphics_pCurContext;
+    if (base != NULL)
+        return (FlagObject*)((char*)base + 0x1b70);
+    return (FlagObject*)((char*)BSGraphics_pDefaultContext + 0x1b70);
+}
+
+// Clears the given bit in the thread's flag object.  src: reasoned name
+void ClearFlag(uint32_t bit, void* object)
+{
+    void* argument = object != NULL ? (char*)object + 0x20 : (char*)pnullview_BSGraphicsRenderer;
+
+    BSGraphics_pContext->Update(bit, 1, argument, NULL);
+
+    GetFlagObject()->m_flags24 &= ~(1u << bit);
+}
+}   // namespace ns_BSGraphics_CSSetBufferUAV
+
+// @f4 0x141d18ce0
+namespace ns_BSGraphics_CSSetBufferSR {
+class BSEventFlag;
+template<class T> struct BSTAtomicValue { volatile T value; };
+
+namespace BSGraphics
+{
+    class Buffer
+    {
+    public:
+        ID3D11Buffer* pBuffer;
+        void* pData;
+        Buffer* pNext;
+        ID3D11ShaderResourceView* pShaderResource;
+        ID3D11UnorderedAccessView* pUnorderedAccess;
+        BSEventFlag* pRequestEventToWait;
+        unsigned int uiMaxDataSize, uiDataSize, uiRefCount;
+        BSTAtomicValue<unsigned int> SRAcquire, UAVAcquire, PendingRequests;
+        unsigned int DataOffset;
+        bool InvalidCpuData, HeapAllocated;
+        volatile bool PendingCopy;
+    };
+    struct __declspec(align(16)) RendererShadowState
+    {
+        int uiDirty;
+        int uiVSTextureDirty;
+        int uiVSTextureStateDirty;
+        int uiDSTextureDirty;
+        int uiDSTextureStateDirty;
+        int uiPSTextureDirty;
+        int uiPSTextureStateDirty;
+        int uiCSTextureDirty;
+    };
+    struct ConstantGroup
+    {
+        ID3D11Buffer* buffer;
+        float* data;
+        bool dataIsCPUWorkBuffer;
+    };
+
+    template<unsigned int Techniques, unsigned int Materials, unsigned int Geometries>
+    struct StageBuffers
+    {
+        ID3D11Buffer* technique[Techniques];
+        ID3D11Buffer* material[Materials];
+        ID3D11Buffer* geometry[Geometries];
+    };
+
+    class Context
+    {
+    public:
+        ID3D11DeviceContext* deferredContext;
+        ID3D11Buffer* shaderConstantBuffer[541];
+        StageBuffers<20, 10, 28> vertexBuffers;
+        StageBuffers<20, 10, 20> hullBuffers, domainBuffers;
+        StageBuffers<36, 20, 40> pixelBuffers;
+        StageBuffers<20, 20, 34> computeBuffers;
+        ID3D11Buffer* alphaTestConstantBuffer;
+        ID3D11Buffer* perFrameConstantBuffer;
+        ID3D11Buffer* computeConstantBuffer;
+        ID3D11Buffer* instanceTransformConstantBuffer;
+        ConstantGroup miscConstantGroup;
+        RendererShadowState shadowState;
+    };
+    void CSSetBufferSR(unsigned int aSlot, Buffer* apBuffer);
+}
+
+extern __declspec(thread) BSGraphics::Context* BSGraphics_pCurContext;
+extern BSGraphics::Context* BSGraphics_pDefaultContext;
+extern __declspec(thread) ID3D11DeviceContext* BSGraphics_pContext;
+extern ID3D11ShaderResourceView* pnullview_BSGraphicsRenderer_2;
+
+// src: PC_PDB_2019 0x141d18ce0
+void BSGraphics::CSSetBufferSR(unsigned int aSlot, Buffer* apBuffer)
+{
+    BSGraphics_pContext->CSSetShaderResources(aSlot, 1, apBuffer ? &apBuffer->pShaderResource : &pnullview_BSGraphicsRenderer_2);
+    RendererShadowState& state = BSGraphics_pCurContext ? BSGraphics_pCurContext->shadowState : BSGraphics_pDefaultContext->shadowState;
+    state.uiCSTextureDirty &= ~(1U << aSlot);
+}
+}   // namespace ns_BSGraphics_CSSetBufferSR
+
+// @f4 0x141d18d70
+namespace ns_BSGraphics_VSSetBufferSR {
+// Binds a vertex-shader shader resource view and clears the matching dirty bit.
+// BSGraphics::VSSetBufferSR  // src: PDB 1.10.155
+
+extern unsigned tls_index;                  // thread-local storage index  // src: PDB 1.10.155
+extern __declspec(thread) void* BSGraphics_pContext;  // device context bound to this thread  // src: PDB 1.10.155
+extern __declspec(thread) void* BSGraphics_pCurContext;  // renderer context bound to this thread  // src: PDB 1.10.155
+extern void* BSGraphics_pDefaultContext;                     // BSGraphics::pDefaultContext  // src: CommonLibF4
+extern void* pnullview_BSGraphicsRenderer_3;                     // null shader-resource view  // src: PDB 1.10.155
+
+struct D3D11DeviceContextVtbl
+{
+    char pad_0000[0xC8];
+    void (__fastcall *VSSetShaderResources)(void* aContext, unsigned int aStartSlot, unsigned int aNumViews, void** aResources);
+};
+
+struct D3D11DeviceContext
+{
+    D3D11DeviceContextVtbl* vtable;
+};
+
+struct BSGraphicsBuffer
+{
+    char pad_0000[0x18];
+    void* pShaderResource;  // 0018
+};
+
+struct BSGraphicsRendererShadowState
+{
+    int uiDirty;                    // 0000
+    unsigned int uiVSTextureDirty;  // 0004
+};
+
+struct BSGraphicsRenderer
+{
+    char pad_0000[0x1B70];
+    BSGraphicsRendererShadowState shadowState;  // 1B70
+};
+
+void BSGraphics_VSSetBufferSR(unsigned int aSlot, BSGraphicsBuffer* apBuffer)
+{
+    unsigned int numViews = 1;
+    void** resources;
+    if (apBuffer != nullptr)
+        resources = &apBuffer->pShaderResource;
+    else
+        resources = &pnullview_BSGraphicsRenderer_3;
+
+    D3D11DeviceContext* device = (D3D11DeviceContext*)BSGraphics_pContext;
+    device->vtable->VSSetShaderResources(device, aSlot, numViews, resources);
+
+    BSGraphicsRendererShadowState* state;
+    if (BSGraphics_pCurContext != nullptr)
+        state = &((BSGraphicsRenderer*)BSGraphics_pCurContext)->shadowState;
+    else
+        state = &((BSGraphicsRenderer*)BSGraphics_pDefaultContext)->shadowState;
+    state->uiVSTextureDirty &= ~(numViews << aSlot);
+}
+}   // namespace ns_BSGraphics_VSSetBufferSR
+
+// @f4 0x141d18e40
+namespace ns_BSGraphics_ClearBufferUAVSRV {
+extern "C" void BSD3DResourceCreator_AddSRVToRelease_Buffer(void* self, void* obj);
+extern "C" void BSD3DResourceCreator_AddUAVToRelease_Buffer(void* self, void* obj);
+extern "C" void* BSGraphics_pData;
+
+struct BSGraphics_ClearBufferUAVSRV_Struct {
+    uint8_t unk00[0x3c];
+    uint32_t unk3c;
+    uint32_t unk40;
+};
+
+extern "C" void BSGraphics_ClearBufferUAVSRV(BSGraphics_ClearBufferUAVSRV_Struct* self)
+{
+    if (self->unk3c > 0) {
+        void* mgr = BSGraphics_pData;
+        BSD3DResourceCreator_AddSRVToRelease_Buffer(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(mgr) + 8), self);
+    }
+    if (self->unk40 > 0) {
+        void* mgr = BSGraphics_pData;
+        BSD3DResourceCreator_AddUAVToRelease_Buffer(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(mgr) + 8), self);
+    }
+}
+}   // namespace ns_BSGraphics_ClearBufferUAVSRV
+
+// @f4 0x141d18e90
+namespace ns_BSGraphics_CopyBuffer {
+struct Arg1;
+struct Localm28;
+struct Arg3;
+class Object;
+
+struct Arg1
+{
+	unsigned __int64 u0;
+};
+
+#pragma pack(push, 1)
+struct Localm28
+{
+	unsigned int u0;
+	unsigned __int64 u4;
+	unsigned int uc;
+	unsigned int u10;
+	unsigned int u14;
+};
+#pragma pack(pop)
+
+struct Arg3
+{
+	unsigned __int64 u0;
+};
+
+class Object
+{
+
+public:
+	virtual void V0();
+	virtual void V1();
+	virtual void V2();
+	virtual void V3();
+	virtual void V4();
+	virtual void V5();
+	virtual void V6();
+	virtual void V7();
+	virtual void V8();
+	virtual void V9();
+	virtual void V10();
+	virtual void V11();
+	virtual void V12();
+	virtual void V13();
+	virtual void V14();
+	virtual void V15();
+	virtual void V16();
+	virtual void V17();
+	virtual void V18();
+	virtual void V19();
+	virtual void V20();
+	virtual void V21();
+	virtual void V22();
+	virtual void V23();
+	virtual void V24();
+	virtual void V25();
+	virtual void V26();
+	virtual void V27();
+	virtual void V28();
+	virtual void V29();
+	virtual void V30();
+	virtual void V31();
+	virtual void V32();
+	virtual void V33();
+	virtual void V34();
+	virtual void V35();
+	virtual void V36();
+	virtual void V37();
+	virtual void V38();
+	virtual void V39();
+	virtual void V40();
+	virtual void V41();
+	virtual void V42();
+	virtual void V43();
+	virtual void V44();
+	virtual void V45();
+	virtual void V46(unsigned __int64, unsigned int, unsigned int, unsigned int, unsigned int, unsigned __int64, unsigned int, void*);
+};
+
+void BSGraphics_CopyBuffer(Object* apThis, Arg1* apArg1, unsigned int auiArg2, Arg3* apArg3, unsigned int auiArg4, unsigned int auiArg5)
+{
+	Localm28 kLocalm28;
+	unsigned __int64 v0 = apArg1->u0;
+	kLocalm28.u0 = (unsigned int)auiArg4;
+	kLocalm28.uc = (unsigned int)auiArg4 + (unsigned int)auiArg5;
+	kLocalm28.u4 = 0;
+	kLocalm28.u10 = 1;
+	kLocalm28.u14 = 1;
+	apThis->V46(v0, 0, (unsigned int)auiArg2, 0, 0, apArg3->u0, 0, &kLocalm28);
+}
+}   // namespace ns_BSGraphics_CopyBuffer
+
+// @f4 0x141d18f10
+namespace ns_BSGraphics_CreateTextureArrayHelper {
+extern "C" void* BSGraphics_pDevice;
+extern "C" void BSGraphics_RegisterD3DTexture(void* texture);
+extern "C" void* BSGraphics_CreateTexture(const void* header, bool flag);
+
+struct D3D11_TEXTURE2D_DESC { char data[0x40]; };
+struct TextureHeader { char data[0x40]; };
+struct Texture { char data[0x40]; };
+
+struct Desc20 {
+    uint32_t a;
+    uint32_t b;
+    uint32_t pad0;
+    uint32_t c;
+    uint32_t pad1;
+    uint32_t d;
+};
+
+namespace BSGraphics {
+// src: PC_PDB_2019 0x141d18f10
+Texture* CreateTextureArrayHelper(D3D11_TEXTURE2D_DESC& desc, const TextureHeader& header) {
+    void* texture2D = 0;
+    int hr = ((int (*)(void*, void*, void*, void**))(*(void***)BSGraphics_pDevice)[0x28 / 8])(BSGraphics_pDevice, &desc, 0, &texture2D);
+    if (hr < 0 || !texture2D) return 0;
+
+    BSGraphics_RegisterD3DTexture(texture2D);
+    Texture* tex = (Texture*)BSGraphics_CreateTexture(&header, false);
+    *(void**)((char*)tex + 8) = texture2D;
+    *(char*)((char*)tex + 0x3c) = 0;
+    *(void**)((char*)tex + 0x10) = 0;
+
+    uint32_t flags = *(uint32_t*)((char*)&desc + 0x28);
+    Desc20 s = {};
+    s.a = *(uint32_t*)((char*)&desc + 0x10);
+    uint32_t b;
+    if ((flags & 4) > 0) b = 0xa; else b = 5;
+    s.c = *(uint32_t*)((char*)&desc + 8);
+    s.b = b;
+    if (flags & 4) {
+        s.d = *(uint32_t*)((char*)&desc + 0xc) / 6;
+    } else {
+        s.d = *(uint32_t*)((char*)&desc + 0xc);
+    }
+
+    ((void (*)(void*, void*, void*, void*))(*(void***)BSGraphics_pDevice)[0x38 / 8])(BSGraphics_pDevice, texture2D, &s, tex);
+    return tex;
+}
+}
+}   // namespace ns_BSGraphics_CreateTextureArrayHelper
+
+// @f4 0x141d19050
+namespace ns_BSGraphics_SaveD3D11TextureToFile {
+struct ID3D11Device;
+struct ID3D11DeviceContext;
+struct ID3D11Resource {};
+struct ID3D11Texture2D : ID3D11Resource {};
+struct _GUID;
+enum DXGI_FORMAT { RGBA8 = 28, BGRA8 = 87, BGRX8 = 88 };
+namespace DirectX {
+struct Image {
+  size_t width, height;
+  DXGI_FORMAT format;
+  size_t rowPitch, slicePitch;
+  unsigned char *pixels;
+};
+struct TexMetadata {
+  size_t width, height, depth, arraySize, mipLevels;
+  unsigned miscFlags;
+  DXGI_FORMAT format;
+  int dimension;
+};
+class ScratchImage {
+  size_t _nimages, _size;
+  TexMetadata _metadata;
+  Image *_image;
+  unsigned char *_memory;
+
+public:
+  ScratchImage() : _nimages(0), _size(0), _image(0), _memory(0) {}
+  ~ScratchImage() { Release(); }
+  void Release();
+  const Image *GetImage(size_t, size_t, size_t) const;
+};
+enum WICCodecs { BMP = 1, JPEG, PNG };
+long CaptureTexture(ID3D11Device *, ID3D11DeviceContext *, ID3D11Resource *,
+                    ScratchImage &);
+long Convert(const Image &, DXGI_FORMAT, unsigned long, float, ScratchImage &);
+long SaveToDDSFile(const Image *, size_t, const TexMetadata &, unsigned long,
+                   const wchar_t *);
+long SaveToTGAFile(const Image &, const wchar_t *);
+const _GUID &GetWICCodec(WICCodecs);
+long SaveToWICFile(const Image &, unsigned long, const _GUID &,
+                   const wchar_t *);
+} // namespace DirectX
+struct RendererDevice {
+  char rendererState[0x48];
+  ID3D11Device *device;
+  ID3D11DeviceContext *context;
+};
+extern RendererDevice *BSGraphics_pData;
+namespace BSGraphics {
+enum TextureFileFormat { Bitmap, Jpeg, Targa, Png, Dds };
+// src: PC_PDB_2019 0x141d19050
+void SaveD3D11TextureToFile(ID3D11Texture2D *apTexture, const char *apFilename,
+                            TextureFileFormat eFormat, bool abSaveAlphaChannel,
+                            bool abNoConversion) {
+  using namespace DirectX;
+  ScratchImage captured;
+  CaptureTexture(BSGraphics_pData->device, BSGraphics_pData->context, apTexture,
+                 captured);
+  wchar_t pfilenameW[260];
+  mbstowcs(pfilenameW, apFilename, 260);
+  const Image *image = captured.GetImage(0, 0, 0);
+  if (abSaveAlphaChannel && image->format == RGBA8) {
+    abSaveAlphaChannel = false;
+    const unsigned char *row = image->pixels;
+    for (size_t y = 0; y < image->height && !abSaveAlphaChannel;
+         row += image->rowPitch, ++y) {
+      const unsigned char *alpha = row + 3;
+      const unsigned char *end = alpha + 4 * image->width;
+      for (; alpha < end && !abSaveAlphaChannel; alpha += 4)
+        if (*alpha != 255)
+          abSaveAlphaChannel = true;
+    }
+  }
+  ScratchImage converted;
+  if (!abNoConversion || eFormat != Dds) {
+    Convert(*image, abSaveAlphaChannel ? BGRA8 : BGRX8, 0, 0.0f, converted);
+    image = converted.GetImage(0, 0, 0);
+  }
+  switch (eFormat) {
+  case Bitmap:
+    SaveToWICFile(*image, 0, GetWICCodec(BMP), pfilenameW);
+    break;
+  case Jpeg:
+    SaveToWICFile(*image, 0, GetWICCodec(JPEG), pfilenameW);
+    break;
+  case Targa:
+    SaveToTGAFile(*image, pfilenameW);
+    break;
+  case Png:
+    SaveToWICFile(*image, 0, GetWICCodec(PNG), pfilenameW);
+    break;
+  case Dds: {
+    TexMetadata meta;
+    memset(&meta, 0, sizeof(meta));
+    meta.width = image->width;
+    meta.height = image->height;
+    meta.depth = 1;
+    meta.arraySize = 1;
+    meta.mipLevels = 1;
+    meta.format = image->format;
+    meta.dimension = 3;
+    SaveToDDSFile(image, 1, meta, 0, pfilenameW);
+    break;
+  }
+  }
+}
+} // namespace BSGraphics
+}   // namespace ns_BSGraphics_SaveD3D11TextureToFile
+
+// @f4 0x141d192a0
+namespace ns_BSGraphics_DebugPrintLastComError {
+extern const char str_Last_Win32_COM_error_s[];  // "Last Win32 COM error: '%s'"
+
+void BSCoreMessage_DebugString(const char* format, const char* text);
+
+// BSGraphics::`anonymous namespace'::DebugPrintLastComError
+void BSGraphics_DebugPrintLastComError()  // src: PC_PDB_2019 0x141d192a0
+{
+    HRESULT lastError = (HRESULT)GetLastError();
+    if (lastError > 0)
+        lastError = (HRESULT)((unsigned short)lastError | 0x80070000u);
+
+    _com_error cerr(lastError);
+    BSCoreMessage_DebugString(str_Last_Win32_COM_error_s, cerr.ErrorMessage());
+}
+}   // namespace ns_BSGraphics_DebugPrintLastComError
+
+// @f4 0x141d19330
+namespace ns_BSGraphics_CopyBitmapToClipboard {
+// BSGraphics_CopyBitmapToClipboard: copies a .bmp file image to the clipboard as CF_DIB (skipping the 14-byte
+// file header). Returns whether the clipboard took the data.
+
+extern "C" __declspec(dllimport) int __stdcall OpenClipboard(void* a_window);
+extern "C" __declspec(dllimport) int __stdcall EmptyClipboard();
+extern "C" __declspec(dllimport) int __stdcall CloseClipboard();
+extern "C" __declspec(dllimport) void* __stdcall SetClipboardData(unsigned int a_format, void* a_memory);
+extern "C" __declspec(dllimport) void* __stdcall GlobalAlloc(unsigned int a_flags, unsigned long long a_bytes);
+extern "C" __declspec(dllimport) void* __stdcall GlobalLock(void* a_memory);
+extern "C" __declspec(dllimport) int __stdcall GlobalUnlock(void* a_memory);
+extern "C" __declspec(dllimport) void* __stdcall GlobalFree(void* a_memory);
+
+struct WindowState
+{
+    unsigned char pad00[0x58];
+    void* window;
+};
+
+extern WindowState* BSGraphics_pData;
+
+bool BSGraphics_CopyBitmapToClipboard(const unsigned char* a_bitmapFile, unsigned int a_size)
+{
+    if (!OpenClipboard(BSGraphics_pData->window)) {
+        return false;
+    }
+    if (!EmptyClipboard()) {
+        return false;
+    }
+    a_size -= 14;
+    void* memory = GlobalAlloc(2, a_size);
+    if (!memory) {
+        return false;
+    }
+    void* locked = GlobalLock(memory);
+    memcpy(locked, a_bitmapFile + 14, a_size);
+    GlobalUnlock(memory);
+    if (!SetClipboardData(8, memory)) {
+        CloseClipboard();
+        return false;
+    }
+    CloseClipboard();
+    GlobalFree(memory);
+    return true;
+}
+}   // namespace ns_BSGraphics_CopyBitmapToClipboard
+
+// @f4 0x141d19400
+namespace ns_BSGraphics_GetShaderDesc {
+struct D3D11_SHADER_DESC
+{
+    unsigned int Version;
+    const char* Creator;
+    unsigned int Flags;
+    unsigned int ConstantBuffers;
+    unsigned int BoundResources;
+    unsigned int InputParameters;
+};
+
+struct D3D11_SIGNATURE_PARAMETER_DESC
+{
+    const char* SemanticName;
+    unsigned int SemanticIndex;
+    unsigned int Register;
+    unsigned int SystemValueType;
+    unsigned int ComponentType;
+    unsigned char Mask;
+    unsigned char ReadWriteMask;
+    unsigned int Stream;
+    unsigned int MinPrecision;
+};
+
+struct ID3D11ShaderReflection
+{
+    virtual long QueryInterface(const void*, void**) = 0;
+    virtual unsigned long AddRef() = 0;
+    virtual unsigned long Release() = 0;
+    virtual long GetDesc(D3D11_SHADER_DESC*) = 0;
+    virtual void* GetConstantBufferByIndex(unsigned int) = 0;
+    virtual void* GetConstantBufferByName(const char*) = 0;
+    virtual long GetResourceBindingDesc(unsigned int, void*) = 0;
+    virtual long GetInputParameterDesc(unsigned int, D3D11_SIGNATURE_PARAMETER_DESC*) = 0;
+};
+
+unsigned __int64 BSGraphics_GetShaderDesc(ID3D11ShaderReflection* reflection, const D3D11_SHADER_DESC& shader)
+{
+    struct Attribute
+    {
+        const char* semantic;
+        unsigned int index;
+        unsigned __int64 mask;
+    };
+    bool present[10] = {};
+    const Attribute attributes[] = {
+        {"POSITION", 0, 0x0040100000000000ull},
+        {"TEXCOORD", 0, 0x0080200000000f00ull},
+        {"TEXCOORD", 1, 0x010040000000f000ull},
+        {"NORMAL", 0, 0x02008000000f0000ull},
+        {"BINORMAL", 0, 0x0401000000f00000ull},
+        {"COLOR", 0, 0x080200000f000000ull},
+        {"BLENDWEIGHT", 0, 0x10040000f0000000ull},
+        {"TEXCOORD", 3, 0x2008000f00000000ull},
+        {"TEXCOORD", 2, 0x401000f000000000ull},
+        {"TEXCOORD", 4, 0x80200f0000000000ull}
+    };
+    for (unsigned int input = 0; input < shader.InputParameters; ++input) {
+        D3D11_SIGNATURE_PARAMETER_DESC desc;
+        reflection->GetInputParameterDesc(input, &desc);
+        for (unsigned int attr = 0; attr < 10; ++attr) {
+            if (strcmp(desc.SemanticName, attributes[attr].semantic) == 0 &&
+                desc.SemanticIndex == attributes[attr].index) {
+                present[attr] = true;
+                break;
+            }
+        }
+    }
+
+    if (present[7])
+        present[8] = false;
+    unsigned __int64 mask = 0xff;
+    for (unsigned int attr = 0; attr < 10; ++attr) {
+        if (present[attr])
+            mask |= attributes[attr].mask;
+    }
+    return mask;
+}
+}   // namespace ns_BSGraphics_GetShaderDesc
+
+// @f4 0x141d196d0
+namespace ns_BSGraphics_CreateConstantTable_VertexShader {
+// Binds a shader's constant buffers by name ("PerTechnique", "PerMaterial", "PerGeometry"):
+// stores each buffer's size in 16-byte registers and, for every used variable whose name
+// matches one of the shader's constant names, the variable's register offset.
+
+// Direct3D 11 reflection interfaces, only the slots used here (layout from the public API).
+struct D3D11_SHADER_DESC_PART
+{
+	uint32_t Version;
+	const char* Creator;
+	uint32_t Flags;
+	uint32_t ConstantBuffers; // 0x14
+};
+
+struct D3D11_SHADER_BUFFER_DESC
+{
+	const char* Name;
+	uint32_t Type;
+	uint32_t Variables; // 0x0C
+	uint32_t Size;      // 0x10
+	uint32_t uFlags;
+};
+
+struct D3D11_SHADER_VARIABLE_DESC
+{
+	const char* Name;
+	uint32_t StartOffset; // 0x08
+	uint32_t Size;
+	uint32_t uFlags;      // 0x10
+	void* DefaultValue;
+	uint32_t StartTexture;
+	uint32_t TextureSize;
+	uint32_t StartSampler;
+	uint32_t SamplerSize;
+};
+
+struct ID3D11ShaderReflectionVariable
+{
+	virtual long GetDesc(D3D11_SHADER_VARIABLE_DESC* desc) = 0;
+};
+
+struct ID3D11ShaderReflectionConstantBuffer
+{
+	virtual long GetDesc(D3D11_SHADER_BUFFER_DESC* desc) = 0;
+	virtual ID3D11ShaderReflectionVariable* GetVariableByIndex(uint32_t index) = 0;
+};
+
+struct ID3D11ShaderReflection
+{
+	virtual long QueryInterface(const void* iid, void** object) = 0;
+	virtual unsigned long AddRef() = 0;
+	virtual unsigned long Release() = 0;
+	virtual long GetDesc(void* desc) = 0;
+	virtual ID3D11ShaderReflectionConstantBuffer* GetConstantBufferByIndex(uint32_t index) = 0;
+};
+
+struct ConstantBufferInfo_BSGraphics_CreateConstantTable_VertexShader
+{
+	uint64_t registerCount;
+	uint64_t unk08;
+	uint64_t unk10;
+};
+
+struct Shader_BSGraphics_CreateConstantTable_VertexShader
+{
+	uint8_t pad00[0x18];
+	ConstantBufferInfo_BSGraphics_CreateConstantTable_VertexShader buffers[3]; // 0x18
+	uint64_t unk60;
+	uint8_t constantOffsets[32];                 // 0x68
+};
+
+void BSGraphics_CreateConstantTable_VertexShader(Shader_BSGraphics_CreateConstantTable_VertexShader* shader, ID3D11ShaderReflection* reflection, const D3D11_SHADER_DESC_PART* desc, uint32_t constantCount, const char* (*GetConstantName)(uint32_t index))
+{
+	ID3D11ShaderReflectionConstantBuffer* buffers[3];
+	buffers[0] = 0;
+	buffers[1] = 0;
+	buffers[2] = 0;
+	for (uint32_t i = 0; i < desc->ConstantBuffers; ++i)
+	{
+		ID3D11ShaderReflectionConstantBuffer* buffer = reflection->GetConstantBufferByIndex(i);
+		D3D11_SHADER_BUFFER_DESC bufferDesc;
+		buffer->GetDesc(&bufferDesc);
+		if (!strncmp("PerTechnique", bufferDesc.Name, 10))
+			buffers[0] = buffer;
+		if (!strncmp("PerMaterial", bufferDesc.Name, 10))
+			buffers[1] = buffer;
+		if (!strncmp("PerGeometry", bufferDesc.Name, 10))
+			buffers[2] = buffer;
+	}
+
+	memset(shader->constantOffsets, 0xFF, sizeof(shader->constantOffsets));
+	for (uint32_t b = 0; b < 3; ++b)
+	{
+		ID3D11ShaderReflectionConstantBuffer* buffer = buffers[b];
+		if (buffer)
+		{
+			D3D11_SHADER_BUFFER_DESC bufferDesc;
+			buffer->GetDesc(&bufferDesc);
+			for (uint32_t v = 0; v < bufferDesc.Variables; ++v)
+			{
+				ID3D11ShaderReflectionVariable* variable = buffer->GetVariableByIndex(v);
+				D3D11_SHADER_VARIABLE_DESC variableDesc;
+				variable->GetDesc(&variableDesc);
+				uint32_t k;
+				for (k = 0; k < constantCount; ++k)
+				{
+					const char* variableName = variableDesc.Name;
+					const char* constantName = GetConstantName(k);
+					if (!strcmp(constantName, variableName))
+						break;
+				}
+				if (k < constantCount && (variableDesc.uFlags & 2))
+					shader->constantOffsets[k] = (uint8_t)(variableDesc.StartOffset >> 2);
+			}
+			shader->buffers[b].registerCount = (bufferDesc.Size + 15) >> 4;
+		}
+		else
+			shader->buffers[b].registerCount = 0;
+	}
+}
+}   // namespace ns_BSGraphics_CreateConstantTable_VertexShader
+
+// @f4 0x141d19910
+namespace ns_BSGraphics_CreateShaderCache_VertexShader {
+extern "C" int BSsprintf_char_uint64(char* buffer, size_t size, const char* format, ...);
+extern "C" char BSGraphics_bShaderCache_uValue_str;
+
+extern "C" __declspec(dllimport) void* __stdcall CreateFileA(const char* name, uint32_t access, uint32_t share, void* sa, uint32_t disposition, uint32_t flags, void* template_);
+extern "C" __declspec(dllimport) int __stdcall WriteFile(void* file, const void* buffer, uint32_t bytes, uint32_t* written, void* overlapped);
+extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* handle);
+
+struct Cls {
+    uint8_t unk00[0x10];
+    uint32_t unk10;
+};
+
+extern "C" void BSGraphics_CreateShaderCache_VertexShader(const char* name, uint32_t id, Cls* data)
+{
+    if (BSGraphics_bShaderCache_uValue_str == 0) {
+        return;
+    }
+    char path[0x104];
+    BSsprintf_char_uint64(path, 0x104, "Data/ShaderCache/%s%X.vsc", name, id);
+    void* file = CreateFileA(path, 0x40000000U, 0, nullptr, 2, 0x80, nullptr);
+    if (file == reinterpret_cast<void*>(-1)) {
+        return;
+    }
+    uint32_t written;
+    uint32_t size = data->unk10 + 0x88;
+    WriteFile(file, &size, 4, &written, nullptr);
+    WriteFile(file, data, size, &written, nullptr);
+    CloseHandle(file);
+}
+}   // namespace ns_BSGraphics_CreateShaderCache_VertexShader
+
+// @f4 0x141d19a00
+#pragma push_macro("FILE_ATTRIBUTE_NORMAL")
+#pragma push_macro("GENERIC_READ")
+#pragma push_macro("INVALID_HANDLE_VALUE")
+#pragma push_macro("OPEN_EXISTING")
+namespace ns_BSGraphics_IsCacheFileValid {
+// Win32 declarations (the kit has no Windows SDK).
+typedef void* HANDLE;
+typedef unsigned long DWORD;
+typedef int BOOL;
+
+struct FILETIME
+{
+    DWORD dwLowDateTime;
+    DWORD dwHighDateTime;
+};
+
+struct BY_HANDLE_FILE_INFORMATION
+{
+    DWORD dwFileAttributes;
+    FILETIME ftCreationTime;
+    FILETIME ftLastAccessTime;
+    FILETIME ftLastWriteTime;
+    DWORD dwVolumeSerialNumber;
+    DWORD nFileSizeHigh;
+    DWORD nFileSizeLow;
+    DWORD nNumberOfLinks;
+    DWORD nFileIndexHigh;
+    DWORD nFileIndexLow;
+};
+
+struct SECURITY_ATTRIBUTES;
+
+extern "C" __declspec(dllimport) HANDLE __stdcall CreateFileA(const char* lpFileName, DWORD dwDesiredAccess,
+    DWORD dwShareMode, SECURITY_ATTRIBUTES* lpSecurityAttributes, DWORD dwCreationDisposition,
+    DWORD dwFlagsAndAttributes, HANDLE hTemplateFile);
+extern "C" __declspec(dllimport) BOOL __stdcall GetFileInformationByHandle(HANDLE hFile,
+    BY_HANDLE_FILE_INFORMATION* lpFileInformation);
+extern "C" __declspec(dllimport) long __stdcall CompareFileTime(const FILETIME* lpFileTime1, const FILETIME* lpFileTime2);
+extern "C" __declspec(dllimport) BOOL __stdcall CloseHandle(HANDLE hObject);
+
+#define INVALID_HANDLE_VALUE ((HANDLE)(__int64)-1)
+#define GENERIC_READ 0x80000000
+#define OPEN_EXISTING 3
+#define FILE_ATTRIBUTE_NORMAL 0x80
+
+namespace BSGraphics
+{
+    void* IsCacheFileValid(const char* apCacheFilename, const char* apShaderFilename);
+}
+
+// src: PC_PDB_2019 0x141d19a00
+// Opens the shader cache file; if its shader source is newer, closes it again and returns INVALID_HANDLE_VALUE.
+void* BSGraphics::IsCacheFileValid(const char* apCacheFilename, const char* apShaderFilename)
+{
+    HANDLE hCacheFile = CreateFileA(apCacheFilename, GENERIC_READ, 0, 0, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, 0);
+    if (hCacheFile != INVALID_HANDLE_VALUE)
+    {
+        HANDLE hShaderFile = CreateFileA(apShaderFilename, GENERIC_READ, 0, 0, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, 0);
+        if (hShaderFile != INVALID_HANDLE_VALUE)
+        {
+            BY_HANDLE_FILE_INFORMATION cacheInfo;
+            BY_HANDLE_FILE_INFORMATION shaderInfo;
+            GetFileInformationByHandle(hCacheFile, &cacheInfo);
+            GetFileInformationByHandle(hShaderFile, &shaderInfo);
+            if (CompareFileTime(&shaderInfo.ftLastWriteTime, &cacheInfo.ftLastWriteTime) == 1)
+            {
+                CloseHandle(hCacheFile);
+                hCacheFile = INVALID_HANDLE_VALUE;
+            }
+            CloseHandle(hShaderFile);
+        }
+    }
+    return hCacheFile;
+}
+}   // namespace ns_BSGraphics_IsCacheFileValid
+#pragma pop_macro("FILE_ATTRIBUTE_NORMAL")
+#pragma pop_macro("GENERIC_READ")
+#pragma pop_macro("INVALID_HANDLE_VALUE")
+#pragma pop_macro("OPEN_EXISTING")
+
+// @f4 0x141d19af0
+namespace ns_BSGraphics_CreateVertexShaderFromCache {
+// src: strings "Data/ShaderCache/%s%X.vsc" and "Data/Shaders/%s": loads a compiled vertex shader from the shader
+// cache unless the source file is newer, then creates the shader object on the render device.
+
+struct FileTime {
+    uint32_t low;
+    uint32_t high;
+};
+
+struct FileInformation {
+    uint32_t attributes;
+    FileTime creationTime;
+    FileTime lastAccessTime;
+    FileTime lastWriteTime;
+    uint32_t volumeSerialNumber;
+    uint32_t sizeHigh;
+    uint32_t sizeLow;
+    uint32_t links;
+    uint32_t indexHigh;
+    uint32_t indexLow;
+};
+
+extern "C" __declspec(dllimport) void* __stdcall CreateFileA(const char* name, uint32_t access, uint32_t share,
+    void* security, uint32_t disposition, uint32_t attributes, void* templateFile);
+extern "C" __declspec(dllimport) int __stdcall GetFileInformationByHandle(void* file, FileInformation* info);
+extern "C" __declspec(dllimport) long __stdcall CompareFileTime(const FileTime* a, const FileTime* b);
+extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* handle);
+extern "C" __declspec(dllimport) int __stdcall ReadFile(void* file, void* buffer, uint32_t size, uint32_t* read,
+    void* overlapped);
+
+int FormatTextBuffer(char* buffer, uint64_t size, const char* format, ...);
+
+MemoryManager* MemoryManager_Instance();
+
+struct RenderDevice {
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
+    virtual void v10(); virtual void v11();
+    virtual long CreateVertexShader(const void* code, uint64_t length, void* linkage, void** shader);
+};
+extern RenderDevice* BSGraphics_pDevice;
+
+struct VertexShader {
+    char pad00[8];
+    void* shader;
+    uint32_t length;
+    char pad14[0x74];
+    char code[1];
+};
+VertexShader* BSGraphics_AllocateUCodeBuffer(uint32_t size);
+
+extern bool BSGraphics_bShaderCache_uValue_str;
+extern "C" const char str_Data_ShaderCache_s_X_vsc[];
+extern "C" const char str_Data_Shaders_s[];
+
+VertexShader* BSGraphics_CreateVertexShaderFromCache(const char* name, const char* prefix, uint32_t id)
+{
+    VertexShader* result = 0;
+    if (BSGraphics_bShaderCache_uValue_str) {
+        char cachePath[0x104];
+        char sourcePath[0x104];
+        FormatTextBuffer(cachePath, 0x104, str_Data_ShaderCache_s_X_vsc, prefix, id);
+        FormatTextBuffer(sourcePath, 0x104, str_Data_Shaders_s, name);
+        void* file = CreateFileA(cachePath, 0x80000000, 0, 0, 3, 0x80, 0);
+        if (file != (void*)-1) {
+            void* source = CreateFileA(sourcePath, 0x80000000, 0, 0, 3, 0x80, 0);
+            if (source != (void*)-1) {
+                FileInformation cacheInfo;
+                FileInformation sourceInfo;
+                GetFileInformationByHandle(file, &cacheInfo);
+                GetFileInformationByHandle(source, &sourceInfo);
+                if (CompareFileTime(&sourceInfo.lastWriteTime, &cacheInfo.lastWriteTime) == 1) {
+                    CloseHandle(file);
+                    file = (void*)-1;
+                }
+                CloseHandle(source);
+            }
+            if (file != (void*)-1) {
+                uint32_t size = 0;
+                uint32_t read;
+                if (ReadFile(file, &size, 4, &read, 0) && read == 4) {
+                    result = BSGraphics_AllocateUCodeBuffer(size);
+                    if (ReadFile(file, result, size, &read, 0) && read == size) {
+                        BSGraphics_pDevice->CreateVertexShader(result->code, result->length, 0, &result->shader);
+                    } else {
+                        MemoryManager_Instance()->Deallocate(result, false);
+                        result = 0;
+                    }
+                }
+                CloseHandle(file);
+            }
+        }
+    }
+    return result;
+}
+}   // namespace ns_BSGraphics_CreateVertexShaderFromCache
+
+// @f4 0x141d19d20
+namespace ns_BSGraphics_CreateConstantTable_HullShader {
+// Binds a shader's constant buffers by name ("PerTechnique", "PerMaterial", "PerGeometry"):
+// stores each buffer's size in 16-byte registers and, for every used variable whose name
+// matches one of the shader's constant names, the variable's register offset.
+
+// Direct3D 11 reflection interfaces, only the slots used here (layout from the public API).
+struct D3D11_SHADER_DESC_PART
+{
+	uint32_t Version;
+	const char* Creator;
+	uint32_t Flags;
+	uint32_t ConstantBuffers; // 0x14
+};
+
+struct D3D11_SHADER_BUFFER_DESC
+{
+	const char* Name;
+	uint32_t Type;
+	uint32_t Variables; // 0x0C
+	uint32_t Size;      // 0x10
+	uint32_t uFlags;
+};
+
+struct D3D11_SHADER_VARIABLE_DESC
+{
+	const char* Name;
+	uint32_t StartOffset; // 0x08
+	uint32_t Size;
+	uint32_t uFlags;      // 0x10
+	void* DefaultValue;
+	uint32_t StartTexture;
+	uint32_t TextureSize;
+	uint32_t StartSampler;
+	uint32_t SamplerSize;
+};
+
+struct ID3D11ShaderReflectionVariable
+{
+	virtual long GetDesc(D3D11_SHADER_VARIABLE_DESC* desc) = 0;
+};
+
+struct ID3D11ShaderReflectionConstantBuffer
+{
+	virtual long GetDesc(D3D11_SHADER_BUFFER_DESC* desc) = 0;
+	virtual ID3D11ShaderReflectionVariable* GetVariableByIndex(uint32_t index) = 0;
+};
+
+struct ID3D11ShaderReflection
+{
+	virtual long QueryInterface(const void* iid, void** object) = 0;
+	virtual unsigned long AddRef() = 0;
+	virtual unsigned long Release() = 0;
+	virtual long GetDesc(void* desc) = 0;
+	virtual ID3D11ShaderReflectionConstantBuffer* GetConstantBufferByIndex(uint32_t index) = 0;
+};
+
+struct ConstantBufferInfo_BSGraphics_CreateConstantTable_HullShader
+{
+	uint64_t registerCount;
+	uint64_t unk08;
+	uint64_t unk10;
+};
+
+struct Shader_BSGraphics_CreateConstantTable_HullShader
+{
+	uint8_t pad00[0x18];
+	ConstantBufferInfo_BSGraphics_CreateConstantTable_HullShader buffers[3]; // 0x18
+	uint64_t unk60;
+	uint8_t constantOffsets[32];                 // 0x68
+};
+
+void BSGraphics_CreateConstantTable_HullShader(Shader_BSGraphics_CreateConstantTable_HullShader* shader, ID3D11ShaderReflection* reflection, const D3D11_SHADER_DESC_PART* desc, uint32_t constantCount, const char* (*GetConstantName)(uint32_t index))
+{
+	ID3D11ShaderReflectionConstantBuffer* buffers[3];
+	buffers[0] = 0;
+	buffers[1] = 0;
+	buffers[2] = 0;
+	for (uint32_t i = 0; i < desc->ConstantBuffers; ++i)
+	{
+		ID3D11ShaderReflectionConstantBuffer* buffer = reflection->GetConstantBufferByIndex(i);
+		D3D11_SHADER_BUFFER_DESC bufferDesc;
+		buffer->GetDesc(&bufferDesc);
+		if (!strncmp("PerTechnique", bufferDesc.Name, 10))
+			buffers[0] = buffer;
+		if (!strncmp("PerMaterial", bufferDesc.Name, 10))
+			buffers[1] = buffer;
+		if (!strncmp("PerGeometry", bufferDesc.Name, 10))
+			buffers[2] = buffer;
+	}
+
+	memset(shader->constantOffsets, 0xFF, sizeof(shader->constantOffsets));
+	for (uint32_t b = 0; b < 3; ++b)
+	{
+		ID3D11ShaderReflectionConstantBuffer* buffer = buffers[b];
+		if (buffer)
+		{
+			D3D11_SHADER_BUFFER_DESC bufferDesc;
+			buffer->GetDesc(&bufferDesc);
+			for (uint32_t v = 0; v < bufferDesc.Variables; ++v)
+			{
+				ID3D11ShaderReflectionVariable* variable = buffer->GetVariableByIndex(v);
+				D3D11_SHADER_VARIABLE_DESC variableDesc;
+				variable->GetDesc(&variableDesc);
+				uint32_t k;
+				for (k = 0; k < constantCount; ++k)
+				{
+					const char* variableName = variableDesc.Name;
+					const char* constantName = GetConstantName(k);
+					if (!strcmp(constantName, variableName))
+						break;
+				}
+				if (k < constantCount && (variableDesc.uFlags & 2))
+					shader->constantOffsets[k] = (uint8_t)(variableDesc.StartOffset >> 2);
+			}
+			shader->buffers[b].registerCount = (bufferDesc.Size + 15) >> 4;
+		}
+		else
+			shader->buffers[b].registerCount = 0;
+	}
+}
+}   // namespace ns_BSGraphics_CreateConstantTable_HullShader
+
+// @f4 0x141d19f60
+namespace ns_BSGraphics_CreateShaderCache_HullShader {
+typedef void* HANDLE;
+
+extern "C" __declspec(dllimport) HANDLE __stdcall CreateFileA(const char* fileName, unsigned long access,
+    unsigned long shareMode, void* security, unsigned long creation, unsigned long flags, HANDLE templateFile);
+extern "C" __declspec(dllimport) int __stdcall WriteFile(HANDLE file, const void* buffer, unsigned long bytesToWrite,
+    unsigned long* bytesWritten, void* overlapped);
+extern "C" __declspec(dllimport) int __stdcall CloseHandle(HANDLE object);
+
+int FormatTextBuffer(char* buffer, unsigned __int64 bufferSize, const char* format, ...);
+
+extern bool BSGraphics_bShaderCache_uValue_str;
+
+struct ShaderCacheBlob
+{
+    uint64_t unk00;
+    uint64_t unk08;
+    uint32_t dataSize;
+};
+
+void BSGraphics_CreateShaderCache_HullShader(const char* prefix, uint32_t id, ShaderCacheBlob* blob)
+{
+    if (!BSGraphics_bShaderCache_uValue_str)
+        return;
+
+    char path[0x104];
+    FormatTextBuffer(path, 0x104, "Data/ShaderCache/%s%X.hsc", prefix, id);
+    HANDLE file = CreateFileA(path, 0x40000000, 0, 0, 2, 0x80, 0);
+    if (file == (HANDLE)-1)
+        return;
+
+    unsigned long written;
+    unsigned long size = blob->dataSize + 0x88;
+    WriteFile(file, &size, 4, &written, 0);
+    WriteFile(file, blob, size, &written, 0);
+    CloseHandle(file);
+}
+}   // namespace ns_BSGraphics_CreateShaderCache_HullShader
+
+// @f4 0x141d1a050
+namespace ns_BSGraphics_CreateHullShaderFromCache {
+// src: strings "Data/ShaderCache/%s%X.hsc" and "Data/Shaders/%s": loads a compiled hull shader from the shader
+// cache unless the source file is newer, then creates the shader object on the render device.
+
+struct FileTime {
+    uint32_t low;
+    uint32_t high;
+};
+
+struct FileInformation {
+    uint32_t attributes;
+    FileTime creationTime;
+    FileTime lastAccessTime;
+    FileTime lastWriteTime;
+    uint32_t volumeSerialNumber;
+    uint32_t sizeHigh;
+    uint32_t sizeLow;
+    uint32_t links;
+    uint32_t indexHigh;
+    uint32_t indexLow;
+};
+
+extern "C" __declspec(dllimport) void* __stdcall CreateFileA(const char* name, uint32_t access, uint32_t share,
+    void* security, uint32_t disposition, uint32_t attributes, void* templateFile);
+extern "C" __declspec(dllimport) int __stdcall GetFileInformationByHandle(void* file, FileInformation* info);
+extern "C" __declspec(dllimport) long __stdcall CompareFileTime(const FileTime* a, const FileTime* b);
+extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* handle);
+extern "C" __declspec(dllimport) int __stdcall ReadFile(void* file, void* buffer, uint32_t size, uint32_t* read,
+    void* overlapped);
+
+int FormatTextBuffer(char* buffer, uint64_t size, const char* format, ...);
+
+MemoryManager* MemoryManager_Instance();
+
+struct RenderDevice {
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
+    virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual long CreateHullShader(const void* code, uint64_t length, void* linkage, void** shader);
+};
+extern RenderDevice* BSGraphics_pDevice;
+
+struct HullShader {
+    char pad00[8];
+    void* shader;
+    uint32_t length;
+    char pad14[0x74];
+    char code[1];
+};
+HullShader* BSGraphics_AllocateUCodeBuffer(uint32_t size);
+
+extern bool BSGraphics_bShaderCache_uValue_str;
+extern "C" const char str_Data_ShaderCache_s_X_hsc[];
+extern "C" const char str_Data_Shaders_s[];
+
+HullShader* BSGraphics_CreateHullShaderFromCache(const char* name, const char* prefix, uint32_t id)
+{
+    HullShader* result = 0;
+    if (BSGraphics_bShaderCache_uValue_str) {
+        char cachePath[0x104];
+        char sourcePath[0x104];
+        FormatTextBuffer(cachePath, 0x104, str_Data_ShaderCache_s_X_hsc, prefix, id);
+        FormatTextBuffer(sourcePath, 0x104, str_Data_Shaders_s, name);
+        void* file = CreateFileA(cachePath, 0x80000000, 0, 0, 3, 0x80, 0);
+        if (file != (void*)-1) {
+            void* source = CreateFileA(sourcePath, 0x80000000, 0, 0, 3, 0x80, 0);
+            if (source != (void*)-1) {
+                FileInformation cacheInfo;
+                FileInformation sourceInfo;
+                GetFileInformationByHandle(file, &cacheInfo);
+                GetFileInformationByHandle(source, &sourceInfo);
+                if (CompareFileTime(&sourceInfo.lastWriteTime, &cacheInfo.lastWriteTime) == 1) {
+                    CloseHandle(file);
+                    file = (void*)-1;
+                }
+                CloseHandle(source);
+            }
+            if (file != (void*)-1) {
+                uint32_t size = 0;
+                uint32_t read;
+                if (ReadFile(file, &size, 4, &read, 0) && read == 4) {
+                    result = BSGraphics_AllocateUCodeBuffer(size);
+                    if (ReadFile(file, result, size, &read, 0) && read == size) {
+                        BSGraphics_pDevice->CreateHullShader(result->code, result->length, 0, &result->shader);
+                    } else {
+                        MemoryManager_Instance()->Deallocate(result, false);
+                        result = 0;
+                    }
+                }
+                CloseHandle(file);
+            }
+        }
+    }
+    return result;
+}
+}   // namespace ns_BSGraphics_CreateHullShaderFromCache
+
+// @f4 0x141d1a280
+namespace ns_BSGraphics_CreateConstantTable_DomainShader {
+// Binds a shader's constant buffers by name ("PerTechnique", "PerMaterial", "PerGeometry"):
+// stores each buffer's size in 16-byte registers and, for every used variable whose name
+// matches one of the shader's constant names, the variable's register offset.
+
+// Direct3D 11 reflection interfaces, only the slots used here (layout from the public API).
+struct D3D11_SHADER_DESC_PART
+{
+	uint32_t Version;
+	const char* Creator;
+	uint32_t Flags;
+	uint32_t ConstantBuffers; // 0x14
+};
+
+struct D3D11_SHADER_BUFFER_DESC
+{
+	const char* Name;
+	uint32_t Type;
+	uint32_t Variables; // 0x0C
+	uint32_t Size;      // 0x10
+	uint32_t uFlags;
+};
+
+struct D3D11_SHADER_VARIABLE_DESC
+{
+	const char* Name;
+	uint32_t StartOffset; // 0x08
+	uint32_t Size;
+	uint32_t uFlags;      // 0x10
+	void* DefaultValue;
+	uint32_t StartTexture;
+	uint32_t TextureSize;
+	uint32_t StartSampler;
+	uint32_t SamplerSize;
+};
+
+struct ID3D11ShaderReflectionVariable
+{
+	virtual long GetDesc(D3D11_SHADER_VARIABLE_DESC* desc) = 0;
+};
+
+struct ID3D11ShaderReflectionConstantBuffer
+{
+	virtual long GetDesc(D3D11_SHADER_BUFFER_DESC* desc) = 0;
+	virtual ID3D11ShaderReflectionVariable* GetVariableByIndex(uint32_t index) = 0;
+};
+
+struct ID3D11ShaderReflection
+{
+	virtual long QueryInterface(const void* iid, void** object) = 0;
+	virtual unsigned long AddRef() = 0;
+	virtual unsigned long Release() = 0;
+	virtual long GetDesc(void* desc) = 0;
+	virtual ID3D11ShaderReflectionConstantBuffer* GetConstantBufferByIndex(uint32_t index) = 0;
+};
+
+struct ConstantBufferInfo_BSGraphics_CreateConstantTable_DomainShader
+{
+	uint64_t registerCount;
+	uint64_t unk08;
+	uint64_t unk10;
+};
+
+struct Shader_BSGraphics_CreateConstantTable_DomainShader
+{
+	uint8_t pad00[0x18];
+	ConstantBufferInfo_BSGraphics_CreateConstantTable_DomainShader buffers[3]; // 0x18
+	uint64_t unk60;
+	uint8_t constantOffsets[32];                 // 0x68
+};
+
+void BSGraphics_CreateConstantTable_DomainShader(Shader_BSGraphics_CreateConstantTable_DomainShader* shader, ID3D11ShaderReflection* reflection, const D3D11_SHADER_DESC_PART* desc, uint32_t constantCount, const char* (*GetConstantName)(uint32_t index))
+{
+	ID3D11ShaderReflectionConstantBuffer* buffers[3];
+	buffers[0] = 0;
+	buffers[1] = 0;
+	buffers[2] = 0;
+	for (uint32_t i = 0; i < desc->ConstantBuffers; ++i)
+	{
+		ID3D11ShaderReflectionConstantBuffer* buffer = reflection->GetConstantBufferByIndex(i);
+		D3D11_SHADER_BUFFER_DESC bufferDesc;
+		buffer->GetDesc(&bufferDesc);
+		if (!strncmp("PerTechnique", bufferDesc.Name, 10))
+			buffers[0] = buffer;
+		if (!strncmp("PerMaterial", bufferDesc.Name, 10))
+			buffers[1] = buffer;
+		if (!strncmp("PerGeometry", bufferDesc.Name, 10))
+			buffers[2] = buffer;
+	}
+
+	memset(shader->constantOffsets, 0xFF, sizeof(shader->constantOffsets));
+	for (uint32_t b = 0; b < 3; ++b)
+	{
+		ID3D11ShaderReflectionConstantBuffer* buffer = buffers[b];
+		if (buffer)
+		{
+			D3D11_SHADER_BUFFER_DESC bufferDesc;
+			buffer->GetDesc(&bufferDesc);
+			for (uint32_t v = 0; v < bufferDesc.Variables; ++v)
+			{
+				ID3D11ShaderReflectionVariable* variable = buffer->GetVariableByIndex(v);
+				D3D11_SHADER_VARIABLE_DESC variableDesc;
+				variable->GetDesc(&variableDesc);
+				uint32_t k;
+				for (k = 0; k < constantCount; ++k)
+				{
+					const char* variableName = variableDesc.Name;
+					const char* constantName = GetConstantName(k);
+					if (!strcmp(constantName, variableName))
+						break;
+				}
+				if (k < constantCount && (variableDesc.uFlags & 2))
+					shader->constantOffsets[k] = (uint8_t)(variableDesc.StartOffset >> 2);
+			}
+			shader->buffers[b].registerCount = (bufferDesc.Size + 15) >> 4;
+		}
+		else
+			shader->buffers[b].registerCount = 0;
+	}
+}
+}   // namespace ns_BSGraphics_CreateConstantTable_DomainShader
+
+// @f4 0x141d1a4c0
+namespace ns_BSGraphics_CreateShaderCache_DomainShader {
+// src: PC_PDB_2019 0x141d1a4c0
+
+extern bool BSGraphics_bShaderCache_uValue_str;
+
+int FormatTextBuffer(char* apBuffer, unsigned __int64 auiBufferSize, const char* apFormat, ...);
+
+namespace BSGraphics
+{
+    struct ConstantGroup
+    {
+        char pad[0x48];
+    };
+
+    class DomainShader
+    {
+    public:
+        unsigned int uiID;                  // +0x00
+        void* pShader;                      // +0x08
+        unsigned int uiByteCodeSize;        // +0x10
+        ConstantGroup ConstantBuffers;      // +0x18
+        unsigned __int64 uiShaderDesc;      // +0x60
+        unsigned char ConstantTable[32];    // +0x68
+    };
+
+    void CreateShaderCache(const char* apFilename, unsigned int auiID, DomainShader* apShader);
+}
+
+void BSGraphics::CreateShaderCache(const char* apFilename, unsigned int auiID, DomainShader* apShader)
+{
+    if (BSGraphics_bShaderCache_uValue_str)
+    {
+        char pcachefilename[MAX_PATH];
+        FormatTextBuffer(pcachefilename, MAX_PATH, "Data/ShaderCache/%s%X.dsc", apFilename, auiID);
+        HANDLE hFile = CreateFileA(pcachefilename, GENERIC_WRITE, 0, 0, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, 0);
+        if (hFile != INVALID_HANDLE_VALUE)
+        {
+            DWORD uibytesWritten;
+            unsigned int uisize = apShader->uiByteCodeSize + sizeof(DomainShader);
+            WriteFile(hFile, &uisize, sizeof(uisize), &uibytesWritten, 0);
+            WriteFile(hFile, apShader, uisize, &uibytesWritten, 0);
+            CloseHandle(hFile);
+        }
+    }
+}
+}   // namespace ns_BSGraphics_CreateShaderCache_DomainShader
+
+// @f4 0x141d1a5b0
+namespace ns_BSGraphics_CreateDomainShaderFromCache {
+// src: strings "Data/ShaderCache/%s%X.dsc" and "Data/Shaders/%s": loads a compiled domain shader from the shader
+// cache unless the source file is newer, then creates the shader object on the render device.
+
+struct FileTime {
+    uint32_t low;
+    uint32_t high;
+};
+
+struct FileInformation {
+    uint32_t attributes;
+    FileTime creationTime;
+    FileTime lastAccessTime;
+    FileTime lastWriteTime;
+    uint32_t volumeSerialNumber;
+    uint32_t sizeHigh;
+    uint32_t sizeLow;
+    uint32_t links;
+    uint32_t indexHigh;
+    uint32_t indexLow;
+};
+
+extern "C" __declspec(dllimport) void* __stdcall CreateFileA(const char* name, uint32_t access, uint32_t share,
+    void* security, uint32_t disposition, uint32_t attributes, void* templateFile);
+extern "C" __declspec(dllimport) int __stdcall GetFileInformationByHandle(void* file, FileInformation* info);
+extern "C" __declspec(dllimport) long __stdcall CompareFileTime(const FileTime* a, const FileTime* b);
+extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* handle);
+extern "C" __declspec(dllimport) int __stdcall ReadFile(void* file, void* buffer, uint32_t size, uint32_t* read,
+    void* overlapped);
+
+int FormatTextBuffer(char* buffer, uint64_t size, const char* format, ...);
+
+MemoryManager* MemoryManager_Instance();
+
+struct RenderDevice {
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
+    virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16();
+    virtual long CreateDomainShader(const void* code, uint64_t length, void* linkage, void** shader);
+};
+extern RenderDevice* BSGraphics_pDevice;
+
+struct DomainShader {
+    char pad00[8];
+    void* shader;
+    uint32_t length;
+    char pad14[0x74];
+    char code[1];
+};
+DomainShader* BSGraphics_AllocateUCodeBuffer(uint32_t size);
+
+extern bool BSGraphics_bShaderCache_uValue_str;
+extern "C" const char str_Data_ShaderCache_s_X_dsc[];
+extern "C" const char str_Data_Shaders_s[];
+
+DomainShader* BSGraphics_CreateDomainShaderFromCache(const char* name, const char* prefix, uint32_t id)
+{
+    DomainShader* result = 0;
+    if (BSGraphics_bShaderCache_uValue_str) {
+        char cachePath[0x104];
+        char sourcePath[0x104];
+        FormatTextBuffer(cachePath, 0x104, str_Data_ShaderCache_s_X_dsc, prefix, id);
+        FormatTextBuffer(sourcePath, 0x104, str_Data_Shaders_s, name);
+        void* file = CreateFileA(cachePath, 0x80000000, 0, 0, 3, 0x80, 0);
+        if (file != (void*)-1) {
+            void* source = CreateFileA(sourcePath, 0x80000000, 0, 0, 3, 0x80, 0);
+            if (source != (void*)-1) {
+                FileInformation cacheInfo;
+                FileInformation sourceInfo;
+                GetFileInformationByHandle(file, &cacheInfo);
+                GetFileInformationByHandle(source, &sourceInfo);
+                if (CompareFileTime(&sourceInfo.lastWriteTime, &cacheInfo.lastWriteTime) == 1) {
+                    CloseHandle(file);
+                    file = (void*)-1;
+                }
+                CloseHandle(source);
+            }
+            if (file != (void*)-1) {
+                uint32_t size = 0;
+                uint32_t read;
+                if (ReadFile(file, &size, 4, &read, 0) && read == 4) {
+                    result = BSGraphics_AllocateUCodeBuffer(size);
+                    if (ReadFile(file, result, size, &read, 0) && read == size) {
+                        BSGraphics_pDevice->CreateDomainShader(result->code, result->length, 0, &result->shader);
+                    } else {
+                        MemoryManager_Instance()->Deallocate(result, false);
+                        result = 0;
+                    }
+                }
+                CloseHandle(file);
+            }
+        }
+    }
+    return result;
+}
+}   // namespace ns_BSGraphics_CreateDomainShaderFromCache
+
+// @f4 0x141d1a7d0
+namespace ns_BSGraphics_CreateConstantTable_ComputeShader {
+// Binds a shader's constant buffers by name ("PerTechnique", "PerMaterial", "PerGeometry"):
+// stores each buffer's size in 16-byte registers and, for every used variable whose name
+// matches one of the shader's constant names, the variable's register offset.
+
+// Direct3D 11 reflection interfaces, only the slots used here (layout from the public API).
+struct D3D11_SHADER_DESC_PART
+{
+	uint32_t Version;
+	const char* Creator;
+	uint32_t Flags;
+	uint32_t ConstantBuffers; // 0x14
+};
+
+struct D3D11_SHADER_BUFFER_DESC
+{
+	const char* Name;
+	uint32_t Type;
+	uint32_t Variables; // 0x0C
+	uint32_t Size;      // 0x10
+	uint32_t uFlags;
+};
+
+struct D3D11_SHADER_VARIABLE_DESC
+{
+	const char* Name;
+	uint32_t StartOffset; // 0x08
+	uint32_t Size;
+	uint32_t uFlags;      // 0x10
+	void* DefaultValue;
+	uint32_t StartTexture;
+	uint32_t TextureSize;
+	uint32_t StartSampler;
+	uint32_t SamplerSize;
+};
+
+struct ID3D11ShaderReflectionVariable
+{
+	virtual long GetDesc(D3D11_SHADER_VARIABLE_DESC* desc) = 0;
+};
+
+struct ID3D11ShaderReflectionConstantBuffer
+{
+	virtual long GetDesc(D3D11_SHADER_BUFFER_DESC* desc) = 0;
+	virtual ID3D11ShaderReflectionVariable* GetVariableByIndex(uint32_t index) = 0;
+};
+
+struct ID3D11ShaderReflection
+{
+	virtual long QueryInterface(const void* iid, void** object) = 0;
+	virtual unsigned long AddRef() = 0;
+	virtual unsigned long Release() = 0;
+	virtual long GetDesc(void* desc) = 0;
+	virtual ID3D11ShaderReflectionConstantBuffer* GetConstantBufferByIndex(uint32_t index) = 0;
+};
+
+struct ConstantBufferInfo_BSGraphics_CreateConstantTable_ComputeShader
+{
+	uint64_t registerCount;
+	uint64_t unk08;
+	uint64_t unk10;
+};
+
+struct Shader_BSGraphics_CreateConstantTable_ComputeShader
+{
+	uint8_t pad00[0x18];
+	ConstantBufferInfo_BSGraphics_CreateConstantTable_ComputeShader buffers[3]; // 0x18
+	uint64_t unk60;
+	uint8_t constantOffsets[32];                 // 0x68
+};
+
+void BSGraphics_CreateConstantTable_ComputeShader(Shader_BSGraphics_CreateConstantTable_ComputeShader* shader, ID3D11ShaderReflection* reflection, const D3D11_SHADER_DESC_PART* desc, uint32_t constantCount, const char* (*GetConstantName)(uint32_t index))
+{
+	ID3D11ShaderReflectionConstantBuffer* buffers[3];
+	buffers[0] = 0;
+	buffers[1] = 0;
+	buffers[2] = 0;
+	for (uint32_t i = 0; i < desc->ConstantBuffers; ++i)
+	{
+		ID3D11ShaderReflectionConstantBuffer* buffer = reflection->GetConstantBufferByIndex(i);
+		D3D11_SHADER_BUFFER_DESC bufferDesc;
+		buffer->GetDesc(&bufferDesc);
+		if (!strncmp("PerTechnique", bufferDesc.Name, 10))
+			buffers[0] = buffer;
+		if (!strncmp("PerMaterial", bufferDesc.Name, 10))
+			buffers[1] = buffer;
+		if (!strncmp("PerGeometry", bufferDesc.Name, 10))
+			buffers[2] = buffer;
+	}
+
+	memset(shader->constantOffsets, 0xFF, sizeof(shader->constantOffsets));
+	for (uint32_t b = 0; b < 3; ++b)
+	{
+		ID3D11ShaderReflectionConstantBuffer* buffer = buffers[b];
+		if (buffer)
+		{
+			D3D11_SHADER_BUFFER_DESC bufferDesc;
+			buffer->GetDesc(&bufferDesc);
+			for (uint32_t v = 0; v < bufferDesc.Variables; ++v)
+			{
+				ID3D11ShaderReflectionVariable* variable = buffer->GetVariableByIndex(v);
+				D3D11_SHADER_VARIABLE_DESC variableDesc;
+				variable->GetDesc(&variableDesc);
+				uint32_t k;
+				for (k = 0; k < constantCount; ++k)
+				{
+					const char* variableName = variableDesc.Name;
+					const char* constantName = GetConstantName(k);
+					if (!strcmp(constantName, variableName))
+						break;
+				}
+				if (k < constantCount && (variableDesc.uFlags & 2))
+					shader->constantOffsets[k] = (uint8_t)(variableDesc.StartOffset >> 2);
+			}
+			shader->buffers[b].registerCount = (bufferDesc.Size + 15) >> 4;
+		}
+		else
+			shader->buffers[b].registerCount = 0;
+	}
+}
+}   // namespace ns_BSGraphics_CreateConstantTable_ComputeShader
+
+// @f4 0x141d1aa10
+namespace ns_BSGraphics_CreateShaderCache_ComputeShader {
+extern "C" __declspec(dllimport) void* __stdcall CreateFileA(const char* name, uint32_t access, uint32_t share, void* security, uint32_t disposition, uint32_t attributes, void* templateFile);
+extern "C" __declspec(dllimport) int __stdcall WriteFile(void* file, const void* buffer, uint32_t size, uint32_t* written, void* overlapped);
+extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* handle);
+
+int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
+
+extern char BSGraphics_bShaderCache_uValue_str;
+
+struct ShaderData
+{
+    char pad00[0x10];
+    uint32_t size;      // 0x10
+};
+
+void BSGraphics_CreateShaderCache_ComputeShader(const char* name, uint32_t id, ShaderData* data)
+{
+    if (BSGraphics_bShaderCache_uValue_str)
+    {
+        char path[0x104];
+        uint32_t written;
+        FormatTextBuffer(path, 0x104, "Data/ShaderCache/%s%X.csc", name, id);
+        void* file = CreateFileA(path, 0x40000000, 0, 0, 2, 0x80, 0);
+        if (file != (void*)-1)
+        {
+            uint32_t total = data->size + 0x88;
+            WriteFile(file, &total, 4, &written, 0);
+            WriteFile(file, data, total, &written, 0);
+            CloseHandle(file);
+        }
+    }
+}
+}   // namespace ns_BSGraphics_CreateShaderCache_ComputeShader
+
+// @f4 0x141d1ab10
+namespace ns_BSGraphics_CreateComputeShaderFromCache {
+// src: strings "Data/ShaderCache/%s%X.csc" and "Data/Shaders/%s": loads a compiled compute shader from the shader
+// cache unless the source file is newer, then creates the shader object on the render device.
+
+struct FileTime {
+    uint32_t low;
+    uint32_t high;
+};
+
+struct FileInformation {
+    uint32_t attributes;
+    FileTime creationTime;
+    FileTime lastAccessTime;
+    FileTime lastWriteTime;
+    uint32_t volumeSerialNumber;
+    uint32_t sizeHigh;
+    uint32_t sizeLow;
+    uint32_t links;
+    uint32_t indexHigh;
+    uint32_t indexLow;
+};
+
+extern "C" __declspec(dllimport) void* __stdcall CreateFileA(const char* name, uint32_t access, uint32_t share,
+    void* security, uint32_t disposition, uint32_t attributes, void* templateFile);
+extern "C" __declspec(dllimport) int __stdcall GetFileInformationByHandle(void* file, FileInformation* info);
+extern "C" __declspec(dllimport) long __stdcall CompareFileTime(const FileTime* a, const FileTime* b);
+extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* handle);
+extern "C" __declspec(dllimport) int __stdcall ReadFile(void* file, void* buffer, uint32_t size, uint32_t* read,
+    void* overlapped);
+
+int FormatTextBuffer(char* buffer, uint64_t size, const char* format, ...);
+
+MemoryManager* MemoryManager_Instance();
+
+struct RenderDevice {
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
+    virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
+    virtual long CreateComputeShader(const void* code, uint64_t length, void* linkage, void** shader);
+};
+extern RenderDevice* BSGraphics_pDevice;
+
+struct ComputeShader {
+    char pad00[8];
+    void* shader;
+    uint32_t length;
+    char pad14[0x74];
+    char code[1];
+};
+ComputeShader* BSGraphics_AllocateUCodeBuffer(uint32_t size);
+
+extern bool BSGraphics_bShaderCache_uValue_str;
+extern "C" const char str_Data_ShaderCache_s_X_csc[];
+extern "C" const char str_Data_Shaders_s[];
+
+ComputeShader* BSGraphics_CreateComputeShaderFromCache(const char* name, const char* prefix, uint32_t id)
+{
+    ComputeShader* result = 0;
+    if (BSGraphics_bShaderCache_uValue_str) {
+        char cachePath[0x104];
+        char sourcePath[0x104];
+        FormatTextBuffer(cachePath, 0x104, str_Data_ShaderCache_s_X_csc, prefix, id);
+        FormatTextBuffer(sourcePath, 0x104, str_Data_Shaders_s, name);
+        void* file = CreateFileA(cachePath, 0x80000000, 0, 0, 3, 0x80, 0);
+        if (file != (void*)-1) {
+            void* source = CreateFileA(sourcePath, 0x80000000, 0, 0, 3, 0x80, 0);
+            if (source != (void*)-1) {
+                FileInformation cacheInfo;
+                FileInformation sourceInfo;
+                GetFileInformationByHandle(file, &cacheInfo);
+                GetFileInformationByHandle(source, &sourceInfo);
+                if (CompareFileTime(&sourceInfo.lastWriteTime, &cacheInfo.lastWriteTime) == 1) {
+                    CloseHandle(file);
+                    file = (void*)-1;
+                }
+                CloseHandle(source);
+            }
+            if (file != (void*)-1) {
+                uint32_t size = 0;
+                uint32_t read;
+                if (ReadFile(file, &size, 4, &read, 0) && read == 4) {
+                    result = BSGraphics_AllocateUCodeBuffer(size);
+                    if (ReadFile(file, result, size, &read, 0) && read == size) {
+                        BSGraphics_pDevice->CreateComputeShader(result->code, result->length, 0, &result->shader);
+                    } else {
+                        MemoryManager_Instance()->Deallocate(result, false);
+                        result = 0;
+                    }
+                }
+                CloseHandle(file);
+            }
+        }
+    }
+    return result;
+}
+}   // namespace ns_BSGraphics_CreateComputeShaderFromCache
+
+// @f4 0x141d1ad40
+namespace ns_BSGraphics_CreateConstantTable_PixelShader {
+struct D3D11_SHADER_DESC {
+    unsigned Version;
+    const char* Creator;
+    unsigned Flags, ConstantBuffers;
+};
+struct D3D11_SHADER_BUFFER_DESC {
+    const char* Name;
+    unsigned Type, Variables, Size, uFlags;
+};
+struct D3D11_SHADER_VARIABLE_DESC {
+    const char* Name;
+    unsigned StartOffset, Size, uFlags;
+    void* DefaultValue;
+    unsigned StartTexture, TextureSize, StartSampler, SamplerSize;
+};
+enum { D3D_SVF_USED = 2 };
+struct ID3D11ShaderReflectionVariable {
+    virtual long GetDesc(D3D11_SHADER_VARIABLE_DESC*) = 0;
+};
+struct ID3D11ShaderReflectionConstantBuffer {
+    virtual long GetDesc(D3D11_SHADER_BUFFER_DESC*) = 0;
+    virtual ID3D11ShaderReflectionVariable* GetVariableByIndex(unsigned) = 0;
+};
+struct ID3D11ShaderReflection {
+    virtual long QueryInterface(const void*, void**) = 0;
+    virtual unsigned long AddRef() = 0;
+    virtual unsigned long Release() = 0;
+    virtual long GetDesc(D3D11_SHADER_DESC*) = 0;
+    virtual ID3D11ShaderReflectionConstantBuffer* GetConstantBufferByIndex(unsigned) = 0;
+};
+
+struct ShaderConstantGroup {
+    size_t registerCount;
+    void* buffer;
+    void* data;
+};
+
+struct ShaderProgram {
+    void* shader;
+    void* bytecode;
+    ShaderConstantGroup groups[3];
+    unsigned char offsets[32];
+};
+
+typedef const char* (*ConstantName)(unsigned);
+
+void BSGraphics_CreateConstantTable_PixelShader(ShaderProgram* shader, ID3D11ShaderReflection* reflection,
+                   const D3D11_SHADER_DESC& description, unsigned names, ConstantName nameAt)
+{
+    ID3D11ShaderReflectionConstantBuffer* buffers[3] = {0, 0, 0};
+    for (unsigned i = 0; i < description.ConstantBuffers; ++i) {
+        ID3D11ShaderReflectionConstantBuffer* buffer = reflection->GetConstantBufferByIndex(i);
+        D3D11_SHADER_BUFFER_DESC desc;
+        buffer->GetDesc(&desc);
+        if (strncmp("PerTechnique", desc.Name, 10) == 0) buffers[0] = buffer;
+        if (strncmp("PerMaterial", desc.Name, 10) == 0) buffers[1] = buffer;
+        if (strncmp("PerGeometry", desc.Name, 10) == 0) buffers[2] = buffer;
+    }
+    memset(shader->offsets, 0xff, sizeof(shader->offsets));
+    for (unsigned group = 0; group < 3; ++group) {
+        ID3D11ShaderReflectionConstantBuffer* buffer = buffers[group];
+        if (buffer) {
+            D3D11_SHADER_BUFFER_DESC desc;
+            buffer->GetDesc(&desc);
+            for (unsigned j = 0; j < desc.Variables; ++j) {
+                D3D11_SHADER_VARIABLE_DESC variable;
+                buffer->GetVariableByIndex(j)->GetDesc(&variable);
+                unsigned matches = 0;
+                for (unsigned k = 0; k < names; ++k) {
+                    const char* variableName = variable.Name;
+                    const size_t length = strlen(variableName);
+                    const char* name = nameAt(k);
+                    if (strncmp(name, variableName, length) == 0 &&
+                        (variable.uFlags & D3D_SVF_USED)) {
+                        shader->offsets[k] = static_cast<unsigned char>((variable.StartOffset / 4) + 4 * matches);
+                        ++matches;
+                    }
+                }
+            }
+            shader->groups[group].registerCount = (desc.Size + 15) / 16;
+        } else {
+            shader->groups[group].registerCount = 0;
+        }
+    }
+}
+}   // namespace ns_BSGraphics_CreateConstantTable_PixelShader
+
+// @f4 0x141d1afc0
+namespace ns_BSGraphics_CreateShaderCache_PixelShader {
+struct Object;
+
+struct Object
+{
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void* vf3();
+    virtual int vf4();
+};
+
+extern unsigned char BSGraphics_bShaderCache_uValue_str;
+extern "C" __declspec(dllimport) void* __stdcall CloseHandle(void*);
+extern "C" __declspec(dllimport) void* __stdcall CreateFileA(void*, int, int, int, int, int, __int64);
+void* BSsprintf_char_uint64(void*, int, const char*, void*, int);
+extern "C" __declspec(dllimport) void* __stdcall WriteFile(void*, void*, int, void*, __int64);
+
+void BSGraphics_CreateShaderCache_PixelShader(void* apArg1, int apArg2, void* apArg3, Object* apArg4)
+{
+    unsigned char tmp[272];
+    unsigned char tmp2[6];
+    int tmp3;
+    if (BSGraphics_bShaderCache_uValue_str != 0)
+    {
+        BSsprintf_char_uint64(tmp, 0x104, "Data/ShaderCache/%s%X.psc", apArg1, apArg2);
+        void* result2 = CreateFileA(tmp, 0x40000000, 0, 0, 2, 0x80, 0);
+        if ((unsigned __int64)result2 != -1)
+        {
+            WriteFile(result2, apArg3, 0 + 0x78, tmp2, 0);
+            int result4 = apArg4->vf4();
+            tmp3 = result4;
+            WriteFile(result2, &tmp3, 0 + 4, tmp2, 0);
+            void* result6 = apArg4->vf3();
+            WriteFile(result2, result6, tmp3, tmp2, 0);
+            CloseHandle(result2);
+        }
+    }
+}
+}   // namespace ns_BSGraphics_CreateShaderCache_PixelShader
+
+// @f4 0x141d1b0e0
+namespace ns_BSGraphics_CreatePixelShader {
+struct PixelShader
+{
+    char data[0x78];
+};
+
+extern PixelShader Cache_BSGraphicsRenderer[];
+extern unsigned int uiCurrent;
+extern int MemoryManager_Instance_uiinitFence;
+extern char MemoryManager_Instance_cbuffer[];
+
+extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
+extern "C" void* MemoryManager_Allocate(void* mgr, unsigned __int64 size, unsigned int align, bool zero);
+
+// src: PC_PDB_2019 0x141d1b0e0
+extern "C" PixelShader* BSGraphics_CreatePixelShader()
+{
+    if (uiCurrent < 0x800)
+        return &Cache_BSGraphicsRenderer[uiCurrent++];
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    void* p = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x78, 0, false);
+    uiCurrent++;
+    return (PixelShader*)p;
+}
+}   // namespace ns_BSGraphics_CreatePixelShader
+
+// @f4 0x141d1b3f0
+namespace ns_BSGraphics_CreateTriShapeDataAccess {
+struct CRITICAL_SECTION;
+extern "C" __declspec(dllimport) void __stdcall
+EnterCriticalSection(CRITICAL_SECTION *);
+extern "C" __declspec(dllimport) void __stdcall
+LeaveCriticalSection(CRITICAL_SECTION *);
+extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
+struct ID3D11Buffer;
+struct ID3D11Query;
+struct D3D11_QUERY_DESC {
+  unsigned Query, MiscFlags;
+};
+enum {
+  D3D11_QUERY_EVENT = 0,
+  D3D11_USAGE_STAGING = 3,
+  D3D11_CPU_ACCESS_READ = 0x20000
+};
+struct D3D11_BUFFER_DESC {
+  unsigned ByteWidth, Usage, BindFlags, CPUAccessFlags, MiscFlags,
+      StructureByteStride;
+};
+struct D3D11_BOX {
+  unsigned left, top, front, right, bottom, back;
+};
+struct ID3D11Device;
+struct ID3D11DeviceContext;
+struct DeviceMethods {
+  void *unknown[3];
+  long (*CreateBuffer)(ID3D11Device *, const D3D11_BUFFER_DESC *, const void *,
+                       ID3D11Buffer **);
+  void *resourcesAndShaders[20];
+  long (*CreateQuery)(ID3D11Device *, const D3D11_QUERY_DESC *, ID3D11Query **);
+};
+struct ID3D11Device {
+  const DeviceMethods *methods;
+};
+struct ContextMethods {
+  void *beforeEnd[28];
+  void (*End)(ID3D11DeviceContext *, ID3D11Query *);
+  void *beforeCopy[17];
+  void (*CopySubresourceRegion)(ID3D11DeviceContext *, ID3D11Buffer *, unsigned,
+                                unsigned, unsigned, unsigned, ID3D11Buffer *,
+                                unsigned, const D3D11_BOX *);
+};
+struct ID3D11DeviceContext {
+  const ContextMethods *methods;
+};
+
+namespace BSGraphics {
+class Buffer {
+public:
+  ID3D11Buffer *pBuffer;
+  void *pData;
+  char resourceState[0x20];
+  unsigned uiSize;
+  char allocationState[0x14];
+  unsigned uiDataOffset;
+  bool bPendingCopy;
+};
+class TriShapeDataAccess {
+public:
+  ID3D11Query *pQuery;
+  ID3D11Buffer *pStagingBuffer;
+  Buffer *pVertexBuffer;
+  Buffer *pIndexBuffer;
+  unsigned uiVertexSize;
+  void *pVertexData;
+  void *pIndexData;
+};
+class Renderer {
+public:
+  bool GetTriShapeDataIsReady(TriShapeDataAccess *);
+};
+void WaitBufferUntilReady(const Buffer *, ID3D11DeviceContext *);
+} // namespace BSGraphics
+class TriShapeAccessPool;
+class QueryQueue;
+extern TriShapeAccessPool *BSGraphics_TriShapeDataAccessCache_pAlloc;
+extern QueryQueue EventQueryPool;
+extern CRITICAL_SECTION BSGraphics_gRenderer_Data_RendererLock_CriticalSection_DebugInfo;
+extern ID3D11Device *BSGraphics_pDevice;
+extern ID3D11DeviceContext *BSGraphics_pImmediateContext;
+extern __declspec(thread) ID3D11DeviceContext *BSGraphics_pContext;
+extern BSGraphics::Renderer BSGraphics_gRenderer;
+extern void *BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_56_BSGraphics(TriShapeAccessPool *);
+extern ID3D11Query *BSTLocklessQueue_PtrMultiProdCons_ID3D11Query_256_0_Next(QueryQueue *);
+
+namespace BSGraphics {
+// src: PC_PDB_2019 0x141d1b3f0
+TriShapeDataAccess *CreateTriShapeDataAccess(Buffer *apVB, Buffer *apIB,
+                                             bool abWait) {
+  TriShapeDataAccess *access =
+      static_cast<TriShapeDataAccess *>(BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_56_BSGraphics(BSGraphics_TriShapeDataAccessCache_pAlloc));
+  access->pVertexBuffer = apVB;
+  access->pIndexBuffer = apIB;
+  bool ready = !apIB->bPendingCopy && (apVB ? !apVB->bPendingCopy : 1);
+  if (apIB->pData && ready) {
+    access->pStagingBuffer = 0;
+    access->pVertexData = apVB ? apVB->pData : 0;
+    access->pIndexData = apIB->pData;
+    access->pQuery = 0;
+    access->uiVertexSize = 0;
+  } else {
+    EnterCriticalSection(&BSGraphics_gRenderer_Data_RendererLock_CriticalSection_DebugInfo);
+    access->pVertexData = 0;
+    access->pIndexData = 0;
+    access->uiVertexSize = apVB ? apVB->uiSize : 0;
+    ID3D11Query *query = BSTLocklessQueue_PtrMultiProdCons_ID3D11Query_256_0_Next(&EventQueryPool);
+    if (!query) {
+      D3D11_QUERY_DESC queryDesc = {D3D11_QUERY_EVENT, 0};
+      BSGraphics_pDevice->methods->CreateQuery(BSGraphics_pDevice, &queryDesc, &query);
+    }
+    access->pQuery = query;
+    WaitBufferUntilReady(apVB, BSGraphics_pImmediateContext);
+    WaitBufferUntilReady(apIB, BSGraphics_pImmediateContext);
+    D3D11_BUFFER_DESC bufferdesc = {access->uiVertexSize + apIB->uiSize,
+                                    D3D11_USAGE_STAGING,
+                                    0,
+                                    D3D11_CPU_ACCESS_READ,
+                                    0,
+                                    0};
+    BSGraphics_pDevice->methods->CreateBuffer(BSGraphics_pDevice, &bufferdesc, 0,
+                                         &access->pStagingBuffer);
+    D3D11_BOX box;
+    box.top = box.front = 0;
+    box.bottom = 1;
+    box.back = 1;
+    if (apVB) {
+      box.left = apVB->uiDataOffset;
+      box.right = box.left + apVB->uiSize;
+      BSGraphics_pContext->methods->CopySubresourceRegion(
+          BSGraphics_pContext, access->pStagingBuffer, 0, 0, 0, 0, apVB->pBuffer, 0,
+          &box);
+    }
+    box.left = apIB->uiDataOffset;
+    box.right = box.left + apIB->uiSize;
+    BSGraphics_pImmediateContext->methods->CopySubresourceRegion(
+        BSGraphics_pImmediateContext, access->pStagingBuffer, 0, access->uiVertexSize, 0, 0,
+        apIB->pBuffer, 0, &box);
+    BSGraphics_pImmediateContext->methods->End(BSGraphics_pImmediateContext, access->pQuery);
+    while (abWait) {
+      if (BSGraphics_gRenderer.GetTriShapeDataIsReady(access))
+        break;
+      Sleep(1);
+    }
+    LeaveCriticalSection(&BSGraphics_gRenderer_Data_RendererLock_CriticalSection_DebugInfo);
+  }
+  return access;
+}
+} // namespace BSGraphics
+}   // namespace ns_BSGraphics_CreateTriShapeDataAccess
+
+// @f4 0x141d1b730
+namespace ns_BSGraphics_RenderZPrePass {
+typedef unsigned long long VertexDescriptor;
+struct DeviceContext;
+struct InputLayout;
+struct RasterState;
+struct GpuBuffer;
+struct MappedResource {
+  __m128 *data;
+  unsigned rowPitch, depthPitch;
+};
+struct ContextMethods {
+  void *beforeDraw[12];
+  void (*drawIndexed)(DeviceContext *, unsigned, unsigned, int);
+  void *draw;
+  long (*map)(DeviceContext *, GpuBuffer *, unsigned, unsigned, unsigned,
+              MappedResource *);
+  void (*unmap)(DeviceContext *, GpuBuffer *, unsigned);
+  void *setConstantBuffers;
+  void (*setLayout)(DeviceContext *, InputLayout *);
+  void (*setVertexBuffers)(DeviceContext *, unsigned, unsigned,
+                           GpuBuffer *const *, const unsigned *,
+                           const unsigned *);
+  void (*setIndexBuffer)(DeviceContext *, GpuBuffer *, unsigned, unsigned);
+  void *beforeRaster[23];
+  void (*setRasterState)(DeviceContext *, RasterState *);
+};
+struct DeviceContext {
+  ContextMethods *methods;
+};
+struct LayoutCache {
+  struct Entry {
+    VertexDescriptor descriptor;
+    InputLayout *layout;
+    Entry *next;
+  };
+  unsigned flags, capacity, freeCount, lastFree;
+  Entry *sentinel;
+  void *allocator;
+  Entry *entries;
+  Entry *find(VertexDescriptor key) const;
+  bool BSTScatterTableKernel_SetAt_uint64_ID3D11InputLayout_NoOpPreviousValueFunctor(Entry *, unsigned, const VertexDescriptor *,
+                     InputLayout *const *, unsigned *);
+  void BSTScatterTableBase_Rehash_ID3D11InputLayout();
+  void insert(const VertexDescriptor &key, unsigned bucket,
+              InputLayout *const &value);
+};
+void BSCRC32_GenerateCRC_uint64(unsigned *, VertexDescriptor, unsigned);
+// __forceinline: the game inlines this lookup (its loop is in the listing at
+// +0x137); MSVC 2012 keeps a plain inline out of line here.
+__forceinline LayoutCache::Entry *
+LayoutCache::find(VertexDescriptor key) const {
+  unsigned hash;
+  BSCRC32_GenerateCRC_uint64(&hash, key, 0);
+  Entry *found = 0;
+  if (entries) {
+    Entry *entry = entries + (hash & (capacity - 1));
+    if (entry && entry->next) {
+      do {
+        if (entry->descriptor == key) {
+          found = entry;
+          break;
+        }
+        entry = entry->next;
+      } while (entry && entry != sentinel);
+    }
+  }
+  return found;
+}
+inline void LayoutCache::insert(const VertexDescriptor &key, unsigned bucket,
+                                InputLayout *const &value) {
+  unsigned position;
+  while (!BSTScatterTableKernel_SetAt_uint64_ID3D11InputLayout_NoOpPreviousValueFunctor(entries, bucket, &key, &value, &position))
+    BSTScatterTableBase_Rehash_ID3D11InputLayout();
+}
+struct RenderThread {
+  char renderingState[0x2fb8];
+  LayoutCache layouts;
+};
+extern __declspec(thread) DeviceContext *BSGraphics_pContext;
+extern __declspec(thread) RenderThread *BSGraphics_pCurContext;
+extern GpuBuffer *BSGraphics_pZPrePassConstantBuffer;
+extern RasterState *BSGraphics_RasterStateObject[2][3][9][2];
+extern bool BSSubIndexTriShape_bDisableSegmentedTriShapes;
+// DirectXMath g_XMMask3 and g_XMIdentityR3, bound by address (no DirectXMath
+// header in the kit).
+extern const __m128 DirectX_g_XMMask3, DirectX_g_XMIdentityR3;
+InputLayout *BSGraphics_CreateInputLayout(VertexDescriptor);
+struct Buffer {
+  GpuBuffer *resource;
+  char state[0x40];
+  unsigned offset;
+  void BSGraphics_WaitBufferUntilReady_ID3D11DeviceContext(DeviceContext *);
+};
+struct Geometry {
+  VertexDescriptor descriptor;
+  Buffer *vertices, *indices;
+};
+struct DrawSegment {
+  unsigned firstIndex, triangles;
+};
+struct Segments {
+  char geometryState[0x20];
+  DrawSegment *segments;
+  unsigned count;
+  char segmentation[8];
+  unsigned triangles;
+  char visibility[5];
+  bool single;
+  void BSGeometrySegmentData_UpdateDrawData();
+};
+struct MatrixRows {
+  __m128 row[4];
+
+  MatrixRows transpose() const {
+    MatrixRows result;
+    __m128 xy = _mm_shuffle_ps(row[0], row[1], 0x44);
+    __m128 xyHigh = _mm_shuffle_ps(row[0], row[1], 0xee);
+    __m128 zw = _mm_shuffle_ps(row[2], row[3], 0x44);
+    result.row[0] = _mm_shuffle_ps(xy, zw, 0x88);
+    result.row[1] = _mm_shuffle_ps(xy, zw, 0xdd);
+    __m128 zwHigh = _mm_shuffle_ps(row[2], row[3], 0xee);
+    result.row[2] = _mm_shuffle_ps(xyHigh, zwHigh, 0x88);
+    result.row[3] = _mm_shuffle_ps(xyHigh, zwHigh, 0xdd);
+    return result;
+  }
+};
+struct ObjectTransform {
+  __m128 rotation[3], translateScale;
+  MatrixRows matrix() const {
+    __m128 translation = translateScale;
+    MatrixRows m;
+    __m128 scale =
+        _mm_shuffle_ps(translation, translation, _MM_SHUFFLE(3, 3, 3, 3));
+    m.row[3] = _mm_castsi128_ps(
+        _mm_or_si128(_mm_castps_si128(_mm_and_ps(DirectX_g_XMMask3, translation)),
+                     _mm_castps_si128(DirectX_g_XMIdentityR3)));
+    m.row[0] = _mm_mul_ps(rotation[0], scale);
+    m.row[1] = _mm_mul_ps(rotation[1], scale);
+    m.row[2] = _mm_mul_ps(rotation[2], scale);
+    return m;
+  }
+};
+struct DrawRecord {
+  Geometry *geometry;
+  const ObjectTransform *transform;
+  Segments *segments;
+  unsigned indexCount;
+  unsigned short cull, bias;
+};
+struct RasterOptions {
+  char pipelineState[0xb8];
+  int fillMode;
+  unsigned rasterSettings[2];
+  int scissor;
+};
+// src: PC_PDB_2019 0x141d1b730
+// BSGraphics::RenderZPrePass(const RendererShadowState &, const
+// ZPrePassDrawData &, unsigned __int64 &, unsigned short &, unsigned short &).
+// Rule 1 (bound by address): written as BSGraphics_RenderZPrePass so DoZPrePass can carry
+// it as a second body. The PDB's references are written as pointers (same
+// code); RasterOptions and DrawRecord are stand-ins for RendererShadowState and
+// ZPrePassDrawData with only the fields used here.
+void BSGraphics_RenderZPrePass(RasterOptions *options, DrawRecord *draw,
+                   VertexDescriptor *currentLayout, unsigned short *currentCull,
+                   unsigned short *currentBias) {
+  Geometry *geometry = draw->geometry;
+  const ObjectTransform *transform = draw->transform;
+  MappedResource mapped;
+  BSGraphics_pContext->methods->map(BSGraphics_pContext, BSGraphics_pZPrePassConstantBuffer, 0, 4, 0, &mapped);
+  MatrixRows *out = reinterpret_cast<MatrixRows *>(mapped.data);
+  *out = transform->matrix().transpose();
+  BSGraphics_pContext->methods->unmap(BSGraphics_pContext, BSGraphics_pZPrePassConstantBuffer, 0);
+  VertexDescriptor masked = geometry->descriptor & 0x401000000000ffULL;
+  const VertexDescriptor key = masked;
+  if (masked != *currentLayout) {
+    *currentLayout = key;
+    RenderThread *thread = BSGraphics_pCurContext;
+    InputLayout *layout;
+    unsigned bucket;
+    LayoutCache::Entry *found = thread->layouts.find(key);
+    bool present = found != 0;
+    if (present)
+      layout = found->layout;
+    if (!present) {
+      layout = BSGraphics_CreateInputLayout(masked);
+      InputLayout *created = layout;
+      BSCRC32_GenerateCRC_uint64(&bucket, masked, 0);
+      thread->layouts.insert(key, bucket, created);
+    }
+    BSGraphics_pContext->methods->setLayout(BSGraphics_pContext, layout);
+  }
+  if (*currentCull != draw->cull || *currentBias != draw->bias) {
+    *currentCull = draw->cull;
+    *currentBias = draw->bias;
+    BSGraphics_pContext->methods->setRasterState(
+        BSGraphics_pContext, BSGraphics_RasterStateObject[options->fillMode][*currentCull]
+                                    [*currentBias][options->scissor]);
+  }
+  geometry->indices->BSGraphics_WaitBufferUntilReady_ID3D11DeviceContext(BSGraphics_pContext);
+  BSGraphics_pContext->methods->setIndexBuffer(BSGraphics_pContext,
+                                         geometry->indices->resource, 57,
+                                         geometry->indices->offset);
+  unsigned offset;
+  unsigned stride = unsigned((geometry->descriptor << 2) & 60);
+  offset = geometry->vertices->offset;
+  geometry->vertices->BSGraphics_WaitBufferUntilReady_ID3D11DeviceContext(BSGraphics_pContext);
+  BSGraphics_pContext->methods->setVertexBuffers(
+      BSGraphics_pContext, 0, 1, &geometry->vertices->resource, &stride, &offset);
+  Segments *segments = draw->segments;
+  if (segments && !BSSubIndexTriShape_bDisableSegmentedTriShapes) {
+    segments->BSGeometrySegmentData_UpdateDrawData();
+    unsigned count =
+        segments->single && segments->triangles > 0 ? 1 : segments->count;
+    for (unsigned i = 0; i < count; ++i) {
+      unsigned first, triangles;
+      if (segments->single) {
+        first = 0;
+        triangles = segments->triangles;
+      } else {
+        const DrawSegment &segment = segments->segments[i];
+        first = segment.firstIndex;
+        triangles = segment.triangles;
+      }
+      BSGraphics_pContext->methods->drawIndexed(BSGraphics_pContext, triangles * 3, first,
+                                          0);
+    }
+  } else {
+    BSGraphics_pContext->methods->drawIndexed(BSGraphics_pContext, draw->indexCount, 0, 0);
+  }
+}
+}   // namespace ns_BSGraphics_RenderZPrePass
+
+// @f4 0x141d1bb00
+namespace ns_BSGraphics_RenderAlphaTestZPrePass {
+struct ID3D11Resource {};
+struct ID3D11Buffer : ID3D11Resource {};
+struct ID3D11InputLayout;
+struct ID3D11RasterizerState;
+struct ID3D11SamplerState;
+struct ID3D11ShaderResourceView;
+
+struct D3D11_MAPPED_SUBRESOURCE {
+    void *pData;
+    unsigned RowPitch;
+    unsigned DepthPitch;
+};
+
+struct ID3D11DeviceContext {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void PSSetShaderResources(unsigned StartSlot, unsigned NumViews,
+                                      ID3D11ShaderResourceView *const *ppShaderResourceViews);
+    virtual void v9();
+    virtual void PSSetSamplers(unsigned StartSlot, unsigned NumSamplers, ID3D11SamplerState *const *ppSamplers);
+    virtual void v11();
+    virtual void DrawIndexed(unsigned IndexCount, unsigned StartIndexLocation, int BaseVertexLocation);
+    virtual void v13();
+    virtual long Map(ID3D11Resource *pResource, unsigned Subresource, int MapType, unsigned MapFlags,
+                     D3D11_MAPPED_SUBRESOURCE *pMappedResource);
+    virtual void Unmap(ID3D11Resource *pResource, unsigned Subresource);
+    virtual void v16();
+    virtual void IASetInputLayout(ID3D11InputLayout *pInputLayout);
+    virtual void IASetVertexBuffers(unsigned StartSlot, unsigned NumBuffers,
+                                    ID3D11Buffer *const *ppVertexBuffers, const unsigned *pStrides,
+                                    const unsigned *pOffsets);
+    virtual void IASetIndexBuffer(ID3D11Buffer *pIndexBuffer, int Format, unsigned Offset);
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void v23();
+    virtual void v24();
+    virtual void v25();
+    virtual void v26();
+    virtual void v27();
+    virtual void v28();
+    virtual void v29();
+    virtual void v30();
+    virtual void v31();
+    virtual void v32();
+    virtual void v33();
+    virtual void v34();
+    virtual void v35();
+    virtual void v36();
+    virtual void v37();
+    virtual void v38();
+    virtual void v39();
+    virtual void v40();
+    virtual void v41();
+    virtual void v42();
+    virtual void RSSetState(ID3D11RasterizerState *pRasterizerState);
+};
+
+typedef unsigned long long VertexDescriptor;
+struct NoOpPreviousValueFunctor {};
+
+struct LayoutCache {
+    struct Entry {
+        VertexDescriptor descriptor;
+        ID3D11InputLayout *layout;
+        Entry *next;
+        Entry(Entry *link, const VertexDescriptor &key, ID3D11InputLayout *const &value)
+            : descriptor(key), layout(value), next(link) {}
+    };
+    unsigned flags, capacity, freeCount, lastFree;
+    Entry *sentinel;
+    void *allocator;
+    Entry *entries;
+    Entry *BSTScatterTableKernel_GetNewEntry_ID3D11InputLayout(Entry *);
+    Entry *find(VertexDescriptor key) const;
+    void BSTScatterTableBase_Rehash_ID3D11InputLayout();
+    void insert(const VertexDescriptor &key, unsigned bucket, ID3D11InputLayout *const &value);
+};
+
+void BSCRC32_GenerateCRC_uint64(unsigned &, VertexDescriptor, unsigned);
+ID3D11InputLayout *BSGraphics_CreateInputLayout(VertexDescriptor);
+
+typedef LayoutCache::Entry LayoutEntry;
+
+// SetAt passes the table object in the first argument and the five insert arguments after it.
+// @f4-second-body 0x141d1c580
+bool BSTScatterTableKernel_SetAt_uint64_ID3D11InputLayout_NoOpPreviousValueFunctor(LayoutCache *self, LayoutEntry *apTable, unsigned auiHashValue,
+                   const VertexDescriptor &aKey, ID3D11InputLayout *const &aValue,
+                   NoOpPreviousValueFunctor &arPreviousValueHandler) {
+    bool inserted = false;
+    if (apTable) {
+        LayoutEntry *slot = &apTable[auiHashValue & (self->capacity - 1)];
+        if (!slot->next) {
+            new (slot) LayoutEntry(self->sentinel, aKey, aValue);
+            --self->freeCount;
+            inserted = true;
+        } else {
+            LayoutEntry *item = slot;
+            do {
+                if (item->descriptor == aKey) {
+                    item->layout = aValue;
+                    inserted = true;
+                    break;
+                }
+                item = item->next;
+            } while (item != self->sentinel);
+            if (!inserted) {
+                LayoutEntry *fresh = self->BSTScatterTableKernel_GetNewEntry_ID3D11InputLayout(apTable);
+                if (fresh) {
+                    unsigned hash;
+                    BSCRC32_GenerateCRC_uint64(hash, slot->descriptor, 0);
+                    LayoutEntry *head = &apTable[hash & (self->capacity - 1)];
+                    if (slot == head) {
+                        new (fresh) LayoutEntry(slot->next, aKey, aValue);
+                        slot->next = fresh;
+                    } else {
+                        while (head->next != slot)
+                            head = head->next;
+                        memcpy_s(fresh, sizeof(LayoutEntry), slot, sizeof(LayoutEntry));
+                        head->next = fresh;
+                        new (slot) LayoutEntry(self->sentinel, aKey, aValue);
+                    }
+                    inserted = true;
+                }
+            }
+        }
+    }
+    return inserted;
+}
+
+__forceinline LayoutCache::Entry *LayoutCache::find(VertexDescriptor key) const {
+    unsigned hash;
+    BSCRC32_GenerateCRC_uint64(hash, key, 0);
+    Entry *found = 0;
+    if (entries) {
+        Entry *entry = entries + (hash & (capacity - 1));
+        if (entry && entry->next) {
+            do {
+                if (entry->descriptor == key) {
+                    found = entry;
+                    break;
+                }
+                entry = entry->next;
+            } while (entry && entry != sentinel);
+        }
+    }
+    return found;
+}
+
+__forceinline void LayoutCache::insert(const VertexDescriptor &key, unsigned bucket, ID3D11InputLayout *const &value) {
+    NoOpPreviousValueFunctor functor;
+    while (!BSTScatterTableKernel_SetAt_uint64_ID3D11InputLayout_NoOpPreviousValueFunctor(this, entries, bucket, key, value, functor))
+        BSTScatterTableBase_Rehash_ID3D11InputLayout();
+}
+
+struct RenderThread {
+    char renderingState[0x2fb8];
+    LayoutCache layouts;
+};
+
+namespace BSGraphics {
+struct Buffer {
+    ID3D11Buffer *pBuffer;
+    char bufferState[0x40];
+    unsigned DataOffset;
+};
+extern void BSGraphics_WaitBufferUntilReady_ID3D11DeviceContext(const Buffer *apBuffer, ID3D11DeviceContext *apContext);
+struct VertexBuffer : Buffer {};
+struct IndexBuffer : Buffer {};
+struct TriShape {
+    VertexDescriptor uiVertexDesc;
+    VertexBuffer *pVB;
+    IndexBuffer *pIB;
+    unsigned uiRefCount;
+};
+struct Texture {
+    ID3D11ShaderResourceView *pSRView;
+    char streamingState[0x34];
+    unsigned char uiMinLOD;
+};
+} // namespace BSGraphics
+struct BSGeometrySegmentData {
+    struct DrawData {
+        unsigned uiStartIndex, uiNumPrimitives;
+    };
+    char geometryState[0x20];
+    DrawData *pSegmentDrawData;
+    unsigned uiNumDraws, uiNumSegments, uiTotalNumSegments, uiTotalNumPrimitives;
+    unsigned uiSegToZeroMap;
+    bool bSegmentsChanged, bIgnoreSegments;
+    void BSGeometrySegmentData_UpdateDrawData();
+};
+struct NiAlphaProperty {
+    char propertyState[0x28];
+    unsigned short m_uFlags;
+    unsigned char m_ucAlphaTestRef;
+};
+struct NiColorA {
+    float r, g, b, a;
+};
+
+struct MatrixRows {
+    __m128 row[4];
+    MatrixRows transpose() const {
+        MatrixRows result;
+        __m128 xy = _mm_shuffle_ps(row[0], row[1], 0x44);
+        __m128 xyHigh = _mm_shuffle_ps(row[0], row[1], 0xee);
+        __m128 zw = _mm_shuffle_ps(row[2], row[3], 0x44);
+        result.row[0] = _mm_shuffle_ps(xy, zw, 0x88);
+        result.row[1] = _mm_shuffle_ps(xy, zw, 0xdd);
+        __m128 zwHigh = _mm_shuffle_ps(row[2], row[3], 0xee);
+        result.row[2] = _mm_shuffle_ps(xyHigh, zwHigh, 0x88);
+        result.row[3] = _mm_shuffle_ps(xyHigh, zwHigh, 0xdd);
+        return result;
+    }
+};
+extern const __m128 DirectX_g_XMMask3, DirectX_g_XMIdentityR3;
+static inline MatrixRows matrix(const NiTransform &transform) {
+    __m128 translation = _mm_load_ps(&transform.m_Translate.x);
+    MatrixRows m;
+    __m128 scale = _mm_shuffle_ps(translation, translation, _MM_SHUFFLE(3, 3, 3, 3));
+    m.row[3] = _mm_castsi128_ps(_mm_or_si128(_mm_castps_si128(_mm_and_ps(DirectX_g_XMMask3, translation)),
+                                             _mm_castps_si128(DirectX_g_XMIdentityR3)));
+    m.row[0] = _mm_mul_ps(_mm_load_ps(transform.m_Rotate.m_pEntry[0].m_pt), scale);
+    m.row[1] = _mm_mul_ps(_mm_load_ps(transform.m_Rotate.m_pEntry[1].m_pt), scale);
+    m.row[2] = _mm_mul_ps(_mm_load_ps(transform.m_Rotate.m_pEntry[2].m_pt), scale);
+    return m;
+}
+
+namespace BSGraphics {
+struct RendererShadowState {
+    char renderTargets[0xb8];
+    int eRasterStateFillMode;
+    char rasterModes[0xc4 - 0xbc];
+    int eRasterStateScissorMode;
+};
+struct ZPrePassDrawData {
+    TriShape *pTriShape;
+    const NiTransform *pTransform;
+    BSGeometrySegmentData *pSegmentData;
+    unsigned uiNumIndices;
+    unsigned short CullMode;
+    unsigned short DepthBiasMode;
+};
+struct AlphaTestZPrePassDrawData : ZPrePassDrawData {
+    const Texture *pTexture;
+    const NiAlphaProperty *pAlpha;
+    NiColorA TexCoordTransform;
+    unsigned ClampMode;
+};
+} // namespace BSGraphics
+
+extern __declspec(thread) ID3D11DeviceContext *BSGraphics_pContext;
+extern __declspec(thread) RenderThread *BSGraphics_pCurContext;
+extern ID3D11Buffer *BSGraphics_pZPrePassConstantBuffer;
+extern ID3D11Buffer *BSGraphics_pAlphaTestZPrePassConstantBufferPS;
+extern ID3D11RasterizerState *BSGraphics_RasterStateObject[2][3][9][2];
+extern ID3D11SamplerState *BSGraphics_SamplerStateObject_0_3_0[][80];
+extern bool BSSubIndexTriShape_bDisableSegmentedTriShapes;
+extern float real_3b808081, real_3b80802c, real_461c4000;
+
+__forceinline void DrawSegments(BSGeometrySegmentData *segments, unsigned indexCount) {
+    if (segments && !BSSubIndexTriShape_bDisableSegmentedTriShapes) {
+        segments->BSGeometrySegmentData_UpdateDrawData();
+        unsigned count =
+            segments->bIgnoreSegments && segments->uiTotalNumPrimitives > 0 ? 1 : segments->uiNumDraws;
+        for (unsigned i = 0; i < count; ++i) {
+            unsigned first, triangles;
+            if (segments->bIgnoreSegments) {
+                first = 0;
+                triangles = segments->uiTotalNumPrimitives;
+            } else {
+                const BSGeometrySegmentData::DrawData &segment = segments->pSegmentDrawData[i];
+                first = segment.uiStartIndex;
+                triangles = segment.uiNumPrimitives;
+            }
+            BSGraphics_pContext->DrawIndexed(triangles * 3, first, 0);
+        }
+    } else {
+        BSGraphics_pContext->DrawIndexed(indexCount, 0, 0);
+    }
+}
+
+namespace BSGraphics {
+// src: PC_PDB_2019 0x141d1bb00
+void RenderAlphaTestZPrePass(const BSGraphics::RendererShadowState &rshadowState,
+                             const BSGraphics::AlphaTestZPrePassDrawData &aZPreData,
+                             unsigned long long &aVertexDesc, unsigned short &aCullmode,
+                             unsigned short &aDepthBiasMode, ID3D11SamplerState **aCurSamplerState) {
+    const NiTransform *transform = aZPreData.pTransform;
+    const Texture *texture = aZPreData.pTexture;
+    TriShape *geometry = aZPreData.pTriShape;
+    const NiAlphaProperty *material = aZPreData.pAlpha;
+    bool sso = (geometry->uiVertexDesc & 0x802000000000000ULL) != 0;
+    VertexDescriptor uivertexdesc = (geometry->uiVertexDesc & 0xc030000f000fffULL) | 0x2000000000000ULL;
+    const VertexDescriptor key = uivertexdesc;
+    D3D11_MAPPED_SUBRESOURCE mappedData;
+    BSGraphics_pContext->Map(BSGraphics_pZPrePassConstantBuffer, 0, 4, 0, &mappedData);
+    *static_cast<MatrixRows *>(mappedData.pData) = matrix(*transform).transpose();
+    float *pf = reinterpret_cast<float *>(mappedData.pData);
+    pf[16] = aZPreData.TexCoordTransform.r;
+    pf[17] = aZPreData.TexCoordTransform.g;
+    pf[18] = aZPreData.TexCoordTransform.b;
+    pf[19] = aZPreData.TexCoordTransform.a;
+    BSGraphics_pContext->Unmap(BSGraphics_pZPrePassConstantBuffer, 0);
+    BSGraphics_pContext->Map(BSGraphics_pAlphaTestZPrePassConstantBufferPS, 0, 4, 0, &mappedData);
+    static_cast<float *>(mappedData.pData)[0] = material->m_ucAlphaTestRef * real_3b808081 + real_3b80802c;
+    static_cast<float *>(mappedData.pData)[1] = sso ? 0.0f : real_461c4000;
+    BSGraphics_pContext->Unmap(BSGraphics_pAlphaTestZPrePassConstantBufferPS, 0);
+    BSGraphics_pContext->PSSetShaderResources(0, 1, &texture->pSRView);
+    ID3D11SamplerState *sampler = BSGraphics_SamplerStateObject_0_3_0[aZPreData.ClampMode][texture->uiMinLOD];
+    if (*aCurSamplerState != sampler) {
+        *aCurSamplerState = sampler;
+        BSGraphics_pContext->PSSetSamplers(0, 1, &sampler);
+    }
+    if (uivertexdesc != aVertexDesc) {
+        aVertexDesc = uivertexdesc;
+        RenderThread *thread = BSGraphics_pCurContext;
+        ID3D11InputLayout *layout;
+        unsigned bucket;
+        LayoutCache::Entry *found = thread->layouts.find(uivertexdesc);
+        bool present = found != 0;
+        if (present)
+            layout = found->layout;
+        if (!present) {
+            layout = BSGraphics_CreateInputLayout(uivertexdesc);
+            ID3D11InputLayout *const &pinputlayout = static_cast<ID3D11InputLayout *>(layout);
+            BSCRC32_GenerateCRC_uint64(bucket, uivertexdesc, 0);
+            thread->layouts.insert(key, bucket, pinputlayout);
+        }
+        BSGraphics_pContext->IASetInputLayout(layout);
+    }
+    if (aCullmode != aZPreData.CullMode || aDepthBiasMode != aZPreData.DepthBiasMode) {
+        aCullmode = aZPreData.CullMode;
+        aDepthBiasMode = aZPreData.DepthBiasMode;
+        BSGraphics_pContext->RSSetState(BSGraphics_RasterStateObject[rshadowState.eRasterStateFillMode][aCullmode][aDepthBiasMode]
+                                               [rshadowState.eRasterStateScissorMode]);
+    }
+    BSGraphics_WaitBufferUntilReady_ID3D11DeviceContext(geometry->pIB, BSGraphics_pContext);
+    BSGraphics_pContext->IASetIndexBuffer(geometry->pIB->pBuffer, 57, geometry->pIB->DataOffset);
+    unsigned uioffset;
+    unsigned uistride = unsigned((geometry->uiVertexDesc << 2) & 60);
+    uioffset = geometry->pVB->DataOffset;
+    BSGraphics_WaitBufferUntilReady_ID3D11DeviceContext(geometry->pVB, BSGraphics_pContext);
+    BSGraphics_pContext->IASetVertexBuffers(0, 1, &geometry->pVB->pBuffer, &uistride, &uioffset);
+    DrawSegments(aZPreData.pSegmentData, aZPreData.uiNumIndices);
+}
+} // namespace BSGraphics
+}   // namespace ns_BSGraphics_RenderAlphaTestZPrePass
+
+// @f4 0x141d1bff0
+namespace ns_BSGraphics_EnableBypassHeap {
+extern __declspec(thread) uint8_t BSD3DResourceCreator_bCreateBypassHeap;
+
+uint8_t BSGraphics_EnableBypassHeap(uint8_t argument1)
+
+{
+  uint8_t value1;
+  value1 = BSD3DResourceCreator_bCreateBypassHeap;
+  BSD3DResourceCreator_bCreateBypassHeap = argument1;
+  return value1;
+}
+}   // namespace ns_BSGraphics_EnableBypassHeap
+
+// @f4 0x141d1c020
+namespace ns_BSGraphicsRenderer_lambda_f8e04f7e_ctor {
+// Copies the tracked counter into this cell and returns the cell.
+unsigned int* BSGraphicsRenderer_lambda_f8e04f7e_ctor(unsigned int* self, const unsigned int* source)
+{
+    *self = *source;
+    return self;
+}
+}   // namespace ns_BSGraphicsRenderer_lambda_f8e04f7e_ctor
+
+// @f4 0x141d1c030
+namespace ns_BSGraphicsRenderer_lambda_f8e04f7e_operator_call {
+// Object whose first word keys the handle it owns.
+struct HandleOwner
+{
+    uint32_t key;   // +0x00
+};
+
+// Opaque entry of the global handle store.
+struct HandleEntry;
+
+// The store keeps its entry table 0x200 bytes into the global object.
+extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
+
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* table, void* entry, uint32_t key);
+
+// Drops the handle held through the pointer to pointer when it is set.
+bool BSGraphicsRenderer_lambda_f8e04f7e_operator_call(HandleOwner* owner, void** handle)
+{
+    void* entry = *handle;
+    if (entry)
+    {
+        BSResource_Streamer_RescheduleEntry_NiTexture((char*)BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, entry, owner->key);
+    }
+    return false;
+}
+}   // namespace ns_BSGraphicsRenderer_lambda_f8e04f7e_operator_call
+
+// @f4 0x141d1c0c0
+namespace ns_BSGraphicsRenderer_lambda_8c269c9c_operator_call {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BSTextureDB(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool BSGraphicsRenderer_lambda_8c269c9c_operator_call(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSTextureDB);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BSTextureDB(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_BSGraphicsRenderer_lambda_8c269c9c_operator_call
+
+// @f4 0x141d1c110
+namespace ns_BSGraphicsRenderer_lambda_8c269c9c_helper_func_cdecl {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BSTextureDB(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool BSGraphicsRenderer_lambda_8c269c9c_helper_func_cdecl(ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSTextureDB);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BSTextureDB(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_BSGraphicsRenderer_lambda_8c269c9c_helper_func_cdecl
+
+// @f4 0x141d1c170
+namespace ns_AcquireTarget_2 {
+uint64_t BSTLocklessQueue_PtrMultiProdCons_unsigned_int_4_0_Next(uint64_t);
+uint64_t BSTLocklessQueue_PtrMultiProdCons_unsigned_int_4_0_Add(uint64_t, uint64_t);
+
+uint32_t AcquireTarget_2(uint64_t arg1, uint64_t arg2)
+{
+    const uint64_t callResult1 = BSTLocklessQueue_PtrMultiProdCons_unsigned_int_4_0_Next(arg2 + 0x80);
+    if (!(callResult1 == 0)) {
+        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(callResult1);
+        BSTLocklessQueue_PtrMultiProdCons_unsigned_int_4_0_Add(arg2 + 0x300, callResult1);
+        return value2;
+    }
+    const uint32_t atomicValue2 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(arg1)->fetch_add(1));
+    return atomicValue2;
+}
+}   // namespace ns_AcquireTarget_2
+
+// @f4 0x141d1c1d0
+namespace ns_AcquireTarget_16 {
+uint64_t BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0_Next(uint64_t);
+uint64_t BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0_Add(uint64_t, uint64_t);
+
+uint32_t AcquireTarget_16(uint64_t arg1, uint64_t arg2)
+{
+    const uint64_t callResult1 = BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0_Next(arg2 + 0x80);
+    if (!(callResult1 == 0)) {
+        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(callResult1);
+        BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0_Add(arg2 + 0x380, callResult1);
+        return value2;
+    }
+    const uint32_t atomicValue2 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(arg1)->fetch_add(1));
+    return atomicValue2;
+}
+}   // namespace ns_AcquireTarget_16
+
+// @f4 0x141d1c230
+namespace ns_AcquireTarget_128 {
+uint64_t BSTLocklessQueue_PtrMultiProdCons_unsigned_int_256_0_Next(uint64_t);
+uint64_t BSTLocklessQueue_PtrMultiProdCons_unsigned_int_256_0_Add(uint64_t, uint64_t);
+
+uint32_t AcquireTarget_128(uint64_t arg1, uint64_t arg2)
+{
+    const uint64_t callResult1 = BSTLocklessQueue_PtrMultiProdCons_unsigned_int_256_0_Next(arg2 + 0x200);
+    if (!(callResult1 == 0)) {
+        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(callResult1);
+        BSTLocklessQueue_PtrMultiProdCons_unsigned_int_256_0_Add(arg2 + 0xc00, callResult1);
+        return value2;
+    }
+    const uint32_t atomicValue2 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(arg1)->fetch_add(1));
+    return atomicValue2;
+}
+}   // namespace ns_AcquireTarget_128
+
+// @f4 0x141d1c2d0
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_ID3D11InputLayout_BSGraphicsRenderer {
+struct Node {
+    uint64_t key;
+    uint64_t val;
+    Node* next;
+};
+
+struct Map {
+    uint32_t unk00;
+    uint32_t capacity;
+    uint64_t unk08;
+    Node* end;
+
+    bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_ID3D11InputLayout_BSGraphicsRenderer(Node* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal);
+};
+
+bool Map::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_ID3D11InputLayout_BSGraphicsRenderer(Node* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal) {
+    Node* found = 0;
+    if (buckets) {
+        Node* nd = &buckets[(capacity - 1) & hash];
+        if (nd && nd->next) {
+            do {
+                if (nd->key == *key) {
+                    found = nd;
+                    break;
+                }
+                nd = nd->next;
+            } while (nd && nd != end);
+        }
+    }
+    bool ok = (found != 0);
+    if (ok) {
+        *outVal = found->val;
+    }
+    return ok;
+}
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_ID3D11InputLayout_BSGraphicsRenderer
+
+// @f4 0x141d1c340
+namespace ns_BSTScatterTableBase_KillTable_uint64_ID3D11InputLayout_BSTScatterTableHeapAllocator {
+struct PoolEntry {
+    char field_00[8];
+    char payload[8];
+    void* handle;
+};
+
+struct PoolOwner {
+    char field_00[4];
+    uint32_t count;
+    uint32_t field_08;
+    uint32_t field_0C;
+    char field_10[0x10];
+    PoolEntry* entries;
+};
+
+struct PoolAllocator;
+
+extern int MemoryManager_Instance_uiinitFence;
+extern PoolAllocator MemoryManager_Instance_cbuffer;
+
+void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
+void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
+
+void BSTScatterTableBase_KillTable_uint64_ID3D11InputLayout_BSTScatterTableHeapAllocator(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
+{
+    PoolEntry* entry = owner->entries;
+    if (entry != 0) {
+        uint32_t remaining = owner->count;
+        while (remaining != 0) {
+            remaining--;
+            if (entry->handle != 0) {
+                release(entry, entry->payload);
+                entry->handle = 0;
+            }
+            entry++;
+        }
+        if (freeEntries) {
+            PoolEntry* block = owner->entries;
+            if (MemoryManager_Instance_uiinitFence != 2) {
+                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            }
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, 0);
+            owner->count = 0;
+            owner->entries = 0;
+        }
+    } else {
+        owner->count = 0;
+    }
+    owner->field_08 = owner->count;
+    owner->field_0C = owner->count;
+}
+}   // namespace ns_BSTScatterTableBase_KillTable_uint64_ID3D11InputLayout_BSTScatterTableHeapAllocator
+
+// @f4 0x141d1c400
+namespace ns_BSTScatterTableBase_KillTable_uint64_ID3D11InputLayout_BSContainer {
+struct OwnedObject;
+
+// An object released through its own virtual slot.
+struct Releasable
+{
+    virtual void unk00();
+    virtual void unk08();
+    virtual void unk10();
+};
+
+// One chained hash-table slot.
+struct Slot
+{
+    void* key;                 // 00
+    Releasable* value;  // 08
+    Slot* next;      // 10
+};
+
+// The table: bucket array at 0x20.
+struct Table
+{
+    int unk00;
+    uint32_t count;      // 04
+    uint32_t limit;      // 08
+    uint32_t unk0C;      // 0C
+    void* end;           // 10
+    int unk18;
+    Slot* buckets;  // 20
+};
+
+extern int MemoryManager_Instance_uiinitFence;
+extern uint64_t MemoryManager_Instance_cbuffer;
+
+void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
+void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
+
+// Releases every used slot's value and optionally frees the bucket array.
+void BSTScatterTableBase_KillTable_uint64_ID3D11InputLayout_BSContainer(Table* table, int unused, bool freeBuckets)
+{
+    Slot* slot = table->buckets;
+    if (slot != 0)
+    {
+        uint32_t remaining = table->count;
+        while (remaining != 0)
+        {
+            --remaining;
+            if (slot->next != 0)
+            {
+                slot->value->unk10();
+                slot->next = 0;
+            }
+            ++slot;
+        }
+        if (freeBuckets)
+        {
+            slot = table->buckets;
+            if (MemoryManager_Instance_uiinitFence != 2)
+                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (OwnedObject*)slot, 0);
+            table->count = 0;
+            table->buckets = 0;
+        }
+    }
+    else
+    {
+        table->count = 0;
+    }
+    table->limit = table->count;
+    table->unk0C = table->count;
+}
+}   // namespace ns_BSTScatterTableBase_KillTable_uint64_ID3D11InputLayout_BSContainer
+
+// @f4 0x141d1c4c0
+namespace ns_ReleaseTarget_2 {
+extern "C" void* BSTLocklessQueue_PtrMultiProdCons_unsigned_int_4_0_Next(void* self);
+extern "C" void BSTLocklessQueue_PtrMultiProdCons_unsigned_int_4_0_Add(void* self, void* ptr);
+
+extern "C" void ReleaseTarget_2(uint32_t value, void* obj)
+{
+    uint8_t* base = reinterpret_cast<uint8_t*>(obj);
+    void* result = BSTLocklessQueue_PtrMultiProdCons_unsigned_int_4_0_Next(base + 0x300);
+    if (result != nullptr) {
+        *reinterpret_cast<uint32_t*>(result) = value;
+        BSTLocklessQueue_PtrMultiProdCons_unsigned_int_4_0_Add(base + 0x80, result);
+    }
+}
+}   // namespace ns_ReleaseTarget_2
+
+// @f4 0x141d1c500
+namespace ns_ReleaseTarget_16 {
+extern "C" void* BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0_Next(void* self);
+extern "C" void BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0_Add(void* self, void* ptr);
+
+extern "C" void ReleaseTarget_16(int id, void* obj)
+{
+    void* result = BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0_Next(reinterpret_cast<uint8_t*>(obj) + 0x380);
+    if (result != nullptr) {
+        *reinterpret_cast<int*>(result) = id;
+        BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0_Add(reinterpret_cast<uint8_t*>(obj) + 0x80, result);
+    }
+}
+}   // namespace ns_ReleaseTarget_16
+
+// @f4 0x141d1c540
+namespace ns_ReleaseTarget_128 {
+struct LockFreePointerRing;
+void PushPointer(LockFreePointerRing* ring, void* pointer);
+
+struct QueueNode {
+    uint32_t value;
+};
+
+struct NodePool;
+QueueNode* BSTLocklessQueue_PtrMultiProdCons_unsigned_int_256_0_Next(NodePool* pool);
+
+struct ValueQueue;
+
+// Takes a node from the queue's pool, stores value in it and pushes it onto the ring.
+void ReleaseTarget_128(uint32_t value, ValueQueue* queue) {
+    QueueNode* node = BSTLocklessQueue_PtrMultiProdCons_unsigned_int_256_0_Next(reinterpret_cast<NodePool*>(reinterpret_cast<char*>(queue) + 0xC00));
+    if (node) {
+        node->value = value;
+        PushPointer(reinterpret_cast<LockFreePointerRing*>(reinterpret_cast<char*>(queue) + 0x200), node);
+    }
+}
+}   // namespace ns_ReleaseTarget_128
+
+// @f4 0x141d1c580
+namespace ns_BSTScatterTableKernel_SetAt_uint64_ID3D11InputLayout_NoOpPreviousValueFunctor {
+struct ScatterEntry {
+    uint64_t key;
+    uint64_t value;
+    ScatterEntry* next;
+
+    ScatterEntry(const uint64_t& newKey, const uint64_t& newValue, ScatterEntry* nextEntry)
+        : key(newKey), value(newValue), next(nextEntry) {}
+};
+
+struct ScatterTable;
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_ID3D11InputLayout(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
+
+struct ScatterTable {
+    uint32_t flagsOrReserved;
+    uint32_t capacity;
+    uint32_t freeCount;
+    uint32_t lastFreeIndex;
+    ScatterEntry* sentinel;
+
+    bool SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* key, const uint64_t* value);
+};
+
+// src: PC_PDB_2019 0x141d1c580
+bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* key, const uint64_t* value) {
+    bool result = false;
+    if (entries) {
+        ScatterEntry* entry = &entries[hash & (capacity - 1)];
+        if (!entry->next) {
+            new (entry) ScatterEntry(*key, *value, sentinel);
+            --freeCount;
+            result = true;
+        } else {
+            ScatterEntry* cur = entry;
+            do {
+                if (cur->key == *key) {
+                    cur->value = *value;
+                    result = true;
+                    break;
+                }
+                cur = cur->next;
+            } while (cur != sentinel);
+
+            if (!result) {
+                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_ID3D11InputLayout(this, entries);
+                if (freeEntry) {
+                    uint32_t existingHash;
+                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
+                    ScatterEntry* home = &entries[existingHash & (capacity - 1)];
+                    if (entry == home) {
+                        new (freeEntry) ScatterEntry(*key, *value, entry->next);
+                        entry->next = freeEntry;
+                    } else {
+                        while (home->next != entry) {
+                            home = home->next;
+                        }
+                        memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
+                        home->next = freeEntry;
+                        new (entry) ScatterEntry(*key, *value, sentinel);
+                    }
+                    result = true;
+                }
+            }
+        }
+    }
+    return result;
+}
+}   // namespace ns_BSTScatterTableKernel_SetAt_uint64_ID3D11InputLayout_NoOpPreviousValueFunctor
+
+// @f4 0x141d1c6f0
+namespace ns_BSTScatterTableBase_SetAtImpl_uint64_ID3D11InputLayout_BSTScatterTableKernel {
+struct ScatterTable {
+    uint64_t state;
+    uint64_t count;
+    uint64_t capacity;
+    uint64_t flags;
+    void* entries;
+};
+
+void BSTScatterTableBase_Rehash_ID3D11InputLayout(ScatterTable* table);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
+bool BSTScatterTableKernel_SetAt_uint64_ID3D11InputLayout_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
+
+// Inserts a key and value into the table, growing it until the insert succeeds.
+void BSTScatterTableBase_SetAtImpl_uint64_ID3D11InputLayout_BSTScatterTableKernel(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+{
+    uint32_t hash;
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    const uint32_t keyHash = hash;
+    while (!BSTScatterTableKernel_SetAt_uint64_ID3D11InputLayout_NoOpPreviousValueFunctor(table, table->entries, keyHash, key, value, extra)) {
+        BSTScatterTableBase_Rehash_ID3D11InputLayout(table);
+    }
+}
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint64_ID3D11InputLayout_BSTScatterTableKernel
+
+// @f4 0x141d1c970
+namespace ns_BSTLocklessQueue_ObjMultiProdCons_unsigned_int_2_0_ctor {
+void BSTLocklessQueue_ObjQueueBase_ctor_uint_2(void* apThis);
+
+void* BSTLocklessQueue_ObjMultiProdCons_unsigned_int_2_0_ctor(void* apThis)
+{
+	BSTLocklessQueue_ObjQueueBase_ctor_uint_2(apThis);
+	return apThis;
+}
+}   // namespace ns_BSTLocklessQueue_ObjMultiProdCons_unsigned_int_2_0_ctor
+
+// @f4 0x141d1c990
+namespace ns_BSTLocklessQueue_ObjMultiProdCons_unsigned_int_16_0_ctor {
+void BSTLocklessQueue_ObjQueueBase_ctor_uint_16(void* apThis);
+
+void* BSTLocklessQueue_ObjMultiProdCons_unsigned_int_16_0_ctor(void* apThis)
+{
+	BSTLocklessQueue_ObjQueueBase_ctor_uint_16(apThis);
+	return apThis;
+}
+}   // namespace ns_BSTLocklessQueue_ObjMultiProdCons_unsigned_int_16_0_ctor
+
+// @f4 0x141d1c9b0
+namespace ns_BSTLocklessQueue_ObjMultiProdCons_unsigned_int_128_0_ctor {
+void BSTLocklessQueue_ObjQueueBase_ctor_uint_256(void* apThis);
+
+void* BSTLocklessQueue_ObjMultiProdCons_unsigned_int_128_0_ctor(void* apThis)
+{
+	BSTLocklessQueue_ObjQueueBase_ctor_uint_256(apThis);
+	return apThis;
+}
+}   // namespace ns_BSTLocklessQueue_ObjMultiProdCons_unsigned_int_128_0_ctor
+
+// @f4 0x141d1cf80
+namespace ns_BSTLocklessQueue_PtrMultiProdCons_unsigned_int_256_0_ctor {
+// A fixed buffer followed by its counters.  src: reasoned name
+struct Buffers {
+    char data[0x800];
+    uint32_t count800;
+    char unknown804[0x7c];
+    uint32_t count880;
+    char unknown884[0x7c];
+    uint32_t count900;
+    char unknown904[0x7c];
+    uint32_t count980;
+
+    Buffers* BSTLocklessQueue_PtrMultiProdCons_unsigned_int_256_0_ctor();
+};
+
+// Starts with a cleared buffer and every counter at zero.
+Buffers* Buffers::BSTLocklessQueue_PtrMultiProdCons_unsigned_int_256_0_ctor()
+{
+    memset(data, 0, sizeof(data));
+    count800 = 0;
+    count900 = 0;
+    count880 = 0;
+    count980 = 0;
+    return this;
+}
+}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_unsigned_int_256_0_ctor
+
+// @f4 0x141d1cfc0
+namespace ns_BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0_ctor {
+// A fixed buffer followed by its counters.  src: reasoned name
+struct Buffers {
+    char data[0x100];
+    uint32_t count100;
+    char unknown104[0x7c];
+    uint32_t count180;
+    char unknown184[0x7c];
+    uint32_t count200;
+    char unknown204[0x7c];
+    uint32_t count280;
+
+    Buffers* BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0_ctor();
+};
+
+// Starts with a cleared buffer and every counter at zero.
+Buffers* Buffers::BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0_ctor()
+{
+    memset(data, 0, sizeof(data));
+    count100 = 0;
+    count200 = 0;
+    count180 = 0;
+    count280 = 0;
+    return this;
+}
+}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0_ctor
+
+// @f4 0x141d1d000
+namespace ns_BSTLocklessQueue_PtrMultiProdCons_ID3D11Query_256_0_ctor {
+// A fixed buffer followed by its counters.  src: reasoned name
+struct Buffers {
+    char data[0x800];
+    uint32_t count800;
+    char unknown804[0x7c];
+    uint32_t count880;
+    char unknown884[0x7c];
+    uint32_t count900;
+    char unknown904[0x7c];
+    uint32_t count980;
+
+    Buffers* BSTLocklessQueue_PtrMultiProdCons_ID3D11Query_256_0_ctor();
+};
+
+// Starts with a cleared buffer and every counter at zero.
+Buffers* Buffers::BSTLocklessQueue_PtrMultiProdCons_ID3D11Query_256_0_ctor()
+{
+    memset(data, 0, sizeof(data));
+    count800 = 0;
+    count900 = 0;
+    count880 = 0;
+    count980 = 0;
+    return this;
+}
+}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_ID3D11Query_256_0_ctor
+
+// @f4 0x141d1d040
+namespace ns_BSTLocklessQueue_PtrMultiProdCons_BSGraphics_OcclusionQuery_512_0_ctor {
+// A fixed buffer followed by its counters.  src: reasoned name
+struct Buffers {
+    char data[0x1000];
+    uint32_t count1000;
+    char unknown1004[0x7c];
+    uint32_t count1080;
+    char unknown1084[0x7c];
+    uint32_t count1100;
+    char unknown1104[0x7c];
+    uint32_t count1180;
+
+    Buffers* BSTLocklessQueue_PtrMultiProdCons_BSGraphics_OcclusionQuery_512_0_ctor();
+};
+
+// Starts with a cleared buffer and every counter at zero.
+Buffers* Buffers::BSTLocklessQueue_PtrMultiProdCons_BSGraphics_OcclusionQuery_512_0_ctor()
+{
+    memset(data, 0, sizeof(data));
+    count1000 = 0;
+    count1100 = 0;
+    count1080 = 0;
+    count1180 = 0;
+    return this;
+}
+}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_BSGraphics_OcclusionQuery_512_0_ctor
+
+// @f4 0x141d1d0d0
+namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_ctor_32_BSGraphics {
+// src: RTTI (??_7?$TLockingUserPool@$0CA@UResourceCacheAllocator@BSGraphics@@VBSNonReentrantSpinLock@@@BSSmallBlockAllocatorUtil@@6B@
+// at BSSmallBlockAllocatorUtil_TLockingUserPool_vftable_32_BSGraphics, the vtable installed here).
+extern const void* const BSSmallBlockAllocatorUtil_TLockingUserPool_vftable_32_BSGraphics;
+
+// BSSmallBlockAllocatorUtil::UserPoolBase: the untyped part of a small-block pool, built by BSSmallBlockAllocatorUtil_UserPoolBase_ctor.
+struct SmallBlockUserPoolBase
+{
+	const void* const* m_vtable;  // 00
+	void* m_unk08;                // 08
+	void* m_unk10;                // 10
+	void* m_unk18;                // 18
+	uint32_t m_unk20;             // 20
+	uint32_t m_elementSize;       // 24
+	void* m_owner;                // 28
+	uint32_t m_flags;             // 30
+};
+
+// BSNonReentrantSpinLock: one 32-bit lock word.
+struct NonReentrantSpinLockWord
+{
+	uint32_t m_lock;              // 00
+
+	NonReentrantSpinLockWord& operator=(uint32_t a_value) { m_lock = a_value; return *this; }
+};
+
+void BSSmallBlockAllocatorUtil_UserPoolBase_ctor(SmallBlockUserPoolBase* a_pool, void* a_owner, uint32_t a_elementSize, uint32_t a_flags);
+
+// TLockingUserPool<0x20, BSGraphics::ResourceCacheAllocator, BSNonReentrantSpinLock>: the pool with its lock.
+struct LockingUserPool : SmallBlockUserPoolBase
+{
+	NonReentrantSpinLockWord m_lock;  // 38
+
+	LockingUserPool* BSSmallBlockAllocatorUtil_TLockingUserPool_ctor_32_BSGraphics(void* a_owner, uint32_t a_flags);
+};
+
+// The constructor: builds the base for 0x20-byte elements, installs this class's vtable and clears the lock.
+LockingUserPool* LockingUserPool::BSSmallBlockAllocatorUtil_TLockingUserPool_ctor_32_BSGraphics(void* a_owner, uint32_t a_flags)
+{
+	BSSmallBlockAllocatorUtil_UserPoolBase_ctor(this, a_owner, 0x20, a_flags);
+	m_vtable = &BSSmallBlockAllocatorUtil_TLockingUserPool_vftable_32_BSGraphics;
+	m_lock = 0;
+	return this;
+}
+}   // namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_ctor_32_BSGraphics
+
+// @f4 0x141d1d110
+namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_ctor_40_BSGraphics {
+// Forward declarations from DECLS.txt
+extern "C" const unsigned char BSSmallBlockAllocatorUtil_TLockingUserPool_vftable_40_BSGraphics[];
+
+// UserPoolBase constructor (callee) // src: PDB 1.10.155
+struct BSSmallBlockAllocator; // src: PDB 1.10.155
+extern "C" void *BSSmallBlockAllocatorUtil_UserPoolBase_ctor(void *pThis, BSSmallBlockAllocator *owner, unsigned int size, unsigned int initialReserve);
+
+// TLockingUserPool template specialization // src: PDB 1.10.155
+struct TLockingUserPool_40 { // src: reasoned
+    const void *vftable;
+    char pad_0x08[0x30];
+    uint32_t lock; // offset 0x38 // src: PDB 1.10.155
+};
+
+TLockingUserPool_40 *BSSmallBlockAllocatorUtil_TLockingUserPool_ctor_40_BSGraphics(TLockingUserPool_40 *pThis, BSSmallBlockAllocator *owner, unsigned int initialReserve) {
+    BSSmallBlockAllocatorUtil_UserPoolBase_ctor(pThis, owner, 0x28, initialReserve);
+    const void **pVftable = &pThis->vftable;
+    *pVftable = (const void *)&BSSmallBlockAllocatorUtil_TLockingUserPool_vftable_40_BSGraphics;
+    pThis->lock = 0;
+    return pThis;
+}
+}   // namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_ctor_40_BSGraphics
+
+// @f4 0x141d1d150
+namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_ctor_48_BSGraphics {
+// src: RTTI (??_7?$TLockingUserPool@$0DA@UResourceCacheAllocator@BSGraphics@@VBSNonReentrantSpinLock@@@BSSmallBlockAllocatorUtil@@6B@
+// at BSSmallBlockAllocatorUtil_TLockingUserPool_vftable_48_BSGraphics, the vtable installed here).
+extern const void* const BSSmallBlockAllocatorUtil_TLockingUserPool_vftable_48_BSGraphics;
+
+// BSSmallBlockAllocatorUtil::UserPoolBase: the untyped part of a small-block pool, built by BSSmallBlockAllocatorUtil_UserPoolBase_ctor.
+struct SmallBlockUserPoolBase
+{
+	const void* const* m_vtable;  // 00
+	void* m_unk08;                // 08
+	void* m_unk10;                // 10
+	void* m_unk18;                // 18
+	uint32_t m_unk20;             // 20
+	uint32_t m_elementSize;       // 24
+	void* m_owner;                // 28
+	uint32_t m_flags;             // 30
+};
+
+// BSNonReentrantSpinLock: one 32-bit lock word.
+struct NonReentrantSpinLockWord
+{
+	uint32_t m_lock;              // 00
+
+	NonReentrantSpinLockWord& operator=(uint32_t a_value) { m_lock = a_value; return *this; }
+};
+
+void BSSmallBlockAllocatorUtil_UserPoolBase_ctor(SmallBlockUserPoolBase* a_pool, void* a_owner, uint32_t a_elementSize, uint32_t a_flags);
+
+// TLockingUserPool<0x30, BSGraphics::ResourceCacheAllocator, BSNonReentrantSpinLock>: the pool with its lock.
+struct LockingUserPool : SmallBlockUserPoolBase
+{
+	NonReentrantSpinLockWord m_lock;  // 38
+
+	LockingUserPool* BSSmallBlockAllocatorUtil_TLockingUserPool_ctor_48_BSGraphics(void* a_owner, uint32_t a_flags);
+};
+
+// The constructor: builds the base for 0x30-byte elements, installs this class's vtable and clears the lock.
+LockingUserPool* LockingUserPool::BSSmallBlockAllocatorUtil_TLockingUserPool_ctor_48_BSGraphics(void* a_owner, uint32_t a_flags)
+{
+	BSSmallBlockAllocatorUtil_UserPoolBase_ctor(this, a_owner, 0x30, a_flags);
+	m_vtable = &BSSmallBlockAllocatorUtil_TLockingUserPool_vftable_48_BSGraphics;
+	m_lock = 0;
+	return this;
+}
+}   // namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_ctor_48_BSGraphics
+
+// @f4 0x141d1d190
+namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_ctor_56_BSGraphics {
+// src: RTTI (??_7?$TLockingUserPool@$0DI@UResourceCacheAllocator@BSGraphics@@VBSNonReentrantSpinLock@@@BSSmallBlockAllocatorUtil@@6B@
+// at BSSmallBlockAllocatorUtil_TLockingUserPool_vftable_56_BSGraphics, the vtable installed here).
+extern const void* const BSSmallBlockAllocatorUtil_TLockingUserPool_vftable_56_BSGraphics;
+
+// BSSmallBlockAllocatorUtil::UserPoolBase: the untyped part of a small-block pool, built by BSSmallBlockAllocatorUtil_UserPoolBase_ctor.
+struct SmallBlockUserPoolBase
+{
+	const void* const* m_vtable;  // 00
+	void* m_unk08;                // 08
+	void* m_unk10;                // 10
+	void* m_unk18;                // 18
+	uint32_t m_unk20;             // 20
+	uint32_t m_elementSize;       // 24
+	void* m_owner;                // 28
+	uint32_t m_flags;             // 30
+};
+
+// BSNonReentrantSpinLock: one 32-bit lock word.
+struct NonReentrantSpinLockWord
+{
+	uint32_t m_lock;              // 00
+
+	NonReentrantSpinLockWord& operator=(uint32_t a_value) { m_lock = a_value; return *this; }
+};
+
+void BSSmallBlockAllocatorUtil_UserPoolBase_ctor(SmallBlockUserPoolBase* a_pool, void* a_owner, uint32_t a_elementSize, uint32_t a_flags);
+
+// TLockingUserPool<0x38, BSGraphics::ResourceCacheAllocator, BSNonReentrantSpinLock>: the pool with its lock.
+struct LockingUserPool : SmallBlockUserPoolBase
+{
+	NonReentrantSpinLockWord m_lock;  // 38
+
+	LockingUserPool* BSSmallBlockAllocatorUtil_TLockingUserPool_ctor_56_BSGraphics(void* a_owner, uint32_t a_flags);
+};
+
+// The constructor: builds the base for 0x38-byte elements, installs this class's vtable and clears the lock.
+LockingUserPool* LockingUserPool::BSSmallBlockAllocatorUtil_TLockingUserPool_ctor_56_BSGraphics(void* a_owner, uint32_t a_flags)
+{
+	BSSmallBlockAllocatorUtil_UserPoolBase_ctor(this, a_owner, 0x38, a_flags);
+	m_vtable = &BSSmallBlockAllocatorUtil_TLockingUserPool_vftable_56_BSGraphics;
+	m_lock = 0;
+	return this;
+}
+}   // namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_ctor_56_BSGraphics
+
+// @f4 0x141d1d5f0
+namespace ns_BSGraphics_RendererData_ctor {
+struct _RTL_CRITICAL_SECTION;
+extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(_RTL_CRITICAL_SECTION* lpCriticalSection);
+
+struct HWND__;
+struct HINSTANCE__;
+struct ID3D11Device;
+struct ID3D11DeviceContext;
+struct IDXGISwapChain;
+class BSD3DResourceCreator;
+
+struct DXGI_RATIONAL
+{
+    unsigned int Numerator;
+    unsigned int Denominator;
+};
+
+enum DXGI_MODE_SCALING
+{
+    DXGI_MODE_SCALING_UNSPECIFIED = 0
+};
+
+enum DXGI_MODE_SCANLINE_ORDER
+{
+    DXGI_MODE_SCANLINE_ORDER_UNSPECIFIED = 0
+};
+
+class BSCriticalSection
+{
+public:
+    BSCriticalSection() { InitializeCriticalSection(reinterpret_cast<_RTL_CRITICAL_SECTION*>(CriticalSection)); }
+
+    uint64_t CriticalSection[5];
+};
+
+namespace BSGraphics
+{
+    class RendererShadowState;
+
+    struct RenderTarget
+    {
+        uint8_t unk00[0x30];
+    };
+
+    struct DepthStencilTarget
+    {
+        uint8_t unk00[0x98];
+    };
+
+    struct CubeMapRenderTarget
+    {
+        uint8_t unk00[0x80];
+    };
+
+    struct RendererWindow
+    {
+        RendererWindow()
+            : hWnd(0), iWindowX(0), iWindowY(0), uiWindowWidth(0), uiWindowHeight(0), pSwapChain(0),
+              unk20(0), unk28(0), unk30(0), unk38(0), unk40(0)
+        {
+        }
+
+        HWND__* hWnd;
+        int iWindowX;
+        int iWindowY;
+        unsigned int uiWindowWidth;
+        unsigned int uiWindowHeight;
+        IDXGISwapChain* pSwapChain;
+        void* unk20;
+        void* unk28;
+        void* unk30;
+        void* unk38;
+        void* unk40;
+        uint32_t unk48;
+    };
+
+    struct RendererData
+    {
+        RendererData();
+
+        RendererShadowState* pShadowState;
+        BSD3DResourceCreator* D3DResourceCreator;
+        unsigned int uiAdapter;
+        DXGI_RATIONAL DesiredRefreshRate;
+        DXGI_RATIONAL ActualRefreshRate;
+        DXGI_MODE_SCALING ScaleMode;
+        DXGI_MODE_SCANLINE_ORDER ScanlineMode;
+        int bFullScreen;
+        bool bAppFullScreen;
+        bool bBorderlessWindow;
+        bool bVSync;
+        bool bInitialized;
+        bool bRequestWindowSizeChange;
+        unsigned int uiNewWidth;
+        unsigned int uiNewHeight;
+        unsigned int uiPresentInterval;
+        ID3D11Device* pDevice;
+        ID3D11DeviceContext* pContext;
+        RendererWindow RenderWindowA[32];
+        RenderTarget pRenderTargetsA[101];
+        DepthStencilTarget pDepthStencilTargetsA[13];
+        CubeMapRenderTarget pCubeMapRenderTargetsA[1];
+        BSCriticalSection RendererLock;
+        const char* pClassName;
+        HINSTANCE__* hInstance;
+        bool bNVAPIEnabled;
+    };
+
+    // src: PC_PDB_2019 0x141d1d5f0
+    RendererData::RendererData()
+        : D3DResourceCreator(0), uiAdapter(0), ScaleMode(DXGI_MODE_SCALING_UNSPECIFIED),
+          ScanlineMode(DXGI_MODE_SCANLINE_ORDER_UNSPECIFIED), bFullScreen(0), bAppFullScreen(false),
+          bBorderlessWindow(false), bVSync(false), bInitialized(false), bRequestWindowSizeChange(false),
+          pDevice(0), pContext(0), bNVAPIEnabled(false)
+    {
+        memset(pRenderTargetsA, 0, sizeof(pRenderTargetsA));
+        memset(pDepthStencilTargetsA, 0, sizeof(pDepthStencilTargetsA));
+    }
+}
+}   // namespace ns_BSGraphics_RendererData_ctor
+
+// @f4 0x141d1d6a0
+namespace ns_BSGraphics_RendererShadowState_ctor {
+// src: PC_PDB_2019 0x141d1d6a0
+
+struct ID3D11ShaderResourceView;
+struct ID3D11UnorderedAccessView;
+struct ID3D11Buffer;
+
+struct NiPoint2 {
+    float x;   // +0x00
+    float y;   // +0x04
+};
+
+__declspec(align(16)) struct NiPoint3A {
+    NiPoint3A(const NiPoint3& point) : x(point.x), y(point.y), z(point.z) {}
+
+    float x;   // +0x00
+    float y;   // +0x04
+    float z;   // +0x08
+    float w;   // +0x0c
+};
+
+template <class T>
+struct NiRect {
+    NiRect(T left, T right, T top, T bottom) : m_left(left), m_right(right), m_top(top), m_bottom(bottom) {}
+
+    T m_left;     // +0x00
+    T m_right;    // +0x04
+    T m_top;      // +0x08
+    T m_bottom;   // +0x0c
+};
+
+struct D3D11_VIEWPORT {
+    float TopLeftX;   // +0x00
+    float TopLeftY;   // +0x04
+    float Width;      // +0x08
+    float Height;     // +0x0c
+    float MinDepth;   // +0x10
+    float MaxDepth;   // +0x14
+};
+
+struct XMMATRIX {
+    __m128 r[4];   // +0x00
+};
+
+extern NiPoint3 NiPoint3_ZERO;
+extern NiPoint2 NiPoint2_ZERO;
+
+namespace BSGraphics {
+
+class VertexShader;
+class DomainShader;
+class HullShader;
+class PixelShader;
+
+struct ViewData {
+    ViewData() : kViewPort(0.0f, 1.0f, 1.0f, 0.0f), kViewDepthRange(NiPoint2_ZERO) {}
+
+    NiRect<float> kViewPort;                           // +0x00
+    NiPoint2 kViewDepthRange;                          // +0x10
+    __m128 kViewUp;                                    // +0x20
+    __m128 kViewRight;                                 // +0x30
+    __m128 kViewDir;                                   // +0x40
+    XMMATRIX kViewMat;                                 // +0x50
+    XMMATRIX kProjMat;                                 // +0x90
+    XMMATRIX kViewProjMat;                             // +0xd0
+    XMMATRIX kUnknownMat1;                             // +0x110
+    XMMATRIX kViewProjMatrixUnjittered;                // +0x150
+    XMMATRIX kPreviousViewProjMatrixUnjittered;        // +0x190
+    XMMATRIX kProjMatrixUnjittered;                    // +0x1d0
+};
+
+class RendererShadowState {
+public:
+    RendererShadowState();
+    void Invalidate();
+
+    int uiDirty;                                       // +0x00
+    int uiVSTextureDirty;                              // +0x04
+    int uiVSTextureStateDirty;                         // +0x08
+    int uiDSTextureDirty;                              // +0x0c
+    int uiDSTextureStateDirty;                         // +0x10
+    int uiPSTextureDirty;                              // +0x14
+    int uiPSTextureStateDirty;                         // +0x18
+    int uiCSTextureDirty;                              // +0x1c
+    int uiCSTextureStateDirty;                         // +0x20
+    int uiCSUAVDirty;                                  // +0x24
+    bool bReadOnlyDepth;                               // +0x28
+    bool bReadOnlyStencil;                             // +0x29
+    bool UsesVertexIndexBuffer;                        // +0x2a
+    int iRenderTargets[8];                             // +0x2c
+    int iDepthStencil;                                 // +0x4c
+    int iDepthStencilSlice;                            // +0x50
+    int iCubeMapRenderTarget;                          // +0x54
+    int iCubeMapRenderTargetView;                      // +0x58
+    int eSetRenderTargetMode[8];                       // +0x5c
+    int eSetDepthStencilMode;                          // +0x7c
+    int eSetCubeMapRenderTargetMode;                   // +0x80
+    int CurrentRenderTargetIndex;                      // +0x84
+    int CurrentDepthStencilTargetIndex;                // +0x88
+    int CurrentCubeMapRenderTargetIndex;               // +0x8c
+    D3D11_VIEWPORT ViewPort;                           // +0x90
+    int eDepthStencilDepthMode;                        // +0xa8
+    int eDepthStencilStencilMode;                      // +0xac
+    int eDepthStencilExMode;                           // +0xb0
+    unsigned int uiStencilRef;                         // +0xb4
+    int eRasterStateFillMode;                          // +0xb8
+    int eRasterStateCullMode;                          // +0xbc
+    int eRasterStateDepthBiasMode;                     // +0xc0
+    int eRasterStateScissorMode;                       // +0xc4
+    int eAlphaBlendMode;                               // +0xc8
+    int eAlphaBlendAlphaToCoverage;                    // +0xcc
+    int eAlphaBlendWriteMode;                          // +0xd0
+    bool bAlphaTestEnabled;                            // +0xd4
+    float fAlphaTestRef;                               // +0xd8
+    int eVSTextureAddressMode[16];                     // +0xdc
+    int eVSTextureFilterMode[16];                      // +0x11c
+    ID3D11ShaderResourceView* pVSTexture[16];          // +0x160
+    unsigned int uiVSTextureMinLodMode[16];            // +0x1e0
+    int eDSTextureAddressMode[16];                     // +0x220
+    int eDSTextureFilterMode[16];                      // +0x260
+    ID3D11ShaderResourceView* pDSTexture[16];          // +0x2a0
+    unsigned int uiDSTextureMinLodMode[16];            // +0x320
+    int ePSTextureAddressMode[16];                     // +0x360
+    int ePSTextureFilterMode[16];                      // +0x3a0
+    ID3D11ShaderResourceView* pPSTexture[16];          // +0x3e0
+    unsigned int uiPSTextureMinLodMode[16];            // +0x460
+    int eCSTextureAddressMode[16];                     // +0x4a0
+    int eCSTextureFilterMode[16];                      // +0x4e0
+    ID3D11ShaderResourceView* pCSTexture[16];          // +0x520
+    unsigned int uiCSTextureMinLodMode[16];            // +0x5a0
+    ID3D11UnorderedAccessView* pCSUAV[8];              // +0x5e0
+    ID3D11Buffer* pVertexConstantBuffer[3];            // +0x620
+    ID3D11Buffer* pPixelConstantBuffer[3];             // +0x638
+    ID3D11Buffer* pDomainConstantBuffer[3];            // +0x650
+    ID3D11Buffer* pHullConstantBuffer[3];              // +0x668
+    unsigned __int64 uiVertexDesc;                     // +0x680
+    VertexShader* pCurrentVertexShader;                // +0x688
+    DomainShader* pCurrentDomainShader;                // +0x690
+    HullShader* pCurrentHullShader;                    // +0x698
+    PixelShader* pCurrentPixelShader;                  // +0x6a0
+    int eTopology;                                     // +0x6a8
+    NiPoint3A PosAdjust;                               // +0x6b0
+    NiPoint3A PreviousPosAdjust;                       // +0x6c0
+    ViewData CameraData;                               // +0x6d0
+    float ClearColor[4];                               // +0x8e0
+    float PreviousClearColor[4];                       // +0x8f0
+    unsigned char ClearStencil;                        // +0x900
+};
+
+RendererShadowState::RendererShadowState()
+    : bReadOnlyDepth(false),
+      bReadOnlyStencil(false),
+      UsesVertexIndexBuffer(true),
+      iCubeMapRenderTarget(-1),
+      iCubeMapRenderTargetView(-1),
+      eSetDepthStencilMode(0),
+      eSetCubeMapRenderTargetMode(0),
+      CurrentRenderTargetIndex(-1),
+      CurrentDepthStencilTargetIndex(-1),
+      CurrentCubeMapRenderTargetIndex(-1),
+      eDepthStencilDepthMode(0),
+      eDepthStencilStencilMode(0),
+      eDepthStencilExMode(0),
+      bAlphaTestEnabled(false),
+      fAlphaTestRef(0.0f),
+      eTopology(4),
+      PosAdjust(NiPoint3_ZERO),
+      PreviousPosAdjust(NiPoint3_ZERO),
+      ClearStencil(0)
+{
+    for (int i = 0; i < 8; ++i) {
+        iRenderTargets[i] = -1;
+        eSetRenderTargetMode[i] = 0;
+    }
+    for (int i = 0; i < 16; ++i) {
+        eDSTextureAddressMode[i] = 0;
+        ePSTextureAddressMode[i] = 0;
+        eCSTextureAddressMode[i] = 0;
+        eDSTextureFilterMode[i] = 3;
+        ePSTextureFilterMode[i] = 3;
+        eCSTextureFilterMode[i] = 3;
+        uiDSTextureMinLodMode[i] = 0;
+        uiPSTextureMinLodMode[i] = 0;
+        uiCSTextureMinLodMode[i] = 0;
+        eVSTextureAddressMode[i] = 0;
+        eVSTextureFilterMode[i] = 3;
+        uiVSTextureMinLodMode[i] = 0;
+    }
+    ClearColor[0] = PreviousClearColor[0] = 0.3f;
+    ClearColor[1] = PreviousClearColor[1] = 0.3f;
+    ClearColor[2] = PreviousClearColor[2] = 0.3f;
+    ClearColor[3] = PreviousClearColor[3] = 1.0f;
+    Invalidate();
+}
+
+}  // namespace BSGraphics
+}   // namespace ns_BSGraphics_RendererShadowState_ctor
+
+// @f4 0x141d1d980
+namespace ns_com_error_ctor {
+extern "C" void* com_error_vftable;
+
+struct com_error {
+    void* vtable;
+    uint32_t unk08;
+    uint32_t unk0c;
+    void* unk10;
+    void* unk18;
+};
+
+extern "C" com_error* com_error_ctor(com_error* self, uint32_t hr, void* msg, bool copy)
+{
+    self->unk08 = hr;
+    self->unk10 = msg;
+    self->unk18 = nullptr;
+    self->vtable = &com_error_vftable;
+    if (msg != nullptr && copy) {
+        void** vt = *reinterpret_cast<void***>(msg);
+        reinterpret_cast<void(*)(void*)>(vt[1])(msg);
+    }
+    return self;
+}
+}   // namespace ns_com_error_ctor
+
+// @f4 0x141d1d9f0
+namespace ns_BSTObjectArena_dtor_BSGraphics {
+struct Slot {
+    uint64_t f0;
+};
+
+struct Block {
+    Slot slots[128];
+    Block* next;
+};
+
+struct LocalBlockQueue {
+    Block* head;
+    Block** tailPtr;
+    Block* tail;
+    Block* freeList;
+    Slot* writeCur;
+    Slot* readCur;
+    uint32_t count;
+
+    void BSTObjectArenaHeapAlloc_Deallocate(Block* blk);
+    void BSTObjectArena_dtor_BSGraphics();
+};
+
+// src: reasoned name (BlockQueue destructor)
+void LocalBlockQueue::BSTObjectArena_dtor_BSGraphics() {
+    while (count != 0) {
+        ++readCur;
+        Slot* end = reinterpret_cast<Slot*>(&head->next);
+        if (readCur >= end) {
+            Block* next = *reinterpret_cast<Block**>(end);
+            if (head == tail) {
+                writeCur = 0;
+                readCur = 0;
+                tailPtr = &head;
+                tail = 0;
+            } else {
+                readCur = next->slots;
+            }
+            BSTObjectArenaHeapAlloc_Deallocate(head);
+            head = next;
+        }
+        --count;
+    }
+    while (head) {
+        Block* next = head->next;
+        if (head == tail) {
+            writeCur = 0;
+            readCur = 0;
+            tailPtr = &head;
+            tail = 0;
+        } else {
+            readCur = next->slots;
+        }
+        BSTObjectArenaHeapAlloc_Deallocate(head);
+        head = next;
+    }
+    tail = 0;
+    writeCur = 0;
+    readCur = 0;
+    tailPtr = &head;
+    while (freeList) {
+        Block* next = freeList->next;
+        BSTObjectArenaHeapAlloc_Deallocate(freeList);
+        freeList = next;
+    }
+}
+}   // namespace ns_BSTObjectArena_dtor_BSGraphics
+
+// @f4 0x141d1db00
+namespace ns_BSTScatterTableBase_dtor_ID3D11InputLayout {
+struct MemoryManager;
+struct EntryValue;
+
+struct HashEntry
+{
+    uintptr_t key;
+    EntryValue* value;
+    HashEntry* next;
+};
+
+struct HashTable
+{
+    uint32_t state;
+    uint32_t capacity;
+    uint32_t freeCount;
+    uint32_t freeCursor;
+    HashEntry* end;
+    void* allocator;
+    HashEntry* entries;
+};
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int32_t MemoryManager_Instance_uiinitFence;
+
+void BSTScatterTableKernel_NoOpFunctor_ID3D11InputLayout(uintptr_t& key, EntryValue*& value);
+void MemoryManager_UpdateInitState(MemoryManager*, int32_t* state);
+void MemoryManager_Deallocate(MemoryManager*, void* allocation, bool aligned);
+
+inline void FreeEntries(HashEntry* entries)
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, entries, false);
+}
+
+void BSTScatterTableBase_dtor_ID3D11InputLayout(HashTable* table)
+{
+    HashEntry* entry = table->entries;
+    if (entry)
+    {
+        uint32_t remaining = table->capacity;
+        while (remaining)
+        {
+            --remaining;
+            if (entry->next)
+            {
+                BSTScatterTableKernel_NoOpFunctor_ID3D11InputLayout(entry->key, entry->value);
+                entry->next = nullptr;
+            }
+            ++entry;
+        }
+        FreeEntries(table->entries);
+        table->capacity = 0;
+        table->freeCount = 0;
+        table->entries = nullptr;
+    }
+    else
+    {
+        table->capacity = 0;
+        table->freeCount = 0;
+    }
+    table->freeCursor = 0;
+}
+}   // namespace ns_BSTScatterTableBase_dtor_ID3D11InputLayout
+
+// @f4 0x141d1dc50
+namespace ns_DirectX_ScratchImage_dtor {
+void DirectX_ScratchImage_Release();
+
+void DirectX_ScratchImage_dtor(void)
+{
+    DirectX_ScratchImage_Release();
+    return;
+}
+}   // namespace ns_DirectX_ScratchImage_dtor
+
+// @f4 0x141d1dc60
+namespace ns_com_error_dtor {
+extern "C" void* com_error_vftable;
+extern "C" void* imp_LocalFree;
+
+struct com_error {
+    void* vtable;
+    uint64_t unk08;
+    void* unk10;
+    void* unk18;
+};
+
+extern "C" void com_error_dtor(com_error* self)
+{
+    self->vtable = &com_error_vftable;
+    void* p = self->unk10;
+    if (p != nullptr) {
+        void** vt = *reinterpret_cast<void***>(p);
+        reinterpret_cast<void(*)(void*)>(vt[2])(p);
+    }
+    void* q = self->unk18;
+    if (q != nullptr) {
+        reinterpret_cast<void(__stdcall*)(void*)>(imp_LocalFree)(q);
+    }
+}
+}   // namespace ns_com_error_dtor
+
+// @f4 0x141d1dcb0
+namespace ns_BSTIOStream_TIStream_BSIOStreamTraits_operator_shr_uint64 {
+void BSIOStreamTraits_Read(unsigned __int64, unsigned __int64, unsigned int);
+
+unsigned __int64 BSTIOStream_TIStream_BSIOStreamTraits_operator_shr_uint64(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
+{
+	BSIOStreamTraits_Read(auiArg0 + 8, auiArg1, 8);
+	return auiArg0;
+}
+}   // namespace ns_BSTIOStream_TIStream_BSIOStreamTraits_operator_shr_uint64
+
+// @f4 0x141d1dd30
+namespace ns_BSTObjectArena_Iterator_operator_eq_BSGraphics {
+class NiObject {
+public:
+    bool BSTObjectArena_Iterator_operator_eq_BSGraphics(const NiObject* other);
+
+    void* vtable;
+};
+
+bool NiObject::BSTObjectArena_Iterator_operator_eq_BSGraphics(const NiObject* other)
+{
+    return vtable == other->vtable;
+}
+}   // namespace ns_BSTObjectArena_Iterator_operator_eq_BSGraphics
+
+// @f4 0x141d1dd40
+namespace ns_BSTObjectArena_Iterator_operator_ne_BSGraphics {
+class NiObject {
+public:
+    bool BSTObjectArena_Iterator_operator_ne_BSGraphics(const NiObject* other);
+
+    void* vtable;
+};
+
+bool NiObject::BSTObjectArena_Iterator_operator_ne_BSGraphics(const NiObject* other)
+{
+    return vtable != other->vtable;
+}
+}   // namespace ns_BSTObjectArena_Iterator_operator_ne_BSGraphics
+
+// @f4 0x141d1dd50
+namespace ns_BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_operator_index {
+struct Object
+{
+    uint64_t* BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_operator_index(uint32_t index) const;
+
+    uint8_t unk00[0x8];
+    uint64_t* items; // 0x08
+};
+
+// The address of the item at the index.
+uint64_t* Object::BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_operator_index(uint32_t index) const
+{
+    return &items[index];
+}
+}   // namespace ns_BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_operator_index
+
+// @f4 0x141d1dd60
+namespace ns_BSTObjectArena_Iterator_operator_mul_BSGraphics {
+struct Object
+{
+    uint64_t value; // 0x00
+};
+
+// Returns the 64-bit field at offset 0x0.
+uint64_t BSTObjectArena_Iterator_operator_mul_BSGraphics(const Object* object)
+{
+    return object->value;
+}
+}   // namespace ns_BSTObjectArena_Iterator_operator_mul_BSGraphics
+
+// @f4 0x141d1dd70
+namespace ns_BSTObjectArena_Iterator_operator_inc_BSGraphics {
+// src: REASONED advances the iterator and follows the next chunk when the current one ends.
+uintptr_t* AdvanceChunkIteratorBy8ToBoundary400(uintptr_t* fields) {
+    const uintptr_t chunk = fields[1];
+    fields[0] += 0x8;
+    const uintptr_t end = chunk + 0x400;
+    if (fields[0] >= end) {
+        fields[1] = *reinterpret_cast<const uintptr_t*>(end);
+        if (fields[1]) {
+            fields[0] = fields[1];
+        }
+    }
+    return fields;
+}
+}   // namespace ns_BSTObjectArena_Iterator_operator_inc_BSGraphics
+
+// @f4 0x141d1dda0
+namespace ns_BSContainer_HashMapDeleter_operator_call_uint64 {
+class Arg2;
+
+class Arg2
+{
+
+public:
+	virtual void V0();
+	virtual void V1();
+	virtual void V2();
+};
+
+unsigned int BSContainer_HashMapDeleter_operator_call_uint64(void*, void*, Arg2* apArg2)
+{
+	apArg2->V2();
+	return 1;
+}
+}   // namespace ns_BSContainer_HashMapDeleter_operator_call_uint64
+
+// @f4 0x141d1ddc0
+namespace ns_BSTObjectArena_scalar_deleting_dtor_BSGraphics {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+void BSTObjectArena_dtor_BSGraphics(void*, int);
+
+void* BSTObjectArena_scalar_deleting_dtor_BSGraphics(void* apArg1, int apArg2)
+{
+    BSTObjectArena_dtor_BSGraphics(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_BSTObjectArena_scalar_deleting_dtor_BSGraphics
+
+// @f4 0x141d1de20
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_ID3D11InputLayout {
+extern int MemoryManager_Instance_uiinitFence;
+extern uint64_t MemoryManager_Instance_cbuffer;
+
+struct OwnedObject
+{
+    uint64_t unk00;
+    uint64_t unk08;
+    void* payload;             // 0x10
+};
+
+void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
+void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
+
+void* BSTScatterTableEntry_scalar_deleting_dtor_ID3D11InputLayout(OwnedObject* object, uint32_t flags)
+{
+    object->payload = 0;
+
+    if (flags & 1)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+    }
+    return object;
+}
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_ID3D11InputLayout
+
+// @f4 0x141d1de70
+namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_scalar_deleting_dtor_32_BSGraphics {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+void BSSmallBlockAllocatorUtil_UserPoolBase_dtor(void*, int);
+
+void* BSSmallBlockAllocatorUtil_TLockingUserPool_scalar_deleting_dtor_32_BSGraphics(void* apArg1, int apArg2)
+{
+    BSSmallBlockAllocatorUtil_UserPoolBase_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_scalar_deleting_dtor_32_BSGraphics
+
+// @f4 0x141d1ded0
+namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_scalar_deleting_dtor_40_BSGraphics {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+void BSSmallBlockAllocatorUtil_UserPoolBase_dtor(void*, int);
+
+void* BSSmallBlockAllocatorUtil_TLockingUserPool_scalar_deleting_dtor_40_BSGraphics(void* apArg1, int apArg2)
+{
+    BSSmallBlockAllocatorUtil_UserPoolBase_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_scalar_deleting_dtor_40_BSGraphics
+
+// @f4 0x141d1df30
+namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_scalar_deleting_dtor_48_BSGraphics {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+void BSSmallBlockAllocatorUtil_UserPoolBase_dtor(void*, int);
+
+void* BSSmallBlockAllocatorUtil_TLockingUserPool_scalar_deleting_dtor_48_BSGraphics(void* apArg1, int apArg2)
+{
+    BSSmallBlockAllocatorUtil_UserPoolBase_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_scalar_deleting_dtor_48_BSGraphics
+
+// @f4 0x141d1df90
+namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_scalar_deleting_dtor_56_BSGraphics {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+void BSSmallBlockAllocatorUtil_UserPoolBase_dtor(void*, int);
+
+void* BSSmallBlockAllocatorUtil_TLockingUserPool_scalar_deleting_dtor_56_BSGraphics(void* apArg1, int apArg2)
+{
+    BSSmallBlockAllocatorUtil_UserPoolBase_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_scalar_deleting_dtor_56_BSGraphics
+
+// @f4 0x141d1dff0
+namespace ns_com_error_scalar_deleting_dtor {
+struct MemoryManager;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int32_t MemoryManager_Instance_uiinitFence;
+extern const void* const com_error_vftable[];
+extern "C" __declspec(dllimport) void* LocalFree(void* memory);
+
+void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
+
+struct ErrorInfo
+{
+    virtual long QueryInterface(const void* interfaceId, void** result);
+    virtual unsigned long AddRef();
+    virtual unsigned long Release();
+};
+
+struct ComError
+{
+    const void* dispatch;
+    long result;
+    ErrorInfo* errorInfo;
+    wchar_t* message;
+
+    ComError* com_error_scalar_deleting_dtor(uint32_t deletionFlags);
+};
+
+ComError* ComError::com_error_scalar_deleting_dtor(uint32_t deletionFlags)
+{
+    dispatch = com_error_vftable;
+    if (errorInfo)
+        errorInfo->Release();
+    if (message)
+        LocalFree(message);
+
+    if (deletionFlags & 1)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+    }
+    return this;
+}
+}   // namespace ns_com_error_scalar_deleting_dtor
+
+// @f4 0x141d1e070
+namespace ns_BSTObjectArena_Add_BSGraphics {
+void* BSTObjectArena_Reserve_BSGraphics(void*, void*);
+
+int BSTObjectArena_Add_BSGraphics(void* apArg1, void* apArg2)
+{
+    void* result = BSTObjectArena_Reserve_BSGraphics(apArg1, apArg2);
+    if (result != 0)
+    {
+        *(void**)result = *(void**)apArg2;
+    }
+    int value = *(int*)((uint8_t*)apArg1 + 0x30);
+    value--;
+    return value;
+}
+}   // namespace ns_BSTObjectArena_Add_BSGraphics
+
+// @f4 0x141d1e0a0
+namespace ns_BSTLocklessQueue_PtrMultiProdCons_unsigned_int_4_0_Add {
+struct LockFreeQueue {
+    void* items[0x4];
+    uint64_t gap0_00;
+    uint64_t gap0_01;
+    uint64_t gap0_02;
+    uint64_t gap0_03;
+    uint64_t gap0_04;
+    uint64_t gap0_05;
+    uint64_t gap0_06;
+    uint64_t gap0_07;
+    uint64_t gap0_08;
+    uint64_t gap0_09;
+    uint64_t gap0_10;
+    uint64_t gap0_11;
+    volatile long readHead;
+    uint32_t pad00;
+    uint64_t gap1_00;
+    uint64_t gap1_01;
+    uint64_t gap1_02;
+    uint64_t gap1_03;
+    uint64_t gap1_04;
+    uint64_t gap1_05;
+    uint64_t gap1_06;
+    uint64_t gap1_07;
+    uint64_t gap1_08;
+    uint64_t gap1_09;
+    uint64_t gap1_10;
+    uint64_t gap1_11;
+    uint64_t gap1_12;
+    uint64_t gap1_13;
+    uint64_t gap1_14;
+    volatile long readTail;
+    uint32_t pad01;
+    uint64_t gap2_00;
+    uint64_t gap2_01;
+    uint64_t gap2_02;
+    uint64_t gap2_03;
+    uint64_t gap2_04;
+    uint64_t gap2_05;
+    uint64_t gap2_06;
+    uint64_t gap2_07;
+    uint64_t gap2_08;
+    uint64_t gap2_09;
+    uint64_t gap2_10;
+    uint64_t gap2_11;
+    uint64_t gap2_12;
+    uint64_t gap2_13;
+    uint64_t gap2_14;
+    volatile long writeTail;
+    uint32_t pad02;
+    uint64_t gap3_00;
+    uint64_t gap3_01;
+    uint64_t gap3_02;
+    uint64_t gap3_03;
+    uint64_t gap3_04;
+    uint64_t gap3_05;
+    uint64_t gap3_06;
+    uint64_t gap3_07;
+    uint64_t gap3_08;
+    uint64_t gap3_09;
+    uint64_t gap3_10;
+    uint64_t gap3_11;
+    uint64_t gap3_12;
+    uint64_t gap3_13;
+    uint64_t gap3_14;
+    volatile long writeHead;
+
+    void BSTLocklessQueue_PtrMultiProdCons_unsigned_int_4_0_Add(void* item);
+};
+
+// Pushes an item into a lock-free ring buffer and advances the write tail.
+// src: reasoned name
+void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_unsigned_int_4_0_Add(void* item) {
+    long head;
+    for (head = writeHead; ; head = writeHead) {
+        if (((readTail ^ (head + 1)) & 0x3) == 0) {
+            Sleep(0);
+        } else if (_InterlockedCompareExchange(&writeHead, head + 1, head) == head) {
+            break;
+        }
+    }
+    items[head & 0x3] = item;
+    long tail = writeTail;
+    if (items[tail & 0x3]) {
+        do {
+            if (writeTail == writeHead) {
+                break;
+            }
+            if (_InterlockedCompareExchange(&writeTail, tail + 1, tail) != tail) {
+                break;
+            }
+            tail = writeTail;
+        } while (items[tail & 0x3]);
+    }
+}
+}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_unsigned_int_4_0_Add
+
+// @f4 0x141d1e160
+namespace ns_BSTLocklessQueue_PtrMultiProdCons_unsigned_int_256_0_Add {
+extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
+
+// Lock-free ring of 256 pointers with separate reserve and publish cursors.
+struct LockFreePointerRing {
+    void* slots[256];
+    char pad800[0x80];
+    volatile long readIndex;
+    char pad884[0x7c];
+    volatile long publishIndex;
+    char pad904[0x7c];
+    volatile long reserveIndex;
+};
+
+// src: reasoned name (reserves a slot, stores the item, then advances the publish cursor over filled slots)
+void PushPointer(LockFreePointerRing* ring, void* item)
+{
+    long reserved = ring->reserveIndex;
+    for (;;) {
+        if (((ring->readIndex ^ (reserved + 1)) & 0xff) == 0) {
+            Sleep(0);
+            reserved = ring->reserveIndex;
+            continue;
+        }
+        if (_InterlockedCompareExchange(&ring->reserveIndex, reserved + 1, reserved) == reserved) {
+            break;
+        }
+        reserved = ring->reserveIndex;
+    }
+    ring->slots[reserved & 0xff] = item;
+    long published = ring->publishIndex;
+    while (ring->slots[published & 0xff]) {
+        if (ring->publishIndex == ring->reserveIndex) {
+            break;
+        }
+        if (_InterlockedCompareExchange(&ring->publishIndex, published + 1, published) != published) {
+            break;
+        }
+        published = ring->publishIndex;
+    }
+}
+}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_unsigned_int_256_0_Add
+
+// @f4 0x141d1e210
+namespace ns_BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0_Add {
+struct LockFreeQueue {
+    void* items[0x20];
+    volatile long readHead;
+    uint32_t pad00;
+    uint64_t gap1_00;
+    uint64_t gap1_01;
+    uint64_t gap1_02;
+    uint64_t gap1_03;
+    uint64_t gap1_04;
+    uint64_t gap1_05;
+    uint64_t gap1_06;
+    uint64_t gap1_07;
+    uint64_t gap1_08;
+    uint64_t gap1_09;
+    uint64_t gap1_10;
+    uint64_t gap1_11;
+    uint64_t gap1_12;
+    uint64_t gap1_13;
+    uint64_t gap1_14;
+    volatile long readTail;
+    uint32_t pad01;
+    uint64_t gap2_00;
+    uint64_t gap2_01;
+    uint64_t gap2_02;
+    uint64_t gap2_03;
+    uint64_t gap2_04;
+    uint64_t gap2_05;
+    uint64_t gap2_06;
+    uint64_t gap2_07;
+    uint64_t gap2_08;
+    uint64_t gap2_09;
+    uint64_t gap2_10;
+    uint64_t gap2_11;
+    uint64_t gap2_12;
+    uint64_t gap2_13;
+    uint64_t gap2_14;
+    volatile long writeTail;
+    uint32_t pad02;
+    uint64_t gap3_00;
+    uint64_t gap3_01;
+    uint64_t gap3_02;
+    uint64_t gap3_03;
+    uint64_t gap3_04;
+    uint64_t gap3_05;
+    uint64_t gap3_06;
+    uint64_t gap3_07;
+    uint64_t gap3_08;
+    uint64_t gap3_09;
+    uint64_t gap3_10;
+    uint64_t gap3_11;
+    uint64_t gap3_12;
+    uint64_t gap3_13;
+    uint64_t gap3_14;
+    volatile long writeHead;
+
+    void BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0_Add(void* item);
+};
+
+// Pushes an item into a lock-free ring buffer and advances the write tail.
+// src: reasoned name
+void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0_Add(void* item) {
+    long head;
+    for (head = writeHead; ; head = writeHead) {
+        if (((readTail ^ (head + 1)) & 0x1f) == 0) {
+            Sleep(0);
+        } else if (_InterlockedCompareExchange(&writeHead, head + 1, head) == head) {
+            break;
+        }
+    }
+    items[head & 0x1f] = item;
+    long tail = writeTail;
+    if (items[tail & 0x1f]) {
+        do {
+            if (writeTail == writeHead) {
+                break;
+            }
+            if (_InterlockedCompareExchange(&writeTail, tail + 1, tail) != tail) {
+                break;
+            }
+            tail = writeTail;
+        } while (items[tail & 0x1f]);
+    }
+}
+}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0_Add
+
+// @f4 0x141d1e2d0
+namespace ns_BSTLocklessQueue_PtrMultiProdCons_ID3D11Query_256_0_Add {
+extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
+
+// Lock-free ring of 256 pointers with separate reserve and publish cursors.
+struct LockFreePointerRing {
+    void* slots[256];
+    char pad800[0x80];
+    volatile long readIndex;
+    char pad884[0x7c];
+    volatile long publishIndex;
+    char pad904[0x7c];
+    volatile long reserveIndex;
+};
+
+// src: reasoned name (reserves a slot, stores the item, then advances the publish cursor over filled slots)
+void PushPointer(LockFreePointerRing* ring, void* item)
+{
+    long reserved = ring->reserveIndex;
+    for (;;) {
+        if (((ring->readIndex ^ (reserved + 1)) & 0xff) == 0) {
+            Sleep(0);
+            reserved = ring->reserveIndex;
+            continue;
+        }
+        if (_InterlockedCompareExchange(&ring->reserveIndex, reserved + 1, reserved) == reserved) {
+            break;
+        }
+        reserved = ring->reserveIndex;
+    }
+    ring->slots[reserved & 0xff] = item;
+    long published = ring->publishIndex;
+    while (ring->slots[published & 0xff]) {
+        if (ring->publishIndex == ring->reserveIndex) {
+            break;
+        }
+        if (_InterlockedCompareExchange(&ring->publishIndex, published + 1, published) != published) {
+            break;
+        }
+        published = ring->publishIndex;
+    }
+}
+}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_ID3D11Query_256_0_Add
+
+// @f4 0x141d1e380
+namespace ns_BSTLocklessQueue_PtrMultiProdCons_BSGraphics_OcclusionQuery_512_0_Add {
+struct LockFreeQueue {
+    void* items[0x200];
+    volatile long readHead;
+    uint32_t pad00;
+    uint64_t gap1_00;
+    uint64_t gap1_01;
+    uint64_t gap1_02;
+    uint64_t gap1_03;
+    uint64_t gap1_04;
+    uint64_t gap1_05;
+    uint64_t gap1_06;
+    uint64_t gap1_07;
+    uint64_t gap1_08;
+    uint64_t gap1_09;
+    uint64_t gap1_10;
+    uint64_t gap1_11;
+    uint64_t gap1_12;
+    uint64_t gap1_13;
+    uint64_t gap1_14;
+    volatile long readTail;
+    uint32_t pad01;
+    uint64_t gap2_00;
+    uint64_t gap2_01;
+    uint64_t gap2_02;
+    uint64_t gap2_03;
+    uint64_t gap2_04;
+    uint64_t gap2_05;
+    uint64_t gap2_06;
+    uint64_t gap2_07;
+    uint64_t gap2_08;
+    uint64_t gap2_09;
+    uint64_t gap2_10;
+    uint64_t gap2_11;
+    uint64_t gap2_12;
+    uint64_t gap2_13;
+    uint64_t gap2_14;
+    volatile long writeTail;
+    uint32_t pad02;
+    uint64_t gap3_00;
+    uint64_t gap3_01;
+    uint64_t gap3_02;
+    uint64_t gap3_03;
+    uint64_t gap3_04;
+    uint64_t gap3_05;
+    uint64_t gap3_06;
+    uint64_t gap3_07;
+    uint64_t gap3_08;
+    uint64_t gap3_09;
+    uint64_t gap3_10;
+    uint64_t gap3_11;
+    uint64_t gap3_12;
+    uint64_t gap3_13;
+    uint64_t gap3_14;
+    volatile long writeHead;
+
+    void BSTLocklessQueue_PtrMultiProdCons_BSGraphics_OcclusionQuery_512_0_Add(void* item);
+};
+
+// Pushes an item into a lock-free ring buffer and advances the write tail.
+// src: reasoned name
+void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_BSGraphics_OcclusionQuery_512_0_Add(void* item) {
+    long head;
+    for (head = writeHead; ; head = writeHead) {
+        if (((readTail ^ (head + 1)) & 0x1ff) == 0) {
+            Sleep(0);
+        } else if (_InterlockedCompareExchange(&writeHead, head + 1, head) == head) {
+            break;
+        }
+    }
+    items[head & 0x1ff] = item;
+    long tail = writeTail;
+    if (items[tail & 0x1ff]) {
+        do {
+            if (writeTail == writeHead) {
+                break;
+            }
+            if (_InterlockedCompareExchange(&writeTail, tail + 1, tail) != tail) {
+                break;
+            }
+            tail = writeTail;
+        } while (items[tail & 0x1ff]);
+    }
+}
+}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_BSGraphics_OcclusionQuery_512_0_Add
+
+// @f4 0x141d1e450
+namespace ns_BSTLocklessQueue_ObjQueueBase_AllocAndProduce_4_2 {
+struct Object;
+
+struct Object
+{
+    uint8_t unknown000[0x80];
+    uint8_t unknown080[0x280];
+    uint8_t unknown300[0x8];
+};
+
+void BSTLocklessQueue_PtrMultiProdCons_unsigned_int_4_0_Add(uint8_t*, uint32_t*);
+uint32_t* BSTLocklessQueue_PtrMultiProdCons_unsigned_int_4_0_Next(uint8_t*);
+
+bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_4_2(Object* object, uint32_t* entry)
+{
+    uint32_t* node;
+
+    node = BSTLocklessQueue_PtrMultiProdCons_unsigned_int_4_0_Next(object->unknown300);
+    if (node == NULL)
+    {
+        return false;
+    }
+    *node = *entry;
+    BSTLocklessQueue_PtrMultiProdCons_unsigned_int_4_0_Add(object->unknown080, node);
+    return true;
+}
+}   // namespace ns_BSTLocklessQueue_ObjQueueBase_AllocAndProduce_4_2
+
+// @f4 0x141d1e4a0
+namespace ns_BSTLocklessQueue_ObjQueueBase_AllocAndProduce_uint_256 {
+extern "C" void* BSTLocklessQueue_PtrMultiProdCons_unsigned_int_256_0_Next(void* self);
+extern "C" void BSTLocklessQueue_PtrMultiProdCons_unsigned_int_256_0_Add(void* ring, void* ptr);
+
+struct Cls {
+    uint8_t unk00[0x200];
+    uint8_t ring[0xa00];
+    uint8_t unkC00[0x400];
+};
+
+extern "C" bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_uint_256(Cls* self, uint32_t* value)
+{
+    void* slot = BSTLocklessQueue_PtrMultiProdCons_unsigned_int_256_0_Next(&self->unkC00[0]);
+    if (slot == nullptr) {
+        return false;
+    }
+    *static_cast<uint32_t*>(slot) = *value;
+    BSTLocklessQueue_PtrMultiProdCons_unsigned_int_256_0_Add(&self->ring[0], slot);
+    return true;
+}
+}   // namespace ns_BSTLocklessQueue_ObjQueueBase_AllocAndProduce_uint_256
+
+// @f4 0x141d1e4f0
+namespace ns_BSTLocklessQueue_ObjQueueBase_AllocAndProduce_uint_16 {
+extern "C" void* BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0_Next(void* self);
+extern "C" void BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0_Add(void* self, void* value);
+
+struct Cls {
+    uint8_t unk00[0x80];
+    uint8_t unk80[0x300];
+};
+
+extern "C" bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_uint_16(Cls* self, uint32_t* value)
+{
+    void* base = self;
+    void* result = BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0_Next(static_cast<uint8_t*>(base) + 0x380);
+    if (result == nullptr) {
+        return false;
+    }
+    *static_cast<uint32_t*>(result) = *value;
+    BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0_Add(static_cast<uint8_t*>(base) + 0x80, result);
+    return true;
+}
+}   // namespace ns_BSTLocklessQueue_ObjQueueBase_AllocAndProduce_uint_16
+
+// @f4 0x141d1e570
+namespace ns_BSTScatterTableHeapAllocator_Allocate_ID3D11InputLayout {
+class MemoryManager;
+class ArrayAllocator;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
+extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
+
+void* BSTScatterTableHeapAllocator_Allocate_ID3D11InputLayout(ArrayAllocator*, uint32_t count)
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+    const size_t elementSize = 24;
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+}
+}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_ID3D11InputLayout
+
+// @f4 0x141d1e5c0
+namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_32_BSGraphics {
+extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t dwMilliseconds);
+
+class BSSmallBlockAllocator;
+
+struct SpinBackoff {
+    uint32_t uiCount;
+    __forceinline SpinBackoff() : uiCount(0) {}
+    __forceinline void Wait()
+    {
+        if (uiCount < 10000) {
+            ++uiCount;
+            Sleep(0);
+        } else {
+            Sleep(1);
+        }
+    }
+};
+
+class BSNonReentrantSpinLock {
+public:
+    union {
+        uint32_t uiLock;
+        long lLock;
+    };
+
+    __forceinline void Lock()
+    {
+        SpinBackoff spin;
+        if (_InterlockedCompareExchange(&lLock, 1, 0) != 0) {
+            do {
+                spin.Wait();
+            } while (_InterlockedCompareExchange(&lLock, 1, 0) != 0);
+        }
+        _mm_mfence();
+    }
+
+    __forceinline void Unlock()
+    {
+        _mm_mfence();
+        _InterlockedExchange(&lLock, 0);
+    }
+};
+
+namespace BSGraphics {
+struct ResourceCacheAllocator {};
+}
+
+namespace BSSmallBlockAllocatorUtil {
+
+struct BlockPage;
+
+struct Pool {
+    BlockPage* pPageList;
+    BlockPage* pCurrAlloc;
+    uint32_t TotalFreeBlocks;
+    uint32_t TotalAllocatedBlocks;
+    uint32_t TotalBytes;
+    uint32_t ElementSize;
+};
+
+class UserPoolBase {
+public:
+    virtual ~UserPoolBase();
+
+protected:
+    Pool MyPool;
+    BSSmallBlockAllocator* pOwner;
+    uint32_t InitialReserve;
+    uint32_t BatchModeEnableCount;
+
+    void* BaseAllocate();
+    void BaseDeallocate(void* apPtr);
+};
+
+template <class TAlloc>
+class ExternalAllocHelper {
+public:
+    void* ExternalAlloc(Pool& arPool);
+    bool ExternalDealloc(void* apPtr, Pool& arPool);
+};
+
+template <int N, class TAlloc, class TLock>
+class TLockingUserPool : public UserPoolBase, public ExternalAllocHelper<TAlloc> {
+public:
+    TLock MyLock;
+
+    void* Allocate();
+    void Deallocate(void* apPtr);
+};
+
+// src: PC_PDB_2019 0x141d1e5c0
+template <>
+void* TLockingUserPool<32, BSGraphics::ResourceCacheAllocator, BSNonReentrantSpinLock>::Allocate()
+{
+    BSAutoLock<BSNonReentrantSpinLock> l(MyLock);
+    if (pOwner) {
+        return BaseAllocate();
+    }
+    return this->ExternalAlloc(MyPool);
+}
+
+} // namespace BSSmallBlockAllocatorUtil
+}   // namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_32_BSGraphics
+
+// @f4 0x141d1e670
+namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_40_BSGraphics {
+extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t dwMilliseconds);
+
+class BSSmallBlockAllocator;
+
+struct SpinBackoff {
+    uint32_t uiCount;
+    __forceinline SpinBackoff() : uiCount(0) {}
+    __forceinline void Wait()
+    {
+        if (uiCount < 10000) {
+            ++uiCount;
+            Sleep(0);
+        } else {
+            Sleep(1);
+        }
+    }
+};
+
+class BSNonReentrantSpinLock {
+public:
+    union {
+        uint32_t uiLock;
+        long lLock;
+    };
+
+    __forceinline void Lock()
+    {
+        SpinBackoff spin;
+        if (_InterlockedCompareExchange(&lLock, 1, 0) != 0) {
+            do {
+                spin.Wait();
+            } while (_InterlockedCompareExchange(&lLock, 1, 0) != 0);
+        }
+        _mm_mfence();
+    }
+
+    __forceinline void Unlock()
+    {
+        _mm_mfence();
+        _InterlockedExchange(&lLock, 0);
+    }
+};
+
+namespace BSGraphics {
+struct ResourceCacheAllocator {};
+}
+
+namespace BSSmallBlockAllocatorUtil {
+
+struct BlockPage;
+
+struct Pool {
+    BlockPage* pPageList;
+    BlockPage* pCurrAlloc;
+    uint32_t TotalFreeBlocks;
+    uint32_t TotalAllocatedBlocks;
+    uint32_t TotalBytes;
+    uint32_t ElementSize;
+};
+
+class UserPoolBase {
+public:
+    virtual ~UserPoolBase();
+
+protected:
+    Pool MyPool;
+    BSSmallBlockAllocator* pOwner;
+    uint32_t InitialReserve;
+    uint32_t BatchModeEnableCount;
+
+    void* BaseAllocate();
+    void BaseDeallocate(void* apPtr);
+};
+
+template <class TAlloc>
+class ExternalAllocHelper {
+public:
+    void* ExternalAlloc(Pool& arPool);
+    bool ExternalDealloc(void* apPtr, Pool& arPool);
+};
+
+template <int N, class TAlloc, class TLock>
+class TLockingUserPool : public UserPoolBase, public ExternalAllocHelper<TAlloc> {
+public:
+    TLock MyLock;
+
+    void* Allocate();
+    void Deallocate(void* apPtr);
+};
+
+// src: PC_PDB_2019 0x141d1e670
+template <>
+void* TLockingUserPool<40, BSGraphics::ResourceCacheAllocator, BSNonReentrantSpinLock>::Allocate()
+{
+    BSAutoLock<BSNonReentrantSpinLock> l(MyLock);
+    if (pOwner) {
+        return BaseAllocate();
+    }
+    return this->ExternalAlloc(MyPool);
+}
+
+} // namespace BSSmallBlockAllocatorUtil
+}   // namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_40_BSGraphics
+
+// @f4 0x141d1e720
+namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_48_BSGraphics {
+extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t dwMilliseconds);
+
+class BSSmallBlockAllocator;
+
+struct SpinBackoff {
+    uint32_t uiCount;
+    __forceinline SpinBackoff() : uiCount(0) {}
+    __forceinline void Wait()
+    {
+        if (uiCount < 10000) {
+            ++uiCount;
+            Sleep(0);
+        } else {
+            Sleep(1);
+        }
+    }
+};
+
+class BSNonReentrantSpinLock {
+public:
+    union {
+        uint32_t uiLock;
+        long lLock;
+    };
+
+    __forceinline void Lock()
+    {
+        SpinBackoff spin;
+        if (_InterlockedCompareExchange(&lLock, 1, 0) != 0) {
+            do {
+                spin.Wait();
+            } while (_InterlockedCompareExchange(&lLock, 1, 0) != 0);
+        }
+        _mm_mfence();
+    }
+
+    __forceinline void Unlock()
+    {
+        _mm_mfence();
+        _InterlockedExchange(&lLock, 0);
+    }
+};
+
+namespace BSGraphics {
+struct ResourceCacheAllocator {};
+}
+
+namespace BSSmallBlockAllocatorUtil {
+
+struct BlockPage;
+
+struct Pool {
+    BlockPage* pPageList;
+    BlockPage* pCurrAlloc;
+    uint32_t TotalFreeBlocks;
+    uint32_t TotalAllocatedBlocks;
+    uint32_t TotalBytes;
+    uint32_t ElementSize;
+};
+
+class UserPoolBase {
+public:
+    virtual ~UserPoolBase();
+
+protected:
+    Pool MyPool;
+    BSSmallBlockAllocator* pOwner;
+    uint32_t InitialReserve;
+    uint32_t BatchModeEnableCount;
+
+    void* BaseAllocate();
+    void BaseDeallocate(void* apPtr);
+};
+
+template <class TAlloc>
+class ExternalAllocHelper {
+public:
+    void* ExternalAlloc(Pool& arPool);
+    bool ExternalDealloc(void* apPtr, Pool& arPool);
+};
+
+template <int N, class TAlloc, class TLock>
+class TLockingUserPool : public UserPoolBase, public ExternalAllocHelper<TAlloc> {
+public:
+    TLock MyLock;
+
+    void* Allocate();
+    void Deallocate(void* apPtr);
+};
+
+// src: PC_PDB_2019 0x141d1e720
+template <>
+void* TLockingUserPool<48, BSGraphics::ResourceCacheAllocator, BSNonReentrantSpinLock>::Allocate()
+{
+    BSAutoLock<BSNonReentrantSpinLock> l(MyLock);
+    if (pOwner) {
+        return BaseAllocate();
+    }
+    return this->ExternalAlloc(MyPool);
+}
+
+} // namespace BSSmallBlockAllocatorUtil
+}   // namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_48_BSGraphics
+
+// @f4 0x141d1e7d0
+namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_56_BSGraphics {
+extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t dwMilliseconds);
+
+class BSSmallBlockAllocator;
+
+struct SpinBackoff {
+    uint32_t uiCount;
+    __forceinline SpinBackoff() : uiCount(0) {}
+    __forceinline void Wait()
+    {
+        if (uiCount < 10000) {
+            ++uiCount;
+            Sleep(0);
+        } else {
+            Sleep(1);
+        }
+    }
+};
+
+class BSNonReentrantSpinLock {
+public:
+    union {
+        uint32_t uiLock;
+        long lLock;
+    };
+
+    __forceinline void Lock()
+    {
+        SpinBackoff spin;
+        if (_InterlockedCompareExchange(&lLock, 1, 0) != 0) {
+            do {
+                spin.Wait();
+            } while (_InterlockedCompareExchange(&lLock, 1, 0) != 0);
+        }
+        _mm_mfence();
+    }
+
+    __forceinline void Unlock()
+    {
+        _mm_mfence();
+        _InterlockedExchange(&lLock, 0);
+    }
+};
+
+namespace BSGraphics {
+struct ResourceCacheAllocator {};
+}
+
+namespace BSSmallBlockAllocatorUtil {
+
+struct BlockPage;
+
+struct Pool {
+    BlockPage* pPageList;
+    BlockPage* pCurrAlloc;
+    uint32_t TotalFreeBlocks;
+    uint32_t TotalAllocatedBlocks;
+    uint32_t TotalBytes;
+    uint32_t ElementSize;
+};
+
+class UserPoolBase {
+public:
+    virtual ~UserPoolBase();
+
+protected:
+    Pool MyPool;
+    BSSmallBlockAllocator* pOwner;
+    uint32_t InitialReserve;
+    uint32_t BatchModeEnableCount;
+
+    void* BaseAllocate();
+    void BaseDeallocate(void* apPtr);
+};
+
+template <class TAlloc>
+class ExternalAllocHelper {
+public:
+    void* ExternalAlloc(Pool& arPool);
+    bool ExternalDealloc(void* apPtr, Pool& arPool);
+};
+
+template <int N, class TAlloc, class TLock>
+class TLockingUserPool : public UserPoolBase, public ExternalAllocHelper<TAlloc> {
+public:
+    TLock MyLock;
+
+    void* Allocate();
+    void Deallocate(void* apPtr);
+};
+
+// src: PC_PDB_2019 0x141d1e7d0
+template <>
+void* TLockingUserPool<56, BSGraphics::ResourceCacheAllocator, BSNonReentrantSpinLock>::Allocate()
+{
+    BSAutoLock<BSNonReentrantSpinLock> l(MyLock);
+    if (pOwner) {
+        return BaseAllocate();
+    }
+    return this->ExternalAlloc(MyPool);
+}
+
+} // namespace BSSmallBlockAllocatorUtil
+}   // namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_56_BSGraphics
+
+// @f4 0x141d1e880
+namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_64_BSGraphics {
+extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t dwMilliseconds);
+
+class BSSmallBlockAllocator;
+
+struct SpinBackoff {
+    uint32_t uiCount;
+    __forceinline SpinBackoff() : uiCount(0) {}
+    __forceinline void Wait()
+    {
+        if (uiCount < 10000) {
+            ++uiCount;
+            Sleep(0);
+        } else {
+            Sleep(1);
+        }
+    }
+};
+
+class BSNonReentrantSpinLock {
+public:
+    union {
+        uint32_t uiLock;
+        long lLock;
+    };
+
+    __forceinline void Lock()
+    {
+        SpinBackoff spin;
+        if (_InterlockedCompareExchange(&lLock, 1, 0) != 0) {
+            do {
+                spin.Wait();
+            } while (_InterlockedCompareExchange(&lLock, 1, 0) != 0);
+        }
+        _mm_mfence();
+    }
+
+    __forceinline void Unlock()
+    {
+        _mm_mfence();
+        _InterlockedExchange(&lLock, 0);
+    }
+};
+
+namespace BSGraphics {
+struct ResourceCacheAllocator {};
+}
+
+namespace BSSmallBlockAllocatorUtil {
+
+struct BlockPage;
+
+struct Pool {
+    BlockPage* pPageList;
+    BlockPage* pCurrAlloc;
+    uint32_t TotalFreeBlocks;
+    uint32_t TotalAllocatedBlocks;
+    uint32_t TotalBytes;
+    uint32_t ElementSize;
+};
+
+class UserPoolBase {
+public:
+    virtual ~UserPoolBase();
+
+protected:
+    Pool MyPool;
+    BSSmallBlockAllocator* pOwner;
+    uint32_t InitialReserve;
+    uint32_t BatchModeEnableCount;
+
+    void* BaseAllocate();
+    void BaseDeallocate(void* apPtr);
+};
+
+template <class TAlloc>
+class ExternalAllocHelper {
+public:
+    void* ExternalAlloc(Pool& arPool);
+    bool ExternalDealloc(void* apPtr, Pool& arPool);
+};
+
+template <int N, class TAlloc, class TLock>
+class TLockingUserPool : public UserPoolBase, public ExternalAllocHelper<TAlloc> {
+public:
+    TLock MyLock;
+
+    void* Allocate();
+    void Deallocate(void* apPtr);
+};
+
+// src: PC_PDB_2019 0x141d1e880
+template <>
+void* TLockingUserPool<64, BSGraphics::ResourceCacheAllocator, BSNonReentrantSpinLock>::Allocate()
+{
+    BSAutoLock<BSNonReentrantSpinLock> l(MyLock);
+    if (pOwner) {
+        return BaseAllocate();
+    }
+    return this->ExternalAlloc(MyPool);
+}
+
+} // namespace BSSmallBlockAllocatorUtil
+}   // namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_64_BSGraphics
+
+// @f4 0x141d1e930
+namespace ns_BSGraphics_ResourceCacheAllocator_Allocate {
+class MemoryManager;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
+extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
+
+void* BSGraphics_ResourceCacheAllocator_Allocate(size_t bytes)
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, bytes, 0, false);
+}
+}   // namespace ns_BSGraphics_ResourceCacheAllocator_Allocate
+
+// @f4 0x141d1e9c0
+namespace ns_BSGraphics_Renderer_AlphaBlendStateSetMode {
+// Sub-block of the per-thread state: a flags word at its start and a cached value 0xc8 bytes further in.
+struct DirtyCachedBlock {
+    uint32_t flags;
+    char pad[0xc4];
+    int cachedValue;
+};
+
+// Owner of the sub-block, which sits at offset 0x1b70.
+struct StateHolder {
+    char pad[0x1b70];
+    DirtyCachedBlock block;
+};
+
+// Thread-local state pointer and the process-wide fallback used when the thread has none.
+extern __declspec(thread) StateHolder* BSGraphics_pCurContext;
+extern StateHolder* BSGraphics_pDefaultContext;
+
+// Stores value in the cached slot and sets the dirty bit when the value changes.
+void BSGraphics_Renderer_AlphaBlendStateSetMode(void* unused, int value) {
+    DirtyCachedBlock* block;
+    if (BSGraphics_pCurContext != nullptr) {
+        block = &BSGraphics_pCurContext->block;
+    } else {
+        block = &BSGraphics_pDefaultContext->block;
+    }
+    if (block->cachedValue != value) {
+        block->flags |= 0x10;
+        block->cachedValue = value;
+    }
+}
+}   // namespace ns_BSGraphics_Renderer_AlphaBlendStateSetMode
+
+// @f4 0x141d1ea10
+namespace ns_BSGraphics_Renderer_ApplyConstantGroupVS {
+namespace BSGraphics {
+enum ConstantGroupLevel { Technique, Material, Geometry, CachedGroupCount };
+
+class ConstantGroup {
+public:
+    ID3D11Buffer* pBuffer;
+    float* pData;
+    bool DataIsCpuWorkBuffer;
+};
+
+struct RendererShadowState {
+    char precedingState[0x620];
+    ID3D11Buffer* vertexConstantBuffers[CachedGroupCount];
+};
+
+struct RendererData {
+    char precedingData[0x1b70];
+    RendererShadowState shadowState;
+};
+
+extern __declspec(thread) RendererData* BSGraphics_pCurContext;
+extern __declspec(thread) ID3D11DeviceContext* BSGraphics_pContext;
+extern RendererData* BSGraphics_pDefaultContext;
+
+class Renderer {
+public:
+    void ApplyConstantGroupVS(ConstantGroup* apConstantGroup, ConstantGroupLevel aeLevel);
+};
+
+// src: PC_PDB_2019 0x141d1ea10
+void Renderer::ApplyConstantGroupVS(ConstantGroup* apConstantGroup, ConstantGroupLevel aeLevel)
+{
+    // Q14: Select the shadow-state reference rather than the enclosing data pointer.
+    RendererShadowState& state = BSGraphics_pCurContext ? BSGraphics_pCurContext->shadowState : BSGraphics_pDefaultContext->shadowState;
+    if (aeLevel >= CachedGroupCount || apConstantGroup->pBuffer != state.vertexConstantBuffers[aeLevel]) {
+        BSGraphics_pContext->VSSetConstantBuffers(aeLevel, 1, &apConstantGroup->pBuffer);
+        if (aeLevel < CachedGroupCount)
+            state.vertexConstantBuffers[aeLevel] = apConstantGroup->pBuffer;
+    }
+}
+}
+}   // namespace ns_BSGraphics_Renderer_ApplyConstantGroupVS
+
+// @f4 0x141d1eaa0
+namespace ns_BSCreateWindow {
+extern "C" __declspec(dllimport) void* __stdcall CreateWindowExA(
+    uint32_t dwExStyle,
+    const char* lpClassName,
+    const char* lpWindowName,
+    uint32_t dwStyle,
+    int X,
+    int Y,
+    int nWidth,
+    int nHeight,
+    void* hWndParent,
+    void* hMenu,
+    void* hInstance,
+    void* lpParam);
+
+extern "C" void* BSCreateWindow(
+    const char* lpClassName,
+    const char* lpWindowName,
+    uint32_t dwStyle,
+    int X,
+    int Y,
+    int nWidth,
+    int nHeight,
+    void* hWndParent,
+    void* hMenu,
+    void* hInstance,
+    void* lpParam)
+{
+    return CreateWindowExA(0, lpClassName, lpWindowName, dwStyle, X, Y, nWidth, nHeight,
+                           hWndParent, hMenu, hInstance, lpParam);
+}
+}   // namespace ns_BSCreateWindow
+
+// @f4 0x141d1eb40
+namespace ns_BSTObjectArena_Begin_BSGraphics {
+struct Page
+{
+    unsigned char data[0x400];
+    Page* next;
+};
+
+struct Position
+{
+    Position(unsigned char* where, void* owner) : where(where), owner(owner) {}
+
+    unsigned char* where;
+    void* owner;
+};
+
+class PagedBuffer
+{
+public:
+    unsigned char* StartPosition() const
+    {
+        unsigned char* where = start;
+        if (page && where >= page->data + 0x400 && page->next)
+            where = page->next->data;
+        return where;
+    }
+
+    Position BSTObjectArena_Begin_BSGraphics() const;
+
+    void* owner;
+    uint8_t unknown008[0x8];
+    Page* page;
+    uint8_t unknown018[0x8];
+    unsigned char* start;
+    unsigned char* current;
+};
+
+Position PagedBuffer::BSTObjectArena_Begin_BSGraphics() const
+{
+    return current == start ? Position(StartPosition(), 0) : Position(owner ? current : 0, owner);
+}
+}   // namespace ns_BSTObjectArena_Begin_BSGraphics
+
+// @f4 0x141d1ebb0
+namespace ns_BSGraphics_CheckCurrentThread {
+// Does nothing (an empty override or callback).
+void BSGraphics_CheckCurrentThread()
+{
+}
+}   // namespace ns_BSGraphics_CheckCurrentThread
+
+// @f4 0x141d1ebc0
+namespace ns_BSGraphics_RendererShadowState_Clean {
+// src: reasoned; keeps only bit 5 of the flags when the argument is true, else clears them. Name unknown.
+void BSGraphics_RendererShadowState_Clean(unsigned int* flags, bool keep)
+{
+    if (keep) {
+        *flags &= 0x20;
+        return;
+    }
+    *flags = 0;
+}
+}   // namespace ns_BSGraphics_RendererShadowState_Clean
+
+// @f4 0x141d1ebd0
+namespace ns_BSTObjectArena_Clear_BSGraphics {
+struct QueuePage {
+    uint64_t items[128];
+    QueuePage* next;
+};
+
+struct PagedQueue {
+    QueuePage* headPage;
+    QueuePage** tailNextPtr;
+    QueuePage* tailPage;
+    QueuePage* freePages;
+    uint64_t* writePtr;
+    uint64_t* readPtr;
+    uint32_t count;
+
+    void ReleaseHeadPage(bool freeMem);
+};
+
+extern void BSTObjectArenaHeapAlloc_Deallocate(PagedQueue* queue, QueuePage* page);
+
+inline void PagedQueue::ReleaseHeadPage(bool freeMem) {
+    QueuePage* next = headPage->next;
+    if (headPage == tailPage) {
+        writePtr = 0;
+        readPtr = 0;
+        tailNextPtr = &headPage;
+        tailPage = 0;
+    } else {
+        readPtr = next->items;
+    }
+    if (freeMem) {
+        BSTObjectArenaHeapAlloc_Deallocate(this, headPage);
+    } else {
+        headPage->next = freePages;
+        freePages = headPage;
+    }
+    headPage = next;
+}
+
+// src: reasoned name (clear POD paged queue entries and optionally release page pool)
+void ClearPagedQueue(PagedQueue* q, bool freeAll) {
+    while (q->count != 0) {
+        ++q->readPtr;
+        if (q->readPtr >= q->headPage->items + 128) {
+            q->ReleaseHeadPage(freeAll);
+        }
+        --q->count;
+    }
+    while (q->headPage != 0) {
+        q->ReleaseHeadPage(freeAll);
+    }
+    q->tailPage = 0;
+    q->writePtr = 0;
+    q->readPtr = 0;
+    q->tailNextPtr = &q->headPage;
+    if (freeAll) {
+        while (q->freePages != 0) {
+            QueuePage* next = q->freePages->next;
+            BSTObjectArenaHeapAlloc_Deallocate(q, q->freePages);
+            q->freePages = next;
+        }
+    }
+}
+}   // namespace ns_BSTObjectArena_Clear_BSGraphics
+
+// @f4 0x141d1ed30
+namespace ns_BSTLocklessQueue_PtrMultiProdCons_unsigned_int_256_0_Clear {
+// BSTLocklessQueue_PtrMultiProdCons_unsigned_int_256_0_Clear: clears the object's 2 KB table and empties its four 128-byte buckets (their counts at +0x800,
+// +0x880, +0x900 and +0x980).
+// src: reasoned (name unknown)
+
+struct Bucket {
+    uint32_t count;        // 00
+    uint32_t entries[31];  // 04
+};
+
+struct Object {
+    void BSTLocklessQueue_PtrMultiProdCons_unsigned_int_256_0_Clear();
+
+    uint64_t         table[0x100];  // 000
+    Bucket buckets[4];    // 800
+};
+
+void Object::BSTLocklessQueue_PtrMultiProdCons_unsigned_int_256_0_Clear()
+{
+    memset(table, 0, sizeof(table));
+    buckets[0].count = 0;
+    buckets[2].count = 0;
+    buckets[1].count = 0;
+    buckets[3].count = 0;
+}
+}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_unsigned_int_256_0_Clear
+
+// @f4 0x141d1ed70
+namespace ns_BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0_Clear {
+// BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0_Clear: clears the object's 0x100-byte table and empties its four 128-byte buckets.
+// src: reasoned (name unknown)
+
+struct Bucket {
+    uint32_t count;        // 00
+    uint32_t entries[31];  // 04
+};
+
+struct Object {
+    void BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0_Clear();
+
+    uint64_t       table[0x20];  // 0
+    Bucket buckets[4];    // 100
+};
+
+void Object::BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0_Clear()
+{
+    memset(table, 0, sizeof(table));
+    buckets[0].count = 0;
+    buckets[2].count = 0;
+    buckets[1].count = 0;
+    buckets[3].count = 0;
+}
+}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0_Clear
+
+// @f4 0x141d1edb0
+namespace ns_BSTLocklessQueue_PtrMultiProdCons_ID3D11Query_256_0_Clear {
+// BSTLocklessQueue_PtrMultiProdCons_ID3D11Query_256_0_Clear: clears the object's 2 KB table and empties its four 128-byte buckets (their counts at +0x800,
+// +0x880, +0x900 and +0x980).
+// src: reasoned (name unknown)
+
+struct Bucket {
+    uint32_t count;        // 00
+    uint32_t entries[31];  // 04
+};
+
+struct Object {
+    void BSTLocklessQueue_PtrMultiProdCons_ID3D11Query_256_0_Clear();
+
+    uint64_t         table[0x100];  // 000
+    Bucket buckets[4];    // 800
+};
+
+void Object::BSTLocklessQueue_PtrMultiProdCons_ID3D11Query_256_0_Clear()
+{
+    memset(table, 0, sizeof(table));
+    buckets[0].count = 0;
+    buckets[2].count = 0;
+    buckets[1].count = 0;
+    buckets[3].count = 0;
+}
+}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_ID3D11Query_256_0_Clear
+
+// @f4 0x141d1edf0
+namespace ns_BSTLocklessQueue_PtrMultiProdCons_BSGraphics_OcclusionQuery_512_0_Clear {
+// BSTLocklessQueue_PtrMultiProdCons_BSGraphics_OcclusionQuery_512_0_Clear: clears the object's 0x1000-byte table and empties its four 128-byte buckets.
+// src: reasoned (name unknown)
+
+struct Bucket {
+    uint32_t count;        // 00
+    uint32_t entries[31];  // 04
+};
+
+struct Object {
+    void BSTLocklessQueue_PtrMultiProdCons_BSGraphics_OcclusionQuery_512_0_Clear();
+
+    uint64_t       table[0x200];  // 0
+    Bucket buckets[4];    // 1000
+};
+
+void Object::BSTLocklessQueue_PtrMultiProdCons_BSGraphics_OcclusionQuery_512_0_Clear()
+{
+    memset(table, 0, sizeof(table));
+    buckets[0].count = 0;
+    buckets[2].count = 0;
+    buckets[1].count = 0;
+    buckets[3].count = 0;
+}
+}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_BSGraphics_OcclusionQuery_512_0_Clear
+
+// @f4 0x141d1ee30
+namespace ns_BSTObjectArena_ClearFront_BSGraphics {
+extern "C" void BSTObjectArenaHeapAlloc_Deallocate(void* q, void* page);
+
+struct Page {
+    uint64_t items[128];
+    Page* next;
+};
+
+struct ChunkQueue {
+    Page* head;
+    Page** tailNext;
+    Page* tail;
+    Page* freeList;
+    uint64_t* headPtr;
+    uint64_t* curItem;
+    uint32_t count;
+};
+
+// src: reasoned name
+void PopFrontPage(ChunkQueue* q, bool freePages)
+{
+    unsigned char take = freePages;
+    q->curItem += 1;
+    Page* cur = q->head;
+    uint64_t* pageEnd = cur->items + 128;
+    if (q->curItem < pageEnd) {
+        q->count -= 1;
+        return;
+    }
+    Page* next = cur->next;
+    if (cur == q->tail) {
+        q->tailNext = &q->head;
+        q->headPtr = 0;
+        q->curItem = 0;
+        q->tail = 0;
+    } else {
+        q->curItem = next->items;
+    }
+    if (take) {
+        BSTObjectArenaHeapAlloc_Deallocate(q, cur);
+        q->head = next;
+    } else {
+        cur->next = q->freeList;
+        Page* oldHead = q->head;
+        q->head = next;
+        q->freeList = oldHead;
+    }
+    q->count -= 1;
+}
+}   // namespace ns_BSTObjectArena_ClearFront_BSGraphics
+
+// @f4 0x141d1ef20
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_ID3D11InputLayout {
+class MemoryManager;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
+extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
+void BSTScatterTableHeapAllocator_Deallocate_ID3D11InputLayout(void*, void* block)
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+}
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_ID3D11InputLayout
+
+// @f4 0x141d1ef60
+namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_32_BSGraphics {
+extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t dwMilliseconds);
+
+class BSSmallBlockAllocator;
+
+struct SpinBackoff {
+    uint32_t uiCount;
+    __forceinline SpinBackoff() : uiCount(0) {}
+    __forceinline void Wait()
+    {
+        if (uiCount < 10000) {
+            ++uiCount;
+            Sleep(0);
+        } else {
+            Sleep(1);
+        }
+    }
+};
+
+class BSNonReentrantSpinLock {
+public:
+    union {
+        uint32_t uiLock;
+        long lLock;
+    };
+
+    __forceinline void Lock()
+    {
+        SpinBackoff spin;
+        if (_InterlockedCompareExchange(&lLock, 1, 0) != 0) {
+            do {
+                spin.Wait();
+            } while (_InterlockedCompareExchange(&lLock, 1, 0) != 0);
+        }
+        _mm_mfence();
+    }
+
+    __forceinline void Unlock()
+    {
+        _mm_mfence();
+        _InterlockedExchange(&lLock, 0);
+    }
+};
+
+namespace BSGraphics {
+struct ResourceCacheAllocator {};
+}
+
+namespace BSSmallBlockAllocatorUtil {
+
+struct BlockPage;
+
+struct Pool {
+    BlockPage* pPageList;
+    BlockPage* pCurrAlloc;
+    uint32_t TotalFreeBlocks;
+    uint32_t TotalAllocatedBlocks;
+    uint32_t TotalBytes;
+    uint32_t ElementSize;
+};
+
+class UserPoolBase {
+public:
+    virtual ~UserPoolBase();
+
+protected:
+    Pool MyPool;
+    BSSmallBlockAllocator* pOwner;
+    uint32_t InitialReserve;
+    uint32_t BatchModeEnableCount;
+
+    void* BaseAllocate();
+    void BaseDeallocate(void* apPtr);
+};
+
+template <class TAlloc>
+class ExternalAllocHelper {
+public:
+    void* ExternalAlloc(Pool& arPool);
+    bool ExternalDealloc(void* apPtr, Pool& arPool);
+};
+
+template <int N, class TAlloc, class TLock>
+class TLockingUserPool : public UserPoolBase, public ExternalAllocHelper<TAlloc> {
+public:
+    TLock MyLock;
+
+    void* Allocate();
+    void Deallocate(void* apPtr);
+};
+
+// src: PC_PDB_2019 0x141d1ef60
+template <>
+void TLockingUserPool<32, BSGraphics::ResourceCacheAllocator, BSNonReentrantSpinLock>::Deallocate(void* apPtr)
+{
+    BSAutoLock<BSNonReentrantSpinLock> l(MyLock);
+    if (pOwner) {
+        BaseDeallocate(apPtr);
+    } else {
+        this->ExternalDealloc(apPtr, MyPool);
+    }
+}
+
+} // namespace BSSmallBlockAllocatorUtil
+}   // namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_32_BSGraphics
+
+// @f4 0x141d1f020
+namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_40_BSGraphics {
+extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t dwMilliseconds);
+
+class BSSmallBlockAllocator;
+
+struct SpinBackoff {
+    uint32_t uiCount;
+    __forceinline SpinBackoff() : uiCount(0) {}
+    __forceinline void Wait()
+    {
+        if (uiCount < 10000) {
+            ++uiCount;
+            Sleep(0);
+        } else {
+            Sleep(1);
+        }
+    }
+};
+
+class BSNonReentrantSpinLock {
+public:
+    union {
+        uint32_t uiLock;
+        long lLock;
+    };
+
+    __forceinline void Lock()
+    {
+        SpinBackoff spin;
+        if (_InterlockedCompareExchange(&lLock, 1, 0) != 0) {
+            do {
+                spin.Wait();
+            } while (_InterlockedCompareExchange(&lLock, 1, 0) != 0);
+        }
+        _mm_mfence();
+    }
+
+    __forceinline void Unlock()
+    {
+        _mm_mfence();
+        _InterlockedExchange(&lLock, 0);
+    }
+};
+
+namespace BSGraphics {
+struct ResourceCacheAllocator {};
+}
+
+namespace BSSmallBlockAllocatorUtil {
+
+struct BlockPage;
+
+struct Pool {
+    BlockPage* pPageList;
+    BlockPage* pCurrAlloc;
+    uint32_t TotalFreeBlocks;
+    uint32_t TotalAllocatedBlocks;
+    uint32_t TotalBytes;
+    uint32_t ElementSize;
+};
+
+class UserPoolBase {
+public:
+    virtual ~UserPoolBase();
+
+protected:
+    Pool MyPool;
+    BSSmallBlockAllocator* pOwner;
+    uint32_t InitialReserve;
+    uint32_t BatchModeEnableCount;
+
+    void* BaseAllocate();
+    void BaseDeallocate(void* apPtr);
+};
+
+template <class TAlloc>
+class ExternalAllocHelper {
+public:
+    void* ExternalAlloc(Pool& arPool);
+    bool ExternalDealloc(void* apPtr, Pool& arPool);
+};
+
+template <int N, class TAlloc, class TLock>
+class TLockingUserPool : public UserPoolBase, public ExternalAllocHelper<TAlloc> {
+public:
+    TLock MyLock;
+
+    void* Allocate();
+    void Deallocate(void* apPtr);
+};
+
+// src: PC_PDB_2019 0x141d1f020
+template <>
+void TLockingUserPool<40, BSGraphics::ResourceCacheAllocator, BSNonReentrantSpinLock>::Deallocate(void* apPtr)
+{
+    BSAutoLock<BSNonReentrantSpinLock> l(MyLock);
+    if (pOwner) {
+        BaseDeallocate(apPtr);
+    } else {
+        this->ExternalDealloc(apPtr, MyPool);
+    }
+}
+
+} // namespace BSSmallBlockAllocatorUtil
+}   // namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_40_BSGraphics
+
+// @f4 0x141d1f0e0
+namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_48_BSGraphics {
+extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t dwMilliseconds);
+
+class BSSmallBlockAllocator;
+
+struct SpinBackoff {
+    uint32_t uiCount;
+    __forceinline SpinBackoff() : uiCount(0) {}
+    __forceinline void Wait()
+    {
+        if (uiCount < 10000) {
+            ++uiCount;
+            Sleep(0);
+        } else {
+            Sleep(1);
+        }
+    }
+};
+
+class BSNonReentrantSpinLock {
+public:
+    union {
+        uint32_t uiLock;
+        long lLock;
+    };
+
+    __forceinline void Lock()
+    {
+        SpinBackoff spin;
+        if (_InterlockedCompareExchange(&lLock, 1, 0) != 0) {
+            do {
+                spin.Wait();
+            } while (_InterlockedCompareExchange(&lLock, 1, 0) != 0);
+        }
+        _mm_mfence();
+    }
+
+    __forceinline void Unlock()
+    {
+        _mm_mfence();
+        _InterlockedExchange(&lLock, 0);
+    }
+};
+
+namespace BSGraphics {
+struct ResourceCacheAllocator {};
+}
+
+namespace BSSmallBlockAllocatorUtil {
+
+struct BlockPage;
+
+struct Pool {
+    BlockPage* pPageList;
+    BlockPage* pCurrAlloc;
+    uint32_t TotalFreeBlocks;
+    uint32_t TotalAllocatedBlocks;
+    uint32_t TotalBytes;
+    uint32_t ElementSize;
+};
+
+class UserPoolBase {
+public:
+    virtual ~UserPoolBase();
+
+protected:
+    Pool MyPool;
+    BSSmallBlockAllocator* pOwner;
+    uint32_t InitialReserve;
+    uint32_t BatchModeEnableCount;
+
+    void* BaseAllocate();
+    void BaseDeallocate(void* apPtr);
+};
+
+template <class TAlloc>
+class ExternalAllocHelper {
+public:
+    void* ExternalAlloc(Pool& arPool);
+    bool ExternalDealloc(void* apPtr, Pool& arPool);
+};
+
+template <int N, class TAlloc, class TLock>
+class TLockingUserPool : public UserPoolBase, public ExternalAllocHelper<TAlloc> {
+public:
+    TLock MyLock;
+
+    void* Allocate();
+    void Deallocate(void* apPtr);
+};
+
+// src: PC_PDB_2019 0x141d1f0e0
+template <>
+void TLockingUserPool<48, BSGraphics::ResourceCacheAllocator, BSNonReentrantSpinLock>::Deallocate(void* apPtr)
+{
+    BSAutoLock<BSNonReentrantSpinLock> l(MyLock);
+    if (pOwner) {
+        BaseDeallocate(apPtr);
+    } else {
+        this->ExternalDealloc(apPtr, MyPool);
+    }
+}
+
+} // namespace BSSmallBlockAllocatorUtil
+}   // namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_48_BSGraphics
+
+// @f4 0x141d1f1a0
+namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_56_BSGraphics {
+extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t dwMilliseconds);
+
+class BSSmallBlockAllocator;
+
+struct SpinBackoff {
+    uint32_t uiCount;
+    __forceinline SpinBackoff() : uiCount(0) {}
+    __forceinline void Wait()
+    {
+        if (uiCount < 10000) {
+            ++uiCount;
+            Sleep(0);
+        } else {
+            Sleep(1);
+        }
+    }
+};
+
+class BSNonReentrantSpinLock {
+public:
+    union {
+        uint32_t uiLock;
+        long lLock;
+    };
+
+    __forceinline void Lock()
+    {
+        SpinBackoff spin;
+        if (_InterlockedCompareExchange(&lLock, 1, 0) != 0) {
+            do {
+                spin.Wait();
+            } while (_InterlockedCompareExchange(&lLock, 1, 0) != 0);
+        }
+        _mm_mfence();
+    }
+
+    __forceinline void Unlock()
+    {
+        _mm_mfence();
+        _InterlockedExchange(&lLock, 0);
+    }
+};
+
+namespace BSGraphics {
+struct ResourceCacheAllocator {};
+}
+
+namespace BSSmallBlockAllocatorUtil {
+
+struct BlockPage;
+
+struct Pool {
+    BlockPage* pPageList;
+    BlockPage* pCurrAlloc;
+    uint32_t TotalFreeBlocks;
+    uint32_t TotalAllocatedBlocks;
+    uint32_t TotalBytes;
+    uint32_t ElementSize;
+};
+
+class UserPoolBase {
+public:
+    virtual ~UserPoolBase();
+
+protected:
+    Pool MyPool;
+    BSSmallBlockAllocator* pOwner;
+    uint32_t InitialReserve;
+    uint32_t BatchModeEnableCount;
+
+    void* BaseAllocate();
+    void BaseDeallocate(void* apPtr);
+};
+
+template <class TAlloc>
+class ExternalAllocHelper {
+public:
+    void* ExternalAlloc(Pool& arPool);
+    bool ExternalDealloc(void* apPtr, Pool& arPool);
+};
+
+template <int N, class TAlloc, class TLock>
+class TLockingUserPool : public UserPoolBase, public ExternalAllocHelper<TAlloc> {
+public:
+    TLock MyLock;
+
+    void* Allocate();
+    void Deallocate(void* apPtr);
+};
+
+// src: PC_PDB_2019 0x141d1f1a0
+template <>
+void TLockingUserPool<56, BSGraphics::ResourceCacheAllocator, BSNonReentrantSpinLock>::Deallocate(void* apPtr)
+{
+    BSAutoLock<BSNonReentrantSpinLock> l(MyLock);
+    if (pOwner) {
+        BaseDeallocate(apPtr);
+    } else {
+        this->ExternalDealloc(apPtr, MyPool);
+    }
+}
+
+} // namespace BSSmallBlockAllocatorUtil
+}   // namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_56_BSGraphics
+
+// @f4 0x141d1f260
+namespace ns_BSGraphics_ResourceCacheAllocator_Deallocate {
+class MemoryManager;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
+extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
+void BSGraphics_ResourceCacheAllocator_Deallocate(void* block)
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+}
+}   // namespace ns_BSGraphics_ResourceCacheAllocator_Deallocate
+
+// @f4 0x141d1f3f0
+namespace ns_BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalAlloc_BSGraphics {
+extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
+extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, bool a, bool b);
+extern "C" void BSSmallBlockAllocatorUtil_Pool_AddPageExternal(void* self, void* node);
+extern "C" void* BSSmallBlockAllocatorUtil_Pool_AllocateFromPage(void* self, void* node);
+extern "C" uint32_t MemoryManager_Instance_uiinitFence;
+extern "C" void* MemoryManager_Instance_cbuffer;
+
+struct Cls {
+    void* unk00;
+    void* unk08;
+    uint32_t unk10;
+};
+
+struct Node {
+    uint8_t unk00[0x1a];
+    uint16_t unk1a;
+};
+
+extern "C" void* BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalAlloc_BSGraphics(Cls* self, Cls* other)
+{
+    void* rbx;
+    if (other->unk10 != 0) {
+        rbx = other->unk08;
+        if (rbx != nullptr) {
+            if (static_cast<Node*>(rbx)->unk1a != 0) {
+                goto done;
+            }
+        }
+        rbx = other->unk00;
+    } else {
+        if (MemoryManager_Instance_uiinitFence != 2U) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x2000, false, false);
+        rbx = static_cast<uint8_t*>(mem) + 0x1fe0;
+        BSSmallBlockAllocatorUtil_Pool_AddPageExternal(other, rbx);
+    }
+done:
+    if (rbx != nullptr) {
+        return BSSmallBlockAllocatorUtil_Pool_AllocateFromPage(other, rbx);
+    }
+    return nullptr;
+}
+}   // namespace ns_BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalAlloc_BSGraphics
+
+// @f4 0x141d1f490
+namespace ns_BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalDealloc_BSGraphics {
+// A block of the arena's circular block list.  src: reasoned name
+struct ArenaBlock {
+    char pad00[0x08];
+    ArenaBlock* next;   // +0x08
+};
+
+// The arena owning the block list.  src: reasoned name
+struct Arena {
+    ArenaBlock* head;   // +0x00
+};
+
+extern "C" int MemoryManager_Instance_uiinitFence;
+extern "C" MemoryManager MemoryManager_Instance_cbuffer;
+
+void MemoryManager_UpdateInitState(void* memory, void* state);
+uint64_t BSSmallBlockAllocatorUtil_BlockPage_QBlockStartAddressExternal(ArenaBlock* block);
+void BSSmallBlockAllocatorUtil_Pool_RemovePage(Arena* arena, ArenaBlock* block);
+bool BSSmallBlockAllocatorUtil_Pool_DeallocateToPage(Arena* arena, ArenaBlock* block, uint64_t address);
+
+// Releases the arena block holding the address.  src: reasoned name
+bool BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalDealloc_BSGraphics(void* unused, uint64_t address, Arena* arena)
+{
+    ArenaBlock* head = arena->head;
+    if (head != NULL) {
+        ArenaBlock* block = head;
+        do {
+            uint64_t base = BSSmallBlockAllocatorUtil_BlockPage_QBlockStartAddressExternal(block);
+            if (address >= base && address < base + 0x2000) {
+                if (BSSmallBlockAllocatorUtil_Pool_DeallocateToPage(arena, block, address)) {
+                    BSSmallBlockAllocatorUtil_Pool_RemovePage(arena, block);
+
+                    uint64_t start = BSSmallBlockAllocatorUtil_BlockPage_QBlockStartAddressExternal(block);
+                    if (MemoryManager_Instance_uiinitFence != 2)
+                        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+                    MemoryManager_Instance_cbuffer.Deallocate((void*)start, false);
+                }
+                return true;
+            }
+
+            block = block->next;
+        } while (block != head);
+        return false;
+    }
+    return false;
+}
+}   // namespace ns_BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalDealloc_BSGraphics
+
+// @f4 0x141d1f630
+namespace ns_BSGraphics_ResourceCache_BSGraphics_DynamicLineShape_Get {
+extern "C" {
+    void* BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_48_BSGraphics(void* param_rcx);
+}
+
+struct BSGraphics_ResourceCache_BSGraphics_DynamicLineShape_Get_Param {
+    uint8_t unk00[0x40];
+    void* ptr_40;
+};
+
+struct BSGraphics_ResourceCache_BSGraphics_DynamicLineShape_Get_Result {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint32_t unk18;
+    uint64_t unk20;
+    uint32_t unk28;
+};
+
+extern "C" BSGraphics_ResourceCache_BSGraphics_DynamicLineShape_Get_Result* BSGraphics_ResourceCache_BSGraphics_DynamicLineShape_Get(BSGraphics_ResourceCache_BSGraphics_DynamicLineShape_Get_Param* param_rcx)
+{
+    void* ptr = param_rcx->ptr_40;
+    BSGraphics_ResourceCache_BSGraphics_DynamicLineShape_Get_Result* result = static_cast<BSGraphics_ResourceCache_BSGraphics_DynamicLineShape_Get_Result*>(BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_48_BSGraphics(ptr));
+
+    if (result != nullptr)
+    {
+        uint64_t zero = 0;
+        result->unk00 = zero;
+        result->unk08 = zero;
+        result->unk10 = zero;
+        result->unk18 = static_cast<uint32_t>(zero);
+        result->unk20 = zero;
+        result->unk28 = 0xFFFFFFFFU;
+    }
+    else
+    {
+        result = nullptr;
+    }
+
+    return result;
+}
+}   // namespace ns_BSGraphics_ResourceCache_BSGraphics_DynamicLineShape_Get
+
+// @f4 0x141d1f670
+namespace ns_BSGraphics_ResourceCache_BSGraphics_DynamicTriShape_Get {
+// src: reasoned (a zeroed record)
+struct Record
+{
+    Record() : unk00(NULL), unk08(NULL), unk10(NULL), unk18(0), unk20(0) {}
+
+    void*    unk00; // 0x00
+    void*    unk08; // 0x08
+    void*    unk10; // 0x10
+    uint32_t unk18; // 0x18
+    uint32_t unk1C;
+    uint32_t unk20; // 0x20
+    uint32_t unk24;
+};
+
+void* BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_40_BSGraphics(void* pool); // allocates a record from the pool
+
+// src: reasoned
+struct Owner
+{
+    Record* BSGraphics_ResourceCache_BSGraphics_DynamicTriShape_Get();
+
+    uint8_t unk00[0x40];
+    void*   pool; // 0x40
+};
+
+// Allocates a new empty record from the owner's pool.
+Record* Owner::BSGraphics_ResourceCache_BSGraphics_DynamicTriShape_Get()
+{
+    void* block = BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_40_BSGraphics(pool);
+    return block ? new (block) Record() : NULL;
+}
+}   // namespace ns_BSGraphics_ResourceCache_BSGraphics_DynamicTriShape_Get
+
+// @f4 0x141d1f6b0
+namespace ns_BSGraphics_ResourceCache_BSGraphics_LineShape_Get {
+namespace BSGraphics {
+// A line shape.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
+struct LineShape {
+    LineShape() : vertexBuffer(0), indexBuffer(0), vertexDesc(0), indexCount(0) {}
+
+    void* vertexBuffer;
+    void* indexBuffer;
+    uint64_t vertexDesc;
+    uint32_t indexCount;
+};
+
+// The pool new cache entries come from.  src: modding community (Buffout 4 PDB)
+struct ResourcePool {
+    // TLockingUserPool<32,...>::Allocate  // src: modding community (Buffout 4 PDB)
+    void* BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_32_BSGraphics();
+};
+
+// A cache of graphics resources.  src: modding community (Buffout 4 PDB)
+template <class T>
+class ResourceCache {
+public:
+    T* Get();
+
+    uint8_t pad00[0x40];
+    ResourcePool* pool;  // src: reasoned
+};
+
+// A new, empty entry.  src: modding community (Buffout 4 PDB, name); body src: reasoned
+template <>
+LineShape* ResourceCache<LineShape>::Get()
+{
+    void* memory = pool->BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_32_BSGraphics();
+    return memory ? new (memory) LineShape : 0;
+}
+}
+}   // namespace ns_BSGraphics_ResourceCache_BSGraphics_LineShape_Get
+
+// @f4 0x141d1f6f0
+namespace ns_BSGraphics_ResourceCache_BSGraphics_Texture_Get {
+extern uint32_t BSGraphics_gState_uiFrameCount;
+
+class ID3D11ShaderResourceView;
+class ID3D11Texture2D;
+class ID3D11UnorderedAccessView;
+class BSEventFlag;
+class BSNonReentrantSpinLock;
+
+namespace BSSmallBlockAllocatorUtil
+{
+template <uint32_t Size, class Allocator, class Lock>
+class TLockingUserPool
+{
+public:
+    void* Allocate();
+};
+}
+
+namespace BSGraphics
+{
+struct ResourceCacheAllocator
+{
+};
+
+struct TextureStreamData;
+
+struct TextureHeader
+{
+    TextureHeader() : uiBits(0) {}
+    uint64_t uiBits;
+};
+
+template <class T>
+struct BSTAtomicValue
+{
+    BSTAtomicValue() : value(0) {}
+    T value;
+};
+
+class Texture
+{
+public:
+    Texture()
+        : pSRView(nullptr)
+        , pTexture2D(nullptr)
+        , pUAView(nullptr)
+        , pStreamData(nullptr)
+        , pRequestEventToWait(nullptr)
+        , uiRefCount(0)
+    {
+        uiCreationFrame = BSGraphics_gState_uiFrameCount;
+        uiMinLOD = 0;
+        uiDegradeLevel = 0;
+        usDesiredDegradeLevel = 0;
+        usFlags = 0;
+    }
+
+    ID3D11ShaderResourceView* pSRView;
+    ID3D11Texture2D* pTexture2D;
+    ID3D11UnorderedAccessView* pUAView;
+    TextureStreamData* pStreamData;
+    BSEventFlag* pRequestEventToWait;
+    TextureHeader Header;
+    BSTAtomicValue<uint32_t> PendingRequests;
+    uint32_t uiRefCount;
+    uint32_t uiCreationFrame;
+    uint8_t uiMinLOD;
+    uint8_t uiDegradeLevel;
+    uint8_t usDesiredDegradeLevel;
+    uint8_t usFlags;
+};
+
+template <class T>
+class ResourceCache
+{
+public:
+    T* Get() const;
+
+    char cAllocInstanceBuffer[64];
+    BSSmallBlockAllocatorUtil::TLockingUserPool<64, ResourceCacheAllocator, BSNonReentrantSpinLock>* pAlloc;
+};
+
+// src: PC_PDB_2019 0x141d1f6f0
+template <>
+Texture* ResourceCache<Texture>::Get() const
+{
+    return new (pAlloc->Allocate()) Texture();
+}
+}
+}   // namespace ns_BSGraphics_ResourceCache_BSGraphics_Texture_Get
+
+// @f4 0x141d1f740
+namespace ns_BSGraphics_ResourceCache_BSGraphics_TriShape_Get {
+struct Node
+{
+    Node() throw() : a(0), b(0), c(0), d(0) {}
+
+    void* a;            // 0x00
+    void* b;            // 0x08
+    void* c;            // 0x10
+    uint32_t d;         // 0x18
+};
+
+void* BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_32_BSGraphics(void* pool);
+
+class Owner
+{
+public:
+    Node* BSGraphics_ResourceCache_BSGraphics_TriShape_Get();
+
+    char pad00[0x40];
+    void* pool;         // 0x40
+};
+
+Node* Owner::BSGraphics_ResourceCache_BSGraphics_TriShape_Get()
+{
+    void* memory = BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_32_BSGraphics(pool);
+    return memory ? new (memory) Node() : 0;
+}
+}   // namespace ns_BSGraphics_ResourceCache_BSGraphics_TriShape_Get
+
+// @f4 0x141d1f7a0
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_ID3D11InputLayout_BSGraphicsRenderer_2 {
+struct TableEntry {
+    uint64_t key;
+    uint64_t value;
+    TableEntry* next;
+};
+
+struct HashTable {
+    uint32_t unk00;
+    uint32_t capacity;
+    uint64_t unk08;
+    TableEntry* sentinel;
+
+    TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_ID3D11InputLayout_BSGraphicsRenderer_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
+};
+
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_ID3D11InputLayout_BSGraphicsRenderer_2(TableEntry* table, uint32_t hash, const uint64_t& key) const {
+    TableEntry* res = 0;
+    if (table) {
+        TableEntry* entry = &table[hash & (capacity - 1)];
+        if (entry && entry->next) {
+            uint64_t k = key;
+            do {
+                if (entry->key == k) {
+                    res = entry;
+                    break;
+                }
+                entry = entry->next;
+            } while (entry && entry != sentinel);
+        }
+    }
+    return res;
+}
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_ID3D11InputLayout_BSGraphicsRenderer_2
+
+// @f4 0x141d1f800
+namespace ns_BSTScatterTableBase_GetAtImpl_ID3D11InputLayout {
+void BSCRC32_GenerateCRC_uint64(uint32_t *hash, const void *key, uint32_t unk);
+
+// One chained entry of the map: the key, the value and the next entry.
+struct HashEntry {
+    const void *key;    // +0x00
+    uint64_t value;     // +0x08
+    HashEntry *next;    // +0x10
+};
+
+// The map: a bucket array of chained entries plus the end marker it stops at.
+struct HashTable {
+    uint32_t unk000;      // +0x00
+    uint32_t mask;        // +0x04
+    uint32_t unk008;      // +0x08
+    uint32_t unk00c;      // +0x0c
+    HashEntry *end;       // +0x10
+    uint64_t unk018;      // +0x18
+    HashEntry *buckets;   // +0x20
+};
+
+bool BSTScatterTableBase_GetAtImpl_ID3D11InputLayout(HashTable *table, const void **key, uint64_t *out)
+{
+    uint32_t hash;
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+
+    HashEntry *found = 0;
+    HashEntry *buckets = table->buckets;
+    if (buckets) {
+        uint64_t index = (table->mask - 1) & (uint64_t)hash;
+        HashEntry *entry = &buckets[index];
+        if (entry && entry->next) {
+            do {
+                if (entry->key == *key) {
+                    found = entry;
+                    break;
+                }
+                entry = entry->next;
+                if (!entry)
+                    break;
+            } while (entry != table->end);
+        }
+    }
+
+    bool result = found != 0;
+    if (result)
+        *out = found->value;
+
+    return result;
+}
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_ID3D11InputLayout
+
+// @f4 0x141d1f9a0
+namespace ns_BSGraphics_Renderer_GetCustomShaderConstantGroup {
+struct ID3D11Resource;
+struct ID3D11Buffer;
+
+struct D3D11_MAPPED_SUBRESOURCE {
+    void* pData;
+    uint32_t RowPitch;
+    uint32_t DepthPitch;
+};
+
+enum D3D11_MAP {
+    D3D11_MAP_READ = 1,
+    D3D11_MAP_WRITE = 2,
+    D3D11_MAP_READ_WRITE = 3,
+    D3D11_MAP_WRITE_DISCARD = 4,
+    D3D11_MAP_WRITE_NO_OVERWRITE = 5
+};
+
+struct ID3D11DeviceContext {
+    virtual long __stdcall QueryInterface(const void* riid, void** object);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+    virtual void __stdcall GetDevice(void** device);
+    virtual long __stdcall GetPrivateData(const void* guid, uint32_t* size, void* data);
+    virtual long __stdcall SetPrivateData(const void* guid, uint32_t size, const void* data);
+    virtual long __stdcall SetPrivateDataInterface(const void* guid, const void* data);
+    virtual void __stdcall VSSetConstantBuffers(uint32_t startSlot, uint32_t count, ID3D11Buffer* const* buffers);
+    virtual void __stdcall PSSetShaderResources(uint32_t startSlot, uint32_t count, void* const* views);
+    virtual void __stdcall PSSetShader(void* shader, void* const* instances, uint32_t count);
+    virtual void __stdcall PSSetSamplers(uint32_t startSlot, uint32_t count, void* const* samplers);
+    virtual void __stdcall VSSetShader(void* shader, void* const* instances, uint32_t count);
+    virtual void __stdcall DrawIndexed(uint32_t indexCount, uint32_t startIndex, int32_t baseVertex);
+    virtual void __stdcall Draw(uint32_t vertexCount, uint32_t startVertex);
+    virtual long __stdcall Map(ID3D11Buffer* resource, uint32_t subresource, D3D11_MAP mapType, uint32_t mapFlags, D3D11_MAPPED_SUBRESOURCE* mapped);
+};
+
+namespace BSGraphics {
+
+class ConstantGroup {
+public:
+    ID3D11Buffer* pBuffer;
+    float* pData;
+    bool DataIsCpuWorkBuffer;
+};
+
+// Per-thread renderer state.
+struct ThreadState {
+    uint64_t unk00;
+    ID3D11Buffer* CustomConstantBuffers[64];    // 0x08, indexed by register count
+    uint8_t unk208[0x1b50 - 0x208];
+    ConstantGroup CustomConstantGroup;          // 0x1b50
+};
+
+}
+
+extern __declspec(thread) BSGraphics::ThreadState* BSGraphics_pCurContext;
+extern __declspec(thread) ID3D11DeviceContext* BSGraphics_pContext;
+
+namespace BSGraphics {
+
+class Renderer {
+public:
+    ConstantGroup* GetCustomShaderConstantGroup(unsigned int auiNumRegisters, float** apfData);
+
+    bool bSkipNextPresent;
+};
+
+// src: PC_PDB_2019 0x141d1f9a0
+ConstantGroup* Renderer::GetCustomShaderConstantGroup(unsigned int auiNumRegisters, float** apfData)
+{
+    ThreadState* state = BSGraphics_pCurContext;
+    ConstantGroup* group = &state->CustomConstantGroup;
+    group->pBuffer = state->CustomConstantBuffers[auiNumRegisters];
+    D3D11_MAPPED_SUBRESOURCE mappedData;
+    BSGraphics_pContext->Map(group->pBuffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &mappedData);
+    *apfData = static_cast<float*>(mappedData.pData);
+    return group;
+}
+
+}
+}   // namespace ns_BSGraphics_Renderer_GetCustomShaderConstantGroup
+
+// @f4 0x141d1fb70
+namespace ns_BSTScatterTableKernel_GetNewEntry_ID3D11InputLayout {
+// Scatter-table entry: key, value, and the next free entry. // src: PDB 1.10.155
+struct ScatterEntry
+{
+    unsigned __int64 key;          // 0x00 // src: PDB 1.10.155
+    void* value;                   // 0x08 // src: PDB 1.10.155
+    ScatterEntry* pNext;           // 0x10 // src: PDB 1.10.155
+};
+
+// Kernel counters: table size, free-slot count and the last slot probed. // src: PDB 1.10.155
+struct ScatterKernel
+{
+    unsigned int reserved;         // 0x00
+    unsigned int uiSize;           // 0x04 // src: PDB 1.10.155
+    unsigned int uiFree;           // 0x08 // src: PDB 1.10.155
+    unsigned int uiLastFree;       // 0x0c // src: PDB 1.10.155
+};
+
+// BSTScatterTableKernel<...>::GetNewEntry // src: PDB 1.10.155
+ScatterEntry* BSTScatterTableKernel_GetNewEntry_ID3D11InputLayout(ScatterKernel* apKernel, ScatterEntry* apTable)
+{
+    unsigned int uiFree = apKernel->uiFree;
+    ScatterEntry* result = nullptr;
+    if (uiFree != 0)
+    {
+        unsigned int uiSizeMask = apKernel->uiSize - 1;
+        do
+        {
+            apKernel->uiLastFree = uiSizeMask & (apKernel->uiLastFree - 1);
+            if (apTable[apKernel->uiLastFree].pNext == nullptr)
+                result = &apTable[apKernel->uiLastFree];
+        } while (result == nullptr);
+        apKernel->uiFree = uiFree - 1;
+    }
+    return result;
+}
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_ID3D11InputLayout
+
+// @f4 0x141d1fd30
+namespace ns_BSGraphics_ResourceCache_BSGraphics_DynamicLineShape_Init {
+class BSSmallBlockAllocator;
+
+extern char MemoryManager_Instance_cbuffer[];
+extern unsigned int MemoryManager_Instance_uiinitFence;
+extern BSSmallBlockAllocator* cbuffer_1072;
+
+class MemoryManager {
+public:
+    static BSSmallBlockAllocator* GetSmallBlockAllocator() {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        return cbuffer_1072;
+    }
+
+protected:
+    static void UpdateInitState(char* buffer, unsigned int* fence);
+
+};
+
+namespace BSSmallBlockAllocatorUtil {
+class UserPoolBase {
+protected:
+    UserPoolBase(BSSmallBlockAllocator* allocator, unsigned __int64 blockSize, unsigned int count);
+    virtual ~UserPoolBase();
+
+private:
+    char poolState[0x30];
+};
+
+template <unsigned int BlockSize, class Allocator, class Lock>
+class TLockingUserPool : public UserPoolBase {
+public:
+    __forceinline explicit TLockingUserPool(unsigned int count)
+        : UserPoolBase(Allocator::GetAllocator(), BlockSize, count), lock() {}
+    virtual ~TLockingUserPool();
+
+private:
+    Lock lock;
+};
+}
+
+class BSNonReentrantSpinLock {
+public:
+    BSNonReentrantSpinLock() : lockCount(0) {}
+
+private:
+    unsigned int lockCount;
+};
+
+namespace BSGraphics {
+struct ResourceCacheAllocator {
+    static BSSmallBlockAllocator* GetAllocator() {
+        return MemoryManager::GetSmallBlockAllocator();
+    }
+};
+
+class DynamicLineShape {
+    char resourceStorage[48];
+};
+
+template <class Resource>
+class ResourceCache {
+public:
+    void Init(unsigned int auiSize);
+
+private:
+    typedef BSSmallBlockAllocatorUtil::TLockingUserPool<
+        sizeof(Resource), ResourceCacheAllocator, BSNonReentrantSpinLock> Pool;
+    char cAllocInstanceBuffer[64];
+    Pool* pAlloc;
+};
+}
+
+// src: PC_PDB_2019 0x141d1fd30
+template <>
+void BSGraphics::ResourceCache<BSGraphics::DynamicLineShape>::Init(unsigned int auiSize) {
+    if (!pAlloc)
+        pAlloc = new (cAllocInstanceBuffer) Pool(auiSize);
+}
+}   // namespace ns_BSGraphics_ResourceCache_BSGraphics_DynamicLineShape_Init
+
+// @f4 0x141d1fdb0
+namespace ns_BSGraphics_ResourceCache_BSGraphics_DynamicTriShape_Init {
+class BSSmallBlockAllocator;
+
+extern char MemoryManager_Instance_cbuffer[];
+extern unsigned int MemoryManager_Instance_uiinitFence;
+extern BSSmallBlockAllocator* cbuffer_1072;
+
+class MemoryManager {
+public:
+    static BSSmallBlockAllocator* GetSmallBlockAllocator() {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        return cbuffer_1072;
+    }
+
+protected:
+    static void UpdateInitState(char* buffer, unsigned int* fence);
+
+};
+
+namespace BSSmallBlockAllocatorUtil {
+class UserPoolBase {
+protected:
+    UserPoolBase(BSSmallBlockAllocator* allocator, unsigned __int64 blockSize, unsigned int count);
+    virtual ~UserPoolBase();
+
+private:
+    char poolState[0x30];
+};
+
+template <unsigned int BlockSize, class Allocator, class Lock>
+class TLockingUserPool : public UserPoolBase {
+public:
+    __forceinline explicit TLockingUserPool(unsigned int count)
+        : UserPoolBase(Allocator::GetAllocator(), BlockSize, count), lock() {}
+    virtual ~TLockingUserPool();
+
+private:
+    Lock lock;
+};
+}
+
+class BSNonReentrantSpinLock {
+public:
+    BSNonReentrantSpinLock() : lockCount(0) {}
+
+private:
+    unsigned int lockCount;
+};
+
+namespace BSGraphics {
+struct ResourceCacheAllocator {
+    static BSSmallBlockAllocator* GetAllocator() {
+        return MemoryManager::GetSmallBlockAllocator();
+    }
+};
+
+class DynamicTriShape {
+    char resourceStorage[40];
+};
+
+template <class Resource>
+class ResourceCache {
+public:
+    void Init(unsigned int auiSize);
+
+private:
+    typedef BSSmallBlockAllocatorUtil::TLockingUserPool<
+        sizeof(Resource), ResourceCacheAllocator, BSNonReentrantSpinLock> Pool;
+    char cAllocInstanceBuffer[64];
+    Pool* pAlloc;
+};
+}
+
+// src: PC_PDB_2019 0x141d1fdb0
+template <>
+void BSGraphics::ResourceCache<BSGraphics::DynamicTriShape>::Init(unsigned int auiSize) {
+    if (!pAlloc)
+        pAlloc = new (cAllocInstanceBuffer) Pool(auiSize);
+}
+}   // namespace ns_BSGraphics_ResourceCache_BSGraphics_DynamicTriShape_Init
+
+// @f4 0x141d1fe30
+namespace ns_BSGraphics_ResourceCache_BSGraphics_LineShape_Init {
+class BSSmallBlockAllocator;
+
+extern char MemoryManager_Instance_cbuffer[];
+extern unsigned int MemoryManager_Instance_uiinitFence;
+extern BSSmallBlockAllocator* cbuffer_1072;
+
+class MemoryManager {
+public:
+    static BSSmallBlockAllocator* GetSmallBlockAllocator() {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        return cbuffer_1072;
+    }
+
+protected:
+    static void UpdateInitState(char* buffer, unsigned int* fence);
+
+};
+
+namespace BSSmallBlockAllocatorUtil {
+class UserPoolBase {
+protected:
+    UserPoolBase(BSSmallBlockAllocator* allocator, unsigned __int64 blockSize, unsigned int count);
+    virtual ~UserPoolBase();
+
+private:
+    char poolState[0x30];
+};
+
+template <unsigned int BlockSize, class Allocator, class Lock>
+class TLockingUserPool : public UserPoolBase {
+public:
+    __forceinline explicit TLockingUserPool(unsigned int count)
+        : UserPoolBase(Allocator::GetAllocator(), BlockSize, count), lock() {}
+    virtual ~TLockingUserPool();
+
+private:
+    Lock lock;
+};
+}
+
+class BSNonReentrantSpinLock {
+public:
+    BSNonReentrantSpinLock() : lockCount(0) {}
+
+private:
+    unsigned int lockCount;
+};
+
+namespace BSGraphics {
+struct ResourceCacheAllocator {
+    static BSSmallBlockAllocator* GetAllocator() {
+        return MemoryManager::GetSmallBlockAllocator();
+    }
+};
+
+class LineShape {
+    char resourceStorage[32];
+};
+
+template <class Resource>
+class ResourceCache {
+public:
+    void Init(unsigned int auiSize);
+
+private:
+    typedef BSSmallBlockAllocatorUtil::TLockingUserPool<
+        sizeof(Resource), ResourceCacheAllocator, BSNonReentrantSpinLock> Pool;
+    char cAllocInstanceBuffer[64];
+    Pool* pAlloc;
+};
+}
+
+// src: PC_PDB_2019 0x141d1fe30
+template <>
+void BSGraphics::ResourceCache<BSGraphics::LineShape>::Init(unsigned int auiSize) {
+    if (!pAlloc)
+        pAlloc = new (cAllocInstanceBuffer) Pool(auiSize);
+}
+}   // namespace ns_BSGraphics_ResourceCache_BSGraphics_LineShape_Init
+
+// @f4 0x141d1feb0
+namespace ns_BSGraphics_ResourceCache_BSGraphics_TriShape_Init {
+class BSSmallBlockAllocator;
+
+extern char MemoryManager_Instance_cbuffer[];
+extern unsigned int MemoryManager_Instance_uiinitFence;
+extern BSSmallBlockAllocator* cbuffer_1072;
+
+class MemoryManager {
+public:
+    static BSSmallBlockAllocator* GetSmallBlockAllocator() {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        return cbuffer_1072;
+    }
+
+protected:
+    static void UpdateInitState(char* buffer, unsigned int* fence);
+
+};
+
+namespace BSSmallBlockAllocatorUtil {
+class UserPoolBase {
+protected:
+    UserPoolBase(BSSmallBlockAllocator* allocator, unsigned __int64 blockSize, unsigned int count);
+    virtual ~UserPoolBase();
+
+private:
+    char poolState[0x30];
+};
+
+template <unsigned int BlockSize, class Allocator, class Lock>
+class TLockingUserPool : public UserPoolBase {
+public:
+    __forceinline explicit TLockingUserPool(unsigned int count)
+        : UserPoolBase(Allocator::GetAllocator(), BlockSize, count), lock() {}
+    virtual ~TLockingUserPool();
+
+private:
+    Lock lock;
+};
+}
+
+class BSNonReentrantSpinLock {
+public:
+    BSNonReentrantSpinLock() : lockCount(0) {}
+
+private:
+    unsigned int lockCount;
+};
+
+namespace BSGraphics {
+struct ResourceCacheAllocator {
+    static BSSmallBlockAllocator* GetAllocator() {
+        return MemoryManager::GetSmallBlockAllocator();
+    }
+};
+
+class TriShape {
+    char resourceStorage[32];
+};
+
+template <class Resource>
+class ResourceCache {
+public:
+    void Init(unsigned int auiSize);
+
+private:
+    typedef BSSmallBlockAllocatorUtil::TLockingUserPool<
+        sizeof(Resource), ResourceCacheAllocator, BSNonReentrantSpinLock> Pool;
+    char cAllocInstanceBuffer[64];
+    Pool* pAlloc;
+};
+}
+
+// src: PC_PDB_2019 0x141d1feb0
+template <>
+void BSGraphics::ResourceCache<BSGraphics::TriShape>::Init(unsigned int auiSize) {
+    if (!pAlloc)
+        pAlloc = new (cAllocInstanceBuffer) Pool(auiSize);
+}
+}   // namespace ns_BSGraphics_ResourceCache_BSGraphics_TriShape_Init
+
+// @f4 0x141d1ff30
+namespace ns_BSGraphics_ResourceCache_BSGraphics_TriShapeDataAccess_Init {
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+extern void* cbuffer_1072;
+void MemoryManager_UpdateInitState(MemoryManager*, uint32_t*);
+
+class BSNonReentrantSpinLock;
+namespace BSGraphics { struct ResourceCacheAllocator; }
+
+class __declspec(novtable) BSSmallBlockAllocatorUtil_UserPoolBase_ctor_
+{
+public:
+    BSSmallBlockAllocatorUtil_UserPoolBase_ctor_(void* manager, uint32_t size, uint32_t count);
+    virtual void Dummy() = 0;
+    char pad[0x30];
+    uint32_t extra;
+};
+
+namespace BSSmallBlockAllocatorUtil
+{
+    template <int N, class A, class L>
+    class TLockingUserPool : public BSSmallBlockAllocatorUtil_UserPoolBase_ctor_
+    {
+    public:
+        TLockingUserPool(void* manager, uint32_t count)
+            : BSSmallBlockAllocatorUtil_UserPoolBase_ctor_(manager, N, count) { extra = 0; }
+        virtual void Dummy();
+    };
+    template <int N, class A, class L>
+    void TLockingUserPool<N, A, L>::Dummy() {}
+}
+
+template class BSSmallBlockAllocatorUtil::TLockingUserPool<0x38, BSGraphics::ResourceCacheAllocator, BSNonReentrantSpinLock>;
+typedef BSSmallBlockAllocatorUtil::TLockingUserPool<0x38, BSGraphics::ResourceCacheAllocator, BSNonReentrantSpinLock> Pool38;
+
+inline void* GetManager()
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    return cbuffer_1072;
+}
+
+namespace BSGraphics {
+class TriShapeDataAccess;
+template <class T> class ResourceCache
+{
+public:
+    void Init(unsigned int auiSize);
+    char cAllocInstanceBuffer[64];
+    Pool38* pAlloc;
+};
+
+// src: PC_PDB_2019 0x141d4ebb0
+template <class T>
+void ResourceCache<T>::Init(unsigned int auiSize)
+{
+    if (!pAlloc)
+    {
+        new (cAllocInstanceBuffer) Pool38(GetManager(), auiSize);
+        pAlloc = (Pool38*)cAllocInstanceBuffer;
+    }
+}
+template void ResourceCache<TriShapeDataAccess>::Init(unsigned int);
+}
+}   // namespace ns_BSGraphics_ResourceCache_BSGraphics_TriShapeDataAccess_Init
+
+// @f4 0x141d1ffd0
+namespace ns_BSGraphics_RendererShadowState_Invalidate {
+void BSGraphics_RendererShadowState_Invalidate(uint64_t arg1)
+{
+    *reinterpret_cast<uint32_t*>(arg1) = 0xffffffffu;
+    *reinterpret_cast<uint32_t*>(arg1 + 0x4) = 0xffff;
+    *reinterpret_cast<uint32_t*>(arg1 + 0x8) = 0xffff;
+    *reinterpret_cast<uint32_t*>(arg1 + 0xc) = 0xffff;
+    *reinterpret_cast<uint32_t*>(arg1 + 0x10) = 0xffff;
+    *reinterpret_cast<uint32_t*>(arg1 + 0x14) = 0xffff;
+    *reinterpret_cast<uint32_t*>(arg1 + 0x18) = 0xffff;
+    *reinterpret_cast<uint32_t*>(arg1 + 0x1c) = 0xffff;
+    *reinterpret_cast<uint32_t*>(arg1 + 0x20) = 0xffff;
+    *reinterpret_cast<uint32_t*>(arg1 + 0x24) = 0xff;
+    uint64_t loopValue1 = arg1 + 0x2a0;
+    uint64_t loopValue2 = static_cast<uint64_t>(16);
+    for (;;) {
+        *reinterpret_cast<uint64_t*>(loopValue1 - 0x140) = static_cast<uint64_t>(0);
+        *reinterpret_cast<uint64_t*>(loopValue1) = static_cast<uint64_t>(0);
+        *reinterpret_cast<uint64_t*>(loopValue1 + 0x140) = static_cast<uint64_t>(0);
+        *reinterpret_cast<uint64_t*>(loopValue1 + 0x280) = static_cast<uint64_t>(0);
+        loopValue1 = loopValue1 + 0x8;
+        loopValue2 = (loopValue2 - 1);
+        if (loopValue2 != 0) {
+            continue;
+        } else {
+            *reinterpret_cast<uint64_t*>(arg1 + 0x5e0) = static_cast<uint64_t>(0);
+            *reinterpret_cast<uint64_t*>(arg1 + 0x5e8) = static_cast<uint64_t>(0);
+            *reinterpret_cast<uint64_t*>(arg1 + 0x5f0) = static_cast<uint64_t>(0);
+            *reinterpret_cast<uint64_t*>(arg1 + 0x5f8) = static_cast<uint64_t>(0);
+            *reinterpret_cast<uint64_t*>(arg1 + 0x600) = static_cast<uint64_t>(0);
+            *reinterpret_cast<uint64_t*>(arg1 + 0x608) = static_cast<uint64_t>(0);
+            *reinterpret_cast<uint64_t*>(arg1 + 0x610) = static_cast<uint64_t>(0);
+            *reinterpret_cast<uint64_t*>(arg1 + 0x618) = static_cast<uint64_t>(0);
+            *reinterpret_cast<uint64_t*>(arg1 + 0x620) = static_cast<uint64_t>(0);
+            *reinterpret_cast<uint64_t*>(arg1 + 0x638) = static_cast<uint64_t>(0);
+            *reinterpret_cast<uint64_t*>(arg1 + 0x650) = static_cast<uint64_t>(0);
+            *reinterpret_cast<uint64_t*>(arg1 + 0x668) = static_cast<uint64_t>(0);
+            *reinterpret_cast<uint64_t*>(arg1 + 0x628) = static_cast<uint64_t>(0);
+            *reinterpret_cast<uint64_t*>(arg1 + 0x640) = static_cast<uint64_t>(0);
+            *reinterpret_cast<uint64_t*>(arg1 + 0x658) = static_cast<uint64_t>(0);
+            *reinterpret_cast<uint64_t*>(arg1 + 0x670) = static_cast<uint64_t>(0);
+            *reinterpret_cast<uint64_t*>(arg1 + 0x630) = static_cast<uint64_t>(0);
+            *reinterpret_cast<uint64_t*>(arg1 + 0x648) = static_cast<uint64_t>(0);
+            *reinterpret_cast<uint64_t*>(arg1 + 0x660) = static_cast<uint64_t>(0);
+            *reinterpret_cast<uint64_t*>(arg1 + 0x678) = static_cast<uint64_t>(0);
+            *reinterpret_cast<uint64_t*>(arg1 + 0x688) = static_cast<uint64_t>(0);
+            *reinterpret_cast<uint64_t*>(arg1 + 0x690) = static_cast<uint64_t>(0);
+            *reinterpret_cast<uint64_t*>(arg1 + 0x698) = static_cast<uint64_t>(0);
+            *reinterpret_cast<uint64_t*>(arg1 + 0x6a0) = static_cast<uint64_t>(0);
+            return;
+        }
+    }
+}
+}   // namespace ns_BSGraphics_RendererShadowState_Invalidate
+
+// @f4 0x141d200f0
+namespace ns_BSGraphics_RendererShadowState_IsDirty {
+uint32_t BSGraphics_RendererShadowState_IsDirty(uint32_t* object, uint32_t count)
+{
+    uint32_t mask = 1u << count;
+    return mask & *object;
+}
+}   // namespace ns_BSGraphics_RendererShadowState_IsDirty
+
+// @f4 0x141d201b0
+namespace ns_BSTLocklessQueue_PtrMultiProdCons_unsigned_int_256_0_Next {
+// Lock-free ring of 256 pointers: reader reserve and publish cursors, writer publish cursor.  src: reasoned (layout from use; push side 0x140186f80)
+struct LockFreePointerRing {
+    void* slots[256];
+    volatile long readReserveIndex;
+    char pad804[0x7c];
+    volatile long readIndex;
+    char pad884[0x7c];
+    volatile long publishIndex;
+};
+
+// src: reasoned name (reserves the next published slot, takes and clears its item, then advances the read cursor over cleared slots)
+void* PopPointer(LockFreePointerRing* ring)
+{
+    long reserved = ring->readReserveIndex;
+    for (;;) {
+        if (reserved == ring->publishIndex)
+            return 0;
+        if (_InterlockedCompareExchange(&ring->readReserveIndex, reserved + 1, reserved) == reserved)
+            break;
+        reserved = ring->readReserveIndex;
+    }
+    void* item = ring->slots[reserved & 0xff];
+    ring->slots[reserved & 0xff] = 0;
+    long read = ring->readIndex;
+    while (!ring->slots[ring->readIndex & 0xff]) {
+        if (ring->readIndex == ring->readReserveIndex)
+            break;
+        if (_InterlockedCompareExchange(&ring->readIndex, read + 1, read) != read)
+            break;
+        read = ring->readIndex;
+    }
+    return item;
+}
+}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_unsigned_int_256_0_Next
+
+// @f4 0x141d20260
+namespace ns_BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0_Next {
+// Lock-free ring of 32 pointers: reader reserve and publish cursors, writer publish cursor.  src: reasoned (layout from use; push side 0x140186f80)
+struct LockFreePointerRing {
+    void* slots[32];
+    volatile long readReserveIndex;
+    char pad804[0x7c];
+    volatile long readIndex;
+    char pad884[0x7c];
+    volatile long publishIndex;
+};
+
+// src: reasoned name (reserves the next published slot, takes and clears its item, then advances the read cursor over cleared slots)
+void* PopPointer(LockFreePointerRing* ring)
+{
+    long reserved = ring->readReserveIndex;
+    for (;;) {
+        if (reserved == ring->publishIndex)
+            return 0;
+        if (_InterlockedCompareExchange(&ring->readReserveIndex, reserved + 1, reserved) == reserved)
+            break;
+        reserved = ring->readReserveIndex;
+    }
+    void* item = ring->slots[reserved & 0x1f];
+    ring->slots[reserved & 0x1f] = 0;
+    long read = ring->readIndex;
+    while (!ring->slots[ring->readIndex & 0x1f]) {
+        if (ring->readIndex == ring->readReserveIndex)
+            break;
+        if (_InterlockedCompareExchange(&ring->readIndex, read + 1, read) != read)
+            break;
+        read = ring->readIndex;
+    }
+    return item;
+}
+}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0_Next
+
+// @f4 0x141d20310
+namespace ns_BSTLocklessQueue_PtrMultiProdCons_ID3D11Query_256_0_Next {
+// Lock-free ring of 256 pointers: reader reserve and publish cursors, writer publish cursor.  src: reasoned (layout from use; push side 0x140186f80)
+struct LockFreePointerRing {
+    void* slots[256];
+    volatile long readReserveIndex;
+    char pad804[0x7c];
+    volatile long readIndex;
+    char pad884[0x7c];
+    volatile long publishIndex;
+};
+
+// src: reasoned name (reserves the next published slot, takes and clears its item, then advances the read cursor over cleared slots)
+void* PopPointer(LockFreePointerRing* ring)
+{
+    long reserved = ring->readReserveIndex;
+    for (;;) {
+        if (reserved == ring->publishIndex)
+            return 0;
+        if (_InterlockedCompareExchange(&ring->readReserveIndex, reserved + 1, reserved) == reserved)
+            break;
+        reserved = ring->readReserveIndex;
+    }
+    void* item = ring->slots[reserved & 0xff];
+    ring->slots[reserved & 0xff] = 0;
+    long read = ring->readIndex;
+    while (!ring->slots[ring->readIndex & 0xff]) {
+        if (ring->readIndex == ring->readReserveIndex)
+            break;
+        if (_InterlockedCompareExchange(&ring->readIndex, read + 1, read) != read)
+            break;
+        read = ring->readIndex;
+    }
+    return item;
+}
+}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_ID3D11Query_256_0_Next
+
+// @f4 0x141d203c0
+namespace ns_BSTLocklessQueue_PtrMultiProdCons_BSGraphics_OcclusionQuery_512_0_Next {
+// Lock-free bounded ring queue: claim a slot at the head index with a CAS,
+// detach the entry, then advance the reclaim index while released slots are empty.
+// src: reasoned name
+struct RingQueue {
+    void* slots[512];
+    volatile long head;
+    char pad1[124];
+    volatile long reclaim;
+    char pad2[124];
+    volatile long tail;
+};
+
+void* RingQueuePop(RingQueue* q)
+{
+    long head = q->head;
+    long tail = q->tail;
+    for (;;) {
+        if (head == tail)
+            return nullptr;
+        if (_InterlockedCompareExchange(&q->head, head + 1, head) == head)
+            break;
+        head = q->head;
+        tail = q->tail;
+    }
+
+    void** slot = q->slots + ((unsigned long)head & 0x1ff);
+    void* item = *slot;
+    *slot = nullptr;
+
+    long n = q->reclaim;
+    for (;;) {
+        if (q->slots[q->reclaim & 0x1ff] != nullptr)
+            break;
+        if (q->reclaim == q->head)
+            break;
+        if (_InterlockedCompareExchange(&q->reclaim, n + 1, n) != n)
+            break;
+        n = q->reclaim;
+    }
+    return item;
+}
+}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_BSGraphics_OcclusionQuery_512_0_Next
+
+// @f4 0x141d20480
+namespace ns_BSTScatterTableKernel_NoOpFunctor_ID3D11InputLayout {
+// Does nothing (an empty override or callback).
+void BSTScatterTableKernel_NoOpFunctor_ID3D11InputLayout()
+{
+}
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_ID3D11InputLayout
+
+// @f4 0x141d20490
+namespace ns_BSTObjectArena_PageEnd_BSGraphics {
+void* BSTObjectArena_PageEnd_BSGraphics(void* rcx)
+{
+    return (void*)((uintptr_t)rcx + 0x400);
+}
+}   // namespace ns_BSTObjectArena_PageEnd_BSGraphics
+
+// @f4 0x141d204a0
+namespace ns_BSTObjectArena_PageEndT_BSGraphics {
+void* BSTObjectArena_PageEndT_BSGraphics(void* rcx)
+{
+    return (void*)((uintptr_t)rcx + 0x400);
+}
+}   // namespace ns_BSTObjectArena_PageEndT_BSGraphics
+
+// @f4 0x141d204b0
+namespace ns_BSTLocklessQueue_ObjQueueBase_Produce_4_2 {
+struct Object;
+
+struct Object
+{
+    uint8_t pad0[0x80];
+    unsigned char m80; // +0x80
+};
+
+void BSTLocklessQueue_PtrMultiProdCons_unsigned_int_4_0_Add(void*);
+
+void BSTLocklessQueue_ObjQueueBase_Produce_4_2(Object* apArg1)
+{
+    BSTLocklessQueue_PtrMultiProdCons_unsigned_int_4_0_Add(&apArg1->m80);
+}
+}   // namespace ns_BSTLocklessQueue_ObjQueueBase_Produce_4_2
+
+// @f4 0x141d204c0
+namespace ns_BSTLocklessQueue_ObjQueueBase_Produce_uint_256 {
+struct Object;
+
+struct Object
+{
+    uint8_t pad0[0x200];
+    unsigned char m200; // +0x200
+};
+
+void BSTLocklessQueue_PtrMultiProdCons_unsigned_int_256_0_Add(void*);
+
+void BSTLocklessQueue_ObjQueueBase_Produce_uint_256(Object* apArg1)
+{
+    BSTLocklessQueue_PtrMultiProdCons_unsigned_int_256_0_Add(&apArg1->m200);
+}
+}   // namespace ns_BSTLocklessQueue_ObjQueueBase_Produce_uint_256
+
+// @f4 0x141d204d0
+namespace ns_BSTLocklessQueue_ObjQueueBase_Produce_32_16 {
+struct Object;
+
+struct Object
+{
+    uint8_t pad0[0x80];
+    unsigned char m80; // +0x80
+};
+
+void BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0_Add(void*);
+
+void BSTLocklessQueue_ObjQueueBase_Produce_32_16(Object* apArg1)
+{
+    BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0_Add(&apArg1->m80);
+}
+}   // namespace ns_BSTLocklessQueue_ObjQueueBase_Produce_32_16
+
+// @f4 0x141d204e0
+namespace ns_BSGraphics_TextureStreamData_QChunkA {
+struct C {
+    long long unk00;
+    char unk08;
+};
+
+void* BSGraphics_TextureStreamData_QChunkA(C* self)
+{
+    return &self->unk08;
+}
+}   // namespace ns_BSGraphics_TextureStreamData_QChunkA
+
+// @f4 0x141d204f0
+namespace ns_BSDynamicTriShape_QDynamicData {
+struct Obj { char m_pad[1]; };
+Obj* BSDynamicTriShape_QDynamicData(Obj* self) { return (Obj*)((char*)self + 0x190); }
+}   // namespace ns_BSDynamicTriShape_QDynamicData
+
+// @f4 0x141d20500
+namespace ns_BSDynamicTriShape_QDynamicDataSize {
+struct Obj {
+    char m_pad[0x170];
+    int m_value;
+};
+
+int BSDynamicTriShape_QDynamicDataSize(Obj* self) { return self->m_value; }
+}   // namespace ns_BSDynamicTriShape_QDynamicDataSize
+
+// @f4 0x141d20510
+namespace ns_BSDynamicTriShape_QDynamicDrawData {
+struct Obj { char m_pad[1]; };
+Obj* BSDynamicTriShape_QDynamicDrawData(Obj* self) { return (Obj*)((char*)self + 0x1a0); }
+}   // namespace ns_BSDynamicTriShape_QDynamicDrawData
+
+// @f4 0x141d20520
+namespace ns_BSTObjectArena_QEmpty_BSGraphics {
+// BSTObjectArena_QEmpty_BSGraphics: whether the 32-bit value at +0x30 is zero.
+// src: reasoned (name unknown)
+struct Object {
+    uint64_t unk00;  // 00
+    uint64_t unk08;  // 08
+    uint64_t unk10;  // 10
+    uint64_t unk18;  // 18
+    uint64_t unk20;  // 20
+    uint64_t unk28;  // 28
+    uint32_t value;  // 30
+
+    bool BSTObjectArena_QEmpty_BSGraphics();
+};
+
+bool Object::BSTObjectArena_QEmpty_BSGraphics()
+{
+    return value == 0;
+}
+}   // namespace ns_BSTObjectArena_QEmpty_BSGraphics
+
+// @f4 0x141d20530
+namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int64_ID3D11InputLayout_QKey {
+void* BSTScatterTableDefaultKVStorage_unsigned_int64_ID3D11InputLayout_QKey(void* value)
+{
+    return value;
+}
+}   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int64_ID3D11InputLayout_QKey
+
+// @f4 0x141d20540
+namespace ns_BSTScatterTableEntry_QKey_ID3D11InputLayout {
+void* BSTScatterTableEntry_QKey_ID3D11InputLayout(void* value)
+{
+    return value;
+}
+}   // namespace ns_BSTScatterTableEntry_QKey_ID3D11InputLayout
+
+// @f4 0x141d20550
+namespace ns_BSMergeInstancedTriShape_QLookupTableBuffer {
+struct Obj {
+    char m_pad_0x0[0x178];
+    void* m_value;
+};
+
+void* BSMergeInstancedTriShape_QLookupTableBuffer(Obj* self) { return self->m_value; }
+}   // namespace ns_BSMergeInstancedTriShape_QLookupTableBuffer
+
+// @f4 0x141d20560
+namespace ns_BSGraphics_Renderer_QPreviousPosAdjust {
+extern __declspec(thread) uint64_t BSGraphics_pCurContext;
+extern uint64_t BSGraphics_pDefaultContext;
+
+uint64_t BSGraphics_Renderer_QPreviousPosAdjust()
+{
+    const uint64_t value241 = BSGraphics_pCurContext;
+    if (value241 != 0) {
+        return (value241 + 0x2230);
+    } else {
+        const uint64_t value331 = BSGraphics_pDefaultContext;
+        return (value331 + 0x2230);
+    }
+}
+}   // namespace ns_BSGraphics_Renderer_QPreviousPosAdjust
+
+// @f4 0x141d20810
+namespace ns_BSGraphics_Renderer_RasterStateSetCullMode {
+// The raster-state block sits 0x1b70 bytes past the renderer's current-state
+// base.  A per-thread base is used when present, otherwise the module-wide one.
+// src: PC_PDB_2019 0x141d20810
+namespace BSGraphics {
+
+enum class RasterStateCullMode : uint32_t {
+    None = 0,
+    Front = 1,
+    Back = 2,
+};
+
+struct RasterStateBlock {
+    uint32_t flags;       // +0x00
+    uint8_t  pad[0xb8];   // +0x04
+    uint32_t cullMode;    // +0xbc
+};
+
+extern "C" __declspec(thread) char* BSGraphics_pCurContext;
+extern "C" char* BSGraphics_pDefaultContext;
+
+class Renderer {
+public:
+    void RasterStateSetCullMode(RasterStateCullMode mode);
+};
+
+void Renderer::RasterStateSetCullMode(RasterStateCullMode mode)
+{
+    RasterStateBlock* state;
+    if (BSGraphics_pCurContext)
+        state = reinterpret_cast<RasterStateBlock*>(BSGraphics_pCurContext + 0x1b70);
+    else
+        state = reinterpret_cast<RasterStateBlock*>(BSGraphics_pDefaultContext + 0x1b70);
+
+    const uint32_t value = static_cast<uint32_t>(mode);
+    if (state->cullMode != value) {
+        state->flags |= 8u;
+        state->cullMode = value;
+    }
+}
+
+} // namespace BSGraphics
+}   // namespace ns_BSGraphics_Renderer_RasterStateSetCullMode
+
+// @f4 0x141d20860
+namespace ns_BSGraphics_Renderer_RasterStateSetFillMode {
+namespace BSGraphics {
+
+enum class RasterStateFillMode : uint32_t {
+    kSolid = 0,
+    kWireframe = 1,
+    kPoint = 2
+};
+
+struct Renderer {
+    struct State {
+        uint32_t flags;
+        uint8_t gap[0xb4];
+        RasterStateFillMode fillMode;
+    };
+
+    void RasterStateSetFillMode(RasterStateFillMode mode);
+};
+
+} // namespace BSGraphics
+
+extern __declspec(thread) void* BSGraphics_pCurContext;
+extern void* BSGraphics_pDefaultContext;
+
+// src: shared symbol map (PDB)
+void BSGraphics::Renderer::RasterStateSetFillMode(RasterStateFillMode mode)
+{
+    void* state;
+    if (BSGraphics_pCurContext) {
+        state = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(BSGraphics_pCurContext) + 0x1b70);
+    } else {
+        state = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(BSGraphics_pDefaultContext) + 0x1b70);
+    }
+
+    BSGraphics::Renderer::State* data = reinterpret_cast<BSGraphics::Renderer::State*>(state);
+    if (data->fillMode != mode) {
+        data->flags |= 8;
+        data->fillMode = mode;
+    }
+}
+}   // namespace ns_BSGraphics_Renderer_RasterStateSetFillMode
+
+// @f4 0x141d208b0
+namespace ns_BSGraphics_Renderer_RasterStateSetScissorMode {
+namespace BSGraphics {
+
+enum class RasterStateScissorMode : uint32_t {
+    None = 0,
+    Front = 1,
+    Back = 2,
+};
+
+struct RasterStateBlock {
+    uint32_t flags;       // +0x00
+    uint8_t  pad[0xc0];   // +0x04
+    uint32_t scissorMode; // +0xc4
+};
+
+extern "C" __declspec(thread) char* BSGraphics_pCurContext;
+extern "C" char* BSGraphics_pDefaultContext;
+
+class Renderer {
+public:
+    // src: shared symbol map (PC_PDB_2019)
+    void RasterStateSetScissorMode(RasterStateScissorMode mode);
+};
+
+void Renderer::RasterStateSetScissorMode(RasterStateScissorMode mode)
+{
+    RasterStateBlock* state;
+    if (BSGraphics_pCurContext)
+        state = reinterpret_cast<RasterStateBlock*>(BSGraphics_pCurContext + 0x1b70);
+    else
+        state = reinterpret_cast<RasterStateBlock*>(BSGraphics_pDefaultContext + 0x1b70);
+
+    const uint32_t value = static_cast<uint32_t>(mode);
+    if (state->scissorMode != value) {
+        state->flags |= 8u;
+        state->scissorMode = value;
+    }
+}
+
+} // namespace BSGraphics
+}   // namespace ns_BSGraphics_Renderer_RasterStateSetScissorMode
+
+// @f4 0x141d20900
+namespace ns_BSGraphics_RenderTargetManager_RecreateRenderTargets {
+typedef void (*BSGraphics_RenderTargetManager_RecreateRenderTargets_Callback)();
+
+struct BSGraphics_RenderTargetManager_RecreateRenderTargets_Owner
+{
+    void BSGraphics_RenderTargetManager_DestroyRenderTargets();
+    void BSGraphics_RenderTargetManager_RecreateRenderTargets();
+
+    uint8_t                unk000[0xfb8];
+    BSGraphics_RenderTargetManager_RecreateRenderTargets_Callback callback; // 0xfb8
+};
+
+// Reasoned: does the base update, then runs the optional callback.
+void BSGraphics_RenderTargetManager_RecreateRenderTargets_Owner::BSGraphics_RenderTargetManager_RecreateRenderTargets()
+{
+    BSGraphics_RenderTargetManager_DestroyRenderTargets();
+    if (callback)
+        callback();
+}
+}   // namespace ns_BSGraphics_RenderTargetManager_RecreateRenderTargets
+
+// @f4 0x141d20930
+namespace ns_BSTScatterTableBase_Rehash_ID3D11InputLayout {
+struct ScatterEntry
+{
+	void* key;
+	void* value;
+	ScatterEntry* next;
+};
+
+struct ScatterTable
+{
+	uint32_t unk00;
+	uint32_t capacity;
+	uint32_t freeCount;
+	uint32_t freeOffset;
+	ScatterEntry* sentinel;
+	void* unk18;
+	ScatterEntry* entries;
+};
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int32_t MemoryManager_Instance_uiinitFence;
+
+void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
+void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
+void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
+void BSTScatterTableKernel_SetAt_uint64_ID3D11InputLayout_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t hash, ScatterEntry* entry);
+
+// Doubles the table (8 entries when empty) and re-inserts every used entry.
+void BSTScatterTableBase_Rehash_ID3D11InputLayout(ScatterTable* table)
+{
+	uint32_t oldCapacity = table->capacity;
+	ScatterEntry* oldEntries = table->entries;
+	uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
+	if (MemoryManager_Instance_uiinitFence != 2)
+		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+	ScatterEntry* entries = static_cast<ScatterEntry*>(
+		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, newCapacity * sizeof(ScatterEntry), 0, false));
+	table->capacity = newCapacity;
+	table->freeCount = newCapacity;
+	table->entries = entries;
+	table->freeOffset = newCapacity;
+	if (entries)
+	{
+		ScatterEntry* slot = entries;
+		for (uint32_t n = newCapacity; n != 0; --n)
+		{
+			slot->next = NULL;
+			++slot;
+		}
+	}
+	if (!oldEntries)
+		return;
+	ScatterEntry* entry = oldEntries;
+	uint32_t remaining = oldCapacity;
+	while (remaining)
+	{
+		--remaining;
+		if (entry->next)
+		{
+			uint32_t hash;
+			BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
+			BSTScatterTableKernel_SetAt_uint64_ID3D11InputLayout_BSTScatterTableHeapAllocator(table, table->entries, hash, entry);
+		}
+		++entry;
+	}
+	if (MemoryManager_Instance_uiinitFence != 2)
+		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+	MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
+}
+}   // namespace ns_BSTScatterTableBase_Rehash_ID3D11InputLayout
+
+// @f4 0x141d20a40
+namespace ns_BSTObjectArena_RemoveHeadPage_BSGraphics {
+uint64_t BSTObjectArenaHeapAlloc_Deallocate(uint64_t, uint64_t);
+
+uint64_t BSTObjectArena_RemoveHeadPage_BSGraphics(uint64_t arg1, uint64_t arg2)
+{
+    uint64_t result;
+    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value161 = *reinterpret_cast<const uint64_t*>(value131 + 0x400);
+    const uint64_t value231 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
+    if (!(value131 != value231)) {
+        *reinterpret_cast<uint64_t*>(arg1 + 0x8) = arg1;
+        *reinterpret_cast<uint64_t*>(arg1 + 0x20) = static_cast<uint64_t>(0);
+        *reinterpret_cast<uint64_t*>(arg1 + 0x28) = static_cast<uint64_t>(0);
+        *reinterpret_cast<uint64_t*>(arg1 + 0x10) = static_cast<uint64_t>(0);
+    } else {
+        *reinterpret_cast<uint64_t*>(arg1 + 0x28) = value161;
+    }
+    if (!(static_cast<uint8_t>(arg2) == 0)) {
+        const uint64_t callResult631 = BSTObjectArenaHeapAlloc_Deallocate(arg1, value131);
+        *reinterpret_cast<uint64_t*>(arg1) = value161;
+        result = callResult631;
+    } else {
+        const uint64_t value821 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
+        *reinterpret_cast<uint64_t*>(value131 + 0x400) = value821;
+        const uint64_t value931 = *reinterpret_cast<const uint64_t*>(arg1);
+        *reinterpret_cast<uint64_t*>(arg1) = value161;
+        *reinterpret_cast<uint64_t*>(arg1 + 0x18) = value931;
+        result = value931;
+    }
+    return result;
+}
+}   // namespace ns_BSTObjectArena_RemoveHeadPage_BSGraphics
+
+// @f4 0x141d20ac0
+namespace ns_BSTObjectArena_Reserve_BSGraphics {
+struct Pool;
+
+extern "C" void* BSTObjectArenaHeapAlloc_Allocate(Pool* pool, unsigned int size);
+
+struct Block
+{
+    unsigned char data[0x400];
+    Block* next;
+};
+
+struct Pool
+{
+    unsigned char pad_0[0x8];
+    Block** tail;
+    Block* current;
+    Block* recycled;
+    unsigned char* cursor;
+    Block* first;
+    unsigned int allocCount;
+};
+
+// src: reasoned name
+void* PoolAlloc(Pool* pool)
+{
+    Block* block = pool->current;
+    if (block == 0 || pool->cursor == block->data + 0x400)
+    {
+        Block* fresh = pool->recycled;
+        if (fresh != 0)
+        {
+            pool->recycled = fresh->next;
+        }
+        else
+        {
+            fresh = (Block*)BSTObjectArenaHeapAlloc_Allocate(pool, 0x408);
+        }
+        if (fresh != 0)
+        {
+            Block** link = &fresh->next;
+            *link = 0;
+            Block** oldTail = pool->tail;
+            *oldTail = fresh;
+            pool->tail = link;
+        }
+        pool->current = fresh;
+        pool->cursor = fresh->data;
+        if (pool->first == 0)
+        {
+            pool->first = fresh;
+        }
+    }
+    unsigned char* result = pool->cursor;
+    ++pool->allocCount;
+    pool->cursor = result + 0x8;
+    return result;
+}
+}   // namespace ns_BSTObjectArena_Reserve_BSGraphics
+
+// @f4 0x141d20b50
+namespace ns_DirectX_SaveToDDSFile_BSGraphicsRenderer {
+namespace DirectX {
+enum TEX_DIMENSION {
+    TEX_DIMENSION_TEXTURE1D = 2,
+    TEX_DIMENSION_TEXTURE2D = 3,
+    TEX_DIMENSION_TEXTURE3D = 4,
+};
+struct TexMetadata {
+    size_t width;
+    size_t height;
+    size_t depth;
+    size_t arraySize;
+    size_t mipLevels;
+    uint32_t miscFlags;
+    DXGI_FORMAT format;
+    TEX_DIMENSION dimension;
+};
+struct Image {
+    size_t width;
+    size_t height;
+    DXGI_FORMAT format;
+    size_t rowPitch;
+    size_t slicePitch;
+    uint8_t* pixels;
+};
+HRESULT SaveToDDSFile(const Image* images, size_t nimages, const TexMetadata& metadata, DWORD flags, LPCWSTR szFile);
+// src: PC_PDB_2019 0x141d20b50
+HRESULT SaveToDDSFile(const Image& image, DWORD flags, LPCWSTR szFile)
+{
+    TexMetadata mdata;
+    memset( &mdata, 0, sizeof(mdata) );
+    mdata.width = image.width;
+    mdata.height = image.height;
+    mdata.depth = 1;
+    mdata.arraySize = 1;
+    mdata.mipLevels = 1;
+    mdata.format = image.format;
+    mdata.dimension = TEX_DIMENSION_TEXTURE2D;
+
+    return SaveToDDSFile( &image, 1, mdata, flags, szFile );
+}
+}
+}   // namespace ns_DirectX_SaveToDDSFile_BSGraphicsRenderer
+
+// @f4 0x141d20c10
+namespace ns_BSTScatterTableKernel_SetAt_uint64_ID3D11InputLayout_BSTScatterTableHeapAllocator {
+struct ScatterEntry
+{
+    uint64_t key;
+    uint64_t value;
+    ScatterEntry* next;
+};
+
+struct ScatterTable
+{
+    uint32_t unknown;
+    uint32_t capacity;
+    uint32_t freeCount;
+    uint32_t freeCursor;
+    ScatterEntry* chainEnd;
+};
+
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_ID3D11InputLayout(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
+
+// Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
+bool BSTScatterTableKernel_SetAt_uint64_ID3D11InputLayout_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+{
+    bool inserted = false;
+    if (entries) {
+        ScatterEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        if (!bucket->next) {
+            memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+            bucket->next = table->chainEnd;
+            --table->freeCount;
+            inserted = true;
+        } else {
+            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_ID3D11InputLayout(table, entries);
+            uint32_t residentHash;
+            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
+            ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (bucket == home) {
+                memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
+                freeEntry->next = bucket->next;
+                bucket->next = freeEntry;
+            } else {
+                while (home->next != bucket) {
+                    home = home->next;
+                }
+                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
+                home->next = freeEntry;
+                memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+                bucket->next = table->chainEnd;
+            }
+            inserted = true;
+        }
+    }
+    return inserted;
+}
+}   // namespace ns_BSTScatterTableKernel_SetAt_uint64_ID3D11InputLayout_BSTScatterTableHeapAllocator
+
+// @f4 0x141d20d60
+namespace ns_BSTScatterTableBase_SetAtImpl_uint64_ID3D11InputLayout_BSTScatterTableHeapAllocator {
+struct HashMap
+{
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    void* entries;  // 20
+};
+
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_uint64_ID3D11InputLayout_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
+void BSTScatterTableBase_Rehash_ID3D11InputLayout(HashMap* map);
+
+void BSTScatterTableBase_SetAtImpl_uint64_ID3D11InputLayout_BSTScatterTableHeapAllocator(HashMap* map, void** key, void** value)
+{
+    bool result;
+    uint32_t hash;
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    const uint32_t keyHash = hash;
+    while (!BSTScatterTableKernel_SetAt_uint64_ID3D11InputLayout_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
+        BSTScatterTableBase_Rehash_ID3D11InputLayout(map);
+}
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint64_ID3D11InputLayout_BSTScatterTableHeapAllocator
+
+// @f4 0x141d20e30
+namespace ns_BSGraphics_Renderer_SetTextureMode {
+struct StateBlock {
+    char pad0[0x18];
+    uint32_t dirtyMask;
+    char pad1[0x360 - 0x1c];
+    uint32_t valueA[16];
+    uint32_t valueB[16];
+};
+
+struct RenderGlobals {
+    char pad[0x1b70];
+    StateBlock state;
+};
+
+extern __declspec(thread) RenderGlobals* BSGraphics_pCurContext;
+extern RenderGlobals* BSGraphics_pDefaultContext;
+
+void BSGraphics_Renderer_SetTextureMode(int, uint32_t slot, uint32_t a, uint32_t b)
+{
+    RenderGlobals* g = BSGraphics_pCurContext;
+    StateBlock* s;
+    if (g)
+        s = &g->state;
+    else
+        s = &BSGraphics_pDefaultContext->state;
+    if (s->valueA[slot] != a) {
+        s->valueA[slot] = a;
+        s->dirtyMask |= 1u << slot;
+    }
+    if (s->valueB[slot] != b) {
+        s->valueB[slot] = b;
+        s->dirtyMask |= 1u << slot;
+    }
+}
+}   // namespace ns_BSGraphics_Renderer_SetTextureMode
+
+// @f4 0x141d20f30
+namespace ns_BSGraphics_ResourceCache_BSGraphics_DynamicLineShape_Shutdown {
+class Object
+{
+public:
+	virtual void Destroy(bool abFree);
+};
+
+void BSGraphics_ResourceCache_BSGraphics_DynamicLineShape_Shutdown(char* apThis)
+{
+	(*reinterpret_cast<Object**>(apThis + 0x40))->Destroy(false);
+	*reinterpret_cast<Object**>(apThis + 0x40) = 0;
+}
+}   // namespace ns_BSGraphics_ResourceCache_BSGraphics_DynamicLineShape_Shutdown
+
+// @f4 0x141d20f60
+namespace ns_BSGraphics_ResourceCache_BSGraphics_DynamicTriShape_Shutdown {
+class Object
+{
+public:
+	virtual void Destroy(bool abFree);
+};
+
+void BSGraphics_ResourceCache_BSGraphics_DynamicTriShape_Shutdown(char* apThis)
+{
+	(*reinterpret_cast<Object**>(apThis + 0x40))->Destroy(false);
+	*reinterpret_cast<Object**>(apThis + 0x40) = 0;
+}
+}   // namespace ns_BSGraphics_ResourceCache_BSGraphics_DynamicTriShape_Shutdown
+
+// @f4 0x141d20f90
+namespace ns_BSGraphics_ResourceCache_BSGraphics_LineShape_Shutdown {
+class Object
+{
+public:
+	virtual void Destroy(bool abFree);
+};
+
+void BSGraphics_ResourceCache_BSGraphics_LineShape_Shutdown(char* apThis)
+{
+	(*reinterpret_cast<Object**>(apThis + 0x40))->Destroy(false);
+	*reinterpret_cast<Object**>(apThis + 0x40) = 0;
+}
+}   // namespace ns_BSGraphics_ResourceCache_BSGraphics_LineShape_Shutdown
+
+// @f4 0x141d20fc0
+namespace ns_BSGraphics_ResourceCache_BSGraphics_TriShape_Shutdown {
+class Object
+{
+public:
+	virtual void Destroy(bool abFree);
+};
+
+void BSGraphics_ResourceCache_BSGraphics_TriShape_Shutdown(char* apThis)
+{
+	(*reinterpret_cast<Object**>(apThis + 0x40))->Destroy(false);
+	*reinterpret_cast<Object**>(apThis + 0x40) = 0;
+}
+}   // namespace ns_BSGraphics_ResourceCache_BSGraphics_TriShape_Shutdown
+
+// @f4 0x141d20ff0
+namespace ns_BSGraphics_ResourceCache_BSGraphics_TriShapeDataAccess_Shutdown {
+class Object
+{
+public:
+	virtual void Destroy(bool abFree);
+};
+
+void BSGraphics_ResourceCache_BSGraphics_TriShapeDataAccess_Shutdown(char* apThis)
+{
+	(*reinterpret_cast<Object**>(apThis + 0x40))->Destroy(false);
+	*reinterpret_cast<Object**>(apThis + 0x40) = 0;
+}
+}   // namespace ns_BSGraphics_ResourceCache_BSGraphics_TriShapeDataAccess_Shutdown
+
+// @f4 0x141d21070
+namespace ns_BSTLocklessQueue_PtrMultiProdCons_ID3D11Query_256_0_TryAdd {
+// Lock-free ring of 256 pointers with separate reserve and publish cursors.
+struct LockFreePointerRing {
+    void* slots[256];
+    char pad800[0x80];
+    volatile long readIndex;
+    char pad884[0x7c];
+    volatile long publishIndex;
+    char pad904[0x7c];
+    volatile long reserveIndex;
+};
+
+// src: reasoned name (tries to reserve a slot; when the ring is full returns false, else stores the item and advances the publish cursor over filled slots)
+bool TryPushPointer(LockFreePointerRing* ring, void* item)
+{
+    long reserved = ring->reserveIndex;
+    for (;;) {
+        if (((ring->readIndex ^ (reserved + 1)) & 0xff) == 0)
+            return false;
+        if (_InterlockedCompareExchange(&ring->reserveIndex, reserved + 1, reserved) == reserved)
+            break;
+        reserved = ring->reserveIndex;
+    }
+    ring->slots[reserved & 0xff] = item;
+    long published = ring->publishIndex;
+    while (ring->slots[published & 0xff]) {
+        if (ring->publishIndex == ring->reserveIndex)
+            break;
+        if (_InterlockedCompareExchange(&ring->publishIndex, published + 1, published) != published)
+            break;
+        published = ring->publishIndex;
+    }
+    return true;
+}
+}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_ID3D11Query_256_0_TryAdd
+
+// @f4 0x141d21120
+namespace ns_BSCriticalSection_TryLock {
+bool BSCriticalSection_TryLock(CRITICAL_SECTION* section)
+{
+    return TryEnterCriticalSection(section) != 0;
+}
+}   // namespace ns_BSCriticalSection_TryLock
+
+// @f4 0x141d21160
+namespace ns_BSTObjectArena_begin_BSGraphics {
+struct Page
+{
+    unsigned char data[0x400];
+    Page* next;
+};
+
+struct Position
+{
+    Position(unsigned char* where, void* owner) : where(where), owner(owner) {}
+
+    unsigned char* where;
+    void* owner;
+};
+
+class PagedBuffer
+{
+public:
+    unsigned char* StartPosition() const
+    {
+        unsigned char* where = start;
+        if (page && where >= page->data + 0x400 && page->next)
+            where = page->next->data;
+        return where;
+    }
+
+    Position BSTObjectArena_begin_BSGraphics() const;
+
+    void* owner;
+    uint8_t unknown008[0x8];
+    Page* page;
+    uint8_t unknown018[0x8];
+    unsigned char* start;
+    unsigned char* current;
+};
+
+Position PagedBuffer::BSTObjectArena_begin_BSGraphics() const
+{
+    return current == start ? Position(StartPosition(), 0) : Position(owner ? current : 0, owner);
+}
+}   // namespace ns_BSTObjectArena_begin_BSGraphics
+
+// @f4 0x142af5b00
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSGraphicsRenderer {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSGraphicsRenderer();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_BSGraphicsRenderer()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSGraphicsRenderer);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSGraphicsRenderer
+
+// @f4 0x142af5b10
+namespace ns_init_EventQueryPool {
+extern "C" void* memset_2(void* dest, int value, size_t count);
+extern "C" uint8_t EventQueryPool;
+extern "C" uint32_t EventQueryPool_uiQueueStart;
+extern "C" uint32_t EventQueryPool_uiQueueEnd;
+extern "C" uint32_t EventQueryPool_uiQueueFetched;
+extern "C" uint32_t EventQueryPool_uiQueueAlloced;
+
+extern "C" void init_EventQueryPool()
+{
+    memset_2(&EventQueryPool, 0, 0x800);
+    EventQueryPool_uiQueueStart = 0;
+    EventQueryPool_uiQueueEnd = 0;
+    EventQueryPool_uiQueueFetched = 0;
+    EventQueryPool_uiQueueAlloced = 0;
+}
+}   // namespace ns_init_EventQueryPool
+
+// @f4 0x142af5b50
+namespace ns_init_FreeCubeMapRenderTargets {
+extern unsigned char FreeCubeMapRenderTargets[];
+void BSTLocklessQueue_ObjQueueBase_ctor_uint_2(void*);
+
+void init_FreeCubeMapRenderTargets()
+{
+    BSTLocklessQueue_ObjQueueBase_ctor_uint_2(FreeCubeMapRenderTargets);
+}
+}   // namespace ns_init_FreeCubeMapRenderTargets
+
+// @f4 0x142af5b60
+namespace ns_init_FreeDepthStencilTargets {
+extern unsigned char FreeDepthStencilTargets[];
+void BSTLocklessQueue_ObjQueueBase_ctor_uint_16(void*);
+
+void init_FreeDepthStencilTargets()
+{
+    BSTLocklessQueue_ObjQueueBase_ctor_uint_16(FreeDepthStencilTargets);
+}
+}   // namespace ns_init_FreeDepthStencilTargets
+
+// @f4 0x142af5b70
+namespace ns_init_FreeRenderTargets {
+extern unsigned char FreeRenderTargets[];
+void BSTLocklessQueue_ObjQueueBase_ctor_uint_256(void*);
+
+void init_FreeRenderTargets()
+{
+    BSTLocklessQueue_ObjQueueBase_ctor_uint_256(FreeRenderTargets);
+}
+}   // namespace ns_init_FreeRenderTargets
+
+// @f4 0x142af5bd0
+namespace ns_init_BSGraphics_InputLayoutLock {
+extern unsigned char BSGraphics_InputLayoutLock[];
+extern unsigned char atexit_BSGraphics_InputLayoutLock[];
+extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void*);
+
+void atexit_atonexit(void (*)());
+
+void init_BSGraphics_InputLayoutLock()
+{
+    InitializeCriticalSection(&BSGraphics_InputLayoutLock);
+    atexit_atonexit((void (*)())&atexit_BSGraphics_InputLayoutLock);
+}
+}   // namespace ns_init_BSGraphics_InputLayoutLock
+
+// @f4 0x142af5c00
+namespace ns_init_BSGraphics_OcclusionQueryA {
+struct init_BSGraphics_OcclusionQueryA_Entry
+{
+    void*    value; // 0x00
+    uint32_t count; // 0x08
+    uint32_t unk0c;
+};
+
+extern init_BSGraphics_OcclusionQueryA_Entry BSGraphics_OcclusionQueryA[256];
+
+// Static initialiser: empty entries with count 1.
+void init_BSGraphics_OcclusionQueryA()
+{
+    init_BSGraphics_OcclusionQueryA_Entry* entry = BSGraphics_OcclusionQueryA;
+    for (int32_t i = 0xff; i >= 0; --i)
+    {
+        entry->value = NULL;
+        entry->count = 1;
+        ++entry;
+    }
+}
+}   // namespace ns_init_BSGraphics_OcclusionQueryA
+
+// @f4 0x142af5c30
+namespace ns_init_BSGraphics_OcclusionQueryPool {
+extern char BSGraphics_OcclusionQueryPool[0x1000];
+extern uint32_t BSGraphics_OcclusionQueryPool_uiQueueStart;
+extern uint32_t BSGraphics_OcclusionQueryPool_uiQueueFetched;
+extern uint32_t BSGraphics_OcclusionQueryPool_uiQueueEnd;
+extern uint32_t BSGraphics_OcclusionQueryPool_uiQueueAlloced;
+
+// Clears the 4 KB block at 0x1461e4100 and the four counters after it.
+void init_BSGraphics_OcclusionQueryPool()
+{
+    memset(BSGraphics_OcclusionQueryPool, 0, sizeof(BSGraphics_OcclusionQueryPool));
+    BSGraphics_OcclusionQueryPool_uiQueueStart = 0;
+    BSGraphics_OcclusionQueryPool_uiQueueEnd = 0;
+    BSGraphics_OcclusionQueryPool_uiQueueFetched = 0;
+    BSGraphics_OcclusionQueryPool_uiQueueAlloced = 0;
+}
+}   // namespace ns_init_BSGraphics_OcclusionQueryPool

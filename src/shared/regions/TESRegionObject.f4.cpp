@@ -3,7 +3,7 @@
 #include "BSSimpleList.h"
 
 // @f4 0x140294920
-namespace ns_TESRegionObject_ctor_TESRegionObject_TESRegionObject_REGION_OBJECT_FILE_DATA_OLD {
+namespace ns_TESRegionObject_ctor_REGION_OBJECT_FILE_DATA_OLD {
 extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Allocator MemoryManager_Instance_cbuffer;
 inline void* Allocate(size_t n){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate(n,0,false);}
 struct Form{void* TESForm_GetFile(int);};struct Source{virtual void Unknown();virtual Form* Current();};
@@ -523,7 +523,7 @@ unsigned long long unk0ff8;
 unsigned long long unk1000;
 unsigned long long unk1008;
 unsigned long long unk1010;
-Source* source;};extern Handler* BSTSingletonSDMBase_pinstanceS_17;
+Source* source;};extern Handler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern void TESForm_AddCompileIndex(unsigned*,void*);extern Form* TESForm_GetFormByNumericID(unsigned);
 class TESRegionObject;struct TESRegionObjectList{void* vtable;BSSimpleList<TESRegionObject*> list;unsigned long long state;TESRegionObjectList(bool);static void* operator new(size_t n){return Allocate(n);}};
 extern void* TESRegionObject_vftable;
@@ -535,5 +535,5 @@ void* vtable;Form* pForm;REGION_OBJECT_DATA Data;TESRegionObjectList* pChildren;
 TESRegionObject(TESRegionObject*,REGION_OBJECT_FILE_DATA_OLD*);void ConstrainData();static void ConvertOldToNew(REGION_OBJECT_DATA_OLD*,REGION_OBJECT_DATA*);
 };
 // src: PC_PDB_2019 0x140294920
-TESRegionObject::TESRegionObject(TESRegionObject* parent,REGION_OBJECT_FILE_DATA_OLD* old){vtable=&TESRegionObject_vftable;if(BSTSingletonSDMBase_pinstanceS_17&&BSTSingletonSDMBase_pinstanceS_17->source&&BSTSingletonSDMBase_pinstanceS_17->source->Current()){Form* current=BSTSingletonSDMBase_pinstanceS_17->source->Current();unsigned id=old->iFormID;TESForm_AddCompileIndex(&id,current->TESForm_GetFile(-1));pForm=TESForm_GetFormByNumericID(id);}else pForm=TESForm_GetFormByNumericID(old->iFormID);ConvertOldToNew(&old->Data,&Data);TESRegionObjectList* children=new TESRegionObjectList(true);pChildren=children;pParent=parent;BSSimpleList<TESRegionObject*>* item=children?&children->list:0;if(parent){if(Data.min<parent->Data.min)Data.min=parent->Data.min;if(Data.max>parent->Data.max)Data.max=parent->Data.max;}while(item&&item->m_item){item->m_item->ConstrainData();item=item->m_pkNext;}}
-}   // namespace ns_TESRegionObject_ctor_TESRegionObject_TESRegionObject_REGION_OBJECT_FILE_DATA_OLD
+TESRegionObject::TESRegionObject(TESRegionObject* parent,REGION_OBJECT_FILE_DATA_OLD* old){vtable=&TESRegionObject_vftable;if(BSTSingletonSDMBase_pinstanceS_TESDataHandler&&BSTSingletonSDMBase_pinstanceS_TESDataHandler->source&&BSTSingletonSDMBase_pinstanceS_TESDataHandler->source->Current()){Form* current=BSTSingletonSDMBase_pinstanceS_TESDataHandler->source->Current();unsigned id=old->iFormID;TESForm_AddCompileIndex(&id,current->TESForm_GetFile(-1));pForm=TESForm_GetFormByNumericID(id);}else pForm=TESForm_GetFormByNumericID(old->iFormID);ConvertOldToNew(&old->Data,&Data);TESRegionObjectList* children=new TESRegionObjectList(true);pChildren=children;pParent=parent;BSSimpleList<TESRegionObject*>* item=children?&children->list:0;if(parent){if(Data.min<parent->Data.min)Data.min=parent->Data.min;if(Data.max>parent->Data.max)Data.max=parent->Data.max;}while(item&&item->m_item){item->m_item->ConstrainData();item=item->m_pkNext;}}
+}   // namespace ns_TESRegionObject_ctor_REGION_OBJECT_FILE_DATA_OLD

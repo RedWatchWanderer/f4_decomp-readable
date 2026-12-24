@@ -13,13 +13,13 @@
 // @f4 0x141b20510
 namespace ns_BSInputEnableManager_ctor {
 struct BSInputEnableManager;
-extern BSInputEnableManager *BSTSingletonSDMBase_pinstanceS_20;
+extern BSInputEnableManager *BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator *);
 extern void BSTArrayBase_ctor(BSTArrayBase *);
 extern bool BSTArrayBase_InitialReserve(BSTArrayBase *,
                           BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> &,
                           unsigned, unsigned);
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct Heap;
 extern Heap MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -34,7 +34,7 @@ struct BSInputEnableLayer {
   void release() {
     long remaining = _InterlockedDecrement(&references);
     if (remaining == 1)
-      BSInputEnableManager_LayerFreed(BSTSingletonSDMBase_pinstanceS_20, id);
+      BSInputEnableManager_LayerFreed(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, id);
     else if (!remaining) {
       if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -123,14 +123,14 @@ struct BSInputEnableManager
   BSInputEnableManager(bool debugNames);
 };
 inline InputSingleton::InputSingleton() {
-  BSTSingletonSDMBase_pinstanceS_20 = static_cast<BSInputEnableManager *>(this);
+  BSTSingletonSDMBase_pinstanceS_BSInputEnableManager = static_cast<BSInputEnableManager *>(this);
 }
 struct MemoryContext {
   unsigned previous;
-  MemoryContext(unsigned value) : previous(etMemContextS_2) {
-    etMemContextS_2 = value;
+  MemoryContext(unsigned value) : previous(etMemContextS) {
+    etMemContextS = value;
   }
-  void restore() { etMemContextS_2 = previous; }
+  void restore() { etMemContextS = previous; }
 };
 // src: modding community, input enable manager layout
 BSInputEnableManager::BSInputEnableManager(bool debugNames)
@@ -151,7 +151,7 @@ BSInputEnableManager::BSInputEnableManager(bool debugNames)
 
 // @f4 0x141b20980
 namespace ns_BSInputEnableManager_UnregisterForOtherEventEnabled {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
 void BSTEventSource_OtherEventEnabledEvent_UnregisterSink(void* member, void* arg);
 
@@ -164,21 +164,21 @@ struct Target {
 
 void Target::BSInputEnableManager_UnregisterForOtherEventEnabled(void* arg)
 {
-	uint32_t saved = etMemContextS_2;
-	etMemContextS_2 = 0x56;
+	uint32_t saved = etMemContextS;
+	etMemContextS = 0x56;
 	BSTEventSource_OtherEventEnabledEvent_UnregisterSink(member, arg);
-	etMemContextS_2 = saved;
+	etMemContextS = saved;
 }
 }   // namespace ns_BSInputEnableManager_UnregisterForOtherEventEnabled
 
 // @f4 0x141b209d0
 namespace ns_BSInputEnableManager_RegisterForLayerDestroyed {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -206,17 +206,17 @@ void Owner::BSInputEnableManager_RegisterForLayerDestroyed(void* a)
 // @f4 0x141b20a20
 namespace ns_BSInputEnableManager_UnregisterForLayerDestroyed {
 // Thread-local dword at slot 0x9c0; the container updated below hangs off this + 0xb8.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 void BSTEventSource_InputEnableLayerDestroyedEvent_UnregisterSink(void* array, void* item);
 
 // Updates the container while the thread-local slot holds a fixed marker value.
 void BSInputEnableManager_UnregisterForLayerDestroyed(char* self, void* item)
 {
-    uint32_t saved = etMemContextS_2;
-    etMemContextS_2 = 0x56;
+    uint32_t saved = etMemContextS;
+    etMemContextS = 0x56;
     BSTEventSource_InputEnableLayerDestroyedEvent_UnregisterSink(self + 0xb8, item);
-    etMemContextS_2 = saved;
+    etMemContextS = saved;
 }
 }   // namespace ns_BSInputEnableManager_UnregisterForLayerDestroyed
 
@@ -228,7 +228,7 @@ struct StackObj20
     void* m8; // +0x8
 };
 
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 extern unsigned char BSInputEnableManager_DebugNameFunctor_lambda_51898d9d_vftable[];
 void BSInputEnableManager_AllocateNewLayerImpl(void*, void*, void*);
 
@@ -236,13 +236,13 @@ void BSInputEnableManager_AllocateNewLayer(void* apArg1, void* apArg2, void* apA
 {
     StackObj20 tmp;
     void* tmp2;
-    int value = etMemContextS_2;
+    int value = etMemContextS;
     tmp2 = &apArg3;
     (&tmp.m0)[0] = BSInputEnableManager_DebugNameFunctor_lambda_51898d9d_vftable;
     (&tmp.m8)[0] = &tmp2;
-    etMemContextS_2 = 0x56;
+    etMemContextS = 0x56;
     BSInputEnableManager_AllocateNewLayerImpl(apArg1, apArg2, &tmp);
-    etMemContextS_2 = value;
+    etMemContextS = value;
 }
 }   // namespace ns_BSInputEnableManager_AllocateNewLayer
 
@@ -367,12 +367,12 @@ bool BSInputEnableManager::GetLayer(uint32_t a_idx, LayerPtr& a_out) {
 
 // @f4 0x141b20c40
 namespace ns_BSInputEnableManager_GetLayerFromIDAlways {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -417,7 +417,7 @@ bool Manager::BSInputEnableManager_GetLayerFromIDAlways(uint32_t key, Handle* re
 }   // namespace ns_BSInputEnableManager_GetLayerFromIDAlways
 
 // @f4 0x141b20ce0
-namespace ns_BSInputEnableManager_UserEventEnabled_u_int {
+namespace ns_BSInputEnableManager_UserEventEnabled {
 void BSSpinLock_Lock(BSSpinLock* lock, int unk);
 
 struct FlagOwner
@@ -427,7 +427,7 @@ struct FlagOwner
     uint8_t unk118[0x120 - 0x118 - 0x8 + 0x8];
 };
 
-bool BSInputEnableManager_UserEventEnabled_u_int(FlagOwner* owner, uint32_t flags)
+bool BSInputEnableManager_UserEventEnabled(FlagOwner* owner, uint32_t flags)
 {
     BSSpinLock* lock = &owner->lock;
     BSSpinLock_Lock(lock, 0);
@@ -457,11 +457,11 @@ bool BSInputEnableManager_UserEventEnabled_u_int(FlagOwner* owner, uint32_t flag
 
     return result;
 }
-}   // namespace ns_BSInputEnableManager_UserEventEnabled_u_int
+}   // namespace ns_BSInputEnableManager_UserEventEnabled
 
 // @f4 0x141b20d70
-namespace ns_BSInputEnableManager_OtherEventEnabled_u_int {
-struct BSInputEnableManager_OtherEventEnabled_u_int_Object {
+namespace ns_BSInputEnableManager_OtherEventEnabled {
+struct BSInputEnableManager_OtherEventEnabled_Object {
     char unknown0[0x110];
     BSSpinLock lock;
     uint32_t unknown118;
@@ -473,7 +473,7 @@ struct BSInputEnableManager_OtherEventEnabled_u_int_Object {
 void BSSpinLock_Lock(BSSpinLock* lock, int spins);
 
 // Tests the flags against the object's masks while holding its lock: true when any is set in the any-mask or all are set in the all-mask.
-bool BSInputEnableManager_OtherEventEnabled_u_int(BSInputEnableManager_OtherEventEnabled_u_int_Object* object, uint32_t flags)
+bool BSInputEnableManager_OtherEventEnabled(BSInputEnableManager_OtherEventEnabled_Object* object, uint32_t flags)
 {
     BSSpinLock* lock = &object->lock;
     BSSpinLock_Lock(lock, 0);
@@ -493,7 +493,7 @@ bool BSInputEnableManager_OtherEventEnabled_u_int(BSInputEnableManager_OtherEven
     }
     return result;
 }
-}   // namespace ns_BSInputEnableManager_OtherEventEnabled_u_int
+}   // namespace ns_BSInputEnableManager_OtherEventEnabled
 
 // @f4 0x141b20e00
 namespace ns_BSInputEnableManager_ForceUserEventEnabled {
@@ -685,16 +685,16 @@ struct Local20
 	char pad00[0x8];
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void ConvertFlagsToStrings_lambda_20b52263(unsigned __int64, unsigned __int64, void*, unsigned __int64);
 
 void BSInputEnableManager_UserEventFlagsToStrings(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
 {
 	Local20 kLocal20;
-	unsigned int v0 = etMemContextS_2;
-	etMemContextS_2 = 0x56;
+	unsigned int v0 = etMemContextS;
+	etMemContextS = 0x56;
 	ConvertFlagsToStrings_lambda_20b52263(auiArg0, auiArg1, &kLocal20, auiArg2);
-	etMemContextS_2 = v0;
+	etMemContextS = v0;
 }
 }   // namespace ns_BSInputEnableManager_UserEventFlagsToStrings
 
@@ -707,21 +707,21 @@ struct Local20
 	char pad00[0x8];
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void ConvertFlagsToStrings_lambda_3abba1c1(unsigned __int64, unsigned __int64, void*, unsigned __int64);
 
 void BSInputEnableManager_OtherEventFlagsToStrings(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
 {
 	Local20 kLocal20;
-	unsigned int v0 = etMemContextS_2;
-	etMemContextS_2 = 0x56;
+	unsigned int v0 = etMemContextS;
+	etMemContextS = 0x56;
 	ConvertFlagsToStrings_lambda_3abba1c1(auiArg0, auiArg1, &kLocal20, auiArg2);
-	etMemContextS_2 = v0;
+	etMemContextS = v0;
 }
 }   // namespace ns_BSInputEnableManager_OtherEventFlagsToStrings
 
 // @f4 0x141b21e00
-namespace ns_BSInputEnableManager_UserEventEnabled_u_int_u_int {
+namespace ns_BSInputEnableManager_UserEventEnabled_2 {
 struct QueueLock
 {
     long owner;
@@ -784,7 +784,7 @@ struct FlagOwner
     }
 };
 
-bool BSInputEnableManager_UserEventEnabled_u_int_u_int(FlagOwner* owner, uint32_t index, uint32_t mask)
+bool BSInputEnableManager_UserEventEnabled_2(FlagOwner* owner, uint32_t index, uint32_t mask)
 {
     bool hasFlags = false;
     QueueGuard guard;
@@ -794,18 +794,18 @@ bool BSInputEnableManager_UserEventEnabled_u_int_u_int(FlagOwner* owner, uint32_
     guard.Leave();
     return hasFlags;
 }
-}   // namespace ns_BSInputEnableManager_UserEventEnabled_u_int_u_int
+}   // namespace ns_BSInputEnableManager_UserEventEnabled_2
 
 // @f4 0x141b21ea0
 namespace ns_BSInputEnableManager_EnableUserEvent {
 // The thread's current memory context id (a field of the thread-local block).
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for a scope.  Reasoned name.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -847,7 +847,7 @@ void BSInputEnableManager::EnableUserEvent(unsigned int auiLayer, unsigned int a
 }   // namespace ns_BSInputEnableManager_EnableUserEvent
 
 // @f4 0x141b21f20
-namespace ns_BSInputEnableManager_OtherEventEnabled_u_int_u_int {
+namespace ns_BSInputEnableManager_OtherEventEnabled_2 {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name) throw();     // BSSpinLock::Lock
 
 struct BSAutoLock
@@ -890,10 +890,10 @@ struct Table
     uint32_t pad13c;
     uint32_t count;             // 0x140
 
-    bool BSInputEnableManager_OtherEventEnabled_u_int_u_int(uint32_t index, uint32_t mask);
+    bool BSInputEnableManager_OtherEventEnabled_2(uint32_t index, uint32_t mask);
 };
 
-bool Table::BSInputEnableManager_OtherEventEnabled_u_int_u_int(uint32_t index, uint32_t mask)
+bool Table::BSInputEnableManager_OtherEventEnabled_2(uint32_t index, uint32_t mask)
 {
     bool result = false;
     BSAutoLock guard(&lock);
@@ -901,22 +901,22 @@ bool Table::BSInputEnableManager_OtherEventEnabled_u_int_u_int(uint32_t index, u
         result = (entries[index].flags & mask) == mask;
     return result;
 }
-}   // namespace ns_BSInputEnableManager_OtherEventEnabled_u_int_u_int
+}   // namespace ns_BSInputEnableManager_OtherEventEnabled_2
 
 // @f4 0x141b21fc0
 namespace ns_BSInputEnableManager_EnableOtherEvent {
 // Thread-local scratch value used while reporting an error through the message helper.
-extern "C" __declspec(thread) int etMemContextS_2;
+extern "C" __declspec(thread) int etMemContextS;
 
 extern "C" void BSInputEnableManager_NotifyLayerChanged_lambda_b89fe127(void* a1, void** args, int argCount);
 
 void BSInputEnableManager_EnableOtherEvent(void* a1, int a2, int a3, bool a4, int a5)
 {
-    int saved = etMemContextS_2;
-    etMemContextS_2 = 0x56;
+    int saved = etMemContextS;
+    etMemContextS = 0x56;
     void* args[4] = { &a2, a1, &a3, &a4 };
     BSInputEnableManager_NotifyLayerChanged_lambda_b89fe127(a1, args, a5);
-    etMemContextS_2 = saved;
+    etMemContextS = saved;
 }
 }   // namespace ns_BSInputEnableManager_EnableOtherEvent
 
@@ -925,7 +925,7 @@ namespace ns_BSInputEnableManager_ResetLayer {
 // With the thread's context value temporarily set to 86, runs the walk with a functor that carries the value and the
 // target object.
 
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 
 struct WalkTarget;
 
@@ -945,20 +945,20 @@ struct WalkTarget
 
 void WalkTarget::BSInputEnableManager_ResetLayer(uint32_t a_value)
 {
-	int32_t saved = etMemContextS_2;
-	etMemContextS_2 = 86;
+	int32_t saved = etMemContextS;
+	etMemContextS = 86;
 	WalkFunctor functor;
 	functor.value = &a_value;
 	functor.target = this;
 	BSInputEnableManager_NotifyLayerChanged_lambda_43246aca(&functor, 0);
-	etMemContextS_2 = saved;
+	etMemContextS = saved;
 }
 }   // namespace ns_BSInputEnableManager_ResetLayer
 
 // @f4 0x141b220b0
 namespace ns_BSInputEnableManager_GetLayerDebugName {
 extern "C" uint32_t BSFixedString_QEmptyString_local_static_guard;
-extern "C" char string_2[];
+extern "C" char str_empty[];
 extern "C" uint8_t atexit_BSFixedString_QEmptyString_empty;
 
 struct String {
@@ -969,7 +969,7 @@ extern "C" String BSFixedString_QEmptyString_empty;
 
 extern "C" void BSFixedString_ctor_char(String* self, const char* text);
 extern "C" void atexit_atonexit(void* arg);
-extern "C" void BSFixedString_operator_assign_BSFixedString(String* dest, String* src);
+extern "C" void BSFixedString_operator_assign(String* dest, String* src);
 
 struct Container {
     uint8_t unk000[0x128];
@@ -985,20 +985,20 @@ void BSInputEnableManager_GetLayerDebugName(Container* container, uint32_t index
     uint32_t guard = BSFixedString_QEmptyString_local_static_guard;
     if ((guard & 1) == 0) {
         uint32_t newGuard = guard | 1;
-        const char* text = string_2;
+        const char* text = str_empty;
         String* staticStr = &BSFixedString_QEmptyString_empty;
         BSFixedString_QEmptyString_local_static_guard = newGuard;
         BSFixedString_ctor_char(staticStr, text);
         atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
     }
 
-    BSFixedString_operator_assign_BSFixedString(str, &BSFixedString_QEmptyString_empty);
+    BSFixedString_operator_assign(str, &BSFixedString_QEmptyString_empty);
 
     BSSpinLock* lock = &container->lock;
     lock->Lock();
 
     if (index < container->entryCount)
-        BSFixedString_operator_assign_BSFixedString(str, &container->entries[index]);
+        BSFixedString_operator_assign(str, &container->entries[index]);
 
     if (lock != 0)
         lock->Unlock();
@@ -1034,7 +1034,7 @@ struct BSTArrayHeap {
 };
 
 // The thread's work marker.  src: PDB 1.10.155
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 // BSTSmartPointerIntrusiveRefCount<BSInputEnableLayer>::Release  // src: PC_PDB_2019
 void BSTSmartPointerIntrusiveRefCount_BSInputEnableLayer_Release(BSInputEnableLayer* apLayer);
@@ -1052,7 +1052,7 @@ public:
 
 // BSTArray<BSTSmartPointer<BSInputEnableLayer,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>::ForEach
 // src: PC_PDB_2019
-void BSTArray_ForEach_lambda_0f518b3e(BSTArrayHeap<BSTSmartPointer<BSInputEnableLayer, BSTSmartPointerIntrusiveRefCount> >* apWrappers,
+void BSTArray_ForEach_BSInputEnableLayer(BSTArrayHeap<BSTSmartPointer<BSInputEnableLayer, BSTSmartPointerIntrusiveRefCount> >* apWrappers,
                    LayerSearch const* apSearch);
 
 // src: PC_PDB_2019 (384 bytes; the three BSTEventSource bases and the cached flags lead up to the layer lock)
@@ -1086,9 +1086,9 @@ private:
 struct Marker {
     int iSavedValue;
     Marker()
-        : iSavedValue(etMemContextS_2)
+        : iSavedValue(etMemContextS)
     {
-        etMemContextS_2 = 0x56;
+        etMemContextS = 0x56;
     }
 };
 
@@ -1118,7 +1118,7 @@ bool BSInputEnableManager::AllocateNewLayerImpl(BSTSmartPointer<BSInputEnableLay
     if (!IsCurrentlyInSaveLoad)
     {
         LayerSearch search(&arpNewLayer);
-        BSTArray_ForEach_lambda_0f518b3e(&kLayerWrappers, &search);
+        BSTArray_ForEach_BSInputEnableLayer(&kLayerWrappers, &search);
     }
 
     const bool bAllocated = arpNewLayer.pPtr != nullptr;
@@ -1132,7 +1132,7 @@ bool BSInputEnableManager::AllocateNewLayerImpl(BSTSmartPointer<BSInputEnableLay
 
     if (holder.pLock != nullptr)
         holder.pLock->Unlock();
-    etMemContextS_2 = marker.iSavedValue;
+    etMemContextS = marker.iSavedValue;
     return bAllocated;
 }
 }   // namespace ns_BSInputEnableManager_AllocateNewLayerImpl
@@ -1321,7 +1321,7 @@ uint8_t BSInputEnableManager_EnableLayer_Load(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x141b22460
 namespace ns_BSInputEnableLayer_DecRef {
-extern void* BSTSingletonSDMBase_pinstanceS_20;
+extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
 void BSInputEnableManager_LayerFreed(void* table, unsigned int id);
 
@@ -1335,25 +1335,25 @@ long BSInputEnableLayer_DecRef(Entry* entry)
 {
     long count = _InterlockedDecrement(&entry->refCount);
     if (count == 1) {
-        BSInputEnableManager_LayerFreed(BSTSingletonSDMBase_pinstanceS_20, entry->id);
+        BSInputEnableManager_LayerFreed(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, entry->id);
     }
     return count;
 }
 }   // namespace ns_BSInputEnableLayer_DecRef
 
 // @f4 0x141b224b0
-namespace ns_lambda_51898d9d_operator_call {
+namespace ns_BSInputEnableManager_lambda_51898d9d_operator_call {
 extern "C" {
 
 // Lazily initialised global fixed string and its initialisation guard.
 extern unsigned char BSFixedString_QEmptyString_empty[8];
 extern unsigned int BSFixedString_QEmptyString_local_static_guard;
-extern char string_2;
+extern char str_empty;
 extern char atexit_BSFixedString_QEmptyString_empty;
 
 void BSFixedString_ctor_char(void* str, const char* text);   // BSFixedString::BSFixedString(const char*)
 void BSFixedString_operator_shl(void* str, const char* text);   // BSFixedString::operator=(const char*)
-void BSFixedString_operator_assign_BSFixedString(void* dst, const void* str);    // BSFixedString::operator=(const BSFixedString&)
+void BSFixedString_operator_assign(void* dst, const void* str);    // BSFixedString::operator=(const BSFixedString&)
 void atexit_atonexit(void* cleanup);
 
 struct Inner {
@@ -1364,7 +1364,7 @@ struct Holder {
     Inner* inner;
 };
 
-void lambda_51898d9d_operator_call(Holder* self, void* out) {
+void BSInputEnableManager_lambda_51898d9d_operator_call(Holder* self, void* out) {
     const char* text = self->inner->text;
     if (text) {
         BSFixedString_operator_shl(out, text);
@@ -1373,23 +1373,23 @@ void lambda_51898d9d_operator_call(Holder* self, void* out) {
     unsigned int flags = BSFixedString_QEmptyString_local_static_guard;
     if (!(flags & 1)) {
         BSFixedString_QEmptyString_local_static_guard = flags | 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &string_2);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
         atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
     }
-    BSFixedString_operator_assign_BSFixedString(out, &BSFixedString_QEmptyString_empty);
+    BSFixedString_operator_assign(out, &BSFixedString_QEmptyString_empty);
 }
 
 } // extern "C"
-}   // namespace ns_lambda_51898d9d_operator_call
+}   // namespace ns_BSInputEnableManager_lambda_51898d9d_operator_call
 
 // @f4 0x141b22530
-namespace ns_lambda_0f518b3e_operator_call {
+namespace ns_BSInputEnableManager_lambda_0f518b3e_operator_call {
 struct Ref { char pad000[0x04]; long m_refCount; };
 struct Holder { Ref* m_p0; };
 struct Self { Holder* m_p0; };
 extern "C" void BSTSmartPointerIntrusiveRefCount_BSInputEnableLayer_Release(Ref* aOld, Holder* aHolder);
 
-bool lambda_0f518b3e_operator_call(Self* self, Ref** a2)
+bool BSInputEnableManager_lambda_0f518b3e_operator_call(Self* self, Ref** a2)
 {
     Ref* n = *a2;
     if ((unsigned long)n->m_refCount <= 1)
@@ -1407,10 +1407,10 @@ bool lambda_0f518b3e_operator_call(Self* self, Ref** a2)
     }
     return self->m_p0->m_p0 == NULL;
 }
-}   // namespace ns_lambda_0f518b3e_operator_call
+}   // namespace ns_BSInputEnableManager_lambda_0f518b3e_operator_call
 
 // @f4 0x141b225a0
-namespace ns_lambda_614d467d_operator_call {
+namespace ns_BSInputEnableManager_lambda_614d467d_operator_call {
 struct Object;
 struct Object2;
 struct Object3;
@@ -1457,7 +1457,7 @@ struct Object6
 
 void* BSTSmartPointerIntrusiveRefCount_BSInputEnableLayer_Release(void*, void*, Object4*);
 
-bool lambda_614d467d_operator_call(Object* apArg1)
+bool BSInputEnableManager_lambda_614d467d_operator_call(Object* apArg1)
 {
     if (apArg1->m0->m0 < apArg1->m8->m158)
     {
@@ -1489,12 +1489,12 @@ bool lambda_614d467d_operator_call(Object* apArg1)
     }
     return false;
 }
-}   // namespace ns_lambda_614d467d_operator_call
+}   // namespace ns_BSInputEnableManager_lambda_614d467d_operator_call
 
 // @f4 0x141b227a0
-namespace ns_lambda_6bafdd82_operator_call {
+namespace ns_BSInputEnableManager_lambda_6bafdd82_operator_call {
 extern "C" void* BSFixedString_QEmptyString();
-extern "C" void BSFixedString_operator_assign_BSFixedString(void* a, void* b);
+extern "C" void BSFixedString_operator_assign(void* a, void* b);
 
 struct Cls {
     uint8_t* unk00;
@@ -1502,7 +1502,7 @@ struct Cls {
     uint8_t* unk10;
 };
 
-extern "C" uint8_t lambda_6bafdd82_operator_call(Cls* self)
+extern "C" uint8_t BSInputEnableManager_lambda_6bafdd82_operator_call(Cls* self)
 {
     uint8_t* p10 = self->unk10;
     uint32_t* p08 = self->unk08;
@@ -1520,12 +1520,12 @@ extern "C" uint8_t lambda_6bafdd82_operator_call(Cls* self)
             uint8_t* rax3 = *reinterpret_cast<uint8_t**>(rdx2 + 0x160);
             uint64_t* rbx = reinterpret_cast<uint64_t*>(rax3 + static_cast<uint64_t>(ecx) * 8);
             void* r = BSFixedString_QEmptyString();
-            BSFixedString_operator_assign_BSFixedString(rbx, r);
+            BSFixedString_operator_assign(rbx, r);
         }
     }
     return *self->unk00;
 }
-}   // namespace ns_lambda_6bafdd82_operator_call
+}   // namespace ns_BSInputEnableManager_lambda_6bafdd82_operator_call
 
 // @f4 0x141b22960
 namespace ns_BSInputEnableManager_AllocateNewLayer_lambda_51898d9d {
@@ -1552,13 +1552,13 @@ void BSInputEnableManager_AllocateNewLayer_lambda_51898d9d(void* a, void* b, voi
 
 // @f4 0x141b22a20
 namespace ns_ConvertFlagsToStrings_lambda_20b52263 {
-extern "C" void BSFixedString_ctor_void(void* self);
+extern "C" void BSFixedString_ctor(void* self);
 extern "C" bool UserEvents_FlagToString(uint32_t bit, void* str);
 extern "C" void* BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Reserve(void* self);
-extern "C" void BSFixedString_ctor_BSFixedString(void* self, const void* other);
+extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 extern "C" void BSFixedString_dtor(void* self);
 
-struct BSFixedString_141b22a20 {
+struct LocalBSFixedString {
     void* data;
 };
 
@@ -1574,12 +1574,12 @@ extern "C" void ConvertFlagsToStrings_lambda_20b52263(uint32_t mask, uint8_t wan
             match = (mask & flag) == 0;
         }
         if (match) {
-            BSFixedString_141b22a20 str;
-            BSFixedString_ctor_void(&str);
+            LocalBSFixedString str;
+            BSFixedString_ctor(&str);
             if (UserEvents_FlagToString(flag, &str)) {
                 void* obj = BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Reserve(container);
                 if (obj != nullptr) {
-                    BSFixedString_ctor_BSFixedString(obj, &str);
+                    BSFixedString_ctor_2(obj, &str);
                 }
             }
             BSFixedString_dtor(&str);
@@ -1590,13 +1590,13 @@ extern "C" void ConvertFlagsToStrings_lambda_20b52263(uint32_t mask, uint8_t wan
 }   // namespace ns_ConvertFlagsToStrings_lambda_20b52263
 
 // @f4 0x141b22c10
-namespace ns_Find_BSInputEnableManager {
+namespace ns_Find_InputEnableLayerDestroyedEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-int32_t Find_BSInputEnableManager(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_InputEnableLayerDestroyedEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -1605,17 +1605,17 @@ int32_t Find_BSInputEnableManager(BSTPointerArray* array, void* const* key, uint
     }
     return index;
 }
-}   // namespace ns_Find_BSInputEnableManager
+}   // namespace ns_Find_InputEnableLayerDestroyedEvent_ArrayEqualFunctor
 
 // @f4 0x141b22c60
-namespace ns_Find_BSInputEnableManager_2 {
+namespace ns_Find_BSTEventSink_InputEnableLayerDestroyedEvent {
 struct PointerArray {
     void** elements;
     uint32_t capacity;
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSInputEnableManager_2(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_InputEnableLayerDestroyedEvent(PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -1625,16 +1625,16 @@ int32_t Find_BSInputEnableManager_2(PointerArray* array, void* const& item)
     }
     return index;
 }
-}   // namespace ns_Find_BSInputEnableManager_2
+}   // namespace ns_Find_BSTEventSink_InputEnableLayerDestroyedEvent
 
 // @f4 0x141b22cb0
-namespace ns_Find_BSInputEnableManager_3 {
+namespace ns_Find_OtherEventEnabledEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-int32_t Find_BSInputEnableManager_3(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_OtherEventEnabledEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -1643,17 +1643,17 @@ int32_t Find_BSInputEnableManager_3(BSTPointerArray* array, void* const* key, ui
     }
     return index;
 }
-}   // namespace ns_Find_BSInputEnableManager_3
+}   // namespace ns_Find_OtherEventEnabledEvent_ArrayEqualFunctor
 
 // @f4 0x141b22d00
-namespace ns_Find_BSInputEnableManager_4 {
+namespace ns_Find_BSTEventSink_OtherEventEnabledEvent {
 struct PointerArray {
     void** elements;
     uint32_t capacity;
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSInputEnableManager_4(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_OtherEventEnabledEvent(PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -1663,16 +1663,16 @@ int32_t Find_BSInputEnableManager_4(PointerArray* array, void* const& item)
     }
     return index;
 }
-}   // namespace ns_Find_BSInputEnableManager_4
+}   // namespace ns_Find_BSTEventSink_OtherEventEnabledEvent
 
 // @f4 0x141b22d50
-namespace ns_Find_BSInputEnableManager_5 {
+namespace ns_Find_UserEventEnabledEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-int32_t Find_BSInputEnableManager_5(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_UserEventEnabledEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -1681,17 +1681,17 @@ int32_t Find_BSInputEnableManager_5(BSTPointerArray* array, void* const* key, ui
     }
     return index;
 }
-}   // namespace ns_Find_BSInputEnableManager_5
+}   // namespace ns_Find_UserEventEnabledEvent_ArrayEqualFunctor
 
 // @f4 0x141b22da0
-namespace ns_Find_BSInputEnableManager_6 {
+namespace ns_Find_BSTEventSink_UserEventEnabledEvent {
 struct PointerArray {
     void** elements;
     uint32_t capacity;
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSInputEnableManager_6(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_UserEventEnabledEvent(PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -1701,21 +1701,21 @@ int32_t Find_BSInputEnableManager_6(PointerArray* array, void* const& item)
     }
     return index;
 }
-}   // namespace ns_Find_BSInputEnableManager_6
+}   // namespace ns_Find_BSTEventSink_UserEventEnabledEvent
 
 // @f4 0x141b22f50
-namespace ns_IsInArray_BSInputEnableManager {
+namespace ns_IsInArray_InputEnableLayerDestroyedEvent_ArrayEqualFunctor {
 struct PointerArray
 {
     void** entries;
     uint8_t unk08[8];
     uint32_t count;
 
-    bool IsInArray_BSInputEnableManager(void* const& value) const;
+    bool IsInArray_InputEnableLayerDestroyedEvent(void* const& value) const;
 };
 
 // Returns whether the array holds the given pointer.
-bool PointerArray::IsInArray_BSInputEnableManager(void* const& value) const
+bool PointerArray::IsInArray_InputEnableLayerDestroyedEvent(void* const& value) const
 {
     int32_t foundIndex = -1;
     uint32_t index = 0;
@@ -1734,10 +1734,10 @@ bool PointerArray::IsInArray_BSInputEnableManager(void* const& value) const
     }
     return foundIndex != -1;
 }
-}   // namespace ns_IsInArray_BSInputEnableManager
+}   // namespace ns_IsInArray_InputEnableLayerDestroyedEvent_ArrayEqualFunctor
 
 // @f4 0x141b22fb0
-namespace ns_IsInArray_BSInputEnableManager_2 {
+namespace ns_IsInArray_BSTEventSink_InputEnableLayerDestroyedEvent {
 struct BSTEventSinkInputEnableLayerDestroyedEvent;  // BSTEventSink<InputEnableLayerDestroyedEvent>
 
 // BSTArray<BSTEventSink<InputEnableLayerDestroyedEvent>*, BSTArrayHeapAllocator>
@@ -1756,10 +1756,10 @@ bool IsInArray(BSTEventSinkInputEnableLayerDestroyedEventPtrArray& array, BSTEve
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_BSInputEnableManager_2
+}   // namespace ns_IsInArray_BSTEventSink_InputEnableLayerDestroyedEvent
 
 // @f4 0x141b23010
-namespace ns_IsInArray_BSInputEnableManager_3 {
+namespace ns_IsInArray_OtherEventEnabledEvent_ArrayEqualFunctor {
 struct BSTEventSinkOtherEventEnabledEvent;  // BSTEventSink<OtherEventEnabledEvent>
 
 // BSTArray<BSTEventSink<OtherEventEnabledEvent>*, BSTArrayHeapAllocator>
@@ -1783,10 +1783,10 @@ bool IsInArray(BSTEventSinkOtherEventEnabledEventPtrArray& array, BSTEventSinkOt
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_BSInputEnableManager_3
+}   // namespace ns_IsInArray_OtherEventEnabledEvent_ArrayEqualFunctor
 
 // @f4 0x141b23070
-namespace ns_IsInArray_BSInputEnableManager_4 {
+namespace ns_IsInArray_BSTEventSink_OtherEventEnabledEvent {
 struct BSTEventSinkOtherEventEnabledEvent;  // BSTEventSink<OtherEventEnabledEvent>
 
 // BSTArray<BSTEventSink<OtherEventEnabledEvent>*, BSTArrayHeapAllocator>
@@ -1805,10 +1805,10 @@ bool IsInArray(BSTEventSinkOtherEventEnabledEventPtrArray& array, BSTEventSinkOt
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_BSInputEnableManager_4
+}   // namespace ns_IsInArray_BSTEventSink_OtherEventEnabledEvent
 
 // @f4 0x141b230d0
-namespace ns_IsInArray_BSInputEnableManager_5 {
+namespace ns_IsInArray_UserEventEnabledEvent_ArrayEqualFunctor {
 struct BSTEventSinkUserEventEnabledEvent;  // BSTEventSink<UserEventEnabledEvent>
 
 // BSTArray<BSTEventSink<UserEventEnabledEvent>*, BSTArrayHeapAllocator>
@@ -1832,10 +1832,10 @@ bool IsInArray(BSTEventSinkUserEventEnabledEventPtrArray& array, BSTEventSinkUse
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_BSInputEnableManager_5
+}   // namespace ns_IsInArray_UserEventEnabledEvent_ArrayEqualFunctor
 
 // @f4 0x141b23130
-namespace ns_IsInArray_BSInputEnableManager_6 {
+namespace ns_IsInArray_BSTEventSink_UserEventEnabledEvent {
 struct BSTEventSinkUserEventEnabledEvent;  // BSTEventSink<UserEventEnabledEvent>
 
 // BSTArray<BSTEventSink<UserEventEnabledEvent>*, BSTArrayHeapAllocator>
@@ -1854,7 +1854,7 @@ bool IsInArray(BSTEventSinkUserEventEnabledEventPtrArray& array, BSTEventSinkUse
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_BSInputEnableManager_6
+}   // namespace ns_IsInArray_BSTEventSink_UserEventEnabledEvent
 
 // @f4 0x141b23190
 namespace ns_BSInputEnableManager_NotifyLayerChanged_lambda_43246aca {
@@ -2176,8 +2176,8 @@ void UpdateInputLayerOtherFlags(BSInputEnableManager* self, const LayerCtx* ctx,
 }   // namespace ns_BSInputEnableManager_NotifyLayerChanged_lambda_b89fe127
 
 // @f4 0x141b23850
-namespace ns_BSTArray_ctor_void_BSInputEnableManager {
-// BSTArray_ctor_void_BSInputEnableManager: initialises an empty heap-allocated BSTArray (allocator block, then element
+namespace ns_BSTArray_ctor_InputEnableLayerDestroyedEvent {
+// BSTArray_ctor_InputEnableLayerDestroyedEvent: initialises an empty heap-allocated BSTArray (allocator block, then element
 // count).
 
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* a_allocator);
@@ -2185,19 +2185,19 @@ void BSTArrayBase_ctor(BSTArrayBase* a_base);
 
 struct EmptyHeapArray
 {
-    EmptyHeapArray* BSTArray_ctor_void_BSInputEnableManager();
+    EmptyHeapArray* BSTArray_ctor_InputEnableLayerDestroyedEvent();
 
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-EmptyHeapArray* EmptyHeapArray::BSTArray_ctor_void_BSInputEnableManager()
+EmptyHeapArray* EmptyHeapArray::BSTArray_ctor_InputEnableLayerDestroyedEvent()
 {
     BSTArrayHeapAllocator_ctor(&allocator);
     BSTArrayBase_ctor(&base);
     return this;
 }
-}   // namespace ns_BSTArray_ctor_void_BSInputEnableManager
+}   // namespace ns_BSTArray_ctor_InputEnableLayerDestroyedEvent
 
 // @f4 0x141b23870
 namespace ns_BSTArray_BSTEventSink_OtherEventEnabledEvent_BSTArrayHeapAllocator_ctor {
@@ -2232,48 +2232,48 @@ void* BSTArray_BSTEventSink_UserEventEnabledEvent_BSTArrayHeapAllocator_ctor(voi
 }   // namespace ns_BSTArray_BSTEventSink_UserEventEnabledEvent_BSTArrayHeapAllocator_ctor
 
 // @f4 0x141b238b0
-namespace ns_BSTArray_ctor_u_int_u_int_BSInputEnableManager {
-// Constructs an array and fills it through BSTArray_InitialSetup_BSInputEnableManager with the two given values (count and initial value).
+namespace ns_BSTArray_ctor_BSTSmartPointer_BSInputEnableLayer_BSTSmartPointerIntrusiveRefCount_uint {
+// Constructs an array and fills it through BSTArray_InitialSetup_BSInputEnableLayer with the two given values (count and initial value).
 
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* a_allocator);  // allocator constructor
 void BSTArrayBase_ctor(BSTArrayBase* a_base);                 // array base constructor
 
 struct FilledArray
 {
-	FilledArray* BSTArray_ctor_u_int_u_int_BSInputEnableManager(uint32_t a_first, uint32_t a_second);
-	void BSTArray_InitialSetup_BSInputEnableManager(uint32_t a_first, uint32_t a_second);  // fill
+	FilledArray* BSTArray_ctor_BSTSmartPointer_BSInputEnableLayer_BSTSmartPointerIntrusiveRefCount_uint(uint32_t a_first, uint32_t a_second);
+	void BSTArray_InitialSetup_BSInputEnableLayer(uint32_t a_first, uint32_t a_second);  // fill
 
 	BSTArrayHeapAllocator allocator;  // 00
 	BSTArrayBase base;                // 10
 };
 
-FilledArray* FilledArray::BSTArray_ctor_u_int_u_int_BSInputEnableManager(uint32_t a_first, uint32_t a_second)
+FilledArray* FilledArray::BSTArray_ctor_BSTSmartPointer_BSInputEnableLayer_BSTSmartPointerIntrusiveRefCount_uint(uint32_t a_first, uint32_t a_second)
 {
 	BSTArrayHeapAllocator_ctor(&allocator);
 	BSTArrayBase_ctor(&base);
-	BSTArray_InitialSetup_BSInputEnableManager(a_first, a_second);
+	BSTArray_InitialSetup_BSInputEnableLayer(a_first, a_second);
 	return this;
 }
-}   // namespace ns_BSTArray_ctor_u_int_u_int_BSInputEnableManager
+}   // namespace ns_BSTArray_ctor_BSTSmartPointer_BSInputEnableLayer_BSTSmartPointerIntrusiveRefCount_uint
 
 // @f4 0x141b23900
-namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_ctor_u_int_u_int {
+namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_ctor_BSInputEnableManager {
 void BSTArray_BSFixedString_BSTArrayHeapAllocator_InitialSetup(void*, int, int);
 void BSTArrayBase_ctor(void*);
 void BSTArrayHeapAllocator_ctor(void*);
 
-void* BSTArray_BSFixedString_BSTArrayHeapAllocator_ctor_u_int_u_int(void* apArg1, int apArg2, int apArg3)
+void* BSTArray_BSFixedString_BSTArrayHeapAllocator_ctor_BSInputEnableManager(void* apArg1, int apArg2, int apArg3)
 {
     BSTArrayHeapAllocator_ctor(apArg1);
     BSTArrayBase_ctor((uint8_t*)apArg1 + 0x10);
     BSTArray_BSFixedString_BSTArrayHeapAllocator_InitialSetup(apArg1, apArg2, apArg3);
     return apArg1;
 }
-}   // namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_ctor_u_int_u_int
+}   // namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_ctor_BSInputEnableManager
 
 // @f4 0x141b23950
 namespace ns_BSTArray_BSInputEnableManager_EnableLayer_BSTArrayHeapAllocator_ctor {
-void BSTArray_InitialSetup_BSInputEnableManager_2(void*, int, int);
+void BSTArray_InitialSetup_BSInputEnableManager(void*, int, int);
 void BSTArrayBase_ctor(void*);
 void BSTArrayHeapAllocator_ctor(void*);
 
@@ -2281,7 +2281,7 @@ void* BSTArray_BSInputEnableManager_EnableLayer_BSTArrayHeapAllocator_ctor(void*
 {
     BSTArrayHeapAllocator_ctor(apArg1);
     BSTArrayBase_ctor((uint8_t*)apArg1 + 0x10);
-    BSTArray_InitialSetup_BSInputEnableManager_2(apArg1, apArg2, apArg3);
+    BSTArray_InitialSetup_BSInputEnableManager(apArg1, apArg2, apArg3);
     return apArg1;
 }
 }   // namespace ns_BSTArray_BSInputEnableManager_EnableLayer_BSTArrayHeapAllocator_ctor
@@ -2416,8 +2416,8 @@ LockedLists141B23B00::LockedLists141B23B00() : flag(false)
 }   // namespace ns_BSTEventSource_UserEventEnabledEvent_ctor
 
 // @f4 0x141b23bc0
-namespace ns_BSInputEnableManager_ActiveDisableLayerInfo_ctor_BSInputEnableManager_ActiveDisableLayerInfo {
-extern "C" void BSFixedString_ctor_BSFixedString(void* self, const void* other);
+namespace ns_BSInputEnableManager_ActiveDisableLayerInfo_ctor {
+extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
 struct BSFixedString {
     uint32_t unk00;
@@ -2427,19 +2427,19 @@ struct BSFixedString {
     uint32_t unk14;
 };
 
-extern "C" BSFixedString* BSInputEnableManager_ActiveDisableLayerInfo_ctor_BSInputEnableManager_ActiveDisableLayerInfo(BSFixedString* self, const BSFixedString* other)
+extern "C" BSFixedString* BSInputEnableManager_ActiveDisableLayerInfo_ctor(BSFixedString* self, const BSFixedString* other)
 {
     self->unk00 = other->unk00;
-    BSFixedString_ctor_BSFixedString(&self->unk08, &other->unk08);
+    BSFixedString_ctor_2(&self->unk08, &other->unk08);
     self->unk10 = other->unk10;
     self->unk14 = other->unk14;
     return self;
 }
-}   // namespace ns_BSInputEnableManager_ActiveDisableLayerInfo_ctor_BSInputEnableManager_ActiveDisableLayerInfo
+}   // namespace ns_BSInputEnableManager_ActiveDisableLayerInfo_ctor
 
 // @f4 0x141b23c00
-namespace ns_BSInputEnableManager_ActiveDisableLayerInfo_ctor_u_int_BSFixedString_u_int_u_int {
-extern "C" void BSFixedString_ctor_BSFixedString(void* self, const void* other);
+namespace ns_BSInputEnableManager_ActiveDisableLayerInfo_ctor_uint {
+extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
 struct Cls {
     uint32_t unk00;
@@ -2449,15 +2449,15 @@ struct Cls {
     uint32_t unk14;
 };
 
-extern "C" Cls* BSInputEnableManager_ActiveDisableLayerInfo_ctor_u_int_BSFixedString_u_int_u_int(Cls* self, uint32_t value, const void* other, uint32_t arg4, uint32_t arg5)
+extern "C" Cls* BSInputEnableManager_ActiveDisableLayerInfo_ctor_uint(Cls* self, uint32_t value, const void* other, uint32_t arg4, uint32_t arg5)
 {
     self->unk00 = value;
-    BSFixedString_ctor_BSFixedString(&self->unk08, other);
+    BSFixedString_ctor_2(&self->unk08, other);
     self->unk10 = arg4;
     self->unk14 = arg5;
     return self;
 }
-}   // namespace ns_BSInputEnableManager_ActiveDisableLayerInfo_ctor_u_int_BSFixedString_u_int_u_int
+}   // namespace ns_BSInputEnableManager_ActiveDisableLayerInfo_ctor_uint
 
 // @f4 0x141b23eb0
 namespace ns_BSInputEnableManager_DebugNameFunctor_lambda_51898d9d_operator_call {
@@ -2480,12 +2480,12 @@ struct FixedStringData {
 
 extern int BSFixedString_QEmptyString_local_static_guard;
 extern FixedStringData BSFixedString_QEmptyString_empty;
-extern char string_2[];
+extern char str_empty[];
 extern uint8_t atexit_BSFixedString_QEmptyString_empty;
 
 extern void BSFixedString_ctor_char(FixedStringData* self, const char* str);
 extern FixedStringData& BSFixedString_operator_shl(FixedStringData* self, const char* str);
-extern FixedStringData& BSFixedString_operator_assign_BSFixedString(FixedStringData* self, const FixedStringData& other);
+extern FixedStringData& BSFixedString_operator_assign(FixedStringData* self, const FixedStringData& other);
 extern void atexit_atonexit(void* target);
 
 FixedStringData& BSInputEnableManager_DebugNameFunctor_lambda_51898d9d_operator_call(RootObject* root, FixedStringData& dest)
@@ -2497,15 +2497,15 @@ FixedStringData& BSInputEnableManager_DebugNameFunctor_lambda_51898d9d_operator_
     int flags = BSFixedString_QEmptyString_local_static_guard;
     if ((flags & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard = flags | 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, string_2);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
         atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
     }
-    return BSFixedString_operator_assign_BSFixedString(&dest, BSFixedString_QEmptyString_empty);
+    return BSFixedString_operator_assign(&dest, BSFixedString_QEmptyString_empty);
 }
 }   // namespace ns_BSInputEnableManager_DebugNameFunctor_lambda_51898d9d_operator_call
 
 // @f4 0x141b23f20
-namespace ns_BSInputEnableManager_DebugNameFunctor_scalar_deleting_dtor_BSInputEnableManager {
+namespace ns_BSInputEnableManager_DebugNameFunctor_scalar_deleting_dtor_lambda_51898d9d {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -2521,28 +2521,28 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSInputEnableManager_DebugNameFunctor_scalar_deleting_dtor_BSInputEnableManager(void** self, uint32_t flags) {
+void* BSInputEnableManager_DebugNameFunctor_scalar_deleting_dtor_lambda_51898d9d(void** self, uint32_t flags) {
     *self = BSInputEnableManager_DebugNameFunctor_lambda_51898d9d_vftable;
     if (flags & 1) {
         HeapFree(self);
     }
     return self;
 }
-}   // namespace ns_BSInputEnableManager_DebugNameFunctor_scalar_deleting_dtor_BSInputEnableManager
+}   // namespace ns_BSInputEnableManager_DebugNameFunctor_scalar_deleting_dtor_lambda_51898d9d
 
 // @f4 0x141b23f70
-namespace ns_BSTArray_Add_BSTEventSink_InputEnableLayerDestroyedEvent {
+namespace ns_BSTArray_Add_InputEnableLayerDestroyedEvent {
 // The same machine code as BSTArray<BSTEventSink<AnimationDataCleanupEvent>*,BSTArrayHeapAllocator>::Add(BSTEventSink<AnimationDataCleanupEvent>*&) (0x14002e2d0); the declarations below are named after that copy's types.
 
 struct BSTEventSinkAnimationDataCleanupEvent;  // BSTEventSink<AnimationDataCleanupEvent>
 
 // BSTArray<BSTEventSink<AnimationDataCleanupEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkAnimationDataCleanupEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_Add_BSTEventSink_InputEnableLayerDestroyedEvent(BSTEventSinkAnimationDataCleanupEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
+    uint32_t BSTArray_Add_InputEnableLayerDestroyedEvent(BSTEventSinkAnimationDataCleanupEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_Add_BSTEventSink_InputEnableLayerDestroyedEvent(BSTEventSinkAnimationDataCleanupEvent* const& item)
+uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_Add_InputEnableLayerDestroyedEvent(BSTEventSinkAnimationDataCleanupEvent* const& item)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
@@ -2551,7 +2551,7 @@ uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_Add_BSTEventSin
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSTEventSink_InputEnableLayerDestroyedEvent
+}   // namespace ns_BSTArray_Add_InputEnableLayerDestroyedEvent
 
 // @f4 0x141b23fd0
 namespace ns_BSTArray_BSTEventSink_OtherEventEnabledEvent_BSTArrayHeapAllocator_Add {
@@ -2596,9 +2596,9 @@ uint32_t BSTEventSinkUserEventEnabledEventPtrArray::Add(BSTEventSinkUserEventEna
 }   // namespace ns_BSTArray_BSTEventSink_UserEventEnabledEvent_BSTArrayHeapAllocator_Add
 
 // @f4 0x141b24090
-namespace ns_BSTObjectArena_Add_BSInputEnableManager_ActiveDisableLayerInfo {
+namespace ns_BSTObjectArena_Add_BSInputEnableManager {
 extern "C" void* BSTObjectArena_Reserve_BSInputEnableManager(void* self);
-extern "C" void BSFixedString_ctor_BSFixedString(void* dst, void* src);
+extern "C" void BSFixedString_ctor_2(void* dst, void* src);
 
 struct Cls {
     uint8_t unk00[0x38];
@@ -2613,21 +2613,21 @@ struct Node {
     uint32_t unk14;
 };
 
-extern "C" uint32_t BSTObjectArena_Add_BSInputEnableManager_ActiveDisableLayerInfo(Cls* self, Node* src)
+extern "C" uint32_t BSTObjectArena_Add_BSInputEnableManager(Cls* self, Node* src)
 {
     Node* node = static_cast<Node*>(BSTObjectArena_Reserve_BSInputEnableManager(self));
     if (node != nullptr) {
         node->unk00 = src->unk00;
-        BSFixedString_ctor_BSFixedString(&node->unk08, &src->unk08);
+        BSFixedString_ctor_2(&node->unk08, &src->unk08);
         node->unk10 = src->unk10;
         node->unk14 = src->unk14;
     }
     return self->count - 1;
 }
-}   // namespace ns_BSTObjectArena_Add_BSInputEnableManager_ActiveDisableLayerInfo
+}   // namespace ns_BSTObjectArena_Add_BSInputEnableManager
 
 // @f4 0x141b240f0
-namespace ns_BSTArray_AddUninitialized_BSInputEnableManager {
+namespace ns_BSTArray_AddUninitialized_InputEnableLayerDestroyedEvent {
 struct BSTEventSinkInputEnableLayerDestroyedEvent;  // BSTEventSink<InputEnableLayerDestroyedEvent>
 
 // BSTArray<BSTEventSink<InputEnableLayerDestroyedEvent>*, BSTArrayHeapAllocator>
@@ -2642,10 +2642,10 @@ uint32_t BSTEventSinkInputEnableLayerDestroyedEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkInputEnableLayerDestroyedEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_BSInputEnableManager
+}   // namespace ns_BSTArray_AddUninitialized_InputEnableLayerDestroyedEvent
 
 // @f4 0x141b24130
-namespace ns_BSTArray_AddUninitialized_BSInputEnableManager_2 {
+namespace ns_BSTArray_AddUninitialized_OtherEventEnabledEvent {
 struct BSTEventSinkOtherEventEnabledEvent;  // BSTEventSink<OtherEventEnabledEvent>
 
 // BSTArray<BSTEventSink<OtherEventEnabledEvent>*, BSTArrayHeapAllocator>
@@ -2660,10 +2660,10 @@ uint32_t BSTEventSinkOtherEventEnabledEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkOtherEventEnabledEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_BSInputEnableManager_2
+}   // namespace ns_BSTArray_AddUninitialized_OtherEventEnabledEvent
 
 // @f4 0x141b24170
-namespace ns_BSTArray_AddUninitialized_BSInputEnableManager_3 {
+namespace ns_BSTArray_AddUninitialized_UserEventEnabledEvent {
 struct BSTEventSinkUserEventEnabledEvent;  // BSTEventSink<UserEventEnabledEvent>
 
 // BSTArray<BSTEventSink<UserEventEnabledEvent>*, BSTArrayHeapAllocator>
@@ -2678,9 +2678,29 @@ uint32_t BSTEventSinkUserEventEnabledEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkUserEventEnabledEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_BSInputEnableManager_3
+}   // namespace ns_BSTArray_AddUninitialized_UserEventEnabledEvent
 
 // @f4 0x141b24210
+namespace ns_BSTArray_InitialReserve_BSInputEnableLayer {
+// An array: the allocator, then the count.  src: modding community (BSTArray layout)
+struct Array {
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+
+    void BSTArray_InitialReserve_BSInputEnableLayer(uint32_t count);
+};
+
+void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
+
+// Reserves room for the count, growing through the allocator.
+void Array::BSTArray_InitialReserve_BSInputEnableLayer(uint32_t count)
+{
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
+    BSTArrayBase_InitialReserve(&base, functor, count, 8);
+}
+}   // namespace ns_BSTArray_InitialReserve_BSInputEnableLayer
+
+// @f4 0x141b24250
 namespace ns_BSTArray_InitialReserve_BSInputEnableManager {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {
@@ -2700,28 +2720,8 @@ void Array::BSTArray_InitialReserve_BSInputEnableManager(uint32_t count)
 }
 }   // namespace ns_BSTArray_InitialReserve_BSInputEnableManager
 
-// @f4 0x141b24250
-namespace ns_BSTArray_InitialReserve_BSInputEnableManager_2 {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_InitialReserve_BSInputEnableManager_2(uint32_t count);
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve_BSInputEnableManager_2(uint32_t count)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, count, 8);
-}
-}   // namespace ns_BSTArray_InitialReserve_BSInputEnableManager_2
-
 // @f4 0x141b24290
-namespace ns_BSTArray_InitialSetup_BSInputEnableManager {
+namespace ns_BSTArray_InitialSetup_BSInputEnableLayer {
 struct SmartPtr
 {
     void* ptr;
@@ -2738,10 +2738,10 @@ struct SmartPtrArray
     uint32_t pad0C;
     uint32_t size;
 
-    bool BSTArray_InitialSetup_BSInputEnableManager(uint32_t aiReserveSize, uint32_t aiInitialSize);
+    bool BSTArray_InitialSetup_BSInputEnableLayer(uint32_t aiReserveSize, uint32_t aiInitialSize);
 };
 
-bool SmartPtrArray::BSTArray_InitialSetup_BSInputEnableManager(uint32_t aiReserveSize, uint32_t aiInitialSize)
+bool SmartPtrArray::BSTArray_InitialSetup_BSInputEnableLayer(uint32_t aiReserveSize, uint32_t aiInitialSize)
 {
     uint32_t reserveSize = (aiReserveSize > aiInitialSize) ? aiReserveSize : aiInitialSize;
     size = 0;
@@ -2758,10 +2758,10 @@ bool SmartPtrArray::BSTArray_InitialSetup_BSInputEnableManager(uint32_t aiReserv
     }
     return ok;
 }
-}   // namespace ns_BSTArray_InitialSetup_BSInputEnableManager
+}   // namespace ns_BSTArray_InitialSetup_BSInputEnableLayer
 
 // @f4 0x141b243b0
-namespace ns_BSTArray_InitialSetup_BSInputEnableManager_2 {
+namespace ns_BSTArray_InitialSetup_BSInputEnableManager {
 // src: PDB 1.10.155
 
 extern "C" void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -2802,10 +2802,10 @@ bool Arr::InitialSetup(uint32_t initCap, uint32_t initSize) {
     }
     return ok;
 }
-}   // namespace ns_BSTArray_InitialSetup_BSInputEnableManager_2
+}   // namespace ns_BSTArray_InitialSetup_BSInputEnableManager
 
 // @f4 0x141b24440
-namespace ns_BSTArray_MoveItems_BSInputEnableManager {
+namespace ns_BSTArray_MoveItems_InputEnableLayerDestroyedEvent {
 struct BSTEventSinkInputEnableLayerDestroyedEvent;  // BSTEventSink<InputEnableLayerDestroyedEvent>
 
 // BSTArray<BSTEventSink<InputEnableLayerDestroyedEvent>*, BSTArrayHeapAllocator>
@@ -2818,10 +2818,10 @@ void BSTEventSinkInputEnableLayerDestroyedEventPtrArray::MoveItems(uint32_t dest
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkInputEnableLayerDestroyedEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_BSInputEnableManager
+}   // namespace ns_BSTArray_MoveItems_InputEnableLayerDestroyedEvent
 
 // @f4 0x141b24470
-namespace ns_BSTArray_MoveItems_BSInputEnableManager_2 {
+namespace ns_BSTArray_MoveItems_OtherEventEnabledEvent {
 struct BSTEventSinkOtherEventEnabledEvent;  // BSTEventSink<OtherEventEnabledEvent>
 
 // BSTArray<BSTEventSink<OtherEventEnabledEvent>*, BSTArrayHeapAllocator>
@@ -2834,10 +2834,10 @@ void BSTEventSinkOtherEventEnabledEventPtrArray::MoveItems(uint32_t destIndex, u
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkOtherEventEnabledEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_BSInputEnableManager_2
+}   // namespace ns_BSTArray_MoveItems_OtherEventEnabledEvent
 
 // @f4 0x141b244a0
-namespace ns_BSTArray_MoveItems_BSInputEnableManager_3 {
+namespace ns_BSTArray_MoveItems_UserEventEnabledEvent {
 struct BSTEventSinkUserEventEnabledEvent;  // BSTEventSink<UserEventEnabledEvent>
 
 // BSTArray<BSTEventSink<UserEventEnabledEvent>*, BSTArrayHeapAllocator>
@@ -2850,7 +2850,7 @@ void BSTEventSinkUserEventEnabledEventPtrArray::MoveItems(uint32_t destIndex, ui
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkUserEventEnabledEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_BSInputEnableManager_3
+}   // namespace ns_BSTArray_MoveItems_UserEventEnabledEvent
 
 // @f4 0x141b244d0
 namespace ns_BSTEventSource_InputEnableLayerDestroyedEvent_Notify {
@@ -3565,8 +3565,8 @@ void BSTEventSource::RegisterSink(BSTEventSink* sink) {
 }   // namespace ns_BSTEventSource_UserEventEnabledEvent_RegisterSink
 
 // @f4 0x141b25320
-namespace ns_BSTArray_RemoveFast_BSInputEnableManager {
-void BSTArray_RemoveFast_BSInputEnableManager(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_InputEnableLayerDestroyedEvent {
+void BSTArray_RemoveFast_InputEnableLayerDestroyedEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -3579,11 +3579,11 @@ void BSTArray_RemoveFast_BSInputEnableManager(void* storage, uint32_t first, uin
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_BSInputEnableManager
+}   // namespace ns_BSTArray_RemoveFast_InputEnableLayerDestroyedEvent
 
 // @f4 0x141b25380
-namespace ns_BSTArray_RemoveFast_BSInputEnableManager_2 {
-void BSTArray_RemoveFast_BSInputEnableManager_2(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_OtherEventEnabledEvent {
+void BSTArray_RemoveFast_OtherEventEnabledEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -3596,11 +3596,11 @@ void BSTArray_RemoveFast_BSInputEnableManager_2(void* storage, uint32_t first, u
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_BSInputEnableManager_2
+}   // namespace ns_BSTArray_RemoveFast_OtherEventEnabledEvent
 
 // @f4 0x141b253e0
-namespace ns_BSTArray_RemoveFast_BSInputEnableManager_3 {
-void BSTArray_RemoveFast_BSInputEnableManager_3(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_UserEventEnabledEvent {
+void BSTArray_RemoveFast_UserEventEnabledEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -3613,7 +3613,7 @@ void BSTArray_RemoveFast_BSInputEnableManager_3(void* storage, uint32_t first, u
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_BSInputEnableManager_3
+}   // namespace ns_BSTArray_RemoveFast_UserEventEnabledEvent
 
 // @f4 0x141b25440
 namespace ns_BSTObjectArena_Reserve_BSInputEnableManager {
@@ -3675,17 +3675,17 @@ QueueEntry* BSTObjectArena_Reserve_BSInputEnableManager(EntryPool* pool)
 }   // namespace ns_BSTObjectArena_Reserve_BSInputEnableManager
 
 // @f4 0x141b254f0
-namespace ns_BSTArray_SetSize_BSInputEnableManager {
+namespace ns_BSTArray_SetSize_BSInputEnableLayer {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
 void __fastcall MemoryManager_UpdateInitState(char*, uint32_t*);
 void __fastcall MemoryManager_Deallocate(void*, void*, bool);
-extern void* BSTSingletonSDMBase_pinstanceS_20;
+extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 void __fastcall BSInputEnableManager_LayerFreed(void*, uint32_t);
 bool __fastcall BSTArrayHeapAllocator_Allocate(void*, uint32_t, uint32_t);
 bool __fastcall BSTArrayHeapAllocator_Reallocate(void*, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t);
-void __fastcall BSTArray_DestructItems_Main(void*, uint32_t, uint32_t);
+void __fastcall BSTArray_DestructItems_BSInputEnableLayer(void*, uint32_t, uint32_t);
 }
 
 struct RefObj {
@@ -3701,7 +3701,7 @@ struct SmartPtr {
         if (p) {
             long rc = _InterlockedDecrement(&p->refCount);
             if (rc == 1) {
-                BSInputEnableManager_LayerFreed(BSTSingletonSDMBase_pinstanceS_20, p->index);
+                BSInputEnableManager_LayerFreed(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, p->index);
             } else if (rc == 0) {
                 if (MemoryManager_Instance_uiinitFence != 2) {
                     MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -3748,10 +3748,10 @@ struct SmartPtrArray : public SmartPtrHeapAlloc {
     }
 
     // src: PC_PDB_2019 0x141b254f0
-    bool BSTArray_SetSize_BSInputEnableManager(uint32_t newSize);
+    bool BSTArray_SetSize_BSInputEnableLayer(uint32_t newSize);
 };
 
-bool SmartPtrArray::BSTArray_SetSize_BSInputEnableManager(uint32_t newSize) {
+bool SmartPtrArray::BSTArray_SetSize_BSInputEnableLayer(uint32_t newSize) {
     bool ok = true;
     if (newSize == 0) {
         Clear();
@@ -3767,7 +3767,7 @@ bool SmartPtrArray::BSTArray_SetSize_BSInputEnableManager(uint32_t newSize) {
             ConstructItems(size, newSize - size);
         }
     } else if (newSize < size) {
-        BSTArray_DestructItems_Main(this, newSize, size - newSize);
+        BSTArray_DestructItems_BSInputEnableLayer(this, newSize, size - newSize);
     } else {
         ConstructItems(size, newSize - size);
     }
@@ -3776,7 +3776,7 @@ bool SmartPtrArray::BSTArray_SetSize_BSInputEnableManager(uint32_t newSize) {
     }
     return ok;
 }
-}   // namespace ns_BSTArray_SetSize_BSInputEnableManager
+}   // namespace ns_BSTArray_SetSize_BSInputEnableLayer
 
 // @f4 0x141b25670
 namespace ns_BSTArray_BSInputEnableManager_EnableLayer_BSTArrayHeapAllocator_SetSize {
@@ -3868,7 +3868,7 @@ struct EventSinkLists
     uint8_t notifying;
 };
 
-void BSTArray_RemoveFast_BSInputEnableManager(SinkArray* list, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_InputEnableLayerDestroyedEvent(SinkArray* list, uint32_t index, uint32_t count);
 
 // Removes a sink (or queues the removal while an event is being sent) and drops it from the pending additions.
 void BSTEventSource_InputEnableLayerDestroyedEvent_UnregisterSink(EventSinkLists* source, void* sink)
@@ -3896,7 +3896,7 @@ void BSTEventSource_InputEnableLayerDestroyedEvent_UnregisterSink(EventSinkLists
         SinkArray* list = &source->sinks;
         uint32_t found = list->Find(sink);
         if (found != 0xFFFFFFFF)
-            BSTArray_RemoveFast_BSInputEnableManager(list, found, 1);
+            BSTArray_RemoveFast_InputEnableLayerDestroyedEvent(list, found, 1);
     }
     uint32_t index = source->pendingRegisters.Find(sink);
     if (index != 0xFFFFFFFF)
@@ -3942,7 +3942,7 @@ struct EventSinkLists
     uint8_t notifying;
 };
 
-void BSTArray_RemoveFast_BSInputEnableManager_2(SinkArray* list, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_OtherEventEnabledEvent(SinkArray* list, uint32_t index, uint32_t count);
 
 // Removes a sink (or queues the removal while an event is being sent) and drops it from the pending additions.
 void BSTEventSource_OtherEventEnabledEvent_UnregisterSink(EventSinkLists* source, void* sink)
@@ -3970,7 +3970,7 @@ void BSTEventSource_OtherEventEnabledEvent_UnregisterSink(EventSinkLists* source
         SinkArray* list = &source->sinks;
         uint32_t found = list->Find(sink);
         if (found != 0xFFFFFFFF)
-            BSTArray_RemoveFast_BSInputEnableManager_2(list, found, 1);
+            BSTArray_RemoveFast_OtherEventEnabledEvent(list, found, 1);
     }
     uint32_t index = source->pendingRegisters.Find(sink);
     if (index != 0xFFFFFFFF)
@@ -4016,7 +4016,7 @@ struct EventSinkLists
     uint8_t notifying;
 };
 
-void BSTArray_RemoveFast_BSInputEnableManager_3(SinkArray* list, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_UserEventEnabledEvent(SinkArray* list, uint32_t index, uint32_t count);
 
 // Removes a sink (or queues the removal while an event is being sent) and drops it from the pending additions.
 void BSTEventSource_UserEventEnabledEvent_UnregisterSink(EventSinkLists* source, void* sink)
@@ -4044,7 +4044,7 @@ void BSTEventSource_UserEventEnabledEvent_UnregisterSink(EventSinkLists* source,
         SinkArray* list = &source->sinks;
         uint32_t found = list->Find(sink);
         if (found != 0xFFFFFFFF)
-            BSTArray_RemoveFast_BSInputEnableManager_3(list, found, 1);
+            BSTArray_RemoveFast_UserEventEnabledEvent(list, found, 1);
     }
     uint32_t index = source->pendingRegisters.Find(sink);
     if (index != 0xFFFFFFFF)

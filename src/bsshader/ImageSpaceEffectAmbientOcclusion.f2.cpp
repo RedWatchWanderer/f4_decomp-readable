@@ -12,7 +12,7 @@ double Gauss1D(double aX, double aSigma)
     return exp(-(aX * aX) / (aSigma * 2.0 * aSigma)) / sqrt(aSigma * 6.2831853f * aSigma);
 }
 }
-double Gauss1D_double_double(double aX, double aSigma) { return Gauss1D(aX, aSigma); }
+double Gauss1D_double(double aX, double aSigma) { return Gauss1D(aX, aSigma); }
 }   // namespace ns_Gauss1D
 
 // @f4 0x14286ac00

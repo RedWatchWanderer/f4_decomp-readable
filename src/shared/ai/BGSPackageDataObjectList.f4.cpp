@@ -238,11 +238,11 @@ class AutoMemContext
 {
 public:
     AutoMemContext(MEM_CONTEXT eContext, bool bUnknown, const char* pFile, int iLine)
-        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS_2))
+        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS))
     {
-        etMemContextS_2 = eContext;
+        etMemContextS = eContext;
     }
-    ~AutoMemContext() { etMemContextS_2 = eOldContext; }
+    ~AutoMemContext() { etMemContextS = eOldContext; }
 
     MEM_CONTEXT eOldContext;
 };
@@ -509,19 +509,19 @@ const IAIWorldLocation* BGSPackageDataObjectList::AllocateLocation(AIWorldLocati
 
 // @f4 0x1406af300
 namespace ns_BGSPackageDataObjectList_IsRefAtLocation {
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 
 struct MemoryContextGuard {
     int32_t iPrevious;
 
     MemoryContextGuard(int32_t iNewContext)
-        : iPrevious(etMemContextS_2)
+        : iPrevious(etMemContextS)
     {
-        etMemContextS_2 = iNewContext;
+        etMemContextS = iNewContext;
     }
 
     ~MemoryContextGuard() {
-        etMemContextS_2 = iPrevious;
+        etMemContextS = iPrevious;
     }
 };
 

@@ -92,7 +92,7 @@ extern "C" void hkOArchive_write16u(void* self, unsigned short v);
 extern "C" void hkOArchive_write32(void* self, unsigned int v);
 extern "C" int  hkOArchive_writeRaw(void* self, const void* p, int len);
 extern "C" void hkDisplaySerializeOStream_ctor_hkStreamWriter(void* self, hkStreamWriter* w);
-extern "C" void hkDisplaySerializeOStream_ctor_hkArray_char_hkContainerHeapAllocator(void* self, hkByteArray* buf);
+extern "C" void hkDisplaySerializeOStream_ctor_hkArray(void* self, hkByteArray* buf);
 
 extern "C" int hkVersionReporter_m_protocolVersion;
 extern "C" int hkVersionReporter_m_protocolMinimumCompatible;
@@ -107,7 +107,7 @@ LocalResult hkVersionReporter_sendVersionInformation(hkStreamWriter* connection)
 {
     hkByteArray rawData;
     hkDisplaySerializeOStream commandStream;
-    hkDisplaySerializeOStream_ctor_hkArray_char_hkContainerHeapAllocator(&commandStream, &rawData);
+    hkDisplaySerializeOStream_ctor_hkArray(&commandStream, &rawData);
 
     hkOArchive_write8u(&commandStream, 0x90);
     hkOArchive_write32(&commandStream, hkVersionReporter_m_protocolVersion);

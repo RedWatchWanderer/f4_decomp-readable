@@ -244,15 +244,15 @@ TESObjectLIGH::TESObjectLIGH()
 
 // @f4 0x140320580
 namespace ns_TESObjectLIGH_Clone3D {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
 class MemoryContextScope
 {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 
@@ -334,8 +334,8 @@ template<class K, class V, class S> struct BSTScatterTableEntry;
 template<class E> struct BSTScatterTableHeapAllocator;
 template<class K, class V, class S, class H, class A, int N> struct BSTScatterTableTraits;
 
-extern char BSTScatterTableKernel_deadbeef_38;
-extern char BSTScatterTableKernel_deadbeef_39;
+extern char BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256;
+extern char BSTScatterTableKernel_deadbeef_NiObject_bool_256;
 
 template<class Traits> class BSTScatterTableBase
 {
@@ -378,7 +378,7 @@ class NiCloningProcess
 {
 public:
     NiCloningProcess(float afScale)
-        : m_kCloneMap(&BSTScatterTableKernel_deadbeef_38), m_kProcessMap(&BSTScatterTableKernel_deadbeef_39),
+        : m_kCloneMap(&BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256), m_kProcessMap(&BSTScatterTableKernel_deadbeef_NiObject_bool_256),
           m_eCopyType(NiObjectNET_ms_eCopyType), m_cAppendChar(NiObjectNET_ms_cAppendCharacter) { m_kScale.z = afScale; m_kScale.y = afScale; m_kScale.x = afScale; }
     BSTHashMap_140320580<CloneMapTraits> m_kCloneMap;
     BSTHashMap_140320580<ProcessMapTraits> m_kProcessMap;
@@ -403,8 +403,8 @@ public:
 class NiObjectNET : public NiObject
 {
 public:
-    void NiObjectNET_SetName_NiObjectNET_2(const BSFixedString& arName);
-    void SetName(const BSFixedString& arName) { NiObjectNET_SetName_NiObjectNET_2(arName); }
+    void NiObjectNET_SetName_2(const BSFixedString& arName);
+    void SetName(const BSFixedString& arName) { NiObjectNET_SetName_2(arName); }
     uint8_t unk10[0xf8];
 };
 
@@ -597,12 +597,12 @@ void TESObjectLIGH::Clone3D(TESObjectREFR* apRequester, NiPointer<NiAVObject>& a
 // @f4 0x1403208c0
 namespace ns_TESObjectLIGH_UnClone3D {
 // src: modding community (TESObjectLIGH::UnClone3D, reconstructed 1.10.984 PDB, paired by vtable slot)
-extern __declspec(thread) uint32_t etMemContextS_2;   // the thread's memory context
+extern __declspec(thread) uint32_t etMemContextS;   // the thread's memory context
 
 struct MemoryContextScope
 {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -631,7 +631,7 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 
 // Cell's temporary loading data, stored in thread-local storage.  // src: PDB 1.10.155
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 struct TESObjectREFR;  // src: PDB 1.10.155
 
@@ -757,8 +757,8 @@ void MemoryManager_UpdateInitState(void* cbuffer, unsigned int* fence);         
 struct Marker
 {
     int saved;
-    Marker() : saved(etMemContextS_2) { etMemContextS_2 = 0x64; }
-    ~Marker() { etMemContextS_2 = saved; }
+    Marker() : saved(etMemContextS) { etMemContextS = 0x64; }
+    ~Marker() { etMemContextS = saved; }
 };
 
 // Loads the light's model graph; an empty model name yields a bare root node.  // src: PDB 1.10.155
@@ -953,21 +953,21 @@ namespace ns_ConcreteObjectFormFactory_TESObjectLIGH_34_6_3_ctor {
 class TESObjectLIGH;  // src: RTTI
 
 // The base of every form factory: holds the factory's name.  src: RTTI (IFormFactory)
-class __declspec(novtable) IFormFactory_140322c10 {
+class __declspec(novtable) LocalIFormFactory {
 public:
-    IFormFactory_140322c10(const char* a_name) : name(a_name) {}
-    virtual ~IFormFactory_140322c10();
+    LocalIFormFactory(const char* a_name) : name(a_name) {}
+    virtual ~LocalIFormFactory();
 
     const char* name;  // 08
 };
 
-void IFormFactory_RegisterFormFactory(uint8_t a_formType, IFormFactory_140322c10* a_factory);  // registers the factory for a form type
+void IFormFactory_RegisterFormFactory(uint8_t a_formType, LocalIFormFactory* a_factory);  // registers the factory for a form type
 
 // The factory for one form class and its form type.  src: RTTI
 template <class T, uint32_t FORM_TYPE>
-class ConcreteFormFactory : public IFormFactory_140322c10 {
+class ConcreteFormFactory : public LocalIFormFactory {
 public:
-    ConcreteFormFactory(const char* a_name) : IFormFactory_140322c10(a_name) { IFormFactory_RegisterFormFactory(FORM_TYPE, this); }
+    ConcreteFormFactory(const char* a_name) : LocalIFormFactory(a_name) { IFormFactory_RegisterFormFactory(FORM_TYPE, this); }
     virtual ~ConcreteFormFactory();
 };
 

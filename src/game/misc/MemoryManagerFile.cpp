@@ -10,7 +10,7 @@
 
 // @f4 0x140d551c0
 namespace ns_MemoryManagerFile_ctor {
-void BSSystemFile_ctor_BSSystemFile(char*, char*, uint32_t, uint32_t, uint8_t, uint64_t, uint8_t);
+void BSSystemFile_ctor_char(char*, char*, uint32_t, uint32_t, uint8_t, uint64_t, uint8_t);
 extern char MemoryManagerFile_vftable[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -18,7 +18,7 @@ char* MemoryManagerFile_ctor(char* arg0, char* arg1)
 {
     *reinterpret_cast<char**>(arg0) = MemoryManagerFile_vftable;
     uint32_t value1 = 2 - 1;
-    BSSystemFile_ctor_BSSystemFile((arg0 + 0x8), arg1, value1, 2, 0x0, 0x0, 0x0);
+    BSSystemFile_ctor_char((arg0 + 0x8), arg1, value1, 2, 0x0, 0x0, 0x0);
     return arg0;
 }
 }   // namespace ns_MemoryManagerFile_ctor
@@ -253,12 +253,12 @@ bool MemoryManagerFileFactory_CloseSingletonFile(TaskObject* self, Task** out)
 // @f4 0x140d556a0
 namespace ns_MemoryManagerFileFactory_OpenSingletonFile {
 struct FileHandle;
-void BSSystemFile_ctor_BSSystemFile(FileHandle* handle, const char* path, uint32_t mode, uint32_t share, bool flag0, void* extra,
+void BSSystemFile_ctor_char(FileHandle* handle, const char* path, uint32_t mode, uint32_t share, bool flag0, void* extra,
                    bool flag1) throw();
 
 // The open file behind a memory manager file; set up by the engine's own code.
 struct FileHandle {
-    FileHandle(const char* path) throw() { BSSystemFile_ctor_BSSystemFile(this, path, 1, 2, false, 0, false); }
+    FileHandle(const char* path) throw() { BSSystemFile_ctor_char(this, path, 1, 2, false, 0, false); }
 
     uint64_t storage[2];
 };

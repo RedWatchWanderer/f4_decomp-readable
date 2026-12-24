@@ -1,7 +1,7 @@
 #include "f4_common.h"
 
 // src: reasoned name unknown; kept as the placeholder (strsafe.h's StringValidateDestW: checks a destination buffer size)
-long StringValidateDestW_nvSecureLoadLibrary(const wchar_t* pszDest, size_t cchDest, size_t cchMax)
+long StringValidateDestW(const wchar_t* pszDest, size_t cchDest, size_t cchMax)
 {
     long hr = 0;
 

@@ -57,7 +57,7 @@ BGSEquipSlot::BGSEquipSlot() : uiFlags(0), pConditionActorValue(nullptr)
 // @f4 0x1405639f0
 namespace ns_BGSEquipSlot_dtor {
 // The thread's memory context id.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 extern const void* BGSEquipSlot_vftable[];
 
@@ -103,10 +103,10 @@ void BGSEquipSlot::BGSEquipSlot_dtor()
 {
     vtable = BGSEquipSlot_vftable;
     EquipSlotArray& slots = parentSlots;
-    SavedContext saved = { etMemContextS_2 };
-    etMemContextS_2 = 0x62;
+    SavedContext saved = { etMemContextS };
+    etMemContextS = 0x62;
     slots.Clear();
-    etMemContextS_2 = saved.value;
+    etMemContextS = saved.value;
     slots.Clear();
     BSTArrayBase_dtor(&slots.base);
     BSTArrayHeapAllocator_dtor(&slots.allocator);
@@ -186,11 +186,11 @@ struct TESDataHandler
     EquipSlotArray equipSlots;
 };
 
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 void BGSEquipSlot::InitEquipSlots()
 {
-    const EquipSlotArray& slots = BSTSingletonSDMBase_pinstanceS_17->equipSlots;
+    const EquipSlotArray& slots = BSTSingletonSDMBase_pinstanceS_TESDataHandler->equipSlots;
     for (EquipSlotArray::const_iterator it = slots.begin(), endIt = slots.end(); it != endIt; ++it)
     {
         BGSEquipSlot* pSlot = *it;
@@ -471,18 +471,18 @@ enum ForEachResult
     kContinue = 1
 };
 
-class BGSEquipSlot_1405642f0;
+class LocalBGSEquipSlot;
 
 struct EquipSlotArray
 {
-    BGSEquipSlot_1405642f0** pData;
+    LocalBGSEquipSlot** pData;
     unsigned int uiCapacity;
     unsigned int uiPad;
     unsigned int uiSize;
 
     bool empty() const { return uiSize == 0; }
-    BGSEquipSlot_1405642f0** begin() const { return empty() ? 0 : pData; }
-    BGSEquipSlot_1405642f0** end() const { return empty() ? 0 : pData + uiSize; }
+    LocalBGSEquipSlot** begin() const { return empty() ? 0 : pData; }
+    LocalBGSEquipSlot** end() const { return empty() ? 0 : pData + uiSize; }
 };
 
 struct SlotFlag
@@ -492,19 +492,19 @@ struct SlotFlag
 
 struct BaseSlotIndexFunctor
 {
-    ForEachResult operator()(const BGSEquipSlot_1405642f0* apSlot) const
+    ForEachResult operator()(const LocalBGSEquipSlot* apSlot) const
     {
         ++*puiIndex;
         return apSlot != *ppEquipSlot ? kContinue : kStop;
     }
 
     unsigned int* puiIndex;
-    const BGSEquipSlot_1405642f0** ppEquipSlot;
+    const LocalBGSEquipSlot** ppEquipSlot;
 };
 
-ForEachResult BGSEquipSlot_ForEachBaseSlot_lambda_f155f76c_lambda_916b2bc9(const BGSEquipSlot_1405642f0* apSlot, SlotFlag& arFlag, BaseSlotIndexFunctor& arFunctor);
+ForEachResult BGSEquipSlot_ForEachBaseSlot_lambda_f155f76c_lambda_916b2bc9(const LocalBGSEquipSlot* apSlot, SlotFlag& arFlag, BaseSlotIndexFunctor& arFunctor);
 
-class BGSEquipSlot_1405642f0
+class LocalBGSEquipSlot
 {
 public:
     char pad00[0x20];
@@ -512,15 +512,15 @@ public:
     unsigned int uiFlags;
     void* pConditionActorValue;
 
-    unsigned int BGSEquipSlot_GetBaseSlotIndex(const BGSEquipSlot_1405642f0* apEquipSlot) const;
+    unsigned int BGSEquipSlot_GetBaseSlotIndex(const LocalBGSEquipSlot* apEquipSlot) const;
 
     ForEachResult ForEachBaseSlot(SlotFlag& arFlag, BaseSlotIndexFunctor& arFunctor) const
     {
         if (!ParentSlotA.empty())
         {
             ForEachResult eResult = kContinue;
-            BGSEquipSlot_1405642f0** it = ParentSlotA.begin();
-            BGSEquipSlot_1405642f0** itEnd = ParentSlotA.end();
+            LocalBGSEquipSlot** it = ParentSlotA.begin();
+            LocalBGSEquipSlot** itEnd = ParentSlotA.end();
             for (; it != itEnd; ++it)
             {
                 eResult = BGSEquipSlot_ForEachBaseSlot_lambda_f155f76c_lambda_916b2bc9(*it, arFlag, arFunctor);
@@ -535,7 +535,7 @@ public:
     }
 };
 
-unsigned int BGSEquipSlot_1405642f0::BGSEquipSlot_GetBaseSlotIndex(const BGSEquipSlot_1405642f0* apEquipSlot) const
+unsigned int LocalBGSEquipSlot::BGSEquipSlot_GetBaseSlotIndex(const LocalBGSEquipSlot* apEquipSlot) const
 {
     unsigned int uiindex = 0;
     BaseSlotIndexFunctor kFunctor;
@@ -557,19 +557,19 @@ namespace ns_BGSEquipSlot_GetBaseSlot {
 
 // BGSEquipSlot::GetBaseSlot(auiSlotIndex)
 
-class BGSEquipSlot_1405643b0;
+class LocalBGSEquipSlot;
 
 // array of parent slots
 struct EquipSlotArray
 {
-    BGSEquipSlot_1405643b0** pData;
+    LocalBGSEquipSlot** pData;
     unsigned int uiCapacity;
     unsigned int uiPad;
     unsigned int uiSize;
 
     bool empty() const { return uiSize == 0; }
-    BGSEquipSlot_1405643b0** begin() const { return empty() ? 0 : pData; }
-    BGSEquipSlot_1405643b0** end() const { return empty() ? 0 : pData + uiSize; }
+    LocalBGSEquipSlot** begin() const { return empty() ? 0 : pData; }
+    LocalBGSEquipSlot** end() const { return empty() ? 0 : pData + uiSize; }
 };
 
 struct SlotFlag
@@ -580,14 +580,14 @@ struct SlotFlag
 // captures of the visitor: the result slot and the remaining index
 struct BaseSlotFunctor
 {
-    BGSEquipSlot_1405643b0** ppequipSlot;
+    LocalBGSEquipSlot** ppequipSlot;
     unsigned int* puicurrentSlotIndex;
 };
 
 // recursive visit of one parent slot
-int BGSEquipSlot_ForEachBaseSlot_lambda_90a1e021_lambda_7dc701ee(BGSEquipSlot_1405643b0* apSlot, SlotFlag& arFlag, BaseSlotFunctor& arFunctor);
+int BGSEquipSlot_ForEachBaseSlot_lambda_90a1e021_lambda_7dc701ee(LocalBGSEquipSlot* apSlot, SlotFlag& arFlag, BaseSlotFunctor& arFunctor);
 
-class BGSEquipSlot_1405643b0
+class LocalBGSEquipSlot
 {
 public:
     char pad00[0x20];
@@ -595,14 +595,14 @@ public:
     unsigned int uiFlags;
     void* pConditionActorValue;
 
-    BGSEquipSlot_1405643b0* BGSEquipSlot_GetBaseSlot(unsigned int auiSlotIndex);
+    LocalBGSEquipSlot* BGSEquipSlot_GetBaseSlot(unsigned int auiSlotIndex);
 
     int ForEachBaseSlot(SlotFlag& arFlag, BaseSlotFunctor& arFunctor)
     {
         if (!parentSlots.empty())
         {
-            BGSEquipSlot_1405643b0** it = parentSlots.begin();
-            BGSEquipSlot_1405643b0** itEnd = parentSlots.end();
+            LocalBGSEquipSlot** it = parentSlots.begin();
+            LocalBGSEquipSlot** itEnd = parentSlots.end();
             for (; it != itEnd; ++it)
             {
                 if (BGSEquipSlot_ForEachBaseSlot_lambda_90a1e021_lambda_7dc701ee(*it, arFlag, arFunctor) != 1)
@@ -617,9 +617,9 @@ public:
     }
 };
 
-BGSEquipSlot_1405643b0* BGSEquipSlot_1405643b0::BGSEquipSlot_GetBaseSlot(unsigned int auiSlotIndex)
+LocalBGSEquipSlot* LocalBGSEquipSlot::BGSEquipSlot_GetBaseSlot(unsigned int auiSlotIndex)
 {
-    BGSEquipSlot_1405643b0* pequipSlot = 0;
+    LocalBGSEquipSlot* pequipSlot = 0;
     unsigned int uicurrentSlotIndex = auiSlotIndex;
     BaseSlotFunctor functor;
     functor.ppequipSlot = &pequipSlot;
@@ -811,7 +811,7 @@ const BGSEquipSlot* BGSEquipSlot::GetSlot(unsigned int auiSlotIndex)const {
 }   // namespace ns_BGSEquipSlot_GetSlot
 
 // @f4 0x140564860
-namespace ns_lambda_5ff2689f_operator_call {
+namespace ns_BGSEquipSlot_lambda_5ff2689f_operator_call {
 namespace BSContainer
 {
     enum ForEachResult
@@ -882,7 +882,7 @@ public:
 
 struct Lambda
 {
-    BSContainer::ForEachResult lambda_5ff2689f_operator_call(BGSEquipSlot* apForm) const;
+    BSContainer::ForEachResult BGSEquipSlot_lambda_5ff2689f_operator_call(BGSEquipSlot* apForm) const;
 };
 
 struct Inner
@@ -893,7 +893,7 @@ struct Inner
 };
 
 // src: PC_PDB_2019 0x140564860
-BSContainer::ForEachResult Lambda::lambda_5ff2689f_operator_call(BGSEquipSlot* apForm) const
+BSContainer::ForEachResult Lambda::BGSEquipSlot_lambda_5ff2689f_operator_call(BGSEquipSlot* apForm) const
 {
     ParentSlotFunctor parentFunc = {};
     BaseSlotFunctor baseFunc = {};
@@ -910,49 +910,49 @@ BSContainer::ForEachResult Lambda::lambda_5ff2689f_operator_call(BGSEquipSlot* a
     apForm->SetFlag4(result == BSContainer::kStop);
     return BSContainer::kContinue;
 }
-}   // namespace ns_lambda_5ff2689f_operator_call
+}   // namespace ns_BGSEquipSlot_lambda_5ff2689f_operator_call
 
 // @f4 0x140564990
-namespace ns_lambda_c24f0aca_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSEquipSlot_lambda_c24f0aca_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_c24f0aca_operator_call(const uint32_t& key, void* const& item)
+bool BGSEquipSlot_lambda_c24f0aca_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_c24f0aca_operator_call
+}   // namespace ns_BGSEquipSlot_lambda_c24f0aca_operator_call
 
 // @f4 0x140564a20
-namespace ns_lambda_b1fb2975_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSEquipSlot_lambda_b1fb2975_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_b1fb2975_operator_call(void*, void* entry)
+bool BGSEquipSlot_lambda_b1fb2975_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_b1fb2975_operator_call
+}   // namespace ns_BGSEquipSlot_lambda_b1fb2975_operator_call
 
 // @f4 0x140564a40
-namespace ns_lambda_b1fb2975_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSEquipSlot_lambda_b1fb2975_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_b1fb2975_helper_func_cdecl(void* const& item)
+bool BGSEquipSlot_lambda_b1fb2975_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_b1fb2975_helper_func_cdecl
+}   // namespace ns_BGSEquipSlot_lambda_b1fb2975_helper_func_cdecl
 
 // @f4 0x140564e10
 namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_38fb61b1 {
@@ -1723,7 +1723,7 @@ struct GeometryGroups
     }
 };
 
-int32_t lambda_5ff2689f_operator_call(GeometryVisitor* visitor, GeometryEntry* entry);
+int32_t BGSEquipSlot_lambda_5ff2689f_operator_call(GeometryVisitor* visitor, GeometryEntry* entry);
 
 void GeometryGroups::TESDataHandler_ForEachFormOfType_lambda_5ff2689f(int32_t group, GeometryVisitor* visitor)
 {
@@ -1734,7 +1734,7 @@ void GeometryGroups::TESDataHandler_ForEachFormOfType_lambda_5ff2689f(int32_t gr
     for (; position != end; ++position)
     {
         GeometryEntry* entry = *position;
-        if (entry && lambda_5ff2689f_operator_call(visitor, entry) == 0)
+        if (entry && BGSEquipSlot_lambda_5ff2689f_operator_call(visitor, entry) == 0)
         {
             break;
         }

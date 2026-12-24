@@ -16,12 +16,12 @@ namespace _detail { template <class C, int N, int A, int B, class Alloc> class F
 public: FixedString(FixedString&& other); ~FixedString(); __int64 data[0x30 / 8]; }; } } }
 typedef bnet::_impl::_detail::FixedString<char, 10, 1, 1, bnet::_impl::StdAllocator<char> > Name;
 struct Value_bnet_Ugc_CreationClubAuthorData_ctor { __int64 data[0x128 / 8]; Value_bnet_Ugc_CreationClubAuthorData_ctor(Value_bnet_Ugc_CreationClubAuthorData_ctor&& other); ~Value_bnet_Ugc_CreationClubAuthorData_ctor(); };
-template <class T> inline T&& move_14262b450(T& v) { return static_cast<T&&>(v); }
-inline void construct(Value_bnet_Ugc_CreationClubAuthorData_ctor* where, Value_bnet_Ugc_CreationClubAuthorData_ctor&& value) { ::new ((void*)where) Value_bnet_Ugc_CreationClubAuthorData_ctor(move_14262b450(value)); }
+template <class T> inline T&& LocalMove(T& v) { return static_cast<T&&>(v); }
+inline void construct(Value_bnet_Ugc_CreationClubAuthorData_ctor* where, Value_bnet_Ugc_CreationClubAuthorData_ctor&& value) { ::new ((void*)where) Value_bnet_Ugc_CreationClubAuthorData_ctor(LocalMove(value)); }
 struct Optional {
   union { __int64 storage[0x128 / 8]; };
   bool set;
-  Optional(Value_bnet_Ugc_CreationClubAuthorData_ctor&& value) : set(true) { construct((Value_bnet_Ugc_CreationClubAuthorData_ctor*)storage, move_14262b450(value)); }
+  Optional(Value_bnet_Ugc_CreationClubAuthorData_ctor&& value) : set(true) { construct((Value_bnet_Ugc_CreationClubAuthorData_ctor*)storage, LocalMove(value)); }
   ~Optional() { if (set) ((Value_bnet_Ugc_CreationClubAuthorData_ctor*)storage)->~Value_bnet_Ugc_CreationClubAuthorData_ctor(); }
 };
 struct Entry {
@@ -31,7 +31,7 @@ struct Entry {
   Entry(int id, Name&& name, Value_bnet_Ugc_CreationClubAuthorData_ctor&& value);
 };
 Entry::Entry(int id, Name&& name, Value_bnet_Ugc_CreationClubAuthorData_ctor&& value)
-  : id(id), name(move_14262b450(name)), value(move_14262b450(value))
+  : id(id), name(LocalMove(name)), value(LocalMove(value))
 {
 }
 }   // namespace ns_bnet_UgcCreationResult_ctor

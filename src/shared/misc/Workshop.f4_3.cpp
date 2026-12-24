@@ -161,7 +161,7 @@ enum ForEachResult { kStop, kContinue };
 }
 
 // table of the std::function holder made for CalculateCapacityAndLoad's node lambda (a compiler-named lambda)
-extern const void* const std_Func_impl_vftable_6[];
+extern const void* const std_Func_impl_vftable_lambda_8ecb0e8b[];
 
 template <class T>
 class BSTArray<T, BSScrapArrayAllocator> : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -349,7 +349,7 @@ public:
 
     explicit GridNodeFunction(PowerUtils::PowerGrid* grid) : pImpl(0)
     {
-        kSpace.pTable = std_Func_impl_vftable_6;
+        kSpace.pTable = std_Func_impl_vftable_lambda_8ecb0e8b;
         kSpace.pGrid = grid;
         pImpl = reinterpret_cast<Base*>(&kSpace);
     }
@@ -386,7 +386,7 @@ public:
     void ForEachNode(const GridNodeFunction& arFunction)
     {
         GridForEachWrapperLambda kWrapper = { arFunction };
-        AdjacencyMapTable.BSTScatterTableBase_ForEachImpl_lambda_582241a6(kWrapper);
+        AdjacencyMapTable.BSTScatterTableBase_ForEachImpl_BSTSet(kWrapper);
     }
 
     void CalculateCapacityAndLoad()
@@ -414,7 +414,7 @@ public:
     uint64_t unk00;
     struct AdjacencyTable {
         // ForEachImpl over the scatter table
-        void BSTScatterTableBase_ForEachImpl_lambda_582241a6(GridForEachWrapperLambda& functor);
+        void BSTScatterTableBase_ForEachImpl_BSTSet(GridForEachWrapperLambda& functor);
 
         uint8_t unk00[0x28];
     } AdjacencyMapTable;
@@ -667,13 +667,13 @@ extern void TaskQueueInterface_QueueRepairWorkshopObject(TaskQueueInterface *sel
                           class TESObjectREFR &arRef) throw();
 extern bool PlayerCharacter_IsGodMode() throw();
 extern bool Workshop_FreeBuild() throw();
-extern bool BGSConstructibleObject_RefHasRequiredItems_BGSConstructibleObject_2(BGSConstructibleObject const *self,
+extern bool BGSConstructibleObject_RefHasRequiredItems(BGSConstructibleObject const *self,
                           class TESObjectREFR &arRef, void *apOutItemA,
                           bool aRepairing) throw();
 extern void nsWorkbenchUtils_GiveSpareChangeToPlayer(void *apRequiredItems, void *aUseItems,
                           class TESObjectREFR &arRefToReceiveComponents,
                           bool aRepairing) throw();
-extern int BSsprintf_char_u_int64_char(char *apDest, unsigned __int64 auiSize,
+extern int BSsprintf_char_uint64(char *apDest, unsigned __int64 auiSize,
                          char const *apFormat, ...) throw();
 extern void SendHUDMessage_ShowHUDMessage(char const *apcMessageA, char const *apcSoundA,
                           bool abThrottle, bool abWarning) throw();
@@ -701,13 +701,13 @@ void Workshop::RequestRepairCallback::operator()(char acButtonPressed) {
     ObjectRefHandle const sharedHandle(Workshop_hSharedWorkshopContainer);
     NiPointer<TESObjectREFR> spworkshopsharedcont;
     RefManager::GetSmartPointer(sharedHandle, spworkshopsharedcont);
-    BGSConstructibleObject_RefHasRequiredItems_BGSConstructibleObject_2(pRecipe, *spworkshopsharedcont.ptr, &useditemsA, true);
+    BGSConstructibleObject_RefHasRequiredItems(pRecipe, *spworkshopsharedcont.ptr, &useditemsA, true);
     nsWorkbenchUtils_GiveSpareChangeToPlayer(pRecipe->pRequiredItemA, &useditemsA, *spworkshop.ptr, true);
     for (UsedItem &item : useditemsA) {
       const char *prefix;
       if (Workshop_bWorkshopShowItemsUsedMessage_uValue_str && (prefix = Workshop_sWorkshopItemsUsed_uValue_str) && *prefix) {
         char message[260];
-        BSsprintf_char_u_int64_char(message, sizeof(message), "%s %s %u", prefix,
+        BSsprintf_char_uint64(message, sizeof(message), "%s %s %u", prefix,
                       item.object->GetFormEditorID(), item.count);
         SendHUDMessage_ShowHUDMessage(message, 0, true, true);
       }
@@ -839,7 +839,7 @@ namespace PowerUtils
             entry_type* pNext;
         };
 
-        void BSTScatterTableBase_ForEachImpl_Workshop_5(SetForEachConstShimFunctor<CollectConnectedNodes>& arShim) const;   // ForEachImpl
+        void BSTScatterTableBase_ForEachImpl_lambda_a291ff69(SetForEachConstShimFunctor<CollectConnectedNodes>& arShim) const;   // ForEachImpl
 
         // Q14: inlined container/helper code of the original, written as an always-inlined helper.
         __forceinline void Remove(const GridConnection& kKey)
@@ -966,14 +966,14 @@ namespace PowerUtils
 }
 
 // vftable of the _Func_impl holding the power update lambda
-extern const void* const std_Func_impl_vftable_6[];
+extern const void* const std_Func_impl_vftable_lambda_8ecb0e8b[];
 
 namespace PowerUtils
 {
     class __declspec(novtable) UpdatePowerFuncImpl : public AdjacencyFunctionImplBase
     {
     public:
-        UpdatePowerFuncImpl(PowerGrid* apGrid) { *(const void**)this = std_Func_impl_vftable_6; pGrid = apGrid; }
+        UpdatePowerFuncImpl(PowerGrid* apGrid) { *(const void**)this = std_Func_impl_vftable_lambda_8ecb0e8b; pGrid = apGrid; }
 
         PowerGrid* pGrid;
     };
@@ -1073,13 +1073,13 @@ namespace PowerUtils
             entry_type* pEnd;
         };
 
-        void BSTScatterTableBase_ForEachImpl_lambda_582241a6(const AdjacencyVisitor& arVisitor);   // ForEachImpl
-        entry_type* BSTScatterTableKernel_GetNewEntry_Workshop(entry_type* apEntries);   // GetFreeEntry
-        bool BSTScatterTableKernel_SetAt_Workshop(entry_type* apEntries, unsigned int auiHash, const unsigned int& arKey, GridNode* const& arValue,
+        void BSTScatterTableBase_ForEachImpl_BSTSet(const AdjacencyVisitor& arVisitor);   // ForEachImpl
+        entry_type* BSTScatterTableKernel_GetNewEntry_BSTSet(entry_type* apEntries);   // GetFreeEntry
+        bool BSTScatterTableKernel_SetAt_BSTSet_PowerUtils_GridConnection_NoOpPreviousValueFunctor(entry_type* apEntries, unsigned int auiHash, const unsigned int& arKey, GridNode* const& arValue,
                            NoOpPreviousValueFunctor& arFunctor);   // SetAt
-        void BSTScatterTableBase_Rehash_Workshop();   // Rehash
-        iterator BSTScatterTableBase_RemoveAtImpl_Workshop(const iterator& aIter);   // RemoveAtImpl
-        iterator RemoveAt(const iterator& aIter) { return BSTScatterTableBase_RemoveAtImpl_Workshop(aIter); }
+        void BSTScatterTableBase_Rehash_BSTSet();   // Rehash
+        iterator BSTScatterTableBase_RemoveAtImpl_BSTSet(const iterator& aIter);   // RemoveAtImpl
+        iterator RemoveAt(const iterator& aIter) { return BSTScatterTableBase_RemoveAtImpl_BSTSet(aIter); }
 
         // Q14: inlined container/helper code of the original, written as an always-inlined helper.
         __forceinline bool GetAt(const unsigned int& kKey, GridNode*& rValue) const
@@ -1162,8 +1162,8 @@ namespace PowerUtils
         {
             const unsigned int uiHash = CalcHash(arKey);
             NoOpPreviousValueFunctor kFunctor;
-            while (!BSTScatterTableKernel_SetAt_Workshop(pEntries, uiHash, arKey, arValue, kFunctor))
-                BSTScatterTableBase_Rehash_Workshop();
+            while (!BSTScatterTableKernel_SetAt_BSTSet_PowerUtils_GridConnection_NoOpPreviousValueFunctor(pEntries, uiHash, arKey, arValue, kFunctor))
+                BSTScatterTableBase_Rehash_BSTSet();
         }
 
         iterator begin() const { return iterator(pEntries, uiCapacity); }
@@ -1209,7 +1209,7 @@ namespace PowerUtils
             fLoad = 0.0f;
             AdjacencyFunction kFunction(this);
             AdjacencyVisitor kVisitor = { &kFunction };
-            kNodes.BSTScatterTableBase_ForEachImpl_lambda_582241a6(kVisitor);
+            kNodes.BSTScatterTableBase_ForEachImpl_BSTSet(kVisitor);
         }
 
         // Q14: inlined container/helper code of the original, written as an always-inlined helper.
@@ -1228,7 +1228,7 @@ namespace PowerUtils
                     {
                         CollectConnectedNodes kCollect = { apNode, apExcludedFrom, apTarget, bFound, this, arNodes, abStopAtTarget };
                         SetForEachConstShimFunctor<CollectConnectedNodes> kShim(kCollect);
-                        pGridNode->kConnections.BSTScatterTableBase_ForEachImpl_Workshop_5(kShim);
+                        pGridNode->kConnections.BSTScatterTableBase_ForEachImpl_lambda_a291ff69(kShim);
                     }
                 }
             }
@@ -1246,7 +1246,7 @@ namespace PowerUtils
 using namespace PowerUtils;
 
 // @f4-second-body 0x14024a690
-AdjacencyTable::iterator AdjacencyTable::BSTScatterTableBase_RemoveAtImpl_Workshop(const iterator& aIter)
+AdjacencyTable::iterator AdjacencyTable::BSTScatterTableBase_RemoveAtImpl_BSTSet(const iterator& aIter)
 {
     entry_type* pEntry = aIter.pEntry;
     if (pEntry)
@@ -1289,7 +1289,7 @@ AdjacencyTable::iterator AdjacencyTable::BSTScatterTableBase_RemoveAtImpl_Worksh
 }
 
 // @f4-second-body 0x1402438b0
-AdjacencyTable::entry_type* AdjacencyTable::BSTScatterTableKernel_GetNewEntry_Workshop(entry_type* apEntries)
+AdjacencyTable::entry_type* AdjacencyTable::BSTScatterTableKernel_GetNewEntry_BSTSet(entry_type* apEntries)
 {
     entry_type* pFree = 0;
     if (uiFree)
@@ -1307,7 +1307,7 @@ AdjacencyTable::entry_type* AdjacencyTable::BSTScatterTableKernel_GetNewEntry_Wo
 }
 
 // @f4-second-body 0x14022a800
-bool AdjacencyTable::BSTScatterTableKernel_SetAt_Workshop(entry_type* apEntries, unsigned int auiHash, const unsigned int& arKey, GridNode* const& arValue,
+bool AdjacencyTable::BSTScatterTableKernel_SetAt_BSTSet_PowerUtils_GridConnection_NoOpPreviousValueFunctor(entry_type* apEntries, unsigned int auiHash, const unsigned int& arKey, GridNode* const& arValue,
                                    NoOpPreviousValueFunctor& arFunctor)
 {
     if (!apEntries)
@@ -1331,7 +1331,7 @@ bool AdjacencyTable::BSTScatterTableKernel_SetAt_Workshop(entry_type* apEntries,
         pIter = pIter->GetNext();
     } while (pIter != pSentinel);
 
-    entry_type* pFree = BSTScatterTableKernel_GetNewEntry_Workshop(apEntries);
+    entry_type* pFree = BSTScatterTableKernel_GetNewEntry_BSTSet(apEntries);
     if (!pFree)
         return false;
     entry_type* pHome = &apEntries[CalcHash(pEntry->kKey) & (uiCapacity - 1)];

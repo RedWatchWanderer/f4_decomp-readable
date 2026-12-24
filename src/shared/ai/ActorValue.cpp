@@ -12,7 +12,7 @@
 #include <memory>
 
 // @f4 0x14069af40
-namespace ns_lambda_3763db3e_ctor_ActorValue {
+namespace ns_ActorValue_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -20,16 +20,16 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* lambda_3763db3e_ctor_ActorValue(PairB220* self, void* first, void* second)
+PairB220* ActorValue_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
 {
     self->first = first;
     self->second = second;
     return self;
 }
-}   // namespace ns_lambda_3763db3e_ctor_ActorValue
+}   // namespace ns_ActorValue_lambda_3763db3e_ctor
 
 // @f4 0x14069af60
-namespace ns_lambda_3763db3e_operator_call_ActorValue {
+namespace ns_ActorValue_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -39,10 +39,10 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool lambda_3763db3e_operator_call_ActorValue(void **item);
+    bool ActorValue_lambda_3763db3e_operator_call(void **item);
 };
 
-bool HolderStub::lambda_3763db3e_operator_call_ActorValue(void **item)
+bool HolderStub::ActorValue_lambda_3763db3e_operator_call(void **item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
     void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
@@ -52,40 +52,40 @@ bool HolderStub::lambda_3763db3e_operator_call_ActorValue(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_lambda_3763db3e_operator_call_ActorValue
+}   // namespace ns_ActorValue_lambda_3763db3e_operator_call
 
 // @f4 0x14069afa0
-namespace ns_lambda_3917b636_ctor_ActorValue {
+namespace ns_ActorValue_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_3917b636_ctor_ActorValue(unsigned int* self, const unsigned int* source)
+unsigned int* ActorValue_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_3917b636_ctor_ActorValue
+}   // namespace ns_ActorValue_lambda_3917b636_ctor
 
 // @f4 0x14069afb0
-namespace ns_lambda_3917b636_operator_call_ActorValue {
+namespace ns_ActorValue_lambda_3917b636_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_3917b636_operator_call_ActorValue(uint32_t* key, uint64_t* value) {
+bool ActorValue_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(&BSTSingletonSDMBase_pinstanceS_4->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_ActorValue
+}   // namespace ns_ActorValue_lambda_3917b636_operator_call
 
 // @f4 0x14069b000
-namespace ns_lambda_4b841932_operator_call_ActorValue {
+namespace ns_ActorValue_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -105,21 +105,21 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS_4;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool lambda_4b841932_operator_call_ActorValue(void* unused, Record** recordSlot) {
+bool ActorValue_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_4;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_ActorValue
+}   // namespace ns_ActorValue_lambda_4b841932_operator_call
 
 // @f4 0x14069b050
 namespace ns_ActorValue_ctor {
@@ -139,7 +139,7 @@ struct Constructed {
 };
 
 // The per-thread flag at TLS offset 0x9C0.  src: reasoned name
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 
 // Initialises one allocator.  src: BSTArray
 extern "C" void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -159,8 +159,8 @@ Constructed* ActorValue_ctor(Constructed* self)
     BSTArrayHeapAllocator_ctor(&self->secondAllocator);
     BSTArrayBase_ctor(&self->secondBase);
 
-    uint32_t saved = etMemContextS_2;
-    etMemContextS_2 = 0x65;
+    uint32_t saved = etMemContextS;
+    etMemContextS = 0x65;
 
     self->field450 = NULL;
     self->field458 = NULL;
@@ -170,7 +170,7 @@ Constructed* ActorValue_ctor(Constructed* self)
 
     ActorValue_RegisterActorValues(self);
 
-    etMemContextS_2 = saved;
+    etMemContextS = saved;
     return self;
 }
 }   // namespace ns_ActorValue_ctor
@@ -186,16 +186,16 @@ struct Form {
 
 struct Manager;
 
-extern Manager* BSTSingletonSDMBase_pinstanceS_17;
+extern Manager* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 uint32_t TESDataHandler_GetSizeOfFormList(Manager* mgr, uint8_t type);
 Form* TESDataHandler_GetFormOfTypeAtIndex(Manager* mgr, uint8_t type, uint32_t index);
 void TESForm_InitItem(Form* form);
 
 void ActorValue_InitializeActorValues()
 {
-    uint32_t count = TESDataHandler_GetSizeOfFormList(BSTSingletonSDMBase_pinstanceS_17, 0x62);
+    uint32_t count = TESDataHandler_GetSizeOfFormList(BSTSingletonSDMBase_pinstanceS_TESDataHandler, 0x62);
     for (uint32_t i = 0; i < count; ++i) {
-        Form* form = TESDataHandler_GetFormOfTypeAtIndex(BSTSingletonSDMBase_pinstanceS_17, 0x62, i);
+        Form* form = TESDataHandler_GetFormOfTypeAtIndex(BSTSingletonSDMBase_pinstanceS_TESDataHandler, 0x62, i);
         if (form && !form->IsDisabled())
             TESForm_InitItem(form);
     }
@@ -206,7 +206,7 @@ void ActorValue_InitializeActorValues()
 namespace ns_ActorValue_AddHardcodedActorValuesToDataHandler {
 // ActorValue_AddHardcodedActorValuesToDataHandler
 struct Manager;
-extern Manager* BSTSingletonSDMBase_pinstanceS_17;
+extern Manager* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 struct Item;
 
@@ -234,7 +234,7 @@ void ActorValue_AddHardcodedActorValuesToDataHandler()
     Item** it = items.begin();
     Item** last = items.end();
     for (; it != last; ++it)
-        TESDataHandler_AddFormToDataHandler(BSTSingletonSDMBase_pinstanceS_17, *it);
+        TESDataHandler_AddFormToDataHandler(BSTSingletonSDMBase_pinstanceS_TESDataHandler, *it);
 }
 }   // namespace ns_ActorValue_AddHardcodedActorValuesToDataHandler
 
@@ -341,7 +341,7 @@ public:
     InfoArray<ActorValueInfo*> actorValues;   // 0x998
 };
 
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;   // the data handler
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;   // the data handler
 
 // Looks through all actor values for the one with the given place in the list of cached values.
 inline const ActorValueInfo* FindActorValueInfo(CACHED_VALUE_KIND kind, unsigned int index)
@@ -356,7 +356,7 @@ inline const ActorValueInfo* FindActorValueInfo(CACHED_VALUE_KIND kind, unsigned
         return BSContainer::kForEachContinue;
     };
     auto visit = [&checkInfo](const ActorValueInfo* info) -> BSContainer::ForEachResult { return checkInfo(info); };
-    BSTSingletonSDMBase_pinstanceS_17->actorValues.ForEach(visit);
+    BSTSingletonSDMBase_pinstanceS_TESDataHandler->actorValues.ForEach(visit);
     return found;
 }
 
@@ -471,7 +471,7 @@ public:
     InfoArray<ActorValueInfo*> actorValues;   // 0x998
 };
 
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;   // the data handler
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;   // the data handler
 
 // Looks through all actor values for the one with the given place in the list of cached values.
 inline const ActorValueInfo* FindActorValueInfo(CACHED_VALUE_KIND kind, unsigned int index)
@@ -486,7 +486,7 @@ inline const ActorValueInfo* FindActorValueInfo(CACHED_VALUE_KIND kind, unsigned
         return BSContainer::kForEachContinue;
     };
     auto visit = [&checkInfo](const ActorValueInfo* info) -> BSContainer::ForEachResult { return checkInfo(info); };
-    BSTSingletonSDMBase_pinstanceS_17->actorValues.ForEach(visit);
+    BSTSingletonSDMBase_pinstanceS_TESDataHandler->actorValues.ForEach(visit);
     return found;
 }
 
@@ -575,7 +575,7 @@ public:
     BSTArray<ActorValueInfo*> kActorValueInfos;
 };
 
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;    // TESDataHandler::pinstanceS
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;    // TESDataHandler::pinstanceS
 
 // src: PC_PDB_2019 (BSTSingletonImplicit<T>::QInstance)
 template <class T>
@@ -644,7 +644,7 @@ void ActorValue::ForEachActorValue(const F& arFunctor, AVType aeType)
     else
     {
         const ActorValueTypeVisitor<F> kVisitor = { arFunctor, aeType };
-        const BSTArray<ActorValueInfo*>& kList = BSTSingletonSDMBase_pinstanceS_17->kActorValueInfos;
+        const BSTArray<ActorValueInfo*>& kList = BSTSingletonSDMBase_pinstanceS_TESDataHandler->kActorValueInfos;
         for (BSTArray<ActorValueInfo*>::const_iterator it = kList.begin(), itEnd = kList.end(); it != itEnd; ++it)
         {
             if (kVisitor(*it) == BSContainer::Stop)
@@ -717,8 +717,8 @@ struct CallbackDispatch {
     void (*destroy)(CallbackStorage* callable, bool releaseStorage);
 };
 
-extern const CallbackDispatch std_Func_impl_vftable_38;
-extern const CallbackDispatch std_Func_impl_vftable_39;
+extern const CallbackDispatch std_Func_impl_vftable_ActorValueOwner;
+extern const CallbackDispatch std_Func_impl_vftable_Actor;
 
 struct CallbackStorage {
     const CallbackDispatch* dispatch;
@@ -737,7 +737,7 @@ struct CallbackStorage {
 
     CallbackStorage* BindDerivation(DerivationCallback callback)
     {
-        dispatch = &std_Func_impl_vftable_38;
+        dispatch = &std_Func_impl_vftable_ActorValueOwner;
         derive = callback;
         implementation = this;
         return this;
@@ -745,7 +745,7 @@ struct CallbackStorage {
 
     void BindChange(ChangeCallback callback)
     {
-        dispatch = &std_Func_impl_vftable_39;
+        dispatch = &std_Func_impl_vftable_Actor;
         change = callback;
         implementation = this;
     }
@@ -978,7 +978,7 @@ void Actor_HealthModifiedCallback(Actor* actor, const ActorValueInfo& value, flo
 ActorValueInfo* ActorValue_RegisterActorValue(ActorValues* values, int32_t legacyId, const char* name, ActorValueKind kind,
                              uint32_t sortIndex, uint32_t flags, CallbackStorage* derive, uint32_t dependentCount, ...);
 CallbackStorage* std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_ctor(CallbackStorage* storage, ChangeCallback callback);
-void std_function_operator_assign_function_void_Actor_ActorValueInfo_float_float_Actor(CallbackStorage* current, CallbackStorage* incoming);
+void std_function_operator_assign_Actor(CallbackStorage* current, CallbackStorage* incoming);
 void ActorValueInfo_SetModifiedCallback(ActorValueInfo* value, CallbackStorage* callback);
 void BSTArray_ActorValueInfo_BSTArrayHeapAllocator_ForEach_lambda_c07e0742(ActorValueArray* values, ConditionCallbackVisitor* visitor);
 
@@ -991,7 +991,7 @@ inline void LoadEnumNames(ActorValueInfo*& value, const char* const* names)
 inline void SetInlineCallback(ActorValueInfo* value, CallbackStorage& storage, ChangeCallback callback)
 {
     storage.BindChange(callback);
-    std_function_operator_assign_function_void_Actor_ActorValueInfo_float_float_Actor(&value->modified, &storage);
+    std_function_operator_assign_Actor(&value->modified, &storage);
     storage.Destroy();
 }
 
@@ -1590,9 +1590,9 @@ struct Object6
 
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BaseFormComponent_vftable[];
-extern unsigned char ActorValueInfo_vftable[];
-extern unsigned char ActorValueInfo_vftable_2[];
-extern unsigned char ActorValueInfo_vftable_3[];
+extern unsigned char ActorValueInfo_vftable_TESForm[];
+extern unsigned char ActorValueInfo_vftable_TESFullName[];
+extern unsigned char ActorValueInfo_vftable_TESDescription[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void TESForm_dtor(void*);
 void* MemoryManager_Deallocate(void*, void*, int);
@@ -1602,9 +1602,9 @@ void* BSFixedStringCS_dtor(void*);
 // src: PC_PDB_2019 0x14069f4b0
 ActorValueInfo::~ActorValueInfo()
 {
-    this->m0 = ActorValueInfo_vftable;
-    this->m20 = ActorValueInfo_vftable_2;
-    this->m30 = ActorValueInfo_vftable_3;
+    this->m0 = ActorValueInfo_vftable_TESForm;
+    this->m20 = ActorValueInfo_vftable_TESFullName;
+    this->m30 = ActorValueInfo_vftable_TESDescription;
     BSFixedStringCS_dtor(&this->m160);
     Object2* sub = (Object2*)&this->mf0;
     if (sub->m18 != 0)
@@ -1865,12 +1865,12 @@ struct TESFile
     uint32_t chunkSize;          // +0x2b8
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct ContextSave
 {
-    explicit ContextSave(uint32_t context) : old(etMemContextS_2) { etMemContextS_2 = context; }
-    void Restore() { etMemContextS_2 = old; }
+    explicit ContextSave(uint32_t context) : old(etMemContextS) { etMemContextS = context; }
+    void Restore() { etMemContextS = old; }
     uint32_t old;
 };
 
@@ -1938,10 +1938,10 @@ void    TESForm_LoadForm(ActorValueInfo* form, TESFile* file);
 void    TESForm_SetInitialized(ActorValueInfo* form, uint32_t value);
 int32_t TESFile_GetTESChunk(TESFile* file);
 bool    TESFile_NextChunk(TESFile* file);
-bool    TESFile_GetChunkData_void_u_int(TESFile* file, void* buffer, uint32_t size);
+bool    TESFile_GetChunkData_uint(TESFile* file, void* buffer, uint32_t size);
 void    TESDescription_LoadDescriptionData(AVDescription* description, TESFile* file);
 void    TESForm_LoadVMData(ActorValueInfo* form, TESFile* file);
-void    MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(ScrapBuffer* buffer, uint32_t size, uint32_t align);
+void    MemoryManager_AutoScrapBuffer_ctor_uint64(ScrapBuffer* buffer, uint32_t size, uint32_t align);
 void    MemoryManager_AutoScrapBuffer_dtor(ScrapBuffer* buffer);
 void    BGSLocalizedString_LoadChunk(void* list, TESFile* file);
 void    TESFullName_LoadFullNameChunk(AVFullName* fullName, TESFile* file);
@@ -1949,8 +1949,8 @@ void    TESTexture_LoadTextureChunk(TESTexture* texture, TESFile* file);
 void    BGSMod_Template_Items_Load(void* objectTemplate, TESFile* file);
 void    TESForm_LoadSoundTagComponent(ActorValueInfo* form, TESFile* file);
 int     FormatTextBuffer(char* buffer, uint64_t size, const char* format, ...);
-extern "C" const char string_470[];
-extern "C" const char string_50[];
+extern "C" const char str_AV[];
+extern "C" const char str_s[];
 
 bool ActorValueInfo::Load(TESFile* file)
 {
@@ -1968,12 +1968,12 @@ bool ActorValueInfo::Load(TESFile* file)
             case '1MAN':
                 {
                     uint32_t value = 0;
-                    TESFile_GetChunkData_void_u_int(file, &value, 4);
+                    TESFile_GetChunkData_uint(file, &value, 4);
                     unk170 = value;
                 }
                 break;
             case '0MAN':
-                TESFile_GetChunkData_void_u_int(file, &defaultValue, 4);
+                TESFile_GetChunkData_uint(file, &defaultValue, 4);
                 if (file->version < 0x51) {
                     uint32_t f = flags;
                     if ((bool)((f >> 10) & 1))
@@ -1990,7 +1990,7 @@ bool ActorValueInfo::Load(TESFile* file)
             case 'LFVA':
                 {
                     uint32_t value = 0;
-                    TESFile_GetChunkData_void_u_int(file, &value, 4);
+                    TESFile_GetChunkData_uint(file, &value, 4);
                     if (!(bool)((flags >> 31) & 1))
                         flags = value;
                 }
@@ -1999,9 +1999,9 @@ bool ActorValueInfo::Load(TESFile* file)
                 {
                     ContextSave context(0x62);
                     ScrapBuffer buffer;
-                    MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(&buffer, file->chunkSize, 8);
+                    MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, file->chunkSize, 8);
                     char* text = buffer.data;
-                    TESFile_GetChunkData_void_u_int(file, text, file->chunkSize);
+                    TESFile_GetChunkData_uint(file, text, file->chunkSize);
                     SetFormEditorID(text);
                     MemoryManager_AutoScrapBuffer_dtor(&buffer);
                     context.Restore();
@@ -2040,9 +2040,9 @@ bool ActorValueInfo::Load(TESFile* file)
             break;
         chunk = TESFile_GetTESChunk(file);
     }
-    if (file->version < 0x4f && !_strnicmp(GetFormEditorID(), string_470, 2)) {
+    if (file->version < 0x4f && !_strnicmp(GetFormEditorID(), str_AV, 2)) {
         char text[0x104];
-        FormatTextBuffer(text, 0x104, string_50, GetFormEditorID() + 2);
+        FormatTextBuffer(text, 0x104, str_s, GetFormEditorID() + 2);
         SetFormEditorID(text);
     }
     return true;
@@ -2070,10 +2070,10 @@ void Owner::ActorValueInfo_CallModifiedCallback(void* a, float b, float c, void*
 }   // namespace ns_ActorValueInfo_CallModifiedCallback
 
 // @f4 0x14069ff90
-namespace ns_lambda_c07e0742_helper_func_cdecl {
-extern "C" void std_function_operator_assign_function_void_Actor_ActorValueInfo_float_float_Actor(void* self, void* result);
+namespace ns_ActorValue_lambda_c07e0742_helper_func_cdecl {
+extern "C" void std_function_operator_assign_Actor(void* self, void* result);
 extern "C" void Actor_ConditionModifiedCallback();
-extern "C" char std_Func_impl_vftable_39;
+extern "C" char std_Func_impl_vftable_Actor;
 
 struct Cls {
     uint8_t unk00[0x48];
@@ -2081,7 +2081,7 @@ struct Cls {
     uint32_t unk170;
 };
 
-extern "C" int lambda_c07e0742_helper_func_cdecl(Cls* self)
+extern "C" int ActorValue_lambda_c07e0742_helper_func_cdecl(Cls* self)
 {
     if (self != nullptr && self->unk170 == 5) {
         struct {
@@ -2090,10 +2090,10 @@ extern "C" int lambda_c07e0742_helper_func_cdecl(Cls* self)
             void* pad;
             void* bound;
         } obj;
-        obj.vtable = &std_Func_impl_vftable_39;
+        obj.vtable = &std_Func_impl_vftable_Actor;
         obj.fn = Actor_ConditionModifiedCallback;
         obj.bound = &obj;
-        std_function_operator_assign_function_void_Actor_ActorValueInfo_float_float_Actor(self->unk00 + 0x48, &obj);
+        std_function_operator_assign_Actor(self->unk00 + 0x48, &obj);
         if (obj.bound != nullptr) {
             void** vtbl = *reinterpret_cast<void***>(obj.bound);
             char dl = (obj.bound != &obj);
@@ -2102,100 +2102,100 @@ extern "C" int lambda_c07e0742_helper_func_cdecl(Cls* self)
     }
     return 1;
 }
-}   // namespace ns_lambda_c07e0742_helper_func_cdecl
+}   // namespace ns_ActorValue_lambda_c07e0742_helper_func_cdecl
 
 // @f4 0x1406a0010
-namespace ns_lambda_a71f1a11_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_17;
+namespace ns_ActorValue_lambda_a71f1a11_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 void TESDataHandler_AddFormToDataHandler(void*);
 
-int lambda_a71f1a11_operator_call()
+int ActorValue_lambda_a71f1a11_operator_call()
 {
-    TESDataHandler_AddFormToDataHandler(BSTSingletonSDMBase_pinstanceS_17);
+    TESDataHandler_AddFormToDataHandler(BSTSingletonSDMBase_pinstanceS_TESDataHandler);
     return 1;
 }
-}   // namespace ns_lambda_a71f1a11_operator_call
+}   // namespace ns_ActorValue_lambda_a71f1a11_operator_call
 
 // @f4 0x1406a0030
-namespace ns_lambda_a71f1a11_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_17;
+namespace ns_ActorValue_lambda_a71f1a11_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 void TESDataHandler_AddFormToDataHandler(void*, void*);
 
-int lambda_a71f1a11_helper_func_cdecl(void* apArg1)
+int ActorValue_lambda_a71f1a11_helper_func_cdecl(void* apArg1)
 {
-    TESDataHandler_AddFormToDataHandler(BSTSingletonSDMBase_pinstanceS_17, apArg1);
+    TESDataHandler_AddFormToDataHandler(BSTSingletonSDMBase_pinstanceS_TESDataHandler, apArg1);
     return 1;
 }
-}   // namespace ns_lambda_a71f1a11_helper_func_cdecl
+}   // namespace ns_ActorValue_lambda_a71f1a11_helper_func_cdecl
 
 // @f4 0x1406a0080
-namespace ns_lambda_fca0a2ee_operator_call {
+namespace ns_ActorValue_lambda_fca0a2ee_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_fca0a2ee_operator_call(uint32_t* key, uint64_t* value) {
+bool ActorValue_lambda_fca0a2ee_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(&BSTSingletonSDMBase_pinstanceS_2->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_fca0a2ee_operator_call
+}   // namespace ns_ActorValue_lambda_fca0a2ee_operator_call
 
 // @f4 0x1406a0100
-namespace ns_lambda_edf36e9d_operator_call {
+namespace ns_ActorValue_lambda_edf36e9d_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_edf36e9d_operator_call(uint32_t* key, uint64_t* value) {
+bool ActorValue_lambda_edf36e9d_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_edf36e9d_operator_call
+}   // namespace ns_ActorValue_lambda_edf36e9d_operator_call
 
 // @f4 0x1406a0190
-namespace ns_lambda_864dc756_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_ActorValue_lambda_864dc756_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_864dc756_operator_call(void*, void* entry)
+bool ActorValue_lambda_864dc756_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_864dc756_operator_call
+}   // namespace ns_ActorValue_lambda_864dc756_operator_call
 
 // @f4 0x1406a01b0
-namespace ns_lambda_864dc756_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_ActorValue_lambda_864dc756_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_864dc756_helper_func_cdecl(void* const& item)
+bool ActorValue_lambda_864dc756_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_864dc756_helper_func_cdecl
+}   // namespace ns_ActorValue_lambda_864dc756_helper_func_cdecl
 
 // @f4 0x1406a0200
-namespace ns_lambda_161c2771_operator_call {
+namespace ns_ActorValue_lambda_161c2771_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -2215,24 +2215,24 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool lambda_161c2771_operator_call(void* unused, Record** recordSlot) {
+bool ActorValue_lambda_161c2771_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_161c2771_operator_call
+}   // namespace ns_ActorValue_lambda_161c2771_operator_call
 
 // @f4 0x1406a0250
-namespace ns_lambda_161c2771_helper_func_cdecl {
+namespace ns_ActorValue_lambda_161c2771_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -2240,38 +2240,38 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_161c2771_helper_func_cdecl(ManagedObject* const& object)
+bool ActorValue_lambda_161c2771_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_161c2771_helper_func_cdecl
+}   // namespace ns_ActorValue_lambda_161c2771_helper_func_cdecl
 
 // @f4 0x1406a0420
-namespace ns_std_Func_impl_ctor_ActorValue {
-extern const void* const std_Func_impl_vftable_38[];
+namespace ns_std_Func_impl_ctor_Callable_fun_float_ActorValueOwner_ActorValue {
+extern const void* const std_Func_impl_vftable_ActorValueOwner[];
 
 // src: REASONED sets the dispatch table identified by RTTI and initializes the supplied value.
 uintptr_t* InitializeActorValueInfoCallableFromValueAt0(uintptr_t* fields, const uintptr_t* source) {
-    fields[0] = reinterpret_cast<uintptr_t>(std_Func_impl_vftable_38);
+    fields[0] = reinterpret_cast<uintptr_t>(std_Func_impl_vftable_ActorValueOwner);
     fields[1] = source[0];
     return fields;
 }
-}   // namespace ns_std_Func_impl_ctor_ActorValue
+}   // namespace ns_std_Func_impl_ctor_Callable_fun_float_ActorValueOwner_ActorValue
 
 // @f4 0x1406a0440
-namespace ns_std_Func_impl_ctor_ActorValue_2 {
+namespace ns_std_Func_impl_ctor_Callable_fun_Actor_ActorValueInfo_ActorValue {
 struct Object
 {
 	void** pVtable;
@@ -2283,15 +2283,15 @@ struct Source
 	unsigned __int64 u0;
 };
 
-extern void* std_Func_impl_vftable_39[];
+extern void* std_Func_impl_vftable_Actor[];
 
-Object* std_Func_impl_ctor_ActorValue(Object* apThis, Source* apOther)
+Object* std_Func_impl_ctor_Callable_fun_Actor_ActorValueInfo_ActorValue(Object* apThis, Source* apOther)
 {
-	apThis->pVtable = std_Func_impl_vftable_39;
+	apThis->pVtable = std_Func_impl_vftable_Actor;
 	apThis->u8 = apOther->u0;
 	return apThis;
 }
-}   // namespace ns_std_Func_impl_ctor_ActorValue_2
+}   // namespace ns_std_Func_impl_ctor_Callable_fun_Actor_ActorValueInfo_ActorValue
 
 // @f4 0x1406a0460
 namespace ns_std_Callable_base_float_cdecl_ActorValueOwner_ActorValueInfo_0_ctor {
@@ -2311,16 +2311,16 @@ Object& Object::std_Callable_base_float_cdecl_ActorValueOwner_ActorValueInfo_0_c
 }   // namespace ns_std_Callable_base_float_cdecl_ActorValueOwner_ActorValueInfo_0_ctor
 
 // @f4 0x1406a0470
-namespace ns_std_Func_impl_ctor_ActorValue_3 {
-extern const void* const std_Func_impl_vftable_38[];
+namespace ns_std_Func_impl_ctor_Callable_fun_float_ActorValueOwner_ActorValue_2 {
+extern const void* const std_Func_impl_vftable_ActorValueOwner[];
 
 // src: REASONED sets the dispatch table identified by RTTI and initializes the supplied value.
 uintptr_t* InitializeActorValueInfoCallableFromValueAt0(uintptr_t* fields, const uintptr_t* source) {
-    fields[0] = reinterpret_cast<uintptr_t>(std_Func_impl_vftable_38);
+    fields[0] = reinterpret_cast<uintptr_t>(std_Func_impl_vftable_ActorValueOwner);
     fields[1] = source[0];
     return fields;
 }
-}   // namespace ns_std_Func_impl_ctor_ActorValue_3
+}   // namespace ns_std_Func_impl_ctor_Callable_fun_float_ActorValueOwner_ActorValue_2
 
 // @f4 0x1406a0490
 namespace ns_std_Callable_base_ctor {
@@ -2340,7 +2340,7 @@ Object& Object::std_Callable_base_ctor(const Object& other)
 }   // namespace ns_std_Callable_base_ctor
 
 // @f4 0x1406a04a0
-namespace ns_std_Func_impl_ctor_ActorValue_4 {
+namespace ns_std_Func_impl_ctor_Callable_fun_Actor_ActorValueInfo_ActorValue_2 {
 struct Object
 {
 	void** pVtable;
@@ -2352,21 +2352,21 @@ struct Source
 	unsigned __int64 u0;
 };
 
-extern void* std_Func_impl_vftable_39[];
+extern void* std_Func_impl_vftable_Actor[];
 
-Object* std_Func_impl_ctor_ActorValue_2(Object* apThis, Source* apOther)
+Object* std_Func_impl_ctor_Callable_fun_Actor_ActorValueInfo_ActorValue_2(Object* apThis, Source* apOther)
 {
-	apThis->pVtable = std_Func_impl_vftable_39;
+	apThis->pVtable = std_Func_impl_vftable_Actor;
 	apThis->u8 = apOther->u0;
 	return apThis;
 }
-}   // namespace ns_std_Func_impl_ctor_ActorValue_4
+}   // namespace ns_std_Func_impl_ctor_Callable_fun_Actor_ActorValueInfo_ActorValue_2
 
 // @f4 0x1406a04c0
-namespace ns_std_Func_impl_ctor_ActorValue_5 {
+namespace ns_std_Func_impl_ctor_Callable_fun_float_ActorValueOwner_ActorValue_3 {
 // Forward declarations
 
-extern const void * const std_Func_impl_vftable_38;
+extern const void * const std_Func_impl_vftable_ActorValueOwner;
 
 struct Callable_Object // src: PDB 1.10.155
 {
@@ -2379,16 +2379,16 @@ struct Func_Impl_Base // src: PDB 1.10.155
     void *_Callee;
 };
 
-Func_Impl_Base * std_Func_impl_ctor_ActorValue_3(Func_Impl_Base *pThis, const Callable_Object *_Val) // src: PDB 1.10.155
+Func_Impl_Base * std_Func_impl_ctor_ActorValueOwner(Func_Impl_Base *pThis, const Callable_Object *_Val) // src: PDB 1.10.155
 {
-    pThis->__vftable = &std_Func_impl_vftable_38;
+    pThis->__vftable = &std_Func_impl_vftable_ActorValueOwner;
     pThis->_Callee = _Val->_Object;
     return pThis;
 }
-}   // namespace ns_std_Func_impl_ctor_ActorValue_5
+}   // namespace ns_std_Func_impl_ctor_Callable_fun_float_ActorValueOwner_ActorValue_3
 
 // @f4 0x1406a04e0
-namespace ns_std_Func_impl_ctor_ActorValue_6 {
+namespace ns_std_Func_impl_ctor_Callable_fun_Actor_ActorValueInfo_ActorValue_3 {
 struct Object
 {
 	void** pVtable;
@@ -2400,27 +2400,27 @@ struct Source
 	unsigned __int64 u0;
 };
 
-extern void* std_Func_impl_vftable_39[];
+extern void* std_Func_impl_vftable_Actor[];
 
-Object* std_Func_impl_ctor_ActorValue_4(Object* apThis, Source* apOther)
+Object* std_Func_impl_ctor_Callable_fun_Actor_ActorValueInfo_ActorValue_3(Object* apThis, Source* apOther)
 {
-	apThis->pVtable = std_Func_impl_vftable_39;
+	apThis->pVtable = std_Func_impl_vftable_Actor;
 	apThis->u8 = apOther->u0;
 	return apThis;
 }
-}   // namespace ns_std_Func_impl_ctor_ActorValue_6
+}   // namespace ns_std_Func_impl_ctor_Callable_fun_Actor_ActorValueInfo_ActorValue_3
 
 // @f4 0x1406a0500
-namespace ns_std_allocator_ctor_ActorValue {
+namespace ns_std_allocator_ctor_ActorValueOwner {
 // Returns the object itself.
-void* std_allocator_ctor_ActorValue(void* self) { return self; }
-}   // namespace ns_std_allocator_ctor_ActorValue
+void* std_allocator_ctor_ActorValueOwner(void* self) { return self; }
+}   // namespace ns_std_allocator_ctor_ActorValueOwner
 
 // @f4 0x1406a0510
-namespace ns_std_allocator_ctor_ActorValue_2 {
+namespace ns_std_allocator_ctor_Actor {
 // Returns the object itself.
-void* std_allocator_ctor_ActorValue_2(void* self) { return self; }
-}   // namespace ns_std_allocator_ctor_ActorValue_2
+void* std_allocator_ctor_Actor(void* self) { return self; }
+}   // namespace ns_std_allocator_ctor_Actor
 
 // @f4 0x1406a0520
 namespace ns_AddUnique_ActorValueInfo_BSTArrayHeapAllocator {
@@ -2458,13 +2458,13 @@ uint32_t AddUnique_ActorValueInfo_BSTArrayHeapAllocator(ElementArray* array, Ele
 }   // namespace ns_AddUnique_ActorValueInfo_BSTArrayHeapAllocator
 
 // @f4 0x1406a0600
-namespace ns_Find_ActorValue {
+namespace ns_Find_ActorValueInfo {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-int32_t Find_ActorValue(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_ActorValueInfo(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -2473,7 +2473,7 @@ int32_t Find_ActorValue(BSTPointerArray* array, void* const* key, uint32_t start
     }
     return index;
 }
-}   // namespace ns_Find_ActorValue
+}   // namespace ns_Find_ActorValueInfo
 
 // @f4 0x1406a0650
 namespace ns_Find_ActorValueInfo_BSTArrayHeapAllocator_ActorValueInfo {
@@ -2502,7 +2502,7 @@ class ItemProcessor;
 
 extern "C" void TESDataHandler_AddFormToDataHandler(ItemProcessor* processor, Item* item);
 
-extern ItemProcessor* BSTSingletonSDMBase_pinstanceS_17;
+extern ItemProcessor* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 class ItemList
 {
@@ -2520,7 +2520,7 @@ uint32_t ItemList::BSTArray_ActorValueInfo_BSTArrayHeapAllocator_ForEach_lambda_
     Item** end = count == 0 ? 0 : items + count;
     for (; begin != end; ++begin)
     {
-        TESDataHandler_AddFormToDataHandler(BSTSingletonSDMBase_pinstanceS_17, *begin);
+        TESDataHandler_AddFormToDataHandler(BSTSingletonSDMBase_pinstanceS_TESDataHandler, *begin);
     }
     return 1;
 }
@@ -2654,7 +2654,7 @@ public:
     BSTArray<ActorValueInfo*> kActorValueInfos;
 };
 
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;    // TESDataHandler::pinstanceS
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;    // TESDataHandler::pinstanceS
 
 // src: PC_PDB_2019 (BSTSingletonImplicit<T>::QInstance)
 template <class T>
@@ -2736,7 +2736,7 @@ void ActorValue_ForEachActorValue_lambda_65c0172d(const lambda_65c0172ddb18be5e5
     else
     {
         const ActorValueTypeVisitor<lambda_65c0172ddb18be5e55824d96c346c9b4> kVisitor = { arFunctor, aeType };
-        const BSTArray<ActorValueInfo*>& kList = BSTSingletonSDMBase_pinstanceS_17->kActorValueInfos;
+        const BSTArray<ActorValueInfo*>& kList = BSTSingletonSDMBase_pinstanceS_TESDataHandler->kActorValueInfos;
         for (BSTArray<ActorValueInfo*>::const_iterator it = kList.begin(), itEnd = kList.end(); it != itEnd; ++it)
         {
             if (kVisitor(*it) == BSContainer::Stop)
@@ -2823,7 +2823,7 @@ public:
     BSTArray<ActorValueInfo*> kActorValueInfos;
 };
 
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;    // TESDataHandler::pinstanceS
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;    // TESDataHandler::pinstanceS
 
 // src: PC_PDB_2019 (BSTSingletonImplicit<T>::QInstance)
 template <class T>
@@ -2904,7 +2904,7 @@ void ActorValue_ForEachActorValue_lambda_d6fbed78(const lambda_d6fbed786a58c8691
     else
     {
         const ActorValueTypeVisitor<lambda_d6fbed786a58c8691e84ae8a74d831b7> kVisitor = { arFunctor, aeType };
-        const BSTArray<ActorValueInfo*>& kList = BSTSingletonSDMBase_pinstanceS_17->kActorValueInfos;
+        const BSTArray<ActorValueInfo*>& kList = BSTSingletonSDMBase_pinstanceS_TESDataHandler->kActorValueInfos;
         for (BSTArray<ActorValueInfo*>::const_iterator it = kList.begin(), itEnd = kList.end(); it != itEnd; ++it)
         {
             if (kVisitor(*it) == BSContainer::Stop)
@@ -2915,8 +2915,8 @@ void ActorValue_ForEachActorValue_lambda_d6fbed78(const lambda_d6fbed786a58c8691
 }   // namespace ns_ActorValue_ForEachActorValue_lambda_d6fbed78
 
 // @f4 0x1406a0c00
-namespace ns_std_Allocate_ActorValue {
-// std_Allocate_ActorValue: allocates room for a_count 24-byte items from the engine heap; throws bad_alloc when the size
+namespace ns_std_Allocate_ActorValueOwner {
+// std_Allocate_ActorValueOwner: allocates room for a_count 24-byte items from the engine heap; throws bad_alloc when the size
 // overflows or the heap has no room, returns null for a count of zero.
 // src: reasoned (the shape of an STL allocator's allocate over the engine heap)
 
@@ -2939,7 +2939,7 @@ inline void* HeapAllocate(size_t a_size)
     return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
 }
 
-Item* std_Allocate_ActorValue(size_t a_count)
+Item* std_Allocate_ActorValueOwner(size_t a_count)
 {
     void* block = 0;
     if (a_count == 0) {
@@ -2949,10 +2949,10 @@ Item* std_Allocate_ActorValue(size_t a_count)
     }
     return static_cast<Item*>(block);
 }
-}   // namespace ns_std_Allocate_ActorValue
+}   // namespace ns_std_Allocate_ActorValueOwner
 
 // @f4 0x1406a0c70
-namespace ns_std_Allocate_ActorValue_2 {
+namespace ns_std_Allocate_Actor {
 namespace std {
     __declspec(dllimport) __declspec(noreturn) void _Xbad_alloc(void);
 }
@@ -2965,7 +2965,7 @@ void* MemoryManager_Allocate(void* cbuffer, size_t size, unsigned int align, boo
 
 // Allocates the heap block that backs a std::function wrapper around an
 // actor-value member function pointer (three pointers per element).
-void* std_Allocate_ActorValue_2(size_t count)
+void* std_Allocate_Actor(size_t count)
 {
     void* result = nullptr;
     if (count != 0)
@@ -2984,7 +2984,7 @@ bad_alloc:
     }
     return result;
 }
-}   // namespace ns_std_Allocate_ActorValue_2
+}   // namespace ns_std_Allocate_Actor
 
 // @f4 0x1406a0cf0
 namespace ns_std_Callable_fun_ApplyX {
@@ -3147,7 +3147,7 @@ void ConcreteObjectFormFactory_ActorValueInfo_98_119_4_dtor(ConcreteFormFactoryA
 }   // namespace ns_ConcreteObjectFormFactory_ActorValueInfo_98_119_4_dtor
 
 // @f4 0x1406a1190
-namespace ns_std_Func_class_dtor_ActorValue {
+namespace ns_std_Func_class_dtor_ActorValueOwner {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
     virtual void open();     // 0x00
@@ -3168,7 +3168,7 @@ struct OwnerBlock239D {
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_ActorValue(OwnerBlock239D* self)
+void std_Func_class_dtor_ActorValueOwner(OwnerBlock239D* self)
 {
     OwnedBlock239D* block = self->owned;
 
@@ -3177,10 +3177,10 @@ void std_Func_class_dtor_ActorValue(OwnerBlock239D* self)
         self->owned = NULL;
     }
 }
-}   // namespace ns_std_Func_class_dtor_ActorValue
+}   // namespace ns_std_Func_class_dtor_ActorValueOwner
 
 // @f4 0x1406a11c0
-namespace ns_std_Func_class_dtor_ActorValue_2 {
+namespace ns_std_Func_class_dtor_Actor {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
     virtual void open();     // 0x00
@@ -3201,7 +3201,7 @@ struct OwnerBlock239D {
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_ActorValue_2(OwnerBlock239D* self)
+void std_Func_class_dtor_Actor(OwnerBlock239D* self)
 {
     OwnedBlock239D* block = self->owned;
 
@@ -3210,7 +3210,7 @@ void std_Func_class_dtor_ActorValue_2(OwnerBlock239D* self)
         self->owned = NULL;
     }
 }
-}   // namespace ns_std_Func_class_dtor_ActorValue_2
+}   // namespace ns_std_Func_class_dtor_Actor
 
 // @f4 0x1406a1210
 namespace ns_std_function_float_cdecl_ActorValueOwner_ActorValueInfo_dtor {
@@ -3331,7 +3331,7 @@ Function* Function::std_function_float_cdecl_ActorValueOwner_ActorValueInfo_oper
 }   // namespace ns_std_function_float_cdecl_ActorValueOwner_ActorValueInfo_operator_assign
 
 // @f4 0x1406a1320
-namespace ns_std_function_operator_assign_function_void_Actor_ActorValueInfo_float_float_Actor {
+namespace ns_std_function_operator_assign_Actor {
 // The stored target of a callback, kept inline or on the heap.
 struct CallbackImpl
 {
@@ -3350,11 +3350,11 @@ struct Callback
 
     bool IsLocal() const { return static_cast<void*>(impl) == static_cast<const void*>(space); }
 
-    Callback& std_function_operator_assign_function_void_Actor_ActorValueInfo_float_float_Actor(const Callback& other);
+    Callback& std_function_operator_assign_Actor(const Callback& other);
 };
 
 // Copy assignment: drops the current target, then copies the other's.
-Callback& Callback::std_function_operator_assign_function_void_Actor_ActorValueInfo_float_float_Actor(const Callback& other)
+Callback& Callback::std_function_operator_assign_Actor(const Callback& other)
 {
     if (this != &other) {
         if (impl != 0) {
@@ -3370,10 +3370,10 @@ Callback& Callback::std_function_operator_assign_function_void_Actor_ActorValueI
     }
     return *this;
 }
-}   // namespace ns_std_function_operator_assign_function_void_Actor_ActorValueInfo_float_float_Actor
+}   // namespace ns_std_function_operator_assign_Actor
 
 // @f4 0x1406a13d0
-namespace ns_std_Func_class_operator_call_ActorValueOwner_ActorValueInfo {
+namespace ns_std_Func_class_operator_call_ActorValueOwner {
 // The callable's vtable: slot 2 takes the argument block.  src: reasoned name
 struct CallableVtbl {
     void* m_pad00[2];
@@ -3397,7 +3397,7 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_function_call();
 }
 
 // Invokes the stored callable with the argument.  src: reasoned name
-void std_Func_class_operator_call_ActorValueOwner_ActorValueInfo(Functor* self, void* pArgument)
+void std_Func_class_operator_call_ActorValueOwner(Functor* self, void* pArgument)
 {
     Callable* pCallable = self->m_pCallable;
     if (pCallable == NULL)
@@ -3405,10 +3405,10 @@ void std_Func_class_operator_call_ActorValueOwner_ActorValueInfo(Functor* self, 
 
     pCallable->m_pVtable->slot2(pCallable, &pArgument);
 }
-}   // namespace ns_std_Func_class_operator_call_ActorValueOwner_ActorValueInfo
+}   // namespace ns_std_Func_class_operator_call_ActorValueOwner
 
 // @f4 0x1406a1400
-namespace ns_std_Func_class_operator_call_Actor_ActorValueInfo_float_float_Actor {
+namespace ns_std_Func_class_operator_call_Actor {
 namespace std {
     __declspec(dllimport) __declspec(noreturn) void _Xbad_function_call();
 }
@@ -3428,14 +3428,14 @@ struct Wrapper
     Target* target;
 };
 
-void std_Func_class_operator_call_Actor_ActorValueInfo_float_float_Actor(Wrapper* wrapper, uint64_t arg2, void* arg3, float arg4, uint64_t arg5, uint64_t arg6)
+void std_Func_class_operator_call_Actor(Wrapper* wrapper, uint64_t arg2, void* arg3, float arg4, uint64_t arg5, uint64_t arg6)
 {
     Target* target = wrapper->target;
     if (!target)
         std::_Xbad_function_call();
     target->unk10(&arg2, arg3, &arg4, &arg5, &arg6);
 }
-}   // namespace ns_std_Func_class_operator_call_Actor_ActorValueInfo_float_float_Actor
+}   // namespace ns_std_Func_class_operator_call_Actor
 
 // @f4 0x1406a1460
 namespace ns_ConcreteFormFactory_ActorValueInfo_98_scalar_deleting_dtor {
@@ -3488,11 +3488,11 @@ void* DeleteConcreteObjectFormFactoryOfActorValueInfo(void* object, uint32_t fla
 }   // namespace ns_ConcreteObjectFormFactory_ActorValueInfo_98_119_4_scalar_deleting_dtor
 
 // @f4 0x1406a1540
-namespace ns_std_Func_base_scalar_deleting_dtor_ActorValue {
+namespace ns_std_Func_base_scalar_deleting_dtor_ActorValueOwner {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
-extern char std_Func_base_vftable_12;
+extern char std_Func_base_vftable_ActorValueOwner;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
@@ -3502,9 +3502,9 @@ struct PolymorphicObject {
 };
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
-void* std_Func_base_scalar_deleting_dtor_ActorValue(PolymorphicObject* object, uint32_t flags)
+void* std_Func_base_scalar_deleting_dtor_ActorValueOwner(PolymorphicObject* object, uint32_t flags)
 {
-    object->vtable = &std_Func_base_vftable_12;
+    object->vtable = &std_Func_base_vftable_ActorValueOwner;
 
     if ((flags & 1) != 0)
     {
@@ -3518,14 +3518,14 @@ void* std_Func_base_scalar_deleting_dtor_ActorValue(PolymorphicObject* object, u
 
     return object;
 }
-}   // namespace ns_std_Func_base_scalar_deleting_dtor_ActorValue
+}   // namespace ns_std_Func_base_scalar_deleting_dtor_ActorValueOwner
 
 // @f4 0x1406a1590
-namespace ns_std_Func_base_scalar_deleting_dtor_ActorValue_2 {
+namespace ns_std_Func_base_scalar_deleting_dtor_Actor {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
-extern char std_Func_base_vftable_11;
+extern char std_Func_base_vftable_Actor;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
@@ -3535,9 +3535,9 @@ struct PolymorphicObject {
 };
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
-void* std_Func_base_scalar_deleting_dtor_ActorValue_2(PolymorphicObject* object, uint32_t flags)
+void* std_Func_base_scalar_deleting_dtor_Actor(PolymorphicObject* object, uint32_t flags)
 {
-    object->vtable = &std_Func_base_vftable_11;
+    object->vtable = &std_Func_base_vftable_Actor;
 
     if ((flags & 1) != 0)
     {
@@ -3551,14 +3551,14 @@ void* std_Func_base_scalar_deleting_dtor_ActorValue_2(PolymorphicObject* object,
 
     return object;
 }
-}   // namespace ns_std_Func_base_scalar_deleting_dtor_ActorValue_2
+}   // namespace ns_std_Func_base_scalar_deleting_dtor_Actor
 
 // @f4 0x1406a15e0
-namespace ns_std_Func_impl_scalar_deleting_dtor_ActorValue {
+namespace ns_std_Func_impl_scalar_deleting_dtor_ActorValueOwner {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
-extern char std_Func_base_vftable_12;
+extern char std_Func_base_vftable_ActorValueOwner;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
@@ -3568,9 +3568,9 @@ struct PolymorphicObject {
 };
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
-void* std_Func_impl_scalar_deleting_dtor_ActorValue(PolymorphicObject* object, uint32_t flags)
+void* std_Func_impl_scalar_deleting_dtor_ActorValueOwner(PolymorphicObject* object, uint32_t flags)
 {
-    object->vtable = &std_Func_base_vftable_12;
+    object->vtable = &std_Func_base_vftable_ActorValueOwner;
 
     if ((flags & 1) != 0)
     {
@@ -3584,14 +3584,14 @@ void* std_Func_impl_scalar_deleting_dtor_ActorValue(PolymorphicObject* object, u
 
     return object;
 }
-}   // namespace ns_std_Func_impl_scalar_deleting_dtor_ActorValue
+}   // namespace ns_std_Func_impl_scalar_deleting_dtor_ActorValueOwner
 
 // @f4 0x1406a1630
-namespace ns_std_Func_impl_scalar_deleting_dtor_ActorValue_2 {
+namespace ns_std_Func_impl_scalar_deleting_dtor_Actor {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
-extern char std_Func_base_vftable_11;
+extern char std_Func_base_vftable_Actor;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
@@ -3601,9 +3601,9 @@ struct PolymorphicObject {
 };
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
-void* std_Func_impl_scalar_deleting_dtor_ActorValue_2(PolymorphicObject* object, uint32_t flags)
+void* std_Func_impl_scalar_deleting_dtor_Actor(PolymorphicObject* object, uint32_t flags)
 {
-    object->vtable = &std_Func_base_vftable_11;
+    object->vtable = &std_Func_base_vftable_Actor;
 
     if ((flags & 1) != 0)
     {
@@ -3617,7 +3617,7 @@ void* std_Func_impl_scalar_deleting_dtor_ActorValue_2(PolymorphicObject* object,
 
     return object;
 }
-}   // namespace ns_std_Func_impl_scalar_deleting_dtor_ActorValue_2
+}   // namespace ns_std_Func_impl_scalar_deleting_dtor_Actor
 
 // @f4 0x1406a1680
 namespace ns_ActorValueInfo_scalar_deleting_dtor {
@@ -3714,7 +3714,7 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-ActorValueInfo* ActorValueInfo_ctor_void(void* storage);
+ActorValueInfo* ActorValueInfo_ctor(void* storage);
 
 ActorValueInfo* ConcreteFormFactory_ActorValueInfo_98_Create()
 {
@@ -3722,13 +3722,13 @@ ActorValueInfo* ConcreteFormFactory_ActorValueInfo_98_Create()
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x190, 0, false);
-    return storage ? ActorValueInfo_ctor_void(storage) : 0;
+    return storage ? ActorValueInfo_ctor(storage) : 0;
 }
 }   // namespace ns_ConcreteFormFactory_ActorValueInfo_98_Create
 
 // @f4 0x1406a1810
 namespace ns_ActorValueInfo_GetFormEditorID {
-extern const char string_2[]; // ""
+extern const char str_empty[]; // ""
 
 // Reasoned: the name at 0x68, or "" when there is none.
 struct ActorValueInfo_GetFormEditorID_Object
@@ -3741,7 +3741,7 @@ struct ActorValueInfo_GetFormEditorID_Object
 
 const char* ActorValueInfo_GetFormEditorID_Object::ActorValueInfo_GetFormEditorID() const
 {
-    return (uintptr_t)name >= 1 ? name : string_2;
+    return (uintptr_t)name >= 1 ? name : str_empty;
 }
 }   // namespace ns_ActorValueInfo_GetFormEditorID
 
@@ -3992,7 +3992,7 @@ void Flags::ActorValueInfo_SetFlag(uint32_t mask, bool on)
 
 // @f4 0x1406a18f0
 namespace ns_ActorValueInfo_SetModifiedCallback {
-extern "C" void std_function_operator_assign_function_void_Actor_ActorValueInfo_float_float_Actor(void* self);
+extern "C" void std_function_operator_assign_Actor(void* self);
 
 struct Cls {
     uint8_t unk00[0x18];
@@ -4001,7 +4001,7 @@ struct Cls {
 
 extern "C" void ActorValueInfo_SetModifiedCallback(Cls* self, Cls* other)
 {
-    std_function_operator_assign_function_void_Actor_ActorValueInfo_float_float_Actor(reinterpret_cast<uint8_t*>(self) + 0x48);
+    std_function_operator_assign_Actor(reinterpret_cast<uint8_t*>(self) + 0x48);
     void* p = other->ptr18;
     if (p != nullptr) {
         void** vt = *reinterpret_cast<void***>(p);
@@ -4020,14 +4020,14 @@ extern "C" void ActorValueInfo_SetModifiedCallback(Cls* self, Cls* other)
 }   // namespace ns_ActorValueInfo_SetModifiedCallback
 
 // @f4 0x1406a1950
-namespace ns_std_Func_impl_Copy_ActorValue {
+namespace ns_std_Func_impl_Copy_ActorValueOwner {
 // Stand-in for the block this routine fills in: a vtable pointer and one payload word.
 struct CopyableBlock {
     void* vtable;
     void* payload;
 };
 
-extern char std_Func_impl_vftable_38;
+extern char std_Func_impl_vftable_ActorValueOwner;
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
@@ -4039,7 +4039,7 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 }
 
 // Copies the payload of the source into a block; allocates the block when none is supplied.
-CopyableBlock* std_Func_impl_Copy_ActorValue(CopyableBlock* source, CopyableBlock* where) {
+CopyableBlock* std_Func_impl_Copy_ActorValueOwner(CopyableBlock* source, CopyableBlock* where) {
     if (where == nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -4049,21 +4049,21 @@ CopyableBlock* std_Func_impl_Copy_ActorValue(CopyableBlock* source, CopyableBloc
             std::_Xbad_alloc();
         }
     }
-    where->vtable = &std_Func_impl_vftable_38;
+    where->vtable = &std_Func_impl_vftable_ActorValueOwner;
     where->payload = source->payload;
     return where;
 }
-}   // namespace ns_std_Func_impl_Copy_ActorValue
+}   // namespace ns_std_Func_impl_Copy_ActorValueOwner
 
 // @f4 0x1406a19c0
-namespace ns_std_Func_impl_Copy_ActorValue_2 {
+namespace ns_std_Func_impl_Copy_Actor {
 // Stand-in for the block this routine fills in: a vtable pointer and one payload word.
 struct CopyableBlock {
     void* vtable;
     void* payload;
 };
 
-extern char std_Func_impl_vftable_39;
+extern char std_Func_impl_vftable_Actor;
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
@@ -4075,7 +4075,7 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 }
 
 // Copies the payload of the source into a block; allocates the block when none is supplied.
-CopyableBlock* std_Func_impl_Copy_ActorValue_2(CopyableBlock* source, CopyableBlock* where) {
+CopyableBlock* std_Func_impl_Copy_Actor(CopyableBlock* source, CopyableBlock* where) {
     if (where == nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -4085,14 +4085,14 @@ CopyableBlock* std_Func_impl_Copy_ActorValue_2(CopyableBlock* source, CopyableBl
             std::_Xbad_alloc();
         }
     }
-    where->vtable = &std_Func_impl_vftable_39;
+    where->vtable = &std_Func_impl_vftable_Actor;
     where->payload = source->payload;
     return where;
 }
-}   // namespace ns_std_Func_impl_Copy_ActorValue_2
+}   // namespace ns_std_Func_impl_Copy_Actor
 
 // @f4 0x1406a1a30
-namespace ns_std_Func_impl_Delete_this_ActorValue {
+namespace ns_std_Func_impl_Delete_this_ActorValueOwner {
 // src: RTTI. std::_Func_impl<std::_Callable_fun<float (*)(const ActorValueOwner*, const ActorValueInfo&)>, std::allocator<std::function<float (const ActorValueOwner*, const ActorValueInfo&)>>, ...>,
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block
 // through the MemoryManager).
@@ -4133,10 +4133,10 @@ void ActorValueFunctionFuncImpl::_Delete_this(bool deallocate)
     if (deallocate)
         al.deallocate(this, 1);
 }
-}   // namespace ns_std_Func_impl_Delete_this_ActorValue
+}   // namespace ns_std_Func_impl_Delete_this_ActorValueOwner
 
 // @f4 0x1406a1a90
-namespace ns_std_Func_impl_Delete_this_ActorValue_2 {
+namespace ns_std_Func_impl_Delete_this_Actor {
 extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
 extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
 
@@ -4166,30 +4166,30 @@ void ActorValueCallbackImpl::_Delete_this(bool deallocate)
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
     }
 }
-}   // namespace ns_std_Func_impl_Delete_this_ActorValue_2
+}   // namespace ns_std_Func_impl_Delete_this_Actor
 
 // @f4 0x1406a1af0
-namespace ns_std_Func_impl_Do_call_ActorValueOwner_ActorValueInfo {
+namespace ns_std_Func_impl_Do_call_ActorValueOwner {
 // Reasoned: a stored callback (function pointer at 0x08).
-struct std_Func_impl_Do_call_ActorValueOwner_ActorValueInfo_Callback
+struct std_Func_impl_Do_call_ActorValueOwner_Callback
 {
     void* unk00;
     void* (*function)(void* object, void* argument); // 0x08
 
-    void* std_Func_impl_Do_call_ActorValueOwner_ActorValueInfo(void* const* object, void* argument) const;
+    void* std_Func_impl_Do_call_ActorValueOwner(void* const* object, void* argument) const;
 };
 
-void* std_Func_impl_Do_call_ActorValueOwner_ActorValueInfo_Callback::std_Func_impl_Do_call_ActorValueOwner_ActorValueInfo(void* const* object, void* argument) const
+void* std_Func_impl_Do_call_ActorValueOwner_Callback::std_Func_impl_Do_call_ActorValueOwner(void* const* object, void* argument) const
 {
     return function(*object, argument);
 }
-}   // namespace ns_std_Func_impl_Do_call_ActorValueOwner_ActorValueInfo
+}   // namespace ns_std_Func_impl_Do_call_ActorValueOwner
 
 // @f4 0x1406a1b00
-namespace ns_std_Func_impl_Do_call_Actor_ActorValueInfo_float_float_Actor {
+namespace ns_std_Func_impl_Do_call_Actor {
 typedef uint64_t (*HelperCallback_36)(uint64_t, uint64_t, float, float, uint64_t);
 
-void std_Func_impl_Do_call_Actor_ActorValueInfo_float_float_Actor(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5, uint64_t arg6)
+void std_Func_impl_Do_call_Actor(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5, uint64_t arg6)
 {
     const float value111 = *reinterpret_cast<const float*>(arg4);
     const uint64_t value191 = *reinterpret_cast<const uint64_t*>(arg6);
@@ -4198,75 +4198,75 @@ void std_Func_impl_Do_call_Actor_ActorValueInfo_float_float_Actor(uint64_t arg1,
     const uint64_t value451 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
     reinterpret_cast<HelperCallback_36>(value451)(value301, arg3, value111, value411, value191);
 }
-}   // namespace ns_std_Func_impl_Do_call_Actor_ActorValueInfo_float_float_Actor
+}   // namespace ns_std_Func_impl_Do_call_Actor
 
 // @f4 0x1406a1b80
-namespace ns_std_Func_impl_Get_ActorValue {
+namespace ns_std_Func_impl_Get_ActorValueOwner {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* std_Func_impl_Get_ActorValue(UnkObject* self) {
+void* std_Func_impl_Get_ActorValueOwner(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_std_Func_impl_Get_ActorValue
+}   // namespace ns_std_Func_impl_Get_ActorValueOwner
 
 // @f4 0x1406a1b90
-namespace ns_std_Func_impl_Get_ActorValue_2 {
+namespace ns_std_Func_impl_Get_Actor {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* std_Func_impl_Get_ActorValue_2(UnkObject* self) {
+void* std_Func_impl_Get_Actor(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_std_Func_impl_Get_ActorValue_2
+}   // namespace ns_std_Func_impl_Get_Actor
 
 // @f4 0x1406a1ba0
-namespace ns_std_Func_class_Local_ActorValue {
+namespace ns_std_Func_class_Local_ActorValueOwner {
 class NiPointer {
 public:
-    bool std_Func_class_Local_ActorValue();
+    bool std_Func_class_Local_ActorValueOwner();
 
     void* vtable;
     uint8_t pad8[0x10];
     void* pointer;
 };
 
-bool NiPointer::std_Func_class_Local_ActorValue()
+bool NiPointer::std_Func_class_Local_ActorValueOwner()
 {
     return pointer == this;
 }
-}   // namespace ns_std_Func_class_Local_ActorValue
+}   // namespace ns_std_Func_class_Local_ActorValueOwner
 
 // @f4 0x1406a1bb0
-namespace ns_std_Func_class_Local_ActorValue_2 {
+namespace ns_std_Func_class_Local_Actor {
 class NiPointer {
 public:
-    bool std_Func_class_Local_ActorValue_2();
+    bool std_Func_class_Local_Actor();
 
     void* vtable;
     uint8_t pad8[0x10];
     void* pointer;
 };
 
-bool NiPointer::std_Func_class_Local_ActorValue_2()
+bool NiPointer::std_Func_class_Local_Actor()
 {
     return pointer == this;
 }
-}   // namespace ns_std_Func_class_Local_ActorValue_2
+}   // namespace ns_std_Func_class_Local_Actor
 
 // @f4 0x1406a1bc0
-namespace ns_std_Func_impl_Move_ActorValue {
+namespace ns_std_Func_impl_Move_ActorValueOwner {
 // Stand-in for the block this routine fills in: a vtable pointer and one payload word.
 struct CopyableBlock {
     void* vtable;
     void* payload;
 };
 
-extern char std_Func_impl_vftable_38;
+extern char std_Func_impl_vftable_ActorValueOwner;
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
@@ -4278,7 +4278,7 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 }
 
 // Copies the payload of the source into a block; allocates the block when none is supplied.
-CopyableBlock* std_Func_impl_Move_ActorValue(CopyableBlock* source, CopyableBlock* where) {
+CopyableBlock* std_Func_impl_Move_ActorValueOwner(CopyableBlock* source, CopyableBlock* where) {
     if (where == nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -4288,21 +4288,21 @@ CopyableBlock* std_Func_impl_Move_ActorValue(CopyableBlock* source, CopyableBloc
             std::_Xbad_alloc();
         }
     }
-    where->vtable = &std_Func_impl_vftable_38;
+    where->vtable = &std_Func_impl_vftable_ActorValueOwner;
     where->payload = source->payload;
     return where;
 }
-}   // namespace ns_std_Func_impl_Move_ActorValue
+}   // namespace ns_std_Func_impl_Move_ActorValueOwner
 
 // @f4 0x1406a1c30
-namespace ns_std_Func_impl_Move_ActorValue_2 {
+namespace ns_std_Func_impl_Move_Actor {
 // Stand-in for the block this routine fills in: a vtable pointer and one payload word.
 struct CopyableBlock {
     void* vtable;
     void* payload;
 };
 
-extern char std_Func_impl_vftable_39;
+extern char std_Func_impl_vftable_Actor;
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
@@ -4314,7 +4314,7 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 }
 
 // Copies the payload of the source into a block; allocates the block when none is supplied.
-CopyableBlock* std_Func_impl_Move_ActorValue_2(CopyableBlock* source, CopyableBlock* where) {
+CopyableBlock* std_Func_impl_Move_Actor(CopyableBlock* source, CopyableBlock* where) {
     if (where == nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -4324,14 +4324,14 @@ CopyableBlock* std_Func_impl_Move_ActorValue_2(CopyableBlock* source, CopyableBl
             std::_Xbad_alloc();
         }
     }
-    where->vtable = &std_Func_impl_vftable_39;
+    where->vtable = &std_Func_impl_vftable_Actor;
     where->payload = source->payload;
     return where;
 }
-}   // namespace ns_std_Func_impl_Move_ActorValue_2
+}   // namespace ns_std_Func_impl_Move_Actor
 
 // @f4 0x1406a1ca0
-namespace ns_std_Func_class_Reset_ActorValue {
+namespace ns_std_Func_class_Reset_ActorValueOwner {
 struct Node
 {
     virtual Node* unknown000(Node* other) = 0;
@@ -4339,7 +4339,7 @@ struct Node
     Node* unknown018;
 };
 
-void std_Func_class_Reset_ActorValue(Node* object, Node* source)
+void std_Func_class_Reset_ActorValueOwner(Node* object, Node* source)
 {
     Node* owner = source->unknown018;
     if (owner == NULL)
@@ -4352,10 +4352,10 @@ void std_Func_class_Reset_ActorValue(Node* object, Node* source)
     else
         object->unknown018 = owner->unknown000(NULL);
 }
-}   // namespace ns_std_Func_class_Reset_ActorValue
+}   // namespace ns_std_Func_class_Reset_ActorValueOwner
 
 // @f4 0x1406a1d00
-namespace ns_std_Func_class_Reset_ActorValue_2 {
+namespace ns_std_Func_class_Reset_Actor {
 struct Node
 {
     virtual Node* unknown000(Node* other) = 0;
@@ -4363,7 +4363,7 @@ struct Node
     Node* unknown018;
 };
 
-void std_Func_class_Reset_ActorValue_2(Node* object, Node* source)
+void std_Func_class_Reset_Actor(Node* object, Node* source)
 {
     Node* owner = source->unknown018;
     if (owner == NULL)
@@ -4376,32 +4376,32 @@ void std_Func_class_Reset_ActorValue_2(Node* object, Node* source)
     else
         object->unknown018 = owner->unknown000(NULL);
 }
-}   // namespace ns_std_Func_class_Reset_ActorValue_2
+}   // namespace ns_std_Func_class_Reset_Actor
 
 // @f4 0x1406a1d80
-namespace ns_std_Func_impl_Target_type_ActorValue {
+namespace ns_std_Func_impl_Target_type_ActorValueOwner {
 extern void* float_cdecl_ActorValueOwner_const_ptr64_ActorValueInfo_const_ptr64_RTTI_Type_Descriptor;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x143734890.
-void* std_Func_impl_Target_type_ActorValue()
+void* std_Func_impl_Target_type_ActorValueOwner()
 {
     return &float_cdecl_ActorValueOwner_const_ptr64_ActorValueInfo_const_ptr64_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_ActorValue
+}   // namespace ns_std_Func_impl_Target_type_ActorValueOwner
 
 // @f4 0x1406a1d90
-namespace ns_std_Func_impl_Target_type_ActorValue_2 {
+namespace ns_std_Func_impl_Target_type_Actor {
 extern void* void_cdecl_Actor_ptr64_ActorValueInfo_const_ptr64_float_float_Actor_ptr64_RTTI_Type_Descriptor;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x1437348d8.
-void* std_Func_impl_Target_type_ActorValue_2()
+void* std_Func_impl_Target_type_Actor()
 {
     return &void_cdecl_Actor_ptr64_ActorValueInfo_const_ptr64_float_float_Actor_ptr64_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_ActorValue_2
+}   // namespace ns_std_Func_impl_Target_type_Actor
 
 // @f4 0x1406a1da0
-namespace ns_std_Func_class_Tidy_ActorValue {
+namespace ns_std_Func_class_Tidy_ActorValueOwner {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
     virtual void open();     // 0x00
@@ -4422,7 +4422,7 @@ struct OwnerBlock239D {
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_ActorValue(OwnerBlock239D* self)
+void std_Func_class_Tidy_ActorValueOwner(OwnerBlock239D* self)
 {
     OwnedBlock239D* block = self->owned;
 
@@ -4431,10 +4431,10 @@ void std_Func_class_Tidy_ActorValue(OwnerBlock239D* self)
         self->owned = NULL;
     }
 }
-}   // namespace ns_std_Func_class_Tidy_ActorValue
+}   // namespace ns_std_Func_class_Tidy_ActorValueOwner
 
 // @f4 0x1406a1dd0
-namespace ns_std_Func_class_Tidy_ActorValue_2 {
+namespace ns_std_Func_class_Tidy_Actor {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
     virtual void open();     // 0x00
@@ -4455,7 +4455,7 @@ struct OwnerBlock239D {
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_ActorValue_2(OwnerBlock239D* self)
+void std_Func_class_Tidy_Actor(OwnerBlock239D* self)
 {
     OwnedBlock239D* block = self->owned;
 
@@ -4464,10 +4464,10 @@ void std_Func_class_Tidy_ActorValue_2(OwnerBlock239D* self)
         self->owned = NULL;
     }
 }
-}   // namespace ns_std_Func_class_Tidy_ActorValue_2
+}   // namespace ns_std_Func_class_Tidy_Actor
 
 // @f4 0x1406a1e00
-namespace ns_std_allocator_allocate_ActorValue {
+namespace ns_std_allocator_allocate_ActorValueOwner {
 struct MemoryManager;
 struct ListNode
 {
@@ -4493,7 +4493,7 @@ inline ListNode* AllocateNodes(size_t count)
         MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * sizeof(ListNode), 0, false));
 }
 
-ListNode* std_allocator_allocate_ActorValue(ListAllocator*, size_t count)
+ListNode* std_allocator_allocate_Callable_fun(ListAllocator*, size_t count)
 {
     ListNode* nodes = 0;
     if (count)
@@ -4505,10 +4505,10 @@ ListNode* std_allocator_allocate_ActorValue(ListAllocator*, size_t count)
     }
     return nodes;
 }
-}   // namespace ns_std_allocator_allocate_ActorValue
+}   // namespace ns_std_allocator_allocate_ActorValueOwner
 
 // @f4 0x1406a1e70
-namespace ns_std_allocator_allocate_ActorValue_2 {
+namespace ns_std_allocator_allocate_Actor {
 class MemoryManager;
 class GameAllocator;
 
@@ -4536,10 +4536,10 @@ void* Allocate24ByteElements(GameAllocator*, size_t count)
     }
     return memory;
 }
-}   // namespace ns_std_allocator_allocate_ActorValue_2
+}   // namespace ns_std_allocator_allocate_Actor
 
 // @f4 0x1406a1ee0
-namespace ns_std_allocator_deallocate_ActorValue {
+namespace ns_std_allocator_deallocate_ActorValueOwner {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -4548,17 +4548,17 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_ActorValue(void*, void* block)
+void std_allocator_deallocate_ActorValueOwner(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_std_allocator_deallocate_ActorValue
+}   // namespace ns_std_allocator_deallocate_ActorValueOwner
 
 // @f4 0x1406a1f20
-namespace ns_std_allocator_deallocate_ActorValue_2 {
+namespace ns_std_allocator_deallocate_Actor {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -4567,14 +4567,14 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_ActorValue_2(void*, void* block)
+void std_allocator_deallocate_Actor(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_std_allocator_deallocate_ActorValue_2
+}   // namespace ns_std_allocator_deallocate_Actor
 
 // @f4 0x142a55900
 namespace ns_init_DEG_15_ActorValue {
@@ -4602,11 +4602,11 @@ void init_DEG_1_ActorValue()
 // @f4 0x142a55940
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ActorValue {
 extern unsigned char EmptyIdentifierSC_ActorValue[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_ActorValue()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_ActorValue, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ActorValue, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ActorValue
 
@@ -4714,12 +4714,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

@@ -1,9 +1,13 @@
 // Functions of bsmain/BSShapeConstructor in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include <math.h>
 #include <new>
+#include "NiPoint3.h"
 
 // @f4 0x141d048a0
 namespace ns_BSOrientedBoxConstructor_CreateTriangleData {
@@ -584,6 +588,254 @@ bool BSCylinderConstructor::CreateTriangleData(
 }
 }   // namespace ns_BSCylinderConstructor_CreateTriangleData
 
+// @f4 0x141d062e0
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_BSCylinderConstructor_CreateWireData {
+#define NIPOINT3_SPECIAL_MEMBERS
+
+class NiColorA;
+
+extern const void *BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[], *BSTArrayBase_IAllocatorFunctor_vftable[];
+template <class T> class BSScrapArray : public BSScrapArrayAllocator {
+  BSTArrayBase elements;
+  struct Functor {
+    const void **vtable;
+    BSScrapArrayAllocator *allocator;
+  };
+
+public:
+  void reserve(unsigned count) {
+    Functor f = {BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, this};
+    elements.SetAllocSize(
+        reinterpret_cast<const BSTArrayBase::IAllocatorFunctor &>(f), capacity,
+        count, sizeof(T));
+  }
+  unsigned addUninitialized() {
+    Functor f = {BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, this};
+    unsigned index = elements.AddUninitialized(
+        reinterpret_cast<BSTArrayBase::IAllocatorFunctor &>(f), capacity,
+        sizeof(T));
+    f.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
+    return index;
+  }
+  void append(const T &value) {
+    unsigned index = addUninitialized();
+    if (index != ~0u)
+      new (static_cast<T *>(data) + index) T(value);
+  }
+};
+template <> void BSScrapArray<NiPoint3>::append(const NiPoint3 &value) {
+  unsigned index = addUninitialized();
+  if (index != ~0u)
+    new (static_cast<NiPoint3 *>(data) + index)
+        NiPoint3(value.x, value.y, value.z);
+}
+extern const float TWOPI_BSShapeConstructor;
+class BSCylinderConstructor {
+public:
+  virtual bool CreateWireData(BSScrapArray<NiPoint3> &,
+                              BSScrapArray<NiColorA> &,
+                              BSScrapArray<unsigned char> &);
+  float fTopRadius, fBottomRadius, fHeight;
+  unsigned uiSlices;
+  bool bTube;
+};
+// src: PC_PDB_2019 0x141d062e0
+bool BSCylinderConstructor::CreateWireData(
+    BSScrapArray<NiPoint3> &arVertexArray, BSScrapArray<NiColorA> &arColorArray,
+    BSScrapArray<unsigned char> &arBoolArray) {
+  float ringAngle = TWOPI_BSShapeConstructor / uiSlices;
+  unsigned spokes = uiSlices / 2;
+  float spokeAngle = TWOPI_BSShapeConstructor / spokes;
+  float height = fHeight;
+  float heightInSegments = height * (1.0f / 256.0f);
+  float rounded = float(int(heightInSegments));
+  if (rounded - heightInSegments < 0.0f)
+    rounded += 1.0f;
+  unsigned segments = static_cast<unsigned>(rounded);
+  float fraction = 1.0f / segments;
+  float rise = fraction * height;
+  arVertexArray.reserve(segments * (uiSlices + 1) + spokes * 2);
+  arBoolArray.reserve(segments * (uiSlices + 1) + spokes * 2);
+  for (unsigned ring = 0; ring <= segments; ++ring) {
+    float radius =
+        fBottomRadius + (fTopRadius - fBottomRadius) * ring * fraction;
+    float height = ring * rise - 0.5f * fHeight;
+    for (unsigned i = 0; i < uiSlices; ++i) {
+      float angle = i * ringAngle;
+      NiPoint3 vertex;
+      vertex.z = height;
+      vertex.y = radius * cosf(angle);
+      vertex.x = radius * sinf(angle);
+      arVertexArray.append(vertex);
+      arBoolArray.append(1);
+    }
+    arVertexArray.append(NiPoint3(0, radius, height));
+    arBoolArray.append(0);
+  }
+  for (unsigned i = 0; i < spokes; ++i) {
+    float angle = i * spokeAngle;
+    float s = sinf(angle), c = cosf(angle);
+    NiPoint3 bottom;
+    bottom.z = -0.5f * fHeight;
+    bottom.y = c * fBottomRadius;
+    bottom.x = s * fBottomRadius;
+    arVertexArray.append(bottom);
+    NiPoint3 top;
+    top.z = 0.5f * fHeight;
+    top.y = c * fTopRadius;
+    top.x = s * fTopRadius;
+    arVertexArray.append(top);
+    arBoolArray.append(1);
+    arBoolArray.append(0);
+  }
+  return true;
+}
+}   // namespace ns_BSCylinderConstructor_CreateWireData
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
+
+// @f4 0x141d06850
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_BSCapsuleConstructor_CreateTriangleData {
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+
+// src: PC_PDB_2019 0x141d06850 (function name, parameter names)
+// src: PDB 1.10.155 (class, member, method and parameter names, layouts, virtual slots)
+// Private stand-ins until include/ has these types.
+class NiColorA;
+
+// src: PDB 1.10.155 (constants the shared map does not name)
+extern const float TWOPI_BSShapeConstructor;
+
+// src: PDB 1.10.155 (bases, SetSize, operator[])
+template <class T, class StoragePolicy>
+class BSTArray : protected StoragePolicy, public BSTArrayBase
+{
+public:
+    bool SetSize(unsigned int auiSize);
+    T& operator[](unsigned int uiIndex) { return static_cast<T*>(StoragePolicy::QBuffer())[uiIndex]; }
+};
+
+// src: PDB 1.10.155 (base)
+template <class T>
+class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
+{
+};
+
+// src: PDB 1.10.155 (virtual slots 0 to 2)
+class BSShapeConstructor
+{
+public:
+    virtual ~BSShapeConstructor();
+    virtual bool CreateTriangleData(BSScrapArray<NiPoint3>& arVertexArray, BSScrapArray<NiColorA>& arColorArray,
+                                    BSScrapArray<unsigned short>& arIndicesArray) = 0;
+    virtual bool CreateWireData(BSScrapArray<NiPoint3>& arVertexArray, BSScrapArray<NiColorA>& arColorArray,
+                                BSScrapArray<unsigned char>& arBoolArray) = 0;
+};
+
+// src: PDB 1.10.155 (base, members, CreateTriangleData)
+class BSCapsuleConstructor : public BSShapeConstructor
+{
+public:
+    bool CreateTriangleData(BSScrapArray<NiPoint3>& arVertexArray, BSScrapArray<NiColorA>& arColorArray,
+                            BSScrapArray<unsigned short>& arIndicesArray);
+
+    float fRadius;
+    float fHeight;
+    unsigned int uiSlices;
+};
+
+// The capsule's triangles. Four rings of uiSlices points: the bottom cap's ring at 45 degrees, the two circles where
+// the side meets the caps, and the top cap's ring at 45 degrees; then the two poles. Each slice adds two triangles
+// between neighbouring rings and one triangle to each pole; the last slice closes the rings onto their first points.
+// The capsule has no colors.
+bool BSCapsuleConstructor::CreateTriangleData(BSScrapArray<NiPoint3>& arVertexArray, BSScrapArray<NiColorA>& arColorArray,
+                                              BSScrapArray<unsigned short>& arIndicesArray)
+{
+    unsigned int vertexCount = uiSlices * 4 + 2;
+    arVertexArray.SetSize(vertexCount);
+    arIndicesArray.SetSize(uiSlices * 24);
+
+    float halfHeight = fHeight * 0.5f;
+    NiPoint3 bottomPole(0.0f, 0.0f, -halfHeight);
+    NiPoint3 bottomRing(0.0f, 0.0f, (1.0f - sqrtf(0.5f)) * fRadius - halfHeight);
+    NiPoint3 bottomSide(0.0f, 0.0f, fRadius - halfHeight);
+    NiPoint3 topSide(0.0f, 0.0f, halfHeight - fRadius);
+    NiPoint3 topRing(0.0f, 0.0f, halfHeight - (1.0f - sqrtf(0.5f)) * fRadius);
+    NiPoint3 topPole(0.0f, 0.0f, halfHeight);
+    float angleStep = TWOPI_BSShapeConstructor / uiSlices;
+
+    // Q14: the ring heights spell out sqrtf(0.5f); the named value is taken just before the loop that uses it
+    float diagonal = sqrtf(0.5f);
+    float angle = 0.0f;
+    for (unsigned int i = 0; i < uiSlices; ++i)
+    {
+        float x = cosf(angle) * fRadius;
+        float y = sinf(angle) * fRadius;
+        angle += angleStep;
+
+        NiPoint3 circle(x, y, 0.0f);
+        arVertexArray[i] = bottomRing + circle * diagonal;
+        arVertexArray[uiSlices + i] = bottomSide + circle;
+        arVertexArray[uiSlices * 2 + i] = topSide + circle;
+        arVertexArray[uiSlices * 3 + i] = topRing + circle * diagonal;
+    }
+    arVertexArray[vertexCount - 2] = bottomPole;
+    arVertexArray[vertexCount - 1] = topPole;
+
+    unsigned short slices = (unsigned short)uiSlices;
+    unsigned int index = 0;
+    for (unsigned short i = 0; i < uiSlices - 1; ++i)
+    {
+        for (unsigned short ring = 0; ring < 3; ++ring)
+        {
+            unsigned short lower = ring * slices + i;
+            unsigned short upper = lower + slices;
+            arIndicesArray[index++] = lower;
+            arIndicesArray[index++] = lower + 1;
+            arIndicesArray[index++] = upper + 1;
+            arIndicesArray[index++] = lower;
+            arIndicesArray[index++] = upper + 1;
+            arIndicesArray[index++] = upper;
+        }
+        arIndicesArray[index++] = i + 1;
+        arIndicesArray[index++] = i;
+        arIndicesArray[index++] = vertexCount - 2;
+        arIndicesArray[index++] = slices * 3 + i;
+        arIndicesArray[index++] = slices * 3 + (i + 1);
+        arIndicesArray[index++] = vertexCount - 1;
+    }
+
+    for (unsigned short ring = 0; ring < 3; ++ring)
+    {
+        unsigned short start = ring * slices;
+        unsigned short last = start + slices - 1;
+        arIndicesArray[index++] = last;
+        arIndicesArray[index++] = start;
+        arIndicesArray[index++] = start + slices;
+        arIndicesArray[index++] = last;
+        arIndicesArray[index++] = start + slices;
+        arIndicesArray[index++] = last + slices;
+    }
+    arIndicesArray[index++] = 0;
+    arIndicesArray[index++] = slices - 1;
+    arIndicesArray[index++] = vertexCount - 2;
+    arIndicesArray[index++] = slices * 4 - 1;
+    arIndicesArray[index++] = slices * 3;
+    arIndicesArray[index++] = vertexCount - 1;
+
+    return true;
+}
+
+}   // namespace ns_BSCapsuleConstructor_CreateTriangleData
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
+
 // @f4 0x141d06d30
 namespace ns_BSCapsuleConstructor_CreateWireData {
 // src: PC_PDB_2019 0x141d06d30 (function name)
@@ -624,7 +876,7 @@ public:
 };
 
 // NiPoint3::ZERO and TWOPI (src: PDB 1.10.155), a static member and a constant the shared map does not name
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 extern const float TWOPI_BSShapeConstructor;
 
 // src: PDB 1.10.155 (members, QBuffer)
@@ -698,7 +950,7 @@ bool BSCapsuleConstructor::CreateWireData(BSScrapArray<NiPoint3>& arVertexArray,
         bool lineToNext = i < uiSlices;
         float angle = i * angleStep;
 
-        NiPoint3 circle = NiPoint3_ZERO_2;
+        NiPoint3 circle = NiPoint3_ZERO;
         circle.x = sinf(angle);
         circle.y = cosf(angle);
         circle *= fRadius;

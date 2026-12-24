@@ -143,9 +143,9 @@ struct TextureEntry : EntryBase {
 };
 
 extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(EntryBase *apEntry);
-extern TextureEntry *BSResource_REntryCache_AcquireIfAvail_BSTextureDB(void *self, const ID &arID);
+extern TextureEntry *BSResource_REntryCache_AcquireIfAvail_NiTexture(void *self, const ID &arID);
 // The queue accepts the base pointer at the start of each texture entry.
-extern void BSResource_EntryQueue_Push_ModelLoader_5(void *self, EntryBase *apEntry);
+extern void BSResource_EntryQueue_Push_NiTexture(void *self, EntryBase *apEntry);
 
 struct EntryQueue {
     size_t lock;
@@ -158,7 +158,7 @@ struct ReleaseQueueSet {
     void Push(EntryBase *apEntry, unsigned int auiStepDelay) {
         auiStepDelay += uiStep;
         auiStepDelay &= 63;
-        BSResource_EntryQueue_Push_ModelLoader_5(&Buckets[auiStepDelay], apEntry);
+        BSResource_EntryQueue_Push_NiTexture(&Buckets[auiStepDelay], apEntry);
     }
 };
 struct TextureEntryDB {
@@ -166,7 +166,7 @@ struct TextureEntryDB {
     char kCache[0x22700 - 0x180];
     ReleaseQueueSet ReleaseQueueData;
 };
-extern TextureEntryDB *BSTSingletonSDMBase_pinstanceS_23;
+extern TextureEntryDB *BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
 struct HandleType {
     TextureEntry *pEntry;
@@ -174,7 +174,7 @@ struct HandleType {
     ~HandleType() {
         if (pEntry) {
             TextureEntry *released = pEntry;
-            TextureEntryDB *db = BSTSingletonSDMBase_pinstanceS_23;
+            TextureEntryDB *db = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
             if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(released))
                 db->ReleaseQueueData.Push(released, 63);
         }
@@ -182,7 +182,7 @@ struct HandleType {
 };
 
 static __forceinline bool AcquireIfAvail(const ID &arID, HandleType &arHandle) {
-    TextureEntry *p = BSResource_REntryCache_AcquireIfAvail_BSTextureDB(BSTSingletonSDMBase_pinstanceS_23->kCache, arID);
+    TextureEntry *p = BSResource_REntryCache_AcquireIfAvail_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB->kCache, arID);
     bool b = p != 0;
     arHandle.pEntry = p ? p : arHandle.pEntry;
     return b;
@@ -206,13 +206,13 @@ struct TextureOwner : TexturePtr {
             m_pObject->DecRefCount();
     }
 };
-extern const char string_1915[]; // Texture prefix
-extern const char string_1949[]; // Environment map suffix
-extern __declspec(thread) unsigned etMemContextS_2;
+extern const char str_textures[]; // Texture prefix
+extern const char str_e_dd[]; // Environment map suffix
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContextScope {
     unsigned previous;
-    MemoryContextScope(unsigned context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = previous; }
+    MemoryContextScope(unsigned context) : previous(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = previous; }
 };
 
 namespace BSTextureDB {
@@ -256,7 +256,7 @@ ErrorCode Reload(const char *apNameText) {
         char buffer[260];
         const char *pName;
     } ctx;
-    ctx.pName = PrepareName(ctx.buffer, sizeof(ctx.buffer), apNameText, string_1915);
+    ctx.pName = PrepareName(ctx.buffer, sizeof(ctx.buffer), apNameText, str_textures);
     BSTextureStreamer::Desc desc;
     ID id(ctx.pName);
     HandleType handle(0);
@@ -271,7 +271,7 @@ ErrorCode Reload(const char *apNameText) {
             if (ctx.pName && proot->DoCreateStream(ctx.pName, spstream, location, false, 0) == NotExist)
                 result = NotExist;
             else {
-                bool environment = strstr(ctx.pName, string_1949) != 0;
+                bool environment = strstr(ctx.pName, str_e_dd) != 0;
                 bool srgb = texture->m_bIsSRGB;
                 BSFixedString streamName;
                 if (!*apNameText && spstream.pPtr->DoGetName(streamName))

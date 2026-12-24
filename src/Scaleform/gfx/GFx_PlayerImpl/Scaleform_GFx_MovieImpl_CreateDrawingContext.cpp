@@ -70,7 +70,7 @@ public:
 protected:
     DrawingContext(Render::ContextImpl::Context& context, ImageCreator* imgCreator);
 
-    friend struct MovieImpl_1420ff060;
+    friend struct LocalMovieImpl;
 };
 
 struct ListNode {
@@ -78,7 +78,7 @@ struct ListNode {
     DrawingContext* pNext; // +0x08
 };
 
-struct MovieImpl_1420ff060 {
+struct LocalMovieImpl {
     char pad00[0x10];
     StateBag Bag; // +0x10
     char pad18[0x28];
@@ -89,10 +89,10 @@ struct MovieImpl_1420ff060 {
     char pad2fb8[0x28];
     Render::ContextImpl::Context RenderContext; // +0x2fe0
 
-    DrawingContext* CreateDrawingContext_1420ff060();
+    DrawingContext* CreateDrawingContext();
 };
 
-DrawingContext* MovieImpl_1420ff060::CreateDrawingContext_1420ff060() {
+DrawingContext* LocalMovieImpl::CreateDrawingContext() {
     DrawingContext* p = new (pHeap) DrawingContext(RenderContext, Bag.GetImageCreator());
     p->pPrev = pTail;
     p->pNext = reinterpret_cast<DrawingContext*>(ListRoot);

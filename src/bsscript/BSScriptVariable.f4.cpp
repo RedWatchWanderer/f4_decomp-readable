@@ -1,8 +1,11 @@
 // Functions of bsscript/BSScriptVariable in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "BSFixedString.h"
+#include <string.h>
 #include <stdint.h>
 
 // @f4 0x1426ef070
@@ -15,7 +18,7 @@ public:
     const char* data;
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct SavedContext
 {
@@ -42,11 +45,11 @@ void ScriptVariable::BSScript_Variable_FromString(const BSFixedString& text)
 {
     if (type.BSScript_TypeInfo_GetRawType() == 2)
     {
-        SavedContext saved = { etMemContextS_2 };
-        etMemContextS_2 = 0x12;
+        SavedContext saved = { etMemContextS };
+        etMemContextS = 0x12;
         BSScript_Variable_Cleanup();
         new (&value) BSFixedString(text);
-        etMemContextS_2 = saved.value;
+        etMemContextS = saved.value;
     }
 }
 }   // namespace ns_BSScript_Variable_FromString
@@ -83,12 +86,12 @@ protected:
 
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 // src: PC_PDB_2019 0x1426ef370
@@ -652,10 +655,10 @@ bool Variable::WriteVariable(BSStorage& arStorage, const IVMSaveLoadInterface& a
 namespace ns_BSScript_Variable_ReadVariable {
 // src: PC_PDB_2019 0x1426efb50 BSScript::Variable::ReadVariable (BSScript/BSScriptVariable.cpp)
 
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 struct MemoryContextScope {
-    MemoryContextScope(int32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    void Restore() { etMemContextS_2 = saved; }
+    MemoryContextScope(int32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    void Restore() { etMemContextS = saved; }
     int32_t saved;
 };
 
@@ -1025,9 +1028,207 @@ bool Variable::ReadVariable(const BSStorage& aStorage, const IVMSaveLoadInterfac
 }
 }   // namespace ns_BSScript_Variable_ReadVariable
 
+// @f4 0x1426f03e0
+#pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
+namespace ns_BSScript_Variable_CastToString {
+// src: PC_PDB_2019 0x1426f03e0
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+
+int FormatTextBuffer(char* apBuffer, unsigned __int64 auiBufferSize, const char* apFormat, ...);
+
+namespace BSScript {
+class IComplexType;
+// src: PC_PDB_2019 (class name)
+class Object {
+public:
+    void CastToString(char* asBuffer, unsigned int auiBufferSize, bool abObjectHandleOnly) const;
+};
+
+// src: PC_PDB_2019 (class name)
+class Struct {
+public:
+    void CastToString(char* asBuffer, unsigned int auiBufferSize, bool abObjectHandleOnly) const;
+};
+
+// src: PC_PDB_2019 (class name)
+class Array {
+public:
+    void CastToString(char* asBuffer, unsigned int auiBufferSize, bool abObjectHandleOnly) const;
+};
+
+// src: PC_PDB_2019 (class name)
+class TypeInfo {
+public:
+    enum RawType {
+        kNone = 0,
+        kObject = 1,
+        kString = 2,
+        kInt = 3,
+        kFloat = 4,
+        kBool = 5,
+        kVar = 6,
+        kStruct = 7,
+        kArrayStart = 11,
+        kArrayEnd = 17,
+        kComplexStart = 18
+    };
+
+    TypeInfo() { uData.pComplexTypeInfo = 0; uData.eRawType = kNone; }
+
+    RawType GetRawType() const;
+
+    bool QIsArrayType() const
+    {
+        unsigned int uiType = static_cast<unsigned int>(uData.eRawType);
+        return (uiType >= kArrayStart && uiType <= kArrayEnd) || (uiType >= kComplexStart && (reinterpret_cast<unsigned __int64>(uData.pComplexTypeInfo) & 1) != 0);
+    }
+
+    union
+    {
+        RawType eRawType;
+        IComplexType* pComplexTypeInfo;
+    } uData;
+};
+
+class BSTSmartPointerIntrusiveRefCount;
+
+// src: PC_PDB_2019 (class name)
+template <class TObjectType, class TSmartPointerPolicy>
+class BSTSmartPointer {
+public:
+    TObjectType* GetPtr() const { return pPtr; }
+    TObjectType* operator->() const { return pPtr; }
+
+    TObjectType* pPtr;
+};
+
+class Variable;
+extern BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount> pInvalidObjValueC;   // the empty object pointer
+extern BSTSmartPointer<Struct, BSTSmartPointerIntrusiveRefCount> pInvalidStructValueC;   // the empty struct pointer
+extern BSTSmartPointer<Array, BSTSmartPointerIntrusiveRefCount> pInvalidArrayValueC;   // the empty array pointer
+extern Variable InvalidVarValueC;   // the none value
+
+// src: PC_PDB_2019 (class name)
+class Variable {
+public:
+    Variable() : VarType(), uiValue(0) {}
+    Variable(const Variable& arOther) : VarType(), uiValue(0) { Assign(arOther); }
+    ~Variable() { Cleanup(); }
+
+    const BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount>& AsObjectReference() const
+    {
+        return *(VarType.GetRawType() == TypeInfo::kObject ? reinterpret_cast<const BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount>*>(&uiValue) : &pInvalidObjValueC);
+    }
+    const BSTSmartPointer<Struct, BSTSmartPointerIntrusiveRefCount>& AsStructReference() const
+    {
+        return *(VarType.GetRawType() == TypeInfo::kStruct ? reinterpret_cast<const BSTSmartPointer<Struct, BSTSmartPointerIntrusiveRefCount>*>(&uiValue) : &pInvalidStructValueC);
+    }
+    const BSTSmartPointer<Array, BSTSmartPointerIntrusiveRefCount>& AsArrayReference() const
+    {
+        return *(VarType.QIsArrayType() ? reinterpret_cast<const BSTSmartPointer<Array, BSTSmartPointerIntrusiveRefCount>*>(&uiValue) : &pInvalidArrayValueC);
+    }
+    int AsInt() const { return VarType.GetRawType() == TypeInfo::kInt ? *reinterpret_cast<const int*>(&uiValue) : 0; }
+    float AsFloat() const;
+    bool AsBool() const;
+    const BSFixedString& AsStringReference() const;
+
+    void CastToString(char* asBuffer, unsigned int auiBufferSize, bool abQuoteStringType, bool abObjectHandleOnly) const;
+
+private:
+    void Assign(const Variable& arOther);
+    void Cleanup();
+
+public:
+    TypeInfo VarType;
+    unsigned __int64 uiValue;
+};
+
+// src: PC_PDB_2019 0x1426f03e0
+void Variable::CastToString(char* asBuffer, unsigned int auiBufferSize, bool abQuoteStringType, bool abObjectHandleOnly) const
+{
+    unsigned int uiLength = auiBufferSize - 1;   // the usable buffer length; recomputing it at each use measures 860 bytes
+    if (asBuffer) {
+        if (VarType.QIsArrayType()) {
+            const BSTSmartPointer<Array, BSTSmartPointerIntrusiveRefCount>& spArray = AsArrayReference();
+            if (spArray.GetPtr()) {
+                spArray->CastToString(asBuffer, auiBufferSize, abObjectHandleOnly);
+            } else {
+                strncpy_s(asBuffer, (rsize_t)uiLength + 1, "[]", uiLength);
+            }
+        } else {
+            switch (VarType.GetRawType()) {
+            case TypeInfo::kNone:
+                strncpy_s(asBuffer, (rsize_t)uiLength + 1, "None", uiLength);
+                break;
+            case TypeInfo::kObject: {
+                const BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount>& spObject = AsObjectReference();
+                if (spObject.GetPtr()) {
+                    spObject->CastToString(asBuffer, auiBufferSize, abObjectHandleOnly);
+                } else {
+                    strncpy_s(asBuffer, (rsize_t)uiLength + 1, "None", uiLength);
+                }
+                break;
+            }
+            case TypeInfo::kStruct: {
+                const BSTSmartPointer<Struct, BSTSmartPointerIntrusiveRefCount>& spStruct = AsStructReference();
+                if (spStruct.GetPtr()) {
+                    spStruct->CastToString(asBuffer, auiBufferSize, abObjectHandleOnly);
+                } else {
+                    strncpy_s(asBuffer, (rsize_t)uiLength + 1, "None", uiLength);
+                }
+                break;
+            }
+            case TypeInfo::kInt:
+                FormatTextBuffer(asBuffer, auiBufferSize, "%d", AsInt());
+                break;
+            case TypeInfo::kFloat:
+                FormatTextBuffer(asBuffer, auiBufferSize, "%f", AsFloat());
+                break;
+            case TypeInfo::kBool:
+                strncpy_s(asBuffer, (rsize_t)uiLength + 1, AsBool() ? "True" : "False", uiLength);
+                break;
+            case TypeInfo::kString:
+                if (abQuoteStringType) {
+                    if (auiBufferSize >= 3) {
+                        BSFixedString sstringValue(AsStringReference());
+                        if (sstringValue.QString()) {
+                            unsigned int uiMax = auiBufferSize - 3;   // the longest quoted content that fits; spelling it out at each use measures 848 bytes
+                            const char* asString = sstringValue.QString();   // Q14: the string pointer for the length test, kept for the bytes (the PDB lists no such local); 856 B with it (exact), 848 B without
+                            if (strlen(asString) > uiMax) {
+                                asBuffer[0] = '"';
+                                strncpy_s(asBuffer + 1, (rsize_t)uiMax + 1, sstringValue.QString(), uiMax);
+                                asBuffer[auiBufferSize - 2] = '"';
+                            } else {
+                                FormatTextBuffer(asBuffer, auiBufferSize, "\"%s\"", sstringValue.QString());
+                            }
+                        } else {
+                            strncpy_s(asBuffer, (rsize_t)uiLength + 1, "\"\"", uiLength);
+                        }
+                    }
+                } else {
+                    strncpy_s(asBuffer, (rsize_t)uiLength + 1, AsStringReference().QString(), uiLength);
+                }
+                break;
+            case TypeInfo::kVar: {
+                Variable varValue(VarType.GetRawType() == TypeInfo::kVar && uiValue ? *reinterpret_cast<const Variable*>(uiValue) : InvalidVarValueC);
+                varValue.CastToString(asBuffer, auiBufferSize, abQuoteStringType, abObjectHandleOnly);
+                break;
+            }
+            default:
+                strncpy_s(asBuffer, (rsize_t)uiLength + 1, "<unknown type>", uiLength);
+                break;
+            }
+        }
+        asBuffer[uiLength] = 0;
+    }
+}
+}
+}   // namespace ns_BSScript_Variable_CastToString
+#pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
+
 // @f4 0x1426f0960
 namespace ns_BSScript_Variable_Cleanup {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 class BSFixedString {
 public:
@@ -1035,14 +1236,14 @@ public:
     void* pData;
 };
 
-void* BSTSmartPointer_scalar_deleting_dtor_BGSGameScriptBroadcastEventMgr(void* apPointer, uint32_t auiFlags);
-void* BSTSmartPointer_scalar_deleting_dtor_BSScriptVariable(void* apPointer, uint32_t auiFlags);
-void* BSTSmartPointer_scalar_deleting_dtor_BSScriptVariable_2(void* apPointer, uint32_t auiFlags);
+void* BSTSmartPointer_scalar_deleting_dtor_Object(void* apPointer, uint32_t auiFlags);
+void* BSTSmartPointer_scalar_deleting_dtor_Array(void* apPointer, uint32_t auiFlags);
+void* BSTSmartPointer_scalar_deleting_dtor_Struct(void* apPointer, uint32_t auiFlags);
 
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 
@@ -1124,15 +1325,15 @@ void BSScript::Variable::Cleanup()
 {
     MemoryContextScope ctx(0x12);
     if (VarType.IsArray()) {
-        BSTSmartPointer_scalar_deleting_dtor_BSScriptVariable(&uiValue, 0);
+        BSTSmartPointer_scalar_deleting_dtor_Array(&uiValue, 0);
     } else {
         TypeInfo::RawType t = VarType.GetRawTypeInl();
         if (t == TypeInfo::kString) {
             reinterpret_cast<BSFixedString*>(&uiValue)->~BSFixedString();
         } else if (VarType.GetRawType() == TypeInfo::kObject) {
-        BSTSmartPointer_scalar_deleting_dtor_BGSGameScriptBroadcastEventMgr(&uiValue, 0);
+        BSTSmartPointer_scalar_deleting_dtor_Object(&uiValue, 0);
     } else if (VarType.GetRawType() == TypeInfo::kStruct) {
-        BSTSmartPointer_scalar_deleting_dtor_BSScriptVariable_2(&uiValue, 0);
+        BSTSmartPointer_scalar_deleting_dtor_Struct(&uiValue, 0);
     } else if (VarType.GetRawType() == TypeInfo::kVar) {
         delete reinterpret_cast<Variable*>(uiValue);
     }
@@ -1345,17 +1546,17 @@ void Variable::ClearIfRefTo(unsigned __int64 auiRef)
 namespace ns_BSScript_Variable_Assign {
 // src: PC_PDB_2019 0x1426f0fb0
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct AutoMemContext {
     uint32_t uiOldContext;
 
-    AutoMemContext(uint32_t uiNewContext) : uiOldContext(etMemContextS_2) {
-        etMemContextS_2 = uiNewContext;
+    AutoMemContext(uint32_t uiNewContext) : uiOldContext(etMemContextS) {
+        etMemContextS = uiNewContext;
     }
 
     ~AutoMemContext() {
-        etMemContextS_2 = uiOldContext;
+        etMemContextS = uiOldContext;
     }
 };
 
@@ -1592,7 +1793,7 @@ namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_4db643e3_GetErrorMs
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
 // BSScript_Internal_CachedErrorMessageImpl_lambda_4db643e3_GetErrorMsg: when the value's text is still the empty string (a static built on first use), replaces it with a
-// message formatted from the name of the value's owner; then hands the text to BSFixedString_operator_assign_BSFixedString with the destination. The
+// message formatted from the name of the value's owner; then hands the text to BSFixedString_operator_assign with the destination. The
 // value, its owner and the destination are private stand-ins in own words; BSFixedString's members and
 // FormatTextBuffer are bound by name, the format text is a placeholder global.
 
@@ -1608,7 +1809,7 @@ public:
     const void* data;
 };
 
-extern const char string_2[];   // an empty text
+extern const char str_empty[];   // an empty text
 
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;        // guard bit of the empty text
 extern BSFixedString BSFixedString_QEmptyString_empty;   // the empty text
@@ -1620,7 +1821,7 @@ static inline const BSFixedString& EmptyString()
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        new (&BSFixedString_QEmptyString_empty) BSFixedString(string_2);
+        new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     return BSFixedString_QEmptyString_empty;
@@ -1643,9 +1844,9 @@ struct ErrorValue
 class Destination;
 
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
-extern const char string_3175[];   // the message format
+extern const char str_Variable_struct_type_s_is_unknown_data_w[];   // the message format
 const char* BSFixedString_QString(Owner* owner);
-void BSFixedString_operator_assign_BSFixedString(Destination* destination, const BSFixedString* text);
+void BSFixedString_operator_assign(Destination* destination, const BSFixedString* text);
 
 void BSScript_Internal_CachedErrorMessageImpl_lambda_4db643e3_GetErrorMsg(ErrorValue* value, Destination* destination)
 {
@@ -1653,10 +1854,10 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_4db643e3_GetErrorMsg(ErrorV
     {
         char buffer[0x400];
         Owner* owner = value->link->owner;
-        FormatTextBuffer(buffer, sizeof(buffer), string_3175, BSFixedString_QString(owner));
+        FormatTextBuffer(buffer, sizeof(buffer), str_Variable_struct_type_s_is_unknown_data_w, BSFixedString_QString(owner));
         value->text = buffer;
     }
-    BSFixedString_operator_assign_BSFixedString(destination, &value->text);
+    BSFixedString_operator_assign(destination, &value->text);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_4db643e3_GetErrorMsg
 
@@ -1665,7 +1866,7 @@ namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_e0c11438_GetErrorMs
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
 // BSScript_Internal_CachedErrorMessageImpl_lambda_e0c11438_GetErrorMsg: when the value's text is still the empty string (a static built on first use), replaces it with a
-// message formatted from the name of the value's owner; then hands the text to BSFixedString_operator_assign_BSFixedString with the destination. The
+// message formatted from the name of the value's owner; then hands the text to BSFixedString_operator_assign with the destination. The
 // value, its owner and the destination are private stand-ins in own words; BSFixedString's members and
 // FormatTextBuffer are bound by name, the format text is a placeholder global.
 
@@ -1681,7 +1882,7 @@ public:
     const void* data;
 };
 
-extern const char string_2[];   // an empty text
+extern const char str_empty[];   // an empty text
 
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;        // guard bit of the empty text
 extern BSFixedString BSFixedString_QEmptyString_empty;   // the empty text
@@ -1693,7 +1894,7 @@ static inline const BSFixedString& EmptyString()
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        new (&BSFixedString_QEmptyString_empty) BSFixedString(string_2);
+        new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     return BSFixedString_QEmptyString_empty;
@@ -1716,9 +1917,9 @@ struct ErrorValue
 class Destination;
 
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
-extern const char string_3174[];   // the message format
+extern const char str_Variable_object_type_s_is_unknown_data_w[];   // the message format
 const char* BSFixedString_QString(Owner* owner);
-void BSFixedString_operator_assign_BSFixedString(Destination* destination, const BSFixedString* text);
+void BSFixedString_operator_assign(Destination* destination, const BSFixedString* text);
 
 void BSScript_Internal_CachedErrorMessageImpl_lambda_e0c11438_GetErrorMsg(ErrorValue* value, Destination* destination)
 {
@@ -1726,9 +1927,9 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_e0c11438_GetErrorMsg(ErrorV
     {
         char buffer[0x400];
         Owner* owner = value->link->owner;
-        FormatTextBuffer(buffer, sizeof(buffer), string_3174, BSFixedString_QString(owner));
+        FormatTextBuffer(buffer, sizeof(buffer), str_Variable_object_type_s_is_unknown_data_w, BSFixedString_QString(owner));
         value->text = buffer;
     }
-    BSFixedString_operator_assign_BSFixedString(destination, &value->text);
+    BSFixedString_operator_assign(destination, &value->text);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_e0c11438_GetErrorMsg

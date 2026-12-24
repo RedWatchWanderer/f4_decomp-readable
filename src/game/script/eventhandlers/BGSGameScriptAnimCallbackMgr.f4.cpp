@@ -1,4 +1,6 @@
 // Functions of game/script/eventhandlers/BGSGameScriptAnimCallbackMgr in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "Setting.h"
@@ -6,9 +8,11 @@
 #include "BSSpinLock.h"
 #include <functional>
 #include "MemoryManager.h"
+#include <new>
 #include "BSFixedString.h"
 #include "BSTEventSink.h"
-#include <new>
+#include "BSScrapArray.h"
+#include "TESForm.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSScript_IVirtualMachine.h"
 #include "BSTArray_inst.h"
@@ -151,7 +155,7 @@ private:
     VMPtr pVM;
 };
 
-extern GameVM* BSTSingletonSDMBase_pinstanceS_45;
+extern GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;
 
 namespace BSStorageDefs {
 enum ErrorCode { kSuccess = 0 };
@@ -218,7 +222,7 @@ private:
 // src: PC_PDB_2019 0x1412c8c60
 bool LatentAnimationCallback::Save(BSStorage& storage) const
 {
-    const GameVM::VMPtr vm = BSTSingletonSDMBase_pinstanceS_45->GetVM();
+    const GameVM::VMPtr vm = BSTSingletonSDMBase_pinstanceS_GameVM->GetVM();
     if (pVM.get() != vm.get()) {
         return false;
     }
@@ -248,9 +252,9 @@ bool LatentAnimationCallback::Save(BSStorage& storage) const
 
 // @f4 0x1412c8e20
 namespace ns_GameScript_Internal_AnimationEventCallback_Send {
-extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_45;
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_GameVM;
 extern unsigned char sOnAnimationEventC[];
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 class BSFixedString
 {
@@ -330,7 +334,7 @@ struct TagScope
     int saved;
 };
 
-extern "C" void BSCore_CreateThreadScrapFunction_GameScript_AnimationEventArguments(StdFunctionResult* result, AnimationEventArguments* args);
+extern "C" void BSCore_CreateThreadScrapFunction_AnimationEventArguments(StdFunctionResult* result, AnimationEventArguments* args);
 
 namespace GameScript { namespace Internal {
 
@@ -351,7 +355,7 @@ public:
 void AnimationEventCallback::Send() const  // src: PC_PDB_2019 0x1412c8e20
 {
     VmScope vm = { nullptr };
-    IVirtualMachine* ptr = ((GameVM*)BSTSingletonSDMBase_pinstanceS_45)->pPtr;
+    IVirtualMachine* ptr = ((GameVM*)BSTSingletonSDMBase_pinstanceS_GameVM)->pPtr;
     if (ptr != nullptr)
     {
         vm.ptr = ptr;
@@ -364,12 +368,12 @@ void AnimationEventCallback::Send() const  // src: PC_PDB_2019 0x1412c8e20
         TESObjectREFR* sender = ((TESObjectREFR* (__fastcall *)(TESForm*))form->vftable[0x198 / 8])(form);
         if (sender != nullptr)
         {
-            TagScope tag = { etMemContextS_2 };
-            etMemContextS_2 = 0x12;
+            TagScope tag = { etMemContextS };
+            etMemContextS = 0x12;
             {
                 AnimationEventArguments args(sender, sEventName, vm.ptr);
                 StdFunctionResult result;
-                BSCore_CreateThreadScrapFunction_GameScript_AnimationEventArguments(&result, &args);
+                BSCore_CreateThreadScrapFunction_AnimationEventArguments(&result, &args);
 
                 CallbackSmartPtr callback = { nullptr };
                 void** vt = vm.ptr->vftable;
@@ -387,7 +391,7 @@ void AnimationEventCallback::Send() const  // src: PC_PDB_2019 0x1412c8e20
                     result.impl = nullptr;
                 }
             }
-            etMemContextS_2 = tag.saved;
+            etMemContextS = tag.saved;
         }
     }
 
@@ -570,8 +574,8 @@ public:
     BSTSmartPointer<BSScript::IVirtualMachine> pImpl;   // +0xB0
 };
 
-extern GameVM* BSTSingletonSDMBase_pinstanceS_45;   // GameVM::pinstanceS
-extern BSFixedString sOnAnimationEventUnregisteredC_BGSGameScriptAnimCallbackMgr;   // sOnAnimationEventUnregisteredC
+extern GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;   // GameVM::pinstanceS
+extern BSFixedString sOnAnimationEventUnregisteredC;   // sOnAnimationEventUnregisteredC
 
 class TESForm
 {
@@ -611,11 +615,11 @@ class AutoMemContext
 {
 public:
     AutoMemContext(MEM_CONTEXT eContext, bool bUnknown, const char* pFile, int iLine)
-        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS_2))
+        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS))
     {
-        etMemContextS_2 = eContext;
+        etMemContextS = eContext;
     }
-    ~AutoMemContext() { etMemContextS_2 = eOldContext; }
+    ~AutoMemContext() { etMemContextS = eOldContext; }
 
     MEM_CONTEXT eOldContext;
 };
@@ -649,13 +653,13 @@ namespace GameScript
 }
 
 // BSCore::CreateThreadScrapFunction<bool(BSScrapArray<BSScript::Variable>&), GameScript::`anonymous namespace'::AnimationEventArguments>
-BSTThreadScrapFunction<bool(BSScrapArray<BSScript::Variable>&)> BSCore_CreateThreadScrapFunction_GameScript_AnimationEventArguments(
+BSTThreadScrapFunction<bool(BSScrapArray<BSScript::Variable>&)> BSCore_CreateThreadScrapFunction_AnimationEventArguments(
     const GameScript::AnimationEventArguments& arFunctor);
 
 // src: PC_PDB_2019 0x1412c8f90
 void GameScript::Internal::AnimationEventCallback::SendGraphDead() const
 {
-    BSTSmartPointer<BSScript::IVirtualMachine> spVM(BSTSingletonSDMBase_pinstanceS_45->pImpl);
+    BSTSmartPointer<BSScript::IVirtualMachine> spVM(BSTSingletonSDMBase_pinstanceS_GameVM->pImpl);
     TESForm* pForm = TESForm::GetFormByNumericID(uiSenderFormID);
     if (pForm)
     {
@@ -664,8 +668,8 @@ void GameScript::Internal::AnimationEventCallback::SendGraphDead() const
         {
             AutoMemContext kMemContext(static_cast<MEM_CONTEXT>(18), false, 0, 0);
             AnimationEventArguments kArgs = { pRef, sEventName, spVM.get() };
-            BSTThreadScrapFunction<bool(BSScrapArray<BSScript::Variable>&)> kFunctor = BSCore_CreateThreadScrapFunction_GameScript_AnimationEventArguments(kArgs);
-            spVM->DispatchMethodCall(pTargetObj, sOnAnimationEventUnregisteredC_BGSGameScriptAnimCallbackMgr, kFunctor, BSTSmartPointer<BSScript::IStackCallbackFunctor>());
+            BSTThreadScrapFunction<bool(BSScrapArray<BSScript::Variable>&)> kFunctor = BSCore_CreateThreadScrapFunction_AnimationEventArguments(kArgs);
+            spVM->DispatchMethodCall(pTargetObj, sOnAnimationEventUnregisteredC, kFunctor, BSTSmartPointer<BSScript::IStackCallbackFunctor>());
         }
     }
 }
@@ -818,8 +822,8 @@ private:
     VMPtr pVM;
 };
 
-extern GameVM* BSTSingletonSDMBase_pinstanceS_45;
-extern "C" const char string_1046[];
+extern GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;
+extern "C" const char str_Object_with_save_ID_0x_016I64X_is_missin[];
 int FormatTextBuffer(char* buffer, size_t capacity, const char* format, ...);
 
 namespace GameScript {
@@ -843,8 +847,8 @@ bool AnimationEventCallback::Load(const BSScript::IVMSaveLoadInterface& saveLoad
     if (readSucceeded && !saveLoad.GetObjectBySaveHandle(id, pTargetObj)) {
         keepRegistration = false;
         char message[1024];
-        FormatTextBuffer(message, sizeof(message), string_1046, id);
-        const GameVM::VMPtr vm = BSTSingletonSDMBase_pinstanceS_45->GetVM();
+        FormatTextBuffer(message, sizeof(message), str_Object_with_save_ID_0x_016I64X_is_missin, id);
+        const GameVM::VMPtr vm = BSTSingletonSDMBase_pinstanceS_GameVM->GetVM();
         const BSScript::Internal::CachedErrorMessageImpl<char*> error(message);
         vm->PostCachedErrorToLogger(error, BSScript::ErrorLogger::kError);
     }
@@ -874,8 +878,8 @@ inline void FreeToEngineHeap(void* block)
 
 // Files the thread's allocations under another memory context while it lives.
 struct ContextScope {
-    ContextScope(uint32_t value) : saved(etMemContextS_2) { etMemContextS_2 = value; }
-    ~ContextScope() { etMemContextS_2 = saved; }
+    ContextScope(uint32_t value) : saved(etMemContextS) { etMemContextS = value; }
+    ~ContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -1073,8 +1077,8 @@ public:
 };
 
 int GameScript_GraphDeadFunctor(uint32_t key, Unknown_Value** value);
-void BSTScatterTableBase_ForEachImpl_BGSGameScriptAnimCallbackMgr(Unknown_Table* table, int (*visit)(uint32_t key, Unknown_Value** value));
-void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptAnimCallbackMgr_2(Unknown_Entry* entry, Unknown_Value** value);
+void BSTScatterTableBase_ForEachImpl_AnimationEventCallback_ForEachResult(Unknown_Table* table, int (*visit)(uint32_t key, Unknown_Value** value));
+void BSTScatterTableKernel_NoOpFunctor_AnimationEventCallback(Unknown_Entry* entry, Unknown_Value** value);
 
 struct Unknown_Owner
 {
@@ -1110,14 +1114,14 @@ void GameScript_Internal_CallbackList_ReceivedGraphDead(Unknown_Owner* owner)
         owner->callCount.size = 0;
     }
     Unknown_Table* table = &owner->table;
-    BSTScatterTableBase_ForEachImpl_BGSGameScriptAnimCallbackMgr(table, GameScript_GraphDeadFunctor);
+    BSTScatterTableBase_ForEachImpl_AnimationEventCallback_ForEachResult(table, GameScript_GraphDeadFunctor);
     Unknown_Entry* entry = table->entries;
     if (entry) {
         uint32_t i = table->capacity;
         while (i) {
             --i;
             if (entry->next) {
-                BSTScatterTableKernel_NoOpFunctor_BGSGameScriptAnimCallbackMgr_2(entry, &entry->value);
+                BSTScatterTableKernel_NoOpFunctor_AnimationEventCallback(entry, &entry->value);
                 Unknown_Value* held = entry->value;
                 entry->next = 0;
                 if (held && _InterlockedDecrement(&held->refCount) == 0) {
@@ -1135,181 +1139,403 @@ void GameScript_Internal_CallbackList_ReceivedGraphDead(Unknown_Owner* owner)
 }
 }   // namespace ns_GameScript_Internal_CallbackList_ReceivedGraphDead
 
-// @f4 0x1412c9fa0
-namespace ns_GameScript_Internal_AnimationCallbacks_dtor {
-class BSFixedString;
-class TESForm;
-class BSAnimationGraphManager;
-struct BSAnimationGraphEvent;
-template <class Event> class BSTEventSource;
+// @f4 0x1412c9950
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_GameScript_Internal_CallbackList_Load {
+#define BSTARRAY_SPECIAL_MEMBERS
 
-namespace GameScript { namespace Internal { class CallbackList; } }
+namespace BSCRC32 {
+void GenerateCRC(unsigned int& crc, uint64_t value, unsigned int seed);
+}
 
-enum BSEventNotifyControl { BSEventNotifyControl_Continue, BSEventNotifyControl_Stop };
+namespace BSStringPool {
+class Entry;
+}
 
-template <class Event>
-class BSTEventSink {
+class BSFixedString {
 public:
-    virtual ~BSTEventSink() {}
-    virtual BSEventNotifyControl ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
+    BSFixedString(const BSFixedString& asOther);
+    ~BSFixedString();
+
+    BSStringPool::Entry* pData;
+};
+
+template <class T0, class T1>
+struct BSTDefaultScatterTable;
+
+struct BSTSmartPointerIntrusiveRefCount {
+    template <class T>
+    static void Acquire(T* object) { object->IncRef(); }
+    template <class T>
+    static __forceinline void Release(T* object)
+    {
+        if (!object->DecRef())
+            delete object;
+    }
+};
+
+template <class T, class Manager = BSTSmartPointerIntrusiveRefCount>
+class BSTSmartPointer {
+public:
+    BSTSmartPointer() : pPtr(0) {}
+    BSTSmartPointer(const BSTSmartPointer& other) : pPtr(other.pPtr)
+    {
+        if (pPtr)
+            Manager::Acquire(pPtr);
+    }
+    ~BSTSmartPointer()
+    {
+        T* object = pPtr;
+        if (object)
+            Manager::Release(object);
+    }
+    BSTSmartPointer& operator=(const BSTSmartPointer& other)
+    {
+        T* previous = pPtr;
+        if (previous != other.pPtr) {
+            T* object = other.pPtr;
+            if (object)
+                Manager::Acquire(object);
+            pPtr = object;
+            if (previous)
+                Manager::Release(previous);
+        }
+        return *this;
+    }
+    BSTSmartPointer& operator=(T* object)
+    {
+        if (object != pPtr) {
+            T* previous = pPtr;
+            if (object)
+                Manager::Acquire(object);
+            pPtr = object;
+            if (previous)
+                Manager::Release(previous);
+        }
+        return *this;
+    }
+    T* operator->() const { return pPtr; }
+
+    T* pPtr;
 };
 
 class BSIntrusiveRefCounted {
 public:
-    volatile long uiRefCount;
+    BSIntrusiveRefCounted() : uiRefCount(0) {}
+    void IncRef() { _InterlockedIncrement(&uiRefCount); }
+    unsigned int DecRef() { return _InterlockedDecrement(&uiRefCount); }
+
+    long uiRefCount;
 };
 
-// Reference-counted object whose deleting destructor is the first virtual.
-class BSAnimationGraphManager {
+namespace BSScript {
+class IVMSaveLoadInterface;
+
+class Object {
 public:
-    virtual ~BSAnimationGraphManager();
-    volatile long uiRefCount;
+    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
+
+    ~Object();
+    void IncRef();
+    unsigned int DecRef();
 };
 
-template <class T>
-class BSTSmartPointer {
+class IVirtualMachine : public BSIntrusiveRefCounted {
 public:
-    BSTSmartPointer() : pObject(0) {}
-    ~BSTSmartPointer()
-    {
-        T* p = pObject;
-        if (p && _InterlockedDecrement(&p->uiRefCount) == 0)
-            delete p;
-    }
-    operator T*() const { return pObject; }
-
-    T* pObject;
+    virtual ~IVirtualMachine();
 };
-
-class IAnimationGraphManagerHolder {
-public:
-    virtual ~IAnimationGraphManagerHolder();
-    virtual bool NotifyAnimationGraphImpl(const BSFixedString& eventName);
-    virtual void EventSuccessfullyProcessed();
-    virtual void ModifyInitialAnimationStateImpl(bool flag);
-    virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager>& manager) const;
-};
-
-class TESForm {
-public:
-    virtual void Unk00(); virtual void Unk01(); virtual void Unk02(); virtual void Unk03();
-    virtual void Unk04(); virtual void Unk05(); virtual void Unk06(); virtual void Unk07();
-    virtual void Unk08(); virtual void Unk09(); virtual void Unk0A(); virtual void Unk0B();
-    virtual void Unk0C(); virtual void Unk0D(); virtual void Unk0E(); virtual void Unk0F();
-    virtual void Unk10(); virtual void Unk11(); virtual void Unk12(); virtual void Unk13();
-    virtual void Unk14(); virtual void Unk15(); virtual void Unk16(); virtual void Unk17();
-    virtual void Unk18(); virtual void Unk19(); virtual void Unk1A(); virtual void Unk1B();
-    virtual void Unk1C(); virtual void Unk1D(); virtual void Unk1E(); virtual void Unk1F();
-    virtual void Unk20(); virtual void Unk21(); virtual void Unk22(); virtual void Unk23();
-    virtual void Unk24(); virtual void Unk25(); virtual void Unk26(); virtual void Unk27();
-    virtual void Unk28(); virtual void Unk29(); virtual void Unk2A(); virtual void Unk2B();
-    virtual void Unk2C(); virtual void Unk2D(); virtual void Unk2E(); virtual void Unk2F();
-    virtual void Unk30(); virtual void Unk31(); virtual void Unk32();
-    virtual void* Unk33() const;
-
-    uint8_t pad08[0x40];
-};
-
-class TESObjectREFR : public TESForm {
-public:
-    IAnimationGraphManagerHolder kAnimGraphHolder;
-};
-
-TESForm* TESForm_GetFormByNumericID(uint32_t formID);
-void BSAnimationGraphManager_ForEachAnimationGraph_TESObjectREFR(BSAnimationGraphManager* manager, void* functor);
-void BSTEventSource_BSAnimationGraphEvent_UnregisterSink(BSTEventSource<BSAnimationGraphEvent>* source, BSTEventSink<BSAnimationGraphEvent>* sink);
-void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptAnimCallbackMgr_3(const BSFixedString& key, const BSTSmartPointer<GameScript::Internal::CallbackList>& value);
-void BSTScatterTableBase_KillTable_BGSGameScriptAnimCallbackMgr_3(void* table, void (&func)(const BSFixedString&, const BSTSmartPointer<GameScript::Internal::CallbackList>&), bool freeMemory);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSScrapArrayAllocator_Deallocate(void* allocator);
-
-class ScrapHeap;
-
-class BSScrapArrayAllocator {
-public:
-    BSScrapArrayAllocator() : pAllocator(0), data(0), capacity(0) {}
-
-    ScrapHeap* pAllocator;
-    void* data;
-    uint32_t capacity;
-};
-
-template <class T>
-class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    BSScrapArray() { BSTArrayBase_ctor(this); }
-    ~BSScrapArray() { Free(); BSTArrayBase_dtor(this); }
-    void Free()
-    {
-        if (data) {
-            BSScrapArrayAllocator_Deallocate(static_cast<BSScrapArrayAllocator*>(this));
-            size = 0;
-        }
-    }
-    T* begin() { return size == 0 ? 0 : (T*)data; }
-    T* end() { T* e = 0; if (size) e = (T*)data + size; return e; }
-};
-
-namespace AnimationSystemUtils {
-    template <class Event>
-    struct GetEventSourcePointersFunctor {
-        GetEventSourcePointersFunctor(BSScrapArray<BSTEventSource<Event>*>& sources, bool flag) : rSources(sources), bFlag(flag) {}
-        BSScrapArray<BSTEventSource<Event>*>& rSources;
-        bool bFlag;
-    };
 }
 
-class CallbackTable {
-public:
-    ~CallbackTable() { BSTScatterTableBase_KillTable_BGSGameScriptAnimCallbackMgr_3(&uiPad08, BSTScatterTableKernel_NoOpFunctor_BGSGameScriptAnimCallbackMgr_3, true); }
+namespace BSStorageDefs {
+enum ErrorCode {
+    kNone
+};
+}
 
-    uint64_t uiPad00;
-    uint64_t uiPad08;
-    uint8_t pad10[0x20];
+class BSStorage : public BSIntrusiveRefCounted {
+public:
+    virtual ~BSStorage();
+    virtual uint64_t GetSize() const;
+    virtual uint64_t GetPosition() const;
+    virtual int Seek(uint64_t aOffset, int aSeekMode) const;
+    virtual int Read(uint64_t aNumBytes, void* apBytes) const;
+
+    BSStorageDefs::ErrorCode ReadString(BSFixedString& asString, bool abUnk) const;
+
+    void* upStreamBuffer;
+    bool UseStreamBuffer;
 };
 
-namespace GameScript { namespace Internal {
-
-class AnimationCallbacks : public BSTEventSink<BSAnimationGraphEvent>, public BSIntrusiveRefCounted {
-public:
-    virtual ~AnimationCallbacks();
-    virtual BSEventNotifyControl ProcessEvent(const BSAnimationGraphEvent& event, BSTEventSource<BSAnimationGraphEvent>* source);
-
-    unsigned int uiFormID;
-    CallbackTable kCallbackList;
+struct BSTScatterTableDefaultKVStorage {
+    template <class E>
+    static auto GetKey(const E& entry) -> decltype((entry.first)) { return entry.first; }
+    template <class E>
+    static auto GetValue(E& entry) -> decltype((entry.second)) { return entry.second; }
+    template <class E, class K, class V>
+    static void Construct(E& entry, const K& key, const V& value)
+    {
+        entry.first = key;
+        entry.second = value;
+    }
 };
 
-// src: PC_PDB_2019 0x1412c9fa0
-AnimationCallbacks::~AnimationCallbacks()
+template <class K, class V, class Storage>
+struct BSTScatterTableEntry {
+    bool IsEmpty() const { return !next; }
+    const K& GetKey() const { return Storage::GetKey(*this); }
+    V& GetValue() { return Storage::GetValue(*this); }
+    BSTScatterTableEntry* GetNext() const { return next; }
+    void SetNext(BSTScatterTableEntry* entry) { next = entry; }
+    void Construct(const K& key, const V& value, BSTScatterTableEntry* nextEntry)
+    {
+        Storage::Construct(*this, key, value);
+        next = nextEntry;
+    }
+    void Relocate(const BSTScatterTableEntry& other) { memcpy_s(this, sizeof(BSTScatterTableEntry), &other, sizeof(other)); }
+
+    K first;
+    V second;
+    BSTScatterTableEntry* next;
+};
+
+template <class K>
+struct BSTScatterTableDefaultHashPolicy {
+    static bool Equal(const K& left, const K& right) { return left == right; }
+    static unsigned int Hash(const K& key)
+    {
+        unsigned int hash;
+        BSCRC32::GenerateCRC(hash, reinterpret_cast<uint64_t>(key), 0);
+        return hash;
+    }
+};
+
+template <class T>
+inline bool ReadValue(const BSStorage& aStorage, T& arValue)
 {
-    BSScrapArray<BSTEventSource<BSAnimationGraphEvent>*> sourcesA;
-    const unsigned int formID = uiFormID;
-    sourcesA.Free();
-    TESForm* form = TESForm_GetFormByNumericID(formID);
-    if (form && form->Unk33()) {
-        BSTSmartPointer<BSAnimationGraphManager> manager;
-        static_cast<TESObjectREFR*>(form)->kAnimGraphHolder.GetAnimationGraphManagerImpl(manager);
-        if (manager) {
-            AnimationSystemUtils::GetEventSourcePointersFunctor<BSAnimationGraphEvent> functor(sourcesA, false);
-            BSAnimationGraphManager_ForEachAnimationGraph_TESObjectREFR(manager, &functor);
-        }
+    __declspec(align(8)) T value;   // Q14: aligned so each read temporary gets its own stack slot, as in the game
+    if (aStorage.Read(sizeof(T), &value) == 0) {
+        arValue = value;
+        return true;
     }
-    for (BSTEventSource<BSAnimationGraphEvent>* source : sourcesA) {
-        if (source)
-            BSTEventSource_BSAnimationGraphEvent_UnregisterSink(source, this);
-    }
+    return false;
 }
 
-} }
-}   // namespace ns_GameScript_Internal_AnimationCallbacks_dtor
+template <class E>
+struct BSTScatterTableHeapAllocator {
+    uint64_t unk00;
+    E* entries;
+};
+
+template <class K, class V, class Storage, class HashPolicy, class Allocator, unsigned int MinSize>
+struct BSTScatterTableTraits {
+    typedef K Key;
+    typedef V Value;
+    typedef Allocator AllocatorType;
+    typedef HashPolicy Hasher;
+    typedef BSTScatterTableEntry<K, V, Storage> Entry;
+};
+
+template <class Traits>
+class BSTScatterTableKernel {
+public:
+    typedef typename Traits::Key Key;
+    typedef typename Traits::Value Value;
+    typedef typename Traits::Entry Entry;
+
+    struct NoOpPreviousValueFunctor {
+        void operator()(const Value&) const {}
+    };
+
+    Entry* GetEntry(Entry* table, unsigned int hash) const { return table + (hash & (size - 1)); }
+
+    Entry* GetNewEntry();
+
+    template <class F>
+    bool SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor);
+
+    uint32_t unk00;
+    uint32_t size;
+    uint32_t freeCount;
+    uint32_t lastFree;
+    Entry* sentinel;
+};
+
+// @f4-second-body 0x1412ceb20
+template <class Traits>
+template <class F>
+bool BSTScatterTableKernel<Traits>::SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor)
+{
+    if (table) {
+        Entry* entry = GetEntry(table, hash);
+        if (entry->IsEmpty()) {
+            entry->Construct(key, value, sentinel);
+            --freeCount;
+            return true;
+        }
+
+        Entry* current = entry;
+        do {
+            if (Traits::Hasher::Equal(current->GetKey(), key)) {
+                functor(current->GetValue());
+                current->GetValue() = value;
+                return true;
+            }
+            current = current->GetNext();
+        } while (current != sentinel);
+
+        Entry* fresh = GetNewEntry();
+        if (fresh) {
+            Entry* home = GetEntry(table, Traits::Hasher::Hash(entry->GetKey()));
+            if (entry == home) {
+                fresh->Construct(key, value, entry->GetNext());
+                entry->SetNext(fresh);
+            } else {
+                while (home->GetNext() != entry)
+                    home = home->GetNext();
+                fresh->Relocate(*entry);
+                home->SetNext(fresh);
+                entry->Construct(key, value, sentinel);
+            }
+            return true;
+        }
+        return false;
+    }
+    return false;
+}
+
+template <class Traits>
+class BSTScatterTableBase : public BSTScatterTableKernel<Traits>, public Traits::AllocatorType {
+public:
+    typedef BSTScatterTableKernel<Traits> Kernel;
+
+    __forceinline void SetAt(const typename Kernel::Key& key, const typename Kernel::Value& value)
+    {
+        unsigned int hash = Traits::Hasher::Hash(key);
+        typename Kernel::NoOpPreviousValueFunctor functor;
+        while (!Kernel::SetAt(this->entries, hash, key, value, functor))
+            Rehash();
+    }
+
+private:
+    void Rehash();
+};
+
+template <class K, class V, template <class, class> class Table>
+class BSTHashMap {
+public:
+    __forceinline void SetAt(const K& key, const V& value) { table.SetAt(key, value); }
+
+    uint64_t unk00;
+    BSTScatterTableBase<BSTScatterTableTraits<K, V, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<K>,
+        BSTScatterTableHeapAllocator<BSTScatterTableEntry<K, V, BSTScatterTableDefaultKVStorage> >, 8> > table;
+};
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    void Add(const T& item)
+    {
+        uint32_t index = AddUninitialized(BSTArrayAllocatorFunctor<Allocator>(this), this->capacity, sizeof(T));
+        if (index != 0xFFFFFFFF) {
+            T* slot = &static_cast<T*>(this->data)[index];
+            if (slot)
+                new (slot) T(item);
+        }
+    }
+};
+
+namespace GameScript {
+namespace Internal {
+
+class LatentAnimationCallback : public BSIntrusiveRefCounted {
+public:
+    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
+
+    LatentAnimationCallback() : uiEventCount(0), uiStackID(0) {}
+    bool Load(const BSStorage& aStorage);
+
+    unsigned int uiEventCount;
+    unsigned int uiStackID;
+    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> spVM;
+};
+
+class AnimationEventCallback : public BSIntrusiveRefCounted {
+public:
+    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
+
+    AnimationEventCallback(unsigned int auiSenderFormID, const BSFixedString& asEventName)
+        : uiSenderFormID(auiSenderFormID), sEventName(asEventName) {}
+    bool Load(const BSScript::IVMSaveLoadInterface& aSaveLoadInterface, const BSStorage& aStorage, bool& arValidObject);
+
+    BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> spObject;
+    unsigned int uiSenderFormID;
+    BSFixedString sEventName;
+};
+
+class CallbackList : public BSIntrusiveRefCounted {
+public:
+    bool Load(const BSScript::IVMSaveLoadInterface& aSaveLoadInterface, const BSStorage& aStorage, bool& arDataValid);
+
+    unsigned int uiSenderFormID;
+    BSFixedString sEventName;
+    BSTArray<BSTSmartPointer<LatentAnimationCallback, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> kLatentCallbacks;
+    BSTHashMap<BSScript::Object*, BSTSmartPointer<AnimationEventCallback, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> kEventCallbacks;
+};
+
+}
+}
+
+// src: PC_PDB_2019 0x1412c9950
+bool GameScript::Internal::CallbackList::Load(BSScript::IVMSaveLoadInterface const& aSaveLoadInterface, BSStorage const& aStorage, bool& arDataValid)
+{
+    unsigned int uiCount = 0;
+    bool bResult;
+    if (aStorage.ReadString(sEventName, false) == 0)
+        bResult = ReadValue(aStorage, uiCount);
+    else
+        bResult = false;
+
+    BSTSmartPointer<LatentAnimationCallback, BSTSmartPointerIntrusiveRefCount> splatentCallback;
+    for (unsigned int i = 0; i < uiCount; ++i) {
+        if (!bResult)
+            break;
+        splatentCallback = new LatentAnimationCallback();
+        bResult = splatentCallback->Load(aStorage);
+        if (bResult)
+            kLatentCallbacks.Add(splatentCallback);
+    }
+
+    bResult = bResult && ReadValue(aStorage, uiCount);
+
+    BSTSmartPointer<AnimationEventCallback, BSTSmartPointerIntrusiveRefCount> speventCallback;
+    for (unsigned int j = 0; j < uiCount; ++j) {
+        if (!bResult)
+            break;
+        bool validObject = true;
+        speventCallback = new AnimationEventCallback(uiSenderFormID, sEventName);
+        bResult = speventCallback->Load(aSaveLoadInterface, aStorage, validObject);
+        bool bValid = validObject;   // Q14: copy read once after the call, as in the game
+        if (bResult && bValid) {
+            BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> spObject;
+            spObject = speventCallback->spObject;
+            BSScript::Object* pKey = spObject.pPtr;
+            kEventCallbacks.SetAt(pKey, speventCallback);
+        }
+        arDataValid = arDataValid && bValid;
+    }
+    return bResult;
+}
+}   // namespace ns_GameScript_Internal_CallbackList_Load
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x1412ca160
 namespace ns_GameScript_Internal_AnimationCallbacks_AddLatent {
 // src: PC_PDB_2019 0x1412ca160
 
 extern "C" {
-    extern __declspec(thread) uint32_t etMemContextS_2;
+    extern __declspec(thread) uint32_t etMemContextS;
     void* GameScript_Internal_CallbackList_scalar_deleting_dtor(void* apObj, unsigned int auiFlags);
 }
 
@@ -1401,11 +1627,11 @@ public:
 
 struct MemoryContextTracker {
     uint32_t uiPrevContext;
-    __forceinline MemoryContextTracker(uint32_t auiContext) : uiPrevContext(etMemContextS_2) {
-        etMemContextS_2 = auiContext;
+    __forceinline MemoryContextTracker(uint32_t auiContext) : uiPrevContext(etMemContextS) {
+        etMemContextS = auiContext;
     }
     __forceinline ~MemoryContextTracker() {
-        etMemContextS_2 = uiPrevContext;
+        etMemContextS = uiPrevContext;
     }
 };
 
@@ -1598,7 +1824,7 @@ void AnimationCallbacks::AddLatent(
 // @f4 0x1412ca360
 namespace ns_GameScript_Internal_AnimationCallbacks_AddEvent {
 extern "C" {
-    extern __declspec(thread) uint32_t etMemContextS_2;
+    extern __declspec(thread) uint32_t etMemContextS;
     void* GameScript_Internal_CallbackList_scalar_deleting_dtor(void* apObj, unsigned int auiFlags);
 }
 
@@ -1690,11 +1916,11 @@ public:
 
 struct MemoryContextTracker {
     uint32_t uiPrevContext;
-    __forceinline MemoryContextTracker(uint32_t auiContext) : uiPrevContext(etMemContextS_2) {
-        etMemContextS_2 = auiContext;
+    __forceinline MemoryContextTracker(uint32_t auiContext) : uiPrevContext(etMemContextS) {
+        etMemContextS = auiContext;
     }
     __forceinline ~MemoryContextTracker() {
-        etMemContextS_2 = uiPrevContext;
+        etMemContextS = uiPrevContext;
     }
 };
 
@@ -1897,6 +2123,385 @@ void AnimationCallbacks::AddEvent(
 } // namespace GameScript
 }   // namespace ns_GameScript_Internal_AnimationCallbacks_AddEvent
 
+// @f4 0x1412ca560
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_GameScript_Internal_AnimationCallbacks_RemoveEvent {
+#define BSTARRAY_SPECIAL_MEMBERS
+
+namespace BSCRC32 {
+void GenerateCRC(unsigned int& crc, uint64_t value, unsigned int seed);
+}
+
+namespace BSStringPool {
+class Entry;
+}
+
+class BSFixedString {
+public:
+    BSFixedString(const BSFixedString& asOther);
+    ~BSFixedString();
+
+    BSStringPool::Entry* pData;
+};
+
+extern __declspec(thread) unsigned int etMemContextS;
+
+class AutoMemContext {
+public:
+    AutoMemContext(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
+    ~AutoMemContext() { etMemContextS = previous; }
+
+    uint32_t previous;
+};
+
+template <class T0, class T1, template <class, class> class T2>
+class BSTHashMap;
+template <class T0, class T1>
+struct BSTDefaultScatterTable;
+
+
+struct BSTSmartPointerIntrusiveRefCount {
+    template <class T>
+    static void Acquire(T* object) { object->IncRef(); }
+    template <class T>
+    static __forceinline void Release(T* object)
+    {
+        if (!object->DecRef())
+            object->GameScript_Internal_CallbackList_scalar_deleting_dtor(1);
+    }
+};
+
+template <class T, class Manager = BSTSmartPointerIntrusiveRefCount>
+class BSTSmartPointer {
+public:
+    BSTSmartPointer() : pPtr(0) {}
+    ~BSTSmartPointer()
+    {
+        T* object = pPtr;
+        if (object)
+            Manager::Release(object);
+    }
+    __forceinline BSTSmartPointer& operator=(const BSTSmartPointer& other)
+    {
+        T* previous = pPtr;
+        if (previous != other.pPtr) {
+            T* object = other.pPtr;
+            if (object)
+                Manager::Acquire(object);
+            pPtr = object;
+            if (previous)
+                Manager::Release(previous);
+        }
+        return *this;
+    }
+    BSTSmartPointer& operator=(T* object)
+    {
+        T* previous = pPtr;
+        if (object != previous) {
+            if (object)
+                Manager::Acquire(object);
+            pPtr = object;
+            if (previous)
+                Manager::Release(previous);
+        }
+        return *this;
+    }
+    T* operator->() const { return pPtr; }
+
+    T* pPtr;
+};
+
+class BSIntrusiveRefCounted {
+public:
+    BSIntrusiveRefCounted() : uiRefCount(0) {}
+    void IncRef() { _InterlockedIncrement(&uiRefCount); }
+    unsigned int DecRef() { return _InterlockedDecrement(&uiRefCount); }
+
+    long uiRefCount;
+};
+
+template <class E>
+class BSTEventSource;
+
+template <class E>
+class BSTEventSink {
+public:
+    virtual ~BSTEventSink() {}
+    virtual int ProcessEvent(const E& aEvent, BSTEventSource<E>* apSource) = 0;
+};
+
+struct BSAnimationGraphEvent;
+
+namespace BSScript {
+class Object;
+}
+
+struct BSTScatterTableDefaultKVStorage {
+    template <class E>
+    static auto GetKey(const E& entry) -> decltype((entry.first)) { return entry.first; }
+    template <class E>
+    static auto GetValue(E& entry) -> decltype((entry.second)) { return entry.second; }
+    template <class E, class K, class V>
+    static void Construct(E& entry, const K& key, const V& value)
+    {
+        entry.first = key;
+        entry.second = value;
+    }
+};
+
+template <class K, class V, class Storage>
+struct BSTScatterTableEntry {
+    bool IsEmpty() const { return !next; }
+    const K& GetKey() const { return Storage::GetKey(*this); }
+    V& GetValue() { return Storage::GetValue(*this); }
+    BSTScatterTableEntry* GetNext() const { return next; }
+    void SetNext(BSTScatterTableEntry* entry) { next = entry; }
+    void Construct(const K& key, const V& value, BSTScatterTableEntry* nextEntry)
+    {
+        Storage::Construct(*this, key, value);
+        next = nextEntry;
+    }
+    void Relocate(const BSTScatterTableEntry& other) { memcpy_s(this, sizeof(BSTScatterTableEntry), &other, sizeof(other)); }
+
+    K first;
+    V second;
+    BSTScatterTableEntry* next;
+};
+
+template <class K>
+struct BSTScatterTableDefaultHashPolicy {
+    static bool Equal(const K& left, const K& right) { return left.pData == right.pData; }
+    static unsigned int Hash(const K& key)
+    {
+        unsigned int hash;
+        BSCRC32::GenerateCRC(hash, reinterpret_cast<uint64_t>(key.pData), 0);
+        return hash;
+    }
+};
+
+template <class E>
+struct BSTScatterTableHeapAllocator {
+    uint64_t unk00;
+    E* entries;
+};
+
+template <class K, class V, class Storage, class HashPolicy, class Allocator, unsigned int MinSize>
+struct BSTScatterTableTraits {
+    typedef K Key;
+    typedef V Value;
+    typedef Allocator AllocatorType;
+    typedef HashPolicy Hasher;
+    typedef BSTScatterTableEntry<K, V, Storage> Entry;
+};
+
+template <class Traits>
+class BSTScatterTableKernel {
+public:
+    typedef typename Traits::Key Key;
+    typedef typename Traits::Value Value;
+    typedef typename Traits::Entry Entry;
+
+    struct NoOpPreviousValueFunctor {
+        void operator()(const Value&) const {}
+    };
+
+    Entry* GetEntry(Entry* table, unsigned int hash) const { return table + (hash & (size - 1)); }
+
+    Entry* GetAt(Entry* table, unsigned int hash, const Key& key) const
+    {
+        Entry* found = 0;
+        if (table) {
+            Entry* entry = GetEntry(table, hash);
+            if (entry && entry->next) {
+                do {
+                    if (Traits::Hasher::Equal(entry->first, key)) {
+                        found = entry;
+                        break;
+                    }
+                    entry = entry->next;
+                } while (entry && entry != sentinel);
+            }
+        }
+        return found;
+    }
+
+    template <class T>
+    __forceinline bool GetAt(Entry* table, unsigned int hash, const Key& key, T& value) const
+    {
+        Entry* entry = GetAt(table, hash, key);
+        bool found = entry != 0;
+        if (found)
+            value = entry->second;
+        return found;
+    }
+
+    Entry* GetNewEntry();
+
+    template <class F>
+    bool SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor);
+
+    uint32_t unk00;
+    uint32_t size;
+    uint32_t freeCount;
+    uint32_t lastFree;
+    Entry* sentinel;
+};
+
+// @f4-second-body 0x1412ced10
+template <class Traits>
+template <class F>
+bool BSTScatterTableKernel<Traits>::SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor)
+{
+    if (table) {
+        Entry* entry = GetEntry(table, hash);
+        if (entry->IsEmpty()) {
+            entry->Construct(key, value, sentinel);
+            --freeCount;
+            return true;
+        }
+
+        Entry* current = entry;
+        do {
+            if (Traits::Hasher::Equal(current->GetKey(), key)) {
+                functor(current->GetValue());
+                current->GetValue() = value;
+                return true;
+            }
+            current = current->GetNext();
+        } while (current != sentinel);
+
+        Entry* fresh = GetNewEntry();
+        if (fresh) {
+            Entry* home = GetEntry(table, Traits::Hasher::Hash(entry->GetKey()));
+            if (entry == home) {
+                fresh->Construct(key, value, entry->GetNext());
+                entry->SetNext(fresh);
+            } else {
+                while (home->GetNext() != entry)
+                    home = home->GetNext();
+                fresh->Relocate(*entry);
+                home->SetNext(fresh);
+                entry->Construct(key, value, sentinel);
+            }
+            return true;
+        }
+        return false;
+    }
+    return false;
+}
+
+template <class Traits>
+class BSTScatterTableBase : public BSTScatterTableKernel<Traits>, public Traits::AllocatorType {
+public:
+    typedef BSTScatterTableKernel<Traits> Kernel;
+
+    __forceinline bool GetAtImpl(const typename Kernel::Key& key, typename Kernel::Value& value) const
+    {
+        unsigned int hash = Traits::Hasher::Hash(key);
+        return Kernel::GetAt(this->entries, hash, key, value);
+    }
+
+    __forceinline void SetAt(const typename Kernel::Key& key, const typename Kernel::Value& value)
+    {
+        unsigned int hash = Traits::Hasher::Hash(key);
+        typename Kernel::NoOpPreviousValueFunctor functor;
+        while (!Kernel::SetAt(this->entries, hash, key, value, functor))
+            Rehash();
+    }
+
+private:
+    void Rehash();
+};
+
+template <class K, class V, class Table>
+struct BSTHashMapTraits {
+    typedef K Key;
+};
+
+template <class Traits>
+class BSTHashMapBase {
+public:
+    bool Remove(const typename Traits::Key& key);
+};
+
+template <class K, class V, template <class, class> class Table>
+class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<K, V, Table<K, V> > > {
+public:
+    __forceinline bool GetAt(const K& key, V& value) const { return table.GetAtImpl(key, value); }
+    void SetAt(const K& key, const V& value) { table.SetAt(key, value); }
+
+    uint64_t unk00;
+    BSTScatterTableBase<BSTScatterTableTraits<K, V, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<K>,
+        BSTScatterTableHeapAllocator<BSTScatterTableEntry<K, V, BSTScatterTableDefaultKVStorage> >, 8> > table;
+};
+
+
+namespace GameScript {
+namespace Internal {
+
+class LatentAnimationCallback;
+
+class CallbackList : public BSIntrusiveRefCounted {
+public:
+    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
+
+    CallbackList(unsigned int auiFormID, const BSFixedString& asEventName);
+    void AddLatent(const BSTSmartPointer<LatentAnimationCallback, BSTSmartPointerIntrusiveRefCount>& apCallback);
+    void RemoveEvent(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>& apTargetObj);
+    void* GameScript_Internal_CallbackList_scalar_deleting_dtor(unsigned int auiFlags);
+
+    struct LatentArray : public BSTArrayHeapAllocator, public BSTArrayBase {
+        ~LatentArray() { Clear(true); }
+        void Clear(bool abFree);
+    };
+    struct EventMap {
+        ~EventMap() { KillTable(true); }
+        void KillTable(bool abFree);
+        uint64_t unk00;
+        uint32_t unk08;
+        uint32_t size;
+        uint32_t freeCount;
+        uint32_t lastFree;
+        void* sentinel;
+        uint64_t unk20;
+        void* entries;
+    };
+
+    unsigned int uiFormID;
+    BSFixedString sEventName;
+    LatentArray kLatents;
+    EventMap kEvents;
+};
+
+class AnimationCallbacks : public BSTEventSink<BSAnimationGraphEvent>, public BSIntrusiveRefCounted {
+public:
+    void AddLatent(const BSFixedString& asEventName, const BSTSmartPointer<LatentAnimationCallback, BSTSmartPointerIntrusiveRefCount>& apCallback);
+
+    unsigned int uiFormID;
+    BSTHashMap<BSFixedString, BSTSmartPointer<CallbackList, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> kCallbackList;
+public:
+    void RemoveEvent(const BSFixedString& asEventName, const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>& apTargetObj);
+};
+
+
+}
+}
+
+// src: PC_PDB_2019 0x1412ca560
+void GameScript::Internal::AnimationCallbacks::RemoveEvent(BSFixedString const& asEventName, BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount> const& apTargetObj)
+{
+    BSTSmartPointer<CallbackList, BSTSmartPointerIntrusiveRefCount> spList;
+    if (kCallbackList.GetAt(asEventName, spList) && spList.pPtr) {
+        AutoMemContext context(0x12);
+        spList->RemoveEvent(apTargetObj);
+        if (spList->kLatents.size == 0 && spList->kEvents.size - spList->kEvents.freeCount == 0)
+            kCallbackList.Remove(asEventName);
+    }
+}
+}   // namespace ns_GameScript_Internal_AnimationCallbacks_RemoveEvent
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
 // @f4 0x1412ca700
 namespace ns_GameScript_Internal_AnimationCallbacks_ReceivedEvent {
 class BSFixedString {
@@ -1904,10 +2509,10 @@ public:
   const char *data;
   ~BSFixedString();
 };
-void BSFixedString_operator_assign_BSFixedString(BSFixedString *, const BSFixedString &);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned *, size_t, unsigned);
+void BSFixedString_operator_assign(BSFixedString *, const BSFixedString &);
+void BSCRC32_GenerateCRC_uint64(unsigned *, size_t, unsigned);
 extern BSFixedString FixedStrings_strGraphDeleting;
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 
 namespace GameScript {
 namespace Internal {
@@ -1959,7 +2564,7 @@ struct CallbackMap {
 
   static unsigned Hash(const BSFixedString &name) {
     unsigned hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, reinterpret_cast<size_t>(name.data), 0);
+    BSCRC32_GenerateCRC_uint64(&hash, reinterpret_cast<size_t>(name.data), 0);
     return hash;
   }
   Entry *End() const { return entries ? entries + capacity : 0; }
@@ -1982,7 +2587,7 @@ struct CallbackMap {
     }
   };
 };
-void BSTHashMapBase_Remove_BSFixedString_BGSGameScriptAnimCallbackMgr(CallbackMap *, const BSFixedString &);
+void BSTHashMapBase_Remove_CallbackList(CallbackMap *, const BSFixedString &);
 struct AnimationCallbacks {
   void *sink;
   long refCount;
@@ -1992,8 +2597,8 @@ struct AnimationCallbacks {
 };
 struct MemoryContext {
   unsigned previous;
-  MemoryContext() : previous(etMemContextS_2) { etMemContextS_2 = 18; }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  MemoryContext() : previous(etMemContextS) { etMemContextS = 18; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 
 // src: PC_PDB_2019 0x1412ca700
@@ -2035,7 +2640,7 @@ void AnimationCallbacks::ReceivedEvent(const BSFixedString &asName) {
             }
             removed = slot;
           } else {
-            BSFixedString_operator_assign_BSFixedString(&slot->key, next->key);
+            BSFixedString_operator_assign(&slot->key, next->key);
             slot->value.Set(next->value.value);
             slot->next = next->next;
             removed = next;
@@ -2075,7 +2680,7 @@ void AnimationCallbacks::ReceivedEvent(const BSFixedString &asName) {
       GameScript_Internal_CallbackList_ReceivedEvent(kcurrItem.value);
       if (!kcurrItem.value->latentCount && !kcurrItem.value->EventCount()) {
         MemoryContext context;
-        BSTHashMapBase_Remove_BSFixedString_BGSGameScriptAnimCallbackMgr(&kCallbackList, asName);
+        BSTHashMapBase_Remove_CallbackList(&kCallbackList, asName);
       }
     }
   }
@@ -2084,133 +2689,502 @@ void AnimationCallbacks::ReceivedEvent(const BSFixedString &asName) {
 } // namespace GameScript
 }   // namespace ns_GameScript_Internal_AnimationCallbacks_ReceivedEvent
 
-// @f4 0x1412caf30
-namespace ns_GameScript_AnimCallbackMgr_AddLatent_BGSGameScriptAnimCallbackMgr {
-// The allocation context of this thread.
-extern __declspec(thread) uint32_t etMemContextS_2;
+// @f4 0x1412cab20
+#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_GameScript_Internal_AnimationCallbacks_Load {
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-// Sets the thread's allocation context for its scope.
-struct Unknown_ContextScope {
-    explicit Unknown_ContextScope(uint32_t value) : saved(etMemContextS_2) { etMemContextS_2 = value; }
-    ~Unknown_ContextScope() { etMemContextS_2 = saved; }
-
-    uint32_t saved;
-};
-
-// BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
-extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
-
-// A BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>, its vtable set by hand.
-struct Unknown_Functor {
-    const void* const* vtable;
-    BSTArrayHeapAllocator* allocator;
-};
-
-// BSTArrayHeapAllocator::BSTArrayHeapAllocator, BSTArrayBase::BSTArrayBase, BSTArrayBase::~BSTArrayBase and
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator.  src: f4decomp_symbols.json
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// A BSTArray.  src: PC_PDB_2019 (BSTArray<T, Allocator>)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    BSTArray()
-    {
-        BSTArrayHeapAllocator_ctor(this);
-        BSTArrayBase_ctor(this);
-    }
-    ~BSTArray()
-    {
-        if (this->data) {
-            T* item = static_cast<T*>(this->data);
-            uint32_t count = size;
-            for (uint32_t i = 0; i < count; ++i) {
-                item->~T();
-                ++item;
-            }
-            this->Deallocate();
-            size = 0;
-        }
-        BSTArrayBase_dtor(this);
-        BSTArrayHeapAllocator_dtor(this);
-    }
-
-    void Add(const T& item)
-    {
-        Unknown_Functor functor;
-        functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        functor.allocator = this;
-        uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), this->capacity, sizeof(T));
-        functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-        if (index != 0xffffffff) {
-            new (static_cast<T*>(this->data) + index) T(item);
-        }
-    }
-};
-
-namespace BSStringPool {
-struct Entry;
+namespace BSCRC32 {
+void GenerateCRC(unsigned int& crc, uint64_t value, unsigned int seed);
 }
 
-// A pooled string.  src: PC_PDB_2019 (layout), f4decomp_symbols.json
+namespace BSStringPool {
+class Entry;
+}
+
 class BSFixedString {
 public:
-    BSFixedString(const BSFixedString& arString);
+    BSFixedString();
+    BSFixedString(const BSFixedString& asOther);
     ~BSFixedString();
 
     BSStringPool::Entry* pData;
 };
 
+extern char BSTScatterTableKernel_deadbeef_AnimationEventCallback[];
+extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int auiFormID);
+
+template <class T0, class T1>
+struct BSTDefaultScatterTable;
+
+struct BSTSmartPointerIntrusiveRefCount {
+    template <class T>
+    static void Acquire(T* object) { object->IncRef(); }
+    template <class T>
+    static void Release(T* object)
+    {
+        if (!object->DecRef())
+            delete object;
+    }
+};
+
+template <class T, class Manager = BSTSmartPointerIntrusiveRefCount>
+class BSTSmartPointer {
+public:
+    BSTSmartPointer() : pPtr(0) {}
+    ~BSTSmartPointer()
+    {
+        T* object = pPtr;
+        if (object)
+            Manager::Release(object);
+    }
+    BSTSmartPointer& operator=(T* object)
+    {
+        if (object != pPtr) {
+            T* previous = pPtr;
+            if (object)
+                Manager::Acquire(object);
+            pPtr = object;
+            if (previous)
+                Manager::Release(previous);
+        }
+        return *this;
+    }
+    T* operator->() const { return pPtr; }
+
+    T* pPtr;
+};
+
+class BSIntrusiveRefCounted {
+public:
+    BSIntrusiveRefCounted() : uiRefCount(0) {}
+    void IncRef() { _InterlockedIncrement(&uiRefCount); }
+    unsigned int DecRef() { return _InterlockedDecrement(&uiRefCount); }
+
+    long uiRefCount;
+};
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    BSTArray() {}
+    ~BSTArray() { Clear(true); }
+    void Clear(bool abFree);
+};
+
+template <class T>
+class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
+public:
+    BSScrapArray() {}
+    ~BSScrapArray()
+    {
+        T* items = static_cast<T*>(QBuffer());
+        if (items) {
+            uint32_t count = size;
+            for (uint32_t i = 0; i < count; ++i)
+                items[i].~T();
+            Deallocate();
+            size = 0;
+        }
+    }
+    void Clear()
+    {
+        T* items = static_cast<T*>(QBuffer());
+        if (items) {
+            uint32_t count = size;
+            for (uint32_t i = 0; i < count; ++i)
+                items[i].~T();
+            Deallocate();
+            size = 0;
+        }
+    }
+    __forceinline T* begin()
+    {
+        T* p = static_cast<T*>(data);
+        if (!size)
+            p = 0;
+        return p;
+    }
+    __forceinline T* end()
+    {
+        if (!size)
+            return 0;
+        return static_cast<T*>(data) + size;
+    }
+};
+
+template <class E>
+class BSTEventSource;
+
+template <class E>
+class BSTEventSink {
+public:
+    virtual ~BSTEventSink() {}
+    virtual int ProcessEvent(const E& aEvent, BSTEventSource<E>* apSource) = 0;
+};
+
+template <class E>
+class BSTEventSource {
+public:
+    void RegisterSink(BSTEventSink<E>* apSink);
+};
+
+struct BSAnimationGraphEvent;
+struct BSActiveGraphIfInactiveEvent;
+namespace BGSInventoryListEvent {
+struct Event;
+}
+
+namespace AnimationSystemUtils {
+template <class E>
+struct GetEventSourcePointersFunctor {
+    GetEventSourcePointersFunctor(BSScrapArray<BSTEventSource<E>*>& arSources) : rSources(arSources), bDone(false) {}
+
+    BSScrapArray<BSTEventSource<E>*>& rSources;
+    bool bDone;
+};
+}
+
+class BSAnimationGraphManager : public BSTEventSink<BSAnimationGraphEvent>, public BSIntrusiveRefCounted {
+public:
+    virtual ~BSAnimationGraphManager();
+    template <class F>
+    void ForEachAnimationGraph(F& arFunctor);
+};
+
+class IAnimationGraphManagerHolder {
+public:
+    virtual ~IAnimationGraphManagerHolder();
+    virtual bool NotifyAnimationGraphImpl(const BSFixedString& aEventName);
+    virtual void EventSuccessfullyProcessed();
+    virtual void ModifyInitialAnimationStateImpl(bool abUnk);
+    virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>& arspManager) const;
+};
+
+class BSHandleRefObject {
+public:
+    virtual ~BSHandleRefObject();
+
+    uint32_t uiRefCount;
+};
+
+class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSActiveGraphIfInactiveEvent>,
+                      public BSTEventSink<BSAnimationGraphEvent>, public BSTEventSink<BGSInventoryListEvent::Event>,
+                      public IAnimationGraphManagerHolder {
+};
+
 namespace BSScript {
-class IVirtualMachine;
+class IVMSaveLoadInterface;
+class Object;
+}
+
+class BSStorage : public BSIntrusiveRefCounted {
+public:
+    virtual ~BSStorage();
+    virtual uint64_t GetSize() const;
+    virtual uint64_t GetPosition() const;
+    virtual int Seek(uint64_t aOffset, int aSeekMode) const;
+    virtual int Read(uint64_t aNumBytes, void* apBytes) const;
+
+    void* upStreamBuffer;
+    bool UseStreamBuffer;
+};
+
+template <class T>
+inline bool ReadValue(const BSStorage& aStorage, T& arValue)
+{
+    __declspec(align(8)) T value;   // Q14: aligned so each read temporary gets its own stack slot, as in the game
+    if (aStorage.Read(sizeof(T), &value) == 0) {
+        arValue = value;
+        return true;
+    }
+    return false;
 }
 
 namespace GameScript {
+bool ReadFormIDFromSave(const BSStorage& aStorage, unsigned int& auiFormID);
+}
 
-// Waits for animation events on behalf of scripts (fields not used here).  src: PC_PDB_2019
-class AnimCallbackMgr {
-public:
-    // An animation event of a form.  src: PC_PDB_2019 (layout)
-    struct AnimEvent {
-        uint32_t uiFormID;
-        BSFixedString sEventName;
-    };
-
-    bool AddLatent(const AnimEvent& akEvent, BSScript::IVirtualMachine* apVM, uint32_t auiStackID);
-    bool AddLatent(const BSTArray<AnimEvent, BSTArrayHeapAllocator>& akEvents, BSScript::IVirtualMachine* apVM, uint32_t auiStackID);
+struct BSTScatterTableDefaultKVStorage {
+    template <class E>
+    static auto GetKey(const E& entry) -> decltype((entry.first)) { return entry.first; }
+    template <class E>
+    static auto GetValue(E& entry) -> decltype((entry.second)) { return entry.second; }
+    template <class E, class K, class V>
+    static void Construct(E& entry, const K& key, const V& value)
+    {
+        entry.first = key;
+        entry.second = value;
+    }
 };
 
-// Waits for the one event.
-// src: PC_PDB_2019 0x1412caf30
-bool AnimCallbackMgr::AddLatent(const AnimEvent& akEvent, BSScript::IVirtualMachine* apVM, uint32_t auiStackID)
+template <class K, class V, class Storage>
+struct BSTScatterTableEntry {
+    bool IsEmpty() const { return !next; }
+    const K& GetKey() const { return Storage::GetKey(*this); }
+    V& GetValue() { return Storage::GetValue(*this); }
+    BSTScatterTableEntry* GetNext() const { return next; }
+    void SetNext(BSTScatterTableEntry* entry) { next = entry; }
+    void Construct(const K& key, const V& value, BSTScatterTableEntry* nextEntry)
+    {
+        Storage::Construct(*this, key, value);
+        next = nextEntry;
+    }
+    void Relocate(const BSTScatterTableEntry& other) { memcpy_s(this, sizeof(BSTScatterTableEntry), &other, sizeof(other)); }
+
+    K first;
+    V second;
+    BSTScatterTableEntry* next;
+};
+
+template <class K>
+struct BSTScatterTableDefaultHashPolicy {
+    static bool Equal(const K& left, const K& right) { return left == right; }
+    static unsigned int Hash(const K& key)
+    {
+        unsigned int hash;
+        BSCRC32::GenerateCRC(hash, reinterpret_cast<uint64_t>(key), 0);
+        return hash;
+    }
+};
+
+template <>
+struct BSTScatterTableDefaultHashPolicy<BSFixedString> {
+    static bool Equal(const BSFixedString& left, const BSFixedString& right) { return left.pData == right.pData; }
+    static unsigned int Hash(const BSFixedString& key)
+    {
+        unsigned int hash;
+        BSCRC32::GenerateCRC(hash, reinterpret_cast<uint64_t>(key.pData), 0);
+        return hash;
+    }
+};
+
+template <class E>
+struct BSTScatterTableHeapAllocator {
+    uint64_t unk00;
+    E* entries;
+};
+
+template <class K, class V, class Storage, class HashPolicy, class Allocator, unsigned int MinSize>
+struct BSTScatterTableTraits {
+    typedef K Key;
+    typedef V Value;
+    typedef Allocator AllocatorType;
+    typedef HashPolicy Hasher;
+    typedef BSTScatterTableEntry<K, V, Storage> Entry;
+};
+
+template <class Traits>
+class BSTScatterTableKernel {
+public:
+    typedef typename Traits::Key Key;
+    typedef typename Traits::Value Value;
+    typedef typename Traits::Entry Entry;
+
+    struct NoOpPreviousValueFunctor {
+        void operator()(const Value&) const {}
+    };
+
+    static void NoOpFunctor(const Key& key, const Value& value);
+
+    Entry* GetEntry(Entry* table, unsigned int hash) const { return table + (hash & (size - 1)); }
+
+    Entry* GetNewEntry();
+
+    template <class F>
+    bool SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor);
+
+    BSTScatterTableKernel(Entry* marker) : size(0), freeCount(0), lastFree(0), sentinel(marker) {}
+
+    uint32_t unk00;
+    uint32_t size;
+    uint32_t freeCount;
+    uint32_t lastFree;
+    Entry* sentinel;
+};
+
+// @f4-second-body 0x1412ced10
+template <class Traits>
+template <class F>
+bool BSTScatterTableKernel<Traits>::SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor)
 {
-    Unknown_ContextScope scope(0x12);
-    BSTArray<AnimEvent, BSTArrayHeapAllocator> kevents;
-    kevents.Add(akEvent);
-    return AddLatent(kevents, apVM, auiStackID);
+    if (table) {
+        Entry* entry = GetEntry(table, hash);
+        if (entry->IsEmpty()) {
+            entry->Construct(key, value, sentinel);
+            --freeCount;
+            return true;
+        }
+
+        Entry* current = entry;
+        do {
+            if (Traits::Hasher::Equal(current->GetKey(), key)) {
+                functor(current->GetValue());
+                current->GetValue() = value;
+                return true;
+            }
+            current = current->GetNext();
+        } while (current != sentinel);
+
+        Entry* fresh = GetNewEntry();
+        if (fresh) {
+            Entry* home = GetEntry(table, Traits::Hasher::Hash(entry->GetKey()));
+            if (entry == home) {
+                fresh->Construct(key, value, entry->GetNext());
+                entry->SetNext(fresh);
+            } else {
+                while (home->GetNext() != entry)
+                    home = home->GetNext();
+                fresh->Relocate(*entry);
+                home->SetNext(fresh);
+                entry->Construct(key, value, sentinel);
+            }
+            return true;
+        }
+        return false;
+    }
+    return false;
 }
 
+template <class Traits>
+class BSTScatterTableBase : public BSTScatterTableKernel<Traits>, public Traits::AllocatorType {
+public:
+    typedef BSTScatterTableKernel<Traits> Kernel;
+
+    BSTScatterTableBase() : Kernel(reinterpret_cast<typename Kernel::Entry*>(BSTScatterTableKernel_deadbeef_AnimationEventCallback)) { this->entries = 0; }
+    ~BSTScatterTableBase() { KillTable(Kernel::NoOpFunctor, true); }
+
+    __forceinline void SetAt(const typename Kernel::Key& key, const typename Kernel::Value& value)
+    {
+        unsigned int hash = Traits::Hasher::Hash(key);
+        typename Kernel::NoOpPreviousValueFunctor functor;
+        while (!Kernel::SetAt(this->entries, hash, key, value, functor))
+            Rehash();
+    }
+
+    bool empty() const { return this->size - this->freeCount == 0; }
+
+private:
+    template <class F>
+    void KillTable(F& destroy, bool release);
+    void Rehash();
+};
+
+template <class K, class V, template <class, class> class Table>
+class BSTHashMap {
+public:
+    void SetAt(const K& key, const V& value) { table.SetAt(key, value); }
+    bool empty() const { return table.empty(); }
+
+    uint64_t unk00;
+    BSTScatterTableBase<BSTScatterTableTraits<K, V, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<K>,
+        BSTScatterTableHeapAllocator<BSTScatterTableEntry<K, V, BSTScatterTableDefaultKVStorage> >, 8> > table;
+};
+
+
+namespace GameScript {
+namespace Internal {
+
+class LatentAnimationCallback;
+class AnimationEventCallback;
+
+class CallbackList : public BSIntrusiveRefCounted {
+public:
+    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
+
+    CallbackList(unsigned int auiSenderFormID) : uiSenderFormID(auiSenderFormID) {}
+    bool Load(const BSScript::IVMSaveLoadInterface& aSaveLoadInterface, const BSStorage& aStorage, bool& arDataValid);
+    bool IsEmpty() const { return kLatentCallbacks.size == 0 && kEventCallbacks.empty(); }
+
+    unsigned int uiSenderFormID;
+    BSFixedString sEventName;
+    BSTArray<BSTSmartPointer<LatentAnimationCallback, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> kLatentCallbacks;
+    BSTHashMap<BSScript::Object*, BSTSmartPointer<AnimationEventCallback, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> kEventCallbacks;
+};
+
+inline void GetEventSourcePointers(unsigned int auiFormID, BSScrapArray<BSTEventSource<BSAnimationGraphEvent>*>& arSources)
+{
+    arSources.Clear();
+    TESForm* pform = TESForm_GetFormByNumericID(auiFormID);
+    if (pform && pform->IsReference()) {
+        BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> spmanager;
+        static_cast<TESObjectREFR*>(pform)->GetAnimationGraphManagerImpl(spmanager);
+        if (spmanager.pPtr) {
+            AnimationSystemUtils::GetEventSourcePointersFunctor<BSAnimationGraphEvent> functor(arSources);
+            spmanager->ForEachAnimationGraph(functor);
+        }
+    }
 }
-}   // namespace ns_GameScript_AnimCallbackMgr_AddLatent_BGSGameScriptAnimCallbackMgr
+
+class AnimationCallbacks : public BSTEventSink<BSAnimationGraphEvent>, public BSIntrusiveRefCounted {
+public:
+    bool Load(const BSScript::IVMSaveLoadInterface& aSaveLoadInterface, const BSStorage& aStorage, bool& arGraphUnloaded, bool& arDataValid);
+
+    unsigned int uiFormID;
+    BSTHashMap<BSFixedString, BSTSmartPointer<CallbackList, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> kCallbackList;
+};
+
+}
+}
+
+// src: PC_PDB_2019 0x1412cab20
+bool GameScript::Internal::AnimationCallbacks::Load(BSScript::IVMSaveLoadInterface const& aSaveLoadInterface, BSStorage const& aStorage, bool& arGraphUnloaded, bool& arDataValid)
+{
+    bool bRead = ReadFormIDFromSave(aStorage, uiFormID);
+    arGraphUnloaded = false;
+    unsigned int uiCount = 0;
+    bool bResult = bRead && ReadValue(aStorage, uiCount);
+
+    BSTSmartPointer<CallbackList, BSTSmartPointerIntrusiveRefCount> spcallbackList;
+    for (unsigned int i = 0; i < uiCount; ++i) {
+        if (!bResult)
+            break;
+        spcallbackList = new CallbackList(uiFormID);
+        bResult = spcallbackList->Load(aSaveLoadInterface, aStorage, arDataValid);
+        if (bResult && !spcallbackList->IsEmpty())
+            kCallbackList.SetAt(spcallbackList->sEventName, spcallbackList);
+    }
+
+    if (bResult) {
+        BSScrapArray<BSTEventSource<BSAnimationGraphEvent>*> sources;
+        GetEventSourcePointers(uiFormID, sources);
+        bool hasSources = false;
+        bool& rhasSources = hasSources;   // Q14: the flag is set through a reference
+        BSTEventSource<BSAnimationGraphEvent>** it = sources.begin();
+        BSTEventSource<BSAnimationGraphEvent>** itEnd = sources.end();
+        BSTEventSource<BSAnimationGraphEvent>**& iter = it;   // Q14: the walk goes through a reference
+        for (; iter != itEnd; ++iter) {
+            if (*iter) {
+                rhasSources = true;
+                (*iter)->RegisterSink(this);
+            }
+        }
+        if (!hasSources)
+            arGraphUnloaded = true;
+    }
+    return bResult;
+}
+}   // namespace ns_GameScript_Internal_AnimationCallbacks_Load
+#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x1412cb080
-namespace ns_GameScript_AnimCallbackMgr_AddLatent_BGSGameScriptAnimCallbackMgr_2 {
+namespace ns_GameScript_AnimCallbackMgr_AddLatent_BSTArray {
 // src: PC_PDB_2019 (GameScript::AnimCallbackMgr::AddLatent)
 
 // src: PC_PDB_2019 (TLS memory context at .tls+0x9c0)
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 class AutoMemContext {
 public:
-    explicit AutoMemContext(uint32_t auiContext) : uiOldContext(etMemContextS_2) {
-        etMemContextS_2 = auiContext;
+    explicit AutoMemContext(uint32_t auiContext) : uiOldContext(etMemContextS) {
+        etMemContextS = auiContext;
     }
     ~AutoMemContext() {
-        etMemContextS_2 = uiOldContext;
+        etMemContextS = uiOldContext;
     }
 
 private:
@@ -2370,7 +3344,7 @@ bool AnimCallbackMgr::AddLatent(
 }
 
 } // namespace GameScript
-}   // namespace ns_GameScript_AnimCallbackMgr_AddLatent_BGSGameScriptAnimCallbackMgr_2
+}   // namespace ns_GameScript_AnimCallbackMgr_AddLatent_BSTArray
 
 // @f4 0x1412cb290
 namespace ns_GameScript_AnimCallbackMgr_AddEvent {
@@ -2480,11 +3454,11 @@ class AutoMemContext
 {
 public:
     AutoMemContext(MEM_CONTEXT eContext, bool bUnknown, const char* pFile, int iLine)
-        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS_2))
+        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS))
     {
-        etMemContextS_2 = eContext;
+        etMemContextS = eContext;
     }
-    ~AutoMemContext() { etMemContextS_2 = eOldContext; }
+    ~AutoMemContext() { etMemContextS = eOldContext; }
 
     MEM_CONTEXT eOldContext;
 };
@@ -2731,18 +3705,18 @@ struct UpdateTarget {
     UpdateState* state;
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2; // src: reasoned name
+extern __declspec(thread) uint32_t etMemContextS; // src: reasoned name
 // src: reasoned name for the scoped change to the allocation context.
 class ScopedMemoryContext {
 public:
-    explicit ScopedMemoryContext(uint32_t context) : previous(etMemContextS_2)
+    explicit ScopedMemoryContext(uint32_t context) : previous(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
 
     void Restore() const
     {
-        etMemContextS_2 = previous;
+        etMemContextS = previous;
     }
 
 private:
@@ -2753,9 +3727,9 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
 void BSTObjectArenaScrapAllocBase_ctor(void** allocator);
-void BSTObjectArena_dtor_BGSGameScriptAnimCallbackMgr(UpdateBuffer* buffer);
+void BSTObjectArena_dtor_GameScript(UpdateBuffer* buffer);
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spinCount);
-void BSTScatterTableBase_ConditionalRemoveImpl_GameScript_CleanupCallbacksFunctor(UpdateState** state, UpdateBuffer* buffer);
+void BSTScatterTableBase_ConditionalRemoveImpl_AnimationCallbacks(UpdateState** state, UpdateBuffer* buffer);
 void BSScript_Object_IncRef(ReferencedResource* resource);
 int BSScript_Object_DecRef(ReferencedResource* resource);
 void BSScript_Object_dtor(ReferencedResource* resource);
@@ -2799,7 +3773,7 @@ void UpdateTarget::UpdateResourceState(const ResourceHandle& source)
 
     {
         ScopedStateLock stateLock(&lock);
-        BSTScatterTableBase_ConditionalRemoveImpl_GameScript_CleanupCallbacksFunctor(&state, &buffer);
+        BSTScatterTableBase_ConditionalRemoveImpl_AnimationCallbacks(&state, &buffer);
     }
 
     ReferencedResource* resource = buffer.resource;
@@ -2809,7 +3783,7 @@ void UpdateTarget::UpdateResourceState(const ResourceHandle& source)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(resource, false);
     }
-    BSTObjectArena_dtor_BGSGameScriptAnimCallbackMgr(&buffer);
+    BSTObjectArena_dtor_GameScript(&buffer);
     memoryContext.Restore();
 }
 }   // namespace ns_GameScript_AnimCallbackMgr_RemoveAllEvents
@@ -2899,7 +3873,7 @@ public:
 };
 }
 
-void BSTScatterTableBase_ForEachImpl_BGSGameScriptAnimCallbackMgr_2(const GameScript::AnimCallbackMgr::EventMap* apMap, GameScript::AnimCallbackMgr::SaveFunctor& arFunctor);
+void BSTScatterTableBase_ForEachImpl_AnimationCallbacks_SaveMapFunctor(const GameScript::AnimCallbackMgr::EventMap* apMap, GameScript::AnimCallbackMgr::SaveFunctor& arFunctor);
 
 // src: PC_PDB_2019 0x1412cb620
 bool GameScript::AnimCallbackMgr::SaveGame(const BSScript::IVMSaveLoadInterface& akSaveLoadInterface, BSStorage& arkStorage) const
@@ -2912,21 +3886,627 @@ bool GameScript::AnimCallbackMgr::SaveGame(const BSScript::IVMSaveLoadInterface&
         kfunctor.bResult = true;
         kfunctor.pStorage = &arkStorage;
         kfunctor.pInterface = &akSaveLoadInterface;
-        BSTScatterTableBase_ForEachImpl_BGSGameScriptAnimCallbackMgr_2(&kEvents, kfunctor);
+        BSTScatterTableBase_ForEachImpl_AnimationCallbacks_SaveMapFunctor(&kEvents, kfunctor);
         bResult = kfunctor.bResult;
     }
     return bResult;
 }
 }   // namespace ns_GameScript_AnimCallbackMgr_SaveGame
 
-// @f4 0x1412cba80
-namespace ns_GameScript_AnimCallbackMgr_DropAllRunningData {
-extern __declspec(thread) unsigned int etMemContextS_2;
+// @f4 0x1412cb710
+#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_GameScript_AnimCallbackMgr_LoadGame {
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+
+extern char BSTScatterTableKernel_deadbeef_CallbackList[];
+extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int auiFormID);
+
+template <class T0, class T1>
+struct BSTDefaultScatterTable;
+
+namespace BSCRC32 {
+void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
+}
+
+extern __declspec(thread) unsigned int etMemContextS;
 
 class AutoMemContext {
 public:
-    AutoMemContext(uint32_t context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~AutoMemContext() { etMemContextS_2 = previous; }
+    AutoMemContext(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
+    ~AutoMemContext() { etMemContextS = previous; }
+
+    uint32_t previous;
+};
+
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    BSTArray() {}
+    ~BSTArray()
+    {
+        T* items = static_cast<T*>(this->QBuffer());
+        if (items) {
+            uint32_t count = size;
+            for (uint32_t i = 0; i < count; ++i)
+                items[i].~T();
+            this->Deallocate();
+            size = 0;
+        }
+    }
+    void Clear()
+    {
+        T* items = static_cast<T*>(this->QBuffer());
+        if (items) {
+            uint32_t count = size;
+            for (uint32_t i = 0; i < count; ++i)
+                items[i].~T();
+            this->Deallocate();
+            size = 0;
+        }
+    }
+    class iterator {
+    public:
+        iterator(T* apItem) : item(apItem) {}
+        iterator(const iterator& o) : item(o.item) {}
+        T& operator*() const { return *item; }
+        bool operator!=(const iterator& other) const { return item != other.item; }
+        iterator& operator++()
+        {
+            ++item;
+            return *this;
+        }
+
+        T* item;
+    };
+
+    __forceinline T* begin()
+    {
+        if (!size)
+            return 0;
+        return static_cast<T*>(this->data);
+    }
+    __forceinline T* end()
+    {
+        if (!size)
+            return 0;
+        return static_cast<T*>(this->data) + size;
+    }
+};
+
+template <class T>
+class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {
+};
+
+struct BSTSmartPointerIntrusiveRefCount {
+    template <class T>
+    static void Acquire(T* object) { object->IncRef(); }
+    template <class T>
+    static void Release(T* object)
+    {
+        if (!object->DecRef())
+            delete object;
+    }
+};
+
+template <class T, class Manager = BSTSmartPointerIntrusiveRefCount>
+class BSTSmartPointer {
+public:
+    BSTSmartPointer() : pPtr(0) {}
+    BSTSmartPointer(const BSTSmartPointer& other) : pPtr(other.pPtr)
+    {
+        if (pPtr)
+            Manager::Acquire(pPtr);
+    }
+    ~BSTSmartPointer()
+    {
+        T* object = pPtr;
+        if (object)
+            Manager::Release(object);
+    }
+    BSTSmartPointer& operator=(const BSTSmartPointer& other)
+    {
+        T* previous = pPtr;
+        if (previous != other.pPtr) {
+            T* object = other.pPtr;
+            if (object)
+                Manager::Acquire(object);
+            pPtr = object;
+            if (previous)
+                Manager::Release(previous);
+        }
+        return *this;
+    }
+    BSTSmartPointer& operator=(T* object)
+    {
+        if (object != pPtr) {
+            T* previous = pPtr;
+            if (object)
+                Manager::Acquire(object);
+            pPtr = object;
+            if (previous)
+                Manager::Release(previous);
+        }
+        return *this;
+    }
+    void reset()
+    {
+        T* previous = pPtr;
+        if (previous) {
+            pPtr = 0;
+            Manager::Release(previous);
+        }
+    }
+    T* operator->() const { return pPtr; }
+    operator T*() const { return pPtr; }
+
+    T* pPtr;
+};
+
+class BSIntrusiveRefCounted {
+public:
+    BSIntrusiveRefCounted() : uiRefCount(0) {}
+    void IncRef() { _InterlockedIncrement(&uiRefCount); }
+    unsigned int DecRef() { return _InterlockedExchangeAdd(&uiRefCount, -1) - 1; }
+
+    long uiRefCount;
+};
+
+template <class E>
+class BSTEventSource;
+
+template <class E>
+class BSTEventSink {
+public:
+    virtual ~BSTEventSink() {}
+    virtual int ProcessEvent(const E& aEvent, BSTEventSource<E>* apSource) = 0;
+};
+
+template <class E>
+class BSTEventSource {
+public:
+    void RegisterSink(BSTEventSink<E>* apSink);
+};
+
+struct BSAnimationGraphEvent;
+struct BSActiveGraphIfInactiveEvent;
+namespace BGSInventoryListEvent {
+struct Event;
+}
+
+namespace AnimationSystemUtils {
+template <class E>
+struct GetEventSourcePointersFunctor {
+    GetEventSourcePointersFunctor(BSScrapArray<BSTEventSource<E>*>& arSources) : rSources(arSources), bDone(false) {}
+
+    BSScrapArray<BSTEventSource<E>*>& rSources;
+    bool bDone;
+};
+}
+
+class BSAnimationGraphManager : public BSTEventSink<BSAnimationGraphEvent>, public BSIntrusiveRefCounted {
+public:
+    virtual ~BSAnimationGraphManager();
+    template <class F>
+    void ForEachAnimationGraph(F& arFunctor);
+};
+
+class IAnimationGraphManagerHolder {
+public:
+    virtual ~IAnimationGraphManagerHolder();
+    virtual bool NotifyAnimationGraphImpl(const BSFixedString& aEventName);
+    virtual void EventSuccessfullyProcessed();
+    virtual void ModifyInitialAnimationStateImpl(bool abUnk);
+    virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>& arspManager) const;
+};
+
+class BSHandleRefObject {
+public:
+    virtual ~BSHandleRefObject();
+
+    uint32_t uiRefCount;
+};
+
+class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSActiveGraphIfInactiveEvent>,
+                      public BSTEventSink<BSAnimationGraphEvent>, public BSTEventSink<BGSInventoryListEvent::Event>,
+                      public IAnimationGraphManagerHolder {
+};
+
+struct BSTScatterTableDefaultKVStorage {
+    template <class E>
+    static auto GetKey(const E& entry) -> decltype((entry.first)) { return entry.first; }
+    template <class E>
+    static auto GetValue(E& entry) -> decltype((entry.second)) { return entry.second; }
+    template <class E, class K, class V>
+    static void Construct(E& entry, const K& key, const V& value)
+    {
+        entry.first = key;
+        entry.second = value;
+    }
+};
+
+template <class K, class V, class Storage>
+struct BSTScatterTableEntry {
+    bool IsEmpty() const { return !next; }
+    const K& GetKey() const { return Storage::GetKey(*this); }
+    V& GetValue() { return Storage::GetValue(*this); }
+    BSTScatterTableEntry* GetNext() const { return next; }
+    void SetNext(BSTScatterTableEntry* entry) { next = entry; }
+    void Construct(const K& key, const V& value, BSTScatterTableEntry* nextEntry)
+    {
+        Storage::Construct(*this, key, value);
+        next = nextEntry;
+    }
+    void Relocate(const BSTScatterTableEntry& other) { memcpy_s(this, sizeof(BSTScatterTableEntry), &other, sizeof(other)); }
+
+    K first;
+    V second;
+    BSTScatterTableEntry* next;
+};
+
+template <class K>
+struct BSTScatterTableDefaultHashPolicy {
+    static bool Equal(const K& left, const K& right) { return left == right; }
+    static unsigned int Hash(const K& key)
+    {
+        unsigned int hash;
+        BSCRC32::GenerateCRC(hash, key, 0);
+        return hash;
+    }
+};
+
+template <class E>
+struct BSTScatterTableHeapAllocator {
+    uint64_t unk00;
+    E* entries;
+};
+
+template <class K, class V, class Storage, class HashPolicy, class Allocator, unsigned int MinSize>
+struct BSTScatterTableTraits {
+    typedef K Key;
+    typedef V Value;
+    typedef Allocator AllocatorType;
+    typedef HashPolicy Hasher;
+    typedef BSTScatterTableEntry<K, V, Storage> Entry;
+};
+
+template <class Traits>
+class BSTScatterTableKernel {
+public:
+    typedef typename Traits::Key Key;
+    typedef typename Traits::Value Value;
+    typedef typename Traits::Entry Entry;
+
+    struct NoOpPreviousValueFunctor {
+        void operator()(const Value&) const {}
+    };
+
+    Entry* GetEntry(Entry* table, unsigned int hash) const { return table + (hash & (size - 1)); }
+
+    const Entry* GetAt(const Entry* table, unsigned int hash, const Key& key) const
+    {
+        const Entry* found = 0;
+        if (table) {
+            const Entry* entry = table + (hash & (size - 1));
+            if (entry && entry->next) {
+                do {
+                    if (entry->first == key) {
+                        found = entry;
+                        break;
+                    }
+                    entry = entry->next;
+                } while (entry && entry != sentinel);
+            }
+        }
+        return found;
+    }
+
+    template <class T>
+    bool GetAt(const Entry* table, unsigned int hash, const Key& key, T& value) const;
+
+    struct AlwaysMatchFunctor {
+        bool operator()(const Value&) const { return true; }
+    };
+
+    template <class F>
+    bool ConditionalRemoveAt(Entry* table, unsigned int hash, const Key& key, F& functor);
+
+    Entry* GetNewEntry();
+
+    template <class F>
+    bool SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor);
+
+    BSTScatterTableKernel(Entry* marker) : size(0), freeCount(0), lastFree(0), sentinel(marker) {}
+
+    uint32_t unk00;
+    uint32_t size;
+    uint32_t freeCount;
+    uint32_t lastFree;
+    Entry* sentinel;
+};
+
+// @f4-second-body 0x1412ce960
+template <class Traits>
+template <class F>
+bool BSTScatterTableKernel<Traits>::SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor)
+{
+    if (table) {
+        Entry* entry = GetEntry(table, hash);
+        if (entry->IsEmpty()) {
+            entry->Construct(key, value, sentinel);
+            --freeCount;
+            return true;
+        }
+
+        Entry* current = entry;
+        do {
+            if (Traits::Hasher::Equal(current->GetKey(), key)) {
+                functor(current->GetValue());
+                current->GetValue() = value;
+                return true;
+            }
+            current = current->GetNext();
+        } while (current != sentinel);
+
+        Entry* fresh = GetNewEntry();
+        if (fresh) {
+            Entry* home = GetEntry(table, Traits::Hasher::Hash(entry->GetKey()));
+            if (entry == home) {
+                fresh->Construct(key, value, entry->GetNext());
+                entry->SetNext(fresh);
+            } else {
+                while (home->GetNext() != entry)
+                    home = home->GetNext();
+                fresh->Relocate(*entry);
+                home->SetNext(fresh);
+                entry->Construct(key, value, sentinel);
+            }
+            return true;
+        }
+        return false;
+    }
+    return false;
+}
+
+// @f4-second-body 0x1412ce290
+template <class Traits>
+template <class T>
+bool BSTScatterTableKernel<Traits>::GetAt(const Entry* table, unsigned int hash, const Key& key, T& value) const
+{
+    const Entry* entry = GetAt(table, hash, key);
+    bool found = entry != 0;
+    if (found)
+        value = entry->second;
+    return found;
+}
+
+template <class Traits>
+class BSTScatterTableBase : public BSTScatterTableKernel<Traits>, public Traits::AllocatorType {
+public:
+    typedef BSTScatterTableKernel<Traits> Kernel;
+
+    BSTScatterTableBase() : Kernel(reinterpret_cast<typename Kernel::Entry*>(BSTScatterTableKernel_deadbeef_CallbackList)) { this->entries = 0; }
+
+    bool GetAtImpl(const typename Kernel::Key& key, typename Kernel::Value& value) const
+    {
+        unsigned int hash = Traits::Hasher::Hash(key);
+        return Kernel::GetAt(this->entries, hash, key, value);
+    }
+
+    __forceinline void SetAt(const typename Kernel::Key& key, const typename Kernel::Value& value)
+    {
+        unsigned int hash = Traits::Hasher::Hash(key);
+        typename Kernel::NoOpPreviousValueFunctor functor;
+        while (!Kernel::SetAt(this->entries, hash, key, value, functor))
+            Rehash();
+    }
+
+    bool RemoveAt(const typename Kernel::Key& key)
+    {
+        unsigned int hash = Traits::Hasher::Hash(key);
+        typename Kernel::AlwaysMatchFunctor functor;
+        return Kernel::ConditionalRemoveAt(this->entries, hash, key, functor);
+    }
+
+private:
+    void Rehash();
+};
+
+template <class K, class V, template <class, class> class Table>
+class BSTHashMap {
+public:
+    bool GetAt(const K& key, V& value) const { return table.GetAtImpl(key, value); }
+    __forceinline void SetAt(const K& key, const V& value) { table.SetAt(key, value); }
+    bool RemoveAt(const K& key) { return table.RemoveAt(key); }
+    unsigned int size() const { return table.size - table.freeCount; }
+    bool empty() const { return size() == 0; }
+
+    uint64_t unk00;
+    BSTScatterTableBase<BSTScatterTableTraits<K, V, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<K>,
+        BSTScatterTableHeapAllocator<BSTScatterTableEntry<K, V, BSTScatterTableDefaultKVStorage> >, 8> > table;
+};
+
+
+namespace BSScript {
+class IVMSaveLoadInterface;
+}
+class BSStorage;
+
+namespace GameScript {
+namespace Internal {
+
+class AnimationCallbacks : public BSTEventSink<BSAnimationGraphEvent>, public BSIntrusiveRefCounted {
+public:
+    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
+
+    AnimationCallbacks() : uiFormID(0) {}
+    virtual ~AnimationCallbacks();
+    bool Load(const BSScript::IVMSaveLoadInterface& aSaveLoadInterface, const BSStorage& aStorage, bool& arGraphUnloaded, bool& arDataValid);
+    virtual int ProcessEvent(const BSAnimationGraphEvent& aEvent, BSTEventSource<BSAnimationGraphEvent>* apSource);
+    void ReceivedEvent(const BSFixedString& aEvent);
+    unsigned int GetFormID() const { return uiFormID; }
+    bool IsComplete() const { return unk10.table.size == unk10.table.freeCount; }
+
+    unsigned int uiFormID;
+    BSTHashMap<unsigned int, unsigned int, BSTDefaultScatterTable> unk10;
+};
+
+}
+
+}
+
+class BSStorage : public BSIntrusiveRefCounted {
+public:
+    virtual ~BSStorage();
+    virtual uint64_t GetSize() const;
+    virtual uint64_t GetPosition() const;
+    virtual int Seek(uint64_t aOffset, int aSeekMode) const;
+    virtual int Read(uint64_t aNumBytes, void* apBytes) const;
+
+    void* upStreamBuffer;
+    bool UseStreamBuffer;
+};
+
+extern BSFixedString FixedStrings_strGraphDeleting;
+
+class BSTObjectArenaScrapAllocBase {
+public:
+    BSTObjectArenaScrapAllocBase();
+
+    uint64_t unk00;
+};
+
+struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
+    void* Allocate(unsigned int auiSize) const;
+};
+
+template <class T, class Alloc, int N>
+class BSTObjectArena : public Alloc {
+public:
+    struct Page {
+        char data[N * sizeof(T)];
+        Page* pNext;
+    };
+
+    BSTObjectArena() : pHead(0), ppTail(&pHead), pCurr(0), unk20(_mm_setzero_si128()), pCurrHeadPos(0), uiSize(0) {}
+    ~BSTObjectArena();
+
+    void* Reserve()
+    {
+        if (!pCurr || pCurrAddPos == pCurr->data + sizeof(pCurr->data)) {
+            Page* pPage = pAvail;
+            if (pPage)
+                pAvail = pPage->pNext;
+            else
+                pPage = static_cast<Page*>(this->Allocate(sizeof(Page)));
+            if (pPage) {
+                pPage->pNext = 0;
+                *ppTail = pPage;
+                ppTail = &pPage->pNext;
+            }
+            pCurr = pPage;
+            pCurrAddPos = pPage->data;
+            pCurrHeadPos = pCurrHeadPos ? pCurrHeadPos : pPage->data;
+        }
+        ++uiSize;
+        char* pRet = pCurrAddPos;
+        pCurrAddPos += sizeof(T);
+        return pRet;
+    }
+
+    void Add(const T& arValue)
+    {
+        void* pMem = Reserve();
+        if (pMem)
+            new (pMem) T(arValue);
+    }
+
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    union {
+        __m128i unk20;   // Q14: pAvail and pCurrAddPos, zeroed in one SSE store
+        struct {
+            Page* pAvail;
+            char* pCurrAddPos;
+        };
+    };
+    char* pCurrHeadPos;
+    unsigned int uiSize;
+};
+
+namespace GameScript {
+
+class AnimCallbackMgr {
+private:
+    bool GetOrCreateCallback(unsigned int auiFormID, BSTSmartPointer<Internal::AnimationCallbacks, BSTSmartPointerIntrusiveRefCount>& arpCallbackObj);
+    void ProcessAnimationEvent(const BSTSmartPointer<Internal::AnimationCallbacks, BSTSmartPointerIntrusiveRefCount>& arspCallbacks, const BSFixedString& aEventName);
+
+    uint32_t unk00;
+    BSSpinLock kWaitingObjectsLock;
+    BSTHashMap<unsigned int, BSTSmartPointer<Internal::AnimationCallbacks, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> kWaitingObjects;
+public:
+  bool LoadGame(BSScript::IVMSaveLoadInterface const& aSaveLoadInterface, BSStorage const& aStorage, bool& arDataValid);
+};
+
+
+}
+
+// @f4-second-body 0x1412cbd10
+inline void GameScript::AnimCallbackMgr::ProcessAnimationEvent(const BSTSmartPointer<Internal::AnimationCallbacks, BSTSmartPointerIntrusiveRefCount>& aspSender, const BSFixedString& aEvent)
+{
+    BSAutoLock<BSSpinLock> lock(kWaitingObjectsLock);
+    aspSender->ReceivedEvent(aEvent);
+    if (aspSender->IsComplete()) {
+        AutoMemContext context(0x12);
+        unsigned int handle = aspSender->uiFormID;
+        kWaitingObjects.RemoveAt(handle);
+    }
+}
+
+// src: PC_PDB_2019 0x1412cb710
+bool GameScript::AnimCallbackMgr::LoadGame(BSScript::IVMSaveLoadInterface const& aSaveLoadInterface, BSStorage const& aStorage, bool& arDataValid)
+{
+    AutoMemContext context(0x12);
+    BSTObjectArena<BSTSmartPointer<Internal::AnimationCallbacks, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32> unloadedCallbacks;
+    BSAutoLock<BSSpinLock> lock(kWaitingObjectsLock);
+    __declspec(align(8)) unsigned int uiRead;
+    int iError = aStorage.Read(4, &uiRead);
+    unsigned int uiCount = iError == 0 ? uiRead : 0;
+    bool bResult = iError == 0;
+    BSTSmartPointer<Internal::AnimationCallbacks, BSTSmartPointerIntrusiveRefCount> spnewCallbacks;
+    for (unsigned int i = 0; i < uiCount; ++i) {
+        if (!bResult)
+            break;
+        bool graphUnloaded = false;
+        spnewCallbacks = new Internal::AnimationCallbacks();
+        bResult = spnewCallbacks->Load(aSaveLoadInterface, aStorage, graphUnloaded, arDataValid);
+        if (bResult && !spnewCallbacks->unk10.empty()) {
+            if (graphUnloaded) {
+                ProcessAnimationEvent(spnewCallbacks, FixedStrings_strGraphDeleting);
+                unloadedCallbacks.Add(spnewCallbacks);
+            } else {
+                kWaitingObjects.SetAt(spnewCallbacks->GetFormID(), spnewCallbacks);
+            }
+        }
+    }
+    return bResult;
+}
+}   // namespace ns_GameScript_AnimCallbackMgr_LoadGame
+#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
+// @f4 0x1412cba80
+namespace ns_GameScript_AnimCallbackMgr_DropAllRunningData {
+extern __declspec(thread) unsigned int etMemContextS;
+
+class AutoMemContext {
+public:
+    AutoMemContext(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
+    ~AutoMemContext() { etMemContextS = previous; }
 
     uint32_t previous;
 };
@@ -3002,7 +4582,7 @@ struct CallbacksEntry {
     ~CallbacksEntry() { next = 0; }
 };
 
-extern "C" void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptAnimCallbackMgr(const unsigned int& key, CallbacksPointer& value);
+extern "C" void BSTScatterTableKernel_NoOpFunctor_AnimationCallbacks(const unsigned int& key, CallbacksPointer& value);
 
 struct CallbacksTable {
     __forceinline void Clear()
@@ -3013,7 +4593,7 @@ struct CallbacksTable {
             while (count) {
                 --count;
                 if (entry->next) {
-                    BSTScatterTableKernel_NoOpFunctor_BGSGameScriptAnimCallbackMgr(entry->first, entry->second);
+                    BSTScatterTableKernel_NoOpFunctor_AnimationCallbacks(entry->first, entry->second);
                     entry->~CallbacksEntry();
                 }
                 ++entry;
@@ -3077,12 +4657,12 @@ class BSTHashMap;
 template <class T0, class T1>
 struct BSTDefaultScatterTable;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 
 class AutoMemContext {
 public:
-    AutoMemContext(uint32_t context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~AutoMemContext() { etMemContextS_2 = previous; }
+    AutoMemContext(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
+    ~AutoMemContext() { etMemContextS = previous; }
 
     uint32_t previous;
 };
@@ -3296,47 +4876,536 @@ void AnimCallbackMgr::ProcessAnimationEvent(const BSTSmartPointer<Internal::Anim
 }
 }   // namespace ns_GameScript_AnimCallbackMgr_ProcessAnimationEvent
 
+// @f4 0x1412cbe00
+#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_GameScript_AnimCallbackMgr_GetOrCreateCallback {
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+
+extern char BSTScatterTableKernel_deadbeef_CallbackList[];
+extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int auiFormID);
+
+template <class T0, class T1>
+struct BSTDefaultScatterTable;
+
+namespace BSCRC32 {
+void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
+}
+
+extern __declspec(thread) unsigned int etMemContextS;
+
+class AutoMemContext {
+public:
+    AutoMemContext(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
+    ~AutoMemContext() { etMemContextS = previous; }
+
+    uint32_t previous;
+};
+
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    BSTArray() {}
+    ~BSTArray()
+    {
+        T* items = static_cast<T*>(this->QBuffer());
+        if (items) {
+            uint32_t count = size;
+            for (uint32_t i = 0; i < count; ++i)
+                items[i].~T();
+            this->Deallocate();
+            size = 0;
+        }
+    }
+    void Clear()
+    {
+        T* items = static_cast<T*>(this->QBuffer());
+        if (items) {
+            uint32_t count = size;
+            for (uint32_t i = 0; i < count; ++i)
+                items[i].~T();
+            this->Deallocate();
+            size = 0;
+        }
+    }
+    class iterator {
+    public:
+        iterator(T* apItem) : item(apItem) {}
+        iterator(const iterator& o) : item(o.item) {}
+        T& operator*() const { return *item; }
+        bool operator!=(const iterator& other) const { return item != other.item; }
+        iterator& operator++()
+        {
+            ++item;
+            return *this;
+        }
+
+        T* item;
+    };
+
+    __forceinline T* begin()
+    {
+        if (!size)
+            return 0;
+        return static_cast<T*>(this->data);
+    }
+    __forceinline T* end()
+    {
+        if (!size)
+            return 0;
+        return static_cast<T*>(this->data) + size;
+    }
+};
+
+template <class T>
+class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {
+};
+
+struct BSTSmartPointerIntrusiveRefCount {
+    template <class T>
+    static void Acquire(T* object) { object->IncRef(); }
+    template <class T>
+    static void Release(T* object)
+    {
+        if (!object->DecRef())
+            delete object;
+    }
+};
+
+template <class T, class Manager = BSTSmartPointerIntrusiveRefCount>
+class BSTSmartPointer {
+public:
+    BSTSmartPointer() : pPtr(0) {}
+    ~BSTSmartPointer()
+    {
+        T* object = pPtr;
+        if (object)
+            Manager::Release(object);
+    }
+    BSTSmartPointer& operator=(const BSTSmartPointer& other)
+    {
+        T* previous = pPtr;
+        if (previous != other.pPtr) {
+            T* object = other.pPtr;
+            if (object)
+                Manager::Acquire(object);
+            pPtr = object;
+            if (previous)
+                Manager::Release(previous);
+        }
+        return *this;
+    }
+    BSTSmartPointer& operator=(T* object)
+    {
+        T* previous = pPtr;
+        if (object != previous) {
+            if (object)
+                Manager::Acquire(object);
+            pPtr = object;
+            if (previous)
+                Manager::Release(previous);
+        }
+        return *this;
+    }
+    void reset()
+    {
+        T* previous = pPtr;
+        if (previous) {
+            pPtr = 0;
+            Manager::Release(previous);
+        }
+    }
+    T* operator->() const { return pPtr; }
+    operator T*() const { return pPtr; }
+
+    T* pPtr;
+};
+
+class BSIntrusiveRefCounted {
+public:
+    BSIntrusiveRefCounted() : uiRefCount(0) {}
+    void IncRef() { _InterlockedIncrement(&uiRefCount); }
+    unsigned int DecRef() { return _InterlockedDecrement(&uiRefCount); }
+
+    long uiRefCount;
+};
+
+template <class E>
+class BSTEventSource;
+
+template <class E>
+class BSTEventSink {
+public:
+    virtual ~BSTEventSink() {}
+    virtual int ProcessEvent(const E& aEvent, BSTEventSource<E>* apSource) = 0;
+};
+
+template <class E>
+class BSTEventSource {
+public:
+    void RegisterSink(BSTEventSink<E>* apSink);
+};
+
+struct BSAnimationGraphEvent;
+struct BSActiveGraphIfInactiveEvent;
+namespace BGSInventoryListEvent {
+struct Event;
+}
+
+namespace AnimationSystemUtils {
+template <class E>
+struct GetEventSourcePointersFunctor {
+    GetEventSourcePointersFunctor(BSScrapArray<BSTEventSource<E>*>& arSources) : rSources(arSources), bDone(false) {}
+
+    BSScrapArray<BSTEventSource<E>*>& rSources;
+    bool bDone;
+};
+}
+
+class BSAnimationGraphManager : public BSTEventSink<BSAnimationGraphEvent>, public BSIntrusiveRefCounted {
+public:
+    virtual ~BSAnimationGraphManager();
+    template <class F>
+    void ForEachAnimationGraph(F& arFunctor);
+};
+
+class IAnimationGraphManagerHolder {
+public:
+    virtual ~IAnimationGraphManagerHolder();
+    virtual bool NotifyAnimationGraphImpl(const BSFixedString& aEventName);
+    virtual void EventSuccessfullyProcessed();
+    virtual void ModifyInitialAnimationStateImpl(bool abUnk);
+    virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>& arspManager) const;
+};
+
+class BSHandleRefObject {
+public:
+    virtual ~BSHandleRefObject();
+
+    uint32_t uiRefCount;
+};
+
+class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSActiveGraphIfInactiveEvent>,
+                      public BSTEventSink<BSAnimationGraphEvent>, public BSTEventSink<BGSInventoryListEvent::Event>,
+                      public IAnimationGraphManagerHolder {
+};
+
+struct BSTScatterTableDefaultKVStorage {
+    template <class E>
+    static auto GetKey(const E& entry) -> decltype((entry.first)) { return entry.first; }
+    template <class E>
+    static auto GetValue(E& entry) -> decltype((entry.second)) { return entry.second; }
+    template <class E, class K, class V>
+    static void Construct(E& entry, const K& key, const V& value)
+    {
+        entry.first = key;
+        entry.second = value;
+    }
+};
+
+template <class K, class V, class Storage>
+struct BSTScatterTableEntry {
+    bool IsEmpty() const { return !next; }
+    const K& GetKey() const { return Storage::GetKey(*this); }
+    V& GetValue() { return Storage::GetValue(*this); }
+    BSTScatterTableEntry* GetNext() const { return next; }
+    void SetNext(BSTScatterTableEntry* entry) { next = entry; }
+    void Construct(const K& key, const V& value, BSTScatterTableEntry* nextEntry)
+    {
+        Storage::Construct(*this, key, value);
+        next = nextEntry;
+    }
+    void Relocate(const BSTScatterTableEntry& other) { memcpy_s(this, sizeof(BSTScatterTableEntry), &other, sizeof(other)); }
+
+    K first;
+    V second;
+    BSTScatterTableEntry* next;
+};
+
+template <class K>
+struct BSTScatterTableDefaultHashPolicy {
+    static bool Equal(const K& left, const K& right) { return left == right; }
+    static unsigned int Hash(const K& key)
+    {
+        unsigned int hash;
+        BSCRC32::GenerateCRC(hash, key, 0);
+        return hash;
+    }
+};
+
+template <class E>
+struct BSTScatterTableHeapAllocator {
+    uint64_t unk00;
+    E* entries;
+};
+
+template <class K, class V, class Storage, class HashPolicy, class Allocator, unsigned int MinSize>
+struct BSTScatterTableTraits {
+    typedef K Key;
+    typedef V Value;
+    typedef Allocator AllocatorType;
+    typedef HashPolicy Hasher;
+    typedef BSTScatterTableEntry<K, V, Storage> Entry;
+};
+
+template <class Traits>
+class BSTScatterTableKernel {
+public:
+    typedef typename Traits::Key Key;
+    typedef typename Traits::Value Value;
+    typedef typename Traits::Entry Entry;
+
+    struct NoOpPreviousValueFunctor {
+        void operator()(const Value&) const {}
+    };
+
+    Entry* GetEntry(Entry* table, unsigned int hash) const { return table + (hash & (size - 1)); }
+
+    const Entry* GetAt(const Entry* table, unsigned int hash, const Key& key) const
+    {
+        const Entry* found = 0;
+        if (table) {
+            const Entry* entry = table + (hash & (size - 1));
+            if (entry && entry->next) {
+                do {
+                    if (entry->first == key) {
+                        found = entry;
+                        break;
+                    }
+                    entry = entry->next;
+                } while (entry && entry != sentinel);
+            }
+        }
+        return found;
+    }
+
+    template <class T>
+    bool GetAt(const Entry* table, unsigned int hash, const Key& key, T& value) const;
+
+    Entry* GetNewEntry();
+
+    template <class F>
+    bool SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor);
+
+    BSTScatterTableKernel(Entry* marker) : size(0), freeCount(0), lastFree(0), sentinel(marker) {}
+
+    uint32_t unk00;
+    uint32_t size;
+    uint32_t freeCount;
+    uint32_t lastFree;
+    Entry* sentinel;
+};
+
+// @f4-second-body 0x1412ce960
+template <class Traits>
+template <class F>
+bool BSTScatterTableKernel<Traits>::SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor)
+{
+    if (table) {
+        Entry* entry = GetEntry(table, hash);
+        if (entry->IsEmpty()) {
+            entry->Construct(key, value, sentinel);
+            --freeCount;
+            return true;
+        }
+
+        Entry* current = entry;
+        do {
+            if (Traits::Hasher::Equal(current->GetKey(), key)) {
+                functor(current->GetValue());
+                current->GetValue() = value;
+                return true;
+            }
+            current = current->GetNext();
+        } while (current != sentinel);
+
+        Entry* fresh = GetNewEntry();
+        if (fresh) {
+            Entry* home = GetEntry(table, Traits::Hasher::Hash(entry->GetKey()));
+            if (entry == home) {
+                fresh->Construct(key, value, entry->GetNext());
+                entry->SetNext(fresh);
+            } else {
+                while (home->GetNext() != entry)
+                    home = home->GetNext();
+                fresh->Relocate(*entry);
+                home->SetNext(fresh);
+                entry->Construct(key, value, sentinel);
+            }
+            return true;
+        }
+        return false;
+    }
+    return false;
+}
+
+// @f4-second-body 0x1412ce290
+template <class Traits>
+template <class T>
+bool BSTScatterTableKernel<Traits>::GetAt(const Entry* table, unsigned int hash, const Key& key, T& value) const
+{
+    const Entry* entry = GetAt(table, hash, key);
+    bool found = entry != 0;
+    if (found)
+        value = entry->second;
+    return found;
+}
+
+template <class Traits>
+class BSTScatterTableBase : public BSTScatterTableKernel<Traits>, public Traits::AllocatorType {
+public:
+    typedef BSTScatterTableKernel<Traits> Kernel;
+
+    BSTScatterTableBase() : Kernel(reinterpret_cast<typename Kernel::Entry*>(BSTScatterTableKernel_deadbeef_CallbackList)) { this->entries = 0; }
+
+    bool GetAtImpl(const typename Kernel::Key& key, typename Kernel::Value& value) const
+    {
+        unsigned int hash = Traits::Hasher::Hash(key);
+        return Kernel::GetAt(this->entries, hash, key, value);
+    }
+
+    __forceinline void SetAt(const typename Kernel::Key& key, const typename Kernel::Value& value)
+    {
+        unsigned int hash = Traits::Hasher::Hash(key);
+        typename Kernel::NoOpPreviousValueFunctor functor;
+        while (!Kernel::SetAt(this->entries, hash, key, value, functor))
+            Rehash();
+    }
+
+private:
+    void Rehash();
+};
+
+template <class K, class V, template <class, class> class Table>
+class BSTHashMap {
+public:
+    bool GetAt(const K& key, V& value) const { return table.GetAtImpl(key, value); }
+    void SetAt(const K& key, const V& value) { table.SetAt(key, value); }
+
+    uint64_t unk00;
+    BSTScatterTableBase<BSTScatterTableTraits<K, V, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<K>,
+        BSTScatterTableHeapAllocator<BSTScatterTableEntry<K, V, BSTScatterTableDefaultKVStorage> >, 8> > table;
+};
+
+
+namespace GameScript {
+namespace Internal {
+
+class AnimationCallbacks : public BSTEventSink<BSAnimationGraphEvent>, public BSIntrusiveRefCounted {
+public:
+    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
+
+    AnimationCallbacks(unsigned int auiFormID, BSScrapArray<BSTEventSource<BSAnimationGraphEvent>*>& arSources) : uiFormID(auiFormID)
+    {
+        for (BSScrapArray<BSTEventSource<BSAnimationGraphEvent>*>::iterator it = arSources.begin(), itEnd = arSources.end(); it != itEnd; ++it) {
+            if (*it)
+                (*it)->RegisterSink(this);
+        }
+    }
+    virtual ~AnimationCallbacks();
+    virtual int ProcessEvent(const BSAnimationGraphEvent& aEvent, BSTEventSource<BSAnimationGraphEvent>* apSource);
+
+    unsigned int uiFormID;
+    BSTHashMap<unsigned int, unsigned int, BSTDefaultScatterTable> unk10;
+};
+
+}
+
+class AnimCallbackMgr {
+private:
+    bool GetOrCreateCallback(unsigned int auiFormID, BSTSmartPointer<Internal::AnimationCallbacks, BSTSmartPointerIntrusiveRefCount>& arpCallbackObj);
+
+    uint32_t unk00;
+    BSSpinLock kWaitingObjectsLock;
+    BSTHashMap<unsigned int, BSTSmartPointer<Internal::AnimationCallbacks, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> kWaitingObjects;
+};
+
+// src: PC_PDB_2019 0x1412cbe00
+bool AnimCallbackMgr::GetOrCreateCallback(unsigned int auiFormID, BSTSmartPointer<Internal::AnimationCallbacks, BSTSmartPointerIntrusiveRefCount>& arpCallbackObj)
+{
+    arpCallbackObj.reset();
+    if (!kWaitingObjects.GetAt(auiFormID, arpCallbackObj) || !arpCallbackObj.pPtr) {
+        BSScrapArray<BSTEventSource<BSAnimationGraphEvent>*> sourcesA;
+        sourcesA.Clear();
+        TESForm* pform = TESForm_GetFormByNumericID(auiFormID);
+        if (pform && pform->IsReference()) {
+            BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> spmanager;
+            static_cast<TESObjectREFR*>(pform)->GetAnimationGraphManagerImpl(spmanager);
+            if (spmanager.pPtr) {
+                AnimationSystemUtils::GetEventSourcePointersFunctor<BSAnimationGraphEvent> functor(sourcesA);
+                spmanager->ForEachAnimationGraph(functor);
+            }
+        }
+        bool bfound = false;
+        BSScrapArray<BSTEventSource<BSAnimationGraphEvent>*>::iterator it = sourcesA.begin();
+        BSScrapArray<BSTEventSource<BSAnimationGraphEvent>*>::iterator itEnd = sourcesA.end();
+        BSScrapArray<BSTEventSource<BSAnimationGraphEvent>*>::iterator& cur = it;   // Q14: the walk goes through a reference
+        for (; cur != itEnd; ++cur) {
+            if (*cur) {
+                bfound = true;
+                break;
+            }
+        }
+        if (bfound) {
+            AutoMemContext context(0x12);
+            arpCallbackObj = new Internal::AnimationCallbacks(auiFormID, sourcesA);
+            kWaitingObjects.SetAt(auiFormID, arpCallbackObj);
+        } else {
+            arpCallbackObj.reset();
+        }
+    }
+    return arpCallbackObj.pPtr != 0;
+}
+
+}
+}   // namespace ns_GameScript_AnimCallbackMgr_GetOrCreateCallback
+#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
 // @f4 0x1412cc750
 namespace ns_BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptAnimCallbackMgr {
-struct _1412cc750_TypeInfo {
+struct TypeInfo {
     virtual void DeleteThis(uint32_t flags);
     long refCount;
 };
 
-struct _1412cc750_TypePtr {
-    _1412cc750_TypeInfo* ptr;
-    _1412cc750_TypePtr() : ptr(0) {}
-    ~_1412cc750_TypePtr() {
-        _1412cc750_TypeInfo* p = ptr;
+struct TypePtr {
+    TypeInfo* ptr;
+    TypePtr() : ptr(0) {}
+    ~TypePtr() {
+        TypeInfo* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             p->DeleteThis(1);
         }
     }
 };
 
-struct _1412cc750_VarType {
+struct VarType {
     union {
         uint64_t raw64;
         uint32_t raw;
     };
 };
 
-struct _1412cc750_Variable {
-    _1412cc750_VarType type;
+struct Variable {
+    VarType type;
     uint64_t value;
 };
 
-struct _1412cc750_Policy {
+struct Policy {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6();
     virtual void* GetHandle(uint32_t kind, void* obj);
 };
 
-struct _1412cc750_VM {
+struct LocalVM {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8();
-    virtual bool ResolveType(uint32_t kind, _1412cc750_TypeInfo** out);
+    virtual bool ResolveType(uint32_t kind, TypeInfo** out);
     virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
     virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
     virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21();
@@ -3350,19 +5419,19 @@ struct _1412cc750_VM {
     virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
     virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
     virtual void v48(); virtual void v49(); virtual void v50();
-    virtual _1412cc750_Policy* GetPolicy();
+    virtual Policy* GetPolicy();
 };
 
 extern "C" {
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-_1412cc750_VarType* BSScript_TypeInfo_ctor_BSScriptTypeInfo(_1412cc750_VarType* out, _1412cc750_TypePtr* ptr, bool arr);
-uint8_t* BSScript_TypeInfo_GetObjectTypeInfo(_1412cc750_VarType* vt);
+VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, TypePtr* ptr, bool arr);
+uint8_t* BSScript_TypeInfo_GetObjectTypeInfo(VarType* vt);
 const char* BSFixedString_QString(void* p);
-void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptAnimCallbackMgr(void** objPtr, void* obj, _1412cc750_Policy* pol, _1412cc750_VM* vm);
-_1412cc750_VarType* BSScript_TypeInfo_ctor_BSScript_ObjectTypeInfo_bool(_1412cc750_VarType* out, uint8_t* info, bool arr);
-void BSScript_Variable_Cleanup(_1412cc750_Variable* v);
-void BSScript_Variable_FromObject_BSScriptVariable(_1412cc750_Variable* dst, void** objPtr);
+void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptAnimCallbackMgr(void** objPtr, void* obj, Policy* pol, LocalVM* vm);
+VarType* BSScript_TypeInfo_ctor_ObjectTypeInfo(VarType* out, uint8_t* info, bool arr);
+void BSScript_Variable_Cleanup(Variable* v);
+void BSScript_Variable_FromObject_BSScriptVariable(Variable* dst, void** objPtr);
 int BSScript_Object_DecRef(void* p);
 void BSScript_Object_dtor(void* p);
 void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
@@ -3376,10 +5445,10 @@ static inline void* GetMemMgr() {
     return &MemoryManager_Instance_cbuffer;
 }
 
-struct _1412cc750_ObjPtr {
+struct ObjPtr {
     void* ptr;
-    _1412cc750_ObjPtr() : ptr(0) {}
-    ~_1412cc750_ObjPtr() {
+    ObjPtr() : ptr(0) {}
+    ~ObjPtr() {
         void* p = ptr;
         if (p && BSScript_Object_DecRef(p) == 0) {
             BSScript_Object_dtor(p);
@@ -3388,13 +5457,13 @@ struct _1412cc750_ObjPtr {
     }
 };
 
-static inline void InitType(_1412cc750_VarType* t) {
+static inline void InitType(VarType* t) {
     t->raw64 = 0;
     t->raw = 0;
 }
 
-static inline void ResetVar(_1412cc750_Variable* v, const _1412cc750_VarType& t) {
-    _1412cc750_Variable old;
+static inline void ResetVar(Variable* v, const VarType& t) {
+    Variable old;
     old.type = v->type;
     v->type = t;
     old.value = v->value;
@@ -3404,18 +5473,18 @@ static inline void ResetVar(_1412cc750_Variable* v, const _1412cc750_VarType& t)
 
 // Binds a script object of VM type 0x40 and stores it in the output variable.
 // src: reasoned name
-_1412cc750_Variable* BindScriptObject(_1412cc750_Variable* out, void* obj, _1412cc750_VM* vm) {
+Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
     InitType(&out->type);
     out->value = 0;
     if (obj) {
-        _1412cc750_VarType vt;
+        VarType vt;
         {
-            _1412cc750_TypePtr tp;
-            _1412cc750_VarType tmp;
-            _1412cc750_VarType def;
-            _1412cc750_VarType* p;
+            TypePtr tp;
+            VarType tmp;
+            VarType def;
+            VarType* p;
             if (vm->ResolveType(0x40, &tp.ptr)) {
-                p = BSScript_TypeInfo_ctor_BSScriptTypeInfo(&tmp, &tp, false);
+                p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
             } else {
                 def.raw64 = 0;
                 def.raw = 1;
@@ -3424,7 +5493,7 @@ _1412cc750_Variable* BindScriptObject(_1412cc750_Variable* out, void* obj, _1412
             vt = *p;
         }
         uint8_t* info = BSScript_TypeInfo_GetObjectTypeInfo(&vt);
-        _1412cc750_ObjPtr objPtr;
+        ObjPtr objPtr;
         void* handle = vm->GetPolicy()->GetHandle(0x40, obj);
         const char* clsName = BSFixedString_QString(info + 0x10);
         if (!vm->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
@@ -3433,8 +5502,8 @@ _1412cc750_Variable* BindScriptObject(_1412cc750_Variable* out, void* obj, _1412
             }
         }
         if (objPtr.ptr) {
-            _1412cc750_VarType tmp2;
-            ResetVar(out, *BSScript_TypeInfo_ctor_BSScript_ObjectTypeInfo_bool(&tmp2, info, false));
+            VarType tmp2;
+            ResetVar(out, *BSScript_TypeInfo_ctor_ObjectTypeInfo(&tmp2, info, false));
             BSScript_Variable_FromObject_BSScriptVariable(out, &objPtr.ptr);
         }
     }
@@ -3443,7 +5512,7 @@ _1412cc750_Variable* BindScriptObject(_1412cc750_Variable* out, void* obj, _1412
 }   // namespace ns_BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptAnimCallbackMgr
 
 // @f4 0x1412cd030
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptAnimCallbackMgr_3 {
+namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_CallbackList {
 extern void GameScript_Internal_CallbackList_scalar_deleting_dtor(void* p, unsigned int flags);
 extern void BSFixedString_dtor(void* str);
 
@@ -3515,10 +5584,10 @@ bool ScatterTable::ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, con
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptAnimCallbackMgr_3
+}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_CallbackList
 
 // @f4 0x1412ce440
-namespace ns_AnimationSystemUtils_GetEventSourcePointersFromGraph_BGSGameScriptAnimCallbackMgr {
+namespace ns_AnimationSystemUtils_GetEventSourcePointersFromGraph_TESObjectREFR {
 class CountedObject {
 public:
     virtual void DeleteThis(uint32_t flags);
@@ -3556,7 +5625,7 @@ struct ContainsVisitor {
     bool found;
 };
 
-void BSAnimationGraphManager_ForEachAnimationGraph_TESObjectREFR(CountedObject* object, ContainsVisitor* visitor);
+void BSAnimationGraphManager_ForEachAnimationGraph_BSAnimationGraphEvent(CountedObject* object, ContainsVisitor* visitor);
 
 struct VisitorOwner {
     uint8_t unk00[0x48];
@@ -3564,18 +5633,421 @@ struct VisitorOwner {
 };
 
 // True when the owner's current object contains target.
-bool AnimationSystemUtils_GetEventSourcePointersFromGraph_BGSGameScriptAnimCallbackMgr(VisitorOwner* owner, void* target) {
+bool AnimationSystemUtils_GetEventSourcePointersFromGraph_TESObjectREFR(VisitorOwner* owner, void* target) {
     ObjectPointer object;
     owner->source.GetObject(object);
     bool found = false;
     if (object) {
         ContainsVisitor visitor = { target, found };
-        BSAnimationGraphManager_ForEachAnimationGraph_TESObjectREFR(object, &visitor);
+        BSAnimationGraphManager_ForEachAnimationGraph_BSAnimationGraphEvent(object, &visitor);
         found = visitor.found;
     }
     return found;
 }
-}   // namespace ns_AnimationSystemUtils_GetEventSourcePointersFromGraph_BGSGameScriptAnimCallbackMgr
+}   // namespace ns_AnimationSystemUtils_GetEventSourcePointersFromGraph_TESObjectREFR
+
+// @f4 0x1412d16b0
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_GameScript_Internal_CallbackList_AddEvent {
+#define BSTARRAY_SPECIAL_MEMBERS
+
+extern __declspec(thread) unsigned int etMemContextS;
+
+class AutoMemContext {
+public:
+    AutoMemContext(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
+    ~AutoMemContext() { etMemContextS = previous; }
+
+    uint32_t previous;
+};
+
+namespace BSCRC32 {
+void GenerateCRC(unsigned int& crc, uint64_t value, unsigned int seed);
+}
+
+namespace BSStringPool {
+class Entry;
+}
+
+class BSFixedString {
+public:
+    BSFixedString(const BSFixedString& asOther);
+    ~BSFixedString();
+
+    BSStringPool::Entry* pData;
+};
+
+template <class T0, class T1>
+struct BSTDefaultScatterTable;
+
+struct BSTSmartPointerIntrusiveRefCount {
+    template <class T>
+    static void Acquire(T* object) { object->IncRef(); }
+    template <class T>
+    static __forceinline void Release(T* object)
+    {
+        if (!object->DecRef())
+            delete object;
+    }
+};
+
+template <class T, class Manager = BSTSmartPointerIntrusiveRefCount>
+class BSTSmartPointer {
+public:
+    BSTSmartPointer() : pPtr(0) {}
+    BSTSmartPointer(T* object) : pPtr(object)
+    {
+        if (object)
+            Manager::Acquire(object);
+    }
+    BSTSmartPointer(const BSTSmartPointer& other) : pPtr(other.pPtr)
+    {
+        if (other.pPtr)
+            Manager::Acquire(other.pPtr);
+    }
+    ~BSTSmartPointer()
+    {
+        T* object = pPtr;
+        if (object)
+            Manager::Release(object);
+    }
+    BSTSmartPointer& operator=(const BSTSmartPointer& other)
+    {
+        T* previous = pPtr;
+        if (previous != other.pPtr) {
+            T* object = other.pPtr;
+            if (object)
+                Manager::Acquire(object);
+            pPtr = object;
+            if (previous)
+                Manager::Release(previous);
+        }
+        return *this;
+    }
+    BSTSmartPointer& operator=(T* object)
+    {
+        if (object != pPtr) {
+            T* previous = pPtr;
+            if (object)
+                Manager::Acquire(object);
+            pPtr = object;
+            if (previous)
+                Manager::Release(previous);
+        }
+        return *this;
+    }
+    T* operator->() const { return pPtr; }
+    operator T*() const { return pPtr; }
+
+    T* pPtr;
+};
+
+class BSIntrusiveRefCounted {
+public:
+    BSIntrusiveRefCounted() : uiRefCount(0) {}
+    void IncRef() { _InterlockedIncrement(&uiRefCount); }
+    unsigned int DecRef() { return _InterlockedDecrement(&uiRefCount); }
+
+    long uiRefCount;
+};
+
+namespace BSScript {
+class IVMSaveLoadInterface;
+
+class Object {
+public:
+    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
+
+    ~Object();
+    void IncRef();
+    unsigned int DecRef();
+};
+
+class IVirtualMachine : public BSIntrusiveRefCounted {
+public:
+    virtual ~IVirtualMachine();
+};
+}
+
+namespace BSStorageDefs {
+enum ErrorCode {
+    kNone
+};
+}
+
+class BSStorage : public BSIntrusiveRefCounted {
+public:
+    virtual ~BSStorage();
+    virtual uint64_t GetSize() const;
+    virtual uint64_t GetPosition() const;
+    virtual int Seek(uint64_t aOffset, int aSeekMode) const;
+    virtual int Read(uint64_t aNumBytes, void* apBytes) const;
+
+    BSStorageDefs::ErrorCode ReadString(BSFixedString& asString, bool abUnk) const;
+
+    void* upStreamBuffer;
+    bool UseStreamBuffer;
+};
+
+struct BSTScatterTableDefaultKVStorage {
+    template <class E>
+    static auto GetKey(const E& entry) -> decltype((entry.first)) { return entry.first; }
+    template <class E>
+    static auto GetValue(E& entry) -> decltype((entry.second)) { return entry.second; }
+    template <class E, class K, class V>
+    static void Construct(E& entry, const K& key, const V& value)
+    {
+        entry.first = key;
+        entry.second = value;
+    }
+};
+
+template <class K, class V, class Storage>
+struct BSTScatterTableEntry {
+    bool IsEmpty() const { return !next; }
+    const K& GetKey() const { return Storage::GetKey(*this); }
+    V& GetValue() { return Storage::GetValue(*this); }
+    BSTScatterTableEntry* GetNext() const { return next; }
+    void SetNext(BSTScatterTableEntry* entry) { next = entry; }
+    void Construct(const K& key, const V& value, BSTScatterTableEntry* nextEntry)
+    {
+        Storage::Construct(*this, key, value);
+        next = nextEntry;
+    }
+    void Relocate(const BSTScatterTableEntry& other) { memcpy_s(this, sizeof(BSTScatterTableEntry), &other, sizeof(other)); }
+
+    K first;
+    V second;
+    BSTScatterTableEntry* next;
+};
+
+template <class K>
+struct BSTScatterTableDefaultHashPolicy {
+    static bool Equal(const K& left, const K& right) { return left == right; }
+    static unsigned int Hash(const K& key)
+    {
+        unsigned int hash;
+        BSCRC32::GenerateCRC(hash, reinterpret_cast<uint64_t>(key), 0);
+        return hash;
+    }
+};
+
+template <class E>
+struct BSTScatterTableHeapAllocator {
+    uint64_t unk00;
+    E* entries;
+};
+
+template <class K, class V, class Storage, class HashPolicy, class Allocator, unsigned int MinSize>
+struct BSTScatterTableTraits {
+    typedef K Key;
+    typedef V Value;
+    typedef Allocator AllocatorType;
+    typedef HashPolicy Hasher;
+    typedef BSTScatterTableEntry<K, V, Storage> Entry;
+};
+
+template <class Traits>
+class BSTScatterTableKernel {
+public:
+    typedef typename Traits::Key Key;
+    typedef typename Traits::Value Value;
+    typedef typename Traits::Entry Entry;
+
+    struct NoOpPreviousValueFunctor {
+        void operator()(const Value&) const {}
+    };
+
+    Entry* GetEntry(Entry* table, unsigned int hash) const { return table + (hash & (size - 1)); }
+
+    Entry* GetAt(Entry* table, unsigned int hash, const Key& key) const
+    {
+        Entry* found = 0;
+        if (table) {
+            Entry* entry = GetEntry(table, hash);
+            if (entry && entry->next) {
+                do {
+                    if (Traits::Hasher::Equal(entry->first, key)) {
+                        found = entry;
+                        break;
+                    }
+                    entry = entry->next;
+                } while (entry && entry != sentinel);
+            }
+        }
+        return found;
+    }
+
+    template <class T>
+    bool GetAt(Entry* table, unsigned int hash, const Key& key, T& value) const
+    {
+        Entry* entry = GetAt(table, hash, key);
+        bool found = entry != 0;
+        if (found)
+            value = entry->second;
+        return found;
+    }
+
+    Entry* GetNewEntry();
+
+    template <class F>
+    bool SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor);
+
+    uint32_t unk00;
+    uint32_t size;
+    uint32_t freeCount;
+    uint32_t lastFree;
+    Entry* sentinel;
+};
+
+// @f4-second-body 0x1412ceb20
+template <class Traits>
+template <class F>
+bool BSTScatterTableKernel<Traits>::SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor)
+{
+    if (table) {
+        Entry* entry = GetEntry(table, hash);
+        if (entry->IsEmpty()) {
+            entry->Construct(key, value, sentinel);
+            --freeCount;
+            return true;
+        }
+
+        Entry* current = entry;
+        do {
+            if (Traits::Hasher::Equal(current->GetKey(), key)) {
+                functor(current->GetValue());
+                current->GetValue() = value;
+                return true;
+            }
+            current = current->GetNext();
+        } while (current != sentinel);
+
+        Entry* fresh = GetNewEntry();
+        if (fresh) {
+            Entry* home = GetEntry(table, Traits::Hasher::Hash(entry->GetKey()));
+            if (entry == home) {
+                fresh->Construct(key, value, entry->GetNext());
+                entry->SetNext(fresh);
+            } else {
+                while (home->GetNext() != entry)
+                    home = home->GetNext();
+                fresh->Relocate(*entry);
+                home->SetNext(fresh);
+                entry->Construct(key, value, sentinel);
+            }
+            return true;
+        }
+        return false;
+    }
+    return false;
+}
+
+template <class Traits>
+class BSTScatterTableBase : public BSTScatterTableKernel<Traits>, public Traits::AllocatorType {
+public:
+    typedef BSTScatterTableKernel<Traits> Kernel;
+
+    bool GetAtImpl(const typename Kernel::Key& key, typename Kernel::Value& value) const
+    {
+        unsigned int hash = Traits::Hasher::Hash(key);
+        return Kernel::GetAt(this->entries, hash, key, value);
+    }
+
+    __forceinline void SetAt(const typename Kernel::Key& key, const typename Kernel::Value& value)
+    {
+        unsigned int hash = Traits::Hasher::Hash(key);
+        typename Kernel::NoOpPreviousValueFunctor functor;
+        while (!Kernel::SetAt(this->entries, hash, key, value, functor))
+            Rehash();
+    }
+
+private:
+    void Rehash();
+};
+
+template <class K, class V, template <class, class> class Table>
+class BSTHashMap {
+public:
+    bool GetAt(const K& key, V& value) const { return table.GetAtImpl(key, value); }
+    __forceinline void SetAt(const K& key, const V& value) { table.SetAt(key, value); }
+
+    uint64_t unk00;
+    BSTScatterTableBase<BSTScatterTableTraits<K, V, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<K>,
+        BSTScatterTableHeapAllocator<BSTScatterTableEntry<K, V, BSTScatterTableDefaultKVStorage> >, 8> > table;
+};
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    void Add(const T& item)
+    {
+        uint32_t index = AddUninitialized(BSTArrayAllocatorFunctor<Allocator>(this), this->capacity, sizeof(T));
+        if (index != 0xFFFFFFFF) {
+            T* slot = &static_cast<T*>(this->data)[index];
+            if (slot)
+                new (slot) T(item);
+        }
+    }
+};
+
+namespace GameScript {
+namespace Internal {
+
+class LatentAnimationCallback : public BSIntrusiveRefCounted {
+public:
+    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
+
+    LatentAnimationCallback() : uiEventCount(0), uiStackID(0) {}
+    bool Load(const BSStorage& aStorage);
+
+    unsigned int uiEventCount;
+    unsigned int uiStackID;
+    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> spVM;
+};
+
+class AnimationEventCallback : public BSIntrusiveRefCounted {
+public:
+    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
+
+    AnimationEventCallback(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>& apObject, unsigned int auiSenderFormID, const BSFixedString& asEventName)
+        : spObject(apObject), uiSenderFormID(auiSenderFormID), sEventName(asEventName) {}
+    ~AnimationEventCallback();
+    bool Load(const BSScript::IVMSaveLoadInterface& aSaveLoadInterface, const BSStorage& aStorage, bool& arValidObject);
+
+    BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> spObject;
+    unsigned int uiSenderFormID;
+    BSFixedString sEventName;
+};
+
+class CallbackList : public BSIntrusiveRefCounted {
+public:
+    bool Load(const BSScript::IVMSaveLoadInterface& aSaveLoadInterface, const BSStorage& aStorage, bool& arDataValid);
+
+    unsigned int uiSenderFormID;
+    BSFixedString sEventName;
+    BSTArray<BSTSmartPointer<LatentAnimationCallback, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> kLatentCallbacks;
+    BSTHashMap<BSScript::Object*, BSTSmartPointer<AnimationEventCallback, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> kEventCallbacks;
+public:
+  void AddEvent(BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount> const& apTargetObj);
+};
+
+}
+}
+
+// src: PC_PDB_2019 0x1412d16b0
+void GameScript::Internal::CallbackList::AddEvent(BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount> const& apTargetObj)
+{
+    BSTSmartPointer<AnimationEventCallback, BSTSmartPointerIntrusiveRefCount> spExisting;
+    bool bExists = kEventCallbacks.GetAt(apTargetObj, spExisting);
+    AutoMemContext context(0x12);
+    if (bExists || !bExists)   // Q14: always true; keeps the lookup result live so the SetAt argument temporary gets the game's register and stack layout
+        kEventCallbacks.SetAt(apTargetObj, BSTSmartPointer<AnimationEventCallback, BSTSmartPointerIntrusiveRefCount>(new AnimationEventCallback(apTargetObj, uiSenderFormID, sEventName)));
+}
+}   // namespace ns_GameScript_Internal_CallbackList_AddEvent
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x1412d1940
 namespace ns_GameScript_Internal_CallbackList_AddLatent {
@@ -3584,7 +6056,7 @@ namespace ns_GameScript_Internal_CallbackList_AddLatent {
 // list's latent-callback array while the thread's scratch heap is selected.
 
 // The thread's current scratch-heap id (a thread-local word).
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Private stand-ins until include/ has these types (Q5).
 // The engine's reference-counted base (refcount at offset 0).
@@ -3663,11 +6135,11 @@ namespace Internal
 // heap id is put back when the scope ends.
 struct ThreadScrapHeapScope
 {
-    explicit ThreadScrapHeapScope(uint32_t aHeapID) : m_savedHeapID(etMemContextS_2)
+    explicit ThreadScrapHeapScope(uint32_t aHeapID) : m_savedHeapID(etMemContextS)
     {
-        etMemContextS_2 = aHeapID;
+        etMemContextS = aHeapID;
     }
-    ~ThreadScrapHeapScope() { etMemContextS_2 = m_savedHeapID; }
+    ~ThreadScrapHeapScope() { etMemContextS = m_savedHeapID; }
 
     uint32_t m_savedHeapID;
 };
@@ -3695,8 +6167,8 @@ void GameScript::Internal::CallbackList::AddLatent(const LatentCallbackPtr& apCa
 namespace ns_GameScript_Internal_CallbackList_RemoveEvent {
 // Files the allocations of a scope under one memory context.
 struct MemoryContextScope {
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 
     uint32_t uiPrevious;
 };
@@ -3732,7 +6204,7 @@ struct CallbackEntry {
 };
 
 // the entry's scatter-table destruction (in the map as the entry's scalar deleting destructor; called with flags 0)
-void* BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptAnimCallbackMgr_2(CallbackEntry* apEntry, unsigned int auiFlags);
+void* BSTScatterTableEntry_scalar_deleting_dtor_AnimationEventCallback(CallbackEntry* apEntry, unsigned int auiFlags);
 
 namespace GameScript {
 namespace Internal {
@@ -3778,9 +6250,9 @@ void CallbackList::RemoveEvent(const BSTSmartPointer<BSScript::Object, BSTSmartP
                     if (pNext == pSentinel) {
                         if (pPrev)
                             pPrev->pNext = pSentinel;
-                        BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptAnimCallbackMgr_2(pEntry, 0);
+                        BSTScatterTableEntry_scalar_deleting_dtor_AnimationEventCallback(pEntry, 0);
                     } else {
-                        BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptAnimCallbackMgr_2(pEntry, 0);
+                        BSTScatterTableEntry_scalar_deleting_dtor_AnimationEventCallback(pEntry, 0);
                         memcpy_s(pEntry, sizeof(CallbackEntry), pNext, sizeof(CallbackEntry));
                         pNext->pNext = 0;
                     }

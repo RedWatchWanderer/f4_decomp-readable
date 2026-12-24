@@ -199,13 +199,13 @@ struct Stream {
     virtual void Write(void* value);
 };
 
-void BSTPathingFactoryManager_Read_BSNavmeshInfo(Stream* stream, void* object);
+void BSTPathingFactoryManager_Read_BSPathingDoor(Stream* stream, void* object);
 
-// Writes the object's member at +0x8 to the stream (its seventh virtual function), then the rest with BSTPathingFactoryManager_Read_BSNavmeshInfo.
+// Writes the object's member at +0x8 to the stream (its seventh virtual function), then the rest with BSTPathingFactoryManager_Read_BSPathingDoor.
 void BSNavmeshTriangleDoorPortal_Read(char* object, Stream* stream)
 {
     stream->Write(object + 8);
-    BSTPathingFactoryManager_Read_BSNavmeshInfo(stream, object);
+    BSTPathingFactoryManager_Read_BSPathingDoor(stream, object);
 }
 }   // namespace ns_BSNavmeshTriangleDoorPortal_Read
 

@@ -4,7 +4,7 @@
 #include <new>
 
 // @f4 0x142a9de70
-namespace ns_init_std_num_put_id_AppPCH_2 {
+namespace ns_init_std_num_put_id_wchar_t_AppPCH {
 // src: the msvcp import std::locale::id::id(size_t) (declared by hand; the game calls the exported constructor)
 namespace std
 {
@@ -20,11 +20,11 @@ namespace std
     };
 }
 
-extern std::locale::id std_num_put_id_2; // the facet id
+extern std::locale::id std_num_put_id_wchar_t; // the facet id
 
 // Static initialiser of a facet id (std::locale::id(0)).
-void init_std_num_put_id_AppPCH_2()
+void init_std_num_put_id_wchar_t_AppPCH()
 {
-    new (&std_num_put_id_2) std::locale::id(0);
+    new (&std_num_put_id_wchar_t) std::locale::id(0);
 }
-}   // namespace ns_init_std_num_put_id_AppPCH_2
+}   // namespace ns_init_std_num_put_id_wchar_t_AppPCH

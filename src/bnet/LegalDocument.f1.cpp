@@ -133,13 +133,13 @@ struct Buffer
 // Download request for one file (the constructor at 0x14261f320).
 namespace bnet_FileDownloader_ctor_2
 {
-    class C_14261f320
+    class LocalC
     {
     public:
         char acUnknown000[0x128];          // request state, not used here
         unsigned __int64 uiOperationId;    // 0x128
 
-        C_14261f320(const char* apUrl, char* apBuffer, unsigned int auiLimit, const bnet::BaseCallback& arCallback,
+        LocalC(const char* apUrl, char* apBuffer, unsigned int auiLimit, const bnet::BaseCallback& arCallback,
                     void* const& arUnknown, void* apContext);
     };
 }
@@ -180,7 +180,7 @@ namespace bnet
     {
     public:
         // src: PDB 1.10.155 ?CreateDownloader@LegalDocument@bnet@@AEAAPEAVFileDownloader@2@AEBV?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@2@@Z // src: PC_PDB_2019 0x1426baf50
-        bnet_FileDownloader_ctor_2::C_14261f320* CreateDownloader(const VoidCallback& arCallback);
+        bnet_FileDownloader_ctor_2::LocalC* CreateDownloader(const VoidCallback& arCallback);
 
     private:
         void OnChunkDownloaded(unsigned __int64 aOperationId, UniquePtr<FileChunk>&& aspChunk, BNetError aeError,
@@ -195,7 +195,7 @@ namespace bnet
     };
 }
 
-bnet_FileDownloader_ctor_2::C_14261f320* bnet::LegalDocument::CreateDownloader(const VoidCallback& arCallback)
+bnet_FileDownloader_ctor_2::LocalC* bnet::LegalDocument::CreateDownloader(const VoidCallback& arCallback)
 {
     kCallback = arCallback.Clone();
     uiUnknown120 = 0;
@@ -204,13 +204,13 @@ bnet_FileDownloader_ctor_2::C_14261f320* bnet::LegalDocument::CreateDownloader(c
 
     char* pBuffer = kContent.pObject->pData;
     const char* pUrl = kUrl.limit == kUrl.first ? kUrl.local : kUrl.first;
-    bnet_FileDownloader_ctor_2::C_14261f320* pRequest;
+    bnet_FileDownloader_ctor_2::LocalC* pRequest;
     {
         ContextSource& rSource = bnet_g_bnet->kSource;
         CallbackBind<FileChunkCallback, LegalDocument> kBind(this, &LegalDocument::OnChunkDownloaded);
         void* pUnknown = 0;
         void* pContext = rSource.GetContext();
-        pRequest = new (bnet_impl_Memory_s_allocator(0x408)) bnet_FileDownloader_ctor_2::C_14261f320(pUrl, pBuffer, 0xc800, kBind, pUnknown, pContext);
+        pRequest = new (bnet_impl_Memory_s_allocator(0x408)) bnet_FileDownloader_ctor_2::LocalC(pUrl, pBuffer, 0xc800, kBind, pUnknown, pContext);
     }
     kCallback.pObject->uiOperationId = pRequest->uiOperationId;
     return pRequest;

@@ -14,7 +14,7 @@ extern void BSReadWriteLock_UnlockRead(BSReadWriteLock *self);
 extern int ComponentFinder_operator_call(void *self, const struct BGSInventoryItem &arItem);
 extern unsigned int BGSInventoryList_GetCount(BGSInventoryList const *self, TESBoundObject const *apObject);
 extern unsigned int BGSInventoryList_GetQuestItemCount(BGSInventoryList const *self, TESBoundObject const *apObject);
-extern unsigned int BSTArray_Add_TESBoundObject_u_int_Workshop(void *self, TESBoundObject *aP0, unsigned int aP1);
+extern unsigned int BSTArray_Add_BSTTuple_TESBoundObject_uint_BSScrapArrayAllocator(void *self, TESBoundObject *aP0, unsigned int aP1);
 
 struct BGSInventoryItem {
   void *object;
@@ -188,7 +188,7 @@ bool ListHasItem(BGSInventoryList &arList, TESForm *apForm, uint32_t auiCount,
           if (e.second < auiCount)
             e = updated;
         } else {
-          BSTArray_Add_TESBoundObject_u_int_Workshop(apOutItemA, obj, auiCount);
+          BSTArray_Add_BSTTuple_TESBoundObject_uint_BSScrapArrayAllocator(apOutItemA, obj, auiCount);
         }
       }
     } else if (apiOutNeedsMore) {
@@ -207,21 +207,21 @@ namespace ns_ConcreteObjectFormFactory_BGSConstructibleObject_143_63_1_ctor {
 class BGSConstructibleObject;  // src: RTTI
 
 // The base of every form factory: holds the factory's name.  src: RTTI (IFormFactory)
-class __declspec(novtable) IFormFactory_1402e9a00 {
+class __declspec(novtable) LocalIFormFactory {
 public:
-    IFormFactory_1402e9a00(const char* a_name) : name(a_name) {}
-    virtual ~IFormFactory_1402e9a00();
+    LocalIFormFactory(const char* a_name) : name(a_name) {}
+    virtual ~LocalIFormFactory();
 
     const char* name;  // 08
 };
 
-void IFormFactory_RegisterFormFactory(uint8_t a_formType, IFormFactory_1402e9a00* a_factory);  // registers the factory for a form type
+void IFormFactory_RegisterFormFactory(uint8_t a_formType, LocalIFormFactory* a_factory);  // registers the factory for a form type
 
 // The factory for one form class and its form type.  src: RTTI
 template <class T, uint32_t FORM_TYPE>
-class ConcreteFormFactory : public IFormFactory_1402e9a00 {
+class ConcreteFormFactory : public LocalIFormFactory {
 public:
-    ConcreteFormFactory(const char* a_name) : IFormFactory_1402e9a00(a_name) { IFormFactory_RegisterFormFactory(FORM_TYPE, this); }
+    ConcreteFormFactory(const char* a_name) : LocalIFormFactory(a_name) { IFormFactory_RegisterFormFactory(FORM_TYPE, this); }
     virtual ~ConcreteFormFactory();
 };
 

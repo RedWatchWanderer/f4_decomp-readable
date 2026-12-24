@@ -4,7 +4,7 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141a82420
-namespace ns_hkLoadUtil_toArray_hkArrayBase_char_hkMemoryAllocator {
+namespace ns_hkLoadUtil_toArray_hkArrayBase {
 class hkSeekableStreamReader;
 
 // Havok 2014.1 hkStreamReader.h
@@ -166,7 +166,7 @@ bool hkLoadUtil::toArray(hkArrayBase<char>& out, hkMemoryAllocator& mem)
 	}
 	return ok;
 }
-}   // namespace ns_hkLoadUtil_toArray_hkArrayBase_char_hkMemoryAllocator
+}   // namespace ns_hkLoadUtil_toArray_hkArrayBase
 
 // @f4 0x141a82710
 namespace ns_hkLoadUtil_toAllocation {
@@ -232,7 +232,7 @@ class hkLoadUtil
 {
 public:
     void* toAllocation(int* sizeOut, hkMemoryAllocator& mem);
-    bool hkLoadUtil_toArray_hkArray_char_hkContainerTempAllocator(hkArray<char, hkContainerHeapAllocator>& out);      // hkLoadUtil::toArray
+    bool hkLoadUtil_toArray_hkContainerTempAllocator(hkArray<char, hkContainerHeapAllocator>& out);      // hkLoadUtil::toArray
 
     const char* m_fileName;
     hkRefPtr<hkStreamReader> m_reader;
@@ -247,7 +247,7 @@ namespace hkMemUtil
 void* hkLoadUtil::toAllocation(int* sizeOut, hkMemoryAllocator& mem)
 {
     hkArray<char, hkContainerHeapAllocator> temp;
-    if (hkLoadUtil_toArray_hkArray_char_hkContainerTempAllocator(temp))
+    if (hkLoadUtil_toArray_hkContainerTempAllocator(temp))
     {
         *sizeOut = temp.m_size;
         void* p = mem.blockAlloc(temp.m_size);
@@ -259,7 +259,7 @@ void* hkLoadUtil::toAllocation(int* sizeOut, hkMemoryAllocator& mem)
 }   // namespace ns_hkLoadUtil_toAllocation
 
 // @f4 0x141a828e0
-namespace ns_hkLoadUtil_toString_char_int {
+namespace ns_hkLoadUtil_toString_char {
 // src: PC_PDB_2019 0x141a828e0
 
 // The byte array and the allocator its destructor releases through are not part of the shared
@@ -318,12 +318,12 @@ void memCpy(void* dst, const void* src, int numBytes);
 }
 
 // Reads the whole file into the given array.
-bool hkLoadUtil_toArray_hkArray_char_hkContainerTempAllocator(hkLoadUtil* loadUtil, hkArray<char>& contents);
+bool hkLoadUtil_toArray_hkContainerTempAllocator(hkLoadUtil* loadUtil, hkArray<char>& contents);
 
 int hkLoadUtil::toString(char* buf, int bufSize)
 {
     hkArray<char> temp;
-    if (hkLoadUtil_toArray_hkArray_char_hkContainerTempAllocator(this, temp))
+    if (hkLoadUtil_toArray_hkContainerTempAllocator(this, temp))
     {
         int length = bufSize - 1;
         if (temp.m_size < length)
@@ -335,4 +335,4 @@ int hkLoadUtil::toString(char* buf, int bufSize)
     }
     return 0;
 }
-}   // namespace ns_hkLoadUtil_toString_char_int
+}   // namespace ns_hkLoadUtil_toString_char

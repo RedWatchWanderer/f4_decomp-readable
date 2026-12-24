@@ -114,13 +114,13 @@ class BGSKeyword;
 class TBO_InstanceData;
 // Our virtual views supply the missing keyword signature and reference slots.
 // The dimension names and unknown slot names are ours.
-class KeywordQuery_14019a8e0
+class KeywordQuery
 {
   public:
-    virtual ~KeywordQuery_14019a8e0();
+    virtual ~KeywordQuery();
     virtual bool HasKeyword(const BGSKeyword *apKeyword, const TBO_InstanceData *apData) const;
 };
-class ReferenceBounds_14019a8e0 : public TESObjectREFR
+class ReferenceBounds : public TESObjectREFR
 {
   public:
     virtual void UnknownSlot74();
@@ -165,7 +165,7 @@ class BSFurnitureMarker
     float Heading;
     uint32_t AllowedAnimations;
 };
-extern Pathing *BSTSingletonSDMBase_pinstanceS_3;
+extern Pathing *BSTSingletonSDMBase_pinstanceS_Pathing;
 extern BGSKeyword *FurnitureAllowExitThroughGeometryDO_SC_pForm;
 bool TESObjectREFR_IsFurniture(const TESObjectREFR *ref); // TESObjectREFR::IsFurniture
 class TESFurniture
@@ -373,10 +373,10 @@ const TESIdleForm *SelectGetUpIdle(TESObjectREFR &arInteractingRef, const TESRac
             const NiPoint3 &endpoint = finalXForm.m_Translate;
             // Q14: Cache the cell and pathing service before the world query.
             TESObjectCELL *parentCell = arInteractingRef.pParentCell;
-            Pathing *pathing = BSTSingletonSDMBase_pinstanceS_3;
+            Pathing *pathing = BSTSingletonSDMBase_pinstanceS_Pathing;
             float distSq = FLT_MAX;
             if (pathing->GetPathingCell(endpoint, parentCell, TESObjectREFR_GetWorldSpace(&arInteractingRef), spcell.cell) &&
-                BSTSingletonSDMBase_pinstanceS_3->FindClosestPointOnNavmesh(spcell.cell, endpoint, vnavMeshPoint))
+                BSTSingletonSDMBase_pinstanceS_Pathing->FindClosestPointOnNavmesh(spcell.cell, endpoint, vnavMeshPoint))
             {
                 const float dx = endpoint.x - vnavMeshPoint.x;
                 const float dy = endpoint.y - vnavMeshPoint.y;
@@ -385,9 +385,9 @@ const TESIdleForm *SelectGetUpIdle(TESObjectREFR &arInteractingRef, const TESRac
             }
             // Q14: Bind the keyword base before using our virtual views.
             const IKeywordFormBase &keywordForm = arInteractionRef;
-            const ReferenceBounds_14019a8e0 &bounds =
-                static_cast<const ReferenceBounds_14019a8e0 &>(arInteractingRef);
-            if (reinterpret_cast<const KeywordQuery_14019a8e0 &>(keywordForm).HasKeyword(FurnitureAllowExitThroughGeometryDO_SC_pForm, 0) ||
+            const ReferenceBounds &bounds =
+                static_cast<const ReferenceBounds &>(arInteractingRef);
+            if (reinterpret_cast<const KeywordQuery &>(keywordForm).HasKeyword(FurnitureAllowExitThroughGeometryDO_SC_pForm, 0) ||
                 !SphereCast(castStart, endpoint, false, arInteractionRef, bounds.GetActorWidthOrRefDiameter(),
                             bounds.GetActorHeightOrRefBound(), false, 0, false))
             {

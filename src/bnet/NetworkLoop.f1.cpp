@@ -10,7 +10,7 @@ namespace ns_bnet_NetworkLoop_DoStart {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void *);
 extern void *bnet_Logger_s_logFct;
 extern int bnet_Logger_s_minSeverity, bnet_Logger_s_maxDetail;
-extern const char string_2710[];
+extern const char str_FixedString_Warning_s_Add_BNET_FIXED_STR[];
 extern void bnet_Logger_Log_bnet_BdkMemoryLogT(int, const char *, ...);
 extern size_t bnet_impl_StringUtil_CodePointLength_char(const char *);
 extern size_t bnet_impl_StringUtil_CodePointLength_wchar_t(const wchar_t *);
@@ -28,8 +28,8 @@ public:
 };
 
 struct FixedString;
-extern void bnet_impl_detail_FixedString_Append_BSModsManager_4(FixedString *, const char *, size_t);
-extern void bnet_impl_FixedString_256_1_1_bnet_impl_StdAllocator_char_Set_wchar_t_u_int64(FixedString *, const wchar_t *, size_t);
+extern void bnet_impl_detail_FixedString_Append_256_uint64(FixedString *, const char *, size_t);
+extern void bnet_impl_FixedString_256_1_1_bnet_impl_StdAllocator_char_Set_uint64(FixedString *, const wchar_t *, size_t);
 // The storage of an empty string.
 struct StringStorage {
   std::vector<char, HeapAllocator<char>> heap;
@@ -45,13 +45,13 @@ struct FixedString : StringStorage {
   const char *data() const { return heap.capacity() ? heap.data() : buffer; }
   FixedString() {}
   void append(const char *text) {
-    bnet_impl_detail_FixedString_Append_BSModsManager_4(this, text, bnet_impl_StringUtil_CodePointLength_char(text));
+    bnet_impl_detail_FixedString_Append_256_uint64(this, text, bnet_impl_StringUtil_CodePointLength_char(text));
   }
   FixedString(const wchar_t *text) {
-    bnet_impl_FixedString_256_1_1_bnet_impl_StdAllocator_char_Set_wchar_t_u_int64(this, text, bnet_impl_StringUtil_CodePointLength_wchar_t(text) + 1);
+    bnet_impl_FixedString_256_1_1_bnet_impl_StdAllocator_char_Set_uint64(this, text, bnet_impl_StringUtil_CodePointLength_wchar_t(text) + 1);
   }
   void append(const FixedString &text) {
-    bnet_impl_detail_FixedString_Append_BSModsManager_4(this, text.data(), text.length);
+    bnet_impl_detail_FixedString_Append_256_uint64(this, text.data(), text.length);
   }
 };
 struct StatusMessage {
@@ -59,16 +59,16 @@ struct StatusMessage {
   char buffer[256];
   void assign(const char *text);
 };
-extern void bnet_impl_detail_FixedString_Append_BSBethesdaPlatform_3(StatusMessage *, const char *, size_t);
+extern void bnet_impl_detail_FixedString_Append_char_256_0_uint64(StatusMessage *, const char *, size_t);
 __forceinline void StatusMessage::assign(const char *text) {
   length = 0;
   buffer[0] = 0;
   if (!text) {
     if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0)
-      bnet_Logger_Log_bnet_BdkMemoryLogT(4, string_2710, "Appending FixedString with nullptr");
+      bnet_Logger_Log_bnet_BdkMemoryLogT(4, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Appending FixedString with nullptr");
     return;
   }
-  bnet_impl_detail_FixedString_Append_BSBethesdaPlatform_3(this, text, bnet_impl_StringUtil_CodePointLength_char(text));
+  bnet_impl_detail_FixedString_Append_char_256_0_uint64(this, text, bnet_impl_StringUtil_CodePointLength_char(text));
 }
 struct EndpointConfig;
 struct HttpConnection {
@@ -191,8 +191,8 @@ struct Text {
 };
 
 // The map's IdentityRecord (0xa68 bytes): its strings; the copy constructor is out of line.
-struct IdentityRecord_142644040 {
-    IdentityRecord_142644040(const IdentityRecord_142644040& arOther);
+struct LocalIdentityRecord {
+    LocalIdentityRecord(const LocalIdentityRecord& arOther);
 
     Text<0x100> kFirst;    // 0x000
     Text<0x100> kSecond;   // 0x120
@@ -213,19 +213,19 @@ struct EntryExtra {
 
 // One 0xa80-byte entry: the identity and its extra part.
 struct IdentityEntry {
-    explicit IdentityEntry(const IdentityRecord_142644040& arRecord) : kRecord(arRecord) {}
+    explicit IdentityEntry(const LocalIdentityRecord& arRecord) : kRecord(arRecord) {}
 
-    IdentityRecord_142644040 kRecord;   // 0x000
+    LocalIdentityRecord kRecord;   // 0x000
     EntryExtra kExtra;        // 0xa68
 };
 
-bool bnet_ConnectionInfo_Server_operator_eq(const IdentityEntry* apEntry, const IdentityRecord_142644040& arRecord);   // whether the entry is the identity
+bool bnet_ConnectionInfo_Server_operator_eq(const IdentityEntry* apEntry, const LocalIdentityRecord& arRecord);   // whether the entry is the identity
 
 // A FixedVector of entries: the heap vector, the count and the entries in place.
 struct EntryVector {
     IdentityEntry& operator[](unsigned __int64 auiIndex) { return !kHeap.empty() ? kHeap[auiIndex] : acStatic[auiIndex]; }
     unsigned __int64 size() const { return uiCount; }
-    void bnet_impl_FixedVector_push_back_bnet_NetworkLoop_Connection(const IdentityEntry& arEntry);   // push_back
+    void bnet_impl_FixedVector_push_back_NetworkLoop(const IdentityEntry& arEntry);   // push_back
 
     std::vector<IdentityEntry, bnet::_impl::StdAllocator<IdentityEntry> > kHeap;
     unsigned __int64 uiCount;
@@ -234,19 +234,19 @@ struct EntryVector {
 
 // The owner of the identity list.
 struct IdentityList {
-    unsigned __int64 bnet_NetworkLoop_FetchOrAdd(const IdentityRecord_142644040& arRecord);
+    unsigned __int64 bnet_NetworkLoop_FetchOrAdd(const LocalIdentityRecord& arRecord);
 
     unsigned char acHeader[0x180];
     EntryVector kEntries;   // 0x180
 };
 
 // src: reasoned name 0x142646db0: the index of the entry for an identity, added at the end when it is new.
-unsigned __int64 IdentityList::bnet_NetworkLoop_FetchOrAdd(const IdentityRecord_142644040& arRecord) {
+unsigned __int64 IdentityList::bnet_NetworkLoop_FetchOrAdd(const LocalIdentityRecord& arRecord) {
     for (unsigned __int64 i = 0; i < kEntries.size(); ++i) {
         if (bnet_ConnectionInfo_Server_operator_eq(&kEntries[i], arRecord))
             return i;
     }
-    kEntries.bnet_impl_FixedVector_push_back_bnet_NetworkLoop_Connection(IdentityEntry(arRecord));
+    kEntries.bnet_impl_FixedVector_push_back_NetworkLoop(IdentityEntry(arRecord));
     return kEntries.size() - 1;
 }
 }   // namespace ns_bnet_NetworkLoop_FetchOrAdd
@@ -283,12 +283,12 @@ extern int bnet_Logger_s_minSeverity;
 extern int bnet_Logger_s_maxDetail;
 
 extern "C" LookupResult* bnet_NetworkLoop_GetThreadId(void* context, uint64_t* out);
-extern "C" void bnet_Logger_Log_bnet_BdkNetworkLogT_bnet_LoggerSeverity_char(int level, const char* message);
+extern "C" void bnet_Logger_Log_bnet_BdkNetworkLogT_char(int level, const char* message);
 
 static inline void logWarning(const char* message)
 {
     if (bnet_Logger_s_logFct != 0 && bnet_Logger_s_minSeverity <= 5 && bnet_Logger_s_maxDetail >= 0)
-        bnet_Logger_Log_bnet_BdkNetworkLogT_bnet_LoggerSeverity_char(5, message);
+        bnet_Logger_Log_bnet_BdkNetworkLogT_char(5, message);
 }
 
 static inline ConnectionItem* findItem(ConnectionHolder* holder, uint64_t itemIndex)

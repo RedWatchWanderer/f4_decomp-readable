@@ -311,12 +311,12 @@ void hknpCollisionDispatcher::dispatchBodyPairs(
 // @f4 0x14176a480
 namespace ns_unregisteredCacheCreator {
 void hkErrStream_ctor(void* buffer, void* message, int size);
-void hkOstream_operator_shl_hkOStream_2(void* message, const char* text);
+void hkOstream_operator_shl_char_2(void* message, const char* text);
 int hkError_messageError(uint32_t id, void* message, const char* file, int line);
 void hkErrStream_dtor(void* message);
 
-extern const char string_1453[];
-extern const char string_1454[];
+extern const char str_Unregistered_cache_creator_dispatch[];
+extern const char str_Collide_Dispatcher_hknpCollisionDispatch[];
 
 void unregisteredCacheCreator()
 {
@@ -324,9 +324,9 @@ void unregisteredCacheCreator()
     uint8_t buffer[0x200];
 
     hkErrStream_ctor(message, buffer, 0x200);
-    hkOstream_operator_shl_hkOStream_2(message, string_1453);
+    hkOstream_operator_shl_char_2(message, str_Unregistered_cache_creator_dispatch);
 
-    if (hkError_messageError(0x30ff763a, buffer, string_1454, 0x1b))
+    if (hkError_messageError(0x30ff763a, buffer, str_Collide_Dispatcher_hknpCollisionDispatch, 0x1b))
         __debugbreak();
 
     hkErrStream_dtor(message);
@@ -344,28 +344,28 @@ void nullCacheCreator()
 
 // @f4 0x14176a560
 namespace ns_hkArrayBase_hknpCollisionCacheRange_reserveExactly {
-struct HashSlot_141763e10;
-struct HashTable_141763e10;
+struct HashSlot;
+struct HashTable;
 
-struct HashSlot_14176a560
+struct LocalHashSlot
 {
     uint32_t value;
 };
 
-struct HashTable_14176a560
+struct LocalHashTable
 {
     int unk00;
     int unk04;
     int unk08;
     uint32_t count;
 };
-void hkArrayUtil_reserve(HashSlot_141763e10*,void*,HashTable_141763e10*,int,int);
+void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-HashSlot_14176a560* hkArrayBase_hknpCollisionCacheRange_reserveExactly(HashTable_14176a560* table, HashSlot_14176a560* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_hknpCollisionCacheRange_reserveExactly(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
 {
     const int count = table->count & 0x3FFFFFFF;
     if (count < capacity)
-        hkArrayUtil_reserve((HashSlot_141763e10*)slot, key, (HashTable_141763e10*)table, capacity, 0x10);
+        hkArrayUtil_reserve((HashSlot*)slot, key, (HashTable*)table, capacity, 0x10);
     else
         slot->value = 0;
     return slot;

@@ -44,7 +44,7 @@ bool QwordAt8DiffersWithFFFFFFFFFFFFFFFF(const uint64_t* fields) {
 }   // namespace ns_BSSocket_QValid
 
 // @f4 0x141b67100
-namespace ns_BSSocket_Disconnect_void {
+namespace ns_BSSocket_Disconnect {
 extern "C" __declspec(dllimport) int __stdcall shutdown(unsigned long long socket, int how);
 extern "C" __declspec(dllimport) int __stdcall WSAGetLastError();
 
@@ -57,13 +57,13 @@ public:
 };
 
 // src: Windows import (shutdown with SD_BOTH, WSAGetLastError); shuts the socket down, then vtable slot 2. Name unknown.
-void BSSocket_Disconnect_void(Socket* s)
+void BSSocket_Disconnect(Socket* s)
 {
     shutdown(s->socket, 2);
     WSAGetLastError();
     s->Slot02();
 }
-}   // namespace ns_BSSocket_Disconnect_void
+}   // namespace ns_BSSocket_Disconnect
 
 // @f4 0x141b67140
 namespace ns_BSSocket_Close {
@@ -130,17 +130,17 @@ int* BSSocket_Receive(Connection* self, int* result, char* buffer, size_t length
 }   // namespace ns_BSSocket_Receive
 
 // @f4 0x141b67210
-namespace ns_BSSocket_Disconnect_u_int64 {
+namespace ns_BSSocket_Disconnect_uint64 {
 extern "C" __declspec(dllimport) int __stdcall shutdown(unsigned long long socket, int how);
 extern "C" __declspec(dllimport) int __stdcall WSAGetLastError();
 
 // src: Windows import (shutdown with SD_BOTH, then WSAGetLastError); shuts the socket down both ways. Name unknown.
-int BSSocket_Disconnect_u_int64(unsigned long long socket)
+int BSSocket_Disconnect_uint64(unsigned long long socket)
 {
     shutdown(socket, 2);
     return WSAGetLastError();
 }
-}   // namespace ns_BSSocket_Disconnect_u_int64
+}   // namespace ns_BSSocket_Disconnect_uint64
 
 // @f4 0x141b67230
 namespace ns_BSSocket_ctor {

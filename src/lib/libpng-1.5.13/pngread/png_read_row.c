@@ -196,8 +196,8 @@ typedef PNG_CALLBACK(void, *png_free_ptr, (png_structp, png_voidp));
 #define PNG_FILTER_VALUE_NONE  0
 #define PNG_FILTER_VALUE_LAST  5
 
-// png_error (src: libpng 1.5.13 png.h), declared and called through its placeholder png_error_2: the shared symbol map does not name it
-PNG_EXPORTA(102, void, png_error_2,
+// png_error (src: libpng 1.5.13 png.h), declared and called through its placeholder png_error: the shared symbol map does not name it
+PNG_EXPORTA(102, void, png_error,
     (png_structp png_ptr, png_const_charp error_message),
     PNG_NORETURN);
 #  undef png_benign_error
@@ -687,8 +687,8 @@ struct png_struct_def
 #define PNG_32b(b,s) ((png_uint_32)(b) << (s))
 #define PNG_CHUNK(b1,b2,b3,b4) (PNG_32b(b1,24) | PNG_32b(b2,16) | PNG_32b(b3,8) | PNG_32b(b4,0))
 #define png_IDAT PNG_CHUNK( 73,  68,  65,  84)
-// png_read_chunk_header (src: libpng 1.5.13 pngpriv.h), declared and called through its placeholder png_read_chunk_header_2: the shared symbol map does not name it
-PNG_EXTERN png_uint_32 png_read_chunk_header_2 PNGARG((png_structp png_ptr));
+// png_read_chunk_header (src: libpng 1.5.13 pngpriv.h), declared and called through its placeholder png_read_chunk_header: the shared symbol map does not name it
+PNG_EXTERN png_uint_32 png_read_chunk_header PNGARG((png_structp png_ptr));
 
 PNG_EXTERN void png_crc_read PNGARG((png_structp png_ptr, png_bytep buf,
     png_size_t length));
@@ -869,7 +869,7 @@ png_read_row(png_structp png_ptr, png_bytep row, png_bytep dsp_row)
 #endif
 
    if (!(png_ptr->mode & PNG_HAVE_IDAT))
-      png_error_2(png_ptr, "Invalid attempt to read row data");
+      png_error(png_ptr, "Invalid attempt to read row data");
 
    png_ptr->zstream.next_out = png_ptr->row_buf;
    png_ptr->zstream.avail_out =
@@ -884,9 +884,9 @@ png_read_row(png_structp png_ptr, png_bytep row, png_bytep dsp_row)
          {
             png_crc_finish(png_ptr, 0);
 
-            png_ptr->idat_size = png_read_chunk_header_2(png_ptr);
+            png_ptr->idat_size = png_read_chunk_header(png_ptr);
             if (png_ptr->chunk_name != png_IDAT)
-               png_error_2(png_ptr, "Not enough image data");
+               png_error(png_ptr, "Not enough image data");
          }
          png_ptr->zstream.avail_in = (uInt)png_ptr->zbuf_size;
          png_ptr->zstream.next_in = png_ptr->zbuf;
@@ -910,7 +910,7 @@ png_read_row(png_structp png_ptr, png_bytep row, png_bytep dsp_row)
       }
 
       if (ret != Z_OK)
-         png_error_2(png_ptr, png_ptr->zstream.msg ? png_ptr->zstream.msg :
+         png_error(png_ptr, png_ptr->zstream.msg ? png_ptr->zstream.msg :
              "Decompression error");
 
    } while (png_ptr->zstream.avail_out);
@@ -921,7 +921,7 @@ png_read_row(png_structp png_ptr, png_bytep row, png_bytep dsp_row)
          png_read_filter_row(png_ptr, &row_info, png_ptr->row_buf + 1,
             png_ptr->prev_row + 1, png_ptr->row_buf[0]);
       else
-         png_error_2(png_ptr, "bad adaptive filter value");
+         png_error(png_ptr, "bad adaptive filter value");
    }
 
    /* libpng 1.5.6: the following line was copying png_ptr->rowbytes before
@@ -951,11 +951,11 @@ png_read_row(png_structp png_ptr, png_bytep row, png_bytep dsp_row)
    {
       png_ptr->transformed_pixel_depth = row_info.pixel_depth;
       if (row_info.pixel_depth > png_ptr->maximum_pixel_depth)
-         png_error_2(png_ptr, "sequential row overflow");
+         png_error(png_ptr, "sequential row overflow");
    }
 
    else if (png_ptr->transformed_pixel_depth != row_info.pixel_depth)
-      png_error_2(png_ptr, "internal sequential row size calculation error");
+      png_error(png_ptr, "internal sequential row size calculation error");
 
 #ifdef PNG_READ_INTERLACING_SUPPORTED
    /* Blow up interlaced rows to full size */

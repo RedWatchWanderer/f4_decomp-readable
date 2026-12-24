@@ -16,11 +16,11 @@ class AutoMemContext
 {
 public:
     AutoMemContext(MEM_CONTEXT eContext, bool bUnknown, const char* pFile, int iLine)
-        : uiUnknown00(static_cast<MEM_CONTEXT>(etMemContextS_2))
+        : uiUnknown00(static_cast<MEM_CONTEXT>(etMemContextS))
     {
-        etMemContextS_2 = eContext;
+        etMemContextS = eContext;
     }
-    ~AutoMemContext() { etMemContextS_2 = uiUnknown00; }
+    ~AutoMemContext() { etMemContextS = uiUnknown00; }
 
     MEM_CONTEXT uiUnknown00;  // meaning unknown
 };

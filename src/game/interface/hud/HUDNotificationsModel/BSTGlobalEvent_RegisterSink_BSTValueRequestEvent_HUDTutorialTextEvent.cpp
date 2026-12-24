@@ -88,19 +88,19 @@ class BSTGlobalEvent::EventSource : public BSTSingletonSDM<EventSource<Event>, :
 };
 
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDTutorialTextEvent > >::EventSource  // src: modding community (Buffout 4 PDB)
-BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDTutorialTextEvent > >* BSTGlobalEvent_EventSource_ctor_HUDNotificationsModel_4(void* storage,
+BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDTutorialTextEvent > >* BSTGlobalEvent_EventSource_ctor_HUDTutorialTextEvent(void* storage,
                                                                     BSTGlobalEvent::KillSDMEventSource* killSDMSource);
 
-extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_8;  // the singleton
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDTutorialTextEvent > >* BSTSingletonSDMBase_pinstanceS_194;  // the singleton of this event's source
-extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_93[13];  // its static buffer
+extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;  // the singleton
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDTutorialTextEvent > >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDTutorialTextEvent;  // the singleton of this event's source
+extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDTutorialTextEvent[13];  // its static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
 void BSTGlobalEvent::RegisterSink<BSTValueRequestEvent<HUDTutorialTextEvent > >(BSTEventSink<BSTValueRequestEvent<HUDTutorialTextEvent > >* sink)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_194) {
-        BSTSingletonSDMBase_pinstanceS_194 = BSTGlobalEvent_EventSource_ctor_HUDNotificationsModel_4(BSTSingletonSDMOpStaticBuffer_cBuffer_93, &BSTSingletonSDMBase_pinstanceS_8->killSDMSource);
+    if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDTutorialTextEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDTutorialTextEvent = BSTGlobalEvent_EventSource_ctor_HUDTutorialTextEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDTutorialTextEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->killSDMSource);
     }
-    BSTSingletonSDMBase_pinstanceS_194->RegisterSink(sink);
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDTutorialTextEvent->RegisterSink(sink);
 }

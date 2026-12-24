@@ -230,7 +230,7 @@ struct hkClassEnum;
 
 extern hkClass BSIStateManagerModifierBSIStateManagerStateListenerClass;
 extern hkClass hkbStateListenerClass;
-extern const char string_2136[];
+extern const char str_BSIStateManagerModifierBSIStateManagerSt[];
 extern const hkClassMember BSIStateManagerModifier_BSIStateManagerStateListener_Members[];
 
 void hkClass_ctor(hkClass* klass, const char* className, const hkClass* parentClass, int objectSizeInBytes,
@@ -241,7 +241,7 @@ void hkClass_ctor(hkClass* klass, const char* className, const hkClass* parentCl
 // Constructs the reflection class of BSIStateManagerModifier at startup.
 void init_BSIStateManagerModifierBSIStateManagerStateListenerClass()
 {
-    hkClass_ctor(&BSIStateManagerModifierBSIStateManagerStateListenerClass, string_2136, &hkbStateListenerClass, 0x18, 0, 0, 0, 0, BSIStateManagerModifier_BSIStateManagerStateListener_Members, 1, 0, 0, 0, 0);
+    hkClass_ctor(&BSIStateManagerModifierBSIStateManagerStateListenerClass, str_BSIStateManagerModifierBSIStateManagerSt, &hkbStateListenerClass, 0x18, 0, 0, 0, 0, BSIStateManagerModifier_BSIStateManagerStateListener_Members, 1, 0, 0, 0, 0);
 }
 }   // namespace ns_init_BSIStateManagerModifierBSIStateManagerStateListenerClass
 
@@ -287,14 +287,14 @@ void init_BSIStateManagerModifierBSiStateDataClass()
 namespace ns_init_BSIStateManagerModifierClass {
 extern unsigned char BSIStateManagerModifier_Default[];
 extern unsigned char BSIStateManagerModifier_Members[];
-extern unsigned char hkbModifierClass_2[];
+extern unsigned char hkbModifierClass[];
 extern unsigned char BSIStateManagerModifierClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, void*, int64_t, int, uint32_t);
 
 void init_BSIStateManagerModifierClass()
 {
-    hkClass_ctor(BSIStateManagerModifierClass, "BSIStateManagerModifier", hkbModifierClass_2, 136, 0, 0, 0, 0, BSIStateManagerModifier_Members, 3, BSIStateManagerModifier_Default, 0, 0, 1);
+    hkClass_ctor(BSIStateManagerModifierClass, "BSIStateManagerModifier", hkbModifierClass, 136, 0, 0, 0, 0, BSIStateManagerModifier_Members, 3, BSIStateManagerModifier_Default, 0, 0, 1);
 }
 }   // namespace ns_init_BSIStateManagerModifierClass
 

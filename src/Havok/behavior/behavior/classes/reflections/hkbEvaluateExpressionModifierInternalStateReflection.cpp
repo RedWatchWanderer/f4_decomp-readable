@@ -3,6 +3,7 @@
 #include <cstdint>
 #include <intrin.h>
 #include <xmmintrin.h>
+#include <stdint.h>
 
 // @f4 0x141de2330
 namespace ns_finishLoadedObjecthkbEvaluateExpressionModifierInternalState {
@@ -47,24 +48,24 @@ void* getVtablehkbEvaluateExpressionModifierInternalState()
 }   // namespace ns_getVtablehkbEvaluateExpressionModifierInternalState
 
 // @f4 0x141de2370
-namespace ns_hkArrayUtil_destruct_hkbEvaluateExpressionModifierInternalSta {
+namespace ns_hkArrayUtil_destruct_hkbEvaluateExpressionModifier {
 // Empty stub: returns immediately without touching any state.
-void hkArrayUtil_destruct_hkbEvaluateExpressionModifierInternalSta() {
+void hkArrayUtil_destruct_hkbEvaluateExpressionModifier() {
 }
-}   // namespace ns_hkArrayUtil_destruct_hkbEvaluateExpressionModifierInternalSta
+}   // namespace ns_hkArrayUtil_destruct_hkbEvaluateExpressionModifier
 
 // @f4 0x141de2380
-namespace ns_hkArray_ctor_hkbEvaluateExpressionModifierInternalSta {
+namespace ns_hkArray_ctor_hkbEvaluateExpressionModifier {
 struct Obj
 {
-    void* hkArray_ctor_hkbEvaluateExpressionModifierInternalSta();
+    void* hkArray_ctor_hkbEvaluateExpressionModifier();
 };
 
-void* Obj::hkArray_ctor_hkbEvaluateExpressionModifierInternalSta()
+void* Obj::hkArray_ctor_hkbEvaluateExpressionModifier()
 {
     return this;
 }
-}   // namespace ns_hkArray_ctor_hkbEvaluateExpressionModifierInternalSta
+}   // namespace ns_hkArray_ctor_hkbEvaluateExpressionModifier
 
 // @f4 0x141de2390
 namespace ns_hkArrayBase_hkbEvaluateExpressionModifier_InternalExpressionData_ctor {
@@ -98,7 +99,7 @@ Object* hkbEvaluateExpressionModifierInternalState_ctor(Object* apArg1)
 }   // namespace ns_hkbEvaluateExpressionModifierInternalState_ctor
 
 // @f4 0x141de23b0
-namespace ns_hkArray_dtor_hkbEvaluateExpressionModifierInternalSta {
+namespace ns_hkArray_dtor_hkbEvaluateExpressionModifier {
 // src: PC_PDB_2019 0x141de23b0
 class hkContainerHeapAllocator
 {
@@ -169,7 +170,7 @@ void hkArray<T, A>::clearAndDeallocate()
 }
 
 template hkArray<hkbEvaluateExpressionModifier::InternalExpressionData, hkContainerHeapAllocator>::~hkArray();
-}   // namespace ns_hkArray_dtor_hkbEvaluateExpressionModifierInternalSta
+}   // namespace ns_hkArray_dtor_hkbEvaluateExpressionModifier
 
 // @f4 0x141de2420
 namespace ns_hkbEvaluateExpressionModifierInternalState_dtor {
@@ -250,7 +251,7 @@ void hkbEvaluateExpressionModifierInternalState_operator_delete(GameObject* obje
 }   // namespace ns_hkbEvaluateExpressionModifierInternalState_operator_delete
 
 // @f4 0x141de2580
-namespace ns_hkArrayBase_clearAndDeallocate_hkbEvaluateExpressionModifierInternalSta {
+namespace ns_hkArrayBase_clearAndDeallocate_hkbEvaluateExpressionModifier {
 // src: PC_PDB_2019 0x141de2580
 class hkMemoryAllocator
 {
@@ -293,10 +294,10 @@ void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 }
 
 template class hkArrayBase<StandIn>;
-}   // namespace ns_hkArrayBase_clearAndDeallocate_hkbEvaluateExpressionModifierInternalSta
+}   // namespace ns_hkArrayBase_clearAndDeallocate_hkbEvaluateExpressionModifier
 
 // @f4 0x141de25f0
-namespace ns_hkArray_clearAndDeallocate_hkbEvaluateExpressionModifierInternalSta {
+namespace ns_hkArray_clearAndDeallocate_hkbEvaluateExpressionModifier {
 // src: PC_PDB_2019 0x141de25f0
 class hkContainerHeapAllocator
 {
@@ -367,4 +368,42 @@ void hkArray<T, A>::clearAndDeallocate()
 }
 
 template void hkArray<hkbEvaluateExpressionModifier::InternalExpressionData, hkContainerHeapAllocator>::clearAndDeallocate();
-}   // namespace ns_hkArray_clearAndDeallocate_hkbEvaluateExpressionModifierInternalSta
+}   // namespace ns_hkArray_clearAndDeallocate_hkbEvaluateExpressionModifier
+
+// @f4 0x142afb910
+namespace ns_init_hkbEvaluateExpressionModifierInternalStateClass {
+extern unsigned char hkbEvaluateExpressionModifierInternalStateClass_Members[];
+extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkbEvaluateExpressionModifierInternalStateClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
+
+void init_hkbEvaluateExpressionModifierInternalStateClass()
+{
+    hkClass_ctor(hkbEvaluateExpressionModifierInternalStateClass, "hkbEvaluateExpressionModifierInternalState", hkReferencedObjectClass_2, 32, 0, 0, 0, 0, hkbEvaluateExpressionModifierInternalStateClass_Members, 1, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hkbEvaluateExpressionModifierInternalStateClass
+
+// @f4 0x142afb980
+namespace ns_init_hkbEvaluateExpressionModifierInternalStateTypeInfo {
+extern const char* hkbEvaluateExpressionModifierInternalStateTypeInfo;
+extern const char* hkbEvaluateExpressionModifierInternalStateTypeInfo_m_scopedName;
+extern void* hkbEvaluateExpressionModifierInternalStateTypeInfo_m_finishLoadedObjectFunction;
+extern void* hkbEvaluateExpressionModifierInternalStateTypeInfo_m_cleanupLoadedObjectFunction;
+extern void* hkbEvaluateExpressionModifierInternalStateTypeInfo_m_vtable;
+extern unsigned __int64 hkbEvaluateExpressionModifierInternalStateTypeInfo_m_size;
+void* getVtablehkbEvaluateExpressionModifierInternalState();
+void finishLoadedObjecthkbEvaluateExpressionModifierInternalState(void* apObject);
+void cleanupLoadedObjecthkbEvaluateExpressionModifierInternalState(void* apObject);
+
+void init_hkbEvaluateExpressionModifierInternalStateTypeInfo()
+{
+	void* pType = getVtablehkbEvaluateExpressionModifierInternalState();
+	hkbEvaluateExpressionModifierInternalStateTypeInfo = "hkbEvaluateExpressionModifierInternalState";
+	hkbEvaluateExpressionModifierInternalStateTypeInfo_m_scopedName = "!hkbEvaluateExpressionModifierInternalState";
+	hkbEvaluateExpressionModifierInternalStateTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbEvaluateExpressionModifierInternalState;
+	hkbEvaluateExpressionModifierInternalStateTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbEvaluateExpressionModifierInternalState;
+	hkbEvaluateExpressionModifierInternalStateTypeInfo_m_vtable = pType;
+	hkbEvaluateExpressionModifierInternalStateTypeInfo_m_size = 0x20;
+}
+}   // namespace ns_init_hkbEvaluateExpressionModifierInternalStateTypeInfo

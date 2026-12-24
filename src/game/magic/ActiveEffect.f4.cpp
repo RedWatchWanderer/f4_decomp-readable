@@ -267,8 +267,8 @@ class ReferenceEffect;
 
 // Files the allocations of a scope under one memory context.
 struct MemoryContextScope {
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 
     uint32_t uiPrevious;
 };
@@ -336,14 +336,14 @@ void ActiveEffect::InstantiateHitEffects()
 
 // @f4 0x140c4f660
 namespace ns_ActiveEffect_LoadGame {
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 
 struct MemoryContext {
   unsigned previous;
-  explicit MemoryContext(unsigned id) : previous(etMemContextS_2) {
-    etMemContextS_2 = id;
+  explicit MemoryContext(unsigned id) : previous(etMemContextS) {
+    etMemContextS = id;
   }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 
 class BGSLoadGameBuffer;
@@ -531,7 +531,7 @@ struct ReplaceTagsFunc
 
 extern int MemoryManager_Instance_uiinitFence;
 extern bool MemoryManager_Instance_cbuffer[];
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 char* BGSLocalizedString_QString(void*) throw();
 bool BSStringT_char_1_DynamicMemoryManagementPol_Set(void*, char*, uint64_t) throw();
@@ -541,8 +541,8 @@ void MemoryManager_Deallocate(void*, void*, int);
 
 struct ContextGuard {
     int saved;
-    ContextGuard(int value) { saved = etMemContextS_2; etMemContextS_2 = value; }
-    ~ContextGuard() { etMemContextS_2 = saved; }
+    ContextGuard(int value) { saved = etMemContextS; etMemContextS = value; }
+    ~ContextGuard() { etMemContextS = saved; }
 };
 
 void ActiveEffect_GetDescription(ActiveEffect* apThis, void* arBuffer, char* apBeginTagFormat, uint8_t* apEndTagFormat)

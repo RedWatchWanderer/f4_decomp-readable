@@ -458,7 +458,7 @@ extern int BGSDismembermentManager_iNumSteps_uValue_str;
 extern float fHk2BSScaleSC_BSDismemberUtils;
 extern hkTransformf g_vectorfConstants_29_m128_f32_0;
 // Q14: negone, the function's local static (-1, 0, 0), and its init guard, declared by address and initialised by hand.
-extern AlignedPoint3A negone_BSDismemberUtils;
+extern AlignedPoint3A negone;
 extern unsigned int S11_BSDismemberUtils;
 class bhkNPCollisionObject
 {
@@ -604,10 +604,10 @@ void CalculateValidDismembermentLocationsLambda::operator()(NiAVObject* apBoneNo
                     if (!(S11_BSDismemberUtils & 1))
                     {
                         S11_BSDismemberUtils |= 1;
-                        new (&negone_BSDismemberUtils) AlignedPoint3A(NiPoint3(-1.0f, 0.0f, 0.0f));
+                        new (&negone) AlignedPoint3A(NiPoint3(-1.0f, 0.0f, 0.0f));
                     }
                     AlignedPoint3A kcutPosition = TransformPoint(referencePoseTransform, AlignedPoint3A(NiPoint3(curroffset > 0.0f ? curroffset : 0.0f, 0.0f, 0.0f)));
-                    AlignedPoint3A kcutNormal = RotatePoint(referencePoseTransform, negone_BSDismemberUtils);
+                    AlignedPoint3A kcutNormal = RotatePoint(referencePoseTransform, negone);
                     NiTransform bonedataxform;
                     CopyTransform(bonedataxform, NiTransform_IDENTITY);
                     BSSkin::Instance* pSkinInstance = apGeometry->pSkinInstance;

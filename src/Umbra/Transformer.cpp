@@ -8,13 +8,14 @@
 #include <emmintrin.h>
 #include <cstdint>
 #include <immintrin.h>
+#include <algorithm>
+#include "BSTArray.h"
 #include <math.h>
 #include <stddef.h>
 #include <intrin.h>
-#include <algorithm>
 
 // @f4 0x1428a8660
-namespace ns_Umbra_Transformer_ctor_Umbra_ImpCameraTransform_float_int_int_int {
+namespace ns_Umbra_Transformer_ctor_ImpCameraTransform {
 void UmbraMatrix4x4SetIdentity(float* matrix);
 
 struct UmbraVector3
@@ -43,10 +44,10 @@ struct UmbraTransformState
     void* unk578;
 
     void Umbra_Transformer_init(void* source, const UmbraVector3& scale, int a, int b, int c);
-    UmbraTransformState* Umbra_Transformer_ctor_Umbra_ImpCameraTransform_float_int_int_int(void* source, float scale, int a, int b, int c);
+    UmbraTransformState* Umbra_Transformer_ctor_ImpCameraTransform(void* source, float scale, int a, int b, int c);
 };
 
-UmbraTransformState* UmbraTransformState::Umbra_Transformer_ctor_Umbra_ImpCameraTransform_float_int_int_int(void* source, float scale, int a, int b, int c)
+UmbraTransformState* UmbraTransformState::Umbra_Transformer_ctor_ImpCameraTransform(void* source, float scale, int a, int b, int c)
 {
     UmbraMatrix4x4SetIdentity(worldToCamera);
     UmbraMatrix4x4SetIdentity(cameraToClip);
@@ -69,15 +70,15 @@ UmbraTransformState* UmbraTransformState::Umbra_Transformer_ctor_Umbra_ImpCamera
     Umbra_Transformer_init(source, extent, a, b, c);
     return this;
 }
-}   // namespace ns_Umbra_Transformer_ctor_Umbra_ImpCameraTransform_float_int_int_int
+}   // namespace ns_Umbra_Transformer_ctor_ImpCameraTransform
 
 // @f4 0x1428a8720
-namespace ns_Umbra_Transformer_ctor_void {
+namespace ns_Umbra_Transformer_ctor {
 // src: PC_PDB_2019 0x1428a8720 (declaration types; members are read and written at byte offsets)
 
 void Umbra_Matrix4x4_ident(uint8_t*);
 
-uint64_t Umbra_Transformer_ctor_void(uint64_t a0)
+uint64_t Umbra_Transformer_ctor(uint64_t a0)
 {
     uint64_t v0;
     uint32_t v1;
@@ -97,7 +98,7 @@ uint64_t Umbra_Transformer_ctor_void(uint64_t a0)
     *(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x578) = (uint64_t)0;
     return a0;
 }
-}   // namespace ns_Umbra_Transformer_ctor_void
+}   // namespace ns_Umbra_Transformer_ctor
 
 // @f4 0x1428a9580
 namespace ns_Umbra_Transformer_operator_assign {
@@ -171,18 +172,18 @@ RenderStateBlock &RenderStateBlock::operator=(const RenderStateBlock &source) {
 }   // namespace ns_Umbra_Transformer_operator_assign
 
 // @f4 0x1428ac0d0
-namespace ns_Umbra_Transformer_computeActivePlaneSet_Umbra_ActivePlaneSet_m128_m128 {
-void Umbra_Transformer_computeActivePlaneSet_Umbra_ActivePlaneSet_Umbra_ActivePlaneSet_m128_m128(void* a, void* b, int mode, __m128 first, __m128 second);
+namespace ns_Umbra_Transformer_computeActivePlaneSet {
+void Umbra_Transformer_computeActivePlaneSet_2(void* a, void* b, int mode, __m128 first, __m128 second);
 
-// Runs Umbra_Transformer_computeActivePlaneSet_Umbra_ActivePlaneSet_Umbra_ActivePlaneSet_m128_m128 in mode 0 with the two vectors.
-void Umbra_Transformer_computeActivePlaneSet_Umbra_ActivePlaneSet_m128_m128(void* a, void* b, __m128 first, __m128 second)
+// Runs Umbra_Transformer_computeActivePlaneSet_2 in mode 0 with the two vectors.
+void Umbra_Transformer_computeActivePlaneSet(void* a, void* b, __m128 first, __m128 second)
 {
-    Umbra_Transformer_computeActivePlaneSet_Umbra_ActivePlaneSet_Umbra_ActivePlaneSet_m128_m128(a, b, 0, first, second);
+    Umbra_Transformer_computeActivePlaneSet_2(a, b, 0, first, second);
 }
-}   // namespace ns_Umbra_Transformer_computeActivePlaneSet_Umbra_ActivePlaneSet_m128_m128
+}   // namespace ns_Umbra_Transformer_computeActivePlaneSet
 
 // @f4 0x1428ac850
-namespace ns_Umbra_Transformer_frustumTestBounds_Umbra_ActivePlaneSet_m128_m128 {
+namespace ns_Umbra_Transformer_frustumTestBounds_ActivePlaneSet {
 struct PlaneSelection {
   int count;
   int indices[22];
@@ -216,7 +217,7 @@ struct CullingVolume {
   }
 };
 
-bool Umbra_Transformer_frustumTestBounds_Umbra_ActivePlaneSet_m128_m128(const CullingVolume &volume, const PlaneSelection *selection,
+bool Umbra_Transformer_frustumTestBounds_ActivePlaneSet(const CullingVolume &volume, const PlaneSelection *selection,
                    const __m128 &lowArg, const __m128 &highArg) {
   int count = volume.activeCount;
   const int *indices = volume.activePlanes;
@@ -281,10 +282,10 @@ bool Umbra_Transformer_frustumTestBounds_Umbra_ActivePlaneSet_m128_m128(const Cu
   return !_mm_movemask_ps(
       _mm_or_ps(_mm_cmplt_ps(minimum, _mm_setzero_ps()), outside));
 }
-}   // namespace ns_Umbra_Transformer_frustumTestBounds_Umbra_ActivePlaneSet_m128_m128
+}   // namespace ns_Umbra_Transformer_frustumTestBounds_ActivePlaneSet
 
 // @f4 0x1428acba0
-namespace ns_Umbra_Transformer_frustumTestBounds_m128_m128 {
+namespace ns_Umbra_Transformer_frustumTestBounds {
 namespace Umbra {
 struct ActivePlaneSet {
     int count;
@@ -374,30 +375,238 @@ public:
     return static_cast<bool>(_mm_movemask_ps(_mm_or_ps(_mm_cmplt_ps(minimum, _mm_setzero_ps()), outside)) ==
                               0);
 }
-    bool Umbra_Transformer_frustumTestBounds_m128_m128(__m128 lowArg, __m128 highArg, ActivePlaneSet *selection) const;
+    bool Umbra_Transformer_frustumTestBounds(__m128 lowArg, __m128 highArg, ActivePlaneSet *selection) const;
     CullingVolume cullingVolume;
 };
 
 // src: PDB 1.10.155
-bool ImpShadowCuller::Umbra_Transformer_frustumTestBounds_m128_m128(__m128 lowArg, __m128 highArg, ActivePlaneSet *selection) const {
+bool ImpShadowCuller::Umbra_Transformer_frustumTestBounds(__m128 lowArg, __m128 highArg, ActivePlaneSet *selection) const {
     return testActivePlanes(lowArg, highArg, selection);
 }
 }
-}   // namespace ns_Umbra_Transformer_frustumTestBounds_m128_m128
+}   // namespace ns_Umbra_Transformer_frustumTestBounds
 
 // @f4 0x1428acef0
-namespace ns_Umbra_Transformer_frustumTestBoundsFully_m128_m128 {
-void Umbra_Transformer_frustumTestBoundsFully_Umbra_ActivePlaneSet_m128_m128(void* object, int index, __m128 a, __m128 b);
+namespace ns_Umbra_Transformer_frustumTestBoundsFully {
+void Umbra_Transformer_frustumTestBoundsFully_ActivePlaneSet(void* object, int index, __m128 a, __m128 b);
 
 // Forwards two vectors by value with index 0.
-void Umbra_Transformer_frustumTestBoundsFully_m128_m128(void* object, const __m128& a, const __m128& b)
+void Umbra_Transformer_frustumTestBoundsFully(void* object, const __m128& a, const __m128& b)
 {
-    Umbra_Transformer_frustumTestBoundsFully_Umbra_ActivePlaneSet_m128_m128(object, 0, a, b);
+    Umbra_Transformer_frustumTestBoundsFully_ActivePlaneSet(object, 0, a, b);
 }
-}   // namespace ns_Umbra_Transformer_frustumTestBoundsFully_m128_m128
+}   // namespace ns_Umbra_Transformer_frustumTestBoundsFully
+
+// @f4 0x1428aede0
+namespace ns_Umbra_Transformer_getThreadId {
+struct Obj {
+    char m_pad_0x0[0x580];
+    int m_value;
+};
+
+int Umbra_Transformer_getThreadId(Obj* self) { return self->m_value; }
+}   // namespace ns_Umbra_Transformer_getThreadId
+
+// @f4 0x1428af050
+namespace ns_Umbra_Transformer_getWorldToClip {
+void* Umbra_Transformer_getWorldToClip(void* self) {
+    return self;
+}
+}   // namespace ns_Umbra_Transformer_getWorldToClip
+
+// @f4 0x1428af070
+namespace ns_Umbra_Transformer_getXSplits {
+struct Obj {
+    char m_pad_0x0[0x588];
+    int m_value;
+};
+
+int Umbra_Transformer_getXSplits(Obj* self) { return self->m_value; }
+}   // namespace ns_Umbra_Transformer_getXSplits
+
+// @f4 0x1428b9130
+namespace ns_Umbra_Transformer_transformBox_m128i {
+extern "C" {
+extern __declspec(align(16)) const float xmm_3f8000003f8000003f8000003f800000[4], xmm_42000000420000004200000042000000[4],
+    xmm_4203ffff4203ffff4200000042000000[4];
+extern const __m128i xmm_80000000800000008000000080000000, xmm_0000000000000000ffffffffffffffff;
+}
+namespace Umbra {
+class Vector4i {
+public:
+  __m128i lanes;
+};
+
+class Transformer {
+  __m128 matrix[4];
+  __declspec(align(16)) float clipColumns[4][4];
+
+public:
+  void transformBox(Vector4i &rect, __m128 boxMin, __m128 boxMax, bool clipNear,
+                    const Vector4i &scissor, float &area) const;
+};
+
+static __forceinline __m128 select(__m128 condition, __m128 yes, __m128 no) {
+  return _mm_or_ps(_mm_and_ps(condition, yes), _mm_andnot_ps(condition, no));
+}
+
+static __forceinline void inverseWeights(const __m128 &w, const __m128 &farW,
+                                         __m128 &invW, __m128 &invFarW) {
+  const __m128 &nearZero = _mm_cmpeq_ps(_mm_setzero_ps(), w);
+  invW = _mm_rcp_ps(_mm_or_ps(
+      _mm_and_ps(_mm_cmpeq_ps(_mm_setzero_ps(), w), _mm_load_ps(xmm_3f8000003f8000003f8000003f800000)),
+      _mm_andnot_ps(nearZero, w)));
+  const __m128 farZero = _mm_cmpeq_ps(_mm_setzero_ps(), farW);
+  invFarW = _mm_rcp_ps(select(farZero, _mm_load_ps(xmm_3f8000003f8000003f8000003f800000), farW));
+}
+
+static __forceinline __m128 minimumXY(__m128 x, __m128 y) {
+  return _mm_min_ps(_mm_unpacklo_ps(x, y), _mm_unpackhi_ps(x, y));
+}
+
+static __forceinline __m128 maximumXY(__m128 x, __m128 y) {
+  return _mm_max_ps(_mm_unpacklo_ps(x, y), _mm_unpackhi_ps(x, y));
+}
+
+// src: TWIN Umbra::Transformer::transformBox
+void Transformer::transformBox(Vector4i &rect, __m128 boxMin, __m128 boxMax,
+                               bool clipNear, const Vector4i &scissor,
+                               float &area) const {
+  const __m128 extent = _mm_sub_ps(boxMax, boxMin);
+  const __m128 dx = _mm_mul_ps(_mm_shuffle_ps(extent, extent, 0),
+                               _mm_load_ps(clipColumns[0]));
+  const __m128 dy = _mm_mul_ps(_mm_shuffle_ps(extent, extent, 0x55),
+                               _mm_load_ps(clipColumns[1]));
+  const __m128 dz = _mm_mul_ps(_mm_shuffle_ps(extent, extent, 0xaa),
+                               _mm_load_ps(clipColumns[2]));
+  __m128 origin = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(boxMin, boxMin, 0xaa),
+                                        _mm_load_ps(clipColumns[2])),
+                             _mm_load_ps(clipColumns[3]));
+  origin = _mm_add_ps(origin, _mm_mul_ps(_mm_shuffle_ps(boxMin, boxMin, 0x55),
+                                         _mm_load_ps(clipColumns[1])));
+  origin = _mm_add_ps(origin, _mm_mul_ps(_mm_shuffle_ps(boxMin, boxMin, 0),
+                                         _mm_load_ps(clipColumns[0])));
+
+  const __m128 right = _mm_add_ps(dx, origin);
+  const __m128 diagonal = _mm_add_ps(right, dy);
+  const __m128 top = _mm_add_ps(origin, dy);
+  const __m128 lowA = _mm_unpacklo_ps(origin, diagonal);
+  const __m128 lowB = _mm_unpacklo_ps(right, top);
+  const __m128 highA = _mm_unpackhi_ps(origin, diagonal);
+  const __m128 highB = _mm_unpackhi_ps(right, top);
+  const __m128 x = _mm_unpacklo_ps(lowA, lowB);
+  const __m128 y = _mm_unpackhi_ps(lowA, lowB);
+  const __m128 w = _mm_unpackhi_ps(highA, highB);
+  const __m128 farX = _mm_add_ps(_mm_shuffle_ps(dz, dz, 0), x);
+  const __m128 farY = _mm_add_ps(_mm_shuffle_ps(dz, dz, 0x55), y);
+  const __m128 farW = _mm_add_ps(_mm_shuffle_ps(dz, dz, 0xff), w);
+
+  __m128 invW, invFarW;
+  inverseWeights(w, farW, invW, invFarW);
+  const __m128 px = _mm_mul_ps(invW, x);
+  const __m128 py = _mm_mul_ps(invW, y);
+  const __m128 fx = _mm_mul_ps(invFarW, farX);
+  const __m128 fy = _mm_mul_ps(invFarW, farY);
+
+  __m128 lower, upper;
+  if (clipNear &&
+      _mm_movemask_ps(_mm_cmplt_ps(_mm_min_ps(w, farW), _mm_setzero_ps()))) {
+    const __m128 &nxAbove = _mm_cmplt_ps(
+        _mm_xor_ps(_mm_castsi128_ps(_mm_load_si128(&xmm_80000000800000008000000080000000)), w), x);
+    const __m128 nxBelow = _mm_cmplt_ps(x, w);
+    const __m128 &nyAbove = _mm_cmplt_ps(
+        _mm_xor_ps(_mm_castsi128_ps(_mm_load_si128(&xmm_80000000800000008000000080000000)), w), y);
+    const __m128 nyBelow = _mm_cmplt_ps(y, w);
+    const __m128 &fxAbove = _mm_cmplt_ps(
+        _mm_xor_ps(_mm_castsi128_ps(_mm_load_si128(&xmm_80000000800000008000000080000000)), farW),
+        farX);
+    const __m128 fxBelow = _mm_cmplt_ps(farX, farW);
+    const __m128 &fyAbove = _mm_cmplt_ps(
+        _mm_xor_ps(_mm_castsi128_ps(_mm_load_si128(&xmm_80000000800000008000000080000000)), farW),
+        farY);
+    const __m128 fyBelow = _mm_cmplt_ps(farY, farW);
+    const __m128 nxInside = _mm_and_ps(
+        _mm_cmplt_ps(
+            _mm_xor_ps(_mm_castsi128_ps(_mm_load_si128(&xmm_80000000800000008000000080000000)), w), x),
+        nxBelow);
+    const __m128 nyInside = _mm_and_ps(
+        _mm_cmplt_ps(
+            _mm_xor_ps(_mm_castsi128_ps(_mm_load_si128(&xmm_80000000800000008000000080000000)), w), y),
+        nyBelow);
+    const __m128 fxInside = _mm_and_ps(
+        _mm_cmplt_ps(
+            _mm_xor_ps(_mm_castsi128_ps(_mm_load_si128(&xmm_80000000800000008000000080000000)), farW),
+            farX),
+        fxBelow);
+    const __m128 fyInside = _mm_and_ps(
+        _mm_cmplt_ps(
+            _mm_xor_ps(_mm_castsi128_ps(_mm_load_si128(&xmm_80000000800000008000000080000000)), farW),
+            farY),
+        fyBelow);
+    const __m128 nxLo =
+        select(nxAbove, select(nxInside, px, _mm_load_ps(xmm_3f8000003f8000003f8000003f800000)),
+               _mm_set1_ps(-1.0f));
+    const __m128 nyLo =
+        select(nyAbove, select(nyInside, py, _mm_load_ps(xmm_3f8000003f8000003f8000003f800000)),
+               _mm_set1_ps(-1.0f));
+    const __m128 fxLo =
+        select(fxAbove, select(fxInside, fx, _mm_load_ps(xmm_3f8000003f8000003f8000003f800000)),
+               _mm_set1_ps(-1.0f));
+    const __m128 fyLo =
+        select(fyAbove, select(fyInside, fy, _mm_load_ps(xmm_3f8000003f8000003f8000003f800000)),
+               _mm_set1_ps(-1.0f));
+    lower = minimumXY(_mm_min_ps(nxLo, fxLo), _mm_min_ps(nyLo, fyLo));
+    const __m128 nxHi =
+        select(nxBelow, select(nxInside, px, _mm_set1_ps(-1.0f)),
+               _mm_load_ps(xmm_3f8000003f8000003f8000003f800000));
+    const __m128 nyHi =
+        select(nyBelow, select(nyInside, py, _mm_set1_ps(-1.0f)),
+               _mm_load_ps(xmm_3f8000003f8000003f8000003f800000));
+    const __m128 fxHi =
+        select(fxBelow, select(fxInside, fx, _mm_set1_ps(-1.0f)),
+               _mm_load_ps(xmm_3f8000003f8000003f8000003f800000));
+    const __m128 fyHi =
+        select(fyBelow, select(fyInside, fy, _mm_set1_ps(-1.0f)),
+               _mm_load_ps(xmm_3f8000003f8000003f8000003f800000));
+    upper = maximumXY(_mm_max_ps(nxHi, fxHi), _mm_max_ps(nyHi, fyHi));
+  } else {
+    lower = minimumXY(_mm_min_ps(px, fx), _mm_min_ps(py, fy));
+    upper = maximumXY(_mm_max_ps(px, fx), _mm_max_ps(py, fy));
+  }
+
+  lower = _mm_min_ps(lower, _mm_movehl_ps(lower, lower));
+  upper = _mm_max_ps(upper, _mm_movehl_ps(upper, upper));
+  const __m128 limits = _mm_movelh_ps(lower, upper);
+  const __m128 normalized = _mm_max_ps(
+      _mm_min_ps(limits, _mm_load_ps(xmm_3f8000003f8000003f8000003f800000)), _mm_set1_ps(-1.0f));
+  const __m128 size =
+      _mm_sub_ps(_mm_movehl_ps(normalized, normalized), normalized);
+  _mm_store_ss(&area, _mm_mul_ps(_mm_shuffle_ps(size, size, 0x55), size));
+  area *= 0.25f;
+
+  const __m128i &bounds = _mm_load_si128(&scissor.lanes);
+  const __m128i screen = _mm_cvttps_epi32(
+      _mm_add_ps(_mm_mul_ps(_mm_load_ps(xmm_42000000420000004200000042000000), limits),
+                 _mm_load_ps(xmm_4203ffff4203ffff4200000042000000)));
+  const __m128i &leftTop = _mm_set_epi32(0, 0, -1, -1);
+  const __m128i greater = _mm_cmpgt_epi32(screen, bounds);
+  const __m128i smaller =
+      _mm_or_si128(_mm_and_si128(greater, _mm_load_si128(&scissor.lanes)),
+                   _mm_andnot_si128(greater, screen));
+  const __m128i larger =
+      _mm_or_si128(_mm_and_si128(greater, screen),
+                   _mm_andnot_si128(greater, _mm_load_si128(&scissor.lanes)));
+  _mm_store_si128(&rect.lanes, _mm_castps_si128(_mm_or_ps(
+                                   _mm_andnot_ps(_mm_castsi128_ps(leftTop),
+                                                 _mm_castsi128_ps(smaller)),
+                                   _mm_and_ps(_mm_castsi128_ps(xmm_0000000000000000ffffffffffffffff),
+                                              _mm_castsi128_ps(larger)))));
+}
+} // namespace Umbra
+}   // namespace ns_Umbra_Transformer_transformBox_m128i
 
 // @f4 0x1428fc280
-namespace ns_Umbra_Transformer_frustumTestBoundsFully_Umbra_ActivePlaneSet_m128_m128 {
+namespace ns_Umbra_Transformer_frustumTestBoundsFully_ActivePlaneSet {
 struct PlaneList {
   int count, indices[22];
 };
@@ -468,7 +677,7 @@ bool BoxIntersectsClipPlanes(const ClipPlanes &clip, const PlaneList *active,
   }
   return _mm_movemask_ps(_mm_cmplt_ps(minimum, _mm_setzero_ps())) == 0;
 }
-}   // namespace ns_Umbra_Transformer_frustumTestBoundsFully_Umbra_ActivePlaneSet_m128_m128
+}   // namespace ns_Umbra_Transformer_frustumTestBoundsFully_ActivePlaneSet
 
 // @f4 0x1428fc590
 namespace ns_Umbra_Transformer_getFrustumCorner {
@@ -584,7 +793,7 @@ uint64_t * Umbra_Transformer_getNearPlaneQuad(uint64_t argument1,uint64_t *argum
 }   // namespace ns_Umbra_Transformer_getNearPlaneQuad
 
 // @f4 0x1428fc930
-namespace ns_Umbra_Transformer_init_Umbra_ImpCameraTransform_Umbra_Vector3_int_int_int {
+namespace ns_Umbra_Transformer_init_ImpCameraTransform {
 namespace Umbra {
 template <class T> static const T &lesser(const T &a, const T &b) {
     return a <= b ? a : b;
@@ -773,10 +982,10 @@ void Transformer::init(const ImpCameraTransform &camera, Vector3 prediction,
     }
 }
 }
-}   // namespace ns_Umbra_Transformer_init_Umbra_ImpCameraTransform_Umbra_Vector3_int_int_int
+}   // namespace ns_Umbra_Transformer_init_ImpCameraTransform
 
 // @f4 0x1428fcee0
-namespace ns_Umbra_Transformer_init_Umbra_Vector4_int {
+namespace ns_Umbra_Transformer_init_Vector4 {
 // Umbra::Vector4 - the plane vector the transformer works on (src: PDB 1.10.155).
 struct Vector4
 {
@@ -829,7 +1038,7 @@ void Transformer::init(Vector4* vertices, int count)
     m_LimitNeg = _mm_set_ps(-3.402823466e+38f, -3.402823466e+38f, -3.402823466e+38f, -3.402823466e+38f);
     m_LimitPos = _mm_set_ps(3.402823466e+38f, 3.402823466e+38f, 3.402823466e+38f, 3.402823466e+38f);
 }
-}   // namespace ns_Umbra_Transformer_init_Umbra_Vector4_int
+}   // namespace ns_Umbra_Transformer_init_Vector4
 
 // @f4 0x1428fd590
 namespace ns_Umbra_Transformer_transformClipXYToRaster {

@@ -33,14 +33,14 @@ namespace BSCRC32 {
 
 extern "C" unsigned int BSFixedString_QEmptyString_local_static_guard;
 extern "C" BSFixedString BSFixedString_QEmptyString_empty;
-extern "C" const char string_2[];
+extern "C" const char str_empty[];
 extern "C" void atexit_BSFixedString_QEmptyString_empty();
 
 inline const BSFixedString& EmptyTypeName()
 {
     if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        new (&BSFixedString_QEmptyString_empty) BSFixedString(string_2);
+        new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
         atexit(atexit_BSFixedString_QEmptyString_empty);
     }
     return BSFixedString_QEmptyString_empty;
@@ -167,7 +167,7 @@ struct SaveTypeVisitor {
 extern "C" bool BSTScatterTableKernel_SetAt_BSScriptUtilities(
     TypeMap* table, TypeEntry* entries, uint32_t hash, const BSFixedString& name,
     const SaveTypeInfoPtr& info, PreviousValueFunctor& previous);
-extern "C" void BSTScatterTableBase_Rehash_BSScriptUtilities_2(TypeMap* table);
+extern "C" void BSTScatterTableBase_Rehash_ReadableTypeTable(TypeMap* table);
 
 inline uint32_t HashTypeName(const BSFixedString& name)
 {
@@ -182,13 +182,13 @@ inline void InsertType(TypeMap& types, const BSFixedString& name, const SaveType
     const uint32_t hash = HashTypeName(name);
     if (!BSTScatterTableKernel_SetAt_BSScriptUtilities(&types, types.entries, hash, name, info, previous)) {
         do {
-            BSTScatterTableBase_Rehash_BSScriptUtilities_2(&types);
+            BSTScatterTableBase_Rehash_ReadableTypeTable(&types);
         } while (!BSTScatterTableKernel_SetAt_BSScriptUtilities(&types, types.entries, hash, name, info, previous));
     }
 }
 
 // src: PC_PDB_2019 0x142710f30
-extern "C" void lambda_3175fb01_operator_call(const SaveTypeVisitor& visitor, PropertyTable& arTable)
+extern "C" void BSScriptUtilities_lambda_3175fb01_operator_call(const SaveTypeVisitor& visitor, PropertyTable& arTable)
 {
     ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap();
     SaveTypeInfo* typeInfo = new (heap) SaveTypeInfo;

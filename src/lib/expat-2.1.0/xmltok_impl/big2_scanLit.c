@@ -67,9 +67,9 @@ enum {
   BT_COMMA, BT_VERBAR
 };
 
-/* xmltok.c: unicode_byte_type (expat 2.1.0 static; named unicode_byte_type_2 here so it binds to its game address) */
+/* xmltok.c: unicode_byte_type (expat 2.1.0 static; named unicode_byte_type here so it binds to its game address) */
 static int PTRFASTCALL
-unicode_byte_type_2(char hi, char lo)
+unicode_byte_type(char hi, char lo)
 {
   switch ((unsigned char)hi) {
   case 0xD8: case 0xD9: case 0xDA: case 0xDB:
@@ -86,7 +86,6 @@ unicode_byte_type_2(char hi, char lo)
   }
   return BT_NONASCII;
 }
-#define unicode_byte_type unicode_byte_type_2
 
 
 /* BIG2_BYTE_TYPE / BIG2_CHAR_MATCHES (xmltok.c), MINBPC 2 */
@@ -237,9 +236,9 @@ unicode_byte_type_2(char hi, char lo)
 
 #define INVALID_CASES(ptr, nextTokPtr)  INVALID_LEAD_CASE(2, ptr, nextTokPtr)  INVALID_LEAD_CASE(3, ptr, nextTokPtr)  INVALID_LEAD_CASE(4, ptr, nextTokPtr)  case BT_NONXML:  case BT_MALFORM:  case BT_TRAIL:  *(nextTokPtr) = (ptr);  return XML_TOK_INVALID;
 
-/* big-endian instance of expat 2.1.0 xmltok_impl.c big2_scanLit_2; game address 0x142449ba0 */
+/* big-endian instance of expat 2.1.0 xmltok_impl.c big2_scanLit; game address 0x142449ba0 */
 int PTRCALL
-big2_scanLit_2(int open, const ENCODING *enc,
+big2_scanLit(int open, const ENCODING *enc,
                 const char *ptr, const char *end,
                 const char **nextTokPtr)
 {

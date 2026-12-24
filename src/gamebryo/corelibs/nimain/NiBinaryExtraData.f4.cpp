@@ -5,15 +5,15 @@
 
 // @f4 0x141bcfd80
 namespace ns_NiBinaryExtraData_CreateClone {
-extern __declspec(thread) int etMemContextS_2;
-struct Context { int previous;Context(int value):previous(etMemContextS_2){etMemContextS_2=value;}~Context(){etMemContextS_2=previous;} };
+extern __declspec(thread) int etMemContextS;
+struct Context { int previous;Context(int value):previous(etMemContextS){etMemContextS=value;}~Context(){etMemContextS=previous;} };
 
 extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
 extern void* NiBinaryExtraData_vftable[];
-struct Base_NiExtraData_ctor_void {void** vtable;char fields[0x10];Base_NiExtraData_ctor_void();};
-extern void* NiMalloc_u_int64(size_t);extern int (*imp_memcpy_s)(void*,size_t,const void*,size_t);
-struct Object:Base_NiExtraData_ctor_void {void* data;unsigned count;Object(){count=0;vtable=NiBinaryExtraData_vftable;data=0;}static void* operator new(size_t n){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate(n,0,false);}void NiExtraData_CopyMembers(Object*,void*);Object* NiBinaryExtraData_CreateClone(void*);};
-Object* Object::NiBinaryExtraData_CreateClone(void* args){Context context(0x3c);Object* result=new Object;NiExtraData_CopyMembers(result,args);if(count){result->data=NiMalloc_u_int64(count);imp_memcpy_s(result->data,count,data,count);result->count=count;}else{result->count=0;result->data=0;}return result;}
+struct Base_NiExtraData_ctor {void** vtable;char fields[0x10];Base_NiExtraData_ctor();};
+extern void* NiMalloc_uint64(size_t);extern int (*imp_memcpy_s)(void*,size_t,const void*,size_t);
+struct Object:Base_NiExtraData_ctor {void* data;unsigned count;Object(){count=0;vtable=NiBinaryExtraData_vftable;data=0;}static void* operator new(size_t n){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate(n,0,false);}void NiExtraData_CopyMembers(Object*,void*);Object* NiBinaryExtraData_CreateClone(void*);};
+Object* Object::NiBinaryExtraData_CreateClone(void* args){Context context(0x3c);Object* result=new Object;NiExtraData_CopyMembers(result,args);if(count){result->data=NiMalloc_uint64(count);imp_memcpy_s(result->data,count,data,count);result->count=count;}else{result->count=0;result->data=0;}return result;}
 }   // namespace ns_NiBinaryExtraData_CreateClone
 
 // @f4 0x141bd0080
@@ -41,12 +41,12 @@ inline MemoryManager& GetMemoryManager()
 }
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 

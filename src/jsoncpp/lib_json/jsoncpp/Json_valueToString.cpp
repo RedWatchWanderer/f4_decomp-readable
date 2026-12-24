@@ -752,15 +752,15 @@ static inline void fixNumericLocale(char* begin, char* end) {
   }
 }
 }
-extern "C" const wchar_t string_1355[];
-extern "C" const wchar_t string_1345[];
+extern "C" const wchar_t str_current_buffer[];
+extern "C" const wchar_t str_src_lib_json_jsoncpp_cpp[];
 namespace Json {
 // src: PC_PDB_2019 0x1414a2660
 std::string valueToString(LargestUInt value) {
   UIntToStringBuffer buffer;
   char* current = buffer + sizeof(buffer);
   uintToString(value, current);
-  (void)((!!(current >= buffer)) || (_wassert(string_1355, string_1345, 0xfbc), 0));
+  (void)((!!(current >= buffer)) || (_wassert(str_current_buffer, str_src_lib_json_jsoncpp_cpp, 0xfbc), 0));
   return current;
 }
 }

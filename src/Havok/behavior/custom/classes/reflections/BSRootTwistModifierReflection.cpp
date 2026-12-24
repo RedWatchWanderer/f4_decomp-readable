@@ -74,14 +74,14 @@ namespace ns_init_BSRootTwistModifierClass {
 extern const char BSRootTwistModifierEnums[];
 extern unsigned char BSRootTwistModifier_Default[];
 extern unsigned char BSRootTwistModifier_Members[];
-extern unsigned char hkbModifierClass_2[];
+extern unsigned char hkbModifierClass[];
 extern unsigned char BSRootTwistModifierClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, const char*, uint32_t, void*, uint32_t, void*, int64_t, int, uint32_t);
 
 void init_BSRootTwistModifierClass()
 {
-    hkClass_ctor(BSRootTwistModifierClass, "BSRootTwistModifier", hkbModifierClass_2, 144, 0, 0, BSRootTwistModifierEnums, 1, BSRootTwistModifier_Members, 3, BSRootTwistModifier_Default, 0, 0, 1);
+    hkClass_ctor(BSRootTwistModifierClass, "BSRootTwistModifier", hkbModifierClass, 144, 0, 0, BSRootTwistModifierEnums, 1, BSRootTwistModifier_Members, 3, BSRootTwistModifier_Default, 0, 0, 1);
 }
 }   // namespace ns_init_BSRootTwistModifierClass
 
@@ -93,17 +93,17 @@ extern void (*BSRootTwistModifierTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*BSRootTwistModifierTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* BSRootTwistModifierTypeInfo_m_vtable;
 extern unsigned __int64 BSRootTwistModifierTypeInfo_m_size;
-extern char string_2166[];
-extern char string_2167[];
-void* getVtableBSRootTwistModifier_BSRootTwistModifierReflection();
+extern char str_BSRootTwistModifier[];
+extern char str_BSRootTwistModifier_2[];
+void* getVtableBSRootTwistModifier();
 void finishLoadedObjectBSRootTwistModifier();
 void cleanupLoadedObjectBSRootTwistModifier();
 
 void init_BSRootTwistModifierTypeInfo()
 {
-	void* pResult = getVtableBSRootTwistModifier_BSRootTwistModifierReflection();
-	BSRootTwistModifierTypeInfo = string_2166;
-	BSRootTwistModifierTypeInfo_m_scopedName = string_2167;
+	void* pResult = getVtableBSRootTwistModifier();
+	BSRootTwistModifierTypeInfo = str_BSRootTwistModifier;
+	BSRootTwistModifierTypeInfo_m_scopedName = str_BSRootTwistModifier_2;
 	BSRootTwistModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjectBSRootTwistModifier;
 	BSRootTwistModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjectBSRootTwistModifier;
 	BSRootTwistModifierTypeInfo_m_vtable = pResult;

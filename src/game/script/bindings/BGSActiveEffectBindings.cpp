@@ -11,7 +11,7 @@
 #include "TESForm.h"
 
 // @f4 0x141384750
-namespace ns_lambda_3917b636_operator_call_BGSActiveEffectBindings {
+namespace ns_BGSActiveEffectBindings_lambda_3917b636_operator_call {
 // Object whose first word keys the handle it owns.
 struct HandleOwner
 {
@@ -22,24 +22,24 @@ struct HandleOwner
 struct HandleEntry;
 
 // The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* BSTSingletonSDMBase_pinstanceS_4;
+extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* table, void* entry, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool lambda_3917b636_operator_call_BGSActiveEffectBindings(HandleOwner* owner, void** handle)
+bool BGSActiveEffectBindings_lambda_3917b636_operator_call(HandleOwner* owner, void** handle)
 {
     void* entry = *handle;
     if (entry)
     {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper((char*)BSTSingletonSDMBase_pinstanceS_4 + 0x200, entry, owner->key);
+        BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, entry, owner->key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_BGSActiveEffectBindings
+}   // namespace ns_BGSActiveEffectBindings_lambda_3917b636_operator_call
 
 // @f4 0x1413847a0
-namespace ns_lambda_4b841932_operator_call_BGSActiveEffectBindings {
+namespace ns_BGSActiveEffectBindings_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -51,24 +51,24 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b841932_operator_call_BGSActiveEffectBindings(void* context, Entry** item)
+bool BGSActiveEffectBindings_lambda_4b841932_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_BGSActiveEffectBindings
+}   // namespace ns_BGSActiveEffectBindings_lambda_4b841932_operator_call
 
 // @f4 0x1413847f0
 namespace ns_GameScript_mem_ActiveMagicEffect_GetCasterActor {
@@ -174,18 +174,18 @@ struct ProfileSource
 	void GameScript_mem_ActiveMagicEffect_StartObjectProfiling(unsigned int a_stack, void* a_name);
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_45;
+extern void* BSTSingletonSDMBase_pinstanceS_GameVM;
 void* GameVM_GetProfiler(void* a_profiler);
 void GameScript_Profiler_RegisterObjectForProfile(void* a_entry, void* a_target);
 void BSScript_ICachedErrorMessage_ctor(CachedErrorMessage* a_message);
 void BSScript_ICachedErrorMessage_dtor(CachedErrorMessage* a_message);
-void BSFixedString_ctor_void(void** a_string);
+void BSFixedString_ctor(void** a_string);
 void BSFixedString_dtor(void** a_string);
 extern void* BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
 
 void ProfileSource::GameScript_mem_ActiveMagicEffect_StartObjectProfiling(unsigned int a_stack, void* a_name)
 {
-	void* entry = GameVM_GetProfiler(BSTSingletonSDMBase_pinstanceS_45);
+	void* entry = GameVM_GetProfiler(BSTSingletonSDMBase_pinstanceS_GameVM);
 	if (entry) {
 		GameScript_Profiler_RegisterObjectForProfile(entry, GetTarget()->Query(0xA3, a_name));
 	} else {
@@ -193,7 +193,7 @@ void ProfileSource::GameScript_mem_ActiveMagicEffect_StartObjectProfiling(unsign
 		BSScript_ICachedErrorMessage_ctor(&message);
 		message.m_vtable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
 		message.m_message = "Script profiling is disabled - profiling request ignored";
-		BSFixedString_ctor_void(&message.m_converted);
+		BSFixedString_ctor(&message.m_converted);
 		TraceError(message, a_stack, 1);
 		BSFixedString_dtor(&message.m_converted);
 		BSScript_ICachedErrorMessage_dtor(&message);
@@ -238,21 +238,21 @@ struct CachedErrorMessage {
     void* text;                      // 0x10 (BSFixedString)
 };
 
-extern "C" void* BSTSingletonSDMBase_pinstanceS_45;      // the script system singleton
+extern "C" void* BSTSingletonSDMBase_pinstanceS_GameVM;      // the script system singleton
 extern "C" void* BSScript_Internal_CachedErrorMessageImpl_char_vftable[];    // CachedErrorMessageImpl<const char*> vtable
 
 extern "C" void* GameVM_GetProfiler(void* apSystem);
 extern "C" void GameScript_Profiler_UnregisterObjectForProfile(void* apTarget, void* apValue);
 extern "C" void BSScript_ICachedErrorMessage_ctor(void* apError);
 extern "C" void BSScript_ICachedErrorMessage_dtor(void* apError);
-extern "C" void BSFixedString_ctor_void(void* apString);
+extern "C" void BSFixedString_ctor(void* apString);
 extern "C" void BSFixedString_dtor(void* apString);
 
 // Profiles the script request when profiling is enabled, otherwise reports
 // that it is disabled.  src: reasoned name
 void GameScript_mem_ActiveMagicEffect_StopObjectProfiling(VirtualMachine* self, uint32_t arg, void* value)
 {
-    void* profiler = GameVM_GetProfiler(BSTSingletonSDMBase_pinstanceS_45);
+    void* profiler = GameVM_GetProfiler(BSTSingletonSDMBase_pinstanceS_GameVM);
 
     if (profiler) {
         ScriptValueHost* host = self->vtable->GetValueHost(self);
@@ -262,7 +262,7 @@ void GameScript_mem_ActiveMagicEffect_StopObjectProfiling(VirtualMachine* self, 
         BSScript_ICachedErrorMessage_ctor(&error);
         error.vtable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         error.message = "Script profiling is disabled - profiling request ignored";
-        BSFixedString_ctor_void(&error.text);
+        BSFixedString_ctor(&error.text);
 
         self->vtable->ReportError(self, &error, arg, 1);
 
@@ -292,7 +292,7 @@ class EffectSetting;
 struct NativeFunctionBase;
 struct NativeDispatch;
 extern const NativeDispatch BSScript_NativeFunction0_ActiveEffect_void_vftable;
-extern void BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(NativeFunctionBase*, const char*, const char*, bool, unsigned) throw();
+extern void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(NativeFunctionBase*, const char*, const char*, bool, unsigned) throw();
 struct PapyrusVM;
 struct VMDispatch {
     void (*precedingMethods[27])();
@@ -334,7 +334,7 @@ struct ParameterList {
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 extern void MemoryManager_UpdateInitState(MemoryManager*, int*) throw();
 extern void* MemoryManager_Allocate(MemoryManager*, size_t, size_t, bool) throw();
 
@@ -357,10 +357,10 @@ enum MemoryCategory { ScriptTypes = 18, NativeRegistration = 23 };
 class MemoryContext {
     int previous;
 public:
-    MemoryContext(int category) : previous(etMemContextS_2) {
-        etMemContextS_2 = category;
+    MemoryContext(int category) : previous(etMemContextS) {
+        etMemContextS = category;
     }
-    void restore() const { etMemContextS_2 = previous; }
+    void restore() const { etMemContextS = previous; }
 };
 
 struct NativeFunctionBase {
@@ -382,7 +382,7 @@ struct NativeFunctionBase {
     }
     static void operator delete(void*);
     NativeFunctionBase(const char* name, const char* object, bool isStatic, unsigned arity) throw() {
-        BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(this, name, object, isStatic, arity);
+        BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(this, name, object, isStatic, arity);
     }
 };
 namespace BSScript {
@@ -454,71 +454,71 @@ void GameScript_BindActiveEffectToScript_mem_ActiveMagicEffect_GetBaseObject_Act
 }   // namespace ns_GameScript_BindActiveEffectToScript_mem_ActiveMagicEffect_GetBaseObject_ActiveMagicEffect_GetBaseObject
 
 // @f4 0x141384e00
-namespace ns_lambda_b34020f8_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BGSActiveEffectBindings_lambda_b34020f8_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_b34020f8_operator_call(unsigned int* apValue, void** appObject)
+bool BGSActiveEffectBindings_lambda_b34020f8_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_b34020f8_operator_call
+}   // namespace ns_BGSActiveEffectBindings_lambda_b34020f8_operator_call
 
 // @f4 0x141384e80
-namespace ns_lambda_20fd8912_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BGSActiveEffectBindings_lambda_20fd8912_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_20fd8912_operator_call(unsigned int* apValue, void** appObject)
+bool BGSActiveEffectBindings_lambda_20fd8912_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_20fd8912_operator_call
+}   // namespace ns_BGSActiveEffectBindings_lambda_20fd8912_operator_call
 
 // @f4 0x141384f00
-namespace ns_lambda_d4100f57_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BGSActiveEffectBindings_lambda_d4100f57_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_d4100f57_operator_call(unsigned int* apValue, void** appObject)
+bool BGSActiveEffectBindings_lambda_d4100f57_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_d4100f57_operator_call
+}   // namespace ns_BGSActiveEffectBindings_lambda_d4100f57_operator_call
 
 // @f4 0x141384f90
-namespace ns_lambda_577769ef_operator_call {
+namespace ns_BGSActiveEffectBindings_lambda_577769ef_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_577769ef_operator_call(void*, void** handle)
+bool BGSActiveEffectBindings_lambda_577769ef_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_577769ef_operator_call
+}   // namespace ns_BGSActiveEffectBindings_lambda_577769ef_operator_call
 
 // @f4 0x141384fb0
-namespace ns_lambda_577769ef_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSActiveEffectBindings_lambda_577769ef_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool lambda_577769ef_helper_func_cdecl(void* entry)
+bool BGSActiveEffectBindings_lambda_577769ef_helper_func_cdecl(void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_577769ef_helper_func_cdecl
+}   // namespace ns_BGSActiveEffectBindings_lambda_577769ef_helper_func_cdecl
 
 // @f4 0x141385000
-namespace ns_lambda_eaedf737_operator_call {
+namespace ns_BGSActiveEffectBindings_lambda_eaedf737_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -526,26 +526,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_eaedf737_operator_call(void* context, ManagedObject* const& object)
+bool BGSActiveEffectBindings_lambda_eaedf737_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_eaedf737_operator_call
+}   // namespace ns_BGSActiveEffectBindings_lambda_eaedf737_operator_call
 
 // @f4 0x141385050
-namespace ns_lambda_eaedf737_helper_func_cdecl {
+namespace ns_BGSActiveEffectBindings_lambda_eaedf737_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -553,26 +553,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_eaedf737_helper_func_cdecl(ManagedObject* const& object)
+bool BGSActiveEffectBindings_lambda_eaedf737_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_eaedf737_helper_func_cdecl
+}   // namespace ns_BGSActiveEffectBindings_lambda_eaedf737_helper_func_cdecl
 
 // @f4 0x1413850b0
-namespace ns_lambda_1271dd50_operator_call {
+namespace ns_BGSActiveEffectBindings_lambda_1271dd50_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -584,27 +584,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_1271dd50_operator_call(void* context, Entry** item)
+bool BGSActiveEffectBindings_lambda_1271dd50_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_1271dd50_operator_call
+}   // namespace ns_BGSActiveEffectBindings_lambda_1271dd50_operator_call
 
 // @f4 0x141385100
-namespace ns_lambda_1271dd50_helper_func_cdecl {
+namespace ns_BGSActiveEffectBindings_lambda_1271dd50_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -612,23 +612,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_1271dd50_helper_func_cdecl(ManagedObject* const& object)
+bool BGSActiveEffectBindings_lambda_1271dd50_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_1271dd50_helper_func_cdecl
+}   // namespace ns_BGSActiveEffectBindings_lambda_1271dd50_helper_func_cdecl
 
 // @f4 0x141385160
 namespace ns_BSScript_Internal_CreateVarFromValue_EffectSetting_BGSActiveEffectBindings {
@@ -686,8 +686,8 @@ struct TypeInfo
     };
 };
 
-TypeInfo* BSScript_TypeInfo_ctor_BSScriptTypeInfo(TypeInfo* type, const ObjectTypeInfoPointer* typeInfo, bool isArray);
-TypeInfo* BSScript_TypeInfo_ctor_BSScript_ObjectTypeInfo_bool(TypeInfo* type, ObjectTypeInfo* typeInfo, bool isArray);
+TypeInfo* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(TypeInfo* type, const ObjectTypeInfoPointer* typeInfo, bool isArray);
+TypeInfo* BSScript_TypeInfo_ctor_ObjectTypeInfo(TypeInfo* type, ObjectTypeInfo* typeInfo, bool isArray);
 // Returns the class a type names, or null.
 ObjectTypeInfo* BSScript_TypeInfo_GetObjectTypeInfo(const TypeInfo* type);
 
@@ -831,7 +831,7 @@ Variable BSScript_Internal_CreateVarFromValue_EffectSetting_BGSActiveEffectBindi
             TypeInfo fallback;
             const TypeInfo* source;
             if (vm->GetScriptObjectType(0x15, typeInfo))
-                source = BSScript_TypeInfo_ctor_BSScriptTypeInfo(&found, &typeInfo, false);
+                source = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&found, &typeInfo, false);
             else
             {
                 fallback.data = 0;
@@ -856,7 +856,7 @@ Variable BSScript_Internal_CreateVarFromValue_EffectSetting_BGSActiveEffectBindi
         if (object.pointer)
         {
             TypeInfo objectType;
-            const TypeInfo* newType = BSScript_TypeInfo_ctor_BSScript_ObjectTypeInfo_bool(&objectType, typeInfo, false);
+            const TypeInfo* newType = BSScript_TypeInfo_ctor_ObjectTypeInfo(&objectType, typeInfo, false);
             Variable previous;
             TypeInfo oldType = result.type;
             result.type = *newType;
@@ -876,19 +876,19 @@ Variable BSScript_Internal_CreateVarFromValue_EffectSetting_BGSActiveEffectBindi
 namespace ns_BSScript_Internal_BindCObject_EffectSetting_BGSActiveEffectBindings {
 extern "C" void __fastcall BSScript_ObjectBindPolicy_BindObject(void* target, void* src, void* val);
 
-struct _1413855c0_Ref {
+struct Ref {
     virtual void Destroy(uint32_t flags);
     volatile long refCount;
     uint32_t pad0c;
     char data[1];
 };
 
-struct _1413855c0_Holder {
+struct Holder {
     void* f00;
-    _1413855c0_Ref* ref;
+    Ref* ref;
 };
 
-struct _1413855c0_Ctx {
+struct Ctx {
     virtual void v0();
     virtual bool v1(uint32_t id, void* val);
     virtual void v2();
@@ -899,7 +899,7 @@ struct _1413855c0_Ctx {
     virtual void* v7(uint32_t tag, void* key);
 };
 
-struct _1413855c0_Target {
+struct Target {
     virtual void v0();
     virtual void v1();
     virtual void v2();
@@ -914,21 +914,21 @@ struct _1413855c0_Target {
     virtual void v11();
     virtual bool Resolve(const char* name, uint32_t* outId);
     void* GetTarget() {
-        typedef void* (__fastcall *Fn)(_1413855c0_Target*);
+        typedef void* (__fastcall *Fn)(Target*);
         return (*(Fn**)this)[0x1a8 / 8](this);
     }
 };
 
-struct _1413855c0_Self {
-    _1413855c0_Holder* holder;
+struct Self {
+    Holder* holder;
 
     // Resolves target slot by name and applies context value if compatible.
     // src: reasoned name
-    void __fastcall ApplyValue(void* key, _1413855c0_Ctx* ctx, _1413855c0_Target* tgt);
+    void __fastcall ApplyValue(void* key, Ctx* ctx, Target* tgt);
 };
 
-void __fastcall _1413855c0_Self::ApplyValue(void* key, _1413855c0_Ctx* ctx, _1413855c0_Target* tgt) {
-    _1413855c0_Ref* sp = 0;
+void __fastcall Self::ApplyValue(void* key, Ctx* ctx, Target* tgt) {
+    Ref* sp = 0;
     uint32_t id = 0;
     if (holder->ref) {
         sp = holder->ref;
@@ -1071,8 +1071,8 @@ void BSScript_Internal_BindCObject_Actor_BGSActiveEffectBindings(Holder* holder,
 
 // @f4 0x1413859b0
 namespace ns_BSScript_NativeFunction0_ActiveEffect_void_ctor {
-extern __declspec(thread) unsigned int etMemContextS_2;
-void BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
+extern __declspec(thread) unsigned int etMemContextS;
+void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
 extern void* BSScript_NativeFunction0_ActiveEffect_void_vftable[];
 struct TypeInfo
 {
@@ -1087,8 +1087,8 @@ struct Param
 struct ContextScope
 {
 	unsigned int uiSaved;
-	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS_2; etMemContextS_2 = auiContext; }
-	~ContextScope() { etMemContextS_2 = uiSaved; }
+	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS; etMemContextS = auiContext; }
+	~ContextScope() { etMemContextS = uiSaved; }
 };
 struct ParamArray
 {
@@ -1107,7 +1107,7 @@ struct NativeFunction
 
 NativeFunction* BSScript_NativeFunction0_ActiveEffect_void_ctor(NativeFunction* apThis, const char* apName, const char* apObject, void* apCallback)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(apThis, apName, apObject, false, 0);
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, apName, apObject, false, 0);
 	apThis->pCallback = apCallback;
 	apThis->vptr = BSScript_NativeFunction0_ActiveEffect_void_vftable;
 	{
@@ -1188,7 +1188,7 @@ Obj* BSScript_NativeFunction0_ActiveEffect_void_scalar_deleting_dtor(Obj* self, 
 }   // namespace ns_BSScript_NativeFunction0_ActiveEffect_void_scalar_deleting_dtor
 
 // @f4 0x141385b80
-namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSActiveEffectBindings {
+namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_ActiveEffect_Actor {
 // src: RTTI
 class Actor;
 // src: RTTI
@@ -1218,12 +1218,12 @@ struct TypeInfo
 };
 
 // A script variable: a type word and a value word. Releases its contents when it goes out of scope.
-struct Variable_141385b80
+struct LocalVariable
 {
-	~Variable_141385b80() { BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(this)); }
+	~LocalVariable() { BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(this)); }
 
 	// Takes over the other variable's contents by exchanging them with its own.
-	Variable_141385b80& operator=(Variable_141385b80&& arOther)
+	LocalVariable& operator=(LocalVariable&& arOther)
 	{
 		std::swap(arOther.VarType, VarType);
 		std::swap(arOther.uiValue, uiValue);
@@ -1237,10 +1237,10 @@ struct Variable_141385b80
 };
 
 // Resolves the script variable holding the bound object to the native object, or null.
-ActiveEffect* BSScript_TypeTraits_ActiveEffect_ExtractFromVariable(const Variable_141385b80& arVariable, IVirtualMachine& arVM);
+ActiveEffect* BSScript_TypeTraits_ActiveEffect_ExtractFromVariable(const LocalVariable& arVariable, IVirtualMachine& arVM);
 
 // Wraps a native object pointer in a script variable bound through the virtual machine.
-Variable_141385b80 BSScript_Internal_CreateVarFromValue_Actor_BGSActiveEffectBindings(Actor* apValue, BSScript::Internal::VirtualMachine* apVM);
+LocalVariable BSScript_Internal_CreateVarFromValue_Actor_BGSActiveEffectBindings(Actor* apValue, BSScript::Internal::VirtualMachine* apVM);
 
 namespace BSScript
 {
@@ -1256,9 +1256,9 @@ namespace BSScript
 		class StubHandler
 		{
 		public:
-			static bool CallStub(Variable_141385b80& arSelf,
+			static bool CallStub(LocalVariable& arSelf,
 				StubReturnType (*apStub)(IVirtualMachine*, unsigned int, SelfType*),
-				Internal::VirtualMachine* apVM, unsigned int auiStackID, Variable_141385b80& arRetValue);
+				Internal::VirtualMachine* apVM, unsigned int auiStackID, LocalVariable& arRetValue);
 		};
 	};
 
@@ -1268,24 +1268,24 @@ namespace BSScript
 	template <>
 	template <>
 	bool NativeFunction0<ActiveEffect, Actor*>::StubHandler<Actor*, 0,
-		NativeFunction0<ActiveEffect, Actor*>::DummyStruct>::CallStub(Variable_141385b80& arSelf,
+		NativeFunction0<ActiveEffect, Actor*>::DummyStruct>::CallStub(LocalVariable& arSelf,
 		Actor* (*apStub)(IVirtualMachine*, unsigned int, ActiveEffect*), Internal::VirtualMachine* apVM,
-		unsigned int auiStackID, Variable_141385b80& arRetValue)
+		unsigned int auiStackID, LocalVariable& arRetValue)
 	{
 		ActiveEffect* pSelf = BSScript_TypeTraits_ActiveEffect_ExtractFromVariable(arSelf, *reinterpret_cast<IVirtualMachine*>(apVM));
 		bool bSuccess = false;
 		if (pSelf) {
 			bSuccess = true;
-			Variable_141385b80 kResult(BSScript_Internal_CreateVarFromValue_Actor_BGSActiveEffectBindings(apStub(reinterpret_cast<IVirtualMachine*>(apVM), auiStackID, pSelf), apVM));
+			LocalVariable kResult(BSScript_Internal_CreateVarFromValue_Actor_BGSActiveEffectBindings(apStub(reinterpret_cast<IVirtualMachine*>(apVM), auiStackID, pSelf), apVM));
 			arRetValue = std::move(kResult);
 		}
 		return bSuccess;
 	}
 }
-}   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSActiveEffectBindings
+}   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_ActiveEffect_Actor
 
 // @f4 0x141385cc0
-namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSActiveEffectBindings_3 {
+namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_ActiveEffect_0 {
 union ScriptType
 {
     uint64_t encoding;
@@ -1316,7 +1316,7 @@ int atexit_atonexit(void (*cleanup)());
 void BSScript_Variable_Assign(ScriptValue* destination, const ScriptValue* source);
 void BSScript_Variable_Cleanup(ScriptValue* value);
 
-bool BSScript_NativeFunction0_StubHandler_CallStub_BGSActiveEffectBindings_3(const ScriptValue* receiver, NativeCallback callback,
+bool BSScript_NativeFunction0_StubHandler_CallStub_ActiveEffect_0(const ScriptValue* receiver, NativeCallback callback,
     ScriptVm* vm, uint32_t stackId, ScriptValue* result)
 {
     bool invoked = true;
@@ -1343,7 +1343,7 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_BGSActiveEffectBindings_3(con
     BSScript_Variable_Cleanup(&temporary);
     return invoked;
 }
-}   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSActiveEffectBindings_3
+}   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_ActiveEffect_0
 
 // @f4 0x141385da0
 namespace ns_BSScript_TypeTraits_Actor_CreateVarFromValue_BGSActiveEffectBindings {
@@ -1531,7 +1531,7 @@ public:
 }  // namespace BSScript
 
 uint32_t BSScript_Stack_GetPageForFrame(BSScript::Stack* stack, const BSScript::StackFrame* frame);
-bool BSScript_NativeFunction0_StubHandler_CallStub_BGSActiveEffectBindings(BSScript::Variable& baseValue, BSScript::NativeFunction0<ActiveEffect, Actor*>::Callback callback,
+bool BSScript_NativeFunction0_StubHandler_CallStub_ActiveEffect_Actor(BSScript::Variable& baseValue, BSScript::NativeFunction0<ActiveEffect, Actor*>::Callback callback,
                    BSScript::IVirtualMachine& vm, uint32_t stackID, BSScript::Variable& result);
 
 namespace BSScript {
@@ -1542,7 +1542,7 @@ bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& baseValue, IVirtual
                                                    Variable& result, const StackFrame& frame) const
 {
     BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    return BSScript_NativeFunction0_StubHandler_CallStub_BGSActiveEffectBindings(baseValue, callback, vm, stackID, result);
+    return BSScript_NativeFunction0_StubHandler_CallStub_ActiveEffect_Actor(baseValue, callback, vm, stackID, result);
 }
 
 template bool NativeFunction0<ActiveEffect, Actor*>::MarshallAndDispatch(
@@ -1599,7 +1599,7 @@ public:
 }  // namespace BSScript
 
 uint32_t BSScript_Stack_GetPageForFrame(BSScript::Stack* stack, const BSScript::StackFrame* frame);
-bool BSScript_NativeFunction0_StubHandler_CallStub_BGSActiveEffectBindings_2(BSScript::Variable& baseValue, BSScript::NativeFunction0<ActiveEffect, EffectSetting*>::Callback callback,
+bool BSScript_NativeFunction0_StubHandler_CallStub_ActiveEffect_EffectSetting(BSScript::Variable& baseValue, BSScript::NativeFunction0<ActiveEffect, EffectSetting*>::Callback callback,
                    BSScript::IVirtualMachine& vm, uint32_t stackID, BSScript::Variable& result);
 
 namespace BSScript {
@@ -1610,7 +1610,7 @@ bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& baseValue, IVirtual
                                                    Variable& result, const StackFrame& frame) const
 {
     BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    return BSScript_NativeFunction0_StubHandler_CallStub_BGSActiveEffectBindings_2(baseValue, callback, vm, stackID, result);
+    return BSScript_NativeFunction0_StubHandler_CallStub_ActiveEffect_EffectSetting(baseValue, callback, vm, stackID, result);
 }
 
 template bool NativeFunction0<ActiveEffect, EffectSetting*>::MarshallAndDispatch(
@@ -1666,7 +1666,7 @@ public:
 }  // namespace BSScript
 
 uint32_t BSScript_Stack_GetPageForFrame(BSScript::Stack* stack, const BSScript::StackFrame* frame);
-bool BSScript_NativeFunction0_StubHandler_CallStub_BGSActiveEffectBindings_3(BSScript::Variable& baseValue, BSScript::NativeFunction0<ActiveEffect, void>::Callback callback,
+bool BSScript_NativeFunction0_StubHandler_CallStub_ActiveEffect_0(BSScript::Variable& baseValue, BSScript::NativeFunction0<ActiveEffect, void>::Callback callback,
                    BSScript::IVirtualMachine& vm, uint32_t stackID, BSScript::Variable& result);
 
 namespace BSScript {
@@ -1677,7 +1677,7 @@ bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& baseValue, IVirtual
                                                    Variable& result, const StackFrame& frame) const
 {
     BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    return BSScript_NativeFunction0_StubHandler_CallStub_BGSActiveEffectBindings_3(baseValue, callback, vm, stackID, result);
+    return BSScript_NativeFunction0_StubHandler_CallStub_ActiveEffect_0(baseValue, callback, vm, stackID, result);
 }
 
 template bool NativeFunction0<ActiveEffect, void>::MarshallAndDispatch(
@@ -1688,7 +1688,7 @@ template bool NativeFunction0<ActiveEffect, void>::MarshallAndDispatch(
 
 // @f4 0x141386000
 namespace ns_BSScript_TypeTraits_Actor_QTypeInfo_BGSActiveEffectBindings {
-extern "C" void* BSScript_TypeInfo_ctor_BSScriptTypeInfo(void* dst, void* src, int flag);
+extern "C" void* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(void* dst, void* src, int flag);
 
 // One tagged script value, stored as a 64-bit word.  src: reasoned name
 struct Variable {
@@ -1723,7 +1723,7 @@ Variable* BSScript_TypeTraits_Actor_QTypeInfo(Variable* out, void* source)
 
     if ((*(SourceVtbl**)source)->getValue(source, 0x41, &tmp)) {
         Variable storage;
-        value = (Variable*)BSScript_TypeInfo_ctor_BSScriptTypeInfo(&storage, &tmp, 0);
+        value = (Variable*)BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&storage, &tmp, 0);
     } else {
         uint64_t none = 0;
         Variable* empty = (Variable*)&none;
@@ -1805,37 +1805,37 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSActiveEffectBindings
 
 // @f4 0x142ad5b20
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSActiveEffectBindings {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSActiveEffectBindings {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSActiveEffectBindings();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSActiveEffectBindings();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_BGSActiveEffectBindings()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSActiveEffectBindings()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSActiveEffectBindings);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSActiveEffectBindings);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSActiveEffectBindings
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSActiveEffectBindings
 
 // @f4 0x142ad5b30
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSActiveEffectBindings_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSActiveEffectBindings {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSActiveEffectBindings_2();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSActiveEffectBindings();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_BGSActiveEffectBindings_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSActiveEffectBindings()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSActiveEffectBindings_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSActiveEffectBindings);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSActiveEffectBindings_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSActiveEffectBindings
 
 // @f4 0x142ad5b40
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSActiveEffectBindings_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSActiveEffectBindings {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSActiveEffectBindings_3();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSActiveEffectBindings();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_BGSActiveEffectBindings_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSActiveEffectBindings()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSActiveEffectBindings_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSActiveEffectBindings);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSActiveEffectBindings_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSActiveEffectBindings
 
 // @f4 0x142ad5b50
 namespace ns_init_DEG_15_BGSActiveEffectBindings {
@@ -1863,11 +1863,11 @@ void init_DEG_1_BGSActiveEffectBindings()
 // @f4 0x142ad5b90
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSActiveEffectBindings {
 extern unsigned char EmptyIdentifierSC_BGSActiveEffectBindings[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_BGSActiveEffectBindings()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BGSActiveEffectBindings, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSActiveEffectBindings, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSActiveEffectBindings
 
@@ -1934,7 +1934,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSActiveEffectBindings()
 
 // @f4 0x142ad5c50
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSActiveEffectBindings {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSActiveEffectBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -1942,7 +1942,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSActiveEffectBindings();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSActiveEffectBindings()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSActiveEffectBindings, string_2);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSActiveEffectBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSActiveEffectBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSActiveEffectBindings
@@ -1981,7 +1981,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSActiveEffectBindings()
 
 // @f4 0x142ad5ce0
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSActiveEffectBindings {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSActiveEffectBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -1989,7 +1989,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSActiveEffectBindi
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSActiveEffectBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSActiveEffectBindings, string_2);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSActiveEffectBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSActiveEffectBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSActiveEffectBindings
@@ -2076,31 +2076,31 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSActiveEffectBindings
 
 // @f4 0x142bf8310
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSActiveEffectBindings {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSActiveEffectBindings {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSActiveEffectBindings()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSActiveEffectBindings()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSActiveEffectBindings
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSActiveEffectBindings
 
 // @f4 0x142bf8320
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSActiveEffectBindings_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSActiveEffectBindings {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSActiveEffectBindings_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSActiveEffectBindings()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSActiveEffectBindings_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSActiveEffectBindings
 
 // @f4 0x142bf8330
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSActiveEffectBindings_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSActiveEffectBindings {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSActiveEffectBindings_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSActiveEffectBindings()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSActiveEffectBindings_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSActiveEffectBindings
 
 // @f4 0x142bf8340
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSActiveEffectBindings {

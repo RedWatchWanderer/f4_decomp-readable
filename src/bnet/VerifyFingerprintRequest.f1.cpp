@@ -8,7 +8,7 @@ namespace ns_bnet_VerifyFingerprintRequest_ctor {
 struct CbBase;
 extern "C" void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 extern "C" void* bnet_VerifyFingerprintRequest_ENDPOINT;
-extern "C" uint8_t string_2928;
+extern "C" uint8_t str_otp;
 
 namespace bnet {
 class HttpResponseInfo;
@@ -54,8 +54,8 @@ DynFixedString bnet_AccountUtil_GenerateVerifyFingerprintUrl(void* global, const
 void bnet_BaseHttpRequest_AddBNETorBEAMKey(bnet::VerifyFingerprintRequest* request);
 void bnet_BaseHttpRequest_AddFingerprint(bnet::VerifyFingerprintRequest* request);
 void bnet_BaseHttpRequest_AddContentType(bnet::VerifyFingerprintRequest* request, const char* type);
-void bnet_BaseHttpRequest_AddUserToken_bnet_User(bnet::VerifyFingerprintRequest* request, void* arg);
-void bnet_impl_JsonBuilder_ObjectBegin_void(uint8_t* data);
+void bnet_BaseHttpRequest_AddUserToken_User(bnet::VerifyFingerprintRequest* request, void* arg);
+void bnet_impl_JsonBuilder_ObjectBegin(uint8_t* data);
 void bnet_impl_JsonBuilder_AddKeyValue_char(uint8_t* data, const uint8_t* source, void* arg);
 void bnet_impl_JsonBuilder_ObjectEnd(uint8_t* data);
 
@@ -66,9 +66,9 @@ bnet::VerifyFingerprintRequest::VerifyFingerprintRequest(const void* arg2, void*
     bnet_BaseHttpRequest_AddBNETorBEAMKey(this);
     bnet_BaseHttpRequest_AddFingerprint(this);
     bnet_BaseHttpRequest_AddContentType(this, "application/json");
-    bnet_BaseHttpRequest_AddUserToken_bnet_User(this, arg3);
-    bnet_impl_JsonBuilder_ObjectBegin_void(payload);
-    bnet_impl_JsonBuilder_AddKeyValue_char(payload, &string_2928, arg4);
+    bnet_BaseHttpRequest_AddUserToken_User(this, arg3);
+    bnet_impl_JsonBuilder_ObjectBegin(payload);
+    bnet_impl_JsonBuilder_AddKeyValue_char(payload, &str_otp, arg4);
     bnet_impl_JsonBuilder_AddKeyValue_char(payload, reinterpret_cast<const uint8_t*>("location"), arg5);
     bnet_impl_JsonBuilder_ObjectEnd(payload);
 }
@@ -79,7 +79,7 @@ namespace ns_bnet_VerifyFingerprintRequest_ctor_2 {
 struct CbBase;
 extern "C" void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 extern "C" void* bnet_VerifyFingerprintRequest_ENDPOINT;
-extern "C" uint8_t string_2928;
+extern "C" uint8_t str_otp;
 
 namespace bnet {
 class HttpResponseInfo;
@@ -125,8 +125,8 @@ DynFixedString bnet_AccountUtil_GenerateVerifyFingerprintUrl(void* global, const
 void bnet_BaseHttpRequest_AddBNETorBEAMKey(bnet::VerifyFingerprintRequest* request);
 void bnet_BaseHttpRequest_AddFingerprint(bnet::VerifyFingerprintRequest* request);
 void bnet_BaseHttpRequest_AddContentType(bnet::VerifyFingerprintRequest* request, const char* type);
-void bnet_BaseHttpRequest_AddUserToken_bnet_User(bnet::VerifyFingerprintRequest* request, void* arg);
-void bnet_impl_JsonBuilder_ObjectBegin_void(uint8_t* data);
+void bnet_BaseHttpRequest_AddUserToken_User(bnet::VerifyFingerprintRequest* request, void* arg);
+void bnet_impl_JsonBuilder_ObjectBegin(uint8_t* data);
 void bnet_impl_JsonBuilder_AddKeyValue_char(uint8_t* data, const uint8_t* source, void* arg);
 void bnet_impl_JsonBuilder_ObjectEnd(uint8_t* data);
 
@@ -137,9 +137,9 @@ bnet::VerifyFingerprintRequest::VerifyFingerprintRequest(const void* arg2, void*
     bnet_BaseHttpRequest_AddBNETorBEAMKey(this);
     bnet_BaseHttpRequest_AddFingerprint(this);
     bnet_BaseHttpRequest_AddContentType(this, "application/json");
-    bnet_BaseHttpRequest_AddUserToken_bnet_User(this, arg3);
-    bnet_impl_JsonBuilder_ObjectBegin_void(payload);
-    bnet_impl_JsonBuilder_AddKeyValue_char(payload, &string_2928, arg4);
+    bnet_BaseHttpRequest_AddUserToken_User(this, arg3);
+    bnet_impl_JsonBuilder_ObjectBegin(payload);
+    bnet_impl_JsonBuilder_AddKeyValue_char(payload, &str_otp, arg4);
     bnet_impl_JsonBuilder_ObjectEnd(payload);
 }
 }   // namespace ns_bnet_VerifyFingerprintRequest_ctor_2

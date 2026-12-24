@@ -1,4 +1,5 @@
 // Functions of game/script/bindings/BGSDebugBindings in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -452,8 +453,8 @@ public:
     BSTArray<BGSBaseAlias*, BSTArrayHeapAllocator> pAliasesA;   // 70
 };
 
-extern BSLog* pAliasDumpLog_BGSDebugBindings;        // pAliasDumpLog
-extern BSSpinLock kAliasDumpLogLock_BGSDebugBindings;    // kAliasDumpLogLock
+extern BSLog* pAliasDumpLog;        // pAliasDumpLog
+extern BSSpinLock kAliasDumpLogLock;    // kAliasDumpLogLock
 
 namespace GameScript
 {
@@ -473,13 +474,13 @@ namespace GameScript
         {
             if (arg1)
             {
-                BSAutoLock<BSSpinLock> kLock(kAliasDumpLogLock_BGSDebugBindings);
-                if (!pAliasDumpLog_BGSDebugBindings)
-                    pAliasDumpLog_BGSDebugBindings = new BSLog("AliasDump", "Logs/Script/AliasDump", false, 4, 0x800);
+                BSAutoLock<BSSpinLock> kLock(kAliasDumpLogLock);
+                if (!pAliasDumpLog)
+                    pAliasDumpLog = new BSLog("AliasDump", "Logs/Script/AliasDump", false, 4, 0x800);
                 char acBuffer[0x400];
                 FormatTextBuffer(acBuffer, sizeof(acBuffer), "QUEST '%s' (%08X)", arg1->GetFormEditorID(), arg1->GetFormID());
-                pAliasDumpLog_BGSDebugBindings->WriteEntry(acBuffer, false);
-                AliasDumpFunctor kFunctor = { arg1, pAliasDumpLog_BGSDebugBindings };
+                pAliasDumpLog->WriteEntry(acBuffer, false);
+                AliasDumpFunctor kFunctor = { arg1, pAliasDumpLog };
                 arg1->pAliasesA.ForEach(kFunctor);
             }
             else
@@ -593,12 +594,12 @@ private:
     virtual void PostErrorImpl(CachedStringMessage* error, uint32_t stackID, uint32_t severity);  // slot 60
 };
 
-extern EventRegistrationLog* BSTSingletonSDMBase_pinstanceS_45;
+extern EventRegistrationLog* BSTSingletonSDMBase_pinstanceS_GameVM;
 
 void* BSScript_Object_GetHandle(ScriptObject* object);
 void BSScript_ICachedErrorMessage_ctor(CachedStringMessage* message);
 void BSScript_ICachedErrorMessage_dtor(CachedStringMessage* message);
-void BSFixedString_ctor_void(void** text);
+void BSFixedString_ctor(void** text);
 void BSFixedString_dtor(void** text);
 
 class EventRegistrationLog {
@@ -631,14 +632,14 @@ void PapyrusDebug::DumpEventRegistrations(VirtualMachine* vm, uint32_t stackID, 
 {
     if (script) {
         TypeInfoPtr type(script->type);
-        EventRegistrationLog* log = BSTSingletonSDMBase_pinstanceS_45;
+        EventRegistrationLog* log = BSTSingletonSDMBase_pinstanceS_GameVM;
         log->GameVM_DumpEventRegistrationsToLog(BSScript_Object_GetHandle(script), &type.object->name);
     } else {
         CachedStringMessage error;
         BSScript_ICachedErrorMessage_ctor(&error);
         error.vtable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         error.text = "Cannot dump a None script's event registrations to the log";
-        BSFixedString_ctor_void(&error.message);
+        BSFixedString_ctor(&error.message);
         vm->PostError(&error, stackID, 2);
         BSFixedString_dtor(&error.message);
         BSScript_ICachedErrorMessage_dtor(&error);
@@ -785,7 +786,7 @@ public:
     bool bEnableDetection;   // 0x30  src: reasoned name
 };
 
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;   // ProcessLists::pinstanceS
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;   // ProcessLists::pinstanceS
 
 namespace GameScript
 {
@@ -795,7 +796,7 @@ namespace
 void st_Debug_EnableDetection(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, void*, bool arg1)
 {
     // Q14: the singleton is read once into a local (a second read of the global reloads it after the store).
-    ProcessLists* pProcessLists = BSTSingletonSDMBase_pinstanceS_15;
+    ProcessLists* pProcessLists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
     pProcessLists->bEnableDetection = arg1;
     if (!arg1)
     {
@@ -971,17 +972,17 @@ public:
 
 int FormatTextBuffer(char* apBuffer, unsigned __int64 auiBufferSize, const char* apFormat, ...);
 
-extern GameVM* BSTSingletonSDMBase_pinstanceS_45;
-extern const char string_1165[];
-extern const char string_1166[];
-extern const char string_1112[];
+extern GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;
+extern const char str_Script_s_is_not_valid_ignoring_profiling[];
+extern const char str_Script_s_does_not_exist_ignoring_profili[];
+extern const char str_Script_profiling_is_disabled_profiling_r[];
 
 namespace GameScript
 {
 // src: PC_PDB_2019 0x1413b99b0
 void st_Debug_StartScriptProfiling(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, void*, const BSFixedString& arg1)
 {
-    Profiler* pProfiler = BSTSingletonSDMBase_pinstanceS_45->GetProfiler();
+    Profiler* pProfiler = BSTSingletonSDMBase_pinstanceS_GameVM->GetProfiler();
     if (pProfiler)
     {
         BSTSmartPointer<BSScript::ObjectTypeInfo> pobjType;
@@ -994,20 +995,20 @@ void st_Debug_StartScriptProfiling(BSScript::IVirtualMachine* apVM, unsigned int
             else
             {
                 char sbuffer[1024];
-                FormatTextBuffer(sbuffer, 1024, string_1165, arg1.QString());
+                FormatTextBuffer(sbuffer, 1024, str_Script_s_is_not_valid_ignoring_profiling, arg1.QString());
                 apVM->PostErrorToLogger(sbuffer, auiStackID, BSScript::ErrorLogger::kError);
             }
         }
         else
         {
             char sbuffer[1024];
-            FormatTextBuffer(sbuffer, 1024, string_1166, arg1.QString());
+            FormatTextBuffer(sbuffer, 1024, str_Script_s_does_not_exist_ignoring_profili, arg1.QString());
             apVM->PostError(BSScript::Internal::CachedErrorMessageImpl<char*>(sbuffer), auiStackID, BSScript::ErrorLogger::kError);
         }
     }
     else
     {
-        apVM->PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>(string_1112), auiStackID, BSScript::ErrorLogger::kWarning);
+        apVM->PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_Script_profiling_is_disabled_profiling_r), auiStackID, BSScript::ErrorLogger::kWarning);
     }
 }
 } // namespace GameScript
@@ -1020,7 +1021,7 @@ class BSFixedString  // src: RTTI
 public:
 	~BSFixedString();
 
-	BSFixedString* BSFixedString_ctor_void();  // construct empty
+	BSFixedString* BSFixedString_ctor();  // construct empty
 
 	const char* data;  // 00
 };
@@ -1045,7 +1046,7 @@ namespace BSScript
 		class CachedErrorMessageImpl : public ICachedErrorMessage  // src: RTTI
 		{
 		public:
-			explicit CachedErrorMessageImpl(T a_message) : message(a_message) { cache.BSFixedString_ctor_void(); }
+			explicit CachedErrorMessageImpl(T a_message) : message(a_message) { cache.BSFixedString_ctor(); }
 
 			virtual void Unk00();
 
@@ -1127,18 +1128,18 @@ struct GameObject
 };
 
 struct ObjectManager;
-extern ObjectManager* BSTSingletonSDMBase_pinstanceS_45;
+extern ObjectManager* BSTSingletonSDMBase_pinstanceS_GameVM;
 GameObject* GameVM_GetProfiler(ObjectManager* a_manager);
 
-extern const char string_1112[];  // error text
+extern const char str_Script_profiling_is_disabled_profiling_r[];  // error text
 
 void GameScript_st_Debug_StopScriptProfiling(VirtualMachine* a_vm, uint32_t a_stackID, void* a_unused, void* a_argument)
 {
-	GameObject* object = GameVM_GetProfiler(BSTSingletonSDMBase_pinstanceS_45);
+	GameObject* object = GameVM_GetProfiler(BSTSingletonSDMBase_pinstanceS_GameVM);
 	if (object) {
 		object->GameScript_Profiler_UnregisterScriptForProfile(a_argument);
 	} else {
-		BSScript::Internal::CachedErrorMessageImpl<const char*> message(string_1112);
+		BSScript::Internal::CachedErrorMessageImpl<const char*> message(str_Script_profiling_is_disabled_profiling_r);
 		a_vm->PostError(message, a_stackID, 1);
 	}
 }
@@ -1288,7 +1289,7 @@ public:
     bool LogToUserLog(const BSFixedString& aLog, const char* apText, BSScript::ErrorLogger::Severity aeSeverity);
 };
 
-extern GameVM* BSTSingletonSDMBase_pinstanceS_45;  // GameVM::pinstanceS
+extern GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;  // GameVM::pinstanceS
 extern bool bVMEnableTrace_uValue_str;     // script tracing enabled (inferred)
 int BSsprintf(char* apBuffer, size_t aSize, const char* apFormat, ...);
 
@@ -1305,7 +1306,7 @@ bool st_Debug_TraceUser(BSScript::IVirtualMachine* apVM, unsigned int auiStackID
             BSsprintf(sbuffer, sizeof(sbuffer), "Trace error severity is out of range: %u", arg3);
             apVM->PostErrorToLogger(sbuffer, auiStackID, BSScript::ErrorLogger::kError);
         } else {
-            success = BSTSingletonSDMBase_pinstanceS_45->LogToUserLog(arg1, arg2.QString(), static_cast<BSScript::ErrorLogger::Severity>(arg3));
+            success = BSTSingletonSDMBase_pinstanceS_GameVM->LogToUserLog(arg1, arg2.QString(), static_cast<BSScript::ErrorLogger::Severity>(arg3));
         }
     }
     return success;
@@ -1313,6 +1314,181 @@ bool st_Debug_TraceUser(BSScript::IVirtualMachine* apVM, unsigned int auiStackID
 }
 }
 }   // namespace ns_GameScript_st_Debug_TraceUser
+
+// @f4 0x1413bc030
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+namespace ns_AIProcess_ForEachActorKnowledge_lambda_da6d0106 {
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+// The lambda of this function, written out as the closure the compiler generates (its captures and its call operator), because the checker binds only placeholders.
+// The lambda is the one st_Debug_EnableDetection passes to this ForEachActorKnowledge instance: it clears the
+// detection state of every actor knowledge.
+// src: PDB 1.10.155 (function name; class, member, method, parameter and enumerator names, layouts)
+
+// Private stand-ins until include/ has the types.
+
+// src: PDB 1.10.155 (enumerators)
+namespace BSContainer
+{
+enum ForEachResult
+{
+    Stop = 0,
+    Continue = 1,
+    SkipChildren = 2
+};
+}
+
+// The heap allocator's buffer accessor, which BSTArray.h declares, with the body of the game's own copy (0x140011fe0);
+// the game's code inlines it.// src: PDB 1.10.155 (member, the constructors, the destructor and the comparison with their parameters); the copy
+// constructor member-wise and the destructor empty
+template <class T>
+class BSTArrayConstIterator
+{
+public:
+    BSTArrayConstIterator(const T* apCurrent) : pCurrent(apCurrent) {}
+    BSTArrayConstIterator(const BSTArrayConstIterator& aIt) : pCurrent(aIt.pCurrent) {}
+    ~BSTArrayConstIterator() {}
+
+    bool operator!=(const BSTArrayConstIterator& aCIt) const { return pCurrent != aCIt.pCurrent; }
+
+protected:
+    const T* pCurrent;
+};
+
+// src: PDB 1.10.155 (base, the constructors, the destructor, dereference and increment with their parameters); the copy
+// constructor member-wise and the destructor empty
+template <class T>
+class BSTArrayIterator : public BSTArrayConstIterator<T>
+{
+public:
+    BSTArrayIterator(T* apCurrent) : BSTArrayConstIterator<T>(apCurrent) {}
+    BSTArrayIterator(const BSTArrayIterator& aIt) : BSTArrayConstIterator<T>(aIt) {}
+    ~BSTArrayIterator() {}
+
+    T& operator*() const { return const_cast<T&>(*this->pCurrent); }
+    BSTArrayIterator& operator++()
+    {
+        ++this->pCurrent;
+        return *this;
+    }
+};
+
+// src: PDB 1.10.155 (the array over the shared BSTArray.h base types: QEmpty, begin, end and the member template
+// ForEach with its parameter); the inline members with their bodies as the template defines them; an empty array
+// gives null iterators, as the game's code shows
+template <class T, class BlockAllocator>
+class BSTArray : protected BlockAllocator, public BSTArrayBase
+{
+public:
+    // BSTArrayBase's QEmpty in the PDB, which the shared header does not declare
+    bool QEmpty() const { return size == 0; }
+
+    BSTArrayIterator<T> begin() { return BSTArrayIterator<T>(QEmpty() ? 0 : static_cast<T*>(this->QBuffer())); }
+    BSTArrayIterator<T> end() { return BSTArrayIterator<T>(QEmpty() ? 0 : static_cast<T*>(this->QBuffer()) + size); }
+
+    // Each item is passed to the functor until it answers anything but Continue, which is then returned.
+    template <class ItemFunctor>
+    BSContainer::ForEachResult ForEach(const ItemFunctor& functor)
+    {
+        BSContainer::ForEachResult result = BSContainer::Continue;
+        for (BSTArrayIterator<T> it = begin(), itEnd = end(); it != itEnd; ++it)
+        {
+            result = functor(*it);
+            if (result != BSContainer::Continue)
+                break;
+        }
+        return result;
+    }
+};
+
+// src: PDB 1.10.155 (members)
+template <class FirstType, class SecondType>
+struct BSTTuple
+{
+    FirstType First;
+    SecondType Second;
+};
+
+// src: PDB 1.10.155 (member, operator->)
+template <class T>
+class NiPointer
+{
+public:
+    T* operator->() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+// src: PDB 1.10.155 (ClearDetectionState); a private stand-in until include/ has it
+class ActorKnowledge
+{
+public:
+    void ClearDetectionState();
+};
+
+// src: PDB 1.10.155 (LockForRead, UnlockRead; the size); a private stand-in until include/ has it
+class BSReadWriteLock
+{
+public:
+    void LockForRead();
+    void UnlockRead();
+
+    uint8_t unknown000[0x8];
+};
+
+// src: PDB 1.10.155 (Lock and Unlock): the read-lock policy of the shared BSAutoLock; the parameter name is ours
+template <class T>
+struct BSAutoLockReadLockPolicy
+{
+    static void Lock(T& arLock) { arLock.LockForRead(); }
+    static void Unlock(T& arLock) { arLock.UnlockRead(); }
+};
+
+class HighProcessData;
+
+// src: PDB 1.10.155 (pHigh, QKnowledgeLock, QKnowledgeArray, the member template ForEachActorKnowledge with its
+// parameter); a private stand-in until include/ has it
+class AIProcess
+{
+public:
+    // AIProcess::QKnowledgeLock (src: PDB 1.10.155): the shared map does not name it
+    BSReadWriteLock& QKnowledgeLock();
+    // AIProcess::QKnowledgeArray (src: PDB 1.10.155): the shared map does not name it
+    BSTArray<BSTTuple<unsigned int, NiPointer<ActorKnowledge> >, BSTArrayHeapAllocator>& QKnowledgeArray();
+
+    template <class KnowledgeFunctor>
+    void ForEachActorKnowledge(KnowledgeFunctor& arFunctor);
+
+    uint8_t unknown000[0x10];
+    HighProcessData* pHigh;  // 10
+    uint8_t unknown018[0xD0];
+};
+
+// src: PDB 1.10.155 (the closure (no captures), its call operator with the parameter arpKnowledge; the first parameter
+// is unnamed in the PDB; the closure's name is ours): st_Debug_EnableDetection's lambda, after the game's own copy of
+// its call operator (0x1413b9750)
+struct DetectionStateClearer
+{
+    BSContainer::ForEachResult operator()(unsigned int, const NiPointer<ActorKnowledge>& arpKnowledge) const
+    {
+        arpKnowledge->ClearDetectionState();
+        return BSContainer::Continue;
+    }
+};
+
+// The instance is written as its explicit specialization; the body is the template's: while the process has its
+// high-level data, every actor knowledge is passed to the functor under the knowledge lock (read).
+template <>
+void AIProcess::ForEachActorKnowledge<DetectionStateClearer>(DetectionStateClearer& arFunctor)
+{
+    if (pHigh)
+    {
+        BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> locker(QKnowledgeLock());
+        QKnowledgeArray().ForEach([&arFunctor](const BSTTuple<unsigned int, NiPointer<ActorKnowledge> >& arTuple)
+                                    -> BSContainer::ForEachResult { return arFunctor(arTuple.First, arTuple.Second); });
+    }
+}
+}   // namespace ns_AIProcess_ForEachActorKnowledge_lambda_da6d0106
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
 // @f4 0x1413bc0c0
 namespace ns_ProcessLists_ForHighProcessArray_lambda_92bab009 {
@@ -1497,7 +1673,7 @@ public:
 struct MessageBase;
 void BSScript_ICachedErrorMessage_ctor(MessageBase* message);
 void BSScript_ICachedErrorMessage_dtor(MessageBase* message);
-void BSFixedString_ctor_void(BSFixedString* string);
+void BSFixedString_ctor(BSFixedString* string);
 
 struct MessageBase {
     void* vtable;
@@ -1514,7 +1690,7 @@ struct ErrorMessage : MessageBase {
     {
         vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         text = messageText;
-        BSFixedString_ctor_void(&name);
+        BSFixedString_ctor(&name);
     }
 };
 
@@ -1594,7 +1770,7 @@ void BSScript_IVirtualMachine_PostErrorToLogger_char_52(Handler* handler, const 
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_52
 
 // @f4 0x1413bc200
-namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_59_char_59_u_int_BSScript_ErrorLogger_Severity {
+namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_59_uint {
 class BSFixedString {
 public:
     const char* data;
@@ -1604,7 +1780,7 @@ public:
 struct MessageBase;
 void BSScript_ICachedErrorMessage_ctor(MessageBase* message);
 void BSScript_ICachedErrorMessage_dtor(MessageBase* message);
-void BSFixedString_ctor_void(BSFixedString* string);
+void BSFixedString_ctor(BSFixedString* string);
 
 struct MessageBase {
     void* vtable;
@@ -1621,7 +1797,7 @@ struct ErrorMessage : MessageBase {
     {
         vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         text = messageText;
-        BSFixedString_ctor_void(&name);
+        BSFixedString_ctor(&name);
     }
 };
 
@@ -1693,12 +1869,12 @@ public:
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_59_char_59_u_int_BSScript_ErrorLogger_Severity(Handler* handler, const char* text, uint32_t severity, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_char_59_uint(Handler* handler, const char* text, uint32_t severity, uint32_t flags)
 {
     ErrorMessage message(text);
     handler->Report(&message, severity, flags);
 }
-}   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_59_char_59_u_int_BSScript_ErrorLogger_Severity
+}   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_59_uint
 
 // @f4 0x1413bc290
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_128 {
@@ -1711,7 +1887,7 @@ public:
 struct MessageBase;
 void BSScript_ICachedErrorMessage_ctor(MessageBase* message);
 void BSScript_ICachedErrorMessage_dtor(MessageBase* message);
-void BSFixedString_ctor_void(BSFixedString* string);
+void BSFixedString_ctor(BSFixedString* string);
 
 struct MessageBase {
     void* vtable;
@@ -1728,7 +1904,7 @@ struct ErrorMessage : MessageBase {
     {
         vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable_2;
         text = messageText;
-        BSFixedString_ctor_void(&name);
+        BSFixedString_ctor(&name);
     }
 };
 
@@ -1818,7 +1994,7 @@ public:
 struct MessageBase;
 void BSScript_ICachedErrorMessage_ctor(MessageBase* message);
 void BSScript_ICachedErrorMessage_dtor(MessageBase* message);
-void BSFixedString_ctor_void(BSFixedString* string);
+void BSFixedString_ctor(BSFixedString* string);
 
 struct MessageBase {
     void* vtable;
@@ -1835,7 +2011,7 @@ struct ErrorMessage : MessageBase {
     {
         vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_32cb6b89_vftable;
         text = messageText;
-        BSFixedString_ctor_void(&name);
+        BSFixedString_ctor(&name);
     }
 };
 
@@ -1925,7 +2101,7 @@ public:
 struct MessageBase;
 void BSScript_ICachedErrorMessage_ctor(MessageBase* message);
 void BSScript_ICachedErrorMessage_dtor(MessageBase* message);
-void BSFixedString_ctor_void(BSFixedString* string);
+void BSFixedString_ctor(BSFixedString* string);
 
 struct MessageBase {
     void* vtable;
@@ -1942,7 +2118,7 @@ struct ErrorMessage : MessageBase {
     {
         vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_68a6c319_vftable;
         text = messageText;
-        BSFixedString_ctor_void(&name);
+        BSFixedString_ctor(&name);
     }
 };
 
@@ -2022,7 +2198,7 @@ void BSScript_IVirtualMachine_PostErrorToLogger_lambda_68a6c319(Handler* handler
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_68a6c319
 
 // @f4 0x1413bc550
-namespace ns_BSScript_NativeFunction1_ctor_BGSDebugBindings {
+namespace ns_BSScript_NativeFunction1_ctor_StaticFunctionTag_Object {
 // src: PC_PDB_2019 0x1413bc550
 
 struct BSIntrusiveRefCounted {
@@ -2060,12 +2236,12 @@ struct BSAutoMemContext {
     uint32_t prev;
     explicit BSAutoMemContext(uint32_t ctx)
     {
-        prev = etMemContextS_2;
-        etMemContextS_2 = ctx;
+        prev = etMemContextS;
+        etMemContextS = ctx;
     }
     ~BSAutoMemContext()
     {
-        etMemContextS_2 = prev;
+        etMemContextS = prev;
     }
 };
 
@@ -2216,10 +2392,10 @@ template NativeFunction1<StaticFunctionTag, void, Object*>::NativeFunction1(
     const BSTSmartPointer<IVirtualMachine>&);
 
 } // namespace BSScript
-}   // namespace ns_BSScript_NativeFunction1_ctor_BGSDebugBindings
+}   // namespace ns_BSScript_NativeFunction1_ctor_StaticFunctionTag_Object
 
 // @f4 0x1413bc650
-namespace ns_BSScript_NativeFunction1_ctor_BGSDebugBindings_2 {
+namespace ns_BSScript_NativeFunction1_ctor_StaticFunctionTag_TESObjectREFR {
 // src: PC_PDB_2019 0x1413bc650
 
 struct BSIntrusiveRefCounted {
@@ -2263,12 +2439,12 @@ struct BSAutoMemContext {
     uint32_t prev;
     explicit BSAutoMemContext(uint32_t ctx)
     {
-        prev = etMemContextS_2;
-        etMemContextS_2 = ctx;
+        prev = etMemContextS;
+        etMemContextS = ctx;
     }
     ~BSAutoMemContext()
     {
-        etMemContextS_2 = prev;
+        etMemContextS = prev;
     }
 };
 
@@ -2420,7 +2596,7 @@ template NativeFunction1<StaticFunctionTag, void, TESObjectREFR*>::NativeFunctio
     const BSTSmartPointer<IVirtualMachine>&);
 
 } // namespace BSScript
-}   // namespace ns_BSScript_NativeFunction1_ctor_BGSDebugBindings_2
+}   // namespace ns_BSScript_NativeFunction1_ctor_StaticFunctionTag_TESObjectREFR
 
 // @f4 0x1413bc750
 namespace ns_BSScript_NativeFunction1_BSScript_StaticFunctionTag_void_TESQuest_ctor {
@@ -2467,12 +2643,12 @@ struct BSAutoMemContext {
     uint32_t prev;
     explicit BSAutoMemContext(uint32_t ctx)
     {
-        prev = etMemContextS_2;
-        etMemContextS_2 = ctx;
+        prev = etMemContextS;
+        etMemContextS = ctx;
     }
     ~BSAutoMemContext()
     {
-        etMemContextS_2 = prev;
+        etMemContextS = prev;
     }
 };
 
@@ -2627,7 +2803,7 @@ template NativeFunction1<StaticFunctionTag, void, TESQuest*>::NativeFunction1(
 }   // namespace ns_BSScript_NativeFunction1_BSScript_StaticFunctionTag_void_TESQuest_ctor
 
 // @f4 0x1413bca40
-namespace ns_BSScript_NativeFunction2_ctor_BGSDebugBindings_2 {
+namespace ns_BSScript_NativeFunction2_ctor_StaticFunctionTag_Object {
 // src: PC_PDB_2019 0x1413bca40
 
 struct BSIntrusiveRefCounted {
@@ -2665,12 +2841,12 @@ struct BSAutoMemContext {
     uint32_t prev;
     explicit BSAutoMemContext(uint32_t ctx)
     {
-        prev = etMemContextS_2;
-        etMemContextS_2 = ctx;
+        prev = etMemContextS;
+        etMemContextS = ctx;
     }
     ~BSAutoMemContext()
     {
-        etMemContextS_2 = prev;
+        etMemContextS = prev;
     }
 };
 
@@ -2823,7 +2999,7 @@ template NativeFunction2<StaticFunctionTag, void, const BSFixedString&, Object*>
     const BSTSmartPointer<IVirtualMachine>&);
 
 } // namespace BSScript
-}   // namespace ns_BSScript_NativeFunction2_ctor_BGSDebugBindings_2
+}   // namespace ns_BSScript_NativeFunction2_ctor_StaticFunctionTag_Object
 
 // @f4 0x1413bce00
 namespace ns_GameScript_AliasDumpFunctor_operator_call {
@@ -3171,7 +3347,7 @@ BSContainer::ForEachResult AliasDumpFunctor::operator()(const BGSBaseAlias* apAl
 }   // namespace ns_GameScript_AliasDumpFunctor_operator_call
 
 // @f4 0x1413bd9a0
-namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSDebugBindings_5 {
+namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_bool_BSFixedString_1 {
 namespace BSScript {
 
 class IVirtualMachine {
@@ -3223,14 +3399,14 @@ private:
 typedef bool (*NativeBoolFunction)(BSScript::IVirtualMachine*, uint32_t, void*, const BSFixedString&);
 
 // Calls a static Papyrus native taking one string and packs its bool result into the return variable.
-bool BSScript_NativeFunction1_StubHandler_CallStub_BGSDebugBindings_5(BSScript::Variable&, NativeBoolFunction apFunction, const BSFixedString& p1, BSScript::Internal::VirtualMachine* apVM, uint32_t auiStackID, BSScript::Variable& arRetValue) {
+bool BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_bool_BSFixedString_1(BSScript::Variable&, NativeBoolFunction apFunction, const BSFixedString& p1, BSScript::Internal::VirtualMachine* apVM, uint32_t auiStackID, BSScript::Variable& arRetValue) {
     bool bResult = apFunction(apVM, auiStackID, 0, p1);
     BSScript::Variable kResult((BSScript::TypeInfo(BSScript::TypeInfo::kBool)));
     kResult.SetBool(bResult);
     arRetValue = static_cast<BSScript::Variable&&>(kResult);
     return true;
 }
-}   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSDebugBindings_5
+}   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_bool_BSFixedString_1
 
 // @f4 0x1413be6b0
 namespace ns_GameScript_LatentPlayerMover_MovePlayer {
@@ -3596,7 +3772,7 @@ public:
 extern PlayerCharacter* pPlayer_2;
 
 int FormatTextBuffer(char* apBuffer, unsigned __int64 auiSize, const char* apFormat, ...);
-extern const char string_1164[];
+extern const char str_LatentPlayerMover_could_not_find_destina[];
 
 namespace GameScript
 {
@@ -3657,7 +3833,7 @@ void LatentPlayerMover::MovePlayer(const BSFixedString& astrDest, MOVE_TYPE aeMo
             else
             {
                 char buf[128];
-                FormatTextBuffer(buf, sizeof(buf), string_1164, astrDest.QString());
+                FormatTextBuffer(buf, sizeof(buf), str_LatentPlayerMover_could_not_find_destina, astrDest.QString());
                 BSScript::IVirtualMachine* pVM = spVM;
                 unsigned int uiID = uiStackID;
                 pVM->PostError(BSScript::Internal::CachedErrorMessageImpl<char*>(buf), uiID, BSScript::ErrorLogger::kError);
@@ -4000,7 +4176,7 @@ public:
 };
 } // namespace BSScript
 
-extern const char string_1163[];
+extern const char str_Destination_string_is_empty_or_already_t[];
 
 namespace GameScript
 {
@@ -4030,7 +4206,7 @@ bool LatentPlayerMover::TryMovePlayer(const BSFixedString& astrDest, MOVE_TYPE a
     }
     else
     {
-        apVM->PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>(string_1163), auiStackID, BSScript::Severity_Error);
+        apVM->PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_Destination_string_is_empty_or_already_t), auiStackID, BSScript::Severity_Error);
     }
     return bResult;
 }

@@ -135,7 +135,7 @@ public:
     hkRefPtr<VertexStorage> m_vertices; // 0x28
 };
 
-extern const char string_2343[];
+extern const char str_DataStructures_Planar_Geometry_hkcdPlana[];
 
 void hkcdPlanarGeometry::checkPolygonCachedValues(const PolygonId& polyId)
 {
@@ -164,7 +164,7 @@ void hkcdPlanarGeometry::checkPolygonCachedValues(const PolygonId& polyId)
                 char reportBuf[512];
                 hkErrStream ostr(reportBuf, sizeof(reportBuf));
                 ostr << "Invalid caches value!!";
-                hkError::messageReport(-1, reportBuf, string_2343, 1169);
+                hkError::messageReport(-1, reportBuf, str_DataStructures_Planar_Geometry_hkcdPlana, 1169);
             }
             __debugbreak();
         }

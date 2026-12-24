@@ -36,10 +36,10 @@ void atexit_HkxExtensionSC() { BSFixedString_dtor(&HkxExtensionSC); }
 namespace ns_atexit_ProjecthkxDBDataName {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char ProjecthkxDBDataName_BShkbHkxDB;
+extern char ProjecthkxDBDataName;
 void BSFixedString_dtor(void *object);
 
-void atexit_ProjecthkxDBDataName() { BSFixedString_dtor(&ProjecthkxDBDataName_BShkbHkxDB); }
+void atexit_ProjecthkxDBDataName() { BSFixedString_dtor(&ProjecthkxDBDataName); }
 }   // namespace ns_atexit_ProjecthkxDBDataName
 
 // @f4 0x142bfbf20
@@ -56,21 +56,21 @@ void atexit_TxtExtensionSC() { BSFixedString_dtor(&TxtExtensionSC); }
 namespace ns_atexit_hkxDBDataName {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char hkxDBDataName_BShkbHkxDB;
+extern char hkxDBDataName;
 void BSFixedString_dtor(void *object);
 
-void atexit_hkxDBDataName() { BSFixedString_dtor(&hkxDBDataName_BShkbHkxDB); }
+void atexit_hkxDBDataName() { BSFixedString_dtor(&hkxDBDataName); }
 }   // namespace ns_atexit_hkxDBDataName
 
 // @f4 0x142bfbf40
-namespace ns_atexit_BSTSingletonImplicit_instance_BShkbHkxDB {
+namespace ns_atexit_BSTSingletonImplicit_instance_BSAnimationDBData {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char instance_at_8_BShkbHkxDB;
-void BSTScatterTableBase_dtor_BShkbHkxDB_3(void *object);
+void BSTScatterTableBase_dtor_BSAnimationDBData(void *object);
 
-void atexit_BSTSingletonImplicit_instance_BShkbHkxDB() { BSTScatterTableBase_dtor_BShkbHkxDB_3(&instance_at_8_BShkbHkxDB); }
-}   // namespace ns_atexit_BSTSingletonImplicit_instance_BShkbHkxDB
+void atexit_BSTSingletonImplicit_instance_BSAnimationDBData() { BSTScatterTableBase_dtor_BSAnimationDBData(&instance_at_8_BShkbHkxDB); }
+}   // namespace ns_atexit_BSTSingletonImplicit_instance_BSAnimationDBData
 
 // @f4 0x142bfbf50
 namespace ns_atexit_registerProjectDBData {

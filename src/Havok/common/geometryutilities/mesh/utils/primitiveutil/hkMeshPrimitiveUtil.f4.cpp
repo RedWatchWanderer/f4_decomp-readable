@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141ffee70
-namespace ns_hkMeshPrimitiveUtil_appendTriangleIndices_hkMeshSection_hkArray_u_short_hkContainerHeapAllocator {
+namespace ns_hkMeshPrimitiveUtil_appendTriangleIndices_hkMeshSection_ushort {
 // src: PC_PDB_2019 0x141ffee70
 // Havok/Common/GeometryUtilities/Mesh/Utils/PrimitiveUtil/hkMeshPrimitiveUtil.cpp
 
@@ -107,10 +107,10 @@ void hkMeshPrimitiveUtil::appendTriangleIndices(const hkMeshSection& section, hk
         }
     }
 }
-}   // namespace ns_hkMeshPrimitiveUtil_appendTriangleIndices_hkMeshSection_hkArray_u_short_hkContainerHeapAllocator
+}   // namespace ns_hkMeshPrimitiveUtil_appendTriangleIndices_hkMeshSection_ushort
 
 // @f4 0x141fff0c0
-namespace ns_hkMeshPrimitiveUtil_appendTriangleIndices_hkMeshSection_hkArray_u_int_hkContainerHeapAllocator {
+namespace ns_hkMeshPrimitiveUtil_appendTriangleIndices_hkMeshSection_uint {
 // src: PC_PDB_2019 0x141fff0c0
 // Havok/Common/GeometryUtilities/Mesh/Utils/PrimitiveUtil/hkMeshPrimitiveUtil.cpp
 
@@ -215,4 +215,4 @@ void hkMeshPrimitiveUtil::appendTriangleIndices(const hkMeshSection& section, hk
         }
     }
 }
-}   // namespace ns_hkMeshPrimitiveUtil_appendTriangleIndices_hkMeshSection_hkArray_u_int_hkContainerHeapAllocator
+}   // namespace ns_hkMeshPrimitiveUtil_appendTriangleIndices_hkMeshSection_uint

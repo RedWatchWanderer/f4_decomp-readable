@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141e13f10
 namespace ns_hknpCompressedMeshShape_calcAabb {
@@ -108,3 +109,30 @@ hkObj* target(hkObj* self, uint32_t flags) {
     return self;
 }
 }   // namespace ns_hknpCompressedMeshShape_scalar_deleting_dtor
+
+// @f4 0x141e14010
+namespace ns_hknpCompressedMeshShape_getType {
+// src: PC_PDB_2019 0x141e14010
+// hknpCompressedMeshShape, virtual function slot 4: the shape reports its
+// type to the collision system.
+
+class hknpShapeType
+{
+public:
+    enum Enum
+    {
+        eCompressedMesh = 5,
+    };
+};
+
+class hknpCompressedMeshShape
+{
+public:
+    virtual hknpShapeType::Enum getType() const;
+};
+
+hknpShapeType::Enum hknpCompressedMeshShape::getType() const
+{
+    return hknpShapeType::eCompressedMesh;
+}
+}   // namespace ns_hknpCompressedMeshShape_getType

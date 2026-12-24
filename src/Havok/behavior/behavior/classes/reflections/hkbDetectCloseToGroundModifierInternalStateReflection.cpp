@@ -81,7 +81,7 @@ void* hkbDetectCloseToGroundModifierInternalState_dtor(Object* apArg1)
 }   // namespace ns_hkbDetectCloseToGroundModifierInternalState_dtor
 
 // @f4 0x141de1ac0
-namespace ns_hkbDetectCloseToGroundModifierInternalState_operator_new_u_int64_void {
+namespace ns_hkbDetectCloseToGroundModifierInternalState_operator_new {
 class hkbDetectCloseToGroundModifierInternalState {
 public:
     static void * operator new(unsigned __int64, void *);
@@ -91,7 +91,7 @@ void * hkbDetectCloseToGroundModifierInternalState::operator new(unsigned __int6
 {
     return arg1;
 }
-}   // namespace ns_hkbDetectCloseToGroundModifierInternalState_operator_new_u_int64_void
+}   // namespace ns_hkbDetectCloseToGroundModifierInternalState_operator_new
 
 // @f4 0x141de1ad0
 namespace ns_hkbDetectCloseToGroundModifierInternalState_operator_delete {

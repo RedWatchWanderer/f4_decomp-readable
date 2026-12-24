@@ -89,13 +89,13 @@ struct ReferenceHolder
 };
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;  // the empty handle
-extern Setting fCombatMagicWardMagickaCastLimit_2;
-extern Setting fCombatMagicWardCooldownTime_2;
+extern Setting fCombatMagicWardMagickaCastLimit;
+extern Setting fCombatMagicWardCooldownTime;
 extern float AITimer_fTimer;
 
 void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(const uint32_t* handle, RefPointer* out);
 ReferenceHolder* BSTSingletonImplicit_ActorValue_QInstance();
-float Actor_GetActorValuePercentage_ActorValueInfo(TESObjectREFR* ref, TESObjectREFR* other);
+float Actor_GetActorValuePercentage(TESObjectREFR* ref, TESObjectREFR* other);
 
 // Countdown that is stopped while its duration is -FLT_MAX.
 struct CombatTimer
@@ -132,7 +132,7 @@ public:
     CombatTimer timer;  // 20
 };
 
-// Returns true when Actor_GetActorValuePercentage_ActorValueInfo for the target is below the first setting, or when the delay timer has run out
+// Returns true when Actor_GetActorValuePercentage for the target is below the first setting, or when the delay timer has run out
 // while CheckForHostileTarget and CheckForIncomingProjectile both fail. Either of those succeeding stops the timer; a stopped timer is
 // started with the second setting's value.
 bool CombatMagicCasterWard::CheckStopCast(CombatController* controller)
@@ -156,8 +156,8 @@ bool CombatMagicCasterWard::CheckStopCast(CombatController* controller)
     TESObjectREFR* ref = target.ref;
 
     TESObjectREFR* other = BSTSingletonImplicit_ActorValue_QInstance()->reference;
-    float threshold = fCombatMagicWardMagickaCastLimit_2.value.f;
-    if (Actor_GetActorValuePercentage_ActorValueInfo(ref, other) < threshold) {
+    float threshold = fCombatMagicWardMagickaCastLimit.value.f;
+    if (Actor_GetActorValuePercentage(ref, other) < threshold) {
         result = true;
     } else if (!timer.IsStarted() || timer.IsExpired()) {
         if (CheckForHostileTarget(controller, true) || CheckForIncomingProjectile(controller)) {
@@ -165,7 +165,7 @@ bool CombatMagicCasterWard::CheckStopCast(CombatController* controller)
         } else if (timer.IsStarted()) {
             result = true;
         } else {
-            timer.Start(AITimer_fTimer, fCombatMagicWardCooldownTime_2.value.f);
+            timer.Start(AITimer_fTimer, fCombatMagicWardCooldownTime.value.f);
         }
     }
 
@@ -839,17 +839,17 @@ int32_t CombatMagicCasterScript_GetCategory_Owner::CombatMagicCasterScript_GetCa
 }   // namespace ns_CombatMagicCasterScript_GetCategory
 
 // @f4 0x141059f10
-namespace ns_lambda_3e443665_operator_call {
+namespace ns_CombatMagicCaster_lambda_3e443665_operator_call {
 struct Actor;
 struct Target;
 struct Group;
 struct HandleList;
 
-float CombatUtilities_CalculateDistanceSquared_TESObjectREFR_NiPoint3(Actor* actor, Target* target);
-bool CombatMagicCaster_CheckTargetValid_CombatController_Actor_CombatInventoryItemMagic(Group* group, Actor* actor, void* data);
+float CombatUtilities_CalculateDistanceSquared_NiPoint3(Actor* actor, Target* target);
+bool CombatMagicCaster_CheckTargetValid_Actor(Group* group, Actor* actor, void* data);
 bool MagicCaster_RunExplosionLOSPick(Target* target, Actor* actor);
 uint32_t* Actor_GetActorHandle(Actor* actor, uint32_t* handle);
-void BSTArray_Add_TESScriptFunctions_Console_2(HandleList* list, uint32_t* handle);
+void BSTArray_Add_BSPointerHandle_Actor_BSUntypedPointerHandle_TESScriptFunctions_Console(HandleList* list, uint32_t* handle);
 
 struct SearchOrigin {
     uint64_t unk00;
@@ -857,7 +857,7 @@ struct SearchOrigin {
 };
 
 struct NearbyCollector {
-    uint32_t lambda_3e443665_operator_call(Actor* actor);
+    uint32_t CombatMagicCaster_lambda_3e443665_operator_call(Actor* actor);
 
     SearchOrigin* origin;
     Target* target;
@@ -869,24 +869,24 @@ struct NearbyCollector {
 };
 
 // Collects actors near the target that pass the group and detection checks.
-uint32_t NearbyCollector::lambda_3e443665_operator_call(Actor* actor) {
+uint32_t NearbyCollector::CombatMagicCaster_lambda_3e443665_operator_call(Actor* actor) {
     if (actor != origin->self) {
-        float distance = CombatUtilities_CalculateDistanceSquared_TESObjectREFR_NiPoint3(actor, target);
+        float distance = CombatUtilities_CalculateDistanceSquared_NiPoint3(actor, target);
         if (distance < *radius * *radius) {
-            if (CombatMagicCaster_CheckTargetValid_CombatController_Actor_CombatInventoryItemMagic(*group, actor, *data)) {
+            if (CombatMagicCaster_CheckTargetValid_Actor(*group, actor, *data)) {
                 if (!*checkDetection || MagicCaster_RunExplosionLOSPick(target, actor)) {
                     uint32_t handle;
-                    BSTArray_Add_TESScriptFunctions_Console_2(results, Actor_GetActorHandle(actor, &handle));
+                    BSTArray_Add_BSPointerHandle_Actor_BSUntypedPointerHandle_TESScriptFunctions_Console(results, Actor_GetActorHandle(actor, &handle));
                 }
             }
         }
     }
     return 1;
 }
-}   // namespace ns_lambda_3e443665_operator_call
+}   // namespace ns_CombatMagicCaster_lambda_3e443665_operator_call
 
 // @f4 0x14107f550
-namespace ns_CombatInventoryItemMagicT_GetCategory_CombatMagicCaster_12 {
+namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterScript {
 // src: reasoned layout from this function: the inventory item (a float at +0x40)
 struct CombatMagicItemView {
     uint8_t unk00[0x38];
@@ -897,19 +897,19 @@ struct CombatMagicItemView {
 extern float fCombatMagicTacticalDuration_uValue_str;   // the threshold
 
 // src: RTTI (slot 20 of .?AV?$CombatInventoryItemMagicT@VCombatInventoryItemMagic@@VCombatMagicCasterScript@@@@'s vtable); the function's name is not known. It returns 0 when the threshold fCombatMagicTacticalDuration_uValue_str is above the item's +0x40 value, else 4.
-uint32_t CombatInventoryItemMagicT_GetCategory_CombatMagicCaster_11(CombatMagicItemView* item)
+uint32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterScript(CombatMagicItemView* item)
 {
     return fCombatMagicTacticalDuration_uValue_str <= item->value ? 4 : 0;
 }
-}   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatMagicCaster_12
+}   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterScript
 
 // @f4 0x14107f5b0
-namespace ns_CombatInventoryItemMagicT_GetCategory_CombatMagicCaster_15 {
+namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterTargetEffect {
 extern "C" {
     extern float fCombatMagicTacticalDuration_uValue_str;
 }
 
-struct CombatInventoryItemMagicT_GetCategory_CombatMagicCaster_14_Target {
+struct CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterTargetEffect_Target {
     uint64_t unk_field_1;
     uint64_t unk_field_2;
     uint64_t unk_field_3;
@@ -921,7 +921,7 @@ struct CombatInventoryItemMagicT_GetCategory_CombatMagicCaster_14_Target {
     float value;
 };
 
-extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatMagicCaster_14(CombatInventoryItemMagicT_GetCategory_CombatMagicCaster_14_Target* self)
+extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterTargetEffect(CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterTargetEffect_Target* self)
 {
     float val = self->value;
 
@@ -935,10 +935,10 @@ extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatMagicCaster_14(Co
 
     return 4;
 }
-}   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatMagicCaster_15
+}   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterTargetEffect
 
 // @f4 0x14107f740
-namespace ns_CombatInventoryItemMagicT_GetCategory_CombatMagicCaster_28 {
+namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatMagicCasterScript {
 // src: reasoned layout from this function: the inventory item (a float at +0x40)
 struct CombatMagicItemView {
     uint8_t unk00[0x38];
@@ -949,19 +949,19 @@ struct CombatMagicItemView {
 extern float fCombatMagicTacticalDuration_uValue_str;   // the threshold
 
 // src: RTTI (slot 20 of .?AV?$CombatInventoryItemMagicT@VCombatInventoryItemPotion@@VCombatMagicCasterScript@@@@'s vtable); the function's name is not known. It returns 0 when the threshold fCombatMagicTacticalDuration_uValue_str is above the item's +0x40 value, else 4.
-uint32_t CombatInventoryItemMagicT_GetCategory_CombatMagicCaster_26(CombatMagicItemView* item)
+uint32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatMagicCasterScript(CombatMagicItemView* item)
 {
     return fCombatMagicTacticalDuration_uValue_str <= item->value ? 4 : 0;
 }
-}   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatMagicCaster_28
+}   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatMagicCasterScript
 
 // @f4 0x14107f7a0
-namespace ns_CombatInventoryItemMagicT_GetCategory_CombatMagicCaster_31 {
+namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatMagicCasterTargetEffect {
 extern "C" {
     extern float fCombatMagicTacticalDuration_uValue_str;
 }
 
-struct CombatInventoryItemMagicT_GetCategory_CombatMagicCaster_14_Target {
+struct CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterTargetEffect_Target {
     uint64_t unk_field_1;
     uint64_t unk_field_2;
     uint64_t unk_field_3;
@@ -973,7 +973,7 @@ struct CombatInventoryItemMagicT_GetCategory_CombatMagicCaster_14_Target {
     float value;
 };
 
-extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatMagicCaster_29(CombatInventoryItemMagicT_GetCategory_CombatMagicCaster_14_Target* self)
+extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatMagicCasterTargetEffect(CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterTargetEffect_Target* self)
 {
     float val = self->value;
 
@@ -987,10 +987,10 @@ extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatMagicCaster_29(Co
 
     return 4;
 }
-}   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatMagicCaster_31
+}   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatMagicCasterTargetEffect
 
 // @f4 0x14107f930
-namespace ns_CombatInventoryItemMagicT_GetCategory_CombatMagicCaster_44 {
+namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_CombatMagicCasterScript {
 // src: reasoned layout from this function: the inventory item (a float at +0x40)
 struct CombatMagicItemView {
     uint8_t unk00[0x38];
@@ -1001,19 +1001,19 @@ struct CombatMagicItemView {
 extern float fCombatMagicTacticalDuration_uValue_str;   // the threshold
 
 // src: RTTI (slot 20 of .?AV?$CombatInventoryItemMagicT@VCombatInventoryItemScroll@@VCombatMagicCasterScript@@@@'s vtable); the function's name is not known. It returns 0 when the threshold fCombatMagicTacticalDuration_uValue_str is above the item's +0x40 value, else 4.
-uint32_t CombatInventoryItemMagicT_GetCategory_CombatMagicCaster_41(CombatMagicItemView* item)
+uint32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_CombatMagicCasterScript(CombatMagicItemView* item)
 {
     return fCombatMagicTacticalDuration_uValue_str <= item->value ? 4 : 0;
 }
-}   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatMagicCaster_44
+}   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_CombatMagicCasterScript
 
 // @f4 0x14107f990
-namespace ns_CombatInventoryItemMagicT_GetCategory_CombatMagicCaster_47 {
+namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_CombatMagicCasterTargetEffect {
 extern "C" {
     extern float fCombatMagicTacticalDuration_uValue_str;
 }
 
-struct CombatInventoryItemMagicT_GetCategory_CombatMagicCaster_14_Target {
+struct CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterTargetEffect_Target {
     uint64_t unk_field_1;
     uint64_t unk_field_2;
     uint64_t unk_field_3;
@@ -1025,7 +1025,7 @@ struct CombatInventoryItemMagicT_GetCategory_CombatMagicCaster_14_Target {
     float value;
 };
 
-extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatMagicCaster_44(CombatInventoryItemMagicT_GetCategory_CombatMagicCaster_14_Target* self)
+extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_CombatMagicCasterTargetEffect(CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterTargetEffect_Target* self)
 {
     float val = self->value;
 
@@ -1039,10 +1039,10 @@ extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatMagicCaster_44(Co
 
     return 4;
 }
-}   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatMagicCaster_47
+}   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_CombatMagicCasterTargetEffect
 
 // @f4 0x14107fb20
-namespace ns_CombatInventoryItemMagicT_GetCategory_CombatMagicCaster_60 {
+namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterScript {
 // src: reasoned layout from this function: the inventory item (a float at +0x40)
 struct CombatMagicItemView {
     uint8_t unk00[0x38];
@@ -1053,19 +1053,19 @@ struct CombatMagicItemView {
 extern float fCombatMagicTacticalDuration_uValue_str;   // the threshold
 
 // src: RTTI (slot 20 of .?AV?$CombatInventoryItemMagicT@VCombatInventoryItemStaff@@VCombatMagicCasterScript@@@@'s vtable); the function's name is not known. It returns 0 when the threshold fCombatMagicTacticalDuration_uValue_str is above the item's +0x40 value, else 4.
-uint32_t CombatInventoryItemMagicT_GetCategory_CombatMagicCaster_56(CombatMagicItemView* item)
+uint32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterScript(CombatMagicItemView* item)
 {
     return fCombatMagicTacticalDuration_uValue_str <= item->value ? 4 : 0;
 }
-}   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatMagicCaster_60
+}   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterScript
 
 // @f4 0x14107fb80
-namespace ns_CombatInventoryItemMagicT_GetCategory_CombatMagicCaster_63 {
+namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterTargetEffect {
 extern "C" {
     extern float fCombatMagicTacticalDuration_uValue_str;
 }
 
-struct CombatInventoryItemMagicT_GetCategory_CombatMagicCaster_14_Target {
+struct CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterTargetEffect_Target {
     uint64_t unk_field_1;
     uint64_t unk_field_2;
     uint64_t unk_field_3;
@@ -1077,7 +1077,7 @@ struct CombatInventoryItemMagicT_GetCategory_CombatMagicCaster_14_Target {
     float value;
 };
 
-extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatMagicCaster_59(CombatInventoryItemMagicT_GetCategory_CombatMagicCaster_14_Target* self)
+extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterTargetEffect(CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterTargetEffect_Target* self)
 {
     float val = self->value;
 
@@ -1091,4 +1091,4 @@ extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatMagicCaster_59(Co
 
     return 4;
 }
-}   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatMagicCaster_63
+}   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterTargetEffect

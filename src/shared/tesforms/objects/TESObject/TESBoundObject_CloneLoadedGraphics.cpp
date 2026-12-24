@@ -125,8 +125,8 @@ static const unsigned char EXTRA_MATERIAL_SWAP_ID = 0xb9;
 extern SettingT<INISettingCollection> bLoadMarkers;
 extern BSFixedString FixedStrings_strUnequip;
 extern float DEG_TO_RAD_TESObject;
-extern "C" unsigned char BSTScatterTableKernel_deadbeef_38[4];
-extern "C" unsigned char BSTScatterTableKernel_deadbeef_39[4];
+extern "C" unsigned char BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256[4];
+extern "C" unsigned char BSTScatterTableKernel_deadbeef_NiObject_bool_256[4];
 extern "C" int NiObjectNET_ms_eCopyType;
 extern "C" char NiObjectNET_ms_cAppendCharacter;
 static int iNumScaledModelsAdded;
@@ -432,8 +432,8 @@ class NiCloningProcess
 {
 public:
     NiCloningProcess()
-        : m_kCloneMap(reinterpret_cast<BSTScatterTableEntry<NiObject*, NiObject*, BSTScatterTableDefaultKVStorage>*>(BSTScatterTableKernel_deadbeef_38)),
-          m_kProcessMap(reinterpret_cast<BSTScatterTableEntry<NiObject*, bool, BSTScatterTableDefaultKVStorage>*>(BSTScatterTableKernel_deadbeef_39)),
+        : m_kCloneMap(reinterpret_cast<BSTScatterTableEntry<NiObject*, NiObject*, BSTScatterTableDefaultKVStorage>*>(BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256)),
+          m_kProcessMap(reinterpret_cast<BSTScatterTableEntry<NiObject*, bool, BSTScatterTableDefaultKVStorage>*>(BSTScatterTableKernel_deadbeef_NiObject_bool_256)),
           m_eCopyType(static_cast<NiObjectNET::CopyType>(NiObjectNET_ms_eCopyType)),
           m_cAppendChar(NiObjectNET_ms_cAppendCharacter)
     {
@@ -618,7 +618,7 @@ namespace BSResource
     };
 }
 
-extern "C" BSResource::EntryDB<BSModelDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_4;
+extern "C" BSResource::EntryDB<BSModelDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 namespace BSResource
 {
@@ -647,7 +647,7 @@ namespace BSResource
         {
             if (apEntry)
             {
-                BSTSingletonSDMBase_pinstanceS_4->Release(apEntry);
+                BSTSingletonSDMBase_pinstanceS_BSModelDB->Release(apEntry);
             }
         }
 

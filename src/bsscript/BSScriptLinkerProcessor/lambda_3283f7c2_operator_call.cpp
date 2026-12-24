@@ -8,10 +8,10 @@
 #include <new>
 #include <stdlib.h>
 
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 extern unsigned BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
-extern const char string_2[];
+extern const char str_empty[];
 extern const BSFixedString sPropertyAutoArg1C;
 extern const void *BSScript_Internal_NativeFunctionStub_vftable[];
 extern const void *BSScript_IFunction_vftable[];
@@ -21,18 +21,18 @@ extern void atexit_BSFixedString_QEmptyString_empty();
 extern bool BSScript_LinkerProcessor_FunctionSignaturesMatch(void *, const void *, const void *);
 extern void BSScript_PropertyTypeInfo_GetGetFunction(const void *, void *);
 extern void BSScript_PropertyTypeInfo_GetSetFunction(const void *, void *);
-extern void BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(void *, const void *, int);
+extern void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(void *, const void *, int);
 
 static __forceinline const BSFixedString &EmptyString() {
   if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
     BSFixedString_QEmptyString_local_static_guard |= 1;
-    new (&BSFixedString_QEmptyString_empty) BSFixedString(string_2);
+    new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
     atexit(atexit_BSFixedString_QEmptyString_empty);
   }
   return BSFixedString_QEmptyString_empty;
 }
 
-extern void BSScript_Internal_VDescTable_ctor_u_int_u_int(void *, unsigned short, unsigned short);
+extern void BSScript_Internal_VDescTable_ctor_uint(void *, unsigned short, unsigned short);
 namespace BSScript {
 namespace Internal {
 struct VDescEntry {
@@ -45,7 +45,7 @@ public:
   // This overload uses the entry-table constructor shared by both descriptor
   // types.
   __forceinline VDescTable(unsigned short params, unsigned short locals) {
-    BSScript_Internal_VDescTable_ctor_u_int_u_int(this, params, locals);
+    BSScript_Internal_VDescTable_ctor_uint(this, params, locals);
   }
   ~VDescTable();
   void Adopt(VDescTable &);
@@ -153,7 +153,7 @@ struct PropertyCheck {
     ErrorLogger *logger = linker->rErrorHandler;
     {
       PropertyError<Table> error(context);
-      BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(logger, &error, 2);
+      BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(logger, &error, 2);
     }
     *success = false;
   }
@@ -161,13 +161,13 @@ struct PropertyCheck {
 } // namespace BSScript
 struct AllocationContext {
   unsigned previous;
-  AllocationContext(unsigned current) : previous(etMemContextS_2) {
-    etMemContextS_2 = current;
+  AllocationContext(unsigned current) : previous(etMemContextS) {
+    etMemContextS = current;
   }
-  ~AllocationContext() { etMemContextS_2 = previous; }
+  ~AllocationContext() { etMemContextS = previous; }
 };
 using namespace BSScript;
-int lambda_3283f7c2_operator_call(PropertyCheck *check, const BSFixedString &name,
+int BSScriptLinkerProcessor_lambda_3283f7c2_operator_call(PropertyCheck *check, const BSFixedString &name,
                   const PropertyTypeInfo &property) {
   AllocationContext context(0x15);
   if (property.uiAutoVarIndex == ~0u) {

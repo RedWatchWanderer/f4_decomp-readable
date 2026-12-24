@@ -134,8 +134,8 @@ void bnet_ConfigurationVariable_int_dtor(void)
 
 // @f4 0x1425f54b0
 namespace ns_bnet_ConfigurationVariable_int_OnNotify {
-extern "C" const wchar_t string_2803[];
-extern "C" const wchar_t string_2802[];
+extern "C" const wchar_t str_success_type_conversion_not_2[];
+extern "C" const wchar_t str_c_projects_tools_bethesdanet_cu[];
 extern "C" void* imp_wassert;
 
 struct VTable {
@@ -160,7 +160,7 @@ extern "C" void bnet_ConfigurationVariable_int_OnNotify(Target* self, Object* ob
     if (!result) {
         void (__stdcall* assertFn)(const wchar_t*, const wchar_t*, unsigned int) =
             reinterpret_cast<void (__stdcall*)(const wchar_t*, const wchar_t*, unsigned int)>(imp_wassert);
-        assertFn(string_2803, string_2802, 0x21);
+        assertFn(str_success_type_conversion_not_2, str_c_projects_tools_bethesdanet_cu, 0x21);
     }
 }
 }   // namespace ns_bnet_ConfigurationVariable_int_OnNotify

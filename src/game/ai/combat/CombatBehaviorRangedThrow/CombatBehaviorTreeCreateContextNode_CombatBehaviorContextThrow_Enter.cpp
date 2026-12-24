@@ -5,57 +5,57 @@
 // src: public symbol name, PC_PDB_2019 0x14089b9f0
 // CombatBehaviorTreeCreateContextNode<CombatBehaviorContextThrow>::Enter
 
-class CombatBehaviorContextThrow_14089b9f0;
-class CombatBehaviorStack_14089b9f0;
-class CombatBehaviorThread_14089b9f0;
+class LocalCombatBehaviorContextThrow;
+class LocalCombatBehaviorStack;
+class LocalCombatBehaviorThread;
 
 inline void* operator new(size_t, void* p) { return p; }
 inline void operator delete(void*, void*) {}
 
-struct CombatStaticBlackboardMemberArray_14089b9f0
+struct LocalCombatStaticBlackboardMemberArray
 {
     char pad00[0x18];
     unsigned int size;
 };
 
-struct BGSObjectInstance_14089b9f0
+struct LocalBGSObjectInstance
 {
     void* object;
     void* instanceData;
 };
 
 // BSTSingletonImplicit<CombatStaticBlackboardMemberArray<...> >::QInstance
-CombatStaticBlackboardMemberArray_14089b9f0& BSTSingletonImplicit_QInstance_CombatBehaviorRangedThrow();
+LocalCombatStaticBlackboardMemberArray& BSTSingletonImplicit_QInstance_CombatBehaviorContextThrow();
 // CombatBehaviorStack::CheckBuffer
-void CombatBehaviorStack_CheckBuffer(CombatBehaviorStack_14089b9f0* stack, unsigned int size);
+void CombatBehaviorStack_CheckBuffer(LocalCombatBehaviorStack* stack, unsigned int size);
 // CombatStaticBlackboard<...>::CombatStaticBlackboard
-void* CombatStaticBlackboard_ctor_CombatBehaviorRangedThrow(CombatBehaviorContextThrow_14089b9f0* board);
+void* CombatStaticBlackboard_ctor_CombatBehaviorContextThrow(LocalCombatBehaviorContextThrow* board);
 // BGSObjectInstance::BGSObjectInstance
-void* BGSObjectInstance_ctor_TESForm_TBO_InstanceData(BGSObjectInstance_14089b9f0* instance, void* form, void* data);
+void* BGSObjectInstance_ctor_TESForm(LocalBGSObjectInstance* instance, void* form, void* data);
 // CombatBehaviorThread::Descend
-void CombatBehaviorThread_Descend_u_int(CombatBehaviorThread_14089b9f0* thread, unsigned int child);
+void CombatBehaviorThread_Descend_uint(LocalCombatBehaviorThread* thread, unsigned int child);
 
-struct BGSObjectInstanceInit_14089b9f0 : public BGSObjectInstance_14089b9f0
+struct BGSObjectInstanceInit : public LocalBGSObjectInstance
 {
-    BGSObjectInstanceInit_14089b9f0(void* form, void* data) throw() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, form, data); }
+    BGSObjectInstanceInit(void* form, void* data) throw() { BGSObjectInstance_ctor_TESForm(this, form, data); }
 };
 
-struct CombatStaticBlackboard_14089b9f0
+struct LocalCombatStaticBlackboard
 {
-    CombatStaticBlackboard_14089b9f0() throw() { CombatStaticBlackboard_ctor_CombatBehaviorRangedThrow((CombatBehaviorContextThrow_14089b9f0*)this); }
+    LocalCombatStaticBlackboard() throw() { CombatStaticBlackboard_ctor_CombatBehaviorContextThrow((LocalCombatBehaviorContextThrow*)this); }
 };
 
-class CombatBehaviorContextThrow_14089b9f0 : public CombatStaticBlackboard_14089b9f0
+class LocalCombatBehaviorContextThrow : public LocalCombatStaticBlackboard
 {
 public:
-    CombatBehaviorContextThrow_14089b9f0() throw() : target(0), weapon(0, 0), handle(0xffffffff), time(-3.402823466e+38F) {}
+    LocalCombatBehaviorContextThrow() throw() : target(0), weapon(0, 0), handle(0xffffffff), time(-3.402823466e+38F) {}
     void* target;
-    BGSObjectInstanceInit_14089b9f0 weapon;
+    BGSObjectInstanceInit weapon;
     unsigned int handle;
     float time;
 };
 
-class CombatBehaviorStack_14089b9f0
+class LocalCombatBehaviorStack
 {
 public:
     char* Allocate(unsigned int size)
@@ -71,48 +71,48 @@ public:
     unsigned int used;
 };
 
-struct CombatBehaviorContextIndex_14089b9f0
+struct CombatBehaviorContextIndex
 {
-    CombatBehaviorContextIndex_14089b9f0(unsigned int v) : value(v) {}
+    CombatBehaviorContextIndex(unsigned int v) : value(v) {}
     unsigned int value;
     unsigned int reserved;
 };
 
-struct CombatBehaviorContextFrame_14089b9f0
+struct CombatBehaviorContextFrame
 {
-    CombatBehaviorContextFrame_14089b9f0(CombatBehaviorThread_14089b9f0* t, unsigned int i) : thread(t), index(i) {}
-    CombatBehaviorThread_14089b9f0* thread;
-    CombatBehaviorContextIndex_14089b9f0 index;
+    CombatBehaviorContextFrame(LocalCombatBehaviorThread* t, unsigned int i) : thread(t), index(i) {}
+    LocalCombatBehaviorThread* thread;
+    CombatBehaviorContextIndex index;
 };
 
-class CombatBehaviorThread_14089b9f0
+class LocalCombatBehaviorThread
 {
 public:
-    CombatBehaviorStack_14089b9f0 stack;
+    LocalCombatBehaviorStack stack;
     char pad10[0x108];
     unsigned int depth;
     char pad11c[0xc];
-    CombatBehaviorContextFrame_14089b9f0 frame;
+    CombatBehaviorContextFrame frame;
     char pad138[0x10];
     int state;
 };
 
-class CombatBehaviorTreeCreateContextNode_14089b9f0
+class LocalCombatBehaviorTreeCreateContextNode
 {
 public:
-    void CombatBehaviorTreeCreateContextNode_CombatBehaviorContextThrow_Enter(CombatBehaviorThread_14089b9f0* apThread) const;
+    void CombatBehaviorTreeCreateContextNode_CombatBehaviorContextThrow_Enter(LocalCombatBehaviorThread* apThread) const;
 };
 
 // Pushes a fresh throw context and the previous context frame onto the thread stack, then descends.
-void CombatBehaviorTreeCreateContextNode_14089b9f0::CombatBehaviorTreeCreateContextNode_CombatBehaviorContextThrow_Enter(CombatBehaviorThread_14089b9f0* apThread) const
+void LocalCombatBehaviorTreeCreateContextNode::CombatBehaviorTreeCreateContextNode_CombatBehaviorContextThrow_Enter(LocalCombatBehaviorThread* apThread) const
 {
-    unsigned int size = (BSTSingletonImplicit_QInstance_CombatBehaviorRangedThrow().size + 3) & ~3;
-    size = (size + sizeof(CombatBehaviorContextThrow_14089b9f0)) & ~3;
-    new (apThread->stack.Allocate(size)) CombatBehaviorContextThrow_14089b9f0;
-    CombatBehaviorContextFrame_14089b9f0* saved = (CombatBehaviorContextFrame_14089b9f0*)apThread->stack.Allocate(sizeof(CombatBehaviorContextFrame_14089b9f0));
+    unsigned int size = (BSTSingletonImplicit_QInstance_CombatBehaviorContextThrow().size + 3) & ~3;
+    size = (size + sizeof(LocalCombatBehaviorContextThrow)) & ~3;
+    new (apThread->stack.Allocate(size)) LocalCombatBehaviorContextThrow;
+    CombatBehaviorContextFrame* saved = (CombatBehaviorContextFrame*)apThread->stack.Allocate(sizeof(CombatBehaviorContextFrame));
     saved->thread = apThread->frame.thread;
     saved->index = apThread->frame.index;
-    apThread->frame = CombatBehaviorContextFrame_14089b9f0(apThread, apThread->depth - 1);
+    apThread->frame = CombatBehaviorContextFrame(apThread, apThread->depth - 1);
     if (apThread->state != 1)
-        CombatBehaviorThread_Descend_u_int(apThread, 0);
+        CombatBehaviorThread_Descend_uint(apThread, 0);
 }

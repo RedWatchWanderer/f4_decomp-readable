@@ -90,14 +90,14 @@ enum BNetError : unsigned __int64 {
 
 typedef bnet::_impl::FixedString<512, false, false, bnet::_impl::StdAllocator<char> > ErrorText;
 
-// The map's FixedString_1426a90a0: a FixedString of 40 characters (heap vector, length, characters in place).
-struct FixedString_1426a90a0 {
-    FixedString_1426a90a0() {
+// The map's LocalFixedString: a FixedString of 40 characters (heap vector, length, characters in place).
+struct LocalFixedString {
+    LocalFixedString() {
         uiLength = 0;
         acBuffer[0] = 0;
         kHeap.clear();
     }
-    FixedString_1426a90a0(FixedString_1426a90a0&& arOther);
+    LocalFixedString(LocalFixedString&& arOther);
 
     std::vector<char, bnet::_impl::StdAllocator<char> > kHeap;
     unsigned __int64 uiLength;
@@ -113,14 +113,14 @@ public:
         if (auiCount > capacity())
             std_vector_bnet_UgcAuthor_bnet_impl_StdAllocator_bnet_UgcAuthor_reserve(auiCount);
     }
-    void push_back(FixedString_1426a90a0&& arValue);
-    FixedString_1426a90a0& bnet_impl_FixedVector_back_3();          // back()
+    void push_back(LocalFixedString&& arValue);
+    LocalFixedString& bnet_impl_FixedVector_back_UgcAuthor();          // back()
     void std_vector_bnet_UgcAuthor_bnet_impl_StdAllocator_bnet_UgcAuthor_reserve(unsigned __int64 auiCount);   // the heap vector's reserve
 
 private:
-    std::vector<FixedString_1426a90a0, bnet::_impl::StdAllocator<FixedString_1426a90a0> > kHeap;
+    std::vector<LocalFixedString, bnet::_impl::StdAllocator<LocalFixedString> > kHeap;
     unsigned __int64 uiCount;
-    unsigned char acStatic[20 * sizeof(FixedString_1426a90a0)];
+    unsigned char acStatic[20 * sizeof(LocalFixedString)];
 };
 
 // One child node of the reply (16 bytes).
@@ -145,8 +145,8 @@ struct NodeArray {
 };
 
 struct ElementNode;
-int bnet_ElementNode_GetSubStringArray(const ElementNode* apNode, const char* apName, NodeArray& arNodes);   // GetElementNodeArray
-void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char(const NodeRef* apNode, FixedString_1426a90a0* apText);                        // converts one user
+int bnet_ElementNode_GetSubStringArray_40(const ElementNode* apNode, const char* apName, NodeArray& arNodes);   // GetElementNodeArray
+void bnet_JsonSubString_CopyTo_40_1(const NodeRef* apNode, LocalFixedString* apText);                        // converts one user
 
 namespace bnet {
 struct UgcConverter {
@@ -159,7 +159,7 @@ void bnet::UgcConverter::ConvertAuthorArray(const ElementNode* apNode, DynArray&
 {
     arError = static_cast<bnet::BNetError>(0x0002000000000005ull);
     NodeArray kNodes;
-    const int iError = bnet_ElementNode_GetSubStringArray(apNode, "users", kNodes);
+    const int iError = bnet_ElementNode_GetSubStringArray_40(apNode, "users", kNodes);
     NodeRef* pData = kNodes.data();
     if (iError != 0) {
         arErrorText = "Author array converter: \"users\" not found in Json";
@@ -172,8 +172,8 @@ void bnet::UgcConverter::ConvertAuthorArray(const ElementNode* apNode, DynArray&
     const unsigned __int64 uiSize = kNodes.size();
     arUsers.reserve(uiUsersSize + uiSize);
     for (const NodeRef* pNode = kNodes.beginFrom(pData), *pEnd = kNodes.endFrom(pData, uiSize); pNode != pEnd; ++pNode) {
-        arUsers.push_back(FixedString_1426a90a0());
-        bnet_JsonSubString_CopyTo_bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char(pNode, &arUsers.bnet_impl_FixedVector_back_3());
+        arUsers.push_back(LocalFixedString());
+        bnet_JsonSubString_CopyTo_40_1(pNode, &arUsers.bnet_impl_FixedVector_back_UgcAuthor());
         if (arError != bnet::BNET_OK)
             break;
     }
@@ -239,21 +239,21 @@ public:
 extern int bnet_ElementNode_GetString(const ElementNode *, const char *, JsonSubString *);
 extern int bnet_ElementNode_GetInteger(const ElementNode *, const char *, unsigned *);
 extern size_t bnet_impl_StringUtil_CodePointLength_char(const char *);
-extern void bnet_impl_detail_FixedString_Append_14(void *, const char *, size_t);
-extern void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char(const JsonSubString *, void *);
-extern void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_32_1_1_bnet_impl_StdAllocator_char(const JsonSubString *, void *);
-extern void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_512_1_0_bnet_impl_StdAllocator_char(const JsonSubString *, void *);
-extern void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_33_1_1_bnet_impl_StdAllocator_char(const JsonSubString *, void *);
-extern void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_256_1_1_bnet_impl_StdAllocator_char(const JsonSubString *, void *);
-extern void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_10_1_1_bnet_impl_StdAllocator_char(const JsonSubString *, void *);
+extern void bnet_impl_detail_FixedString_Append_char_512_0_uint64(void *, const char *, size_t);
+extern void bnet_JsonSubString_CopyTo_64_1(const JsonSubString *, void *);
+extern void bnet_JsonSubString_CopyTo_32_1(const JsonSubString *, void *);
+extern void bnet_JsonSubString_CopyTo_512_1_0(const JsonSubString *, void *);
+extern void bnet_JsonSubString_CopyTo_33_1(const JsonSubString *, void *);
+extern void bnet_JsonSubString_CopyTo_256_1(const JsonSubString *, void *);
+extern void bnet_JsonSubString_CopyTo_10_1(const JsonSubString *, void *);
 extern _impl::FixedString<128, 1, 1> &
-bnet_impl_detail_FixedString_format_5(_impl::FixedString<128, 1, 1> *, const char *, ...);
-extern const char string_3048[], string_3049[], string_3050[],
-    string_3051[], string_3052[], string_3053[];
+bnet_impl_detail_FixedString_format_128_1(_impl::FixedString<128, 1, 1> *, const char *, ...);
+extern const char str_Content_comment_converter_username_not_f[], str_Content_comment_converter_comment_id_not[], str_Content_comment_converter_comment_not_fo[],
+    str_Content_comment_converter_avatar_not_fou[], str_Content_comment_converter_published_not[], str_Content_comment_converter_author_id_not[];
 inline void missing(_impl::FixedString<512> &error, const char *message) {
   error.length = 0;
   error.buffer[0] = 0;
-  bnet_impl_detail_FixedString_Append_14(&error, message, bnet_impl_StringUtil_CodePointLength_char(message));
+  bnet_impl_detail_FixedString_Append_char_512_0_uint64(&error, message, bnet_impl_StringUtil_CodePointLength_char(message));
 }
 // src: PDB 1.10.155
 void UgcConverter::ConvertComment(const ElementNode *node, UgcComment &out,
@@ -262,44 +262,44 @@ void UgcConverter::ConvertComment(const ElementNode *node, UgcComment &out,
   result = MissingField;
   JsonSubString field;
   if (bnet_ElementNode_GetString(node, "username", &field))
-    return missing(error, string_3048);
-  bnet_JsonSubString_CopyTo_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char(&field, &out.m_username);
+    return missing(error, str_Content_comment_converter_username_not_f);
+  bnet_JsonSubString_CopyTo_64_1(&field, &out.m_username);
   field.data = 0;
   field.size = 0;
   if (bnet_ElementNode_GetString(node, "comment_id", &field))
-    return missing(error, string_3049);
-  bnet_JsonSubString_CopyTo_bnet_impl_FixedString_32_1_1_bnet_impl_StdAllocator_char(&field, &out.m_commentId);
+    return missing(error, str_Content_comment_converter_comment_id_not);
+  bnet_JsonSubString_CopyTo_32_1(&field, &out.m_commentId);
   field.data = 0;
   field.size = 0;
   if (bnet_ElementNode_GetString(node, "comment", &field))
-    return missing(error, string_3050);
-  bnet_JsonSubString_CopyTo_bnet_impl_FixedString_512_1_0_bnet_impl_StdAllocator_char(&field, &out.m_comment);
+    return missing(error, str_Content_comment_converter_comment_not_fo);
+  bnet_JsonSubString_CopyTo_512_1_0(&field, &out.m_comment);
   field.data = 0;
   field.size = 0;
   if (!bnet_ElementNode_GetString(node, "updated", &field))
-    bnet_JsonSubString_CopyTo_bnet_impl_FixedString_33_1_1_bnet_impl_StdAllocator_char(&field, &out.m_updated);
+    bnet_JsonSubString_CopyTo_33_1(&field, &out.m_updated);
   field.data = 0;
   field.size = 0;
   if (bnet_ElementNode_GetString(node, "avatar", &field))
-    return missing(error, string_3051);
-  bnet_JsonSubString_CopyTo_bnet_impl_FixedString_256_1_1_bnet_impl_StdAllocator_char(&field, &out.m_avatar);
+    return missing(error, str_Content_comment_converter_avatar_not_fou);
+  bnet_JsonSubString_CopyTo_256_1(&field, &out.m_avatar);
   field.data = 0;
   field.size = 0;
   if (bnet_ElementNode_GetString(node, "published", &field))
-    return missing(error, string_3052);
-  bnet_JsonSubString_CopyTo_bnet_impl_FixedString_33_1_1_bnet_impl_StdAllocator_char(&field, &out.m_published);
+    return missing(error, str_Content_comment_converter_published_not);
+  bnet_JsonSubString_CopyTo_33_1(&field, &out.m_published);
   field.data = 0;
   field.size = 0;
   if (bnet_ElementNode_GetString(node, "author_id", &field)) {
     unsigned authorId = 0;
     if (bnet_ElementNode_GetInteger(node, "author_id", &authorId))
-      return missing(error, string_3053);
+      return missing(error, str_Content_comment_converter_author_id_not);
     _impl::FixedString<128, 1, 1> formatted;
-    bnet_impl_detail_FixedString_format_5(&formatted, "\"%d\"", authorId);
+    bnet_impl_detail_FixedString_format_128_1(&formatted, "\"%d\"", authorId);
     field.data = formatted.text();
     field.size = formatted.length;
   }
-  bnet_JsonSubString_CopyTo_bnet_impl_FixedString_10_1_1_bnet_impl_StdAllocator_char(&field, &out.m_authorId);
+  bnet_JsonSubString_CopyTo_10_1(&field, &out.m_authorId);
   result = Success;
 }
 } // namespace bnet
@@ -345,16 +345,16 @@ public:
     __forceinline void reserve(size_t auiCount)
     {
         if (auiCount > capacity()) {
-            std_vector_reserve_35(auiCount);
+            std_vector_reserve_UgcComment(auiCount);
         }
     }
 
     // Moves to the heap (when needed) and reserves the count.
-    void std_vector_reserve_35(size_t auiCount);
+    void std_vector_reserve_UgcComment(size_t auiCount);
     // Appends a copy (FixedVector::PushBack).
-    void bnet_impl_FixedVector_push_back_bnet_UgcComment(const T& arValue);
+    void bnet_impl_FixedVector_push_back_UgcComment(const T& arValue);
     // The last element (LastSlotAddress).
-    T* bnet_impl_FixedVector_back_4();
+    T* bnet_impl_FixedVector_back_UgcComment();
 
     T* m_pFirst;        // 00
     T* m_pLast;         // 08
@@ -457,13 +457,13 @@ template <unsigned __int64 Capacity, int A, int B, class Allocator>
 class FixedString {
 public:
     // Appends text.
-    void bnet_impl_detail_FixedString_Append_14(const char* apText, size_t auiLength);
+    void bnet_impl_detail_FixedString_Append_char_512_0_uint64(const char* apText, size_t auiLength);
 
     FixedString& operator=(const char* apText)
     {
         m_uiSize = 0;
         m_acBuffer[0] = 0;
-        bnet_impl_detail_FixedString_Append_14(apText, bnet_impl_StringUtil_CodePointLength_char(apText));
+        bnet_impl_detail_FixedString_Append_char_512_0_uint64(apText, bnet_impl_StringUtil_CodePointLength_char(apText));
         return *this;
     }
 
@@ -486,7 +486,7 @@ public:
     template <class Vector>
     ErrorCode GetElementNodeArray(const char* apName, Vector& arNodes) const;
     // This unit's own copy of GetElementNodeArray (the linker kept both); it touches only what it is given.
-    __declspec(noalias) ErrorCode bnet_ElementNode_GetElementNodeArray_3(const char* apName,
+    __declspec(noalias) ErrorCode bnet_ElementNode_GetElementNodeArray_25(const char* apName,
         _impl::FixedVector<const ElementNode*, 25, 1, _impl::StdAllocator<const ElementNode*> >& arNodes) const;
 
     // Finds the named child element of the given kind.
@@ -531,9 +531,9 @@ class UgcCommentStorage_bnet_UgcComment_dtor : public UgcComment {
 public:
     ~UgcCommentStorage_bnet_UgcComment_dtor();
 };
-class UgcCommentTemp_bnet_UgcComment_ctor_void : public UgcCommentStorage_bnet_UgcComment_dtor {
+class UgcCommentTemp_bnet_UgcComment_ctor_2 : public UgcCommentStorage_bnet_UgcComment_dtor {
 public:
-    UgcCommentTemp_bnet_UgcComment_ctor_void();
+    UgcCommentTemp_bnet_UgcComment_ctor_2();
 };
 
 class UgcConverter {
@@ -552,7 +552,7 @@ typedef bnet::_impl::FixedVector<const bnet::ElementNode*, 25, 1, bnet::_impl::S
 typedef bnet::_impl::FixedVector<bnet::UgcComment, 20, 1, bnet::_impl::StdAllocator<bnet::UgcComment> > UgcCommentArray;
 
 // "missing comments array" message.
-extern const char string_3054[];
+extern const char str_Content_comment_array_converter_comments[];
 
 // Parses the "comments" array of a reply into comments; stops at the first element that fails.
 // src: PC_PDB_2019 0x1426ad480
@@ -561,15 +561,15 @@ void bnet::UgcConverter::ConvertCommentArray(const bnet::ElementNode* apRoot, Ug
 {
     arError = static_cast<bnet::BNetError>(0x0002000000000005ull);
     ElementNodeArray kNodes;
-    if (apRoot->bnet_ElementNode_GetElementNodeArray_3("comments", kNodes) != bnet::ElementNode::kOK) {
-        arErrorText = string_3054;
+    if (apRoot->bnet_ElementNode_GetElementNodeArray_25("comments", kNodes) != bnet::ElementNode::kOK) {
+        arErrorText = str_Content_comment_array_converter_comments;
         return;
     }
     arError = bnet::BNET_OK;
     arComments.reserve(arComments.size() + kNodes.size());
     for (const bnet::ElementNode* const* pNode = kNodes.begin(), * const* pEnd = kNodes.end(); pNode != pEnd; ++pNode) {
-        arComments.bnet_impl_FixedVector_push_back_bnet_UgcComment(bnet::UgcCommentTemp_bnet_UgcComment_ctor_void());
-        bnet::UgcConverter::ConvertComment(*pNode, *arComments.bnet_impl_FixedVector_back_4(), arError, arErrorText);
+        arComments.bnet_impl_FixedVector_push_back_UgcComment(bnet::UgcCommentTemp_bnet_UgcComment_ctor_2());
+        bnet::UgcConverter::ConvertComment(*pNode, *arComments.bnet_impl_FixedVector_back_UgcComment(), arError, arErrorText);
         if (arError != bnet::BNET_OK) {
             break;
         }
@@ -585,69 +585,69 @@ namespace ns_bnet_UgcConverter_ConvertContent {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 extern void (*imp_Orphan_all_Container_base0_std_QEAAXXZ)(void*);
 
-extern const char string_559[];  // "version"
-extern const char string_560[];  // "lang"
-extern const char string_643[];  // "description"
-extern const char string_681[];  // "name"
-extern const char string_693[];  // "price"
-extern const char string_702[];  // "rating"
-extern const char string_2168[];  // "state"
-extern const char string_2824[];  // "content_id"
-extern const char string_2837[];  // "categories"
-extern const char string_2840[];  // "required_mods"
-extern const char string_2841[];  // "required_dlc"
-extern const char string_2842[];  // "wip"
-extern const char string_2843[];  // "cc_mod"
-extern const char string_2844[];  // "bundle"
-extern const char string_2845[];  // "entitlement_id"
-extern const char string_2849[];  // "is_public"
-extern const char string_2850[];  // "is_published"
-extern const char string_2853[];  // "product"
-extern const char string_2863[];  // "platform"
-extern const char string_2935[];  // "username"
-extern const char string_2965[];  // "catalog_item_id"
-extern const char string_3005[];  // "Content converter: \"content_id\" not found in Json"
-extern const char string_3006[];  // "\"%d\""
-extern const char string_3007[];  // "Content converter: \"name\" not found in Json"
-extern const char string_3008[];  // "Content converter: \"description\" not found in Json"
-extern const char string_3009[];  // "Content converter: \"product\" not found in Json"
-extern const char string_3010[];  // "published"
-extern const char string_3011[];  // "updated"
-extern const char string_3012[];  // "Content converter: \"updated\" not found in Json"
-extern const char string_3013[];  // "Content converter: \"content_id\" not found a required mod in Json"
-extern const char string_3014[];  // "platform_data"
-extern const char string_3015[];  // "Content converter: \"entitlement_id\" not found in Json"
-extern const char string_3016[];  // "author_id"
-extern const char string_3017[];  // "Content converter: \"author_id\" not found in Json"
-extern const char string_3018[];  // "Content converter: \"username\" not found in Json"
-extern const char string_3019[];  // "cdp_branch_id"
-extern const char string_3020[];  // "cdp_product_id"
-extern const char string_3021[];  // "Content converter: \"version\" not found in Json"
-extern const char string_3022[];  // "depot_size"
-extern const char string_3023[];  // "preview_file_url"
-extern const char string_3024[];  // "preview_file_size"
-extern const char string_3025[];  // "Content converter: \"preview_file_size\" not found in Json"
-extern const char string_3026[];  // "view_count"
-extern const char string_3027[];  // "Content converter: \"view_count\" not found in Json"
-extern const char string_3028[];  // "follower_count"
-extern const char string_3029[];  // "Content converter: \"follower_count\" not found in Json"
-extern const char string_3030[];  // "like_count"
-extern const char string_3031[];  // "Content converter: \"like_count\" not found in Json"
-extern const char string_3032[];  // "rating_count"
-extern const char string_3033[];  // "is_subscribed"
-extern const char string_3034[];  // "Content converter: \"is_subscribed\" not found in Json"
-extern const char string_3035[];  // "can_mark_as_public"
-extern const char string_3036[];  // "mark_public_date"
-extern const char string_3037[];  // "download_count_all"
-extern const char string_3038[];  // "Content converter: \"download_count_all\" not found in Json"
-extern const char string_3039[];  // "download_count_week"
-extern const char string_3040[];  // "Content converter: \"download_count_week\" not found in Json"
-extern const char string_3041[];  // "media"
-extern const char string_3042[];  // "Content converter: \"catalog_item_id\" not found in Json"
-extern const char string_3043[];  // "prices"
-extern const char string_3044[];  // "ConvertItem: \"prices\" or \"price\" not found in JSON"
-extern const char string_3045[];  // "Content converter: \"state\" not found on a platform in platform_data"
-extern const char string_3046[];  // "Content converter: \"state\" contained an invalid value"
+extern const char str_version[];  // "version"
+extern const char str_lang[];  // "lang"
+extern const char str_description[];  // "description"
+extern const char str_name[];  // "name"
+extern const char str_price[];  // "price"
+extern const char str_rating[];  // "rating"
+extern const char str_state[];  // "state"
+extern const char str_content_id[];  // "content_id"
+extern const char str_categories[];  // "categories"
+extern const char str_required_mods[];  // "required_mods"
+extern const char str_required_dlc[];  // "required_dlc"
+extern const char str_wip[];  // "wip"
+extern const char str_cc_mod[];  // "cc_mod"
+extern const char str_bundle[];  // "bundle"
+extern const char str_entitlement_id[];  // "entitlement_id"
+extern const char str_is_public[];  // "is_public"
+extern const char str_is_published[];  // "is_published"
+extern const char str_product[];  // "product"
+extern const char str_platform[];  // "platform"
+extern const char str_username[];  // "username"
+extern const char str_catalog_item_id[];  // "catalog_item_id"
+extern const char str_Content_converter_content_id_not_found_i[];  // "Content converter: \"content_id\" not found in Json"
+extern const char str_d_4[];  // "\"%d\""
+extern const char str_Content_converter_name_not_found_in_Json[];  // "Content converter: \"name\" not found in Json"
+extern const char str_Content_converter_description_not_found[];  // "Content converter: \"description\" not found in Json"
+extern const char str_Content_converter_product_not_found_in_J[];  // "Content converter: \"product\" not found in Json"
+extern const char str_published[];  // "published"
+extern const char str_updated[];  // "updated"
+extern const char str_Content_converter_updated_not_found_in_J[];  // "Content converter: \"updated\" not found in Json"
+extern const char str_Content_converter_content_id_not_found_a[];  // "Content converter: \"content_id\" not found a required mod in Json"
+extern const char str_platform_data[];  // "platform_data"
+extern const char str_Content_converter_entitlement_id_not_fou[];  // "Content converter: \"entitlement_id\" not found in Json"
+extern const char str_author_id[];  // "author_id"
+extern const char str_Content_converter_author_id_not_found_in[];  // "Content converter: \"author_id\" not found in Json"
+extern const char str_Content_converter_username_not_found_in[];  // "Content converter: \"username\" not found in Json"
+extern const char str_cdp_branch_id[];  // "cdp_branch_id"
+extern const char str_cdp_product_id[];  // "cdp_product_id"
+extern const char str_Content_converter_version_not_found_in_J[];  // "Content converter: \"version\" not found in Json"
+extern const char str_depot_size[];  // "depot_size"
+extern const char str_preview_file_url[];  // "preview_file_url"
+extern const char str_preview_file_size[];  // "preview_file_size"
+extern const char str_Content_converter_preview_file_size_not[];  // "Content converter: \"preview_file_size\" not found in Json"
+extern const char str_view_count[];  // "view_count"
+extern const char str_Content_converter_view_count_not_found_i[];  // "Content converter: \"view_count\" not found in Json"
+extern const char str_follower_count[];  // "follower_count"
+extern const char str_Content_converter_follower_count_not_fou[];  // "Content converter: \"follower_count\" not found in Json"
+extern const char str_like_count[];  // "like_count"
+extern const char str_Content_converter_like_count_not_found_i[];  // "Content converter: \"like_count\" not found in Json"
+extern const char str_rating_count[];  // "rating_count"
+extern const char str_is_subscribed[];  // "is_subscribed"
+extern const char str_Content_converter_is_subscribed_not_foun[];  // "Content converter: \"is_subscribed\" not found in Json"
+extern const char str_can_mark_as_public[];  // "can_mark_as_public"
+extern const char str_mark_public_date[];  // "mark_public_date"
+extern const char str_download_count_all[];  // "download_count_all"
+extern const char str_Content_converter_download_count_all_not[];  // "Content converter: \"download_count_all\" not found in Json"
+extern const char str_download_count_week[];  // "download_count_week"
+extern const char str_Content_converter_download_count_week_no[];  // "Content converter: \"download_count_week\" not found in Json"
+extern const char str_media[];  // "media"
+extern const char str_Content_converter_catalog_item_id_not_fo[];  // "Content converter: \"catalog_item_id\" not found in Json"
+extern const char str_prices[];  // "prices"
+extern const char str_ConvertItem_prices_or_price_not_found_in[];  // "ConvertItem: \"prices\" or \"price\" not found in JSON"
+extern const char str_Content_converter_state_not_found_on_a_p[];  // "Content converter: \"state\" not found on a platform in platform_data"
+extern const char str_Content_converter_state_contained_an_inv[];  // "Content converter: \"state\" contained an invalid value"
 
 // Callees by bound address.
 extern int bnet_ElementNode_GetString(const void* node, const char* key, void* out);
@@ -657,30 +657,30 @@ extern int bnet_ElementNode_GetDouble(const void* node, const char* key, double*
 extern int bnet_ElementNode_GetNode(const void* node, const char* key, void** out);
 extern int bnet_ElementNode_GetSizeType(const void* node, const char* key, unsigned __int64* out);
 extern int bnet_ElementNode_GetUnsignedLongLong(const void* node, const char* key, unsigned __int64* out);
-extern int bnet_ElementNode_GetSubStringArray(const void* node, const char* key, void* out);
-extern int bnet_ElementNode_GetElementNodeArray(const void* node, const char* key, void* out);
+extern int bnet_ElementNode_GetSubStringArray_40(const void* node, const char* key, void* out);
+extern int bnet_ElementNode_GetElementNodeArray_32(const void* node, const char* key, void* out);
 extern int GetJsonElementHelper(const void* node, const char* key, const void** out, int elementType);
 extern void* bnet_ElementNode_GetChildren(void* node);
 
 extern void bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char_dtor(void* self);
-extern void bnet_impl_FixedVector_dtor_19(void* self);
-extern void bnet_impl_detail_FixedString_format_5(void* self, const char* format, ...);
+extern void bnet_impl_FixedVector_dtor_JsonSubString_40(void* self);
+extern void bnet_impl_detail_FixedString_format_128_1(void* self, const char* format, ...);
 extern unsigned __int64 bnet_impl_StringUtil_CodePointLength_char(const char* text);
-extern void bnet_impl_detail_FixedString_Append_14(void* self, const char* text, unsigned __int64 length);
-extern void bnet_impl_detail_FixedString_Append_19(void* self, const char* text);
-extern void bnet_impl_FixedString_operator_assign_8(void* self, const char* text);
+extern void bnet_impl_detail_FixedString_Append_char_512_0_uint64(void* self, const char* text, unsigned __int64 length);
+extern void bnet_impl_detail_FixedString_Append_char_512(void* self, const char* text);
+extern void bnet_impl_FixedString_operator_assign_512_0_2(void* self, const char* text);
 extern char bnet_JsonSubString_GetSpecialChar(char escaped);
-extern unsigned __int64 bnet_impl_StringUtil_UTF16toUTF8_3(const char* text, unsigned __int64 length, void* out);
-extern unsigned __int64 bnet_impl_StringUtil_UTF16toUTF8_16(const char* text, unsigned __int64 length, void* out);
-extern void bnet_impl_detail_FixedString_Append_BSModsManager_2(void* self, const char* text, unsigned __int64 length);
-extern void bnet_impl_detail_FixedString_Append_BSModsManager_8(void* self, const char* text, unsigned __int64 length);
-extern void bnet_impl_detail_FixedString_Append_75(void* self, const char* text, unsigned __int64 length);
-extern void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char(void* subString, void* out);
-extern void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_512_1_0_bnet_impl_StdAllocator_char(void* subString, void* out);
-extern void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_33_1_1_bnet_impl_StdAllocator_char(void* subString, void* out);
-extern void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_256_1_1_bnet_impl_StdAllocator_char(void* subString, void* out);
-extern void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char(void* subString, void* out);
-extern void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char(void* subString, void* out);
+extern unsigned __int64 bnet_impl_StringUtil_UTF16toUTF8_10_1(const char* text, unsigned __int64 length, void* out);
+extern unsigned __int64 bnet_impl_StringUtil_UTF16toUTF8_50_1(const char* text, unsigned __int64 length, void* out);
+extern void bnet_impl_detail_FixedString_Append_10_uint64(void* self, const char* text, unsigned __int64 length);
+extern void bnet_impl_detail_FixedString_Append_50_uint64(void* self, const char* text, unsigned __int64 length);
+extern void bnet_impl_detail_FixedString_Append_16_uint64(void* self, const char* text, unsigned __int64 length);
+extern void bnet_JsonSubString_CopyTo_128_1(void* subString, void* out);
+extern void bnet_JsonSubString_CopyTo_512_1_0(void* subString, void* out);
+extern void bnet_JsonSubString_CopyTo_33_1(void* subString, void* out);
+extern void bnet_JsonSubString_CopyTo_256_1(void* subString, void* out);
+extern void bnet_JsonSubString_CopyTo_40_1(void* subString, void* out);
+extern void bnet_JsonSubString_CopyTo_64_1(void* subString, void* out);
 extern int bnet_PlatformStringToEnum(const char* platformText);
 
 namespace bnet
@@ -704,15 +704,15 @@ namespace bnet
     }
 }
 
-extern void bnet_impl_FixedVector_push_back_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char(void* self, const bnet::_impl::FixedString<64, 1, 1>& value);
-extern void bnet_impl_FixedVector_push_back_bnet_impl_FixedString_10_1_1_bnet_impl_StdAllocator_char(void* self, const bnet::_impl::FixedString<10, 1, 1>& value);
-extern void bnet_impl_FixedVector_push_back_bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char(void* self, const bnet::_impl::FixedString<128, 1, 1>& value);
+extern void bnet_impl_FixedVector_push_back_FixedString_64(void* self, const bnet::_impl::FixedString<64, 1, 1>& value);
+extern void bnet_impl_FixedVector_push_back_FixedString_16(void* self, const bnet::_impl::FixedString<10, 1, 1>& value);
+extern void bnet_impl_FixedVector_push_back_FixedString_128(void* self, const bnet::_impl::FixedString<128, 1, 1>& value);
 
 extern void bnet_impl_FixedVector_ctor(void* self);
-extern void bnet_impl_FixedVector_dtor_24(void* self);
-extern unsigned __int64 bnet_impl_FixedVector_size_2(void* self);
-extern void* bnet_impl_FixedVector_begin_5(void* self);
-extern void* bnet_impl_FixedVector_end_4(void* self);
+extern void bnet_impl_FixedVector_dtor_ElementNode_32(void* self);
+extern unsigned __int64 bnet_impl_FixedVector_size_ElementNode(void* self);
+extern void* bnet_impl_FixedVector_begin_ElementNode_32(void* self);
+extern void* bnet_impl_FixedVector_end_ElementNode(void* self);
 
 extern void bnet_MediaConverter_ConvertMedia(void* children, void* mediaImages, void* mediaLinks, void* error, void* message);
 extern void bnet_UgcConverter_ConvertReleaseNoteArray(const void* node, void* releaseNotes, void* error, void* message);
@@ -723,9 +723,9 @@ extern void* bnet_UgcContent_GetRefReleaseNotes(void* content);
 extern void bnet_UgcContent_SetIsBrief(void* content, bool isBrief);
 extern void bnet_UgcContent_SetWeekDownloadCount(void* content, int weekDownloadCount);
 extern bool bnet_UgcContent_IsCreationClubContent(const void* content);
-extern void bnet_impl_FixedVector_push_back_bnet_VCCS_Price(void* self, const bnet::VCCS::Price& value);
-extern void bnet_impl_FixedVector_reserve_10(void* self, unsigned __int64 count);
-extern void* bnet_impl_FixedVector_back_2(void* self);
+extern void bnet_impl_FixedVector_push_back_VCCS(void* self, const bnet::VCCS::Price& value);
+extern void bnet_impl_FixedVector_reserve_VCCS(void* self, unsigned __int64 count);
+extern void* bnet_impl_FixedVector_back_Price(void* self);
 extern void bnet_VCCS_Price_dtor(void* self);
 
 namespace bnet
@@ -814,7 +814,7 @@ namespace bnet
                 FixedString(const Character* text, unsigned __int64 length) : m_dynamicBuffer()
                 {
                     clear();
-                    bnet_impl_detail_FixedString_Append_75(this, text, length);
+                    bnet_impl_detail_FixedString_Append_16_uint64(this, text, length);
                 }
 
                 ~FixedString()
@@ -859,7 +859,7 @@ namespace bnet
 
             void Append(const char* text)
             {
-                bnet_impl_detail_FixedString_Append_14(this, text, bnet_impl_StringUtil_CodePointLength_char(text));
+                bnet_impl_detail_FixedString_Append_char_512_0_uint64(this, text, bnet_impl_StringUtil_CodePointLength_char(text));
             }
 
             void Assign(const char* text)
@@ -871,7 +871,7 @@ namespace bnet
             void AssignShort(const char* text)
             {
                 clear();
-                bnet_impl_detail_FixedString_Append_19(this, text);
+                bnet_impl_detail_FixedString_Append_char_512(this, text);
             }
         };
 
@@ -1104,8 +1104,8 @@ namespace bnet
             unsigned __int64 m_size;
             Platform m_static[10];
 
-            void bnet_impl_FixedVector_CopyStaticToDynamic_BSModsManager_2(unsigned __int64 required);
-            void std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Reserve_u_int64(unsigned __int64 count);
+            void bnet_impl_FixedVector_CopyStaticToDynamic_Platform_10(unsigned __int64 required);
+            void std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Reserve(unsigned __int64 count);
 
             void std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_push_back_BSModsManager(const Platform& value)
             {
@@ -1227,13 +1227,13 @@ namespace bnet
                 {
                     __int64 index = &value - m_first;
                     if (m_last == m_end)
-                        std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Reserve_u_int64(1);
+                        std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Reserve(1);
                     construct_at(m_last, m_first[index]);
                 }
                 else
                 {
                     if (m_last == m_end)
-                        std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Reserve_u_int64(1);
+                        std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Reserve(1);
                     construct_at(m_last, value);
                 }
                 ++m_last;
@@ -1251,7 +1251,7 @@ namespace bnet
                     unsigned __int64 required = m_size + 1;
                     if (required > 10)
                     {
-                        bnet_impl_FixedVector_CopyStaticToDynamic_BSModsManager_2(required);
+                        bnet_impl_FixedVector_CopyStaticToDynamic_Platform_10(required);
                         std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_push_back_BSModsManager(value);
                         m_size = dynamic_size();
                     }
@@ -1274,7 +1274,7 @@ namespace bnet
                     unsigned __int64 required = m_size + 1;
                     if (required > 10)
                     {
-                        bnet_impl_FixedVector_CopyStaticToDynamic_BSModsManager_2(required);
+                        bnet_impl_FixedVector_CopyStaticToDynamic_Platform_10(required);
                         push_back_dynamic(value);
                     }
                     else
@@ -1296,7 +1296,7 @@ namespace bnet
                     unsigned __int64 required = m_size + 1;
                     if (required > 10)
                     {
-                        bnet_impl_FixedVector_CopyStaticToDynamic_BSModsManager_2(required);
+                        bnet_impl_FixedVector_CopyStaticToDynamic_Platform_10(required);
                         std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_push_back_BSModsManager_2(value);
                         m_size = dynamic_size();
                     }
@@ -1333,9 +1333,9 @@ namespace bnet
             m_length = length;
         }
 
-        _impl::CategoryString bnet_JsonSubString_str_8() const;
-        _impl::ContentIdString bnet_JsonSubString_str_2() const;
-        _impl::LongString bnet_JsonSubString_str_4() const
+        _impl::CategoryString bnet_JsonSubString_str_64_1() const;
+        _impl::ContentIdString bnet_JsonSubString_str_10_1() const;
+        _impl::LongString bnet_JsonSubString_str_128_1() const
         {
             _impl::LongString out;
             char* cursor = m_str;
@@ -1348,7 +1348,7 @@ namespace bnet
                 {
                     if (*cursor == 'u')
                     {
-                        cursor += bnet_impl_StringUtil_UTF16toUTF8_3(cursor - 1, 6, &out) - 2;
+                        cursor += bnet_impl_StringUtil_UTF16toUTF8_10_1(cursor - 1, 6, &out) - 2;
                         escaped = false;
                         continue;
                     }
@@ -1364,12 +1364,12 @@ namespace bnet
                 {
                     decoded = *cursor;
                 }
-                bnet_impl_detail_FixedString_Append_75(&out, &decoded, 1);
+                bnet_impl_detail_FixedString_Append_16_uint64(&out, &decoded, 1);
             }
             return out;
         }
-        _impl::LongStringWithOrphan bnet_JsonSubString_str_4();
-        _impl::LongString bnet_JsonSubString_str_3() const
+        _impl::LongStringWithOrphan bnet_JsonSubString_str_128_1();
+        _impl::LongString bnet_JsonSubString_str() const
         {
             _impl::LongString out;
             const char* text = m_str;
@@ -1377,7 +1377,7 @@ namespace bnet
             for (unsigned __int64 i = 0; i < len; ++i)
             {
                 char c = text[i];
-                bnet_impl_detail_FixedString_Append_75(&out, &c, 1);
+                bnet_impl_detail_FixedString_Append_16_uint64(&out, &c, 1);
             }
             return out;
         }
@@ -1394,7 +1394,7 @@ namespace bnet
                 {
                     if (*cursor == 'u')
                     {
-                        cursor += bnet_impl_StringUtil_UTF16toUTF8_3(cursor - 1, 6, &out) - 2;
+                        cursor += bnet_impl_StringUtil_UTF16toUTF8_10_1(cursor - 1, 6, &out) - 2;
                         escaped = false;
                         continue;
                     }
@@ -1410,7 +1410,7 @@ namespace bnet
                 {
                     decoded = *cursor;
                 }
-                bnet_impl_detail_FixedString_Append_BSModsManager_2(&out, &decoded, 1);
+                bnet_impl_detail_FixedString_Append_10_uint64(&out, &decoded, 1);
             }
         }
 
@@ -1426,7 +1426,7 @@ namespace bnet
                 {
                     if (*cursor == 'u')
                     {
-                        cursor += bnet_impl_StringUtil_UTF16toUTF8_16(cursor - 1, 6, &out) - 2;
+                        cursor += bnet_impl_StringUtil_UTF16toUTF8_50_1(cursor - 1, 6, &out) - 2;
                         escaped = false;
                         continue;
                     }
@@ -1442,7 +1442,7 @@ namespace bnet
                 {
                     decoded = *cursor;
                 }
-                bnet_impl_detail_FixedString_Append_BSModsManager_8(&out, &decoded, 1);
+                bnet_impl_detail_FixedString_Append_50_uint64(&out, &decoded, 1);
             }
         }
     };
@@ -1459,7 +1459,7 @@ namespace bnet
         ElementNode* m_children;
         unsigned __int64 m_reserved;
 
-        int bnet_ElementNode_GetElementNodeArray_2(const char* key, _impl::FixedVector<const ElementNode*, 16, 1>& out) const
+        int bnet_ElementNode_GetElementNodeArray_16(const char* key, _impl::FixedVector<const ElementNode*, 16, 1>& out) const
         {
             out.clear_raw();
             const ElementNode* arr = nullptr;
@@ -1474,7 +1474,7 @@ namespace bnet
             return err;
         }
 
-        int bnet_ElementNode_GetSubStringArray_2(const char* key, _impl::FixedVector<JsonSubString, 16, 1>& out) const
+        int bnet_ElementNode_GetSubStringArray_16(const char* key, _impl::FixedVector<JsonSubString, 16, 1>& out) const
         {
             out.clear_raw();
             const ElementNode* arr = nullptr;
@@ -1499,7 +1499,7 @@ namespace bnet
             return err;
         }
 
-        int bnet_ElementNode_GetSubStringArray_4(const char* key, _impl::FixedVector<JsonSubString, 10, 1>& out) const
+        int bnet_ElementNode_GetSubStringArray_10(const char* key, _impl::FixedVector<JsonSubString, 10, 1>& out) const
         {
             out.clear_raw();
             const ElementNode* arr = nullptr;
@@ -1543,7 +1543,7 @@ namespace bnet
 
             ~CategoryVectorLocal()
             {
-                bnet_impl_FixedVector_dtor_19(this);
+                bnet_impl_FixedVector_dtor_JsonSubString_40(this);
             }
 
             JsonSubString* static_data()
@@ -1579,22 +1579,22 @@ namespace bnet
 
             ~PriceNodeVectorLocal()
             {
-                bnet_impl_FixedVector_dtor_24(this);
+                bnet_impl_FixedVector_dtor_ElementNode_32(this);
             }
 
             unsigned __int64 size()
             {
-                return bnet_impl_FixedVector_size_2(this);
+                return bnet_impl_FixedVector_size_ElementNode(this);
             }
 
             ElementNode** begin()
             {
-                return static_cast<ElementNode**>(bnet_impl_FixedVector_begin_5(this));
+                return static_cast<ElementNode**>(bnet_impl_FixedVector_begin_ElementNode_32(this));
             }
 
             ElementNode** end()
             {
-                return static_cast<ElementNode**>(bnet_impl_FixedVector_end_4(this));
+                return static_cast<ElementNode**>(bnet_impl_FixedVector_end_ElementNode(this));
             }
         };
     }
@@ -1738,7 +1738,7 @@ namespace bnet
     };
 }
 
-extern bnet::VCCS::Price bnet_VCCS_Price_ctor_void();
+extern bnet::VCCS::Price bnet_VCCS_Price_ctor_2();
 
 using bnet::_impl::AuthorLongStringLocal;
 using bnet::_impl::CategoryVectorLocal;
@@ -1756,9 +1756,9 @@ using bnet::UgcContent;
 // Q14: the platform state lookup and its missing-state message sit in a small helper; this keeps the two platform error tails separate
 inline bool ReadPlatformState(const ElementNode* platformNode, int& state, ErrorMessageString& message)
 {
-    if (bnet_ElementNode_GetInteger(platformNode, string_2168, &state) != 0)
+    if (bnet_ElementNode_GetInteger(platformNode, str_state, &state) != 0)
     {
-        message.Assign(string_3045);
+        message.Assign(str_Content_converter_state_not_found_on_a_p);
         return false;
     }
     return true;
@@ -1784,15 +1784,15 @@ void bnet::UgcConverter::ConvertContent(const ElementNode* node, bool allowMissi
 
     JsonSubString contentIdValue;
 
-    if (bnet_ElementNode_GetString(node, string_2824, &contentIdValue) != 0)
+    if (bnet_ElementNode_GetString(node, str_content_id, &contentIdValue) != 0)
     {
         int contentIdNumber = 0;
-        if (bnet_ElementNode_GetInteger(node, string_2824, &contentIdNumber) != 0)
+        if (bnet_ElementNode_GetInteger(node, str_content_id, &contentIdNumber) != 0)
         {
-            message.Assign(string_3005);
+            message.Assign(str_Content_converter_content_id_not_found_i);
             return;
         }
-        bnet_impl_detail_FixedString_format_5(&contentIdText, string_3006, contentIdNumber);
+        bnet_impl_detail_FixedString_format_128_1(&contentIdText, str_d_4, contentIdNumber);
         contentIdValue.m_str = const_cast<char*>(contentIdText.c_str());
         contentIdValue.m_length = contentIdText.m_length;
     }
@@ -1800,106 +1800,106 @@ void bnet::UgcConverter::ConvertContent(const ElementNode* node, bool allowMissi
     contentIdValue.CopyToContentId(content.GetContentId());
 
     JsonSubString nameValue;
-    if (bnet_ElementNode_GetString(node, string_681, &nameValue) != 0)
+    if (bnet_ElementNode_GetString(node, str_name, &nameValue) != 0)
     {
-        message.Assign(string_3007);
+        message.Assign(str_Content_converter_name_not_found_in_Json);
         return;
     }
-    bnet_JsonSubString_CopyTo_bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char(&nameValue, &content.GetName());
+    bnet_JsonSubString_CopyTo_128_1(&nameValue, &content.GetName());
 
     JsonSubString descriptionValue;
-    if (bnet_ElementNode_GetString(node, string_643, &descriptionValue) != 0 && !options.allowMissing)
+    if (bnet_ElementNode_GetString(node, str_description, &descriptionValue) != 0 && !options.allowMissing)
     {
-        message.Assign(string_3008);
+        message.Assign(str_Content_converter_description_not_found);
         return;
     }
-    bnet_JsonSubString_CopyTo_bnet_impl_FixedString_512_1_0_bnet_impl_StdAllocator_char(&descriptionValue, &content.GetDescription());
+    bnet_JsonSubString_CopyTo_512_1_0(&descriptionValue, &content.GetDescription());
 
     JsonSubString productValue;
-    if (bnet_ElementNode_GetString(node, string_2853, &productValue) != 0 && !options.allowMissing)
+    if (bnet_ElementNode_GetString(node, str_product, &productValue) != 0 && !options.allowMissing)
     {
-        message.Assign(string_3009);
+        message.Assign(str_Content_converter_product_not_found_in_J);
         return;
     }
-    bnet_JsonSubString_CopyTo_bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char(&productValue, &content.GetProduct());
+    bnet_JsonSubString_CopyTo_128_1(&productValue, &content.GetProduct());
 
     JsonSubString publishedValue;
-    bnet_ElementNode_GetString(node, string_3010, &publishedValue);
-    bnet_JsonSubString_CopyTo_bnet_impl_FixedString_33_1_1_bnet_impl_StdAllocator_char(&publishedValue, &content.GetPublished());
+    bnet_ElementNode_GetString(node, str_published, &publishedValue);
+    bnet_JsonSubString_CopyTo_33_1(&publishedValue, &content.GetPublished());
 
     JsonSubString updatedValue;
-    if (bnet_ElementNode_GetString(node, string_3011, &updatedValue) != 0)
+    if (bnet_ElementNode_GetString(node, str_updated, &updatedValue) != 0)
     {
-        message.Assign(string_3012);
+        message.Assign(str_Content_converter_updated_not_found_in_J);
         return;
     }
-    bnet_JsonSubString_CopyTo_bnet_impl_FixedString_33_1_1_bnet_impl_StdAllocator_char(&updatedValue, &content.GetUpdated());
+    bnet_JsonSubString_CopyTo_33_1(&updatedValue, &content.GetUpdated());
 
     CategoryVectorLocal categoryValues;
-    if (bnet_ElementNode_GetSubStringArray(node, string_2837, &categoryValues) == 0)
+    if (bnet_ElementNode_GetSubStringArray_40(node, str_categories, &categoryValues) == 0)
     {
         JsonSubString* category = categoryValues.begin();
         JsonSubString* categoryEnd = categoryValues.end();
         for (; category != categoryEnd; ++category)
         {
-            bnet_impl_FixedVector_push_back_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char(&content.GetCategories(), category->bnet_JsonSubString_str_8());
+            bnet_impl_FixedVector_push_back_FixedString_64(&content.GetCategories(), category->bnet_JsonSubString_str_64_1());
         }
     }
 
     {
         FixedVector<const ElementNode*, 16, 1> requiredModNodes;
-        if (node->bnet_ElementNode_GetElementNodeArray_2(string_2840, requiredModNodes) == 0)
+        if (node->bnet_ElementNode_GetElementNodeArray_16(str_required_mods, requiredModNodes) == 0)
         {
             const ElementNode** requiredMod = requiredModNodes.begin();
             const ElementNode** requiredModEnd = requiredModNodes.end();
             for (; requiredMod != requiredModEnd; ++requiredMod)
             {
                 JsonSubString requiredModId;
-                if (bnet_ElementNode_GetString(*requiredMod, string_2824, &requiredModId) != 0)
+                if (bnet_ElementNode_GetString(*requiredMod, str_content_id, &requiredModId) != 0)
                 {
-                    message.Assign(string_3013);
+                    message.Assign(str_Content_converter_content_id_not_found_a);
                     return;
                 }
-                bnet_impl_FixedVector_push_back_bnet_impl_FixedString_10_1_1_bnet_impl_StdAllocator_char(&content.GetRequiredMods(), requiredModId.bnet_JsonSubString_str_2());
+                bnet_impl_FixedVector_push_back_FixedString_16(&content.GetRequiredMods(), requiredModId.bnet_JsonSubString_str_10_1());
             }
         }
     }
 
     {
         FixedVector<JsonSubString, 16, 1> dlcValues;
-        if (node->bnet_ElementNode_GetSubStringArray_2(string_2841, dlcValues) == 0)
+        if (node->bnet_ElementNode_GetSubStringArray_16(str_required_dlc, dlcValues) == 0)
         {
             const JsonSubString* dlc = dlcValues.begin();
             const JsonSubString* dlcEnd = dlcValues.end();
             for (; dlc != dlcEnd; ++dlc)
             {
-                bnet_impl_FixedVector_push_back_bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char(&content.GetRequiredDlc(), dlc->bnet_JsonSubString_str_4());
+                bnet_impl_FixedVector_push_back_FixedString_128(&content.GetRequiredDlc(), dlc->bnet_JsonSubString_str_128_1());
             }
         }
     }
 
     JsonSubString languageValue;
-    if (bnet_ElementNode_GetString(node, string_560, &languageValue) == 0)
+    if (bnet_ElementNode_GetString(node, str_lang, &languageValue) == 0)
     {
         languageValue.CopyToLanguage(content.GetLanguage());
     }
 
     {
         FixedVector<JsonSubString, 10, 1> platformValues;
-        if (node->bnet_ElementNode_GetSubStringArray_4(string_2863, platformValues) == 0)
+        if (node->bnet_ElementNode_GetSubStringArray_10(str_platform, platformValues) == 0)
         {
             JsonSubString* platform = platformValues.begin();
             JsonSubString* platformEnd = platformValues.end();
             for (; platform != platformEnd; ++platform)
             {
-                content.AddPlatform(static_cast<Platform>(bnet_PlatformStringToEnum(platform->bnet_JsonSubString_str_3().c_str())));
+                content.AddPlatform(static_cast<Platform>(bnet_PlatformStringToEnum(platform->bnet_JsonSubString_str().c_str())));
             }
         }
     }
 
     {
         ElementNode* platformData;
-        if (bnet_ElementNode_GetNode(node, string_3014, reinterpret_cast<void**>(&platformData)) == 0)
+        if (bnet_ElementNode_GetNode(node, str_platform_data, reinterpret_cast<void**>(&platformData)) == 0)
         {
             ElementNode* platformNode = platformData->m_children;
             ElementNode* platformNodeEnd = platformNode + platformData->m_childCount;
@@ -1920,7 +1920,7 @@ void bnet::UgcConverter::ConvertContent(const ElementNode* node, bool allowMissi
                     content.AddPublicPlatform(platform);
                     break;
                 default:
-                    message.Assign(string_3046);
+                    message.Assign(str_Content_converter_state_contained_an_inv);
                     return;
                 }
             }
@@ -1928,9 +1928,9 @@ void bnet::UgcConverter::ConvertContent(const ElementNode* node, bool allowMissi
     }
 
     int entitlementId = -1;
-    if (bnet_ElementNode_GetInteger(node, string_2845, &entitlementId) != 0 && !options.allowMissing)
+    if (bnet_ElementNode_GetInteger(node, str_entitlement_id, &entitlementId) != 0 && !options.allowMissing)
     {
-        message.Assign(string_3015);
+        message.Assign(str_Content_converter_entitlement_id_not_fou);
         return;
     }
     content.SetEntitlementId(entitlementId);
@@ -1938,34 +1938,34 @@ void bnet::UgcConverter::ConvertContent(const ElementNode* node, bool allowMissi
     AuthorLongStringLocal authorIdText;
 
     JsonSubString authorIdValue;
-    if (bnet_ElementNode_GetString(node, string_3016, &authorIdValue) != 0 && !options.allowMissing)
+    if (bnet_ElementNode_GetString(node, str_author_id, &authorIdValue) != 0 && !options.allowMissing)
     {
         int authorIdNumber = 0;
-        if (bnet_ElementNode_GetInteger(node, string_3016, &authorIdNumber) != 0)
+        if (bnet_ElementNode_GetInteger(node, str_author_id, &authorIdNumber) != 0)
         {
-            message.AssignShort(string_3017);
+            message.AssignShort(str_Content_converter_author_id_not_found_in);
             return;
         }
-        bnet_impl_detail_FixedString_format_5(&authorIdText, string_3006, authorIdNumber);
+        bnet_impl_detail_FixedString_format_128_1(&authorIdText, str_d_4, authorIdNumber);
         authorIdValue.Set(authorIdText.c_str(), authorIdText.m_length);
     }
-    bnet_JsonSubString_CopyTo_bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char(&authorIdValue, &content.GetAuthorId());
+    bnet_JsonSubString_CopyTo_40_1(&authorIdValue, &content.GetAuthorId());
 
     JsonSubString usernameValue;
-    if (bnet_ElementNode_GetString(node, string_2935, &usernameValue) != 0)
+    if (bnet_ElementNode_GetString(node, str_username, &usernameValue) != 0)
     {
-        message.Assign(string_3018);
+        message.Assign(str_Content_converter_username_not_found_in);
         return;
     }
-    bnet_JsonSubString_CopyTo_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char(&usernameValue, &content.GetUsername());
+    bnet_JsonSubString_CopyTo_64_1(&usernameValue, &content.GetUsername());
 
     int projectId = -1;
     int branchId = -1;
-    if (bnet_ElementNode_GetInteger(node, string_3019, &branchId) != 0)
+    if (bnet_ElementNode_GetInteger(node, str_cdp_branch_id, &branchId) != 0)
     {
         branchId = -1;
     }
-    else if (bnet_ElementNode_GetInteger(node, string_3020, &projectId) != 0)
+    else if (bnet_ElementNode_GetInteger(node, str_cdp_product_id, &projectId) != 0)
     {
         projectId = 20;
     }
@@ -1973,125 +1973,125 @@ void bnet::UgcConverter::ConvertContent(const ElementNode* node, bool allowMissi
     content.SetBranchId(branchId);
 
     int version = -1;
-    if (bnet_ElementNode_GetInteger(node, string_559, &version) != 0)
+    if (bnet_ElementNode_GetInteger(node, str_version, &version) != 0)
     {
-        message.AssignShort(string_3021);
+        message.AssignShort(str_Content_converter_version_not_found_in_J);
         return;
     }
     content.SetVersion(version);
 
     unsigned __int64 fileSize = 0;
-    if (bnet_ElementNode_GetUnsignedLongLong(node, string_3022, &fileSize) != 0)
+    if (bnet_ElementNode_GetUnsignedLongLong(node, str_depot_size, &fileSize) != 0)
     {
         fileSize = 0;
         JsonSubString fileSizeValue;
-        if (bnet_ElementNode_GetString(node, string_3022, &fileSizeValue) == 0)
+        if (bnet_ElementNode_GetString(node, str_depot_size, &fileSizeValue) == 0)
         {
-            int fileSizeNumber = atoi(fileSizeValue.bnet_JsonSubString_str_4().c_str());
+            int fileSizeNumber = atoi(fileSizeValue.bnet_JsonSubString_str_128_1().c_str());
             fileSize = static_cast<unsigned __int64>(std::max(0, fileSizeNumber));
         }
     }
     content.SetFileSize(fileSize);
 
     JsonSubString previewValue;
-    if (bnet_ElementNode_GetString(node, string_3023, &previewValue) != 0)
+    if (bnet_ElementNode_GetString(node, str_preview_file_url, &previewValue) != 0)
     {
         previewValue.m_str = nullptr;
         previewValue.m_length = 0;
     }
-    bnet_JsonSubString_CopyTo_bnet_impl_FixedString_256_1_1_bnet_impl_StdAllocator_char(&previewValue, &content.GetUrlPreview());
+    bnet_JsonSubString_CopyTo_256_1(&previewValue, &content.GetUrlPreview());
 
     unsigned __int64 previewSize = 0;
-    if (bnet_ElementNode_GetSizeType(node, string_3024, &previewSize) != 0)
+    if (bnet_ElementNode_GetSizeType(node, str_preview_file_size, &previewSize) != 0)
     {
         previewSize = 0;
         if (previewValue.m_length != 0)
         {
-            message.AssignShort(string_3025);
+            message.AssignShort(str_Content_converter_preview_file_size_not);
             return;
         }
     }
     content.SetPreviewSize(previewSize);
 
     int viewCount = 0;
-    if (bnet_ElementNode_GetInteger(node, string_3026, &viewCount) != 0 && !options.allowMissing)
+    if (bnet_ElementNode_GetInteger(node, str_view_count, &viewCount) != 0 && !options.allowMissing)
     {
-        message.AssignShort(string_3027);
+        message.AssignShort(str_Content_converter_view_count_not_found_i);
         return;
     }
     content.SetViewCount(viewCount);
 
     int followerCount = 0;
-    if (bnet_ElementNode_GetInteger(node, string_3028, &followerCount) != 0 && !options.allowMissing)
+    if (bnet_ElementNode_GetInteger(node, str_follower_count, &followerCount) != 0 && !options.allowMissing)
     {
-        message.AssignShort(string_3029);
+        message.AssignShort(str_Content_converter_follower_count_not_fou);
         return;
     }
     content.SetFollowerCount(followerCount);
 
     int likeCount = 0;
-    if (bnet_ElementNode_GetInteger(node, string_3030, &likeCount) != 0 && !options.allowMissing)
+    if (bnet_ElementNode_GetInteger(node, str_like_count, &likeCount) != 0 && !options.allowMissing)
     {
-        message.AssignShort(string_3031);
+        message.AssignShort(str_Content_converter_like_count_not_found_i);
         return;
     }
     content.SetLikeCount(likeCount);
 
     double rating = 0.0;
-    bnet_ElementNode_GetDouble(node, string_702, &rating);
+    bnet_ElementNode_GetDouble(node, str_rating, &rating);
     content.SetRating(static_cast<float>(rating));
 
     int ratingCount = 0;
-    bnet_ElementNode_GetInteger(node, string_3032, &ratingCount);
+    bnet_ElementNode_GetInteger(node, str_rating_count, &ratingCount);
     content.SetRatingCount(ratingCount);
 
     bool isPublished = true;
-    bnet_ElementNode_GetBool(node, string_2850, &isPublished);
+    bnet_ElementNode_GetBool(node, str_is_published, &isPublished);
     content.SetIsPublished(isPublished);
 
     bool isSubscribed = true;
-    if (bnet_ElementNode_GetBool(node, string_3033, &isSubscribed) != 0)
+    if (bnet_ElementNode_GetBool(node, str_is_subscribed, &isSubscribed) != 0)
     {
-        message.AssignShort(string_3034);
+        message.AssignShort(str_Content_converter_is_subscribed_not_foun);
         return;
     }
     content.SetIsSubscribed(isSubscribed);
 
     bool isPublic = true;
-    bnet_ElementNode_GetBool(node, string_2849, &isPublic);
+    bnet_ElementNode_GetBool(node, str_is_public, &isPublic);
     content.SetIsPublic(isPublic);
 
-    if (bnet_ElementNode_GetBool(node, string_3035, &content.m_canBeMarkedPublic) != 0)
+    if (bnet_ElementNode_GetBool(node, str_can_mark_as_public, &content.m_canBeMarkedPublic) != 0)
         content.m_canBeMarkedPublic = true;
 
     {
         JsonSubString publicDateValue;
-        bnet_ElementNode_GetString(node, string_3036, &publicDateValue);
-        bnet_JsonSubString_CopyTo_bnet_impl_FixedString_33_1_1_bnet_impl_StdAllocator_char(&publicDateValue, &content.GetCanBeMarkedPublicDate());
+        bnet_ElementNode_GetString(node, str_mark_public_date, &publicDateValue);
+        bnet_JsonSubString_CopyTo_33_1(&publicDateValue, &content.GetCanBeMarkedPublicDate());
     }
 
-    if (bnet_ElementNode_GetBool(node, string_2842, &content.m_isWip) != 0)
+    if (bnet_ElementNode_GetBool(node, str_wip, &content.m_isWip) != 0)
         content.m_isWip = false;
 
     int downloadCount = 0;
-    if (bnet_ElementNode_GetInteger(node, string_3037, &downloadCount) != 0 && !options.allowMissing)
+    if (bnet_ElementNode_GetInteger(node, str_download_count_all, &downloadCount) != 0 && !options.allowMissing)
     {
-        message.AssignShort(string_3038);
+        message.AssignShort(str_Content_converter_download_count_all_not);
         return;
     }
     content.SetDownloadCount(downloadCount);
 
     int weekDownloadCount = 0;
-    if (bnet_ElementNode_GetInteger(node, string_3039, &weekDownloadCount) != 0 && !options.allowMissing)
+    if (bnet_ElementNode_GetInteger(node, str_download_count_week, &weekDownloadCount) != 0 && !options.allowMissing)
     {
-        message.AssignShort(string_3040);
+        message.AssignShort(str_Content_converter_download_count_week_no);
         return;
     }
     bnet_UgcContent_SetWeekDownloadCount(&content, weekDownloadCount);
     bnet_UgcContent_SetIsBrief(&content, options.allowMissing);
 
     ElementNode* mediaNode = nullptr;
-    if (bnet_ElementNode_GetNode(node, string_3041, reinterpret_cast<void**>(&mediaNode)) == 0)
+    if (bnet_ElementNode_GetNode(node, str_media, reinterpret_cast<void**>(&mediaNode)) == 0)
     {
         void* mediaLinks = bnet_UgcContent_GetMediaLinksInternal(&content);
         void* mediaImages = bnet_UgcContent_GetMediaImagesInternal(&content);
@@ -2104,52 +2104,52 @@ void bnet::UgcConverter::ConvertContent(const ElementNode* node, bool allowMissi
     if (error != BNetError_None)
         return;
 
-    if (bnet_ElementNode_GetBool(node, string_2843, &content.m_cc_isCreationClubContent) != 0)
+    if (bnet_ElementNode_GetBool(node, str_cc_mod, &content.m_cc_isCreationClubContent) != 0)
         content.m_cc_isCreationClubContent = false;
 
     if (bnet_UgcContent_IsCreationClubContent(&content))
     {
-        if (bnet_ElementNode_GetInteger(node, string_2965, &content.m_cc_catalogItemId) != 0)
+        if (bnet_ElementNode_GetInteger(node, str_catalog_item_id, &content.m_cc_catalogItemId) != 0)
         {
-            bnet_impl_FixedString_operator_assign_8(&message, string_3042);
+            bnet_impl_FixedString_operator_assign_512_0_2(&message, str_Content_converter_catalog_item_id_not_fo);
             return;
         }
 
         PriceNodeVectorLocal priceNodes;
-        if (bnet_ElementNode_GetElementNodeArray(node, string_3043, &priceNodes) != 0)
+        if (bnet_ElementNode_GetElementNodeArray_32(node, str_prices, &priceNodes) != 0)
         {
             ElementNode* priceNode = nullptr;
-            if (bnet_ElementNode_GetNode(node, string_693, reinterpret_cast<void**>(&priceNode)) == 0)
+            if (bnet_ElementNode_GetNode(node, str_price, reinterpret_cast<void**>(&priceNode)) == 0)
             {
-                bnet_impl_FixedVector_push_back_bnet_VCCS_Price(&content.m_priceList, bnet_VCCS_Price_ctor_void());
-                bnet_VCCS_Converter_ConvertPrice(priceNode, bnet_impl_FixedVector_back_2(&content.m_priceList), &error, &message);
+                bnet_impl_FixedVector_push_back_VCCS(&content.m_priceList, bnet_VCCS_Price_ctor_2());
+                bnet_VCCS_Converter_ConvertPrice(priceNode, bnet_impl_FixedVector_back_Price(&content.m_priceList), &error, &message);
                 if (error != BNetError_None)
                     return;
             }
             else
             {
                 error = BNetError_InvalidData;
-                bnet_impl_FixedString_operator_assign_8(&message, string_3044);
+                bnet_impl_FixedString_operator_assign_512_0_2(&message, str_ConvertItem_prices_or_price_not_found_in);
                 return;
             }
         }
         else
         {
-            bnet_impl_FixedVector_reserve_10(&content.m_priceList, priceNodes.size());
+            bnet_impl_FixedVector_reserve_VCCS(&content.m_priceList, priceNodes.size());
             ElementNode** priceNodeIt = priceNodes.begin();
             ElementNode** priceNodeEnd = priceNodes.end();
             for (; priceNodeIt != priceNodeEnd; ++priceNodeIt)
             {
                 ElementNode* priceNode = *priceNodeIt;
-                bnet_impl_FixedVector_push_back_bnet_VCCS_Price(&content.m_priceList, bnet_VCCS_Price_ctor_void());
-                bnet_VCCS_Converter_ConvertPrice(priceNode, bnet_impl_FixedVector_back_2(&content.m_priceList), &error, &message);
+                bnet_impl_FixedVector_push_back_VCCS(&content.m_priceList, bnet_VCCS_Price_ctor_2());
+                bnet_VCCS_Converter_ConvertPrice(priceNode, bnet_impl_FixedVector_back_Price(&content.m_priceList), &error, &message);
                 if (error != BNetError_None)
                     return;
             }
         }
     }
 
-    if (bnet_ElementNode_GetBool(node, string_2844, &content.m_isBundle) != 0)
+    if (bnet_ElementNode_GetBool(node, str_bundle, &content.m_isBundle) != 0)
         content.m_isBundle = false;
 
     error = BNetError_None;
@@ -2235,9 +2235,9 @@ public:
         m_length = 0;
         m_buffer[0] = 0;
     }
-    void bnet_impl_detail_FixedString_Append_14(const char* apText, unsigned __int64 auiLength);
-    void Append(const char* apText) { bnet_impl_detail_FixedString_Append_14(apText, bnet_impl_StringUtil_CodePointLength_char(apText)); }
-    void Append(const char* text, size_t length) { bnet_impl_detail_FixedString_Append_14(text, length); }
+    void bnet_impl_detail_FixedString_Append_char_512_0_uint64(const char* apText, unsigned __int64 auiLength);
+    void Append(const char* apText) { bnet_impl_detail_FixedString_Append_char_512_0_uint64(apText, bnet_impl_StringUtil_CodePointLength_char(apText)); }
+    void Append(const char* text, size_t length) { bnet_impl_detail_FixedString_Append_char_512_0_uint64(text, length); }
     void format(const char* apFormat, ...);
 
     Allocator m_allocator;
@@ -2256,7 +2256,7 @@ typedef _impl::_detail::FixedString<char, 512, false, false, _impl::StdAllocator
 struct StringRef
 {
     StringRef() : mpText(0), muiLength(0) {}
-    FixedString128 bnet_JsonSubString_str_3() const;
+    FixedString128 bnet_JsonSubString_str() const;
 
     const char* mpText;
     unsigned __int64 muiLength;
@@ -2284,7 +2284,7 @@ public:
 
 // The converter's callees.
 int bnet_ElementNode_GetString(const bnet::ElementNode* apNode, const char* apName, bnet::StringRef& arValue);
-void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char(bnet::StringRef& arValue, bnet::FixedString64& arText);
+void bnet_JsonSubString_CopyTo_64_1(bnet::StringRef& arValue, bnet::FixedString64& arText);
 bnet::Country bnet_CountryStringToEnum(const char* apText);
 
 // Reads the author block of a Creation Club item: the first and last names, the user name and the
@@ -2296,12 +2296,12 @@ void bnet::UgcConverter::ConvertCreationClubAuthorData(const bnet::ElementNode* 
     {
         bnet::StringRef kValue;
         if (bnet_ElementNode_GetString(apAuthorNode, "first_name", kValue) == 0)
-            bnet_JsonSubString_CopyTo_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char(kValue, arAuthor.m_firstName);
+            bnet_JsonSubString_CopyTo_64_1(kValue, arAuthor.m_firstName);
     }
     {
         bnet::StringRef kValue;
         if (bnet_ElementNode_GetString(apAuthorNode, "last_name", kValue) == 0)
-            bnet_JsonSubString_CopyTo_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char(kValue, arAuthor.m_lastName);
+            bnet_JsonSubString_CopyTo_64_1(kValue, arAuthor.m_lastName);
     }
     {
         bnet::StringRef kValue;
@@ -2313,7 +2313,7 @@ void bnet::UgcConverter::ConvertCreationClubAuthorData(const bnet::ElementNode* 
             arError = bnet::kError_AuthorFieldMissing;
             return;
         }
-        bnet_JsonSubString_CopyTo_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char(kValue, arAuthor.m_username);
+        bnet_JsonSubString_CopyTo_64_1(kValue, arAuthor.m_username);
     }
     {
         bnet::StringRef kValue;
@@ -2325,7 +2325,7 @@ void bnet::UgcConverter::ConvertCreationClubAuthorData(const bnet::ElementNode* 
             arError = bnet::kError_AuthorFieldMissing;
             return;
         }
-        arAuthor.m_country = bnet_CountryStringToEnum(kValue.bnet_JsonSubString_str_3().data());
+        arAuthor.m_country = bnet_CountryStringToEnum(kValue.bnet_JsonSubString_str().data());
         if (arAuthor.m_country == bnet::kCountryUnknown)
         {
             arErrorText.format("Content converter: \"country\":\"%.*s\"  not a valid country (author)",
@@ -2394,21 +2394,21 @@ struct NotificationParseError
     char message[1];
 };
 
-extern const char string_3055[];
-extern const char string_3056[];
-extern const char string_3057[];
-extern const char string_3058[];
+extern const char str_Content_notification_converter_action_no[];
+extern const char str_Content_notification_converter_text_not[];
+extern const char str_Content_notification_converter_published[];
+extern const char str_Content_notification_converter_content_i[];
 
 int bnet_ElementNode_GetString(ElementNode* parser, const char* key, BasicSubString* value);
 int bnet_ElementNode_GetInteger(ElementNode* parser, const char* key, int* value);
-void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_14_1_1_bnet_impl_StdAllocator_char(const BasicSubString* value, FixedString<16>* action);
-void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_20_1_1_bnet_impl_StdAllocator_char(const BasicSubString* value, FixedString<24>* text);
-void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_256_1_1_bnet_impl_StdAllocator_char(const BasicSubString* value, FixedString<256>* url);
-void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_33_1_1_bnet_impl_StdAllocator_char(const BasicSubString* value, FixedString<40>* published);
-void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_10_1_1_bnet_impl_StdAllocator_char(const BasicSubString* value, FixedString<128>* contentId);
-void bnet_impl_detail_FixedString_format_5(FixedString<128>* buffer, const char* format, ...);
+void bnet_JsonSubString_CopyTo_14_1(const BasicSubString* value, FixedString<16>* action);
+void bnet_JsonSubString_CopyTo_20_1(const BasicSubString* value, FixedString<24>* text);
+void bnet_JsonSubString_CopyTo_256_1(const BasicSubString* value, FixedString<256>* url);
+void bnet_JsonSubString_CopyTo_33_1(const BasicSubString* value, FixedString<40>* published);
+void bnet_JsonSubString_CopyTo_10_1(const BasicSubString* value, FixedString<128>* contentId);
+void bnet_impl_detail_FixedString_format_128_1(FixedString<128>* buffer, const char* format, ...);
 size_t bnet_impl_StringUtil_CodePointLength_char(const char* message);
-void bnet_impl_detail_FixedString_Append_14(NotificationParseError* error, const char* message, size_t length);
+void bnet_impl_detail_FixedString_Append_char_512_0_uint64(NotificationParseError* error, const char* message, size_t length);
 
 // src: reasoned names for the failure status and field conversions
 void bnet_UgcConverter_ConvertNotification(ElementNode* parser, UgcNotification* item, uint64_t* status, NotificationParseError* error)
@@ -2421,34 +2421,34 @@ void bnet_UgcConverter_ConvertNotification(ElementNode* parser, UgcNotification*
     {
         error->messageLength = 0;
         error->message[0] = '\0';
-        bnet_impl_detail_FixedString_Append_14(error, string_3055, bnet_impl_StringUtil_CodePointLength_char(string_3055));
+        bnet_impl_detail_FixedString_Append_char_512_0_uint64(error, str_Content_notification_converter_action_no, bnet_impl_StringUtil_CodePointLength_char(str_Content_notification_converter_action_no));
         return;
     }
-    bnet_JsonSubString_CopyTo_bnet_impl_FixedString_14_1_1_bnet_impl_StdAllocator_char(&action, &item->action);
+    bnet_JsonSubString_CopyTo_14_1(&action, &item->action);
 
     BasicSubString text = {0, 0};
     if (bnet_ElementNode_GetString(parser, "text", &text) != 0)
     {
         error->messageLength = 0;
         error->message[0] = '\0';
-        bnet_impl_detail_FixedString_Append_14(error, string_3056, bnet_impl_StringUtil_CodePointLength_char(string_3056));
+        bnet_impl_detail_FixedString_Append_char_512_0_uint64(error, str_Content_notification_converter_text_not, bnet_impl_StringUtil_CodePointLength_char(str_Content_notification_converter_text_not));
         return;
     }
-    bnet_JsonSubString_CopyTo_bnet_impl_FixedString_20_1_1_bnet_impl_StdAllocator_char(&text, &item->text);
+    bnet_JsonSubString_CopyTo_20_1(&text, &item->text);
 
     BasicSubString url = {0, 0};
     bnet_ElementNode_GetString(parser, "url", &url);
-    bnet_JsonSubString_CopyTo_bnet_impl_FixedString_256_1_1_bnet_impl_StdAllocator_char(&url, &item->url);
+    bnet_JsonSubString_CopyTo_256_1(&url, &item->url);
 
     BasicSubString published = {0, 0};
     if (bnet_ElementNode_GetString(parser, "published", &published) != 0)
     {
         error->messageLength = 0;
         error->message[0] = '\0';
-        bnet_impl_detail_FixedString_Append_14(error, string_3057, bnet_impl_StringUtil_CodePointLength_char(string_3057));
+        bnet_impl_detail_FixedString_Append_char_512_0_uint64(error, str_Content_notification_converter_published, bnet_impl_StringUtil_CodePointLength_char(str_Content_notification_converter_published));
         return;
     }
-    bnet_JsonSubString_CopyTo_bnet_impl_FixedString_33_1_1_bnet_impl_StdAllocator_char(&published, &item->published);
+    bnet_JsonSubString_CopyTo_33_1(&published, &item->published);
 
     BasicSubString contentId = {0, 0};
     if (bnet_ElementNode_GetString(parser, "content_id", &contentId) != 0)
@@ -2458,17 +2458,17 @@ void bnet_UgcConverter_ConvertNotification(ElementNode* parser, UgcNotification*
         {
             error->messageLength = 0;
             error->message[0] = '\0';
-            bnet_impl_detail_FixedString_Append_14(error, string_3058, bnet_impl_StringUtil_CodePointLength_char(string_3058));
+            bnet_impl_detail_FixedString_Append_char_512_0_uint64(error, str_Content_notification_converter_content_i, bnet_impl_StringUtil_CodePointLength_char(str_Content_notification_converter_content_i));
             return;
         }
 
         FixedString<128> formattedId;
-        bnet_impl_detail_FixedString_format_5(&formattedId, "\"%d\"", numericId);
+        bnet_impl_detail_FixedString_format_128_1(&formattedId, "\"%d\"", numericId);
         contentId.data = formattedId.Data();
         contentId.length = formattedId.length;
     }
 
-    bnet_JsonSubString_CopyTo_bnet_impl_FixedString_10_1_1_bnet_impl_StdAllocator_char(&contentId, &item->contentId);
+    bnet_JsonSubString_CopyTo_10_1(&contentId, &item->contentId);
     *status = 0;
 }
 }   // namespace ns_bnet_UgcConverter_ConvertNotification
@@ -2478,7 +2478,7 @@ namespace ns_bnet_UgcConverter_ConvertReleaseNote {
 struct JsonObject;
 struct PlatformString;
 struct EscapedStringView {
-  PlatformString bnet_JsonSubString_str_3() const;
+  PlatformString bnet_JsonSubString_str() const;
   const char *data;
   size_t size;
   EscapedStringView() : data(0), size(0) {}
@@ -2496,12 +2496,12 @@ struct ResponseError {
 
 extern int bnet_ElementNode_GetString(const JsonObject *, const char *, EscapedStringView *);
 extern size_t bnet_impl_StringUtil_CodePointLength_char(const char *);
-extern void bnet_impl_detail_FixedString_Append_14(ResponseError *, const char *, size_t);
+extern void bnet_impl_detail_FixedString_Append_char_512_0_uint64(ResponseError *, const char *, size_t);
 extern int bnet_ElementNode_GetInteger(const JsonObject *, const char *, unsigned *);
 inline void ResponseError::assign(const char *message) {
   length = 0;
   text[0] = 0;
-  bnet_impl_detail_FixedString_Append_14(this, message, bnet_impl_StringUtil_CodePointLength_char(message));
+  bnet_impl_detail_FixedString_Append_char_512_0_uint64(this, message, bnet_impl_StringUtil_CodePointLength_char(message));
 }
 
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void *);
@@ -2524,16 +2524,16 @@ struct Note {
   unsigned platform;
   FixedString<40> published, updated;
 };
-extern void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_10_1_1_bnet_impl_StdAllocator_char(const EscapedStringView *, FixedString<16> *);
-extern void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_32_1_1_bnet_impl_StdAllocator_char(const EscapedStringView *, FixedString<32> *);
-extern void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_33_1_1_bnet_impl_StdAllocator_char(const EscapedStringView *, FixedString<40> *);
-extern void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_512_1_0_bnet_impl_StdAllocator_char(const EscapedStringView *, FixedString<512> *);
+extern void bnet_JsonSubString_CopyTo_10_1(const EscapedStringView *, FixedString<16> *);
+extern void bnet_JsonSubString_CopyTo_32_1(const EscapedStringView *, FixedString<32> *);
+extern void bnet_JsonSubString_CopyTo_33_1(const EscapedStringView *, FixedString<40> *);
+extern void bnet_JsonSubString_CopyTo_512_1_0(const EscapedStringView *, FixedString<512> *);
 extern int bnet_PlatformStringToEnum(const char *);
-extern void bnet_impl_detail_FixedString_format_11(FixedString<16> *, const char *, ...);
-extern void bnet_impl_detail_FixedString_format_3(FixedString<32> *, const char *, ...);
-extern const char string_15[], string_3067[], string_3068[],
-    string_3069[], string_3070[], string_3071[], string_3072[],
-    string_3073[];
+extern void bnet_impl_detail_FixedString_format_10_1(FixedString<16> *, const char *, ...);
+extern void bnet_impl_detail_FixedString_format_32_1(FixedString<32> *, const char *, ...);
+extern const char str_d[], str_Content_release_note_converter_note_id_i[], str_Content_release_note_converter_note_id_n[],
+    str_Content_release_note_converter_version_n[], str_Content_release_note_converter_updated_n[], str_Content_release_note_converter_published[], str_Content_release_note_converter_descripti[],
+    str_Content_release_note_converter_platform[];
 void bnet_UgcConverter_ConvertReleaseNote(const JsonObject *object, Note *note,
                    unsigned __int64 *result, ResponseError *error) {
   *result = 0x2000000000005ULL;
@@ -2544,49 +2544,49 @@ void bnet_UgcConverter_ConvertReleaseNote(const JsonObject *object, Note *note,
       if (status == 32) {
         unsigned value;
         if (bnet_ElementNode_GetInteger(object, "note_id", &value))
-          return error->assign(string_3067);
-        bnet_impl_detail_FixedString_format_11(&note->id, string_15, value);
+          return error->assign(str_Content_release_note_converter_note_id_i);
+        bnet_impl_detail_FixedString_format_10_1(&note->id, str_d, value);
       } else
-        return error->assign(string_3068);
+        return error->assign(str_Content_release_note_converter_note_id_n);
     } else
-      bnet_JsonSubString_CopyTo_bnet_impl_FixedString_10_1_1_bnet_impl_StdAllocator_char(&id, &note->id);
+      bnet_JsonSubString_CopyTo_10_1(&id, &note->id);
   }
   {
     unsigned version = -1;
     if (bnet_ElementNode_GetInteger(object, "version", &version))
-      return error->assign(string_3069);
+      return error->assign(str_Content_release_note_converter_version_n);
     note->version = version;
   }
   {
     EscapedStringView name;
     if (!bnet_ElementNode_GetString(object, "version_name", &name))
-      bnet_JsonSubString_CopyTo_bnet_impl_FixedString_32_1_1_bnet_impl_StdAllocator_char(&name, &note->versionName);
+      bnet_JsonSubString_CopyTo_32_1(&name, &note->versionName);
     else
-      bnet_impl_detail_FixedString_format_3(&note->versionName, string_15, note->version);
+      bnet_impl_detail_FixedString_format_32_1(&note->versionName, str_d, note->version);
   }
   {
     EscapedStringView updated;
     if (bnet_ElementNode_GetString(object, "updated", &updated))
-      return error->assign(string_3070);
-    bnet_JsonSubString_CopyTo_bnet_impl_FixedString_33_1_1_bnet_impl_StdAllocator_char(&updated, &note->updated);
+      return error->assign(str_Content_release_note_converter_updated_n);
+    bnet_JsonSubString_CopyTo_33_1(&updated, &note->updated);
   }
   {
     EscapedStringView published;
     if (bnet_ElementNode_GetString(object, "published", &published))
-      return error->assign(string_3071);
-    bnet_JsonSubString_CopyTo_bnet_impl_FixedString_33_1_1_bnet_impl_StdAllocator_char(&published, &note->published);
+      return error->assign(str_Content_release_note_converter_published);
+    bnet_JsonSubString_CopyTo_33_1(&published, &note->published);
   }
   {
     EscapedStringView description;
     if (bnet_ElementNode_GetString(object, "description", &description))
-      return error->assign(string_3072);
-    bnet_JsonSubString_CopyTo_bnet_impl_FixedString_512_1_0_bnet_impl_StdAllocator_char(&description, &note->description);
+      return error->assign(str_Content_release_note_converter_descripti);
+    bnet_JsonSubString_CopyTo_512_1_0(&description, &note->description);
   }
   {
     EscapedStringView platform;
     if (bnet_ElementNode_GetString(object, "platform", &platform))
-      return error->assign(string_3073);
-    note->platform = bnet_PlatformStringToEnum(platform.bnet_JsonSubString_str_3().c_str());
+      return error->assign(str_Content_release_note_converter_platform);
+    note->platform = bnet_PlatformStringToEnum(platform.bnet_JsonSubString_str().c_str());
   }
   *result = 0;
 }
@@ -2640,12 +2640,12 @@ public:
     __forceinline void reserve(size_t auiCount)
     {
         if (auiCount > capacity()) {
-            std_vector_reserve_38(auiCount);
+            std_vector_reserve_UgcReleaseNote(auiCount);
         }
     }
 
     // Moves to the heap (when needed) and reserves the count.
-    void std_vector_reserve_38(size_t auiCount);
+    void std_vector_reserve_UgcReleaseNote(size_t auiCount);
     // Appends a copy (FixedVector::push_back).
     void push_back(const T& arValue);
     // The last element (LastSlotAddress).
@@ -2775,13 +2775,13 @@ template <size_t Capacity>
 class TextBuffer {
 public:
     // Appends text (FixedString::Append).
-    void bnet_impl_detail_FixedString_Append_14(const char* apText, size_t auiLength);
+    void bnet_impl_detail_FixedString_Append_char_512_0_uint64(const char* apText, size_t auiLength);
 
     TextBuffer& operator=(const char* apText)
     {
         m_uiSize = 0;
         m_acBuffer[0] = 0;
-        bnet_impl_detail_FixedString_Append_14(apText, bnet_impl_StringUtil_CodePointLength_char(apText));
+        bnet_impl_detail_FixedString_Append_char_512_0_uint64(apText, bnet_impl_StringUtil_CodePointLength_char(apText));
         return *this;
     }
 

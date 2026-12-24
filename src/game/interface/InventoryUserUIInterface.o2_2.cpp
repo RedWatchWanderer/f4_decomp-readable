@@ -130,7 +130,7 @@ public:
     }
 };
 
-void BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_ctor_BSTArray_u_short_BSTSmallArrayHeapAllocator_8(StackIndexArray* dest, const StackIndexArray* source);
+void BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_ctor_HUDQuickContainerDataModel(StackIndexArray* dest, const StackIndexArray* source);
 
 // src: reasoned name for the stack pointer and indices of a grouped UI entry
 struct StackGroup {
@@ -169,7 +169,7 @@ public:
             StackGroup* slot = static_cast<StackGroup*>(QBuffer()) + index;
             if (slot) {
                 slot->stack = entry.stack;
-                BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_ctor_BSTArray_u_short_BSTSmallArrayHeapAllocator_8(&slot->indices, &entry.indices);
+                BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_ctor_HUDQuickContainerDataModel(&slot->indices, &entry.indices);
             }
         }
         return index;

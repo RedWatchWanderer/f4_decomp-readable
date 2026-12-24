@@ -9,7 +9,7 @@
 // @f4 0x1407d69d0
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_BGSWaterCollisionManager_PlaySplashEffects_hknpBodyId_hknpBSWorld_float {
+namespace ns_BGSWaterCollisionManager_PlaySplashEffects_hknpBodyId {
 // src: PC_PDB_2019 0x1407d69d0
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_BGSWaterCollisionManager
 #define HKMASKALIGN_SPECIAL_MEMBERS
@@ -193,6 +193,6 @@ namespace BGSWaterCollisionManager
         fSplashTimer = fSplashSoundTimer_uValue_str;
     }
 }
-}   // namespace ns_BGSWaterCollisionManager_PlaySplashEffects_hknpBodyId_hknpBSWorld_float
+}   // namespace ns_BGSWaterCollisionManager_PlaySplashEffects_hknpBodyId
 #pragma pop_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma pop_macro("HK_MASKTOCMP_F")

@@ -99,9 +99,9 @@ public:
   static BGSVoiceType *QDefaultVoiceType(SEX aeSex);
 };
 extern float fDefaultAngleTolerance_uValue_str, fDefaultHealth_uValue_str, fDefaultActionPoints_uValue_str, fDefaultMass_uValue_str;
-extern const char string_2[];
+extern const char str_empty[];
 inline const BSFixedString &BSShaderDataEmptyPath() {
-  static BSFixedString empty(string_2);
+  static BSFixedString empty(str_empty);
   return empty;
 }
 struct ActorValueArray
@@ -120,7 +120,7 @@ struct TESDataHandler {
   ActorValueArray pFormArrayA[159];
   const ActorValueArray &actorValues() const { return pFormArrayA[98]; }
 };
-extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 class RaceFormComponents : public TESForm {
   char fullName[16], description[24], spellList[16], skinForm[16];
@@ -211,7 +211,7 @@ void TESRace::InitializeData() {
   pFaceRelatedData[1] = 0;
   pBodyMorphData[0] = 0;
   pBodyMorphData[1] = 0;
-  for (ActorValueInfo *value : BSTSingletonSDMBase_pinstanceS_17->actorValues()) {
+  for (ActorValueInfo *value : BSTSingletonSDMBase_pinstanceS_TESDataHandler->actorValues()) {
     if (value && value->eAVType == 1 && !value->IsFlagSet(1))
       BGSPropertySheet::SetPropertyValue(*value, 0);
   }

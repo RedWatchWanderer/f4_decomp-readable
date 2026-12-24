@@ -1,6 +1,6 @@
 #include "f4_common.h"
 
-// bnet_CallbackBind_scalar_deleting_dtor_26: scalar deleting destructor of
+// bnet_CallbackBind_scalar_deleting_dtor_VCCS: scalar deleting destructor of
 // bnet::Callback<bnet::UniquePtr<bnet::CCS::Wallet::PurchaseResult>, bnet::HttpResponseInfo>
 // // src: reasoned
 

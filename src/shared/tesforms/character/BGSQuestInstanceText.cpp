@@ -16,27 +16,27 @@
 #include "NiPointer.h"
 
 // @f4 0x1405746c0
-namespace ns_lambda_3917b636_operator_call_BGSQuestInstanceText {
+namespace ns_BGSQuestInstanceText_lambda_3917b636_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_3917b636_operator_call_BGSQuestInstanceText(uint32_t* key, uint64_t* value) {
+bool BGSQuestInstanceText_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(&BSTSingletonSDMBase_pinstanceS_4->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_BGSQuestInstanceText
+}   // namespace ns_BGSQuestInstanceText_lambda_3917b636_operator_call
 
 // @f4 0x140574710
-namespace ns_lambda_4b841932_operator_call_BGSQuestInstanceText {
+namespace ns_BGSQuestInstanceText_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -56,24 +56,24 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS_4;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool lambda_4b841932_operator_call_BGSQuestInstanceText(void* unused, Record** recordSlot) {
+bool BGSQuestInstanceText_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_4;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_BGSQuestInstanceText
+}   // namespace ns_BGSQuestInstanceText_lambda_4b841932_operator_call
 
 // @f4 0x140574760
-namespace ns_BGSQuestInstanceText_ctor_void {
+namespace ns_BGSQuestInstanceText_ctor {
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(void* array);
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
@@ -103,10 +103,10 @@ public:
 BGSQuestInstanceText::BGSQuestInstanceText() : instanceID(0), flags(0), state(0)
 {
 }
-}   // namespace ns_BGSQuestInstanceText_ctor_void
+}   // namespace ns_BGSQuestInstanceText_ctor
 
 // @f4 0x1405747c0
-namespace ns_BGSQuestInstanceText_ctor_u_int {
+namespace ns_BGSQuestInstanceText_ctor_uint {
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(void* array);
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
@@ -136,7 +136,7 @@ public:
 BGSQuestInstanceText::BGSQuestInstanceText(uint32_t instanceID) : instanceID(instanceID), flags(0), state(0)
 {
 }
-}   // namespace ns_BGSQuestInstanceText_ctor_u_int
+}   // namespace ns_BGSQuestInstanceText_ctor_uint
 
 // @f4 0x140574880
 namespace ns_BGSQuestInstanceText_SaveGame {
@@ -303,13 +303,13 @@ void BGSQuestInstanceText::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
 
 // @f4 0x140574a50
 namespace ns_BGSQuestInstanceText_LoadGame {
-extern __declspec(thread) uint32_t etMemContextS_2;  // memory context of this thread
+extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
 // src: reasoned name (sets the thread's memory context form type, restored by hand)
 struct FormTypeScope
 {
-    FormTypeScope(uint32_t type) : m_saved(etMemContextS_2) { etMemContextS_2 = type; }
-    void Restore() { etMemContextS_2 = m_saved; }
+    FormTypeScope(uint32_t type) : m_saved(etMemContextS) { etMemContextS = type; }
+    void Restore() { etMemContextS = m_saved; }
     uint32_t m_saved;
 };
 
@@ -419,7 +419,7 @@ void BGSQuestInstanceText::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 namespace ns_BGSQuestInstanceText_AddGlobal {
 // Adds an object and its value at +0x30 to the array at +0x20, with the thread's
 // memory context (TLS +0x9c0) set to 0x6c while it runs.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct ValueSource_BGSQuestInstanceText_AddGlobal
 {
@@ -452,8 +452,8 @@ struct ValueArray_BGSQuestInstanceText_AddGlobal : BSTArrayHeapAllocator, BSTArr
 
 struct ContextSave_BGSQuestInstanceText_AddGlobal
 {
-	explicit ContextSave_BGSQuestInstanceText_AddGlobal(uint32_t a_context) : old(etMemContextS_2) { etMemContextS_2 = a_context; }
-	void Restore() { etMemContextS_2 = old; }
+	explicit ContextSave_BGSQuestInstanceText_AddGlobal(uint32_t a_context) : old(etMemContextS) { etMemContextS = a_context; }
+	void Restore() { etMemContextS = old; }
 	uint32_t old;
 };
 
@@ -661,18 +661,18 @@ void BGSQuestInstanceText_GetJournalText(const RecordHeader* record, SaveBuffer*
 
 // @f4 0x140575430
 namespace ns_BGSQuestInstanceText_ParseString {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 
 void MemoryManager_UpdateInitState(void* manager, uint32_t* state) throw();
-void* TESQuest_GetInstanceData_TESQuest_2(void* object, uint32_t arg) throw();
+void* TESQuest_GetInstanceData_2(void* object, uint32_t arg) throw();
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -708,13 +708,13 @@ void Owner::BGSQuestInstanceText_ParseString(void* source, uint32_t arg) throw()
     ScopedMemoryContext scope(0x6c);
     Request request(source);
     if (source)
-        request.resolved = TESQuest_GetInstanceData_TESQuest_2(source, arg);
+        request.resolved = TESQuest_GetInstanceData_2(source, arg);
     ReplaceTagsWithText_InstanceDataParserFunc(&request);
 }
 }   // namespace ns_BGSQuestInstanceText_ParseString
 
 // @f4 0x1405754f0
-namespace ns_lambda_41165f27_operator_call {
+namespace ns_BGSQuestInstanceText_lambda_41165f27_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -727,17 +727,17 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int lambda_41165f27_operator_call(void* self, Closable21e* target)
+int BGSQuestInstanceText_lambda_41165f27_operator_call(void* self, Closable21e* target)
 {
     if (target != NULL) {
         target->close();
     }
     return 1;
 }
-}   // namespace ns_lambda_41165f27_operator_call
+}   // namespace ns_BGSQuestInstanceText_lambda_41165f27_operator_call
 
 // @f4 0x140575520
-namespace ns_lambda_41165f27_helper_func_cdecl {
+namespace ns_BGSQuestInstanceText_lambda_41165f27_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -750,79 +750,79 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int lambda_41165f27_helper_func_cdecl(Closable221* self)
+int BGSQuestInstanceText_lambda_41165f27_helper_func_cdecl(Closable221* self)
 {
     if (self != NULL) {
         self->close();
     }
     return 1;
 }
-}   // namespace ns_lambda_41165f27_helper_func_cdecl
+}   // namespace ns_BGSQuestInstanceText_lambda_41165f27_helper_func_cdecl
 
 // @f4 0x140575560
-namespace ns_lambda_dc89395f_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSQuestInstanceText_lambda_dc89395f_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_dc89395f_operator_call(const uint32_t& key, void* const& item)
+bool BGSQuestInstanceText_lambda_dc89395f_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_dc89395f_operator_call
+}   // namespace ns_BGSQuestInstanceText_lambda_dc89395f_operator_call
 
 // @f4 0x1405755e0
-namespace ns_lambda_e2162cf5_operator_call {
+namespace ns_BGSQuestInstanceText_lambda_e2162cf5_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_e2162cf5_operator_call(uint32_t* key, uint64_t* value) {
+bool BGSQuestInstanceText_lambda_e2162cf5_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_e2162cf5_operator_call
+}   // namespace ns_BGSQuestInstanceText_lambda_e2162cf5_operator_call
 
 // @f4 0x140575670
-namespace ns_lambda_7b9d454d_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSQuestInstanceText_lambda_7b9d454d_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_7b9d454d_operator_call(void*, void* entry)
+bool BGSQuestInstanceText_lambda_7b9d454d_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_7b9d454d_operator_call
+}   // namespace ns_BGSQuestInstanceText_lambda_7b9d454d_operator_call
 
 // @f4 0x140575690
-namespace ns_lambda_7b9d454d_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSQuestInstanceText_lambda_7b9d454d_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_7b9d454d_helper_func_cdecl(void* const& item)
+bool BGSQuestInstanceText_lambda_7b9d454d_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_7b9d454d_helper_func_cdecl
+}   // namespace ns_BGSQuestInstanceText_lambda_7b9d454d_helper_func_cdecl
 
 // @f4 0x140575700
-namespace ns_lambda_72cb55ef_operator_call {
+namespace ns_BGSQuestInstanceText_lambda_72cb55ef_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -842,24 +842,24 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool lambda_72cb55ef_operator_call(void* unused, Record** recordSlot) {
+bool BGSQuestInstanceText_lambda_72cb55ef_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_72cb55ef_operator_call
+}   // namespace ns_BGSQuestInstanceText_lambda_72cb55ef_operator_call
 
 // @f4 0x140575750
-namespace ns_lambda_72cb55ef_helper_func_cdecl {
+namespace ns_BGSQuestInstanceText_lambda_72cb55ef_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -867,26 +867,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_72cb55ef_helper_func_cdecl(ManagedObject* const& object)
+bool BGSQuestInstanceText_lambda_72cb55ef_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_72cb55ef_helper_func_cdecl
+}   // namespace ns_BGSQuestInstanceText_lambda_72cb55ef_helper_func_cdecl
 
 // @f4 0x140575810
-namespace ns_BSTArray_ForEach_BGSQuestInstanceText {
+namespace ns_BSTArray_ForEach_BGSBaseAlias_QuestInstanceDataCollectFunc {
 struct Item;
 struct Context;
 
@@ -902,7 +902,7 @@ struct ItemArray {
 };
 
 // Calls a function on each element until one returns something other than 1.
-uint32_t BSTArray_ForEach_BGSQuestInstanceText(ItemArray* items, Context* context)
+uint32_t BSTArray_ForEach_BGSBaseAlias_QuestInstanceDataCollectFunc(ItemArray* items, Context* context)
 {
     Item** it = items->begin();
     Item** end = items->end();
@@ -915,10 +915,10 @@ uint32_t BSTArray_ForEach_BGSQuestInstanceText(ItemArray* items, Context* contex
     }
     return result;
 }
-}   // namespace ns_BSTArray_ForEach_BGSQuestInstanceText
+}   // namespace ns_BSTArray_ForEach_BGSBaseAlias_QuestInstanceDataCollectFunc
 
 // @f4 0x140575880
-namespace ns_BSTArray_ForEach_BGSQuestInstanceText_2 {
+namespace ns_BSTArray_ForEach_TESGlobal {
 struct Item;
 struct Context;
 
@@ -934,7 +934,7 @@ struct ItemArray {
 };
 
 // Calls a function on each element until one returns something other than 1.
-uint32_t BSTArray_ForEach_BGSQuestInstanceText_2(ItemArray* items, Context* context)
+uint32_t BSTArray_ForEach_TESGlobal(ItemArray* items, Context* context)
 {
     Item** it = items->begin();
     Item** end = items->end();
@@ -947,10 +947,10 @@ uint32_t BSTArray_ForEach_BGSQuestInstanceText_2(ItemArray* items, Context* cont
     }
     return result;
 }
-}   // namespace ns_BSTArray_ForEach_BGSQuestInstanceText_2
+}   // namespace ns_BSTArray_ForEach_TESGlobal
 
 // @f4 0x1405758f0
-namespace ns_BSTArray_ForEach_QuestInstanceTextFindFunc {
+namespace ns_BSTArray_ForEach_StringData {
 struct Pair
 {
     uint32_t key;               // 0x00
@@ -990,7 +990,7 @@ inline int Request::Visit(const Pair* pair)
     return status;
 }
 
-int BSTArray_ForEach_QuestInstanceTextFindFunc(PairList* list, Request* request)
+int BSTArray_ForEach_StringData(PairList* list, Request* request)
 {
     Pair* it = list->begin();
     int result = 1;
@@ -1003,7 +1003,7 @@ int BSTArray_ForEach_QuestInstanceTextFindFunc(PairList* list, Request* request)
     }
     return result;
 }
-}   // namespace ns_BSTArray_ForEach_QuestInstanceTextFindFunc
+}   // namespace ns_BSTArray_ForEach_StringData
 
 // @f4 0x140575ae0
 namespace ns_BGSLoadGameBuffer_LoadFormID_TESGlobal_BGSQuestInstanceText {
@@ -1211,7 +1211,7 @@ Obj* BSTArray_BGSQuestInstanceText_StringData_BSTArrayHeapAllocator_ctor(Obj* se
 
 // @f4 0x140575f30
 namespace ns_InstanceDataParserFunc_ctor {
-uint64_t TESQuest_GetInstanceData_TESQuest_2(uint64_t, uint64_t);
+uint64_t TESQuest_GetInstanceData_2(uint64_t, uint64_t);
 
 int64_t * InstanceDataParserFunc_ctor(int64_t *argument1,int64_t argument2,uint32_t argument3)
 
@@ -1229,7 +1229,7 @@ int64_t * InstanceDataParserFunc_ctor(int64_t *argument1,int64_t argument2,uint3
 
   if (*argument1 != 0) {
 
-    value1 = TESQuest_GetInstanceData_TESQuest_2((uint64_t)(*argument1),(uint64_t)(argument3));
+    value1 = TESQuest_GetInstanceData_2((uint64_t)(*argument1),(uint64_t)(argument3));
 
     argument1[1] = value1;
 
@@ -1426,7 +1426,7 @@ uint32_t BSTArray_BGSQuestInstanceText_StringData_BSTArrayHeapAllocator_Add(Poin
 }   // namespace ns_BSTArray_BGSQuestInstanceText_StringData_BSTArrayHeapAllocator_Add
 
 // @f4 0x140576630
-namespace ns_BSTArray_AddUninitialized_BGSQuestInstanceText {
+namespace ns_BSTArray_AddUninitialized_GlobalValueData {
 struct BGSQuestInstanceText_GlobalValueData;  // BGSQuestInstanceText::GlobalValueData
 
 // BSTArray<BGSQuestInstanceText::GlobalValueData, BSTArrayHeapAllocator>
@@ -1441,10 +1441,10 @@ uint32_t BGSQuestInstanceText_GlobalValueDataArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BGSQuestInstanceText::GlobalValueData) */);
 }
-}   // namespace ns_BSTArray_AddUninitialized_BGSQuestInstanceText
+}   // namespace ns_BSTArray_AddUninitialized_GlobalValueData
 
 // @f4 0x140576670
-namespace ns_BSTArray_AddUninitialized_BGSQuestInstanceText_2 {
+namespace ns_BSTArray_AddUninitialized_StringData {
 struct BGSQuestInstanceText_StringData;  // BGSQuestInstanceText::StringData
 
 // BSTArray<BGSQuestInstanceText::StringData, BSTArrayHeapAllocator>
@@ -1459,7 +1459,7 @@ uint32_t BGSQuestInstanceText_StringDataArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(BGSQuestInstanceText::StringData) */);
 }
-}   // namespace ns_BSTArray_AddUninitialized_BGSQuestInstanceText_2
+}   // namespace ns_BSTArray_AddUninitialized_StringData
 
 // @f4 0x1405766b0
 namespace ns_BSTArray_Clear_BGSQuestInstanceText {
@@ -1763,44 +1763,44 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSQuestInstanceText
 
 // @f4 0x1429d4240
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSQuestInstanceText {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSQuestInstanceText;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSQuestInstanceText {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSQuestInstanceText;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSQuestInstanceText(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSQuestInstanceText);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSQuestInstanceText(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSQuestInstanceText);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSQuestInstanceText
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSQuestInstanceText
 
 // @f4 0x1429d4250
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSQuestInstanceText_2 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSQuestInstanceText_2;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSQuestInstanceText {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSQuestInstanceText;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSQuestInstanceText_2(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSQuestInstanceText_2);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSQuestInstanceText(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSQuestInstanceText);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSQuestInstanceText_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSQuestInstanceText
 
 // @f4 0x1429d4260
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSQuestInstanceText_3 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSQuestInstanceText_3;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSQuestInstanceText {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSQuestInstanceText;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSQuestInstanceText_3(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSQuestInstanceText_3);
+void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSQuestInstanceText(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSQuestInstanceText);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSQuestInstanceText_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSQuestInstanceText
 
 // @f4 0x1429d4270
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSQuestInstanceText_4 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSQuestInstanceText_4;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSQuestInstanceText {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSQuestInstanceText;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSQuestInstanceText_4(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSQuestInstanceText_4);
+void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSQuestInstanceText(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSQuestInstanceText);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSQuestInstanceText_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSQuestInstanceText
 
 // @f4 0x1429d4280
 namespace ns_init_AliasTag {
@@ -1822,14 +1822,14 @@ void init_AliasTag()
 namespace ns_init_CurrentNameSubTag {
 class BSFixedString;
 
-extern BSFixedString CurrentNameSubTag_2;
+extern BSFixedString CurrentNameSubTag;
 extern void BSFixedString_ctor_char(BSFixedString* value, const char* text);
 extern void atexit_CurrentNameSubTag();
 extern int atexit_atonexit(void (*cleanup)());
 
 void init_CurrentNameSubTag()
 {
-    BSFixedString_ctor_char(&CurrentNameSubTag_2, "CurrentName");
+    BSFixedString_ctor_char(&CurrentNameSubTag, "CurrentName");
     atexit_atonexit(atexit_CurrentNameSubTag);
 }
 }   // namespace ns_init_CurrentNameSubTag
@@ -1860,11 +1860,11 @@ void init_DEG_1_BGSQuestInstanceText()
 // @f4 0x1429d4320
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSQuestInstanceText {
 extern unsigned char EmptyIdentifierSC_BGSQuestInstanceText[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_BGSQuestInstanceText()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BGSQuestInstanceText, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSQuestInstanceText, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSQuestInstanceText
 
@@ -1886,7 +1886,7 @@ void init_GlobalTag()
 
 // @f4 0x1429d4360
 namespace ns_init_PlayerLabel {
-extern const char* PlayerLabel_2;
+extern const char* PlayerLabel;
 
 void BSFixedString_ctor_char(const char** storage, const char* text);
 void atexit_PlayerLabel();
@@ -1894,7 +1894,7 @@ int atexit_atonexit(void (*cleanup)());
 
 int init_PlayerLabel()
 {
-    BSFixedString_ctor_char(&PlayerLabel_2, "Player");
+    BSFixedString_ctor_char(&PlayerLabel, "Player");
     return atexit_atonexit(atexit_PlayerLabel);
 }
 }   // namespace ns_init_PlayerLabel
@@ -2003,12 +2003,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -2020,40 +2020,40 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSQuestInstanceText
 
 // @f4 0x142b6d810
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSQuestInstanceText {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSQuestInstanceText {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSQuestInstanceText()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSQuestInstanceText()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSQuestInstanceText
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSQuestInstanceText
 
 // @f4 0x142b6d820
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSQuestInstanceText_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSQuestInstanceText {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSQuestInstanceText_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSQuestInstanceText()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSQuestInstanceText_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSQuestInstanceText
 
 // @f4 0x142b6d830
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSQuestInstanceText_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSQuestInstanceText {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSQuestInstanceText_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSQuestInstanceText()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSQuestInstanceText_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSQuestInstanceText
 
 // @f4 0x142b6d840
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSQuestInstanceText_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSQuestInstanceText {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSQuestInstanceText_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSQuestInstanceText()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSQuestInstanceText_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSQuestInstanceText
 
 // @f4 0x142b6d850
 namespace ns_atexit_AliasTag {
@@ -2069,10 +2069,10 @@ void atexit_AliasTag() { BSFixedString_dtor(&AliasTag); }
 namespace ns_atexit_CurrentNameSubTag {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char CurrentNameSubTag_2;
+extern char CurrentNameSubTag;
 void BSFixedString_dtor(void *object);
 
-void atexit_CurrentNameSubTag() { BSFixedString_dtor(&CurrentNameSubTag_2); }
+void atexit_CurrentNameSubTag() { BSFixedString_dtor(&CurrentNameSubTag); }
 }   // namespace ns_atexit_CurrentNameSubTag
 
 // @f4 0x142b6d870
@@ -2089,10 +2089,10 @@ void atexit_GlobalTag() { BSFixedString_dtor(&GlobalTag); }
 namespace ns_atexit_PlayerLabel {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char PlayerLabel_2;
+extern char PlayerLabel;
 void BSFixedString_dtor(void *object);
 
-void atexit_PlayerLabel() { BSFixedString_dtor(&PlayerLabel_2); }
+void atexit_PlayerLabel() { BSFixedString_dtor(&PlayerLabel); }
 }   // namespace ns_atexit_PlayerLabel
 
 // @f4 0x142b6d890

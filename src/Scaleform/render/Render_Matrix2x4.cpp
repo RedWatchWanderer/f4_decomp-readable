@@ -15,14 +15,14 @@ __m128 Scaleform_SIMD_SSE_InstructionSet_Constant_0_0_0_4294967295()
 }   // namespace ns_Scaleform_SIMD_SSE_InstructionSet_Constant_0_0_0_4294967295
 
 // @f4 0x1421ad610
-namespace ns_Scaleform_SIMD_SSE_InstructionSet_Constant_Render_Matrix2x4 {
-extern __declspec(align(16)) __m128 Scaleform_SIMD_SSE_InstructionSet_Constant_v;
+namespace ns_Scaleform_SIMD_SSE_InstructionSet_Constant_4294967295_0 {
+extern __declspec(align(16)) __m128 Scaleform_SIMD_SSE_InstructionSet_Constant_v_4294967295_0;
 
-__m128 Scaleform_SIMD_SSE_InstructionSet_Constant_Render_Matrix2x4()
+__m128 Scaleform_SIMD_SSE_InstructionSet_Constant_4294967295_0()
 {
-	return Scaleform_SIMD_SSE_InstructionSet_Constant_v;
+	return Scaleform_SIMD_SSE_InstructionSet_Constant_v_4294967295_0;
 }
-}   // namespace ns_Scaleform_SIMD_SSE_InstructionSet_Constant_Render_Matrix2x4
+}   // namespace ns_Scaleform_SIMD_SSE_InstructionSet_Constant_4294967295_0
 
 // @f4 0x1421ad620
 namespace ns_Scaleform_SIMD_SSE_InstructionSet_Shuffle_1_1_1_1 {
@@ -151,7 +151,7 @@ __m128 Scaleform::SIMD::SSE::InstructionSet::And(const __m128& r0, const __m128&
 namespace ns_Scaleform_Render_Matrix2x4_float_Append {
 // Lane masks: keeps only the translation lane / clears the unused third lane.
 extern const __m128 Scaleform_SIMD_SSE_InstructionSet_Constant_0_0_0_4294967295_v;
-extern const __m128 Scaleform_SIMD_SSE_InstructionSet_Constant_v;
+extern const __m128 Scaleform_SIMD_SSE_InstructionSet_Constant_v_4294967295_0;
 
 namespace Scaleform
 {
@@ -173,7 +173,7 @@ template<>
 Matrix2x4<float>& Matrix2x4<float>::Append(const Matrix2x4<float>& m)
 {
     const __m128 transMask = Scaleform_SIMD_SSE_InstructionSet_Constant_0_0_0_4294967295_v;
-    const __m128 rowMask = Scaleform_SIMD_SSE_InstructionSet_Constant_v;
+    const __m128 rowMask = Scaleform_SIMD_SSE_InstructionSet_Constant_v_4294967295_0;
     __m128 m0 = _mm_load_ps(m.M[0]);
     __m128 m1 = _mm_load_ps(m.M[1]);
     __m128 r0 = _mm_load_ps(M[0]);
@@ -196,7 +196,7 @@ Matrix2x4<float>& Matrix2x4<float>::Append(const Matrix2x4<float>& m)
 }   // namespace ns_Scaleform_Render_Matrix2x4_float_Append
 
 // @f4 0x1421ad710
-namespace ns_Scaleform_Render_Matrix2x4_float_EncloseTransform_Scaleform_Render_Rect_float_Scaleform_Render_Rect_float {
+namespace ns_Scaleform_Render_Matrix2x4_float_EncloseTransform {
 namespace Scaleform { namespace Render
 {
     template<typename T>
@@ -251,7 +251,7 @@ namespace Scaleform { namespace Render
         _mm_store_ps(&pr->x1, _mm_add_ps(_mm_shuffle_ps(mn, mx, _MM_SHUFFLE(2, 0, 2, 0)), trans));
     }
 } }
-}   // namespace ns_Scaleform_Render_Matrix2x4_float_EncloseTransform_Scaleform_Render_Rect_float_Scaleform_Render_Rect_float
+}   // namespace ns_Scaleform_Render_Matrix2x4_float_EncloseTransform
 
 // @f4 0x1421ad780
 namespace ns_Scaleform_SIMD_SSE_InstructionSet_LoadAligned {
@@ -332,10 +332,10 @@ __m128 Scaleform::SIMD::SSE::InstructionSet::MultiplyAdd(__m128 r0, __m128 r1, _
 }   // namespace ns_Scaleform_SIMD_SSE_InstructionSet_MultiplyAdd
 
 // @f4 0x1421ad7d0
-namespace ns_Scaleform_Render_Matrix2x4_float_SetToAppend_Render_Matrix2x4 {
+namespace ns_Scaleform_Render_Matrix2x4_float_SetToAppend {
 // Lane masks: keeps only the translation lane / clears the unused third lane.
 extern const __m128 Scaleform_SIMD_SSE_InstructionSet_Constant_0_0_0_4294967295_v;
-extern const __m128 Scaleform_SIMD_SSE_InstructionSet_Constant_v;
+extern const __m128 Scaleform_SIMD_SSE_InstructionSet_Constant_v_4294967295_0;
 
 namespace Scaleform
 {
@@ -357,7 +357,7 @@ template<>
 void Matrix2x4<float>::SetToAppend(const Matrix2x4<float>& m0, const Matrix2x4<float>& m1, const Matrix2x4<float>& m2)
 {
     const __m128 transMask = Scaleform_SIMD_SSE_InstructionSet_Constant_0_0_0_4294967295_v;
-    const __m128 rowMask = Scaleform_SIMD_SSE_InstructionSet_Constant_v;
+    const __m128 rowMask = Scaleform_SIMD_SSE_InstructionSet_Constant_v_4294967295_0;
     __m128 a0 = _mm_load_ps(m0.M[0]);
     __m128 a1 = _mm_load_ps(m0.M[1]);
     __m128 b0 = _mm_load_ps(m1.M[0]);
@@ -378,13 +378,13 @@ void Matrix2x4<float>::SetToAppend(const Matrix2x4<float>& m0, const Matrix2x4<f
 
 }
 }
-}   // namespace ns_Scaleform_Render_Matrix2x4_float_SetToAppend_Render_Matrix2x4
+}   // namespace ns_Scaleform_Render_Matrix2x4_float_SetToAppend
 
 // @f4 0x1421ad8c0
-namespace ns_Scaleform_Render_Matrix2x4_float_SetToAppend_Render_Matrix2x4_2 {
+namespace ns_Scaleform_Render_Matrix2x4_float_SetToAppend_2 {
 // Lane masks: keeps only the translation lane / clears the unused third lane.
 extern const __m128 Scaleform_SIMD_SSE_InstructionSet_Constant_0_0_0_4294967295_v;
-extern const __m128 Scaleform_SIMD_SSE_InstructionSet_Constant_v;
+extern const __m128 Scaleform_SIMD_SSE_InstructionSet_Constant_v_4294967295_0;
 
 namespace Scaleform
 {
@@ -406,7 +406,7 @@ template<>
 void Matrix2x4<float>::SetToAppend(const Matrix2x4<float>& m0, const Matrix2x4<float>& m1)
 {
     const __m128 transMask = Scaleform_SIMD_SSE_InstructionSet_Constant_0_0_0_4294967295_v;
-    const __m128 rowMask = Scaleform_SIMD_SSE_InstructionSet_Constant_v;
+    const __m128 rowMask = Scaleform_SIMD_SSE_InstructionSet_Constant_v_4294967295_0;
     __m128 b0 = _mm_load_ps(m1.M[0]);
     __m128 b1 = _mm_load_ps(m1.M[1]);
     __m128 a0 = _mm_load_ps(m0.M[0]);
@@ -420,4 +420,4 @@ void Matrix2x4<float>::SetToAppend(const Matrix2x4<float>& m0, const Matrix2x4<f
 
 }
 }
-}   // namespace ns_Scaleform_Render_Matrix2x4_float_SetToAppend_Render_Matrix2x4_2
+}   // namespace ns_Scaleform_Render_Matrix2x4_float_SetToAppend_2

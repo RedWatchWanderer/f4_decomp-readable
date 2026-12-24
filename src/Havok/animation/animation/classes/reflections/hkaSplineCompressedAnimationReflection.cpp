@@ -27,14 +27,14 @@ namespace ns_finishLoadedObjecthkaSplineCompressedAnimation {
 extern void* hkaSplineCompressedAnimation_vftable[]; // ??_7hkaSplineCompressedAnimation@@6B@
 
 // src: RTTI (hkaSplineCompressedAnimation, finished in place after loading)
-struct hkaSplineCompressedAnimation_141ddf3c0
+struct LocalHkaSplineCompressedAnimation
 {
     void** vtable;
 };
 
-void hkaSplineCompressedAnimation_handleEndian(hkaSplineCompressedAnimation_141ddf3c0* animation, int32_t flag); // finishes the base
+void hkaSplineCompressedAnimation_handleEndian(LocalHkaSplineCompressedAnimation* animation, int32_t flag); // finishes the base
 
-void finishLoadedObjecthkaSplineCompressedAnimation(hkaSplineCompressedAnimation_141ddf3c0* animation, int32_t flag)
+void finishLoadedObjecthkaSplineCompressedAnimation(LocalHkaSplineCompressedAnimation* animation, int32_t flag)
 {
     if (animation)
     {

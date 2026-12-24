@@ -10,23 +10,23 @@
 #include <string.h>
 
 // @f4 0x14031f9d0
-namespace ns_lambda_3917b636_operator_call_TESLight {
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+namespace ns_TESLight_lambda_3917b636_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_3917b636_operator_call_TESLight(const uint32_t& key, void* const& item)
+bool TESLight_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_TESLight
+}   // namespace ns_TESLight_lambda_3917b636_operator_call
 
 // @f4 0x14031fa20
-namespace ns_lambda_4b841932_operator_call_TESLight {
+namespace ns_TESLight_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -34,23 +34,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_TESLight(void* context, ManagedObject* const& object)
+bool TESLight_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_TESLight
+}   // namespace ns_TESLight_lambda_4b841932_operator_call
 
 // @f4 0x14031fca0
 namespace ns_TESObjectLIGH_dtor {
@@ -65,35 +65,35 @@ struct Equip{void** vtable;unsigned long long unk08;};
 struct Property{void** vtable;unsigned long long unk08;void BGSPropertySheet_dtor();};
 struct OpenClose{void** vtable;};
 struct Keyword{void** vtable;unsigned long long unk08;unsigned long long unk10;unsigned long long unk18;void BGSKeywordForm_dtor();};
-extern void* TESObjectLIGH_vftable[];
-extern void* TESObjectLIGH_vftable_2[];
-extern void* TESObjectLIGH_vftable_3[];
-extern void* TESObjectLIGH_vftable_4[];
-extern void* TESObjectLIGH_vftable_5[];
-extern void* TESObjectLIGH_vftable_6[];
-extern void* TESObjectLIGH_vftable_7[];
-extern void* TESObjectLIGH_vftable_8[];
-extern void* TESObjectLIGH_vftable_9[];
-extern void* TESObjectLIGH_vftable_10[];
-extern void* TESObjectLIGH_vftable_11[];
-extern void* TESObjectLIGH_vftable_12[];
+extern void* TESObjectLIGH_vftable_TESBoundAnimObject[];
+extern void* TESObjectLIGH_vftable_BGSModelMaterialSwap[];
+extern void* TESObjectLIGH_vftable_TESIcon[];
+extern void* TESObjectLIGH_vftable_BGSMessageIcon[];
+extern void* TESObjectLIGH_vftable_TESWeightForm[];
+extern void* TESObjectLIGH_vftable_TESValueForm[];
+extern void* TESObjectLIGH_vftable_BGSDestructibleObjectForm[];
+extern void* TESObjectLIGH_vftable_BGSEquipType[];
+extern void* TESObjectLIGH_vftable_BGSPropertySheet[];
+extern void* TESObjectLIGH_vftable_BGSOpenCloseForm[];
+extern void* TESObjectLIGH_vftable_BaseFormComponent[];
+extern void* TESObjectLIGH_vftable_IKeywordFormBase[];
 extern void* BGSOpenCloseForm_vftable[];
 extern void* BaseFormComponent_vftable[];
 struct Object{Base p0;Model p68;Texture pa8;Message pb8;Weight pd0;Value pe0;Destructible pf0;Equip p100;Property p110;OpenClose p120;Keyword p128;unsigned long long unk148;unsigned long long unk150;unsigned long long unk158;unsigned long long unk160;unsigned long long unk168;unsigned long long unk170;unsigned long long unk178;unsigned long long unk180;unsigned long long unk188;Texture gobo;void TESObjectLIGH_dtor();};
 // src: PC_PDB_2019 0x14031fca0
 void Object::TESObjectLIGH_dtor(){
-p0.vtable=TESObjectLIGH_vftable;
-p68.vtable=TESObjectLIGH_vftable_2;
-pa8.vtable=TESObjectLIGH_vftable_3;
-pb8.vtable=TESObjectLIGH_vftable_4;
-pd0.vtable=TESObjectLIGH_vftable_5;
-pe0.vtable=TESObjectLIGH_vftable_6;
-pf0.vtable=TESObjectLIGH_vftable_7;
-p100.vtable=TESObjectLIGH_vftable_8;
-p110.vtable=TESObjectLIGH_vftable_9;
-p120.vtable=TESObjectLIGH_vftable_10;
-p128.vtable=TESObjectLIGH_vftable_11;
-*reinterpret_cast<void***>(&p128.unk08)=TESObjectLIGH_vftable_12;gobo.TESTexture_dtor();p128.BGSKeywordForm_dtor();p120.vtable=BGSOpenCloseForm_vftable;p110.BGSPropertySheet_dtor();p100.vtable=BaseFormComponent_vftable;pf0.BGSDestructibleObjectForm_dtor();pe0.TESValueForm_dtor();pd0.TESWeightForm_dtor();pb8.BGSMessageIcon_dtor();pa8.TESTexture_dtor();p68.BGSModelMaterialSwap_dtor();p0.TESBoundAnimObject_dtor();}
+p0.vtable=TESObjectLIGH_vftable_TESBoundAnimObject;
+p68.vtable=TESObjectLIGH_vftable_BGSModelMaterialSwap;
+pa8.vtable=TESObjectLIGH_vftable_TESIcon;
+pb8.vtable=TESObjectLIGH_vftable_BGSMessageIcon;
+pd0.vtable=TESObjectLIGH_vftable_TESWeightForm;
+pe0.vtable=TESObjectLIGH_vftable_TESValueForm;
+pf0.vtable=TESObjectLIGH_vftable_BGSDestructibleObjectForm;
+p100.vtable=TESObjectLIGH_vftable_BGSEquipType;
+p110.vtable=TESObjectLIGH_vftable_BGSPropertySheet;
+p120.vtable=TESObjectLIGH_vftable_BGSOpenCloseForm;
+p128.vtable=TESObjectLIGH_vftable_BaseFormComponent;
+*reinterpret_cast<void***>(&p128.unk08)=TESObjectLIGH_vftable_IKeywordFormBase;gobo.TESTexture_dtor();p128.BGSKeywordForm_dtor();p120.vtable=BGSOpenCloseForm_vftable;p110.BGSPropertySheet_dtor();p100.vtable=BaseFormComponent_vftable;pf0.BGSDestructibleObjectForm_dtor();pe0.TESValueForm_dtor();pd0.TESWeightForm_dtor();pb8.BGSMessageIcon_dtor();pa8.TESTexture_dtor();p68.BGSModelMaterialSwap_dtor();p0.TESBoundAnimObject_dtor();}
 }   // namespace ns_TESObjectLIGH_dtor
 
 // @f4 0x14031fe20
@@ -620,15 +620,15 @@ void TESObjectLIGH_FixGravity()
 }   // namespace ns_TESObjectLIGH_FixGravity
 
 // @f4 0x1403216a0
-namespace ns_TESObjectLIGH_Update_REFR_LIGHT_TESObjectREFR_float {
-void TESObjectLIGH_Update_NiPointer_NiLight_TESObjectREFR_float();
+namespace ns_TESObjectLIGH_Update_REFR_LIGHT {
+void TESObjectLIGH_Update_NiPointer();
 
-void TESObjectLIGH_Update_REFR_LIGHT_TESObjectREFR_float(void)
+void TESObjectLIGH_Update_REFR_LIGHT(void)
 {
-    TESObjectLIGH_Update_NiPointer_NiLight_TESObjectREFR_float();
+    TESObjectLIGH_Update_NiPointer();
     return;
 }
-}   // namespace ns_TESObjectLIGH_Update_REFR_LIGHT_TESObjectREFR_float
+}   // namespace ns_TESObjectLIGH_Update_REFR_LIGHT
 
 // @f4 0x140321b70
 namespace ns_TESObjectLIGH_Activate {
@@ -882,7 +882,7 @@ void* FindOrCreateNodeByName(void* self, void* a2)
 }   // namespace ns_FindOrCreateNodeByName
 
 // @f4 0x140322460
-namespace ns_lambda_94a5d1d5_operator_call {
+namespace ns_TESLight_lambda_94a5d1d5_operator_call {
 struct SceneObject;
 struct LoadedNode;
 struct ResourceName;
@@ -909,7 +909,7 @@ struct NodeVisitor
 
 LoadedNode* BSConnectPoint_FindOrCreateNode(SceneObject*, ResourceName*, const char*, LoadContext*, void*);
 
-uint32_t lambda_94a5d1d5_operator_call(NodeVisitor* visitor, SceneObject* object)
+uint32_t TESLight_lambda_94a5d1d5_operator_call(NodeVisitor* visitor, SceneObject* object)
 {
     uint32_t result = 0;
     if (object)
@@ -922,10 +922,10 @@ uint32_t lambda_94a5d1d5_operator_call(NodeVisitor* visitor, SceneObject* object
     }
     return result;
 }
-}   // namespace ns_lambda_94a5d1d5_operator_call
+}   // namespace ns_TESLight_lambda_94a5d1d5_operator_call
 
 // @f4 0x1403224f0
-namespace ns_lambda_53d87973_operator_call {
+namespace ns_TESLight_lambda_53d87973_operator_call {
 struct Resource;
 struct ResourceRegistry;
 
@@ -940,55 +940,55 @@ struct ResourceVisitor
     uint32_t category;
 };
 
-extern ResourceManager* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(ResourceRegistry* registry, Resource* resource, uint32_t category);
+extern ResourceManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(ResourceRegistry* registry, Resource* resource, uint32_t category);
 
-bool lambda_53d87973_operator_call(const ResourceVisitor* visitor, Resource* const* entry)
+bool TESLight_lambda_53d87973_operator_call(const ResourceVisitor* visitor, Resource* const* entry)
 {
     Resource* resource = *entry;
     if (resource)
     {
-        ResourceRegistry* registry = reinterpret_cast<ResourceRegistry*>(&BSTSingletonSDMBase_pinstanceS->registryStorage);
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(registry, resource, visitor->category);
+        ResourceRegistry* registry = reinterpret_cast<ResourceRegistry*>(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->registryStorage);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(registry, resource, visitor->category);
     }
     return false;
 }
-}   // namespace ns_lambda_53d87973_operator_call
+}   // namespace ns_TESLight_lambda_53d87973_operator_call
 
 // @f4 0x140322570
-namespace ns_lambda_415731f3_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESLight_lambda_415731f3_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_415731f3_operator_call(const uint32_t& key, void* const& item)
+bool TESLight_lambda_415731f3_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_415731f3_operator_call
+}   // namespace ns_TESLight_lambda_415731f3_operator_call
 
 // @f4 0x1403225f0
-namespace ns_lambda_34742e90_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+namespace ns_TESLight_lambda_34742e90_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_34742e90_operator_call(const uint32_t& key, void* const& item)
+bool TESLight_lambda_34742e90_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_34742e90_operator_call
+}   // namespace ns_TESLight_lambda_34742e90_operator_call
 
 // @f4 0x1403226c0
-namespace ns_lambda_8fc70e00_operator_call {
+namespace ns_TESLight_lambda_8fc70e00_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -996,26 +996,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_8fc70e00_operator_call(void* context, ManagedObject* const& object)
+bool TESLight_lambda_8fc70e00_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_8fc70e00_operator_call
+}   // namespace ns_TESLight_lambda_8fc70e00_operator_call
 
 // @f4 0x140322710
-namespace ns_lambda_8fc70e00_helper_func_cdecl {
+namespace ns_TESLight_lambda_8fc70e00_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1023,51 +1023,51 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_8fc70e00_helper_func_cdecl(ManagedObject* const& object)
+bool TESLight_lambda_8fc70e00_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_8fc70e00_helper_func_cdecl
+}   // namespace ns_TESLight_lambda_8fc70e00_helper_func_cdecl
 
 // @f4 0x140322790
-namespace ns_lambda_b6687659_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESLight_lambda_b6687659_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_b6687659_operator_call(void*, void* entry)
+bool TESLight_lambda_b6687659_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_b6687659_operator_call
+}   // namespace ns_TESLight_lambda_b6687659_operator_call
 
 // @f4 0x1403227b0
-namespace ns_lambda_b6687659_helper_func_cdecl {
+namespace ns_TESLight_lambda_b6687659_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_b6687659_helper_func_cdecl(void** handle)
+bool TESLight_lambda_b6687659_helper_func_cdecl(void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_b6687659_helper_func_cdecl
+}   // namespace ns_TESLight_lambda_b6687659_helper_func_cdecl
 
 // @f4 0x140322800
-namespace ns_lambda_36399d6b_operator_call {
+namespace ns_TESLight_lambda_36399d6b_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1075,26 +1075,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_36399d6b_operator_call(void* context, ManagedObject* const& object)
+bool TESLight_lambda_36399d6b_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_36399d6b_operator_call
+}   // namespace ns_TESLight_lambda_36399d6b_operator_call
 
 // @f4 0x140322850
-namespace ns_lambda_36399d6b_helper_func_cdecl {
+namespace ns_TESLight_lambda_36399d6b_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1102,23 +1102,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_36399d6b_helper_func_cdecl(ManagedObject* const& object)
+bool TESLight_lambda_36399d6b_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_36399d6b_helper_func_cdecl
+}   // namespace ns_TESLight_lambda_36399d6b_helper_func_cdecl
 
 // @f4 0x140322940
 namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_fb7ea562 {
@@ -1197,7 +1197,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_e4f676e7_lambda_63e47329(ItemList* 
 // @f4 0x140322aa0
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma push_macro("F4_FORM_REFERENCE_BGSLensFlare_DEFINED")
-namespace ns_TESForm_InitItemTT_BGSLensFlare_u_int_TESForm {
+namespace ns_TESForm_InitItemTT_BGSLensFlare {
 class TESFile;
 #ifndef F4_FORM_REFERENCE_BASE_DEFINED
 #define F4_FORM_REFERENCE_BASE_DEFINED
@@ -1217,7 +1217,7 @@ extern TESFile* TESForm_GetFile(TESForm* owner, int index);
 extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-bool TESForm_InitItemTT_BGSLensFlare_u_int_TESForm(FormReference<BGSLensFlare>& reference, uint32_t& id, TESForm* owner)
+bool TESForm_InitItemTT_BGSLensFlare(FormReference<BGSLensFlare>& reference, uint32_t& id, TESForm* owner)
 {
     bool resolved = true;
     id = reference.id;
@@ -1229,13 +1229,13 @@ bool TESForm_InitItemTT_BGSLensFlare_u_int_TESForm(FormReference<BGSLensFlare>& 
     }
     return resolved;
 }
-}   // namespace ns_TESForm_InitItemTT_BGSLensFlare_u_int_TESForm
+}   // namespace ns_TESForm_InitItemTT_BGSLensFlare
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma pop_macro("F4_FORM_REFERENCE_BGSLensFlare_DEFINED")
 
 // @f4 0x140322b20
 namespace ns_BSVisit_TraverseScenegraphNodes_lambda_94a5d1d5 {
-// BSVisit_TraverseScenegraphNodes_lambda_94a5d1d5: walks a scene graph depth first. Each node is handed to lambda_94a5d1d5_operator_call with the visitor; its result 0
+// BSVisit_TraverseScenegraphNodes_lambda_94a5d1d5: walks a scene graph depth first. Each node is handed to TESLight_lambda_94a5d1d5_operator_call with the visitor; its result 0
 // goes on, 1 stops the whole walk and 2 skips the node's children. Objects that are not nodes are passed over.
 // NiObject's slots follow CommonLibF4 NiObject.h (overloads declared in reverse); NiNode and its child array are
 // private stand-ins with CommonLibF4's field names (NiNode.h, NiTArray.h); the visitor is opaque.
@@ -1274,7 +1274,7 @@ public:
 
 class Visitor;
 
-uint32_t lambda_94a5d1d5_operator_call(Visitor* visitor, NiNode* node);
+uint32_t TESLight_lambda_94a5d1d5_operator_call(Visitor* visitor, NiNode* node);
 
 uint32_t BSVisit_TraverseScenegraphNodes_lambda_94a5d1d5(NiAVObject* object, Visitor* visitor)
 {
@@ -1284,7 +1284,7 @@ uint32_t BSVisit_TraverseScenegraphNodes_lambda_94a5d1d5(NiAVObject* object, Vis
         NiNode* node = object->IsNode();
         if (node)
         {
-            result = lambda_94a5d1d5_operator_call(visitor, node);
+            result = TESLight_lambda_94a5d1d5_operator_call(visitor, node);
             if (result == 2)
             {
                 result = 0;
@@ -1394,7 +1394,7 @@ ConcreteFormFactory<TESObjectLIGH, 34>::~ConcreteFormFactory()
 }   // namespace ns_ConcreteFormFactory_TESObjectLIGH_34_dtor
 
 // @f4 0x140322d60
-namespace ns_NiPointer_BSLight_operator_assign_BSLight {
+namespace ns_NiPointer_BSLight_operator_assign_TESLight {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -1410,7 +1410,7 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSLight_operator_assign_BSLight(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_BSLight_operator_assign_TESLight(RefCell42a* self, RefCounted42a* next)
 {
     RefCounted42a* prev = self->held;
 
@@ -1428,7 +1428,7 @@ RefCell42a* NiPointer_BSLight_operator_assign_BSLight(RefCell42a* self, RefCount
 
     return self;
 }
-}   // namespace ns_NiPointer_BSLight_operator_assign_BSLight
+}   // namespace ns_NiPointer_BSLight_operator_assign_TESLight
 
 // @f4 0x140322da0
 namespace ns_SettingT_INISettingCollection_operator_assign_int {
@@ -1897,7 +1897,7 @@ extern float real_44000000;
 extern float NI_TWO_PI_TESLight;
 extern ImageLayout lambda_1472f570_operator_call_helper;
 
-void NiSinCosQ_float_float_float(float value, uint32_t* firstResult, uint32_t* secondResult)
+void NiSinCosQ(float value, uint32_t* firstResult, uint32_t* secondResult)
 {
     int32_t index = (int32_t)(real_44000000 / NI_TWO_PI_TESLight * value) & 0x1ff;
     *firstResult = lambda_1472f570_operator_call_helper.unknown5c09030[index];
@@ -1909,11 +1909,11 @@ void NiSinCosQ_float_float_float(float value, uint32_t* firstResult, uint32_t* s
 namespace ns_NiSinQ {
 extern float real_44000000;
 extern float NI_TWO_PI_TESLight;
-extern float s_fSinTableA_2[];
+extern float s_fSinTableA[];
 
 float NiSinQ(float value)
 {
-    return s_fSinTableA_2[(int)(real_44000000 / NI_TWO_PI_TESLight * value) & 0x1ff];
+    return s_fSinTableA[(int)(real_44000000 / NI_TWO_PI_TESLight * value) & 0x1ff];
 }
 }   // namespace ns_NiSinQ
 
@@ -2450,64 +2450,64 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESLight
 
 // @f4 0x1429c4270
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESLight {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_TESLight;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESLight {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESLight;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_TESLight(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_TESLight);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESLight(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESLight);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESLight
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESLight
 
 // @f4 0x1429c4280
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESLight_2 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_TESLight_2;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESLight {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESLight;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_TESLight_2(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_TESLight_2);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESLight(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESLight);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESLight_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESLight
 
 // @f4 0x1429c4290
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESLight_3 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_TESLight_3;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESLight {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESLight;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_TESLight_3(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_TESLight_3);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESLight(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESLight);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESLight_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESLight
 
 // @f4 0x1429c42a0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESLight_4 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_TESLight_4;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESLight {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESLight;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_TESLight_4(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_TESLight_4);
+void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESLight(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESLight);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESLight_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESLight
 
 // @f4 0x1429c42b0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESLight_5 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_TESLight_5;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESLight {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESLight;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_TESLight_5(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_TESLight_5);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESLight(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESLight);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESLight_5
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESLight
 
 // @f4 0x1429c42c0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESLight_6 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_TESLight_6;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESLight {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESLight;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_TESLight_6(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_TESLight_6);
+void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESLight(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESLight);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESLight_6
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESLight
 
 // @f4 0x1429c42d0
 namespace ns_init_ATTENUATION_SETTINGS_bOutQuadInLin {
@@ -2521,7 +2521,7 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
 extern Setting ATTENUATION_SETTINGS_bOutQuadInLin;   // INISetting "bOutQuadInLin:bLightAttenuation"
 void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
@@ -2532,11 +2532,11 @@ int atexit_atonexit(void (*apFunc)());   // atexit
 // src: STRING "bOutQuadInLin:bLightAttenuation" (the key of the setting at ATTENUATION_SETTINGS_bOutQuadInLin)
 void InitINISetting_bOutQuadInLin_bLightAttenuation()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(&ATTENUATION_SETTINGS_bOutQuadInLin);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_ATTENUATION_SETTINGS_bOutQuadInLin);
 }
 }   // namespace ns_init_ATTENUATION_SETTINGS_bOutQuadInLin
@@ -2553,7 +2553,7 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
 extern Setting ATTENUATION_SETTINGS_eLinearMethod;   // INISetting "uLinearMethod:bLightAttenuation"
 void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
@@ -2564,11 +2564,11 @@ int atexit_atonexit(void (*apFunc)());   // atexit
 // src: STRING "uLinearMethod:bLightAttenuation" (the key of the setting at ATTENUATION_SETTINGS_eLinearMethod)
 void InitINISetting_uLinearMethod_bLightAttenuation()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(&ATTENUATION_SETTINGS_eLinearMethod);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_ATTENUATION_SETTINGS_eLinearMethod);
 }
 }   // namespace ns_init_ATTENUATION_SETTINGS_eLinearMethod
@@ -2585,7 +2585,7 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
 extern Setting ATTENUATION_SETTINGS_eQuadraticMethod;   // INISetting "uQuadraticMethod:bLightAttenuation"
 void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
@@ -2596,11 +2596,11 @@ int atexit_atonexit(void (*apFunc)());   // atexit
 // src: STRING "uQuadraticMethod:bLightAttenuation" (the key of the setting at ATTENUATION_SETTINGS_eQuadraticMethod)
 void InitINISetting_uQuadraticMethod_bLightAttenuation()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(&ATTENUATION_SETTINGS_eQuadraticMethod);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_ATTENUATION_SETTINGS_eQuadraticMethod);
 }
 }   // namespace ns_init_ATTENUATION_SETTINGS_eQuadraticMethod
@@ -2609,7 +2609,7 @@ void InitINISetting_uQuadraticMethod_bLightAttenuation()
 namespace ns_init_ATTENUATION_SETTINGS_fConstantValue {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
 
 class INISettingCollection
@@ -2624,11 +2624,11 @@ extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 inline void INISettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
 extern Setting ATTENUATION_SETTINGS_fConstantValue;
@@ -2647,7 +2647,7 @@ void InitINISetting_fConstantValue_bLightAttenuation()
 namespace ns_init_ATTENUATION_SETTINGS_fLinearRadiusMult {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
 
 class INISettingCollection
@@ -2662,11 +2662,11 @@ extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 inline void INISettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
 extern Setting ATTENUATION_SETTINGS_fLinearRadiusMult;
@@ -2685,7 +2685,7 @@ void InitINISetting_fLinearRadiusMult_bLightAttenuation()
 namespace ns_init_ATTENUATION_SETTINGS_fLinearValue {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
 
 class INISettingCollection
@@ -2700,11 +2700,11 @@ extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 inline void INISettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
 extern Setting ATTENUATION_SETTINGS_fLinearValue;
@@ -2723,7 +2723,7 @@ void InitINISetting_fLinearValue_bLightAttenuation()
 namespace ns_init_ATTENUATION_SETTINGS_fQuadraticRadiusMult {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
 
 class INISettingCollection
@@ -2738,11 +2738,11 @@ extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 inline void INISettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
 extern Setting ATTENUATION_SETTINGS_fQuadraticRadiusMult;
@@ -2761,7 +2761,7 @@ void InitINISetting_fQuadraticRadiusMult_bLightAttenuation()
 namespace ns_init_ATTENUATION_SETTINGS_fQuadraticValue {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
 
 class INISettingCollection
@@ -2776,11 +2776,11 @@ extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 inline void INISettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
 extern Setting ATTENUATION_SETTINGS_fQuadraticValue;
@@ -2821,24 +2821,24 @@ void init_DEG_1_TESLight()
 // @f4 0x1429c4660
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESLight {
 extern unsigned char EmptyIdentifierSC_TESLight[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_TESLight()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_TESLight, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESLight, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESLight
 
 // @f4 0x1429c4670
 namespace ns_init_LightBoxLink_DO {
-extern unsigned char LightBoxLink_DO_2[];
+extern unsigned char LightBoxLink_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
 void atexit_LightBoxLink_DO();
 
 void init_LightBoxLink_DO()
 {
-    BGSDefaultObject_ctor(LightBoxLink_DO_2, "LightBoxLink_DO", 4, "Keyword for linking a light to a light box");
+    BGSDefaultObject_ctor(LightBoxLink_DO, "LightBoxLink_DO", 4, "Keyword for linking a light to a light box");
     atexit_atonexit(atexit_LightBoxLink_DO);
 }
 }   // namespace ns_init_LightBoxLink_DO
@@ -2991,12 +2991,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -3008,58 +3008,58 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESLight
 
 // @f4 0x142b64370
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESLight {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESLight {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESLight()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESLight()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESLight
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESLight
 
 // @f4 0x142b64380
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESLight_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESLight {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESLight_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESLight()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESLight_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESLight
 
 // @f4 0x142b64390
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESLight_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESLight {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESLight_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESLight()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESLight_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESLight
 
 // @f4 0x142b643a0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESLight_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESLight {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESLight_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESLight()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESLight_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESLight
 
 // @f4 0x142b643b0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESLight_5 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESLight {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESLight_5()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESLight()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESLight_5
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESLight
 
 // @f4 0x142b643c0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESLight_6 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESLight {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESLight_6()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESLight()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESLight_6
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESLight
 
 // @f4 0x142b643d0
 namespace ns_atexit_ATTENUATION_SETTINGS_bOutQuadInLin {
@@ -3449,10 +3449,10 @@ void DestroyINISetting_fQuadraticValue_bLightAttenuation()
 namespace ns_atexit_LightBoxLink_DO {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char LightBoxLink_DO_2;
+extern char LightBoxLink_DO;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_LightBoxLink_DO() { BGSDefaultObject_dtor(&LightBoxLink_DO_2); }
+void atexit_LightBoxLink_DO() { BGSDefaultObject_dtor(&LightBoxLink_DO); }
 }   // namespace ns_atexit_LightBoxLink_DO
 
 // @f4 0x142b645e0

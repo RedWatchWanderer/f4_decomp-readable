@@ -402,9 +402,9 @@ namespace BGSCombinedCellGeometryDB
 }
 
 // The ModelDB entry database singleton pointer (src: PDB 1.10.155), a .data global the shared map does not name.
-extern BSResource::EntryDB<BGSCombinedCellGeometryDB::ModelDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_28;
+extern BSResource::EntryDB<BGSCombinedCellGeometryDB::ModelDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_ModelDB;
 // The entry database singleton pointer (src: PDB 1.10.155), a .data global the shared map does not name.
-extern BSResource::EntryDB<BGSCombinedCellGeometryDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_61;
+extern BSResource::EntryDB<BGSCombinedCellGeometryDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_EntryDB_BGSCombinedCellGeometryDB;
 
 // src: PDB 1.10.155 (class template BSTArrayConstIterator: the pointer constructor, the destructor, the
 // comparisons, the dereference and the increment, Acquire-style parameters)
@@ -622,13 +622,13 @@ void BGSCombinedCellGeometryDB::LoadTask::DoClearHandles()
 {
     for (auto& entry : HandlesA)
     {
-        BSTSingletonSDMBase_pinstanceS_28->ECache.Remove(entry.Handle.pEntry);
+        BSTSingletonSDMBase_pinstanceS_ModelDB->ECache.Remove(entry.Handle.pEntry);
         if (entry.Handle.pEntry)
         {
             BSResource::Entry< BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType, BSResource::EntryDBTraits<BGSCombinedCellGeometryDB::ModelDB::DBTraits, BSResource::EntryDB<BGSCombinedCellGeometryDB::ModelDB::DBTraits> >::CArgs >* apEntry = entry.Handle.pEntry;
             entry.Handle.pEntry = 0;
             // Q14: the entry database pointer, kept for the bytes (the PDB lists no such local)
-            BSResource::EntryDB<BGSCombinedCellGeometryDB::ModelDB::DBTraits>* pDB = BSTSingletonSDMBase_pinstanceS_28;
+            BSResource::EntryDB<BGSCombinedCellGeometryDB::ModelDB::DBTraits>* pDB = BSTSingletonSDMBase_pinstanceS_ModelDB;
             if (BSResource::EntryDBBaseUtil::ReleaseEntryAction(apEntry))
             {
                 pDB->ReleaseQueue.Push(apEntry, 3);

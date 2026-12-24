@@ -12,11 +12,11 @@ static inline void *HeapAllocate(size_t size) {
 }
 static inline void HeapFree(void *mem) { MemoryManager::Instance().Deallocate(mem, false); }
 
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
   unsigned previous;
-  MemoryContext(unsigned id) : previous(etMemContextS_2) { etMemContextS_2 = id; }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  MemoryContext(unsigned id) : previous(etMemContextS) { etMemContextS = id; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 
 class TESFile {
@@ -73,11 +73,11 @@ public:
 // Direct member calls pass their object first.
 extern void TESForm_LoadForm(TESForm *self, class TESFile *apFile);
 extern void TESForm_SetInitialized(TESForm *self, bool abInit);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned int &aiCRC, uint64_t auiData, unsigned int aInitialValue);
+extern void BSCRC32_GenerateCRC_uint64(unsigned int &aiCRC, uint64_t auiData, unsigned int aInitialValue);
 // The chunk dispatch compares the full 32-bit tag.
 extern CHUNK_ID TESFile_GetTESChunk(TESFile *self);
 extern void BGSKeywordForm_Load(BGSKeywordForm *self, class TESFile *apFile);
-extern bool TESFile_GetChunkData_void_u_int(TESFile *self, void *apData, unsigned int auiMaxSize);
+extern bool TESFile_GetChunkData_uint(TESFile *self, void *apData, unsigned int auiMaxSize);
 // Both Add calls receive the actor array first. Only the progression flags pass by reference.
 extern unsigned int BSTArray_unsigned_int_BSTArrayHeapAllocator_Add(BSTArray<unsigned, BSTArrayHeapAllocator> *self,
                                   unsigned int const &aValue);
@@ -109,7 +109,7 @@ struct KeywordEntry {
 struct NoOpPreviousValueFunctor {};
 struct KeywordTable;
 // Rehash takes the same table object as the insertion it retries.
-extern void BSTScatterTableBase_Rehash_BGSScene_2(KeywordTable *self);
+extern void BSTScatterTableBase_Rehash_BGSScene_BGSKeywordForm(KeywordTable *self);
 struct KeywordTable {
   unsigned flags, capacity, freeCount, lastFree;
   KeywordEntry *sentinel;
@@ -117,7 +117,7 @@ struct KeywordTable {
   KeywordEntry *entries;
   __forceinline KeywordEntry *Find(const BGSScene *const &key) {
     unsigned hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, reinterpret_cast<size_t>(key), 0);
+    BSCRC32_GenerateCRC_uint64(hash, reinterpret_cast<size_t>(key), 0);
     KeywordEntry *match = 0;
     if (entries) {
       KeywordEntry *e = &entries[hash & (capacity - 1)];
@@ -136,11 +136,11 @@ struct KeywordTable {
 };
 
 // GetFreeEntry returns a slot in the supplied keyword table.
-extern KeywordEntry *BSTScatterTableKernel_GetNewEntry_BGSScene_2(KeywordTable *self, KeywordEntry *apTable);
+extern KeywordEntry *BSTScatterTableKernel_GetNewEntry_BGSScene_BGSKeywordForm(KeywordTable *self, KeywordEntry *apTable);
 
 // SetAt receives the table object first. The key and value arguments point to pointer slots.
 // @f4-second-body 0x140593870
-bool BSTScatterTableKernel_SetAt_BGSScene_2(KeywordTable *self, KeywordEntry *apTable, unsigned auiHashValue,
+bool BSTScatterTableKernel_SetAt_BGSScene_BGSKeywordForm_NoOpPreviousValueFunctor(KeywordTable *self, KeywordEntry *apTable, unsigned auiHashValue,
                    const BGSScene *const &aKey, BGSKeywordForm *const &aValue,
                    NoOpPreviousValueFunctor &arPreviousValueHandler) {
   bool result = false;
@@ -161,10 +161,10 @@ bool BSTScatterTableKernel_SetAt_BGSScene_2(KeywordTable *self, KeywordEntry *ap
         current = current->next;
       } while (current != self->sentinel);
       if (!result) {
-        KeywordEntry *available = BSTScatterTableKernel_GetNewEntry_BGSScene_2(self, apTable);
+        KeywordEntry *available = BSTScatterTableKernel_GetNewEntry_BGSScene_BGSKeywordForm(self, apTable);
         if (available) {
           unsigned hash;
-          BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, reinterpret_cast<size_t>(slot->key), 0);
+          BSCRC32_GenerateCRC_uint64(hash, reinterpret_cast<size_t>(slot->key), 0);
           KeywordEntry *head = &apTable[(self->capacity - 1) & size_t(hash)];
           if (slot == head) {
             available->Set(aKey, aValue, slot->next);
@@ -184,7 +184,7 @@ bool BSTScatterTableKernel_SetAt_BGSScene_2(KeywordTable *self, KeywordEntry *ap
   return result;
 }
 extern KeywordTable BGSScene_AllKeywordDataMap_at_8;
-extern unsigned uiActorProgressionFlagDefaults_2;
+extern unsigned uiActorProgressionFlagDefaults;
 extern const unsigned short TESQuestStage_usInvalidStageIndexC;
 
 struct QuestStages {
@@ -239,19 +239,19 @@ bool BGSScene::Load(TESFile *apFile) {
       }
       const BGSScene *key = this;
       unsigned hash;
-      BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, reinterpret_cast<size_t>(this), 0);
+      BSCRC32_GenerateCRC_uint64(hash, reinterpret_cast<size_t>(this), 0);
       unsigned hashValue = hash;
       KeywordTable &table = BGSScene_AllKeywordDataMap_at_8;
       NoOpPreviousValueFunctor handler;
-      while (!BSTScatterTableKernel_SetAt_BGSScene_2(&table, table.entries, hashValue, key, pKeywordData, handler))
-        BSTScatterTableBase_Rehash_BGSScene_2(&table);
+      while (!BSTScatterTableKernel_SetAt_BGSScene_BGSKeywordForm_NoOpPreviousValueFunctor(&table, table.entries, hashValue, key, pKeywordData, handler))
+        BSTScatterTableBase_Rehash_BGSScene_BGSKeywordForm(&table);
     }
     switch (chunk) {
     case kEDID: {
       MemoryContext nameContext(98);
       MemoryManager::AutoScrapBuffer buffer(apFile->m_actualChunkSize, 8);
       char *text = static_cast<char *>(buffer.pPtr);
-      TESFile_GetChunkData_void_u_int(apFile, text, apFile->m_actualChunkSize);
+      TESFile_GetChunkData_uint(apFile, text, apFile->m_actualChunkSize);
       SetFormEditorID(text);
       break;
     }
@@ -266,9 +266,9 @@ bool BGSScene::Load(TESFile *apFile) {
       break;
     case kALID: {
       unsigned idata = 0xffffffff;
-      TESFile_GetChunkData_void_u_int(apFile, &idata, 4);
+      TESFile_GetChunkData_uint(apFile, &idata, 4);
       Append(ActorsA, idata);
-      BSTArray_unsigned_int_BSTArrayHeapAllocator_Add(&ActorProgressionFlagsA, uiActorProgressionFlagDefaults_2);
+      BSTArray_unsigned_int_BSTArrayHeapAllocator_Add(&ActorProgressionFlagsA, uiActorProgressionFlagDefaults);
       BSTArray_unsigned_int_BSTArrayHeapAllocator_Add_int(&ActorFlagsA, 0);
       break;
     }
@@ -280,7 +280,7 @@ bool BGSScene::Load(TESFile *apFile) {
       break;
     case kANAM: {
       unsigned short itype = 0;
-      TESFile_GetChunkData_void_u_int(apFile, &itype, 2);
+      TESFile_GetChunkData_uint(apFile, &itype, 2);
       BGSSceneAction *pAction = BGSSceneAction_CreateAction(itype);
       if (bResult && pAction->Load(apFile))
         BGSScene_AddAction(this, pAction);
@@ -290,19 +290,19 @@ bool BGSScene::Load(TESFile *apFile) {
     }
     case kCNAM: {
       float fvalue = 0.0f;
-      TESFile_GetChunkData_void_u_int(apFile, &fvalue, 4);
+      TESFile_GetChunkData_uint(apFile, &fvalue, 4);
       if (fvalue > 0.0f)
         BGSScene_SetDialogueCameraDistance(this, fvalue);
       break;
     }
     case kDNAM: {
       unsigned idata = 0;
-      TESFile_GetChunkData_void_u_int(apFile, &idata, 4);
+      TESFile_GetChunkData_uint(apFile, &idata, 4);
       static_cast<unsigned *>(ActorProgressionFlagsA.data)[uiid++] = idata;
       break;
     }
     case kFNAM:
-      TESFile_GetChunkData_void_u_int(apFile, &uiFlags, 4);
+      TESFile_GetChunkData_uint(apFile, &uiFlags, 4);
       break;
     case kHNAM: {
       MemoryContext phaseContext(107);
@@ -318,19 +318,19 @@ bool BGSScene::Load(TESFile *apFile) {
     }
     case kLNAM: {
       unsigned idata = 0;
-      TESFile_GetChunkData_void_u_int(apFile, &idata, 4);
+      TESFile_GetChunkData_uint(apFile, &idata, 4);
       static_cast<unsigned *>(ActorFlagsA.data)[uiid] = idata;
       break;
     }
     case kPNAM: {
       unsigned idata = 0;
-      TESFile_GetChunkData_void_u_int(apFile, &idata, 4);
+      TESFile_GetChunkData_uint(apFile, &idata, 4);
       pParentQuest = reinterpret_cast<TESQuest *>(static_cast<size_t>(idata));
       break;
     }
     case kTNAM: {
       unsigned iid;
-      TESFile_GetChunkData_void_u_int(apFile, &iid, 4);
+      TESFile_GetChunkData_uint(apFile, &iid, 4);
       pTemplateScene = reinterpret_cast<BGSScene *>(static_cast<size_t>(iid));
       break;
     }
@@ -342,7 +342,7 @@ bool BGSScene::Load(TESFile *apFile) {
       break;
     case kCRIS: {
       float fvalue = 0.0f;
-      TESFile_GetChunkData_void_u_int(apFile, &fvalue, 4);
+      TESFile_GetChunkData_uint(apFile, &fvalue, 4);
       if (fvalue > 20.0f)
         BGSScene_SetMaxDialogueFOV(this, fvalue);
       else
@@ -351,7 +351,7 @@ bool BGSScene::Load(TESFile *apFile) {
     }
     case kSCQS: {
       QuestStages kdata;
-      TESFile_GetChunkData_void_u_int(apFile, &kdata, 4);
+      TESFile_GetChunkData_uint(apFile, &kdata, 4);
       BGSScene_SetQuestStages(this, kdata.usBegin, kdata.usEnd);
       break;
     }
@@ -360,7 +360,7 @@ bool BGSScene::Load(TESFile *apFile) {
       break;
     case kACTV: {
       float fvalue = 0.0f;
-      TESFile_GetChunkData_void_u_int(apFile, &fvalue, 4);
+      TESFile_GetChunkData_uint(apFile, &fvalue, 4);
       if (fvalue > 0.0f)
         BGSScene_SetMaxDialogueDistance(this, fvalue);
       break;

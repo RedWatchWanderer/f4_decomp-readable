@@ -46,17 +46,17 @@ class UIMessageQueue {
 public:
   template <class T> void AddMessage(const BSFixedString &arMenu, UI_MESSAGE_TYPE aeType, std::unique_ptr<T> &aspMessage);
 };
-extern UIMessageQueue *BSTSingletonSDMBase_pinstanceS_35;
+extern UIMessageQueue *BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 namespace InterfaceStrings {
 const BSFixedString &QConsole();
 }
 
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
   unsigned previous;
-  explicit MemoryContext(unsigned category) : previous(etMemContextS_2) { etMemContextS_2 = category; }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  explicit MemoryContext(unsigned category) : previous(etMemContextS) { etMemContextS = category; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 
 extern BSSpinLock AddStringLock;
@@ -79,7 +79,7 @@ void ConsoleLog::AddString(const char *apString)
     if (!Buffer.sLen) {
       std::unique_ptr<ConsoleData> pdata = UIMessageDataFactory::CreateT<ConsoleData>();
       pdata->eDataType = 0;
-      UIMessageQueue *pQueue = BSTSingletonSDMBase_pinstanceS_35;
+      UIMessageQueue *pQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
       pQueue->AddMessage(InterfaceStrings::QConsole(), UI_MESSAGE_UPDATE, pdata);
     }
     unsigned int uiLen = (unsigned int)strlen(apString);

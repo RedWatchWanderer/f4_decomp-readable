@@ -1,28 +1,28 @@
 #include "f4_common.h"
 
-struct HINSTANCE_14296da20;
+struct HINSTANCE;
 
-extern "C" __declspec(dllimport) int __stdcall FreeLibrary(HINSTANCE_14296da20* hLibModule);
+extern "C" __declspec(dllimport) int __stdcall FreeLibrary(HINSTANCE* hLibModule);
 
 // The system modules the secure-load wrappers load on first use, and the entry points cached from each
-extern HINSTANCE_14296da20* hModShell32;   // shell32
+extern HINSTANCE* hModShell32;   // shell32
 extern void* pfnSHGetFolderPath;
 extern void* pfnShellExecuteA;
 extern void* pfnShellExecuteW;
 extern void* pfnShellExecuteExA;
 extern void* pfnShellExecuteExW;
-extern HINSTANCE_14296da20* hModNtDll;
+extern HINSTANCE* hModNtDll;
 extern void* pfnLdrUnlockLoaderLock;
 extern void* pfnLdrLockLoaderLock;
-extern HINSTANCE_14296da20* hModAdvapi32;   // advapi32
+extern HINSTANCE* hModAdvapi32;   // advapi32
 extern void* pfnRegOpenKeyExW;
 extern void* pfnRegEnumValueW;
 extern void* pfnRegCloseKey;
 extern void* pfnCreateProcessAsUserW;
 extern void* pfnCreateProcessAsUserA;
-extern HINSTANCE_14296da20* hModOle32;
+extern HINSTANCE* hModOle32;
 extern void* pfnStringFromGUID2;
-extern HINSTANCE_14296da20* hModCrypt32;
+extern HINSTANCE* hModCrypt32;
 extern void* pfnCryptMsgClose;
 extern void* pfnCertCloseStore;
 extern void* pfnCertFreeCertificateContext;

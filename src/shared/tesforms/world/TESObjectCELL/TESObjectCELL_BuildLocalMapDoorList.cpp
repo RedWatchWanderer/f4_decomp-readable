@@ -23,11 +23,11 @@ class AutoMemContext
 {
 public:
     AutoMemContext(MEM_CONTEXT eContext, bool bUnknown, const char* pFile, int iLine)
-        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS_2))
+        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS))
     {
-        etMemContextS_2 = eContext;
+        etMemContextS = eContext;
     }
-    ~AutoMemContext() { etMemContextS_2 = eOldContext; }
+    ~AutoMemContext() { etMemContextS = eOldContext; }
 
     MEM_CONTEXT eOldContext;
 };
@@ -210,7 +210,7 @@ public:
     OBJ_REFR data;
 };
 
-extern TESObjectDOOR* pJailMarker_2;   // a door the local map skips; real symbol name unknown
+extern TESObjectDOOR* pJailMarker;   // a door the local map skips; real symbol name unknown
 
 class TESFullName
 {
@@ -266,7 +266,7 @@ void TESObjectCELL::BuildLocalMapDoorList(BSScrapList<NiPointer<TESObjectREFR> >
             if (!spRef->IsDisabled() && !spRef->IsDeleted())
             {
                 TESBoundObject* pBase = spRef->data.pObjectReference;
-                if (pBase->cFormType == FORM_TYPE_DOOR && pBase != pJailMarker_2)
+                if (pBase->cFormType == FORM_TYPE_DOOR && pBase != pJailMarker)
                 {
                     if (spRef->GetTeleport() || static_cast<TESObjectDOOR*>(pBase)->IsRandomDoor())
                         arDoors.AddBack(spRef);

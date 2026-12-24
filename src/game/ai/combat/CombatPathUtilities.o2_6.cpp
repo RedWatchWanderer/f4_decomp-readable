@@ -6,21 +6,149 @@
 #include "BSTArray.h"
 #include <intrin.h>
 
-// @f4 0x14123b270
-namespace ns_CombatPathT_UpdateDestination_CombatPathUtilities_60 {
-int CombatPathDestinationRefs_Update(uint8_t* field, void* object);
+// @f4 0x14123abd0
+namespace ns_CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathRequestStraightPath {
+struct Obj {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint32_t unk10;
+    uint32_t state;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint8_t flags;
+};
+
+void CombatPath_Restart(Obj* obj);
+void CombatPath_SetState(Obj* obj, int arg);
+
+static int GetMode(Obj* obj)
+{
+    if (obj->state == 2 && (obj->flags & 1))
+        return 2;
+    return 0;
+}
+
+void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathRequestStraightPath(Obj* obj)
+{
+    switch (GetMode(obj)) {
+    case 1:
+        CombatPath_SetState(obj, 6);
+        break;
+    case 2:
+        CombatPath_Restart(obj);
+        break;
+    }
+}
+}   // namespace ns_CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathRequestStraightPath
+
+// @f4 0x14123ac00
+namespace ns_CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathUtilities {
+struct Obj {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint32_t unk10;
+    uint32_t state;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint8_t flags;
+};
+
+void CombatPath_Restart(Obj* obj);
+void CombatPath_SetState(Obj* obj, int arg);
+
+static int GetMode(Obj* obj)
+{
+    if (obj->state == 2 && (obj->flags & 1))
+        return 2;
+    return 0;
+}
+
+void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathUtilities(Obj* obj)
+{
+    switch (GetMode(obj)) {
+    case 1:
+        CombatPath_SetState(obj, 6);
+        break;
+    case 2:
+        CombatPath_Restart(obj);
+        break;
+    }
+}
+}   // namespace ns_CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathUtilities
+
+// @f4 0x14123ac30
+namespace ns_CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs {
+// CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs: asks the part at +0x98 about the object (CombatPathDestinationRefs_Update); on answer 1 runs CombatPath_SetState with 6, on
+// answer 2 runs CombatPath_Restart.
+// src: reasoned (name unknown)
+
+struct Object;
+
+struct Part {
+    uint64_t unk00;  // 00
+
+    int32_t CombatPathDestinationRefs_Update(Object* a_owner);
+};
+
+struct Object {
+    void CombatPath_SetState(uint32_t a_value);
+    void CombatPath_Restart();
+    void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs();
+
+    uint64_t       unk00;  // 00
+    uint64_t       unk08;  // 08
+    uint64_t       unk10;  // 10
+    uint64_t       unk18;  // 18
+    uint64_t       unk20;  // 20
+    uint64_t       unk28;  // 28
+    uint64_t       unk30;  // 30
+    uint64_t       unk38;  // 38
+    uint64_t       unk40;  // 40
+    uint64_t       unk48;  // 48
+    uint64_t       unk50;  // 50
+    uint64_t       unk58;  // 58
+    uint64_t       unk60;  // 60
+    uint64_t       unk68;  // 68
+    uint64_t       unk70;  // 70
+    uint64_t       unk78;  // 78
+    uint64_t       unk80;  // 80
+    uint64_t       unk88;  // 88
+    uint64_t       unk90;  // 90
+    Part part;   // 98
+};
+
+void Object::CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs()
+{
+    switch (part.CombatPathDestinationRefs_Update(this)) {
+    case 1:
+        CombatPath_SetState(6);
+        break;
+    case 2:
+        CombatPath_Restart();
+        break;
+    }
+}
+}   // namespace ns_CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs
+
+// @f4 0x14123ac80
+namespace ns_CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow {
+int CombatPathDestinationRef_Update(uint8_t* field, void* object);
 void CombatPath_SetState(void* object, int value);
 void CombatPath_Restart(void* object);
 
 struct Object
 {
-    uint8_t unknown000[0x40];
-    uint8_t unknown040;
+    uint8_t unknown000[0x78];
+    uint8_t unknown078;
 };
 
-void CombatPathT_UpdateDestination_CombatPathUtilities_59(Object* object)
+void CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow(Object* object)
 {
-    int status = CombatPathDestinationRefs_Update(&object->unknown040, object);
+    int status = CombatPathDestinationRef_Update(&object->unknown078, object);
     switch (status)
     {
     case 1:
@@ -31,10 +159,37 @@ void CombatPathT_UpdateDestination_CombatPathUtilities_59(Object* object)
         break;
     }
 }
-}   // namespace ns_CombatPathT_UpdateDestination_CombatPathUtilities_60
+}   // namespace ns_CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow
 
-// @f4 0x14123b2c0
-namespace ns_CombatPathT_UpdateDestination_CombatPathUtilities_61 {
+// @f4 0x14123acd0
+namespace ns_CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationActor {
+int CombatPathDestinationRef_Update(uint8_t* field, void* object);
+void CombatPath_SetState(void* object, int value);
+void CombatPath_Restart(void* object);
+
+struct Object
+{
+    uint8_t unknown000[0x78];
+    uint8_t unknown078;
+};
+
+void CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationActor(Object* object)
+{
+    int status = CombatPathDestinationRef_Update(&object->unknown078, object);
+    switch (status)
+    {
+    case 1:
+        CombatPath_SetState(object, 6);
+        break;
+    case 2:
+        CombatPath_Restart(object);
+        break;
+    }
+}
+}   // namespace ns_CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationActor
+
+// @f4 0x14123ad20
+namespace ns_CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestFlight {
 struct Obj {
     uint64_t unk00;
     uint64_t unk08;
@@ -57,7 +212,7 @@ static int GetMode(Obj* obj)
     return 0;
 }
 
-void CombatPathT_UpdateDestination_CombatPathUtilities_60(Obj* obj)
+void CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestFlight(Obj* obj)
 {
     switch (GetMode(obj)) {
     case 1:
@@ -68,10 +223,37 @@ void CombatPathT_UpdateDestination_CombatPathUtilities_60(Obj* obj)
         break;
     }
 }
-}   // namespace ns_CombatPathT_UpdateDestination_CombatPathUtilities_61
+}   // namespace ns_CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestFlight
 
-// @f4 0x14123b2f0
-namespace ns_CombatPathT_UpdateDestination_CombatPathUtilities_62 {
+// @f4 0x14123ad50
+namespace ns_CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationRef {
+int CombatPathDestinationRef_Update(uint8_t* field, void* object);
+void CombatPath_SetState(void* object, int value);
+void CombatPath_Restart(void* object);
+
+struct Object
+{
+    uint8_t unknown000[0x78];
+    uint8_t unknown078;
+};
+
+void CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationRef(Object* object)
+{
+    int status = CombatPathDestinationRef_Update(&object->unknown078, object);
+    switch (status)
+    {
+    case 1:
+        CombatPath_SetState(object, 6);
+        break;
+    case 2:
+        CombatPath_Restart(object);
+        break;
+    }
+}
+}   // namespace ns_CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationRef
+
+// @f4 0x14123ada0
+namespace ns_CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestFlyingAttack {
 struct Obj {
     uint64_t unk00;
     uint64_t unk08;
@@ -94,7 +276,7 @@ static int GetMode(Obj* obj)
     return 0;
 }
 
-void CombatPathT_UpdateDestination_CombatPathUtilities_61(Obj* obj)
+void CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestFlyingAttack(Obj* obj)
 {
     switch (GetMode(obj)) {
     case 1:
@@ -105,10 +287,418 @@ void CombatPathT_UpdateDestination_CombatPathUtilities_61(Obj* obj)
         break;
     }
 }
-}   // namespace ns_CombatPathT_UpdateDestination_CombatPathUtilities_62
+}   // namespace ns_CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestFlyingAttack
 
-// @f4 0x14123b320
-namespace ns_CombatPathT_UpdateDestination_CombatPathUtilities_63 {
+// @f4 0x14123add0
+namespace ns_CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestHover_CombatPathDestinationNone {
+struct Obj {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint32_t unk10;
+    uint32_t state;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint8_t flags;
+};
+
+void CombatPath_Restart(Obj* obj);
+void CombatPath_SetState(Obj* obj, int arg);
+
+static int GetMode(Obj* obj)
+{
+    if (obj->state == 2 && (obj->flags & 1))
+        return 2;
+    return 0;
+}
+
+void CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestHover_CombatPathDestinationNone(Obj* obj)
+{
+    switch (GetMode(obj)) {
+    case 1:
+        CombatPath_SetState(obj, 6);
+        break;
+    case 2:
+        CombatPath_Restart(obj);
+        break;
+    }
+}
+}   // namespace ns_CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestHover_CombatPathDestinationNone
+
+// @f4 0x14123ae00
+namespace ns_CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestLanding {
+struct Obj {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint32_t unk10;
+    uint32_t state;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint8_t flags;
+};
+
+void CombatPath_Restart(Obj* obj);
+void CombatPath_SetState(Obj* obj, int arg);
+
+static int GetMode(Obj* obj)
+{
+    if (obj->state == 2 && (obj->flags & 1))
+        return 2;
+    return 0;
+}
+
+void CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestLanding(Obj* obj)
+{
+    switch (GetMode(obj)) {
+    case 1:
+        CombatPath_SetState(obj, 6);
+        break;
+    case 2:
+        CombatPath_Restart(obj);
+        break;
+    }
+}
+}   // namespace ns_CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestLanding
+
+// @f4 0x14123ae30
+namespace ns_CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestMultiGoal {
+struct Obj {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint32_t unk10;
+    uint32_t state;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint8_t flags;
+};
+
+void CombatPath_Restart(Obj* obj);
+void CombatPath_SetState(Obj* obj, int arg);
+
+static int GetMode(Obj* obj)
+{
+    if (obj->state == 2 && (obj->flags & 1))
+        return 2;
+    return 0;
+}
+
+void CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestMultiGoal(Obj* obj)
+{
+    switch (GetMode(obj)) {
+    case 1:
+        CombatPath_SetState(obj, 6);
+        break;
+    case 2:
+        CombatPath_Restart(obj);
+        break;
+    }
+}
+}   // namespace ns_CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestMultiGoal
+
+// @f4 0x14123ae60
+namespace ns_CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs {
+int CombatPathDestinationRefs_Update(uint8_t* field, void* object);
+void CombatPath_SetState(void* object, int value);
+void CombatPath_Restart(void* object);
+
+struct Object
+{
+    uint8_t unknown000[0x78];
+    uint8_t unknown078;
+};
+
+void CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs(Object* object)
+{
+    int status = CombatPathDestinationRefs_Update(&object->unknown078, object);
+    switch (status)
+    {
+    case 1:
+        CombatPath_SetState(object, 6);
+        break;
+    case 2:
+        CombatPath_Restart(object);
+        break;
+    }
+}
+}   // namespace ns_CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs
+
+// @f4 0x14123aeb0
+namespace ns_CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestOrbit_CombatPathDestinationLocation {
+struct Obj {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint32_t unk10;
+    uint32_t state;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint8_t flags;
+};
+
+void CombatPath_Restart(Obj* obj);
+void CombatPath_SetState(Obj* obj, int arg);
+
+static int GetMode(Obj* obj)
+{
+    if (obj->state == 2 && (obj->flags & 1))
+        return 2;
+    return 0;
+}
+
+void CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestOrbit_CombatPathDestinationLocation(Obj* obj)
+{
+    switch (GetMode(obj)) {
+    case 1:
+        CombatPath_SetState(obj, 6);
+        break;
+    case 2:
+        CombatPath_Restart(obj);
+        break;
+    }
+}
+}   // namespace ns_CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestOrbit_CombatPathDestinationLocation
+
+// @f4 0x14123aee0
+namespace ns_CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestRotatePath {
+struct Obj {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint32_t unk10;
+    uint32_t state;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint8_t flags;
+};
+
+void CombatPath_Restart(Obj* obj);
+void CombatPath_SetState(Obj* obj, int arg);
+
+static int GetMode(Obj* obj)
+{
+    if (obj->state == 2 && (obj->flags & 1))
+        return 2;
+    return 0;
+}
+
+void CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestRotatePath(Obj* obj)
+{
+    switch (GetMode(obj)) {
+    case 1:
+        CombatPath_SetState(obj, 6);
+        break;
+    case 2:
+        CombatPath_Restart(obj);
+        break;
+    }
+}
+}   // namespace ns_CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestRotatePath
+
+// @f4 0x14123af10
+namespace ns_CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationActor {
+int CombatPathDestinationRef_Update(uint8_t* field, void* object);
+void CombatPath_SetState(void* object, int value);
+void CombatPath_Restart(void* object);
+
+struct Object
+{
+    uint8_t unknown000[0x78];
+    uint8_t unknown078;
+};
+
+void CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationActor(Object* object)
+{
+    int status = CombatPathDestinationRef_Update(&object->unknown078, object);
+    switch (status)
+    {
+    case 1:
+        CombatPath_SetState(object, 6);
+        break;
+    case 2:
+        CombatPath_Restart(object);
+        break;
+    }
+}
+}   // namespace ns_CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationActor
+
+// @f4 0x14123af60
+namespace ns_CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestStandard {
+struct Obj {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint32_t unk10;
+    uint32_t state;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint8_t flags;
+};
+
+void CombatPath_Restart(Obj* obj);
+void CombatPath_SetState(Obj* obj, int arg);
+
+static int GetMode(Obj* obj)
+{
+    if (obj->state == 2 && (obj->flags & 1))
+        return 2;
+    return 0;
+}
+
+void CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestStandard(Obj* obj)
+{
+    switch (GetMode(obj)) {
+    case 1:
+        CombatPath_SetState(obj, 6);
+        break;
+    case 2:
+        CombatPath_Restart(obj);
+        break;
+    }
+}
+}   // namespace ns_CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestStandard
+
+// @f4 0x14123af90
+namespace ns_CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef {
+int CombatPathDestinationRef_Update(uint8_t* field, void* object);
+void CombatPath_SetState(void* object, int value);
+void CombatPath_Restart(void* object);
+
+struct Object
+{
+    uint8_t unknown000[0x78];
+    uint8_t unknown078;
+};
+
+void CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef(Object* object)
+{
+    int status = CombatPathDestinationRef_Update(&object->unknown078, object);
+    switch (status)
+    {
+    case 1:
+        CombatPath_SetState(object, 6);
+        break;
+    case 2:
+        CombatPath_Restart(object);
+        break;
+    }
+}
+}   // namespace ns_CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef
+
+// @f4 0x14123afe0
+namespace ns_CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestStraightPath {
+struct Obj {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint32_t unk10;
+    uint32_t state;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint8_t flags;
+};
+
+void CombatPath_Restart(Obj* obj);
+void CombatPath_SetState(Obj* obj, int arg);
+
+static int GetMode(Obj* obj)
+{
+    if (obj->state == 2 && (obj->flags & 1))
+        return 2;
+    return 0;
+}
+
+void CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestStraightPath(Obj* obj)
+{
+    switch (GetMode(obj)) {
+    case 1:
+        CombatPath_SetState(obj, 6);
+        break;
+    case 2:
+        CombatPath_Restart(obj);
+        break;
+    }
+}
+}   // namespace ns_CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestStraightPath
+
+// @f4 0x14123b010
+namespace ns_CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations {
+struct Obj {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint32_t unk10;
+    uint32_t state;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint8_t flags;
+};
+
+void CombatPath_Restart(Obj* obj);
+void CombatPath_SetState(Obj* obj, int arg);
+
+static int GetMode(Obj* obj)
+{
+    if (obj->state == 2 && (obj->flags & 1))
+        return 2;
+    return 0;
+}
+
+void CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations(Obj* obj)
+{
+    switch (GetMode(obj)) {
+    case 1:
+        CombatPath_SetState(obj, 6);
+        break;
+    case 2:
+        CombatPath_Restart(obj);
+        break;
+    }
+}
+}   // namespace ns_CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations
+
+// @f4 0x14123b040
+namespace ns_CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs {
+struct CombatPath;
+
+struct PathRequest
+{
+    int state;
+};
+
+struct CombatPath
+{
+    uint8_t pathState[0x78];
+    PathRequest request;
+};
+
+int CombatPathDestinationRefs_Update(PathRequest* request, CombatPath* path);
+void CombatPath_Restart(CombatPath* path);
+void CombatPath_SetState(CombatPath* path, uint32_t state);
+
+void CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs(CombatPath* path)
+{
+    switch (CombatPathDestinationRefs_Update(&path->request, path))
+    {
+    case 1:
+        return CombatPath_SetState(path, 6);
+    case 2:
+        return CombatPath_Restart(path);
+    }
+}
+}   // namespace ns_CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs
+
+// @f4 0x14123b090
+namespace ns_CombatPathT_UpdateDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow {
 int CombatPathDestinationRef_Update(uint8_t* field, void* object);
 void CombatPath_SetState(void* object, int value);
 void CombatPath_Restart(void* object);
@@ -119,7 +709,7 @@ struct Object
     uint8_t unknown040;
 };
 
-void CombatPathT_UpdateDestination_CombatPathUtilities_62(Object* object)
+void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow(Object* object)
 {
     int status = CombatPathDestinationRef_Update(&object->unknown040, object);
     switch (status)
@@ -132,10 +722,37 @@ void CombatPathT_UpdateDestination_CombatPathUtilities_62(Object* object)
         break;
     }
 }
-}   // namespace ns_CombatPathT_UpdateDestination_CombatPathUtilities_63
+}   // namespace ns_CombatPathT_UpdateDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow
 
-// @f4 0x14123b370
-namespace ns_CombatPathT_UpdateDestination_CombatPathUtilities_64 {
+// @f4 0x14123b0e0
+namespace ns_CombatPathT_UpdateDestination_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor {
+int CombatPathDestinationRef_Update(uint8_t* field, void* object);
+void CombatPath_SetState(void* object, int value);
+void CombatPath_Restart(void* object);
+
+struct Object
+{
+    uint8_t unknown000[0x40];
+    uint8_t unknown040;
+};
+
+void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor(Object* object)
+{
+    int status = CombatPathDestinationRef_Update(&object->unknown040, object);
+    switch (status)
+    {
+    case 1:
+        CombatPath_SetState(object, 6);
+        break;
+    case 2:
+        CombatPath_Restart(object);
+        break;
+    }
+}
+}   // namespace ns_CombatPathT_UpdateDestination_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor
+
+// @f4 0x14123b130
+namespace ns_CombatPathT_UpdateDestination_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation {
 struct Obj {
     uint64_t unk00;
     uint64_t unk08;
@@ -158,7 +775,7 @@ static int GetMode(Obj* obj)
     return 0;
 }
 
-void CombatPathT_UpdateDestination_CombatPathUtilities_63(Obj* obj)
+void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation(Obj* obj)
 {
     switch (GetMode(obj)) {
     case 1:
@@ -169,10 +786,350 @@ void CombatPathT_UpdateDestination_CombatPathUtilities_63(Obj* obj)
         break;
     }
 }
-}   // namespace ns_CombatPathT_UpdateDestination_CombatPathUtilities_64
+}   // namespace ns_CombatPathT_UpdateDestination_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation
+
+// @f4 0x14123b160
+namespace ns_CombatPathT_UpdateDestination_CombatPath_CombatPathRequestFlight_CombatPathDestinationRef {
+int CombatPathDestinationRef_Update(uint8_t* field, void* object);
+void CombatPath_SetState(void* object, int value);
+void CombatPath_Restart(void* object);
+
+struct Object
+{
+    uint8_t unknown000[0x40];
+    uint8_t unknown040;
+};
+
+void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestFlight_CombatPathDestinationRef(Object* object)
+{
+    int status = CombatPathDestinationRef_Update(&object->unknown040, object);
+    switch (status)
+    {
+    case 1:
+        CombatPath_SetState(object, 6);
+        break;
+    case 2:
+        CombatPath_Restart(object);
+        break;
+    }
+}
+}   // namespace ns_CombatPathT_UpdateDestination_CombatPath_CombatPathRequestFlight_CombatPathDestinationRef
+
+// @f4 0x14123b1b0
+namespace ns_CombatPathT_UpdateDestination_CombatPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone {
+struct Obj {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint32_t unk10;
+    uint32_t state;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint8_t flags;
+};
+
+void CombatPath_Restart(Obj* obj);
+void CombatPath_SetState(Obj* obj, int arg);
+
+static int GetMode(Obj* obj)
+{
+    if (obj->state == 2 && (obj->flags & 1))
+        return 2;
+    return 0;
+}
+
+void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestFlyingAttack(Obj* obj)
+{
+    switch (GetMode(obj)) {
+    case 1:
+        CombatPath_SetState(obj, 6);
+        break;
+    case 2:
+        CombatPath_Restart(obj);
+        break;
+    }
+}
+}   // namespace ns_CombatPathT_UpdateDestination_CombatPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone
+
+// @f4 0x14123b1e0
+namespace ns_CombatPathT_UpdateDestination_CombatPath_CombatPathRequestHover_CombatPathDestinationNone {
+struct Obj {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint32_t unk10;
+    uint32_t state;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint8_t flags;
+};
+
+void CombatPath_Restart(Obj* obj);
+void CombatPath_SetState(Obj* obj, int arg);
+
+static int GetMode(Obj* obj)
+{
+    if (obj->state == 2 && (obj->flags & 1))
+        return 2;
+    return 0;
+}
+
+void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestHover(Obj* obj)
+{
+    switch (GetMode(obj)) {
+    case 1:
+        CombatPath_SetState(obj, 6);
+        break;
+    case 2:
+        CombatPath_Restart(obj);
+        break;
+    }
+}
+}   // namespace ns_CombatPathT_UpdateDestination_CombatPath_CombatPathRequestHover_CombatPathDestinationNone
+
+// @f4 0x14123b210
+namespace ns_CombatPathT_UpdateDestination_CombatPath_CombatPathRequestLanding_CombatPathDestinationLocation {
+struct Obj {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint32_t unk10;
+    uint32_t state;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint8_t flags;
+};
+
+void CombatPath_Restart(Obj* obj);
+void CombatPath_SetState(Obj* obj, int arg);
+
+static int GetMode(Obj* obj)
+{
+    if (obj->state == 2 && (obj->flags & 1))
+        return 2;
+    return 0;
+}
+
+void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestLanding(Obj* obj)
+{
+    switch (GetMode(obj)) {
+    case 1:
+        CombatPath_SetState(obj, 6);
+        break;
+    case 2:
+        CombatPath_Restart(obj);
+        break;
+    }
+}
+}   // namespace ns_CombatPathT_UpdateDestination_CombatPath_CombatPathRequestLanding_CombatPathDestinationLocation
+
+// @f4 0x14123b240
+namespace ns_CombatPathT_UpdateDestination_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations {
+struct Obj {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint32_t unk10;
+    uint32_t state;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint8_t flags;
+};
+
+void CombatPath_Restart(Obj* obj);
+void CombatPath_SetState(Obj* obj, int arg);
+
+static int GetMode(Obj* obj)
+{
+    if (obj->state == 2 && (obj->flags & 1))
+        return 2;
+    return 0;
+}
+
+void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations(Obj* obj)
+{
+    switch (GetMode(obj)) {
+    case 1:
+        CombatPath_SetState(obj, 6);
+        break;
+    case 2:
+        CombatPath_Restart(obj);
+        break;
+    }
+}
+}   // namespace ns_CombatPathT_UpdateDestination_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations
+
+// @f4 0x14123b270
+namespace ns_CombatPathT_UpdateDestination_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs {
+int CombatPathDestinationRefs_Update(uint8_t* field, void* object);
+void CombatPath_SetState(void* object, int value);
+void CombatPath_Restart(void* object);
+
+struct Object
+{
+    uint8_t unknown000[0x40];
+    uint8_t unknown040;
+};
+
+void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs(Object* object)
+{
+    int status = CombatPathDestinationRefs_Update(&object->unknown040, object);
+    switch (status)
+    {
+    case 1:
+        CombatPath_SetState(object, 6);
+        break;
+    case 2:
+        CombatPath_Restart(object);
+        break;
+    }
+}
+}   // namespace ns_CombatPathT_UpdateDestination_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs
+
+// @f4 0x14123b2c0
+namespace ns_CombatPathT_UpdateDestination_CombatPath_CombatPathRequestOrbit_CombatPathDestinationLocation {
+struct Obj {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint32_t unk10;
+    uint32_t state;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint8_t flags;
+};
+
+void CombatPath_Restart(Obj* obj);
+void CombatPath_SetState(Obj* obj, int arg);
+
+static int GetMode(Obj* obj)
+{
+    if (obj->state == 2 && (obj->flags & 1))
+        return 2;
+    return 0;
+}
+
+void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestOrbit(Obj* obj)
+{
+    switch (GetMode(obj)) {
+    case 1:
+        CombatPath_SetState(obj, 6);
+        break;
+    case 2:
+        CombatPath_Restart(obj);
+        break;
+    }
+}
+}   // namespace ns_CombatPathT_UpdateDestination_CombatPath_CombatPathRequestOrbit_CombatPathDestinationLocation
+
+// @f4 0x14123b2f0
+namespace ns_CombatPathT_UpdateDestination_CombatPath_CombatPathRequestRotatePath_CombatPathDestinationLocation {
+struct Obj {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint32_t unk10;
+    uint32_t state;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint8_t flags;
+};
+
+void CombatPath_Restart(Obj* obj);
+void CombatPath_SetState(Obj* obj, int arg);
+
+static int GetMode(Obj* obj)
+{
+    if (obj->state == 2 && (obj->flags & 1))
+        return 2;
+    return 0;
+}
+
+void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestRotatePath(Obj* obj)
+{
+    switch (GetMode(obj)) {
+    case 1:
+        CombatPath_SetState(obj, 6);
+        break;
+    case 2:
+        CombatPath_Restart(obj);
+        break;
+    }
+}
+}   // namespace ns_CombatPathT_UpdateDestination_CombatPath_CombatPathRequestRotatePath_CombatPathDestinationLocation
+
+// @f4 0x14123b320
+namespace ns_CombatPathT_UpdateDestination_CombatPath_CombatPathRequestStandard_CombatPathDestinationActor {
+int CombatPathDestinationRef_Update(uint8_t* field, void* object);
+void CombatPath_SetState(void* object, int value);
+void CombatPath_Restart(void* object);
+
+struct Object
+{
+    uint8_t unknown000[0x40];
+    uint8_t unknown040;
+};
+
+void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestStandard_CombatPathDestinationActor(Object* object)
+{
+    int status = CombatPathDestinationRef_Update(&object->unknown040, object);
+    switch (status)
+    {
+    case 1:
+        CombatPath_SetState(object, 6);
+        break;
+    case 2:
+        CombatPath_Restart(object);
+        break;
+    }
+}
+}   // namespace ns_CombatPathT_UpdateDestination_CombatPath_CombatPathRequestStandard_CombatPathDestinationActor
+
+// @f4 0x14123b370
+namespace ns_CombatPathT_UpdateDestination_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation {
+struct Obj {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint32_t unk10;
+    uint32_t state;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint8_t flags;
+};
+
+void CombatPath_Restart(Obj* obj);
+void CombatPath_SetState(Obj* obj, int arg);
+
+static int GetMode(Obj* obj)
+{
+    if (obj->state == 2 && (obj->flags & 1))
+        return 2;
+    return 0;
+}
+
+void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestStandard(Obj* obj)
+{
+    switch (GetMode(obj)) {
+    case 1:
+        CombatPath_SetState(obj, 6);
+        break;
+    case 2:
+        CombatPath_Restart(obj);
+        break;
+    }
+}
+}   // namespace ns_CombatPathT_UpdateDestination_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation
 
 // @f4 0x14123b3a0
-namespace ns_CombatPathT_UpdateDestination_CombatPathUtilities_65 {
+namespace ns_CombatPathT_UpdateDestination_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef {
 int CombatPathDestinationRef_Update(void* request, void* path);
 void CombatPath_SetState(void* path, int state);
 void CombatPath_Restart(void* path);
@@ -188,10 +1145,10 @@ void UpdateCombatPathRequestState(void* path) {
         break;
     }
 }
-}   // namespace ns_CombatPathT_UpdateDestination_CombatPathUtilities_65
+}   // namespace ns_CombatPathT_UpdateDestination_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef
 
 // @f4 0x14123b3f0
-namespace ns_CombatPathT_UpdateDestination_CombatPathUtilities_66 {
+namespace ns_CombatPathT_UpdateDestination_CombatPath_CombatPathRequestStraightPath_CombatPathDestinationLocation {
 struct Obj {
     uint64_t unk00;
     uint64_t unk08;
@@ -214,7 +1171,7 @@ static int GetMode(Obj* obj)
     return 0;
 }
 
-void CombatPathT_UpdateDestination_CombatPathUtilities_64(Obj* obj)
+void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestStraightPath(Obj* obj)
 {
     switch (GetMode(obj)) {
     case 1:
@@ -225,10 +1182,10 @@ void CombatPathT_UpdateDestination_CombatPathUtilities_64(Obj* obj)
         break;
     }
 }
-}   // namespace ns_CombatPathT_UpdateDestination_CombatPathUtilities_66
+}   // namespace ns_CombatPathT_UpdateDestination_CombatPath_CombatPathRequestStraightPath_CombatPathDestinationLocation
 
 // @f4 0x14123b420
-namespace ns_CombatPathT_UpdateDestination_CombatPathUtilities_67 {
+namespace ns_CombatPathT_UpdateDestination_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations {
 struct Obj {
     uint64_t unk00;
     uint64_t unk08;
@@ -251,7 +1208,7 @@ static int GetMode(Obj* obj)
     return 0;
 }
 
-void CombatPathT_UpdateDestination_CombatPathUtilities_65(Obj* obj)
+void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations(Obj* obj)
 {
     switch (GetMode(obj)) {
     case 1:
@@ -262,10 +1219,10 @@ void CombatPathT_UpdateDestination_CombatPathUtilities_65(Obj* obj)
         break;
     }
 }
-}   // namespace ns_CombatPathT_UpdateDestination_CombatPathUtilities_67
+}   // namespace ns_CombatPathT_UpdateDestination_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations
 
 // @f4 0x14123b450
-namespace ns_CombatPathT_UpdateDestination_CombatPathUtilities_68 {
+namespace ns_CombatPathT_UpdateDestination_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs {
 int CombatPathDestinationRefs_Update(uint8_t* field, void* object);
 void CombatPath_SetState(void* object, int value);
 void CombatPath_Restart(void* object);
@@ -276,7 +1233,7 @@ struct Object
     uint8_t unknown040;
 };
 
-void CombatPathT_UpdateDestination_CombatPathUtilities_66(Object* object)
+void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs(Object* object)
 {
     int status = CombatPathDestinationRefs_Update(&object->unknown040, object);
     switch (status)
@@ -289,7 +1246,7 @@ void CombatPathT_UpdateDestination_CombatPathUtilities_66(Object* object)
         break;
     }
 }
-}   // namespace ns_CombatPathT_UpdateDestination_CombatPathUtilities_68
+}   // namespace ns_CombatPathT_UpdateDestination_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs
 
 // @f4 0x142ac0b30
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatPathUtilities {
@@ -323,37 +1280,37 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatPathUtilities
 
 // @f4 0x142ac0b70
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatPathUtilities {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPathUtilities {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatPathUtilities();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPathUtilities();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CombatPathUtilities()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPathUtilities()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_CombatPathUtilities);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPathUtilities);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatPathUtilities
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPathUtilities
 
 // @f4 0x142ac0b80
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatPathUtilities_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPathUtilities {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatPathUtilities_2();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPathUtilities();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CombatPathUtilities_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPathUtilities()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_CombatPathUtilities_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPathUtilities);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatPathUtilities_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPathUtilities
 
 // @f4 0x142ac0b90
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatPathUtilities_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPathUtilities {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatPathUtilities_3();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPathUtilities();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CombatPathUtilities_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPathUtilities()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_CombatPathUtilities_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPathUtilities);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatPathUtilities_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPathUtilities
 
 // @f4 0x142ac0ba0
 namespace ns_init_CombatEventT_CombatPathTeleportEvent_uiEventID_CombatPathUtilities {
@@ -406,18 +1363,18 @@ void init_DEG_360_CombatPathUtilities()
 // @f4 0x142ac0c20
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatPathUtilities {
 extern unsigned char EmptyIdentifierSC_CombatPathUtilities[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_CombatPathUtilities()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_CombatPathUtilities, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatPathUtilities, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatPathUtilities
 
 // @f4 0x142ac0c30
 namespace ns_init_autoRegisterCombatPathMovementMessageTeleportEvent {
 uint32_t CombatPathMovementMessageEvent_CombatPathTeleportEvent_GetClassType();
-void AutoRegisterPathing_ctor_CombatPathUtilities(void* object, uint32_t value);
+void AutoRegisterPathing_ctor_CombatPathMovementMessageEvent(void* object, uint32_t value);
 int atexit_atonexit(void (*handler)());
 void atexit_autoRegisterCombatPathMovementMessageTeleportEvent();
 
@@ -426,7 +1383,7 @@ extern char autoRegisterCombatPathMovementMessageTeleportEvent;
 // Static initializer: constructs the global object from the current value and registers its exit-time destructor.
 void init_autoRegisterCombatPathMovementMessageTeleportEvent()
 {
-    AutoRegisterPathing_ctor_CombatPathUtilities(&autoRegisterCombatPathMovementMessageTeleportEvent, CombatPathMovementMessageEvent_CombatPathTeleportEvent_GetClassType());
+    AutoRegisterPathing_ctor_CombatPathMovementMessageEvent(&autoRegisterCombatPathMovementMessageTeleportEvent, CombatPathMovementMessageEvent_CombatPathTeleportEvent_GetClassType());
     atexit_atonexit(atexit_autoRegisterCombatPathMovementMessageTeleportEvent);
 }
 }   // namespace ns_init_autoRegisterCombatPathMovementMessageTeleportEvent
@@ -437,10 +1394,10 @@ struct StaticSlot {
     void* vtable;
 };
 
-int CombatPathingRequestGeneric_GetClassType_CombatPathUtilities();
-void AutoRegisterSmartPtrDerivedPathingType_ctor_CombatPathUtilities(StaticSlot* slot, int value);
-void AutoRegisterPathBuilderFactory_ctor_CombatPathUtilities(StaticSlot* slot, int value);
-void AutoRegisterCombatPathingRequestGenericPath_ctor_CombatPathUtilities(StaticSlot* slot);
+int CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyFollow();
+void AutoRegisterSmartPtrDerivedPathingType_ctor_CombatPathingGoalPolicyFollow(StaticSlot* slot, int value);
+void AutoRegisterPathBuilderFactory_ctor_CombatPathingGoalPolicyFollow(StaticSlot* slot, int value);
+void AutoRegisterCombatPathingRequestGenericPath_ctor_CombatPathingGoalPolicyFollow(StaticSlot* slot);
 int atexit_atonexit(void (*callback)());
 void atexit_autoRegisterCombatPathingRequestFollowActor();
 
@@ -450,24 +1407,24 @@ extern StaticSlot autoRegisterCombatPathingRequestFollowActor_at_10;
 extern StaticSlot autoRegisterCombatPathingRequestFollowActor_at_18;
 extern StaticSlot autoRegisterCombatPathingRequestFollowActor_at_20;
 extern StaticSlot autoRegisterCombatPathingRequestFollowActor_at_28;
-extern char AutoRegisterCombatPathingRequestGeneric_vftable_103;
-extern char AutoRegisterCombatPathingRequestGeneric_vftable_104;
-extern char AutoRegisterCombatPathingRequestGeneric_vftable_105;
-extern char AutoRegisterCombatPathingRequestGeneric_vftable_106;
-extern char AutoRegisterCombatPathingRequestGeneric_vftable_107;
-extern char AutoRegisterCombatPathingRequestGeneric_vftable_108;
+extern char AutoRegisterCombatPathingRequestGeneric_vftable_90;
+extern char AutoRegisterCombatPathingRequestGeneric_vftable_91;
+extern char AutoRegisterCombatPathingRequestGeneric_vftable_92;
+extern char AutoRegisterCombatPathingRequestGeneric_vftable_93;
+extern char AutoRegisterCombatPathingRequestGeneric_vftable_94;
+extern char AutoRegisterCombatPathingRequestGeneric_vftable_95;
 
 // Static initialiser: sets up six registered slots and their vtables, then registers cleanup.
 void init_autoRegisterCombatPathingRequestFollowActor() {
-    AutoRegisterSmartPtrDerivedPathingType_ctor_CombatPathUtilities(&autoRegisterCombatPathingRequestFollowActor, CombatPathingRequestGeneric_GetClassType_CombatPathUtilities());
-    AutoRegisterPathBuilderFactory_ctor_CombatPathUtilities(&autoRegisterCombatPathingRequestFollowActor_at_8, CombatPathingRequestGeneric_GetClassType_CombatPathUtilities());
-    AutoRegisterCombatPathingRequestGenericPath_ctor_CombatPathUtilities(&autoRegisterCombatPathingRequestFollowActor_at_10);
-    autoRegisterCombatPathingRequestFollowActor.vtable = &AutoRegisterCombatPathingRequestGeneric_vftable_103;
-    autoRegisterCombatPathingRequestFollowActor_at_8.vtable = &AutoRegisterCombatPathingRequestGeneric_vftable_104;
-    autoRegisterCombatPathingRequestFollowActor_at_10.vtable = &AutoRegisterCombatPathingRequestGeneric_vftable_105;
-    autoRegisterCombatPathingRequestFollowActor_at_18.vtable = &AutoRegisterCombatPathingRequestGeneric_vftable_106;
-    autoRegisterCombatPathingRequestFollowActor_at_20.vtable = &AutoRegisterCombatPathingRequestGeneric_vftable_107;
-    autoRegisterCombatPathingRequestFollowActor_at_28.vtable = &AutoRegisterCombatPathingRequestGeneric_vftable_108;
+    AutoRegisterSmartPtrDerivedPathingType_ctor_CombatPathingGoalPolicyFollow(&autoRegisterCombatPathingRequestFollowActor, CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyFollow());
+    AutoRegisterPathBuilderFactory_ctor_CombatPathingGoalPolicyFollow(&autoRegisterCombatPathingRequestFollowActor_at_8, CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyFollow());
+    AutoRegisterCombatPathingRequestGenericPath_ctor_CombatPathingGoalPolicyFollow(&autoRegisterCombatPathingRequestFollowActor_at_10);
+    autoRegisterCombatPathingRequestFollowActor.vtable = &AutoRegisterCombatPathingRequestGeneric_vftable_90;
+    autoRegisterCombatPathingRequestFollowActor_at_8.vtable = &AutoRegisterCombatPathingRequestGeneric_vftable_91;
+    autoRegisterCombatPathingRequestFollowActor_at_10.vtable = &AutoRegisterCombatPathingRequestGeneric_vftable_92;
+    autoRegisterCombatPathingRequestFollowActor_at_18.vtable = &AutoRegisterCombatPathingRequestGeneric_vftable_93;
+    autoRegisterCombatPathingRequestFollowActor_at_20.vtable = &AutoRegisterCombatPathingRequestGeneric_vftable_94;
+    autoRegisterCombatPathingRequestFollowActor_at_28.vtable = &AutoRegisterCombatPathingRequestGeneric_vftable_95;
     atexit_atonexit(atexit_autoRegisterCombatPathingRequestFollowActor);
 }
 }   // namespace ns_init_autoRegisterCombatPathingRequestFollowActor
@@ -478,10 +1435,10 @@ struct StaticSlot {
     void* vtable;
 };
 
-int CombatPathingRequestGeneric_GetClassType_CombatBehaviorCloseMovement();
-void AutoRegisterSmartPtrDerivedPathingType_ctor_CombatPathUtilities_2(StaticSlot* slot, int value);
-void AutoRegisterPathBuilderFactory_ctor_CombatPathUtilities_2(StaticSlot* slot, int value);
-void AutoRegisterCombatPathingRequestGenericPath_ctor_CombatPathUtilities_2(StaticSlot* slot);
+int CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyRetreat();
+void AutoRegisterSmartPtrDerivedPathingType_ctor_CombatPathingGoalPolicyRetreat(StaticSlot* slot, int value);
+void AutoRegisterPathBuilderFactory_ctor_CombatPathingGoalPolicyRetreat(StaticSlot* slot, int value);
+void AutoRegisterCombatPathingRequestGenericPath_ctor_CombatPathingGoalPolicyRetreat(StaticSlot* slot);
 int atexit_atonexit(void (*callback)());
 void atexit_autoRegisterCombatPathingRequestRetreat();
 
@@ -491,24 +1448,24 @@ extern StaticSlot autoRegisterCombatPathingRequestRetreat_at_10;
 extern StaticSlot autoRegisterCombatPathingRequestRetreat_at_18;
 extern StaticSlot autoRegisterCombatPathingRequestRetreat_at_20;
 extern StaticSlot autoRegisterCombatPathingRequestRetreat_at_28;
-extern char AutoRegisterCombatPathingRequestGeneric_vftable_97;
-extern char AutoRegisterCombatPathingRequestGeneric_vftable_98;
-extern char AutoRegisterCombatPathingRequestGeneric_vftable_99;
-extern char AutoRegisterCombatPathingRequestGeneric_vftable_100;
-extern char AutoRegisterCombatPathingRequestGeneric_vftable_101;
-extern char AutoRegisterCombatPathingRequestGeneric_vftable_102;
+extern char AutoRegisterCombatPathingRequestGeneric_vftable_86;
+extern char AutoRegisterCombatPathingRequestGeneric_vftable_87;
+extern char AutoRegisterCombatPathingRequestGeneric_vftable_CombatPathingGoalPolicyRetreat_CombatPath;
+extern char AutoRegisterCombatPathingRequestGeneric_vftable_CombatPathingGoalPolicyRetreat_CombatCoveredPath;
+extern char AutoRegisterCombatPathingRequestGeneric_vftable_88;
+extern char AutoRegisterCombatPathingRequestGeneric_vftable_89;
 
 // Static initialiser: sets up six registered slots and their vtables, then registers cleanup.
 void init_autoRegisterCombatPathingRequestRetreat() {
-    AutoRegisterSmartPtrDerivedPathingType_ctor_CombatPathUtilities_2(&autoRegisterCombatPathingRequestRetreat, CombatPathingRequestGeneric_GetClassType_CombatBehaviorCloseMovement());
-    AutoRegisterPathBuilderFactory_ctor_CombatPathUtilities_2(&autoRegisterCombatPathingRequestRetreat_at_8, CombatPathingRequestGeneric_GetClassType_CombatBehaviorCloseMovement());
-    AutoRegisterCombatPathingRequestGenericPath_ctor_CombatPathUtilities_2(&autoRegisterCombatPathingRequestRetreat_at_10);
-    autoRegisterCombatPathingRequestRetreat.vtable = &AutoRegisterCombatPathingRequestGeneric_vftable_97;
-    autoRegisterCombatPathingRequestRetreat_at_8.vtable = &AutoRegisterCombatPathingRequestGeneric_vftable_98;
-    autoRegisterCombatPathingRequestRetreat_at_10.vtable = &AutoRegisterCombatPathingRequestGeneric_vftable_99;
-    autoRegisterCombatPathingRequestRetreat_at_18.vtable = &AutoRegisterCombatPathingRequestGeneric_vftable_100;
-    autoRegisterCombatPathingRequestRetreat_at_20.vtable = &AutoRegisterCombatPathingRequestGeneric_vftable_101;
-    autoRegisterCombatPathingRequestRetreat_at_28.vtable = &AutoRegisterCombatPathingRequestGeneric_vftable_102;
+    AutoRegisterSmartPtrDerivedPathingType_ctor_CombatPathingGoalPolicyRetreat(&autoRegisterCombatPathingRequestRetreat, CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyRetreat());
+    AutoRegisterPathBuilderFactory_ctor_CombatPathingGoalPolicyRetreat(&autoRegisterCombatPathingRequestRetreat_at_8, CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyRetreat());
+    AutoRegisterCombatPathingRequestGenericPath_ctor_CombatPathingGoalPolicyRetreat(&autoRegisterCombatPathingRequestRetreat_at_10);
+    autoRegisterCombatPathingRequestRetreat.vtable = &AutoRegisterCombatPathingRequestGeneric_vftable_86;
+    autoRegisterCombatPathingRequestRetreat_at_8.vtable = &AutoRegisterCombatPathingRequestGeneric_vftable_87;
+    autoRegisterCombatPathingRequestRetreat_at_10.vtable = &AutoRegisterCombatPathingRequestGeneric_vftable_CombatPathingGoalPolicyRetreat_CombatPath;
+    autoRegisterCombatPathingRequestRetreat_at_18.vtable = &AutoRegisterCombatPathingRequestGeneric_vftable_CombatPathingGoalPolicyRetreat_CombatCoveredPath;
+    autoRegisterCombatPathingRequestRetreat_at_20.vtable = &AutoRegisterCombatPathingRequestGeneric_vftable_88;
+    autoRegisterCombatPathingRequestRetreat_at_28.vtable = &AutoRegisterCombatPathingRequestGeneric_vftable_89;
     atexit_atonexit(atexit_autoRegisterCombatPathingRequestRetreat);
 }
 }   // namespace ns_init_autoRegisterCombatPathingRequestRetreat
@@ -596,30 +1553,30 @@ extern StaticObject registerCombatPath_Flight_Actor;
 extern StaticObject registerCombatPath_Flight_Actor_at_8;
 extern StaticObject registerCombatPath_Flight_Actor_at_10;
 extern StaticObject registerCombatPath_Flight_Actor_at_18;
-extern char AutoRegisterCombatPath_vftable_45;
-extern char AutoRegisterCombatPath_vftable_46;
-extern char AutoRegisterCombatPath_vftable_47;
-extern char AutoRegisterCombatPath_vftable_48;
+extern char AutoRegisterCombatPath_vftable_CombatPathRequestFlight_CombatPathDestinationActor_CombatPath;
+extern char AutoRegisterCombatPath_vftable_CombatPathRequestFlight_CombatPathDestinationActor_CombatCoveredPath;
+extern char AutoRegisterCombatPath_vftable_CombatPathRequestFlight_CombatPathDestinationActor_CombatSharedPathT_CombatPath;
+extern char AutoRegisterCombatPath_vftable_CombatPathRequestFlight_CombatPathDestinationActor_CombatSharedPathT_CombatCoveredPath;
 
 void atexit_registerCombatPath_Flight_Actor();
 
-void AutoRegisterCombatObject_ctor_CombatPathUtilities_57(StaticObject* object);
-void AutoRegisterCombatObject_ctor_CombatPathUtilities_39(StaticObject* object);
-void AutoRegisterCombatObject_ctor_CombatPathUtilities_21(StaticObject* object);
-void AutoRegisterCombatObject_ctor_CombatPathUtilities_3(StaticObject* object);
+void AutoRegisterCombatObject_ctor_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor(StaticObject* object);
+void AutoRegisterCombatObject_ctor_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationActor(StaticObject* object);
+void AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatPath_CombatPathUtilities_3(StaticObject* object);
+void AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathUtilities_3(StaticObject* object);
 int atexit_atonexit(void (*callback)());
 
 // Static initialiser: constructs four registered objects, sets their vtables, registers the cleanup.
 int init_registerCombatPath_Flight_Actor()
 {
-    AutoRegisterCombatObject_ctor_CombatPathUtilities_57(&registerCombatPath_Flight_Actor);
-    AutoRegisterCombatObject_ctor_CombatPathUtilities_39(&registerCombatPath_Flight_Actor_at_8);
-    AutoRegisterCombatObject_ctor_CombatPathUtilities_21(&registerCombatPath_Flight_Actor_at_10);
-    AutoRegisterCombatObject_ctor_CombatPathUtilities_3(&registerCombatPath_Flight_Actor_at_18);
-    registerCombatPath_Flight_Actor.vtable = &AutoRegisterCombatPath_vftable_45;
-    registerCombatPath_Flight_Actor_at_8.vtable = &AutoRegisterCombatPath_vftable_46;
-    registerCombatPath_Flight_Actor_at_10.vtable = &AutoRegisterCombatPath_vftable_47;
-    registerCombatPath_Flight_Actor_at_18.vtable = &AutoRegisterCombatPath_vftable_48;
+    AutoRegisterCombatObject_ctor_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor(&registerCombatPath_Flight_Actor);
+    AutoRegisterCombatObject_ctor_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationActor(&registerCombatPath_Flight_Actor_at_8);
+    AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatPath_CombatPathUtilities_3(&registerCombatPath_Flight_Actor_at_10);
+    AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathUtilities_3(&registerCombatPath_Flight_Actor_at_18);
+    registerCombatPath_Flight_Actor.vtable = &AutoRegisterCombatPath_vftable_CombatPathRequestFlight_CombatPathDestinationActor_CombatPath;
+    registerCombatPath_Flight_Actor_at_8.vtable = &AutoRegisterCombatPath_vftable_CombatPathRequestFlight_CombatPathDestinationActor_CombatCoveredPath;
+    registerCombatPath_Flight_Actor_at_10.vtable = &AutoRegisterCombatPath_vftable_CombatPathRequestFlight_CombatPathDestinationActor_CombatSharedPathT_CombatPath;
+    registerCombatPath_Flight_Actor_at_18.vtable = &AutoRegisterCombatPath_vftable_CombatPathRequestFlight_CombatPathDestinationActor_CombatSharedPathT_CombatCoveredPath;
     return atexit_atonexit(atexit_registerCombatPath_Flight_Actor);
 }
 }   // namespace ns_init_registerCombatPath_Flight_Actor
@@ -634,30 +1591,30 @@ extern StaticObject registerCombatPath_Flight_Location;
 extern StaticObject registerCombatPath_Flight_Location_at_8;
 extern StaticObject registerCombatPath_Flight_Location_at_10;
 extern StaticObject registerCombatPath_Flight_Location_at_18;
-extern char AutoRegisterCombatPath_vftable_37;
-extern char AutoRegisterCombatPath_vftable_38;
-extern char AutoRegisterCombatPath_vftable_39;
-extern char AutoRegisterCombatPath_vftable_40;
+extern char AutoRegisterCombatPath_vftable_CombatPathRequestFlight_CombatPathDestinationLocation_CombatPath;
+extern char AutoRegisterCombatPath_vftable_CombatPathRequestFlight_CombatPathDestinationLocation_CombatCoveredPath;
+extern char AutoRegisterCombatPath_vftable_CombatPathRequestFlight_CombatPathDestinationLocation_CombatSharedPathT_CombatPath;
+extern char AutoRegisterCombatPath_vftable_CombatPathRequestFlight_CombatPathDestinationLocation_CombatSharedPathT_CombatCoveredPath;
 
 void atexit_registerCombatPath_Flight_Location();
 
-void AutoRegisterCombatObject_ctor_CombatPathUtilities_58(StaticObject* object);
-void AutoRegisterCombatObject_ctor_CombatPathUtilities_40(StaticObject* object);
-void AutoRegisterCombatObject_ctor_CombatPathUtilities_22(StaticObject* object);
-void AutoRegisterCombatObject_ctor_CombatPathUtilities_4(StaticObject* object);
+void AutoRegisterCombatObject_ctor_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation(StaticObject* object);
+void AutoRegisterCombatObject_ctor_CombatPathT_CombatCoveredPath_CombatPathRequestFlight(StaticObject* object);
+void AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatPath_CombatPathUtilities_4(StaticObject* object);
+void AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathUtilities_4(StaticObject* object);
 int atexit_atonexit(void (*callback)());
 
 // Static initialiser: constructs four registered objects, sets their vtables, registers the cleanup.
 int init_registerCombatPath_Flight_Location()
 {
-    AutoRegisterCombatObject_ctor_CombatPathUtilities_58(&registerCombatPath_Flight_Location);
-    AutoRegisterCombatObject_ctor_CombatPathUtilities_40(&registerCombatPath_Flight_Location_at_8);
-    AutoRegisterCombatObject_ctor_CombatPathUtilities_22(&registerCombatPath_Flight_Location_at_10);
-    AutoRegisterCombatObject_ctor_CombatPathUtilities_4(&registerCombatPath_Flight_Location_at_18);
-    registerCombatPath_Flight_Location.vtable = &AutoRegisterCombatPath_vftable_37;
-    registerCombatPath_Flight_Location_at_8.vtable = &AutoRegisterCombatPath_vftable_38;
-    registerCombatPath_Flight_Location_at_10.vtable = &AutoRegisterCombatPath_vftable_39;
-    registerCombatPath_Flight_Location_at_18.vtable = &AutoRegisterCombatPath_vftable_40;
+    AutoRegisterCombatObject_ctor_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation(&registerCombatPath_Flight_Location);
+    AutoRegisterCombatObject_ctor_CombatPathT_CombatCoveredPath_CombatPathRequestFlight(&registerCombatPath_Flight_Location_at_8);
+    AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatPath_CombatPathUtilities_4(&registerCombatPath_Flight_Location_at_10);
+    AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathUtilities_4(&registerCombatPath_Flight_Location_at_18);
+    registerCombatPath_Flight_Location.vtable = &AutoRegisterCombatPath_vftable_CombatPathRequestFlight_CombatPathDestinationLocation_CombatPath;
+    registerCombatPath_Flight_Location_at_8.vtable = &AutoRegisterCombatPath_vftable_CombatPathRequestFlight_CombatPathDestinationLocation_CombatCoveredPath;
+    registerCombatPath_Flight_Location_at_10.vtable = &AutoRegisterCombatPath_vftable_CombatPathRequestFlight_CombatPathDestinationLocation_CombatSharedPathT_CombatPath;
+    registerCombatPath_Flight_Location_at_18.vtable = &AutoRegisterCombatPath_vftable_CombatPathRequestFlight_CombatPathDestinationLocation_CombatSharedPathT_CombatCoveredPath;
     return atexit_atonexit(atexit_registerCombatPath_Flight_Location);
 }
 }   // namespace ns_init_registerCombatPath_Flight_Location
@@ -672,30 +1629,30 @@ extern StaticObject registerCombatPath_Flight_Ref;
 extern StaticObject registerCombatPath_Flight_Ref_at_8;
 extern StaticObject registerCombatPath_Flight_Ref_at_10;
 extern StaticObject registerCombatPath_Flight_Ref_at_18;
-extern char AutoRegisterCombatPath_vftable_41;
-extern char AutoRegisterCombatPath_vftable_42;
-extern char AutoRegisterCombatPath_vftable_43;
-extern char AutoRegisterCombatPath_vftable_44;
+extern char AutoRegisterCombatPath_vftable_CombatPathRequestFlight_CombatPathDestinationRef_CombatPath;
+extern char AutoRegisterCombatPath_vftable_CombatPathRequestFlight_CombatPathDestinationRef_CombatCoveredPath;
+extern char AutoRegisterCombatPath_vftable_CombatPathRequestFlight_CombatPathDestinationRef_CombatSharedPathT_CombatPath;
+extern char AutoRegisterCombatPath_vftable_CombatPathRequestFlight_CombatPathDestinationRef_CombatSharedPathT_CombatCoveredPath;
 
 void atexit_registerCombatPath_Flight_Ref();
 
-void AutoRegisterCombatObject_ctor_CombatPathUtilities_59(StaticObject* object);
-void AutoRegisterCombatObject_ctor_CombatPathUtilities_41(StaticObject* object);
-void AutoRegisterCombatObject_ctor_CombatPathUtilities_23(StaticObject* object);
-void AutoRegisterCombatObject_ctor_CombatPathUtilities_5(StaticObject* object);
+void AutoRegisterCombatObject_ctor_CombatPath_CombatPathRequestFlight_CombatPathDestinationRef(StaticObject* object);
+void AutoRegisterCombatObject_ctor_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationRef(StaticObject* object);
+void AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationRef(StaticObject* object);
+void AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathUtilities_5(StaticObject* object);
 int atexit_atonexit(void (*callback)());
 
 // Static initialiser: constructs four registered objects, sets their vtables, registers the cleanup.
 int init_registerCombatPath_Flight_Ref()
 {
-    AutoRegisterCombatObject_ctor_CombatPathUtilities_59(&registerCombatPath_Flight_Ref);
-    AutoRegisterCombatObject_ctor_CombatPathUtilities_41(&registerCombatPath_Flight_Ref_at_8);
-    AutoRegisterCombatObject_ctor_CombatPathUtilities_23(&registerCombatPath_Flight_Ref_at_10);
-    AutoRegisterCombatObject_ctor_CombatPathUtilities_5(&registerCombatPath_Flight_Ref_at_18);
-    registerCombatPath_Flight_Ref.vtable = &AutoRegisterCombatPath_vftable_41;
-    registerCombatPath_Flight_Ref_at_8.vtable = &AutoRegisterCombatPath_vftable_42;
-    registerCombatPath_Flight_Ref_at_10.vtable = &AutoRegisterCombatPath_vftable_43;
-    registerCombatPath_Flight_Ref_at_18.vtable = &AutoRegisterCombatPath_vftable_44;
+    AutoRegisterCombatObject_ctor_CombatPath_CombatPathRequestFlight_CombatPathDestinationRef(&registerCombatPath_Flight_Ref);
+    AutoRegisterCombatObject_ctor_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationRef(&registerCombatPath_Flight_Ref_at_8);
+    AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationRef(&registerCombatPath_Flight_Ref_at_10);
+    AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathUtilities_5(&registerCombatPath_Flight_Ref_at_18);
+    registerCombatPath_Flight_Ref.vtable = &AutoRegisterCombatPath_vftable_CombatPathRequestFlight_CombatPathDestinationRef_CombatPath;
+    registerCombatPath_Flight_Ref_at_8.vtable = &AutoRegisterCombatPath_vftable_CombatPathRequestFlight_CombatPathDestinationRef_CombatCoveredPath;
+    registerCombatPath_Flight_Ref_at_10.vtable = &AutoRegisterCombatPath_vftable_CombatPathRequestFlight_CombatPathDestinationRef_CombatSharedPathT_CombatPath;
+    registerCombatPath_Flight_Ref_at_18.vtable = &AutoRegisterCombatPath_vftable_CombatPathRequestFlight_CombatPathDestinationRef_CombatSharedPathT_CombatCoveredPath;
     return atexit_atonexit(atexit_registerCombatPath_Flight_Ref);
 }
 }   // namespace ns_init_registerCombatPath_Flight_Ref
@@ -711,29 +1668,29 @@ extern CombatPathRegistration registerCombatPath_FlyingAttack_None;
 extern CombatPathRegistration registerCombatPath_FlyingAttack_None_at_8;
 extern CombatPathRegistration registerCombatPath_FlyingAttack_None_at_10;
 extern CombatPathRegistration registerCombatPath_FlyingAttack_None_at_18;
-extern const void* const AutoRegisterCombatPath_vftable_61[];
-extern const void* const AutoRegisterCombatPath_vftable_62[];
-extern const void* const AutoRegisterCombatPath_vftable_63[];
-extern const void* const AutoRegisterCombatPath_vftable_64[];
+extern const void* const AutoRegisterCombatPath_vftable_CombatPathRequestFlyingAttack_CombatPathDestinationNone_CombatPath[];
+extern const void* const AutoRegisterCombatPath_vftable_CombatPathRequestFlyingAttack_CombatPathDestinationNone_CombatCoveredPath[];
+extern const void* const AutoRegisterCombatPath_vftable_CombatPathRequestFlyingAttack_CombatPathDestinationNone_CombatSharedPathT_CombatPath[];
+extern const void* const AutoRegisterCombatPath_vftable_CombatPathRequestFlyingAttack[];
 
-void AutoRegisterCombatObject_ctor_CombatPathUtilities_60(CombatPathRegistration* registration);
-void AutoRegisterCombatObject_ctor_CombatPathUtilities_42(CombatPathRegistration* registration);
-void AutoRegisterCombatObject_ctor_CombatPathUtilities_24(CombatPathRegistration* registration);
-void AutoRegisterCombatObject_ctor_CombatPathUtilities_6(CombatPathRegistration* registration);
+void AutoRegisterCombatObject_ctor_CombatPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone(CombatPathRegistration* registration);
+void AutoRegisterCombatObject_ctor_CombatPathT_CombatCoveredPath_CombatPathRequestFlyingAttack(CombatPathRegistration* registration);
+void AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatPath_CombatPathRequestFlyingAttack(CombatPathRegistration* registration);
+void AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlyingAttack(CombatPathRegistration* registration);
 void atexit_registerCombatPath_FlyingAttack_None();
 int atexit_atonexit(void (*cleanup)());
 
 int init_registerCombatPath_FlyingAttack_None()
 {
-    AutoRegisterCombatObject_ctor_CombatPathUtilities_60(&registerCombatPath_FlyingAttack_None);
-    AutoRegisterCombatObject_ctor_CombatPathUtilities_42(&registerCombatPath_FlyingAttack_None_at_8);
-    AutoRegisterCombatObject_ctor_CombatPathUtilities_24(&registerCombatPath_FlyingAttack_None_at_10);
-    AutoRegisterCombatObject_ctor_CombatPathUtilities_6(&registerCombatPath_FlyingAttack_None_at_18);
+    AutoRegisterCombatObject_ctor_CombatPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone(&registerCombatPath_FlyingAttack_None);
+    AutoRegisterCombatObject_ctor_CombatPathT_CombatCoveredPath_CombatPathRequestFlyingAttack(&registerCombatPath_FlyingAttack_None_at_8);
+    AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatPath_CombatPathRequestFlyingAttack(&registerCombatPath_FlyingAttack_None_at_10);
+    AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlyingAttack(&registerCombatPath_FlyingAttack_None_at_18);
 
-    registerCombatPath_FlyingAttack_None.dispatch = AutoRegisterCombatPath_vftable_61;
-    registerCombatPath_FlyingAttack_None_at_8.dispatch = AutoRegisterCombatPath_vftable_62;
-    registerCombatPath_FlyingAttack_None_at_10.dispatch = AutoRegisterCombatPath_vftable_63;
-    registerCombatPath_FlyingAttack_None_at_18.dispatch = AutoRegisterCombatPath_vftable_64;
+    registerCombatPath_FlyingAttack_None.dispatch = AutoRegisterCombatPath_vftable_CombatPathRequestFlyingAttack_CombatPathDestinationNone_CombatPath;
+    registerCombatPath_FlyingAttack_None_at_8.dispatch = AutoRegisterCombatPath_vftable_CombatPathRequestFlyingAttack_CombatPathDestinationNone_CombatCoveredPath;
+    registerCombatPath_FlyingAttack_None_at_10.dispatch = AutoRegisterCombatPath_vftable_CombatPathRequestFlyingAttack_CombatPathDestinationNone_CombatSharedPathT_CombatPath;
+    registerCombatPath_FlyingAttack_None_at_18.dispatch = AutoRegisterCombatPath_vftable_CombatPathRequestFlyingAttack;
     return atexit_atonexit(atexit_registerCombatPath_FlyingAttack_None);
 }
 }   // namespace ns_init_registerCombatPath_FlyingAttack_None
@@ -749,30 +1706,30 @@ extern StaticObject registerCombatPath_Hover_None;
 extern StaticObject registerCombatPath_Hover_None_at_8;
 extern StaticObject registerCombatPath_Hover_None_at_10;
 extern StaticObject registerCombatPath_Hover_None_at_18;
-extern char AutoRegisterCombatPath_vftable_57;
-extern char AutoRegisterCombatPath_vftable_58;
-extern char AutoRegisterCombatPath_vftable_59;
-extern char AutoRegisterCombatPath_vftable_60;
+extern char AutoRegisterCombatPath_vftable_CombatPathRequestHover_CombatPathDestinationNone_CombatPath;
+extern char AutoRegisterCombatPath_vftable_CombatPathRequestHover_CombatPathDestinationNone_CombatCoveredPath;
+extern char AutoRegisterCombatPath_vftable_CombatPathRequestHover_CombatPathDestinationNone_CombatSharedPathT_CombatPath;
+extern char AutoRegisterCombatPath_vftable_CombatPathRequestHover_CombatPathDestinationNone_CombatSharedPathT_CombatCoveredPath;
 
 void atexit_registerCombatPath_Hover_None();
 
-void AutoRegisterCombatObject_ctor_CombatPathUtilities_61(StaticObject* object);
-void AutoRegisterCombatObject_ctor_CombatPathUtilities_43(StaticObject* object);
-void AutoRegisterCombatObject_ctor_CombatPathUtilities_25(StaticObject* object);
-void AutoRegisterCombatObject_ctor_CombatPathUtilities_7(StaticObject* object);
+void AutoRegisterCombatObject_ctor_CombatPath_CombatPathRequestHover_CombatPathDestinationNone(StaticObject* object);
+void AutoRegisterCombatObject_ctor_CombatCoveredPath_CombatPathRequestHover_CombatPathDestinationNone(StaticObject* object);
+void AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatPath_CombatPathRequestHover(StaticObject* object);
+void AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathRequestHover(StaticObject* object);
 int atexit_atonexit(void (*callback)());
 
 // Static initialiser: constructs four registered objects, sets their vtables, registers the cleanup.
 int init_registerCombatPath_Hover_None()
 {
-    AutoRegisterCombatObject_ctor_CombatPathUtilities_61(&registerCombatPath_Hover_None);
-    AutoRegisterCombatObject_ctor_CombatPathUtilities_43(&registerCombatPath_Hover_None_at_8);
-    AutoRegisterCombatObject_ctor_CombatPathUtilities_25(&registerCombatPath_Hover_None_at_10);
-    AutoRegisterCombatObject_ctor_CombatPathUtilities_7(&registerCombatPath_Hover_None_at_18);
-    registerCombatPath_Hover_None.vtable = &AutoRegisterCombatPath_vftable_57;
-    registerCombatPath_Hover_None_at_8.vtable = &AutoRegisterCombatPath_vftable_58;
-    registerCombatPath_Hover_None_at_10.vtable = &AutoRegisterCombatPath_vftable_59;
-    registerCombatPath_Hover_None_at_18.vtable = &AutoRegisterCombatPath_vftable_60;
+    AutoRegisterCombatObject_ctor_CombatPath_CombatPathRequestHover_CombatPathDestinationNone(&registerCombatPath_Hover_None);
+    AutoRegisterCombatObject_ctor_CombatCoveredPath_CombatPathRequestHover_CombatPathDestinationNone(&registerCombatPath_Hover_None_at_8);
+    AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatPath_CombatPathRequestHover(&registerCombatPath_Hover_None_at_10);
+    AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathRequestHover(&registerCombatPath_Hover_None_at_18);
+    registerCombatPath_Hover_None.vtable = &AutoRegisterCombatPath_vftable_CombatPathRequestHover_CombatPathDestinationNone_CombatPath;
+    registerCombatPath_Hover_None_at_8.vtable = &AutoRegisterCombatPath_vftable_CombatPathRequestHover_CombatPathDestinationNone_CombatCoveredPath;
+    registerCombatPath_Hover_None_at_10.vtable = &AutoRegisterCombatPath_vftable_CombatPathRequestHover_CombatPathDestinationNone_CombatSharedPathT_CombatPath;
+    registerCombatPath_Hover_None_at_18.vtable = &AutoRegisterCombatPath_vftable_CombatPathRequestHover_CombatPathDestinationNone_CombatSharedPathT_CombatCoveredPath;
     return atexit_atonexit(atexit_registerCombatPath_Hover_None);
 }
 }   // namespace ns_init_registerCombatPath_Hover_None
@@ -788,30 +1745,30 @@ extern StaticObject registerCombatPath_Landing_Location;
 extern StaticObject registerCombatPath_Landing_Location_at_8;
 extern StaticObject registerCombatPath_Landing_Location_at_10;
 extern StaticObject registerCombatPath_Landing_Location_at_18;
-extern char AutoRegisterCombatPath_vftable_53;
-extern char AutoRegisterCombatPath_vftable_54;
-extern char AutoRegisterCombatPath_vftable_55;
-extern char AutoRegisterCombatPath_vftable_56;
+extern char AutoRegisterCombatPath_vftable_CombatPathRequestLanding_CombatPathDestinationLocation_CombatPath;
+extern char AutoRegisterCombatPath_vftable_CombatPathRequestLanding_CombatPathDestinationLocation_CombatCoveredPath;
+extern char AutoRegisterCombatPath_vftable_CombatPathRequestLanding_CombatPathDestinationLocation_CombatSharedPathT_CombatPath;
+extern char AutoRegisterCombatPath_vftable_CombatPathRequestLanding;
 
 void atexit_registerCombatPath_Landing_Location();
 
-void AutoRegisterCombatObject_ctor_CombatPathUtilities_62(StaticObject* object);
-void AutoRegisterCombatObject_ctor_CombatPathUtilities_44(StaticObject* object);
-void AutoRegisterCombatObject_ctor_CombatPathUtilities_26(StaticObject* object);
-void AutoRegisterCombatObject_ctor_CombatPathUtilities_8(StaticObject* object);
+void AutoRegisterCombatObject_ctor_CombatPath_CombatPathRequestLanding_CombatPathDestinationLocation(StaticObject* object);
+void AutoRegisterCombatObject_ctor_CombatPathT_CombatCoveredPath_CombatPathRequestLanding(StaticObject* object);
+void AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatPath_CombatPathRequestLanding(StaticObject* object);
+void AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathRequestLanding(StaticObject* object);
 int atexit_atonexit(void (*callback)());
 
 // Static initialiser: constructs four registered objects, sets their vtables, registers the cleanup.
 int init_registerCombatPath_Landing_Location()
 {
-    AutoRegisterCombatObject_ctor_CombatPathUtilities_62(&registerCombatPath_Landing_Location);
-    AutoRegisterCombatObject_ctor_CombatPathUtilities_44(&registerCombatPath_Landing_Location_at_8);
-    AutoRegisterCombatObject_ctor_CombatPathUtilities_26(&registerCombatPath_Landing_Location_at_10);
-    AutoRegisterCombatObject_ctor_CombatPathUtilities_8(&registerCombatPath_Landing_Location_at_18);
-    registerCombatPath_Landing_Location.vtable = &AutoRegisterCombatPath_vftable_53;
-    registerCombatPath_Landing_Location_at_8.vtable = &AutoRegisterCombatPath_vftable_54;
-    registerCombatPath_Landing_Location_at_10.vtable = &AutoRegisterCombatPath_vftable_55;
-    registerCombatPath_Landing_Location_at_18.vtable = &AutoRegisterCombatPath_vftable_56;
+    AutoRegisterCombatObject_ctor_CombatPath_CombatPathRequestLanding_CombatPathDestinationLocation(&registerCombatPath_Landing_Location);
+    AutoRegisterCombatObject_ctor_CombatPathT_CombatCoveredPath_CombatPathRequestLanding(&registerCombatPath_Landing_Location_at_8);
+    AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatPath_CombatPathRequestLanding(&registerCombatPath_Landing_Location_at_10);
+    AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathRequestLanding(&registerCombatPath_Landing_Location_at_18);
+    registerCombatPath_Landing_Location.vtable = &AutoRegisterCombatPath_vftable_CombatPathRequestLanding_CombatPathDestinationLocation_CombatPath;
+    registerCombatPath_Landing_Location_at_8.vtable = &AutoRegisterCombatPath_vftable_CombatPathRequestLanding_CombatPathDestinationLocation_CombatCoveredPath;
+    registerCombatPath_Landing_Location_at_10.vtable = &AutoRegisterCombatPath_vftable_CombatPathRequestLanding_CombatPathDestinationLocation_CombatSharedPathT_CombatPath;
+    registerCombatPath_Landing_Location_at_18.vtable = &AutoRegisterCombatPath_vftable_CombatPathRequestLanding;
     return atexit_atonexit(atexit_registerCombatPath_Landing_Location);
 }
 }   // namespace ns_init_registerCombatPath_Landing_Location
@@ -827,30 +1784,30 @@ extern StaticObject registerCombatPath_Multi_Locations;
 extern StaticObject registerCombatPath_Multi_Locations_at_8;
 extern StaticObject registerCombatPath_Multi_Locations_at_10;
 extern StaticObject registerCombatPath_Multi_Locations_at_18;
-extern char AutoRegisterCombatPath_vftable_13;
-extern char AutoRegisterCombatPath_vftable_14;
-extern char AutoRegisterCombatPath_vftable_15;
-extern char AutoRegisterCombatPath_vftable_16;
+extern char AutoRegisterCombatPath_vftable_CombatPathRequestMultiGoal_CombatPathDestinationLocations_CombatPath;
+extern char AutoRegisterCombatPath_vftable_CombatPathRequestMultiGoal_CombatPathDestinationLocations_CombatCoveredPath;
+extern char AutoRegisterCombatPath_vftable_CombatPathRequestMultiGoal_CombatPathDestinationLocations_CombatSharedPathT_CombatPath;
+extern char AutoRegisterCombatPath_vftable_CombatPathRequestMultiGoal;
 
 void atexit_registerCombatPath_Multi_Locations();
 
-void AutoRegisterCombatObject_ctor_CombatPathUtilities_63(StaticObject* object);
-void AutoRegisterCombatObject_ctor_CombatPathUtilities_45(StaticObject* object);
-void AutoRegisterCombatObject_ctor_CombatPathUtilities_27(StaticObject* object);
-void AutoRegisterCombatObject_ctor_CombatPathUtilities_9(StaticObject* object);
+void AutoRegisterCombatObject_ctor_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations(StaticObject* object);
+void AutoRegisterCombatObject_ctor_CombatPathT_CombatCoveredPath_CombatPathRequestMultiGoal(StaticObject* object);
+void AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatPath_CombatPathUtilities_5(StaticObject* object);
+void AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathUtilities_6(StaticObject* object);
 int atexit_atonexit(void (*callback)());
 
 // Static initialiser: constructs four registered objects, sets their vtables, registers the cleanup.
 int init_registerCombatPath_Multi_Locations()
 {
-    AutoRegisterCombatObject_ctor_CombatPathUtilities_63(&registerCombatPath_Multi_Locations);
-    AutoRegisterCombatObject_ctor_CombatPathUtilities_45(&registerCombatPath_Multi_Locations_at_8);
-    AutoRegisterCombatObject_ctor_CombatPathUtilities_27(&registerCombatPath_Multi_Locations_at_10);
-    AutoRegisterCombatObject_ctor_CombatPathUtilities_9(&registerCombatPath_Multi_Locations_at_18);
-    registerCombatPath_Multi_Locations.vtable = &AutoRegisterCombatPath_vftable_13;
-    registerCombatPath_Multi_Locations_at_8.vtable = &AutoRegisterCombatPath_vftable_14;
-    registerCombatPath_Multi_Locations_at_10.vtable = &AutoRegisterCombatPath_vftable_15;
-    registerCombatPath_Multi_Locations_at_18.vtable = &AutoRegisterCombatPath_vftable_16;
+    AutoRegisterCombatObject_ctor_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations(&registerCombatPath_Multi_Locations);
+    AutoRegisterCombatObject_ctor_CombatPathT_CombatCoveredPath_CombatPathRequestMultiGoal(&registerCombatPath_Multi_Locations_at_8);
+    AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatPath_CombatPathUtilities_5(&registerCombatPath_Multi_Locations_at_10);
+    AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathUtilities_6(&registerCombatPath_Multi_Locations_at_18);
+    registerCombatPath_Multi_Locations.vtable = &AutoRegisterCombatPath_vftable_CombatPathRequestMultiGoal_CombatPathDestinationLocations_CombatPath;
+    registerCombatPath_Multi_Locations_at_8.vtable = &AutoRegisterCombatPath_vftable_CombatPathRequestMultiGoal_CombatPathDestinationLocations_CombatCoveredPath;
+    registerCombatPath_Multi_Locations_at_10.vtable = &AutoRegisterCombatPath_vftable_CombatPathRequestMultiGoal_CombatPathDestinationLocations_CombatSharedPathT_CombatPath;
+    registerCombatPath_Multi_Locations_at_18.vtable = &AutoRegisterCombatPath_vftable_CombatPathRequestMultiGoal;
     return atexit_atonexit(atexit_registerCombatPath_Multi_Locations);
 }
 }   // namespace ns_init_registerCombatPath_Multi_Locations
@@ -866,30 +1823,30 @@ extern StaticObject registerCombatPath_Multi_Refs;
 extern StaticObject registerCombatPath_Multi_Refs_at_8;
 extern StaticObject registerCombatPath_Multi_Refs_at_10;
 extern StaticObject registerCombatPath_Multi_Refs_at_18;
-extern char AutoRegisterCombatPath_vftable_17;
-extern char AutoRegisterCombatPath_vftable_18;
-extern char AutoRegisterCombatPath_vftable_19;
-extern char AutoRegisterCombatPath_vftable_20;
+extern char AutoRegisterCombatPath_vftable_CombatPathRequestMultiGoal_CombatPathDestinationRefs_CombatPath;
+extern char AutoRegisterCombatPath_vftable_CombatPathRequestMultiGoal_CombatPathDestinationRefs_CombatCoveredPath;
+extern char AutoRegisterCombatPath_vftable_CombatPathRequestMultiGoal_CombatPathDestinationRefs_CombatSharedPathT_CombatPath;
+extern char AutoRegisterCombatPath_vftable_CombatPathRequestMultiGoal_CombatPathDestinationRefs_CombatSharedPathT_CombatCoveredPath;
 
 void atexit_registerCombatPath_Multi_Refs();
 
-void AutoRegisterCombatObject_ctor_CombatPathUtilities_64(StaticObject* object);
-void AutoRegisterCombatObject_ctor_CombatPathUtilities_46(StaticObject* object);
-void AutoRegisterCombatObject_ctor_CombatPathUtilities_28(StaticObject* object);
-void AutoRegisterCombatObject_ctor_CombatPathUtilities_10(StaticObject* object);
+void AutoRegisterCombatObject_ctor_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs(StaticObject* object);
+void AutoRegisterCombatObject_ctor_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs(StaticObject* object);
+void AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatPath_CombatPathUtilities_6(StaticObject* object);
+void AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathUtilities_7(StaticObject* object);
 int atexit_atonexit(void (*callback)());
 
 // Static initialiser: constructs four registered objects, sets their vtables, registers the cleanup.
 int init_registerCombatPath_Multi_Refs()
 {
-    AutoRegisterCombatObject_ctor_CombatPathUtilities_64(&registerCombatPath_Multi_Refs);
-    AutoRegisterCombatObject_ctor_CombatPathUtilities_46(&registerCombatPath_Multi_Refs_at_8);
-    AutoRegisterCombatObject_ctor_CombatPathUtilities_28(&registerCombatPath_Multi_Refs_at_10);
-    AutoRegisterCombatObject_ctor_CombatPathUtilities_10(&registerCombatPath_Multi_Refs_at_18);
-    registerCombatPath_Multi_Refs.vtable = &AutoRegisterCombatPath_vftable_17;
-    registerCombatPath_Multi_Refs_at_8.vtable = &AutoRegisterCombatPath_vftable_18;
-    registerCombatPath_Multi_Refs_at_10.vtable = &AutoRegisterCombatPath_vftable_19;
-    registerCombatPath_Multi_Refs_at_18.vtable = &AutoRegisterCombatPath_vftable_20;
+    AutoRegisterCombatObject_ctor_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs(&registerCombatPath_Multi_Refs);
+    AutoRegisterCombatObject_ctor_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs(&registerCombatPath_Multi_Refs_at_8);
+    AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatPath_CombatPathUtilities_6(&registerCombatPath_Multi_Refs_at_10);
+    AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathUtilities_7(&registerCombatPath_Multi_Refs_at_18);
+    registerCombatPath_Multi_Refs.vtable = &AutoRegisterCombatPath_vftable_CombatPathRequestMultiGoal_CombatPathDestinationRefs_CombatPath;
+    registerCombatPath_Multi_Refs_at_8.vtable = &AutoRegisterCombatPath_vftable_CombatPathRequestMultiGoal_CombatPathDestinationRefs_CombatCoveredPath;
+    registerCombatPath_Multi_Refs_at_10.vtable = &AutoRegisterCombatPath_vftable_CombatPathRequestMultiGoal_CombatPathDestinationRefs_CombatSharedPathT_CombatPath;
+    registerCombatPath_Multi_Refs_at_18.vtable = &AutoRegisterCombatPath_vftable_CombatPathRequestMultiGoal_CombatPathDestinationRefs_CombatSharedPathT_CombatCoveredPath;
     return atexit_atonexit(atexit_registerCombatPath_Multi_Refs);
 }
 }   // namespace ns_init_registerCombatPath_Multi_Refs
@@ -905,30 +1862,30 @@ extern StaticObject registerCombatPath_Orbit_Location;
 extern StaticObject registerCombatPath_Orbit_Location_at_8;
 extern StaticObject registerCombatPath_Orbit_Location_at_10;
 extern StaticObject registerCombatPath_Orbit_Location_at_18;
-extern char AutoRegisterCombatPath_vftable_49;
-extern char AutoRegisterCombatPath_vftable_50;
-extern char AutoRegisterCombatPath_vftable_51;
-extern char AutoRegisterCombatPath_vftable_52;
+extern char AutoRegisterCombatPath_vftable_CombatPathRequestOrbit_CombatPathDestinationLocation_CombatPath;
+extern char AutoRegisterCombatPath_vftable_CombatPathRequestOrbit_CombatPathDestinationLocation_CombatCoveredPath;
+extern char AutoRegisterCombatPath_vftable_CombatPathRequestOrbit_CombatPathDestinationLocation_CombatSharedPathT_CombatPath;
+extern char AutoRegisterCombatPath_vftable_CombatPathRequestOrbit_CombatPathDestinationLocation_CombatSharedPathT_CombatCoveredPath;
 
 void atexit_registerCombatPath_Orbit_Location();
 
-void AutoRegisterCombatObject_ctor_CombatPathUtilities_65(StaticObject* object);
-void AutoRegisterCombatObject_ctor_CombatPathUtilities_47(StaticObject* object);
-void AutoRegisterCombatObject_ctor_CombatPathUtilities_29(StaticObject* object);
-void AutoRegisterCombatObject_ctor_CombatPathUtilities_11(StaticObject* object);
+void AutoRegisterCombatObject_ctor_CombatPath_CombatPathRequestOrbit_CombatPathDestinationLocation(StaticObject* object);
+void AutoRegisterCombatObject_ctor_CombatCoveredPath_CombatPathRequestOrbit_CombatPathDestinationLocation(StaticObject* object);
+void AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatPath_CombatPathRequestOrbit(StaticObject* object);
+void AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathRequestOrbit(StaticObject* object);
 int atexit_atonexit(void (*callback)());
 
 // Static initialiser: constructs four registered objects, sets their vtables, registers the cleanup.
 int init_registerCombatPath_Orbit_Location()
 {
-    AutoRegisterCombatObject_ctor_CombatPathUtilities_65(&registerCombatPath_Orbit_Location);
-    AutoRegisterCombatObject_ctor_CombatPathUtilities_47(&registerCombatPath_Orbit_Location_at_8);
-    AutoRegisterCombatObject_ctor_CombatPathUtilities_29(&registerCombatPath_Orbit_Location_at_10);
-    AutoRegisterCombatObject_ctor_CombatPathUtilities_11(&registerCombatPath_Orbit_Location_at_18);
-    registerCombatPath_Orbit_Location.vtable = &AutoRegisterCombatPath_vftable_49;
-    registerCombatPath_Orbit_Location_at_8.vtable = &AutoRegisterCombatPath_vftable_50;
-    registerCombatPath_Orbit_Location_at_10.vtable = &AutoRegisterCombatPath_vftable_51;
-    registerCombatPath_Orbit_Location_at_18.vtable = &AutoRegisterCombatPath_vftable_52;
+    AutoRegisterCombatObject_ctor_CombatPath_CombatPathRequestOrbit_CombatPathDestinationLocation(&registerCombatPath_Orbit_Location);
+    AutoRegisterCombatObject_ctor_CombatCoveredPath_CombatPathRequestOrbit_CombatPathDestinationLocation(&registerCombatPath_Orbit_Location_at_8);
+    AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatPath_CombatPathRequestOrbit(&registerCombatPath_Orbit_Location_at_10);
+    AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathRequestOrbit(&registerCombatPath_Orbit_Location_at_18);
+    registerCombatPath_Orbit_Location.vtable = &AutoRegisterCombatPath_vftable_CombatPathRequestOrbit_CombatPathDestinationLocation_CombatPath;
+    registerCombatPath_Orbit_Location_at_8.vtable = &AutoRegisterCombatPath_vftable_CombatPathRequestOrbit_CombatPathDestinationLocation_CombatCoveredPath;
+    registerCombatPath_Orbit_Location_at_10.vtable = &AutoRegisterCombatPath_vftable_CombatPathRequestOrbit_CombatPathDestinationLocation_CombatSharedPathT_CombatPath;
+    registerCombatPath_Orbit_Location_at_18.vtable = &AutoRegisterCombatPath_vftable_CombatPathRequestOrbit_CombatPathDestinationLocation_CombatSharedPathT_CombatCoveredPath;
     return atexit_atonexit(atexit_registerCombatPath_Orbit_Location);
 }
 }   // namespace ns_init_registerCombatPath_Orbit_Location
@@ -944,30 +1901,30 @@ extern StaticObject registerCombatPath_Rotate_Location;
 extern StaticObject registerCombatPath_Rotate_Location_at_8;
 extern StaticObject registerCombatPath_Rotate_Location_at_10;
 extern StaticObject registerCombatPath_Rotate_Location_at_18;
-extern char AutoRegisterCombatPath_vftable_33;
-extern char AutoRegisterCombatPath_vftable_34;
-extern char AutoRegisterCombatPath_vftable_35;
-extern char AutoRegisterCombatPath_vftable_36;
+extern char AutoRegisterCombatPath_vftable_CombatPathRequestRotatePath_CombatPathDestinationLocation_CombatPath;
+extern char AutoRegisterCombatPath_vftable_CombatPathRequestRotatePath_CombatPathDestinationLocation_CombatCoveredPath;
+extern char AutoRegisterCombatPath_vftable_CombatPathRequestRotatePath_CombatPathDestinationLocation_CombatSharedPathT_CombatPath;
+extern char AutoRegisterCombatPath_vftable_CombatPathRequestRotatePath;
 
 void atexit_registerCombatPath_Rotate_Location();
 
-void AutoRegisterCombatObject_ctor_CombatPathUtilities_66(StaticObject* object);
-void AutoRegisterCombatObject_ctor_CombatPathUtilities_48(StaticObject* object);
-void AutoRegisterCombatObject_ctor_CombatPathUtilities_30(StaticObject* object);
-void AutoRegisterCombatObject_ctor_CombatPathUtilities_12(StaticObject* object);
+void AutoRegisterCombatObject_ctor_CombatPath_CombatPathRequestRotatePath_CombatPathDestinationLocation(StaticObject* object);
+void AutoRegisterCombatObject_ctor_CombatPathT_CombatCoveredPath_CombatPathRequestRotatePath(StaticObject* object);
+void AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatPath_CombatPathRequestRotatePath(StaticObject* object);
+void AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathRequestRotatePath(StaticObject* object);
 int atexit_atonexit(void (*callback)());
 
 // Static initialiser: constructs four registered objects, sets their vtables, registers the cleanup.
 int init_registerCombatPath_Rotate_Location()
 {
-    AutoRegisterCombatObject_ctor_CombatPathUtilities_66(&registerCombatPath_Rotate_Location);
-    AutoRegisterCombatObject_ctor_CombatPathUtilities_48(&registerCombatPath_Rotate_Location_at_8);
-    AutoRegisterCombatObject_ctor_CombatPathUtilities_30(&registerCombatPath_Rotate_Location_at_10);
-    AutoRegisterCombatObject_ctor_CombatPathUtilities_12(&registerCombatPath_Rotate_Location_at_18);
-    registerCombatPath_Rotate_Location.vtable = &AutoRegisterCombatPath_vftable_33;
-    registerCombatPath_Rotate_Location_at_8.vtable = &AutoRegisterCombatPath_vftable_34;
-    registerCombatPath_Rotate_Location_at_10.vtable = &AutoRegisterCombatPath_vftable_35;
-    registerCombatPath_Rotate_Location_at_18.vtable = &AutoRegisterCombatPath_vftable_36;
+    AutoRegisterCombatObject_ctor_CombatPath_CombatPathRequestRotatePath_CombatPathDestinationLocation(&registerCombatPath_Rotate_Location);
+    AutoRegisterCombatObject_ctor_CombatPathT_CombatCoveredPath_CombatPathRequestRotatePath(&registerCombatPath_Rotate_Location_at_8);
+    AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatPath_CombatPathRequestRotatePath(&registerCombatPath_Rotate_Location_at_10);
+    AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathRequestRotatePath(&registerCombatPath_Rotate_Location_at_18);
+    registerCombatPath_Rotate_Location.vtable = &AutoRegisterCombatPath_vftable_CombatPathRequestRotatePath_CombatPathDestinationLocation_CombatPath;
+    registerCombatPath_Rotate_Location_at_8.vtable = &AutoRegisterCombatPath_vftable_CombatPathRequestRotatePath_CombatPathDestinationLocation_CombatCoveredPath;
+    registerCombatPath_Rotate_Location_at_10.vtable = &AutoRegisterCombatPath_vftable_CombatPathRequestRotatePath_CombatPathDestinationLocation_CombatSharedPathT_CombatPath;
+    registerCombatPath_Rotate_Location_at_18.vtable = &AutoRegisterCombatPath_vftable_CombatPathRequestRotatePath;
     return atexit_atonexit(atexit_registerCombatPath_Rotate_Location);
 }
 }   // namespace ns_init_registerCombatPath_Rotate_Location
@@ -983,30 +1940,30 @@ extern StaticObject registerCombatPath_Standard_Actor;
 extern StaticObject registerCombatPath_Standard_Actor_at_8;
 extern StaticObject registerCombatPath_Standard_Actor_at_10;
 extern StaticObject registerCombatPath_Standard_Actor_at_18;
-extern char AutoRegisterCombatPath_vftable_9;
-extern char AutoRegisterCombatPath_vftable_10;
-extern char AutoRegisterCombatPath_vftable_11;
-extern char AutoRegisterCombatPath_vftable_12;
+extern char AutoRegisterCombatPath_vftable_CombatPathRequestStandard_CombatPathDestinationActor_CombatPath;
+extern char AutoRegisterCombatPath_vftable_CombatPathRequestStandard_CombatPathDestinationActor_CombatCoveredPath;
+extern char AutoRegisterCombatPath_vftable_CombatPathRequestStandard_CombatPathDestinationActor_CombatSharedPathT_CombatPath;
+extern char AutoRegisterCombatPath_vftable_CombatPathRequestStandard_CombatPathDestinationActor_CombatSharedPathT_CombatCoveredPath;
 
 void atexit_registerCombatPath_Standard_Actor();
 
-void AutoRegisterCombatObject_ctor_CombatPathUtilities_67(StaticObject* object);
-void AutoRegisterCombatObject_ctor_CombatPathUtilities_49(StaticObject* object);
-void AutoRegisterCombatObject_ctor_CombatPathUtilities_31(StaticObject* object);
-void AutoRegisterCombatObject_ctor_CombatPathUtilities_13(StaticObject* object);
+void AutoRegisterCombatObject_ctor_CombatPath_CombatPathRequestStandard_CombatPathDestinationActor(StaticObject* object);
+void AutoRegisterCombatObject_ctor_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationActor(StaticObject* object);
+void AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatPath_CombatPathUtilities_7(StaticObject* object);
+void AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathUtilities_8(StaticObject* object);
 int atexit_atonexit(void (*callback)());
 
 // Static initialiser: constructs four registered objects, sets their vtables, registers the cleanup.
 int init_registerCombatPath_Standard_Actor()
 {
-    AutoRegisterCombatObject_ctor_CombatPathUtilities_67(&registerCombatPath_Standard_Actor);
-    AutoRegisterCombatObject_ctor_CombatPathUtilities_49(&registerCombatPath_Standard_Actor_at_8);
-    AutoRegisterCombatObject_ctor_CombatPathUtilities_31(&registerCombatPath_Standard_Actor_at_10);
-    AutoRegisterCombatObject_ctor_CombatPathUtilities_13(&registerCombatPath_Standard_Actor_at_18);
-    registerCombatPath_Standard_Actor.vtable = &AutoRegisterCombatPath_vftable_9;
-    registerCombatPath_Standard_Actor_at_8.vtable = &AutoRegisterCombatPath_vftable_10;
-    registerCombatPath_Standard_Actor_at_10.vtable = &AutoRegisterCombatPath_vftable_11;
-    registerCombatPath_Standard_Actor_at_18.vtable = &AutoRegisterCombatPath_vftable_12;
+    AutoRegisterCombatObject_ctor_CombatPath_CombatPathRequestStandard_CombatPathDestinationActor(&registerCombatPath_Standard_Actor);
+    AutoRegisterCombatObject_ctor_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationActor(&registerCombatPath_Standard_Actor_at_8);
+    AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatPath_CombatPathUtilities_7(&registerCombatPath_Standard_Actor_at_10);
+    AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathUtilities_8(&registerCombatPath_Standard_Actor_at_18);
+    registerCombatPath_Standard_Actor.vtable = &AutoRegisterCombatPath_vftable_CombatPathRequestStandard_CombatPathDestinationActor_CombatPath;
+    registerCombatPath_Standard_Actor_at_8.vtable = &AutoRegisterCombatPath_vftable_CombatPathRequestStandard_CombatPathDestinationActor_CombatCoveredPath;
+    registerCombatPath_Standard_Actor_at_10.vtable = &AutoRegisterCombatPath_vftable_CombatPathRequestStandard_CombatPathDestinationActor_CombatSharedPathT_CombatPath;
+    registerCombatPath_Standard_Actor_at_18.vtable = &AutoRegisterCombatPath_vftable_CombatPathRequestStandard_CombatPathDestinationActor_CombatSharedPathT_CombatCoveredPath;
     return atexit_atonexit(atexit_registerCombatPath_Standard_Actor);
 }
 }   // namespace ns_init_registerCombatPath_Standard_Actor
@@ -1022,30 +1979,30 @@ extern StaticObject registerCombatPath_Standard_Location;
 extern StaticObject registerCombatPath_Standard_Location_at_8;
 extern StaticObject registerCombatPath_Standard_Location_at_10;
 extern StaticObject registerCombatPath_Standard_Location_at_18;
-extern char AutoRegisterCombatPath_vftable;
-extern char AutoRegisterCombatPath_vftable_2;
-extern char AutoRegisterCombatPath_vftable_3;
-extern char AutoRegisterCombatPath_vftable_4;
+extern char AutoRegisterCombatPath_vftable_CombatPathRequestStandard_CombatPathDestinationLocation_CombatPath;
+extern char AutoRegisterCombatPath_vftable_CombatPathRequestStandard_CombatPathDestinationLocation_CombatCoveredPath;
+extern char AutoRegisterCombatPath_vftable_CombatPathRequestStandard_CombatPathDestinationLocation_CombatSharedPathT_CombatPath;
+extern char AutoRegisterCombatPath_vftable_CombatPathRequestStandard;
 
 void atexit_registerCombatPath_Standard_Location();
 
-void AutoRegisterCombatObject_ctor_CombatPathUtilities_68(StaticObject* object);
-void AutoRegisterCombatObject_ctor_CombatPathUtilities_50(StaticObject* object);
-void AutoRegisterCombatObject_ctor_CombatPathUtilities_32(StaticObject* object);
-void AutoRegisterCombatObject_ctor_CombatPathUtilities_14(StaticObject* object);
+void AutoRegisterCombatObject_ctor_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation(StaticObject* object);
+void AutoRegisterCombatObject_ctor_CombatPathT_CombatCoveredPath_CombatPathRequestStandard(StaticObject* object);
+void AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatPath_CombatPathUtilities_8(StaticObject* object);
+void AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathUtilities_9(StaticObject* object);
 int atexit_atonexit(void (*callback)());
 
 // Static initialiser: constructs four registered objects, sets their vtables, registers the cleanup.
 int init_registerCombatPath_Standard_Location()
 {
-    AutoRegisterCombatObject_ctor_CombatPathUtilities_68(&registerCombatPath_Standard_Location);
-    AutoRegisterCombatObject_ctor_CombatPathUtilities_50(&registerCombatPath_Standard_Location_at_8);
-    AutoRegisterCombatObject_ctor_CombatPathUtilities_32(&registerCombatPath_Standard_Location_at_10);
-    AutoRegisterCombatObject_ctor_CombatPathUtilities_14(&registerCombatPath_Standard_Location_at_18);
-    registerCombatPath_Standard_Location.vtable = &AutoRegisterCombatPath_vftable;
-    registerCombatPath_Standard_Location_at_8.vtable = &AutoRegisterCombatPath_vftable_2;
-    registerCombatPath_Standard_Location_at_10.vtable = &AutoRegisterCombatPath_vftable_3;
-    registerCombatPath_Standard_Location_at_18.vtable = &AutoRegisterCombatPath_vftable_4;
+    AutoRegisterCombatObject_ctor_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation(&registerCombatPath_Standard_Location);
+    AutoRegisterCombatObject_ctor_CombatPathT_CombatCoveredPath_CombatPathRequestStandard(&registerCombatPath_Standard_Location_at_8);
+    AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatPath_CombatPathUtilities_8(&registerCombatPath_Standard_Location_at_10);
+    AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathUtilities_9(&registerCombatPath_Standard_Location_at_18);
+    registerCombatPath_Standard_Location.vtable = &AutoRegisterCombatPath_vftable_CombatPathRequestStandard_CombatPathDestinationLocation_CombatPath;
+    registerCombatPath_Standard_Location_at_8.vtable = &AutoRegisterCombatPath_vftable_CombatPathRequestStandard_CombatPathDestinationLocation_CombatCoveredPath;
+    registerCombatPath_Standard_Location_at_10.vtable = &AutoRegisterCombatPath_vftable_CombatPathRequestStandard_CombatPathDestinationLocation_CombatSharedPathT_CombatPath;
+    registerCombatPath_Standard_Location_at_18.vtable = &AutoRegisterCombatPath_vftable_CombatPathRequestStandard;
     return atexit_atonexit(atexit_registerCombatPath_Standard_Location);
 }
 }   // namespace ns_init_registerCombatPath_Standard_Location
@@ -1061,30 +2018,30 @@ extern StaticObject registerCombatPath_Standard_Ref;
 extern StaticObject registerCombatPath_Standard_Ref_at_8;
 extern StaticObject registerCombatPath_Standard_Ref_at_10;
 extern StaticObject registerCombatPath_Standard_Ref_at_18;
-extern char AutoRegisterCombatPath_vftable_5;
-extern char AutoRegisterCombatPath_vftable_6;
-extern char AutoRegisterCombatPath_vftable_7;
-extern char AutoRegisterCombatPath_vftable_8;
+extern char AutoRegisterCombatPath_vftable_CombatPathRequestStandard_CombatPathDestinationRef_CombatPath;
+extern char AutoRegisterCombatPath_vftable_CombatPathRequestStandard_CombatPathDestinationRef_CombatCoveredPath;
+extern char AutoRegisterCombatPath_vftable_CombatPathRequestStandard_CombatPathDestinationRef_CombatSharedPathT_CombatPath;
+extern char AutoRegisterCombatPath_vftable_CombatPathRequestStandard_CombatPathDestinationRef_CombatSharedPathT_CombatCoveredPath;
 
 void atexit_registerCombatPath_Standard_Ref();
 
-void AutoRegisterCombatObject_ctor_CombatPathUtilities_69(StaticObject* object);
-void AutoRegisterCombatObject_ctor_CombatPathUtilities_51(StaticObject* object);
-void AutoRegisterCombatObject_ctor_CombatPathUtilities_33(StaticObject* object);
-void AutoRegisterCombatObject_ctor_CombatPathUtilities_15(StaticObject* object);
+void AutoRegisterCombatObject_ctor_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef(StaticObject* object);
+void AutoRegisterCombatObject_ctor_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef(StaticObject* object);
+void AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatPath_CombatPathUtilities_9(StaticObject* object);
+void AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathUtilities_10(StaticObject* object);
 int atexit_atonexit(void (*callback)());
 
 // Static initialiser: constructs four registered objects, sets their vtables, registers the cleanup.
 int init_registerCombatPath_Standard_Ref()
 {
-    AutoRegisterCombatObject_ctor_CombatPathUtilities_69(&registerCombatPath_Standard_Ref);
-    AutoRegisterCombatObject_ctor_CombatPathUtilities_51(&registerCombatPath_Standard_Ref_at_8);
-    AutoRegisterCombatObject_ctor_CombatPathUtilities_33(&registerCombatPath_Standard_Ref_at_10);
-    AutoRegisterCombatObject_ctor_CombatPathUtilities_15(&registerCombatPath_Standard_Ref_at_18);
-    registerCombatPath_Standard_Ref.vtable = &AutoRegisterCombatPath_vftable_5;
-    registerCombatPath_Standard_Ref_at_8.vtable = &AutoRegisterCombatPath_vftable_6;
-    registerCombatPath_Standard_Ref_at_10.vtable = &AutoRegisterCombatPath_vftable_7;
-    registerCombatPath_Standard_Ref_at_18.vtable = &AutoRegisterCombatPath_vftable_8;
+    AutoRegisterCombatObject_ctor_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef(&registerCombatPath_Standard_Ref);
+    AutoRegisterCombatObject_ctor_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef(&registerCombatPath_Standard_Ref_at_8);
+    AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatPath_CombatPathUtilities_9(&registerCombatPath_Standard_Ref_at_10);
+    AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathUtilities_10(&registerCombatPath_Standard_Ref_at_18);
+    registerCombatPath_Standard_Ref.vtable = &AutoRegisterCombatPath_vftable_CombatPathRequestStandard_CombatPathDestinationRef_CombatPath;
+    registerCombatPath_Standard_Ref_at_8.vtable = &AutoRegisterCombatPath_vftable_CombatPathRequestStandard_CombatPathDestinationRef_CombatCoveredPath;
+    registerCombatPath_Standard_Ref_at_10.vtable = &AutoRegisterCombatPath_vftable_CombatPathRequestStandard_CombatPathDestinationRef_CombatSharedPathT_CombatPath;
+    registerCombatPath_Standard_Ref_at_18.vtable = &AutoRegisterCombatPath_vftable_CombatPathRequestStandard_CombatPathDestinationRef_CombatSharedPathT_CombatCoveredPath;
     return atexit_atonexit(atexit_registerCombatPath_Standard_Ref);
 }
 }   // namespace ns_init_registerCombatPath_Standard_Ref
@@ -1100,30 +2057,30 @@ extern StaticObject registerCombatPath_Straight_Location;
 extern StaticObject registerCombatPath_Straight_Location_at_8;
 extern StaticObject registerCombatPath_Straight_Location_at_10;
 extern StaticObject registerCombatPath_Straight_Location_at_18;
-extern char AutoRegisterCombatPath_vftable_29;
-extern char AutoRegisterCombatPath_vftable_30;
-extern char AutoRegisterCombatPath_vftable_31;
-extern char AutoRegisterCombatPath_vftable_32;
+extern char AutoRegisterCombatPath_vftable_CombatPathRequestStraightPath_CombatPathDestinationLocation_CombatPath;
+extern char AutoRegisterCombatPath_vftable_CombatPathRequestStraightPath_CombatPathDestinationLocation_CombatCoveredPath;
+extern char AutoRegisterCombatPath_vftable_CombatPathRequestStraightPath_CombatPathDestinationLocation_CombatSharedPathT_CombatPath;
+extern char AutoRegisterCombatPath_vftable_CombatPathRequestStraightPath;
 
 void atexit_registerCombatPath_Straight_Location();
 
-void AutoRegisterCombatObject_ctor_CombatPathUtilities_70(StaticObject* object);
-void AutoRegisterCombatObject_ctor_CombatPathUtilities_52(StaticObject* object);
-void AutoRegisterCombatObject_ctor_CombatPathUtilities_34(StaticObject* object);
-void AutoRegisterCombatObject_ctor_CombatPathUtilities_16(StaticObject* object);
+void AutoRegisterCombatObject_ctor_CombatPath_CombatPathRequestStraightPath_CombatPathDestinationLocation(StaticObject* object);
+void AutoRegisterCombatObject_ctor_CombatPathT_CombatCoveredPath_CombatPathRequestStraightPath(StaticObject* object);
+void AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatPath_CombatPathRequestStraightPath(StaticObject* object);
+void AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStraightPath(StaticObject* object);
 int atexit_atonexit(void (*callback)());
 
 // Static initialiser: constructs four registered objects, sets their vtables, registers the cleanup.
 int init_registerCombatPath_Straight_Location()
 {
-    AutoRegisterCombatObject_ctor_CombatPathUtilities_70(&registerCombatPath_Straight_Location);
-    AutoRegisterCombatObject_ctor_CombatPathUtilities_52(&registerCombatPath_Straight_Location_at_8);
-    AutoRegisterCombatObject_ctor_CombatPathUtilities_34(&registerCombatPath_Straight_Location_at_10);
-    AutoRegisterCombatObject_ctor_CombatPathUtilities_16(&registerCombatPath_Straight_Location_at_18);
-    registerCombatPath_Straight_Location.vtable = &AutoRegisterCombatPath_vftable_29;
-    registerCombatPath_Straight_Location_at_8.vtable = &AutoRegisterCombatPath_vftable_30;
-    registerCombatPath_Straight_Location_at_10.vtable = &AutoRegisterCombatPath_vftable_31;
-    registerCombatPath_Straight_Location_at_18.vtable = &AutoRegisterCombatPath_vftable_32;
+    AutoRegisterCombatObject_ctor_CombatPath_CombatPathRequestStraightPath_CombatPathDestinationLocation(&registerCombatPath_Straight_Location);
+    AutoRegisterCombatObject_ctor_CombatPathT_CombatCoveredPath_CombatPathRequestStraightPath(&registerCombatPath_Straight_Location_at_8);
+    AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatPath_CombatPathRequestStraightPath(&registerCombatPath_Straight_Location_at_10);
+    AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStraightPath(&registerCombatPath_Straight_Location_at_18);
+    registerCombatPath_Straight_Location.vtable = &AutoRegisterCombatPath_vftable_CombatPathRequestStraightPath_CombatPathDestinationLocation_CombatPath;
+    registerCombatPath_Straight_Location_at_8.vtable = &AutoRegisterCombatPath_vftable_CombatPathRequestStraightPath_CombatPathDestinationLocation_CombatCoveredPath;
+    registerCombatPath_Straight_Location_at_10.vtable = &AutoRegisterCombatPath_vftable_CombatPathRequestStraightPath_CombatPathDestinationLocation_CombatSharedPathT_CombatPath;
+    registerCombatPath_Straight_Location_at_18.vtable = &AutoRegisterCombatPath_vftable_CombatPathRequestStraightPath;
     return atexit_atonexit(atexit_registerCombatPath_Straight_Location);
 }
 }   // namespace ns_init_registerCombatPath_Straight_Location
@@ -1139,30 +2096,30 @@ extern StaticObject registerCombatPath_WeightedMulti_Locations;
 extern StaticObject registerCombatPath_WeightedMulti_Locations_at_8;
 extern StaticObject registerCombatPath_WeightedMulti_Locations_at_10;
 extern StaticObject registerCombatPath_WeightedMulti_Locations_at_18;
-extern char AutoRegisterCombatPath_vftable_21;
-extern char AutoRegisterCombatPath_vftable_22;
-extern char AutoRegisterCombatPath_vftable_23;
-extern char AutoRegisterCombatPath_vftable_24;
+extern char AutoRegisterCombatPath_vftable_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations_CombatPath;
+extern char AutoRegisterCombatPath_vftable_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations_CombatCoveredPath;
+extern char AutoRegisterCombatPath_vftable;
+extern char AutoRegisterCombatPath_vftable_2;
 
 void atexit_registerCombatPath_WeightedMulti_Locations();
 
-void AutoRegisterCombatObject_ctor_CombatPathUtilities_71(StaticObject* object);
-void AutoRegisterCombatObject_ctor_CombatPathUtilities_53(StaticObject* object);
-void AutoRegisterCombatObject_ctor_CombatPathUtilities_35(StaticObject* object);
-void AutoRegisterCombatObject_ctor_CombatPathUtilities_17(StaticObject* object);
+void AutoRegisterCombatObject_ctor_CombatPathT_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations(StaticObject* object);
+void AutoRegisterCombatObject_ctor_CombatPathT_CombatCoveredPath_CombatPathUtilities(StaticObject* object);
+void AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatPath_CombatPathUtilities_10(StaticObject* object);
+void AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathUtilities_11(StaticObject* object);
 int atexit_atonexit(void (*callback)());
 
 // Static initialiser: constructs four registered objects, sets their vtables, registers the cleanup.
 int init_registerCombatPath_WeightedMulti_Locations()
 {
-    AutoRegisterCombatObject_ctor_CombatPathUtilities_71(&registerCombatPath_WeightedMulti_Locations);
-    AutoRegisterCombatObject_ctor_CombatPathUtilities_53(&registerCombatPath_WeightedMulti_Locations_at_8);
-    AutoRegisterCombatObject_ctor_CombatPathUtilities_35(&registerCombatPath_WeightedMulti_Locations_at_10);
-    AutoRegisterCombatObject_ctor_CombatPathUtilities_17(&registerCombatPath_WeightedMulti_Locations_at_18);
-    registerCombatPath_WeightedMulti_Locations.vtable = &AutoRegisterCombatPath_vftable_21;
-    registerCombatPath_WeightedMulti_Locations_at_8.vtable = &AutoRegisterCombatPath_vftable_22;
-    registerCombatPath_WeightedMulti_Locations_at_10.vtable = &AutoRegisterCombatPath_vftable_23;
-    registerCombatPath_WeightedMulti_Locations_at_18.vtable = &AutoRegisterCombatPath_vftable_24;
+    AutoRegisterCombatObject_ctor_CombatPathT_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations(&registerCombatPath_WeightedMulti_Locations);
+    AutoRegisterCombatObject_ctor_CombatPathT_CombatCoveredPath_CombatPathUtilities(&registerCombatPath_WeightedMulti_Locations_at_8);
+    AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatPath_CombatPathUtilities_10(&registerCombatPath_WeightedMulti_Locations_at_10);
+    AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathUtilities_11(&registerCombatPath_WeightedMulti_Locations_at_18);
+    registerCombatPath_WeightedMulti_Locations.vtable = &AutoRegisterCombatPath_vftable_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations_CombatPath;
+    registerCombatPath_WeightedMulti_Locations_at_8.vtable = &AutoRegisterCombatPath_vftable_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations_CombatCoveredPath;
+    registerCombatPath_WeightedMulti_Locations_at_10.vtable = &AutoRegisterCombatPath_vftable;
+    registerCombatPath_WeightedMulti_Locations_at_18.vtable = &AutoRegisterCombatPath_vftable_2;
     return atexit_atonexit(atexit_registerCombatPath_WeightedMulti_Locations);
 }
 }   // namespace ns_init_registerCombatPath_WeightedMulti_Locations
@@ -1178,30 +2135,30 @@ extern StaticObject registerCombatPath_WeightedMulti_Refs;
 extern StaticObject registerCombatPath_WeightedMulti_Refs_at_8;
 extern StaticObject registerCombatPath_WeightedMulti_Refs_at_10;
 extern StaticObject registerCombatPath_WeightedMulti_Refs_at_18;
-extern char AutoRegisterCombatPath_vftable_25;
-extern char AutoRegisterCombatPath_vftable_26;
-extern char AutoRegisterCombatPath_vftable_27;
-extern char AutoRegisterCombatPath_vftable_28;
+extern char AutoRegisterCombatPath_vftable_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs_CombatPath;
+extern char AutoRegisterCombatPath_vftable_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs_CombatCoveredPath;
+extern char AutoRegisterCombatPath_vftable_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs_CombatSharedPathT_CombatPath;
+extern char AutoRegisterCombatPath_vftable_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs;
 
 void atexit_registerCombatPath_WeightedMulti_Refs();
 
-void AutoRegisterCombatObject_ctor_CombatPathUtilities_72(StaticObject* object);
-void AutoRegisterCombatObject_ctor_CombatPathUtilities_54(StaticObject* object);
-void AutoRegisterCombatObject_ctor_CombatPathUtilities_36(StaticObject* object);
-void AutoRegisterCombatObject_ctor_CombatPathUtilities_18(StaticObject* object);
+void AutoRegisterCombatObject_ctor_CombatPathT_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs(StaticObject* object);
+void AutoRegisterCombatObject_ctor_CombatPathT_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs(StaticObject* object);
+void AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatPath_CombatPathUtilities_11(StaticObject* object);
+void AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathUtilities_12(StaticObject* object);
 int atexit_atonexit(void (*callback)());
 
 // Static initialiser: constructs four registered objects, sets their vtables, registers the cleanup.
 int init_registerCombatPath_WeightedMulti_Refs()
 {
-    AutoRegisterCombatObject_ctor_CombatPathUtilities_72(&registerCombatPath_WeightedMulti_Refs);
-    AutoRegisterCombatObject_ctor_CombatPathUtilities_54(&registerCombatPath_WeightedMulti_Refs_at_8);
-    AutoRegisterCombatObject_ctor_CombatPathUtilities_36(&registerCombatPath_WeightedMulti_Refs_at_10);
-    AutoRegisterCombatObject_ctor_CombatPathUtilities_18(&registerCombatPath_WeightedMulti_Refs_at_18);
-    registerCombatPath_WeightedMulti_Refs.vtable = &AutoRegisterCombatPath_vftable_25;
-    registerCombatPath_WeightedMulti_Refs_at_8.vtable = &AutoRegisterCombatPath_vftable_26;
-    registerCombatPath_WeightedMulti_Refs_at_10.vtable = &AutoRegisterCombatPath_vftable_27;
-    registerCombatPath_WeightedMulti_Refs_at_18.vtable = &AutoRegisterCombatPath_vftable_28;
+    AutoRegisterCombatObject_ctor_CombatPathT_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs(&registerCombatPath_WeightedMulti_Refs);
+    AutoRegisterCombatObject_ctor_CombatPathT_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs(&registerCombatPath_WeightedMulti_Refs_at_8);
+    AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatPath_CombatPathUtilities_11(&registerCombatPath_WeightedMulti_Refs_at_10);
+    AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathUtilities_12(&registerCombatPath_WeightedMulti_Refs_at_18);
+    registerCombatPath_WeightedMulti_Refs.vtable = &AutoRegisterCombatPath_vftable_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs_CombatPath;
+    registerCombatPath_WeightedMulti_Refs_at_8.vtable = &AutoRegisterCombatPath_vftable_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs_CombatCoveredPath;
+    registerCombatPath_WeightedMulti_Refs_at_10.vtable = &AutoRegisterCombatPath_vftable_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs_CombatSharedPathT_CombatPath;
+    registerCombatPath_WeightedMulti_Refs_at_18.vtable = &AutoRegisterCombatPath_vftable_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs;
     return atexit_atonexit(atexit_registerCombatPath_WeightedMulti_Refs);
 }
 }   // namespace ns_init_registerCombatPath_WeightedMulti_Refs
@@ -1286,31 +2243,31 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatPathUtilities
 
 // @f4 0x142bedb00
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatPathUtilities {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPathUtilities {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatPathUtilities()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPathUtilities()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatPathUtilities
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPathUtilities
 
 // @f4 0x142bedb10
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatPathUtilities_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPathUtilities {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatPathUtilities_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPathUtilities()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatPathUtilities_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPathUtilities
 
 // @f4 0x142bedb20
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatPathUtilities_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPathUtilities {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatPathUtilities_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPathUtilities()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatPathUtilities_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPathUtilities
 
 // @f4 0x142bedb30
 namespace ns_atexit_autoRegisterCombatPathMovementMessageTeleportEvent {

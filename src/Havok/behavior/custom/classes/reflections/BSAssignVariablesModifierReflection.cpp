@@ -65,14 +65,14 @@ const void* getVtableBSAssignVariablesModifier()
 namespace ns_init_BSAssignVariablesModifierClass {
 extern unsigned char BSAssignVariablesModifierClass_Members[];
 extern unsigned char BSAssignVariablesModifier_Default[];
-extern unsigned char hkbModifierClass_2[];
+extern unsigned char hkbModifierClass[];
 extern unsigned char BSAssignVariablesModifierClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, void*, int64_t, int, uint32_t);
 
 void init_BSAssignVariablesModifierClass()
 {
-    hkClass_ctor(BSAssignVariablesModifierClass, "BSAssignVariablesModifier", hkbModifierClass_2, 280, 0, 0, 0, 0, BSAssignVariablesModifierClass_Members, 48, BSAssignVariablesModifier_Default, 0, 0, 1);
+    hkClass_ctor(BSAssignVariablesModifierClass, "BSAssignVariablesModifier", hkbModifierClass, 280, 0, 0, 0, 0, BSAssignVariablesModifierClass_Members, 48, BSAssignVariablesModifier_Default, 0, 0, 1);
 }
 }   // namespace ns_init_BSAssignVariablesModifierClass
 
@@ -84,13 +84,13 @@ extern void* BSAssignVariablesModifierTypeInfo_m_finishLoadedObjectFunction;
 extern void* BSAssignVariablesModifierTypeInfo_m_cleanupLoadedObjectFunction;
 extern void* BSAssignVariablesModifierTypeInfo_m_vtable;
 extern unsigned __int64 BSAssignVariablesModifierTypeInfo_m_size;
-void* getVtableBSAssignVariablesModifier_BSAssignVariablesModifierReflection();
+void* getVtableBSAssignVariablesModifier();
 void finishLoadedObjectBSAssignVariablesModifier(void* apObject);
 void cleanupLoadedObjectBSAssignVariablesModifier(void* apObject);
 
 void init_BSAssignVariablesModifierTypeInfo()
 {
-	void* pType = getVtableBSAssignVariablesModifier_BSAssignVariablesModifierReflection();
+	void* pType = getVtableBSAssignVariablesModifier();
 	BSAssignVariablesModifierTypeInfo = "BSAssignVariablesModifier";
 	BSAssignVariablesModifierTypeInfo_m_scopedName = "!BSAssignVariablesModifier";
 	BSAssignVariablesModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjectBSAssignVariablesModifier;

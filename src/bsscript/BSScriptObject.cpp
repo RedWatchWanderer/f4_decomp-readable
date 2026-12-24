@@ -298,7 +298,7 @@ public:
     virtual void ReservedSlot22() = 0;
     virtual uint64_t Invoke() = 0;
 };
-uint64_t BSScript_Internal_WritableTypeTable_AddToTypeTable_BSScriptUtilities(uint64_t, uint64_t, uint64_t);
+uint64_t BSScript_Internal_WritableTypeTable_AddToTypeTable_ObjectTypeInfo(uint64_t, uint64_t, uint64_t);
 uint64_t BSScript_ObjectTypeInfo_GetVariableCount(uint64_t);
 uint64_t BSScript_Variable_PreSave(uint64_t, uint64_t);
 
@@ -307,7 +307,7 @@ uint64_t BSScript_Object_PreSave(uint64_t arg1, uint64_t arg2)
     const uint64_t callResult271 = reinterpret_cast<DispatchInterface_1b*>(arg2)->Invoke();
     BSScript_Internal_WritableStringTable_AddToStringTable(callResult271, arg1 + 0x10);
     const uint64_t callResult511 = reinterpret_cast<DispatchInterface_33*>(arg2)->Invoke();
-    const uint64_t callResult671 = BSScript_Internal_WritableTypeTable_AddToTypeTable_BSScriptUtilities(callResult511, arg1 + 0x8, arg2);
+    const uint64_t callResult671 = BSScript_Internal_WritableTypeTable_AddToTypeTable_ObjectTypeInfo(callResult511, arg1 + 0x8, arg2);
     const uint8_t value721 = *reinterpret_cast<const uint8_t*>(arg1);
     if ((value721 & 1) == 0) {
         return callResult671;
@@ -563,7 +563,7 @@ bool Object::GetInUse(unsigned refsToIgnore) const
 
 // @f4 0x1426ed320
 namespace ns_BSScript_Object_ctor {
-extern "C" void BSFixedString_ctor_void(void* self);
+extern "C" void BSFixedString_ctor(void* self);
 extern "C" void* BSScript_Object_pHandlePolicy;
 
 struct Cls {
@@ -590,7 +590,7 @@ extern "C" Cls* BSScript_Object_ctor(Cls* self, void** src, void* r8, uint32_t r
     if (q != nullptr) {
         _InterlockedIncrement(&reinterpret_cast<RefCounted*>(q)->refCount);
     }
-    BSFixedString_ctor_void(&self->unk10);
+    BSFixedString_ctor(&self->unk10);
     self->unk18 = nullptr;
     void** vtbl = *reinterpret_cast<void***>(r8);
     void* result = reinterpret_cast<void*(*)(void*)>(vtbl[6])(r8);
@@ -892,14 +892,14 @@ void BSScript_Object_Reset(uint32_t *argument1,int argument2)
 // @f4 0x1426ed620
 namespace ns_BSScript_Object_DestructVariables {
 // src: modding community (BSScript::Variable, 16 bytes)
-struct Variable_1426ed620
+struct LocalVariable
 {
     uint64_t type;
     uint64_t value;
 };
 
 uint32_t BSScript_ObjectTypeInfo_GetVariableCount(void* info);               // the variable count
-void     BSScript_Variable_Cleanup(Variable_1426ed620* variable); // clears a variable
+void     BSScript_Variable_Cleanup(LocalVariable* variable); // clears a variable
 
 // src: reasoned (a script object: flags, its type info and its variables)
 struct ScriptObject
@@ -910,7 +910,7 @@ struct ScriptObject
     uint32_t           unk04;
     void*              info;    // 0x08
     uint8_t            unk10[0x20];
-    Variable_1426ed620 variables[1]; // 0x30
+    LocalVariable variables[1]; // 0x30
 };
 
 // Clears the variables when they were initialised, then clears the two low flags.
@@ -922,7 +922,7 @@ void ScriptObject::BSScript_Object_DestructVariables()
         if (count)
         {
             size_t remaining = count;
-            Variable_1426ed620* variable = variables;
+            LocalVariable* variable = variables;
             do
             {
                 BSScript_Variable_Cleanup(variable);
@@ -1252,36 +1252,36 @@ void BSScript_IHandleReaderWriter_dtor(void* self)
 }   // namespace ns_BSScript_IHandleReaderWriter_dtor
 
 // @f4 0x1426edad0
-namespace ns_lambda_aa508c04_ctor {
+namespace ns_BSScriptObject_lambda_aa508c04_ctor {
 struct Object
 {
-    Object& lambda_aa508c04_ctor(const Object& other);
+    Object& BSScriptObject_lambda_aa508c04_ctor(const Object& other);
 
     void* value; // 0x00
 };
 
 // Assignment.
-Object& Object::lambda_aa508c04_ctor(const Object& other)
+Object& Object::BSScriptObject_lambda_aa508c04_ctor(const Object& other)
 {
     value = other.value;
     return *this;
 }
-}   // namespace ns_lambda_aa508c04_ctor
+}   // namespace ns_BSScriptObject_lambda_aa508c04_ctor
 
 // @f4 0x1426edae0
-namespace ns_lambda_aa508c04_operator_call {
+namespace ns_BSScriptObject_lambda_aa508c04_operator_call {
 extern "C" {
     uint64_t BSScript_Object_GetHandle(void* param);
 }
 
-bool lambda_aa508c04_operator_call(void* self, void* param) {
+bool BSScriptObject_lambda_aa508c04_operator_call(void* self, void* param) {
     uint64_t result = BSScript_Object_GetHandle(param);
     return result == *(uint64_t*)self;
 }
-}   // namespace ns_lambda_aa508c04_operator_call
+}   // namespace ns_BSScriptObject_lambda_aa508c04_operator_call
 
 // @f4 0x1426edb30
-namespace ns_lambda_c4dfd8b8_operator_call {
+namespace ns_BSScriptObject_lambda_c4dfd8b8_operator_call {
 struct Arg1 {
     void* p0;
     uint32_t value;
@@ -1295,25 +1295,25 @@ struct StackObj30 {
     int m408;
 };
 
-extern void BSFixedString_ctor_void(void* str);
+extern void BSFixedString_ctor(void* str);
 extern void BSFixedString_dtor(void* str);
 extern void BSFixedString_operator_shl(void* str, const char* text);
 extern const char* BSFixedString_QString(void* str);
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern void* BSScript_Object_pHandlePolicy;
-extern int BSsprintf_char_u_int64_char(char* buffer, uint64_t size, const char* fmt, ...);
+extern int BSsprintf_char_uint64(char* buffer, uint64_t size, const char* fmt, ...);
 extern int BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(char* out, const char* fmt, ...);
 extern uint64_t BSScript_Object_GetHandle(void* obj);
 extern void BSScript_ObjectTypeInfo_GetNameForVariable(void* obj, void* str, uint32_t value);
 
-void lambda_c4dfd8b8_operator_call(Arg1* apArg1, BSFixedString* apArg2)
+void BSScriptObject_lambda_c4dfd8b8_operator_call(Arg1* apArg1, BSFixedString* apArg2)
 {
     StackObj30 out;
     char sbuffer[0x400];
     BSFixedString name;
     BSFixedString type;
     void* object = *(void**)apArg1;
-    BSFixedString_ctor_void(&name);
+    BSFixedString_ctor(&name);
     void* vm = BSScript_Object_pHandlePolicy;
     void* vtbl = *(void**)vm;
     uint64_t handle = BSScript_Object_GetHandle(object);
@@ -1321,21 +1321,21 @@ void lambda_c4dfd8b8_operator_call(Arg1* apArg1, BSFixedString* apArg2)
     ((Fn)((void**)vtbl)[0x78 / 8])(BSScript_Object_pHandlePolicy, handle, &name);
     const char* result3 = BSFixedString_QString(&name);
     const char* result4 = BSFixedString_QString((BSFixedString*)((uint8_t*)*(void**)((uint8_t*)object + 8) + 0x10));
-    BSsprintf_char_u_int64_char(sbuffer, 0x400, "[%s <%s>]", result4, result3);
+    BSsprintf_char_uint64(sbuffer, 0x400, "[%s <%s>]", result4, result3);
     BSFixedString_dtor(&name);
-    BSFixedString_ctor_void(&type);
+    BSFixedString_ctor(&type);
     BSScript_ObjectTypeInfo_GetNameForVariable((void*)*(void**)((uint8_t*)*(void**)apArg1 + 8), &type, apArg1->value);
     void* zero = 0;
     *(void**)((uint8_t*)&out + 0x400) = zero;
     *(int*)((uint8_t*)&out + 0x408) = 0;
     const char* result6 = BSFixedString_QString(&type);
     BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(out.m0, "%s%s.%s", apArg1->p10, sbuffer, result6);
-    void* selected = out.m400 != 0 ? out.m400 : string_2;
+    void* selected = out.m400 != 0 ? out.m400 : str_empty;
     BSFixedString_operator_shl(apArg2, (const char*)selected);
     *(void**)((uint8_t*)&out + 0x400) = zero;
     BSFixedString_dtor(&type);
 }
-}   // namespace ns_lambda_c4dfd8b8_operator_call
+}   // namespace ns_BSScriptObject_lambda_c4dfd8b8_operator_call
 
 // @f4 0x1426ee0e0
 namespace ns_std_Callable_obj_lambda_aa508c04_0_ApplyX_bool_BSScript_Object {
@@ -1350,16 +1350,16 @@ bool std_Callable_obj_lambda_aa508c04_0_ApplyX_bool_BSScript_Object(void* self, 
 }   // namespace ns_std_Callable_obj_lambda_aa508c04_0_ApplyX_bool_BSScript_Object
 
 // @f4 0x1426ee130
-namespace ns_std_Func_class_Do_alloc_lambda_c4dfd8b8_BSTThreadScrapSTLAllocator_void {
+namespace ns_std_Func_class_Do_alloc_lambda_c4dfd8b8 {
 // vtable of the _Func_impl for this lambda
-extern const void* const std_Func_impl_vftable_192;
+extern const void* const std_Func_impl_vftable_lambda_c4dfd8b8;
 
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 
 void MemoryManager_UpdateInitState(void* pool, int* initState);
 void* MemoryManager_GetThreadScrapHeap(void* pool);
-void* ScrapHeap_Allocate_u_int64_u_int64(void* scrapHeap, size_t size, size_t alignment);
+void* ScrapHeap_Allocate(void* scrapHeap, size_t size, size_t alignment);
 
 // The thread scrap-heap STL allocator the function object is built with.
 struct ThreadScrapSTLAllocator {
@@ -1369,7 +1369,7 @@ struct ThreadScrapSTLAllocator {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        return ScrapHeap_Allocate_u_int64_u_int64(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
+        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
     }
     volatile uint32_t unused;
 };
@@ -1388,7 +1388,7 @@ struct ScriptArrayCallbackLambda3 {
 // The stored function object for this lambda: the vtable followed by a copy of the lambda.
 struct ScriptArrayCallbackImpl_c4dfd8b8 {
     explicit ScriptArrayCallbackImpl_c4dfd8b8(const ScriptArrayCallbackLambda3& lambda)
-        : vtable(&std_Func_impl_vftable_192), callee(lambda) {}
+        : vtable(&std_Func_impl_vftable_lambda_c4dfd8b8), callee(lambda) {}
     const void* vtable;
     ScriptArrayCallbackLambda3 callee;
     ThreadScrapAllocatorCopy allocator;
@@ -1409,19 +1409,19 @@ void ThreadScrapFunction_c4dfd8b8_ResetAlloc(ScriptArrayCallbackFunction* functi
     void* block = allocator.allocate(sizeof(ScriptArrayCallbackImpl_c4dfd8b8));
     function->impl = new (block) ScriptArrayCallbackImpl_c4dfd8b8(*lambda);
 }
-}   // namespace ns_std_Func_class_Do_alloc_lambda_c4dfd8b8_BSTThreadScrapSTLAllocator_void
+}   // namespace ns_std_Func_class_Do_alloc_lambda_c4dfd8b8
 
 // @f4 0x1426ee200
-namespace ns_std_Func_class_Reset_alloc_lambda_c4dfd8b8_BSTThreadScrapSTLAllocator_void {
+namespace ns_std_Func_class_Reset_alloc_lambda_c4dfd8b8 {
 // vtable of the _Func_impl for this lambda
-extern const void* const std_Func_impl_vftable_192;
+extern const void* const std_Func_impl_vftable_lambda_c4dfd8b8;
 
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 
 void MemoryManager_UpdateInitState(void* pool, int* initState);
 void* MemoryManager_GetThreadScrapHeap(void* pool);
-void* ScrapHeap_Allocate_u_int64_u_int64(void* scrapHeap, size_t size, size_t alignment);
+void* ScrapHeap_Allocate(void* scrapHeap, size_t size, size_t alignment);
 
 // The thread scrap-heap STL allocator the function object is built with.
 struct ThreadScrapSTLAllocator {
@@ -1431,7 +1431,7 @@ struct ThreadScrapSTLAllocator {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        return ScrapHeap_Allocate_u_int64_u_int64(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
+        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
     }
     volatile uint32_t unused;
 };
@@ -1450,7 +1450,7 @@ struct ScriptArrayCallbackLambda3 {
 // The stored function object for this lambda: the vtable followed by a copy of the lambda.
 struct ScriptArrayCallbackImpl_c4dfd8b8 {
     explicit ScriptArrayCallbackImpl_c4dfd8b8(const ScriptArrayCallbackLambda3& lambda)
-        : vtable(&std_Func_impl_vftable_192), callee(lambda) {}
+        : vtable(&std_Func_impl_vftable_lambda_c4dfd8b8), callee(lambda) {}
     const void* vtable;
     ScriptArrayCallbackLambda3 callee;
     ThreadScrapAllocatorCopy allocator;
@@ -1471,7 +1471,7 @@ void ThreadScrapFunction_c4dfd8b8_ResetAlloc(ScriptArrayCallbackFunction* functi
     void* block = allocator.allocate(sizeof(ScriptArrayCallbackImpl_c4dfd8b8));
     function->impl = new (block) ScriptArrayCallbackImpl_c4dfd8b8(*lambda);
 }
-}   // namespace ns_std_Func_class_Reset_alloc_lambda_c4dfd8b8_BSTThreadScrapSTLAllocator_void
+}   // namespace ns_std_Func_class_Reset_alloc_lambda_c4dfd8b8
 
 // @f4 0x1426ee410
 namespace ns_BSTSmartPointer_BSScript_Stack_BSTSmartPointerIntrusiveRefCount_dtor {
@@ -1538,7 +1538,7 @@ void BSTThreadScrapFunction_bool_cdecl_BSScript_Object_dtor(F4Owner* self)
 }   // namespace ns_BSTThreadScrapFunction_bool_cdecl_BSScript_Object_dtor
 
 // @f4 0x1426ee4f0
-namespace ns_std_Func_class_dtor_BSScriptObject {
+namespace ns_std_Func_class_dtor_bool_Object {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
     virtual void open();     // 0x00
@@ -1559,7 +1559,7 @@ struct OwnerBlock239D {
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_BSScriptObject(OwnerBlock239D* self)
+void std_Func_class_dtor_bool_Object(OwnerBlock239D* self)
 {
     OwnedBlock239D* block = self->owned;
 
@@ -1568,7 +1568,7 @@ void std_Func_class_dtor_BSScriptObject(OwnerBlock239D* self)
         self->owned = NULL;
     }
 }
-}   // namespace ns_std_Func_class_dtor_BSScriptObject
+}   // namespace ns_std_Func_class_dtor_bool_Object
 
 // @f4 0x1426ee540
 namespace ns_std_function_bool_cdecl_BSScript_Object_dtor {
@@ -1609,11 +1609,11 @@ void ObjectStub::std_function_bool_cdecl_BSScript_Object_dtor()
 }   // namespace ns_std_function_bool_cdecl_BSScript_Object_dtor
 
 // @f4 0x1426ee5d0
-namespace ns_std_Func_base_scalar_deleting_dtor_BSScriptObject {
+namespace ns_std_Func_base_scalar_deleting_dtor_bool_Object {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t std_Func_base_vftable_46[];
+extern uint8_t std_Func_base_vftable_bool_Object[];
 void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
 void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
@@ -1625,19 +1625,19 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* std_Func_base_scalar_deleting_dtor_BSScriptObject(void** self, uint32_t flags) {
-    *self = std_Func_base_vftable_46;
+void* std_Func_base_scalar_deleting_dtor_bool_Object(void** self, uint32_t flags) {
+    *self = std_Func_base_vftable_bool_Object;
     if (flags & 1) {
         HeapFree(self);
     }
     return self;
 }
-}   // namespace ns_std_Func_base_scalar_deleting_dtor_BSScriptObject
+}   // namespace ns_std_Func_base_scalar_deleting_dtor_bool_Object
 
 // @f4 0x1426ee620
-namespace ns_std_Func_impl_scalar_deleting_dtor_BSScriptObject {
+namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_aa508c04 {
 // vftable of std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.  src: RTTI
-extern const void* const std_Func_base_vftable_46[];
+extern const void* const std_Func_base_vftable_bool_Object[];
 
 // The global heap and its singleton state (2 = initialised).
 extern char MemoryManager_Instance_cbuffer[];
@@ -1651,13 +1651,13 @@ void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
 struct EventSink {
     const void* const* vftable;
 
-    EventSink* std_Func_impl_scalar_deleting_dtor_BSScriptObject(uint32_t flags);
+    EventSink* std_Func_impl_scalar_deleting_dtor_lambda_aa508c04(uint32_t flags);
 };
 
 // src: RTTI - std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>, virtual function slot 0: scalar deleting destructor.
-EventSink* EventSink::std_Func_impl_scalar_deleting_dtor_BSScriptObject(uint32_t flags)
+EventSink* EventSink::std_Func_impl_scalar_deleting_dtor_lambda_aa508c04(uint32_t flags)
 {
-    vftable = std_Func_base_vftable_46;
+    vftable = std_Func_base_vftable_bool_Object;
     if (flags & 1)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -1668,14 +1668,14 @@ EventSink* EventSink::std_Func_impl_scalar_deleting_dtor_BSScriptObject(uint32_t
     }
     return this;
 }
-}   // namespace ns_std_Func_impl_scalar_deleting_dtor_BSScriptObject
+}   // namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_aa508c04
 
 // @f4 0x1426ee670
-namespace ns_std_Func_impl_scalar_deleting_dtor_BSScriptObject_2 {
+namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_c4dfd8b8 {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t std_Func_base_vftable_5[];
+extern uint8_t std_Func_base_vftable_BSFixedString[];
 void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
 void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
@@ -1687,14 +1687,14 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* std_Func_impl_scalar_deleting_dtor_BSScriptObject_2(void** self, uint32_t flags) {
-    *self = std_Func_base_vftable_5;
+void* std_Func_impl_scalar_deleting_dtor_lambda_c4dfd8b8(void** self, uint32_t flags) {
+    *self = std_Func_base_vftable_BSFixedString;
     if (flags & 1) {
         HeapFree(self);
     }
     return self;
 }
-}   // namespace ns_std_Func_impl_scalar_deleting_dtor_BSScriptObject_2
+}   // namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_c4dfd8b8
 
 // @f4 0x1426ee6c0
 namespace ns_BSScript_Stack_scalar_deleting_dtor {
@@ -1721,7 +1721,7 @@ void* BSScript_Stack_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x1426ee750
 namespace ns_BSScript_ObjectTypeInfo_QInitialState {
-extern const unsigned char string_2[];
+extern const unsigned char str_empty[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
 extern unsigned BSFixedString_QEmptyString_local_static_guard;
 
@@ -1769,7 +1769,7 @@ const BSFixedString* BSScript_ObjectTypeInfo_QInitialState(ScriptObjectTypeInfo*
 	if ((BSFixedString_QEmptyString_local_static_guard & 1u) == 0)
 	{
 		BSFixedString_QEmptyString_local_static_guard |= 1u;
-		BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, string_2);
+		BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
 		atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
 	}
 	return (const BSFixedString*)BSFixedString_QEmptyString_empty;
@@ -1805,16 +1805,16 @@ void ReleaseReferencedResourceStorage(ReferencedResourceStorag* resource)
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_BSScript_Stack_Release
 
 // @f4 0x1426ee900
-namespace ns_std_Func_impl_Copy_BSScriptObject {
+namespace ns_std_Func_impl_Copy_lambda_aa508c04 {
 // vtable of the _Func_impl for this lambda
-extern const void* const std_Func_impl_vftable_191;
+extern const void* const std_Func_impl_vftable_lambda_aa508c04;
 
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 
 void MemoryManager_UpdateInitState(void* pool, int* initState);
 void* MemoryManager_GetThreadScrapHeap(void* pool);
-void* ScrapHeap_Allocate_u_int64_u_int64(void* scrapHeap, size_t size, size_t alignment);
+void* ScrapHeap_Allocate(void* scrapHeap, size_t size, size_t alignment);
 
 // The thread scrap-heap STL allocator the function object was built with.
 struct ThreadScrapSTLAllocator {
@@ -1824,7 +1824,7 @@ struct ThreadScrapSTLAllocator {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        return ScrapHeap_Allocate_u_int64_u_int64(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
+        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
     }
     volatile uint32_t unused;
 };
@@ -1847,24 +1847,24 @@ ScriptArrayCallbackImpl1* ThreadScrapFunction_aa508c04_Copy(const ScriptArrayCal
         copy = static_cast<ScriptArrayCallbackImpl1*>(allocator.allocate(sizeof(ScriptArrayCallbackImpl1)));
     }
     if (copy) {
-        copy->vtable = &std_Func_impl_vftable_191;
+        copy->vtable = &std_Func_impl_vftable_lambda_aa508c04;
         copy->capture0 = impl->capture0;
     }
     return copy;
 }
-}   // namespace ns_std_Func_impl_Copy_BSScriptObject
+}   // namespace ns_std_Func_impl_Copy_lambda_aa508c04
 
 // @f4 0x1426ee980
-namespace ns_std_Func_impl_Copy_BSScriptObject_2 {
+namespace ns_std_Func_impl_Copy_lambda_c4dfd8b8 {
 // vtable of the _Func_impl for this lambda
-extern const void* const std_Func_impl_vftable_192;
+extern const void* const std_Func_impl_vftable_lambda_c4dfd8b8;
 
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 
 void MemoryManager_UpdateInitState(void* pool, int* initState);
 void* MemoryManager_GetThreadScrapHeap(void* pool);
-void* ScrapHeap_Allocate_u_int64_u_int64(void* scrapHeap, size_t size, size_t alignment);
+void* ScrapHeap_Allocate(void* scrapHeap, size_t size, size_t alignment);
 
 // The thread scrap-heap STL allocator the function object was built with.
 struct ThreadScrapSTLAllocator {
@@ -1874,7 +1874,7 @@ struct ThreadScrapSTLAllocator {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        return ScrapHeap_Allocate_u_int64_u_int64(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
+        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
     }
     volatile uint32_t unused;
 };
@@ -1899,17 +1899,17 @@ ScriptArrayCallbackImpl3* ThreadScrapFunction_c4dfd8b8_Copy(const ScriptArrayCal
         copy = static_cast<ScriptArrayCallbackImpl3*>(allocator.allocate(sizeof(ScriptArrayCallbackImpl3)));
     }
     if (copy) {
-        copy->vtable = &std_Func_impl_vftable_192;
+        copy->vtable = &std_Func_impl_vftable_lambda_c4dfd8b8;
         copy->capture0 = impl->capture0;
         copy->capture1 = impl->capture1;
         copy->capture2 = impl->capture2;
     }
     return copy;
 }
-}   // namespace ns_std_Func_impl_Copy_BSScriptObject_2
+}   // namespace ns_std_Func_impl_Copy_lambda_c4dfd8b8
 
 // @f4 0x1426eea10
-namespace ns_std_Func_impl_Delete_this_BSScriptObject {
+namespace ns_std_Func_impl_Delete_this_lambda_aa508c04 {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_aa508c04...>, BSTThreadScrapSTLAllocator<void>, ...>,
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
 // the block back to the thread scrap heap).
@@ -1956,10 +1956,10 @@ void Lambdaaa508c04FuncImpl::_Delete_this(bool deallocate)
     if (deallocate)
         al.deallocate(this, 1);
 }
-}   // namespace ns_std_Func_impl_Delete_this_BSScriptObject
+}   // namespace ns_std_Func_impl_Delete_this_lambda_aa508c04
 
 // @f4 0x1426eea70
-namespace ns_std_Func_impl_Delete_this_BSScriptObject_2 {
+namespace ns_std_Func_impl_Delete_this_lambda_c4dfd8b8 {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_c4dfd8b8...>, BSTThreadScrapSTLAllocator<void>, ...>,
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
 // the block back to the thread scrap heap).
@@ -2006,10 +2006,10 @@ void Lambdac4dfd8b8FuncImpl::_Delete_this(bool deallocate)
     if (deallocate)
         al.deallocate(this, 1);
 }
-}   // namespace ns_std_Func_impl_Delete_this_BSScriptObject_2
+}   // namespace ns_std_Func_impl_Delete_this_lambda_c4dfd8b8
 
 // @f4 0x1426eead0
-namespace ns_std_Func_impl_Do_call_BSScript_Object_BSScriptObject {
+namespace ns_std_Func_impl_Do_call_lambda_aa508c04 {
 extern "C" {
     uint64_t BSScript_Object_GetHandle(void* param);
 }
@@ -2019,14 +2019,14 @@ struct TargetObject {
     uint64_t unk_field_2;
 };
 
-bool std_Func_impl_Do_call_BSScript_Object_BSScriptObject(TargetObject* self, void* param) {
+bool std_Func_impl_Do_call_lambda_aa508c04(TargetObject* self, void* param) {
     uint64_t result = BSScript_Object_GetHandle(param);
     return result == self->unk_field_2;
 }
-}   // namespace ns_std_Func_impl_Do_call_BSScript_Object_BSScriptObject
+}   // namespace ns_std_Func_impl_Do_call_lambda_aa508c04
 
 // @f4 0x1426eeaf0
-namespace ns_std_Func_impl_Do_call_BSFixedString_BSScriptObject {
+namespace ns_std_Func_impl_Do_call_lambda_c4dfd8b8 {
 struct Object;
 
 struct Object
@@ -2035,13 +2035,13 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void lambda_c4dfd8b8_operator_call(void*);
+void BSScriptObject_lambda_c4dfd8b8_operator_call(void*);
 
-void std_Func_impl_Do_call_BSFixedString_BSScriptObject(Object* apArg1)
+void std_Func_impl_Do_call_lambda_c4dfd8b8(Object* apArg1)
 {
-    lambda_c4dfd8b8_operator_call(&apArg1->m8);
+    BSScriptObject_lambda_c4dfd8b8_operator_call(&apArg1->m8);
 }
-}   // namespace ns_std_Func_impl_Do_call_BSFixedString_BSScriptObject
+}   // namespace ns_std_Func_impl_Do_call_lambda_c4dfd8b8
 
 // @f4 0x1426eeb00
 namespace ns_std_Callable_base_lambda_aa508c04_0_Get_BSScriptObject {
@@ -2083,57 +2083,57 @@ Holder* std_Callable_base_lambda_c4dfd8b8_0_Get_BSScriptObject_2(Holder* self)
 }   // namespace ns_std_Callable_base_lambda_c4dfd8b8_0_Get_BSScriptObject_2
 
 // @f4 0x1426eeb40
-namespace ns_std_Func_impl_Get_BSScriptObject {
+namespace ns_std_Func_impl_Get_lambda_aa508c04 {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* std_Func_impl_Get_BSScriptObject(UnkObject* self) {
+void* std_Func_impl_Get_lambda_aa508c04(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_std_Func_impl_Get_BSScriptObject
+}   // namespace ns_std_Func_impl_Get_lambda_aa508c04
 
 // @f4 0x1426eeb50
-namespace ns_std_Func_impl_Get_BSScriptObject_2 {
+namespace ns_std_Func_impl_Get_lambda_c4dfd8b8 {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* std_Func_impl_Get_BSScriptObject_2(UnkObject* self) {
+void* std_Func_impl_Get_lambda_c4dfd8b8(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_std_Func_impl_Get_BSScriptObject_2
+}   // namespace ns_std_Func_impl_Get_lambda_c4dfd8b8
 
 // @f4 0x1426eeb60
-namespace ns_std_Func_class_Local_BSScriptObject {
+namespace ns_std_Func_class_Local_bool_Object {
 class NiPointer {
 public:
-    bool std_Func_class_Local_BSScriptObject();
+    bool std_Func_class_Local_bool_Object();
 
     void* vtable;
     uint8_t pad8[0x10];
     void* pointer;
 };
 
-bool NiPointer::std_Func_class_Local_BSScriptObject()
+bool NiPointer::std_Func_class_Local_bool_Object()
 {
     return pointer == this;
 }
-}   // namespace ns_std_Func_class_Local_BSScriptObject
+}   // namespace ns_std_Func_class_Local_bool_Object
 
 // @f4 0x1426eeb70
-namespace ns_std_Func_impl_Move_BSScriptObject {
+namespace ns_std_Func_impl_Move_lambda_aa508c04 {
 // vtable of the _Func_impl for this lambda
-extern const void* const std_Func_impl_vftable_191;
+extern const void* const std_Func_impl_vftable_lambda_aa508c04;
 
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 
 void MemoryManager_UpdateInitState(void* pool, int* initState);
 void* MemoryManager_GetThreadScrapHeap(void* pool);
-void* ScrapHeap_Allocate_u_int64_u_int64(void* scrapHeap, size_t size, size_t alignment);
+void* ScrapHeap_Allocate(void* scrapHeap, size_t size, size_t alignment);
 
 // The thread scrap-heap STL allocator the function object was built with.
 struct ThreadScrapSTLAllocator {
@@ -2143,7 +2143,7 @@ struct ThreadScrapSTLAllocator {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        return ScrapHeap_Allocate_u_int64_u_int64(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
+        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
     }
     volatile uint32_t unused;
 };
@@ -2166,24 +2166,24 @@ ScriptArrayCallbackImpl1* ThreadScrapFunction_aa508c04_Move(const ScriptArrayCal
         copy = static_cast<ScriptArrayCallbackImpl1*>(allocator.allocate(sizeof(ScriptArrayCallbackImpl1)));
     }
     if (copy) {
-        copy->vtable = &std_Func_impl_vftable_191;
+        copy->vtable = &std_Func_impl_vftable_lambda_aa508c04;
         copy->capture0 = impl->capture0;
     }
     return copy;
 }
-}   // namespace ns_std_Func_impl_Move_BSScriptObject
+}   // namespace ns_std_Func_impl_Move_lambda_aa508c04
 
 // @f4 0x1426eebf0
-namespace ns_std_Func_impl_Move_BSScriptObject_2 {
+namespace ns_std_Func_impl_Move_lambda_c4dfd8b8 {
 // vtable of the _Func_impl for this lambda
-extern const void* const std_Func_impl_vftable_192;
+extern const void* const std_Func_impl_vftable_lambda_c4dfd8b8;
 
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 
 void MemoryManager_UpdateInitState(void* pool, int* initState);
 void* MemoryManager_GetThreadScrapHeap(void* pool);
-void* ScrapHeap_Allocate_u_int64_u_int64(void* scrapHeap, size_t size, size_t alignment);
+void* ScrapHeap_Allocate(void* scrapHeap, size_t size, size_t alignment);
 
 // The thread scrap-heap STL allocator the function object was built with.
 struct ThreadScrapSTLAllocator {
@@ -2193,7 +2193,7 @@ struct ThreadScrapSTLAllocator {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        return ScrapHeap_Allocate_u_int64_u_int64(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
+        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
     }
     volatile uint32_t unused;
 };
@@ -2218,41 +2218,41 @@ ScriptArrayCallbackImpl3* ThreadScrapFunction_c4dfd8b8_Move(const ScriptArrayCal
         copy = static_cast<ScriptArrayCallbackImpl3*>(allocator.allocate(sizeof(ScriptArrayCallbackImpl3)));
     }
     if (copy) {
-        copy->vtable = &std_Func_impl_vftable_192;
+        copy->vtable = &std_Func_impl_vftable_lambda_c4dfd8b8;
         copy->capture0 = impl->capture0;
         copy->capture1 = impl->capture1;
         copy->capture2 = impl->capture2;
     }
     return copy;
 }
-}   // namespace ns_std_Func_impl_Move_BSScriptObject_2
+}   // namespace ns_std_Func_impl_Move_lambda_c4dfd8b8
 
 // @f4 0x1426eec90
-namespace ns_std_Func_impl_Target_type_BSScriptObject {
+namespace ns_std_Func_impl_Target_type_lambda_aa508c04 {
 // src: reasoned name
 
 extern unsigned char lambda_aa508c04_RTTI_Type_Descriptor[];
 
-void* std_Func_impl_Target_type_BSScriptObject()
+void* std_Func_impl_Target_type_lambda_aa508c04()
 {
     return lambda_aa508c04_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_BSScriptObject
+}   // namespace ns_std_Func_impl_Target_type_lambda_aa508c04
 
 // @f4 0x1426eeca0
-namespace ns_std_Func_impl_Target_type_BSScriptObject_2 {
+namespace ns_std_Func_impl_Target_type_lambda_c4dfd8b8 {
 // src: reasoned name
 
 extern unsigned char lambda_c4dfd8b8_RTTI_Type_Descriptor[];
 
-void* std_Func_impl_Target_type_BSScriptObject_2()
+void* std_Func_impl_Target_type_lambda_c4dfd8b8()
 {
     return lambda_c4dfd8b8_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_BSScriptObject_2
+}   // namespace ns_std_Func_impl_Target_type_lambda_c4dfd8b8
 
 // @f4 0x1426eecb0
-namespace ns_std_Func_class_Tidy_BSScriptObject {
+namespace ns_std_Func_class_Tidy_bool_Object {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
     virtual void open();     // 0x00
@@ -2273,7 +2273,7 @@ struct OwnerBlock239D {
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_BSScriptObject(OwnerBlock239D* self)
+void std_Func_class_Tidy_bool_Object(OwnerBlock239D* self)
 {
     OwnedBlock239D* block = self->owned;
 
@@ -2282,10 +2282,10 @@ void std_Func_class_Tidy_BSScriptObject(OwnerBlock239D* self)
         self->owned = NULL;
     }
 }
-}   // namespace ns_std_Func_class_Tidy_BSScriptObject
+}   // namespace ns_std_Func_class_Tidy_bool_Object
 
 // @f4 0x1426eece0
-namespace ns_BSTThreadScrapSTLAllocator_allocate_BSScriptObject {
+namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_aa508c04 {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2296,21 +2296,21 @@ class ScrapHeap;
 class ScrapAllocator;
 
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
-extern void* ScrapHeap_Allocate_u_int64_u_int64(ScrapHeap* heap, size_t bytes, uint32_t alignment);
+extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_BSScriptObject(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_lambda_aa508c04(ScrapAllocator*, size_t count)
 {
     const size_t bytes = count * 24;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    return ScrapHeap_Allocate_u_int64_u_int64(heap, bytes, 8);
+    return ScrapHeap_Allocate(heap, bytes, 8);
 }
-}   // namespace ns_BSTThreadScrapSTLAllocator_allocate_BSScriptObject
+}   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_aa508c04
 
 // @f4 0x1426eed30
-namespace ns_BSTThreadScrapSTLAllocator_allocate_BSScriptObject_2 {
+namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_c4dfd8b8 {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2321,21 +2321,21 @@ class ScrapHeap;
 class ScrapAllocator;
 
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
-extern void* ScrapHeap_Allocate_u_int64_u_int64(ScrapHeap* heap, size_t bytes, uint32_t alignment);
+extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_BSScriptObject_2(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_lambda_c4dfd8b8(ScrapAllocator*, size_t count)
 {
     const size_t bytes = count * 40;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    return ScrapHeap_Allocate_u_int64_u_int64(heap, bytes, 8);
+    return ScrapHeap_Allocate(heap, bytes, 8);
 }
-}   // namespace ns_BSTThreadScrapSTLAllocator_allocate_BSScriptObject_2
+}   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_c4dfd8b8
 
 // @f4 0x1426eed80
-namespace ns_BSTThreadScrapSTLAllocator_deallocate_BSScriptObject {
+namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_aa508c04 {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2348,7 +2348,7 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_BSScriptObject(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_lambda_aa508c04(ScrapAllocator*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2356,10 +2356,10 @@ void BSTThreadScrapSTLAllocator_deallocate_BSScriptObject(ScrapAllocator*, void*
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
     ScrapHeap_Deallocate(heap, block);
 }
-}   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_BSScriptObject
+}   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_aa508c04
 
 // @f4 0x1426eedd0
-namespace ns_BSTThreadScrapSTLAllocator_deallocate_BSScriptObject_2 {
+namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_c4dfd8b8 {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2372,7 +2372,7 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_BSScriptObject_2(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_lambda_c4dfd8b8(ScrapAllocator*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2380,7 +2380,7 @@ void BSTThreadScrapSTLAllocator_deallocate_BSScriptObject_2(ScrapAllocator*, voi
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
     ScrapHeap_Deallocate(heap, block);
 }
-}   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_BSScriptObject_2
+}   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_c4dfd8b8
 
 // @f4 0x142b47590
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BSScriptObject {
@@ -2400,7 +2400,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BSScriptObject()
 
 // @f4 0x142b475c0
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptObject {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BSScriptObject[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -2408,7 +2408,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BSScriptObject();
 
 void init_BSScript_Constants_sEmptyStateNameC_BSScriptObject()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BSScriptObject, string_2);
+    BSFixedString_ctor_char(sEmptyStateNameC_BSScriptObject, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BSScriptObject);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptObject
@@ -2447,7 +2447,7 @@ void init_BSScript_Constants_sStateVarNameC_BSScriptObject()
 
 // @f4 0x142b47650
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptObject {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BSScriptObject[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -2455,7 +2455,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptObject();
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptObject()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BSScriptObject, string_2);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BSScriptObject, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptObject);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptObject

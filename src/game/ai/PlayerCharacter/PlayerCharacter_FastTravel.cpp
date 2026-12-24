@@ -98,7 +98,7 @@ extern bool TESObjectREFR_IsAnOwner(TESObjectREFR const *self, class Actor const
 extern bool TESWorldSpace_PlayerFollowersCantWarpHere(TESWorldSpace const *self);
 extern bool TESObjectCELL_PlayerFollowersCantWarpHere(TESObjectCELL const *self);
 extern bool Actor_GetMount(Actor const *self, NiPointer<Actor> &arspMount);
-extern void TESObjectCELL_RemoveReference_TESObjectREFR(TESObjectCELL *self, class TESObjectREFR *apRef);
+extern void TESObjectCELL_RemoveReference(TESObjectCELL *self, class TESObjectREFR *apRef);
 // Dismount receives the integer exit mode 2.
 extern bool Actor_Dismount(Actor *self, int aeExitType);
 extern void WeaponHandlerHelper_WeaponSheatheHandler(class Actor &arActor);
@@ -285,9 +285,9 @@ extern ActorValueInfo *FastTravelSkipEncumberanceTest_DO_pForm;
 extern BGSKeyword *RemoveBeforeFastTravel_DO_pForm;
 extern PlayerCharacter *pPlayer_2;
 extern TES *tes_2;
-extern Calendar *BSTSingletonSDMBase_pinstanceS_34;
-extern ProcessLists *BSTSingletonSDMBase_pinstanceS_15;
-extern CombatGroups *BSTSingletonSDMBase_pinstanceS_75;
+extern Calendar *BSTSingletonSDMBase_pinstanceS_Calendar;
+extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;
+extern CombatGroups *BSTSingletonSDMBase_pinstanceS_CombatManager;
 extern float fFastTravelSpeedMult_uValue_str, fHorseFastTravelOffsetC;
 extern bool TES_bSelectivePurgeUnusedOnFastTravel_uValue_str;
 
@@ -330,9 +330,9 @@ void PlayerCharacter::FastTravel(TESObjectREFR *apRef, PLAYER_TARGET_LOC &arTarg
   TES_ShowLoadingMenu(tes_2, TESObjectREFR_GetCurrentLocation(apRef), false, false);
   PositionPlayerEvent before = {1, false};
   BSTEventSource_PositionPlayerEvent_Notify(&positionPlayerEvents, before);
-  Calendar_Update(BSTSingletonSDMBase_pinstanceS_34, elapsed);
+  Calendar_Update(BSTSingletonSDMBase_pinstanceS_Calendar, elapsed);
   Actor_UpdateMagic(pPlayer_2, elapsed);
-  ProcessLists *lists = BSTSingletonSDMBase_pinstanceS_15;
+  ProcessLists *lists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
   ProcessLists_UpdateLowProcessStaticGameTimeValues(lists);
   ProcessLists_RunActorUpdates(lists, elapsed, true);
   ProcessLists_UpdateActorsMovementImmediate(lists, elapsed);
@@ -371,7 +371,7 @@ void PlayerCharacter::FastTravel(TESObjectREFR *apRef, PLAYER_TARGET_LOC &arTarg
       (!apRef->pParentCell || !TESObjectCELL_PlayerFollowersCantWarpHere(apRef->pParentCell))) {
     followers = true;
     if (Actor_GetMount(this, spmount) && sameWorld && spmount.m_pObject->pParentCell) {
-      TESObjectCELL_RemoveReference_TESObjectREFR(spmount.m_pObject->pParentCell, spmount.m_pObject);
+      TESObjectCELL_RemoveReference(spmount.m_pObject->pParentCell, spmount.m_pObject);
     } else if (spmount.m_pObject) {
       Actor_Dismount(this, 2);
       // The draw transition calls slot 34. The shared declaration dispatches one slot later.
@@ -392,9 +392,9 @@ void PlayerCharacter::FastTravel(TESObjectREFR *apRef, PLAYER_TARGET_LOC &arTarg
       ObjectHandle handle = TESObjectREFR_GetCurrentLocation(apRef)->getMarker();
       NiPointer<TESObjectREFR> plocmarker;
       BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(handle, plocmarker);
-      ProcessLists_MoveActorsToReference(BSTSingletonSDMBase_pinstanceS_15, apRef, true, plocmarker.m_pObject);
+      ProcessLists_MoveActorsToReference(BSTSingletonSDMBase_pinstanceS_ProcessLists, apRef, true, plocmarker.m_pObject);
     } else
-      ProcessLists_MoveActorsToReference(BSTSingletonSDMBase_pinstanceS_15, apRef, false, 0);
+      ProcessLists_MoveActorsToReference(BSTSingletonSDMBase_pinstanceS_ProcessLists, apRef, false, 0);
     if ((spmount.m_pObject || splastridden.m_pObject) && srcWorld && dstWorld) {
       if (sameWorld) {
         if (splastridden.m_pObject && splastridden.m_pObject != spmount.m_pObject) {
@@ -418,20 +418,20 @@ void PlayerCharacter::FastTravel(TESObjectREFR *apRef, PLAYER_TARGET_LOC &arTarg
         Actor_PlaceMountAtClosestMountMarker(this, (splastridden.m_pObject ? splastridden : spmount).m_pObject);
     }
   }
-  ProcessLists_ChangeProcessLevelTempList(BSTSingletonSDMBase_pinstanceS_15);
+  ProcessLists_ChangeProcessLevelTempList(BSTSingletonSDMBase_pinstanceS_ProcessLists);
   uiSleepSeconds = 0;
   // The actor loop receives a reference to an empty visitor.
   MoveToSafePoint visit = {};
   ActorVisit capture = {&visit};
-  BSTArray_ForEach_lambda_5f30213e(&BSTSingletonSDMBase_pinstanceS_15->actorList, capture);
+  BSTArray_ForEach_lambda_5f30213e(&BSTSingletonSDMBase_pinstanceS_ProcessLists->actorList, capture);
   if (TES_bSelectivePurgeUnusedOnFastTravel_uValue_str)
     TES_SetAllowUnusedPurge(tes_2, true);
-  ProcessLists_ProcessHighActorsForFastTravel(BSTSingletonSDMBase_pinstanceS_15);
+  ProcessLists_ProcessHighActorsForFastTravel(BSTSingletonSDMBase_pinstanceS_ProcessLists);
   bTransporting = false;
-  ProcessLists_Update3DAfterResting(BSTSingletonSDMBase_pinstanceS_15);
+  ProcessLists_Update3DAfterResting(BSTSingletonSDMBase_pinstanceS_ProcessLists);
   PlayerCharacter_StopPlayerCombat(this);
   AIProcess_ClearDetection(pCurrentProcess);
-  CombatGroups *groups = BSTSingletonSDMBase_pinstanceS_75;
+  CombatGroups *groups = BSTSingletonSDMBase_pinstanceS_CombatManager;
   Actor *player = pPlayer_2;
   for (unsigned i = 0; i < groups->count; ++i) {
     CombatGroup *group = groups->groups[i];

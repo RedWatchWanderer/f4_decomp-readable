@@ -130,7 +130,7 @@ class BSPathingSolution {
 public:
   char header[8];
   struct VirtualNodes {
-    unsigned BSTArray_Add_NiPoint3_BSNavmeshInfo(NiPoint3, const BSNavmeshInfo *) throw();
+    unsigned BSTArray_Add_BSVirtualPathingNode_112_NiPoint3_BSNavmeshInfo(NiPoint3, const BSNavmeshInfo *) throw();
   } virtualNodes;
 };
 struct PathFilter {
@@ -197,7 +197,7 @@ extern void FindTriangleForLocationTraversableFilter_ctor(FindTriangleForLocatio
 
 extern bool BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter(BSPathingLocation *,
                           FindTriangleForLocationFilter &) throw();
-extern bool BSPathingLocation_GetNavMeshAndTriangle_BSPathingLocation(const BSPathingLocation *, SmartPtr<BSNavmesh> &,
+extern bool BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(const BSPathingLocation *, SmartPtr<BSNavmesh> &,
                           uint16_t &) throw();
 extern bool NavMeshSearchHide_BuildNodePath(NavMeshSearchHide *, const BSFastNavmeshTriLocation &,
                           BSScrapArray<BSFastNavmeshTriLocation> &,
@@ -206,7 +206,7 @@ extern BSNavmeshInfo *BSNavmesh_QNavmeshInfo(const BSNavmesh *) throw();
 extern void BSPathingSolution_SetLoadedVirtualNodeIndices(BSPathingSolution *, int, int) throw();
 extern void BSPathingRequest_GetSmoothingParameters(PathingRequestHide *,
                           BSPathSmootherRayCastParams &) throw();
-extern bool BSPathing_PiecewiseSmoothPath_BSPathfind_2(BSPathing *, PathingRequestHide &,
+extern bool BSPathing_PiecewiseSmoothPath_IPathSmootherRayCast_BSPathfind(BSPathing *, PathingRequestHide &,
                           BSPathingSolution &,
                           PathSmootherRayCastUseTrianglePath &,
                           const NiPoint3 &, const NiPoint3 &,
@@ -236,7 +236,7 @@ bool BuildHidePath(const BSTSmartPointer<PathingRequestHide> &aspRequest,
   if (BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter(&aspRequest->start, filter)) {
     uint16_t stri = 0xffff;
     SmartPtr<BSNavmesh> spNavMesh;
-    if (BSPathingLocation_GetNavMeshAndTriangle_BSPathingLocation(&aspRequest->start, spNavMesh, stri)) {
+    if (BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(&aspRequest->start, spNavMesh, stri)) {
       BSFastNavmeshTriLocation startNode(spNavMesh.ptr, stri);
       NiPoint3 startLocation = aspRequest->start.point;
       ExpiredNavmeshesAutoReadLock lockNavmeshes;
@@ -258,16 +258,16 @@ bool BuildHidePath(const BSTSmartPointer<PathingRequestHide> &aspRequest,
         endLocation *= 0.333333f;
         BSPathingSolution *solution = aspSolution.ptr;
         const BSNavmeshInfo *startInfo = BSNavmesh_QNavmeshInfo(startNode.navmesh);
-        solution->virtualNodes.BSTArray_Add_NiPoint3_BSNavmeshInfo(startLocation, startInfo);
+        solution->virtualNodes.BSTArray_Add_BSVirtualPathingNode_112_NiPoint3_BSNavmeshInfo(startLocation, startInfo);
         solution = aspSolution.ptr;
         const BSNavmeshInfo *endInfo = BSNavmesh_QNavmeshInfo(mesh);
-        solution->virtualNodes.BSTArray_Add_NiPoint3_BSNavmeshInfo(endLocation, endInfo);
+        solution->virtualNodes.BSTArray_Add_BSVirtualPathingNode_112_NiPoint3_BSNavmeshInfo(endLocation, endInfo);
         BSPathingSolution_SetLoadedVirtualNodeIndices(aspSolution.ptr, 0, 1);
         BSPathSmootherRayCastParams smoothingParams;
         BSPathingRequest_GetSmoothingParameters(aspRequest.ptr, smoothingParams);
         PathSmootherRayCastUseTrianglePath useTrianglePathFunctor(
             &nodes, smoothingParams);
-        result = BSPathing_PiecewiseSmoothPath_BSPathfind_2(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, *aspRequest.ptr, *aspSolution.ptr,
+        result = BSPathing_PiecewiseSmoothPath_IPathSmootherRayCast_BSPathfind(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, *aspRequest.ptr, *aspSolution.ptr,
                                useTrianglePathFunctor, startLocation,
                                endLocation, nodes, links);
       }
@@ -279,7 +279,7 @@ bool BuildHidePath(const BSTSmartPointer<PathingRequestHide> &aspRequest,
 }   // namespace ns_PathBuilderHide_BuildHidePath
 
 // @f4 0x1407a4e60
-namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathBuilderHide {
+namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathingRequestHide {
 struct HeapManager {
     uint32_t field_00;
 };
@@ -334,7 +334,7 @@ uint32_t PathingRequestHide_GetClassType();
 bool PathBuilderHide_BuildHidePath(CountedRef* target, SharedBlockRef* source);
 
 // Runs a handler on the request object when its type matches the expected one.
-bool AutoRegisterPathBuilderFactory_BuildPath_PathBuilderHide(Handler* handler, const CountedRef& request, SharedBlockRef source)
+bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestHide(Handler* handler, const CountedRef& request, SharedBlockRef source)
 {
     bool handled;
     if (request.object != 0 && request.object->GetTypeId() == PathingRequestHide_GetClassType()) {
@@ -350,4 +350,4 @@ bool AutoRegisterPathBuilderFactory_BuildPath_PathBuilderHide(Handler* handler, 
     }
     return handled;
 }
-}   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathBuilderHide
+}   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathingRequestHide

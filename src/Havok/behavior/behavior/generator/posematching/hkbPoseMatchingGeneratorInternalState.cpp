@@ -71,7 +71,7 @@ void hkbPoseMatchingGenerator_setInternalState(int64_t argument1,int64_t argumen
 }   // namespace ns_hkbPoseMatchingGenerator_setInternalState
 
 // @f4 0x1419bda20
-namespace ns_hkbPoseMatchingGeneratorInternalState_operator_new_u_int64 {
+namespace ns_hkbPoseMatchingGeneratorInternalState_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
@@ -98,4 +98,4 @@ void hkbPoseMatchingGeneratorInternalState_operator_new(unsigned long long value
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     data->handler->Handle(static_cast<uint32_t>(value));
 }
-}   // namespace ns_hkbPoseMatchingGeneratorInternalState_operator_new_u_int64
+}   // namespace ns_hkbPoseMatchingGeneratorInternalState_operator_new

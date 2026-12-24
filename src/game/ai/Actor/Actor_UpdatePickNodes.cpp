@@ -142,7 +142,7 @@ extern bhkCharacterController *AIProcess_GetCharController(AIProcess *self);
 extern bhkWorld *TESObjectCELL_GetbhkWorld(TESObjectCELL const *self);
 
 extern void BSUtilities_GetRotationZToVectorTranspose(NiPoint3A const &apVector, NiMatrix3 &arResult);
-extern int BSsprintf_char_u_int64_char(char *apDest, unsigned __int64 auiSize, char const *apFormat, ...);
+extern int BSsprintf_char_uint64(char *apDest, unsigned __int64 auiSize, char const *apFormat, ...);
 
 class BSAutoReadLock {
   public:
@@ -214,7 +214,7 @@ struct SetSubGraphFloatVariableFunctor {
         : name(arName), value(afValue), flag(true) {}
 };
 // The call passes the graph manager and the address of the float functor.
-extern void BSAnimationGraphManager_ForEachSubGraphManager_SetSubGraphFloatVariableFunctor(BSAnimationGraphManager *self, SetSubGraphFloatVariableFunctor &arFunctor);
+extern void BSAnimationGraphManager_ForEachSubGraphManager_Actor(BSAnimationGraphManager *self, SetSubGraphFloatVariableFunctor &arFunctor);
 
 struct PickNodeTransformFunctor {
     const NiPoint3 *pPoint;
@@ -357,11 +357,11 @@ void UpdatePickNodes(Actor *actor) {
                 bool update;
                 if (pickNodes->hitTypes[index] != hit) {
                     if (hit)
-                        BSsprintf_char_u_int64_char(varName, sizeof(varName), "%s%02d", FXPickBoneVariableName.QString(), nodeIndex);
+                        BSsprintf_char_uint64(varName, sizeof(varName), "%s%02d", FXPickBoneVariableName.QString(), nodeIndex);
                     else
-                        BSsprintf_char_u_int64_char(varName, sizeof(varName), "%s%02d", FXPickBoneVariableType.QString(), nodeIndex);
+                        BSsprintf_char_uint64(varName, sizeof(varName), "%s%02d", FXPickBoneVariableType.QString(), nodeIndex);
                     SetSubGraphFloatVariableFunctor setVariableType(BSFixedString(varName), 0.0f);
-                    BSAnimationGraphManager_ForEachSubGraphManager_SetSubGraphFloatVariableFunctor(spanimGraphManager, setVariableType);
+                    BSAnimationGraphManager_ForEachSubGraphManager_Actor(spanimGraphManager, setVariableType);
                     pickNodes->hitTypes[index] = hit;
                     update = true;
                 } else {
@@ -371,11 +371,11 @@ void UpdatePickNodes(Actor *actor) {
                 }
                 if (update) {
                     if (hit)
-                        BSsprintf_char_u_int64_char(varName, sizeof(varName), "%s%02d", FXPickBoneVariableType.QString(), nodeIndex);
+                        BSsprintf_char_uint64(varName, sizeof(varName), "%s%02d", FXPickBoneVariableType.QString(), nodeIndex);
                     else
-                        BSsprintf_char_u_int64_char(varName, sizeof(varName), "%s%02d", FXPickBoneVariableName.QString(), nodeIndex);
+                        BSsprintf_char_uint64(varName, sizeof(varName), "%s%02d", FXPickBoneVariableName.QString(), nodeIndex);
                     SetSubGraphFloatVariableFunctor setVariableFraction(BSFixedString(varName), fraction);
-                    BSAnimationGraphManager_ForEachSubGraphManager_SetSubGraphFloatVariableFunctor(spanimGraphManager, setVariableFraction);
+                    BSAnimationGraphManager_ForEachSubGraphManager_Actor(spanimGraphManager, setVariableFraction);
                     pickNodes->hitFractions[index] = fraction;
                 }
             }

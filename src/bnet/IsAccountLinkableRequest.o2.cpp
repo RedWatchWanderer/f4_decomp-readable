@@ -49,17 +49,17 @@ struct AcceptLegalDocRequest {
   const LegalDocResponse *response;
 };
 
-extern const char string_2918[];
-extern const char string_2919[];
+extern const char str_Possible_causes_Empty_or_malformed_JSON[];
+extern const char str_Possible_causes_Invalid_or_missing_X_Cli[];
 extern const char *bnet_BaseHttpRequest_GetAdditionalInfo(const AcceptLegalDocRequest *, int, int);
 
 static const char *GetStatusInfo(int statusCode)
 {
   switch (statusCode) {
   case 400:
-    return string_2918;
+    return str_Possible_causes_Empty_or_malformed_JSON;
   case 401:
-    return string_2919;
+    return str_Possible_causes_Invalid_or_missing_X_Cli;
   default:
     return 0;
   }

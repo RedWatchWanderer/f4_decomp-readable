@@ -37,40 +37,40 @@ namespace ns_BGSFootstepSet_FindFootstep {
 // addr: 0x1404aa740
 // src: public symbol (BGSFootstepSet::FindFootstep)
 
-struct BSFixedString_1404aa740 {
+struct LocalBSFixedString {
     const void* pData;
 
-    bool operator==(const BSFixedString_1404aa740& rhs) const { return pData == rhs.pData; }
+    bool operator==(const LocalBSFixedString& rhs) const { return pData == rhs.pData; }
 };
 
 class BGSFootstep {
 public:
     uint8_t base[0x20];
-    BSFixedString_1404aa740 TagString;
+    LocalBSFixedString TagString;
     void* pImpactSet;
 };
 
 template <class T>
-struct BSTArray_1404aa740 : BSTArrayHeapAllocator, BSTArrayBase {
+struct LocalBSTArray : BSTArrayHeapAllocator, BSTArrayBase {
     bool empty() const { return size == 0; }
     T* begin() const { return empty() ? nullptr : (T*)data; }
     T* end() const { return empty() ? nullptr : (T*)data + size; }
 };
 
-class BGSFootstepSet_1404aa740 {
+class LocalBGSFootstepSet {
 public:
-    virtual ~BGSFootstepSet_1404aa740();
-    BGSFootstep* BGSFootstepSet_FindFootstep(uint32_t auiMode, const BSFixedString_1404aa740& arTag) const;
+    virtual ~LocalBGSFootstepSet();
+    BGSFootstep* BGSFootstepSet_FindFootstep(uint32_t auiMode, const LocalBSFixedString& arTag) const;
 
     uint8_t base[0x18];
-    BSTArray_1404aa740<BGSFootstep*> EntriesA[5];
+    LocalBSTArray<BGSFootstep*> EntriesA[5];
 };
 
-BGSFootstep* BGSFootstepSet_1404aa740::BGSFootstepSet_FindFootstep(uint32_t auiMode, const BSFixedString_1404aa740& arTag) const
+BGSFootstep* LocalBGSFootstepSet::BGSFootstepSet_FindFootstep(uint32_t auiMode, const LocalBSFixedString& arTag) const
 {
     BGSFootstep* result = nullptr;
     if (auiMode < 5) {
-        const BSTArray_1404aa740<BGSFootstep*>& entries = EntriesA[auiMode];
+        const LocalBSTArray<BGSFootstep*>& entries = EntriesA[auiMode];
         for (BGSFootstep* const& footstep : entries) {
             if (footstep && footstep->TagString == arTag) {
                 result = footstep;
@@ -84,7 +84,7 @@ BGSFootstep* BGSFootstepSet_1404aa740::BGSFootstepSet_FindFootstep(uint32_t auiM
 
 // @f4 0x1404aa7a0
 namespace ns_BGSFootstepSet_InitializeData {
-struct Object2_1404ab2f0;
+struct LocalObject2;
 
 extern const void* const BGSFootstepSet_vftable[];
 
@@ -94,9 +94,9 @@ void TESForm_dtor(void* object);
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTArrayBase_dtor(void* base);
-void BSTArrayHeapAllocator_dtor(Object2_1404ab2f0*);
+void BSTArrayHeapAllocator_dtor(LocalObject2*);
 
-struct Object2_1404aa7a0 {
+struct Object2 {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
@@ -107,7 +107,7 @@ struct Object {
     uint64_t unk10;
     uint16_t unk18;
     uint8_t kind;
-    Object2_1404aa7a0 arrays[5];
+    Object2 arrays[5];
 };
 
 void BGSFootstepSet_InitializeData()
@@ -115,7 +115,7 @@ void BGSFootstepSet_InitializeData()
     Object object;
     TESForm_ctor((void*)&object);
     int count = 4;
-    Object2_1404aa7a0* item = object.arrays;
+    Object2* item = object.arrays;
     object.vtable = BGSFootstepSet_vftable;
     for (int i = count; i >= 0; --i)
     {
@@ -124,7 +124,7 @@ void BGSFootstepSet_InitializeData()
         ++item;
     }
     object.kind = 0x73;
-    Object2_1404aa7a0* tail = object.arrays + 5;
+    Object2* tail = object.arrays + 5;
     for (int i = count; i >= 0; --i)
     {
         --tail;
@@ -134,14 +134,14 @@ void BGSFootstepSet_InitializeData()
             tail->base.size = 0;
         }
         BSTArrayBase_dtor(&tail->base);
-        BSTArrayHeapAllocator_dtor((Object2_1404ab2f0*)&tail->allocator);
+        BSTArrayHeapAllocator_dtor((LocalObject2*)&tail->allocator);
     }
     TESForm_dtor(&object);
 }
 }   // namespace ns_BGSFootstepSet_InitializeData
 
 // @f4 0x1404aad90
-namespace ns_lambda_37a9c433_operator_call {
+namespace ns_BGSFootstepSet_lambda_37a9c433_operator_call {
 extern unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
 extern unsigned char BGSFootstep_RTTI_Type_Descriptor[];
@@ -151,7 +151,7 @@ void TESForm_AddCompileIndex(__int64, __int64);
 int BSTArrayBase_AddUninitialized(__int64, __int64, int, int);
 __int64 RTDynamicCast(__int64, int, __int64, __int64, int);
 
-int lambda_37a9c433_operator_call(__int64 a0, __int64 a1)
+int BGSFootstepSet_lambda_37a9c433_operator_call(__int64 a0, __int64 a1)
 {
     struct { __int64 q[2]; } lframe;
     __int64 v1003;
@@ -201,7 +201,7 @@ int lambda_37a9c433_operator_call(__int64 a0, __int64 a1)
             v1052 = (__int64)(v1040);
             v1057 = (__int64)RTDynamicCast((__int64)(v1052), (int)((int)(v1051)), (__int64)(v1050), (__int64)(v1049), (int)((int)0));
             v1005 = (__int64)(v1057);
-            if (v1057 == (__int64)0) goto L1404aae49;
+            if (v1057 == (__int64)0) goto LocalL;
         }
     }
     v1066 = (__int64)(*(__int64*)((char*)(v1003)));
@@ -226,12 +226,12 @@ int lambda_37a9c433_operator_call(__int64 a0, __int64 a1)
         *(__int64*)((char*)(v1087)) = (__int64)(v1005);
         return (int)((int)(v1088));
     }
-    L1404aae49:;
+    LocalL:;
     v1088 = (unsigned int)((int)1);
     ;
     return (int)((int)(v1088));
 }
-}   // namespace ns_lambda_37a9c433_operator_call
+}   // namespace ns_BGSFootstepSet_lambda_37a9c433_operator_call
 
 // @f4 0x1404aaee0
 namespace ns_BSTArray_BGSFootstep_BSTArrayHeapAllocator_ForEach_lambda_37a9c433 {
@@ -382,7 +382,7 @@ bool TESForm_InitItemTT_BGSFootstep_TESForm_DefaultFormIDResolver_BGSFootstep(Fo
 #pragma pop_macro("F4_FORM_REFERENCE_BGSFootstep_DEFINED")
 
 // @f4 0x1404ab120
-namespace ns_BSTArray_BGSFootstep_BSTArrayHeapAllocator_ctor_u_int {
+namespace ns_BSTArray_BGSFootstep_BSTArrayHeapAllocator_ctor_uint {
 // One element of the pointer array: a single word.  src: reasoned name
 struct PointerEntry
 {
@@ -401,7 +401,7 @@ bool BSTArrayBase_InitialReserve(BSTArrayBase* count, BSTArrayBase::IAllocatorFu
                    uint32_t capacity, uint32_t elementSize);
 
 // Builds an empty array of pointers with room for capacity elements.
-PointerEntryArray* BSTArray_BGSFootstep_BSTArrayHeapAllocator_ctor_u_int(PointerEntryArray* array, uint32_t capacity)
+PointerEntryArray* BSTArray_BGSFootstep_BSTArrayHeapAllocator_ctor_uint(PointerEntryArray* array, uint32_t capacity)
 {
     BSTArrayHeapAllocator_ctor(array);
     BSTArrayBase_ctor(&array->count);
@@ -409,21 +409,21 @@ PointerEntryArray* BSTArray_BGSFootstep_BSTArrayHeapAllocator_ctor_u_int(Pointer
     BSTArrayBase_InitialReserve(&array->count, &reserve, capacity, sizeof(PointerEntry));
     return array;
 }
-}   // namespace ns_BSTArray_BGSFootstep_BSTArrayHeapAllocator_ctor_u_int
+}   // namespace ns_BSTArray_BGSFootstep_BSTArrayHeapAllocator_ctor_uint
 
 // @f4 0x1404ab180
-namespace ns_BSTArray_BGSFootstep_BSTArrayHeapAllocator_ctor_void {
+namespace ns_BSTArray_BGSFootstep_BSTArrayHeapAllocator_ctor_BGSFootstepSet {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_BGSFootstep_BSTArrayHeapAllocator_ctor_void(Obj* self)
+Obj* BSTArray_BGSFootstep_BSTArrayHeapAllocator_ctor_BGSFootstepSet(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_BGSFootstep_BSTArrayHeapAllocator_ctor_void
+}   // namespace ns_BSTArray_BGSFootstep_BSTArrayHeapAllocator_ctor_BGSFootstepSet
 
 // @f4 0x1404ab1c0
 namespace ns_ConcreteFormFactory_BGSFootstepSet_115_ctor {

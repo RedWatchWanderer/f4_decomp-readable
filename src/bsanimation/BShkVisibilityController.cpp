@@ -4,6 +4,10 @@
 #include <intrin.h>
 #include <new>
 #include <stdint.h>
+#include <xmmintrin.h>
+#include <emmintrin.h>
+#include "hkPlanarPrelude.h"
+#include "BSTArray.h"
 
 // @f4 0x14171c1b0
 namespace ns_BShkVisibilityControllerForceRef {
@@ -38,7 +42,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_BShkNonTransformController(BSFixedString& key, IBSTCreator<BShkNonTransformController>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGShkPhonemeController_2(BSFixedString& key, IBSTCreator<BShkNonTransformController>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -48,7 +52,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_BGShkPhonemeController();
+FactoryManager* BSTSingletonImplicit_QInstance_BShkNonTransformController();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -63,7 +67,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<BShkNonTransformController>* creator = this;
-        BSTSingletonImplicit_QInstance_BGShkPhonemeController()->creators.BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_BShkNonTransformController(key, creator);
+        BSTSingletonImplicit_QInstance_BShkNonTransformController()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGShkPhonemeController_2(key, creator);
     }
 };
 
@@ -109,7 +113,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_BShkNonTransformController(BSFixedString& key, IBSTCreator<BShkNonTransformController>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGShkPhonemeController_2(BSFixedString& key, IBSTCreator<BShkNonTransformController>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -119,7 +123,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_BGShkPhonemeController();
+FactoryManager* BSTSingletonImplicit_QInstance_BShkNonTransformController();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -133,7 +137,7 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<BShkVisibilityController, BShkNonTransformController >, BSTCreateFactoryManager<BSFixedString, BShkNonTransformController, 32 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<BShkNonTransformController>* creator = this;
-    BSTSingletonImplicit_QInstance_BGShkPhonemeController()->creators.BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_BShkNonTransformController(key, creator);
+    BSTSingletonImplicit_QInstance_BShkNonTransformController()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGShkPhonemeController_2(key, creator);
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BShkVisibilityController
 
@@ -434,3 +438,53 @@ void* BShkVisibilityController_QAVObjectTarget(UnkObject* self) {
     return self->unk10;
 }
 }   // namespace ns_BShkVisibilityController_QAVObjectTarget
+
+// @f4 0x142ae1290
+namespace ns_init_registerVisController {
+struct Object;
+
+struct Object
+{
+    uint8_t pad0[0x8];
+    unsigned char m8; // +0x8
+};
+
+extern unsigned char AutoRegisterFactory_vftable_BShkVisibilityController[];
+extern unsigned char AutoRegisterCreator_vftable_BShkVisibilityController[];
+extern void* registerVisController;
+Object* BSTSingletonImplicit_QInstance_BShkNonTransformController();
+void* BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGShkPhonemeController_2(void*, void*, void*);
+void* BSFixedString_ctor_char(void*, const char*);
+void* BSFixedString_dtor(void*);
+void atexit_atonexit(uint32_t* key);
+void atexit_registerVisController();
+
+void init_registerVisController()
+{
+    {
+        __int64 tmp;
+        void* tmp2;
+        void* result = BSFixedString_ctor_char(&tmp, "hkVis");
+        registerVisController = AutoRegisterFactory_vftable_BShkVisibilityController;
+        tmp2 = &registerVisController;
+        Object* result2 = (Object*)BSTSingletonImplicit_QInstance_BShkNonTransformController();
+        BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGShkPhonemeController_2(&result2->m8, result, &tmp2);
+        registerVisController = AutoRegisterCreator_vftable_BShkVisibilityController;
+        BSFixedString_dtor(&tmp);
+    }
+    atexit_atonexit(reinterpret_cast<uint32_t*>(&atexit_registerVisController));
+}
+}   // namespace ns_init_registerVisController
+
+// @f4 0x142bfc9c0
+namespace ns_atexit_registerVisController {
+// Same code as 0x141b0f540 (matched). Original name unknown.
+
+extern char IBSTCreator_BShkNonTransformController_vftable;
+extern void* registerVisController;
+
+void atexit_registerVisController()
+{
+    registerVisController = &IBSTCreator_BShkNonTransformController_vftable;
+}
+}   // namespace ns_atexit_registerVisController

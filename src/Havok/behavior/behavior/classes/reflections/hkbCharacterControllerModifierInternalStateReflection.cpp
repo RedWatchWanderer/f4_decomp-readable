@@ -90,13 +90,13 @@ void* hkbCharacterControllerModifierInternalState_dtor(Object* apArg1)
 }   // namespace ns_hkbCharacterControllerModifierInternalState_dtor
 
 // @f4 0x141de0b10
-namespace ns_hkbCharacterControllerModifierInternalState_operator_new_u_int64_void {
+namespace ns_hkbCharacterControllerModifierInternalState_operator_new {
 // src: PC_PDB_2019 0x141de0b10  static void* hkbCharacterControllerModifierInternalState::operator new(unsigned __int64, void* p)
-void* hkbCharacterControllerModifierInternalState_operator_new_u_int64_void(unsigned __int64 size, void* p)
+void* hkbCharacterControllerModifierInternalState_operator_new(unsigned __int64 size, void* p)
 {
     return p;
 }
-}   // namespace ns_hkbCharacterControllerModifierInternalState_operator_new_u_int64_void
+}   // namespace ns_hkbCharacterControllerModifierInternalState_operator_new
 
 // @f4 0x141de0b20
 namespace ns_hkbCharacterControllerModifierInternalState_operator_delete {
@@ -176,17 +176,17 @@ namespace ns_init_hkbCharacterControllerModifierInternalStateClass {
 struct hkClassMember;
 
 // src: modding community (Havok hkClass)
-struct hkClass_142afa370
+struct LocalHkClass
 {
-    void hkClass_ctor(const char* className, const hkClass_142afa370* parent, int32_t objectSize, const void* interfaces,
+    void hkClass_ctor(const char* className, const LocalHkClass* parent, int32_t objectSize, const void* interfaces,
                        int32_t numInterfaces, const void* enums, int32_t numEnums, const hkClassMember* members,
                        int32_t numMembers, const void* defaults, const void* attributes, uint32_t flags, int32_t version); // constructor
 
     uint8_t unk00[0x50];
 };
 
-extern hkClass_142afa370             hkbCharacterControllerModifierInternalStateClass;
-extern const hkClass_142afa370       hkReferencedObjectClass_2; // the parent class
+extern LocalHkClass             hkbCharacterControllerModifierInternalStateClass;
+extern const LocalHkClass       hkReferencedObjectClass_2; // the parent class
 extern const hkClassMember hkbCharacterControllerModifierInternalStateClass_Members[3];
 
 // Static initialiser: the class description of hkbCharacterControllerModifierInternalState.

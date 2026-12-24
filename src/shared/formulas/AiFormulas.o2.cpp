@@ -272,11 +272,11 @@ bool TESObjectREFR::AiFormulas_GetInDetectionExterior()
 namespace ns_AiFormulas_GetSoundLevelValue {
 enum SOUND_LEVEL { SOUND_LEVEL_LOUD, SOUND_LEVEL_NORMAL, SOUND_LEVEL_SILENT, SOUND_LEVEL_VERY_LOUD, SOUND_LEVEL_QUIET };
 
-extern Setting iSoundLevelLoud_2;
-extern Setting iSoundLevelNormal_2;
-extern Setting iSoundLevelSilent_2;
-extern Setting iSoundLevelVeryLoud_2;
-extern Setting iSoundLevelQuiet_2;
+extern Setting iSoundLevelLoud;
+extern Setting iSoundLevelNormal;
+extern Setting iSoundLevelSilent;
+extern Setting iSoundLevelVeryLoud;
+extern Setting iSoundLevelQuiet;
 
 class AiFormulas
 {
@@ -290,11 +290,11 @@ int AiFormulas::GetSoundLevelValue(SOUND_LEVEL aeSoundLevel, float afSoundLevelM
     int iValue = 0;
     switch (aeSoundLevel)
     {
-    case 0: iValue = iSoundLevelLoud_2.uValue.i; break;
-    case 1: iValue = iSoundLevelNormal_2.uValue.i; break;
-    case 2: iValue = iSoundLevelSilent_2.uValue.i; break;
-    case 3: iValue = iSoundLevelVeryLoud_2.uValue.i; break;
-    case 4: iValue = iSoundLevelQuiet_2.uValue.i; break;
+    case 0: iValue = iSoundLevelLoud.uValue.i; break;
+    case 1: iValue = iSoundLevelNormal.uValue.i; break;
+    case 2: iValue = iSoundLevelSilent.uValue.i; break;
+    case 3: iValue = iSoundLevelVeryLoud.uValue.i; break;
+    case 4: iValue = iSoundLevelQuiet.uValue.i; break;
     }
     return (int)(iValue * afSoundLevelMult);
 }
@@ -314,11 +314,11 @@ public:
     volatile long refCount;     // 0x08
 };
 
-class Handle_BGSObjectInstance_ctor_TESForm_TBO_InstanceData
+class Handle_BGSObjectInstance_ctor_TESForm
 {
 public:
-    Handle_BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* source, void* flags) throw();
-    ~Handle_BGSObjectInstance_ctor_TESForm_TBO_InstanceData() throw()
+    Handle_BGSObjectInstance_ctor_TESForm(void* source, void* flags) throw();
+    ~Handle_BGSObjectInstance_ctor_TESForm() throw()
     {
         Counted* p = object;
         if (p && _InterlockedDecrement(&p->refCount) == 0)
@@ -329,7 +329,7 @@ public:
     Counted* object;  // 0x08
 };
 
-void BGSEntryPoint_HandleEntryPoint(uint32_t id, void* context, Handle_BGSObjectInstance_ctor_TESForm_TBO_InstanceData* handle, float* value) throw();
+void BGSEntryPoint_HandleEntryPoint(uint32_t id, void* context, Handle_BGSObjectInstance_ctor_TESForm* handle, float* value) throw();
 
 float AiFormulas_GetSpeechChallangeXP(uint32_t kind, void* source)
 {
@@ -347,7 +347,7 @@ float AiFormulas_GetSpeechChallangeXP(uint32_t kind, void* source)
         value = fAVDCharismaXPHard_uValue_str;
         break;
     }
-    Handle_BGSObjectInstance_ctor_TESForm_TBO_InstanceData handle(source, 0);
+    Handle_BGSObjectInstance_ctor_TESForm handle(source, 0);
     BGSEntryPoint_HandleEntryPoint(0x79, pPlayer_2, &handle, &value);
     return value;
 }
@@ -488,7 +488,7 @@ struct TrackedRef
     Shared* object;
 };
 
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(TrackedRef* ref, void* source, bool flag);
+void BGSObjectInstance_ctor_TESForm(TrackedRef* ref, void* source, bool flag);
 void BGSEntryPoint_HandleEntryPoint(uint32_t code, void* context, TrackedRef* first,
                    TrackedRef* second, float* result);
 
@@ -504,8 +504,8 @@ int AiFormulas_ComputePickpocketSuccess(float first, float second, uint32_t inde
     value = value + (static_cast<float>(index) * fPickPocketAmountMult_uValue_str + fPickPocketAmountBase_uValue_str);
     value = value + (fPickPocketWeightMult_uValue_str * fourth + fPickPocketWeightBase_uValue_str);
 
-    BGSObjectInstance_ctor_TESForm_TBO_InstanceData(&ref2, source1, false);
-    BGSObjectInstance_ctor_TESForm_TBO_InstanceData(&ref1, source2, false);
+    BGSObjectInstance_ctor_TESForm(&ref2, source1, false);
+    BGSObjectInstance_ctor_TESForm(&ref1, source2, false);
     BGSEntryPoint_HandleEntryPoint(0x38, context, &ref2, &ref1, &value);
 
     if (flag)
@@ -765,21 +765,21 @@ namespace ns_AiFormulas_AVDeriveHealth {
 // src: public symbol name, PC_PDB_2019 0x14065daf0
 // AiFormulas::AVDeriveHealth(apOwner, arInfo)
 
-class ActorValueInfo_14065daf0;
+class LocalActorValueInfo;
 
-class ActorValue_14065daf0
+class LocalActorValue
 {
 public:
     char pad00[0xc0];
-    const ActorValueInfo_14065daf0* pEndurance;     // 0xc0
+    const LocalActorValueInfo* pEndurance;     // 0xc0
 };
 
 class ActorValueOwner
 {
 public:
     virtual void slot0();
-    virtual float GetValue(const ActorValueInfo_14065daf0* akInfo) const;
-    virtual float GetBaseValue(const ActorValueInfo_14065daf0* akInfo) const;
+    virtual float GetValue(const LocalActorValueInfo* akInfo) const;
+    virtual float GetBaseValue(const LocalActorValueInfo* akInfo) const;
 };
 
 class ActorBase
@@ -789,30 +789,30 @@ public:
     char pad08[0x50];
 };
 
-class Actor_14065daf0 : public ActorBase, public ActorValueOwner
+class LocalActor : public ActorBase, public ActorValueOwner
 {
 };
 
 // BSTSingletonImplicit<ActorValue>::QInstance
-ActorValue_14065daf0& BSTSingletonImplicit_ActorValue_QInstance();
+LocalActorValue& BSTSingletonImplicit_ActorValue_QInstance();
 // ActorValueInfo::ClampActorValue
-float ActorValueInfo_ClampActorValue(const ActorValueInfo_14065daf0* apInfo, float afValue);
+float ActorValueInfo_ClampActorValue(const LocalActorValueInfo* apInfo, float afValue);
 // Actor::GetLevel
-uint16_t Actor_GetLevel(const Actor_14065daf0* apActor);
+uint16_t Actor_GetLevel(const LocalActor* apActor);
 
-extern Actor_14065daf0* TESObjectREFR_pPlayerRefr;  // player
+extern LocalActor* TESObjectREFR_pPlayerRefr;  // player
 extern float fHealthEnduranceMult_uValue_str;             // health gained per endurance point per level
 extern float fAVDHealthStartEndMult_uValue_str;             // health gained per endurance point
 extern float fHealthEnduranceOffset_uValue_str;             // health gained per level
 
-float AiFormulas_AVDeriveHealth(const ActorValueOwner* apOwner, const ActorValueInfo_14065daf0& arInfo)
+float AiFormulas_AVDeriveHealth(const ActorValueOwner* apOwner, const LocalActorValueInfo& arInfo)
 {
     float fHealth = 0.0f;
-    const Actor_14065daf0* pActor = static_cast<const Actor_14065daf0*>(apOwner);
+    const LocalActor* pActor = static_cast<const LocalActor*>(apOwner);
     if (pActor && pActor == TESObjectREFR_pPlayerRefr)
     {
-        const ActorValueInfo_14065daf0* pAV = BSTSingletonImplicit_ActorValue_QInstance().pEndurance;
-        const ActorValueInfo_14065daf0* pClamp = BSTSingletonImplicit_ActorValue_QInstance().pEndurance;
+        const LocalActorValueInfo* pAV = BSTSingletonImplicit_ActorValue_QInstance().pEndurance;
+        const LocalActorValueInfo* pClamp = BSTSingletonImplicit_ActorValue_QInstance().pEndurance;
         float fEndurance = ActorValueInfo_ClampActorValue(pClamp, pActor->GetBaseValue(pAV));
         int iLevel = Actor_GetLevel(pActor) - 1;
         int iBonus = iLevel > 0 ? iLevel : 0;
@@ -942,37 +942,37 @@ done:
 }   // namespace ns_AiFormulas_GetIntelligenceLevel
 
 // @f4 0x14065ddf0
-namespace ns_lambda_3917b636_ctor_AiFormulas {
+namespace ns_AiFormulas_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_3917b636_ctor_AiFormulas(unsigned int* self, const unsigned int* source)
+unsigned int* AiFormulas_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_3917b636_ctor_AiFormulas
+}   // namespace ns_AiFormulas_lambda_3917b636_ctor
 
 // @f4 0x14065de00
-namespace ns_lambda_3917b636_operator_call_AiFormulas {
+namespace ns_AiFormulas_lambda_3917b636_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_3917b636_operator_call_AiFormulas(uint32_t* key, uint64_t* value) {
+bool AiFormulas_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(&BSTSingletonSDMBase_pinstanceS_4->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_AiFormulas
+}   // namespace ns_AiFormulas_lambda_3917b636_operator_call
 
 // @f4 0x14065de50
-namespace ns_lambda_4b841932_operator_call_AiFormulas {
+namespace ns_AiFormulas_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -992,24 +992,24 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS_4;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool lambda_4b841932_operator_call_AiFormulas(void* unused, Record** recordSlot) {
+bool AiFormulas_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_4;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_AiFormulas
+}   // namespace ns_AiFormulas_lambda_4b841932_operator_call
 
 // @f4 0x14065dec0
-namespace ns_lambda_b4f61d57_operator_call_AiFormulas {
+namespace ns_AiFormulas_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -1022,7 +1022,7 @@ struct FlagHolder14b5 {
     MaskResponder14b5* consulted;    // 0x08
 };
 
-int lambda_b4f61d57_operator_call_AiFormulas(FlagHolder14b5* self, void* unused, void* arg)
+int AiFormulas_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
@@ -1033,10 +1033,10 @@ int lambda_b4f61d57_operator_call_AiFormulas(FlagHolder14b5* self, void* unused,
     }
     return true;
 }
-}   // namespace ns_lambda_b4f61d57_operator_call_AiFormulas
+}   // namespace ns_AiFormulas_lambda_b4f61d57_operator_call
 
 // @f4 0x14065df20
-namespace ns_lambda_8070c6ed_operator_call_AiFormulas {
+namespace ns_AiFormulas_lambda_8070c6ed_operator_call {
 struct Item;
 struct Unused;
 // Tests items.  src: reasoned name
@@ -1055,13 +1055,13 @@ struct CheckAll {
 };
 
 // Folds the checker's answer for the item into the result; always continues.
-int lambda_8070c6ed_operator_call_AiFormulas(CheckAll* state, Unused* unused, Item* item)
+int AiFormulas_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused, Item* item)
 {
     if (item)
         *state->result &= state->checker->Check(item);
     return 1;
 }
-}   // namespace ns_lambda_8070c6ed_operator_call_AiFormulas
+}   // namespace ns_AiFormulas_lambda_8070c6ed_operator_call
 
 // @f4 0x14065df90
 namespace ns_AVDeriveRegenRate_CheckException {
@@ -1144,69 +1144,69 @@ bool AVDeriveRegenRate_CheckException(const Actor& arActor, const ActorValueInfo
 }   // namespace ns_AVDeriveRegenRate_CheckException
 
 // @f4 0x14065e090
-namespace ns_lambda_3f39df3e_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_AiFormulas_lambda_3f39df3e_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_3f39df3e_operator_call(const uint32_t& key, void* const& item)
+bool AiFormulas_lambda_3f39df3e_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_3f39df3e_operator_call
+}   // namespace ns_AiFormulas_lambda_3f39df3e_operator_call
 
 // @f4 0x14065e110
-namespace ns_lambda_63250898_operator_call {
+namespace ns_AiFormulas_lambda_63250898_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_63250898_operator_call(uint32_t* key, uint64_t* value) {
+bool AiFormulas_lambda_63250898_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_63250898_operator_call
+}   // namespace ns_AiFormulas_lambda_63250898_operator_call
 
 // @f4 0x14065e1a0
-namespace ns_lambda_87fd7ffc_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_AiFormulas_lambda_87fd7ffc_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_87fd7ffc_operator_call(void*, void* entry)
+bool AiFormulas_lambda_87fd7ffc_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_87fd7ffc_operator_call
+}   // namespace ns_AiFormulas_lambda_87fd7ffc_operator_call
 
 // @f4 0x14065e1c0
-namespace ns_lambda_87fd7ffc_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_AiFormulas_lambda_87fd7ffc_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_87fd7ffc_helper_func_cdecl(void* const& item)
+bool AiFormulas_lambda_87fd7ffc_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_87fd7ffc_helper_func_cdecl
+}   // namespace ns_AiFormulas_lambda_87fd7ffc_helper_func_cdecl
 
 // @f4 0x14065e230
-namespace ns_lambda_7acc6c16_operator_call {
+namespace ns_AiFormulas_lambda_7acc6c16_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -1226,24 +1226,24 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool lambda_7acc6c16_operator_call(void* unused, Record** recordSlot) {
+bool AiFormulas_lambda_7acc6c16_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_7acc6c16_operator_call
+}   // namespace ns_AiFormulas_lambda_7acc6c16_operator_call
 
 // @f4 0x14065e280
-namespace ns_lambda_7acc6c16_helper_func_cdecl {
+namespace ns_AiFormulas_lambda_7acc6c16_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1251,48 +1251,48 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_7acc6c16_helper_func_cdecl(ManagedObject* const& object)
+bool AiFormulas_lambda_7acc6c16_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_7acc6c16_helper_func_cdecl
+}   // namespace ns_AiFormulas_lambda_7acc6c16_helper_func_cdecl
 
 // @f4 0x14065e5e0
-namespace ns_ArrayQuickSortRecursive_AiFormulas {
+namespace ns_ArrayQuickSortRecursive_FollowerDist {
 struct Sorter {
     uint32_t field_00[6];
     uint32_t count;
 };
 
-uint32_t ArrayPartitionRecursive_AiFormulas(Sorter* sorter, void* data, uint32_t low, uint32_t high);
+uint32_t ArrayPartitionRecursive_FollowerDist(Sorter* sorter, void* data, uint32_t low, uint32_t high);
 
 // Recursive quicksort over the range [low, high): partitions, recurses on the left, loops on the right.
-void ArrayQuickSortRecursive_AiFormulas(Sorter* sorter, void* data, uint32_t low, uint32_t high)
+void ArrayQuickSortRecursive_FollowerDist(Sorter* sorter, void* data, uint32_t low, uint32_t high)
 {
     if (low < high) {
         do {
-            uint32_t pivot = ArrayPartitionRecursive_AiFormulas(sorter, data, low, high);
+            uint32_t pivot = ArrayPartitionRecursive_FollowerDist(sorter, data, low, high);
             if (pivot != 0)
-                ArrayQuickSortRecursive_AiFormulas(sorter, data, low, pivot - 1);
+                ArrayQuickSortRecursive_FollowerDist(sorter, data, low, pivot - 1);
             if (pivot >= sorter->count - 1)
                 break;
             low = pivot + 1;
         } while (low < high);
     }
 }
-}   // namespace ns_ArrayQuickSortRecursive_AiFormulas
+}   // namespace ns_ArrayQuickSortRecursive_FollowerDist
 
 // @f4 0x14065e740
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_cebdbe90 {
@@ -1397,18 +1397,18 @@ void TESDataHandler::ForEachFormOfType(ENUM_FORM_ID aeType, const ForEachActorVa
 }   // namespace ns_TESDataHandler_ForEachFormOfType_lambda_cebdbe90
 
 // @f4 0x14065e800
-namespace ns_QuickSort_AiFormulas {
+namespace ns_QuickSort_FollowerDist {
 struct SortList
 {
     uint8_t field_00[0x18];
     uint32_t count;
 };
 
-uint32_t ArrayPartitionRecursive_AiFormulas(SortList* list, void* context, uint32_t low, uint32_t high);
-void ArrayQuickSortRecursive_AiFormulas(SortList* list, void* context, uint32_t low, uint32_t high);
+uint32_t ArrayPartitionRecursive_FollowerDist(SortList* list, void* context, uint32_t low, uint32_t high);
+void ArrayQuickSortRecursive_FollowerDist(SortList* list, void* context, uint32_t low, uint32_t high);
 
 // Sorts a counted list by partitioning once and then sorting each side.
-void QuickSort_AiFormulas(SortList* list, void* context)
+void QuickSort_FollowerDist(SortList* list, void* context)
 {
     uint32_t count = list->count;
     if (count > 1)
@@ -1416,15 +1416,15 @@ void QuickSort_AiFormulas(SortList* list, void* context)
         uint32_t last = count - 1;
         if (last != 0)
         {
-            uint32_t pivot = ArrayPartitionRecursive_AiFormulas(list, context, 0, last);
+            uint32_t pivot = ArrayPartitionRecursive_FollowerDist(list, context, 0, last);
             if (pivot != 0)
-                ArrayQuickSortRecursive_AiFormulas(list, context, 0, pivot - 1);
+                ArrayQuickSortRecursive_FollowerDist(list, context, 0, pivot - 1);
             if (pivot < list->count - 1)
-                ArrayQuickSortRecursive_AiFormulas(list, context, pivot + 1, last);
+                ArrayQuickSortRecursive_FollowerDist(list, context, pivot + 1, last);
         }
     }
 }
-}   // namespace ns_QuickSort_AiFormulas
+}   // namespace ns_QuickSort_FollowerDist
 
 // @f4 0x14065e880
 namespace ns_QuickSort_FollowerDist_BSScrapArrayAllocator {
@@ -1439,8 +1439,8 @@ struct SortedArray {
     void QuickSort_FollowerDist_BSScrapArrayAllocator();
 };
 
-uint32_t ArrayPartitionRecursive_AiFormulas(SortedArray* array, Less* less, uint32_t low, uint32_t high);
-void ArrayQuickSortRecursive_AiFormulas(SortedArray* array, Less* less, uint32_t low, uint32_t high);
+uint32_t ArrayPartitionRecursive_FollowerDist(SortedArray* array, Less* less, uint32_t low, uint32_t high);
+void ArrayQuickSortRecursive_FollowerDist(SortedArray* array, Less* less, uint32_t low, uint32_t high);
 
 // Quick-sorts the whole array with the given ordering: partition, then sort each side.  src: reasoned name
 template <class Compare>
@@ -1450,11 +1450,11 @@ inline void SortAll(SortedArray* array, Compare* compare)
     if (count > 1) {
         uint32_t high = count - 1;
         if (0 < high) {
-            uint32_t pivot = ArrayPartitionRecursive_AiFormulas(array, compare, 0, high);
+            uint32_t pivot = ArrayPartitionRecursive_FollowerDist(array, compare, 0, high);
             if (0 < pivot)
-                ArrayQuickSortRecursive_AiFormulas(array, compare, 0, pivot - 1);
+                ArrayQuickSortRecursive_FollowerDist(array, compare, 0, pivot - 1);
             if (pivot < array->size - 1)
-                ArrayQuickSortRecursive_AiFormulas(array, compare, pivot + 1, high);
+                ArrayQuickSortRecursive_FollowerDist(array, compare, pivot + 1, high);
         }
     }
 }
@@ -2098,11 +2098,11 @@ void init_DEG_90_AiFormulas()
 // @f4 0x1429dc1d0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AiFormulas {
 extern unsigned char EmptyIdentifierSC_AiFormulas[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_AiFormulas()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_AiFormulas, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_AiFormulas, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AiFormulas
 
@@ -2146,22 +2146,22 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
-extern Setting bHealthRegenFromRacePlayerOnly_2;   // INISetting "bHealthRegenFromRacePlayerOnly:General"
+extern Setting bHealthRegenFromRacePlayerOnly;   // INISetting "bHealthRegenFromRacePlayerOnly:General"
 void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
 void atexit_bHealthRegenFromRacePlayerOnly();   // the setting's atexit destructor
 int atexit_atonexit(void (*apFunc)());   // atexit
 
 // Dynamic initializer of the INISetting "bHealthRegenFromRacePlayerOnly:General": registers it with the INISettingCollection.
-// src: STRING "bHealthRegenFromRacePlayerOnly:General" (the key of the setting at bHealthRegenFromRacePlayerOnly_2)
+// src: STRING "bHealthRegenFromRacePlayerOnly:General" (the key of the setting at bHealthRegenFromRacePlayerOnly)
 void InitINISetting_bHealthRegenFromRacePlayerOnly_General()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->Add(&bHealthRegenFromRacePlayerOnly_2);
-    etMemContextS_2 = uiSaved;
+    SettingT_INISettingCollection_pCollection->Add(&bHealthRegenFromRacePlayerOnly);
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_bHealthRegenFromRacePlayerOnly);
 }
 }   // namespace ns_init_bHealthRegenFromRacePlayerOnly
@@ -2189,7 +2189,7 @@ struct Object
 };
 
 extern Object* SettingT_GameSettingCollection_pCollection;
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 extern float fFlyingActorDefaultTurningSpeed_uValue_str;
 extern float DEG_90_AiFormulas;
 extern unsigned char fFlyingActorDefaultTurningSpeed[];
@@ -2200,11 +2200,11 @@ void atexit_fFlyingActorDefaultTurningSpeed();
 void init_fFlyingActorDefaultTurningSpeed()
 {
     fFlyingActorDefaultTurningSpeed_uValue_str = DEG_90_AiFormulas;
-    int value = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    int value = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection(DEG_90_AiFormulas);
     SettingT_GameSettingCollection_pCollection->vf1(fFlyingActorDefaultTurningSpeed);
-    etMemContextS_2 = value;
+    etMemContextS = value;
     atexit_atonexit(atexit_fFlyingActorDefaultTurningSpeed);
 }
 }   // namespace ns_init_fFlyingActorDefaultTurningSpeed
@@ -2285,12 +2285,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -2380,12 +2380,12 @@ public:
 };
 
 // The INI setting "bHealthRegenFromRacePlayerOnly:General".
-extern SettingT<INISettingCollection> bHealthRegenFromRacePlayerOnly_2;
+extern SettingT<INISettingCollection> bHealthRegenFromRacePlayerOnly;
 
 // Exit-time destructor of the INI setting "bHealthRegenFromRacePlayerOnly:General".  src: STRING "bHealthRegenFromRacePlayerOnly:General" (the setting's key)
 void DestroyINISetting_bHealthRegenFromRacePlayerOnly_General()
 {
-    bHealthRegenFromRacePlayerOnly_2.~SettingT();
+    bHealthRegenFromRacePlayerOnly.~SettingT();
 }
 }   // namespace ns_atexit_bHealthRegenFromRacePlayerOnly
 

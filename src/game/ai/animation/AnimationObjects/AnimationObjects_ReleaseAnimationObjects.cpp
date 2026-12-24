@@ -78,21 +78,21 @@ enum MEM_CONTEXT
 
 // etMemContextS (src: PDB 1.10.155): the thread-local memory context at TLS offset 0x9c0, which the
 // shared map does not name here
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 // src: PDB 1.10.155 (AutoMemContext: saving and restoring the thread's memory context, with their parameters)
 class AutoMemContext
 {
 public:
     AutoMemContext(MEM_CONTEXT memContext, bool overridable, const char* apFile, int aiLine)
-        : iOldMemContext(etMemContextS_2)
+        : iOldMemContext(etMemContextS)
     {
-        etMemContextS_2 = memContext;
+        etMemContextS = memContext;
     }
 
     ~AutoMemContext()
     {
-        etMemContextS_2 = iOldMemContext;
+        etMemContextS = iOldMemContext;
     }
 
     MEM_CONTEXT iOldMemContext;

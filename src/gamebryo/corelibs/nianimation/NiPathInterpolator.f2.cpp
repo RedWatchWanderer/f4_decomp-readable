@@ -1,4 +1,5 @@
 // Functions of gamebryo/corelibs/nianimation/NiPathInterpolator in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
@@ -142,7 +143,7 @@ bool NiPathInterpolator::IsEqual(NiObject* pkObject)
 }   // namespace ns_NiPathInterpolator_IsEqual
 
 // @f4 0x141c21ba0
-namespace ns_NiPathInterpolator_Update_float_NiObjectNET_NiQuatTransform {
+namespace ns_NiPathInterpolator_Update_NiQuatTransform {
 struct NiPoint3 {
   float x, y, z;
   NiPoint3 &operator=(const NiPoint3 &p) {
@@ -263,7 +264,7 @@ bool NiPathInterpolator::Update(float sampleTime, void *target,
   lastUpdate = sampleTime;
   return true;
 }
-}   // namespace ns_NiPathInterpolator_Update_float_NiObjectNET_NiQuatTransform
+}   // namespace ns_NiPathInterpolator_Update_NiQuatTransform
 
 // @f4 0x141c22f10
 namespace ns_NiPathInterpolator_GetPercentLoc {
@@ -577,6 +578,113 @@ float NiPathInterpolator_PathSpeed(const SampleTrack* track, uint32_t first, uin
     return sqrtf(result.y * result.y + result.x * result.x + result.z * result.z);
 }
 }   // namespace ns_NiPathInterpolator_PathSpeed
+
+// @f4 0x141c23380
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_NiPathInterpolator_PathLength {
+#define NIPOINT3_SPECIAL_MEMBERS
+
+// src: PC_PDB_2019 NiAnimationKey (key types index the interpolation function tables)
+class NiAnimationKey
+{
+public:
+    enum KeyType
+    {
+        NOINTERP
+    };
+    typedef void (*InterpFunction)(float fTime, const NiAnimationKey* pKey0, const NiAnimationKey* pKey1,
+                                   void* pResult);
+
+    NiAnimationKey* GetKeyAt(unsigned int uiIndex, unsigned char ucKeySize) const
+    {
+        return (NiAnimationKey*)((char*)this + uiIndex * ucKeySize);
+    }
+
+    float m_fTime;
+};
+
+class NiPosKey : public NiAnimationKey
+{
+public:
+    static InterpFunction GetInterpFunction(KeyType eType);
+};
+
+// src: PC_PDB_2019 NiPosData (keys at 0x18, type at 0x20, key size at 0x24)
+class NiPosData
+{
+public:
+    NiPosKey* GetAnim(unsigned int& uiNumKeys, NiAnimationKey::KeyType& eType, unsigned char& ucSize) const
+    {
+        uiNumKeys = m_uiNumKeys;
+        eType = m_eType;
+        ucSize = m_ucKeySize;
+        return m_pkKeys;
+    }
+
+    char pad_0000[0x10];
+    unsigned int m_uiNumKeys;   // 0x10
+    NiPosKey* m_pkKeys;         // 0x18
+    NiAnimationKey::KeyType m_eType;   // 0x20
+    unsigned char m_ucKeySize;  // 0x24
+};
+
+// src: PC_PDB_2019 NiPathInterpolator (path data at 0x28)
+class NiPathInterpolator
+{
+public:
+    float PathLength(int iI0, int iI1, float fTime) const;
+
+    NiPosKey* GetPathKeys(unsigned int& uiNumKeys, NiAnimationKey::KeyType& eType, unsigned char& ucSize) const
+    {
+        NiPosKey* pkKeys = 0;
+        if (m_spPathData) {
+            pkKeys = m_spPathData->GetAnim(uiNumKeys, eType, ucSize);
+        } else {
+            uiNumKeys = 0;
+            eType = NiAnimationKey::NOINTERP;
+            ucSize = 0;
+        }
+        return pkKeys;
+    }
+
+    // src: reasoned (Gamebryo's PathSpeed: length of the path tangent at fTime; inlined here, no kept copy)
+    float PathSpeed(int iI0, int iI1, float fTime) const
+    {
+        unsigned int uiNumKeys;
+        NiAnimationKey::KeyType eType;
+        unsigned char ucSize;
+        NiPosKey* pkKeys = GetPathKeys(uiNumKeys, eType, ucSize);
+        NiPoint3 kTangent;
+        NiPosKey::GetInterpFunction(eType)(fTime, pkKeys->GetKeyAt(iI0, ucSize), pkKeys->GetKeyAt(iI1, ucSize), &kTangent);
+        return sqrtf(kTangent.y * kTangent.y + kTangent.x * kTangent.x + kTangent.z * kTangent.z);
+    }
+
+    char pad_0000[0x28];
+    NiPosData* m_spPathData;   // 0x28
+};
+
+// PathLength's function statics: the 5-point Gauss-Legendre roots and weights on [0, 1] (names not in the map),
+// and NiPosKey's interpolation function table (filled at startup; name not in the map)
+extern float s_afModRoot_NiPathInterpolator[5];
+extern float s_afModCoeff[5];
+extern NiAnimationKey::InterpFunction NiAnimationKey_ms_interpd1s_6[];
+
+inline NiAnimationKey::InterpFunction NiPosKey::GetInterpFunction(KeyType eType)
+{
+    return NiAnimationKey_ms_interpd1s_6[eType];
+}
+
+// src: PC_PDB_2019 0x141c23380
+float NiPathInterpolator::PathLength(int iI0, int iI1, float fTime) const
+{
+    // Gaussian quadrature of the speed on [0, fTime]
+    float fResult = 0.0f;
+    for (int i = 0; i < 5; i++)
+        fResult += s_afModCoeff[i] * PathSpeed(iI0, iI1, fTime * s_afModRoot_NiPathInterpolator[i]);
+    return fResult * fTime;
+}
+}   // namespace ns_NiPathInterpolator_PathLength
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x142af0b50
 namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPathInterpolator {

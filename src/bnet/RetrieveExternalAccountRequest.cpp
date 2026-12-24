@@ -24,7 +24,7 @@ namespace bnet
     void bnet_BaseHttpRequest_AddBNETorBEAMKey(BaseHttpRequest* apThis);
     void bnet_BaseHttpRequest_AddFingerprint(BaseHttpRequest* apThis);
     void bnet_BaseHttpRequest_AddContentType(BaseHttpRequest* apThis, const char* apContentType);
-    void bnet_BaseHttpRequest_AddPlatform_void(BaseHttpRequest* apThis);
+    void bnet_BaseHttpRequest_AddPlatform(BaseHttpRequest* apThis);
 
     class __declspec(novtable) BaseHttpRequest
     {
@@ -56,7 +56,7 @@ namespace bnet
         bnet_BaseHttpRequest_AddBNETorBEAMKey(this);
         bnet_BaseHttpRequest_AddFingerprint(this);
         bnet_BaseHttpRequest_AddContentType(this, "application/json");
-        bnet_BaseHttpRequest_AddPlatform_void(this);
+        bnet_BaseHttpRequest_AddPlatform(this);
         bnet_RetrieveExternalAccountRequest_DoBody(this, apAccount);
     }
 }
@@ -93,11 +93,11 @@ HttpRequest::~HttpRequest() {
 
 // @f4 0x1426c71d0
 namespace ns_bnet_RetrieveExternalAccountRequest_DoBody {
-extern const char string_2[];
-extern const char string_2931[];
-extern const char string_2930[];
+extern const char str_empty[];
+extern const char str_ps4[];
+extern const char str_xb1[];
 
-void bnet_impl_JsonBuilder_ObjectBegin_void(void* writer);
+void bnet_impl_JsonBuilder_ObjectBegin(void* writer);
 void bnet_impl_JsonBuilder_AddKeyValue_char(void* writer, const char* key, const char* value);
 void bnet_impl_JsonBuilder_ObjectBegin_char(void* writer, const char* key);
 void bnet_impl_JsonBuilder_ObjectEnd(void* writer);
@@ -117,16 +117,16 @@ struct Payload
 void bnet_RetrieveExternalAccountRequest_DoBody(uint8_t* base, Payload* payload)
 {
     uint8_t* writer = base + 0x215d8;
-    bnet_impl_JsonBuilder_ObjectBegin_void(writer);
+    bnet_impl_JsonBuilder_ObjectBegin(writer);
 
     const char* schemeName;
     switch (payload->scheme)
     {
-    case 0: schemeName = string_2930; break;
-    case 1: schemeName = string_2931; break;
+    case 0: schemeName = str_xb1; break;
+    case 1: schemeName = str_ps4; break;
     case 2: schemeName = "steam"; break;
     case 3: schemeName = "google"; break;
-    default: schemeName = string_2; break;
+    default: schemeName = str_empty; break;
     }
     bnet_impl_JsonBuilder_AddKeyValue_char(writer, "scheme", schemeName);
 

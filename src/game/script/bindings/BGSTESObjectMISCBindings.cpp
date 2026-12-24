@@ -37,14 +37,14 @@ void GameScript_BindTESObjectMISCTypeToScript(Holder* holder)
 }   // namespace ns_GameScript_BindTESObjectMISCTypeToScript
 
 // @f4 0x1413fb050
-namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSTESObjectMISCBindings {
+namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_TESObjectMISC {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
-void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSTESObjectMISCBindings(void* apArg1, int apArg2)
+void* BSScript_NativeFunction1_scalar_deleting_dtor_TESObjectMISC(void* apArg1, int apArg2)
 {
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
@@ -57,7 +57,7 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSTESObjectMISCBindings(voi
     }
     return apArg1;
 }
-}   // namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSTESObjectMISCBindings
+}   // namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_TESObjectMISC
 
 // @f4 0x1413fb170
 namespace ns_BSScript_TypeTraits_BGSComponent_ExtractFromVariable {
@@ -226,7 +226,7 @@ bool NiObject::BSScript_SelfTraits_TESObjectMISC_IsValid()
 }   // namespace ns_BSScript_SelfTraits_TESObjectMISC_IsValid
 
 // @f4 0x1413fb350
-namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSTESObjectMISCBindings {
+namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_TESObjectMISC {
 class BGSComponent;
 class TESObjectMISC;
 
@@ -275,7 +275,7 @@ public:
 uint32_t BSScript_Stack_GetPageForFrame(BSScript::Stack* stack, const BSScript::StackFrame* frame);
 BSScript::Variable* BSScript_Stack_GetStackFrameVariable(BSScript::Stack* stack, const BSScript::StackFrame* frame, uint32_t index, uint32_t page);
 BGSComponent* BSScript_TypeTraits_BGSComponent_ExtractFromVariable(BSScript::Variable* variable, BSScript::IVirtualMachine& vm);
-bool BSScript_NativeFunction1_StubHandler_CallStub_BGSTESObjectMISCBindings(BSScript::Variable& baseValue, BSScript::NativeFunction1<TESObjectMISC, unsigned int, BGSComponent*>::Callback callback, BGSComponent* arg1,
+bool BSScript_NativeFunction1_StubHandler_CallStub_TESObjectMISC(BSScript::Variable& baseValue, BSScript::NativeFunction1<TESObjectMISC, unsigned int, BGSComponent*>::Callback callback, BGSComponent* arg1,
                    BSScript::IVirtualMachine& vm, uint32_t stackID, BSScript::Variable& result);
 
 namespace BSScript {
@@ -287,18 +287,18 @@ bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& baseValue, IVir
 {
     uint32_t page = BSScript_Stack_GetPageForFrame(frame.parent, &frame);
     A1 arg1 = 0 < frame.size ? BSScript_TypeTraits_BGSComponent_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 0, page), vm) : A1();
-    return BSScript_NativeFunction1_StubHandler_CallStub_BGSTESObjectMISCBindings(baseValue, callback, arg1, vm, stackID, result);
+    return BSScript_NativeFunction1_StubHandler_CallStub_TESObjectMISC(baseValue, callback, arg1, vm, stackID, result);
 }
 
 template bool NativeFunction1<TESObjectMISC, unsigned int, BGSComponent*>::MarshallAndDispatch(
     Variable& baseValue, IVirtualMachine& vm, uint32_t stackID, Variable& result, const StackFrame& frame) const;
 
 }  // namespace BSScript
-}   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSTESObjectMISCBindings
+}   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_TESObjectMISC
 
 // @f4 0x1413fb3f0
 namespace ns_BSScript_TypeTraits_BGSComponent_QTypeInfo {
-extern "C" uint64_t* BSScript_TypeInfo_ctor_BSScriptTypeInfo(uint64_t* out, void** smartptr, uint32_t zero);
+extern "C" uint64_t* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(uint64_t* out, void** smartptr, uint32_t zero);
 
 uint64_t* BSScript_TypeTraits_BGSComponent_QTypeInfo(uint64_t* out, void* obj)
 {
@@ -308,7 +308,7 @@ uint64_t* BSScript_TypeTraits_BGSComponent_QTypeInfo(uint64_t* out, void* obj)
     uint64_t tmp2;
     uint64_t* src;
     if ((*reinterpret_cast<VFn**>(obj))[72 / 8](obj, 8, &p)) {
-        src = BSScript_TypeInfo_ctor_BSScriptTypeInfo(&tmp1, &p, 0);
+        src = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp1, &p, 0);
     } else {
         tmp2 = 0;
         *reinterpret_cast<uint32_t*>(&tmp2) = 1;
@@ -378,12 +378,12 @@ extern "C" {
     void* __fastcall BSScript_Object_GetHandle(void* sub);
 }
 
-struct _1413fb4d0_Mgr {
+struct Mgr {
     virtual void v0();
     virtual bool __fastcall Check(uint32_t id, void* val);
 };
 
-extern "C" _1413fb4d0_Mgr* BSScript_Object_pHandlePolicy;
+extern "C" Mgr* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
@@ -418,7 +418,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSTESObjectMISCBindings()
 
 // @f4 0x142adbb20
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESObjectMISCBindings {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSTESObjectMISCBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -426,7 +426,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESObjectMISCBindings();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSTESObjectMISCBindings()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSTESObjectMISCBindings, string_2);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSTESObjectMISCBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSTESObjectMISCBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESObjectMISCBindings
@@ -465,7 +465,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSTESObjectMISCBindings()
 
 // @f4 0x142adbbb0
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectMISCBindings {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSTESObjectMISCBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -473,7 +473,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectMISCBind
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectMISCBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSTESObjectMISCBindings, string_2);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSTESObjectMISCBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectMISCBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectMISCBindings

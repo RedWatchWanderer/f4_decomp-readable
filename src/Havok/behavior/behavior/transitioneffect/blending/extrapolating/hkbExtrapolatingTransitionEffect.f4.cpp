@@ -6,7 +6,7 @@
 
 // @f4 0x141ed5350
 #pragma push_macro("HK_FORCE_INLINE")
-namespace ns_hkbExtrapolatingTransitionEffect_ctor_void {
+namespace ns_hkbExtrapolatingTransitionEffect_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
 #define HK_FORCE_INLINE __forceinline
 
@@ -396,12 +396,12 @@ hkbExtrapolatingTransitionEffect::hkbExtrapolatingTransitionEffect() :
     m_isFromGeneratorActive(true), m_gotPose(false), m_gotAdditivePose(false)
 {
 }
-}   // namespace ns_hkbExtrapolatingTransitionEffect_ctor_void
+}   // namespace ns_hkbExtrapolatingTransitionEffect_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
 // @f4 0x141ed5430
 #pragma push_macro("HK_FORCE_INLINE")
-namespace ns_hkbExtrapolatingTransitionEffect_ctor_float_u_short_hkbBlendingTransitionEffect_EndMode {
+namespace ns_hkbExtrapolatingTransitionEffect_ctor_float {
 // Havok's forced inlining.  src: modding community (Havok headers)
 #define HK_FORCE_INLINE __forceinline
 
@@ -793,12 +793,12 @@ hkbExtrapolatingTransitionEffect::hkbExtrapolatingTransitionEffect(float duratio
     m_gotAdditivePose(false)
 {
 }
-}   // namespace ns_hkbExtrapolatingTransitionEffect_ctor_float_u_short_hkbBlendingTransitionEffect_EndMode
+}   // namespace ns_hkbExtrapolatingTransitionEffect_ctor_float
 #pragma pop_macro("HK_FORCE_INLINE")
 
 // @f4 0x141ed5510
 #pragma push_macro("HK_FORCE_INLINE")
-namespace ns_hkbExtrapolatingTransitionEffect_ctor_hkbExtrapolatingTransitionEffect {
+namespace ns_hkbExtrapolatingTransitionEffect_ctor_2 {
 // Havok's forced inlining.  src: modding community (Havok headers)
 #define HK_FORCE_INLINE __forceinline
 
@@ -1182,5 +1182,5 @@ hkbExtrapolatingTransitionEffect::hkbExtrapolatingTransitionEffect(const hkbExtr
     m_toGeneratorDuration(0.0f), m_isFromGeneratorActive(true), m_gotPose(false), m_gotAdditivePose(false)
 {
 }
-}   // namespace ns_hkbExtrapolatingTransitionEffect_ctor_hkbExtrapolatingTransitionEffect
+}   // namespace ns_hkbExtrapolatingTransitionEffect_ctor_2
 #pragma pop_macro("HK_FORCE_INLINE")

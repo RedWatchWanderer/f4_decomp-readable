@@ -10,6 +10,7 @@
 #include <emmintrin.h>
 #include "BSSpinLock.h"
 #include <stdint.h>
+#include "BSTArray.h"
 
 // @f4 0x140282b10
 namespace ns_MovementHandlerAgentGraphDrivenAnimationDriven_ctor {
@@ -23,15 +24,15 @@ struct Object
 	unsigned __int64 u28;
 	unsigned int u30;
 };
-extern void* MovementHandlerAgentGraphDrivenAnimationDriven_vftable[];
+extern void* MovementHandlerAgentGraphDrivenAnimationDriven_vftable_MovementAgent[];
 void MovementHandlerAgent_ctor(Object* apThis);
-extern void* MovementHandlerAgentGraphDrivenAnimationDriven_vftable_2[];
+extern void* MovementHandlerAgentGraphDrivenAnimationDriven_vftable_IMovementHandlerAgent[];
 
 Object* MovementHandlerAgentGraphDrivenAnimationDriven_ctor(Object* apThis)
 {
 	MovementHandlerAgent_ctor(apThis);
-	apThis->pVtable = MovementHandlerAgentGraphDrivenAnimationDriven_vftable;
-	apThis->pVtable18 = MovementHandlerAgentGraphDrivenAnimationDriven_vftable_2;
+	apThis->pVtable = MovementHandlerAgentGraphDrivenAnimationDriven_vftable_MovementAgent;
+	apThis->pVtable18 = MovementHandlerAgentGraphDrivenAnimationDriven_vftable_IMovementHandlerAgent;
 	apThis->u20 = 0;
 	apThis->u28 = 0;
 	apThis->u30 = 0;
@@ -421,39 +422,39 @@ void MovementHandlerAgentGraphDrivenAnimationDriven::LoadGame(BSPathingStreamRea
 }   // namespace ns_MovementHandlerAgentGraphDrivenAnimationDriven_LoadGame
 
 // @f4 0x140282f40
-namespace ns_lambda_d759a514_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS;
+namespace ns_MovementHandlerAgentGraphDrivenAnimation_lambda_d759a514_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_d759a514_operator_call(const uint32_t& key, void* const& item)
+bool MovementHandlerAgentGraphDrivenAnimation_lambda_d759a514_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(static_cast<char*>(BSTSingletonSDMBase_pinstanceS) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_d759a514_operator_call
+}   // namespace ns_MovementHandlerAgentGraphDrivenAnimation_lambda_d759a514_operator_call
 
 // @f4 0x140282fc0
-namespace ns_lambda_a654efd8_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_MovementHandlerAgentGraphDrivenAnimation_lambda_a654efd8_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_a654efd8_operator_call(const uint32_t& key, void* const& item)
+bool MovementHandlerAgentGraphDrivenAnimation_lambda_a654efd8_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_a654efd8_operator_call
+}   // namespace ns_MovementHandlerAgentGraphDrivenAnimation_lambda_a654efd8_operator_call
 
 // @f4 0x140283050
-namespace ns_lambda_f54a845f_operator_call {
+namespace ns_MovementHandlerAgentGraphDrivenAnimation_lambda_f54a845f_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -461,26 +462,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_f54a845f_operator_call(void* context, ManagedObject* const& object)
+bool MovementHandlerAgentGraphDrivenAnimation_lambda_f54a845f_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_f54a845f_operator_call
+}   // namespace ns_MovementHandlerAgentGraphDrivenAnimation_lambda_f54a845f_operator_call
 
 // @f4 0x1402830a0
-namespace ns_lambda_f54a845f_helper_func_cdecl {
+namespace ns_MovementHandlerAgentGraphDrivenAnimation_lambda_f54a845f_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -488,51 +489,51 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_f54a845f_helper_func_cdecl(ManagedObject* const& object)
+bool MovementHandlerAgentGraphDrivenAnimation_lambda_f54a845f_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_f54a845f_helper_func_cdecl
+}   // namespace ns_MovementHandlerAgentGraphDrivenAnimation_lambda_f54a845f_helper_func_cdecl
 
 // @f4 0x140283120
-namespace ns_lambda_5edcf983_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_MovementHandlerAgentGraphDrivenAnimation_lambda_5edcf983_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_5edcf983_operator_call(void*, void* entry)
+bool MovementHandlerAgentGraphDrivenAnimation_lambda_5edcf983_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_5edcf983_operator_call
+}   // namespace ns_MovementHandlerAgentGraphDrivenAnimation_lambda_5edcf983_operator_call
 
 // @f4 0x140283140
-namespace ns_lambda_5edcf983_helper_func_cdecl {
+namespace ns_MovementHandlerAgentGraphDrivenAnimation_lambda_5edcf983_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_5edcf983_helper_func_cdecl(void** handle)
+bool MovementHandlerAgentGraphDrivenAnimation_lambda_5edcf983_helper_func_cdecl(void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_5edcf983_helper_func_cdecl
+}   // namespace ns_MovementHandlerAgentGraphDrivenAnimation_lambda_5edcf983_helper_func_cdecl
 
 // @f4 0x140283170
-namespace ns_BSPathingStreamRead_ReadEnum_MovementHandlerAgentGraphDrivenAnimation {
+namespace ns_BSPathingStreamRead_ReadEnum_MovementHandlerAgentGraphDrivenAnimationDriven {
 // An object; slot 4 writes a 32-bit value and returns a status.
 struct Source {
     virtual void Slot0();
@@ -543,17 +544,17 @@ struct Source {
 };
 
 // Read the source's value into `*value` (through a local) and pass its status back.
-void* BSPathingStreamRead_ReadEnum_MovementHandlerAgentGraphDrivenAnimation(Source* source, uint32_t* value)
+void* BSPathingStreamRead_ReadEnum_MovementHandlerAgentGraphDrivenAnimationDriven(Source* source, uint32_t* value)
 {
     uint32_t result;
     void* status = source->GetValue(&result);
     *value = result;
     return status;
 }
-}   // namespace ns_BSPathingStreamRead_ReadEnum_MovementHandlerAgentGraphDrivenAnimation
+}   // namespace ns_BSPathingStreamRead_ReadEnum_MovementHandlerAgentGraphDrivenAnimationDriven
 
 // @f4 0x1402831a0
-namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentGraphDrivenAnimation {
+namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentGraphDrivenAnimationDriven {
 class BSFixedString;
 class MovementAgent;
 class MovementHandlerAgentGraphDrivenAnimationDriven;
@@ -568,10 +569,10 @@ public:
     class FactoryMap
     {
     public:
-        void BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(const Key& key, void* const& factory);
+        void BSTScatterTableBase_SetAtImpl_MovementAgent(const Key& key, void* const& factory);
     };
 
-    static BSTCreateFactoryManager* BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven();
+    static BSTCreateFactoryManager* BSTSingletonImplicit_QInstance_MovementAgent();
 
     void* vtable;
     FactoryMap factories;
@@ -586,7 +587,7 @@ public:
     AutoRegisterFactory(const BSFixedString& key)
     {
         void* factory = this;
-        Manager::BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven()->factories.BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(key, factory);
+        Manager::BSTSingletonImplicit_QInstance_MovementAgent()->factories.BSTScatterTableBase_SetAtImpl_MovementAgent(key, factory);
     }
 };
 
@@ -599,43 +600,43 @@ public:
     {
     }
 
-    AutoRegisterCreator* AutoRegisterCreator_ctor_MovementHandlerAgentGraphDrivenAnimation(const BSFixedString& key);
+    AutoRegisterCreator* AutoRegisterCreator_ctor_MovementHandlerAgentGraphDrivenAnimationDriven(const BSFixedString& key);
 };
 
 typedef AutoRegisterCreator<MovementHandlerAgentGraphDrivenAnimationDriven,
     BSTCreateFactoryManager<BSFixedString, MovementAgent, 64> > GraphDrivenMovementCreator;
 
 template <>
-GraphDrivenMovementCreator* GraphDrivenMovementCreator::AutoRegisterCreator_ctor_MovementHandlerAgentGraphDrivenAnimation(const BSFixedString& key)
+GraphDrivenMovementCreator* GraphDrivenMovementCreator::AutoRegisterCreator_ctor_MovementHandlerAgentGraphDrivenAnimationDriven(const BSFixedString& key)
 {
     this->AutoRegisterCreator::AutoRegisterCreator(key);
     return this;
 }
-}   // namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentGraphDrivenAnimation
+}   // namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentGraphDrivenAnimationDriven
 
 // @f4 0x1402831f0
-namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentGraphDrivenAnimation {
+namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentGraphDrivenAnimationDriven {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentGraphDrivenAnimationDriven, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>
-extern const void* const AutoRegisterFactory_vftable_8;
+extern const void* const AutoRegisterFactory_vftable_MovementHandlerAgentGraphDrivenAnimationDriven;
 
 class BSFixedString;
 
-void* BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven();
-void BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(void* creators, const BSFixedString& key, const void* const* creator);
+void* BSTSingletonImplicit_QInstance_MovementAgent();
+void BSTScatterTableBase_SetAtImpl_MovementAgent(void* creators, const BSFixedString& key, const void* const* creator);
 
 // src: RTTI AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentGraphDrivenAnimationDriven, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>
 // (constructor): registers the creator under its key with the MovementAgent factory manager.
 const void** AutoRegisterFactory_MovementHandlerAgentGraphDrivenAnimationDriven(const void** creator, const BSFixedString& key)
 {
-    *creator = &AutoRegisterFactory_vftable_8;
+    *creator = &AutoRegisterFactory_vftable_MovementHandlerAgentGraphDrivenAnimationDriven;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(static_cast<char*>(BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_MovementAgent(static_cast<char*>(BSTSingletonImplicit_QInstance_MovementAgent()) + 8, key, &self);
     return creator;
 }
-}   // namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentGraphDrivenAnimation
+}   // namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentGraphDrivenAnimationDriven
 
 // @f4 0x140283240
-namespace ns_AutoRegisterMovementAgentCreator_ctor_MovementHandlerAgentGraphDrivenAnimation {
+namespace ns_AutoRegisterMovementAgentCreator_ctor_MovementHandlerAgentGraphDrivenAnimationDriven {
 struct BSFixedString;   // src: PDB 1.10.155
 
 // BSTCreateFactoryManager<BSFixedString,MovementAgent,64> // src: PDB 1.10.155
@@ -652,30 +653,30 @@ struct Creator
 };
 
 // vftables of the base and derived AutoRegisterCreator specializations.
-extern char AutoRegisterFactory_vftable_8[];    // src: PDB 1.10.155 — AutoRegisterFactory vftable
-extern char AutoRegisterMovementAgentCreator_vftable_2[];    // src: PDB 1.10.155 — AutoRegisterMovementAgentCreator vftable
+extern char AutoRegisterFactory_vftable_MovementHandlerAgentGraphDrivenAnimationDriven[];    // src: PDB 1.10.155 — AutoRegisterFactory vftable
+extern char AutoRegisterMovementAgentCreator_vftable_MovementHandlerAgentGraphDrivenAnimationDriven[];    // src: PDB 1.10.155 — AutoRegisterMovementAgentCreator vftable
 
-extern "C" FactoryManager* BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven();                                   // src: PDB 1.10.155 — QInstance
-extern "C" void BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(void* table, const BSFixedString* id, Creator** outCreator); // src: PDB 1.10.155 — SetAtImpl
+extern "C" FactoryManager* BSTSingletonImplicit_QInstance_MovementAgent();                                   // src: PDB 1.10.155 — QInstance
+extern "C" void BSTScatterTableBase_SetAtImpl_MovementAgent(void* table, const BSFixedString* id, Creator** outCreator); // src: PDB 1.10.155 — SetAtImpl
 extern "C" void MovementAgent_RegisterSaveType(unsigned char saveType, const BSFixedString* id); // src: PDB 1.10.155 — RegisterSaveType
 
 // AutoRegisterMovementAgentCreator<...>::AutoRegisterMovementAgentCreator // src: PDB 1.10.155
-Creator* AutoRegisterMovementAgentCreator_ctor_MovementHandlerAgentGraphDrivenAnimation(Creator* thisObj, const BSFixedString* arIdentifier, unsigned char aucSaveType)
+Creator* AutoRegisterMovementAgentCreator_ctor_MovementHandlerAgentGraphDrivenAnimationDriven(Creator* thisObj, const BSFixedString* arIdentifier, unsigned char aucSaveType)
 {
     Creator* registeredCreator = thisObj;
-    thisObj->vftable = &AutoRegisterFactory_vftable_8;
+    thisObj->vftable = &AutoRegisterFactory_vftable_MovementHandlerAgentGraphDrivenAnimationDriven;
 
-    FactoryManager* instance = BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven();
-    BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(&instance->factories, arIdentifier, &registeredCreator);
+    FactoryManager* instance = BSTSingletonImplicit_QInstance_MovementAgent();
+    BSTScatterTableBase_SetAtImpl_MovementAgent(&instance->factories, arIdentifier, &registeredCreator);
 
-    thisObj->vftable = &AutoRegisterMovementAgentCreator_vftable_2;
+    thisObj->vftable = &AutoRegisterMovementAgentCreator_vftable_MovementHandlerAgentGraphDrivenAnimationDriven;
     MovementAgent_RegisterSaveType(aucSaveType, arIdentifier);
     return thisObj;
 }
-}   // namespace ns_AutoRegisterMovementAgentCreator_ctor_MovementHandlerAgentGraphDrivenAnimation
+}   // namespace ns_AutoRegisterMovementAgentCreator_ctor_MovementHandlerAgentGraphDrivenAnimationDriven
 
 // @f4 0x140283320
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementHandlerAgentGraphDrivenAnimation {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementHandlerAgentGraphDrivenAnimationDriven {
 class MovementAgent;
 
 // Interface for factory creators producing objects of type T.
@@ -706,10 +707,10 @@ IBSTCreator<MovementAgent>* AutoRegisterCreator_MovementHandlerAgentGraphDrivenA
     }
     return creator;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementHandlerAgentGraphDrivenAnimation
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementHandlerAgentGraphDrivenAnimationDriven
 
 // @f4 0x140283370
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementHandlerAgentGraphDrivenAnimation {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementHandlerAgentGraphDrivenAnimationDriven {
 class MovementAgent;
 
 // Interface for factory creators producing objects of type T.
@@ -739,10 +740,10 @@ IBSTCreator<MovementAgent>* MovementHandlerAgentGraphDrivenAnimationDrivenCreato
     }
     return creator;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementHandlerAgentGraphDrivenAnimation
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementHandlerAgentGraphDrivenAnimationDriven
 
 // @f4 0x1402833c0
-namespace ns_AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementHandlerAgentGraphDrivenAnimation {
+namespace ns_AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementHandlerAgentGraphDrivenAnimationDriven {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -756,7 +757,7 @@ struct PolymorphicObject {
 };
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
-void* AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementHandlerAgentGraphDrivenAnimation(PolymorphicObject* object, uint32_t flags)
+void* AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementHandlerAgentGraphDrivenAnimationDriven(PolymorphicObject* object, uint32_t flags)
 {
     object->vtable = &IBSTCreator_MovementAgent_vftable;
 
@@ -772,10 +773,10 @@ void* AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementHandlerAgent
 
     return object;
 }
-}   // namespace ns_AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementHandlerAgentGraphDrivenAnimation
+}   // namespace ns_AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementHandlerAgentGraphDrivenAnimationDriven
 
 // @f4 0x140283410
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementHandlerAgentGraphDrivenAnimation {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementHandlerAgentGraphDrivenAnimationDriven {
 class MovementAgent;
 struct MemoryManager;
 
@@ -800,7 +801,7 @@ class IBSTCreator
 public:
     virtual ~IBSTCreator() {}
 
-    IBSTCreator* BSTDerivedCreator_scalar_deleting_dtor_MovementHandlerAgentGraphDrivenAnimation(uint8_t deleteFlags)
+    IBSTCreator* BSTDerivedCreator_scalar_deleting_dtor_MovementHandlerAgentGraphDrivenAnimationDriven(uint8_t deleteFlags)
     {
         this->IBSTCreator::~IBSTCreator();
         if (deleteFlags & 1)
@@ -812,7 +813,7 @@ public:
 };
 
 template class IBSTCreator<MovementAgent>;
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementHandlerAgentGraphDrivenAnimation
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementHandlerAgentGraphDrivenAnimationDriven
 
 // @f4 0x140283460
 namespace ns_MovementHandlerAgentGraphDrivenAnimationDriven_scalar_deleting_dtor {
@@ -828,15 +829,15 @@ struct Object
 	char pad20[0x8];
 	unsigned __int64 u28;
 };
-extern void* MovementHandlerAgentGraphDrivenAnimationDriven_vftable[];
-extern void* MovementHandlerAgentGraphDrivenAnimationDriven_vftable_2[];
+extern void* MovementHandlerAgentGraphDrivenAnimationDriven_vftable_MovementAgent[];
+extern void* MovementHandlerAgentGraphDrivenAnimationDriven_vftable_IMovementHandlerAgent[];
 void MovementHandlerAgent_dtor(Object* apThis);
 
 Object* MovementHandlerAgentGraphDrivenAnimationDriven_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
 {
-	apThis->pVtable = MovementHandlerAgentGraphDrivenAnimationDriven_vftable;
+	apThis->pVtable = MovementHandlerAgentGraphDrivenAnimationDriven_vftable_MovementAgent;
 	apThis->u28 = 0;
-	apThis->pVtable18 = MovementHandlerAgentGraphDrivenAnimationDriven_vftable_2;
+	apThis->pVtable18 = MovementHandlerAgentGraphDrivenAnimationDriven_vftable_IMovementHandlerAgent;
 	MovementHandlerAgent_dtor(apThis);
 	if (auiFlags & 1)
 	{
@@ -849,7 +850,7 @@ Object* MovementHandlerAgentGraphDrivenAnimationDriven_scalar_deleting_dtor(Obje
 }   // namespace ns_MovementHandlerAgentGraphDrivenAnimationDriven_scalar_deleting_dtor
 
 // @f4 0x1402834e0
-namespace ns_BSTDerivedCreator_Create_MovementHandlerAgentGraphDrivenAnimation {
+namespace ns_BSTDerivedCreator_Create_MovementHandlerAgentGraphDrivenAnimationDriven {
 extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
 extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
 
@@ -857,9 +858,9 @@ void MemoryManager_UpdateInitState(void* manager, int* initState);
 void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
 
 // src: RTTI vtable ??_7MovementHandlerAgentGraphDrivenAnimationDriven@@6B@
-extern const void* const MovementHandlerAgentGraphDrivenAnimationDriven_vftable[];
+extern const void* const MovementHandlerAgentGraphDrivenAnimationDriven_vftable_MovementAgent[];
 // src: RTTI vtable ??_7MovementHandlerAgentGraphDrivenAnimationDriven@@6BIMovementHandlerAgent@@@
-extern const void* const MovementHandlerAgentGraphDrivenAnimationDriven_vftable_2[];
+extern const void* const MovementHandlerAgentGraphDrivenAnimationDriven_vftable_IMovementHandlerAgent[];
 
 // MovementHandlerAgentGraphDrivenAnimationDriven (src: RTTI), 0x38 bytes
 struct MovementHandlerAgentGraphDrivenAnimationDriven {
@@ -884,8 +885,8 @@ MovementHandlerAgentGraphDrivenAnimationDriven* CreateMovementHandlerAgentGraphD
     MovementHandlerAgentGraphDrivenAnimationDriven* object = static_cast<MovementHandlerAgentGraphDrivenAnimationDriven*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(MovementHandlerAgentGraphDrivenAnimationDriven), 0, false));
     if (object) {
         MovementHandlerAgent_ctor(object);
-        object->vtable = MovementHandlerAgentGraphDrivenAnimationDriven_vftable;
-        object->vtableIMovementHandlerAgent = MovementHandlerAgentGraphDrivenAnimationDriven_vftable_2;
+        object->vtable = MovementHandlerAgentGraphDrivenAnimationDriven_vftable_MovementAgent;
+        object->vtableIMovementHandlerAgent = MovementHandlerAgentGraphDrivenAnimationDriven_vftable_IMovementHandlerAgent;
         object->field20 = 0;
         object->field28 = 0;
         object->field30 = 0;
@@ -893,10 +894,10 @@ MovementHandlerAgentGraphDrivenAnimationDriven* CreateMovementHandlerAgentGraphD
     }
     return 0;
 }
-}   // namespace ns_BSTDerivedCreator_Create_MovementHandlerAgentGraphDrivenAnimation
+}   // namespace ns_BSTDerivedCreator_Create_MovementHandlerAgentGraphDrivenAnimationDriven
 
 // @f4 0x140283560
-namespace ns_BSTDerivedCreator_Destroy_MovementHandlerAgentGraphDrivenAnimation {
+namespace ns_BSTDerivedCreator_Destroy_MovementHandlerAgentGraphDrivenAnimationDriven {
 class MovementHandlerAgentGraphDrivenAnimationDriven
 {
 public:
@@ -906,14 +907,14 @@ public:
 class MovementHandlerAgentGraphDrivenAnimationDrivenCreator
 {
 public:
-    void BSTDerivedCreator_Destroy_MovementHandlerAgentGraphDrivenAnimation(MovementHandlerAgentGraphDrivenAnimationDriven* agent);
+    void BSTDerivedCreator_Destroy_MovementHandlerAgentGraphDrivenAnimationDriven(MovementHandlerAgentGraphDrivenAnimationDriven* agent);
 };
 
-void MovementHandlerAgentGraphDrivenAnimationDrivenCreator::BSTDerivedCreator_Destroy_MovementHandlerAgentGraphDrivenAnimation(MovementHandlerAgentGraphDrivenAnimationDriven* agent)
+void MovementHandlerAgentGraphDrivenAnimationDrivenCreator::BSTDerivedCreator_Destroy_MovementHandlerAgentGraphDrivenAnimationDriven(MovementHandlerAgentGraphDrivenAnimationDriven* agent)
 {
     delete agent;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_MovementHandlerAgentGraphDrivenAnimation
+}   // namespace ns_BSTDerivedCreator_Destroy_MovementHandlerAgentGraphDrivenAnimationDriven
 
 // @f4 0x140283580
 namespace ns_IMovementState_GetMovementRotation {
@@ -961,3 +962,184 @@ void IMovementState_GetRotationSpeed(__int64 a0)
     return;
 }
 }   // namespace ns_IMovementState_GetRotationSpeed
+
+// @f4 0x1429be980
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementHandlerAgentGraphDrivenAnimation {
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
+void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementHandlerAgentGraphDrivenAnimation();
+int atexit_atonexit(void (*callback)());
+
+// src: REASONED; clears the entry pointers and registers the exit callback.
+int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementHandlerAgentGraphDrivenAnimation() {
+    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
+    const int entryCount = 0x200000;
+    int remaining = entryCount - 1;
+    auto entry = reinterpret_cast<StaticPointerTableEntry*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject);
+    do {
+        entry->pointer = nullptr;
+        ++entry;
+    } while (--remaining >= 0);
+    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementHandlerAgentGraphDrivenAnimation);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementHandlerAgentGraphDrivenAnimation
+
+// @f4 0x1429be9b0
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementHandlerAgentGraphDrivenAnimation {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementHandlerAgentGraphDrivenAnimation;
+void* atexit_atonexit(void*);
+
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementHandlerAgentGraphDrivenAnimation(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementHandlerAgentGraphDrivenAnimation);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementHandlerAgentGraphDrivenAnimation
+
+// @f4 0x1429be9c0
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementHandlerAgentGraphDrivenAnimation {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementHandlerAgentGraphDrivenAnimation;
+void* atexit_atonexit(void*);
+
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementHandlerAgentGraphDrivenAnimation(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementHandlerAgentGraphDrivenAnimation);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementHandlerAgentGraphDrivenAnimation
+
+// @f4 0x1429be9d0
+namespace ns_init_DEG_15_MovementHandlerAgentGraphDrivenAnimation {
+extern float DEG_1_MovementHandlerAgentGraphDrivenAnimation;
+extern float real_41700000;
+extern float DEG_15_MovementHandlerAgentGraphDrivenAnimation;
+
+void init_DEG_15_MovementHandlerAgentGraphDrivenAnimation()
+{
+	DEG_15_MovementHandlerAgentGraphDrivenAnimation = real_41700000 * DEG_1_MovementHandlerAgentGraphDrivenAnimation;
+}
+}   // namespace ns_init_DEG_15_MovementHandlerAgentGraphDrivenAnimation
+
+// @f4 0x1429be9f0
+namespace ns_init_DEG_1_MovementHandlerAgentGraphDrivenAnimation {
+extern float DEG_TO_RAD_MovementHandlerAgentGraphDrivenAnimation;
+extern float DEG_1_MovementHandlerAgentGraphDrivenAnimation;
+
+void init_DEG_1_MovementHandlerAgentGraphDrivenAnimation()
+{
+    DEG_1_MovementHandlerAgentGraphDrivenAnimation = DEG_TO_RAD_MovementHandlerAgentGraphDrivenAnimation;
+}
+}   // namespace ns_init_DEG_1_MovementHandlerAgentGraphDrivenAnimation
+
+// @f4 0x1429bea10
+namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MovementHandlerAgentGraphDrivenAnimation {
+extern unsigned char EmptyIdentifierSC_MovementHandlerAgentGraphDrivenAnimation[];
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
+
+void init_SubgraphDataUtils_EmptyIdentifierSC_MovementHandlerAgentGraphDrivenAnimation()
+{
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_MovementHandlerAgentGraphDrivenAnimation, 0);
+}
+}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MovementHandlerAgentGraphDrivenAnimation
+
+// @f4 0x1429beb40
+namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementHandlerAgentGraphDrivenAnimation {
+extern float DEG_15_MovementHandlerAgentGraphDrivenAnimation;
+extern float fMaxAngleToConsiderForwardC_MovementHandlerAgentGraphDrivenAnimation;
+
+void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementHandlerAgentGraphDrivenAnimation()
+{
+    fMaxAngleToConsiderForwardC_MovementHandlerAgentGraphDrivenAnimation = DEG_15_MovementHandlerAgentGraphDrivenAnimation;
+}
+}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementHandlerAgentGraphDrivenAnimation
+
+// @f4 0x1429beb60
+namespace ns_init_Movement_Constants_fSmallAngleS_MovementHandlerAgentGraphDrivenAnimation {
+extern float DEG_1_MovementHandlerAgentGraphDrivenAnimation;
+extern float fSmallAngleS_MovementHandlerAgentGraphDrivenAnimation;
+
+void init_Movement_Constants_fSmallAngleS_MovementHandlerAgentGraphDrivenAnimation()
+{
+    fSmallAngleS_MovementHandlerAgentGraphDrivenAnimation = DEG_1_MovementHandlerAgentGraphDrivenAnimation;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleS_MovementHandlerAgentGraphDrivenAnimation
+
+// @f4 0x1429beb80
+namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementHandlerAgentGraphDrivenAnimation {
+extern float DEG_1_MovementHandlerAgentGraphDrivenAnimation;
+extern float fSmallAngleSpeedS_MovementHandlerAgentGraphDrivenAnimation;
+
+void init_Movement_Constants_fSmallAngleSpeedS_MovementHandlerAgentGraphDrivenAnimation()
+{
+    fSmallAngleSpeedS_MovementHandlerAgentGraphDrivenAnimation = DEG_1_MovementHandlerAgentGraphDrivenAnimation;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementHandlerAgentGraphDrivenAnimation
+
+// @f4 0x142b61810
+namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementHandlerAgentGraphDrivenAnimation {
+class BSHandleRefObject {
+public:
+    virtual ~BSHandleRefObject();
+    virtual void DeleteThis();
+
+    volatile long referenceCountAndFlags;
+};
+
+struct ObjectHandleSlot {
+    BSHandleRefObject* object;
+    uint64_t handleState;
+};
+
+const int objectHandleSlotCount = 1 << 21;
+extern ObjectHandleSlot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[objectHandleSlotCount];
+
+// src: reasoned name from releasing every object reference in the global handle table.
+void ReleaseObjectHandleTable()
+{
+    const long referenceCountMask = 0x3ff;
+    int remaining = objectHandleSlotCount - 1;
+    ObjectHandleSlot* slot = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + objectHandleSlotCount;
+    do {
+        BSHandleRefObject* object = (--slot)->object;
+        if (object && (_InterlockedDecrement(&object->referenceCountAndFlags) & referenceCountMask) == 0) {
+            object->DeleteThis();
+        }
+    } while (--remaining >= 0);
+}
+}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementHandlerAgentGraphDrivenAnimation
+
+// @f4 0x142b61870
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementHandlerAgentGraphDrivenAnimation {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementHandlerAgentGraphDrivenAnimation()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementHandlerAgentGraphDrivenAnimation
+
+// @f4 0x142b61880
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementHandlerAgentGraphDrivenAnimation {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementHandlerAgentGraphDrivenAnimation()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementHandlerAgentGraphDrivenAnimation
+
+// @f4 0x142b61890
+namespace ns_atexit_autoRegisterMovementHandlerAgentGraphDrivenAnimationDriven {
+// Same code as 0x141b0f540 (matched). Original name unknown.
+
+extern char IBSTCreator_MovementAgent_vftable;
+extern void* autoRegisterMovementHandlerAgentGraphDrivenAnimationDriven;
+
+void atexit_autoRegisterMovementHandlerAgentGraphDrivenAnimationDriven()
+{
+    autoRegisterMovementHandlerAgentGraphDrivenAnimationDriven = &IBSTCreator_MovementAgent_vftable;
+}
+}   // namespace ns_atexit_autoRegisterMovementHandlerAgentGraphDrivenAnimationDriven
+
+// @f4 0x142b618a0
+namespace ns_atexit_MovementHandlerAgentGraphDrivenAnimationDriven_QClassAgentType_typeString {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char typeString_MovementHandlerAgentGraphDrivenAnimation;
+void BSFixedString_dtor(void *object);
+
+void atexit_MovementHandlerAgentGraphDrivenAnimationDriven_QClassAgentType_typeString() { BSFixedString_dtor(&typeString_MovementHandlerAgentGraphDrivenAnimation); }
+}   // namespace ns_atexit_MovementHandlerAgentGraphDrivenAnimationDriven_QClassAgentType_typeString

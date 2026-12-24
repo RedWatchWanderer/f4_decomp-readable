@@ -60,12 +60,12 @@ public:
     {
         local[0] = 0;
         storage.last = storage.first;
-        bnet_impl_detail_FixedString_Append_BSBNetAccountManager_3(text);
+        bnet_impl_detail_FixedString_Append_char_1024(text);
     }
     ~bnet_impl_FixedString_1024_1_1_bnet_impl_StdAllocator_char_dtor();
 
     // Appends text.
-    void bnet_impl_detail_FixedString_Append_BSBNetAccountManager_3(const char* text);
+    void bnet_impl_detail_FixedString_Append_char_1024(const char* text);
 
     TextStorage storage;
     uint64_t length;
@@ -86,7 +86,7 @@ private:
 FixedString1024 bnet::UgcContentRequest::GetQuery(const char* contentId)
 {
     FixedString1024 query(bnet_UgcContentRequest_ENDPOINT);
-    query.bnet_impl_detail_FixedString_Append_BSBNetAccountManager_3(contentId);
+    query.bnet_impl_detail_FixedString_Append_char_1024(contentId);
     return query;
 }
 }   // namespace ns_bnet_UgcContentRequest_GetQuery

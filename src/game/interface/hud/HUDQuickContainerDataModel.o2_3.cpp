@@ -17,7 +17,7 @@
 // @f4 0x140a946c0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_lambda_5a8bd09f_operator_call {
+namespace ns_HUDQuickContainerDataModel_lambda_5a8bd09f_operator_call {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 
@@ -420,7 +420,7 @@ public:
 // the singleton's instance pointer, read at its use through its placeholder because the checker binds only
 // placeholders: the zero-initialised static pinstanceS of the singleton base (src: PDB 1.10.155), which the game
 // reads where the code calls QInstance()
-extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_20;
+extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
 namespace UIUtils
 {
@@ -481,7 +481,7 @@ template <class TFunctor> class BSTCachedCalculation;
 class lambda_f59d514123139a09d1879ccdb436b9da
 {
 public:
-    bool operator()() const { return BSTSingletonSDMBase_pinstanceS_20->UserEventEnabled(0xc); }
+    bool operator()() const { return BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->UserEventEnabled(0xc); }
 };
 
 // src: PDB 1.10.155 (class template instance, the functor member and the call operator the game inlines here)
@@ -613,6 +613,6 @@ bool lambda_5a8bd09f4412894a134f6e6765b59dfb::operator()() const
     }
     return bEnabled;
 }
-}   // namespace ns_lambda_5a8bd09f_operator_call
+}   // namespace ns_HUDQuickContainerDataModel_lambda_5a8bd09f_operator_call
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

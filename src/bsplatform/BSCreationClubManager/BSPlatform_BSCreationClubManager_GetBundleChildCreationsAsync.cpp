@@ -80,7 +80,7 @@ struct BundleChildCreationsFunctor
 };
 
 // src: PC_PDB_2019 0x1425cf4b0
-namespace std_Func_class_Do_alloc_BSCreationClubManager_11
+namespace std_Func_class_Do_alloc_lambda_f0b55f18
 {
     // stores a copy of the functor in the function object, using the allocator
     void QDoAlloc(void* apFunction, BundleChildCreationsFunctor* apFunctor, void* apAllocator);
@@ -94,7 +94,7 @@ namespace std
     inline void function<void (BSPlatform::BNetResult, unsigned __int64, BSTArray<unsigned int, BSTArrayHeapAllocator> const&)>::_Reset<BundleChildCreationsFunctor>(BundleChildCreationsFunctor&& _Val)
     {
         std::allocator<EntitlementListCallback> _Ax;
-        std_Func_class_Do_alloc_BSCreationClubManager_11::QDoAlloc(this, &_Val, &_Ax);
+        std_Func_class_Do_alloc_lambda_f0b55f18::QDoAlloc(this, &_Val, &_Ax);
     }
 }
 

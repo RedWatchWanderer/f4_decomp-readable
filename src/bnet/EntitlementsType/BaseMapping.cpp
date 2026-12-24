@@ -12,7 +12,7 @@
 #include <type_traits>
 
 // @f4 0x142672740
-namespace ns_bnet_EntitlementsType_BaseMapping_ctor_void {
+namespace ns_bnet_EntitlementsType_BaseMapping_ctor {
 struct Pool_142672740 {
     uint64_t data;
     uint64_t cursor;
@@ -21,7 +21,7 @@ struct Pool_142672740 {
     uint8_t flag;
     void Init() throw() { uint64_t* d = &data; *d = 0; cursor = 0; end = 0; limit = 0; flag = 0; cursor = *d; }
 };
-void bnet_EntitlementsType_Entitlement_ctor_void(void* self) throw();
+void bnet_EntitlementsType_Entitlement_ctor(void* self) throw();
 
 struct Sub_142672740 {
     char d[0x538 - 0x68];
@@ -42,10 +42,10 @@ struct Obj_142672740 {
     uint8_t tailFlag;
 };
 
-extern "C" Obj_142672740* bnet_EntitlementsType_BaseMapping_ctor_void(Obj_142672740* self)
+extern "C" Obj_142672740* bnet_EntitlementsType_BaseMapping_ctor(Obj_142672740* self)
 {
     self->pool0.Init();
-    bnet_EntitlementsType_Entitlement_ctor_void(self->sub.d);
+    bnet_EntitlementsType_Entitlement_ctor(self->sub.d);
     self->pool1.Init();
     self->pool2.Init();
     self->pool3.Init();
@@ -53,7 +53,7 @@ extern "C" Obj_142672740* bnet_EntitlementsType_BaseMapping_ctor_void(Obj_142672
     self->tailFlag = 0;
     return self;
 }
-}   // namespace ns_bnet_EntitlementsType_BaseMapping_ctor_void
+}   // namespace ns_bnet_EntitlementsType_BaseMapping_ctor
 
 // @f4 0x142672d70
 namespace ns_bnet_EntitlementsType_BaseMapping_dtor {
@@ -218,11 +218,11 @@ struct Object7
     unsigned char m10; // +0x10
 };
 
-void bnet_impl_detail_FixedString_Append_BSBethesdaPlatform_2(Object7*, void*, void*);
-void bnet_impl_detail_FixedString_Append_3(Object4*, void*, void*);
-void bnet_impl_detail_FixedString_Append_39(void*, void*, void*);
+void bnet_impl_detail_FixedString_Append_char_256_0_1_uint64(Object7*, void*, void*);
+void bnet_impl_detail_FixedString_Append_40_uint64(Object4*, void*, void*);
+void bnet_impl_detail_FixedString_Append_33_uint64(void*, void*, void*);
 void bnet_EntitlementsType_Entitlement_operator_assign(void*, void*);
-void bnet_impl_detail_FixedString_Append_53(Object3*, void*, void*);
+void bnet_impl_detail_FixedString_Append_50_0(Object3*, void*, void*);
 
 Object2* bnet_EntitlementsType_BaseMapping_operator_assign(Object2* apArg1, Object* apArg2)
 {
@@ -238,7 +238,7 @@ Object2* bnet_EntitlementsType_BaseMapping_operator_assign(Object2* apArg1, Obje
     {
         value3 = &apArg2->m30;
     }
-    bnet_impl_detail_FixedString_Append_53(sub, value3, apArg2->m28);
+    bnet_impl_detail_FixedString_Append_50_0(sub, value3, apArg2->m28);
     bnet_EntitlementsType_Entitlement_operator_assign(&apArg1->m68, &apArg2->m68);
     Object4* sub2 = (Object4*)&apArg1->m538;
     sub2->m18 = 0;
@@ -249,7 +249,7 @@ Object2* bnet_EntitlementsType_BaseMapping_operator_assign(Object2* apArg1, Obje
     {
         value5 = &apArg2->m558;
     }
-    bnet_impl_detail_FixedString_Append_3(sub2, value5, apArg2->m550);
+    bnet_impl_detail_FixedString_Append_40_uint64(sub2, value5, apArg2->m550);
     apArg1->m580 = apArg2->m580;
     Object5* sub3 = (Object5*)&apArg1->m588;
     sub3->m18 = 0;
@@ -260,7 +260,7 @@ Object2* bnet_EntitlementsType_BaseMapping_operator_assign(Object2* apArg1, Obje
     {
         value8 = &apArg2->m5a8;
     }
-    bnet_impl_detail_FixedString_Append_39(sub3, value8, apArg2->m5a0);
+    bnet_impl_detail_FixedString_Append_33_uint64(sub3, value8, apArg2->m5a0);
     Object6* sub4 = (Object6*)&apArg1->m5d0;
     sub4->m18 = 0;
     sub4->m20 = 0;
@@ -270,21 +270,21 @@ Object2* bnet_EntitlementsType_BaseMapping_operator_assign(Object2* apArg1, Obje
     {
         value10 = &apArg2->m5f0;
     }
-    bnet_impl_detail_FixedString_Append_39(sub4, value10, apArg2->m5e8);
+    bnet_impl_detail_FixedString_Append_33_uint64(sub4, value10, apArg2->m5e8);
     Object7* sub5 = (Object7*)&apArg1->m618;
     sub5->m8 = 0;
     sub5->m10 = 0;
-    bnet_impl_detail_FixedString_Append_BSBethesdaPlatform_2(sub5, &apArg2->m628, apArg2->m620);
+    bnet_impl_detail_FixedString_Append_char_256_0_1_uint64(sub5, &apArg2->m628, apArg2->m620);
     return apArg1;
 }
 }   // namespace ns_bnet_EntitlementsType_BaseMapping_operator_assign
 
 // @f4 0x1426cec80
-namespace ns_bnet_EntitlementsType_BaseMapping_ctor_bnet_EntitlementsType_BaseMapping {
-extern "C" void bnet_impl_detail_FixedString_Append_53(void*, const char*, unsigned __int64) throw(...);
-extern "C" void bnet_impl_detail_FixedString_Append_3(void*, const char*, unsigned __int64) throw(...);
-extern "C" void bnet_impl_detail_FixedString_Append_39(void*, const char*, unsigned __int64) throw(...);
-extern "C" void bnet_impl_detail_FixedString_Append_BSBethesdaPlatform_2(void*, const char*, unsigned __int64) throw(...);
+namespace ns_bnet_EntitlementsType_BaseMapping_ctor_2 {
+extern "C" void bnet_impl_detail_FixedString_Append_50_0(void*, const char*, unsigned __int64) throw(...);
+extern "C" void bnet_impl_detail_FixedString_Append_40_uint64(void*, const char*, unsigned __int64) throw(...);
+extern "C" void bnet_impl_detail_FixedString_Append_33_uint64(void*, const char*, unsigned __int64) throw(...);
+extern "C" void bnet_impl_detail_FixedString_Append_char_256_0_1_uint64(void*, const char*, unsigned __int64) throw(...);
 
 struct Entitlement
 {
@@ -339,7 +339,7 @@ struct DynStrA
         const char* text = other.dynamicBuffer.first;
         if (other.dynamicBuffer.end == text)
             text = other.m_buffer;
-        bnet_impl_detail_FixedString_Append_53(this, text, other.length);
+        bnet_impl_detail_FixedString_Append_50_0(this, text, other.length);
     }
 
     ~DynStrA();
@@ -370,7 +370,7 @@ struct DynStrB
         const char* text = other.dynamicBuffer.first;
         if (other.dynamicBuffer.end == text)
             text = other.m_buffer;
-        bnet_impl_detail_FixedString_Append_3(this, text, other.length);
+        bnet_impl_detail_FixedString_Append_40_uint64(this, text, other.length);
     }
 
     ~DynStrB();
@@ -401,7 +401,7 @@ struct DynStrC
         const char* text = other.dynamicBuffer.first;
         if (other.dynamicBuffer.end == text)
             text = other.m_buffer;
-        bnet_impl_detail_FixedString_Append_39(this, text, other.length);
+        bnet_impl_detail_FixedString_Append_33_uint64(this, text, other.length);
     }
 
     ~DynStrC();
@@ -417,7 +417,7 @@ struct FixedStrE
     {
         m_buffer[0] = 0;
 
-        bnet_impl_detail_FixedString_Append_BSBethesdaPlatform_2(this, other.m_buffer, other.length);
+        bnet_impl_detail_FixedString_Append_char_256_0_1_uint64(this, other.m_buffer, other.length);
     }
 };
 
@@ -449,7 +449,7 @@ struct Record
     Record(Record& other);
 };
 
-// src: reasoned copy constructor matching bnet_EntitlementsType_BaseMapping_ctor_bnet_EntitlementsType_BaseMapping at 0x1426cec80
+// src: reasoned copy constructor matching bnet_EntitlementsType_BaseMapping_ctor_2 at 0x1426cec80
 Record::Record(Record& other)
     : field00(other.field00),
       id08(other.id08),
@@ -461,4 +461,4 @@ Record::Record(Record& other)
       str618(other.str618)
 {
 }
-}   // namespace ns_bnet_EntitlementsType_BaseMapping_ctor_bnet_EntitlementsType_BaseMapping
+}   // namespace ns_bnet_EntitlementsType_BaseMapping_ctor_2

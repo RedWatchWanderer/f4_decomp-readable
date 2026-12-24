@@ -6,11 +6,11 @@
 namespace ns_initScanProlog {
 extern unsigned char expat_encodingTable[];
 
-void initScan_2(void*, void*, int, void*, void*, void*);
+void initScan(void*, void*, int, void*, void*, void*);
 
 void initScanProlog(void* object, void* object2, void* object3, void* object4)
 {
-    initScan_2(expat_encodingTable, object, 0, object2, object3, object4);
+    initScan(expat_encodingTable, object, 0, object2, object3, object4);
 }
 }   // namespace ns_initScanProlog
 
@@ -18,11 +18,11 @@ void initScanProlog(void* object, void* object2, void* object3, void* object4)
 namespace ns_initScanContent {
 extern unsigned char expat_encodingTable[];
 
-void initScan_2(void*, void*, uint32_t, void*, void*, void*);
+void initScan(void*, void*, uint32_t, void*, void*, void*);
 
 void initScanContent(void* object, void* object2, void* object3, void* object4)
 {
-    initScan_2(expat_encodingTable, object, 1, object2, object3, object4);
+    initScan(expat_encodingTable, object, 1, object2, object3, object4);
 }
 }   // namespace ns_initScanContent
 
@@ -30,11 +30,11 @@ void initScanContent(void* object, void* object2, void* object3, void* object4)
 namespace ns_initScanPrologNS {
 extern unsigned char expat_encodingTableNS[];
 
-void initScan_2(void*, void*, int, void*, void*, void*);
+void initScan(void*, void*, int, void*, void*, void*);
 
 void initScanPrologNS(void* object, void* object2, void* object3, void* object4)
 {
-    initScan_2(expat_encodingTableNS, object, 0, object2, object3, object4);
+    initScan(expat_encodingTableNS, object, 0, object2, object3, object4);
 }
 }   // namespace ns_initScanPrologNS
 
@@ -42,10 +42,10 @@ void initScanPrologNS(void* object, void* object2, void* object3, void* object4)
 namespace ns_initScanContentNS {
 extern unsigned char expat_encodingTableNS[];
 
-void initScan_2(void*, void*, uint32_t, void*, void*, void*);
+void initScan(void*, void*, uint32_t, void*, void*, void*);
 
 void initScanContentNS(void* object, void* object2, void* object3, void* object4)
 {
-    initScan_2(expat_encodingTableNS, object, 1, object2, object3, object4);
+    initScan(expat_encodingTableNS, object, 1, object2, object3, object4);
 }
 }   // namespace ns_initScanContentNS

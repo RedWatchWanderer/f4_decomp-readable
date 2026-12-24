@@ -22,9 +22,14 @@
 #include <memory>
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
+#include <windows.h>
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
+#include <emmintrin.h>
+#include <xmmintrin.h>
 
 // @f4 0x140bd38f0
-namespace ns_lambda_3917b636_operator_call_VATSMenu {
+namespace ns_VATSMenu_lambda_3917b636_operator_call {
 // Object whose first word keys the handle it owns.
 struct HandleOwner
 {
@@ -35,24 +40,24 @@ struct HandleOwner
 struct HandleEntry;
 
 // The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* BSTSingletonSDMBase_pinstanceS_4;
+extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* table, void* entry, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool lambda_3917b636_operator_call_VATSMenu(HandleOwner* owner, void** handle)
+bool VATSMenu_lambda_3917b636_operator_call(HandleOwner* owner, void** handle)
 {
     void* entry = *handle;
     if (entry)
     {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper((char*)BSTSingletonSDMBase_pinstanceS_4 + 0x200, entry, owner->key);
+        BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, entry, owner->key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_VATSMenu
+}   // namespace ns_VATSMenu_lambda_3917b636_operator_call
 
 // @f4 0x140bd3940
-namespace ns_lambda_4b841932_operator_call_VATSMenu {
+namespace ns_VATSMenu_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -64,27 +69,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b841932_operator_call_VATSMenu(void* context, Entry** item)
+bool VATSMenu_lambda_4b841932_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_VATSMenu
+}   // namespace ns_VATSMenu_lambda_4b841932_operator_call
 
 // @f4 0x140bd39b0
-namespace ns_lambda_b4f61d57_operator_call_VATSMenu {
+namespace ns_VATSMenu_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -97,7 +102,7 @@ struct FlagHolder14b5 {
     MaskResponder14b5* consulted;    // 0x08
 };
 
-int lambda_b4f61d57_operator_call_VATSMenu(FlagHolder14b5* self, void* unused, void* arg)
+int VATSMenu_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
@@ -108,11 +113,11 @@ int lambda_b4f61d57_operator_call_VATSMenu(FlagHolder14b5* self, void* unused, v
     }
     return true;
 }
-}   // namespace ns_lambda_b4f61d57_operator_call_VATSMenu
+}   // namespace ns_VATSMenu_lambda_b4f61d57_operator_call
 
 // @f4 0x140bd3a10
-namespace ns_lambda_8070c6ed_operator_call_VATSMenu {
-// lambda_8070c6ed_operator_call_VATSMenu: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
+namespace ns_VATSMenu_lambda_8070c6ed_operator_call {
+// VATSMenu_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
 
@@ -131,17 +136,17 @@ struct Callback {
     bool*              result;   // 00
     Checker* checker;  // 08
 
-    uint32_t lambda_8070c6ed_operator_call_VATSMenu(void* a_key, Item* a_item);
+    uint32_t VATSMenu_lambda_8070c6ed_operator_call(void* a_key, Item* a_item);
 };
 
-uint32_t Callback::lambda_8070c6ed_operator_call_VATSMenu(void* a_key, Item* a_item)
+uint32_t Callback::VATSMenu_lambda_8070c6ed_operator_call(void* a_key, Item* a_item)
 {
     if (a_item) {
         *result &= checker->Unk04(a_item);
     }
     return 1;
 }
-}   // namespace ns_lambda_8070c6ed_operator_call_VATSMenu
+}   // namespace ns_VATSMenu_lambda_8070c6ed_operator_call
 
 // @f4 0x140bd3be0
 namespace ns_VATSMenu_dtor {
@@ -151,23 +156,23 @@ void ControlMap_PopInputContext(char*, uint32_t);
 void BSTEventSource_MenuOpenCloseEvent_UnregisterSink(char*, char*);
 void GameMenuBase_dtor(char*);
 extern char BSTEventSink_MenuOpenCloseEvent_vftable[];
+extern char VATSMenu_vftable_SWFToCodeFunctionHandler[];
+extern char VATSMenu_vftable_BSInputEventUser[];
 extern char VATSMenu_vftable[];
-extern char VATSMenu_vftable_2[];
-extern char VATSMenu_vftable_3[];
-extern char* BSTSingletonSDMBase_pinstanceS_26;
-extern char* BSTSingletonSDMBase_pinstanceS_84;
+extern char* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
+extern char* BSTSingletonSDMBase_pinstanceS_ControlMap;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void VATSMenu_dtor(char* arg0)
 {
-    *reinterpret_cast<char**>(arg0) = VATSMenu_vftable;
-    *reinterpret_cast<char**>((arg0 + 0x10)) = VATSMenu_vftable_2;
-    *reinterpret_cast<char**>((arg0 + 0xE0)) = VATSMenu_vftable_3;
+    *reinterpret_cast<char**>(arg0) = VATSMenu_vftable_SWFToCodeFunctionHandler;
+    *reinterpret_cast<char**>((arg0 + 0x10)) = VATSMenu_vftable_BSInputEventUser;
+    *reinterpret_cast<char**>((arg0 + 0xE0)) = VATSMenu_vftable;
     char* result1 = HUDMode_QVATS();
     SendHUDMessage_PopHudMode(result1);
-    char* value3 = BSTSingletonSDMBase_pinstanceS_84;
+    char* value3 = BSTSingletonSDMBase_pinstanceS_ControlMap;
     ControlMap_PopInputContext(value3, 0xE);
-    char* value5 = BSTSingletonSDMBase_pinstanceS_26;
+    char* value5 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     if (value5 != 0) {
         BSTEventSource_MenuOpenCloseEvent_UnregisterSink((value5 + 0x18), (arg0 + 0xE0));
     }
@@ -345,8 +350,8 @@ struct ButtonElement
     virtual void unk48(bool enabled) = 0;
 };
 
-extern GlobalState* BSTSingletonSDMBase_pinstanceS_57;
-extern void* BSTSingletonSDMBase_pinstanceS_84;
+extern GlobalState* BSTSingletonSDMBase_pinstanceS_VATS;
+extern void* BSTSingletonSDMBase_pinstanceS_ControlMap;
 extern float real_42c80000;
 
 Singleton* InterfaceStrings_QPauseMenu();
@@ -354,8 +359,8 @@ void* HUDMode_QVATS();
 void SendHUDMessage_PopHudMode(void* object);
 void SendHUDMessage_PushHudMode(void* object);
 ButtonElement* BSGFxObject_GetParentMovie(void* area);
-void BSGFxObject_Invoke_char_Scaleform_GFx_Value(void* area, const char* name, int flags);
-void BSGFxDisplayObjectScopedUpdate_SetAlpha_VATSMenu(void* area, float value);
+void BSGFxObject_Invoke(void* area, const char* name, int flags);
+void BSGFxDisplayObjectScopedUpdate_SetAlpha_BSTSmallArray(void* area, float value);
 void ControlMap_PopInputContext(void* object, uint32_t index);
 void ControlMap_PushInputContext(void* object, uint32_t index);
 
@@ -369,25 +374,25 @@ int VATSMenu_ProcessEvent(Context* context, Target* target)
         SendHUDMessage_PopHudMode(HUDMode_QVATS());
         ButtonElement* element = BSGFxObject_GetParentMovie(&context->panel->unk08);
         element->unk48(false);
-        BSGFxObject_Invoke_char_Scaleform_GFx_Value(&context->panel->unk08, "HideButtonHelp", 0);
-        BSGFxDisplayObjectScopedUpdate_SetAlpha_VATSMenu(&context->panel->unk280, 0.0f);
-        ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_84, 13 + (BSTSingletonSDMBase_pinstanceS_57->mode == 1));
+        BSGFxObject_Invoke(&context->panel->unk08, "HideButtonHelp", 0);
+        BSGFxDisplayObjectScopedUpdate_SetAlpha_BSTSmallArray(&context->panel->unk280, 0.0f);
+        ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 13 + (BSTSingletonSDMBase_pinstanceS_VATS->mode == 1));
     }
     else
     {
-        bool active = BSTSingletonSDMBase_pinstanceS_57->mode == 1;
+        bool active = BSTSingletonSDMBase_pinstanceS_VATS->mode == 1;
         SendHUDMessage_PushHudMode(HUDMode_QVATS());
         ButtonElement* element = BSGFxObject_GetParentMovie(&context->panel->unk08);
         element->unk48(true);
-        BSGFxObject_Invoke_char_Scaleform_GFx_Value(&context->panel->unk08, "ShowButtonHelp", 0);
+        BSGFxObject_Invoke(&context->panel->unk08, "ShowButtonHelp", 0);
         Panel* panel = context->panel;
         float intensity;
         if (!active)
             intensity = real_42c80000;
         else
             intensity = 0.0f;
-        BSGFxDisplayObjectScopedUpdate_SetAlpha_VATSMenu(&panel->unk280, intensity);
-        ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_84, 13 + (active != 0));
+        BSGFxDisplayObjectScopedUpdate_SetAlpha_BSTSmallArray(&panel->unk280, intensity);
+        ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 13 + (active != 0));
     }
     return 0;
 }
@@ -484,31 +489,31 @@ struct LockObj_bd42b0 {
 };
 
 extern uint32_t VATSMenuPrivate_PotentialTargets_iSize;
-extern ArrObj_bd42b0* BSTSingletonSDMBase_pinstanceS_15;
-extern LockObj_bd42b0* BSTSingletonSDMBase_pinstanceS_42;
+extern ArrObj_bd42b0* BSTSingletonSDMBase_pinstanceS_ProcessLists;
+extern LockObj_bd42b0* BSTSingletonSDMBase_pinstanceS_Projectile;
 
-extern "C" uint8_t __fastcall VATSMenuPrivate_IsValidVATSTarget_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_bool(uint32_t* pId, uint8_t flag);
+extern "C" uint8_t __fastcall VATSMenuPrivate_IsValidVATSTarget_Actor(uint32_t* pId, uint8_t flag);
 extern "C" void __fastcall BSTArray_ForEach_lambda_95bba1a9(void* list, uint8_t*** pppFound);
 extern "C" void __fastcall VATSMenuPrivate_CollectPotentialTargets(uint8_t flag);
 extern "C" void __fastcall UIUtils_PlayMenuSound_char(const char* msg);
 
-void __fastcall target_140bd42b0() {
+void __fastcall LocalTarget() {
     if (VATSMenuPrivate_PotentialTargets_iSize != 0) {
         return;
     }
     uint8_t found = 0;
-    ArrObj_bd42b0* arr = BSTSingletonSDMBase_pinstanceS_15;
+    ArrObj_bd42b0* arr = BSTSingletonSDMBase_pinstanceS_ProcessLists;
     bool keepGoing = true;
     for (uint32_t i = 0; i < arr->count; ++i) {
         if (!keepGoing) {
             break;
         }
         uint32_t id = arr->items[i];
-        found = VATSMenuPrivate_IsValidVATSTarget_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_bool(&id, 1);
+        found = VATSMenuPrivate_IsValidVATSTarget_Actor(&id, 1);
         keepGoing = (found == 0);
     }
     if (!found) {
-        LockObj_bd42b0* obj = BSTSingletonSDMBase_pinstanceS_42;
+        LockObj_bd42b0* obj = BSTSingletonSDMBase_pinstanceS_Projectile;
         uint8_t* pFound = &found;
         {
             LockGuard guard(&obj->lock);
@@ -526,30 +531,30 @@ void __fastcall target_140bd42b0() {
 }   // namespace ns_VATSMenu_OpenMenu
 
 // @f4 0x140bd43e0
-namespace ns_lambda_de953133_operator_call {
+namespace ns_VATSMenu_lambda_de953133_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_de953133_operator_call(Target** slot)
+int VATSMenu_lambda_de953133_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_de953133_operator_call
+}   // namespace ns_VATSMenu_lambda_de953133_operator_call
 
 // @f4 0x140bd4410
-namespace ns_lambda_258e8d82_operator_call {
+namespace ns_VATSMenu_lambda_258e8d82_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_258e8d82_operator_call(Target** slot)
+int VATSMenu_lambda_258e8d82_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_258e8d82_operator_call
+}   // namespace ns_VATSMenu_lambda_258e8d82_operator_call
 
 // @f4 0x140bd4530
 namespace ns_VATSMenuPrivate_StaticUpdate {
@@ -566,11 +571,11 @@ extern "C" {
 extern int VATSMenuPrivate_PotentialTargets_iSize;
 extern unsigned char VATSMenuPrivate_bPlayCriticalAvailable;
 extern unsigned char VATSMenuPrivate_PotentialTargets[];
-extern void* BSTSingletonSDMBase_pinstanceS_26;
-extern void* BSTSingletonSDMBase_pinstanceS_35;
+extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
+extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern Object* pPlayer_2;
 extern float fVATSCriticalChargeLimit_uValue_str;
-extern const char string_730[];
+extern const char str_UIVATSNoTarget[];
 unsigned char VATSMenuPrivate_ProcessPotentialTargets();
 unsigned char VATSMenuPrivate_CanShowMenu();
 void* BSTArray_ForEach_lambda_518534b9(void*, void*);
@@ -599,7 +604,7 @@ void* VATSMenuPrivate_StaticUpdate()
     void* result9;
     if (VATSMenuPrivate_PotentialTargets_iSize != 0)
     {
-        value = BSTSingletonSDMBase_pinstanceS_26;
+        value = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
         result = InterfaceStrings_QVATSMenu();
         result2 = UI_GetMenuOpen_BSFixedString(value, result);
         value14 = value;
@@ -621,7 +626,7 @@ void* VATSMenuPrivate_StaticUpdate()
                 {
                     goto L_8c;
                 }
-                value7 = BSTSingletonSDMBase_pinstanceS_35;
+                value7 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
                 result6 = InterfaceStrings_QVATSMenu();
                 result7 = UIMessageQueue_AddMessage(value7, result6, 1);
                 value13 = value7;
@@ -630,7 +635,7 @@ void* VATSMenuPrivate_StaticUpdate()
             {
                 L_8c: ;
                 result8 = BSTArray_VATSMenuPrivate_PotentialVATSTarget_BSTArrayHeapAllocator_Clear(VATSMenuPrivate_PotentialTargets, 1);
-                result9 = UIUtils_PlayMenuSound_char(string_730);
+                result9 = UIUtils_PlayMenuSound_char(str_UIVATSNoTarget);
                 value13 = value;
             }
             value14 = value13;
@@ -649,7 +654,7 @@ void* VATSMenuPrivate_StaticUpdate()
 }   // namespace ns_VATSMenuPrivate_StaticUpdate
 
 // @f4 0x140bd48b0
-namespace ns_VATSMenuPrivate_IsValidVATSTarget_VATSMenu {
+namespace ns_VATSMenuPrivate_IsValidVATSTarget_TESObjectREFR {
 // addr: 0x140bd48b0
 // src: Fallout4 PC_PDB_2019 0x140bd48b0 (class layouts and signatures from the game symbols)
 template <int A, int B>
@@ -712,7 +717,7 @@ public:
 
 namespace VATSMenuPrivate {
 
-bool VATSMenuPrivate_IsValidVATSTarget_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_bool(const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >& ahREFR, bool abCheckAccumulated);
+bool VATSMenuPrivate_IsValidVATSTarget_Actor(const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >& ahREFR, bool abCheckAccumulated);
 bool IsValidVATSTarget(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >& ahREFR, bool abCheckAccumulated);
 
 } // namespace VATSMenuPrivate
@@ -734,7 +739,7 @@ bool VATSMenuPrivate::IsValidVATSTarget(const BSPointerHandle<TESObjectREFR, BSU
         if (pB8 && *(uint8_t*)((char*)pB8 + 0x44) == 8) {
             pActor = (*(uint8_t*)((char*)pRefr + 0x1a) == 0x41) ? (Actor*)pRefr : 0;
             if (pActor) {
-                result = VATSMenuPrivate::VATSMenuPrivate_IsValidVATSTarget_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_bool(pActor->Actor_GetActorHandle(), abCheckAccumulated);
+                result = VATSMenuPrivate::VATSMenuPrivate_IsValidVATSTarget_Actor(pActor->Actor_GetActorHandle(), abCheckAccumulated);
             } else {
                 typedef RefCountedObject* (__cdecl *VirtualFn)(TESObjectREFR*);
                 RefCountedObject* child = ((VirtualFn*)(*(void**)pRefr))[0x460 / 8](pRefr);
@@ -758,13 +763,13 @@ bool VATSMenuPrivate::IsValidVATSTarget(const BSPointerHandle<TESObjectREFR, BSU
     }
     return result;
 }
-}   // namespace ns_VATSMenuPrivate_IsValidVATSTarget_VATSMenu
+}   // namespace ns_VATSMenuPrivate_IsValidVATSTarget_TESObjectREFR
 
 // @f4 0x140bd5190
-namespace ns_lambda_08706dcb_operator_call {
-extern "C" bool VATSMenuPrivate_IsValidVATSTarget_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_bool(void* self, uint8_t value);
+namespace ns_VATSMenu_lambda_08706dcb_operator_call {
+extern "C" bool VATSMenuPrivate_IsValidVATSTarget_Actor(void* self, uint8_t value);
 extern "C" void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(void* self, void** out);
-extern "C" void lambda_4aff7326_operator_call(void* self, void* ptr);
+extern "C" void VATSMenu_lambda_4aff7326_operator_call(void* self, void* ptr);
 
 struct Cls {
     void* unk00;
@@ -776,15 +781,15 @@ struct RefCounted {
     volatile long refCount;
 };
 
-extern "C" int lambda_08706dcb_operator_call(Cls* self, void* arg)
+extern "C" int VATSMenu_lambda_08706dcb_operator_call(Cls* self, void* arg)
 {
     uint8_t value = *static_cast<uint8_t*>(*reinterpret_cast<void**>(self));
-    if (VATSMenuPrivate_IsValidVATSTarget_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_bool(arg, value)) {
+    if (VATSMenuPrivate_IsValidVATSTarget_Actor(arg, value)) {
         void* result = nullptr;
         BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(arg, &result);
         void* ptr = result;
         if (ptr != nullptr) {
-            lambda_4aff7326_operator_call(self->unk08, ptr);
+            VATSMenu_lambda_4aff7326_operator_call(self->unk08, ptr);
             RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(ptr) + 0x20);
             long old = _InterlockedExchangeAdd(&rc->refCount, -1);
             long val = old - 1;
@@ -796,10 +801,10 @@ extern "C" int lambda_08706dcb_operator_call(Cls* self, void* arg)
     }
     return 1;
 }
-}   // namespace ns_lambda_08706dcb_operator_call
+}   // namespace ns_VATSMenu_lambda_08706dcb_operator_call
 
 // @f4 0x140bd5230
-namespace ns_lambda_e70009a0_operator_call {
+namespace ns_VATSMenu_lambda_e70009a0_operator_call {
 struct Object;
 struct Arg1;
 class Type2_0;
@@ -1034,10 +1039,10 @@ struct Type4_0
 };
 
 unsigned __int64 TESObjectREFR_GetHandle(Type2_0*, void*);
-unsigned char VATSMenuPrivate_IsValidVATSTarget_VATSMenu(unsigned __int64, unsigned int);
-void lambda_4aff7326_operator_call(unsigned __int64, Type2_0*);
+unsigned char VATSMenuPrivate_IsValidVATSTarget_TESObjectREFR(unsigned __int64, unsigned int);
+void VATSMenu_lambda_4aff7326_operator_call(unsigned __int64, Type2_0*);
 
-unsigned int lambda_e70009a0_operator_call(Object* apThis, Arg1* apArg1)
+unsigned int VATSMenu_lambda_e70009a0_operator_call(Object* apThis, Arg1* apArg1)
 {
 	Local10 kLocal10;
 	Type2_0* v0 = apArg1->p0;
@@ -1048,16 +1053,16 @@ unsigned int lambda_e70009a0_operator_call(Object* apThis, Arg1* apArg1)
 	{
 	Type4_0* v1 = apThis->p0;
 	unsigned __int64 r1 = TESObjectREFR_GetHandle(apArg1->p0, &kLocal10);
-	unsigned char r2 = VATSMenuPrivate_IsValidVATSTarget_VATSMenu(r1, v1->u0);
+	unsigned char r2 = VATSMenuPrivate_IsValidVATSTarget_TESObjectREFR(r1, v1->u0);
 	if ((unsigned char)r2)
 	{
-	lambda_4aff7326_operator_call(apThis->u8, apArg1->p0);
+	VATSMenu_lambda_4aff7326_operator_call(apThis->u8, apArg1->p0);
 	}
 	}
 	}
 	return 1;
 }
-}   // namespace ns_lambda_e70009a0_operator_call
+}   // namespace ns_VATSMenu_lambda_e70009a0_operator_call
 
 // @f4 0x140bd52a0
 namespace ns_VATSMenuPrivate_ProcessPotentialTargets {
@@ -1075,7 +1080,7 @@ struct Visitor_VATSMenuPrivate_ProcessPotentialTargets {
 extern Entry_VATSMenuPrivate_ProcessPotentialTargets* VATSMenuPrivate_PotentialTargets;
 extern uint32_t VATSMenuPrivate_PotentialTargets_iSize;
 
-int lambda_cd0547c1_operator_call(Visitor_VATSMenuPrivate_ProcessPotentialTargets* visitor, Entry_VATSMenuPrivate_ProcessPotentialTargets* entry);
+int VATSMenu_lambda_cd0547c1_operator_call(Visitor_VATSMenuPrivate_ProcessPotentialTargets* visitor, Entry_VATSMenuPrivate_ProcessPotentialTargets* entry);
 
 uint8_t VATSMenuPrivate_ProcessPotentialTargets()
 {
@@ -1088,7 +1093,7 @@ uint8_t VATSMenuPrivate_ProcessPotentialTargets()
     Entry_VATSMenuPrivate_ProcessPotentialTargets* end = size == 0 ? 0 : data + size;
     if (it != end) {
         do {
-            if (lambda_cd0547c1_operator_call(&visitor, it) != 1)
+            if (VATSMenu_lambda_cd0547c1_operator_call(&visitor, it) != 1)
                 break;
             ++it;
         } while (it != end);
@@ -1160,7 +1165,7 @@ struct NiPointer
 };
 
 extern NiPointer<Actor> pPlayer_2;
-extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_20;
+extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
 namespace VATSMenuPrivate
 {
@@ -1171,14 +1176,14 @@ bool CanShowMenu()
         pPlayer_2->state.GetSitSleepState() == 0 &&
         !pPlayer_2->IsOnMount() &&
         !pPlayer_2->state.IsSwimming() &&
-        BSTSingletonSDMBase_pinstanceS_20->UserEventEnabled(0x800) &&
-        BSTSingletonSDMBase_pinstanceS_20->OtherEventEnabled(0x10);
+        BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->UserEventEnabled(0x800) &&
+        BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->OtherEventEnabled(0x10);
 }
 }
 }   // namespace ns_VATSMenuPrivate_CanShowMenu
 
 // @f4 0x140bd56d0
-namespace ns_lambda_518534b9_operator_call {
+namespace ns_VATSMenu_lambda_518534b9_operator_call {
 // The object whose flag gates the check.
 struct Node
 {
@@ -1186,18 +1191,18 @@ struct Node
     bool m_flag1c;                 // 0x1c
 };
 
-extern "C" bool VATSMenuPrivate_IsValidVATSTarget_VATSMenu(Node* node, bool arg);
+extern "C" bool VATSMenuPrivate_IsValidVATSTarget_TESObjectREFR(Node* node, bool arg);
 
 // Writes whether the flag is set and the check passes, then reports whether the
 // byte it wrote ended up clear.
-int lambda_518534b9_operator_call(bool** out, Node* node)
+int VATSMenu_lambda_518534b9_operator_call(bool** out, Node* node)
 {
     *reinterpret_cast<char*>(*out) =
-        (node->m_flag1c && VATSMenuPrivate_IsValidVATSTarget_VATSMenu(node, true)) ? 1 : 0;
+        (node->m_flag1c && VATSMenuPrivate_IsValidVATSTarget_TESObjectREFR(node, true)) ? 1 : 0;
     int result = *reinterpret_cast<char*>(*out) == 0;
     return result;
 }
-}   // namespace ns_lambda_518534b9_operator_call
+}   // namespace ns_VATSMenu_lambda_518534b9_operator_call
 
 // @f4 0x140bd57d0
 namespace ns_VATSMenuPrivate_GameState_Capture {
@@ -1472,7 +1477,7 @@ private:
 };
 
 // The function-local static the shared map does not name (src: PDB 1.10.155 for its name)
-extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_6;  // QInstancePtr's pinstanceS, PlayerCamera's singleton
+extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;  // QInstancePtr's pinstanceS, PlayerCamera's singleton
 
 // src: PDB 1.10.155 (struct template: the singleton's static storage)
 template <class TObject>
@@ -1504,7 +1509,7 @@ protected:
 
 private:
     // PlayerCamera's pinstanceS
-    static ObjectType*& QInstancePtr() { return BSTSingletonSDMBase_pinstanceS_6; }
+    static ObjectType*& QInstancePtr() { return BSTSingletonSDMBase_pinstanceS_PlayerCamera; }
 };
 
 // src: PDB 1.10.155 (struct template BSTSingletonSDM: the singleton base, the destructor, QInstance)
@@ -1579,7 +1584,7 @@ void VATSMenuPrivate::GameState::Capture()
 }   // namespace ns_VATSMenuPrivate_GameState_Capture
 
 // @f4 0x140bd5b30
-namespace ns_lambda_6e54f413_operator_call {
+namespace ns_VATSMenu_lambda_6e54f413_operator_call {
 struct State
 {
     uint32_t flags;
@@ -1595,7 +1600,7 @@ struct State
 bool BSTSmallArrayHeapAllocatorCore_Allocate(State* object, uint32_t first, uint32_t second, uint32_t third);
 bool BSTSmallArrayHeapAllocatorCore_Reallocate(State* object, uint32_t first, uint32_t second, uint32_t third, uint32_t fourth, uint32_t fifth, uint32_t sixth);
 
-int lambda_6e54f413_operator_call(void* unused, State* object)
+int VATSMenu_lambda_6e54f413_operator_call(void* unused, State* object)
 {
     uint32_t state = object->state;
     bool accepted = true;
@@ -1617,7 +1622,7 @@ int lambda_6e54f413_operator_call(void* unused, State* object)
     ((object->flags & 0x80000000) ? object->data.values : object->data.pointer)[1] = -1;
     return 1;
 }
-}   // namespace ns_lambda_6e54f413_operator_call
+}   // namespace ns_VATSMenu_lambda_6e54f413_operator_call
 
 // @f4 0x140bd5bf0
 namespace ns_VATSMenuPrivate_SetVATSCommandValues {
@@ -1857,7 +1862,7 @@ extern "C" float fVatsEffectBurstIntensity_uValue_str;
 extern "C" float fVatsEffectBurstFadeRate_uValue_str;
 extern "C" float VatsEffectControl_ScreenEffects_fBurstState;
 extern "C" float VatsEffectControl_ScreenEffects_fBurstFadeRate;
-extern "C" void* BSTSingletonSDMBase_pinstanceS_57;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_VATS;
 
 struct Cls {
     uint8_t unk00[0x10];
@@ -1919,7 +1924,7 @@ extern "C" void VATSMenuPrivate_ASFunctionHandler_Call(Cls* self, Arg* arg)
     case 7: {
         void* p = self->unk10;
         if (*reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p) + 0x1238) == 5U) {
-            VATS_QuitVATSPlayback(BSTSingletonSDMBase_pinstanceS_57, true, 0, 0);
+            VATS_QuitVATSPlayback(BSTSingletonSDMBase_pinstanceS_VATS, true, 0, 0);
         }
         break;
     }
@@ -1940,7 +1945,7 @@ public:
     void UpdateCameraHeading();
 };
 
-extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_6;
+extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 
 class VatsEffectControl {
 public:
@@ -1982,7 +1987,7 @@ private:
 void VATSMenuPrivate::VatsMenuObj::Update(float afTimeDelta)
 {
     VatsEffectControl::Update();
-    if (!BSTSingletonSDMBase_pinstanceS_6->QCameraEquals(3))
+    if (!BSTSingletonSDMBase_pinstanceS_PlayerCamera->QCameraEquals(3))
         Camera.Update(afTimeDelta);
     UpdateState(afTimeDelta);
     VATSCamera::StateOutput& kSrc = Camera.kOutput;
@@ -2002,7 +2007,7 @@ void VATSMenuPrivate::VatsMenuObj::Update(float afTimeDelta)
         float x = kSrc.f2x, y = kSrc.f2y, z = kSrc.f2z;
         kDst.ui2 = u; kDst.f2x = x; kDst.f2y = y; kDst.f2z = z;
     }
-    BSTSingletonSDMBase_pinstanceS_6->UpdateCameraHeading();
+    BSTSingletonSDMBase_pinstanceS_PlayerCamera->UpdateCameraHeading();
 }
 }   // namespace ns_VATSMenuPrivate_VatsMenuObj_Update
 
@@ -2236,8 +2241,8 @@ struct ImageSpaceModifierInstanceForm {  // src: PDB 1.10.155
 };
 
 extern "C" float fVATSCriticalChargeLimit_uValue_str;
-extern "C" const char string_731[];
-extern "C" void* BSTSingletonSDMBase_pinstanceS_57;
+extern "C" const char str_DisableCriticalButton[];
+extern "C" void* BSTSingletonSDMBase_pinstanceS_VATS;
 extern "C" void* VATSCriticalButtonImageSpaceModifier_pForm;
 extern "C" PlayerObject* pPlayer_2;
 
@@ -2245,15 +2250,15 @@ extern "C" bool VATS_CanActivateCriticals(void* pVATS);  // VATS::CanActivateCri
 extern "C" bool VATS_ApplyCritical(void* pVATS);  // VATS::ApplyCritical  // src: PDB 1.10.155
 extern "C" void SendHUDMessage_ShowVATSCritAppliedAnimation();             // SendHUDMessage::ShowVATSCritAppliedAnimation  // src: PDB 1.10.155
 extern "C" ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm_Trigger(void* pForm, float strength, void* p);  // ImageSpaceModifierInstanceForm::Trigger  // src: PDB 1.10.155
-extern "C" void BSGFxObject_Invoke_char_Scaleform_GFx_Value(void* pObject, const char* pName, void* pArg);  // BSGFxObject::Invoke  // src: PDB 1.10.155
+extern "C" void BSGFxObject_Invoke(void* pObject, const char* pName, void* pArg);  // BSGFxObject::Invoke  // src: PDB 1.10.155
 
 // VATSMenuPrivate::VatsMenuObj::ExecuteCritical  // src: PDB 1.10.155
 extern "C" void VATSMenuPrivate_VatsMenuObj_ExecuteCritical(VatsMenuObj* thisPtr) {
     if (thisPtr->eStateIndex == 5 &&
         (!(fVATSCriticalChargeLimit_uValue_str > pPlayer_2->fVATSCriticalCharge) ||
          pPlayer_2->uiVATSCriticalCount > 0) &&
-        VATS_CanActivateCriticals(BSTSingletonSDMBase_pinstanceS_57) &&
-        VATS_ApplyCritical(BSTSingletonSDMBase_pinstanceS_57))
+        VATS_CanActivateCriticals(BSTSingletonSDMBase_pinstanceS_VATS) &&
+        VATS_ApplyCritical(BSTSingletonSDMBase_pinstanceS_VATS))
     {
         SendHUDMessage_ShowVATSCritAppliedAnimation();
         ImageSpaceModifierInstanceForm* pInstance = ImageSpaceModifierInstanceForm_Trigger(VATSCriticalButtonImageSpaceModifier_pForm, 1.0f, nullptr);
@@ -2263,7 +2268,7 @@ extern "C" void VATSMenuPrivate_VatsMenuObj_ExecuteCritical(VatsMenuObj* thisPtr
         if (fVATSCriticalChargeLimit_uValue_str > pPlayer_2->fVATSCriticalCharge &&
             pPlayer_2->uiVATSCriticalCount == 0)
         {
-            BSGFxObject_Invoke_char_Scaleform_GFx_Value(&thisPtr->gfObject, string_731, nullptr);
+            BSGFxObject_Invoke(&thisPtr->gfObject, str_DisableCriticalButton, nullptr);
         }
     }
 }
@@ -2301,10 +2306,10 @@ struct Object3
     int mb0;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_35;
-extern void* BSTSingletonSDMBase_pinstanceS_57;
+extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
+extern void* BSTSingletonSDMBase_pinstanceS_VATS;
 void VATSMenuPrivate_VatsMenuObj_RefreshActions(VatsMenuObj*, unsigned char);
-void BSTArray_DestructItems_VATSMenu_3(Object2*, int, int);
+void BSTArray_DestructItems_3_2944(Object2*, int, int);
 void VATS_RemoveLastCommand(void*);
 void UIUtils_PlayMenuSound_char(const char*);
 void* InterfaceStrings_QVATSMenu();
@@ -2362,24 +2367,24 @@ void VATSMenuPrivate_VatsMenuObj_CancelTargetSelect(VatsMenuObj* apThis)
             void* cur = value5;
             do
             {
-                VATS_RemoveLastCommand(BSTSingletonSDMBase_pinstanceS_57);
+                VATS_RemoveLastCommand(BSTSingletonSDMBase_pinstanceS_VATS);
                 cur = (uint8_t*)cur + 0x38;
             } while (cur != value7);
         }
-        BSTArray_DestructItems_VATSMenu_3(sub, sub->mb88 - 1, 1);
+        BSTArray_DestructItems_3_2944(sub, sub->mb88 - 1, 1);
         --sub->mb88;
         VATSMenuPrivate_VatsMenuObj_RefreshActions(apThis, 1);
         UIUtils_PlayMenuSound_char("UIMenuCancel");
         return;
     }
-    void* value14 = BSTSingletonSDMBase_pinstanceS_35;
+    void* value14 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     void* result4 = InterfaceStrings_QVATSMenu();
     UIMessageQueue_AddMessage(value14, result4, 3);
 }
 }   // namespace ns_VATSMenuPrivate_VatsMenuObj_CancelTargetSelect
 
 // @f4 0x140bd9a20
-namespace ns_VATSMenuPrivate_VatsMenuObj_ProcessEvent_WeaponFiredEvent_BSTEventSource_WeaponFiredEvent {
+namespace ns_VATSMenuPrivate_VatsMenuObj_ProcessEvent_WeaponFiredEvent {
 // What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
 enum BSEventNotifyControl {
     BSEventNotify_Continue = 0,
@@ -2563,7 +2568,7 @@ public:
 extern Actor* pPlayer_2;
 
 // fVATSAPCostWeaponThrown.  src: image (the setting's key)
-extern SettingT<GameSettingCollection> fVATSAPCostWeaponThrown_2;
+extern SettingT<GameSettingCollection> fVATSAPCostWeaponThrown;
 
 // A reference-counted pointer.  src: PC_PDB_2019 (NiPointer)
 template <class T>
@@ -2600,17 +2605,17 @@ BSEventNotifyControl VatsMenuObj::ProcessEvent(const WeaponFiredEvent& arEvent, 
     if (arEvent.spShooter.get() == pPlayer) {
         TESObjectWEAP* pWeapon = arEvent.rWeapon.pObject;
         if (pWeapon && (pWeapon->WeaponData.eType == 10 || pWeapon->WeaponData.eType == 11)) {
-            pPlayer->ModActorValue(2, pPlayer->GetActionCostActorValue(), -fVATSAPCostWeaponThrown_2.uValue.f);
+            pPlayer->ModActorValue(2, pPlayer->GetActionCostActorValue(), -fVATSAPCostWeaponThrown.uValue.f);
         }
     }
     return BSEventNotify_Continue;
 }
 
 }
-}   // namespace ns_VATSMenuPrivate_VatsMenuObj_ProcessEvent_WeaponFiredEvent_BSTEventSource_WeaponFiredEvent
+}   // namespace ns_VATSMenuPrivate_VatsMenuObj_ProcessEvent_WeaponFiredEvent
 
 // @f4 0x140bd9ab0
-namespace ns_VATSMenuPrivate_VatsMenuObj_ProcessEvent_VATSMenu {
+namespace ns_VATSMenuPrivate_VatsMenuObj_ProcessEvent_TESContainerChangedEvent {
 // What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
 enum BSEventNotifyControl {
     BSEventNotify_Continue = 0,
@@ -2742,7 +2747,7 @@ BSEventNotifyControl VatsMenuObj::ProcessEvent(const TESContainerChangedEvent& a
 }
 
 }
-}   // namespace ns_VATSMenuPrivate_VatsMenuObj_ProcessEvent_VATSMenu
+}   // namespace ns_VATSMenuPrivate_VatsMenuObj_ProcessEvent_TESContainerChangedEvent
 
 // @f4 0x140bd9b60
 namespace ns_VATSMenuPrivate_VatsMenuObj_ShouldHandleEvent {
@@ -2978,7 +2983,7 @@ public:
 };
 
 template <class T>
-class BSTArray_140bdb7a0 : public BSTArrayHeapAllocator, public BSTArrayBase
+class LocalBSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 {
 public:
     T& operator[](uint32_t i) { return static_cast<T*>(data)[i]; }
@@ -2996,8 +3001,8 @@ class VatsMenuObj
 {
 public:
     char pad000[0x220];
-    BSTArray_140bdb7a0<NiPointer<TESObjectREFR> > TargetsA;          // 0x220
-    BSTArray_140bdb7a0<TargetHeading> TargetsByHeadingA;             // 0x238
+    LocalBSTArray<NiPointer<TESObjectREFR> > TargetsA;          // 0x220
+    LocalBSTArray<TargetHeading> TargetsByHeadingA;             // 0x238
     char pad250[0x1230 - 0x250];
     unsigned int uiHeadingTargetIndex;                               // 0x1230
 
@@ -3045,7 +3050,7 @@ struct VatsMenuObj {
 
 extern float fVATSOcclusionQueryIssueSec_uValue_str;
 
-void BSTArray_ForEach_lambda_d8db24ab(void* rawArray, const OcclusionQueryFunctor&)
+void BSTArray_ForEach_PartInfo(void* rawArray, const OcclusionQueryFunctor&)
 {
   PartArray* array = reinterpret_cast<PartArray*>(rawArray);
   for (uint32_t i = 0; i < array->size; ++i) {
@@ -3080,7 +3085,7 @@ void VATSMenuPrivate_VatsMenuObj_UpdateOcclusionQueries(VatsMenuObj* self, float
   self->queryTimer += deltaTime;
   if (self->queryTimer >= fVATSOcclusionQueryIssueSec_uValue_str) {
     self->queryTimer = 0.0f;
-    BSTArray_ForEach_lambda_d8db24ab(&self->parts, OcclusionQueryFunctor());
+    BSTArray_ForEach_PartInfo(&self->parts, OcclusionQueryFunctor());
   }
 }
 }   // namespace ns_VATSMenuPrivate_VatsMenuObj_UpdateOcclusionQueries
@@ -3116,7 +3121,7 @@ struct Object3
 void BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(void*);
 unsigned char ActionPoints_IsAttackAction(int);
 void VATSMenuPrivate_SetVATSCommandValues(void*, void*, void*, unsigned char);
-void HitData_InitializeHitData_BSTSmartPointer_VATSCommand_BSTSmartPointerIntrusiveRefCount(Object3*, void*);
+void HitData_InitializeHitData_BSTSmartPointer(Object3*, void*);
 
 void VATSMenuPrivate_VatsMenuObj_InitializeVATSPredictionCommand(void* apArg1, Object2* apArg2, Object* apArg3, unsigned char apArg4)
 {
@@ -3135,7 +3140,7 @@ void VATSMenuPrivate_VatsMenuObj_InitializeVATSPredictionCommand(void* apArg1, O
         {
             _InterlockedIncrement((long*)&apArg2->m0);
         }
-        HitData_InitializeHitData_BSTSmartPointer_VATSCommand_BSTSmartPointerIntrusiveRefCount(sub, &tmp);
+        HitData_InitializeHitData_BSTSmartPointer(sub, &tmp);
         BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(tmp);
     }
 }
@@ -3270,7 +3275,7 @@ void VatsMenuObj::InitializeVATSPlaybackCommand(VATSCommand &arCommand, const Ac
 }   // namespace ns_VATSMenuPrivate_VatsMenuObj_InitializeVATSPlaybackCommand
 
 // @f4 0x140bdeaf0
-namespace ns_lambda_576cd9ce_operator_call {
+namespace ns_VATSMenu_lambda_576cd9ce_operator_call {
 struct RefCounted {
     virtual void Unk00();
     virtual void Unk08();
@@ -3281,7 +3286,7 @@ struct Holder {
     RefCounted** ptr;
 };
 
-extern "C" bool lambda_576cd9ce_operator_call(Holder* self, void* src)
+extern "C" bool VATSMenu_lambda_576cd9ce_operator_call(Holder* self, void* src)
 {
     RefCounted** slot = self->ptr;
     RefCounted* incoming = *reinterpret_cast<RefCounted**>(reinterpret_cast<uint8_t*>(src) + 0x10);
@@ -3299,10 +3304,10 @@ extern "C" bool lambda_576cd9ce_operator_call(Holder* self, void* src)
     }
     return *self->ptr == nullptr;
 }
-}   // namespace ns_lambda_576cd9ce_operator_call
+}   // namespace ns_VATSMenu_lambda_576cd9ce_operator_call
 
 // @f4 0x140bdeb90
-namespace ns_lambda_4f0f5ded_operator_call {
+namespace ns_VATSMenu_lambda_4f0f5ded_operator_call {
 namespace BSContainer
 {
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
@@ -3433,14 +3438,14 @@ BSContainer::ForEachResult lambda_4f0f5dedbf81ee8a9b4d04d19f6a670a::operator()(V
     rbRemovedAny = rbRemovedAny || arShouldRemove;
     return BSContainer::kContinue;
 }
-}   // namespace ns_lambda_4f0f5ded_operator_call
+}   // namespace ns_VATSMenu_lambda_4f0f5ded_operator_call
 
 // @f4 0x140bded60
-namespace ns_lambda_1d21f37d_operator_call {
+namespace ns_VATSMenu_lambda_1d21f37d_operator_call {
 void BSTArray_ForEach_lambda_b157552f(char*, void*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t lambda_1d21f37d_operator_call(char* arg0, char* arg1)
+uint32_t VATSMenu_lambda_1d21f37d_operator_call(char* arg0, char* arg1)
 {
     struct Local20 {
         char* f0;
@@ -3456,10 +3461,10 @@ uint32_t lambda_1d21f37d_operator_call(char* arg0, char* arg1)
     uint8_t value3 = out2;
     return value3;
 }
-}   // namespace ns_lambda_1d21f37d_operator_call
+}   // namespace ns_VATSMenu_lambda_1d21f37d_operator_call
 
 // @f4 0x140bdedc0
-namespace ns_lambda_60c89b6a_operator_call {
+namespace ns_VATSMenu_lambda_60c89b6a_operator_call {
 struct Object;
 struct Object2;
 struct Object3;
@@ -3533,11 +3538,11 @@ struct StackObj20
 
 
 void* BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(void*, void*);
-unsigned char VATSMenuPrivate_IsValidVATSTarget_VATSMenu(void*, int);
-void* BSTArray_Add_VATSMenu_2(void*, void*);
+unsigned char VATSMenuPrivate_IsValidVATSTarget_TESObjectREFR(void*, int);
+void* BSTArray_Add_NiPointer_TESObjectREFR_BSPointerHandleSmartPointer(void*, void*);
 void* BSTArray_ForEach_lambda_b157552f(void*, void*, int);
 
-int lambda_60c89b6a_operator_call(Object2* apArg1, Object* apArg2)
+int VATSMenu_lambda_60c89b6a_operator_call(Object2* apArg1, Object* apArg2)
 {
     void* tmp;
     unsigned char tmp2;
@@ -3581,7 +3586,7 @@ int lambda_60c89b6a_operator_call(Object2* apArg1, Object* apArg2)
         }
         value6 = (Object6*)value4;
     }
-    result3 = VATSMenuPrivate_IsValidVATSTarget_VATSMenu(apArg2, 0);
+    result3 = VATSMenuPrivate_IsValidVATSTarget_TESObjectREFR(apArg2, 0);
     value11 = value6;
     if (result3 != 0)
     {
@@ -3593,7 +3598,7 @@ int lambda_60c89b6a_operator_call(Object2* apArg1, Object* apArg2)
         }
         value9 = apArg1->m10;
         tmp4 = value8;
-        result4 = BSTArray_Add_VATSMenu_2(&value9->m220, &tmp4);
+        result4 = BSTArray_Add_NiPointer_TESObjectREFR_BSPointerHandleSmartPointer(&value9->m220, &tmp4);
         value11 = value8;
     }
     value12 = (Object8*)value11;
@@ -3609,10 +3614,10 @@ int lambda_60c89b6a_operator_call(Object2* apArg1, Object* apArg2)
     }
     return 1;
 }
-}   // namespace ns_lambda_60c89b6a_operator_call
+}   // namespace ns_VATSMenu_lambda_60c89b6a_operator_call
 
 // @f4 0x140bdeec0
-namespace ns_lambda_b157552f_operator_call {
+namespace ns_VATSMenu_lambda_b157552f_operator_call {
 struct Element
 {
     uint64_t key;                       // 0x00
@@ -3633,10 +3638,10 @@ struct Finder
     uint64_t key;                       // 0x00
     bool* found;                        // 0x08
 
-    int lambda_b157552f_operator_call(Container* c);
+    int VATSMenu_lambda_b157552f_operator_call(Container* c);
 };
 
-int Finder::lambda_b157552f_operator_call(Container* c)
+int Finder::VATSMenu_lambda_b157552f_operator_call(Container* c)
 {
     uint32_t i = 0;
     while (!*found && i < c->count)
@@ -3647,10 +3652,10 @@ int Finder::lambda_b157552f_operator_call(Container* c)
     }
     return !*found;
 }
-}   // namespace ns_lambda_b157552f_operator_call
+}   // namespace ns_VATSMenu_lambda_b157552f_operator_call
 
 // @f4 0x140bdef50
-namespace ns_lambda_eef387d6_operator_call {
+namespace ns_VATSMenu_lambda_eef387d6_operator_call {
 class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -3692,7 +3697,7 @@ class VatsEffectTarget;
 extern void* operator_new(unsigned __int64) throw();
 extern VatsEffectTarget* VatsEffectTarget_ctor(void*, NiAVObject*) throw();
 extern void VatsEffectTarget_dtor(VatsEffectTarget*) throw();
-extern void VatsEffectTarget_HighlightPart_u_int(VatsEffectTarget*, unsigned) throw();
+extern void VatsEffectTarget_HighlightPart_TESScriptFunctions_Console(VatsEffectTarget*, unsigned) throw();
 extern void VatsEffectTarget_AddTargetObject(VatsEffectTarget*, const NiPointer<NiAVObject>&) throw();
 
 class VatsEffectTarget {
@@ -3806,12 +3811,12 @@ public:
     TESForm* pObject;
     BSTSmartPointer<TBO_InstanceData> spInstance;
 };
-extern void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(BGSObjectInstance*, TESForm*, TBO_InstanceData*) throw();
+extern void BGSObjectInstance_ctor_TESForm(BGSObjectInstance*, TESForm*, TBO_InstanceData*) throw();
 
 template <class T>
 class BGSObjectInstanceT : public BGSObjectInstance {
 public:
-    BGSObjectInstanceT() { BGSObjectInstance_ctor_TESForm_TBO_InstanceData(this, 0, 0); }
+    BGSObjectInstanceT() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
 
 class BGSEquipIndex {
@@ -3828,8 +3833,8 @@ public:
 extern unsigned BSFixedString_QLength(const BSFixedString*) throw();
 extern bool TESObjectREFR_GetDismembered(TESObjectREFR*, int) throw();
 extern NiAVObject* BSUtilities_GetObjectByName(NiAVObject*, const BSFixedString&, bool, bool) throw();
-extern unsigned BSTArray_Add_BGSBodyPart_NiAVObject(void*, const BGSBodyPart*, NiAVObject*) throw();
-extern unsigned Find_VATSMenu_6(void*, const void*, unsigned, unsigned char*) throw();
+extern unsigned BSTArray_Add_BGSBodyPart(void*, const BGSBodyPart*, NiAVObject*) throw();
+extern unsigned Find_BGSLocalizedString(void*, const void*, unsigned, unsigned char*) throw();
 
 class lambda_eef387d645cbda73c6cac67e00eaf5b4 {
 public:
@@ -3853,18 +3858,18 @@ bool lambda_eef387d645cbda73c6cac67e00eaf5b4::operator()(const BGSBodyPart& arPa
                     unsigned idx;
                     unsigned char uiOut;
                     if (!pMenu->bFlag && !*pbFlag)
-                        idx = Find_VATSMenu_6(&pMenu->parts, arPart.key, 0, &uiOut);
+                        idx = Find_BGSLocalizedString(&pMenu->parts, arPart.key, 0, &uiOut);
                     else
                         idx = pMenu->parts.size == 0 ? 0xffffffff : 0;
                     if (idx < 0xffffffff && pMenu->parts[idx].spVatsEffectTarget.ptr) {
-                        VatsEffectTarget_HighlightPart_u_int(pMenu->parts[idx].spVatsEffectTarget.ptr, arPart.ucPartNumber);
+                        VatsEffectTarget_HighlightPart_TESScriptFunctions_Console(pMenu->parts[idx].spVatsEffectTarget.ptr, arPart.ucPartNumber);
                     } else {
                         NiAVObject* pScene = pspScene->ptr;
                         NiAVObject* pObj = BSUtilities_GetObjectByName(pScene, arPart.name, true, true);
                         if (pObj) {
-                            unsigned i = BSTArray_Add_BGSBodyPart_NiAVObject(&pMenu->parts, &arPart, pObj);
+                            unsigned i = BSTArray_Add_BGSBodyPart(&pMenu->parts, &arPart, pObj);
                             BSTSmartPointer<VatsEffectTarget> spTarget(VatsEffectTarget::Create());
-                            VatsEffectTarget_HighlightPart_u_int(spTarget.ptr, pMenu->parts[i].pPart->ucPartNumber);
+                            VatsEffectTarget_HighlightPart_TESScriptFunctions_Console(spTarget.ptr, pMenu->parts[i].pPart->ucPartNumber);
                             VatsEffectTarget_AddTargetObject(spTarget.ptr, *pspScene);
                             pMenu->parts[i].spVatsEffectTarget = spTarget;
                         }
@@ -3875,10 +3880,10 @@ bool lambda_eef387d645cbda73c6cac67e00eaf5b4::operator()(const BGSBodyPart& arPa
     }
     return true;
 }
-}   // namespace ns_lambda_eef387d6_operator_call
+}   // namespace ns_VATSMenu_lambda_eef387d6_operator_call
 
 // @f4 0x140bdf2d0
-namespace ns_lambda_d8db24ab_operator_call {
+namespace ns_VATSMenu_lambda_d8db24ab_operator_call {
 struct Target {
     void VatsEffectTarget_CreateOcclusionQueries();
 
@@ -3918,12 +3923,12 @@ struct Manager {
 extern Manager* TaskQueueInterface_pInstance;
 
 struct Handler {
-    uint32_t lambda_d8db24ab_operator_call(Request* request);
+    uint32_t VATSMenu_lambda_d8db24ab_operator_call(Request* request);
 };
 
 // Handles a request: a target with nothing attached at 0x88 and 0x90 is first prepared and handed to the manager;
 // the request is then finished. Always returns 1.
-uint32_t Handler::lambda_d8db24ab_operator_call(Request* request)
+uint32_t Handler::VATSMenu_lambda_d8db24ab_operator_call(Request* request)
 {
     Target* target = request->target;
     if (!target->unk88 && !target->unk90) {
@@ -3933,17 +3938,17 @@ uint32_t Handler::lambda_d8db24ab_operator_call(Request* request)
     request->VATSMenuPrivate_PartInfo_IssueRaycast();
     return 1;
 }
-}   // namespace ns_lambda_d8db24ab_operator_call
+}   // namespace ns_VATSMenu_lambda_d8db24ab_operator_call
 
 // @f4 0x140bdf330
-namespace ns_lambda_d8db24ab_helper_func_cdecl {
+namespace ns_VATSMenu_lambda_d8db24ab_helper_func_cdecl {
 void VatsEffectTarget_CreateOcclusionQueries(char*);
 void TaskQueueInterface_QueueVATSOcclusionQuery(char*, char*);
 void VATSMenuPrivate_PartInfo_IssueRaycast(char*);
 extern char* TaskQueueInterface_pInstance;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t lambda_d8db24ab_helper_func_cdecl(char* arg0)
+uint32_t VATSMenu_lambda_d8db24ab_helper_func_cdecl(char* arg0)
 {
     char* value1 = *reinterpret_cast<char**>((arg0 + 0x10));
     char* value2 = *reinterpret_cast<char**>((value1 + 0x88));
@@ -3958,10 +3963,10 @@ uint32_t lambda_d8db24ab_helper_func_cdecl(char* arg0)
     VATSMenuPrivate_PartInfo_IssueRaycast(arg0);
     return 1;
 }
-}   // namespace ns_lambda_d8db24ab_helper_func_cdecl
+}   // namespace ns_VATSMenu_lambda_d8db24ab_helper_func_cdecl
 
 // @f4 0x140bdf3c0
-namespace ns_lambda_dee02a39_operator_call {
+namespace ns_VATSMenu_lambda_dee02a39_operator_call {
 class BGSPerk;
 class ActorValueInfo;
 class BSScrapArrayAllocator;
@@ -4041,23 +4046,23 @@ void lambda_dee02a397cf3aad6ed936790e55f2f43::operator()(ResistanceInfo& arResis
         }
     }
 }
-}   // namespace ns_lambda_dee02a39_operator_call
+}   // namespace ns_VATSMenu_lambda_dee02a39_operator_call
 
 // @f4 0x140bdf490
-namespace ns_lambda_3b9b62ad_operator_call {
+namespace ns_VATSMenu_lambda_3b9b62ad_operator_call {
 struct Object;
 struct Object3;
 
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" unsigned char MemoryManager_Instance_cbuffer[];
-extern "C" void* BSTSingletonSDMBase_pinstanceS_57;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_VATS;
 
 extern "C" void MemoryManager_UpdateInitState(void*, void*);
 extern "C" void* MemoryManager_Allocate(void*, int, int, int);
-extern "C" Object* VATSCommand_ctor_void(void*);
+extern "C" Object* VATSCommand_ctor(void*);
 extern "C" void VATSMenuPrivate_SetVATSCommandValues(Object*, void*);
 extern "C" bool ActionPoints_IsAttackAction(int);
-extern "C" void HitData_InitializeHitData_BSTSmartPointer_VATSCommand_BSTSmartPointerIntrusiveRefCount(Object3*, void*);
+extern "C" void HitData_InitializeHitData_BSTSmartPointer(Object3*, void*);
 extern "C" void BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(void*);
 extern "C" void VATS_QueueAction(void*, Object*);
 
@@ -4080,7 +4085,7 @@ struct ActionInfo
     int action;
 };
 
-int lambda_3b9b62ad_operator_call(void* apThis, ActionInfo* apAction)
+int VATSMenu_lambda_3b9b62ad_operator_call(void* apThis, ActionInfo* apAction)
 {
     void* allocation;
     Object* command;
@@ -4093,7 +4098,7 @@ int lambda_3b9b62ad_operator_call(void* apThis, ActionInfo* apAction)
     allocation = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x130, 0, 0);
     if (allocation != 0)
     {
-        command = VATSCommand_ctor_void(allocation);
+        command = VATSCommand_ctor(allocation);
         if (command != 0)
         {
             _InterlockedIncrement(&command->refCount);
@@ -4115,42 +4120,42 @@ int lambda_3b9b62ad_operator_call(void* apThis, ActionInfo* apAction)
         {
             _InterlockedIncrement(&command->refCount);
         }
-        HitData_InitializeHitData_BSTSmartPointer_VATSCommand_BSTSmartPointerIntrusiveRefCount(hitData, &apThis);
+        HitData_InitializeHitData_BSTSmartPointer(hitData, &apThis);
         BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(apThis);
     }
 
-    VATS_QueueAction(BSTSingletonSDMBase_pinstanceS_57, command);
+    VATS_QueueAction(BSTSingletonSDMBase_pinstanceS_VATS, command);
     BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(command);
     return 1;
 }
-}   // namespace ns_lambda_3b9b62ad_operator_call
+}   // namespace ns_VATSMenu_lambda_3b9b62ad_operator_call
 
 // @f4 0x140bdf570
-namespace ns_lambda_2136b742_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_57;
+namespace ns_VATSMenu_lambda_2136b742_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_VATS;
 void VATS_RemoveLastCommand(void*);
 
-int lambda_2136b742_operator_call()
+int VATSMenu_lambda_2136b742_operator_call()
 {
-    VATS_RemoveLastCommand(BSTSingletonSDMBase_pinstanceS_57);
+    VATS_RemoveLastCommand(BSTSingletonSDMBase_pinstanceS_VATS);
     return 1;
 }
-}   // namespace ns_lambda_2136b742_operator_call
+}   // namespace ns_VATSMenu_lambda_2136b742_operator_call
 
 // @f4 0x140bdf590
-namespace ns_lambda_2136b742_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_57;
+namespace ns_VATSMenu_lambda_2136b742_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_VATS;
 void VATS_RemoveLastCommand(void*);
 
-int lambda_2136b742_helper_func_cdecl()
+int VATSMenu_lambda_2136b742_helper_func_cdecl()
 {
-    VATS_RemoveLastCommand(BSTSingletonSDMBase_pinstanceS_57);
+    VATS_RemoveLastCommand(BSTSingletonSDMBase_pinstanceS_VATS);
     return 1;
 }
-}   // namespace ns_lambda_2136b742_helper_func_cdecl
+}   // namespace ns_VATSMenu_lambda_2136b742_helper_func_cdecl
 
 // @f4 0x140bdf5f0
-namespace ns_lambda_ad3e34fb_operator_call {
+namespace ns_VATSMenu_lambda_ad3e34fb_operator_call {
 // The handle lookup.  src: traced callee
 extern "C" bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(const void* ahActor, void* apOut);
 
@@ -4199,10 +4204,10 @@ bool Lambda::operator()(const void* ahActor) const
 
     return true;
 }
-}   // namespace ns_lambda_ad3e34fb_operator_call
+}   // namespace ns_VATSMenu_lambda_ad3e34fb_operator_call
 
 // @f4 0x140bdf650
-namespace ns_lambda_ad3e34fb_helper_func_cdecl {
+namespace ns_VATSMenu_lambda_ad3e34fb_helper_func_cdecl {
 // The object lookup.  src: traced callee
 extern "C" void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(void* a1, void* out);
 
@@ -4228,7 +4233,7 @@ struct Local {
 };
 
 // Looks the object up and releases it.  src: reasoned name
-bool lambda_ad3e34fb_helper_func_cdecl(void* a1)
+bool VATSMenu_lambda_ad3e34fb_helper_func_cdecl(void* a1)
 {
     Local* local = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(a1, &local);
@@ -4245,25 +4250,25 @@ bool lambda_ad3e34fb_helper_func_cdecl(void* a1)
 
     return true;
 }
-}   // namespace ns_lambda_ad3e34fb_helper_func_cdecl
+}   // namespace ns_VATSMenu_lambda_ad3e34fb_helper_func_cdecl
 
 // @f4 0x140bdf6d0
-namespace ns_lambda_7290c9d2_operator_call {
-uint64_t VATSMenuPrivate_IsValidVATSTarget_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_bool(uint64_t, uint8_t);
+namespace ns_VATSMenu_lambda_7290c9d2_operator_call {
+uint64_t VATSMenuPrivate_IsValidVATSTarget_Actor(uint64_t, uint8_t);
 
-bool lambda_7290c9d2_operator_call(uint64_t arg1, uint64_t arg2)
+bool VATSMenu_lambda_7290c9d2_operator_call(uint64_t arg1, uint64_t arg2)
 {
-    const uint64_t callResult1 = VATSMenuPrivate_IsValidVATSTarget_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_bool(arg2, 1);
+    const uint64_t callResult1 = VATSMenuPrivate_IsValidVATSTarget_Actor(arg2, 1);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
     *reinterpret_cast<uint8_t*>(value2) = static_cast<uint8_t>(callResult1);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1);
     const uint8_t value5 = *reinterpret_cast<const uint8_t*>(value4);
     return value5 == static_cast<uint8_t>(0);
 }
-}   // namespace ns_lambda_7290c9d2_operator_call
+}   // namespace ns_VATSMenu_lambda_7290c9d2_operator_call
 
 // @f4 0x140bdf720
-namespace ns_lambda_0e8115cd_operator_call {
+namespace ns_VATSMenu_lambda_0e8115cd_operator_call {
 struct Object;
 struct Arg1;
 class Type2_0;
@@ -4497,9 +4502,9 @@ struct Type4_0
 };
 
 unsigned __int64 TESObjectREFR_GetHandle(Type2_0*, void*);
-unsigned char VATSMenuPrivate_IsValidVATSTarget_VATSMenu(unsigned __int64, unsigned char);
+unsigned char VATSMenuPrivate_IsValidVATSTarget_TESObjectREFR(unsigned __int64, unsigned char);
 
-unsigned int lambda_0e8115cd_operator_call(Object* apThis, Arg1* apArg1)
+unsigned int VATSMenu_lambda_0e8115cd_operator_call(Object* apThis, Arg1* apArg1)
 {
 	Local8 kLocal8;
 	Type2_0* v0 = apArg1->p0;
@@ -4511,82 +4516,82 @@ unsigned int lambda_0e8115cd_operator_call(Object* apThis, Arg1* apArg1)
 	if ((unsigned char)r0)
 	{
 	unsigned __int64 r1 = TESObjectREFR_GetHandle(apArg1->p0, &kLocal8);
-	unsigned char r2 = VATSMenuPrivate_IsValidVATSTarget_VATSMenu(r1, 1);
+	unsigned char r2 = VATSMenuPrivate_IsValidVATSTarget_TESObjectREFR(r1, 1);
 	apThis->p0->u0 = (unsigned char)r2;
 	v1 = r2;
 	}
 	}
 	return !apThis->p0->u0;
 }
-}   // namespace ns_lambda_0e8115cd_operator_call
+}   // namespace ns_VATSMenu_lambda_0e8115cd_operator_call
 
 // @f4 0x140bdf790
-namespace ns_lambda_41a50337_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_VATSMenu_lambda_41a50337_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_41a50337_operator_call(unsigned int* apValue, void** appObject)
+bool VATSMenu_lambda_41a50337_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_41a50337_operator_call
+}   // namespace ns_VATSMenu_lambda_41a50337_operator_call
 
 // @f4 0x140bdf810
-namespace ns_lambda_c50dd134_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_VATSMenu_lambda_c50dd134_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_c50dd134_operator_call(unsigned int* apValue, void** appObject)
+bool VATSMenu_lambda_c50dd134_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_c50dd134_operator_call
+}   // namespace ns_VATSMenu_lambda_c50dd134_operator_call
 
 // @f4 0x140bdf890
-namespace ns_lambda_50c0b145_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_VATSMenu_lambda_50c0b145_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_50c0b145_operator_call(unsigned int* apValue, void** appObject)
+bool VATSMenu_lambda_50c0b145_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_50c0b145_operator_call
+}   // namespace ns_VATSMenu_lambda_50c0b145_operator_call
 
 // @f4 0x140bdf910
-namespace ns_lambda_65cb9c7d_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
-void BSResource_Streamer_RescheduleEntry_TES_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_VATSMenu_lambda_65cb9c7d_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_65cb9c7d_operator_call(unsigned int* apValue, void** appObject)
+bool VATSMenu_lambda_65cb9c7d_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_TES_2(BSTSingletonSDMBase_pinstanceS_23 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_65cb9c7d_operator_call
+}   // namespace ns_VATSMenu_lambda_65cb9c7d_operator_call
 
 // @f4 0x140bdf990
-namespace ns_lambda_c0246b9e_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_16;
-void BSResource_Streamer_RescheduleEntry_TES(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_VATSMenu_lambda_c0246b9e_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
+void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_c0246b9e_operator_call(unsigned int* apValue, void** appObject)
+bool VATSMenu_lambda_c0246b9e_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_TES(BSTSingletonSDMBase_pinstanceS_16 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_c0246b9e_operator_call
+}   // namespace ns_VATSMenu_lambda_c0246b9e_operator_call
 
 // @f4 0x140bdfa20
-namespace ns_lambda_b94130d2_operator_call {
+namespace ns_VATSMenu_lambda_b94130d2_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -4594,26 +4599,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_b94130d2_operator_call(void* context, ManagedObject* const& object)
+bool VATSMenu_lambda_b94130d2_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_b94130d2_operator_call
+}   // namespace ns_VATSMenu_lambda_b94130d2_operator_call
 
 // @f4 0x140bdfa70
-namespace ns_lambda_b94130d2_helper_func_cdecl {
+namespace ns_VATSMenu_lambda_b94130d2_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -4621,55 +4626,55 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_b94130d2_helper_func_cdecl(ManagedObject* const& object)
+bool VATSMenu_lambda_b94130d2_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_b94130d2_helper_func_cdecl
+}   // namespace ns_VATSMenu_lambda_b94130d2_helper_func_cdecl
 
 // @f4 0x140bdfaf0
-namespace ns_lambda_2dd6820a_operator_call {
+namespace ns_VATSMenu_lambda_2dd6820a_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_2dd6820a_operator_call(void*, void** handle)
+bool VATSMenu_lambda_2dd6820a_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_2dd6820a_operator_call
+}   // namespace ns_VATSMenu_lambda_2dd6820a_operator_call
 
 // @f4 0x140bdfb10
-namespace ns_lambda_2dd6820a_helper_func_cdecl {
+namespace ns_VATSMenu_lambda_2dd6820a_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
 
-extern EventSource* BSTSingletonSDMBase_pinstanceS_2;
+extern EventSource* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool lambda_2dd6820a_helper_func_cdecl(EventSink* sink)
+bool VATSMenu_lambda_2dd6820a_helper_func_cdecl(EventSink* sink)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, sink);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
     return true;
 }
-}   // namespace ns_lambda_2dd6820a_helper_func_cdecl
+}   // namespace ns_VATSMenu_lambda_2dd6820a_helper_func_cdecl
 
 // @f4 0x140bdfb40
-namespace ns_lambda_838c55f0_operator_call {
+namespace ns_VATSMenu_lambda_838c55f0_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -4681,27 +4686,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_838c55f0_operator_call(void* context, Entry** item)
+bool VATSMenu_lambda_838c55f0_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_838c55f0_operator_call
+}   // namespace ns_VATSMenu_lambda_838c55f0_operator_call
 
 // @f4 0x140bdfb90
-namespace ns_lambda_838c55f0_helper_func_cdecl {
+namespace ns_VATSMenu_lambda_838c55f0_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -4709,84 +4714,84 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_838c55f0_helper_func_cdecl(ManagedObject* const& object)
+bool VATSMenu_lambda_838c55f0_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_838c55f0_helper_func_cdecl
+}   // namespace ns_VATSMenu_lambda_838c55f0_helper_func_cdecl
 
 // @f4 0x140bdfbf0
-namespace ns_lambda_c54b6e5a_operator_call {
+namespace ns_VATSMenu_lambda_c54b6e5a_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_c54b6e5a_operator_call(void*, void** handle)
+bool VATSMenu_lambda_c54b6e5a_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_lambda_c54b6e5a_operator_call
+}   // namespace ns_VATSMenu_lambda_c54b6e5a_operator_call
 
 // @f4 0x140bdfc10
-namespace ns_lambda_c54b6e5a_helper_func_cdecl {
+namespace ns_VATSMenu_lambda_c54b6e5a_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
 
-extern EventSource* BSTSingletonSDMBase_pinstanceS_23;
+extern EventSource* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool lambda_c54b6e5a_helper_func_cdecl(EventSink* sink)
+bool VATSMenu_lambda_c54b6e5a_helper_func_cdecl(EventSink* sink)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, sink);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, sink);
     return true;
 }
-}   // namespace ns_lambda_c54b6e5a_helper_func_cdecl
+}   // namespace ns_VATSMenu_lambda_c54b6e5a_helper_func_cdecl
 
 // @f4 0x140bdfc40
-namespace ns_lambda_64454992_operator_call {
+namespace ns_VATSMenu_lambda_64454992_operator_call {
 // The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_16;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_64454992_operator_call(void*, void** handle)
+bool VATSMenu_lambda_64454992_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_16, handle);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, handle);
     return true;
 }
-}   // namespace ns_lambda_64454992_operator_call
+}   // namespace ns_VATSMenu_lambda_64454992_operator_call
 
 // @f4 0x140bdfc60
-namespace ns_lambda_64454992_helper_func_cdecl {
+namespace ns_VATSMenu_lambda_64454992_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
 
-extern EventSource* BSTSingletonSDMBase_pinstanceS_16;
+extern EventSource* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool lambda_64454992_helper_func_cdecl(EventSink* sink)
+bool VATSMenu_lambda_64454992_helper_func_cdecl(EventSink* sink)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_16, sink);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, sink);
     return true;
 }
-}   // namespace ns_lambda_64454992_helper_func_cdecl
+}   // namespace ns_VATSMenu_lambda_64454992_helper_func_cdecl
 
 // @f4 0x140bdfd10
-namespace ns_lambda_d83ce2a1_operator_call {
+namespace ns_VATSMenu_lambda_d83ce2a1_operator_call {
 // The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
 struct Form {
     char unknown000[0x1a];
@@ -4804,45 +4809,45 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int lambda_d83ce2a1_operator_call(TypeMatcher* matcher, Form** slot)
+int VATSMenu_lambda_d83ce2a1_operator_call(TypeMatcher* matcher, Form** slot)
 {
     if ((*slot)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
     return 1;
 }
-}   // namespace ns_lambda_d83ce2a1_operator_call
+}   // namespace ns_VATSMenu_lambda_d83ce2a1_operator_call
 
 // @f4 0x140bdfd50
-namespace ns_lambda_aa0a6ebd_operator_call {
+namespace ns_VATSMenu_lambda_aa0a6ebd_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
-int lambda_aa0a6ebd_operator_call(void* apArg1)
+int VATSMenu_lambda_aa0a6ebd_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
     return 1;
 }
-}   // namespace ns_lambda_aa0a6ebd_operator_call
+}   // namespace ns_VATSMenu_lambda_aa0a6ebd_operator_call
 
 // @f4 0x140bdfd80
-namespace ns_lambda_2022b34b_operator_call {
+namespace ns_VATSMenu_lambda_2022b34b_operator_call {
 uint8_t Projectile_Manager_IsProjectileCellAttached(char*);
-uint32_t lambda_e70009a0_operator_call(char*, char*);
+uint32_t VATSMenu_lambda_e70009a0_operator_call(char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t lambda_2022b34b_operator_call(char* arg0, char* arg1)
+uint32_t VATSMenu_lambda_2022b34b_operator_call(char* arg0, char* arg1)
 {
     uint8_t result1 = Projectile_Manager_IsProjectileCellAttached(arg1);
     if (result1 != 0) {
         char* value2 = *reinterpret_cast<char**>(arg0);
-        return lambda_e70009a0_operator_call(value2, arg1);
+        return VATSMenu_lambda_e70009a0_operator_call(value2, arg1);
     }
     return 1;
 }
-}   // namespace ns_lambda_2022b34b_operator_call
+}   // namespace ns_VATSMenu_lambda_2022b34b_operator_call
 
 // @f4 0x140bdfde0
-namespace ns_lambda_95bba1a9_operator_call {
+namespace ns_VATSMenu_lambda_95bba1a9_operator_call {
 struct Object;
 struct Arg1;
 class Type2_0;
@@ -5083,9 +5088,9 @@ struct Type5_0
 
 unsigned char Projectile_Manager_IsProjectileCellAttached(Arg1*);
 unsigned __int64 TESObjectREFR_GetHandle(Type2_0*, void*);
-unsigned char VATSMenuPrivate_IsValidVATSTarget_VATSMenu(unsigned __int64, unsigned char);
+unsigned char VATSMenuPrivate_IsValidVATSTarget_TESObjectREFR(unsigned __int64, unsigned char);
 
-unsigned int lambda_95bba1a9_operator_call(Object* apThis, Arg1* apArg1)
+unsigned int VATSMenu_lambda_95bba1a9_operator_call(Object* apThis, Arg1* apArg1)
 {
 	Local18 kLocal18;
 	unsigned char r0 = Projectile_Manager_IsProjectileCellAttached(apArg1);
@@ -5103,7 +5108,7 @@ unsigned int lambda_95bba1a9_operator_call(Object* apThis, Arg1* apArg1)
 	if ((unsigned char)r1)
 	{
 	unsigned __int64 r2 = TESObjectREFR_GetHandle(apArg1->p0, &kLocal18);
-	unsigned char r3 = VATSMenuPrivate_IsValidVATSTarget_VATSMenu(r2, 1);
+	unsigned char r3 = VATSMenuPrivate_IsValidVATSTarget_TESObjectREFR(r2, 1);
 	v0->p0->u0 = (unsigned char)r3;
 	v2 = r3;
 	}
@@ -5113,10 +5118,10 @@ unsigned int lambda_95bba1a9_operator_call(Object* apThis, Arg1* apArg1)
 	}
 	return 1;
 }
-}   // namespace ns_lambda_95bba1a9_operator_call
+}   // namespace ns_VATSMenu_lambda_95bba1a9_operator_call
 
 // @f4 0x140bdfe80
-namespace ns_lambda_05d49c43_operator_call {
+namespace ns_VATSMenu_lambda_05d49c43_operator_call {
 // The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
 struct Form {
     char unknown000[0x1a];
@@ -5134,16 +5139,16 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int lambda_05d49c43_operator_call(TypeMatcher* matcher, Form** slot)
+int VATSMenu_lambda_05d49c43_operator_call(TypeMatcher* matcher, Form** slot)
 {
     if ((*slot)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
     return 1;
 }
-}   // namespace ns_lambda_05d49c43_operator_call
+}   // namespace ns_VATSMenu_lambda_05d49c43_operator_call
 
 // @f4 0x140bdff30
-namespace ns_VATSCamera_Camera_ActivateState_VATSCamera_ActorLookCameraState_Data_float {
+namespace ns_VATSCamera_Camera_ActivateState_ActorLookCameraState {
 struct Object;
 class Type1_80;
 
@@ -5167,7 +5172,7 @@ unsigned __int64 VATSCamera_Camera_GetState_VATSCamera_ActorLookCameraState(Obje
 void VATSCamera_ActorLookCameraState_Activate(unsigned __int64, unsigned __int64);
 void VATSCamera_BaseCamera_SetCurrentState(Object*, unsigned __int64, float);
 
-void VATSCamera_Camera_ActivateState_VATSCamera_ActorLookCameraState_Data_float(Object* apThis, unsigned __int64 auiArg1, float afArg2)
+void VATSCamera_Camera_ActivateState_ActorLookCameraState(Object* apThis, unsigned __int64 auiArg1, float afArg2)
 {
 	Type1_80* v0 = apThis->p80;
 	if (v0)
@@ -5179,10 +5184,10 @@ void VATSCamera_Camera_ActivateState_VATSCamera_ActorLookCameraState_Data_float(
 	VATSCamera_ActorLookCameraState_Activate(v1, auiArg1);
 	VATSCamera_BaseCamera_SetCurrentState(apThis, v1, afArg2);
 }
-}   // namespace ns_VATSCamera_Camera_ActivateState_VATSCamera_ActorLookCameraState_Data_float
+}   // namespace ns_VATSCamera_Camera_ActivateState_ActorLookCameraState
 
 // @f4 0x140bdffa0
-namespace ns_VATSCamera_Camera_ActivateState_VATSCamera_LookAtCameraState_Data_float {
+namespace ns_VATSCamera_Camera_ActivateState_LookAtCameraState {
 struct Object;
 class Type1_80;
 
@@ -5206,7 +5211,7 @@ unsigned __int64 VATSCamera_Camera_GetState_VATSCamera_LookAtCameraState(Object*
 void VATSCamera_LookAtCameraState_Activate(unsigned __int64, unsigned __int64);
 void VATSCamera_BaseCamera_SetCurrentState(Object*, unsigned __int64, float);
 
-void VATSCamera_Camera_ActivateState_VATSCamera_LookAtCameraState_Data_float(Object* apThis, unsigned __int64 auiArg1, float afArg2)
+void VATSCamera_Camera_ActivateState_LookAtCameraState(Object* apThis, unsigned __int64 auiArg1, float afArg2)
 {
 	Type1_80* v0 = apThis->p80;
 	if (v0)
@@ -5218,10 +5223,10 @@ void VATSCamera_Camera_ActivateState_VATSCamera_LookAtCameraState_Data_float(Obj
 	VATSCamera_LookAtCameraState_Activate(v1, auiArg1);
 	VATSCamera_BaseCamera_SetCurrentState(apThis, v1, afArg2);
 }
-}   // namespace ns_VATSCamera_Camera_ActivateState_VATSCamera_LookAtCameraState_Data_float
+}   // namespace ns_VATSCamera_Camera_ActivateState_LookAtCameraState
 
 // @f4 0x140be0010
-namespace ns_BSTArray_Add_nullptr_t_NiPointer_NiAVObject {
+namespace ns_BSTArray_Add_PartInfo_896 {
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -5230,7 +5235,7 @@ struct vc0 {
 extern unsigned char BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_896_vftable[];
 int BSTArrayBase_AddUninitialized(__int64, __int64, int, int);
 
-unsigned int BSTArray_Add_nullptr_t_NiPointer_NiAVObject(__int64 a0, __int64 a1, __int64 a2)
+unsigned int BSTArray_Add_PartInfo_896(__int64 a0, __int64 a1, __int64 a2)
 {
     struct { __int64 q[2]; } lframe;
     unsigned int v1006;
@@ -5315,10 +5320,10 @@ unsigned int BSTArray_Add_nullptr_t_NiPointer_NiAVObject(__int64 a0, __int64 a1,
     }
     return v1017;
 }
-}   // namespace ns_BSTArray_Add_nullptr_t_NiPointer_NiAVObject
+}   // namespace ns_BSTArray_Add_PartInfo_896
 
 // @f4 0x140be0110
-namespace ns_BSTArray_Add_BSTFunction_VATSMenuPrivate_VatsMenuObj {
+namespace ns_BSTArray_Add_BSGFxFunctionBase_VatsMenuObj {
 // An array of pointers grown on demand: the element count lives in its base.
 class PointerArray : public BSTArrayHeapAllocator
 {
@@ -5327,7 +5332,7 @@ public:
 };
 
 // Appends the pointer, growing the block when it is full, and returns its index.
-uint32_t BSTArray_Add_BSTFunction_VATSMenuPrivate_VatsMenuObj(PointerArray* array, void* value)
+uint32_t BSTArray_Add_BSGFxFunctionBase_VatsMenuObj(PointerArray* array, void* value)
 {
     const uint32_t available = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
@@ -5336,10 +5341,10 @@ uint32_t BSTArray_Add_BSTFunction_VATSMenuPrivate_VatsMenuObj(PointerArray* arra
         new (static_cast<void**>(array->data) + index) void*(value);
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSTFunction_VATSMenuPrivate_VatsMenuObj
+}   // namespace ns_BSTArray_Add_BSGFxFunctionBase_VatsMenuObj
 
 // @f4 0x140be0170
-namespace ns_BSTArray_Add_VATSMenuPrivate_VatsMenuObj_FXPartInfo {
+namespace ns_BSTArray_Add_FXPartInfo {
 namespace VATSMenuPrivate {
 namespace VatsMenuObj {
 class FXPartInfo;
@@ -5382,7 +5387,7 @@ uint32_t BSTArray<T, Allocator>::Add(U aP0) {
 }
 
 template uint32_t BSTArray<std::unique_ptr<VATSMenuPrivate::VatsMenuObj::FXPartInfo>, BSTSmallArrayHeapAllocator<128>>::Add<VATSMenuPrivate::VatsMenuObj::FXPartInfo*>(VATSMenuPrivate::VatsMenuObj::FXPartInfo* aP0);
-}   // namespace ns_BSTArray_Add_VATSMenuPrivate_VatsMenuObj_FXPartInfo
+}   // namespace ns_BSTArray_Add_FXPartInfo
 
 // @f4 0x140be0200
 namespace ns_BSTArray_Add_VATSMenuPrivate_VatsMenuObj {
@@ -5406,7 +5411,7 @@ uint32_t BSTArray_Add_VATSMenuPrivate_VatsMenuObj(PointerArray* array, void* val
 }   // namespace ns_BSTArray_Add_VATSMenuPrivate_VatsMenuObj
 
 // @f4 0x140be0260
-namespace ns_BSTArray_Add_BGSBodyPart_NiAVObject {
+namespace ns_BSTArray_Add_BGSBodyPart {
 // The block of a BSTArray that keeps up to N bytes of elements inside the object.  src: RTTI (class key)
 template <uint32_t N>
 class BSTSmallArrayHeapAllocator {
@@ -5465,10 +5470,10 @@ uint32_t BSTArray<VATSMenuPrivate::PartInfo, BSTSmallArrayHeapAllocator<896 >>::
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BGSBodyPart_NiAVObject
+}   // namespace ns_BSTArray_Add_BGSBodyPart
 
 // @f4 0x140be02f0
-namespace ns_BSTArray_Add_VATSMenu {
+namespace ns_BSTArray_Add_PotentialVATSTarget {
 struct Handle
 {
     volatile uint32_t value;
@@ -5493,7 +5498,7 @@ struct StackObj20
 extern unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 uint32_t BSTArrayBase_AddUninitialized(void*, void*, uint32_t, uint32_t);
 
-uint32_t BSTArray_Add_VATSMenu(BSTArrayHeapAllocator* array, const Handle& aP0, float aP1)
+uint32_t BSTArray_Add_PotentialVATSTarget(BSTArrayHeapAllocator* array, const Handle& aP0, float aP1)
 {
     StackObj20 functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
@@ -5517,10 +5522,10 @@ uint32_t BSTArray_Add_VATSMenu(BSTArrayHeapAllocator* array, const Handle& aP0, 
     }
     return result;
 }
-}   // namespace ns_BSTArray_Add_VATSMenu
+}   // namespace ns_BSTArray_Add_PotentialVATSTarget
 
 // @f4 0x140be0370
-namespace ns_BSTArray_Add_VATSMenu_2 {
+namespace ns_BSTArray_Add_NiPointer_TESObjectREFR_BSPointerHandleSmartPointer {
 extern uint8_t BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
 
 struct Object
@@ -5564,7 +5569,7 @@ struct Object2
 
 uint32_t BSTArrayBase_AddUninitialized(void* base, Functor* functor, uint32_t capacity, uint32_t itemSize);
 
-uint32_t BSTArray_Add_VATSMenu_2(Object2* array, RefObject** source)
+uint32_t BSTArray_Add_NiPointer_TESObjectREFR_BSPointerHandleSmartPointer(Object2* array, RefObject** source)
 {
     Functor functor(array);
     uint32_t index = BSTArrayBase_AddUninitialized(&array->size, &functor, array->capacity, 8);
@@ -5589,10 +5594,10 @@ uint32_t BSTArray_Add_VATSMenu_2(Object2* array, RefObject** source)
         remaining->refBase.decref();
     return index;
 }
-}   // namespace ns_BSTArray_Add_VATSMenu_2
+}   // namespace ns_BSTArray_Add_NiPointer_TESObjectREFR_BSPointerHandleSmartPointer
 
 // @f4 0x140be0440
-namespace ns_BSTArray_Add_ActionPoints_Action_float_NiPointer_TESObjectREFR {
+namespace ns_BSTArray_Add_ActionPoints {
 struct RefBase
 {
     void** vtable;
@@ -5646,7 +5651,7 @@ extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_168_vftable[4];
 typedef void (*ReleaseFn)(RefBase*);
 
 // src: PC_PDB_2019 0x140be0440
-uint32_t BSTArray_Add_ActionPoints_Action_float_NiPointer_TESObjectREFR(Object* array, uint32_t action, float value, RefObject** holder)
+uint32_t BSTArray_Add_ActionPoints(Object* array, uint32_t action, float value, RefObject** holder)
 {
     uint32_t flags = array->allocator.rawFlags;
     Functor functor;
@@ -5705,14 +5710,14 @@ uint32_t BSTArray_Add_ActionPoints_Action_float_NiPointer_TESObjectREFR(Object* 
 
     return index;
 }
-}   // namespace ns_BSTArray_Add_ActionPoints_Action_float_NiPointer_TESObjectREFR
+}   // namespace ns_BSTArray_Add_ActionPoints
 
 // @f4 0x140be0570
-namespace ns_BSGFxDisplayObject_AddChild_VATSMenu {
+namespace ns_BSGFxDisplayObject_AddChild_BSTSmallArray {
 extern "C" void MemoryManager_UpdateInitState(void* lock, void* flag);
 extern "C" void* MemoryManager_Allocate(void* manager, uint64_t size, bool aligned, uint32_t extra);
 extern "C" void* VATSMenuPrivate_VatsMenuObj_FXPartInfo_ctor(void* memory, void* first, void* third);
-extern "C" void BSTArray_Add_VATSMenuPrivate_VatsMenuObj_FXPartInfo(void* list, void* item);
+extern "C" void BSTArray_Add_FXPartInfo(void* list, void* item);
 
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer[];
@@ -5736,7 +5741,7 @@ void* AddItem(void* first, ItemList* list, void* third)
     void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x218, false, 0);
     if (memory != NULL)
         memory = VATSMenuPrivate_VatsMenuObj_FXPartInfo_ctor(memory, first, third);
-    BSTArray_Add_VATSMenuPrivate_VatsMenuObj_FXPartInfo(list, memory);
+    BSTArray_Add_FXPartInfo(list, memory);
 
     void** data;
     if ((list->flags & 0x80000000u) != 0)
@@ -5746,7 +5751,7 @@ void* AddItem(void* first, ItemList* list, void* third)
     uint32_t index = list->count - 1;
     return data[index];
 }
-}   // namespace ns_BSGFxDisplayObject_AddChild_VATSMenu
+}   // namespace ns_BSGFxDisplayObject_AddChild_BSTSmallArray
 
 // @f4 0x140be0610
 namespace ns_UsesBSGFXFunctionHandler_AddFunction_VATSMenuPrivate_VatsMenuObj {
@@ -5836,7 +5841,7 @@ void VatsFunctionArray::UsesBSGFXFunctionHandler_AddFunction_VATSMenuPrivate_Vat
 }   // namespace ns_UsesBSGFXFunctionHandler_AddFunction_VATSMenuPrivate_VatsMenuObj
 
 // @f4 0x140be0800
-namespace ns_ArrayPartitionRecursive_VATSMenu {
+namespace ns_ArrayPartitionRecursive_lambda_3cc52c5b {
 struct ItemOrder;
 struct SortedItemIndices
 {
@@ -5845,7 +5850,7 @@ struct SortedItemIndices
 };
 
 // Comparison used by the VATS target-order partition.  src: PDB 1.10.155
-int32_t lambda_3cc52c5b_operator_call(const ItemOrder* order, uint32_t item, uint32_t pivot);
+int32_t VATSMenu_lambda_3cc52c5b_operator_call(const ItemOrder* order, uint32_t item, uint32_t pivot);
 
 inline uint32_t* AtByteOffset(uint32_t* indices, size_t offset)
 {
@@ -5858,7 +5863,7 @@ inline uint32_t* AtOffsetBytes(uint32_t* indices, size_t offset)
 }
 
 // ArrayPartitionRecursive<unsigned int, lambda, BSScrapArrayAllocator>.  src: PDB 1.10.155
-uint32_t ArrayPartitionRecursive_VATSMenu(SortedItemIndices* items, const ItemOrder* order, uint32_t lower, uint32_t upper)
+uint32_t ArrayPartitionRecursive_lambda_3cc52c5b(SortedItemIndices* items, const ItemOrder* order, uint32_t lower, uint32_t upper)
 {
     uint32_t left = lower;
     const size_t pivotOffset = static_cast<size_t>(left) * sizeof(uint32_t);
@@ -5871,12 +5876,12 @@ uint32_t ArrayPartitionRecursive_VATSMenu(SortedItemIndices* items, const ItemOr
         {
             const uint32_t* currentIndices = items->indices;
             const uint32_t pivotValue = *AtByteOffset(initialIndices, pivotOffset);
-            if (lambda_3cc52c5b_operator_call(order, currentIndices[right], pivotValue) <= 0)
+            if (VATSMenu_lambda_3cc52c5b_operator_call(order, currentIndices[right], pivotValue) <= 0)
                 break;
             --right;
         }
 
-        while (left < right && lambda_3cc52c5b_operator_call(order, *AtOffsetBytes(items->indices, static_cast<size_t>(left) * sizeof(uint32_t)), *AtByteOffset(initialIndices, pivotOffset)) <= 0)
+        while (left < right && VATSMenu_lambda_3cc52c5b_operator_call(order, *AtOffsetBytes(items->indices, static_cast<size_t>(left) * sizeof(uint32_t)), *AtByteOffset(initialIndices, pivotOffset)) <= 0)
             ++left;
 
         if (left >= right)
@@ -5898,10 +5903,10 @@ uint32_t ArrayPartitionRecursive_VATSMenu(SortedItemIndices* items, const ItemOr
     *lastEntry = pivotValue;
     return right;
 }
-}   // namespace ns_ArrayPartitionRecursive_VATSMenu
+}   // namespace ns_ArrayPartitionRecursive_lambda_3cc52c5b
 
 // @f4 0x140be08f0
-namespace ns_ArrayPartitionRecursive_VATSMenu_2 {
+namespace ns_ArrayPartitionRecursive_VATSMenuPrivate {
 struct SortItem;
 
 typedef int (*ItemCompare)(SortItem* const* a, SortItem* const* b);
@@ -5918,7 +5923,7 @@ static inline void SwapItems(SortItem** a, SortItem** b)
     *a = temp;
 }
 
-uint32_t ArrayPartitionRecursive_VATSMenu_2(SortArray* self, ItemCompare compare, uint32_t low, uint32_t high)
+uint32_t ArrayPartitionRecursive_VATSMenuPrivate(SortArray* self, ItemCompare compare, uint32_t low, uint32_t high)
 {
     SortItem** pivot = self->data + low;
     uint32_t i = low;
@@ -5945,48 +5950,48 @@ uint32_t ArrayPartitionRecursive_VATSMenu_2(SortArray* self, ItemCompare compare
     SwapItems(self->data + j, self->data + low);
     return j;
 }
-}   // namespace ns_ArrayPartitionRecursive_VATSMenu_2
+}   // namespace ns_ArrayPartitionRecursive_VATSMenuPrivate
 
 // @f4 0x140be09c0
-namespace ns_ArrayQuickSortRecursive_VATSMenu {
+namespace ns_ArrayQuickSortRecursive_lambda_3cc52c5b {
 struct Sorter {
     uint32_t field_00[6];
     uint32_t count;
 };
 
-uint32_t ArrayPartitionRecursive_VATSMenu(Sorter* sorter, void* data, uint32_t low, uint32_t high);
+uint32_t ArrayPartitionRecursive_lambda_3cc52c5b(Sorter* sorter, void* data, uint32_t low, uint32_t high);
 
 // Recursive quicksort over the range [low, high): partitions, recurses on the left, loops on the right.
-void ArrayQuickSortRecursive_VATSMenu(Sorter* sorter, void* data, uint32_t low, uint32_t high)
+void ArrayQuickSortRecursive_lambda_3cc52c5b(Sorter* sorter, void* data, uint32_t low, uint32_t high)
 {
     if (low < high) {
         do {
-            uint32_t pivot = ArrayPartitionRecursive_VATSMenu(sorter, data, low, high);
+            uint32_t pivot = ArrayPartitionRecursive_lambda_3cc52c5b(sorter, data, low, high);
             if (pivot != 0)
-                ArrayQuickSortRecursive_VATSMenu(sorter, data, low, pivot - 1);
+                ArrayQuickSortRecursive_lambda_3cc52c5b(sorter, data, low, pivot - 1);
             if (pivot >= sorter->count - 1)
                 break;
             low = pivot + 1;
         } while (low < high);
     }
 }
-}   // namespace ns_ArrayQuickSortRecursive_VATSMenu
+}   // namespace ns_ArrayQuickSortRecursive_lambda_3cc52c5b
 
 // @f4 0x140be0a50
-namespace ns_ArrayQuickSortRecursive_VATSMenu_2 {
+namespace ns_ArrayQuickSortRecursive_VATSMenuPrivate {
 struct SortedRange {
     char pad[0x10];
     unsigned int count;
 };
 
-unsigned int ArrayPartitionRecursive_VATSMenu_2(SortedRange* range, void* items, unsigned int low, unsigned int high);
+unsigned int ArrayPartitionRecursive_VATSMenuPrivate(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
-void ArrayQuickSortRecursive_VATSMenu_2(SortedRange* range, void* items, unsigned int low, unsigned int high)
+void ArrayQuickSortRecursive_VATSMenuPrivate(SortedRange* range, void* items, unsigned int low, unsigned int high)
 {
     while (low < high) {
-        unsigned int split = ArrayPartitionRecursive_VATSMenu_2(range, items, low, high);
+        unsigned int split = ArrayPartitionRecursive_VATSMenuPrivate(range, items, low, high);
         if (split != 0) {
-            ArrayQuickSortRecursive_VATSMenu_2(range, items, low, split - 1);
+            ArrayQuickSortRecursive_VATSMenuPrivate(range, items, low, split - 1);
         }
         if (split >= range->count - 1) {
             break;
@@ -5994,10 +5999,10 @@ void ArrayQuickSortRecursive_VATSMenu_2(SortedRange* range, void* items, unsigne
         low = split + 1;
     }
 }
-}   // namespace ns_ArrayQuickSortRecursive_VATSMenu_2
+}   // namespace ns_ArrayQuickSortRecursive_VATSMenuPrivate
 
 // @f4 0x140be0e10
-namespace ns_BSTArray_ConstructItems_u_int_u_int_VATSMenuPrivate_ActionInfo {
+namespace ns_BSTArray_ConstructItems_ActionInfo_168 {
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -6067,10 +6072,10 @@ void BSTArray<ActionInfo, BSTSmallArrayHeapAllocator<168> >::ConstructItems<cons
     for (unsigned i = 0; i < aiCount; ++i, ++next)
         new (next) ActionInfo(aP0);
 }
-}   // namespace ns_BSTArray_ConstructItems_u_int_u_int_VATSMenuPrivate_ActionInfo
+}   // namespace ns_BSTArray_ConstructItems_ActionInfo_168
 
 // @f4 0x140be0ec0
-namespace ns_BSTArray_ConstructItems_u_int_u_int_BSTSmallArray_VATSMenuPrivate_ActionInfo_3 {
+namespace ns_BSTArray_ConstructItems_3_2944 {
 class VATSMenuPrivate {
 public:
     struct ActionInfo {
@@ -6100,10 +6105,10 @@ public:
 };
 
 typedef BSTSmallArray<VATSMenuPrivate::ActionInfo, 3> ActionList;
-extern void BSTArray_VATSMenuPrivate_ActionInfo_BSTSmallArrayHeapAllocator_168_ctor_VATSMenu(ActionList*, const ActionList&) throw();
+extern void BSTArray_VATSMenuPrivate_ActionInfo_BSTSmallArrayHeapAllocator_168_ctor(ActionList*, const ActionList&) throw();
 template<> inline ActionList::BSTSmallArray(const ActionList& other) throw()
 {
-    BSTArray_VATSMenuPrivate_ActionInfo_BSTSmallArrayHeapAllocator_168_ctor_VATSMenu(this, other);
+    BSTArray_VATSMenuPrivate_ActionInfo_BSTSmallArrayHeapAllocator_168_ctor(this, other);
 }
 
 template<> template<>
@@ -6116,10 +6121,10 @@ void BSTArray<ActionList, BSTSmallArrayHeapAllocator<2944> >::ConstructItems<con
     for (unsigned i = 0; i < aiCount; ++i, ++next)
         new (next) ActionList(aP0);
 }
-}   // namespace ns_BSTArray_ConstructItems_u_int_u_int_BSTSmallArray_VATSMenuPrivate_ActionInfo_3
+}   // namespace ns_BSTArray_ConstructItems_3_2944
 
 // @f4 0x140be0fd0
-namespace ns_BSTArray_ConstructItems_u_int_u_int_BGSBodyPart_NiAVObject {
+namespace ns_BSTArray_ConstructItems_PartInfo {
 class NiAVObject {
 public:
     virtual ~NiAVObject();
@@ -6232,10 +6237,10 @@ void BSTArray<PartInfo, BSTSmallArrayHeapAllocator<896>>::ConstructItems<const B
     for (unsigned i = 0; i < aiCount; ++i, ++next)
         new (next) PartInfo(aP0, aP1);
 }
-}   // namespace ns_BSTArray_ConstructItems_u_int_u_int_BGSBodyPart_NiAVObject
+}   // namespace ns_BSTArray_ConstructItems_PartInfo
 
 // @f4 0x140be10d0
-namespace ns_BSTArray_ConstructItems_VATSMenu {
+namespace ns_BSTArray_ConstructItems_PotentialVATSTarget {
 class TESObjectREFR;
 template<unsigned IndexBits, unsigned AgeBits>
 class BSUntypedPointerHandle {
@@ -6285,20 +6290,20 @@ void BSTArray<VATSMenuPrivate::PotentialVATSTarget, BSTArrayHeapAllocator>::Cons
     for (unsigned i = 0; i < aiCount; ++i, ++next)
         new (next) Target(aP0, aP1);
 }
-}   // namespace ns_BSTArray_ConstructItems_VATSMenu
+}   // namespace ns_BSTArray_ConstructItems_PotentialVATSTarget
 
 // @f4 0x140be1300
-namespace ns_Find_VATSMenu {
+namespace ns_Find_TESObjectREFR_NiPointer {
 struct ArrayItem;
 
 // BSTArray<ArrayItem*, BSScrapArrayAllocator>
 struct ScrapItemArray : BSScrapArrayAllocator, BSTArrayBase
 {
-    int32_t Find_VATSMenu(ArrayItem* const& item, uint32_t start) const;
+    int32_t Find_TESObjectREFR_NiPointer(ArrayItem* const& item, uint32_t start) const;
 };
 
 // Index of the first slot at or after start holding item, or -1.
-int32_t ScrapItemArray::Find_VATSMenu(ArrayItem* const& item, uint32_t start) const
+int32_t ScrapItemArray::Find_TESObjectREFR_NiPointer(ArrayItem* const& item, uint32_t start) const
 {
     int32_t index = -1;
     for (uint32_t i = start; i < size && index == -1; ++i)
@@ -6308,7 +6313,7 @@ int32_t ScrapItemArray::Find_VATSMenu(ArrayItem* const& item, uint32_t start) co
     }
     return index;
 }
-}   // namespace ns_Find_VATSMenu
+}   // namespace ns_Find_TESObjectREFR_NiPointer
 
 // @f4 0x140be1350
 namespace ns_Find_TESObjectREFR_BSScrapArrayAllocator_NiPointer_TESObjectREFR {
@@ -6339,7 +6344,7 @@ int Find_TESObjectREFR_BSScrapArrayAllocator_NiPointer_TESObjectREFR(PointerArra
 }   // namespace ns_Find_TESObjectREFR_BSScrapArrayAllocator_NiPointer_TESObjectREFR
 
 // @f4 0x140be13a0
-namespace ns_Find_VATSMenu_2 {
+namespace ns_Find_BSTTuple_BGSBodyPart {
 struct Entry
 {
     uint64_t first;
@@ -6360,7 +6365,7 @@ struct SearchValue
     uint64_t second;
 };
 
-int Find_VATSMenu_2(Container* object, SearchValue* target, uint32_t startIndex)
+int Find_TESObjectREFR_BGSBodyPart(Container* object, SearchValue* target, uint32_t startIndex)
 {
     uint32_t count = object->count;
     int result = -1;
@@ -6375,10 +6380,10 @@ int Find_VATSMenu_2(Container* object, SearchValue* target, uint32_t startIndex)
     }
     return result;
 }
-}   // namespace ns_Find_VATSMenu_2
+}   // namespace ns_Find_BSTTuple_BGSBodyPart
 
 // @f4 0x140be1400
-namespace ns_Find_VATSMenu_3 {
+namespace ns_Find_TargetHeading {
 // The value table.  src: reasoned name
 struct Entry
 {
@@ -6395,7 +6400,7 @@ struct Self
 
 // Finds the first entry equal to the value, or -1.
 // src: reasoned name
-int Find_VATSMenu_3(Self* self, int* a2, unsigned int start)
+int Find_TargetHeading(Self* self, int* a2, unsigned int start)
 {
     int index = -1;
     unsigned int count = self->m_iCount;
@@ -6408,16 +6413,16 @@ int Find_VATSMenu_3(Self* self, int* a2, unsigned int start)
 
     return index;
 }
-}   // namespace ns_Find_VATSMenu_3
+}   // namespace ns_Find_TargetHeading
 
 // @f4 0x140be1450
-namespace ns_Find_VATSMenu_4 {
+namespace ns_Find_VATSMenu {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-int32_t Find_VATSMenu_4(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_VATSMenu(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -6426,10 +6431,10 @@ int32_t Find_VATSMenu_4(BSTPointerArray* array, void* const* key, uint32_t start
     }
     return index;
 }
-}   // namespace ns_Find_VATSMenu_4
+}   // namespace ns_Find_VATSMenu
 
 // @f4 0x140be14a0
-namespace ns_Find_VATSMenu_5 {
+namespace ns_Find_lambda_72e0ffac {
 struct ObjectEntry {
     void* object;
     uint8_t unk08[0x30];
@@ -6440,7 +6445,7 @@ struct ObjectSmallArray {
         return (flags & 0x80000000) ? reinterpret_cast<ObjectEntry*>(&storage) : heap;
     }
 
-    int32_t Find_VATSMenu_5(void* const& object, uint32_t start);
+    int32_t Find_lambda_72e0ffac(void* const& object, uint32_t start);
 
     uint32_t flags;
     uint32_t unk04;
@@ -6452,7 +6457,7 @@ struct ObjectSmallArray {
 };
 
 // Index of object at or after start, or -1.
-int32_t ObjectSmallArray::Find_VATSMenu_5(void* const& object, uint32_t start) {
+int32_t ObjectSmallArray::Find_lambda_72e0ffac(void* const& object, uint32_t start) {
     int32_t result = -1;
     for (uint32_t i = start; i < size; ++i) {
         if (result != -1) {
@@ -6464,10 +6469,10 @@ int32_t ObjectSmallArray::Find_VATSMenu_5(void* const& object, uint32_t start) {
     }
     return result;
 }
-}   // namespace ns_Find_VATSMenu_5
+}   // namespace ns_Find_lambda_72e0ffac
 
 // @f4 0x140be1500
-namespace ns_Find_VATSMenu_6 {
+namespace ns_Find_BGSLocalizedString {
 // src: PC_PDB_2019 0x140be1500
 class BGSLocalizedString
 {
@@ -6483,7 +6488,7 @@ struct PartEntry
     BGSLocalizedString Name;    // 0x40
 };
 
-struct PartInfo140be1500
+struct LocalPartInfo
 {
     PartEntry* Item;   // 0x00
     uint8_t unk08[0x30];
@@ -6497,26 +6502,26 @@ struct PartArray
     uint32_t unk04;
     union
     {
-        PartInfo140be1500 Elements[16];     // 0x0008
-        PartInfo140be1500* Heap;
+        LocalPartInfo Elements[16];     // 0x0008
+        LocalPartInfo* Heap;
     };
     uint32_t size;              // 0x0388
 };
 
-int Find_VATSMenu_6(const PartArray& arArray, const BGSLocalizedString& arValue, unsigned int aiStartIndex)
+int Find_BGSLocalizedString(const PartArray& arArray, const BGSLocalizedString& arValue, unsigned int aiStartIndex)
 {
     const unsigned int count = arArray.size;
     int index = -1;
     for (unsigned int i = aiStartIndex; i < count && index == -1; ++i)
     {
-        const PartInfo140be1500* items = (arArray.HeapFlag & 0x80000000) ? arArray.Elements : arArray.Heap;
+        const LocalPartInfo* items = (arArray.HeapFlag & 0x80000000) ? arArray.Elements : arArray.Heap;
         const PartEntry* entry = items[i].Item;
         if (entry && entry->Name.GetEquals(arValue))
             index = (int)i;
     }
     return index;
 }
-}   // namespace ns_Find_VATSMenu_6
+}   // namespace ns_Find_BGSLocalizedString
 
 // @f4 0x140be1590
 namespace ns_BSTArray_ForEach_lambda_08706dcb {
@@ -6593,9 +6598,9 @@ struct CollectFunctor {
     void* addPotentialTarget;       // +0x08
 };
 
-extern bool VATSMenuPrivate_IsValidVATSTarget_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_bool(const BSPointerHandle* pHandle, bool abOnlyAccumulated);
+extern bool VATSMenuPrivate_IsValidVATSTarget_Actor(const BSPointerHandle* pHandle, bool abOnlyAccumulated);
 extern void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(const BSPointerHandle* pHandle, Actor** papTarget);
-extern void lambda_4aff7326_operator_call(void* pFunctor, Actor* pTarget);
+extern void VATSMenu_lambda_4aff7326_operator_call(void* pFunctor, Actor* pTarget);
 
 // BSTArray<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,BSTArrayHeapAllocator>::ForEach<<lambda_08706dcb680634e3d50a209e08f79bda> >
 // src: PC_PDB_2019 0x140be1590
@@ -6603,12 +6608,12 @@ BSContainer::ForEachResult BSTArray_ForEach_lambda_08706dcb(ActorHandleArray* pA
 {
     for (BSPointerHandle* pCur = pArray->begin(), *pEnd = pArray->end(); pCur != pEnd; ++pCur) {
         BSPointerHandle handle = *pCur;
-        if (VATSMenuPrivate_IsValidVATSTarget_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_bool(&handle, *functor->abOnlyAccumulated)) {
+        if (VATSMenuPrivate_IsValidVATSTarget_Actor(&handle, *functor->abOnlyAccumulated)) {
             Actor* pHandleOwner = nullptr;
             BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&handle, &pHandleOwner);
             Actor* pTarget = pHandleOwner;
             if (pTarget != nullptr) {
-                lambda_4aff7326_operator_call(functor->addPotentialTarget, pTarget);
+                VATSMenu_lambda_4aff7326_operator_call(functor->addPotentialTarget, pTarget);
                 pTarget->handleRefObject.DecRefCount();
             }
         }
@@ -6707,8 +6712,8 @@ struct Request
 
 bool Projectile_Manager_IsProjectileCellAttached(Obj** slot);
 void* TESObjectREFR_GetHandle(Obj* obj, void* out);
-bool VATSMenuPrivate_IsValidVATSTarget_VATSMenu(void* a, uint32_t b);
-void lambda_4aff7326_operator_call(void* a, Obj* b);
+bool VATSMenuPrivate_IsValidVATSTarget_TESObjectREFR(void* a, uint32_t b);
+void VATSMenu_lambda_4aff7326_operator_call(void* a, Obj* b);
 
 int BSTArray_ForEach_lambda_2022b34b(ObjArray* arr, Request** ctxp)
 {
@@ -6726,9 +6731,9 @@ int BSTArray_ForEach_lambda_2022b34b(ObjArray* arr, Request** ctxp)
         Tag* tag = req->tag;
         void* tmp;
         void* r = TESObjectREFR_GetHandle(*it, &tmp);
-        if (!VATSMenuPrivate_IsValidVATSTarget_VATSMenu(r, tag->value))
+        if (!VATSMenuPrivate_IsValidVATSTarget_TESObjectREFR(r, tag->value))
             continue;
-        lambda_4aff7326_operator_call(req->target, *it);
+        VATSMenu_lambda_4aff7326_operator_call(req->target, *it);
     }
     return 1;
 }
@@ -6800,14 +6805,14 @@ namespace VATSMenuPrivate
 }
 
 struct VATSActionInfoFunctor;
-BSContainer::ForEachResult lambda_3b9b62ad_operator_call(const VATSActionInfoFunctor* pFunctor, const VATSMenuPrivate::ActionInfo& arInfo);
+BSContainer::ForEachResult VATSMenu_lambda_3b9b62ad_operator_call(const VATSActionInfoFunctor* pFunctor, const VATSMenuPrivate::ActionInfo& arInfo);
 
-// The lambda VATSMenu.cpp passes to ForEach; its body is lambda_3b9b62ad_operator_call.
+// The lambda VATSMenu.cpp passes to ForEach; its body is VATSMenu_lambda_3b9b62ad_operator_call.
 struct VATSActionInfoFunctor
 {
     BSContainer::ForEachResult operator()(const VATSMenuPrivate::ActionInfo& arInfo) const
     {
-        return lambda_3b9b62ad_operator_call(this, arInfo);
+        return VATSMenu_lambda_3b9b62ad_operator_call(this, arInfo);
     }
 
     void* pCapture;
@@ -7060,7 +7065,7 @@ struct Element
 class ElementVisitor
 {
 public:
-    uint32_t lambda_60c89b6a_operator_call(Element* element);
+    uint32_t VATSMenu_lambda_60c89b6a_operator_call(Element* element);
 };
 
 class ElementArray
@@ -7080,7 +7085,7 @@ uint32_t ElementArray::BSTArray_ForEach_lambda_60c89b6a(ElementVisitor* visitor)
     Element* end = count == 0 ? 0 : data + count;
     for (Element* element = begin; element != end; ++element)
     {
-        result = visitor->lambda_60c89b6a_operator_call(element);
+        result = visitor->VATSMenu_lambda_60c89b6a_operator_call(element);
         if (result != 1)
             break;
     }
@@ -7500,7 +7505,7 @@ struct InventoryEntry {
 };
 
 struct InventoryVisitor {
-    int lambda_cd0547c1_operator_call(InventoryEntry* entry);
+    int VATSMenu_lambda_cd0547c1_operator_call(InventoryEntry* entry);
 };
 
 struct InventoryEntries {
@@ -7525,7 +7530,7 @@ int InventoryEntries::BSTArray_ForEach_lambda_cd0547c1(InventoryVisitor& visitor
     InventoryEntry* entry = GetIterator(0);
     InventoryEntry* end = GetIterator(count);
     while (entry != end) {
-        result = visitor.lambda_cd0547c1_operator_call(entry);
+        result = visitor.VATSMenu_lambda_cd0547c1_operator_call(entry);
         if (result != 1)
             break;
         ++entry;
@@ -7544,14 +7549,14 @@ struct ElementList {
     void** end() const { return base.size == 0 ? 0 : static_cast<void**>(allocator.data) + base.size; }
 };
 
-int lambda_d574a3c9_operator_call(void* context, void** element);
+int VATSMenu_lambda_d574a3c9_operator_call(void* context, void** element);
 
 // Applies a check to every element of a list; stops at the first result that is not 1.
 int BSTArray_ForEach_lambda_d574a3c9(ElementList* list, void* context)
 {
     int result = 1;
     for (void*& element : *list) {
-        result = lambda_d574a3c9_operator_call(context, &element);
+        result = VATSMenu_lambda_d574a3c9_operator_call(context, &element);
         if (result != 1)
             break;
     }
@@ -7560,7 +7565,7 @@ int BSTArray_ForEach_lambda_d574a3c9(ElementList* list, void* context)
 }   // namespace ns_BSTArray_ForEach_lambda_d574a3c9
 
 // @f4 0x140be1d50
-namespace ns_BSTArray_ForEach_lambda_d8db24ab {
+namespace ns_BSTArray_ForEach_PartInfo {
 // src: RTTI
 struct Inner
 {
@@ -7610,7 +7615,7 @@ static Elem* End(Container* self)
     return base + self->m_count;
 }
 
-int BSTArray_ForEach_lambda_d8db24ab(Container* self)
+int BSTArray_ForEach_PartInfo(Container* self)
 {
     Elem* elem = Begin(self);
     Elem* stop = End(self);
@@ -7626,7 +7631,7 @@ int BSTArray_ForEach_lambda_d8db24ab(Container* self)
     }
     return 1;
 }
-}   // namespace ns_BSTArray_ForEach_lambda_d8db24ab
+}   // namespace ns_BSTArray_ForEach_PartInfo
 
 // @f4 0x140be1e00
 namespace ns_VATS_ForEachCommand_lambda_d574a3c9 {
@@ -7635,10 +7640,10 @@ void BSSpinLock_Lock(BSSpinLock* lock, uint32_t arg);
 void BSTArray_ForEach_lambda_d574a3c9(void* sub, void* arg);
 }
 
-struct _140be1e00_AutoLock {
+struct AutoLock {
     BSSpinLock* lock;
-    _140be1e00_AutoLock(BSSpinLock* l) : lock(l) { BSSpinLock_Lock(l, 0); }
-    ~_140be1e00_AutoLock() {
+    AutoLock(BSSpinLock* l) : lock(l) { BSSpinLock_Lock(l, 0); }
+    ~AutoLock() {
         if (lock) {
             uint32_t old = lock->lockCount;
             uint32_t next = old - 1;
@@ -7653,7 +7658,7 @@ struct _140be1e00_AutoLock {
     }
 };
 
-struct _LockedUpdater_140be1e00 {
+struct LockedUpdater {
     uint8_t pad00[0x28];
     uint8_t sub[0xa8];
     BSSpinLock lock;
@@ -7663,8 +7668,8 @@ struct _LockedUpdater_140be1e00 {
 
 // Acquires member spin-lock and updates subobject via BSTArray_ForEach_lambda_d574a3c9.
 // src: reasoned name
-void _LockedUpdater_140be1e00::UpdateMember(void* arg) {
-    _140be1e00_AutoLock guard(&lock);
+void LockedUpdater::UpdateMember(void* arg) {
+    AutoLock guard(&lock);
     BSTArray_ForEach_lambda_d574a3c9(sub, arg);
 }
 }   // namespace ns_VATS_ForEachCommand_lambda_d574a3c9
@@ -7772,8 +7777,8 @@ struct PartInfo {
     unsigned char rest[0x38 - 0x18];
 };
 typedef BSTArray<PartInfo, BSTSmallArrayHeapAllocator<896> > PartInfoArray;
-extern unsigned BSTArray_Add_BGSBodyPart_NiAVObject(PartInfoArray* self, const BGSBodyPart* aP0, NiAVObject* aP1) throw();
-extern unsigned Find_VATSMenu_6(PartInfoArray* self, const void* aKey, unsigned aStart, unsigned char* apOut) throw();
+extern unsigned BSTArray_Add_BGSBodyPart(PartInfoArray* self, const BGSBodyPart* aP0, NiAVObject* aP1) throw();
+extern unsigned Find_BGSLocalizedString(PartInfoArray* self, const void* aKey, unsigned aStart, unsigned char* apOut) throw();
 
 class BSUtilities {
 public:
@@ -7872,7 +7877,7 @@ struct lambda_eef387d645cbda73c6cac67e00eaf5b4 {
             uiIndex = menu->partInfos.empty() ? 0xffffffffu : 0;
         } else {
             unsigned char uiOut;
-            uiIndex = Find_VATSMenu_6(&menu->partInfos, arPart.key, 0, &uiOut);
+            uiIndex = Find_BGSLocalizedString(&menu->partInfos, arPart.key, 0, &uiOut);
         }
         if (uiIndex < 0xffffffffu && menu->partInfos[uiIndex].spVatsEffectTarget) {
             menu->partInfos[uiIndex].spVatsEffectTarget->HighlightPart(arPart.uiPart);
@@ -7881,7 +7886,7 @@ struct lambda_eef387d645cbda73c6cac67e00eaf5b4 {
         NiAVObject* pObj = BSUtilities::GetObjectByName(*pspRoot, arPart.name, true, true);
         if (!pObj)
             return;
-        unsigned uiNew = BSTArray_Add_BGSBodyPart_NiAVObject(&menu->partInfos, &arPart, pObj);
+        unsigned uiNew = BSTArray_Add_BGSBodyPart(&menu->partInfos, &arPart, pObj);
         BSTSmartPointer<VatsEffectTarget> spTarget(new VatsEffectTarget(0));
         spTarget->HighlightPart(((BGSBodyPart*)menu->partInfos[uiNew].pPart)->uiPart);
         spTarget->AddTargetObject(*pspRoot);
@@ -7995,7 +8000,7 @@ struct Object
     uint32_t count;
 };
 
-bool VATSMenuPrivate_IsValidVATSTarget_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_bool(const uint32_t* item, bool flag);
+bool VATSMenuPrivate_IsValidVATSTarget_Actor(const uint32_t* item, bool flag);
 
 void ProcessLists_ForHighProcessArray_lambda_7290c9d2(Object* object, uint8_t** result)
 {
@@ -8003,14 +8008,14 @@ void ProcessLists_ForHighProcessArray_lambda_7290c9d2(Object* object, uint8_t** 
     for (uint32_t index = 0; index < object->count && keepGoing; ++index)
     {
         uint32_t item = object->items[index];
-        **result = VATSMenuPrivate_IsValidVATSTarget_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_bool(&item, true);
+        **result = VATSMenuPrivate_IsValidVATSTarget_Actor(&item, true);
         keepGoing = **result == 0;
     }
 }
 }   // namespace ns_ProcessLists_ForHighProcessArray_lambda_7290c9d2
 
 // @f4 0x140be24d0
-namespace ns_IsInArray_VATSMenu {
+namespace ns_IsInArray_BSTTuple_TESObjectREFR_BGSBodyPart_ArrayEqualFunctor {
 // Allocator block at the front of a scrap-backed BSTArray.
 struct VatsScrapAllocator {
     void* pScrapHeap;
@@ -8029,7 +8034,7 @@ struct VatsTargetArray : VatsScrapAllocator, BSTArrayBase {
 };
 
 // IsInArray<VatsTarget>  // src: PDB 1.10.155
-bool IsInArray_VATSMenu(VatsTargetArray* arArray, VatsTarget* arValue, void* arFunctor)
+bool IsInArray_BSTTuple_TESObjectREFR_BGSBodyPart_ArrayEqualFunctor(VatsTargetArray* arArray, VatsTarget* arValue, void* arFunctor)
 {
     uint32_t iSize = arArray->size;
     int foundIndex = -1;
@@ -8053,10 +8058,10 @@ scan:
 done:
     return foundIndex != -1;
 }
-}   // namespace ns_IsInArray_VATSMenu
+}   // namespace ns_IsInArray_BSTTuple_TESObjectREFR_BGSBodyPart_ArrayEqualFunctor
 
 // @f4 0x140be2530
-namespace ns_IsInArray_VATSMenu_2 {
+namespace ns_IsInArray_BSTTuple_TESObjectREFR_BGSBodyPart_BSScrapArrayAllocator {
 struct Entry
 {
     uint64_t first;
@@ -8071,7 +8076,7 @@ struct SearchArray
     uint32_t count;
 };
 
-bool IsInArray_VATSMenu_2(SearchArray* array, Entry* target)
+bool IsInArray_BSTTuple_TESObjectREFR_BGSBodyPart_BSScrapArrayAllocator(SearchArray* array, Entry* target)
 {
     uint32_t count = array->count;
     int found = -1;
@@ -8090,11 +8095,11 @@ bool IsInArray_VATSMenu_2(SearchArray* array, Entry* target)
     }
     return found != -1;
 }
-}   // namespace ns_IsInArray_VATSMenu_2
+}   // namespace ns_IsInArray_BSTTuple_TESObjectREFR_BGSBodyPart_BSScrapArrayAllocator
 
 // @f4 0x140be2590
-namespace ns_IsInArray_VATSMenu_3 {
-// Private type for IsInArray_VATSMenu_3 (shared headers do not define it yet — Q5 debt).
+namespace ns_IsInArray_NiPointer_TESObjectREFR_ArrayEqualFunctor {
+// Private type for IsInArray_NiPointer_TESObjectREFR_ArrayEqualFunctor (shared headers do not define it yet — Q5 debt).
 struct PointerArray {
     void** items;              // 0x000
     char pad0008[8];
@@ -8103,7 +8108,7 @@ struct PointerArray {
 
 // True when one of the array's entries equals the referenced candidate;
 // reports the first index in found.
-bool IsInArray_VATSMenu_3(PointerArray* self, void* const* candidate)
+bool IsInArray_NiPointer_TESObjectREFR_ArrayEqualFunctor(PointerArray* self, void* const* candidate)
 {
     int found = -1;
 
@@ -8118,10 +8123,10 @@ bool IsInArray_VATSMenu_3(PointerArray* self, void* const* candidate)
 
     return found != -1;
 }
-}   // namespace ns_IsInArray_VATSMenu_3
+}   // namespace ns_IsInArray_NiPointer_TESObjectREFR_ArrayEqualFunctor
 
 // @f4 0x140be25f0
-namespace ns_IsInArray_VATSMenu_4 {
+namespace ns_IsInArray_NiPointer_TESObjectREFR {
 // The same machine code as IsInArray<BSTEventSink<MovementMessageUpdateRequestImmediate>*,ArrayEqualFunctor<BSTEventSink<MovementMessageUpdateRequestImmediate>*,BSTEventSink<MovementMessageUpdateRequestImmediate>*>,BSTArrayHeapAllocator,BSTEventSink<MovementMessageUpdateRequestImmediate>*>(BSTArray<BSTEventSink<MovementMessageUpdateRequestImmediate>*,BSTArrayHeapAllocator>&,BSTEventSink<MovementMessageUpdateRequestImmediate>*&,ArrayEqualFunctor<BSTEventSink<MovementMessageUpdateRequestImmediate>*,BSTEventSink<MovementMessageUpdateRequestImmediate>*>&) (0x14001d910); the declarations below are named after that copy's types.
 
 struct BSTEventSinkMovementMessageUpdateRequestImmediate;  // BSTEventSink<MovementMessageUpdateRequestImmediate>
@@ -8137,7 +8142,7 @@ struct BSTEventSinkMovementMessageUpdateRequestImmediateEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_VATSMenu_4(BSTEventSinkMovementMessageUpdateRequestImmediatePtrArray& array, BSTEventSinkMovementMessageUpdateRequestImmediate*& key, BSTEventSinkMovementMessageUpdateRequestImmediateEqualFunctor& equal)
+bool IsInArray_NiPointer_TESObjectREFR(BSTEventSinkMovementMessageUpdateRequestImmediatePtrArray& array, BSTEventSinkMovementMessageUpdateRequestImmediate*& key, BSTEventSinkMovementMessageUpdateRequestImmediateEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -8147,7 +8152,7 @@ bool IsInArray_VATSMenu_4(BSTEventSinkMovementMessageUpdateRequestImmediatePtrAr
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_VATSMenu_4
+}   // namespace ns_IsInArray_NiPointer_TESObjectREFR
 
 // @f4 0x140be2650
 namespace ns_BSTGlobalEvent_Notify_ShowingVATSCritAnim {
@@ -8162,20 +8167,20 @@ struct Source {
 };
 
 // The lazily created manager, the source it is built from, and the creator.
-extern Manager* BSTSingletonSDMBase_pinstanceS_209;
-extern Source* BSTSingletonSDMBase_pinstanceS_8;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_108[];
+extern Manager* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingVATSCritAnim;
+extern Source* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ShowingVATSCritAnim[];
 Manager* BSTGlobalEvent_EventSource_ShowingVATSCritAnim_ctor(void* storage, void* source);
 void BSTEventSource_ShowingVATSCritAnim_Notify(void* items, void* item);
 
 // Add `item` to the manager, creating the manager on first use.
 void BSTGlobalEvent_Notify_ShowingVATSCritAnim(void* item)
 {
-    Manager* manager = BSTSingletonSDMBase_pinstanceS_209;
+    Manager* manager = BSTSingletonSDMBase_pinstanceS_EventSource_ShowingVATSCritAnim;
     if (manager == NULL)
     {
-        manager = BSTGlobalEvent_EventSource_ShowingVATSCritAnim_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_108, BSTSingletonSDMBase_pinstanceS_8->data);
-        BSTSingletonSDMBase_pinstanceS_209 = manager;
+        manager = BSTGlobalEvent_EventSource_ShowingVATSCritAnim_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ShowingVATSCritAnim, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->data);
+        BSTSingletonSDMBase_pinstanceS_EventSource_ShowingVATSCritAnim = manager;
     }
     BSTEventSource_ShowingVATSCritAnim_Notify(manager->items, item);
 }
@@ -8194,20 +8199,20 @@ struct Source {
 };
 
 // The lazily created manager, the source it is built from, and the creator.
-extern Manager* BSTSingletonSDMBase_pinstanceS_179;
-extern Source* BSTSingletonSDMBase_pinstanceS_8;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_78[];
+extern Manager* BSTSingletonSDMBase_pinstanceS_EventSource_VATSCommandTargetEvent;
+extern Source* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_VATSCommandTargetEvent[];
 Manager* BSTGlobalEvent_EventSource_VATSCommandTargetEvent_ctor(void* storage, void* source);
 void BSTEventSource_VATSCommandTargetEvent_Notify(void* items, void* item);
 
 // Add `item` to the manager, creating the manager on first use.
 void BSTGlobalEvent_Notify_VATSCommandTargetEvent(void* item)
 {
-    Manager* manager = BSTSingletonSDMBase_pinstanceS_179;
+    Manager* manager = BSTSingletonSDMBase_pinstanceS_EventSource_VATSCommandTargetEvent;
     if (manager == NULL)
     {
-        manager = BSTGlobalEvent_EventSource_VATSCommandTargetEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_78, BSTSingletonSDMBase_pinstanceS_8->data);
-        BSTSingletonSDMBase_pinstanceS_179 = manager;
+        manager = BSTGlobalEvent_EventSource_VATSCommandTargetEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_VATSCommandTargetEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->data);
+        BSTSingletonSDMBase_pinstanceS_EventSource_VATSCommandTargetEvent = manager;
     }
     BSTEventSource_VATSCommandTargetEvent_Notify(manager->items, item);
 }
@@ -8226,20 +8231,20 @@ struct Source {
 };
 
 // The lazily created manager, the source it is built from, and the creator.
-extern Manager* BSTSingletonSDMBase_pinstanceS_184;
-extern Source* BSTSingletonSDMBase_pinstanceS_8;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_83[];
+extern Manager* BSTSingletonSDMBase_pinstanceS_EventSource_VATSForcedEnemyHealthPercentEvent;
+extern Source* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_VATSForcedEnemyHealthPercentEvent[];
 Manager* BSTGlobalEvent_EventSource_VATSForcedEnemyHealthPercentEvent_ctor(void* storage, void* source);
 void BSTEventSource_VATSForcedEnemyHealthPercentEvent_Notify(void* items, void* item);
 
 // Add `item` to the manager, creating the manager on first use.
 void BSTGlobalEvent_Notify_VATSForcedEnemyHealthPercentEvent(void* item)
 {
-    Manager* manager = BSTSingletonSDMBase_pinstanceS_184;
+    Manager* manager = BSTSingletonSDMBase_pinstanceS_EventSource_VATSForcedEnemyHealthPercentEvent;
     if (manager == NULL)
     {
-        manager = BSTGlobalEvent_EventSource_VATSForcedEnemyHealthPercentEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_83, BSTSingletonSDMBase_pinstanceS_8->data);
-        BSTSingletonSDMBase_pinstanceS_184 = manager;
+        manager = BSTGlobalEvent_EventSource_VATSForcedEnemyHealthPercentEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_VATSForcedEnemyHealthPercentEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->data);
+        BSTSingletonSDMBase_pinstanceS_EventSource_VATSForcedEnemyHealthPercentEvent = manager;
     }
     BSTEventSource_VATSForcedEnemyHealthPercentEvent_Notify(manager->items, item);
 }
@@ -8253,8 +8258,8 @@ struct SortList
     uint32_t count;
 };
 
-uint32_t ArrayPartitionRecursive_VATSMenu(SortList* list, void* context, uint32_t low, uint32_t high);
-void ArrayQuickSortRecursive_VATSMenu(SortList* list, void* context, uint32_t low, uint32_t high);
+uint32_t ArrayPartitionRecursive_lambda_3cc52c5b(SortList* list, void* context, uint32_t low, uint32_t high);
+void ArrayQuickSortRecursive_lambda_3cc52c5b(SortList* list, void* context, uint32_t low, uint32_t high);
 
 // Sorts a counted list by partitioning once and then sorting each side.
 void QuickSort_unsigned_int_lambda_3cc52c5b_BSScrapArrayAllocator(SortList* list, void* context)
@@ -8265,18 +8270,18 @@ void QuickSort_unsigned_int_lambda_3cc52c5b_BSScrapArrayAllocator(SortList* list
         uint32_t last = count - 1;
         if (last != 0)
         {
-            uint32_t pivot = ArrayPartitionRecursive_VATSMenu(list, context, 0, last);
+            uint32_t pivot = ArrayPartitionRecursive_lambda_3cc52c5b(list, context, 0, last);
             if (pivot != 0)
-                ArrayQuickSortRecursive_VATSMenu(list, context, 0, pivot - 1);
+                ArrayQuickSortRecursive_lambda_3cc52c5b(list, context, 0, pivot - 1);
             if (pivot < list->count - 1)
-                ArrayQuickSortRecursive_VATSMenu(list, context, pivot + 1, last);
+                ArrayQuickSortRecursive_lambda_3cc52c5b(list, context, pivot + 1, last);
         }
     }
 }
 }   // namespace ns_QuickSort_unsigned_int_lambda_3cc52c5b_BSScrapArrayAllocator
 
 // @f4 0x140be27e0
-namespace ns_QuickSort_VATSMenu {
+namespace ns_QuickSort_VATSMenuPrivate {
 // Counted-range helper pair: find an entry in [0, count - 1], then visit the spans on either side.
 struct CountedList {
     void* field_00;
@@ -8284,28 +8289,28 @@ struct CountedList {
     uint32_t count;
 };
 
-uint32_t ArrayPartitionRecursive_VATSMenu_2(CountedList* list, void* key, uint32_t first, uint32_t last);
-void ArrayQuickSortRecursive_VATSMenu_2(CountedList* list, void* key, uint32_t first, uint32_t last);
+uint32_t ArrayPartitionRecursive_VATSMenuPrivate(CountedList* list, void* key, uint32_t first, uint32_t last);
+void ArrayQuickSortRecursive_VATSMenuPrivate(CountedList* list, void* key, uint32_t first, uint32_t last);
 
-void QuickSort_VATSMenu(CountedList* list, void* key) {
+void QuickSort_VATSMenuPrivate(CountedList* list, void* key) {
     uint32_t count = list->count;
     if (count > 1) {
         uint32_t last = count - 1;
         if (last != 0) {
-            uint32_t found = ArrayPartitionRecursive_VATSMenu_2(list, key, 0, last);
+            uint32_t found = ArrayPartitionRecursive_VATSMenuPrivate(list, key, 0, last);
             if (found != 0) {
-                ArrayQuickSortRecursive_VATSMenu_2(list, key, 0, found - 1);
+                ArrayQuickSortRecursive_VATSMenuPrivate(list, key, 0, found - 1);
             }
             if (found < list->count - 1) {
-                ArrayQuickSortRecursive_VATSMenu_2(list, key, found + 1, last);
+                ArrayQuickSortRecursive_VATSMenuPrivate(list, key, found + 1, last);
             }
         }
     }
 }
-}   // namespace ns_QuickSort_VATSMenu
+}   // namespace ns_QuickSort_VATSMenuPrivate
 
 // @f4 0x140be28b0
-namespace ns_BSGFxDisplayObjectScopedUpdate_SetAlpha_VATSMenu {
+namespace ns_BSGFxDisplayObjectScopedUpdate_SetAlpha_BSTSmallArray {
 struct UpdateTarget;
 
 // A small array of pointers: sixteen kept inline (flag bit 31), more on the heap.
@@ -8331,7 +8336,7 @@ struct TargetUpdater
 	unsigned long long m_state[58];
 
 	void BSGFxDisplayObjectScopedUpdate_ctor(UpdateTarget* a_target);
-	void BSGFxDisplayObjectScopedUpdate_SetAlpha_float(float a_delta);
+	void BSGFxDisplayObjectScopedUpdate_SetAlpha(float a_delta);
 	void BSGFxDisplayObjectScopedUpdate_dtor();
 };
 
@@ -8339,20 +8344,20 @@ struct TargetList
 {
 	SmallPointerArray m_targets;
 
-	void BSGFxDisplayObjectScopedUpdate_SetAlpha_VATSMenu(float a_delta);
+	void BSGFxDisplayObjectScopedUpdate_SetAlpha_BSTSmallArray(float a_delta);
 };
 
-void TargetList::BSGFxDisplayObjectScopedUpdate_SetAlpha_VATSMenu(float a_delta)
+void TargetList::BSGFxDisplayObjectScopedUpdate_SetAlpha_BSTSmallArray(float a_delta)
 {
 	for (UpdateTarget* target : m_targets)
 	{
 		TargetUpdater updater;
 		updater.BSGFxDisplayObjectScopedUpdate_ctor(target);
-		updater.BSGFxDisplayObjectScopedUpdate_SetAlpha_float(a_delta);
+		updater.BSGFxDisplayObjectScopedUpdate_SetAlpha(a_delta);
 		updater.BSGFxDisplayObjectScopedUpdate_dtor();
 	}
 }
-}   // namespace ns_BSGFxDisplayObjectScopedUpdate_SetAlpha_VATSMenu
+}   // namespace ns_BSGFxDisplayObjectScopedUpdate_SetAlpha_BSTSmallArray
 
 // @f4 0x140be2a90
 namespace ns_BSScrapArray_BSTTuple_float_bool_ctor {
@@ -8460,7 +8465,7 @@ char* BSTArray_BSTTuple_TESObjectREFR_BGSBodyPart_BSScrapArrayAllocator_ctor(cha
 }   // namespace ns_BSTArray_BSTTuple_TESObjectREFR_BGSBodyPart_BSScrapArrayAllocator_ctor
 
 // @f4 0x140be2c50
-namespace ns_BSTArray_VATSMenuPrivate_ActionInfo_BSTSmallArrayHeapAllocator_168_ctor_VATSMenu {
+namespace ns_BSTArray_VATSMenuPrivate_ActionInfo_BSTSmallArrayHeapAllocator_168_ctor {
 namespace ActionPoints {  // src: PDB 1.10.155
     enum Action {
         kActionNone = 0
@@ -8542,7 +8547,7 @@ extern "C" void BSTArrayBase_InitialReserve(BSTArrayBase* base, VATSMenuPrivate:
 extern "C" uint32_t BSTArrayBase_AddUninitialized(BSTArrayBase* base, VATSMenuPrivate::ActionInfoArrayFunctor* functor, uint32_t capacity, uint32_t itemSize);  // BSTArrayBase::AddUninitialized
 
 // The copy constructor of the VATS action list.  // src: reasoned
-VATSMenuPrivate::ActionInfoArray* BSTArray_VATSMenuPrivate_ActionInfo_BSTSmallArrayHeapAllocator_168_ctor_VATSMenu(VATSMenuPrivate::ActionInfoArray* self, const VATSMenuPrivate::ActionInfoArray* aCopy)
+VATSMenuPrivate::ActionInfoArray* BSTArray_VATSMenuPrivate_ActionInfo_BSTSmallArrayHeapAllocator_168_ctor(VATSMenuPrivate::ActionInfoArray* self, const VATSMenuPrivate::ActionInfoArray* aCopy)
 {
     self->core.uiAllocSize = 0;
     self->core.uiUsingInternalBuffer = 1;
@@ -8573,20 +8578,20 @@ VATSMenuPrivate::ActionInfoArray* BSTArray_VATSMenuPrivate_ActionInfo_BSTSmallAr
     }
     return self;
 }
-}   // namespace ns_BSTArray_VATSMenuPrivate_ActionInfo_BSTSmallArrayHeapAllocator_168_ctor_VATSMenu
+}   // namespace ns_BSTArray_VATSMenuPrivate_ActionInfo_BSTSmallArrayHeapAllocator_168_ctor
 
 // @f4 0x140be2e00
-namespace ns_BSTArray_VATSMenuPrivate_ActionInfo_BSTSmallArrayHeapAllocator_168_ctor_void {
+namespace ns_BSTArray_VATSMenuPrivate_ActionInfo_BSTSmallArrayHeapAllocator_168_ctor_2 {
 void BSTArrayBase_ctor(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* BSTArray_VATSMenuPrivate_ActionInfo_BSTSmallArrayHeapAllocator_168_ctor_void(char* arg0)
+char* BSTArray_VATSMenuPrivate_ActionInfo_BSTSmallArrayHeapAllocator_168_ctor_2(char* arg0)
 {
     *reinterpret_cast<uint32_t*>(arg0) = 0x80000000;
     BSTArrayBase_ctor((arg0 + 0xB0));
     return arg0;
 }
-}   // namespace ns_BSTArray_VATSMenuPrivate_ActionInfo_BSTSmallArrayHeapAllocator_168_ctor_void
+}   // namespace ns_BSTArray_VATSMenuPrivate_ActionInfo_BSTSmallArrayHeapAllocator_168_ctor_2
 
 // @f4 0x140be2e30
 namespace ns_BSTArray_VATSMenuPrivate_PotentialVATSTarget_BSTArrayHeapAllocator_ctor {
@@ -8617,13 +8622,13 @@ Obj* BSTArray_VATSMenuPrivate_TargetHeading_BSTArrayHeapAllocator_ctor(Obj* self
 }   // namespace ns_BSTArray_VATSMenuPrivate_TargetHeading_BSTArrayHeapAllocator_ctor
 
 // @f4 0x140be2e70
-namespace ns_BSTArray_ctor_VATSMenu {
+namespace ns_BSTArray_ctor_ActionInfo {
 void BSTArrayBase_ctor(char*);
 void BSTArrayBase_InitialReserve(char*, void*, uint32_t, uint32_t);
 extern char BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_2944_vftable[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* BSTArray_ctor_VATSMenu(char* arg0, uint32_t arg1)
+char* BSTArray_ctor_ActionInfo(char* arg0, uint32_t arg1)
 {
     struct Local20 {
         char* f0;
@@ -8637,16 +8642,16 @@ char* BSTArray_ctor_VATSMenu(char* arg0, uint32_t arg1)
     BSTArrayBase_InitialReserve((arg0 + 0xB88), &out1, arg1, 0xB8);
     return arg0;
 }
-}   // namespace ns_BSTArray_ctor_VATSMenu
+}   // namespace ns_BSTArray_ctor_ActionInfo
 
 // @f4 0x140be2ee0
-namespace ns_BSTArray_ctor_VATSMenu_2 {
+namespace ns_BSTArray_ctor_VatsMenuObj {
 void BSTArrayBase_ctor(char*);
 void BSTArrayBase_InitialReserve(char*, void*, uint32_t, uint32_t);
 extern char BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_128_vftable[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* BSTArray_ctor_VATSMenu_2(char* arg0, uint32_t arg1)
+char* BSTArray_ctor_VatsMenuObj(char* arg0, uint32_t arg1)
 {
     struct Local20 {
         char* f0;
@@ -8660,7 +8665,7 @@ char* BSTArray_ctor_VATSMenu_2(char* arg0, uint32_t arg1)
     BSTArrayBase_InitialReserve((arg0 + 0x88), &out1, arg1, 8);
     return arg0;
 }
-}   // namespace ns_BSTArray_ctor_VATSMenu_2
+}   // namespace ns_BSTArray_ctor_VatsMenuObj
 
 // @f4 0x140be2f50
 namespace ns_BSTArray_VATSMenuPrivate_PartInfo_BSTSmallArrayHeapAllocator_896_ctor {
@@ -8746,28 +8751,28 @@ void* BSTSmallArray_float_16_ctor(void* apArg1)
 }   // namespace ns_BSTSmallArray_float_16_ctor
 
 // @f4 0x140be32a0
-namespace ns_BSTSmallArray_VATSMenuPrivate_ActionInfo_3_ctor_BSTSmallArray_VATSMenuPrivate_ActionInfo_3 {
-void BSTArray_VATSMenuPrivate_ActionInfo_BSTSmallArrayHeapAllocator_168_ctor_VATSMenu(void* apThis);
+namespace ns_BSTSmallArray_VATSMenuPrivate_ActionInfo_3_ctor {
+void BSTArray_VATSMenuPrivate_ActionInfo_BSTSmallArrayHeapAllocator_168_ctor(void* apThis);
 
-void* BSTSmallArray_VATSMenuPrivate_ActionInfo_3_ctor_BSTSmallArray_VATSMenuPrivate_ActionInfo_3(void* apThis)
+void* BSTSmallArray_VATSMenuPrivate_ActionInfo_3_ctor(void* apThis)
 {
-	BSTArray_VATSMenuPrivate_ActionInfo_BSTSmallArrayHeapAllocator_168_ctor_VATSMenu(apThis);
+	BSTArray_VATSMenuPrivate_ActionInfo_BSTSmallArrayHeapAllocator_168_ctor(apThis);
 	return apThis;
 }
-}   // namespace ns_BSTSmallArray_VATSMenuPrivate_ActionInfo_3_ctor_BSTSmallArray_VATSMenuPrivate_ActionInfo_3
+}   // namespace ns_BSTSmallArray_VATSMenuPrivate_ActionInfo_3_ctor
 
 // @f4 0x140be32c0
-namespace ns_BSTSmallArray_VATSMenuPrivate_ActionInfo_3_ctor_void {
+namespace ns_BSTSmallArray_VATSMenuPrivate_ActionInfo_3_ctor_2 {
 void BSTArrayBase_ctor(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* BSTSmallArray_VATSMenuPrivate_ActionInfo_3_ctor_void(char* arg0)
+char* BSTSmallArray_VATSMenuPrivate_ActionInfo_3_ctor_2(char* arg0)
 {
     *reinterpret_cast<uint32_t*>(arg0) = 0x80000000;
     BSTArrayBase_ctor((arg0 + 0xB0));
     return arg0;
 }
-}   // namespace ns_BSTSmallArray_VATSMenuPrivate_ActionInfo_3_ctor_void
+}   // namespace ns_BSTSmallArray_VATSMenuPrivate_ActionInfo_3_ctor_2
 
 // @f4 0x140be32f0
 namespace ns_BSTSmallArray_BSTSmallArray_VATSMenuPrivate_ActionInfo_3_16_ctor {
@@ -8793,13 +8798,13 @@ char* BSTSmallArray_BSTSmallArray_VATSMenuPrivate_ActionInfo_3_16_ctor(char* arg
 }   // namespace ns_BSTSmallArray_BSTSmallArray_VATSMenuPrivate_ActionInfo_3_16_ctor
 
 // @f4 0x140be3360
-namespace ns_BSTSmallArray_ctor_u_int {
+namespace ns_BSTSmallArray_ctor_VATSMenuPrivate {
 void BSTArrayBase_ctor(char*);
 void BSTArrayBase_InitialReserve(char*, void*, uint32_t, uint32_t);
 extern char BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_128_vftable[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* BSTSmallArray_ctor_u_int(char* arg0, uint32_t arg1)
+char* BSTSmallArray_ctor_VATSMenuPrivate(char* arg0, uint32_t arg1)
 {
     struct Local20 {
         char* f0;
@@ -8813,7 +8818,7 @@ char* BSTSmallArray_ctor_u_int(char* arg0, uint32_t arg1)
     BSTArrayBase_InitialReserve((arg0 + 0x88), &out1, arg1, 8);
     return arg0;
 }
-}   // namespace ns_BSTSmallArray_ctor_u_int
+}   // namespace ns_BSTSmallArray_ctor_VATSMenuPrivate
 
 // @f4 0x140be33d0
 namespace ns_BSTSmallArray_VATSMenuPrivate_PartInfo_16_ctor {
@@ -8864,7 +8869,7 @@ char* BSTSmallArray_bool_26_ctor(char* arg0, uint32_t arg1)
 // @f4 0x140be3620
 namespace ns_TMenuFactory_VATSMenu_VATSMenuPrivate_VATSMenuName_ctor {
 extern unsigned char VATSMenuPrivate_VATSMenuName[];
-extern void* BSTSingletonSDMBase_pinstanceS_26;
+extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern unsigned char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer[];
 
 void TMenuFactory_VATSMenu_VATSMenuPrivate_VATSMenuName_CreateMenu();
@@ -8873,16 +8878,16 @@ void UI_RegisterMenu(void*, void*, void (*)(), void*);
 
 void* TMenuFactory_VATSMenu_VATSMenuPrivate_VATSMenuName_ctor(void* object, void* object2)
 {
-    if (BSTSingletonSDMBase_pinstanceS_26 == 0) {
-        BSTSingletonSDMBase_pinstanceS_26 = UI_ctor(BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
+    if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer == 0) {
+        BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
     }
-    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_26, VATSMenuPrivate_VATSMenuName, TMenuFactory_VATSMenu_VATSMenuPrivate_VATSMenuName_CreateMenu, object2);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, VATSMenuPrivate_VATSMenuName, TMenuFactory_VATSMenu_VATSMenuPrivate_VATSMenuName_CreateMenu, object2);
     return object;
 }
 }   // namespace ns_TMenuFactory_VATSMenu_VATSMenuPrivate_VATSMenuName_ctor
 
 // @f4 0x140be3750
-namespace ns_VATSMenuPrivate_ActionInfo_ctor_VATSMenuPrivate_ActionInfo {
+namespace ns_VATSMenuPrivate_ActionInfo_ctor {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* VATSMenuPrivate_ActionInfo_ctor(char* arg0, char* arg1)
 {
@@ -8920,7 +8925,7 @@ char* VATSMenuPrivate_ActionInfo_ctor(char* arg0, char* arg1)
     *reinterpret_cast<uint8_t*>((arg0 + 0x31)) = value15;
     return arg0;
 }
-}   // namespace ns_VATSMenuPrivate_ActionInfo_ctor_VATSMenuPrivate_ActionInfo
+}   // namespace ns_VATSMenuPrivate_ActionInfo_ctor
 
 // @f4 0x140be3c20
 namespace ns_HUDActionPointData_ctor {
@@ -8943,11 +8948,11 @@ extern unsigned char HUDDataBase_vftable[];
 extern unsigned char HUDActionPointData_vftable[];
 void BSTArrayBase_ctor(void*);
 void BSFixedString_ctor_char(void*, int);
-void UIMessage_ctor_void(void*);
+void UIMessage_ctor(void*);
 
 void* HUDActionPointData_ctor(Object* apArg1)
 {
-    UIMessage_ctor_void(apArg1);
+    UIMessage_ctor(apArg1);
     apArg1->m0 = HUDDataBase_vftable;
     BSFixedString_ctor_char(&apArg1->m18, 0);
     apArg1->m20 = 2;
@@ -8960,14 +8965,14 @@ void* HUDActionPointData_ctor(Object* apArg1)
 
 // @f4 0x140be3cc0
 namespace ns_VATSMenuPrivate_VatsMenuObj_FXPartInfo_PartInfoInit_ctor {
-void BSFixedString_ctor_void(char*);
-void BSGFxDisplayObject_DisplayObjectInit_ctor_void(char*);
+void BSFixedString_ctor(char*);
+void BSGFxDisplayObject_DisplayObjectInit_ctor(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 char* VATSMenuPrivate_VatsMenuObj_FXPartInfo_PartInfoInit_ctor(char* arg0)
 {
-    BSGFxDisplayObject_DisplayObjectInit_ctor_void(arg0);
-    BSFixedString_ctor_void((arg0 + 0x110));
+    BSGFxDisplayObject_DisplayObjectInit_ctor(arg0);
+    BSFixedString_ctor((arg0 + 0x110));
     *reinterpret_cast<uint32_t*>((arg0 + 0x118)) = 0x0;
     *reinterpret_cast<uint8_t*>((arg0 + 0x11C)) = 0x0;
     return arg0;
@@ -9168,7 +9173,7 @@ void VATSMenuPrivate_TargetHeadingArray::BSTArray_VATSMenuPrivate_TargetHeading_
 }   // namespace ns_BSTArray_VATSMenuPrivate_TargetHeading_BSTArrayHeapAllocator_dtor
 
 // @f4 0x140be3fd0
-namespace ns_BSTArray_dtor_VATSMenu {
+namespace ns_BSTArray_dtor_ActionInfo {
 struct Object
 {
     uint32_t flags;
@@ -9178,25 +9183,25 @@ struct Object
     uint32_t value;
 };
 
-void BSTArray_DestructItems_VATSMenu_3(Object* object, int zero, uint32_t value);
+void BSTArray_DestructItems_3_2944(Object* object, int zero, uint32_t value);
 void BSTSmallArrayHeapAllocatorCore_Deallocate(Object* object);
 void BSTArrayBase_dtor(uint32_t* value);
 
-void BSTArray_dtor_VATSMenu(Object* object)
+void BSTArray_dtor_VATSMenuPrivate(Object* object)
 {
     void* target = (object->flags & 0x80000000) != 0 ? (void*)&object->pointer : object->pointer;
     if (target != NULL)
     {
-        BSTArray_DestructItems_VATSMenu_3(object, 0, object->value);
+        BSTArray_DestructItems_3_2944(object, 0, object->value);
         BSTSmallArrayHeapAllocatorCore_Deallocate(object);
         object->value = 0;
     }
     BSTArrayBase_dtor(&object->value);
 }
-}   // namespace ns_BSTArray_dtor_VATSMenu
+}   // namespace ns_BSTArray_dtor_ActionInfo
 
 // @f4 0x140be4020
-namespace ns_BSTArray_dtor_VATSMenu_2 {
+namespace ns_BSTArray_dtor_VatsMenuObj {
 // src: PC_PDB_2019 0x140be4020
 // BSTArray<std::unique_ptr<VATSMenuPrivate::VatsMenuObj::FXPartInfo>, BSTSmallArrayHeapAllocator<128> >::~BSTArray()
 // (Game/Interface/Menus/VATSMenu.cpp): deletes the part infos, frees the storage and the BSTArrayBase part.
@@ -9264,7 +9269,7 @@ public:
 };
 
 template class BSTArray<std::unique_ptr<VATSMenuPrivate::VatsMenuObj::FXPartInfo>, BSTSmallArrayHeapAllocator<128> >;
-}   // namespace ns_BSTArray_dtor_VATSMenu_2
+}   // namespace ns_BSTArray_dtor_VatsMenuObj
 
 // @f4 0x140be40b0
 namespace ns_BSTArray_VATSMenuPrivate_PartInfo_BSTSmallArrayHeapAllocator_896_dtor {
@@ -9277,7 +9282,7 @@ struct Object
     uint32_t value;
 };
 
-void BSTArray_DestructItems_VATSMenu_5(Object* object, uint32_t index, uint32_t value);
+void BSTArray_DestructItems_PartInfo(Object* object, uint32_t index, uint32_t value);
 void BSTSmallArrayHeapAllocatorCore_Deallocate(Object* object);
 void BSTArrayBase_dtor(uint32_t* value);
 
@@ -9286,7 +9291,7 @@ void BSTArray_VATSMenuPrivate_PartInfo_BSTSmallArrayHeapAllocator_896_dtor(Objec
     void* target = (object->flags & 0x80000000) != 0 ? (void*)&object->pointer : object->pointer;
     if (target != NULL)
     {
-        BSTArray_DestructItems_VATSMenu_5(object, 0, object->value);
+        BSTArray_DestructItems_PartInfo(object, 0, object->value);
         BSTSmallArrayHeapAllocatorCore_Deallocate(object);
         object->value = 0;
     }
@@ -9410,7 +9415,7 @@ struct Object
     uint32_t value;
 };
 
-void BSTArray_DestructItems_VATSMenu_3(Object* object, int zero, uint32_t value);
+void BSTArray_DestructItems_3_2944(Object* object, int zero, uint32_t value);
 void BSTSmallArrayHeapAllocatorCore_Deallocate(Object* object);
 void BSTArrayBase_dtor(uint32_t* value);
 
@@ -9419,7 +9424,7 @@ void BSTSmallArray_BSTSmallArray_VATSMenuPrivate_ActionInfo_3_16_dtor(Object* ob
     void* target = (object->flags & 0x80000000) != 0 ? (void*)&object->pointer : object->pointer;
     if (target != NULL)
     {
-        BSTArray_DestructItems_VATSMenu_3(object, 0, object->value);
+        BSTArray_DestructItems_3_2944(object, 0, object->value);
         BSTSmallArrayHeapAllocatorCore_Deallocate(object);
         object->value = 0;
     }
@@ -9438,7 +9443,7 @@ struct Object
     uint32_t value;
 };
 
-void BSTArray_DestructItems_VATSMenu_5(Object* object, uint32_t index, uint32_t value);
+void BSTArray_DestructItems_PartInfo(Object* object, uint32_t index, uint32_t value);
 void BSTSmallArrayHeapAllocatorCore_Deallocate(Object* object);
 void BSTArrayBase_dtor(uint32_t* value);
 
@@ -9447,7 +9452,7 @@ void BSTSmallArray_VATSMenuPrivate_PartInfo_16_dtor(Object* object)
     void* target = (object->flags & 0x80000000) != 0 ? (void*)&object->pointer : object->pointer;
     if (target != NULL)
     {
-        BSTArray_DestructItems_VATSMenu_5(object, 0, object->value);
+        BSTArray_DestructItems_PartInfo(object, 0, object->value);
         BSTSmallArrayHeapAllocatorCore_Deallocate(object);
         object->value = 0;
     }
@@ -9499,7 +9504,7 @@ void SmallArray::BSTSmallArray_bool_26_dtor()
 namespace ns_BSTValueEventSource_ShowingVATSCritAnim_dtor {
 extern "C" void* BSTValueEventSource_ShowingVATSCritAnim_vftable[];
 extern "C" void* BSTEventSink_BSTValueRequestEvent_ShowingVATSCritAnim_vftable[];
-extern "C" uint8_t* BSTSingletonSDMBase_pinstanceS_210;
+extern "C" uint8_t* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingVATSCritAnim;
 extern "C" void BSTEventSource_BSTValueRequestEvent_ShowingVATSCritAnim_UnregisterSink(void* mgr, void* sink);
 extern "C" void BSSpinLock_Lock(BSSpinLock* lock, uint32_t arg);
 extern "C" void BSTValueEventSource_ShowingVATSCritAnim_BroadcastEvent(void* self);
@@ -9552,8 +9557,8 @@ struct EventSource : EventSink {
 EventSource::~EventSource()
 {
     vtbl = BSTValueEventSource_ShowingVATSCritAnim_vftable;
-    if (BSTSingletonSDMBase_pinstanceS_210) {
-        BSTEventSource_BSTValueRequestEvent_ShowingVATSCritAnim_UnregisterSink(BSTSingletonSDMBase_pinstanceS_210 + 0x10, this);
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingVATSCritAnim) {
+        BSTEventSource_BSTValueRequestEvent_ShowingVATSCritAnim_UnregisterSink(BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingVATSCritAnim + 0x10, this);
     }
     {
         AutoSpinLock guard(&lock);
@@ -9765,11 +9770,11 @@ void VATSMenuPrivate_PotentialVATSTarget_dtor(char* arg0)
 }   // namespace ns_VATSMenuPrivate_PotentialVATSTarget_dtor
 
 // @f4 0x140be4800
-namespace ns_BSTSmartPointer_operator_assign_BSTSmartPointer_VATSCommand_BSTSmartPointerIntrusiveRefCount {
+namespace ns_BSTSmartPointer_operator_assign_VATSCommand_BSTSmartPointerIntrusiveRefCount_VATSMenu {
 void BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* BSTSmartPointer_operator_assign_BSTSmartPointer_VATSCommand_BSTSmartPointerIntrusiveRefCount(char* arg0, char* arg1)
+char* BSTSmartPointer_operator_assign_VATSCommand_BSTSmartPointerIntrusiveRefCount_VATSMenu(char* arg0, char* arg1)
 {
     char* value1 = *reinterpret_cast<char**>(arg1);
     char* value2 = *reinterpret_cast<char**>(arg0);
@@ -9782,10 +9787,10 @@ char* BSTSmartPointer_operator_assign_BSTSmartPointer_VATSCommand_BSTSmartPointe
     }
     return arg0;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_BSTSmartPointer_VATSCommand_BSTSmartPointerIntrusiveRefCount
+}   // namespace ns_BSTSmartPointer_operator_assign_VATSCommand_BSTSmartPointerIntrusiveRefCount_VATSMenu
 
 // @f4 0x140be4830
-namespace ns_BSTSmartPointer_operator_assign_VATSCommand {
+namespace ns_BSTSmartPointer_operator_assign_VATSCommand_BSTSmartPointerIntrusiveRefCount_VATSMenu_2 {
 struct RefObject
 {
     long refCount;
@@ -9798,7 +9803,7 @@ struct RefPtr
 
 void BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(RefObject* object);
 
-RefPtr* BSTSmartPointer_operator_assign_VATSCommand(RefPtr* self, RefObject* source)
+RefPtr* BSTSmartPointer_operator_assign_VATSCommand_BSTSmartPointerIntrusiveRefCount_VATSMenu_2(RefPtr* self, RefObject* source)
 {
     RefObject* previous = self->object;
     if (source != previous)
@@ -9810,10 +9815,10 @@ RefPtr* BSTSmartPointer_operator_assign_VATSCommand(RefPtr* self, RefObject* sou
     }
     return self;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_VATSCommand
+}   // namespace ns_BSTSmartPointer_operator_assign_VATSCommand_BSTSmartPointerIntrusiveRefCount_VATSMenu_2
 
 // @f4 0x140be4860
-namespace ns_BSTSmartPointer_operator_assign_VATSMenu {
+namespace ns_BSTSmartPointer_operator_assign_VatsEffectTarget {
 struct Counted {
     uint32_t refCount;
 };
@@ -9829,7 +9834,7 @@ void VatsEffectTarget_dtor(Counted* object);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
 // Reference-counted handle assignment: shares the other handle's object and releases the old one.
-Handle* BSTSmartPointer_operator_assign_VATSMenu(Handle* handle, Handle* other)
+Handle* BSTSmartPointer_operator_assign_VatsEffectTarget(Handle* handle, Handle* other)
 {
     Counted* incoming = other->pointer;
     Counted* previous = handle->pointer;
@@ -9846,26 +9851,26 @@ Handle* BSTSmartPointer_operator_assign_VATSMenu(Handle* handle, Handle* other)
     }
     return handle;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_VATSMenu
+}   // namespace ns_BSTSmartPointer_operator_assign_VatsEffectTarget
 
 // @f4 0x140be48e0
-namespace ns_std_unique_ptr_operator_assign_VATSMenu {
-struct _140be48e0_Base {
+namespace ns_std_unique_ptr_operator_assign_VATSMenuPrivate {
+struct Base {
     virtual void* ScalarDtor(uint32_t flags) = 0;
 };
 
-struct _140be48e0_Ptr {
-    _140be48e0_Base* p;
+struct Ptr {
+    Base* p;
 
     // src: reasoned name
-    _140be48e0_Ptr* __fastcall MoveAssign(_140be48e0_Ptr* rhs);
+    Ptr* __fastcall MoveAssign(Ptr* rhs);
 };
 
-_140be48e0_Ptr* __fastcall _140be48e0_Ptr::MoveAssign(_140be48e0_Ptr* rhs) {
+Ptr* __fastcall Ptr::MoveAssign(Ptr* rhs) {
     if (this != rhs) {
-        _140be48e0_Base* np = rhs->p;
+        Base* np = rhs->p;
         rhs->p = 0;
-        _140be48e0_Base* cur = p;
+        Base* cur = p;
         if (np != cur) {
             if (cur) {
                 cur->ScalarDtor(1);
@@ -9875,7 +9880,7 @@ _140be48e0_Ptr* __fastcall _140be48e0_Ptr::MoveAssign(_140be48e0_Ptr* rhs) {
     }
     return this;
 }
-}   // namespace ns_std_unique_ptr_operator_assign_VATSMenu
+}   // namespace ns_std_unique_ptr_operator_assign_VATSMenuPrivate
 
 // @f4 0x140be4e30
 namespace ns_Scaleform_RefCountImplCore_vector_deleting_dtor {
@@ -9929,7 +9934,7 @@ void* PooledElement::Scaleform_RefCountImplCore_vector_deleting_dtor(uint32_t a_
 }   // namespace ns_Scaleform_RefCountImplCore_vector_deleting_dtor
 
 // @f4 0x140be4f70
-namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_VATSMenu {
+namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_26 {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -9945,17 +9950,17 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_VATSMenu(void** self, uint32_t flags) {
+void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_26(void** self, uint32_t flags) {
     *self = BSTArrayBase_IAllocatorFunctor_vftable;
     if (flags & 1) {
         HeapFree(self);
     }
     return self;
 }
-}   // namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_VATSMenu
+}   // namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_26
 
 // @f4 0x140be4fc0
-namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_VATSMenu_2 {
+namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_896 {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -9971,17 +9976,17 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_VATSMenu_2(void** self, uint32_t flags) {
+void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_896(void** self, uint32_t flags) {
     *self = BSTArrayBase_IAllocatorFunctor_vftable;
     if (flags & 1) {
         HeapFree(self);
     }
     return self;
 }
-}   // namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_VATSMenu_2
+}   // namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_896
 
 // @f4 0x140be5010
-namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_VATSMenu_3 {
+namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_168 {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -9997,17 +10002,17 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_VATSMenu_3(void** self, uint32_t flags) {
+void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_168(void** self, uint32_t flags) {
     *self = BSTArrayBase_IAllocatorFunctor_vftable;
     if (flags & 1) {
         HeapFree(self);
     }
     return self;
 }
-}   // namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_VATSMenu_3
+}   // namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_168
 
 // @f4 0x140be5060
-namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_VATSMenu_4 {
+namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_2944 {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -10023,17 +10028,17 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_VATSMenu_4(void** self, uint32_t flags) {
+void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_2944(void** self, uint32_t flags) {
     *self = BSTArrayBase_IAllocatorFunctor_vftable;
     if (flags & 1) {
         HeapFree(self);
     }
     return self;
 }
-}   // namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_VATSMenu_4
+}   // namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_2944
 
 // @f4 0x140be50b0
-namespace ns_BSTEventSink_scalar_deleting_dtor_VATSMenu {
+namespace ns_BSTEventSink_scalar_deleting_dtor_ShowingVATSCritAnim {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -10065,7 +10070,7 @@ void* ScalarDeletingDestructor(BSTEventSink<BSTValueRequestEvent<ShowingVATSCrit
     }
     return object;
 }
-}   // namespace ns_BSTEventSink_scalar_deleting_dtor_VATSMenu
+}   // namespace ns_BSTEventSink_scalar_deleting_dtor_ShowingVATSCritAnim
 
 // @f4 0x140be5100
 namespace ns_BSTFunction_VATSMenuPrivate_VatsMenuObj_scalar_deleting_dtor {
@@ -10156,7 +10161,7 @@ void* ScalarDeletingDestructor(BSTValueEventSource<ShowingVATSCritAnim>* object,
 }   // namespace ns_BSTValueEventSource_ShowingVATSCritAnim_scalar_deleting_dtor
 
 // @f4 0x140be5230
-namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_VATSMenu {
+namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_FunctionHandler {
 // src: reasoned (the Scaleform memory heap; Free is v-table slot 12)
 class MemoryHeap {
 public:
@@ -10185,7 +10190,7 @@ extern "C" void Scaleform_RefCountImplCore_dtor(void* apThis);
 // destructor, then free the storage through the global heap when the delete flags
 // ask for it, and hand the pointer back.
 // src: PC_PDB_2019 0x140be5230 (??_GRefCountBaseStatImpl<RefCountImpl,2>)
-extern "C" void* Scaleform_RefCountBase_scalar_deleting_dtor_VATSMenu(void* apThis, unsigned int auiFlags)
+extern "C" void* Scaleform_RefCountBase_scalar_deleting_dtor_FunctionHandler(void* apThis, unsigned int auiFlags)
 {
     Scaleform_RefCountImplCore_dtor(apThis);
 
@@ -10194,10 +10199,10 @@ extern "C" void* Scaleform_RefCountBase_scalar_deleting_dtor_VATSMenu(void* apTh
 
     return apThis;
 }
-}   // namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_VATSMenu
+}   // namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_FunctionHandler
 
 // @f4 0x140be5270
-namespace ns_Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_VATSMenu {
+namespace ns_Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountImpl_2 {
 // src: reasoned (the Scaleform memory heap; Free is v-table slot 12)
 class MemoryHeap {
 public:
@@ -10226,7 +10231,7 @@ extern "C" void Scaleform_RefCountImplCore_dtor(void* apThis);
 // destructor, then free the storage through the global heap when the delete flags
 // ask for it, and hand the pointer back.
 // src: PC_PDB_2019 0x140be5270 (??_GRefCountBaseStatImpl<RefCountImpl,2>)
-extern "C" void* Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_VATSMenu(void* apThis, unsigned int auiFlags)
+extern "C" void* Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountImpl_2(void* apThis, unsigned int auiFlags)
 {
     Scaleform_RefCountImplCore_dtor(apThis);
 
@@ -10235,10 +10240,10 @@ extern "C" void* Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_VATSMenu(vo
 
     return apThis;
 }
-}   // namespace ns_Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_VATSMenu
+}   // namespace ns_Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountImpl_2
 
 // @f4 0x140be52b0
-namespace ns_std_unique_ptr_scalar_deleting_dtor_VATSMenu {
+namespace ns_std_unique_ptr_scalar_deleting_dtor_VATSMenuPrivate {
 // src: reasoned name. An object owned outright and deleted through its virtual destructor.
 class OwnedPolymorphicObject {
 public:
@@ -10257,7 +10262,7 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 
 // src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one owned object, written out).
 // Deletes the object, and returns the holder's memory to the engine heap when bit 0 of flags is set.
-OwnedObjectHolder* std_unique_ptr_scalar_deleting_dtor_VATSMenu(OwnedObjectHolder* holder, uint32_t flags)
+OwnedObjectHolder* std_unique_ptr_scalar_deleting_dtor_VATSMenuPrivate(OwnedObjectHolder* holder, uint32_t flags)
 {
     if (holder->object) {
         delete holder->object;
@@ -10270,7 +10275,7 @@ OwnedObjectHolder* std_unique_ptr_scalar_deleting_dtor_VATSMenu(OwnedObjectHolde
     }
     return holder;
 }
-}   // namespace ns_std_unique_ptr_scalar_deleting_dtor_VATSMenu
+}   // namespace ns_std_unique_ptr_scalar_deleting_dtor_VATSMenuPrivate
 
 // @f4 0x140be5320
 namespace ns_VATSMenuPrivate_ASFunctionHandler_scalar_deleting_dtor {
@@ -10797,7 +10802,7 @@ uint32_t BSTTupleTESObjectREFRBGSBodyPartArrayScrap::Add(const BSTTupleTESObject
 }   // namespace ns_BSTArray_BSTTuple_TESObjectREFR_BGSBodyPart_BSScrapArrayAllocator_Add
 
 // @f4 0x140be58b0
-namespace ns_BSTArray_VATSMenuPrivate_ActionInfo_BSTSmallArrayHeapAllocator_168_Add_VATSMenu {
+namespace ns_BSTArray_VATSMenuPrivate_ActionInfo_BSTSmallArrayHeapAllocator_168_Add {
 namespace ActionPoints {  // src: PDB 1.10.155
     enum Action {
         kActionNone = 0
@@ -10885,10 +10890,10 @@ uint32_t BSTArray_VATSMenuPrivate_ActionInfo_BSTSmallArrayHeapAllocator_168_Add(
     }
     return index;
 }
-}   // namespace ns_BSTArray_VATSMenuPrivate_ActionInfo_BSTSmallArrayHeapAllocator_168_Add_VATSMenu
+}   // namespace ns_BSTArray_VATSMenuPrivate_ActionInfo_BSTSmallArrayHeapAllocator_168_Add
 
 // @f4 0x140be5940
-namespace ns_BSTArray_VATSMenuPrivate_ActionInfo_BSTSmallArrayHeapAllocator_168_Add_VATSMenu_2 {
+namespace ns_BSTArray_VATSMenuPrivate_ActionInfo_BSTSmallArrayHeapAllocator_168_Add_2 {
 // The block of a BSTArray that keeps up to N bytes of elements inside the object.  src: RTTI (class key)
 template <uint32_t N>
 class BSTSmallArrayHeapAllocator {
@@ -10942,7 +10947,7 @@ uint32_t BSTArray<VATSMenuPrivate::ActionInfo, BSTSmallArrayHeapAllocator<168 >>
     }
     return index;
 }
-}   // namespace ns_BSTArray_VATSMenuPrivate_ActionInfo_BSTSmallArrayHeapAllocator_168_Add_VATSMenu_2
+}   // namespace ns_BSTArray_VATSMenuPrivate_ActionInfo_BSTSmallArrayHeapAllocator_168_Add_2
 
 // @f4 0x140be5a60
 namespace ns_HUDActionPointData_AddSegment {
@@ -11025,7 +11030,7 @@ uint32_t SmallUIntArray::BSTArray_float_BSTSmallArrayHeapAllocator_64_AddUniniti
 }   // namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_64_AddUninitialized
 
 // @f4 0x140be5b20
-namespace ns_BSTArray_AddUninitialized_VATSMenu {
+namespace ns_BSTArray_AddUninitialized_BGSBodyPart {
 struct BSTTupleTESObjectREFRBGSBodyPart;  // BSTTuple<TESObjectREFR*,BGSBodyPart*>
 class ScrapHeap;
 
@@ -11041,10 +11046,10 @@ uint32_t BSTTupleTESObjectREFRBGSBodyPartArrayScrap::AddUninitialized()
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BSTTuple<TESObjectREFR*,BGSBodyPart*>) */);
 }
-}   // namespace ns_BSTArray_AddUninitialized_VATSMenu
+}   // namespace ns_BSTArray_AddUninitialized_BGSBodyPart
 
 // @f4 0x140be5b60
-namespace ns_BSTArray_AddUninitialized_VATSMenu_2 {
+namespace ns_BSTArray_AddUninitialized_ActionInfo_168 {
 struct VATSMenuPrivate_ActionInfo;  // VATSMenuPrivate::ActionInfo
 
 // A BSTArray block that keeps up to LocalSize bytes in the object itself.  src: RTTI
@@ -11073,10 +11078,10 @@ uint32_t VATSMenuPrivate_ActionInfoArraySmall168::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<168>> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 56  /* sizeof(VATSMenuPrivate::ActionInfo) */);
 }
-}   // namespace ns_BSTArray_AddUninitialized_VATSMenu_2
+}   // namespace ns_BSTArray_AddUninitialized_ActionInfo_168
 
 // @f4 0x140be5ba0
-namespace ns_BSTArray_AddUninitialized_VATSMenu_3 {
+namespace ns_BSTArray_AddUninitialized_PotentialVATSTarget {
 struct VATSMenuPrivate_PotentialVATSTarget;  // VATSMenuPrivate::PotentialVATSTarget
 
 // BSTArray<VATSMenuPrivate::PotentialVATSTarget, BSTArrayHeapAllocator>
@@ -11091,10 +11096,10 @@ uint32_t VATSMenuPrivate_PotentialVATSTargetArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 32  /* sizeof(VATSMenuPrivate::PotentialVATSTarget) */);
 }
-}   // namespace ns_BSTArray_AddUninitialized_VATSMenu_3
+}   // namespace ns_BSTArray_AddUninitialized_PotentialVATSTarget
 
 // @f4 0x140be5be0
-namespace ns_BSTArray_AddUninitialized_VATSMenu_4 {
+namespace ns_BSTArray_AddUninitialized_3_2944 {
 struct BSTSmallArrayVATSMenuPrivate_ActionInfo3;  // BSTSmallArray<VATSMenuPrivate::ActionInfo,3>
 
 // A BSTArray block that keeps up to LocalSize bytes in the object itself.  src: RTTI
@@ -11123,10 +11128,10 @@ uint32_t BSTSmallArrayVATSMenuPrivate_ActionInfo3ArraySmall2944::AddUninitialize
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<2944>> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 184  /* sizeof(BSTSmallArray<VATSMenuPrivate::ActionInfo,3>) */);
 }
-}   // namespace ns_BSTArray_AddUninitialized_VATSMenu_4
+}   // namespace ns_BSTArray_AddUninitialized_3_2944
 
 // @f4 0x140be5c20
-namespace ns_BSTArray_AddUninitialized_VATSMenu_5 {
+namespace ns_BSTArray_AddUninitialized_VatsMenuObj {
 struct Std_unique_ptrVATSMenuPrivate_VatsMenuObj_FXPartInfo;  // std::unique_ptr<VATSMenuPrivate::VatsMenuObj::FXPartInfo>
 
 // A BSTArray block that keeps up to LocalSize bytes in the object itself.  src: RTTI
@@ -11155,10 +11160,10 @@ uint32_t Std_unique_ptrVATSMenuPrivate_VatsMenuObj_FXPartInfoArraySmall128::AddU
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<128>> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(std::unique_ptr<VATSMenuPrivate::VatsMenuObj::FXPartInfo>) */);
 }
-}   // namespace ns_BSTArray_AddUninitialized_VATSMenu_5
+}   // namespace ns_BSTArray_AddUninitialized_VatsMenuObj
 
 // @f4 0x140be5c60
-namespace ns_BSTArray_AddUninitialized_VATSMenu_6 {
+namespace ns_BSTArray_AddUninitialized_PartInfo {
 struct VATSMenuPrivate_PartInfo;  // VATSMenuPrivate::PartInfo
 
 // A BSTArray block that keeps up to LocalSize bytes in the object itself.  src: RTTI
@@ -11187,7 +11192,7 @@ uint32_t VATSMenuPrivate_PartInfoArraySmall896::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<896>> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 56  /* sizeof(VATSMenuPrivate::PartInfo) */);
 }
-}   // namespace ns_BSTArray_AddUninitialized_VATSMenu_6
+}   // namespace ns_BSTArray_AddUninitialized_PartInfo
 
 // @f4 0x140be5cd0
 namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_26_Allocate {
@@ -11274,8 +11279,8 @@ void BSTSmallArrayHeapAllocator_2944_Allocate(void* apArg1, void* apArg2, void* 
 }   // namespace ns_BSTSmallArrayHeapAllocator_2944_Allocate
 
 // @f4 0x140be5d50
-namespace ns_BSWrap_int_int_int {
-void BSWrap_int_int_int(uint64_t arg1, uint32_t arg2, uint32_t arg3)
+namespace ns_BSWrap_int {
+void BSWrap_int(uint64_t arg1, uint32_t arg2, uint32_t arg3)
 {
     if (!(static_cast<int32_t>(arg2) >= static_cast<int32_t>(arg3))) {
         const uint32_t value111 = *reinterpret_cast<const uint32_t*>(arg1);
@@ -11288,7 +11293,7 @@ void BSWrap_int_int_int(uint64_t arg1, uint32_t arg2, uint32_t arg3)
         }
     }
 }
-}   // namespace ns_BSWrap_int_int_int
+}   // namespace ns_BSWrap_int
 
 // @f4 0x140be5da0
 namespace ns_BSTValueEventSource_ShowingVATSCritAnim_BroadcastEvent {
@@ -11314,9 +11319,9 @@ struct LockedObject {
     BSSpinLock lock;
 };
 
-extern Manager* BSTSingletonSDMBase_pinstanceS_209;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_108;
-extern char* BSTSingletonSDMBase_pinstanceS_8;
+extern Manager* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingVATSCritAnim;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ShowingVATSCritAnim;
+extern char* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spins);
 Manager* BSTGlobalEvent_EventSource_ShowingVATSCritAnim_ctor(void* table, char* name);
@@ -11338,15 +11343,15 @@ void BSTValueEventSource_ShowingVATSCritAnim_BroadcastEvent(LockedObject* object
         Request request;
         request.value = object->value;
         request.hasValue = 1;
-        if (!BSTSingletonSDMBase_pinstanceS_209)
-            BSTSingletonSDMBase_pinstanceS_209 = BSTGlobalEvent_EventSource_ShowingVATSCritAnim_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_108, BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-        BSTEventSource_ShowingVATSCritAnim_Notify(&BSTSingletonSDMBase_pinstanceS_209->registry, &request);
+        if (!BSTSingletonSDMBase_pinstanceS_EventSource_ShowingVATSCritAnim)
+            BSTSingletonSDMBase_pinstanceS_EventSource_ShowingVATSCritAnim = BSTGlobalEvent_EventSource_ShowingVATSCritAnim_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ShowingVATSCritAnim, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+        BSTEventSource_ShowingVATSCritAnim_Notify(&BSTSingletonSDMBase_pinstanceS_EventSource_ShowingVATSCritAnim->registry, &request);
     } else {
         Request request;
         request.hasValue = 0;
-        if (!BSTSingletonSDMBase_pinstanceS_209)
-            BSTSingletonSDMBase_pinstanceS_209 = BSTGlobalEvent_EventSource_ShowingVATSCritAnim_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_108, BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-        BSTEventSource_ShowingVATSCritAnim_Notify(&BSTSingletonSDMBase_pinstanceS_209->registry, &request);
+        if (!BSTSingletonSDMBase_pinstanceS_EventSource_ShowingVATSCritAnim)
+            BSTSingletonSDMBase_pinstanceS_EventSource_ShowingVATSCritAnim = BSTGlobalEvent_EventSource_ShowingVATSCritAnim_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ShowingVATSCritAnim, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+        BSTEventSource_ShowingVATSCritAnim_Notify(&BSTSingletonSDMBase_pinstanceS_EventSource_ShowingVATSCritAnim->registry, &request);
     }
     Release(lock);
 }
@@ -11522,6 +11527,2161 @@ void BSTArray_VATSMenuPrivate_PotentialVATSTarget_BSTArrayHeapAllocator_Clear(En
 }
 }   // namespace ns_BSTArray_VATSMenuPrivate_PotentialVATSTarget_BSTArrayHeapAllocator_Clear
 
+// @f4 0x140be60a0
+namespace ns_BSTArray_VATSMenuPrivate_TargetHeading_BSTArrayHeapAllocator_Clear {
+struct VATSMenuPrivate_TargetHeading;  // VATSMenuPrivate::TargetHeading
+
+// BSTArray<VATSMenuPrivate::TargetHeading, BSTArrayHeapAllocator>
+struct VATSMenuPrivate_TargetHeadingArray : BSTArrayHeapAllocator, BSTArrayBase {
+    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+};
+
+// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
+void VATSMenuPrivate_TargetHeadingArray::Clear(bool freeMemory)
+{
+    if (data) {
+        if (freeMemory) {
+            Deallocate();
+        }
+        size = 0;
+    }
+}
+}   // namespace ns_BSTArray_VATSMenuPrivate_TargetHeading_BSTArrayHeapAllocator_Clear
+
+// @f4 0x140be60d0
+namespace ns_BSTArray_Clear_ActionInfo {
+// src: PC_PDB_2019 0x140be60d0
+// void BSTArray<BSTSmallArray<VATSMenuPrivate::ActionInfo,3>, BSTSmallArrayHeapAllocator<2944> >::Clear(bool)
+// (Game/Interface/Menus/VATSMenu.cpp): destroys the elements and, when asked, frees the storage; the array is then
+// empty.
+
+// src: PC_PDB_2019 (BSTSmallArrayHeapAllocatorCore)
+class BSTSmallArrayHeapAllocatorCore
+{
+public:
+    void Deallocate();
+
+    unsigned int uiCapacity : 31;    // 00
+    unsigned int bLocal : 1;
+};
+
+// src: PC_PDB_2019 (BSTSmallArrayHeapAllocator<N>)
+template <unsigned int N>
+class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore
+{
+public:
+    void* GetBuffer() const { return bLocal ? (void*)Local : pHeap; }
+
+    union
+    {
+        void* pHeap;
+        char Local[N];
+    };                               // 08
+};
+
+// src: PC_PDB_2019 (BSTArray<T, Allocator>)
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    void Clear(bool abFreeMemory)
+    {
+        if (this->GetBuffer()) {
+            DestructItems(0, this->size);
+            if (abFreeMemory)
+                this->Deallocate();
+            this->size = 0;
+        }
+    }
+
+private:
+    void DestructItems(unsigned int auiStart, unsigned int auiCount);
+};
+
+// src: PC_PDB_2019 (BSTSmallArray<T, N>)
+template <class T, unsigned int N>
+class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * N> >
+{
+};
+
+namespace VATSMenuPrivate {
+
+// src: PC_PDB_2019 (VATSMenuPrivate::ActionInfo, reduced)
+struct ActionInfo
+{
+    char data[0x38];
+};
+
+}   // namespace VATSMenuPrivate
+
+template void BSTArray<BSTSmallArray<VATSMenuPrivate::ActionInfo, 3>, BSTSmallArrayHeapAllocator<2944> >::Clear(
+    bool abFreeMemory);
+}   // namespace ns_BSTArray_Clear_ActionInfo
+
+// @f4 0x140be6130
+namespace ns_BSTArray_Clear_VatsMenuObj {
+// src: PC_PDB_2019 0x140be6130
+// void BSTArray<std::unique_ptr<VATSMenuPrivate::VatsMenuObj::FXPartInfo>, BSTSmallArrayHeapAllocator<128> >
+// ::Clear(bool abFreeMemory) (Game/Interface/Menus/VATSMenu.cpp): deletes the part infos and, when asked, frees the
+// storage.
+
+// src: PC_PDB_2019 (BSTSmallArrayHeapAllocatorCore)
+class BSTSmallArrayHeapAllocatorCore
+{
+public:
+    void Deallocate();
+
+    unsigned int uiCapacity : 31;    // 00
+    unsigned int bLocal : 1;
+};
+
+// src: PC_PDB_2019 (BSTSmallArrayHeapAllocator<N>)
+template <unsigned int N>
+class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore
+{
+public:
+    void* GetBuffer() const { return bLocal ? (void*)Local : pHeap; }
+
+    union
+    {
+        void* pHeap;
+        char Local[N];
+    };                               // 08
+};
+
+// src: PC_PDB_2019 (BSTArray<T, Allocator>)
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    void Clear(bool abFreeMemory)
+    {
+        if (this->GetBuffer()) {
+            unsigned int count = this->size;
+            T* items = (T*)this->GetBuffer();
+            for (unsigned int i = 0; i < count; ++i)
+                items[i].~T();
+            if (abFreeMemory)
+                this->Deallocate();
+            this->size = 0;
+        }
+    }
+};
+
+namespace VATSMenuPrivate {
+
+// src: PC_PDB_2019 (VATSMenuPrivate::VatsMenuObj)
+class VatsMenuObj
+{
+public:
+    // src: PC_PDB_2019 (VATSMenuPrivate::VatsMenuObj::FXPartInfo, reduced)
+    class FXPartInfo
+    {
+    public:
+        virtual ~FXPartInfo();
+    };
+};
+
+}   // namespace VATSMenuPrivate
+
+template void BSTArray<std::unique_ptr<VATSMenuPrivate::VatsMenuObj::FXPartInfo>, BSTSmallArrayHeapAllocator<128> >::Clear(
+    bool abFreeMemory);
+}   // namespace ns_BSTArray_Clear_VatsMenuObj
+
+// @f4 0x140be61c0
+namespace ns_BSTArray_VATSMenuPrivate_PartInfo_BSTSmallArrayHeapAllocator_896_Clear {
+// src: PC_PDB_2019 0x140be61c0
+// void BSTArray<VATSMenuPrivate::PartInfo, BSTSmallArrayHeapAllocator<896> >::Clear(bool)
+// (Game/Interface/Menus/VATSMenu.cpp): destroys the elements and, when asked, frees the storage; the array is then
+// empty.
+
+// src: PC_PDB_2019 (BSTSmallArrayHeapAllocatorCore)
+class BSTSmallArrayHeapAllocatorCore
+{
+public:
+    void Deallocate();
+
+    unsigned int uiCapacity : 31;    // 00
+    unsigned int bLocal : 1;
+};
+
+// src: PC_PDB_2019 (BSTSmallArrayHeapAllocator<N>)
+template <unsigned int N>
+class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore
+{
+public:
+    void* GetBuffer() const { return bLocal ? (void*)Local : pHeap; }
+
+    union
+    {
+        void* pHeap;
+        char Local[N];
+    };                               // 08
+};
+
+// src: PC_PDB_2019 (BSTArray<T, Allocator>)
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    void Clear(bool abFreeMemory)
+    {
+        if (this->GetBuffer()) {
+            DestructItems(0, this->size);
+            if (abFreeMemory)
+                this->Deallocate();
+            this->size = 0;
+        }
+    }
+
+private:
+    void DestructItems(unsigned int auiStart, unsigned int auiCount);
+};
+
+// src: PC_PDB_2019 (BSTSmallArray<T, N>)
+template <class T, unsigned int N>
+class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * N> >
+{
+};
+
+namespace VATSMenuPrivate {
+
+// src: PC_PDB_2019 (VATSMenuPrivate::PartInfo, reduced)
+class PartInfo
+{
+public:
+    char data[0x38];
+};
+
+}   // namespace VATSMenuPrivate
+
+template void BSTArray<VATSMenuPrivate::PartInfo, BSTSmallArrayHeapAllocator<896> >::Clear(bool abFreeMemory);
+}   // namespace ns_BSTArray_VATSMenuPrivate_PartInfo_BSTSmallArrayHeapAllocator_896_Clear
+
+// @f4 0x140be6220
+namespace ns_BSTArray_bool_BSTSmallArrayHeapAllocator_26_Clear {
+// BSTArray_bool_BSTSmallArrayHeapAllocator_26_Clear: empties a small array that has a block: frees the block when asked, and zeroes the count.
+// src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
+
+// The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
+struct SmallArrayAllocator {
+    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
+
+    uint32_t flags;  // 00
+    uint32_t unk04;  // 04
+    union {
+        void*    heap;   // 08
+        uint64_t local;  // 08, the start of the inline buffer
+    };
+    uint64_t buffer10;  // 10
+    uint64_t buffer18;  // 18
+    uint64_t buffer20;  // 20
+};
+
+struct SmallArray {
+    void BSTArray_bool_BSTSmallArrayHeapAllocator_26_Clear(bool a_freeMemory);
+
+    SmallArrayAllocator allocator;  // 00
+    BSTArrayBase              base;       // 28
+};
+
+void SmallArray::BSTArray_bool_BSTSmallArrayHeapAllocator_26_Clear(bool a_freeMemory)
+{
+    if (allocator.Data()) {
+        if (a_freeMemory) {
+            allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
+        }
+        base.size = 0;
+    }
+}
+}   // namespace ns_BSTArray_bool_BSTSmallArrayHeapAllocator_26_Clear
+
+// @f4 0x140be63b0
+namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_26_Deallocate {
+class PinnedArrayAllocator;
+void BSTSmallArrayHeapAllocatorCore_Deallocate(PinnedArrayAllocator* allocator);
+
+class PinnedArrayAllocatorFunctor
+{
+public:
+    void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_26_Deallocate();
+
+private:
+    const void* vtable;
+    PinnedArrayAllocator* allocator;
+};
+
+void PinnedArrayAllocatorFunctor::BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_26_Deallocate()
+{
+    BSTSmallArrayHeapAllocatorCore_Deallocate(allocator);
+}
+}   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_26_Deallocate
+
+// @f4 0x140be63c0
+namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_896_Deallocate {
+class PinnedArrayAllocator;
+void BSTSmallArrayHeapAllocatorCore_Deallocate(PinnedArrayAllocator* allocator);
+
+class PinnedArrayAllocatorFunctor
+{
+public:
+    void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_896_Deallocate();
+
+private:
+    const void* vtable;
+    PinnedArrayAllocator* allocator;
+};
+
+void PinnedArrayAllocatorFunctor::BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_896_Deallocate()
+{
+    BSTSmallArrayHeapAllocatorCore_Deallocate(allocator);
+}
+}   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_896_Deallocate
+
+// @f4 0x140be63d0
+namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_168_Deallocate {
+class PinnedArrayAllocator;
+void BSTSmallArrayHeapAllocatorCore_Deallocate(PinnedArrayAllocator* allocator);
+
+class PinnedArrayAllocatorFunctor
+{
+public:
+    void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_168_Deallocate();
+
+private:
+    const void* vtable;
+    PinnedArrayAllocator* allocator;
+};
+
+void PinnedArrayAllocatorFunctor::BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_168_Deallocate()
+{
+    BSTSmallArrayHeapAllocatorCore_Deallocate(allocator);
+}
+}   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_168_Deallocate
+
+// @f4 0x140be63e0
+namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_2944_Deallocate {
+class PinnedArrayAllocator;
+void BSTSmallArrayHeapAllocatorCore_Deallocate(PinnedArrayAllocator* allocator);
+
+class PinnedArrayAllocatorFunctor
+{
+public:
+    void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_2944_Deallocate();
+
+private:
+    const void* vtable;
+    PinnedArrayAllocator* allocator;
+};
+
+void PinnedArrayAllocatorFunctor::BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_2944_Deallocate()
+{
+    BSTSmallArrayHeapAllocatorCore_Deallocate(allocator);
+}
+}   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_2944_Deallocate
+
+// @f4 0x140be63f0
+namespace ns_BSTSmallArrayHeapAllocator_26_Deallocate {
+void BSTSmallArrayHeapAllocatorCore_Deallocate();
+
+void BSTSmallArrayHeapAllocator_26_Deallocate(void)
+{
+    BSTSmallArrayHeapAllocatorCore_Deallocate();
+    return;
+}
+}   // namespace ns_BSTSmallArrayHeapAllocator_26_Deallocate
+
+// @f4 0x140be6400
+namespace ns_BSTSmallArrayHeapAllocator_896_Deallocate {
+void BSTSmallArrayHeapAllocatorCore_Deallocate();
+
+void BSTSmallArrayHeapAllocator_896_Deallocate(void)
+{
+    BSTSmallArrayHeapAllocatorCore_Deallocate();
+    return;
+}
+}   // namespace ns_BSTSmallArrayHeapAllocator_896_Deallocate
+
+// @f4 0x140be6410
+namespace ns_BSTSmallArrayHeapAllocator_168_Deallocate {
+void BSTSmallArrayHeapAllocatorCore_Deallocate();
+
+void BSTSmallArrayHeapAllocator_168_Deallocate(void)
+{
+    BSTSmallArrayHeapAllocatorCore_Deallocate();
+    return;
+}
+}   // namespace ns_BSTSmallArrayHeapAllocator_168_Deallocate
+
+// @f4 0x140be6420
+namespace ns_BSTSmallArrayHeapAllocator_2944_Deallocate {
+void BSTSmallArrayHeapAllocatorCore_Deallocate();
+
+void BSTSmallArrayHeapAllocator_2944_Deallocate(void)
+{
+    BSTSmallArrayHeapAllocatorCore_Deallocate();
+    return;
+}
+}   // namespace ns_BSTSmallArrayHeapAllocator_2944_Deallocate
+
+// @f4 0x140be6430
+namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_64_DestructItems {
+// Does nothing (an empty override or callback).
+void BSTArray_float_BSTSmallArrayHeapAllocator_64_DestructItems()
+{
+}
+}   // namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_64_DestructItems
+
+// @f4 0x140be6440
+namespace ns_BSTArray_BSTTuple_float_bool_BSScrapArrayAllocator_DestructItems {
+// Does nothing (an empty override or callback).
+void BSTArray_BSTTuple_float_bool_BSScrapArrayAllocator_DestructItems()
+{
+}
+}   // namespace ns_BSTArray_BSTTuple_float_bool_BSScrapArrayAllocator_DestructItems
+
+// @f4 0x140be6450
+namespace ns_BSTArray_DestructItems_BGSBodyPart {
+// Does nothing (an empty override or callback).
+void BSTArray_DestructItems_BGSBodyPart()
+{
+}
+}   // namespace ns_BSTArray_DestructItems_BGSBodyPart
+
+// @f4 0x140be6460
+namespace ns_BSTArray_DestructItems_ActionInfo_168 {
+struct RefCounted
+{
+    virtual void unknown000();
+    virtual void unknown008();
+    long refCount;
+};
+
+struct Holder
+{
+    uint8_t unknown000[0x20];
+    RefCounted refCounted;
+};
+
+struct Element
+{
+    Holder* unknown000;
+    uint8_t unknown008[8];
+    RefCounted* unknown010;
+    uint8_t unknown018[0x20];
+};
+
+struct ElementArray
+{
+    uint32_t flags;
+    uint8_t unknown004[4];
+    Element* elements;
+};
+
+void BSTArray_DestructItems_ActionInfo_168(ElementArray* object, uint32_t index, uint32_t count)
+{
+    Element* base;
+    if (object->flags & 0x80000000)
+        base = (Element*)&object->elements;
+    else
+        base = object->elements;
+    Element* current = base + index;
+    for (uint32_t i = 0; i < count; ++i)
+    {
+        RefCounted* item = current->unknown010;
+        if (item != NULL)
+        {
+            if (InterlockedDecrement(&item->refCount) == 0)
+                item->unknown008();
+        }
+        Holder* holder = current->unknown000;
+        if (holder != NULL)
+        {
+            RefCounted* target = &holder->refCounted;
+            if ((InterlockedDecrement(&target->refCount) & 0x3ff) == 0)
+                target->unknown008();
+        }
+        ++current;
+    }
+}
+}   // namespace ns_BSTArray_DestructItems_ActionInfo_168
+
+// @f4 0x140be64e0
+namespace ns_BSTArray_DestructItems_PotentialVATSTarget {
+class MemoryManager;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+extern void MemoryManager_UpdateInitState(MemoryManager*, int*) throw();
+extern void MemoryManager_Deallocate(MemoryManager*, void*, bool) throw();
+
+class VatsEffectTarget;
+extern void VatsEffectTarget_dtor(VatsEffectTarget*) throw();
+
+class VatsEffectTarget {
+    long refCount;
+public:
+    long DecRef() {
+        return _InterlockedDecrement(&refCount);
+    }
+    ~VatsEffectTarget() { VatsEffectTarget_dtor(this); }
+    static void operator delete(void* object) {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+    }
+};
+
+template<class T> class BSTSmartPointer {
+    T* ptr;
+public:
+    ~BSTSmartPointer() {
+        T* old = ptr;
+        if (old && old->DecRef() == 0)
+            delete old;
+    }
+};
+
+namespace VATSMenuPrivate {
+    struct PotentialVATSTarget {
+        unsigned targetHandle;
+        size_t targetIndex;
+        BSTSmartPointer<VatsEffectTarget> effectTarget;
+        float distance;
+        bool selected;
+    };
+}
+
+template<class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+    void DestructItems(unsigned aiStartIndex, unsigned aiCount);
+};
+
+template<>
+// src: PC_PDB_2019 0x140be64e0
+void BSTArray<VATSMenuPrivate::PotentialVATSTarget, BSTArrayHeapAllocator>::DestructItems(
+    unsigned aiStartIndex, unsigned aiCount)
+{
+    using VATSMenuPrivate::PotentialVATSTarget;
+    PotentialVATSTarget* item = static_cast<PotentialVATSTarget*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++item)
+        item->~PotentialVATSTarget();
+}
+}   // namespace ns_BSTArray_DestructItems_PotentialVATSTarget
+
+// @f4 0x140be66a0
+namespace ns_BSTArray_DestructItems_VatsMenuObj {
+struct Element
+{
+    virtual void unknown000(int value);
+};
+
+struct ElementArray
+{
+    uint32_t flags;
+    uint8_t unknown004[4];
+    Element* elements;
+};
+
+void BSTArray_DestructItems_VatsMenuObj(ElementArray* object, uint32_t index, uint32_t count)
+{
+    Element** elements;
+    if (object->flags & 0x80000000)
+        elements = &object->elements;
+    else
+        elements = (Element**)object->elements;
+    Element** current = elements + index;
+    for (uint32_t i = 0; i < count; ++i)
+    {
+        Element* element = *current;
+        if (element != NULL)
+            element->unknown000(1);
+        ++current;
+    }
+}
+}   // namespace ns_BSTArray_DestructItems_VatsMenuObj
+
+// @f4 0x140be6700
+namespace ns_BSTArray_DestructItems_PartInfo {
+class MemoryManager;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+extern void MemoryManager_UpdateInitState(MemoryManager*, int*) throw();
+extern void MemoryManager_Deallocate(MemoryManager*, void*, bool) throw();
+
+class VatsEffectTarget;
+extern void VatsEffectTarget_dtor(VatsEffectTarget*) throw();
+
+class VatsEffectTarget {
+    long refCount;
+public:
+    long DecRef() {
+        return _InterlockedDecrement(&refCount);
+    }
+    ~VatsEffectTarget() { VatsEffectTarget_dtor(this); }
+    static void operator delete(void* object) {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+    }
+};
+
+class BSTSmartPointerIntrusiveRefCount;
+template<class T, class Policy> class BSTSmartPointer {
+    T* ptr;
+public:
+    ~BSTSmartPointer() {
+        T* old = ptr;
+        if (old && old->DecRef() == 0)
+            delete old;
+    }
+};
+
+class NiRefObject {
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+
+    void DecRefCount() {
+        const unsigned newRefCount = _InterlockedDecrement(&refCount);
+        if (newRefCount == 0)
+            DeleteThis();
+    }
+
+private:
+    long refCount;
+};
+
+template <class T> class NiPointer {
+public:
+    ~NiPointer() {
+        if (ptr)
+            ptr->DecRefCount();
+    }
+
+private:
+    T* ptr;
+};
+
+class NiAVObject : public NiRefObject {};
+class BGSBodyPart;
+class VATSMenuPrivate {
+public:
+    class PartInfo {
+        const BGSBodyPart* pPart;
+        NiPointer<NiAVObject> spPartObj;
+        BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount> spVatsEffectTarget;
+        unsigned OcclusionResults[2];
+        unsigned __int64 hPartRaycast;
+        float fPercentVisible, fChanceToHit, fChanceToHitMod;
+        bool bChanceUIDirty, bRaycastSuccess;
+    };
+};
+
+template<unsigned Bytes> class BSTSmallArrayHeapAllocator {
+protected:
+    unsigned capacity : 31;
+    unsigned isLocal : 1;
+    union {
+        void* heap;
+        unsigned char local[Bytes];
+    };
+    void* GetData() { return isLocal ? local : heap; }
+};
+
+template<class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+    void DestructItems(unsigned aiStartIndex, unsigned aiCount);
+};
+
+template<>
+// src: PC_PDB_2019 0x140be6700
+void BSTArray<VATSMenuPrivate::PartInfo, BSTSmallArrayHeapAllocator<896>>::DestructItems(
+    unsigned aiStartIndex, unsigned aiCount)
+{
+    typedef VATSMenuPrivate::PartInfo PartInfo;
+    PartInfo* item = static_cast<PartInfo*>(GetData()) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i)
+        item[i].~PartInfo();
+}
+}   // namespace ns_BSTArray_DestructItems_PartInfo
+
+// @f4 0x140be6890
+namespace ns_BSTArray_BSTTuple_float_bool_BSScrapArrayAllocator_InitialReserve {
+// Reserve the first block through the allocator functor.
+bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
+
+// A BSScrapArray of pointers: the allocator, then the element count.
+struct ScrapPointerArray {
+    BSScrapArrayAllocator allocator;  // 00
+    BSTArrayBase base;                // 18
+
+    bool BSTArray_BSTTuple_float_bool_BSScrapArrayAllocator_InitialReserve(uint32_t capacity);
+};
+
+// Reserve room for `capacity` pointers.
+bool ScrapPointerArray::BSTArray_BSTTuple_float_bool_BSScrapArrayAllocator_InitialReserve(uint32_t capacity)
+{
+    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
+    return BSTArrayBase_InitialReserve(&base, functor, capacity, sizeof(void*));
+}
+}   // namespace ns_BSTArray_BSTTuple_float_bool_BSScrapArrayAllocator_InitialReserve
+
+// @f4 0x140be68d0
+namespace ns_BSTArray_InitialReserve_BGSBodyPart {
+class ScrapArray : public BSScrapArrayAllocator
+{
+public:
+    void BSTArray_InitialReserve_BGSBodyPart(uint32_t count);
+
+    BSTArrayBase base;      // 0x18
+};
+
+// BSTArrayBase member (not declared in BSTArray.h yet): sizes the block for count items.
+void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count, uint32_t itemSize);
+
+// Reserves room for count 16-byte items.
+void ScrapArray::BSTArray_InitialReserve_BGSBodyPart(uint32_t count)
+{
+    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
+    BSTArrayBase_InitialReserve(&base, functor, count, 0x10);
+}
+}   // namespace ns_BSTArray_InitialReserve_BGSBodyPart
+
+// @f4 0x140be6910
+namespace ns_BSTArray_InitialReserve_ActionInfo_168 {
+void BSTArrayBase_InitialReserve(char*, void*, uint32_t, uint32_t);
+extern char BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_168_vftable[];
+
+// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+void BSTArray_InitialReserve_ActionInfo_168(char* arg0, uint32_t arg1)
+{
+    struct Local20 {
+        char* f0;
+        char* f8;
+    };
+    Local20 out1;
+    out1.f8 = arg0;
+    out1.f0 = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_168_vftable;
+    BSTArrayBase_InitialReserve((arg0 + 0xB0), &out1, arg1, 0x38);
+}
+}   // namespace ns_BSTArray_InitialReserve_ActionInfo_168
+
+// @f4 0x140be6950
+namespace ns_BSTArray_InitialReserve_3_2944 {
+// Small-array heap allocator whose inline buffer holds 16 elements of 184 bytes.
+// src: RTTI (vtable ??_7?$BSTArrayAllocatorFunctor@V?$BSTSmallArrayHeapAllocator@$0LIA@@@@@6B@)
+template <int InlineBytes>
+class BSTSmallArrayHeapAllocator {
+public:
+    uint8_t inlineBuffer[InlineBytes];
+    void* heapBlock;
+};
+
+// Grows an array's storage.  src: modding community (BSTArrayBase methods)
+extern "C" void BSTArrayBase_InitialReserve(void* array, BSTArrayBase::IAllocatorFunctor* allocator,
+                              uint32_t count, uint32_t itemSize);
+
+// The allocator occupies the first 0xb88 bytes of the object; the array follows it.
+// src: RTTI (allocator type) and the accessed offsets
+struct SmallArrayOwner {
+    BSTSmallArrayHeapAllocator<2944> allocator;
+    BSTArrayBase array;
+
+    void BSTArray_InitialReserve_3_2944(uint32_t count);
+};
+
+void SmallArrayOwner::BSTArray_InitialReserve_3_2944(uint32_t count)
+{
+    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<2944> > functor(&allocator);
+    BSTArrayBase_InitialReserve(&array, &functor, count, 0xb8);
+}
+}   // namespace ns_BSTArray_InitialReserve_3_2944
+
+// @f4 0x140be6990
+namespace ns_BSTArray_InitialReserve_VatsMenuObj {
+void BSTArrayBase_InitialReserve(char*, void*, uint32_t, uint32_t);
+extern char BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_128_vftable[];
+
+// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+void BSTArray_InitialReserve_VatsMenuObj(char* arg0, uint32_t arg1)
+{
+    struct Local20 {
+        char* f0;
+        char* f8;
+    };
+    Local20 out1;
+    out1.f8 = arg0;
+    out1.f0 = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_128_vftable;
+    BSTArrayBase_InitialReserve((arg0 + 0x88), &out1, arg1, 8);
+}
+}   // namespace ns_BSTArray_InitialReserve_VatsMenuObj
+
+// @f4 0x140be69d0
+namespace ns_BSTArray_InitialReserve_PartInfo {
+void BSTArrayBase_InitialReserve(char*, void*, uint32_t, uint32_t);
+extern char BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_896_vftable[];
+
+// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+void BSTArray_InitialReserve_PartInfo(char* arg0, uint32_t arg1)
+{
+    struct Local20 {
+        char* f0;
+        char* f8;
+    };
+    Local20 out1;
+    out1.f8 = arg0;
+    out1.f0 = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_896_vftable;
+    BSTArrayBase_InitialReserve((arg0 + 0x388), &out1, arg1, 0x38);
+}
+}   // namespace ns_BSTArray_InitialReserve_PartInfo
+
+// @f4 0x140be6a10
+namespace ns_BSTArray_bool_BSTSmallArrayHeapAllocator_26_InitialReserve {
+// A heap block with room for N bytes of inline storage.  src: RTTI (class key and template argument)
+template <uint32_t N>
+class BSTSmallArrayHeapAllocator {
+public:
+    uint32_t capacityAndFlags;
+    union {
+        void* heap;
+        char local[N];
+    } storage;
+};
+
+// A byte array with 26 bytes of inline storage.
+struct BSTSmallByteArray : BSTSmallArrayHeapAllocator<26> {
+    BSTArrayBase base;
+};
+
+void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity,
+                   uint32_t itemSize);
+
+// src: reasoned name (grows the small byte array to hold at least capacity items)
+void BSTSmallByteArray_Reserve(BSTSmallByteArray* array, uint32_t capacity)
+{
+    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<26> > functor(array);
+    BSTArrayBase_InitialReserve(&array->base, functor, capacity, 1);
+}
+}   // namespace ns_BSTArray_bool_BSTSmallArrayHeapAllocator_26_InitialReserve
+
+// @f4 0x140be6a50
+namespace ns_BSTArray_BSTTuple_float_bool_BSScrapArrayAllocator_InitialSetup {
+uint64_t BSTArrayBase_InitialReserve(uint64_t, uint64_t, uint32_t, uint32_t);
+
+extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
+
+void BSTArray_BSTTuple_float_bool_BSScrapArrayAllocator_InitialSetup(uint64_t arg1, uint32_t arg2, uint32_t arg3)
+{
+    struct LocalHelperState1 {
+        uint64_t value1;
+        uint64_t value2;
+    };
+    LocalHelperState1 localState1;
+    localState1.value2 = arg1;
+    *reinterpret_cast<uint32_t*>(arg1 + 0x18) = 0;
+    localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable);
+    const uint64_t callResult1 = BSTArrayBase_InitialReserve(arg1 + 0x18, reinterpret_cast<uintptr_t>(&localState1), (arg2 > arg3) ? arg2 : arg3, 8);
+    if (!(static_cast<uint8_t>(callResult1) == 0)) {
+        if (!(arg3 == 0)) {
+            *reinterpret_cast<uint32_t*>(arg1 + 0x18) = arg3;
+            return;
+        }
+        return;
+    }
+    return;
+}
+}   // namespace ns_BSTArray_BSTTuple_float_bool_BSScrapArrayAllocator_InitialSetup
+
+// @f4 0x140be6ab0
+namespace ns_VATSMenuPrivate_PartInfo_IssueOcclusionQueries {
+void VatsEffectTarget_CreateOcclusionQueries(char*);
+void TaskQueueInterface_QueueVATSOcclusionQuery(char*, char*);
+void VATSMenuPrivate_PartInfo_IssueRaycast(char*);
+extern char* TaskQueueInterface_pInstance;
+
+// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+void VATSMenuPrivate_PartInfo_IssueOcclusionQueries(char* arg0)
+{
+    char* value1 = *reinterpret_cast<char**>((arg0 + 0x10));
+    char* value2 = *reinterpret_cast<char**>((value1 + 0x88));
+    if (value2 == 0) {
+        char* value3 = *reinterpret_cast<char**>((value1 + 0x90));
+        if (value3 == 0) {
+            VatsEffectTarget_CreateOcclusionQueries(value1);
+            char* value5 = TaskQueueInterface_pInstance;
+            TaskQueueInterface_QueueVATSOcclusionQuery(value5, (arg0 + 0x10));
+        }
+    }
+    VATSMenuPrivate_PartInfo_IssueRaycast(arg0);
+}
+}   // namespace ns_VATSMenuPrivate_PartInfo_IssueOcclusionQueries
+
+// @f4 0x140be6b00
+#pragma push_macro("g_vectorfConstants")
+#pragma push_macro("hkSse_floatTwo")
+namespace ns_VATSMenuPrivate_PartInfo_IssueRaycast {
+#define g_vectorfConstants g_vectorfConstants_2
+#define hkSse_floatTwo hkMath_hkSse_floatTwo
+
+extern __declspec(align(16)) const __m128 vBS2HkScaleSC_VATSMenu;
+extern __declspec(align(16)) const __m128 DirectX_g_XMMask3;
+extern float fBS2HkScaleSC_VATSMenu;
+
+class NiPoint3 {
+public:
+    float x, y, z;
+    NiPoint3() {}
+    NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
+    NiPoint3& operator=(const NiPoint3& p) {
+        x = p.x;
+        y = p.y;
+        z = p.z;
+        return *this;
+    }
+};
+struct __declspec(align(16)) NiPoint3A : NiPoint3 {
+    NiPoint3A() {}
+    hkVector4f ToHavok() const {
+        hkVector4f result;
+        result.m_quad = _mm_and_ps(_mm_mul_ps(_mm_load_ps(&x), vBS2HkScaleSC_VATSMenu), DirectX_g_XMMask3);
+        return result;
+    }
+};
+
+template<class T>
+class NiPointer {
+public:
+    T* ptr;
+    operator bool() const { return ptr != 0; }
+    T* operator->() const { return ptr; }
+};
+struct NiTransform {
+    float rotate[12];
+    NiPoint3 translate;
+    float scale;
+};
+class NiAVObject : public NiRefObject {
+public:
+    char pad10[0x70 - 0x10];
+    NiTransform world;
+};
+
+class PlayerCamera {
+public:
+    bool GetCameraPosition(NiPoint3& arPosition, bool abAddPlayerPos) throw();
+};
+extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
+
+struct bhkCollisionQueryResultHandle {
+    unsigned long long data;
+    bhkCollisionQueryResultHandle() {}
+};
+
+struct hkcdRay;
+static __forceinline void hkcdRay_setDirection(const hkVector4f& direction, const hkSimdFloat32& fraction, hkcdRay* __restrict ray);
+struct hkcdRay {
+    hkVector4f m_origin, m_direction, m_invDirection;
+    __forceinline void setEndPoints(const hkVector4f& start, const hkVector4f& end, const hkSimdFloat32& fraction = hkSimdFloat32::getConstant(HK_QUADREAL_1)) {
+        hkVector4f direction;
+        direction.setSub(end, start);
+        hkcdRay_setDirection(direction, fraction, this);
+        m_origin = start;
+    }
+};
+static __forceinline void hkcdRay_setDirection(const hkVector4f& direction, const hkSimdFloat32& fraction, hkcdRay* __restrict ray) {
+    hkVector4f directionV;
+    directionV.setXYZ_W(direction, fraction);
+    directionV.zeroIfTrue(directionV.equalZero());
+    hkVector4f invDirection;
+    invDirection.setReciprocal<HK_ACC_23_BIT, HK_DIV_SET_MAX>(directionV);
+    invDirection.setInt24W(int(directionV.greaterEqualZero().getMask<hkVector4ComparisonMask::MASK_XYZ>()));
+    ray->m_direction = directionV;
+    ray->m_invDirection = invDirection;
+}
+class hknpCollisionFilter;
+struct hknpQueryFilterData {
+    hkHandle<unsigned short, 0xffff, struct MaterialTag> m_materialId;
+    hkPadSpu<unsigned> m_collisionFilterInfo;
+    hkPadSpu<hkUlong> m_userData;
+    hknpQueryFilterData() : m_materialId(hkHandle<unsigned short, 0xffff, struct MaterialTag>::invalid()), m_collisionFilterInfo(0), m_userData(0) {}
+};
+struct hknpCollisionQuery {
+    hkPadSpu<hknpCollisionFilter*> m_filter;
+    hknpQueryFilterData m_filterData;
+    hkUint8 m_levelOfDetail;
+    hknpCollisionQuery() { m_filter = 0; m_levelOfDetail = 0; }
+};
+struct hknpRayCastQuery : hknpCollisionQuery {
+    hkcdRay m_ray;
+    unsigned m_flags;
+    hknpRayCastQuery() : m_flags(0) {}
+    hknpRayCastQuery(const hkVector4f& start, const hkVector4f& end) { m_ray.setEndPoints(start, end); m_flags = 0; }
+};
+
+class bhkCollisionQueryRequest {
+public:
+    bhkCollisionQueryRequest(const hknpRayCastQuery& query, unsigned char type) throw();
+    char pad00[0x30];
+    unsigned long long layerMask;
+    hkRefPtr<hkReferencedObject> userData;
+    char pad40[0x44 - 0x40];
+    unsigned pad44 : 7;
+    unsigned flag : 1;
+    unsigned pad45 : 24;
+};
+namespace bhkCollisionQuery {
+bhkCollisionQueryResultHandle RequestQuery(const bhkCollisionQueryRequest& req) throw();
+}
+
+class CFilter {
+public:
+    CFilter() {}
+    unsigned short layer;
+    unsigned short group;
+};
+class Actor {
+public:
+    CFilter GetCollisionFilter() const throw();
+};
+extern Actor* pPlayer_2;
+
+class BGSBodyPart;
+class VatsEffectTarget;
+struct BSTSmartPointerIntrusiveRefCount;
+template<class T, class RefMan>
+class BSTSmartPointer {
+public:
+    T* ptr;
+};
+
+namespace VATSMenuPrivate {
+struct PartInfo {
+    const BGSBodyPart* pPart;
+    NiPointer<NiAVObject> spPartObj;
+    BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount> spVatsEffectTarget;
+    unsigned OcclusionResults[2];
+    bhkCollisionQueryResultHandle hPartRaycast;
+    float fPercentVisible;
+    float fChanceToHit;
+    float fChanceToHitMod;
+    bool bChanceUIDirty;
+    bool bRaycastSuccess;
+    void IssueRaycast();
+};
+}
+
+// src: PC_PDB_2019 0x140be6b00
+void VATSMenuPrivate::PartInfo::IssueRaycast() {
+    if (spPartObj) {
+        NiPoint3A camPos;
+        BSTSingletonSDMBase_pinstanceS_PlayerCamera->GetCameraPosition(camPos, true);
+        hkVector4f raycastToHK;
+        raycastToHK(0) = spPartObj->world.translate.x * fBS2HkScaleSC_VATSMenu;
+        raycastToHK(1) = spPartObj->world.translate.y * fBS2HkScaleSC_VATSMenu;
+        raycastToHK(2) = spPartObj->world.translate.z * fBS2HkScaleSC_VATSMenu;
+        raycastToHK(3) = 0.0f;
+        hknpRayCastQuery raycastInput(camPos.ToHavok(), raycastToHK);
+        raycastInput.m_filterData.m_collisionFilterInfo = pPlayer_2->GetCollisionFilter().group << 16;
+        bhkCollisionQueryRequest req(raycastInput, 1);
+        req.flag = 0;
+        req.layerMask = 0x28026616;
+        req.flag = 1;
+        hPartRaycast = bhkCollisionQuery::RequestQuery(req);
+    }
+}
+}   // namespace ns_VATSMenuPrivate_PartInfo_IssueRaycast
+#pragma pop_macro("g_vectorfConstants")
+#pragma pop_macro("hkSse_floatTwo")
+
+// @f4 0x140be6cf0
+namespace ns_BSTArray_MoveItems_BSTSmallArray {
+struct BSTSmallArrayVATSMenuPrivate_ActionInfo3;  // BSTSmallArray<VATSMenuPrivate::ActionInfo,3>
+
+// A BSTArray block that keeps up to LocalSize bytes in the object itself.  src: RTTI
+template <uint32_t LocalSize>
+class BSTSmallArrayHeapAllocator {
+public:
+    // The capacity without the "items are local" flag (the top bit).  src: reasoned
+    uint32_t GetCapacity() const { return capacityAndFlag & 0x7FFFFFFF; }
+
+    uint32_t capacityAndFlag;
+    union {
+        void* heapData;
+        uint8_t localData[LocalSize];
+    };
+};
+
+// BSTArray<BSTSmallArray<VATSMenuPrivate::ActionInfo,3>, BSTSmallArrayHeapAllocator<2944>>
+struct BSTSmallArrayVATSMenuPrivate_ActionInfo3ArraySmall2944 : BSTSmallArrayHeapAllocator<2944>, BSTArrayBase {
+    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+    // The items: the local storage while the flag is set, else the heap block.  src: reasoned
+    void* GetData() { return (capacityAndFlag & 0x80000000) ? static_cast<void*>(localData) : heapData; }
+};
+
+// Moves count items from srcIndex to destIndex inside the block.
+void BSTSmallArrayVATSMenuPrivate_ActionInfo3ArraySmall2944::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+{
+    BSTArrayBase::MoveItems(GetData(), destIndex, srcIndex, count, 184  /* sizeof(BSTSmallArray<VATSMenuPrivate::ActionInfo,3>) */);
+}
+}   // namespace ns_BSTArray_MoveItems_BSTSmallArray
+
+// @f4 0x140be6d30
+namespace ns_BSTEventSource_ShowingVATSCritAnim_Notify {
+void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
+
+// BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
+extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
+extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
+
+// A BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>, its vtable set by hand.
+struct Unknown_Functor {
+    const void* const* vtable;
+    BSTArrayHeapAllocator* allocator;
+};
+
+template <class T>
+inline T Min(T a, T b) { return a < b ? a : b; }
+
+// A position in a BSTArray.
+template <class T>
+class BSTArrayIterator {
+public:
+    explicit BSTArrayIterator(T* item) : item(item) {}
+    T*& Get() { return item; }
+    T& operator*() const { return *item; }
+    BSTArrayIterator& operator++()
+    {
+        ++Get();
+        return *this;
+    }
+    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
+
+    T* item;
+};
+
+// A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
+template <class T>
+class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
+public:
+    BSTArrayIterator<T> begin()
+    {
+        T* first = nullptr;
+        if (size) {
+            first = static_cast<T*>(data);
+        }
+        return BSTArrayIterator<T>(first);
+    }
+    BSTArrayIterator<T> end()
+    {
+        T* last;
+        if (size == 0) {
+            last = nullptr;
+        } else {
+            last = static_cast<T*>(data) + size;
+        }
+        return BSTArrayIterator<T>(last);
+    }
+
+    uint32_t GetItemIndex(const T& item) const
+    {
+        uint32_t index = (uint32_t)-1;
+        for (uint32_t i = 0; i < size && index == (uint32_t)-1; ++i) {
+            if (static_cast<T*>(data)[i] == item) {
+                index = i;
+            }
+        }
+        return index;
+    }
+
+    void Add(const T& item)
+    {
+        Unknown_Functor functor;
+        functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+        functor.allocator = this;
+        uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(T));
+        functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
+        if (index != (uint32_t)-1) {
+            T* slot = static_cast<T*>(data) + index;
+            if (slot) {
+                *slot = item;
+            }
+        }
+    }
+
+    void Clear()
+    {
+        if (data) {
+            size = 0;
+        }
+    }
+
+    void RemoveFast(uint32_t index)
+    {
+        uint32_t moved = 1;
+        uint32_t count = size - index - 1;
+        if (count < moved) {
+            moved = count;
+        }
+        MoveItems(data, index, size - moved, moved, sizeof(T));
+        --size;
+    }
+};
+
+class UnknownEvent;
+class Unknown;
+
+// A receiver of events.  src: RTTI (BSTEventSink)
+class UnknownSink {
+public:
+    virtual ~UnknownSink();
+    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+};
+
+// An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
+// src: RTTI (BSTEventSource)
+class Unknown {
+public:
+    BSSpinLock lock;
+    BSTArray<UnknownSink*> sinks;
+    BSTArray<UnknownSink*> pendingRegisters;
+    BSTArray<UnknownSink*> pendingUnregisters;
+    int8_t notifying;
+
+    void BSTEventSource_ShowingVATSCritAnim_Notify(const UnknownEvent* event);
+};
+
+// Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
+// unregistered meanwhile; a sink that returns non-zero stops the notification.
+void Unknown::BSTEventSource_ShowingVATSCritAnim_Notify(const UnknownEvent* event)
+{
+    BSSpinLock_Lock(&lock, nullptr);
+    if (!notifying && pendingRegisters.size) {
+        for (auto& sink : pendingRegisters) {
+            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
+                sinks.Add(sink);
+            }
+        }
+        pendingRegisters.Clear();
+    }
+    ++notifying;
+    for (auto& sink : sinks) {
+        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+            if (sink->ProcessEvent(event, this)) {
+                break;
+            }
+        }
+    }
+    if (!--notifying && pendingUnregisters.size) {
+        for (auto& sink : pendingUnregisters) {
+            uint32_t index = sinks.GetItemIndex(sink);
+            if (index != (uint32_t)-1) {
+                sinks.RemoveFast(index);
+            }
+        }
+        pendingUnregisters.Clear();
+    }
+    lock.Unlock();
+}
+}   // namespace ns_BSTEventSource_ShowingVATSCritAnim_Notify
+
+// @f4 0x140be7030
+namespace ns_BSTEventSource_VATSCommandTargetEvent_Notify {
+void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
+
+// BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
+extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
+extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
+
+// A BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>, its vtable set by hand.
+struct Unknown_Functor {
+    const void* const* vtable;
+    BSTArrayHeapAllocator* allocator;
+};
+
+template <class T>
+inline T Min(T a, T b) { return a < b ? a : b; }
+
+// A position in a BSTArray.
+template <class T>
+class BSTArrayIterator {
+public:
+    explicit BSTArrayIterator(T* item) : item(item) {}
+    T*& Get() { return item; }
+    T& operator*() const { return *item; }
+    BSTArrayIterator& operator++()
+    {
+        ++Get();
+        return *this;
+    }
+    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
+
+    T* item;
+};
+
+// A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
+template <class T>
+class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
+public:
+    BSTArrayIterator<T> begin()
+    {
+        T* first = nullptr;
+        if (size) {
+            first = static_cast<T*>(data);
+        }
+        return BSTArrayIterator<T>(first);
+    }
+    BSTArrayIterator<T> end()
+    {
+        T* last;
+        if (size == 0) {
+            last = nullptr;
+        } else {
+            last = static_cast<T*>(data) + size;
+        }
+        return BSTArrayIterator<T>(last);
+    }
+
+    uint32_t GetItemIndex(const T& item) const
+    {
+        uint32_t index = (uint32_t)-1;
+        for (uint32_t i = 0; i < size && index == (uint32_t)-1; ++i) {
+            if (static_cast<T*>(data)[i] == item) {
+                index = i;
+            }
+        }
+        return index;
+    }
+
+    void Add(const T& item)
+    {
+        Unknown_Functor functor;
+        functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+        functor.allocator = this;
+        uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(T));
+        functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
+        if (index != (uint32_t)-1) {
+            T* slot = static_cast<T*>(data) + index;
+            if (slot) {
+                *slot = item;
+            }
+        }
+    }
+
+    void Clear()
+    {
+        if (data) {
+            size = 0;
+        }
+    }
+
+    void RemoveFast(uint32_t index)
+    {
+        uint32_t moved = 1;
+        uint32_t count = size - index - 1;
+        if (count < moved) {
+            moved = count;
+        }
+        MoveItems(data, index, size - moved, moved, sizeof(T));
+        --size;
+    }
+};
+
+class UnknownEvent;
+class Unknown;
+
+// A receiver of events.  src: RTTI (BSTEventSink)
+class UnknownSink {
+public:
+    virtual ~UnknownSink();
+    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+};
+
+// An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
+// src: RTTI (BSTEventSource)
+class Unknown {
+public:
+    BSSpinLock lock;
+    BSTArray<UnknownSink*> sinks;
+    BSTArray<UnknownSink*> pendingRegisters;
+    BSTArray<UnknownSink*> pendingUnregisters;
+    int8_t notifying;
+
+    void BSTEventSource_VATSCommandTargetEvent_Notify(const UnknownEvent* event);
+};
+
+// Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
+// unregistered meanwhile; a sink that returns non-zero stops the notification.
+void Unknown::BSTEventSource_VATSCommandTargetEvent_Notify(const UnknownEvent* event)
+{
+    BSSpinLock_Lock(&lock, nullptr);
+    if (!notifying && pendingRegisters.size) {
+        for (auto& sink : pendingRegisters) {
+            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
+                sinks.Add(sink);
+            }
+        }
+        pendingRegisters.Clear();
+    }
+    ++notifying;
+    for (auto& sink : sinks) {
+        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+            if (sink->ProcessEvent(event, this)) {
+                break;
+            }
+        }
+    }
+    if (!--notifying && pendingUnregisters.size) {
+        for (auto& sink : pendingUnregisters) {
+            uint32_t index = sinks.GetItemIndex(sink);
+            if (index != (uint32_t)-1) {
+                sinks.RemoveFast(index);
+            }
+        }
+        pendingUnregisters.Clear();
+    }
+    lock.Unlock();
+}
+}   // namespace ns_BSTEventSource_VATSCommandTargetEvent_Notify
+
+// @f4 0x140be7330
+namespace ns_BSTEventSource_VATSForcedEnemyHealthPercentEvent_Notify {
+void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
+
+// BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
+extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
+extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
+
+// A BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>, its vtable set by hand.
+struct Unknown_Functor {
+    const void* const* vtable;
+    BSTArrayHeapAllocator* allocator;
+};
+
+template <class T>
+inline T Min(T a, T b) { return a < b ? a : b; }
+
+// A position in a BSTArray.
+template <class T>
+class BSTArrayIterator {
+public:
+    explicit BSTArrayIterator(T* item) : item(item) {}
+    T*& Get() { return item; }
+    T& operator*() const { return *item; }
+    BSTArrayIterator& operator++()
+    {
+        ++Get();
+        return *this;
+    }
+    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
+
+    T* item;
+};
+
+// A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
+template <class T>
+class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
+public:
+    BSTArrayIterator<T> begin()
+    {
+        T* first = nullptr;
+        if (size) {
+            first = static_cast<T*>(data);
+        }
+        return BSTArrayIterator<T>(first);
+    }
+    BSTArrayIterator<T> end()
+    {
+        T* last;
+        if (size == 0) {
+            last = nullptr;
+        } else {
+            last = static_cast<T*>(data) + size;
+        }
+        return BSTArrayIterator<T>(last);
+    }
+
+    uint32_t GetItemIndex(const T& item) const
+    {
+        uint32_t index = (uint32_t)-1;
+        for (uint32_t i = 0; i < size && index == (uint32_t)-1; ++i) {
+            if (static_cast<T*>(data)[i] == item) {
+                index = i;
+            }
+        }
+        return index;
+    }
+
+    void Add(const T& item)
+    {
+        Unknown_Functor functor;
+        functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+        functor.allocator = this;
+        uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(T));
+        functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
+        if (index != (uint32_t)-1) {
+            T* slot = static_cast<T*>(data) + index;
+            if (slot) {
+                *slot = item;
+            }
+        }
+    }
+
+    void Clear()
+    {
+        if (data) {
+            size = 0;
+        }
+    }
+
+    void RemoveFast(uint32_t index)
+    {
+        uint32_t moved = 1;
+        uint32_t count = size - index - 1;
+        if (count < moved) {
+            moved = count;
+        }
+        MoveItems(data, index, size - moved, moved, sizeof(T));
+        --size;
+    }
+};
+
+class UnknownEvent;
+class Unknown;
+
+// A receiver of events.  src: RTTI (BSTEventSink)
+class UnknownSink {
+public:
+    virtual ~UnknownSink();
+    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+};
+
+// An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
+// src: RTTI (BSTEventSource)
+class Unknown {
+public:
+    BSSpinLock lock;
+    BSTArray<UnknownSink*> sinks;
+    BSTArray<UnknownSink*> pendingRegisters;
+    BSTArray<UnknownSink*> pendingUnregisters;
+    int8_t notifying;
+
+    void BSTEventSource_VATSForcedEnemyHealthPercentEvent_Notify(const UnknownEvent* event);
+};
+
+// Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
+// unregistered meanwhile; a sink that returns non-zero stops the notification.
+void Unknown::BSTEventSource_VATSForcedEnemyHealthPercentEvent_Notify(const UnknownEvent* event)
+{
+    BSSpinLock_Lock(&lock, nullptr);
+    if (!notifying && pendingRegisters.size) {
+        for (auto& sink : pendingRegisters) {
+            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
+                sinks.Add(sink);
+            }
+        }
+        pendingRegisters.Clear();
+    }
+    ++notifying;
+    for (auto& sink : sinks) {
+        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+            if (sink->ProcessEvent(event, this)) {
+                break;
+            }
+        }
+    }
+    if (!--notifying && pendingUnregisters.size) {
+        for (auto& sink : pendingUnregisters) {
+            uint32_t index = sinks.GetItemIndex(sink);
+            if (index != (uint32_t)-1) {
+                sinks.RemoveFast(index);
+            }
+        }
+        pendingUnregisters.Clear();
+    }
+    lock.Unlock();
+}
+}   // namespace ns_BSTEventSource_VATSForcedEnemyHealthPercentEvent_Notify
+
+// @f4 0x140be7630
+namespace ns_BSWeightedRandom_BGSBodyPartDefs_LIMB_ENUM_26_PickResult {
+uint32_t BSRandom_UnsignedInt_uint(uint32_t value) throw();
+
+struct Weights
+{
+    uint32_t values[26];        // 0x00
+    uint32_t counts[1];         // 0x68
+    uint32_t pad6c[0xd0 / 4 - 0x1b];
+    uint32_t seed;              // 0xd0
+    uint32_t count;             // 0xd4
+};
+
+uint32_t BSWeightedRandom_BGSBodyPartDefs_LIMB_ENUM_26_PickResult(Weights* self)
+{
+    uint32_t roll = BSRandom_UnsignedInt_uint(self->seed);
+    uint32_t result = 0;
+    for (uint32_t i = 0; i < self->count; ++i)
+    {
+        uint32_t c = self->counts[i];
+        if (roll < c)
+        {
+            result = self->values[i];
+            break;
+        }
+        roll -= c;
+    }
+    return result;
+}
+}   // namespace ns_BSWeightedRandom_BGSBodyPartDefs_LIMB_ENUM_26_PickResult
+
+// @f4 0x140be7680
+namespace ns_VATSMenuPrivate_ThumbstickInputHandler_Process {
+extern float fDirectionalDeadzone_uValue_str;
+extern float appTimer_fRealTimeDelta;
+extern uint64_t NiPoint2_ZERO;
+
+struct Vector
+{
+    uint64_t unknown000;
+    float unknown008;
+    bool unknown00c;
+};
+
+struct Components
+{
+    float x;
+    float y;
+};
+
+void VATSMenuPrivate_ThumbstickInputHandler_Process(Vector* object, float x, float y)
+{
+    Components components;
+    components.x = x;
+    components.y = y;
+    float lengthSquared = x * x + y * y;
+    float limit = fDirectionalDeadzone_uValue_str * fDirectionalDeadzone_uValue_str;
+    if (lengthSquared >= limit)
+    {
+        float distance = appTimer_fRealTimeDelta + object->unknown008;
+        uint64_t* source = object->unknown00c == 0 ? &NiPoint2_ZERO : (uint64_t*)&components;
+        object->unknown008 = distance;
+        object->unknown000 = *source;
+    }
+    else
+    {
+        object->unknown008 = 0.0f;
+        uint64_t initial = NiPoint2_ZERO;
+        object->unknown00c = true;
+        object->unknown000 = initial;
+    }
+}
+}   // namespace ns_VATSMenuPrivate_ThumbstickInputHandler_Process
+
+// @f4 0x140be7790
+namespace ns_VATSMenuPrivate_PartInfo_ProcessOcclusionQueries {
+struct bhkCollisionQueryRequest;
+
+struct bhkCollisionQueryResultHandle
+{
+    uint64_t ullData;
+};
+
+struct bhkCollisionQueryResult
+{
+    const void* pCollisionResultA;
+    uint32_t uiResultSize;
+    int32_t eQueryType;
+};
+
+struct EffectTarget
+{
+    uint8_t pad[0x98];
+    uint32_t m98; // +0x98
+    uint32_t m9c; // +0x9c
+};
+
+struct PartInfo
+{
+    const void* pPart;
+    void* spPartObj;
+    EffectTarget* spVatsEffectTarget;
+    uint32_t OcclusionResults[2];
+    bhkCollisionQueryResultHandle hPartRaycast;
+    float fPercentVisible;
+    float fChanceToHit;
+    float fChanceToHitMod;
+    bool bChanceUIDirty;
+    bool bRaycastSuccess;
+
+    bool ProcessOcclusionQueries() const;
+};
+
+struct BodyInfo
+{
+    uint32_t shapeKey;
+    uint16_t materialId;
+    uint16_t pad;
+    uint32_t bodyId;
+    uint32_t filterInfo;
+    uint64_t userData;
+};
+
+struct CollectorHit
+{
+    __m128 position;
+    __m128 normal;
+    uint32_t fraction;
+    uint32_t pad24;
+    BodyInfo queryBodyInfo;
+    BodyInfo hitBodyInfo;
+    uint64_t tail;
+};
+
+extern unsigned char hknpAllHitsCollector_vftable[];
+extern float real_3f800000;
+extern __m128 g_vectorfConstants_34_m128_f32_0;
+extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
+extern void* VATSGlassOccludeMaterial_pForm;
+extern void* pPlayer_2;
+
+struct Collector
+{
+    void** vtablePtr;
+    int32_t hints;
+    uint32_t padC;
+    __m128 earlyOut;
+    void* data;
+    int32_t size;
+    int32_t capacity;
+    CollectorHit hits[10];
+
+    Collector()
+        : hints(0),
+          vtablePtr((void**)hknpAllHitsCollector_vftable),
+          capacity((int32_t)0x8000000a),
+          data((void*)hits)
+    {
+    }
+};
+
+int bhkCollisionQuery_GetResults(const bhkCollisionQueryResultHandle&, bhkCollisionQueryResult&, bhkCollisionQueryRequest*);
+bool bhkCollisionQueryResult_HasHit(const bhkCollisionQueryResult&);
+bool bhkCollisionQueryResult_FillCollector(const bhkCollisionQueryResult&, void*);
+void* TESObjectCELL_GetbhkWorld(void*);
+void* hknpThreadSafetyCheck_acquireReadAccess(void*);
+void hknpThreadSafetyCheck_releaseReadAccess(void*);
+uint32_t bhkUtilFunctions_GetMaterialForShape(const void*, uint32_t);
+void VATSMenuPrivate_PartInfo_IssueRaycast(PartInfo*);
+
+bool PartInfo::ProcessOcclusionQueries() const
+{
+    PartInfo* part = const_cast<PartInfo*>(this);
+    bool result = true;
+    uint32_t first = part->spVatsEffectTarget->m98;
+    if (first < 0xffffffffU)
+        part->OcclusionResults[0] = first;
+
+    uint32_t second = part->spVatsEffectTarget->m9c;
+    if (second < 0xffffffffU)
+        part->OcclusionResults[1] = second;
+
+    uint32_t count = part->OcclusionResults[0];
+    uint32_t visible = part->OcclusionResults[1];
+    if (count < 0xffffffffU && visible < 0xffffffffU)
+    {
+        if (count != 0)
+        {
+            float ratio = (float)visible / (float)count;
+            float percent = real_3f800000;
+            if (!(ratio > percent))
+                percent = ratio;
+            part->fPercentVisible = percent;
+        }
+        else
+        {
+            part->fPercentVisible = 0.0f;
+        }
+    }
+    else
+    {
+        result = false;
+    }
+
+    if (part->hPartRaycast.ullData != 0xffffffffffffffffULL)
+    {
+        bhkCollisionQueryResult queryResult = { 0, 0, 7 };
+        int state = bhkCollisionQuery_GetResults(part->hPartRaycast, queryResult, 0);
+
+        if (state == 1)
+        {
+            part->bRaycastSuccess = state != 0;
+            if (bhkCollisionQueryResult_HasHit(queryResult) && VATSGlassOccludeMaterial_pForm != 0)
+            {
+                Collector tempRayCollector;
+                __m128 zero = _mm_setzero_ps();
+
+                int remaining = 9;
+                uint16_t materialId = 0xffff;
+                CollectorHit* hit = tempRayCollector.hits;
+                do
+                {
+                    --remaining;
+                    hit->tail = 0;
+                    hit->position = zero;
+                    hit->normal = zero;
+                    hit->fraction = 0x7f7fffee;
+                    hit->queryBodyInfo.shapeKey = 0x7fffffff;
+                    hit->queryBodyInfo.bodyId = 0xffffffff;
+                    hit->queryBodyInfo.materialId = materialId;
+                    hit->queryBodyInfo.filterInfo = 0;
+                    hit->queryBodyInfo.userData = 0;
+                    hit->hitBodyInfo.shapeKey = 0x7fffffff;
+                    hit->hitBodyInfo.bodyId = 0xffffffff;
+                    hit->hitBodyInfo.materialId = materialId;
+                    hit->hitBodyInfo.filterInfo = 0;
+                    hit->hitBodyInfo.userData = 0;
+                    ++hit;
+                } while (remaining >= 0);
+
+                tempRayCollector.earlyOut = g_vectorfConstants_34_m128_f32_0;
+                tempRayCollector.size = 0;
+                bhkCollisionQueryResult_FillCollector(queryResult, &tempRayCollector);
+
+                uint8_t* hits = (uint8_t*)tempRayCollector.data;
+                void* cell = *(void**)((uint8_t*)pPlayer_2 + 0xb8);
+                if (cell != 0)
+                {
+                    void* world = TESObjectCELL_GetbhkWorld(cell);
+                    if (world != 0)
+                    {
+                        void* physicsSystem = *(void**)((uint8_t*)world + 0x60);
+                        if (physicsSystem != 0)
+                        {
+                            int32_t index = *(int32_t*)(hits + 0x40);
+                            void* safety = (uint8_t*)physicsSystem + 0x690;
+                            hknpThreadSafetyCheck_acquireReadAccess(safety);
+                            uint8_t* bodyData = *(uint8_t**)((uint8_t*)physicsSystem + 0x20) +
+                                static_cast<int64_t>(index) * 0x90;
+                            hknpThreadSafetyCheck_releaseReadAccess(safety);
+
+                            void* shape = *(void**)(bodyData + 0x48);
+                            if (shape != 0)
+                            {
+                                uint32_t material = *(uint32_t*)((uint8_t*)VATSGlassOccludeMaterial_pForm + 0x68);
+                                part->bRaycastSuccess =
+                                    bhkUtilFunctions_GetMaterialForShape(shape, *(uint32_t*)(hits + 0x48)) != material;
+                            }
+                        }
+                    }
+                }
+
+                tempRayCollector.size = 0;
+                tempRayCollector.earlyOut = g_vectorfConstants_34_m128_f32_0;
+                tempRayCollector.vtablePtr = (void**)hknpAllHitsCollector_vftable;
+                if (tempRayCollector.capacity >= 0)
+                {
+                    static_cast<hkMemoryAllocator&>(hkContainerHeapAllocator_s_alloc).bufFree(tempRayCollector.data,
+                        (tempRayCollector.capacity & 0x3fffffff) * sizeof(CollectorHit));
+                }
+            }
+
+            part->hPartRaycast.ullData = 0xffffffffffffffffULL;
+            return result;
+        }
+
+        if (state == 2)
+            return false;
+
+        if (state == 3)
+            VATSMenuPrivate_PartInfo_IssueRaycast(part);
+    }
+
+    return result;
+}
+}   // namespace ns_VATSMenuPrivate_PartInfo_ProcessOcclusionQueries
+
+// @f4 0x140be7a70
+namespace ns_ActorValue_QAP_RATE_MULT {
+// ActorValue_QAP_RATE_MULT: the pointer at +0x2B0 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
+// src: reasoned (name unknown)
+struct Inner {
+    uint64_t unk00;  // 00
+    uint64_t unk08;  // 08
+    uint64_t unk10;  // 10
+    uint64_t unk18;  // 18
+    uint64_t unk20;  // 20
+    uint64_t unk28;  // 28
+    uint64_t unk30;  // 30
+    uint64_t unk38;  // 38
+    uint64_t unk40;  // 40
+    uint64_t unk48;  // 48
+    uint64_t unk50;  // 50
+    uint64_t unk58;  // 58
+    uint64_t unk60;  // 60
+    uint64_t unk68;  // 68
+    uint64_t unk70;  // 70
+    uint64_t unk78;  // 78
+    uint64_t unk80;  // 80
+    uint64_t unk88;  // 88
+    uint64_t unk90;  // 90
+    uint64_t unk98;  // 98
+    uint64_t unkA0;  // A0
+    uint64_t unkA8;  // A8
+    uint64_t unkB0;  // B0
+    uint64_t unkB8;  // B8
+    uint64_t unkC0;  // C0
+    uint64_t unkC8;  // C8
+    uint64_t unkD0;  // D0
+    uint64_t unkD8;  // D8
+    uint64_t unkE0;  // E0
+    uint64_t unkE8;  // E8
+    uint64_t unkF0;  // F0
+    uint64_t unkF8;  // F8
+    uint64_t unk100;  // 100
+    uint64_t unk108;  // 108
+    uint64_t unk110;  // 110
+    uint64_t unk118;  // 118
+    uint64_t unk120;  // 120
+    uint64_t unk128;  // 128
+    uint64_t unk130;  // 130
+    uint64_t unk138;  // 138
+    uint64_t unk140;  // 140
+    uint64_t unk148;  // 148
+    uint64_t unk150;  // 150
+    uint64_t unk158;  // 158
+    uint64_t unk160;  // 160
+    uint64_t unk168;  // 168
+    uint64_t unk170;  // 170
+    uint64_t unk178;  // 178
+    uint64_t unk180;  // 180
+    uint64_t unk188;  // 188
+    uint64_t unk190;  // 190
+    uint64_t unk198;  // 198
+    uint64_t unk1A0;  // 1A0
+    uint64_t unk1A8;  // 1A8
+    uint64_t unk1B0;  // 1B0
+    uint64_t unk1B8;  // 1B8
+    uint64_t unk1C0;  // 1C0
+    uint64_t unk1C8;  // 1C8
+    uint64_t unk1D0;  // 1D0
+    uint64_t unk1D8;  // 1D8
+    uint64_t unk1E0;  // 1E0
+    uint64_t unk1E8;  // 1E8
+    uint64_t unk1F0;  // 1F0
+    uint64_t unk1F8;  // 1F8
+    uint64_t unk200;  // 200
+    uint64_t unk208;  // 208
+    uint64_t unk210;  // 210
+    uint64_t unk218;  // 218
+    uint64_t unk220;  // 220
+    uint64_t unk228;  // 228
+    uint64_t unk230;  // 230
+    uint64_t unk238;  // 238
+    uint64_t unk240;  // 240
+    uint64_t unk248;  // 248
+    uint64_t unk250;  // 250
+    uint64_t unk258;  // 258
+    uint64_t unk260;  // 260
+    uint64_t unk268;  // 268
+    uint64_t unk270;  // 270
+    uint64_t unk278;  // 278
+    uint64_t unk280;  // 280
+    uint64_t unk288;  // 288
+    uint64_t unk290;  // 290
+    uint64_t unk298;  // 298
+    uint64_t unk2A0;  // 2A0
+    uint64_t unk2A8;  // 2A8
+    void*    value;  // 2B0
+};
+
+Inner* BSTSingletonImplicit_ActorValue_QInstance();
+
+void* ActorValue_QAP_RATE_MULT()
+{
+    return BSTSingletonImplicit_ActorValue_QInstance()->value;
+}
+}   // namespace ns_ActorValue_QAP_RATE_MULT
+
+// @f4 0x140be7ad0
+namespace ns_UserEvents_QApplyCritical {
+extern int UserEvents_QApplyCritical_local_static_guard;
+extern unsigned char UserEvents_QApplyCritical_ApplyCriticalStr[];
+void BSFixedString_ctor_char(void*, const char*);
+void atexit_atonexit(void (*)());
+void atexit_UserEvents_QApplyCritical_ApplyCriticalStr();
+
+void* UserEvents_QApplyCritical()
+{
+    if ((UserEvents_QApplyCritical_local_static_guard & 1) == 0)
+    {
+        UserEvents_QApplyCritical_local_static_guard = UserEvents_QApplyCritical_local_static_guard | 1;
+        BSFixedString_ctor_char(UserEvents_QApplyCritical_ApplyCriticalStr, "ApplyCritical");
+        atexit_atonexit(atexit_UserEvents_QApplyCritical_ApplyCriticalStr);
+    }
+    return UserEvents_QApplyCritical_ApplyCriticalStr;
+}
+}   // namespace ns_UserEvents_QApplyCritical
+
+// @f4 0x140be7c20
+namespace ns_UserEvents_QChangePart {
+extern int UserEvents_QChangePart_local_static_guard;
+extern unsigned char UserEvents_QChangePart_ChangePartStr[];
+void BSFixedString_ctor_char(void*, const char*);
+void atexit_atonexit(void (*)());
+void atexit_UserEvents_QChangePart_ChangePartStr();
+
+void* UserEvents_QChangePart()
+{
+    if ((UserEvents_QChangePart_local_static_guard & 1) == 0)
+    {
+        UserEvents_QChangePart_local_static_guard = UserEvents_QChangePart_local_static_guard | 1;
+        BSFixedString_ctor_char(UserEvents_QChangePart_ChangePartStr, "ChangePart");
+        atexit_atonexit(atexit_UserEvents_QChangePart_ChangePartStr);
+    }
+    return UserEvents_QChangePart_ChangePartStr;
+}
+}   // namespace ns_UserEvents_QChangePart
+
+// @f4 0x140be7c80
+namespace ns_UserEvents_QClick {
+extern int UserEvents_QClick_local_static_guard;
+extern unsigned char UserEvents_QClick_ClickStr[];
+void BSFixedString_ctor_char(void*, const char*);
+void atexit_atonexit(void (*)());
+void atexit_UserEvents_QClick_ClickStr();
+
+void* UserEvents_QClick()
+{
+    if ((UserEvents_QClick_local_static_guard & 1) == 0)
+    {
+        UserEvents_QClick_local_static_guard = UserEvents_QClick_local_static_guard | 1;
+        BSFixedString_ctor_char(UserEvents_QClick_ClickStr, "Click");
+        atexit_atonexit(atexit_UserEvents_QClick_ClickStr);
+    }
+    return UserEvents_QClick_ClickStr;
+}
+}   // namespace ns_UserEvents_QClick
+
+// @f4 0x140be7d00
+namespace ns_UserEvents_QCursor {
+extern int UserEvents_QCursor_local_static_guard;
+extern unsigned char UserEvents_QCursor_CursorStr[];
+void BSFixedString_ctor_char(void*, const char*);
+void atexit_atonexit(void (*)());
+void atexit_UserEvents_QCursor_CursorStr();
+
+void* UserEvents_QCursor()
+{
+    if ((UserEvents_QCursor_local_static_guard & 1) == 0)
+    {
+        UserEvents_QCursor_local_static_guard = UserEvents_QCursor_local_static_guard | 1;
+        BSFixedString_ctor_char(UserEvents_QCursor_CursorStr, "Cursor");
+        atexit_atonexit(atexit_UserEvents_QCursor_CursorStr);
+    }
+    return UserEvents_QCursor_CursorStr;
+}
+}   // namespace ns_UserEvents_QCursor
+
+// @f4 0x140be7db0
+namespace ns_UserEvents_QNextPart {
+extern int UserEvents_QNextPart_local_static_guard;
+extern unsigned char UserEvents_QNextPart_NextPartStr[];
+void BSFixedString_ctor_char(void*, const char*);
+void atexit_atonexit(void (*)());
+void atexit_UserEvents_QNextPart_NextPartStr();
+
+void* UserEvents_QNextPart()
+{
+    if ((UserEvents_QNextPart_local_static_guard & 1) == 0)
+    {
+        UserEvents_QNextPart_local_static_guard = UserEvents_QNextPart_local_static_guard | 1;
+        BSFixedString_ctor_char(UserEvents_QNextPart_NextPartStr, "NextPart");
+        atexit_atonexit(atexit_UserEvents_QNextPart_NextPartStr);
+    }
+    return UserEvents_QNextPart_NextPartStr;
+}
+}   // namespace ns_UserEvents_QNextPart
+
+// @f4 0x140be7e10
+namespace ns_UserEvents_QNextTarget {
+extern int UserEvents_QNextTarget_local_static_guard;
+extern unsigned char UserEvents_QNextTarget_NextTargetStr[];
+void BSFixedString_ctor_char(void*, const char*);
+void atexit_atonexit(void (*)());
+void atexit_UserEvents_QNextTarget_NextTargetStr();
+
+void* UserEvents_QNextTarget()
+{
+    if ((UserEvents_QNextTarget_local_static_guard & 1) == 0)
+    {
+        UserEvents_QNextTarget_local_static_guard = UserEvents_QNextTarget_local_static_guard | 1;
+        BSFixedString_ctor_char(UserEvents_QNextTarget_NextTargetStr, "NextTarget");
+        atexit_atonexit(atexit_UserEvents_QNextTarget_NextTargetStr);
+    }
+    return UserEvents_QNextTarget_NextTargetStr;
+}
+}   // namespace ns_UserEvents_QNextTarget
+
+// @f4 0x140be7ec0
+namespace ns_UserEvents_QPick {
+extern int UserEvents_QPick_local_static_guard;
+extern unsigned char UserEvents_QPick_PickStr[];
+void BSFixedString_ctor_char(void*, const char*);
+void atexit_atonexit(void (*)());
+void atexit_UserEvents_QPick_PickStr();
+
+void* UserEvents_QPick()
+{
+    if ((UserEvents_QPick_local_static_guard & 1) == 0)
+    {
+        UserEvents_QPick_local_static_guard = UserEvents_QPick_local_static_guard | 1;
+        BSFixedString_ctor_char(UserEvents_QPick_PickStr, "Pick");
+        atexit_atonexit(atexit_UserEvents_QPick_PickStr);
+    }
+    return UserEvents_QPick_PickStr;
+}
+}   // namespace ns_UserEvents_QPick
+
+// @f4 0x140be7f20
+namespace ns_UserEvents_QPrevPart {
+extern int UserEvents_QPrevPart_local_static_guard;
+extern unsigned char UserEvents_QPrevPart_PrevPartStr[];
+void BSFixedString_ctor_char(void*, const char*);
+void atexit_atonexit(void (*)());
+void atexit_UserEvents_QPrevPart_PrevPartStr();
+
+void* UserEvents_QPrevPart()
+{
+    if ((UserEvents_QPrevPart_local_static_guard & 1) == 0)
+    {
+        UserEvents_QPrevPart_local_static_guard = UserEvents_QPrevPart_local_static_guard | 1;
+        BSFixedString_ctor_char(UserEvents_QPrevPart_PrevPartStr, "PrevPart");
+        atexit_atonexit(atexit_UserEvents_QPrevPart_PrevPartStr);
+    }
+    return UserEvents_QPrevPart_PrevPartStr;
+}
+}   // namespace ns_UserEvents_QPrevPart
+
+// @f4 0x140be7f80
+namespace ns_UserEvents_QPrevTarget {
+extern int UserEvents_QPrevTarget_local_static_guard;
+extern unsigned char UserEvents_QPrevTarget_PrevTargetStr[];
+void BSFixedString_ctor_char(void*, const char*);
+void atexit_atonexit(void (*)());
+void atexit_UserEvents_QPrevTarget_PrevTargetStr();
+
+void* UserEvents_QPrevTarget()
+{
+    if ((UserEvents_QPrevTarget_local_static_guard & 1) == 0)
+    {
+        UserEvents_QPrevTarget_local_static_guard = UserEvents_QPrevTarget_local_static_guard | 1;
+        BSFixedString_ctor_char(UserEvents_QPrevTarget_PrevTargetStr, "PrevTarget");
+        atexit_atonexit(atexit_UserEvents_QPrevTarget_PrevTargetStr);
+    }
+    return UserEvents_QPrevTarget_PrevTargetStr;
+}
+}   // namespace ns_UserEvents_QPrevTarget
+
 // @f4 0x140be8050
 namespace ns_ActorValue_QVANS_PERK {
 // The global object returned by the singleton accessor; its exact type is not modelled by the shared headers.
@@ -11629,7 +13789,7 @@ void BSTEventSource_BSTValueRequestEvent_ShowingVATSCritAnim_RegisterSink(Regist
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_ShowingVATSCritAnim_RegisterSink
 
 // @f4 0x140be83d0
-namespace ns_BSTArray_Remove_VATSMenu {
+namespace ns_BSTArray_Remove_BSTSmallArray {
 class TESObjectREFR;
 class BGSBodyPart;
 class NiAVObject;
@@ -11661,7 +13821,7 @@ protected:
 template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
 public:
     T* GetData() { return static_cast<T*>(Allocator::GetData()); }
-    void BSTArray_DestructItems_VATSMenu_3(unsigned start, unsigned count);
+    void BSTArray_DestructItems_3_2944(unsigned start, unsigned count);
     void Remove(unsigned aiIndex, unsigned aiHowMany);
 };
 
@@ -11677,20 +13837,20 @@ void ActionListArray::Remove(unsigned aiIndex, unsigned aiHowMany)
 {
     if (aiHowMany == size) {
         if (GetData()) {
-            BSTArray_DestructItems_VATSMenu_3(0, size);
+            BSTArray_DestructItems_3_2944(0, size);
             size = 0;
         }
     } else {
-        BSTArray_DestructItems_VATSMenu_3(aiIndex, aiHowMany);
+        BSTArray_DestructItems_3_2944(aiIndex, aiHowMany);
         const unsigned remaining = size - aiIndex - aiHowMany;
         MoveItems(GetData(), aiIndex, aiIndex + aiHowMany, remaining, sizeof(ActionList));
         size -= aiHowMany;
     }
 }
-}   // namespace ns_BSTArray_Remove_VATSMenu
+}   // namespace ns_BSTArray_Remove_BSTSmallArray
 
 // @f4 0x140be8480
-namespace ns_BSTArray_RemoveAt_BSTArrayIterator_BSTSmallArray_VATSMenuPrivate_ActionInfo_3 {
+namespace ns_BSTArray_RemoveAt_BSTSmallArray {
 class TESObjectREFR;
 class BGSBodyPart;
 class NiAVObject;
@@ -11754,10 +13914,10 @@ ActionListIterator ActionListArray::RemoveAt(ActionListIterator aWhere)
     Remove(index, 1);
     return ActionListIterator(*this, index);
 }
-}   // namespace ns_BSTArray_RemoveAt_BSTArrayIterator_BSTSmallArray_VATSMenuPrivate_ActionInfo_3
+}   // namespace ns_BSTArray_RemoveAt_BSTSmallArray
 
 // @f4 0x140be8530
-namespace ns_BSTArray_RemoveFast_BSTArrayIterator_BSTSmallArray_VATSMenuPrivate_ActionInfo_3 {
+namespace ns_BSTArray_RemoveFast_BSTSmallArray_VATSMenuPrivate_ActionInfo_3_BSTSmallArrayHeapAllocator_2944_BSTArrayIterator {
 class TESObjectREFR;
 class BGSBodyPart;
 class NiAVObject;
@@ -11804,7 +13964,7 @@ public:
     unsigned IndexOf(BSTArrayIterator<T> it) {
         return static_cast<unsigned>(it.current - GetData());
     }
-    void BSTArray_RemoveFast_VATSMenu(unsigned, unsigned);
+    void BSTArray_RemoveFast_BSTSmallArray(unsigned, unsigned);
     BSTArrayIterator<T> RemoveFast(BSTArrayIterator<T> aWhere);
 };
 template<class T, unsigned N>
@@ -11818,13 +13978,13 @@ template<>
 ActionListIterator ActionListArray::RemoveFast(ActionListIterator aWhere)
 {
     unsigned index = IndexOf(aWhere);
-    BSTArray_RemoveFast_VATSMenu(index, 1);
+    BSTArray_RemoveFast_BSTSmallArray(index, 1);
     return ActionListIterator(*this, index);
 }
-}   // namespace ns_BSTArray_RemoveFast_BSTArrayIterator_BSTSmallArray_VATSMenuPrivate_ActionInfo_3
+}   // namespace ns_BSTArray_RemoveFast_BSTSmallArray_VATSMenuPrivate_ActionInfo_3_BSTSmallArrayHeapAllocator_2944_BSTArrayIterator
 
 // @f4 0x140be85e0
-namespace ns_BSTArray_RemoveFast_VATSMenu {
+namespace ns_BSTArray_RemoveFast_BSTSmallArray_VATSMenuPrivate_ActionInfo_3_BSTSmallArrayHeapAllocator_2944_uint {
 template <unsigned int N>
 class BSTSmallArrayHeapAllocator
 {
@@ -11841,23 +14001,23 @@ struct ItemArray : BSTSmallArrayHeapAllocator<0xb80>, BSTArrayBase
 {
     void* GetData() { return (capacity & 0x80000000) ? static_cast<void*>(local) : heap; }
 
-    void BSTArray_DestructItems_VATSMenu_3(uint32_t index, uint32_t count);
-    void BSTArray_RemoveFast_VATSMenu(uint32_t index, uint32_t count);
+    void BSTArray_DestructItems_3_2944(uint32_t index, uint32_t count);
+    void BSTArray_RemoveFast_BSTSmallArray(uint32_t index, uint32_t count);
 };
 
-void ItemArray::BSTArray_RemoveFast_VATSMenu(uint32_t index, uint32_t count)
+void ItemArray::BSTArray_RemoveFast_BSTSmallArray(uint32_t index, uint32_t count)
 {
     uint32_t remaining = size - index - count;
     uint32_t moved = remaining < count ? remaining : count;
-    BSTArray_DestructItems_VATSMenu_3(index, count);
+    BSTArray_DestructItems_3_2944(index, count);
     uint32_t source = size - moved;
     MoveItems(GetData(), index, source, moved, 0xb8);
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_VATSMenu
+}   // namespace ns_BSTArray_RemoveFast_BSTSmallArray_VATSMenuPrivate_ActionInfo_3_BSTSmallArrayHeapAllocator_2944_uint
 
 // @f4 0x140be8680
-namespace ns_BSTArray_RemoveLast_VATSMenu {
+namespace ns_BSTArray_RemoveLast_BSTSmallArray {
 struct Object;
 
 struct Object
@@ -11866,18 +14026,18 @@ struct Object
 	unsigned int ub88;
 };
 
-unsigned __int64 BSTArray_DestructItems_VATSMenu_3(Object*, unsigned int, unsigned int);
+unsigned __int64 BSTArray_DestructItems_3_2944(Object*, unsigned int, unsigned int);
 
-void BSTArray_RemoveLast_VATSMenu(Object* apThis)
+void BSTArray_RemoveLast_BSTSmallArray(Object* apThis)
 {
-	unsigned __int64 r0 = BSTArray_DestructItems_VATSMenu_3(apThis, apThis->ub88 - 1, 1);
+	unsigned __int64 r0 = BSTArray_DestructItems_3_2944(apThis, apThis->ub88 - 1, 1);
 	unsigned __int64 v0 = r0;
 	--apThis->ub88;
 }
-}   // namespace ns_BSTArray_RemoveLast_VATSMenu
+}   // namespace ns_BSTArray_RemoveLast_BSTSmallArray
 
 // @f4 0x140be86c0
-namespace ns_BSTArray_SetAllocSize_VATSMenu {
+namespace ns_BSTArray_SetAllocSize_VATSMenuPrivate {
 struct VATSMenuPrivate_PotentialVATSTarget;  // VATSMenuPrivate::PotentialVATSTarget
 // BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_SetAllocSize(BSTArrayBase& array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
@@ -11894,7 +14054,7 @@ void VATSMenuPrivate_PotentialVATSTargetArray::SetAllocSize(uint32_t newSize)
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, newSize, 32  /* sizeof(VATSMenuPrivate::PotentialVATSTarget) */);
 }
-}   // namespace ns_BSTArray_SetAllocSize_VATSMenu
+}   // namespace ns_BSTArray_SetAllocSize_VATSMenuPrivate
 
 // @f4 0x140be8810
 namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_8_SetSize {
@@ -12172,7 +14332,7 @@ struct ObjectLists {
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_HUDPerkVaultBoyModel_3(ListedObjectArray* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_BSTValueRequestEvent_ShowingVATSCritAnim(ListedObjectArray* array, uint32_t index, uint32_t count);
 
 void BSTEventSource_BSTValueRequestEvent_ShowingVATSCritAnim_UnregisterSink(ObjectLists* lists, ListedObject* object)
 {
@@ -12207,7 +14367,7 @@ void BSTEventSource_BSTValueRequestEvent_ShowingVATSCritAnim_UnregisterSink(Obje
             }
         }
         if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_HUDPerkVaultBoyModel_3(&active, index, 1);
+            BSTArray_RemoveFast_BSTValueRequestEvent_ShowingVATSCritAnim(&active, index, 1);
         }
     }
 
@@ -12240,13 +14400,13 @@ void BSTEventSource_BSTValueRequestEvent_ShowingVATSCritAnim_UnregisterSink(Obje
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_ShowingVATSCritAnim_UnregisterSink
 
 // @f4 0x140be93b0
-namespace ns_std_unique_ptr_reset_VATSMenuPrivate_VatsMenuObj {
+namespace ns_std_unique_ptr_reset_VATSMenuPrivate {
 struct Deletable
 {
 	virtual void* Dtor(unsigned int auiFlags);
 };
 
-void std_unique_ptr_reset_VATSMenuPrivate_VatsMenuObj(Deletable** apThis, Deletable* apObject)
+void std_unique_ptr_reset_VATSMenuPrivate(Deletable** apThis, Deletable* apObject)
 {
 	if (apObject != *apThis)
 	{
@@ -12255,4 +14415,4 @@ void std_unique_ptr_reset_VATSMenuPrivate_VatsMenuObj(Deletable** apThis, Deleta
 		*apThis = apObject;
 	}
 }
-}   // namespace ns_std_unique_ptr_reset_VATSMenuPrivate_VatsMenuObj
+}   // namespace ns_std_unique_ptr_reset_VATSMenuPrivate

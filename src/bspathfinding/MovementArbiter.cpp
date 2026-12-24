@@ -166,12 +166,12 @@ void MovementArbiter_RemoveAllAgents(MovementPostUpdateArbiter*)
 namespace ns_MovementArbiter_RegisterSaveType {
 extern int32_t kRegisteredTypes_uiLastFree_MovementArbiter;
 extern uint32_t S4_MovementArbiter;
-extern uint8_t BSTScatterTableKernel_deadbeef_395[];
+extern uint8_t BSTScatterTableKernel_deadbeef_uchar_6[];
 extern char kRegisteredTypes_at_8_MovementArbiter[];
 extern void* kRegisteredTypes_uiSize_MovementArbiter;
 extern void* __restrict kRegisteredTypes_pTerminator_MovementArbiter;
 extern void* __restrict kRegisteredTypes_pTable_MovementArbiter;
-void* BSTScatterTableBase_SetAtImpl_u_char_BSFixedString_MovementArbiter(void*, void*, void*) throw();
+void* BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uchar_BSFixedString_MovementArbiter_2(void*, void*, void*) throw();
 void* atexit_atonexit(void (*)(), void*);
 void atexit_anonymous_namespace_QRegisteredArbiterTypesMap_kRegisteredTypes();
 
@@ -182,11 +182,11 @@ void MovementArbiter_RegisterSaveType(char apArg1, void* apArg2)
         kRegisteredTypes_uiSize_MovementArbiter = 0;
         kRegisteredTypes_uiLastFree_MovementArbiter = 0;
         S4_MovementArbiter = S4_MovementArbiter | 1u;
-        kRegisteredTypes_pTerminator_MovementArbiter = BSTScatterTableKernel_deadbeef_395;
+        kRegisteredTypes_pTerminator_MovementArbiter = BSTScatterTableKernel_deadbeef_uchar_6;
         kRegisteredTypes_pTable_MovementArbiter = 0;
         atexit_atonexit(atexit_anonymous_namespace_QRegisteredArbiterTypesMap_kRegisteredTypes, apArg2);
     }
-    BSTScatterTableBase_SetAtImpl_u_char_BSFixedString_MovementArbiter(kRegisteredTypes_at_8_MovementArbiter, &apArg1, apArg2);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uchar_BSFixedString_MovementArbiter_2(kRegisteredTypes_at_8_MovementArbiter, &apArg1, apArg2);
 }
 }   // namespace ns_MovementArbiter_RegisterSaveType
 
@@ -194,12 +194,12 @@ void MovementArbiter_RegisterSaveType(char apArg1, void* apArg2)
 namespace ns_MovementArbiter_GetTypeFromSaveType {
 extern int32_t kRegisteredTypes_uiLastFree_MovementArbiter;
 extern uint32_t S4_MovementArbiter;
-extern uint8_t BSTScatterTableKernel_deadbeef_395[];
+extern uint8_t BSTScatterTableKernel_deadbeef_uchar_6[];
 extern char kRegisteredTypes_at_8_MovementArbiter[];
 extern void* kRegisteredTypes_uiSize_MovementArbiter;
 extern void* __restrict kRegisteredTypes_pTerminator_MovementArbiter;
 extern void* __restrict kRegisteredTypes_pTable_MovementArbiter;
-void* BSTScatterTableBase_GetAtImpl_MovementArbiter(void*, void*, void*) throw();
+void* BSTScatterTableBase_GetAtImpl_uchar_6(void*, void*, void*) throw();
 void* atexit_atonexit(void (*)(), void*);
 void atexit_anonymous_namespace_QRegisteredArbiterTypesMap_kRegisteredTypes();
 
@@ -210,11 +210,11 @@ void MovementArbiter_GetTypeFromSaveType(char apArg1, void* apArg2)
         kRegisteredTypes_uiSize_MovementArbiter = 0;
         kRegisteredTypes_uiLastFree_MovementArbiter = 0;
         S4_MovementArbiter = S4_MovementArbiter | 1u;
-        kRegisteredTypes_pTerminator_MovementArbiter = BSTScatterTableKernel_deadbeef_395;
+        kRegisteredTypes_pTerminator_MovementArbiter = BSTScatterTableKernel_deadbeef_uchar_6;
         kRegisteredTypes_pTable_MovementArbiter = 0;
         atexit_atonexit(atexit_anonymous_namespace_QRegisteredArbiterTypesMap_kRegisteredTypes, apArg2);
     }
-    BSTScatterTableBase_GetAtImpl_MovementArbiter(kRegisteredTypes_at_8_MovementArbiter, &apArg1, apArg2);
+    BSTScatterTableBase_GetAtImpl_uchar_6(kRegisteredTypes_at_8_MovementArbiter, &apArg1, apArg2);
 }
 }   // namespace ns_MovementArbiter_GetTypeFromSaveType
 
@@ -226,7 +226,7 @@ extern uint32_t kRegisteredTypes_uiLastFree_MovementArbiter;
 extern uint64_t kRegisteredTypes_pTable_MovementArbiter;
 extern void* kRegisteredTypes_pTerminator_MovementArbiter;
 extern uint8_t kRegisteredTypes_MovementArbiter;
-extern uint8_t BSTScatterTableKernel_deadbeef_395;
+extern uint8_t BSTScatterTableKernel_deadbeef_uchar_6;
 extern uint8_t atexit_anonymous_namespace_QRegisteredArbiterTypesMap_kRegisteredTypes_address;
 
 void atexit_atonexit(void* arg);
@@ -239,7 +239,7 @@ void* QRegisteredArbiterTypesMap()
         kRegisteredTypes_uiLastFree_MovementArbiter = 0;
         kRegisteredTypes_pTable_MovementArbiter = 0;
         S4_MovementArbiter |= 1;
-        kRegisteredTypes_pTerminator_MovementArbiter = &BSTScatterTableKernel_deadbeef_395;
+        kRegisteredTypes_pTerminator_MovementArbiter = &BSTScatterTableKernel_deadbeef_uchar_6;
         atexit_atonexit(&atexit_anonymous_namespace_QRegisteredArbiterTypesMap_kRegisteredTypes_address);
     }
     return &kRegisteredTypes_MovementArbiter;
@@ -247,7 +247,7 @@ void* QRegisteredArbiterTypesMap()
 }   // namespace ns_QRegisteredArbiterTypesMap
 
 // @f4 0x14253a510
-namespace ns_BSTScatterTableKernel_GetAt_MovementArbiter {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uchar_BSFixedString_MovementArbiter {
 struct HashEntry
 {
     uint8_t key;
@@ -265,9 +265,9 @@ struct HashTable
     HashEntry* endEntry;
 };
 
-void BSFixedString_operator_assign_BSFixedString(void* context, void* value);
+void BSFixedString_operator_assign(void* context, void* value);
 
-bool BSTScatterTableKernel_GetAt_MovementArbiter(HashTable* table, HashEntry* entries, uint32_t hash, const uint8_t* key, void* context)
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uchar_BSFixedString_MovementArbiter(HashTable* table, HashEntry* entries, uint32_t hash, const uint8_t* key, void* context)
 {
     HashEntry* found = NULL;
     if (entries != NULL)
@@ -292,13 +292,13 @@ bool BSTScatterTableKernel_GetAt_MovementArbiter(HashTable* table, HashEntry* en
 
     bool matched = (found != NULL);
     if (matched)
-        BSFixedString_operator_assign_BSFixedString(context, &found->unknown008);
+        BSFixedString_operator_assign(context, &found->unknown008);
     return matched;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_MovementArbiter
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uchar_BSFixedString_MovementArbiter
 
 // @f4 0x14253a580
-namespace ns_BSTScatterTableBase_KillTable_MovementArbiter {
+namespace ns_BSTScatterTableBase_KillTable_uchar_6 {
 extern "C" void BSFixedString_dtor(void* self);
 
 struct Cls {
@@ -315,7 +315,7 @@ struct Elem {
     void* unk08;
 };
 
-extern "C" void BSTScatterTableBase_KillTable_MovementArbiter(Cls* self, void (*callback)(void*, void*), uint8_t flag)
+extern "C" void BSTScatterTableBase_KillTable_uchar_6(Cls* self, void (*callback)(void*, void*), uint8_t flag)
 {
     void* rdi = self->unk_d8;
     if (rdi != nullptr) {
@@ -344,23 +344,23 @@ extern "C" void BSTScatterTableBase_KillTable_MovementArbiter(Cls* self, void (*
     self->unk08 = eax;
     self->unk0c = eax;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_MovementArbiter
+}   // namespace ns_BSTScatterTableBase_KillTable_uchar_6
 
 // @f4 0x14253a630
-namespace ns_BSTScatterTableKernel_SetAt_MovementArbiter {
+namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uchar_BSFixedString_MovementArbiter {
 struct FixedStr { const void* pData; };
 extern "C" {
-void BSFixedString_ctor_BSFixedString(FixedStr* dst, const FixedStr* src);
-void BSFixedString_operator_assign_BSFixedString(FixedStr* dst, const FixedStr* src);
+void BSFixedString_ctor_2(FixedStr* dst, const FixedStr* src);
+void BSFixedString_operator_assign(FixedStr* dst, const FixedStr* src);
 }
 struct ScatterEntry;
 struct ScatterTable;
 
 extern "C" {
-void BSTScatterTableKernel_ConstructEntry_MovementArbiter(ScatterEntry* dst, ScatterEntry* next, const uint8_t* key, const FixedStr* value);
+void BSTScatterTableKernel_ConstructEntry_uchar_6(ScatterEntry* dst, ScatterEntry* next, const uint8_t* key, const FixedStr* value);
 }
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_MovementArbiter(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_void_u_int_u_int(uint32_t* outHash, const void* data, uint32_t len, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_uchar_6(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC(uint32_t* outHash, const void* data, uint32_t len, uint32_t seed);
 
 struct ScatterEntry {
     uint8_t key;
@@ -368,7 +368,7 @@ struct ScatterEntry {
     ScatterEntry* next;
 
     __forceinline ScatterEntry(ScatterEntry* nextEntry, const uint8_t& newKey, const FixedStr& newValue) {
-        key = newKey; BSFixedString_ctor_BSFixedString(&value, &newValue); next = nextEntry;
+        key = newKey; BSFixedString_ctor_2(&value, &newValue); next = nextEntry;
     }
 };
 
@@ -395,20 +395,20 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint8_t* ke
             ScatterEntry* cur = entry;
             do {
                 if (cur->key == *key) {
-                    BSFixedString_operator_assign_BSFixedString(&cur->value, value);
+                    BSFixedString_operator_assign(&cur->value, value);
                     result = true;
                     break;
                 }
                 cur = cur->next;
             } while (cur != sentinel);
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_MovementArbiter(this, entries);
+                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_uchar_6(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_u_int_void_u_int_u_int(&existingHash, &entry->key, 1, 0);
+                    BSCRC32_GenerateCRC(&existingHash, &entry->key, 1, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        BSTScatterTableKernel_ConstructEntry_MovementArbiter(freeEntry, entry->next, key, value);
+                        BSTScatterTableKernel_ConstructEntry_uchar_6(freeEntry, entry->next, key, value);
                         entry->next = freeEntry;
                     } else {
                         while (home->next != entry) {
@@ -416,7 +416,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint8_t* ke
                         }
                         memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
                         home->next = freeEntry;
-                        BSTScatterTableKernel_ConstructEntry_MovementArbiter(entry, sentinel, key, value);
+                        BSTScatterTableKernel_ConstructEntry_uchar_6(entry, sentinel, key, value);
                     }
                     result = true;
                 }
@@ -425,38 +425,38 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint8_t* ke
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_MovementArbiter
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uchar_BSFixedString_MovementArbiter
 
 // @f4 0x14253a7a0
-namespace ns_BSTScatterTableBase_SetAtImpl_MovementArbiter {
-void BSCRC32_GenerateCRC_u_int_void_u_int_u_int(uint32_t* hash, const void* key, uint32_t length, uint32_t seed);
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uchar_BSFixedString_MovementArbiter {
+void BSCRC32_GenerateCRC(uint32_t* hash, const void* key, uint32_t length, uint32_t seed);
 
 __forceinline uint32_t CalcHash(const void* key) {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_void_u_int_u_int(&hash, key, 1, 0);
+    BSCRC32_GenerateCRC(&hash, key, 1, 0);
     return hash;
 }
 
 struct NameTable {
-    bool BSTScatterTableKernel_SetAt_MovementArbiter(void* entries, uint32_t hash, const void* key, void* value, void* inserted);
-    void BSTScatterTableBase_Rehash_MovementArbiter();
-    void BSTScatterTableBase_SetAtImpl_MovementArbiter(const void* key, void* value, void* inserted);
+    bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uchar_BSFixedString_MovementArbiter(void* entries, uint32_t hash, const void* key, void* value, void* inserted);
+    void BSTScatterTableBase_Rehash_uchar_6();
+    void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uchar_BSFixedString_MovementArbiter(const void* key, void* value, void* inserted);
 
     uint8_t unk00[0xd8];
     void* entries;
 };
 
 // Inserts key, growing the table until it fits.
-void NameTable::BSTScatterTableBase_SetAtImpl_MovementArbiter(const void* key, void* value, void* inserted) {
+void NameTable::BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uchar_BSFixedString_MovementArbiter(const void* key, void* value, void* inserted) {
     uint32_t hash = CalcHash(key);
-    while (!BSTScatterTableKernel_SetAt_MovementArbiter(entries, hash, key, value, inserted)) {
-        BSTScatterTableBase_Rehash_MovementArbiter();
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uchar_BSFixedString_MovementArbiter(entries, hash, key, value, inserted)) {
+        BSTScatterTableBase_Rehash_uchar_6();
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_MovementArbiter
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uchar_BSFixedString_MovementArbiter
 
 // @f4 0x14253a950
-namespace ns_BSTScatterTableBase_dtor_MovementArbiter {
+namespace ns_BSTScatterTableBase_dtor_uchar_6 {
 class BSFixedString {
 public:
     ~BSFixedString();
@@ -502,9 +502,9 @@ struct Table {
     Entry* entries;      // d8
 };
 
-void BSTScatterTableKernel_NoOpFunctor_MovementArbiter(Entry* entry, BSFixedString* name) throw();
+void BSTScatterTableKernel_NoOpFunctor_uchar_6(Entry* entry, BSFixedString* name) throw();
 
-void BSTScatterTableBase_dtor_MovementArbiter(Table* self)
+void BSTScatterTableBase_dtor_uchar_6(Table* self)
 {
     Entry* e = self->entries;
     if (e) {
@@ -513,7 +513,7 @@ void BSTScatterTableBase_dtor_MovementArbiter(Table* self)
             do {
                 --n;
                 if (e->value) {
-                    BSTScatterTableKernel_NoOpFunctor_MovementArbiter(e, &e->name);
+                    BSTScatterTableKernel_NoOpFunctor_uchar_6(e, &e->name);
                     e->value = 0;
                     e->name.~BSFixedString();
                 }
@@ -530,7 +530,7 @@ void BSTScatterTableBase_dtor_MovementArbiter(Table* self)
         self->unk0c = 0;
     }
 }
-}   // namespace ns_BSTScatterTableBase_dtor_MovementArbiter
+}   // namespace ns_BSTScatterTableBase_dtor_uchar_6
 
 // @f4 0x14253aa40
 namespace ns_MovementArbiter_scalar_deleting_dtor {
@@ -563,7 +563,7 @@ void* MovementArbiter::MovementArbiter_scalar_deleting_dtor(unsigned int flags)
 }   // namespace ns_MovementArbiter_scalar_deleting_dtor
 
 // @f4 0x14253ab20
-namespace ns_BSTScatterTableKernel_GetAt_MovementArbiter_2 {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uchar_BSFixedString_MovementArbiter_2 {
 struct Entry {
     uint8_t key;
     uint8_t unk01[0x0F];
@@ -577,7 +577,7 @@ struct Table {
     Entry* sentinel;
 };
 
-Entry* BSTScatterTableKernel_GetAt_MovementArbiter_2(Table* self, Entry* items, uint32_t hash, const uint8_t& key) {
+Entry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uchar_BSFixedString_MovementArbiter_2(Table* self, Entry* items, uint32_t hash, const uint8_t& key) {
     Entry* found = nullptr;
     if (items) {
         Entry* e = &items[(self->capacity - 1) & hash];
@@ -593,10 +593,10 @@ Entry* BSTScatterTableKernel_GetAt_MovementArbiter_2(Table* self, Entry* items, 
     }
     return found;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_MovementArbiter_2
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uchar_BSFixedString_MovementArbiter_2
 
 // @f4 0x14253ab80
-namespace ns_BSTScatterTableBase_GetAtImpl_MovementArbiter {
+namespace ns_BSTScatterTableBase_GetAtImpl_uchar_6 {
 struct InternedStringValue { const char* value; };
 struct ByteStringMapEntry {
     uint8_t key;
@@ -615,14 +615,14 @@ struct ByteStringMap {
     bool FindString(const uint8_t& key, InternedStringValue& output) const;
 };
 
-extern void BSCRC32_GenerateCRC_u_int_void_u_int_u_int(uint32_t* result, const void* bytes, uint32_t length, uint32_t seed);
-extern InternedStringValue& BSFixedString_operator_assign_BSFixedString(InternedStringValue* destination, const InternedStringValue* source);
+extern void BSCRC32_GenerateCRC(uint32_t* result, const void* bytes, uint32_t length, uint32_t seed);
+extern InternedStringValue& BSFixedString_operator_assign(InternedStringValue* destination, const InternedStringValue* source);
 
 // src: reasoned name; hashes a byte key and copies its interned string when present.
 bool ByteStringMap::FindString(const uint8_t& key, InternedStringValue& output) const
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_void_u_int_u_int(&hash, &key, 1, 0);
+    BSCRC32_GenerateCRC(&hash, &key, 1, 0);
     ByteStringMapEntry* result = 0;
     if (entries) {
         ByteStringMapEntry* entry = entries + ((capacity - 1) & hash);
@@ -638,13 +638,13 @@ bool ByteStringMap::FindString(const uint8_t& key, InternedStringValue& output) 
     }
     bool found = result != 0;
     if (found)
-        BSFixedString_operator_assign_BSFixedString(&output, &result->value);
+        BSFixedString_operator_assign(&output, &result->value);
     return found;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_MovementArbiter
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_uchar_6
 
 // @f4 0x14253ac30
-namespace ns_BSTScatterTableKernel_GetNewEntry_MovementArbiter {
+namespace ns_BSTScatterTableKernel_GetNewEntry_uchar_6 {
 // BSTScatterTableEntry<uchar, BSFixedString>: one slot of the hash table.
 struct UcharBSFixedStringEntry {
     uint8_t key;
@@ -660,11 +660,11 @@ struct UcharBSFixedStringEntryKernel {
     uint32_t freeIndex;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    UcharBSFixedStringEntry* BSTScatterTableKernel_GetNewEntry_MovementArbiter(UcharBSFixedStringEntry* entries);
+    UcharBSFixedStringEntry* BSTScatterTableKernel_GetNewEntry_uchar_6(UcharBSFixedStringEntry* entries);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-UcharBSFixedStringEntry* UcharBSFixedStringEntryKernel::BSTScatterTableKernel_GetNewEntry_MovementArbiter(UcharBSFixedStringEntry* entries)
+UcharBSFixedStringEntry* UcharBSFixedStringEntryKernel::BSTScatterTableKernel_GetNewEntry_uchar_6(UcharBSFixedStringEntry* entries)
 {
     UcharBSFixedStringEntry* entry = nullptr;
     if (freeCount) {
@@ -679,35 +679,35 @@ UcharBSFixedStringEntry* UcharBSFixedStringEntryKernel::BSTScatterTableKernel_Ge
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_MovementArbiter
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_uchar_6
 
 // @f4 0x14253ad00
-namespace ns_BSTScatterTableKernel_NoOpFunctor_MovementArbiter {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_uchar_6 {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_MovementArbiter()
+void BSTScatterTableKernel_NoOpFunctor_uchar_6()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_MovementArbiter
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_uchar_6
 
 // @f4 0x14253ad10
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_MovementArbiter {
-extern char BSTScatterTableKernel_deadbeef_395;
+namespace ns_BSTScatterTableKernel_QTerminatorAddr_uchar {
+extern char BSTScatterTableKernel_deadbeef_uchar_6;
 
 class BGSProcedureRangeExecState
 {
 public:
-    const void* BSTScatterTableKernel_QTerminatorAddr_MovementArbiter() const;
+    const void* BSTScatterTableKernel_QTerminatorAddr_uchar() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_MovementArbiter() const
+const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_uchar() const
 {
-    return &BSTScatterTableKernel_deadbeef_395;
+    return &BSTScatterTableKernel_deadbeef_uchar_6;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_MovementArbiter
+}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_uchar
 
 // @f4 0x14253ad20
-namespace ns_BSTScatterTableBase_Rehash_MovementArbiter {
-void BSCRC32_GenerateCRC_u_int_void_u_int_u_int(uint32_t* result, void* argument, uint32_t a, uint32_t b);
+namespace ns_BSTScatterTableBase_Rehash_uchar_6 {
+void BSCRC32_GenerateCRC(uint32_t* result, void* argument, uint32_t a, uint32_t b);
 
 struct Entry
 {
@@ -735,9 +735,9 @@ struct Table : public Header, public InlineEntries
     Entry* data;
 };
 
-void BSTScatterTableKernel_SetAt_MovementArbiter_2(Table* table, Entry* data, uint32_t hash, Entry* entry);
+void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uchar_BSFixedString_MovementArbiter_2(Table* table, Entry* data, uint32_t hash, Entry* entry);
 
-void BSTScatterTableBase_Rehash_MovementArbiter(Table* table)
+void BSTScatterTableBase_Rehash_uchar_6(Table* table)
 {
     uint32_t oldCapacity = table->capacity;
     Entry* oldData = table->data;
@@ -766,25 +766,25 @@ void BSTScatterTableBase_Rehash_MovementArbiter(Table* table)
             if (oldData->used)
             {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_u_int_void_u_int_u_int(&hash, oldData, 1, 0);
-                BSTScatterTableKernel_SetAt_MovementArbiter_2(table, table->data, hash, oldData);
+                BSCRC32_GenerateCRC(&hash, oldData, 1, 0);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uchar_BSFixedString_MovementArbiter_2(table, table->data, hash, oldData);
             }
             ++oldData;
         } while (remaining);
     }
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_MovementArbiter
+}   // namespace ns_BSTScatterTableBase_Rehash_uchar_6
 
 // @f4 0x14253ade0
-namespace ns_BSTScatterTableKernel_SetAt_MovementArbiter_2 {
+namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uchar_BSFixedString_MovementArbiter_2 {
 struct ScatterEntry {
     uint8_t payload[0x10];
     ScatterEntry* next;
 };
 
 struct ScatterTable;
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_MovementArbiter(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_void_u_int_u_int(uint32_t* outHash, const void* key, uint32_t keySize, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_uchar_6(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC(uint32_t* outHash, const void* key, uint32_t keySize, uint32_t seed);
 
 struct ScatterTable {
     uint32_t flagsOrReserved;
@@ -806,9 +806,9 @@ bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t hash, const Scatt
             bucket->next = sentinel;
             --freeCount;
         } else {
-            ScatterEntry* freeSlot = BSTScatterTableKernel_GetNewEntry_MovementArbiter(this, entries);
+            ScatterEntry* freeSlot = BSTScatterTableKernel_GetNewEntry_uchar_6(this, entries);
             uint32_t existingHash;
-            BSCRC32_GenerateCRC_u_int_void_u_int_u_int(&existingHash, bucket, 0x1, 0);
+            BSCRC32_GenerateCRC(&existingHash, bucket, 0x1, 0);
             ScatterEntry* home = &entries[existingHash & (capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeSlot, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
@@ -828,11 +828,11 @@ bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t hash, const Scatt
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_MovementArbiter_2
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uchar_BSFixedString_MovementArbiter_2
 
 // @f4 0x14253af40
-namespace ns_BSTScatterTableBase_SetAtImpl_u_char_BSFixedString_MovementArbiter {
-void BSCRC32_GenerateCRC_u_int_void_u_int_u_int(uint32_t* result, const void* argument, uint32_t a, uint32_t b);
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uchar_BSFixedString_MovementArbiter_2 {
+void BSCRC32_GenerateCRC(uint32_t* result, const void* argument, uint32_t a, uint32_t b);
 
 struct Entry
 {
@@ -852,28 +852,28 @@ struct Table
     Entry* data;          // 0xd8
 };
 
-bool BSTScatterTableKernel_SetAt_MovementArbiter(Table* table, Entry* data, uint32_t hash, const uint8_t* key,
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uchar_BSFixedString_MovementArbiter(Table* table, Entry* data, uint32_t hash, const uint8_t* key,
                    const uint64_t* value, bool* found);
-void BSTScatterTableBase_Rehash_MovementArbiter(Table* table);
+void BSTScatterTableBase_Rehash_uchar_6(Table* table);
 
 // Inserts (key, value), growing the table until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_u_char_BSFixedString_MovementArbiter(Table* table, const uint8_t* key, const uint64_t* value)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uchar_BSFixedString_MovementArbiter_2(Table* table, const uint8_t* key, const uint64_t* value)
 {
     uint32_t hashValue;
-    BSCRC32_GenerateCRC_u_int_void_u_int_u_int(&hashValue, key, 1, 0);
+    BSCRC32_GenerateCRC(&hashValue, key, 1, 0);
     uint32_t hash = hashValue;
     bool found;
-    while (!BSTScatterTableKernel_SetAt_MovementArbiter(table, table->data, hash, key, value, &found))
-        BSTScatterTableBase_Rehash_MovementArbiter(table);
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uchar_BSFixedString_MovementArbiter(table, table->data, hash, key, value, &found))
+        BSTScatterTableBase_Rehash_uchar_6(table);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_u_char_BSFixedString_MovementArbiter
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uchar_BSFixedString_MovementArbiter_2
 
 // @f4 0x142c032c0
 namespace ns_atexit_anonymous_namespace_QRegisteredArbiterTypesMap_kRegisteredTypes {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char kRegisteredTypes_at_8_MovementArbiter;
-void BSTScatterTableBase_dtor_MovementArbiter(void *object);
+void BSTScatterTableBase_dtor_uchar_6(void *object);
 
-void atexit_anonymous_namespace_QRegisteredArbiterTypesMap_kRegisteredTypes() { BSTScatterTableBase_dtor_MovementArbiter(&kRegisteredTypes_at_8_MovementArbiter); }
+void atexit_anonymous_namespace_QRegisteredArbiterTypesMap_kRegisteredTypes() { BSTScatterTableBase_dtor_uchar_6(&kRegisteredTypes_at_8_MovementArbiter); }
 }   // namespace ns_atexit_anonymous_namespace_QRegisteredArbiterTypesMap_kRegisteredTypes

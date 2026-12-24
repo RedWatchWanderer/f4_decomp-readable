@@ -64,17 +64,17 @@ void hkArrayUtil_destruct_hknpVehicleLinearCastWheelCollide_WheelState() {
 }   // namespace ns_hkArrayUtil_destruct_hknpVehicleLinearCastWheelCollide_WheelState
 
 // @f4 0x141e09c00
-namespace ns_hkArray_ctor_hknpVehicleLinearCastWheelCollideReflect {
+namespace ns_hkArray_ctor_hknpVehicleLinearCastWheelCollide {
 struct Obj
 {
-    void* hkArray_ctor_hknpVehicleLinearCastWheelCollideReflect();
+    void* hkArray_ctor_hknpVehicleLinearCastWheelCollide();
 };
 
-void* Obj::hkArray_ctor_hknpVehicleLinearCastWheelCollideReflect()
+void* Obj::hkArray_ctor_hknpVehicleLinearCastWheelCollide()
 {
     return this;
 }
-}   // namespace ns_hkArray_ctor_hknpVehicleLinearCastWheelCollideReflect
+}   // namespace ns_hkArray_ctor_hknpVehicleLinearCastWheelCollide
 
 // @f4 0x141e09c10
 namespace ns_hkArrayBase_hknpVehicleLinearCastWheelCollide_WheelState_ctor {
@@ -136,7 +136,7 @@ uint64_t * hknpVehicleWheelCollide_ctor(uint64_t *argument1,int argument2)
 }   // namespace ns_hknpVehicleWheelCollide_ctor
 
 // @f4 0x141e09c80
-namespace ns_hkArray_dtor_hknpVehicleLinearCastWheelCollideReflect {
+namespace ns_hkArray_dtor_hknpVehicleLinearCastWheelCollide {
 // src: PC_PDB_2019 0x140060630 (twin 0x141e09c80)
 
 struct hkMemoryAllocator {
@@ -171,7 +171,7 @@ struct hkArray {
 };
 
 template struct hkArray<Elem>;
-}   // namespace ns_hkArray_dtor_hknpVehicleLinearCastWheelCollideReflect
+}   // namespace ns_hkArray_dtor_hknpVehicleLinearCastWheelCollide
 
 // @f4 0x141e09d10
 namespace ns_hknpVehicleLinearCastWheelCollide_operator_delete {
@@ -320,7 +320,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hknpVehicleWheelCollide_scalar_deleting_dtor
 
 // @f4 0x141e09e80
-namespace ns_hkArrayBase_clearAndDeallocate_hknpVehicleLinearCastWheelCollideReflect {
+namespace ns_hkArrayBase_clearAndDeallocate_hknpVehicleLinearCastWheelCollide {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x141e09e80)
 
 struct hkMemoryAllocator {
@@ -352,10 +352,10 @@ struct hkArrayBase {
 };
 
 template struct hkArrayBase<Elem>;
-}   // namespace ns_hkArrayBase_clearAndDeallocate_hknpVehicleLinearCastWheelCollideReflect
+}   // namespace ns_hkArrayBase_clearAndDeallocate_hknpVehicleLinearCastWheelCollide
 
 // @f4 0x141e09ef0
-namespace ns_hkArray_clearAndDeallocate_hknpVehicleLinearCastWheelCollideReflect {
+namespace ns_hkArray_clearAndDeallocate_hknpVehicleLinearCastWheelCollide {
 // src: PC_PDB_2019 0x140060630 (twin 0x141e09ef0)
 
 struct hkMemoryAllocator {
@@ -390,7 +390,7 @@ struct hkArray {
 };
 
 template struct hkArray<Elem>;
-}   // namespace ns_hkArray_clearAndDeallocate_hknpVehicleLinearCastWheelCollideReflect
+}   // namespace ns_hkArray_clearAndDeallocate_hknpVehicleLinearCastWheelCollide
 
 // @f4 0x141e09f60
 namespace ns_hknpVehicleWheelCollide_wheelCollideCallback {
@@ -421,8 +421,8 @@ extern void (*hknpVehicleLinearCastWheelCollideTypeInfo_m_finishLoadedObjectFunc
 extern void (*hknpVehicleLinearCastWheelCollideTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hknpVehicleLinearCastWheelCollideTypeInfo_m_vtable;
 extern unsigned __int64 hknpVehicleLinearCastWheelCollideTypeInfo_m_size;
-extern char string_2274[];
-extern char string_2275[];
+extern char str_hknpVehicleLinearCastWheelCollide[];
+extern char str_hknpVehicleLinearCastWheelCollide_2[];
 void* getVtablehknpVehicleLinearCastWheelCollide();
 void finishLoadedObjecthknpVehicleLinearCastWheelCollide();
 void cleanupLoadedObjecthknpVehicleLinearCastWheelCollide();
@@ -430,8 +430,8 @@ void cleanupLoadedObjecthknpVehicleLinearCastWheelCollide();
 void init_hknpVehicleLinearCastWheelCollideTypeInfo()
 {
 	void* pResult = getVtablehknpVehicleLinearCastWheelCollide();
-	hknpVehicleLinearCastWheelCollideTypeInfo = string_2274;
-	hknpVehicleLinearCastWheelCollideTypeInfo_m_scopedName = string_2275;
+	hknpVehicleLinearCastWheelCollideTypeInfo = str_hknpVehicleLinearCastWheelCollide;
+	hknpVehicleLinearCastWheelCollideTypeInfo_m_scopedName = str_hknpVehicleLinearCastWheelCollide_2;
 	hknpVehicleLinearCastWheelCollideTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthknpVehicleLinearCastWheelCollide;
 	hknpVehicleLinearCastWheelCollideTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthknpVehicleLinearCastWheelCollide;
 	hknpVehicleLinearCastWheelCollideTypeInfo_m_vtable = pResult;

@@ -7,10 +7,10 @@
 // @f4 0x141c738c0
 namespace ns_NiPSysGrowFadeModifier_CreateClone {
 extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;void MemoryManager_UpdateInitState(MemoryManager*,int*);
-extern __declspec(thread) unsigned int etMemContextS_2;
-struct TagScope {unsigned old;TagScope(unsigned tag):old(etMemContextS_2){etMemContextS_2=tag;}~TagScope(){etMemContextS_2=old;}};
+extern __declspec(thread) unsigned int etMemContextS;
+struct TagScope {unsigned old;TagScope(unsigned tag):old(etMemContextS){etMemContextS=tag;}~TagScope(){etMemContextS=old;}};
 struct Clone;
-struct UnknownBase_NiPSysModifier_ctor_void {virtual void slot0();
+struct UnknownBase_NiPSysModifier_ctor {virtual void slot0();
 int field8;
 int fieldc;
 int field10;
@@ -21,12 +21,12 @@ int field20;
 int field24;
 int field28;
 int field2c;
-UnknownBase_NiPSysModifier_ctor_void() throw();void NiPSysModifier_CopyMembers(UnknownBase_NiPSysModifier_ctor_void*,Clone*);};
-struct NiPSysGrowFadeModifier: UnknownBase_NiPSysModifier_ctor_void {virtual void slot0();float a;short b;float c;short d;float e;
+UnknownBase_NiPSysModifier_ctor() throw();void NiPSysModifier_CopyMembers(UnknownBase_NiPSysModifier_ctor*,Clone*);};
+struct NiPSysGrowFadeModifier: UnknownBase_NiPSysModifier_ctor {virtual void slot0();float a;short b;float c;short d;float e;
  NiPSysGrowFadeModifier() throw():a(0),b(0),c(0),d(0),e(0){}
- UnknownBase_NiPSysModifier_ctor_void* CreateClone(Clone*);
+ UnknownBase_NiPSysModifier_ctor* CreateClone(Clone*);
 };
-UnknownBase_NiPSysModifier_ctor_void* NiPSysGrowFadeModifier::CreateClone(Clone* clone){
+UnknownBase_NiPSysModifier_ctor* NiPSysGrowFadeModifier::CreateClone(Clone* clone){
  TagScope scope(0x3e);
  if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);
  void* memory=MemoryManager_Instance_cbuffer.Allocate(sizeof(NiPSysGrowFadeModifier),0,false);
@@ -62,12 +62,12 @@ inline MemoryManager& GetMemoryManager()
 }
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -111,7 +111,7 @@ NiObject* NiPSysGrowFadeModifier::CreateObject()
 }   // namespace ns_NiPSysGrowFadeModifier_CreateObject
 
 // @f4 0x141c73d00
-namespace ns_NiPSysGrowFadeModifier_ctor_char_float_u_short_float_u_short_float {
+namespace ns_NiPSysGrowFadeModifier_ctor_char {
 struct Object;
 
 class BSFixedString
@@ -137,11 +137,11 @@ struct Object
 };
 
 extern void* NiPSysGrowFadeModifier_vftable[];
-void NiPSysModifier_ctor_BSFixedString_u_int(Object*, const BSFixedString&, unsigned int);
+void NiPSysModifier_ctor_BSFixedString(Object*, const BSFixedString&, unsigned int);
 
-Object* NiPSysGrowFadeModifier_ctor_char_float_u_short_float_u_short_float(Object* apThis, const char* apArg1, float afArg2, unsigned short auiArg3, float afArg4, unsigned short auiArg5, float afArg6)
+Object* NiPSysGrowFadeModifier_ctor_char(Object* apThis, const char* apArg1, float afArg2, unsigned short auiArg3, float afArg4, unsigned short auiArg5, float afArg6)
 {
-	NiPSysModifier_ctor_BSFixedString_u_int(apThis, BSFixedString(apArg1), 0xbb8);
+	NiPSysModifier_ctor_BSFixedString(apThis, BSFixedString(apArg1), 0xbb8);
 	apThis->u34 = (unsigned short)((unsigned short)auiArg3);
 	apThis->f30 = afArg2;
 	apThis->f38 = afArg4;
@@ -150,4 +150,4 @@ Object* NiPSysGrowFadeModifier_ctor_char_float_u_short_float_u_short_float(Objec
 	apThis->u3c = (unsigned short)((unsigned short)auiArg5);
 	return apThis;
 }
-}   // namespace ns_NiPSysGrowFadeModifier_ctor_char_float_u_short_float_u_short_float
+}   // namespace ns_NiPSysGrowFadeModifier_ctor_char

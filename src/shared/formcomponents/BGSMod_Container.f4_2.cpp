@@ -3,7 +3,7 @@
 #include "BSTArray.h"
 
 // @f4 0x14004c2f0
-namespace ns_lambda_bb911f9f_operator_call {
+namespace ns_BGSMod_Container_lambda_bb911f9f_operator_call {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -122,14 +122,14 @@ struct Unknown_Table {
 // The captures of the lambda: the settings and the table, both by reference.
 struct Unknown_Lambda {
     // Picks one index of arArray at random, from the highest-level ones when epic picks are preferred.
-    uint32_t lambda_bb911f9f_operator_call(const Unknown_Array& arArray) const;
+    uint32_t BGSMod_Container_lambda_bb911f9f_operator_call(const Unknown_Array& arArray) const;
 
     const Unknown_Settings& settings;
     const Unknown_Table& table;
 };
 
 // src: PC_PDB_2019 0x14004c2f0 (a lambda's operator())
-uint32_t Unknown_Lambda::lambda_bb911f9f_operator_call(const Unknown_Array& arArray) const
+uint32_t Unknown_Lambda::BGSMod_Container_lambda_bb911f9f_operator_call(const Unknown_Array& arArray) const
 {
     uint32_t result = 0xffffffff;
     if (settings.bPreferEpic) {
@@ -169,4 +169,4 @@ uint32_t Unknown_Lambda::lambda_bb911f9f_operator_call(const Unknown_Array& arAr
     }
     return result;
 }
-}   // namespace ns_lambda_bb911f9f_operator_call
+}   // namespace ns_BGSMod_Container_lambda_bb911f9f_operator_call

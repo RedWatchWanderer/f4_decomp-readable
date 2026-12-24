@@ -155,13 +155,13 @@ public:
     bool ShouldBeRagdolled() const;
 };
 
-extern "C" BGSSaveLoadGame* pSaveLoadGame_2;   // src: reasoned (BGSSaveLoadGame instance: GetChange is called on it, disasm 0x1403f04f0+0xc)
+extern "C" BGSSaveLoadGame* pSaveLoadGame;   // src: reasoned (BGSSaveLoadGame instance: GetChange is called on it, disasm 0x1403f04f0+0xc)
 
 // src: PC_PDB_2019 0x1403f04f0
 bool TESObjectREFR::GeneratePhysicsSaveExtra()
 {
     bool bResult = false;   // Q14: one result variable for the whole function (the game shares one RemoveChange block)
-    if (pSaveLoadGame_2->GetChange(this, BGSChangeFlags(4))) {
+    if (pSaveLoadGame->GetChange(this, BGSChangeFlags(4))) {
         if (TestFormFlag(5)) {
             RemoveChange(4);
         } else if (Is3DLoaded() && !spExtraList.pPtr->GetSavedHavokData().Buffer.pBuffer) {

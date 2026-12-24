@@ -29,7 +29,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<PickRefStateChangedEvent>* BSTSingletonSDMBase_pinstanceS_47;
+extern BSTGlobalEvent::EventSource<PickRefStateChangedEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -71,7 +71,7 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_47 = static_cast<BSTGlobalEvent::EventSource<PickRefStateChangedEvent>*>(this);
+    BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent = static_cast<BSTGlobalEvent::EventSource<PickRefStateChangedEvent>*>(this);
 }
 
 // src: RTTI (vtable)

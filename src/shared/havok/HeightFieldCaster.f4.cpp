@@ -34,7 +34,7 @@ public:
   NiPointer() : m_pObject(0) {}
   T *m_pObject;
 };
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned &, unsigned __int64, unsigned);
+extern void BSCRC32_GenerateCRC_uint64(unsigned &, unsigned __int64, unsigned);
 struct DisabledEntry;
 struct DisabledTable {
   unsigned traits, capacity, freeCount, lastFree;
@@ -45,15 +45,15 @@ struct DisabledTable {
 struct NoOpPreviousValueFunctor {};
 static inline unsigned Hash(TESObjectREFR *ref) {
   unsigned crc;
-  BSCRC32_GenerateCRC_u_int_u_int64_u_int(crc, reinterpret_cast<unsigned __int64>(ref), 0);
+  BSCRC32_GenerateCRC_uint64(crc, reinterpret_cast<unsigned __int64>(ref), 0);
   return crc;
 }
-extern bool BSTScatterTableKernel_SetAt_HeightFieldCaster(DisabledTable *self, DisabledEntry *apTable,
+extern bool BSTScatterTableKernel_SetAt_TESObjectREFR_NiPointer(DisabledTable *self, DisabledEntry *apTable,
                           unsigned auiHashValue, TESObjectREFR *const &aKey,
                           const NiPointer<TESObjectREFR> &aValue,
                           NoOpPreviousValueFunctor &arPreviousValueHandler);
 // Rehash takes the same kernel on insertion failure.
-extern void BSTScatterTableBase_Rehash_HeightFieldCaster(DisabledTable *);
+extern void BSTScatterTableBase_Rehash_TESObjectREFR_NiPointer(DisabledTable *);
 // The caster transfers one reference. The table takes its own reference on
 // insertion.
 struct PickedReference {
@@ -63,7 +63,7 @@ struct PickedReference {
       ref->BSHandleRefObject::DecRefCount();
   }
 };
-extern void BSTBTreePolicy_dtor_HeightFieldCaster(void *);
+extern void BSTBTreePolicy_dtor_TESObjectREFR_BSTScrapSet(void *);
 class HeightFieldCaster {
   char pickedReferences[32];
   TESObjectCELL *cell, *skyCell;
@@ -80,7 +80,7 @@ public:
     if (shape)
       shape->removeReference();
     shape = 0;
-    BSTBTreePolicy_dtor_HeightFieldCaster(pickedReferences);
+    BSTBTreePolicy_dtor_TESObjectREFR_BSTScrapSet(pickedReferences);
   }
 };
 
@@ -94,8 +94,8 @@ public:
     DisabledTable &table = kernel;
     const unsigned hash = Hash(key);
     NoOpPreviousValueFunctor previous;
-    while (!BSTScatterTableKernel_SetAt_HeightFieldCaster(&table, table.entries, hash, key, value, previous))
-      BSTScatterTableBase_Rehash_HeightFieldCaster(&table);
+    while (!BSTScatterTableKernel_SetAt_TESObjectREFR_NiPointer(&table, table.entries, hash, key, value, previous))
+      BSTScatterTableBase_Rehash_TESObjectREFR_NiPointer(&table);
   }
 };
 extern float NiPoint3_ZERO_z, fsphereRadC, fstepC;

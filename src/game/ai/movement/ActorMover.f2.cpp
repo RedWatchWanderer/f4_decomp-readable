@@ -3,7 +3,7 @@
 #include <intrin.h>
 
 // @f4 0x140f1f0d0
-namespace ns_ActorMover_SetGoalAndAngle_ActorMover {
+namespace ns_ActorMover_SetGoalAndAngle_NiPoint3 {
 struct Object2;
 struct Object3;
 struct Object4;
@@ -53,18 +53,18 @@ struct BSPathingLocation
 
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-extern void* BSTSingletonSDMBase_pinstanceS_3;
+extern void* BSTSingletonSDMBase_pinstanceS_Pathing;
 extern uint8_t IMovementSetGoal_TypeString[];
 
 void MemoryManager_UpdateInitState(void*, void*);
 void* MemoryManager_Allocate(void*, int, int, int);
-void* PathingRequest_ctor_void(void*);
-void Pathing_MakePathingLocation_NiPoint3_TESObjectCELL_TESWorldSpace(void*, void*, void*, void*, void*);
-void ActorMover_BuildRequest_ActorMover_2(void*, void*, void*, float, void*, uint8_t);
+void* PathingRequest_ctor(void*);
+void Pathing_MakePathingLocation_TESWorldSpace(void*, void*, void*, void*, void*);
+void ActorMover_BuildRequest_BSPathingLocation(void*, void*, void*, float, void*, uint8_t);
 void BSPathingLocation_dtor(void*);
 extern "C" Object2* Actor_QMovementControllerNPC(void*);
 
-uint8_t ActorMover_SetGoalAndAngle_ActorMover(ActorMover* mover, void* aGoalLocation, void* apCell, void* apWorldSpace,
+uint8_t ActorMover_SetGoalAndAngle_NiPoint3(ActorMover* mover, void* aGoalLocation, void* apCell, void* apWorldSpace,
                       float afAngleToFace, float afTargetRadius, float afTargetAngleTolerance,
                       void* apAvoidNodes)
 {
@@ -75,7 +75,7 @@ uint8_t ActorMover_SetGoalAndAngle_ActorMover(ActorMover* mover, void* aGoalLoca
     BSPathingRequest* pRequest = (BSPathingRequest*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x140, 0, 0);
     if (pRequest != 0)
     {
-        pRequest = (BSPathingRequest*)PathingRequest_ctor_void(pRequest);
+        pRequest = (BSPathingRequest*)PathingRequest_ctor(pRequest);
     }
     BSPathingRequest* sprequest = pRequest;
     if (pRequest != 0)
@@ -84,8 +84,8 @@ uint8_t ActorMover_SetGoalAndAngle_ActorMover(ActorMover* mover, void* aGoalLoca
     }
     void* actor = mover->pActor;
     BSPathingLocation location;
-    Pathing_MakePathingLocation_NiPoint3_TESObjectCELL_TESWorldSpace(BSTSingletonSDMBase_pinstanceS_3, &location, aGoalLocation, apCell, apWorldSpace);
-    ActorMover_BuildRequest_ActorMover_2(actor, &sprequest, &location, afTargetRadius, apAvoidNodes, 0);
+    Pathing_MakePathingLocation_TESWorldSpace(BSTSingletonSDMBase_pinstanceS_Pathing, &location, aGoalLocation, apCell, apWorldSpace);
+    ActorMover_BuildRequest_BSPathingLocation(actor, &sprequest, &location, afTargetRadius, apAvoidNodes, 0);
     BSPathingLocation_dtor(&location);
 
     BSPathingRequest* req = sprequest;
@@ -129,10 +129,10 @@ uint8_t ActorMover_SetGoalAndAngle_ActorMover(ActorMover* mover, void* aGoalLoca
     }
     return result;
 }
-}   // namespace ns_ActorMover_SetGoalAndAngle_ActorMover
+}   // namespace ns_ActorMover_SetGoalAndAngle_NiPoint3
 
 // @f4 0x140f1f890
-namespace ns_ActorMover_SetLookAtTarget_NiPoint3_float_float_float {
+namespace ns_ActorMover_SetLookAtTarget_NiPoint3 {
 struct ScaledRadiusSource {
     char pad0[0x1d4];
     float baseRadius;
@@ -158,11 +158,11 @@ extern const float real_00800000;
 extern const float DEG_TO_RAD_ActorMover;
 extern const float fDefaultAngleTolerance_uValue_str;
 
-void ActorMover_SetLookAtTarget_NiPoint3_float_float_float_float(RadiusQuery* query, void* target, float radius, float radiusCopy, float minValue, float maxValue);
+void ActorMover_SetLookAtTarget_NiPoint3_2(RadiusQuery* query, void* target, float radius, float radiusCopy, float minValue, float maxValue);
 
 // Replaces the default radius with the owner's scaled one, then runs the query
 // src: reasoned name
-void ActorMover_SetLookAtTarget_NiPoint3_float_float_float(RadiusQuery* query, void* target, float radius, float minValue, float maxValue)
+void ActorMover_SetLookAtTarget_NiPoint3(RadiusQuery* query, void* target, float radius, float minValue, float maxValue)
 {
     if (radius == real_00800000) {
         if (query->owner->vtbl->GetRadiusSource(query->owner)) {
@@ -171,12 +171,12 @@ void ActorMover_SetLookAtTarget_NiPoint3_float_float_float(RadiusQuery* query, v
             radius = fDefaultAngleTolerance_uValue_str;
         }
     }
-    ActorMover_SetLookAtTarget_NiPoint3_float_float_float_float(query, target, radius, radius, minValue, maxValue);
+    ActorMover_SetLookAtTarget_NiPoint3_2(query, target, radius, radius, minValue, maxValue);
 }
-}   // namespace ns_ActorMover_SetLookAtTarget_NiPoint3_float_float_float
+}   // namespace ns_ActorMover_SetLookAtTarget_NiPoint3
 
 // @f4 0x140f1fa10
-namespace ns_ActorMover_SetLookAtTarget_float_float_float_float {
+namespace ns_ActorMover_SetLookAtTarget {
 // src: PC_PDB_2019 0x140f1fa10
 
 struct BSTSmartPointerIntrusiveRefCount {};
@@ -275,4 +275,4 @@ void ActorMover::SetLookAtTarget(float afAngle, float afTolerance,
         }
     }
 }
-}   // namespace ns_ActorMover_SetLookAtTarget_float_float_float_float
+}   // namespace ns_ActorMover_SetLookAtTarget

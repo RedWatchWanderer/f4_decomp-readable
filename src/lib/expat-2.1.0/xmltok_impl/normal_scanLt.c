@@ -67,9 +67,9 @@ enum {
   BT_COMMA, BT_VERBAR
 };
 
-/* xmltok.c: unicode_byte_type (expat 2.1.0 static; named unicode_byte_type_2 here so it binds to its game address) */
+/* xmltok.c: unicode_byte_type (expat 2.1.0 static; named unicode_byte_type here so it binds to its game address) */
 static int PTRFASTCALL
-unicode_byte_type_2(char hi, char lo)
+unicode_byte_type(char hi, char lo)
 {
   switch ((unsigned char)hi) {
   case 0xD8: case 0xD9: case 0xDA: case 0xDB:
@@ -86,7 +86,6 @@ unicode_byte_type_2(char hi, char lo)
   }
   return BT_NONASCII;
 }
-#define unicode_byte_type unicode_byte_type_2
 
 
 /* LITTLE2_BYTE_TYPE / LITTLE2_CHAR_MATCHES (xmltok.c), MINBPC 2 */
@@ -285,9 +284,9 @@ normal_scanComment(const ENCODING *enc, const char *ptr,
 /* ptr points to character following "<!" */
 
 
-/* UTF-8 (normal_) instance of expat 2.1.0 xmltok_impl.c checkPiTarget_2; game address 0x142440800 */
+/* UTF-8 (normal_) instance of expat 2.1.0 xmltok_impl.c checkPiTarget; game address 0x142440800 */
 static int PTRCALL
-checkPiTarget_2(const ENCODING *enc, const char *ptr,
+checkPiTarget(const ENCODING *enc, const char *ptr,
                       const char *end, int *tokPtr)
 {
   int upper = 0;
@@ -332,9 +331,9 @@ checkPiTarget_2(const ENCODING *enc, const char *ptr,
 /* ptr points to character following "<?" */
 
 
-/* UTF-8 (normal_) instance of expat 2.1.0 xmltok_impl.c normal_scanCdataSection_2; game address 0x142440c50 */
+/* UTF-8 (normal_) instance of expat 2.1.0 xmltok_impl.c normal_scanCdataSection; game address 0x142440c50 */
 static int PTRCALL
-normal_scanCdataSection_2(const ENCODING *enc, const char *ptr,
+normal_scanCdataSection(const ENCODING *enc, const char *ptr,
                          const char *end, const char **nextTokPtr)
 {
   static const char CDATA_LSQB[] = { ASCII_C, ASCII_D, ASCII_A,
@@ -354,9 +353,9 @@ normal_scanCdataSection_2(const ENCODING *enc, const char *ptr,
 }
 
 
-/* UTF-8 (normal_) instance of expat 2.1.0 xmltok_impl.c normal_scanPi_2; game address 0x142440870 */
+/* UTF-8 (normal_) instance of expat 2.1.0 xmltok_impl.c normal_scanPi; game address 0x142440870 */
 int PTRCALL
-normal_scanPi_2(const ENCODING *enc, const char *ptr,
+normal_scanPi(const ENCODING *enc, const char *ptr,
                const char *end, const char **nextTokPtr)
 {
   int tok;
@@ -373,7 +372,7 @@ normal_scanPi_2(const ENCODING *enc, const char *ptr,
     switch (BYTE_TYPE(enc, ptr)) {
     CHECK_NAME_CASES(enc, ptr, end, nextTokPtr)
     case BT_S: case BT_CR: case BT_LF:
-      if (!checkPiTarget_2(enc, target, ptr, &tok)) {
+      if (!checkPiTarget(enc, target, ptr, &tok)) {
         *nextTokPtr = ptr;
         return XML_TOK_INVALID;
       }
@@ -397,7 +396,7 @@ normal_scanPi_2(const ENCODING *enc, const char *ptr,
       }
       return XML_TOK_PARTIAL;
     case BT_QUEST:
-      if (!checkPiTarget_2(enc, target, ptr, &tok)) {
+      if (!checkPiTarget(enc, target, ptr, &tok)) {
         *nextTokPtr = ptr;
         return XML_TOK_INVALID;
       }
@@ -569,9 +568,9 @@ normal_scanRef_local(const ENCODING *enc, const char *ptr, const char *end,
 /* ptr points to character following first character of attribute name */
 
 
-/* UTF-8 (normal_) instance of expat 2.1.0 xmltok_impl.c normal_scanAtts_2; game address 0x1424414f0 */
+/* UTF-8 (normal_) instance of expat 2.1.0 xmltok_impl.c normal_scanAtts; game address 0x1424414f0 */
 int PTRCALL
-normal_scanAtts_2(const ENCODING *enc, const char *ptr, const char *end,
+normal_scanAtts(const ENCODING *enc, const char *ptr, const char *end,
                  const char **nextTokPtr)
 {
 #ifdef XML_NS
@@ -730,9 +729,9 @@ normal_scanAtts_2(const ENCODING *enc, const char *ptr, const char *end,
 /* ptr points to character following "<" */
 
 
-/* UTF-8 (normal_) instance of expat 2.1.0 xmltok_impl.c normal_scanLt_2; game address 0x1424419c0 */
+/* UTF-8 (normal_) instance of expat 2.1.0 xmltok_impl.c normal_scanLt; game address 0x1424419c0 */
 int PTRCALL
-normal_scanLt_2(const ENCODING *enc, const char *ptr, const char *end,
+normal_scanLt(const ENCODING *enc, const char *ptr, const char *end,
                const char **nextTokPtr)
 {
 #ifdef XML_NS
@@ -749,13 +748,13 @@ normal_scanLt_2(const ENCODING *enc, const char *ptr, const char *end,
     case BT_MINUS:
       return normal_scanComment(enc, ptr + MINBPC(enc), end, nextTokPtr);
     case BT_LSQB:
-      return normal_scanCdataSection_2(enc, ptr + MINBPC(enc),
+      return normal_scanCdataSection(enc, ptr + MINBPC(enc),
                                       end, nextTokPtr);
     }
     *nextTokPtr = ptr;
     return XML_TOK_INVALID;
   case BT_QUEST:
-    return normal_scanPi_2(enc, ptr + MINBPC(enc), end, nextTokPtr);
+    return normal_scanPi(enc, ptr + MINBPC(enc), end, nextTokPtr);
   case BT_SOL:
     return normal_scanEndTag(enc, ptr + MINBPC(enc), end, nextTokPtr);
   default:
@@ -804,7 +803,7 @@ normal_scanLt_2(const ENCODING *enc, const char *ptr, const char *end,
             *nextTokPtr = ptr;
             return XML_TOK_INVALID;
           }
-          return normal_scanAtts_2(enc, ptr, end, nextTokPtr);
+          return normal_scanAtts(enc, ptr, end, nextTokPtr);
         }
         return XML_TOK_PARTIAL;
       }

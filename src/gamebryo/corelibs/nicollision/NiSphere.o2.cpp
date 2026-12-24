@@ -29,12 +29,12 @@ struct Record {
     void NiSphere_LoadBinary(File* file);
 };
 
-void NiPoint3_LoadBinary_NiStream(Record* record, File* file);
+void NiPoint3_LoadBinary(Record* record, File* file);
 
 // Reads the field from the file after the shared setup.
 void Record::NiSphere_LoadBinary(File* file)
 {
-    NiPoint3_LoadBinary_NiStream(this, file);
+    NiPoint3_LoadBinary(this, file);
     Stream* s = file->stream;
     s->position += s->Read(&value, 4);
 }
@@ -68,12 +68,12 @@ struct Record {
     void NiSphere_SaveBinary(File* file);
 };
 
-void NiPoint3_SaveBinary_NiStream(Record* record, File* file);
+void NiPoint3_SaveBinary(Record* record, File* file);
 
 // Reads the field from the file after the shared setup.
 void Record::NiSphere_SaveBinary(File* file)
 {
-    NiPoint3_SaveBinary_NiStream(this, file);
+    NiPoint3_SaveBinary(this, file);
     Stream* s = file->stream;
     s->position += s->Read(&value, 4);
 }

@@ -417,13 +417,13 @@ bool TESObjectREFR::IsAnimationGraphInactive()
 
 // @f4 0x140431a60
 namespace ns_TESObjectREFR_UpdateAnimation_GraphManager {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
 // Sets the thread's memory context for its scope.
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -699,8 +699,8 @@ namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_lambda_89ccc007 {
 
 // Files the allocations of a scope under one memory context.
 struct MemoryContextScope {
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 
     uint32_t uiPrevious;
 };
@@ -988,7 +988,7 @@ public:
 };
 
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock); // LockForWrite
-void BaseExtraList_RemoveExtra_u_char(void* list, uint8_t flags);
+void BaseExtraList_RemoveExtra_uchar(void* list, uint8_t flags);
 
 // Holds a write lock for its lifetime.
 struct WriteLocker
@@ -1017,7 +1017,7 @@ struct Object
 void Object::ExtraDataList_RemoveAnimationGraphManager()
 {
     WriteLocker locker(&lock);
-    BaseExtraList_RemoveExtra_u_char(list, 0x10);
+    BaseExtraList_RemoveExtra_uchar(list, 0x10);
 }
 }   // namespace ns_ExtraDataList_RemoveAnimationGraphManager
 

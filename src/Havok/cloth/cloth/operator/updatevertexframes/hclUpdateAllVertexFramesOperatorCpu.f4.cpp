@@ -8,7 +8,7 @@
 #pragma push_macro("HK_TIMER_BEGIN")
 #pragma push_macro("HK_TIMER_END")
 #pragma push_macro("HK_TIMER_INTERN")
-namespace ns_hclUpdateAllVertexFramesOperator_execute_N_hclUpdateAllVertexFramesOperatorCpu {
+namespace ns_hclUpdateAllVertexFramesOperator_execute_N_FloatVertexFrameUpdateInput {
 #define HK_DISABLE_MATH_CONSTRUCTORS 1
 
 class hkMonitorStream;
@@ -477,7 +477,7 @@ void hclUpdateAllVertexFramesOperator::_execute_N(hclBuffer& meshInOut) const
 }
 
 template void hclUpdateAllVertexFramesOperator::_execute_N<FloatVertexFrameUpdateInput, FloatVertexFrameUpdateOutput>(hclBuffer& meshInOut) const;
-}   // namespace ns_hclUpdateAllVertexFramesOperator_execute_N_hclUpdateAllVertexFramesOperatorCpu
+}   // namespace ns_hclUpdateAllVertexFramesOperator_execute_N_FloatVertexFrameUpdateInput
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_TIMER_BEGIN")
 #pragma pop_macro("HK_TIMER_END")
@@ -488,7 +488,7 @@ template void hclUpdateAllVertexFramesOperator::_execute_N<FloatVertexFrameUpdat
 #pragma push_macro("HK_TIMER_BEGIN")
 #pragma push_macro("HK_TIMER_END")
 #pragma push_macro("HK_TIMER_INTERN")
-namespace ns_hclUpdateAllVertexFramesOperator_execute_N_hclUpdateAllVertexFramesOperatorCpu_2 {
+namespace ns_hclUpdateAllVertexFramesOperator_execute_N_SimdVertexFrameUpdateInput {
 #define HK_DISABLE_MATH_CONSTRUCTORS 1
 
 class hkMonitorStream;
@@ -960,7 +960,7 @@ void hclUpdateAllVertexFramesOperator::_execute_N(hclBuffer& meshInOut) const
 }
 
 template void hclUpdateAllVertexFramesOperator::_execute_N<SimdVertexFrameUpdateInput, SimdVertexFrameUpdateOutput>(hclBuffer& meshInOut) const;
-}   // namespace ns_hclUpdateAllVertexFramesOperator_execute_N_hclUpdateAllVertexFramesOperatorCpu_2
+}   // namespace ns_hclUpdateAllVertexFramesOperator_execute_N_SimdVertexFrameUpdateInput
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_TIMER_BEGIN")
 #pragma pop_macro("HK_TIMER_END")

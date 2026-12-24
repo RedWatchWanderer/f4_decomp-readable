@@ -47,17 +47,17 @@ void* getVtablehkbManualSelectorGeneratorInternalState()
 }   // namespace ns_getVtablehkbManualSelectorGeneratorInternalState
 
 // @f4 0x141de53a0
-namespace ns_hkArray_ctor_hkbManualSelectorGeneratorInternalStateR {
+namespace ns_hkArray_ctor_ActiveTransitionInfo {
 struct Obj
 {
-    void* hkArray_ctor_hkbManualSelectorGeneratorInternalStateR();
+    void* hkArray_ctor_ActiveTransitionInfo();
 };
 
-void* Obj::hkArray_ctor_hkbManualSelectorGeneratorInternalStateR()
+void* Obj::hkArray_ctor_ActiveTransitionInfo()
 {
     return this;
 }
-}   // namespace ns_hkArray_ctor_hkbManualSelectorGeneratorInternalStateR
+}   // namespace ns_hkArray_ctor_ActiveTransitionInfo
 
 // @f4 0x141de53b0
 namespace ns_hkArrayBase_hkbStateMachine_ActiveTransitionInfo_ctor {

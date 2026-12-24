@@ -75,14 +75,14 @@ void* getVtablehkbTimerModifier()
 namespace ns_init_hkbTimerModifierClass {
 extern unsigned char hkbTimerModifier_Members[];
 extern unsigned char hkbTimerModifier_Default[];
-extern unsigned char hkbModifierClass_2[];
+extern unsigned char hkbModifierClass[];
 extern unsigned char hkbTimerModifierClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, void*, int64_t, int, uint32_t);
 
 void init_hkbTimerModifierClass()
 {
-    hkClass_ctor(hkbTimerModifierClass, "hkbTimerModifier", hkbModifierClass_2, 120, 0, 0, 0, 0, hkbTimerModifier_Members, 3, hkbTimerModifier_Default, 0, 0, 1);
+    hkClass_ctor(hkbTimerModifierClass, "hkbTimerModifier", hkbModifierClass, 120, 0, 0, 0, 0, hkbTimerModifier_Members, 3, hkbTimerModifier_Default, 0, 0, 1);
 }
 }   // namespace ns_init_hkbTimerModifierClass
 
@@ -94,17 +94,17 @@ extern void (*hkbTimerModifierTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hkbTimerModifierTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkbTimerModifierTypeInfo_m_vtable;
 extern unsigned __int64 hkbTimerModifierTypeInfo_m_size;
-extern char string_1596[];
-extern char string_2061[];
-void* getVtablehkbTimerModifier_hkbTimerModifierReflection();
+extern char str_hkbTimerModifier[];
+extern char str_hkbTimerModifier_2[];
+void* getVtablehkbTimerModifier();
 void finishLoadedObjecthkbTimerModifier();
 void cleanupLoadedObjecthkbTimerModifier();
 
 void init_hkbTimerModifierTypeInfo()
 {
-	void* pResult = getVtablehkbTimerModifier_hkbTimerModifierReflection();
-	hkbTimerModifierTypeInfo = string_1596;
-	hkbTimerModifierTypeInfo_m_scopedName = string_2061;
+	void* pResult = getVtablehkbTimerModifier();
+	hkbTimerModifierTypeInfo = str_hkbTimerModifier;
+	hkbTimerModifierTypeInfo_m_scopedName = str_hkbTimerModifier_2;
 	hkbTimerModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbTimerModifier;
 	hkbTimerModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbTimerModifier;
 	hkbTimerModifierTypeInfo_m_vtable = pResult;

@@ -58,7 +58,7 @@ static void normalizeLines(char *s, ...)
   *p = 0;
 }
 
-int reportComment_2(void *parserObject, const Encoding *encoding,
+int reportComment(void *parserObject, const Encoding *encoding,
                    const char *start, const char *end)
 {
    Parser *parser = (Parser *)parserObject;

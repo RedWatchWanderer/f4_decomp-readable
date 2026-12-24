@@ -21,7 +21,7 @@ extern uint8_t str_pt_br[];
 extern uint8_t bnet_MtxStore_LanguageStringToEnum_data_9[];
 extern uint8_t bnet_MtxStore_LanguageStringToEnum_data_10[];
 extern uint8_t bnet_MtxStore_LanguageStringToEnum_data_11[];
-uint64_t bnet_impl_StringUtil_AsciiCaseCompare_char_char(uint64_t, uint8_t*);
+uint64_t bnet_impl_StringUtil_AsciiCaseCompare(uint64_t, uint8_t*);
 
 uint32_t bnet_MtxStore_LanguageStringToEnum(uint64_t a0)
 {
@@ -40,63 +40,63 @@ uint32_t bnet_MtxStore_LanguageStringToEnum(uint64_t a0)
     uint64_t r12;
     uint64_t r13;
     uint64_t r14;
-    r0 = bnet_impl_StringUtil_AsciiCaseCompare_char_char(a0, str_zh_cn);
+    r0 = bnet_impl_StringUtil_AsciiCaseCompare(a0, str_zh_cn);
     if (((uint32_t)r0 == 0)) {
         return (uint32_t)(uint64_t)0;
     } else {
-        r1 = bnet_impl_StringUtil_AsciiCaseCompare_char_char(a0, str_zh_tw);
+        r1 = bnet_impl_StringUtil_AsciiCaseCompare(a0, str_zh_tw);
         if (((uint32_t)r1 == 0)) {
             return 1;
         } else {
-            r2 = bnet_impl_StringUtil_AsciiCaseCompare_char_char(a0, bnet_MtxStore_LanguageStringToEnum_data);
+            r2 = bnet_impl_StringUtil_AsciiCaseCompare(a0, bnet_MtxStore_LanguageStringToEnum_data);
             if (((uint32_t)r2 == 0)) {
                 return 2;
             } else {
-                r3 = bnet_impl_StringUtil_AsciiCaseCompare_char_char(a0, bnet_MtxStore_LanguageStringToEnum_data_2);
+                r3 = bnet_impl_StringUtil_AsciiCaseCompare(a0, bnet_MtxStore_LanguageStringToEnum_data_2);
                 if (((uint32_t)r3 == 0)) {
                     return 3;
                 } else {
-                    r4 = bnet_impl_StringUtil_AsciiCaseCompare_char_char(a0, bnet_MtxStore_LanguageStringToEnum_data_3);
+                    r4 = bnet_impl_StringUtil_AsciiCaseCompare(a0, bnet_MtxStore_LanguageStringToEnum_data_3);
                     if (((uint32_t)r4 == 0)) {
                         return 4;
                     } else {
-                        r5 = bnet_impl_StringUtil_AsciiCaseCompare_char_char(a0, bnet_MtxStore_LanguageStringToEnum_data_4);
+                        r5 = bnet_impl_StringUtil_AsciiCaseCompare(a0, bnet_MtxStore_LanguageStringToEnum_data_4);
                         if (((uint32_t)r5 == 0)) {
                             return 5;
                         } else {
-                            r6 = bnet_impl_StringUtil_AsciiCaseCompare_char_char(a0, bnet_MtxStore_LanguageStringToEnum_data_5);
+                            r6 = bnet_impl_StringUtil_AsciiCaseCompare(a0, bnet_MtxStore_LanguageStringToEnum_data_5);
                             if (((uint32_t)r6 == 0)) {
                                 return 6;
                             } else {
-                                r7 = bnet_impl_StringUtil_AsciiCaseCompare_char_char(a0, bnet_MtxStore_LanguageStringToEnum_data_6);
+                                r7 = bnet_impl_StringUtil_AsciiCaseCompare(a0, bnet_MtxStore_LanguageStringToEnum_data_6);
                                 if (((uint32_t)r7 == 0)) {
                                     return 7;
                                 } else {
-                                    r8 = bnet_impl_StringUtil_AsciiCaseCompare_char_char(a0, str_es_mx);
+                                    r8 = bnet_impl_StringUtil_AsciiCaseCompare(a0, str_es_mx);
                                     if (((uint32_t)r8 == 0)) {
                                         return 8;
                                     } else {
-                                        r9 = bnet_impl_StringUtil_AsciiCaseCompare_char_char(a0, bnet_MtxStore_LanguageStringToEnum_data_7);
+                                        r9 = bnet_impl_StringUtil_AsciiCaseCompare(a0, bnet_MtxStore_LanguageStringToEnum_data_7);
                                         if (((uint32_t)r9 == 0)) {
                                             return 9;
                                         } else {
-                                            r10 = bnet_impl_StringUtil_AsciiCaseCompare_char_char(a0, bnet_MtxStore_LanguageStringToEnum_data_8);
+                                            r10 = bnet_impl_StringUtil_AsciiCaseCompare(a0, bnet_MtxStore_LanguageStringToEnum_data_8);
                                             if (((uint32_t)r10 == 0)) {
                                                 return 0xa;
                                             } else {
-                                                r11 = bnet_impl_StringUtil_AsciiCaseCompare_char_char(a0, str_pt_br);
+                                                r11 = bnet_impl_StringUtil_AsciiCaseCompare(a0, str_pt_br);
                                                 if (((uint32_t)r11 == 0)) {
                                                     return 0xb;
                                                 } else {
-                                                    r12 = bnet_impl_StringUtil_AsciiCaseCompare_char_char(a0, bnet_MtxStore_LanguageStringToEnum_data_9);
+                                                    r12 = bnet_impl_StringUtil_AsciiCaseCompare(a0, bnet_MtxStore_LanguageStringToEnum_data_9);
                                                     if (((uint32_t)r12 == 0)) {
                                                         return 0xc;
                                                     } else {
-                                                        r13 = bnet_impl_StringUtil_AsciiCaseCompare_char_char(a0, bnet_MtxStore_LanguageStringToEnum_data_10);
+                                                        r13 = bnet_impl_StringUtil_AsciiCaseCompare(a0, bnet_MtxStore_LanguageStringToEnum_data_10);
                                                         if (((uint32_t)r13 == 0)) {
                                                             return 0xd;
                                                         } else {
-                                                            r14 = bnet_impl_StringUtil_AsciiCaseCompare_char_char(a0, bnet_MtxStore_LanguageStringToEnum_data_11);
+                                                            r14 = bnet_impl_StringUtil_AsciiCaseCompare(a0, bnet_MtxStore_LanguageStringToEnum_data_11);
                                                             return ((uint32_t)((uint32_t)r14 != 0) + 0xe);
                                                         }
                                                     }

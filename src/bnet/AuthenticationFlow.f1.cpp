@@ -869,18 +869,18 @@ void bnet_InternalUser_SetSessionToken_bnet_Session_Token(InternalUser* user, Se
 Product* bnet_GlobalInfo_GetProduct(GlobalInfo* globalInfo);
 unsigned int bnet_GlobalInfo_GetCountry(GlobalInfo* globalInfo);
 const Optional<SessionType>& bnet_SessionAuthResult_GetSessionType(const SessionAuthResult* result, const Optional<SessionType>& sessionType);
-void bnet_impl_detail_FixedString_Append_3(ResumeToken* text, const char* characters, unsigned __int64 length);
+void bnet_impl_detail_FixedString_Append_40_uint64(ResumeToken* text, const char* characters, unsigned __int64 length);
 
 inline void AssignShortText(ResumeToken& text, const char* characters, unsigned __int64 length)
 {
 	text.Reset();
-	bnet_impl_detail_FixedString_Append_3(&text, characters, length);
+	bnet_impl_detail_FixedString_Append_40_uint64(&text, characters, length);
 }
 void bnet_SessionExternalAccountInfo_operator_assign(void* destination, const void* source);
 void bnet_AuthenticationFlow_AssignSystem(AccountAuthenticationStatus* status, unsigned __int64 error, const HttpResponseInfo* info);
 unsigned int bnet_GetCurrentPlatform();
-LegalCallback bnet_MakeCallback_18(AuthenticationFlow* flow, FlowMethod method);
-ResumeCallback bnet_MakeCallback_17(AuthenticationFlow* flow, FlowMethod method);
+LegalCallback bnet_MakeCallback_FixedVector(AuthenticationFlow* flow, FlowMethod method);
+ResumeCallback bnet_MakeCallback_FixedString(AuthenticationFlow* flow, FlowMethod method);
 UniquePtr<ListRequiredLegalDocumentsRequest> bnet_impl_UniquePtrFactory_Create_bnet_ListRequiredLegalDocumentsRequest(ListRequiredLegalDocumentsRequest* request);
 UniquePtr<BaseHttpRequest> bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest(SessionResumeTokenRequest* request);
 // The transport settings passed by value to the transport factory.
@@ -925,7 +925,7 @@ void AuthenticationFlow::OnGameAccountAuthenticated(unsigned __int64 requestId, 
 			{
 				Submit(bnet_TransportFactory_Create(bnet_impl_UniquePtrFactory_Create_bnet_ListRequiredLegalDocumentsRequest(_impl::Memory::New<ListRequiredLegalDocumentsRequest>(user,
 					&globalInfo, bnet_GlobalInfo_GetCountry(&globalInfo), bnet_GetCurrentPlatform(),
-					bnet_MakeCallback_18(this, &AuthenticationFlow::OnSessionLegalListed))), TransportOptions()));
+					bnet_MakeCallback_FixedVector(this, &AuthenticationFlow::OnSessionLegalListed))), TransportOptions()));
 			}
 			else
 			{
@@ -933,7 +933,7 @@ void AuthenticationFlow::OnGameAccountAuthenticated(unsigned __int64 requestId, 
 			}
 
 			Submit(bnet_impl_UniquePtrFactory_StaticCast_bnet_Job_bnet_HttpTransport(bnet_TransportFactory_Create(bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest(_impl::Memory::New<SessionResumeTokenRequest>(
-				(void*)&globalInfo, (void*)user, (void*)&bnet_MakeCallback_17(this, &AuthenticationFlow::OnSessionResumeToken))), TransportOptions())));
+				(void*)&globalInfo, (void*)user, (void*)&bnet_MakeCallback_FixedString(this, &AuthenticationFlow::OnSessionResumeToken))), TransportOptions())));
 		}
 		else
 		{
@@ -1463,18 +1463,18 @@ void bnet_InternalUser_SetSessionToken_bnet_Session_Token(InternalUser* user, Se
 void bnet_InternalBNet_SetUserBUID(AccountNameSink* sink, const char* accountId);
 Product* bnet_GlobalInfo_GetProduct(GlobalInfo* globalInfo);
 unsigned int bnet_GlobalInfo_GetCountry(GlobalInfo* globalInfo);
-void bnet_impl_detail_FixedString_Append_3(ResumeToken* text, const char* characters, unsigned __int64 length);
+void bnet_impl_detail_FixedString_Append_40_uint64(ResumeToken* text, const char* characters, unsigned __int64 length);
 
 inline void AssignShortText(ResumeToken& text, const char* characters, unsigned __int64 length)
 {
 	text.Reset();
-	bnet_impl_detail_FixedString_Append_3(&text, characters, length);
+	bnet_impl_detail_FixedString_Append_40_uint64(&text, characters, length);
 }
 void bnet_SessionExternalAccountInfo_operator_assign(void* destination, const void* source);
 void bnet_AuthenticationFlow_AssignSystem(AccountAuthenticationStatus* status, unsigned __int64 error, const HttpResponseInfo* info);
 unsigned int bnet_GetCurrentPlatform();
-LegalCallback bnet_MakeCallback_18(AuthenticationFlow* flow, FlowMethod method);
-ResumeCallback bnet_MakeCallback_17(AuthenticationFlow* flow, FlowMethod method);
+LegalCallback bnet_MakeCallback_FixedVector(AuthenticationFlow* flow, FlowMethod method);
+ResumeCallback bnet_MakeCallback_FixedString(AuthenticationFlow* flow, FlowMethod method);
 OperationCallback bnet_MakeCallback_lambda_bfa368bf(const OperationHandler& handler);
 OperationObserver bnet_EventLog_LogUserEvent(User* user, bool notify, const OperationCallback& callback);
 UniquePtr<ListRequiredLegalDocumentsRequest> bnet_impl_UniquePtrFactory_Create_bnet_ListRequiredLegalDocumentsRequest(ListRequiredLegalDocumentsRequest* request);
@@ -1532,7 +1532,7 @@ void AuthenticationFlow::OnSessionAuthenticated(unsigned __int64 requestId, Sess
 			{
 				Submit(bnet_TransportFactory_Create(bnet_impl_UniquePtrFactory_Create_bnet_ListRequiredLegalDocumentsRequest(_impl::Memory::New<ListRequiredLegalDocumentsRequest>(user,
 					&globalInfo, bnet_GlobalInfo_GetCountry(&globalInfo), bnet_GetCurrentPlatform(),
-					bnet_MakeCallback_18(this, &AuthenticationFlow::OnSessionLegalListed))), TransportOptions()));
+					bnet_MakeCallback_FixedVector(this, &AuthenticationFlow::OnSessionLegalListed))), TransportOptions()));
 			}
 			else
 			{
@@ -1540,7 +1540,7 @@ void AuthenticationFlow::OnSessionAuthenticated(unsigned __int64 requestId, Sess
 			}
 
 			Submit(bnet_impl_UniquePtrFactory_StaticCast_bnet_Job_bnet_HttpTransport(bnet_TransportFactory_Create(bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest(_impl::Memory::New<SessionResumeTokenRequest>(
-				(void*)&globalInfo, (void*)user, (void*)&bnet_MakeCallback_17(this, &AuthenticationFlow::OnSessionResumeToken))), TransportOptions())));
+				(void*)&globalInfo, (void*)user, (void*)&bnet_MakeCallback_FixedString(this, &AuthenticationFlow::OnSessionResumeToken))), TransportOptions())));
 
 			if (bnet_GlobalInfo_GetProduct(&globalInfo)->m_hasEntitlements && bnet_GlobalInfo_GetProduct(&globalInfo)->m_entitlements != 0)
 				bnet_EventLog_LogUserEvent(user, true, bnet_MakeCallback_lambda_bfa368bf(handler));

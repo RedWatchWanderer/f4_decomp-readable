@@ -10,7 +10,7 @@
 #include "Setting.h"
 
 // @f4 0x1401430f0
-namespace ns_BGSOpenCloseForm_HandleAnimEnd_TESObjectREFR_bool {
+namespace ns_BGSOpenCloseForm_HandleAnimEnd_bool {
 class TESObjectREFR;
 class NiRTTI;
 class NiTimeController;
@@ -261,7 +261,7 @@ void BGSOpenCloseForm::HandleAnimEnd(TESObjectREFR *apAnimRef, bool abOpen) {
     }
   }
 }
-}   // namespace ns_BGSOpenCloseForm_HandleAnimEnd_TESObjectREFR_bool
+}   // namespace ns_BGSOpenCloseForm_HandleAnimEnd_bool
 
 // @f4 0x1401435d0
 namespace ns_BGSOpenCloseForm_AutoCloseRef {
@@ -294,14 +294,14 @@ extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t BSAutoCloseController_ms_RTTI;
 extern __declspec(thread) uint8_t tls_start;
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 uint64_t BSAutoCloseController_ctor(uint8_t *, uint8_t *);
 uint8_t * TESObjectREFR_GetHandle(uint8_t *, uint8_t *);
 
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 // src: PC_PDB_2019 0x1401435d0
@@ -731,7 +731,7 @@ public:
     // src: PC_PDB_2019 0x1407575b0
     void OnDoorClose(TESObjectREFR* apDoor);
 };
-extern NavMeshObstacleManager* BSTSingletonSDMBase_pinstanceS_41;
+extern NavMeshObstacleManager* BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager;
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
 class BSPointerHandleManager {
@@ -814,9 +814,9 @@ public:
     static BGSOpenCloseForm* GetAsOpenCloseForm(TESForm* apForm);
     static void DoSetOpenState(TESObjectREFR* apRef, bool abOpen, bool abSnap);
 };
-void PlayOpenCloseAnimHelper_BGSOpenCloseForm(TESObjectREFR* apRef, NiControllerManager* apManager, NiControllerSequence* apPlay, NiControllerSequence* apOther, bool abSnap);  // PlayOpenCloseAnimHelper
-void AttemptOpenCloseAnimation_TESObjectREFR_bool(TESObjectREFR* apRef, bool abOpen);  // AttemptOpenCloseAnimation
-void DequeueStateChange_TESObjectREFR(const TESObjectREFR* apRef);  // DequeueStateChange
+void PlayOpenCloseAnimHelper(TESObjectREFR* apRef, NiControllerManager* apManager, NiControllerSequence* apPlay, NiControllerSequence* apOther, bool abSnap);  // PlayOpenCloseAnimHelper
+void AttemptOpenCloseAnimation(TESObjectREFR* apRef, bool abOpen);  // AttemptOpenCloseAnimation
+void DequeueStateChange(const TESObjectREFR* apRef);  // DequeueStateChange
 // src: PC_PDB_2019 0x140143c30
 void BGSOpenCloseForm::DoSetOpenState(TESObjectREFR* apRef, bool abOpen, bool abSnap)
 {
@@ -857,11 +857,11 @@ void BGSOpenCloseForm::DoSetOpenState(TESObjectREFR* apRef, bool abOpen, bool ab
             NiPointer<TESObjectREFR> spactionref = GetRefFromHandle(apRef->spExtraList->GetOpenCloseActivateRef());
             pForm->HandleCloseStart(apRef, spactionref, abSnap);
         }
-        PlayOpenCloseAnimHelper_BGSOpenCloseForm(apRef, pManager, pPlaySeq, pOtherSeq, abSnap);
+        PlayOpenCloseAnimHelper(apRef, pManager, pPlaySeq, pOtherSeq, abSnap);
     } else {
         bHasGraph = apRef->HasAnimationGraphManager();
         if (bHasGraph == true) {
-            AttemptOpenCloseAnimation_TESObjectREFR_bool(apRef, abOpen);
+            AttemptOpenCloseAnimation(apRef, abOpen);
         } else {
             if (abOpen) {
                 apRef->SetLastFinishedSequence("Open");
@@ -883,13 +883,13 @@ void BGSOpenCloseForm::DoSetOpenState(TESObjectREFR* apRef, bool abOpen, bool ab
         if (bCutDoors_uValue_str && apRef->data.objectReference->cFormType == 0x20 && apRef->Get3D() && !apRef->GetTeleport()
             && !apRef->IsFlag14() && apRef->Is3DLoaded()) {
             if (abOpen) {
-                BSTSingletonSDMBase_pinstanceS_41->OnDoorOpen(apRef);
+                BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager->OnDoorOpen(apRef);
             } else {
-                BSTSingletonSDMBase_pinstanceS_41->OnDoorClose(apRef);
+                BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager->OnDoorClose(apRef);
             }
         }
     }
-    DequeueStateChange_TESObjectREFR(apRef);
+    DequeueStateChange(apRef);
 }
 }   // namespace ns_BGSOpenCloseForm_DoSetOpenState
 

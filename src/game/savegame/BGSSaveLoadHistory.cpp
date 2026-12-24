@@ -408,8 +408,8 @@ void BufferArray::ClearArrayOfArrays_char_BSTArrayHeapAllocator(bool releaseArra
 }   // namespace ns_ClearArrayOfArrays_char_BSTArrayHeapAllocator
 
 // @f4 0x140cea200
-namespace ns_BSTArray_ForEach_BSContainer_ArrayDeleteArrayElements_char {
-// BSTArray_ForEach_BSContainer_ArrayDeleteArrayElements_char: gives every item of an array of heap blocks back to the heap (the array itself is left as it is) and
+namespace ns_BSTArray_ForEach_char {
+// BSTArray_ForEach_char: gives every item of an array of heap blocks back to the heap (the array itself is left as it is) and
 // returns 1. The array uses include/ BSTArray.h (begin and end after CommonLibF4's BSTArray: null for an
 // empty array); MemoryManager::Deallocate is bound by name; the owning struct is a private stand-in.
 
@@ -426,7 +426,7 @@ static inline MemoryManager& GetMemoryManager()
 
 struct BlockArray
 {
-    uint32_t BSTArray_ForEach_BSContainer_ArrayDeleteArrayElements_char();
+    uint32_t BSTArray_ForEach_char();
 
     bool empty() const { return base.size == 0; }
     void** begin() { return empty() ? 0 : static_cast<void**>(allocator.data); }
@@ -436,13 +436,13 @@ struct BlockArray
     BSTArrayBase base;
 };
 
-uint32_t BlockArray::BSTArray_ForEach_BSContainer_ArrayDeleteArrayElements_char()
+uint32_t BlockArray::BSTArray_ForEach_char()
 {
     for (void* block : *this)
         GetMemoryManager().Deallocate(block, false);
     return 1;
 }
-}   // namespace ns_BSTArray_ForEach_BSContainer_ArrayDeleteArrayElements_char
+}   // namespace ns_BSTArray_ForEach_char
 
 // @f4 0x140cea290
 namespace ns_BSTArray_char_BSTArrayHeapAllocator_ctor_BGSSaveLoadHistory {

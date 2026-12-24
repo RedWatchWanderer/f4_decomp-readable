@@ -162,7 +162,7 @@ void ImageSpaceShaderParam_ResizeConstantGroup(ShaderPass*, unsigned textures, u
 
 void ImageSpaceEffect_SetEffectCount(ImageEffect*, unsigned passCount);
 void NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(RenderTargets*, unsigned count);
-void ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(ImageEffect*, unsigned index, ImageEffectBase& shader, ShaderPass* pass, unsigned flags);
+void ImageSpaceEffect_SetEffect(ImageEffect*, unsigned index, ImageEffectBase& shader, ShaderPass* pass, unsigned flags);
 
 
 static inline ShaderPass* NewShaderPass() {
@@ -193,8 +193,8 @@ void ImageSpaceTexture_SetTextureDepthBuffer(RenderTarget*,int);
 void ImageSpaceTexture_SetClampMode(RenderTarget*,unsigned);
 void ImageSpaceTexture_SetFilterMode(RenderTarget*,unsigned);
 extern float fTAASharpness_uValue_str, fTAALowFreq_uValue_str, fTAAHighFreq_uValue_str, fTAAPostSharpen_uValue_str, fTAAPostOverlay_uValue_str, ImageSpaceEffectTemporalAA_SharpnessS, ImageSpaceEffectTemporalAA_LowFreqS, ImageSpaceEffectTemporalAA_HighFreqS, ImageSpaceEffectTemporalAA_PostSharpenS, ImageSpaceEffectTemporalAA_PostOverlayS;
-void ImageSpaceEffect_SetEffectInputs_ImageSpaceEffect_4(ImageEffect*, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned);
-void ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int_int(ImageEffect*, unsigned, ImageEffectBase&, ShaderPass*, unsigned, unsigned);
+void ImageSpaceEffect_SetEffectInputs_5(ImageEffect*, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned);
+void ImageSpaceEffect_SetEffect_2(ImageEffect*, unsigned, ImageEffectBase&, ShaderPass*, unsigned, unsigned);
 
 void ImageSpaceEffectTemporalAA_Setup(ImageEffect* effect, ImageManager* manager) {
     ImageSpaceEffectTemporalAA_SharpnessS = fTAASharpness_uValue_str;
@@ -240,8 +240,8 @@ void ImageSpaceEffectTemporalAA_Setup(ImageEffect* effect, ImageManager* manager
         shader->enabled = true;
         ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
         effect->passes.SetAt(0, pass);
-        ImageSpaceEffect_SetEffectInputs_ImageSpaceEffect_4(effect, 0, 1, 2, 4, 5, 6, 0, 1, 0, 0, 0);
-        ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int_int(effect, 0, *shader, pass, 3, 0);
+        ImageSpaceEffect_SetEffectInputs_5(effect, 0, 1, 2, 4, 5, 6, 0, 1, 0, 0, 0);
+        ImageSpaceEffect_SetEffect_2(effect, 0, *shader, pass, 3, 0);
     }
     {
         ShaderPass* pass = NewShaderPass();
@@ -249,8 +249,8 @@ void ImageSpaceEffectTemporalAA_Setup(ImageEffect* effect, ImageManager* manager
         shader->enabled = true;
         ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
         effect->passes.SetAt(2, pass);
-        ImageSpaceEffect_SetEffectInputs_ImageSpaceEffect_4(effect, 2, 1, 2, 4, 5, 6, 0, 1, 0, 0, 0);
-        ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int_int(effect, 2, *shader, pass, 3, 0);
+        ImageSpaceEffect_SetEffectInputs_5(effect, 2, 1, 2, 4, 5, 6, 0, 1, 0, 0, 0);
+        ImageSpaceEffect_SetEffect_2(effect, 2, *shader, pass, 3, 0);
     }
     {
         ShaderPass* pass = NewShaderPass();
@@ -258,8 +258,8 @@ void ImageSpaceEffectTemporalAA_Setup(ImageEffect* effect, ImageManager* manager
         shader->enabled = true;
         ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
         effect->passes.SetAt(4, pass);
-        ImageSpaceEffect_SetEffectInputs_ImageSpaceEffect_4(effect, 4, 1, 2, 4, 5, 6, 0, 1, 0, 0, 0);
-        ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int_int(effect, 4, *shader, pass, 3, 0);
+        ImageSpaceEffect_SetEffectInputs_5(effect, 4, 1, 2, 4, 5, 6, 0, 1, 0, 0, 0);
+        ImageSpaceEffect_SetEffect_2(effect, 4, *shader, pass, 3, 0);
     }
     {
         ShaderPass* pass = NewShaderPass();
@@ -267,8 +267,8 @@ void ImageSpaceEffectTemporalAA_Setup(ImageEffect* effect, ImageManager* manager
         shader->enabled = true;
         ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
         effect->passes.SetAt(1, pass);
-        ImageSpaceEffect_SetEffectInputs_ImageSpaceEffect_4(effect, 1, 1, 3, 4, 5, 6, 0, 1, 0, 0, 0);
-        ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int_int(effect, 1, *shader, pass, 2, 0);
+        ImageSpaceEffect_SetEffectInputs_5(effect, 1, 1, 3, 4, 5, 6, 0, 1, 0, 0, 0);
+        ImageSpaceEffect_SetEffect_2(effect, 1, *shader, pass, 2, 0);
     }
     {
         ShaderPass* pass = NewShaderPass();
@@ -276,8 +276,8 @@ void ImageSpaceEffectTemporalAA_Setup(ImageEffect* effect, ImageManager* manager
         shader->enabled = true;
         ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
         effect->passes.SetAt(3, pass);
-        ImageSpaceEffect_SetEffectInputs_ImageSpaceEffect_4(effect, 3, 1, 3, 4, 5, 6, 0, 1, 0, 0, 0);
-        ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int_int(effect, 3, *shader, pass, 2, 0);
+        ImageSpaceEffect_SetEffectInputs_5(effect, 3, 1, 3, 4, 5, 6, 0, 1, 0, 0, 0);
+        ImageSpaceEffect_SetEffect_2(effect, 3, *shader, pass, 2, 0);
     }
     {
         ShaderPass* pass = NewShaderPass();
@@ -285,8 +285,8 @@ void ImageSpaceEffectTemporalAA_Setup(ImageEffect* effect, ImageManager* manager
         shader->enabled = true;
         ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
         effect->passes.SetAt(5, pass);
-        ImageSpaceEffect_SetEffectInputs_ImageSpaceEffect_4(effect, 5, 1, 3, 4, 5, 6, 0, 1, 0, 0, 0);
-        ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int_int(effect, 5, *shader, pass, 2, 0);
+        ImageSpaceEffect_SetEffectInputs_5(effect, 5, 1, 3, 4, 5, 6, 0, 1, 0, 0, 0);
+        ImageSpaceEffect_SetEffect_2(effect, 5, *shader, pass, 2, 0);
     }
 }
 }   // namespace ns_ImageSpaceEffectTemporalAA_Setup

@@ -20,11 +20,11 @@ struct Object
 };
 
 extern void* NiPSysPositionModifier_vftable[];
-void NiPSysModifier_ctor_BSFixedString_u_int(Object*, const BSFixedString&, unsigned int);
+void NiPSysModifier_ctor_BSFixedString(Object*, const BSFixedString&, unsigned int);
 
 Object* NiPSysPositionModifier_ctor_char(Object* apThis, const char* apArg1)
 {
-	NiPSysModifier_ctor_BSFixedString_u_int(apThis, BSFixedString(apArg1), 0x1770);
+	NiPSysModifier_ctor_BSFixedString(apThis, BSFixedString(apArg1), 0x1770);
 	apThis->pVtable = NiPSysPositionModifier_vftable;
 	return apThis;
 }

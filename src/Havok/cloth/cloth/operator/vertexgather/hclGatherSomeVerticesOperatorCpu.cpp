@@ -6,7 +6,7 @@
 #include <xmmintrin.h>
 
 // @f4 0x141e267b0
-namespace ns_hclGatherSomeVerticesOperator_ctor_void {
+namespace ns_hclGatherSomeVerticesOperator_ctor_hclGatherSomeVerticesOperatorCpu {
 struct Object;
 
 struct Object
@@ -30,7 +30,7 @@ extern unsigned char hclGatherSomeVerticesOperator_vftable[];
 void hkStringPtr_ctor_char(void*, int);
 void hkStringPtr_operator_assign_char(void*, const char*);
 
-void* hclGatherSomeVerticesOperator_ctor_void(Object* apArg1)
+void* hclGatherSomeVerticesOperator_ctor_hclGatherSomeVerticesOperatorCpu(Object* apArg1)
 {
     apArg1->m8 = 0xffff0001;
     apArg1->m0 = hclOperator_vftable;
@@ -44,7 +44,7 @@ void* hclGatherSomeVerticesOperator_ctor_void(Object* apArg1)
     apArg1->m38 = 0;
     return apArg1;
 }
-}   // namespace ns_hclGatherSomeVerticesOperator_ctor_void
+}   // namespace ns_hclGatherSomeVerticesOperator_ctor_hclGatherSomeVerticesOperatorCpu
 
 // @f4 0x141e26830
 namespace ns_hclGatherSomeVerticesOperator_spuElfsSupported {
@@ -130,7 +130,7 @@ void hclGatherSomeVerticesOperator_getTransformSetUsage(hclGatherSomeVerticesOpe
 // @f4 0x141e26920
 namespace ns_hclGatherSomeVerticesOperator_executeCpu {
 extern "C" unsigned long hkMonitorStream_m_instance;
-extern "C" char string_92[];
+extern "C" char str_Et[];
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long index);
 
 struct hkVector4 {
@@ -225,7 +225,7 @@ void hclGatherSomeVerticesOperator::executeCpu(hclBuffer const& meshIn, hclBuffe
     write = profile->m_write;
     if (write < profile->m_end) {
         ProfileEvent* event = reinterpret_cast<ProfileEvent*>(write);
-        event->m_name = string_92;
+        event->m_name = str_Et;
         event->m_ticks = static_cast<unsigned int>(__rdtsc());
         profile->m_write = write + sizeof(ProfileEvent);
     }

@@ -21,8 +21,8 @@ struct BSTObjectArenaScrapAlloc {
 extern void BSTObjectArenaScrapAllocBase_ctor(BSTObjectArenaScrapAlloc *self);
 extern void *BSTObjectArenaScrapAlloc_Allocate(BSTObjectArenaScrapAlloc const *self, unsigned auiSize);
 // Destruction and insertion both receive the same tree policy address.
-extern void BSTBTreePolicy_dtor_BSNavmesh(void *self);
-extern bool BSTBTreePolicy_SetAtImpl_u_short_u_short(void *self, unsigned short const &arKey,
+extern void BSTBTreePolicy_dtor_ushort_BSTScrapSet(void *self);
+extern bool BSTBTreePolicy_SetAtImpl_ushort_BSTScrapSet(void *self, unsigned short const &arKey,
                           unsigned short const &arValue);
 class BSNavmeshMath {
 public:
@@ -54,7 +54,7 @@ struct UShortScrapSet : BSTObjectArenaScrapAlloc {
     n->children[0] = 0;
     pRoot = n;
   }
-  ~UShortScrapSet() { BSTBTreePolicy_dtor_BSNavmesh(this); }
+  ~UShortScrapSet() { BSTBTreePolicy_dtor_ushort_BSTScrapSet(this); }
   bool Contains(unsigned short key) const {
     if (!pRoot) return false;
     Node *n = pRoot;
@@ -75,7 +75,7 @@ struct UShortScrapSet : BSTObjectArenaScrapAlloc {
     } while (n);
     return false;
   }
-  void Add(const unsigned short &key) { BSTBTreePolicy_SetAtImpl_u_short_u_short(this, key, key); }
+  void Add(const unsigned short &key) { BSTBTreePolicy_SetAtImpl_ushort_BSTScrapSet(this, key, key); }
 };
 
 struct BSNavmeshVertex {
@@ -141,9 +141,9 @@ static const float kMaxBelow = 128.0f;
 extern const __m128 DirectX_g_XMIdentityR3;
 extern const __m128 xmm_3eaaaaab3eaaaaab3eaaaaab3eaaaaab;
 extern AlignedPoint BSNavmesh_GetOverlappedTriangleList_Priv_BSScrapArrayAllocator_minPadSC;
-extern unsigned BSNavmesh_GetOverlappedTriangleList_Priv_local_static_guard_2;
+extern unsigned BSNavmesh_GetOverlappedTriangleList_Priv_local_static_guard_BSScrapArrayAllocator;
 extern AlignedPoint BSNavmesh_GetOverlappedTriangleList_Priv_BSScrapArrayAllocator_maxPadSC;
-extern __m128 BSNavmesh_GetOverlappedTriangleList_Priv_oneThirdSC_2;
+extern __m128 BSNavmesh_GetOverlappedTriangleList_Priv_oneThirdSC_BSScrapArrayAllocator;
 
 static inline __m128 Rotate(__m128 point, __m128 x, __m128 y, __m128 z) {
   __m128 dx = _mm_mul_ps(_mm_shuffle_ps(point, point, 0), x);
@@ -232,17 +232,17 @@ void BSNavmesh::GetOverlappedTriangleList_Priv<BSScrapArrayAllocator>(
   __m128 fudgeMax = _mm_add_ps(ob.aabbMax, fudge);
 
   // The two vertical margins and the centroid scale share a guard word.
-  if (!(BSNavmesh_GetOverlappedTriangleList_Priv_local_static_guard_2 & 1)) {
-    BSNavmesh_GetOverlappedTriangleList_Priv_local_static_guard_2 |= 1;
+  if (!(BSNavmesh_GetOverlappedTriangleList_Priv_local_static_guard_BSScrapArrayAllocator & 1)) {
+    BSNavmesh_GetOverlappedTriangleList_Priv_local_static_guard_BSScrapArrayAllocator |= 1;
     BSNavmesh_GetOverlappedTriangleList_Priv_BSScrapArrayAllocator_minPadSC = NiPoint3(0, 0, kMaxAbove);
   }
-  if (!(BSNavmesh_GetOverlappedTriangleList_Priv_local_static_guard_2 & 2)) {
-    BSNavmesh_GetOverlappedTriangleList_Priv_local_static_guard_2 |= 2;
+  if (!(BSNavmesh_GetOverlappedTriangleList_Priv_local_static_guard_BSScrapArrayAllocator & 2)) {
+    BSNavmesh_GetOverlappedTriangleList_Priv_local_static_guard_BSScrapArrayAllocator |= 2;
     BSNavmesh_GetOverlappedTriangleList_Priv_BSScrapArrayAllocator_maxPadSC = NiPoint3(0, 0, kMaxBelow);
   }
-  if (!(BSNavmesh_GetOverlappedTriangleList_Priv_local_static_guard_2 & 4)) {
-    BSNavmesh_GetOverlappedTriangleList_Priv_local_static_guard_2 |= 4;
-    BSNavmesh_GetOverlappedTriangleList_Priv_oneThirdSC_2 = xmm_3eaaaaab3eaaaaab3eaaaaab3eaaaaab;
+  if (!(BSNavmesh_GetOverlappedTriangleList_Priv_local_static_guard_BSScrapArrayAllocator & 4)) {
+    BSNavmesh_GetOverlappedTriangleList_Priv_local_static_guard_BSScrapArrayAllocator |= 4;
+    BSNavmesh_GetOverlappedTriangleList_Priv_oneThirdSC_BSScrapArrayAllocator = xmm_3eaaaaab3eaaaaab3eaaaaab3eaaaaab;
   }
   for (unsigned cy = y0; cy <= (unsigned)y1; ++cy) {
     for (unsigned cx = x0; cx <= (unsigned)x1; ++cx) {
@@ -287,7 +287,7 @@ void BSNavmesh::GetOverlappedTriangleList_Priv<BSScrapArrayAllocator>(
         if (!Overlap(lower, upper, fudgeMin, fudgeMax))
           continue;
         bool hit = false;
-        __m128 center = _mm_mul_ps(_mm_add_ps(_mm_add_ps(a, b), c), BSNavmesh_GetOverlappedTriangleList_Priv_oneThirdSC_2);
+        __m128 center = _mm_mul_ps(_mm_add_ps(_mm_add_ps(a, b), c), BSNavmesh_GetOverlappedTriangleList_Priv_oneThirdSC_BSScrapArrayAllocator);
         __m128 local = LocalPoint(apObstacle->Orientation, _mm_sub_ps(center, obstacleCenter));
         __m128 localMin = _mm_sub_ps(apObstacle->BoxMin, BSNavmesh_GetOverlappedTriangleList_Priv_BSScrapArrayAllocator_maxPadSC);
         AlignedPoint localMax;

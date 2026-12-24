@@ -9,7 +9,7 @@
 
 // @f4 0x1425ad110
 namespace ns_bnet_Gateway_ctor_char {
-extern "C" int bnet_impl_StringUtil_Compare_char_char(void* a, void* b);
+extern "C" int bnet_impl_StringUtil_Compare_char(void* a, void* b);
 extern "C" void* bnet_NAMES;
 
 extern "C" uint8_t* bnet_Gateway_ctor_char(uint8_t* self, void* arg)
@@ -17,7 +17,7 @@ extern "C" uint8_t* bnet_Gateway_ctor_char(uint8_t* self, void* arg)
     uint8_t idx = 0;
     void** table = &bnet_NAMES;
     while (idx < 8) {
-        if (bnet_impl_StringUtil_Compare_char_char(table[idx], arg) != 0) {
+        if (bnet_impl_StringUtil_Compare_char(table[idx], arg) != 0) {
             *self = idx;
             return self;
         }
@@ -29,18 +29,18 @@ extern "C" uint8_t* bnet_Gateway_ctor_char(uint8_t* self, void* arg)
 }   // namespace ns_bnet_Gateway_ctor_char
 
 // @f4 0x1425ad180
-namespace ns_bnet_Gateway_ctor_bnet_Gateway_Environment {
+namespace ns_bnet_Gateway_ctor_Environment {
 // Stand-in for a byte-valued flag object; include/ does not define it yet.
 struct OwnedFlagBlock {
     uint8_t value;
 };
 
-OwnedFlagBlock* bnet_Gateway_ctor_bnet_Gateway_Environment(OwnedFlagBlock* self, uint8_t value)
+OwnedFlagBlock* bnet_Gateway_ctor_Environment(OwnedFlagBlock* self, uint8_t value)
 {
     self->value = value;
     return self;
 }
-}   // namespace ns_bnet_Gateway_ctor_bnet_Gateway_Environment
+}   // namespace ns_bnet_Gateway_ctor_Environment
 
 // @f4 0x1425ad190
 namespace ns_bnet_Gateway_GetName {

@@ -240,10 +240,10 @@ public:
 typedef BSStringT<char, 1024, FixedLengthMemoryManagementPol<char, 1024> > BSString1024;
 extern "C" int BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(BSString1024* string, const char* format, ...);   // BSStringT<char,1024,...>::SPrintF
 extern "C" const char* BSFixedString_QString(const BSFixedString* string);              // BSFixedString::QString
-extern "C" void BSFixedString_ctor_void(BSFixedString* string);                           // BSFixedString::BSFixedString
+extern "C" void BSFixedString_ctor(BSFixedString* string);                           // BSFixedString::BSFixedString
 extern "C" void BSFixedString_dtor(BSFixedString* string);                           // BSFixedString::~BSFixedString
 extern "C" BSFixedString* BSFixedString_operator_shl(BSFixedString* string, const char* text);   // BSFixedString::operator=
-extern "C" void BSTSmartPointer_operator_assign_BGSGameScriptAnimCallbackMgr_4(BSTSmartPointer<Object>* pointer, const BSTSmartPointer<Object>* other);   // BSTSmartPointer<Object>::operator=
+extern "C" void BSTSmartPointer_operator_assign_BSScript_BGSGameScriptAnimCallbackMgr(BSTSmartPointer<Object>* pointer, const BSTSmartPointer<Object>* other);   // BSTSmartPointer<Object>::operator=
 extern "C" bool BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(BSTArray<Variable, BSScrapArrayAllocator>* array, uint32_t size);   // BSTArray<Variable,BSScrapArrayAllocator>::SetSize
 extern BSFixedString sEmptyStateNameC_BGSGameScriptCustomEventHandler;   // sEmptyStateNameC
 
@@ -267,11 +267,11 @@ enum { kContinue = 1 };
 static inline bool TraceEnabled() { return false; }
 // The vtable of the function-object callable that fills in the remote event's arguments
 // (std::_Func_impl of the argument lambda, allocated from the thread's scrap heap).
-extern "C" const void* const std_Func_impl_vftable_82[];
-extern "C" const char string_1061[];   // "::remote_%s"
+extern "C" const void* const std_Func_impl_vftable_lambda_b71d28fc[];
+extern "C" const char str_remote_s[];   // "::remote_%s"
 
 // The vtable of the callable base class (std::_Func_base), which its constructor sets first.
-extern "C" const void* const std_Func_base_vftable_9[];
+extern "C" const void* const std_Func_base_vftable_BSScrapArray[];
 
 // The argument lambda's captures.
 struct SetArgumentsLambda {
@@ -290,14 +290,14 @@ struct SetArgumentsCallee {
 
 // std::_Func_base: the callable's vtable pointer.
 struct ArgumentCallableHeader {
-    ArgumentCallableHeader() : pVftable(std_Func_base_vftable_9) {}
+    ArgumentCallableHeader() : pVftable(std_Func_base_vftable_BSScrapArray) {}
 
     const void* const* pVftable;                       // 0x00
 };
 
 // std::_Func_impl up to its own vtable.
 struct SetArgumentsCallableHeader : ArgumentCallableHeader {
-    SetArgumentsCallableHeader() { pVftable = std_Func_impl_vftable_82; }
+    SetArgumentsCallableHeader() { pVftable = std_Func_impl_vftable_lambda_b71d28fc; }
 };
 
 // That callable: the lambda and the allocator it came from.
@@ -321,7 +321,7 @@ unsigned int lambda_b16fa4520795ed57f0ded420c2daaa9d::operator()(const BSTSmartP
     if (!this->spFoundType) {
         BSFixedString& sfunctionName = this->sFunctionName;
         BSString1024 sname;
-        BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&sname, string_1061, BSFixedString_QString(&this->sEventName));
+        BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&sname, str_remote_s, BSFixedString_QString(&this->sEventName));
         BSFixedString_operator_shl(&sfunctionName, sname.QString());
 
         BSTSmartPointer<ObjectTypeInfo> ptype(apTargetObj->spType);
@@ -330,7 +330,7 @@ unsigned int lambda_b16fa4520795ed57f0ded420c2daaa9d::operator()(const BSTSmartP
             if (ptype->GetStateFunction(sEmptyStateNameC_BGSGameScriptCustomEventHandler, this->sFunctionName, pfunction, true) && pfunction
                 && pfunction->GetParamCount() >= 1) {
                 BSFixedString sparamName;
-                BSFixedString_ctor_void(&sparamName);
+                BSFixedString_ctor(&sparamName);
                 {
                     TypeInfo paramType;
                     pfunction->GetParam(0, sparamName, paramType);
@@ -339,7 +339,7 @@ unsigned int lambda_b16fa4520795ed57f0ded420c2daaa9d::operator()(const BSTSmartP
                     if (ppotentialType && this->rVM.CastObject(this->spSender, ppotentialType, pcastedObject)
                         && pcastedObject) {
                         this->spFoundType = ppotentialType;
-                        BSTSmartPointer_operator_assign_BGSGameScriptAnimCallbackMgr_4(&this->spCastedSender, &pcastedObject);
+                        BSTSmartPointer_operator_assign_BSScript_BGSGameScriptAnimCallbackMgr(&this->spCastedSender, &pcastedObject);
                     }
                 }
                 BSFixedString_dtor(&sparamName);

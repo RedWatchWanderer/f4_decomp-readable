@@ -8,13 +8,13 @@
 // @f4 0x1406833e0
 namespace ns_BSFaceGenMorphDataHead_ctor {
 // The memory context of the current thread.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 
 // Sets the thread's memory context for a scope.
 struct Unknown_ContextScope {
-    Unknown_ContextScope(uint32_t value) : saved(etMemContextS_2) { etMemContextS_2 = value; }
-    ~Unknown_ContextScope() { etMemContextS_2 = saved; }
+    Unknown_ContextScope(uint32_t value) : saved(etMemContextS) { etMemContextS = value; }
+    ~Unknown_ContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -261,7 +261,7 @@ void BSFaceGenMorphDataHair::ApplyMorph(BSTriShape* apGeom, float afModifierValu
 }   // namespace ns_BSFaceGenMorphDataHair_ApplyMorph
 
 // @f4 0x1406842d0
-namespace ns_BSFaceGenBaseMorphExtraData_ctor_BSGeometry_FffTriFileDataS {
+namespace ns_BSFaceGenBaseMorphExtraData_ctor_FffTriFileDataS {
 class BSFixedString;
 extern BSFixedString BSFaceGenBaseMorphExtraData_sTag;
 class NiExtraData {
@@ -290,11 +290,11 @@ public:
     unsigned DynamicStride() const { return static_cast<unsigned>((vertexDesc >> 2) & 0x3c); }
 };
 namespace CompactingStore { class Accessor { void *state[2]; public: Accessor(); ~Accessor(); }; }
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
     unsigned previous;
-    MemoryContext(unsigned id) : previous(etMemContextS_2) { etMemContextS_2 = id; }
-    ~MemoryContext() { etMemContextS_2 = previous; }
+    MemoryContext(unsigned id) : previous(etMemContextS) { etMemContextS = id; }
+    ~MemoryContext() { etMemContextS = previous; }
 };
 class BSFaceGenBaseMorphExtraData : public NiExtraData {
     NiPoint3 *pBaseVerts;
@@ -333,4 +333,4 @@ BSFaceGenBaseMorphExtraData::BSFaceGenBaseMorphExtraData(BSGeometry *apMesh, con
         iVertsCount = iVertsModelCount = 0;
     }
 }
-}   // namespace ns_BSFaceGenBaseMorphExtraData_ctor_BSGeometry_FffTriFileDataS
+}   // namespace ns_BSFaceGenBaseMorphExtraData_ctor_FffTriFileDataS

@@ -8,7 +8,7 @@
 #include <stdlib.h>
 
 // @f4 0x141b677a0
-namespace ns_BSListenSocket_ctor_u_short_int_int_int {
+namespace ns_BSListenSocket_ctor {
 struct Object;
 
 struct Member10_Object
@@ -30,14 +30,14 @@ struct Object
 
 extern void* BSListenSocket_vftable[];
 void BSSocket_ctor();
-void BSFixedString_ctor_void(void*);
+void BSFixedString_ctor(void*);
 void BSListenSocket_Initialize(Object*);
 
-Object* BSListenSocket_ctor_u_short_int_int_int(Object* apThis, unsigned short auiArg1, unsigned int auiArg2, unsigned int auiArg3, unsigned int auiArg4)
+Object* BSListenSocket_ctor(Object* apThis, unsigned short auiArg1, unsigned int auiArg2, unsigned int auiArg3, unsigned int auiArg4)
 {
 	BSSocket_ctor();
 	apThis->pVtable = BSListenSocket_vftable;
-	BSFixedString_ctor_void(&apThis->k10);
+	BSFixedString_ctor(&apThis->k10);
 	apThis->u18 = (unsigned short)((unsigned short)auiArg1);
 	apThis->u1c = (unsigned int)auiArg2;
 	apThis->u20 = (unsigned int)auiArg3;
@@ -45,21 +45,21 @@ Object* BSListenSocket_ctor_u_short_int_int_int(Object* apThis, unsigned short a
 	BSListenSocket_Initialize(apThis);
 	return apThis;
 }
-}   // namespace ns_BSListenSocket_ctor_u_short_int_int_int
+}   // namespace ns_BSListenSocket_ctor
 
 // @f4 0x141b67820
-namespace ns_BSListenSocket_ctor_BSFixedString_u_short_int_int_int {
+namespace ns_BSListenSocket_ctor_BSFixedString {
 uint64_t BSSocket_ctor();
-uint64_t BSFixedString_ctor_BSFixedString(uint64_t, uint64_t);
+uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 uint64_t BSListenSocket_Initialize(uint64_t);
 
 extern unsigned char BSListenSocket_vftable[];
 
-uint64_t BSListenSocket_ctor_BSFixedString_u_short_int_int_int(uint64_t arg1, uint64_t arg2, uint16_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6)
+uint64_t BSListenSocket_ctor_BSFixedString(uint64_t arg1, uint64_t arg2, uint16_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6)
 {
     BSSocket_ctor();
     *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BSListenSocket_vftable);
-    BSFixedString_ctor_BSFixedString(arg1 + 0x10, arg2);
+    BSFixedString_ctor_2(arg1 + 0x10, arg2);
     *reinterpret_cast<uint32_t*>(arg1 + 0x20) = arg5;
     *reinterpret_cast<uint16_t*>(arg1 + 0x18) = static_cast<uint16_t>(static_cast<uint32_t>(arg3));
     *reinterpret_cast<uint32_t*>(arg1 + 0x24) = arg6;
@@ -67,17 +67,17 @@ uint64_t BSListenSocket_ctor_BSFixedString_u_short_int_int_int(uint64_t arg1, ui
     BSListenSocket_Initialize(arg1);
     return arg1;
 }
-}   // namespace ns_BSListenSocket_ctor_BSFixedString_u_short_int_int_int
+}   // namespace ns_BSListenSocket_ctor_BSFixedString
 
 // @f4 0x141b678a0
 namespace ns_BSListenSocket_Renew {
-void BSSocket_Disconnect_void(void*);
+void BSSocket_Disconnect(void*);
 void BSListenSocket_Initialize(void*);
 void BSSocket_Close(void*);
 
 void BSListenSocket_Renew(void* object)
 {
-    BSSocket_Disconnect_void(object);
+    BSSocket_Disconnect(object);
     BSSocket_Close(object);
     BSListenSocket_Initialize(object);
 }

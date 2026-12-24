@@ -11,14 +11,14 @@ namespace ns_BGSWaterAudio_dtor {
 // Shuts the water sounds down: stops the three looping sounds and empties the shared sound table.
 
 // The thread's memory context.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Switches the thread's memory context for the lifetime of the scope.
 struct MemoryContextScope
 {
     uint32_t previous;
-    explicit MemoryContextScope(uint32_t context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = previous; }
+    explicit MemoryContextScope(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = previous; }
 };
 
 // A handle to a playing sound.  src: PC_PDB_2019 (BSSoundHandle)
@@ -38,7 +38,7 @@ struct Unknown_Visitor
 {
 };
 
-void SoundIDReleaseFunc_operator_call_NiNode_BSTArray_BSSoundHandle_BSTArrayHeapAllocator(Unknown_Visitor* visitor, uint64_t key, uint64_t value);
+void SoundIDReleaseFunc_operator_call_NiNode(Unknown_Visitor* visitor, uint64_t key, uint64_t value);
 
 struct Unknown_Entry
 {
@@ -60,7 +60,7 @@ public:
                 --count;
                 if (entry->next) {
                     Unknown_Visitor visitor;
-                    SoundIDReleaseFunc_operator_call_NiNode_BSTArray_BSSoundHandle_BSTArrayHeapAllocator(&visitor, entry->key, entry->value);
+                    SoundIDReleaseFunc_operator_call_NiNode(&visitor, entry->key, entry->value);
                     entry->next = 0;
                 }
                 ++entry;
@@ -85,7 +85,7 @@ extern BSSoundHandle hAWSound;
 extern BSSoundHandle hAWSound2D;
 extern BSSoundHandle hUnderwaterSound;
 extern Unknown_Table PlacedWaterEmittersA_at_8;
-extern void* BSTSingletonSDMBase_pinstanceS_98;
+extern void* BSTSingletonSDMBase_pinstanceS_BGSWaterAudio;
 
 class BGSWaterAudio
 {
@@ -103,7 +103,7 @@ BGSWaterAudio::~BGSWaterAudio()
         hUnderwaterSound.Release(true);
         PlacedWaterEmittersA_at_8.Clear();
     }
-    BSTSingletonSDMBase_pinstanceS_98 = 0;
+    BSTSingletonSDMBase_pinstanceS_BGSWaterAudio = 0;
 }
 }   // namespace ns_BGSWaterAudio_dtor
 
@@ -122,8 +122,8 @@ extern void BSTArrayBase_dtor(BSTArrayBase *);
 extern void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator *);
 extern void MemoryManager_Deallocate(void *, void *, bool);
 extern void MemoryManager_UpdateInitState(char *, unsigned *);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned &, unsigned __int64, unsigned);
-extern __declspec(thread) unsigned etMemContextS_2;
+extern void BSCRC32_GenerateCRC_uint64(unsigned &, unsigned __int64, unsigned);
+extern __declspec(thread) unsigned etMemContextS;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern BSSpinLock AudioRegistrationLock;
@@ -182,7 +182,7 @@ struct SoundTable {
   Entry *entries;
   bool Get(NiNode *apNode, SoundArray *&psndIDA) const {
     unsigned crc;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(crc, reinterpret_cast<size_t>(apNode), 0);
+    BSCRC32_GenerateCRC_uint64(crc, reinterpret_cast<size_t>(apNode), 0);
     const SoundTable &table = *this;
     SoundTable::Entry *found = 0;
     if (table.entries) {
@@ -206,10 +206,10 @@ struct SoundTable {
 extern SoundTable PlacedWaterEmittersA_at_8;
 struct MemoryContext {
   unsigned previous;
-  MemoryContext(unsigned next) : previous(etMemContextS_2) {
-    etMemContextS_2 = next;
+  MemoryContext(unsigned next) : previous(etMemContextS) {
+    etMemContextS = next;
   }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 class BGSWaterAudio {
 public:
@@ -227,7 +227,7 @@ void BGSWaterAudio::UnRegisterWaterAudioEmitter(NiNode *apNode) {
       it.cursor->Release(true);
     }
     unsigned hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, reinterpret_cast<size_t>(apNode), 0);
+    BSCRC32_GenerateCRC_uint64(hash, reinterpret_cast<size_t>(apNode), 0);
     SoundTable &table = PlacedWaterEmittersA_at_8;
     if (table.entries) {
       SoundTable::Entry *entry = table.entries + ((table.capacity - 1) & hash);
@@ -266,13 +266,13 @@ namespace ns_BGSWaterAudio_SetUnderWater {
 // BGSWaterAudio::SetUnderWater: starts or stops the underwater loop and reverb, and mutes or unmutes
 // the sound categories that are muted under water.
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // the thread's memory context
+extern __declspec(thread) unsigned int etMemContextS;   // the thread's memory context
 
 // Sets the thread's memory context while it lives.
 struct MemoryContextScope
 {
-    MemoryContextScope(unsigned int auiContext) : uiSaved(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiSaved; }
+    MemoryContextScope(unsigned int auiContext) : uiSaved(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiSaved; }
     unsigned int uiSaved;
 };
 
@@ -406,7 +406,7 @@ public:
     BSTArray<BGSSoundCategory*> kSoundCategories;   // cf8
 };
 
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;   // the data handler
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;   // the data handler
 extern BSSoundHandle hUnderwaterSound;     // the underwater loop
 
 class BGSWaterAudio
@@ -454,12 +454,12 @@ void BGSWaterAudio::SetUnderWater(bool abUnderwater)
         TESAudio::ClearReverbOverride();
     }
     MuteSubmergedCategory kMute(abUnderwater);
-    BSTSingletonSDMBase_pinstanceS_17->kSoundCategories.ForEach(kMute);
+    BSTSingletonSDMBase_pinstanceS_TESDataHandler->kSoundCategories.ForEach(kMute);
 }
 }   // namespace ns_BGSWaterAudio_SetUnderWater
 
 // @f4 0x1407d4690
-namespace ns_BSTArray_ConditionalRemove_lambda_aa0ff58c_bool {
+namespace ns_BSTArray_ConditionalRemove_lambda_aa0ff58c {
 namespace BSContainer
 {
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
@@ -588,4 +588,4 @@ struct lambda_aa0ff58c8be2cc8e97e483cf68e38931
 // src: PC_PDB_2019 0x1407d4690
 template void BSTArray<NiPoint3, BSTSmallArrayHeapAllocator<108> >::ConditionalRemove<const lambda_aa0ff58c8be2cc8e97e483cf68e38931>(
     const lambda_aa0ff58c8be2cc8e97e483cf68e38931& aFunctor, bool abRemoveFast);
-}   // namespace ns_BSTArray_ConditionalRemove_lambda_aa0ff58c_bool
+}   // namespace ns_BSTArray_ConditionalRemove_lambda_aa0ff58c

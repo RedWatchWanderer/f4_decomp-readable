@@ -330,7 +330,7 @@ public:
 };
 extern Renderer gRenderer;
 } // namespace BSGraphics
-extern BSGraphics::TriShapeDataAccess *BSGraphics_Renderer_GetTriShapeDataAccess_BSGraphics_TriShape_bool(BSGraphics::Renderer *,
+extern BSGraphics::TriShapeDataAccess *BSGraphics_Renderer_GetTriShapeDataAccess_TriShape(BSGraphics::Renderer *,
                                                      void *, bool);
 extern BSGraphics::TriShapeDataAccess *BSGraphics_Renderer_GetDynamicTriShapeStaticDataAccess(BSGraphics::Renderer *,
                                                      void *, bool);
@@ -357,7 +357,7 @@ void ApplySkinningToGeometry(BSTriShape *apTriShape, XMVECTOR *apVerticesOut,
   TriShapeDataAccess *acquired =
       apTriShapeDataAccess ? apTriShapeDataAccess
       : apTriShape->type != 4
-          ? BSGraphics_Renderer_GetTriShapeDataAccess_BSGraphics_TriShape_bool(&gRenderer, apTriShape->rendererData, true)
+          ? BSGraphics_Renderer_GetTriShapeDataAccess_TriShape(&gRenderer, apTriShape->rendererData, true)
           : BSGraphics_Renderer_GetDynamicTriShapeStaticDataAccess(&gRenderer, apTriShape->rendererData, true);
   TriShapeDataAccess *access = acquired;
   const unsigned char *positions =

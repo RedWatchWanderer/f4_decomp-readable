@@ -255,7 +255,7 @@ namespace Json
 }   // namespace ns_Json_CharReaderBuilder_newCharReader
 
 // @f4 0x141499dd0
-namespace ns_Json_Reader_parse_jsoncpp {
+namespace ns_Json_Reader_parse_basic_string {
 // The engine's small string: 16 inline bytes (or the heap pointer) followed by
 // the size and the capacity.  src: reasoned name (layout from the SSO test)
 union StringData {
@@ -281,20 +281,20 @@ struct NamedOwner {
 };
 
 // Replaces the string from another one.  src: traced callee
-extern "C" void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(EngineString* self, const EngineString* right,
+extern "C" void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(EngineString* self, const EngineString* right,
                               size_t position, size_t count);
 // Starts a text range parse on the owner.  src: traced callee
-extern "C" void Json_Reader_parse_char_char_Json_Value_bool(void* self, const char* begin, const char* end,
+extern "C" void Json_Reader_parse_jsoncpp(void* self, const char* begin, const char* end,
                               void* argument, bool flag);
 
 // Replaces the owner's name and restarts the range parse over it.
 // src: reasoned name
-void Json_Reader_parse_jsoncpp(NamedOwner* self, const EngineString& name, void* argument, bool flag)
+void Json_Reader_parse_basic_string(NamedOwner* self, const EngineString& name, void* argument, bool flag)
 {
     if (&self->name != &name)
-        std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(&self->name, &name, 0, (size_t)-1);
+        std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(&self->name, &name, 0, (size_t)-1);
 
     const char* text = self->name.c_str();
-    Json_Reader_parse_char_char_Json_Value_bool(self, text, text + self->name.size, argument, flag);
+    Json_Reader_parse_jsoncpp(self, text, text + self->name.size, argument, flag);
 }
-}   // namespace ns_Json_Reader_parse_jsoncpp
+}   // namespace ns_Json_Reader_parse_basic_string

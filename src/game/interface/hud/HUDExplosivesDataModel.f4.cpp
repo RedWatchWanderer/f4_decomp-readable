@@ -32,7 +32,7 @@ class ExplosiveIndicatorResultEvent;
 template<class T> class BSTEventSink {public:virtual ~BSTEventSink(){};};
 template<class T> class BSTEventSource {public:void UnregisterSink(BSTEventSink<T>*);};
 namespace BSTGlobalEvent {template<class T> class EventSource {unsigned char base[16];public:BSTEventSource<T> source;};}
-extern BSTGlobalEvent::EventSource<HUDModeEvent>* BSTSingletonSDMBase_pinstanceS_148;
+extern BSTGlobalEvent::EventSource<HUDModeEvent>* BSTSingletonSDMBase_pinstanceS_HUDModeEvent;
 template<class T> class BSTValueEventSource {unsigned char storage[40];public:virtual ~BSTValueEventSource();};
 class HUDExplosivesDataModel:public BSTEventSink<HUDModeEvent> {
  BSTValueEventSource<ExplosiveIndicatorResultEvent> CurrentExplosiveIndicators;
@@ -41,7 +41,7 @@ public:virtual ~HUDExplosivesDataModel();
 };
 // src: PC_PDB_2019 0x140a30ae0
 HUDExplosivesDataModel::~HUDExplosivesDataModel() {
- if(BSTSingletonSDMBase_pinstanceS_148) BSTSingletonSDMBase_pinstanceS_148->source.UnregisterSink(this);
+ if(BSTSingletonSDMBase_pinstanceS_HUDModeEvent) BSTSingletonSDMBase_pinstanceS_HUDModeEvent->source.UnregisterSink(this);
 }
 
 }   // namespace ns_HUDExplosivesDataModel_dtor
@@ -92,7 +92,7 @@ public:
 };
 
 typedef BSTArray<HUDExplosiveIndicatorData> IndicatorArray;
-extern void BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_ctor_BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator(void* value, const IndicatorArray& data);
+extern void BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_ctor_HUDExplosivesDataModel(void* value, const IndicatorArray& data);
 
 template <class T, class U>
 struct ArrayEqualFunctor {};
@@ -133,7 +133,7 @@ public:
             if (hadValue) {
                 source.CopyTo(Value());
             } else {
-                BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_ctor_BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator(&valueStorage, source);
+                BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_ctor_HUDExplosivesDataModel(&valueStorage, source);
                 hasValue = true;
             }
         }
@@ -263,7 +263,7 @@ public:
     };
 };
 
-extern Projectile::Manager* BSTSingletonSDMBase_pinstanceS_42;
+extern Projectile::Manager* BSTSingletonSDMBase_pinstanceS_Projectile;
 
 class BSReadWriteLock {
 public:
@@ -334,7 +334,7 @@ struct IndicatorDistanceLess {
     unsigned char closureStorage;
 };
 
-extern unsigned int lambda_e0dea8c4_operator_call(const ProjectileIndicatorVisitor* visitor,
+extern unsigned int HUDExplosivesDataModel_lambda_e0dea8c4_operator_call(const ProjectileIndicatorVisitor* visitor,
                                   const Projectile::SmartPointer& projectile);
 struct ProjectileCursor {
     const BSTArray<Projectile::SmartPointer>::const_iterator& cursor;
@@ -343,9 +343,9 @@ struct ProjectileCursor {
 };
 
 extern void BSTScatterTableBase_ForEachImpl_lambda_261214bc(const LoadedReferenceTable* references, ReferenceVisitorAdapter& visitor);
-extern unsigned int ArrayPartitionRecursive_HUDExplosivesDataModel(IndicatorArray& data, const IndicatorDistanceLess& less,
+extern unsigned int ArrayPartitionRecursive_HUDExplosiveIndicatorData(IndicatorArray& data, const IndicatorDistanceLess& less,
                                   unsigned int first, unsigned int last);
-extern void ArrayQuickSortRecursive_HUDExplosivesDataModel(IndicatorArray& data, const IndicatorDistanceLess& less,
+extern void ArrayQuickSortRecursive_HUDExplosiveIndicatorData(IndicatorArray& data, const IndicatorDistanceLess& less,
                          unsigned int first, unsigned int last);
 
 // src: PC_PDB_2019 0x140a30ba0
@@ -360,7 +360,7 @@ void HUDExplosivesDataModel::UpdateHUDModel() {
         float minDamage = fExplosiveIndicatorMinDamage.uValue.f;
         {
             ProjectileIndicatorVisitor visitor = {playerLocation, radiusBuffer, playerTheta, data};
-            Projectile::Manager* manager = BSTSingletonSDMBase_pinstanceS_42;
+            Projectile::Manager* manager = BSTSingletonSDMBase_pinstanceS_Projectile;
             const BSTArray<Projectile::SmartPointer>& projectiles = manager->activeProjectiles;
             BSAutoLock<BSSpinLock> lock(manager->projectileLock);
             auto cursor = projectiles.begin();
@@ -368,7 +368,7 @@ void HUDExplosivesDataModel::UpdateHUDModel() {
             const auto end = projectiles.end();
             while (cursor != end) {
                 if (Projectile::Manager::IsProjectileCellAttached(current.Get()) &&
-                    lambda_e0dea8c4_operator_call(&visitor, current.Get()) != 1) {
+                    HUDExplosivesDataModel_lambda_e0dea8c4_operator_call(&visitor, current.Get()) != 1) {
                     break;
                 }
                 ++cursor;
@@ -392,12 +392,12 @@ void HUDExplosivesDataModel::UpdateHUDModel() {
         if (data.size > 1) {
             const unsigned int last = data.size - 1;
             if (last != 0) {
-                const unsigned int pivot = ArrayPartitionRecursive_HUDExplosivesDataModel(data, less, 0, last);
+                const unsigned int pivot = ArrayPartitionRecursive_HUDExplosiveIndicatorData(data, less, 0, last);
                 if (pivot > 0) {
-                    ArrayQuickSortRecursive_HUDExplosivesDataModel(data, less, 0, pivot - 1);
+                    ArrayQuickSortRecursive_HUDExplosiveIndicatorData(data, less, 0, pivot - 1);
                 }
                 if (pivot < data.size - 1) {
-                    ArrayQuickSortRecursive_HUDExplosivesDataModel(data, less, pivot + 1, last);
+                    ArrayQuickSortRecursive_HUDExplosiveIndicatorData(data, less, pivot + 1, last);
                 }
             }
         }
@@ -416,19 +416,19 @@ void HUDExplosivesDataModel::UpdateHUDModel() {
 }   // namespace ns_HUDExplosivesDataModel_UpdateHUDModel
 
 // @f4 0x140a315c0
-namespace ns_lambda_261214bc_operator_call {
+namespace ns_HUDExplosivesDataModel_lambda_261214bc_operator_call {
 // addr: 0x14070dfe0
 // src: reasoned; PC_PDB_2019 0x14070dfe0 (lambda operator() in BGSProcedureUseMagic, params __formal, ahRef, local spref)
 
-struct BSHandleRefObject_14070dfe0 {
+struct LocalBSHandleRefObject {
     virtual void V00();
     virtual void DeleteThis();
     long m_uiRefCount;
 };
 
-struct TESObjectREFR_14070dfe0 {
+struct LocalTESObjectREFR {
     char pad00[0x20];
-    BSHandleRefObject_14070dfe0 handleRef;
+    LocalBSHandleRefObject handleRef;
 };
 
 template <class T>
@@ -437,7 +437,7 @@ struct NiPointer {
 
     ~NiPointer() throw() {
         if (m_pObject) {
-            BSHandleRefObject_14070dfe0* ref = &m_pObject->handleRef;
+            LocalBSHandleRefObject* ref = &m_pObject->handleRef;
             if ((_InterlockedDecrement(&ref->m_uiRefCount) & 0x3ff) == 0) {
                 ref->DeleteThis();
             }
@@ -449,20 +449,20 @@ struct Closure {
     void* pOwner;
 };
 
-bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const uint32_t& ahRef, TESObjectREFR_14070dfe0*& aspOut);
-int lambda_28899d4a_operator_call(void* apOwner, TESObjectREFR_14070dfe0* apRef);
+bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const uint32_t& ahRef, LocalTESObjectREFR*& aspOut);
+int HUDExplosivesDataModel_lambda_28899d4a_operator_call(void* apOwner, LocalTESObjectREFR* apRef);
 
-int lambda_261214bc_operator_call(Closure* apThis, int, const uint32_t& ahRef) {
-    TESObjectREFR_14070dfe0* raw = 0;
+int HUDExplosivesDataModel_lambda_261214bc_operator_call(Closure* apThis, int, const uint32_t& ahRef) {
+    LocalTESObjectREFR* raw = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(ahRef, raw);
-    NiPointer<TESObjectREFR_14070dfe0> spref;
+    NiPointer<LocalTESObjectREFR> spref;
     spref.m_pObject = raw;
     if (spref.m_pObject) {
-        return lambda_28899d4a_operator_call(apThis->pOwner, spref.m_pObject);
+        return HUDExplosivesDataModel_lambda_28899d4a_operator_call(apThis->pOwner, spref.m_pObject);
     }
     return 1;
 }
-}   // namespace ns_lambda_261214bc_operator_call
+}   // namespace ns_HUDExplosivesDataModel_lambda_261214bc_operator_call
 
 // @f4 0x140a31ee0
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_261214bc {
@@ -559,9 +559,9 @@ namespace BSContainer
     enum ForEachResult { kStop, kContinue };
 }
 
-// Name is a guess: the inner lambda's closure type; lambda_28899d4a_operator_call is its operator().
+// Name is a guess: the inner lambda's closure type; HUDExplosivesDataModel_lambda_28899d4a_operator_call is its operator().
 class ExplosiveVisitor;
-BSContainer::ForEachResult lambda_28899d4a_operator_call(const ExplosiveVisitor&, TESObjectREFR*);
+BSContainer::ForEachResult HUDExplosivesDataModel_lambda_28899d4a_operator_call(const ExplosiveVisitor&, TESObjectREFR*);
 
 // Name is ours: the original is the anonymous <lambda_261214bc07aec0dd83c3c702702184c0>.
 struct VisitExplosiveHandle
@@ -571,7 +571,7 @@ struct VisitExplosiveHandle
     {
         NiPointer<TESObjectREFR> ref;
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(handle, ref);
-        return ref ? lambda_28899d4a_operator_call(visitor, ref) : BSContainer::kContinue;
+        return ref ? HUDExplosivesDataModel_lambda_28899d4a_operator_call(visitor, ref) : BSContainer::kContinue;
     }
 };
 
@@ -656,7 +656,7 @@ template void BSTScatterTableBase<RefTraits>::ForEachImpl(const VisitExplosiveHa
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_261214bc
 
 // @f4 0x140a32980
-namespace ns_BSTGlobalEvent_EventSource_ctor_HUDExplosivesDataModel {
+namespace ns_BSTGlobalEvent_EventSource_ctor_ExplosiveIndicatorResultEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(void* manager, void* source);
@@ -681,7 +681,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<ExplosiveIndicatorResultEvent> >* BSTSingletonSDMBase_pinstanceS_155;
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<ExplosiveIndicatorResultEvent> >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExplosiveIndicatorResultEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -723,14 +723,14 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_155 = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<ExplosiveIndicatorResultEvent> >*>(this);
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExplosiveIndicatorResultEvent = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<ExplosiveIndicatorResultEvent> >*>(this);
 }
 
 // src: RTTI (vtable)
 BSTGlobalEvent::EventSource<BSTValueRequestEvent<ExplosiveIndicatorResultEvent> >::EventSource(void* manager) {
     BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(manager, this);
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ctor_HUDExplosivesDataModel
+}   // namespace ns_BSTGlobalEvent_EventSource_ctor_ExplosiveIndicatorResultEvent
 
 // @f4 0x140a32a30
 namespace ns_BSTGlobalEvent_EventSource_ExplosiveIndicatorResultEvent_ctor {
@@ -757,7 +757,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<ExplosiveIndicatorResultEvent>* BSTSingletonSDMBase_pinstanceS_156;
+extern BSTGlobalEvent::EventSource<ExplosiveIndicatorResultEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_ExplosiveIndicatorResultEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -799,7 +799,7 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_156 = static_cast<BSTGlobalEvent::EventSource<ExplosiveIndicatorResultEvent>*>(this);
+    BSTSingletonSDMBase_pinstanceS_EventSource_ExplosiveIndicatorResultEvent = static_cast<BSTGlobalEvent::EventSource<ExplosiveIndicatorResultEvent>*>(this);
 }
 
 // src: RTTI (vtable)
@@ -880,25 +880,25 @@ public:
     BSFixedString(const BSFixedString& other);
     ~BSFixedString();
 
-    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign_BSFixedString(other); }
+    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign(other); }
 
     // BSFixedString::operator=(BSFixedString&)  // src: modding community (Buffout 4 PDB)
-    BSFixedString& BSFixedString_operator_assign_BSFixedString(const BSFixedString& other);
+    BSFixedString& BSFixedString_operator_assign(const BSFixedString& other);
 
     void* data;
 };
 // A case-sensitive shared string.  src: modding community (Buffout 4 PDB)
 class BSFixedStringCS {
 public:
-    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_BSFixedString(other); }
+    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_2(other); }
     ~BSFixedStringCS() { BSFixedStringCS_dtor(); }
-    BSFixedStringCS& operator=(BSFixedStringCS& other) { return BSFixedStringCS_operator_assign_BSFixedString(other); }
+    BSFixedStringCS& operator=(BSFixedStringCS& other) { return BSFixedStringCS_operator_assign(other); }
 
     // BSFixedStringCS::operator=(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    BSFixedStringCS& BSFixedStringCS_operator_assign_BSFixedString(BSFixedStringCS& other);
+    BSFixedStringCS& BSFixedStringCS_operator_assign(BSFixedStringCS& other);
 
     // BSFixedStringCS::BSFixedStringCS(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    void BSFixedStringCS_ctor_BSFixedString(BSFixedStringCS& other);
+    void BSFixedStringCS_ctor_2(BSFixedStringCS& other);
     // BSFixedStringCS::~BSFixedStringCS  // src: modding community (Buffout 4 PDB)
     void BSFixedStringCS_dtor();
 
@@ -999,14 +999,14 @@ public:
 };
 
 // The global source of value requests for ExplosiveIndicatorResultEvent, when it exists.  src: reasoned
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<ExplosiveIndicatorResultEvent> >* BSTSingletonSDMBase_pinstanceS_155;
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<ExplosiveIndicatorResultEvent> >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExplosiveIndicatorResultEvent;
 
 // Stops answering requests and announces that the value is gone.  src: modding community (Buffout 4 PDB)
 template <>
 BSTValueEventSource<ExplosiveIndicatorResultEvent>::~BSTValueEventSource()
 {
-    if (BSTSingletonSDMBase_pinstanceS_155) {
-        BSTSingletonSDMBase_pinstanceS_155->source.UnregisterSink(this);
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExplosiveIndicatorResultEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExplosiveIndicatorResultEvent->source.UnregisterSink(this);
     }
     ClearValue();
 }
@@ -1089,25 +1089,25 @@ public:
     BSFixedString(const BSFixedString& other);
     ~BSFixedString();
 
-    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign_BSFixedString(other); }
+    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign(other); }
 
     // BSFixedString::operator=(BSFixedString&)  // src: modding community (Buffout 4 PDB)
-    BSFixedString& BSFixedString_operator_assign_BSFixedString(const BSFixedString& other);
+    BSFixedString& BSFixedString_operator_assign(const BSFixedString& other);
 
     void* data;
 };
 // A case-sensitive shared string.  src: modding community (Buffout 4 PDB)
 class BSFixedStringCS {
 public:
-    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_BSFixedString(other); }
+    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_2(other); }
     ~BSFixedStringCS() { BSFixedStringCS_dtor(); }
-    BSFixedStringCS& operator=(BSFixedStringCS& other) { return BSFixedStringCS_operator_assign_BSFixedString(other); }
+    BSFixedStringCS& operator=(BSFixedStringCS& other) { return BSFixedStringCS_operator_assign(other); }
 
     // BSFixedStringCS::operator=(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    BSFixedStringCS& BSFixedStringCS_operator_assign_BSFixedString(BSFixedStringCS& other);
+    BSFixedStringCS& BSFixedStringCS_operator_assign(BSFixedStringCS& other);
 
     // BSFixedStringCS::BSFixedStringCS(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    void BSFixedStringCS_ctor_BSFixedString(BSFixedStringCS& other);
+    void BSFixedStringCS_ctor_2(BSFixedStringCS& other);
     // BSFixedStringCS::~BSFixedStringCS  // src: modding community (Buffout 4 PDB)
     void BSFixedStringCS_dtor();
 

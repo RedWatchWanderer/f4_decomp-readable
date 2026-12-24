@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "NiPoint3.h"
 #include <stddef.h>
+#include "hkPlanarPrelude.h"
 
 // @f4 0x14144d3e0
 namespace ns_GameScript_BindTESShoutTypeToScript {
@@ -49,7 +50,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSTESShoutBindings()
 
 // @f4 0x142adcde0
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESShoutBindings {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSTESShoutBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -57,7 +58,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESShoutBindings();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSTESShoutBindings()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSTESShoutBindings, string_2);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSTESShoutBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSTESShoutBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESShoutBindings
@@ -96,7 +97,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSTESShoutBindings()
 
 // @f4 0x142adce70
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESShoutBindings {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSTESShoutBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -104,7 +105,57 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESShoutBindings(
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESShoutBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSTESShoutBindings, string_2);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSTESShoutBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESShoutBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESShoutBindings
+
+// @f4 0x142bfb000
+namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSTESShoutBindings {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char sBaseObjectNameC_BGSTESShoutBindings;
+void BSFixedString_dtor(void *object);
+
+void atexit_BSScript_Constants_sBaseObjectNameC_BGSTESShoutBindings() { BSFixedString_dtor(&sBaseObjectNameC_BGSTESShoutBindings); }
+}   // namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSTESShoutBindings
+
+// @f4 0x142bfb010
+namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSTESShoutBindings {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char sEmptyStateNameC_BGSTESShoutBindings;
+void BSFixedString_dtor(void *object);
+
+void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESShoutBindings() { BSFixedString_dtor(&sEmptyStateNameC_BGSTESShoutBindings); }
+}   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSTESShoutBindings
+
+// @f4 0x142bfb020
+namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSTESShoutBindings {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char sSelfVarNameC_BGSTESShoutBindings;
+void BSFixedString_dtor(void *object);
+
+void atexit_BSScript_Constants_sSelfVarNameC_BGSTESShoutBindings() { BSFixedString_dtor(&sSelfVarNameC_BGSTESShoutBindings); }
+}   // namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSTESShoutBindings
+
+// @f4 0x142bfb030
+namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSTESShoutBindings {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char sStateVarNameC_BGSTESShoutBindings;
+void BSFixedString_dtor(void *object);
+
+void atexit_BSScript_Constants_sStateVarNameC_BGSTESShoutBindings() { BSFixedString_dtor(&sStateVarNameC_BGSTESShoutBindings); }
+}   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSTESShoutBindings
+
+// @f4 0x142bfb040
+namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESShoutBindings {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char sUngroupedPropertyGroupNameC_BGSTESShoutBindings;
+void BSFixedString_dtor(void *object);
+
+void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESShoutBindings() { BSFixedString_dtor(&sUngroupedPropertyGroupNameC_BGSTESShoutBindings); }
+}   // namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESShoutBindings

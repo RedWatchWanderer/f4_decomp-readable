@@ -4,7 +4,7 @@
 #include <string.h>
 
 // @f4 0x1422ad810
-namespace ns_Scaleform_GFx_AS3_VectorBase_DeleteMultipleAt_AS3_Obj_Vec_All_3 {
+namespace ns_Scaleform_GFx_AS3_VectorBase_DeleteMultipleAt_long {
 struct Object;
 struct Object2;
 struct Vector_uint;
@@ -44,7 +44,7 @@ static inline void DestructArray(Elem* p, uint64_t count)
         (p++)->~Elem();
 }
 
-void Scaleform_GFx_AS3_VectorBase_DeleteMultipleAt_AS3_Obj_Vec_All_3(Object* apArg1, uint64_t apArg2, uint64_t apArg3, Vector_uint* apArg4)
+void Scaleform_GFx_AS3_VectorBase_DeleteMultipleAt_long(Object* apArg1, uint64_t apArg2, uint64_t apArg3, Vector_uint* apArg4)
 {
     uint64_t i = 0;
     if (apArg3 != 0)
@@ -90,10 +90,10 @@ void Scaleform_GFx_AS3_VectorBase_DeleteMultipleAt_AS3_Obj_Vec_All_3(Object* apA
     memmove(data + apArg2, data + (apArg2 + apArg3), tail * 4);
     (&apArg1->m20)[0] = size - apArg3;
 }
-}   // namespace ns_Scaleform_GFx_AS3_VectorBase_DeleteMultipleAt_AS3_Obj_Vec_All_3
+}   // namespace ns_Scaleform_GFx_AS3_VectorBase_DeleteMultipleAt_long
 
 // @f4 0x1422ad9d0
-namespace ns_Scaleform_GFx_AS3_VectorBase_DeleteMultipleAt_AS3_Obj_Vec_All_5 {
+namespace ns_Scaleform_GFx_AS3_VectorBase_DeleteMultipleAt_ulong {
 struct Object;
 struct Object2;
 struct Vector_uint;
@@ -133,7 +133,7 @@ static inline void DestructArray(Elem* p, uint64_t count)
         (p++)->~Elem();
 }
 
-void Scaleform_GFx_AS3_VectorBase_DeleteMultipleAt_AS3_Obj_Vec_All_4(Object* apArg1, uint64_t apArg2, uint64_t apArg3, Vector_uint* apArg4)
+void Scaleform_GFx_AS3_VectorBase_DeleteMultipleAt_ulong(Object* apArg1, uint64_t apArg2, uint64_t apArg3, Vector_uint* apArg4)
 {
     uint64_t i = 0;
     if (apArg3 != 0)
@@ -179,7 +179,7 @@ void Scaleform_GFx_AS3_VectorBase_DeleteMultipleAt_AS3_Obj_Vec_All_4(Object* apA
     memmove(data + apArg2, data + (apArg2 + apArg3), tail * 4);
     (&apArg1->m20)[0] = size - apArg3;
 }
-}   // namespace ns_Scaleform_GFx_AS3_VectorBase_DeleteMultipleAt_AS3_Obj_Vec_All_5
+}   // namespace ns_Scaleform_GFx_AS3_VectorBase_DeleteMultipleAt_ulong
 
 // @f4 0x1422cf3a0
 namespace ns_Scaleform_GFx_AS3_VectorBase_long_Unshift {

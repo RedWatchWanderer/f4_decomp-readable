@@ -7,7 +7,7 @@
 
 // @f4 0x141a84440
 #pragma push_macro("HK_FORCE_INLINE")
-namespace ns_hkaAnnotationTrack_ctor_hkaAnnotationTrack {
+namespace ns_hkaAnnotationTrack_ctor_2 {
 // Havok's forced inlining.  src: modding community (Havok headers)
 #define HK_FORCE_INLINE __forceinline
 
@@ -275,5 +275,5 @@ hkaAnnotationTrack::hkaAnnotationTrack(const hkaAnnotationTrack& that) : m_track
 {
     m_annotations = that.m_annotations;
 }
-}   // namespace ns_hkaAnnotationTrack_ctor_hkaAnnotationTrack
+}   // namespace ns_hkaAnnotationTrack_ctor_2
 #pragma pop_macro("HK_FORCE_INLINE")

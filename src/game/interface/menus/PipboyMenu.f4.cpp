@@ -8,12 +8,12 @@ namespace ns_PipboyMenu_ProcessMessage {
 // and input-mode messages, and maps cursor events onto the Pipboy screen
 // (world model or first-person) before passing them on.
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct ContextScope
 {
-    explicit ContextScope(uint32_t context) : old(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ContextScope() { etMemContextS_2 = old; }
+    explicit ContextScope(uint32_t context) : old(etMemContextS) { etMemContextS = context; }
+    ~ContextScope() { etMemContextS = old; }
     uint32_t old;
 };
 
@@ -194,12 +194,12 @@ struct Menu
 
 extern uint32_t CurrPage;
 extern uint32_t StoredTabs[];
-extern MenuManager* BSTSingletonSDMBase_pinstanceS_76;
-extern void* BSTSingletonSDMBase_pinstanceS_116;
-extern void* BSTSingletonSDMBase_pinstanceS_84;
+extern MenuManager* BSTSingletonSDMBase_pinstanceS_PipboyManager;
+extern void* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
+extern void* BSTSingletonSDMBase_pinstanceS_ControlMap;
 extern Player* pPlayer_2;
 extern Camera* Main_spWorldRoot;
-extern void* BSTSingletonSDMBase_pinstanceS_127;
+extern void* BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry;
 extern float fPipboyScreenGlassDepth_uValue_str;
 extern float fPipboyScreenGlassRefractStrength_uValue_str;
 extern float fPipboyScreenGlassDepth_PowerArmor_uValue_str;
@@ -217,7 +217,7 @@ Key*     InterfaceStrings_QOnPipboyOpening();
 Key*     InterfaceStrings_QTerminalRenderOverride();
 void     PipboyMenu_DoInitAnimation(Menu* menu);
 Key*     BSFixedString_QEmptyString();
-Key*     BSFixedString_operator_assign_BSFixedString(Key* target, Key* source);
+Key*     BSFixedString_operator_assign(Key* target, Key* source);
 void     Inventory3DManager_DisableRendering(Key* list, Key* name);
 void     Inventory3DManager_EnableRendering(Key* list, Key* name);
 Key*     PipboyManager_Get3DRendererName(MenuManager* manager);
@@ -260,9 +260,9 @@ uint32_t PipboyMenu_ProcessMessage(Menu* menu, Message* message)
             BSUIMessageData_SendUIBoolMessage(InterfaceStrings_QLevelUpMenu(), 3, true);
         } else if (message->Data() && message->Data()->name.data == InterfaceStrings_QClosingAllMenus()->data) {
             BSUIMessageData_SendUIBoolMessage(InterfaceStrings_QLevelUpMenu(), 3, true);
-            PipboyManager_PlayPipboyCloseAnim(BSTSingletonSDMBase_pinstanceS_76, true);
+            PipboyManager_PlayPipboyCloseAnim(BSTSingletonSDMBase_pinstanceS_PipboyManager, true);
         } else {
-            PipboyManager_PlayPipboyCloseAnim(BSTSingletonSDMBase_pinstanceS_76, false);
+            PipboyManager_PlayPipboyCloseAnim(BSTSingletonSDMBase_pinstanceS_PipboyManager, false);
             result = 1;
         }
         break;
@@ -274,12 +274,12 @@ uint32_t PipboyMenu_ProcessMessage(Menu* menu, Message* message)
                     PipboyMenu_DoInitAnimation(menu);
                 } else if (data->name.data == InterfaceStrings_QTerminalRenderOverride()->data) {
                     if (data->enabled) {
-                        BSFixedString_operator_assign_BSFixedString(&menu->name, BSFixedString_QEmptyString());
-                        MenuManager* manager = BSTSingletonSDMBase_pinstanceS_76;
+                        BSFixedString_operator_assign(&menu->name, BSFixedString_QEmptyString());
+                        MenuManager* manager = BSTSingletonSDMBase_pinstanceS_PipboyManager;
                         Inventory3DManager_DisableRendering(&manager->topics, InterfaceStrings_QTerminalRenderOverride());
                     } else {
-                        BSFixedString_operator_assign_BSFixedString(&menu->name, PipboyManager_Get3DRendererName(BSTSingletonSDMBase_pinstanceS_76));
-                        MenuManager* manager = BSTSingletonSDMBase_pinstanceS_76;
+                        BSFixedString_operator_assign(&menu->name, PipboyManager_Get3DRendererName(BSTSingletonSDMBase_pinstanceS_PipboyManager));
+                        MenuManager* manager = BSTSingletonSDMBase_pinstanceS_PipboyManager;
                         Inventory3DManager_EnableRendering(&manager->topics, InterfaceStrings_QTerminalRenderOverride());
                     }
                 }
@@ -293,11 +293,11 @@ uint32_t PipboyMenu_ProcessMessage(Menu* menu, Message* message)
             PipboyInventoryMenu_HandleInventoryUpdate(&menu->tabs);
         break;
     case 5: {
-        if (!PipboyMenu_ShouldProcessInput(menu) || BSTSingletonSDMBase_pinstanceS_76->locked) {
+        if (!PipboyMenu_ShouldProcessInput(menu) || BSTSingletonSDMBase_pinstanceS_PipboyManager->locked) {
             result = 0;
             break;
         }
-        if (BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_116))
+        if (BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager))
             goto forwardMessage;
         MouseEvent* event = message->Data()->event;
         if (event->type - 1 > 3)
@@ -314,7 +314,7 @@ uint32_t PipboyMenu_ProcessMessage(Menu* menu, Message* message)
             vertical = fPipboyScreenGlassRefractStrength_uValue_str;
             firstPerson = true;
         } else {
-            root = *PowerArmorGeometry_GetPipboyPAGeometry(BSTSingletonSDMBase_pinstanceS_127);
+            root = *PowerArmorGeometry_GetPipboyPAGeometry(BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry);
             ScreenModel* model = Interface3D_Renderer_GetByName(&menu->name);
             if (model)
                 node = model->node;
@@ -346,12 +346,12 @@ uint32_t PipboyMenu_ProcessMessage(Menu* menu, Message* message)
         break;
     }
     case 11:
-        if (BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_116) && BSInputDeviceManager_QGamepad(BSTSingletonSDMBase_pinstanceS_116)->Active()) {
+        if (BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) && BSInputDeviceManager_QGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)->Active()) {
             menu->flags |= 0x10000;
             if (CurrPage == 3)
-                ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_84, 5);
+                ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 5);
         } else {
-            ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_84, 5);
+            ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 5);
             menu->flags &= ~0x10000u;
         }
         PipboyMenu_RefreshCursor(menu);
@@ -517,12 +517,12 @@ public:
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 

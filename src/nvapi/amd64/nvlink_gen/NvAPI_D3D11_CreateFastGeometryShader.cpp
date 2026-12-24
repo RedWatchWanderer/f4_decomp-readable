@@ -11,7 +11,7 @@ extern fn_after g_nvapi_callReturn;
 extern int g_module_numApiInUse[];
 extern fn_api nvapi_vtbl_419;
 
-extern "C" int ValidateModuleHandle_NVAPI_MODULE_ID(int);
+extern "C" int ValidateModuleHandle(int);
 
 int NvAPI_D3D11_CreateFastGeometryShader(uint64_t a1, uint64_t a2, uint64_t a3, uint64_t a4, uint64_t a5)
 {
@@ -22,7 +22,7 @@ int NvAPI_D3D11_CreateFastGeometryShader(uint64_t a1, uint64_t a2, uint64_t a3, 
 
   nvapiModuleId = 0;
   g_module_numApiInUse[nvapiModuleId] = g_module_numApiInUse[nvapiModuleId] + 1;
-  retCode = ValidateModuleHandle_NVAPI_MODULE_ID(nvapiModuleId);
+  retCode = ValidateModuleHandle(nvapiModuleId);
   if (retCode != 0) {
     g_module_numApiInUse[nvapiModuleId] = g_module_numApiInUse[nvapiModuleId] - 1;
     return retCode;

@@ -115,17 +115,17 @@ struct ExpiredNavmeshesAutoReadLock {
   char data;
 };
 
-extern void BSPathingLocation_ctor_NiPoint3_BSNavmeshInfo_u_short(BSPathingLocation *, const NiPoint3 &, const BSNavmeshInfo *, unsigned short);
+extern void BSPathingLocation_ctor_ushort(BSPathingLocation *, const NiPoint3 &, const BSNavmeshInfo *, unsigned short);
 extern BSPathingLocation &BSPathingLocation_operator_assign(BSPathingLocation *, const BSPathingLocation &);
 extern void BSPathingLocation_dtor(BSPathingLocation *);
 struct ScopedLocation : BSPathingLocation {
   ScopedLocation(const NiPoint3 &point, const BSNavmeshInfo *info, unsigned short triangle) {
-    BSPathingLocation_ctor_NiPoint3_BSNavmeshInfo_u_short(this, point, info, triangle);
+    BSPathingLocation_ctor_ushort(this, point, info, triangle);
   }
   ~ScopedLocation() { BSPathingLocation_dtor(this); }
 };
 extern bool BSPathingLocation_ResolveToClosestNavmeshAndTriangle_FindTriangleForLocationFilter(BSPathingLocation *, FindTriangleForLocationFilter &);
-extern bool BSPathingLocation_GetNavMeshAndTriangle_BSPathingLocation(const BSPathingLocation *, BSTSmartPointer<BSNavmesh> &, unsigned short &);
+extern bool BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(const BSPathingLocation *, BSTSmartPointer<BSNavmesh> &, unsigned short &);
 struct BSPathingGoal {
   void SetLocation(const BSPathingLocation &endLocation) {
     unsigned char client = Location.uiClientData;
@@ -189,7 +189,7 @@ public:
   void SetLoadedVirtualNodeIndices(int, int);
 };
 static_assert(offsetof(BSPathingSolution, iLastLoadedVirtualNodeIndex) == 0x8c, "node index");
-extern unsigned BSTArray_Add_NiPoint3_BSNavmeshInfo(VirtualNodes *, NiPoint3, const BSNavmeshInfo *);
+extern unsigned BSTArray_Add_BSVirtualPathingNode_112_NiPoint3_BSNavmeshInfo(VirtualNodes *, NiPoint3, const BSNavmeshInfo *);
 class BSPathingLOSMap;
 extern bool BSPathingLOSMap_GetUnseenNavMeshAndTriangle(const BSPathingLOSMap *, BSTSmartPointer<BSNavmesh> &, unsigned short &);
 class NavMeshSearchLOS {
@@ -208,7 +208,7 @@ public:
 extern bool NavMeshSearchLOS_BuildNodePath(NavMeshSearchLOS *, const BSTSmartPointer<PathingRequestLOS> &,
                           const BSFastNavmeshTriLocation &, NodeArray<BSFastNavmeshTriLocation> &,
                           NodeArray<BSFastNavmeshEdgeHandle> &);
-extern void AStarSearch_GetPathToNode_NavMeshSearchLOS(NavMeshSearchLOS *, void *, NodeArray<BSFastNavmeshTriLocation> &,
+extern void AStarSearch_GetPathToNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3(NavMeshSearchLOS *, void *, NodeArray<BSFastNavmeshTriLocation> &,
                           NodeArray<BSFastNavmeshEdgeHandle> &);
 class BSPathing;
 extern BSPathing *BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
@@ -230,7 +230,7 @@ bool BuildLOSPath(const BSTSmartPointer<PathingRequestLOS> &aspRequest,
     return false;
   BSTSmartPointer<BSNavmesh> spNavMesh;
   unsigned short stri = 0xffff;
-  if (!BSPathingLocation_GetNavMeshAndTriangle_BSPathingLocation(&aspRequest->Start.Location, spNavMesh, stri))
+  if (!BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(&aspRequest->Start.Location, spNavMesh, stri))
     return false;
   ExpiredNavmeshesAutoReadLock lockNavmeshes;
   BSFastNavmeshTriLocation startNode(spNavMesh.ptr, stri);
@@ -242,13 +242,13 @@ bool BuildLOSPath(const BSTSmartPointer<PathingRequestLOS> &aspRequest,
   bool result;
   if (!NavMeshSearchLOS_BuildNodePath(&losSearch, aspRequest, startNode, nodes, links)) {
     if (losSearch.pFirstIgnoredGoal) {
-      AStarSearch_GetPathToNode_NavMeshSearchLOS(&losSearch, losSearch.pFirstIgnoredGoal, nodes, links);
+      AStarSearch_GetPathToNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3(&losSearch, losSearch.pFirstIgnoredGoal, nodes, links);
       ignored = true;
     } else if (losSearch.pLastValidNode) {
-      AStarSearch_GetPathToNode_NavMeshSearchLOS(&losSearch, losSearch.pLastValidNode, nodes, links);
+      AStarSearch_GetPathToNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3(&losSearch, losSearch.pLastValidNode, nodes, links);
       lastValid = true;
     } else if (losSearch.pClosestNode) {
-      AStarSearch_GetPathToNode_NavMeshSearchLOS(&losSearch, losSearch.pClosestNode, nodes, links);
+      AStarSearch_GetPathToNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3(&losSearch, losSearch.pClosestNode, nodes, links);
     } else {
       result = false;
       // With no path node, try the unseen triangle directly.
@@ -273,7 +273,7 @@ bool BuildLOSPath(const BSTSmartPointer<PathingRequestLOS> &aspRequest,
       BSPathingSolution *solution = aspSolution.ptr;
       int index = solution->iLastLoadedVirtualNodeIndex;
       if (index == -1 || !solution->VirtualPathingNodes.size) {
-        BSTArray_Add_NiPoint3_BSNavmeshInfo(&solution->VirtualPathingNodes, startLocation, startNode.navmesh->QNavmeshInfo());
+        BSTArray_Add_BSVirtualPathingNode_112_NiPoint3_BSNavmeshInfo(&solution->VirtualPathingNodes, startLocation, startNode.navmesh->QNavmeshInfo());
         aspSolution->SetLoadedVirtualNodeIndices(0, 0);
         index = 0;
       }

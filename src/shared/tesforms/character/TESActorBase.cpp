@@ -13,27 +13,27 @@
 #include "NiPointer.h"
 
 // @f4 0x1405a24c0
-namespace ns_lambda_3917b636_operator_call_TESActorBase {
+namespace ns_TESActorBase_lambda_3917b636_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_3917b636_operator_call_TESActorBase(uint32_t* key, uint64_t* value) {
+bool TESActorBase_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(&BSTSingletonSDMBase_pinstanceS_4->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_TESActorBase
+}   // namespace ns_TESActorBase_lambda_3917b636_operator_call
 
 // @f4 0x1405a2510
-namespace ns_lambda_4b841932_operator_call_TESActorBase {
+namespace ns_TESActorBase_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -53,21 +53,21 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS_4;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool lambda_4b841932_operator_call_TESActorBase(void* unused, Record** recordSlot) {
+bool TESActorBase_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_4;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_TESActorBase
+}   // namespace ns_TESActorBase_lambda_4b841932_operator_call
 
 // @f4 0x1405a2560
 namespace ns_TESActorBase_GetSex {
@@ -193,7 +193,7 @@ bool TESAIForm_GetEnergy(void* actorData);
 float BGSPropertySheet_GetPropertyValue(void* values, ActorValueInfo* actorValue);
 
 // The ActorValueOwner interface of TESActorBase (0x38 bytes into the object).
-struct ActorValueOwner1405a25d0 {
+struct LocalActorValueOwner {
     void* vftable;          // 00
     char pad08[0x68];
     char baseValues[0x10];  // 70
@@ -204,7 +204,7 @@ struct ActorValueOwner1405a25d0 {
 };
 
 // src: RTTI - TESActorBase, virtual function slot 1 (ActorValueOwner): the base value of an actor value.
-float ActorValueOwner1405a25d0::TESActorBase_GetActorValue(ActorValueInfo* actorValue)
+float LocalActorValueOwner::TESActorBase_GetActorValue(ActorValueInfo* actorValue)
 {
     if (actorValue == BSTSingletonImplicit_ActorValue_QInstance()->value10)
     {
@@ -291,7 +291,7 @@ public:
     uint32_t iGlobalFlags;
 };
 
-extern BGSSaveLoadGame* pSaveLoadGame_2;
+extern BGSSaveLoadGame* pSaveLoadGame;
 
 class BSHandleRefObject {
 public:
@@ -628,17 +628,17 @@ bool TESActorBase::ShouldRunInitDefaultWorn(TESObjectREFR* apRef) {
     Actor* pActor = apRef->cFormType == 0x41 ? static_cast<Actor*>(apRef) : nullptr;
     if (pActor && ((unsigned char)(pActor->uiMoreFlags >> 12) & 1)) {
         bResult = false;
-    } else if ((unsigned char)(pSaveLoadGame_2->iGlobalFlags >> 1) & 1) {
+    } else if ((unsigned char)(pSaveLoadGame->iGlobalFlags >> 1) & 1) {
         if (((unsigned char)(apRef->iFormFlags >> 21) & 1) &&
-            pSaveLoadGame_2->GetChange(apRef, BGSChangeFlags(0x8000020))) {
+            pSaveLoadGame->GetChange(apRef, BGSChangeFlags(0x8000020))) {
             bResult = false;
         }
     } else if (pActor &&
                ((unsigned char)(pActor->m_uFlags.m_uFlags >> 26) & 1) &&
-               pSaveLoadGame_2->GetChange(apRef, BGSChangeFlags(0x8000020))) {
+               pSaveLoadGame->GetChange(apRef, BGSChangeFlags(0x8000020))) {
         bResult = false;
     } else if (apRef->IsDead(true)) {
-        if (pSaveLoadGame_2->GetChange(apRef, BGSChangeFlags(0x400))) {
+        if (pSaveLoadGame->GetChange(apRef, BGSChangeFlags(0x400))) {
             bResult = false;
         }
     }
@@ -658,8 +658,8 @@ struct Object
     unsigned char m68; // +0x68
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_17;
-extern void* pSaveLoadGame_2;
+extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+extern void* pSaveLoadGame;
 unsigned char TESDataHandler_IsFormIDCreated(void*, int);
 void TESActorBaseData_AddChangeFlags(void*, int);
 bool TESForm_AddChange(Object*, int);
@@ -667,9 +667,9 @@ unsigned char BGSSaveLoadGame_ShouldAddChanges(void*, Object*, int);
 
 bool TESActorBase_AddChange(Object* apArg1, int apArg2)
 {
-    if ((TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_17, apArg1->m14)) != 0)
+    if ((TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, apArg1->m14)) != 0)
     {
-        if ((BGSSaveLoadGame_ShouldAddChanges(pSaveLoadGame_2, apArg1, 0)) != 0)
+        if ((BGSSaveLoadGame_ShouldAddChanges(pSaveLoadGame, apArg1, 0)) != 0)
         {
             TESActorBaseData_AddChangeFlags(&apArg1->m68, apArg2);
             return true;
@@ -682,8 +682,8 @@ bool TESActorBase_AddChange(Object* apArg1, int apArg2)
 
 // @f4 0x1405a29d0
 namespace ns_TESActorBase_RemoveChange {
-extern "C" void* BSTSingletonSDMBase_pinstanceS_17;
-extern "C" void* pSaveLoadGame_2;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+extern "C" void* pSaveLoadGame;
 extern "C" bool TESDataHandler_IsFormIDCreated(void* self, uint32_t id);
 extern "C" bool BGSSaveLoadGame_ShouldRemoveChanges(void* self, void* obj);
 extern "C" void TESActorBaseData_RemoveChangeFlags(void* self, uint32_t flags);
@@ -696,8 +696,8 @@ struct Cls {
 
 extern "C" void TESActorBase_RemoveChange(Cls* self, uint32_t flags)
 {
-    if (TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_17, self->id)) {
-        if (BGSSaveLoadGame_ShouldRemoveChanges(pSaveLoadGame_2, self)) {
+    if (TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, self->id)) {
+        if (BGSSaveLoadGame_ShouldRemoveChanges(pSaveLoadGame, self)) {
             TESActorBaseData_RemoveChangeFlags(reinterpret_cast<uint8_t*>(self) + 0x68, flags);
             return;
         }
@@ -744,7 +744,7 @@ void TESActorBase_SaveGame(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x1405a2ac0
 namespace ns_TESActorBase_LoadGame {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct SourceFile
 {
@@ -780,10 +780,10 @@ void TESActorBase_LoadGame(LoadedForm* form, SourceFile* file)
     if (file->HasExtraData()) {
         char buffer[0x110];
         BGSLoadGameBuffer_LoadStringA_char(file, buffer);
-        uint32_t savedContext = etMemContextS_2;
-        etMemContextS_2 = 0x62;
+        uint32_t savedContext = etMemContextS;
+        etMemContextS = 0x62;
         BGSLocalizedString_SetString(form->extraData128, buffer);
-        etMemContextS_2 = savedContext;
+        etMemContextS = savedContext;
     }
 }
 }   // namespace ns_TESActorBase_LoadGame
@@ -802,7 +802,7 @@ void TESActorBase_Revert(void)
 // @f4 0x1405a2b90
 namespace ns_TESActorBase_Reset3DForLoadedActors {
 extern "C" {
-extern void* BSTSingletonSDMBase_pinstanceS_15;
+extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern void* pPlayer_2;
 extern char Reset3DMobIterator_vftable;
 
@@ -837,9 +837,9 @@ void TESActorBase_Reset3DForLoadedActors(void* owner, bool reset)
     iterator.owner = owner;
     iterator.reset = reset;
 
-    ProcessLists_IterateMobs(BSTSingletonSDMBase_pinstanceS_15, &iterator);
+    ProcessLists_IterateMobs(BSTSingletonSDMBase_pinstanceS_ProcessLists, &iterator);
     iterator.phase = 1;
-    ProcessLists_IterateMobs(BSTSingletonSDMBase_pinstanceS_15, &iterator);
+    ProcessLists_IterateMobs(BSTSingletonSDMBase_pinstanceS_ProcessLists, &iterator);
 
     if (Actor_GetActorBase(pPlayer_2) == owner) {
         void* handler = ((GlobalMobState*)pPlayer_2)->resetHandler;
@@ -850,95 +850,95 @@ void TESActorBase_Reset3DForLoadedActors(void* owner, bool reset)
 }   // namespace ns_TESActorBase_Reset3DForLoadedActors
 
 // @f4 0x1405a2c40
-namespace ns_lambda_5e745c74_operator_call {
+namespace ns_TESActorBase_lambda_5e745c74_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_5e745c74_operator_call(Target** slot)
+int TESActorBase_lambda_5e745c74_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_5e745c74_operator_call
+}   // namespace ns_TESActorBase_lambda_5e745c74_operator_call
 
 // @f4 0x1405a2c70
-namespace ns_lambda_7af89d58_operator_call {
+namespace ns_TESActorBase_lambda_7af89d58_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_7af89d58_operator_call(Target** slot)
+int TESActorBase_lambda_7af89d58_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_7af89d58_operator_call
+}   // namespace ns_TESActorBase_lambda_7af89d58_operator_call
 
 // @f4 0x1405a2ca0
-namespace ns_lambda_6b663f30_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESActorBase_lambda_6b663f30_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_6b663f30_operator_call(const uint32_t& key, void* const& item)
+bool TESActorBase_lambda_6b663f30_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_6b663f30_operator_call
+}   // namespace ns_TESActorBase_lambda_6b663f30_operator_call
 
 // @f4 0x1405a2d20
-namespace ns_lambda_1cea00ad_operator_call {
+namespace ns_TESActorBase_lambda_1cea00ad_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_1cea00ad_operator_call(uint32_t* key, uint64_t* value) {
+bool TESActorBase_lambda_1cea00ad_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_1cea00ad_operator_call
+}   // namespace ns_TESActorBase_lambda_1cea00ad_operator_call
 
 // @f4 0x1405a2db0
-namespace ns_lambda_085ea737_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESActorBase_lambda_085ea737_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_085ea737_operator_call(void*, void* entry)
+bool TESActorBase_lambda_085ea737_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_085ea737_operator_call
+}   // namespace ns_TESActorBase_lambda_085ea737_operator_call
 
 // @f4 0x1405a2dd0
-namespace ns_lambda_085ea737_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESActorBase_lambda_085ea737_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_085ea737_helper_func_cdecl(void* const& item)
+bool TESActorBase_lambda_085ea737_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_085ea737_helper_func_cdecl
+}   // namespace ns_TESActorBase_lambda_085ea737_helper_func_cdecl
 
 // @f4 0x1405a2e20
-namespace ns_lambda_b317bde4_operator_call {
+namespace ns_TESActorBase_lambda_b317bde4_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -958,24 +958,24 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool lambda_b317bde4_operator_call(void* unused, Record** recordSlot) {
+bool TESActorBase_lambda_b317bde4_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_b317bde4_operator_call
+}   // namespace ns_TESActorBase_lambda_b317bde4_operator_call
 
 // @f4 0x1405a2e70
-namespace ns_lambda_b317bde4_helper_func_cdecl {
+namespace ns_TESActorBase_lambda_b317bde4_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -983,26 +983,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_b317bde4_helper_func_cdecl(ManagedObject* const& object)
+bool TESActorBase_lambda_b317bde4_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_b317bde4_helper_func_cdecl
+}   // namespace ns_TESActorBase_lambda_b317bde4_helper_func_cdecl
 
 // @f4 0x1405a2f10
-namespace ns_lambda_dde97562_operator_call {
+namespace ns_TESActorBase_lambda_dde97562_operator_call {
 class TESForm;
 class FormEntryArray;
 
@@ -1027,22 +1027,22 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& entry
     }
     return 1;
 }
-}   // namespace ns_lambda_dde97562_operator_call
+}   // namespace ns_TESActorBase_lambda_dde97562_operator_call
 
 // @f4 0x1405a2f50
-namespace ns_lambda_0ca6ef30_operator_call {
+namespace ns_TESActorBase_lambda_0ca6ef30_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
-int lambda_0ca6ef30_operator_call(void* apArg1)
+int TESActorBase_lambda_0ca6ef30_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
     return 1;
 }
-}   // namespace ns_lambda_0ca6ef30_operator_call
+}   // namespace ns_TESActorBase_lambda_0ca6ef30_operator_call
 
 // @f4 0x1405a2f90
-namespace ns_lambda_f086e72f_operator_call {
+namespace ns_TESActorBase_lambda_f086e72f_operator_call {
 struct Form
 {
     uint64_t unk00;
@@ -1072,11 +1072,11 @@ struct Functor
     }
 };
 
-uint32_t lambda_f086e72f_operator_call(Functor* self, Form** form)
+uint32_t TESActorBase_lambda_f086e72f_operator_call(Functor* self, Form** form)
 {
     return (*self)(form);
 }
-}   // namespace ns_lambda_f086e72f_operator_call
+}   // namespace ns_TESActorBase_lambda_f086e72f_operator_call
 
 // @f4 0x1405a3000
 namespace ns_Reset3DMobIterator_scalar_deleting_dtor {
@@ -1282,11 +1282,11 @@ void init_DEG_1_TESActorBase()
 // @f4 0x1429d5820
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESActorBase {
 extern unsigned char EmptyIdentifierSC_TESActorBase[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_TESActorBase()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_TESActorBase, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESActorBase, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESActorBase
 
@@ -1389,12 +1389,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

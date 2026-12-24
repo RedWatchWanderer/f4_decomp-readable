@@ -340,8 +340,8 @@ struct NiCloneMap : public NiCloneMapPolicy,
     NiCloneMap() {}
 };
 
-extern const char BSTScatterTableKernel_deadbeef_38[];
-extern const char BSTScatterTableKernel_deadbeef_39[];
+extern const char BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256[];
+extern const char BSTScatterTableKernel_deadbeef_NiObject_bool_256[];
 extern unsigned int NiObjectNET_ms_eCopyType;
 extern unsigned char NiObjectNET_ms_cAppendCharacter;
 class NiCloningProcess {
@@ -374,13 +374,13 @@ struct NonReentrantLockPolicy {
     }
 };
 
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 // Q14: stand-in for the engine's scoped memory context (saves, sets and restores the thread's context)
 class AutoMemContext {
 public:
-    explicit AutoMemContext(MEM_CONTEXT aeContext) : eOldContext(etMemContextS_2) { etMemContextS_2 = aeContext; }
-    ~AutoMemContext() { etMemContextS_2 = eOldContext; }
+    explicit AutoMemContext(MEM_CONTEXT aeContext) : eOldContext(etMemContextS) { etMemContextS = aeContext; }
+    ~AutoMemContext() { etMemContextS = eOldContext; }
 private:
     MEM_CONTEXT eOldContext;
 };
@@ -401,9 +401,9 @@ struct BipedAnimPtr : public BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusive
     }
 };
 
-extern BGSSaveLoadGame* pSaveLoadGame_2;
+extern BGSSaveLoadGame* pSaveLoadGame;
 extern NiPointer<PlayerCharacter> pPlayer;
-extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_20;
+extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 extern BSFixedString BSBehaviorGraphExtraData_TagS;
 // Q14: the traversal's empty visitor object (a lambda in the original source)
 struct SceneVisitor {};
@@ -460,7 +460,7 @@ bool AnimationObjects::Loaded(QueuedAnimationObject* apQueuedAnimObj, bool abFin
         TESObjectREFR* pRef = spref;
         NiPointer<NiAVObject> sp3D(pRef ? pRef->Get3D() : 0);
 
-        if (!abFinishLoadGame && pSaveLoadGame_2->GetIsLoading()) {
+        if (!abFinishLoadGame && pSaveLoadGame->GetIsLoading()) {
             Entry(uiIndex)->bLoadOnFinishLoadSave = true;
         } else if (!sp3D) {
             Entry(uiIndex)->spQueuedAnimObj = 0;
@@ -488,9 +488,9 @@ bool AnimationObjects::Loaded(QueuedAnimationObject* apQueuedAnimObj, bool abFin
             }
             NiCloningProcess cloneData;
             AnimationObject* _ao = Entry(uiIndex);
-            cloneData.m_kCloneMap.pSentinel = BSTScatterTableKernel_deadbeef_38;
+            cloneData.m_kCloneMap.pSentinel = BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256;
             _ao->BackupCheckOnRelease = sp3D;
-            cloneData.m_kProcessMap.pSentinel = BSTScatterTableKernel_deadbeef_39;
+            cloneData.m_kProcessMap.pSentinel = BSTScatterTableKernel_deadbeef_NiObject_bool_256;
             cloneData.m_kCloneMap.uiSize = 0; cloneData.m_kCloneMap.uiFree = 0; cloneData.m_kCloneMap.uiLastFree = 0;
             cloneData.m_kCloneMap.pEntries = 0;
             cloneData.m_kProcessMap.uiSize = 0; cloneData.m_kProcessMap.uiFree = 0; cloneData.m_kProcessMap.uiLastFree = 0;
@@ -537,12 +537,12 @@ bool AnimationObjects::Loaded(QueuedAnimationObject* apQueuedAnimObj, bool abFin
             if (spref == TESObjectREFR::pPlayerRefr) {
                 if (!pInputEnableLayer) {
                     if (iInputLayerID != 0x7fffffff)
-                        BSTSingletonSDMBase_pinstanceS_20->GetLayerFromIDAlways(iInputLayerID, pInputEnableLayer);
+                        BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->GetLayerFromIDAlways(iInputLayerID, pInputEnableLayer);
                     else
-                        BSTSingletonSDMBase_pinstanceS_20->AllocateNewLayer(pInputEnableLayer, "Animation objects");
+                        BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->AllocateNewLayer(pInputEnableLayer, "Animation objects");
                 }
                 if (pInputEnableLayer) {
-                    BSTSingletonSDMBase_pinstanceS_20->EnableUserEventFlag(pInputEnableLayer->uiLayerID, UserEvents::USER_EVENT_FLAG_POVSWITCH, false, UserEvents::SENDER_ID_GAMEPLAY);
+                    BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->EnableUserEventFlag(pInputEnableLayer->uiLayerID, UserEvents::USER_EVENT_FLAG_POVSWITCH, false, UserEvents::SENDER_ID_GAMEPLAY);
                     if (pInputEnableLayer)
                         iInputLayerID = pInputEnableLayer->uiLayerID;
                 }

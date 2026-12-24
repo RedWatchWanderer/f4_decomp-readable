@@ -179,7 +179,7 @@ public:
     bool AddMatchedRace(unsigned race, unsigned matched);
     void ClearSubGraphData(unsigned race);
 };
-extern "C" BGSAnimationSubGraphDataSingleton* BSTSingletonSDMBase_pinstanceS_12;
+extern "C" BGSAnimationSubGraphDataSingleton* BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton;
 
 namespace {
     struct LoadedSubGraphData
@@ -196,7 +196,7 @@ namespace {
 struct KeywordInitFunc
 {
     explicit KeywordInitFunc(TESRace* race) : pRace(race) {}
-    void lambda_25fa3dc7_operator_call(const BSScrapArray<const BGSKeyword*>& ids, BSScrapArray<const BGSKeyword*>& keywords) const;
+    void TESRace_lambda_25fa3dc7_operator_call(const BSScrapArray<const BGSKeyword*>& ids, BSScrapArray<const BGSKeyword*>& keywords) const;
     TESRace* pRace;
 };
 
@@ -300,23 +300,23 @@ namespace BGSCharacterMorph {
 }
 typedef ScatterTable<BGSCharacterMorph::BoneBaseScales*> ScalesTable;
 typedef ScatterTable<BGSCharacterMorph::BONE_MODIFIER_MIN_MAX*> MinMaxTable;
-extern "C" const unsigned BSTScatterTableKernel_deadbeef_132;       // the end marker of the scales map
-extern "C" const unsigned BSTScatterTableKernel_deadbeef_133;       // the end marker of the min/max map
-extern "C" ScalesTable::Entry* BSTScatterTableKernel_GetNewEntry_TESRace_4(ScalesTable*, ScalesTable::Entry*);
-extern "C" MinMaxTable::Entry* BSTScatterTableKernel_GetNewEntry_TESRace_3(MinMaxTable*, MinMaxTable::Entry*);
-inline ScalesTable::Entry* GetNewEntry(ScalesTable& table, ScalesTable::Entry* entries) { return BSTScatterTableKernel_GetNewEntry_TESRace_4(&table, entries); }
-inline MinMaxTable::Entry* GetNewEntry(MinMaxTable& table, MinMaxTable::Entry* entries) { return BSTScatterTableKernel_GetNewEntry_TESRace_3(&table, entries); }
-extern "C" bool BSTScatterTableKernel_SetAt_TESRace_4(ScalesTable* table, ScalesTable::Entry* entries, unsigned hash, const BSFixedString& key, BGSCharacterMorph::BoneBaseScales* const& value, NoOpPreviousValue&) { return table->Insert(entries, hash, key, value); }
-extern "C" bool BSTScatterTableKernel_SetAt_TESRace_3(MinMaxTable* table, MinMaxTable::Entry* entries, unsigned hash, const BSFixedString& key, BGSCharacterMorph::BONE_MODIFIER_MIN_MAX* const& value, NoOpPreviousValue&) { return table->Insert(entries, hash, key, value); }
-extern "C" void BSTScatterTableBase_Rehash_TESRace_4(ScalesTable*);
-extern "C" void BSTScatterTableBase_Rehash_TESRace_3(MinMaxTable*);
-inline bool InsertEntry(ScalesTable& table, ScalesTable::Entry* entries, unsigned hash, const BSFixedString& key, BGSCharacterMorph::BoneBaseScales* const& value, NoOpPreviousValue& previous) { return BSTScatterTableKernel_SetAt_TESRace_4(&table, entries, hash, key, value, previous); }
-inline bool InsertEntry(MinMaxTable& table, MinMaxTable::Entry* entries, unsigned hash, const BSFixedString& key, BGSCharacterMorph::BONE_MODIFIER_MIN_MAX* const& value, NoOpPreviousValue& previous) { return BSTScatterTableKernel_SetAt_TESRace_3(&table, entries, hash, key, value, previous); }
-inline void Rehash(ScalesTable& table) { BSTScatterTableBase_Rehash_TESRace_4(&table); }
-inline void Rehash(MinMaxTable& table) { BSTScatterTableBase_Rehash_TESRace_3(&table); }
+extern "C" const unsigned BSTScatterTableKernel_deadbeef_BoneBaseScales;       // the end marker of the scales map
+extern "C" const unsigned BSTScatterTableKernel_deadbeef_BONE_MODIFIER_MIN_MAX;       // the end marker of the min/max map
+extern "C" ScalesTable::Entry* BSTScatterTableKernel_GetNewEntry_BoneBaseScales(ScalesTable*, ScalesTable::Entry*);
+extern "C" MinMaxTable::Entry* BSTScatterTableKernel_GetNewEntry_BONE_MODIFIER_MIN_MAX(MinMaxTable*, MinMaxTable::Entry*);
+inline ScalesTable::Entry* GetNewEntry(ScalesTable& table, ScalesTable::Entry* entries) { return BSTScatterTableKernel_GetNewEntry_BoneBaseScales(&table, entries); }
+inline MinMaxTable::Entry* GetNewEntry(MinMaxTable& table, MinMaxTable::Entry* entries) { return BSTScatterTableKernel_GetNewEntry_BONE_MODIFIER_MIN_MAX(&table, entries); }
+extern "C" bool BSTScatterTableKernel_SetAt_BSFixedString_BGSCharacterMorph_BoneBaseScales_NoOpPreviousValueFunctor(ScalesTable* table, ScalesTable::Entry* entries, unsigned hash, const BSFixedString& key, BGSCharacterMorph::BoneBaseScales* const& value, NoOpPreviousValue&) { return table->Insert(entries, hash, key, value); }
+extern "C" bool BSTScatterTableKernel_SetAt_TESRace(MinMaxTable* table, MinMaxTable::Entry* entries, unsigned hash, const BSFixedString& key, BGSCharacterMorph::BONE_MODIFIER_MIN_MAX* const& value, NoOpPreviousValue&) { return table->Insert(entries, hash, key, value); }
+extern "C" void BSTScatterTableBase_Rehash_BoneBaseScales(ScalesTable*);
+extern "C" void BSTScatterTableBase_Rehash_BONE_MODIFIER_MIN_MAX(MinMaxTable*);
+inline bool InsertEntry(ScalesTable& table, ScalesTable::Entry* entries, unsigned hash, const BSFixedString& key, BGSCharacterMorph::BoneBaseScales* const& value, NoOpPreviousValue& previous) { return BSTScatterTableKernel_SetAt_BSFixedString_BGSCharacterMorph_BoneBaseScales_NoOpPreviousValueFunctor(&table, entries, hash, key, value, previous); }
+inline bool InsertEntry(MinMaxTable& table, MinMaxTable::Entry* entries, unsigned hash, const BSFixedString& key, BGSCharacterMorph::BONE_MODIFIER_MIN_MAX* const& value, NoOpPreviousValue& previous) { return BSTScatterTableKernel_SetAt_TESRace(&table, entries, hash, key, value, previous); }
+inline void Rehash(ScalesTable& table) { BSTScatterTableBase_Rehash_BoneBaseScales(&table); }
+inline void Rehash(MinMaxTable& table) { BSTScatterTableBase_Rehash_BONE_MODIFIER_MIN_MAX(&table); }
 struct MapHeader { uint64_t unused; };
-class ScalesMap : public MapHeader, public ScalesTable { public: ScalesMap() : ScalesTable(&BSTScatterTableKernel_deadbeef_132) {} };
-class MinMaxMap : public MapHeader, public MinMaxTable { public: MinMaxMap() : MinMaxTable(&BSTScatterTableKernel_deadbeef_133) {} };
+class ScalesMap : public MapHeader, public ScalesTable { public: ScalesMap() : ScalesTable(&BSTScatterTableKernel_deadbeef_BoneBaseScales) {} };
+class MinMaxMap : public MapHeader, public MinMaxTable { public: MinMaxMap() : MinMaxTable(&BSTScatterTableKernel_deadbeef_BONE_MODIFIER_MIN_MAX) {} };
 
 // ---- form components
 class TESFullName { public: static void LoadFullNameChunk(TESFullName* name, TESFile* file); void* storage[2]; };
@@ -459,12 +459,12 @@ public:
 };
 
 // Tags the allocations of one scope with a memory context.
-extern "C" __declspec(thread) unsigned etMemContextS_2;
+extern "C" __declspec(thread) unsigned etMemContextS;
 class MemoryContextScope
 {
 public:
-    explicit MemoryContextScope(unsigned context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = previous; }
+    explicit MemoryContextScope(unsigned context) : previous(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = previous; }
 private:
     unsigned previous;
 };
@@ -487,7 +487,7 @@ extern "C" void TESForm_AddCompileIndex(unsigned&, TESFile*);          // TESFor
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned);                 // TESForm::GetFormByNumericID
 extern "C" TESFile* TESForm_GetFile(const TESForm*, int);      // TESForm::GetFile
 
-void KeywordInitFunc::lambda_25fa3dc7_operator_call(const BSScrapArray<const BGSKeyword*>& ids, BSScrapArray<const BGSKeyword*>& keywords) const
+void KeywordInitFunc::TESRace_lambda_25fa3dc7_operator_call(const BSScrapArray<const BGSKeyword*>& ids, BSScrapArray<const BGSKeyword*>& keywords) const
 {
     for (unsigned i = 0; i < ids.QSize(); ++i) {
         const BGSKeyword* pkeyword = ids[i];
@@ -620,9 +620,9 @@ bool TESRace::Load(TESFile* apFile)
             unsigned iid;
             apFile->GetChunkData(&iid, sizeof(iid));
             TESForm_AddCompileIndex(iid, apFile);
-            BSTSingletonSDMBase_pinstanceS_12->ClearSubGraphData(iFormID);
+            BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton->ClearSubGraphData(iFormID);
             uigraphRace = iFormID;
-            BSTSingletonSDMBase_pinstanceS_12->AddMatchedRace(uigraphRace, iid);
+            BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton->AddMatchedRace(uigraphRace, iid);
             break;
         }
         case 'BMSB':
@@ -648,9 +648,9 @@ bool TESRace::Load(TESFile* apFile)
             unsigned iid;
             apFile->GetChunkData(&iid, sizeof(iid));
             TESForm_AddCompileIndex(iid, apFile);
-            BSTSingletonSDMBase_pinstanceS_12->ClearSubGraphData(iFormID);
+            BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton->ClearSubGraphData(iFormID);
             uigraphRace = iid;
-            BSTSingletonSDMBase_pinstanceS_12->AddMatchedRace(iFormID, uigraphRace);
+            BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton->AddMatchedRace(iFormID, uigraphRace);
             break;
         }
         case 'DAMV':
@@ -710,9 +710,9 @@ bool TESRace::Load(TESFile* apFile)
             BSScrapArray<const BGSKeyword*> actorKeywordA(CurrentAnimationSubGraphData.actorKeywordA.QSize());
             BSScrapArray<const BGSKeyword*> targetKeywordA(CurrentAnimationSubGraphData.targetKeywordA.QSize());
             const KeywordInitFunc keywordInitFunc(this);
-            keywordInitFunc.lambda_25fa3dc7_operator_call(CurrentAnimationSubGraphData.actorKeywordA, actorKeywordA);
-            keywordInitFunc.lambda_25fa3dc7_operator_call(CurrentAnimationSubGraphData.targetKeywordA, targetKeywordA);
-            BSTSingletonSDMBase_pinstanceS_12->AddSubGraphData(uigraphRace, iFormID, erole, actorKeywordA, targetKeywordA, bfirstPerson, CurrentAnimationSubGraphData.cname, CurrentAnimationSubGraphData.paths);
+            keywordInitFunc.TESRace_lambda_25fa3dc7_operator_call(CurrentAnimationSubGraphData.actorKeywordA, actorKeywordA);
+            keywordInitFunc.TESRace_lambda_25fa3dc7_operator_call(CurrentAnimationSubGraphData.targetKeywordA, targetKeywordA);
+            BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton->AddSubGraphData(uigraphRace, iFormID, erole, actorKeywordA, targetKeywordA, bfirstPerson, CurrentAnimationSubGraphData.cname, CurrentAnimationSubGraphData.paths);
             CurrentAnimationSubGraphData.Clear();
             break;
         }

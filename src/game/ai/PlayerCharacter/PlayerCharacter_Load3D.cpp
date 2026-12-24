@@ -17,12 +17,12 @@
 
 // Thread-local engine state: a work marker at .tls + 0x9c0 and the physics
 // world lock flag at .tls + 0x1539.
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 extern __declspec(thread) unsigned char bhkAutoWorldMark_UseEmptyMarks;
 
-extern unsigned char BSTScatterTableKernel_deadbeef_79[];        // scatter-table terminator sentinel
+extern unsigned char BSTScatterTableKernel_deadbeef_BSFixedString_NiPoint3[];        // scatter-table terminator sentinel
 extern const NiMatrix3 NiMatrix3_IDENTITY;
-extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_6;      // PlayerCamera singleton
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_PlayerCamera;      // PlayerCamera singleton
 extern unsigned char hPipBoyLightGoboTexture[];       // pip-boy light gobo texture handle
 
 #define VFN(n) virtual void vf##n();
@@ -68,12 +68,12 @@ enum : unsigned __int64
 class AutoMemContext
 {
 public:
-    explicit AutoMemContext(MEM_CONTEXT context) : previousContext(etMemContextS_2)
+    explicit AutoMemContext(MEM_CONTEXT context) : previousContext(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
 
-    ~AutoMemContext() { etMemContextS_2 = previousContext; }
+    ~AutoMemContext() { etMemContextS = previousContext; }
 
 private:
     int previousContext;
@@ -302,7 +302,7 @@ struct BSModelDBArgs
     unsigned char bLoadTextures : 1;
 };
 
-void BSTScatterTableBase_dtor_ExtraDataList_4(void* apMap);
+void BSTScatterTableBase_dtor_BSFixedString_NiPoint3(void* apMap);
 struct NeutralMap
 {
     int gap_00;                     // 0x0
@@ -318,8 +318,8 @@ struct NeutralMap
         void* pTable;
 
         ScatterTable() : uiSize(0), uiFree(0), uiLastFree(0),
-            pTerminator(BSTScatterTableKernel_deadbeef_79), pTable(nullptr) {}
-        ~ScatterTable() { BSTScatterTableBase_dtor_ExtraDataList_4(this); }
+            pTerminator(BSTScatterTableKernel_deadbeef_BSFixedString_NiPoint3), pTable(nullptr) {}
+        ~ScatterTable() { BSTScatterTableBase_dtor_BSFixedString_NiPoint3(this); }
     } table;
 };
 
@@ -436,17 +436,17 @@ public:
 // Callees.
 // ---------------------------------------------------------------------------
 bool PlayerCharacter_Get1stPersonSkeletonModelName(PlayerCharacter* apThis, BSFixedString* apName);
-int BSModelDB_Demand_char_NiPointer_NiNode_BSModelDB_DBTraits_ArgsType(const char* name, NiPointer<NiNode>& model, const BSModelDBArgs& args);
+int BSModelDB_Demand(const char* name, NiPointer<NiNode>& model, const BSModelDBArgs& args);
 float TESObjectREFR_GetScale(PlayerCharacter* apThis);
 void Actor_ScaleSkinBones(PlayerCharacter* apThis, NiAVObject* apNode, NeutralMap* apMap);
 void BSFlattenedBoneTree_ConvertNodeTree(NiAVObject* apNode);
 void NiAVObject_Update(NiAVObject* apNode, NiUpdateData* apData);
-NiAVObject* ActorUtils_GetBodyPart3D_Actor_NiAVObject_BGSBodyPartDefs_LIMB_ENUM_bool(const PlayerCharacter& player, NiAVObject& node, const Limb& limb, bool searchParents);
-NiAVObject* ActorUtils_GetBodyPart3D_Actor_BGSBodyPartDefs_LIMB_ENUM_bool_bool(const PlayerCharacter& player, const Limb& limb, bool firstPerson, bool searchParents);
+NiAVObject* ActorUtils_GetBodyPart3D_Actor_NiAVObject(const PlayerCharacter& player, NiAVObject& node, const Limb& limb, bool searchParents);
+NiAVObject* ActorUtils_GetBodyPart3D_Actor(const PlayerCharacter& player, const Limb& limb, bool firstPerson, bool searchParents);
 void PlayerCamera_Init1stPersonCamera3D(void* apCamera, NiAVObject* apNode, NiAVObject* apEye);
 void PlayerCamera_Init3rdPersonCamera3D(void* apCamera, NiAVObject* apNode);
 BipedAnim* BipedAnim_ctor(BipedAnim* storage, PlayerCharacter* owner, bool firstPerson);
-void BSTSmartPointer_operator_assign_BipedAnim(BSTSmartPointer<BipedAnim, ::BSTSmartPointerIntrusiveRefCount>* apPointer, BipedAnim* apObject);
+void BSTSmartPointer_operator_assign_BipedAnim_ExtraDataObjects(BSTSmartPointer<BipedAnim, ::BSTSmartPointerIntrusiveRefCount>* apPointer, BipedAnim* apObject);
 NiAVObject* Actor_Load3D(PlayerCharacter* apThis, bool abBackgroundLoading);
 void PlayerCharacter_SwitchBehaviorGraph(PlayerCharacter* apThis);
 void AIProcess_ForEachEquippedItem_lambda_3ca1d188(AIProcess* apProcess, unsigned char aucType, EquippedItemFunctor* apFunctor);
@@ -458,16 +458,16 @@ const hknpBSWorld* bhkNPCollisionObject_GetWorld(bhkCharacterController* apContr
 void bhkCharacterController_SetCollisionGroup(bhkCharacterController* apController, int aeGroup);
 void* AIProcess_GetPoseBound(AIProcess* apProcess);
 void bhkUtilFunctions_SetLayerAndGroup(NiAVObject* apObject, int aeLayer, int aeGroup);
-NiAVObject* TESObjectREFR_Get3D_void(PlayerCharacter* apThis);
-void SetupPlayerAudioOverrides_NiAVObject_NiAVObject_NiPoint3(NiAVObject* firstPerson, NiAVObject* thirdPerson, const NiPoint3& position);
+NiAVObject* TESObjectREFR_Get3D(PlayerCharacter* apThis);
+void SetupPlayerAudioOverrides(NiAVObject* firstPerson, NiAVObject* thirdPerson, const NiPoint3& position);
 void BSVisit_TraverseScenegraphNodes_lambda_72a26a41(NiAVObject* apRoot, LightVisitor* apVisitor);
 BGSKeyword* PowerArmor_GetPipboyLightOverrideKeyword();
 bool TESObjectREFR_WornHasKeyword(const PlayerCharacter* player, BGSKeyword* keyword);
 TESObjectLIGH* PowerArmor_GetPipboyLightOverride();
 BGSDefaultObjectManager* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-int BSTextureDB_Request_BSTextureDB(const char* apName, void* apHandle, bool abA, bool abB, unsigned int auiC,
+int BSTextureDB_Request_char(const char* apName, void* apHandle, bool abA, bool abB, unsigned int auiC,
                   unsigned int auiD, bool abE, bool abF, bool abG);
-BSFlattenedBoneTree* BSFlattenedBoneTree_Find_BSFlattenedBoneTree_2(NiAVObject* node, int depth);
+BSFlattenedBoneTree* BSFlattenedBoneTree_Find_2(NiAVObject* node, int depth);
 void PlayerCharacter_Generate1stTo3rdBoneMap(PlayerCharacter* player, NiAVObject* thirdPerson, BSFlattenedBoneTree* firstPersonBones,
                    BSFlattenedBoneTree* thirdPersonBones, NiAVObject* bodyPart);
 
@@ -492,7 +492,7 @@ NiAVObject* PlayerCharacter::Load3D(bool abBackgroundLoading)
 
     if ( PlayerCharacter_Get1stPersonSkeletonModelName(this, &firstPersonSkeletonName) )
     {
-        BSModelDB_Demand_char_NiPointer_NiNode_BSModelDB_DBTraits_ArgsType(firstPersonSkeletonName.QString(), sp1stPerson3D, BSModelDBArgs(ActorLODMultiplier));
+        BSModelDB_Demand(firstPersonSkeletonName.QString(), sp1stPerson3D, BSModelDBArgs(ActorLODMultiplier));
         NiPointer<NiNode>& skeleton = sp1stPerson3D;
 
         NiAVObject* model = skeleton.m_pObject;
@@ -515,7 +515,7 @@ NiAVObject* PlayerCharacter::Load3D(bool abBackgroundLoading)
             }
         }
 
-        NiAVObject* pBodyPart = ActorUtils_GetBodyPart3D_Actor_NiAVObject_BGSBodyPartDefs_LIMB_ENUM_bool(*this, *skeleton.m_pObject, LimbRoot, false);
+        NiAVObject* pBodyPart = ActorUtils_GetBodyPart3D_Actor_NiAVObject(*this, *skeleton.m_pObject, LimbRoot, false);
         if ( pBodyPart && pBodyPart != skeleton.m_pObject )
             BSFlattenedBoneTree_ConvertNodeTree(pBodyPart);
 
@@ -540,23 +540,23 @@ NiAVObject* PlayerCharacter::Load3D(bool abBackgroundLoading)
         rotation.m_pEntry[1].v.w = basisYw;
 
         CopyRotationColumn(rotation.m_pEntry[2], identity.m_pEntry[2]);
-        NiAVObject* torso = ActorUtils_GetBodyPart3D_Actor_NiAVObject_BGSBodyPartDefs_LIMB_ENUM_bool(*this, *skeleton.m_pObject, LimbTorso, true);
+        NiAVObject* torso = ActorUtils_GetBodyPart3D_Actor_NiAVObject(*this, *skeleton.m_pObject, LimbTorso, true);
         NiNode* eyeModel = skeleton.m_pObject;
         this->p1stPersonTorso = torso;
-        NiAVObject* pEye = ActorUtils_GetBodyPart3D_Actor_NiAVObject_BGSBodyPartDefs_LIMB_ENUM_bool(*this, *eyeModel, LimbCamera, true);
+        NiAVObject* pEye = ActorUtils_GetBodyPart3D_Actor_NiAVObject(*this, *eyeModel, LimbCamera, true);
         this->p1stPersonEye = pEye;
 
         if ( pEye )
             eyeHeight = pEye->m_kLocal.m_Translate.z;
         NiNode* cameraModel = skeleton.m_pObject;
         this->fEyeHeight = eyeHeight;
-        PlayerCamera_Init1stPersonCamera3D((void*)BSTSingletonSDMBase_pinstanceS_6, cameraModel, pEye);
+        PlayerCamera_Init1stPersonCamera3D((void*)BSTSingletonSDMBase_pinstanceS_PlayerCamera, cameraModel, pEye);
 
     }
 
     BipedAnim* bipedStorage = static_cast<BipedAnim*>(MemoryManager::Instance().Allocate(0x1e58, 0, false));
     BipedAnim* firstPersonBiped = bipedStorage ? BipedAnim_ctor(bipedStorage, this, true) : nullptr;
-    BSTSmartPointer_operator_assign_BipedAnim(&sp1stPersonBipedAnim, firstPersonBiped);
+    BSTSmartPointer_operator_assign_BipedAnim_ExtraDataObjects(&sp1stPersonBipedAnim, firstPersonBiped);
 
     bool bWasThirdPerson = this->bIs3rdPersonModelShown;
     this->bIs3rdPersonModelShown = true;
@@ -584,7 +584,7 @@ NiAVObject* PlayerCharacter::Load3D(bool abBackgroundLoading)
     {
         if ( !this->bIs3rdPersonModelShown )
             pThirdPerson3D->SetAppCulled(true);
-        PlayerCamera_Init3rdPersonCamera3D((void*)BSTSingletonSDMBase_pinstanceS_6, pThirdPerson3D);
+        PlayerCamera_Init3rdPersonCamera3D((void*)BSTSingletonSDMBase_pinstanceS_PlayerCamera, pThirdPerson3D);
     }
 
     Actor_PreloadPermanentMagic(this);
@@ -605,10 +605,10 @@ NiAVObject* PlayerCharacter::Load3D(bool abBackgroundLoading)
             pPoseBound = (PoseBound*)AIProcess_GetPoseBound(this->pCurrentProcess);
             pPoseBound->SetCollisionFilterInfo(0x80008);
         }
-        bhkUtilFunctions_SetLayerAndGroup(TESObjectREFR_Get3D_void(this), 0, 8);
+        bhkUtilFunctions_SetLayerAndGroup(TESObjectREFR_Get3D(this), 0, 8);
     }
 
-    NiAVObject* pThird3D = TESObjectREFR_Get3D_void(this);
+    NiAVObject* pThird3D = TESObjectREFR_Get3D(this);
     if ( pThird3D )
     {
         if ( pThird3D->HasFadeNodeFlag() )
@@ -620,7 +620,7 @@ NiAVObject* PlayerCharacter::Load3D(bool abBackgroundLoading)
     }
 
     NiAVObject* firstPerson3D = sp1stPerson3D.m_pObject;
-    SetupPlayerAudioOverrides_NiAVObject_NiAVObject_NiPoint3(firstPerson3D, TESObjectREFR_Get3D_void(this), position);
+    SetupPlayerAudioOverrides(firstPerson3D, TESObjectREFR_Get3D(this), position);
 
     NiAVObject* wornModel = Get3D(false);
     TESObjectLIGH* plightObj = nullptr;
@@ -647,14 +647,14 @@ NiAVObject* PlayerCharacter::Load3D(bool abBackgroundLoading)
         if ( plightObj->goboTextureName.QLength() )
         {
             const char* pName = plightObj->goboTextureName.QString();
-            BSTextureDB_Request_BSTextureDB(pName, &hPipBoyLightGoboTexture, true, false, 0xff, 0, false, false, true);
+            BSTextureDB_Request_char(pName, &hPipBoyLightGoboTexture, true, false, 0xff, 0, false, false, true);
         }
     }
 
-    BSFlattenedBoneTree* pFound1st = BSFlattenedBoneTree_Find_BSFlattenedBoneTree_2(this->sp1stPerson3D.m_pObject, 1);
-    BSFlattenedBoneTree* pFound3rd = BSFlattenedBoneTree_Find_BSFlattenedBoneTree_2(pThirdPerson3D, 1);
+    BSFlattenedBoneTree* pFound1st = BSFlattenedBoneTree_Find_2(this->sp1stPerson3D.m_pObject, 1);
+    BSFlattenedBoneTree* pFound3rd = BSFlattenedBoneTree_Find_2(pThirdPerson3D, 1);
 
-    NiAVObject* pBodyPart = ActorUtils_GetBodyPart3D_Actor_BGSBodyPartDefs_LIMB_ENUM_bool_bool(*this, LimbHead, false, false);
+    NiAVObject* pBodyPart = ActorUtils_GetBodyPart3D_Actor(*this, LimbHead, false, false);
     BoneMapping1stTo3rdA.Clear();
     if ( pFound1st && pFound3rd && pBodyPart )
         PlayerCharacter_Generate1stTo3rdBoneMap(this, pThirdPerson3D, pFound1st, pFound3rd, pBodyPart);

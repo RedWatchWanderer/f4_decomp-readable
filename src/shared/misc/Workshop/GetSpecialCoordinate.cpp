@@ -105,7 +105,7 @@ static inline NiAVObject *Get3D(const TESObjectREFR &arRefr)
 }
 
 // @f4-second-body 0x1401fe3e0
-bool GetSpecialSnapPoint_Workshop(const TESObjectREFR &arRefr, const BSFixedString &arString, ParentPtr &arspPoint)
+bool GetSpecialSnapPoint(const TESObjectREFR &arRefr, const BSFixedString &arString, ParentPtr &arspPoint)
 {
     // `anonymous namespace'::GetSpecialSnapPoint (same unit), proven EQUAL at its own address; p3D and pParents are
     // not PDB locals: the game's source reaches them through inline calls the PDB does not list
@@ -164,7 +164,7 @@ static inline void Assign(NiPoint3 &arOut, SimdPoint a)
 bool GetSpecialCoordinate(const TESObjectREFR &arRefr, const BSFixedString &arString, NiPoint3 &arCoordinate, float *apZRotation)
 {
     ParentPtr ppoint;
-    bool bResult = GetSpecialSnapPoint_Workshop(arRefr, arString, ppoint);
+    bool bResult = GetSpecialSnapPoint(arRefr, arString, ppoint);
     if (bResult && ppoint) {
         NiTransform krefrTransform;
         TESObjectREFR_GetTransform(&arRefr, krefrTransform);

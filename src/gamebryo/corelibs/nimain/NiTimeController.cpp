@@ -6,6 +6,10 @@
 #include <float.h>
 #include "NiObject.h"
 #include "NiPoint3.h"
+#include <windows.h>
+#include <new>
+#include "BSTArray.h"
+#include "BSSpinLock.h"
 
 // @f4 0x141ba6410
 namespace ns_NiTimeController_CopyMembers {
@@ -14,7 +18,7 @@ class NiCloningProcess;
 class NiNode;
 class BSGeometry;
 
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned int&, unsigned __int64, unsigned int);
+extern "C" void BSCRC32_GenerateCRC_uint64(unsigned int&, unsigned __int64, unsigned int);
 
 // The engine's hash map (BSTScatterTable): buckets of { key, value, next }, chains end at a sentinel.
 // src: PC_PDB_2019 (class name).  Reasoned layout of the members used here.
@@ -30,7 +34,7 @@ public:
     bool GetAt(K akKey, V& arValue) const
     {
         unsigned int uiHash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(uiHash, reinterpret_cast<unsigned __int64>(akKey), 0);
+        BSCRC32_GenerateCRC_uint64(uiHash, reinterpret_cast<unsigned __int64>(akKey), 0);
         Entry* pFound = nullptr;
         if (pEntries) {
             Entry* pEntry = &pEntries[uiHash & (uiCapacity - 1)];
@@ -706,14 +710,14 @@ void NiTimeController_SetTarget(Object* apArg1, Object3* apArg2)
 }   // namespace ns_NiTimeController_SetTarget
 
 // @f4 0x141ba6a70
-namespace ns_NiTimeController_StartAnimations_NiObjectNET_float {
-extern const float real_ff7fffff;struct Controller{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10();virtual void v11();virtual void v12();virtual void v13();virtual void v14();virtual void v15();virtual void v16();virtual void v17();virtual void v18();virtual void v19();virtual void v20();virtual void v21();virtual void v22();virtual void v23();virtual void v24();virtual void v25();virtual void v26();virtual void v27();virtual void v28();virtual void v29();virtual void v30();virtual void v31();virtual void v32();virtual void v33();virtual void v34();virtual void v35();virtual void v36();virtual void v37();virtual void v38();virtual void v39();virtual void Update(float);void* p8;void* p10;void* p18;void* p20;void* p28;void* p30;void* p38;Controller* next;};struct Object;struct PairNode;struct Object{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual Object* GetNode();virtual void v5();virtual void v6();virtual void v7();virtual PairNode* GetPair();void* p8;void* p10;Controller* controller;void* p20;void* p28;void* p30;void* p38;void* p40;void* p48;void* p50;void* p58;void* p60;void* p68;void* p70;void* p78;void* p80;void* p88;void* p90;void* p98;void* pa0;void* pa8;void* pb0;void* pb8;void* pc0;void* pc8;void* pd0;void* pd8;void* pe0;void* pe8;void* pf0;void* pf8;void* p100;void* p108;void* p110;void* p118;void* p120;Object** children;unsigned short capacity,end,count,grow;void NiTimeController_StartAnimations_NiObjectNET_float(float time);};struct PairNode{void* p0;void* p8;void* p10;void* p18;void* p20;void* p28;void* p30;void* p38;void* p40;void* p48;void* p50;void* p58;void* p60;void* p68;void* p70;void* p78;void* p80;void* p88;void* p90;void* p98;void* pa0;void* pa8;void* pb0;void* pb8;void* pc0;void* pc8;void* pd0;void* pd8;void* pe0;void* pe8;void* pf0;void* pf8;void* p100;void* p108;void* p110;void* p118;void* p120;void* p128;Object* first;Object* second;};void Object::NiTimeController_StartAnimations_NiObjectNET_float(float time){Controller* c=controller;while(c){c->Update(time);c=c->next;}PairNode* p=GetPair();if(p){if(p->second&&p->second->controller)p->second->NiTimeController_StartAnimations_NiObjectNET_float(time);if(p->first&&p->first->controller)p->first->NiTimeController_StartAnimations_NiObjectNET_float(time);}if(GetNode()){for(unsigned i=0;i<end;++i){Object* child=children[i];if(child)child->NiTimeController_StartAnimations_NiObjectNET_float(time);}}}
-}   // namespace ns_NiTimeController_StartAnimations_NiObjectNET_float
+namespace ns_NiTimeController_StartAnimations_float {
+extern const float real_ff7fffff;struct Controller{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10();virtual void v11();virtual void v12();virtual void v13();virtual void v14();virtual void v15();virtual void v16();virtual void v17();virtual void v18();virtual void v19();virtual void v20();virtual void v21();virtual void v22();virtual void v23();virtual void v24();virtual void v25();virtual void v26();virtual void v27();virtual void v28();virtual void v29();virtual void v30();virtual void v31();virtual void v32();virtual void v33();virtual void v34();virtual void v35();virtual void v36();virtual void v37();virtual void v38();virtual void v39();virtual void Update(float);void* p8;void* p10;void* p18;void* p20;void* p28;void* p30;void* p38;Controller* next;};struct Object;struct PairNode;struct Object{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual Object* GetNode();virtual void v5();virtual void v6();virtual void v7();virtual PairNode* GetPair();void* p8;void* p10;Controller* controller;void* p20;void* p28;void* p30;void* p38;void* p40;void* p48;void* p50;void* p58;void* p60;void* p68;void* p70;void* p78;void* p80;void* p88;void* p90;void* p98;void* pa0;void* pa8;void* pb0;void* pb8;void* pc0;void* pc8;void* pd0;void* pd8;void* pe0;void* pe8;void* pf0;void* pf8;void* p100;void* p108;void* p110;void* p118;void* p120;Object** children;unsigned short capacity,end,count,grow;void NiTimeController_StartAnimations_float(float time);};struct PairNode{void* p0;void* p8;void* p10;void* p18;void* p20;void* p28;void* p30;void* p38;void* p40;void* p48;void* p50;void* p58;void* p60;void* p68;void* p70;void* p78;void* p80;void* p88;void* p90;void* p98;void* pa0;void* pa8;void* pb0;void* pb8;void* pc0;void* pc8;void* pd0;void* pd8;void* pe0;void* pe8;void* pf0;void* pf8;void* p100;void* p108;void* p110;void* p118;void* p120;void* p128;Object* first;Object* second;};void Object::NiTimeController_StartAnimations_float(float time){Controller* c=controller;while(c){c->Update(time);c=c->next;}PairNode* p=GetPair();if(p){if(p->second&&p->second->controller)p->second->NiTimeController_StartAnimations_float(time);if(p->first&&p->first->controller)p->first->NiTimeController_StartAnimations_float(time);}if(GetNode()){for(unsigned i=0;i<end;++i){Object* child=children[i];if(child)child->NiTimeController_StartAnimations_float(time);}}}
+}   // namespace ns_NiTimeController_StartAnimations_float
 
 // @f4 0x141ba6b50
-namespace ns_NiTimeController_StartAnimations_NiObjectNET {
-extern const float real_ff7fffff;struct Controller{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10();virtual void v11();virtual void v12();virtual void v13();virtual void v14();virtual void v15();virtual void v16();virtual void v17();virtual void v18();virtual void v19();virtual void v20();virtual void v21();virtual void v22();virtual void v23();virtual void v24();virtual void v25();virtual void v26();virtual void v27();virtual void v28();virtual void v29();virtual void v30();virtual void v31();virtual void v32();virtual void v33();virtual void v34();virtual void v35();virtual void v36();virtual void v37();virtual void v38();virtual void v39();virtual void Update(float);void* p8;void* p10;void* p18;void* p20;void* p28;void* p30;void* p38;Controller* next;};struct Object;struct PairNode;struct Object{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual Object* GetNode();virtual void v5();virtual void v6();virtual void v7();virtual PairNode* GetPair();void* p8;void* p10;Controller* controller;void* p20;void* p28;void* p30;void* p38;void* p40;void* p48;void* p50;void* p58;void* p60;void* p68;void* p70;void* p78;void* p80;void* p88;void* p90;void* p98;void* pa0;void* pa8;void* pb0;void* pb8;void* pc0;void* pc8;void* pd0;void* pd8;void* pe0;void* pe8;void* pf0;void* pf8;void* p100;void* p108;void* p110;void* p118;void* p120;Object** children;unsigned short capacity,end,count,grow;void NiTimeController_StartAnimations_NiObjectNET();};struct PairNode{void* p0;void* p8;void* p10;void* p18;void* p20;void* p28;void* p30;void* p38;void* p40;void* p48;void* p50;void* p58;void* p60;void* p68;void* p70;void* p78;void* p80;void* p88;void* p90;void* p98;void* pa0;void* pa8;void* pb0;void* pb8;void* pc0;void* pc8;void* pd0;void* pd8;void* pe0;void* pe8;void* pf0;void* pf8;void* p100;void* p108;void* p110;void* p118;void* p120;void* p128;Object* first;Object* second;};void Object::NiTimeController_StartAnimations_NiObjectNET(){Controller* c=controller;while(c){c->Update(-FLT_MAX);c=c->next;}PairNode* p=GetPair();if(p){if(p->second&&p->second->controller)p->second->NiTimeController_StartAnimations_NiObjectNET();if(p->first&&p->first->controller)p->first->NiTimeController_StartAnimations_NiObjectNET();}if(GetNode()){for(unsigned i=0;i<end;++i){Object* child=children[i];if(child)child->NiTimeController_StartAnimations_NiObjectNET();}}}
-}   // namespace ns_NiTimeController_StartAnimations_NiObjectNET
+namespace ns_NiTimeController_StartAnimations {
+extern const float real_ff7fffff;struct Controller{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10();virtual void v11();virtual void v12();virtual void v13();virtual void v14();virtual void v15();virtual void v16();virtual void v17();virtual void v18();virtual void v19();virtual void v20();virtual void v21();virtual void v22();virtual void v23();virtual void v24();virtual void v25();virtual void v26();virtual void v27();virtual void v28();virtual void v29();virtual void v30();virtual void v31();virtual void v32();virtual void v33();virtual void v34();virtual void v35();virtual void v36();virtual void v37();virtual void v38();virtual void v39();virtual void Update(float);void* p8;void* p10;void* p18;void* p20;void* p28;void* p30;void* p38;Controller* next;};struct Object;struct PairNode;struct Object{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual Object* GetNode();virtual void v5();virtual void v6();virtual void v7();virtual PairNode* GetPair();void* p8;void* p10;Controller* controller;void* p20;void* p28;void* p30;void* p38;void* p40;void* p48;void* p50;void* p58;void* p60;void* p68;void* p70;void* p78;void* p80;void* p88;void* p90;void* p98;void* pa0;void* pa8;void* pb0;void* pb8;void* pc0;void* pc8;void* pd0;void* pd8;void* pe0;void* pe8;void* pf0;void* pf8;void* p100;void* p108;void* p110;void* p118;void* p120;Object** children;unsigned short capacity,end,count,grow;void NiTimeController_StartAnimations();};struct PairNode{void* p0;void* p8;void* p10;void* p18;void* p20;void* p28;void* p30;void* p38;void* p40;void* p48;void* p50;void* p58;void* p60;void* p68;void* p70;void* p78;void* p80;void* p88;void* p90;void* p98;void* pa0;void* pa8;void* pb0;void* pb8;void* pc0;void* pc8;void* pd0;void* pd8;void* pe0;void* pe8;void* pf0;void* pf8;void* p100;void* p108;void* p110;void* p118;void* p120;void* p128;Object* first;Object* second;};void Object::NiTimeController_StartAnimations(){Controller* c=controller;while(c){c->Update(-FLT_MAX);c=c->next;}PairNode* p=GetPair();if(p){if(p->second&&p->second->controller)p->second->NiTimeController_StartAnimations();if(p->first&&p->first->controller)p->first->NiTimeController_StartAnimations();}if(GetNode()){for(unsigned i=0;i<end;++i){Object* child=children[i];if(child)child->NiTimeController_StartAnimations();}}}
+}   // namespace ns_NiTimeController_StartAnimations
 
 // @f4 0x141ba6c40
 namespace ns_NiTimeController_StopAnimations {
@@ -1138,7 +1142,7 @@ const NiRTTI* NiTimeController::GetRTTI() const
 namespace ns_NiFmod {
 void fmodf_2();
 
-void NiFmod_float_float(void)
+void NiFmod(void)
 {
     fmodf_2();
     return;
@@ -1202,3 +1206,18 @@ void Flags::NiTimeController_SetPlayBackwards(bool on)
         bits &= ~0x10;
 }
 }   // namespace ns_NiTimeController_SetPlayBackwards
+
+// @f4 0x142aeed40
+namespace ns_init_NiTimeController_ms_RTTI {
+struct TypeRegistration;
+struct TypeInfo;
+extern TypeRegistration NiTimeController_ms_RTTI;
+extern TypeInfo NiObject_ms_RTTI;
+void NiRTTI_ctor(TypeRegistration* registration, const char* name, TypeInfo* info);
+
+// Registers the NiTimeController type by name.  src: STRING "NiTimeController"
+void init_NiTimeController_ms_RTTI()
+{
+    NiRTTI_ctor(&NiTimeController_ms_RTTI, "NiTimeController", &NiObject_ms_RTTI);
+}
+}   // namespace ns_init_NiTimeController_ms_RTTI

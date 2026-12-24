@@ -59,7 +59,7 @@ struct Viewport {
 };
 extern Viewport *nsPipboy_LocalMap_pMapRenderer;
 extern BSSpinLock nsPipboy_LocalMap_RendererLock;
-extern const Point3 NiPoint3_ZERO_2;
+extern const Point3 NiPoint3_ZERO;
 extern void BSSpinLock_Lock(BSSpinLock *, const char *);
 extern bool TESCamera_GetCameraRoot(CameraController *, CameraNode **);
 
@@ -68,7 +68,7 @@ void nsPipboy_LocalMap_GetLocalMapCameraExtents(Point3 &topLeft, Point3 &topRigh
     BSSpinLock_Lock(&nsPipboy_LocalMap_RendererLock, 0);
     CameraNode *node = 0;
     if (TESCamera_GetCameraRoot(&nsPipboy_LocalMap_pMapRenderer->controller, &node)) {
-      if (NiPoint3_ZERO_2 == node->translation)
+      if (NiPoint3_ZERO == node->translation)
         nsPipboy_LocalMap_pMapRenderer->controller.initialize();
       Camera *camera = nsPipboy_LocalMap_pMapRenderer->camera;
       Frustum f = camera->frustum;
@@ -170,7 +170,7 @@ struct RenderedEvent {};
 extern void BSTEventSource_LocalMapRendered_Event_Notify(void*, const RenderedEvent&) throw();
 extern int nsPipboy_LocalMap_companionRenderDoneCounter;
 extern NiPoint3 nsPipboy_LocalMap_cachedCompanionTopLeftExtends, nsPipboy_LocalMap_cachedCompanionTopRightExtends, nsPipboy_LocalMap_cachedCompanionBottomLeftExtends;
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 extern LocalMapRenderer* nsPipboy_LocalMap_pCompanionMapRenderer;
 namespace nsPipboy_LocalMap {
 // src: PC_PDB_2019 0x140b89070
@@ -186,7 +186,7 @@ void RenderCompanionLocalMap() throw()
         LocalMapRenderer_Render(nsPipboy_LocalMap_pCompanionMapRenderer, false);
         NodePtr spcameraRoot;
         if (TESCamera_GetCameraRoot(&nsPipboy_LocalMap_pCompanionMapRenderer->camera, spcameraRoot)) {
-            if (spcameraRoot.ptr->translation == NiPoint3_ZERO_2)
+            if (spcameraRoot.ptr->translation == NiPoint3_ZERO)
                 nsPipboy_LocalMap_pCompanionMapRenderer->camera.Update();
             NiCamera* camera = nsPipboy_LocalMap_pCompanionMapRenderer->camera.camera;
             NiFrustum currFrustum = camera->frustum;

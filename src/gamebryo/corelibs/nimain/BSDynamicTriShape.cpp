@@ -9,16 +9,18 @@
 #include <emmintrin.h>
 #include <string.h>
 #include <new>
+#include "MemoryManager.h"
+#include <xmmintrin.h>
 
 // @f4 0x141bc2e90
 namespace ns_BSDynamicTriShape_CreateClone {
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;
 extern "C" void MemoryManager_UpdateInitState(char* buffer, unsigned int* fence);
 extern "C" void* MemoryManager_Allocate(char* manager, unsigned __int64 size, unsigned int alignment, bool aligned);
-extern "C" void* BSDynamicTriShape_ctor_void(void* address);
+extern "C" void* BSDynamicTriShape_ctor(void* address);
 extern "C" void BSDynamicTriShape_CopyMembers(void* self, void* clone, void* proc);
 
 struct NiObject;
@@ -35,8 +37,8 @@ NiObject* BSDynamicTriShape::CreateClone(NiCloningProcess& kCloning)
 struct StateGuard
 {
     int saved;
-    StateGuard() : saved(etMemContextS_2) { etMemContextS_2 = 0x3b; }
-    ~StateGuard() { etMemContextS_2 = saved; }
+    StateGuard() : saved(etMemContextS) { etMemContextS = 0x3b; }
+    ~StateGuard() { etMemContextS = saved; }
 };
     StateGuard guard;
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -44,7 +46,7 @@ struct StateGuard
     void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x1b0, 0x10, true);
     NiObject* clone;
     if (memory)
-        clone = (NiObject*)BSDynamicTriShape_ctor_void(memory);
+        clone = (NiObject*)BSDynamicTriShape_ctor(memory);
     else
         clone = 0;
     BSDynamicTriShape_CopyMembers(this, clone, &kCloning);
@@ -274,7 +276,7 @@ bool BSDynamicTriShape_IsEqual(const BSDynamicTriShape*)
 }   // namespace ns_BSDynamicTriShape_IsEqual
 
 // @f4 0x141bc3230
-namespace ns_BSDynamicTriShape_ctor_u_int64_u_int_u_int_u_int {
+namespace ns_BSDynamicTriShape_ctor_uint64 {
 // src: PC_PDB_2019 0x141bc3230
 // BSDynamicTriShape::BSDynamicTriShape(unsigned __int64 auiVertexDesc, unsigned int auiVertexCount,
 //     unsigned int auiTriangleCount, unsigned int auiDynamicBufferSize) (Gamebryo/CoreLibs/NiMain/BSDynamicTriShape.cpp):
@@ -397,10 +399,10 @@ BSDynamicTriShape::BSDynamicTriShape(unsigned __int64 auiVertexDesc, unsigned in
     pDynamicData = NiMalloc(uiDynamicDataSize);
     BSGraphics_gRenderer.BuildDynamicTriShapeData(DynamicData, uiDynamicDataSize);
 }
-}   // namespace ns_BSDynamicTriShape_ctor_u_int64_u_int_u_int_u_int
+}   // namespace ns_BSDynamicTriShape_ctor_uint64
 
 // @f4 0x141bc3320
-namespace ns_BSDynamicTriShape_ctor_void {
+namespace ns_BSDynamicTriShape_ctor {
 class BSTriShape
 {
 public:
@@ -447,7 +449,7 @@ BSDynamicTriShape::BSDynamicTriShape() throw()
 {
     ucType = 4;
 }
-}   // namespace ns_BSDynamicTriShape_ctor_void
+}   // namespace ns_BSDynamicTriShape_ctor
 
 // @f4 0x141bc33a0
 namespace ns_BSDynamicTriShape_dtor {
@@ -494,7 +496,7 @@ extern const void* const BSDynamicTriShape_vftable[];
 extern RenderDevice* IRendererResourceManager_pInstance;
 extern RenderContext BSGraphics_gRenderer;
 
-void NiFree_void(void*);
+void NiFree_NiMemoryDefines(void*);
 void BSGeometry_SetRendererData(DynamicTriShape*, RenderGeometry*);
 void BSGraphics_Renderer_CleanupDynamicTriShapeData(RenderContext*, uint64_t*);
 void BSTriShape_dtor(DynamicTriShape*);
@@ -503,7 +505,7 @@ void BSDynamicTriShape_dtor(DynamicTriShape* shape)
 {
     shape->dispatch = BSDynamicTriShape_vftable;
     if (shape->dynamicVertices)
-        NiFree_void(shape->dynamicVertices);
+        NiFree_NiMemoryDefines(shape->dynamicVertices);
     if (shape->renderGeometry) {
         IRendererResourceManager_pInstance->ReleaseGeometry(shape->renderGeometry);
         BSGeometry_SetRendererData(shape, 0);
@@ -589,8 +591,8 @@ void BSDynamicTriShape_UnlockDynamicData(RefCounted* object)
 
 // @f4 0x141bc34c0
 namespace ns_BSDynamicTriShape_SetDynamicDataSize {
-extern "C" void NiFree_void(void* ptr);
-extern "C" void* NiMalloc_u_int64(uint32_t size);
+extern "C" void NiFree_NiMemoryDefines(void* ptr);
+extern "C" void* NiMalloc_uint64(uint32_t size);
 extern "C" void BSGraphics_Renderer_CleanupDynamicTriShapeData(void* a, void* b);
 extern "C" void BSGraphics_Renderer_BuildDynamicTriShapeData(void* a, void* b, uint32_t c);
 extern "C" char BSGraphics_gRenderer;
@@ -609,8 +611,8 @@ extern "C" void BSDynamicTriShape_SetDynamicDataSize(Cls* self, uint32_t size)
     if (size == self->unk170) {
         return;
     }
-    NiFree_void(self->unk180);
-    void* mem = NiMalloc_u_int64(size);
+    NiFree_NiMemoryDefines(self->unk180);
+    void* mem = NiMalloc_uint64(size);
     self->unk180 = mem;
     self->unk170 = size;
     BSGraphics_Renderer_CleanupDynamicTriShapeData(&BSGraphics_gRenderer, &self->unk190);
@@ -870,7 +872,7 @@ void BSDynamicTriShape_UpdateDynamicLandTextureWeights(VertexChannels *mesh, con
 }   // namespace ns_BSDynamicTriShape_UpdateDynamicLandTextureWeights
 
 // @f4 0x141bc3f70
-namespace ns_NiPointer_BSGeometrySegmentData_operator_assign_BSGeometrySegmentData {
+namespace ns_NiPointer_BSGeometrySegmentData_operator_assign_BSDynamicTriShape {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -886,7 +888,7 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSGeometrySegmentData_operator_assign_BSGeometrySegmentData(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_BSGeometrySegmentData_operator_assign_BSDynamicTriShape(RefCell42a* self, RefCounted42a* next)
 {
     RefCounted42a* prev = self->held;
 
@@ -904,7 +906,7 @@ RefCell42a* NiPointer_BSGeometrySegmentData_operator_assign_BSGeometrySegmentDat
 
     return self;
 }
-}   // namespace ns_NiPointer_BSGeometrySegmentData_operator_assign_BSGeometrySegmentData
+}   // namespace ns_NiPointer_BSGeometrySegmentData_operator_assign_BSDynamicTriShape
 
 // @f4 0x141bc3fb0
 namespace ns_BSDynamicTriShape_scalar_deleting_dtor {
@@ -1040,3 +1042,18 @@ uint16_t* XMConvertFloatToHalfStream(uint16_t* pOutputStream, size_t OutputStrid
 } // namespace PackedVector
 } // namespace DirectX
 }   // namespace ns_DirectX_PackedVector_XMConvertFloatToHalfStream
+
+// @f4 0x142aef580
+namespace ns_init_BSDynamicTriShape_ms_RTTI {
+struct TypeRegistration;
+struct TypeInfo;
+extern TypeRegistration BSDynamicTriShape_ms_RTTI;
+extern TypeInfo BSTriShape_ms_RTTI;
+void NiRTTI_ctor(TypeRegistration* registration, const char* name, TypeInfo* info);
+
+// Registers the BSDynamicTriShape type by name.  src: STRING "BSDynamicTriShape"
+void init_BSDynamicTriShape_ms_RTTI()
+{
+    NiRTTI_ctor(&BSDynamicTriShape_ms_RTTI, "BSDynamicTriShape", &BSTriShape_ms_RTTI);
+}
+}   // namespace ns_init_BSDynamicTriShape_ms_RTTI

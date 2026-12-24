@@ -8,7 +8,7 @@
 #include <intrin.h>
 
 // @f4 0x140ca15d0
-namespace ns_BSTArray_ForEach_BSContainer_ArrayElementDeleter_DialogueResponse {
+namespace ns_BSTArray_ForEach_DialogueResponse {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
 public:
@@ -103,4 +103,4 @@ BSContainer::ForEachResult BSTArray<DialogueResponse*, BSTArrayHeapAllocator>::F
     }
     return BSContainer::kContinue;
 }
-}   // namespace ns_BSTArray_ForEach_BSContainer_ArrayElementDeleter_DialogueResponse
+}   // namespace ns_BSTArray_ForEach_DialogueResponse

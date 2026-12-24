@@ -82,14 +82,14 @@ struct NiBoolTimelineInterpolator {
 extern int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern char NiBoolTimelineInterpolator_vftable[];
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 void NiBoolInterpolator_ctor_NiBoolData(void*, void*) throw();
 void MemoryManager_UpdateInitState(void*, void*) throw();
 
 struct ContextGuard {
     int saved;
-    ContextGuard(int value) { saved = etMemContextS_2; etMemContextS_2 = value; }
-    ~ContextGuard() { etMemContextS_2 = saved; }
+    ContextGuard(int value) { saved = etMemContextS; etMemContextS = value; }
+    ~ContextGuard() { etMemContextS = saved; }
 };
 
 NiBoolTimelineInterpolator* NiBoolTimelineInterpolator_CreateObject()
@@ -258,59 +258,59 @@ const NiRTTI* NiBoolTimelineInterpolator::GetRTTI() const
 }   // namespace ns_NiBoolTimelineInterpolator_GetRTTI
 
 // @f4 0x141c34ce0
-namespace ns_NiBoolTimelineInterpolator_Update_float_NiObjectNET_float {
-void NiInterpolator_Update_float_NiObjectNET_float();
+namespace ns_NiBoolTimelineInterpolator_Update {
+void NiInterpolator_Update();
 
-void NiBoolTimelineInterpolator_Update_float_NiObjectNET_float(void)
+void NiBoolTimelineInterpolator_Update(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_float();
+    NiInterpolator_Update();
     return;
 }
-}   // namespace ns_NiBoolTimelineInterpolator_Update_float_NiObjectNET_float
+}   // namespace ns_NiBoolTimelineInterpolator_Update
 
 // @f4 0x141c34cf0
-namespace ns_NiBoolTimelineInterpolator_Update_float_NiObjectNET_NiColorA {
-void NiInterpolator_Update_float_NiObjectNET_NiColorA();
+namespace ns_NiBoolTimelineInterpolator_Update_NiColorA {
+void NiInterpolator_Update_NiColorA();
 
-void NiBoolTimelineInterpolator_Update_float_NiObjectNET_NiColorA(void)
+void NiBoolTimelineInterpolator_Update_NiColorA(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_NiColorA();
+    NiInterpolator_Update_NiColorA();
     return;
 }
-}   // namespace ns_NiBoolTimelineInterpolator_Update_float_NiObjectNET_NiColorA
+}   // namespace ns_NiBoolTimelineInterpolator_Update_NiColorA
 
 // @f4 0x141c34d00
-namespace ns_NiBoolTimelineInterpolator_Update_float_NiObjectNET_NiPoint3 {
-void NiInterpolator_Update_float_NiObjectNET_NiPoint3();
+namespace ns_NiBoolTimelineInterpolator_Update_NiPoint3 {
+void NiInterpolator_Update_NiPoint3();
 
-void NiBoolTimelineInterpolator_Update_float_NiObjectNET_NiPoint3(void)
+void NiBoolTimelineInterpolator_Update_NiPoint3(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_NiPoint3();
+    NiInterpolator_Update_NiPoint3();
     return;
 }
-}   // namespace ns_NiBoolTimelineInterpolator_Update_float_NiObjectNET_NiPoint3
+}   // namespace ns_NiBoolTimelineInterpolator_Update_NiPoint3
 
 // @f4 0x141c34d10
-namespace ns_NiBoolTimelineInterpolator_Update_float_NiObjectNET_NiQuatTransform {
-void NiInterpolator_Update_float_NiObjectNET_NiQuatTransform();
+namespace ns_NiBoolTimelineInterpolator_Update_NiQuatTransform {
+void NiInterpolator_Update_NiQuatTransform();
 
-void NiBoolTimelineInterpolator_Update_float_NiObjectNET_NiQuatTransform(void)
+void NiBoolTimelineInterpolator_Update_NiQuatTransform(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_NiQuatTransform();
+    NiInterpolator_Update_NiQuatTransform();
     return;
 }
-}   // namespace ns_NiBoolTimelineInterpolator_Update_float_NiObjectNET_NiQuatTransform
+}   // namespace ns_NiBoolTimelineInterpolator_Update_NiQuatTransform
 
 // @f4 0x141c34d20
-namespace ns_NiBoolTimelineInterpolator_Update_float_NiObjectNET_NiQuaternion {
-void NiInterpolator_Update_float_NiObjectNET_NiQuaternion();
+namespace ns_NiBoolTimelineInterpolator_Update_NiQuaternion {
+void NiInterpolator_Update_NiQuaternion();
 
-void NiBoolTimelineInterpolator_Update_float_NiObjectNET_NiQuaternion(void)
+void NiBoolTimelineInterpolator_Update_NiQuaternion(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_NiQuaternion();
+    NiInterpolator_Update_NiQuaternion();
     return;
 }
-}   // namespace ns_NiBoolTimelineInterpolator_Update_float_NiObjectNET_NiQuaternion
+}   // namespace ns_NiBoolTimelineInterpolator_Update_NiQuaternion
 
 // @f4 0x142af15b0
 namespace ns_init_NiBoolTimelineInterpolator_ms_RTTI {

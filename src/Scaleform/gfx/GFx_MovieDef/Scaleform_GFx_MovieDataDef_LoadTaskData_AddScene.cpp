@@ -61,15 +61,15 @@ struct ArrayDataDH_FLI
     UPInt Size;
     UPInt Capacity;
     MemoryHeap* pHeap;
-    void Scaleform_ArrayDataDH_Append_Scaleform_GFx_MovieDataDef_FrameLabelInfo_u_int64(const FrameLabelInfo* src, UPInt count);
-    void Scaleform_ArrayDataBase_dtor_GFx_MovieDef();
+    void Scaleform_ArrayDataDH_Append_MovieDataDef(const FrameLabelInfo* src, UPInt count);
+    void Scaleform_ArrayDataBase_dtor_FrameLabelInfo();
 };
 
 struct ArrayDH_FLI : ArrayDataDH_FLI
 {
     inline ArrayDH_FLI(MemoryHeap* heap) { Data = 0; Size = 0; Capacity = 0; pHeap = heap; }
-    inline ArrayDH_FLI(const ArrayDH_FLI& a) { Data = 0; Size = 0; Capacity = 0; pHeap = a.pHeap; Scaleform_ArrayDataDH_Append_Scaleform_GFx_MovieDataDef_FrameLabelInfo_u_int64(a.Data, a.Size); }
-    inline ~ArrayDH_FLI() { Scaleform_ArrayDataBase_dtor_GFx_MovieDef(); }
+    inline ArrayDH_FLI(const ArrayDH_FLI& a) { Data = 0; Size = 0; Capacity = 0; pHeap = a.pHeap; Scaleform_ArrayDataDH_Append_MovieDataDef(a.Data, a.Size); }
+    inline ~ArrayDH_FLI() { Scaleform_ArrayDataBase_dtor_FrameLabelInfo(); }
 };
 
 class MovieDataDef
@@ -93,10 +93,10 @@ public:
         UPInt Size;
         UPInt Capacity;
         SceneArray() : Data(0), Size(0), Capacity(0) {}
-        void Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_MovieDef(const void* heapAddr, UPInt newSize);
+        void Scaleform_ArrayDataBase_ResizeNoConstruct_SceneInfo(const void* heapAddr, UPInt newSize);
         inline void PushBack(const SceneInfo& val)
         {
-            Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_MovieDef(this, Size + 1);
+            Scaleform_ArrayDataBase_ResizeNoConstruct_SceneInfo(this, Size + 1);
             new(&Data[Size - 1]) SceneInfo(val);
         }
     };
@@ -104,8 +104,8 @@ public:
     struct SceneArrayPtr
     {
         SceneArray* pObject;
-        void Scaleform_AutoPtr_operator_assign_GFx_MovieDef(SceneArray* p);
-        inline void operator=(SceneArray* p) { Scaleform_AutoPtr_operator_assign_GFx_MovieDef(p); }
+        void Scaleform_AutoPtr_operator_assign_MovieDataDef(SceneArray* p);
+        inline void operator=(SceneArray* p) { Scaleform_AutoPtr_operator_assign_MovieDataDef(p); }
     };
 
     class LoadTaskData

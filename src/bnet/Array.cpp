@@ -1,9 +1,11 @@
 // Functions of bnet/Array in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include <windows.h>
+#include <intrin.h>
+#include <atomic>
+#include <vector>
 #include <new>
 #include <utility>
-#include <vector>
-#include <intrin.h>
 #include <stdlib.h>
 #include <string.h>
 #include <stddef.h>
@@ -14,8 +16,164 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 
+// @f4 0x1425f0590
+namespace ns_bnet_impl_Array_ctor_NetworkLoop {
+class Base_bnet_ConnectionInfo_ctor
+{
+public:
+    Base_bnet_ConnectionInfo_ctor(const Base_bnet_ConnectionInfo_ctor& other);
+    ~Base_bnet_ConnectionInfo_ctor();
+    char pad[0xd028];
+};
+
+struct Header : Base_bnet_ConnectionInfo_ctor
+{
+    uint32_t a;         // 0xd028
+    uint32_t b;         // 0xd02c
+    uint64_t c;         // 0xd030
+    uint64_t d;         // 0xd038
+    uint64_t e;         // 0xd040
+};
+
+class Object : public Header
+{
+public:
+    Object(void* owner, const Object& other);
+
+    void* owner;        // 0xd048
+    void* handle;       // 0xd050
+};
+
+void* bnet_Network_NetworkLoopArrayAllocator_NewArray(Object* self, void* owner);
+
+Object::Object(void* o, const Object& other)
+    : Header(other), owner(o)
+{
+    handle = bnet_Network_NetworkLoopArrayAllocator_NewArray(this, o);
+}
+}   // namespace ns_bnet_impl_Array_ctor_NetworkLoop
+
+// @f4 0x1425f0630
+namespace ns_bnet_impl_Array_ctor_Thread {
+extern void* bnet_Network_ThreadContainer_ThreadAllocator_NewArray(void*,void*);
+extern "C" void bnet_Network_ThreadContainer_ThreadOptions_ctor(void*,const void*);
+struct MemberStore {  unsigned __int64 field00; unsigned __int64 field08; unsigned __int64 field10; unsigned __int64 field18; unsigned __int64 field20; unsigned __int64 field28; unsigned __int64 field30; unsigned __int64 field38; unsigned __int64 field40; unsigned __int64 field48; unsigned __int64 field50; unsigned __int64 field58; unsigned __int64 field60; unsigned __int64 field68; ~MemberStore(); };
+struct EntryBase { unsigned __int64 field00,field08; MemberStore member; unsigned __int64 field80;
+    EntryBase(const EntryBase& other) : field00(other.field00), field08(other.field08)
+    {
+        bnet_Network_ThreadContainer_ThreadOptions_ctor(&member, &other.member);
+        field80 = other.field80;
+    }
+    ~EntryBase();
+};
+class bnet_impl_Array_ctor_Thread : public EntryBase { public: void* owner; void* field90;
+    bnet_impl_Array_ctor_Thread(void* owner, const bnet_impl_Array_ctor_Thread& other);
+};
+bnet_impl_Array_ctor_Thread::bnet_impl_Array_ctor_Thread(void* sourceOwner, const bnet_impl_Array_ctor_Thread& other) : EntryBase(other), owner(sourceOwner)
+{
+    field90 = bnet_Network_ThreadContainer_ThreadAllocator_NewArray(this, sourceOwner);
+}
+}   // namespace ns_bnet_impl_Array_ctor_Thread
+
+// @f4 0x1425f1bc0
+namespace ns_bnet_impl_Array_dtor_NetworkLoop {
+struct NetworkLoop {
+    virtual ~NetworkLoop();
+    char m_pad[0xa60];
+};
+
+void bnet_ConnectionInfo_Server_dtor();
+void eh_vector_destructor_iterator(void*, int, int, void (*)());
+
+extern void (*bnet_impl_detail_ToValue_ctor_helper_address)(void*);
+
+struct NetworkLoopArray {
+    char m_storage[0xd048];
+    unsigned __int64 m_count;
+    NetworkLoop* m_ptr;
+    ~NetworkLoopArray()
+    {
+        eh_vector_destructor_iterator(this, 0xa68, 0x14, bnet_ConnectionInfo_Server_dtor);
+    }
+};
+
+void bnet_impl_Array_dtor_NetworkLoop(NetworkLoopArray self)
+{
+    NetworkLoop* base = self.m_ptr;
+    if (base != 0) {
+        unsigned __int64 n = self.m_count;
+        if (n != 0) {
+            NetworkLoop* p = base;
+            do {
+                if (p != 0)
+                    p->~NetworkLoop();
+                p = (NetworkLoop*)((char*)p + 0xd590);
+            } while (--n != 0);
+        }
+        bnet_impl_detail_ToValue_ctor_helper_address(base);
+    }
+    self.m_ptr = 0;
+    self.m_count = 0;
+}
+}   // namespace ns_bnet_impl_Array_dtor_NetworkLoop
+
+// @f4 0x1425f1c60
+namespace ns_bnet_impl_Array_dtor_Thread {
+extern void (*bnet_impl_detail_ToValue_ctor_helper_address)(void*);
+
+struct Elem_bnet_Thread_dtor
+{
+    char bytes[0x20];
+    ~Elem_bnet_Thread_dtor();
+};
+
+struct Base_bnet_Network_ThreadContainer_ThreadOptions_dtor
+{
+    char bytes[0x78];
+    ~Base_bnet_Network_ThreadContainer_ThreadOptions_dtor();
+};
+
+struct EntryBase
+{
+    char pad00[0x10];
+    Base_bnet_Network_ThreadContainer_ThreadOptions_dtor base;        // 0x10
+    ~EntryBase() {}
+};
+
+struct Holder : EntryBase
+{
+    uint64_t count;                 // 0x88
+    Elem_bnet_Thread_dtor* items;      // 0x90
+
+    ~Holder();
+};
+
+Holder::~Holder()
+{
+    Elem_bnet_Thread_dtor* p = items;
+    if (p)
+    {
+        uint64_t n = count;
+        if (n)
+        {
+            Elem_bnet_Thread_dtor* it = p;
+            do
+            {
+                if (it)
+                    it->~Elem_bnet_Thread_dtor();
+                ++it;
+                --n;
+            } while (n);
+        }
+        bnet_impl_detail_ToValue_ctor_helper_address(p);
+    }
+    items = 0;
+    count = 0;
+}
+}   // namespace ns_bnet_impl_Array_dtor_Thread
+
 // @f4 0x1425f7310
-namespace ns_bnet_impl_Array_clear {
+namespace ns_bnet_impl_Array_clear_NetworkLoop {
 // src: PDB 1.10.155  bnet::NetworkLoop
 struct NetworkLoop;
 
@@ -49,7 +207,7 @@ extern void* bnet_Network_NetworkLoopArrayAllocator_NewArray(NetworkLoopArray* s
 // Destroys the current elements, releases their storage and resizes the array
 // to the requested count (zero means empty).
 // src: PDB 1.10.155  Array<NetworkLoop,...>::clear(unsigned __int64)
-void bnet_impl_Array_clear(NetworkLoopArray* self, unsigned __int64 size)
+void bnet_impl_Array_clear_NetworkLoop(NetworkLoopArray* self, unsigned __int64 size)
 {
     NetworkLoop* data = self->data;
     if (data)
@@ -77,10 +235,10 @@ void bnet_impl_Array_clear(NetworkLoopArray* self, unsigned __int64 size)
     }
     self->count = size;
 }
-}   // namespace ns_bnet_impl_Array_clear
+}   // namespace ns_bnet_impl_Array_clear_NetworkLoop
 
 // @f4 0x1425f73d0
-namespace ns_bnet_impl_Array_clear_2 {
+namespace ns_bnet_impl_Array_clear_Thread {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
 struct Elem_bnet_Thread_dtor
@@ -125,11 +283,11 @@ void Holder::SetCount(uint64_t n)
     count = n;
     items = a;
 }
-}   // namespace ns_bnet_impl_Array_clear_2
+}   // namespace ns_bnet_impl_Array_clear_Thread
 
 // @f4 0x142681d20
-namespace ns_bnet_impl_Array_dtor_3 {
-extern "C" void bnet_impl_Array_dtor_2_28(void* self);
+namespace ns_bnet_impl_Array_dtor_ElementNode {
+extern "C" void bnet_impl_Array_dtor_ElementNode_28(void* self);
 
 struct Cls {
     void* unk00;
@@ -137,7 +295,7 @@ struct Cls {
     uint8_t* data;
 };
 
-extern "C" void bnet_impl_Array_dtor_2(Cls* self)
+extern "C" void bnet_impl_Array_dtor_ElementNode(Cls* self)
 {
     uint8_t* rbp = self->data;
     if (rbp != nullptr) {
@@ -146,7 +304,7 @@ extern "C" void bnet_impl_Array_dtor_2(Cls* self)
             uint8_t* rbx = rbp;
             do {
                 if (rbx != nullptr) {
-                    bnet_impl_Array_dtor_2_28(rbx + 0x28);
+                    bnet_impl_Array_dtor_ElementNode_28(rbx + 0x28);
                 }
                 rbx += 0x48;
             } while (--rdi);
@@ -160,10 +318,10 @@ extern "C" void bnet_impl_Array_dtor_2(Cls* self)
     self->data = nullptr;
     self->count = 0;
 }
-}   // namespace ns_bnet_impl_Array_dtor_3
+}   // namespace ns_bnet_impl_Array_dtor_ElementNode
 
 // @f4 0x142683910
-namespace ns_bnet_impl_Array_clear_3 {
+namespace ns_bnet_impl_Array_clear_ElementNode_CustomArrayAllocator {
 struct ArrayAllocator {
     virtual void* Alloc(uint64_t size);
     virtual void Free(void* p);
@@ -175,7 +333,7 @@ struct ArrayHolder {
     ArrayAllocator* allocator;
     uint64_t count;
     ArrayNode* data;
-    void bnet_impl_Array_clear_2(uint64_t newCount);
+    void bnet_impl_Array_clear_ElementNode_CustomArrayAllocator(uint64_t newCount);
 };
 
 struct ArrayNode {
@@ -186,7 +344,7 @@ struct ArrayNode {
 
 ArrayNode* bnet_CustomArrayAllocator_bnet_ElementNode_NewArray(ArrayHolder* h, uint64_t n);
 
-void ArrayHolder::bnet_impl_Array_clear_2(uint64_t newCount)
+void ArrayHolder::bnet_impl_Array_clear_ElementNode_CustomArrayAllocator(uint64_t newCount)
 {
     ArrayNode* old = data;
     if (old) {
@@ -194,7 +352,7 @@ void ArrayHolder::bnet_impl_Array_clear_2(uint64_t newCount)
         if (n) {
             ArrayNode* it = old;
             do {
-                if (it) it->children.bnet_impl_Array_clear_2(0);
+                if (it) it->children.bnet_impl_Array_clear_ElementNode_CustomArrayAllocator(0);
                 ++it;
                 --n;
             } while (n);
@@ -206,10 +364,10 @@ void ArrayHolder::bnet_impl_Array_clear_2(uint64_t newCount)
     count = newCount;
     data = d;
 }
-}   // namespace ns_bnet_impl_Array_clear_3
+}   // namespace ns_bnet_impl_Array_clear_ElementNode_CustomArrayAllocator
 
 // @f4 0x1426a0730
-namespace ns_bnet_impl_Array_clear_bnet_CustomArrayAllocator_bnet_ElementNode_u_int64 {
+namespace ns_bnet_impl_Array_clear_ElementNode_CustomArrayAllocator_2 {
 struct Element
 {
     uint64_t unk00;
@@ -242,10 +400,10 @@ struct Container
     Element* data;
 };
 
-void bnet_impl_Array_clear_2(uint64_t* value, int flags);
+void bnet_impl_Array_clear_ElementNode_CustomArrayAllocator(uint64_t* value, int flags);
 Element* bnet_CustomArrayAllocator_bnet_ElementNode_NewArray(Container* container, uint64_t count);
 
-void bnet_impl_Array_clear_bnet_CustomArrayAllocator_bnet_ElementNode_u_int64(Container* container, Source* source, uint64_t count)
+void bnet_impl_Array_clear_ElementNode_CustomArrayAllocator_2(Container* container, Source* source, uint64_t count)
 {
     Element* oldData = container->data;
     if (oldData != 0) {
@@ -254,7 +412,7 @@ void bnet_impl_Array_clear_bnet_CustomArrayAllocator_bnet_ElementNode_u_int64(Co
             Element* element = oldData;
             do {
                 if (element != 0)
-                    bnet_impl_Array_clear_2(&element->unk28, 0);
+                    bnet_impl_Array_clear_ElementNode_CustomArrayAllocator(&element->unk28, 0);
                 ++element;
                 --remaining;
             } while (remaining != 0);
@@ -271,7 +429,7 @@ void bnet_impl_Array_clear_bnet_CustomArrayAllocator_bnet_ElementNode_u_int64(Co
     }
     container->count = count;
 }
-}   // namespace ns_bnet_impl_Array_clear_bnet_CustomArrayAllocator_bnet_ElementNode_u_int64
+}   // namespace ns_bnet_impl_Array_clear_ElementNode_CustomArrayAllocator_2
 
 // @f4 0x1426d73d0
 namespace ns_bnet_impl_Array_cbegin {

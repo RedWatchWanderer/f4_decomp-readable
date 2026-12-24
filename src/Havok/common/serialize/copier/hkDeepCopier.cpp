@@ -91,13 +91,13 @@ template struct hkArray<Elem>;
 // @f4 0x1418e1960
 namespace ns_hkPointerMap_void_int_hkContainerHeapAllocator_dtor_hkDeepCopier {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
-void hkMapBase_dtor_hkMap(void*);
-void hkMapBase_clearAndDeallocate_hkMap(void*, void*);
+void hkMapBase_dtor_uint64(void*);
+void hkMapBase_clearAndDeallocate_uint64(void*, void*);
 
 void hkPointerMap_void_int_hkContainerHeapAllocator_dtor_hkDeepCopier(void* apArg1)
 {
-    hkMapBase_clearAndDeallocate_hkMap(apArg1, hkContainerHeapAllocator_s_alloc);
-    hkMapBase_dtor_hkMap(apArg1);
+    hkMapBase_clearAndDeallocate_uint64(apArg1, hkContainerHeapAllocator_s_alloc);
+    hkMapBase_dtor_uint64(apArg1);
 }
 }   // namespace ns_hkPointerMap_void_int_hkContainerHeapAllocator_dtor_hkDeepCopier
 

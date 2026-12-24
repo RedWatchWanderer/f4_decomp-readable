@@ -258,7 +258,7 @@ void Tree::Umbra_RuntimeSpatialSubdivision_Umbra_Allocator_getSerializedSize(siz
 }   // namespace ns_Umbra_RuntimeSpatialSubdivision_Umbra_Allocator_getSerializedSize
 
 // @f4 0x1428ed5a0
-namespace ns_Umbra_RuntimeSpatialSubdivision_Umbra_Allocator_getSize_int {
+namespace ns_Umbra_RuntimeSpatialSubdivision_Umbra_Allocator_getSize {
 // Recursive size count over a packed tree: the low two bits of a node's header (8-byte nodes at +0x10) select its
 // kind. Kind 0 skips the number of nodes stored in the extended entry (8-byte entries at +0x28, indexed by
 // header >> 2, count in bits 2 and up), kind 1 skips header >> 4 nodes, kind 2 counts as 1 and kind 3 as 0. Real
@@ -296,10 +296,10 @@ int32_t Tree::CountFrom(int32_t index) const
         return 0;
     }
 }
-}   // namespace ns_Umbra_RuntimeSpatialSubdivision_Umbra_Allocator_getSize_int
+}   // namespace ns_Umbra_RuntimeSpatialSubdivision_Umbra_Allocator_getSize
 
 // @f4 0x1428ed610
-namespace ns_Umbra_RuntimeSpatialSubdivision_Umbra_Allocator_getSize_int_int_int {
+namespace ns_Umbra_RuntimeSpatialSubdivision_Umbra_Allocator_getSize_2 {
 struct TreeNodeWord {
     unsigned int bits;
     unsigned int extra;
@@ -342,10 +342,10 @@ void Umbra_RuntimeSpatialSubdivision_Umbra_Allocator_getSize(TreeTable* table, i
         }
     }
 }
-}   // namespace ns_Umbra_RuntimeSpatialSubdivision_Umbra_Allocator_getSize_int_int_int
+}   // namespace ns_Umbra_RuntimeSpatialSubdivision_Umbra_Allocator_getSize_2
 
 // @f4 0x1428f3cc0
-namespace ns_Umbra_RuntimeSpatialSubdivision_Umbra_Allocator_serialize_int_u_int_float_Umbra_Array_int_Umbra_AABB {
+namespace ns_Umbra_RuntimeSpatialSubdivision_Umbra_Allocator_serialize {
 namespace Umbra {
 class ArrayAllocator {
 public:
@@ -550,7 +550,7 @@ static inline void writeAxis(unsigned *words, int index, unsigned axis) {
 
 // Serialize nodes in breadth-first order and build the lookup table after the
 // axis words.
-bool Umbra_RuntimeSpatialSubdivision_Umbra_Allocator_serialize_int_u_int_float_Umbra_Array_int_Umbra_AABB(const Tree *tree, int &nodeCount, unsigned *words,
+bool Umbra_RuntimeSpatialSubdivision_Umbra_Allocator_serialize(const Tree *tree, int &nodeCount, unsigned *words,
                    float *planes, Array<int> *cells, const AABB &bounds) {
   int index = 0;
   int nodes = 0, splits = 0;
@@ -615,10 +615,10 @@ bool Umbra_RuntimeSpatialSubdivision_Umbra_Allocator_serialize_int_u_int_float_U
   Umbra_KDTree_buildLut(words + ((nodes * 2 + 31) >> 5), words, nodes);
   return true;
 }
-}   // namespace ns_Umbra_RuntimeSpatialSubdivision_Umbra_Allocator_serialize_int_u_int_float_Umbra_Array_int_Umbra_AABB
+}   // namespace ns_Umbra_RuntimeSpatialSubdivision_Umbra_Allocator_serialize
 
 // @f4 0x1428f4420
-namespace ns_Umbra_RuntimeSpatialSubdivision_Umbra_Allocator_serialize {
+namespace ns_Umbra_RuntimeSpatialSubdivision_Umbra_Allocator_serialize_RuntimeStructBuilder {
 struct WriteBlock {
   unsigned char *start, *cursor, *end;
 };
@@ -669,13 +669,13 @@ struct Bounds;
 extern void Umbra_RuntimeSpatialSubdivision_Umbra_Allocator_getSize(TreeSource *, int, int &, int &);
 extern size_t Umbra_KDTree_getLUTSize(int);
 extern bool Umbra_RuntimeStructBuilder_reserveHeap(PortalWriter *, size_t, unsigned);
-extern bool Umbra_RuntimeSpatialSubdivision_Umbra_Allocator_serialize_int_u_int_float_Umbra_Array_int_Umbra_AABB(TreeSource *, int &, unsigned *, unsigned *,
+extern bool Umbra_RuntimeSpatialSubdivision_Umbra_Allocator_serialize(TreeSource *, int &, unsigned *, unsigned *,
                           CellList *, const Bounds &);
 static inline int treeWords(int nodes) {
   return ((nodes * 2 + 31) >> 5) +
          (static_cast<int>(Umbra_KDTree_getLUTSize(nodes)) >> 2);
 }
-bool Umbra_RuntimeSpatialSubdivision_Umbra_Allocator_serialize(TreeSource *source, PortalWriter *writer, TreeHeader *out,
+bool Umbra_RuntimeSpatialSubdivision_Umbra_Allocator_serialize_RuntimeStructBuilder(TreeSource *source, PortalWriter *writer, TreeHeader *out,
                    CellList *cells, unsigned **nodeOut, unsigned **planeOut,
                    const Bounds &bounds) {
   int nodes = 0, planes = 0;
@@ -712,10 +712,10 @@ bool Umbra_RuntimeSpatialSubdivision_Umbra_Allocator_serialize(TreeSource *sourc
   if (planeOut)
     *planeOut = planeData;
   nodes = 0;
-  if (!Umbra_RuntimeSpatialSubdivision_Umbra_Allocator_serialize_int_u_int_float_Umbra_Array_int_Umbra_AABB(source, nodes, nodeData, planeData, cells, bounds))
+  if (!Umbra_RuntimeSpatialSubdivision_Umbra_Allocator_serialize(source, nodes, nodeData, planeData, cells, bounds))
     return false;
   out->nodeCount = nodes;
   out->planeCount = nodes;
   return true;
 }
-}   // namespace ns_Umbra_RuntimeSpatialSubdivision_Umbra_Allocator_serialize
+}   // namespace ns_Umbra_RuntimeSpatialSubdivision_Umbra_Allocator_serialize_RuntimeStructBuilder

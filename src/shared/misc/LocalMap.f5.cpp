@@ -136,7 +136,7 @@ public:
     float fZRotation;
 };
 
-extern const float fLocalCameraFarPlane_LocalMap;  // fLocalCameraFarPlane
+extern const float fLocalCameraFarPlane;  // fLocalCameraFarPlane
 extern const float real_42c80000;  // 100.0f
 
 // Q14: Our inline version of XMMatrixRotationZ uses the shared vector constants.
@@ -236,7 +236,7 @@ void LocalMapCamera::DefaultState::Update(CameraStatePtr& __formal) {
         frustum.m_fTop = halfHeight;
         frustum.m_fBottom = -halfHeight;
         frustum.m_fNear = real_42c80000;
-        frustum.m_fFar = maxExt.z - cam->MinExtent.z + fLocalCameraFarPlane_LocalMap;
+        frustum.m_fFar = maxExt.z - cam->MinExtent.z + fLocalCameraFarPlane;
         frustum.m_bOrtho = true;
         cam->spCamera->SetViewFrustum(frustum);
 

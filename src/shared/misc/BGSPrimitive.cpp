@@ -72,7 +72,7 @@ void BGSPrimitive_Copy(Object* apThis)
 namespace ns_BGSPrimitive_CreateAbstract {
 // src: PC_PDB_2019 0x1401bbc00
 
-struct NiPoint3_1401bbc00 {
+struct LocalNiPoint3 {
     float x;
     float y;
     float z;
@@ -91,20 +91,20 @@ struct NiColorA {
 };
 
 extern "C" {
-void* BGSPrimitive_CreateBox(const NiPoint3_1401bbc00& extents, const NiColorA& color);
+void* BGSPrimitive_CreateBox(const LocalNiPoint3& extents, const NiColorA& color);
 void* BGSPrimitive_CreateSphere(float radius, const NiColorA& color);
 void* BGSPrimitive_CreatePlane(const NiPoint2& extents, const NiColorA& color);
 void* BGSPrimitive_CreateLine(float radius, const NiColorA& color);
-void* BGSPrimitive_CreateEllipsoid(const NiPoint3_1401bbc00& extents, const NiColorA& color);
+void* BGSPrimitive_CreateEllipsoid(const LocalNiPoint3& extents, const NiColorA& color);
 }
 
 
-extern "C" void* BGSPrimitive_CreateAbstract(int eType, const NiPoint3_1401bbc00& aRadii, const NiColorA& aColor)
+extern "C" void* BGSPrimitive_CreateAbstract(int eType, const LocalNiPoint3& aRadii, const NiColorA& aColor)
 {
     void* result = 0;
     switch (eType) {
     case 1: {
-        NiPoint3_1401bbc00 extents;
+        LocalNiPoint3 extents;
         extents.x = aRadii.x * 2.0f;
         extents.y = aRadii.y * 2.0f;
         extents.z = aRadii.z * 2.0f;
@@ -124,7 +124,7 @@ extern "C" void* BGSPrimitive_CreateAbstract(int eType, const NiPoint3_1401bbc00
     case 4:
         result = BGSPrimitive_CreateLine(aRadii.x, aColor); break;
     case 5: {
-        NiPoint3_1401bbc00 extents;
+        LocalNiPoint3 extents;
         extents.x = aRadii.x * 2.0f;
         extents.y = aRadii.y * 2.0f;
         extents.z = aRadii.z * 2.0f;
@@ -144,7 +144,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, uint32_t* apState);
 
 // Thread's memory-context id.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct SavedContext {
     uint32_t value;
@@ -205,15 +205,15 @@ public:
 // src: PC_PDB_2019 0x1401bbd40
 BGSPrimitivePlane* BGSPrimitive::CreatePlane(const NiPoint2& aSize, const NiColorA& aColor)
 {
-    SavedContext saved = { etMemContextS_2 };
-    etMemContextS_2 = 0x1d;
+    SavedContext saved = { etMemContextS };
+    etMemContextS = 0x1d;
     BGSPrimitivePlane* pPlane = new BGSPrimitivePlane();
     pPlane->Radii.x = aSize.x * 0.5f;
     pPlane->Radii.y = 1.0f;
     pPlane->Radii.z = aSize.y * 0.5f;
     pPlane->SetColor(aColor);
     pPlane->eType = PLANE;
-    etMemContextS_2 = saved.value;
+    etMemContextS = saved.value;
     return pPlane;
 }
 }   // namespace ns_BGSPrimitive_CreatePlane
@@ -310,15 +310,15 @@ struct PlaneDimensions
     float height;
 };
 
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
-extern SceneNode NiPoint3_ZERO_2;
+extern SceneNode NiPoint3_ZERO;
 extern OcclusionSettings NiMatrix3_IDENTITY;
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-OcclusionPlane* BSOcclusionPlane_ctor_NiPoint3_NiPoint2_NiMatrix3(void* storage, SceneNode* node, const PlaneDimensions* dimensions,
+OcclusionPlane* BSOcclusionPlane_ctor_NiPoint3(void* storage, SceneNode* node, const PlaneDimensions* dimensions,
                               OcclusionSettings* settings);
 
 struct AllocationContextScope
@@ -327,11 +327,11 @@ struct AllocationContextScope
 
     void Enter(int32_t context)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = context;
+        previous = etMemContextS;
+        etMemContextS = context;
     }
 
-    void Leave() { etMemContextS_2 = previous; }
+    void Leave() { etMemContextS = previous; }
 };
 
 OcclusionPlane* BGSPrimitivePlane_MakeOcclusionPlane(const OcclusionPlaneDescription* description)
@@ -347,7 +347,7 @@ OcclusionPlane* BGSPrimitivePlane_MakeOcclusionPlane(const OcclusionPlaneDescrip
     if (storage)
     {
         PlaneDimensions dimensions = { description->width, description->height };
-        plane = BSOcclusionPlane_ctor_NiPoint3_NiPoint2_NiMatrix3(storage, &NiPoint3_ZERO_2, &dimensions, &NiMatrix3_IDENTITY);
+        plane = BSOcclusionPlane_ctor_NiPoint3(storage, &NiPoint3_ZERO, &dimensions, &NiMatrix3_IDENTITY);
     }
     scope.Leave();
     return plane;
@@ -380,12 +380,12 @@ void BGSPrimitiveSphere::BGSPrimitiveBox_SetColor(const NiColorA& color)
 
 // @f4 0x1401bc9d0
 namespace ns_BGSPrimitiveBox_MakeOcclusionBox {
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 
 struct AllocContext
 {
-	AllocContext(int32_t a_context) : saved(etMemContextS_2) { etMemContextS_2 = a_context; }
-	void Restore() { etMemContextS_2 = saved; }
+	AllocContext(int32_t a_context) : saved(etMemContextS) { etMemContextS = a_context; }
+	void Restore() { etMemContextS = saved; }
 
 	int32_t saved;
 };
@@ -416,7 +416,7 @@ public:
 	float entry[3][3];
 };
 
-extern const NiPoint3 NiPoint3_ZERO_2;  // NiPoint3::ZERO
+extern const NiPoint3 NiPoint3_ZERO;  // NiPoint3::ZERO
 
 class BSOcclusionBox
 {
@@ -440,7 +440,7 @@ BSOcclusionBox* BGSPrimitiveBox::MakeOcclusionBox(const NiPoint3& akAngle) const
 	NiMatrix3 mat;
 	mat.FromEulerAnglesXYZ(akAngle.x, akAngle.y, akAngle.z);
 	void* mem = MemoryManager::GetSingleton().Allocate(0x220, 0x10, true);
-	BSOcclusionBox* box = mem ? new (mem) BSOcclusionBox(NiPoint3_ZERO_2, extents, mat) : 0;
+	BSOcclusionBox* box = mem ? new (mem) BSOcclusionBox(NiPoint3_ZERO, extents, mat) : 0;
 	context.Restore();
 	return box;
 }
@@ -541,15 +541,15 @@ struct Object2
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern char BSMultiBoundSphere_vftable[];
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 void MemoryManager_UpdateInitState(void*, void*) throw();
 void* MemoryManager_Allocate(void*, int, int, int) throw();
 void* BSMultiBoundShape_ctor(Object2*) throw();
 
 struct ContextGuard {
     int saved;
-    ContextGuard(int value) { saved = etMemContextS_2; etMemContextS_2 = value; }
-    ~ContextGuard() { etMemContextS_2 = saved; }
+    ContextGuard(int value) { saved = etMemContextS; etMemContextS = value; }
+    ~ContextGuard() { etMemContextS = saved; }
 };
 
 Object2* BGSPrimitiveSphere_MakeMultiBoundShape(BGSPrimitiveSphere* apThis)
@@ -586,7 +586,7 @@ void* NiPointer_BSPortalSharedNode_ctor(void** self) { *self = NULL; return self
 }   // namespace ns_NiPointer_BSPortalSharedNode_ctor
 
 // @f4 0x1401bcd30
-namespace ns_BSMultiBoundSphere_ctor_NiPoint3_float {
+namespace ns_BSMultiBoundSphere_ctor_NiPoint3 {
 class BSMultiBoundShape
 {
 public:
@@ -621,11 +621,11 @@ BSMultiBoundSphere::BSMultiBoundSphere(const NiPoint3& arCenter, float afRadius)
 	fRadius(afRadius)
 {
 }
-}   // namespace ns_BSMultiBoundSphere_ctor_NiPoint3_float
+}   // namespace ns_BSMultiBoundSphere_ctor_NiPoint3
 
 // @f4 0x1401bcd80
-namespace ns_BSPortal_ctor_NiPoint3_NiPoint2_NiMatrix3 {
-// src: RTTI (BSPortal). Constructor: base part (BSOcclusionPlane_ctor_NiPoint3_NiPoint2_NiMatrix3), then the portal's fields cleared, the flag at +0x54
+namespace ns_BSPortal_ctor_NiPoint3 {
+// src: RTTI (BSPortal). Constructor: base part (BSOcclusionPlane_ctor_NiPoint3), then the portal's fields cleared, the flag at +0x54
 // set and its node pointer reset.
 
 class NiRefObject
@@ -669,13 +669,13 @@ public:
 };
 
 class BSOcclusionShape;
-void BSOcclusionPlane_ctor_NiPoint3_NiPoint2_NiMatrix3(BSOcclusionShape* shape) throw();
+void BSOcclusionPlane_ctor_NiPoint3(BSOcclusionShape* shape) throw();
 
 // src: RTTI (BSOcclusionShape)
 class __declspec(novtable) BSOcclusionShape
 {
 public:
-    BSOcclusionShape() { BSOcclusionPlane_ctor_NiPoint3_NiPoint2_NiMatrix3(this); }
+    BSOcclusionShape() { BSOcclusionPlane_ctor_NiPoint3(this); }
     virtual ~BSOcclusionShape() throw();
 
     char unk08[0x50 - 0x08];
@@ -704,7 +704,7 @@ BSPortal::BSPortal()
     unk130 = 0;
     node = 0;
 }
-}   // namespace ns_BSPortal_ctor_NiPoint3_NiPoint2_NiMatrix3
+}   // namespace ns_BSPortal_ctor_NiPoint3
 
 // @f4 0x1401bcf50
 namespace ns_BSPortal_dtor {

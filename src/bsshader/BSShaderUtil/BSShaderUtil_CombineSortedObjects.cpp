@@ -551,7 +551,7 @@ public:
 class lambda_2eb45f00d0c980f09e44b0a06e615034
 {
 public:
-    void lambda_2eb45f00_operator_call(unsigned int auiSlot) const;
+    void BSShaderUtil_lambda_2eb45f00_operator_call(unsigned int auiSlot) const;
 
     BSTextureSet* pTextureSet;
     BSCombinedTriShape::TextureArrayInfo& texarrayInfos;
@@ -638,8 +638,8 @@ namespace BSResource
     };
 }
 
-extern BSResource::ModelEntryDB* BSTSingletonSDMBase_pinstanceS_4;
-extern BSResource::TextureEntryDB* BSTSingletonSDMBase_pinstanceS_23;
+extern BSResource::ModelEntryDB* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+extern BSResource::TextureEntryDB* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
 class BSShaderUtil
 {
@@ -765,13 +765,13 @@ void BSShaderUtil::CombineSortedObjects(NiNode* apParent, BSTriShape** apGeoms, 
             }
 
             lambda_2eb45f00d0c980f09e44b0a06e615034 initLoadDesc = { pMaterial->spTextureSet, texarrayInfos, uiShaderpropertyTexType, aptextures, uiNumCombined };
-            initLoadDesc.lambda_2eb45f00_operator_call(0);
-            initLoadDesc.lambda_2eb45f00_operator_call(1);
-            initLoadDesc.lambda_2eb45f00_operator_call(2);
+            initLoadDesc.BSShaderUtil_lambda_2eb45f00_operator_call(0);
+            initLoadDesc.BSShaderUtil_lambda_2eb45f00_operator_call(1);
+            initLoadDesc.BSShaderUtil_lambda_2eb45f00_operator_call(2);
             if (aptextures[3])
-                initLoadDesc.lambda_2eb45f00_operator_call(3);
+                initLoadDesc.BSShaderUtil_lambda_2eb45f00_operator_call(3);
             if (aptextures[4])
-                initLoadDesc.lambda_2eb45f00_operator_call(4);
+                initLoadDesc.BSShaderUtil_lambda_2eb45f00_operator_call(4);
         }
         ++uiNumCombined;
     }
@@ -877,7 +877,7 @@ void BSShaderUtil::CombineSortedObjects(NiNode* apParent, BSTriShape** apGeoms, 
         NiUpdateData ud;
         ProcessForwardableRequest(pCombined, &ud);
 
-        BSTSingletonSDMBase_pinstanceS_4->kBase.ProcessQueue();
-        BSTSingletonSDMBase_pinstanceS_23->kBase.ProcessQueue();
+        BSTSingletonSDMBase_pinstanceS_BSModelDB->kBase.ProcessQueue();
+        BSTSingletonSDMBase_pinstanceS_BSTextureDB->kBase.ProcessQueue();
     }
 }

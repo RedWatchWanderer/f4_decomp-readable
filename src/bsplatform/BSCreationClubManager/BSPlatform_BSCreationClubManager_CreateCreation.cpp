@@ -21,7 +21,7 @@ public:
 };
 
 // the empty string
-extern const char string_2[];
+extern const char str_empty[];
 
 namespace BSPlatform
 {
@@ -79,7 +79,7 @@ protected:
 };
 
 // vftable of the _Func_impl holding CreateCreation's lambda
-extern const void* const std_Func_impl_vftable_185[];
+extern const void* const std_Func_impl_vftable_lambda_5e1d7808[];
 
 // the allocator of the _Func_impl: the game's operator new
 struct CreateCreationLambdaAllocator
@@ -98,7 +98,7 @@ class __declspec(novtable) CreateCreationLambdaImpl : public CreateCreationFunct
 {
 public:
     CreateCreationLambdaImpl(const CreateCreationLambda& arLambda, const CreateCreationLambdaAllocator& arAllocator)
-        : CreateCreationFunctionImplBase(std_Func_impl_vftable_185), kLambda(arLambda), kAllocator(arAllocator)
+        : CreateCreationFunctionImplBase(std_Func_impl_vftable_lambda_5e1d7808), kLambda(arLambda), kAllocator(arAllocator)
     {
     }
 
@@ -172,7 +172,7 @@ namespace BSPlatform
 BSPlatform::BNetResult BSPlatform::BSCreationClubManager::CreateCreation(const BSPlatform::BSCreation& arCreation, BSStringT<char, -1, DynamicMemoryManagementPol>& arContentIdOut)
 {
     BNetResult eresult = static_cast<BNetResult>(4);
-    arContentIdOut.Set(string_2);
+    arContentIdOut.Set(str_empty);
     if (pParent && pParent->bFlag0A && pAccountManager && pAccountManager->IsLoggedIn(true))
     {
         const uint64_t uiRequestID = CreateCreationAsync(arCreation, CreateCreationLambda(eresult, arContentIdOut));

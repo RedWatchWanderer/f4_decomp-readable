@@ -6,7 +6,7 @@
 #pragma push_macro("HK_FORCE_INLINE")
 #pragma push_macro("HK_REAL_HIGH")
 #pragma push_macro("HK_REAL_MAX")
-namespace ns_hkpFixedConstraintData_ctor_void {
+namespace ns_hkpFixedConstraintData_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
 #define HK_FORCE_INLINE __forceinline
 
@@ -181,7 +181,7 @@ hkpFixedConstraintData::hkpFixedConstraintData()
     m_atoms.m_setupStabilization.m_enabled = true;
     m_atoms.m_ballSocket.m_solvingMethod = hkpConstraintAtom::METHOD_STABILIZED;
 }
-}   // namespace ns_hkpFixedConstraintData_ctor_void
+}   // namespace ns_hkpFixedConstraintData_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 #pragma pop_macro("HK_REAL_HIGH")
 #pragma pop_macro("HK_REAL_MAX")

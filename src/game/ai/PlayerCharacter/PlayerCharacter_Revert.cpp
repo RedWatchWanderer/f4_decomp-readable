@@ -79,8 +79,8 @@ namespace PerkUtilities
 }
 
 extern float real_3f800000;
-extern ViewCasterBase* BSTSingletonSDMBase_pinstanceS_58;
-extern NiPoint3 NiPoint3_ZERO_2;
+extern ViewCasterBase* BSTSingletonSDMBase_pinstanceS_ViewCaster;
+extern NiPoint3 NiPoint3_ZERO;
 extern unsigned char ImageSpaceEffectModMenu_UsePowerArmorColor;
 
 void Actor_Revert(Actor*, BGSLoadFormBuffer*);
@@ -105,7 +105,7 @@ static __forceinline void ResetPlayerCommand(PlayerCharacter& player)
 
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
 extern unsigned int PlayerCharacter_hPrisonContainer;
-extern float fplayerDeathReloadTime_PlayerCharacter;
+extern float fplayerDeathReloadTime;
 extern float DialogueRotationInterp_fDuration;
 extern float DialogueRotationInterp_fStartTime;
 extern bool DialogueRotationInterp_bFinished;
@@ -142,7 +142,7 @@ static __forceinline void ResetPlayerActions(PlayerCharacter& player)
     RevertField<unsigned char>(player, 0xdfd) |= 0x40;
     RevertField<unsigned char>(player, 0xe00) &= 0xfb;
     RevertField<unsigned char>(player, 0xdfe) &= 0xfc;
-    fplayerDeathReloadTime_PlayerCharacter = -1.0f;
+    fplayerDeathReloadTime = -1.0f;
     RevertField<void*>(player, 0xc78) = nullptr;
     RevertField<unsigned int>(player, 0xcb0) = 0;
     RevertField<float>(player, 0xcb4) = 0.0f;
@@ -271,7 +271,7 @@ struct QuestTargetEntry
 
 static_assert(sizeof(QuestTargetEntry) == 0x18, "quest target entry stride");
 
-void BSTScatterTableKernel_NoOpFunctor_TESQuest_QuestTargetArray(const void*, const void*);
+void BSTScatterTableKernel_NoOpFunctor_QuestTargetArray(const void*, const void*);
 
 static __forceinline void LockRevertSpinLock(BSSpinLock& lock)
 {
@@ -428,7 +428,7 @@ static __forceinline void ClearPlayerQuestTargetStorage(PlayerCharacter& player)
         }
         ++it;
     }
-    table.Clear(BSTScatterTableKernel_NoOpFunctor_TESQuest_QuestTargetArray);
+    table.Clear(BSTScatterTableKernel_NoOpFunctor_QuestTargetArray);
     lock.Unlock();
 }
 
@@ -451,7 +451,7 @@ namespace CustomMarkerUpdate
 }
 
 typedef BSTArray<BSTEventSink<CustomMarkerUpdate::Event>*, BSTArrayHeapAllocator> CustomMarkerEventSinks;
-void BSTArray_DestructItems_PlayerCharacter_5(CustomMarkerEventSinks*, unsigned int, unsigned int);
+void BSTArray_DestructItems_CustomMarkerUpdate(CustomMarkerEventSinks*, unsigned int, unsigned int);
 
 class RevertMarkerEventSinkArray : public CustomMarkerEventSinks
 {
@@ -460,7 +460,7 @@ public:
     {
         if (data)
         {
-            BSTArray_DestructItems_PlayerCharacter_5(this, 0, size);
+            BSTArray_DestructItems_CustomMarkerUpdate(this, 0, size);
             Deallocate();
             size = 0;
         }
@@ -513,8 +513,8 @@ namespace CustomMarkerUpdate
     }
 }
 
-extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_6;
-extern BSSpinLock MapMarkerLock_2;
+extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
+extern BSSpinLock MapMarkerLock;
 void PlayerCharacter_RemovePlayerMapMarker(PlayerCharacter*);
 void BSTEventSource_CustomMarkerUpdate_Event_Notify(BSTEventSource<CustomMarkerUpdate::Event>*, const CustomMarkerUpdate::Event&);
 
@@ -540,7 +540,7 @@ static __forceinline void ClearRevertArray(PlayerCharacter& player, unsigned int
 static __forceinline void ResetVelocityAndMarker(PlayerCharacter& player)
 {
     const AITimeStamp resetTime = {0.0f};
-    RevertField<NiPoint3>(player, 0x72c) = NiPoint3_ZERO_2;
+    RevertField<NiPoint3>(player, 0x72c) = NiPoint3_ZERO;
     RevertField<AITimeStamp>(player, 0xcd0) = resetTime;
     ClearRevertArray(player, 0x750);
     RevertField<void*>(player, 0x9f8) = nullptr;
@@ -570,9 +570,9 @@ __forceinline bool BSTValueEventSource<Event>::SetValueIfDifferent(const unsigne
 
 static __forceinline void ResetMapAndAutoAim(PlayerCharacter& player)
 {
-    LockRevertSpinLock(MapMarkerLock_2);
+    LockRevertSpinLock(MapMarkerLock);
     ClearRevertArray(player, 0x738);
-    MapMarkerLock_2.Unlock();
+    MapMarkerLock.Unlock();
 
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > invalidHandle;
     invalidHandle.iBits = BSUntypedPointerHandle_21_5_hNull;
@@ -580,10 +580,10 @@ static __forceinline void ResetMapAndAutoAim(PlayerCharacter& player)
         .SetValueIfDifferent(invalidHandle.iBits);
 }
 
-void BSTScatterTableKernel_NoOpFunctor_TESFaction_CrimeGoldStruct(const void*, const void*);
-void BSTScatterTableKernel_NoOpFunctor_u_int_SayOnceTimeStampStruct(const void*, const void*);
-void BSTScatterTableKernel_NoOpFunctor_TESFaction_StolenItemValueStruct(const void*, const void*);
-void BSTScatterTableKernel_NoOpFunctor_TESFaction_FriendshipFactionsStruct(const void*, const void*);
+void BSTScatterTableKernel_NoOpFunctor_CrimeGoldStruct(const void*, const void*);
+void BSTScatterTableKernel_NoOpFunctor_SayOnceTimeStampStruct(const void*, const void*);
+void BSTScatterTableKernel_NoOpFunctor_StolenItemValueStruct(const void*, const void*);
+void BSTScatterTableKernel_NoOpFunctor_FriendshipFactionsStruct(const void*, const void*);
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > RevertActorHandle;
 bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(const RevertActorHandle&, Actor*&);
@@ -619,8 +619,8 @@ struct ResolvedRevertActor
 
 static __forceinline void ResetPlayerFactionAndTargetState(PlayerCharacter& player)
 {
-    ClearRevertScatterTable<LargeRevertScatterEntry>(player, 0x638, BSTScatterTableKernel_NoOpFunctor_TESFaction_CrimeGoldStruct);
-    ClearRevertScatterTable<RevertScatterEntry32>(player, 0x820, BSTScatterTableKernel_NoOpFunctor_u_int_SayOnceTimeStampStruct);
+    ClearRevertScatterTable<LargeRevertScatterEntry>(player, 0x638, BSTScatterTableKernel_NoOpFunctor_CrimeGoldStruct);
+    ClearRevertScatterTable<RevertScatterEntry32>(player, 0x820, BSTScatterTableKernel_NoOpFunctor_SayOnceTimeStampStruct);
 
     RevertActorHandle& identity = RevertField<RevertActorHandle>(player, 0xcec);
     ResolvedRevertActor resolved = {nullptr};
@@ -632,12 +632,12 @@ static __forceinline void ResetPlayerFactionAndTargetState(PlayerCharacter& play
         Actor_ClearCachedFactionFightReaction_bool(reinterpret_cast<Actor*>(&player), true);
     }
 
-    ClearRevertScatterTable<RevertScatterEntry64>(player, 0x668, BSTScatterTableKernel_NoOpFunctor_TESFaction_StolenItemValueStruct);
+    ClearRevertScatterTable<RevertScatterEntry64>(player, 0x668, BSTScatterTableKernel_NoOpFunctor_StolenItemValueStruct);
     RevertField<unsigned char>(player, 0xdff) &= 0xfb;
     RevertField<void*>(player, 0xcf8) = nullptr;
     RevertField<unsigned int>(player, 0xa30) = 0;
     RevertField<void*>(player, 0xa28) = nullptr;
-    ClearRevertScatterTable<RevertScatterEntry64>(player, 0x6c8, BSTScatterTableKernel_NoOpFunctor_TESFaction_FriendshipFactionsStruct);
+    ClearRevertScatterTable<RevertScatterEntry64>(player, 0x6c8, BSTScatterTableKernel_NoOpFunctor_FriendshipFactionsStruct);
 
     const unsigned char previousFlags = RevertField<unsigned char>(player, 0xdff);
     RevertField<unsigned char>(player, 0xdfc) &= 0x7f;
@@ -768,8 +768,8 @@ static __forceinline void ResetPlayerCoverAndLights(PlayerCharacter& player, BGS
     RevertField<unsigned char>(player, 0xe01) &= 0xef;
     RevertField<unsigned int>(player, 0x9f0) = 0;
     RevertField<void*>(player, 0xd28) = nullptr;
-    RevertField<NiPoint3>(player, 0x698) = NiPoint3_ZERO_2;
-    RevertField<NiPoint3>(player, 0x6a4) = NiPoint3_ZERO_2;
+    RevertField<NiPoint3>(player, 0x698) = NiPoint3_ZERO;
+    RevertField<NiPoint3>(player, 0x6a4) = NiPoint3_ZERO;
     RevertField<float>(player, 0x6b0) = -FLT_MAX;
     RevertField<unsigned int>(player, 0x6b4) = 0;
     RevertField<unsigned int>(player, 0x6b8) = 0;
@@ -779,7 +779,7 @@ static __forceinline void ResetPlayerCoverAndLights(PlayerCharacter& player, BGS
     RadioManager::TunePlayerRadio(0.0f, false);
 
     RevertField<unsigned int>(player, 0xd58) = BSUntypedPointerHandle_21_5_hNull;
-    RevertField<NiPoint3>(player, 0xd5c) = NiPoint3_ZERO_2;
+    RevertField<NiPoint3>(player, 0xd5c) = NiPoint3_ZERO;
     TESForm* form = RevertField<TESForm*>(player, 0xd80);
     RevertField<void*>(player, 0xd70) = nullptr;
     form->Revert(loadBuffer);
@@ -814,7 +814,7 @@ static __forceinline void ResetPlayerCoverAndLights(PlayerCharacter& player, BGS
 
 static __forceinline void RestoreNavmeshPositionAndAudio(PlayerCharacter& player)
 {
-    RevertField<NiPoint3>(player, 0x710) = NiPoint3_ZERO_2;
+    RevertField<NiPoint3>(player, 0x710) = NiPoint3_ZERO;
     RevertField<unsigned char>(player, 0xe02) &= 0xf3;
     RevertField<void*>(player, 0xda0) = nullptr;
 
@@ -844,9 +844,9 @@ struct RevertPlayerCharacterEvent
 };
 
 extern RevertSmallArrayState SpellExpiredFeedback_DataA;
-extern void* BSTSingletonSDMBase_pinstanceS_175;
-extern void* BSTSingletonSDMBase_pinstanceS_8;
-extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_74;
+extern void* BSTSingletonSDMBase_pinstanceS_RevertPlayerCharacterEvent;
+extern void* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_RevertPlayerCharacterEvent;
 void BSTSmallArrayHeapAllocatorCore_Deallocate(RevertSmallArrayState*);
 void* BSTGlobalEvent_EventSource_RevertPlayerCharacterEvent_ctor(void*, void*);
 void BSTEventSource_RevertPlayerCharacterEvent_Notify(void*, const RevertPlayerCharacterEvent&);
@@ -867,11 +867,11 @@ static __forceinline void FinishPlayerRevert(PlayerCharacter& player)
     const RevertPlayerCharacterEvent event = {};
     RevertField<unsigned int>(player, 0xd88) = 0xffffffffu;
 
-    void* source = BSTSingletonSDMBase_pinstanceS_175;
+    void* source = BSTSingletonSDMBase_pinstanceS_RevertPlayerCharacterEvent;
     if (!source)
     {
-        source = BSTGlobalEvent_EventSource_RevertPlayerCharacterEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_74, static_cast<unsigned char*>(BSTSingletonSDMBase_pinstanceS_8) + 0x10);
-        BSTSingletonSDMBase_pinstanceS_175 = source;
+        source = BSTGlobalEvent_EventSource_RevertPlayerCharacterEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_RevertPlayerCharacterEvent, static_cast<unsigned char*>(BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer) + 0x10);
+        BSTSingletonSDMBase_pinstanceS_RevertPlayerCharacterEvent = source;
     }
     BSTEventSource_RevertPlayerCharacterEvent_Notify(static_cast<unsigned char*>(source) + 0x10, event);
 }
@@ -883,7 +883,7 @@ void PlayerCharacter::Revert(BGSLoadFormBuffer* loadBuffer)
     Actor_Revert(reinterpret_cast<Actor*>(&player), loadBuffer);
     if (static_cast<bool>((loadBuffer->revertingChangeFlags >> 4) & 1))
         TESObjectREFR_SetScale(reinterpret_cast<TESObjectREFR*>(&player), real_3f800000);
-    BSTSingletonSDMBase_pinstanceS_58->ResetViewCaster();
+    BSTSingletonSDMBase_pinstanceS_ViewCaster->ResetViewCaster();
     ResetPlayerCommand(player);
     ResetPlayerActions(player);
     ClearPlayerQuestListStorage(player);
@@ -893,7 +893,7 @@ void PlayerCharacter::Revert(BGSLoadFormBuffer* loadBuffer)
     const CustomMarkerUpdate::Event markerChanged;
     BSTEventSource_CustomMarkerUpdate_Event_Notify(&markerSource, markerChanged);
     ResetMapAndAutoAim(player);
-    BSTSingletonSDMBase_pinstanceS_6->Revert(loadBuffer);
+    BSTSingletonSDMBase_pinstanceS_PlayerCamera->Revert(loadBuffer);
     ResetPlayerFactionAndTargetState(player);
 
     ResetRevertEffects(player);

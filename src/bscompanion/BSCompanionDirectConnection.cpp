@@ -182,11 +182,11 @@ struct Object
     unsigned char m98; // +0x98
 };
 
-void BSSocket_Disconnect_void(void*);
+void BSSocket_Disconnect(void*);
 
 void BSCompanionDirectConnection_Disconnect(Object* apArg1)
 {
-    BSSocket_Disconnect_void(&apArg1->m98);
+    BSSocket_Disconnect(&apArg1->m98);
 }
 }   // namespace ns_BSCompanionDirectConnection_Disconnect
 

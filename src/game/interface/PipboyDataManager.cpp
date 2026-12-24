@@ -1,12 +1,221 @@
 // Functions of game/interface/PipboyDataManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "BSTArray.h"
+#include <stdint.h>
+#include <windows.h>
 #include "BSSpinLock.h"
 #include <intrin.h>
-#include "BSTArray.h"
+#include "BSFixedString.h"
+#include "MemoryManager.h"
 #include <cstdint>
 #include <new>
 #include "TESForm.h"
+
+// @f4 0x140c05ae0
+namespace ns_PipboyDataManager_lambda_3917b636_operator_call {
+// src: modding community -- global handle-manager table
+extern char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+// src: modding community -- unregister a form handle from the manager
+void BSResource_Streamer_RescheduleEntry_NiNode(char* manager, void* form, int handle);
+
+class FormHandle {
+public:
+    int handle;
+    bool PipboyDataManager_lambda_3917b636_operator_call(void** formOut);
+};
+
+bool FormHandle::PipboyDataManager_lambda_3917b636_operator_call(void** formOut) {
+    void* form = *formOut;
+    if (form) {
+        BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, form, handle);
+    }
+    return false;
+}
+}   // namespace ns_PipboyDataManager_lambda_3917b636_operator_call
+
+// @f4 0x140c05b30
+namespace ns_PipboyDataManager_lambda_4b841932_operator_call {
+struct QueuedObject
+{
+    const void* const* vtable;  // 00
+    uint32_t refCount;  // 08
+    volatile uint32_t flags;  // 0C (atomic state flags)
+
+    uint32_t GetState() const { return flags & 0x70000000; }
+};
+
+struct ObjectQueue;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(ObjectQueue* queue, QueuedObject* object);
+
+struct QueueOwner
+{
+    const void* const* vtable;  // 00
+
+    // The pending-object queue at +0x100.
+    ObjectQueue* GetQueue() { return reinterpret_cast<ObjectQueue*>(reinterpret_cast<uint8_t*>(this) + 0x100); }
+};
+
+extern QueueOwner* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+
+struct QueueVisitor
+{
+    bool PipboyDataManager_lambda_4b841932_operator_call(QueuedObject* const& object);
+};
+
+// Queues the object on the owner when it is waiting (state 1 or 2); always continues.
+bool QueueVisitor::PipboyDataManager_lambda_4b841932_operator_call(QueuedObject* const& object)
+{
+    QueuedObject* item = object;
+    QueueOwner* owner = BSTSingletonSDMBase_pinstanceS_BSModelDB;
+    uint32_t state = item->GetState();
+    if (state == 0x10000000 || state == 0x20000000)
+    {
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(owner->GetQueue(), item);
+        // The state is read again once queued; the value is not used.
+        item->GetState();
+    }
+    return true;
+}
+}   // namespace ns_PipboyDataManager_lambda_4b841932_operator_call
+
+// @f4 0x140c05b80
+namespace ns_PipboyDataManager_ctor {
+// Builds a data manager: registers it as the singleton, creates its root object and, for each of its eleven data
+// sections, a child value under a fixed key, then initialises the section with it and lists the sections.
+
+// The heap allocator singleton and its initialisation state (2 once created).
+struct MemoryManager;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int32_t MemoryManager_Instance_uiinitFence;
+
+void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
+void* MemoryManager_Allocate(MemoryManager* manager, uint64_t size, uint32_t alignment, bool aligned);
+
+// A value in the manager's tree (objects and arrays).
+struct DataValue;
+
+// An object value: a keyed set of child values.
+struct DataObject
+{
+    uint64_t unk00[0x13];  // 00
+};
+
+// An array value.
+struct DataArray
+{
+    uint64_t unk00[0x10];  // 00
+};
+
+struct DataSectionEvents
+{
+    uint64_t unk00;  // 00
+};
+
+struct DataManager
+{
+    void* unk000;                // 000
+    DataObject root;             // 008
+    uint64_t section0[0x27];     // 0A0
+    uint64_t section1[0x15];     // 1D8
+    uint64_t section2[0x1b];     // 280
+    uint64_t section3[0x33];     // 358
+    uint64_t section4[0x1d];     // 4F0
+    uint64_t section5[0x28];     // 5D8
+    uint64_t section6[0x1b];     // 718
+    uint64_t section7[0x47];     // 7F0
+    uint64_t section8[0x16];     // A28
+    uint64_t section9[0x21];     // AD8
+    uint64_t section10[0x1c];    // BE0
+    void* sections[11];          // CC0
+    DataSectionEvents events;    // D18
+};
+
+extern DataManager* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
+
+extern BSFixedString PipboyDataManager_LogObjectKeySC;
+extern BSFixedString PipboyDataManager_MapObjectKeySC;
+extern BSFixedString PipboyDataManager_RadioObjectKeySC;
+extern BSFixedString PipboyDataManager_QuestObjectKeySC;
+extern BSFixedString PipboyDataManager_StatsObjectKeySC;
+extern BSFixedString PipboyDataManager_PlayerInfoObjectKeySC;
+extern BSFixedString PipboyDataManager_PlayerInventoryObjectKeySC;
+extern BSFixedString PipboyDataManager_WorkshopObjectKeySC;
+extern BSFixedString PipboyDataManager_PerksObjectKeySC;
+extern BSFixedString PipboyDataManager_SpecialObjectKeySC;
+extern BSFixedString PipboyDataManager_StatusObjectKeySC;
+
+DataValue* PipboyObject_ctor(void* storage, DataObject* parent);
+DataValue* PipboyArray_ctor(void* storage, DataObject* parent);
+void PipboyObject_AddMember(DataObject* object, const BSFixedString* key, DataValue* value);
+void PipboyStatsData_ctor(void* section, DataSectionEvents* events, DataValue* value);
+void PipboySpecialData_ctor(void* section, DataSectionEvents* events, DataValue* value);
+void PipboyPerksData_ctor(void* section, DataSectionEvents* events, DataValue* value);
+void PipboyInventoryData_ctor(void* section, DataSectionEvents* events, DataValue* value);
+void PipboyQuestData_ctor(void* section, DataSectionEvents* events, DataValue* value);
+void PipboyWorkshopData_ctor(void* section, DataSectionEvents* events, DataValue* value);
+void PipboyLogData_ctor(void* section, DataSectionEvents* events, DataValue* value);
+void PipboyMapData_ctor(void* section, DataSectionEvents* events, DataValue* value);
+void PipboyRadioData_ctor(void* section, DataSectionEvents* events, DataValue* value);
+void PipboyPlayerInfoData_ctor(void* section, DataSectionEvents* events, DataValue* value);
+void PipboyStatusData_ctor(void* section, DataSectionEvents* events, DataValue* value);
+void PipboyThrottleManager_ctor(DataSectionEvents* events);
+
+static inline void* AllocateBlock(uint64_t size)
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+}
+
+static inline DataValue* AddObject(DataManager* manager, const BSFixedString* key)
+{
+    void* storage = AllocateBlock(sizeof(DataObject));
+    DataValue* value = storage ? PipboyObject_ctor(storage, &manager->root) : 0;
+    PipboyObject_AddMember(&manager->root, key, value);
+    return value;
+}
+
+static inline DataValue* AddArray(DataManager* manager, const BSFixedString* key)
+{
+    void* storage = AllocateBlock(sizeof(DataArray));
+    DataValue* value = storage ? PipboyArray_ctor(storage, &manager->root) : 0;
+    PipboyObject_AddMember(&manager->root, key, value);
+    return value;
+}
+
+DataManager* PipboyDataManager_ctor(DataManager* manager)
+{
+    BSTSingletonSDMBase_pinstanceS_PipboyDataManager = manager;
+    PipboyObject_ctor(&manager->root, 0);
+
+    PipboyStatsData_ctor(manager->section0, &manager->events, AddObject(manager, &PipboyDataManager_StatsObjectKeySC));
+    PipboySpecialData_ctor(manager->section1, &manager->events, AddArray(manager, &PipboyDataManager_SpecialObjectKeySC));
+    PipboyPerksData_ctor(manager->section2, &manager->events, AddArray(manager, &PipboyDataManager_PerksObjectKeySC));
+    PipboyInventoryData_ctor(manager->section3, &manager->events, AddObject(manager, &PipboyDataManager_PlayerInventoryObjectKeySC));
+    PipboyQuestData_ctor(manager->section4, &manager->events, AddArray(manager, &PipboyDataManager_QuestObjectKeySC));
+    PipboyWorkshopData_ctor(manager->section5, &manager->events, AddArray(manager, &PipboyDataManager_WorkshopObjectKeySC));
+    PipboyLogData_ctor(manager->section6, &manager->events, AddArray(manager, &PipboyDataManager_LogObjectKeySC));
+    PipboyMapData_ctor(manager->section7, &manager->events, AddObject(manager, &PipboyDataManager_MapObjectKeySC));
+    PipboyRadioData_ctor(manager->section8, &manager->events, AddArray(manager, &PipboyDataManager_RadioObjectKeySC));
+    PipboyPlayerInfoData_ctor(manager->section9, &manager->events, AddObject(manager, &PipboyDataManager_PlayerInfoObjectKeySC));
+    PipboyStatusData_ctor(manager->section10, &manager->events, AddObject(manager, &PipboyDataManager_StatusObjectKeySC));
+    PipboyThrottleManager_ctor(&manager->events);
+
+    manager->sections[0] = manager->section0;
+    manager->sections[1] = manager->section1;
+    manager->sections[2] = manager->section2;
+    manager->sections[3] = manager->section3;
+    manager->sections[4] = manager->section4;
+    manager->sections[5] = manager->section5;
+    manager->sections[6] = manager->section6;
+    manager->sections[7] = manager->section7;
+    manager->sections[8] = manager->section8;
+    manager->sections[9] = manager->section9;
+    manager->sections[10] = manager->section10;
+    return manager;
+}
+}   // namespace ns_PipboyDataManager_ctor
 
 // @f4 0x140c06150
 namespace ns_PipboyDataManager_dtor {
@@ -83,12 +292,12 @@ extern unsigned char BSTEventSink_TESQuestEvent_Event_vftable[];
 extern unsigned char BSTEventSink_PlayerCharacterQuestEvent_Event_vftable[];
 extern unsigned char BSTEventSink_RadioManager_PipboyFrequencyDetectionEvent_vftable[];
 extern unsigned char BSTEventSink_RadioManager_PipboyRadioTuningEvent_vftable[];
-extern void* BSTSingletonSDMBase_pinstanceS_40;
+extern void* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
 extern void* imp_DeleteCriticalSection;
 void PipboyDataGroup_Clear(void*);
 void BSTEventSource_PipboyValueChangedEvent_dtor(void*);
-void BSTScatterTableBase_dtor_PipboyDataManager_6(void*);
-void BSTScatterTableBase_dtor_PipboyDataManager_9(void*);
+void BSTScatterTableBase_dtor_BGSInstancedQuestObjective(void*);
+void BSTScatterTableBase_dtor_BSFixedString_PipboyObject(void*);
 void PipboyInventoryData_dtor(void*);
 void PipboyMapData_dtor(void*);
 void PipboyPerksData_dtor(void*);
@@ -120,13 +329,13 @@ void PipboyDataManager_dtor(PipboyDataManager* apThis)
     ((void (__stdcall *)(void*))imp_DeleteCriticalSection)(&apThis->ma88);
     BSTEventSource_PipboyValueChangedEvent_dtor(&apThis->ma30);
     PipboyMapData_dtor(&apThis->m7f0);
-    BSTScatterTableBase_dtor_PipboyDataManager_9(&apThis->m7c8);
+    BSTScatterTableBase_dtor_BSFixedString_PipboyObject(&apThis->m7c8);
     (&apThis->m7b0)[0] = BSTEventSink_TESTrackedStatsEvent_vftable;
     (&apThis->m718)[0] = vftable;
     ((void (__stdcall *)(void*))imp_DeleteCriticalSection)(&apThis->m778);
     BSTEventSource_PipboyValueChangedEvent_dtor(&apThis->m720);
     PipboyWorkshopData_dtor(&apThis->m5d8);
-    BSTScatterTableBase_dtor_PipboyDataManager_6(&apThis->m5b0);
+    BSTScatterTableBase_dtor_BGSInstancedQuestObjective(&apThis->m5b0);
     (&apThis->m590)[0] = BSTEventSink_TESQuestEvent_Event_vftable;
     (&apThis->m588)[0] = BSTEventSink_PlayerCharacterQuestEvent_Event_vftable;
     (&apThis->m4f0)[0] = vftable;
@@ -140,7 +349,7 @@ void PipboyDataManager_dtor(PipboyDataManager* apThis)
     BSTEventSource_PipboyValueChangedEvent_dtor(&apThis->m1e0);
     PipboyStatsData_dtor(&apThis->ma0);
     PipboyObject_dtor(&apThis->m8);
-    BSTSingletonSDMBase_pinstanceS_40 = 0;
+    BSTSingletonSDMBase_pinstanceS_PipboyDataManager = 0;
 }
 }   // namespace ns_PipboyDataManager_dtor
 
@@ -172,7 +381,7 @@ struct BigObject
     uint8_t m_subD18[8];                        // +0xd18
 };
 
-extern "C" void* BSTSingletonSDMBase_pinstanceS_26;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
 extern "C" void PipboyDataGroup_LockDataGroup(void* slot);
 extern "C" void PipboyDataGroup_DispatchChanges(void* slot);
@@ -188,7 +397,7 @@ void PipboyDataManager_Update(BigObject* self)
     for (int i = 0; i < 11; ++i)
         PipboyDataGroup_LockDataGroup(self->m_apSlots[i]);
 
-    UI_BeginMenuStateChange(BSTSingletonSDMBase_pinstanceS_26);
+    UI_BeginMenuStateChange(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer);
     PipboyStatusData_Update(self->m_subBe0);
     PipboyThrottleManager_Update(self->m_subD18);
 
@@ -197,7 +406,7 @@ void PipboyDataManager_Update(BigObject* self)
 
     ((Sub8Vtbl*)self->m_sub8.m_pVtbl)->m_pfn8(&self->m_sub8);
 
-    UI_EndMenuStateChange(BSTSingletonSDMBase_pinstanceS_26);
+    UI_EndMenuStateChange(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer);
 
     for (int i = 0; i < 11; ++i)
         PipboyDataGroup_UnlockDataGroup(self->m_apSlots[i]);
@@ -804,62 +1013,62 @@ extern "C" void PipboyDataManager_UnlockData(void* self)
 }   // namespace ns_PipboyDataManager_UnlockData
 
 // @f4 0x140c06730
-namespace ns_lambda_6c75599d_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_PipboyDataManager_lambda_6c75599d_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_6c75599d_operator_call(unsigned int* apValue, void** appObject)
+bool PipboyDataManager_lambda_6c75599d_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_6c75599d_operator_call
+}   // namespace ns_PipboyDataManager_lambda_6c75599d_operator_call
 
 // @f4 0x140c067b0
-namespace ns_lambda_b46a55ed_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_PipboyDataManager_lambda_b46a55ed_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_b46a55ed_operator_call(unsigned int* apValue, void** appObject)
+bool PipboyDataManager_lambda_b46a55ed_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_b46a55ed_operator_call
+}   // namespace ns_PipboyDataManager_lambda_b46a55ed_operator_call
 
 // @f4 0x140c06840
-namespace ns_lambda_e13de994_operator_call {
+namespace ns_PipboyDataManager_lambda_e13de994_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_e13de994_operator_call(void*, void** handle)
+bool PipboyDataManager_lambda_e13de994_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_e13de994_operator_call
+}   // namespace ns_PipboyDataManager_lambda_e13de994_operator_call
 
 // @f4 0x140c06860
-namespace ns_lambda_e13de994_helper_func_cdecl {
+namespace ns_PipboyDataManager_lambda_e13de994_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
 
-extern EventSource* BSTSingletonSDMBase_pinstanceS_2;
+extern EventSource* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool lambda_e13de994_helper_func_cdecl(EventSink* sink)
+bool PipboyDataManager_lambda_e13de994_helper_func_cdecl(EventSink* sink)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, sink);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
     return true;
 }
-}   // namespace ns_lambda_e13de994_helper_func_cdecl
+}   // namespace ns_PipboyDataManager_lambda_e13de994_helper_func_cdecl
 
 // @f4 0x140c068b0
-namespace ns_lambda_4b72feab_operator_call {
+namespace ns_PipboyDataManager_lambda_4b72feab_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -871,27 +1080,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b72feab_operator_call(void* context, Entry** item)
+bool PipboyDataManager_lambda_4b72feab_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b72feab_operator_call
+}   // namespace ns_PipboyDataManager_lambda_4b72feab_operator_call
 
 // @f4 0x140c06900
-namespace ns_lambda_4b72feab_helper_func_cdecl {
+namespace ns_PipboyDataManager_lambda_4b72feab_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -899,23 +1108,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b72feab_helper_func_cdecl(ManagedObject* const& object)
+bool PipboyDataManager_lambda_4b72feab_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b72feab_helper_func_cdecl
+}   // namespace ns_PipboyDataManager_lambda_4b72feab_helper_func_cdecl
 
 // @f4 0x140c06960
 namespace ns_PipboyObject_CreateMember_PipboyArray {
@@ -1090,7 +1299,7 @@ void PipboyDataManager_ForEachDataGroupReverse_lambda_9c385617(PipboyDataManager
 }   // namespace ns_PipboyDataManager_ForEachDataGroupReverse_lambda_9c385617
 
 // @f4 0x140c06bb0
-namespace ns_BSTScatterTableBase_KillTable_void_int_PipboyInventoryData_ItemEntry_bool {
+namespace ns_BSTScatterTableBase_KillTable_PipboyInventoryData {
 struct PoolEntry {
     char field_00[8];
     char payload[8];
@@ -1114,7 +1323,7 @@ extern PoolAllocator MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
 void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
-void BSTScatterTableBase_KillTable_void_int_PipboyInventoryData_ItemEntry_bool(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
+void BSTScatterTableBase_KillTable_PipboyInventoryData(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
@@ -1142,10 +1351,10 @@ void BSTScatterTableBase_KillTable_void_int_PipboyInventoryData_ItemEntry_bool(P
     owner->field_08 = owner->count;
     owner->field_0C = owner->count;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_void_int_PipboyInventoryData_ItemEntry_bool
+}   // namespace ns_BSTScatterTableBase_KillTable_PipboyInventoryData
 
 // @f4 0x140c06c70
-namespace ns_BSTScatterTableBase_KillTable_void_u_int_PipboyObject_bool {
+namespace ns_BSTScatterTableBase_KillTable_uint_PipboyObject {
 struct PoolEntry {
     char field_00[8];
     char payload[8];
@@ -1169,7 +1378,7 @@ extern PoolAllocator MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
 void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
-void BSTScatterTableBase_KillTable_void_u_int_PipboyObject_bool(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
+void BSTScatterTableBase_KillTable_uint_PipboyObject(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
@@ -1197,10 +1406,10 @@ void BSTScatterTableBase_KillTable_void_u_int_PipboyObject_bool(PoolOwner* owner
     owner->field_08 = owner->count;
     owner->field_0C = owner->count;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_void_u_int_PipboyObject_bool
+}   // namespace ns_BSTScatterTableBase_KillTable_uint_PipboyObject
 
 // @f4 0x140c06d30
-namespace ns_BSTScatterTableBase_KillTable_void_MagicItem_PipboyObject_bool {
+namespace ns_BSTScatterTableBase_KillTable_MagicItem_PipboyObject {
 struct PoolEntry {
     char field_00[8];
     char payload[8];
@@ -1224,7 +1433,7 @@ extern PoolAllocator MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
 void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
-void BSTScatterTableBase_KillTable_void_MagicItem_PipboyObject_bool(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
+void BSTScatterTableBase_KillTable_MagicItem_PipboyObject(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
@@ -1252,10 +1461,10 @@ void BSTScatterTableBase_KillTable_void_MagicItem_PipboyObject_bool(PoolOwner* o
     owner->field_08 = owner->count;
     owner->field_0C = owner->count;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_void_MagicItem_PipboyObject_bool
+}   // namespace ns_BSTScatterTableBase_KillTable_MagicItem_PipboyObject
 
 // @f4 0x140c06df0
-namespace ns_BSTScatterTableBase_KillTable_void_BGSComponent_PipboyObject_bool {
+namespace ns_BSTScatterTableBase_KillTable_BGSComponent {
 struct PoolEntry {
     char field_00[8];
     char payload[8];
@@ -1279,7 +1488,7 @@ extern PoolAllocator MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
 void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
-void BSTScatterTableBase_KillTable_void_BGSComponent_PipboyObject_bool(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
+void BSTScatterTableBase_KillTable_BGSComponent(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
@@ -1307,10 +1516,10 @@ void BSTScatterTableBase_KillTable_void_BGSComponent_PipboyObject_bool(PoolOwner
     owner->field_08 = owner->count;
     owner->field_0C = owner->count;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_void_BGSComponent_PipboyObject_bool
+}   // namespace ns_BSTScatterTableBase_KillTable_BGSComponent
 
 // @f4 0x140c06eb0
-namespace ns_BSTScatterTableBase_KillTable_void_MapMarkerData_PipboyObject_bool {
+namespace ns_BSTScatterTableBase_KillTable_MapMarkerData {
 struct PoolEntry {
     char field_00[8];
     char payload[8];
@@ -1334,7 +1543,7 @@ extern PoolAllocator MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
 void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
-void BSTScatterTableBase_KillTable_void_MapMarkerData_PipboyObject_bool(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
+void BSTScatterTableBase_KillTable_MapMarkerData(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
@@ -1362,10 +1571,10 @@ void BSTScatterTableBase_KillTable_void_MapMarkerData_PipboyObject_bool(PoolOwne
     owner->field_08 = owner->count;
     owner->field_0C = owner->count;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_void_MapMarkerData_PipboyObject_bool
+}   // namespace ns_BSTScatterTableBase_KillTable_MapMarkerData
 
 // @f4 0x140c06f70
-namespace ns_BSTScatterTableBase_KillTable_PipboyDataManager {
+namespace ns_BSTScatterTableBase_KillTable_BGSInstancedQuestObjective {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -1380,7 +1589,7 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void BSTScatterTableBase_KillTable_PipboyDataManager(uint8_t* self, void (*fn)(void*, void*), bool freeTable) {
+void BSTScatterTableBase_KillTable_BGSInstancedQuestObjective(uint8_t* self, void (*fn)(void*, void*), bool freeTable) {
     uint8_t* table = *reinterpret_cast<uint8_t**>(self + 0x20);
     if (table != nullptr) {
         uint32_t i = *reinterpret_cast<const uint32_t*>(self + 4);
@@ -1404,10 +1613,10 @@ void BSTScatterTableBase_KillTable_PipboyDataManager(uint8_t* self, void (*fn)(v
     *reinterpret_cast<uint32_t*>(self + 8) = cap;
     *reinterpret_cast<uint32_t*>(self + 0xc) = cap;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_PipboyDataManager
+}   // namespace ns_BSTScatterTableBase_KillTable_BGSInstancedQuestObjective
 
 // @f4 0x140c07030
-namespace ns_BSTScatterTableBase_KillTable_PipboyDataManager_2 {
+namespace ns_BSTScatterTableBase_KillTable_BSPointerHandle_PipboyObject {
 struct Entry {
     uint32_t key;
     uint32_t field_04;
@@ -1431,7 +1640,7 @@ void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
 
 // Visits every occupied entry with a callback, optionally releases the storage, and resets the counters.
-void BSTScatterTableBase_KillTable_PipboyDataManager_2(Table* table, void (*callback)(uint32_t* key, void* value), bool releaseStorage)
+void BSTScatterTableBase_KillTable_BSPointerHandle_PipboyObject(Table* table, void (*callback)(uint32_t* key, void* value), bool releaseStorage)
 {
     Entry* entry = table->entries;
     if (entry) {
@@ -1461,10 +1670,10 @@ void BSTScatterTableBase_KillTable_PipboyDataManager_2(Table* table, void (*call
     table->field_08 = table->count;
     table->field_0c = table->count;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_PipboyDataManager_2
+}   // namespace ns_BSTScatterTableBase_KillTable_BSPointerHandle_PipboyObject
 
 // @f4 0x140c070f0
-namespace ns_BSTScatterTableBase_KillTable_PipboyDataManager_3 {
+namespace ns_BSTScatterTableBase_KillTable_ActiveEffect {
 struct ActiveEffect;
 struct PipboyObject;
 
@@ -1514,7 +1723,7 @@ struct BSTScatterTable
 };
 
 // src: PC_PDB_2019 0x140c070f0
-void BSTScatterTableBase_KillTable_PipboyDataManager_3(BSTScatterTable* table, void (*aFunctor)(BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> const&, PipboyObject* const&), bool abFreeMemory)
+void BSTScatterTableBase_KillTable_ActiveEffect(BSTScatterTable* table, void (*aFunctor)(BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> const&, PipboyObject* const&), bool abFreeMemory)
 {
     BSTScatterTableEntry* entry = table->entries;
     uint64_t zero = 0;
@@ -1564,10 +1773,10 @@ void BSTScatterTableBase_KillTable_PipboyDataManager_3(BSTScatterTable* table, v
     table->unk08 = value;
     table->unk0c = value;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_PipboyDataManager_3
+}   // namespace ns_BSTScatterTableBase_KillTable_ActiveEffect
 
 // @f4 0x140c071d0
-namespace ns_BSTScatterTableBase_KillTable_void_BSFixedString_PipboyObject_bool {
+namespace ns_BSTScatterTableBase_KillTable_BSFixedString_PipboyObject {
 struct Slot {
     void* field_00;
     void* field_08;
@@ -1591,7 +1800,7 @@ void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Runs a callback over each occupied slot, optionally frees the storage, then syncs the counters.
-void BSTScatterTableBase_KillTable_void_BSFixedString_PipboyObject_bool(Container* container, void (*callback)(Slot*, void**), bool release)
+void BSTScatterTableBase_KillTable_BSFixedString_PipboyObject(Container* container, void (*callback)(Slot*, void**), bool release)
 {
     Slot* slot = container->data;
     if (slot) {
@@ -1621,10 +1830,10 @@ void BSTScatterTableBase_KillTable_void_BSFixedString_PipboyObject_bool(Containe
     container->field_08 = container->count;
     container->field_0c = container->count;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_void_BSFixedString_PipboyObject_bool
+}   // namespace ns_BSTScatterTableBase_KillTable_BSFixedString_PipboyObject
 
 // @f4 0x140c07290
-namespace ns_BSTScatterTableBase_KillTable_void_BSFixedStringCS_int_TESObjectREFR_bool {
+namespace ns_BSTScatterTableBase_KillTable_BSFixedStringCS_int {
 struct Slot {
     void* field_00;
     void* field_08;
@@ -1648,7 +1857,7 @@ void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Runs a callback over each occupied slot, optionally frees the storage, then syncs the counters.
-void BSTScatterTableBase_KillTable_void_BSFixedStringCS_int_TESObjectREFR_bool(Container* container, void (*callback)(Slot*, void**), bool release)
+void BSTScatterTableBase_KillTable_BSFixedStringCS_int(Container* container, void (*callback)(Slot*, void**), bool release)
 {
     Slot* slot = container->data;
     if (slot) {
@@ -1678,10 +1887,10 @@ void BSTScatterTableBase_KillTable_void_BSFixedStringCS_int_TESObjectREFR_bool(C
     container->field_08 = container->count;
     container->field_0c = container->count;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_void_BSFixedStringCS_int_TESObjectREFR_bool
+}   // namespace ns_BSTScatterTableBase_KillTable_BSFixedStringCS_int
 
 // @f4 0x140c07350
-namespace ns_BSTScatterTableBase_KillTable_void_BSFixedStringCS_u_int_TESObjectREFR_bool {
+namespace ns_BSTScatterTableBase_KillTable_BSFixedStringCS_TESObjectREFR {
 struct Slot {
     void* field_00;
     void* field_08;
@@ -1705,7 +1914,7 @@ void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Runs a callback over each occupied slot, optionally frees the storage, then syncs the counters.
-void BSTScatterTableBase_KillTable_void_BSFixedStringCS_u_int_TESObjectREFR_bool(Container* container, void (*callback)(Slot*, void**), bool release)
+void BSTScatterTableBase_KillTable_BSFixedStringCS_TESObjectREFR(Container* container, void (*callback)(Slot*, void**), bool release)
 {
     Slot* slot = container->data;
     if (slot) {
@@ -1735,10 +1944,10 @@ void BSTScatterTableBase_KillTable_void_BSFixedStringCS_u_int_TESObjectREFR_bool
     container->field_08 = container->count;
     container->field_0c = container->count;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_void_BSFixedStringCS_u_int_TESObjectREFR_bool
+}   // namespace ns_BSTScatterTableBase_KillTable_BSFixedStringCS_TESObjectREFR
 
 // @f4 0x140c07410
-namespace ns_BSTScatterTableBase_KillTable_void_ENUM_FORM_ID_ENUM_FORM_ID_bool {
+namespace ns_BSTScatterTableBase_KillTable_ENUM_FORM_ID_BSTSetKeyValuePolicy {
 struct Entry {
     void* field_00;
     void* payload;
@@ -1760,7 +1969,7 @@ void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Runs a callback on every occupied entry, clears it, and optionally frees the storage.
-void BSTScatterTableBase_KillTable_void_ENUM_FORM_ID_ENUM_FORM_ID_bool(EntryTable* table, void (*callback)(Entry*, Entry*), bool freeStorage)
+void BSTScatterTableBase_KillTable_ENUM_FORM_ID_BSTSetKeyValuePolicy(EntryTable* table, void (*callback)(Entry*, Entry*), bool freeStorage)
 {
     Entry* entry = table->entries;
     if (entry) {
@@ -1789,7 +1998,7 @@ void BSTScatterTableBase_KillTable_void_ENUM_FORM_ID_ENUM_FORM_ID_bool(EntryTabl
     table->field_08 = table->count;
     table->field_0c = table->count;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_void_ENUM_FORM_ID_ENUM_FORM_ID_bool
+}   // namespace ns_BSTScatterTableBase_KillTable_ENUM_FORM_ID_BSTSetKeyValuePolicy
 
 // @f4 0x140c07510
 namespace ns_BSTArray_PipboyObject_BSTArrayHeapAllocator_dtor {
@@ -1817,7 +2026,7 @@ void PipboyObjectPtrArray::BSTArray_PipboyObject_BSTArrayHeapAllocator_dtor()
 }   // namespace ns_BSTArray_PipboyObject_BSTArrayHeapAllocator_dtor
 
 // @f4 0x140c07a00
-namespace ns_BSTScatterTableBase_dtor_PipboyDataManager {
+namespace ns_BSTScatterTableBase_dtor_PipboyInventoryData {
 struct Entry {
     void* value;
     void* owner;
@@ -1834,21 +2043,21 @@ struct Collection {
     Entry* entries;
 };
 
-void BSTScatterTableKernel_NoOpFunctor_int_PipboyInventoryData_ItemEntry(Entry* entry, void** owner);
+void BSTScatterTableKernel_NoOpFunctor_PipboyInventoryData(Entry* entry, void** owner);
 extern char MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* heap, uint32_t* flags);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
 
 // Releases every entry that still holds data, frees the entry storage and resets the collection.
-void BSTScatterTableBase_dtor_PipboyDataManager(Collection* object)
+void BSTScatterTableBase_dtor_PipboyInventoryData(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
         uint32_t count = object->size;
         while (count-- != 0) {
             if (entry->data) {
-                BSTScatterTableKernel_NoOpFunctor_int_PipboyInventoryData_ItemEntry(entry, &entry->owner);
+                BSTScatterTableKernel_NoOpFunctor_PipboyInventoryData(entry, &entry->owner);
                 entry->data = 0;
             }
             ++entry;
@@ -1867,10 +2076,10 @@ void BSTScatterTableBase_dtor_PipboyDataManager(Collection* object)
     object->capacity = 0;
     object->flags = 0;
 }
-}   // namespace ns_BSTScatterTableBase_dtor_PipboyDataManager
+}   // namespace ns_BSTScatterTableBase_dtor_PipboyInventoryData
 
 // @f4 0x140c07ac0
-namespace ns_BSTScatterTableBase_dtor_PipboyDataManager_2 {
+namespace ns_BSTScatterTableBase_dtor_uint_PipboyObject {
 struct Entry {
     void* value;
     void* owner;
@@ -1887,21 +2096,21 @@ struct Collection {
     Entry* entries;
 };
 
-void BSTScatterTableKernel_NoOpFunctor_u_int_PipboyObject(Entry* entry, void** owner);
+void BSTScatterTableKernel_NoOpFunctor_uint_PipboyObject(Entry* entry, void** owner);
 extern char MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* heap, uint32_t* flags);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
 
 // Releases every entry that still holds data, frees the entry storage and resets the collection.
-void BSTScatterTableBase_dtor_PipboyDataManager_2(Collection* object)
+void BSTScatterTableBase_dtor_uint_PipboyObject(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
         uint32_t count = object->size;
         while (count-- != 0) {
             if (entry->data) {
-                BSTScatterTableKernel_NoOpFunctor_u_int_PipboyObject(entry, &entry->owner);
+                BSTScatterTableKernel_NoOpFunctor_uint_PipboyObject(entry, &entry->owner);
                 entry->data = 0;
             }
             ++entry;
@@ -1920,10 +2129,10 @@ void BSTScatterTableBase_dtor_PipboyDataManager_2(Collection* object)
     object->capacity = 0;
     object->flags = 0;
 }
-}   // namespace ns_BSTScatterTableBase_dtor_PipboyDataManager_2
+}   // namespace ns_BSTScatterTableBase_dtor_uint_PipboyObject
 
 // @f4 0x140c07b80
-namespace ns_BSTScatterTableBase_dtor_PipboyDataManager_3 {
+namespace ns_BSTScatterTableBase_dtor_MagicItem_PipboyObject {
 struct Entry {
     void* value;
     void* owner;
@@ -1947,7 +2156,7 @@ void MemoryManager_UpdateInitState(void* heap, uint32_t* flags);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
 
 // Releases every entry that still holds data, frees the entry storage and resets the collection.
-void BSTScatterTableBase_dtor_PipboyDataManager_3(Collection* object)
+void BSTScatterTableBase_dtor_MagicItem_PipboyObject(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
@@ -1973,10 +2182,10 @@ void BSTScatterTableBase_dtor_PipboyDataManager_3(Collection* object)
     object->capacity = 0;
     object->flags = 0;
 }
-}   // namespace ns_BSTScatterTableBase_dtor_PipboyDataManager_3
+}   // namespace ns_BSTScatterTableBase_dtor_MagicItem_PipboyObject
 
 // @f4 0x140c07c40
-namespace ns_BSTScatterTableBase_dtor_PipboyDataManager_4 {
+namespace ns_BSTScatterTableBase_dtor_BGSComponent {
 struct Entry {
     void* value;
     void* owner;
@@ -1993,21 +2202,21 @@ struct Collection {
     Entry* entries;
 };
 
-void BSTScatterTableKernel_NoOpFunctor_BGSComponent_PipboyObject(Entry* entry, void** owner);
+void BSTScatterTableKernel_NoOpFunctor_BGSComponent(Entry* entry, void** owner);
 extern char MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* heap, uint32_t* flags);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
 
 // Releases every entry that still holds data, frees the entry storage and resets the collection.
-void BSTScatterTableBase_dtor_PipboyDataManager_4(Collection* object)
+void BSTScatterTableBase_dtor_BGSComponent(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
         uint32_t count = object->size;
         while (count-- != 0) {
             if (entry->data) {
-                BSTScatterTableKernel_NoOpFunctor_BGSComponent_PipboyObject(entry, &entry->owner);
+                BSTScatterTableKernel_NoOpFunctor_BGSComponent(entry, &entry->owner);
                 entry->data = 0;
             }
             ++entry;
@@ -2026,10 +2235,10 @@ void BSTScatterTableBase_dtor_PipboyDataManager_4(Collection* object)
     object->capacity = 0;
     object->flags = 0;
 }
-}   // namespace ns_BSTScatterTableBase_dtor_PipboyDataManager_4
+}   // namespace ns_BSTScatterTableBase_dtor_BGSComponent
 
 // @f4 0x140c07d00
-namespace ns_BSTScatterTableBase_dtor_PipboyDataManager_5 {
+namespace ns_BSTScatterTableBase_dtor_MapMarkerData {
 struct Entry {
     void* value;
     void* owner;
@@ -2046,21 +2255,21 @@ struct Collection {
     Entry* entries;
 };
 
-void BSTScatterTableKernel_NoOpFunctor_MapMarkerData_PipboyObject(Entry* entry, void** owner);
+void BSTScatterTableKernel_NoOpFunctor_MapMarkerData(Entry* entry, void** owner);
 extern char MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* heap, uint32_t* flags);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
 
 // Releases every entry that still holds data, frees the entry storage and resets the collection.
-void BSTScatterTableBase_dtor_PipboyDataManager_5(Collection* object)
+void BSTScatterTableBase_dtor_MapMarkerData(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
         uint32_t count = object->size;
         while (count-- != 0) {
             if (entry->data) {
-                BSTScatterTableKernel_NoOpFunctor_MapMarkerData_PipboyObject(entry, &entry->owner);
+                BSTScatterTableKernel_NoOpFunctor_MapMarkerData(entry, &entry->owner);
                 entry->data = 0;
             }
             ++entry;
@@ -2079,19 +2288,19 @@ void BSTScatterTableBase_dtor_PipboyDataManager_5(Collection* object)
     object->capacity = 0;
     object->flags = 0;
 }
-}   // namespace ns_BSTScatterTableBase_dtor_PipboyDataManager_5
+}   // namespace ns_BSTScatterTableBase_dtor_MapMarkerData
 
 // @f4 0x140c07dc0
-namespace ns_BSTScatterTableBase_dtor_PipboyDataManager_6 {
+namespace ns_BSTScatterTableBase_dtor_BGSInstancedQuestObjective {
 extern "C" {
-void BSTScatterTableKernel_NoOpFunctor_PipboyDataManager(void* entry, void* val);
+void BSTScatterTableKernel_NoOpFunctor_BGSInstancedQuestObjective(void* entry, void* val);
 void MemoryManager_UpdateInitState(void* a, void* b);
 void MemoryManager_Deallocate(void* a, void* b, uint64_t c);
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint32_t MemoryManager_Instance_cbuffer;
 }
 
-void BSTScatterTableBase_dtor_PipboyDataManager_6(uint8_t* self)
+void BSTScatterTableBase_dtor_BGSInstancedQuestObjective(uint8_t* self)
 {
     uint8_t* entries = *reinterpret_cast<uint8_t**>(self + 0x20);
     if (entries) {
@@ -2099,7 +2308,7 @@ void BSTScatterTableBase_dtor_PipboyDataManager_6(uint8_t* self)
         while (count) {
             --count;
             if (*reinterpret_cast<void**>(entries + 24)) {
-                BSTScatterTableKernel_NoOpFunctor_PipboyDataManager(entries, entries + 16);
+                BSTScatterTableKernel_NoOpFunctor_BGSInstancedQuestObjective(entries, entries + 16);
                 *reinterpret_cast<void**>(entries + 24) = nullptr;
             }
             entries += 32;
@@ -2117,10 +2326,10 @@ void BSTScatterTableBase_dtor_PipboyDataManager_6(uint8_t* self)
         *reinterpret_cast<uint32_t*>(self + 0xc) = 0;
     }
 }
-}   // namespace ns_BSTScatterTableBase_dtor_PipboyDataManager_6
+}   // namespace ns_BSTScatterTableBase_dtor_BGSInstancedQuestObjective
 
 // @f4 0x140c07e80
-namespace ns_BSTScatterTableBase_dtor_PipboyDataManager_7 {
+namespace ns_BSTScatterTableBase_dtor_BSPointerHandle_PipboyObject {
 struct Entry {
     uint32_t key;
     uint32_t field_04;
@@ -2139,12 +2348,12 @@ struct EntryTable {
 
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
-void BSTScatterTableKernel_NoOpFunctor_PipboyDataManager_2(uint32_t* key, uint64_t* value);
+void BSTScatterTableKernel_NoOpFunctor_BSPointerHandle_PipboyObject(uint32_t* key, uint64_t* value);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 void MemoryManager_UpdateInitState(void* heap, void* flag);
 
 // Releases the owned pointer of every entry, frees the entry block and resets the table.
-void BSTScatterTableBase_dtor_PipboyDataManager_7(EntryTable* table)
+void BSTScatterTableBase_dtor_BSPointerHandle_PipboyObject(EntryTable* table)
 {
     Entry* entries = table->entries;
     if (entries) {
@@ -2153,7 +2362,7 @@ void BSTScatterTableBase_dtor_PipboyDataManager_7(EntryTable* table)
             --remaining;
             if (entries->owned) {
                 uint32_t key = entries->key;
-                BSTScatterTableKernel_NoOpFunctor_PipboyDataManager_2(&key, &entries->value);
+                BSTScatterTableKernel_NoOpFunctor_BSPointerHandle_PipboyObject(&key, &entries->value);
                 entries->owned = 0;
             }
             ++entries;
@@ -2172,10 +2381,10 @@ void BSTScatterTableBase_dtor_PipboyDataManager_7(EntryTable* table)
         table->field_0c = 0;
     }
 }
-}   // namespace ns_BSTScatterTableBase_dtor_PipboyDataManager_7
+}   // namespace ns_BSTScatterTableBase_dtor_BSPointerHandle_PipboyObject
 
 // @f4 0x140c07f50
-namespace ns_BSTScatterTableBase_dtor_PipboyDataManager_8 {
+namespace ns_BSTScatterTableBase_dtor_ActiveEffect {
 struct OwnedObject;
 
 struct RefCounted
@@ -2208,11 +2417,11 @@ struct HashMap
 extern uint64_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
-void BSTScatterTableKernel_NoOpFunctor_PipboyDataManager_3(MapEntry* entry, uint64_t* value);
+void BSTScatterTableKernel_NoOpFunctor_ActiveEffect(MapEntry* entry, uint64_t* value);
 void MemoryManager_UpdateInitState(uint64_t*,int*);
 void MemoryManager_Deallocate(uint64_t*,OwnedObject*,int);
 
-void BSTScatterTableBase_dtor_PipboyDataManager_8(HashMap* map)
+void BSTScatterTableBase_dtor_ActiveEffect(HashMap* map)
 {
     MapEntry* entry = map->buckets;
     if (entry != 0) {
@@ -2221,7 +2430,7 @@ void BSTScatterTableBase_dtor_PipboyDataManager_8(HashMap* map)
             do {
                 --remaining;
                 if (entry->unk10 != 0) {
-                    BSTScatterTableKernel_NoOpFunctor_PipboyDataManager_3(entry, &entry->unk08);
+                    BSTScatterTableKernel_NoOpFunctor_ActiveEffect(entry, &entry->unk08);
                     RefCounted* value = entry->value;
                     entry->unk10 = 0;
                     if (value != 0) {
@@ -2246,7 +2455,877 @@ void BSTScatterTableBase_dtor_PipboyDataManager_8(HashMap* map)
         map->unk0c = 0;
     }
 }
-}   // namespace ns_BSTScatterTableBase_dtor_PipboyDataManager_8
+}   // namespace ns_BSTScatterTableBase_dtor_ActiveEffect
+
+// @f4 0x140c08030
+namespace ns_BSTScatterTableBase_dtor_BSFixedString_PipboyObject {
+struct TableEntry
+{
+    void* key;
+    void* value;
+    TableEntry* next;
+};
+
+struct EntryTable
+{
+    uint32_t unknown000;
+    uint32_t capacity;
+    uint32_t freeCount;
+    uint32_t lastFree;
+    uint8_t unknown010[0x10];
+    TableEntry* entries;
+};
+
+struct MemoryPool;
+
+void BSTScatterTableKernel_NoOpFunctor_BSFixedString_PipboyObject(TableEntry* entry, void** value);
+void BSFixedString_dtor(TableEntry* entry);
+void MemoryManager_UpdateInitState(MemoryPool* pool, int* initState);
+void MemoryManager_Deallocate(MemoryPool* pool, void* memory, int flags);  // MemoryManager::Deallocate (src: CommonLibF4 id 1582181)
+
+extern MemoryPool MemoryManager_Instance_cbuffer;  // g_mainHeap (src: F4SE 0.6.23 GameAPI.cpp)
+extern int MemoryManager_Instance_uiinitFence;
+
+inline void FreeMemory(void* memory)
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
+}
+
+// Releases every used entry, frees the entry block and leaves the table empty.
+void BSTScatterTableBase_dtor_BSFixedString_PipboyObject(EntryTable* table)
+{
+    TableEntry* entry = table->entries;
+    if (entry != NULL)
+    {
+        uint32_t remaining = table->capacity;
+        while (remaining-- > 0)
+        {
+            if (entry->next != NULL)
+            {
+                BSTScatterTableKernel_NoOpFunctor_BSFixedString_PipboyObject(entry, &entry->value);
+                entry->next = NULL;
+                BSFixedString_dtor(entry);
+            }
+            ++entry;
+        }
+
+        FreeMemory(table->entries);
+        table->capacity = 0;
+        table->freeCount = 0;
+        table->entries = NULL;
+        table->lastFree = 0;
+    }
+    else
+    {
+        table->capacity = 0;
+        table->freeCount = 0;
+        table->lastFree = 0;
+    }
+}
+}   // namespace ns_BSTScatterTableBase_dtor_BSFixedString_PipboyObject
+
+// @f4 0x140c08100
+namespace ns_BSTScatterTableBase_dtor_BSFixedStringCS_int {
+struct TableEntry
+{
+    void* key;
+    void* value;
+    TableEntry* next;
+};
+
+struct EntryTable
+{
+    uint32_t unknown000;
+    uint32_t capacity;
+    uint32_t freeCount;
+    uint32_t lastFree;
+    uint8_t unknown010[0x10];
+    TableEntry* entries;
+};
+
+struct MemoryPool;
+
+void BSTScatterTableKernel_NoOpFunctor_BSFixedStringCS_int(TableEntry* entry, void** value);
+void BSFixedStringCS_dtor(TableEntry* entry);
+void MemoryManager_UpdateInitState(MemoryPool* pool, int* initState);
+void MemoryManager_Deallocate(MemoryPool* pool, void* memory, int flags);  // MemoryManager::Deallocate (src: CommonLibF4 id 1582181)
+
+extern MemoryPool MemoryManager_Instance_cbuffer;  // g_mainHeap (src: F4SE 0.6.23 GameAPI.cpp)
+extern int MemoryManager_Instance_uiinitFence;
+
+inline void FreeMemory(void* memory)
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
+}
+
+// Releases every used entry, frees the entry block and leaves the table empty.
+void BSTScatterTableBase_dtor_BSFixedStringCS_int(EntryTable* table)
+{
+    TableEntry* entry = table->entries;
+    if (entry != NULL)
+    {
+        uint32_t remaining = table->capacity;
+        while (remaining-- > 0)
+        {
+            if (entry->next != NULL)
+            {
+                BSTScatterTableKernel_NoOpFunctor_BSFixedStringCS_int(entry, &entry->value);
+                entry->next = NULL;
+                BSFixedStringCS_dtor(entry);
+            }
+            ++entry;
+        }
+
+        FreeMemory(table->entries);
+        table->capacity = 0;
+        table->freeCount = 0;
+        table->entries = NULL;
+        table->lastFree = 0;
+    }
+    else
+    {
+        table->capacity = 0;
+        table->freeCount = 0;
+        table->lastFree = 0;
+    }
+}
+}   // namespace ns_BSTScatterTableBase_dtor_BSFixedStringCS_int
+
+// @f4 0x140c081d0
+namespace ns_BSTScatterTableBase_dtor_BSFixedStringCS_TESObjectREFR {
+struct TableEntry
+{
+    void* key;
+    void* value;
+    TableEntry* next;
+};
+
+struct EntryTable
+{
+    uint32_t unknown000;
+    uint32_t capacity;
+    uint32_t freeCount;
+    uint32_t lastFree;
+    uint8_t unknown010[0x10];
+    TableEntry* entries;
+};
+
+struct MemoryPool;
+
+void BSTScatterTableKernel_NoOpFunctor_BSFixedStringCS_TESObjectREFR(TableEntry* entry, void** value);
+void BSFixedStringCS_dtor(TableEntry* entry);
+void MemoryManager_UpdateInitState(MemoryPool* pool, int* initState);
+void MemoryManager_Deallocate(MemoryPool* pool, void* memory, int flags);  // MemoryManager::Deallocate (src: CommonLibF4 id 1582181)
+
+extern MemoryPool MemoryManager_Instance_cbuffer;  // g_mainHeap (src: F4SE 0.6.23 GameAPI.cpp)
+extern int MemoryManager_Instance_uiinitFence;
+
+inline void FreeMemory(void* memory)
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
+}
+
+// Releases every used entry, frees the entry block and leaves the table empty.
+void BSTScatterTableBase_dtor_BSFixedStringCS_TESObjectREFR(EntryTable* table)
+{
+    TableEntry* entry = table->entries;
+    if (entry != NULL)
+    {
+        uint32_t remaining = table->capacity;
+        while (remaining-- > 0)
+        {
+            if (entry->next != NULL)
+            {
+                BSTScatterTableKernel_NoOpFunctor_BSFixedStringCS_TESObjectREFR(entry, &entry->value);
+                entry->next = NULL;
+                BSFixedStringCS_dtor(entry);
+            }
+            ++entry;
+        }
+
+        FreeMemory(table->entries);
+        table->capacity = 0;
+        table->freeCount = 0;
+        table->entries = NULL;
+        table->lastFree = 0;
+    }
+    else
+    {
+        table->capacity = 0;
+        table->freeCount = 0;
+        table->lastFree = 0;
+    }
+}
+}   // namespace ns_BSTScatterTableBase_dtor_BSFixedStringCS_TESObjectREFR
+
+// @f4 0x140c082a0
+namespace ns_BSTScatterTableBase_dtor_ENUM_FORM_ID_BSTSetKeyValuePolicy {
+struct Entry {
+    uint64_t field_00;
+    void* resource;
+};
+
+struct Counts {
+    uint32_t count;
+    uint32_t field_08;
+};
+
+struct Container {
+    uint32_t field_00;
+    Counts counts;
+    uint32_t field_0c;
+    uint8_t field_10[16];
+    Entry* entries;
+};
+
+void BSTScatterTableKernel_NoOpFunctor_ENUM_FORM_ID_BSTSetKeyValuePolicy(Entry* entry, Entry* source);
+void MemoryManager_UpdateInitState(void* heap, void* guard);
+void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
+extern char MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+
+// Releases every entry's resource, frees the entry block and clears the counts.
+void BSTScatterTableBase_dtor_ENUM_FORM_ID_BSTSetKeyValuePolicy(Container* container)
+{
+    Entry* entries = container->entries;
+    if (entries) {
+        Entry* entry = entries;
+        uint32_t remaining = container->counts.count;
+        if (remaining != 0) {
+            do {
+                --remaining;
+                if (entry->resource) {
+                    BSTScatterTableKernel_NoOpFunctor_ENUM_FORM_ID_BSTSetKeyValuePolicy(entry, entry);
+                    entry->resource = 0;
+                }
+                ++entry;
+            } while (remaining != 0);
+        }
+        void* block = container->entries;
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+        container->counts.count = 0;
+        container->counts.field_08 = 0;
+        container->entries = 0;
+        container->field_0c = 0;
+    } else {
+        container->counts.count = 0;
+        container->counts.field_08 = 0;
+        container->field_0c = 0;
+    }
+}
+}   // namespace ns_BSTScatterTableBase_dtor_ENUM_FORM_ID_BSTSetKeyValuePolicy
+
+// @f4 0x140c086f0
+namespace ns_PipboyInventoryData_dtor {
+void BSTScatterTableBase_dtor_ENUM_FORM_ID_BSTSetKeyValuePolicy(char*);
+void BSTArrayHeapAllocator_Deallocate(char*);
+void BSTArrayBase_dtor(char*);
+void BSTArrayHeapAllocator_dtor(char*);
+void BSTScatterTableBase_dtor_BGSComponent(char*);
+void BSTScatterTableBase_dtor_PipboyInventoryData(char*);
+void BSTEventSource_PipboyValueChangedEvent_dtor(char*);
+extern char BSTEventSink_BGSInventoryListEvent_Event_vftable[];
+extern char PipboyDataGroup_vftable[];
+extern char BSTEventSink_ActorEquipManagerEvent_Event_vftable[];
+extern char BSTEventSink_ActorValueEvents_ActorValueChangedEvent_vftable[];
+extern char BSTEventSink_PerkValueEvents_PerkEntryUpdatedEvent_vftable[];
+extern char BSTEventSink_PerkValueEvents_PerkValueChangedEvent_vftable[];
+extern char BSTEventSink_InventoryInterface_FavoriteChangedEvent_vftable[];
+extern char BSTEventSink_HolotapeStateChanged_Event_vftable[];
+extern char BSTEventSink_BGSInventoryItemEvent_Event_vftable[];
+extern char BSTEventSink_FavoriteMgr_Events_ComponentFavoriteEvent_vftable[];
+extern char BSTEventSink_PlayerDifficultySettingChanged_Event_vftable[];
+extern void* imp_DeleteCriticalSection;
+
+// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+void PipboyInventoryData_dtor(char* arg0)
+{
+    BSTScatterTableBase_dtor_ENUM_FORM_ID_BSTSetKeyValuePolicy((arg0 + 0x170));
+    char* value2 = *reinterpret_cast<char**>((arg0 + 0x150));
+    if (value2 != 0) {
+        BSTArrayHeapAllocator_Deallocate((arg0 + 0x150));
+        *reinterpret_cast<uint32_t*>((arg0 + 0x160)) = 0;
+    }
+    BSTArrayBase_dtor((arg0 + 0x160));
+    BSTArrayHeapAllocator_dtor((arg0 + 0x150));
+    BSTScatterTableBase_dtor_BGSComponent((arg0 + 0x128));
+    BSTScatterTableBase_dtor_PipboyInventoryData((arg0 + 0xF8));
+    *reinterpret_cast<char**>((arg0 + 0xE0)) = BSTEventSink_PlayerDifficultySettingChanged_Event_vftable;
+    *reinterpret_cast<char**>((arg0 + 0xD8)) = BSTEventSink_FavoriteMgr_Events_ComponentFavoriteEvent_vftable;
+    *reinterpret_cast<char**>((arg0 + 0xD0)) = BSTEventSink_BGSInventoryItemEvent_Event_vftable;
+    *reinterpret_cast<char**>((arg0 + 0xC8)) = BSTEventSink_HolotapeStateChanged_Event_vftable;
+    *reinterpret_cast<char**>((arg0 + 0xC0)) = BSTEventSink_InventoryInterface_FavoriteChangedEvent_vftable;
+    *reinterpret_cast<char**>((arg0 + 0xB8)) = BSTEventSink_PerkValueEvents_PerkValueChangedEvent_vftable;
+    *reinterpret_cast<char**>((arg0 + 0xB0)) = BSTEventSink_PerkValueEvents_PerkEntryUpdatedEvent_vftable;
+    *reinterpret_cast<char**>((arg0 + 0xA8)) = BSTEventSink_ActorValueEvents_ActorValueChangedEvent_vftable;
+    *reinterpret_cast<char**>((arg0 + 0xA0)) = BSTEventSink_ActorEquipManagerEvent_Event_vftable;
+    *reinterpret_cast<char**>((arg0 + 0x98)) = BSTEventSink_BGSInventoryListEvent_Event_vftable;
+    *reinterpret_cast<char**>(arg0) = PipboyDataGroup_vftable;
+    reinterpret_cast<void (*)(char*)>(imp_DeleteCriticalSection)((arg0 + 0x60));
+    BSTEventSource_PipboyValueChangedEvent_dtor((arg0 + 0x8));
+}
+}   // namespace ns_PipboyInventoryData_dtor
+
+// @f4 0x140c08810
+namespace ns_PipboyLogData_dtor {
+extern "C" void BSTScatterTableBase_dtor_BSFixedString_PipboyObject(void* self);
+extern "C" void BSTEventSource_PipboyValueChangedEvent_dtor(void* self);
+extern "C" void* BSTEventSink_TESTrackedStatsEvent_vftable;
+extern "C" void* PipboyDataGroup_vftable;
+extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* section);
+
+extern "C" void PipboyLogData_dtor(void* self)
+{
+    uint8_t* p = reinterpret_cast<uint8_t*>(self);
+    BSTScatterTableBase_dtor_BSFixedString_PipboyObject(p + 0xB0);
+    *reinterpret_cast<void**>(p + 0x98) = &BSTEventSink_TESTrackedStatsEvent_vftable;
+    *reinterpret_cast<void**>(p) = &PipboyDataGroup_vftable;
+    DeleteCriticalSection(p + 0x60);
+    BSTEventSource_PipboyValueChangedEvent_dtor(p + 8);
+}
+}   // namespace ns_PipboyLogData_dtor
+
+// @f4 0x140c08860
+namespace ns_PipboyMapData_dtor {
+void BSTScatterTableBase_dtor_BSPointerHandle_PipboyObject(char*);
+void BSTArrayHeapAllocator_Deallocate(char*);
+void BSTArrayBase_dtor(char*);
+void BSTArrayHeapAllocator_dtor(char*);
+void BSTScatterTableBase_dtor_BSTScatterTableTraits_uint_BSPointerHandle_TESObjectREFR(char*);
+void BSTScatterTableBase_dtor_MapMarkerData(char*);
+void BSTEventSource_PipboyValueChangedEvent_dtor(char*);
+extern char PipboyDataGroup_vftable[];
+extern char BSTEventSink_ActorValueEvents_ActorValueChangedEvent_vftable[];
+extern char BSTEventSink_TravelMarkerStateChange_Event_vftable[];
+extern char BSTEventSink_PlayerUpdateEvent_vftable[];
+extern char BSTEventSink_BGSActorCellEvent_vftable[];
+extern char BSTEventSink_TESQuestEvent_Event_vftable[];
+extern char BSTEventSink_PlayerCharacterQuestEvent_Event_vftable[];
+extern char BSTEventSink_CustomMarkerUpdate_Event_vftable[];
+extern char BSTEventSink_LocationMarkerArrayUpdate_Event_vftable[];
+extern char BSTEventSink_LocalMapCameraUpdate_Event_vftable[];
+extern char BSTEventSink_TESLocationClearedEvent_vftable[];
+extern void* imp_DeleteCriticalSection;
+
+// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+void PipboyMapData_dtor(char* arg0)
+{
+    BSTScatterTableBase_dtor_BSPointerHandle_PipboyObject((arg0 + 0x1B8));
+    BSTScatterTableBase_dtor_BSPointerHandle_PipboyObject((arg0 + 0x188));
+    char* value3 = *reinterpret_cast<char**>((arg0 + 0x168));
+    if (value3 != 0) {
+        BSTArrayHeapAllocator_Deallocate((arg0 + 0x168));
+        *reinterpret_cast<uint32_t*>((arg0 + 0x178)) = 0;
+    }
+    BSTArrayBase_dtor((arg0 + 0x178));
+    BSTArrayHeapAllocator_dtor((arg0 + 0x168));
+    char* value8 = *reinterpret_cast<char**>((arg0 + 0x150));
+    if (value8 != 0) {
+        BSTArrayHeapAllocator_Deallocate((arg0 + 0x150));
+        *reinterpret_cast<uint32_t*>((arg0 + 0x160)) = 0;
+    }
+    BSTArrayBase_dtor((arg0 + 0x160));
+    BSTArrayHeapAllocator_dtor((arg0 + 0x150));
+    BSTScatterTableBase_dtor_BSTScatterTableTraits_uint_BSPointerHandle_TESObjectREFR((arg0 + 0x128));
+    BSTScatterTableBase_dtor_MapMarkerData((arg0 + 0xF8));
+    *reinterpret_cast<char**>((arg0 + 0xE0)) = BSTEventSink_ActorValueEvents_ActorValueChangedEvent_vftable;
+    *reinterpret_cast<char**>((arg0 + 0xD8)) = BSTEventSink_TESLocationClearedEvent_vftable;
+    *reinterpret_cast<char**>((arg0 + 0xD0)) = BSTEventSink_LocalMapCameraUpdate_Event_vftable;
+    *reinterpret_cast<char**>((arg0 + 0xC8)) = BSTEventSink_LocationMarkerArrayUpdate_Event_vftable;
+    *reinterpret_cast<char**>((arg0 + 0xC0)) = BSTEventSink_CustomMarkerUpdate_Event_vftable;
+    *reinterpret_cast<char**>((arg0 + 0xB8)) = BSTEventSink_PlayerCharacterQuestEvent_Event_vftable;
+    *reinterpret_cast<char**>((arg0 + 0xB0)) = BSTEventSink_TESQuestEvent_Event_vftable;
+    *reinterpret_cast<char**>((arg0 + 0xA8)) = BSTEventSink_BGSActorCellEvent_vftable;
+    *reinterpret_cast<char**>((arg0 + 0xA0)) = BSTEventSink_PlayerUpdateEvent_vftable;
+    *reinterpret_cast<char**>((arg0 + 0x98)) = BSTEventSink_TravelMarkerStateChange_Event_vftable;
+    *reinterpret_cast<char**>(arg0) = PipboyDataGroup_vftable;
+    reinterpret_cast<void (*)(char*)>(imp_DeleteCriticalSection)((arg0 + 0x60));
+    BSTEventSource_PipboyValueChangedEvent_dtor((arg0 + 0x8));
+}
+}   // namespace ns_PipboyMapData_dtor
+
+// @f4 0x140c089c0
+namespace ns_PipboyPerksData_dtor {
+void BSTArrayBase_dtor(BSTArrayBase* base);
+void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
+
+struct HeapArray : BSTArrayHeapAllocator
+{
+    BSTArrayBase base;
+
+    void Destroy()
+    {
+        if (data) {
+            Deallocate();
+            base.size = 0;
+        }
+        BSTArrayBase_dtor(&base);
+        BSTArrayHeapAllocator_dtor(this);
+    }
+};
+
+struct Owner
+{
+    void* vtable;
+    uint8_t unk08[0x58];
+    CRITICAL_SECTION criticalSection;
+    uint8_t unk88[0x10];
+    void* eventSinkVtable;
+    uint8_t unkA0[8];
+    HeapArray firstArray;
+    HeapArray secondArray;
+};
+
+void BSTEventSource_PipboyValueChangedEvent_dtor(void* subObject);
+
+extern void* BSTEventSink_PerkValueEvents_PerkValueChangedEvent_vftable[];
+extern void* PipboyDataGroup_vftable[];
+extern void (*imp_DeleteCriticalSection)(CRITICAL_SECTION*);
+
+void PipboyPerksData_dtor(Owner* obj)
+{
+    obj->secondArray.Destroy();
+    obj->firstArray.Destroy();
+    obj->eventSinkVtable = BSTEventSink_PerkValueEvents_PerkValueChangedEvent_vftable;
+    obj->vtable = PipboyDataGroup_vftable;
+    imp_DeleteCriticalSection(&obj->criticalSection);
+    BSTEventSource_PipboyValueChangedEvent_dtor(&obj->unk08);
+}
+}   // namespace ns_PipboyPerksData_dtor
+
+// @f4 0x140c08a80
+namespace ns_PipboyPlayerInfoData_dtor {
+void BSTEventSource_PipboyValueChangedEvent_dtor(char*);
+extern char BSTEventSink_BGSInventoryListEvent_Event_vftable[];
+extern char BSTEventSink_PlayerActiveEffectChanged_Event_vftable[];
+extern char PipboyDataGroup_vftable[];
+extern char BSTEventSink_ActorEquipManagerEvent_Event_vftable[];
+extern char BSTEventSink_ActorValueEvents_ActorValueChangedEvent_vftable[];
+extern char BSTEventSink_PerkValueEvents_PerkEntryUpdatedEvent_vftable[];
+extern char BSTEventSink_BGSInventoryItemEvent_Event_vftable[];
+extern char BSTEventSink_PlayerDifficultySettingChanged_Event_vftable[];
+extern char BSTEventSink_PlayerUpdateEvent_vftable[];
+extern char BSTEventSink_PlayerCharacterQuestEvent_Event_vftable[];
+extern char BSTEventSink_LevelIncrease_Event_vftable[];
+extern char BSTEventSink_PerkPointIncreaseEvent_vftable[];
+extern char BSTEventSink_HourPassed_Event_vftable[];
+extern char BSTEventSink_SPECIALMenuEvent_NameChangedEvent_vftable[];
+extern void* imp_DeleteCriticalSection;
+
+// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+void PipboyPlayerInfoData_dtor(char* arg0)
+{
+    *reinterpret_cast<char**>(((arg0 + 0x60) + 0x98)) = BSTEventSink_PlayerDifficultySettingChanged_Event_vftable;
+    *reinterpret_cast<char**>(((arg0 + 0x60) + 0x90)) = BSTEventSink_PlayerCharacterQuestEvent_Event_vftable;
+    *reinterpret_cast<char**>(((arg0 + 0x60) + 0x88)) = BSTEventSink_PlayerActiveEffectChanged_Event_vftable;
+    *reinterpret_cast<char**>(((arg0 + 0x60) + 0x80)) = BSTEventSink_BGSInventoryItemEvent_Event_vftable;
+    *reinterpret_cast<char**>(((arg0 + 0x60) + 0x78)) = BSTEventSink_PlayerUpdateEvent_vftable;
+    *reinterpret_cast<char**>(((arg0 + 0x60) + 0x70)) = BSTEventSink_SPECIALMenuEvent_NameChangedEvent_vftable;
+    *reinterpret_cast<char**>(((arg0 + 0x60) + 0x68)) = BSTEventSink_HourPassed_Event_vftable;
+    *reinterpret_cast<char**>(((arg0 + 0x60) + 0x60)) = BSTEventSink_PerkValueEvents_PerkEntryUpdatedEvent_vftable;
+    *reinterpret_cast<char**>(((arg0 + 0x60) + 0x58)) = BSTEventSink_PerkPointIncreaseEvent_vftable;
+    *reinterpret_cast<char**>(((arg0 + 0x60) + 0x50)) = BSTEventSink_LevelIncrease_Event_vftable;
+    *reinterpret_cast<char**>(((arg0 + 0x60) + 0x48)) = BSTEventSink_ActorEquipManagerEvent_Event_vftable;
+    *reinterpret_cast<char**>(((arg0 + 0x60) + 0x40)) = BSTEventSink_BGSInventoryListEvent_Event_vftable;
+    *reinterpret_cast<char**>(((arg0 + 0x60) + 0x38)) = BSTEventSink_ActorValueEvents_ActorValueChangedEvent_vftable;
+    *reinterpret_cast<char**>(((arg0 + 0x60) - 0x60)) = PipboyDataGroup_vftable;
+    reinterpret_cast<void (*)(char*)>(imp_DeleteCriticalSection)((arg0 + 0x60));
+    BSTEventSource_PipboyValueChangedEvent_dtor((arg0 + 0x8));
+}
+}   // namespace ns_PipboyPlayerInfoData_dtor
+
+// @f4 0x140c08b50
+namespace ns_PipboyQuestData_dtor {
+void BSTEventSource_PipboyValueChangedEvent_dtor(char*);
+void BSTScatterTableBase_dtor_BGSInstancedQuestObjective(char*);
+extern char PipboyDataGroup_vftable[];
+extern char BSTEventSink_TESQuestEvent_Event_vftable[];
+extern char BSTEventSink_PlayerCharacterQuestEvent_Event_vftable[];
+extern void* imp_DeleteCriticalSection;
+
+// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+void PipboyQuestData_dtor(char* arg0)
+{
+    BSTScatterTableBase_dtor_BGSInstancedQuestObjective((arg0 + 0xC0));
+    *reinterpret_cast<char**>((arg0 + 0xA0)) = BSTEventSink_TESQuestEvent_Event_vftable;
+    *reinterpret_cast<char**>((arg0 + 0x98)) = BSTEventSink_PlayerCharacterQuestEvent_Event_vftable;
+    *reinterpret_cast<char**>(arg0) = PipboyDataGroup_vftable;
+    reinterpret_cast<void (*)(char*)>(imp_DeleteCriticalSection)((arg0 + 0x60));
+    BSTEventSource_PipboyValueChangedEvent_dtor((arg0 + 0x8));
+}
+}   // namespace ns_PipboyQuestData_dtor
+
+// @f4 0x140c08bb0
+namespace ns_PipboyRadioData_dtor {
+void BSTEventSource_PipboyValueChangedEvent_dtor(char*);
+extern char PipboyDataGroup_vftable[];
+extern char BSTEventSink_RadioManager_PipboyFrequencyDetectionEvent_vftable[];
+extern char BSTEventSink_RadioManager_PipboyRadioTuningEvent_vftable[];
+extern void* imp_DeleteCriticalSection;
+
+// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+void PipboyRadioData_dtor(char* arg0)
+{
+    *reinterpret_cast<char**>(((arg0 + 0x60) + 0x40)) = BSTEventSink_RadioManager_PipboyRadioTuningEvent_vftable;
+    *reinterpret_cast<char**>(((arg0 + 0x60) + 0x38)) = BSTEventSink_RadioManager_PipboyFrequencyDetectionEvent_vftable;
+    *reinterpret_cast<char**>(((arg0 + 0x60) - 0x60)) = PipboyDataGroup_vftable;
+    reinterpret_cast<void (*)(char*)>(imp_DeleteCriticalSection)((arg0 + 0x60));
+    BSTEventSource_PipboyValueChangedEvent_dtor((arg0 + 0x8));
+}
+}   // namespace ns_PipboyRadioData_dtor
+
+// @f4 0x140c08c00
+namespace ns_PipboySpecialData_dtor {
+void BSTEventSource_PipboyValueChangedEvent_dtor(char*);
+extern char PipboyDataGroup_vftable[];
+extern char BSTEventSink_ActorValueEvents_ActorValueChangedEvent_vftable[];
+extern void* imp_DeleteCriticalSection;
+
+// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+void PipboySpecialData_dtor(char* arg0)
+{
+    *reinterpret_cast<char**>(((arg0 + 0x60) + 0x38)) = BSTEventSink_ActorValueEvents_ActorValueChangedEvent_vftable;
+    *reinterpret_cast<char**>(((arg0 + 0x60) - 0x60)) = PipboyDataGroup_vftable;
+    reinterpret_cast<void (*)(char*)>(imp_DeleteCriticalSection)((arg0 + 0x60));
+    BSTEventSource_PipboyValueChangedEvent_dtor((arg0 + 0x8));
+}
+}   // namespace ns_PipboySpecialData_dtor
+
+// @f4 0x140c08c40
+namespace ns_PipboyStatsData_dtor {
+void BSTEventSource_PipboyValueChangedEvent_dtor(char*);
+void BSTScatterTableBase_dtor_MagicItem_PipboyObject(char*);
+void BSTScatterTableBase_dtor_ActiveEffect(char*);
+extern char BSTEventSink_BGSInventoryListEvent_Event_vftable[];
+extern char BSTEventSink_PlayerActiveEffectChanged_Event_vftable[];
+extern char BSTEventSink_ConditionBoyEvent_vftable[];
+extern char PipboyDataGroup_vftable[];
+extern char BSTEventSink_ActorValueEvents_ActorValueChangedEvent_vftable[];
+extern char BSTEventSink_BGSInventoryItemEvent_Event_vftable[];
+extern char BSTEventSink_ActorItemEquipped_Event_vftable[];
+extern void* imp_DeleteCriticalSection;
+
+// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+void PipboyStatsData_dtor(char* arg0)
+{
+    BSTScatterTableBase_dtor_ActiveEffect((arg0 + 0x110));
+    BSTScatterTableBase_dtor_MagicItem_PipboyObject((arg0 + 0xE0));
+    *reinterpret_cast<char**>((arg0 + 0xC0)) = BSTEventSink_BGSInventoryItemEvent_Event_vftable;
+    *reinterpret_cast<char**>((arg0 + 0xB8)) = BSTEventSink_ActorItemEquipped_Event_vftable;
+    *reinterpret_cast<char**>((arg0 + 0xB0)) = BSTEventSink_ConditionBoyEvent_vftable;
+    *reinterpret_cast<char**>((arg0 + 0xA8)) = BSTEventSink_PlayerActiveEffectChanged_Event_vftable;
+    *reinterpret_cast<char**>((arg0 + 0xA0)) = BSTEventSink_BGSInventoryListEvent_Event_vftable;
+    *reinterpret_cast<char**>((arg0 + 0x98)) = BSTEventSink_ActorValueEvents_ActorValueChangedEvent_vftable;
+    *reinterpret_cast<char**>(arg0) = PipboyDataGroup_vftable;
+    reinterpret_cast<void (*)(char*)>(imp_DeleteCriticalSection)((arg0 + 0x60));
+    BSTEventSource_PipboyValueChangedEvent_dtor((arg0 + 0x8));
+}
+}   // namespace ns_PipboyStatsData_dtor
+
+// @f4 0x140c08ce0
+namespace ns_PipboyStatusData_dtor {
+void BSTEventSource_PipboyValueChangedEvent_dtor(char*);
+extern char BSTEventSink_BGSInventoryListEvent_Event_vftable[];
+extern char BSTEventSink_MenuOpenCloseEvent_vftable[];
+extern char BSTEventSink_VATSEvents_ModeChange_vftable[];
+extern char BSTEventSink_UserEventEnabledEvent_vftable[];
+extern char PipboyDataGroup_vftable[];
+extern char BSTEventSink_PlayerLifeStateChanged_Event_vftable[];
+extern char BSTEventSink_PlayerInDialogueChanged_Event_vftable[];
+extern char BSTEventSink_LoadingStatusChanged_Event_vftable[];
+extern void* imp_DeleteCriticalSection;
+
+// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+void PipboyStatusData_dtor(char* arg0)
+{
+    *reinterpret_cast<char**>(((arg0 + 0x60) + 0x68)) = BSTEventSink_UserEventEnabledEvent_vftable;
+    *reinterpret_cast<char**>(((arg0 + 0x60) + 0x60)) = BSTEventSink_VATSEvents_ModeChange_vftable;
+    *reinterpret_cast<char**>(((arg0 + 0x60) + 0x58)) = BSTEventSink_LoadingStatusChanged_Event_vftable;
+    *reinterpret_cast<char**>(((arg0 + 0x60) + 0x50)) = BSTEventSink_BGSInventoryListEvent_Event_vftable;
+    *reinterpret_cast<char**>(((arg0 + 0x60) + 0x48)) = BSTEventSink_MenuOpenCloseEvent_vftable;
+    *reinterpret_cast<char**>(((arg0 + 0x60) + 0x40)) = BSTEventSink_PlayerInDialogueChanged_Event_vftable;
+    *reinterpret_cast<char**>(((arg0 + 0x60) + 0x38)) = BSTEventSink_PlayerLifeStateChanged_Event_vftable;
+    *reinterpret_cast<char**>(((arg0 + 0x60) - 0x60)) = PipboyDataGroup_vftable;
+    reinterpret_cast<void (*)(char*)>(imp_DeleteCriticalSection)((arg0 + 0x60));
+    BSTEventSource_PipboyValueChangedEvent_dtor((arg0 + 0x8));
+}
+}   // namespace ns_PipboyStatusData_dtor
+
+// @f4 0x140c08d60
+namespace ns_PipboyWorkshopData_dtor {
+void BSTEventSource_PipboyValueChangedEvent_dtor(char*);
+void BSTScatterTableBase_dtor_uint_PipboyObject(char*);
+void BSTScatterTableBase_dtor_BSFixedStringCS_int(char*);
+void BSTScatterTableBase_dtor_BSFixedStringCS_TESObjectREFR(char*);
+extern char PipboyDataGroup_vftable[];
+extern char BSTEventSink_ActorValueEvents_ActorValueChangedEvent_vftable[];
+extern char BSTEventSink_Workshop_WorkshopModeEvent_vftable[];
+extern void* imp_DeleteCriticalSection;
+
+// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+void PipboyWorkshopData_dtor(char* arg0)
+{
+    BSTScatterTableBase_dtor_BSFixedStringCS_TESObjectREFR((arg0 + 0x118));
+    BSTScatterTableBase_dtor_BSFixedStringCS_int((arg0 + 0xE8));
+    BSTScatterTableBase_dtor_uint_PipboyObject((arg0 + 0xB8));
+    *reinterpret_cast<char**>((arg0 + 0xA0)) = BSTEventSink_Workshop_WorkshopModeEvent_vftable;
+    *reinterpret_cast<char**>((arg0 + 0x98)) = BSTEventSink_ActorValueEvents_ActorValueChangedEvent_vftable;
+    *reinterpret_cast<char**>(arg0) = PipboyDataGroup_vftable;
+    reinterpret_cast<void (*)(char*)>(imp_DeleteCriticalSection)((arg0 + 0x60));
+    BSTEventSource_PipboyValueChangedEvent_dtor((arg0 + 0x8));
+}
+}   // namespace ns_PipboyWorkshopData_dtor
+
+// @f4 0x140c08dd0
+namespace ns_BSTEventSink_scalar_deleting_dtor_ActorValueEvents {
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
+namespace ActorValueEvents {
+    struct ActorValueChangedEvent;
+}
+
+template <class TEvent> class BSTEventSink;
+
+// src: RTTI (.?AV?$BSTEventSink@UActorValueChangedEvent@ActorValueEvents@@@@)
+template <>
+class BSTEventSink<ActorValueEvents::ActorValueChangedEvent> {
+public:
+    virtual ~BSTEventSink() {}
+};
+
+// src: RTTI (slot 0 of BSTEventSink<ActorValueEvents::ActorValueChangedEvent>'s vtable: its scalar deleting destructor, written out). Runs the destructor
+// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
+void* ScalarDeletingDestructor(BSTEventSink<ActorValueEvents::ActorValueChangedEvent>* object, unsigned int flags)
+{
+    object->BSTEventSink<ActorValueEvents::ActorValueChangedEvent>::~BSTEventSink();
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+    }
+    return object;
+}
+}   // namespace ns_BSTEventSink_scalar_deleting_dtor_ActorValueEvents
+
+// @f4 0x140c08e20
+namespace ns_BSTEventSink_BGSActorCellEvent_scalar_deleting_dtor {
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
+struct BGSActorCellEvent;
+
+template <class TEvent> class BSTEventSink;
+
+// src: RTTI (.?AV?$BSTEventSink@UBGSActorCellEvent@@@@)
+template <>
+class BSTEventSink<BGSActorCellEvent> {
+public:
+    virtual ~BSTEventSink() {}
+};
+
+// src: RTTI (slot 0 of BSTEventSink<BGSActorCellEvent>'s vtable: its scalar deleting destructor, written out). Runs the destructor
+// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
+void* ScalarDeletingDestructor(BSTEventSink<BGSActorCellEvent>* object, unsigned int flags)
+{
+    object->BSTEventSink<BGSActorCellEvent>::~BSTEventSink();
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+    }
+    return object;
+}
+}   // namespace ns_BSTEventSink_BGSActorCellEvent_scalar_deleting_dtor
+
+// @f4 0x140c08e70
+namespace ns_BSTEventSink_scalar_deleting_dtor_FavoriteMgr_Events {
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
+namespace FavoriteMgr_Events {
+    struct ComponentFavoriteEvent;
+}
+
+template <class TEvent> class BSTEventSink;
+
+// src: RTTI (.?AV?$BSTEventSink@UComponentFavoriteEvent@FavoriteMgr_Events@@@@)
+template <>
+class BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent> {
+public:
+    virtual ~BSTEventSink() {}
+};
+
+// src: RTTI (slot 0 of BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent>'s vtable: its scalar deleting destructor, written out). Runs the destructor
+// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
+void* ScalarDeletingDestructor(BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent>* object, unsigned int flags)
+{
+    object->BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent>::~BSTEventSink();
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+    }
+    return object;
+}
+}   // namespace ns_BSTEventSink_scalar_deleting_dtor_FavoriteMgr_Events
+
+// @f4 0x140c08ec0
+namespace ns_BSTEventSink_ActorEquipManagerEvent_Event_scalar_deleting_dtor {
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
+namespace ActorEquipManagerEvent {
+    struct Event;
+}
+
+template <class TEvent> class BSTEventSink;
+
+// src: RTTI (.?AV?$BSTEventSink@UEvent@ActorEquipManagerEvent@@@@)
+template <>
+class BSTEventSink<ActorEquipManagerEvent::Event> {
+public:
+    virtual ~BSTEventSink() {}
+};
+
+// src: RTTI (slot 0 of BSTEventSink<ActorEquipManagerEvent::Event>'s vtable: its scalar deleting destructor, written out). Runs the destructor
+// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
+void* ScalarDeletingDestructor(BSTEventSink<ActorEquipManagerEvent::Event>* object, unsigned int flags)
+{
+    object->BSTEventSink<ActorEquipManagerEvent::Event>::~BSTEventSink();
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+    }
+    return object;
+}
+}   // namespace ns_BSTEventSink_ActorEquipManagerEvent_Event_scalar_deleting_dtor
+
+// @f4 0x140c08f10
+namespace ns_BSTEventSink_ActorItemEquipped_Event_scalar_deleting_dtor {
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
+namespace ActorItemEquipped {
+    struct Event;
+}
+
+template <class TEvent> class BSTEventSink;
+
+// src: RTTI (.?AV?$BSTEventSink@UEvent@ActorItemEquipped@@@@)
+template <>
+class BSTEventSink<ActorItemEquipped::Event> {
+public:
+    virtual ~BSTEventSink() {}
+};
+
+// src: RTTI (slot 0 of BSTEventSink<ActorItemEquipped::Event>'s vtable: its scalar deleting destructor, written out). Runs the destructor
+// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
+void* ScalarDeletingDestructor(BSTEventSink<ActorItemEquipped::Event>* object, unsigned int flags)
+{
+    object->BSTEventSink<ActorItemEquipped::Event>::~BSTEventSink();
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+    }
+    return object;
+}
+}   // namespace ns_BSTEventSink_ActorItemEquipped_Event_scalar_deleting_dtor
+
+// @f4 0x140c08f60
+namespace ns_BSTEventSink_BGSInventoryItemEvent_Event_scalar_deleting_dtor {
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
+namespace BGSInventoryItemEvent {
+    struct Event;
+}
+
+template <class TEvent> class BSTEventSink;
+
+// src: RTTI (.?AV?$BSTEventSink@UEvent@BGSInventoryItemEvent@@@@)
+template <>
+class BSTEventSink<BGSInventoryItemEvent::Event> {
+public:
+    virtual ~BSTEventSink() {}
+};
+
+// src: RTTI (slot 0 of BSTEventSink<BGSInventoryItemEvent::Event>'s vtable: its scalar deleting destructor, written out). Runs the destructor
+// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
+void* ScalarDeletingDestructor(BSTEventSink<BGSInventoryItemEvent::Event>* object, unsigned int flags)
+{
+    object->BSTEventSink<BGSInventoryItemEvent::Event>::~BSTEventSink();
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+    }
+    return object;
+}
+}   // namespace ns_BSTEventSink_BGSInventoryItemEvent_Event_scalar_deleting_dtor
+
+// @f4 0x140c08fb0
+namespace ns_BSTEventSink_CustomMarkerUpdate_Event_scalar_deleting_dtor {
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
+namespace CustomMarkerUpdate {
+    struct Event;
+}
+
+template <class TEvent> class BSTEventSink;
+
+// src: RTTI (.?AV?$BSTEventSink@UEvent@CustomMarkerUpdate@@@@)
+template <>
+class BSTEventSink<CustomMarkerUpdate::Event> {
+public:
+    virtual ~BSTEventSink() {}
+};
+
+// src: RTTI (slot 0 of BSTEventSink<CustomMarkerUpdate::Event>'s vtable: its scalar deleting destructor, written out). Runs the destructor
+// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
+void* ScalarDeletingDestructor(BSTEventSink<CustomMarkerUpdate::Event>* object, unsigned int flags)
+{
+    object->BSTEventSink<CustomMarkerUpdate::Event>::~BSTEventSink();
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+    }
+    return object;
+}
+}   // namespace ns_BSTEventSink_CustomMarkerUpdate_Event_scalar_deleting_dtor
 
 // @f4 0x140c09000
 namespace ns_BSTEventSink_HolotapeStateChanged_Event_scalar_deleting_dtor {
@@ -2669,7 +3748,7 @@ void* ScalarDeletingDestructor(BSTEventSink<TravelMarkerStateChange::Event>* obj
 }   // namespace ns_BSTEventSink_TravelMarkerStateChange_Event_scalar_deleting_dtor
 
 // @f4 0x140c093c0
-namespace ns_BSTEventSink_scalar_deleting_dtor_PipboyDataManager_3 {
+namespace ns_BSTEventSink_scalar_deleting_dtor_InventoryInterface {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -2701,7 +3780,7 @@ void* ScalarDeletingDestructor(BSTEventSink<InventoryInterface::FavoriteChangedE
     }
     return object;
 }
-}   // namespace ns_BSTEventSink_scalar_deleting_dtor_PipboyDataManager_3
+}   // namespace ns_BSTEventSink_scalar_deleting_dtor_InventoryInterface
 
 // @f4 0x140c09410
 namespace ns_BSTEventSink_SPECIALMenuEvent_NameChangedEvent_scalar_deleting_dtor {
@@ -2842,7 +3921,7 @@ void* ScalarDeletingDestructor(BSTEventSink<PerkValueEvents::PerkValueChangedEve
 }   // namespace ns_BSTEventSink_PerkValueEvents_PerkValueChangedEvent_scalar_deleting_dtor
 
 // @f4 0x140c09550
-namespace ns_BSTEventSink_scalar_deleting_dtor_PipboyDataManager_4 {
+namespace ns_BSTEventSink_scalar_deleting_dtor_PipboyFrequencyDetectionEvent {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -2874,7 +3953,7 @@ void* ScalarDeletingDestructor(BSTEventSink<RadioManager::PipboyFrequencyDetecti
     }
     return object;
 }
-}   // namespace ns_BSTEventSink_scalar_deleting_dtor_PipboyDataManager_4
+}   // namespace ns_BSTEventSink_scalar_deleting_dtor_PipboyFrequencyDetectionEvent
 
 // @f4 0x140c095a0
 namespace ns_BSTEventSink_RadioManager_PipboyRadioTuningEvent_scalar_deleting_dtor {
@@ -3050,7 +4129,7 @@ void* ScalarDeletingDestructor(BSTEventSink<Workshop::WorkshopModeEvent>* object
 }   // namespace ns_BSTEventSink_Workshop_WorkshopModeEvent_scalar_deleting_dtor
 
 // @f4 0x140c09730
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_PipboyDataManager {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_PipboyInventoryData {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -3065,17 +4144,17 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_PipboyDataManager(void** self, uint32_t flags) {
+void* BSTScatterTableEntry_scalar_deleting_dtor_PipboyInventoryData(void** self, uint32_t flags) {
     self[2] = nullptr;
     if (flags & 1) {
         HeapFree(self);
     }
     return self;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_PipboyDataManager
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_PipboyInventoryData
 
 // @f4 0x140c09780
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_PipboyDataManager_2 {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_PipboyObject_BSTScatterTableDefaultKVStorage {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
@@ -3089,7 +4168,7 @@ struct OwnedObject
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_PipboyDataManager_2(OwnedObject* object, uint32_t flags)
+void* BSTScatterTableEntry_scalar_deleting_dtor_PipboyObject_BSTScatterTableDefaultKVStorage(OwnedObject* object, uint32_t flags)
 {
     object->payload = 0;
 
@@ -3101,10 +4180,10 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_PipboyDataManager_2(OwnedObject*
     }
     return object;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_PipboyDataManager_2
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_PipboyObject_BSTScatterTableDefaultKVStorage
 
 // @f4 0x140c097d0
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_PipboyDataManager_3 {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_MagicItem_PipboyObject {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -3119,17 +4198,17 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_PipboyDataManager_3(void** self, uint32_t flags) {
+void* BSTScatterTableEntry_scalar_deleting_dtor_MagicItem_PipboyObject(void** self, uint32_t flags) {
     self[2] = nullptr;
     if (flags & 1) {
         HeapFree(self);
     }
     return self;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_PipboyDataManager_3
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_MagicItem_PipboyObject
 
 // @f4 0x140c09820
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_PipboyDataManager_4 {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSComponent {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -3144,17 +4223,17 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_PipboyDataManager_4(void** self, uint32_t flags) {
+void* BSTScatterTableEntry_scalar_deleting_dtor_BGSComponent(void** self, uint32_t flags) {
     self[2] = nullptr;
     if (flags & 1) {
         HeapFree(self);
     }
     return self;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_PipboyDataManager_4
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSComponent
 
 // @f4 0x140c09870
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_PipboyDataManager_5 {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_MapMarkerData {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -3169,17 +4248,17 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_PipboyDataManager_5(void** self, uint32_t flags) {
+void* BSTScatterTableEntry_scalar_deleting_dtor_MapMarkerData(void** self, uint32_t flags) {
     self[2] = nullptr;
     if (flags & 1) {
         HeapFree(self);
     }
     return self;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_PipboyDataManager_5
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_MapMarkerData
 
 // @f4 0x140c098c0
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_PipboyDataManager_6 {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSInstancedQuestObjective {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 
@@ -3192,7 +4271,7 @@ struct Object
     void* field18;
 };
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_PipboyDataManager_6(Object* apObject, unsigned char apArg2)
+void* BSTScatterTableEntry_scalar_deleting_dtor_BGSInstancedQuestObjective(Object* apObject, unsigned char apArg2)
 {
     apObject->field18 = 0;
     if ((apArg2 & 1) != 0)
@@ -3205,10 +4284,10 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_PipboyDataManager_6(Object* apOb
     }
     return apObject;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_PipboyDataManager_6
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSInstancedQuestObjective
 
 // @f4 0x140c09910
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_PipboyDataManager_7 {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSPointerHandle_PipboyObject {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -3223,17 +4302,17 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_PipboyDataManager_7(void** self, uint32_t flags) {
+void* BSTScatterTableEntry_scalar_deleting_dtor_BSPointerHandle_PipboyObject(void** self, uint32_t flags) {
     self[2] = nullptr;
     if (flags & 1) {
         HeapFree(self);
     }
     return self;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_PipboyDataManager_7
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSPointerHandle_PipboyObject
 
 // @f4 0x140c09960
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_PipboyDataManager_8 {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_ActiveEffect {
 struct Object;
 struct Object2;
 
@@ -3256,7 +4335,7 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_PipboyDataManager_8(Object* apArg1, int apArg2)
+void* BSTScatterTableEntry_scalar_deleting_dtor_ActiveEffect(Object* apArg1, int apArg2)
 {
     apArg1->m10 = 0;
     if (apArg1->m0 != 0)
@@ -3277,17 +4356,17 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_PipboyDataManager_8(Object* apAr
     }
     return apArg1;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_PipboyDataManager_8
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_ActiveEffect
 
 // @f4 0x140c099e0
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_PipboyDataManager_9 {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSFixedString_PipboyObject {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*, int);
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_PipboyDataManager_9(void* apArg1, int apArg2)
+void* BSTScatterTableEntry_scalar_deleting_dtor_BSFixedString_PipboyObject(void* apArg1, int apArg2)
 {
     *(void**)((char*)apArg1 + 0x10) = 0;
     BSFixedString_dtor(apArg1, apArg2);
@@ -3301,17 +4380,17 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_PipboyDataManager_9(void* apArg1
     }
     return apArg1;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_PipboyDataManager_9
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSFixedString_PipboyObject
 
 // @f4 0x140c09a40
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_PipboyDataManager_10 {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSFixedStringCS_int {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedStringCS_dtor(void*, int);
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_PipboyDataManager_10(void* apArg1, int apArg2)
+void* BSTScatterTableEntry_scalar_deleting_dtor_BSFixedStringCS_int(void* apArg1, int apArg2)
 {
     *(void**)((char*)apArg1 + 0x10) = 0;
     BSFixedStringCS_dtor(apArg1, apArg2);
@@ -3325,17 +4404,17 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_PipboyDataManager_10(void* apArg
     }
     return apArg1;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_PipboyDataManager_10
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSFixedStringCS_int
 
 // @f4 0x140c09aa0
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_PipboyDataManager_11 {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSFixedStringCS_TESObjectREFR {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedStringCS_dtor(void*, int);
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_PipboyDataManager_11(void* apArg1, int apArg2)
+void* BSTScatterTableEntry_scalar_deleting_dtor_BSFixedStringCS_TESObjectREFR(void* apArg1, int apArg2)
 {
     *(void**)((char*)apArg1 + 0x10) = 0;
     BSFixedStringCS_dtor(apArg1, apArg2);
@@ -3349,10 +4428,10 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_PipboyDataManager_11(void* apArg
     }
     return apArg1;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_PipboyDataManager_11
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSFixedStringCS_TESObjectREFR
 
 // @f4 0x140c09b00
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_PipboyDataManager_12 {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_ENUM_FORM_ID_BSTSetKeyValuePolicy {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -3367,14 +4446,14 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_PipboyDataManager_12(void** self, uint32_t flags) {
+void* BSTScatterTableEntry_scalar_deleting_dtor_ENUM_FORM_ID_BSTSetKeyValuePolicy(void** self, uint32_t flags) {
     self[1] = nullptr;
     if (flags & 1) {
         HeapFree(self);
     }
     return self;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_PipboyDataManager_12
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_ENUM_FORM_ID_BSTSetKeyValuePolicy
 
 // @f4 0x140c09b50
 namespace ns_BSTArray_PipboyObject_BSTArrayHeapAllocator_Clear {
@@ -3398,7 +4477,7 @@ void PipboyObjectPtrArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_PipboyObject_BSTArrayHeapAllocator_Clear
 
 // @f4 0x140c09b80
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_PipboyDataManager {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_PipboyInventoryData {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -3407,17 +4486,17 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_PipboyDataManager(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_PipboyInventoryData(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_PipboyDataManager
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_PipboyInventoryData
 
 // @f4 0x140c09bc0
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_PipboyDataManager_2 {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_uint_PipboyObject {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -3426,17 +4505,17 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_PipboyDataManager_2(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_uint_PipboyObject(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_PipboyDataManager_2
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_uint_PipboyObject
 
 // @f4 0x140c09c00
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_PipboyDataManager_3 {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_MagicItem_PipboyObject {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -3445,17 +4524,17 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_PipboyDataManager_3(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_MagicItem_PipboyObject(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_PipboyDataManager_3
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_MagicItem_PipboyObject
 
 // @f4 0x140c09c40
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_PipboyDataManager_4 {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSComponent {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -3464,17 +4543,17 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_PipboyDataManager_4(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_BGSComponent(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_PipboyDataManager_4
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSComponent
 
 // @f4 0x140c09c80
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_PipboyDataManager_5 {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_MapMarkerData {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -3483,17 +4562,17 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_PipboyDataManager_5(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_MapMarkerData(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_PipboyDataManager_5
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_MapMarkerData
 
 // @f4 0x140c09cc0
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_PipboyDataManager_6 {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSInstancedQuestObjective {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -3502,17 +4581,17 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_PipboyDataManager_6(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_BGSInstancedQuestObjective(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_PipboyDataManager_6
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSInstancedQuestObjective
 
 // @f4 0x140c09d00
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_PipboyDataManager_7 {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSPointerHandle_PipboyObject {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -3521,17 +4600,17 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_PipboyDataManager_7(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_BSPointerHandle_PipboyObject(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_PipboyDataManager_7
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSPointerHandle_PipboyObject
 
 // @f4 0x140c09d40
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_PipboyDataManager_8 {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_ActiveEffect {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -3540,17 +4619,17 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_PipboyDataManager_8(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_ActiveEffect(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_PipboyDataManager_8
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_ActiveEffect
 
 // @f4 0x140c09d80
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_PipboyDataManager_9 {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSFixedString_PipboyObject {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -3559,17 +4638,17 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_PipboyDataManager_9(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_BSFixedString_PipboyObject(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_PipboyDataManager_9
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSFixedString_PipboyObject
 
 // @f4 0x140c09dc0
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_PipboyDataManager_10 {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSFixedStringCS_int {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -3578,17 +4657,17 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_PipboyDataManager_10(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_BSFixedStringCS_int(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_PipboyDataManager_10
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSFixedStringCS_int
 
 // @f4 0x140c09e00
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_PipboyDataManager_11 {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSFixedStringCS_TESObjectREFR {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -3597,17 +4676,17 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_PipboyDataManager_11(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_BSFixedStringCS_TESObjectREFR(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_PipboyDataManager_11
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSFixedStringCS_TESObjectREFR
 
 // @f4 0x140c09e40
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_PipboyDataManager_12 {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_ENUM_FORM_ID_BSTSetKeyValuePolicy {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -3616,30 +4695,30 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_PipboyDataManager_12(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_ENUM_FORM_ID_BSTSetKeyValuePolicy(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_PipboyDataManager_12
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_ENUM_FORM_ID_BSTSetKeyValuePolicy
 
 // @f4 0x140c09f70
-namespace ns_BSTScatterTableKernel_NoOpFunctor_int_PipboyInventoryData_ItemEntry {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_PipboyInventoryData {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_int_PipboyInventoryData_ItemEntry()
+void BSTScatterTableKernel_NoOpFunctor_PipboyInventoryData()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_int_PipboyInventoryData_ItemEntry
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_PipboyInventoryData
 
 // @f4 0x140c09f80
-namespace ns_BSTScatterTableKernel_NoOpFunctor_u_int_PipboyObject {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_uint_PipboyObject {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_u_int_PipboyObject()
+void BSTScatterTableKernel_NoOpFunctor_uint_PipboyObject()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_u_int_PipboyObject
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_uint_PipboyObject
 
 // @f4 0x140c09f90
 namespace ns_BSTScatterTableKernel_NoOpFunctor_MagicItem_PipboyObject {
@@ -3650,44 +4729,44 @@ void BSTScatterTableKernel_NoOpFunctor_MagicItem_PipboyObject()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_MagicItem_PipboyObject
 
 // @f4 0x140c09fa0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSComponent_PipboyObject {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSComponent {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_BGSComponent_PipboyObject()
+void BSTScatterTableKernel_NoOpFunctor_BGSComponent()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSComponent_PipboyObject
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSComponent
 
 // @f4 0x140c09fb0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_MapMarkerData_PipboyObject {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_MapMarkerData {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_MapMarkerData_PipboyObject()
+void BSTScatterTableKernel_NoOpFunctor_MapMarkerData()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_MapMarkerData_PipboyObject
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_MapMarkerData
 
 // @f4 0x140c09fc0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_PipboyDataManager {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSInstancedQuestObjective {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_PipboyDataManager()
+void BSTScatterTableKernel_NoOpFunctor_BGSInstancedQuestObjective()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_PipboyDataManager
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSInstancedQuestObjective
 
 // @f4 0x140c09fd0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_PipboyDataManager_2 {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_BSPointerHandle_PipboyObject {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_PipboyDataManager_2()
+void BSTScatterTableKernel_NoOpFunctor_BSPointerHandle_PipboyObject()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_PipboyDataManager_2
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSPointerHandle_PipboyObject
 
 // @f4 0x140c09fe0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_PipboyDataManager_3 {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_ActiveEffect {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_PipboyDataManager_3()
+void BSTScatterTableKernel_NoOpFunctor_ActiveEffect()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_PipboyDataManager_3
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_ActiveEffect
 
 // @f4 0x140c09ff0
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedString_PipboyObject {
@@ -3698,28 +4777,28 @@ void BSTScatterTableKernel_NoOpFunctor_BSFixedString_PipboyObject()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedString_PipboyObject
 
 // @f4 0x140c0a000
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedStringCS_int_TESObjectREFR {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedStringCS_int {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_BSFixedStringCS_int_TESObjectREFR()
+void BSTScatterTableKernel_NoOpFunctor_BSFixedStringCS_int()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedStringCS_int_TESObjectREFR
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedStringCS_int
 
 // @f4 0x140c0a010
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedStringCS_u_int_TESObjectREFR {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedStringCS_TESObjectREFR {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_BSFixedStringCS_u_int_TESObjectREFR()
+void BSTScatterTableKernel_NoOpFunctor_BSFixedStringCS_TESObjectREFR()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedStringCS_u_int_TESObjectREFR
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedStringCS_TESObjectREFR
 
 // @f4 0x140c0a020
-namespace ns_BSTScatterTableKernel_NoOpFunctor_ENUM_FORM_ID_ENUM_FORM_ID {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_ENUM_FORM_ID_BSTSetKeyValuePolicy {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_ENUM_FORM_ID_ENUM_FORM_ID()
+void BSTScatterTableKernel_NoOpFunctor_ENUM_FORM_ID_BSTSetKeyValuePolicy()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_ENUM_FORM_ID_ENUM_FORM_ID
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_ENUM_FORM_ID_BSTSetKeyValuePolicy
 
 // @f4 0x140c0a030
 namespace ns_BSTScatterTableDefaultKVStorage_int_PipboyInventoryData_ItemEntry_QKey {
@@ -3758,22 +4837,22 @@ void* BSTScatterTableDefaultKVStorage_BGSComponent_PipboyObject_QKey(void* objec
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BGSComponent_PipboyObject_QKey
 
 // @f4 0x140c0a070
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_PipboyDataManager {
+namespace ns_BSTScatterTableDefaultKVStorage_QKey_TESQuest {
 // Returns the object pointer it is given.
-void* BSTScatterTableDefaultKVStorage_QKey_PipboyDataManager(void* object)
+void* BSTScatterTableDefaultKVStorage_QKey_TESQuest(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_PipboyDataManager
+}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_TESQuest
 
 // @f4 0x140c0a080
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_PipboyDataManager_2 {
+namespace ns_BSTScatterTableDefaultKVStorage_QKey_ActiveEffect {
 // Returns the object pointer it is given.
-void* BSTScatterTableDefaultKVStorage_QKey_PipboyDataManager_2(void* object)
+void* BSTScatterTableDefaultKVStorage_QKey_ActiveEffect(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_PipboyDataManager_2
+}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_ActiveEffect
 
 // @f4 0x140c0a090
 namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_PipboyObject_QKey {
@@ -3785,100 +4864,100 @@ void* BSTScatterTableDefaultKVStorage_BSFixedString_PipboyObject_QKey(void* obje
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_PipboyObject_QKey
 
 // @f4 0x140c0a0a0
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_PipboyDataManager_3 {
+namespace ns_BSTScatterTableDefaultKVStorage_QKey_BSFixedStringCS_int {
 // Returns the object it is given, unchanged.
-void* BSTScatterTableDefaultKVStorage_QKey_PipboyDataManager_3(void* object)
+void* BSTScatterTableDefaultKVStorage_QKey_int(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_PipboyDataManager_3
+}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_BSFixedStringCS_int
 
 // @f4 0x140c0a0b0
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_PipboyDataManager_4 {
+namespace ns_BSTScatterTableDefaultKVStorage_QKey_BSFixedStringCS_TESObjectREFR {
 // Returns the object it is given, unchanged.
-void* BSTScatterTableDefaultKVStorage_QKey_PipboyDataManager_4(void* object)
+void* BSTScatterTableDefaultKVStorage_QKey_BSFixedStringCS_TESObjectREFR(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_PipboyDataManager_4
+}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_BSFixedStringCS_TESObjectREFR
 
 // @f4 0x140c0a0c0
-namespace ns_BSTScatterTableEntry_QKey_PipboyDataManager {
+namespace ns_BSTScatterTableEntry_QKey_PipboyInventoryData {
 // Returns the object pointer it is given.
-void* BSTScatterTableEntry_QKey_PipboyDataManager(void* object)
+void* BSTScatterTableEntry_QKey_PipboyInventoryData(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_PipboyDataManager
+}   // namespace ns_BSTScatterTableEntry_QKey_PipboyInventoryData
 
 // @f4 0x140c0a0d0
-namespace ns_BSTScatterTableEntry_QKey_PipboyDataManager_2 {
+namespace ns_BSTScatterTableEntry_QKey_uint_PipboyObject {
 // Returns the object it is given, unchanged.
-void* BSTScatterTableEntry_QKey_PipboyDataManager_2(void* object)
+void* BSTScatterTableEntry_QKey_uint_PipboyObject(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_PipboyDataManager_2
+}   // namespace ns_BSTScatterTableEntry_QKey_uint_PipboyObject
 
 // @f4 0x140c0a0e0
-namespace ns_BSTScatterTableEntry_QKey_PipboyDataManager_3 {
+namespace ns_BSTScatterTableEntry_QKey_MagicItem {
 // Returns the object it is given, unchanged.
-void* BSTScatterTableEntry_QKey_PipboyDataManager_3(void* object)
+void* BSTScatterTableEntry_QKey_MagicItem(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_PipboyDataManager_3
+}   // namespace ns_BSTScatterTableEntry_QKey_MagicItem
 
 // @f4 0x140c0a0f0
-namespace ns_BSTScatterTableEntry_QKey_PipboyDataManager_4 {
+namespace ns_BSTScatterTableEntry_QKey_BGSComponent {
 // src: reasoned name: returns the identical pointer value.
 void *IdentityValue(void *value) { return value; }
-}   // namespace ns_BSTScatterTableEntry_QKey_PipboyDataManager_4
+}   // namespace ns_BSTScatterTableEntry_QKey_BGSComponent
 
 // @f4 0x140c0a100
-namespace ns_BSTScatterTableEntry_QKey_PipboyDataManager_5 {
+namespace ns_BSTScatterTableEntry_QKey_BGSInstancedQuestObjective {
 // Returns the object it is given, unchanged.
-void* BSTScatterTableEntry_QKey_PipboyDataManager_4(void* object)
+void* BSTScatterTableEntry_QKey_BGSInstancedQuestObjective(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_PipboyDataManager_5
+}   // namespace ns_BSTScatterTableEntry_QKey_BGSInstancedQuestObjective
 
 // @f4 0x140c0a110
-namespace ns_BSTScatterTableEntry_QKey_PipboyDataManager_6 {
+namespace ns_BSTScatterTableEntry_QKey_ActiveEffect {
 // Returns the object it is given, unchanged.
-void* BSTScatterTableEntry_QKey_PipboyDataManager_5(void* object)
+void* BSTScatterTableEntry_QKey_ActiveEffect(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_PipboyDataManager_6
+}   // namespace ns_BSTScatterTableEntry_QKey_ActiveEffect
 
 // @f4 0x140c0a120
-namespace ns_BSTScatterTableEntry_QKey_PipboyDataManager_7 {
+namespace ns_BSTScatterTableEntry_QKey_BSFixedString_PipboyObject {
 // Returns the object it was given; no other state is read.
-void* BSTScatterTableEntry_QKey_PipboyDataManager_6(void* object)
+void* BSTScatterTableEntry_QKey_BSFixedString_PipboyObject(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_PipboyDataManager_7
+}   // namespace ns_BSTScatterTableEntry_QKey_BSFixedString_PipboyObject
 
 // @f4 0x140c0a130
-namespace ns_BSTScatterTableEntry_QKey_PipboyDataManager_8 {
+namespace ns_BSTScatterTableEntry_QKey_BSFixedStringCS_int {
 // Returns its argument unchanged.
-void *BSTScatterTableEntry_QKey_PipboyDataManager_7(void *value)
+void *BSTScatterTableEntry_QKey_BSFixedStringCS_int(void *value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_PipboyDataManager_8
+}   // namespace ns_BSTScatterTableEntry_QKey_BSFixedStringCS_int
 
 // @f4 0x140c0a140
-namespace ns_BSTScatterTableEntry_QKey_PipboyDataManager_9 {
+namespace ns_BSTScatterTableEntry_QKey_BSFixedStringCS_TESObjectREFR {
 // Returns its argument unchanged.
-void *BSTScatterTableEntry_QKey_PipboyDataManager_8(void *value)
+void *BSTScatterTableEntry_QKey_BSFixedStringCS_TESObjectREFR(void *value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_PipboyDataManager_9
+}   // namespace ns_BSTScatterTableEntry_QKey_BSFixedStringCS_TESObjectREFR
 
 // @f4 0x140c0a150
 namespace ns_BSTScatterTableEntry_ENUM_FORM_ID_ENUM_FORM_ID_BSTSetKeyValuePolicy_QKey {
@@ -3947,29 +5026,29 @@ void* BSTScatterTableDefaultKVStorage_BGSComponent_PipboyObject_QValue(UnkObject
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BGSComponent_PipboyObject_QValue
 
 // @f4 0x140c0a1b0
-namespace ns_BSTScatterTableDefaultKVStorage_QValue_PipboyDataManager {
+namespace ns_BSTScatterTableDefaultKVStorage_QValue_TESQuest {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
     uint8_t unk10;
 };
 
-void* BSTScatterTableDefaultKVStorage_QValue_PipboyDataManager(UnkObject* self) {
+void* BSTScatterTableDefaultKVStorage_QValue_TESQuest(UnkObject* self) {
     return &self->unk10;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_PipboyDataManager
+}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_TESQuest
 
 // @f4 0x140c0a1c0
-namespace ns_BSTScatterTableDefaultKVStorage_QValue_PipboyDataManager_2 {
+namespace ns_BSTScatterTableDefaultKVStorage_QValue_ActiveEffect {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* BSTScatterTableDefaultKVStorage_QValue_PipboyDataManager_2(UnkObject* self) {
+void* BSTScatterTableDefaultKVStorage_QValue_ActiveEffect(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_PipboyDataManager_2
+}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_ActiveEffect
 
 // @f4 0x140c0a1d0
 namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_PipboyObject_QValue {
@@ -3984,146 +5063,146 @@ void* BSTScatterTableDefaultKVStorage_BSFixedString_PipboyObject_QValue(UnkObjec
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_PipboyObject_QValue
 
 // @f4 0x140c0a1e0
-namespace ns_BSTScatterTableDefaultKVStorage_QValue_PipboyDataManager_3 {
+namespace ns_BSTScatterTableDefaultKVStorage_QValue_BSFixedStringCS_int {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* BSTScatterTableDefaultKVStorage_QValue_PipboyDataManager_3(UnkObject* self) {
+void* BSTScatterTableDefaultKVStorage_QValue_BSFixedStringCS_int(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_PipboyDataManager_3
+}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_BSFixedStringCS_int
 
 // @f4 0x140c0a1f0
-namespace ns_BSTScatterTableDefaultKVStorage_QValue_PipboyDataManager_4 {
+namespace ns_BSTScatterTableDefaultKVStorage_QValue_BSFixedStringCS_TESObjectREFR {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* BSTScatterTableDefaultKVStorage_QValue_PipboyDataManager_4(UnkObject* self) {
+void* BSTScatterTableDefaultKVStorage_QValue_BSFixedStringCS_TESObjectREFR(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_PipboyDataManager_4
+}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_BSFixedStringCS_TESObjectREFR
 
 // @f4 0x140c0a200
-namespace ns_BSTScatterTableEntry_QValue_PipboyDataManager {
+namespace ns_BSTScatterTableEntry_QValue_PipboyInventoryData {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* BSTScatterTableEntry_QValue_PipboyDataManager(UnkObject* self) {
+void* BSTScatterTableEntry_QValue_PipboyInventoryData(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_BSTScatterTableEntry_QValue_PipboyDataManager
+}   // namespace ns_BSTScatterTableEntry_QValue_PipboyInventoryData
 
 // @f4 0x140c0a210
-namespace ns_BSTScatterTableEntry_QValue_PipboyDataManager_2 {
+namespace ns_BSTScatterTableEntry_QValue_uint_PipboyObject {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* BSTScatterTableEntry_QValue_PipboyDataManager_2(UnkObject* self) {
+void* BSTScatterTableEntry_QValue_uint_PipboyObject(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_BSTScatterTableEntry_QValue_PipboyDataManager_2
+}   // namespace ns_BSTScatterTableEntry_QValue_uint_PipboyObject
 
 // @f4 0x140c0a220
-namespace ns_BSTScatterTableEntry_QValue_PipboyDataManager_3 {
+namespace ns_BSTScatterTableEntry_QValue_MagicItem {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* BSTScatterTableEntry_QValue_PipboyDataManager_3(UnkObject* self) {
+void* BSTScatterTableEntry_QValue_MagicItem(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_BSTScatterTableEntry_QValue_PipboyDataManager_3
+}   // namespace ns_BSTScatterTableEntry_QValue_MagicItem
 
 // @f4 0x140c0a230
-namespace ns_BSTScatterTableEntry_QValue_PipboyDataManager_4 {
+namespace ns_BSTScatterTableEntry_QValue_BGSComponent {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* BSTScatterTableEntry_QValue_PipboyDataManager_4(UnkObject* self) {
+void* BSTScatterTableEntry_QValue_BGSComponent(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_BSTScatterTableEntry_QValue_PipboyDataManager_4
+}   // namespace ns_BSTScatterTableEntry_QValue_BGSComponent
 
 // @f4 0x140c0a240
-namespace ns_BSTScatterTableEntry_QValue_PipboyDataManager_5 {
+namespace ns_BSTScatterTableEntry_QValue_BGSInstancedQuestObjective {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
     uint8_t unk10;
 };
 
-void* BSTScatterTableEntry_QValue_PipboyDataManager_5(UnkObject* self) {
+void* BSTScatterTableEntry_QValue_BGSInstancedQuestObjective(UnkObject* self) {
     return &self->unk10;
 }
-}   // namespace ns_BSTScatterTableEntry_QValue_PipboyDataManager_5
+}   // namespace ns_BSTScatterTableEntry_QValue_BGSInstancedQuestObjective
 
 // @f4 0x140c0a250
-namespace ns_BSTScatterTableEntry_QValue_PipboyDataManager_6 {
+namespace ns_BSTScatterTableEntry_QValue_ActiveEffect {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* BSTScatterTableEntry_QValue_PipboyDataManager_6(UnkObject* self) {
+void* BSTScatterTableEntry_QValue_ActiveEffect(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_BSTScatterTableEntry_QValue_PipboyDataManager_6
+}   // namespace ns_BSTScatterTableEntry_QValue_ActiveEffect
 
 // @f4 0x140c0a260
-namespace ns_BSTScatterTableEntry_QValue_PipboyDataManager_7 {
+namespace ns_BSTScatterTableEntry_QValue_BSFixedString_PipboyObject {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* BSTScatterTableEntry_QValue_PipboyDataManager_7(UnkObject* self) {
+void* BSTScatterTableEntry_QValue_BSFixedString_PipboyObject(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_BSTScatterTableEntry_QValue_PipboyDataManager_7
+}   // namespace ns_BSTScatterTableEntry_QValue_BSFixedString_PipboyObject
 
 // @f4 0x140c0a270
-namespace ns_BSTScatterTableEntry_QValue_PipboyDataManager_8 {
+namespace ns_BSTScatterTableEntry_QValue_BSFixedStringCS_int {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* BSTScatterTableEntry_QValue_PipboyDataManager_8(UnkObject* self) {
+void* BSTScatterTableEntry_QValue_BSFixedStringCS_int(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_BSTScatterTableEntry_QValue_PipboyDataManager_8
+}   // namespace ns_BSTScatterTableEntry_QValue_BSFixedStringCS_int
 
 // @f4 0x140c0a280
-namespace ns_BSTScatterTableEntry_QValue_PipboyDataManager_9 {
+namespace ns_BSTScatterTableEntry_QValue_BSFixedStringCS_TESObjectREFR {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* BSTScatterTableEntry_QValue_PipboyDataManager_9(UnkObject* self) {
+void* BSTScatterTableEntry_QValue_BSFixedStringCS_TESObjectREFR(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_BSTScatterTableEntry_QValue_PipboyDataManager_9
+}   // namespace ns_BSTScatterTableEntry_QValue_BSFixedStringCS_TESObjectREFR
 
 // @f4 0x140c0a290
-namespace ns_BSTScatterTableEntry_QValue_PipboyDataManager_10 {
+namespace ns_BSTScatterTableEntry_QValue_ENUM_FORM_ID_BSTSetKeyValuePolicy {
 // Returns its argument unchanged.
-void *BSTScatterTableEntry_QValue_PipboyDataManager_10(void *value)
+void *BSTScatterTableEntry_QValue_ENUM_FORM_ID_BSTSetKeyValuePolicy(void *value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QValue_PipboyDataManager_10
+}   // namespace ns_BSTScatterTableEntry_QValue_ENUM_FORM_ID_BSTSetKeyValuePolicy
 
 // @f4 0x140c0a2a0
 namespace ns_BSTSetKeyValuePolicy_ENUM_FORM_ID_ENUM_FORM_ID_QValue {
@@ -4234,7 +5313,7 @@ struct ObjectLists {
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_PipboyDataGroup(ListedObjectArray* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_PipboyValueChangedEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
 void BSTEventSource_PipboyValueChangedEvent_UnregisterSink(ObjectLists* lists, ListedObject* object)
 {
@@ -4269,7 +5348,7 @@ void BSTEventSource_PipboyValueChangedEvent_UnregisterSink(ObjectLists* lists, L
             }
         }
         if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_PipboyDataGroup(&active, index, 1);
+            BSTArray_RemoveFast_PipboyValueChangedEvent(&active, index, 1);
         }
     }
 
@@ -4559,11 +5638,11 @@ void init_DEG_1_PipboyDataManager()
 // @f4 0x142a8ebf0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyDataManager {
 extern unsigned char EmptyIdentifierSC_PipboyDataManager[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_PipboyDataManager()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_PipboyDataManager, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PipboyDataManager, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyDataManager
 
@@ -4657,12 +5736,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

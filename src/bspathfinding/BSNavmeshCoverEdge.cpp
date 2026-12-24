@@ -1,5 +1,6 @@
 // Functions of bspathfinding/BSNavmeshCoverEdge in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "MemoryManager.h"
 #include <stdint.h>
 #include "BSTArray.h"
 #include <intrin.h>
@@ -666,7 +667,7 @@ const EdgeRecord& BSNavmesh_QCoverEdge(const EdgeMesh*, uint16_t);
 bool BSNavmeshMath_CheckSegmentsOverlap(const NavPoint&, const NavPoint&, const NavPoint&, const NavPoint&, float&, float&);
 extern uint32_t BSNavmeshCoverEdgeBase_CONTINUOUS_MASK, BSNavmeshCoverEdgeBase_CONTINUOUS_MASK_1_uiMask;
 extern const float real_37800080;  // Reciprocal of the largest 16-bit fraction.
-extern NavPoint NiPoint3_ZERO_2;
+extern NavPoint NiPoint3_ZERO;
 
 struct EdgeMesh {
     char base[0x10];
@@ -675,7 +676,7 @@ struct EdgeMesh {
     uint32_t vertexCount;
 
     const NavPoint& Vertex(uint16_t index) const {
-        return index < vertexCount ? vertices[index] : NiPoint3_ZERO_2;
+        return index < vertexCount ? vertices[index] : NiPoint3_ZERO;
     }
 };
 
@@ -716,18 +717,18 @@ bool FindOverlappingEdgeRange(const EdgeMesh* mesh, uint16_t edge, const NavPoin
 }   // namespace ns_BSNavmeshCoverUtilities_FindOverlappingCoverEdges
 
 // @f4 0x1424fa9e0
-namespace ns_BSNavmeshCoverUtilities_GetCoverEdgeVertices_BSNavmesh_u_short_NiPoint3_NiPoint3 {
-void* BSNavmeshCoverUtilities_GetCoverEdgeVertices_BSNavmesh_u_short_u_short_NiPoint3_NiPoint3(void* object, uint16_t from, uint16_t to, void* first, void* second);
+namespace ns_BSNavmeshCoverUtilities_GetCoverEdgeVertices_BSNavmeshCoverEdge {
+void* BSNavmeshCoverUtilities_GetCoverEdgeVertices_BSNavmeshCoverEdge_2(void* object, uint16_t from, uint16_t to, void* first, void* second);
 
-// Calls BSNavmeshCoverUtilities_GetCoverEdgeVertices_BSNavmesh_u_short_u_short_NiPoint3_NiPoint3 with the same 16-bit id as both its start and end ids.
-void* BSNavmeshCoverUtilities_GetCoverEdgeVertices_BSNavmesh_u_short_NiPoint3_NiPoint3(void* object, uint16_t id, void* first, void* second)
+// Calls BSNavmeshCoverUtilities_GetCoverEdgeVertices_BSNavmeshCoverEdge_2 with the same 16-bit id as both its start and end ids.
+void* BSNavmeshCoverUtilities_GetCoverEdgeVertices_BSNavmeshCoverEdge(void* object, uint16_t id, void* first, void* second)
 {
-    return BSNavmeshCoverUtilities_GetCoverEdgeVertices_BSNavmesh_u_short_u_short_NiPoint3_NiPoint3(object, id, id, first, second);
+    return BSNavmeshCoverUtilities_GetCoverEdgeVertices_BSNavmeshCoverEdge_2(object, id, id, first, second);
 }
-}   // namespace ns_BSNavmeshCoverUtilities_GetCoverEdgeVertices_BSNavmesh_u_short_NiPoint3_NiPoint3
+}   // namespace ns_BSNavmeshCoverUtilities_GetCoverEdgeVertices_BSNavmeshCoverEdge
 
 // @f4 0x1424faa00
-namespace ns_BSNavmeshCoverUtilities_GetCoverEdgeVertices_BSNavmesh_u_short_u_short_NiPoint3_NiPoint3 {
+namespace ns_BSNavmeshCoverUtilities_GetCoverEdgeVertices_BSNavmeshCoverEdge_2 {
 struct NavPoint {
     float x, y, z;
     NavPoint(float a, float b, float c) : x(a), y(b), z(c) {}
@@ -736,7 +737,7 @@ struct NavPoint {
     NavPoint operator-(const NavPoint& p) const { return NavPoint(x-p.x,y-p.y,z-p.z); }
     NavPoint operator*(float s) const { return NavPoint(x*s,y*s,z*s); }
 };
-extern const NavPoint NiPoint3_ZERO_2;
+extern const NavPoint NiPoint3_ZERO;
 extern const unsigned BSNavmeshCoverEdgeBase_CONTINUOUS_MASK, BSNavmeshCoverEdgeBase_CONTINUOUS_MASK_1_uiMask;
 struct NavEdge {
     unsigned short start, end;
@@ -747,17 +748,17 @@ struct EdgeMesh {
     NavPoint* vertices;
     unsigned capacity, allocatorState, vertexCount;
     const NavPoint& vertex(unsigned short index) const {
-        return index < vertexCount ? vertices[index] : NiPoint3_ZERO_2;
+        return index < vertexCount ? vertices[index] : NiPoint3_ZERO;
     }
 };
 extern const NavEdge& BSNavmesh_QCoverEdge(const EdgeMesh*, unsigned short);
 
-void BSNavmeshCoverUtilities_GetCoverEdgeVertices_BSNavmesh_u_short_u_short_NiPoint3_NiPoint3(const EdgeMesh* mesh, unsigned short first, unsigned short last,
+void BSNavmeshCoverUtilities_GetCoverEdgeVertices_BSNavmeshCoverEdge_2(const EdgeMesh* mesh, unsigned short first, unsigned short last,
                    NavPoint& start, NavPoint& end) {
     const NavEdge& firstEdge = BSNavmesh_QCoverEdge(mesh, first);
     const NavEdge& lastEdge = BSNavmesh_QCoverEdge(mesh, last);
-    NavPoint origin = NiPoint3_ZERO_2;
-    NavPoint span = NiPoint3_ZERO_2;
+    NavPoint origin = NiPoint3_ZERO;
+    NavPoint span = NiPoint3_ZERO;
     if ((firstEdge.flags & BSNavmeshCoverEdgeBase_CONTINUOUS_MASK) || (lastEdge.flags & BSNavmeshCoverEdgeBase_CONTINUOUS_MASK_1_uiMask)) {
         unsigned short low = first, high = first;
         while (BSNavmesh_QCoverEdge(mesh, low).flags & BSNavmeshCoverEdgeBase_CONTINUOUS_MASK)
@@ -774,7 +775,7 @@ void BSNavmeshCoverUtilities_GetCoverEdgeVertices_BSNavmesh_u_short_u_short_NiPo
         ? origin + span * (lastEdge.end * (1.0f / 65535.0f))
         : mesh->vertex(lastEdge.end);
 }
-}   // namespace ns_BSNavmeshCoverUtilities_GetCoverEdgeVertices_BSNavmesh_u_short_u_short_NiPoint3_NiPoint3
+}   // namespace ns_BSNavmeshCoverUtilities_GetCoverEdgeVertices_BSNavmeshCoverEdge_2
 
 // @f4 0x1424fad30
 namespace ns_BSNavmeshCoverUtilities_GetVertexPosition {
@@ -811,22 +812,22 @@ struct Entry {
     float z;
 };
 
-extern Entry NiPoint3_ZERO_2;  // the entry returned for an index out of range
+extern Entry NiPoint3_ZERO;  // the entry returned for an index out of range
 
-// Returns entry `index` of the 12-byte entry table at +0x10, or NiPoint3_ZERO_2 past the count at +0x20.
-Entry* GetVertex_BSNavmeshCoverEdge(char* object, uint16_t index)
+// Returns entry `index` of the 12-byte entry table at +0x10, or NiPoint3_ZERO past the count at +0x20.
+Entry* GetVertex(char* object, uint16_t index)
 {
     if (index < *reinterpret_cast<uint32_t*>(object + 0x20)) {
         return *reinterpret_cast<Entry**>(object + 0x10) + index;
     }
-    return &NiPoint3_ZERO_2;
+    return &NiPoint3_ZERO;
 }
 }   // namespace ns_GetVertex
 
 // @f4 0x1424fada0
 namespace ns_BSMIN {
 // The smaller of a 32-bit unsigned value and an 8-bit one.
-unsigned int BSMIN_u_int_u_char(unsigned int a_value, unsigned char a_limit)
+unsigned int BSMIN(unsigned int a_value, unsigned char a_limit)
 {
 	return a_value < a_limit ? a_value : a_limit;
 }

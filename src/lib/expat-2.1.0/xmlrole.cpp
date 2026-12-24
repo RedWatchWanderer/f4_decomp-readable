@@ -39,10 +39,10 @@ typedef struct prolog_state
     int inEntityValue;
 } PROLOG_STATE;
 
-int element7_2(PROLOG_STATE* state, int tok, const char* ptr, const char* end, const ENCODING* enc);
+int element7(PROLOG_STATE* state, int tok, const char* ptr, const char* end, const ENCODING* enc);
 int xmlrole_common(PROLOG_STATE* state, int tok);   // expat "common": the token is not allowed here
 
-// element7_2 is the expat state "element7"
+// element7 is the expat state "element7"
 // src: expat 2.1.0 xmlrole.c
 int element6(PROLOG_STATE* state, int tok, const char* ptr, const char* end, const ENCODING* enc)
 {
@@ -54,16 +54,16 @@ int element6(PROLOG_STATE* state, int tok, const char* ptr, const char* end, con
         return XML_ROLE_GROUP_OPEN;
     case XML_TOK_NAME:
     case XML_TOK_PREFIXED_NAME:
-        state->handler = element7_2;
+        state->handler = element7;
         return XML_ROLE_CONTENT_ELEMENT;
     case XML_TOK_NAME_QUESTION:
-        state->handler = element7_2;
+        state->handler = element7;
         return XML_ROLE_CONTENT_ELEMENT_OPT;
     case XML_TOK_NAME_ASTERISK:
-        state->handler = element7_2;
+        state->handler = element7;
         return XML_ROLE_CONTENT_ELEMENT_REP;
     case XML_TOK_NAME_PLUS:
-        state->handler = element7_2;
+        state->handler = element7;
         return XML_ROLE_CONTENT_ELEMENT_PLUS;
     }
     return xmlrole_common(state, tok);
@@ -74,8 +74,8 @@ int element6(PROLOG_STATE* state, int tok, const char* ptr, const char* end, con
 namespace ns_element2 {
 extern const char str_PCDATA[];  // "PCDATA"
 
-extern "C" void element7_2();  // src: reasoned - fallback query handler
-extern "C" void element3_2();  // src: reasoned - handler for found data
+extern "C" void element7();  // src: reasoned - fallback query handler
+extern "C" void element3();  // src: reasoned - handler for found data
 extern "C" void element6_2();  // src: reasoned - handler for mode query
 extern "C" __int64 xmlrole_common(__int64 a1, int a2);
 
@@ -93,7 +93,7 @@ struct QueryContext {
     int keyOffset;         // +0x88
 };
 
-__int64 element2_2(__int64 a1, int a2, __int64 a3, __int64 a4, QueryContext *a5)
+__int64 element2(__int64 a1, int a2, __int64 a3, __int64 a4, QueryContext *a5)
 {
     QueryResultHandler *out = (QueryResultHandler *)a1;
     switch (a2) {
@@ -102,7 +102,7 @@ __int64 element2_2(__int64 a1, int a2, __int64 a3, __int64 a4, QueryContext *a5)
     case 20:
         if (a5->lookup(a5, a3 + a5->keyOffset, a4, str_PCDATA) == 0)
             break;
-        out->handler = element3_2;
+        out->handler = element3;
         return 43;
     case 23:
         out->subMode = 2;
@@ -110,16 +110,16 @@ __int64 element2_2(__int64 a1, int a2, __int64 a3, __int64 a4, QueryContext *a5)
         return 44;
     case 18:
     case 41:
-        out->handler = element7_2;
+        out->handler = element7;
         return 51;
     case 30:
-        out->handler = element7_2;
+        out->handler = element7;
         return 53;
     case 31:
-        out->handler = element7_2;
+        out->handler = element7;
         return 52;
     case 32:
-        out->handler = element7_2;
+        out->handler = element7;
         return 54;
     default:
         break;
@@ -136,17 +136,17 @@ struct Extra
     void* value;
 };
 
-int externalSubset1_2(void** handler, int code, void* a, void* b, Extra c);
+int externalSubset1(void** handler, int code, void* a, void* b, Extra c);
 
 // Installs the default handler, answers code 12 directly and forwards everything else to it.
 int externalSubset0(void** handler, int code, void* a, void* b, Extra c)
 {
-    *handler = (void*)externalSubset1_2;
+    *handler = (void*)externalSubset1;
     if (code == 12)
     {
         return 0x39;
     }
-    return externalSubset1_2(handler, code, a, b, c);
+    return externalSubset1(handler, code, a, b, c);
 }
 }   // namespace ns_externalSubset0
 
@@ -170,13 +170,13 @@ struct Block
     void* slot;         // +0x10  an address, cleared
 };
 
-// XmlPrologStateInitExternalEntity_2  // src: unknown
+// XmlPrologStateInitExternalEntity  // src: unknown
 //
 // Gives a block its callback and drops the address it was holding. The block arrives as the only
 // argument and nothing comes back: the installed address and the cleared qword are the whole effect,
 // and the eight bytes between them keep whatever they had.
 
-void XmlPrologStateInitExternalEntity_2(Block* block)
+void XmlPrologStateInitExternalEntity(Block* block)
 {
     block->entry = externalSubset0;
     memset(&block->slot, 0, sizeof(block->slot));
@@ -187,7 +187,7 @@ void XmlPrologStateInitExternalEntity_2(Block* block)
 namespace ns_prolog1 {
 extern "C" {
 extern const char str_DOCTYPE[];  // "DOCTYPE"
-void doctype0_2();
+void doctype0();
 void xmlrole_error();
 int xmlrole_common(__int64* out, int code);
 }
@@ -217,7 +217,7 @@ int prolog1(__int64* out, int code, __int64 a3, __int64 a4, __int64 a5)
         DocTypeParser* parser = (DocTypeParser*)a5;
         if (parser->isDocType(parser, a3 + 2 * parser->tokenCount, a4, str_DOCTYPE) != 0)
         {
-            *out = (__int64)&doctype0_2;
+            *out = (__int64)&doctype0;
             return 3;
         }
         break;
@@ -234,7 +234,7 @@ int prolog1(__int64* out, int code, __int64 a3, __int64 a4, __int64 a5)
 
 // @f4 0x14244e0d0
 namespace ns_XmlPrologStateInit {
-void create_node_2();
+void create_node();
 
 struct Slot {
     void (*handler)(); // 0x00
@@ -243,14 +243,14 @@ struct Slot {
     uint32_t weight;   // 0x14
     uint32_t extra;    // 0x18
 
-    void XmlPrologStateInit_2();
+    void XmlPrologStateInit();
 };
 
-void Slot::XmlPrologStateInit_2()
+void Slot::XmlPrologStateInit()
 {
     weight = 1;
     extra = 0;
-    handler = create_node_2;
+    handler = create_node;
     memset(&count, 0, 4);
 }
 }   // namespace ns_XmlPrologStateInit

@@ -3,7 +3,7 @@
 #include <intrin.h>
 
 // @f4 0x1407a6c60
-namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathBuilderSafeStraightLine {
+namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathingRequestSafeStraightLine {
 
 struct HeapManager {
     uint32_t field_00;
@@ -59,7 +59,7 @@ uint32_t PathingRequestSafeStraightLine_GetClassType();
 bool PathBuilderSafeStraightLine_BuildPathToSafeStraightLine(CountedRef* target, SharedBlockRef* source);
 
 // Runs a handler on the request object when its type matches the expected one.
-bool AutoRegisterPathBuilderFactory_BuildPath_PathBuilderSafeStraightLine(Handler* handler, const CountedRef& request, SharedBlockRef source)
+bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestSafeStraightLine(Handler* handler, const CountedRef& request, SharedBlockRef source)
 {
     bool handled;
     if (request.object != 0 && request.object->GetTypeId() == PathingRequestSafeStraightLine_GetClassType()) {
@@ -77,4 +77,4 @@ bool AutoRegisterPathBuilderFactory_BuildPath_PathBuilderSafeStraightLine(Handle
 }
 
 
-}   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathBuilderSafeStraightLine
+}   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathingRequestSafeStraightLine

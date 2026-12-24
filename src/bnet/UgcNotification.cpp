@@ -90,15 +90,15 @@ typedef MovableNotificationString<256> NotificationMessage;
 typedef MovableNotificationString<33> NotificationSource;
 typedef MovableNotificationString<10> NotificationCategory;
 
-void bnet_impl_detail_FixedString_ctor_25(NotificationTitle& destination, NotificationTitle&& source);
-void bnet_impl_detail_FixedString_ctor_23(NotificationMessage& destination, NotificationMessage&& source);
-void bnet_impl_detail_FixedString_ctor_27(NotificationSource& destination, NotificationSource&& source);
-void bnet_impl_detail_FixedString_ctor_12(NotificationCategory& destination, NotificationCategory&& source);
+void bnet_impl_detail_FixedString_ctor_char_20(NotificationTitle& destination, NotificationTitle&& source);
+void bnet_impl_detail_FixedString_ctor_char_256(NotificationMessage& destination, NotificationMessage&& source);
+void bnet_impl_detail_FixedString_ctor_char_33(NotificationSource& destination, NotificationSource&& source);
+void bnet_impl_detail_FixedString_ctor_char_10(NotificationCategory& destination, NotificationCategory&& source);
 
 template <>
 inline MovableNotificationString<20>::MovableNotificationString(NotificationTitle&& other)
 {
-    bnet_impl_detail_FixedString_ctor_25(*this, std::move(other));
+    bnet_impl_detail_FixedString_ctor_char_20(*this, std::move(other));
 }
 
 template <>
@@ -106,13 +106,13 @@ inline MovableNotificationString<256>::MovableNotificationString(NotificationMes
 {
     auto& destination = *this;
     auto&& source = std::move(other);
-    bnet_impl_detail_FixedString_ctor_23(destination, std::move(source));
+    bnet_impl_detail_FixedString_ctor_char_256(destination, std::move(source));
 }
 
 template <>
 inline MovableNotificationString<33>::MovableNotificationString(NotificationSource&& other)
 {
-    bnet_impl_detail_FixedString_ctor_27(*this, std::move(other));
+    bnet_impl_detail_FixedString_ctor_char_33(*this, std::move(other));
 }
 
 template <>
@@ -120,7 +120,7 @@ inline MovableNotificationString<10>::MovableNotificationString(NotificationCate
 {
     auto& destination = *this;
     auto&& source = std::move(other);
-    bnet_impl_detail_FixedString_ctor_12(destination, std::move(source));
+    bnet_impl_detail_FixedString_ctor_char_10(destination, std::move(source));
 }
 
 // src: RTTI and reasoned field names

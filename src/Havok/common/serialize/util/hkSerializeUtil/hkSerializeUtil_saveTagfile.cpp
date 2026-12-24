@@ -45,7 +45,7 @@
 //   +0x112..+0x150 hkserializeutil.cpp:671  15 ins  calls ?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z
 //   +0x151..+0x167 hkserializeutil.cpp:667  5 ins
 //   +0x168..+0x16a hkserializeutil.cpp:675  1 ins
-//   +0x16b..+0x1c6 hkserializeutil.cpp:677  19 ins  calls ?getContents@hkDataWorldNative@@UEBA?AVhkDataObject@@XZ, qword ptr [rip -> hkSerializeUtil_saveTagfile_data_2]
+//   +0x16b..+0x1c6 hkserializeutil.cpp:677  19 ins  calls ?getContents@hkDataWorldNative@@UEBA?AVhkDataObject@@XZ, qword ptr [rip -> hkSerializeUtil_saveTagfile_data_hkSerializeUtil_saveTagfile]
 //   +0x1c7..+0x276 hkserializeutil.cpp:681  39 ins  calls ?getContents@hkDataWorldNative@@UEBA?AVhkDataObject@@XZ, qword ptr [rip -> hkSerializeUtil_saveTagfile_data], qword ptr [rax], qword ptr [rax + 0x20], ??1hkDataWorldNative@@UEAA@XZ
 //   +0x277..+0x293 hkserializeutil.cpp:685  9 ins
 //   +0x294..+0x2b0 hkserializeutil.cpp:684  6 ins  calls ??1hkDataWorldNative@@UEAA@XZ

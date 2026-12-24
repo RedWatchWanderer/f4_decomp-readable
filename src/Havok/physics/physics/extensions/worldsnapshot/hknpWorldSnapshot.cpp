@@ -1,4 +1,5 @@
 // Functions of Havok/physics/physics/extensions/worldsnapshot/hknpWorldSnapshot in the original source (src: PDB 1.10.155).
+#define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
@@ -12,21 +13,21 @@
 namespace ns_hknpWorldSnapshot_save_char {
 extern void hkOstream_ctor_char(uint64_t, uint64_t);
 extern void hkOstream_dtor(uint64_t);
-extern void hknpWorldSnapshot_save_hkStreamWriter_hkSerializeUtil_SaveOptions(uint64_t, uint64_t, uint64_t, uint64_t);
+extern void hknpWorldSnapshot_save_hkStreamWriter(uint64_t, uint64_t, uint64_t, uint64_t);
 
 uint64_t hknpWorldSnapshot_save_char(uint64_t argument1,uint64_t argument2,uint64_t argument3)
 {
   uint8_t buffer28 [24];
 
   hkOstream_ctor_char((uint64_t)(buffer28), (uint64_t)(argument3));
-  hknpWorldSnapshot_save_hkStreamWriter_hkSerializeUtil_SaveOptions((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(*(uint64_t *)&buffer28[16]), (uint64_t)(0));
+  hknpWorldSnapshot_save_hkStreamWriter((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(*(uint64_t *)&buffer28[16]), (uint64_t)(0));
   hkOstream_dtor((uint64_t)(buffer28));
   return argument2;
 }
 }   // namespace ns_hknpWorldSnapshot_save_char
 
 // @f4 0x141dd8290
-namespace ns_hknpWorldSnapshot_save_hkStreamWriter_hkSerializeUtil_SaveOptions {
+namespace ns_hknpWorldSnapshot_save_hkStreamWriter {
 // src: PC_PDB_2019 0x141dd8290 (hknpWorldSnapshot::save)
 
 class hkStreamWriter;
@@ -43,7 +44,7 @@ public:
 };
 
 extern hkBuiltinTypeRegistry* hkSingleton_hkBuiltinTypeRegistry_s_instance;   // hkSingleton<hkBuiltinTypeRegistry>::s_instance
-extern const hkClass hknpWorldSnapshotClass_2;            // hknpWorldSnapshotClass
+extern const hkClass hknpWorldSnapshotClass;            // hknpWorldSnapshotClass
 
 namespace hkSerializeUtil
 {
@@ -108,9 +109,9 @@ public:
 hkResult hknpWorldSnapshot::save(hkStreamWriter* writer, hkSerializeUtil::SaveOptions options) const throw()
 {
     ObjectConverter converter(hkSingleton_hkBuiltinTypeRegistry_s_instance->getVtableClassRegistry());
-    return hkSerializeUtil::saveTagfile(this, hknpWorldSnapshotClass_2, writer, converter.asListener(), options);
+    return hkSerializeUtil::saveTagfile(this, hknpWorldSnapshotClass, writer, converter.asListener(), options);
 }
-}   // namespace ns_hknpWorldSnapshot_save_hkStreamWriter_hkSerializeUtil_SaveOptions
+}   // namespace ns_hknpWorldSnapshot_save_hkStreamWriter
 
 // @f4 0x141dd86e0
 namespace ns_synchronizeBody {
@@ -230,6 +231,75 @@ namespace
     }
 }
 }   // namespace ns_synchronizeBody
+
+// @f4 0x141dd8850
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+namespace ns_synchronizeMotion {
+#define HK_DISABLE_MATH_CONSTRUCTORS
+
+// Layout from the game's PDB (hknpMotion, size 0x80) via tools\pdb_types.py.
+struct hknpBodyId
+{
+	hkUint32 m_value;
+};
+
+struct hknpSolverId
+{
+	hkUint32 m_value;
+};
+
+struct hknpMotionPropertiesId
+{
+	hkUint16 m_value;
+};
+
+struct hknpMotion
+{
+	hkVector4f m_centerOfMassAndMassFactor;			// 0x00
+	hkQuaternionf m_orientation;					// 0x10
+	hkHalf m_inverseInertia[4];						// 0x20
+	hknpBodyId m_firstAttachedBodyId;				// 0x28
+	hknpSolverId m_solverId;						// 0x2c
+	hkHalf m_linearVelocityCage[3];					// 0x30
+	hkHalf m_integrationFactor;						// 0x36
+	hknpMotionPropertiesId m_motionPropertiesId;	// 0x38
+	hkHalf m_maxLinearAccelerationDistancePerStep;	// 0x3a
+	hkHalf m_maxRotationToPreventTunneling;			// 0x3c
+	hkUint8 m_cellIndex;							// 0x3e
+	hkUint8 m_spaceSplitterWeight;					// 0x3f
+	hkVector4f m_linearVelocity;					// 0x40
+	hkVector4f m_angularVelocity;					// 0x50
+	hkVector4f m_previousStepLinearVelocity;		// 0x60
+	hkVector4f m_previousStepAngularVelocity;		// 0x70
+};
+
+// PDB name: anonymous namespace::synchronizeMotion (hknpWorldSnapshot.cpp:45-53):
+// copies the motion but keeps the destination's m_solverId and m_firstAttachedBodyId.
+// The copy loop is hkString::memCpy16NonEmpty (Havok 2014.1 hkString.inl:44).
+// src: PC_PDB_2019 0x141dd8850
+void synchronizeMotion( const hknpMotion& sourceMotion, hknpMotion& destMotion )
+{
+	const hknpSolverId solverId = destMotion.m_solverId;
+	const hknpBodyId firstAttachedBodyId = destMotion.m_firstAttachedBodyId;
+	hknpSolverId* dstSolverId = &destMotion.m_solverId;
+	hknpBodyId* dstFirstAttachedBodyId = &destMotion.m_firstAttachedBodyId;
+	{
+		const hkVector4f* s = &sourceMotion.m_centerOfMassAndMassFactor;
+		hkVector4f* d = &destMotion.m_centerOfMassAndMassFactor;
+		int n = 8;
+		do
+		{
+			*d = *s;
+			++d;
+			++s;
+		}
+		while ( --n > 0 );
+	}
+	*dstFirstAttachedBodyId = firstAttachedBodyId;
+	*dstSolverId = solverId;
+}
+}   // namespace ns_synchronizeMotion
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141dd8890
 namespace ns_hkArrayUtil_constructWithCopy_ObjectConverter_ReplacedGeometry {
@@ -914,7 +984,7 @@ struct Element
 
 // src: Havok (hkArrayBase<T>)
 template <class T>
-class hkArrayBase141dd8f20
+class LocalHkArrayBase
 {
 public:
     int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
@@ -932,7 +1002,7 @@ public:
     int m_capacityAndFlags;    // 0c
 };
 
-template class hkArrayBase141dd8f20<Element>;
+template class LocalHkArrayBase<Element>;
 }   // namespace ns_hkArrayBase_ObjectConverter_ReplacedGeometry_pushBack
 
 // @f4 0x141dd8f80
@@ -967,3 +1037,339 @@ void hkArray::hkArrayBase_hknpBody_pushBack(void* allocator, const Elem* value) 
     ++size;
 }
 }   // namespace ns_hkArrayBase_hknpBody_pushBack
+
+// @f4 0x141dd9060
+#pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+namespace ns_ObjectConverter_addObjectCallback {
+#define HK_DISABLE_MATH_CONSTRUCTORS
+#define HK_DISABLE_ALL_MATH_CONSTRUCTORS
+
+// src: PC_PDB_2019
+class hkClass
+{
+public:
+    const char* getName() const;
+    hkBool isSuperClass(const hkClass& klass) const;
+};
+
+extern const hkClass hknpExternMeshShapeClass;
+extern const hkClass hknpDefaultExternMeshShapeGeometryClass;
+
+// src: PC_PDB_2019
+class hkVtableClassRegistry : public hkReferencedObject
+{
+public:
+    virtual void registerVtable(const void* vtable, const hkClass* klass);
+    virtual const hkClass* getClassFromVtable(const void* vtable) const;
+    virtual const hkClass* getClassFromVirtualInstance(const void* object) const;
+};
+
+// src: PC_PDB_2019
+class hkPackfileWriter
+{
+public:
+    class AddObjectListener : public hkReferencedObject
+    {
+    public:
+        virtual void addObjectCallback(const void*& p, const hkClass*& k) = 0;
+    };
+};
+
+class hknpShapeProperties;
+
+// src: reasoned shape and composite members from the shape property and welding interfaces
+class __declspec(align(16)) hknpShape : public hkReferencedObject
+{
+protected:
+    hkUint16 m_flags;
+    hkUint8 m_numShapeKeyBits;
+    hkUint8 m_dispatchType;
+    float m_convexRadius;
+    hkUint64 m_userData;
+    hkRefPtr<hknpShapeProperties> m_properties;
+};
+
+// src: PC_PDB_2019 type name and reasoned lookup members
+template <typename T>
+class hknpSparseCompactMap
+{
+    hkArray<hkUint32> m_primaryKeyOffsets;
+    hkArray<T> m_values;
+    int m_secondaryKeyBits;
+};
+
+class hknpCompositeShape : public hknpShape
+{
+protected:
+    hknpSparseCompactMap<hkUint16> m_edgeWeldingMap;
+    hkUint32 m_shapeTagCodecInfo;
+};
+
+// src: PC_PDB_2019
+class hknpExternMeshShapeGeometry : public hkReferencedObject
+{
+};
+
+class hknpDefaultExternMeshShapeGeometry : public hknpExternMeshShapeGeometry
+{
+public:
+    explicit hknpDefaultExternMeshShapeGeometry(const hknpExternMeshShapeGeometry* geometry) throw(); // Q14: no constructor unwind path in the caller
+
+private:
+    struct Triangle;
+    hkArray<Triangle> m_triangles; // src: reasoned from the triangle query interface
+};
+
+struct hknpExternMeshShapeData;
+
+// src: reasoned names for the geometry and bounding volume constructor arguments
+class hknpExternMeshShape : public hknpCompositeShape
+{
+public:
+    hknpExternMeshShape(const hknpExternMeshShapeGeometry* geometry, const hknpExternMeshShapeData* boundingVolumeData) throw(); // Q14: no constructor unwind path in the caller
+
+    const hknpExternMeshShapeGeometry* m_geometry;
+    hknpExternMeshShapeData* m_boundingVolumeData;
+};
+
+namespace
+{
+
+// src: PC_PDB_2019
+struct ObjectConverter : hkPackfileWriter::AddObjectListener
+{
+    struct ReplacedGeometry
+    {
+        const hknpExternMeshShapeGeometry* m_originalGeometry;
+        const hknpDefaultExternMeshShapeGeometry* m_replacementGeometry;
+
+        hkBool::CompileTimeTrueType operator==(const hkTrait::TypeIsPod&) const;
+    };
+
+    // src: reasoned names for the geometry cache, owned replacements, and class registry
+    hkArray<ReplacedGeometry> m_replacedGeometries;
+    hkArray<const void*> m_replacedShapes;
+    const hkVtableClassRegistry* m_vtableClassRegistry;
+
+    virtual void addObjectCallback(const void*& p, const hkClass*& k);
+};
+
+// src: PC_PDB_2019 0x141dd9060
+void ObjectConverter::addObjectCallback(const void*& p, const hkClass*& k)
+{
+    if (!hknpExternMeshShapeClass.isSuperClass(*k))
+    {
+        return;
+    }
+
+    // Q14: Keep the original object and its bounding volume field available through conversion.
+    const void* originalObject = p;
+    const hknpExternMeshShape* shape = static_cast<const hknpExternMeshShape*>(originalObject);
+    hknpExternMeshShapeData* const& boundingVolumeData = shape->m_boundingVolumeData;
+    const hknpExternMeshShapeGeometry* geometry = shape->m_geometry;
+    const hkClass* geometryClass = m_vtableClassRegistry->getClassFromVirtualInstance(geometry);
+    if (!geometryClass || hkString::strCmp(geometryClass->getName(), hknpDefaultExternMeshShapeGeometryClass.getName()) != 0)
+    {
+        const void* replacementShape = nullptr;
+        const hknpDefaultExternMeshShapeGeometry* replacementGeometry = nullptr;
+        const ptrdiff_t replacedCount = m_replacedGeometries.getSize();
+        // Q14: Track the array index alongside the pointer-sized iteration count.
+        int index = 0;
+        for (ptrdiff_t offset = 0; offset < replacedCount; ++index, ++offset)
+        {
+            if (m_replacedGeometries.begin()[offset].m_originalGeometry == geometry)
+            {
+                replacementGeometry = m_replacedGeometries[index].m_replacementGeometry;
+                break;
+            }
+        }
+
+        if (!replacementGeometry)
+        {
+            replacementGeometry = new hknpDefaultExternMeshShapeGeometry(geometry);
+            const ReplacedGeometry replacement = {geometry, replacementGeometry};
+            m_replacedGeometries.pushBack(replacement);
+        }
+
+        replacementShape = new hknpExternMeshShape(replacementGeometry, boundingVolumeData);
+        m_replacedShapes.pushBack(replacementShape);
+        p = replacementShape;
+    }
+}
+
+}
+}   // namespace ns_ObjectConverter_addObjectCallback
+#pragma pop_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+
+// @f4 0x141dd9260
+namespace ns_hkArray_clearAndDeallocate_ObjectConverter {
+// The Havok container heap allocator; slot 4 frees a buffer.
+struct HeapAllocator {
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void BufFree(void* buffer, int32_t bytes);
+};
+// The allocator instance (hkContainerHeapAllocator::s_alloc).
+extern char hkContainerHeapAllocator_s_alloc[];
+
+// A 16-byte element.
+struct LocalItem {
+    float v[4];
+};
+
+// hkArray<Item>: data, size, capacity (top bit = buffer not owned).
+struct HavokArray {
+    LocalItem* data;  // 00
+    int32_t size;         // 08
+    int32_t capacity;     // 0C
+
+    void hkArray_clearAndDeallocate_ObjectConverter();
+};
+
+// hkArray::clearAndDeallocate.
+void HavokArray::hkArray_clearAndDeallocate_ObjectConverter()
+{
+    size = 0;
+    if (capacity >= 0)
+    {
+        reinterpret_cast<HeapAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(LocalItem)));
+    }
+    data = NULL;
+    capacity = static_cast<int32_t>(0x80000000);
+}
+}   // namespace ns_hkArray_clearAndDeallocate_ObjectConverter
+
+// @f4 0x141dd92e0
+namespace ns_hkArray_pushBack_ObjectConverter {
+extern "C" {
+    extern void hkArrayUtil_reserveMore(void* allocator, void* array, unsigned int itemSize);
+    extern unsigned char hkContainerHeapAllocator_s_alloc;
+}
+
+struct Entry {
+    uint64_t first;
+    uint64_t second;
+};
+
+// src: reasoned name — BSTArray-style append with the packed capacity mask.
+class EntryArray {
+public:
+    void push_back(const Entry* entry);
+
+private:
+    Entry* entries;     // +0x00
+    int size;           // +0x08
+    uint32_t capacity;  // +0x0c
+};
+
+void EntryArray::push_back(const Entry* entry) {
+    if (size == (capacity & 0x3fffffffu)) {
+        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, this, sizeof(Entry));
+    }
+    Entry* dst = entries + size;
+    dst->first = entry->first;
+    dst->second = entry->second;
+    ++size;
+}
+}   // namespace ns_hkArray_pushBack_ObjectConverter
+
+// @f4 0x141dd9340
+namespace ns_hkArray_hknpBody_hkContainerHeapAllocator_pushBack {
+extern unsigned char hkContainerHeapAllocator_s_alloc[];
+
+struct hknpBody
+{
+    unsigned char data[0x90];
+};
+
+struct hkContainerHeapAllocator;
+
+void hkArrayUtil_reserveMore(void*, void*, int);
+
+template <class T, class Allocator>
+class hkArray
+{
+public:
+    void pushBack(const T& e);
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+// src: PC_PDB_2019 0x141dd9340
+template <>
+void hkArray<hknpBody, hkContainerHeapAllocator>::pushBack(const hknpBody& e)
+{
+    if (m_size == (m_capacityAndFlags & 0x3fffffff))
+    {
+        hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, this, sizeof(hknpBody));
+    }
+    hknpBody* dst = m_data + m_size;
+    const unsigned char* src = (const unsigned char*)&e;
+    unsigned char* out = (unsigned char*)dst;
+    for (int i = 9; i > 0; --i)
+    {
+        __m128 value = _mm_load_ps((const float*)src);
+        _mm_store_ps((float*)(out + (src - (const unsigned char*)&e)), value);
+        src += 0x10;
+    }
+    ++m_size;
+}
+}   // namespace ns_hkArray_hknpBody_hkContainerHeapAllocator_pushBack
+
+// @f4 0x141dd9420
+namespace ns_hkArray_hknpConstraintCinfo_hkContainerHeapAllocator_reserve {
+extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
+extern "C" void hkArrayUtil_reserve(int32_t* res, const void** alloc, void* arr, int numElem, int elemSize);
+struct hkArray32 { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
+int32_t* hkArray_hknpConstraintCinfo_hkContainerHeapAllocator_reserve(hkArray32* self, int32_t* res, int numElem) {
+    int cap = self->m_capacityAndFlags & 0x3fffffff;
+    if (cap < numElem) {
+        int cap2 = cap + cap;
+        hkArrayUtil_reserve(res, hkContainerHeapAllocator_s_alloc, self, (numElem < cap2) ? cap2 : numElem, 0x18);
+        return res;
+    }
+    *res = 0;
+    return res;
+}
+}   // namespace ns_hkArray_hknpConstraintCinfo_hkContainerHeapAllocator_reserve
+
+// @f4 0x141dd9480
+namespace ns_hkArray_hknpMotionId_hkContainerHeapAllocator_setSize {
+struct IntegerArray
+{
+    int32_t* values;
+    int32_t size;
+    int32_t capacityAndFlags;
+
+    void hkArray_hknpMotionId_hkContainerHeapAllocator_setSize(int32_t newSize);
+};
+
+struct ArrayAllocator;
+extern ArrayAllocator hkContainerHeapAllocator_s_alloc;
+
+struct ReserveResult
+{
+    int32_t status;
+};
+
+void hkArrayUtil_reserve(ReserveResult* result, ArrayAllocator* allocator, IntegerArray* array,
+                   int32_t capacity, int32_t elementSize);
+
+void IntegerArray::hkArray_hknpMotionId_hkContainerHeapAllocator_setSize(int32_t newSize)
+{
+    const int32_t capacity = capacityAndFlags & 0x3fffffff;
+    if (capacity < newSize)
+    {
+        ReserveResult result;
+        const int32_t doubled = capacity * 2;
+        const int32_t newCapacity = newSize < doubled ? doubled : newSize;
+        hkArrayUtil_reserve(&result, &hkContainerHeapAllocator_s_alloc, this, newCapacity, sizeof(*values));
+    }
+    size = newSize;
+}
+}   // namespace ns_hkArray_hknpMotionId_hkContainerHeapAllocator_setSize

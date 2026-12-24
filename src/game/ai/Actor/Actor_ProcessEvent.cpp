@@ -96,7 +96,7 @@ struct HasRagdollFunctor {
   bool bHasRagdoll;
 };
 }
-extern void BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_HasRagdollFunctor(BSAnimationGraphManager *self, RagdollSystemUtils::HasRagdollFunctor &arFunctor);
+extern void BSAnimationGraphManager_ForEachAnimationGraph_HasRagdollFunctor(BSAnimationGraphManager *self, RagdollSystemUtils::HasRagdollFunctor &arFunctor);
 
 // Slots 4 and 17 supply the graph manager and the Boolean variable reader.
 class GraphAccess {
@@ -122,7 +122,7 @@ public:
   template <class Functor> void ForEachAnimationGraph(Functor &arFunctor) const {
     AnimationGraphManagerPtr spmanager;
     if (GetAnimationGraphManagerImpl(spmanager))
-      BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_HasRagdollFunctor(spmanager.pPtr, arFunctor);
+      BSAnimationGraphManager_ForEachAnimationGraph_HasRagdollFunctor(spmanager.pPtr, arFunctor);
   }
   bool GetGraphVariableBool(unsigned int aGraphVarId) const {
     bool bvalue = false;
@@ -193,10 +193,10 @@ extern bool Actor_GetTransformFromGraph(Actor const *self);
 extern bool Actor_ShouldBeRagdolled(Actor const *self);
 extern NiPoint3 &Actor_GetActorRotation(Actor const *self, NiPoint3 &arRotation);
 extern void Actor_AdjustSpeedToSyncToFurnitureEntry(Actor *self, float &arfSpeedToAdjust);
-extern void StoreMovementDeltaDerivedInfoOnProcess_Actor_float_NiPoint3_NiPoint3(Actor const &arActor, float afTimeDelta, NiPoint3 const &arMoveDelta,
+extern void StoreMovementDeltaDerivedInfoOnProcess(Actor const &arActor, float afTimeDelta, NiPoint3 const &arMoveDelta,
                           NiPoint3 const &arAngleDelta);
 
-extern VATS *BSTSingletonSDMBase_pinstanceS_57;
+extern VATS *BSTSingletonSDMBase_pinstanceS_VATS;
 extern float appTimer_fDelta;
 extern BSFixedString IMovementMotionDrivenControl_TypeString;
 extern Actor *TESObjectREFR_pPlayerRefr;
@@ -234,7 +234,7 @@ BSEventNotifyControl ActorTransformSink::ProcessEvent(const BSTransformDeltaEven
   arEventC.nimTransformC.m_Rotate.ToEulerAnglesZXY(niprotation.z, niprotation.x, niprotation.y);
   __declspec(align(16)) NiPoint3A delta(NiPoint3::ZERO);
   const float fsecondsDelta = appTimer_fDelta;
-  const float ftimeDelta = VATS_GetUpdateMult(BSTSingletonSDMBase_pinstanceS_57, AsActor()) * fsecondsDelta;
+  const float ftimeDelta = VATS_GetUpdateMult(BSTSingletonSDMBase_pinstanceS_VATS, AsActor()) * fsecondsDelta;
   if (fabsf(arEventC.nimTransformC.m_Translate.x) > 1000.0f || fabsf(arEventC.nimTransformC.m_Translate.y) > 1000.0f ||
       fabsf(arEventC.nimTransformC.m_Translate.z) > 1000.0f)
     delta = NiPoint3::UNIT_Z;
@@ -359,7 +359,7 @@ BSEventNotifyControl ActorTransformSink::ProcessEvent(const BSTransformDeltaEven
     if ((GetGraphVariableImpl(1, bupdatedAnimationDriven) && bupdatedAnimationDriven) ||
         (GetGraphVariableImpl(0, bupdatedAnimationDriven) && bupdatedAnimationDriven) ||
         (GetGraphVariableImpl(7, bupdatedAnimationDriven) && bupdatedAnimationDriven) || GetGraphVariableBool(8))
-      StoreMovementDeltaDerivedInfoOnProcess_Actor_float_NiPoint3_NiPoint3(*AsActor(), ftimeDelta, delta, niprotation);
+      StoreMovementDeltaDerivedInfoOnProcess(*AsActor(), ftimeDelta, delta, niprotation);
     Methods(*AsActor())->ModifyMovementDelta(AsActor(), ftimeDelta, delta, niprotation);
     static_cast<NiPoint3 &>(delta) += moveData.TweenerData.Velocity * ftimeDelta;
     niprotation += moveData.TweenerData.RotationSpeed * ftimeDelta;

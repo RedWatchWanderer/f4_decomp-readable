@@ -122,7 +122,7 @@ extern class TESForm *TESForm_GetFormByNumericID(unsigned int aiSearchID);
 extern bool TESObjectREFR_IsSpline(TESObjectREFR const *self);
 extern bool PowerUtils_ItemIsPowerReceiver(class TESObjectREFR const &arRefr);
 extern bool PowerUtils_IsWithinRadiatorRange(class TESObjectREFR &arRadiator, class TESObjectREFR &arCheck);
-extern bool BSTBTreePolicy_SetAtImpl_TESObjectREFR_TESObjectREFR(RefSet *self, class TESObjectREFR *const &arKey,
+extern bool BSTBTreePolicy_SetAtImpl_TESObjectREFR_BSTScrapSet(RefSet *self, class TESObjectREFR *const &arKey,
                           class TESObjectREFR *const &arValue);
 extern void PowerUtils_ConnectToRadiator(class TESObjectREFR &arPowerRadiator, class TESObjectREFR &arReceiver,
                           Workshop::ExtraData &arExtra);
@@ -133,7 +133,7 @@ struct Node {
 };
 
 // The three trees call the same policy destructor on their headers.
-extern void BSTBTreePolicy_dtor_HeightFieldCaster(RefSet *);
+extern void BSTBTreePolicy_dtor_TESObjectREFR_BSTScrapSet(RefSet *);
 struct RefSet : BSTObjectArenaScrapAlloc {
   unsigned uiActiveEntry, uiAllocatedSize;
   Node *root, *freeNodes;
@@ -148,7 +148,7 @@ struct RefSet : BSTObjectArenaScrapAlloc {
     node->children[0] = 0;
     root = node;
   }
-  ~RefSet() { BSTBTreePolicy_dtor_HeightFieldCaster(this); }
+  ~RefSet() { BSTBTreePolicy_dtor_TESObjectREFR_BSTScrapSet(this); }
   bool contains(TESObjectREFR *key) const {
     for (Node *node = root; node;) {
       unsigned begin = 0, end = node->size;
@@ -180,23 +180,23 @@ struct AddConnection {
   TESObjectREFR *item;
   Workshop::ExtraData *extra;
 };
-extern int BSTBTreePolicy_IterateNode_Workshop_5(Node *, CollectAdditions *const &);
-extern int BSTBTreePolicy_IterateNode_Workshop(Node *, RemoveConnection *const &);
-extern int BSTBTreePolicy_IterateNode_Workshop_4(Node *, AddConnection *const &);
+extern int BSTBTreePolicy_IterateNode_lambda_9fa51917(Node *, CollectAdditions *const &);
+extern int BSTBTreePolicy_IterateNode_lambda_06d9d0e3(Node *, RemoveConnection *const &);
+extern int BSTBTreePolicy_IterateNode_lambda_9c9d2e4e(Node *, AddConnection *const &);
 static __forceinline void VisitAdditions(Node *node, AddConnection *const &visitor) {
   if (node && node->size) {
     unsigned count = node->size;
     Node **child = node->children;
     TESObjectREFR **key = node->keys;
     do {
-      if (*child && BSTBTreePolicy_IterateNode_Workshop_4(*child, visitor) != 1)
+      if (*child && BSTBTreePolicy_IterateNode_lambda_9c9d2e4e(*child, visitor) != 1)
         return;
       PowerUtils_ConnectToRadiator(*visitor->item, **key, *visitor->extra);
       ++key;
       ++child;
     } while (--count);
     if (*child)
-      BSTBTreePolicy_IterateNode_Workshop_4(*child, visitor);
+      BSTBTreePolicy_IterateNode_lambda_9c9d2e4e(*child, visitor);
   }
 }
 namespace PowerUtils {
@@ -217,20 +217,20 @@ void UpdateMovingWirelessItem(TESObjectREFR &arItem, Workshop::ExtraData &arExtr
         if (padjRefr && !TESForm_GetFormByNumericID(connection.uiConnector) &&
             !couldBePoweredSet.contains(padjRefr) && !TESObjectREFR_IsSpline(padjRefr) &&
             PowerUtils_ItemIsPowerReceiver(*padjRefr) && !PowerUtils_IsWithinRadiatorRange(arItem, *padjRefr))
-          BSTBTreePolicy_SetAtImpl_TESObjectREFR_TESObjectREFR(&deferredRemovalSet, padjRefr, padjRefr);
+          BSTBTreePolicy_SetAtImpl_TESObjectREFR_BSTScrapSet(&deferredRemovalSet, padjRefr, padjRefr);
       }
       RefSet deferredAdditionSet;
       {
         CollectAdditions collect = {&myGridConnectionsA, &deferredAdditionSet};
         CollectAdditions *visitor = &collect;
         if (couldBePoweredSet.root)
-          BSTBTreePolicy_IterateNode_Workshop_5(couldBePoweredSet.root, visitor);
+          BSTBTreePolicy_IterateNode_lambda_9fa51917(couldBePoweredSet.root, visitor);
       }
       {
         RemoveConnection remove = {&arExtra, &arItem};
         RemoveConnection *visitor = &remove;
         if (deferredRemovalSet.root)
-          BSTBTreePolicy_IterateNode_Workshop(deferredRemovalSet.root, visitor);
+          BSTBTreePolicy_IterateNode_lambda_06d9d0e3(deferredRemovalSet.root, visitor);
       }
       {
         AddConnection add = {&arItem, &arExtra};

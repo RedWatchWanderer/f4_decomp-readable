@@ -10,7 +10,7 @@
 #include "BSSpinLock.h"
 
 // @f4 0x1425fe900
-namespace ns_bnet_SessionAuthResult_ctor_bnet_SessionAuthResult {
+namespace ns_bnet_SessionAuthResult_ctor {
 class StringBuffer
 {
 public:
@@ -23,7 +23,7 @@ private:
 
 namespace bnet
 {
-namespace bnet_SessionExternalAccountInfo_ctor_bnet_SessionExternalAccountInfo
+namespace bnet_SessionExternalAccountInfo_ctor
 {
 class SessionExternalAccountInfo
 {
@@ -36,7 +36,7 @@ private:
 };
 }
 
-using bnet_SessionExternalAccountInfo_ctor_bnet_SessionExternalAccountInfo::SessionExternalAccountInfo;
+using bnet_SessionExternalAccountInfo_ctor::SessionExternalAccountInfo;
 
 namespace _impl
 {
@@ -72,10 +72,10 @@ private:
 
     void Copy(const FixedString& other)
     {
-        bnet_impl_detail_FixedString_Append_3(other.Data(), other.length);
+        bnet_impl_detail_FixedString_Append_40_uint64(other.Data(), other.length);
     }
 
-    void bnet_impl_detail_FixedString_Append_3(const char* data, uint64_t size);
+    void bnet_impl_detail_FixedString_Append_40_uint64(const char* data, uint64_t size);
     void Append(const char* data, uint64_t size);
 
     std::vector<Char, Allocator> overflow;
@@ -131,10 +131,10 @@ SessionAuthResult::SessionAuthResult(const SessionAuthResult& other)
 {
 }
 }
-}   // namespace ns_bnet_SessionAuthResult_ctor_bnet_SessionAuthResult
+}   // namespace ns_bnet_SessionAuthResult_ctor
 
 // @f4 0x1425fea60
-namespace ns_bnet_SessionAuthResult_ctor_void {
+namespace ns_bnet_SessionAuthResult_ctor_2 {
 // bnet::SessionAuthResult  // src: PDB 1.10.155
 struct SessionAuthResult
 {
@@ -197,10 +197,10 @@ struct SessionAuthResult
     volatile __int64 m_detail3;
     volatile char m_detailValid;
 
-    SessionAuthResult* bnet_SessionAuthResult_ctor_void();
+    SessionAuthResult* bnet_SessionAuthResult_ctor_2();
 };
 
-SessionAuthResult* SessionAuthResult::bnet_SessionAuthResult_ctor_void()
+SessionAuthResult* SessionAuthResult::bnet_SessionAuthResult_ctor_2()
 {
     m_status = 0;
     m_statusEnd = 0;
@@ -263,7 +263,7 @@ SessionAuthResult* SessionAuthResult::bnet_SessionAuthResult_ctor_void()
 
     return this;
 }
-}   // namespace ns_bnet_SessionAuthResult_ctor_void
+}   // namespace ns_bnet_SessionAuthResult_ctor_2
 
 // @f4 0x1425ff040
 namespace ns_bnet_SessionAuthResult_dtor {
@@ -401,10 +401,10 @@ struct Object5
     unsigned char m20;
 };
 
-extern "C" void* bnet_impl_detail_FixedString_Append_BSModsManager_10(Object5*, void*, void*);
-extern "C" void* bnet_impl_detail_FixedString_Append_3(void*, void*, void*);
+extern "C" void* bnet_impl_detail_FixedString_Append_64_uint64(Object5*, void*, void*);
+extern "C" void* bnet_impl_detail_FixedString_Append_40_uint64(void*, void*, void*);
 extern "C" void* bnet_SessionExternalAccountInfo_operator_assign(void*, void*);
-extern "C" void* bnet_impl_detail_FixedString_Append_15(Object*, void*, void*);
+extern "C" void* bnet_impl_detail_FixedString_Append_2000_uint64(Object*, void*, void*);
 
 void* bnet_SessionAuthResult_operator_assign(Object* apArg1, Object2* apArg2)
 {
@@ -431,7 +431,7 @@ void* bnet_SessionAuthResult_operator_assign(Object* apArg1, Object2* apArg2)
     {
         value = &apArg2->m20;
     }
-    result = bnet_impl_detail_FixedString_Append_15(apArg1, value, apArg2->m18);
+    result = bnet_impl_detail_FixedString_Append_2000_uint64(apArg1, value, apArg2->m18);
     apArg1->m7f0 = apArg2->m7f0;
     apArg1->m7f8 = apArg2->m7f8;
     result2 = bnet_SessionExternalAccountInfo_operator_assign(&apArg1->m800, &apArg2->m800);
@@ -463,7 +463,7 @@ L_b0:
     {
         value6 = &apArg2->m958;
     }
-    result3 = bnet_impl_detail_FixedString_Append_3(sub, value6, apArg2->m950);
+    result3 = bnet_impl_detail_FixedString_Append_40_uint64(sub, value6, apArg2->m950);
     sub2 = (Object4*)&apArg1->m980;
     sub2->m18 = 0;
     sub2->m20 = 0;
@@ -473,7 +473,7 @@ L_b0:
     {
         value9 = &apArg2->m9a0;
     }
-    result4 = bnet_impl_detail_FixedString_Append_3(sub2, value9, apArg2->m998);
+    result4 = bnet_impl_detail_FixedString_Append_40_uint64(sub2, value9, apArg2->m998);
     sub3 = (Object5*)&apArg1->m9c8;
     sub3->m18 = 0;
     sub3->m20 = 0;
@@ -484,7 +484,7 @@ L_b0:
     {
         value12 = &apArg2->m9e8;
     }
-    result5 = bnet_impl_detail_FixedString_Append_BSModsManager_10(sub3, value12, value13);
+    result5 = bnet_impl_detail_FixedString_Append_64_uint64(sub3, value12, value13);
     return apArg1;
 }
 }   // namespace ns_bnet_SessionAuthResult_operator_assign

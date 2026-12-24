@@ -5,17 +5,17 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x1414b0100
-namespace ns_hkStringPtr_ctor_void {
+namespace ns_hkStringPtr_ctor {
 struct Pointer {
     void* ptr;
 };
 
-Pointer* hkStringPtr_ctor_void(Pointer* ptr)
+Pointer* hkStringPtr_ctor(Pointer* ptr)
 {
     ptr->ptr = nullptr;
     return ptr;
 }
-}   // namespace ns_hkStringPtr_ctor_void
+}   // namespace ns_hkStringPtr_ctor
 
 // @f4 0x1414b0120
 namespace ns_hkStringPtr_ctor_char {
@@ -37,7 +37,7 @@ Object* hkStringPtr_ctor_char(Object* apThis, unsigned __int64 auiArg1, unsigned
 }   // namespace ns_hkStringPtr_ctor_char
 
 // @f4 0x1414b0150
-namespace ns_hkStringPtr_ctor_char_int {
+namespace ns_hkStringPtr_ctor_int {
 // src: reasoned layout: a pointer cleared before assign_hkStringPtr runs
 struct Object {
     void* value;  // 00
@@ -46,21 +46,21 @@ struct Object {
 void assign_hkStringPtr(void* object, void* a, int count);
 
 // src: reasoned; clears the pointer, calls assign_hkStringPtr with the other arguments, returns the object. Name unknown.
-Object* hkStringPtr_ctor_char_int(Object* object, void* a, int count)
+Object* hkStringPtr_ctor_int(Object* object, void* a, int count)
 {
     object->value = 0;
     assign_hkStringPtr(object, a, count);
     return object;
 }
-}   // namespace ns_hkStringPtr_ctor_char_int
+}   // namespace ns_hkStringPtr_ctor_int
 
 // @f4 0x1414b0180
-namespace ns_hkStringPtr_ctor_hkStringPtr {
+namespace ns_hkStringPtr_ctor_2 {
 extern "C" void* assign_hkStringPtr(uint64_t* counter, void* value, int count);
 
 // Initializes a lock-tagged pointer holder to empty and installs the
 // untagged pointer from the source holder.
-uint64_t* hkStringPtr_ctor_hkStringPtr(uint64_t* counter, void** src)
+uint64_t* hkStringPtr_ctor_2(uint64_t* counter, void** src)
 {
     *counter = 0;
     void* value = *src;
@@ -68,7 +68,7 @@ uint64_t* hkStringPtr_ctor_hkStringPtr(uint64_t* counter, void** src)
     assign_hkStringPtr(counter, value, -1);
     return counter;
 }
-}   // namespace ns_hkStringPtr_ctor_hkStringPtr
+}   // namespace ns_hkStringPtr_ctor_2
 
 // @f4 0x1414b01b0
 namespace ns_hkStringPtr_ctor_hkFinishLoadedObjectFlag {
@@ -102,7 +102,7 @@ void* hkStringPtr_operator_assign_char(void* object, void* a)
 }   // namespace ns_hkStringPtr_operator_assign_char
 
 // @f4 0x1414b0210
-namespace ns_hkStringPtr_operator_assign_hkStringPtr {
+namespace ns_hkStringPtr_operator_assign {
 struct Arg1;
 
 struct Arg1
@@ -112,12 +112,12 @@ struct Arg1
 
 void assign_hkStringPtr(unsigned __int64, unsigned __int64, unsigned int);
 
-unsigned __int64 hkStringPtr_operator_assign_hkStringPtr(unsigned __int64 auiArg0, Arg1* apArg1, unsigned int auiArg2)
+unsigned __int64 hkStringPtr_operator_assign(unsigned __int64 auiArg0, Arg1* apArg1, unsigned int auiArg2)
 {
 	assign_hkStringPtr(auiArg0, apArg1->u0 & 0xfffffffffffffffe, (unsigned int)auiArg2 | 0xffffffff);
 	return auiArg0;
 }
-}   // namespace ns_hkStringPtr_operator_assign_hkStringPtr
+}   // namespace ns_hkStringPtr_operator_assign
 
 // @f4 0x1414b0240
 namespace ns_hkStringPtr_getLength {

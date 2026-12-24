@@ -2,10 +2,10 @@
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #define HKMASKALIGN_SPECIAL_MEMBERS
 #define HKVOLATILE_SPECIAL_MEMBERS
-#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_TelekinesisEffect
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_TelekinesisEffect
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "NiPoint3.h"
@@ -1327,7 +1327,7 @@ public:
     uint64_t unk090;
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Q14: a Havok position converted to game units, each component stored through its address
 inline void HavokToNiPoint(const hkVector4f& arPosition, NiPoint3& arPoint)
@@ -1340,8 +1340,8 @@ inline void HavokToNiPoint(const hkVector4f& arPosition, NiPoint3& arPoint)
 // Q14: the thread's memory context switched for the scope of the function
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 

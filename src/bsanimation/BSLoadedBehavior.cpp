@@ -4,17 +4,17 @@
 #include "MemoryManager.h"
 
 // @f4 0x141884360
-namespace ns_LoadedBehavior_ctor_void {
+namespace ns_LoadedBehavior_ctor_BSLoadedBehavior {
 struct Pointer {
     void* ptr;
 };
 
-Pointer* LoadedBehavior_ctor_void(Pointer* ptr)
+Pointer* LoadedBehavior_ctor_BSLoadedBehavior(Pointer* ptr)
 {
     ptr->ptr = nullptr;
     return ptr;
 }
-}   // namespace ns_LoadedBehavior_ctor_void
+}   // namespace ns_LoadedBehavior_ctor_BSLoadedBehavior
 
 // @f4 0x141884380
 namespace ns_LoadedBehavior_ctor_hkbBehaviorGraph {
@@ -61,14 +61,14 @@ public:
 };
 
 // An hkRefPtr<T> (one reference-counted Havok object pointer).  src: reasoned
-struct hkRefPtr_141884380 {
-    hkRefPtr_141884380(hkReferencedObject* pointer);
+struct LocalHkRefPtr {
+    LocalHkRefPtr(hkReferencedObject* pointer);
 
     hkReferencedObject* object;
 };
 
 // src: reasoned (hkRefPtr constructor from a pointer: stores it, then takes a reference)
-hkRefPtr_141884380::hkRefPtr_141884380(hkReferencedObject* pointer) : object(pointer)
+LocalHkRefPtr::LocalHkRefPtr(hkReferencedObject* pointer) : object(pointer)
 {
     if (pointer)
         pointer->addReference();
@@ -76,7 +76,7 @@ hkRefPtr_141884380::hkRefPtr_141884380(hkReferencedObject* pointer) : object(poi
 }   // namespace ns_LoadedBehavior_ctor_hkbBehaviorGraph
 
 // @f4 0x1418843d0
-namespace ns_LoadedBehavior_ctor_LoadedBehavior {
+namespace ns_LoadedBehavior_ctor_BSLoadedBehavior_2 {
 // src: reasoned (Havok hkReferencedObject: the low 16 bits of the word count references, the high 16 bits hold the
 // memory size, 0 for objects that are not reference counted)
 class hkReferencedObject {
@@ -120,19 +120,19 @@ public:
 };
 
 // An hkRefPtr<T> (one reference-counted Havok object pointer).  src: reasoned
-struct hkRefPtr_1418843d0 {
-    hkRefPtr_1418843d0(const hkRefPtr_1418843d0& other);
+struct LocalHkRefPtr {
+    LocalHkRefPtr(const LocalHkRefPtr& other);
 
     hkReferencedObject* object;
 };
 
 // src: reasoned (hkRefPtr copy constructor: copies the pointer, then takes a reference)
-hkRefPtr_1418843d0::hkRefPtr_1418843d0(const hkRefPtr_1418843d0& other) : object(other.object)
+LocalHkRefPtr::LocalHkRefPtr(const LocalHkRefPtr& other) : object(other.object)
 {
     if (other.object)
         other.object->addReference();
 }
-}   // namespace ns_LoadedBehavior_ctor_LoadedBehavior
+}   // namespace ns_LoadedBehavior_ctor_BSLoadedBehavior_2
 
 // @f4 0x141884410
 namespace ns_BSTSmartPointer_hkbBehaviorGraph_BSTSmartPointerHavokRefCount_ctor {
@@ -179,14 +179,14 @@ public:
 };
 
 // An hkRefPtr<T> (one reference-counted Havok object pointer).  src: reasoned
-struct hkRefPtr_141884410 {
-    hkRefPtr_141884410(hkReferencedObject* pointer);
+struct LocalHkRefPtr {
+    LocalHkRefPtr(hkReferencedObject* pointer);
 
     hkReferencedObject* object;
 };
 
 // src: reasoned (hkRefPtr constructor from a pointer: stores it, then takes a reference)
-hkRefPtr_141884410::hkRefPtr_141884410(hkReferencedObject* pointer) : object(pointer)
+LocalHkRefPtr::LocalHkRefPtr(hkReferencedObject* pointer) : object(pointer)
 {
     if (pointer)
         pointer->addReference();

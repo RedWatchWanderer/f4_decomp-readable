@@ -1,353 +1,210 @@
 // Functions of game/script/bindings/BGSActorBindings in the original source (src: PDB 1.10.155).
-#define BSSCRAPARRAY_SPECIAL_MEMBERS
-#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "TESObjectREFR.h"
+#include "TESForm.h"
 #include "BSTArray.h"
-#include "BSScrapArray.h"
 #include <intrin.h>
+#include <stdlib.h>
+#include <new>
 #include "MemoryManager.h"
 
-// @f4 0x1413878b0
-#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_GameScript_mem_Actor_AttachAshPile {
-#define BSTARRAY_SPECIAL_MEMBERS
-#define BSSCRAPARRAY_SPECIAL_MEMBERS
+// @f4 0x14138a330
+namespace ns_GameScript_mem_Actor_RemoveFromAllFactions {
+class BSExtraData;
+class ExtraDataList;
+class TESFaction;
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
+BSExtraData* GetFactionChangesExtraData(const ExtraDataList* list);
+
+// src: symbol (?GetUsesLeveledTemplate@TESActorBaseData@@QEBA_NI@Z)
+class TESActorBaseData
 {
 public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arOther) : uiHandle(arOther.uiHandle) {}
+    bool GetUsesLeveledTemplate(unsigned int depth) const;
 
-    uint32_t uiHandle;   // name is a guess
+    bool IsFlag5() const { return (flags >> 5) & 1; }
+
+    void* vtable;
+    uint32_t flags;
 };
 
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public H {};
-
-struct BSIntrusiveRefCounted
+struct TESNPC_GameScript_mem_Actor_RemoveFromAllFactions
 {
-    BSIntrusiveRefCounted() : uiRefCount(0) {}
-    long uiRefCount;
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint64_t unk38;
+    uint64_t unk40;
+    uint64_t unk48;
+    uint64_t unk50;
+    uint64_t unk58;
+    uint64_t unk60;
+    TESActorBaseData actorData;
 };
 
-struct BSTSmartPointerIntrusiveRefCount;
-template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
-class BSTSmartPointer
+struct FactionSource_GameScript_mem_Actor_RemoveFromAllFactions
+{
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint64_t unk38;
+    uint64_t unk40;
+    uint64_t unk48;
+    uint64_t unk50;
+    uint64_t unk58;
+    uint64_t unk60;
+    uint64_t unk68;
+    uint64_t unk70;
+    uint64_t unk78;
+    uint64_t unk80;
+    uint64_t unk88;
+    uint64_t unk90;
+    uint64_t unk98;
+    uint64_t unkA0;
+    uint64_t unkA8;
+    uint64_t unkB0;
+    uint64_t unkB8;
+};
+
+class GameScript_mem_Actor_RemoveFromAllFactions_
 {
 public:
-    BSTSmartPointer(T* apObject) : pPtr(apObject)
-    {
-        if (pPtr)
-            _InterlockedIncrement(&pPtr->uiRefCount);
-    }
-    ~BSTSmartPointer()
-    {
-        T* pObject = pPtr;
-        if (pObject && _InterlockedDecrement(&pObject->uiRefCount) == 0)
-            delete pObject;
-    }
-    T* pPtr;
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Unk0C();
+    virtual void Unk0D(uint32_t flags);
+
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint64_t unk38;
+    uint64_t unk40;
+    uint64_t unk48;
+    uint64_t unk50;
+    uint64_t unk58;
+    uint64_t unk60;
+    uint64_t unk68;
+    uint64_t unk70;
+    uint64_t unk78;
+    uint64_t unk80;
+    uint64_t unk88;
+    uint64_t unk90;
+    uint64_t unk98;
+    uint64_t unkA0;
+    uint64_t unkA8;
+    uint64_t unkB0;
+    uint64_t unkB8;
+    uint64_t unkC0;
+    uint64_t unkC8;
+    uint64_t unkD0;
+    uint64_t unkD8;
+    uint64_t unkE0;
+    uint64_t unkE8;
+    uint64_t unkF0;
+    uint64_t unkF8;
+    ExtraDataList* extraList;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    typedef BSTArrayAllocatorFunctor<Allocator> Functor;
+BSTArrayBase* BSTArrayBase_ctor(BSTArrayBase* base);
+void BSTArrayBase_dtor(BSTArrayBase* base);
 
-    explicit BSTArray(uint32_t auiReserve)
+// The block of a small array: a flag in the capacity says the items sit in the local buffer.
+struct FactionSmallAllocator
+{
+    // The top bit of the capacity says the items sit in the local buffer.
+    TESFaction** Items() { return ((capacity & 0x80000000) != 0) ? local : data; }
+    bool IsLocal() const { return (int32_t)capacity < 0; }
+
+    uint32_t capacity;
+    union {
+        TESFaction** data;
+        TESFaction* local[128];
+    };
+};
+
+void BSTSmallArrayHeapAllocatorCore_Deallocate(FactionSmallAllocator* allocator);
+
+struct FactionSmallArray
+{
+    FactionSmallArray()
     {
-        InitialReserve(Functor(this), auiReserve, sizeof(T));
+        // Capacity 0, items in the local buffer.
+        allocator.capacity &= 0x80000000;
+        allocator.capacity |= 0x80000000;
+        BSTArrayBase_ctor(&base);
     }
-    ~BSTArray()
+    ~FactionSmallArray()
     {
-        if (this->data) {
-            DestructItems(0, size);
-            this->Deallocate();
-            size = 0;
+        TESFaction** items = allocator.IsLocal() ? allocator.local : allocator.data;
+        if (items) {
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            base.size = 0;
         }
+        BSTArrayBase_dtor(&base);
     }
 
-    T& operator[](uint32_t auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
-
-private:
-    void DestructItems(uint32_t auiIndex, uint32_t auiCount)
+    TESFaction** begin()
     {
-        T* pItems = static_cast<T*>(this->data) + auiIndex;
-        for (uint32_t i = 0; i < auiCount; ++i)
-            pItems[i].~T();
+        return base.size <= 0 ? 0 : allocator.Items();
     }
-};
-
-template <class T>
-class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
-{
-public:
-    explicit BSScrapArray(uint32_t auiReserve) : BSTArray<T, BSScrapArrayAllocator>(auiReserve) {}
-};
-
-template <class T, class U>
-struct BSTTuple
-{
-    T first;
-    U second;
-};
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
-
-class TESFile;
-struct TESFileContainer { TESFile** ppFiles; };
-
-class TESForm : public BaseFormComponent
-{
-public:
-    // Placeholders for TESForm virtual slots this function does not use (keep the slot offsets).
-    virtual void UnknownVirtual008(), UnknownVirtual010(), UnknownVirtual018(), UnknownVirtual020(), UnknownVirtual028(), UnknownVirtual030();
-    virtual void UnknownVirtual038(), UnknownVirtual040(), UnknownVirtual048(), UnknownVirtual050(), UnknownVirtual058(), UnknownVirtual060();
-    virtual void UnknownVirtual068(), UnknownVirtual070(), UnknownVirtual078(), UnknownVirtual080(), UnknownVirtual088(), UnknownVirtual090();
-    virtual void UnknownVirtual098(), UnknownVirtual0A0(), UnknownVirtual0A8(), UnknownVirtual0B0(), UnknownVirtual0B8(), UnknownVirtual0C0();
-    virtual void UnknownVirtual0C8(), UnknownVirtual0D0(), UnknownVirtual0D8(), UnknownVirtual0E0(), UnknownVirtual0E8(), UnknownVirtual0F0();
-    virtual void UnknownVirtual0F8(), UnknownVirtual100(), UnknownVirtual108(), UnknownVirtual110(), UnknownVirtual118(), UnknownVirtual120();
-    virtual void UnknownVirtual128(), UnknownVirtual130(), UnknownVirtual138(), UnknownVirtual140(), UnknownVirtual148(), UnknownVirtual150();
-    virtual void UnknownVirtual158(), UnknownVirtual160(), UnknownVirtual168();
-    virtual bool UnknownVirtual170();   // true for forms that can be used as an ash pile directly (meaning unknown)
-
-    TESFileContainer SourceFiles;     // +08
-    unsigned int iFormFlags;          // +10
-    unsigned int iFormID;             // +14
-    unsigned short sInGameFormFlags;  // +18
-    unsigned char cFormType;          // +1A
-};
-
-class TESObject : public TESForm
-{
-};
-
-namespace BGSMod
-{
-    namespace Template
+    TESFaction** end()
     {
-        class Items : public BaseFormComponent
-        {
-        public:
-            uint64_t uiUnknown08;   // meaning unknown
-            uint64_t uiUnknown10;   // meaning unknown
-            uint64_t uiUnknown18;   // meaning unknown
-        };
-    }
-}
-
-class BGSPreviewTransform : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown08;   // meaning unknown
-};
-
-class BGSSoundTagComponent : public BaseFormComponent
-{
-};
-
-class TESBoundObject : public TESObject
-{
-public:
-    struct BOUND_DATA
-    {
-        uint64_t uiUnknown00;   // meaning unknown
-        uint64_t uiUnknown08;   // meaning unknown
-    };
-
-    BOUND_DATA BoundData;                          // +20
-    BGSMod::Template::Items ObjectTemplate;        // +30
-    BGSPreviewTransform PreviewTransform;          // +50
-    BGSSoundTagComponent SoundTagComponent;        // +60
-};
-
-class BGSKeyword;
-
-class ContainerItemExtra
-{
-public:
-    ~ContainerItemExtra();
-
-    uint64_t uiUnknown00;   // meaning unknown
-    uint64_t uiUnknown08;   // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
-};
-
-// One object picked from a leveled list.
-struct CALCED_OBJECT
-{
-    TESBoundObject* pObj;                                       // +00 name is a guess
-    uint64_t uiUnknown08;                                       // meaning unknown
-    uint32_t uiUnknown10;                                       // meaning unknown
-    ContainerItemExtra ItemExtra;                               // +18 name is a guess
-    uint32_t uiUnknown30;                                       // meaning unknown
-    uint8_t ucUnknown34;                                        // meaning unknown
-    uint8_t ucUnknown35;                                        // meaning unknown
-    uint8_t ucUnknown36;                                        // meaning unknown
-    BSScrapArray<BSTTuple<BGSKeyword*, unsigned int> > KeywordArray;   // +38 name is a guess
-};
-
-enum LeveledListAllBelowForce
-{
-    kAllBelowDefault   // name is a guess
-};
-
-struct INSTANCE_FILTER;
-
-class TESLeveledList : public BaseFormComponent
-{
-public:
-    void CalculateCurrentFormList(unsigned short ausLevel, unsigned short ausCount, BSScrapArray<CALCED_OBJECT>& arCalcedObjects,
-                                  LeveledListAllBelowForce aeAllBelowForce, bool abUseChanceNone,
-                                  INSTANCE_FILTER* apFilter, const char* apOverrideName);
-};
-
-class TESLevItem : public TESBoundObject, public TESLeveledList
-{
-};
-
-class TESObjectREFR : public TESForm
-{
-public:
-    unsigned short GetCalcLevel(bool abAdjustLevel) const;
-    static bool IsAshPile(const TESForm& arForm);
-};
-
-class Actor : public TESObjectREFR
-{
-public:
-    bool GetEssential(bool abOnlyProtected) const;
-    BSPointerHandle<Actor> GetActorHandle();
-};
-
-namespace BSScript
-{
-    namespace ErrorLogger
-    {
-        // Only the values this function uses are named; the names are guesses.
-        enum Severity
-        {
-            kWarning = 1,
-            kError = 2
-        };
+        return base.size <= 0 ? 0 : allocator.Items() + base.size;
     }
 
-    class IVirtualMachine : public BSIntrusiveRefCounted
-    {
-    public:
-        virtual ~IVirtualMachine();
-    };
-}
-
-namespace GameScript
-{
-    void LogFormError(const TESForm* apForm, const char* apMessage, BSScript::IVirtualMachine* apVM,
-                      unsigned int auiStackID, BSScript::ErrorLogger::Severity aeSeverity);
-
-    // A script call run later on the main thread. Field names are guesses.
-    class DelayFunctor : public BSIntrusiveRefCounted
-    {
-    public:
-        DelayFunctor(unsigned int auiStackID) : uiStackID(auiStackID) {}
-        virtual ~DelayFunctor();
-
-        unsigned int uiStackID;
-    };
-}
-
-class GameVM
-{
-public:
-    bool QueuePostRenderCall(const BSTSmartPointer<GameScript::DelayFunctor>& arFunctor);
+    FactionSmallAllocator allocator;
+    BSTArrayBase base;
 };
 
-extern GameVM* BSTSingletonSDMBase_pinstanceS_45;      // GameVM::pinstanceS
-extern TESForm* pAshPile1;     // the default ash pile form (meaning taken from the log messages)
+TESNPC_GameScript_mem_Actor_RemoveFromAllFactions* Actor_GetNPC(GameScript_mem_Actor_RemoveFromAllFactions_* actor);
+FactionSource_GameScript_mem_Actor_RemoveFromAllFactions* Actor_GetActorBase(GameScript_mem_Actor_RemoveFromAllFactions_* actor);
+void FactionUtil_CopyFactionArray(FactionSmallArray* array, uint64_t* source);
+void TESActorBaseData_SetFactionRank(TESActorBaseData* data, TESFaction* faction, int8_t rank);
+void ExtraDataList_AddFactionChangesExtra(ExtraDataList* list);
+void ExtraFactionChanges_ExpelFromAllFactions(BSExtraData* extra, FactionSource_GameScript_mem_Actor_RemoveFromAllFactions* source);
+void Actor_UpdateCachedFactionData(GameScript_mem_Actor_RemoveFromAllFactions_* actor);
 
-enum
+void GameScript_mem_Actor_RemoveFromAllFactions(void* unused1, void* unused2, GameScript_mem_Actor_RemoveFromAllFactions_* actor)
 {
-    kFormTypeLevItem = 0x38   // name is a guess; the leveled item form type
-};
-
-namespace GameScript
-{
-    namespace
-    {
-        // Turns an actor into an ash pile on the main thread. Field names are guesses.
-        class AttachAshPileFunctor : public DelayFunctor
-        {
-        public:
-            AttachAshPileFunctor(const BSPointerHandle<Actor>& ahActor, TESForm* apAshPile,
-                                 BSScript::IVirtualMachine* apVM, unsigned int auiStackID)
-                : DelayFunctor(auiStackID), hActor(ahActor), pAshPile(apAshPile), spVM(apVM)
-            {
-            }
-
-            static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
-
-            BSPointerHandle<Actor> hActor;
-            TESForm* pAshPile;
-            BSTSmartPointer<BSScript::IVirtualMachine> spVM;
-        };
-
-        // src: PC_PDB_2019 0x1413878b0
-        void mem_Actor_AttachAshPile(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, Actor* apSelf, TESForm* arg1)
-        {
-            if (apSelf->GetEssential(false)) {
-                LogFormError(apSelf, "Essential actors cannot be turned into ash piles.", apVM, auiStackID,
-                             BSScript::ErrorLogger::kError);
-                return;
-            }
-
-            TESForm* pAshPile = 0;
-            if (!arg1) {
-                pAshPile = pAshPile1;
-            } else if (arg1->UnknownVirtual170()) {
-                pAshPile = arg1;
-                if (!TESObjectREFR::IsAshPile(*arg1)) {
-                    LogFormError(arg1, "Is not a valid ash pile - using default ash pile instead", apVM, auiStackID,
-                                 BSScript::ErrorLogger::kWarning);
-                    pAshPile = pAshPile1;
-                }
-            } else if (arg1->cFormType == kFormTypeLevItem) {
-                BSScrapArray<CALCED_OBJECT> calcobjA(16);
-                static_cast<TESLevItem*>(arg1)->CalculateCurrentFormList(apSelf->GetCalcLevel(false), 1, calcobjA,
-                                                                        kAllBelowDefault, true, 0, 0);
-                for (uint32_t i = 0; i < calcobjA.size; ++i) {
-                    TESBoundObject* pObj = calcobjA[i].pObj;
-                    if (pObj && TESObjectREFR::IsAshPile(*pObj)) {
-                        pAshPile = calcobjA[i].pObj;
-                        i = calcobjA.size;
-                    }
-                }
-                if (!pAshPile) {
-                    LogFormError(arg1, "Leveled list didn't produce a valid item - using default ash pile instead", apVM,
-                                 auiStackID, BSScript::ErrorLogger::kWarning);
-                    pAshPile = pAshPile1;
-                }
-            } else {
-                LogFormError(arg1, "Does not have 3d or is not a leveled item list and cannot be used as an ash pile", apVM,
-                             auiStackID, BSScript::ErrorLogger::kError);
-                return;
-            }
-
-            if (pAshPile) {
-                if (!BSTSingletonSDMBase_pinstanceS_45->QueuePostRenderCall(
-                        BSTSmartPointer<DelayFunctor>(new AttachAshPileFunctor(apSelf->GetActorHandle(), pAshPile, apVM, auiStackID)))) {
-                    LogFormError(apSelf, "Unable to queue post-render task to turn actor into an ash pile", apVM, auiStackID,
-                                 BSScript::ErrorLogger::kError);
-                }
-            }
+    actor->Unk0D(0x80000000);
+    TESNPC_GameScript_mem_Actor_RemoveFromAllFactions* npc = Actor_GetNPC(actor);
+    if (npc && npc->actorData.IsFlag5() && !npc->actorData.GetUsesLeveledTemplate(0xffffffff)) {
+        FactionSource_GameScript_mem_Actor_RemoveFromAllFactions* source = Actor_GetActorBase(actor);
+        FactionSmallArray factions;
+        FactionUtil_CopyFactionArray(&factions, &source->unkB8);
+        TESFaction** it = factions.begin();
+        TESFaction** end = factions.end();
+        for (; it != end; ++it)
+            TESActorBaseData_SetFactionRank(&npc->actorData, *it, -1);
+    } else {
+        BSExtraData* extra = GetFactionChangesExtraData(actor->extraList);
+        if (!extra) {
+            ExtraDataList_AddFactionChangesExtra(actor->extraList);
+            extra = GetFactionChangesExtraData(actor->extraList);
         }
+        ExtraFactionChanges_ExpelFromAllFactions(extra, Actor_GetActorBase(actor));
     }
+    return Actor_UpdateCachedFactionData(actor);
 }
-}   // namespace ns_GameScript_mem_Actor_AttachAshPile
-#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+}   // namespace ns_GameScript_mem_Actor_RemoveFromAllFactions

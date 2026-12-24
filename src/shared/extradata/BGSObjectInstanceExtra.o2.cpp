@@ -9,7 +9,7 @@
 // @f4 0x14003e510
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_lambda_77bb5691_operator_call {
+namespace ns_BGSObjectInstanceExtra_lambda_77bb5691_operator_call {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
@@ -126,11 +126,11 @@ struct RemoveLambda
     bool* pDone;                      // 18
     ParentMap* pParents;              // 20
 
-    BSContainer::ForEachResult lambda_77bb5691_operator_call(const BGSObjectInstanceExtra::Data& arData) const;
+    BSContainer::ForEachResult BGSObjectInstanceExtra_lambda_77bb5691_operator_call(const BGSObjectInstanceExtra::Data& arData) const;
 };
 
 // src: PC_PDB_2019 0x14003e510
-BSContainer::ForEachResult RemoveLambda::lambda_77bb5691_operator_call(const BGSObjectInstanceExtra::Data& arData) const
+BSContainer::ForEachResult RemoveLambda::BGSObjectInstanceExtra_lambda_77bb5691_operator_call(const BGSObjectInstanceExtra::Data& arData) const
 {
     TESForm* pForm = TESForm_GetFormByNumericID(arData.uiFormID);
     if (pForm && pForm->cFormType == 0x90 && !(bool)((pForm->iFormFlags >> 7) & 1))
@@ -164,6 +164,6 @@ BSContainer::ForEachResult RemoveLambda::lambda_77bb5691_operator_call(const BGS
     }
     return *pDone ? BSContainer::STOP : BSContainer::CONTINUE;
 }
-}   // namespace ns_lambda_77bb5691_operator_call
+}   // namespace ns_BGSObjectInstanceExtra_lambda_77bb5691_operator_call
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

@@ -90,7 +90,7 @@ uint32_t MaskDwordAtCByFFF(const uint32_t* fields) {
 }   // namespace ns_Umbra_Portal_getVertexCount
 
 // @f4 0x1428e4310
-namespace ns_Umbra_Portal_getQuad {
+namespace ns_Umbra_Portal_getQuad_Vector3 {
 struct QuadPoint {
     float coord[3];
 
@@ -125,7 +125,7 @@ static float interpolate(float low, float high, float weight) {
     return (1.0f - weight) * low + weight * high;
 }
 
-void Umbra_Portal_getQuad(const PackedQuad& packed, const QuadPoint& low, const QuadPoint& high,
+void Umbra_Portal_getQuad_Vector3(const PackedQuad& packed, const QuadPoint& low, const QuadPoint& high,
                    float margin, QuadPoint& first, QuadPoint& second, QuadPoint& third, QuadPoint& fourth) {
     QuadWeights weights;
     float t;
@@ -152,7 +152,7 @@ void Umbra_Portal_getQuad(const PackedQuad& packed, const QuadPoint& low, const 
     fourth = first;
     fourth.coord[middle] = third.coord[middle];
 }
-}   // namespace ns_Umbra_Portal_getQuad
+}   // namespace ns_Umbra_Portal_getQuad_Vector3
 
 // @f4 0x14290a130
 namespace ns_Umbra_Portal_getIntMinMax_Umbra_Vector4i {

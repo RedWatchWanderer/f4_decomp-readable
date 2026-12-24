@@ -5,7 +5,7 @@
 #include <emmintrin.h>
 
 // @f4 0x141ecda60
-namespace ns_hkbCharacterControllerModifier_ctor_void {
+namespace ns_hkbCharacterControllerModifier_ctor {
 // src: PC_PDB_2019 0x141ecda60 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
@@ -55,23 +55,23 @@ hkbCharacterControllerModifier::hkbCharacterControllerModifier()
     (&m_gravity.unk00)[0] = g_vectorfConstants_2_m128_f32_0;
     m_isInitialVelocityAdded.unk00 = 0;
 }
-}   // namespace ns_hkbCharacterControllerModifier_ctor_void
+}   // namespace ns_hkbCharacterControllerModifier_ctor
 
 // @f4 0x141ecdae0
-namespace ns_hkbCharacterControllerModifier_ctor_hkbCharacterControllerModifier {
-class hkbNode_ctor_hkbNode_
+namespace ns_hkbCharacterControllerModifier_ctor_2 {
+class hkbNode_ctor_
 {
 public:
-    hkbNode_ctor_hkbNode_(const hkbNode_ctor_hkbNode_& other) throw();
-    virtual ~hkbNode_ctor_hkbNode_();
+    hkbNode_ctor_(const hkbNode_ctor_& other) throw();
+    virtual ~hkbNode_ctor_();
 
     char pad08[0x50 - 0x08];
 };
 
-class hkbModifier : public hkbNode_ctor_hkbNode_
+class hkbModifier : public hkbNode_ctor_
 {
 public:
-    hkbModifier(const hkbModifier& other) : hkbNode_ctor_hkbNode_(other), enable(other.enable) {}
+    hkbModifier(const hkbModifier& other) : hkbNode_ctor_(other), enable(other.enable) {}
     virtual ~hkbModifier();
 
     uint8_t enable;                 // 0x50
@@ -118,7 +118,7 @@ hkbCharacterControllerModifier::hkbCharacterControllerModifier(const hkbCharacte
     m_isInitialVelocityAdded = 0;
     hkString_memCpy(&m_controlData, &mod.m_controlData, 0x2e);
 }
-}   // namespace ns_hkbCharacterControllerModifier_ctor_hkbCharacterControllerModifier
+}   // namespace ns_hkbCharacterControllerModifier_ctor_2
 
 // @f4 0x141ecdb60
 namespace ns_hkbCharacterControllerModifier_activate {
@@ -180,7 +180,7 @@ namespace ns_hkbCharacterControllerModifier_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkbCharacterControllerModifier_ctor_hkbCharacterControllerModifier(uint64_t, uint64_t);
+extern void hkbCharacterControllerModifier_ctor(uint64_t, uint64_t);
 
 void hkbCharacterControllerModifier_cloneNode(uint64_t argument1)
 {
@@ -191,7 +191,7 @@ void hkbCharacterControllerModifier_cloneNode(uint64_t argument1)
   if (value1 == 0) {
     return;
   }
-  hkbCharacterControllerModifier_ctor_hkbCharacterControllerModifier((uint64_t)(value1), (uint64_t)(argument1));
+  hkbCharacterControllerModifier_ctor((uint64_t)(value1), (uint64_t)(argument1));
   return;
 }
 }   // namespace ns_hkbCharacterControllerModifier_cloneNode
@@ -202,7 +202,7 @@ namespace ns_hkbCharacterControllerModifier_modify {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern unsigned int hkMonitorStream_m_instance;  // TLS slot of the thread's monitor stream
-extern const char string_92[];  // "Et" (end timer)
+extern const char str_Et[];  // "Et" (end timer)
 
 struct hkMonitorStream
 {
@@ -257,7 +257,7 @@ void hkbCharacterControllerModifier::modify(const hkbContext& context, hkbGenera
 {
     hkMonitorStream::getInstance().Marker("TtCharacterControllerModifier");
     hkbCharacterControllerModifierUtils::characterControllersModifierModify(*this, inOut);
-    hkMonitorStream::getInstance().Marker(string_92);
+    hkMonitorStream::getInstance().Marker(str_Et);
 }
 }   // namespace ns_hkbCharacterControllerModifier_modify
 
@@ -303,7 +303,7 @@ hkbCharacterControllerModifier::hkbCharacterControllerModifier(hkFinishLoadedObj
 }   // namespace ns_hkbCharacterControllerModifier_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141ecdd90
-namespace ns_hkbCharacterControllerModifier_operator_new_u_int64 {
+namespace ns_hkbCharacterControllerModifier_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
@@ -325,12 +325,12 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbCharacterControllerModifier_operator_new_u_int64(unsigned long long value)
+void hkbCharacterControllerModifier_operator_new(unsigned long long value)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     data->handler->Handle(static_cast<uint32_t>(value));
 }
-}   // namespace ns_hkbCharacterControllerModifier_operator_new_u_int64
+}   // namespace ns_hkbCharacterControllerModifier_operator_new
 
 // @f4 0x141ecddc0
 namespace ns_hkbCharacterControllerModifier_operator_delete {

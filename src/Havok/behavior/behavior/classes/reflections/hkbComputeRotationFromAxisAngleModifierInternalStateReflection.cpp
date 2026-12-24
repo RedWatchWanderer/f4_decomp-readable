@@ -81,13 +81,13 @@ void* hkbComputeRotationFromAxisAngleModifierInternalState_dtor(Object* apArg1)
 }   // namespace ns_hkbComputeRotationFromAxisAngleModifierInternalState_dtor
 
 // @f4 0x141de1440
-namespace ns_hkbComputeRotationFromAxisAngleModifierInternalState_operator_new_u_int64_void {
+namespace ns_hkbComputeRotationFromAxisAngleModifierInternalState_operator_new {
 // src: PC_PDB_2019 0x141de1440  static void* hkbComputeRotationFromAxisAngleModifierInternalState::operator new(unsigned __int64, void* p)
-void* hkbComputeRotationFromAxisAngleModifierInternalState_operator_new_u_int64_void(unsigned __int64 size, void* p)
+void* hkbComputeRotationFromAxisAngleModifierInternalState_operator_new(unsigned __int64 size, void* p)
 {
     return p;
 }
-}   // namespace ns_hkbComputeRotationFromAxisAngleModifierInternalState_operator_new_u_int64_void
+}   // namespace ns_hkbComputeRotationFromAxisAngleModifierInternalState_operator_new
 
 // @f4 0x141de1450
 namespace ns_hkbComputeRotationFromAxisAngleModifierInternalState_operator_delete {

@@ -12,7 +12,7 @@ public:
 };
 
 extern void eh_vector_copy_constructor_iterator(void* _Dst, void* _Src, unsigned __int64 _Size, int _Count, void (__cdecl* _Ctor)(void*, void*), void (__cdecl* _Dtor)(void*));
-extern void FR2MatrixVTC_float_ctor_FR2MatrixVTC_float(void* _This, void* _Other);
+extern void FR2MatrixVTC_float_ctor_BSFaceGenUtils(void* _This, void* _Other);
 extern void FR2MatrixVTC_float_dtor(void* _This);
 
 struct FanFgResidualS
@@ -21,7 +21,7 @@ struct FanFgResidualS
     {
         resOffset = _Other.resOffset;
         resScale = _Other.resScale;
-        eh_vector_copy_constructor_iterator((void*)resMode, (void*)_Other.resMode, 32, 4, &FR2MatrixVTC_float_ctor_FR2MatrixVTC_float, &FR2MatrixVTC_float_dtor);
+        eh_vector_copy_constructor_iterator((void*)resMode, (void*)_Other.resMode, 32, 4, &FR2MatrixVTC_float_ctor_BSFaceGenUtils, &FR2MatrixVTC_float_dtor);
     }
 
     float resOffset;

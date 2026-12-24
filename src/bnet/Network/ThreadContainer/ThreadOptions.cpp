@@ -10,7 +10,7 @@
 #include <string.h>
 
 // @f4 0x1425edbc0
-namespace ns_bnet_Network_ThreadContainer_ThreadOptions_ctor {
+namespace ns_bnet_Network_ThreadContainer_ThreadOptions_ctor_FixedVector {
 namespace bnet {
 namespace _impl {
 template <class T> class StdAllocator : public std::allocator<T> {
@@ -33,11 +33,11 @@ public:
   const T *end() const { return m_buffer + m_size; }
   size_t size() const { return m_size; }
 };
-extern void std_vector_Reallocate_6(void *, size_t);
+extern void std_vector_Reallocate_bnet(void *, size_t);
 extern void std_vector_int_bnet_impl_StdAllocator_int_push_back_BSBNetAccountManager_2(void *, const int &);
-extern void std_vector_push_back_8(void *, const unsigned __int64 &);
-extern void bnet_impl_FixedVector_CopyStaticToDynamic_7(void *, size_t);
-extern void bnet_impl_FixedVector_CopyStaticToDynamic_4(void *, size_t);
+extern void std_vector_push_back_uint64_bnet_2(void *, const unsigned __int64 &);
+extern void bnet_impl_FixedVector_CopyStaticToDynamic_4_1(void *, size_t);
+extern void bnet_impl_FixedVector_CopyStaticToDynamic_int_4(void *, size_t);
 template <class T, int N, class A> class FixedVector<T, N, 1, A> {
   std::vector<T, A> m_dynamicBuffer;
   size_t m_size;
@@ -56,7 +56,7 @@ inline void FixedVector<unsigned __int64, 4, 1>::reserve(size_t count) {
   if (count > capacity && m_dynamicBuffer.capacity() < count) {
     if (count > m_dynamicBuffer.max_size())
       std::_Xlength_error("vector<T> too long");
-    std_vector_Reallocate_6(&m_dynamicBuffer, count);
+    std_vector_Reallocate_bnet(&m_dynamicBuffer, count);
   }
 }
 template <> inline void FixedVector<int, 4, 1>::reserve(size_t count) {
@@ -67,13 +67,13 @@ template <>
 inline void
 FixedVector<unsigned __int64, 4, 1>::push_back(const unsigned __int64 &value) {
   if (!m_dynamicBuffer.empty()) {
-    std_vector_push_back_8(&m_dynamicBuffer, value);
+    std_vector_push_back_uint64_bnet_2(&m_dynamicBuffer, value);
     m_size = m_dynamicBuffer.size();
   } else {
     size_t size = m_size + 1;
     if (size > 4) {
-      bnet_impl_FixedVector_CopyStaticToDynamic_7(this, size);
-      std_vector_push_back_8(&m_dynamicBuffer, value);
+      bnet_impl_FixedVector_CopyStaticToDynamic_4_1(this, size);
+      std_vector_push_back_uint64_bnet_2(&m_dynamicBuffer, value);
       m_size = m_dynamicBuffer.size();
     } else {
       new (m_buffer + (size - 1)) unsigned __int64(value);
@@ -88,7 +88,7 @@ template <> inline void FixedVector<int, 4, 1>::push_back(const int &value) {
   } else {
     size_t size = m_size + 1;
     if (size > 4) {
-      bnet_impl_FixedVector_CopyStaticToDynamic_4(this, size);
+      bnet_impl_FixedVector_CopyStaticToDynamic_int_4(this, size);
       std_vector_int_bnet_impl_StdAllocator_int_push_back_BSBNetAccountManager_2(&m_dynamicBuffer, value);
       m_size = m_dynamicBuffer.size();
     } else {
@@ -126,12 +126,12 @@ ThreadContainer::ThreadOptions::ThreadOptions(const Affinity &cpus,
 }
 } // namespace Network
 } // namespace bnet
-}   // namespace ns_bnet_Network_ThreadContainer_ThreadOptions_ctor
+}   // namespace ns_bnet_Network_ThreadContainer_ThreadOptions_ctor_FixedVector
 
 // @f4 0x1425f25c0
 namespace ns_bnet_Network_ThreadContainer_ThreadOptions_dtor {
 // bnet_Network_ThreadContainer_ThreadOptions_dtor is the compiler's destructor for the small-value pair that bnet_Network_ThreadContainer_ctor builds on
-// its stack (bnet_Network_ThreadContainer_ThreadOptions_ctor_bnet_Network_ThreadContainer_ThreadOptions constructs it, this frees it).  src: reasoned name (caller/copy constructors)
+// its stack (bnet_Network_ThreadContainer_ThreadOptions_ctor constructs it, this frees it).  src: reasoned name (caller/copy constructors)
 //
 // Each member is a small vector: begin/end/capacityEnd pointers for a heap block, a 64-bit element
 // count, and an inline buffer that is used while begin == end.  The destructor drops the heap block

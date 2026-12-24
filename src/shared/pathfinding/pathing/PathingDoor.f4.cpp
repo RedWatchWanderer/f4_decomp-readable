@@ -10,7 +10,7 @@
 #include "Setting.h"
 
 // @f4 0x140777940
-namespace ns_PathingDoor_ctor_void {
+namespace ns_PathingDoor_ctor {
 // src: PC_PDB_2019 0x140777940 (PathingDoor::PathingDoor, Shared/Pathfinding/Pathing/PathingDoor.cpp)
 
 class BSPathingLocation
@@ -57,10 +57,10 @@ PathingDoor::PathingDoor() : DoorID(0)
     ThisSideDoorLoc.SetDoorLocation();
     OtherSideDoorLoc.SetDoorLocation();
 }
-}   // namespace ns_PathingDoor_ctor_void
+}   // namespace ns_PathingDoor_ctor
 
 // @f4 0x1407779e0
-namespace ns_PathingDoor_ctor_u_int {
+namespace ns_PathingDoor_ctor_uint {
 struct BSIntrusiveRefCounted {
     BSIntrusiveRefCounted() : refCount(0) {}
 
@@ -138,7 +138,7 @@ PathingDoor::PathingDoor(uint32_t doorID) : DoorID(doorID)
     ThisSideDoorLoc.SetDoorLocation();
     OtherSideDoorLoc.SetDoorLocation();
 }
-}   // namespace ns_PathingDoor_ctor_u_int
+}   // namespace ns_PathingDoor_ctor_uint
 
 // @f4 0x140777b30
 namespace ns_PathingDoor_IsOpen {
@@ -295,7 +295,7 @@ public:
     TESForm* GetFormByNumericID(unsigned int auiID) const;
 };
 
-extern Pathing* BSTSingletonSDMBase_pinstanceS_3; // the pathing singleton
+extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing; // the pathing singleton
 
 class BGSOpenCloseForm
 {
@@ -325,7 +325,7 @@ public:
     BSPointerHandle<TESObjectREFR> QDoorHandle() const
     {
         if (hDoor == BSUntypedPointerHandle_21_5_hNull)
-            hDoor = GetHandle(AsReference(BSTSingletonSDMBase_pinstanceS_3->GetFormByNumericID(uiFormID)));
+            hDoor = GetHandle(AsReference(BSTSingletonSDMBase_pinstanceS_Pathing->GetFormByNumericID(uiFormID)));
         return hDoor;
     }
 
@@ -500,7 +500,7 @@ public:
     TESForm* GetFormByNumericID(unsigned int auiID) const;
 };
 
-extern Pathing* BSTSingletonSDMBase_pinstanceS_3; // the pathing singleton
+extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing; // the pathing singleton
 
 class BGSOpenCloseForm
 {
@@ -530,7 +530,7 @@ public:
     BSPointerHandle<TESObjectREFR> QDoorHandle() const
     {
         if (hDoor == BSUntypedPointerHandle_21_5_hNull)
-            hDoor = GetHandle(AsReference(BSTSingletonSDMBase_pinstanceS_3->GetFormByNumericID(uiFormID)));
+            hDoor = GetHandle(AsReference(BSTSingletonSDMBase_pinstanceS_Pathing->GetFormByNumericID(uiFormID)));
         return hDoor;
     }
 
@@ -705,7 +705,7 @@ public:
     TESForm* GetFormByNumericID(unsigned int auiID) const;
 };
 
-extern Pathing* BSTSingletonSDMBase_pinstanceS_3; // the pathing singleton
+extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing; // the pathing singleton
 
 class BGSOpenCloseForm
 {
@@ -735,7 +735,7 @@ public:
     BSPointerHandle<TESObjectREFR> QDoorHandle() const
     {
         if (hDoor == BSUntypedPointerHandle_21_5_hNull)
-            hDoor = GetHandle(AsReference(BSTSingletonSDMBase_pinstanceS_3->GetFormByNumericID(uiFormID)));
+            hDoor = GetHandle(AsReference(BSTSingletonSDMBase_pinstanceS_Pathing->GetFormByNumericID(uiFormID)));
         return hDoor;
     }
 
@@ -910,7 +910,7 @@ public:
     TESForm* GetFormByNumericID(unsigned int auiID) const;
 };
 
-extern Pathing* BSTSingletonSDMBase_pinstanceS_3; // the pathing singleton
+extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing; // the pathing singleton
 
 class BGSOpenCloseForm
 {
@@ -940,7 +940,7 @@ public:
     BSPointerHandle<TESObjectREFR> QDoorHandle() const
     {
         if (hDoor == BSUntypedPointerHandle_21_5_hNull)
-            hDoor = GetHandle(AsReference(BSTSingletonSDMBase_pinstanceS_3->GetFormByNumericID(uiFormID)));
+            hDoor = GetHandle(AsReference(BSTSingletonSDMBase_pinstanceS_Pathing->GetFormByNumericID(uiFormID)));
         return hDoor;
     }
 
@@ -1130,7 +1130,7 @@ public:
 };
 
 // src: PC_PDB_2019 (Pathing::pinstanceS)
-extern Pathing* BSTSingletonSDMBase_pinstanceS_3;
+extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
 
 // src: PC_PDB_2019 (BSPathingDoor; 0x10 bytes)
 // src: reasoned layout (a virtual table, then a reference count)
@@ -1167,7 +1167,7 @@ bool PathingDoor::GetThisSideDoorLoc(BSPathingLocation& arRetLocation) const
         // No handle yet: find the door reference by its pathing form id and make one.
         if (hDoor.m_handle.m_handle == BSUntypedPointerHandle_21_5_hNull.m_handle.m_handle)
         {
-            TESForm* pForm = BSTSingletonSDMBase_pinstanceS_3->GetFormByNumericID(DoorID);
+            TESForm* pForm = BSTSingletonSDMBase_pinstanceS_Pathing->GetFormByNumericID(DoorID);
             TESObjectREFR* pDoor = 0;
             // Q14: the reference type test is a conditional inside the null test; one combined 'if' merges the two
             // tests and drops the second null test before the handle is made.
@@ -1187,7 +1187,7 @@ bool PathingDoor::GetThisSideDoorLoc(BSPathingLocation& arRetLocation) const
             // Build the pathing location of the door's teleport point in its cell and worldspace.
             // Q14: the pathing instance and the cell are read into locals before the worldspace call; passed
             // inline they are read after the calls and fewer registers are saved.
-            Pathing* pPathing = BSTSingletonSDMBase_pinstanceS_3;
+            Pathing* pPathing = BSTSingletonSDMBase_pinstanceS_Pathing;
             TESObjectCELL* pCell = spdoor->parentCell;
             TESWorldSpace* pWorld = spdoor->GetWorldSpace();
             ThisSideDoorLoc = pPathing->MakePathingLocation(TESObjectREFR_GetLinkedDoorTeleportPosition(spdoor), pCell, pWorld);
@@ -1371,7 +1371,7 @@ class Pathing {
 public:
     TESForm* GetFormByNumericID(unsigned int id) const;
 };
-extern Pathing* BSTSingletonSDMBase_pinstanceS_3; // pinstanceS
+extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing; // pinstanceS
 
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T, class Policy = BSTSmartPointerIntrusiveRefCount>
@@ -1427,7 +1427,7 @@ bool PathingDoor::GetOtherSideDoor(BSTSmartPointer<BSPathingDoor>& aspOutMatchin
 {
     bool found = false;
     if (hDoor.m_uiHandle == BSUntypedPointerHandle_21_5_hNull.m_uiHandle) {
-        TESForm* form = BSTSingletonSDMBase_pinstanceS_3->GetFormByNumericID(DoorID);
+        TESForm* form = BSTSingletonSDMBase_pinstanceS_Pathing->GetFormByNumericID(DoorID);
         TESObjectREFR* ref = 0;
         if (form)
             ref = form->cFormType == 0x40 ? static_cast<TESObjectREFR*>(form) : 0;
@@ -1589,7 +1589,7 @@ public:
 };
 
 // Pathing singleton instance (runtime-initialized).
-extern Pathing* BSTSingletonSDMBase_pinstanceS_3;
+extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
 
 int FormatTextBuffer(char* apBuffer, size_t aBufferSize, const char* apFormat, ...);
 
@@ -1630,7 +1630,7 @@ __forceinline BSPointerHandle<T> MakeHandle(T* apPtr) {
 
 const ObjectRefHandle& PathingDoor::GetDoorHandle() const {
     if (hDoor == BSUntypedPointerHandle_21_5_hNull) {
-        TESForm* pForm = BSTSingletonSDMBase_pinstanceS_3->GetFormByNumericID(DoorID);
+        TESForm* pForm = BSTSingletonSDMBase_pinstanceS_Pathing->GetFormByNumericID(DoorID);
         TESObjectREFR* pRef = nullptr;
         if (pForm) {
             pRef = (pForm->cFormType == 0x40) ? static_cast<TESObjectREFR*>(pForm) : nullptr;
@@ -1662,7 +1662,7 @@ extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 
 class BSPathingLocation;
-extern void BSPathingLocation_ctor_void(BSPathingLocation*);
+extern void BSPathingLocation_ctor(BSPathingLocation*);
 
 class BSPathingLocation {
     float Location[3];
@@ -1672,7 +1672,7 @@ class BSPathingLocation {
     unsigned short usTriangle;
     unsigned char uiFlags, uiClientData;
 public:
-    BSPathingLocation() { BSPathingLocation_ctor_void(this); }
+    BSPathingLocation() { BSPathingLocation_ctor(this); }
     ~BSPathingLocation();
     void SetUnused() { uiFlags |= 2; }
 };

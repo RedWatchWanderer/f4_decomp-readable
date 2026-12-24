@@ -14,37 +14,37 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatTargetMap
 
 // @f4 0x142abaa00
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatTargetMap {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTargetMap {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatTargetMap();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTargetMap();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CombatTargetMap()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTargetMap()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_CombatTargetMap);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTargetMap);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatTargetMap
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTargetMap
 
 // @f4 0x142abaa10
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatTargetMap_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTargetMap {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatTargetMap_2();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTargetMap();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CombatTargetMap_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTargetMap()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_CombatTargetMap_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTargetMap);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatTargetMap_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTargetMap
 
 // @f4 0x142abaa20
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatTargetMap_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTargetMap {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatTargetMap_3();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTargetMap();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CombatTargetMap_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTargetMap()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_CombatTargetMap_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTargetMap);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatTargetMap_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTargetMap
 
 // @f4 0x142abaa30
 namespace ns_init_DEG_15_CombatTargetMap {
@@ -108,11 +108,11 @@ void init_DEG_60_CombatTargetMap()
 // @f4 0x142abaad0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatTargetMap {
 extern unsigned char EmptyIdentifierSC_CombatTargetMap[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_CombatTargetMap()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_CombatTargetMap, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatTargetMap, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatTargetMap
 
@@ -122,10 +122,10 @@ struct StaticSlot {
     void* vtable;
 };
 
-int CombatPathingRequestGeneric_GetClassType_CombatTargetMap();
-void AutoRegisterSmartPtrDerivedPathingType_ctor_CombatTargetMap(StaticSlot* slot, int value);
-void AutoRegisterPathBuilderFactory_ctor_CombatTargetMap(StaticSlot* slot, int value);
-void AutoRegisterCombatPathingRequestGenericPath_ctor_CombatTargetMap(StaticSlot* slot);
+int CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyFindTargetLocation();
+void AutoRegisterSmartPtrDerivedPathingType_ctor_CombatPathingGoalPolicyFindTargetLocation(StaticSlot* slot, int value);
+void AutoRegisterPathBuilderFactory_ctor_CombatPathingGoalPolicyFindTargetLocation(StaticSlot* slot, int value);
+void AutoRegisterCombatPathingRequestGenericPath_ctor_CombatPathingGoalPolicyFindTargetLocation(StaticSlot* slot);
 int atexit_atonexit(void (*callback)());
 void atexit_autoRegisterCombatPathingRequestFindTargetLocation();
 
@@ -135,24 +135,24 @@ extern StaticSlot autoRegisterCombatPathingRequestFindTargetLocation_at_10;
 extern StaticSlot autoRegisterCombatPathingRequestFindTargetLocation_at_18;
 extern StaticSlot autoRegisterCombatPathingRequestFindTargetLocation_at_20;
 extern StaticSlot autoRegisterCombatPathingRequestFindTargetLocation_at_28;
+extern char AutoRegisterCombatPathingRequestGeneric_vftable_17;
+extern char AutoRegisterCombatPathingRequestGeneric_vftable_18;
 extern char AutoRegisterCombatPathingRequestGeneric_vftable_19;
 extern char AutoRegisterCombatPathingRequestGeneric_vftable_20;
 extern char AutoRegisterCombatPathingRequestGeneric_vftable_21;
 extern char AutoRegisterCombatPathingRequestGeneric_vftable_22;
-extern char AutoRegisterCombatPathingRequestGeneric_vftable_23;
-extern char AutoRegisterCombatPathingRequestGeneric_vftable_24;
 
 // Static initialiser: sets up six registered slots and their vtables, then registers cleanup.
 void init_autoRegisterCombatPathingRequestFindTargetLocation() {
-    AutoRegisterSmartPtrDerivedPathingType_ctor_CombatTargetMap(&autoRegisterCombatPathingRequestFindTargetLocation, CombatPathingRequestGeneric_GetClassType_CombatTargetMap());
-    AutoRegisterPathBuilderFactory_ctor_CombatTargetMap(&autoRegisterCombatPathingRequestFindTargetLocation_at_8, CombatPathingRequestGeneric_GetClassType_CombatTargetMap());
-    AutoRegisterCombatPathingRequestGenericPath_ctor_CombatTargetMap(&autoRegisterCombatPathingRequestFindTargetLocation_at_10);
-    autoRegisterCombatPathingRequestFindTargetLocation.vtable = &AutoRegisterCombatPathingRequestGeneric_vftable_19;
-    autoRegisterCombatPathingRequestFindTargetLocation_at_8.vtable = &AutoRegisterCombatPathingRequestGeneric_vftable_20;
-    autoRegisterCombatPathingRequestFindTargetLocation_at_10.vtable = &AutoRegisterCombatPathingRequestGeneric_vftable_21;
-    autoRegisterCombatPathingRequestFindTargetLocation_at_18.vtable = &AutoRegisterCombatPathingRequestGeneric_vftable_22;
-    autoRegisterCombatPathingRequestFindTargetLocation_at_20.vtable = &AutoRegisterCombatPathingRequestGeneric_vftable_23;
-    autoRegisterCombatPathingRequestFindTargetLocation_at_28.vtable = &AutoRegisterCombatPathingRequestGeneric_vftable_24;
+    AutoRegisterSmartPtrDerivedPathingType_ctor_CombatPathingGoalPolicyFindTargetLocation(&autoRegisterCombatPathingRequestFindTargetLocation, CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyFindTargetLocation());
+    AutoRegisterPathBuilderFactory_ctor_CombatPathingGoalPolicyFindTargetLocation(&autoRegisterCombatPathingRequestFindTargetLocation_at_8, CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyFindTargetLocation());
+    AutoRegisterCombatPathingRequestGenericPath_ctor_CombatPathingGoalPolicyFindTargetLocation(&autoRegisterCombatPathingRequestFindTargetLocation_at_10);
+    autoRegisterCombatPathingRequestFindTargetLocation.vtable = &AutoRegisterCombatPathingRequestGeneric_vftable_17;
+    autoRegisterCombatPathingRequestFindTargetLocation_at_8.vtable = &AutoRegisterCombatPathingRequestGeneric_vftable_18;
+    autoRegisterCombatPathingRequestFindTargetLocation_at_10.vtable = &AutoRegisterCombatPathingRequestGeneric_vftable_19;
+    autoRegisterCombatPathingRequestFindTargetLocation_at_18.vtable = &AutoRegisterCombatPathingRequestGeneric_vftable_20;
+    autoRegisterCombatPathingRequestFindTargetLocation_at_20.vtable = &AutoRegisterCombatPathingRequestGeneric_vftable_21;
+    autoRegisterCombatPathingRequestFindTargetLocation_at_28.vtable = &AutoRegisterCombatPathingRequestGeneric_vftable_22;
     atexit_atonexit(atexit_autoRegisterCombatPathingRequestFindTargetLocation);
 }
 }   // namespace ns_init_autoRegisterCombatPathingRequestFindTargetLocation
@@ -293,12 +293,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -310,31 +310,31 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatTargetMap
 
 // @f4 0x142bead10
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatTargetMap {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTargetMap {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatTargetMap()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTargetMap()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatTargetMap
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTargetMap
 
 // @f4 0x142bead20
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatTargetMap_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTargetMap {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatTargetMap_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTargetMap()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatTargetMap_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTargetMap
 
 // @f4 0x142bead30
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatTargetMap_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTargetMap {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatTargetMap_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTargetMap()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatTargetMap_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTargetMap
 
 // @f4 0x142bead40
 namespace ns_atexit_autoRegisterCombatPathingRequestFindTargetLocation {

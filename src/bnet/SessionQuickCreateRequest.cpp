@@ -20,7 +20,7 @@ extern void (*bnet_impl_detail_ToValue_ctor_helper)(const char*);
 extern void* bnet_Logger_s_logFct;
 extern int bnet_Logger_s_minSeverity;
 extern int bnet_Logger_s_maxDetail;
-extern char string_2710[];
+extern char str_FixedString_Warning_s_Add_BNET_FIXED_STR[];
 
 struct BnetString {
     const char* data;
@@ -112,7 +112,7 @@ void bnet_impl_JsonBuilder_ArrayEnd(void* writer);
 void bnet_impl_JsonBuilder_AddKey(void* writer, const char* key);
 BnetFixedString bnet_impl_detail_ToValue_ctor_bool(bool value);
 size_t bnet_impl_StringUtil_CodePointLength_char(const char* str);
-void bnet_impl_detail_FixedString_Append_17(void* writer, const char* value, size_t length);
+void bnet_impl_detail_FixedString_Append_4096_uint64(void* writer, const char* value, size_t length);
 void bnet_impl_JsonBuilder_ObjectEnd(void* writer);
 void bnet_BaseHttpRequest_AddBEAMKey(void* self);
 void bnet_BaseHttpRequest_AddBEAMPlatform(void* self);
@@ -137,10 +137,10 @@ __forceinline void WriteFixedStr(JsonWriter* w, const BnetFixedString& s) {
     const char* text = s.c_str();
     if (text == 0) {
         if (bnet_Logger_s_logFct != 0 && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
-            bnet::Logger::Log<bnet::BdkMemoryLogT>(bnet::LS_Error, string_2710, "Appending FixedString with nullptr");
+            bnet::Logger::Log<bnet::BdkMemoryLogT>(bnet::LS_Error, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Appending FixedString with nullptr");
         }
     } else {
-        bnet_impl_detail_FixedString_Append_17(w, text, bnet_impl_StringUtil_CodePointLength_char(text));
+        bnet_impl_detail_FixedString_Append_4096_uint64(w, text, bnet_impl_StringUtil_CodePointLength_char(text));
     }
 }
 

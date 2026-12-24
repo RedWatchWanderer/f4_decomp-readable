@@ -35,7 +35,7 @@ struct InputManagerState {
   char pad[0x1aa];
   bool bFreeCameraGamepad;
 };
-extern InputManagerState *BSTSingletonSDMBase_pinstanceS_6;
+extern InputManagerState *BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 
 template <class T> struct BSTPointDefaultOps {};
 template <class T, class Ops> class BSTPoint2 {
@@ -62,7 +62,7 @@ public:
 
 // src: PC_PDB_2019 0x1412456d0
 void FreeCameraState::HandleEvent(const ButtonEvent *apEvent) {
-  if (BSTSingletonSDMBase_pinstanceS_6->bFreeCameraGamepad) {
+  if (BSTSingletonSDMBase_pinstanceS_PlayerCamera->bFreeCameraGamepad) {
     switch (apEvent->idCode) {
     case 9:
       UpDown.y = -apEvent->value;
@@ -124,8 +124,8 @@ struct CameraInput {
     unsigned char inputState[0x1aa];
     bool usingController;
 };
-extern CameraInput *BSTSingletonSDMBase_pinstanceS_6;
-extern CameraControls *BSTSingletonSDMBase_pinstanceS_85;
+extern CameraInput *BSTSingletonSDMBase_pinstanceS_PlayerCamera;
+extern CameraControls *BSTSingletonSDMBase_pinstanceS_PlayerControls;
 struct CameraSetting {
     void *dispatch;
     union {
@@ -134,7 +134,7 @@ struct CameraSetting {
     } value;
     const char *name;
 };
-extern CameraSetting fFreeCameraTranslationSpeed_G_2, fFreeCameraRunSpeed_G_2, fFreeCameraRotationSpeed_G_2;
+extern CameraSetting fFreeCameraTranslationSpeed_G, fFreeCameraRunSpeed_G, fFreeCameraRotationSpeed_G;
 extern float appTimer_fRealTimeDelta, TWOPI_FreeCameraState;
 extern void DirectX_XMScalarSinCos(float *sine, float *cosine, float radians);
 extern const __m128 DirectX_g_XMIdentityR0, DirectX_g_XMNegateX, DirectX_g_XMNegateY;
@@ -232,23 +232,23 @@ static inline void wrapAngle(float &angle, float period) {
 
 // src: FreeCameraState layout and call from its update method
 void FreeCameraState::UpdateMovement() {
-    float speed = fFreeCameraTranslationSpeed_G_2.value.number;
+    float speed = fFreeCameraTranslationSpeed_G.value.number;
     if (runInput)
-        speed *= fFreeCameraRunSpeed_G_2.value.number;
+        speed *= fFreeCameraRunSpeed_G.value.number;
     CameraPoint movement;
     movement.z = upDown.x + upDown.y;
     CameraVector2 look;
-    if (BSTSingletonSDMBase_pinstanceS_6->usingController) {
+    if (BSTSingletonSDMBase_pinstanceS_PlayerCamera->usingController) {
         movement.x = leftThumbstick.x;
         movement.y = leftThumbstick.y;
         look = CameraVector2(rightThumbstick.x, rightThumbstick.y);
     } else {
-        movement.x = BSTSingletonSDMBase_pinstanceS_85->left.x;
-        movement.y = BSTSingletonSDMBase_pinstanceS_85->left.y;
-        look = BSTSingletonSDMBase_pinstanceS_85->right;
+        movement.x = BSTSingletonSDMBase_pinstanceS_PlayerControls->left.x;
+        movement.y = BSTSingletonSDMBase_pinstanceS_PlayerControls->left.y;
+        look = BSTSingletonSDMBase_pinstanceS_PlayerControls->right;
     }
     float period = TWOPI_FreeCameraState;
-    float sensitivity = appTimer_fRealTimeDelta * fFreeCameraRotationSpeed_G_2.value.number;
+    float sensitivity = appTimer_fRealTimeDelta * fFreeCameraRotationSpeed_G.value.number;
     look.scale(sensitivity);
     rotation.y += look.x;
     rotation.x -= look.y;
@@ -266,9 +266,9 @@ void FreeCameraState::UpdateMovement() {
     CameraMatrix view = pitch * yaw;
     CameraPoint delta = view * movement;
     if (worldZDirection) {
-        delta.z = worldZDirection * fFreeCameraTranslationSpeed_G_2.value.number;
+        delta.z = worldZDirection * fFreeCameraTranslationSpeed_G.value.number;
         if (runInput)
-            delta.z *= fFreeCameraRunSpeed_G_2.value.number;
+            delta.z *= fFreeCameraRunSpeed_G.value.number;
     }
     translation += delta;
 }

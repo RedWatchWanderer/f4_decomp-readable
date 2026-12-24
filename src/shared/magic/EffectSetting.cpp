@@ -112,11 +112,11 @@ namespace ns_EffectSetting_dtor {
 // EffectSetting::~EffectSetting  // src: PDB 1.10.155
 
 extern const unsigned char BaseFormComponent_vftable[];
-extern const unsigned char EffectSetting_vftable[];
-extern const unsigned char EffectSetting_vftable_2[];
-extern const unsigned char EffectSetting_vftable_3[];
-extern const unsigned char EffectSetting_vftable_4[];
-extern const unsigned char EffectSetting_vftable_5[];
+extern const unsigned char EffectSetting_vftable_TESForm[];
+extern const unsigned char EffectSetting_vftable_TESFullName[];
+extern const unsigned char EffectSetting_vftable_BGSMenuDisplayObject[];
+extern const unsigned char EffectSetting_vftable_BaseFormComponent[];
+extern const unsigned char EffectSetting_vftable_IKeywordFormBase[];
 
 extern "C" {
 void BSSimpleList_EffectSetting_dtor(void*);   // BSSimpleList<EffectSetting*>::~BSSimpleList
@@ -162,11 +162,11 @@ void EffectSetting::Destroy(int bDelete)
     (void)bDelete;
     EffectSetting* pObj = this;
 
-    pObj->TESForm_vftable = EffectSetting_vftable;
-    pObj->TESFullName_vftable = EffectSetting_vftable_2;
-    pObj->MenuDisplay_vftable = EffectSetting_vftable_3;
-    pObj->KeywordForm_vftable = EffectSetting_vftable_4;
-    pObj->KeywordForm_vftable2 = EffectSetting_vftable_5;
+    pObj->TESForm_vftable = EffectSetting_vftable_TESForm;
+    pObj->TESFullName_vftable = EffectSetting_vftable_TESFullName;
+    pObj->MenuDisplay_vftable = EffectSetting_vftable_BGSMenuDisplayObject;
+    pObj->KeywordForm_vftable = EffectSetting_vftable_BaseFormComponent;
+    pObj->KeywordForm_vftable2 = EffectSetting_vftable_IKeywordFormBase;
 
     SoundPairArray* sounds = &pObj->EffectSounds;
     if (sounds->data != nullptr)
@@ -213,12 +213,12 @@ public:
     uint32_t chunkSize;          // +0x2b8
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct ContextSave
 {
-    explicit ContextSave(uint32_t context) : old(etMemContextS_2) { etMemContextS_2 = context; }
-    void Restore() { etMemContextS_2 = old; }
+    explicit ContextSave(uint32_t context) : old(etMemContextS) { etMemContextS = context; }
+    void Restore() { etMemContextS = old; }
     uint32_t old;
 };
 
@@ -238,7 +238,7 @@ public:
 extern int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 void  MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);
-void* ScrapHeap_Allocate_u_int64_u_int64(ScrapHeap* heap, uint64_t size, uint32_t align);
+void* ScrapHeap_Allocate(ScrapHeap* heap, uint64_t size, uint32_t align);
 void  ScrapHeap_Deallocate(ScrapHeap* heap, void* memory);
 
 
@@ -353,8 +353,8 @@ public:
 int32_t  TESFile_GetTESForm(TESFile* file);
 int32_t  TESFile_GetTESChunk(TESFile* file);
 bool     TESFile_NextChunk(TESFile* file);
-bool     TESFile_GetChunkData_void_u_int(TESFile* file, void* buffer, uint32_t size);
-void     MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(ScrapBuffer* buffer, uint32_t size, uint32_t align);
+bool     TESFile_GetChunkData_uint(TESFile* file, void* buffer, uint32_t size);
+void     MemoryManager_AutoScrapBuffer_ctor_uint64(ScrapBuffer* buffer, uint32_t size, uint32_t align);
 void     MemoryManager_AutoScrapBuffer_dtor(ScrapBuffer* buffer);
 void     BGSMod_Template_Items_Load(void* objectTemplate, TESFile* file);
 void     TESFullName_LoadFullNameChunk(TESFullName* fullName, TESFile* file);
@@ -388,7 +388,7 @@ bool EffectSetting::Load(TESFile* file)
         case 'BODM':
             {
                 uint32_t value = 0;
-                TESFile_GetChunkData_void_u_int(file, &value, 4);
+                TESFile_GetChunkData_uint(file, &value, 4);
                 debrisValue = value;
             }
             break;
@@ -396,7 +396,7 @@ bool EffectSetting::Load(TESFile* file)
             {
                 EffectSettingFileData fileData;
                 fileData.header = FileDataHeader();
-                TESFile_GetChunkData_void_u_int(file, &fileData, sizeof(fileData));
+                TESFile_GetChunkData_uint(file, &fileData, sizeof(fileData));
                 memset(&data, 0, sizeof(data));
                 if (file->version < 0x4e) {
                     fileData.resistValue = ValueFormID(fileData.resistValue);
@@ -416,7 +416,7 @@ bool EffectSetting::Load(TESFile* file)
                 uint32_t count = file->chunkSize >> 3;
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                SoundPair* pairs = (SoundPair*)ScrapHeap_Allocate_u_int64_u_int64(MemoryManager_Instance_cbuffer.GetThreadScrapHeap(), uint64_t(count) << 4, 8);
+                SoundPair* pairs = (SoundPair*)ScrapHeap_Allocate(MemoryManager_Instance_cbuffer.GetThreadScrapHeap(), uint64_t(count) << 4, 8);
                 TESFile_GetChunkDataStructArrayStream_EffectSetting_SoundPair(file, pairs, count);
                 for (uint32_t i = 0; i < count; ++i) {
                     uint32_t size = sounds.size;
@@ -441,9 +441,9 @@ bool EffectSetting::Load(TESFile* file)
             {
                 ContextSave context(0x62);
                 ScrapBuffer buffer;
-                MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(&buffer, file->chunkSize, 8);
+                MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, file->chunkSize, 8);
                 char* text = buffer.data;
-                TESFile_GetChunkData_void_u_int(file, text, file->chunkSize);
+                TESFile_GetChunkData_uint(file, text, file->chunkSize);
                 SetFormEditorID(text);
                 MemoryManager_AutoScrapBuffer_dtor(&buffer);
                 context.Restore();
@@ -455,7 +455,7 @@ bool EffectSetting::Load(TESFile* file)
         case 'ECSE':
             {
                 uint32_t formID;
-                TESFile_GetChunkData_void_u_int(file, &formID, 4);
+                TESFile_GetChunkData_uint(file, &formID, 4);
                 TESForm::AddCompileIndex(formID, file);
                 EffectSetting* effect = dynamic_cast<EffectSetting*>(TESForm_GetFormByNumericID(formID));
                 if (effect) {
@@ -557,7 +557,7 @@ public:
 PluginFile* TESForm_GetFile(TESForm* form, int index);
 void TESForm_AddCompileIndex(uint32_t* id, PluginFile* file);
 TESForm* TESForm_GetFormByNumericID(uint32_t id);
-SoundDescriptor* BGSAudio_GetSoundDescriptor_u_int(uint32_t id);
+SoundDescriptor* BGSAudio_GetSoundDescriptor_uint(uint32_t id);
 
 template <class T>
 union FormLink
@@ -674,7 +674,7 @@ void EffectSetting_InitItemImpl(EffectSetting* effect) {
         id = sound.descriptor.id;
         if (id) {
             TESForm_AddCompileIndex(&id, TESForm_GetFile(effect, -1));
-            sound.descriptor.form = BGSAudio_GetSoundDescriptor_u_int(id);
+            sound.descriptor.form = BGSAudio_GetSoundDescriptor_uint(id);
             if (!sound.descriptor.form) {
                 effect->sounds.Remove(i);
                 --i;
@@ -850,7 +850,7 @@ struct CounterEffects {
 };
 struct BGSLocalizedString {
     const char* text;
-    void BSFixedStringCS_operator_assign_BSFixedString(const BGSLocalizedString&) throw();
+    void BSFixedStringCS_operator_assign(const BGSLocalizedString&) throw();
 };
 struct TESCondition {
     void* head;
@@ -869,7 +869,7 @@ public:
     TESCondition conditions;
 };
 struct TESDataHandler;
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 void TESForm_CopyAllComponents(TESForm*, TESForm*) throw();
 void EffectArchetypes_GetEffectSettingFlags(uint32_t archetype, uint32_t* flags, uint32_t* settings) throw();
 void EffectSetting_SetCounterEffects(EffectSetting*, const CounterEffects&) throw();
@@ -948,11 +948,11 @@ void EffectSetting::Copy(TESForm* form)
     target.imageSpaceMod = from.imageSpaceMod;
 
     EffectSetting_SetCounterEffects(this, source->counterEffects);
-    description.BSFixedStringCS_operator_assign_BSFixedString(source->description);
+    description.BSFixedStringCS_operator_assign(source->description);
     conditions.Copy(source->conditions, nullptr);
 
     if (!IsTemporary() && formID == 0)
-        SetFormID(TESDataHandler_GetNextID(BSTSingletonSDMBase_pinstanceS_17), true);
+        SetFormID(TESDataHandler_GetNextID(BSTSingletonSDMBase_pinstanceS_TESDataHandler), true);
 }
 }   // namespace ns_EffectSetting_Copy
 
@@ -1048,7 +1048,7 @@ struct EffectSetting
     unsigned char m28; // +0x28
 };
 
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 void BGSLocalizedString_SetString(void*, void*);
 unsigned char BGSLocalizedString_GetEquals_char(void*, void*);
 
@@ -1056,10 +1056,10 @@ void EffectSetting_SetEffectName(EffectSetting* apThis, void* apEffectName)
 {
     if (BGSLocalizedString_GetEquals_char(&apThis->m28, apEffectName) == 0)
     {
-        int value = etMemContextS_2;
-        etMemContextS_2 = 0x62;
+        int value = etMemContextS;
+        etMemContextS = 0x62;
         BGSLocalizedString_SetString(&apThis->m28, apEffectName);
-        etMemContextS_2 = value;
+        etMemContextS = value;
     }
 }
 }   // namespace ns_EffectSetting_SetEffectName
@@ -1342,7 +1342,7 @@ const char* EffectSetting_GetObjectTypeName(const void* effectSetting)
 
 // @f4 0x14006fcf0
 namespace ns_EffectSetting_GetImpactData {
-extern "C" void* BGSImpactDataSet_GetImpactData_u_int(void* a, unsigned int b);
+extern "C" void* BGSImpactDataSet_GetImpactData_uint(void* a, unsigned int b);
 
 struct Other {
     char pad[0x88];
@@ -1368,7 +1368,7 @@ void* EffectSetting_GetImpactData(Self* self, bool useAlt, unsigned int c)
         }
     }
     if (result)
-        return BGSImpactDataSet_GetImpactData_u_int(result, c);
+        return BGSImpactDataSet_GetImpactData_uint(result, c);
     return 0;
 }
 }   // namespace ns_EffectSetting_GetImpactData
@@ -1509,7 +1509,7 @@ public:
     BSTArray<EffectSetting::SoundPair, BSTArrayHeapAllocator> EffectSounds;
 };
 
-uint32_t BSTArray_Add_MagicSystem_SoundID_BGSSoundDescriptorForm(void* array, MagicSystem::SoundID id, BGSSoundDescriptorForm* sound);
+uint32_t BSTArray_Add_EffectSetting(void* array, MagicSystem::SoundID id, BGSSoundDescriptorForm* sound);
 void BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator_Remove(void* array, uint32_t index, uint32_t count);
 
 // src: PC_PDB_2019 0x14006fe10
@@ -1527,7 +1527,7 @@ void EffectSetting::SetSound(MagicSystem::SoundID aeID, BGSSoundDescriptorForm* 
         if (found)
             EffectSounds.begin()[i].sound = apSound;
         else
-            BSTArray_Add_MagicSystem_SoundID_BGSSoundDescriptorForm(&EffectSounds, aeID, apSound);
+            BSTArray_Add_EffectSetting(&EffectSounds, aeID, apSound);
     } else if (found) {
         BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator_Remove(&EffectSounds, i, 1);
     }
@@ -1836,11 +1836,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void TESCondition_IsTrue_TESObjectREFR_TESObjectREFR(void*);
+void TESCondition_IsTrue_TESObjectREFR(void*);
 
 void EffectSetting_CheckConditions(Object* apArg1)
 {
-    TESCondition_IsTrue_TESObjectREFR_TESObjectREFR(&apArg1->m8);
+    TESCondition_IsTrue_TESObjectREFR(&apArg1->m8);
 }
 }   // namespace ns_EffectSetting_CheckConditions
 
@@ -2013,16 +2013,16 @@ void EffectSetting_SoundPair_LoadFrom(Dest* dst, Reader* r)
 }   // namespace ns_EffectSetting_SoundPair_LoadFrom
 
 // @f4 0x140070310
-namespace ns_EffectSettingDataSaveStruct_ctor_void {
+namespace ns_EffectSettingDataSaveStruct_ctor {
 // src: reasoned name; clears an eight-byte value and returns its storage.
 void* ClearValueStorage(void* storage)
 {
     return memset(storage, 0, sizeof(uint64_t));
 }
-}   // namespace ns_EffectSettingDataSaveStruct_ctor_void
+}   // namespace ns_EffectSettingDataSaveStruct_ctor
 
 // @f4 0x140070320
-namespace ns_EffectSettingDataSaveStruct_ctor_EffectSetting_EffectSettingData {
+namespace ns_EffectSettingDataSaveStruct_ctor_EffectSetting {
 struct EffectForm {
     unsigned char formHeader[0x14];
     unsigned formID;
@@ -2152,7 +2152,7 @@ EffectSettingRecord* EffectSettingDataSaveStruct_ctor(EffectSettingRecord* recor
     record->aiDelayTime = data->aiDelayTime;
     return record;
 }
-}   // namespace ns_EffectSettingDataSaveStruct_ctor_EffectSetting_EffectSettingData
+}   // namespace ns_EffectSettingDataSaveStruct_ctor_EffectSetting
 
 // @f4 0x140070580
 namespace ns_EffectSettingDataSaveStruct_CopyTo {
@@ -2242,74 +2242,74 @@ void EffectSettingDataSaveStruct_CopyTo(uint32_t *argument1,uint32_t *argument2)
 }   // namespace ns_EffectSettingDataSaveStruct_CopyTo
 
 // @f4 0x1400706d0
-namespace ns_lambda_eec18c97_ctor {
+namespace ns_EffectSetting_lambda_eec18c97_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_eec18c97_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* EffectSetting_lambda_eec18c97_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_eec18c97_ctor
+}   // namespace ns_EffectSetting_lambda_eec18c97_ctor
 
 // @f4 0x1400706e0
-namespace ns_lambda_eec18c97_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_EffectSetting_lambda_eec18c97_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_eec18c97_operator_call(const uint32_t& key, void* const& item)
+bool EffectSetting_lambda_eec18c97_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_eec18c97_operator_call
+}   // namespace ns_EffectSetting_lambda_eec18c97_operator_call
 
 // @f4 0x140070760
-namespace ns_lambda_b83466ef_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+namespace ns_EffectSetting_lambda_b83466ef_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_b83466ef_operator_call(const uint32_t& key, void* const& item)
+bool EffectSetting_lambda_b83466ef_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_b83466ef_operator_call
+}   // namespace ns_EffectSetting_lambda_b83466ef_operator_call
 
 // @f4 0x1400707f0
-namespace ns_lambda_df349516_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_EffectSetting_lambda_df349516_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_df349516_operator_call(void*, void* entry)
+bool EffectSetting_lambda_df349516_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_df349516_operator_call
+}   // namespace ns_EffectSetting_lambda_df349516_operator_call
 
 // @f4 0x140070810
-namespace ns_lambda_df349516_helper_func_cdecl {
+namespace ns_EffectSetting_lambda_df349516_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_df349516_helper_func_cdecl(void** handle)
+bool EffectSetting_lambda_df349516_helper_func_cdecl(void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_df349516_helper_func_cdecl
+}   // namespace ns_EffectSetting_lambda_df349516_helper_func_cdecl
 
 // @f4 0x140070840
-namespace ns_lambda_eb52168d_operator_call {
+namespace ns_EffectSetting_lambda_eb52168d_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -2317,26 +2317,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_eb52168d_operator_call(void* context, ManagedObject* const& object)
+bool EffectSetting_lambda_eb52168d_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_eb52168d_operator_call
+}   // namespace ns_EffectSetting_lambda_eb52168d_operator_call
 
 // @f4 0x140070890
-namespace ns_lambda_eb52168d_helper_func_cdecl {
+namespace ns_EffectSetting_lambda_eb52168d_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -2344,26 +2344,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_eb52168d_helper_func_cdecl(ManagedObject* const& object)
+bool EffectSetting_lambda_eb52168d_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_eb52168d_helper_func_cdecl
+}   // namespace ns_EffectSetting_lambda_eb52168d_helper_func_cdecl
 
 // @f4 0x140070940
-namespace ns_BSTArray_Add_MagicSystem_SoundID_BGSSoundDescriptorForm {
+namespace ns_BSTArray_Add_EffectSetting {
 struct Object;
 struct Elem1_0;
 
@@ -2380,7 +2380,7 @@ struct Elem1_0
 	unsigned __int64 u8;
 };
 
-unsigned int BSTArray_Add_MagicSystem_SoundID_BGSSoundDescriptorForm(Object* apThis, unsigned int auiArg1, unsigned __int64 auiArg2)
+unsigned int BSTArray_Add_EffectSetting(Object* apThis, unsigned int auiArg1, unsigned __int64 auiArg2)
 {
 	unsigned int v0 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
@@ -2396,7 +2396,7 @@ unsigned int BSTArray_Add_MagicSystem_SoundID_BGSSoundDescriptorForm(Object* apT
 	}
 	return r0;
 }
-}   // namespace ns_BSTArray_Add_MagicSystem_SoundID_BGSSoundDescriptorForm
+}   // namespace ns_BSTArray_Add_EffectSetting
 
 // @f4 0x140070bd0
 namespace ns_TESFile_GetChunkDataStructArrayStream_EffectSetting_SoundPair {
@@ -2451,7 +2451,7 @@ struct BufferedSubrecord
 
 void BSStreamer_ScrapAllocator_Allocate(BufferedSubrecord* buffer);
 void BSStreamer_ScrapAllocator_Free(BufferedSubrecord* buffer);
-bool TESFile_GetChunkData_void_u_int(PluginFile* file, void* buffer, uint32_t size);
+bool TESFile_GetChunkData_uint(PluginFile* file, void* buffer, uint32_t size);
 
 bool TESFile_GetChunkDataStructArrayStream_EffectSetting_SoundPair(PluginFile* file, LoadedEntry* entries, uint32_t count)
 {
@@ -2463,7 +2463,7 @@ bool TESFile_GetChunkDataStructArrayStream_EffectSetting_SoundPair(PluginFile* f
 
     buffer.reader.cursor = buffer.storage.data;
     buffer.reader.recordTag = subrecord.recordTag;
-    bool loaded = TESFile_GetChunkData_void_u_int(file, buffer.storage.data, subrecord.size);
+    bool loaded = TESFile_GetChunkData_uint(file, buffer.storage.data, subrecord.size);
     if (loaded)
     {
         for (uint32_t index = 0; index < count; ++index)
@@ -2481,7 +2481,7 @@ bool TESFile_GetChunkDataStructArrayStream_EffectSetting_SoundPair(PluginFile* f
 }   // namespace ns_TESFile_GetChunkDataStructArrayStream_EffectSetting_SoundPair
 
 // @f4 0x140070dc0
-namespace ns_TESForm_InitItemT_TESForm_TESForm_u_int {
+namespace ns_TESForm_InitItemT_TESForm_EffectSetting {
 extern "C" {
 void* TESForm_GetFile(void* context, int32_t index);
 void TESForm_AddCompileIndex(uint32_t* id, void* mapping);
@@ -2500,10 +2500,10 @@ bool ResolveStoredFormID(void* context, uint64_t* storedForm, uint32_t* formID)
     }
     return true;
 }
-}   // namespace ns_TESForm_InitItemT_TESForm_TESForm_u_int
+}   // namespace ns_TESForm_InitItemT_TESForm_EffectSetting
 
 // @f4 0x140070e20
-namespace ns_TESForm_InitItemT_TESForm_TESForm_u_int_TESForm {
+namespace ns_TESForm_InitItemT_TESForm_EffectSetting_2 {
 void* TESForm_GetFile(void* form, int32_t index);     // TESForm::GetFile
 void TESForm_AddCompileIndex(uint32_t& index, void* file);    // TESForm::AddCompileIndex
 void* TESForm_GetFormByNumericID(uint32_t formId);
@@ -2531,10 +2531,10 @@ bool TESForm_InitItemT_TESForm(FormIdSlot* slot, uint32_t* outIndex, void* form)
     slot->form = result;
     return result != 0;
 }
-}   // namespace ns_TESForm_InitItemT_TESForm_TESForm_u_int_TESForm
+}   // namespace ns_TESForm_InitItemT_TESForm_EffectSetting_2
 
 // @f4 0x140070ee0
-namespace ns_TESForm_InitItemTT_ActorValueInfo_u_int_TESForm {
+namespace ns_TESForm_InitItemTT_ActorValueInfo {
 class ActorValueInfo : public TESForm {};
 struct PluginFile;
 
@@ -2548,7 +2548,7 @@ union ActorValueReference
     ActorValueInfo* value;
 };
 
-bool TESForm_InitItemTT_ActorValueInfo_u_int_TESForm(ActorValueReference* reference, uint32_t* formId, PluginFile* file)
+bool TESForm_InitItemTT_ActorValueInfo(ActorValueReference* reference, uint32_t* formId, PluginFile* file)
 {
     *formId = reference->formId;
     if (*formId && file)
@@ -2560,12 +2560,12 @@ bool TESForm_InitItemTT_ActorValueInfo_u_int_TESForm(ActorValueReference* refere
     }
     return true;
 }
-}   // namespace ns_TESForm_InitItemTT_ActorValueInfo_u_int_TESForm
+}   // namespace ns_TESForm_InitItemTT_ActorValueInfo
 
 // @f4 0x140070f60
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma push_macro("F4_FORM_REFERENCE_BGSDualCastData_DEFINED")
-namespace ns_TESForm_InitItemTT_BGSDualCastData_u_int_TESForm {
+namespace ns_TESForm_InitItemTT_BGSDualCastData {
 class TESFile;
 #ifndef F4_FORM_REFERENCE_BASE_DEFINED
 #define F4_FORM_REFERENCE_BASE_DEFINED
@@ -2585,7 +2585,7 @@ extern TESFile* TESForm_GetFile(TESForm* owner, int index);
 extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-bool TESForm_InitItemTT_BGSDualCastData_u_int_TESForm(FormReference<BGSDualCastData>& reference, uint32_t& id, TESForm* owner)
+bool TESForm_InitItemTT_BGSDualCastData(FormReference<BGSDualCastData>& reference, uint32_t& id, TESForm* owner)
 {
     bool resolved = true;
     id = reference.id;
@@ -2597,7 +2597,7 @@ bool TESForm_InitItemTT_BGSDualCastData_u_int_TESForm(FormReference<BGSDualCastD
     }
     return resolved;
 }
-}   // namespace ns_TESForm_InitItemTT_BGSDualCastData_u_int_TESForm
+}   // namespace ns_TESForm_InitItemTT_BGSDualCastData
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma pop_macro("F4_FORM_REFERENCE_BGSDualCastData_DEFINED")
 
@@ -2643,7 +2643,7 @@ bool TESForm_InitItemTT_BGSPerk_TESForm_DefaultFormIDResolver_BGSPerk(FormRefere
 // @f4 0x140071060
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma push_macro("F4_FORM_REFERENCE_BGSReferenceEffect_DEFINED")
-namespace ns_TESForm_InitItemTT_BGSReferenceEffect_u_int_TESForm {
+namespace ns_TESForm_InitItemTT_BGSReferenceEffect {
 class TESFile;
 #ifndef F4_FORM_REFERENCE_BASE_DEFINED
 #define F4_FORM_REFERENCE_BASE_DEFINED
@@ -2663,7 +2663,7 @@ extern TESFile* TESForm_GetFile(TESForm* owner, int index);
 extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-bool TESForm_InitItemTT_BGSReferenceEffect_u_int_TESForm(FormReference<BGSReferenceEffect>& reference, uint32_t& id, TESForm* owner)
+bool TESForm_InitItemTT_BGSReferenceEffect(FormReference<BGSReferenceEffect>& reference, uint32_t& id, TESForm* owner)
 {
     bool resolved = true;
     id = reference.id;
@@ -2675,7 +2675,7 @@ bool TESForm_InitItemTT_BGSReferenceEffect_u_int_TESForm(FormReference<BGSRefere
     }
     return resolved;
 }
-}   // namespace ns_TESForm_InitItemTT_BGSReferenceEffect_u_int_TESForm
+}   // namespace ns_TESForm_InitItemTT_BGSReferenceEffect
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma pop_macro("F4_FORM_REFERENCE_BGSReferenceEffect_DEFINED")
 
@@ -2714,7 +2714,7 @@ bool FormHandle::TESForm_InitItemTT_TESForm_TESForm_DefaultFormIDResolver_TESFor
 // @f4 0x140071140
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma push_macro("F4_FORM_REFERENCE_TESImageSpaceModifier_DEFINED")
-namespace ns_TESForm_InitItemTT_TESImageSpaceModifier_u_int_TESForm {
+namespace ns_TESForm_InitItemTT_TESImageSpaceModifier {
 class TESFile;
 #ifndef F4_FORM_REFERENCE_BASE_DEFINED
 #define F4_FORM_REFERENCE_BASE_DEFINED
@@ -2734,7 +2734,7 @@ extern TESFile* TESForm_GetFile(TESForm* owner, int index);
 extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-bool TESForm_InitItemTT_TESImageSpaceModifier_u_int_TESForm(FormReference<TESImageSpaceModifier>& reference, uint32_t& id, TESForm* owner)
+bool TESForm_InitItemTT_TESImageSpaceModifier(FormReference<TESImageSpaceModifier>& reference, uint32_t& id, TESForm* owner)
 {
     bool resolved = true;
     id = reference.id;
@@ -2746,14 +2746,14 @@ bool TESForm_InitItemTT_TESImageSpaceModifier_u_int_TESForm(FormReference<TESIma
     }
     return resolved;
 }
-}   // namespace ns_TESForm_InitItemTT_TESImageSpaceModifier_u_int_TESForm
+}   // namespace ns_TESForm_InitItemTT_TESImageSpaceModifier
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma pop_macro("F4_FORM_REFERENCE_TESImageSpaceModifier_DEFINED")
 
 // @f4 0x1400711c0
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma push_macro("F4_FORM_REFERENCE_TESObjectLIGH_DEFINED")
-namespace ns_TESForm_InitItemTT_TESObjectLIGH_u_int_TESForm {
+namespace ns_TESForm_InitItemTT_TESObjectLIGH {
 class TESFile;
 #ifndef F4_FORM_REFERENCE_BASE_DEFINED
 #define F4_FORM_REFERENCE_BASE_DEFINED
@@ -2773,7 +2773,7 @@ extern TESFile* TESForm_GetFile(TESForm* owner, int index);
 extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-bool TESForm_InitItemTT_TESObjectLIGH_u_int_TESForm(FormReference<TESObjectLIGH>& reference, uint32_t& id, TESForm* owner)
+bool TESForm_InitItemTT_TESObjectLIGH(FormReference<TESObjectLIGH>& reference, uint32_t& id, TESForm* owner)
 {
     bool resolved = true;
     id = reference.id;
@@ -2785,7 +2785,7 @@ bool TESForm_InitItemTT_TESObjectLIGH_u_int_TESForm(FormReference<TESObjectLIGH>
     }
     return resolved;
 }
-}   // namespace ns_TESForm_InitItemTT_TESObjectLIGH_u_int_TESForm
+}   // namespace ns_TESForm_InitItemTT_TESObjectLIGH
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma pop_macro("F4_FORM_REFERENCE_TESObjectLIGH_DEFINED")
 
@@ -3859,28 +3859,28 @@ void BSSimpleList_EffectSetting_RemoveAll(void** self, void (*fn)(void*, void*),
 }   // namespace ns_BSSimpleList_EffectSetting_RemoveAll
 
 // @f4 0x1429a4100
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_EffectSetting {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_EffectSetting();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EffectSetting {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EffectSetting();
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_EffectSetting()
+int init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EffectSetting()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_EffectSetting);
+    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EffectSetting);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_EffectSetting
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EffectSetting
 
 // @f4 0x1429a4110
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_EffectSetting_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_EffectSetting_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EffectSetting {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EffectSetting();
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_EffectSetting_2()
+int init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EffectSetting()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_EffectSetting_2);
+    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EffectSetting);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_EffectSetting_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EffectSetting
 
 // @f4 0x1429a4120
 namespace ns_init_sEffectSettingFactory {
@@ -3899,19 +3899,19 @@ void init_sEffectSettingFactory()
 }   // namespace ns_init_sEffectSettingFactory
 
 // @f4 0x142b53080
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_EffectSetting {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EffectSetting {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_EffectSetting()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EffectSetting()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_EffectSetting
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EffectSetting
 
 // @f4 0x142b53090
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_EffectSetting_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EffectSetting {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_EffectSetting_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EffectSetting()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_EffectSetting_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EffectSetting

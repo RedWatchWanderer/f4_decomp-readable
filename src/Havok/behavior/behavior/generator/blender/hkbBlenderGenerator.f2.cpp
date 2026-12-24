@@ -6,7 +6,7 @@
 namespace ns_hkbBlenderGenerator_update {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long hkMonitorStream_m_instance;
-extern const char string_92[];
+extern const char str_Et[];
 struct TimerRecord {
     const char* name;
     unsigned ticks;
@@ -82,13 +82,13 @@ void hkbBlenderGenerator::update(const hkbContext& context, float timestep)
     {
         context.getRootBehavior()->requestUpdateActiveNodes(context, this, true);
     }
-    static_cast<Monitor*>(TlsGetValue(hkMonitorStream_m_instance))->timer(string_92);
+    static_cast<Monitor*>(TlsGetValue(hkMonitorStream_m_instance))->timer(str_Et);
 }
 }   // namespace ns_hkbBlenderGenerator_update
 
 // @f4 0x1418cbdc0
 namespace ns_hkbBlenderGenerator_isValid {
-extern const char string_1546[];      // non-parametric blend weight message
+extern const char str_Non_parametric_blend_children_should_hav[];      // non-parametric blend weight message
 
 class hkStringPtr
 {
@@ -160,7 +160,7 @@ bool hkbBlenderGenerator::isValid(const hkbCharacter* character, hkStringPtr& er
         }
         if (!(m_flags & 0x10)) {
             if (child->m_weight < 0.0f || child->m_weight > 1.0f) {
-                errorString = string_1546;
+                errorString = str_Non_parametric_blend_children_should_hav;
                 return false;
             }
         }

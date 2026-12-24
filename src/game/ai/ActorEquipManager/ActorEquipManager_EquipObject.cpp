@@ -162,8 +162,8 @@ protected:
     bool Equip(Actor *apActor, TInstance object, TParams &arParams);
 };
 
-extern BSSpinLock EquipLock_ActorEquipManager;        // EquipLock
-extern UI *BSTSingletonSDMBase_pinstanceS_26;               // UI::GetSingleton()
+extern BSSpinLock EquipLock;        // EquipLock
+extern UI *BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;               // UI::GetSingleton()
 extern Actor *TESObjectREFR_pPlayerRefr;            // TESObjectREFR::pPlayerRefr
 extern TESForm *SuperStimpakObject_pForm;          // StimpakObject.pForm
 extern TESForm *StimpakObject_pForm;          // SuperStimpakObject.pForm
@@ -172,7 +172,7 @@ extern PlayerCharacter *pPlayer_2;  // PlayerCharacter::pPlayer
 // src: PDB 1.10.155  UI::GetSingleton
 inline UI *UI::GetSingleton()
 {
-    return BSTSingletonSDMBase_pinstanceS_26;
+    return BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 }
 
 // TESObjectREFR::GetInventoryItemInstanceData  // src: PDB 1.10.155
@@ -252,9 +252,9 @@ bool ActorEquipManager::EquipObject(Actor *apActor, const BGSObjectInstance &arO
         params.bExtraWasDeleted = false;
         if (abForceEquip || !UseObject(apActor, object, params))
         {
-            EquipLock_ActorEquipManager.Lock();
+            EquipLock.Lock();
             bEquipped = Equip(apActor, object, params);
-            EquipLock_ActorEquipManager.Unlock();
+            EquipLock.Unlock();
             if (bEquipped && abLocked)
             {
                 BGSInventoryList *pInventoryList = apActor->pInventoryList;

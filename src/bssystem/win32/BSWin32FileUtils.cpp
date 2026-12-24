@@ -9,7 +9,7 @@
 
 // @f4 0x141b67c00
 namespace ns_BSTranslateFileError {
-uint32_t BSTranslateFileError_u_long(uint32_t value)
+uint32_t BSTranslateFileError_ulong(uint32_t value)
 {
     switch (value)
     {

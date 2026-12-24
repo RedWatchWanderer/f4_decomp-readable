@@ -36,8 +36,8 @@ PNG_FIXED_EXPORT(208, void, png_set_gamma_fixed, (png_structp png_ptr,
 // src: libpng 1.5.13 pngpriv.h
 #  define PNG_EXTERN extern
 
-// png_fixed_error (src: libpng 1.5.13 pngpriv.h), declared and called through its placeholder png_fixed_error_2: the shared symbol map names it only with a C++ decoration, which a C call cannot bind
-PNG_EXTERN PNG_FUNCTION(void, png_fixed_error_2, (png_structp png_ptr,
+// png_fixed_error (src: libpng 1.5.13 pngpriv.h), declared and called through its placeholder png_fixed_error: the shared symbol map names it only with a C++ decoration, which a C call cannot bind
+PNG_EXTERN PNG_FUNCTION(void, png_fixed_error, (png_structp png_ptr,
    png_const_charp name),PNG_NORETURN);
 
 // src: libpng 1.5.13 pngrtran.c
@@ -58,14 +58,14 @@ convert_gamma_value(png_structp png_ptr, double output_gamma)
    output_gamma = floor(output_gamma + .5);
 
    if (output_gamma > PNG_FP_MAX || output_gamma < PNG_FP_MIN)
-      png_fixed_error_2(png_ptr, "gamma value");
+      png_fixed_error(png_ptr, "gamma value");
 
    return (png_fixed_point)output_gamma;
 }
 
-// png_set_gamma (src: libpng 1.5.13 pngrtran.c): the shared symbol map does not name this function, so it is written under its placeholder png_set_gamma_2
+// png_set_gamma (src: libpng 1.5.13 pngrtran.c): the shared symbol map does not name this function, so it is written under its placeholder png_set_gamma
 void PNGAPI
-png_set_gamma_2(png_structp png_ptr, double scrn_gamma, double file_gamma)
+png_set_gamma(png_structp png_ptr, double scrn_gamma, double file_gamma)
 {
    png_set_gamma_fixed(png_ptr, convert_gamma_value(png_ptr, scrn_gamma),
       convert_gamma_value(png_ptr, file_gamma));

@@ -1,35 +1,12 @@
 // Functions of game/interface/menus/StartMenu_Settings in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "MemoryManager.h"
 #include "Setting.h"
 
 // @f4 0x140bc3700
 #pragma push_macro("SF_INLINE")
 namespace ns_StartMenuBase_SendAudioOptions {
 // The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // MemoryManager::Allocate  src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
 #define SF_INLINE __forceinline
 
@@ -237,7 +214,7 @@ public:
     FormArray formArrays[1];   // +68
 };
 // The data handler.  src: PC_PDB_2019 (TESDataHandler* pinstanceS)
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 // The audio system.  src: PC_PDB_2019 (class name); layout src: reasoned (the volume the audio settings show)
 class BSAudioManager {
@@ -295,7 +272,7 @@ void StartMenuBase::SendAudioOptions(Scaleform::GFx::Value& arOptionArray)
         option.SetMember("value", Scaleform::GFx::Value(volume));
         option.SetMember("defaultVal", Scaleform::GFx::Value(1.0));
     }
-    TESDataHandler* dataHandler = BSTSingletonSDMBase_pinstanceS_17;
+    TESDataHandler* dataHandler = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
     if (dataHandler) {
         nsStartMenu_Settings::MarkAsShownFunctor functor(uiMovie, arOptionArray);
         dataHandler->ForEachFormOfType(ENUM_FORM_ID(134), functor);

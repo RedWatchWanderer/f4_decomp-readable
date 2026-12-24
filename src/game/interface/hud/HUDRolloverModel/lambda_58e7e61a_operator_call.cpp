@@ -42,20 +42,20 @@ public:
     F    func;         // 0x08
 };
 
-struct lambda_b74c8fcc_operator_call_Lambda;
-struct lambda_f4087031_operator_call_Lambda;
-bool lambda_b74c8fcc_operator_call(lambda_b74c8fcc_operator_call_Lambda* lambda);
-bool lambda_f4087031_operator_call(lambda_f4087031_operator_call_Lambda* lambda);
+struct HUDRolloverModel_lambda_b74c8fcc_operator_call_Lambda;
+struct HUDRolloverModel_lambda_f4087031_operator_call_Lambda;
+bool HUDRolloverModel_lambda_b74c8fcc_operator_call(HUDRolloverModel_lambda_b74c8fcc_operator_call_Lambda* lambda);
+bool HUDRolloverModel_lambda_f4087031_operator_call(HUDRolloverModel_lambda_f4087031_operator_call_Lambda* lambda);
 
-struct lambda_b74c8fcc_operator_call_Lambda
+struct HUDRolloverModel_lambda_b74c8fcc_operator_call_Lambda
 {
-    bool operator()() { return lambda_b74c8fcc_operator_call(this); }
+    bool operator()() { return HUDRolloverModel_lambda_b74c8fcc_operator_call(this); }
     void* pCapture;
 };
 
-struct lambda_f4087031_operator_call_Lambda
+struct HUDRolloverModel_lambda_f4087031_operator_call_Lambda
 {
-    bool operator()() { return lambda_f4087031_operator_call(this); }
+    bool operator()() { return HUDRolloverModel_lambda_f4087031_operator_call(this); }
     void* pCapture;
 };
 
@@ -77,20 +77,20 @@ bool&           BSTCachedCalculation_lambda_cb0ee611_operator_call(BSTCachedCalc
 BSFixedString&  BSTCachedCalculation_lambda_9c0f91c2_operator_call(BSTCachedCalculation_lambda_9c0f91c2_operator_call_Calc* calc);
 
 // The lambda's captures, in order.
-struct lambda_58e7e61a_operator_call_Lambda
+struct HUDRolloverModel_lambda_58e7e61a_operator_call_Lambda
 {
-    BSTCachedCalculation<lambda_b74c8fcc_operator_call_Lambda>*    pShowDrink;      // 0x00
-    BSTCachedCalculation<lambda_f4087031_operator_call_Lambda>*    pShowRefName;       // 0x08
+    BSTCachedCalculation<HUDRolloverModel_lambda_b74c8fcc_operator_call_Lambda>*    pShowDrink;      // 0x00
+    BSTCachedCalculation<HUDRolloverModel_lambda_f4087031_operator_call_Lambda>*    pShowRefName;       // 0x08
     BSTCachedCalculation_lambda_074410dc_operator_call_Calc*                            pRef;              // 0x10
     BSTCachedCalculation<ShowRolloverCalculation>* pShowRollover;     // 0x18
     BSTCachedCalculation_lambda_eb2c4bf4_operator_call_Calc*                            pRolloverName;     // 0x20
     BSTCachedCalculation_lambda_cb0ee611_operator_call_Calc*                            pShowOtherName;       // 0x28
     BSTCachedCalculation_lambda_9c0f91c2_operator_call_Calc*                            pOtherName;          // 0x30
 
-    const char* lambda_58e7e61a_operator_call();
+    const char* HUDRolloverModel_lambda_58e7e61a_operator_call();
 };
 
-const char* lambda_58e7e61a_operator_call_Lambda::lambda_58e7e61a_operator_call()
+const char* HUDRolloverModel_lambda_58e7e61a_operator_call_Lambda::HUDRolloverModel_lambda_58e7e61a_operator_call()
 {
     if ((*pShowDrink)())
         return sHUDDrink.uValue.str;

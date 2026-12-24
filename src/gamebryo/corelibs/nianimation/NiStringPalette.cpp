@@ -39,7 +39,7 @@ struct NiStringPalette
     uint8_t unknown01c[0x8];
 };
 
-void* NiMalloc_u_int64(uint64_t);  // _NiMalloc (src: PDB 1.10.155)
+void* NiMalloc_uint64(uint64_t);  // _NiMalloc (src: PDB 1.10.155)
 void NiObject_LoadBinary(NiStringPalette*, NiStream*);  // NiObject::LoadBinary (src: PDB 1.10.155)
 
 // src: PDB 1.10.155 (function name, parameter names, class names, member names)
@@ -55,7 +55,7 @@ void NiStringPalette::LoadBinary(NiStream* stream)
     entry->unknown008 = entry->unknown008 + value;
     if (this->m_uiAllocatedSize != 0)
     {
-        object = NiMalloc_u_int64((uint64_t)this->m_uiAllocatedSize);
+        object = NiMalloc_uint64((uint64_t)this->m_uiAllocatedSize);
         this->unknown010 = object;
         entry = stream->unknown398;
         value = entry->unknown028(object, this->m_uiAllocatedSize);
@@ -207,11 +207,11 @@ static inline void* HeapAllocate(size_t size) {
     return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
 }
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct ContextSave {
-    explicit ContextSave(uint32_t context) : old(etMemContextS_2) { etMemContextS_2 = context; }
-    void Restore() { etMemContextS_2 = old; }
+    explicit ContextSave(uint32_t context) : old(etMemContextS) { etMemContextS = context; }
+    void Restore() { etMemContextS = old; }
     uint32_t old;
 };
 
@@ -282,7 +282,7 @@ Object* NiStringPalette_ctor(Object* apThis)
 
 // @f4 0x141c466e0
 namespace ns_NiStringPalette_dtor {
-uint64_t NiFree_void(uint64_t);
+uint64_t NiFree_NiMemoryDefines(uint64_t);
 
 extern unsigned char NiStringPalette_vftable[];
 extern unsigned char NiRefObject_vftable[];
@@ -292,7 +292,7 @@ uint64_t NiStringPalette_dtor(uint64_t arg1)
 {
     *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(NiStringPalette_vftable);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
-    NiFree_void(value2);
+    NiFree_NiMemoryDefines(value2);
     *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(NiRefObject_vftable);
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     return reinterpret_cast<uintptr_t>(NiRefObject_vftable);
@@ -318,12 +318,12 @@ extern unsigned char NiStringPalette_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
-void* NiFree_void(void*, int);
+void* NiFree_NiMemoryDefines(void*, int);
 
 void* NiStringPalette_scalar_deleting_dtor(Object* apArg1, int apArg2)
 {
     apArg1->m0 = NiStringPalette_vftable;
-    NiFree_void(apArg1->m10, apArg2);
+    NiFree_NiMemoryDefines(apArg1->m10, apArg2);
     apArg1->m0 = NiRefObject_vftable;
     _InterlockedDecrement((long*)&NiRefObject_ms_uiObjects);
     if ((apArg2 & 1) != 0)

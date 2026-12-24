@@ -34,7 +34,7 @@ public:
     unsigned int uiAliasID;
 };
 
-extern const char string_1148[]; // error text for a missing location argument
+extern const char str_Cannot_force_the_alias_s_location_to_a_N[]; // error text for a missing location argument
 
 namespace BSScript {
 
@@ -135,7 +135,7 @@ void mem_LocationAlias_ForceLocationTo(BSScript::IVirtualMachine* apVM, unsigned
             pQuest->ForceLocIntoAlias(apSelf->uiAliasID, arg1);
         }
     } else {
-        apVM->PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>(string_1148), auiStackID, 2);
+        apVM->PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_Cannot_force_the_alias_s_location_to_a_N), auiStackID, 2);
     }
 }
 
@@ -149,7 +149,7 @@ void (*const GameScript_mem_LocationAlias_ForceLocationTo_ref)(BSScript::IVirtua
 // @f4 0x1413a9e50
 namespace ns_BSScript_NativeFunction1_BGSLocAlias_void_BGSLocation_ctor {
 // Thread-local state word saved, set to 0x12 while the parameter types are filled in, and restored.
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 struct ScriptStateScope
 {
@@ -157,10 +157,10 @@ struct ScriptStateScope
 
 	ScriptStateScope()
 	{
-		m_savedState = etMemContextS_2;
-		etMemContextS_2 = 0x12;
+		m_savedState = etMemContextS;
+		etMemContextS = 0x12;
 	}
-	void Restore() { etMemContextS_2 = m_savedState; }
+	void Restore() { etMemContextS = m_savedState; }
 };
 
 // A script value type: the raw type code in the low dword of one pointer-sized word.
@@ -182,7 +182,7 @@ struct ScriptTypeInfo
 
 };
 
-ScriptTypeInfo BSScript_TypeInfo_ctor_BSScriptTypeInfo(void* a_objectType, bool a_isArray);
+ScriptTypeInfo BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(void* a_objectType, bool a_isArray);
 
 // Reference-counted script object type information.
 struct ScriptObjectTypeInfo
@@ -242,7 +242,7 @@ struct ScriptNativeFunctionBase
 	bool m_isStatic;
 	void* m_docString;
 
-	ScriptNativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
+	ScriptNativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
 };
 
 extern const void* BSScript_NativeFunction1_BGSLocAlias_void_BGSLocation_vftable;
@@ -255,7 +255,7 @@ static ScriptTypeInfo RawParameterType(int a_rawType, bool a_isArray)
 static ScriptTypeInfo ObjectParameterType(ScriptVirtualMachine* a_vm, unsigned int a_formType)
 {
 	ScriptObjectTypePtr objectType;
-	return a_vm->GetScriptObjectType(a_formType, objectType) ? BSScript_TypeInfo_ctor_BSScriptTypeInfo(&objectType, false) : ScriptTypeInfo(1);
+	return a_vm->GetScriptObjectType(a_formType, objectType) ? BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&objectType, false) : ScriptTypeInfo(1);
 }
 
 // A native function of one parameter of BGSLocAlias returning nothing (BGSLocation*).
@@ -268,7 +268,7 @@ struct ScriptNativeFunction1 : ScriptNativeFunctionBase
 
 ScriptNativeFunction1* ScriptNativeFunction1::BSScript_NativeFunction1_BGSLocAlias_void_BGSLocation_ctor(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine** a_vm)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(a_name, a_objectName, false, 1);
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(a_name, a_objectName, false, 1);
 	m_callback = a_callback;
 	m_vtable = &BSScript_NativeFunction1_BGSLocAlias_void_BGSLocation_vftable;
 	ScriptStateScope stateScope;
@@ -280,7 +280,7 @@ ScriptNativeFunction1* ScriptNativeFunction1::BSScript_NativeFunction1_BGSLocAli
 }   // namespace ns_BSScript_NativeFunction1_BGSLocAlias_void_BGSLocation_ctor
 
 // @f4 0x1413aa0a0
-namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSBGSLocAliasBindings {
+namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSLocAlias_BGSLocation {
 // The object the native function is bound to.
 struct Self;
 // The object the native function returns.
@@ -302,12 +302,12 @@ struct TypeInfo
 };
 
 // A script variable: a type word and a value word. Releases its contents when it goes out of scope.
-struct Variable_1413aa0a0
+struct LocalVariable
 {
-	~Variable_1413aa0a0() { BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(this)); }
+	~LocalVariable() { BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(this)); }
 
 	// Takes over the other variable's contents by exchanging them with its own.
-	Variable_1413aa0a0& operator=(Variable_1413aa0a0&& arOther)
+	LocalVariable& operator=(LocalVariable&& arOther)
 	{
 		std::swap(arOther.kType, kType);
 		std::swap(arOther.uiValue, uiValue);
@@ -326,18 +326,18 @@ void* BSScript_Internal_CreateVarFromValue_BGSLocation_BGSBGSLocAliasBindings(vo
 
 // Resolves the bound object, calls the native stub on it and stores the result in arRetValue.
 // Returns false when the object cannot be resolved.
-bool BSScript_NativeFunction0_StubHandler_CallStub_BGSBGSLocAliasBindings(Variable_1413aa0a0& arSelf,
+bool BSScript_NativeFunction0_StubHandler_CallStub_BGSLocAlias_BGSLocation(LocalVariable& arSelf,
 	Return* (*apStub)(IVirtualMachine*, unsigned int, Self*), VirtualMachine* apVM,
-	unsigned int auiStackID, Variable_1413aa0a0& arRetValue)
+	unsigned int auiStackID, LocalVariable& arRetValue)
 {
 	Self* pSelf = static_cast<Self*>(BSScript_TypeTraits_BGSLocAlias_ExtractFromVariable(&arSelf, apVM));
 	bool bSuccess = false;
 	if (pSelf) {
 		bSuccess = true;
-		Variable_1413aa0a0 kResult;
+		LocalVariable kResult;
 		BSScript_Internal_CreateVarFromValue_BGSLocation_BGSBGSLocAliasBindings(&kResult, apStub(reinterpret_cast<IVirtualMachine*>(apVM), auiStackID, pSelf), apVM);
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;
 }
-}   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSBGSLocAliasBindings
+}   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSLocAlias_BGSLocation

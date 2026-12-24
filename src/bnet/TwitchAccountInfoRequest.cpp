@@ -22,7 +22,7 @@ namespace bnet
     class BaseHttpRequest;
     void bnet_BaseHttpRequest_AddBNETorBEAMKey(BaseHttpRequest* apThis);
     void bnet_BaseHttpRequest_AddFingerprint(BaseHttpRequest* apThis);
-    void bnet_BaseHttpRequest_AddUserToken_bnet_User(BaseHttpRequest* apThis, const char* apAccessToken);
+    void bnet_BaseHttpRequest_AddUserToken_User(BaseHttpRequest* apThis, const char* apAccessToken);
 
     // "/accounts/me"
     extern const char* bnet_ENDPOINT_7;
@@ -54,7 +54,7 @@ namespace bnet
     {
         bnet_BaseHttpRequest_AddBNETorBEAMKey(this);
         bnet_BaseHttpRequest_AddFingerprint(this);
-        bnet_BaseHttpRequest_AddUserToken_bnet_User(this, apAccessToken);
+        bnet_BaseHttpRequest_AddUserToken_User(this, apAccessToken);
     }
 }
 }   // namespace ns_bnet_TwitchAccountInfoRequest_ctor
@@ -90,7 +90,7 @@ HttpRequest::~HttpRequest() {
 
 // @f4 0x14265e350
 namespace ns_bnet_TwitchAccountInfoRequest_GetAdditionalInfo {
-extern uint8_t string_2927;
+extern uint8_t str_Possible_causes_Invalid_or_missing_X_Cli_3;
 
 struct GameData {
     uint8_t unk22648[0x258];
@@ -101,7 +101,7 @@ void* bnet_BaseHttpRequest_GetAdditionalInfo(void* gameData, int index);
 void* bnet_TwitchAccountInfoRequest_GetAdditionalInfo(GameData* gameData, int index)
 {
     if (index == 0x191)
-        return &string_2927;
+        return &str_Possible_causes_Invalid_or_missing_X_Cli_3;
 
     void* result = *(void**)(gameData->unk22648 + 0x22648);
     if (result != 0)

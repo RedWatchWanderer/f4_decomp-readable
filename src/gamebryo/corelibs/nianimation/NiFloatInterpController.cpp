@@ -178,7 +178,7 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(MemoryManager* pool, int* state);
 void* MemoryManager_Allocate(MemoryManager* pool, int size, int flags, int reserved);
-void NiBlendFloatInterpolator_ctor_bool_float_u_char(void* slot, uint8_t flag, float value, uint8_t extra);
+void NiBlendFloatInterpolator_ctor_bool(void* slot, uint8_t flag, float value, uint8_t extra);
 
 void NiFloatInterpController_CreateBlendInterpolator(void* object, uint32_t index, uint8_t flag, void* context, float value, uint8_t extra)
 {
@@ -187,7 +187,7 @@ void NiFloatInterpController_CreateBlendInterpolator(void* object, uint32_t inde
 
     void* slot = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);
     if (slot != NULL)
-        NiBlendFloatInterpolator_ctor_bool_float_u_char(slot, flag, value, extra);
+        NiBlendFloatInterpolator_ctor_bool(slot, flag, value, extra);
 }
 }   // namespace ns_NiFloatInterpController_CreateBlendInterpolator
 

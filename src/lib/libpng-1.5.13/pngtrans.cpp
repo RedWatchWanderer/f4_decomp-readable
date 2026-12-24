@@ -7,7 +7,7 @@
 // @f4 0x14247e3f0
 namespace ns_png_set_bgr {
 // src: reasoned - null-checked bit setter at +0x15c
-void png_set_bgr_2(void* self)
+void png_set_bgr(void* self)
 {
     if (self) {
         *(unsigned int*)((char*)self + 0x15c) |= 1u;
@@ -26,7 +26,7 @@ struct FlaggedObject {
 };
 
 // Raises the flag when the object is of the expected kind.  src: reasoned name
-void png_set_swap_2(FlaggedObject* self)
+void png_set_swap(FlaggedObject* self)
 {
     if (self != NULL && self->kind == 0x10)
         self->flags |= 0x10;
@@ -47,7 +47,7 @@ struct AnimState
     unsigned char  nextStage;  // 0x271
 };
 
-void png_set_packing_2(AnimState *self)
+void png_set_packing(AnimState *self)
 {
     if (self == 0)
         return;
@@ -62,7 +62,7 @@ void png_set_packing_2(AnimState *self)
 
 // @f4 0x14247e440
 namespace ns_png_set_packswap {
-void png_set_packswap_2(uint64_t arg1)
+void png_set_packswap(uint64_t arg1)
 {
     if (arg1 == 0) {
         return;
@@ -78,7 +78,7 @@ void png_set_packswap_2(uint64_t arg1)
 
 // @f4 0x14247e460
 namespace ns_png_set_shift {
-void png_set_shift_2(uint64_t arg1, uint64_t arg2)
+void png_set_shift(uint64_t arg1, uint64_t arg2)
 {
     if (!(arg1 == 0)) {
         *reinterpret_cast<uint32_t*>(arg1 + 0x15c) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x15c) | 8);
@@ -92,7 +92,7 @@ void png_set_shift_2(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x14247e480
 namespace ns_png_set_interlace_handling {
-uint32_t png_set_interlace_handling_2(uint64_t arg1)
+uint32_t png_set_interlace_handling(uint64_t arg1)
 {
     if (!(arg1 == 0)) {
         const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1 + 0x26c);
@@ -280,7 +280,7 @@ struct Object
     uint32_t unknown15c;
 };
 
-void png_set_swap_alpha_2(Object* object)
+void png_set_swap_alpha(Object* object)
 {
     if (object != nullptr)
         object->unknown15c |= 0x20000;
@@ -295,7 +295,7 @@ struct Object
     uint32_t flags;
 };
 
-void png_set_invert_alpha_2(Object* object)
+void png_set_invert_alpha(Object* object)
 {
     if (object != nullptr)
         object->flags |= 0x80000;
@@ -305,7 +305,7 @@ void png_set_invert_alpha_2(Object* object)
 // @f4 0x14247e5c0
 namespace ns_png_set_invert_mono {
 // src: reasoned - null-checked bit setter at +0x15c (bit 0x20)
-void png_set_invert_mono_2(void* self)
+void png_set_invert_mono(void* self)
 {
     if (self) {
         *(unsigned int*)((char*)self + 0x15c) |= 0x20u;

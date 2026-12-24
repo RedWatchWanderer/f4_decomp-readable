@@ -54,14 +54,14 @@ void* getVtableBSEventOnDeactivateModifier()
 // @f4 0x142b06f60
 namespace ns_init_BSEventOnDeactivateModifierClass {
 extern unsigned char BSEventOnDeactivateModifierClass_Members[];
-extern unsigned char hkbModifierClass_2[];
+extern unsigned char hkbModifierClass[];
 extern unsigned char BSEventOnDeactivateModifierClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, uint32_t);
 
 void init_BSEventOnDeactivateModifierClass()
 {
-    hkClass_ctor(BSEventOnDeactivateModifierClass, "BSEventOnDeactivateModifier", hkbModifierClass_2, 104, 0, 0, 0, 0, BSEventOnDeactivateModifierClass_Members, 1, 0, 0, 0, 1);
+    hkClass_ctor(BSEventOnDeactivateModifierClass, "BSEventOnDeactivateModifier", hkbModifierClass, 104, 0, 0, 0, 0, BSEventOnDeactivateModifierClass_Members, 1, 0, 0, 0, 1);
 }
 }   // namespace ns_init_BSEventOnDeactivateModifierClass
 
@@ -73,8 +73,8 @@ extern void (*BSEventOnDeactivateModifierTypeInfo_m_finishLoadedObjectFunction)(
 extern void (*BSEventOnDeactivateModifierTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* BSEventOnDeactivateModifierTypeInfo_m_vtable;
 extern unsigned __int64 BSEventOnDeactivateModifierTypeInfo_m_size;
-extern char string_2130[];
-extern char string_2131[];
+extern char str_BSEventOnDeactivateModifier[];
+extern char str_BSEventOnDeactivateModifier_2[];
 void* getVtableBSEventOnDeactivateModifier();
 void finishLoadedObjectBSEventOnDeactivateModifier();
 void cleanupLoadedObjectBSEventOnDeactivateModifier();
@@ -82,8 +82,8 @@ void cleanupLoadedObjectBSEventOnDeactivateModifier();
 void init_BSEventOnDeactivateModifierTypeInfo()
 {
 	void* pResult = getVtableBSEventOnDeactivateModifier();
-	BSEventOnDeactivateModifierTypeInfo = string_2130;
-	BSEventOnDeactivateModifierTypeInfo_m_scopedName = string_2131;
+	BSEventOnDeactivateModifierTypeInfo = str_BSEventOnDeactivateModifier;
+	BSEventOnDeactivateModifierTypeInfo_m_scopedName = str_BSEventOnDeactivateModifier_2;
 	BSEventOnDeactivateModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjectBSEventOnDeactivateModifier;
 	BSEventOnDeactivateModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjectBSEventOnDeactivateModifier;
 	BSEventOnDeactivateModifierTypeInfo_m_vtable = pResult;

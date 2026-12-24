@@ -118,9 +118,9 @@ extern bool Actor_IsInActiveCombat(Actor const* self);
 extern bool AIProcess_IsActorInsideAmbushArea(AIProcess* self, class Actor* apActor, class Actor* apTarget);
 extern float AIProcess_GetActorLightLevel(AIProcess const* self);
 extern float Actor_GetCurrentHeight(Actor const* self);
-extern void Actor_CalculateViewDelta_NiPoint3_float_float_float(Actor const* self, class NiPoint3 const& arPoint, float afHeight,
+extern void Actor_CalculateViewDelta_float(Actor const* self, class NiPoint3 const& arPoint, float afHeight,
                           float& arfHeadingDelta, float& arfLookingDelta);
-extern ACTOR_LOS_LOCATION Actor_CalculateLOS_Actor_float(Actor* self, class Actor* apTarget, float afFOV);
+extern ACTOR_LOS_LOCATION Actor_CalculateLOS(Actor* self, class Actor* apTarget, float afFOV);
 extern bool Actor_IsOnMount(Actor const* self);
 extern float Actor_CalcEquippedWeight(Actor* self);
 extern bool Actor_IsRunning(Actor const* self);
@@ -135,7 +135,7 @@ extern bool Actor_GetHostileToActor(Actor* self, class Actor* apActor);
 extern bool CombatUtilities_CalculateExactLOS(class Actor* apAttacker, class TESObjectREFR* apTarget,
                           class NiPoint3 const& arAttackerLOSLocation,
                           class NiPoint3 const& arTargetLOSLocation, int aiCollisionLayer);
-extern float Actor_CalculateViewDelta_NiPoint3(Actor const* self, class NiPoint3 const& arPoint);
+extern float Actor_CalculateViewDelta(Actor const* self, class NiPoint3 const& arPoint);
 extern BGSObjectVisibilityManager& BSTSingletonImplicit_BGSObjectVisibilityManager_QInstance();
 
 struct RACE_DATA
@@ -285,7 +285,7 @@ static __forceinline __m128 ToVector(const NiPoint3& point)
 }
 static __forceinline bool IsInCone(const Actor& actor, const NiPoint3& pos, float angle)
 {
-    return Actor_CalculateViewDelta_NiPoint3(&actor, pos) < angle * 0.5f;
+    return Actor_CalculateViewDelta(&actor, pos) < angle * 0.5f;
 }
 static __forceinline bool InCoverArc(Actor& target, const Actor& actor)
 {
@@ -403,7 +403,7 @@ bool GatherDetectionFormulaData(Actor &arActor, Actor &arTarget, DetectionFormul
             AIProcess_GetActorLightLevel(target.pCurrentProcess);
         if (!aeFormulaType)
         {
-            Actor_CalculateViewDelta_NiPoint3_float_float_float(&actor, target.data.Location, Actor_GetCurrentHeight(&target), arDetectionData.fTargetAngle,
+            Actor_CalculateViewDelta_float(&actor, target.data.Location, Actor_GetCurrentHeight(&target), arDetectionData.fTargetAngle,
                           arDetectionData.fTargetVerticalAngle);
             arDetectionData.fTargetAngle = fabsf(arDetectionData.fTargetAngle);
             float mult;
@@ -421,7 +421,7 @@ bool GatherDetectionFormulaData(Actor &arActor, Actor &arTarget, DetectionFormul
                 mult = 1.0f;
             if (arDetectionData.fVisualDetectionDistance * mult >= arDetectionData.fTargetDistance)
             {
-                arDetectionData.eLOSLocation = Actor_CalculateLOS_Actor_float(&actor, &target, DEG_360_Actor);
+                arDetectionData.eLOSLocation = Actor_CalculateLOS(&actor, &target, DEG_360_Actor);
                 arDetectionData.b360LOS = arDetectionData.eLOSLocation != 0;
                 arDetectionData.bLOS =
                     arDetectionData.b360LOS &&
@@ -576,7 +576,7 @@ bool GatherDetectionFormulaData(Actor &arActor, Actor &arTarget, DetectionFormul
     }
     else if (suspected)
     {
-        arDetectionData.eLOSLocation = Actor_CalculateLOS_Actor_float(&actor, &target, DEG_360_Actor);
+        arDetectionData.eLOSLocation = Actor_CalculateLOS(&actor, &target, DEG_360_Actor);
         arDetectionData.b360LOS = arDetectionData.eLOSLocation != 0;
         arDetectionData.bLOS = arDetectionData.b360LOS && IsInCone(actor, target.data.Location,
                                                                    fDetectionViewCone.Float() * DEG_1_Actor);

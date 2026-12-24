@@ -1,14 +1,10 @@
 #include "f4_common.h"
+#include "MemoryManager.h"
 #include <memory>
-
-struct MemoryManager
-{
-    void* Allocate(size_t size, unsigned int alignment, bool aligned);
-};
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
-extern char std_Func_impl_vftable_213;
+extern char std_Func_impl_vftable_lambda_8e243b3f;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
 struct Closure
@@ -39,10 +35,10 @@ inline void* operator new(size_t size)
 }
 
 // Stores a heap copy of a three-pointer closure in a callback wrapper.
-void std_Func_class_Do_alloc_DebrisInstanceGroup_3(Callback* callback, Closure& closure)
+void std_Func_class_Do_alloc_lambda_8e243b3f(Callback* callback, Closure& closure)
 {
     Implementation* object = std::allocator<Implementation>().allocate(1);
-    object->vtable = &std_Func_impl_vftable_213;
+    object->vtable = &std_Func_impl_vftable_lambda_8e243b3f;
     object->closure = closure;
     callback->implementation = object;
 }

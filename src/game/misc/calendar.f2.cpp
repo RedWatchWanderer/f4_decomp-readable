@@ -8,11 +8,11 @@
 
 // @f4 0x140d1d850
 namespace ns_Calendar_Update {
-class BSTEventSource_140d1e620;
-class BSTEventSource_140d1e6f0;
+class BSTEventSource;
+class LocalBSTEventSource;
 class Calendar;
-BSTEventSource_140d1e620 * GetEventSource_140d1e620();
-BSTEventSource_140d1e6f0 * GetEventSource_140d1e6f0();
+BSTEventSource * GetEventSource();
+LocalBSTEventSource * LocalGetEventSource();
 class Calendar {
 public:
     void Update(float afSeconds);
@@ -58,13 +58,13 @@ void Calendar::Update(float afSeconds)
         home_10 = 1;
         *(float *)(*(int64_t *)(self + 0x18) + 0x30) = v4;
         *(int *)(self + 0x38) = *(int *)(self + 0x38) + 1;
-        this_00 = ((uint8_t *)(GetEventSource_140d1e620()));
+        this_00 = ((uint8_t *)(GetEventSource()));
         BSTEventSource_DaysPassed_Event_Notify((uint8_t *)this_00,(uint8_t *)&home_10);
         *(float *)(self + 0x3c) = *(float *)(self + 0x3c) + 1.0f;
     }
     *(float *)(*(int64_t *)(self + 0x28) + 0x30) = v3 * 0.041666668f + *(float *)(self + 0x3c);
     *(float *)(*(int64_t *)(self + 0x20) + 0x30) = v3;
-    this_01 = ((uint8_t *)(GetEventSource_140d1e6f0()));
+    this_01 = ((uint8_t *)(LocalGetEventSource()));
     BSTEventSource_HourPassed_Event_Notify((uint8_t *)this_01,(uint8_t *)&home_10);
     return;
 }
@@ -142,7 +142,7 @@ void Calendar::GetTimeDateString(char* apDest, unsigned int auiMax, bool) const
 
 // @f4 0x140d1de20
 namespace ns_Calendar_CheckTimeSpan {
-struct Setting_140d1de20
+struct LocalSetting
 {
     char pad00[8];
     float value;            // 0x08
@@ -151,13 +151,13 @@ struct Setting_140d1de20
 struct Range
 {
     void* name;                     // 0x00
-    Setting_140d1de20* start;       // 0x08
-    Setting_140d1de20* end;         // 0x10
+    LocalSetting* start;       // 0x08
+    LocalSetting* end;         // 0x10
 };
 
 extern Range pGSTimeSpan[7];
-extern Setting_140d1de20* pGSTimeSpan_0_pStart;
-extern Setting_140d1de20* pGSTimeSpan_2_pEnd;
+extern LocalSetting* pGSTimeSpan_0_pStart;
+extern LocalSetting* pGSTimeSpan_2_pEnd;
 
 bool Calendar_CheckTimeSpan(int index, float value)
 {
@@ -214,7 +214,7 @@ struct DayPart {
 };
 extern int FormatBSString(BSString *, const char *, ...);
 extern void BSStringT_char_1_DynamicMemoryManagementPol_Set(BSString *, const char *, unsigned);
-extern void Date_ctor_void(PackedDate *);
+extern void Date_ctor(PackedDate *);
 extern void Date_dtor(PackedDate *);
 extern void Calendar_GetDateFromDaysPassed(PackedDate *, float);
 extern unsigned short Date_GetDay(PackedDate *);
@@ -243,25 +243,25 @@ extern const char *TimerSubTag;
 void Calendar_GetTimeDateStringForValue(const FormatToken &token, float days, BSString *out) {
   if (token.name == DaySubTag) {
     PackedDate date;
-    Date_ctor_void(&date);
+    Date_ctor(&date);
     Calendar_GetDateFromDaysPassed(&date, days);
     FormatBSString(out, "%u", unsigned(Date_GetDay(&date)));
     Date_dtor(&date);
   } else if (token.name == MonthSubTag) {
     PackedDate date;
-    Date_ctor_void(&date);
+    Date_ctor(&date);
     Calendar_GetDateFromDaysPassed(&date, days);
     FormatBSString(out, "%i", Date_GetMonth(&date));
     Date_dtor(&date);
   } else if (token.name == YearSubTag) {
     PackedDate date;
-    Date_ctor_void(&date);
+    Date_ctor(&date);
     Calendar_GetDateFromDaysPassed(&date, days);
     FormatBSString(out, "%u", unsigned(Date_GetYear(&date)));
     Date_dtor(&date);
   } else if (token.name == WeekdaySubTag) {
     PackedDate date;
-    Date_ctor_void(&date);
+    Date_ctor(&date);
     Calendar_GetDateFromDaysPassed(&date, days);
     unsigned short day = Date_GetDayOfTheWeek(&date);
     if (day < 7)
@@ -269,7 +269,7 @@ void Calendar_GetTimeDateStringForValue(const FormatToken &token, float days, BS
     Date_dtor(&date);
   } else if (token.name == MonthWordSubTag) {
     PackedDate date;
-    Date_ctor_void(&date);
+    Date_ctor(&date);
     Calendar_GetDateFromDaysPassed(&date, days);
     unsigned short month = static_cast<unsigned short>(Date_GetMonth(&date));
     if (month >= 1 && month <= 12)

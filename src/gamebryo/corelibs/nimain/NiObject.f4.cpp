@@ -2,24 +2,24 @@
 #include "f4_common.h"
 
 // @f4 0x141b94b00
-namespace ns_NiObject_Clone_void {
+namespace ns_NiObject_Clone {
 
-void BSTScatterTableBase_dtor_BGSGrassManager(void* map);
-void BSTScatterTableBase_dtor_BGSGrassManager_2(void* map);
+void BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(void* map);
+void BSTScatterTableBase_dtor_NiObject_bool_256(void* map);
 
-extern uint32_t BSTScatterTableKernel_deadbeef_38;
-extern uint32_t BSTScatterTableKernel_deadbeef_39;
+extern uint32_t BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256;
+extern uint32_t BSTScatterTableKernel_deadbeef_NiObject_bool_256;
 extern uint32_t NiObjectNET_ms_eCopyType;
 extern uint8_t NiObjectNET_ms_cAppendCharacter;
 extern float NiPoint3_UNIT_ALL;
 extern float NiPoint3_UNIT_ALL_y;
 extern float NiPoint3_UNIT_ALL_z;
 
-// Hash table with an end-of-list sentinel, cleared by BSTScatterTableBase_dtor_BGSGrassManager.
+// Hash table with an end-of-list sentinel, cleared by BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256.
 struct HashTableA
 {
-    HashTableA() : capacity(0), freeCount(0), freeOffset(0), sentinel(&BSTScatterTableKernel_deadbeef_38), entries(0) {}
-    ~HashTableA() { BSTScatterTableBase_dtor_BGSGrassManager(this); }
+    HashTableA() : capacity(0), freeCount(0), freeOffset(0), sentinel(&BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256), entries(0) {}
+    ~HashTableA() { BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(this); }
 
     uint32_t unk00;
     uint32_t capacity;
@@ -30,11 +30,11 @@ struct HashTableA
     void* entries;
 };
 
-// Hash table with an end-of-list sentinel, cleared by BSTScatterTableBase_dtor_BGSGrassManager_2.
+// Hash table with an end-of-list sentinel, cleared by BSTScatterTableBase_dtor_NiObject_bool_256.
 struct HashTableB
 {
-    HashTableB() : capacity(0), freeCount(0), freeOffset(0), sentinel(&BSTScatterTableKernel_deadbeef_39), entries(0) {}
-    ~HashTableB() { BSTScatterTableBase_dtor_BGSGrassManager_2(this); }
+    HashTableB() : capacity(0), freeCount(0), freeOffset(0), sentinel(&BSTScatterTableKernel_deadbeef_NiObject_bool_256), entries(0) {}
+    ~HashTableB() { BSTScatterTableBase_dtor_NiObject_bool_256(this); }
 
     uint32_t unk00;
     uint32_t capacity;
@@ -101,11 +101,11 @@ struct RequestTarget
     virtual void Unk20(RequestData& data);
 };
 
-void* NiObject_Clone_void(RequestTarget* target)
+void* NiObject_Clone(RequestTarget* target)
 {
     RequestData data;
     void* result = target->Unk1A(data);
     target->Unk20(data);
     return result;
 }
-}   // namespace ns_NiObject_Clone_void
+}   // namespace ns_NiObject_Clone

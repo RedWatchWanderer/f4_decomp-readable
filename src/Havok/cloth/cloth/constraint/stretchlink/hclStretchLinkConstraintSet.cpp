@@ -24,7 +24,7 @@ __m128 hkMath_quadReciprocalSquareRoot_hclStretchLinkConstraintSet(const Vector4
 }   // namespace ns_hkMath_quadReciprocalSquareRoot_hclStretchLinkConstraintSet
 
 // @f4 0x141f8c3b0
-namespace ns_hclStretchLinkConstraintSet_ctor_void {
+namespace ns_hclStretchLinkConstraintSet_ctor {
 // The class vtable.  src: RTTI (??_7hclStretchLinkConstraintSet@@6B@)
 extern "C" void* hclStretchLinkConstraintSet_vftable[];
 
@@ -50,7 +50,7 @@ hclStretchLinkConstraintSet* hclStretchLinkConstraintSet_ctor(hclStretchLinkCons
     self->m_uField28 = 0;
     return self;
 }
-}   // namespace ns_hclStretchLinkConstraintSet_ctor_void
+}   // namespace ns_hclStretchLinkConstraintSet_ctor
 
 // @f4 0x141f8c3f0
 namespace ns_hclStretchLinkConstraintSet_spuSupported {

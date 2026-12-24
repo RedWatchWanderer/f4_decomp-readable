@@ -290,14 +290,14 @@ void hkClass_ctor(hkClass* klass, const char* className, const hkClass* parentCl
                    int numDeclaredMembers, const void* defaults, const hkCustomAttributes* attributes,
                    uint32_t flags, uint32_t version);
 
-extern hkClass hknpVehicleDefaultEngineClass_2;                // hknpVehicleDefaultEngineClass
+extern hkClass hknpVehicleDefaultEngineClass;                // hknpVehicleDefaultEngineClass
 extern hkClass hknpVehicleEngineClass;                // its parent class
 extern const hkClassMember hknpVehicleDefaultEngineClass_Members[]; // its member table
 
 // src: STRING "hknpVehicleDefaultEngine" (static construction of its reflection class)
 void InitHknpVehicleDefaultEngineClass()
 {
-    hkClass_ctor(&hknpVehicleDefaultEngineClass_2, "hknpVehicleDefaultEngine", &hknpVehicleEngineClass, 0x38, 0, 0, 0, 0, hknpVehicleDefaultEngineClass_Members, 10, 0, 0,
+    hkClass_ctor(&hknpVehicleDefaultEngineClass, "hknpVehicleDefaultEngine", &hknpVehicleEngineClass, 0x38, 0, 0, 0, 0, hknpVehicleDefaultEngineClass_Members, 10, 0, 0,
                   0, 0);
 }
 }   // namespace ns_init_hknpVehicleDefaultEngineClass
@@ -310,8 +310,8 @@ extern void (*hknpVehicleDefaultEngineTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hknpVehicleDefaultEngineTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hknpVehicleDefaultEngineTypeInfo_m_vtable;
 extern unsigned __int64 hknpVehicleDefaultEngineTypeInfo_m_size;
-extern char string_2268[];
-extern char string_2269[];
+extern char str_hknpVehicleDefaultEngine[];
+extern char str_hknpVehicleDefaultEngine_2[];
 void* getVtablehknpVehicleDefaultEngine();
 void finishLoadedObjecthknpVehicleDefaultEngine();
 void cleanupLoadedObjecthknpVehicleDefaultEngine();
@@ -319,8 +319,8 @@ void cleanupLoadedObjecthknpVehicleDefaultEngine();
 void init_hknpVehicleDefaultEngineTypeInfo()
 {
 	void* pResult = getVtablehknpVehicleDefaultEngine();
-	hknpVehicleDefaultEngineTypeInfo = string_2268;
-	hknpVehicleDefaultEngineTypeInfo_m_scopedName = string_2269;
+	hknpVehicleDefaultEngineTypeInfo = str_hknpVehicleDefaultEngine;
+	hknpVehicleDefaultEngineTypeInfo_m_scopedName = str_hknpVehicleDefaultEngine_2;
 	hknpVehicleDefaultEngineTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthknpVehicleDefaultEngine;
 	hknpVehicleDefaultEngineTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthknpVehicleDefaultEngine;
 	hknpVehicleDefaultEngineTypeInfo_m_vtable = pResult;

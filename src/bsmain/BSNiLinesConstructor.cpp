@@ -146,7 +146,7 @@ void BSNiLinesConstructor_dtor(Object* apArg1)
 }   // namespace ns_BSNiLinesConstructor_dtor
 
 // @f4 0x141d03700
-namespace ns_BSNiLinesConstructor_AddLine_NiPoint3_NiPoint3_NiColorA_NiColorA {
+namespace ns_BSNiLinesConstructor_AddLine {
 // A line segment's endpoint color (RGBA).
 struct NiColorA                         // src: PDB 1.10.155
 {
@@ -168,7 +168,7 @@ struct BSNiLinesConstructor             // src: PDB 1.10.155
 void BSNiLinesConstructor_Flush(BSNiLinesConstructor* aThis);  // src: PDB 1.10.155 (BSNiLinesConstructor::Flush)
 
 // BSNiLinesConstructor::AddLine  // src: PDB 1.10.155
-void BSNiLinesConstructor_AddLine_NiPoint3_NiPoint3_NiColorA_NiColorA(BSNiLinesConstructor* aThis, const NiPoint3* arStart, const NiPoint3* arEnd,
+void BSNiLinesConstructor_AddLine(BSNiLinesConstructor* aThis, const NiPoint3* arStart, const NiPoint3* arEnd,
                    const NiColorA* arStartColor, const NiColorA* arEndColor)
 {
     if (aThis->uiVertexCount + 2 > 0xFFFF)
@@ -196,10 +196,10 @@ void BSNiLinesConstructor_AddLine_NiPoint3_NiPoint3_NiColorA_NiColorA(BSNiLinesC
 
     aThis->uiVertexCount += 2;
 }
-}   // namespace ns_BSNiLinesConstructor_AddLine_NiPoint3_NiPoint3_NiColorA_NiColorA
+}   // namespace ns_BSNiLinesConstructor_AddLine
 
 // @f4 0x141d03800
-namespace ns_BSNiLinesConstructor_AddLines_u_int_NiPoint3_NiColorA_u_char {
+namespace ns_BSNiLinesConstructor_AddLines_uint {
 class NiColorA {
 public:
     float r, g, b, a;
@@ -228,10 +228,10 @@ void BSNiLinesConstructor::AddLines(unsigned int auiVertexCount, const NiPoint3*
     memcpy(&pBoolArray[uiVertexCount], apBoolArray, auiVertexCount * sizeof(unsigned char));
     uiVertexCount += auiVertexCount;
 }
-}   // namespace ns_BSNiLinesConstructor_AddLines_u_int_NiPoint3_NiColorA_u_char
+}   // namespace ns_BSNiLinesConstructor_AddLines_uint
 
 // @f4 0x141d038b0
-namespace ns_BSNiLinesConstructor_AddLines_BSNiLinesConstructor {
+namespace ns_BSNiLinesConstructor_AddLines_BSScrapArray {
 struct NiColorA
 {
     float r;
@@ -295,7 +295,7 @@ void BSNiLinesConstructor::AddLines(BSScrapArray<NiPoint3> const& arVertexArray,
         } while (index < arVertexArray.count);
     }
 }
-}   // namespace ns_BSNiLinesConstructor_AddLines_BSNiLinesConstructor
+}   // namespace ns_BSNiLinesConstructor_AddLines_BSScrapArray
 
 // @f4 0x141d039a0
 namespace ns_BSNiLinesConstructor_Flush {
@@ -492,7 +492,7 @@ extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_GetThreadScrapHeap(void*);
 void* MemoryManager_UpdateInitState(void*, void*);
-void* ScrapHeap_Allocate_u_int64_u_int64(void*, unsigned __int64, int);
+void* ScrapHeap_Allocate(void*, unsigned __int64, int);
 void* ScrapHeap_Deallocate(void*, void*);
 
 void BSNiLinesConstructor_Flush(Object* apArg1)
@@ -504,9 +504,9 @@ void BSNiLinesConstructor_Flush(Object* apArg1)
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         void* heap = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-        void* vertices = ScrapHeap_Allocate_u_int64_u_int64(heap, (((unsigned __int64)(unsigned int)apArg1->m0) * 3) << 2, 8);
-        void* normals = ScrapHeap_Allocate_u_int64_u_int64(heap, ((unsigned __int64)(unsigned int)apArg1->m0) << 4, 8);
-        void* indices = ScrapHeap_Allocate_u_int64_u_int64(heap, ((unsigned __int64)(unsigned int)(apArg1->m0 * 2 - 2)) + ((unsigned __int64)(unsigned int)(apArg1->m0 * 2 - 2)), 8);
+        void* vertices = ScrapHeap_Allocate(heap, (((unsigned __int64)(unsigned int)apArg1->m0) * 3) << 2, 8);
+        void* normals = ScrapHeap_Allocate(heap, ((unsigned __int64)(unsigned int)apArg1->m0) << 4, 8);
+        void* indices = ScrapHeap_Allocate(heap, ((unsigned __int64)(unsigned int)(apArg1->m0 * 2 - 2)) + ((unsigned __int64)(unsigned int)(apArg1->m0 * 2 - 2)), 8);
         int indexCount = 0;
         int srcIndex = 0;
         if (apArg1->m0 > 0)

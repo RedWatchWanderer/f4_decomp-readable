@@ -10,80 +10,80 @@
 #include "MemoryManager.h"
 
 // @f4 0x1404707f0
-namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_42 {
+namespace ns_BSTArray_RemoveFast_TESMagicWardHitEvent {
 struct BSTEventSinkTESMagicWardHitEvent;  // BSTEventSink<TESMagicWardHitEvent>
 
 // BSTArray<BSTEventSink<TESMagicWardHitEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESMagicWardHitEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESObjectREFR_Events_42(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+    void BSTArray_RemoveFast_TESMagicWardHitEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESMagicWardHitEventPtrArray::BSTArray_RemoveFast_TESObjectREFR_Events_42(uint32_t index, uint32_t count)
+void BSTEventSinkTESMagicWardHitEventPtrArray::BSTArray_RemoveFast_TESMagicWardHitEvent(uint32_t index, uint32_t count)
 {
     uint32_t remaining = size - index - count;
     uint32_t moveCount = remaining < count ? remaining : count;
     MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESMagicWardHitEvent*));
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_42
+}   // namespace ns_BSTArray_RemoveFast_TESMagicWardHitEvent
 
 // @f4 0x140470850
-namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_43 {
+namespace ns_BSTArray_RemoveFast_TESObjectLoadedEvent {
 struct BSTEventSinkTESObjectLoadedEvent;  // BSTEventSink<TESObjectLoadedEvent>
 
 // BSTArray<BSTEventSink<TESObjectLoadedEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESObjectLoadedEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESObjectREFR_Events_43(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+    void BSTArray_RemoveFast_TESObjectLoadedEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESObjectLoadedEventPtrArray::BSTArray_RemoveFast_TESObjectREFR_Events_43(uint32_t index, uint32_t count)
+void BSTEventSinkTESObjectLoadedEventPtrArray::BSTArray_RemoveFast_TESObjectLoadedEvent(uint32_t index, uint32_t count)
 {
     uint32_t remaining = size - index - count;
     uint32_t moveCount = remaining < count ? remaining : count;
     MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESObjectLoadedEvent*));
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_43
+}   // namespace ns_BSTArray_RemoveFast_TESObjectLoadedEvent
 
 // @f4 0x1404708b0
-namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_44 {
+namespace ns_BSTArray_RemoveFast_TESObjectREFRTranslationEvent {
 struct BSTEventSinkTESObjectREFRTranslationEvent;  // BSTEventSink<TESObjectREFRTranslationEvent>
 
 // BSTArray<BSTEventSink<TESObjectREFRTranslationEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESObjectREFRTranslationEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESObjectREFR_Events_44(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+    void BSTArray_RemoveFast_TESObjectREFRTranslationEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESObjectREFRTranslationEventPtrArray::BSTArray_RemoveFast_TESObjectREFR_Events_44(uint32_t index, uint32_t count)
+void BSTEventSinkTESObjectREFRTranslationEventPtrArray::BSTArray_RemoveFast_TESObjectREFRTranslationEvent(uint32_t index, uint32_t count)
 {
     uint32_t remaining = size - index - count;
     uint32_t moveCount = remaining < count ? remaining : count;
     MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESObjectREFRTranslationEvent*));
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_44
+}   // namespace ns_BSTArray_RemoveFast_TESObjectREFRTranslationEvent
 
 // @f4 0x140470910
-namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_45 {
+namespace ns_BSTArray_RemoveFast_TESOnPCDialogueTargetEvent {
 struct BSTEventSinkTESOnPCDialogueTargetEvent;  // BSTEventSink<TESOnPCDialogueTargetEvent>
 
 // BSTArray<BSTEventSink<TESOnPCDialogueTargetEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESOnPCDialogueTargetEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESObjectREFR_Events_45(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+    void BSTArray_RemoveFast_TESOnPCDialogueTargetEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESOnPCDialogueTargetEventPtrArray::BSTArray_RemoveFast_TESObjectREFR_Events_45(uint32_t index, uint32_t count)
+void BSTEventSinkTESOnPCDialogueTargetEventPtrArray::BSTArray_RemoveFast_TESOnPCDialogueTargetEvent(uint32_t index, uint32_t count)
 {
     uint32_t remaining = size - index - count;
     uint32_t moveCount = remaining < count ? remaining : count;
     MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESOnPCDialogueTargetEvent*));
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_45
+}   // namespace ns_BSTArray_RemoveFast_TESOnPCDialogueTargetEvent
 
 // @f4 0x140470970
 namespace ns_BSTArray_BSTEventSink_TESOpenCloseEvent_BSTArrayHeapAllocator_RemoveFast {
@@ -124,61 +124,61 @@ void BSTEventSinkTESPackageEventPtrArray::BSTArray_BSTEventSink_TESPackageEvent_
 }   // namespace ns_BSTArray_BSTEventSink_TESPackageEvent_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x140470a30
-namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_46 {
+namespace ns_BSTArray_RemoveFast_TESPerkEntryRunEvent {
 struct BSTEventSinkTESPerkEntryRunEvent;  // BSTEventSink<TESPerkEntryRunEvent>
 
 // BSTArray<BSTEventSink<TESPerkEntryRunEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESPerkEntryRunEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESObjectREFR_Events_46(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+    void BSTArray_RemoveFast_TESPerkEntryRunEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESPerkEntryRunEventPtrArray::BSTArray_RemoveFast_TESObjectREFR_Events_46(uint32_t index, uint32_t count)
+void BSTEventSinkTESPerkEntryRunEventPtrArray::BSTArray_RemoveFast_TESPerkEntryRunEvent(uint32_t index, uint32_t count)
 {
     uint32_t remaining = size - index - count;
     uint32_t moveCount = remaining < count ? remaining : count;
     MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESPerkEntryRunEvent*));
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_46
+}   // namespace ns_BSTArray_RemoveFast_TESPerkEntryRunEvent
 
 // @f4 0x140470a90
-namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_47 {
+namespace ns_BSTArray_RemoveFast_TESPickNewIdleEvent {
 struct BSTEventSinkTESPickNewIdleEvent;  // BSTEventSink<TESPickNewIdleEvent>
 
 // BSTArray<BSTEventSink<TESPickNewIdleEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESPickNewIdleEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESObjectREFR_Events_47(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+    void BSTArray_RemoveFast_TESPickNewIdleEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESPickNewIdleEventPtrArray::BSTArray_RemoveFast_TESObjectREFR_Events_47(uint32_t index, uint32_t count)
+void BSTEventSinkTESPickNewIdleEventPtrArray::BSTArray_RemoveFast_TESPickNewIdleEvent(uint32_t index, uint32_t count)
 {
     uint32_t remaining = size - index - count;
     uint32_t moveCount = remaining < count ? remaining : count;
     MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESPickNewIdleEvent*));
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_47
+}   // namespace ns_BSTArray_RemoveFast_TESPickNewIdleEvent
 
 // @f4 0x140470af0
-namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_48 {
+namespace ns_BSTArray_RemoveFast_TESPickpocketFailedEvent {
 struct BSTEventSinkTESPickpocketFailedEvent;  // BSTEventSink<TESPickpocketFailedEvent>
 
 // BSTArray<BSTEventSink<TESPickpocketFailedEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESPickpocketFailedEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESObjectREFR_Events_48(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+    void BSTArray_RemoveFast_TESPickpocketFailedEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESPickpocketFailedEventPtrArray::BSTArray_RemoveFast_TESObjectREFR_Events_48(uint32_t index, uint32_t count)
+void BSTEventSinkTESPickpocketFailedEventPtrArray::BSTArray_RemoveFast_TESPickpocketFailedEvent(uint32_t index, uint32_t count)
 {
     uint32_t remaining = size - index - count;
     uint32_t moveCount = remaining < count ? remaining : count;
     MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESPickpocketFailedEvent*));
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_48
+}   // namespace ns_BSTArray_RemoveFast_TESPickpocketFailedEvent
 
 // @f4 0x140470b50
 namespace ns_BSTArray_BSTEventSink_TESQuestInitEvent_BSTArrayHeapAllocator_RemoveFast {
@@ -200,61 +200,61 @@ void BSTEventSinkTESQuestInitEventPtrArray::BSTArray_BSTEventSink_TESQuestInitEv
 }   // namespace ns_BSTArray_BSTEventSink_TESQuestInitEvent_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x140470bb0
-namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_49 {
+namespace ns_BSTArray_RemoveFast_TESQuestStageEvent {
 struct BSTEventSinkTESQuestStageEvent;  // BSTEventSink<TESQuestStageEvent>
 
 // BSTArray<BSTEventSink<TESQuestStageEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESQuestStageEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESObjectREFR_Events_49(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+    void BSTArray_RemoveFast_TESQuestStageEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESQuestStageEventPtrArray::BSTArray_RemoveFast_TESObjectREFR_Events_49(uint32_t index, uint32_t count)
+void BSTEventSinkTESQuestStageEventPtrArray::BSTArray_RemoveFast_TESQuestStageEvent(uint32_t index, uint32_t count)
 {
     uint32_t remaining = size - index - count;
     uint32_t moveCount = remaining < count ? remaining : count;
     MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESQuestStageEvent*));
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_49
+}   // namespace ns_BSTArray_RemoveFast_TESQuestStageEvent
 
 // @f4 0x140470c10
-namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_50 {
+namespace ns_BSTArray_RemoveFast_TESQuestStageItemDoneEvent {
 struct BSTEventSinkTESQuestStageItemDoneEvent;  // BSTEventSink<TESQuestStageItemDoneEvent>
 
 // BSTArray<BSTEventSink<TESQuestStageItemDoneEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESQuestStageItemDoneEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESObjectREFR_Events_50(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+    void BSTArray_RemoveFast_TESQuestStageItemDoneEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESQuestStageItemDoneEventPtrArray::BSTArray_RemoveFast_TESObjectREFR_Events_50(uint32_t index, uint32_t count)
+void BSTEventSinkTESQuestStageItemDoneEventPtrArray::BSTArray_RemoveFast_TESQuestStageItemDoneEvent(uint32_t index, uint32_t count)
 {
     uint32_t remaining = size - index - count;
     uint32_t moveCount = remaining < count ? remaining : count;
     MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESQuestStageItemDoneEvent*));
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_50
+}   // namespace ns_BSTArray_RemoveFast_TESQuestStageItemDoneEvent
 
 // @f4 0x140470c70
-namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_51 {
+namespace ns_BSTArray_RemoveFast_TESQuestStartStopEvent {
 struct BSTEventSinkTESQuestStartStopEvent;  // BSTEventSink<TESQuestStartStopEvent>
 
 // BSTArray<BSTEventSink<TESQuestStartStopEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESQuestStartStopEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESObjectREFR_Events_51(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+    void BSTArray_RemoveFast_TESQuestStartStopEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESQuestStartStopEventPtrArray::BSTArray_RemoveFast_TESObjectREFR_Events_51(uint32_t index, uint32_t count)
+void BSTEventSinkTESQuestStartStopEventPtrArray::BSTArray_RemoveFast_TESQuestStartStopEvent(uint32_t index, uint32_t count)
 {
     uint32_t remaining = size - index - count;
     uint32_t moveCount = remaining < count ? remaining : count;
     MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESQuestStartStopEvent*));
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_51
+}   // namespace ns_BSTArray_RemoveFast_TESQuestStartStopEvent
 
 // @f4 0x140470cd0
 namespace ns_BSTArray_BSTEventSink_TESResetEvent_BSTArrayHeapAllocator_RemoveFast {
@@ -276,42 +276,42 @@ void BSTEventSinkTESResetEventPtrArray::BSTArray_BSTEventSink_TESResetEvent_BSTA
 }   // namespace ns_BSTArray_BSTEventSink_TESResetEvent_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x140470d30
-namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_52 {
+namespace ns_BSTArray_RemoveFast_TESResolveNPCTemplatesEvent {
 struct BSTEventSinkTESResolveNPCTemplatesEvent;  // BSTEventSink<TESResolveNPCTemplatesEvent>
 
 // BSTArray<BSTEventSink<TESResolveNPCTemplatesEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESResolveNPCTemplatesEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESObjectREFR_Events_52(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+    void BSTArray_RemoveFast_TESResolveNPCTemplatesEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESResolveNPCTemplatesEventPtrArray::BSTArray_RemoveFast_TESObjectREFR_Events_52(uint32_t index, uint32_t count)
+void BSTEventSinkTESResolveNPCTemplatesEventPtrArray::BSTArray_RemoveFast_TESResolveNPCTemplatesEvent(uint32_t index, uint32_t count)
 {
     uint32_t remaining = size - index - count;
     uint32_t moveCount = remaining < count ? remaining : count;
     MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESResolveNPCTemplatesEvent*));
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_52
+}   // namespace ns_BSTArray_RemoveFast_TESResolveNPCTemplatesEvent
 
 // @f4 0x140470d90
-namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_53 {
+namespace ns_BSTArray_RemoveFast_TESSceneActionEvent {
 struct BSTEventSinkTESSceneActionEvent;  // BSTEventSink<TESSceneActionEvent>
 
 // BSTArray<BSTEventSink<TESSceneActionEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESSceneActionEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESObjectREFR_Events_53(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+    void BSTArray_RemoveFast_TESSceneActionEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESSceneActionEventPtrArray::BSTArray_RemoveFast_TESObjectREFR_Events_53(uint32_t index, uint32_t count)
+void BSTEventSinkTESSceneActionEventPtrArray::BSTArray_RemoveFast_TESSceneActionEvent(uint32_t index, uint32_t count)
 {
     uint32_t remaining = size - index - count;
     uint32_t moveCount = remaining < count ? remaining : count;
     MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESSceneActionEvent*));
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_53
+}   // namespace ns_BSTArray_RemoveFast_TESSceneActionEvent
 
 // @f4 0x140470df0
 namespace ns_BSTArray_BSTEventSink_TESSceneEvent_BSTArrayHeapAllocator_RemoveFast {
@@ -333,23 +333,23 @@ void BSTEventSinkTESSceneEventPtrArray::BSTArray_BSTEventSink_TESSceneEvent_BSTA
 }   // namespace ns_BSTArray_BSTEventSink_TESSceneEvent_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x140470e50
-namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_54 {
+namespace ns_BSTArray_RemoveFast_TESScenePhaseEvent {
 struct BSTEventSinkTESScenePhaseEvent;  // BSTEventSink<TESScenePhaseEvent>
 
 // BSTArray<BSTEventSink<TESScenePhaseEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESScenePhaseEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESObjectREFR_Events_54(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+    void BSTArray_RemoveFast_TESScenePhaseEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESScenePhaseEventPtrArray::BSTArray_RemoveFast_TESObjectREFR_Events_54(uint32_t index, uint32_t count)
+void BSTEventSinkTESScenePhaseEventPtrArray::BSTArray_RemoveFast_TESScenePhaseEvent(uint32_t index, uint32_t count)
 {
     uint32_t remaining = size - index - count;
     uint32_t moveCount = remaining < count ? remaining : count;
     MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESScenePhaseEvent*));
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_54
+}   // namespace ns_BSTArray_RemoveFast_TESScenePhaseEvent
 
 // @f4 0x140470eb0
 namespace ns_BSTArray_BSTEventSink_TESSellEvent_BSTArrayHeapAllocator_RemoveFast {
@@ -371,23 +371,23 @@ void BSTEventSinkTESSellEventPtrArray::BSTArray_BSTEventSink_TESSellEvent_BSTArr
 }   // namespace ns_BSTArray_BSTEventSink_TESSellEvent_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x140470f10
-namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_55 {
+namespace ns_BSTArray_RemoveFast_TESSleepStartEvent {
 struct BSTEventSinkTESSleepStartEvent;  // BSTEventSink<TESSleepStartEvent>
 
 // BSTArray<BSTEventSink<TESSleepStartEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESSleepStartEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESObjectREFR_Events_55(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+    void BSTArray_RemoveFast_TESSleepStartEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESSleepStartEventPtrArray::BSTArray_RemoveFast_TESObjectREFR_Events_55(uint32_t index, uint32_t count)
+void BSTEventSinkTESSleepStartEventPtrArray::BSTArray_RemoveFast_TESSleepStartEvent(uint32_t index, uint32_t count)
 {
     uint32_t remaining = size - index - count;
     uint32_t moveCount = remaining < count ? remaining : count;
     MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESSleepStartEvent*));
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_55
+}   // namespace ns_BSTArray_RemoveFast_TESSleepStartEvent
 
 // @f4 0x140470f70
 namespace ns_BSTArray_BSTEventSink_TESSleepStopEvent_BSTArrayHeapAllocator_RemoveFast {
@@ -428,23 +428,23 @@ void BSTEventSinkTESSpellCastEventPtrArray::BSTArray_BSTEventSink_TESSpellCastEv
 }   // namespace ns_BSTArray_BSTEventSink_TESSpellCastEvent_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x140471030
-namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_56 {
+namespace ns_BSTArray_RemoveFast_TESSwitchRaceCompleteEvent {
 struct BSTEventSinkTESSwitchRaceCompleteEvent;  // BSTEventSink<TESSwitchRaceCompleteEvent>
 
 // BSTArray<BSTEventSink<TESSwitchRaceCompleteEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESSwitchRaceCompleteEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESObjectREFR_Events_56(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+    void BSTArray_RemoveFast_TESSwitchRaceCompleteEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESSwitchRaceCompleteEventPtrArray::BSTArray_RemoveFast_TESObjectREFR_Events_56(uint32_t index, uint32_t count)
+void BSTEventSinkTESSwitchRaceCompleteEventPtrArray::BSTArray_RemoveFast_TESSwitchRaceCompleteEvent(uint32_t index, uint32_t count)
 {
     uint32_t remaining = size - index - count;
     uint32_t moveCount = remaining < count ? remaining : count;
     MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESSwitchRaceCompleteEvent*));
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_56
+}   // namespace ns_BSTArray_RemoveFast_TESSwitchRaceCompleteEvent
 
 // @f4 0x140471090
 namespace ns_BSTArray_BSTEventSink_TESTopicInfoEvent_BSTArrayHeapAllocator_RemoveFast {
@@ -466,23 +466,23 @@ void BSTEventSinkTESTopicInfoEventPtrArray::BSTArray_BSTEventSink_TESTopicInfoEv
 }   // namespace ns_BSTArray_BSTEventSink_TESTopicInfoEvent_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x1404710f0
-namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_57 {
+namespace ns_BSTArray_RemoveFast_TESTrackedStatsEvent {
 struct BSTEventSinkTESTrackedStatsEvent;  // BSTEventSink<TESTrackedStatsEvent>
 
 // BSTArray<BSTEventSink<TESTrackedStatsEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESTrackedStatsEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESObjectREFR_Events_57(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+    void BSTArray_RemoveFast_TESTrackedStatsEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESTrackedStatsEventPtrArray::BSTArray_RemoveFast_TESObjectREFR_Events_57(uint32_t index, uint32_t count)
+void BSTEventSinkTESTrackedStatsEventPtrArray::BSTArray_RemoveFast_TESTrackedStatsEvent(uint32_t index, uint32_t count)
 {
     uint32_t remaining = size - index - count;
     uint32_t moveCount = remaining < count ? remaining : count;
     MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESTrackedStatsEvent*));
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_57
+}   // namespace ns_BSTArray_RemoveFast_TESTrackedStatsEvent
 
 // @f4 0x140471150
 namespace ns_BSTArray_BSTEventSink_TESTrapHitEvent_BSTArrayHeapAllocator_RemoveFast {
@@ -504,23 +504,23 @@ void BSTEventSinkTESTrapHitEventPtrArray::BSTArray_BSTEventSink_TESTrapHitEvent_
 }   // namespace ns_BSTArray_BSTEventSink_TESTrapHitEvent_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x1404711b0
-namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_58 {
+namespace ns_BSTArray_RemoveFast_TESTriggerEnterEvent {
 struct BSTEventSinkTESTriggerEnterEvent;  // BSTEventSink<TESTriggerEnterEvent>
 
 // BSTArray<BSTEventSink<TESTriggerEnterEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESTriggerEnterEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESObjectREFR_Events_58(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+    void BSTArray_RemoveFast_TESTriggerEnterEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESTriggerEnterEventPtrArray::BSTArray_RemoveFast_TESObjectREFR_Events_58(uint32_t index, uint32_t count)
+void BSTEventSinkTESTriggerEnterEventPtrArray::BSTArray_RemoveFast_TESTriggerEnterEvent(uint32_t index, uint32_t count)
 {
     uint32_t remaining = size - index - count;
     uint32_t moveCount = remaining < count ? remaining : count;
     MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESTriggerEnterEvent*));
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_58
+}   // namespace ns_BSTArray_RemoveFast_TESTriggerEnterEvent
 
 // @f4 0x140471210
 namespace ns_BSTArray_BSTEventSink_TESTriggerEvent_BSTArrayHeapAllocator_RemoveFast {
@@ -542,42 +542,42 @@ void BSTEventSinkTESTriggerEventPtrArray::BSTArray_BSTEventSink_TESTriggerEvent_
 }   // namespace ns_BSTArray_BSTEventSink_TESTriggerEvent_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x140471270
-namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_59 {
+namespace ns_BSTArray_RemoveFast_TESTriggerLeaveEvent {
 struct BSTEventSinkTESTriggerLeaveEvent;  // BSTEventSink<TESTriggerLeaveEvent>
 
 // BSTArray<BSTEventSink<TESTriggerLeaveEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESTriggerLeaveEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESObjectREFR_Events_59(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+    void BSTArray_RemoveFast_TESTriggerLeaveEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESTriggerLeaveEventPtrArray::BSTArray_RemoveFast_TESObjectREFR_Events_59(uint32_t index, uint32_t count)
+void BSTEventSinkTESTriggerLeaveEventPtrArray::BSTArray_RemoveFast_TESTriggerLeaveEvent(uint32_t index, uint32_t count)
 {
     uint32_t remaining = size - index - count;
     uint32_t moveCount = remaining < count ? remaining : count;
     MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESTriggerLeaveEvent*));
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_59
+}   // namespace ns_BSTArray_RemoveFast_TESTriggerLeaveEvent
 
 // @f4 0x1404712d0
-namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_60 {
+namespace ns_BSTArray_RemoveFast_TESUniqueIDChangeEvent {
 struct BSTEventSinkTESUniqueIDChangeEvent;  // BSTEventSink<TESUniqueIDChangeEvent>
 
 // BSTArray<BSTEventSink<TESUniqueIDChangeEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESUniqueIDChangeEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESObjectREFR_Events_60(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+    void BSTArray_RemoveFast_TESUniqueIDChangeEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTESUniqueIDChangeEventPtrArray::BSTArray_RemoveFast_TESObjectREFR_Events_60(uint32_t index, uint32_t count)
+void BSTEventSinkTESUniqueIDChangeEventPtrArray::BSTArray_RemoveFast_TESUniqueIDChangeEvent(uint32_t index, uint32_t count)
 {
     uint32_t remaining = size - index - count;
     uint32_t moveCount = remaining < count ? remaining : count;
     MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTESUniqueIDChangeEvent*));
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_60
+}   // namespace ns_BSTArray_RemoveFast_TESUniqueIDChangeEvent
 
 // @f4 0x140471330
 namespace ns_BSTArray_BSTEventSink_TESWaitStartEvent_BSTArrayHeapAllocator_RemoveFast {
@@ -618,42 +618,42 @@ void BSTEventSinkTESWaitStopEventPtrArray::BSTArray_BSTEventSink_TESWaitStopEven
 }   // namespace ns_BSTArray_BSTEventSink_TESWaitStopEvent_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x1404713f0
-namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_61 {
+namespace ns_BSTArray_RemoveFast_TerminalMenuItemRunEvent {
 struct BSTEventSinkTerminalMenuItemRunEvent;  // BSTEventSink<TerminalMenuItemRunEvent>
 
 // BSTArray<BSTEventSink<TerminalMenuItemRunEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTerminalMenuItemRunEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESObjectREFR_Events_61(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+    void BSTArray_RemoveFast_TerminalMenuItemRunEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkTerminalMenuItemRunEventPtrArray::BSTArray_RemoveFast_TESObjectREFR_Events_61(uint32_t index, uint32_t count)
+void BSTEventSinkTerminalMenuItemRunEventPtrArray::BSTArray_RemoveFast_TerminalMenuItemRunEvent(uint32_t index, uint32_t count)
 {
     uint32_t remaining = size - index - count;
     uint32_t moveCount = remaining < count ? remaining : count;
     MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkTerminalMenuItemRunEvent*));
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_61
+}   // namespace ns_BSTArray_RemoveFast_TerminalMenuItemRunEvent
 
 // @f4 0x140471450
-namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_62 {
+namespace ns_BSTArray_RemoveFast_WorkshopNPCTransferEvent {
 struct BSTEventSinkWorkshopNPCTransferEvent;  // BSTEventSink<WorkshopNPCTransferEvent>
 
 // BSTArray<BSTEventSink<WorkshopNPCTransferEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkWorkshopNPCTransferEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_TESObjectREFR_Events_62(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+    void BSTArray_RemoveFast_WorkshopNPCTransferEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
 };
 
 // Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkWorkshopNPCTransferEventPtrArray::BSTArray_RemoveFast_TESObjectREFR_Events_62(uint32_t index, uint32_t count)
+void BSTEventSinkWorkshopNPCTransferEventPtrArray::BSTArray_RemoveFast_WorkshopNPCTransferEvent(uint32_t index, uint32_t count)
 {
     uint32_t remaining = size - index - count;
     uint32_t moveCount = remaining < count ? remaining : count;
     MoveItems(data, index, size - moveCount, moveCount, sizeof(BSTEventSinkWorkshopNPCTransferEvent*));
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_TESObjectREFR_Events_62
+}   // namespace ns_BSTArray_RemoveFast_WorkshopNPCTransferEvent
 
 // @f4 0x1404714b0
 namespace ns_BSTArray_BSTEventSink_TESHitEvent_BSTArrayHeapAllocator_RemoveFast {
@@ -680,7 +680,7 @@ extern "C" {
 // src: reasoned
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 // src: reasoned
-void BSTArray_RemoveFast_TESObjectREFR_Events(void* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_BGSEventProcessedEvent(void* array, uint32_t index, uint32_t count);
 }
 
 static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
@@ -773,7 +773,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
     } else {
         uint32_t sinkIdx = sinks.Find(sink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_TESObjectREFR_Events(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_BGSEventProcessedEvent(&sinks, sinkIdx, 1);
         }
     }
 
@@ -806,7 +806,7 @@ struct ObjectLists {
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_TESObjectREFR_Events_2(ListedObjectArray* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_BGSLocationLoadedEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
 void BSTEventSource_BGSLocationLoadedEvent_UnregisterSink(ObjectLists* lists, ListedObject* object)
 {
@@ -841,7 +841,7 @@ void BSTEventSource_BGSLocationLoadedEvent_UnregisterSink(ObjectLists* lists, Li
             }
         }
         if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_TESObjectREFR_Events_2(&active, index, 1);
+            BSTArray_RemoveFast_BGSLocationLoadedEvent(&active, index, 1);
         }
     }
 
@@ -893,7 +893,7 @@ struct ObjectLists {
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_TESObjectREFR_Events_3(ListedObjectArray* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_BGSOnPlayerCompanionDismiss(ListedObjectArray* array, uint32_t index, uint32_t count);
 
 void BSTEventSource_BGSOnPlayerCompanionDismiss_UnregisterSink(ObjectLists* lists, ListedObject* object)
 {
@@ -928,7 +928,7 @@ void BSTEventSource_BGSOnPlayerCompanionDismiss_UnregisterSink(ObjectLists* list
             }
         }
         if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_TESObjectREFR_Events_3(&active, index, 1);
+            BSTArray_RemoveFast_BGSOnPlayerCompanionDismiss(&active, index, 1);
         }
     }
 
@@ -980,7 +980,7 @@ struct ObjectLists {
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_TESObjectREFR_Events_4(ListedObjectArray* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_BGSOnPlayerCreateRobotEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
 void BSTEventSource_BGSOnPlayerCreateRobotEvent_UnregisterSink(ObjectLists* lists, ListedObject* object)
 {
@@ -1015,7 +1015,7 @@ void BSTEventSource_BGSOnPlayerCreateRobotEvent_UnregisterSink(ObjectLists* list
             }
         }
         if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_TESObjectREFR_Events_4(&active, index, 1);
+            BSTArray_RemoveFast_BGSOnPlayerCreateRobotEvent(&active, index, 1);
         }
     }
 
@@ -1067,7 +1067,7 @@ struct ObjectLists {
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_TESObjectREFR_Events_5(ListedObjectArray* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_BGSOnPlayerEnterVertibirdEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
 void BSTEventSource_BGSOnPlayerEnterVertibirdEvent_UnregisterSink(ObjectLists* lists, ListedObject* object)
 {
@@ -1102,7 +1102,7 @@ void BSTEventSource_BGSOnPlayerEnterVertibirdEvent_UnregisterSink(ObjectLists* l
             }
         }
         if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_TESObjectREFR_Events_5(&active, index, 1);
+            BSTArray_RemoveFast_BGSOnPlayerEnterVertibirdEvent(&active, index, 1);
         }
     }
 
@@ -1154,7 +1154,7 @@ struct ObjectLists {
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_TESObjectREFR_Events_6(ListedObjectArray* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_BGSOnPlayerFallLongDistances(ListedObjectArray* array, uint32_t index, uint32_t count);
 
 void BSTEventSource_BGSOnPlayerFallLongDistances_UnregisterSink(ObjectLists* lists, ListedObject* object)
 {
@@ -1189,7 +1189,7 @@ void BSTEventSource_BGSOnPlayerFallLongDistances_UnregisterSink(ObjectLists* lis
             }
         }
         if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_TESObjectREFR_Events_6(&active, index, 1);
+            BSTArray_RemoveFast_BGSOnPlayerFallLongDistances(&active, index, 1);
         }
     }
 
@@ -1241,7 +1241,7 @@ struct ObjectLists {
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_TESObjectREFR_Events_7(ListedObjectArray* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_BGSOnPlayerFireWeaponEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
 void BSTEventSource_BGSOnPlayerFireWeaponEvent_UnregisterSink(ObjectLists* lists, ListedObject* object)
 {
@@ -1276,7 +1276,7 @@ void BSTEventSource_BGSOnPlayerFireWeaponEvent_UnregisterSink(ObjectLists* lists
             }
         }
         if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_TESObjectREFR_Events_7(&active, index, 1);
+            BSTArray_RemoveFast_BGSOnPlayerFireWeaponEvent(&active, index, 1);
         }
     }
 
@@ -1314,7 +1314,7 @@ extern "C" {
 // src: reasoned
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 // src: reasoned
-void BSTArray_RemoveFast_TESObjectREFR_Events_8(void* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_BGSOnPlayerHealTeammateEvent(void* array, uint32_t index, uint32_t count);
 }
 
 static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
@@ -1407,7 +1407,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
     } else {
         uint32_t sinkIdx = sinks.Find(sink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_TESObjectREFR_Events_8(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_BGSOnPlayerHealTeammateEvent(&sinks, sinkIdx, 1);
         }
     }
 
@@ -1440,7 +1440,7 @@ struct ObjectLists {
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_TESObjectREFR_Events_9(ListedObjectArray* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_BGSOnPlayerModArmorWeaponEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
 void BSTEventSource_BGSOnPlayerModArmorWeaponEvent_UnregisterSink(ObjectLists* lists, ListedObject* object)
 {
@@ -1475,7 +1475,7 @@ void BSTEventSource_BGSOnPlayerModArmorWeaponEvent_UnregisterSink(ObjectLists* l
             }
         }
         if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_TESObjectREFR_Events_9(&active, index, 1);
+            BSTArray_RemoveFast_BGSOnPlayerModArmorWeaponEvent(&active, index, 1);
         }
     }
 
@@ -1527,7 +1527,7 @@ struct ObjectLists {
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_TESObjectREFR_Events_10(ListedObjectArray* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_BGSOnPlayerModRobotEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
 void BSTEventSource_BGSOnPlayerModRobotEvent_UnregisterSink(ObjectLists* lists, ListedObject* object)
 {
@@ -1562,7 +1562,7 @@ void BSTEventSource_BGSOnPlayerModRobotEvent_UnregisterSink(ObjectLists* lists, 
             }
         }
         if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_TESObjectREFR_Events_10(&active, index, 1);
+            BSTArray_RemoveFast_BGSOnPlayerModRobotEvent(&active, index, 1);
         }
     }
 
@@ -1614,7 +1614,7 @@ struct ObjectLists {
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_TESObjectREFR_Events_11(ListedObjectArray* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_BGSOnPlayerSwimmingEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
 void BSTEventSource_BGSOnPlayerSwimmingEvent_UnregisterSink(ObjectLists* lists, ListedObject* object)
 {
@@ -1649,7 +1649,7 @@ void BSTEventSource_BGSOnPlayerSwimmingEvent_UnregisterSink(ObjectLists* lists, 
             }
         }
         if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_TESObjectREFR_Events_11(&active, index, 1);
+            BSTArray_RemoveFast_BGSOnPlayerSwimmingEvent(&active, index, 1);
         }
     }
 
@@ -1701,7 +1701,7 @@ struct ObjectLists {
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_TESObjectREFR_Events_12(ListedObjectArray* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_BGSOnPlayerUseWorkBenchEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
 void BSTEventSource_BGSOnPlayerUseWorkBenchEvent_UnregisterSink(ObjectLists* lists, ListedObject* object)
 {
@@ -1736,7 +1736,7 @@ void BSTEventSource_BGSOnPlayerUseWorkBenchEvent_UnregisterSink(ObjectLists* lis
             }
         }
         if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_TESObjectREFR_Events_12(&active, index, 1);
+            BSTArray_RemoveFast_BGSOnPlayerUseWorkBenchEvent(&active, index, 1);
         }
     }
 
@@ -1788,7 +1788,7 @@ struct ObjectLists {
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_TESObjectREFR_Events_13(ListedObjectArray* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_BGSOnSpeechChallengeAvailable(ListedObjectArray* array, uint32_t index, uint32_t count);
 
 void BSTEventSource_BGSOnSpeechChallengeAvailable_UnregisterSink(ObjectLists* lists, ListedObject* object)
 {
@@ -1823,7 +1823,7 @@ void BSTEventSource_BGSOnSpeechChallengeAvailable_UnregisterSink(ObjectLists* li
             }
         }
         if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_TESObjectREFR_Events_13(&active, index, 1);
+            BSTArray_RemoveFast_BGSOnSpeechChallengeAvailable(&active, index, 1);
         }
     }
 
@@ -1861,7 +1861,7 @@ extern "C" {
 // src: reasoned
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 // src: reasoned
-void BSTArray_RemoveFast_TESObjectREFR_Events_14(void* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_BGSRadiationDamageEvent(void* array, uint32_t index, uint32_t count);
 }
 
 static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
@@ -1954,7 +1954,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
     } else {
         uint32_t sinkIdx = sinks.Find(sink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_TESObjectREFR_Events_14(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_BGSRadiationDamageEvent(&sinks, sinkIdx, 1);
         }
     }
 
@@ -1987,7 +1987,7 @@ struct ObjectLists {
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_TESObjectREFR_Events_15(ListedObjectArray* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_HolotapeChatterEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
 void BSTEventSource_HolotapeChatterEvent_UnregisterSink(ObjectLists* lists, ListedObject* object)
 {
@@ -2022,7 +2022,7 @@ void BSTEventSource_HolotapeChatterEvent_UnregisterSink(ObjectLists* lists, List
             }
         }
         if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_TESObjectREFR_Events_15(&active, index, 1);
+            BSTArray_RemoveFast_HolotapeChatterEvent(&active, index, 1);
         }
     }
 
@@ -2248,7 +2248,7 @@ struct ObjectLists {
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_TESObjectREFR_Events_16(ListedObjectArray* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_TESActiveEffectApplyRemoveEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
 void BSTEventSource_TESActiveEffectApplyRemoveEvent_UnregisterSink(ObjectLists* lists, ListedObject* object)
 {
@@ -2283,7 +2283,7 @@ void BSTEventSource_TESActiveEffectApplyRemoveEvent_UnregisterSink(ObjectLists* 
             }
         }
         if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_TESObjectREFR_Events_16(&active, index, 1);
+            BSTArray_RemoveFast_TESActiveEffectApplyRemoveEvent(&active, index, 1);
         }
     }
 
@@ -2335,7 +2335,7 @@ struct ObjectLists {
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_TESObjectREFR_Events_17(ListedObjectArray* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_TESActorLocationChangeEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
 void BSTEventSource_TESActorLocationChangeEvent_UnregisterSink(ObjectLists* lists, ListedObject* object)
 {
@@ -2370,7 +2370,7 @@ void BSTEventSource_TESActorLocationChangeEvent_UnregisterSink(ObjectLists* list
             }
         }
         if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_TESObjectREFR_Events_17(&active, index, 1);
+            BSTArray_RemoveFast_TESActorLocationChangeEvent(&active, index, 1);
         }
     }
 
@@ -2509,7 +2509,7 @@ struct ObjectLists {
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_TESObjectREFR_Events_18(ListedObjectArray* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_TESCellAttachDetachEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
 void BSTEventSource_TESCellAttachDetachEvent_UnregisterSink(ObjectLists* lists, ListedObject* object)
 {
@@ -2544,7 +2544,7 @@ void BSTEventSource_TESCellAttachDetachEvent_UnregisterSink(ObjectLists* lists, 
             }
         }
         if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_TESObjectREFR_Events_18(&active, index, 1);
+            BSTArray_RemoveFast_TESCellAttachDetachEvent(&active, index, 1);
         }
     }
 
@@ -2582,7 +2582,7 @@ extern "C" {
 // src: reasoned
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 // src: reasoned
-void BSTArray_RemoveFast_TESObjectREFR_Events_19(void* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_TESCellFullyLoadedEvent(void* array, uint32_t index, uint32_t count);
 }
 
 static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
@@ -2675,7 +2675,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
     } else {
         uint32_t sinkIdx = sinks.Find(sink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_TESObjectREFR_Events_19(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_TESCellFullyLoadedEvent(&sinks, sinkIdx, 1);
         }
     }
 
@@ -2708,7 +2708,7 @@ struct ObjectLists {
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_TESObjectREFR_Events_20(ListedObjectArray* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_TESCellReadyToApplyDecalsEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
 void BSTEventSource_TESCellReadyToApplyDecalsEvent_UnregisterSink(ObjectLists* lists, ListedObject* object)
 {
@@ -2743,7 +2743,7 @@ void BSTEventSource_TESCellReadyToApplyDecalsEvent_UnregisterSink(ObjectLists* l
             }
         }
         if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_TESObjectREFR_Events_20(&active, index, 1);
+            BSTArray_RemoveFast_TESCellReadyToApplyDecalsEvent(&active, index, 1);
         }
     }
 
@@ -2882,7 +2882,7 @@ struct ObjectLists {
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_TESObjectREFR_Events_21(ListedObjectArray* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_TESCommandModeCompleteCommandEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
 void BSTEventSource_TESCommandModeCompleteCommandEvent_UnregisterSink(ObjectLists* lists, ListedObject* object)
 {
@@ -2917,7 +2917,7 @@ void BSTEventSource_TESCommandModeCompleteCommandEvent_UnregisterSink(ObjectList
             }
         }
         if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_TESObjectREFR_Events_21(&active, index, 1);
+            BSTArray_RemoveFast_TESCommandModeCompleteCommandEvent(&active, index, 1);
         }
     }
 
@@ -2969,7 +2969,7 @@ struct ObjectLists {
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_TESObjectREFR_Events_22(ListedObjectArray* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_TESCommandModeEnterEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
 void BSTEventSource_TESCommandModeEnterEvent_UnregisterSink(ObjectLists* lists, ListedObject* object)
 {
@@ -3004,7 +3004,7 @@ void BSTEventSource_TESCommandModeEnterEvent_UnregisterSink(ObjectLists* lists, 
             }
         }
         if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_TESObjectREFR_Events_22(&active, index, 1);
+            BSTArray_RemoveFast_TESCommandModeEnterEvent(&active, index, 1);
         }
     }
 
@@ -3056,7 +3056,7 @@ struct ObjectLists {
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_TESObjectREFR_Events_23(ListedObjectArray* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_TESCommandModeExitEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
 void BSTEventSource_TESCommandModeExitEvent_UnregisterSink(ObjectLists* lists, ListedObject* object)
 {
@@ -3091,7 +3091,7 @@ void BSTEventSource_TESCommandModeExitEvent_UnregisterSink(ObjectLists* lists, L
             }
         }
         if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_TESObjectREFR_Events_23(&active, index, 1);
+            BSTArray_RemoveFast_TESCommandModeExitEvent(&active, index, 1);
         }
     }
 
@@ -3143,7 +3143,7 @@ struct ObjectLists {
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_TESObjectREFR_Events_24(ListedObjectArray* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_TESCommandModeGiveCommandEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
 void BSTEventSource_TESCommandModeGiveCommandEvent_UnregisterSink(ObjectLists* lists, ListedObject* object)
 {
@@ -3178,7 +3178,7 @@ void BSTEventSource_TESCommandModeGiveCommandEvent_UnregisterSink(ObjectLists* l
             }
         }
         if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_TESObjectREFR_Events_24(&active, index, 1);
+            BSTArray_RemoveFast_TESCommandModeGiveCommandEvent(&active, index, 1);
         }
     }
 
@@ -3230,7 +3230,7 @@ struct ObjectLists {
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_TESObjectREFR_Events_25(ListedObjectArray* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_TESConsciousnessEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
 void BSTEventSource_TESConsciousnessEvent_UnregisterSink(ObjectLists* lists, ListedObject* object)
 {
@@ -3265,7 +3265,7 @@ void BSTEventSource_TESConsciousnessEvent_UnregisterSink(ObjectLists* lists, Lis
             }
         }
         if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_TESObjectREFR_Events_25(&active, index, 1);
+            BSTArray_RemoveFast_TESConsciousnessEvent(&active, index, 1);
         }
     }
 
@@ -3303,7 +3303,7 @@ extern "C" {
 // src: reasoned
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 // src: reasoned
-void BSTArray_RemoveFast_TESObjectREFR_Events_26(void* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_TESContainerChangedEvent(void* array, uint32_t index, uint32_t count);
 }
 
 static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
@@ -3396,7 +3396,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
     } else {
         uint32_t sinkIdx = sinks.Find(sink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_TESObjectREFR_Events_26(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_TESContainerChangedEvent(&sinks, sinkIdx, 1);
         }
     }
 
@@ -3516,7 +3516,7 @@ struct ObjectLists {
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_TESObjectREFR_Events_27(ListedObjectArray* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_TESDeferredKillEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
 void BSTEventSource_TESDeferredKillEvent_UnregisterSink(ObjectLists* lists, ListedObject* object)
 {
@@ -3551,7 +3551,7 @@ void BSTEventSource_TESDeferredKillEvent_UnregisterSink(ObjectLists* lists, List
             }
         }
         if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_TESObjectREFR_Events_27(&active, index, 1);
+            BSTArray_RemoveFast_TESDeferredKillEvent(&active, index, 1);
         }
     }
 
@@ -3603,7 +3603,7 @@ struct ObjectLists {
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_TESObjectREFR_Events_28(ListedObjectArray* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_TESDestructionStageChangedEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
 void BSTEventSource_TESDestructionStageChangedEvent_UnregisterSink(ObjectLists* lists, ListedObject* object)
 {
@@ -3638,7 +3638,7 @@ void BSTEventSource_TESDestructionStageChangedEvent_UnregisterSink(ObjectLists* 
             }
         }
         if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_TESObjectREFR_Events_28(&active, index, 1);
+            BSTArray_RemoveFast_TESDestructionStageChangedEvent(&active, index, 1);
         }
     }
 
@@ -3690,7 +3690,7 @@ struct ObjectLists {
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_TESObjectREFR_Events_29(ListedObjectArray* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_TESEnterBleedoutEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
 void BSTEventSource_TESEnterBleedoutEvent_UnregisterSink(ObjectLists* lists, ListedObject* object)
 {
@@ -3725,7 +3725,7 @@ void BSTEventSource_TESEnterBleedoutEvent_UnregisterSink(ObjectLists* lists, Lis
             }
         }
         if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_TESObjectREFR_Events_29(&active, index, 1);
+            BSTArray_RemoveFast_TESEnterBleedoutEvent(&active, index, 1);
         }
     }
 
@@ -3777,7 +3777,7 @@ struct ObjectLists {
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_TESObjectREFR_Events_30(ListedObjectArray* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_TESEnterSneakingEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
 void BSTEventSource_TESEnterSneakingEvent_UnregisterSink(ObjectLists* lists, ListedObject* object)
 {
@@ -3812,7 +3812,7 @@ void BSTEventSource_TESEnterSneakingEvent_UnregisterSink(ObjectLists* lists, Lis
             }
         }
         if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_TESObjectREFR_Events_30(&active, index, 1);
+            BSTArray_RemoveFast_TESEnterSneakingEvent(&active, index, 1);
         }
     }
 
@@ -3951,7 +3951,7 @@ struct ObjectLists {
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_TESObjectREFR_Events_31(ListedObjectArray* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_TESEscortWaitStartEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
 void BSTEventSource_TESEscortWaitStartEvent_UnregisterSink(ObjectLists* lists, ListedObject* object)
 {
@@ -3986,7 +3986,7 @@ void BSTEventSource_TESEscortWaitStartEvent_UnregisterSink(ObjectLists* lists, L
             }
         }
         if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_TESObjectREFR_Events_31(&active, index, 1);
+            BSTArray_RemoveFast_TESEscortWaitStartEvent(&active, index, 1);
         }
     }
 
@@ -4024,7 +4024,7 @@ extern "C" {
 // src: reasoned
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 // src: reasoned
-void BSTArray_RemoveFast_TESObjectREFR_Events_32(void* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_TESEscortWaitStopEvent(void* array, uint32_t index, uint32_t count);
 }
 
 static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
@@ -4117,7 +4117,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
     } else {
         uint32_t sinkIdx = sinks.Find(sink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_TESObjectREFR_Events_32(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_TESEscortWaitStopEvent(&sinks, sinkIdx, 1);
         }
     }
 
@@ -4150,7 +4150,7 @@ struct ObjectLists {
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_TESObjectREFR_Events_33(ListedObjectArray* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_TESExitFurnitureEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
 void BSTEventSource_TESExitFurnitureEvent_UnregisterSink(ObjectLists* lists, ListedObject* object)
 {
@@ -4185,7 +4185,7 @@ void BSTEventSource_TESExitFurnitureEvent_UnregisterSink(ObjectLists* lists, Lis
             }
         }
         if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_TESObjectREFR_Events_33(&active, index, 1);
+            BSTArray_RemoveFast_TESExitFurnitureEvent(&active, index, 1);
         }
     }
 
@@ -4237,7 +4237,7 @@ struct ObjectLists {
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_TESObjectREFR_Events_34(ListedObjectArray* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_TESFormDeleteEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
 void BSTEventSource_TESFormDeleteEvent_UnregisterSink(ObjectLists* lists, ListedObject* object)
 {
@@ -4272,7 +4272,7 @@ void BSTEventSource_TESFormDeleteEvent_UnregisterSink(ObjectLists* lists, Listed
             }
         }
         if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_TESObjectREFR_Events_34(&active, index, 1);
+            BSTArray_RemoveFast_TESFormDeleteEvent(&active, index, 1);
         }
     }
 
@@ -4324,7 +4324,7 @@ struct ObjectLists {
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_TESObjectREFR_Events_35(ListedObjectArray* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_TESFormIDRemapEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
 void BSTEventSource_TESFormIDRemapEvent_UnregisterSink(ObjectLists* lists, ListedObject* object)
 {
@@ -4359,7 +4359,7 @@ void BSTEventSource_TESFormIDRemapEvent_UnregisterSink(ObjectLists* lists, Liste
             }
         }
         if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_TESObjectREFR_Events_35(&active, index, 1);
+            BSTArray_RemoveFast_TESFormIDRemapEvent(&active, index, 1);
         }
     }
 
@@ -4498,7 +4498,7 @@ struct ObjectLists {
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_TESObjectREFR_Events_36(ListedObjectArray* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_TESGrabReleaseEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
 void BSTEventSource_TESGrabReleaseEvent_UnregisterSink(ObjectLists* lists, ListedObject* object)
 {
@@ -4533,7 +4533,7 @@ void BSTEventSource_TESGrabReleaseEvent_UnregisterSink(ObjectLists* lists, Liste
             }
         }
         if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_TESObjectREFR_Events_36(&active, index, 1);
+            BSTArray_RemoveFast_TESGrabReleaseEvent(&active, index, 1);
         }
     }
 
@@ -4571,7 +4571,7 @@ extern "C" {
 // src: reasoned
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 // src: reasoned
-void BSTArray_RemoveFast_TESObjectREFR_Events_37(void* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_TESInitScriptEvent(void* array, uint32_t index, uint32_t count);
 }
 
 static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
@@ -4664,7 +4664,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
     } else {
         uint32_t sinkIdx = sinks.Find(sink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_TESObjectREFR_Events_37(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_TESInitScriptEvent(&sinks, sinkIdx, 1);
         }
     }
 
@@ -4697,7 +4697,7 @@ struct ObjectLists {
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_TESObjectREFR_Events_38(ListedObjectArray* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_TESLimbCrippleEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
 void BSTEventSource_TESLimbCrippleEvent_UnregisterSink(ObjectLists* lists, ListedObject* object)
 {
@@ -4732,7 +4732,7 @@ void BSTEventSource_TESLimbCrippleEvent_UnregisterSink(ObjectLists* lists, Liste
             }
         }
         if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_TESObjectREFR_Events_38(&active, index, 1);
+            BSTArray_RemoveFast_TESLimbCrippleEvent(&active, index, 1);
         }
     }
 
@@ -4871,7 +4871,7 @@ struct ObjectLists {
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_TESObjectREFR_Events_39(ListedObjectArray* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_TESLocationClearedEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
 void BSTEventSource_TESLocationClearedEvent_UnregisterSink(ObjectLists* lists, ListedObject* object)
 {
@@ -4906,7 +4906,7 @@ void BSTEventSource_TESLocationClearedEvent_UnregisterSink(ObjectLists* lists, L
             }
         }
         if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_TESObjectREFR_Events_39(&active, index, 1);
+            BSTArray_RemoveFast_TESLocationClearedEvent(&active, index, 1);
         }
     }
 
@@ -4958,7 +4958,7 @@ struct ObjectLists {
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_TESObjectREFR_Events_40(ListedObjectArray* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_TESLockChangedEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
 void BSTEventSource_TESLockChangedEvent_UnregisterSink(ObjectLists* lists, ListedObject* object)
 {
@@ -4993,7 +4993,7 @@ void BSTEventSource_TESLockChangedEvent_UnregisterSink(ObjectLists* lists, Liste
             }
         }
         if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_TESObjectREFR_Events_40(&active, index, 1);
+            BSTArray_RemoveFast_TESLockChangedEvent(&active, index, 1);
         }
     }
 
@@ -5031,7 +5031,7 @@ extern "C" {
 // src: reasoned
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 // src: reasoned
-void BSTArray_RemoveFast_TESObjectREFR_Events_41(void* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_TESMagicEffectApplyEvent(void* array, uint32_t index, uint32_t count);
 }
 
 static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
@@ -5124,7 +5124,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
     } else {
         uint32_t sinkIdx = sinks.Find(sink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_TESObjectREFR_Events_41(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_TESMagicEffectApplyEvent(&sinks, sinkIdx, 1);
         }
     }
 
@@ -5157,7 +5157,7 @@ struct ObjectLists {
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_TESObjectREFR_Events_42(ListedObjectArray* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_TESMagicWardHitEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
 void BSTEventSource_TESMagicWardHitEvent_UnregisterSink(ObjectLists* lists, ListedObject* object)
 {
@@ -5192,7 +5192,7 @@ void BSTEventSource_TESMagicWardHitEvent_UnregisterSink(ObjectLists* lists, List
             }
         }
         if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_TESObjectREFR_Events_42(&active, index, 1);
+            BSTArray_RemoveFast_TESMagicWardHitEvent(&active, index, 1);
         }
     }
 
@@ -5244,7 +5244,7 @@ struct ObjectLists {
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_TESObjectREFR_Events_43(ListedObjectArray* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_TESObjectLoadedEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
 void BSTEventSource_TESObjectLoadedEvent_UnregisterSink(ObjectLists* lists, ListedObject* object)
 {
@@ -5279,7 +5279,7 @@ void BSTEventSource_TESObjectLoadedEvent_UnregisterSink(ObjectLists* lists, List
             }
         }
         if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_TESObjectREFR_Events_43(&active, index, 1);
+            BSTArray_RemoveFast_TESObjectLoadedEvent(&active, index, 1);
         }
     }
 
@@ -5331,7 +5331,7 @@ struct ObjectLists {
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_TESObjectREFR_Events_44(ListedObjectArray* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_TESObjectREFRTranslationEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
 void BSTEventSource_TESObjectREFRTranslationEvent_UnregisterSink(ObjectLists* lists, ListedObject* object)
 {
@@ -5366,7 +5366,7 @@ void BSTEventSource_TESObjectREFRTranslationEvent_UnregisterSink(ObjectLists* li
             }
         }
         if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_TESObjectREFR_Events_44(&active, index, 1);
+            BSTArray_RemoveFast_TESObjectREFRTranslationEvent(&active, index, 1);
         }
     }
 
@@ -5418,7 +5418,7 @@ struct ObjectLists {
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_TESObjectREFR_Events_45(ListedObjectArray* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_TESOnPCDialogueTargetEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
 void BSTEventSource_TESOnPCDialogueTargetEvent_UnregisterSink(ObjectLists* lists, ListedObject* object)
 {
@@ -5453,7 +5453,7 @@ void BSTEventSource_TESOnPCDialogueTargetEvent_UnregisterSink(ObjectLists* lists
             }
         }
         if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_TESObjectREFR_Events_45(&active, index, 1);
+            BSTArray_RemoveFast_TESOnPCDialogueTargetEvent(&active, index, 1);
         }
     }
 
@@ -5679,7 +5679,7 @@ struct ObjectLists {
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_TESObjectREFR_Events_46(ListedObjectArray* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_TESPerkEntryRunEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
 void BSTEventSource_TESPerkEntryRunEvent_UnregisterSink(ObjectLists* lists, ListedObject* object)
 {
@@ -5714,7 +5714,7 @@ void BSTEventSource_TESPerkEntryRunEvent_UnregisterSink(ObjectLists* lists, List
             }
         }
         if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_TESObjectREFR_Events_46(&active, index, 1);
+            BSTArray_RemoveFast_TESPerkEntryRunEvent(&active, index, 1);
         }
     }
 
@@ -5752,7 +5752,7 @@ extern "C" {
 // src: reasoned
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 // src: reasoned
-void BSTArray_RemoveFast_TESObjectREFR_Events_47(void* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_TESPickNewIdleEvent(void* array, uint32_t index, uint32_t count);
 }
 
 static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
@@ -5845,7 +5845,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
     } else {
         uint32_t sinkIdx = sinks.Find(sink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_TESObjectREFR_Events_47(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_TESPickNewIdleEvent(&sinks, sinkIdx, 1);
         }
     }
 
@@ -5878,7 +5878,7 @@ struct ObjectLists {
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_TESObjectREFR_Events_48(ListedObjectArray* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_TESPickpocketFailedEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
 void BSTEventSource_TESPickpocketFailedEvent_UnregisterSink(ObjectLists* lists, ListedObject* object)
 {
@@ -5913,7 +5913,7 @@ void BSTEventSource_TESPickpocketFailedEvent_UnregisterSink(ObjectLists* lists, 
             }
         }
         if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_TESObjectREFR_Events_48(&active, index, 1);
+            BSTArray_RemoveFast_TESPickpocketFailedEvent(&active, index, 1);
         }
     }
 
@@ -6052,7 +6052,7 @@ struct ObjectLists {
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_TESObjectREFR_Events_49(ListedObjectArray* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_TESQuestStageEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
 void BSTEventSource_TESQuestStageEvent_UnregisterSink(ObjectLists* lists, ListedObject* object)
 {
@@ -6087,7 +6087,7 @@ void BSTEventSource_TESQuestStageEvent_UnregisterSink(ObjectLists* lists, Listed
             }
         }
         if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_TESObjectREFR_Events_49(&active, index, 1);
+            BSTArray_RemoveFast_TESQuestStageEvent(&active, index, 1);
         }
     }
 
@@ -6139,7 +6139,7 @@ struct ObjectLists {
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_TESObjectREFR_Events_50(ListedObjectArray* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_TESQuestStageItemDoneEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
 void BSTEventSource_TESQuestStageItemDoneEvent_UnregisterSink(ObjectLists* lists, ListedObject* object)
 {
@@ -6174,7 +6174,7 @@ void BSTEventSource_TESQuestStageItemDoneEvent_UnregisterSink(ObjectLists* lists
             }
         }
         if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_TESObjectREFR_Events_50(&active, index, 1);
+            BSTArray_RemoveFast_TESQuestStageItemDoneEvent(&active, index, 1);
         }
     }
 
@@ -6226,7 +6226,7 @@ struct ObjectLists {
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_TESObjectREFR_Events_51(ListedObjectArray* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_TESQuestStartStopEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
 void BSTEventSource_TESQuestStartStopEvent_UnregisterSink(ObjectLists* lists, ListedObject* object)
 {
@@ -6261,7 +6261,7 @@ void BSTEventSource_TESQuestStartStopEvent_UnregisterSink(ObjectLists* lists, Li
             }
         }
         if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_TESObjectREFR_Events_51(&active, index, 1);
+            BSTArray_RemoveFast_TESQuestStartStopEvent(&active, index, 1);
         }
     }
 
@@ -6386,7 +6386,7 @@ extern "C" {
 // src: reasoned
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 // src: reasoned
-void BSTArray_RemoveFast_TESObjectREFR_Events_52(void* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_TESResolveNPCTemplatesEvent(void* array, uint32_t index, uint32_t count);
 }
 
 static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
@@ -6479,7 +6479,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
     } else {
         uint32_t sinkIdx = sinks.Find(sink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_TESObjectREFR_Events_52(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_TESResolveNPCTemplatesEvent(&sinks, sinkIdx, 1);
         }
     }
 
@@ -6512,7 +6512,7 @@ struct ObjectLists {
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_TESObjectREFR_Events_53(ListedObjectArray* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_TESSceneActionEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
 void BSTEventSource_TESSceneActionEvent_UnregisterSink(ObjectLists* lists, ListedObject* object)
 {
@@ -6547,7 +6547,7 @@ void BSTEventSource_TESSceneActionEvent_UnregisterSink(ObjectLists* lists, Liste
             }
         }
         if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_TESObjectREFR_Events_53(&active, index, 1);
+            BSTArray_RemoveFast_TESSceneActionEvent(&active, index, 1);
         }
     }
 
@@ -6686,7 +6686,7 @@ struct ObjectLists {
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_TESObjectREFR_Events_54(ListedObjectArray* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_TESScenePhaseEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
 void BSTEventSource_TESScenePhaseEvent_UnregisterSink(ObjectLists* lists, ListedObject* object)
 {
@@ -6721,7 +6721,7 @@ void BSTEventSource_TESScenePhaseEvent_UnregisterSink(ObjectLists* lists, Listed
             }
         }
         if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_TESObjectREFR_Events_54(&active, index, 1);
+            BSTArray_RemoveFast_TESScenePhaseEvent(&active, index, 1);
         }
     }
 
@@ -6860,7 +6860,7 @@ struct ObjectLists {
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_TESObjectREFR_Events_55(ListedObjectArray* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_TESSleepStartEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
 void BSTEventSource_TESSleepStartEvent_UnregisterSink(ObjectLists* lists, ListedObject* object)
 {
@@ -6895,7 +6895,7 @@ void BSTEventSource_TESSleepStartEvent_UnregisterSink(ObjectLists* lists, Listed
             }
         }
         if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_TESObjectREFR_Events_55(&active, index, 1);
+            BSTArray_RemoveFast_TESSleepStartEvent(&active, index, 1);
         }
     }
 
@@ -7107,7 +7107,7 @@ extern "C" {
 // src: reasoned
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 // src: reasoned
-void BSTArray_RemoveFast_TESObjectREFR_Events_56(void* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_TESSwitchRaceCompleteEvent(void* array, uint32_t index, uint32_t count);
 }
 
 static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
@@ -7200,7 +7200,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
     } else {
         uint32_t sinkIdx = sinks.Find(sink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_TESObjectREFR_Events_56(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_TESSwitchRaceCompleteEvent(&sinks, sinkIdx, 1);
         }
     }
 
@@ -7320,7 +7320,7 @@ struct ObjectLists {
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_TESObjectREFR_Events_57(ListedObjectArray* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_TESTrackedStatsEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
 void BSTEventSource_TESTrackedStatsEvent_UnregisterSink(ObjectLists* lists, ListedObject* object)
 {
@@ -7355,7 +7355,7 @@ void BSTEventSource_TESTrackedStatsEvent_UnregisterSink(ObjectLists* lists, List
             }
         }
         if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_TESObjectREFR_Events_57(&active, index, 1);
+            BSTArray_RemoveFast_TESTrackedStatsEvent(&active, index, 1);
         }
     }
 
@@ -7494,7 +7494,7 @@ struct ObjectLists {
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_TESObjectREFR_Events_58(ListedObjectArray* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_TESTriggerEnterEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
 void BSTEventSource_TESTriggerEnterEvent_UnregisterSink(ObjectLists* lists, ListedObject* object)
 {
@@ -7529,7 +7529,7 @@ void BSTEventSource_TESTriggerEnterEvent_UnregisterSink(ObjectLists* lists, List
             }
         }
         if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_TESObjectREFR_Events_58(&active, index, 1);
+            BSTArray_RemoveFast_TESTriggerEnterEvent(&active, index, 1);
         }
     }
 
@@ -7668,7 +7668,7 @@ struct ObjectLists {
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_TESObjectREFR_Events_59(ListedObjectArray* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_TESTriggerLeaveEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
 void BSTEventSource_TESTriggerLeaveEvent_UnregisterSink(ObjectLists* lists, ListedObject* object)
 {
@@ -7703,7 +7703,7 @@ void BSTEventSource_TESTriggerLeaveEvent_UnregisterSink(ObjectLists* lists, List
             }
         }
         if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_TESObjectREFR_Events_59(&active, index, 1);
+            BSTArray_RemoveFast_TESTriggerLeaveEvent(&active, index, 1);
         }
     }
 
@@ -7755,7 +7755,7 @@ struct ObjectLists {
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_TESObjectREFR_Events_60(ListedObjectArray* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_TESUniqueIDChangeEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
 void BSTEventSource_TESUniqueIDChangeEvent_UnregisterSink(ObjectLists* lists, ListedObject* object)
 {
@@ -7790,7 +7790,7 @@ void BSTEventSource_TESUniqueIDChangeEvent_UnregisterSink(ObjectLists* lists, Li
             }
         }
         if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_TESObjectREFR_Events_60(&active, index, 1);
+            BSTArray_RemoveFast_TESUniqueIDChangeEvent(&active, index, 1);
         }
     }
 
@@ -8041,7 +8041,7 @@ struct ObjectLists {
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_TESObjectREFR_Events_61(ListedObjectArray* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_TerminalMenuItemRunEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
 void BSTEventSource_TerminalMenuItemRunEvent_UnregisterSink(ObjectLists* lists, ListedObject* object)
 {
@@ -8076,7 +8076,7 @@ void BSTEventSource_TerminalMenuItemRunEvent_UnregisterSink(ObjectLists* lists, 
             }
         }
         if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_TESObjectREFR_Events_61(&active, index, 1);
+            BSTArray_RemoveFast_TerminalMenuItemRunEvent(&active, index, 1);
         }
     }
 
@@ -8128,7 +8128,7 @@ struct ObjectLists {
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_TESObjectREFR_Events_62(ListedObjectArray* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_WorkshopNPCTransferEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
 void BSTEventSource_WorkshopNPCTransferEvent_UnregisterSink(ObjectLists* lists, ListedObject* object)
 {
@@ -8163,7 +8163,7 @@ void BSTEventSource_WorkshopNPCTransferEvent_UnregisterSink(ObjectLists* lists, 
             }
         }
         if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_TESObjectREFR_Events_62(&active, index, 1);
+            BSTArray_RemoveFast_WorkshopNPCTransferEvent(&active, index, 1);
         }
     }
 
@@ -8302,14 +8302,14 @@ namespace ns_BSStorage_WriteString {
 // src: public symbol name, PC_PDB_2019 0x140479de0
 
 // BSStorageDefs::ErrorCode
-enum ErrorCode_140479de0
+enum LocalErrorCode
 {
     kSuccess = 0,
     kError   = 1
 };
 
 // BSStorageDefs::StreamBuffer
-struct StreamBuffer_140479de0
+struct LocalStreamBuffer
 {
     uint64_t uiBufferSize;   // +0x00
     uint8_t* pBufferStart;   // +0x08
@@ -8320,26 +8320,26 @@ struct StreamBuffer_140479de0
 };
 
 // BSStorage
-class BSStorage_140479de0
+class LocalBSStorage
 {
 public:
-    virtual ErrorCode_140479de0 GetSize(uint64_t& uiSize) const = 0;
-    virtual ErrorCode_140479de0 Open(const char* pcPath, bool bWrite) = 0;
-    virtual ErrorCode_140479de0 Close() = 0;
-    virtual ErrorCode_140479de0 Seek(int64_t iOffset, int eMode) const = 0;
-    virtual ErrorCode_140479de0 Read(void* pData, uint64_t uiSize) const = 0;
-    virtual ErrorCode_140479de0 Write(uint64_t uiSize, const uint8_t* pData) = 0;
+    virtual LocalErrorCode GetSize(uint64_t& uiSize) const = 0;
+    virtual LocalErrorCode Open(const char* pcPath, bool bWrite) = 0;
+    virtual LocalErrorCode Close() = 0;
+    virtual LocalErrorCode Seek(int64_t iOffset, int eMode) const = 0;
+    virtual LocalErrorCode Read(void* pData, uint64_t uiSize) const = 0;
+    virtual LocalErrorCode Write(uint64_t uiSize, const uint8_t* pData) = 0;
 
     // Write<unsigned short>, inlined
-    ErrorCode_140479de0 WriteShort(uint16_t data)
+    LocalErrorCode WriteShort(uint16_t data)
     {
-        ErrorCode_140479de0 eResult = kSuccess;
+        LocalErrorCode eResult = kSuccess;
         if (UseStreamBuffer && upStreamBuffer)
         {
             eResult = BSStorage_PrepareStreamBuffer(sizeof(uint16_t));
             if (eResult == kSuccess)
             {
-                StreamBuffer_140479de0* pBuffer = upStreamBuffer;
+                LocalStreamBuffer* pBuffer = upStreamBuffer;
                 *reinterpret_cast<uint16_t*>(pBuffer->pCurrent) = data;
                 pBuffer->pCurrent += sizeof(uint16_t);
             }
@@ -8352,24 +8352,24 @@ public:
     }
 
     // WriteString
-    ErrorCode_140479de0 BSStorage_WriteString(const char* akValue, bool abUseShortStrLen);
+    LocalErrorCode BSStorage_WriteString(const char* akValue, bool abUseShortStrLen);
 
     // Write<unsigned int>
-    ErrorCode_140479de0 BSStorage_Write_unsigned_int(unsigned int data);
+    LocalErrorCode BSStorage_Write_unsigned_int(unsigned int data);
 
     uint64_t unk08;                             // +0x08
-    StreamBuffer_140479de0* upStreamBuffer;     // +0x10
+    LocalStreamBuffer* upStreamBuffer;     // +0x10
     bool UseStreamBuffer;                       // +0x18
 
 protected:
     // PrepareStreamBuffer
-    ErrorCode_140479de0 BSStorage_PrepareStreamBuffer(uint64_t uiSize);
+    LocalErrorCode BSStorage_PrepareStreamBuffer(uint64_t uiSize);
 };
 
-ErrorCode_140479de0 BSStorage_140479de0::BSStorage_WriteString(const char* akValue, bool abUseShortStrLen)
+LocalErrorCode LocalBSStorage::BSStorage_WriteString(const char* akValue, bool abUseShortStrLen)
 {
     uint32_t uiLength = akValue ? static_cast<uint32_t>(strlen(akValue)) : 0;
-    ErrorCode_140479de0 eResult = kSuccess;
+    LocalErrorCode eResult = kSuccess;
 
     if (UseStreamBuffer && upStreamBuffer)
     {
@@ -8462,40 +8462,40 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_T
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESObjectREFR_Events
 
 // @f4 0x1429ce230
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESObjectREFR_Events {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectREFR_Events();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectREFR_Events {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectREFR_Events();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_TESObjectREFR_Events()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectREFR_Events()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectREFR_Events);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectREFR_Events);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESObjectREFR_Events
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectREFR_Events
 
 // @f4 0x1429ce240
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESObjectREFR_Events_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectREFR_Events_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectREFR_Events {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectREFR_Events();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_TESObjectREFR_Events_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectREFR_Events()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectREFR_Events_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectREFR_Events);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESObjectREFR_Events_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectREFR_Events
 
 // @f4 0x1429ce250
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESObjectREFR_Events_3 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectREFR_Events_3();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectREFR_Events {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectREFR_Events();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_TESObjectREFR_Events_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectREFR_Events()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectREFR_Events_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectREFR_Events);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESObjectREFR_Events_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectREFR_Events
 
 // @f4 0x1429ce260
 namespace ns_init_DEG_15_TESObjectREFR_Events {
@@ -8523,11 +8523,11 @@ void init_DEG_1_TESObjectREFR_Events()
 // @f4 0x1429ce2a0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectREFR_Events {
 extern unsigned char EmptyIdentifierSC_TESObjectREFR_Events[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectREFR_Events()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_TESObjectREFR_Events, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESObjectREFR_Events, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectREFR_Events
 
@@ -8645,868 +8645,868 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectREFR_Events
 
 // @f4 0x142b6a4a0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectREFR_Events {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectREFR_Events {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectREFR_Events()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectREFR_Events()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectREFR_Events
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectREFR_Events
 
 // @f4 0x142b6a4b0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectREFR_Events_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectREFR_Events {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectREFR_Events_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectREFR_Events()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectREFR_Events_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectREFR_Events
 
 // @f4 0x142b6a4c0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectREFR_Events_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectREFR_Events {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectREFR_Events_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectREFR_Events()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectREFR_Events_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectREFR_Events
 
 // @f4 0x142b6a4d0
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_BGSEventProcessedEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_BGSEventProcessedEvent_eventSource;
 void BSTEventSource_BGSEventProcessedEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events() { BSTEventSource_BGSEventProcessedEvent_dtor(&anonymous_namespace_QSource_BGSEventProcessedEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events
+void atexit_anonymous_namespace_QSource_eventSource_BGSEventProcessedEvent() { BSTEventSource_BGSEventProcessedEvent_dtor(&anonymous_namespace_QSource_BGSEventProcessedEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_BGSEventProcessedEvent
 
 // @f4 0x142b6a4e0
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_2 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_BGSLocationLoadedEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_BGSLocationLoadedEvent_eventSource;
 void BSTEventSource_BGSLocationLoadedEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_2() { BSTEventSource_BGSLocationLoadedEvent_dtor(&anonymous_namespace_QSource_BGSLocationLoadedEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_2
+void atexit_anonymous_namespace_QSource_eventSource_BGSLocationLoadedEvent() { BSTEventSource_BGSLocationLoadedEvent_dtor(&anonymous_namespace_QSource_BGSLocationLoadedEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_BGSLocationLoadedEvent
 
 // @f4 0x142b6a4f0
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_3 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_BGSOnPlayerCompanionDismiss {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_BGSOnPlayerCompanionDismiss_eventSource;
 void BSTEventSource_BGSOnPlayerCompanionDismiss_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_3() { BSTEventSource_BGSOnPlayerCompanionDismiss_dtor(&anonymous_namespace_QSource_BGSOnPlayerCompanionDismiss_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_3
+void atexit_anonymous_namespace_QSource_eventSource_BGSOnPlayerCompanionDismiss() { BSTEventSource_BGSOnPlayerCompanionDismiss_dtor(&anonymous_namespace_QSource_BGSOnPlayerCompanionDismiss_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_BGSOnPlayerCompanionDismiss
 
 // @f4 0x142b6a500
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_4 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_BGSOnPlayerCreateRobotEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_BGSOnPlayerCreateRobotEvent_eventSource;
 void BSTEventSource_BGSOnPlayerCreateRobotEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_4() { BSTEventSource_BGSOnPlayerCreateRobotEvent_dtor(&anonymous_namespace_QSource_BGSOnPlayerCreateRobotEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_4
+void atexit_anonymous_namespace_QSource_eventSource_BGSOnPlayerCreateRobotEvent() { BSTEventSource_BGSOnPlayerCreateRobotEvent_dtor(&anonymous_namespace_QSource_BGSOnPlayerCreateRobotEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_BGSOnPlayerCreateRobotEvent
 
 // @f4 0x142b6a510
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_5 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_BGSOnPlayerEnterVertibirdEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_BGSOnPlayerEnterVertibirdEvent_eventSource;
 void BSTEventSource_BGSOnPlayerEnterVertibirdEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_5() { BSTEventSource_BGSOnPlayerEnterVertibirdEvent_dtor(&anonymous_namespace_QSource_BGSOnPlayerEnterVertibirdEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_5
+void atexit_anonymous_namespace_QSource_eventSource_BGSOnPlayerEnterVertibirdEvent() { BSTEventSource_BGSOnPlayerEnterVertibirdEvent_dtor(&anonymous_namespace_QSource_BGSOnPlayerEnterVertibirdEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_BGSOnPlayerEnterVertibirdEvent
 
 // @f4 0x142b6a520
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_6 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_BGSOnPlayerFallLongDistances {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_BGSOnPlayerFallLongDistances_eventSource;
 void BSTEventSource_BGSOnPlayerFallLongDistances_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_6() { BSTEventSource_BGSOnPlayerFallLongDistances_dtor(&anonymous_namespace_QSource_BGSOnPlayerFallLongDistances_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_6
+void atexit_anonymous_namespace_QSource_eventSource_BGSOnPlayerFallLongDistances() { BSTEventSource_BGSOnPlayerFallLongDistances_dtor(&anonymous_namespace_QSource_BGSOnPlayerFallLongDistances_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_BGSOnPlayerFallLongDistances
 
 // @f4 0x142b6a530
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_7 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_BGSOnPlayerFireWeaponEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_BGSOnPlayerFireWeaponEvent_eventSource;
 void BSTEventSource_BGSOnPlayerFireWeaponEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_7() { BSTEventSource_BGSOnPlayerFireWeaponEvent_dtor(&anonymous_namespace_QSource_BGSOnPlayerFireWeaponEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_7
+void atexit_anonymous_namespace_QSource_eventSource_BGSOnPlayerFireWeaponEvent() { BSTEventSource_BGSOnPlayerFireWeaponEvent_dtor(&anonymous_namespace_QSource_BGSOnPlayerFireWeaponEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_BGSOnPlayerFireWeaponEvent
 
 // @f4 0x142b6a540
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_8 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_BGSOnPlayerHealTeammateEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_BGSOnPlayerHealTeammateEvent_eventSource;
 void BSTEventSource_BGSOnPlayerHealTeammateEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_8() { BSTEventSource_BGSOnPlayerHealTeammateEvent_dtor(&anonymous_namespace_QSource_BGSOnPlayerHealTeammateEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_8
+void atexit_anonymous_namespace_QSource_eventSource_BGSOnPlayerHealTeammateEvent() { BSTEventSource_BGSOnPlayerHealTeammateEvent_dtor(&anonymous_namespace_QSource_BGSOnPlayerHealTeammateEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_BGSOnPlayerHealTeammateEvent
 
 // @f4 0x142b6a550
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_9 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_BGSOnPlayerModArmorWeaponEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_BGSOnPlayerModArmorWeaponEvent_eventSource;
 void BSTEventSource_BGSOnPlayerModArmorWeaponEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_9() { BSTEventSource_BGSOnPlayerModArmorWeaponEvent_dtor(&anonymous_namespace_QSource_BGSOnPlayerModArmorWeaponEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_9
+void atexit_anonymous_namespace_QSource_eventSource_BGSOnPlayerModArmorWeaponEvent() { BSTEventSource_BGSOnPlayerModArmorWeaponEvent_dtor(&anonymous_namespace_QSource_BGSOnPlayerModArmorWeaponEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_BGSOnPlayerModArmorWeaponEvent
 
 // @f4 0x142b6a560
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_10 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_BGSOnPlayerModRobotEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_BGSOnPlayerModRobotEvent_eventSource;
 void BSTEventSource_BGSOnPlayerModRobotEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_10() { BSTEventSource_BGSOnPlayerModRobotEvent_dtor(&anonymous_namespace_QSource_BGSOnPlayerModRobotEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_10
+void atexit_anonymous_namespace_QSource_eventSource_BGSOnPlayerModRobotEvent() { BSTEventSource_BGSOnPlayerModRobotEvent_dtor(&anonymous_namespace_QSource_BGSOnPlayerModRobotEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_BGSOnPlayerModRobotEvent
 
 // @f4 0x142b6a570
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_11 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_BGSOnPlayerSwimmingEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_BGSOnPlayerSwimmingEvent_eventSource;
 void BSTEventSource_BGSOnPlayerSwimmingEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_11() { BSTEventSource_BGSOnPlayerSwimmingEvent_dtor(&anonymous_namespace_QSource_BGSOnPlayerSwimmingEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_11
+void atexit_anonymous_namespace_QSource_eventSource_BGSOnPlayerSwimmingEvent() { BSTEventSource_BGSOnPlayerSwimmingEvent_dtor(&anonymous_namespace_QSource_BGSOnPlayerSwimmingEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_BGSOnPlayerSwimmingEvent
 
 // @f4 0x142b6a580
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_12 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_BGSOnPlayerUseWorkBenchEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_BGSOnPlayerUseWorkBenchEvent_eventSource;
 void BSTEventSource_BGSOnPlayerUseWorkBenchEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_12() { BSTEventSource_BGSOnPlayerUseWorkBenchEvent_dtor(&anonymous_namespace_QSource_BGSOnPlayerUseWorkBenchEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_12
+void atexit_anonymous_namespace_QSource_eventSource_BGSOnPlayerUseWorkBenchEvent() { BSTEventSource_BGSOnPlayerUseWorkBenchEvent_dtor(&anonymous_namespace_QSource_BGSOnPlayerUseWorkBenchEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_BGSOnPlayerUseWorkBenchEvent
 
 // @f4 0x142b6a590
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_13 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_BGSOnSpeechChallengeAvailable {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_BGSOnSpeechChallengeAvailable_eventSource;
 void BSTEventSource_BGSOnSpeechChallengeAvailable_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_13() { BSTEventSource_BGSOnSpeechChallengeAvailable_dtor(&anonymous_namespace_QSource_BGSOnSpeechChallengeAvailable_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_13
+void atexit_anonymous_namespace_QSource_eventSource_BGSOnSpeechChallengeAvailable() { BSTEventSource_BGSOnSpeechChallengeAvailable_dtor(&anonymous_namespace_QSource_BGSOnSpeechChallengeAvailable_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_BGSOnSpeechChallengeAvailable
 
 // @f4 0x142b6a5a0
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_14 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_BGSRadiationDamageEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_BGSRadiationDamageEvent_eventSource;
 void BSTEventSource_BGSRadiationDamageEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_14() { BSTEventSource_BGSRadiationDamageEvent_dtor(&anonymous_namespace_QSource_BGSRadiationDamageEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_14
+void atexit_anonymous_namespace_QSource_eventSource_BGSRadiationDamageEvent() { BSTEventSource_BGSRadiationDamageEvent_dtor(&anonymous_namespace_QSource_BGSRadiationDamageEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_BGSRadiationDamageEvent
 
 // @f4 0x142b6a5b0
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_15 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_HolotapeChatterEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_HolotapeChatterEvent_eventSource;
 void BSTEventSource_HolotapeChatterEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_15() { BSTEventSource_HolotapeChatterEvent_dtor(&anonymous_namespace_QSource_HolotapeChatterEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_15
+void atexit_anonymous_namespace_QSource_eventSource_HolotapeChatterEvent() { BSTEventSource_HolotapeChatterEvent_dtor(&anonymous_namespace_QSource_HolotapeChatterEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_HolotapeChatterEvent
 
 // @f4 0x142b6a5c0
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_16 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_HolotapePlayEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_HolotapePlayEvent_eventSource;
 void BSTEventSource_HolotapePlayEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_16() { BSTEventSource_HolotapePlayEvent_dtor(&anonymous_namespace_QSource_HolotapePlayEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_16
+void atexit_anonymous_namespace_QSource_eventSource_HolotapePlayEvent() { BSTEventSource_HolotapePlayEvent_dtor(&anonymous_namespace_QSource_HolotapePlayEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_HolotapePlayEvent
 
 // @f4 0x142b6a5d0
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_17 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESActivateEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESActivateEvent_eventSource;
 void BSTEventSource_TESActivateEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_17() { BSTEventSource_TESActivateEvent_dtor(&anonymous_namespace_QSource_TESActivateEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_17
+void atexit_anonymous_namespace_QSource_eventSource_TESActivateEvent() { BSTEventSource_TESActivateEvent_dtor(&anonymous_namespace_QSource_TESActivateEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESActivateEvent
 
 // @f4 0x142b6a5e0
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_18 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESActiveEffectApplyRemoveEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESActiveEffectApplyRemoveEvent_eventSource;
 void BSTEventSource_TESActiveEffectApplyRemoveEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_18() { BSTEventSource_TESActiveEffectApplyRemoveEvent_dtor(&anonymous_namespace_QSource_TESActiveEffectApplyRemoveEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_18
+void atexit_anonymous_namespace_QSource_eventSource_TESActiveEffectApplyRemoveEvent() { BSTEventSource_TESActiveEffectApplyRemoveEvent_dtor(&anonymous_namespace_QSource_TESActiveEffectApplyRemoveEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESActiveEffectApplyRemoveEvent
 
 // @f4 0x142b6a5f0
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_19 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESActorLocationChangeEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESActorLocationChangeEvent_eventSource;
 void BSTEventSource_TESActorLocationChangeEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_19() { BSTEventSource_TESActorLocationChangeEvent_dtor(&anonymous_namespace_QSource_TESActorLocationChangeEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_19
+void atexit_anonymous_namespace_QSource_eventSource_TESActorLocationChangeEvent() { BSTEventSource_TESActorLocationChangeEvent_dtor(&anonymous_namespace_QSource_TESActorLocationChangeEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESActorLocationChangeEvent
 
 // @f4 0x142b6a600
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_20 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESBookReadEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESBookReadEvent_eventSource;
 void BSTEventSource_TESBookReadEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_20() { BSTEventSource_TESBookReadEvent_dtor(&anonymous_namespace_QSource_TESBookReadEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_20
+void atexit_anonymous_namespace_QSource_eventSource_TESBookReadEvent() { BSTEventSource_TESBookReadEvent_dtor(&anonymous_namespace_QSource_TESBookReadEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESBookReadEvent
 
 // @f4 0x142b6a610
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_21 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESCellAttachDetachEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESCellAttachDetachEvent_eventSource;
 void BSTEventSource_TESCellAttachDetachEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_21() { BSTEventSource_TESCellAttachDetachEvent_dtor(&anonymous_namespace_QSource_TESCellAttachDetachEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_21
+void atexit_anonymous_namespace_QSource_eventSource_TESCellAttachDetachEvent() { BSTEventSource_TESCellAttachDetachEvent_dtor(&anonymous_namespace_QSource_TESCellAttachDetachEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESCellAttachDetachEvent
 
 // @f4 0x142b6a620
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_22 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESCellFullyLoadedEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESCellFullyLoadedEvent_eventSource;
 void BSTEventSource_TESCellFullyLoadedEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_22() { BSTEventSource_TESCellFullyLoadedEvent_dtor(&anonymous_namespace_QSource_TESCellFullyLoadedEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_22
+void atexit_anonymous_namespace_QSource_eventSource_TESCellFullyLoadedEvent() { BSTEventSource_TESCellFullyLoadedEvent_dtor(&anonymous_namespace_QSource_TESCellFullyLoadedEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESCellFullyLoadedEvent
 
 // @f4 0x142b6a630
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_23 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESCellReadyToApplyDecalsEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESCellReadyToApplyDecalsEvent_eventSource;
 void BSTEventSource_TESCellReadyToApplyDecalsEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_23() { BSTEventSource_TESCellReadyToApplyDecalsEvent_dtor(&anonymous_namespace_QSource_TESCellReadyToApplyDecalsEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_23
+void atexit_anonymous_namespace_QSource_eventSource_TESCellReadyToApplyDecalsEvent() { BSTEventSource_TESCellReadyToApplyDecalsEvent_dtor(&anonymous_namespace_QSource_TESCellReadyToApplyDecalsEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESCellReadyToApplyDecalsEvent
 
 // @f4 0x142b6a640
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_24 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESCombatEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESCombatEvent_eventSource;
 void BSTEventSource_TESCombatEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_24() { BSTEventSource_TESCombatEvent_dtor(&anonymous_namespace_QSource_TESCombatEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_24
+void atexit_anonymous_namespace_QSource_eventSource_TESCombatEvent() { BSTEventSource_TESCombatEvent_dtor(&anonymous_namespace_QSource_TESCombatEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESCombatEvent
 
 // @f4 0x142b6a650
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_25 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESCommandModeCompleteCommandEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_eventSource;
 void BSTEventSource_TESCommandModeCompleteCommandEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_25() { BSTEventSource_TESCommandModeCompleteCommandEvent_dtor(&anonymous_namespace_QSource_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_25
+void atexit_anonymous_namespace_QSource_eventSource_TESCommandModeCompleteCommandEvent() { BSTEventSource_TESCommandModeCompleteCommandEvent_dtor(&anonymous_namespace_QSource_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESCommandModeCompleteCommandEvent
 
 // @f4 0x142b6a660
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_26 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESCommandModeEnterEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESCommandModeEnterEvent_eventSource;
 void BSTEventSource_TESCommandModeEnterEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_26() { BSTEventSource_TESCommandModeEnterEvent_dtor(&anonymous_namespace_QSource_TESCommandModeEnterEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_26
+void atexit_anonymous_namespace_QSource_eventSource_TESCommandModeEnterEvent() { BSTEventSource_TESCommandModeEnterEvent_dtor(&anonymous_namespace_QSource_TESCommandModeEnterEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESCommandModeEnterEvent
 
 // @f4 0x142b6a670
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_27 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESCommandModeExitEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESCommandModeExitEvent_eventSource;
 void BSTEventSource_TESCommandModeExitEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_27() { BSTEventSource_TESCommandModeExitEvent_dtor(&anonymous_namespace_QSource_TESCommandModeExitEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_27
+void atexit_anonymous_namespace_QSource_eventSource_TESCommandModeExitEvent() { BSTEventSource_TESCommandModeExitEvent_dtor(&anonymous_namespace_QSource_TESCommandModeExitEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESCommandModeExitEvent
 
 // @f4 0x142b6a680
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_28 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESCommandModeGiveCommandEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESCommandModeGiveCommandEvent_eventSource;
 void BSTEventSource_TESCommandModeGiveCommandEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_28() { BSTEventSource_TESCommandModeGiveCommandEvent_dtor(&anonymous_namespace_QSource_TESCommandModeGiveCommandEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_28
+void atexit_anonymous_namespace_QSource_eventSource_TESCommandModeGiveCommandEvent() { BSTEventSource_TESCommandModeGiveCommandEvent_dtor(&anonymous_namespace_QSource_TESCommandModeGiveCommandEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESCommandModeGiveCommandEvent
 
 // @f4 0x142b6a690
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_29 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESConsciousnessEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESConsciousnessEvent_eventSource;
 void BSTEventSource_TESConsciousnessEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_29() { BSTEventSource_TESConsciousnessEvent_dtor(&anonymous_namespace_QSource_TESConsciousnessEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_29
+void atexit_anonymous_namespace_QSource_eventSource_TESConsciousnessEvent() { BSTEventSource_TESConsciousnessEvent_dtor(&anonymous_namespace_QSource_TESConsciousnessEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESConsciousnessEvent
 
 // @f4 0x142b6a6a0
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_30 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESContainerChangedEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESContainerChangedEvent_eventSource;
 void BSTEventSource_TESContainerChangedEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_30() { BSTEventSource_TESContainerChangedEvent_dtor(&anonymous_namespace_QSource_TESContainerChangedEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_30
+void atexit_anonymous_namespace_QSource_eventSource_TESContainerChangedEvent() { BSTEventSource_TESContainerChangedEvent_dtor(&anonymous_namespace_QSource_TESContainerChangedEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESContainerChangedEvent
 
 // @f4 0x142b6a6b0
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_31 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESDeathEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESDeathEvent_eventSource;
 void BSTEventSource_TESDeathEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_31() { BSTEventSource_TESDeathEvent_dtor(&anonymous_namespace_QSource_TESDeathEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_31
+void atexit_anonymous_namespace_QSource_eventSource_TESDeathEvent() { BSTEventSource_TESDeathEvent_dtor(&anonymous_namespace_QSource_TESDeathEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESDeathEvent
 
 // @f4 0x142b6a6c0
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_32 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESDeferredKillEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESDeferredKillEvent_eventSource;
 void BSTEventSource_TESDeferredKillEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_32() { BSTEventSource_TESDeferredKillEvent_dtor(&anonymous_namespace_QSource_TESDeferredKillEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_32
+void atexit_anonymous_namespace_QSource_eventSource_TESDeferredKillEvent() { BSTEventSource_TESDeferredKillEvent_dtor(&anonymous_namespace_QSource_TESDeferredKillEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESDeferredKillEvent
 
 // @f4 0x142b6a6d0
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_33 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESDestructionStageChangedEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESDestructionStageChangedEvent_eventSource;
 void BSTEventSource_TESDestructionStageChangedEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_33() { BSTEventSource_TESDestructionStageChangedEvent_dtor(&anonymous_namespace_QSource_TESDestructionStageChangedEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_33
+void atexit_anonymous_namespace_QSource_eventSource_TESDestructionStageChangedEvent() { BSTEventSource_TESDestructionStageChangedEvent_dtor(&anonymous_namespace_QSource_TESDestructionStageChangedEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESDestructionStageChangedEvent
 
 // @f4 0x142b6a6e0
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_34 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESEnterBleedoutEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESEnterBleedoutEvent_eventSource;
 void BSTEventSource_TESEnterBleedoutEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_34() { BSTEventSource_TESEnterBleedoutEvent_dtor(&anonymous_namespace_QSource_TESEnterBleedoutEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_34
+void atexit_anonymous_namespace_QSource_eventSource_TESEnterBleedoutEvent() { BSTEventSource_TESEnterBleedoutEvent_dtor(&anonymous_namespace_QSource_TESEnterBleedoutEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESEnterBleedoutEvent
 
 // @f4 0x142b6a6f0
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_35 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESEnterSneakingEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESEnterSneakingEvent_eventSource;
 void BSTEventSource_TESEnterSneakingEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_35() { BSTEventSource_TESEnterSneakingEvent_dtor(&anonymous_namespace_QSource_TESEnterSneakingEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_35
+void atexit_anonymous_namespace_QSource_eventSource_TESEnterSneakingEvent() { BSTEventSource_TESEnterSneakingEvent_dtor(&anonymous_namespace_QSource_TESEnterSneakingEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESEnterSneakingEvent
 
 // @f4 0x142b6a700
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_36 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESEquipEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESEquipEvent_eventSource;
 void BSTEventSource_TESEquipEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_36() { BSTEventSource_TESEquipEvent_dtor(&anonymous_namespace_QSource_TESEquipEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_36
+void atexit_anonymous_namespace_QSource_eventSource_TESEquipEvent() { BSTEventSource_TESEquipEvent_dtor(&anonymous_namespace_QSource_TESEquipEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESEquipEvent
 
 // @f4 0x142b6a710
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_37 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESEscortWaitStartEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESEscortWaitStartEvent_eventSource;
 void BSTEventSource_TESEscortWaitStartEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_37() { BSTEventSource_TESEscortWaitStartEvent_dtor(&anonymous_namespace_QSource_TESEscortWaitStartEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_37
+void atexit_anonymous_namespace_QSource_eventSource_TESEscortWaitStartEvent() { BSTEventSource_TESEscortWaitStartEvent_dtor(&anonymous_namespace_QSource_TESEscortWaitStartEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESEscortWaitStartEvent
 
 // @f4 0x142b6a720
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_38 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESEscortWaitStopEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESEscortWaitStopEvent_eventSource;
 void BSTEventSource_TESEscortWaitStopEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_38() { BSTEventSource_TESEscortWaitStopEvent_dtor(&anonymous_namespace_QSource_TESEscortWaitStopEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_38
+void atexit_anonymous_namespace_QSource_eventSource_TESEscortWaitStopEvent() { BSTEventSource_TESEscortWaitStopEvent_dtor(&anonymous_namespace_QSource_TESEscortWaitStopEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESEscortWaitStopEvent
 
 // @f4 0x142b6a730
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_39 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESExitFurnitureEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESExitFurnitureEvent_eventSource;
 void BSTEventSource_TESExitFurnitureEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_39() { BSTEventSource_TESExitFurnitureEvent_dtor(&anonymous_namespace_QSource_TESExitFurnitureEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_39
+void atexit_anonymous_namespace_QSource_eventSource_TESExitFurnitureEvent() { BSTEventSource_TESExitFurnitureEvent_dtor(&anonymous_namespace_QSource_TESExitFurnitureEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESExitFurnitureEvent
 
 // @f4 0x142b6a740
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_40 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESFormDeleteEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESFormDeleteEvent_eventSource;
 void BSTEventSource_TESFormDeleteEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_40() { BSTEventSource_TESFormDeleteEvent_dtor(&anonymous_namespace_QSource_TESFormDeleteEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_40
+void atexit_anonymous_namespace_QSource_eventSource_TESFormDeleteEvent() { BSTEventSource_TESFormDeleteEvent_dtor(&anonymous_namespace_QSource_TESFormDeleteEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESFormDeleteEvent
 
 // @f4 0x142b6a750
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_41 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESFormIDRemapEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESFormIDRemapEvent_eventSource;
 void BSTEventSource_TESFormIDRemapEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_41() { BSTEventSource_TESFormIDRemapEvent_dtor(&anonymous_namespace_QSource_TESFormIDRemapEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_41
+void atexit_anonymous_namespace_QSource_eventSource_TESFormIDRemapEvent() { BSTEventSource_TESFormIDRemapEvent_dtor(&anonymous_namespace_QSource_TESFormIDRemapEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESFormIDRemapEvent
 
 // @f4 0x142b6a760
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_42 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESFurnitureEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESFurnitureEvent_eventSource;
 void BSTEventSource_TESFurnitureEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_42() { BSTEventSource_TESFurnitureEvent_dtor(&anonymous_namespace_QSource_TESFurnitureEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_42
+void atexit_anonymous_namespace_QSource_eventSource_TESFurnitureEvent() { BSTEventSource_TESFurnitureEvent_dtor(&anonymous_namespace_QSource_TESFurnitureEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESFurnitureEvent
 
 // @f4 0x142b6a770
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_43 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESGrabReleaseEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESGrabReleaseEvent_eventSource;
 void BSTEventSource_TESGrabReleaseEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_43() { BSTEventSource_TESGrabReleaseEvent_dtor(&anonymous_namespace_QSource_TESGrabReleaseEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_43
+void atexit_anonymous_namespace_QSource_eventSource_TESGrabReleaseEvent() { BSTEventSource_TESGrabReleaseEvent_dtor(&anonymous_namespace_QSource_TESGrabReleaseEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESGrabReleaseEvent
 
 // @f4 0x142b6a780
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_44 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESInitScriptEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESInitScriptEvent_eventSource;
 void BSTEventSource_TESInitScriptEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_44() { BSTEventSource_TESInitScriptEvent_dtor(&anonymous_namespace_QSource_TESInitScriptEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_44
+void atexit_anonymous_namespace_QSource_eventSource_TESInitScriptEvent() { BSTEventSource_TESInitScriptEvent_dtor(&anonymous_namespace_QSource_TESInitScriptEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESInitScriptEvent
 
 // @f4 0x142b6a790
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_45 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESLimbCrippleEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESLimbCrippleEvent_eventSource;
 void BSTEventSource_TESLimbCrippleEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_45() { BSTEventSource_TESLimbCrippleEvent_dtor(&anonymous_namespace_QSource_TESLimbCrippleEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_45
+void atexit_anonymous_namespace_QSource_eventSource_TESLimbCrippleEvent() { BSTEventSource_TESLimbCrippleEvent_dtor(&anonymous_namespace_QSource_TESLimbCrippleEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESLimbCrippleEvent
 
 // @f4 0x142b6a7a0
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_46 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESLoadGameEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESLoadGameEvent_eventSource;
 void BSTEventSource_TESLoadGameEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_46() { BSTEventSource_TESLoadGameEvent_dtor(&anonymous_namespace_QSource_TESLoadGameEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_46
+void atexit_anonymous_namespace_QSource_eventSource_TESLoadGameEvent() { BSTEventSource_TESLoadGameEvent_dtor(&anonymous_namespace_QSource_TESLoadGameEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESLoadGameEvent
 
 // @f4 0x142b6a7b0
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_47 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESLocationClearedEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESLocationClearedEvent_eventSource;
 void BSTEventSource_TESLocationClearedEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_47() { BSTEventSource_TESLocationClearedEvent_dtor(&anonymous_namespace_QSource_TESLocationClearedEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_47
+void atexit_anonymous_namespace_QSource_eventSource_TESLocationClearedEvent() { BSTEventSource_TESLocationClearedEvent_dtor(&anonymous_namespace_QSource_TESLocationClearedEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESLocationClearedEvent
 
 // @f4 0x142b6a7c0
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_48 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESLockChangedEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESLockChangedEvent_eventSource;
 void BSTEventSource_TESLockChangedEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_48() { BSTEventSource_TESLockChangedEvent_dtor(&anonymous_namespace_QSource_TESLockChangedEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_48
+void atexit_anonymous_namespace_QSource_eventSource_TESLockChangedEvent() { BSTEventSource_TESLockChangedEvent_dtor(&anonymous_namespace_QSource_TESLockChangedEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESLockChangedEvent
 
 // @f4 0x142b6a7d0
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_49 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESMagicEffectApplyEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESMagicEffectApplyEvent_eventSource;
 void BSTEventSource_TESMagicEffectApplyEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_49() { BSTEventSource_TESMagicEffectApplyEvent_dtor(&anonymous_namespace_QSource_TESMagicEffectApplyEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_49
+void atexit_anonymous_namespace_QSource_eventSource_TESMagicEffectApplyEvent() { BSTEventSource_TESMagicEffectApplyEvent_dtor(&anonymous_namespace_QSource_TESMagicEffectApplyEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESMagicEffectApplyEvent
 
 // @f4 0x142b6a7e0
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_50 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESMagicWardHitEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESMagicWardHitEvent_eventSource;
 void BSTEventSource_TESMagicWardHitEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_50() { BSTEventSource_TESMagicWardHitEvent_dtor(&anonymous_namespace_QSource_TESMagicWardHitEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_50
+void atexit_anonymous_namespace_QSource_eventSource_TESMagicWardHitEvent() { BSTEventSource_TESMagicWardHitEvent_dtor(&anonymous_namespace_QSource_TESMagicWardHitEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESMagicWardHitEvent
 
 // @f4 0x142b6a7f0
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_51 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectLoadedEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESObjectLoadedEvent_eventSource;
 void BSTEventSource_TESObjectLoadedEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_51() { BSTEventSource_TESObjectLoadedEvent_dtor(&anonymous_namespace_QSource_TESObjectLoadedEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_51
+void atexit_anonymous_namespace_QSource_eventSource_TESObjectLoadedEvent() { BSTEventSource_TESObjectLoadedEvent_dtor(&anonymous_namespace_QSource_TESObjectLoadedEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectLoadedEvent
 
 // @f4 0x142b6a800
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_52 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFRTranslationEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESObjectREFRTranslationEvent_eventSource;
 void BSTEventSource_TESObjectREFRTranslationEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_52() { BSTEventSource_TESObjectREFRTranslationEvent_dtor(&anonymous_namespace_QSource_TESObjectREFRTranslationEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_52
+void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFRTranslationEvent() { BSTEventSource_TESObjectREFRTranslationEvent_dtor(&anonymous_namespace_QSource_TESObjectREFRTranslationEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFRTranslationEvent
 
 // @f4 0x142b6a810
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_53 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESOnPCDialogueTargetEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESOnPCDialogueTargetEvent_eventSource;
 void BSTEventSource_TESOnPCDialogueTargetEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_53() { BSTEventSource_TESOnPCDialogueTargetEvent_dtor(&anonymous_namespace_QSource_TESOnPCDialogueTargetEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_53
+void atexit_anonymous_namespace_QSource_eventSource_TESOnPCDialogueTargetEvent() { BSTEventSource_TESOnPCDialogueTargetEvent_dtor(&anonymous_namespace_QSource_TESOnPCDialogueTargetEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESOnPCDialogueTargetEvent
 
 // @f4 0x142b6a820
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_54 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESOpenCloseEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESOpenCloseEvent_eventSource;
 void BSTEventSource_TESOpenCloseEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_54() { BSTEventSource_TESOpenCloseEvent_dtor(&anonymous_namespace_QSource_TESOpenCloseEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_54
+void atexit_anonymous_namespace_QSource_eventSource_TESOpenCloseEvent() { BSTEventSource_TESOpenCloseEvent_dtor(&anonymous_namespace_QSource_TESOpenCloseEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESOpenCloseEvent
 
 // @f4 0x142b6a830
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_55 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESPackageEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESPackageEvent_eventSource;
 void BSTEventSource_TESPackageEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_55() { BSTEventSource_TESPackageEvent_dtor(&anonymous_namespace_QSource_TESPackageEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_55
+void atexit_anonymous_namespace_QSource_eventSource_TESPackageEvent() { BSTEventSource_TESPackageEvent_dtor(&anonymous_namespace_QSource_TESPackageEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESPackageEvent
 
 // @f4 0x142b6a840
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_56 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESPerkEntryRunEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESPerkEntryRunEvent_eventSource;
 void BSTEventSource_TESPerkEntryRunEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_56() { BSTEventSource_TESPerkEntryRunEvent_dtor(&anonymous_namespace_QSource_TESPerkEntryRunEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_56
+void atexit_anonymous_namespace_QSource_eventSource_TESPerkEntryRunEvent() { BSTEventSource_TESPerkEntryRunEvent_dtor(&anonymous_namespace_QSource_TESPerkEntryRunEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESPerkEntryRunEvent
 
 // @f4 0x142b6a850
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_57 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESPickNewIdleEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESPickNewIdleEvent_eventSource;
 void BSTEventSource_TESPickNewIdleEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_57() { BSTEventSource_TESPickNewIdleEvent_dtor(&anonymous_namespace_QSource_TESPickNewIdleEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_57
+void atexit_anonymous_namespace_QSource_eventSource_TESPickNewIdleEvent() { BSTEventSource_TESPickNewIdleEvent_dtor(&anonymous_namespace_QSource_TESPickNewIdleEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESPickNewIdleEvent
 
 // @f4 0x142b6a860
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_58 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESPickpocketFailedEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESPickpocketFailedEvent_eventSource;
 void BSTEventSource_TESPickpocketFailedEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_58() { BSTEventSource_TESPickpocketFailedEvent_dtor(&anonymous_namespace_QSource_TESPickpocketFailedEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_58
+void atexit_anonymous_namespace_QSource_eventSource_TESPickpocketFailedEvent() { BSTEventSource_TESPickpocketFailedEvent_dtor(&anonymous_namespace_QSource_TESPickpocketFailedEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESPickpocketFailedEvent
 
 // @f4 0x142b6a870
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_59 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESQuestInitEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESQuestInitEvent_eventSource;
 void BSTEventSource_TESQuestInitEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_59() { BSTEventSource_TESQuestInitEvent_dtor(&anonymous_namespace_QSource_TESQuestInitEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_59
+void atexit_anonymous_namespace_QSource_eventSource_TESQuestInitEvent() { BSTEventSource_TESQuestInitEvent_dtor(&anonymous_namespace_QSource_TESQuestInitEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESQuestInitEvent
 
 // @f4 0x142b6a880
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_60 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESQuestStageEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESQuestStageEvent_eventSource;
 void BSTEventSource_TESQuestStageEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_60() { BSTEventSource_TESQuestStageEvent_dtor(&anonymous_namespace_QSource_TESQuestStageEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_60
+void atexit_anonymous_namespace_QSource_eventSource_TESQuestStageEvent() { BSTEventSource_TESQuestStageEvent_dtor(&anonymous_namespace_QSource_TESQuestStageEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESQuestStageEvent
 
 // @f4 0x142b6a890
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_61 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESQuestStageItemDoneEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESQuestStageItemDoneEvent_eventSource;
 void BSTEventSource_TESQuestStageItemDoneEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_61() { BSTEventSource_TESQuestStageItemDoneEvent_dtor(&anonymous_namespace_QSource_TESQuestStageItemDoneEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_61
+void atexit_anonymous_namespace_QSource_eventSource_TESQuestStageItemDoneEvent() { BSTEventSource_TESQuestStageItemDoneEvent_dtor(&anonymous_namespace_QSource_TESQuestStageItemDoneEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESQuestStageItemDoneEvent
 
 // @f4 0x142b6a8a0
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_62 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESQuestStartStopEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESQuestStartStopEvent_eventSource;
 void BSTEventSource_TESQuestStartStopEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_62() { BSTEventSource_TESQuestStartStopEvent_dtor(&anonymous_namespace_QSource_TESQuestStartStopEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_62
+void atexit_anonymous_namespace_QSource_eventSource_TESQuestStartStopEvent() { BSTEventSource_TESQuestStartStopEvent_dtor(&anonymous_namespace_QSource_TESQuestStartStopEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESQuestStartStopEvent
 
 // @f4 0x142b6a8b0
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_63 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESResetEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESResetEvent_eventSource;
 void BSTEventSource_TESResetEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_63() { BSTEventSource_TESResetEvent_dtor(&anonymous_namespace_QSource_TESResetEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_63
+void atexit_anonymous_namespace_QSource_eventSource_TESResetEvent() { BSTEventSource_TESResetEvent_dtor(&anonymous_namespace_QSource_TESResetEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESResetEvent
 
 // @f4 0x142b6a8c0
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_64 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESResolveNPCTemplatesEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESResolveNPCTemplatesEvent_eventSource;
 void BSTEventSource_TESResolveNPCTemplatesEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_64() { BSTEventSource_TESResolveNPCTemplatesEvent_dtor(&anonymous_namespace_QSource_TESResolveNPCTemplatesEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_64
+void atexit_anonymous_namespace_QSource_eventSource_TESResolveNPCTemplatesEvent() { BSTEventSource_TESResolveNPCTemplatesEvent_dtor(&anonymous_namespace_QSource_TESResolveNPCTemplatesEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESResolveNPCTemplatesEvent
 
 // @f4 0x142b6a8d0
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_65 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESSceneActionEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESSceneActionEvent_eventSource;
 void BSTEventSource_TESSceneActionEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_65() { BSTEventSource_TESSceneActionEvent_dtor(&anonymous_namespace_QSource_TESSceneActionEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_65
+void atexit_anonymous_namespace_QSource_eventSource_TESSceneActionEvent() { BSTEventSource_TESSceneActionEvent_dtor(&anonymous_namespace_QSource_TESSceneActionEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESSceneActionEvent
 
 // @f4 0x142b6a8e0
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_66 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESSceneEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESSceneEvent_eventSource;
 void BSTEventSource_TESSceneEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_66() { BSTEventSource_TESSceneEvent_dtor(&anonymous_namespace_QSource_TESSceneEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_66
+void atexit_anonymous_namespace_QSource_eventSource_TESSceneEvent() { BSTEventSource_TESSceneEvent_dtor(&anonymous_namespace_QSource_TESSceneEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESSceneEvent
 
 // @f4 0x142b6a8f0
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_67 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESScenePhaseEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESScenePhaseEvent_eventSource;
 void BSTEventSource_TESScenePhaseEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_67() { BSTEventSource_TESScenePhaseEvent_dtor(&anonymous_namespace_QSource_TESScenePhaseEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_67
+void atexit_anonymous_namespace_QSource_eventSource_TESScenePhaseEvent() { BSTEventSource_TESScenePhaseEvent_dtor(&anonymous_namespace_QSource_TESScenePhaseEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESScenePhaseEvent
 
 // @f4 0x142b6a900
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_68 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESSellEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESSellEvent_eventSource;
 void BSTEventSource_TESSellEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_68() { BSTEventSource_TESSellEvent_dtor(&anonymous_namespace_QSource_TESSellEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_68
+void atexit_anonymous_namespace_QSource_eventSource_TESSellEvent() { BSTEventSource_TESSellEvent_dtor(&anonymous_namespace_QSource_TESSellEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESSellEvent
 
 // @f4 0x142b6a910
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_69 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESSleepStartEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESSleepStartEvent_eventSource;
 void BSTEventSource_TESSleepStartEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_69() { BSTEventSource_TESSleepStartEvent_dtor(&anonymous_namespace_QSource_TESSleepStartEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_69
+void atexit_anonymous_namespace_QSource_eventSource_TESSleepStartEvent() { BSTEventSource_TESSleepStartEvent_dtor(&anonymous_namespace_QSource_TESSleepStartEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESSleepStartEvent
 
 // @f4 0x142b6a920
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_70 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESSleepStopEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESSleepStopEvent_eventSource;
 void BSTEventSource_TESSleepStopEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_70() { BSTEventSource_TESSleepStopEvent_dtor(&anonymous_namespace_QSource_TESSleepStopEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_70
+void atexit_anonymous_namespace_QSource_eventSource_TESSleepStopEvent() { BSTEventSource_TESSleepStopEvent_dtor(&anonymous_namespace_QSource_TESSleepStopEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESSleepStopEvent
 
 // @f4 0x142b6a930
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_71 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESSpellCastEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESSpellCastEvent_eventSource;
 void BSTEventSource_TESSpellCastEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_71() { BSTEventSource_TESSpellCastEvent_dtor(&anonymous_namespace_QSource_TESSpellCastEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_71
+void atexit_anonymous_namespace_QSource_eventSource_TESSpellCastEvent() { BSTEventSource_TESSpellCastEvent_dtor(&anonymous_namespace_QSource_TESSpellCastEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESSpellCastEvent
 
 // @f4 0x142b6a940
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_72 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESSwitchRaceCompleteEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESSwitchRaceCompleteEvent_eventSource;
 void BSTEventSource_TESSwitchRaceCompleteEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_72() { BSTEventSource_TESSwitchRaceCompleteEvent_dtor(&anonymous_namespace_QSource_TESSwitchRaceCompleteEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_72
+void atexit_anonymous_namespace_QSource_eventSource_TESSwitchRaceCompleteEvent() { BSTEventSource_TESSwitchRaceCompleteEvent_dtor(&anonymous_namespace_QSource_TESSwitchRaceCompleteEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESSwitchRaceCompleteEvent
 
 // @f4 0x142b6a950
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_73 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESTopicInfoEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESTopicInfoEvent_eventSource;
 void BSTEventSource_TESTopicInfoEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_73() { BSTEventSource_TESTopicInfoEvent_dtor(&anonymous_namespace_QSource_TESTopicInfoEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_73
+void atexit_anonymous_namespace_QSource_eventSource_TESTopicInfoEvent() { BSTEventSource_TESTopicInfoEvent_dtor(&anonymous_namespace_QSource_TESTopicInfoEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESTopicInfoEvent
 
 // @f4 0x142b6a960
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_74 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESTrackedStatsEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESTrackedStatsEvent_eventSource;
 void BSTEventSource_TESTrackedStatsEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_74() { BSTEventSource_TESTrackedStatsEvent_dtor(&anonymous_namespace_QSource_TESTrackedStatsEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_74
+void atexit_anonymous_namespace_QSource_eventSource_TESTrackedStatsEvent() { BSTEventSource_TESTrackedStatsEvent_dtor(&anonymous_namespace_QSource_TESTrackedStatsEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESTrackedStatsEvent
 
 // @f4 0x142b6a970
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_75 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESTrapHitEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESTrapHitEvent_eventSource;
 void BSTEventSource_TESTrapHitEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_75() { BSTEventSource_TESTrapHitEvent_dtor(&anonymous_namespace_QSource_TESTrapHitEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_75
+void atexit_anonymous_namespace_QSource_eventSource_TESTrapHitEvent() { BSTEventSource_TESTrapHitEvent_dtor(&anonymous_namespace_QSource_TESTrapHitEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESTrapHitEvent
 
 // @f4 0x142b6a980
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_76 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESTriggerEnterEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESTriggerEnterEvent_eventSource;
 void BSTEventSource_TESTriggerEnterEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_76() { BSTEventSource_TESTriggerEnterEvent_dtor(&anonymous_namespace_QSource_TESTriggerEnterEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_76
+void atexit_anonymous_namespace_QSource_eventSource_TESTriggerEnterEvent() { BSTEventSource_TESTriggerEnterEvent_dtor(&anonymous_namespace_QSource_TESTriggerEnterEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESTriggerEnterEvent
 
 // @f4 0x142b6a990
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_77 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESTriggerEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESTriggerEvent_eventSource;
 void BSTEventSource_TESTriggerEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_77() { BSTEventSource_TESTriggerEvent_dtor(&anonymous_namespace_QSource_TESTriggerEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_77
+void atexit_anonymous_namespace_QSource_eventSource_TESTriggerEvent() { BSTEventSource_TESTriggerEvent_dtor(&anonymous_namespace_QSource_TESTriggerEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESTriggerEvent
 
 // @f4 0x142b6a9a0
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_78 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESTriggerLeaveEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESTriggerLeaveEvent_eventSource;
 void BSTEventSource_TESTriggerLeaveEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_78() { BSTEventSource_TESTriggerLeaveEvent_dtor(&anonymous_namespace_QSource_TESTriggerLeaveEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_78
+void atexit_anonymous_namespace_QSource_eventSource_TESTriggerLeaveEvent() { BSTEventSource_TESTriggerLeaveEvent_dtor(&anonymous_namespace_QSource_TESTriggerLeaveEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESTriggerLeaveEvent
 
 // @f4 0x142b6a9b0
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_79 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESUniqueIDChangeEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESUniqueIDChangeEvent_eventSource;
 void BSTEventSource_TESUniqueIDChangeEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_79() { BSTEventSource_TESUniqueIDChangeEvent_dtor(&anonymous_namespace_QSource_TESUniqueIDChangeEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_79
+void atexit_anonymous_namespace_QSource_eventSource_TESUniqueIDChangeEvent() { BSTEventSource_TESUniqueIDChangeEvent_dtor(&anonymous_namespace_QSource_TESUniqueIDChangeEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESUniqueIDChangeEvent
 
 // @f4 0x142b6a9c0
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_80 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESWaitStartEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESWaitStartEvent_eventSource;
 void BSTEventSource_TESWaitStartEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_80() { BSTEventSource_TESWaitStartEvent_dtor(&anonymous_namespace_QSource_TESWaitStartEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_80
+void atexit_anonymous_namespace_QSource_eventSource_TESWaitStartEvent() { BSTEventSource_TESWaitStartEvent_dtor(&anonymous_namespace_QSource_TESWaitStartEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESWaitStartEvent
 
 // @f4 0x142b6a9d0
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_81 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESWaitStopEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESWaitStopEvent_eventSource;
 void BSTEventSource_TESWaitStopEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_81() { BSTEventSource_TESWaitStopEvent_dtor(&anonymous_namespace_QSource_TESWaitStopEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_81
+void atexit_anonymous_namespace_QSource_eventSource_TESWaitStopEvent() { BSTEventSource_TESWaitStopEvent_dtor(&anonymous_namespace_QSource_TESWaitStopEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESWaitStopEvent
 
 // @f4 0x142b6a9e0
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_82 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TerminalMenuItemRunEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TerminalMenuItemRunEvent_eventSource;
 void BSTEventSource_TerminalMenuItemRunEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_82() { BSTEventSource_TerminalMenuItemRunEvent_dtor(&anonymous_namespace_QSource_TerminalMenuItemRunEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_82
+void atexit_anonymous_namespace_QSource_eventSource_TerminalMenuItemRunEvent() { BSTEventSource_TerminalMenuItemRunEvent_dtor(&anonymous_namespace_QSource_TerminalMenuItemRunEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TerminalMenuItemRunEvent
 
 // @f4 0x142b6a9f0
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_83 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_WorkshopNPCTransferEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_WorkshopNPCTransferEvent_eventSource;
 void BSTEventSource_WorkshopNPCTransferEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_83() { BSTEventSource_WorkshopNPCTransferEvent_dtor(&anonymous_namespace_QSource_WorkshopNPCTransferEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_83
+void atexit_anonymous_namespace_QSource_eventSource_WorkshopNPCTransferEvent() { BSTEventSource_WorkshopNPCTransferEvent_dtor(&anonymous_namespace_QSource_WorkshopNPCTransferEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_WorkshopNPCTransferEvent
 
 // @f4 0x142b6aa00
-namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_84 {
+namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESHitEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_QSource_TESHitEvent_eventSource;
 void BSTEventSource_TESHitEvent_dtor(void *object);
 
-void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_84() { BSTEventSource_TESHitEvent_dtor(&anonymous_namespace_QSource_TESHitEvent_eventSource); }
-}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESObjectREFR_Events_84
+void atexit_anonymous_namespace_QSource_eventSource_TESHitEvent() { BSTEventSource_TESHitEvent_dtor(&anonymous_namespace_QSource_TESHitEvent_eventSource); }
+}   // namespace ns_atexit_anonymous_namespace_QSource_eventSource_TESHitEvent

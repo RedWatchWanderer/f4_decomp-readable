@@ -297,7 +297,7 @@ public:
   unsigned iThreatID;
 };
 extern bool CombatThreat_Update(CombatThreat *);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned *, unsigned, unsigned);
+extern void BSCRC32_GenerateCRC_2(unsigned *, unsigned, unsigned);
 
 template <class T> class NiPointer {
   T *ptr;
@@ -409,7 +409,7 @@ void CombatThreatMap::UpdateThreats() {
         if (vacated) {
           if (vacated == ThreatMap.sentinel) {
             unsigned hash;
-            BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, slot->key, 0);
+            BSCRC32_GenerateCRC_2(&hash, slot->key, 0);
             Entry *previous =
                 ThreatMap.entries + (hash & (ThreatMap.capacity - 1));
             if (previous != slot) {
@@ -445,8 +445,8 @@ namespace ns_CombatThreatMap_RemoveThreat {
 extern "C" {
 void BSReadWriteLock_LockForWrite(void*);
 void BSReadWriteLock_UnlockWrite(void*);
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t*, uint32_t, uint32_t);
-bool BSTScatterTableKernel_ConditionalRemoveAt_CombatThreatMap(void*, void*, uint32_t, uint32_t*, void*);
+void BSCRC32_GenerateCRC_2(uint32_t*, uint32_t, uint32_t);
+bool BSTScatterTableKernel_ConditionalRemoveAt_CombatThreat(void*, void*, uint32_t, uint32_t*, void*);
 }
 
 struct BSReadWriteLock {
@@ -494,9 +494,9 @@ struct ThreatMap {
     void* table;
     bool Remove(uint32_t formID, ThreatPtr& spthreat) {
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, formID, 0);
+        BSCRC32_GenerateCRC_2(&hash, formID, 0);
         ThreatPtr* pOut = &spthreat;
-        return BSTScatterTableKernel_ConditionalRemoveAt_CombatThreatMap(this, table, hash, &formID, &pOut);
+        return BSTScatterTableKernel_ConditionalRemoveAt_CombatThreat(this, table, hash, &formID, &pOut);
     }
 };
 
@@ -507,7 +507,7 @@ struct CombatThreatMap {
 };
 
 // src: PC_PDB_2019 0x1410a7d50
-void fn_1410a7d50(CombatThreatMap* self, TESForm* apForm) {
+void LocalFn(CombatThreatMap* self, TESForm* apForm) {
     BSAutoWriteLock guard(&self->Lock);
     ThreatPtr spthreat;
     if (self->map10.Remove(apForm->formID14, spthreat)) {
@@ -624,9 +624,9 @@ class CombatThreatMap : public BSTSingletonSDM<CombatThreatMap, BSTSingletonSDMO
 public:
   // The SetupPathingRequest lambda (captures the request by reference); its call operator is out of line.
   struct AddAvoidNodeFunctor {
-    BSContainer::ForEachResult lambda_6945c082_operator_call(unsigned int auiThreatID, NiPointer<CombatThreat> &arspThreat) const;
+    BSContainer::ForEachResult CombatThreatMap_lambda_6945c082_operator_call(unsigned int auiThreatID, NiPointer<CombatThreat> &arspThreat) const;
     BSContainer::ForEachResult operator()(unsigned int auiThreatID, NiPointer<CombatThreat> &arspThreat) const {
-      return lambda_6945c082_operator_call(auiThreatID, arspThreat);
+      return CombatThreatMap_lambda_6945c082_operator_call(auiThreatID, arspThreat);
     }
     CombatPathingRequest **ppRequest;
   };

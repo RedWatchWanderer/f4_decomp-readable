@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include <new>
+#include <windows.h>
 
 // @f4 0x1414816b0
 namespace ns_BSSteamSystemUtility_ctor {
@@ -533,7 +534,7 @@ struct _iobuf;
 extern "C" __declspec(dllimport) _iobuf* __cdecl fopen(const char* name, const char* mode);
 extern "C" __declspec(dllimport) int __cdecl fclose(_iobuf* file);
 
-int32_t BSsprintf_char_u_int64_char(char* buffer, uint32_t size, const char* format, ...);  // formats into the buffer
+int32_t BSsprintf_char_uint64(char* buffer, uint32_t size, const char* format, ...);  // formats into the buffer
 const char* BSGameDataSystemUtility_GetDLCMasterFile(uint32_t index);                                    // the content file's name
 
 class BSSteamSystemUtility;
@@ -545,7 +546,7 @@ bool BSSteamSystemUtility_DoGetAdditionalContentIsDownloaded(BSSteamSystemUtilit
     bool result = index == 0;
     if (index != 0) {
         char path[0x104];
-        BSsprintf_char_u_int64_char(path, sizeof(path), "Data\\%s", BSGameDataSystemUtility_GetDLCMasterFile(index - 1));
+        BSsprintf_char_uint64(path, sizeof(path), "Data\\%s", BSGameDataSystemUtility_GetDLCMasterFile(index - 1));
         _iobuf* file = fopen(path, "r");
         result = file != 0;
         if (file) {
@@ -716,7 +717,7 @@ void BSSystemUtility_DoDisplaySelectUserDialogAsync(OnceView* object, void (*cal
 
 // @f4 0x141481ed0
 namespace ns_BSSystemUtility_DoGetAdditionalContentDataPrefix {
-extern char string_2;
+extern char str_empty;
 
 class BGSProcedureRangeExecState
 {
@@ -726,7 +727,7 @@ public:
 
 const void* BGSProcedureRangeExecState::BSSystemUtility_DoGetAdditionalContentDataPrefix() const
 {
-    return &string_2;
+    return &str_empty;
 }
 }   // namespace ns_BSSystemUtility_DoGetAdditionalContentDataPrefix
 
@@ -860,3 +861,34 @@ void CCallback_BSSteamSystemUtility_GameOverlayActivated_t_0_Register(CallbackNo
     }
 }
 }   // namespace ns_CCallback_BSSteamSystemUtility_GameOverlayActivated_t_0_Register
+
+// @f4 0x141482010
+namespace ns_CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t_Set {
+struct Object;
+
+struct Object
+{
+    uint8_t pad0[0x10];
+    void* m10; // +0x10
+    void* m18; // +0x18
+    void* m20; // +0x20
+};
+
+extern "C" __declspec(dllimport) void __stdcall SteamAPI_RegisterCallResult(Object*, void*);
+extern "C" __declspec(dllimport) void __stdcall SteamAPI_UnregisterCallResult(Object*, void*, void*, void*);
+
+void CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t_Set(Object* apArg1, void* apArg2, void* apArg3, void* apArg4)
+{
+    if (apArg1->m10 != 0)
+    {
+        SteamAPI_UnregisterCallResult(apArg1, apArg1->m10, apArg3, apArg4);
+    }
+    apArg1->m10 = apArg2;
+    apArg1->m18 = apArg3;
+    apArg1->m20 = apArg4;
+    if (apArg2 != 0)
+    {
+        SteamAPI_RegisterCallResult(apArg1, apArg2);
+    }
+}
+}   // namespace ns_CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t_Set

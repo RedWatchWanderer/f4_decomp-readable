@@ -71,7 +71,7 @@ namespace Scaleform
 }   // namespace ns_Scaleform_Render_Rect_long_operator_add
 
 // @f4 0x1423fb700
-namespace ns_Scaleform_Render_DICommand_SourceRect_CalculateDestClippedRect_Render_DrawableImage_SW {
+namespace ns_Scaleform_Render_DICommand_SourceRect_CalculateDestClippedRect_Size {
 // src: PC_PDB_2019 0x1423fb700 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct, member and layout of the stand-in types; the gaps are named by offset)
 namespace Scaleform
@@ -246,7 +246,7 @@ namespace Scaleform
         }
     }
 }
-}   // namespace ns_Scaleform_Render_DICommand_SourceRect_CalculateDestClippedRect_Render_DrawableImage_SW
+}   // namespace ns_Scaleform_Render_DICommand_SourceRect_CalculateDestClippedRect_Size
 
 // @f4 0x1423fbad0
 namespace ns_Scaleform_Render_DICommand_ColorTransform_ExecuteSW {

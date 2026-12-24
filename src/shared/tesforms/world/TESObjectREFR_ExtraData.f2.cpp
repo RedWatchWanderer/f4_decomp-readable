@@ -55,7 +55,7 @@ struct BaseExtraList {
 
 struct ExtraDataList;
 
-extern void ExtraDataList_RemoveExtra_BSExtraData_bool(ExtraDataList* list, BSExtraData* extra, bool freeMem);
+extern void ExtraDataList_RemoveExtra_BSExtraData(ExtraDataList* list, BSExtraData* extra, bool freeMem);
 extern BSExtraData* BaseExtraList_GetExtraData(const BaseExtraList* base, uint8_t type);
 extern void ExtraDataList_SetCurrentCharge(ExtraDataList* list, float val);
 extern uint16_t TESEnchantableForm_GetFormBaseCharge(TESForm* form, const ExtraDataList* list);
@@ -106,7 +106,7 @@ void TESObjectREFR::SetCurrentCharge(float afVal) {
         BSExtraData* extra = spExtraList->GetByType(0x28);
         if (extra) {
             if (afVal == baseCharge) {
-                ExtraDataList_RemoveExtra_BSExtraData_bool(spExtraList, extra, true);
+                ExtraDataList_RemoveExtra_BSExtraData(spExtraList, extra, true);
             } else {
                 extra->fCharge = afVal;
             }
@@ -185,7 +185,7 @@ inline bool IsNearZero(float value, float epsilon)
     return -value < epsilon;
 }
 
-extern TESBoundObject* pMapMarker_2;
+extern TESBoundObject* pMapMarker;
 extern int iMapMarkerRevealDistance_uValue_str;
 
 // src: PC_PDB_2019 (layout)
@@ -225,7 +225,7 @@ float TESObjectREFR::GetRadius() const
         break;
     }
     case kFormType_STAT:
-        if (base == pMapMarker_2) {
+        if (base == pMapMarker) {
             radius = spExtraList->GetRadius();
             if (IsNearZero(radius, 0.001f)) {
                 radius = static_cast<float>(iMapMarkerRevealDistance_uValue_str);
@@ -422,7 +422,7 @@ inline FloatExtraData* ExtraDataList::GetByType(uint8_t type)
     return BaseExtraList_GetExtraData(&entries, type);
 }
 // Remove an entry (and free it).
-void ExtraDataList_RemoveExtra_BSExtraData_bool(ExtraDataList* list, FloatExtraData* entry, bool free);
+void ExtraDataList_RemoveExtra_BSExtraData(ExtraDataList* list, FloatExtraData* entry, bool free);
 // Add a float entry of type 0x27.
 void ExtraDataList_SetTimeLeft(ExtraDataList* list, float value);
 
@@ -457,7 +457,7 @@ void ObjectReference::TESObjectREFR_SetTimeLeft(float value)
     {
         if (value == static_cast<float>(base->defaultValue))
         {
-            ExtraDataList_RemoveExtra_BSExtraData_bool(extraList, extra, true);
+            ExtraDataList_RemoveExtra_BSExtraData(extraList, extra, true);
         }
         else
         {
@@ -492,8 +492,8 @@ public:
     BGSPrimitive* GetPrimitive() const;
 };
 
-extern TESBoundObject* pBoundMarker_2;
-extern TESBoundObject* pRoomMarker_2;
+extern TESBoundObject* pBoundMarker;
+extern TESBoundObject* pRoomMarker;
 extern const NiPoint3 MultiBoundMarkerData_DefHalfExtents;
 
 class TESObjectREFR {
@@ -510,7 +510,7 @@ public:
 const NiPoint3& TESObjectREFR::GetMultiBoundHalfExtent()
 {
     MultiBoundMarkerData* marker = nullptr;
-    if (baseObject == pBoundMarker_2 || baseObject == pRoomMarker_2)
+    if (baseObject == pBoundMarker || baseObject == pRoomMarker)
         marker = spExtraList->GetMultiBoundData();
 
     if (BGSPrimitive* primitive = spExtraList->GetPrimitive()) {

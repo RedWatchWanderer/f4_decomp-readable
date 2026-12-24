@@ -36,8 +36,8 @@ public:
 extern "C" {
 extern const float real_3f800000;
 void NiObject_CopyMembers(void* source, void* destination, NiCloningProcess* cloning);
-hknpPhysicsSystemData* hknpPhysicsSystemData_ctor_void(hknpPhysicsSystemData* data);
-hknpPhysicsSystemData* ScaleSystem_hknpPhysicsSystemData_hknpPhysicsSystemData_hkSimdFloat32(hknpPhysicsSystemData* destination, hknpPhysicsSystemData* source, const __m128* scale);
+hknpPhysicsSystemData* hknpPhysicsSystemData_ctor_CellHfCollision(hknpPhysicsSystemData* data);
+hknpPhysicsSystemData* ScaleSystem(hknpPhysicsSystemData* destination, hknpPhysicsSystemData* source, const __m128* scale);
 }
 
 // src: PC_PDB_2019 0x141d839e0
@@ -55,11 +55,11 @@ void bhkPhysicsSystem::CopyMembers(bhkPhysicsSystem* apDest, NiCloningProcess& a
         hknpPhysicsSystemData* newData = static_cast<hknpPhysicsSystemData*>(hkMemoryRouter::getInstance().heap().blockAlloc(120));
         if (newData != nullptr)
         {
-            newData = hknpPhysicsSystemData_ctor_void(newData);
+            newData = hknpPhysicsSystemData_ctor_CellHfCollision(newData);
         }
 
         __m128 scaleVector = _mm_shuffle_ps(_mm_load_ss(&scale), _mm_load_ss(&scale), 0);
-        newData = ScaleSystem_hknpPhysicsSystemData_hknpPhysicsSystemData_hkSimdFloat32(newData, this->spSystemData.val(), &scaleVector);
+        newData = ScaleSystem(newData, this->spSystemData.val(), &scaleVector);
         apDest->spSystemData.setAndDontIncrementRefCount(newData);
     }
 }

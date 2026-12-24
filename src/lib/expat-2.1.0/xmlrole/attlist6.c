@@ -49,7 +49,7 @@ typedef struct prolog_state {
 } PROLOG_STATE;
 
 int xmlrole_common(PROLOG_STATE *state, int tok); /* common */
-int attlist7_2(PROLOG_STATE *state, int tok, const char *ptr, const char *end, const struct encoding *enc); /* attlist7 */
+int attlist7(PROLOG_STATE *state, int tok, const char *ptr, const char *end, const struct encoding *enc); /* attlist7 */
 
 /* src: expat 2.1.0 lib/xmlrole.c */
 int attlist6(PROLOG_STATE *state, int tok, const char *ptr, const char *end, const struct encoding *enc)
@@ -58,7 +58,7 @@ int attlist6(PROLOG_STATE *state, int tok, const char *ptr, const char *end, con
   case XML_TOK_PROLOG_S:
     return XML_ROLE_ATTLIST_NONE;
   case XML_TOK_NAME:
-    state->handler = attlist7_2;
+    state->handler = attlist7;
     return XML_ROLE_ATTRIBUTE_NOTATION_VALUE;
   }
   return xmlrole_common(state, tok);

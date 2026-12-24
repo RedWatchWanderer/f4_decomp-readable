@@ -163,11 +163,11 @@ class ProcessLists;
 class AIProcess;
 class Actor;
 
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContextScope {
     unsigned previous;
-    MemoryContextScope(unsigned id) : previous(etMemContextS_2) { etMemContextS_2 = id; }
-    ~MemoryContextScope() throw() { etMemContextS_2 = previous; }
+    MemoryContextScope(unsigned id) : previous(etMemContextS) { etMemContextS = id; }
+    ~MemoryContextScope() throw() { etMemContextS = previous; }
 };
 
 class ActorMagicCaster {
@@ -181,7 +181,7 @@ public:
     void *vtable;
 };
 
-extern ProcessLists *BSTSingletonSDMBase_pinstanceS_15;
+extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern float real_3e99999a;
 
 extern float ProcessLists_GetSystemTimeClock(ProcessLists *self) throw();
@@ -417,7 +417,7 @@ void Actor::UpdateMagic(float afDelta) {
     if (IsDisabled())
         return;
     MemoryContextScope context(0x5c);
-    float fCurrentTime = ProcessLists_GetSystemTimeClock(BSTSingletonSDMBase_pinstanceS_15);
+    float fCurrentTime = ProcessLists_GetSystemTimeClock(BSTSingletonSDMBase_pinstanceS_ProcessLists);
     if (afDelta == 0.0f) {
         afDelta = fCurrentTime - fLastUpdate;
         if (fLastUpdate > fCurrentTime || fLastUpdate < 0.0f) {

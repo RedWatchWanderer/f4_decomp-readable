@@ -11,7 +11,7 @@
 namespace ns_BSSystemDir_NextEntry {
 extern "C" __declspec(dllimport) int __stdcall FindNextFileA(void* handle, void* data);
 extern "C" __declspec(dllimport) uint32_t __stdcall GetLastError();
-extern "C" uint32_t BSTranslateFileError_u_long(uint32_t code);
+extern "C" uint32_t BSTranslateFileError_ulong(uint32_t code);
 
 struct Cls {
     uint8_t unk00[0x108];
@@ -34,7 +34,7 @@ extern "C" uint32_t BSSystemDir_NextEntry(Cls* self, uint8_t* out)
         *out = (r == 0);
         uint32_t err = GetLastError();
         if (*out != 0 && err != 0x12) {
-            self->unk254 = BSTranslateFileError_u_long(err);
+            self->unk254 = BSTranslateFileError_ulong(err);
         }
     }
     return self->unk254;
@@ -46,13 +46,13 @@ namespace ns_BSSystemDir_MakeDir {
 extern "C" __declspec(dllimport) int __stdcall CreateDirectoryA(const char* path, void* security);
 extern "C" __declspec(dllimport) unsigned long __stdcall GetLastError();
 
-int BSTranslateFileError_u_long(unsigned long error);
+int BSTranslateFileError_ulong(unsigned long error);
 
 // src: Windows import (CreateDirectoryA, GetLastError); 0 on success, else the translated error. Name unknown.
 int BSSystemDir_MakeDir(const char* path)
 {
     if (!CreateDirectoryA(path, 0)) {
-        return BSTranslateFileError_u_long(GetLastError());
+        return BSTranslateFileError_ulong(GetLastError());
     }
     return 0;
 }
@@ -63,9 +63,9 @@ namespace ns_BSSystemDir_DoOpen {
 extern int (*imp_strcpy_s)(char* dst, size_t size, const char* src);
 extern void* (__stdcall *imp_FindFirstFileA)(const char* name, void* data);
 extern unsigned long (__stdcall *imp_GetLastError)();
-extern const char string_2[];
+extern const char str_empty[];
 
-extern const char string_7[];
+extern const char str_empty_4[];
 
 struct PathBuffer
 {
@@ -74,7 +74,7 @@ struct PathBuffer
     int length;
 };
 
-uint32_t BSTranslateFileError_u_long(uint32_t winError);
+uint32_t BSTranslateFileError_ulong(uint32_t winError);
 void FilePathUtilities_Join(const char* name, const char* pattern, PathBuffer* out);
 
 struct FindContext
@@ -103,11 +103,11 @@ uint32_t FindContext::BSSystemDir_DoOpen(const char* name)
     PathBuffer buf;
     buf.str = 0;
     buf.length = 0;
-    FilePathUtilities_Join(name, string_7, &buf);
-    imp_strcpy_s(path, 0x104, buf.str ? buf.str : string_2);
+    FilePathUtilities_Join(name, str_empty_4, &buf);
+    imp_strcpy_s(path, 0x104, buf.str ? buf.str : str_empty);
     handle = imp_FindFirstFileA(path, findData);
     if (handle == (void*)-1)
-        result = BSTranslateFileError_u_long(imp_GetLastError());
+        result = BSTranslateFileError_ulong(imp_GetLastError());
     error = result;
     return result;
 }
@@ -943,7 +943,7 @@ ZEXTERN const char   * ZEXPORT zError           (int);
 ZEXTERN int            ZEXPORT inflateSyncPoint (z_streamp);
 ZEXTERN const z_crc_t FAR * ZEXPORT get_crc_table    (void);
 ZEXTERN int            ZEXPORT inflateUndermine (z_streamp, int);
-ZEXTERN int            ZEXPORT inflateResetKeep_2 (z_streamp);
+ZEXTERN int            ZEXPORT inflateResetKeep (z_streamp);
 ZEXTERN int            ZEXPORT deflateResetKeep (z_streamp);
 #if defined(_WIN32) && !defined(Z_SOLO)
 ZEXTERN gzFile         ZEXPORT gzopen_w (const wchar_t *path,

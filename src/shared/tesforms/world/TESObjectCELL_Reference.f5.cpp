@@ -69,17 +69,17 @@ struct BSAutoLockDefaultPolicy<BSNonReentrantSpinLock>
     }
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 
 struct AutoMemoryContext
 {
-    explicit AutoMemoryContext(unsigned int auiContext) : uiOldContext(etMemContextS_2)
+    explicit AutoMemoryContext(unsigned int auiContext) : uiOldContext(etMemContextS)
     {
-        etMemContextS_2 = auiContext;
+        etMemContextS = auiContext;
     }
     ~AutoMemoryContext()
     {
-        etMemContextS_2 = uiOldContext;
+        etMemContextS = uiOldContext;
     }
     unsigned int uiOldContext;
 };
@@ -1077,20 +1077,20 @@ namespace
 
 // Real names (PDB): TES::QPlaceableWaterCount, NiObjectNET::SetName, BSPortal::SetSharedGeometryNode.
 extern "C" void TES_IncrementPlaceableWaterCount(TES* apTES);
-extern "C" void NiObjectNET_SetName_NiObjectNET_2(NiObjectNET* apObj, const BSFixedString& arName);
+extern "C" void NiObjectNET_SetName_2(NiObjectNET* apObj, const BSFixedString& arName);
 extern "C" void BSPortal_SetSharedGeometryNode(BSPortal* apPortal, BSPortalSharedNode* apNode);
 struct GraphVisitorStub { bool* pbFound; };
-extern "C" void BSAnimationGraphManager_ForEachAnimationGraph_TESObjectCELL_Reference(BSAnimationGraphManager* apMgr, GraphVisitorStub& arVisitor);
+extern "C" void BSAnimationGraphManager_ForEachAnimationGraph_FindUserControlledClipGenerator(BSAnimationGraphManager* apMgr, GraphVisitorStub& arVisitor);
 
 extern bool bShowMarkersGame_uValue_str;
 extern TES* tes;
-extern TESBoundObject* pBoundMarker_2;
-extern TESBoundObject* pRoomMarker_2;
+extern TESBoundObject* pBoundMarker;
+extern TESBoundObject* pRoomMarker;
 extern TESBoundObject* pPortalMarker;
 extern TESBoundObject* pPlaneMarker;
 extern TESBoundObject* pCollisionMarker;
 extern bool bUseMultibounds_uValue_str;
-extern QueuedCellAttachManager* BSTSingletonSDMBase_pinstanceS_69;
+extern QueuedCellAttachManager* BSTSingletonSDMBase_pinstanceS_QueuedCellAttachManager;
 extern float fSmallObjectSize_uValue_str;
 extern NiPointer<PlayerCharacter> pPlayer;
 extern float TESObjectCELL_fSkyCellRefProcessDistanceMult_uValue_str;
@@ -1138,13 +1138,13 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* apRef, bool /*abOnTop*/, bo
         if (pCell3D && 0 < pCell3D->usChildrenSize)
             spattach = pCell3D->pChildren[0];
     }
-    else if (apRef->pObjectReference == pBoundMarker_2)
+    else if (apRef->pObjectReference == pBoundMarker)
     {
         NiNode* pCell3D = Get3D();
         if (pCell3D && 1 < pCell3D->usChildrenSize)
             spattach = pCell3D->pChildren[1];
     }
-    else if (apRef->pObjectReference == pRoomMarker_2)
+    else if (apRef->pObjectReference == pRoomMarker)
     {
         if (apRef->pExtraList->GetRoomIsMaster())
         {
@@ -1187,7 +1187,7 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* apRef, bool /*abOnTop*/, bo
                     pPortal->SetRotation(apRef->GetOrientation(rot));
                     apRef->pExtraList->SetPortal(pPortal);
                     BSPortalSharedNode* pSharedNode = new BSPortalSharedNode(pPortal);
-                    NiObjectNET_SetName_NiObjectNET_2(pSharedNode, BSFixedString("Portal Shared Geometry"));
+                    NiObjectNET_SetName_2(pSharedNode, BSFixedString("Portal Shared Geometry"));
                     BSPortal_SetSharedGeometryNode(pPortal, pSharedNode);
                     GetPortalGraph()->pPortalSharedNode->AttachChild(pSharedNode, true);
                     PortalLinkedRefData* pLinked = apRef->pExtraList->GetPortalLinkedRefData();
@@ -1343,7 +1343,7 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* apRef, bool /*abOnTop*/, bo
                         {
                             bool boolFinder = false;
                             GraphVisitorStub hkbgraphVisitor = { &boolFinder };
-                            BSAnimationGraphManager_ForEachAnimationGraph_TESObjectCELL_Reference(spgraphManager.pObject, hkbgraphVisitor);
+                            BSAnimationGraphManager_ForEachAnimationGraph_FindUserControlledClipGenerator(spgraphManager.pObject, hkbgraphVisitor);
                             if (boolFinder)
                             {
                                 if (apRef->pLoadedData)
@@ -1380,7 +1380,7 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* apRef, bool /*abOnTop*/, bo
             if (!spattach)
             {
                 if (!abQueueAttach)
-                    BSTSingletonSDMBase_pinstanceS_69->UnqueueAttach(*apRef, spattach);
+                    BSTSingletonSDMBase_pinstanceS_QueuedCellAttachManager->UnqueueAttach(*apRef, spattach);
                 if (!spattach)
                 {
                     if ((sCellFlags & 1) == 0 && apRef->Get3D()->fRadius < fSmallObjectSize_uValue_str)

@@ -14,7 +14,7 @@ namespace ns_DebugText_Instance {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern unsigned __int64 DebugText_pInstance;
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 extern "C" void MemoryManager_UpdateInitState(void* cbuffer, unsigned* fence);
 extern "C" void* MemoryManager_Allocate(void* pool, unsigned __int64 size, unsigned alignment, bool aligned);
@@ -22,8 +22,8 @@ extern "C" void* DebugText_ctor(void* memory);
 
 struct AllocationTagScope {
     int saved;
-    AllocationTagScope(int aTag) : saved(etMemContextS_2) { etMemContextS_2 = aTag; }
-    ~AllocationTagScope() { etMemContextS_2 = saved; }
+    AllocationTagScope(int aTag) : saved(etMemContextS) { etMemContextS = aTag; }
+    ~AllocationTagScope() { etMemContextS = saved; }
 };
 
 // src: PC_PDB_2019 0x14211a970
@@ -77,12 +77,12 @@ void DebugText_Free()
 
 // @f4 0x14211aaa0
 namespace ns_DebugText_ResetDebugMenu {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -104,7 +104,7 @@ namespace InterfaceStrings
 
 extern bool DebugText_bFullHelp;
 extern bool DebugText_bDebugPages;
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 class DebugText
 {
@@ -124,7 +124,7 @@ void DebugText::ResetDebugMenu()
         type = UI_MESSAGE_TYPE_SHOW;
     else
         type = UI_MESSAGE_TYPE_HIDE;
-    UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_35;
+    UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     queue->AddMessage(InterfaceStrings::QDebugTextMenu(), type);
 }
 }   // namespace ns_DebugText_ResetDebugMenu
@@ -141,8 +141,8 @@ struct Float2
     float y;                  // 0x04
 };
 
-extern "C" void* BSTSingletonSDMBase_pinstanceS_52;
-extern "C" uint8_t binitialized_DebugText;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
+extern "C" uint8_t binitialized;
 extern "C" float DebugText_fFontHeight;
 
 extern "C" void BSScaleformManager_GetTextManager(void* manager, Object** out);
@@ -152,13 +152,13 @@ extern "C" Float2* Scaleform_GFx_DrawTextManager_GetTextExtent(Object* object, F
 // Looks the setting up once and caches it.
 extern "C" float DebugText_GetDebugTextFontHeight()
 {
-    if (binitialized_DebugText == 0)
+    if (binitialized == 0)
     {
         Object* object = 0;
-        BSScaleformManager_GetTextManager(BSTSingletonSDMBase_pinstanceS_52, &object);
+        BSScaleformManager_GetTextManager(BSTSingletonSDMBase_pinstanceS_BSScaleformManager, &object);
         Float2 result;
         Scaleform_GFx_DrawTextManager_GetTextExtent(object, &result, "Test", 0.0f, 0);
-        binitialized_DebugText = 1;
+        binitialized = 1;
         DebugText_fFontHeight = result.y;
         if (object != 0)
             Scaleform_RefCountNTSImpl_Release(object);
@@ -221,7 +221,7 @@ void DebugText_SkipLine_Object::DebugText_SkipLine(int32_t index, int32_t count)
 }   // namespace ns_DebugText_SkipLine
 
 // @f4 0x14211ac90
-namespace ns_DebugText_PrintX_int_char {
+namespace ns_DebugText_PrintX {
 struct Log
 {
     virtual void unk00();
@@ -233,17 +233,17 @@ struct Log
 };
 
 // printf-style front end for slot 5.
-void DebugText_PrintX_int_char(Log* log, void* channel, const char* format, ...)
+void DebugText_PrintX(Log* log, void* channel, const char* format, ...)
 {
     va_list args;
     va_start(args, format);
     log->Print(channel, 0, 1, format, args, NULL);
 }
-}   // namespace ns_DebugText_PrintX_int_char
+}   // namespace ns_DebugText_PrintX
 
 // @f4 0x14211acd0
-namespace ns_DebugText_PrintX_int_DEBUGTEXT_LOCATION_DEBUGTEXT_JUSTIFY_char {
-struct DebugText_PrintX_int_DEBUGTEXT_LOCATION_DEBUGTEXT_JUSTIFY_char_object
+namespace ns_DebugText_PrintX_DEBUGTEXT_LOCATION {
+struct DebugText_PrintX_DEBUGTEXT_LOCATION_object
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -253,11 +253,11 @@ struct DebugText_PrintX_int_DEBUGTEXT_LOCATION_DEBUGTEXT_JUSTIFY_char_object
     virtual void unknown028(uint64_t first, uint64_t second, uint64_t third, uint64_t fourth, uint64_t* source, uint64_t reserved);
 };
 
-void DebugText_PrintX_int_DEBUGTEXT_LOCATION_DEBUGTEXT_JUSTIFY_char(DebugText_PrintX_int_DEBUGTEXT_LOCATION_DEBUGTEXT_JUSTIFY_char_object* object, uint64_t first, uint64_t second, uint64_t third, uint64_t fourth, uint64_t source)
+void DebugText_PrintX_DEBUGTEXT_LOCATION(DebugText_PrintX_DEBUGTEXT_LOCATION_object* object, uint64_t first, uint64_t second, uint64_t third, uint64_t fourth, uint64_t source)
 {
     object->unknown028(first, second, third, fourth, &source, 0);
 }
-}   // namespace ns_DebugText_PrintX_int_DEBUGTEXT_LOCATION_DEBUGTEXT_JUSTIFY_char
+}   // namespace ns_DebugText_PrintX_DEBUGTEXT_LOCATION
 
 // @f4 0x14211ad10
 namespace ns_DebugText_VAPrintX {
@@ -342,7 +342,7 @@ uint32_t DebugText_VAPrintLine(DebugTextView* text, int corner, uint32_t color, 
 }   // namespace ns_DebugText_VAPrintLine
 
 // @f4 0x14211aea0
-namespace ns_DebugText_PrintXC_int_NiColorA_char {
+namespace ns_DebugText_PrintXC {
 class Object {
 public:
     virtual void unknown000();
@@ -353,17 +353,17 @@ public:
     virtual void unknown028(void* context, int flag, int level, const char* format, va_list args, void* source);
 };
 
-void DebugText_PrintXC_int_NiColorA_char(Object* object, void* context, void* source, const char* format, ...)
+void DebugText_PrintXC(Object* object, void* context, void* source, const char* format, ...)
 {
     va_list args;
     va_start(args, format);
     object->unknown028(context, 0, 1, format, args, source);
     va_end(args);
 }
-}   // namespace ns_DebugText_PrintXC_int_NiColorA_char
+}   // namespace ns_DebugText_PrintXC
 
 // @f4 0x14211aee0
-namespace ns_DebugText_PrintXC_int_NiColorA_DEBUGTEXT_LOCATION_DEBUGTEXT_JUSTIFY_char {
+namespace ns_DebugText_PrintXC_DEBUGTEXT_LOCATION {
 struct Callback
 {
     virtual void unknown000();
@@ -374,11 +374,11 @@ struct Callback
     virtual void unknown028(uint64_t firstValue, uint32_t thirdValue, uint32_t fourthValue, uint64_t fifthValue, uint64_t* context, uint64_t secondValue);
 };
 
-void DebugText_PrintXC_int_NiColorA_DEBUGTEXT_LOCATION_DEBUGTEXT_JUSTIFY_char(Callback* object, uint64_t firstValue, uint64_t secondValue, uint32_t thirdValue, uint32_t fourthValue, uint64_t fifthValue, uint64_t contextValue)
+void DebugText_PrintXC_DEBUGTEXT_LOCATION(Callback* object, uint64_t firstValue, uint64_t secondValue, uint32_t thirdValue, uint32_t fourthValue, uint64_t fifthValue, uint64_t contextValue)
 {
     object->unknown028(firstValue, thirdValue, fourthValue, fifthValue, &contextValue, secondValue);
 }
-}   // namespace ns_DebugText_PrintXC_int_NiColorA_DEBUGTEXT_LOCATION_DEBUGTEXT_JUSTIFY_char
+}   // namespace ns_DebugText_PrintXC_DEBUGTEXT_LOCATION
 
 // @f4 0x14211af20
 namespace ns_DebugText_PrintLineC {
@@ -561,8 +561,8 @@ void DebugText::SetColor(DebugTextData& text, const NiColorA* color)
 }   // namespace ns_DebugText_SetColor
 
 // @f4 0x14211bc20
-namespace ns_DebugText_ClearFloatingText_NiAVObject_int {
-extern "C" void DebugText_ClearFloatingText_NiNode_int(void* self, uint32_t value);
+namespace ns_DebugText_ClearFloatingText_NiAVObject {
+extern "C" void DebugText_ClearFloatingText_NiNode(void* self, uint32_t value);
 
 struct Cls {
     void** vtable;
@@ -570,7 +570,7 @@ struct Cls {
     void* ptr28;
 };
 
-extern "C" void DebugText_ClearFloatingText_NiAVObject_int(Cls* self, uint32_t value)
+extern "C" void DebugText_ClearFloatingText_NiAVObject(Cls* self, uint32_t value)
 {
     if (self == nullptr) {
         return;
@@ -582,12 +582,12 @@ extern "C" void DebugText_ClearFloatingText_NiAVObject_int(Cls* self, uint32_t v
             return;
         }
     }
-    DebugText_ClearFloatingText_NiNode_int(result, value);
+    DebugText_ClearFloatingText_NiNode(result, value);
 }
-}   // namespace ns_DebugText_ClearFloatingText_NiAVObject_int
+}   // namespace ns_DebugText_ClearFloatingText_NiAVObject
 
 // @f4 0x14211bc70
-namespace ns_DebugText_ClearFloatingText_NiNode_int {
+namespace ns_DebugText_ClearFloatingText_NiNode {
 // src: PC_PDB_2019 0x14211bc70
 
 class BSReadWriteLock {
@@ -710,7 +710,7 @@ void DebugText::ClearFloatingText(NiNode* apTarget, int aiHeight)
         return;
     }
 }
-}   // namespace ns_DebugText_ClearFloatingText_NiNode_int
+}   // namespace ns_DebugText_ClearFloatingText_NiNode
 
 // @f4 0x14211bd90
 namespace ns_DebugText_AddFloatingText {
@@ -863,11 +863,11 @@ SceneChild* DebugText_GetFloatingText(const SceneParent* parent, const void* sea
 }   // namespace ns_DebugText_GetFloatingText
 
 // @f4 0x14211c260
-namespace ns_BSTArray_ForEach_lambda_dd3fcfe4 {
+namespace ns_BSTArray_ForEach_DebugText {
 struct Item;
 struct Context;
 
-uint32_t lambda_dd3fcfe4_operator_call(Context* context, Item* item);
+uint32_t DebugText_lambda_dd3fcfe4_operator_call(Context* context, Item* item);
 
 // The engine array as the shared header lays it out: allocator (data, capacity), then the count.
 struct ItemArray {
@@ -879,20 +879,20 @@ struct ItemArray {
 };
 
 // Calls a function on each element until one returns something other than 1.
-uint32_t BSTArray_ForEach_lambda_dd3fcfe4(ItemArray* items, Context* context)
+uint32_t BSTArray_ForEach_DebugText(ItemArray* items, Context* context)
 {
     Item** it = items->begin();
     Item** end = items->end();
     uint32_t result = 1;
     while (it != end) {
-        result = lambda_dd3fcfe4_operator_call(context, *it);
+        result = DebugText_lambda_dd3fcfe4_operator_call(context, *it);
         if (result != 1)
             break;
         ++it;
     }
     return result;
 }
-}   // namespace ns_BSTArray_ForEach_lambda_dd3fcfe4
+}   // namespace ns_BSTArray_ForEach_DebugText
 
 // @f4 0x14211c2d0
 namespace ns_BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_ctor {
@@ -926,7 +926,7 @@ uint64_t Scaleform_Render_Color_ctor(uint64_t value)
 }   // namespace ns_Scaleform_Render_Color_ctor
 
 // @f4 0x14211c4a0
-namespace ns_Scaleform_GFx_DrawTextManager_TextParams_ctor_Scaleform_GFx_DrawTextManager_TextParams {
+namespace ns_Scaleform_GFx_DrawTextManager_TextParams_ctor_DebugText {
 struct PropertyRecordStorage
 {
     unsigned int identifier;
@@ -941,7 +941,7 @@ struct PropertyRecordStorage
     unsigned char active;
 };
 
-extern void Scaleform_String_ctor_Scaleform_String(unsigned __int64* destination, const unsigned __int64* source);
+extern void Scaleform_String_ctor_SF_String(unsigned __int64* destination, const unsigned __int64* source);
 
 // src: reasoned name; copies property fields, its retained reference and three byte flags.
 PropertyRecordStorage* CopyPropertyRecordStorage(
@@ -952,13 +952,13 @@ PropertyRecordStorage* CopyPropertyRecordStorage(
     destination->type = source->type;
     destination->attributes = source->attributes;
     destination->count = source->count;
-    Scaleform_String_ctor_Scaleform_String(&destination->reference, &source->reference);
+    Scaleform_String_ctor_SF_String(&destination->reference, &source->reference);
     destination->enabled = source->enabled;
     destination->visible = source->visible;
     destination->active = source->active;
     return destination;
 }
-}   // namespace ns_Scaleform_GFx_DrawTextManager_TextParams_ctor_Scaleform_GFx_DrawTextManager_TextParams
+}   // namespace ns_Scaleform_GFx_DrawTextManager_TextParams_ctor_DebugText
 
 // @f4 0x14211c500
 namespace ns_BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_dtor {
@@ -1144,7 +1144,7 @@ void DFALL_NiTListItem_DebugTextData_Deallocate(void*, void* block)
 }   // namespace ns_DFALL_NiTListItem_DebugTextData_Deallocate
 
 // @f4 0x14211c940
-namespace ns_NiTPointerListBase_DeleteItem_NiTListItem_DebugTextData {
+namespace ns_NiTPointerListBase_DeleteItem_DebugTextData {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
@@ -1157,7 +1157,7 @@ struct NiTMap_TESFile_TESWorldSpace_OFFSET_DATA_DeleteItem_Struct
     uint64_t unk10;
 };
 
-extern "C" void NiTPointerListBase_DeleteItem_NiTListItem_DebugTextData(void* self, NiTMap_TESFile_TESWorldSpace_OFFSET_DATA_DeleteItem_Struct* ptr)
+extern "C" void NiTPointerListBase_DeleteItem_DFALL(void* self, NiTMap_TESFile_TESWorldSpace_OFFSET_DATA_DeleteItem_Struct* ptr)
 {
     ptr->unk10 = 0;
     if (MemoryManager_Instance_uiinitFence != 2) {
@@ -1165,7 +1165,7 @@ extern "C" void NiTPointerListBase_DeleteItem_NiTListItem_DebugTextData(void* se
     }
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, false);
 }
-}   // namespace ns_NiTPointerListBase_DeleteItem_NiTListItem_DebugTextData
+}   // namespace ns_NiTPointerListBase_DeleteItem_DebugTextData
 
 // @f4 0x14211ca00
 namespace ns_NiTPointerListBase_DFALL_NiTListItem_DebugTextData_DebugTextData_Remove {
@@ -1226,7 +1226,7 @@ DebugTextData* DebugTextList::Remove(DebugTextData* const& element)
 }   // namespace ns_NiTPointerListBase_DFALL_NiTListItem_DebugTextData_DebugTextData_Remove
 
 // @f4 0x14211ca50
-namespace ns_NiTPointerListBase_RemoveAll_DebugText {
+namespace ns_NiTPointerListBase_RemoveAll_DebugTextData {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
@@ -1243,7 +1243,7 @@ struct List {
     uint32_t count;
 };
 
-void NiTPointerListBase_RemoveAll_DebugText(List* list)
+void NiTPointerListBase_RemoveAll_DebugTextData(List* list)
 {
     Node* next = list->head;
     while (next)
@@ -1259,10 +1259,10 @@ void NiTPointerListBase_RemoveAll_DebugText(List* list)
     list->head = 0;
     list->unk08 = 0;
 }
-}   // namespace ns_NiTPointerListBase_RemoveAll_DebugText
+}   // namespace ns_NiTPointerListBase_RemoveAll_DebugTextData
 
 // @f4 0x14211cad0
-namespace ns_NiTPointerListBase_RemoveHead_DebugText {
+namespace ns_NiTPointerListBase_RemoveHead_DFALL {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
@@ -1280,7 +1280,7 @@ struct List {
     uint32_t count;
 };
 
-extern "C" void* NiTPointerListBase_RemoveHead_DebugText(List* self)
+extern "C" void* NiTPointerListBase_RemoveHead_DFALL(List* self)
 {
     Node* node = self->head;
     Node* next = node->next;
@@ -1299,10 +1299,10 @@ extern "C" void* NiTPointerListBase_RemoveHead_DebugText(List* self)
     --self->count;
     return result;
 }
-}   // namespace ns_NiTPointerListBase_RemoveHead_DebugText
+}   // namespace ns_NiTPointerListBase_RemoveHead_DFALL
 
 // @f4 0x14211cb50
-namespace ns_NiTPointerListBase_RemovePos_DebugText {
+namespace ns_NiTPointerListBase_RemovePos_DFALL {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
@@ -1321,11 +1321,11 @@ struct List
     Node* tail;       // 0x08
     int count;                  // 0x10
 
-    void* NiTPointerListBase_RemovePos_DebugText(Node** it);
+    void* NiTPointerListBase_RemovePos_DFALL(Node** it);
 };
 
-void* NiTPointerListBase_RemoveHead_DebugText(List* list, Node** it);
-void* NiTPointerListBase_RemoveTail_DebugText(List* list, Node** it);
+void* NiTPointerListBase_RemoveHead_DFALL(List* list, Node** it);
+void* NiTPointerListBase_RemoveTail_DFALL(List* list, Node** it);
 
 static void FreeNode(void* memory)
 {
@@ -1334,18 +1334,18 @@ static void FreeNode(void* memory)
     ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(memory, false);
 }
 
-void* List::NiTPointerListBase_RemovePos_DebugText(Node** it)
+void* List::NiTPointerListBase_RemovePos_DFALL(Node** it)
 {
     Node* node = *it;
     if (node == head)
     {
         *it = node->next;
-        return NiTPointerListBase_RemoveHead_DebugText(this, it);
+        return NiTPointerListBase_RemoveHead_DFALL(this, it);
     }
     if (node == tail)
     {
         *it = 0;
-        return NiTPointerListBase_RemoveTail_DebugText(this, it);
+        return NiTPointerListBase_RemoveTail_DFALL(this, it);
     }
     Node* prev = node->prev;
     Node* next = node->next;
@@ -1360,10 +1360,10 @@ void* List::NiTPointerListBase_RemovePos_DebugText(Node** it)
     --count;
     return value;
 }
-}   // namespace ns_NiTPointerListBase_RemovePos_DebugText
+}   // namespace ns_NiTPointerListBase_RemovePos_DFALL
 
 // @f4 0x14211cc10
-namespace ns_NiTPointerListBase_RemoveTail_DebugText {
+namespace ns_NiTPointerListBase_RemoveTail_DFALL {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
@@ -1381,7 +1381,7 @@ struct List {
     uint32_t count;
 };
 
-extern "C" void* NiTPointerListBase_RemoveTail_DebugText(List* self)
+extern "C" void* NiTPointerListBase_RemoveTail_DFALL(List* self)
 {
     Node* node = self->tail;
     Node* next = node->next;
@@ -1400,7 +1400,7 @@ extern "C" void* NiTPointerListBase_RemoveTail_DebugText(List* self)
     --self->count;
     return result;
 }
-}   // namespace ns_NiTPointerListBase_RemoveTail_DebugText
+}   // namespace ns_NiTPointerListBase_RemoveTail_DFALL
 
 // @f4 0x14211ccc0
 namespace ns_DebugText_SetCurrentLine {

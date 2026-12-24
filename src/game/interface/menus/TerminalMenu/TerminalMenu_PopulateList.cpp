@@ -165,9 +165,9 @@ struct NativeLinkFunctor {
     Visitor &func;
 };
 
-extern int lambda_592d46bb_operator_call(PopulateFunc *self, const BGSTerminal::MenuItem &arItem);
+extern int TerminalMenu_lambda_592d46bb_operator_call(PopulateFunc *self, const BGSTerminal::MenuItem &arItem);
 extern int BSTArray_ForEach_lambda_9adff059(void *self, LinkedRefFunctor &arFunc);
-extern void ExtraDataList_ForEachLinkedRefChild_TESObjectREFRDef_ILinkedReferenceFunctor(ExtraDataList *self, NativeLinkFunctor &arFunc);
+extern void ExtraDataList_ForEachLinkedRefChild_TESObjectREFRDef(ExtraDataList *self, NativeLinkFunctor &arFunc);
 namespace TerminalMenuUtils {
     bool CurrentlyAtTopLevel();
 }
@@ -217,7 +217,7 @@ void TerminalMenu::PopulateList()
         BGSTerminal *psourceTerminal = TerminalMenuUtils_pTerminalObj;
         PopulateFunc populateFunc = { this, entryList, psourceTerminal };
         for (auto &item : psourceTerminal->MenuItemA) {
-            if (lambda_592d46bb_operator_call(&populateFunc, item) != 1)
+            if (TerminalMenu_lambda_592d46bb_operator_call(&populateFunc, item) != 1)
                 break;
         }
 
@@ -226,12 +226,12 @@ void TerminalMenu::PopulateList()
             Visitor visitor = { this, terminalAlreadyAddedFunc, psourceTerminal, populateFunc };
             ForEachLinkedRef(TerminalMenuUtils_spTerminalRef, visitor);
             NativeLinkFunctor nativeRefFunc = { &TESObjectREFRDef_NativeLinkFunctor_lambda_8a3e806b_vftable, visitor };
-            ExtraDataList_ForEachLinkedRefChild_TESObjectREFRDef_ILinkedReferenceFunctor(TerminalMenuUtils_spTerminalRef->spExtraList.pPtr, nativeRefFunc);
+            ExtraDataList_ForEachLinkedRefChild_TESObjectREFRDef(TerminalMenuUtils_spTerminalRef->spExtraList.pPtr, nativeRefFunc);
 
             BGSTerminal *pterminal = TerminalMenuUtils_pTerminalObj;
             if (pterminal && (TerminalMenuUtils_holotapeMenuItemHandler.cFlags & 0x20) && TerminalMenuUtils_holotapeMenuItemHandler.pUnk10) {
                 psourceTerminal = pterminal;
-                lambda_592d46bb_operator_call(&populateFunc, TerminalMenuUtils_holotapeMenuItemHandler);
+                TerminalMenu_lambda_592d46bb_operator_call(&populateFunc, TerminalMenuUtils_holotapeMenuItemHandler);
             }
         }
 

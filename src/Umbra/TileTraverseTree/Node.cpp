@@ -6,6 +6,6 @@
 
 // @f4 0x142911c90
 namespace ns_Umbra_TileTraverseTree_Node_clear {
-struct S142911c90 { unsigned short v00; };
-void Umbra_TileTraverseTree_Node_clear(S142911c90* self) { self->v00 = 0; }
+struct LocalS { unsigned short v00; };
+void Umbra_TileTraverseTree_Node_clear(LocalS* self) { self->v00 = 0; }
 }   // namespace ns_Umbra_TileTraverseTree_Node_clear

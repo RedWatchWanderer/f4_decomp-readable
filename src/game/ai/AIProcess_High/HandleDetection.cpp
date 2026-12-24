@@ -23,18 +23,18 @@ public:
   BGSPackageDataLocation();
   ~BGSPackageDataLocation();
 };
-extern const void *BGSPackageDataLocation_vftable[];
-extern const void *BGSPackageDataLocation_vftable_2[];
+extern const void *BGSPackageDataLocation_vftable_IAIWorldLocationHandle[];
+extern const void *BGSPackageDataLocation_vftable_IPackageData[];
 extern const void *BGSPackageDataPointerTemplate_vftable[];
 extern const void *BGSPackageDataPointerTemplate_vftable_2[];
-extern const void *BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable[];
-extern const void *BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable_2[];
-extern void BGSPackageDataPointerTemplate_ctor_BGSPackageData_2(BGSPackageDataLocation *);
+extern const void *BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable_IAIWorldLocationHandle[];
+extern const void *BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable_IPackageData[];
+extern void BGSPackageDataPointerTemplate_ctor_IPackageDataAIWorldLocationHandle(BGSPackageDataLocation *);
 extern void BSFixedString_dtor(BSFixedString *);
 inline BGSPackageDataLocation::BGSPackageDataLocation() {
-  BGSPackageDataPointerTemplate_ctor_BGSPackageData_2(this);
-  worldLocationMethods = BGSPackageDataLocation_vftable;
-  packageMethods = BGSPackageDataLocation_vftable_2;
+  BGSPackageDataPointerTemplate_ctor_IPackageDataAIWorldLocationHandle(this);
+  worldLocationMethods = BGSPackageDataLocation_vftable_IAIWorldLocationHandle;
+  packageMethods = BGSPackageDataLocation_vftable_IPackageData;
 }
 inline BGSPackageDataLocation::~BGSPackageDataLocation() {
   worldLocationMethods = BGSPackageDataPointerTemplate_vftable;
@@ -42,8 +42,8 @@ inline BGSPackageDataLocation::~BGSPackageDataLocation() {
   delete location;
   name.pData =
       reinterpret_cast<BSStringPool::Entry *>(size_t(name.pData) & ~size_t(3));
-  worldLocationMethods = BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable;
-  packageMethods = BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable_2;
+  worldLocationMethods = BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable_IAIWorldLocationHandle;
+  packageMethods = BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable_IPackageData;
   BSFixedString_dtor(&name);
 }
 
@@ -67,9 +67,9 @@ public:
   char processState[0x30];
   bool bRunDetection;
 };
-extern ProcessLists *BSTSingletonSDMBase_pinstanceS_15;
+extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern Actor *pPlayer_2;
-extern CombatManager *BSTSingletonSDMBase_pinstanceS_75;
+extern CombatManager *BSTSingletonSDMBase_pinstanceS_CombatManager;
 
 struct ActorMethods {
   void *beforeDead[192];
@@ -144,36 +144,36 @@ bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProc
 }
 // The process, assistance and confidence enums each return a 32-bit value.
 extern int Actor_GetProcessLevel(Actor const *self); // GetProcessLevel
-extern bool CheckShouldArrest_Actor_Actor(class Actor *apOwner,
+extern bool CheckShouldArrest_Actor(class Actor *apOwner,
                           class Actor *apTarget);        // CheckShouldArrest
 extern void AIProcess_SetEndAlarm(AIProcess *self, bool abFlag); // SetEndAlarm
 extern void Actor_InitiateAlarm(Actor *self, class Crime *apCrime,
                           int aiProcedureIndex, bool abSendAlarm,
                           class Actor *apActor); // InitiateAlarm
-extern bool CheckShouldAggro_Actor_Actor(class Actor *apOwner,
+extern bool CheckShouldAggro(class Actor *apOwner,
                           class Actor *apTarget); // CheckShouldAggro
 extern bool AIProcess_EnterCombat(AIProcess *self, class Actor *apActor,
                           class Actor *apTarget,
                           class Actor *apAlly); // EnterCombat
-extern bool CheckShouldHelp_Actor_Actor(class Actor *apOwner,
+extern bool CheckShouldHelp(class Actor *apOwner,
                           class Actor *apTarget); // CheckShouldHelp
 extern bool Actor_IsInCombatWithActor(Actor const *self,
                           class Actor *apActor); // IsInCombatWithActor
 extern void CombatGroup_NotifyMemberKilled(CombatGroup *self, class Actor *apMember,
                           class Actor *apAttacker); // NotifyMemberKilled
-extern bool CheckAggroRadius_Actor_Actor(class Actor *apOwner,
+extern bool CheckAggroRadius_Actor(class Actor *apOwner,
                           class Actor *apTarget); // CheckAggroRadius
 extern class TESPackage *AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(AIProcess *self);
 extern int Actor_GetActorAggression(Actor *self); // GetActorAssistance
 extern int Actor_GetActorConfidence(Actor *self); // GetActorConfidence
 extern bool Actor_IsTargetInAggroRadius(Actor *self, class Actor *apTarget,
                           int aeRadius); // IsTargetInAggroRadius
-extern bool CheckShouldSpectate_Actor_Actor(class Actor *apOwner,
+extern bool CheckShouldSpectate(class Actor *apOwner,
                           class Actor *apTarget); // CheckShouldSpectate
 extern void
 CombatManager_AddSpectatorForCombatGroup(CombatManager *self, class Actor *apSpectator,
               class Actor *apCombatant); // AddSpectatorForCombatGroup
-extern bool CheckShouldWarnToLeave_Actor_Actor(class Actor *apOwner,
+extern bool CheckShouldWarnToLeave(class Actor *apOwner,
                           class Actor *apTarget); // CheckShouldWarnToLeave
 extern void PackageLocation_SetLocCell(PackageLocation *self,
                           class TESForm *apObj); // SetLocObject
@@ -181,18 +181,18 @@ extern void Actor_InitiateWarnToLeavePackage(Actor *self, class Actor *apActorTo
                           class IPackageDataAIWorldLocationHandle const
                               *apWhileWithinLoc); // InitiateWarnToLeavePackage
 extern bool
-CheckShouldCallTrespassAlarm_Actor_Actor(class Actor *apOwner,
+CheckShouldCallTrespassAlarm_Actor(class Actor *apOwner,
               class Actor *apTarget); // CheckShouldCallTrespassAlarm
 extern class TrespassPackage *
 ExtraDataList_GetTrespassPackage(ExtraDataList *self); // GetTrespassPackage
 extern bool
 Actor_InitiateTresPassPackage(Actor *self,
               class TrespassPackage *apPack); // InitiateTresPassPackage
-extern bool CheckShouldAvoid_Actor_Actor(class Actor *apOwner,
+extern bool CheckShouldAvoid(class Actor *apOwner,
                           class Actor *apTarget); // CheckShouldAvoid
 extern bool Actor_IsFleeing(Actor *self);           // IsFleeing
-extern class TESPackage *AIProcess_GetPackageThatIsRunning_AIProcess_2(AIProcess *self);
-extern bool CheckShouldReactToDeadBody_Actor_Actor(class Actor *apOwner,
+extern class TESPackage *AIProcess_GetPackageThatIsRunning_2(AIProcess *self);
+extern bool CheckShouldReactToDeadBody(class Actor *apOwner,
                           class Actor *apTarget); // CheckShouldReactToDeadBody
 extern void Actor_InitiateDeadReaction(Actor *self,
                           class Actor *apTarget); // InitiateDeadReaction
@@ -212,33 +212,27 @@ extern void AIProcess_AddActorToDeadBodyArray(AIProcess *,
 
 #define GetSmartPointer BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2
 #define GetProcessLevel Actor_GetProcessLevel
-#define CheckShouldArrest CheckShouldArrest_Actor_Actor
+#define CheckShouldArrest CheckShouldArrest_Actor
 #define SetEndAlarm AIProcess_SetEndAlarm
 #define InitiateAlarm Actor_InitiateAlarm
-#define CheckShouldAggro CheckShouldAggro_Actor_Actor
 #define EnterCombat AIProcess_EnterCombat
-#define CheckShouldHelp CheckShouldHelp_Actor_Actor
 #define IsInCombatWithActor Actor_IsInCombatWithActor
 #define NotifyMemberKilled CombatGroup_NotifyMemberKilled
-#define CheckAggroRadius CheckAggroRadius_Actor_Actor
+#define CheckAggroRadius CheckAggroRadius_Actor
 #define GetActorAssistance Actor_GetActorAggression
 #define GetActorConfidence Actor_GetActorConfidence
 #define GetReferenceHandle TESObjectREFR_GetHandle
 #define AddAvoidedRef FleePackage_AddAvoidedRef
 #define IsTargetInAggroRadius Actor_IsTargetInAggroRadius
 #define InitiateAggroRadiusGuardPackage Actor_InitiateAggroRadiusGuardPackage
-#define CheckShouldSpectate CheckShouldSpectate_Actor_Actor
 #define AddSpectatorForCombatGroup CombatManager_AddSpectatorForCombatGroup
-#define CheckShouldWarnToLeave CheckShouldWarnToLeave_Actor_Actor
 #define SetLocObject PackageLocation_SetLocCell
 #define InitiateWarnToLeavePackage Actor_InitiateWarnToLeavePackage
-#define CheckShouldCallTrespassAlarm CheckShouldCallTrespassAlarm_Actor_Actor
+#define CheckShouldCallTrespassAlarm CheckShouldCallTrespassAlarm_Actor
 #define GetTrespassPackage ExtraDataList_GetTrespassPackage
 #define InitiateTresPassPackage Actor_InitiateTresPassPackage
-#define CheckShouldAvoid CheckShouldAvoid_Actor_Actor
 #define IsFleeing Actor_IsFleeing
 #define GetHandleFromReference BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_GetHandle
-#define CheckShouldReactToDeadBody CheckShouldReactToDeadBody_Actor_Actor
 #define InitiateDeadReaction Actor_InitiateDeadReaction
 #define GetActorHandle Actor_GetActorHandle
 #define AddActorToDeadBodyArray AIProcess_AddActorToDeadBodyArray
@@ -247,7 +241,7 @@ namespace {
 // src: PC_PDB_2019 0x140e61e40
 bool HandleDetection(ActorKnowledge *apKnowledge) {
   bool continueDetection = true;
-  if (BSTSingletonSDMBase_pinstanceS_15->bRunDetection) {
+  if (BSTSingletonSDMBase_pinstanceS_ProcessLists->bRunDetection) {
     ActorHandle ownerHandle = apKnowledge->hOwner;
     NiPointer<Actor> spowner;
     GetSmartPointer(ownerHandle, spowner);
@@ -307,7 +301,7 @@ bool HandleDetection(ActorKnowledge *apKnowledge) {
     }
     if (continueDetection) {
       if (CheckShouldSpectate(spowner, sptarget)) {
-        AddSpectatorForCombatGroup(BSTSingletonSDMBase_pinstanceS_75, spowner, sptarget);
+        AddSpectatorForCombatGroup(BSTSingletonSDMBase_pinstanceS_CombatManager, spowner, sptarget);
         continueDetection = false;
       } else if (CheckShouldWarnToLeave(spowner, sptarget)) {
         BGSPackageDataLocation whileWithinCell;
@@ -323,7 +317,7 @@ bool HandleDetection(ActorKnowledge *apKnowledge) {
           ActorMethods::of(spowner).InitiateFlee(spowner, sptarget, false, true,
                                                  true, 0, 0, -1.0f, -1.0f);
         FleePackage *flee =
-            static_cast<FleePackage *>(AIProcess_GetPackageThatIsRunning_AIProcess_2(spowner->pCurrentProcess));
+            static_cast<FleePackage *>(AIProcess_GetPackageThatIsRunning_2(spowner->pCurrentProcess));
         if (flee && flee->cPackType == 22) {
           RefHandle avoided;
           AddAvoidedRef(flee, *GetHandleFromReference(&avoided, sptarget));

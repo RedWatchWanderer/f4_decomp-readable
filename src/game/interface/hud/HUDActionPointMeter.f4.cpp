@@ -308,19 +308,19 @@ public:
     uint8_t eventSources[8];   // +10
 };
 // The global event singleton.  src: PC_PDB_2019 (BSTGlobalEvent* pinstanceS)
-extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_8;
+extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 
 struct MeleeAttackJustReleasedEvent;
 // The melee-release event's source, made on first use, and its storage.  src: PC_PDB_2019 (pinstanceS, cBuffer)
-extern BSTGlobalEvent::EventSource<MeleeAttackJustReleasedEvent>* BSTSingletonSDMBase_pinstanceS_128;
-extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_29[];
+extern BSTGlobalEvent::EventSource<MeleeAttackJustReleasedEvent>* BSTSingletonSDMBase_pinstanceS_MeleeAttackJustReleasedEvent;
+extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_MeleeAttackJustReleasedEvent[];
 // The melee-release event's source.  src: reasoned (made in place on first use)
 __forceinline BSTGlobalEvent::EventSource<MeleeAttackJustReleasedEvent>* GetMeleeAttackJustReleasedEventSource()
 {
-    if (!BSTSingletonSDMBase_pinstanceS_128) {
-        BSTSingletonSDMBase_pinstanceS_128 = new (BSTSingletonSDMOpStaticBuffer_cBuffer_29) BSTGlobalEvent::EventSource<MeleeAttackJustReleasedEvent>(BSTSingletonSDMBase_pinstanceS_8->eventSources);
+    if (!BSTSingletonSDMBase_pinstanceS_MeleeAttackJustReleasedEvent) {
+        BSTSingletonSDMBase_pinstanceS_MeleeAttackJustReleasedEvent = new (BSTSingletonSDMOpStaticBuffer_cBuffer_MeleeAttackJustReleasedEvent) BSTGlobalEvent::EventSource<MeleeAttackJustReleasedEvent>(BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->eventSources);
     }
-    return BSTSingletonSDMBase_pinstanceS_128;
+    return BSTSingletonSDMBase_pinstanceS_MeleeAttackJustReleasedEvent;
 }
 
 // Receives the events of one kind and keeps the latest value.  src: PC_PDB_2019 (class name)
@@ -366,7 +366,7 @@ public:
 };
 
 // The action point meter's label.  src: reasoned
-extern const char string_565[];
+extern const char str_AP[];
 
 // Builds the HUD's action point meter: the meter of the action points with their HUD modes, the segments, the
 // label, the melee-release event and the low sound.
@@ -377,7 +377,7 @@ HUDActionPointMeter::HUDActionPointMeter(const Scaleform::GFx::Value& arFlashObj
       ActionPointSegments_mc(GetMember("ActionPointSegments_mc")),
       SuppressLowAPSoundEffect(false)
 {
-    SetLabel(string_565, false);
+    SetLabel(str_AP, false);
     GetMeleeAttackJustReleasedEventSource()->source.RegisterSink(this);
     lowSoundName = "UIActionPointsLow";
     meterState = 0;
@@ -449,7 +449,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<MeleeAttackJustReleasedEvent>* BSTSingletonSDMBase_pinstanceS_128;
+extern BSTGlobalEvent::EventSource<MeleeAttackJustReleasedEvent>* BSTSingletonSDMBase_pinstanceS_MeleeAttackJustReleasedEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -491,7 +491,7 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_128 = static_cast<BSTGlobalEvent::EventSource<MeleeAttackJustReleasedEvent>*>(this);
+    BSTSingletonSDMBase_pinstanceS_MeleeAttackJustReleasedEvent = static_cast<BSTGlobalEvent::EventSource<MeleeAttackJustReleasedEvent>*>(this);
 }
 
 // src: RTTI (vtable)
@@ -501,7 +501,7 @@ BSTGlobalEvent::EventSource<MeleeAttackJustReleasedEvent>::EventSource(void* man
 }   // namespace ns_BSTGlobalEvent_EventSource_MeleeAttackJustReleasedEvent_ctor
 
 // @f4 0x140a048b0
-namespace ns_BSTGlobalEvent_EventSource_ctor_HUDActionPointMeter {
+namespace ns_BSTGlobalEvent_EventSource_ctor_ShowingWideSubtitleEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(void* manager, void* source);
@@ -526,7 +526,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingWideSubtitleEvent> >* BSTSingletonSDMBase_pinstanceS_130;
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingWideSubtitleEvent> >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingWideSubtitleEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -568,14 +568,14 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_130 = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingWideSubtitleEvent> >*>(this);
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingWideSubtitleEvent = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingWideSubtitleEvent> >*>(this);
 }
 
 // src: RTTI (vtable)
 BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingWideSubtitleEvent> >::EventSource(void* manager) {
     BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(manager, this);
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ctor_HUDActionPointMeter
+}   // namespace ns_BSTGlobalEvent_EventSource_ctor_ShowingWideSubtitleEvent
 
 // @f4 0x140a04960
 namespace ns_BSTGlobalEvent_EventSource_ShowingWideSubtitleEvent_ctor {
@@ -602,7 +602,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<ShowingWideSubtitleEvent>* BSTSingletonSDMBase_pinstanceS_129;
+extern BSTGlobalEvent::EventSource<ShowingWideSubtitleEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingWideSubtitleEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -644,7 +644,7 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_129 = static_cast<BSTGlobalEvent::EventSource<ShowingWideSubtitleEvent>*>(this);
+    BSTSingletonSDMBase_pinstanceS_EventSource_ShowingWideSubtitleEvent = static_cast<BSTGlobalEvent::EventSource<ShowingWideSubtitleEvent>*>(this);
 }
 
 // src: RTTI (vtable)

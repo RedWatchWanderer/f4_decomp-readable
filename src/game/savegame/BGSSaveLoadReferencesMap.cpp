@@ -3,18 +3,22 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include <string.h>
+#include <atomic>
+#include <windows.h>
+#include <new>
 #include <intrin.h>
 
 // @f4 0x140cfc8e0
 namespace ns_BGSCellNumericIDArrayMap_dtor {
 extern "C" {
     void BGSCellNumericIDArrayMap_Clear(void* param);
-    void BSTScatterTableBase_dtor_BGSSaveLoadReferencesMap(void* param2);
+    void BSTScatterTableBase_dtor_uint_BSTArray(void* param2);
 }
 
 void BGSCellNumericIDArrayMap_dtor(void* param) {
     BGSCellNumericIDArrayMap_Clear(param);
-    BSTScatterTableBase_dtor_BGSSaveLoadReferencesMap((uint8_t*)param + 8);
+    BSTScatterTableBase_dtor_uint_BSTArray((uint8_t*)param + 8);
 }
 }   // namespace ns_BGSCellNumericIDArrayMap_dtor
 
@@ -247,9 +251,9 @@ void BGSCellNumericIDArrayMap::RemoveReference(unsigned int aiCellID, unsigned i
 // @f4 0x140cfcc90
 namespace ns_BGSSaveLoadReferencesMap_ctor {
 // The end marks of the hash maps.  src: reasoned (.data)
-extern uint32_t BSTScatterTableKernel_deadbeef_4;
-extern uint32_t BSTScatterTableKernel_deadbeef_225;
-extern uint32_t BSTScatterTableKernel_deadbeef_226;
+extern uint32_t BSTScatterTableKernel_deadbeef;
+extern uint32_t BSTScatterTableKernel_deadbeef_uint_BSTArray;
+extern uint32_t BSTScatterTableKernel_deadbeef_BGSCellNumericIDArrayMap;
 
 // A hash map with open chains in one block. Each map type has its own end mark.  src: modding community (Buffout 4
 // PDB, name); layout src: reasoned
@@ -281,9 +285,9 @@ class BGSSaveLoadReferencesMap {
 public:
     BGSSaveLoadReferencesMap();
 
-    BSTHashMap<&BSTScatterTableKernel_deadbeef_4> references;
-    BSTHashMap<&BSTScatterTableKernel_deadbeef_225> cellReferences;
-    BSTHashMap<&BSTScatterTableKernel_deadbeef_226> worldReferences;
+    BSTHashMap<&BSTScatterTableKernel_deadbeef> references;
+    BSTHashMap<&BSTScatterTableKernel_deadbeef_uint_BSTArray> cellReferences;
+    BSTHashMap<&BSTScatterTableKernel_deadbeef_BGSCellNumericIDArrayMap> worldReferences;
     BSReadWriteLock lock;
 };
 
@@ -302,7 +306,7 @@ namespace ns_BGSSaveLoadReferencesMap_Clear {
 // NoOpFunctor
 void BSTScatterTableKernel_NoOpFunctor_BGSAnimationSubGraphDataSingleton(const uint32_t& key, const uint32_t& value);
 // scatter table destructor
-void BSTScatterTableBase_dtor_BGSSaveLoadReferencesMap(void* self);
+void BSTScatterTableBase_dtor_uint_BSTArray(void* self);
 
 struct ScatterTableBase {
     uint32_t hashState;    // 0x00
@@ -379,7 +383,7 @@ inline void operator delete(void* p) {
     MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(p, false);
 }
 
-class BGSSaveLoadReferencesMap_140cfcd50 {
+class LocalBGSSaveLoadReferencesMap {
 public:
     // Clear
     void BGSSaveLoadReferencesMap_Clear();
@@ -392,7 +396,7 @@ private:
 };
 
 // BGSSaveLoadReferencesMap::Clear
-void BGSSaveLoadReferencesMap_140cfcd50::BGSSaveLoadReferencesMap_Clear()
+void LocalBGSSaveLoadReferencesMap::BGSSaveLoadReferencesMap_Clear()
 {
     ScatterTableBase& mtable = MovedReferencesMap.table;
     if (mtable.entries) {
@@ -428,7 +432,7 @@ void BGSSaveLoadReferencesMap_140cfcd50::BGSSaveLoadReferencesMap_Clear()
                     BGSCellNumericIDArrayMap* cellMap = entry->value;
                     if (cellMap) {
                         cellMap->BGSCellNumericIDArrayMap_Clear();
-                        BSTScatterTableBase_dtor_BGSSaveLoadReferencesMap(&cellMap->table);
+                        BSTScatterTableBase_dtor_uint_BSTArray(&cellMap->table);
                         operator delete(cellMap);
                     }
                     entry->link = 0;
@@ -455,21 +459,21 @@ typedef void (*Reporter)(const char*, uint32_t);
 }
 
 extern "C" {
-extern GlobalData* pSaveLoadGame_2;
-static inline void* get_manager() { return pSaveLoadGame_2->unk350; }
+extern GlobalData* pSaveLoadGame;
+static inline void* get_manager() { return pSaveLoadGame->unk350; }
 
-extern const char string_799[];
-extern const char string_800[];
-extern const char string_801[];
+extern const char str_Ref_08X_is_in_the_references_map_but_is[];
+extern const char str_Ref_08X_is_in_the_references_map_but_the[];
+extern const char str_CELLS_Could_not_find_cell_or_worldspace[];
 bool BGSSaveLoadChangesMap_GetChanges(void* manager, uint32_t id, Query* query);
-uint32_t BGSSaveLoadInitialData_GetInitialDataType_u_int_ENUM_FORM_ID_BGSChangeFlags(uint32_t id, uint32_t mode, uint32_t detail);
+uint32_t BGSSaveLoadInitialData_GetInitialDataType_uint(uint32_t id, uint32_t mode, uint32_t detail);
 void SaveGameWarning_char(const char* message, uint32_t code, uint32_t detail);
-void BGSSaveLoadInitialData_LoadInitialDataStruct_BGSUnloadedFormBuffer_INITIAL_DATA_TYPE_void(void** handle, uint32_t kind, Result* result);
+void BGSSaveLoadInitialData_LoadInitialDataStruct_BGSUnloadedFormBuffer(void** handle, uint32_t kind, Result* result);
 void* BGSSaveLoadInitialData_CreateReference(uint32_t id, Result* result, uint32_t flags);
-void BGSSaveLoadGame_LoadForm_TESForm(GlobalData* global, void* object);
+void BGSSaveLoadGame_LoadForm(GlobalData* global, void* object);
 bool ReferenceInitialData_GetOriginalLocationCellAndWorld(Result* result, void** found, void** fallback);
-void BGSConstructFormsInAllFilesMap_AddReference_TESObjectCELL_u_int_u_int(void* target, void* found, uint32_t id, uint32_t flags);
-void BGSConstructFormsInAllFilesMap_AddReference_TESWorldSpace_int_int_u_int_u_int(void* target, void* fallback, uint32_t first, uint32_t second, uint32_t id, uint32_t flags);
+void BGSConstructFormsInAllFilesMap_AddReference_TESObjectCELL(void* target, void* found, uint32_t id, uint32_t flags);
+void BGSConstructFormsInAllFilesMap_AddReference_TESWorldSpace(void* target, void* fallback, uint32_t first, uint32_t second, uint32_t id, uint32_t flags);
 }
 
 // src: PC_PDB_2019 0x140cfd350
@@ -484,25 +488,25 @@ void BGSSaveLoadReferencesMap_LoadChangedReference(void* unused, uint32_t id, vo
     if (!BGSSaveLoadChangesMap_GetChanges(get_manager(), id, &query))
         return;
 
-    uint32_t kind = BGSSaveLoadInitialData_GetInitialDataType_u_int_ENUM_FORM_ID_BGSChangeFlags(id, (uint32_t)(zero + 0x40), query.unk00);
+    uint32_t kind = BGSSaveLoadInitialData_GetInitialDataType_uint(id, (uint32_t)(zero + 0x40), query.unk00);
 
     if ((uint32_t)(kind - 5) > 1) {
-        ((Reporter)SaveGameWarning_char)(string_799, id);
+        ((Reporter)SaveGameWarning_char)(str_Ref_08X_is_in_the_references_map_but_is, id);
         goto cleanup;
     }
 
     if (query.unk08 == (void*)zero) {
-        ((Reporter)SaveGameWarning_char)(string_800, id);
+        ((Reporter)SaveGameWarning_char)(str_Ref_08X_is_in_the_references_map_but_the, id);
         goto cleanup;
     }
 
     Result result;
-    BGSSaveLoadInitialData_LoadInitialDataStruct_BGSUnloadedFormBuffer_INITIAL_DATA_TYPE_void(&query.unk08, kind, &result);
+    BGSSaveLoadInitialData_LoadInitialDataStruct_BGSUnloadedFormBuffer(&query.unk08, kind, &result);
 
     if (kind == 5) {
         void* created = BGSSaveLoadInitialData_CreateReference(id, &result, 0);
         if (created != 0)
-            BGSSaveLoadGame_LoadForm_TESForm(pSaveLoadGame_2, created);
+            BGSSaveLoadGame_LoadForm(pSaveLoadGame, created);
         goto cleanup;
     }
 
@@ -511,12 +515,12 @@ void BGSSaveLoadReferencesMap_LoadChangedReference(void* unused, uint32_t id, vo
 
     if (ReferenceInitialData_GetOriginalLocationCellAndWorld(&result, &found, &fallback)) {
         if (found != (void*)zero) {
-            BGSConstructFormsInAllFilesMap_AddReference_TESObjectCELL_u_int_u_int(target, found, id, (uint32_t)zero);
+            BGSConstructFormsInAllFilesMap_AddReference_TESObjectCELL(target, found, id, (uint32_t)zero);
             goto cleanup;
         }
-        BGSConstructFormsInAllFilesMap_AddReference_TESWorldSpace_int_int_u_int_u_int(target, fallback, result.unk0C, result.unk10, id, (uint32_t)zero);
+        BGSConstructFormsInAllFilesMap_AddReference_TESWorldSpace(target, fallback, result.unk0C, result.unk10, id, (uint32_t)zero);
     } else {
-        SaveGameWarning_char(string_801, result.errorCode, id);
+        SaveGameWarning_char(str_CELLS_Could_not_find_cell_or_worldspace, result.errorCode, id);
     }
 
 cleanup:
@@ -525,45 +529,45 @@ cleanup:
 }   // namespace ns_BGSSaveLoadReferencesMap_LoadChangedReference
 
 // @f4 0x140cfd4d0
-namespace ns_lambda_4a6d2788_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BGSSaveLoadReferencesMap_lambda_4a6d2788_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_4a6d2788_operator_call(unsigned int* apValue, void** appObject)
+bool BGSSaveLoadReferencesMap_lambda_4a6d2788_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_4a6d2788_operator_call
+}   // namespace ns_BGSSaveLoadReferencesMap_lambda_4a6d2788_operator_call
 
 // @f4 0x140cfd5a0
-namespace ns_lambda_5a8e17f4_operator_call {
+namespace ns_BGSSaveLoadReferencesMap_lambda_5a8e17f4_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_5a8e17f4_operator_call(void*, void** handle)
+bool BGSSaveLoadReferencesMap_lambda_5a8e17f4_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_5a8e17f4_operator_call
+}   // namespace ns_BGSSaveLoadReferencesMap_lambda_5a8e17f4_operator_call
 
 // @f4 0x140cfd5c0
-namespace ns_lambda_5a8e17f4_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSSaveLoadReferencesMap_lambda_5a8e17f4_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_5a8e17f4_helper_func_cdecl(void* apArg)
+bool BGSSaveLoadReferencesMap_lambda_5a8e17f4_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_5a8e17f4_helper_func_cdecl
+}   // namespace ns_BGSSaveLoadReferencesMap_lambda_5a8e17f4_helper_func_cdecl
 
 // @f4 0x140cfd670
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSSaveLoadReferencesMap {
+namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSTArray_AlwaysMatchExtractValueFunctor {
 struct ScatterTableEntry
 {
     uint32_t key;
@@ -612,7 +616,7 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSSaveLoadReferencesMap
+}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSTArray_AlwaysMatchExtractValueFunctor
 
 // @f4 0x140cfd740
 namespace ns_BSTScatterTableKernel_GetAt_BGSSaveLoadReferencesMap {
@@ -703,7 +707,7 @@ bool BSTScatterTableKernel_GetAt_BGSSaveLoadReferencesMap_2(TableHeader* table, 
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSSaveLoadReferencesMap_2
 
 // @f4 0x140cfd820
-namespace ns_BSTScatterTableBase_KillTable_void_u_int_BSTArray_u_int_BSTArrayHeapAllocator_bool {
+namespace ns_BSTScatterTableBase_KillTable_uint_BSTArray {
 struct PoolEntry {
     char field_00[8];
     char payload[8];
@@ -727,7 +731,7 @@ extern PoolAllocator MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
 void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
-void BSTScatterTableBase_KillTable_void_u_int_BSTArray_u_int_BSTArrayHeapAllocator_bool(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
+void BSTScatterTableBase_KillTable_uint_BSTArray(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
@@ -755,10 +759,10 @@ void BSTScatterTableBase_KillTable_void_u_int_BSTArray_u_int_BSTArrayHeapAllocat
     owner->field_08 = owner->count;
     owner->field_0C = owner->count;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_void_u_int_BSTArray_u_int_BSTArrayHeapAllocator_bool
+}   // namespace ns_BSTScatterTableBase_KillTable_uint_BSTArray
 
 // @f4 0x140cfd8e0
-namespace ns_BSTScatterTableBase_KillTable_void_u_int_BGSCellNumericIDArrayMap_bool {
+namespace ns_BSTScatterTableBase_KillTable_uint_BGSCellNumericIDArrayMap {
 struct PoolEntry {
     char field_00[8];
     char payload[8];
@@ -782,7 +786,7 @@ extern PoolAllocator MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
 void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
-void BSTScatterTableBase_KillTable_void_u_int_BGSCellNumericIDArrayMap_bool(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
+void BSTScatterTableBase_KillTable_uint_BGSCellNumericIDArrayMap(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
@@ -810,10 +814,10 @@ void BSTScatterTableBase_KillTable_void_u_int_BGSCellNumericIDArrayMap_bool(Pool
     owner->field_08 = owner->count;
     owner->field_0C = owner->count;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_void_u_int_BGSCellNumericIDArrayMap_bool
+}   // namespace ns_BSTScatterTableBase_KillTable_uint_BGSCellNumericIDArrayMap
 
 // @f4 0x140cfd9a0
-namespace ns_BSTScatterTableBase_KillTable_BGSSaveLoadReferencesMap {
+namespace ns_BSTScatterTableBase_KillTable_uint_BSTArray_BSContainer_HashMapDeleter {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* heap, void* state);
@@ -843,7 +847,7 @@ struct Table {
 };
 
 // Releases the arrays owned by the table's entries and optionally the entry storage.
-void BSTScatterTableBase_KillTable_BGSSaveLoadReferencesMap(Table* table, int unused, bool freeEntries) {
+void BSTScatterTableBase_KillTable_uint_BSTArray_BSContainer_HashMapDeleter(Table* table, int unused, bool freeEntries) {
     TableEntry* entries = table->entries;
     if (entries) {
         uint32_t remaining = table->count;
@@ -883,16 +887,16 @@ void BSTScatterTableBase_KillTable_BGSSaveLoadReferencesMap(Table* table, int un
     table->field_08 = table->count;
     table->field_0c = table->count;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_BGSSaveLoadReferencesMap
+}   // namespace ns_BSTScatterTableBase_KillTable_uint_BSTArray_BSContainer_HashMapDeleter
 
 // @f4 0x140cfdac0
-namespace ns_BSTScatterTableBase_KillTable_BGSSaveLoadReferencesMap_2 {
+namespace ns_BSTScatterTableBase_KillTable_BGSCellNumericIDArrayMap_BSContainer {
 struct OwnedObject;
 struct PoolEntry;
 struct PoolEntryObject;
 
 void BGSCellNumericIDArrayMap_Clear(OwnedObject*);
-void BSTScatterTableBase_dtor_BGSSaveLoadReferencesMap(uint64_t*);
+void BSTScatterTableBase_dtor_uint_BSTArray(uint64_t*);
 void MemoryManager_Deallocate(uint64_t*, OwnedObject*, int);
 void MemoryManager_UpdateInitState(uint64_t*, int*);
 
@@ -920,7 +924,7 @@ struct PoolEntryObject {
     uint64_t unk08;
 };
 
-int BSTScatterTableBase_KillTable_BGSSaveLoadReferencesMap_2(PoolTable* self, void* unused, bool freeAll)
+int BSTScatterTableBase_KillTable_BGSCellNumericIDArrayMap_BSContainer(PoolTable* self, void* unused, bool freeAll)
 {
     PoolEntry* entry = self->entries;
     if (entry != nullptr)
@@ -934,7 +938,7 @@ int BSTScatterTableBase_KillTable_BGSSaveLoadReferencesMap_2(PoolTable* self, vo
                 if (object != nullptr)
                 {
                     BGSCellNumericIDArrayMap_Clear((OwnedObject*)object);
-                    BSTScatterTableBase_dtor_BGSSaveLoadReferencesMap(&object->unk08);
+                    BSTScatterTableBase_dtor_uint_BSTArray(&object->unk08);
                     if (MemoryManager_Instance_uiinitFence != 2)
                     {
                         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -965,10 +969,10 @@ int BSTScatterTableBase_KillTable_BGSSaveLoadReferencesMap_2(PoolTable* self, vo
     self->unk0c = self->count;
     return self->count;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_BGSSaveLoadReferencesMap_2
+}   // namespace ns_BSTScatterTableBase_KillTable_BGSCellNumericIDArrayMap_BSContainer
 
 // @f4 0x140cfdbd0
-namespace ns_BSTScatterTableKernel_SetAt_BGSSaveLoadReferencesMap {
+namespace ns_BSTScatterTableKernel_SetAt_BSTArray_NoOpPreviousValueFunctor {
 struct HashEntry
 {
     uint32_t key;
@@ -985,8 +989,8 @@ struct HashTable
     HashEntry* chainEnd;
 };
 
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSSaveLoadReferencesMap(HashTable* table, HashEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
+extern HashEntry* BSTScatterTableKernel_GetNewEntry_uint_BSTArray(HashTable* table, HashEntry* entries);
+extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 inline void Fill(HashEntry* entry, HashEntry* next, const uint32_t* key, const uintptr_t* value)
 {
@@ -1008,7 +1012,7 @@ inline HashEntry* Find(HashTable* table, HashEntry* start, const uint32_t* key)
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BGSSaveLoadReferencesMap(HashTable* table, HashEntry* entries, uint32_t hash, const uint32_t* key, const uintptr_t* value)
+bool BSTScatterTableKernel_SetAt_BSTArray_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, uint32_t hash, const uint32_t* key, const uintptr_t* value)
 {
     bool inserted = false;
     if (entries) {
@@ -1023,10 +1027,10 @@ bool BSTScatterTableKernel_SetAt_BGSSaveLoadReferencesMap(HashTable* table, Hash
                 found->value = *value;
                 inserted = true;
             } else {
-                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSSaveLoadReferencesMap(table, entries);
+                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_uint_BSTArray(table, entries);
                 if (freeEntry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_u_int_u_int_u_int(&residentHash, bucket->key, 0);
+                    BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
                     if (bucket == home) {
                         Fill(freeEntry, bucket->next, key, value);
@@ -1046,10 +1050,10 @@ bool BSTScatterTableKernel_SetAt_BGSSaveLoadReferencesMap(HashTable* table, Hash
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSSaveLoadReferencesMap
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSTArray_NoOpPreviousValueFunctor
 
 // @f4 0x140cfdd40
-namespace ns_BSTScatterTableKernel_SetAt_BGSSaveLoadReferencesMap_2 {
+namespace ns_BSTScatterTableKernel_SetAt_BGSCellNumericIDArrayMap_NoOpPreviousValueFunctor {
 struct HashEntry
 {
     uint32_t key;
@@ -1066,8 +1070,8 @@ struct HashTable
     HashEntry* chainEnd;
 };
 
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSSaveLoadReferencesMap_2(HashTable* table, HashEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
+extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSCellNumericIDArrayMap(HashTable* table, HashEntry* entries);
+extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 inline void Fill(HashEntry* entry, HashEntry* next, const uint32_t* key, const uintptr_t* value)
 {
@@ -1089,7 +1093,7 @@ inline HashEntry* Find(HashTable* table, HashEntry* start, const uint32_t* key)
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BGSSaveLoadReferencesMap_2(HashTable* table, HashEntry* entries, uint32_t hash, const uint32_t* key, const uintptr_t* value)
+bool BSTScatterTableKernel_SetAt_BGSCellNumericIDArrayMap_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, uint32_t hash, const uint32_t* key, const uintptr_t* value)
 {
     bool inserted = false;
     if (entries) {
@@ -1104,10 +1108,10 @@ bool BSTScatterTableKernel_SetAt_BGSSaveLoadReferencesMap_2(HashTable* table, Ha
                 found->value = *value;
                 inserted = true;
             } else {
-                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSSaveLoadReferencesMap_2(table, entries);
+                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSCellNumericIDArrayMap(table, entries);
                 if (freeEntry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_u_int_u_int_u_int(&residentHash, bucket->key, 0);
+                    BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
                     if (bucket == home) {
                         Fill(freeEntry, bucket->next, key, value);
@@ -1127,10 +1131,10 @@ bool BSTScatterTableKernel_SetAt_BGSSaveLoadReferencesMap_2(HashTable* table, Ha
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSSaveLoadReferencesMap_2
+}   // namespace ns_BSTScatterTableKernel_SetAt_BGSCellNumericIDArrayMap_NoOpPreviousValueFunctor
 
 // @f4 0x140cfdeb0
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSSaveLoadReferencesMap {
+namespace ns_BSTScatterTableBase_SetAtImpl_uint_BSTArray_BSTScatterTableKernel {
 struct Key {
     uint32_t value;
 };
@@ -1140,23 +1144,23 @@ struct Object {
     void* field_20;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_BGSSaveLoadReferencesMap(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
-void BSTScatterTableBase_Rehash_BGSSaveLoadReferencesMap(Object* object);
+void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
+bool BSTScatterTableKernel_SetAt_BSTArray_NoOpPreviousValueFunctor(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
+void BSTScatterTableBase_Rehash_uint_BSTArray(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_BGSSaveLoadReferencesMap(Object* object, uint32_t* id, void* arg, void* extra)
+void BSTScatterTableBase_SetAtImpl_uint_BSTArray_BSTScatterTableKernel(Object* object, uint32_t* id, void* arg, void* extra)
 {
     Key key;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&key, *id, 0);
+    BSCRC32_GenerateCRC_2(&key, *id, 0);
     uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_BGSSaveLoadReferencesMap(object, object->field_20, value, id, arg, extra))
-        BSTScatterTableBase_Rehash_BGSSaveLoadReferencesMap(object);
+    while (!BSTScatterTableKernel_SetAt_BSTArray_NoOpPreviousValueFunctor(object, object->field_20, value, id, arg, extra))
+        BSTScatterTableBase_Rehash_uint_BSTArray(object);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSSaveLoadReferencesMap
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_BSTArray_BSTScatterTableKernel
 
 // @f4 0x140cfdf40
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSSaveLoadReferencesMap_2 {
+namespace ns_BSTScatterTableBase_SetAtImpl_uint_BGSCellNumericIDArrayMap_BSTScatterTableKernel {
 struct Key {
     uint32_t value;
 };
@@ -1166,23 +1170,23 @@ struct Object {
     void* field_20;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_BGSSaveLoadReferencesMap_2(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
-void BSTScatterTableBase_Rehash_BGSSaveLoadReferencesMap_2(Object* object);
+void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
+bool BSTScatterTableKernel_SetAt_BGSCellNumericIDArrayMap_NoOpPreviousValueFunctor(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
+void BSTScatterTableBase_Rehash_BGSCellNumericIDArrayMap(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_BGSSaveLoadReferencesMap_2(Object* object, uint32_t* id, void* arg, void* extra)
+void BSTScatterTableBase_SetAtImpl_uint_BGSCellNumericIDArrayMap_BSTScatterTableKernel(Object* object, uint32_t* id, void* arg, void* extra)
 {
     Key key;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&key, *id, 0);
+    BSCRC32_GenerateCRC_2(&key, *id, 0);
     uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_BGSSaveLoadReferencesMap_2(object, object->field_20, value, id, arg, extra))
-        BSTScatterTableBase_Rehash_BGSSaveLoadReferencesMap_2(object);
+    while (!BSTScatterTableKernel_SetAt_BGSCellNumericIDArrayMap_NoOpPreviousValueFunctor(object, object->field_20, value, id, arg, extra))
+        BSTScatterTableBase_Rehash_BGSCellNumericIDArrayMap(object);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSSaveLoadReferencesMap_2
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_BGSCellNumericIDArrayMap_BSTScatterTableKernel
 
 // @f4 0x140cfe260
-namespace ns_BSTScatterTableBase_dtor_BGSSaveLoadReferencesMap {
+namespace ns_BSTScatterTableBase_dtor_uint_BSTArray {
 struct Entry {
     void* value;
     void* owner;
@@ -1199,21 +1203,21 @@ struct Collection {
     Entry* entries;
 };
 
-void BSTScatterTableKernel_NoOpFunctor_u_int_BSTArray_u_int_BSTArrayHeapAllocator(Entry* entry, void** owner);
+void BSTScatterTableKernel_NoOpFunctor_uint_BSTArray(Entry* entry, void** owner);
 extern char MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* heap, uint32_t* flags);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
 
 // Releases every entry that still holds data, frees the entry storage and resets the collection.
-void BSTScatterTableBase_dtor_BGSSaveLoadReferencesMap(Collection* object)
+void BSTScatterTableBase_dtor_uint_BSTArray(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
         uint32_t count = object->size;
         while (count-- != 0) {
             if (entry->data) {
-                BSTScatterTableKernel_NoOpFunctor_u_int_BSTArray_u_int_BSTArrayHeapAllocator(entry, &entry->owner);
+                BSTScatterTableKernel_NoOpFunctor_uint_BSTArray(entry, &entry->owner);
                 entry->data = 0;
             }
             ++entry;
@@ -1232,10 +1236,10 @@ void BSTScatterTableBase_dtor_BGSSaveLoadReferencesMap(Collection* object)
     object->capacity = 0;
     object->flags = 0;
 }
-}   // namespace ns_BSTScatterTableBase_dtor_BGSSaveLoadReferencesMap
+}   // namespace ns_BSTScatterTableBase_dtor_uint_BSTArray
 
 // @f4 0x140cfe320
-namespace ns_BSTScatterTableBase_dtor_BGSSaveLoadReferencesMap_2 {
+namespace ns_BSTScatterTableBase_dtor_BGSCellNumericIDArrayMap {
 struct Entry {
     void* value;
     void* owner;
@@ -1252,21 +1256,21 @@ struct Collection {
     Entry* entries;
 };
 
-void BSTScatterTableKernel_NoOpFunctor_u_int_BGSCellNumericIDArrayMap(Entry* entry, void** owner);
+void BSTScatterTableKernel_NoOpFunctor_BGSCellNumericIDArrayMap(Entry* entry, void** owner);
 extern char MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* heap, uint32_t* flags);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
 
 // Releases every entry that still holds data, frees the entry storage and resets the collection.
-void BSTScatterTableBase_dtor_BGSSaveLoadReferencesMap_2(Collection* object)
+void BSTScatterTableBase_dtor_BGSCellNumericIDArrayMap(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
         uint32_t count = object->size;
         while (count-- != 0) {
             if (entry->data) {
-                BSTScatterTableKernel_NoOpFunctor_u_int_BGSCellNumericIDArrayMap(entry, &entry->owner);
+                BSTScatterTableKernel_NoOpFunctor_BGSCellNumericIDArrayMap(entry, &entry->owner);
                 entry->data = 0;
             }
             ++entry;
@@ -1285,10 +1289,10 @@ void BSTScatterTableBase_dtor_BGSSaveLoadReferencesMap_2(Collection* object)
     object->capacity = 0;
     object->flags = 0;
 }
-}   // namespace ns_BSTScatterTableBase_dtor_BGSSaveLoadReferencesMap_2
+}   // namespace ns_BSTScatterTableBase_dtor_BGSCellNumericIDArrayMap
 
 // @f4 0x140cfe460
-namespace ns_BSContainer_HashMapDeleter_operator_call_u_int_BSTArray_u_int_BSTArrayHeapAllocator {
+namespace ns_BSContainer_HashMapDeleter_operator_call_uint_BSTArray {
 extern "C" void BSTArrayHeapAllocator_Deallocate(BSTArrayHeapAllocator* self);
 extern "C" void BSTArrayBase_dtor(void* self);
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);
@@ -1305,7 +1309,7 @@ struct Alloc {
     uint32_t unk14;
 };
 
-extern "C" int BSContainer_HashMapDeleter_operator_call_u_int_BSTArray_u_int_BSTArrayHeapAllocator(Alloc* self, void* unused, Alloc* obj)
+extern "C" int BSContainer_HashMapDeleter_operator_call_uint_BSTArray(Alloc* self, void* unused, Alloc* obj)
 {
     if (obj != nullptr) {
         if (obj->data != nullptr) {
@@ -1321,24 +1325,24 @@ extern "C" int BSContainer_HashMapDeleter_operator_call_u_int_BSTArray_u_int_BST
     }
     return 1;
 }
-}   // namespace ns_BSContainer_HashMapDeleter_operator_call_u_int_BSTArray_u_int_BSTArrayHeapAllocator
+}   // namespace ns_BSContainer_HashMapDeleter_operator_call_uint_BSTArray
 
 // @f4 0x140cfe4d0
-namespace ns_BSContainer_HashMapDeleter_operator_call_u_int_BGSCellNumericIDArrayMap {
+namespace ns_BSContainer_HashMapDeleter_operator_call_BGSCellNumericIDArrayMap {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 void BGSCellNumericIDArrayMap_Clear(char*);
-void BSTScatterTableBase_dtor_BGSSaveLoadReferencesMap(char*);
+void BSTScatterTableBase_dtor_uint_BSTArray(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BSContainer_HashMapDeleter_operator_call_u_int_BGSCellNumericIDArrayMap(char* arg0, char* arg1, char* arg2)
+uint32_t BSContainer_HashMapDeleter_operator_call_BGSCellNumericIDArrayMap(char* arg0, char* arg1, char* arg2)
 {
     if (arg2 != 0) {
         BGSCellNumericIDArrayMap_Clear(arg2);
-        BSTScatterTableBase_dtor_BGSSaveLoadReferencesMap((arg2 + 0x8));
+        BSTScatterTableBase_dtor_uint_BSTArray((arg2 + 0x8));
         int value3 = MemoryManager_Instance_uiinitFence;
         if (value3 != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1347,10 +1351,10 @@ uint32_t BSContainer_HashMapDeleter_operator_call_u_int_BGSCellNumericIDArrayMap
     }
     return 1;
 }
-}   // namespace ns_BSContainer_HashMapDeleter_operator_call_u_int_BGSCellNumericIDArrayMap
+}   // namespace ns_BSContainer_HashMapDeleter_operator_call_BGSCellNumericIDArrayMap
 
 // @f4 0x140cfe540
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSSaveLoadReferencesMap {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSTArray_BSTScatterTableDefaultKVStorage {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
@@ -1364,7 +1368,7 @@ struct OwnedObject
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_BGSSaveLoadReferencesMap(OwnedObject* object, uint32_t flags)
+void* BSTScatterTableEntry_scalar_deleting_dtor_BSTArray_BSTScatterTableDefaultKVStorage(OwnedObject* object, uint32_t flags)
 {
     object->payload = 0;
 
@@ -1376,10 +1380,10 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSSaveLoadReferencesMap(OwnedOb
     }
     return object;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSSaveLoadReferencesMap
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSTArray_BSTScatterTableDefaultKVStorage
 
 // @f4 0x140cfe590
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSSaveLoadReferencesMap_2 {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSCellNumericIDArrayMap {
 // The global heap and its singleton state (2 = initialised).
 extern char MemoryManager_Instance_cbuffer[];
 extern int MemoryManager_Instance_uiinitFence;
@@ -1391,11 +1395,11 @@ struct Object {
     char pad08[8];
     void* link;     // 10
 
-    Object* BSTScatterTableEntry_scalar_deleting_dtor_BGSSaveLoadReferencesMap_2(uint32_t flags);
+    Object* BSTScatterTableEntry_scalar_deleting_dtor_BGSCellNumericIDArrayMap(uint32_t flags);
 };
 
 // Scalar deleting destructor: clear the link, then free the object when asked.
-Object* Object::BSTScatterTableEntry_scalar_deleting_dtor_BGSSaveLoadReferencesMap_2(uint32_t flags)
+Object* Object::BSTScatterTableEntry_scalar_deleting_dtor_BGSCellNumericIDArrayMap(uint32_t flags)
 {
     link = NULL;
     if (flags & 1)
@@ -1408,7 +1412,7 @@ Object* Object::BSTScatterTableEntry_scalar_deleting_dtor_BGSSaveLoadReferencesM
     }
     return this;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSSaveLoadReferencesMap_2
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSCellNumericIDArrayMap
 
 // @f4 0x140cfe5e0
 namespace ns_BGSCellNumericIDArrayMap_scalar_deleting_dtor {
@@ -1427,12 +1431,12 @@ struct Object
 	Member8 k8;
 };
 void BGSCellNumericIDArrayMap_Clear(Object* apThis);
-void BSTScatterTableBase_dtor_BGSSaveLoadReferencesMap(void* apThis);
+void BSTScatterTableBase_dtor_uint_BSTArray(void* apThis);
 
 Object* BGSCellNumericIDArrayMap_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
 {
 	BGSCellNumericIDArrayMap_Clear(apThis);
-	BSTScatterTableBase_dtor_BGSSaveLoadReferencesMap(&apThis->k8);
+	BSTScatterTableBase_dtor_uint_BSTArray(&apThis->k8);
 	if (auiFlags & 1)
 	{
 		if (MemoryManager_Instance_uiinitFence != 2)
@@ -1444,7 +1448,7 @@ Object* BGSCellNumericIDArrayMap_scalar_deleting_dtor(Object* apThis, unsigned i
 }   // namespace ns_BGSCellNumericIDArrayMap_scalar_deleting_dtor
 
 // @f4 0x140cfe640
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSSaveLoadReferencesMap {
+namespace ns_BSTScatterTableHeapAllocator_Allocate_BSTArray_BSTScatterTableDefaultKVStorage {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -1454,7 +1458,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_BGSSaveLoadReferencesMap(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_BSTArray_BSTScatterTableDefaultKVStorage(ArrayAllocator*, uint32_t count)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1462,10 +1466,10 @@ void* BSTScatterTableHeapAllocator_Allocate_BGSSaveLoadReferencesMap(ArrayAlloca
     const size_t elementSize = 24;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSSaveLoadReferencesMap
+}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSTArray_BSTScatterTableDefaultKVStorage
 
 // @f4 0x140cfe690
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSSaveLoadReferencesMap_2 {
+namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSCellNumericIDArrayMap {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -1475,7 +1479,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_BGSSaveLoadReferencesMap_2(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_BGSCellNumericIDArrayMap(ArrayAllocator*, uint32_t count)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1483,10 +1487,10 @@ void* BSTScatterTableHeapAllocator_Allocate_BGSSaveLoadReferencesMap_2(ArrayAllo
     const size_t elementSize = 24;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSSaveLoadReferencesMap_2
+}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSCellNumericIDArrayMap
 
 // @f4 0x140cfe720
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSSaveLoadReferencesMap {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_uint_BSTArray {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1495,17 +1499,17 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BGSSaveLoadReferencesMap(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_uint_BSTArray(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSSaveLoadReferencesMap
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_uint_BSTArray
 
 // @f4 0x140cfe760
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSSaveLoadReferencesMap_2 {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSCellNumericIDArrayMap {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1514,14 +1518,14 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BGSSaveLoadReferencesMap_2(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_BGSCellNumericIDArrayMap(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSSaveLoadReferencesMap_2
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSCellNumericIDArrayMap
 
 // @f4 0x140cfe7e0
 namespace ns_BSTScatterTableKernel_GetAt_BGSSaveLoadReferencesMap_3 {
@@ -1598,7 +1602,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSSaveLoadReferencesMap_4(Ta
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSSaveLoadReferencesMap_4
 
 // @f4 0x140cfe8a0
-namespace ns_BSTScatterTableBase_GetAtImpl_u_int_BSTArray_u_int_BSTArrayHeapAllocator {
+namespace ns_BSTScatterTableBase_GetAtImpl_uint_BSTArray {
 // One 24-byte slot of the table's bucket array, also used as the node of a
 // collision chain.
 struct TableBucket
@@ -1620,13 +1624,13 @@ struct HashTable
 };
 
 // Hashes a key into the table's bucket index space.
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
 // Looks a key up in the hash table and reports its stored value.
-bool BSTScatterTableBase_GetAtImpl_u_int_BSTArray_u_int_BSTArrayHeapAllocator(HashTable* table, const uint32_t* key, uint64_t* out)
+bool BSTScatterTableBase_GetAtImpl_uint_BSTArray(HashTable* table, const uint32_t* key, uint64_t* out)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_2(&hash, *key, 0);
 
     TableBucket* found = nullptr;
     if (table->buckets != nullptr)
@@ -1651,11 +1655,11 @@ bool BSTScatterTableBase_GetAtImpl_u_int_BSTArray_u_int_BSTArrayHeapAllocator(Ha
         *out = found->value;
     return any;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_u_int_BSTArray_u_int_BSTArrayHeapAllocator
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_uint_BSTArray
 
 // @f4 0x140cfe930
-namespace ns_BSTScatterTableBase_GetAtImpl_u_int_BGSCellNumericIDArrayMap {
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* a_result, uint32_t a_key, uint32_t a_seed);
+namespace ns_BSTScatterTableBase_GetAtImpl_BGSCellNumericIDArrayMap {
+void BSCRC32_GenerateCRC_2(uint32_t* a_result, uint32_t a_key, uint32_t a_seed);
 
 struct HashMapEntry
 {
@@ -1676,10 +1680,10 @@ struct HashMap
     HashMapEntry* entries;
 };
 
-bool BSTScatterTableBase_GetAtImpl_u_int_BGSCellNumericIDArrayMap(const HashMap* a_map, const uint32_t& a_key, void*& a_value)
+bool BSTScatterTableBase_GetAtImpl_BGSCellNumericIDArrayMap(const HashMap* a_map, const uint32_t& a_key, void*& a_value)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, a_key, 0);
+    BSCRC32_GenerateCRC_2(&hash, a_key, 0);
 
     const HashMapEntry* found = 0;
     if (a_map->entries) {
@@ -1701,10 +1705,10 @@ bool BSTScatterTableBase_GetAtImpl_u_int_BGSCellNumericIDArrayMap(const HashMap*
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_u_int_BGSCellNumericIDArrayMap
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSCellNumericIDArrayMap
 
 // @f4 0x140cfe9d0
-namespace ns_BSTScatterTableKernel_GetNewEntry_BGSSaveLoadReferencesMap {
+namespace ns_BSTScatterTableKernel_GetNewEntry_uint_BSTArray {
 // BSTScatterTableEntry<uint, BSTArray<uint,BSTArrayHeapAllocator>*>: one slot of the hash table.
 struct UintBSTArrayUintBSTArrayHeapAllocatorEntry {
     uint32_t key;
@@ -1739,10 +1743,10 @@ UintBSTArrayUintBSTArrayHeapAllocatorEntry* UintBSTArrayUintBSTArrayHeapAllocato
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSSaveLoadReferencesMap
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_uint_BSTArray
 
 // @f4 0x140cfea30
-namespace ns_BSTScatterTableKernel_GetNewEntry_BGSSaveLoadReferencesMap_2 {
+namespace ns_BSTScatterTableKernel_GetNewEntry_BGSCellNumericIDArrayMap {
 // BSTScatterTableEntry<uint, BGSCellNumericIDArrayMap*>: one slot of the hash table.
 struct UintBGSCellNumericIDArrayMapEntry {
     uint32_t key;
@@ -1777,138 +1781,138 @@ UintBGSCellNumericIDArrayMapEntry* UintBGSCellNumericIDArrayMapEntryKernel::GetN
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSSaveLoadReferencesMap_2
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSCellNumericIDArrayMap
 
 // @f4 0x140cfeb70
-namespace ns_BSTScatterTableKernel_NoOpFunctor_u_int_BSTArray_u_int_BSTArrayHeapAllocator {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_uint_BSTArray {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_u_int_BSTArray_u_int_BSTArrayHeapAllocator()
+void BSTScatterTableKernel_NoOpFunctor_uint_BSTArray()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_u_int_BSTArray_u_int_BSTArrayHeapAllocator
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_uint_BSTArray
 
 // @f4 0x140cfeb80
-namespace ns_BSTScatterTableKernel_NoOpFunctor_u_int_BGSCellNumericIDArrayMap {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSCellNumericIDArrayMap {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_u_int_BGSCellNumericIDArrayMap()
+void BSTScatterTableKernel_NoOpFunctor_BGSCellNumericIDArrayMap()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_u_int_BGSCellNumericIDArrayMap
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSCellNumericIDArrayMap
 
 // @f4 0x140cfeb90
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_BGSSaveLoadReferencesMap {
-void* BSTScatterTableDefaultKVStorage_QKey_BGSSaveLoadReferencesMap(void* value)
+namespace ns_BSTScatterTableDefaultKVStorage_QKey_uint_BSTArray {
+void* BSTScatterTableDefaultKVStorage_QKey_uint_BSTArray(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_BGSSaveLoadReferencesMap
+}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_uint_BSTArray
 
 // @f4 0x140cfeba0
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_BGSSaveLoadReferencesMap_2 {
-void* BSTScatterTableDefaultKVStorage_QKey_BGSSaveLoadReferencesMap_2(void* value)
+namespace ns_BSTScatterTableDefaultKVStorage_QKey_BGSCellNumericIDArrayMap {
+void* BSTScatterTableDefaultKVStorage_QKey_BGSCellNumericIDArrayMap(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_BGSSaveLoadReferencesMap_2
+}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_BGSCellNumericIDArrayMap
 
 // @f4 0x140cfebb0
-namespace ns_BSTScatterTableEntry_QKey_BGSSaveLoadReferencesMap {
-void* BSTScatterTableEntry_QKey_BGSSaveLoadReferencesMap(void* value)
+namespace ns_BSTScatterTableEntry_QKey_uint_BSTArray {
+void* BSTScatterTableEntry_QKey_uint_BSTArray(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_BGSSaveLoadReferencesMap
+}   // namespace ns_BSTScatterTableEntry_QKey_uint_BSTArray
 
 // @f4 0x140cfebc0
-namespace ns_BSTScatterTableEntry_QKey_BGSSaveLoadReferencesMap_2 {
-void* BSTScatterTableEntry_QKey_BGSSaveLoadReferencesMap_2(void* value)
+namespace ns_BSTScatterTableEntry_QKey_BGSCellNumericIDArrayMap {
+void* BSTScatterTableEntry_QKey_BGSCellNumericIDArrayMap(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_BGSSaveLoadReferencesMap_2
+}   // namespace ns_BSTScatterTableEntry_QKey_BGSCellNumericIDArrayMap
 
 // @f4 0x140cfebd0
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSSaveLoadReferencesMap {
-extern char BSTScatterTableKernel_deadbeef_225;
+namespace ns_BSTScatterTableKernel_QTerminatorAddr_uint_BSTArray {
+extern char BSTScatterTableKernel_deadbeef_uint_BSTArray;
 
 class BGSProcedureRangeExecState
 {
 public:
-    const void* BSTScatterTableKernel_QTerminatorAddr_BGSSaveLoadReferencesMap() const;
+    const void* BSTScatterTableKernel_QTerminatorAddr_uint_BSTArray() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BGSSaveLoadReferencesMap() const
+const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_uint_BSTArray() const
 {
-    return &BSTScatterTableKernel_deadbeef_225;
+    return &BSTScatterTableKernel_deadbeef_uint_BSTArray;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSSaveLoadReferencesMap
+}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_uint_BSTArray
 
 // @f4 0x140cfebe0
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSSaveLoadReferencesMap_2 {
-extern char BSTScatterTableKernel_deadbeef_226;
+namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSCellNumericIDArrayMap {
+extern char BSTScatterTableKernel_deadbeef_BGSCellNumericIDArrayMap;
 
 class BGSProcedureRangeExecState
 {
 public:
-    const void* BSTScatterTableKernel_QTerminatorAddr_BGSSaveLoadReferencesMap_2() const;
+    const void* BSTScatterTableKernel_QTerminatorAddr_BGSCellNumericIDArrayMap() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BGSSaveLoadReferencesMap_2() const
+const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BGSCellNumericIDArrayMap() const
 {
-    return &BSTScatterTableKernel_deadbeef_226;
+    return &BSTScatterTableKernel_deadbeef_BGSCellNumericIDArrayMap;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSSaveLoadReferencesMap_2
+}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSCellNumericIDArrayMap
 
 // @f4 0x140cfebf0
-namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSSaveLoadReferencesMap {
+namespace ns_BSTScatterTableDefaultKVStorage_QValue_uint_BSTArray {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* BSTScatterTableDefaultKVStorage_QValue_BGSSaveLoadReferencesMap(UnkObject* self) {
+void* BSTScatterTableDefaultKVStorage_QValue_uint_BSTArray(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSSaveLoadReferencesMap
+}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_uint_BSTArray
 
 // @f4 0x140cfec00
-namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSSaveLoadReferencesMap_2 {
+namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSCellNumericIDArrayMap {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* BSTScatterTableDefaultKVStorage_QValue_BGSSaveLoadReferencesMap_2(UnkObject* self) {
+void* BSTScatterTableDefaultKVStorage_QValue_BGSCellNumericIDArrayMap(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSSaveLoadReferencesMap_2
+}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSCellNumericIDArrayMap
 
 // @f4 0x140cfec10
-namespace ns_BSTScatterTableEntry_QValue_BGSSaveLoadReferencesMap {
+namespace ns_BSTScatterTableEntry_QValue_uint_BSTArray {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* BSTScatterTableEntry_QValue_BGSSaveLoadReferencesMap(UnkObject* self) {
+void* BSTScatterTableEntry_QValue_uint_BSTArray(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_BSTScatterTableEntry_QValue_BGSSaveLoadReferencesMap
+}   // namespace ns_BSTScatterTableEntry_QValue_uint_BSTArray
 
 // @f4 0x140cfec20
-namespace ns_BSTScatterTableEntry_QValue_BGSSaveLoadReferencesMap_2 {
+namespace ns_BSTScatterTableEntry_QValue_BGSCellNumericIDArrayMap {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* BSTScatterTableEntry_QValue_BGSSaveLoadReferencesMap_2(UnkObject* self) {
+void* BSTScatterTableEntry_QValue_BGSCellNumericIDArrayMap(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_BSTScatterTableEntry_QValue_BGSSaveLoadReferencesMap_2
+}   // namespace ns_BSTScatterTableEntry_QValue_BGSCellNumericIDArrayMap
 
 // @f4 0x140cfec30
-namespace ns_BSTScatterTableBase_Rehash_BGSSaveLoadReferencesMap {
+namespace ns_BSTScatterTableBase_Rehash_uint_BSTArray {
 // src: modding community
 struct MemoryManager;
 // src: reasoned
@@ -1918,7 +1922,7 @@ extern "C" void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uin
 // src: reasoned
 extern "C" void MemoryManager_Deallocate(MemoryManager* manager, void* ptr, bool aligned);
 // src: reasoned
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* outHash, uint32_t key, uint32_t seed);
+extern "C" void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
 // src: reasoned
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
@@ -1945,7 +1949,7 @@ struct ScatterEntry {
 // src: modding community
 struct BSTScatterTable;
 // src: reasoned
-extern "C" void BSTScatterTableKernel_SetAt_BGSSaveLoadReferencesMap_3(
+extern "C" void BSTScatterTableKernel_SetAt_BSTArray_BSTScatterTableHeapAllocator(
     BSTScatterTable* table,
     ScatterEntry* entries,
     uint32_t hash,
@@ -1962,10 +1966,10 @@ struct BSTScatterTable {
     ScatterEntry* entries;
 
     // BSTScatterTable<uint32_t, uint64_t>::Grow instantiation; exact owner unverified
-    void BSTScatterTableBase_Rehash_BGSSaveLoadReferencesMap();
+    void BSTScatterTableBase_Rehash_uint_BSTArray();
 };
 
-void BSTScatterTable::BSTScatterTableBase_Rehash_BGSSaveLoadReferencesMap() {
+void BSTScatterTable::BSTScatterTableBase_Rehash_uint_BSTArray() {
     uint32_t oldCapacity = capacity;
     ScatterEntry* oldEntries = entries;
     uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
@@ -1996,18 +2000,18 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_BGSSaveLoadReferencesMap() {
             --remaining;
             if (entry->next != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, entry->key, 0);
-                BSTScatterTableKernel_SetAt_BGSSaveLoadReferencesMap_3(this, entries, hash, entry);
+                BSCRC32_GenerateCRC_2(&hash, entry->key, 0);
+                BSTScatterTableKernel_SetAt_BSTArray_BSTScatterTableHeapAllocator(this, entries, hash, entry);
             }
             ++entry;
         }
         MemoryManager_Deallocate(MemoryManager::GetSingleton(), oldEntries, false);
     }
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_BGSSaveLoadReferencesMap
+}   // namespace ns_BSTScatterTableBase_Rehash_uint_BSTArray
 
 // @f4 0x140cfed40
-namespace ns_BSTScatterTableBase_Rehash_BGSSaveLoadReferencesMap_2 {
+namespace ns_BSTScatterTableBase_Rehash_BGSCellNumericIDArrayMap {
 // src: modding community
 struct MemoryManager;
 // src: reasoned
@@ -2017,7 +2021,7 @@ extern "C" void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uin
 // src: reasoned
 extern "C" void MemoryManager_Deallocate(MemoryManager* manager, void* ptr, bool aligned);
 // src: reasoned
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* outHash, uint32_t key, uint32_t seed);
+extern "C" void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
 // src: reasoned
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
@@ -2044,7 +2048,7 @@ struct ScatterEntry {
 // src: modding community
 struct BSTScatterTable;
 // src: reasoned
-extern "C" void BSTScatterTableKernel_SetAt_BGSSaveLoadReferencesMap_4(
+extern "C" void BSTScatterTableKernel_SetAt_BGSCellNumericIDArrayMap_BSTScatterTableHeapAllocator(
     BSTScatterTable* table,
     ScatterEntry* entries,
     uint32_t hash,
@@ -2061,10 +2065,10 @@ struct BSTScatterTable {
     ScatterEntry* entries;
 
     // BSTScatterTable<uint32_t, uint64_t>::Grow instantiation; exact owner unverified
-    void BSTScatterTableBase_Rehash_BGSSaveLoadReferencesMap_2();
+    void BSTScatterTableBase_Rehash_BGSCellNumericIDArrayMap();
 };
 
-void BSTScatterTable::BSTScatterTableBase_Rehash_BGSSaveLoadReferencesMap_2() {
+void BSTScatterTable::BSTScatterTableBase_Rehash_BGSCellNumericIDArrayMap() {
     uint32_t oldCapacity = capacity;
     ScatterEntry* oldEntries = entries;
     uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
@@ -2095,22 +2099,22 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_BGSSaveLoadReferencesMap_2() {
             --remaining;
             if (entry->next != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, entry->key, 0);
-                BSTScatterTableKernel_SetAt_BGSSaveLoadReferencesMap_4(this, entries, hash, entry);
+                BSCRC32_GenerateCRC_2(&hash, entry->key, 0);
+                BSTScatterTableKernel_SetAt_BGSCellNumericIDArrayMap_BSTScatterTableHeapAllocator(this, entries, hash, entry);
             }
             ++entry;
         }
         MemoryManager_Deallocate(MemoryManager::GetSingleton(), oldEntries, false);
     }
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_BGSSaveLoadReferencesMap_2
+}   // namespace ns_BSTScatterTableBase_Rehash_BGSCellNumericIDArrayMap
 
 // @f4 0x140cfee50
-namespace ns_BSTHashMapBase_RemoveAt_u_int_BSTArray_u_int_BSTArrayHeapAllocator {
-// BSTHashMapBase_RemoveAt_u_int_BSTArray_u_int_BSTArrayHeapAllocator: hashes a 32-bit key and inserts (key, value) into the hash table at +0x08.
+namespace ns_BSTHashMapBase_RemoveAt_uint_BSTArray {
+// BSTHashMapBase_RemoveAt_uint_BSTArray: hashes a 32-bit key and inserts (key, value) into the hash table at +0x08.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* a_out, uint32_t a_data, uint32_t a_seed);
+void BSCRC32_GenerateCRC_2(uint32_t* a_out, uint32_t a_data, uint32_t a_seed);
 
 struct Table
 {
@@ -2120,7 +2124,7 @@ struct Table
 	uint64_t unk18;
 	void*    entries;  // 20
 
-	void BSTScatterTableKernel_ConditionalRemoveAt_BGSSaveLoadReferencesMap(void* a_entries, uint32_t a_hash, const uint32_t& a_key, void* const& a_value);
+	void BSTScatterTableKernel_ConditionalRemoveAt_BSTArray_AlwaysMatchExtractValueFunctor(void* a_entries, uint32_t a_hash, const uint32_t& a_key, void* const& a_value);
 };
 
 struct Owner
@@ -2128,20 +2132,20 @@ struct Owner
 	void*           vtbl;   // 00
 	Table table;  // 08
 
-	void BSTHashMapBase_RemoveAt_u_int_BSTArray_u_int_BSTArrayHeapAllocator(const uint32_t& a_key, void* a_value);
+	void BSTHashMapBase_RemoveAt_uint_BSTArray(const uint32_t& a_key, void* a_value);
 };
-void Owner::BSTHashMapBase_RemoveAt_u_int_BSTArray_u_int_BSTArrayHeapAllocator(const uint32_t& a_key, void* a_value)
+void Owner::BSTHashMapBase_RemoveAt_uint_BSTArray(const uint32_t& a_key, void* a_value)
 {
 	Table* t = &table;
 	uint32_t hash;
-	BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, a_key, 0);
+	BSCRC32_GenerateCRC_2(&hash, a_key, 0);
 	void* value = a_value;
-	t->BSTScatterTableKernel_ConditionalRemoveAt_BGSSaveLoadReferencesMap(t->entries, hash, a_key, value);
+	t->BSTScatterTableKernel_ConditionalRemoveAt_BSTArray_AlwaysMatchExtractValueFunctor(t->entries, hash, a_key, value);
 }
-}   // namespace ns_BSTHashMapBase_RemoveAt_u_int_BSTArray_u_int_BSTArrayHeapAllocator
+}   // namespace ns_BSTHashMapBase_RemoveAt_uint_BSTArray
 
 // @f4 0x140cfeeb0
-namespace ns_BSTScatterTableKernel_RemoveAt_BGSSaveLoadReferencesMap {
+namespace ns_BSTScatterTableKernel_RemoveAt_BSTArray_BSTScatterTableHeapAllocator {
 struct Arg;
 
 // An 8-byte value passed by copy.  src: reasoned name
@@ -2149,23 +2153,23 @@ struct Value {
     void* data;
 };
 
-void BSTScatterTableKernel_ConditionalRemoveAt_BGSSaveLoadReferencesMap(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
+void BSTScatterTableKernel_ConditionalRemoveAt_BSTArray_AlwaysMatchExtractValueFunctor(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_BGSSaveLoadReferencesMap(Arg* a, Arg* b, Arg* c, Arg* d, void* data)
+void BSTScatterTableKernel_RemoveAt_BSTArray_BSTScatterTableHeapAllocator(Arg* a, Arg* b, Arg* c, Arg* d, void* data)
 {
     Value value;
     value.data = data;
-    BSTScatterTableKernel_ConditionalRemoveAt_BGSSaveLoadReferencesMap(a, b, c, d, &value);
+    BSTScatterTableKernel_ConditionalRemoveAt_BSTArray_AlwaysMatchExtractValueFunctor(a, b, c, d, &value);
 }
-}   // namespace ns_BSTScatterTableKernel_RemoveAt_BGSSaveLoadReferencesMap
+}   // namespace ns_BSTScatterTableKernel_RemoveAt_BSTArray_BSTScatterTableHeapAllocator
 
 // @f4 0x140cfeee0
-namespace ns_BSTScatterTableBase_RemoveAtImpl_u_int_BSTArray_u_int_BSTArrayHeapAllocator {
-// BSTScatterTableBase_RemoveAtImpl_u_int_BSTArray_u_int_BSTArrayHeapAllocator: hashes a 32-bit key and inserts (key, value) into this hash table.
+namespace ns_BSTScatterTableBase_RemoveAtImpl_uint_BSTArray {
+// BSTScatterTableBase_RemoveAtImpl_uint_BSTArray: hashes a 32-bit key and inserts (key, value) into this hash table.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* a_out, uint32_t a_data, uint32_t a_seed);  // hashes a 32-bit key
+void BSCRC32_GenerateCRC_2(uint32_t* a_out, uint32_t a_data, uint32_t a_seed);  // hashes a 32-bit key
 
 struct Table
 {
@@ -2175,22 +2179,22 @@ struct Table
 	uint64_t unk18;
 	void*    entries;  // 20
 
-	void BSTScatterTableKernel_ConditionalRemoveAt_BGSSaveLoadReferencesMap(void* a_entries, uint32_t a_hash, const uint32_t& a_key, void* const& a_value);
-	void BSTScatterTableBase_RemoveAtImpl_u_int_BSTArray_u_int_BSTArrayHeapAllocator(const uint32_t& a_key, void* a_value);
+	void BSTScatterTableKernel_ConditionalRemoveAt_BSTArray_AlwaysMatchExtractValueFunctor(void* a_entries, uint32_t a_hash, const uint32_t& a_key, void* const& a_value);
+	void BSTScatterTableBase_RemoveAtImpl_uint_BSTArray(const uint32_t& a_key, void* a_value);
 };
 
-void Table::BSTScatterTableBase_RemoveAtImpl_u_int_BSTArray_u_int_BSTArrayHeapAllocator(const uint32_t& a_key, void* a_value)
+void Table::BSTScatterTableBase_RemoveAtImpl_uint_BSTArray(const uint32_t& a_key, void* a_value)
 {
 	Table* t = this;
 	uint32_t hash;
-	BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, a_key, 0);
+	BSCRC32_GenerateCRC_2(&hash, a_key, 0);
 	void* value = a_value;
-	t->BSTScatterTableKernel_ConditionalRemoveAt_BGSSaveLoadReferencesMap(t->entries, hash, a_key, value);
+	t->BSTScatterTableKernel_ConditionalRemoveAt_BSTArray_AlwaysMatchExtractValueFunctor(t->entries, hash, a_key, value);
 }
-}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_u_int_BSTArray_u_int_BSTArrayHeapAllocator
+}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_uint_BSTArray
 
 // @f4 0x140cfef60
-namespace ns_BSTScatterTableKernel_SetAt_BGSSaveLoadReferencesMap_3 {
+namespace ns_BSTScatterTableKernel_SetAt_BSTArray_BSTScatterTableHeapAllocator {
 struct ScatterEntry
 {
     uint32_t key;
@@ -2207,11 +2211,11 @@ struct ScatterTable
     ScatterEntry* chainEnd;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BGSSaveLoadReferencesMap(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_uint_BSTArray(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BGSSaveLoadReferencesMap_3(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_BSTArray_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
 {
     bool inserted = false;
     if (entries) {
@@ -2222,9 +2226,9 @@ bool BSTScatterTableKernel_SetAt_BGSSaveLoadReferencesMap_3(ScatterTable* table,
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSSaveLoadReferencesMap(table, entries);
+            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_uint_BSTArray(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
@@ -2244,67 +2248,192 @@ bool BSTScatterTableKernel_SetAt_BGSSaveLoadReferencesMap_3(ScatterTable* table,
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSSaveLoadReferencesMap_3
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSTArray_BSTScatterTableHeapAllocator
+
+// @f4 0x140cff0b0
+namespace ns_BSTScatterTableKernel_SetAt_BGSCellNumericIDArrayMap_BSTScatterTableHeapAllocator {
+struct ScatterEntry
+{
+    uint32_t key;
+    uint64_t value;
+    ScatterEntry* next;
+};
+
+struct ScatterTable
+{
+    uint32_t unknown;
+    uint32_t capacity;
+    uint32_t freeCount;
+    uint32_t freeCursor;
+    ScatterEntry* chainEnd;
+};
+
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BGSCellNumericIDArrayMap(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
+
+// Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
+bool BSTScatterTableKernel_SetAt_BGSCellNumericIDArrayMap_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+{
+    bool inserted = false;
+    if (entries) {
+        ScatterEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        if (!bucket->next) {
+            memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+            bucket->next = table->chainEnd;
+            --table->freeCount;
+            inserted = true;
+        } else {
+            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSCellNumericIDArrayMap(table, entries);
+            uint32_t residentHash;
+            BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
+            ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (bucket == home) {
+                memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
+                freeEntry->next = bucket->next;
+                bucket->next = freeEntry;
+            } else {
+                while (home->next != bucket) {
+                    home = home->next;
+                }
+                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
+                home->next = freeEntry;
+                memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+                bucket->next = table->chainEnd;
+            }
+            inserted = true;
+        }
+    }
+    return inserted;
+}
+}   // namespace ns_BSTScatterTableKernel_SetAt_BGSCellNumericIDArrayMap_BSTScatterTableHeapAllocator
+
+// @f4 0x140cff200
+namespace ns_BSTScatterTableBase_SetAtImpl_uint_BSTArray_BSTScatterTableHeapAllocator {
+// A hash map whose entry table sits at +0x20.
+struct HashMap
+{
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    void* entries;  // 20
+};
+
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_BSTArray_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
+void BSTScatterTableBase_Rehash_uint_BSTArray(HashMap* map);
+
+inline uint32_t CalcHash(const uint32_t& key)
+{
+    uint32_t hash;
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
+    return hash;
+}
+
+void BSTScatterTableBase_SetAtImpl_uint_BSTArray_BSTScatterTableHeapAllocator(HashMap* map, const uint32_t* key, void* value)
+{
+    uint32_t hash = CalcHash(*key);
+    bool existed;
+    while (!BSTScatterTableKernel_SetAt_BSTArray_NoOpPreviousValueFunctor(map, map->entries, hash, key, value, &existed))
+    {
+        BSTScatterTableBase_Rehash_uint_BSTArray(map);
+    }
+}
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_BSTArray_BSTScatterTableHeapAllocator
+
+// @f4 0x140cff290
+namespace ns_BSTScatterTableBase_SetAtImpl_uint_BGSCellNumericIDArrayMap_BSTScatterTableHeapAllocator {
+// A hash map whose entry table sits at +0x20.
+struct HashMap
+{
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    void* entries;  // 20
+};
+
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_BGSCellNumericIDArrayMap_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
+void BSTScatterTableBase_Rehash_BGSCellNumericIDArrayMap(HashMap* map);
+
+inline uint32_t CalcHash(const uint32_t& key)
+{
+    uint32_t hash;
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
+    return hash;
+}
+
+void BSTScatterTableBase_SetAtImpl_uint_BGSCellNumericIDArrayMap_BSTScatterTableHeapAllocator(HashMap* map, const uint32_t* key, void* value)
+{
+    uint32_t hash = CalcHash(*key);
+    bool existed;
+    while (!BSTScatterTableKernel_SetAt_BGSCellNumericIDArrayMap_NoOpPreviousValueFunctor(map, map->entries, hash, key, value, &existed))
+    {
+        BSTScatterTableBase_Rehash_BGSCellNumericIDArrayMap(map);
+    }
+}
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_BGSCellNumericIDArrayMap_BSTScatterTableHeapAllocator
 
 // @f4 0x142a9d890
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadReferencesMap {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadReferencesMap();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoadReferencesMap {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoadReferencesMap();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadReferencesMap()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoadReferencesMap()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadReferencesMap);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoadReferencesMap);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadReferencesMap
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoadReferencesMap
 
 // @f4 0x142a9d8a0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadReferencesMap_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadReferencesMap_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSSaveLoadReferencesMap {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSSaveLoadReferencesMap();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadReferencesMap_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSSaveLoadReferencesMap()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadReferencesMap_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSSaveLoadReferencesMap);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadReferencesMap_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSSaveLoadReferencesMap
 
 // @f4 0x142a9d8b0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadReferencesMap_3 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadReferencesMap_3();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSSaveLoadReferencesMap {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSSaveLoadReferencesMap();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadReferencesMap_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSSaveLoadReferencesMap()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadReferencesMap_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSSaveLoadReferencesMap);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadReferencesMap_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSSaveLoadReferencesMap
 
 // @f4 0x142bd8960
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadReferencesMap {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoadReferencesMap {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadReferencesMap()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoadReferencesMap()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadReferencesMap
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoadReferencesMap
 
 // @f4 0x142bd8970
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadReferencesMap_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSSaveLoadReferencesMap {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadReferencesMap_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSSaveLoadReferencesMap()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadReferencesMap_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSSaveLoadReferencesMap
 
 // @f4 0x142bd8980
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadReferencesMap_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSSaveLoadReferencesMap {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadReferencesMap_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSSaveLoadReferencesMap()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadReferencesMap_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSSaveLoadReferencesMap

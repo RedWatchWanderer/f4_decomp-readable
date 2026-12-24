@@ -158,9 +158,9 @@ struct InputStateHolder {
     InputStateInner* pInner;
 };
 
-extern InputStateHolder* pMoviePlayer_2;
-extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_20;
-extern void* BSTSingletonSDMBase_pinstanceS_116;
+extern InputStateHolder* pMoviePlayer;
+extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
+extern void* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
 extern bool bresetWhenAble;
 extern float fSecsBeforeIdle_uValue_str;
 
@@ -181,8 +181,8 @@ private:
 
 void BSIdleInputWatcher::PerformInputProcessing(const InputEvent* apQueueHead) {
     if (byDisableCount != 0 ||
-        (pMoviePlayer_2->pInner != 0 && pMoviePlayer_2->pInner->uiState != 0) ||
-        !BSTSingletonSDMBase_pinstanceS_20->UserEventEnabled(3)) {
+        (pMoviePlayer->pInner != 0 && pMoviePlayer->pInner->uiState != 0) ||
+        !BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->UserEventEnabled(3)) {
         if (!bresetWhenAble) {
             bresetWhenAble = true;
         }
@@ -198,7 +198,7 @@ void BSIdleInputWatcher::PerformInputProcessing(const InputEvent* apQueueHead) {
 
     for (const InputEvent* pEvent = apQueueHead; pEvent != 0; pEvent = pEvent->pNext) {
         if (pEvent->QUserEvent().QLength() != 0) {
-            if (!BSInputDeviceManager_IsGamepadConnected(BSTSingletonSDMBase_pinstanceS_116) || pEvent->eDevice > 1) {
+            if (!BSInputDeviceManager_IsGamepadConnected(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) || pEvent->eDevice > 1) {
                 uiLastInputTime = GetTickCount64();
                 if (bIsInputIdle) {
                     bIsInputIdle = false;
@@ -245,13 +245,13 @@ struct Self
 };
 
 // The global state.  src: reasoned name
-extern "C" Global* pMoviePlayer_2;
+extern "C" Global* pMoviePlayer;
 
 // The query target.  src: reasoned name
-extern "C" void* BSTSingletonSDMBase_pinstanceS_20;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
 // Runs the query.  src: reasoned name
-extern "C" bool BSInputEnableManager_UserEventEnabled_u_int(void* a1, int a2);
+extern "C" bool BSInputEnableManager_UserEventEnabled(void* a1, int a2);
 
 // Tests the state.
 // src: reasoned name
@@ -261,7 +261,7 @@ bool BSIdleInputWatcher_ShouldCheckForIdleness(Self* self)
         goto fail;
 
     {
-        Sub* p = (Sub*)pMoviePlayer_2->m_p18;
+        Sub* p = (Sub*)pMoviePlayer->m_p18;
         bool v = false;
         if (p != NULL)
             v = p->m_i30 != 0;
@@ -269,7 +269,7 @@ bool BSIdleInputWatcher_ShouldCheckForIdleness(Self* self)
             goto fail;
     }
 
-    if (!BSInputEnableManager_UserEventEnabled_u_int(BSTSingletonSDMBase_pinstanceS_20, 3))
+    if (!BSInputEnableManager_UserEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, 3))
         goto fail;
 
     return true;
@@ -279,14 +279,14 @@ fail:
 }   // namespace ns_BSIdleInputWatcher_ShouldCheckForIdleness
 
 // @f4 0x1409e62c0
-namespace ns_Find_BSIdleInputWatcher {
+namespace ns_Find_IdleInputEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item at or
 // after start equal to item, or -1.
-int32_t Find_BSIdleInputWatcher(const PointerArray* array, void* const& item, uint32_t start)
+int32_t Find_IdleInputEvent_ArrayEqualFunctor(const PointerArray* array, void* const& item, uint32_t start)
 {
     int32_t index = -1;
     for (uint32_t i = start; i < array->size && index == -1; ++i) {
@@ -296,17 +296,17 @@ int32_t Find_BSIdleInputWatcher(const PointerArray* array, void* const& item, ui
     }
     return index;
 }
-}   // namespace ns_Find_BSIdleInputWatcher
+}   // namespace ns_Find_IdleInputEvent_ArrayEqualFunctor
 
 // @f4 0x1409e6310
-namespace ns_Find_BSIdleInputWatcher_2 {
+namespace ns_Find_BSTEventSink_IdleInputEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item equal to
 // item, or -1.
-int32_t Find_BSIdleInputWatcher_2(const PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_IdleInputEvent(const PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -316,16 +316,16 @@ int32_t Find_BSIdleInputWatcher_2(const PointerArray* array, void* const& item)
     }
     return index;
 }
-}   // namespace ns_Find_BSIdleInputWatcher_2
+}   // namespace ns_Find_BSTEventSink_IdleInputEvent
 
 // @f4 0x1409e6360
-namespace ns_IsInArray_BSIdleInputWatcher {
+namespace ns_IsInArray_IdleInputEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_BSIdleInputWatcher(const PointerArray* array, void* const& item)
+bool IsInArray_IdleInputEvent_ArrayEqualFunctor(const PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -335,16 +335,16 @@ bool IsInArray_BSIdleInputWatcher(const PointerArray* array, void* const& item)
     }
     return index != -1;
 }
-}   // namespace ns_IsInArray_BSIdleInputWatcher
+}   // namespace ns_IsInArray_IdleInputEvent_ArrayEqualFunctor
 
 // @f4 0x1409e63c0
-namespace ns_IsInArray_BSIdleInputWatcher_2 {
+namespace ns_IsInArray_BSTEventSink_IdleInputEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_BSIdleInputWatcher_2(const PointerArray* array, void* const& item)
+bool IsInArray_BSTEventSink_IdleInputEvent(const PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -354,7 +354,7 @@ bool IsInArray_BSIdleInputWatcher_2(const PointerArray* array, void* const& item
     }
     return index != -1;
 }
-}   // namespace ns_IsInArray_BSIdleInputWatcher_2
+}   // namespace ns_IsInArray_BSTEventSink_IdleInputEvent
 
 // @f4 0x1409e6420
 namespace ns_BSTArray_BSTEventSink_IdleInputEvent_BSTArrayHeapAllocator_ctor {
@@ -390,9 +390,9 @@ struct EventSinkArray {
 };
 
 // BSTEventSource<Event> (0x58 bytes); one copy of the template per event type.  src: modding community (layout)
-class BSTEventSource_1409e6460 {
+class LocalBSTEventSource {
 public:
-    BSTEventSource_1409e6460();
+    LocalBSTEventSource();
     EventSourceSpinLock lock;
     EventSinkArray sinks;
     EventSinkArray pendingRegisters;
@@ -401,7 +401,7 @@ public:
 };
 
 // src: modding community (BSTEventSource<Event> default constructor; the event type is not recoverable here)
-BSTEventSource_1409e6460::BSTEventSource_1409e6460() : notifying(false)
+LocalBSTEventSource::LocalBSTEventSource() : notifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_IdleInputEvent_ctor
@@ -490,19 +490,19 @@ struct Object
 	Member20_Object k20;
 };
 
-extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_111;
-extern void* BSIdleInputWatcher_vftable[];
-extern void* BSIdleInputWatcher_vftable_2[];
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSIdleInputWatcher;
+extern void* BSIdleInputWatcher_vftable_BSInputEventReceiver[];
+extern void* BSIdleInputWatcher_vftable_BSTEventSink[];
 extern void* BSTEventSink_MenuOpenCloseEvent_vftable[];
 void BSTEventSource_IdleInputEvent_dtor(void*);
 
 void BSIdleInputWatcher_dtor(Object* apThis)
 {
-	apThis->pVtable = BSIdleInputWatcher_vftable;
-	apThis->pVtable10 = BSIdleInputWatcher_vftable_2;
+	apThis->pVtable = BSIdleInputWatcher_vftable_BSInputEventReceiver;
+	apThis->pVtable10 = BSIdleInputWatcher_vftable_BSTEventSink;
 	BSTEventSource_IdleInputEvent_dtor(&apThis->k20);
 	apThis->pVtable10 = BSTEventSink_MenuOpenCloseEvent_vftable;
-	BSTSingletonSDMBase_pinstanceS_111 = 0;
+	BSTSingletonSDMBase_pinstanceS_BSIdleInputWatcher = 0;
 }
 }   // namespace ns_BSIdleInputWatcher_dtor
 
@@ -525,20 +525,20 @@ struct BSIdleInputWatcher {
 // src: RTTI vtable ??_7?$BSTEventSink@VMenuOpenCloseEvent@@@@6B@
 extern const void* const BSTEventSink_MenuOpenCloseEvent_vftable[];
 // src: RTTI vtable ??_7BSIdleInputWatcher@@6B@
-extern const void* const BSIdleInputWatcher_vftable[];
+extern const void* const BSIdleInputWatcher_vftable_BSInputEventReceiver[];
 // src: RTTI vtable ??_7BSIdleInputWatcher@@6B?$BSTEventSink@VMenuOpenCloseEvent@@@@@
-extern const void* const BSIdleInputWatcher_vftable_2[];
-extern void* BSTSingletonSDMBase_pinstanceS_111;
+extern const void* const BSIdleInputWatcher_vftable_BSTEventSink[];
+extern void* BSTSingletonSDMBase_pinstanceS_BSIdleInputWatcher;
 void BSTEventSource_IdleInputEvent_dtor(void* object);
 
 // src: RTTI (scalar deleting destructor, slot 0 of the BSIdleInputWatcher vtable)
 BSIdleInputWatcher* BSIdleInputWatcher_ScalarDeletingDestructor(BSIdleInputWatcher* object, uint32_t flags)
 {
-    object->vtable = BSIdleInputWatcher_vftable;
-    object->vtable10 = BSIdleInputWatcher_vftable_2;
+    object->vtable = BSIdleInputWatcher_vftable_BSInputEventReceiver;
+    object->vtable10 = BSIdleInputWatcher_vftable_BSTEventSink;
     BSTEventSource_IdleInputEvent_dtor(object->member20);
     object->vtable10 = BSTEventSink_MenuOpenCloseEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_111 = 0;
+    BSTSingletonSDMBase_pinstanceS_BSIdleInputWatcher = 0;
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -572,20 +572,20 @@ uint32_t BSTArray_BSTEventSink_IdleInputEvent_BSTArrayHeapAllocator_Add(PointerA
 }   // namespace ns_BSTArray_BSTEventSink_IdleInputEvent_BSTArrayHeapAllocator_Add
 
 // @f4 0x1409e6840
-namespace ns_BSTArray_AddUninitialized_BSIdleInputWatcher {
+namespace ns_BSTArray_AddUninitialized_IdleInputEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray<T*>::AddUninitialized, one instance of the template). Makes room for one more item
 // through the heap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_BSIdleInputWatcher(PointerArray* array)
+uint32_t BSTArray_AddUninitialized_IdleInputEvent(PointerArray* array)
 {
     uint32_t capacity = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
     return array->AddUninitialized(functor, capacity, sizeof(void*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_BSIdleInputWatcher
+}   // namespace ns_BSTArray_AddUninitialized_IdleInputEvent
 
 // @f4 0x1409e6880
 namespace ns_BSTArray_BSTEventSink_IdleInputEvent_BSTArrayHeapAllocator_Clear {

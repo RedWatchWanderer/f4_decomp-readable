@@ -26,9 +26,9 @@ int BSsprintf(char* apDest, unsigned __int64 auiSize, const char* apFormat, ...)
 // src: PDB 1.10.155 (class, struct, member, method, enumeration and template argument names; layouts of the stand-in
 // types; untouched ranges are gaps named by their offset)
 
-extern const char string_3280[];
-extern const char string_3281[];
-extern const char string_3282[];
+extern const char str_Stack_is_already_waiting_on_a_latent_cal[];
+extern const char str_Stack_u_is_waiting_but_was_requested_to[];
+extern const char str_Stack_u_is_not_running_but_was_requested[];
 
 // src: PDB 1.10.155 (enumeration MEM_CONTEXT: the enumerators)
 enum MEM_CONTEXT
@@ -49,11 +49,11 @@ public:
 
     void Enter(MEM_CONTEXT memContext, bool, const char*, int)
     {
-        iOldMemContext = (MEM_CONTEXT)etMemContextS_2;
-        etMemContextS_2 = (unsigned int)memContext;
+        iOldMemContext = (MEM_CONTEXT)etMemContextS;
+        etMemContextS = (unsigned int)memContext;
     }
 
-    void Leave() { etMemContextS_2 = (unsigned int)iOldMemContext; }
+    void Leave() { etMemContextS = (unsigned int)iOldMemContext; }
 
     ~AutoMemContext() { Leave(); }
 
@@ -734,7 +734,7 @@ void BSScript::Internal::VirtualMachine::SetWaitingForLatent(unsigned int auiSta
             {
                 AutoMemContext memContext(MC_VM_SYSTEM, true, "", 0);
                 char serrorString[1024];
-                FormatError(kstack, string_3280, ErrorLogger::ERR_ERROR, serrorString, 1024);
+                FormatError(kstack, str_Stack_is_already_waiting_on_a_latent_cal, ErrorLogger::ERR_ERROR, serrorString, 1024);
                 rkErrorLogger.PostError<char*>(serrorString, ErrorLogger::ERR_ERROR);
             }
             else
@@ -750,7 +750,7 @@ void BSScript::Internal::VirtualMachine::SetWaitingForLatent(unsigned int auiSta
         {
             AutoMemContext memContext(MC_VM_SYSTEM, true, "", 0);
             char stext[1024];
-            BSsprintf(stext, 1024, string_3281, auiStackID);
+            BSsprintf(stext, 1024, str_Stack_u_is_waiting_but_was_requested_to, auiStackID);
             char serrorText[1024];
             FormatError(kstack, stext, ErrorLogger::ERR_ERROR, serrorText, 1024);
             rkErrorLogger.PostError<char*>(serrorText, ErrorLogger::ERR_ERROR);
@@ -760,7 +760,7 @@ void BSScript::Internal::VirtualMachine::SetWaitingForLatent(unsigned int auiSta
     {
         AutoMemContext memContext(MC_VM_SYSTEM, true, "", 0);
         char stext[1024];
-        BSsprintf(stext, 1024, string_3282, auiStackID);
+        BSsprintf(stext, 1024, str_Stack_u_is_not_running_but_was_requested, auiStackID);
         char serrorText[1024];
         FormatError(0, stext, ErrorLogger::ERR_ERROR, serrorText, 1024);
         rkErrorLogger.PostError<char*>(serrorText, ErrorLogger::ERR_ERROR);

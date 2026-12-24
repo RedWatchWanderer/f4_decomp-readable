@@ -8,7 +8,7 @@ inline void operator delete(void* memory)
     MemoryManager::Instance().Deallocate(memory, false);
 }
 
-void fr2Assert_char_int(const char* file, int line);
+void fr2Assert(const char* file, int line);
 
 // FaceGen row-major matrix (layout from PC_PDB_2019).
 template <class T>
@@ -48,7 +48,7 @@ FR2MatrixVTC<T> concatCols(const FR2MatrixVTC<T>& matU, const FR2MatrixVTC<T>& m
     if (emptyL)
         return matU;
     if (matU.numCols() != matL.numCols())
-        fr2Assert_char_int("g:\\_f4\\code\\gamesln\\facegen\\matrixVT.hpp", 1284);
+        fr2Assert("g:\\_f4\\code\\gamesln\\facegen\\matrixVT.hpp", 1284);
 
     FR2MatrixVTC<T> retval(matU.numRows() + matL.numRows(), matU.numCols());
     const size_t upperBytes = matU.numElems() * sizeof(T);

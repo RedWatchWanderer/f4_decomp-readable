@@ -9,7 +9,7 @@ namespace ns_hkVertexFormat_Element_getText {
 uint64_t hkStringBuf_printf(uint64_t, uint64_t, uint64_t, uint32_t, uint64_t, uint32_t);
 
 extern unsigned char lambda_1472f570_operator_call_helper[];
-extern unsigned char string_1896[];
+extern unsigned char str_s_i_s_i[];
 
 void hkVertexFormat_Element_getText(uint64_t arg1, uint64_t arg2)
 {
@@ -19,35 +19,35 @@ void hkVertexFormat_Element_getText(uint64_t arg1, uint64_t arg2)
     const uint8_t value4 = *reinterpret_cast<const uint8_t*>(arg1 + 0x3);
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uintptr_t>(lambda_1472f570_operator_call_helper) + (static_cast<uint64_t>(static_cast<uint32_t>(value3)) * 8) + 0x2e08f60);
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uintptr_t>(lambda_1472f570_operator_call_helper) + (static_cast<uint64_t>(static_cast<uint32_t>(value2)) * 8) + 0x2e08f00);
-    hkStringBuf_printf(arg2, reinterpret_cast<uintptr_t>(string_1896), value5, static_cast<uint32_t>(value4), value6, static_cast<uint32_t>(value1));
+    hkStringBuf_printf(arg2, reinterpret_cast<uintptr_t>(str_s_i_s_i), value5, static_cast<uint32_t>(value4), value6, static_cast<uint32_t>(value1));
 }
 }   // namespace ns_hkVertexFormat_Element_getText
 
 // @f4 0x141ac79f0
-namespace ns_hkVertexFormat_ctor_void {
+namespace ns_hkVertexFormat_ctor_hkMeshVertexBuffer {
 struct Object {
     char unk000[0x100];
     unsigned int count;  // 100
 };
 
 // src: reasoned; clears the +0x100 counter and returns the object. Name unknown.
-Object* hkVertexFormat_ctor_void(Object* object)
+Object* hkVertexFormat_ctor_hkMeshVertexBuffer(Object* object)
 {
     object->count = 0;
     return object;
 }
-}   // namespace ns_hkVertexFormat_ctor_void
+}   // namespace ns_hkVertexFormat_ctor_hkMeshVertexBuffer
 
 // @f4 0x141ac7a10
-namespace ns_hkVertexFormat_ctor_hkVertexFormat {
+namespace ns_hkVertexFormat_ctor_hkMeshVertexBuffer_2 {
 void hkVertexFormat_set(void* apThis);
 
-void* hkVertexFormat_ctor_hkVertexFormat(void* apThis)
+void* hkVertexFormat_ctor_hkMeshVertexBuffer_2(void* apThis)
 {
 	hkVertexFormat_set(apThis);
 	return apThis;
 }
-}   // namespace ns_hkVertexFormat_ctor_hkVertexFormat
+}   // namespace ns_hkVertexFormat_ctor_hkMeshVertexBuffer_2
 
 // @f4 0x141ac7a30
 namespace ns_hkVertexFormat_operator_eq {
@@ -149,7 +149,7 @@ void hkVertexFormat_operator_assign(void)
 namespace ns_hkVertexFormat_makeCanonicalOrder {
 extern "C" bool hkVertexFormat_isCanonicalOrder(void* self);
 extern "C" void hkVertexFormat_orderComponents(void);
-extern "C" void hkAlgorithm_quickSortRecursive_hkMeshVertexBuffer(void* self, int index, int count, void* fn);
+extern "C" void hkAlgorithm_quickSortRecursive_hkVertexFormat(void* self, int index, int count, void* fn);
 
 struct Obj {
     uint8_t unk00[0x100];
@@ -165,7 +165,7 @@ extern "C" void hkVertexFormat_makeCanonicalOrder(Obj* self)
     if (n <= 1) {
         return;
     }
-    hkAlgorithm_quickSortRecursive_hkMeshVertexBuffer(self, 0, n - 1, reinterpret_cast<void*>(&hkVertexFormat_orderComponents));
+    hkAlgorithm_quickSortRecursive_hkVertexFormat(self, 0, n - 1, reinterpret_cast<void*>(&hkVertexFormat_orderComponents));
 }
 }   // namespace ns_hkVertexFormat_makeCanonicalOrder
 
@@ -279,7 +279,7 @@ int hkVertexFormat_findNextSubUsage(Table* self, int key)
 }   // namespace ns_hkVertexFormat_findNextSubUsage
 
 // @f4 0x141ac7c20
-namespace ns_hkVertexFormat_addElement_hkMeshVertexBuffer {
+namespace ns_hkVertexFormat_addElement_ComponentUsage {
 // src: PC_PDB_2019 0x141ac7c20
 class hkVertexFormat {
 public:
@@ -308,10 +308,10 @@ void hkVertexFormat::addElement(ComponentUsage usage, ComponentType type, int nu
     element.m_usage = static_cast<unsigned char>(usage);
     element.m_flags = static_cast<unsigned char>(flags);
 }
-}   // namespace ns_hkVertexFormat_addElement_hkMeshVertexBuffer
+}   // namespace ns_hkVertexFormat_addElement_ComponentUsage
 
 // @f4 0x141ac7ca0
-namespace ns_hkVertexFormat_addElement_hkVertexFormat_Element {
+namespace ns_hkVertexFormat_addElement_Element {
 extern "C" int hkVertexFormat_findElementIndex(void* self, uint32_t a, uint32_t b);
 
 struct Cls {
@@ -332,7 +332,7 @@ extern "C" void hkVertexFormat_addElement(Cls* self, uint8_t* data)
         }
     }
 }
-}   // namespace ns_hkVertexFormat_addElement_hkVertexFormat_Element
+}   // namespace ns_hkVertexFormat_addElement_Element
 
 // @f4 0x141ac7cf0
 namespace ns_hkVertexFormat_calculateSharingType {
@@ -403,18 +403,18 @@ bool hkVertexFormat_orderComponents(const Key* a, const Key* b)
 }   // namespace ns_hkVertexFormat_orderComponents
 
 // @f4 0x141ac7d90
-namespace ns_hkAlgorithm_quickSort_hkMeshVertexBuffer {
+namespace ns_hkAlgorithm_quickSort_hkVertexFormat {
 typedef bool (*Comparator)(const void*, const void*);
-void hkAlgorithm_quickSortRecursive_hkMeshVertexBuffer(const void**, int, int, Comparator);
-void hkAlgorithm_quickSort_hkMeshVertexBuffer(const void** values, int count, Comparator compare)
+void hkAlgorithm_quickSortRecursive_hkVertexFormat(const void**, int, int, Comparator);
+void hkAlgorithm_quickSort_hkVertexFormat(const void** values, int count, Comparator compare)
 {
     if (count > 1)
-        hkAlgorithm_quickSortRecursive_hkMeshVertexBuffer(values, 0, count - 1, compare);
+        hkAlgorithm_quickSortRecursive_hkVertexFormat(values, 0, count - 1, compare);
 }
-}   // namespace ns_hkAlgorithm_quickSort_hkMeshVertexBuffer
+}   // namespace ns_hkAlgorithm_quickSort_hkVertexFormat
 
 // @f4 0x141ac7db0
-namespace ns_hkAlgorithm_quickSortRecursive_hkMeshVertexBuffer {
+namespace ns_hkAlgorithm_quickSortRecursive_hkVertexFormat {
 // src: PDB 1.10.155
 
 struct Elem { uint64_t raw; };
@@ -456,4 +456,4 @@ begin:
         goto begin;
     }
 }
-}   // namespace ns_hkAlgorithm_quickSortRecursive_hkMeshVertexBuffer
+}   // namespace ns_hkAlgorithm_quickSortRecursive_hkVertexFormat

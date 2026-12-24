@@ -329,7 +329,7 @@ void hkcdConvexCellsTree3D::markBoundaryCells(
 }   // namespace ns_hkcdConvexCellsTree3D_markBoundaryCells
 
 // @f4 0x141fdb350
-namespace ns_hkcdConvexCellsTree_ctor_hkcdConvexCellsTree3D {
+namespace ns_hkcdConvexCellsTree_ctor_hkcdConvexCellsCollection_Cell_CellIdDiscriminant_hkcdConvexCellsTree3D {
 class hkcdPlanarEntityDebugger;
 
 class hkcdPlanarEntity : public hkReferencedObject {
@@ -397,4 +397,4 @@ hkcdConvexCellsTree<hkcdConvexCellsCollection::Cell, hkcdConvexCellsCollection::
     m_cells.setAndDontIncrementRefCount(new hkcdConvexCellsCollection);
     m_cells->copy(*other.m_cells);
 }
-}   // namespace ns_hkcdConvexCellsTree_ctor_hkcdConvexCellsTree3D
+}   // namespace ns_hkcdConvexCellsTree_ctor_hkcdConvexCellsCollection_Cell_CellIdDiscriminant_hkcdConvexCellsTree3D

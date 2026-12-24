@@ -18,8 +18,8 @@ public:
     T* pPtr;
 };
 
-BSPathingLocation* BSPathingLocation_ctor_void(BSPathingLocation*);
-BSPathingLocation* BSPathingLocation_ctor_BSPathingLocation(BSPathingLocation*, const BSPathingLocation&);
+BSPathingLocation* BSPathingLocation_ctor(BSPathingLocation*);
+BSPathingLocation* BSPathingLocation_ctor_2(BSPathingLocation*, const BSPathingLocation&);
 void BSPathingLocation_dtor(BSPathingLocation*);
 
 // src: reasoned name for the two locations on opposite sides of a portal.
@@ -29,7 +29,7 @@ struct PortalLocations
     {
         BSPathingLocation* location = Locations;
         for (int remaining = 1; remaining >= 0; --remaining, ++location)
-            BSPathingLocation_ctor_void(location);
+            BSPathingLocation_ctor(location);
     }
 
     void Destroy()
@@ -122,7 +122,7 @@ class BSTSmallArray<BSVirtualPathingNode, 2> : public BSTArray<BSVirtualPathingN
 {
 };
 
-unsigned int BSTArray_Add_QuestPathingRequest(BSTArray<BSVirtualPathingNode, VirtualNodeAllocator>*, BSPathingLocation*);
+unsigned int BSTArray_Add_BSVirtualPathingNode_112_BSPathingLocation(BSTArray<BSVirtualPathingNode, VirtualNodeAllocator>*, BSPathingLocation*);
 
 class BSPathingSolution : public BSIntrusiveRefCounted
 {
@@ -194,6 +194,6 @@ bool CombatPathBuilder::ConstructVirtualPath(const BSScrapNavmeshInfoPath& arInf
 
     BSPathingSolution* pSolution = spSolution.pPtr;  // Q14: Load the solution before copying the goal.
     BSPathingLocation goalLocation;
-    BSTArray_Add_QuestPathingRequest(&pSolution->VirtualPathingNodes, BSPathingLocation_ctor_BSPathingLocation(&goalLocation, arGoalLocation));
+    BSTArray_Add_BSVirtualPathingNode_112_BSPathingLocation(&pSolution->VirtualPathingNodes, BSPathingLocation_ctor_2(&goalLocation, arGoalLocation));
     return true;
 }

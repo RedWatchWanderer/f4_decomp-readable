@@ -7,7 +7,7 @@
 #include <float.h>
 
 // @f4 0x140793ca0
-namespace ns_PathingRequestFlyHover_ctor_void {
+namespace ns_PathingRequestFlyHover_ctor {
 class NiPoint3 {
 public:
     float x,y,z;
@@ -80,7 +80,7 @@ public:
     bool bUseHeightOffset;
     PathingRequestFly();
 };
-extern NiPoint3 NiPoint3_ZERO_2;
+extern NiPoint3 NiPoint3_ZERO;
 class PathingRequestFlyHover : public PathingRequestFly {
 public:
     NiPoint3 HoverLocation;
@@ -90,8 +90,8 @@ public:
 };
 static_assert(sizeof(PathingRequestFly) == 352, "PathingRequestFly layout");
 // src: PC_PDB_2019 0x140793ca0
-PathingRequestFlyHover::PathingRequestFlyHover() : HoverLocation(NiPoint3_ZERO_2) {}
-}   // namespace ns_PathingRequestFlyHover_ctor_void
+PathingRequestFlyHover::PathingRequestFlyHover() : HoverLocation(NiPoint3_ZERO) {}
+}   // namespace ns_PathingRequestFlyHover_ctor
 
 // @f4 0x140794940
 namespace ns_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_Add {
@@ -172,10 +172,10 @@ struct NiPoint3 {
     NiPoint3() {}
     NiPoint3(const NiPoint3& rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
 };
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 
 class BSPathingLocation;
-extern void BSPathingLocation_ctor_void(BSPathingLocation*);
+extern void BSPathingLocation_ctor(BSPathingLocation*);
 class BSPathingLocation {
     NiPoint3 Location;
     const void* pNavMesh;
@@ -192,8 +192,8 @@ class BSPathingGoal {
     BSPathingLocation Location;
     float fZDelta, fGoalRadius, fNormalizedSpeedAtGoal;
 public:
-    BSPathingGoal() : TargetPoint(NiPoint3_ZERO_2), fTargetAngleTolerance(FLT_MAX) {
-        BSPathingLocation_ctor_void(&Location);
+    BSPathingGoal() : TargetPoint(NiPoint3_ZERO), fTargetAngleTolerance(FLT_MAX) {
+        BSPathingLocation_ctor(&Location);
         fZDelta = FLT_MAX;
         fGoalRadius = FLT_MAX;
         fNormalizedSpeedAtGoal = 0.0f;

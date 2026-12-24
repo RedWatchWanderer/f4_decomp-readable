@@ -8,45 +8,45 @@
 
 // @f4 0x141447f70
 namespace ns_BSScript_Internal_CreateVarFromValue_TESQuest_BGSTESPackageBindings {
-struct _141447f70_TypeInfo {
+struct TypeInfo {
     virtual void DeleteThis(uint32_t flags);
     long refCount;
 };
 
-struct _141447f70_TypePtr {
-    _141447f70_TypeInfo* ptr;
-    _141447f70_TypePtr() : ptr(0) {}
-    ~_141447f70_TypePtr() {
-        _141447f70_TypeInfo* p = ptr;
+struct TypePtr {
+    TypeInfo* ptr;
+    TypePtr() : ptr(0) {}
+    ~TypePtr() {
+        TypeInfo* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             p->DeleteThis(1);
         }
     }
 };
 
-struct _141447f70_VarType {
+struct VarType {
     union {
         uint64_t raw64;
         uint32_t raw;
     };
 };
 
-struct _141447f70_Variable {
-    _141447f70_VarType type;
+struct Variable {
+    VarType type;
     uint64_t value;
 };
 
-struct _141447f70_Policy {
+struct Policy {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6();
     virtual void* GetHandle(uint32_t kind, void* obj);
 };
 
-struct _141447f70_VM {
+struct LocalVM {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8();
-    virtual bool ResolveType(uint32_t kind, _141447f70_TypeInfo** out);
+    virtual bool ResolveType(uint32_t kind, TypeInfo** out);
     virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
     virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
     virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21();
@@ -60,19 +60,19 @@ struct _141447f70_VM {
     virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
     virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
     virtual void v48(); virtual void v49(); virtual void v50();
-    virtual _141447f70_Policy* GetPolicy();
+    virtual Policy* GetPolicy();
 };
 
 extern "C" {
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-_141447f70_VarType* BSScript_TypeInfo_ctor_BSScriptTypeInfo(_141447f70_VarType* out, _141447f70_TypePtr* ptr, bool arr);
-uint8_t* BSScript_TypeInfo_GetObjectTypeInfo(_141447f70_VarType* vt);
+VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, TypePtr* ptr, bool arr);
+uint8_t* BSScript_TypeInfo_GetObjectTypeInfo(VarType* vt);
 const char* BSFixedString_QString(void* p);
-void BSScript_Internal_BindCObject_TESQuest_BGSTESPackageBindings(void** objPtr, void* obj, _141447f70_Policy* pol, _141447f70_VM* vm);
-_141447f70_VarType* BSScript_TypeInfo_ctor_BSScript_ObjectTypeInfo_bool(_141447f70_VarType* out, uint8_t* info, bool arr);
-void BSScript_Variable_Cleanup(_141447f70_Variable* v);
-void BSScript_Variable_FromObject_BSScriptVariable(_141447f70_Variable* dst, void** objPtr);
+void BSScript_Internal_BindCObject_TESQuest_BGSTESPackageBindings(void** objPtr, void* obj, Policy* pol, LocalVM* vm);
+VarType* BSScript_TypeInfo_ctor_ObjectTypeInfo(VarType* out, uint8_t* info, bool arr);
+void BSScript_Variable_Cleanup(Variable* v);
+void BSScript_Variable_FromObject_BSScriptVariable(Variable* dst, void** objPtr);
 int BSScript_Object_DecRef(void* p);
 void BSScript_Object_dtor(void* p);
 void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
@@ -86,10 +86,10 @@ static inline void* GetMemMgr() {
     return &MemoryManager_Instance_cbuffer;
 }
 
-struct _141447f70_ObjPtr {
+struct ObjPtr {
     void* ptr;
-    _141447f70_ObjPtr() : ptr(0) {}
-    ~_141447f70_ObjPtr() {
+    ObjPtr() : ptr(0) {}
+    ~ObjPtr() {
         void* p = ptr;
         if (p && BSScript_Object_DecRef(p) == 0) {
             BSScript_Object_dtor(p);
@@ -98,13 +98,13 @@ struct _141447f70_ObjPtr {
     }
 };
 
-static inline void InitType(_141447f70_VarType* t) {
+static inline void InitType(VarType* t) {
     t->raw64 = 0;
     t->raw = 0;
 }
 
-static inline void ResetVar(_141447f70_Variable* v, const _141447f70_VarType& t) {
-    _141447f70_Variable old;
+static inline void ResetVar(Variable* v, const VarType& t) {
+    Variable old;
     old.type = v->type;
     v->type = t;
     old.value = v->value;
@@ -114,18 +114,18 @@ static inline void ResetVar(_141447f70_Variable* v, const _141447f70_VarType& t)
 
 // Binds a script object of VM type 0x50 and stores it in the output variable.
 // src: reasoned name
-_141447f70_Variable* BindScriptObject(_141447f70_Variable* out, void* obj, _141447f70_VM* vm) {
+Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
     InitType(&out->type);
     out->value = 0;
     if (obj) {
-        _141447f70_VarType vt;
+        VarType vt;
         {
-            _141447f70_TypePtr tp;
-            _141447f70_VarType tmp;
-            _141447f70_VarType def;
-            _141447f70_VarType* p;
+            TypePtr tp;
+            VarType tmp;
+            VarType def;
+            VarType* p;
             if (vm->ResolveType(0x50, &tp.ptr)) {
-                p = BSScript_TypeInfo_ctor_BSScriptTypeInfo(&tmp, &tp, false);
+                p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
             } else {
                 def.raw64 = 0;
                 def.raw = 1;
@@ -134,7 +134,7 @@ _141447f70_Variable* BindScriptObject(_141447f70_Variable* out, void* obj, _1414
             vt = *p;
         }
         uint8_t* info = BSScript_TypeInfo_GetObjectTypeInfo(&vt);
-        _141447f70_ObjPtr objPtr;
+        ObjPtr objPtr;
         void* handle = vm->GetPolicy()->GetHandle(0x50, obj);
         const char* clsName = BSFixedString_QString(info + 0x10);
         if (!vm->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
@@ -143,8 +143,8 @@ _141447f70_Variable* BindScriptObject(_141447f70_Variable* out, void* obj, _1414
             }
         }
         if (objPtr.ptr) {
-            _141447f70_VarType tmp2;
-            ResetVar(out, *BSScript_TypeInfo_ctor_BSScript_ObjectTypeInfo_bool(&tmp2, info, false));
+            VarType tmp2;
+            ResetVar(out, *BSScript_TypeInfo_ctor_ObjectTypeInfo(&tmp2, info, false));
             BSScript_Variable_FromObject_BSScriptVariable(out, &objPtr.ptr);
         }
     }
@@ -154,45 +154,45 @@ _141447f70_Variable* BindScriptObject(_141447f70_Variable* out, void* obj, _1414
 
 // @f4 0x1414481a0
 namespace ns_BSScript_Internal_CreateVarFromValue_TESPackage_BGSTESPackageBindings {
-struct _1414481a0_TypeInfo {
+struct TypeInfo {
     virtual void DeleteThis(uint32_t flags);
     long refCount;
 };
 
-struct _1414481a0_TypePtr {
-    _1414481a0_TypeInfo* ptr;
-    _1414481a0_TypePtr() : ptr(0) {}
-    ~_1414481a0_TypePtr() {
-        _1414481a0_TypeInfo* p = ptr;
+struct TypePtr {
+    TypeInfo* ptr;
+    TypePtr() : ptr(0) {}
+    ~TypePtr() {
+        TypeInfo* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             p->DeleteThis(1);
         }
     }
 };
 
-struct _1414481a0_VarType {
+struct VarType {
     union {
         uint64_t raw64;
         uint32_t raw;
     };
 };
 
-struct _1414481a0_Variable {
-    _1414481a0_VarType type;
+struct Variable {
+    VarType type;
     uint64_t value;
 };
 
-struct _1414481a0_Policy {
+struct Policy {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6();
     virtual void* GetHandle(uint32_t kind, void* obj);
 };
 
-struct _1414481a0_VM {
+struct LocalVM {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8();
-    virtual bool ResolveType(uint32_t kind, _1414481a0_TypeInfo** out);
+    virtual bool ResolveType(uint32_t kind, TypeInfo** out);
     virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
     virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
     virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21();
@@ -206,19 +206,19 @@ struct _1414481a0_VM {
     virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
     virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
     virtual void v48(); virtual void v49(); virtual void v50();
-    virtual _1414481a0_Policy* GetPolicy();
+    virtual Policy* GetPolicy();
 };
 
 extern "C" {
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-_1414481a0_VarType* BSScript_TypeInfo_ctor_BSScriptTypeInfo(_1414481a0_VarType* out, _1414481a0_TypePtr* ptr, bool arr);
-uint8_t* BSScript_TypeInfo_GetObjectTypeInfo(_1414481a0_VarType* vt);
+VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, TypePtr* ptr, bool arr);
+uint8_t* BSScript_TypeInfo_GetObjectTypeInfo(VarType* vt);
 const char* BSFixedString_QString(void* p);
-void BSScript_Internal_BindCObject_TESPackage_BGSTESPackageBindings(void** objPtr, void* obj, _1414481a0_Policy* pol, _1414481a0_VM* vm);
-_1414481a0_VarType* BSScript_TypeInfo_ctor_BSScript_ObjectTypeInfo_bool(_1414481a0_VarType* out, uint8_t* info, bool arr);
-void BSScript_Variable_Cleanup(_1414481a0_Variable* v);
-void BSScript_Variable_FromObject_BSScriptVariable(_1414481a0_Variable* dst, void** objPtr);
+void BSScript_Internal_BindCObject_TESPackage_BGSTESPackageBindings(void** objPtr, void* obj, Policy* pol, LocalVM* vm);
+VarType* BSScript_TypeInfo_ctor_ObjectTypeInfo(VarType* out, uint8_t* info, bool arr);
+void BSScript_Variable_Cleanup(Variable* v);
+void BSScript_Variable_FromObject_BSScriptVariable(Variable* dst, void** objPtr);
 int BSScript_Object_DecRef(void* p);
 void BSScript_Object_dtor(void* p);
 void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
@@ -232,10 +232,10 @@ static inline void* GetMemMgr() {
     return &MemoryManager_Instance_cbuffer;
 }
 
-struct _1414481a0_ObjPtr {
+struct ObjPtr {
     void* ptr;
-    _1414481a0_ObjPtr() : ptr(0) {}
-    ~_1414481a0_ObjPtr() {
+    ObjPtr() : ptr(0) {}
+    ~ObjPtr() {
         void* p = ptr;
         if (p && BSScript_Object_DecRef(p) == 0) {
             BSScript_Object_dtor(p);
@@ -244,13 +244,13 @@ struct _1414481a0_ObjPtr {
     }
 };
 
-static inline void InitType(_1414481a0_VarType* t) {
+static inline void InitType(VarType* t) {
     t->raw64 = 0;
     t->raw = 0;
 }
 
-static inline void ResetVar(_1414481a0_Variable* v, const _1414481a0_VarType& t) {
-    _1414481a0_Variable old;
+static inline void ResetVar(Variable* v, const VarType& t) {
+    Variable old;
     old.type = v->type;
     v->type = t;
     old.value = v->value;
@@ -260,18 +260,18 @@ static inline void ResetVar(_1414481a0_Variable* v, const _1414481a0_VarType& t)
 
 // Binds a script object of VM type 0x52 and stores it in the output variable.
 // src: reasoned name
-_1414481a0_Variable* BindScriptObject(_1414481a0_Variable* out, void* obj, _1414481a0_VM* vm) {
+Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
     InitType(&out->type);
     out->value = 0;
     if (obj) {
-        _1414481a0_VarType vt;
+        VarType vt;
         {
-            _1414481a0_TypePtr tp;
-            _1414481a0_VarType tmp;
-            _1414481a0_VarType def;
-            _1414481a0_VarType* p;
+            TypePtr tp;
+            VarType tmp;
+            VarType def;
+            VarType* p;
             if (vm->ResolveType(0x52, &tp.ptr)) {
-                p = BSScript_TypeInfo_ctor_BSScriptTypeInfo(&tmp, &tp, false);
+                p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
             } else {
                 def.raw64 = 0;
                 def.raw = 1;
@@ -280,7 +280,7 @@ _1414481a0_Variable* BindScriptObject(_1414481a0_Variable* out, void* obj, _1414
             vt = *p;
         }
         uint8_t* info = BSScript_TypeInfo_GetObjectTypeInfo(&vt);
-        _1414481a0_ObjPtr objPtr;
+        ObjPtr objPtr;
         void* handle = vm->GetPolicy()->GetHandle(0x52, obj);
         const char* clsName = BSFixedString_QString(info + 0x10);
         if (!vm->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
@@ -289,8 +289,8 @@ _1414481a0_Variable* BindScriptObject(_1414481a0_Variable* out, void* obj, _1414
             }
         }
         if (objPtr.ptr) {
-            _1414481a0_VarType tmp2;
-            ResetVar(out, *BSScript_TypeInfo_ctor_BSScript_ObjectTypeInfo_bool(&tmp2, info, false));
+            VarType tmp2;
+            ResetVar(out, *BSScript_TypeInfo_ctor_ObjectTypeInfo(&tmp2, info, false));
             BSScript_Variable_FromObject_BSScriptVariable(out, &objPtr.ptr);
         }
     }
@@ -444,7 +444,7 @@ void BSScript_Internal_BindCObject_TESQuest_BGSTESPackageBindings(const BSTSmart
 }   // namespace ns_BSScript_Internal_BindCObject_TESQuest_BGSTESPackageBindings
 
 // @f4 0x1414488e0
-namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSTESPackageBindings {
+namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESPackage_TESQuest {
 // The object the native function is bound to.
 struct Self;
 // The object the native function returns.
@@ -466,12 +466,12 @@ struct TypeInfo
 };
 
 // A script variable: a type word and a value word. Releases its contents when it goes out of scope.
-struct Variable_1414488e0
+struct LocalVariable
 {
-	~Variable_1414488e0() { BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(this)); }
+	~LocalVariable() { BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(this)); }
 
 	// Takes over the other variable's contents by exchanging them with its own.
-	Variable_1414488e0& operator=(Variable_1414488e0&& arOther)
+	LocalVariable& operator=(LocalVariable&& arOther)
 	{
 		std::swap(arOther.kType, kType);
 		std::swap(arOther.uiValue, uiValue);
@@ -490,24 +490,24 @@ void* BSScript_Internal_CreateVarFromValue_TESQuest_BGSTESPackageBindings(void* 
 
 // Resolves the bound object, calls the native stub on it and stores the result in arRetValue.
 // Returns false when the object cannot be resolved.
-bool BSScript_NativeFunction0_StubHandler_CallStub_BGSTESPackageBindings(Variable_1414488e0& arSelf,
+bool BSScript_NativeFunction0_StubHandler_CallStub_TESPackage_TESQuest(LocalVariable& arSelf,
 	Return* (*apStub)(IVirtualMachine*, unsigned int, Self*), VirtualMachine* apVM,
-	unsigned int auiStackID, Variable_1414488e0& arRetValue)
+	unsigned int auiStackID, LocalVariable& arRetValue)
 {
 	Self* pSelf = static_cast<Self*>(BSScript_TypeTraits_TESPackage_ExtractFromVariable(&arSelf, apVM));
 	bool bSuccess = false;
 	if (pSelf) {
 		bSuccess = true;
-		Variable_1414488e0 kResult;
+		LocalVariable kResult;
 		BSScript_Internal_CreateVarFromValue_TESQuest_BGSTESPackageBindings(&kResult, apStub(reinterpret_cast<IVirtualMachine*>(apVM), auiStackID, pSelf), apVM);
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;
 }
-}   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSTESPackageBindings
+}   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESPackage_TESQuest
 
 // @f4 0x141448980
-namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSTESPackageBindings_2 {
+namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESPackage_0 {
 // The object the native function is bound to.
 struct Self;
 // The object the native function returns.
@@ -529,12 +529,12 @@ struct TypeInfo
 };
 
 // A script variable: a type word and a value word. Releases its contents when it goes out of scope.
-struct Variable_141448980
+struct LocalVariable
 {
-	~Variable_141448980() { BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(this)); }
+	~LocalVariable() { BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(this)); }
 
 	// Takes over the other variable's contents by exchanging them with its own.
-	Variable_141448980& operator=(Variable_141448980&& arOther)
+	LocalVariable& operator=(LocalVariable&& arOther)
 	{
 		std::swap(arOther.kType, kType);
 		std::swap(arOther.uiValue, uiValue);
@@ -553,18 +553,18 @@ void* BSScript_Internal_CreateVarFromValue_TESPackage_BGSTESPackageBindings(void
 
 // Resolves the bound object, calls the native stub on it and stores the result in arRetValue.
 // Returns false when the object cannot be resolved.
-bool BSScript_NativeFunction0_StubHandler_CallStub_BGSTESPackageBindings_2(Variable_141448980& arSelf,
+bool BSScript_NativeFunction0_StubHandler_CallStub_TESPackage_0(LocalVariable& arSelf,
 	Return* (*apStub)(IVirtualMachine*, unsigned int, Self*), VirtualMachine* apVM,
-	unsigned int auiStackID, Variable_141448980& arRetValue)
+	unsigned int auiStackID, LocalVariable& arRetValue)
 {
 	Self* pSelf = reinterpret_cast<Self*>(BSScript_TypeTraits_TESPackage_ExtractFromVariable(reinterpret_cast<const void*>(&arSelf), reinterpret_cast<void*>(apVM)));
 	bool bSuccess = false;
 	if (pSelf) {
 		bSuccess = true;
-		Variable_141448980 kResult;
+		LocalVariable kResult;
 		BSScript_Internal_CreateVarFromValue_TESPackage_BGSTESPackageBindings(&kResult, apStub(reinterpret_cast<IVirtualMachine*>(apVM), auiStackID, pSelf), apVM);
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;
 }
-}   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSTESPackageBindings_2
+}   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESPackage_0

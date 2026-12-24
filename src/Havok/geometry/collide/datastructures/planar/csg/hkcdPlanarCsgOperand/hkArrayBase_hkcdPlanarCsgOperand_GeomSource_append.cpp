@@ -1,6 +1,5 @@
 extern "C" unsigned char hkContainerHeapAllocator_s_alloc[];
 #define s_alloc hkContainerHeapAllocator_s_alloc
-#define _append _append
 #include "hkPlanarPrelude.h"
 
 struct PlaneGeom : hkReferencedObject

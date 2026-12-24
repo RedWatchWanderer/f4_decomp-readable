@@ -4,6 +4,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include <cstdint>
+#include <stdint.h>
 
 // @f4 0x141de43c0
 namespace ns_finishLoadedObjecthkbGetWorldFromModelModifier {
@@ -61,3 +62,44 @@ void* getVtablehkbGetWorldFromModelModifier()
     return u.vfptr;
 }
 }   // namespace ns_getVtablehkbGetWorldFromModelModifier
+
+// @f4 0x142afcc70
+namespace ns_init_hkbGetWorldFromModelModifierClass {
+extern unsigned char hkbGetWorldFromModelModifierClass_Members[];
+extern unsigned char hkbGetWorldFromModelModifier_Default[];
+extern unsigned char hkbModifierClass[];
+extern unsigned char hkbGetWorldFromModelModifierClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, void*, int64_t, int, int);
+
+void init_hkbGetWorldFromModelModifierClass()
+{
+    hkClass_ctor(hkbGetWorldFromModelModifierClass, "hkbGetWorldFromModelModifier", hkbModifierClass, 128, 0, 0, 0, 0, hkbGetWorldFromModelModifierClass_Members, 2, hkbGetWorldFromModelModifier_Default, 0, 0, 0);
+}
+}   // namespace ns_init_hkbGetWorldFromModelModifierClass
+
+// @f4 0x142afcce0
+namespace ns_init_hkbGetWorldFromModelModifierTypeInfo {
+extern const void* hkbGetWorldFromModelModifierTypeInfo;
+extern const void* hkbGetWorldFromModelModifierTypeInfo_m_scopedName;
+extern void (*hkbGetWorldFromModelModifierTypeInfo_m_finishLoadedObjectFunction)();
+extern void (*hkbGetWorldFromModelModifierTypeInfo_m_cleanupLoadedObjectFunction)();
+extern void* hkbGetWorldFromModelModifierTypeInfo_m_vtable;
+extern unsigned __int64 hkbGetWorldFromModelModifierTypeInfo_m_size;
+extern char str_hkbGetWorldFromModelModifier[];
+extern char str_hkbGetWorldFromModelModifier_2[];
+void* getVtablehkbGetWorldFromModelModifier();
+void finishLoadedObjecthkbGetWorldFromModelModifier();
+void cleanupLoadedObjecthkbGetWorldFromModelModifier();
+
+void init_hkbGetWorldFromModelModifierTypeInfo()
+{
+	void* pResult = getVtablehkbGetWorldFromModelModifier();
+	hkbGetWorldFromModelModifierTypeInfo = str_hkbGetWorldFromModelModifier;
+	hkbGetWorldFromModelModifierTypeInfo_m_scopedName = str_hkbGetWorldFromModelModifier_2;
+	hkbGetWorldFromModelModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbGetWorldFromModelModifier;
+	hkbGetWorldFromModelModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbGetWorldFromModelModifier;
+	hkbGetWorldFromModelModifierTypeInfo_m_vtable = pResult;
+	hkbGetWorldFromModelModifierTypeInfo_m_size = 0x80;
+}
+}   // namespace ns_init_hkbGetWorldFromModelModifierTypeInfo

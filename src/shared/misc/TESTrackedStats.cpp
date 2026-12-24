@@ -7,7 +7,7 @@
 #include "MemoryManager.h"
 
 // @f4 0x1401e70e0
-namespace ns_lambda_b4f61d57_operator_call_TESTrackedStats {
+namespace ns_TESTrackedStats_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -20,7 +20,7 @@ struct FlagHolder14b5 {
     MaskResponder14b5* consulted;    // 0x08
 };
 
-int lambda_b4f61d57_operator_call_TESTrackedStats(FlagHolder14b5* self, void* unused, void* arg)
+int TESTrackedStats_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
@@ -31,11 +31,11 @@ int lambda_b4f61d57_operator_call_TESTrackedStats(FlagHolder14b5* self, void* un
     }
     return true;
 }
-}   // namespace ns_lambda_b4f61d57_operator_call_TESTrackedStats
+}   // namespace ns_TESTrackedStats_lambda_b4f61d57_operator_call
 
 // @f4 0x1401e7140
-namespace ns_lambda_8070c6ed_operator_call_TESTrackedStats {
-// lambda_8070c6ed_operator_call_TESTrackedStats: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
+namespace ns_TESTrackedStats_lambda_8070c6ed_operator_call {
+// TESTrackedStats_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
 
@@ -54,17 +54,17 @@ struct Callback {
     bool*              result;   // 00
     Checker* checker;  // 08
 
-    uint32_t lambda_8070c6ed_operator_call_TESTrackedStats(void* a_key, Item* a_item);
+    uint32_t TESTrackedStats_lambda_8070c6ed_operator_call(void* a_key, Item* a_item);
 };
 
-uint32_t Callback::lambda_8070c6ed_operator_call_TESTrackedStats(void* a_key, Item* a_item)
+uint32_t Callback::TESTrackedStats_lambda_8070c6ed_operator_call(void* a_key, Item* a_item)
 {
     if (a_item) {
         *result &= checker->Unk04(a_item);
     }
     return 1;
 }
-}   // namespace ns_lambda_8070c6ed_operator_call_TESTrackedStats
+}   // namespace ns_TESTrackedStats_lambda_8070c6ed_operator_call
 
 // @f4 0x1401e7180
 namespace ns_TESTrackedEvents_InstallStats {
@@ -374,7 +374,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatAnimalsFriended[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -383,11 +383,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatAnimalsFriended; registers the game setting and its exit handler.
 int RegisterSMiscStatAnimalsFriended() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatAnimalsFriended);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatAnimalsFriended);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatAnimalsFriended
@@ -400,7 +400,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatAnimalsKilled[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -409,11 +409,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatAnimalsKilled; registers the game setting and its exit handler.
 int RegisterSMiscStatAnimalsKilled() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatAnimalsKilled);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatAnimalsKilled);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatAnimalsKilled
@@ -426,7 +426,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatArmorImproved[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -435,11 +435,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatArmorImproved; registers the game setting and its exit handler.
 int RegisterSMiscStatArmorImproved() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatArmorImproved);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatArmorImproved);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatArmorImproved
@@ -454,7 +454,7 @@ struct GameSettings
     virtual void Add(GameSetting* setting);
 };
 
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 extern GameSettings* SettingT_GameSettingCollection_pCollection;
 extern GameSetting TESTrackedEvents_sMiscStatAssaults;
 
@@ -464,9 +464,9 @@ int atexit_atonexit(void (*cleanup)());
 
 int init_TESTrackedEvents_sMiscStatAssaults()
 {
-    int32_t* context = &etMemContextS_2;
-    int32_t previous = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    int32_t* context = &etMemContextS;
+    int32_t previous = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(&TESTrackedEvents_sMiscStatAssaults);
     *context = previous;
@@ -483,7 +483,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatBackstabs[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -492,11 +492,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatBackstabs; registers the game setting and its exit handler.
 int RegisterSMiscStatBackstabs() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatBackstabs);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatBackstabs);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatBackstabs
@@ -509,7 +509,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatBoSQuestsCompleted[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -518,11 +518,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatBoSQuestsCompleted; registers the game setting and its exit handler.
 int RegisterSMiscStatBoSQuestsCompleted() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatBoSQuestsCompleted);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatBoSQuestsCompleted);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatBoSQuestsCompleted
@@ -535,7 +535,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatBobbleheadsCollected[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -544,11 +544,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatBobbleheadsCollected; registers the game setting and its exit handler.
 int RegisterSMiscStatBobbleheadsCollected() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatBobbleheadsCollected);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatBobbleheadsCollected);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatBobbleheadsCollected
@@ -561,7 +561,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatBrightIdeas[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -570,11 +570,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatBrightIdeas; registers the game setting and its exit handler.
 int RegisterSMiscStatBrightIdeas() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatBrightIdeas);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatBrightIdeas);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatBrightIdeas
@@ -587,7 +587,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatBuildings[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -596,11 +596,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatBuildings; registers the game setting and its exit handler.
 int RegisterSMiscStatBuildings() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatBuildings);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatBuildings);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatBuildings
@@ -613,7 +613,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatCapsFound[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -622,11 +622,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatCapsFound; registers the game setting and its exit handler.
 int RegisterSMiscStatCapsFound() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatCapsFound);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatCapsFound);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatCapsFound
@@ -639,7 +639,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatChemsCrafted[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -648,11 +648,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatChemsCrafted; registers the game setting and its exit handler.
 int RegisterSMiscStatChemsCrafted() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatChemsCrafted);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatChemsCrafted);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatChemsCrafted
@@ -665,7 +665,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatChemsTaken[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -674,11 +674,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatChemsTaken; registers the game setting and its exit handler.
 int RegisterSMiscStatChemsTaken() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatChemsTaken);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatChemsTaken);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatChemsTaken
@@ -691,7 +691,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatChestsLooted[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -700,11 +700,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatChestsLooted; registers the game setting and its exit handler.
 int RegisterSMiscStatChestsLooted() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatChestsLooted);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatChestsLooted);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatChestsLooted
@@ -717,7 +717,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatComputersHacked[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -726,11 +726,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatComputersHacked; registers the game setting and its exit handler.
 int RegisterSMiscStatComputersHacked() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatComputersHacked);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatComputersHacked);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatComputersHacked
@@ -743,7 +743,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatCoresEjected[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -752,11 +752,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatCoresEjected; registers the game setting and its exit handler.
 int RegisterSMiscStatCoresEjected() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatCoresEjected);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatCoresEjected);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatCoresEjected
@@ -769,7 +769,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatCorpsesEaten[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -778,11 +778,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatCorpsesEaten; registers the game setting and its exit handler.
 int RegisterSMiscStatCorpsesEaten() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatCorpsesEaten);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatCorpsesEaten);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatCorpsesEaten
@@ -795,7 +795,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatCreaturesKilled[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -804,11 +804,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatCreaturesKilled; registers the game setting and its exit handler.
 int RegisterSMiscStatCreaturesKilled() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatCreaturesKilled);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatCreaturesKilled);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatCreaturesKilled
@@ -822,7 +822,7 @@ struct GameSettings {
     virtual void Add(GameSetting* setting);
 };
 
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 extern GameSettings* SettingT_GameSettingCollection_pCollection;
 extern GameSetting TESTrackedEvents_sMiscStatCriticalStrikes;
 
@@ -831,9 +831,9 @@ extern void atexit_TESTrackedEvents_sMiscStatCriticalStrikes();
 extern int atexit_atonexit(void (*cleanup)());
 
 int init_TESTrackedEvents_sMiscStatCriticalStrikes() {
-    int32_t* context = &etMemContextS_2;
-    const int32_t previous = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    int32_t* context = &etMemContextS;
+    const int32_t previous = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(&TESTrackedEvents_sMiscStatCriticalStrikes);
     *context = previous;
@@ -853,7 +853,7 @@ struct RegistrationList
 
 extern RegistrationList* SettingT_GameSettingCollection_pCollection;
 extern RegistrationEntry TESTrackedEvents_sMiscStatDLC01QuestsCompleted;
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 
 void SettingT_GameSettingCollection_InitCollection();
 void atexit_TESTrackedEvents_sMiscStatDLC01QuestsCompleted();
@@ -865,13 +865,13 @@ struct AllocationContextScope
 
     void Enter(int32_t context)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = context;
+        previous = etMemContextS;
+        etMemContextS = context;
     }
 
     void Leave()
     {
-        etMemContextS_2 = previous;
+        etMemContextS = previous;
     }
 };
 
@@ -894,7 +894,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatDaysPassed[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -903,18 +903,18 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatDaysPassed; registers the game setting and its exit handler.
 int RegisterSMiscStatDaysPassed() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatDaysPassed);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatDaysPassed);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatDaysPassed
 
 // @f4 0x1429b5d90
 namespace ns_init_TESTrackedEvents_sMiscStatDaysSurvived {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 class StaticRegistry
 {
@@ -932,11 +932,11 @@ int atexit_atonexit(void (*func)());
 // src: reasoned name (static initializer: registers an entry under a scoped thread context, then queues its cleanup)
 void RegisterStaticEntry()
 {
-    uint32_t savedContext = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    uint32_t savedContext = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatDaysSurvived);
-    etMemContextS_2 = savedContext;
+    etMemContextS = savedContext;
     atexit_atonexit(atexit_TESTrackedEvents_sMiscStatDaysSurvived);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatDaysSurvived
@@ -949,7 +949,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatDungeonsCleared[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -958,11 +958,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatDungeonsCleared; registers the game setting and its exit handler.
 int RegisterSMiscStatDungeonsCleared() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatDungeonsCleared);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatDungeonsCleared);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatDungeonsCleared
@@ -975,7 +975,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatFatmanDeaths[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -984,11 +984,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatFatmanDeaths; registers the game setting and its exit handler.
 int RegisterSMiscStatFatmanDeaths() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatFatmanDeaths);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatFatmanDeaths);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatFatmanDeaths
@@ -1001,7 +1001,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatFitsOfRage[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -1010,11 +1010,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatFitsOfRage; registers the game setting and its exit handler.
 int RegisterSMiscStatFitsOfRage() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatFitsOfRage);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatFitsOfRage);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatFitsOfRage
@@ -1027,7 +1027,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatFood[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -1036,11 +1036,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatFood; registers the game setting and its exit handler.
 int RegisterSMiscStatFood() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatFood);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatFood);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatFood
@@ -1053,7 +1053,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatFoodCooked[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -1062,11 +1062,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatFoodCooked; registers the game setting and its exit handler.
 int RegisterSMiscStatFoodCooked() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatFoodCooked);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatFoodCooked);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatFoodCooked
@@ -1079,7 +1079,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatFoodEaten[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -1088,11 +1088,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatFoodEaten; registers the game setting and its exit handler.
 int RegisterSMiscStatFoodEaten() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatFoodEaten);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatFoodEaten);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatFoodEaten
@@ -1105,7 +1105,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatFourLeafClovers[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -1114,11 +1114,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatFourLeafClovers; registers the game setting and its exit handler.
 int RegisterSMiscStatFourLeafClovers() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatFourLeafClovers);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatFourLeafClovers);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatFourLeafClovers
@@ -1131,7 +1131,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatFusionCoresConsumed[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -1140,11 +1140,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatFusionCoresConsumed; registers the game setting and its exit handler.
 int RegisterSMiscStatFusionCoresConsumed() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatFusionCoresConsumed);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatFusionCoresConsumed);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatFusionCoresConsumed
@@ -1157,7 +1157,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatGrandSlams[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -1166,11 +1166,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatGrandSlams; registers the game setting and its exit handler.
 int RegisterSMiscStatGrandSlams() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatGrandSlams);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatGrandSlams);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatGrandSlams
@@ -1183,7 +1183,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatGrimReaperSprints[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -1192,11 +1192,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatGrimReaperSprints; registers the game setting and its exit handler.
 int RegisterSMiscStatGrimReaperSprints() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatGrimReaperSprints);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatGrimReaperSprints);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatGrimReaperSprints
@@ -1209,7 +1209,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatHappiness[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -1218,11 +1218,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatHappiness; registers the game setting and its exit handler.
 int RegisterSMiscStatHappiness() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatHappiness);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatHappiness);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatHappiness
@@ -1235,7 +1235,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatHoursSlept[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -1244,11 +1244,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatHoursSlept; registers the game setting and its exit handler.
 int RegisterSMiscStatHoursSlept() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatHoursSlept);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatHoursSlept);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatHoursSlept
@@ -1261,7 +1261,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatHoursWaiting[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -1270,11 +1270,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatHoursWaiting; registers the game setting and its exit handler.
 int RegisterSMiscStatHoursWaiting() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatHoursWaiting);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatHoursWaiting);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatHoursWaiting
@@ -1287,7 +1287,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatInstQuestsCompleted[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -1296,11 +1296,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatInstQuestsCompleted; registers the game setting and its exit handler.
 int RegisterSMiscStatInstQuestsCompleted() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatInstQuestsCompleted);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatInstQuestsCompleted);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatInstQuestsCompleted
@@ -1313,7 +1313,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatIntimidations[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -1322,11 +1322,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatIntimidations; registers the game setting and its exit handler.
 int RegisterSMiscStatIntimidations() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatIntimidations);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatIntimidations);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatIntimidations
@@ -1341,7 +1341,7 @@ struct Registry
     virtual void Add(Registration* registration);
 };
 
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 extern Registry* SettingT_GameSettingCollection_pCollection;
 extern Registration TESTrackedEvents_sMiscStatInvestmentsMade;
 
@@ -1351,11 +1351,11 @@ int atexit_atonexit(void (*cleanup)());
 
 int init_TESTrackedEvents_sMiscStatInvestmentsMade()
 {
-    const int32_t previousContext = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    const int32_t previousContext = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(&TESTrackedEvents_sMiscStatInvestmentsMade);
-    etMemContextS_2 = previousContext;
+    etMemContextS = previousContext;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatInvestmentsMade);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatInvestmentsMade
@@ -1368,7 +1368,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatItemsScrapped[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -1377,11 +1377,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatItemsScrapped; registers the game setting and its exit handler.
 int RegisterSMiscStatItemsScrapped() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatItemsScrapped);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatItemsScrapped);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatItemsScrapped
@@ -1394,7 +1394,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatItemsStolen[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -1403,11 +1403,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatItemsStolen; registers the game setting and its exit handler.
 int RegisterSMiscStatItemsStolen() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatItemsStolen);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatItemsStolen);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatItemsStolen
@@ -1420,7 +1420,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatJunkCollected[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -1429,11 +1429,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatJunkCollected; registers the game setting and its exit handler.
 int RegisterSMiscStatJunkCollected() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatJunkCollected);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatJunkCollected);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatJunkCollected
@@ -1446,7 +1446,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatLegendaryEnemiesKilled[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -1455,11 +1455,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatLegendaryEnemiesKilled; registers the game setting and its exit handler.
 int RegisterSMiscStatLegendaryEnemiesKilled() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatLegendaryEnemiesKilled);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatLegendaryEnemiesKilled);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatLegendaryEnemiesKilled
@@ -1472,7 +1472,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatLocationsDiscovered[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -1481,11 +1481,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatLocationsDiscovered; registers the game setting and its exit handler.
 int RegisterSMiscStatLocationsDiscovered() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatLocationsDiscovered);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatLocationsDiscovered);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatLocationsDiscovered
@@ -1498,7 +1498,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatLocksPicked[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -1507,11 +1507,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatLocksPicked; registers the game setting and its exit handler.
 int RegisterSMiscStatLocksPicked() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatLocksPicked);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatLocksPicked);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatLocksPicked
@@ -1524,7 +1524,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatMMQuestsCompleted[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -1533,11 +1533,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatMMQuestsCompleted; registers the game setting and its exit handler.
 int RegisterSMiscStatMMQuestsCompleted() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatMMQuestsCompleted);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatMMQuestsCompleted);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatMMQuestsCompleted
@@ -1550,7 +1550,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatMainQuestsCompleted[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -1559,11 +1559,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatMainQuestsCompleted; registers the game setting and its exit handler.
 int RegisterSMiscStatMainQuestsCompleted() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatMainQuestsCompleted);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatMainQuestsCompleted);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatMainQuestsCompleted
@@ -1576,7 +1576,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatMinesDisarmed[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -1585,11 +1585,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatMinesDisarmed; registers the game setting and its exit handler.
 int RegisterSMiscStatMinesDisarmed() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatMinesDisarmed);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatMinesDisarmed);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatMinesDisarmed
@@ -1602,7 +1602,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatMinigameAtomicCommand[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -1611,11 +1611,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatMinigameAtomicCommand; registers the game setting and its exit handler.
 int RegisterSMiscStatMinigameAtomicCommand() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatMinigameAtomicCommand);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatMinigameAtomicCommand);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatMinigameAtomicCommand
@@ -1632,7 +1632,7 @@ struct RegistrationList
 };
 
 extern RegistrationList* SettingT_GameSettingCollection_pCollection;
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 
 void SettingT_GameSettingCollection_InitCollection();
 void atexit_TESTrackedEvents_sMiscStatMinigameAutomatron();
@@ -1644,13 +1644,13 @@ struct AllocationContext
 
     void Enter(int32_t context)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = context;
+        previous = etMemContextS;
+        etMemContextS = context;
     }
 
     void Leave()
     {
-        etMemContextS_2 = previous;
+        etMemContextS = previous;
     }
 };
 
@@ -1673,7 +1673,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatMinigameGrognak[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -1682,11 +1682,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatMinigameGrognak; registers the game setting and its exit handler.
 int RegisterSMiscStatMinigameGrognak() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatMinigameGrognak);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatMinigameGrognak);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatMinigameGrognak
@@ -1699,7 +1699,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatMinigameJangles[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -1708,11 +1708,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatMinigameJangles; registers the game setting and its exit handler.
 int RegisterSMiscStatMinigameJangles() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatMinigameJangles);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatMinigameJangles);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatMinigameJangles
@@ -1725,7 +1725,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatMinigamePipfall[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -1734,11 +1734,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatMinigamePipfall; registers the game setting and its exit handler.
 int RegisterSMiscStatMinigamePipfall() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatMinigamePipfall);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatMinigamePipfall);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatMinigamePipfall
@@ -1751,7 +1751,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatMinigameRedMenace[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -1760,11 +1760,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatMinigameRedMenace; registers the game setting and its exit handler.
 int RegisterSMiscStatMinigameRedMenace() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatMinigameRedMenace);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatMinigameRedMenace);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatMinigameRedMenace
@@ -1777,7 +1777,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatMinigameZetaInvaders[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -1786,11 +1786,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatMinigameZetaInvaders; registers the game setting and its exit handler.
 int RegisterSMiscStatMinigameZetaInvaders() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatMinigameZetaInvaders);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatMinigameZetaInvaders);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatMinigameZetaInvaders
@@ -1803,7 +1803,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatMiscObjectivesCompleted[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -1812,11 +1812,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatMiscObjectivesCompleted; registers the game setting and its exit handler.
 int RegisterSMiscStatMiscObjectivesCompleted() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatMiscObjectivesCompleted);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatMiscObjectivesCompleted);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatMiscObjectivesCompleted
@@ -1832,7 +1832,7 @@ struct GameSettingCollection
 
 extern GameSetting TESTrackedEvents_sMiscStatMoneyShots;
 extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 
 void SettingT_GameSettingCollection_InitCollection();
 void atexit_TESTrackedEvents_sMiscStatMoneyShots();
@@ -1840,8 +1840,8 @@ void atexit_atonexit(void (*cleanup)());
 
 void init_TESTrackedEvents_sMiscStatMoneyShots()
 {
-    int32_t* context = &etMemContextS_2;
-    int32_t previous = etMemContextS_2;
+    int32_t* context = &etMemContextS;
+    int32_t previous = etMemContextS;
     *context = 0x63;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(&TESTrackedEvents_sMiscStatMoneyShots);
@@ -1858,7 +1858,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatMostCapsCarried[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -1867,11 +1867,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatMostCapsCarried; registers the game setting and its exit handler.
 int RegisterSMiscStatMostCapsCarried() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatMostCapsCarried);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatMostCapsCarried);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatMostCapsCarried
@@ -1884,7 +1884,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatMurders[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -1893,11 +1893,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatMurders; registers the game setting and its exit handler.
 int RegisterSMiscStatMurders() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatMurders);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatMurders);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatMurders
@@ -1910,7 +1910,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatMysteriousStrangerVisits[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -1919,11 +1919,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatMysteriousStrangerVisits; registers the game setting and its exit handler.
 int RegisterSMiscStatMysteriousStrangerVisits() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatMysteriousStrangerVisits);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatMysteriousStrangerVisits);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatMysteriousStrangerVisits
@@ -1936,7 +1936,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatObjectsBuilt[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -1945,11 +1945,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatObjectsBuilt; registers the game setting and its exit handler.
 int RegisterSMiscStatObjectsBuilt() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatObjectsBuilt);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatObjectsBuilt);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatObjectsBuilt
@@ -1962,7 +1962,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatPantsExploded[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -1971,11 +1971,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatPantsExploded; registers the game setting and its exit handler.
 int RegisterSMiscStatPantsExploded() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatPantsExploded);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatPantsExploded);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatPantsExploded
@@ -1988,7 +1988,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatParalyzingPunches[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -1997,11 +1997,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatParalyzingPunches; registers the game setting and its exit handler.
 int RegisterSMiscStatParalyzingPunches() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatParalyzingPunches);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatParalyzingPunches);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatParalyzingPunches
@@ -2014,7 +2014,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatPeople[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -2023,11 +2023,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatPeople; registers the game setting and its exit handler.
 int RegisterSMiscStatPeople() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatPeople);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatPeople);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatPeople
@@ -2040,7 +2040,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatPeopleKilled[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -2049,11 +2049,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatPeopleKilled; registers the game setting and its exit handler.
 int RegisterSMiscStatPeopleKilled() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatPeopleKilled);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatPeopleKilled);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatPeopleKilled
@@ -2066,7 +2066,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatPlantsHarvested[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -2075,11 +2075,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatPlantsHarvested; registers the game setting and its exit handler.
 int RegisterSMiscStatPlantsHarvested() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatPlantsHarvested);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatPlantsHarvested);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatPlantsHarvested
@@ -2092,7 +2092,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatPocketsPicked[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -2101,11 +2101,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatPocketsPicked; registers the game setting and its exit handler.
 int RegisterSMiscStatPocketsPicked() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatPocketsPicked);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatPocketsPicked);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatPocketsPicked
@@ -2118,7 +2118,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatPower[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -2127,11 +2127,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatPower; registers the game setting and its exit handler.
 int RegisterSMiscStatPower() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatPower);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatPower);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatPower
@@ -2147,7 +2147,7 @@ struct Registry
 
 extern Registry* SettingT_GameSettingCollection_pCollection;
 extern Registration TESTrackedEvents_sMiscStatQuestsCompleted;
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 
 void SettingT_GameSettingCollection_InitCollection();
 void atexit_TESTrackedEvents_sMiscStatQuestsCompleted();
@@ -2155,11 +2155,11 @@ void atexit_atonexit(void (*cleanup)());
 
 void init_TESTrackedEvents_sMiscStatQuestsCompleted()
 {
-    const int32_t previousContext = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    const int32_t previousContext = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(&TESTrackedEvents_sMiscStatQuestsCompleted);
-    etMemContextS_2 = previousContext;
+    etMemContextS = previousContext;
     atexit_atonexit(atexit_TESTrackedEvents_sMiscStatQuestsCompleted);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatQuestsCompleted
@@ -2172,7 +2172,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatRRQuestsCompleted[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -2181,11 +2181,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatRRQuestsCompleted; registers the game setting and its exit handler.
 int RegisterSMiscStatRRQuestsCompleted() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatRRQuestsCompleted);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatRRQuestsCompleted);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatRRQuestsCompleted
@@ -2198,7 +2198,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatRadAwayTaken[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -2207,11 +2207,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatRadAwayTaken; registers the game setting and its exit handler.
 int RegisterSMiscStatRadAwayTaken() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatRadAwayTaken);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatRadAwayTaken);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatRadAwayTaken
@@ -2224,7 +2224,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatRadXTaken[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -2233,11 +2233,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatRadXTaken; registers the game setting and its exit handler.
 int RegisterSMiscStatRadXTaken() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatRadXTaken);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatRadXTaken);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatRadXTaken
@@ -2250,7 +2250,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatRicochets[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -2259,11 +2259,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatRicochets; registers the game setting and its exit handler.
 int RegisterSMiscStatRicochets() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatRicochets);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatRicochets);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatRicochets
@@ -2276,7 +2276,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatRobotsDisabled[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -2285,11 +2285,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatRobotsDisabled; registers the game setting and its exit handler.
 int RegisterSMiscStatRobotsDisabled() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatRobotsDisabled);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatRobotsDisabled);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatRobotsDisabled
@@ -2302,7 +2302,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatRobotsKilled[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -2311,11 +2311,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatRobotsKilled; registers the game setting and its exit handler.
 int RegisterSMiscStatRobotsKilled() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatRobotsKilled);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatRobotsKilled);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatRobotsKilled
@@ -2328,7 +2328,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatSandmanKills[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -2337,11 +2337,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatSandmanKills; registers the game setting and its exit handler.
 int RegisterSMiscStatSandmanKills() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatSandmanKills);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatSandmanKills);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatSandmanKills
@@ -2354,7 +2354,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatSideQuestsCompleted[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -2363,11 +2363,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatSideQuestsCompleted; registers the game setting and its exit handler.
 int RegisterSMiscStatSideQuestsCompleted() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatSideQuestsCompleted);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatSideQuestsCompleted);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatSideQuestsCompleted
@@ -2380,7 +2380,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatSkillBooksRead[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -2389,11 +2389,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatSkillBooksRead; registers the game setting and its exit handler.
 int RegisterSMiscStatSkillBooksRead() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatSkillBooksRead);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatSkillBooksRead);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatSkillBooksRead
@@ -2406,7 +2406,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatSneakAttacks[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -2415,11 +2415,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatSneakAttacks; registers the game setting and its exit handler.
 int RegisterSMiscStatSneakAttacks() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatSneakAttacks);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatSneakAttacks);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatSneakAttacks
@@ -2432,7 +2432,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatSpeechSuccesses[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -2441,11 +2441,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatSpeechSuccesses; registers the game setting and its exit handler.
 int RegisterSMiscStatSpeechSuccesses() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatSpeechSuccesses);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatSpeechSuccesses);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatSpeechSuccesses
@@ -2458,7 +2458,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatStimpaksTaken[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -2467,11 +2467,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatStimpaksTaken; registers the game setting and its exit handler.
 int RegisterSMiscStatStimpaksTaken() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatStimpaksTaken);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatStimpaksTaken);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatStimpaksTaken
@@ -2484,7 +2484,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatSupplyLinesCreated[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -2493,11 +2493,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatSuppyLinesCreated; registers the game setting and its exit handler.
 int RegisterSMiscStatSuppyLinesCreated() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatSupplyLinesCreated);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatSupplyLinesCreated);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatSupplyLinesCreated
@@ -2510,7 +2510,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatSurvivalLevelUps[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -2519,11 +2519,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatSurvivalLevelUps; registers the game setting and its exit handler.
 int RegisterSMiscStatSurvivalLevelUps() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatSurvivalLevelUps);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatSurvivalLevelUps);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatSurvivalLevelUps
@@ -2536,7 +2536,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatSynthsKilled[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -2545,11 +2545,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatSynthsKilled; registers the game setting and its exit handler.
 int RegisterSMiscStatSynthsKilled() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatSynthsKilled);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatSynthsKilled);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatSynthsKilled
@@ -2562,7 +2562,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatTimesAddicted[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -2571,11 +2571,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatTimesAddicted; registers the game setting and its exit handler.
 int RegisterSMiscStatTimesAddicted() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatTimesAddicted);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatTimesAddicted);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatTimesAddicted
@@ -2588,7 +2588,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatTrespasses[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -2597,11 +2597,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatTrespasses; registers the game setting and its exit handler.
 int RegisterSMiscStatTrespasses() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatTrespasses);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatTrespasses);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatTrespasses
@@ -2614,7 +2614,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatTurretsKilled[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -2623,11 +2623,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatTurretsKilled; registers the game setting and its exit handler.
 int RegisterSMiscStatTurretsKilled() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatTurretsKilled);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatTurretsKilled);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatTurretsKilled
@@ -2640,7 +2640,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatWastelandWhispers[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -2649,11 +2649,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatWastelandWhispers; registers the game setting and its exit handler.
 int RegisterSMiscStatWastelandWhispers() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatWastelandWhispers);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatWastelandWhispers);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatWastelandWhispers
@@ -2666,7 +2666,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatWater[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -2675,11 +2675,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatWater; registers the game setting and its exit handler.
 int RegisterSMiscStatWater() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatWater);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatWater);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatWater
@@ -2692,7 +2692,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatWeaponsDisarmed[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -2701,11 +2701,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatWeaponsDisarmed; registers the game setting and its exit handler.
 int RegisterSMiscStatWeaponsDisarmed() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatWeaponsDisarmed);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatWeaponsDisarmed);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatWeaponsDisarmed
@@ -2718,7 +2718,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatWeaponsImproved[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -2727,11 +2727,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatWeaponsImproved; registers the game setting and its exit handler.
 int RegisterSMiscStatWeaponsImproved() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatWeaponsImproved);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatWeaponsImproved);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatWeaponsImproved
@@ -2744,7 +2744,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sMiscStatWorkshopsUnlocked[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -2753,11 +2753,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sMiscStatWorkshopsUnlocked; registers the game setting and its exit handler.
 int RegisterSMiscStatWorkshopsUnlocked() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sMiscStatWorkshopsUnlocked);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sMiscStatWorkshopsUnlocked);
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatWorkshopsUnlocked
@@ -2770,7 +2770,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char TESTrackedEvents_sPlayedFutureRetroHolotape[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -2779,11 +2779,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sPlayedFutureRetroHolotape; registers the game setting and its exit handler.
 int RegisterSPlayedFutureRetroHolotape() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(TESTrackedEvents_sPlayedFutureRetroHolotape);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_TESTrackedEvents_sPlayedFutureRetroHolotape);
 }
 }   // namespace ns_init_TESTrackedEvents_sPlayedFutureRetroHolotape

@@ -552,7 +552,7 @@ Elem12* hkArray_hkJobQueue_CustomJobTypeSetup_hkContainerHeapAllocator_expandOne
 
 // @f4 0x1418f1f00
 namespace ns_hkJobQueue_findNextJob {
-extern uint32_t hkThreadNumber_2;
+extern uint32_t hkThreadNumber;
 
 struct JobQueue;
 
@@ -666,13 +666,13 @@ void hkJobQueue_checkQueueAndReleaseOneWaitingThread(JobQueue* queue, int32_t qu
 // src: PC_PDB_2019 0x1418f1f00
 int hkJobQueue_findNextJob(JobQueue* queue, void* jobOut, DynamicData* data)
 {
-    int32_t tlsThread = (int32_t)(uintptr_t)TlsGetValue(hkThreadNumber_2);
+    int32_t tlsThread = (int32_t)(uintptr_t)TlsGetValue(hkThreadNumber);
     int32_t threadIndex;
     if (tlsThread == 0)
         threadIndex = queue->unk70;
     else
     {
-        int32_t tlsIndex = (int32_t)(uintptr_t)TlsGetValue(hkThreadNumber_2);
+        int32_t tlsIndex = (int32_t)(uintptr_t)TlsGetValue(hkThreadNumber);
         threadIndex = queue->unk13a[tlsIndex];
     }
 
@@ -719,7 +719,7 @@ int hkJobQueue_findNextJob(JobQueue* queue, void* jobOut, DynamicData* data)
 
 // @f4 0x142ae30c0
 namespace ns_init_hkThreadNumber {
-extern uint32_t hkThreadNumber_2;
+extern uint32_t hkThreadNumber;
 extern uint32_t atexit_hkThreadNumber;
 
 void atexit_atonexit(uint32_t* key);
@@ -727,7 +727,7 @@ void atexit_atonexit(uint32_t* key);
 void init_hkThreadNumber()
 {
     uint32_t key = TlsAlloc();
-    hkThreadNumber_2 = key;
+    hkThreadNumber = key;
     atexit_atonexit(&atexit_hkThreadNumber);
 }
 }   // namespace ns_init_hkThreadNumber

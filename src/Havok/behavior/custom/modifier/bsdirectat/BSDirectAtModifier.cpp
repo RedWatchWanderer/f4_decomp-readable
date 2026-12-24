@@ -5,9 +5,12 @@
 #include "hkPlanarPrelude.h"
 #include <atomic>
 #include <xmmintrin.h>
+#include <intrin.h>
+#include "havok_base.h"
+#include <type_traits>
 
 // @f4 0x141f65830
-namespace ns_BSDirectAtModifier_ctor_void {
+namespace ns_BSDirectAtModifier_ctor {
 // src: PC_PDB_2019 0x141f65830
 // BSDirectAtModifier::BSDirectAtModifier()
 // Default state of the direct-at behaviour modifier: aiming limits, gains,
@@ -163,7 +166,7 @@ BSDirectAtModifier::BSDirectAtModifier()
     , m_worldTransform(IdentityTransform())
 {
 }
-}   // namespace ns_BSDirectAtModifier_ctor_void
+}   // namespace ns_BSDirectAtModifier_ctor
 
 // @f4 0x141f659e0
 namespace ns_BSDirectAtModifier_ctor_hkFinishLoadedObjectFlag {
@@ -311,7 +314,7 @@ extern "C" void BSDirectAtModifier_deactivate(Cls* self)
 namespace ns_BSDirectAtModifier_cloneNode {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void* BSDirectAtModifier_ctor_BSDirectAtModifier(void* mem, void* arg);
+extern "C" void* BSDirectAtModifier_ctor(void* mem, void* arg);
 
 struct hkMemoryAllocator {
     virtual ~hkMemoryAllocator();
@@ -328,7 +331,7 @@ struct hkMemoryRouter {
 void* AllocAndConstruct(void* arg) {
     hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* mem = router->m_heap->blockAlloc(0x1b0);
-    return mem ? BSDirectAtModifier_ctor_BSDirectAtModifier(mem, arg) : 0;
+    return mem ? BSDirectAtModifier_ctor(mem, arg) : 0;
 }
 }   // namespace ns_BSDirectAtModifier_cloneNode
 
@@ -345,19 +348,19 @@ struct Object
 };
 
 extern char hkContainerHeapAllocator_s_alloc[];
-void hkMapBase_insert_hkMemoryAllocator_u_int64_u_int64(unsigned __int64, void*, unsigned __int64, unsigned int);
+void hkMapBase_insert_uint64(unsigned __int64, void*, unsigned __int64, unsigned int);
 
 void BSDirectAtModifier_getActiveEvents(Object* apThis, unsigned __int64 auiArg1)
 {
 	int v0 = apThis->u98;
 	if ((int)((unsigned int)v0) >= 0)
 	{
-	hkMapBase_insert_hkMemoryAllocator_u_int64_u_int64(auiArg1, hkContainerHeapAllocator_s_alloc, v0, 1);
+	hkMapBase_insert_uint64(auiArg1, hkContainerHeapAllocator_s_alloc, v0, 1);
 	}
 	int v1 = apThis->ua0;
 	if ((int)((unsigned int)v1) >= 0)
 	{
-	hkMapBase_insert_hkMemoryAllocator_u_int64_u_int64(auiArg1, hkContainerHeapAllocator_s_alloc, v1, 1);
+	hkMapBase_insert_uint64(auiArg1, hkContainerHeapAllocator_s_alloc, v1, 1);
 	}
 }
 }   // namespace ns_BSDirectAtModifier_getActiveEvents
@@ -505,7 +508,7 @@ public:
 };
 
 extern hkbDirectAtTargetProvider* BSIDirectAtModifierSingleton_pInstanceS;
-extern const char string_2353[];
+extern const char str_s_BSDirectAtModifier_s_m_startBoneIndex[];
 
 // src: PC_PDB_2019 0x141f65c70
 void BSDirectAtModifier::update(const hkbContext& context, float timestep)
@@ -535,7 +538,7 @@ void BSDirectAtModifier::update(const hkbContext& context, float timestep)
         m_boneChainIndices.clear();
         if (!hkaSkeletonUtils::getBoneChain(*skeleton, m_startBoneIndex, m_endBoneIndex, m_boneChainIndices)) {
             char pwarning[512];
-            hkString::sprintf(pwarning, string_2353, skeleton->m_name.cString());
+            hkString::sprintf(pwarning, str_s_BSDirectAtModifier_s_m_startBoneIndex, skeleton->m_name.cString());
         }
     }
 }
@@ -770,19 +773,19 @@ void BSDirectAtModifier::modify(const hkbContext& context, hkbGeneratorOutput& i
 }   // namespace ns_BSDirectAtModifier_modify
 
 // @f4 0x141f65f80
-namespace ns_BSDirectAtModifier_ctor_BSDirectAtModifier {
+namespace ns_BSDirectAtModifier_ctor_2 {
 // src: RTTI, copy constructors in the modifier hierarchy.
-class hkbNode_ctor_hkbNode_ {
+class hkbNode_ctor_ {
 public:
-    hkbNode_ctor_hkbNode_(const hkbNode_ctor_hkbNode_&);
-    virtual ~hkbNode_ctor_hkbNode_();
+    hkbNode_ctor_(const hkbNode_ctor_&);
+    virtual ~hkbNode_ctor_();
     char nodeState[0x48];
 };
 
-class hkbModifier : public hkbNode_ctor_hkbNode_ {
+class hkbModifier : public hkbNode_ctor_ {
 public:
     hkbModifier(const hkbModifier& other)
-        : hkbNode_ctor_hkbNode_(other), enabled(other.enabled) {}
+        : hkbNode_ctor_(other), enabled(other.enabled) {}
     virtual ~hkbModifier();
     uint8_t enabled;
 };
@@ -916,4 +919,244 @@ BSDirectAtModifier::BSDirectAtModifier(const BSDirectAtModifier& other)
       reference(other.reference)
 {
 }
-}   // namespace ns_BSDirectAtModifier_ctor_BSDirectAtModifier
+}   // namespace ns_BSDirectAtModifier_ctor_2
+
+// @f4 0x141f66250
+namespace ns_BSDirectAtModifier_dtor {
+class Allocator {
+public:
+    virtual void unk00();
+    virtual void unk08();
+    virtual void unk10();
+    virtual void unk18();
+    virtual void unk20(void* block, uint32_t bytes);
+};
+
+extern Allocator hkContainerHeapAllocator_s_alloc;
+
+void hkbNode_dtor(void* object);
+
+struct LargeValueBuffer {
+    char unk000[0x1a0];
+    void* data;
+    uint32_t unk1a8;
+    int32_t count;
+};
+
+void BSDirectAtModifier_dtor(LargeValueBuffer* object)
+{
+    int32_t count = object->count;
+    object->unk1a8 = 0;
+    if (count >= 0)
+    {
+        uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 2;
+        Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        allocator->unk20(object->data, bytes);
+    }
+    object->data = 0;
+    object->count = static_cast<int32_t>(0x80000000u);
+    return hkbNode_dtor(object);
+}
+}   // namespace ns_BSDirectAtModifier_dtor
+
+// @f4 0x141f662c0
+namespace ns_BSDirectAtModifier_operator_new {
+// Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
+// hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
+// code needs; offsets as in the x64 build.
+typedef unsigned char hkUint8;
+typedef unsigned short hkUint16;
+typedef unsigned int hkUint32;
+typedef unsigned long long hkUlong;
+typedef unsigned long long hk_size_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+template<typename T>
+class hkThreadLocalData
+{
+public:
+    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
+    unsigned long m_slotID;
+};
+
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void blockFree(void* p, int numBytes) = 0;
+};
+
+template<typename T> class hkThreadLocalData;
+class hkMemoryRouter;
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
+
+class hkMemoryRouter
+{
+public:
+    typedef hkMemoryAllocator Allocator;
+    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
+    Allocator& heap() { return *m_heap; }
+protected:
+    char m_stack[0x50];         // hkLifoAllocator
+    Allocator* m_temp;          // +0x50
+    Allocator* m_heap;          // +0x58
+    Allocator* m_debug;
+    Allocator* m_solver;
+    void* m_userData;
+    hkUint32 m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
+};
+
+// operator new of a Havok class: a heap block of nbytes (hkMemoryRouter.h), out of line
+void* BSDirectAtModifier_operator_new(hk_size_t nbytes)
+{
+    return hkMemoryRouter::getInstance().heap().blockAlloc(static_cast<int>(nbytes));
+}
+}   // namespace ns_BSDirectAtModifier_operator_new
+
+// @f4 0x141f662f0
+namespace ns_BSDirectAtModifier_operator_delete {
+// Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
+// hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
+// code needs; offsets as in the x64 build.
+typedef unsigned char hkUint8;
+typedef unsigned short hkUint16;
+typedef unsigned int hkUint32;
+typedef unsigned long long hkUlong;
+typedef unsigned long long hk_size_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+template<typename T>
+class hkThreadLocalData
+{
+public:
+    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
+    unsigned long m_slotID;
+};
+
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void blockFree(void* p, int numBytes) = 0;
+};
+
+template<typename T> class hkThreadLocalData;
+class hkMemoryRouter;
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
+
+class hkMemoryRouter
+{
+public:
+    typedef hkMemoryAllocator Allocator;
+    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
+    Allocator& heap() { return *m_heap; }
+protected:
+    char m_stack[0x50];         // hkLifoAllocator
+    Allocator* m_temp;          // +0x50
+    Allocator* m_heap;          // +0x58
+    Allocator* m_debug;
+    Allocator* m_solver;
+    void* m_userData;
+    hkUint32 m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
+};
+
+// hkReferencedObject::operator delete (HK_DECLARE_CLASS_ALLOCATOR, hkMemoryRouter.h), out of line
+void BSDirectAtModifier_operator_delete(void* p, hk_size_t nbytes)
+{
+    hkReferencedObject::operator delete(p, nbytes);
+}
+}   // namespace ns_BSDirectAtModifier_operator_delete
+
+// @f4 0x141f66360
+namespace ns_BSDirectAtModifier_scalar_deleting_dtor {
+struct ArrayAllocator;
+struct AllocatorVtable {void* slots[4];void (*FreeArray)(ArrayAllocator*,void*,unsigned);};
+struct ArrayAllocator {AllocatorVtable* vtable;void FreeArray(void* data,unsigned size){vtable->FreeArray(this,data,size);}};
+extern ArrayAllocator hkContainerHeapAllocator_s_alloc;
+struct ArrayStorage {void* data;int count;unsigned capacity;void release(unsigned elementSize){unsigned cap=capacity;count=0;if((cap&0x80000000u)==0)hkContainerHeapAllocator_s_alloc.FreeArray(data,(cap&0x3fffffffu)*elementSize);data=0;capacity=0x80000000u;}};
+extern unsigned hkMemoryRouter_s_memoryRouter;extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned);
+struct Callback{virtual void v0();virtual void v1();virtual void Notify(void*,unsigned);};struct ThreadData{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;Callback* callback;};struct Owner{void* vtable;unsigned short field08,size;unsigned field0c;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;void* field140;void* field148;void* field150;void* field158;void* field160;void* field168;void* field170;void* field178;void* field180;void* field188;void* field190;void* field198;ArrayStorage array;void hkbNode_dtor();Owner* BSDirectAtModifier_scalar_deleting_dtor(unsigned);};
+Owner* Owner::BSDirectAtModifier_scalar_deleting_dtor(unsigned flags){array.release(2);hkbNode_dtor();if(flags&1){unsigned bytes=size==0xffff?0x1b0:size;ThreadData* thread=(ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);thread->callback->Notify(this,bytes);}return this;}
+}   // namespace ns_BSDirectAtModifier_scalar_deleting_dtor
+
+// @f4 0x141f66410
+namespace ns_BSIDirectAtModifierSingleton_GetTargetInfo {
+struct Handler {
+    virtual void Unused0();
+    virtual void Handle(void* first, uint32_t second, void* third, void* fourth, void* fifth);
+};
+
+extern Handler* BSIDirectAtModifierSingleton_pInstanceS;  // the registered handler
+
+// Forwards the call and its five arguments to the registered handler BSIDirectAtModifierSingleton_pInstanceS, when there is one.
+void BSIDirectAtModifierSingleton_GetTargetInfo(void* first, uint32_t second, void* third, void* fourth, void* fifth)
+{
+    if (BSIDirectAtModifierSingleton_pInstanceS) {
+        BSIDirectAtModifierSingleton_pInstanceS->Handle(first, second, third, fourth, fifth);
+    }
+}
+}   // namespace ns_BSIDirectAtModifierSingleton_GetTargetInfo

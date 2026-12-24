@@ -2,16 +2,16 @@
 #include "f4_common.h"
 
 // @f4 0x14028cd30
-namespace ns_TESRegionDataLandscape_ctor_TESRegionDataLandscape {
+namespace ns_TESRegionDataLandscape_ctor_2 {
 class BSFixedString;
 class MemoryManager;
-uint8_t * TESRegionDataLandscape_ctor_TESRegionDataLandscape(uint8_t *self,uint8_t *a1);
+uint8_t * TESRegionDataLandscape_ctor_2(uint8_t *self,uint8_t *a1);
 class BSFixedString {
 public:
     char const * QString() const;
 };
 class MemoryManager {
-    friend uint8_t * TESRegionDataLandscape_ctor_TESRegionDataLandscape(uint8_t *self,uint8_t *a1);
+    friend uint8_t * TESRegionDataLandscape_ctor_2(uint8_t *self,uint8_t *a1);
 public:
     void * Allocate(unsigned __int64, unsigned int, bool);
 protected:
@@ -21,26 +21,26 @@ protected:
 extern uint8_t TESRegionDataLandscape_vftable;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 uint64_t TESTexture_ctor(uint8_t *);
-uint8_t TESRegionData_ctor_TESRegionData(uint8_t *, uint8_t *);
+uint8_t TESRegionData_ctor_2(uint8_t *, uint8_t *);
 
 uint8_t * BSFixedString_operator_shl(uint8_t *, char *);
 
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
-uint8_t * TESRegionDataLandscape_ctor_TESRegionDataLandscape(uint8_t *self,uint8_t *a1)
+uint8_t * TESRegionDataLandscape_ctor_2(uint8_t *self,uint8_t *a1)
 {
     int64_t v2;
     uint8_t *this_00;
     uint64_t v3;
     char *v4;
 
-    TESRegionData_ctor_TESRegionData((uint8_t *)self,(uint8_t *)a1);
+    TESRegionData_ctor_2((uint8_t *)self,(uint8_t *)a1);
     *(uint8_t ***)self = (uint8_t **)(&TESRegionDataLandscape_vftable);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
@@ -54,7 +54,7 @@ uint8_t * TESRegionDataLandscape_ctor_TESRegionDataLandscape(uint8_t *self,uint8
     BSFixedString_operator_shl((uint8_t *)(v2 + 8),v4);
     return self;
 }
-}   // namespace ns_TESRegionDataLandscape_ctor_TESRegionDataLandscape
+}   // namespace ns_TESRegionDataLandscape_ctor_2
 
 // @f4 0x14028ce00
 namespace ns_TESRegionDataLandscape_ctor_TESRegionData {
@@ -81,12 +81,12 @@ protected:
 };
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 // Sets the thread's memory context for its lifetime.  src: reasoned
 class MemoryContextScope {
 public:
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 

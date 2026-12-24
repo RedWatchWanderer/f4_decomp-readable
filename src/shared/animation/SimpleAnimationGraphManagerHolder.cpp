@@ -356,7 +356,7 @@ void SimpleAnimationGraphManagerHolder_ClearLoadingTask(Object* apArg1)
 }   // namespace ns_SimpleAnimationGraphManagerHolder_ClearLoadingTask
 
 // @f4 0x140821cd0
-namespace ns_lambda_add39a4f_operator_call {
+namespace ns_SimpleAnimationGraphManagerHolder_lambda_add39a4f_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -370,24 +370,24 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_add39a4f_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool SimpleAnimationGraphManagerHolder_lambda_add39a4f_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_add39a4f_operator_call
+}   // namespace ns_SimpleAnimationGraphManagerHolder_lambda_add39a4f_operator_call
 
 // @f4 0x140821d60
-namespace ns_lambda_16bc7d47_operator_call {
+namespace ns_SimpleAnimationGraphManagerHolder_lambda_16bc7d47_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -395,26 +395,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_16bc7d47_operator_call(void* context, ManagedObject* const& object)
+bool SimpleAnimationGraphManagerHolder_lambda_16bc7d47_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_16bc7d47_operator_call
+}   // namespace ns_SimpleAnimationGraphManagerHolder_lambda_16bc7d47_operator_call
 
 // @f4 0x140821db0
-namespace ns_lambda_16bc7d47_helper_func_cdecl {
+namespace ns_SimpleAnimationGraphManagerHolder_lambda_16bc7d47_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -422,23 +422,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_16bc7d47_helper_func_cdecl(ManagedObject* const& object)
+bool SimpleAnimationGraphManagerHolder_lambda_16bc7d47_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_16bc7d47_helper_func_cdecl
+}   // namespace ns_SimpleAnimationGraphManagerHolder_lambda_16bc7d47_helper_func_cdecl
 
 // @f4 0x140821e10
 namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_16bc7d47 {
@@ -477,8 +477,8 @@ struct SlotTable {
     uint32_t firstUsed;
 };
 
-extern char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* owner, RefTarget* target);
+extern char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* owner, RefTarget* target);
 
 // Releases every used slot of the table in chain order and returns the remaining count.
 int BSQueuedResourceCollection_ProcessBusyHandles_lambda_16bc7d47(SlotTable* table)
@@ -492,10 +492,10 @@ int BSQueuedResourceCollection_ProcessBusyHandles_lambda_16bc7d47(SlotTable* tab
                 uint32_t firstKind = first->flags & 0x70000000;
                 if (firstKind == 0x10000000 || firstKind == 0x20000000) {
                     RefTarget* target = table->slots.at(index)->target;
-                    char* owner = BSTSingletonSDMBase_pinstanceS;
+                    char* owner = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
                     uint32_t kind = target->flags & 0x70000000;
                     if (kind == 0x10000000 || kind == 0x20000000) {
-                        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(owner + 0x100, target);
+                        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(owner + 0x100, target);
                         target->flags;
                     }
                 }
@@ -515,9 +515,9 @@ namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_add39a4f {
 // src: reasoned name
 
 extern "C" {
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void*, void*, uint32_t);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void*, void*, uint32_t);
 }
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 struct Element {
     void* item;
@@ -556,7 +556,7 @@ uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_add39a4f(Group* se
                 Element* d2 = (self->flags & 0x80000000u) ? (Element*)&self->array : (Element*)self->array;
                 void* item2 = d2[idx].item;
                 if (item2) {
-                    BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2((char*)BSTSingletonSDMBase_pinstanceS + 0x200, item2, *value);
+                    BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, item2, *value);
                 }
                 std::atomic_thread_fence(std::memory_order_acquire);
                 Element* d3 = (self->flags & 0x80000000u) ? (Element*)&self->array : (Element*)self->array;
@@ -589,24 +589,24 @@ struct Object
 	unsigned __int64 u318;
 };
 
-extern void* SimpleAnimationGraphManagerLoadingTask_vftable[];
-extern void* SimpleAnimationGraphManagerLoadingTask_vftable_2[];
-void IAnimationGraphManagerLoadingTask_ctor_BSScrapArray_BSStaticStringT_260_IO_TASK_PRIORITY(Object*, unsigned __int64, unsigned int);
+extern void* SimpleAnimationGraphManagerLoadingTask_vftable_QueuedFile[];
+extern void* SimpleAnimationGraphManagerLoadingTask_vftable_BSResource[];
+void IAnimationGraphManagerLoadingTask_ctor_BSScrapArray(Object*, unsigned __int64, unsigned int);
 
 Object* SimpleAnimationGraphManagerLoadingTask_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned int auiArg3)
 {
-	IAnimationGraphManagerLoadingTask_ctor_BSScrapArray_BSStaticStringT_260_IO_TASK_PRIORITY(apThis, auiArg2, (unsigned int)auiArg3);
+	IAnimationGraphManagerLoadingTask_ctor_BSScrapArray(apThis, auiArg2, (unsigned int)auiArg3);
 	apThis->u318 = auiArg1;
-	apThis->pVtable = SimpleAnimationGraphManagerLoadingTask_vftable;
-	apThis->pVtable60 = SimpleAnimationGraphManagerLoadingTask_vftable_2;
+	apThis->pVtable = SimpleAnimationGraphManagerLoadingTask_vftable_QueuedFile;
+	apThis->pVtable60 = SimpleAnimationGraphManagerLoadingTask_vftable_BSResource;
 	return apThis;
 }
 }   // namespace ns_SimpleAnimationGraphManagerLoadingTask_ctor
 
 // @f4 0x140822150
 namespace ns_SimpleAnimationGraphManagerLoadingTask_dtor {
-extern "C" void* SimpleAnimationGraphManagerLoadingTask_vftable;
-extern "C" void* SimpleAnimationGraphManagerLoadingTask_vftable_2;
+extern "C" void* SimpleAnimationGraphManagerLoadingTask_vftable_QueuedFile;
+extern "C" void* SimpleAnimationGraphManagerLoadingTask_vftable_BSResource;
 extern "C" void IAnimationGraphManagerLoadingTask_CancelLoadingTask(void* self);
 extern "C" void IAnimationGraphManagerLoadingTask_dtor(void* self);
 
@@ -614,8 +614,8 @@ extern "C" void SimpleAnimationGraphManagerLoadingTask_dtor(void* self)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
     int32_t state = *reinterpret_cast<int32_t*>(p + 0x34);
-    *reinterpret_cast<void**>(p) = &SimpleAnimationGraphManagerLoadingTask_vftable;
-    *reinterpret_cast<void**>(p + 0x60) = &SimpleAnimationGraphManagerLoadingTask_vftable_2;
+    *reinterpret_cast<void**>(p) = &SimpleAnimationGraphManagerLoadingTask_vftable_QueuedFile;
+    *reinterpret_cast<void**>(p + 0x60) = &SimpleAnimationGraphManagerLoadingTask_vftable_BSResource;
     if (state < 4) {
         IAnimationGraphManagerLoadingTask_CancelLoadingTask(self);
     }
@@ -684,8 +684,8 @@ struct Object
 };
 
 extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char SimpleAnimationGraphManagerLoadingTask_vftable[];
-extern unsigned char SimpleAnimationGraphManagerLoadingTask_vftable_2[];
+extern unsigned char SimpleAnimationGraphManagerLoadingTask_vftable_QueuedFile[];
+extern unsigned char SimpleAnimationGraphManagerLoadingTask_vftable_BSResource[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* IAnimationGraphManagerLoadingTask_dtor(Object*);
 void* IAnimationGraphManagerLoadingTask_CancelLoadingTask(Object*, int);
@@ -694,8 +694,8 @@ void* MemoryManager_UpdateInitState(void*, void*);
 
 Object* SimpleAnimationGraphManagerLoadingTask_scalar_deleting_dtor(Object* apArg1, int apArg2)
 {
-    apArg1->m0 = SimpleAnimationGraphManagerLoadingTask_vftable;
-    apArg1->m60 = SimpleAnimationGraphManagerLoadingTask_vftable_2;
+    apArg1->m0 = SimpleAnimationGraphManagerLoadingTask_vftable_QueuedFile;
+    apArg1->m60 = SimpleAnimationGraphManagerLoadingTask_vftable_BSResource;
     if (apArg1->m34 < 4)
     {
         IAnimationGraphManagerLoadingTask_CancelLoadingTask(apArg1, apArg2);
@@ -815,11 +815,11 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_SimpleAnimationGraphManagerHold
 // @f4 0x142a6cab0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_SimpleAnimationGraphManagerHolder {
 extern unsigned char EmptyIdentifierSC_SimpleAnimationGraphManagerHolder[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_SimpleAnimationGraphManagerHolder()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_SimpleAnimationGraphManagerHolder, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_SimpleAnimationGraphManagerHolder, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_SimpleAnimationGraphManagerHolder
 

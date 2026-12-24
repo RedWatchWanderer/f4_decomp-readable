@@ -65,7 +65,7 @@ public:
     char pad_21d0[0x8];
     BSTArray<BSTempEffect*> kPermanentDecalA;   // 0x21d8
 };
-extern BGSDecalManager* BSTSingletonSDMBase_pinstanceS_48;   // BGSDecalManager::pinstanceS (src: pack data_names; no map name)
+extern BGSDecalManager* BSTSingletonSDMBase_pinstanceS_BGSDecalManager;   // BGSDecalManager::pinstanceS (src: pack data_names; no map name)
 
 class PlayerCharacter {
 public:
@@ -83,7 +83,7 @@ public:
     virtual bool Update();
     virtual BSVisit::BSVisitControl Run() = 0;
 };
-extern float fLevelDistancesDegrade_2[2];   // fLevelDistancesDegrade (src: pack data_names; no map name)
+extern float fLevelDistancesDegrade[2];   // fLevelDistancesDegrade (src: pack data_names; no map name)
 extern NiPoint3 TextureUpdateStage_WorldCenter;   // src: reasoned name (the position degrade distances are measured from; no map name)
 
 namespace BSShaderProperty {
@@ -118,13 +118,13 @@ BSVisit::BSVisitControl ProcessObjectsDecals::Run()
         ProcessObjectsDecals* pOwner;
         int iResult;
         __forceinline void operator()(BSTempEffect* pEffect) {
-            BSDeferredDecal::BSDFDecal* pDecal = BSTSingletonSDMBase_pinstanceS_48->GetDecal(pEffect);
+            BSDeferredDecal::BSDFDecal* pDecal = BSTSingletonSDMBase_pinstanceS_BGSDecalManager->GetDecal(pEffect);
             unsigned int uiLevel = 0;
             if (pPlayer && pPlayer->IsUsingFastTravelLoad())
                 uiLevel = 2;
             else {
                 float fDistance = (pDecal->kPosition - TextureUpdateStage_WorldCenter).Length();
-                while (uiLevel < 2 && fDistance > fLevelDistancesDegrade_2[uiLevel])
+                while (uiLevel < 2 && fDistance > fLevelDistancesDegrade[uiLevel])
                     ++uiLevel;
             }
             pOwner->uiWantState = uiLevel;
@@ -135,12 +135,12 @@ BSVisit::BSVisitControl ProcessObjectsDecals::Run()
             }
         }
     } kVisitor = { this, 1 };
-    for (BSTempEffect* pEffect : BSTSingletonSDMBase_pinstanceS_48->kDecalA) {
+    for (BSTempEffect* pEffect : BSTSingletonSDMBase_pinstanceS_BGSDecalManager->kDecalA) {
         kVisitor(pEffect);
         if (kVisitor.iResult != 1) break;
     }
     if (kVisitor.iResult == 1) {
-        for (BSTempEffect* pEffect : BSTSingletonSDMBase_pinstanceS_48->kPermanentDecalA) {
+        for (BSTempEffect* pEffect : BSTSingletonSDMBase_pinstanceS_BGSDecalManager->kPermanentDecalA) {
             kVisitor(pEffect);
             if (kVisitor.iResult != 1) break;
         }

@@ -3,9 +3,9 @@
 #include <string.h>
 
 // @f4 0x142050220
-namespace ns_UIMessage_ctor_BSFixedString_UI_MESSAGE_TYPE {
+namespace ns_UIMessage_ctor_BSFixedString {
 extern "C" void* UIMessage_vftable;
-extern "C" void BSFixedString_ctor_BSFixedString(void* self, const void* other);
+extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
 struct UIMessage {
     void* vtable;
@@ -13,14 +13,14 @@ struct UIMessage {
     uint32_t unk10;
 };
 
-extern "C" UIMessage* UIMessage_ctor_BSFixedString_UI_MESSAGE_TYPE(UIMessage* self, const void* other, uint32_t value)
+extern "C" UIMessage* UIMessage_ctor_BSFixedString(UIMessage* self, const void* other, uint32_t value)
 {
     self->vtable = &UIMessage_vftable;
-    BSFixedString_ctor_BSFixedString(&self->unk08, other);
+    BSFixedString_ctor_2(&self->unk08, other);
     self->unk10 = value;
     return self;
 }
-}   // namespace ns_UIMessage_ctor_BSFixedString_UI_MESSAGE_TYPE
+}   // namespace ns_UIMessage_ctor_BSFixedString
 
 // @f4 0x142050260
 namespace ns_UIMessage_dtor {
@@ -67,18 +67,18 @@ struct Object
 	unsigned int u10;
 };
 
-unsigned __int64 BSFixedString_operator_assign_BSFixedString(void*);
+unsigned __int64 BSFixedString_operator_assign(void*);
 
 void UIMessage_SetMenuAndType(Object* apThis, void*, unsigned int auiArg2)
 {
-	unsigned __int64 r0 = BSFixedString_operator_assign_BSFixedString(&apThis->k8);
+	unsigned __int64 r0 = BSFixedString_operator_assign(&apThis->k8);
 	unsigned __int64 v0 = r0;
 	apThis->u10 = (unsigned int)auiArg2;
 }
 }   // namespace ns_UIMessage_SetMenuAndType
 
 // @f4 0x1420502b0
-namespace ns_UIMessage_ctor_void {
+namespace ns_UIMessage_ctor {
 struct Member8
 {
 	char data[0x8];
@@ -91,16 +91,16 @@ struct Object
 	unsigned int u10;
 };
 extern void* UIMessage_vftable[];
-void BSFixedString_ctor_void(void* apThis);
+void BSFixedString_ctor(void* apThis);
 
-Object* UIMessage_ctor_void(Object* apThis)
+Object* UIMessage_ctor(Object* apThis)
 {
 	apThis->pVtable = UIMessage_vftable;
-	BSFixedString_ctor_void(&apThis->k8);
+	BSFixedString_ctor(&apThis->k8);
 	apThis->u10 = 0xd;
 	return apThis;
 }
-}   // namespace ns_UIMessage_ctor_void
+}   // namespace ns_UIMessage_ctor
 
 // @f4 0x1420502e0
 namespace ns_UIMessage_scalar_deleting_dtor {
@@ -131,21 +131,21 @@ void* UIMessage_scalar_deleting_dtor(void** self, uint32_t flags) {
 }   // namespace ns_UIMessage_scalar_deleting_dtor
 
 // @f4 0x142050350
-namespace ns_UIMessage_QData_UIMessage {
+namespace ns_UIMessage_QData {
 class UIMessage;
 
-int UIMessage_QData_UIMessage(const UIMessage*)
+int UIMessage_QData(const UIMessage*)
 {
     return 0;
 }
-}   // namespace ns_UIMessage_QData_UIMessage
+}   // namespace ns_UIMessage_QData
 
 // @f4 0x142050360
-namespace ns_UIMessage_QData_UIMessage_2 {
+namespace ns_UIMessage_QData_2 {
 class UIMessage;
 
-int UIMessage_QData_UIMessage_2(const UIMessage*)
+int UIMessage_QData_2(const UIMessage*)
 {
     return 0;
 }
-}   // namespace ns_UIMessage_QData_UIMessage_2
+}   // namespace ns_UIMessage_QData_2

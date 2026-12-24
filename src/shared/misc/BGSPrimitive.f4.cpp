@@ -18,7 +18,7 @@ protected:static void UpdateInitState(char*,unsigned int*);
 public:static MemoryManager& GetSingleton(){if(MemoryManager_Instance_uiinitFence!=2)UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer),&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer;}
  void* Allocate(size_t,unsigned int,bool);
 };
-class ScopedMemoryContext {unsigned int previous;public:explicit ScopedMemoryContext(unsigned int value):previous(etMemContextS_2){etMemContextS_2=value;}~ScopedMemoryContext(){etMemContextS_2=previous;}};
+class ScopedMemoryContext {unsigned int previous;public:explicit ScopedMemoryContext(unsigned int value):previous(etMemContextS){etMemContextS=value;}~ScopedMemoryContext(){etMemContextS=previous;}};
 class NiPoint3 {
 public:float x,y,z;
  NiPoint3(){}NiPoint3(float ax,float ay,float az):x(ax),y(ay),z(az){}
@@ -55,13 +55,13 @@ BGSPrimitiveBox* BGSPrimitive::CreateBox(const NiPoint3& aSize,const NiColorA& a
 namespace ns_BGSPrimitive_CreateLine {
 // src: PC_PDB_2019 0x1401bc060
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern float fLinePrimitiveWidth_uValue_str;
 
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 
@@ -134,13 +134,13 @@ BGSPrimitiveLine* BGSPrimitive::CreateLine(float fLength, const NiColorA& aColor
 
 // @f4 0x1401bc170
 namespace ns_BGSPrimitive_CreateEllipsoid {
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 extern char BGSPrimitiveEllipsoid_vftable[];
 
 struct ContextGuard {
     int saved;
-    ContextGuard(int value) { saved = etMemContextS_2; etMemContextS_2 = value; }
-    ~ContextGuard() { etMemContextS_2 = saved; }
+    ContextGuard(int value) { saved = etMemContextS; etMemContextS = value; }
+    ~ContextGuard() { etMemContextS = saved; }
 };
 
 struct NiColorA {
@@ -219,11 +219,11 @@ class AutoMemContext
 {
 public:
     AutoMemContext(MEM_CONTEXT eContext, bool bUnknown, const char* pFile, int iLine)
-        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS_2))
+        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS))
     {
-        etMemContextS_2 = eContext;
+        etMemContextS = eContext;
     }
-    ~AutoMemContext() { etMemContextS_2 = eOldContext; }
+    ~AutoMemContext() { etMemContextS = eOldContext; }
 
     MEM_CONTEXT eOldContext;
 };
@@ -263,7 +263,7 @@ public:
     unsigned __int64 uiUnknown68;    // meaning unknown
 };
 
-extern const NiPoint3 NiPoint3_ZERO_2;  // all-zero point (zero-filled data)
+extern const NiPoint3 NiPoint3_ZERO;  // all-zero point (zero-filled data)
 extern const NiMatrix3 NiMatrix3_IDENTITY; // identity rotation (data holds the identity rows)
 
 class NiRefObject
@@ -376,7 +376,7 @@ public:
 BSPortal* BGSPrimitivePlane::MakePortal() const
 {
     AutoMemContext kContext(static_cast<MEM_CONTEXT>(0x1d), false, 0, 0);
-    return new BSPortal(NiPoint3_ZERO_2, NiPoint2(kHalfExtent.x, kHalfExtent.z), NiMatrix3_IDENTITY);
+    return new BSPortal(NiPoint3_ZERO, NiPoint2(kHalfExtent.x, kHalfExtent.z), NiMatrix3_IDENTITY);
 }
 }   // namespace ns_BGSPrimitivePlane_MakePortal
 

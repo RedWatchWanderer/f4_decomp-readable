@@ -117,7 +117,7 @@ struct TypeSource {
   }
 };
 struct VisitedSearch {};
-extern bool BSTBTreePolicy_Search_BSScriptCompiledScriptLoader(const void *, const BSFixedString &, VisitedSearch &);
+extern bool BSTBTreePolicy_Search_BSFixedString_BSTScrapSet(const void *, const BSFixedString &, VisitedSearch &);
 extern bool BSTSetBase_GetIsElement_BSFixedString(const void *, const BSFixedString &);
 class BuildReloadListFunctor {
 public:
@@ -136,7 +136,7 @@ private:
 // src: PC_PDB_2019 0x14274baa0
 void BuildReloadListFunctor::ProcessType(const BSFixedString &akScriptName) throw() {
   VisitedSearch noOp;
-  if (visitedRoot && BSTBTreePolicy_Search_BSScriptCompiledScriptLoader(visitedRoot, akScriptName, noOp))
+  if (visitedRoot && BSTBTreePolicy_Search_BSFixedString_BSTScrapSet(visitedRoot, akScriptName, noOp))
     return;
   BSTSmartPointer<ObjectTypeInfo> pscriptType;
   if (source->GetType(akScriptName, pscriptType)) {

@@ -165,7 +165,7 @@ public:
     };
 
     // src: PDB 1.10.155 (BSTScatterTableKernel<...>::NoOpFunctor for MagicEffectApplyFilterSet map; the shared map names a COMDAT sibling at 0x1413033c0)
-    static void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_3(const KeyType&, const ValueType&);
+    static void BSTScatterTableKernel_NoOpFunctor_MagicEffectApplyFilterSet(const KeyType&, const ValueType&);
     static void NoOpFunctor(const KeyType&, const ValueType&);
 
     unsigned int HashToIndex(unsigned int auiHashValue) const { return auiHashValue & (uiSize - 1); }
@@ -313,7 +313,7 @@ namespace GameScript
     }
 }
 
-// The magic-effect-apply filter map's NoOpFunctor shares 0x1413033c0 with a COMDAT sibling, so this instance's ClearImpl names its placeholder BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_3 (src: PDB 1.10.155).
+// The magic-effect-apply filter map's NoOpFunctor shares 0x1413033c0 with a COMDAT sibling, so this instance's ClearImpl names its placeholder BSTScatterTableKernel_NoOpFunctor_MagicEffectApplyFilterSet (src: PDB 1.10.155).
 template <>
 inline void BSTScatterTableBase<BSTScatterTableTraits<BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>,
                                                       BSTSmartPointer<GameScript::MagicEffectApplyFilterSet, BSTSmartPointerIntrusiveRefCount>,
@@ -327,7 +327,7 @@ inline void BSTScatterTableBase<BSTScatterTableTraits<BSTSmartPointer<BSScript::
                                                           BSTScatterTableDefaultKVStorage,
                                                           BSTScatterTableDefaultHashPolicy<BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> >,
                                                           BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<GameScript::MagicEffectApplyFilterSet, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage> >,
-                                                          8> >::BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_3,
+                                                          8> >::BSTScatterTableKernel_NoOpFunctor_MagicEffectApplyFilterSet,
               abFreeMemory);
 }
 
@@ -342,7 +342,7 @@ struct MagicEffectApplyListRemoveVisit
 };
 
 // src: PDB 1.10.155 (GameScript::GetFromMapCallAndClear<BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>, GameScript::MagicEffectApplyFilterSet, <lambda_f35a2c1823659d70a5bfee075af85a75> >)
-void GameScript_GetFromMapCallAndClear_BGSGameScriptCombatEventHandler_2(BSTHashMap<BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<GameScript::MagicEffectApplyFilterSet, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable>& arMap,
+void GameScript_GetFromMapCallAndClear_MagicEffectApplyFilterSet(BSTHashMap<BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<GameScript::MagicEffectApplyFilterSet, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable>& arMap,
                    const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>& arKeyToFind,
                    const MagicEffectApplyListRemoveVisit& aFunctor);
 
@@ -353,7 +353,7 @@ inline void GameScript::Internal::MagicEffectApplyRegistrationList::RemoveRegist
                                                                                        bool abMatchFilter)
 {
     const MagicEffectApplyListRemoveVisit visit = { ahCasterFilter, apEffectFilter, abMatchFilter };
-    GameScript_GetFromMapCallAndClear_BGSGameScriptCombatEventHandler_2(RegistrationMap, apObjToUnregister, visit);
+    GameScript_GetFromMapCallAndClear_MagicEffectApplyFilterSet(RegistrationMap, apObjToUnregister, visit);
 }
 
 // The lambda of GameScript::CombatEventHandler::UnregisterForMagicEffectApplyEvent, written out as the closure the compiler generates (its captures and
@@ -362,7 +362,7 @@ inline void GameScript::Internal::MagicEffectApplyRegistrationList::RemoveRegist
 struct UnregisterForMagicEffectApplyVisit
 {
     // src: PDB 1.10.155 (<lambda_72d6bda3dacde3747d0abf0b647580ac>::operator(); no shared-map name)
-    void lambda_72d6bda3_operator_call(const BSTSmartPointer<GameScript::Internal::MagicEffectApplyRegistrationList, BSTSmartPointerIntrusiveRefCount>& apEffectList) const
+    void BGSGameScriptCombatEventHandler_lambda_72d6bda3_operator_call(const BSTSmartPointer<GameScript::Internal::MagicEffectApplyRegistrationList, BSTSmartPointerIntrusiveRefCount>& apEffectList) const
     {
         apEffectList->RemoveRegistration(apObject, ahCasterFilter, apEffectFilter, abMatchFilter);
     }
@@ -374,7 +374,7 @@ struct UnregisterForMagicEffectApplyVisit
 };
 
 // src: PDB 1.10.155 (GameScript::GetFromMapCallAndClear<unsigned __int64, GameScript::Internal::MagicEffectApplyRegistrationList, <lambda_72d6bda3dacde3747d0abf0b647580ac> >)
-void GameScript_GetFromMapCallAndClear_BGSGameScriptCombatEventHandler_7(BSTHashMap<unsigned __int64, BSTSmartPointer<GameScript::Internal::MagicEffectApplyRegistrationList, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable>& arMap,
+void GameScript_GetFromMapCallAndClear_lambda_72d6bda3(BSTHashMap<unsigned __int64, BSTSmartPointer<GameScript::Internal::MagicEffectApplyRegistrationList, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable>& arMap,
                    const unsigned __int64& arKeyToFind,
                    const UnregisterForMagicEffectApplyVisit& aFunctor)
 {
@@ -385,7 +385,7 @@ void GameScript_GetFromMapCallAndClear_BGSGameScriptCombatEventHandler_7(BSTHash
         bool bEmpty = !pvalue;
         if (!bEmpty)
         {
-            aFunctor.lambda_72d6bda3_operator_call(pvalue);
+            aFunctor.BGSGameScriptCombatEventHandler_lambda_72d6bda3_operator_call(pvalue);
             bEmpty = pvalue->QEmpty();
         }
         if (bEmpty)

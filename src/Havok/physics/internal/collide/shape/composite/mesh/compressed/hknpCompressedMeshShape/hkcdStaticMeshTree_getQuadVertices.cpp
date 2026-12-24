@@ -115,7 +115,7 @@ template <class Config, class DataRun> struct hkcdStaticMeshTree : hkcdStaticMes
 typedef hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned, hkUint64, 11, 21>,
                            hknpCompressedMeshShapeTreeDataRun>
     MeshTree;
-extern const hkVector4f hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer;
+extern const hkVector4f hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_uint64;
 
 template <>
 // src: PC_PDB_2019 0x1415e6a50
@@ -134,7 +134,7 @@ int MeshTree::getQuadVertices(unsigned primitiveKey, hkVector4f *verticesOut) co
   decoder.m_firstSharedIndex = 0;
   decoder.m_sharedParms.offset = m_domain.m_min;
   decoder.m_sharedParms.scale.setSub(m_domain.m_max, m_domain.m_min);
-  decoder.m_sharedParms.scale.mul(hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer);
+  decoder.m_sharedParms.scale.mul(hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_uint64);
   decoder.setSection(sectionIndex);
   const Primitive &p = decoder.m_primitives[primitiveIndex];
   decoder.decodeVertex(p.m_indices[0], verticesOut[0]);

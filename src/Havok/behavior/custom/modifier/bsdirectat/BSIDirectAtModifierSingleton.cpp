@@ -18,14 +18,14 @@ DispatchObject* BSIDirectAtModifierSingleton_ctor(DispatchObject* self)
 
 // @f4 0x141739890
 namespace ns_BSIDirectAtModifierSingleton_dtor {
-struct C141739890 {
+struct LocalC {
     char* vptr;               // 0x00
 };
 
 // src: reasoned - constructor/destructor step that installs a vtable
 extern "C" char BSIDirectAtModifierSingleton_vftable;
 
-void BSIDirectAtModifierSingleton_dtor(C141739890* self)
+void BSIDirectAtModifierSingleton_dtor(LocalC* self)
 {
     self->vptr = &BSIDirectAtModifierSingleton_vftable;
 }

@@ -56,11 +56,11 @@ protected:
 extern void SoundMessageList_dtor(SoundMessageList *);
 inline SoundMessageList::~SoundMessageList() { SoundMessageList_dtor(this); }
 extern SoundMessageList DeferredMessages;
-extern BSSpinLock MessageSpinLock_2;
+extern BSSpinLock MessageSpinLock;
 enum MEM_CONTEXT { MC_AUDIO = 47 };
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 extern unsigned S11_BSAudioManager;
-extern uint64_t uilastUpdateTime_BSAudioManager;
+extern uint64_t uilastUpdateTime;
 
 struct SoundNode {
   BSGameSound *entries[6];
@@ -95,15 +95,15 @@ struct RefreshEach {
 };
 extern FadeTable VolumeFadeMap_at_8, CategoryFadeMap_at_8, CategoryChangeCrossfadeM_at_8;
 // Each fade table receives a callback with references to its update state.
-extern void BSTScatterTableBase_ConditionalRemoveImpl_lambda_1c3be51a(FadeTable *, const UpdateFade &);
+extern void BSTScatterTableBase_ConditionalRemoveImpl_VolumeFadeDesc(FadeTable *, const UpdateFade &);
 // The arena initializes its heap before the root allocation.
 extern void BSTObjectArenaScrapAllocBase_ctor(BSTObjectArenaScrapAllocBase *);
-extern void BSTScatterTableBase_ConditionalRemoveImpl_lambda_3aa5bda0(FadeTable *, const UpdateCategory &);
-extern void BSTScatterTableBase_ConditionalRemoveImpl_lambda_003f823b(FadeTable *, const UpdateCategory &);
+extern void BSTScatterTableBase_ConditionalRemoveImpl_BSISoundCategory(FadeTable *, const UpdateCategory &);
+extern void BSTScatterTableBase_ConditionalRemoveImpl_CategoryChangeCrossfade(FadeTable *, const UpdateCategory &);
 // The child visitor returns one to continue.
-extern int BSTBTreePolicy_IterateNode_BSAudioManager(const SoundNode *, const RefreshEach &);
+extern int BSTBTreePolicy_IterateNode_BSGameSound(const SoundNode *, const RefreshEach &);
 // Both traversal exits destroy the same set.
-extern void BSTBTreePolicy_dtor_BSAudioManager(SoundSet *);
+extern void BSTBTreePolicy_dtor_BSGameSound(SoundSet *);
 
 class AutoMemContext {
 public:
@@ -113,11 +113,11 @@ public:
     Enter(memContext, overridable, apFile, aiLine);
   }
   void Enter(MEM_CONTEXT memContext, bool, const char *, int) {
-    iOldMemContext = etMemContextS_2;
-    etMemContextS_2 = memContext;
+    iOldMemContext = etMemContextS;
+    etMemContextS = memContext;
   }
   ~AutoMemContext() { Leave(); }
-  void Leave() { etMemContextS_2 = iOldMemContext; }
+  void Leave() { etMemContextS = iOldMemContext; }
 };
 // src: PC_PDB_2019 0x141acdf00
 void BSAudioManager::ProcessMessages() {
@@ -144,32 +144,32 @@ void BSAudioManager::ProcessMessages() {
     }
     if (!stop) {
       unsigned thread = GetCurrentThreadId();
-      if (MessageSpinLock_2.owningThread == thread) {
-        _InterlockedIncrement((long *)&MessageSpinLock_2.lockCount);
+      if (MessageSpinLock.owningThread == thread) {
+        _InterlockedIncrement((long *)&MessageSpinLock.lockCount);
       } else {
         BSSafeSleep waiter;
-        while (_InterlockedCompareExchange((long *)&MessageSpinLock_2.lockCount, 1, 0)) {
+        while (_InterlockedCompareExchange((long *)&MessageSpinLock.lockCount, 1, 0)) {
           waiter.Sleep();
         }
-        MessageSpinLock_2.owningThread = thread;
+        MessageSpinLock.owningThread = thread;
         _mm_mfence();
       }
       iMessageListIndex = (iMessageListIndex - 1) & 1;
       iMessageProcessingListIndex = (iMessageListIndex - 1) & 1;
-      MessageSpinLock_2.Unlock();
+      MessageSpinLock.Unlock();
       while ((pmsg = pGarbageMessages->Pop()) != 0)
         FreeMessage(pmsg);
     }
   }
   if (!(S11_BSAudioManager & 1)) {
     S11_BSAudioManager |= 1;
-    uilastUpdateTime_BSAudioManager = GetTickCount64();
+    uilastUpdateTime = GetTickCount64();
   }
   uint64_t now = GetTickCount64();
-  uint64_t uideltaMS = now - uilastUpdateTime_BSAudioManager;
-  uilastUpdateTime_BSAudioManager = now;
+  uint64_t uideltaMS = now - uilastUpdateTime;
+  uilastUpdateTime = now;
   UpdateFade fade = {this, &uideltaMS};
-  BSTScatterTableBase_ConditionalRemoveImpl_lambda_1c3be51a(&VolumeFadeMap_at_8, fade);
+  BSTScatterTableBase_ConditionalRemoveImpl_VolumeFadeDesc(&VolumeFadeMap_at_8, fade);
   SoundSet soundsToTouch;
   BSTObjectArenaScrapAllocBase_ctor(&soundsToTouch);
   soundsToTouch.size = 0;
@@ -181,9 +181,9 @@ void BSAudioManager::ProcessMessages() {
   node->children[0] = 0;
   soundsToTouch.root = node;
   UpdateCategory category = {&uideltaMS, this, &soundsToTouch};
-  BSTScatterTableBase_ConditionalRemoveImpl_lambda_3aa5bda0(&CategoryFadeMap_at_8, category);
+  BSTScatterTableBase_ConditionalRemoveImpl_BSISoundCategory(&CategoryFadeMap_at_8, category);
   UpdateCategory sound = {&uideltaMS, this, &soundsToTouch};
-  BSTScatterTableBase_ConditionalRemoveImpl_lambda_003f823b(&CategoryChangeCrossfadeM_at_8, sound);
+  BSTScatterTableBase_ConditionalRemoveImpl_CategoryChangeCrossfade(&CategoryChangeCrossfadeM_at_8, sound);
   const RefreshSoundVolume refresh = {};
   RefreshEach visitor = {&refresh};
   node = soundsToTouch.root;
@@ -192,15 +192,15 @@ void BSAudioManager::ProcessMessages() {
     BSGameSound **entry = node->entries;
     SoundNode **child = node->children;
     do {
-      if (*child && BSTBTreePolicy_IterateNode_BSAudioManager(*child, visitor) != 1)
+      if (*child && BSTBTreePolicy_IterateNode_BSGameSound(*child, visitor) != 1)
         goto finishedRefresh; // A stopped visitor skips the last child but still releases the tree.
       (*entry)->SetVolume((*entry)->fCurrentVolume);
       ++entry;
       ++child;
     } while (--remaining);
     if (*child)
-      BSTBTreePolicy_IterateNode_BSAudioManager(*child, visitor);
+      BSTBTreePolicy_IterateNode_BSGameSound(*child, visitor);
   }
 finishedRefresh:
-  BSTBTreePolicy_dtor_BSAudioManager(&soundsToTouch);
+  BSTBTreePolicy_dtor_BSGameSound(&soundsToTouch);
 }

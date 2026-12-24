@@ -96,9 +96,9 @@ struct Member
     void* value;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_52;
-extern void* BSTSingletonSDMBase_pinstanceS_254;
-extern const char string_1027[];
+extern void* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
+extern void* BSTSingletonSDMBase_pinstanceS_MenuCursor;
+extern const char str_root1_Cursor_mc[];
 void BSScaleformManager_LoadMovie(void* manager, MenuBase_GameMenuBase_ctor*, Movie**, const char*, const char*, int, float);
 void* InterfaceStrings_QCursorMenu() throw();
 const char* BSFixedString_QString(void* string) throw();
@@ -117,10 +117,10 @@ public:
 CursorMenu::CursorMenu()
 {
     const char* name = BSFixedString_QString(InterfaceStrings_QCursorMenu());
-    const char* path = string_1027;
-    BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_52, this, &movie, name, path, 1, 0.0f);
+    const char* path = str_root1_Cursor_mc;
+    BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_BSScaleformManager, this, &movie, name, path, 1, 0.0f);
     movie->SetPause(1);
-    MenuCursor_RegisterCursor(BSTSingletonSDMBase_pinstanceS_254);
+    MenuCursor_RegisterCursor(BSTSingletonSDMBase_pinstanceS_MenuCursor);
     menuFlags |= 0x2800800;
     field64 = 0x14;
     CursorMenu_RefreshInputContext(this);
@@ -132,16 +132,16 @@ CursorMenu::CursorMenu()
 namespace ns_CursorMenu_dtor {
 void MenuCursor_UnregisterCursor(char*);
 void GameMenuBase_dtor(char*);
-extern char CursorMenu_vftable[];
-extern char CursorMenu_vftable_2[];
-extern char* BSTSingletonSDMBase_pinstanceS_254;
+extern char CursorMenu_vftable_SWFToCodeFunctionHandler[];
+extern char CursorMenu_vftable_BSInputEventUser[];
+extern char* BSTSingletonSDMBase_pinstanceS_MenuCursor;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void CursorMenu_dtor(char* arg0)
 {
-    *reinterpret_cast<char**>(arg0) = CursorMenu_vftable;
-    *reinterpret_cast<char**>((arg0 + 0x10)) = CursorMenu_vftable_2;
-    char* value1 = BSTSingletonSDMBase_pinstanceS_254;
+    *reinterpret_cast<char**>(arg0) = CursorMenu_vftable_SWFToCodeFunctionHandler;
+    *reinterpret_cast<char**>((arg0 + 0x10)) = CursorMenu_vftable_BSInputEventUser;
+    char* value1 = BSTSingletonSDMBase_pinstanceS_MenuCursor;
     if (value1 != 0) {
         MenuCursor_UnregisterCursor(value1);
     }
@@ -232,7 +232,7 @@ public:
     bool PopInputContext(UserEvents::INPUT_CONTEXT_ID context);
 };
 // The control map.  src: PC_PDB_2019 (ControlMap* pinstanceS)
-extern ControlMap* BSTSingletonSDMBase_pinstanceS_84;
+extern ControlMap* BSTSingletonSDMBase_pinstanceS_ControlMap;
 
 // The HUD's colour kinds.  src: PC_PDB_2019 (enum name)
 enum HUDColorTypes {
@@ -338,7 +338,7 @@ UI_MESSAGE_RESULTS CursorMenu::ProcessMessage(UIMessage& arMessage)
             }
         }
     } else if (arMessage.eType == kMessage_Hide) {
-        while (BSTSingletonSDMBase_pinstanceS_84->PopInputContext(UserEvents::kContext_Cursor)) {
+        while (BSTSingletonSDMBase_pinstanceS_ControlMap->PopInputContext(UserEvents::kContext_Cursor)) {
         }
     } else if (arMessage.eType == kMessage_Update && arMessage.Menu == InterfaceStrings::QCursorMenu()) {
         RefreshInputContext();
@@ -359,14 +359,14 @@ uint8_t ControlMap_IsEventDefined(char*, char*);
 void ControlMap_PushInputContext(char*, uint32_t);
 extern char atexit_UserEvents_QCursor_CursorStr[];
 extern char UserEvents_QCursor_CursorStr[];
-extern char* BSTSingletonSDMBase_pinstanceS_84;
+extern char* BSTSingletonSDMBase_pinstanceS_ControlMap;
 extern uint32_t UserEvents_QCursor_local_static_guard;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void CursorMenu_RefreshInputContext()
 {
     for (;;) {
-        char* value1 = BSTSingletonSDMBase_pinstanceS_84;
+        char* value1 = BSTSingletonSDMBase_pinstanceS_ControlMap;
         uint8_t result2 = ControlMap_PopInputContext(value1, 4);
         if (result2 == 0) {
             break;
@@ -380,10 +380,10 @@ void CursorMenu_RefreshInputContext()
         BSFixedString_ctor_char(UserEvents_QCursor_CursorStr, "Cursor");
         atexit_atonexit(atexit_UserEvents_QCursor_CursorStr);
     }
-    char* value8 = BSTSingletonSDMBase_pinstanceS_84;
+    char* value8 = BSTSingletonSDMBase_pinstanceS_ControlMap;
     uint8_t result9 = ControlMap_IsEventDefined(value8, UserEvents_QCursor_CursorStr);
     if (result9 == 0) {
-        char* value10 = BSTSingletonSDMBase_pinstanceS_84;
+        char* value10 = BSTSingletonSDMBase_pinstanceS_ControlMap;
         ControlMap_PushInputContext(value10, 4);
     }
 }
@@ -391,14 +391,14 @@ void CursorMenu_RefreshInputContext()
 
 // @f4 0x14126aea0
 namespace ns_CursorMenu_UpdateCustomRenderer {
-uint64_t BSFixedString_operator_assign_BSFixedString(uint64_t, uint64_t);
+uint64_t BSFixedString_operator_assign(uint64_t, uint64_t);
 
 void CursorMenu_UpdateCustomRenderer(uint64_t arg1, uint64_t arg2)
 {
     if (!(arg2 == 0)) {
         const uint32_t value151 = *reinterpret_cast<const uint32_t*>(arg2 + 0x28);
         if (!((value151 & (1u << 16)) == 0)) {
-            BSFixedString_operator_assign_BSFixedString((arg1 + 0x48), (arg2 + 0x20));
+            BSFixedString_operator_assign((arg1 + 0x48), (arg2 + 0x20));
             if (!((value151 & (1u << 15)) == 0)) {
                 *reinterpret_cast<uint32_t*>(arg1 + 0x58) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x58) | 0x8000);
             } else {
@@ -412,7 +412,7 @@ void CursorMenu_UpdateCustomRenderer(uint64_t arg1, uint64_t arg2)
 // @f4 0x14126af00
 namespace ns_TMenuFactory_CursorMenu_g_pCursorMenuNameA_ctor {
 extern unsigned char g_pCursorMenuNameA[];
-extern void* BSTSingletonSDMBase_pinstanceS_26;
+extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern unsigned char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer[];
 
 void TMenuFactory_CursorMenu_g_pCursorMenuNameA_CreateMenu();
@@ -421,10 +421,10 @@ void UI_RegisterMenu(void*, void*, void (*)(), void*);
 
 void* TMenuFactory_CursorMenu_g_pCursorMenuNameA_ctor(void* object, void* object2)
 {
-    if (BSTSingletonSDMBase_pinstanceS_26 == 0) {
-        BSTSingletonSDMBase_pinstanceS_26 = UI_ctor(BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
+    if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer == 0) {
+        BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
     }
-    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_26, g_pCursorMenuNameA, TMenuFactory_CursorMenu_g_pCursorMenuNameA_CreateMenu, object2);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, g_pCursorMenuNameA, TMenuFactory_CursorMenu_g_pCursorMenuNameA_CreateMenu, object2);
     return object;
 }
 }   // namespace ns_TMenuFactory_CursorMenu_g_pCursorMenuNameA_ctor
@@ -432,8 +432,8 @@ void* TMenuFactory_CursorMenu_g_pCursorMenuNameA_ctor(void* object, void* object
 // @f4 0x14126af70
 namespace ns_CursorMenu_scalar_deleting_dtor {
 // vftables of CursorMenu (src: RTTI): primary, and the one at +0x10.
-extern const void* const CursorMenu_vftable[];
-extern const void* const CursorMenu_vftable_2[];
+extern const void* const CursorMenu_vftable_SWFToCodeFunctionHandler[];
+extern const void* const CursorMenu_vftable_BSInputEventUser[];
 
 struct OwnedObject {
     virtual void DeleteThis(uint32_t flags);
@@ -456,30 +456,30 @@ struct MenuAllocator {
     virtual void Free(void* menu);
 };
 extern MenuAllocator* Scaleform_Memory_pGlobalHeap;
-extern void* BSTSingletonSDMBase_pinstanceS_254;
+extern void* BSTSingletonSDMBase_pinstanceS_MenuCursor;
 void MenuCursor_UnregisterCursor(void* object);
 
 // Stand-in for CursorMenu.
-struct CursorMenu14126af70 {
+struct LocalCursorMenu {
     const void* const* vftable;        // 00
     char pad08[8];
     const void* const* secondVftable;  // 10
     char pad18[0xc8];
     OwnedObject* cursor;      // E0
 
-    CursorMenu14126af70* CursorMenu_scalar_deleting_dtor(uint32_t flags);
+    LocalCursorMenu* CursorMenu_scalar_deleting_dtor(uint32_t flags);
 };
 // IMenu destructor.
-void GameMenuBase_dtor(CursorMenu14126af70* menu);
+void GameMenuBase_dtor(LocalCursorMenu* menu);
 
 // src: RTTI - CursorMenu, virtual function slot 0: scalar deleting destructor.
-CursorMenu14126af70* CursorMenu14126af70::CursorMenu_scalar_deleting_dtor(uint32_t flags)
+LocalCursorMenu* LocalCursorMenu::CursorMenu_scalar_deleting_dtor(uint32_t flags)
 {
-    vftable = CursorMenu_vftable;
-    secondVftable = CursorMenu_vftable_2;
-    if (BSTSingletonSDMBase_pinstanceS_254 != NULL)
+    vftable = CursorMenu_vftable_SWFToCodeFunctionHandler;
+    secondVftable = CursorMenu_vftable_BSInputEventUser;
+    if (BSTSingletonSDMBase_pinstanceS_MenuCursor != NULL)
     {
-        MenuCursor_UnregisterCursor(BSTSingletonSDMBase_pinstanceS_254);
+        MenuCursor_UnregisterCursor(BSTSingletonSDMBase_pinstanceS_MenuCursor);
     }
     if (cursor != NULL)
     {
@@ -500,7 +500,7 @@ struct MenuRegistry;
 struct MenuRegistryStorage;
 struct CursorMenu;
 
-extern MenuRegistry* BSTSingletonSDMBase_pinstanceS_26;
+extern MenuRegistry* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern MenuRegistryStorage BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
 
 MenuRegistry* UI_ctor(MenuRegistryStorage* storage);
@@ -509,9 +509,9 @@ void UI_RegisterMenu(MenuRegistry* registry, const char* name, CursorMenu* (*cre
 
 void init_g_CursorMenuFactory()
 {
-    MenuRegistry* registry = BSTSingletonSDMBase_pinstanceS_26;
+    MenuRegistry* registry = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     if (!registry)
-        BSTSingletonSDMBase_pinstanceS_26 = registry = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
+        BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = registry = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
 
     UI_RegisterMenu(registry, "CursorMenu", TMenuFactory_CursorMenu_g_pCursorMenuNameA_CreateMenu, 0);
 }

@@ -130,14 +130,14 @@ public:
     }
 };
 
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 
 struct MemoryContext {
     unsigned previous;
-    explicit MemoryContext(unsigned id) : previous(etMemContextS_2) {
-        etMemContextS_2 = id;
+    explicit MemoryContext(unsigned id) : previous(etMemContextS) {
+        etMemContextS = id;
     }
-    ~MemoryContext() { etMemContextS_2 = previous; }
+    ~MemoryContext() { etMemContextS = previous; }
 };
 
 struct GraphArray {

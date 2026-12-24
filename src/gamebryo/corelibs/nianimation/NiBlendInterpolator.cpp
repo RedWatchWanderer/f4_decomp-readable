@@ -933,7 +933,7 @@ public:
   long m_uiRefCount;
 };
 
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned int &aiCRC, unsigned __int64 auiData, unsigned int aInitialValue);
+extern void BSCRC32_GenerateCRC_uint64(unsigned int &aiCRC, unsigned __int64 auiData, unsigned int aInitialValue);
 extern void NiObject_ProcessClone(NiObject *self, NiCloningProcess &kCloning);
 class NiCloningProcess {
 public:
@@ -950,7 +950,7 @@ public:
 
   Node *Find(NiObject *const &key) const {
     unsigned hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, reinterpret_cast<unsigned __int64>(key), 0);
+    BSCRC32_GenerateCRC_uint64(hash, reinterpret_cast<unsigned __int64>(key), 0);
     Node *found = 0;
     if (entries) {
       Node *node = entries + (hash & (capacity - 1));
@@ -1145,7 +1145,7 @@ void NiBlendInterpolator::GuaranteeTimeRange(float fStartTime, float fEndTime)
 }   // namespace ns_NiBlendInterpolator_GuaranteeTimeRange
 
 // @f4 0x141c2aaa0
-namespace ns_NiBlendInterpolator_ctor_void {
+namespace ns_NiBlendInterpolator_ctor {
 // The base interpolator constructor and the blend interpolator's vtable.
 extern "C" void NiInterpolator_ctor(void* self);
 extern "C" char NiBlendInterpolator_vftable;
@@ -1170,7 +1170,7 @@ struct BlendLayout {
     float highEaseSpinner;         // 0x40
 };
 
-BlendLayout* NiBlendInterpolator_ctor_void(BlendLayout* self)
+BlendLayout* NiBlendInterpolator_ctor(BlendLayout* self)
 {
     NiInterpolator_ctor(self);
     self->vtable = &NiBlendInterpolator_vftable;
@@ -1187,7 +1187,7 @@ BlendLayout* NiBlendInterpolator_ctor_void(BlendLayout* self)
     self->highEaseSpinner = -FLT_MAX;
     return self;
 }
-}   // namespace ns_NiBlendInterpolator_ctor_void
+}   // namespace ns_NiBlendInterpolator_ctor
 
 // @f4 0x141c2aef0
 namespace ns_NiBlendInterpolator_InterpArrayItem_LoadBinary {
@@ -1389,7 +1389,7 @@ void NiBinaryStreamSave_NiTFlags_unsigned_char_NiBlendInterpolator(Stream* apThi
 }   // namespace ns_NiBinaryStreamSave_NiTFlags_unsigned_char_NiBlendInterpolator
 
 // @f4 0x141c2b230
-namespace ns_NiStreamLoadBinary_char_NiStream_char {
+namespace ns_NiStreamLoadBinary_char_NiStream {
 // A Gamebryo byte stream.  src: RTTI
 class NiBinaryStream {
 public:
@@ -1472,7 +1472,7 @@ void NiStreamLoadBinary<char>(NiStream& stream, char& value)
 {
     NiBinaryStreamLoad(*stream.input, &value, 1);
 }
-}   // namespace ns_NiStreamLoadBinary_char_NiStream_char
+}   // namespace ns_NiStreamLoadBinary_char_NiStream
 
 // @f4 0x141c2b260
 namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_char_NiBlendInterpolator {
@@ -1571,7 +1571,7 @@ void NiStreamLoadBinary<NiTFlags<uint8_t, NiBlendInterpolator>>(NiStream& stream
 }   // namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_char_NiBlendInterpolator
 
 // @f4 0x141c2b290
-namespace ns_NiStreamSaveBinary_char_NiStream_char {
+namespace ns_NiStreamSaveBinary_char_NiStream {
 // A Gamebryo byte stream.  src: RTTI
 class NiBinaryStream {
 public:
@@ -1654,7 +1654,7 @@ void NiStreamSaveBinary<char>(NiStream& stream, char& value)
 {
     NiBinaryStreamSave(*stream.output, &value, 1);
 }
-}   // namespace ns_NiStreamSaveBinary_char_NiStream_char
+}   // namespace ns_NiStreamSaveBinary_char_NiStream
 
 // @f4 0x141c2b2c0
 namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_char_NiBlendInterpolator {

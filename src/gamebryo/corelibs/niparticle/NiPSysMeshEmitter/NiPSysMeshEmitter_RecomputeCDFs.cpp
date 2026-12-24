@@ -141,12 +141,12 @@ public:
 
 extern BSFixedString BSPositionData_TagS;
 extern const __m128 DirectX_g_XMInfinity;
-extern const char string_1948[];
+extern const char str_NiPSysMeshEmitter_RecomputeCDFs_Geometry[];
 namespace BSCoreMessage { void Assert(const char* apMessage, ...); }
 
 // Existing member ABIs whose declarations are not in the generic shared array header.
 bool BSTArray_float_BSTArrayHeapAllocator_SetSize(BSTArray<float, BSTArrayHeapAllocator>*, unsigned int);
-bool BSTArray_SetSize_NiPSysMeshEmitter(BSTArray<BSTArray<float, BSTArrayHeapAllocator>, BSTArrayHeapAllocator>*, unsigned int);
+bool BSTArray_SetSize_float(BSTArray<BSTArray<float, BSTArrayHeapAllocator>, BSTArrayHeapAllocator>*, unsigned int);
 
 namespace {
 // Q14: the three half-float components of a position written into a 16-byte aligned point
@@ -201,7 +201,7 @@ void NiPSysMeshEmitter::RecomputeCDFs()
     using namespace DirectX;
     unsigned int geometryCount = m_kGeomEmitterArray.m_usSize;
     if (TriangleAreaCDF.size < geometryCount)
-        BSTArray_SetSize_NiPSysMeshEmitter(&TriangleAreaCDF, geometryCount);
+        BSTArray_SetSize_float(&TriangleAreaCDF, geometryCount);
     for (unsigned int i = 0; i < geometryCount; ++i)
     {
         BSTriShape* shape = m_kGeomEmitterArray.m_pBase[i];
@@ -214,7 +214,7 @@ void NiPSysMeshEmitter::RecomputeCDFs()
             shape->GetExtraData(BSPositionData_TagS));
         if (!extra)
         {
-            BSCoreMessage::Assert(string_1948, shape, shape->m_kName.QString());
+            BSCoreMessage::Assert(str_NiPSysMeshEmitter_RecomputeCDFs_Geometry, shape, shape->m_kName.QString());
             memset(cdf.QBuffer(), 0, cdf.size * sizeof(float));
         }
         else

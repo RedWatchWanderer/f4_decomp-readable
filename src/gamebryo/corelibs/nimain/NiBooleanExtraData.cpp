@@ -5,6 +5,7 @@
 #include "BSFixedString.h"
 #include "NiObject.h"
 #include "Setting.h"
+#include <xmmintrin.h>
 
 // @f4 0x141bd0330
 namespace ns_NiBooleanExtraData_CopyMembers {
@@ -259,11 +260,11 @@ struct Object
 	unsigned char uiValue;
 };
 extern void* NiBooleanExtraData_vftable[];
-void NiExtraData_ctor_void(Object* apThis);
+void NiExtraData_ctor(Object* apThis);
 
 Object* NiBooleanExtraData_ctor(Object* apThis)
 {
-	NiExtraData_ctor_void(apThis);
+	NiExtraData_ctor(apThis);
 	apThis->pVtable = NiBooleanExtraData_vftable;
 	apThis->uiValue = 0;
 	return apThis;
@@ -319,3 +320,18 @@ const NiRTTI* NiBooleanExtraData::GetRTTI() const
     return &NiBooleanExtraData_ms_RTTI;
 }
 }   // namespace ns_NiBooleanExtraData_GetRTTI
+
+// @f4 0x142aefe50
+namespace ns_init_NiBooleanExtraData_ms_RTTI {
+struct TypeRegistration;
+struct TypeInfo;
+extern TypeRegistration NiBooleanExtraData_ms_RTTI;
+extern TypeInfo NiExtraData_ms_RTTI;
+void NiRTTI_ctor(TypeRegistration* registration, const char* name, TypeInfo* info);
+
+// Registers the NiBooleanExtraData type by name.  src: STRING "NiBooleanExtraData"
+void init_NiBooleanExtraData_ms_RTTI()
+{
+    NiRTTI_ctor(&NiBooleanExtraData_ms_RTTI, "NiBooleanExtraData", &NiExtraData_ms_RTTI);
+}
+}   // namespace ns_init_NiBooleanExtraData_ms_RTTI

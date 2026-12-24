@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141dde680
-namespace ns_hclCharacterUtils_getTransformSetTransformUsage_hclClothState_u_int_hkBitField_hkBitField_hkBitField {
+namespace ns_hclCharacterUtils_getTransformSetTransformUsage_hclClothState {
 class hkBitField {
 public:
     hkArray<hkUint32> m_words;
@@ -41,8 +41,8 @@ public:
     static hkBool getTransformSetTransformUsage(const hclClothState*, unsigned, hkBitField&, hkBitField&, hkBitField&);
 };
 
-extern const char string_2006[];
-extern const char string_2005[];
+extern const char str_Did_not_get_the_cloth_instance_s_transfo[];
+extern const char str_Utilities_Character_hclCharacterUtils_cp[];
 extern int hkError_messageWarning(int id, const char* description, const char* file, int line);
 
 // src: PC_PDB_2019 0x141dde680
@@ -64,8 +64,8 @@ hkBool hclCharacterUtils::getTransformSetTransformUsage(const hclClothState* clo
                     {
                         char assertBuf[512];
                         hkErrStream ostr(assertBuf, sizeof(assertBuf));
-                        ostr << string_2006;
-                        hkError_messageWarning(0xabbadcae, assertBuf, string_2005, 349);
+                        ostr << str_Did_not_get_the_cloth_instance_s_transfo;
+                        hkError_messageWarning(0xabbadcae, assertBuf, str_Utilities_Character_hclCharacterUtils_cp, 349);
                     }
                     return false;
                 }
@@ -79,4 +79,4 @@ hkBool hclCharacterUtils::getTransformSetTransformUsage(const hclClothState* clo
     }
     return false;
 }
-}   // namespace ns_hclCharacterUtils_getTransformSetTransformUsage_hclClothState_u_int_hkBitField_hkBitField_hkBitField
+}   // namespace ns_hclCharacterUtils_getTransformSetTransformUsage_hclClothState

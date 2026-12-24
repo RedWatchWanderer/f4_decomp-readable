@@ -89,16 +89,16 @@ class BSTGlobalEvent::EventSource : public BSTSingletonSDM<EventSource<Event>, :
 BSTGlobalEvent::EventSource<MeleeAttackJustReleasedEvent >* BSTGlobalEvent_EventSource_MeleeAttackJustReleasedEvent_ctor(void* storage,
                                                                     BSTGlobalEvent::KillSDMEventSource* killSDMSource);
 
-extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_8;  // the singleton
-extern BSTGlobalEvent::EventSource<MeleeAttackJustReleasedEvent >* BSTSingletonSDMBase_pinstanceS_128;  // the singleton of this event's source
-extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_29[13];  // its static buffer
+extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;  // the singleton
+extern BSTGlobalEvent::EventSource<MeleeAttackJustReleasedEvent >* BSTSingletonSDMBase_pinstanceS_MeleeAttackJustReleasedEvent;  // the singleton of this event's source
+extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_MeleeAttackJustReleasedEvent[13];  // its static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
 void BSTGlobalEvent::RegisterSink<MeleeAttackJustReleasedEvent >(BSTEventSink<MeleeAttackJustReleasedEvent >* sink)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_128) {
-        BSTSingletonSDMBase_pinstanceS_128 = BSTGlobalEvent_EventSource_MeleeAttackJustReleasedEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_29, &BSTSingletonSDMBase_pinstanceS_8->killSDMSource);
+    if (!BSTSingletonSDMBase_pinstanceS_MeleeAttackJustReleasedEvent) {
+        BSTSingletonSDMBase_pinstanceS_MeleeAttackJustReleasedEvent = BSTGlobalEvent_EventSource_MeleeAttackJustReleasedEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_MeleeAttackJustReleasedEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->killSDMSource);
     }
-    BSTSingletonSDMBase_pinstanceS_128->RegisterSink(sink);
+    BSTSingletonSDMBase_pinstanceS_MeleeAttackJustReleasedEvent->RegisterSink(sink);
 }

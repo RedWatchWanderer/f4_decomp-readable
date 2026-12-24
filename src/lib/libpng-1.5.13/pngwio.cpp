@@ -13,16 +13,16 @@ struct Object
 };
 
 // Reports a fatal writer error.  src: reasoned name
-extern "C" __declspec(noreturn) void png_error_2(Object* self, const char* message);
+extern "C" __declspec(noreturn) void png_error(Object* self, const char* message);
 
 // Calls the object's write function, or reports a missing one.  src: reasoned name
-void png_write_data_2(Object* self)
+void png_write_data(Object* self)
 {
     void (*fn)(Object*) = self->field120;
     if (fn != NULL)
         fn(self);
     else
-        png_error_2(self, "Call to NULL write function");
+        png_error(self, "Call to NULL write function");
 }
 }   // namespace ns_png_write_data
 
@@ -35,7 +35,7 @@ struct Object {
     void (*func)();
 };
 
-void png_flush_2(Object* obj, Tag)
+void png_flush(Object* obj, Tag)
 {
     if (obj->func != 0)
     {
@@ -79,22 +79,22 @@ struct Tag {};
 
 // src: PC_PDB_2019 0x142465580 (declaration types; members are read and written at byte offsets)
 
-extern uint8_t png_default_write_data_2[];
+extern uint8_t png_default_write_data[];
 extern uint8_t png_default_flush_address[];
-extern uint8_t string_2663[];
-void png_warning_2(uint8_t*, uint8_t*);
+extern uint8_t str_Can_t_set_both_read_data_fn_and_write_da[];
+void png_warning(uint8_t*, uint8_t*);
 
-void png_set_write_fn_2(uint8_t* a0, uint64_t a1, uint64_t a2, uint64_t a3, Tag)
+void png_set_write_fn(uint8_t* a0, uint64_t a1, uint64_t a2, uint64_t a3, Tag)
 {
     uint64_t t0;
     if (((uint64_t)a0 != (uint64_t)0)) {
         *(uint64_t*)(a0 + 0x130) = a1;
-        *(uint64_t*)(a0 + 0x120) = ((a2 != (uint64_t)0) ? a2 : (uint64_t)png_default_write_data_2);
+        *(uint64_t*)(a0 + 0x120) = ((a2 != (uint64_t)0) ? a2 : (uint64_t)png_default_write_data);
         t0 = *(uint64_t*)(a0 + 0x128);
         *(uint64_t*)(a0 + 0x2a0) = ((a3 != (uint64_t)0) ? a3 : (uint64_t)png_default_flush_address);
         if ((t0 != (uint64_t)0)) {
             *(uint64_t*)(a0 + 0x128) = (uint64_t)0;
-            png_warning_2(a0, string_2663);
+            png_warning(a0, str_Can_t_set_both_read_data_fn_and_write_da);
         }
     }
 }

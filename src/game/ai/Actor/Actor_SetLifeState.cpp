@@ -157,8 +157,8 @@ enum ACTOR_LIFE_STATE {
 };
 
 struct MemoryContextTracker {
-    explicit MemoryContextTracker(uint32_t auiContext) : uiSavedContext(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextTracker() { etMemContextS_2 = uiSavedContext; }
+    explicit MemoryContextTracker(uint32_t auiContext) : uiSavedContext(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextTracker() { etMemContextS = uiSavedContext; }
 
     uint32_t uiSavedContext;
 };
@@ -393,8 +393,8 @@ extern float fBleedoutRate_uValue_str;
 extern float fEssentialDeathTime_uValue_str;
 extern float fEssentialCompanionDeathTime_uValue_str;
 extern const char* sBleedingOutMessage_uValue_str;
-extern SubtitleManager* BSTSingletonSDMBase_pinstanceS_38;
-extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_6;
+extern SubtitleManager* BSTSingletonSDMBase_pinstanceS_SubtitleManager;
+extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern Actor* TESObjectREFR_pPlayerRefr;
 extern Actor* pPlayer_2;
 
@@ -427,7 +427,7 @@ void Actor::SetLifeState(ACTOR_LIFE_STATE aeLifeState) {
         TESObjectACTIDefs::RadioReceiverData kData;
         if (TESObjectREFR_GetCurrentReceiverData(this, kData))
             RadioManager::UnregisterRadioReceiver(*this);
-        BSTSingletonSDMBase_pinstanceS_38->HideSubtitle(this);
+        BSTSingletonSDMBase_pinstanceS_SubtitleManager->HideSubtitle(this);
     }
     if (aeLifeState != ACTOR_LIFE_ALIVE && pCurrentProcess && pCurrentProcess->ucProcessLevel == 0) {
         int iFade = AIProcess_GetFadeState(pCurrentProcess);
@@ -467,11 +467,11 @@ void Actor::SetLifeState(ACTOR_LIFE_STATE aeLifeState) {
                 }
                 if (this == TESObjectREFR_pPlayerRefr) {
                     if (bBleedout) {
-                        BSTSingletonSDMBase_pinstanceS_6->StartBleedoutMode();
+                        BSTSingletonSDMBase_pinstanceS_PlayerCamera->StartBleedoutMode();
                         SendHUDMessage::ShowHUDMessage(sBleedingOutMessage_uValue_str, 0, true, true);
                         TESObjectREFR_DisableInputForPlayer(this, "Player bleedout", 0x424);
                     } else {
-                        BSTSingletonSDMBase_pinstanceS_6->StopBleedoutMode(false);
+                        BSTSingletonSDMBase_pinstanceS_PlayerCamera->StopBleedoutMode(false);
                         TESObjectREFR_ReenableInputForPlayer(this);
                     }
                 }

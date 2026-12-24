@@ -8,11 +8,11 @@
 #include <memory>
 
 // @f4 0x14264b560
-namespace ns_CryptLibrary_Compressor_Decompress_CryptLibrary_CompressorStream_bool_u_char_u_int {
+namespace ns_CryptLibrary_Compressor_Decompress_bool {
 extern "C" int CryptLibrary_CompressorStream_SetInflateMode();
-extern "C" int inflate_2(void* self, int mode);
+extern "C" int inflate(void* self, int mode);
 extern "C" void CryptLibrary_CryptLogger_Log(const char* fmt, unsigned int code);
-extern "C" const char string_2907[];
+extern "C" const char str_Error_Decompress_Error_u[];
 
 struct Cls {
     uint8_t unk00[0x10];
@@ -43,9 +43,9 @@ extern "C" int CryptLibrary_Compressor_Decompress(Cls* self, char flag, void* bu
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(self) + 0x18) = 0;
     inner->unk18 = esi;
     inner->unk10 = rbp;
-    int e = inflate_2(inner, 2);
+    int e = inflate(inner, 2);
     if (static_cast<unsigned int>(e) > 1U && e != -5) {
-        CryptLibrary_CryptLogger_Log(string_2907, static_cast<unsigned int>(e));
+        CryptLibrary_CryptLogger_Log(str_Error_Decompress_Error_u, static_cast<unsigned int>(e));
         return 4;
     }
     esi -= inner->unk18;
@@ -54,4 +54,4 @@ extern "C" int CryptLibrary_Compressor_Decompress(Cls* self, char flag, void* bu
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(self) + 0x18) = esi;
     return 0;
 }
-}   // namespace ns_CryptLibrary_Compressor_Decompress_CryptLibrary_CompressorStream_bool_u_char_u_int
+}   // namespace ns_CryptLibrary_Compressor_Decompress_bool

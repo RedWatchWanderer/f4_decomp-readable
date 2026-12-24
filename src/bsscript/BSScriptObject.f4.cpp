@@ -9,12 +9,12 @@ namespace ns_BSScript_Object_SaveObject {
 // byte, writes its type and flag word, its optional bound data, then every
 // variable value, reporting a failed write to the error log.
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct ContextSlot
 {
-    explicit ContextSlot(uint32_t context) : old(etMemContextS_2) { etMemContextS_2 = context; }
-    void Restore() { etMemContextS_2 = old; }
+    explicit ContextSlot(uint32_t context) : old(etMemContextS) { etMemContextS = context; }
+    void Restore() { etMemContextS = old; }
     uint32_t old;
 };
 
@@ -25,8 +25,8 @@ public:
     void* data;
 };
 
-struct CachedString_BSFixedString_ctor_void {
-    CachedString_BSFixedString_ctor_void();
+struct CachedString_BSFixedString_ctor {
+    CachedString_BSFixedString_ctor();
     BSFixedString str;
 };
 
@@ -51,7 +51,7 @@ public:
     CachedErrorMessageImpl(T m) : message(m) {}
     virtual void Unk00();
     T message;                              // +0x08
-    CachedString_BSFixedString_ctor_void cached;      // +0x10
+    CachedString_BSFixedString_ctor cached;      // +0x10
 };
 }
 }
@@ -161,9 +161,9 @@ uint32_t BSScript_ObjectTypeInfo_GetVariableCount(ScriptType* type);
 void BSScript_ObjectTypeInfo_GetNameForVariable(ScriptType* type, BSFixedString* name, uint32_t index);
 bool BSScript_Variable_WriteVariable(ScriptVariable* variable, SaveStream* stream, VMState* vm);
 
-extern "C" const char string_3166[];
-extern "C" const char string_3168[];
-extern "C" const char string_3167[];
+extern "C" const char str_Failed_to_write_basic_script_data_for_s[];
+extern "C" const char str_Failed_to_write_variable_s_on_script_s_a[];
+extern "C" const char str_unknown_variable[];
 
 class ScriptObject {
 public:
@@ -214,9 +214,9 @@ bool ScriptObject::BSScript_Object_SaveObject(SaveStream* stream, VMState* vm, E
     if (!ok) {
         ContextSlot context(0x12);
         {
-            CachedString_BSFixedString_ctor_void typeName;
+            CachedString_BSFixedString_ctor typeName;
             BSScript_Object_pHandlePolicy->GetTypeName(handle, &typeName.str);
-            FormatTextBuffer(buffer, 0x400, string_3166, BSFixedString_QString(&type->name), BSFixedString_QString(&typeName.str));
+            FormatTextBuffer(buffer, 0x400, str_Failed_to_write_basic_script_data_for_s, BSFixedString_QString(&type->name), BSFixedString_QString(&typeName.str));
             ErrorText error(buffer);
             log->PostError(error, 2);
         }
@@ -229,11 +229,11 @@ bool ScriptObject::BSScript_Object_SaveObject(SaveStream* stream, VMState* vm, E
         for (uint32_t i = 0; result && i < count; ++i) {
             result = result && BSScript_Variable_WriteVariable(&variables[i], stream, vm);
             if (!result) {
-                CachedString_BSFixedString_ctor_void typeName;
+                CachedString_BSFixedString_ctor typeName;
                 BSScript_Object_pHandlePolicy->GetTypeName(handle, &typeName.str);
-                BSFixedString varName(string_3167);
+                BSFixedString varName(str_unknown_variable);
                 BSScript_ObjectTypeInfo_GetNameForVariable(type, &varName, i);
-                FormatTextBuffer(buffer, 0x400, string_3168, BSFixedString_QString(&varName), BSFixedString_QString(&type->name), BSFixedString_QString(&typeName.str));
+                FormatTextBuffer(buffer, 0x400, str_Failed_to_write_variable_s_on_script_s_a, BSFixedString_QString(&varName), BSFixedString_QString(&type->name), BSFixedString_QString(&typeName.str));
                 ErrorText error(buffer);
                 log->PostError(error, 2);
             }
@@ -304,7 +304,7 @@ public:
     bool UseStreamBuffer;           // +0x18
 };
 
-extern const char string_2[];
+extern const char str_empty[];
 extern BSFixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 void atexit_BSFixedString_QEmptyString_empty();
@@ -356,7 +356,7 @@ bool Object::SaveEmptyObject(BSStorage& arkStorage, const IVMSaveLoadInterface& 
     if (arkStorage.Write(false) == BSStorageDefs::kSuccess) {
         if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
             BSFixedString_QEmptyString_local_static_guard |= 1;
-            new (&BSFixedString_QEmptyString_empty) BSFixedString(string_2);
+            new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
             atexit(atexit_BSFixedString_QEmptyString_empty);
         }
         unsigned int uiZero = 0;

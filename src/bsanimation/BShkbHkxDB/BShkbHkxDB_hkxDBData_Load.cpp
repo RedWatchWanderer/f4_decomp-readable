@@ -19,7 +19,7 @@ public:
 };
 
 // hkRootLevelContainerClass
-extern const hkClass hkRootLevelContainerClass_2;
+extern const hkClass hkRootLevelContainerClass;
 
 class hkClass
 {
@@ -30,7 +30,7 @@ public:
 class hkRootLevelContainer
 {
 public:
-    static const hkClass& staticClass() { return hkRootLevelContainerClass_2; }
+    static const hkClass& staticClass() { return hkRootLevelContainerClass; }
 };
 
 class hkResource : public hkReferencedObject

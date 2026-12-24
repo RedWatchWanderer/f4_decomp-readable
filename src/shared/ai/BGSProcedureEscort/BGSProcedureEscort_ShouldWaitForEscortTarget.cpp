@@ -34,7 +34,7 @@ public:
     // The caller supplies result storage after the object and destroys the location after use.
     BSPathingLocation &MakePathingLocation(BSPathingLocation &result, const Actor *);
 };
-extern Pathing *BSTSingletonSDMBase_pinstanceS_3;
+extern Pathing *BSTSingletonSDMBase_pinstanceS_Pathing;
 
 class BSPathingLockData {
 public:
@@ -235,7 +235,7 @@ static __forceinline void BuildEscortPath(Actor *actor, const BSPathingLocation 
     request = new PathingRequest;
     request->ActorAttributes.ucTraversalFlags = Actor_GetTraversalFlags(actor);
     BSPathingLocation start;
-    request->Start.SetLocation(BSTSingletonSDMBase_pinstanceS_3->MakePathingLocation(start, actor));
+    request->Start.SetLocation(BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(start, actor));
     BSPathingLocation_dtor(&start);
     request->Goal.SetLocation(goal);
     request->ActorAttributes.fRadius = radius;
@@ -268,8 +268,8 @@ bool BGSProcedureEscort::ShouldWaitForEscortTarget(BGSProcessContext &arContext,
     bool wait = false;
     TESPackage *package = arContext.rParams.pActorPackage->pPackage;
     BSPathingLocation escort, escorted;
-    BSTSingletonSDMBase_pinstanceS_3->MakePathingLocation(escort, apActor);
-    BSTSingletonSDMBase_pinstanceS_3->MakePathingLocation(escorted, apEscortedActor);
+    BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(escort, apActor);
+    BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(escorted, apEscortedActor);
     PathingPtr<BSPathingRequest> &escortedRequest = state.spEscortedRequest;
     if (state.spEscortRequest.pPtr && escortedRequest.pPtr) {
         BSActorPathingMessage first, second;

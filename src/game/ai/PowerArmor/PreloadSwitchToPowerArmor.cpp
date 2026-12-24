@@ -363,7 +363,7 @@ namespace PreloadPowerArmor
 unsigned int GetDesiredDegradeLevel(const NiPoint3& arPosition, float afDistanceMult);
 
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;                 // TESObjectREFR::pPlayerRefr
-extern ModelLoader* BSTSingletonSDMBase_pinstanceS_14;                   // ModelLoader singleton instance
+extern ModelLoader* BSTSingletonSDMBase_pinstanceS_ModelLoader;                   // ModelLoader singleton instance
 extern __declspec(thread) unsigned int ModelLoader_uiTextureLoadLevel;   // current texture load level of this thread
 
 SEX Actor_GetSex(const Actor* apActor);   // Actor::GetSex
@@ -438,13 +438,13 @@ namespace
     }
 }
 
-BSContainer::ForEachResult lambda_0d312ab5_operator_call(InventoryItemClosure* apClosure, const BGSInventoryItem& arItem);
+BSContainer::ForEachResult PowerArmor_lambda_0d312ab5_operator_call(InventoryItemClosure* apClosure, const BGSInventoryItem& arItem);
 void TESObjectREFR_ForEachEquippedItem_FindPowerArmorUnwearablesConditionFunctor(const TESObjectREFR* apRef, FindPowerArmorUnwearablesConditionFunctor& arFunctor);   // TESObjectREFR::ForEachEquippedItem
 void BSTArray_TESBoundObject_BSScrapArrayAllocator_ForEach_lambda_f8b318cc(BSTArray<TESBoundObject*, BSScrapArrayAllocator>* apArray, QueueUnwearableClosure& arFunctor);   // BSTArray::ForEach
 
 inline BSContainer::ForEachResult InventoryItemClosure::operator()(const BGSInventoryItem& arItem)
 {
-    return lambda_0d312ab5_operator_call(this, arItem);
+    return PowerArmor_lambda_0d312ab5_operator_call(this, arItem);
 }
 
 namespace
@@ -473,7 +473,7 @@ namespace
 
             unsigned int uiOldLoadLevel = ModelLoader_uiTextureLoadLevel;
             unsigned int uiLoadLevel = GetDesiredDegradeLevel(arArmorFurniture.data.Location, 0.0f);
-            BSTSingletonSDMBase_pinstanceS_14->SetTextureLoadLevel(uiLoadLevel);
+            BSTSingletonSDMBase_pinstanceS_ModelLoader->SetTextureLoadLevel(uiLoadLevel);
             ModelLoader::BoundObjectInfo info(arArmorFurniture.data.pObjectReference, &arArmorFurniture, false);
             BSModelDB::DBTraits::ArgsType args;
             args.eLODFadeMult = info.eLODFadeMult;
@@ -502,7 +502,7 @@ namespace
                 BSTArray_TESBoundObject_BSScrapArrayAllocator_ForEach_lambda_f8b318cc(&collectUnwearablesFunc.FoundDataA, functor);
             }
 
-            BSTSingletonSDMBase_pinstanceS_14->SetTextureLoadLevel(uiOldLoadLevel);
+            BSTSingletonSDMBase_pinstanceS_ModelLoader->SetTextureLoadLevel(uiOldLoadLevel);
 
             pAnimPreload = new ExtraAnimGraphPreload(apRace);
             pAnimPreload->LoadAnimGraphs(arWearer, 0);

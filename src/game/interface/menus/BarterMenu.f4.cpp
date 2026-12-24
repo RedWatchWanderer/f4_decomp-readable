@@ -19,7 +19,7 @@ class BGSInventoryInterface {
 public:
     const BGSInventoryItem* RequestInventoryItem(const unsigned int&) const;
 };
-extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_49;
+extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 
 // Member names below are inferred from their uses.
 template <uint32_t Bytes>
@@ -130,7 +130,7 @@ struct RemoveMatchingStack {
     BSContainer::ForEachResult operator()(InventoryUserUIInterfaceEntry& entry, bool& erase) const
     {
         erase = false;
-        if (BSTSingletonSDMBase_pinstanceS_49->RequestInventoryItem(entry.hInvHandle) == &item) {
+        if (BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(entry.hInvHandle) == &item) {
             entry.RemoveStackID(stackID);
             removed = true;
             erase = entry.usStackIndexA.size == 0;
@@ -298,13 +298,13 @@ extern float real_3f800000;
 
 // The empty entry that ends every hash map's chains.  src: PC_PDB_2019 (deadbeef); use src: modding community
 // (CommonLibF4: the sentinel)
-extern void* BSTScatterTableKernel_deadbeef_182;
+extern void* BSTScatterTableKernel_deadbeef_InventoryInterface;
 
 class ItemBarterData;
 // A hash map of the bartered items.  src: PC_PDB_2019 (class name BSTHashMap); layout src: modding community (CommonLibF4)
 struct BarteredItemsHashMap {
     struct Entry;
-    BarteredItemsHashMap() : capacity(0), free(0), good(0), sentinel(&BSTScatterTableKernel_deadbeef_182), entries(0) {}
+    BarteredItemsHashMap() : capacity(0), free(0), good(0), sentinel(&BSTScatterTableKernel_deadbeef_InventoryInterface), entries(0) {}
 
     uint8_t pad00[0xc];
     uint32_t capacity;     // +0C
@@ -421,10 +421,10 @@ struct InventoryUserUIInterface : BSTEventSource<InvInterfaceStateChangeEvent> {
 struct BarterMenuTentativeInventoryUIInterface : InventoryUserUIInterface {};
 
 struct BarterTableBase;
-extern void BSTScatterTableBase_dtor_BarterMenu(BarterTableBase*);
+extern void BSTScatterTableBase_dtor_InventoryInterface(BarterTableBase*);
 struct BarterTableBase {
     char tableState[0x28];
-    ~BarterTableBase() { BSTScatterTableBase_dtor_BarterMenu(this); }
+    ~BarterTableBase() { BSTScatterTableBase_dtor_InventoryInterface(this); }
 };
 struct BarterTable {
     void* mapState;
@@ -451,7 +451,7 @@ public:
 };
 class TESDataHandler;
 extern ImageSpaceManager* ImageSpaceManager_pInstance;
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern void BarterMenu_ClearTradingData(BarterMenu* self);
 extern void TESDataHandler_ClearBarterContainer(TESDataHandler* self);
 
@@ -459,7 +459,7 @@ extern void TESDataHandler_ClearBarterContainer(TESDataHandler* self);
 BarterMenu::~BarterMenu() {
     --ImageSpaceManager_pInstance->ForceNoBokehDepthOfField;
     BarterMenu_ClearTradingData(this);
-    TESDataHandler_ClearBarterContainer(BSTSingletonSDMBase_pinstanceS_17);
+    TESDataHandler_ClearBarterContainer(BSTSingletonSDMBase_pinstanceS_TESDataHandler);
 }
 }   // namespace ns_BarterMenu_dtor
 
@@ -486,11 +486,11 @@ namespace InterfaceStrings {
 const BSFixedString& QBarterMenu();
 }
 
-extern UI* BSTSingletonSDMBase_pinstanceS_26;
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 
 class MemoryManager {
 public:
@@ -510,8 +510,8 @@ protected:
 
 class AutoMemContext {
 public:
-    explicit AutoMemContext(unsigned context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~AutoMemContext() { etMemContextS_2 = previous; }
+    explicit AutoMemContext(unsigned context) : previous(etMemContextS) { etMemContextS = context; }
+    ~AutoMemContext() { etMemContextS = previous; }
 
 private:
     unsigned previous;
@@ -583,11 +583,11 @@ public:
 // src: PC_PDB_2019 0x140af9e70
 void BarterMenu::OpenBarterMenu(Actor& vendor)
 {
-    UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_35;
+    UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     if (queue->HasMessage(InterfaceStrings::QBarterMenu(), kShow))
         return;
 
-    UI* ui = BSTSingletonSDMBase_pinstanceS_26;
+    UI* ui = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     if (ui->GetMenuOpen(InterfaceStrings::QBarterMenu()))
         return;
 
@@ -595,7 +595,7 @@ void BarterMenu::OpenBarterMenu(Actor& vendor)
     AutoMemContext context(interfaceContext);
     vendor.StopCurrentDialogue(false);
     std::unique_ptr<OpenBarterMenuMessage> message(new OpenBarterMenuMessage(vendor));
-    queue = BSTSingletonSDMBase_pinstanceS_35;
+    queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     queue->AddMessage(InterfaceStrings::QBarterMenu(), kShow, message);
 }
 }   // namespace ns_BarterMenu_OpenBarterMenu
@@ -932,13 +932,13 @@ public:
 };
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 class MemoryContextScope {
 public:
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -1002,7 +1002,7 @@ public:
     BSPointerHandle<TESObjectREFR> CreateBarterContainer(TESObjectREFR* vendor);
 };
 // The data handler.  src: PC_PDB_2019 (TESDataHandler* pinstanceS)
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 // The game's rules.  src: PC_PDB_2019 (namespace name)
 namespace GamePlayFormulas {
@@ -1208,7 +1208,7 @@ UI_MESSAGE_RESULTS BarterMenu::ProcessMessage(UIMessage& message)
             if (spvendorActor.pObject->vendorFaction && spvendorActor.pObject->vendorFaction->merchantContainer) {
                 hVendorChestRef = spvendorActor.pObject->vendorFaction->merchantContainer->GetHandle();
             }
-            BSPointerHandle<TESObjectREFR> hbarterContainer = BSTSingletonSDMBase_pinstanceS_17->CreateBarterContainer(spvendorActor.pObject);
+            BSPointerHandle<TESObjectREFR> hbarterContainer = BSTSingletonSDMBase_pinstanceS_TESDataHandler->CreateBarterContainer(spvendorActor.pObject);
             SetContainerRef(hbarterContainer);
             UpdateList(false);
             UpdateList(true);
@@ -1344,11 +1344,11 @@ public:
         const char* button1, const char* button2, const char* button3, const char* button4, bool flag);
 };
 // The message menu manager.  src: PC_PDB_2019 (MessageMenuManager* pinstanceS)
-extern MessageMenuManager* BSTSingletonSDMBase_pinstanceS_39;
+extern MessageMenuManager* BSTSingletonSDMBase_pinstanceS_MessageMenuManager;
 // The title of the box (empty).  src: reasoned
-extern const char string_2[];
+extern const char str_empty[];
 // The confirm button.  src: reasoned ("$OK")
-extern const char string_624[];
+extern const char str_OK[];
 
 // A menu.  src: PC_PDB_2019 (class name)
 class IMenu {
@@ -1398,8 +1398,8 @@ void BarterMenu::ConfirmInvestment()
         if (caps) {
             char message[0x104];
             FormatTextBuffer(message, 0x104, sInvestConfirm.uValue.str, caps);
-            BSTSingletonSDMBase_pinstanceS_39->Create(string_2, message, new nsBarterMenu::ConfirmInvestmentCallback(this, caps),
-                kWarning_Barter, string_624, "$Cancel", 0, 0, false);
+            BSTSingletonSDMBase_pinstanceS_MessageMenuManager->Create(str_empty, message, new nsBarterMenu::ConfirmInvestmentCallback(this, caps),
+                kWarning_Barter, str_OK, "$Cancel", 0, 0, false);
             SetMessageBoxMode(true);
         }
     }
@@ -1564,7 +1564,7 @@ public:
     const BGSInventoryItem* RequestInventoryItem(const unsigned int& handle) const;
 };
 // The inventory interface singleton.  src: PC_PDB_2019 (BGSInventoryInterface* pinstanceS)
-extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_49;
+extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 
 // The menus' inventory helpers.  src: PC_PDB_2019 (namespace name)
 namespace InventoryUserUIUtils {
@@ -1649,7 +1649,7 @@ void BarterMenu::PopulateMenuObj(BSPointerHandle<TESObjectREFR> ahInventoryRef,
     const InventoryUserUIInterfaceEntry& arEntry, Scaleform::GFx::Value& arMenuObj)
 {
     ContainerMenuBase::PopulateMenuObj(ahInventoryRef, arEntry, arMenuObj);
-    if (BSTSingletonSDMBase_pinstanceS_49->RequestInventoryItem(arEntry.hInvHandle)) {
+    if (BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(arEntry.hInvHandle)) {
         arMenuObj.SetMember("handle", Scaleform::GFx::Value(arEntry.hInvHandle));
         Scaleform::GFx::Value stackArray;
         uiMovie->CreateArray(&stackArray);
@@ -1657,7 +1657,7 @@ void BarterMenu::PopulateMenuObj(BSPointerHandle<TESObjectREFR> ahInventoryRef,
         {
             unsigned int i = 0;
             AddStackFunctor addStack = { stackArray, i };
-            const BGSInventoryItem* item = BSTSingletonSDMBase_pinstanceS_49->RequestInventoryItem(arEntry.hInvHandle);
+            const BGSInventoryItem* item = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(arEntry.hInvHandle);
             if (item) {
                 unsigned int entryIndex = 0;
                 unsigned int stackIndex = 0;
@@ -2738,7 +2738,7 @@ void BarterMenu::PopulateMenuObjBarterProperties(Scaleform::GFx::Value& menuObj,
 }   // namespace ns_BarterMenu_PopulateMenuObjBarterProperties
 
 // @f4 0x140afcfd0
-namespace ns_lambda_e5130195_operator_call {
+namespace ns_BarterMenu_lambda_e5130195_operator_call {
 // Lambda in Game/Interface/Menus/BarterMenu.cpp (no PDB name): appends `value` as an unsigned Scaleform value to the
 // captured array at the captured running index, then continues the visit.
 
@@ -2798,22 +2798,22 @@ enum ForEachResult
 // The lambda's captures: the array (by reference) and the running index.
 struct AppendLambda
 {
-    BSContainer::ForEachResult lambda_e5130195_operator_call(void* item, unsigned value) const;
+    BSContainer::ForEachResult BarterMenu_lambda_e5130195_operator_call(void* item, unsigned value) const;
 
     Scaleform::GFx::Value* array;   // 00
     unsigned* index;                // 08
 };
 
-BSContainer::ForEachResult AppendLambda::lambda_e5130195_operator_call(void* item, unsigned value) const
+BSContainer::ForEachResult AppendLambda::BarterMenu_lambda_e5130195_operator_call(void* item, unsigned value) const
 {
     Scaleform::GFx::Value element(value);
     array->SetElement((*index)++, element);
     return BSContainer::kContinue;
 }
-}   // namespace ns_lambda_e5130195_operator_call
+}   // namespace ns_BarterMenu_lambda_e5130195_operator_call
 
 // @f4 0x140afd800
-namespace ns_lambda_87787bd6_operator_call {
+namespace ns_BarterMenu_lambda_87787bd6_operator_call {
 class TESForm {
 public:
   uint8_t pad[8];
@@ -2970,11 +2970,11 @@ public:
   const BGSInventoryItem *RequestInventoryItem(const unsigned &arHandleID) const;
 };
 
-extern BGSInventoryInterface *BSTSingletonSDMBase_pinstanceS_49;
+extern BGSInventoryInterface *BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 extern PlayerCharacter *pPlayer_2;
-extern char BSTScatterTableKernel_deadbeef_4;
+extern char BSTScatterTableKernel_deadbeef;
 
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned &aiCRC, unsigned auiData, unsigned aInitialValue);
+extern void BSCRC32_GenerateCRC_2(unsigned &aiCRC, unsigned auiData, unsigned aInitialValue);
 extern void BSTArrayBase_ctor(void *self);
 extern void BSTArrayBase_dtor(void *self);
 extern void BSTSmallArrayHeapAllocatorCore_Deallocate(void *self);
@@ -3001,12 +3001,12 @@ struct StackTable {
   void *alloc;
   StackEntry *entries;
   StackTable()
-      : capacity(0), freeCount(0), freeIdx(0), sentinel(&BSTScatterTableKernel_deadbeef_4),
+      : capacity(0), freeCount(0), freeIdx(0), sentinel(&BSTScatterTableKernel_deadbeef),
         entries(0) {}
   ~StackTable() { BSTScatterTableBase_dtor_BGSAnimationSubGraphDataSingleton(&flags); }
   __forceinline void Set(unsigned key) {
     unsigned h;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(h, key, 0);
+    BSCRC32_GenerateCRC_2(h, key, 0);
     unsigned hashValue = h;
     NoOpPreviousValueFunctor functor;
     while (!BSTScatterTableKernel_SetAt_BGSAnimationSubGraphDataSingleton(&flags, entries, hashValue, key, key, functor))
@@ -3117,7 +3117,7 @@ struct InnerLambda {
   unsigned *maxSourceStack;
   int *amountRemainingToTrade;
 };
-extern int lambda_4dacbd48_operator_call(InnerLambda *self, unsigned aStack, unsigned aValue);
+extern int BarterMenu_lambda_4dacbd48_operator_call(InnerLambda *self, unsigned aStack, unsigned aValue);
 
 struct lambda_87787bd6d25ba9a81b81318957021469 {
   Actor *&actor;
@@ -3136,7 +3136,7 @@ static __forceinline TESBoundObject *ObjectOf(const BGSInventoryItem *p) {
 int lambda_87787bd6d25ba9a81b81318957021469::operator()(
     const unsigned &arhItem, BarterMenu::ItemBarterData *apData) const {
   const unsigned &id = arhItem;
-  const BGSInventoryItem *pitem = BSTSingletonSDMBase_pinstanceS_49->RequestInventoryItem(id);
+  const BGSInventoryItem *pitem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(id);
   TESBoundObject *pobj = ObjectOf(pitem);
   if (pobj) {
     TESObjectREFR *container = ref1;
@@ -3165,7 +3165,7 @@ int lambda_87787bd6d25ba9a81b81318957021469::operator()(
     Iterator last2(apData->stacks.entries, apData->stacks.capacity, Iterator::End);
     int action = 1;
     while (it2 != last2 && action == 1) {
-      action = lambda_4dacbd48_operator_call(&inner, it2->key, it2->value);
+      action = BarterMenu_lambda_4dacbd48_operator_call(&inner, it2->key, it2->value);
       ++it2;
     }
   } else if (quantity < 0) {
@@ -3177,10 +3177,10 @@ int lambda_87787bd6d25ba9a81b81318957021469::operator()(
   }
   return 1;
 }
-}   // namespace ns_lambda_87787bd6_operator_call
+}   // namespace ns_BarterMenu_lambda_87787bd6_operator_call
 
 // @f4 0x140afe630
-namespace ns_lambda_b0379038_operator_call {
+namespace ns_BarterMenu_lambda_b0379038_operator_call {
 namespace BSCRC32 {
     void GenerateCRC(unsigned int& a_crc, unsigned int a_val, unsigned int a_len);
 }
@@ -3333,7 +3333,7 @@ public:
     const BGSInventoryItem* RequestInventoryItem(const unsigned int& a_handleId) const;
 };
 
-extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_49;
+extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 extern void* pPlayer_2;
 
 class BarterMenu {
@@ -3444,7 +3444,7 @@ int lambda_b0379038355059498a6c3c9008eeed6b::operator()(const BarterEntryArg* ar
             stackClosure.ppData = &pbarterData;
             stackClosure.pQuantity = &barterQuantity;
 
-            const BGSInventoryItem* item = BSTSingletonSDMBase_pinstanceS_49->RequestInventoryItem(arEntry->m_handleId);
+            const BGSInventoryItem* item = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(arEntry->m_handleId);
             if (item) {
                 item->ForEachStack(arEntry, stackClosure);
             }
@@ -3465,10 +3465,10 @@ int lambda_b0379038355059498a6c3c9008eeed6b::operator()(const BarterEntryArg* ar
 
     return 1;
 }
-}   // namespace ns_lambda_b0379038_operator_call
+}   // namespace ns_BarterMenu_lambda_b0379038_operator_call
 
 // @f4 0x140afe940
-namespace ns_lambda_e3a3b7fb_operator_call {
+namespace ns_BarterMenu_lambda_e3a3b7fb_operator_call {
 namespace BSCRC32 {
     void GenerateCRC(unsigned int& a_crc, unsigned int a_val, unsigned int a_len);
 }
@@ -3620,7 +3620,7 @@ public:
     const BGSInventoryItem* RequestInventoryItem(const unsigned int& a_handleId) const;
 };
 
-extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_49;
+extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 
 class BarterMenu {
 public:
@@ -3705,7 +3705,7 @@ struct StackClosure {
 };
 
 // src: PC_PDB_2019 0x140afe940
-int lambda_e3a3b7fb_operator_call(BarterListClosure* closure, const BarterEntryArg* arEntry)
+int BarterMenu_lambda_e3a3b7fb_operator_call(BarterListClosure* closure, const BarterEntryArg* arEntry)
 {
     Scaleform::GFx::Value newItemObj;
     Scaleform_GFx_Movie_CreateObject(closure->menu->movieView, &newItemObj, 0, 0, 0);
@@ -3730,7 +3730,7 @@ int lambda_e3a3b7fb_operator_call(BarterListClosure* closure, const BarterEntryA
             stackClosure.ppData = &pbarterData;
             stackClosure.pQuantity = &barterQuantity;
 
-            const BGSInventoryItem* item = BSTSingletonSDMBase_pinstanceS_49->RequestInventoryItem(arEntry->m_handleId);
+            const BGSInventoryItem* item = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(arEntry->m_handleId);
             if (item) {
                 item->ForEachStack(arEntry, stackClosure);
             }
@@ -3751,7 +3751,7 @@ int lambda_e3a3b7fb_operator_call(BarterListClosure* closure, const BarterEntryA
 
     return 1;
 }
-}   // namespace ns_lambda_e3a3b7fb_operator_call
+}   // namespace ns_BarterMenu_lambda_e3a3b7fb_operator_call
 
 // @f4 0x140aff8e0
 namespace ns_UIMessageQueue_AddMessage_InventoryUpdateData {
@@ -4224,12 +4224,12 @@ public:
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 

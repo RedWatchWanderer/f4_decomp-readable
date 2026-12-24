@@ -22,7 +22,7 @@ extern SHGetFolderPathWFunc pfnSHGetFolderPath;    // its SHGetFolderPathW, look
 
 // CreateSHFolderFilePath (src: PC_PDB_2019 0x14296ce00, function, parameter and local names): file-static in the
 // original; the shared map does not name it, so it is defined under its placeholder with external linkage (RULING 27.1)
-unsigned short* CreateSHFolderFilePath_nvSecureLoadLibrary(int nFolderId, const wchar_t* szFilePath)
+unsigned short* CreateSHFolderFilePath(int nFolderId, const wchar_t* szFilePath)
 {
     unsigned short* pResult = 0;
     if (szFilePath != 0)

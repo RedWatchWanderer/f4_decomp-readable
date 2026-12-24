@@ -3,9 +3,9 @@
 #include <float.h>
 
 // @f4 0x1400532a0
-namespace ns_lambda_c3b424f4_operator_call {
+namespace ns_BGSModelMaterialSwap_lambda_c3b424f4_operator_call {
 class BSFixedString;
-extern void BSFixedString_ctor_void(BSFixedString *);
+extern void BSFixedString_ctor(BSFixedString *);
 extern void BSFixedString_ctor_char(BSFixedString *, const char *);
 extern void BSFixedString_dtor(BSFixedString *);
 extern unsigned BSFixedString_QLength(const BSFixedString *self);
@@ -15,7 +15,7 @@ extern BSFixedString &BSFixedString_operator_shl(BSFixedString *self, const char
 class BSFixedString {
 public:
   const char *entry;
-  BSFixedString() { BSFixedString_ctor_void(this); }
+  BSFixedString() { BSFixedString_ctor(this); }
   BSFixedString(const char *apString) { BSFixedString_ctor_char(this, apString); }
   ~BSFixedString() { BSFixedString_dtor(this); }
   unsigned QLength() const { return BSFixedString_QLength(this); }
@@ -142,7 +142,7 @@ struct MaterialEntry {
 struct EntryQueue {
   unsigned char queueState[24];
 };
-extern void BSResource_EntryQueue_Push_BGSModelMaterialSwap(EntryQueue *self, MaterialEntry *apEntry);
+extern void BSResource_EntryQueue_Push_BSShaderData(EntryQueue *self, MaterialEntry *apEntry);
 struct MaterialDB {
   unsigned char dbState[0x100700];
   struct {
@@ -151,11 +151,11 @@ struct MaterialDB {
     void Push(MaterialEntry *apEntry, unsigned auiStepDelay) {
       auiStepDelay += uiStep;
       auiStepDelay &= 31;
-      BSResource_EntryQueue_Push_BGSModelMaterialSwap(&Queues[auiStepDelay], apEntry);
+      BSResource_EntryQueue_Push_BSShaderData(&Queues[auiStepDelay], apEntry);
     }
   } ReleaseQueueData;
 };
-extern MaterialDB *BSTSingletonSDMBase_pinstanceS_16;
+extern MaterialDB *BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(MaterialEntry *apEntry);
 struct MaterialHandle {
   MaterialEntry *entry;
@@ -163,13 +163,13 @@ struct MaterialHandle {
   ~MaterialHandle() {
     MaterialEntry *e = entry;
     if (e) {
-      MaterialDB *db = BSTSingletonSDMBase_pinstanceS_16;
+      MaterialDB *db = BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
       if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(e))
         db->ReleaseQueueData.Push(e, 31);
     }
   }
 };
-extern int BSMaterialDB_Demand_BSMaterialDB(const char *apNameText, MaterialHandle *arResult,
+extern int BSMaterialDB_Demand_BSResource(const char *apNameText, MaterialHandle *arResult,
                          bool abForceReload);
 
 class QueuedHandles {
@@ -178,7 +178,7 @@ public:
                   unsigned auiLoadLevel, bool abReplicateCubeMap, bool abIsSRGB,
                   bool aAllowDegrade);
 };
-extern void BSTextureDB_QueuedHandles_AddRequest_BSResource_ID_bool_bool_u_int_bool_bool_bool(QueuedHandles *self, const ID *arID,
+extern void BSTextureDB_QueuedHandles_AddRequest_BSResource(QueuedHandles *self, const ID *arID,
                           bool abAllowSearch, bool abIsCubeMap,
                           unsigned auiLoadLevel, bool abReplicateCubeMap,
                           bool abIsSRGB, bool aAllowDegrade);
@@ -186,14 +186,14 @@ inline void QueuedHandles::AddRequest(const ID &arID, bool abAllowSearch,
                                       bool abIsCubeMap, unsigned auiLoadLevel,
                                       bool abReplicateCubeMap, bool abIsSRGB,
                                       bool aAllowDegrade) {
-  BSTextureDB_QueuedHandles_AddRequest_BSResource_ID_bool_bool_u_int_bool_bool_bool(this, &arID, abAllowSearch, abIsCubeMap, auiLoadLevel,
+  BSTextureDB_QueuedHandles_AddRequest_BSResource(this, &arID, abAllowSearch, abIsCubeMap, auiLoadLevel,
                 abReplicateCubeMap, abIsSRGB, aAllowDegrade);
 }
 
 extern const char *BSstristr_BGSModelMaterialSwap(const char *apString1, const char *apString2);
-extern int BSsprintf_char_u_int64_char(char *apDest, unsigned __int64 auiSize,
+extern int BSsprintf_char_uint64(char *apDest, unsigned __int64 auiSize,
                          const char *apFormat, ...);
-extern void NiObjectNET_SetName_NiObjectNET(BSShaderProperty *self, BSFixedString &&amName);
+extern void NiObjectNET_SetName(BSShaderProperty *self, BSFixedString &&amName);
 extern bool bRenamePropertiesOnMaterialSwap_uValue_str;
 
 class ShaderManager {
@@ -256,13 +256,13 @@ int lambda_c3b424f439fe39a17dbd1b48dabfcd62::operator()(
           char cfileBuf[260];
           if (*swap && (*swap)->GetSwapMaterial(cswap, cswapMatName) &&
               cswap != cswapMatName && cswapMatName.QLength()) {
-            BSsprintf_char_u_int64_char(cfileBuf, 260, "data\\materials\\%s",
+            BSsprintf_char_uint64(cfileBuf, 260, "data\\materials\\%s",
                           cswapMatName.QString());
             ctest = cfileBuf;
           }
           if (ctest.QLength()) {
             MaterialHandle mathandle;
-            if (BSMaterialDB_Demand_BSMaterialDB(ctest.QString(), &mathandle, false) == 0 &&
+            if (BSMaterialDB_Demand_BSResource(ctest.QString(), &mathandle, false) == 0 &&
                 mathandle.entry->data) {
               BSShaderData *data = mathandle.entry->data;
               if (*handles) {
@@ -284,7 +284,7 @@ int lambda_c3b424f439fe39a17dbd1b48dabfcd62::operator()(
               } else {
                 BSShaderData_ApplyMaterialData(data, apGeom, true);
                 if (bRenamePropertiesOnMaterialSwap_uValue_str)
-                  NiObjectNET_SetName_NiObjectNET(prop, static_cast<BSFixedString &&>(ctest));
+                  NiObjectNET_SetName(prop, static_cast<BSFixedString &&>(ctest));
                 bApplied = true;
               }
             }
@@ -318,4 +318,4 @@ int lambda_c3b424f439fe39a17dbd1b48dabfcd62::operator()(
   }
   return 0;
 }
-}   // namespace ns_lambda_c3b424f4_operator_call
+}   // namespace ns_BGSModelMaterialSwap_lambda_c3b424f4_operator_call

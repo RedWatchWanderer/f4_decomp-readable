@@ -1,12 +1,138 @@
 // Functions of shared/animation/IAnimationGraphManagerHolder in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "hkcdRay.h"
+#include <intrin.h>
 #include "BSTArray.h"
 #include <new>
-#include <intrin.h>
 #include <string.h>
 #include <cstdint>
 #include <cstring>
 #include "BSSpinLock.h"
+
+// @f4 0x14081ce00
+namespace ns_IAnimationGraphManagerHolder_GetAnimationGraphProjectName {
+typedef uint64_t vfunc_t(...);
+
+class BSFixedString;
+class IAnimationGraphManagerHolder;
+class IAnimationGraphManagerHolder {
+public:
+    void GetAnimationGraphProjectName(BSFixedString & arProjectName) const;
+};
+
+extern __declspec(thread) uint32_t etMemContextS;
+void BSAnimationGraphManager_VisitActiveGraph_GetNameFunctor(uint8_t *, uint8_t *);
+
+class MemoryContextScope {
+public:
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
+    uint32_t uiPrevious;
+};
+inline void decref_14(uint8_t * v1, uint8_t * home_8)
+{
+    if (_InterlockedDecrement((long *)&*(int *)v1) == 0) {
+        ((void (*)(uint8_t *, uint64_t))((vfunc_t *)**(uint64_t **)home_8))(home_8,1);
+    }
+}
+
+// src: PC_PDB_2019 0x14081ce00
+void IAnimationGraphManagerHolder::GetAnimationGraphProjectName(BSFixedString & arProjectName) const
+{
+    uint8_t *self = (uint8_t *)this;
+    uint8_t * a1 = (uint8_t *)&arProjectName;
+    uint8_t *v1;
+    char v3;
+    uint8_t *home_8;
+    uint8_t *home_10;
+
+    home_8 = (uint8_t *)0x0;
+    MemoryContextScope ctx0(0x73);
+    home_10 = a1;
+    v3 = (*(char (**)(uint8_t *, uint8_t * *))(*(int64_t *)self + 0x20))(self,&home_8);
+    if (v3 != '\0') {
+        BSAnimationGraphManager_VisitActiveGraph_GetNameFunctor (home_8,(uint8_t *)&home_10);
+    }
+    if (home_8 != (uint8_t *)0x0) {
+        v1 = home_8 + 8;
+        decref_14(v1, home_8);
+    }
+    return;
+}
+}   // namespace ns_IAnimationGraphManagerHolder_GetAnimationGraphProjectName
+
+// @f4 0x14081cf50
+namespace ns_IAnimationGraphManagerHolder_UpdateAnimationGraphManager_BSAnimationUpdateData {
+class RefCounted {
+public:
+    virtual ~RefCounted();
+
+    volatile long refCount;
+};
+
+template <class T>
+struct SmartPointer {
+    SmartPointer() : object(0) {}
+    ~SmartPointer() {
+        T* current = object;
+        if (current && _InterlockedDecrement(&current->refCount) == 0) {
+            delete current;
+        }
+    }
+
+    T* object;
+};
+
+struct TESForm {
+    uint8_t unk00[0x1a];
+    uint8_t formType;
+};
+
+void BSAnimationGraphManager_Update(RefCounted* package, TESForm* form);
+
+class PackageBuilder {
+public:
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual bool Begin(SmartPointer<RefCounted>* package);
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0a();
+    virtual void Unk0b();
+    virtual void Unk0c();
+    virtual void Unk0d();
+    virtual bool IsReady();
+    virtual void Unk0f();
+    virtual void Unk10();
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13();
+    virtual void Unk14();
+    virtual void Unk15();
+    virtual void Prepare(SmartPointer<RefCounted>* package);
+    virtual void Finish(SmartPointer<RefCounted>* package);
+
+    bool IAnimationGraphManagerHolder_UpdateAnimationGraphManager_BSAnimationUpdateData(TESForm* form);
+};
+
+// Builds a package for form.
+bool PackageBuilder::IAnimationGraphManagerHolder_UpdateAnimationGraphManager_BSAnimationUpdateData(TESForm* form) {
+    bool result = false;
+    SmartPointer<RefCounted> package;
+    if ((form->formType != 0 || IsReady()) && Begin(&package)) {
+        Prepare(&package);
+        BSAnimationGraphManager_Update(package.object, form);
+        Finish(&package);
+        result = true;
+    }
+    return result;
+}
+}   // namespace ns_IAnimationGraphManagerHolder_UpdateAnimationGraphManager_BSAnimationUpdateData
 
 // @f4 0x14081d5f0
 namespace ns_IAnimationGraphManagerHolder_CreateAnimationGraphManager_char {
@@ -15,13 +141,13 @@ extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
 // The thread's memory context.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Files the allocations of its scope under one memory context.
 class Unknown_ContextScope {
 public:
-    explicit Unknown_ContextScope(uint32_t value) : saved(etMemContextS_2) { etMemContextS_2 = value; }
-    ~Unknown_ContextScope() { etMemContextS_2 = saved; }
+    explicit Unknown_ContextScope(uint32_t value) : saved(etMemContextS) { etMemContextS = value; }
+    ~Unknown_ContextScope() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -151,14 +277,14 @@ bool IAnimationGraphManagerHolder::CreateAnimationGraphManager(const char* apPro
 }   // namespace ns_IAnimationGraphManagerHolder_CreateAnimationGraphManager_char
 
 // @f4 0x14081dbb0
-namespace ns_IAnimationGraphManagerHolder_SetAnimationGraphTargets_NiAVObject_bool {
+namespace ns_IAnimationGraphManagerHolder_SetAnimationGraphTargets_NiAVObject {
 // The thread's current memory context id (a field of the thread-local block).
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for a scope.  Reasoned name.
 struct MemoryContextScope {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -276,7 +402,7 @@ bool IAnimationGraphManagerHolder::SetAnimationGraphTargets(NiAVObject& arNodeTo
     }
     return bResult;
 }
-}   // namespace ns_IAnimationGraphManagerHolder_SetAnimationGraphTargets_NiAVObject_bool
+}   // namespace ns_IAnimationGraphManagerHolder_SetAnimationGraphTargets_NiAVObject
 
 // @f4 0x14081df00
 namespace ns_IAnimationGraphManagerHolder_SetAndReinitializeGraphManager {
@@ -946,7 +1072,7 @@ void IAnimationGraphManagerLoadingTask_DoRequestHandles(BShkbHkxDB::QueuedHandle
 }   // namespace ns_IAnimationGraphManagerLoadingTask_DoRequestHandles
 
 // @f4 0x14081ece0
-namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_AnimationSystemUtils_SetGraphVariableFunctor_int {
+namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_int {
 struct GraphObject;
 
 // Per-call functor: the value to set and an accumulated result flag.
@@ -978,8 +1104,8 @@ struct GraphManager {
     BSSpinLock lock;
 };
 
-extern __declspec(thread) int etMemContextS_2;
-bool BShkbAnimationGraph_SetVariableImpl_BSFixedString_int(GraphObject* graph, SetValueFunctor* functor, int value);
+extern __declspec(thread) int etMemContextS;
+bool BShkbAnimationGraph_SetVariableImpl_int(GraphObject* graph, SetValueFunctor* functor, int value);
 
 struct LockGuard {
     explicit LockGuard(BSSpinLock* l) : target(l) { target->Lock(); }
@@ -988,32 +1114,32 @@ struct LockGuard {
 };
 
 struct ContextScope {
-    ContextScope() : saved(etMemContextS_2) { etMemContextS_2 = 0x73; }
-    ~ContextScope() { etMemContextS_2 = saved; }
+    ContextScope() : saved(etMemContextS) { etMemContextS = 0x73; }
+    ~ContextScope() { etMemContextS = saved; }
     int saved;
 };
 
-void BSAnimationGraphManager_ForEachAnimationGraph_AnimationSystemUtils_SetGraphVariableFunctor_int(GraphManager* manager, SetValueFunctor* functor) {
+void BSAnimationGraphManager_ForEachAnimationGraph_int(GraphManager* manager, SetValueFunctor* functor) {
     ContextScope scope;
     LockGuard guard(&manager->lock);
     for (uint32_t i = 0; i < manager->graphs.size; ++i) {
         GraphObject* graph = manager->graphs.begin()[i];
         if (graph) {
-            bool result = BShkbAnimationGraph_SetVariableImpl_BSFixedString_int(graph, functor, functor->value);
+            bool result = BShkbAnimationGraph_SetVariableImpl_int(graph, functor, functor->value);
             functor->changed = result || functor->changed;
         }
     }
 }
-}   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_AnimationSystemUtils_SetGraphVariableFunctor_int
+}   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_int
 
 // @f4 0x14081edf0
-namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_AnimationSystemUtils_SetGraphVariableFunctor_float {
-extern __declspec(thread) uint32_t etMemContextS_2;
+namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_float {
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct MemTagGuard {
     uint32_t oldTag;
-    explicit MemTagGuard(uint32_t tag) : oldTag(etMemContextS_2) { etMemContextS_2 = tag; }
-    ~MemTagGuard() { etMemContextS_2 = oldTag; }
+    explicit MemTagGuard(uint32_t tag) : oldTag(etMemContextS) { etMemContextS = tag; }
+    ~MemTagGuard() { etMemContextS = oldTag; }
 };
 
 struct LockGuard {
@@ -1049,7 +1175,7 @@ struct Obj {
     void TargetFunc(Functor_81edf0* fn);
 };
 
-extern "C" bool BShkbAnimationGraph_SetVariableImpl_BSFixedString_float(void* graph, void* name, float val);
+extern "C" bool BShkbAnimationGraph_SetVariableImpl_float(void* graph, void* name, float val);
 
 void Obj::TargetFunc(Functor_81edf0* fn) {
     MemTagGuard tag(0x73);
@@ -1057,12 +1183,12 @@ void Obj::TargetFunc(Functor_81edf0* fn) {
     for (uint32_t i = 0; i < arr40.size; ++i) {
         void* graph = arr40.Data()[i];
         if (graph) {
-            bool ok = BShkbAnimationGraph_SetVariableImpl_BSFixedString_float(graph, fn, fn->val);
+            bool ok = BShkbAnimationGraph_SetVariableImpl_float(graph, fn, fn->val);
             fn->anySet = ok || fn->anySet;
         }
     }
 }
-}   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_AnimationSystemUtils_SetGraphVariableFunctor_float
+}   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_float
 
 // @f4 0x14081f9e0
 namespace ns_IAnimationGraphManagerHolder_SetGraphVariableHelper_float {
@@ -1100,7 +1226,7 @@ struct VariableRequest {
     bool result;
 };
 
-void BSAnimationGraphManager_ForEachAnimationGraph_AnimationSystemUtils_SetGraphVariableFunctor_float(NiRefObject* graph, VariableRequest& request);
+void BSAnimationGraphManager_ForEachAnimationGraph_float(NiRefObject* graph, VariableRequest& request);
 
 class GraphHolder {
 public:
@@ -1119,7 +1245,7 @@ bool GraphHolder::IAnimationGraphManagerHolder_SetGraphVariableHelper_float(cons
     GraphPointer graph;
     if (GetGraph(graph)) {
         VariableRequest request(name, value);
-        BSAnimationGraphManager_ForEachAnimationGraph_AnimationSystemUtils_SetGraphVariableFunctor_float(graph.object, request);
+        BSAnimationGraphManager_ForEachAnimationGraph_float(graph.object, request);
         result = request.result;
     }
     return result;
@@ -1178,7 +1304,7 @@ struct SetGraphVariableFunctor {
     bool result;
 };
 
-void BSAnimationGraphManager_ForEachAnimationGraph_AnimationSystemUtils_SetGraphVariableFunctor_NiPoint3(BSAnimationGraphManager* manager, SetGraphVariableFunctor& functor);
+void BSAnimationGraphManager_ForEachAnimationGraph_NiPoint3(BSAnimationGraphManager* manager, SetGraphVariableFunctor& functor);
 
 class IAnimationGraphManagerHolder {
 public:
@@ -1201,7 +1327,7 @@ bool IAnimationGraphManagerHolder::SetGraphVariableHelper<NiPoint3>(const BSFixe
     BSTSmartPointer spmanager;
     if (GetAnimationGraphManagerImpl(spmanager)) {
         SetGraphVariableFunctor setFunctor(arVariable, arValue);
-        BSAnimationGraphManager_ForEachAnimationGraph_AnimationSystemUtils_SetGraphVariableFunctor_NiPoint3(spmanager.ptr, setFunctor);
+        BSAnimationGraphManager_ForEachAnimationGraph_NiPoint3(spmanager.ptr, setFunctor);
         result = setFunctor.result;
     }
     return result;
@@ -1358,10 +1484,10 @@ bool IAnimationGraphManagerHolder::SetGraphVariableHelper<bool>(const BSFixedStr
 
 // @f4 0x14081fd60
 namespace ns_BSAnimationGraphManager_VisitActiveGraph_GetGraphVariableFunctor_float {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
-bool BShkbAnimationGraph_GetVariableImpl_BSFixedString_float(void* entry, uint64_t first, uint64_t second);
+bool BShkbAnimationGraph_GetVariableImpl_float(void* entry, uint64_t first, uint64_t second);
 
 struct Owner {
     uint64_t unk00;
@@ -1406,8 +1532,8 @@ struct Query {
 };
 
 struct ContextScope {
-    ContextScope(uint32_t value) : saved(etMemContextS_2) { etMemContextS_2 = value; }
-    ~ContextScope() { etMemContextS_2 = saved; }
+    ContextScope(uint32_t value) : saved(etMemContextS) { etMemContextS = value; }
+    ~ContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -1439,20 +1565,20 @@ void BSAnimationGraphManager_VisitActiveGraph_GetGraphVariableFunctor_float(Owne
         void** entries = (self->capacityAndFlags & 0x80000000) ? self->localEntries : self->heapEntries;
         void* entry = entries[index];
         if (entry) {
-            query->result = BShkbAnimationGraph_GetVariableImpl_BSFixedString_float(entry, query->first, query->second);
+            query->result = BShkbAnimationGraph_GetVariableImpl_float(entry, query->first, query->second);
         }
     }
 }
 }   // namespace ns_BSAnimationGraphManager_VisitActiveGraph_GetGraphVariableFunctor_float
 
 // @f4 0x14081fe30
-namespace ns_BSAnimationGraphManager_VisitActiveGraph_GetGraphVariableFunctor_NiPoint3 {
-extern __declspec(thread) uint32_t etMemContextS_2;
+namespace ns_BSAnimationGraphManager_VisitActiveGraph_GetGraphVariableFunctor {
+extern __declspec(thread) uint32_t etMemContextS;
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
-bool BShkbAnimationGraph_GetVariableImpl_BSFixedString_NiPoint3(void* entry, uint64_t first, uint64_t second);
+bool BShkbAnimationGraph_GetVariableImpl_NiPoint3(void* entry, uint64_t first, uint64_t second);
 
-struct Owner_14081fe30 {
+struct Owner {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -1488,21 +1614,21 @@ struct Owner_14081fe30 {
     uint32_t currentIndex;
 };
 
-struct Query_14081fe30 {
+struct Query {
     uint64_t first;
     uint64_t second;
     bool result;
 };
 
-struct ContextScope_14081fe30 {
-    ContextScope_14081fe30(uint32_t value) : saved(etMemContextS_2) { etMemContextS_2 = value; }
-    ~ContextScope_14081fe30() { etMemContextS_2 = saved; }
+struct ContextScope {
+    ContextScope(uint32_t value) : saved(etMemContextS) { etMemContextS = value; }
+    ~ContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
-struct Locker_14081fe30 {
-    Locker_14081fe30(BSSpinLock* lock) : lock(lock) { BSSpinLock_Lock(lock, 0); }
-    ~Locker_14081fe30()
+struct Locker {
+    Locker(BSSpinLock* lock) : lock(lock) { BSSpinLock_Lock(lock, 0); }
+    ~Locker()
     {
         if (lock) {
             uint32_t count = lock->lockCount;
@@ -1519,29 +1645,29 @@ struct Locker_14081fe30 {
     BSSpinLock* lock;
 };
 
-void BSAnimationGraphManager_VisitActiveGraph_GetGraphVariableFunctor_NiPoint3(Owner_14081fe30* self, Query_14081fe30* query)
+void BSAnimationGraphManager_VisitActiveGraph_GetGraphVariableFunctor(Owner* self, Query* query)
 {
-    ContextScope_14081fe30 context(0x73);
-    Locker_14081fe30 locker(&self->lock);
+    ContextScope context(0x73);
+    Locker locker(&self->lock);
     uint32_t index = self->currentIndex;
     if (index < self->entryCount) {
         void** entries = (self->capacityAndFlags & 0x80000000) ? self->localEntries : self->heapEntries;
         void* entry = entries[index];
         if (entry) {
-            query->result = BShkbAnimationGraph_GetVariableImpl_BSFixedString_NiPoint3(entry, query->first, query->second);
+            query->result = BShkbAnimationGraph_GetVariableImpl_NiPoint3(entry, query->first, query->second);
         }
     }
 }
-}   // namespace ns_BSAnimationGraphManager_VisitActiveGraph_GetGraphVariableFunctor_NiPoint3
+}   // namespace ns_BSAnimationGraphManager_VisitActiveGraph_GetGraphVariableFunctor
 
 // @f4 0x14081ff00
 namespace ns_BSAnimationGraphManager_VisitActiveGraph_GetGraphVariableFunctor_bool {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
-bool BShkbAnimationGraph_GetVariableImpl_BSFixedString_bool(void* entry, uint64_t first, uint64_t second);
+bool BShkbAnimationGraph_GetVariableImpl_bool(void* entry, uint64_t first, uint64_t second);
 
-struct Owner_14081ff00 {
+struct Owner {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -1577,21 +1703,21 @@ struct Owner_14081ff00 {
     uint32_t currentIndex;
 };
 
-struct Query_14081ff00 {
+struct Query {
     uint64_t first;
     uint64_t second;
     bool result;
 };
 
-struct ContextScope_14081ff00 {
-    ContextScope_14081ff00(uint32_t value) : saved(etMemContextS_2) { etMemContextS_2 = value; }
-    ~ContextScope_14081ff00() { etMemContextS_2 = saved; }
+struct ContextScope {
+    ContextScope(uint32_t value) : saved(etMemContextS) { etMemContextS = value; }
+    ~ContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
-struct Locker_14081ff00 {
-    Locker_14081ff00(BSSpinLock* lock) : lock(lock) { BSSpinLock_Lock(lock, 0); }
-    ~Locker_14081ff00()
+struct Locker {
+    Locker(BSSpinLock* lock) : lock(lock) { BSSpinLock_Lock(lock, 0); }
+    ~Locker()
     {
         if (lock) {
             uint32_t count = lock->lockCount;
@@ -1608,29 +1734,29 @@ struct Locker_14081ff00 {
     BSSpinLock* lock;
 };
 
-void BSAnimationGraphManager_VisitActiveGraph_GetGraphVariableFunctor_bool(Owner_14081ff00* self, Query_14081ff00* query)
+void BSAnimationGraphManager_VisitActiveGraph_GetGraphVariableFunctor_bool(Owner* self, Query* query)
 {
-    ContextScope_14081ff00 context(0x73);
-    Locker_14081ff00 locker(&self->lock);
+    ContextScope context(0x73);
+    Locker locker(&self->lock);
     uint32_t index = self->currentIndex;
     if (index < self->entryCount) {
         void** entries = (self->capacityAndFlags & 0x80000000) ? self->localEntries : self->heapEntries;
         void* entry = entries[index];
         if (entry) {
-            query->result = BShkbAnimationGraph_GetVariableImpl_BSFixedString_bool(entry, query->first, query->second);
+            query->result = BShkbAnimationGraph_GetVariableImpl_bool(entry, query->first, query->second);
         }
     }
 }
 }   // namespace ns_BSAnimationGraphManager_VisitActiveGraph_GetGraphVariableFunctor_bool
 
 // @f4 0x14081ffd0
-namespace ns_BSAnimationGraphManager_VisitActiveGraph_AnimationSystemUtils_GetNameFunctor {
-extern __declspec(thread) uint32_t etMemContextS_2;
+namespace ns_BSAnimationGraphManager_VisitActiveGraph_GetNameFunctor {
+extern __declspec(thread) uint32_t etMemContextS;
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 void AnimationSystemUtils_GetNameFunctor_operator_call(void* target, uint64_t* entry);
 
-struct Owner_14081ffd0 {
+struct Owner {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -1666,15 +1792,15 @@ struct Owner_14081ffd0 {
     uint32_t currentIndex;
 };
 
-struct ContextScope_14081ffd0 {
-    ContextScope_14081ffd0(uint32_t value) : saved(etMemContextS_2) { etMemContextS_2 = value; }
-    ~ContextScope_14081ffd0() { etMemContextS_2 = saved; }
+struct ContextScope {
+    ContextScope(uint32_t value) : saved(etMemContextS) { etMemContextS = value; }
+    ~ContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
-struct Locker_14081ffd0 {
-    Locker_14081ffd0(BSSpinLock* lock) : lock(lock) { BSSpinLock_Lock(lock, 0); }
-    ~Locker_14081ffd0()
+struct Locker {
+    Locker(BSSpinLock* lock) : lock(lock) { BSSpinLock_Lock(lock, 0); }
+    ~Locker()
     {
         if (lock) {
             uint32_t count = lock->lockCount;
@@ -1691,14 +1817,14 @@ struct Locker_14081ffd0 {
     BSSpinLock* lock;
 };
 
-void BSAnimationGraphManager_VisitActiveGraph_AnimationSystemUtils_GetNameFunctor(Owner_14081ffd0* self, void* target)
+void BSAnimationGraphManager_VisitActiveGraph_GetNameFunctor(Owner* self, void* target)
 {
-    ContextScope_14081ffd0 context(0x73);
-    Locker_14081ffd0 locker(&self->lock);
+    ContextScope context(0x73);
+    Locker locker(&self->lock);
     uint32_t index = self->currentIndex;
     if (index < self->entryCount) {
         uint64_t* entries = (self->capacityAndFlags & 0x80000000) ? self->localEntries : self->heapEntries;
         AnimationSystemUtils_GetNameFunctor_operator_call(target, &entries[index]);
     }
 }
-}   // namespace ns_BSAnimationGraphManager_VisitActiveGraph_AnimationSystemUtils_GetNameFunctor
+}   // namespace ns_BSAnimationGraphManager_VisitActiveGraph_GetNameFunctor

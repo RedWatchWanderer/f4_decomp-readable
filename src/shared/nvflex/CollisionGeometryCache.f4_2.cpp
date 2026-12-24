@@ -34,13 +34,13 @@ public:
 };
 struct ObjectMapStorage {
   char state[40];
-  void BSTScatterTableBase_dtor_CollisionGeometryCache_3();
-  ~ObjectMapStorage() { BSTScatterTableBase_dtor_CollisionGeometryCache_3(); }
+  void BSTScatterTableBase_dtor_hknpBodyId_uint();
+  ~ObjectMapStorage() { BSTScatterTableBase_dtor_hknpBodyId_uint(); }
 };
 struct MeshMapStorage {
   char state[40];
-  void BSTScatterTableBase_dtor_CollisionGeometryCache_2();
-  ~MeshMapStorage() { BSTScatterTableBase_dtor_CollisionGeometryCache_2(); }
+  void BSTScatterTableBase_dtor_ShapeRef();
+  ~MeshMapStorage() { BSTScatterTableBase_dtor_ShapeRef(); }
 };
 struct CachedShapeEntry {
   FlexTriangleMesh *mesh;
@@ -54,8 +54,8 @@ struct MeshUsageStorage {
   CachedShapeEntry *sentinel;
   void *allocator;
   CachedShapeEntry *entries;
-  void BSTScatterTableBase_dtor_CollisionGeometryCache();
-  ~MeshUsageStorage() { BSTScatterTableBase_dtor_CollisionGeometryCache(); }
+  void BSTScatterTableBase_dtor_CachedShape();
+  ~MeshUsageStorage() { BSTScatterTableBase_dtor_CachedShape(); }
 };
 template <class Storage> struct GeometryMap {
   void *tableState;

@@ -2,7 +2,7 @@
 #include "f4_common.h"
 
 // @f4 0x141aba650
-namespace ns_hkTrackerScanSnapshot_ctor_void {
+namespace ns_hkTrackerScanSnapshot_ctor {
 class hkMemoryAllocator;
 
 class hkBaseObject
@@ -118,4 +118,4 @@ hkTrackerScanSnapshot::hkTrackerScanSnapshot()
       m_layoutCalc(0)
 {
 }
-}   // namespace ns_hkTrackerScanSnapshot_ctor_void
+}   // namespace ns_hkTrackerScanSnapshot_ctor

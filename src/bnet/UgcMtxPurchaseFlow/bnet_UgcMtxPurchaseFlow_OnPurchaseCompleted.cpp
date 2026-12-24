@@ -2,14 +2,14 @@
 #include <memory>
 #include <new>
 
-struct CbBase_142625850
+struct CbBase
 {
-    virtual ~CbBase_142625850() {}
+    virtual ~CbBase() {}
 };
 
-struct ArrayView_14263fab0
+struct ArrayView
 {
-    ArrayView_14263fab0(const void* data, unsigned __int64 size) : m_data(data), m_size(size) {}
+    ArrayView(const void* data, unsigned __int64 size) : m_data(data), m_size(size) {}
     const void* m_data;
     unsigned __int64 m_size;
 };
@@ -36,7 +36,7 @@ namespace Ugc
 class RefreshEntitlementRequest
 {
 public:
-    RefreshEntitlementRequest(const void* uploader, const void* user, ::ArrayView_14263fab0 ids, const void* callback);
+    RefreshEntitlementRequest(const void* uploader, const void* user, ::ArrayView ids, const void* callback);
 };
 }
 using Ugc::RefreshEntitlementRequest;
@@ -122,7 +122,7 @@ public:
 };
 
 template <class R, class I>
-class Callback : public CbBase_142625850
+class Callback : public CbBase
 {
 public:
     typedef R Result;
@@ -210,16 +210,16 @@ struct Operation
         m_result.Swap(result);
         result.Release();
     }
-    void bnet_Callback_SetStatus_26(void* info);
+    void bnet_Callback_SetStatus_UniquePtr_VCCS_Wallet_2(void* info);
 };
 
 struct IdArray
 {
     const void* Data() { return m_begin != m_end ? m_begin : m_inline; }
-    ArrayView_14263fab0 View()
+    ArrayView View()
     {
         unsigned __int64 size = m_size;
-        return ArrayView_14263fab0(Data(), size);
+        return ArrayView(Data(), size);
     }
     const char* m_begin;
     const char* m_end;
@@ -271,14 +271,14 @@ void bnet::UgcMtxPurchaseFlow::OnPurchaseCompleted(void* sender, ResultPtr& resu
         else
         {
             m_operation->m_error = 0x2000000000003;
-            m_operation->bnet_Callback_SetStatus_26(info);
+            m_operation->bnet_Callback_SetStatus_UniquePtr_VCCS_Wallet_2(info);
             OnCompletion();
         }
     }
     else
     {
         m_operation->m_error = error;
-        m_operation->bnet_Callback_SetStatus_26(info);
+        m_operation->bnet_Callback_SetStatus_UniquePtr_VCCS_Wallet_2(info);
         OnCompletion();
     }
 }

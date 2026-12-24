@@ -51,14 +51,14 @@ extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
 // A BSTArrayAllocatorFunctor<BSScrapArrayAllocator>, its vtable set by hand.
-struct Unknown1406a6ba0Functor {
+struct Unknown_Functor {
     const void* const* vtable;
     BSScrapArrayAllocator* allocator;
 };
 
 // The BSTArrayBase constructor, InitialReserve and destructor.  src: f4decomp_symbols.json
 void BSTArrayBase_ctor(BSTArrayBase* base) throw();
-bool BSTArrayBase_InitialReserve(BSTArrayBase* base, const Unknown1406a6ba0Functor& functor, uint32_t count, uint32_t itemSize);
+bool BSTArrayBase_InitialReserve(BSTArrayBase* base, const Unknown_Functor& functor, uint32_t count, uint32_t itemSize);
 void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 
 // A BSTArray on the scrap heap.  src: PC_PDB_2019 BSScrapArray
@@ -71,7 +71,7 @@ public:
         pBuffer = nullptr;
         uiAllocSize = 0;
         BSTArrayBase_ctor(this);
-        Unknown1406a6ba0Functor functor;
+        Unknown_Functor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
         functor.allocator = this;
         BSTArrayBase_InitialReserve(this, functor, auiReserve, sizeof(T));
@@ -135,7 +135,7 @@ public:
 
 // The creators of package data by type name.  src: PC_PDB_2019
 // BSTFactoryManager<BSFixedString,IBSTCreator<IPackageData>,256,BSTSingletonImplicit> (Factories, a BSTStaticHashMap)
-class Unknown1406a6ba0FactoryManager {
+class Unknown_FactoryManager {
 public:
     // One slot of the map: the name, its creator and the next slot of the chain.
     struct Entry {
@@ -199,10 +199,10 @@ public:
     Entry* entries;
 };
 
-static_assert(sizeof(Unknown1406a6ba0FactoryManager) == 6184, "BSTFactoryManager");
+static_assert(sizeof(Unknown_FactoryManager) == 6184, "BSTFactoryManager");
 
 // BSTSingletonImplicit<BSTFactoryManager<...> >::QInstance.  src: f4decomp_symbols.json
-Unknown1406a6ba0FactoryManager& BSTSingletonImplicit_QInstance_BGSNamedPackageData();
+Unknown_FactoryManager& BSTSingletonImplicit_QInstance_IPackageData();
 
 // The data of the parameters of a package.  src: PC_PDB_2019 BGSPackageDataList (layout)
 class BGSPackageDataList {
@@ -228,10 +228,10 @@ void BGSPackageDataList::Load(TESFile* apFile, uint32_t aiSize)
             apFile->GetChunkData(ctypeName);
             apFile->NextChunk();
             BSFixedString ctypeNameID(ctypeName);
-            IPackageData* pData = BSTSingletonImplicit_QInstance_BGSNamedPackageData().Create(ctypeNameID);
+            IPackageData* pData = BSTSingletonImplicit_QInstance_IPackageData().Create(ctypeNameID);
             if (pData) {
                 pData->LoadData(apFile);
-                Unknown1406a6ba0Functor functor;
+                Unknown_Functor functor;
                 functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
                 functor.allocator = &pscrapDataA;
                 uint32_t index = pscrapDataA.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), pscrapDataA.uiAllocSize, sizeof(IPackageData*));

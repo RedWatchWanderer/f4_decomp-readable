@@ -8,15 +8,15 @@
 
 // @f4 0x14271d350
 namespace ns_BSScript_SimpleAllocMemoryPagePolicy_AllocatePage {
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" bool BSScript_IMemoryPagePolicy_CreatePage(uint32_t size, void* outPage);
 
 struct AutoMemContext {
-    explicit AutoMemContext(uint32_t id) : prev(etMemContextS_2) {
-        etMemContextS_2 = id;
+    explicit AutoMemContext(uint32_t id) : prev(etMemContextS) {
+        etMemContextS = id;
     }
     ~AutoMemContext() {
-        etMemContextS_2 = prev;
+        etMemContextS = prev;
     }
     uint32_t prev;
 };
@@ -119,13 +119,13 @@ IMemoryPagePolicy::AllocationStatus SimpleAllocMemoryPagePolicy::AllocatePage(ui
 
 // @f4 0x14271d4b0
 namespace ns_BSScript_SimpleAllocMemoryPagePolicy_GetLargestAvailablePage {
-extern __declspec(thread) uint32_t etMemContextS_2;  // the thread's memory-context id
+extern __declspec(thread) uint32_t etMemContextS;  // the thread's memory-context id
 
 // Saves the thread's memory-context id, sets a new one and restores it on exit.
 class MemoryContextScope {
 public:
-    explicit MemoryContextScope(uint32_t auiContext) : uiSavedContext(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiSavedContext; }
+    explicit MemoryContextScope(uint32_t auiContext) : uiSavedContext(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiSavedContext; }
     uint32_t uiSavedContext;
 };
 

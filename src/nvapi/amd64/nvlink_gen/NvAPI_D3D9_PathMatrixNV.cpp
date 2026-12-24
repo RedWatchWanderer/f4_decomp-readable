@@ -9,14 +9,14 @@ extern void* nvapi_vtbl_327;
 extern void* (*g_nvapi_lpNvAPI_gpuQueryInterface)(unsigned int);
 extern void (*g_nvapi_callStart)(unsigned int, unsigned long long*);
 extern void (*g_nvapi_callReturn)(unsigned int, unsigned long long, int);
-NvAPI_Status ValidateModuleHandle_NVAPI_MODULE_ID(NVAPI_MODULE_ID id);
+NvAPI_Status ValidateModuleHandle(NVAPI_MODULE_ID id);
 
 // src: PC_PDB_2019 0x142955440
 NvAPI_Status NvAPI_D3D9_PathMatrixNV(int context, int paramType, void* value)
 {
     NVAPI_MODULE_ID nvapiModuleId = 0;
     g_module_numApiInUse[nvapiModuleId] += 1;
-    NvAPI_Status retCode = ValidateModuleHandle_NVAPI_MODULE_ID(nvapiModuleId);
+    NvAPI_Status retCode = ValidateModuleHandle(nvapiModuleId);
     if (retCode != 0) {
         g_module_numApiInUse[nvapiModuleId] -= 1;
         return retCode;

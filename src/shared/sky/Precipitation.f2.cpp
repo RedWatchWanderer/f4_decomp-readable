@@ -1,9 +1,14 @@
 // Functions of shared/sky/Precipitation in the original source (src: PDB 1.10.155).
+#define NIPOINT3MATH_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
 #include "Setting.h"
 #include "TESForm.h"
+#include "NiPoint3.h"
+#include "NiPoint3A.h"
+#include <xmmintrin.h>
 
 // @f4 0x140649480
 namespace ns_Precipitation_Update {
@@ -96,9 +101,9 @@ public:
   bool bWaterRipplesEnabled;
   void ToggleWaterRipples(bool, float);
 };
-extern BGSSaveLoadGame *pSaveLoadGame_2;
+extern BGSSaveLoadGame *pSaveLoadGame;
 extern ShadowSceneNode *BSShaderManager_St;
-extern TESWaterSystem *BSTSingletonSDMBase_pinstanceS_32;
+extern TESWaterSystem *BSTSingletonSDMBase_pinstanceS_TESWaterSystem;
 extern NiNode *Main_spWeatherRoot;
 
 extern float fWetSpeed_uValue_str, fDrySpeed_uValue_str, Precipitation_fCurrentCubeSize;
@@ -115,7 +120,7 @@ class Precipitation {
 public:
   void UpdateWetnessEnvMap();
 };
-extern void UpdateParticles_BSGeometry_float_float_float(BSGeometry *, float, float, float);
+extern void UpdateParticles(BSGeometry *, float, float, float);
 
 // src: PC_PDB_2019 0x140649480
 void Precipitation::Update(float afSecondsPassed) {
@@ -130,12 +135,12 @@ void Precipitation::Update(float afSecondsPassed) {
   float end =
       last ? last->ucWeatherData[TESWeather::PrecipitationEndFadeOut] / 255.0f * 0.999f + 0.001f : 0.001f;
 
-  bool loading = (pSaveLoadGame_2->iGlobalFlags & 2) != 0;
+  bool loading = (pSaveLoadGame->iGlobalFlags & 2) != 0;
   BGSShaderParticleGeometryData *oldData = last ? last->GetPrecipitationData() : 0;
   bool wasRain = oldData && oldData->IsRain();
   bool rain = data && data->IsRain();
   ShadowSceneNode *scene = BSShaderManager_St;
-  if ((rain ^ wasRain) && (weatherPct < 1.0f || !BSTSingletonSDMBase_pinstanceS_32->bWaterRipplesEnabled)) {
+  if ((rain ^ wasRain) && (weatherPct < 1.0f || !BSTSingletonSDMBase_pinstanceS_TESWaterSystem->bWaterRipplesEnabled)) {
     float threshold = rain ? start : 1.0f - end;
     float progress = rain ? weatherPct : 1.0f - weatherPct;
     float rippleStart = threshold + 0.2f;
@@ -143,22 +148,22 @@ void Precipitation::Update(float afSecondsPassed) {
     if (fade > 1.0f)
       fade = 1.0f;
     if (fade > 0.0f)
-      BSTSingletonSDMBase_pinstanceS_32->ToggleWaterRipples(true, fade);
+      BSTSingletonSDMBase_pinstanceS_TESWaterSystem->ToggleWaterRipples(true, fade);
     float level = (progress - threshold) / (1.0f - threshold);
     if (level > 1.0f)
       level = 1.0f;
     else if (level < 0.0f)
       level = 0.0f;
     scene->fWorldRainLevel = level;
-  } else if (BSTSingletonSDMBase_pinstanceS_32->bWaterRipplesEnabled && !rain && !wasRain) {
-    BSTSingletonSDMBase_pinstanceS_32->ToggleWaterRipples(false, 0.0f);
+  } else if (BSTSingletonSDMBase_pinstanceS_TESWaterSystem->bWaterRipplesEnabled && !rain && !wasRain) {
+    BSTSingletonSDMBase_pinstanceS_TESWaterSystem->ToggleWaterRipples(false, 0.0f);
     scene->fWorldRainLevel = 0.0f;
   } else if (rain && scene->fWorldRainLevel == 0.0f) {
-    BSTSingletonSDMBase_pinstanceS_32->ToggleWaterRipples(true, 1.0f);
+    BSTSingletonSDMBase_pinstanceS_TESWaterSystem->ToggleWaterRipples(true, 1.0f);
     scene->fWorldRainLevel = 1.0f;
   }
   float wetness = PrevWetness;
-  if (rain && BSTSingletonSDMBase_pinstanceS_32->bWaterRipplesEnabled) {
+  if (rain && BSTSingletonSDMBase_pinstanceS_TESWaterSystem->bWaterRipplesEnabled) {
     if (wetness < 1.0f) {
       float increased = afSecondsPassed * fWetSpeed_uValue_str + wetness;
       wetness = increased < 1.0f ? increased : 1.0f;
@@ -203,9 +208,9 @@ void Precipitation::Update(float afSecondsPassed) {
     UpdateRainOcclusionData(data);
   float density =
       !hidden && weatherPct > start ? fCurrentParticleDensity * (weatherPct - start) / (1.0f - start) : 0.0f;
-  UpdateParticles_BSGeometry_float_float_float(spCurrentPrecip.m_pObject, density, afSecondsPassed, Precipitation_fCurrentCubeSize);
+  UpdateParticles(spCurrentPrecip.m_pObject, density, afSecondsPassed, Precipitation_fCurrentCubeSize);
   density = !hidden && weatherPct < end ? (1.0f - weatherPct / end) * fLastParticleDensity : 0.0f;
-  UpdateParticles_BSGeometry_float_float_float(spLastPrecip.m_pObject, density, afSecondsPassed, fLastCubeSize);
+  UpdateParticles(spLastPrecip.m_pObject, density, afSecondsPassed, fLastCubeSize);
   UpdateWetnessEnvMap();
   Precipitation_bRainOcclusion = (rain || wasRain) && scene->fWorldRainLevel > 0.0f;
   PrevWetness = scene->fWorldWetnessLevel;
@@ -275,3 +280,75 @@ void Precipitation_CreatePrecip(Selection* selection, WeatherSource* source, flo
         listener->dispatch->notifySelection(listener, selection->object, true);
 }
 }   // namespace ns_Precipitation_CreatePrecip
+
+// @f4 0x14064a610
+#pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_Precipitation_UpdateRainOcclusionData {
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3MATH_SPECIAL_MEMBERS
+
+// src: PC_PDB_2019 (Sky: the wind speed at 0x31C and direction at 0x320)
+class Sky
+{
+public:
+    static Sky* GetInstance();
+
+    char cData000[0x31C];
+    float fWindSpeed;       // 0x31C
+    float fWindDirection;   // 0x320
+};
+
+// src: PC_PDB_2019 (BGSShaderParticleGeometryData, 80 bytes: Data, a BSTArray<SETTING_VALUE>, at 0x20)
+class BGSShaderParticleGeometryData
+{
+public:
+    static void GetWindVector(float afSpeed, float afDirection, NiPoint3& arWind);
+
+    char cData00[0x20];
+    SETTING_VALUE* pData;   // 0x20: the buffer of Data (the gravity velocity first)
+};
+
+// src: PC_PDB_2019 (Precipitation)
+class Precipitation
+{
+public:
+    void UpdateRainOcclusionData(const BGSShaderParticleGeometryData* apData);
+};
+
+extern float fPrecipWindMult_uValue_str;      // the wind speed scale for precipitation
+extern NiPoint3 Precipitation_kRainDirection;   // the direction the rain falls in
+
+// Points the rain along the wind plus the particles' fall.
+// src: PC_PDB_2019 0x14064a610
+void Precipitation::UpdateRainOcclusionData(const BGSShaderParticleGeometryData* apData)
+{
+    const float fWindSpeed = fPrecipWindMult_uValue_str * Sky::GetInstance()->fWindSpeed;
+    const Sky* const pSky = Sky::GetInstance();
+    __declspec(align(16)) NiPoint3A gravityVelocity;
+    gravityVelocity.x = 0.0f;
+    gravityVelocity.y = 0.0f;
+    gravityVelocity.z = -apData->pData[0].f;
+    __declspec(align(16)) NiPoint3A windVelocity;
+    BGSShaderParticleGeometryData::GetWindVector(fWindSpeed, pSky->fWindDirection, windVelocity);
+    const __m128 kSum = _mm_add_ps(_mm_load_ps(&windVelocity.x), _mm_load_ps(&gravityVelocity.x));
+    __declspec(align(16)) NiPoint3A kRainDirection;
+    _mm_store_ps(&kRainDirection.x, kSum);
+    const float fLength = kRainDirection.Length();
+    if (fLength > 1e-06f)
+    {
+        const float fRecip = 1.0f / fLength;
+        Precipitation_kRainDirection.x = kRainDirection.x * fRecip;
+        Precipitation_kRainDirection.y = kRainDirection.y * fRecip;
+        Precipitation_kRainDirection.z = kRainDirection.z * fRecip;
+    }
+    else
+    {
+        Precipitation_kRainDirection.x = 0.0f;
+        Precipitation_kRainDirection.y = 0.0f;
+        Precipitation_kRainDirection.z = 0.0f;
+    }
+}
+}   // namespace ns_Precipitation_UpdateRainOcclusionData
+#pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

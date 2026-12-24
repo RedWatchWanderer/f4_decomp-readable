@@ -46,7 +46,7 @@ SettingT<INISettingCollection> fEncumberedReminderTimer("fEncumberedReminderTime
 
 // @f4 0x142aaa920
 namespace ns_init_fFirstPersonLookAtVertOffset {
-extern __declspec(thread) int32_t etMemContextS_2;  // allocation context
+extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
 class SettingCollection
 {
@@ -56,7 +56,7 @@ public:
 };
 
 extern SettingCollection* SettingT_GameSettingCollection_pCollection;
-extern uint8_t fFirstPersonLookAtVertOffset_2;
+extern uint8_t fFirstPersonLookAtVertOffset;
 
 void SettingT_GameSettingCollection_InitCollection();
 void DestroyGameSetting_fFirstPersonLookAtVertOffset();  // src: symbol name
@@ -65,11 +65,11 @@ int atexit_atonexit(void (*a_func)());
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
 int init_fFirstPersonLookAtVertOffset()
 {
-	int32_t saved = etMemContextS_2;
-	etMemContextS_2 = 99;
+	int32_t saved = etMemContextS;
+	etMemContextS = 99;
 	SettingT_GameSettingCollection_InitCollection();
-	SettingT_GameSettingCollection_pCollection->Register(&fFirstPersonLookAtVertOffset_2);
-	etMemContextS_2 = saved;
+	SettingT_GameSettingCollection_pCollection->Register(&fFirstPersonLookAtVertOffset);
+	etMemContextS = saved;
 	return atexit_atonexit(DestroyGameSetting_fFirstPersonLookAtVertOffset);
 }
 }   // namespace ns_init_fFirstPersonLookAtVertOffset
@@ -97,21 +97,21 @@ SettingT<INISettingCollection> fIronSightsPitchSpeedRatio("fIronSightsPitchSpeed
 
 // @f4 0x142aaab50
 namespace ns_init_fLowHealthIModStrengthMax {
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_fLowHealthIModStrengthMax();
-extern "C" uint8_t fLowHealthIModStrengthMax_2[];
+extern "C" uint8_t fLowHealthIModStrengthMax[];
 extern "C" void** SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
 // src: reasoned name
 void RegisterINISetting() {
-    uint32_t prev = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    uint32_t prev = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &fLowHealthIModStrengthMax_2);
-    etMemContextS_2 = prev;
+    ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &fLowHealthIModStrengthMax);
+    etMemContextS = prev;
     atexit_atonexit(atexit_fLowHealthIModStrengthMax);
 }
 }   // namespace ns_init_fLowHealthIModStrengthMax
@@ -122,8 +122,8 @@ namespace ns_init_fLowHealthIModStrengthMin {
 
 extern unsigned tls_index;                        // _tls_index
 extern unsigned __int64 SettingT_INISettingCollection_pCollection;                // INISettingCollection instance
-extern unsigned char fLowHealthIModStrengthMin_2[];                 // fLowHealthIModStrengthMin setting
-extern "C" __declspec(thread) int etMemContextS_2;      // dynamic-initialization guard
+extern unsigned char fLowHealthIModStrengthMin[];                 // fLowHealthIModStrengthMin setting
+extern "C" __declspec(thread) int etMemContextS;      // dynamic-initialization guard
 
 void SettingT_INISettingCollection_InitCollection();                    // initialize the INI settings collection
 __int64 atexit_atonexit(__int64);          // register an atexit callback
@@ -133,16 +133,16 @@ typedef void (*AddSettingFn)(void* collection, void* setting);
 
 __int64 init_fLowHealthIModStrengthMin()
 {
-    int savedGuard = etMemContextS_2;
-    etMemContextS_2 = 99;
+    int savedGuard = etMemContextS;
+    etMemContextS = 99;
 
     SettingT_INISettingCollection_InitCollection();
 
     void* collection = (void*)SettingT_INISettingCollection_pCollection;
     AddSettingFn* vtable = *(AddSettingFn**)collection;
-    vtable[1](collection, fLowHealthIModStrengthMin_2);
+    vtable[1](collection, fLowHealthIModStrengthMin);
 
-    etMemContextS_2 = savedGuard;
+    etMemContextS = savedGuard;
 
     return atexit_atonexit((__int64)atexit_fLowHealthIModStrengthMin);
 }
@@ -157,7 +157,7 @@ SettingT<INISettingCollection> fMapMarkerUpdateTime("fMapMarkerUpdateTime:GamePl
 
 // @f4 0x142aaacc0
 namespace ns_init_fMaxCommandTravelShiftMult {
-extern __declspec(thread) int32_t etMemContextS_2;  // allocation context
+extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
 class SettingCollection
 {
@@ -167,7 +167,7 @@ public:
 };
 
 extern SettingCollection* SettingT_INISettingCollection_pCollection;
-extern uint8_t fMaxCommandTravelShiftMult_2;
+extern uint8_t fMaxCommandTravelShiftMult;
 
 void SettingT_INISettingCollection_InitCollection();
 void DestroyINISetting_fMaxCommandTravelShiftMult_Pathing();  // src: symbol name
@@ -176,18 +176,18 @@ int atexit_atonexit(void (*a_func)());
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
 int init_fMaxCommandTravelShiftMult()
 {
-	int32_t saved = etMemContextS_2;
-	etMemContextS_2 = 99;
+	int32_t saved = etMemContextS;
+	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Register(&fMaxCommandTravelShiftMult_2);
-	etMemContextS_2 = saved;
+	SettingT_INISettingCollection_pCollection->Register(&fMaxCommandTravelShiftMult);
+	etMemContextS = saved;
 	return atexit_atonexit(DestroyINISetting_fMaxCommandTravelShiftMult_Pathing);
 }
 }   // namespace ns_init_fMaxCommandTravelShiftMult
 
 // @f4 0x142aaad50
 namespace ns_init_fMaxDistanceToPathToFurnitureS {
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_fMaxDistanceToPathToFurnitureS();
@@ -197,11 +197,11 @@ extern "C" void** SettingT_INISettingCollection_pCollection;
 // Initializes and registers the static INISetting entry.
 // src: reasoned name
 void RegisterINISetting() {
-    uint32_t prev = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    uint32_t prev = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &fMaxDistanceToPathToFurnitureS);
-    etMemContextS_2 = prev;
+    etMemContextS = prev;
     atexit_atonexit(atexit_fMaxDistanceToPathToFurnitureS);
 }
 }   // namespace ns_init_fMaxDistanceToPathToFurnitureS
@@ -243,28 +243,28 @@ SettingT<INISettingCollection> fPlayerCharacterDrawSheatheTimeoutG("fPlayerChara
 
 // @f4 0x142aab060
 namespace ns_init_fPlayerDisableSprintingLoadingCellDistance {
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_fPlayerDisableSprintingLoadingCellDistance();
-extern "C" uint8_t fPlayerDisableSprintingLoadingCellDistance_2[];
+extern "C" uint8_t fPlayerDisableSprintingLoadingCellDistance[];
 extern "C" void** SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
 // src: reasoned name
 void RegisterINISetting() {
-    uint32_t prev = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    uint32_t prev = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &fPlayerDisableSprintingLoadingCellDistance_2);
-    etMemContextS_2 = prev;
+    ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &fPlayerDisableSprintingLoadingCellDistance);
+    etMemContextS = prev;
     atexit_atonexit(atexit_fPlayerDisableSprintingLoadingCellDistance);
 }
 }   // namespace ns_init_fPlayerDisableSprintingLoadingCellDistance
 
 // @f4 0x142aab0d0
 namespace ns_init_fPlayerFirstAccelerationDampenTimeS {
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_fPlayerFirstAccelerationDampenTimeS();
@@ -274,18 +274,18 @@ extern "C" void** SettingT_INISettingCollection_pCollection;
 // Initializes and registers the static INISetting entry.
 // src: reasoned name
 void RegisterINISetting() {
-    uint32_t prev = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    uint32_t prev = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &fPlayerFirstAccelerationDampenTimeS);
-    etMemContextS_2 = prev;
+    etMemContextS = prev;
     atexit_atonexit(atexit_fPlayerFirstAccelerationDampenTimeS);
 }
 }   // namespace ns_init_fPlayerFirstAccelerationDampenTimeS
 
 // @f4 0x142aab140
 namespace ns_init_fPlayerFirstDecelerationDampenTimeS {
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_fPlayerFirstDecelerationDampenTimeS();
@@ -295,18 +295,18 @@ extern "C" void** SettingT_INISettingCollection_pCollection;
 // Initializes and registers the static INISetting entry.
 // src: reasoned name
 void RegisterINISetting() {
-    uint32_t prev = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    uint32_t prev = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &fPlayerFirstDecelerationDampenTimeS);
-    etMemContextS_2 = prev;
+    etMemContextS = prev;
     atexit_atonexit(atexit_fPlayerFirstDecelerationDampenTimeS);
 }
 }   // namespace ns_init_fPlayerFirstDecelerationDampenTimeS
 
 // @f4 0x142aab1b0
 namespace ns_init_fPlayerFirstPowerArmorAccelerationDampenTimeS {
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_fPlayerFirstPowerArmorAccelerationDampenTimeS();
@@ -316,18 +316,18 @@ extern "C" void** SettingT_INISettingCollection_pCollection;
 // Initializes and registers the static INISetting entry.
 // src: reasoned name
 void RegisterINISetting() {
-    uint32_t prev = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    uint32_t prev = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &fPlayerFirstPowerArmorAccelerationDampenTimeS);
-    etMemContextS_2 = prev;
+    etMemContextS = prev;
     atexit_atonexit(atexit_fPlayerFirstPowerArmorAccelerationDampenTimeS);
 }
 }   // namespace ns_init_fPlayerFirstPowerArmorAccelerationDampenTimeS
 
 // @f4 0x142aab370
 namespace ns_init_fPlayerGrabThrowStrengthMult {
-extern __declspec(thread) int32_t etMemContextS_2;  // allocation context
+extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
 class SettingCollection
 {
@@ -337,7 +337,7 @@ public:
 };
 
 extern SettingCollection* SettingT_INISettingCollection_pCollection;
-extern uint8_t fPlayerGrabThrowStrengthMult_2;
+extern uint8_t fPlayerGrabThrowStrengthMult;
 
 void SettingT_INISettingCollection_InitCollection();
 void DestroyINISetting_fPlayerGrabThrowStrengthMult_Gameplay();  // src: symbol name
@@ -346,18 +346,18 @@ int atexit_atonexit(void (*a_func)());
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
 int init_fPlayerGrabThrowStrengthMult()
 {
-	int32_t saved = etMemContextS_2;
-	etMemContextS_2 = 99;
+	int32_t saved = etMemContextS;
+	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Register(&fPlayerGrabThrowStrengthMult_2);
-	etMemContextS_2 = saved;
+	SettingT_INISettingCollection_pCollection->Register(&fPlayerGrabThrowStrengthMult);
+	etMemContextS = saved;
 	return atexit_atonexit(DestroyINISetting_fPlayerGrabThrowStrengthMult_Gameplay);
 }
 }   // namespace ns_init_fPlayerGrabThrowStrengthMult
 
 // @f4 0x142aab4c0
 namespace ns_init_fPlayerThirdDecelerationDampenTimeS {
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_fPlayerThirdDecelerationDampenTimeS();
@@ -367,18 +367,18 @@ extern "C" void** SettingT_INISettingCollection_pCollection;
 // Initializes and registers the static INISetting entry.
 // src: reasoned name
 void RegisterINISetting() {
-    uint32_t prev = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    uint32_t prev = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &fPlayerThirdDecelerationDampenTimeS);
-    etMemContextS_2 = prev;
+    etMemContextS = prev;
     atexit_atonexit(atexit_fPlayerThirdDecelerationDampenTimeS);
 }
 }   // namespace ns_init_fPlayerThirdDecelerationDampenTimeS
 
 // @f4 0x142aab530
 namespace ns_init_fPlayerThirdPowerArmorAccelerationDampenTimeS {
-extern __declspec(thread) int32_t etMemContextS_2;  // allocation context
+extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
 class SettingCollection
 {
@@ -397,18 +397,18 @@ int atexit_atonexit(void (*a_func)());
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
 int init_fPlayerThirdPowerArmorAccelerationDampenTimeS()
 {
-	int32_t saved = etMemContextS_2;
-	etMemContextS_2 = 99;
+	int32_t saved = etMemContextS;
+	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Register(&fPlayerThirdPowerArmorAccelerationDampenTimeS);
-	etMemContextS_2 = saved;
+	etMemContextS = saved;
 	return atexit_atonexit(DestroyINISetting_fPlayerThirdPowerArmorAccelerationDampenTime_Controls);
 }
 }   // namespace ns_init_fPlayerThirdPowerArmorAccelerationDampenTimeS
 
 // @f4 0x142aab5a0
 namespace ns_init_fPlayerThirdPowerArmorDecelerationDampenTimeS {
-extern __declspec(thread) int32_t etMemContextS_2;  // allocation context
+extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
 class SettingCollection
 {
@@ -427,11 +427,11 @@ int atexit_atonexit(void (*a_func)());
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
 int init_fPlayerThirdPowerArmorDecelerationDampenTimeS()
 {
-	int32_t saved = etMemContextS_2;
-	etMemContextS_2 = 99;
+	int32_t saved = etMemContextS;
+	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Register(&fPlayerThirdPowerArmorDecelerationDampenTimeS);
-	etMemContextS_2 = saved;
+	etMemContextS = saved;
 	return atexit_atonexit(DestroyINISetting_fPlayerThirdPowerArmorDecelerationDampenTime_Controls);
 }
 }   // namespace ns_init_fPlayerThirdPowerArmorDecelerationDampenTimeS

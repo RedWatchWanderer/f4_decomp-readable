@@ -321,7 +321,7 @@ public:
 
 extern "C" {
 extern TESObjectREFR* pPlayer_2;
-extern NiPoint3 NiPoint3_ZERO_2;
+extern NiPoint3 NiPoint3_ZERO;
 
 BIPED_OBJECT TESObjectREFR_GetShieldObject(Actor*);
 const BGSEquipSlot* BGSEquipType_GetEquipSlot_BGSObjectInstance(const BGSObjectInstance*);
@@ -334,8 +334,8 @@ void TESObjectREFR_SetDroppedItemData(Actor*, TESObjectREFR*);
 void TESObjectREFR_DropAddOn3DReplacement(TESObjectREFR*, NiAVObject*);
 void AIProcess_ForEachEquippedItem_lambda_5a7c05b1(AIProcess*, unsigned char, const CollectEquipped<EquippedItem>*);
 void AIProcess_ForEachEquippedItem_lambda_8c842921(AIProcess*, unsigned char, const CollectEquippedWeapon*);
-int lambda_1d36bcd4_operator_call(const DropEquipped*, const EquippedItem&);
-int lambda_419dc0a2_operator_call(const DropEquipped*, const EquippedWeapon&);
+int Actor_lambda_1d36bcd4_operator_call(const DropEquipped*, const EquippedItem&);
+int Actor_lambda_419dc0a2_operator_call(const DropEquipped*, const EquippedWeapon&);
 void BSFadeNode_UpdateGeomArray(BSFadeNode*, unsigned int);
 }
 
@@ -370,9 +370,9 @@ void Actor::DropAddOnObjects()
                 }
                 else
                 {
-                    rotation.x = NiPoint3_ZERO_2.x;
-                    rotation.y = NiPoint3_ZERO_2.y;
-                    rotation.z = NiPoint3_ZERO_2.z;
+                    rotation.x = NiPoint3_ZERO.x;
+                    rotation.y = NiPoint3_ZERO.y;
+                    rotation.z = NiPoint3_ZERO.z;
                 }
 
                 if (dying)
@@ -396,7 +396,7 @@ void Actor::DropAddOnObjects()
             AIProcess_ForEachEquippedItem_lambda_5a7c05b1(currentProcess, 0x22, &collect);
         }
         const DropEquipped dropTorch = { this, &model, &dying };
-        torches.ForEach<DropEquipped, lambda_1d36bcd4_operator_call>(dropTorch);
+        torches.ForEach<DropEquipped, Actor_lambda_1d36bcd4_operator_call>(dropTorch);
 
         BSScrapArray<EquippedWeapon> weapons;
         {
@@ -405,7 +405,7 @@ void Actor::DropAddOnObjects()
             AIProcess_ForEachEquippedItem_lambda_8c842921(currentProcess, 0x2b, &collectWeapon);
         }
         const DropEquipped dropWeapon = { this, &model, &dying };
-        weapons.ForEach<DropEquipped, lambda_419dc0a2_operator_call>(dropWeapon);
+        weapons.ForEach<DropEquipped, Actor_lambda_419dc0a2_operator_call>(dropWeapon);
 
         NiPointer<NiAVObject> scene(vtable->Get3D(this));
         if (scene.object)

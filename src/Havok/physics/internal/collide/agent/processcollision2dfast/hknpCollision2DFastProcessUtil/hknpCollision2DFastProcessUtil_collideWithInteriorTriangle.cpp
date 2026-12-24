@@ -851,7 +851,7 @@ public:
 
 extern const hkQuadFloat32 xmm_477fff00477fff00477fff00477fff00;
 // src: PC_PDB_2019 (collideWithInteriorTriangle, minusOne[4])
-extern __declspec(align(16)) const int minusOne_hknpCollision2DFastProcessUtil[4];
+extern __declspec(align(16)) const int minusOne[4];
 
 // src: PC_PDB_2019 0x141912fa0
 struct hknpMotionUtil
@@ -1486,7 +1486,7 @@ FACE_INTERSECT:
 
                 // Move the solver properties of surviving points to their new slots.
                 __declspec(align(16)) hkUint8 indexToOldPropertyIndex[16];
-                hkString::memCpy16<16>(indexToOldPropertyIndex, minusOne_hknpCollision2DFastProcessUtil);
+                hkString::memCpy16<16>(indexToOldPropertyIndex, minusOne);
                 {
                     int oldNum = 0;
                     int index = 0;

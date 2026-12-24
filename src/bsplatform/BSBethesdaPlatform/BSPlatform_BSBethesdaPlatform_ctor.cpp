@@ -266,14 +266,14 @@ struct BSTSingletonSDMBase : public TTraits, private TTraits::OperationsType
 namespace BSPlatform
 {
 // the function-local static pinstance of BSTSingletonSDMBase<...>::QInstancePtr (src: PDB 1.10.155); the shared map names no symbol there
-extern BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_256;
+extern BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_BSPlatform;
 }
 
 // src: PDB 1.10.155 (the explicit specialization of QInstancePtr for this instance: its function-local static pinstance is read through the placeholder above)
 template <>
 inline BSPlatform::BSBethesdaPlatform*& BSTSingletonSDMBase<BSTSDMTraits<BSPlatform::BSBethesdaPlatform, BSTSingletonSDMOpStaticBuffer<BSPlatform::BSBethesdaPlatform> > >::QInstancePtr()
 {
-    return BSPlatform::BSTSingletonSDMBase_pinstanceS_256;
+    return BSPlatform::BSTSingletonSDMBase_pinstanceS_BSPlatform;
 }
 
 // src: PDB 1.10.155 (struct template BSTSingletonSDM over its base)

@@ -146,7 +146,7 @@ __forceinline bhkPickData::bhkPickData(CFilter aiFilter, const NiPoint3A &arFrom
 
 // Returning by value puts the destination first, as in the constructor call.
 // @f4-second-body 0x140de2bc0
-bhkPickData bhkPickData_ctor_CFilter_NiPoint3A_NiPoint3A(CFilter aiFilter, const NiPoint3A &arFrom, const NiPoint3A &arTo) {
+bhkPickData bhkPickData_ctor_NiPoint3A(CFilter aiFilter, const NiPoint3A &arFrom, const NiPoint3A &arTo) {
     return bhkPickData(aiFilter, arFrom, arTo);
 }
 class bhkNPCollisionObject {
@@ -183,7 +183,7 @@ class BGSEquipIndex {
     unsigned iIndex;
 };
 extern BGSEquipIndex BGSEquipIndex_DEFAULT;
-extern VATS *BSTSingletonSDMBase_pinstanceS_57;
+extern VATS *BSTSingletonSDMBase_pinstanceS_VATS;
 extern Actor *TESObjectREFR_pPlayerRefr, *pPlayer_2;
 extern __declspec(align(16)) const NiPoint3A NiTransform_PlayerAdjust;
 extern const __m128 vHk2BSScaleSC_Actor;
@@ -220,7 +220,7 @@ bool GetVATSTargetLimbVisible(Actor *self, TESObjectREFR *apTarget) {
     bool visible = false;
     VATSCommand *spvatsCommand = 0;
 
-    if (VATS_GetConditionFunctionAction(BSTSingletonSDMBase_pinstanceS_57, &spvatsCommand)) {
+    if (VATS_GetConditionFunctionAction(BSTSingletonSDMBase_pinstanceS_VATS, &spvatsCommand)) {
         NiAVObject *aim = spvatsCommand->GetAimAtObject();
         if (aim) {
             __declspec(align(16)) NiPoint3A fromPos, toPos;
@@ -246,7 +246,7 @@ bool GetVATSTargetLimbVisible(Actor *self, TESObjectREFR *apTarget) {
 
             bhkNPCollisionObject *controller = self->pCurrentProcess ? AIProcess_GetCharController(self->pCurrentProcess) : 0;
             unsigned group = (controller ? controller->GetCollisionFilterInfo() : CFilter()).GetSystemGroup();
-            bhkPickData pd = bhkPickData_ctor_CFilter_NiPoint3A_NiPoint3A(CFilter((group << 16) | 39), fromPos, toPos);
+            bhkPickData pd = bhkPickData_ctor_NiPoint3A(CFilter((group << 16) | 39), fromPos, toPos);
             hknpAllHitsCollector collector;
             pd.SetCollector(&collector);
             GetParentCell(pPlayer_2)->GetbhkWorld()->PickObject(pd);

@@ -17,19 +17,19 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, int*) throw();
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct ScopedContext
 {
-    explicit ScopedContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedContext() throw() { etMemContextS = saved; }
     uint32_t saved;
 };
 
-class NiTriShape_Base_NiTriBasedGeom_ctor_void
+class NiTriShape_Base_NiTriBasedGeom_ctor
 {
 public:
-    NiTriShape_Base_NiTriBasedGeom_ctor_void() throw();
+    NiTriShape_Base_NiTriBasedGeom_ctor() throw();
     virtual void Slot0() throw();
     char pad08[0x150 - 8];
 };
@@ -37,7 +37,7 @@ public:
 class NiTriStrips;
 void NiTriBasedGeom_CopyMembers(NiTriStrips* self, NiTriStrips* clone, void* process) throw();
 
-class NiTriStrips : public NiTriShape_Base_NiTriBasedGeom_ctor_void
+class NiTriStrips : public NiTriShape_Base_NiTriBasedGeom_ctor
 {
 public:
     NiTriStrips() throw() {}
@@ -153,7 +153,7 @@ void NiTriStrips_IsEqual(void)
 // @f4 0x141bd7550
 namespace ns_NiTriStrips_CreateObject {
 // The per-thread allocation context id.  src: reasoned name
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // The engine's heap.  src: reasoned name
 struct MemoryManager {
@@ -171,7 +171,7 @@ struct ObjectBase {
     char unknown008[0x148];
 };
 
-void NiTriBasedGeom_ctor_void(ObjectBase* base) throw();
+void NiTriBasedGeom_ctor(ObjectBase* base) throw();
 
 // src: RTTI NiTriStrips
 extern void* NiTriStrips_vftable[];
@@ -180,7 +180,7 @@ extern void* NiTriStrips_vftable[];
 struct NiTriStrips : ObjectBase {
     NiTriStrips()
     {
-        NiTriBasedGeom_ctor_void(this);
+        NiTriBasedGeom_ctor(this);
         vtable = NiTriStrips_vftable;
     }
 };
@@ -188,8 +188,8 @@ struct NiTriStrips : ObjectBase {
 // Sets the thread's allocation context for a scope.  src: reasoned name
 struct ContextScope {
     uint32_t saved;
-    explicit ContextScope(uint32_t id) : saved(etMemContextS_2) { etMemContextS_2 = id; }
-    ~ContextScope() { etMemContextS_2 = saved; }
+    explicit ContextScope(uint32_t id) : saved(etMemContextS) { etMemContextS = id; }
+    ~ContextScope() { etMemContextS = saved; }
 };
 
 // Creates a NiTriStrips (16-byte aligned) with the thread context set to 0x3b.
@@ -206,7 +206,7 @@ NiTriStrips* NiTriStrips_CreateObject()
 }   // namespace ns_NiTriStrips_CreateObject
 
 // @f4 0x141bd7600
-namespace ns_NiTriStrips_ctor_NiTriStrips {
+namespace ns_NiTriStrips_ctor_NiColorA_NiPoint2_DataFlags {
 struct Ptr {
     void* p;
 };
@@ -217,24 +217,24 @@ extern char NiTriStrips_vftable[];
 
 void MemoryManager_UpdateInitState(void*, void*) throw();
 void* Allocate(void*, int, int, int);
-void* NiTriStripsData_ctor_NiTriStripsData(void*, uint16_t, Ptr, Ptr, Ptr, Ptr, uint32_t, uint16_t, uint16_t, void*, void*);
+void* NiTriStripsData_ctor_NiColorA_NiPoint2_DataFlags(void*, uint16_t, Ptr, Ptr, Ptr, Ptr, uint32_t, uint16_t, uint16_t, void*, void*);
 void NiTriBasedGeom_ctor_NiTriBasedGeomData(void*, void*) throw();
 
-void* NiTriStrips_ctor_NiTriStrips(void* self, uint16_t usVertices, Ptr pkVertex, Ptr pkNormal, Ptr pkColor, Ptr pkTexture, uint32_t eNBTMethod, uint16_t usTriangles, uint16_t usStrips, void* pusStripLengths, void* pusStripLists)
+void* NiTriStrips_ctor_NiColorA_DataFlags(void* self, uint16_t usVertices, Ptr pkVertex, Ptr pkNormal, Ptr pkColor, Ptr pkTexture, uint32_t eNBTMethod, uint16_t usTriangles, uint16_t usStrips, void* pusStripLengths, void* pusStripLists)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* data = MemoryManager_Instance_cbuffer.Allocate(0xa0, 0, false);
-    NiTriBasedGeom_ctor_NiTriBasedGeomData(self, data ? NiTriStripsData_ctor_NiTriStripsData(data, usVertices, pkVertex, pkNormal, pkColor, pkTexture, eNBTMethod, usTriangles, usStrips, pusStripLengths, pusStripLists) : data);
+    NiTriBasedGeom_ctor_NiTriBasedGeomData(self, data ? NiTriStripsData_ctor_NiColorA_NiPoint2_DataFlags(data, usVertices, pkVertex, pkNormal, pkColor, pkTexture, eNBTMethod, usTriangles, usStrips, pusStripLengths, pusStripLists) : data);
     ((void**)self)[0] = NiTriStrips_vftable;
     return self;
 }
-}   // namespace ns_NiTriStrips_ctor_NiTriStrips
+}   // namespace ns_NiTriStrips_ctor_NiColorA_NiPoint2_DataFlags
 
 // @f4 0x141bd7700
-namespace ns_NiTriStrips_ctor_NiTriStrips_2 {
+namespace ns_NiTriStrips_ctor_ushort_NiColorA_NiPoint2 {
 struct Ptr {
     void* p;
 };
@@ -244,10 +244,10 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern char NiTriStrips_vftable[];
 
 void MemoryManager_UpdateInitState(void*, void*) throw();
-void* NiTriStripsData_ctor_NiTriStripsData_2(void*, uint16_t, Ptr, Ptr, Ptr, uint16_t, uint16_t, void*, void*);
+void* NiTriStripsData_ctor_ushort_NiColorA_NiPoint2(void*, uint16_t, Ptr, Ptr, Ptr, uint16_t, uint16_t, void*, void*);
 void NiTriBasedGeom_ctor_NiTriBasedGeomData(void*, void*) throw();
 
-void* NiTriStrips_ctor_NiTriStrips_2(void* self, uint16_t usVertices, Ptr pkVertex, Ptr pkColor, Ptr pkTexture, uint16_t usTriangles, uint16_t usStrips, void* pusStripLengths, void* pusStripLists)
+void* NiTriStrips_ctor_NiColorA_NiPoint2(void* self, uint16_t usVertices, Ptr pkVertex, Ptr pkColor, Ptr pkTexture, uint16_t usTriangles, uint16_t usStrips, void* pusStripLengths, void* pusStripLists)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
@@ -256,16 +256,16 @@ void* NiTriStrips_ctor_NiTriStrips_2(void* self, uint16_t usVertices, Ptr pkVert
     void* data = MemoryManager_Instance_cbuffer.Allocate(0xa0, 0, false);
     if (data)
     {
-        data = NiTriStripsData_ctor_NiTriStripsData_2(data, usVertices, pkVertex, pkColor, pkTexture, usTriangles, usStrips, pusStripLengths, pusStripLists);
+        data = NiTriStripsData_ctor_ushort_NiColorA_NiPoint2(data, usVertices, pkVertex, pkColor, pkTexture, usTriangles, usStrips, pusStripLengths, pusStripLists);
     }
     NiTriBasedGeom_ctor_NiTriBasedGeomData(self, data);
     ((void**)self)[0] = NiTriStrips_vftable;
     return self;
 }
-}   // namespace ns_NiTriStrips_ctor_NiTriStrips_2
+}   // namespace ns_NiTriStrips_ctor_ushort_NiColorA_NiPoint2
 
 // @f4 0x141bd77e0
-namespace ns_NiTriStrips_ctor_NiTriStrips_3 {
+namespace ns_NiTriStrips_ctor_NiPoint2_DataFlags {
 struct ConstructedObject;
 
 struct MemoryManager;
@@ -281,16 +281,16 @@ struct StripData;
 struct Handle {
     uint64_t value;
 };
-StripData* NiTriStripsData_ctor_NiTriStripsData_3(StripData* data, uint16_t count, Handle arg2, Handle arg3,
+StripData* NiTriStripsData_ctor_NiPoint2_DataFlags(StripData* data, uint16_t count, Handle arg2, Handle arg3,
                                    uint64_t arg4, uint32_t arg5, uint16_t arg6, uint16_t arg7,
                                    uint64_t arg8, uint64_t arg9);
 
-struct ConstructedObject_141bd77e0 {
+struct LocalConstructedObject {
     const void* vtable;
 };
 void NiTriBasedGeom_ctor_NiTriBasedGeomData(ConstructedObject*);
 
-ConstructedObject_141bd77e0* NiTriStrips_ctor_NiTriStrips_3(ConstructedObject_141bd77e0* self, uint16_t count, Handle arg2, Handle arg3,
+LocalConstructedObject* NiTriStrips_ctor_NiPoint2_DataFlags(LocalConstructedObject* self, uint16_t count, Handle arg2, Handle arg3,
                                       uint64_t arg4, uint32_t arg5, uint16_t arg6, uint16_t arg7,
                                       uint64_t arg8, uint64_t arg9)
 {
@@ -298,15 +298,15 @@ ConstructedObject_141bd77e0* NiTriStrips_ctor_NiTriStrips_3(ConstructedObject_14
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     StripData* data = (StripData*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xa0, 0, false);
     if (data)
-        data = NiTriStripsData_ctor_NiTriStripsData_3(data, count, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9);
-    ((void (*)(ConstructedObject_141bd77e0*, StripData*))NiTriBasedGeom_ctor_NiTriBasedGeomData)(self, data);
+        data = NiTriStripsData_ctor_NiPoint2_DataFlags(data, count, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9);
+    ((void (*)(LocalConstructedObject*, StripData*))NiTriBasedGeom_ctor_NiTriBasedGeomData)(self, data);
     self->vtable = (decltype(self->vtable))&NiTriStrips_vftable;
     return self;
 }
-}   // namespace ns_NiTriStrips_ctor_NiTriStrips_3
+}   // namespace ns_NiTriStrips_ctor_NiPoint2_DataFlags
 
 // @f4 0x141bd78c0
-namespace ns_NiTriStrips_ctor_NiTriStrips_4 {
+namespace ns_NiTriStrips_ctor_ushort_NiPoint2 {
 struct NiGeometryData_TptrAllocation_NiPoint3 { // src: reasoned
     void* ptr;
 };
@@ -321,7 +321,7 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 
 void* MemoryManager_UpdateInitState(void* cbuffer, void* pInitFence); // MemoryManager::UpdateInitState // src: PDB 1.10.155
 void* MemoryManager_Allocate(void* cbuffer, unsigned int size, unsigned __int64 alignment, int unknown); // MemoryManager::Allocate // src: PDB 1.10.155
-void* NiTriStripsData_ctor_NiTriStripsData_4( // NiTriStripsData::NiTriStripsData // src: PDB 1.10.155
+void* NiTriStripsData_ctor_ushort_NiPoint2( // NiTriStripsData::NiTriStripsData // src: PDB 1.10.155
     void* pData,
     unsigned short usVertices,
     NiGeometryData_TptrAllocation_NiPoint3 pkVertex,
@@ -339,7 +339,7 @@ struct NiTriBasedGeom {
 
 // NiTriStrips // src: PDB 1.10.155
 struct NiTriStrips : NiTriBasedGeom {
-    NiTriStrips* NiTriStrips_ctor_NiTriStrips_4(
+    NiTriStrips* NiTriStrips_ctor_ushort_NiPoint2(
         unsigned short usVertices,
         NiGeometryData_TptrAllocation_NiPoint3 pkVertex,
         NiGeometryData_TptrAllocation_NiPoint2 pkTexture,
@@ -350,7 +350,7 @@ struct NiTriStrips : NiTriBasedGeom {
 };
 
 // NiTriStrips constructor // src: PDB 1.10.155
-NiTriStrips* NiTriStrips::NiTriStrips_ctor_NiTriStrips_4(
+NiTriStrips* NiTriStrips::NiTriStrips_ctor_ushort_NiPoint2(
     unsigned short usVertices,
     NiGeometryData_TptrAllocation_NiPoint3 pkVertex,
     NiGeometryData_TptrAllocation_NiPoint2 pkTexture,
@@ -364,7 +364,7 @@ NiTriStrips* NiTriStrips::NiTriStrips_ctor_NiTriStrips_4(
     }
     void* pData = MemoryManager_Allocate((void*)&MemoryManager_Instance_cbuffer, 0xa0, 0, 0);
     if (pData != nullptr) {
-        pData = NiTriStripsData_ctor_NiTriStripsData_4(
+        pData = NiTriStripsData_ctor_ushort_NiPoint2(
             pData,
             usVertices,
             pkVertex,
@@ -378,10 +378,10 @@ NiTriStrips* NiTriStrips::NiTriStrips_ctor_NiTriStrips_4(
     this->__vftable = (void**)&NiTriStrips_vftable;
     return this;
 }
-}   // namespace ns_NiTriStrips_ctor_NiTriStrips_4
+}   // namespace ns_NiTriStrips_ctor_ushort_NiPoint2
 
 // @f4 0x141bd7980
-namespace ns_NiTriStrips_ctor_NiTriStrips_5 {
+namespace ns_NiTriStrips_ctor_NiColorA_DataFlags {
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
 
@@ -389,10 +389,10 @@ void MemoryManager_UpdateInitState(void* manager, int* state);
 
 struct Handle { void* p; };
 
-class NiTriStripsData_ctor_NiTriStripsData_5_
+class NiTriStripsData_ctor_NiColorA_DataFlags_
 {
 public:
-    NiTriStripsData_ctor_NiTriStripsData_5_(uint16_t verts, Handle a, Handle b, void* c, uint32_t e,
+    NiTriStripsData_ctor_NiColorA_DataFlags_(uint16_t verts, Handle a, Handle b, void* c, uint32_t e,
                                   uint16_t f, uint16_t g, void* h, void* i) throw();
 
     static void* operator new(size_t size)
@@ -409,7 +409,7 @@ public:
 class NiTriBasedGeom_ctor_NiTriBasedGeomData_
 {
 public:
-    NiTriBasedGeom_ctor_NiTriBasedGeomData_(NiTriStripsData_ctor_NiTriStripsData_5_* data) throw();
+    NiTriBasedGeom_ctor_NiTriBasedGeomData_(NiTriStripsData_ctor_NiColorA_DataFlags_* data) throw();
     virtual ~NiTriBasedGeom_ctor_NiTriBasedGeomData_();
 };
 
@@ -424,13 +424,13 @@ public:
 
 NiTriStrips::NiTriStrips(uint16_t verts, Handle a, Handle b, void* c, uint32_t e,
                          uint16_t f, uint16_t g, void* h, void* i)
-    : NiTriBasedGeom_ctor_NiTriBasedGeomData_(new NiTriStripsData_ctor_NiTriStripsData_5_(verts, a, b, c, e, f, g, h, i))
+    : NiTriBasedGeom_ctor_NiTriBasedGeomData_(new NiTriStripsData_ctor_NiColorA_DataFlags_(verts, a, b, c, e, f, g, h, i))
 {
 }
-}   // namespace ns_NiTriStrips_ctor_NiTriStrips_5
+}   // namespace ns_NiTriStrips_ctor_NiColorA_DataFlags
 
 // @f4 0x141bd7b20
-namespace ns_NiTriStrips_ctor_NiTriStrips_7 {
+namespace ns_NiTriStrips_ctor_ushort_DataFlags {
 extern const unsigned char NiTriStrips_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -454,7 +454,7 @@ struct NiGeometryData
 };
 
 // NiTriStripsData::NiTriStripsData
-void* NiTriStripsData_ctor_NiTriStripsData_6(void* data, unsigned short usVertices,
+void* NiTriStripsData_ctor_ushort_DataFlags(void* data, unsigned short usVertices,
                     NiGeometryData::TPtrAllocation<NiPoint3> pkVertex,
                     NiGeometryData::TPtrAllocation<NiPoint3> pkNormal, int eNBTMethod,
                     unsigned short usTriangles, unsigned short usStrips,
@@ -485,16 +485,16 @@ NiTriStrips::NiTriStrips(unsigned short usVertices, NiGeometryData::TPtrAllocati
 
     void* data = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xA0, 0, 0);
     if (data != nullptr)
-        data = NiTriStripsData_ctor_NiTriStripsData_6(data, usVertices, pkVertex, pkNormal, eNBTMethod, usTriangles, usStrips,
+        data = NiTriStripsData_ctor_ushort_DataFlags(data, usVertices, pkVertex, pkNormal, eNBTMethod, usTriangles, usStrips,
                              pusStripLengths, pusStripLists);
 
     NiTriBasedGeom_ctor_NiTriBasedGeomData(this, data);
     vftable = NiTriStrips_vftable;
 }
-}   // namespace ns_NiTriStrips_ctor_NiTriStrips_7
+}   // namespace ns_NiTriStrips_ctor_ushort_DataFlags
 
 // @f4 0x141bd7bf0
-namespace ns_NiTriStrips_ctor_NiTriStrips_8 {
+namespace ns_NiTriStrips_ctor_ushort_NiGeometryData {
 struct Ptr {
     void* p;
 };
@@ -504,10 +504,10 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern char NiTriStrips_vftable[];
 
 void MemoryManager_UpdateInitState(void*, void*) throw();
-void* NiTriStripsData_ctor_NiTriStripsData_7(void*, uint16_t, Ptr, uint16_t, uint16_t, void*, void*);
+void* NiTriStripsData_ctor_ushort_NiGeometryData(void*, uint16_t, Ptr, uint16_t, uint16_t, void*, void*);
 void NiTriBasedGeom_ctor_NiTriBasedGeomData(void*, void*) throw();
 
-void* NiTriStrips_ctor_NiTriStrips_5(void* self, uint16_t usVertices, Ptr pkVertex, uint16_t usTriangles, uint16_t usStrips, void* pusStripLengths, void* pusStripLists)
+void* NiTriStrips_ctor_ushort_NiGeometryData(void* self, uint16_t usVertices, Ptr pkVertex, uint16_t usTriangles, uint16_t usStrips, void* pusStripLengths, void* pusStripLists)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
@@ -516,13 +516,13 @@ void* NiTriStrips_ctor_NiTriStrips_5(void* self, uint16_t usVertices, Ptr pkVert
     void* data = MemoryManager_Instance_cbuffer.Allocate(0xa0, 0, false);
     if (data)
     {
-        data = NiTriStripsData_ctor_NiTriStripsData_7(data, usVertices, pkVertex, usTriangles, usStrips, pusStripLengths, pusStripLists);
+        data = NiTriStripsData_ctor_ushort_NiGeometryData(data, usVertices, pkVertex, usTriangles, usStrips, pusStripLengths, pusStripLists);
     }
     NiTriBasedGeom_ctor_NiTriBasedGeomData(self, data);
     ((void**)self)[0] = NiTriStrips_vftable;
     return self;
 }
-}   // namespace ns_NiTriStrips_ctor_NiTriStrips_8
+}   // namespace ns_NiTriStrips_ctor_ushort_NiGeometryData
 
 // @f4 0x141bd7cb0
 namespace ns_NiTriStrips_ctor_NiTriStripsData {
@@ -547,18 +547,18 @@ ConstructedObject* NiTriStrips_ctor_NiTriStripsData(ConstructedObject* object)
 }   // namespace ns_NiTriStrips_ctor_NiTriStripsData
 
 // @f4 0x141bd7ce0
-namespace ns_NiTriStrips_ctor_void {
+namespace ns_NiTriStrips_ctor {
 struct DispatchObject { const void* dispatch; };
 extern const char NiTriStrips_vftable[];
-void NiTriBasedGeom_ctor_void(DispatchObject* self);
+void NiTriBasedGeom_ctor(DispatchObject* self);
 
-DispatchObject* NiTriStrips_ctor_void(DispatchObject* self)
+DispatchObject* NiTriStrips_ctor(DispatchObject* self)
 {
-    NiTriBasedGeom_ctor_void(self);
+    NiTriBasedGeom_ctor(self);
     self->dispatch = NiTriStrips_vftable;
     return self;
 }
-}   // namespace ns_NiTriStrips_ctor_void
+}   // namespace ns_NiTriStrips_ctor
 
 // @f4 0x141bd7d30
 namespace ns_NiTriStrips_scalar_deleting_dtor {

@@ -71,8 +71,8 @@ extern float DEG_360_CombatPositionMap;
 extern float DEG_180_CombatPositionMap;
 extern float DEG_1_CombatPositionMap;
 extern float TWOPI_CombatPositionMap;
-extern SettingT<GameSettingCollection> fCombatPositionRadiusBuffer_2;
-extern SettingT<GameSettingCollection> fCombatPositionAngleBuffer_2;
+extern SettingT<GameSettingCollection> fCombatPositionRadiusBuffer;
+extern SettingT<GameSettingCollection> fCombatPositionAngleBuffer;
 extern float Actor_GetWidth(const Actor *self);
 extern float Actor_GetAimHeading(const Actor *self);
 extern float Actor_GetRadius(const Actor *self);
@@ -81,7 +81,7 @@ extern bool Actor_IsInCombatWithActor(const Actor *self, Actor *apActor);
 struct CombatPosition {
   void SetActorRadius(Actor *actor) {
     float radius = Actor_GetRadius(actor);
-    fRadius = radius + fCombatPositionRadiusBuffer_2.Float();
+    fRadius = radius + fCombatPositionRadiusBuffer.Float();
   }
   float Radius() const { return fRadius; }
   NiPoint3 Location;
@@ -236,9 +236,9 @@ void CombatPositionMap::CalculateUnreservedArc(Actor *apActor, const NiPoint3 &a
   float fInvDistance = 1.0f / afDistance;
   float fInnerDistance = afDistance - position.Radius();
   float fOuterDistance = position.Radius() + afDistance;
-  float fRadiusAngle = position.Radius() * fInvDistance + fCombatPositionAngleBuffer_2.Float() * DEG_1_CombatPositionMap;
+  float fRadiusAngle = position.Radius() * fInvDistance + fCombatPositionAngleBuffer.Float() * DEG_1_CombatPositionMap;
   float fWidthAngle =
-      Actor_GetWidth(apActor) * real_3f000000 * fInvDistance + fCombatPositionAngleBuffer_2.Float() * DEG_1_CombatPositionMap;
+      Actor_GetWidth(apActor) * real_3f000000 * fInvDistance + fCombatPositionAngleBuffer.Float() * DEG_1_CombatPositionMap;
   BSAutoReadLock lock(Lock);
   PositionIterator it = Map.begin();
   Actor *pActor = apActor;

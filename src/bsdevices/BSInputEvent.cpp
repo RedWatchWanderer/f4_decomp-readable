@@ -7,7 +7,7 @@
 #include "BSTArray.h"
 
 // @f4 0x141b2cfe0
-namespace ns_ButtonEvent_ctor_ButtonEvent {
+namespace ns_ButtonEvent_ctor_BSInputEvent {
 struct Object;
 struct Arg1;
 
@@ -53,9 +53,9 @@ struct Arg1
 
 extern void* ButtonEvent_vftable[];
 void IDEvent_ctor();
-void BSFixedString_operator_assign_BSFixedString(void*, void*);
+void BSFixedString_operator_assign(void*, void*);
 
-Object* ButtonEvent_ctor_ButtonEvent(Object* apThis, Arg1* apArg1)
+Object* ButtonEvent_ctor_BSInputEvent(Object* apThis, Arg1* apArg1)
 {
 	IDEvent_ctor();
 	apThis->u10 = 0;
@@ -65,11 +65,11 @@ Object* ButtonEvent_ctor_ButtonEvent(Object* apThis, Arg1* apArg1)
 	apThis->u30 = apArg1->u30;
 	apThis->u38 = apArg1->u38;
 	apThis->u3c = apArg1->u3c;
-	BSFixedString_operator_assign_BSFixedString(&apThis->k28, &apArg1->k28);
+	BSFixedString_operator_assign(&apThis->k28, &apArg1->k28);
 	apThis->u34 = (unsigned char)apArg1->u34;
 	return apThis;
 }
-}   // namespace ns_ButtonEvent_ctor_ButtonEvent
+}   // namespace ns_ButtonEvent_ctor_BSInputEvent
 
 // @f4 0x141b2d050
 namespace ns_ButtonEvent_Init {
@@ -92,10 +92,10 @@ struct Object
 };
 
 extern int BSFixedString_QEmptyString_local_static_guard;
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
 void* BSFixedString_ctor_char(void*, void*, int, int);
-void* BSFixedString_operator_assign_BSFixedString(void*, void*);
+void* BSFixedString_operator_assign(void*, void*);
 void* atexit_atonexit(void (*)());
 void atexit_BSFixedString_QEmptyString_empty();
 
@@ -110,10 +110,10 @@ void ButtonEvent_Init(Object* apArg1, int apArg2, int apArg3, int apArg4, float 
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, string_2, apArg3, apArg4);
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty, apArg3, apArg4);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    BSFixedString_operator_assign_BSFixedString(&apArg1->m28, BSFixedString_QEmptyString_empty);
+    BSFixedString_operator_assign(&apArg1->m28, BSFixedString_QEmptyString_empty);
     apArg1->m34 = 0;
 }
 }   // namespace ns_ButtonEvent_Init
@@ -127,18 +127,18 @@ struct FixedString
 
 extern FixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
-extern const char string_2[];
+extern const char str_empty[];
 void atexit_BSFixedString_QEmptyString_empty_address();
 int atexit_atonexit(void (*cleanup)());
 void BSFixedString_ctor_char(FixedString* string, const char* text);
-void BSFixedString_operator_assign_BSFixedString(FixedString* destination, const FixedString* source);
+void BSFixedString_operator_assign(FixedString* destination, const FixedString* source);
 
 inline const FixedString* EmptyString()
 {
     if (!(BSFixedString_QEmptyString_local_static_guard & 1))
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, string_2);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     return &BSFixedString_QEmptyString_empty;
@@ -167,19 +167,19 @@ void NamedRequest::MouseMoveEvent_Init(uint32_t id, uint32_t first, uint32_t sec
     progress = 0;
     firstValue = first;
     secondValue = second;
-    BSFixedString_operator_assign_BSFixedString(&name, EmptyString());
+    BSFixedString_operator_assign(&name, EmptyString());
     complete = false;
 }
 }   // namespace ns_MouseMoveEvent_Init
 
 // @f4 0x141b2d160
 namespace ns_CursorMoveEvent_Init {
-extern const unsigned char string_2[];
+extern const unsigned char str_empty[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
 extern unsigned BSFixedString_QEmptyString_local_static_guard;
 
 extern void BSFixedString_ctor_char(void* aString, const void* aSource);
-extern void BSFixedString_operator_assign_BSFixedString(void* aThis, const void* aOther);
+extern void BSFixedString_operator_assign(void* aThis, const void* aOther);
 extern void atexit_atonexit(void (*aFunc)());
 extern void atexit_BSFixedString_QEmptyString_empty();
 
@@ -210,10 +210,10 @@ void CursorMoveEvent_Init(CursorMoveEvent* event, int aDeviceID, int aiPosX, int
     CursorMoveEvent* self = event;
     if ((guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard = guard | 1;
-        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, string_2);
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    BSFixedString_operator_assign_BSFixedString(&self->strUserEvent, BSFixedString_QEmptyString_empty);
+    BSFixedString_operator_assign(&self->strUserEvent, BSFixedString_QEmptyString_empty);
     self->bDisabled = false;
 }
 }   // namespace ns_CursorMoveEvent_Init
@@ -228,10 +228,10 @@ struct FixedString
 
 extern FixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
-extern const char string_2[];
+extern const char str_empty[];
 
 void BSFixedString_ctor_char(FixedString* string, const char* text);
-void BSFixedString_operator_assign_BSFixedString(FixedString* string, const FixedString* other);
+void BSFixedString_operator_assign(FixedString* string, const FixedString* other);
 int atexit_atonexit(void (*function)());
 void atexit_BSFixedString_QEmptyString_empty_address();
 
@@ -241,7 +241,7 @@ inline const FixedString* EmptyName()
     if (!(BSFixedString_QEmptyString_local_static_guard & 1))
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, string_2);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     return &BSFixedString_QEmptyString_empty;
@@ -278,14 +278,14 @@ void TimedEvent::ThumbstickEvent_Init(uint32_t eventID, uint32_t eventTarget, fl
     duration = eventDuration;
     flags = eventFlags;
     priority = eventPriority;
-    BSFixedString_operator_assign_BSFixedString(&name, EmptyName());
+    BSFixedString_operator_assign(&name, EmptyName());
     handled = false;
 }
 }   // namespace ns_ThumbstickEvent_Init
 
 // @f4 0x141b2d2b0
 namespace ns_KinectEvent_Init {
-void BSFixedString_operator_assign_BSFixedString(void* target, void* source);
+void BSFixedString_operator_assign(void* target, void* source);
 
 struct Event {
     char unk00[0x24];
@@ -296,12 +296,12 @@ struct Event {
     char second[8];      // 38
 };
 
-// src: reasoned; resets the event value, copies both names (BSFixedString_operator_assign_BSFixedString) and clears the handled flag. Name unknown.
+// src: reasoned; resets the event value, copies both names (BSFixedString_operator_assign) and clears the handled flag. Name unknown.
 void KinectEvent_Init(Event* event, void* first, void* second)
 {
     event->value = 0;
-    BSFixedString_operator_assign_BSFixedString(event->first, first);
-    BSFixedString_operator_assign_BSFixedString(event->second, second);
+    BSFixedString_operator_assign(event->first, first);
+    BSFixedString_operator_assign(event->second, second);
     event->handled = false;
 }
 }   // namespace ns_KinectEvent_Init
@@ -547,7 +547,7 @@ struct Result0
 };
 
 Result0* BSInputEventQueue_GetCachedEvent_KinectEvent(Object*, unsigned int, void*, unsigned char);
-void BSFixedString_operator_assign_BSFixedString(void*, unsigned __int64);
+void BSFixedString_operator_assign(void*, unsigned __int64);
 void BSInputEventQueue_PushOntoInputQueue(Object*, Result0*);
 
 void BSInputEventQueue_AddKinectEvent(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
@@ -556,8 +556,8 @@ void BSInputEventQueue_AddKinectEvent(Object* apThis, unsigned __int64 auiArg1, 
 	if (r0)
 	{
 	r0->u24 = 0;
-	BSFixedString_operator_assign_BSFixedString(&r0->k28, auiArg1);
-	BSFixedString_operator_assign_BSFixedString(&r0->k38, auiArg2);
+	BSFixedString_operator_assign(&r0->k28, auiArg1);
+	BSFixedString_operator_assign(&r0->k38, auiArg2);
 	r0->u34 = 0;
 	BSInputEventQueue_PushOntoInputQueue(apThis, r0);
 	}
@@ -649,7 +649,7 @@ struct Obj {
 
 extern "C" {
 extern uint8_t bUseDebugGamepad_uValue_str;
-extern void* BSTSingletonSDMBase_pinstanceS_84;
+extern void* BSTSingletonSDMBase_pinstanceS_ControlMap;
 void ControlMap_MapToUserEvent(void* p, Node* node);
 }
 
@@ -665,7 +665,7 @@ void BSInputEventQueue_PushOntoInputQueue(Obj* self, Node* node) {
     node->id20 = self->nextId++;
     node->next18 = 0;
     if (!bUseDebugGamepad_uValue_str || node->type0c != 1) {
-        ControlMap_MapToUserEvent(BSTSingletonSDMBase_pinstanceS_84, node);
+        ControlMap_MapToUserEvent(BSTSingletonSDMBase_pinstanceS_ControlMap, node);
     }
 }
 }   // namespace ns_BSInputEventQueue_PushOntoInputQueue

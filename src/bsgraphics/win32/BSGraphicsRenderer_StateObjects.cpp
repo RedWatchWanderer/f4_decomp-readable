@@ -4,7 +4,10 @@
 #include <emmintrin.h>
 #include <stdint.h>
 #include "Setting.h"
+#include <stdlib.h>
+#include <windows.h>
 #include "BSTArray.h"
+#include <xmmintrin.h>
 
 // @f4 0x141d4fe40
 namespace ns_BSGraphics_CreateAlphaBlendStateObjects {
@@ -1358,6 +1361,48 @@ extern "C" void BSGraphics_ReleaseStateObjects()
     }
 }
 }   // namespace ns_BSGraphics_ReleaseStateObjects
+
+// @f4 0x142af7290
+namespace ns_init_BSGraphics_iMaxAnisotropy {
+// Setting::~Setting (0x141c91ef0) runs when the initializer is unwound.
+struct SettingLifetime
+{
+    ~SettingLifetime();
+};
+
+// src: placeholder name init_BSGraphics_iMaxAnisotropy (dynamic initializer for 'iMaxAnisotropy', PC_PDB_2019 0x142af7290)
+
+extern SettingT<INIPrefSettingCollection> BSGraphics_iMaxAnisotropy;
+extern void atexit_BSGraphics_iMaxAnisotropy();
+
+struct IniSettingAccess : SettingT<INIPrefSettingCollection> {
+    static void AddToCollection(Setting *setting)
+    {
+        InitCollection();
+        pCollection->Add(setting);
+    }
+};
+
+struct ContextScope {
+    uint32_t previous;
+    ContextScope(uint32_t value) : previous(etMemContextS) { etMemContextS = value; }
+    ~ContextScope() { etMemContextS = previous; }
+};
+
+int init_BSGraphics_iMaxAnisotropy()
+{
+    struct SettingInit : SettingLifetime
+    {
+        __forceinline SettingInit()
+        {
+            ContextScope scope(99);
+            IniSettingAccess::AddToCollection(&BSGraphics_iMaxAnisotropy);
+        }
+    };
+    reinterpret_cast<SettingInit &>(BSGraphics_iMaxAnisotropy).SettingInit::SettingInit();
+    return atexit(atexit_BSGraphics_iMaxAnisotropy);
+}
+}   // namespace ns_init_BSGraphics_iMaxAnisotropy
 
 // @f4 0x142bff960
 namespace ns_atexit_BSGraphics_iMaxAnisotropy {

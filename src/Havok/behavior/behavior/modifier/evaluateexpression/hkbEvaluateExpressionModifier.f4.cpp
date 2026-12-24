@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <new>
 #include <xmmintrin.h>
+#include "havok_base.h"
 
 // @f4 0x141ed07f0
 #pragma push_macro("HK_FORCE_INLINE")
@@ -304,7 +305,7 @@ hkbExpressionDataArray::hkbExpressionDataArray(const hkbExpressionDataArray& tha
 
 // @f4 0x141ed0a90
 #pragma push_macro("HK_FORCE_INLINE")
-namespace ns_hkbEvaluateExpressionModifier_ctor_hkbEvaluateExpressionModifier {
+namespace ns_hkbEvaluateExpressionModifier_ctor_2 {
 // Havok's forced inlining.  src: modding community (Havok headers)
 #define HK_FORCE_INLINE __forceinline
 
@@ -589,5 +590,398 @@ hkbEvaluateExpressionModifier::hkbEvaluateExpressionModifier(const hkbEvaluateEx
     m_userData |= 2;
     m_expressions.setAndDontIncrementRefCount(new hkbExpressionDataArray(*evaluateExpressionMod.m_expressions));
 }
-}   // namespace ns_hkbEvaluateExpressionModifier_ctor_hkbEvaluateExpressionModifier
+}   // namespace ns_hkbEvaluateExpressionModifier_ctor_2
 #pragma pop_macro("HK_FORCE_INLINE")
+
+// @f4 0x141ed12d0
+namespace ns_hkbEvaluateExpressionModifier_isValid {
+// Havok Behavior: checks that every expression of an evaluate-expression modifier compiles.
+
+// src: Havok (class name)
+class hkMemoryAllocator {
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* p, int numBytes);
+    virtual void* bufAlloc(int& reqNumBytesInOut);
+    virtual void bufFree(void* p, int numBytes);
+};
+
+extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
+
+// src: Havok (class name)
+struct hkContainerTempAllocator {
+    static hkMemoryAllocator& get() { return hkContainerTempAllocator_s_alloc; }
+};
+
+// src: Havok (class name)
+struct hkContainerHeapAllocator {
+    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
+};
+
+// src: Havok (class name)
+template <class T, class Allocator = hkContainerHeapAllocator>
+class hkArray {
+public:
+    enum {
+        CAPACITY_MASK = 0x3FFFFFFF,          // src: Havok
+        DONT_DEALLOCATE_FLAG = 0x80000000    // src: Havok
+    };
+
+    ~hkArray() { clearAndDeallocate(); }
+
+    int getSize() const { return m_size; }
+    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
+    T& operator[](int i) { return m_data[i]; }
+
+    void clearAndDeallocate()
+    {
+        m_size = 0;
+        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0) {
+            Allocator::get().bufFree(m_data, getCapacity() * int(sizeof(T)));
+        }
+        m_data = 0;
+        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
+    }
+
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+// src: Havok (class name)
+template <class T, unsigned N, class Allocator>
+class hkInplaceArray : public hkArray<T, Allocator> {
+public:
+    hkInplaceArray()
+    {
+        this->m_data = m_storage;
+        this->m_size = 0;
+        this->m_capacityAndFlags = N | hkArray<T, Allocator>::DONT_DEALLOCATE_FLAG;
+    }
+
+    T m_storage[N];
+};
+
+// src: Havok (class name)
+class hkStringPtr {
+public:
+    // src: PC_PDB_2019 0x1414b01e0
+    hkStringPtr& operator=(const char* s);
+
+    const char* m_stringAndFlag;  // src: Havok
+};
+
+// src: Havok (class name)
+class hkStringBuf {
+public:
+    hkStringBuf()
+    {
+        m_string.m_size = 1;
+        m_string.m_data[0] = 0;
+    }
+
+    // src: PC_PDB_2019 0x14175b8e0
+    hkStringBuf(const hkStringPtr& s);
+
+    // src: PC_PDB_2019 0x14175c4a0
+    hkStringBuf& operator+=(const char* s);
+
+    const char* cString() const { return m_string.m_data; }
+
+    hkInplaceArray<char, 128, hkContainerTempAllocator> m_string;  // src: Havok
+};
+
+// src: Havok (namespace name)
+namespace hkString {
+    // src: PC_PDB_2019 0x141654810
+    int sprintf(char* buf, const char* fmt, ...);
+}
+
+// src: Havok (class name)
+class hkBaseObject {
+public:
+    virtual ~hkBaseObject() {}
+};
+
+// src: Havok (class name)
+class hkReferencedObject : public hkBaseObject {
+public:
+    uint32_t m_memSizeAndRefCount;  // src: Havok
+    uint32_t unk0c;
+};
+
+template <class V, class Allocator>
+class hkStringMap;
+
+class hkbContext;
+class hkbCharacter;
+
+// src: Havok (class name)
+class hkbCompiledExpressionSet : public hkReferencedObject {
+public:
+    // src: Havok (class name)
+    struct Token {
+        float m_data;      // src: Havok
+        int8_t m_type;     // src: Havok
+        int8_t m_operator; // src: Havok
+        uint16_t unk06;
+    };
+
+    // src: PC_PDB_2019 0x141a62df0
+    hkbCompiledExpressionSet();
+
+    // src: PC_PDB_2019 0x141a62e30
+    bool addExpression(const char* expression, hkStringMap<int, hkContainerHeapAllocator>* variableIndices,
+                       hkStringMap<int, hkContainerHeapAllocator>* eventIndices, hkStringBuf& errorString);
+
+    hkArray<Token> m_rpn;                  // src: Havok
+    hkArray<int> m_expressionToRpnIndex;   // src: Havok
+    int8_t m_numExpressions;               // src: Havok
+};
+
+// src: Havok (class name)
+struct hkbExpressionData {
+    hkStringPtr m_expression;         // src: Havok
+    int m_assignmentVariableIndex;    // src: Havok
+    int m_assignmentEventIndex;       // src: Havok
+    uint64_t unk10;
+};
+
+// src: Havok (class name)
+class hkbExpressionDataArray : public hkReferencedObject {
+public:
+    hkArray<hkbExpressionData> m_expressionsData;  // src: Havok
+};
+
+// src: Havok (class name)
+class hkbEvaluateExpressionModifier {
+public:
+    // src: PC_PDB_2019 0x141ed12d0
+    virtual bool isValid(const hkbCharacter* character, hkStringPtr& errorString) const;
+
+private:
+    // src: PC_PDB_2019 0x141ed17c0
+    static bool parseLHS(hkStringBuf& expression, hkStringBuf& errorString, int& eventIndex, int& variableIndex,
+                         const hkbContext* context, const hkStringMap<int, hkContainerHeapAllocator>* variableIndices);
+
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint64_t unk38;
+    uint64_t unk40;
+    uint64_t unk48;
+    uint64_t unk50;
+    hkbExpressionDataArray* m_expressions;  // src: Havok
+};
+
+extern const char str_Evaluating_Expression_at_index_d[];
+
+// src: PC_PDB_2019 0x141ed12d0
+bool hkbEvaluateExpressionModifier::isValid(const hkbCharacter* character, hkStringPtr& errorString) const
+{
+    if (m_expressions && m_expressions->m_expressionsData.getSize() != 0) {
+        hkStringBuf errorBuf;
+        bool valid = true;
+        hkbCompiledExpressionSet compiledSet;
+        for (int i = 0; i < m_expressions->m_expressionsData.getSize(); i++) {
+            char prefix[100];
+            hkString::sprintf(prefix, str_Evaluating_Expression_at_index_d, i);
+            hkStringBuf message;
+            message += prefix;
+            hkStringBuf expression(m_expressions->m_expressionsData[i].m_expression);
+            hkbExpressionData& data = m_expressions->m_expressionsData[i];
+            bool ok = parseLHS(expression, message, data.m_assignmentEventIndex, data.m_assignmentVariableIndex, 0, 0);
+            ok &= compiledSet.addExpression(expression.cString(), 0, 0, message);
+            if (!ok) {
+                errorBuf += message.cString();
+                valid = false;
+            }
+        }
+        if (!valid) {
+            errorString = errorBuf.cString();
+        }
+        return valid;
+    }
+    return true;
+}
+
+}   // namespace ns_hkbEvaluateExpressionModifier_isValid
+
+// @f4 0x141ed1e20
+namespace ns_hkArrayUtil_constructWithArray_hkbExpressionData {
+typedef signed char hkBool;
+
+class hkStringPtr
+{
+public:
+    hkStringPtr(const hkStringPtr& other);
+
+private:
+    const char* m_string;
+};
+
+struct hkbExpressionData
+{
+    hkStringPtr m_expression;
+    int m_assignmentVariableIndex;
+    int m_assignmentEventIndex;
+    signed char m_eventMode;
+    hkBool m_raisedEvent;
+    hkBool m_wasTrueInPreviousFrame;
+};
+
+namespace hkTrait
+{
+template <int Value>
+struct TraitBool {};
+}
+
+class hkArrayUtil
+{
+public:
+    template <class T>
+    static void constructWithArray(T* t, int n, const T* tcopy, hkTrait::TraitBool<0>);
+};
+
+// src: PC_PDB_2019 0x141ed1e20
+template <>
+void hkArrayUtil::constructWithArray<hkbExpressionData>(
+    hkbExpressionData* t, int n, const hkbExpressionData* tcopy, hkTrait::TraitBool<0>)
+{
+    for (int i = 0; i < n; ++i)
+        new (t + i) hkbExpressionData(tcopy[i]);
+}
+}   // namespace ns_hkArrayUtil_constructWithArray_hkbExpressionData
+
+// @f4 0x141ed23a0
+#pragma push_macro("s_alloc")
+namespace ns_hkArray_hkbExpressionData_hkContainerHeapAllocator_operator_assign {
+extern "C" unsigned char hkContainerHeapAllocator_s_alloc[];
+#define s_alloc hkContainerHeapAllocator_s_alloc
+
+struct hkbExpressionData
+{
+	hkStringPtr m_expression;
+	int m_i0;
+	int m_i1;
+	char m_c0;
+	char m_c1;
+	char m_c2;
+};
+
+// src: PC_PDB_2019 0x141ed23a0
+hkArray<hkbExpressionData,hkContainerHeapAllocator>& hkArray_hkbExpressionData_hkContainerHeapAllocator_operator_assign(hkArray<hkbExpressionData,hkContainerHeapAllocator>* self, hkArray<hkbExpressionData,hkContainerHeapAllocator> const* a)
+{
+	*self = *a;
+	return *self;
+}
+}   // namespace ns_hkArray_hkbExpressionData_hkContainerHeapAllocator_operator_assign
+#pragma pop_macro("s_alloc")
+
+// @f4 0x141ed27c0
+namespace ns_hkArrayBase_hkbExpressionData_copyFromArray {
+class hkMemoryAllocator {
+public:
+    virtual ~hkMemoryAllocator() {}
+    virtual void* blockAlloc(int32_t numBytes) = 0;
+    virtual void blockFree(void* p, int32_t numBytes) = 0;
+    virtual void* bufAlloc(int32_t& reqNumBytesInOut) = 0;
+    virtual void bufFree(void* p, int32_t numBytes) = 0;
+};
+
+struct hkResult {
+    int32_t m_enum;
+    hkResult() {}
+};
+
+struct hkArrayUtil {
+    static hkResult __cdecl _reserve(hkMemoryAllocator& a, void* array, int32_t reqElem, int32_t sizeElem);
+};
+
+class hkStringPtr {
+public:
+    const char* m_stringAndFlag;
+    hkStringPtr();
+    hkStringPtr(const hkStringPtr& other);
+    ~hkStringPtr();
+    hkStringPtr& operator=(const hkStringPtr& other);
+};
+
+namespace hkTrait {
+template <bool B>
+struct TraitBool {};
+}
+
+template <typename T>
+class hkArrayBase {
+public:
+    T* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
+
+    __forceinline hkArrayBase() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
+
+    static __forceinline void destruct(T* p, int32_t n)
+    {
+        for (int32_t i = n - 1; i >= 0; --i) {
+            p[i].~T();
+        }
+    }
+
+    static __forceinline void copy(T* dst, const T* src, int32_t n)
+    {
+        for (int32_t i = 0; i < n; ++i) {
+            dst[i] = src[i];
+        }
+    }
+
+    static __forceinline void construct(T* dst, const T* src, int32_t n)
+    {
+        for (int32_t i = 0; i < n; ++i) {
+            new (&dst[i]) T(src[i]);
+        }
+    }
+
+protected:
+    hkArrayBase& copyFromArray(hkMemoryAllocator& a, const hkArrayBase& other, hkTrait::TraitBool<false>);
+    hkArrayBase& copyFromArray(hkMemoryAllocator& a, const hkArrayBase& other, hkTrait::TraitBool<true>);
+};
+
+struct hkbExpressionData {
+    hkStringPtr m_expression;
+    int32_t m_assignmentVariableIndex;
+    int32_t m_assignmentEventIndex;
+    uint8_t m_eventMode;
+    uint8_t m_raisedEvent;
+    uint8_t m_wasTrueInPreviousFrame;
+};
+
+// src: PC_PDB_2019 0x141ed27c0
+template <>
+hkArrayBase<hkbExpressionData>&
+hkArrayBase<hkbExpressionData>::copyFromArray(
+    hkMemoryAllocator& a,
+    const hkArrayBase<hkbExpressionData>& other,
+    hkTrait::TraitBool<false>)
+{
+    int32_t oldSize = m_size;
+    int32_t newSize = other.m_size;
+    int32_t common = (newSize > oldSize) ? oldSize : newSize;
+    int32_t cap = m_capacityAndFlags & 0x3fffffff;
+    if (cap < newSize) {
+        int32_t cap2 = 2 * cap;
+        int32_t nextCap = (newSize < cap2) ? cap2 : newSize;
+        hkArrayUtil::_reserve(a, this, nextCap, sizeof(hkbExpressionData));
+    }
+    destruct(m_data + newSize, oldSize - newSize);
+    copy(m_data, other.m_data, common);
+    construct(m_data + common, other.m_data + common, newSize - common);
+    m_size = newSize;
+    return *this;
+}
+}   // namespace ns_hkArrayBase_hkbExpressionData_copyFromArray

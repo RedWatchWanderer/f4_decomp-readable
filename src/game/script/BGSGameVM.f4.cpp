@@ -1,20 +1,880 @@
 // Functions of game/script/BGSGameVM in the original source (src: PDB 1.10.155).
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include <memory>
 #include "BSSpinLock.h"
-#include <new>
-#include "BSFixedString.h"
-#include "MemoryManager.h"
-#include <string.h>
-#include <intrin.h>
 #include "BSTArray.h"
+#include "MemoryManager.h"
+#include "Setting.h"
+#include <new>
+#include <intrin.h>
+#include <memory>
+#include "BSFixedString.h"
+#include <string.h>
 #include <type_traits>
 #include <typeinfo>
+#include <windows.h>
 #include <stdint.h>
 #include <stdlib.h>
-#include "Setting.h"
 #include <functional>
 #include <utility>
+
+// @f4 0x141370d60
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_GameVM_ctor {
+#define BSTARRAY_SPECIAL_MEMBERS
+
+// The game builds its lock members with BSSpinLock() : owningThread(0), lockCount(0) {}, a constructor the shared
+// header does not declare yet; this member type does the same.
+struct InitializedSpinLock : BSSpinLock
+{
+    InitializedSpinLock()
+    {
+        owningThread = 0;
+        lockCount = 0;
+    }
+};
+
+// Files the thread's allocations under one memory context for the scope's lifetime.
+class MemoryContextScope
+{
+public:
+    MemoryContextScope(uint32_t auiContext) { uint32_t& ctx = etMemContextS; uiPrevious = ctx; ctx = auiContext; }
+    ~MemoryContextScope() throw() { etMemContextS = uiPrevious; }
+
+    uint32_t uiPrevious;
+};
+
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+};
+
+class BSFixedString
+{
+public:
+    BSFixedString();
+    BSFixedString(const char* apString);
+    ~BSFixedString() throw();
+
+    const char* pString;
+};
+
+template <class T, unsigned int N>
+class FixedLengthMemoryManagementPol
+{
+public:
+    T cBuffer[N];
+};
+
+// A string in a fixed buffer of N characters.
+template <class T, unsigned int N, template <class, unsigned int> class MemoryManagementPol>
+class BSStringT : public MemoryManagementPol<T, N>
+{
+public:
+    BSStringT() : pString(0), usLength(0), usBufferLength(0) {}
+
+    int SPrintF(const char* apFormat, ...);
+    const T* QString() const { return pString ? pString : ""; }
+
+    T* pString;
+    unsigned short usLength;
+    unsigned short usBufferLength;
+};
+
+struct BSIntrusiveRefCounted
+{
+    BSIntrusiveRefCounted() : iRefCount(0) {}
+
+    long iRefCount;
+};
+
+template <class T>
+struct BSTSmartPointerIntrusiveRefCount
+{
+    static void Acquire(T* apObject) { _InterlockedIncrement(&apObject->iRefCount); }
+    static void Release(T* apObject)
+    {
+        if (apObject && _InterlockedDecrement(&apObject->iRefCount) == 0)
+            delete apObject;
+    }
+};
+
+template <class T, template <class> class RefManager = BSTSmartPointerIntrusiveRefCount>
+class BSTSmartPointer
+{
+public:
+    BSTSmartPointer() : pObject(0) {}
+    BSTSmartPointer(T* apObject) : pObject(apObject)
+    {
+        if (pObject)
+            RefManager<T>::Acquire(pObject);
+    }
+    ~BSTSmartPointer() throw() { RefManager<T>::Release(pObject); }
+
+    BSTSmartPointer& operator=(T* apObject)
+    {
+        BSTSmartPointer kTemp(apObject);
+        if (pObject != kTemp.pObject)
+        {
+            T* pOld = pObject;
+            pObject = kTemp.pObject;
+            kTemp.pObject = pOld;
+        }
+        return *this;
+    }
+    T* operator->() const { return pObject; }
+    T& operator*() const { return *pObject; }
+
+    T* pObject;
+};
+
+// The end marker every empty scatter table points at (the word 0xDEADBEEF); each instantiation has its own.
+struct BSTScatterTableSentinel
+{
+};
+
+template <class Key, class Value>
+struct BSTScatterTableEndMarker
+{
+    static const BSTScatterTableSentinel* Get();
+};
+
+template <class Key, class Value>
+struct BSTDefaultScatterTable
+{
+};
+
+// An empty hash map (the scatter table's fields as the modding community names them).
+template <class Key, class Value, template <class, class> class Table = BSTDefaultScatterTable>
+class BSTHashMap
+{
+public:
+    BSTHashMap() : uiCapacity(0), uiFree(0), uiGood(0), pSentinel(BSTScatterTableEndMarker<Key, Value>::Get()), pEntries(0) {}
+
+    unsigned __int64 uiPad00;
+    unsigned int uiPad08;
+    unsigned int uiCapacity;
+    unsigned int uiFree;
+    unsigned int uiGood;
+    const BSTScatterTableSentinel* pSentinel;
+    unsigned __int64 uiAllocatorPad;
+    void* pEntries;
+};
+
+template <class Event>
+class BSTEventSource;
+
+template <class Event>
+class BSTEventSink
+{
+public:
+    virtual ~BSTEventSink();
+    virtual int ProcessEvent(const Event& arEvent, BSTEventSource<Event>* apSource) = 0;
+};
+
+// src: modding community (member names)
+template <class Event>
+class BSTEventSource
+{
+public:
+    BSTEventSource() : lock(), notifying(false) {}
+
+    InitializedSpinLock lock;
+    BSTArray<BSTEventSink<Event>*> sinks;
+    BSTArray<BSTEventSink<Event>*> pendingRegisters;
+    BSTArray<BSTEventSink<Event>*> pendingUnregisters;
+    bool notifying;
+};
+
+template <class T>
+struct BSTFreeListElem;
+
+// src: modding community (member names)
+template <class T>
+class BSTFreeList
+{
+public:
+    virtual ~BSTFreeList();
+
+    unsigned int uiLock;
+    BSTFreeListElem<T>* pFree;
+};
+
+// The pool behind a message queue: N free-list elements (out-of-line constructor).
+template <class T, unsigned int N>
+class BSTStaticFreeList : public BSTFreeList<T>
+{
+public:
+    BSTStaticFreeList();
+
+    char cElements[N * 0x10];
+};
+
+template <class T>
+class BSTMessageQueue
+{
+public:
+    virtual ~BSTMessageQueue();
+    virtual bool Push(const T& arMessage) = 0;
+    virtual bool TryPush(const T& arMessage) = 0;
+    virtual bool Pop(T& arMessage) = 0;
+    virtual bool TryPop(T& arMessage) = 0;
+};
+
+template <class T>
+class BSTCommonMessageQueue : public BSTMessageQueue<T>
+{
+public:
+    BSTCommonMessageQueue() : uiLock(0) {}
+    virtual ~BSTCommonMessageQueue();
+
+    unsigned int uiLock;
+};
+
+// A message queue whose elements come from a free list (linked list with a tail pointer).
+template <class T>
+class BSTCommonLLMessageQueue : public BSTCommonMessageQueue<T>
+{
+public:
+    explicit BSTCommonLLMessageQueue(BSTFreeList<T>* apFreeList) : pFreeList(apFreeList), pHead(0), ppTail(&pHead) {}
+    virtual ~BSTCommonLLMessageQueue();
+    virtual bool Push(const T& arMessage);
+    virtual bool TryPush(const T& arMessage);
+    virtual bool Pop(T& arMessage);
+    virtual bool TryPop(T& arMessage);
+
+    BSTFreeList<T>* pFreeList;
+    BSTFreeListElem<T>* pHead;
+    BSTFreeListElem<T>** ppTail;
+};
+
+template <class T>
+struct BSTSingletonSDMOpStaticBuffer
+{
+};
+
+// A singleton whose instance pointer is set by the instance's own construction.
+template <class T, template <class> class Op = BSTSingletonSDMOpStaticBuffer>
+class BSTSingletonSDM
+{
+public:
+    BSTSingletonSDM() { InstancePointer() = static_cast<T*>(this); }
+
+    static T*& InstancePointer();
+
+    char cUnk00;
+};
+
+class BSLog;
+class InputEnableLayerDestroyedEvent;
+struct PositionPlayerEvent;
+struct TESFormDeleteEvent;
+struct TESFormIDRemapEvent;
+struct TESInitScriptEvent;
+struct TESResolveNPCTemplatesEvent;
+struct TESUniqueIDChangeEvent;
+
+class BSStorage : public BSIntrusiveRefCounted
+{
+public:
+    BSStorage() : pStreamBuffer(0), bUseStreamBuffer(false) {}
+    virtual ~BSStorage();
+
+    void* pStreamBuffer;
+    bool bUseStreamBuffer;
+};
+
+namespace BSScript
+{
+struct StatsEvent;
+struct LogEvent;
+class IVMSaveLoadInterface;
+class IVMDebugInterface;
+class IClientVM
+{
+public:
+    virtual ~IClientVM();
+};
+
+class IStackCallbackSaveInterface
+{
+public:
+    virtual ~IStackCallbackSaveInterface();
+};
+
+class IProfilePolicy
+{
+public:
+    virtual ~IProfilePolicy();
+};
+
+class ISavePatcherInterface
+{
+public:
+    virtual ~ISavePatcherInterface();
+};
+
+struct IMemoryPagePolicy
+{
+    virtual ~IMemoryPagePolicy();
+};
+
+struct IObjectHandlePolicy
+{
+    virtual ~IObjectHandlePolicy();
+};
+
+class ObjectBindPolicy
+{
+public:
+    virtual ~ObjectBindPolicy();
+
+    char cUnk08[0x48];
+};
+
+class IStore : public BSStorage
+{
+public:
+    virtual ~IStore();
+};
+
+struct ILoader : public BSIntrusiveRefCounted
+{
+    virtual ~ILoader();
+    virtual ILoader* Clone() const = 0;
+    virtual void SetScriptStore(const BSTSmartPointer<IStore>& arStore) = 0;
+};
+
+class IVirtualMachine : public BSIntrusiveRefCounted
+{
+public:
+    virtual ~IVirtualMachine();
+    virtual void SetLoader(ILoader* apLoader) = 0;
+    virtual void Unk02() = 0;
+    virtual void Unk03() = 0;
+    virtual void Unk04() = 0;
+    virtual void Unk05() = 0;
+    virtual void Unk06() = 0;
+    virtual void Unk07() = 0;
+    virtual void Unk08() = 0;
+    virtual void Unk09() = 0;
+    virtual void Unk10() = 0;
+    virtual void Unk11() = 0;
+    virtual void Unk12() = 0;
+    virtual void Unk13() = 0;
+    virtual void Unk14() = 0;
+    virtual void Unk15() = 0;
+    virtual void Unk16() = 0;
+    virtual void Unk17() = 0;
+    virtual void Unk18() = 0;
+    virtual void Unk19() = 0;
+    virtual void Unk20() = 0;
+    virtual void Unk21() = 0;
+    virtual void Unk22() = 0;
+    virtual void Unk23() = 0;
+    virtual void Unk24() = 0;
+    virtual void Unk25() = 0;
+    virtual void Unk26() = 0;
+    virtual void Unk27() = 0;
+    virtual void Unk28() = 0;
+    virtual void Unk29() = 0;
+    virtual void Unk30() = 0;
+    virtual void Unk31() = 0;
+    virtual void Unk32() = 0;
+    virtual void Unk33() = 0;
+    virtual void Unk34() = 0;
+    virtual void Unk35() = 0;
+    virtual void Unk36() = 0;
+    virtual void Unk37() = 0;
+    virtual void Unk38() = 0;
+    virtual void Unk39() = 0;
+    virtual void Unk40() = 0;
+    virtual void Unk41() = 0;
+    virtual void Unk42() = 0;
+    virtual void Unk43() = 0;
+    virtual void Unk44() = 0;
+    virtual void Unk45() = 0;
+    virtual void Unk46() = 0;
+    virtual void Unk47() = 0;
+    virtual void Unk48() = 0;
+    virtual void Unk49() = 0;
+    virtual void Unk50() = 0;
+    virtual void Unk51() = 0;
+    virtual void Unk52() = 0;
+    virtual void Unk53() = 0;
+    virtual void Unk54() = 0;
+    virtual void Unk55() = 0;
+    virtual void Unk56() = 0;
+    virtual void Unk57() = 0;
+    virtual void RegisterForStatsEvent(BSTEventSink<StatsEvent>* apSink) = 0;
+};
+
+class ICachedErrorMessage
+{
+public:
+    ICachedErrorMessage();
+    virtual ~ICachedErrorMessage() throw();
+    virtual void GetErrorMsg(BSFixedString& arMessage) const = 0;
+};
+
+namespace Internal
+{
+// An error message kept as its value until a listener asks for the text.
+template <class T>
+class CachedErrorMessageImpl : public ICachedErrorMessage
+{
+public:
+    CachedErrorMessageImpl(T aValue) : kValue(aValue) {}
+    virtual void GetErrorMsg(BSFixedString& arMessage) const;
+
+    T kValue;
+    BSFixedString kMessage;
+};
+}
+
+class ErrorLogger : public BSTEventSource<LogEvent>
+{
+public:
+    enum Severity
+    {
+        kInfo,
+        kWarning,
+        kError,
+        kFatal
+    };
+
+    ErrorLogger(const char* apLogName);
+    virtual ~ErrorLogger();
+
+    void PostError(const ICachedErrorMessage& arMessage, Severity aeSeverity) { PostCachedError(arMessage, aeSeverity); }
+
+private:
+    void PostCachedError(const ICachedErrorMessage& arMessage, Severity aeSeverity);
+
+public:
+    BSFixedString sLogName;
+    BSSpinLock DataLock;
+    char cThreadErrors[0x30];
+};
+
+class SimpleAllocMemoryPagePolicy : public IMemoryPagePolicy
+{
+public:
+    SimpleAllocMemoryPagePolicy(unsigned int auiMinPageSize, unsigned int auiMaxPageSize, unsigned int auiMaxAllocatedMemory,
+                                unsigned int auiMaxStackDepth);
+
+    unsigned int uiMinPageSize;
+    unsigned int uiMaxPageSize;
+    unsigned int uiMaxAllocatedMemory;
+    unsigned int uiMaxStackDepth;
+    char cUnk18[0x18];
+};
+
+class CompiledScriptLoader : public ILoader
+{
+public:
+    CompiledScriptLoader(ErrorLogger& arkErrorLogger, bool abLoadDebugInformation, bool abLoadDocStrings);
+    virtual ILoader* Clone() const;
+    virtual void SetScriptStore(const BSTSmartPointer<IStore>& arStore);
+
+    char cUnk10[0x28];
+};
+
+bool CreateVirtualMachine(BSTSmartPointer<IVirtualMachine>& arpVM, IVMSaveLoadInterface*& arpSaveLoadInterface,
+                          IVMDebugInterface*& arpDebugInterface, ErrorLogger& arkErrorLogger,
+                          IMemoryPagePolicy& arkMemoryPagePolicy, IObjectHandlePolicy& arkHandlePolicy,
+                          ObjectBindPolicy& arkObjectBindPolicy, IClientVM& arkClientVM,
+                          IStackCallbackSaveInterface& arkStackCallbackSaveInterface, IProfilePolicy* apProfilePolicy,
+                          ISavePatcherInterface& arkSavePatcherInterface);
+}
+
+class GameVM;
+
+namespace GameScript
+{
+struct StatsEvent;
+class DelayFunctor;
+
+// The script log: Logs/Script, written through a BSLog.
+class Logger : public BSScript::ErrorLogger
+{
+public:
+    Logger() : BSScript::ErrorLogger("Papyrus"), sLogPath("Logs/Script"), pLog(0) {}
+    virtual ~Logger();
+
+    BSFixedString sLogPath;
+    BSLog* pLog;
+};
+
+class HandlePolicy : public BSScript::IObjectHandlePolicy
+{
+public:
+    virtual ~HandlePolicy();
+
+    InitializedSpinLock kPersistLock;
+    BSTHashMap<unsigned __int64, unsigned int> kPersistRefCount;
+    BSTHashMap<unsigned __int64, bool> kTemporaryPersist;
+    InitializedSpinLock kRemapLock;
+    BSTHashMap<unsigned int, unsigned int> kSaveLoadRemap;
+};
+
+class ObjectBindPolicy : public BSScript::ObjectBindPolicy
+{
+public:
+    ObjectBindPolicy();
+
+    char cUnk50[0x88];
+};
+
+class FragmentSystem
+{
+public:
+    FragmentSystem();
+
+    char cUnk00[0x188];
+};
+
+class Profiler : public BSScript::IProfilePolicy
+{
+public:
+    Profiler();
+
+    char cUnk08[0xf8];
+};
+
+class SavePatcher : public BSScript::ISavePatcherInterface
+{
+public:
+    virtual ~SavePatcher();
+};
+
+// Reads compiled scripts for the loader.
+class Store : public BSScript::IStore
+{
+public:
+    Store() : pFile(0), bUnk38(false), bUnk39(true) {}
+    virtual ~Store();
+
+    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
+    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
+
+    void* pFile;
+    BSTSmartPointer<BSStorage> spUnk28;
+    BSFixedString sFileName;
+    bool bUnk38;
+    bool bUnk39;
+};
+
+class BasicEventHandler
+{
+public:
+    BasicEventHandler(GameVM& arVM);
+};
+
+class CombatEventHandler
+{
+public:
+    CombatEventHandler();
+};
+
+class CustomEventHandler
+{
+public:
+    CustomEventHandler();
+};
+
+class DistanceEventHandler
+{
+public:
+    DistanceEventHandler();
+};
+
+class FragmentEventHandler
+{
+public:
+    FragmentEventHandler(GameVM* apVM);
+};
+
+class InventoryEventHandler
+{
+public:
+    InventoryEventHandler(GameVM* apVM);
+};
+
+class LOSEventHandler
+{
+public:
+    LOSEventHandler();
+};
+
+class MenuEventHandler
+{
+public:
+    MenuEventHandler();
+};
+
+class SleepEventHandler
+{
+public:
+    SleepEventHandler();
+};
+
+class TeleportEventHandler
+{
+public:
+    TeleportEventHandler();
+};
+
+class TimerEventHandler
+{
+public:
+    TimerEventHandler(GameVM* apVM);
+};
+
+class TrackedStatsEventHandler
+{
+public:
+    TrackedStatsEventHandler();
+};
+
+class WaitEventHandler
+{
+public:
+    WaitEventHandler();
+};
+
+void BindEverythingToScript(const BSTSmartPointer<BSScript::IVirtualMachine>& arpVM);
+void PreloadScriptArchive(BSScript::IVirtualMachine& arVM);
+}
+
+class GameVM : public BSTSingletonSDM<GameVM>,
+               public BSScript::IClientVM,
+               public BSScript::IStackCallbackSaveInterface,
+               public BSTEventSink<BSScript::StatsEvent>,
+               public BSTEventSink<InputEnableLayerDestroyedEvent>,
+               public BSTEventSink<PositionPlayerEvent>,
+               public BSTEventSink<TESFormDeleteEvent>,
+               public BSTEventSink<TESFormIDRemapEvent>,
+               public BSTEventSink<TESInitScriptEvent>,
+               public BSTEventSink<TESResolveNPCTemplatesEvent>,
+               public BSTEventSink<TESUniqueIDChangeEvent>,
+               public BSTEventSource<GameScript::StatsEvent>
+{
+public:
+    typedef BSTCommonLLMessageQueue<BSTSmartPointer<GameScript::DelayFunctor> > FunctorQueue;
+    typedef BSTStaticFreeList<BSTSmartPointer<GameScript::DelayFunctor>, 512> FunctorPool;
+
+    GameVM();
+    virtual ~GameVM();
+
+private:
+    void RegisterForAllGameEvents();
+
+public:
+    BSTSmartPointer<BSScript::IVirtualMachine> pImpl;
+    BSScript::IVMSaveLoadInterface* pSaveLoadInterface;
+    BSScript::IVMDebugInterface* pDebugInterface;
+    BSScript::SimpleAllocMemoryPagePolicy kMemoryPagePolicy;
+    BSScript::CompiledScriptLoader kScriptLoader;
+    GameScript::Logger kLogger;
+    GameScript::HandlePolicy kHandlePolicy;
+    GameScript::ObjectBindPolicy kObjectBindPolicy;
+    BSTSmartPointer<BSScript::IStore> pScriptStore;
+    GameScript::FragmentSystem kFragmentSystem;
+    GameScript::Profiler kProfiler;
+    GameScript::SavePatcher kSavePatcher;
+    InitializedSpinLock kFreezeLock;
+    bool bFrozen;
+    InitializedSpinLock kVMTimeLock;
+    unsigned int uiCurrentTime;
+    unsigned int uiCurrentMenuModeTime;
+    unsigned int uiCurrentGameTime;
+    bool bUpdateHasBeenRun;
+    bool bSaveLoad;
+    FunctorPool kRenderSafeFunctorPool1;
+    FunctorQueue kRenderSafeFunctorQueue1;
+    FunctorPool kRenderSafeFunctorPool2;
+    FunctorQueue kRenderSafeFunctorQueue2;
+    FunctorPool kPostRenderFunctorPool1;
+    FunctorQueue kPostRenderFunctorQueue1;
+    FunctorPool kPostRenderFunctorPool2;
+    FunctorQueue kPostRenderFunctorQueue2;
+    InitializedSpinLock kRenderSafeQueueLock;
+    FunctorQueue* pRenderSafeQueueToReadFrom;
+    FunctorQueue* pRenderSafeQueueToWriteTo;
+    InitializedSpinLock kPostRenderQueueLock;
+    FunctorQueue* pPostRenderQueueToReadFrom;
+    FunctorQueue* pPostRenderQueueToWriteTo;
+    InitializedSpinLock kUserLogLock;
+    BSTHashMap<BSFixedString, BSScript::ErrorLogger*> kUserLogs;
+    InitializedSpinLock kStatsWarningLock;
+    unsigned int uiInitialSuspendOverageTime;
+    unsigned int uiInitialRunningOverageTime;
+    unsigned int uiInitialStackMemoryOverageTime;
+    unsigned int uiLastWarningTime;
+    unsigned int uiOverflowFlags;
+};
+
+extern SettingT<INISettingCollection> fVMUpdateBudgetMS;
+extern SettingT<INISettingCollection> fVMExtraTaskletBudgetMS;
+extern SettingT<INISettingCollection> fVMPostLoadUpdateTimeMS;
+extern SettingT<INISettingCollection> iVMMinMemoryPageSize;
+extern SettingT<INISettingCollection> iVMMaxMemoryPageSize;
+extern SettingT<INISettingCollection> iVMMaxAllocatedMemoryBytes;
+extern SettingT<INISettingCollection> iVMMaxStackDepth;
+extern SettingT<INISettingCollection> bVMLoadDebugInfo;
+extern SettingT<INISettingCollection> bVMEnableProfiling;
+
+extern GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;   // BSTSingletonSDM<GameVM>::pinstanceS
+template <> inline GameVM*& BSTSingletonSDM<GameVM>::InstancePointer() { return BSTSingletonSDMBase_pinstanceS_GameVM; }
+
+extern BSTScatterTableSentinel BSTScatterTableKernel_deadbeef_uint64_uint;
+extern BSTScatterTableSentinel BSTScatterTableKernel_deadbeef_uint64_bool;
+extern BSTScatterTableSentinel BSTScatterTableKernel_deadbeef;
+extern BSTScatterTableSentinel BSTScatterTableKernel_deadbeef_BSScript_ErrorLogger;
+template <> inline const BSTScatterTableSentinel* BSTScatterTableEndMarker<unsigned __int64, unsigned int>::Get() { return &BSTScatterTableKernel_deadbeef_uint64_uint; }
+template <> inline const BSTScatterTableSentinel* BSTScatterTableEndMarker<unsigned __int64, bool>::Get() { return &BSTScatterTableKernel_deadbeef_uint64_bool; }
+template <> inline const BSTScatterTableSentinel* BSTScatterTableEndMarker<unsigned int, unsigned int>::Get() { return &BSTScatterTableKernel_deadbeef; }
+template <> inline const BSTScatterTableSentinel* BSTScatterTableEndMarker<BSFixedString, BSScript::ErrorLogger*>::Get() { return &BSTScatterTableKernel_deadbeef_BSScript_ErrorLogger; }
+
+// The event handlers' singletons: each instance pointer (pinstanceS) and the static buffer it is built in (cBuffer).
+extern GameScript::BasicEventHandler* BSTSingletonSDMBase_pinstanceS_BasicEventHandler;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BasicEventHandler[];
+extern GameScript::CombatEventHandler* BSTSingletonSDMBase_pinstanceS_CombatEventHandler;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_CombatEventHandler[];
+extern GameScript::CustomEventHandler* BSTSingletonSDMBase_pinstanceS_CustomEventHandler;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_CustomEventHandler[];
+extern GameScript::DistanceEventHandler* BSTSingletonSDMBase_pinstanceS_DistanceEventHandler;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_DistanceEventHandler[];
+extern GameScript::FragmentEventHandler* BSTSingletonSDMBase_pinstanceS_FragmentEventHandler;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_FragmentEventHandler[];
+extern GameScript::InventoryEventHandler* BSTSingletonSDMBase_pinstanceS_InventoryEventHandler;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_InventoryEventHandler[];
+extern GameScript::LOSEventHandler* BSTSingletonSDMBase_pinstanceS_LOSEventHandler;
+extern char BSTSingletonSDMOpStaticBuffer_GameScript_LOSEventHandler_QBuffer_cBuffer[];
+extern GameScript::MenuEventHandler* BSTSingletonSDMBase_pinstanceS_MenuEventHandler;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_MenuEventHandler[];
+extern GameScript::SleepEventHandler* BSTSingletonSDMBase_pinstanceS_SleepEventHandler;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_SleepEventHandler[];
+extern GameScript::TeleportEventHandler* BSTSingletonSDMBase_pinstanceS_TeleportEventHandler;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_TeleportEventHandler[];
+extern GameScript::TimerEventHandler* BSTSingletonSDMBase_pinstanceS_TimerEventHandler;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_TimerEventHandler[];
+extern GameScript::TrackedStatsEventHandler* BSTSingletonSDMBase_pinstanceS_TrackedStatsEventHandler;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_TrackedStatsEventHandler[];
+extern GameScript::WaitEventHandler* BSTSingletonSDMBase_pinstanceS_WaitEventHandler;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_WaitEventHandler[];
+
+// TESObjectREFR_Events::UnregisterForInitScript / UnregisterForFormIDRemap
+void TESObjectREFR_Events_RegisterForInitScript(BSTEventSink<TESInitScriptEvent>* apSink);
+void TESObjectREFR_Events_RegisterForFormIDRemap(BSTEventSink<TESFormIDRemapEvent>* apSink);
+
+// src: PC_PDB_2019 0x141370d60
+GameVM::GameVM()
+    : kMemoryPagePolicy(iVMMinMemoryPageSize.uValue.u, iVMMaxMemoryPageSize.uValue.u, iVMMaxAllocatedMemoryBytes.uValue.u,
+                        iVMMaxStackDepth.uValue.u),
+      kScriptLoader(kLogger, bVMLoadDebugInfo.uValue.b, false),
+      bFrozen(false),
+      uiCurrentTime(0),
+      uiCurrentMenuModeTime(0),
+      uiCurrentGameTime(0),
+      bUpdateHasBeenRun(false),
+      bSaveLoad(false),
+      kRenderSafeFunctorQueue1(&kRenderSafeFunctorPool1),
+      kRenderSafeFunctorQueue2(&kRenderSafeFunctorPool2),
+      kPostRenderFunctorQueue1(&kPostRenderFunctorPool1),
+      kPostRenderFunctorQueue2(&kPostRenderFunctorPool2),
+      pRenderSafeQueueToReadFrom(&kRenderSafeFunctorQueue1),
+      pRenderSafeQueueToWriteTo(&kRenderSafeFunctorQueue2),
+      pPostRenderQueueToReadFrom(&kPostRenderFunctorQueue1),
+      pPostRenderQueueToWriteTo(&kPostRenderFunctorQueue2),
+      uiInitialSuspendOverageTime(0),
+      uiInitialRunningOverageTime(0),
+      uiInitialStackMemoryOverageTime(0),
+      uiLastWarningTime(0),
+      uiOverflowFlags(0)
+{
+    BSScript::IProfilePolicy* pProfilePolicy = 0;
+    if (bVMEnableProfiling.uValue.b)
+        pProfilePolicy = &kProfiler;
+    MemoryContextScope kContext(0x12);
+    if (!BSScript::CreateVirtualMachine(pImpl, pSaveLoadInterface, pDebugInterface, kLogger, kMemoryPagePolicy, kHandlePolicy,
+                                        kObjectBindPolicy, *this, *this, pProfilePolicy, kSavePatcher))
+    {
+        pImpl = 0;
+        pSaveLoadInterface = 0;
+        kLogger.PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>("Unable to initialize script virtual machine"),
+                          BSScript::ErrorLogger::kError);
+        return;
+    }
+
+    pScriptStore = new GameScript::Store;
+    kScriptLoader.SetScriptStore(pScriptStore);
+    pImpl->SetLoader(&kScriptLoader);
+    GameScript::BindEverythingToScript(pImpl);
+
+    if (!BSTSingletonSDMBase_pinstanceS_BasicEventHandler)
+        BSTSingletonSDMBase_pinstanceS_BasicEventHandler = new (BSTSingletonSDMOpStaticBuffer_cBuffer_BasicEventHandler) GameScript::BasicEventHandler(*this);
+    if (!BSTSingletonSDMBase_pinstanceS_CombatEventHandler)
+        BSTSingletonSDMBase_pinstanceS_CombatEventHandler = new (BSTSingletonSDMOpStaticBuffer_cBuffer_CombatEventHandler) GameScript::CombatEventHandler;
+    if (!BSTSingletonSDMBase_pinstanceS_CustomEventHandler)
+        BSTSingletonSDMBase_pinstanceS_CustomEventHandler = new (BSTSingletonSDMOpStaticBuffer_cBuffer_CustomEventHandler) GameScript::CustomEventHandler;
+    if (!BSTSingletonSDMBase_pinstanceS_DistanceEventHandler)
+        BSTSingletonSDMBase_pinstanceS_DistanceEventHandler = new (BSTSingletonSDMOpStaticBuffer_cBuffer_DistanceEventHandler) GameScript::DistanceEventHandler;
+    if (!BSTSingletonSDMBase_pinstanceS_FragmentEventHandler)
+        BSTSingletonSDMBase_pinstanceS_FragmentEventHandler = new (BSTSingletonSDMOpStaticBuffer_cBuffer_FragmentEventHandler) GameScript::FragmentEventHandler(this);
+    if (!BSTSingletonSDMBase_pinstanceS_InventoryEventHandler)
+        BSTSingletonSDMBase_pinstanceS_InventoryEventHandler = new (BSTSingletonSDMOpStaticBuffer_cBuffer_InventoryEventHandler) GameScript::InventoryEventHandler(this);
+    if (!BSTSingletonSDMBase_pinstanceS_LOSEventHandler)
+        BSTSingletonSDMBase_pinstanceS_LOSEventHandler = new (BSTSingletonSDMOpStaticBuffer_GameScript_LOSEventHandler_QBuffer_cBuffer) GameScript::LOSEventHandler;
+    if (!BSTSingletonSDMBase_pinstanceS_MenuEventHandler)
+        BSTSingletonSDMBase_pinstanceS_MenuEventHandler = new (BSTSingletonSDMOpStaticBuffer_cBuffer_MenuEventHandler) GameScript::MenuEventHandler;
+    if (!BSTSingletonSDMBase_pinstanceS_SleepEventHandler)
+        BSTSingletonSDMBase_pinstanceS_SleepEventHandler = new (BSTSingletonSDMOpStaticBuffer_cBuffer_SleepEventHandler) GameScript::SleepEventHandler;
+    if (!BSTSingletonSDMBase_pinstanceS_TeleportEventHandler)
+        BSTSingletonSDMBase_pinstanceS_TeleportEventHandler = new (BSTSingletonSDMOpStaticBuffer_cBuffer_TeleportEventHandler) GameScript::TeleportEventHandler;
+    if (!BSTSingletonSDMBase_pinstanceS_TimerEventHandler)
+        BSTSingletonSDMBase_pinstanceS_TimerEventHandler = new (BSTSingletonSDMOpStaticBuffer_cBuffer_TimerEventHandler) GameScript::TimerEventHandler(this);
+    if (!BSTSingletonSDMBase_pinstanceS_TrackedStatsEventHandler)
+        BSTSingletonSDMBase_pinstanceS_TrackedStatsEventHandler = new (BSTSingletonSDMOpStaticBuffer_cBuffer_TrackedStatsEventHandler) GameScript::TrackedStatsEventHandler;
+    if (!BSTSingletonSDMBase_pinstanceS_WaitEventHandler)
+        BSTSingletonSDMBase_pinstanceS_WaitEventHandler = new (BSTSingletonSDMOpStaticBuffer_cBuffer_WaitEventHandler) GameScript::WaitEventHandler;
+
+    RegisterForAllGameEvents();
+    pImpl->RegisterForStatsEvent(this);
+    TESObjectREFR_Events_RegisterForInitScript(this);
+    TESObjectREFR_Events_RegisterForFormIDRemap(this);
+
+    if (fVMUpdateBudgetMS.uValue.f > 10.0f)
+        fVMUpdateBudgetMS.uValue.f = 10.0f;
+    else if (!(fVMUpdateBudgetMS.uValue.f >= 0.1f))
+        fVMUpdateBudgetMS.uValue.f = 0.1f;
+    if (fVMExtraTaskletBudgetMS.uValue.f > 10.0f)
+        fVMExtraTaskletBudgetMS.uValue.f = 10.0f;
+    else if (!(fVMExtraTaskletBudgetMS.uValue.f >= 0.1f))
+        fVMExtraTaskletBudgetMS.uValue.f = 0.1f;
+    if (fVMPostLoadUpdateTimeMS.uValue.f > 10000.0f)
+        fVMPostLoadUpdateTimeMS.uValue.f = 10000.0f;
+    else if (!(fVMPostLoadUpdateTimeMS.uValue.f >= 0.1f))
+        fVMPostLoadUpdateTimeMS.uValue.f = 0.1f;
+
+    BSStringT<char, 1024, FixedLengthMemoryManagementPol> messageBuffer;
+    messageBuffer.SPrintF("Update budget: %fms (Extra tasklet budget: %fms, Load screen budget: %fms)",
+                          fVMUpdateBudgetMS.uValue.f, fVMExtraTaskletBudgetMS.uValue.f, fVMPostLoadUpdateTimeMS.uValue.f);
+    kLogger.PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>(messageBuffer.QString()), BSScript::ErrorLogger::kInfo);
+    messageBuffer.SPrintF("Memory page: %u (min) %u (max) %u (max total)", kMemoryPagePolicy.uiMinPageSize,
+                          kMemoryPagePolicy.uiMaxPageSize, kMemoryPagePolicy.uiMaxAllocatedMemory);
+    kLogger.PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>(messageBuffer.QString()), BSScript::ErrorLogger::kInfo);
+    messageBuffer.SPrintF("Maximum stack depth: %u", kMemoryPagePolicy.uiMaxStackDepth);
+    kLogger.PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>(messageBuffer.QString()), BSScript::ErrorLogger::kInfo);
+    kLogger.PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>(
+                          "This is a script log only and does not contain information on any other part of the game, including crashes."),
+                      BSScript::ErrorLogger::kInfo);
+
+    GameScript::PreloadScriptArchive(*pImpl);
+}
+}   // namespace ns_GameVM_ctor
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x141371e70
 namespace ns_GameVM_SaveStackCallback {
@@ -194,8 +1054,8 @@ struct GameState {
 };
 
 extern float appTimer_fDelta;
-extern GameState* appMain_2;
-extern Calendar* BSTSingletonSDMBase_pinstanceS_34;
+extern GameState* appMain;
+extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
 
 class GameVM {
 public:
@@ -225,11 +1085,11 @@ void GameVM::UpdateTime()
         const float seconds = appTimer_fDelta > 0.0f ? appTimer_fDelta : 0.0f;
         const uint32_t milliseconds = static_cast<uint32_t>(seconds * 1000.0f);
         realTime += milliseconds;
-        if (!appMain_2->menuMode) {
+        if (!appMain->menuMode) {
             gameTime += milliseconds;
         }
     }
-    calendarTime = static_cast<uint32_t>(BSTSingletonSDMBase_pinstanceS_34->GetDaysPassedExact() * 1000.0f);
+    calendarTime = static_cast<uint32_t>(BSTSingletonSDMBase_pinstanceS_Calendar->GetDaysPassedExact() * 1000.0f);
 }
 }   // namespace ns_GameVM_UpdateTime
 
@@ -240,13 +1100,13 @@ extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *, unsigned *);
 extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
   unsigned previous;
-  explicit MemoryContext(unsigned id) : previous(etMemContextS_2) {
-    etMemContextS_2 = id;
+  explicit MemoryContext(unsigned id) : previous(etMemContextS) {
+    etMemContextS = id;
   }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 class BSFixedString {
 public:
@@ -280,10 +1140,10 @@ public:
 };
 } // namespace GameScript
 extern bool ValidateUserLogName(const BSFixedString &);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned &, unsigned __int64, unsigned);
-extern bool BSTScatterTableKernel_SetAt_BGSGameVM(void *, void *, unsigned, const BSFixedString &,
+extern void BSCRC32_GenerateCRC_uint64(unsigned &, unsigned __int64, unsigned);
+extern bool BSTScatterTableKernel_SetAt_BSFixedString_BSScript_ErrorLogger_NoOpPreviousValueFunctor(void *, void *, unsigned, const BSFixedString &,
                           BSScript::ErrorLogger *const &, void *);
-extern void BSTScatterTableBase_Rehash_BGSGameVM(void *);
+extern void BSTScatterTableBase_Rehash_BSScript_ErrorLogger(void *);
 struct LoggerMap {
   struct Entry {
     BSFixedString key;
@@ -296,7 +1156,7 @@ struct LoggerMap {
   Entry *entries;
   __forceinline Entry *find(const BSFixedString &key) const {
     unsigned hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, reinterpret_cast<size_t>(key.entry), 0);
+    BSCRC32_GenerateCRC_uint64(hash, reinterpret_cast<size_t>(key.entry), 0);
     Entry *found = 0;
     if (entries) {
       Entry *entry = entries + (hash & (capacity - 1));
@@ -324,12 +1184,12 @@ struct LoggerMap {
   __forceinline void set(const BSFixedString &name,
                          BSScript::ErrorLogger *const &value) {
     unsigned hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, reinterpret_cast<size_t>(name.entry), 0);
+    BSCRC32_GenerateCRC_uint64(hash, reinterpret_cast<size_t>(name.entry), 0);
     unsigned hashValue = hash;
     struct NoOpPreviousValueFunctor {
     } previous;
-    while (!BSTScatterTableKernel_SetAt_BGSGameVM(this, entries, hashValue, name, value, &previous))
-      BSTScatterTableBase_Rehash_BGSGameVM(this);
+    while (!BSTScatterTableKernel_SetAt_BSFixedString_BSScript_ErrorLogger_NoOpPreviousValueFunctor(this, entries, hashValue, name, value, &previous))
+      BSTScatterTableBase_Rehash_BSScript_ErrorLogger(this);
   }
 };
 class GameVM {
@@ -360,13 +1220,13 @@ bool GameVM::OpenUserLog(const BSFixedString &asLogName) {
 namespace ns_GameVM_CloseUserLog {
 // GameVM::CloseUserLog (0x141372940): closes a script user log and forgets it.
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // the thread's memory context id
+extern __declspec(thread) unsigned int etMemContextS;   // the thread's memory context id
 
 // Files the allocations of a scope under one memory context.
 struct MemoryContextScope
 {
-    MemoryContextScope(unsigned int auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(unsigned int auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 
     unsigned int uiPrevious;
 };
@@ -826,7 +1686,7 @@ void GameVM::CloseUserLog(const BSFixedString& asLogName)
 }   // namespace ns_GameVM_CloseUserLog
 
 // @f4 0x141372be0
-namespace ns_GameVM_UnregisterForAllEvents_u_int64 {
+namespace ns_GameVM_UnregisterForAllEvents_uint64 {
 // src: PC_PDB_2019, script object reference-counting methods.
 namespace BSScript {
 class Object {
@@ -1061,11 +1921,11 @@ private:
 };
 
 typedef BSTThreadScrapFunction<BSContainer::ForEachResult(BSScript::Object*)> BoundObjectVisitor;
-extern const BoundObjectVisitor::Operations std_Func_impl_vftable_122;
+extern const BoundObjectVisitor::Operations std_Func_impl_vftable_lambda_f3f42e8e;
 
 inline BoundObjectVisitor::BSTThreadScrapFunction(UnregisterObjectArena& objects)
 {
-    storage.operations = &std_Func_impl_vftable_122;
+    storage.operations = &std_Func_impl_vftable_lambda_f3f42e8e;
     storage.objects = &objects;
     target = &storage;
 }
@@ -1188,17 +2048,937 @@ void GameVM::UnregisterForAllEvents(uint64_t ahObject)
 
     unregisterobjects.Release();
 }
-}   // namespace ns_GameVM_UnregisterForAllEvents_u_int64
+}   // namespace ns_GameVM_UnregisterForAllEvents_uint64
+
+// @f4 0x1413730b0
+namespace ns_GameVM_QueueRenderSafeCall {
+extern __declspec(thread) uint32_t etMemContextS;
+
+struct MemoryContextScope {
+    explicit MemoryContextScope(uint32_t a_context) : saved(etMemContextS) { etMemContextS = a_context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
+    uint32_t saved;
+};
+
+namespace GameScript { class DelayFunctor; }
+struct BSTSmartPointerIntrusiveRefCount;
+template <class T, class RefManager> class BSTSmartPointer { public: T* ptr; };
+typedef BSTSmartPointer<GameScript::DelayFunctor, BSTSmartPointerIntrusiveRefCount> ObjectPtr;
+
+class FunctorQueue {
+public:
+    virtual void Unk_00();
+    virtual bool Push(const ObjectPtr& a_object);
+};
+
+class GameVM {
+public:
+    bool QueueRenderSafeCall(const ObjectPtr& apFunctor);
+
+
+    uint8_t unk0000[0x8720];
+    BSSpinLock lock;              // +0x8720
+    uint64_t unk8728;
+    FunctorQueue* policy;     // +0x8730
+};
+
+// src: PC_PDB_2019 0x1413730b0
+// Queues the functor on the render-safe queue (under the lock, memory context 0x12); true when it was queued.
+bool GameVM::QueueRenderSafeCall(const ObjectPtr& apFunctor)
+{
+    MemoryContextScope context(0x12);
+    BSAutoLock<BSSpinLock> guard(lock);
+    return apFunctor.ptr && policy->Push(apFunctor);
+}
+}   // namespace ns_GameVM_QueueRenderSafeCall
+
+// @f4 0x141373170
+namespace ns_GameVM_QueuePostRenderCall {
+extern __declspec(thread) uint32_t etMemContextS;
+
+struct MemoryContextScope {
+    explicit MemoryContextScope(uint32_t a_context) : saved(etMemContextS) { etMemContextS = a_context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
+    uint32_t saved;
+};
+
+namespace GameScript { class DelayFunctor; }
+struct BSTSmartPointerIntrusiveRefCount;
+template <class T, class RefManager> class BSTSmartPointer { public: T* ptr; };
+typedef BSTSmartPointer<GameScript::DelayFunctor, BSTSmartPointerIntrusiveRefCount> ObjectPtr;
+
+class FunctorQueue {
+public:
+    virtual void Unk_00();
+    virtual bool Push(const ObjectPtr& a_object);
+};
+
+class GameVM {
+public:
+    bool QueuePostRenderCall(const ObjectPtr& apFunctor);
+
+
+    uint8_t unk0000[0x8738];
+    BSSpinLock lock;              // +0x8738
+    uint64_t unk8740;
+    FunctorQueue* queue;     // +0x8748
+};
+
+// src: PC_PDB_2019 0x141373170
+// Queues the functor on the post-render queue (under the lock, memory context 0x12); true when it was queued.
+bool GameVM::QueuePostRenderCall(const ObjectPtr& apFunctor)
+{
+    MemoryContextScope context(0x12);
+    BSAutoLock<BSSpinLock> guard(lock);
+    return apFunctor.ptr && queue->Push(apFunctor);
+}
+}   // namespace ns_GameVM_QueuePostRenderCall
+
+// @f4 0x1413737f0
+namespace ns_GameVM_ProcessEvent_TESUniqueIDChangeEvent {
+extern __declspec(thread) int etMemContextS;  // thread-local VM processing marker
+
+unsigned __int64 GameScript_HandlePolicy_GetHandleForFormID(unsigned int auiFormID);
+unsigned __int64 GameScript_HandlePolicy_GetHandleForInventoryID(unsigned __int16 ausUniqueID, unsigned int auiContainerFormID);
+void GameScript_ObjectBindPolicy_InitInventoryItemScripts(void* apBindPolicy, unsigned __int64 auiHandle, unsigned __int64 auiObjectHandle);
+void GameVM_ForceReleaseObject(void* apVM, unsigned __int64 auiHandle);
+void GameVM_HandleChanged(void* apVM, unsigned __int64 auiOldHandle, unsigned __int64 auiNewHandle);
+
+enum NotifyControl {
+    kNotifyContinue = 0,
+    kNotifyStop = 1
+};
+
+struct UniqueIDEvent {
+    unsigned int uiOldBaseID;         // 0x00
+    unsigned int uiNewBaseID;         // 0x04
+    unsigned int uiObjectID;          // 0x08
+    unsigned __int16 usOldUniqueID;   // 0x0C
+    unsigned __int16 usNewUniqueID;   // 0x0E
+};
+
+template <class Event> struct EventSource;
+
+template <class Event> struct EventSink {
+    virtual NotifyControl ProcessEvent(const Event& arEvent, EventSource<Event>* apSource);
+};
+
+struct ScriptStatsEvent {};
+struct InputLayerEvent {};
+struct PositionPlayerEvent {};
+struct FormDeleteEvent {};
+struct FormRemapEvent {};
+struct InitScriptEvent {};
+struct ResolveNpcEvent {};
+
+// The script object handle policy; slot 6 is the empty-handle value.
+struct HandlePolicyBase {
+    virtual void PolicySlot0();
+    virtual void PolicySlot1();
+    virtual void PolicySlot2();
+    virtual void PolicySlot3();
+    virtual void PolicySlot4();
+    virtual void PolicySlot5();
+    virtual unsigned __int64 EmptyHandle() const;
+};
+
+struct HandlePolicy : HandlePolicyBase {
+    unsigned char ucUnused[160];  // persist and remap maps
+};
+
+struct BindPolicy {
+    unsigned char ucUnused[216];
+};
+
+struct ClientVmBase {
+    virtual void ClientSlot0();
+    virtual void ClientSlot1();
+    virtual void ClientSlot2();
+};
+
+struct SaveInterfaceBase {
+    virtual void SaveSlot0();
+    virtual void SaveSlot1();
+    virtual void SaveSlot2();
+};
+
+template <class Event> struct EventSourceOf {
+    unsigned char ucUnused[88];
+};
+
+// The singleton's static storage, an empty-base stand-in of 8 bytes.
+struct SingletonStorage {
+    unsigned char ucStorage[8];
+};
+
+// Saves a thread-local marker for the lifetime of the scope.
+struct TlsMarkerScope {
+    int iSaved;
+    TlsMarkerScope(int iValue) : iSaved(etMemContextS) { etMemContextS = iValue; }
+    ~TlsMarkerScope() { etMemContextS = iSaved; }
+};
+
+struct GameVMStub :
+    ClientVmBase,                                  // 0x00
+    SaveInterfaceBase,                // 0x08
+    EventSink<ScriptStatsEvent>,                   // 0x10
+    EventSink<InputLayerEvent>,       // 0x18
+    EventSink<PositionPlayerEvent>,                  // 0x20
+    EventSink<FormDeleteEvent>,                   // 0x28
+    EventSink<FormRemapEvent>,                  // 0x30
+    EventSink<InitScriptEvent>,                   // 0x38
+    EventSink<ResolveNpcEvent>,          // 0x40
+    EventSink<UniqueIDEvent>,               // 0x48
+    SingletonStorage,                             // 0x50
+    EventSourceOf<ScriptStatsEvent>                // 0x58
+{
+    unsigned char ucInterface[24];            // 0xB0
+    unsigned char ucMemoryPagePolicy[48];     // 0xC8
+    unsigned char ucScriptLoader[56];         // 0xF8
+    unsigned char ucLogger[176];              // 0x130
+    HandlePolicy kHandlePolicy;     // 0x1E0
+    BindPolicy kObjectBindPolicy;  // 0x288
+
+    NotifyControl ProcessEvent(const UniqueIDEvent& arEvt, EventSource<UniqueIDEvent>* apSource);
+};
+
+// Handles a change of a reference's unique ID: releases the stale handle and rebinds or rewires the scripts.
+// GameVMStub::ProcessEvent  // src: PC_PDB_2019 0x1413737f0
+NotifyControl GameVMStub::ProcessEvent(const UniqueIDEvent& arEvt, EventSource<UniqueIDEvent>* apSource)
+{
+    TlsMarkerScope scope(18);
+
+    unsigned __int64 uiOldHandle = kHandlePolicy.EmptyHandle();
+    unsigned __int64 uiNewHandle = kHandlePolicy.EmptyHandle();
+
+    bool bOldIsNull = false;
+    bool bNewIsNull = false;
+
+    if (arEvt.usOldUniqueID == 0)
+    {
+        bOldIsNull = (arEvt.uiOldBaseID == 0);
+        uiOldHandle = GameScript_HandlePolicy_GetHandleForFormID(arEvt.uiOldBaseID);
+    }
+    else
+    {
+        uiOldHandle = GameScript_HandlePolicy_GetHandleForInventoryID(arEvt.usOldUniqueID, arEvt.uiOldBaseID);
+    }
+
+    if (arEvt.usNewUniqueID == 0)
+    {
+        bNewIsNull = (arEvt.uiNewBaseID == 0);
+        uiNewHandle = GameScript_HandlePolicy_GetHandleForFormID(arEvt.uiNewBaseID);
+    }
+    else
+    {
+        uiNewHandle = GameScript_HandlePolicy_GetHandleForInventoryID(arEvt.usNewUniqueID, arEvt.uiNewBaseID);
+    }
+
+    unsigned __int64 uiReleaseHandle = bNewIsNull ? uiOldHandle : uiNewHandle;
+    if (uiReleaseHandle != kHandlePolicy.EmptyHandle())
+    {
+        GameVM_ForceReleaseObject(this, uiReleaseHandle);
+    }
+
+    if (bOldIsNull)
+    {
+        unsigned __int64 uiObjectHandle = GameScript_HandlePolicy_GetHandleForFormID(arEvt.uiObjectID);
+        GameScript_ObjectBindPolicy_InitInventoryItemScripts(&kObjectBindPolicy, uiNewHandle, uiObjectHandle);
+    }
+    else if (!bNewIsNull)
+    {
+        GameVM_HandleChanged(this, uiOldHandle, uiNewHandle);
+    }
+
+    return kNotifyContinue;
+}
+}   // namespace ns_GameVM_ProcessEvent_TESUniqueIDChangeEvent
+
+// @f4 0x141373ab0
+namespace ns_GameVM_SaveGame {
+class BSStorage;
+class GameVM;
+namespace BSStorageDefs {
+enum ErrorCode {};
+}
+void GameVM_SaveGame(uint8_t *self,uint8_t *a1);
+class BSStorage {
+    friend void GameVM_SaveGame(uint8_t *self,uint8_t *a1);
+protected:
+    BSStorageDefs::ErrorCode PrepareStreamBuffer(unsigned __int64);
+};
+class GameVM {
+    friend void GameVM_SaveGame(uint8_t *self,uint8_t *a1);
+public:
+    bool IsCompletelyFrozen() const;
+private:
+    bool SaveGameImpl(BSStorage &, bool);
+};
+
+extern uint8_t BSScript_Internal_CachedErrorMessageImpl_char_vftable;
+extern int64_t pSaveLoadManager;
+extern __declspec(thread) uint32_t etMemContextS;
+
+void BSScript_ErrorLogger_PostError_char_56_BGSGameVM(uint8_t *, char *, uint32_t);
+uint8_t BSFixedString_ctor(uint8_t *);
+void BSFixedString_dtor(uint8_t *);
+uint8_t BSScript_ICachedErrorMessage_ctor(uint8_t *);
+void BSScript_ICachedErrorMessage_dtor(uint8_t *);
+void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(uint8_t *, uint8_t *, uint32_t);
+
+class MemoryContextScope {
+public:
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
+    uint32_t uiPrevious;
+};
+void GameVM_SaveGame(uint8_t *self,uint8_t *a1)
+{
+    int64_t *v2;
+    int64_t v3;
+    bool v4;
+    bool v5;
+    uint32_t EVar6;
+    uint16_t home_18;
+    struct { uint8_t **f0; char *f1; } m_s38;
+    uint8_t s28[16];
+
+    MemoryContextScope ctx0(0x12);
+    v4 = ((GameVM *)(self))->IsCompletelyFrozen();
+    if (v4) {
+        if (*(int64_t *)(self + 0xb8) != 0) {
+            v4 = *(bool *)(pSaveLoadManager + 0x3c);
+            v5 = ((GameVM *)(self))->SaveGameImpl(*(BSStorage *)(a1), v4);
+            if (!v5) {
+                BSScript_ErrorLogger_PostError_char_56_BGSGameVM ((uint8_t *)(self + 0x130), "Errors occurred while saving the Papyrus save game data",2);
+            }
+            if (v4 == false) {
+                (*(void (**)(int64_t *))(**(int64_t **)(self + 0xb8) + 0x28))(*(int64_t **)(self + 0xb8));
+                return;
+            }
+        }
+    }
+    else {
+        BSScript_ICachedErrorMessage_ctor((uint8_t *)&m_s38.f0);
+        m_s38.f0 = (uint8_t **)(&BSScript_Internal_CachedErrorMessageImpl_char_vftable);
+        m_s38.f1 = "Someone tried to save without freezing the Papyrus VM first. Script save will be flagged as invalid!" ;
+        BSFixedString_ctor(s28);
+        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger((uint8_t *)(self + 0x130),(uint8_t *)&m_s38.f0,2);
+        BSFixedString_dtor(s28);
+        BSScript_ICachedErrorMessage_dtor((uint8_t *)&m_s38.f0);
+        v2 = *(int64_t **)(self + 0xb8);
+        if (v2 != (int64_t *)0x0) {
+            (*(void (**)(int64_t *, uint8_t *))(*v2 + 0x18))(v2,a1);
+            home_18 = 0xffff;
+            if (!((a1[0x18] == (uint8_t)0x0) || (*(int64_t *)(a1 + 0x10) == 0))) {
+                EVar6 = ((uint32_t)(((BSStorage *)(a1))->PrepareStreamBuffer(2)));
+                if (EVar6 == 0) {
+                    v3 = *(int64_t *)(a1 + 0x10);
+                    **(uint16_t **)(v3 + 0x10) = home_18;
+                    v2 = (int64_t *)(v3 + 0x10);
+                    *v2 = *v2 + 2;
+                    return;
+                }
+            }
+            else {
+                (*(void (**)(uint8_t *, uint64_t, uint16_t *))(*(int64_t *)a1 + 0x28))(a1,2,&home_18);
+            }
+        }
+    }
+    return;
+}
+}   // namespace ns_GameVM_SaveGame
+
+// @f4 0x141373c50
+namespace ns_GameVM_LoadGame {
+namespace BSContainer {
+enum ForEachResult {
+    kStop = 0,
+    kContinue = 1
+};
+}
+
+class BSFixedString {
+public:
+    BSFixedString();
+    ~BSFixedString();
+
+    const char* data;
+};
+
+class BSStorage;
+
+// The engine's main heap.
+extern char MemoryManager_Instance_cbuffer[];
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+class MemoryManager {
+public:
+    static MemoryManager& GetSingleton() {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
+    }
+
+    void* Allocate(uint64_t auiSize, uint32_t auiAlignment, bool abAligned);
+
+protected:
+    static void UpdateInitState(char* apBuffer, uint32_t* apFence);
+};
+
+namespace BSScript {
+
+class ICachedErrorMessage {
+public:
+    ICachedErrorMessage();
+    virtual ~ICachedErrorMessage();
+    virtual void GetErrorMsg(BSFixedString& arMessage) const = 0;
+};
+
+namespace Internal {
+template <class T>
+class CachedErrorMessageImpl : public ICachedErrorMessage {
+public:
+    CachedErrorMessageImpl(T aMessage) : errorMessage(aMessage) {}
+    virtual void GetErrorMsg(BSFixedString& arMessage) const;
+
+private:
+    T errorMessage;
+    BSFixedString cachedMessage;
+};
+}
+
+class ErrorLogger {
+public:
+    enum Severity {
+        kInfo = 0,
+        kWarning = 1,
+        kError = 2,
+        kFatal = 3
+    };
+
+    void PostError(const char* apMessage, Severity aeSeverity) {
+        PostCachedError(Internal::CachedErrorMessageImpl<const char*>(apMessage), aeSeverity);
+    }
+
+private:
+    void PostCachedError(const ICachedErrorMessage& arMessage, Severity aeSeverity);
+};
+
+class IVMSaveLoadInterface {
+public:
+    virtual ~IVMSaveLoadInterface();
+    virtual void VirtualFunction01();
+    virtual void VirtualFunction02();
+    virtual void VirtualFunction03();
+    virtual void VirtualFunction04();
+    virtual void CleanupSave();
+    virtual void CleanupLoad();
+};
+}
+
+class GameVM;
+
+// Binds the scripts of every reference in a cell (the lambda of GameVM::LoadGame).
+struct InitScriptsFunctor {
+    GameVM* pVM;
+};
+
+class TESObjectCELL {
+public:
+    bool IsAttached() const { return cCellState == 8; }
+
+    BSContainer::ForEachResult ForEachReference(InitScriptsFunctor& arFunctor);
+
+    char aUnknown00[0x44];
+    uint8_t cCellState;
+};
+
+struct GridCell {
+    TESObjectCELL* pCell;
+};
+
+class GridCellArray {
+public:
+    GridCell* Get(uint32_t auiX, uint32_t auiY) const;
+
+    char aUnknown00[0x10];
+    uint32_t uiDimension;
+};
+
+class TES {
+public:
+    TESObjectCELL* GetSkyCell() const;
+
+    char aUnknown00[0x18];
+    GridCellArray* pGridCells;
+    char aUnknown20[0x38];
+    TESObjectCELL* pInteriorCell;
+};
+
+extern TES* tes_2;
+
+// The game's message box callback: a vtable and a reference count. The vtable pointer is a plain member here because
+// the one class built in this function, ExitToMainMenuCallback, is local to the game's GameVM.cpp and its vtable can
+// only be referenced by address.
+class IMessageBoxCallback {
+public:
+    IMessageBoxCallback() : uiRefCount(0) {}
+
+    static void* operator new(size_t auiSize) { return MemoryManager::GetSingleton().Allocate(auiSize, 0, false); }
+
+    const void* pVTable;
+    uint32_t uiRefCount;
+};
+
+// The vtable of the game's ExitToMainMenuCallback (a class local to GameVM.cpp).
+extern const void* const ExitToMainMenuCallback_vftable[];
+
+// Returns to the main menu when the message box is closed.
+class ExitToMainMenuCallback : public IMessageBoxCallback {
+public:
+    ExitToMainMenuCallback() { pVTable = ExitToMainMenuCallback_vftable; }
+};
+
+enum WARNING_TYPES {
+    WARNING_SAVE_LOAD = 6
+};
+
+class MessageMenuManager {
+public:
+    void CreateOKMessage(const char* apTitle, const char* apMessage, IMessageBoxCallback* apCallback, WARNING_TYPES aeWarning,
+                         bool abShowAgain);
+};
+
+extern MessageMenuManager* BSTSingletonSDMBase_pinstanceS_MessageMenuManager;
+extern const char str_empty[];
+extern SettingT<GameSettingCollection> sSaveGameCorruptMenuMessage;
+
+class GameVM {
+public:
+    void LoadGame(const BSStorage& aStorage);
+    void UpdateGameTime();
+
+private:
+    bool LoadGameImpl(const BSStorage& aStorage, bool& abFatalLoad);
+
+public:
+    char aUnknown00[0xb8];
+    BSScript::IVMSaveLoadInterface* pSaveLoadInterface;
+    char aUnknownC0[0x70];
+    BSScript::ErrorLogger kLogger;
+};
+
+// Loads the script state of a save game.
+// src: PC_PDB_2019 0x141373c50
+void GameVM::LoadGame(const BSStorage& aStorage) {
+    if (pSaveLoadInterface) {
+        UpdateGameTime();
+        TES* pTES = tes_2;
+        {
+            InitScriptsFunctor kInitScripts = {this};
+            if (pTES->pInteriorCell) {
+                pTES->pInteriorCell->ForEachReference(kInitScripts);
+            } else {
+                GridCellArray* pGrid = pTES->pGridCells;
+                BSContainer::ForEachResult eResult = BSContainer::kContinue;
+                for (uint32_t uiX = 0; uiX < pGrid->uiDimension && eResult == BSContainer::kContinue; ++uiX) {
+                    for (uint32_t uiY = 0; uiY < pGrid->uiDimension && eResult == BSContainer::kContinue; ++uiY) {
+                        TESObjectCELL* pCell = pGrid->Get(uiX, uiY)->pCell;
+                        if (pCell && pCell->IsAttached()) {
+                            eResult = pCell->ForEachReference(kInitScripts);
+                        }
+                    }
+                }
+                if (eResult == BSContainer::kContinue) {
+                    TESObjectCELL* pSkyCell = pTES->GetSkyCell();
+                    if (pSkyCell && pSkyCell->IsAttached()) {
+                        pSkyCell->ForEachReference(kInitScripts);
+                    }
+                }
+            }
+        }
+        {
+            bool bfatalLoad = false;
+            if (!LoadGameImpl(aStorage, bfatalLoad)) {
+                kLogger.PostError("Errors occurred while loading the Papyrus save game data", BSScript::ErrorLogger::kFatal);
+            }
+            if (bfatalLoad) {
+                BSTSingletonSDMBase_pinstanceS_MessageMenuManager->CreateOKMessage(str_empty, sSaveGameCorruptMenuMessage.uValue.str, new ExitToMainMenuCallback,
+                                               WARNING_SAVE_LOAD, false);
+            }
+        }
+        pSaveLoadInterface->CleanupLoad();
+    }
+}
+}   // namespace ns_GameVM_LoadGame
+
+// @f4 0x141373e80
+namespace ns_GameVM_Revert {
+class BSFixedString {
+public:
+    ~BSFixedString();
+    void* data;
+};
+
+struct CachedString_BSFixedString_ctor {
+    CachedString_BSFixedString_ctor();
+    BSFixedString str;
+};
+
+class ErrorMessageCore_BSScript_ICachedErrorMessage_ctor {
+public:
+    ErrorMessageCore_BSScript_ICachedErrorMessage_ctor();
+    virtual void Unk00();
+};
+
+class ErrorMessage_BSScript_ICachedErrorMessage_dtor : public ErrorMessageCore_BSScript_ICachedErrorMessage_ctor {
+public:
+    ~ErrorMessage_BSScript_ICachedErrorMessage_dtor();
+};
+
+namespace BSScript {
+namespace Internal {
+template <class T>
+class CachedErrorMessageImpl : public ErrorMessage_BSScript_ICachedErrorMessage_dtor {
+public:
+    CachedErrorMessageImpl(T m) : message(m) {}
+    virtual void Unk00();
+    T message;
+    CachedString_BSFixedString_ctor cached;
+};
+}
+}
+
+typedef BSScript::Internal::CachedErrorMessageImpl<const char*> ErrorText;
+
+class ErrorLog;
+void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(ErrorLog* log, ErrorText& error, int severity);
+void GameScript_ObjectBindPolicy_ResetAllScripts(void* p);
+
+class VMHost {
+public:
+    void GameVM_DropAllRunningData();
+    void GameVM_Revert();
+    void* unk00;
+    void* unk08;
+    void* unk10;
+    void* unk18;
+    void* unk20;
+    void* unk28;
+    void* unk30;
+    void* unk38;
+    void* unk40;
+    void* unk48;
+    void* unk50;
+    void* unk58;
+    void* unk60;
+    void* unk68;
+    void* unk70;
+    void* unk78;
+    void* unk80;
+    void* unk88;
+    void* unk90;
+    void* unk98;
+    void* unkA0;
+    void* unkA8;
+    void* unkB0;
+    void* unkB8;
+    void* unkC0;
+    void* unkC8;
+    void* unkD0;
+    void* unkD8;
+    void* unkE0;
+    void* unkE8;
+    void* unkF0;
+    void* unkF8;
+    void* unk100;
+    void* unk108;
+    void* unk110;
+    void* unk118;
+    void* unk120;
+    void* unk128;
+    void* errorLog;
+    void* unk138;
+    void* unk140;
+    void* unk148;
+    void* unk150;
+    void* unk158;
+    void* unk160;
+    void* unk168;
+    void* unk170;
+    void* unk178;
+    void* unk180;
+    void* unk188;
+    void* unk190;
+    void* unk198;
+    void* unk1A0;
+    void* unk1A8;
+    void* unk1B0;
+    void* unk1B8;
+    void* unk1C0;
+    void* unk1C8;
+    void* unk1D0;
+    void* unk1D8;
+    void* unk1E0;
+    void* unk1E8;
+    void* unk1F0;
+    void* unk1F8;
+    void* unk200;
+    void* unk208;
+    void* unk210;
+    void* unk218;
+    void* unk220;
+    void* unk228;
+    void* unk230;
+    void* unk238;
+    void* unk240;
+    void* unk248;
+    void* unk250;
+    void* unk258;
+    void* unk260;
+    void* unk268;
+    void* unk270;
+    void* unk278;
+    void* unk280;
+    void* subsystem;
+};
+
+void VMHost::GameVM_Revert()
+{
+    {
+        ErrorText error("Reverting game...");
+        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger((ErrorLog*)&errorLog, error, 0);
+    }
+    GameVM_DropAllRunningData();
+    GameScript_ObjectBindPolicy_ResetAllScripts(&subsystem);
+}
+}   // namespace ns_GameVM_Revert
+
+// @f4 0x141373f00
+namespace ns_GameVM_DumpRunningStacksToLog {
+// src: reasoned timer factors and timeout diagnostic referenced by the stack dump.
+extern const float BSPrecisionTimer_fFrequencyMS;
+extern const float real_46ea6000;
+extern const char str_error_VM_timed_out_while_waiting_to_free[];
+
+// src: PC_PDB_2019 0x141b158f0
+class BSPrecisionTimer {
+public:
+    static int64_t GetTimer();
+};
+
+// src: PC_PDB_2019 0x141b41ca0
+class BSFixedString {
+public:
+    BSFixedString();
+    ~BSFixedString();
+
+private:
+    const char* data;
+};
+
+namespace BSScript {
+
+// src: PC_PDB_2019 0x14270a120
+class ICachedErrorMessage {
+public:
+    ICachedErrorMessage();
+    virtual ~ICachedErrorMessage();
+    virtual void GetErrorMsg(BSFixedString& message) const = 0;
+};
+
+namespace Internal {
+
+// src: RTTI
+template <class Message>
+class CachedErrorMessageImpl : public ICachedErrorMessage {
+public:
+    explicit CachedErrorMessageImpl(Message message) : message(message) {}
+    virtual void GetErrorMsg(BSFixedString& result) const;
+
+private:
+    Message message;
+    mutable BSFixedString cachedMessage;
+};
+
+} // namespace Internal
+
+// src: PC_PDB_2019 0x14270a8f0
+class ErrorLogger {
+public:
+    virtual ~ErrorLogger();
+
+    enum Severity { kInfo, kWarning, kError, kFatal };
+
+    template <class Message>
+    void PostError(Message message, Severity severity) {
+        Internal::CachedErrorMessageImpl<Message> cachedError(message);
+        PostCachedError(cachedError, severity);
+    }
+
+private:
+    void PostCachedError(const ICachedErrorMessage& message, Severity severity);
+};
+
+// src: RTTI and the VM update and freeze calls.
+class IVirtualMachine {
+public:
+    virtual ~IVirtualMachine();
+    virtual void SetLinkedCallback();
+    virtual void TraceStack();
+    virtual void Update(float seconds);
+    virtual void UpdateTasklets(float seconds);
+    virtual void SetFrozen(bool frozen);
+    virtual bool IsCompletelyFrozen() const;
+};
+
+// src: RTTI and the stack dump call.
+class IVMDebugInterface {
+public:
+    virtual ~IVMDebugInterface();
+    virtual void DumpRunningStacksToLog();
+};
+
+class IVMSaveLoadInterface;
+
+} // namespace BSScript
+
+namespace GameScript {
+
+// src: RTTI and the GameVM member layout.
+class Logger : public BSScript::ErrorLogger {
+private:
+    std::aligned_storage<168, 8>::type loggerState;
+};
+
+} // namespace GameScript
+
+// src: PC_PDB_2019 GameVM base layout and the event source's sink lists.
+struct GameVMEventSource {
+    struct SinkArray {
+        BSTArrayHeapAllocator allocator;
+        BSTArrayBase elements;
+    };
+
+    BSSpinLock lock;
+    SinkArray sinks;
+    SinkArray pendingRegistrations;
+    SinkArray pendingUnregistrations;
+    bool notifying;
+};
+
+// src: PC_PDB_2019 GameVM layout through bFrozen.
+class GameVM {
+public:
+    void DumpRunningStacksToLog();
+    void Update(float seconds);
+
+private:
+    const void* clientVMVtable;
+    const void* stackCallbackSaveVtable;
+    const void* scriptStatsSinkVtable;
+    const void* inputLayerDestroyedSinkVtable;
+    const void* positionPlayerSinkVtable;
+    const void* formDeleteSinkVtable;
+    const void* formIDRemapSinkVtable;
+    const void* initScriptSinkVtable;
+    const void* resolveNPCTemplatesSinkVtable;
+    const void* uniqueIDChangeSinkVtable;
+    bool singletonInitialized;
+    GameVMEventSource statsEventSource;
+    BSScript::IVirtualMachine* pImpl;
+    BSScript::IVMSaveLoadInterface* pSaveLoadInterface;
+    BSScript::IVMDebugInterface* pDebugInterface;
+    std::aligned_storage<48, 8>::type kMemoryPagePolicy;
+    std::aligned_storage<56, 8>::type kScriptLoader;
+    GameScript::Logger kLogger;
+    std::aligned_storage<168, 8>::type kHandlePolicy;
+    std::aligned_storage<216, 8>::type kObjectBindPolicy;
+    const void* pScriptStore;
+    std::aligned_storage<392, 8>::type kFragmentSystem;
+    std::aligned_storage<256, 8>::type kProfiler;
+    std::aligned_storage<8, 8>::type kSavePatcher;
+    BSSpinLock kFreezeLock;
+    bool bFrozen;
+};
+
+// src: reasoned alias for the atomic lock operations' count type.
+typedef volatile long InterlockedCount;
+
+// src: PC_PDB_2019 0x141373f00
+void GameVM::DumpRunningStacksToLog() {
+    if (pDebugInterface == nullptr) {
+        return;
+    }
+
+    {
+        BSAutoLock<BSSpinLock> guard(kFreezeLock);
+        bFrozen = true;
+    }
+
+    const int64_t startTime = BSPrecisionTimer::GetTimer();
+    bool timedOut = false;
+    const int64_t timeout = static_cast<int64_t>(real_46ea6000 * BSPrecisionTimer_fFrequencyMS);
+    BSSpinLock* freezeLock = &kFreezeLock;
+    for (;;) {
+        bool frozen = false;
+        const uint32_t threadID = GetCurrentThreadId();
+        InterlockedCount* count = reinterpret_cast<InterlockedCount*>(&freezeLock->lockCount);
+        if (freezeLock->owningThread == threadID) {
+            _InterlockedIncrement(count);
+        } else {
+            unsigned int spins = 0;
+            while (_InterlockedCompareExchange(count, 1, 0) != 0) {
+                if (spins < 10000) {
+                    ++spins;
+                    Sleep(0);
+                } else {
+                    Sleep(1);
+                }
+            }
+            freezeLock->owningThread = threadID;
+            _mm_mfence();
+        }
+
+        if (bFrozen) {
+            frozen = pImpl->IsCompletelyFrozen();
+        }
+        freezeLock->Unlock();
+
+        if (frozen || timedOut) {
+            break;
+        }
+
+        Update(0.0f);
+        pImpl->UpdateTasklets(0.0f);
+        if (BSPrecisionTimer::GetTimer() - startTime > timeout) {
+            kLogger.PostError(str_error_VM_timed_out_while_waiting_to_free, BSScript::ErrorLogger::kError);
+            timedOut = true;
+        }
+    }
+
+    if (!timedOut) {
+        pDebugInterface->DumpRunningStacksToLog();
+    }
+
+    {
+        BSAutoLock<BSSpinLock> guard(kFreezeLock);
+        bFrozen = false;
+    }
+}
+}   // namespace ns_GameVM_DumpRunningStacksToLog
 
 // @f4 0x141374840
 namespace ns_GameVM_ReloadScripts {
 // src: PC_PDB_2019 0x141374840
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    explicit MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 
@@ -1221,18 +3001,18 @@ inline MemoryManager& MemoryManager::GetSingleton()
     return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
 }
 
-void BSFixedString_ctor_void(BSFixedString* apString);
+void BSFixedString_ctor(BSFixedString* apString);
 void BSFixedString_dtor(BSFixedString* apString);
 const char* BSFixedString_QString(const BSFixedString* apString);
 
-int BSsprintf_char_u_int64_char(char* apBuffer, size_t auiSize, const char* apFormat, ...);
+int BSsprintf_char_uint64(char* apBuffer, size_t auiSize, const char* apFormat, ...);
 
 extern const void* const BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
-extern const char string_1097[];
-extern const char string_1098[];
-extern const char string_1099[];
-extern const char string_1100[];
-extern const char string_1101[];
+extern const char str_Starting_script_reload[];
+extern const char str_Reloaded_s[];
+extern const char str_Failed_to_reload_s[];
+extern const char str_Script_reload_FAILED[];
+extern const char str_Script_reload_SUCCESS[];
 extern const void* const BSScript_Internal_CachedErrorMessageImpl_char_vftable_2[];
 
 struct ICachedErrorMessage {
@@ -1247,7 +3027,7 @@ struct CachedStringErrorMessage : ICachedErrorMessage {
         BSScript_ICachedErrorMessage_ctor(this);
         pVTable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         pText = apText;
-        BSFixedString_ctor_void(&sCached);
+        BSFixedString_ctor(&sCached);
     }
     ~CachedStringErrorMessage()
     {
@@ -1264,7 +3044,7 @@ struct CachedBufferErrorMessage : ICachedErrorMessage {
         BSScript_ICachedErrorMessage_ctor(this);
         pVTable = BSScript_Internal_CachedErrorMessageImpl_char_vftable_2;
         pText = apText;
-        BSFixedString_ctor_void(&sCached);
+        BSFixedString_ctor(&sCached);
     }
     ~CachedBufferErrorMessage()
     {
@@ -1279,7 +3059,7 @@ class ErrorLogger {
 public:
     enum Severity { kInfo = 0, kWarning = 1, kError = 2 };
 };
-void BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(ErrorLogger* apLogger, const ICachedErrorMessage& arMessage, ErrorLogger::Severity aeSeverity);
+void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(ErrorLogger* apLogger, const ICachedErrorMessage& arMessage, ErrorLogger::Severity aeSeverity);
 
 class BSStorage {
 public:
@@ -1451,7 +3231,7 @@ void GameVM::ReloadScripts(const BSTSet<BSFixedString, BSTScatterTableDefaultHas
 {
     MemoryContextScope scope(0x12);
     bool bsuccess = false;
-    BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(&kLogger, CachedStringErrorMessage(string_1097), ErrorLogger::kInfo);
+    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&kLogger, CachedStringErrorMessage(str_Starting_script_reload), ErrorLogger::kInfo);
     uint32_t uiSucceeded = 0;
     uint32_t uiFailed = 0;
     BSStorage* pStorage = 0;
@@ -1479,12 +3259,12 @@ void GameVM::ReloadScripts(const BSTSet<BSFixedString, BSTScatterTableDefaultHas
             IVirtualMachine* pTypeVM = pImpl;
             const char* pName = BSFixedString_QString(&rname);
             if (pTypeVM->ReloadType(pName)) {
-                BSsprintf_char_u_int64_char(sbuffer, sizeof(sbuffer), string_1098, BSFixedString_QString(&rname));
+                BSsprintf_char_uint64(sbuffer, sizeof(sbuffer), str_Reloaded_s, BSFixedString_QString(&rname));
                 IVirtualMachine* pVM = pImpl;
                 pVM->PostError(CachedBufferErrorMessage(sbuffer), ErrorLogger::kInfo);
                 ++uiSucceeded;
             } else {
-                BSsprintf_char_u_int64_char(sbuffer, sizeof(sbuffer), string_1099, BSFixedString_QString(&rname));
+                BSsprintf_char_uint64(sbuffer, sizeof(sbuffer), str_Failed_to_reload_s, BSFixedString_QString(&rname));
                 IVirtualMachine* pVM = pImpl;
                 pVM->PostError(CachedBufferErrorMessage(sbuffer), ErrorLogger::kError);
                 ++uiFailed;
@@ -1502,9 +3282,9 @@ void GameVM::ReloadScripts(const BSTSet<BSFixedString, BSTScatterTableDefaultHas
         GameVM_EndSaveLoad(this);
     delete pStorage;
     if (!bsuccess)
-        BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(&kLogger, CachedStringErrorMessage(string_1100), ErrorLogger::kError);
+        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&kLogger, CachedStringErrorMessage(str_Script_reload_FAILED), ErrorLogger::kError);
     else
-        BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(&kLogger, CachedStringErrorMessage(string_1101), ErrorLogger::kInfo);
+        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&kLogger, CachedStringErrorMessage(str_Script_reload_SUCCESS), ErrorLogger::kInfo);
 
     if (apuiScriptsSucceeded)
         *apuiScriptsSucceeded = uiSucceeded;
@@ -1970,297 +3750,6 @@ bool GameVM::SaveUserLogs(BSStorage &arkStorage) {
 }
 }   // namespace ns_GameVM_SaveUserLogs
 
-// @f4 0x141376bd0
-namespace ns_GameVM_LoadGameImpl {
-// src: PC_PDB_2019 0x141376bd0
-
-extern __declspec(thread) uint32_t etMemContextS_2;
-
-struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
-    uint32_t uiPrevious;
-};
-
-void BSFixedString_ctor_void(BSFixedString* apString);
-void BSFixedString_dtor(BSFixedString* apString);
-
-extern const void* const BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
-extern const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_06310060_vftable[];
-extern const char string_1108[];
-extern const char string_1109[];
-
-struct ICachedErrorMessage {
-    const void* const* pVTable;
-};
-void BSScript_ICachedErrorMessage_ctor(ICachedErrorMessage* apMessage);
-void BSScript_ICachedErrorMessage_dtor(ICachedErrorMessage* apMessage);
-
-struct CachedStringErrorMessage : ICachedErrorMessage {
-    explicit CachedStringErrorMessage(const char* apText)
-    {
-        BSScript_ICachedErrorMessage_ctor(this);
-        pVTable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-        pText = apText;
-        BSFixedString_ctor_void(&sCached);
-    }
-    ~CachedStringErrorMessage()
-    {
-        BSFixedString_dtor(&sCached);
-        BSScript_ICachedErrorMessage_dtor(this);
-    }
-    const char* pText;
-    BSFixedString sCached;
-};
-
-struct VersionErrorFunctor {
-    const uint16_t* pVersion;
-};
-
-struct CachedVersionErrorMessage : ICachedErrorMessage {
-    explicit CachedVersionErrorMessage(const VersionErrorFunctor& arFunctor)
-    {
-        BSScript_ICachedErrorMessage_ctor(this);
-        pVTable = BSScript_Internal_CachedErrorMessageImpl_lambda_06310060_vftable;
-        pFunctor = &arFunctor;
-        BSFixedString_ctor_void(&sCached);
-    }
-    ~CachedVersionErrorMessage()
-    {
-        BSFixedString_dtor(&sCached);
-        BSScript_ICachedErrorMessage_dtor(this);
-    }
-    const VersionErrorFunctor* pFunctor;
-    BSFixedString sCached;
-};
-
-class ErrorLogger {
-public:
-    enum Severity { kInfo = 0, kWarning = 1, kError = 2 };
-};
-void BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(ErrorLogger* apLogger, const ICachedErrorMessage& arMessage, ErrorLogger::Severity aeSeverity);
-
-class BSStorage {
-public:
-    virtual ~BSStorage();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual int Read(uint64_t auiSize, void* apBuffer) const;
-};
-
-struct IHandleReaderWriter {
-    const void* pVTable;
-    const void* pPolicy;
-};
-void GameScript_SaveFileHandleReaderWriter_ctor(IHandleReaderWriter* apThis, const void* apPolicy);
-void BSScript_IHandleReaderWriter_dtor(IHandleReaderWriter* apThis);
-
-struct SaveFileHandleReaderWriter : IHandleReaderWriter {
-    explicit SaveFileHandleReaderWriter(const void* apPolicy) { GameScript_SaveFileHandleReaderWriter_ctor(this, apPolicy); }
-    ~SaveFileHandleReaderWriter() { BSScript_IHandleReaderWriter_dtor(this); }
-};
-
-class IVMSaveLoadInterface {
-public:
-    virtual ~IVMSaveLoadInterface();
-    virtual void Unk01();
-    virtual bool LoadGame(const BSStorage& aStorage, IHandleReaderWriter& arHandles, bool& arbDataValid, bool& arbDataMissing);
-};
-
-class TypeInfo {
-public:
-    enum RawType { kNone = 0 };
-    TypeInfo(RawType aType) : data(0) { rawType = aType; }
-    union {
-        RawType rawType;
-        uint64_t data;
-    };
-};
-
-class Variable {
-public:
-    Variable() : varType(TypeInfo::kNone), uiValue(0) {}
-    ~Variable() { Cleanup(this); }
-    static void Cleanup(Variable* apThis);
-    TypeInfo varType;
-    uint64_t uiValue;
-};
-
-class BSScrapArrayAllocator {
-public:
-    void* pHeap;
-    void* pBuffer;
-    uint32_t uiBufferSize;
-};
-void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* apThis);
-void BSTArrayBase_ctor(BSTArrayBase* apArray);
-void BSTArrayBase_dtor(BSTArrayBase* apArray);
-
-template <class T>
-class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    BSScrapArray()
-    {
-        pHeap = 0;
-        pBuffer = 0;
-        uiBufferSize = 0;
-        BSTArrayBase_ctor(this);
-    }
-    ~BSScrapArray()
-    {
-        if (pBuffer) {
-            BSScrapArrayAllocator_Deallocate(this);
-            size = 0;
-        }
-        BSTArrayBase_dtor(this);
-    }
-    struct iterator {
-        iterator(T* ap) : p(ap) {}
-        T& operator*() const { return *p; }
-        iterator& operator++() { ++p; return *this; }
-        bool operator!=(const iterator& ar) const { return p != ar.p; }
-        T* p;
-    };
-    iterator begin() const { return iterator(!size ? 0 : (T*)pBuffer); }
-    iterator end() const { return iterator(!size ? 0 : (T*)pBuffer + size); }
-};
-
-struct Handler;
-extern Handler* BSTSingletonSDMBase_pinstanceS_88;
-extern Handler* BSTSingletonSDMBase_pinstanceS_87;
-extern Handler* BSTSingletonSDMBase_pinstanceS_318;
-extern Handler* BSTSingletonSDMBase_pinstanceS_322;
-extern Handler* BSTSingletonSDMBase_pinstanceS_314;
-extern Handler* BSTSingletonSDMBase_pinstanceS_313;
-extern Handler* BSTSingletonSDMBase_pinstanceS_311;
-extern Handler* BSTSingletonSDMBase_pinstanceS_86;
-extern Handler* BSTSingletonSDMBase_pinstanceS_315;
-extern Handler* BSTSingletonSDMBase_pinstanceS_323;
-extern Handler* BSTSingletonSDMBase_pinstanceS_321;
-extern Handler* BSTSingletonSDMBase_pinstanceS_310;
-extern Handler* BSTSingletonSDMBase_pinstanceS_316;
-extern Handler* BSTSingletonSDMBase_pinstanceS_317;
-extern Handler* BSTSingletonSDMBase_pinstanceS_319;
-
-bool GameScript_TimerEventHandler_LoadGame(Handler* apThis, const IVMSaveLoadInterface& arSLI, const BSStorage& aStorage, bool& arbDataValid);
-bool GameScript_LOSEventHandler_LoadGame(Handler* apThis, const IVMSaveLoadInterface& arSLI, const IHandleReaderWriter& arHandles, uint16_t ausVersion, const BSStorage& aStorage, bool& arbDataValid);
-bool GameScript_SleepEventHandler_LoadGame(Handler* apThis, const IVMSaveLoadInterface& arSLI, const BSStorage& aStorage, bool& arbDataValid);
-bool GameScript_TrackedStatsEventHandler_LoadGame(Handler* apThis, const IVMSaveLoadInterface& arSLI, const IHandleReaderWriter& arHandles, uint16_t ausVersion, const BSStorage& aStorage, bool& arbDataValid);
-bool GameScript_InventoryEventHandler_LoadGame(Handler* apThis, const IVMSaveLoadInterface& arSLI, const BSStorage& aStorage, uint16_t ausVersion, bool& arbDataValid);
-bool GameScript_CustomEventHandler_LoadGame(Handler* apThis, const IVMSaveLoadInterface& arSLI, const BSStorage& aStorage, bool& arbDataValid);
-bool GameScript_CombatEventHandler_LoadGame(Handler* apThis, const IVMSaveLoadInterface& arSLI, const IHandleReaderWriter& arHandles, const BSStorage& aStorage, uint16_t ausVersion, bool& arbDataValid);
-bool GameScript_DistanceEventHandler_LoadGame(Handler* apThis, const IVMSaveLoadInterface& arSLI, const IHandleReaderWriter& arHandles, const BSStorage& aStorage, bool& arbDataValid);
-bool GameScript_MenuEventHandler_LoadGame(Handler* apThis, const IVMSaveLoadInterface& arSLI, const IHandleReaderWriter& arHandles, const BSStorage& aStorage, uint16_t ausVersion, bool& arbDataValid);
-bool GameScript_WaitEventHandler_LoadGame(Handler* apThis, const IVMSaveLoadInterface& arSLI, const BSStorage& aStorage, bool& arbDataValid);
-bool GameScript_TeleportEventHandler_LoadGame(Handler* apThis, const IVMSaveLoadInterface& arSLI, const BSStorage& aStorage, bool& arbDataValid);
-bool GameScript_LoadAllBindingData(const BSStorage& aStorage);
-bool GameScript_AnimCallbackMgr_LoadGame(Handler* apThis, const IVMSaveLoadInterface& arSLI, const BSStorage& aStorage, bool& arbDataValid);
-bool GameScript_PathingCallbackMgr_LoadGame(Handler* apThis, const BSStorage& aStorage);
-bool GameScript_QuestCallbackMgr_LoadGame(Handler* apThis, const BSStorage& aStorage);
-bool GameScript_SoundCallbackMgr_LoadGame(Handler* apThis, const BSStorage& aStorage);
-
-class GameVM;
-bool GameVM_LoadUserLogs(GameVM* apThis, const BSStorage& aStorage, bool& arbDataValid);
-bool GameVM_LoadDelayedFunctors(GameVM* apThis, const BSStorage& aStorage, uint16_t ausVersion, BSScrapArray<uint32_t>& arForceReturnLatents, bool& arbDataValid);
-void GameScript_ObjectBindPolicy_ResolveScriptProperties(void* apPolicy);
-
-class VirtualMachine {
-public:
-    virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03(); virtual void V04(); virtual void V05(); virtual void V06(); virtual void V07();
-    virtual void V08(); virtual void V09(); virtual void V10(); virtual void V11(); virtual void V12(); virtual void V13(); virtual void V14(); virtual void V15();
-    virtual void V16(); virtual void V17(); virtual void V18(); virtual void V19(); virtual void V20(); virtual void V21(); virtual void V22(); virtual void V23();
-    virtual void V24(); virtual void V25(); virtual void V26(); virtual void V27(); virtual void V28(); virtual void V29(); virtual void V30(); virtual void V31();
-    virtual void V32(); virtual void V33(); virtual void V34(); virtual void V35(); virtual void V36(); virtual void V37(); virtual void V38(); virtual void V39();
-    virtual void V40(); virtual void V41(); virtual void V42(); virtual void V43(); virtual void V44(); virtual void V45(); virtual void V46(); virtual void V47();
-    virtual void V48();
-    virtual void ReturnFromLatent(uint32_t auiStackID, const Variable& arValue);
-    virtual void V50(); virtual void V51(); virtual void V52(); virtual void V53(); virtual void V54(); virtual void V55(); virtual void V56(); virtual void V57();
-    virtual void V58(); virtual void V59();
-    virtual void TraceStack(const ICachedErrorMessage& arMessage, uint32_t auiStackID, ErrorLogger::Severity aeSeverity);
-};
-
-class GameVM {
-public:
-    char pad000[0xb0];
-    VirtualMachine* pImpl;
-    IVMSaveLoadInterface* pSaveLoadInterface;
-    char pad0c0[0x130 - 0xc0];
-    ErrorLogger kLogger;
-    char pad131[0x1e0 - 0x131];
-    char kHandlePolicy[0xa8];
-    char kObjectBindPolicy[0xd8];
-
-private:
-    bool LoadGameImpl(const BSStorage& aStorage, bool& arbFatalLoad);
-};
-
-static inline bool ReadVersion(const BSStorage& aStorage, uint16_t& arusVersion)
-{
-    uint16_t usValue;
-    if (aStorage.Read(sizeof(usValue), &usValue) == 0) {
-        arusVersion = usValue;
-        return true;
-    }
-    return false;
-}
-
-bool GameVM::LoadGameImpl(const BSStorage& aStorage, bool& arbFatalLoad)
-{
-    BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(&kLogger, CachedStringErrorMessage("Loading game..."), ErrorLogger::kInfo);
-    GameScript_ObjectBindPolicy_ResolveScriptProperties(kObjectBindPolicy);
-    SaveFileHandleReaderWriter handleReaderWriter(kHandlePolicy);
-    bool bdataValid = true;
-    bool bdataMissing = false;
-    bool bloaded = pSaveLoadInterface->LoadGame(aStorage, handleReaderWriter, bdataValid, bdataMissing);
-    MemoryContextScope scope(0x12);
-    uint16_t usloadedVersion = 0;
-    bloaded = bloaded && ReadVersion(aStorage, usloadedVersion);
-    bdataMissing = bdataMissing || usloadedVersion == 0xffff;
-    BSScrapArray<uint32_t> forceReturnLatents;
-    if (!bdataMissing) {
-        if (usloadedVersion > 0x11) {
-            VersionErrorFunctor functor = { &usloadedVersion };
-            BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(&kLogger, CachedVersionErrorMessage(functor), ErrorLogger::kError);
-            bloaded = false;
-        } else if (bloaded) {
-            bool bok = GameScript_TimerEventHandler_LoadGame(BSTSingletonSDMBase_pinstanceS_88, *pSaveLoadInterface, aStorage, bdataValid)
-                && GameVM_LoadUserLogs(this, aStorage, bdataValid)
-                && GameVM_LoadDelayedFunctors(this, aStorage, usloadedVersion, forceReturnLatents, bdataValid)
-                && GameScript_LOSEventHandler_LoadGame(BSTSingletonSDMBase_pinstanceS_87, *pSaveLoadInterface, handleReaderWriter, usloadedVersion, aStorage, bdataValid)
-                && GameScript_SleepEventHandler_LoadGame(BSTSingletonSDMBase_pinstanceS_318, *pSaveLoadInterface, aStorage, bdataValid)
-                && GameScript_TrackedStatsEventHandler_LoadGame(BSTSingletonSDMBase_pinstanceS_322, *pSaveLoadInterface, handleReaderWriter, usloadedVersion, aStorage, bdataValid)
-                && GameScript_InventoryEventHandler_LoadGame(BSTSingletonSDMBase_pinstanceS_314, *pSaveLoadInterface, aStorage, usloadedVersion, bdataValid)
-                && GameScript_CustomEventHandler_LoadGame(BSTSingletonSDMBase_pinstanceS_313, *pSaveLoadInterface, aStorage, bdataValid);
-            if (usloadedVersion >= 2)
-                bok = bok && GameScript_CombatEventHandler_LoadGame(BSTSingletonSDMBase_pinstanceS_311, *pSaveLoadInterface, handleReaderWriter, aStorage, usloadedVersion, bdataValid);
-            if (usloadedVersion >= 3)
-                bok = bok && GameScript_DistanceEventHandler_LoadGame(BSTSingletonSDMBase_pinstanceS_86, *pSaveLoadInterface, handleReaderWriter, aStorage, bdataValid);
-            if (usloadedVersion >= 5)
-                bok = bok && GameScript_MenuEventHandler_LoadGame(BSTSingletonSDMBase_pinstanceS_315, *pSaveLoadInterface, handleReaderWriter, aStorage, usloadedVersion, bdataValid);
-            if (usloadedVersion >= 9)
-                bok = bok && GameScript_WaitEventHandler_LoadGame(BSTSingletonSDMBase_pinstanceS_323, *pSaveLoadInterface, aStorage, bdataValid)
-                    && GameScript_TeleportEventHandler_LoadGame(BSTSingletonSDMBase_pinstanceS_321, *pSaveLoadInterface, aStorage, bdataValid);
-            bloaded = bok && GameScript_LoadAllBindingData(aStorage)
-                && GameScript_AnimCallbackMgr_LoadGame(BSTSingletonSDMBase_pinstanceS_310, *pSaveLoadInterface, aStorage, bdataValid)
-                && GameScript_PathingCallbackMgr_LoadGame(BSTSingletonSDMBase_pinstanceS_316, aStorage)
-                && GameScript_QuestCallbackMgr_LoadGame(BSTSingletonSDMBase_pinstanceS_317, aStorage)
-                && GameScript_SoundCallbackMgr_LoadGame(BSTSingletonSDMBase_pinstanceS_319, aStorage);
-        }
-    } else {
-        BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(&kLogger, CachedStringErrorMessage(string_1108), ErrorLogger::kError);
-    }
-    arbFatalLoad = !bloaded || bdataMissing;
-    Variable noneVal;
-    for (uint32_t uiStackID : forceReturnLatents) {
-        VirtualMachine* pVM = pImpl;
-        pVM->TraceStack(CachedStringErrorMessage(string_1109), uiStackID, ErrorLogger::kError);
-        pImpl->ReturnFromLatent(uiStackID, noneVal);
-    }
-    return bloaded && bdataValid;
-}
-}   // namespace ns_GameVM_LoadGameImpl
-
 // @f4 0x1413771f0
 namespace ns_GameVM_LoadUserLogs {
 class BSStorage {
@@ -2295,7 +3784,7 @@ extern void** AssignStringHandle(void**, const char*);
 
 extern BSFixedStringCS BSFixedStringCS_QEmptyString_empty;
 extern unsigned BSFixedStringCS_QEmptyString_local_static_guard;
-extern const char string_2[];
+extern const char str_empty[];
 extern void atexit_BSFixedStringCS_QEmptyString_empty();
 
 class GameVM {
@@ -2339,7 +3828,7 @@ bool GameVM::LoadUserLogs(const BSStorage& arStream, bool* apbSuccess)
                 } else {
                     if (!(BSFixedStringCS_QEmptyString_local_static_guard & 1)) {
                         BSFixedStringCS_QEmptyString_local_static_guard |= 1;
-                        new (&BSFixedStringCS_QEmptyString_empty) BSFixedStringCS(string_2);
+                        new (&BSFixedStringCS_QEmptyString_empty) BSFixedStringCS(str_empty);
                         atexit(atexit_BSFixedStringCS_QEmptyString_empty);
                     }
                     cs = BSFixedStringCS_QEmptyString_empty;
@@ -2361,13 +3850,13 @@ namespace ns_GameVM_HandleIDRemap {
 // GameVM::HandleIDRemap: a form ID was remapped; tells the VM the old handle became the new one (allocations made
 // meanwhile are tagged with memory context 0x12).
 
-extern __declspec(thread) uint32_t etMemContextS_2;  // the thread's current memory context
+extern __declspec(thread) uint32_t etMemContextS;  // the thread's current memory context
 
 class BSAutoMemContext
 {
 public:
-    explicit BSAutoMemContext(uint32_t auiContext) : uiOldContext(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~BSAutoMemContext() { etMemContextS_2 = uiOldContext; }
+    explicit BSAutoMemContext(uint32_t auiContext) : uiOldContext(etMemContextS) { etMemContextS = auiContext; }
+    ~BSAutoMemContext() { etMemContextS = uiOldContext; }
 
     uint32_t uiOldContext;
 };
@@ -2397,147 +3886,8 @@ void GameVM::HandleIDRemap(unsigned int aOldID, unsigned int aNewID)
 }
 }   // namespace ns_GameVM_HandleIDRemap
 
-// @f4 0x141378650
-namespace ns_lambda_6d02d13e_operator_call {
-class TESObjectREFR;
-
-// BSTArrayBase constructor and destructor (not declared in BSTArray.h yet; called as free functions on the base).
-void BSTArrayBase_ctor(BSTArrayBase* apBase);
-void BSTArrayBase_dtor(BSTArrayBase* apBase);
-
-namespace BSScript {
-class IVirtualMachine;
-
-// The type of a script value.
-class TypeInfo {
-public:
-    uint64_t uiRawType;
-};
-
-class Variable {
-public:
-    Variable& operator=(const Variable& arRHS)
-    {
-        Assign(arRHS);
-        return *this;
-    }
-
-    // Moves by swapping, so the temporary releases what this held.
-    Variable& operator=(Variable&& arRHS)
-    {
-        std::swap(arRHS.kType, kType);
-        std::swap(arRHS.kValue, kValue);
-        return *this;
-    }
-
-    ~Variable() { Cleanup(); }
-
-private:
-    void Cleanup();
-    void Assign(const Variable& arRHS);
-
-    TypeInfo kType;
-    uint64_t kValue;   // the value union
-};
-
-}
-
-// BSScript::Internal::CreateVarFromValue<TESObjectREFR> (not bound in the symbol map).
-BSScript::Variable BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameVM(TESObjectREFR* apValue, BSScript::IVirtualMachine& arVM);
-
-// The scrap-heap block of a BSScrapArray.  src: symbol map (BSScrapArrayAllocator::Deallocate)
-class BSScrapArrayAllocator {
-public:
-    BSScrapArrayAllocator() : pScrapHeap(0), data(0), capacity(0) {}
-    void Deallocate();
-
-    void* pScrapHeap;   // guessed name
-    void* data;
-    uint32_t capacity;
-};
-
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    BSTArray() { BSTArrayBase_ctor(this); }
-    ~BSTArray()
-    {
-        if (this->data) {
-            DestructItems(0, size);
-            this->Deallocate();
-            size = 0;
-        }
-        BSTArrayBase_dtor(this);
-    }
-
-    bool SetSize(uint32_t auiSize);
-
-    void DestructItems(uint32_t auiIndex, uint32_t auiCount)
-    {
-        T* pEntry = static_cast<T*>(this->data) + auiIndex;
-        for (uint32_t i = 0; i < auiCount; ++i) {
-            pEntry->~T();
-            ++pEntry;
-        }
-    }
-
-    T& operator[](uint32_t auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
-};
-
-template <class T>
-class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {
-};
-
-// Sets the thread's memory context for its scope and restores the previous one (name is a guess).
-class MemoryContextScope
-{
-public:
-    explicit MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
-
-    uint32_t uiPrevious;
-};
-
-typedef std::function<bool (BSScrapArray<BSScript::Variable>&)> ArgumentFunctor;
-
-// What the closure refers to (layout from this function only; the first two members are not read here).
-struct RefEventArguments {
-    uint64_t uiUnknown00;               // meaning unknown
-    uint64_t uiUnknown08;               // meaning unknown
-    const ArgumentFunctor* pArgFunctor; // fills the event's own arguments
-    TESObjectREFR* pRef;                // passed as the first argument
-    BSScript::IVirtualMachine* pVM;
-};
-
-// The closure of a lambda in BGSGameVM.cpp: it puts the reference first, then the functor's arguments.
-struct RefEventArgumentLambda {
-    bool operator()(BSScrapArray<BSScript::Variable>& arArgs) const;
-
-    const RefEventArguments& rArguments;
-};
-
-// src: PC_PDB_2019 0x141378650 (<lambda_070e0ad789e821c749ce9775d354103d>::operator(); closure type named here)
-bool RefEventArgumentLambda::operator()(BSScrapArray<BSScript::Variable>& arArgs) const
-{
-    MemoryContextScope context(0x12);
-    BSScrapArray<BSScript::Variable> eventArgsA;
-    const bool bResult = (*rArguments.pArgFunctor)(eventArgsA);
-    if (bResult) {
-        arArgs.SetSize(eventArgsA.size + 1);
-        {
-            BSScript::Variable refVar = BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameVM(rArguments.pRef, *rArguments.pVM);
-            arArgs[0] = std::move(refVar);
-        }
-        for (uint32_t i = 0; i < eventArgsA.size; ++i) {
-            arArgs[i + 1] = eventArgsA[i];
-        }
-    }
-    return bResult;
-}
-}   // namespace ns_lambda_6d02d13e_operator_call
-
 // @f4 0x1413789b0
-namespace ns_lambda_452e3826_operator_call {
+namespace ns_BGSGameVM_lambda_452e3826_operator_call {
 class BSFixedString
 {
 public:
@@ -2605,14 +3955,14 @@ namespace BSScript
 // scripts when no name was given).
 struct EventRegistrationHeadingLambda
 {
-	void lambda_452e3826_operator_call(BSFixedString& arHeading) const;
+	void BGSGameVM_lambda_452e3826_operator_call(BSFixedString& arHeading) const;
 
 	unsigned __int64 hObject;
 	BSFixedString sScriptName;
 	BSScript::VirtualMachine* pVM;
 };
 
-void EventRegistrationHeadingLambda::lambda_452e3826_operator_call(BSFixedString& arHeading) const
+void EventRegistrationHeadingLambda::BGSGameVM_lambda_452e3826_operator_call(BSFixedString& arHeading) const
 {
 	BSFixedString objectName;
 	pVM->HandlePolicy.ConvertHandleToString(hObject, objectName);
@@ -2627,7 +3977,7 @@ void EventRegistrationHeadingLambda::lambda_452e3826_operator_call(BSFixedString
 	}
 	arHeading = heading;
 }
-}   // namespace ns_lambda_452e3826_operator_call
+}   // namespace ns_BGSGameVM_lambda_452e3826_operator_call
 
 // @f4 0x14137a2c0
 namespace ns_TESObjectCELL_ForEachReference_lambda_d9281a0a {
@@ -2689,7 +4039,7 @@ public:
 struct MessageBase;
 void BSScript_ICachedErrorMessage_ctor(MessageBase* message);
 void BSScript_ICachedErrorMessage_dtor(MessageBase* message);
-void BSFixedString_ctor_void(BSFixedString* string);
+void BSFixedString_ctor(BSFixedString* string);
 
 struct MessageBase {
     void* vtable;
@@ -2706,7 +4056,7 @@ struct ErrorMessage : MessageBase {
     {
         vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         text = messageText;
-        BSFixedString_ctor_void(&name);
+        BSFixedString_ctor(&name);
     }
 };
 
@@ -2797,7 +4147,7 @@ public:
 struct MessageBase;
 void BSScript_ICachedErrorMessage_ctor(MessageBase* message);
 void BSScript_ICachedErrorMessage_dtor(MessageBase* message);
-void BSFixedString_ctor_void(BSFixedString* string);
+void BSFixedString_ctor(BSFixedString* string);
 
 struct MessageBase {
     void* vtable;
@@ -2814,7 +4164,7 @@ struct ErrorMessage : MessageBase {
     {
         vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_4483c9eb_vftable;
         text = messageText;
-        BSFixedString_ctor_void(&name);
+        BSFixedString_ctor(&name);
     }
 };
 
@@ -2905,7 +4255,7 @@ public:
 struct MessageBase;
 void BSScript_ICachedErrorMessage_ctor(MessageBase* message);
 void BSScript_ICachedErrorMessage_dtor(MessageBase* message);
-void BSFixedString_ctor_void(BSFixedString* string);
+void BSFixedString_ctor(BSFixedString* string);
 
 struct MessageBase {
     void* vtable;
@@ -2922,7 +4272,7 @@ struct ErrorMessage : MessageBase {
     {
         vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_4b1b5559_vftable;
         text = messageText;
-        BSFixedString_ctor_void(&name);
+        BSFixedString_ctor(&name);
     }
 };
 
@@ -3013,7 +4363,7 @@ public:
 struct MessageBase;
 void BSScript_ICachedErrorMessage_ctor(MessageBase* message);
 void BSScript_ICachedErrorMessage_dtor(MessageBase* message);
-void BSFixedString_ctor_void(BSFixedString* string);
+void BSFixedString_ctor(BSFixedString* string);
 
 struct MessageBase {
     void* vtable;
@@ -3030,7 +4380,7 @@ struct ErrorMessage : MessageBase {
     {
         vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_70e12aa8_vftable;
         text = messageText;
-        BSFixedString_ctor_void(&name);
+        BSFixedString_ctor(&name);
     }
 };
 
@@ -3121,7 +4471,7 @@ public:
 struct MessageBase;
 void BSScript_ICachedErrorMessage_ctor(MessageBase* message);
 void BSScript_ICachedErrorMessage_dtor(MessageBase* message);
-void BSFixedString_ctor_void(BSFixedString* string);
+void BSFixedString_ctor(BSFixedString* string);
 
 struct MessageBase {
     void* vtable;
@@ -3138,7 +4488,7 @@ struct ErrorMessage : MessageBase {
     {
         vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_ad1e7e20_vftable;
         text = messageText;
-        BSFixedString_ctor_void(&name);
+        BSFixedString_ctor(&name);
     }
 };
 
@@ -3294,8 +4644,8 @@ class BSTSet : public BSTSetBase<BSTSetTraits<K, H, BSTScatterTableHeapAllocator
 class MemoryContextScope
 {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 
     uint32_t uiPrevious;
 };

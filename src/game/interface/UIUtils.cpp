@@ -164,11 +164,11 @@ void UIUtils_PlayMenuSound_char(const char* name)
 }   // namespace ns_UIUtils_PlayMenuSound_char
 
 // @f4 0x1412be3f0
-namespace ns_UIUtils_PlayMenuSound_BGSSoundDescriptorForm_bool {
+namespace ns_UIUtils_PlayMenuSound_BGSSoundDescriptorForm {
 // src: Bethesda's BSSoundHandle
-struct BSSoundHandle_1412be3f0
+struct LocalBSSoundHandle
 {
-    BSSoundHandle_1412be3f0() : soundID(0xFFFFFFFF), assumeSuccess(false), state(0) {}
+    LocalBSSoundHandle() : soundID(0xFFFFFFFF), assumeSuccess(false), state(0) {}
 
     void BSSoundHandle_SetOutputModel(void* followObject); // SetObjectToFollow
     bool BSSoundHandle_Play();                   // Play
@@ -179,42 +179,42 @@ struct BSSoundHandle_1412be3f0
 };
 
 // src: Bethesda's BSAudioManager
-struct BSAudioManager_1412be3f0
+struct LocalBSAudioManager
 {
-    static BSAudioManager_1412be3f0* BSAudioManager_QInstance(); // GetSingleton
-    bool BSAudioManager_GetSoundHandle(BSSoundHandle_1412be3f0* handle, void* descriptor, float delay, uint32_t flags, void* extra);
+    static LocalBSAudioManager* BSAudioManager_QInstance(); // GetSingleton
+    bool BSAudioManager_GetSoundHandle(LocalBSSoundHandle* handle, void* descriptor, float delay, uint32_t flags, void* extra);
 };
 
-struct UIUtils_PlayMenuSound_BGSSoundDescriptorForm_bool_Node
+struct UIUtils_PlayMenuSound_BGSSoundDescriptorForm_Node
 {
     uint8_t unk00[0x20];
     uint8_t object[8]; // 0x20, the scene object
 };
 
-UIUtils_PlayMenuSound_BGSSoundDescriptorForm_bool_Node* BGSAudio_QUIOutputModel(); // the player's node
+UIUtils_PlayMenuSound_BGSSoundDescriptorForm_Node* BGSAudio_QUIOutputModel(); // the player's node
 
-struct UIUtils_PlayMenuSound_BGSSoundDescriptorForm_bool_Sound
+struct UIUtils_PlayMenuSound_BGSSoundDescriptorForm_Sound
 {
     uint8_t unk00[0x20];
     uint8_t descriptor[8]; // 0x20
 };
 
 // Reasoned: plays a sound descriptor, optionally following the player.
-void UIUtils_PlayMenuSound_BGSSoundDescriptorForm_bool(UIUtils_PlayMenuSound_BGSSoundDescriptorForm_bool_Sound* sound, bool followPlayer)
+void UIUtils_PlayMenuSound_BGSSoundDescriptorForm(UIUtils_PlayMenuSound_BGSSoundDescriptorForm_Sound* sound, bool followPlayer)
 {
     if (sound)
     {
-        BSSoundHandle_1412be3f0 handle;
-        BSAudioManager_1412be3f0::BSAudioManager_QInstance()->BSAudioManager_GetSoundHandle(&handle, sound->descriptor, 0.0f, 0x12, NULL);
+        LocalBSSoundHandle handle;
+        LocalBSAudioManager::BSAudioManager_QInstance()->BSAudioManager_GetSoundHandle(&handle, sound->descriptor, 0.0f, 0x12, NULL);
         if (followPlayer)
         {
-            UIUtils_PlayMenuSound_BGSSoundDescriptorForm_bool_Node* node = BGSAudio_QUIOutputModel();
+            UIUtils_PlayMenuSound_BGSSoundDescriptorForm_Node* node = BGSAudio_QUIOutputModel();
             handle.BSSoundHandle_SetOutputModel(node ? node->object : NULL);
         }
         handle.BSSoundHandle_Play();
     }
 }
-}   // namespace ns_UIUtils_PlayMenuSound_BGSSoundDescriptorForm_bool
+}   // namespace ns_UIUtils_PlayMenuSound_BGSSoundDescriptorForm
 
 // @f4 0x1412be490
 namespace ns_UIUtils_PlayMenuSound_PreESM {
@@ -256,7 +256,7 @@ struct AnchoredListener : Listener, SoundAnchor {
 };
 
 const char* BSResource_PrepareName(char* buffer, uint32_t size, const char* name, const char* folder);
-void BSResource_ID_ctor_char(ResourceID* id, const char* path);
+void BSResource_ID_ctor_char_BSResourceID(ResourceID* id, const char* path);
 void* BSAudioManager_QInstance();
 void BSAudioManager_GetSoundHandleByFile(void* manager, BSSoundHandle* handle, const ResourceID* id, uint32_t flags, uint8_t priority, const char* name);
 bool BSSoundHandle_IsValid(BSSoundHandle* handle);
@@ -272,7 +272,7 @@ void UIUtils_PlayMenuSound_PreESM(const char* name, uint32_t value)
     SoundPath path;
     path.text = BSResource_PrepareName(path.buffer, sizeof(path.buffer), name, "sound\\");
     ResourceID id;
-    BSResource_ID_ctor_char(&id, path.text);
+    BSResource_ID_ctor_char_BSResourceID(&id, path.text);
     BSAudioManager_GetSoundHandleByFile(BSAudioManager_QInstance(), &handle, &id, 0x12, 0x80, name);
     if (BSSoundHandle_IsValid(&handle)) {
         BSSoundHandle_SetStaticAttenuation(&handle, static_cast<uint16_t>(value));
@@ -285,20 +285,20 @@ void UIUtils_PlayMenuSound_PreESM(const char* name, uint32_t value)
 }   // namespace ns_UIUtils_PlayMenuSound_PreESM
 
 // @f4 0x1412be590
-namespace ns_lambda_3917b636_operator_call_UIUtils {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_UIUtils_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_UIUtils(unsigned int* apValue, void** appObject)
+bool UIUtils_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_UIUtils
+}   // namespace ns_UIUtils_lambda_3917b636_operator_call
 
 // @f4 0x1412be5e0
-namespace ns_lambda_4b841932_operator_call_UIUtils {
+namespace ns_UIUtils_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -306,28 +306,28 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_UIUtils(void* context, ManagedObject* const& object)
+bool UIUtils_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_UIUtils
+}   // namespace ns_UIUtils_lambda_4b841932_operator_call
 
 // @f4 0x1412be980
 namespace ns_UIUtils_GetButtonFromUserEvent {
-extern void* BSTSingletonSDMBase_pinstanceS_116;
-extern void* BSTSingletonSDMBase_pinstanceS_84;
+extern void* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
+extern void* BSTSingletonSDMBase_pinstanceS_ControlMap;
 
 bool BSInputDeviceManager_QUsingGamepad(void* object);
 bool ControlMap_GetButtonNameFromUserEvent(void* manager, void* arg, uint32_t mode, uint32_t flags, void* extra);
@@ -335,15 +335,15 @@ int BSFixedStringCS_QLength(void* object);
 
 bool UIUtils_GetButtonFromUserEvent(void* arg, void* object, uint32_t flags)
 {
-    bool result = BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_116);
+    bool result = BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager);
     if (result)
     {
-        ControlMap_GetButtonNameFromUserEvent(BSTSingletonSDMBase_pinstanceS_84, arg, 2, flags, object);
+        ControlMap_GetButtonNameFromUserEvent(BSTSingletonSDMBase_pinstanceS_ControlMap, arg, 2, flags, object);
     }
     else
     {
-        if (!ControlMap_GetButtonNameFromUserEvent(BSTSingletonSDMBase_pinstanceS_84, arg, 0, flags, object))
-            ControlMap_GetButtonNameFromUserEvent(BSTSingletonSDMBase_pinstanceS_84, arg, 1, flags, object);
+        if (!ControlMap_GetButtonNameFromUserEvent(BSTSingletonSDMBase_pinstanceS_ControlMap, arg, 0, flags, object))
+            ControlMap_GetButtonNameFromUserEvent(BSTSingletonSDMBase_pinstanceS_ControlMap, arg, 1, flags, object);
     }
     return BSFixedStringCS_QLength(object) != 0;
 }
@@ -378,24 +378,24 @@ struct LabelOutput;
 struct MemoryManager;
 
 extern ControllerIconMap UIUtils_ButtonCodeToCharMap_at_8;
-extern InputDeviceManager* BSTSingletonSDMBase_pinstanceS_116;
-extern ControlMap* BSTSingletonSDMBase_pinstanceS_84;
+extern InputDeviceManager* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
+extern ControlMap* BSTSingletonSDMBase_pinstanceS_ControlMap;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
 FixedString* BSFixedStringCS_ctor_char(FixedString* name, const char* text);
-FixedString* BSFixedStringCS_ctor_BSFixedString(FixedString* name, const FixedString* source);
+FixedString* BSFixedStringCS_ctor_2(FixedString* name, const FixedString* source);
 void BSFixedStringCS_dtor(FixedString* name);
-void BSFixedStringCS_ctor_void(FixedString* name);
-void BSFixedStringCS_operator_assign_BSFixedString_2(FixedString* name, const FixedString* source);
+void BSFixedStringCS_ctor(FixedString* name);
+void BSFixedStringCS_operator_assign_2(FixedString* name, const FixedString* source);
 const char* BSFixedStringCS_QString(const FixedString* name);
 uint32_t BSFixedStringCS_QLength(const FixedString* name);
 FixedString* BSFixedString_ctor_char(FixedString* name, const char* text);
 void BSFixedString_dtor(FixedString* name);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, const char* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_UIUtils(ControllerIconMap* map, IconEntry* entries, uint32_t hash,
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const char* key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_BSFixedStringCS_char_NoOpPreviousValueFunctor(ControllerIconMap* map, IconEntry* entries, uint32_t hash,
                    const FixedString& key, const char& glyph, const IconKeyPolicy& policy);
-void BSTScatterTableBase_Rehash_UIUtils(ControllerIconMap* map);
+void BSTScatterTableBase_Rehash_BSFixedStringCS_char(ControllerIconMap* map);
 void UIUtils_UpdateGamepadDependentButtonCodes(bool gamepad);
 bool BSInputDeviceManager_QUsingGamepad(InputDeviceManager* devices);
 bool ControlMap_GetButtonNameFromUserEvent(ControlMap* mappings, const FixedString* action, int32_t device, int32_t binding, FixedString* result);
@@ -452,8 +452,8 @@ struct LabelBuffer {
     }
 };
 
-void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_char_u_int64(LabelBuffer* text, const char* data, size_t length);
-void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(LabelBuffer* result, const LabelBuffer* source, size_t offset, size_t count);
+void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(LabelBuffer* text, const char* data, size_t length);
+void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(LabelBuffer* result, const LabelBuffer* source, size_t offset, size_t count);
 
 bool UIUtils_GetButtonHTMLFromUserEvent(const FixedString* action, LabelOutput* label, uint32_t fontSize)
 {
@@ -464,10 +464,10 @@ bool UIUtils_GetButtonHTMLFromUserEvent(const FixedString* action, LabelOutput* 
             const FixedString* key = BSFixedStringCS_ctor_char(&name, "Xenon_A");
             IconKeyPolicy policy;
             uint32_t hash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key->text, 0);
+            BSCRC32_GenerateCRC_uint64(&hash, key->text, 0);
             const uint32_t keyHash = hash;
-            while (!BSTScatterTableKernel_SetAt_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
-                BSTScatterTableBase_Rehash_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8);
+            while (!BSTScatterTableKernel_SetAt_BSFixedStringCS_char_NoOpPreviousValueFunctor(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
+                BSTScatterTableBase_Rehash_BSFixedStringCS_char(&UIUtils_ButtonCodeToCharMap_at_8);
             BSFixedStringCS_dtor(&name);
         }
         {
@@ -476,10 +476,10 @@ bool UIUtils_GetButtonHTMLFromUserEvent(const FixedString* action, LabelOutput* 
             const FixedString* key = BSFixedStringCS_ctor_char(&name, "Xenon_B");
             IconKeyPolicy policy;
             uint32_t hash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key->text, 0);
+            BSCRC32_GenerateCRC_uint64(&hash, key->text, 0);
             const uint32_t keyHash = hash;
-            while (!BSTScatterTableKernel_SetAt_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
-                BSTScatterTableBase_Rehash_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8);
+            while (!BSTScatterTableKernel_SetAt_BSFixedStringCS_char_NoOpPreviousValueFunctor(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
+                BSTScatterTableBase_Rehash_BSFixedStringCS_char(&UIUtils_ButtonCodeToCharMap_at_8);
             BSFixedStringCS_dtor(&name);
         }
         {
@@ -488,10 +488,10 @@ bool UIUtils_GetButtonHTMLFromUserEvent(const FixedString* action, LabelOutput* 
             const FixedString* key = BSFixedStringCS_ctor_char(&name, "Xenon_X");
             IconKeyPolicy policy;
             uint32_t hash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key->text, 0);
+            BSCRC32_GenerateCRC_uint64(&hash, key->text, 0);
             const uint32_t keyHash = hash;
-            while (!BSTScatterTableKernel_SetAt_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
-                BSTScatterTableBase_Rehash_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8);
+            while (!BSTScatterTableKernel_SetAt_BSFixedStringCS_char_NoOpPreviousValueFunctor(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
+                BSTScatterTableBase_Rehash_BSFixedStringCS_char(&UIUtils_ButtonCodeToCharMap_at_8);
             BSFixedStringCS_dtor(&name);
         }
         {
@@ -500,10 +500,10 @@ bool UIUtils_GetButtonHTMLFromUserEvent(const FixedString* action, LabelOutput* 
             const FixedString* key = BSFixedStringCS_ctor_char(&name, "Xenon_Y");
             IconKeyPolicy policy;
             uint32_t hash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key->text, 0);
+            BSCRC32_GenerateCRC_uint64(&hash, key->text, 0);
             const uint32_t keyHash = hash;
-            while (!BSTScatterTableKernel_SetAt_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
-                BSTScatterTableBase_Rehash_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8);
+            while (!BSTScatterTableKernel_SetAt_BSFixedStringCS_char_NoOpPreviousValueFunctor(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
+                BSTScatterTableBase_Rehash_BSFixedStringCS_char(&UIUtils_ButtonCodeToCharMap_at_8);
             BSFixedStringCS_dtor(&name);
         }
         {
@@ -512,10 +512,10 @@ bool UIUtils_GetButtonHTMLFromUserEvent(const FixedString* action, LabelOutput* 
             const FixedString* key = BSFixedStringCS_ctor_char(&name, "Xenon_Select");
             IconKeyPolicy policy;
             uint32_t hash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key->text, 0);
+            BSCRC32_GenerateCRC_uint64(&hash, key->text, 0);
             const uint32_t keyHash = hash;
-            while (!BSTScatterTableKernel_SetAt_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
-                BSTScatterTableBase_Rehash_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8);
+            while (!BSTScatterTableKernel_SetAt_BSFixedStringCS_char_NoOpPreviousValueFunctor(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
+                BSTScatterTableBase_Rehash_BSFixedStringCS_char(&UIUtils_ButtonCodeToCharMap_at_8);
             BSFixedStringCS_dtor(&name);
         }
         {
@@ -524,10 +524,10 @@ bool UIUtils_GetButtonHTMLFromUserEvent(const FixedString* action, LabelOutput* 
             const FixedString* key = BSFixedStringCS_ctor_char(&name, "Xenon_LS");
             IconKeyPolicy policy;
             uint32_t hash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key->text, 0);
+            BSCRC32_GenerateCRC_uint64(&hash, key->text, 0);
             const uint32_t keyHash = hash;
-            while (!BSTScatterTableKernel_SetAt_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
-                BSTScatterTableBase_Rehash_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8);
+            while (!BSTScatterTableKernel_SetAt_BSFixedStringCS_char_NoOpPreviousValueFunctor(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
+                BSTScatterTableBase_Rehash_BSFixedStringCS_char(&UIUtils_ButtonCodeToCharMap_at_8);
             BSFixedStringCS_dtor(&name);
         }
         {
@@ -536,10 +536,10 @@ bool UIUtils_GetButtonHTMLFromUserEvent(const FixedString* action, LabelOutput* 
             const FixedString* key = BSFixedStringCS_ctor_char(&name, "Xenon_L1");
             IconKeyPolicy policy;
             uint32_t hash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key->text, 0);
+            BSCRC32_GenerateCRC_uint64(&hash, key->text, 0);
             const uint32_t keyHash = hash;
-            while (!BSTScatterTableKernel_SetAt_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
-                BSTScatterTableBase_Rehash_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8);
+            while (!BSTScatterTableKernel_SetAt_BSFixedStringCS_char_NoOpPreviousValueFunctor(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
+                BSTScatterTableBase_Rehash_BSFixedStringCS_char(&UIUtils_ButtonCodeToCharMap_at_8);
             BSFixedStringCS_dtor(&name);
         }
         {
@@ -548,10 +548,10 @@ bool UIUtils_GetButtonHTMLFromUserEvent(const FixedString* action, LabelOutput* 
             const FixedString* key = BSFixedStringCS_ctor_char(&name, "Xenon_L3");
             IconKeyPolicy policy;
             uint32_t hash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key->text, 0);
+            BSCRC32_GenerateCRC_uint64(&hash, key->text, 0);
             const uint32_t keyHash = hash;
-            while (!BSTScatterTableKernel_SetAt_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
-                BSTScatterTableBase_Rehash_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8);
+            while (!BSTScatterTableKernel_SetAt_BSFixedStringCS_char_NoOpPreviousValueFunctor(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
+                BSTScatterTableBase_Rehash_BSFixedStringCS_char(&UIUtils_ButtonCodeToCharMap_at_8);
             BSFixedStringCS_dtor(&name);
         }
         {
@@ -560,10 +560,10 @@ bool UIUtils_GetButtonHTMLFromUserEvent(const FixedString* action, LabelOutput* 
             const FixedString* key = BSFixedStringCS_ctor_char(&name, "Xenon_L2");
             IconKeyPolicy policy;
             uint32_t hash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key->text, 0);
+            BSCRC32_GenerateCRC_uint64(&hash, key->text, 0);
             const uint32_t keyHash = hash;
-            while (!BSTScatterTableKernel_SetAt_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
-                BSTScatterTableBase_Rehash_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8);
+            while (!BSTScatterTableKernel_SetAt_BSFixedStringCS_char_NoOpPreviousValueFunctor(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
+                BSTScatterTableBase_Rehash_BSFixedStringCS_char(&UIUtils_ButtonCodeToCharMap_at_8);
             BSFixedStringCS_dtor(&name);
         }
         {
@@ -572,10 +572,10 @@ bool UIUtils_GetButtonHTMLFromUserEvent(const FixedString* action, LabelOutput* 
             const FixedString* key = BSFixedStringCS_ctor_char(&name, "Xenon_RS");
             IconKeyPolicy policy;
             uint32_t hash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key->text, 0);
+            BSCRC32_GenerateCRC_uint64(&hash, key->text, 0);
             const uint32_t keyHash = hash;
-            while (!BSTScatterTableKernel_SetAt_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
-                BSTScatterTableBase_Rehash_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8);
+            while (!BSTScatterTableKernel_SetAt_BSFixedStringCS_char_NoOpPreviousValueFunctor(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
+                BSTScatterTableBase_Rehash_BSFixedStringCS_char(&UIUtils_ButtonCodeToCharMap_at_8);
             BSFixedStringCS_dtor(&name);
         }
         {
@@ -584,10 +584,10 @@ bool UIUtils_GetButtonHTMLFromUserEvent(const FixedString* action, LabelOutput* 
             const FixedString* key = BSFixedStringCS_ctor_char(&name, "Xenon_R1");
             IconKeyPolicy policy;
             uint32_t hash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key->text, 0);
+            BSCRC32_GenerateCRC_uint64(&hash, key->text, 0);
             const uint32_t keyHash = hash;
-            while (!BSTScatterTableKernel_SetAt_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
-                BSTScatterTableBase_Rehash_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8);
+            while (!BSTScatterTableKernel_SetAt_BSFixedStringCS_char_NoOpPreviousValueFunctor(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
+                BSTScatterTableBase_Rehash_BSFixedStringCS_char(&UIUtils_ButtonCodeToCharMap_at_8);
             BSFixedStringCS_dtor(&name);
         }
         {
@@ -596,10 +596,10 @@ bool UIUtils_GetButtonHTMLFromUserEvent(const FixedString* action, LabelOutput* 
             const FixedString* key = BSFixedStringCS_ctor_char(&name, "Xenon_R3");
             IconKeyPolicy policy;
             uint32_t hash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key->text, 0);
+            BSCRC32_GenerateCRC_uint64(&hash, key->text, 0);
             const uint32_t keyHash = hash;
-            while (!BSTScatterTableKernel_SetAt_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
-                BSTScatterTableBase_Rehash_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8);
+            while (!BSTScatterTableKernel_SetAt_BSFixedStringCS_char_NoOpPreviousValueFunctor(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
+                BSTScatterTableBase_Rehash_BSFixedStringCS_char(&UIUtils_ButtonCodeToCharMap_at_8);
             BSFixedStringCS_dtor(&name);
         }
         {
@@ -608,10 +608,10 @@ bool UIUtils_GetButtonHTMLFromUserEvent(const FixedString* action, LabelOutput* 
             const FixedString* key = BSFixedStringCS_ctor_char(&name, "Xenon_R2");
             IconKeyPolicy policy;
             uint32_t hash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key->text, 0);
+            BSCRC32_GenerateCRC_uint64(&hash, key->text, 0);
             const uint32_t keyHash = hash;
-            while (!BSTScatterTableKernel_SetAt_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
-                BSTScatterTableBase_Rehash_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8);
+            while (!BSTScatterTableKernel_SetAt_BSFixedStringCS_char_NoOpPreviousValueFunctor(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
+                BSTScatterTableBase_Rehash_BSFixedStringCS_char(&UIUtils_ButtonCodeToCharMap_at_8);
             BSFixedStringCS_dtor(&name);
         }
         {
@@ -620,10 +620,10 @@ bool UIUtils_GetButtonHTMLFromUserEvent(const FixedString* action, LabelOutput* 
             const FixedString* key = BSFixedStringCS_ctor_char(&name, "Xenon_Start");
             IconKeyPolicy policy;
             uint32_t hash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key->text, 0);
+            BSCRC32_GenerateCRC_uint64(&hash, key->text, 0);
             const uint32_t keyHash = hash;
-            while (!BSTScatterTableKernel_SetAt_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
-                BSTScatterTableBase_Rehash_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8);
+            while (!BSTScatterTableKernel_SetAt_BSFixedStringCS_char_NoOpPreviousValueFunctor(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
+                BSTScatterTableBase_Rehash_BSFixedStringCS_char(&UIUtils_ButtonCodeToCharMap_at_8);
             BSFixedStringCS_dtor(&name);
         }
         {
@@ -632,10 +632,10 @@ bool UIUtils_GetButtonHTMLFromUserEvent(const FixedString* action, LabelOutput* 
             const FixedString* key = BSFixedStringCS_ctor_char(&name, "PSN_A");
             IconKeyPolicy policy;
             uint32_t hash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key->text, 0);
+            BSCRC32_GenerateCRC_uint64(&hash, key->text, 0);
             const uint32_t keyHash = hash;
-            while (!BSTScatterTableKernel_SetAt_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
-                BSTScatterTableBase_Rehash_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8);
+            while (!BSTScatterTableKernel_SetAt_BSFixedStringCS_char_NoOpPreviousValueFunctor(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
+                BSTScatterTableBase_Rehash_BSFixedStringCS_char(&UIUtils_ButtonCodeToCharMap_at_8);
             BSFixedStringCS_dtor(&name);
         }
         {
@@ -644,10 +644,10 @@ bool UIUtils_GetButtonHTMLFromUserEvent(const FixedString* action, LabelOutput* 
             const FixedString* key = BSFixedStringCS_ctor_char(&name, "PSN_Y");
             IconKeyPolicy policy;
             uint32_t hash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key->text, 0);
+            BSCRC32_GenerateCRC_uint64(&hash, key->text, 0);
             const uint32_t keyHash = hash;
-            while (!BSTScatterTableKernel_SetAt_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
-                BSTScatterTableBase_Rehash_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8);
+            while (!BSTScatterTableKernel_SetAt_BSFixedStringCS_char_NoOpPreviousValueFunctor(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
+                BSTScatterTableBase_Rehash_BSFixedStringCS_char(&UIUtils_ButtonCodeToCharMap_at_8);
             BSFixedStringCS_dtor(&name);
         }
         {
@@ -656,10 +656,10 @@ bool UIUtils_GetButtonHTMLFromUserEvent(const FixedString* action, LabelOutput* 
             const FixedString* key = BSFixedStringCS_ctor_char(&name, "PSN_X");
             IconKeyPolicy policy;
             uint32_t hash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key->text, 0);
+            BSCRC32_GenerateCRC_uint64(&hash, key->text, 0);
             const uint32_t keyHash = hash;
-            while (!BSTScatterTableKernel_SetAt_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
-                BSTScatterTableBase_Rehash_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8);
+            while (!BSTScatterTableKernel_SetAt_BSFixedStringCS_char_NoOpPreviousValueFunctor(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
+                BSTScatterTableBase_Rehash_BSFixedStringCS_char(&UIUtils_ButtonCodeToCharMap_at_8);
             BSFixedStringCS_dtor(&name);
         }
         {
@@ -668,10 +668,10 @@ bool UIUtils_GetButtonHTMLFromUserEvent(const FixedString* action, LabelOutput* 
             const FixedString* key = BSFixedStringCS_ctor_char(&name, "PSN_B");
             IconKeyPolicy policy;
             uint32_t hash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key->text, 0);
+            BSCRC32_GenerateCRC_uint64(&hash, key->text, 0);
             const uint32_t keyHash = hash;
-            while (!BSTScatterTableKernel_SetAt_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
-                BSTScatterTableBase_Rehash_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8);
+            while (!BSTScatterTableKernel_SetAt_BSFixedStringCS_char_NoOpPreviousValueFunctor(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
+                BSTScatterTableBase_Rehash_BSFixedStringCS_char(&UIUtils_ButtonCodeToCharMap_at_8);
             BSFixedStringCS_dtor(&name);
         }
         {
@@ -680,10 +680,10 @@ bool UIUtils_GetButtonHTMLFromUserEvent(const FixedString* action, LabelOutput* 
             const FixedString* key = BSFixedStringCS_ctor_char(&name, "PSN_L3");
             IconKeyPolicy policy;
             uint32_t hash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key->text, 0);
+            BSCRC32_GenerateCRC_uint64(&hash, key->text, 0);
             const uint32_t keyHash = hash;
-            while (!BSTScatterTableKernel_SetAt_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
-                BSTScatterTableBase_Rehash_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8);
+            while (!BSTScatterTableKernel_SetAt_BSFixedStringCS_char_NoOpPreviousValueFunctor(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
+                BSTScatterTableBase_Rehash_BSFixedStringCS_char(&UIUtils_ButtonCodeToCharMap_at_8);
             BSFixedStringCS_dtor(&name);
         }
         {
@@ -692,10 +692,10 @@ bool UIUtils_GetButtonHTMLFromUserEvent(const FixedString* action, LabelOutput* 
             const FixedString* key = BSFixedStringCS_ctor_char(&name, "PSN_L1");
             IconKeyPolicy policy;
             uint32_t hash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key->text, 0);
+            BSCRC32_GenerateCRC_uint64(&hash, key->text, 0);
             const uint32_t keyHash = hash;
-            while (!BSTScatterTableKernel_SetAt_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
-                BSTScatterTableBase_Rehash_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8);
+            while (!BSTScatterTableKernel_SetAt_BSFixedStringCS_char_NoOpPreviousValueFunctor(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
+                BSTScatterTableBase_Rehash_BSFixedStringCS_char(&UIUtils_ButtonCodeToCharMap_at_8);
             BSFixedStringCS_dtor(&name);
         }
         {
@@ -704,10 +704,10 @@ bool UIUtils_GetButtonHTMLFromUserEvent(const FixedString* action, LabelOutput* 
             const FixedString* key = BSFixedStringCS_ctor_char(&name, "PSN_LS");
             IconKeyPolicy policy;
             uint32_t hash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key->text, 0);
+            BSCRC32_GenerateCRC_uint64(&hash, key->text, 0);
             const uint32_t keyHash = hash;
-            while (!BSTScatterTableKernel_SetAt_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
-                BSTScatterTableBase_Rehash_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8);
+            while (!BSTScatterTableKernel_SetAt_BSFixedStringCS_char_NoOpPreviousValueFunctor(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
+                BSTScatterTableBase_Rehash_BSFixedStringCS_char(&UIUtils_ButtonCodeToCharMap_at_8);
             BSFixedStringCS_dtor(&name);
         }
         {
@@ -716,10 +716,10 @@ bool UIUtils_GetButtonHTMLFromUserEvent(const FixedString* action, LabelOutput* 
             const FixedString* key = BSFixedStringCS_ctor_char(&name, "PSN_L2");
             IconKeyPolicy policy;
             uint32_t hash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key->text, 0);
+            BSCRC32_GenerateCRC_uint64(&hash, key->text, 0);
             const uint32_t keyHash = hash;
-            while (!BSTScatterTableKernel_SetAt_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
-                BSTScatterTableBase_Rehash_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8);
+            while (!BSTScatterTableKernel_SetAt_BSFixedStringCS_char_NoOpPreviousValueFunctor(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
+                BSTScatterTableBase_Rehash_BSFixedStringCS_char(&UIUtils_ButtonCodeToCharMap_at_8);
             BSFixedStringCS_dtor(&name);
         }
         {
@@ -728,10 +728,10 @@ bool UIUtils_GetButtonHTMLFromUserEvent(const FixedString* action, LabelOutput* 
             const FixedString* key = BSFixedStringCS_ctor_char(&name, "PSN_R3");
             IconKeyPolicy policy;
             uint32_t hash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key->text, 0);
+            BSCRC32_GenerateCRC_uint64(&hash, key->text, 0);
             const uint32_t keyHash = hash;
-            while (!BSTScatterTableKernel_SetAt_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
-                BSTScatterTableBase_Rehash_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8);
+            while (!BSTScatterTableKernel_SetAt_BSFixedStringCS_char_NoOpPreviousValueFunctor(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
+                BSTScatterTableBase_Rehash_BSFixedStringCS_char(&UIUtils_ButtonCodeToCharMap_at_8);
             BSFixedStringCS_dtor(&name);
         }
         {
@@ -740,10 +740,10 @@ bool UIUtils_GetButtonHTMLFromUserEvent(const FixedString* action, LabelOutput* 
             const FixedString* key = BSFixedStringCS_ctor_char(&name, "PSN_R1");
             IconKeyPolicy policy;
             uint32_t hash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key->text, 0);
+            BSCRC32_GenerateCRC_uint64(&hash, key->text, 0);
             const uint32_t keyHash = hash;
-            while (!BSTScatterTableKernel_SetAt_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
-                BSTScatterTableBase_Rehash_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8);
+            while (!BSTScatterTableKernel_SetAt_BSFixedStringCS_char_NoOpPreviousValueFunctor(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
+                BSTScatterTableBase_Rehash_BSFixedStringCS_char(&UIUtils_ButtonCodeToCharMap_at_8);
             BSFixedStringCS_dtor(&name);
         }
         {
@@ -752,10 +752,10 @@ bool UIUtils_GetButtonHTMLFromUserEvent(const FixedString* action, LabelOutput* 
             const FixedString* key = BSFixedStringCS_ctor_char(&name, "PSN_RS");
             IconKeyPolicy policy;
             uint32_t hash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key->text, 0);
+            BSCRC32_GenerateCRC_uint64(&hash, key->text, 0);
             const uint32_t keyHash = hash;
-            while (!BSTScatterTableKernel_SetAt_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
-                BSTScatterTableBase_Rehash_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8);
+            while (!BSTScatterTableKernel_SetAt_BSFixedStringCS_char_NoOpPreviousValueFunctor(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
+                BSTScatterTableBase_Rehash_BSFixedStringCS_char(&UIUtils_ButtonCodeToCharMap_at_8);
             BSFixedStringCS_dtor(&name);
         }
         {
@@ -764,10 +764,10 @@ bool UIUtils_GetButtonHTMLFromUserEvent(const FixedString* action, LabelOutput* 
             const FixedString* key = BSFixedStringCS_ctor_char(&name, "PSN_R2");
             IconKeyPolicy policy;
             uint32_t hash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key->text, 0);
+            BSCRC32_GenerateCRC_uint64(&hash, key->text, 0);
             const uint32_t keyHash = hash;
-            while (!BSTScatterTableKernel_SetAt_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
-                BSTScatterTableBase_Rehash_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8);
+            while (!BSTScatterTableKernel_SetAt_BSFixedStringCS_char_NoOpPreviousValueFunctor(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
+                BSTScatterTableBase_Rehash_BSFixedStringCS_char(&UIUtils_ButtonCodeToCharMap_at_8);
             BSFixedStringCS_dtor(&name);
         }
         {
@@ -776,10 +776,10 @@ bool UIUtils_GetButtonHTMLFromUserEvent(const FixedString* action, LabelOutput* 
             const FixedString* key = BSFixedStringCS_ctor_char(&name, "PSN_Start");
             IconKeyPolicy policy;
             uint32_t hash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key->text, 0);
+            BSCRC32_GenerateCRC_uint64(&hash, key->text, 0);
             const uint32_t keyHash = hash;
-            while (!BSTScatterTableKernel_SetAt_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
-                BSTScatterTableBase_Rehash_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8);
+            while (!BSTScatterTableKernel_SetAt_BSFixedStringCS_char_NoOpPreviousValueFunctor(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
+                BSTScatterTableBase_Rehash_BSFixedStringCS_char(&UIUtils_ButtonCodeToCharMap_at_8);
             BSFixedStringCS_dtor(&name);
         }
         {
@@ -788,10 +788,10 @@ bool UIUtils_GetButtonHTMLFromUserEvent(const FixedString* action, LabelOutput* 
             const FixedString* key = BSFixedStringCS_ctor_char(&name, "_Dpad_None");
             IconKeyPolicy policy;
             uint32_t hash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key->text, 0);
+            BSCRC32_GenerateCRC_uint64(&hash, key->text, 0);
             const uint32_t keyHash = hash;
-            while (!BSTScatterTableKernel_SetAt_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
-                BSTScatterTableBase_Rehash_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8);
+            while (!BSTScatterTableKernel_SetAt_BSFixedStringCS_char_NoOpPreviousValueFunctor(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
+                BSTScatterTableBase_Rehash_BSFixedStringCS_char(&UIUtils_ButtonCodeToCharMap_at_8);
             BSFixedStringCS_dtor(&name);
         }
         {
@@ -800,10 +800,10 @@ bool UIUtils_GetButtonHTMLFromUserEvent(const FixedString* action, LabelOutput* 
             const FixedString* key = BSFixedStringCS_ctor_char(&name, "DPad_Left");
             IconKeyPolicy policy;
             uint32_t hash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key->text, 0);
+            BSCRC32_GenerateCRC_uint64(&hash, key->text, 0);
             const uint32_t keyHash = hash;
-            while (!BSTScatterTableKernel_SetAt_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
-                BSTScatterTableBase_Rehash_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8);
+            while (!BSTScatterTableKernel_SetAt_BSFixedStringCS_char_NoOpPreviousValueFunctor(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
+                BSTScatterTableBase_Rehash_BSFixedStringCS_char(&UIUtils_ButtonCodeToCharMap_at_8);
             BSFixedStringCS_dtor(&name);
         }
         {
@@ -812,10 +812,10 @@ bool UIUtils_GetButtonHTMLFromUserEvent(const FixedString* action, LabelOutput* 
             const FixedString* key = BSFixedStringCS_ctor_char(&name, "DPad_Right");
             IconKeyPolicy policy;
             uint32_t hash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key->text, 0);
+            BSCRC32_GenerateCRC_uint64(&hash, key->text, 0);
             const uint32_t keyHash = hash;
-            while (!BSTScatterTableKernel_SetAt_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
-                BSTScatterTableBase_Rehash_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8);
+            while (!BSTScatterTableKernel_SetAt_BSFixedStringCS_char_NoOpPreviousValueFunctor(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
+                BSTScatterTableBase_Rehash_BSFixedStringCS_char(&UIUtils_ButtonCodeToCharMap_at_8);
             BSFixedStringCS_dtor(&name);
         }
         {
@@ -824,10 +824,10 @@ bool UIUtils_GetButtonHTMLFromUserEvent(const FixedString* action, LabelOutput* 
             const FixedString* key = BSFixedStringCS_ctor_char(&name, "DPad_Down");
             IconKeyPolicy policy;
             uint32_t hash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key->text, 0);
+            BSCRC32_GenerateCRC_uint64(&hash, key->text, 0);
             const uint32_t keyHash = hash;
-            while (!BSTScatterTableKernel_SetAt_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
-                BSTScatterTableBase_Rehash_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8);
+            while (!BSTScatterTableKernel_SetAt_BSFixedStringCS_char_NoOpPreviousValueFunctor(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
+                BSTScatterTableBase_Rehash_BSFixedStringCS_char(&UIUtils_ButtonCodeToCharMap_at_8);
             BSFixedStringCS_dtor(&name);
         }
         {
@@ -836,10 +836,10 @@ bool UIUtils_GetButtonHTMLFromUserEvent(const FixedString* action, LabelOutput* 
             const FixedString* key = BSFixedStringCS_ctor_char(&name, "DPad_Up");
             IconKeyPolicy policy;
             uint32_t hash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key->text, 0);
+            BSCRC32_GenerateCRC_uint64(&hash, key->text, 0);
             const uint32_t keyHash = hash;
-            while (!BSTScatterTableKernel_SetAt_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
-                BSTScatterTableBase_Rehash_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8);
+            while (!BSTScatterTableKernel_SetAt_BSFixedStringCS_char_NoOpPreviousValueFunctor(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
+                BSTScatterTableBase_Rehash_BSFixedStringCS_char(&UIUtils_ButtonCodeToCharMap_at_8);
             BSFixedStringCS_dtor(&name);
         }
         {
@@ -848,50 +848,50 @@ bool UIUtils_GetButtonHTMLFromUserEvent(const FixedString* action, LabelOutput* 
             const FixedString* key = BSFixedStringCS_ctor_char(&name, "PSN_Select");
             IconKeyPolicy policy;
             uint32_t hash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key->text, 0);
+            BSCRC32_GenerateCRC_uint64(&hash, key->text, 0);
             const uint32_t keyHash = hash;
-            while (!BSTScatterTableKernel_SetAt_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
-                BSTScatterTableBase_Rehash_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8);
+            while (!BSTScatterTableKernel_SetAt_BSFixedStringCS_char_NoOpPreviousValueFunctor(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.entries, keyHash, *key, glyph, policy))
+                BSTScatterTableBase_Rehash_BSFixedStringCS_char(&UIUtils_ButtonCodeToCharMap_at_8);
             BSFixedStringCS_dtor(&name);
         }
-        UIUtils_UpdateGamepadDependentButtonCodes(BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_116));
+        UIUtils_UpdateGamepadDependentButtonCodes(BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager));
     }
 
     FixedString actionName;
-    BSFixedStringCS_ctor_BSFixedString(&actionName, action);
+    BSFixedStringCS_ctor_2(&actionName, action);
     const char* text = BSFixedStringCS_QString(action);
     LabelBuffer fullName;
     fullName.Initialize();
     const size_t textLength = *text == '\0' ? 0 : strlen(text);
-    std_basic_string_char_std_char_traits_char_std_allocator_char_assign_char_u_int64(&fullName, text, textLength);
+    std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(&fullName, text, textLength);
     const char separatorChar = ':';
     const size_t separator = fullName.Find(&separatorChar, 0, 1);
     uint32_t bindingIndex = UINT32_MAX;
     if (separator != static_cast<size_t>(-1)) {
         LabelBuffer suffix;
         suffix.Initialize();
-        std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(&suffix, &fullName, separator + 1, static_cast<size_t>(-1));
+        std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(&suffix, &fullName, separator + 1, static_cast<size_t>(-1));
         bindingIndex = atoi(suffix.Data());
 
         LabelBuffer prefix;
         prefix.Initialize();
-        std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(&prefix, &fullName, 0, separator);
+        std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(&prefix, &fullName, 0, separator);
         FixedString prefixName;
-        BSFixedStringCS_operator_assign_BSFixedString_2(&actionName, BSFixedStringCS_ctor_char(&prefixName, prefix.Data()));
+        BSFixedStringCS_operator_assign_2(&actionName, BSFixedStringCS_ctor_char(&prefixName, prefix.Data()));
         BSFixedStringCS_dtor(&prefixName);
         prefix.ReleaseHeap();
         suffix.ReleaseHeap();
     }
 
     FixedString resolvedName;
-    BSFixedStringCS_ctor_void(&resolvedName);
+    BSFixedStringCS_ctor(&resolvedName);
     char glyph = '\0';
     bool resolved;
     {
         FixedString lookupName;
         const FixedString* lookup = BSFixedStringCS_ctor_char(&lookupName, BSFixedStringCS_QString(&actionName));
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, lookup->text, 0);
+        BSCRC32_GenerateCRC_uint64(&hash, lookup->text, 0);
         IconEntry* initialIcon = nullptr;
         IconEntry* entries = UIUtils_ButtonCodeToCharMap_at_8.entries;
         if (entries) {
@@ -918,10 +918,10 @@ bool UIUtils_GetButtonHTMLFromUserEvent(const FixedString* action, LabelOutput* 
     if (!resolved) {
         FixedString controlName;
         const FixedString* control = BSFixedString_ctor_char(&controlName, BSFixedStringCS_QString(&actionName));
-        if (BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_116)) {
-            ControlMap_GetButtonNameFromUserEvent(BSTSingletonSDMBase_pinstanceS_84, control, 2, bindingIndex, &resolvedName);
-        } else if (!ControlMap_GetButtonNameFromUserEvent(BSTSingletonSDMBase_pinstanceS_84, control, 0, bindingIndex, &resolvedName)) {
-            ControlMap_GetButtonNameFromUserEvent(BSTSingletonSDMBase_pinstanceS_84, control, 1, bindingIndex, &resolvedName);
+        if (BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)) {
+            ControlMap_GetButtonNameFromUserEvent(BSTSingletonSDMBase_pinstanceS_ControlMap, control, 2, bindingIndex, &resolvedName);
+        } else if (!ControlMap_GetButtonNameFromUserEvent(BSTSingletonSDMBase_pinstanceS_ControlMap, control, 0, bindingIndex, &resolvedName)) {
+            ControlMap_GetButtonNameFromUserEvent(BSTSingletonSDMBase_pinstanceS_ControlMap, control, 1, bindingIndex, &resolvedName);
         }
         resolved = BSFixedStringCS_QLength(&resolvedName) != 0;
         BSFixedString_dtor(&controlName);
@@ -936,7 +936,7 @@ bool UIUtils_GetButtonHTMLFromUserEvent(const FixedString* action, LabelOutput* 
         else
             strcat_s(glyphPattern, sizeof(glyphPattern), "<font face='$Controller_Buttons_Inverted' size='26'>%c</font>");
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, resolvedName.text, 0);
+        BSCRC32_GenerateCRC_uint64(&hash, resolvedName.text, 0);
         auto findIcon = [&]() -> IconEntry* {
             IconEntry* found = nullptr;
             IconEntry* entries = UIUtils_ButtonCodeToCharMap_at_8.entries;
@@ -995,13 +995,13 @@ struct DirectionMap {
 extern DirectionMap UIUtils_ButtonCodeToCharMap_at_8;
 FixedString* BSFixedStringCS_ctor_char(FixedString* storage, const char* name);
 void BSFixedStringCS_dtor(FixedString* storage);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, const char* internedName, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_UIUtils(DirectionMap* map, DirectionEntry* buckets, uint32_t hash, const FixedString* name, const uint8_t* value, const ReplaceExisting* replace);
-void BSTScatterTableBase_Rehash_UIUtils(DirectionMap* map);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const char* internedName, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_BSFixedStringCS_char_NoOpPreviousValueFunctor(DirectionMap* map, DirectionEntry* buckets, uint32_t hash, const FixedString* name, const uint8_t* value, const ReplaceExisting* replace);
+void BSTScatterTableBase_Rehash_BSFixedStringCS_char(DirectionMap* map);
 
 inline uint32_t HashDirection(const FixedString& name) {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, name.data, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, name.data, 0);
     return hash;
 }
 
@@ -1015,8 +1015,8 @@ void UIUtils_UpdateGamepadDependentButtonCodes(bool alternate) {
             const FixedString* direction = BSFixedStringCS_ctor_char(&key, "Left");
             ReplaceExisting replace;
             const uint32_t keyHash = HashDirection(*direction);
-            while (!BSTScatterTableKernel_SetAt_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.buckets, keyHash, direction, &code, &replace))
-                BSTScatterTableBase_Rehash_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8);
+            while (!BSTScatterTableKernel_SetAt_BSFixedStringCS_char_NoOpPreviousValueFunctor(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.buckets, keyHash, direction, &code, &replace))
+                BSTScatterTableBase_Rehash_BSFixedStringCS_char(&UIUtils_ButtonCodeToCharMap_at_8);
             BSFixedStringCS_dtor(&key);
         }
         {
@@ -1025,8 +1025,8 @@ void UIUtils_UpdateGamepadDependentButtonCodes(bool alternate) {
             const FixedString* direction = BSFixedStringCS_ctor_char(&key, "Right");
             ReplaceExisting replace;
             const uint32_t keyHash = HashDirection(*direction);
-            while (!BSTScatterTableKernel_SetAt_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.buckets, keyHash, direction, &code, &replace))
-                BSTScatterTableBase_Rehash_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8);
+            while (!BSTScatterTableKernel_SetAt_BSFixedStringCS_char_NoOpPreviousValueFunctor(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.buckets, keyHash, direction, &code, &replace))
+                BSTScatterTableBase_Rehash_BSFixedStringCS_char(&UIUtils_ButtonCodeToCharMap_at_8);
             BSFixedStringCS_dtor(&key);
         }
         {
@@ -1035,8 +1035,8 @@ void UIUtils_UpdateGamepadDependentButtonCodes(bool alternate) {
             const FixedString* direction = BSFixedStringCS_ctor_char(&key, "Down");
             ReplaceExisting replace;
             const uint32_t keyHash = HashDirection(*direction);
-            while (!BSTScatterTableKernel_SetAt_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.buckets, keyHash, direction, &code, &replace))
-                BSTScatterTableBase_Rehash_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8);
+            while (!BSTScatterTableKernel_SetAt_BSFixedStringCS_char_NoOpPreviousValueFunctor(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.buckets, keyHash, direction, &code, &replace))
+                BSTScatterTableBase_Rehash_BSFixedStringCS_char(&UIUtils_ButtonCodeToCharMap_at_8);
             BSFixedStringCS_dtor(&key);
         }
         {
@@ -1045,8 +1045,8 @@ void UIUtils_UpdateGamepadDependentButtonCodes(bool alternate) {
             const FixedString* direction = BSFixedStringCS_ctor_char(&key, "Up");
             ReplaceExisting replace;
             const uint32_t keyHash = HashDirection(*direction);
-            while (!BSTScatterTableKernel_SetAt_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.buckets, keyHash, direction, &code, &replace))
-                BSTScatterTableBase_Rehash_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8);
+            while (!BSTScatterTableKernel_SetAt_BSFixedStringCS_char_NoOpPreviousValueFunctor(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.buckets, keyHash, direction, &code, &replace))
+                BSTScatterTableBase_Rehash_BSFixedStringCS_char(&UIUtils_ButtonCodeToCharMap_at_8);
             BSFixedStringCS_dtor(&key);
         }
     } else {
@@ -1056,8 +1056,8 @@ void UIUtils_UpdateGamepadDependentButtonCodes(bool alternate) {
             const FixedString* direction = BSFixedStringCS_ctor_char(&key, "Left");
             ReplaceExisting replace;
             const uint32_t keyHash = HashDirection(*direction);
-            while (!BSTScatterTableKernel_SetAt_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.buckets, keyHash, direction, &code, &replace))
-                BSTScatterTableBase_Rehash_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8);
+            while (!BSTScatterTableKernel_SetAt_BSFixedStringCS_char_NoOpPreviousValueFunctor(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.buckets, keyHash, direction, &code, &replace))
+                BSTScatterTableBase_Rehash_BSFixedStringCS_char(&UIUtils_ButtonCodeToCharMap_at_8);
             BSFixedStringCS_dtor(&key);
         }
         {
@@ -1066,8 +1066,8 @@ void UIUtils_UpdateGamepadDependentButtonCodes(bool alternate) {
             const FixedString* direction = BSFixedStringCS_ctor_char(&key, "Right");
             ReplaceExisting replace;
             const uint32_t keyHash = HashDirection(*direction);
-            while (!BSTScatterTableKernel_SetAt_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.buckets, keyHash, direction, &code, &replace))
-                BSTScatterTableBase_Rehash_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8);
+            while (!BSTScatterTableKernel_SetAt_BSFixedStringCS_char_NoOpPreviousValueFunctor(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.buckets, keyHash, direction, &code, &replace))
+                BSTScatterTableBase_Rehash_BSFixedStringCS_char(&UIUtils_ButtonCodeToCharMap_at_8);
             BSFixedStringCS_dtor(&key);
         }
         {
@@ -1076,8 +1076,8 @@ void UIUtils_UpdateGamepadDependentButtonCodes(bool alternate) {
             const FixedString* direction = BSFixedStringCS_ctor_char(&key, "Down");
             ReplaceExisting replace;
             const uint32_t keyHash = HashDirection(*direction);
-            while (!BSTScatterTableKernel_SetAt_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.buckets, keyHash, direction, &code, &replace))
-                BSTScatterTableBase_Rehash_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8);
+            while (!BSTScatterTableKernel_SetAt_BSFixedStringCS_char_NoOpPreviousValueFunctor(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.buckets, keyHash, direction, &code, &replace))
+                BSTScatterTableBase_Rehash_BSFixedStringCS_char(&UIUtils_ButtonCodeToCharMap_at_8);
             BSFixedStringCS_dtor(&key);
         }
         {
@@ -1086,8 +1086,8 @@ void UIUtils_UpdateGamepadDependentButtonCodes(bool alternate) {
             const FixedString* direction = BSFixedStringCS_ctor_char(&key, "Up");
             ReplaceExisting replace;
             const uint32_t keyHash = HashDirection(*direction);
-            while (!BSTScatterTableKernel_SetAt_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.buckets, keyHash, direction, &code, &replace))
-                BSTScatterTableBase_Rehash_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8);
+            while (!BSTScatterTableKernel_SetAt_BSFixedStringCS_char_NoOpPreviousValueFunctor(&UIUtils_ButtonCodeToCharMap_at_8, UIUtils_ButtonCodeToCharMap_at_8.buckets, keyHash, direction, &code, &replace))
+                BSTScatterTableBase_Rehash_BSFixedStringCS_char(&UIUtils_ButtonCodeToCharMap_at_8);
             BSFixedStringCS_dtor(&key);
         }
     }
@@ -1096,7 +1096,7 @@ void UIUtils_UpdateGamepadDependentButtonCodes(bool alternate) {
 
 // @f4 0x1412c0af0
 namespace ns_UIUtils_GetAllButtonsForUserEvent {
-extern uint64_t BSTSingletonSDMBase_pinstanceS_84;
+extern uint64_t BSTSingletonSDMBase_pinstanceS_ControlMap;
 uint64_t ControlMap_GetButtonNameFromUserEvent(uint64_t, uint64_t, uint64_t, uint32_t, uint64_t);
 
 void UIUtils_GetAllButtonsForUserEvent(uint64_t argument1,uint64_t argument2,uint64_t argument3)
@@ -1104,11 +1104,11 @@ void UIUtils_GetAllButtonsForUserEvent(uint64_t argument1,uint64_t argument2,uin
 {
   char value1;
 
-  value1 = (char)(ControlMap_GetButtonNameFromUserEvent((uint64_t)(BSTSingletonSDMBase_pinstanceS_84),(uint64_t)(argument1),(uint64_t)(0),(uint32_t)(0xffffffff),(uint64_t)(argument2)));
+  value1 = (char)(ControlMap_GetButtonNameFromUserEvent((uint64_t)(BSTSingletonSDMBase_pinstanceS_ControlMap),(uint64_t)(argument1),(uint64_t)(0),(uint32_t)(0xffffffff),(uint64_t)(argument2)));
   if (value1 == '\0') {
-    ControlMap_GetButtonNameFromUserEvent((uint64_t)(BSTSingletonSDMBase_pinstanceS_84),(uint64_t)(argument1),(uint64_t)(1),(uint32_t)(0xffffffff),(uint64_t)(argument2));
+    ControlMap_GetButtonNameFromUserEvent((uint64_t)(BSTSingletonSDMBase_pinstanceS_ControlMap),(uint64_t)(argument1),(uint64_t)(1),(uint32_t)(0xffffffff),(uint64_t)(argument2));
   }
-  ControlMap_GetButtonNameFromUserEvent((uint64_t)(BSTSingletonSDMBase_pinstanceS_84),(uint64_t)(argument1),(uint64_t)(2),(uint32_t)(0xffffffff),(uint64_t)(argument3));
+  ControlMap_GetButtonNameFromUserEvent((uint64_t)(BSTSingletonSDMBase_pinstanceS_ControlMap),(uint64_t)(argument1),(uint64_t)(2),(uint32_t)(0xffffffff),(uint64_t)(argument3));
   return;
 }
 }   // namespace ns_UIUtils_GetAllButtonsForUserEvent
@@ -1362,7 +1362,7 @@ float UIUtils::GetPlayerHPGain()
 // @f4 0x1412c1780
 namespace ns_UIUtils_GetMouseScreenPos {
 extern void* UIUtils_pScreenTarget;
-extern void* BSTSingletonSDMBase_pinstanceS_254;
+extern void* BSTSingletonSDMBase_pinstanceS_MenuCursor;
 extern uint8_t UIUtils_bMouseOverScreen;
 extern float UIUtils_fMouseScreenX;
 extern float UIUtils_fMouseScreenY;
@@ -1373,7 +1373,7 @@ uint8_t UIUtils_GetMouseScreenPos(uint32_t* a, uint32_t* b) {
     if (UIUtils_pScreenTarget == nullptr) {
         return 0;
     }
-    void* host = BSTSingletonSDMBase_pinstanceS_254;
+    void* host = BSTSingletonSDMBase_pinstanceS_MenuCursor;
     if (*(uint32_t*)((uint8_t*)host + 0x50) > 0) {
         *(float*)a = UIUtils_fMouseScreenX;
         *(float*)b = UIUtils_fMouseScreenY;
@@ -1386,7 +1386,7 @@ uint8_t UIUtils_GetMouseScreenPos(uint32_t* a, uint32_t* b) {
 // @f4 0x1412c17d0
 namespace ns_UIUtils_GetRefractionOffset {
 extern void* UIUtils_pScreenTarget;
-extern void* BSTSingletonSDMBase_pinstanceS_254;
+extern void* BSTSingletonSDMBase_pinstanceS_MenuCursor;
 extern uint8_t UIUtils_bMouseOverScreen;
 extern float UIUtils_fRefractionOffsetX;
 extern float UIUtils_fRefractionOffsetY;
@@ -1397,7 +1397,7 @@ uint8_t UIUtils_GetRefractionOffset(uint32_t* a, uint32_t* b) {
     if (UIUtils_pScreenTarget == nullptr) {
         return 0;
     }
-    void* host = BSTSingletonSDMBase_pinstanceS_254;
+    void* host = BSTSingletonSDMBase_pinstanceS_MenuCursor;
     if (*(uint32_t*)((uint8_t*)host + 0x50) > 0) {
         *(float*)a = UIUtils_fRefractionOffsetX;
         *(float*)b = UIUtils_fRefractionOffsetY;
@@ -1419,11 +1419,11 @@ void UIUtils_SetScreenGeometry(void* rcx)
 
 // @f4 0x1412c1ce0
 namespace ns_UIUtils_ShouldShowModSlot {
-extern "C" unsigned __int64 BSTSingletonSDMBase_pinstanceS_17;
+extern "C" unsigned __int64 BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 // Operator() of the two capture objects used below.
-extern "C" int lambda_c394edef_operator_call(void* captures, const void* element);
-extern "C" int lambda_bf8b45bd_operator_call(void* captures, const void* form);
+extern "C" int UIUtils_lambda_c394edef_operator_call(void* captures, const void* element);
+extern "C" int UIUtils_lambda_bf8b45bd_operator_call(void* captures, const void* form);
 
 // Array of loose-mod container references: src: reasoned
 struct LooseModArray {
@@ -1478,7 +1478,7 @@ bool UIUtils_ShouldShowModSlot(const void* apKeyword, const void* apItem, const 
     const void** pModEnd = arLooseModContainersA->end();
     if (pMod != pModEnd) {
         do {
-            if (lambda_c394edef_operator_call(&captures, pMod) != 1)
+            if (UIUtils_lambda_c394edef_operator_call(&captures, pMod) != 1)
                 break;
             ++pMod;
         } while (pMod != pModEnd);
@@ -1492,12 +1492,12 @@ bool UIUtils_ShouldShowModSlot(const void* apKeyword, const void* apItem, const 
     captures.thirdRef = (void*)&apItem;
     captures.resultRef = (void*)&bretVal;
 
-    DataHandler* handler = (DataHandler*)BSTSingletonSDMBase_pinstanceS_17;
+    DataHandler* handler = (DataHandler*)BSTSingletonSDMBase_pinstanceS_TESDataHandler;
     const void** pForm = handler->forms.begin();
     const void** pFormEnd = handler->forms.end();
     if (pForm != pFormEnd) {
         do {
-            if (*pForm != nullptr && lambda_bf8b45bd_operator_call(&captures, *pForm) == 0)
+            if (*pForm != nullptr && UIUtils_lambda_bf8b45bd_operator_call(&captures, *pForm) == 0)
                 break;
             ++pForm;
         } while (pForm != pFormEnd);
@@ -1510,11 +1510,11 @@ done:
 }   // namespace ns_UIUtils_ShouldShowModSlot
 
 // @f4 0x1412c2120
-namespace ns_lambda_a7279062_operator_call {
+namespace ns_UIUtils_lambda_a7279062_operator_call {
 uint8_t UIUtils_ShouldShowModSlot(char*, char*, char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t lambda_a7279062_operator_call(char* arg0, char* arg1)
+uint32_t UIUtils_lambda_a7279062_operator_call(char* arg0, char* arg1)
 {
     char* value1 = *reinterpret_cast<char**>((arg0 + 0x10));
     char* value2 = *reinterpret_cast<char**>((arg0 + 0x8));
@@ -1527,7 +1527,7 @@ uint32_t lambda_a7279062_operator_call(char* arg0, char* arg1)
     bool value8 = value7 == 0;
     return value8;
 }
-}   // namespace ns_lambda_a7279062_operator_call
+}   // namespace ns_UIUtils_lambda_a7279062_operator_call
 
 // @f4 0x1412c2160
 namespace ns_PlayerHasWeapons {
@@ -1562,7 +1562,7 @@ void* TESObjectREFR_HasContainer(Manager* manager);
 void* BGSInventoryItem_GetScratchItem();
 void TESContainer_ForEachContainerObject_lambda_b99633af(void* object, Task* task);
 
-bool PlayerHasWeapons_TESObjectREFR(void* param)
+bool PlayerHasWeapons(void* param)
 {
     bool found = false;
     Query query = { &found, &param };
@@ -1593,13 +1593,13 @@ bool PlayerHasWeapons_TESObjectREFR(void* param)
 }   // namespace ns_PlayerHasWeapons
 
 // @f4 0x1412c2240
-namespace ns_lambda_d5ef2ffd_operator_call {
-uint64_t TESForm_GetFormComponent_TESForm_2(uint64_t, uint32_t, bool);
-uint64_t HasNullMods_UIUtils(uint64_t, uint64_t, uint64_t, uint64_t);
+namespace ns_UIUtils_lambda_d5ef2ffd_operator_call {
+uint64_t TESForm_GetFormComponent_2(uint64_t, uint32_t, bool);
+uint64_t HasNullMods(uint64_t, uint64_t, uint64_t, uint64_t);
 
 extern uint64_t pPlayer_2;
 
-bool lambda_d5ef2ffd_operator_call(uint64_t arg1, uint64_t arg2)
+bool UIUtils_lambda_d5ef2ffd_operator_call(uint64_t arg1, uint64_t arg2)
 {
     bool result;
     const uint64_t value101 = *reinterpret_cast<const uint64_t*>(arg2);
@@ -1610,14 +1610,14 @@ bool lambda_d5ef2ffd_operator_call(uint64_t arg1, uint64_t arg2)
     const uint8_t value361 = *reinterpret_cast<const uint8_t*>(value331);
     if (!(value361 == 0)) {
         const uint64_t value411 = *reinterpret_cast<const uint64_t*>(arg2);
-        const uint64_t callResult491 = TESForm_GetFormComponent_TESForm_2(value411, 0x41505041, value191 == 0x2b);
+        const uint64_t callResult491 = TESForm_GetFormComponent_2(value411, 0x41505041, value191 == 0x2b);
         if (!(callResult491 == 0)) {
             const uint32_t value591 = *reinterpret_cast<const uint32_t*>(callResult491 + 0x10);
             if (!(value591 == 0)) {
                 const uint64_t value651 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
                 const uint64_t value691 = pPlayer_2;
                 const uint64_t value791 = *reinterpret_cast<const uint64_t*>(value651);
-                const uint64_t callResult851 = HasNullMods_UIUtils(value791, value691, arg2, callResult491);
+                const uint64_t callResult851 = HasNullMods(value791, value691, arg2, callResult491);
                 const uint64_t value901 = *reinterpret_cast<const uint64_t*>(arg1);
                 *reinterpret_cast<uint8_t*>(value901) = static_cast<uint8_t>(callResult851);
             } else {
@@ -1634,7 +1634,7 @@ bool lambda_d5ef2ffd_operator_call(uint64_t arg1, uint64_t arg2)
     result = value1131 == static_cast<uint8_t>(0);
     return result;
 }
-}   // namespace ns_lambda_d5ef2ffd_operator_call
+}   // namespace ns_UIUtils_lambda_d5ef2ffd_operator_call
 
 // @f4 0x1412c22d0
 namespace ns_ReferenceHasArmor {
@@ -1808,11 +1808,11 @@ struct InventoryOwner {
     InventoryList* inventory;
 };
 
-AttachParentData* TESForm_GetFormComponent_TESForm_2(InventoryObject* object, uint32_t tag);
+AttachParentData* TESForm_GetFormComponent_2(InventoryObject* object, uint32_t tag);
 FormProperty* BGSInventoryItem_GetScratchItem();
 ArmorQuery* PowerArmor_GetArmorKeyword();
 InventorySource* TESObjectREFR_HasContainer(InventoryOwner* owner);
-bool HasNullMods_UIUtils(FormProperty* property, InventoryOwner* owner, InventoryEntry* entry,
+bool HasNullMods(FormProperty* property, InventoryOwner* owner, InventoryEntry* entry,
                   AttachParentData* parents);
 void TESContainer_ForEachContainerObject_lambda_486639bd(InventorySource* source, const void* visitor);
 void BSReadWriteLock_LockForRead(BSSpinLock* lock);
@@ -1823,15 +1823,15 @@ static const uint8_t armorFormType = 0x1D;
 static const uint32_t attachParentArrayTag = 0x41505041;
 
 // src: reasoned name for a search through armor entries.
-bool ReferenceHasArmor_TESObjectREFR_bool_TESObjectREFR(InventoryOwner* owner, bool expected, FormProperty* property)
+bool ReferenceHasArmor(InventoryOwner* owner, bool expected, FormProperty* property)
 {
     bool found = false;
     auto visit = [&found, &property, &owner, &expected](InventoryEntry& entry) {
         found = entry.object->formType == armorFormType;
         if (found) {
-            AttachParentData* parents = TESForm_GetFormComponent_TESForm_2(entry.object, attachParentArrayTag);
+            AttachParentData* parents = TESForm_GetFormComponent_2(entry.object, attachParentArrayTag);
             if (parents && parents->count)
-                found = HasNullMods_UIUtils(property, owner, &entry, parents);
+                found = HasNullMods(property, owner, &entry, parents);
             else
                 found = false;
         } else {
@@ -1886,24 +1886,24 @@ bool ReferenceHasArmor_TESObjectREFR_bool_TESObjectREFR(InventoryOwner* owner, b
 }   // namespace ns_ReferenceHasArmor
 
 // @f4 0x1412c2490
-namespace ns_lambda_94c0b251_operator_call {
+namespace ns_UIUtils_lambda_94c0b251_operator_call {
 struct VObj { void* vt; };
 struct Form { char pad[0x1a]; unsigned char formType; char pad2[0x210 - 0x1b]; VObj* comp; };
 struct Comp { void* vt; };
 struct CompVT { void* v0; char (*Get)(Form**, void*, int); };
 struct Data { char pad[0x10]; int count; };
-Data* TESForm_GetFormComponent_TESForm_2(Form*, unsigned int);
+Data* TESForm_GetFormComponent_2(Form*, unsigned int);
 void* PowerArmor_GetArmorKeyword();
-bool HasNullMods_UIUtils(void*, void*, Form**, Data*);
+bool HasNullMods(void*, void*, Form**, Data*);
 struct Caps {
     bool* result; void** a; void** b; char* want;
-    bool lambda_94c0b251_operator_call(Form** form);
+    bool UIUtils_lambda_94c0b251_operator_call(Form** form);
 };
-bool Caps::lambda_94c0b251_operator_call(Form** form) {
+bool Caps::UIUtils_lambda_94c0b251_operator_call(Form** form) {
     *result = (*form)->formType == 0x1d;
     Data* d;
-    if (*result && (d = TESForm_GetFormComponent_TESForm_2(*form, 0x41505041)) != 0 && d->count) {
-        *result = HasNullMods_UIUtils(*a, *b, form, d);
+    if (*result && (d = TESForm_GetFormComponent_2(*form, 0x41505041)) != 0 && d->count) {
+        *result = HasNullMods(*a, *b, form, d);
     } else {
         *result = false;
     }
@@ -1915,10 +1915,10 @@ bool Caps::lambda_94c0b251_operator_call(Form** form) {
     }
     return !*result;
 }
-}   // namespace ns_lambda_94c0b251_operator_call
+}   // namespace ns_UIUtils_lambda_94c0b251_operator_call
 
 // @f4 0x1412c26b0
-namespace ns_lambda_bf8b45bd_operator_call {
+namespace ns_UIUtils_lambda_bf8b45bd_operator_call {
 struct Object;
 struct Object2;
 struct Object3;
@@ -2012,10 +2012,10 @@ void* BGSInventoryItem_GetInstanceData(void*, int);
 unsigned char BGSMod_Attachment_Mod_CanBeUsedOnForm(void*, void*, void*);
 unsigned char BGSTypedKeywordValueArray_4_HasKeyword(void*, void*);
 void* BGSKeyword_GetTypedKeywordByIndex(int, int);
-void* ConditionCheckParams_ctor_TESObjectREFR_TESObjectREFR_TESForm(void*, void*, void*, int);
+void* ConditionCheckParams_ctor_TESForm(void*, void*, void*, int);
 unsigned char TESCondition_IsTrueForAllButFunction(Object6*, void*, int);
 
-unsigned int lambda_bf8b45bd_operator_call(Object3* apArg1, Object* apArg2)
+unsigned int UIUtils_lambda_bf8b45bd_operator_call(Object3* apArg1, Object* apArg2)
 {
     unsigned char tmp[112];
     if (apArg2 != 0 && apArg2->m1a == 0x8f)
@@ -2036,7 +2036,7 @@ unsigned int lambda_bf8b45bd_operator_call(Object3* apArg1, Object* apArg2)
                         nsUIUtils_pModdedObject = apArg1->m10->m0->m0;
                         void* result2 = BGSInventoryItem_GetInstanceData(apArg1->m10->m0, 0);
                         nsUIUtils_pModdedInstanceData = result2;
-                        ConditionCheckParams_ctor_TESObjectREFR_TESObjectREFR_TESForm(tmp, pPlayer_2, pPlayer_2, 0);
+                        ConditionCheckParams_ctor_TESForm(tmp, pPlayer_2, pPlayer_2, 0);
                         value8 = TESCondition_IsTrueForAllButFunction(sub, tmp, 0x11c0);
                         nsUIUtils_pModdedObject = 0;
                         nsUIUtils_pModdedInstanceData = 0;
@@ -2055,10 +2055,10 @@ unsigned int lambda_bf8b45bd_operator_call(Object3* apArg1, Object* apArg2)
     }
     return (apArg1->m18->m0 == 0);
 }
-}   // namespace ns_lambda_bf8b45bd_operator_call
+}   // namespace ns_UIUtils_lambda_bf8b45bd_operator_call
 
 // @f4 0x1412c2850
-namespace ns_lambda_e897b703_operator_call {
+namespace ns_UIUtils_lambda_e897b703_operator_call {
 inline bool QFormFlag7(const TESForm* apForm) { return ((apForm->iFormFlags >> 7) & 1) != 0; }
 
 class ExtraDataList;
@@ -2126,7 +2126,7 @@ public:
     BSTArray<BGSMod::Attachment::Mod*> objectMods;
 };
 
-extern "C" TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern "C" TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 template <class T>
 class BSTSmartPointer
@@ -2186,13 +2186,13 @@ int lambda_e897b7032234fdf5e4fb1febde4e09fb::operator()(const InventoryItem& arI
         return 0;
 
     const LooseModVisitor visitor = { *targetItem, *foundLooseMod, *attachPoint, looseMod };
-    BSTSingletonSDMBase_pinstanceS_17->ForEachMod(visitor);
+    BSTSingletonSDMBase_pinstanceS_TESDataHandler->ForEachMod(visitor);
     return !*foundLooseMod;
 }
-}   // namespace ns_lambda_e897b703_operator_call
+}   // namespace ns_UIUtils_lambda_e897b703_operator_call
 
 // @f4 0x1412c29d0
-namespace ns_lambda_e4d29559_operator_call {
+namespace ns_UIUtils_lambda_e4d29559_operator_call {
 struct Object;
 struct Object2;
 struct Object3;
@@ -2252,7 +2252,7 @@ unsigned char BGSMod_Attachment_Mod_CanBeUsedOnForm(void*, void*, void*);
 void* BGSMod_Attachment_Mod_GetLooseMod(void*);
 void* BGSKeyword_GetTypedKeywordByIndex(int, int);
 
-int lambda_e4d29559_operator_call(Object* apArg1, Object6* apArg2)
+int UIUtils_lambda_e4d29559_operator_call(Object* apArg1, Object6* apArg2)
 {
     int ret_p2;
     void* value5;
@@ -2291,7 +2291,7 @@ int lambda_e4d29559_operator_call(Object* apArg1, Object6* apArg2)
     exit_p2:
     return ret_p2;
 }
-}   // namespace ns_lambda_e4d29559_operator_call
+}   // namespace ns_UIUtils_lambda_e4d29559_operator_call
 
 // @f4 0x1412c2a80
 namespace ns_InitSpecialActorValuePointers_UIUtils {
@@ -2324,7 +2324,7 @@ void InitSpecialActorValuePointers_UIUtils()
 }   // namespace ns_InitSpecialActorValuePointers_UIUtils
 
 // @f4 0x1412c2b30
-namespace ns_lambda_6a784c46_operator_call {
+namespace ns_UIUtils_lambda_6a784c46_operator_call {
 // Object whose first word keys the handle it owns.
 struct HandleOwner
 {
@@ -2335,105 +2335,105 @@ struct HandleOwner
 struct HandleEntry;
 
 // The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* BSTSingletonSDMBase_pinstanceS_2;
+extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* table, void* entry, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool lambda_6a784c46_operator_call(HandleOwner* owner, void** handle)
+bool UIUtils_lambda_6a784c46_operator_call(HandleOwner* owner, void** handle)
 {
     void* entry = *handle;
     if (entry)
     {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation((char*)BSTSingletonSDMBase_pinstanceS_2 + 0x200, entry, owner->key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
     }
     return false;
 }
-}   // namespace ns_lambda_6a784c46_operator_call
+}   // namespace ns_UIUtils_lambda_6a784c46_operator_call
 
 // @f4 0x1412c2bb0
-namespace ns_lambda_5574676c_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_UIUtils_lambda_5574676c_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_5574676c_operator_call(unsigned int* apValue, void** appObject)
+bool UIUtils_lambda_5574676c_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_5574676c_operator_call
+}   // namespace ns_UIUtils_lambda_5574676c_operator_call
 
 // @f4 0x1412c2c30
-namespace ns_lambda_0e71b73a_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_UIUtils_lambda_0e71b73a_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_0e71b73a_operator_call(unsigned int* apValue, void** appObject)
+bool UIUtils_lambda_0e71b73a_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_0e71b73a_operator_call
+}   // namespace ns_UIUtils_lambda_0e71b73a_operator_call
 
 // @f4 0x1412c2cb0
-namespace ns_lambda_10caed8b_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
-void BSResource_Streamer_RescheduleEntry_TES_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_UIUtils_lambda_10caed8b_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_10caed8b_operator_call(unsigned int* apValue, void** appObject)
+bool UIUtils_lambda_10caed8b_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_TES_2(BSTSingletonSDMBase_pinstanceS_23 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_10caed8b_operator_call
+}   // namespace ns_UIUtils_lambda_10caed8b_operator_call
 
 // @f4 0x1412c2d30
-namespace ns_lambda_d7c043bc_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_16;
-void BSResource_Streamer_RescheduleEntry_TES(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_UIUtils_lambda_d7c043bc_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
+void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_d7c043bc_operator_call(unsigned int* apValue, void** appObject)
+bool UIUtils_lambda_d7c043bc_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_TES(BSTSingletonSDMBase_pinstanceS_16 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_d7c043bc_operator_call
+}   // namespace ns_UIUtils_lambda_d7c043bc_operator_call
 
 // @f4 0x1412c2dc0
-namespace ns_lambda_7404a474_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_UIUtils_lambda_7404a474_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_7404a474_operator_call(void*, void* entry)
+bool UIUtils_lambda_7404a474_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_7404a474_operator_call
+}   // namespace ns_UIUtils_lambda_7404a474_operator_call
 
 // @f4 0x1412c2de0
-namespace ns_lambda_7404a474_helper_func_cdecl {
-struct lambda_7404a474_helper_func_cdecl_Target;
-struct lambda_7404a474_helper_func_cdecl_Manager;
+namespace ns_UIUtils_lambda_7404a474_helper_func_cdecl {
+struct UIUtils_lambda_7404a474_helper_func_cdecl_Target;
+struct UIUtils_lambda_7404a474_helper_func_cdecl_Manager;
 
-void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(lambda_7404a474_helper_func_cdecl_Manager* manager, lambda_7404a474_helper_func_cdecl_Target* target);
+void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(UIUtils_lambda_7404a474_helper_func_cdecl_Manager* manager, UIUtils_lambda_7404a474_helper_func_cdecl_Target* target);
 
-extern lambda_7404a474_helper_func_cdecl_Manager* BSTSingletonSDMBase_pinstanceS_2;
+extern UIUtils_lambda_7404a474_helper_func_cdecl_Manager* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 // Forwards the target to the global manager and reports success.
-bool lambda_7404a474_helper_func_cdecl(lambda_7404a474_helper_func_cdecl_Target* target)
+bool UIUtils_lambda_7404a474_helper_func_cdecl(UIUtils_lambda_7404a474_helper_func_cdecl_Target* target)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, target);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, target);
     return true;
 }
-}   // namespace ns_lambda_7404a474_helper_func_cdecl
+}   // namespace ns_UIUtils_lambda_7404a474_helper_func_cdecl
 
 // @f4 0x1412c2e30
-namespace ns_lambda_0726dc07_operator_call {
+namespace ns_UIUtils_lambda_0726dc07_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -2445,27 +2445,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_0726dc07_operator_call(void* context, Entry** item)
+bool UIUtils_lambda_0726dc07_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_0726dc07_operator_call
+}   // namespace ns_UIUtils_lambda_0726dc07_operator_call
 
 // @f4 0x1412c2e80
-namespace ns_lambda_0726dc07_helper_func_cdecl {
+namespace ns_UIUtils_lambda_0726dc07_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -2473,26 +2473,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_0726dc07_helper_func_cdecl(ManagedObject* const& object)
+bool UIUtils_lambda_0726dc07_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_0726dc07_helper_func_cdecl
+}   // namespace ns_UIUtils_lambda_0726dc07_helper_func_cdecl
 
 // @f4 0x1412c2ee0
-namespace ns_lambda_c387a612_operator_call {
+namespace ns_UIUtils_lambda_c387a612_operator_call {
 struct Object
 {
     const void* dispatch;
@@ -2511,25 +2511,25 @@ struct RegistryOwner
     ObjectRegistry registry;
 };
 
-extern RegistryOwner* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(ObjectRegistry* registry, Object* object);
+extern RegistryOwner* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(ObjectRegistry* registry, Object* object);
 
-bool lambda_c387a612_operator_call(void*, Object* const& entry)
+bool UIUtils_lambda_c387a612_operator_call(void*, Object* const& entry)
 {
     Object* object = entry;
-    RegistryOwner* owner = BSTSingletonSDMBase_pinstanceS_4;
+    RegistryOwner* owner = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     const uint32_t state = object->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(&owner->registry, object);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&owner->registry, object);
         (void)object->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_c387a612_operator_call
+}   // namespace ns_UIUtils_lambda_c387a612_operator_call
 
 // @f4 0x1412c2f30
-namespace ns_lambda_c387a612_helper_func_cdecl {
+namespace ns_UIUtils_lambda_c387a612_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -2537,79 +2537,79 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_c387a612_helper_func_cdecl(ManagedObject* const& object)
+bool UIUtils_lambda_c387a612_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_c387a612_helper_func_cdecl
+}   // namespace ns_UIUtils_lambda_c387a612_helper_func_cdecl
 
 // @f4 0x1412c2f90
-namespace ns_lambda_1dac9fbb_operator_call {
+namespace ns_UIUtils_lambda_1dac9fbb_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_1dac9fbb_operator_call(void*, void** handle)
+bool UIUtils_lambda_1dac9fbb_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_lambda_1dac9fbb_operator_call
+}   // namespace ns_UIUtils_lambda_1dac9fbb_operator_call
 
 // @f4 0x1412c2fb0
-namespace ns_lambda_1dac9fbb_helper_func_cdecl {
+namespace ns_UIUtils_lambda_1dac9fbb_helper_func_cdecl {
 // The engine-wide object the registration is sent to.
-extern void* BSTSingletonSDMBase_pinstanceS_23;
+extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* registry, void* item);
 
 // Registers the caller's object with the engine-wide registry and reports success.
-bool lambda_1dac9fbb_helper_func_cdecl(void* item)
+bool UIUtils_lambda_1dac9fbb_helper_func_cdecl(void* item)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, item);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, item);
     return true;
 }
-}   // namespace ns_lambda_1dac9fbb_helper_func_cdecl
+}   // namespace ns_UIUtils_lambda_1dac9fbb_helper_func_cdecl
 
 // @f4 0x1412c2fe0
-namespace ns_lambda_ecb1a0ce_operator_call {
+namespace ns_UIUtils_lambda_ecb1a0ce_operator_call {
 // The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_16;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_ecb1a0ce_operator_call(void*, void** handle)
+bool UIUtils_lambda_ecb1a0ce_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_16, handle);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, handle);
     return true;
 }
-}   // namespace ns_lambda_ecb1a0ce_operator_call
+}   // namespace ns_UIUtils_lambda_ecb1a0ce_operator_call
 
 // @f4 0x1412c3000
-namespace ns_lambda_ecb1a0ce_helper_func_cdecl {
+namespace ns_UIUtils_lambda_ecb1a0ce_helper_func_cdecl {
 // The engine-wide object the registration is sent to.
-extern void* BSTSingletonSDMBase_pinstanceS_16;
+extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* registry, void* item);
 
 // Registers the caller's object with the engine-wide registry and reports success.
-bool lambda_ecb1a0ce_helper_func_cdecl(void* item)
+bool UIUtils_lambda_ecb1a0ce_helper_func_cdecl(void* item)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_16, item);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, item);
     return true;
 }
-}   // namespace ns_lambda_ecb1a0ce_helper_func_cdecl
+}   // namespace ns_UIUtils_lambda_ecb1a0ce_helper_func_cdecl
 
 // @f4 0x1412c31d0
 namespace ns_BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator_Add_TESObjectREFR {
@@ -2663,8 +2663,8 @@ struct Form { char pad[0x1a]; unsigned char formType; };
 struct Data { char pad[0x10]; int count; };
 struct Entry { Form* form; void* extra; };
 extern void* pPlayer_2;
-Data* TESForm_GetFormComponent_TESForm_2(Form*, unsigned int);
-bool HasNullMods_UIUtils(void*, void*, Entry*, Data*);
+Data* TESForm_GetFormComponent_2(Form*, unsigned int);
+bool HasNullMods(void*, void*, Entry*, Data*);
 struct Caps { unsigned char* result; void** a; };
 struct EntryArray {
     Entry* data; char pad[8]; unsigned int size;
@@ -2678,9 +2678,9 @@ int EntryArray::BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_d
     do {
         *caps->result = it->form->formType == 0x2b;
         if (*caps->result) {
-            Data* d = TESForm_GetFormComponent_TESForm_2(it->form, 0x41505041);
+            Data* d = TESForm_GetFormComponent_2(it->form, 0x41505041);
             if (d && d->count) {
-                int ok = HasNullMods_UIUtils(*caps->a, pPlayer_2, it, d);
+                int ok = HasNullMods(*caps->a, pPlayer_2, it, d);
                 *caps->result = (unsigned char)ok;
             } else {
                 *caps->result = false;
@@ -2747,14 +2747,14 @@ struct EntryArray {
     Entry* end() const { return base.size == 0 ? 0 : static_cast<Entry*>(allocator.data) + base.size; }
 };
 
-uint32_t lambda_94c0b251_operator_call(void* context, Entry* entry);
+uint32_t UIUtils_lambda_94c0b251_operator_call(void* context, Entry* entry);
 
 // Calls the check for each entry in order and stops at the first result other than 1.
 uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_94c0b251(EntryArray* entries, void* context)
 {
     uint32_t result = 1;
     for (Entry& entry : *entries) {
-        result = lambda_94c0b251_operator_call(context, &entry);
+        result = UIUtils_lambda_94c0b251_operator_call(context, &entry);
         if (result != 1)
             break;
     }
@@ -2802,7 +2802,7 @@ namespace ns_BSTArray_ForEach_lambda_c394edef {
 struct VisitedItemc34a0;
 
 // The visitor call for one element; it returns 1 to go on.
-int lambda_c394edef_operator_call(void* a_visitor, VisitedItemc34a0** a_item);
+int UIUtils_lambda_c394edef_operator_call(void* a_visitor, VisitedItemc34a0** a_item);
 
 // An object holding an array of pointers at +8 (data +8, capacity +0x10, count +0x18).
 struct VisitedArrayc34a0
@@ -2827,7 +2827,7 @@ int VisitedArrayc34a0::BSTArray_ForEach_lambda_c394edef(void* a_visitor)
 {
 	int result = 1;
 	for (VisitedItemc34a0*& item : *this) {
-		result = lambda_c394edef_operator_call(a_visitor, &item);
+		result = UIUtils_lambda_c394edef_operator_call(a_visitor, &item);
 		if (result != 1) {
 			break;
 		}
@@ -2853,14 +2853,14 @@ struct EntryArray {
     Entry* end() const { return base.size == 0 ? 0 : static_cast<Entry*>(allocator.data) + base.size; }
 };
 
-uint32_t lambda_e897b703_operator_call(void* context, Entry* entry);
+uint32_t UIUtils_lambda_e897b703_operator_call(void* context, Entry* entry);
 
 // Calls the check for each entry in order and stops at the first result other than 1.
 uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e897b703(EntryArray* entries, void* context)
 {
     uint32_t result = 1;
     for (Entry& entry : *entries) {
-        result = lambda_e897b703_operator_call(context, &entry);
+        result = UIUtils_lambda_e897b703_operator_call(context, &entry);
         if (result != 1)
             break;
     }
@@ -2996,7 +2996,7 @@ struct Holder {
     void* owner;
 };
 
-uint32_t lambda_e897b703_operator_call(void* owner, Target* target);
+uint32_t UIUtils_lambda_e897b703_operator_call(void* owner, Target* target);
 
 // Applies one record to the holder's target; a missing record succeeds.
 inline uint32_t ApplyRecord(Record* record, Holder* holder)
@@ -3008,7 +3008,7 @@ inline uint32_t ApplyRecord(Record* record, Holder* holder)
         target->field_00 = record->source;
         if (target->inner)
             target->inner->limit = count < 1 ? 1 : count;
-        result = lambda_e897b703_operator_call(holder->owner, holder->target);
+        result = UIUtils_lambda_e897b703_operator_call(holder->owner, holder->target);
     }
     return result;
 }
@@ -3067,17 +3067,17 @@ public:BGSTypedKeywordValue<Kind>* pArray;unsigned int uiSize;
 };
 class BGSAttachParentArray:public BaseFormComponent,public BGSTypedKeywordValueArray<2> {};
 // TESForm::GetFormComponent; current map has no complete decorated binding.
-BaseFormComponent* TESForm_GetFormComponent_TESForm_2(TESForm*,unsigned int);
+BaseFormComponent* TESForm_GetFormComponent_2(TESForm*,unsigned int);
 // The anonymous-namespace HasNullMods helper.
-bool HasNullMods_UIUtils(TESObjectREFR*,TESObjectREFR*,const BGSInventoryItem&,BGSAttachParentArray*);
+bool HasNullMods(TESObjectREFR*,TESObjectREFR*,const BGSInventoryItem&,BGSAttachParentArray*);
 extern TESObjectREFR* pPlayer_2;
 struct NullModVisitor {
  bool& found;TESObjectREFR*& workbench;
  BSContainer::ForEachResult operator()(const BGSInventoryItem& item)const {
   found=item.pObject->cFormType==0x2b;
   if(found) {
-   BGSAttachParentArray* parents=static_cast<BGSAttachParentArray*>(TESForm_GetFormComponent_TESForm_2(item.pObject,0x41505041));
-   if(parents&&parents->uiSize!=0)found=HasNullMods_UIUtils(workbench,pPlayer_2,item,parents);
+   BGSAttachParentArray* parents=static_cast<BGSAttachParentArray*>(TESForm_GetFormComponent_2(item.pObject,0x41505041));
+   if(parents&&parents->uiSize!=0)found=HasNullMods(workbench,pPlayer_2,item,parents);
    else found=false;
   }
   return found?BSContainer::kStop:BSContainer::kContinue;
@@ -3140,7 +3140,7 @@ struct Holder {
     void* owner;
 };
 
-uint32_t lambda_94c0b251_operator_call(void* owner, Target* target);
+uint32_t UIUtils_lambda_94c0b251_operator_call(void* owner, Target* target);
 
 // Applies one record to the holder's target; a missing record succeeds.
 inline uint32_t ApplyRecord(Record* record, Holder* holder)
@@ -3152,7 +3152,7 @@ inline uint32_t ApplyRecord(Record* record, Holder* holder)
         target->field_00 = record->source;
         if (target->inner)
             target->inner->limit = count < 1 ? 1 : count;
-        result = lambda_94c0b251_operator_call(holder->owner, holder->target);
+        result = UIUtils_lambda_94c0b251_operator_call(holder->owner, holder->target);
     }
     return result;
 }
@@ -3182,12 +3182,12 @@ struct ListOwner {
     PointerArray lists[1];
 };
 
-int lambda_bf8b45bd_operator_call(void* context, void* item);
+int UIUtils_lambda_bf8b45bd_operator_call(void* context, void* item);
 
 void TESDataHandler_ForEachFormOfType_lambda_bf8b45bd(ListOwner* owner, int index, void* context)
 {    PointerArray& list = owner->lists[index];
     for (void* item : list) {
-        if (item != nullptr && lambda_bf8b45bd_operator_call(context, item) == 0) {
+        if (item != nullptr && UIUtils_lambda_bf8b45bd_operator_call(context, item) == 0) {
             break;
         }
     }
@@ -3207,12 +3207,12 @@ struct ListOwner {
     PointerArray lists[1];
 };
 
-int lambda_e4d29559_operator_call(void* context, void* item);
+int UIUtils_lambda_e4d29559_operator_call(void* context, void* item);
 
 void TESDataHandler_ForEachFormOfType_lambda_e4d29559(ListOwner* owner, int index, void* context)
 {    PointerArray& list = owner->lists[index];
     for (void* item : list) {
-        if (item != nullptr && lambda_e4d29559_operator_call(context, item) == 0) {
+        if (item != nullptr && UIUtils_lambda_e4d29559_operator_call(context, item) == 0) {
             break;
         }
     }
@@ -3346,7 +3346,7 @@ void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_a7279062(Source* source, 
 }   // namespace ns_BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_a7279062
 
 // @f4 0x1412c3bd0
-namespace ns_BSTScatterTableKernel_GetAt_UIUtils {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedStringCS_char_UIUtils {
 struct HashNode {
     uint64_t key;
     uint8_t  value;
@@ -3361,7 +3361,7 @@ struct HashTable {
     HashNode* endSentinel;
 };
 
-bool BSTScatterTableKernel_GetAt_UIUtils(HashTable* table, HashNode* buckets, uint32_t key, const uint64_t* searchKey, uint8_t* out)
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedStringCS_char_UIUtils(HashTable* table, HashNode* buckets, uint32_t key, const uint64_t* searchKey, uint8_t* out)
 {
     HashNode* found = 0;
     if (buckets) {
@@ -3379,10 +3379,10 @@ bool BSTScatterTableKernel_GetAt_UIUtils(HashTable* table, HashNode* buckets, ui
     if (ok) *out = found->value;
     return ok;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_UIUtils
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedStringCS_char_UIUtils
 
 // @f4 0x1412c3c60
-namespace ns_BSTScatterTableBase_KillTable_void_BSFixedStringCS_char_bool {
+namespace ns_BSTScatterTableBase_KillTable_BSFixedStringCS_char {
 struct Slot {
     void* field_00;
     void* field_08;
@@ -3406,7 +3406,7 @@ void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Runs a callback over each occupied slot, optionally frees the storage, then syncs the counters.
-void BSTScatterTableBase_KillTable_void_BSFixedStringCS_char_bool(Container* container, void (*callback)(Slot*, void**), bool release)
+void BSTScatterTableBase_KillTable_BSFixedStringCS_char(Container* container, void (*callback)(Slot*, void**), bool release)
 {
     Slot* slot = container->data;
     if (slot) {
@@ -3436,30 +3436,30 @@ void BSTScatterTableBase_KillTable_void_BSFixedStringCS_char_bool(Container* con
     container->field_08 = container->count;
     container->field_0c = container->count;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_void_BSFixedStringCS_char_bool
+}   // namespace ns_BSTScatterTableBase_KillTable_BSFixedStringCS_char
 
 // @f4 0x1412c3d20
-namespace ns_BSTScatterTableKernel_SetAt_UIUtils {
+namespace ns_BSTScatterTableKernel_SetAt_BSFixedStringCS_char_NoOpPreviousValueFunctor {
 struct KeyObj { void* pData; };
-extern "C" void BSFixedStringCS_ctor_BSFixedString(KeyObj* dst, const KeyObj* src);
+extern "C" void BSFixedStringCS_ctor_2(KeyObj* dst, const KeyObj* src);
 
 struct ScatterEntry;
-extern "C" void BSTScatterTableKernel_ConstructEntry_UIUtils(ScatterEntry* dst, ScatterEntry* next, const KeyObj* key, const uint8_t* value);
+extern "C" void BSTScatterTableKernel_ConstructEntry_BSFixedStringCS_char(ScatterEntry* dst, ScatterEntry* next, const KeyObj* key, const uint8_t* value);
 
 struct ScatterEntry {
     KeyObj key;
     uint8_t value;
     ScatterEntry* next;
     __forceinline ScatterEntry(ScatterEntry* nextEntry, const KeyObj& newKey, const uint8_t& newValue) {
-        BSFixedStringCS_ctor_BSFixedString(&key, &newKey);
+        BSFixedStringCS_ctor_2(&key, &newKey);
         value = newValue;
         next = nextEntry;
     }
 };
 
 struct ScatterTable;
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_UIUtils(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, void* key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSFixedStringCS_char(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, void* key, uint32_t seed);
 
 struct ScatterTable {
     uint32_t flagsOrReserved;
@@ -3490,13 +3490,13 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const KeyObj* key
                 cur = cur->next;
             } while (cur != sentinel);
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_UIUtils(this, entries);
+                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSFixedStringCS_char(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&existingHash, entry->key.pData, 0);
+                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key.pData, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        BSTScatterTableKernel_ConstructEntry_UIUtils(freeEntry, entry->next, key, value);
+                        BSTScatterTableKernel_ConstructEntry_BSFixedStringCS_char(freeEntry, entry->next, key, value);
                         entry->next = freeEntry;
                     } else {
                         while (home->next != entry) {
@@ -3504,7 +3504,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const KeyObj* key
                         }
                         memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
                         home->next = freeEntry;
-                        BSTScatterTableKernel_ConstructEntry_UIUtils(entry, sentinel, key, value);
+                        BSTScatterTableKernel_ConstructEntry_BSFixedStringCS_char(entry, sentinel, key, value);
                     }
                     result = true;
                 }
@@ -3513,10 +3513,10 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const KeyObj* key
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_UIUtils
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSFixedStringCS_char_NoOpPreviousValueFunctor
 
 // @f4 0x1412c3e90
-namespace ns_BSTScatterTableBase_SetAtImpl_UIUtils {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedStringCS_char_BSTScatterTableKernel {
 struct ScatterTable {
     uint64_t state;
     uint64_t count;
@@ -3525,21 +3525,21 @@ struct ScatterTable {
     void* entries;
 };
 
-void BSTScatterTableBase_Rehash_UIUtils(ScatterTable* table);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt_UIUtils(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
+void BSTScatterTableBase_Rehash_BSFixedStringCS_char(ScatterTable* table);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
+bool BSTScatterTableKernel_SetAt_BSFixedStringCS_char_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_UIUtils(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+void BSTScatterTableBase_SetAtImpl_BSFixedStringCS_char_BSTScatterTableKernel(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_UIUtils(table, table->entries, keyHash, key, value, extra)) {
-        BSTScatterTableBase_Rehash_UIUtils(table);
+    while (!BSTScatterTableKernel_SetAt_BSFixedStringCS_char_NoOpPreviousValueFunctor(table, table->entries, keyHash, key, value, extra)) {
+        BSTScatterTableBase_Rehash_BSFixedStringCS_char(table);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_UIUtils
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedStringCS_char_BSTScatterTableKernel
 
 // @f4 0x1412c3f20
 namespace ns_BSTArray_NiPointer_Actor_BSTArrayHeapAllocator_ctor {
@@ -3559,12 +3559,12 @@ void* BSTArray_NiPointer_Actor_BSTArrayHeapAllocator_ctor(void* array)
 
 // @f4 0x1412c3fe0
 namespace ns_BSTScatterTableDefaultKVStorage_BSFixedStringCS_char_ctor {
-void BSFixedStringCS_ctor_BSFixedString(char*);
+void BSFixedStringCS_ctor_2(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 char* BSTScatterTableDefaultKVStorage_BSFixedStringCS_char_ctor(char* p0, void* p1, char* p2)
 {
-    BSFixedStringCS_ctor_BSFixedString(p0);
+    BSFixedStringCS_ctor_2(p0);
     uint8_t v2 = *reinterpret_cast<uint8_t*>(p2);
     *reinterpret_cast<uint8_t*>((p0 + 0x8)) = v2;
     return p0;
@@ -3572,7 +3572,7 @@ char* BSTScatterTableDefaultKVStorage_BSFixedStringCS_char_ctor(char* p0, void* 
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedStringCS_char_ctor
 
 // @f4 0x1412c4010
-namespace ns_BSTScatterTableEntry_ctor_UIUtils {
+namespace ns_BSTScatterTableEntry_ctor_BSFixedStringCS_char {
 struct Arg3;
 struct Object;
 
@@ -3589,19 +3589,19 @@ struct Object
 	unsigned __int64 u10;
 };
 
-void BSFixedStringCS_ctor_BSFixedString(Object*, unsigned __int64);
+void BSFixedStringCS_ctor_2(Object*, unsigned __int64);
 
-Object* BSTScatterTableEntry_ctor_UIUtils(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, Arg3* apArg3)
+Object* BSTScatterTableEntry_ctor_BSFixedStringCS_char(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, Arg3* apArg3)
 {
-	BSFixedStringCS_ctor_BSFixedString(apThis, auiArg2);
+	BSFixedStringCS_ctor_2(apThis, auiArg2);
 	apThis->u8 = (unsigned char)apArg3->u0;
 	apThis->u10 = auiArg1;
 	return apThis;
 }
-}   // namespace ns_BSTScatterTableEntry_ctor_UIUtils
+}   // namespace ns_BSTScatterTableEntry_ctor_BSFixedStringCS_char
 
 // @f4 0x1412c4080
-namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_UIUtils {
+namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_basic_string_uint64 {
 struct Object
 {
 	volatile unsigned char u0;
@@ -3609,17 +3609,17 @@ struct Object
 	volatile unsigned __int64 u10;
 	volatile unsigned __int64 u18;
 };
-void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(Object* apThis);
+void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(Object* apThis);
 
-Object* std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_UIUtils(Object* apThis)
+Object* std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_basic_string_uint64(Object* apThis)
 {
 	apThis->u18 = 0xf;
 	apThis->u10 = 0;
 	apThis->u0 = 0;
-	std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(apThis);
+	std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(apThis);
 	return apThis;
 }
-}   // namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_UIUtils
+}   // namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_basic_string_uint64
 
 // @f4 0x1412c40b0
 namespace ns_MainStatusHandler_ctor_UIUtils {
@@ -3754,7 +3754,7 @@ void HandleCountedObjectArray::BSTArray_NiPointer_Actor_BSTArrayHeapAllocator_dt
 }   // namespace ns_BSTArray_NiPointer_Actor_BSTArrayHeapAllocator_dtor
 
 // @f4 0x1412c4220
-namespace ns_BSTScatterTableBase_dtor_UIUtils {
+namespace ns_BSTScatterTableBase_dtor_BSFixedStringCS_char {
 struct TableEntry
 {
     void* key;
@@ -3790,7 +3790,7 @@ inline void FreeMemory(void* memory)
 }
 
 // Releases every used entry, frees the entry block and leaves the table empty.
-void BSTScatterTableBase_dtor_UIUtils(EntryTable* table)
+void BSTScatterTableBase_dtor_BSFixedStringCS_char(EntryTable* table)
 {
     TableEntry* entry = table->entries;
     if (entry != NULL)
@@ -3820,7 +3820,7 @@ void BSTScatterTableBase_dtor_UIUtils(EntryTable* table)
         table->lastFree = 0;
     }
 }
-}   // namespace ns_BSTScatterTableBase_dtor_UIUtils
+}   // namespace ns_BSTScatterTableBase_dtor_BSFixedStringCS_char
 
 // @f4 0x1412c4330
 namespace ns_MainStatusHandler_dtor_UIUtils {
@@ -3854,7 +3854,7 @@ namespace ns_UpdateHPGainFunctor_operator_call {
 
 extern uint64_t pPlayer_2;
 bool EffectSetting_CheckConditions(uint8_t*, uint8_t*, uint8_t*);
-bool TESCondition_IsTrue_TESObjectREFR_TESObjectREFR(uint8_t*, uint8_t*, uint8_t*);
+bool TESCondition_IsTrue_TESObjectREFR(uint8_t*, uint8_t*, uint8_t*);
 float UIUtils_GetEffectHPGain(uint8_t*, uint8_t*, float);
 
 struct Acc50_uint64_t {
@@ -3880,7 +3880,7 @@ int32_t UpdateHPGainFunctor_operator_call(uint8_t* self, uint8_t* a1)
     if ((v0 != (uint64_t)0)) {
         if (((uint8_t)((uint8_t)(*(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)v0 + 0x10) + 0x70) >> (uint8_t)0xf) & (uint8_t)0x1) == (uint8_t)0x0)) {
             t0 = pPlayer_2;
-            r1 = TESCondition_IsTrue_TESObjectREFR_TESObjectREFR((uint8_t*)(v0 + (uint64_t)0x20), (uint8_t*)t0, (uint8_t*)t0);
+            r1 = TESCondition_IsTrue_TESObjectREFR((uint8_t*)(v0 + (uint64_t)0x20), (uint8_t*)t0, (uint8_t*)t0);
             if (((uint8_t)r1 != (uint8_t)0x0)) {
                 t2 = pPlayer_2;
                 t3 = *(uint64_t*)((uint8_t*)(uint8_t*)v0 + 0x10);
@@ -3903,14 +3903,14 @@ int32_t UpdateHPGainFunctor_operator_call(uint8_t* self, uint8_t* a1)
 }   // namespace ns_UpdateHPGainFunctor_operator_call
 
 // @f4 0x1412c4870
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_UIUtils {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSFixedStringCS_char {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedStringCS_dtor(void*, int);
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_UIUtils(void* apArg1, int apArg2)
+void* BSTScatterTableEntry_scalar_deleting_dtor_BSFixedStringCS_char(void* apArg1, int apArg2)
 {
     *(void**)((char*)apArg1 + 0x10) = 0;
     BSFixedStringCS_dtor(apArg1, apArg2);
@@ -3924,7 +3924,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_UIUtils(void* apArg1, int apArg2
     }
     return apArg1;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_UIUtils
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSFixedStringCS_char
 
 // @f4 0x1412c48d0
 namespace ns_MainStatusHandler_scalar_deleting_dtor_UIUtils {
@@ -4048,7 +4048,7 @@ uint32_t NiPointerActorArray::AddUninitialized()
 }   // namespace ns_BSTArray_NiPointer_Actor_BSTArrayHeapAllocator_AddUninitialized
 
 // @f4 0x1412c4a60
-namespace ns_BSTScatterTableHeapAllocator_Allocate_UIUtils {
+namespace ns_BSTScatterTableHeapAllocator_Allocate_BSFixedStringCS_char {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -4058,7 +4058,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_UIUtils(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_BSFixedStringCS_char(ArrayAllocator*, uint32_t count)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -4066,7 +4066,7 @@ void* BSTScatterTableHeapAllocator_Allocate_UIUtils(ArrayAllocator*, uint32_t co
     const size_t elementSize = 24;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_UIUtils
+}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSFixedStringCS_char
 
 // @f4 0x1412c4d50
 namespace ns_BSTArray_NiPointer_Actor_BSTArrayHeapAllocator_Clear {
@@ -4117,7 +4117,7 @@ void BSTArray_NiPointer_Actor_BSTArrayHeapAllocator_Clear(ArrayLike* self, bool 
 }   // namespace ns_BSTArray_NiPointer_Actor_BSTArrayHeapAllocator_Clear
 
 // @f4 0x1412c4de0
-namespace ns_BSTScatterTableKernel_ConstructEntry_UIUtils {
+namespace ns_BSTScatterTableKernel_ConstructEntry_BSFixedStringCS_char {
 struct TargetObject
 {
     uint8_t unknown000[8];
@@ -4126,21 +4126,21 @@ struct TargetObject
     void* unknown010;
 };
 
-void BSFixedStringCS_ctor_BSFixedString(TargetObject* object, void* data);
+void BSFixedStringCS_ctor_2(TargetObject* object, void* data);
 
-void BSTScatterTableKernel_ConstructEntry_UIUtils(TargetObject* object, void* value, void* data, uint8_t* source)
+void BSTScatterTableKernel_ConstructEntry_BSFixedStringCS_char(TargetObject* object, void* value, void* data, uint8_t* source)
 {
     if (object == NULL)
         return;
-    BSFixedStringCS_ctor_BSFixedString(object, data);
+    BSFixedStringCS_ctor_2(object, data);
     uint8_t byte = *source;
     object->unknown010 = value;
     object->unknown008 = byte;
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_UIUtils
+}   // namespace ns_BSTScatterTableKernel_ConstructEntry_BSFixedStringCS_char
 
 // @f4 0x1412c4e20
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_UIUtils {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSFixedStringCS_char {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -4149,14 +4149,14 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_UIUtils(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_BSFixedStringCS_char(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_UIUtils
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSFixedStringCS_char
 
 // @f4 0x1412c4e60
 namespace ns_Scaleform_UTF8Util_DecodeNextChar {
@@ -4213,7 +4213,7 @@ void BSTArray_NiPointer_Actor_BSTArrayHeapAllocator_DestructItems(RefPointerArra
 }   // namespace ns_BSTArray_NiPointer_Actor_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x1412c4f10
-namespace ns_BSTScatterTableKernel_GetAt_UIUtils_2 {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedStringCS_char_UIUtils_2 {
 struct HashNode
 {
     void* key;
@@ -4234,7 +4234,7 @@ struct KeyReference
     void* pointer;
 };
 
-HashNode* BSTScatterTableKernel_GetAt_UIUtils_2(HashTable* table, HashNode* buckets, uint32_t hash, KeyReference* key)
+HashNode* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedStringCS_char_UIUtils_2(HashTable* table, HashNode* buckets, uint32_t hash, KeyReference* key)
 {
     HashNode* found = NULL;
     if (buckets != NULL)
@@ -4257,7 +4257,7 @@ HashNode* BSTScatterTableKernel_GetAt_UIUtils_2(HashTable* table, HashNode* buck
     }
     return found;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_UIUtils_2
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedStringCS_char_UIUtils_2
 
 // @f4 0x1412c4f70
 namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedStringCS_char {
@@ -4268,12 +4268,12 @@ typedef unsigned int uint32_t;
 typedef unsigned long long uint64_t;
 typedef unsigned char uint8_t;
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);  // the engine's hash of a 64-bit key
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);  // the engine's hash of a 64-bit key
 
 inline uint32_t HashKey(const uint64_t& key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, key, 0);
     return hash;
 }
 
@@ -4328,7 +4328,7 @@ bool ScatterTable::BSTScatterTableBase_GetAtImpl_BSFixedStringCS_char(const uint
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedStringCS_char
 
 // @f4 0x1412c5020
-namespace ns_BSTScatterTableKernel_GetNewEntry_UIUtils {
+namespace ns_BSTScatterTableKernel_GetNewEntry_BSFixedStringCS_char {
 // BSTScatterTableEntry<BSFixedStringCS, char>: one slot of the hash table.
 struct BSFixedStringCSCharEntry {
     void* key;
@@ -4363,7 +4363,7 @@ BSFixedStringCSCharEntry* BSFixedStringCSCharEntryKernel::GetNewEntry(BSFixedStr
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_UIUtils
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSFixedStringCS_char
 
 // @f4 0x1412c5100
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedStringCS_char {
@@ -4386,7 +4386,7 @@ int MainStatusHandler_ProcessEvent_UIUtils(void* self, const int* status)
 }   // namespace ns_MainStatusHandler_ProcessEvent_UIUtils
 
 // @f4 0x1412c51b0
-namespace ns_BSTScatterTableBase_Rehash_UIUtils {
+namespace ns_BSTScatterTableBase_Rehash_BSFixedStringCS_char {
 struct MemoryManager
 {
 	uint8_t unk00[0x10];
@@ -4416,11 +4416,11 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, void* key, uint32_t seed);
-void BSTScatterTableKernel_SetAt_UIUtils_2(ScatterTable* table, ScatterEntry* entries, uint32_t hash, ScatterEntry* entry);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
+void BSTScatterTableKernel_SetAt_BSFixedStringCS_char_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t hash, ScatterEntry* entry);
 
 // Doubles the table (8 entries when empty) and re-inserts every used entry.
-void BSTScatterTableBase_Rehash_UIUtils(ScatterTable* table)
+void BSTScatterTableBase_Rehash_BSFixedStringCS_char(ScatterTable* table)
 {
 	uint32_t oldCapacity = table->capacity;
 	ScatterEntry* oldEntries = table->entries;
@@ -4452,8 +4452,8 @@ void BSTScatterTableBase_Rehash_UIUtils(ScatterTable* table)
 		if (entry->next)
 		{
 			uint32_t hash;
-			BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, entry->key, 0);
-			BSTScatterTableKernel_SetAt_UIUtils_2(table, table->entries, hash, entry);
+			BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
+			BSTScatterTableKernel_SetAt_BSFixedStringCS_char_BSTScatterTableHeapAllocator(table, table->entries, hash, entry);
 		}
 		++entry;
 	}
@@ -4461,10 +4461,10 @@ void BSTScatterTableBase_Rehash_UIUtils(ScatterTable* table)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_UIUtils
+}   // namespace ns_BSTScatterTableBase_Rehash_BSFixedStringCS_char
 
 // @f4 0x1412c52d0
-namespace ns_BSTScatterTableKernel_SetAt_UIUtils_2 {
+namespace ns_BSTScatterTableKernel_SetAt_BSFixedStringCS_char_BSTScatterTableHeapAllocator {
 struct HashEntry
 {
     uint64_t key;
@@ -4481,10 +4481,10 @@ struct HashTable
     HashEntry* chainEnd;
 };
 
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_UIUtils(HashTable* table, HashEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t key, uint32_t seed);
+extern HashEntry* BSTScatterTableKernel_GetNewEntry_BSFixedStringCS_char(HashTable* table, HashEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-bool BSTScatterTableKernel_SetAt_UIUtils_2(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
+bool BSTScatterTableKernel_SetAt_BSFixedStringCS_char_BSTScatterTableHeapAllocator(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
 {
     bool inserted = false;
     if (entries) {
@@ -4494,9 +4494,9 @@ bool BSTScatterTableKernel_SetAt_UIUtils_2(HashTable* table, HashEntry* entries,
             bucket->next = table->chainEnd;
             --table->freeCount;
         } else {
-            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_UIUtils(table, entries);
+            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSFixedStringCS_char(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), entry, sizeof(*entry));
@@ -4515,10 +4515,10 @@ bool BSTScatterTableKernel_SetAt_UIUtils_2(HashTable* table, HashEntry* entries,
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_UIUtils_2
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSFixedStringCS_char_BSTScatterTableHeapAllocator
 
 // @f4 0x1412c5420
-namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedStringCS_char {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedStringCS_char_BSTScatterTableHeapAllocator {
 struct HashMap
 {
     uint64_t unk00;
@@ -4528,20 +4528,20 @@ struct HashMap
     void* entries;  // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_UIUtils(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_UIUtils(HashMap* map);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_BSFixedStringCS_char_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
+void BSTScatterTableBase_Rehash_BSFixedStringCS_char(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_BSFixedStringCS_char(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_BSFixedStringCS_char_BSTScatterTableHeapAllocator(HashMap* map, void** key, void** value)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_UIUtils(map, map->entries, keyHash, key, value, &result))
-        BSTScatterTableBase_Rehash_UIUtils(map);
+    while (!BSTScatterTableKernel_SetAt_BSFixedStringCS_char_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
+        BSTScatterTableBase_Rehash_BSFixedStringCS_char(map);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedStringCS_char
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedStringCS_char_BSTScatterTableHeapAllocator
 
 // @f4 0x1412c5650
 namespace ns_std_basic_string_find_first_of {
@@ -4578,7 +4578,7 @@ size_t std_basic_string_find_first_of(const StringSearchView* text, char charact
 
 // @f4 0x1412c5700
 namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_substr {
-void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(char*, void*);
+void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(char*, void*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 char* std_basic_string_char_std_char_traits_char_std_allocator_char_substr(void* p0, char* p1)
@@ -4586,7 +4586,7 @@ char* std_basic_string_char_std_char_traits_char_std_allocator_char_substr(void*
     *reinterpret_cast<char**>((p1 + 0x18)) = reinterpret_cast<char*>(0xF);
     *reinterpret_cast<char**>((p1 + 0x10)) = 0;
     *reinterpret_cast<uint8_t*>(p1) = 0x0;
-    std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(p1, p0);
+    std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(p1, p0);
     return p1;
 }
 }   // namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_substr
@@ -4639,92 +4639,92 @@ void InitIdentityMatrix()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_UIUtils
 
 // @f4 0x142ad1720
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_UIUtils {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_UIUtils {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_UIUtils();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_UIUtils();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_UIUtils()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_UIUtils()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_UIUtils);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_UIUtils);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_UIUtils
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_UIUtils
 
 // @f4 0x142ad1730
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_UIUtils_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_UIUtils {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_UIUtils_2();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_UIUtils();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_UIUtils_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_UIUtils()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_UIUtils_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_UIUtils);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_UIUtils_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_UIUtils
 
 // @f4 0x142ad1740
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_UIUtils_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_UIUtils {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_UIUtils_3();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_UIUtils();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_UIUtils_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_UIUtils()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_UIUtils_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_UIUtils);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_UIUtils_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_UIUtils
 
 // @f4 0x142ad1750
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_UIUtils_4 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_UIUtils {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_UIUtils_4();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_UIUtils();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_UIUtils_4()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_UIUtils()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_UIUtils_4);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_UIUtils);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_UIUtils_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_UIUtils
 
 // @f4 0x142ad1760
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_UIUtils_5 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_UIUtils {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_UIUtils_5();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_UIUtils();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_UIUtils_5()
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_UIUtils()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_UIUtils_5);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_UIUtils);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_UIUtils_5
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_UIUtils
 
 // @f4 0x142ad1770
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_UIUtils_6 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_UIUtils {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_UIUtils_6();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_UIUtils();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_UIUtils_6()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_UIUtils()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_UIUtils_6);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_UIUtils);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_UIUtils_6
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_UIUtils
 
 // @f4 0x142ad1780
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_UIUtils_7 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_UIUtils {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_UIUtils_7();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_UIUtils();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_UIUtils_7()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_UIUtils()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_UIUtils_7);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_UIUtils);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_UIUtils_7
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_UIUtils
 
 // @f4 0x142ad1790
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_UIUtils_8 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_UIUtils {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_UIUtils_8();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_UIUtils();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_UIUtils_8()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_UIUtils()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_UIUtils_8);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_UIUtils);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_UIUtils_8
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_UIUtils
 
 // @f4 0x142ad17a0
 namespace ns_init_UIUtils_ButtonCodeToCharMap {
@@ -4763,11 +4763,11 @@ void init_DEG_1_UIUtils()
 // @f4 0x142ad17f0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_UIUtils {
 extern unsigned char EmptyIdentifierSC_UIUtils[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_UIUtils()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_UIUtils, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_UIUtils, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_UIUtils
 
@@ -4789,7 +4789,7 @@ int init_StatusHandler_UIUtils()
 
 // @f4 0x142ad1820
 namespace ns_init_UIUtils_boundMax {
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 extern float UIUtils_boundMax;
@@ -4798,7 +4798,7 @@ extern float UIUtils_boundMax_z;
 
 void init_UIUtils_boundMax()
 {
-    UIUtils_boundMax = NiPoint3_ZERO_2;
+    UIUtils_boundMax = NiPoint3_ZERO;
     UIUtils_boundMax_y = NiPoint3_ZERO_y;
     UIUtils_boundMax_z = NiPoint3_ZERO_z;
 }
@@ -4806,7 +4806,7 @@ void init_UIUtils_boundMax()
 
 // @f4 0x142ad1860
 namespace ns_init_UIUtils_boundMin {
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 extern float UIUtils_boundMin;
@@ -4815,7 +4815,7 @@ extern float UIUtils_boundMin_z;
 
 void init_UIUtils_boundMin()
 {
-    UIUtils_boundMin = NiPoint3_ZERO_2;
+    UIUtils_boundMin = NiPoint3_ZERO;
     UIUtils_boundMin_y = NiPoint3_ZERO_y;
     UIUtils_boundMin_z = NiPoint3_ZERO_z;
 }
@@ -4868,7 +4868,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_UIUtils()
 
 // @f4 0x142ad1920
 namespace ns_init_UIUtils_hitPos {
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 extern float UIUtils_hitPos;
@@ -4877,7 +4877,7 @@ extern float UIUtils_hitPos_z;
 
 void init_UIUtils_hitPos()
 {
-    UIUtils_hitPos = NiPoint3_ZERO_2;
+    UIUtils_hitPos = NiPoint3_ZERO;
     UIUtils_hitPos_y = NiPoint3_ZERO_y;
     UIUtils_hitPos_z = NiPoint3_ZERO_z;
 }
@@ -5023,12 +5023,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -5040,85 +5040,85 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_UIUtils
 
 // @f4 0x142bf6a40
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_UIUtils {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_UIUtils {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_UIUtils()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_UIUtils()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_UIUtils
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_UIUtils
 
 // @f4 0x142bf6a50
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_UIUtils_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_UIUtils {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_UIUtils_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_UIUtils()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_UIUtils_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_UIUtils
 
 // @f4 0x142bf6a60
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_UIUtils_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_UIUtils {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_UIUtils_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_UIUtils()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_UIUtils_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_UIUtils
 
 // @f4 0x142bf6a70
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_UIUtils_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_UIUtils {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_UIUtils_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_UIUtils()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_UIUtils_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_UIUtils
 
 // @f4 0x142bf6a80
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_UIUtils_5 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_UIUtils {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_UIUtils_5()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_UIUtils()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_UIUtils_5
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_UIUtils
 
 // @f4 0x142bf6a90
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_UIUtils_6 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_UIUtils {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_UIUtils_6()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_UIUtils()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_UIUtils_6
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_UIUtils
 
 // @f4 0x142bf6aa0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_UIUtils_7 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_UIUtils {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_UIUtils_7()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_UIUtils()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_UIUtils_7
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_UIUtils
 
 // @f4 0x142bf6ab0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_UIUtils_8 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_UIUtils {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_UIUtils_8()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_UIUtils()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_UIUtils_8
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_UIUtils
 
 // @f4 0x142bf6ac0
 namespace ns_atexit_UIUtils_ButtonCodeToCharMap {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char UIUtils_ButtonCodeToCharMap_at_8;
-void BSTScatterTableBase_dtor_UIUtils(void *object);
+void BSTScatterTableBase_dtor_BSFixedStringCS_char(void *object);
 
-void atexit_UIUtils_ButtonCodeToCharMap() { BSTScatterTableBase_dtor_UIUtils(&UIUtils_ButtonCodeToCharMap_at_8); }
+void atexit_UIUtils_ButtonCodeToCharMap() { BSTScatterTableBase_dtor_BSFixedStringCS_char(&UIUtils_ButtonCodeToCharMap_at_8); }
 }   // namespace ns_atexit_UIUtils_ButtonCodeToCharMap
 
 // @f4 0x142bf6ad0

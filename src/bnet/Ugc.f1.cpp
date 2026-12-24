@@ -352,7 +352,7 @@ extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);     // bnet free hoo
 extern void* bnet_Logger_s_logFct;              // logger instance
 extern int32_t bnet_Logger_s_minSeverity;            // minimum logged severity
 extern int32_t bnet_Logger_s_maxDetail;            // meaning unknown, tested against 0 before logging
-extern const char string_2710[];
+extern const char str_FixedString_Warning_s_Add_BNET_FIXED_STR[];
 
 uint64_t bnet_impl_StringUtil_CodePointLength_char(const char* pText);   // string length
 
@@ -393,7 +393,7 @@ public:
     {
         if (!pText) {
             if (bnet_Logger_s_logFct != 0 && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0)
-                Logger::Log<BdkMemoryLogT>((LoggerSeverity)4, string_2710, "Appending FixedString with nullptr");
+                Logger::Log<BdkMemoryLogT>((LoggerSeverity)4, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Appending FixedString with nullptr");
         } else {
             Append(pText, bnet_impl_StringUtil_CodePointLength_char(pText));
         }
@@ -417,9 +417,9 @@ enum BNetError : int;
 
 // The symbol map binds the UgcQueryRequest constructor (0x14263de70, vtable ??_7UgcQueryRequest@bnet@@6B@)
 // under this alias with integer parameters.
-class C_14263de70 {
+class LocalC {
 public:
-    C_14263de70(__int64 iContext, __int64 iTag, __int64 iPath, int iMode, __int64 iCallback);
+    LocalC(__int64 iContext, __int64 iTag, __int64 iPath, int iMode, __int64 iCallback);
 };
 
 namespace bnet {
@@ -456,14 +456,14 @@ public:
 
 class Network {
 public:
-    AsyncOperationProxy Push(UniquePtr<C_14263de70>& kRequest);
+    AsyncOperationProxy Push(UniquePtr<LocalC>& kRequest);
 };
 }
 
 struct RequestTag {};   // guessed: empty argument passed by address to the request constructor
 
 extern bnet::Network* bnet_g_bnet;   // bnet network singleton
-bnet::UniquePtr<C_14263de70> bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest(C_14263de70* pRequest);
+bnet::UniquePtr<LocalC> bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest(LocalC* pRequest);
 
 typedef bnet::_impl::_detail::FixedString<char, 1024, true, true, bnet::_impl::StdAllocator<char> > UrlString;
 
@@ -476,7 +476,7 @@ bnet::AsyncOperationProxy FollowUgcAuthorById(__int64 iContext, const char* pUse
     const char* pPath = kPath.c_str();
     RequestTag kTag;
     return bnet_g_bnet->Push(bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest(new (bnet_impl_Memory_s_allocator(0x22668))
-        C_14263de70(iContext, (__int64)&kTag, (__int64)pPath, 1, iCallback)));
+        LocalC(iContext, (__int64)&kTag, (__int64)pPath, 1, iCallback)));
 }
 }   // namespace ns_bnet_Ugc_FollowAuthorFromUserId
 
@@ -487,7 +487,7 @@ extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);     // bnet free hoo
 extern void* bnet_Logger_s_logFct;              // logger instance
 extern int32_t bnet_Logger_s_minSeverity;            // minimum logged severity
 extern int32_t bnet_Logger_s_maxDetail;            // meaning unknown, tested against 0 before logging
-extern const char string_2710[];
+extern const char str_FixedString_Warning_s_Add_BNET_FIXED_STR[];
 
 uint64_t bnet_impl_StringUtil_CodePointLength_char(const char* pText);   // string length
 
@@ -528,7 +528,7 @@ public:
     {
         if (!pText) {
             if (bnet_Logger_s_logFct != 0 && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0)
-                Logger::Log<BdkMemoryLogT>((LoggerSeverity)4, string_2710, "Appending FixedString with nullptr");
+                Logger::Log<BdkMemoryLogT>((LoggerSeverity)4, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Appending FixedString with nullptr");
         } else {
             Append(pText, bnet_impl_StringUtil_CodePointLength_char(pText));
         }
@@ -552,9 +552,9 @@ enum BNetError : int;
 
 // The symbol map binds the UgcQueryRequest constructor (0x14263de70, vtable ??_7UgcQueryRequest@bnet@@6B@)
 // under this alias with integer parameters.
-class C_14263de70 {
+class LocalC {
 public:
-    C_14263de70(__int64 iContext, __int64 iTag, __int64 iPath, int iMode, __int64 iCallback);
+    LocalC(__int64 iContext, __int64 iTag, __int64 iPath, int iMode, __int64 iCallback);
 };
 
 namespace bnet {
@@ -591,14 +591,14 @@ public:
 
 class Network {
 public:
-    AsyncOperationProxy Push(UniquePtr<C_14263de70>& kRequest);
+    AsyncOperationProxy Push(UniquePtr<LocalC>& kRequest);
 };
 }
 
 struct RequestTag {};   // guessed: empty argument passed by address to the request constructor
 
 extern bnet::Network* bnet_g_bnet;   // bnet network singleton
-bnet::UniquePtr<C_14263de70> bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest(C_14263de70* pRequest);
+bnet::UniquePtr<LocalC> bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest(LocalC* pRequest);
 
 typedef bnet::_impl::_detail::FixedString<char, 1024, true, true, bnet::_impl::StdAllocator<char> > UrlString;
 
@@ -611,7 +611,7 @@ bnet::AsyncOperationProxy FollowUgcAuthor(__int64 iContext, const char* pUserNam
     const char* pPath = kPath.c_str();
     RequestTag kTag;
     return bnet_g_bnet->Push(bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest(new (bnet_impl_Memory_s_allocator(0x22668))
-        C_14263de70(iContext, (__int64)&kTag, (__int64)pPath, 1, iCallback)));
+        LocalC(iContext, (__int64)&kTag, (__int64)pPath, 1, iCallback)));
 }
 }   // namespace ns_bnet_Ugc_FollowAuthorFromUsername
 
@@ -697,13 +697,13 @@ public:
 }
 
 // The map binds the UgcQueryRequest constructor under this alias.
-class C_14263de70 {
+class LocalC {
 public:
-    C_14263de70(__int64 user, __int64 context, __int64 path, int mode, __int64 callback);
+    LocalC(__int64 user, __int64 context, __int64 path, int mode, __int64 callback);
 };
 
 namespace bnet {
-typedef C_14263de70 UgcQueryRequest;
+typedef LocalC UgcQueryRequest;
 class BaseHttpRequest;
 
 template <class T> class UniquePtr {
@@ -824,13 +824,13 @@ public:
 }
 
 // The map binds the UgcQueryRequest constructor under this alias.
-class C_14263de70 {
+class LocalC {
 public:
-    C_14263de70(__int64 user, __int64 context, __int64 path, int mode, __int64 callback);
+    LocalC(__int64 user, __int64 context, __int64 path, int mode, __int64 callback);
 };
 
 namespace bnet {
-typedef C_14263de70 UgcQueryRequest;
+typedef LocalC UgcQueryRequest;
 class BaseHttpRequest;
 
 template <class T> class UniquePtr {

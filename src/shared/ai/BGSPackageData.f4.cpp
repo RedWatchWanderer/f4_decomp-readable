@@ -9,19 +9,19 @@
 
 // @f4 0x1406a9970
 namespace ns_BGSPackageDataRefOLD_AllocateLocation {
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 extern const float fAIDistanceRadiusMinLocation_uValue_str;
 
 enum MEM_CONTEXT { kPackageLocationMemory = 0x70 };
 
 class AutoMemContext {
 public:
-    AutoMemContext(MEM_CONTEXT context, bool, const char*, int) : previous(etMemContextS_2)
+    AutoMemContext(MEM_CONTEXT context, bool, const char*, int) : previous(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
 
-    ~AutoMemContext() { etMemContextS_2 = previous; }
+    ~AutoMemContext() { etMemContextS = previous; }
 
 private:
     unsigned int previous;
@@ -366,65 +366,65 @@ void BGSPackageDataLocation::RemapInterruptData(PACK_INTERRUPT_TARGET, PACK_INTE
 }   // namespace ns_BGSPackageDataLocation_RemapInterruptData
 
 // @f4 0x1406ab230
-namespace ns_BGSPackageDataPointerTemplate_ctor_BGSPackageData_2 {
+namespace ns_BGSPackageDataPointerTemplate_ctor_IPackageDataAIWorldLocationHandle {
 // addr: 0x1406ab230
 // src: PC_PDB_2019 0x1406ab230
 // src: public symbol name, PC_PDB_2019 0x1406ab230
 // BGSPackageDataPointerTemplate<IPackageDataAIWorldLocationHandle,PackageLocation,kPackageDataLocationTypeName> constructor
 
 // BSFixedString
-struct BSFixedString_1406ab230 {
+struct LocalBSFixedString {
     uint64_t data;
 
     // constructor body
-    void BSFixedString_ctor_void();
+    void BSFixedString_ctor();
 
-    BSFixedString_1406ab230() // forwards to the constructor body
+    LocalBSFixedString() // forwards to the constructor body
     {
-        BSFixedString_ctor_void();
+        BSFixedString_ctor();
     }
 };
 
 // PackageLocation
-struct PackageLocation_1406ab230;
+struct LocalPackageLocation;
 
 // PackageLocation constructor
-PackageLocation_1406ab230* PackageLocation_ctor_void(void* mem);
+LocalPackageLocation* PackageLocation_ctor(void* mem);
 
-struct BGSPackageDataPointerTemplate_1406ab230 {
+struct LocalBGSPackageDataPointerTemplate {
     void* vtableAIWorldLocationHandle;
     void* vtablePackageData;
     uint64_t name;
-    PackageLocation_1406ab230* Pointer;
+    LocalPackageLocation* Pointer;
 };
 
 extern "C" {
 extern char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void* BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable[];
-extern void* BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable_2[];
+extern void* BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable_IAIWorldLocationHandle[];
+extern void* BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable_IPackageData[];
 extern void* BGSPackageDataPointerTemplate_vftable[];
 extern void* BGSPackageDataPointerTemplate_vftable_2[];
 void MemoryManager_UpdateInitState(char* name, uint32_t* state);
 void* MemoryManager_Allocate(char* manager, uint64_t size, uint32_t alignment, bool aligned);
 }
 
-BGSPackageDataPointerTemplate_1406ab230* BGSPackageDataPointerTemplate_ctor_BGSPackageData_2(BGSPackageDataPointerTemplate_1406ab230* self)
+LocalBGSPackageDataPointerTemplate* BGSPackageDataPointerTemplate_ctor_IPackageDataAIWorldLocationHandle(LocalBGSPackageDataPointerTemplate* self)
 {
-    self->vtableAIWorldLocationHandle = BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable;
-    self->vtablePackageData = BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable_2;
+    self->vtableAIWorldLocationHandle = BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable_IAIWorldLocationHandle;
+    self->vtablePackageData = BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable_IPackageData;
     self->name = 1;
-    new (&self->name) BSFixedString_1406ab230;
+    new (&self->name) LocalBSFixedString;
     self->vtableAIWorldLocationHandle = BGSPackageDataPointerTemplate_vftable;
     self->vtablePackageData = BGSPackageDataPointerTemplate_vftable_2;
     self->Pointer = 0;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x20, 0, false);
-    self->Pointer = mem ? PackageLocation_ctor_void(mem) : 0;
+    self->Pointer = mem ? PackageLocation_ctor(mem) : 0;
     return self;
 }
-}   // namespace ns_BGSPackageDataPointerTemplate_ctor_BGSPackageData_2
+}   // namespace ns_BGSPackageDataPointerTemplate_ctor_IPackageDataAIWorldLocationHandle
 
 // @f4 0x1406ab760
 namespace ns_BGSNamedPackageData_IPackageData_dtor {
@@ -463,7 +463,7 @@ void BGSNamedPackageData_IPackageData_dtor(BGSNamedPackageData<IPackageData>* se
 }   // namespace ns_BGSNamedPackageData_IPackageData_dtor
 
 // @f4 0x1406ab7f0
-namespace ns_BGSPackageDataBasicTemplate_dtor_BGSPackageData {
+namespace ns_BGSPackageDataBasicTemplate_dtor_IAITarget {
 // An interned string handle.  src: modding community (BSFixedString)
 class BSFixedString {
 public:
@@ -503,10 +503,10 @@ BGSNamedPackageData<T>::~BGSNamedPackageData() {
 }
 
 template class BGSNamedPackageData<IAITarget>;
-}   // namespace ns_BGSPackageDataBasicTemplate_dtor_BGSPackageData
+}   // namespace ns_BGSPackageDataBasicTemplate_dtor_IAITarget
 
 // @f4 0x1406ab840
-namespace ns_BGSPackageDataBasicTemplate_dtor_BGSPackageData_2 {
+namespace ns_BGSPackageDataBasicTemplate_dtor_int {
 // Destructor body of BGSNamedPackageData<IPackageData> (src: RTTI vtable names).
 
 class BSFixedString
@@ -543,10 +543,10 @@ void BGSPackageDataBasicTemplate_dtor(BGSNamedPackageData<IPackageData>* a_this)
 {
     a_this->BGSNamedPackageData<IPackageData>::~BGSNamedPackageData();
 }
-}   // namespace ns_BGSPackageDataBasicTemplate_dtor_BGSPackageData_2
+}   // namespace ns_BGSPackageDataBasicTemplate_dtor_int
 
 // @f4 0x1406ab9c0
-namespace ns_BGSPackageDataSaveableTemplate_dtor_BGSPackageData {
+namespace ns_BGSPackageDataSaveableTemplate_dtor_int {
 // The engine's shared string handle; its destructor is bound in the shared symbol map.  src: symbol map
 class BSFixedString {
 public:
@@ -573,16 +573,16 @@ public:
     BSFixedString name;
 };
 
-// BGSPackageDataSaveableTemplate_dtor_BGSPackageData: a second copy of the BGSNamedPackageData<IPackageData> destructor (the named one is bound to
+// BGSPackageDataSaveableTemplate_dtor_int: a second copy of the BGSNamedPackageData<IPackageData> destructor (the named one is bound to
 // 0x1406ab880).  src: RTTI (vtable of the class), placeholder name
-void BGSPackageDataSaveableTemplate_dtor_BGSPackageData(BGSNamedPackageData<IPackageData>* self)
+void BGSPackageDataSaveableTemplate_dtor_int(BGSNamedPackageData<IPackageData>* self)
 {
     self->BGSNamedPackageData<IPackageData>::~BGSNamedPackageData();
 }
-}   // namespace ns_BGSPackageDataSaveableTemplate_dtor_BGSPackageData
+}   // namespace ns_BGSPackageDataSaveableTemplate_dtor_int
 
 // @f4 0x1406aba00
-namespace ns_BGSPackageDataSaveableTemplate_dtor_BGSPackageData_2 {
+namespace ns_BGSPackageDataSaveableTemplate_dtor_float {
 // The engine's shared string handle; its destructor is bound in the shared symbol map.  src: symbol map
 class BSFixedString {
 public:
@@ -609,13 +609,13 @@ public:
     BSFixedString name;
 };
 
-// BGSPackageDataSaveableTemplate_dtor_BGSPackageData_2: a second copy of the BGSNamedPackageData<IPackageData> destructor (the named one is bound to
+// BGSPackageDataSaveableTemplate_dtor_float: a second copy of the BGSNamedPackageData<IPackageData> destructor (the named one is bound to
 // 0x1406ab880).  src: RTTI (vtable of the class), placeholder name
-void BGSPackageDataSaveableTemplate_dtor_BGSPackageData_2(BGSNamedPackageData<IPackageData>* self)
+void BGSPackageDataSaveableTemplate_dtor_float(BGSNamedPackageData<IPackageData>* self)
 {
     self->BGSNamedPackageData<IPackageData>::~BGSNamedPackageData();
 }
-}   // namespace ns_BGSPackageDataSaveableTemplate_dtor_BGSPackageData_2
+}   // namespace ns_BGSPackageDataSaveableTemplate_dtor_float
 
 // @f4 0x1406abac0
 namespace ns_BGSPackageDataBool_dtor {

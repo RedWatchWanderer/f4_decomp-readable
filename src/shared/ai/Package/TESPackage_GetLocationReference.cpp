@@ -53,7 +53,7 @@ class AIProcess {
 public:
   RefHandle GetGenericLocation() const throw();
 };
-extern TESPackage *AIProcess_GetPackageThatIsRunning_AIProcess_2(AIProcess *) throw();
+extern TESPackage *AIProcess_GetPackageThatIsRunning_2(AIProcess *) throw();
 class Actor : public TESObjectREFR {
 public:
   char actorState[0x300 - 0x30];
@@ -76,15 +76,15 @@ struct HandleEntry {
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-struct SmartPtr_14000ac90;
-bool ResolveHandle_14000ac90(const unsigned *, SmartPtr_14000ac90 &) throw();
-struct SmartPtr_14000ac90 {
+struct SmartPtr;
+bool ResolveHandle(const unsigned *, SmartPtr &) throw();
+struct SmartPtr {
   TESObjectREFR *p;
-  SmartPtr_14000ac90(const unsigned *ahHandle) : p(0) {
-    ResolveHandle_14000ac90(ahHandle, *this);
+  SmartPtr(const unsigned *ahHandle) : p(0) {
+    ResolveHandle(ahHandle, *this);
   }
-  SmartPtr_14000ac90() : p(0) {}
-  ~SmartPtr_14000ac90() throw() {
+  SmartPtr() : p(0) {}
+  ~SmartPtr() throw() {
     if (p)
       p->ReleaseHandleRef();
   }
@@ -100,8 +100,8 @@ struct SmartPtr_14000ac90 {
   }
 };
 
-inline bool ResolveHandle_14000ac90(const unsigned *ahHandle,
-                                    SmartPtr_14000ac90 &out) throw() {
+inline bool ResolveHandle(const unsigned *ahHandle,
+                                    SmartPtr &out) throw() {
   if (*ahHandle) {
     unsigned index = *ahHandle & 0x1fffff;
     unsigned age = *ahHandle & 0x3e00000;
@@ -146,8 +146,8 @@ TESObjectREFR *TESPackage::GetLocationReference(Actor *apActor) {
     case objectID:
     case objectType:
       if (apActor && apActor->pCurrentProcess &&
-          AIProcess_GetPackageThatIsRunning_AIProcess_2(apActor->pCurrentProcess) == this) {
-        SmartPtr_14000ac90 spref(
+          AIProcess_GetPackageThatIsRunning_2(apActor->pCurrentProcess) == this) {
+        SmartPtr spref(
             apActor->pCurrentProcess->GetGenericLocation().Raw());
         result = spref.p;
         if (!result)
@@ -158,17 +158,17 @@ TESObjectREFR *TESPackage::GetLocationReference(Actor *apActor) {
     case referenceAlias:
     case collectionAlias: {
       TESQuest *quest = pOwnerQuest;
-      SmartPtr_14000ac90 spref;
+      SmartPtr spref;
       if (quest) {
         if (loc->GetLocType() == locationAlias) {
           BGSLocation *location = quest->GetAliasedLoc(loc->uiAliasID);
           if (location) {
             RefHandle marker = location->hWorldLocMarker;
-            ResolveHandle_14000ac90(&marker.handle, spref);
+            ResolveHandle(&marker.handle, spref);
             result = spref.p;
           }
         } else if (loc->GetLocType() == collectionAlias) {
-          ResolveHandle_14000ac90(
+          ResolveHandle(
               quest
                   ->GetAliasCollectionRef(loc->uiAliasID,
                                           loc->uiRefCollectionIndex)
@@ -176,7 +176,7 @@ TESObjectREFR *TESPackage::GetLocationReference(Actor *apActor) {
               spref);
           result = spref.p;
         } else if (loc->GetLocType() == referenceAlias) {
-          ResolveHandle_14000ac90(quest->GetAliasedRef(loc->uiAliasID).Raw(),
+          ResolveHandle(quest->GetAliasedRef(loc->uiAliasID).Raw(),
                                   spref);
           result = spref.p;
         }

@@ -176,8 +176,8 @@ struct AddModVisitor {
   ExamineMenu *menu;
   bool *found;
 };
-extern int lambda_fe293f0f_operator_call(const ModChoiceVisitor *, ModChoiceData *);
-extern int lambda_b7609155_operator_call(const ModChoiceVisitor *, BGSInventoryItem *);
+extern int ExamineMenu_lambda_fe293f0f_operator_call(const ModChoiceVisitor *, ModChoiceData *);
+extern int ExamineMenu_lambda_b7609155_operator_call(const ModChoiceVisitor *, BGSInventoryItem *);
 extern void TESContainer_ForEachContainerObject_lambda_57f086bd(TESContainer *, const ContainerVisitor &);
 extern void BGSObjectInstanceExtra_ForEachModIndexData_lambda_ad144527(void *, const ModDataVisitor &);
 extern void BSTArray_ForEach_lambda_d9ec4a83(EntryArray<ModChoiceData> *,
@@ -293,7 +293,7 @@ void ExamineMenu::UpdateModChoiceList() {
       ModChoiceVisitor visit = {
           this, &entryList, &pmodextra, &iselectedIndex, &iindex, &modFound};
       for (ModChoiceData &it : ModChoiceArray)
-        if (lambda_fe293f0f_operator_call(&visit, &it) != 1)
+        if (ExamineMenu_lambda_fe293f0f_operator_call(&visit, &it) != 1)
           break;
     }
     {
@@ -302,7 +302,7 @@ void ExamineMenu::UpdateModChoiceList() {
       if (BGSInventoryList *list = spSharedContainerRef->pInventoryList) {
         ReadLock read(&list->rwLock);
         for (BGSInventoryItem &it : list->items)
-          if (lambda_b7609155_operator_call(&visit, &it) != 1)
+          if (ExamineMenu_lambda_b7609155_operator_call(&visit, &it) != 1)
             break;
       } else if (TESContainer *container =
                      TESObjectREFR_HasContainer(spSharedContainerRef)) {

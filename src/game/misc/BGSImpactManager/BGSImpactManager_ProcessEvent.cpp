@@ -154,7 +154,7 @@ struct GatherFootsteps {
 };
 extern void BipedAnim_ForEachBipedObject_lambda_63bfefe3(BipedAnim *, const GatherFootsteps &);
 extern BGSDefaultObjectManager &BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-extern unsigned DetermineMovementMode_Actor(const Actor &);
+extern unsigned DetermineMovementMode(const Actor &);
 extern BGSFootstep *BGSFootstepSet_FindFootstep(const BGSFootstepSet *, unsigned, const BSFixedString &);
 extern BGSImpactData *BGSImpactDataSet_GetImpactData_BGSMaterialType(BGSImpactDataSet *, const BGSMaterialType *);
 extern bool BGSImpactManager_PlayImpactDataSounds(BGSImpactManager *, BGSImpactManager::ImpactSoundData &,
@@ -189,7 +189,7 @@ BSEventNotifyControl BGSImpactManager::ProcessEvent(const BGSFootstepEvent &aEvt
           footstepSetA.Append(fallback);
       }
       if (footstepSetA.size) {
-        unsigned mode = DetermineMovementMode_Actor(*spstepper.m_pObject);
+        unsigned mode = DetermineMovementMode(*spstepper.m_pObject);
         {
           typedef FootstepArray::iterator It;
           BGSFootstepSet **start = static_cast<BGSFootstepSet **>(footstepSetA.data);

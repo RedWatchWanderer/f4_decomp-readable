@@ -644,8 +644,8 @@ struct png_struct_def
 
 // src: libpng 1.5.13 pngwutil.c
 /* libpng declares png_write_filtered_row static (file-local); the game calls it out of line, so it is declared here without static, because C cannot declare a static function without its body. */
-// png_write_filtered_row (src: libpng 1.5.13 pngwutil.c), declared and called through its placeholder png_write_filtered_row_2: the shared symbol map does not name it
-void png_write_filtered_row_2(png_structp png_ptr, png_bytep filtered_row,
+// png_write_filtered_row (src: libpng 1.5.13 pngwutil.c), declared and called through its placeholder png_write_filtered_row: the shared symbol map does not name it
+void png_write_filtered_row(png_structp png_ptr, png_bytep filtered_row,
    png_size_t row_bytes);
 #define PNG_MAXSUM (((png_uint_32)(-1)) >> 1)
 #define PNG_HISHIFT 10
@@ -1302,7 +1302,7 @@ png_write_find_filter(png_structp png_ptr, png_row_infop row_info)
 #endif /* PNG_WRITE_FILTER_SUPPORTED */
 
    /* Do the actual writing of the filtered row data from the chosen filter. */
-   png_write_filtered_row_2(png_ptr, best_row, row_info->rowbytes+1);
+   png_write_filtered_row(png_ptr, best_row, row_info->rowbytes+1);
 
 #ifdef PNG_WRITE_FILTER_SUPPORTED
 #ifdef PNG_WRITE_WEIGHTED_FILTER_SUPPORTED

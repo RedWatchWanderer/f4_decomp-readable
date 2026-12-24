@@ -1,10 +1,16 @@
 // Functions of shared/ai/BGSProcedureRange in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3MATH_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <math.h>
 #include "BSTArray.h"
 #include <new>
+#include "Actor.h"
+#include "NiTransform.h"
 
 // @f4 0x1400178d0
 namespace ns_BGSProcedureRange_UpdateSpeed {
@@ -22,7 +28,7 @@ public:
   IMovementState movementState;
 };
 extern bool Actor_IsPathing(const Actor *self) throw();
-extern float CalculateRangingSpeed_Actor_Actor_float_float_bool(Actor &arActor, const Actor &arLeader,
+extern float CalculateRangingSpeed(Actor &arActor, const Actor &arLeader,
                            float aDeltaTime, float afDistanceToRangeTarget,
                            bool aActorWasVisible) throw();
 
@@ -135,7 +141,7 @@ void BGSProcedureRange::UpdateSpeed(BGSProcessContext &arContext,
         fdist = sqrtf(afdistToIdealLocSqr);
       }
       pState->spSpeed->fSpeed =
-          CalculateRangingSpeed_Actor_Actor_float_float_bool(actor, arLeader, arContext.GetDeltaTime(), fdist,
+          CalculateRangingSpeed(actor, arLeader, arContext.GetDeltaTime(), fdist,
                         aActorWasVisible);
     } else {
       pState->spSpeed->fSpeed = 0.0f;
@@ -375,10 +381,10 @@ public:
     virtual void GetLoadedNavmeshes(Unknown_NavmeshArena& arNavmeshes);
 };
 
-extern Unknown_NavmeshManager* BSTSingletonSDMBase_pinstanceS_3;
+extern Unknown_NavmeshManager* BSTSingletonSDMBase_pinstanceS_Pathing;
 
 // The navmesh arena's destructor.  src: f4decomp_symbols.json (BSTObjectArena<BSTSmartPointer<BSNavmesh>,...>::~BSTObjectArena)
-void BSTObjectArena_dtor_BGSProcedureRange(Unknown_NavmeshArena* apArena) throw();
+void BSTObjectArena_dtor_BSNavmesh(Unknown_NavmeshArena* apArena) throw();
 extern uint64_t appTimer_uiLastTime;
 
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
@@ -452,7 +458,7 @@ void BGSProcedureRangeExecState::EnumerateWaypointsWithinCylinderForActor(const 
 {
     ValidWaypoints.Clear();
     Unknown_NavmeshArena loadedNavmeshes;
-    BSTSingletonSDMBase_pinstanceS_3->GetLoadedNavmeshes(loadedNavmeshes);
+    BSTSingletonSDMBase_pinstanceS_Pathing->GetLoadedNavmeshes(loadedNavmeshes);
     float fTime = static_cast<float>(appTimer_uiLastTime) * 0.001f;
     for (Unknown_NavmeshArena::const_iterator it = loadedNavmeshes.begin(), last = loadedNavmeshes.end(); it != last; ++it) {
         BSNavmesh* navmesh = (*it).get();
@@ -470,9 +476,179 @@ void BGSProcedureRangeExecState::EnumerateWaypointsWithinCylinderForActor(const 
             }
         }
     }
-    BSTObjectArena_dtor_BGSProcedureRange(&loadedNavmeshes);
+    BSTObjectArena_dtor_BSNavmesh(&loadedNavmeshes);
 }
 }   // namespace ns_BGSProcedureRangeExecState_EnumerateWaypointsWithinCylinderForActor
+
+// @f4 0x140019170
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_BGSProcedureRangeExecState_EvalWaypointForActor {
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3MATH_SPECIAL_MEMBERS
+
+class __declspec(align(16)) NiBound {
+public:
+  NiPoint3 m_kCenter;
+  union {
+    float m_fRadius;
+    int m_iRadiusAsInt;
+  };
+  NiBound(const NiPoint3 &center, float radius)
+      : m_kCenter(center), m_fRadius(radius) {}
+};
+class CFilter {
+public:
+  unsigned uiFilter;
+};
+
+// The two virtual calls use the actor as their first argument.
+struct ActorMethods {
+  void *prior[0xac];
+  void (*getLinearVelocity)(const Actor *, NiPoint3 &);
+  void *beforeEye[0xdd - 0xad];
+  float (*getCurrentEyeLevel)(const Actor *);
+};
+static inline const ActorMethods *methods(const Actor *actor) {
+  return *reinterpret_cast<const ActorMethods *const *>(actor);
+}
+// The member call passes the result buffer after the actor and returns it for the visibility test.
+extern CFilter *Actor_GetCollisionFilter(const Actor *self, CFilter *result);
+
+struct BSNavmeshWaypoint {
+  NiPoint3 Position;
+  unsigned short usTriangleIndex;
+  unsigned uiFlags;
+};
+class NiCamera;
+class BSSceneGraph {
+public:
+  char sceneData[0x140];
+  NiCamera *spCamera;
+};
+extern BSSceneGraph *Main_spWorldRoot;
+extern float fRangingComfortZoneFalloffDistanceSC_uValue_str, fRangingComfortZoneStartSC_uValue_str, fRangingComfortZoneEndSC_uValue_str, fRangingComfortZoneFarHScaleSC_uValue_str,
+    fRangingComfortZoneNearHScaleSC_uValue_str, fRangingStickyHScaleSC_uValue_str, fRangingLeaderLOSHScaleSC_uValue_str, fRangingTargetInCameraFrustumHScaleSC_uValue_str, fRangingTargetDirDoesNotCrossLeaderHScaleSC_uValue_str;
+extern bool IsStraightPathToPointClearForActor(const Actor *, const NiPoint3 &);
+extern bool TestLOS(const NiPoint3 &, const NiPoint3 &, const CFilter &);
+extern bool BoundInFrustum_NiBound_NiCamera(const NiBound &, NiCamera *);
+// The transform call takes the leader's movement state subobject.
+extern void IMovementState_GetTransform(const IMovementState *, NiTransform &);
+
+static inline float squaredLength(const NiPoint3 &v) {
+  return v.Dot(v);
+}
+static inline float ClampUnit(float value) {
+  if (value > 1.f)
+    return 1.f;
+  if (value < 0.f)
+    return 0.f;
+  return value;
+}
+
+class BGSProcedureRangeExecState {
+  char pathingState[0x78];
+  BSNavmeshWaypoint CurrentWaypoint;
+  char rangeState[0x6c];
+  TESObjectREFR *spLeaderRef;
+
+protected:
+  float EvalWaypointForActor(const Actor *const apActor,
+                             const BSNavmeshWaypoint &arWaypoint) const;
+};
+
+// src: PC_PDB_2019 0x140019170
+float BGSProcedureRangeExecState::EvalWaypointForActor(
+    const Actor *const apActor, const BSNavmeshWaypoint &arWaypoint) const {
+  Actor *leader =
+      spLeaderRef->cFormType == 0x41 ? static_cast<Actor *>(spLeaderRef) : 0;
+  float score = 0.f;
+  if (leader) {
+    NiPoint3 leaderPos = leader->data.Location, actorPos = apActor->data.Location,
+             targetPos = arWaypoint.Position;
+    if (IsStraightPathToPointClearForActor(leader, NiPoint3(targetPos))) {
+      NiPoint3 leaderVel;
+      methods(leader)->getLinearVelocity(leader, leaderVel);
+      NiPoint3 targetOffset = targetPos - leaderPos;
+      float distance = targetOffset.Length();
+      float scale = 1.0f / fRangingComfortZoneFalloffDistanceSC_uValue_str;
+      float nearScore = 1.0f - ClampUnit((fRangingComfortZoneStartSC_uValue_str - distance) * scale);
+      float farScore = 1.0f - ClampUnit((distance - fRangingComfortZoneEndSC_uValue_str) * scale);
+
+      bool clear;
+      {
+        NiPoint3 pickStart;
+        pickStart.x = leaderPos.x;
+        pickStart.y = leaderPos.y;
+        pickStart.z = leaderPos.z + methods(leader)->getCurrentEyeLevel(leader);
+        NiPoint3 pickEnd;
+        pickEnd.x = targetPos.x;
+        pickEnd.y = targetPos.y;
+        pickEnd.z = targetPos.z + methods(apActor)->getCurrentEyeLevel(apActor);
+        CFilter filter;
+        clear =
+            TestLOS(pickStart, pickEnd, *Actor_GetCollisionFilter(leader, &filter));
+      }
+      bool visible;
+      {
+        NiCamera *camera = Main_spWorldRoot->spCamera;
+        NiBound bound(arWaypoint.Position, 1.0f);
+        visible = BoundInFrustum_NiBound_NiCamera(bound, camera);
+      }
+
+      bool sameSide = false;
+      NiPoint3 right;
+      if (leaderVel.y * leaderVel.y + leaderVel.x * leaderVel.x +
+              leaderVel.z * leaderVel.z > 1.f) {
+        leaderVel.z = 0;
+        leaderVel.Unitize();
+        right = NiPoint3(leaderVel.y, -leaderVel.x, 0);
+      } else {
+        NiTransform leaderXF;
+        leaderXF.m_fScale = 1.f;
+        IMovementState_GetTransform(leader, leaderXF);
+        right = NiPoint3(leaderXF.m_Rotate.m_pEntry[0].v.x,
+                         leaderXF.m_Rotate.m_pEntry[0].v.y, 0);
+        right.Unitize();
+      }
+
+      NiPoint3 actorOffset(actorPos);
+      actorOffset -= leaderPos;
+      NiPoint3 waypointOffset = targetPos - leaderPos;
+      int waypointSide = waypointOffset.Dot(right) >= 0;
+      int actorSide = actorOffset.Dot(right) >= 0;
+      if (actorSide == waypointSide)
+        sameSide = true;
+
+      const BSNavmeshWaypoint &currentWaypoint = CurrentWaypoint;
+      bool current =
+          arWaypoint.usTriangleIndex == currentWaypoint.usTriangleIndex &&
+          squaredLength(arWaypoint.Position - currentWaypoint.Position) <
+              0.01f;
+
+      score = nearScore * fRangingComfortZoneNearHScaleSC_uValue_str;
+      score += farScore * fRangingComfortZoneFarHScaleSC_uValue_str;
+      if (current)
+        score += fRangingStickyHScaleSC_uValue_str;
+      if (clear)
+        score += fRangingLeaderLOSHScaleSC_uValue_str;
+      if (visible)
+        score += fRangingTargetInCameraFrustumHScaleSC_uValue_str;
+      if (sameSide)
+        score += fRangingTargetDirDoesNotCrossLeaderHScaleSC_uValue_str;
+    }
+  }
+  return score;
+}
+}   // namespace ns_BGSProcedureRangeExecState_EvalWaypointForActor
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x1400197e0
 namespace ns_RangeLeaderInfo_AddFollower {
@@ -554,7 +730,7 @@ private:
     RangeFollowerInfo& GetOrCreateFollowerInfo(BSPointerHandle<Actor> ahFollower);
 };
 
-extern BGSRangeFormationsSingleton* BSTSingletonSDMBase_pinstanceS_5;   // the singleton instance
+extern BGSRangeFormationsSingleton* BSTSingletonSDMBase_pinstanceS_BGSRangeFormationsSingleton;   // the singleton instance
 
 // src: PC_PDB_2019 0x1400197e0
 // Puts a follower in this leader's formation; the formation is rebuilt when the follower is new or its group or row
@@ -562,7 +738,7 @@ extern BGSRangeFormationsSingleton* BSTSingletonSDMBase_pinstanceS_5;   // the s
 void RangeLeaderInfo::AddFollower(BSPointerHandle<Actor> ahFollower, BSPointerHandle<Actor> ahLeader, int aiGroup, float afRowSpacing)
 {
     static const float fLifetime = 2.0f;
-    RangeFollowerInfo& rInfo = BSTSingletonSDMBase_pinstanceS_5->GetOrCreateFollowerInfo(ahFollower);
+    RangeFollowerInfo& rInfo = BSTSingletonSDMBase_pinstanceS_BGSRangeFormationsSingleton->GetOrCreateFollowerInfo(ahFollower);
     rInfo.fExpiration.SetFromNow(fLifetime);
     bool bRegroup = true;
     if (FollowersA.Find(ahFollower) == 0xffffffff)
@@ -616,7 +792,7 @@ struct RangeOverride {
   float offset, scale;
 };
 struct RangeOverrides;
-extern RangeOverrides *BSTSingletonSDMBase_pinstanceS_5;
+extern RangeOverrides *BSTSingletonSDMBase_pinstanceS_BGSRangeFormationsSingleton;
 extern RangeOverride *BGSRangeFormationsSingleton_QFollowerInfo(RangeOverrides *, const ActorHandle &);
 inline float larger(float lhs, float rhs) { return lhs > rhs ? lhs : rhs; }
 inline float smaller(float lhs, float rhs) { return lhs < rhs ? lhs : rhs; }
@@ -630,7 +806,7 @@ inline float clampFraction(float v) {
     return 0.0f;
   return v;
 }
-float CalculateRangingSpeed_Actor_Actor_float_float_bool(RangeActor *actor, RangeActor *other, float deltaTime,
+float CalculateRangingSpeed(RangeActor *actor, RangeActor *other, float deltaTime,
                     float distance, bool limitPlayer) {
   unsigned kind =
       ((other->state.stance & 0x3800) == 0x800) &&
@@ -650,7 +826,7 @@ float CalculateRangingSpeed_Actor_Actor_float_float_bool(RangeActor *actor, Rang
                             (profile.farDistance - profile.nearDistance));
     desired = interpolate(upperBound, profile.farMaximum, t);
   } else {
-    RangeOverrides *overrides = BSTSingletonSDMBase_pinstanceS_5;
+    RangeOverrides *overrides = BSTSingletonSDMBase_pinstanceS_BGSRangeFormationsSingleton;
     RangeOverride *adjust = BGSRangeFormationsSingleton_QFollowerInfo(overrides, actor->Actor_GetActorHandle());
     float start =
         target > 0.0f

@@ -193,7 +193,7 @@ public:
 
 };
 
-extern CombatTargetMap* BSTSingletonSDMBase_pinstanceS_303;
+extern CombatTargetMap* BSTSingletonSDMBase_pinstanceS_CombatTargetMap;
 
 // src: PC_PDB_2019 0x141093330
 bool CombatTargetLocationSearch::ReserveGoalLocation(unsigned int auiIndex)
@@ -201,7 +201,7 @@ bool CombatTargetLocationSearch::ReserveGoalLocation(unsigned int auiIndex)
 	if (pTargetLocationSearchResult)
 	{
 		const NiPoint3& rGoalLocation = GoalLocationArray[auiIndex].Location;
-		CombatTargetLocation* pTargetLocation = BSTSingletonSDMBase_pinstanceS_303->ReserveTarget(uiTargetID, hActor, GoalLocationArray[auiIndex].Angle, rGoalLocation - TargetLocation);
+		CombatTargetLocation* pTargetLocation = BSTSingletonSDMBase_pinstanceS_CombatTargetMap->ReserveTarget(uiTargetID, hActor, GoalLocationArray[auiIndex].Angle, rGoalLocation - TargetLocation);
 		if (pTargetLocation)
 		{
 			NiPointer<CombatTargetLocation> spTargetLocation(pTargetLocation);

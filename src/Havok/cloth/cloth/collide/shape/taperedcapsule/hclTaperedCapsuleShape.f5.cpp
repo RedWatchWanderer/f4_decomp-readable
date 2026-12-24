@@ -5,7 +5,7 @@
 // @f4 0x141f8e070
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
-namespace ns_hclTaperedCapsuleShape_ctor_hkVector4f_hkVector4f_float_float {
+namespace ns_hclTaperedCapsuleShape_ctor_hkVector4f {
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 
@@ -70,6 +70,6 @@ hclTaperedCapsuleShape::hclTaperedCapsuleShape(const hkVector4f& start, const hk
     m_tanThetaVecNeg.setNeg<4>(m_tanThetaVecNeg);
     m_cosTheta = h/hkMath::sqrt(radius*radius+h*h);
 }
-}   // namespace ns_hclTaperedCapsuleShape_ctor_hkVector4f_hkVector4f_float_float
+}   // namespace ns_hclTaperedCapsuleShape_ctor_hkVector4f
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")

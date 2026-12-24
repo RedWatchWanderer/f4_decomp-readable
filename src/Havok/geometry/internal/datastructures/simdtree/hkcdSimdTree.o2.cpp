@@ -1,892 +1,2282 @@
 // Functions of Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree in the original source (src: PDB 1.10.155).
+#define HK_DISABLE_MATH_CONSTRUCTORS
+#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTree
 #include "f4_common.h"
+#include "hkPlanarPrelude.h"
+extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_hkcdSimdTree[64]; }
 
-// @f4 0x141845180
-namespace ns_hkcdSimdTreeUtils_Build_RefitT_scalar_deleting_dtor_hkcdSimdTree {
-void operator_delete_void(void *object);
+// @f4 0x14183ef50
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+#pragma push_macro("HK_MASKTOCMP_F")
+namespace ns_hkcdSimdTreeUtils_Build_IRefit_refitBranch_GetClusterAabb_GetLeafAabbFromICustomRefit {
+// src: PC_PDB_2019 0x14183ef50
+#define HK_DISABLE_MATH_CONSTRUCTORS
 
-extern void *hkcdSimdTreeUtils_Build_IRefit_vftable;
+#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTree
 
-struct UnkObject {
-    void *vftable;   // 00
+struct hkAabb16
+{
+	hkUint16 m_min[3];
+	hkUint16 m_key;
+	hkUint16 m_max[3];
+	hkUint16 m_key1;
 };
 
-// Releases the object when the delete flag is set.
-UnkObject *hkcdSimdTreeUtils_Build_RefitT_scalar_deleting_dtor_hkcdSimdTree(UnkObject *object, unsigned char flags)
+struct hkIntSpaceUtil
 {
-    object->vftable = &hkcdSimdTreeUtils_Build_IRefit_vftable;
-    if (flags & 1)
-        operator_delete_void(object);
-    return object;
-}
-}   // namespace ns_hkcdSimdTreeUtils_Build_RefitT_scalar_deleting_dtor_hkcdSimdTree
+	hkVector4f m_bitOffsetLow;
+	hkVector4f m_bitOffsetHigh;
+	hkVector4f m_bitScale;
+	hkVector4f m_bitScaleInv;
+	hkAabb m_aabb;
 
-// @f4 0x1418451b0
-namespace ns_hkcdSimdTreeUtils_Build_RefitT_scalar_deleting_dtor_hkcdSimdTree_2 {
-struct Object;
+	__forceinline void restoreAabb(const hkAabb16& aabbI, hkAabb& aabbOut) const
+	{
+		hkIntVector iZero; iZero.setZero();
+		hkIntVector intAabb; intAabb.load<4>((const hkUint32*)&aabbI);
 
-struct Object
-{
-    void* m0; // +0x0
+		hkIntVector iMi; iMi.setCombineHead16To32(iZero, intAabb);
+		hkIntVector iMa; iMa.setCombineTail16To32(iZero, intAabb);
+
+		hkVector4f mi; iMi.convertS32ToF32(mi);
+		hkVector4f ma; iMa.convertS32ToF32(ma);
+
+		mi.mul(m_bitScaleInv);
+		ma.mul(m_bitScaleInv);
+		mi.sub(m_bitOffsetLow);
+		ma.sub(m_bitOffsetLow);
+
+		aabbOut.m_min = mi;
+		aabbOut.m_max = ma;
+	}
 };
 
-extern unsigned char hkcdSimdTreeUtils_Build_IRefit_vftable[];
-void operator_delete_void(Object*, unsigned char);
-
-void* hkcdSimdTreeUtils_Build_RefitT_scalar_deleting_dtor_hkcdSimdTree_2(Object* apArg1, unsigned char apArg2)
+struct hkcdFourAabb
 {
-    apArg1->m0 = hkcdSimdTreeUtils_Build_IRefit_vftable;
-    if ((apArg2 & 1) != 0)
-    {
-        operator_delete_void(apArg1, apArg2);
-    }
-    return apArg1;
-}
-}   // namespace ns_hkcdSimdTreeUtils_Build_RefitT_scalar_deleting_dtor_hkcdSimdTree_2
+	hkVector4f m_lx;
+	hkVector4f m_hx;
+	hkVector4f m_ly;
+	hkVector4f m_hy;
+	hkVector4f m_lz;
+	hkVector4f m_hz;
 
-// @f4 0x1418451e0
-namespace ns_hkcdSimdTreeUtils_Build_RefitT_scalar_deleting_dtor_hkcdSimdTree_3 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
+	__forceinline void getCompoundAabb(hkAabb* __restrict out) const
+	{
+		out->m_min.set(
+			m_lx.horizontalMin<4>(),
+			m_ly.horizontalMin<4>(),
+			m_lz.horizontalMin<4>(),
+			hkSimdFloat32::getConstant<HK_QUADREAL_0>());
+		out->m_max.set(
+			m_hx.horizontalMax<4>(),
+			m_hy.horizontalMax<4>(),
+			m_hz.horizontalMax<4>(),
+			hkSimdFloat32::getConstant<HK_QUADREAL_0>());
+	}
 };
 
-extern unsigned char hkcdSimdTreeUtils_Build_IRefit_vftable[];
-void operator_delete_void(Object*, unsigned char);
-
-void* hkcdSimdTreeUtils_Build_RefitT_scalar_deleting_dtor_hkcdSimdTree_3(Object* apArg1, unsigned char apArg2)
+struct hkcdSimdTree : hkBaseObject
 {
-    apArg1->m0 = hkcdSimdTreeUtils_Build_IRefit_vftable;
-    if ((apArg2 & 1) != 0)
-    {
-        operator_delete_void(apArg1, apArg2);
-    }
-    return apArg1;
-}
-}   // namespace ns_hkcdSimdTreeUtils_Build_RefitT_scalar_deleting_dtor_hkcdSimdTree_3
+	struct Node : hkcdFourAabb
+	{
+		hkUint32 m_data[4];
+	};
 
-// @f4 0x141845210
-namespace ns_hkcdSimdTreeUtils_Build_RefitT_scalar_deleting_dtor_hkcdSimdTree_4 {
-struct Object;
+	struct ICustomRefit
+	{
+		virtual ~ICustomRefit() {}
+		virtual void getLeafAabb(hkUint32 leafId, hkAabb* __restrict outAabb) const = 0;
+	};
 
-struct Object
-{
-    void* m0; // +0x0
+	hkArray<Node, hkContainerHeapAllocator> m_nodes;
 };
 
-extern unsigned char hkcdSimdTreeUtils_Build_IRefit_vftable[];
-void operator_delete_void(Object*, unsigned char);
-
-void* hkcdSimdTreeUtils_Build_RefitT_scalar_deleting_dtor_hkcdSimdTree_4(Object* apArg1, unsigned char apArg2)
+namespace hkcdSimdTreeUtils
 {
-    apArg1->m0 = hkcdSimdTreeUtils_Build_IRefit_vftable;
-    if ((apArg2 & 1) != 0)
-    {
-        operator_delete_void(apArg1, apArg2);
-    }
-    return apArg1;
-}
-}   // namespace ns_hkcdSimdTreeUtils_Build_RefitT_scalar_deleting_dtor_hkcdSimdTree_4
+	struct Build
+	{
+		struct GetLeafAabbFromAabbs
+		{
+			__forceinline GetLeafAabbFromAabbs(const hkAabb* aabbs) : m_aabbs(aabbs) {}
+			__forceinline void operator()(hkUint32 leafId, hkAabb* __restrict outAabb) const
+			{
+				*outAabb = m_aabbs[leafId];
+			}
+			const hkAabb* m_aabbs;
+		};
 
-// @f4 0x141845240
-namespace ns_hkcdSimdTreeUtils_Build_EmptyRunnable_scalar_deleting_dtor {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
-extern uint8_t hkcdSimdTree_IParallelBuild_IRunnable_vftable[];
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
+		struct GetLeafAabbFromAabbs16
+		{
+			__forceinline GetLeafAabbFromAabbs16(const hkIntSpaceUtil& intSpace, const hkUint8* aabbs, int stride)
+				: m_intSpace(intSpace), m_aabbs(aabbs), m_stride(stride) {}
+			__forceinline void operator()(hkUint32 leafId, hkAabb* __restrict outAabb) const
+			{
+				m_intSpace.restoreAabb(*reinterpret_cast<const hkAabb16*>(m_aabbs + leafId * m_stride), *outAabb);
+			}
+			const hkIntSpaceUtil m_intSpace;
+			const hkUint8* m_aabbs;
+			const int m_stride;
+		};
 
-uint64_t * hkcdSimdTreeUtils_Build_EmptyRunnable_scalar_deleting_dtor(uint64_t *argument1,uint64_t argument2)
-{
-  int64_t value1;
+		struct GetLeafAabbFromSpheres
+		{
+			__forceinline GetLeafAabbFromSpheres(const hkVector4f* spheres) : m_spheres(spheres) {}
+			__forceinline void operator()(hkUint32 leafId, hkAabb* __restrict outAabb) const
+			{
+				const hkVector4f& s = m_spheres[leafId];
+				outAabb->m_min.setSub(s, s.getW());
+				outAabb->m_max.setAdd(s, s.getW());
+			}
+			const hkVector4f* m_spheres;
+		};
 
-  *argument1 = reinterpret_cast<uint64_t>(hkcdSimdTree_IParallelBuild_IRunnable_vftable);
-  if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(8));
-  }
-  return argument1;
-}
-}   // namespace ns_hkcdSimdTreeUtils_Build_EmptyRunnable_scalar_deleting_dtor
+		struct GetLeafAabbFromICustomRefit
+		{
+			__forceinline GetLeafAabbFromICustomRefit(const hkcdSimdTree::ICustomRefit* customRefit) : m_customRefit(customRefit) {}
+			__forceinline void operator()(hkUint32 leafId, hkAabb* __restrict outAabb) const
+			{
+				m_customRefit->getLeafAabb(leafId, outAabb);
+			}
+			const hkcdSimdTree::ICustomRefit* m_customRefit;
+		};
 
-// @f4 0x141845280
-namespace ns_hkcdSimdTreeUtils_Build_IRefit_scalar_deleting_dtor {
-struct Object;
+		struct IRefit
+		{
+			template <typename GET_LEAF_AABB>
+			struct GetClusterAabb
+			{
+				__forceinline GetClusterAabb(const GET_LEAF_AABB& getLeafAabb, const hkVector4f* points, int log2ClusterSize)
+					: m_getLeafAabb(getLeafAabb), m_points(points), m_log2ClusterSize(log2ClusterSize), m_clusterSizeMask((1u << log2ClusterSize) - 1u) {}
 
-struct Object
-{
-    void* m0; // +0x0
-};
+				__forceinline void operator()(hkUint32 leafData, hkAabb* __restrict outAabb) const
+				{
+					const int count = (int)(leafData & m_clusterSizeMask) + 1;
+					const int origin = (int)(leafData >> m_log2ClusterSize);
+					m_getLeafAabb(m_points[origin].getInt24W(), outAabb);
+					for (int i = 1; i < count; ++i)
+					{
+						hkAabb aabb;
+						m_getLeafAabb(m_points[origin + i].getInt24W(), &aabb);
+						outAabb->includeAabb(aabb);
+					}
+				}
 
-extern unsigned char hkcdSimdTreeUtils_Build_IRefit_vftable[];
-void operator_delete_void(Object*, unsigned char);
+				const GET_LEAF_AABB m_getLeafAabb;
+				const hkVector4f* m_points;
+				const int m_log2ClusterSize;
+				const hkUint32 m_clusterSizeMask;
+			};
 
-void* hkcdSimdTreeUtils_Build_IRefit_scalar_deleting_dtor(Object* apArg1, unsigned char apArg2)
-{
-    apArg1->m0 = hkcdSimdTreeUtils_Build_IRefit_vftable;
-    if ((apArg2 & 1) != 0)
-    {
-        operator_delete_void(apArg1, apArg2);
-    }
-    return apArg1;
-}
-}   // namespace ns_hkcdSimdTreeUtils_Build_IRefit_scalar_deleting_dtor
+			virtual ~IRefit() {}
+			virtual void refitBranch(const hkVector4f* points, int log2ClusterSize, hkcdSimdTree::Node* __restrict nodes, int firstNode, int numNodes) const = 0;
+			virtual void refitNode(const hkVector4f* points, int log2ClusterSize, const hkcdSimdTree::Node* base, hkcdSimdTree::Node* __restrict node) const = 0;
 
-// @f4 0x1418452b0
-namespace ns_hkcdSimdTree_IParallelBuild_IRunnable_scalar_deleting_dtor {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
-extern uint8_t hkcdSimdTree_IParallelBuild_IRunnable_vftable[];
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
+		protected:
+			template <int I, typename GET_LEAF_AABB>
+			static __forceinline void _getAabb(
+				const GET_LEAF_AABB& getLeafAabb,
+				const hkcdSimdTree::Node* base,
+				hkcdSimdTree::Node* __restrict node,
+				hkAabb* __restrict outAabb)
+			{
+				if (node->m_data[I] != 0)
+				{
+					if (node->m_data[I] & 1)
+					{
+						getLeafAabb(node->m_data[I] >> 1, outAabb);
+					}
+					else
+					{
+						base[node->m_data[I] >> 1].getCompoundAabb(outAabb);
+					}
+				}
+				else
+				{
+					outAabb->m_min = hkVector4f::getConstant<HK_QUADREAL_MAX>();
+					outAabb->m_max.setNeg<4>(outAabb->m_min);
+				}
+			}
 
-uint64_t * hkcdSimdTree_IParallelBuild_IRunnable_scalar_deleting_dtor(uint64_t *argument1,uint64_t argument2)
-{
-  int64_t value1;
+			template <typename GET_LEAF_AABB>
+			static void _refitNode(
+				const GET_LEAF_AABB& getLeafAabb,
+				const hkcdSimdTree::Node* base,
+				hkcdSimdTree::Node* __restrict node);
 
-  *argument1 = reinterpret_cast<uint64_t>(hkcdSimdTree_IParallelBuild_IRunnable_vftable);
-  if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(8));
-  }
-  return argument1;
-}
-}   // namespace ns_hkcdSimdTree_IParallelBuild_IRunnable_scalar_deleting_dtor
+			template <typename GET_LEAF_AABB>
+			static void _refitBranch(
+				const GET_LEAF_AABB& getLeafAabb,
+				hkcdSimdTree::Node* __restrict nodes,
+				int firstNode,
+				int numNodes);
+		};
 
-// @f4 0x1418452f0
-namespace ns_hkcdSimdTreeUtils_Build_Task_scalar_deleting_dtor {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
-extern uint8_t hkcdSimdTree_IParallelBuild_IRunnable_vftable[];
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-
-uint64_t * hkcdSimdTreeUtils_Build_Task_scalar_deleting_dtor(uint64_t *argument1,uint64_t argument2)
-{
-  int64_t value1;
-
-  *argument1 = reinterpret_cast<uint64_t>(hkcdSimdTree_IParallelBuild_IRunnable_vftable);
-  if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(8));
-  }
-  return argument1;
-}
-}   // namespace ns_hkcdSimdTreeUtils_Build_Task_scalar_deleting_dtor
-
-// @f4 0x141845330
-namespace ns_hkArrayBase_bool_clearAndDeallocate {
-// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArray.h and hkArray.inl,
-// Common/Base/Memory/Allocator/hkMemoryAllocator.h
-// src: PC_PDB_2019 0x141845330 (void hkArrayBase<bool>::_clearAndDeallocate(class hkMemoryAllocator &))
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    // src: PC_PDB_2019 0x14174c9b0 (hkMemoryAllocator::bufFree)
-    virtual void bufFree(void* p, int numBytes);
-};
-
-template <typename T>
-class hkArrayBase
-{
-public:
-    enum { CAPACITY_MASK = int(0x3FFFFFFF), DONT_DEALLOCATE_FLAG = int(0x80000000) };
-
-    int getCapacity() const { return (m_capacityAndFlags & static_cast<int>(CAPACITY_MASK)); }
-    void clear() { m_size = 0; }
-    void _clearAndDeallocate(hkMemoryAllocator& alloc);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template <typename T>
-void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-    clear();
-    if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-    {
-        const int SIZE_ELEM = sizeof(T);
-        int numBytes = getCapacity() * SIZE_ELEM;
-        void* dataPtr = m_data;
-        alloc.bufFree(dataPtr, numBytes);
-    }
-    m_data = 0;
-    m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-}
-
-template void hkArrayBase<bool>::_clearAndDeallocate(hkMemoryAllocator& alloc);
-}   // namespace ns_hkArrayBase_bool_clearAndDeallocate
-
-// @f4 0x141845390
-namespace ns_hkArrayBase_hkcdDynamicSimdTree_Location_expandBy {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
-
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
-
-    hkResultEnum m_enum;
-};
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
-
-class hkArrayUtil
-{
-public:
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqElem, int sizeElem);
-
-    // Copies tcopy into n elements (the POD path assigns).
-    template<typename T>
-    static void constructWithCopy(T* t, int n, const T& tcopy)
-    {
-        for (int i = 0; i < n; ++i)
-        {
-            t[i] = tcopy;
-        }
-    }
-};
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    void _reserve(hkMemoryAllocator& alloc, int n)
-    {
-        const int capacity = getCapacity();
-        if (capacity < n)
-        {
-            int cap2 = 2 * capacity;
-            int newSize = (n < cap2) ? cap2 : n;
-            hkArrayUtil::_reserve(alloc, this, newSize, sizeof(T));
-        }
-    }
-
-    // Appends n uninitialized elements and returns the first (POD).
-    // src: PC_PDB_2019 0x141845390
-    T* _expandBy(hkMemoryAllocator& alloc, int n)
-    {
-        int oldsize = m_size;
-        _reserve(alloc, oldsize + n);
-        m_size += n;
-        return m_data + oldsize;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-namespace hkcdDynamicSimdTree {
-struct Location
-{
-    uint32_t unk00;
-};
+		template <typename GET_LEAF_AABB>
+		struct RefitT : IRefit
+		{
+			__forceinline RefitT(const GET_LEAF_AABB& getLeafAabb) : m_getLeafAabb(getLeafAabb) {}
+			virtual void refitBranch(const hkVector4f* points, int log2ClusterSize, hkcdSimdTree::Node* __restrict nodes, int firstNode, int numNodes) const;
+			virtual void refitNode(const hkVector4f* points, int log2ClusterSize, const hkcdSimdTree::Node* base, hkcdSimdTree::Node* __restrict node) const;
+			const GET_LEAF_AABB m_getLeafAabb;
+		};
+	};
 }
 
-template hkcdDynamicSimdTree::Location* hkArrayBase<hkcdDynamicSimdTree::Location>::_expandBy(hkMemoryAllocator& alloc, int n);
-}   // namespace ns_hkArrayBase_hkcdDynamicSimdTree_Location_expandBy
-
-// @f4 0x141845400
-namespace ns_hkArrayBase_hkcdSimdTree_Node_expandBy {
-enum hkResultEnum
+template <typename GET_LEAF_AABB>
+__forceinline void hkcdSimdTreeUtils::Build::IRefit::_refitNode(
+	const GET_LEAF_AABB& getLeafAabb,
+	const hkcdSimdTree::Node* base,
+	hkcdSimdTree::Node* __restrict node)
 {
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
-
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
-
-    hkResultEnum m_enum;
-};
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
-
-class hkArrayUtil
-{
-public:
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqElem, int sizeElem);
-
-    // Copies tcopy into n elements (the POD path assigns).
-    template<typename T>
-    static void constructWithCopy(T* t, int n, const T& tcopy)
-    {
-        for (int i = 0; i < n; ++i)
-        {
-            t[i] = tcopy;
-        }
-    }
-};
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    void _reserve(hkMemoryAllocator& alloc, int n)
-    {
-        const int capacity = getCapacity();
-        if (capacity < n)
-        {
-            int cap2 = 2 * capacity;
-            int newSize = (n < cap2) ? cap2 : n;
-            hkArrayUtil::_reserve(alloc, this, newSize, sizeof(T));
-        }
-    }
-
-    // Appends n uninitialized elements and returns the first (POD).
-    // src: PC_PDB_2019 0x141845400
-    T* _expandBy(hkMemoryAllocator& alloc, int n)
-    {
-        int oldsize = m_size;
-        _reserve(alloc, oldsize + n);
-        m_size += n;
-        return m_data + oldsize;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-namespace hkcdSimdTree {
-struct Node
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-};
+	hkAabb a0, a1, a2, a3;
+	_getAabb<0>(getLeafAabb, base, node, &a0);
+	_getAabb<1>(getLeafAabb, base, node, &a1);
+	_getAabb<2>(getLeafAabb, base, node, &a2);
+	_getAabb<3>(getLeafAabb, base, node, &a3);
+	_MM_TRANSPOSE4_PS(a0.m_min.m_quad, a1.m_min.m_quad, a2.m_min.m_quad, a3.m_min.m_quad);
+	_MM_TRANSPOSE4_PS(a0.m_max.m_quad, a1.m_max.m_quad, a2.m_max.m_quad, a3.m_max.m_quad);
+	node->m_lx = a0.m_min;
+	node->m_hx = a0.m_max;
+	node->m_ly = a1.m_min;
+	node->m_hy = a1.m_max;
+	node->m_lz = a2.m_min;
+	node->m_hz = a2.m_max;
 }
 
-template hkcdSimdTree::Node* hkArrayBase<hkcdSimdTree::Node>::_expandBy(hkMemoryAllocator& alloc, int n);
-}   // namespace ns_hkArrayBase_hkcdSimdTree_Node_expandBy
-
-// @f4 0x141845470
-namespace ns_hkArrayBase_hkcdDynamicSimdTree_Location_expandOne {
-struct IntArray_141846f30;
-
-struct IntArray_141845470
-{
-    int32_t* data;
-    int32_t size;
-    uint32_t flags;
-};
-void hkArrayUtil_reserveMore(void*,IntArray_141846f30*,uint32_t);
-
-int32_t* hkArrayBase_hkcdDynamicSimdTree_Location_expandOne(IntArray_141845470* array, void* lock)
-{
-    if (array->size == (int32_t)(array->flags & 0x3fffffff))
-        hkArrayUtil_reserveMore(lock, (IntArray_141846f30*)array, 4);
-
-    return array->data + array->size++;
-}
-}   // namespace ns_hkArrayBase_hkcdDynamicSimdTree_Location_expandOne
-
-// @f4 0x1418454c0
-namespace ns_hkArrayBase_hkcdDynamicSimdTree_Location_reserve {
-struct HashSlot_14184a9c0;
-struct HashTable_14184a9c0;
-
-struct HashSlot_1418454c0
-{
-    uint32_t value;
-};
-
-struct HashTable_1418454c0
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    uint32_t count;
-};
-void hkArrayUtil_reserve(HashSlot_14184a9c0*,void*,HashTable_14184a9c0*,int,int);
-
-HashSlot_1418454c0* hkArrayBase_hkcdDynamicSimdTree_Location_reserve(HashTable_1418454c0* table, HashSlot_1418454c0* slot, void* key, int capacity)
-{
-    const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
-    {
-        const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve((HashSlot_14184a9c0*)slot, key, (HashTable_14184a9c0*)table, capacity, 4);
-    }
-    else
-    {
-        slot->value = 0;
-    }
-    return slot;
-}
-}   // namespace ns_hkArrayBase_hkcdDynamicSimdTree_Location_reserve
-
-// @f4 0x141845510
-namespace ns_hkArrayBase_bool_reserve {
-class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
-struct Elem {
-    uint8_t unk00[1];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    hkResult _reserve(hkMemoryAllocator& alloc, int n);
-};
-
-// src: PC_PDB_2019 0x141845510
 template <>
-hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
-        int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
-        return hkArrayUtil::_reserve(alloc, this, newCap, static_cast<int>(sizeof(Elem)));
-    }
-    return hkResult(0);
+void hkcdSimdTreeUtils::Build::IRefit::_refitBranch<hkcdSimdTreeUtils::Build::IRefit::GetClusterAabb<hkcdSimdTreeUtils::Build::GetLeafAabbFromICustomRefit>>(
+	const hkcdSimdTreeUtils::Build::IRefit::GetClusterAabb<hkcdSimdTreeUtils::Build::GetLeafAabbFromICustomRefit>& getLeafAabb,
+	hkcdSimdTree::Node* __restrict nodes,
+	int firstNode,
+	int numNodes)
+{
+	if (numNodes != 0)
+	{
+		hkcdSimdTree::Node* first = nodes + firstNode;
+		hkcdSimdTree::Node* cur = nodes + firstNode + numNodes - 1;
+		do
+		{
+			_refitNode(getLeafAabb, nodes, cur);
+			--cur;
+		} while (cur >= first);
+	}
 }
-}   // namespace ns_hkArrayBase_bool_reserve
+}   // namespace ns_hkcdSimdTreeUtils_Build_IRefit_refitBranch_GetClusterAabb_GetLeafAabbFromICustomRefit
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+#pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141845560
-namespace ns_hkArrayBase_hkcdDynamicSimdTree_Location_setSize {
-class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
-struct Elem {
-    uint8_t unk00[4];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    void _setSize(hkMemoryAllocator& alloc, int n);
+// @f4 0x1418409f0
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+#pragma push_macro("HK_MASKTOCMP_F")
+namespace ns_hkcdSimdTreeUtils_Build_IRefit_refitBranch_GetLeafAabbFromICustomRefit {
+// src: PC_PDB_2019 0x1418409f0
+#define HK_DISABLE_MATH_CONSTRUCTORS
+
+#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTree
+
+struct hkAabb16
+{
+	hkUint16 m_min[3];
+	hkUint16 m_key;
+	hkUint16 m_max[3];
+	hkUint16 m_key1;
 };
 
-// src: PC_PDB_2019 0x141845560
+struct hkIntSpaceUtil
+{
+	hkVector4f m_bitOffsetLow;
+	hkVector4f m_bitOffsetHigh;
+	hkVector4f m_bitScale;
+	hkVector4f m_bitScaleInv;
+	hkAabb m_aabb;
+
+	__forceinline void restoreAabb(const hkAabb16& aabbI, hkAabb& aabbOut) const
+	{
+		hkIntVector iZero; iZero.setZero();
+		hkIntVector intAabb; intAabb.load<4>((const hkUint32*)&aabbI);
+
+		hkIntVector iMi; iMi.setCombineHead16To32(iZero, intAabb);
+		hkIntVector iMa; iMa.setCombineTail16To32(iZero, intAabb);
+
+		hkVector4f mi; iMi.convertS32ToF32(mi);
+		hkVector4f ma; iMa.convertS32ToF32(ma);
+
+		mi.mul(m_bitScaleInv);
+		ma.mul(m_bitScaleInv);
+		mi.sub(m_bitOffsetLow);
+		ma.sub(m_bitOffsetLow);
+
+		aabbOut.m_min = mi;
+		aabbOut.m_max = ma;
+	}
+};
+
+struct hkcdFourAabb
+{
+	hkVector4f m_lx;
+	hkVector4f m_hx;
+	hkVector4f m_ly;
+	hkVector4f m_hy;
+	hkVector4f m_lz;
+	hkVector4f m_hz;
+
+	__forceinline void getCompoundAabb(hkAabb* __restrict out) const
+	{
+		out->m_min.set(
+			m_lx.horizontalMin<4>(),
+			m_ly.horizontalMin<4>(),
+			m_lz.horizontalMin<4>(),
+			hkSimdFloat32::getConstant<HK_QUADREAL_0>());
+		out->m_max.set(
+			m_hx.horizontalMax<4>(),
+			m_hy.horizontalMax<4>(),
+			m_hz.horizontalMax<4>(),
+			hkSimdFloat32::getConstant<HK_QUADREAL_0>());
+	}
+};
+
+struct hkcdSimdTree : hkBaseObject
+{
+	struct Node : hkcdFourAabb
+	{
+		hkUint32 m_data[4];
+	};
+
+	struct ICustomRefit
+	{
+		virtual ~ICustomRefit() {}
+		virtual void getLeafAabb(hkUint32 leafId, hkAabb* __restrict outAabb) const = 0;
+	};
+
+	hkArray<Node, hkContainerHeapAllocator> m_nodes;
+};
+
+namespace hkcdSimdTreeUtils
+{
+	struct Build
+	{
+		struct GetLeafAabbFromAabbs
+		{
+			__forceinline GetLeafAabbFromAabbs(const hkAabb* aabbs) : m_aabbs(aabbs) {}
+			__forceinline void operator()(hkUint32 leafId, hkAabb* __restrict outAabb) const
+			{
+				*outAabb = m_aabbs[leafId];
+			}
+			const hkAabb* m_aabbs;
+		};
+
+		struct GetLeafAabbFromAabbs16
+		{
+			__forceinline GetLeafAabbFromAabbs16(const hkIntSpaceUtil& intSpace, const hkUint8* aabbs, int stride)
+				: m_intSpace(intSpace), m_aabbs(aabbs), m_stride(stride) {}
+			__forceinline void operator()(hkUint32 leafId, hkAabb* __restrict outAabb) const
+			{
+				m_intSpace.restoreAabb(*reinterpret_cast<const hkAabb16*>(m_aabbs + leafId * m_stride), *outAabb);
+			}
+			const hkIntSpaceUtil m_intSpace;
+			const hkUint8* m_aabbs;
+			const int m_stride;
+		};
+
+		struct GetLeafAabbFromSpheres
+		{
+			__forceinline GetLeafAabbFromSpheres(const hkVector4f* spheres) : m_spheres(spheres) {}
+			__forceinline void operator()(hkUint32 leafId, hkAabb* __restrict outAabb) const
+			{
+				const hkVector4f& s = m_spheres[leafId];
+				outAabb->m_min.setSub(s, s.getW());
+				outAabb->m_max.setAdd(s, s.getW());
+			}
+			const hkVector4f* m_spheres;
+		};
+
+		struct GetLeafAabbFromICustomRefit
+		{
+			__forceinline GetLeafAabbFromICustomRefit(const hkcdSimdTree::ICustomRefit* customRefit) : m_customRefit(customRefit) {}
+			__forceinline void operator()(hkUint32 leafId, hkAabb* __restrict outAabb) const
+			{
+				m_customRefit->getLeafAabb(leafId, outAabb);
+			}
+			const hkcdSimdTree::ICustomRefit* m_customRefit;
+		};
+
+		struct IRefit
+		{
+			template <typename GET_LEAF_AABB>
+			struct GetClusterAabb
+			{
+				__forceinline GetClusterAabb(const GET_LEAF_AABB& getLeafAabb, const hkVector4f* points, int log2ClusterSize)
+					: m_getLeafAabb(getLeafAabb), m_points(points), m_log2ClusterSize(log2ClusterSize), m_clusterSizeMask((1u << log2ClusterSize) - 1u) {}
+
+				__forceinline void operator()(hkUint32 leafData, hkAabb* __restrict outAabb) const
+				{
+					const int count = (int)(leafData & m_clusterSizeMask) + 1;
+					const int origin = (int)(leafData >> m_log2ClusterSize);
+					m_getLeafAabb(m_points[origin].getInt24W(), outAabb);
+					for (int i = 1; i < count; ++i)
+					{
+						hkAabb aabb;
+						m_getLeafAabb(m_points[origin + i].getInt24W(), &aabb);
+						outAabb->includeAabb(aabb);
+					}
+				}
+
+				const GET_LEAF_AABB m_getLeafAabb;
+				const hkVector4f* m_points;
+				const int m_log2ClusterSize;
+				const hkUint32 m_clusterSizeMask;
+			};
+
+			virtual ~IRefit() {}
+			virtual void refitBranch(const hkVector4f* points, int log2ClusterSize, hkcdSimdTree::Node* __restrict nodes, int firstNode, int numNodes) const = 0;
+			virtual void refitNode(const hkVector4f* points, int log2ClusterSize, const hkcdSimdTree::Node* base, hkcdSimdTree::Node* __restrict node) const = 0;
+
+		protected:
+			template <int I, typename GET_LEAF_AABB>
+			static __forceinline void _getAabb(
+				const GET_LEAF_AABB& getLeafAabb,
+				const hkcdSimdTree::Node* base,
+				hkcdSimdTree::Node* __restrict node,
+				hkAabb* __restrict outAabb)
+			{
+				if (node->m_data[I] != 0)
+				{
+					if (node->m_data[I] & 1)
+					{
+						getLeafAabb(node->m_data[I] >> 1, outAabb);
+					}
+					else
+					{
+						base[node->m_data[I] >> 1].getCompoundAabb(outAabb);
+					}
+				}
+				else
+				{
+					outAabb->m_min = hkVector4f::getConstant<HK_QUADREAL_MAX>();
+					outAabb->m_max.setNeg<4>(outAabb->m_min);
+				}
+			}
+
+			template <typename GET_LEAF_AABB>
+			static void _refitNode(
+				const GET_LEAF_AABB& getLeafAabb,
+				const hkcdSimdTree::Node* base,
+				hkcdSimdTree::Node* __restrict node);
+
+			template <typename GET_LEAF_AABB>
+			static void _refitBranch(
+				const GET_LEAF_AABB& getLeafAabb,
+				hkcdSimdTree::Node* __restrict nodes,
+				int firstNode,
+				int numNodes);
+		};
+
+		template <typename GET_LEAF_AABB>
+		struct RefitT : IRefit
+		{
+			__forceinline RefitT(const GET_LEAF_AABB& getLeafAabb) : m_getLeafAabb(getLeafAabb) {}
+			virtual void refitBranch(const hkVector4f* points, int log2ClusterSize, hkcdSimdTree::Node* __restrict nodes, int firstNode, int numNodes) const;
+			virtual void refitNode(const hkVector4f* points, int log2ClusterSize, const hkcdSimdTree::Node* base, hkcdSimdTree::Node* __restrict node) const;
+			const GET_LEAF_AABB m_getLeafAabb;
+		};
+	};
+}
+
+template <typename GET_LEAF_AABB>
+__forceinline void hkcdSimdTreeUtils::Build::IRefit::_refitNode(
+	const GET_LEAF_AABB& getLeafAabb,
+	const hkcdSimdTree::Node* base,
+	hkcdSimdTree::Node* __restrict node)
+{
+	hkAabb a0, a1, a2, a3;
+	_getAabb<0>(getLeafAabb, base, node, &a0);
+	_getAabb<1>(getLeafAabb, base, node, &a1);
+	_getAabb<2>(getLeafAabb, base, node, &a2);
+	_getAabb<3>(getLeafAabb, base, node, &a3);
+	_MM_TRANSPOSE4_PS(a0.m_min.m_quad, a1.m_min.m_quad, a2.m_min.m_quad, a3.m_min.m_quad);
+	_MM_TRANSPOSE4_PS(a0.m_max.m_quad, a1.m_max.m_quad, a2.m_max.m_quad, a3.m_max.m_quad);
+	node->m_lx = a0.m_min;
+	node->m_hx = a0.m_max;
+	node->m_ly = a1.m_min;
+	node->m_hy = a1.m_max;
+	node->m_lz = a2.m_min;
+	node->m_hz = a2.m_max;
+}
+
 template <>
-void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
-        int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
-        hkArrayUtil::_reserve(alloc, this, newCap, static_cast<int>(sizeof(Elem)));
-    }
-    m_size = n;
-}
-}   // namespace ns_hkArrayBase_hkcdDynamicSimdTree_Location_setSize
-
-// @f4 0x1418455c0
-namespace ns_hkArrayBase_bool_setSize_hkMemoryAllocator_int_bool {
-// Havok's array base: storage, size and capacity with a "do not deallocate" flag; the allocator is passed
-// to every operation that allocates or frees.
-
-class hkMemoryAllocator
+void hkcdSimdTreeUtils::Build::IRefit::_refitBranch<hkcdSimdTreeUtils::Build::GetLeafAabbFromICustomRefit>(
+	const hkcdSimdTreeUtils::Build::GetLeafAabbFromICustomRefit& getLeafAabb,
+	hkcdSimdTree::Node* __restrict nodes,
+	int firstNode,
+	int numNodes)
 {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
+	if (numNodes != 0)
+	{
+		hkcdSimdTree::Node* first = nodes + firstNode;
+		hkcdSimdTree::Node* cur = nodes + firstNode + numNodes - 1;
+		do
+		{
+			_refitNode(getLeafAabb, nodes, cur);
+			--cur;
+		} while (cur >= first);
+	}
+}
+}   // namespace ns_hkcdSimdTreeUtils_Build_IRefit_refitBranch_GetLeafAabbFromICustomRefit
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+#pragma pop_macro("HK_MASKTOCMP_F")
 
-    template <class T>
-    void _bufFree(T* p, int numElements) { bufFree(p, numElements * int(sizeof(T))); }
+// @f4 0x141842400
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+#pragma push_macro("HK_MASKTOCMP_F")
+namespace ns_hkcdSimdTreeUtils_Build_IRefit_refitNode_GetClusterAabb_GetLeafAabbFromICustomRefit {
+// src: PC_PDB_2019 0x141842400
+#define HK_DISABLE_MATH_CONSTRUCTORS
 
-    // Allocates room for at least numInOut elements and returns how many fit.
-    template <class T>
-    T* _bufAlloc(int& numInOut)
-    {
-        int numBytes = numInOut * int(sizeof(T));
-        T* p = static_cast<T*>(bufAlloc(numBytes));
-        numInOut = numBytes / int(sizeof(T));
-        return p;
-    }
+#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTree
+
+struct hkAabb16
+{
+	hkUint16 m_min[3];
+	hkUint16 m_key;
+	hkUint16 m_max[3];
+	hkUint16 m_key1;
 };
 
-namespace hkTrait
+struct hkIntSpaceUtil
 {
-template <bool B>
-struct TraitBool
-{
-    enum
-    {
-        result = B
-    };
-};
-}
+	hkVector4f m_bitOffsetLow;
+	hkVector4f m_bitOffsetHigh;
+	hkVector4f m_bitScale;
+	hkVector4f m_bitScaleInv;
+	hkAabb m_aabb;
 
-struct hkResult
-{
-    enum hkResultEnum
-    {
-        HK_SUCCESS,
-        HK_FAILURE
-    };
+	__forceinline void restoreAabb(const hkAabb16& aabbI, hkAabb& aabbOut) const
+	{
+		hkIntVector iZero; iZero.setZero();
+		hkIntVector intAabb; intAabb.load<4>((const hkUint32*)&aabbI);
 
-    hkResult(hkResultEnum e) : m_enum(e) {}
+		hkIntVector iMi; iMi.setCombineHead16To32(iZero, intAabb);
+		hkIntVector iMa; iMa.setCombineTail16To32(iZero, intAabb);
 
-    hkResultEnum m_enum;
-};
+		hkVector4f mi; iMi.convertS32ToF32(mi);
+		hkVector4f ma; iMa.convertS32ToF32(ma);
 
-struct hkArrayUtil
-{
-    // Destroys n elements, last first.
-    template <class T>
-    static __forceinline void destruct(T* ptr, int numElements)
-    {
-        for (int i = numElements - 1; i >= 0; --i)
-            ptr[i].~T();
-    }
+		mi.mul(m_bitScaleInv);
+		ma.mul(m_bitScaleInv);
+		mi.sub(m_bitOffsetLow);
+		ma.sub(m_bitOffsetLow);
 
-    // Copy-constructs n plain-data elements from one value.
-    template <class T>
-    static __forceinline void constructWithCopy(T* t, int n, const T& tcopy)
-    {
-        for (int i = 0; i < n; ++i)
-            t[i] = tcopy;
-    }
-
-    // Copies n plain-data elements.
-    template <class T>
-    static __forceinline void copy(T* dst, const T* src, int n)
-    {
-        for (int i = 0; i < n; ++i)
-            dst[i] = src[i];
-    }
-
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
+		aabbOut.m_min = mi;
+		aabbOut.m_max = ma;
+	}
 };
 
-template <class T>
-class hkArrayBase
+struct hkcdFourAabb
 {
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3fffffff,
-        DONT_DEALLOCATE_FLAG = 0x80000000
-    };
+	hkVector4f m_lx;
+	hkVector4f m_hx;
+	hkVector4f m_ly;
+	hkVector4f m_hy;
+	hkVector4f m_lz;
+	hkVector4f m_hz;
 
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    __forceinline void clear()
-    {
-        hkArrayUtil::destruct(m_data, m_size);
-        m_size = 0;
-    }
-
-    void _clearAndDeallocate(hkMemoryAllocator& alloc);
-    void _pushBack(hkMemoryAllocator& alloc, const T& t);
-    void _setSize(hkMemoryAllocator& alloc, int n, const T& fill);
-
-protected:
-    hkArrayBase& copyFromArray(hkMemoryAllocator& alloc, const hkArrayBase& a, hkTrait::TraitBool<true>);
-
-public:
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
+	__forceinline void getCompoundAabb(hkAabb* __restrict out) const
+	{
+		out->m_min.set(
+			m_lx.horizontalMin<4>(),
+			m_ly.horizontalMin<4>(),
+			m_lz.horizontalMin<4>(),
+			hkSimdFloat32::getConstant<HK_QUADREAL_0>());
+		out->m_max.set(
+			m_hx.horizontalMax<4>(),
+			m_hy.horizontalMax<4>(),
+			m_hz.horizontalMax<4>(),
+			hkSimdFloat32::getConstant<HK_QUADREAL_0>());
+	}
 };
 
-template <class T>
-__forceinline void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
+struct hkcdSimdTree : hkBaseObject
 {
-    clear();
-    if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-        alloc._bufFree<T>(m_data, getCapacity());
-    m_data = 0;
-    m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-}
+	struct Node : hkcdFourAabb
+	{
+		hkUint32 m_data[4];
+	};
 
-template <class T>
-__forceinline void hkArrayBase<T>::_pushBack(hkMemoryAllocator& alloc, const T& t)
-{
-    if (m_size == getCapacity())
-        hkArrayUtil::_reserveMore(alloc, this, int(sizeof(T)));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
-    m_size++;
-}
+	struct ICustomRefit
+	{
+		virtual ~ICustomRefit() {}
+		virtual void getLeafAabb(hkUint32 leafId, hkAabb* __restrict outAabb) const = 0;
+	};
 
-template <class T>
-__forceinline void hkArrayBase<T>::_setSize(hkMemoryAllocator& alloc, int n, const T& fill)
-{
-    const int cap = getCapacity();
-    if (cap < n)
-    {
-        int cap2 = 2 * cap;
-        int newSize = (n < cap2) ? cap2 : n;
-        hkArrayUtil::_reserve(alloc, this, newSize, int(sizeof(T)));
-    }
-    hkArrayUtil::destruct<T>(m_data + n, m_size - n);
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, n - m_size, fill);
-    m_size = n;
-}
-
-// The container heap allocator's shared instance.
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-struct hkContainerHeapAllocator
-{
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
+	hkArray<Node, hkContainerHeapAllocator> m_nodes;
 };
 
-template <class T, class Allocator>
-class hkArray : public hkArrayBase<T>
+namespace hkcdSimdTreeUtils
 {
-public:
-    void pushBack(const T& t);
-    void clearAndDeallocate();
-    T* expandBy(int n);
-};
+	struct Build
+	{
+		struct GetLeafAabbFromAabbs
+		{
+			__forceinline GetLeafAabbFromAabbs(const hkAabb* aabbs) : m_aabbs(aabbs) {}
+			__forceinline void operator()(hkUint32 leafId, hkAabb* __restrict outAabb) const
+			{
+				*outAabb = m_aabbs[leafId];
+			}
+			const hkAabb* m_aabbs;
+		};
 
-template <class T, class Allocator>
-__forceinline void hkArray<T, Allocator>::pushBack(const T& t)
-{
-    this->_pushBack(Allocator::get(), t);
+		struct GetLeafAabbFromAabbs16
+		{
+			__forceinline GetLeafAabbFromAabbs16(const hkIntSpaceUtil& intSpace, const hkUint8* aabbs, int stride)
+				: m_intSpace(intSpace), m_aabbs(aabbs), m_stride(stride) {}
+			__forceinline void operator()(hkUint32 leafId, hkAabb* __restrict outAabb) const
+			{
+				m_intSpace.restoreAabb(*reinterpret_cast<const hkAabb16*>(m_aabbs + leafId * m_stride), *outAabb);
+			}
+			const hkIntSpaceUtil m_intSpace;
+			const hkUint8* m_aabbs;
+			const int m_stride;
+		};
+
+		struct GetLeafAabbFromSpheres
+		{
+			__forceinline GetLeafAabbFromSpheres(const hkVector4f* spheres) : m_spheres(spheres) {}
+			__forceinline void operator()(hkUint32 leafId, hkAabb* __restrict outAabb) const
+			{
+				const hkVector4f& s = m_spheres[leafId];
+				outAabb->m_min.setSub(s, s.getW());
+				outAabb->m_max.setAdd(s, s.getW());
+			}
+			const hkVector4f* m_spheres;
+		};
+
+		struct GetLeafAabbFromICustomRefit
+		{
+			__forceinline GetLeafAabbFromICustomRefit(const hkcdSimdTree::ICustomRefit* customRefit) : m_customRefit(customRefit) {}
+			__forceinline void operator()(hkUint32 leafId, hkAabb* __restrict outAabb) const
+			{
+				m_customRefit->getLeafAabb(leafId, outAabb);
+			}
+			const hkcdSimdTree::ICustomRefit* m_customRefit;
+		};
+
+		struct IRefit
+		{
+			template <typename GET_LEAF_AABB>
+			struct GetClusterAabb
+			{
+				__forceinline GetClusterAabb(const GET_LEAF_AABB& getLeafAabb, const hkVector4f* points, int log2ClusterSize)
+					: m_getLeafAabb(getLeafAabb), m_points(points), m_log2ClusterSize(log2ClusterSize), m_clusterSizeMask((1u << log2ClusterSize) - 1u) {}
+
+				__forceinline void operator()(hkUint32 leafData, hkAabb* __restrict outAabb) const
+				{
+					const int count = (int)(leafData & m_clusterSizeMask) + 1;
+					const int origin = (int)(leafData >> m_log2ClusterSize);
+					m_getLeafAabb(m_points[origin].getInt24W(), outAabb);
+					for (int i = 1; i < count; ++i)
+					{
+						hkAabb aabb;
+						m_getLeafAabb(m_points[origin + i].getInt24W(), &aabb);
+						outAabb->includeAabb(aabb);
+					}
+				}
+
+				const GET_LEAF_AABB m_getLeafAabb;
+				const hkVector4f* m_points;
+				const int m_log2ClusterSize;
+				const hkUint32 m_clusterSizeMask;
+			};
+
+			virtual ~IRefit() {}
+			virtual void refitBranch(const hkVector4f* points, int log2ClusterSize, hkcdSimdTree::Node* __restrict nodes, int firstNode, int numNodes) const = 0;
+			virtual void refitNode(const hkVector4f* points, int log2ClusterSize, const hkcdSimdTree::Node* base, hkcdSimdTree::Node* __restrict node) const = 0;
+
+		protected:
+			template <int I, typename GET_LEAF_AABB>
+			static __forceinline void _getAabb(
+				const GET_LEAF_AABB& getLeafAabb,
+				const hkcdSimdTree::Node* base,
+				hkcdSimdTree::Node* __restrict node,
+				hkAabb* __restrict outAabb)
+			{
+				if (node->m_data[I] != 0)
+				{
+					if (node->m_data[I] & 1)
+					{
+						getLeafAabb(node->m_data[I] >> 1, outAabb);
+					}
+					else
+					{
+						base[node->m_data[I] >> 1].getCompoundAabb(outAabb);
+					}
+				}
+				else
+				{
+					outAabb->m_min = hkVector4f::getConstant<HK_QUADREAL_MAX>();
+					outAabb->m_max.setNeg<4>(outAabb->m_min);
+				}
+			}
+
+			template <typename GET_LEAF_AABB>
+			static void _refitNode(
+				const GET_LEAF_AABB& getLeafAabb,
+				const hkcdSimdTree::Node* base,
+				hkcdSimdTree::Node* __restrict node);
+
+			template <typename GET_LEAF_AABB>
+			static void _refitBranch(
+				const GET_LEAF_AABB& getLeafAabb,
+				hkcdSimdTree::Node* __restrict nodes,
+				int firstNode,
+				int numNodes);
+		};
+
+		template <typename GET_LEAF_AABB>
+		struct RefitT : IRefit
+		{
+			__forceinline RefitT(const GET_LEAF_AABB& getLeafAabb) : m_getLeafAabb(getLeafAabb) {}
+			virtual void refitBranch(const hkVector4f* points, int log2ClusterSize, hkcdSimdTree::Node* __restrict nodes, int firstNode, int numNodes) const;
+			virtual void refitNode(const hkVector4f* points, int log2ClusterSize, const hkcdSimdTree::Node* base, hkcdSimdTree::Node* __restrict node) const;
+			const GET_LEAF_AABB m_getLeafAabb;
+		};
+	};
 }
 
-template <class T, class Allocator>
-__forceinline void hkArray<T, Allocator>::clearAndDeallocate()
-{
-    this->_clearAndDeallocate(Allocator::get());
-}
-
-template <class T, class Allocator>
-__forceinline T* hkArray<T, Allocator>::expandBy(int n)
-{
-    const int oldSize = this->m_size;
-    const int newSize = oldSize + n;
-    const int cap = this->getCapacity();
-    if (cap < newSize)
-    {
-        int cap2 = 2 * cap;
-        hkArrayUtil::_reserve(Allocator::get(), this, (newSize < cap2) ? cap2 : newSize, int(sizeof(T)));
-    }
-    this->m_size += n;
-    return this->m_data + oldSize;
-}
-
-// src: PC_PDB_2019 0x1418455c0
 template <>
-void hkArrayBase<bool>::_setSize(hkMemoryAllocator& alloc, int n, bool const& fill)
+void hkcdSimdTreeUtils::Build::IRefit::_refitNode<hkcdSimdTreeUtils::Build::IRefit::GetClusterAabb<hkcdSimdTreeUtils::Build::GetLeafAabbFromICustomRefit>>(
+	const hkcdSimdTreeUtils::Build::IRefit::GetClusterAabb<hkcdSimdTreeUtils::Build::GetLeafAabbFromICustomRefit>& getLeafAabb,
+	const hkcdSimdTree::Node* base,
+	hkcdSimdTree::Node* __restrict node)
 {
-    const int cap = getCapacity();
-    if (cap < n)
-    {
-        int cap2 = 2 * cap;
-        int newSize = (n < cap2) ? cap2 : n;
-        hkArrayUtil::_reserve(alloc, this, newSize, int(sizeof(bool)));
-    }
-    hkArrayUtil::destruct<bool>(m_data + n, m_size - n);
-    hkArrayUtil::constructWithCopy<bool>(m_data + m_size, n - m_size, fill);
-    m_size = n;
+	hkAabb a0, a1, a2, a3;
+	_getAabb<0>(getLeafAabb, base, node, &a0);
+	_getAabb<1>(getLeafAabb, base, node, &a1);
+	_getAabb<2>(getLeafAabb, base, node, &a2);
+	_getAabb<3>(getLeafAabb, base, node, &a3);
+	_MM_TRANSPOSE4_PS(a0.m_min.m_quad, a1.m_min.m_quad, a2.m_min.m_quad, a3.m_min.m_quad);
+	_MM_TRANSPOSE4_PS(a0.m_max.m_quad, a1.m_max.m_quad, a2.m_max.m_quad, a3.m_max.m_quad);
+	node->m_lx = a0.m_min;
+	node->m_hx = a0.m_max;
+	node->m_ly = a1.m_min;
+	node->m_hy = a1.m_max;
+	node->m_lz = a2.m_min;
+	node->m_hz = a2.m_max;
 }
-}   // namespace ns_hkArrayBase_bool_setSize_hkMemoryAllocator_int_bool
+}   // namespace ns_hkcdSimdTreeUtils_Build_IRefit_refitNode_GetClusterAabb_GetLeafAabbFromICustomRefit
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+#pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141845650
-namespace ns_hkcdDynamicSimdTree_allocateNodeAndSetParent {
-struct hkcdSimdTree
+// @f4 0x141843240
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+#pragma push_macro("HK_MASKTOCMP_F")
+namespace ns_hkcdSimdTreeUtils_Build_IRefit_refitNode_GetLeafAabbFromAabbs16 {
+// src: PC_PDB_2019 0x141843240
+#define HK_DISABLE_MATH_CONSTRUCTORS
+
+#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTree
+
+struct hkAabb16
 {
-	struct Node
-	{
-		float m_bounds[24];
-		unsigned int m_data[4];
-	};
-
-	struct NodeArray
-	{
-		Node* m_data;
-		int m_size;
-		int m_capacityAndFlags;
-
-		Node& operator[](int i) { return m_data[i]; }
-	};
-
-	void* m_pad00;
-	NodeArray m_nodes;
+	hkUint16 m_min[3];
+	hkUint16 m_key;
+	hkUint16 m_max[3];
+	hkUint16 m_key1;
 };
 
-struct hkcdDynamicSimdTree : public hkcdSimdTree
+struct hkIntSpaceUtil
 {
-	struct Location
+	hkVector4f m_bitOffsetLow;
+	hkVector4f m_bitOffsetHigh;
+	hkVector4f m_bitScale;
+	hkVector4f m_bitScaleInv;
+	hkAabb m_aabb;
+
+	__forceinline void restoreAabb(const hkAabb16& aabbI, hkAabb& aabbOut) const
 	{
-		unsigned int m_node : 30;
-		unsigned int m_child : 2;
+		hkIntVector iZero; iZero.setZero();
+		hkIntVector intAabb; intAabb.load<4>((const hkUint32*)&aabbI);
 
-		bool isValid() const { return m_node != 0; }
-	};
+		hkIntVector iMi; iMi.setCombineHead16To32(iZero, intAabb);
+		hkIntVector iMa; iMa.setCombineTail16To32(iZero, intAabb);
 
-	struct ThreadContext
-	{
-		int* m_data;
-		int m_size;
-		int m_capacityAndFlags;
+		hkVector4f mi; iMi.convertS32ToF32(mi);
+		hkVector4f ma; iMa.convertS32ToF32(ma);
 
-		bool isEmpty() const { return m_size == 0; }
-		int& operator[](int i) { return m_data[i]; }
-		void popBack() { m_size--; }
-	};
+		mi.mul(m_bitScaleInv);
+		ma.mul(m_bitScaleInv);
+		mi.sub(m_bitOffsetLow);
+		ma.sub(m_bitOffsetLow);
 
-	unsigned char m_pad18[0x238 - 0x18];
-	Location* m_nodesParents;
-
-	int allocateNode(bool threadSafe);
-	int allocateNodeAndSetParent(Location parent, ThreadContext* threadContext);
+		aabbOut.m_min = mi;
+		aabbOut.m_max = ma;
+	}
 };
 
-// src: PC_PDB_2019 0x141845650
-int hkcdDynamicSimdTree::allocateNodeAndSetParent(Location parent, ThreadContext* threadContext)
+struct hkcdFourAabb
 {
-	int node;
-	if (threadContext && !threadContext->isEmpty())
+	hkVector4f m_lx;
+	hkVector4f m_hx;
+	hkVector4f m_ly;
+	hkVector4f m_hy;
+	hkVector4f m_lz;
+	hkVector4f m_hz;
+
+	__forceinline void getCompoundAabb(hkAabb* __restrict out) const
 	{
-		node = (*threadContext)[threadContext->m_size - 1];
-		threadContext->popBack();
+		out->m_min.set(
+			m_lx.horizontalMin<4>(),
+			m_ly.horizontalMin<4>(),
+			m_lz.horizontalMin<4>(),
+			hkSimdFloat32::getConstant<HK_QUADREAL_0>());
+		out->m_max.set(
+			m_hx.horizontalMax<4>(),
+			m_hy.horizontalMax<4>(),
+			m_hz.horizontalMax<4>(),
+			hkSimdFloat32::getConstant<HK_QUADREAL_0>());
+	}
+};
+
+struct hkcdSimdTree : hkBaseObject
+{
+	struct Node : hkcdFourAabb
+	{
+		hkUint32 m_data[4];
+	};
+
+	struct ICustomRefit
+	{
+		virtual ~ICustomRefit() {}
+		virtual void getLeafAabb(hkUint32 leafId, hkAabb* __restrict outAabb) const = 0;
+	};
+
+	hkArray<Node, hkContainerHeapAllocator> m_nodes;
+};
+
+namespace hkcdSimdTreeUtils
+{
+	struct Build
+	{
+		struct GetLeafAabbFromAabbs
+		{
+			__forceinline GetLeafAabbFromAabbs(const hkAabb* aabbs) : m_aabbs(aabbs) {}
+			__forceinline void operator()(hkUint32 leafId, hkAabb* __restrict outAabb) const
+			{
+				*outAabb = m_aabbs[leafId];
+			}
+			const hkAabb* m_aabbs;
+		};
+
+		struct GetLeafAabbFromAabbs16
+		{
+			__forceinline GetLeafAabbFromAabbs16(const hkIntSpaceUtil& intSpace, const hkUint8* aabbs, int stride)
+				: m_intSpace(intSpace), m_aabbs(aabbs), m_stride(stride) {}
+			__forceinline void operator()(hkUint32 leafId, hkAabb* __restrict outAabb) const
+			{
+				m_intSpace.restoreAabb(*reinterpret_cast<const hkAabb16*>(m_aabbs + leafId * m_stride), *outAabb);
+			}
+			const hkIntSpaceUtil m_intSpace;
+			const hkUint8* m_aabbs;
+			const int m_stride;
+		};
+
+		struct GetLeafAabbFromSpheres
+		{
+			__forceinline GetLeafAabbFromSpheres(const hkVector4f* spheres) : m_spheres(spheres) {}
+			__forceinline void operator()(hkUint32 leafId, hkAabb* __restrict outAabb) const
+			{
+				const hkVector4f& s = m_spheres[leafId];
+				outAabb->m_min.setSub(s, s.getW());
+				outAabb->m_max.setAdd(s, s.getW());
+			}
+			const hkVector4f* m_spheres;
+		};
+
+		struct GetLeafAabbFromICustomRefit
+		{
+			__forceinline GetLeafAabbFromICustomRefit(const hkcdSimdTree::ICustomRefit* customRefit) : m_customRefit(customRefit) {}
+			__forceinline void operator()(hkUint32 leafId, hkAabb* __restrict outAabb) const
+			{
+				m_customRefit->getLeafAabb(leafId, outAabb);
+			}
+			const hkcdSimdTree::ICustomRefit* m_customRefit;
+		};
+
+		struct IRefit
+		{
+			template <typename GET_LEAF_AABB>
+			struct GetClusterAabb
+			{
+				__forceinline GetClusterAabb(const GET_LEAF_AABB& getLeafAabb, const hkVector4f* points, int log2ClusterSize)
+					: m_getLeafAabb(getLeafAabb), m_points(points), m_log2ClusterSize(log2ClusterSize), m_clusterSizeMask((1u << log2ClusterSize) - 1u) {}
+
+				__forceinline void operator()(hkUint32 leafData, hkAabb* __restrict outAabb) const
+				{
+					const int count = (int)(leafData & m_clusterSizeMask) + 1;
+					const int origin = (int)(leafData >> m_log2ClusterSize);
+					m_getLeafAabb(m_points[origin].getInt24W(), outAabb);
+					for (int i = 1; i < count; ++i)
+					{
+						hkAabb aabb;
+						m_getLeafAabb(m_points[origin + i].getInt24W(), &aabb);
+						outAabb->includeAabb(aabb);
+					}
+				}
+
+				const GET_LEAF_AABB m_getLeafAabb;
+				const hkVector4f* m_points;
+				const int m_log2ClusterSize;
+				const hkUint32 m_clusterSizeMask;
+			};
+
+			virtual ~IRefit() {}
+			virtual void refitBranch(const hkVector4f* points, int log2ClusterSize, hkcdSimdTree::Node* __restrict nodes, int firstNode, int numNodes) const = 0;
+			virtual void refitNode(const hkVector4f* points, int log2ClusterSize, const hkcdSimdTree::Node* base, hkcdSimdTree::Node* __restrict node) const = 0;
+
+		protected:
+			template <int I, typename GET_LEAF_AABB>
+			static __forceinline void _getAabb(
+				const GET_LEAF_AABB& getLeafAabb,
+				const hkcdSimdTree::Node* base,
+				hkcdSimdTree::Node* __restrict node,
+				hkAabb* __restrict outAabb)
+			{
+				if (node->m_data[I] != 0)
+				{
+					if (node->m_data[I] & 1)
+					{
+						getLeafAabb(node->m_data[I] >> 1, outAabb);
+					}
+					else
+					{
+						base[node->m_data[I] >> 1].getCompoundAabb(outAabb);
+					}
+				}
+				else
+				{
+					outAabb->m_min = hkVector4f::getConstant<HK_QUADREAL_MAX>();
+					outAabb->m_max.setNeg<4>(outAabb->m_min);
+				}
+			}
+
+			template <typename GET_LEAF_AABB>
+			static void _refitNode(
+				const GET_LEAF_AABB& getLeafAabb,
+				const hkcdSimdTree::Node* base,
+				hkcdSimdTree::Node* __restrict node);
+
+			template <typename GET_LEAF_AABB>
+			static void _refitBranch(
+				const GET_LEAF_AABB& getLeafAabb,
+				hkcdSimdTree::Node* __restrict nodes,
+				int firstNode,
+				int numNodes);
+		};
+
+		template <typename GET_LEAF_AABB>
+		struct RefitT : IRefit
+		{
+			__forceinline RefitT(const GET_LEAF_AABB& getLeafAabb) : m_getLeafAabb(getLeafAabb) {}
+			virtual void refitBranch(const hkVector4f* points, int log2ClusterSize, hkcdSimdTree::Node* __restrict nodes, int firstNode, int numNodes) const;
+			virtual void refitNode(const hkVector4f* points, int log2ClusterSize, const hkcdSimdTree::Node* base, hkcdSimdTree::Node* __restrict node) const;
+			const GET_LEAF_AABB m_getLeafAabb;
+		};
+	};
+}
+
+template <>
+void hkcdSimdTreeUtils::Build::IRefit::_refitNode<hkcdSimdTreeUtils::Build::GetLeafAabbFromAabbs16>(
+	const hkcdSimdTreeUtils::Build::GetLeafAabbFromAabbs16& getLeafAabb,
+	const hkcdSimdTree::Node* base,
+	hkcdSimdTree::Node* __restrict node)
+{
+	hkAabb a0, a1, a2, a3;
+	_getAabb<0>(getLeafAabb, base, node, &a0);
+	_getAabb<1>(getLeafAabb, base, node, &a1);
+	_getAabb<2>(getLeafAabb, base, node, &a2);
+	_getAabb<3>(getLeafAabb, base, node, &a3);
+	_MM_TRANSPOSE4_PS(a0.m_min.m_quad, a1.m_min.m_quad, a2.m_min.m_quad, a3.m_min.m_quad);
+	_MM_TRANSPOSE4_PS(a0.m_max.m_quad, a1.m_max.m_quad, a2.m_max.m_quad, a3.m_max.m_quad);
+	node->m_lx = a0.m_min;
+	node->m_hx = a0.m_max;
+	node->m_ly = a1.m_min;
+	node->m_hy = a1.m_max;
+	node->m_lz = a2.m_min;
+	node->m_hz = a2.m_max;
+}
+}   // namespace ns_hkcdSimdTreeUtils_Build_IRefit_refitNode_GetLeafAabbFromAabbs16
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+#pragma pop_macro("HK_MASKTOCMP_F")
+
+// @f4 0x141843d10
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+#pragma push_macro("HK_MASKTOCMP_F")
+namespace ns_hkcdSimdTreeUtils_Build_IRefit_refitNode_GetLeafAabbFromICustomRefit {
+// src: PC_PDB_2019 0x141843d10
+#define HK_DISABLE_MATH_CONSTRUCTORS
+
+#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTree
+
+struct hkAabb16
+{
+	hkUint16 m_min[3];
+	hkUint16 m_key;
+	hkUint16 m_max[3];
+	hkUint16 m_key1;
+};
+
+struct hkIntSpaceUtil
+{
+	hkVector4f m_bitOffsetLow;
+	hkVector4f m_bitOffsetHigh;
+	hkVector4f m_bitScale;
+	hkVector4f m_bitScaleInv;
+	hkAabb m_aabb;
+
+	__forceinline void restoreAabb(const hkAabb16& aabbI, hkAabb& aabbOut) const
+	{
+		hkIntVector iZero; iZero.setZero();
+		hkIntVector intAabb; intAabb.load<4>((const hkUint32*)&aabbI);
+
+		hkIntVector iMi; iMi.setCombineHead16To32(iZero, intAabb);
+		hkIntVector iMa; iMa.setCombineTail16To32(iZero, intAabb);
+
+		hkVector4f mi; iMi.convertS32ToF32(mi);
+		hkVector4f ma; iMa.convertS32ToF32(ma);
+
+		mi.mul(m_bitScaleInv);
+		ma.mul(m_bitScaleInv);
+		mi.sub(m_bitOffsetLow);
+		ma.sub(m_bitOffsetLow);
+
+		aabbOut.m_min = mi;
+		aabbOut.m_max = ma;
+	}
+};
+
+struct hkcdFourAabb
+{
+	hkVector4f m_lx;
+	hkVector4f m_hx;
+	hkVector4f m_ly;
+	hkVector4f m_hy;
+	hkVector4f m_lz;
+	hkVector4f m_hz;
+
+	__forceinline void getCompoundAabb(hkAabb* __restrict out) const
+	{
+		out->m_min.set(
+			m_lx.horizontalMin<4>(),
+			m_ly.horizontalMin<4>(),
+			m_lz.horizontalMin<4>(),
+			hkSimdFloat32::getConstant<HK_QUADREAL_0>());
+		out->m_max.set(
+			m_hx.horizontalMax<4>(),
+			m_hy.horizontalMax<4>(),
+			m_hz.horizontalMax<4>(),
+			hkSimdFloat32::getConstant<HK_QUADREAL_0>());
+	}
+};
+
+struct hkcdSimdTree : hkBaseObject
+{
+	struct Node : hkcdFourAabb
+	{
+		hkUint32 m_data[4];
+	};
+
+	struct ICustomRefit
+	{
+		virtual ~ICustomRefit() {}
+		virtual void getLeafAabb(hkUint32 leafId, hkAabb* __restrict outAabb) const = 0;
+	};
+
+	hkArray<Node, hkContainerHeapAllocator> m_nodes;
+};
+
+namespace hkcdSimdTreeUtils
+{
+	struct Build
+	{
+		struct GetLeafAabbFromAabbs
+		{
+			__forceinline GetLeafAabbFromAabbs(const hkAabb* aabbs) : m_aabbs(aabbs) {}
+			__forceinline void operator()(hkUint32 leafId, hkAabb* __restrict outAabb) const
+			{
+				*outAabb = m_aabbs[leafId];
+			}
+			const hkAabb* m_aabbs;
+		};
+
+		struct GetLeafAabbFromAabbs16
+		{
+			__forceinline GetLeafAabbFromAabbs16(const hkIntSpaceUtil& intSpace, const hkUint8* aabbs, int stride)
+				: m_intSpace(intSpace), m_aabbs(aabbs), m_stride(stride) {}
+			__forceinline void operator()(hkUint32 leafId, hkAabb* __restrict outAabb) const
+			{
+				m_intSpace.restoreAabb(*reinterpret_cast<const hkAabb16*>(m_aabbs + leafId * m_stride), *outAabb);
+			}
+			const hkIntSpaceUtil m_intSpace;
+			const hkUint8* m_aabbs;
+			const int m_stride;
+		};
+
+		struct GetLeafAabbFromSpheres
+		{
+			__forceinline GetLeafAabbFromSpheres(const hkVector4f* spheres) : m_spheres(spheres) {}
+			__forceinline void operator()(hkUint32 leafId, hkAabb* __restrict outAabb) const
+			{
+				const hkVector4f& s = m_spheres[leafId];
+				outAabb->m_min.setSub(s, s.getW());
+				outAabb->m_max.setAdd(s, s.getW());
+			}
+			const hkVector4f* m_spheres;
+		};
+
+		struct GetLeafAabbFromICustomRefit
+		{
+			__forceinline GetLeafAabbFromICustomRefit(const hkcdSimdTree::ICustomRefit* customRefit) : m_customRefit(customRefit) {}
+			__forceinline void operator()(hkUint32 leafId, hkAabb* __restrict outAabb) const
+			{
+				m_customRefit->getLeafAabb(leafId, outAabb);
+			}
+			const hkcdSimdTree::ICustomRefit* m_customRefit;
+		};
+
+		struct IRefit
+		{
+			template <typename GET_LEAF_AABB>
+			struct GetClusterAabb
+			{
+				__forceinline GetClusterAabb(const GET_LEAF_AABB& getLeafAabb, const hkVector4f* points, int log2ClusterSize)
+					: m_getLeafAabb(getLeafAabb), m_points(points), m_log2ClusterSize(log2ClusterSize), m_clusterSizeMask((1u << log2ClusterSize) - 1u) {}
+
+				__forceinline void operator()(hkUint32 leafData, hkAabb* __restrict outAabb) const
+				{
+					const int count = (int)(leafData & m_clusterSizeMask) + 1;
+					const int origin = (int)(leafData >> m_log2ClusterSize);
+					m_getLeafAabb(m_points[origin].getInt24W(), outAabb);
+					for (int i = 1; i < count; ++i)
+					{
+						hkAabb aabb;
+						m_getLeafAabb(m_points[origin + i].getInt24W(), &aabb);
+						outAabb->includeAabb(aabb);
+					}
+				}
+
+				const GET_LEAF_AABB m_getLeafAabb;
+				const hkVector4f* m_points;
+				const int m_log2ClusterSize;
+				const hkUint32 m_clusterSizeMask;
+			};
+
+			virtual ~IRefit() {}
+			virtual void refitBranch(const hkVector4f* points, int log2ClusterSize, hkcdSimdTree::Node* __restrict nodes, int firstNode, int numNodes) const = 0;
+			virtual void refitNode(const hkVector4f* points, int log2ClusterSize, const hkcdSimdTree::Node* base, hkcdSimdTree::Node* __restrict node) const = 0;
+
+		protected:
+			template <int I, typename GET_LEAF_AABB>
+			static __forceinline void _getAabb(
+				const GET_LEAF_AABB& getLeafAabb,
+				const hkcdSimdTree::Node* base,
+				hkcdSimdTree::Node* __restrict node,
+				hkAabb* __restrict outAabb)
+			{
+				if (node->m_data[I] != 0)
+				{
+					if (node->m_data[I] & 1)
+					{
+						getLeafAabb(node->m_data[I] >> 1, outAabb);
+					}
+					else
+					{
+						base[node->m_data[I] >> 1].getCompoundAabb(outAabb);
+					}
+				}
+				else
+				{
+					outAabb->m_min = hkVector4f::getConstant<HK_QUADREAL_MAX>();
+					outAabb->m_max.setNeg<4>(outAabb->m_min);
+				}
+			}
+
+			template <typename GET_LEAF_AABB>
+			static void _refitNode(
+				const GET_LEAF_AABB& getLeafAabb,
+				const hkcdSimdTree::Node* base,
+				hkcdSimdTree::Node* __restrict node);
+
+			template <typename GET_LEAF_AABB>
+			static void _refitBranch(
+				const GET_LEAF_AABB& getLeafAabb,
+				hkcdSimdTree::Node* __restrict nodes,
+				int firstNode,
+				int numNodes);
+		};
+
+		template <typename GET_LEAF_AABB>
+		struct RefitT : IRefit
+		{
+			__forceinline RefitT(const GET_LEAF_AABB& getLeafAabb) : m_getLeafAabb(getLeafAabb) {}
+			virtual void refitBranch(const hkVector4f* points, int log2ClusterSize, hkcdSimdTree::Node* __restrict nodes, int firstNode, int numNodes) const;
+			virtual void refitNode(const hkVector4f* points, int log2ClusterSize, const hkcdSimdTree::Node* base, hkcdSimdTree::Node* __restrict node) const;
+			const GET_LEAF_AABB m_getLeafAabb;
+		};
+	};
+}
+
+template <>
+void hkcdSimdTreeUtils::Build::IRefit::_refitNode<hkcdSimdTreeUtils::Build::GetLeafAabbFromICustomRefit>(
+	const hkcdSimdTreeUtils::Build::GetLeafAabbFromICustomRefit& getLeafAabb,
+	const hkcdSimdTree::Node* base,
+	hkcdSimdTree::Node* __restrict node)
+{
+	hkAabb a0, a1, a2, a3;
+	_getAabb<0>(getLeafAabb, base, node, &a0);
+	_getAabb<1>(getLeafAabb, base, node, &a1);
+	_getAabb<2>(getLeafAabb, base, node, &a2);
+	_getAabb<3>(getLeafAabb, base, node, &a3);
+	_MM_TRANSPOSE4_PS(a0.m_min.m_quad, a1.m_min.m_quad, a2.m_min.m_quad, a3.m_min.m_quad);
+	_MM_TRANSPOSE4_PS(a0.m_max.m_quad, a1.m_max.m_quad, a2.m_max.m_quad, a3.m_max.m_quad);
+	node->m_lx = a0.m_min;
+	node->m_hx = a0.m_max;
+	node->m_ly = a1.m_min;
+	node->m_hy = a1.m_max;
+	node->m_lz = a2.m_min;
+	node->m_hz = a2.m_max;
+}
+}   // namespace ns_hkcdSimdTreeUtils_Build_IRefit_refitNode_GetLeafAabbFromICustomRefit
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+#pragma pop_macro("HK_MASKTOCMP_F")
+
+// @f4 0x1418477b0
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+#pragma push_macro("HK_MASKTOCMP_F")
+namespace ns_hkcdSimdTreeUtils_Build_RefitT_refitNode_GetLeafAabbFromAabbs16 {
+// src: PC_PDB_2019 0x1418477b0
+#define HK_DISABLE_MATH_CONSTRUCTORS
+
+#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTree
+
+struct hkAabb16
+{
+	hkUint16 m_min[3];
+	hkUint16 m_key;
+	hkUint16 m_max[3];
+	hkUint16 m_key1;
+};
+
+struct hkIntSpaceUtil
+{
+	hkVector4f m_bitOffsetLow;
+	hkVector4f m_bitOffsetHigh;
+	hkVector4f m_bitScale;
+	hkVector4f m_bitScaleInv;
+	hkAabb m_aabb;
+
+	__forceinline void restoreAabb(const hkAabb16& aabbI, hkAabb& aabbOut) const
+	{
+		hkIntVector iZero; iZero.setZero();
+		hkIntVector intAabb; intAabb.load<4>((const hkUint32*)&aabbI);
+
+		hkIntVector iMi; iMi.setCombineHead16To32(iZero, intAabb);
+		hkIntVector iMa; iMa.setCombineTail16To32(iZero, intAabb);
+
+		hkVector4f mi; iMi.convertS32ToF32(mi);
+		hkVector4f ma; iMa.convertS32ToF32(ma);
+
+		mi.mul(m_bitScaleInv);
+		ma.mul(m_bitScaleInv);
+		mi.sub(m_bitOffsetLow);
+		ma.sub(m_bitOffsetLow);
+
+		aabbOut.m_min = mi;
+		aabbOut.m_max = ma;
+	}
+};
+
+struct hkcdFourAabb
+{
+	hkVector4f m_lx;
+	hkVector4f m_hx;
+	hkVector4f m_ly;
+	hkVector4f m_hy;
+	hkVector4f m_lz;
+	hkVector4f m_hz;
+
+	__forceinline void getCompoundAabb(hkAabb* __restrict out) const
+	{
+		out->m_min.set(
+			m_lx.horizontalMin<4>(),
+			m_ly.horizontalMin<4>(),
+			m_lz.horizontalMin<4>(),
+			hkSimdFloat32::getConstant<HK_QUADREAL_0>());
+		out->m_max.set(
+			m_hx.horizontalMax<4>(),
+			m_hy.horizontalMax<4>(),
+			m_hz.horizontalMax<4>(),
+			hkSimdFloat32::getConstant<HK_QUADREAL_0>());
+	}
+};
+
+struct hkcdSimdTree : hkBaseObject
+{
+	struct Node : hkcdFourAabb
+	{
+		hkUint32 m_data[4];
+	};
+
+	struct ICustomRefit
+	{
+		virtual ~ICustomRefit() {}
+		virtual void getLeafAabb(hkUint32 leafId, hkAabb* __restrict outAabb) const = 0;
+	};
+
+	hkArray<Node, hkContainerHeapAllocator> m_nodes;
+};
+
+namespace hkcdSimdTreeUtils
+{
+	struct Build
+	{
+		struct GetLeafAabbFromAabbs
+		{
+			__forceinline GetLeafAabbFromAabbs(const hkAabb* aabbs) : m_aabbs(aabbs) {}
+			__forceinline void operator()(hkUint32 leafId, hkAabb* __restrict outAabb) const
+			{
+				*outAabb = m_aabbs[leafId];
+			}
+			const hkAabb* m_aabbs;
+		};
+
+		struct GetLeafAabbFromAabbs16
+		{
+			__forceinline GetLeafAabbFromAabbs16(const hkIntSpaceUtil& intSpace, const hkUint8* aabbs, int stride)
+				: m_intSpace(intSpace), m_aabbs(aabbs), m_stride(stride) {}
+			__forceinline void operator()(hkUint32 leafId, hkAabb* __restrict outAabb) const
+			{
+				m_intSpace.restoreAabb(*reinterpret_cast<const hkAabb16*>(m_aabbs + leafId * m_stride), *outAabb);
+			}
+			const hkIntSpaceUtil m_intSpace;
+			const hkUint8* m_aabbs;
+			const int m_stride;
+		};
+
+		struct GetLeafAabbFromSpheres
+		{
+			__forceinline GetLeafAabbFromSpheres(const hkVector4f* spheres) : m_spheres(spheres) {}
+			__forceinline void operator()(hkUint32 leafId, hkAabb* __restrict outAabb) const
+			{
+				const hkVector4f& s = m_spheres[leafId];
+				outAabb->m_min.setSub(s, s.getW());
+				outAabb->m_max.setAdd(s, s.getW());
+			}
+			const hkVector4f* m_spheres;
+		};
+
+		struct GetLeafAabbFromICustomRefit
+		{
+			__forceinline GetLeafAabbFromICustomRefit(const hkcdSimdTree::ICustomRefit* customRefit) : m_customRefit(customRefit) {}
+			__forceinline void operator()(hkUint32 leafId, hkAabb* __restrict outAabb) const
+			{
+				m_customRefit->getLeafAabb(leafId, outAabb);
+			}
+			const hkcdSimdTree::ICustomRefit* m_customRefit;
+		};
+
+		struct IRefit
+		{
+			template <typename GET_LEAF_AABB>
+			struct GetClusterAabb
+			{
+				__forceinline GetClusterAabb(const GET_LEAF_AABB& getLeafAabb, const hkVector4f* points, int log2ClusterSize)
+					: m_getLeafAabb(getLeafAabb), m_points(points), m_log2ClusterSize(log2ClusterSize), m_clusterSizeMask((1u << log2ClusterSize) - 1u) {}
+
+				__forceinline void operator()(hkUint32 leafData, hkAabb* __restrict outAabb) const
+				{
+					const int count = (int)(leafData & m_clusterSizeMask) + 1;
+					const int origin = (int)(leafData >> m_log2ClusterSize);
+					m_getLeafAabb(m_points[origin].getInt24W(), outAabb);
+					for (int i = 1; i < count; ++i)
+					{
+						hkAabb aabb;
+						m_getLeafAabb(m_points[origin + i].getInt24W(), &aabb);
+						outAabb->includeAabb(aabb);
+					}
+				}
+
+				const GET_LEAF_AABB m_getLeafAabb;
+				const hkVector4f* m_points;
+				const int m_log2ClusterSize;
+				const hkUint32 m_clusterSizeMask;
+			};
+
+			virtual ~IRefit() {}
+			virtual void refitBranch(const hkVector4f* points, int log2ClusterSize, hkcdSimdTree::Node* __restrict nodes, int firstNode, int numNodes) const = 0;
+			virtual void refitNode(const hkVector4f* points, int log2ClusterSize, const hkcdSimdTree::Node* base, hkcdSimdTree::Node* __restrict node) const = 0;
+
+		protected:
+			template <int I, typename GET_LEAF_AABB>
+			static __forceinline void _getAabb(
+				const GET_LEAF_AABB& getLeafAabb,
+				const hkcdSimdTree::Node* base,
+				hkcdSimdTree::Node* __restrict node,
+				hkAabb* __restrict outAabb)
+			{
+				if (node->m_data[I] != 0)
+				{
+					if (node->m_data[I] & 1)
+					{
+						getLeafAabb(node->m_data[I] >> 1, outAabb);
+					}
+					else
+					{
+						base[node->m_data[I] >> 1].getCompoundAabb(outAabb);
+					}
+				}
+				else
+				{
+					outAabb->m_min = hkVector4f::getConstant<HK_QUADREAL_MAX>();
+					outAabb->m_max.setNeg<4>(outAabb->m_min);
+				}
+			}
+
+			template <typename GET_LEAF_AABB>
+			static void _refitNode(
+				const GET_LEAF_AABB& getLeafAabb,
+				const hkcdSimdTree::Node* base,
+				hkcdSimdTree::Node* __restrict node);
+
+			template <typename GET_LEAF_AABB>
+			static void _refitBranch(
+				const GET_LEAF_AABB& getLeafAabb,
+				hkcdSimdTree::Node* __restrict nodes,
+				int firstNode,
+				int numNodes);
+		};
+
+		template <typename GET_LEAF_AABB>
+		struct RefitT : IRefit
+		{
+			__forceinline RefitT(const GET_LEAF_AABB& getLeafAabb) : m_getLeafAabb(getLeafAabb) {}
+			virtual void refitBranch(const hkVector4f* points, int log2ClusterSize, hkcdSimdTree::Node* __restrict nodes, int firstNode, int numNodes) const;
+			virtual void refitNode(const hkVector4f* points, int log2ClusterSize, const hkcdSimdTree::Node* base, hkcdSimdTree::Node* __restrict node) const;
+			const GET_LEAF_AABB m_getLeafAabb;
+		};
+	};
+}
+
+template <typename GET_LEAF_AABB>
+__forceinline void hkcdSimdTreeUtils::Build::IRefit::_refitNode(
+	const GET_LEAF_AABB& getLeafAabb,
+	const hkcdSimdTree::Node* base,
+	hkcdSimdTree::Node* __restrict node)
+{
+	hkAabb a0, a1, a2, a3;
+	_getAabb<0>(getLeafAabb, base, node, &a0);
+	_getAabb<1>(getLeafAabb, base, node, &a1);
+	_getAabb<2>(getLeafAabb, base, node, &a2);
+	_getAabb<3>(getLeafAabb, base, node, &a3);
+	_MM_TRANSPOSE4_PS(a0.m_min.m_quad, a1.m_min.m_quad, a2.m_min.m_quad, a3.m_min.m_quad);
+	_MM_TRANSPOSE4_PS(a0.m_max.m_quad, a1.m_max.m_quad, a2.m_max.m_quad, a3.m_max.m_quad);
+	node->m_lx = a0.m_min;
+	node->m_hx = a0.m_max;
+	node->m_ly = a1.m_min;
+	node->m_hy = a1.m_max;
+	node->m_lz = a2.m_min;
+	node->m_hz = a2.m_max;
+}
+
+template <>
+void hkcdSimdTreeUtils::Build::RefitT<hkcdSimdTreeUtils::Build::GetLeafAabbFromAabbs16>::refitNode(
+	const hkVector4f* points,
+	int log2ClusterSize,
+	const hkcdSimdTree::Node* base,
+	hkcdSimdTree::Node* __restrict node) const
+{
+	if (log2ClusterSize != 0)
+	{
+		_refitNode(GetClusterAabb<hkcdSimdTreeUtils::Build::GetLeafAabbFromAabbs16>(m_getLeafAabb, points, log2ClusterSize), base, node);
 	}
 	else
 	{
-		node = allocateNode(threadContext != 0);
+		_refitNode(m_getLeafAabb, base, node);
 	}
-	m_nodesParents[node] = parent;
-	if (parent.isValid())
+}
+}   // namespace ns_hkcdSimdTreeUtils_Build_RefitT_refitNode_GetLeafAabbFromAabbs16
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+#pragma pop_macro("HK_MASKTOCMP_F")
+
+// @f4 0x141848530
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+#pragma push_macro("HK_MASKTOCMP_F")
+namespace ns_hkcdSimdTreeUtils_Build_RefitT_refitNode_GetLeafAabbFromAabbs {
+// src: PC_PDB_2019 0x141848530
+#define HK_DISABLE_MATH_CONSTRUCTORS
+
+#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTree
+
+struct hkAabb16
+{
+	hkUint16 m_min[3];
+	hkUint16 m_key;
+	hkUint16 m_max[3];
+	hkUint16 m_key1;
+};
+
+struct hkIntSpaceUtil
+{
+	hkVector4f m_bitOffsetLow;
+	hkVector4f m_bitOffsetHigh;
+	hkVector4f m_bitScale;
+	hkVector4f m_bitScaleInv;
+	hkAabb m_aabb;
+
+	__forceinline void restoreAabb(const hkAabb16& aabbI, hkAabb& aabbOut) const
 	{
-		m_nodes[parent.m_node].m_data[parent.m_child] = node * 2;
+		hkIntVector iZero; iZero.setZero();
+		hkIntVector intAabb; intAabb.load<4>((const hkUint32*)&aabbI);
+
+		hkIntVector iMi; iMi.setCombineHead16To32(iZero, intAabb);
+		hkIntVector iMa; iMa.setCombineTail16To32(iZero, intAabb);
+
+		hkVector4f mi; iMi.convertS32ToF32(mi);
+		hkVector4f ma; iMa.convertS32ToF32(ma);
+
+		mi.mul(m_bitScaleInv);
+		ma.mul(m_bitScaleInv);
+		mi.sub(m_bitOffsetLow);
+		ma.sub(m_bitOffsetLow);
+
+		aabbOut.m_min = mi;
+		aabbOut.m_max = ma;
 	}
-	return node;
-}
-}   // namespace ns_hkcdDynamicSimdTree_allocateNodeAndSetParent
-
-// @f4 0x14184a960
-namespace ns_hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAllocator_reserve {
-struct HashSlot_14184a9c0;
-struct HashTable_14184a9c0;
-
-struct HashSlot
-{
-    uint32_t value;
 };
 
-struct HashTable
+struct hkcdFourAabb
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    uint32_t count;
-};
-extern uint32_t hkContainerHeapAllocator_s_alloc;
-void hkArrayUtil_reserve(HashSlot_14184a9c0*,void*,HashTable_14184a9c0*,int,int);
+	hkVector4f m_lx;
+	hkVector4f m_hx;
+	hkVector4f m_ly;
+	hkVector4f m_hy;
+	hkVector4f m_lz;
+	hkVector4f m_hz;
 
-HashSlot* hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAllocator_reserve(HashTable* table, HashSlot* slot, int capacity)
-{
-    const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
-    {
-        const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve((HashSlot_14184a9c0*)slot, &hkContainerHeapAllocator_s_alloc, (HashTable_14184a9c0*)table, capacity, 4);
-    }
-    else
-    {
-        slot->value = 0;
-    }
-    return slot;
-}
-}   // namespace ns_hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAllocator_reserve
-
-// @f4 0x14184a9c0
-namespace ns_hkArray_hkcdSimdTree_Node_hkContainerHeapAllocator_reserve {
-struct HashSlot_14184a9c0
-{
-    uint32_t value;
+	__forceinline void getCompoundAabb(hkAabb* __restrict out) const
+	{
+		out->m_min.set(
+			m_lx.horizontalMin<4>(),
+			m_ly.horizontalMin<4>(),
+			m_lz.horizontalMin<4>(),
+			hkSimdFloat32::getConstant<HK_QUADREAL_0>());
+		out->m_max.set(
+			m_hx.horizontalMax<4>(),
+			m_hy.horizontalMax<4>(),
+			m_hz.horizontalMax<4>(),
+			hkSimdFloat32::getConstant<HK_QUADREAL_0>());
+	}
 };
 
-struct HashTable_14184a9c0
+struct hkcdSimdTree : hkBaseObject
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    uint32_t count;
+	struct Node : hkcdFourAabb
+	{
+		hkUint32 m_data[4];
+	};
+
+	struct ICustomRefit
+	{
+		virtual ~ICustomRefit() {}
+		virtual void getLeafAabb(hkUint32 leafId, hkAabb* __restrict outAabb) const = 0;
+	};
+
+	hkArray<Node, hkContainerHeapAllocator> m_nodes;
 };
 
-extern uint32_t hkContainerHeapAllocator_s_alloc;
-
-void hkArrayUtil_reserve(HashSlot_14184a9c0* slot, void* key, HashTable_14184a9c0* table, int capacity, int mode);
-
-HashSlot_14184a9c0* hkArray_hkcdSimdTree_Node_hkContainerHeapAllocator_reserve(HashTable_14184a9c0* table, HashSlot_14184a9c0* slot, int capacity)
+namespace hkcdSimdTreeUtils
 {
-    const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
-    {
-        const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve(slot, &hkContainerHeapAllocator_s_alloc, table, capacity, 0x70);
-    }
-    else
-    {
-        slot->value = 0;
-    }
-    return slot;
-}
-}   // namespace ns_hkArray_hkcdSimdTree_Node_hkContainerHeapAllocator_reserve
+	struct Build
+	{
+		struct GetLeafAabbFromAabbs
+		{
+			__forceinline GetLeafAabbFromAabbs(const hkAabb* aabbs) : m_aabbs(aabbs) {}
+			__forceinline void operator()(hkUint32 leafId, hkAabb* __restrict outAabb) const
+			{
+				*outAabb = m_aabbs[leafId];
+			}
+			const hkAabb* m_aabbs;
+		};
 
-// @f4 0x14184aa20
-namespace ns_hkcdSimdTreeUtils_Build_EmptyRunnable_run {
-void hkcdSimdTreeUtils_Build_EmptyRunnable_run()
-{
+		struct GetLeafAabbFromAabbs16
+		{
+			__forceinline GetLeafAabbFromAabbs16(const hkIntSpaceUtil& intSpace, const hkUint8* aabbs, int stride)
+				: m_intSpace(intSpace), m_aabbs(aabbs), m_stride(stride) {}
+			__forceinline void operator()(hkUint32 leafId, hkAabb* __restrict outAabb) const
+			{
+				m_intSpace.restoreAabb(*reinterpret_cast<const hkAabb16*>(m_aabbs + leafId * m_stride), *outAabb);
+			}
+			const hkIntSpaceUtil m_intSpace;
+			const hkUint8* m_aabbs;
+			const int m_stride;
+		};
+
+		struct GetLeafAabbFromSpheres
+		{
+			__forceinline GetLeafAabbFromSpheres(const hkVector4f* spheres) : m_spheres(spheres) {}
+			__forceinline void operator()(hkUint32 leafId, hkAabb* __restrict outAabb) const
+			{
+				const hkVector4f& s = m_spheres[leafId];
+				outAabb->m_min.setSub(s, s.getW());
+				outAabb->m_max.setAdd(s, s.getW());
+			}
+			const hkVector4f* m_spheres;
+		};
+
+		struct GetLeafAabbFromICustomRefit
+		{
+			__forceinline GetLeafAabbFromICustomRefit(const hkcdSimdTree::ICustomRefit* customRefit) : m_customRefit(customRefit) {}
+			__forceinline void operator()(hkUint32 leafId, hkAabb* __restrict outAabb) const
+			{
+				m_customRefit->getLeafAabb(leafId, outAabb);
+			}
+			const hkcdSimdTree::ICustomRefit* m_customRefit;
+		};
+
+		struct IRefit
+		{
+			template <typename GET_LEAF_AABB>
+			struct GetClusterAabb
+			{
+				__forceinline GetClusterAabb(const GET_LEAF_AABB& getLeafAabb, const hkVector4f* points, int log2ClusterSize)
+					: m_getLeafAabb(getLeafAabb), m_points(points), m_log2ClusterSize(log2ClusterSize), m_clusterSizeMask((1u << log2ClusterSize) - 1u) {}
+
+				__forceinline void operator()(hkUint32 leafData, hkAabb* __restrict outAabb) const
+				{
+					const int count = (int)(leafData & m_clusterSizeMask) + 1;
+					const int origin = (int)(leafData >> m_log2ClusterSize);
+					m_getLeafAabb(m_points[origin].getInt24W(), outAabb);
+					for (int i = 1; i < count; ++i)
+					{
+						hkAabb aabb;
+						m_getLeafAabb(m_points[origin + i].getInt24W(), &aabb);
+						outAabb->m_min.setMin(outAabb->m_min, aabb.m_min);
+						outAabb->m_max.setMax(outAabb->m_max, aabb.m_max);
+					}
+				}
+
+				const GET_LEAF_AABB m_getLeafAabb;
+				const hkVector4f* m_points;
+				const int m_log2ClusterSize;
+				const hkUint32 m_clusterSizeMask;
+			};
+
+			virtual ~IRefit() {}
+			virtual void refitBranch(const hkVector4f* points, int log2ClusterSize, hkcdSimdTree::Node* __restrict nodes, int firstNode, int numNodes) const = 0;
+			virtual void refitNode(const hkVector4f* points, int log2ClusterSize, const hkcdSimdTree::Node* base, hkcdSimdTree::Node* __restrict node) const = 0;
+
+		protected:
+			template <int I, typename GET_LEAF_AABB>
+			static __forceinline void _getAabb(
+				const GET_LEAF_AABB& getLeafAabb,
+				const hkcdSimdTree::Node* base,
+				hkcdSimdTree::Node* __restrict node,
+				hkAabb* __restrict outAabb)
+			{
+				if (node->m_data[I] != 0)
+				{
+					if (node->m_data[I] & 1)
+					{
+						getLeafAabb(node->m_data[I] >> 1, outAabb);
+					}
+					else
+					{
+						base[node->m_data[I] >> 1].getCompoundAabb(outAabb);
+					}
+				}
+				else
+				{
+					outAabb->m_min = hkVector4f::getConstant<HK_QUADREAL_MAX>();
+					outAabb->m_max.setNeg<4>(outAabb->m_min);
+				}
+			}
+
+			template <typename GET_LEAF_AABB>
+			static void _refitNode(
+				const GET_LEAF_AABB& getLeafAabb,
+				const hkcdSimdTree::Node* base,
+				hkcdSimdTree::Node* __restrict node);
+
+			template <typename GET_LEAF_AABB>
+			static void _refitBranch(
+				const GET_LEAF_AABB& getLeafAabb,
+				hkcdSimdTree::Node* __restrict nodes,
+				int firstNode,
+				int numNodes);
+		};
+
+		template <typename GET_LEAF_AABB>
+		struct RefitT : IRefit
+		{
+			__forceinline RefitT(const GET_LEAF_AABB& getLeafAabb) : m_getLeafAabb(getLeafAabb) {}
+			virtual void refitBranch(const hkVector4f* points, int log2ClusterSize, hkcdSimdTree::Node* __restrict nodes, int firstNode, int numNodes) const;
+			virtual void refitNode(const hkVector4f* points, int log2ClusterSize, const hkcdSimdTree::Node* base, hkcdSimdTree::Node* __restrict node) const;
+			const GET_LEAF_AABB m_getLeafAabb;
+		};
+	};
 }
-}   // namespace ns_hkcdSimdTreeUtils_Build_EmptyRunnable_run
+
+template <typename GET_LEAF_AABB>
+__forceinline void hkcdSimdTreeUtils::Build::IRefit::_refitNode(
+	const GET_LEAF_AABB& getLeafAabb,
+	const hkcdSimdTree::Node* base,
+	hkcdSimdTree::Node* __restrict node)
+{
+	hkAabb a0, a1, a2, a3;
+	_getAabb<0>(getLeafAabb, base, node, &a0);
+	_getAabb<1>(getLeafAabb, base, node, &a1);
+	_getAabb<2>(getLeafAabb, base, node, &a2);
+	_getAabb<3>(getLeafAabb, base, node, &a3);
+	_MM_TRANSPOSE4_PS(a0.m_min.m_quad, a1.m_min.m_quad, a2.m_min.m_quad, a3.m_min.m_quad);
+	_MM_TRANSPOSE4_PS(a0.m_max.m_quad, a1.m_max.m_quad, a2.m_max.m_quad, a3.m_max.m_quad);
+	node->m_lx = a0.m_min;
+	node->m_hx = a0.m_max;
+	node->m_ly = a1.m_min;
+	node->m_hy = a1.m_max;
+	node->m_lz = a2.m_min;
+	node->m_hz = a2.m_max;
+}
+
+template <>
+void hkcdSimdTreeUtils::Build::RefitT<hkcdSimdTreeUtils::Build::GetLeafAabbFromAabbs>::refitNode(
+	const hkVector4f* points,
+	int log2ClusterSize,
+	const hkcdSimdTree::Node* base,
+	hkcdSimdTree::Node* __restrict node) const
+{
+	if (log2ClusterSize != 0)
+	{
+		_refitNode(GetClusterAabb<hkcdSimdTreeUtils::Build::GetLeafAabbFromAabbs>(m_getLeafAabb, points, log2ClusterSize), base, node);
+	}
+	else
+	{
+		_refitNode(m_getLeafAabb, base, node);
+	}
+}
+}   // namespace ns_hkcdSimdTreeUtils_Build_RefitT_refitNode_GetLeafAabbFromAabbs
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+#pragma pop_macro("HK_MASKTOCMP_F")
+
+// @f4 0x141849080
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+#pragma push_macro("HK_MASKTOCMP_F")
+namespace ns_hkcdSimdTreeUtils_Build_RefitT_refitNode_GetLeafAabbFromICustomRefit {
+// src: PC_PDB_2019 0x141849080
+#define HK_DISABLE_MATH_CONSTRUCTORS
+
+#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTree
+
+struct hkAabb16
+{
+	hkUint16 m_min[3];
+	hkUint16 m_key;
+	hkUint16 m_max[3];
+	hkUint16 m_key1;
+};
+
+struct hkIntSpaceUtil
+{
+	hkVector4f m_bitOffsetLow;
+	hkVector4f m_bitOffsetHigh;
+	hkVector4f m_bitScale;
+	hkVector4f m_bitScaleInv;
+	hkAabb m_aabb;
+
+	__forceinline void restoreAabb(const hkAabb16& aabbI, hkAabb& aabbOut) const
+	{
+		hkIntVector iZero; iZero.setZero();
+		hkIntVector intAabb; intAabb.load<4>((const hkUint32*)&aabbI);
+
+		hkIntVector iMi; iMi.setCombineHead16To32(iZero, intAabb);
+		hkIntVector iMa; iMa.setCombineTail16To32(iZero, intAabb);
+
+		hkVector4f mi; iMi.convertS32ToF32(mi);
+		hkVector4f ma; iMa.convertS32ToF32(ma);
+
+		mi.mul(m_bitScaleInv);
+		ma.mul(m_bitScaleInv);
+		mi.sub(m_bitOffsetLow);
+		ma.sub(m_bitOffsetLow);
+
+		aabbOut.m_min = mi;
+		aabbOut.m_max = ma;
+	}
+};
+
+struct hkcdFourAabb
+{
+	hkVector4f m_lx;
+	hkVector4f m_hx;
+	hkVector4f m_ly;
+	hkVector4f m_hy;
+	hkVector4f m_lz;
+	hkVector4f m_hz;
+
+	__forceinline void getCompoundAabb(hkAabb* __restrict out) const
+	{
+		out->m_min.set(
+			m_lx.horizontalMin<4>(),
+			m_ly.horizontalMin<4>(),
+			m_lz.horizontalMin<4>(),
+			hkSimdFloat32::getConstant<HK_QUADREAL_0>());
+		out->m_max.set(
+			m_hx.horizontalMax<4>(),
+			m_hy.horizontalMax<4>(),
+			m_hz.horizontalMax<4>(),
+			hkSimdFloat32::getConstant<HK_QUADREAL_0>());
+	}
+};
+
+struct hkcdSimdTree : hkBaseObject
+{
+	struct Node : hkcdFourAabb
+	{
+		hkUint32 m_data[4];
+	};
+
+	struct ICustomRefit
+	{
+		virtual ~ICustomRefit() {}
+		virtual void getLeafAabb(hkUint32 leafId, hkAabb* __restrict outAabb) const = 0;
+	};
+
+	hkArray<Node, hkContainerHeapAllocator> m_nodes;
+};
+
+namespace hkcdSimdTreeUtils
+{
+	struct Build
+	{
+		struct GetLeafAabbFromAabbs
+		{
+			__forceinline GetLeafAabbFromAabbs(const hkAabb* aabbs) : m_aabbs(aabbs) {}
+			__forceinline void operator()(hkUint32 leafId, hkAabb* __restrict outAabb) const
+			{
+				*outAabb = m_aabbs[leafId];
+			}
+			const hkAabb* m_aabbs;
+		};
+
+		struct GetLeafAabbFromAabbs16
+		{
+			__forceinline GetLeafAabbFromAabbs16(const hkIntSpaceUtil& intSpace, const hkUint8* aabbs, int stride)
+				: m_intSpace(intSpace), m_aabbs(aabbs), m_stride(stride) {}
+			__forceinline void operator()(hkUint32 leafId, hkAabb* __restrict outAabb) const
+			{
+				m_intSpace.restoreAabb(*reinterpret_cast<const hkAabb16*>(m_aabbs + leafId * m_stride), *outAabb);
+			}
+			const hkIntSpaceUtil m_intSpace;
+			const hkUint8* m_aabbs;
+			const int m_stride;
+		};
+
+		struct GetLeafAabbFromSpheres
+		{
+			__forceinline GetLeafAabbFromSpheres(const hkVector4f* spheres) : m_spheres(spheres) {}
+			__forceinline void operator()(hkUint32 leafId, hkAabb* __restrict outAabb) const
+			{
+				const hkVector4f& s = m_spheres[leafId];
+				outAabb->m_min.setSub(s, s.getW());
+				outAabb->m_max.setAdd(s, s.getW());
+			}
+			const hkVector4f* m_spheres;
+		};
+
+		struct GetLeafAabbFromICustomRefit
+		{
+			__forceinline GetLeafAabbFromICustomRefit(const hkcdSimdTree::ICustomRefit* customRefit) : m_customRefit(customRefit) {}
+			__forceinline void operator()(hkUint32 leafId, hkAabb* __restrict outAabb) const
+			{
+				m_customRefit->getLeafAabb(leafId, outAabb);
+			}
+			const hkcdSimdTree::ICustomRefit* m_customRefit;
+		};
+
+		struct IRefit
+		{
+			template <typename GET_LEAF_AABB>
+			struct GetClusterAabb
+			{
+				__forceinline GetClusterAabb(const GET_LEAF_AABB& getLeafAabb, const hkVector4f* points, int log2ClusterSize)
+					: m_getLeafAabb(getLeafAabb), m_points(points), m_log2ClusterSize(log2ClusterSize), m_clusterSizeMask((1u << log2ClusterSize) - 1u) {}
+
+				__forceinline void operator()(hkUint32 leafData, hkAabb* __restrict outAabb) const
+				{
+					const int count = (int)(leafData & m_clusterSizeMask) + 1;
+					const int origin = (int)(leafData >> m_log2ClusterSize);
+					m_getLeafAabb(m_points[origin].getInt24W(), outAabb);
+					for (int i = 1; i < count; ++i)
+					{
+						hkAabb aabb;
+						m_getLeafAabb(m_points[origin + i].getInt24W(), &aabb);
+						outAabb->includeAabb(aabb);
+					}
+				}
+
+				const GET_LEAF_AABB m_getLeafAabb;
+				const hkVector4f* m_points;
+				const int m_log2ClusterSize;
+				const hkUint32 m_clusterSizeMask;
+			};
+
+			virtual ~IRefit() {}
+			virtual void refitBranch(const hkVector4f* points, int log2ClusterSize, hkcdSimdTree::Node* __restrict nodes, int firstNode, int numNodes) const = 0;
+			virtual void refitNode(const hkVector4f* points, int log2ClusterSize, const hkcdSimdTree::Node* base, hkcdSimdTree::Node* __restrict node) const = 0;
+
+		protected:
+			template <int I, typename GET_LEAF_AABB>
+			static __forceinline void _getAabb(
+				const GET_LEAF_AABB& getLeafAabb,
+				const hkcdSimdTree::Node* base,
+				hkcdSimdTree::Node* __restrict node,
+				hkAabb* __restrict outAabb)
+			{
+				if (node->m_data[I] != 0)
+				{
+					if (node->m_data[I] & 1)
+					{
+						getLeafAabb(node->m_data[I] >> 1, outAabb);
+					}
+					else
+					{
+						base[node->m_data[I] >> 1].getCompoundAabb(outAabb);
+					}
+				}
+				else
+				{
+					outAabb->m_min = hkVector4f::getConstant<HK_QUADREAL_MAX>();
+					outAabb->m_max.setNeg<4>(outAabb->m_min);
+				}
+			}
+
+			template <typename GET_LEAF_AABB>
+			static void _refitNode(
+				const GET_LEAF_AABB& getLeafAabb,
+				const hkcdSimdTree::Node* base,
+				hkcdSimdTree::Node* __restrict node);
+
+			template <typename GET_LEAF_AABB>
+			static void _refitBranch(
+				const GET_LEAF_AABB& getLeafAabb,
+				hkcdSimdTree::Node* __restrict nodes,
+				int firstNode,
+				int numNodes);
+		};
+
+		template <typename GET_LEAF_AABB>
+		struct RefitT : IRefit
+		{
+			__forceinline RefitT(const GET_LEAF_AABB& getLeafAabb) : m_getLeafAabb(getLeafAabb) {}
+			virtual void refitBranch(const hkVector4f* points, int log2ClusterSize, hkcdSimdTree::Node* __restrict nodes, int firstNode, int numNodes) const;
+			virtual void refitNode(const hkVector4f* points, int log2ClusterSize, const hkcdSimdTree::Node* base, hkcdSimdTree::Node* __restrict node) const;
+			const GET_LEAF_AABB m_getLeafAabb;
+		};
+	};
+}
+
+template <typename GET_LEAF_AABB>
+__forceinline void hkcdSimdTreeUtils::Build::IRefit::_refitNode(
+	const GET_LEAF_AABB& getLeafAabb,
+	const hkcdSimdTree::Node* base,
+	hkcdSimdTree::Node* __restrict node)
+{
+	hkAabb a0, a1, a2, a3;
+	_getAabb<0>(getLeafAabb, base, node, &a0);
+	_getAabb<1>(getLeafAabb, base, node, &a1);
+	_getAabb<2>(getLeafAabb, base, node, &a2);
+	_getAabb<3>(getLeafAabb, base, node, &a3);
+	_MM_TRANSPOSE4_PS(a0.m_min.m_quad, a1.m_min.m_quad, a2.m_min.m_quad, a3.m_min.m_quad);
+	_MM_TRANSPOSE4_PS(a0.m_max.m_quad, a1.m_max.m_quad, a2.m_max.m_quad, a3.m_max.m_quad);
+	node->m_lx = a0.m_min;
+	node->m_hx = a0.m_max;
+	node->m_ly = a1.m_min;
+	node->m_hy = a1.m_max;
+	node->m_lz = a2.m_min;
+	node->m_hz = a2.m_max;
+}
+
+template <>
+void hkcdSimdTreeUtils::Build::RefitT<hkcdSimdTreeUtils::Build::GetLeafAabbFromICustomRefit>::refitNode(
+	const hkVector4f* points,
+	int log2ClusterSize,
+	const hkcdSimdTree::Node* base,
+	hkcdSimdTree::Node* __restrict node) const
+{
+	if (log2ClusterSize != 0)
+	{
+		_refitNode(GetClusterAabb<hkcdSimdTreeUtils::Build::GetLeafAabbFromICustomRefit>(m_getLeafAabb, points, log2ClusterSize), base, node);
+	}
+	else
+	{
+		_refitNode(m_getLeafAabb, base, node);
+	}
+}
+}   // namespace ns_hkcdSimdTreeUtils_Build_RefitT_refitNode_GetLeafAabbFromICustomRefit
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+#pragma pop_macro("HK_MASKTOCMP_F")
+
+// @f4 0x141849d50
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+#pragma push_macro("HK_MASKTOCMP_F")
+namespace ns_hkcdSimdTreeUtils_Build_RefitT_refitNode_GetLeafAabbFromSpheres {
+// src: PC_PDB_2019 0x141849d50
+#define HK_DISABLE_MATH_CONSTRUCTORS
+
+#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTree
+
+struct hkAabb16
+{
+	hkUint16 m_min[3];
+	hkUint16 m_key;
+	hkUint16 m_max[3];
+	hkUint16 m_key1;
+};
+
+struct hkIntSpaceUtil
+{
+	hkVector4f m_bitOffsetLow;
+	hkVector4f m_bitOffsetHigh;
+	hkVector4f m_bitScale;
+	hkVector4f m_bitScaleInv;
+	hkAabb m_aabb;
+
+	__forceinline void restoreAabb(const hkAabb16& aabbI, hkAabb& aabbOut) const
+	{
+		hkIntVector iZero; iZero.setZero();
+		hkIntVector intAabb; intAabb.load<4>((const hkUint32*)&aabbI);
+
+		hkIntVector iMi; iMi.setCombineHead16To32(iZero, intAabb);
+		hkIntVector iMa; iMa.setCombineTail16To32(iZero, intAabb);
+
+		hkVector4f mi; iMi.convertS32ToF32(mi);
+		hkVector4f ma; iMa.convertS32ToF32(ma);
+
+		mi.mul(m_bitScaleInv);
+		ma.mul(m_bitScaleInv);
+		mi.sub(m_bitOffsetLow);
+		ma.sub(m_bitOffsetLow);
+
+		aabbOut.m_min = mi;
+		aabbOut.m_max = ma;
+	}
+};
+
+struct hkcdFourAabb
+{
+	hkVector4f m_lx;
+	hkVector4f m_hx;
+	hkVector4f m_ly;
+	hkVector4f m_hy;
+	hkVector4f m_lz;
+	hkVector4f m_hz;
+
+	__forceinline void getCompoundAabb(hkAabb* __restrict out) const
+	{
+		out->m_min.set(
+			m_lx.horizontalMin<4>(),
+			m_ly.horizontalMin<4>(),
+			m_lz.horizontalMin<4>(),
+			hkSimdFloat32::getConstant<HK_QUADREAL_0>());
+		out->m_max.set(
+			m_hx.horizontalMax<4>(),
+			m_hy.horizontalMax<4>(),
+			m_hz.horizontalMax<4>(),
+			hkSimdFloat32::getConstant<HK_QUADREAL_0>());
+	}
+};
+
+struct hkcdSimdTree : hkBaseObject
+{
+	struct Node : hkcdFourAabb
+	{
+		hkUint32 m_data[4];
+	};
+
+	struct ICustomRefit
+	{
+		virtual ~ICustomRefit() {}
+		virtual void getLeafAabb(hkUint32 leafId, hkAabb* __restrict outAabb) const = 0;
+	};
+
+	hkArray<Node, hkContainerHeapAllocator> m_nodes;
+};
+
+namespace hkcdSimdTreeUtils
+{
+	struct Build
+	{
+		struct GetLeafAabbFromAabbs
+		{
+			__forceinline GetLeafAabbFromAabbs(const hkAabb* aabbs) : m_aabbs(aabbs) {}
+			__forceinline void operator()(hkUint32 leafId, hkAabb* __restrict outAabb) const
+			{
+				*outAabb = m_aabbs[leafId];
+			}
+			const hkAabb* m_aabbs;
+		};
+
+		struct GetLeafAabbFromAabbs16
+		{
+			__forceinline GetLeafAabbFromAabbs16(const hkIntSpaceUtil& intSpace, const hkUint8* aabbs, int stride)
+				: m_intSpace(intSpace), m_aabbs(aabbs), m_stride(stride) {}
+			__forceinline void operator()(hkUint32 leafId, hkAabb* __restrict outAabb) const
+			{
+				m_intSpace.restoreAabb(*reinterpret_cast<const hkAabb16*>(m_aabbs + leafId * m_stride), *outAabb);
+			}
+			const hkIntSpaceUtil m_intSpace;
+			const hkUint8* m_aabbs;
+			const int m_stride;
+		};
+
+		struct GetLeafAabbFromSpheres
+		{
+			__forceinline GetLeafAabbFromSpheres(const hkVector4f* spheres) : m_spheres(spheres) {}
+			__forceinline void operator()(hkUint32 leafId, hkAabb* __restrict outAabb) const
+			{
+				const hkVector4f& s = m_spheres[leafId];
+				outAabb->m_min.setSub(s, s.getW());
+				outAabb->m_max.setAdd(s, s.getW());
+			}
+			const hkVector4f* m_spheres;
+		};
+
+		struct GetLeafAabbFromICustomRefit
+		{
+			__forceinline GetLeafAabbFromICustomRefit(const hkcdSimdTree::ICustomRefit* customRefit) : m_customRefit(customRefit) {}
+			__forceinline void operator()(hkUint32 leafId, hkAabb* __restrict outAabb) const
+			{
+				m_customRefit->getLeafAabb(leafId, outAabb);
+			}
+			const hkcdSimdTree::ICustomRefit* m_customRefit;
+		};
+
+		struct IRefit
+		{
+			template <typename GET_LEAF_AABB>
+			struct GetClusterAabb
+			{
+				__forceinline GetClusterAabb(const GET_LEAF_AABB& getLeafAabb, const hkVector4f* points, int log2ClusterSize)
+					: m_getLeafAabb(getLeafAabb), m_points(points), m_log2ClusterSize(log2ClusterSize), m_clusterSizeMask((1u << log2ClusterSize) - 1u) {}
+
+				__forceinline void operator()(hkUint32 leafData, hkAabb* __restrict outAabb) const
+				{
+					const int count = (int)(leafData & m_clusterSizeMask) + 1;
+					const int origin = (int)(leafData >> m_log2ClusterSize);
+					m_getLeafAabb(m_points[origin].getInt24W(), outAabb);
+					for (int i = 1; i < count; ++i)
+					{
+						hkAabb aabb;
+						m_getLeafAabb(m_points[origin + i].getInt24W(), &aabb);
+						outAabb->includeAabb(aabb);
+					}
+				}
+
+				const GET_LEAF_AABB m_getLeafAabb;
+				const hkVector4f* m_points;
+				const int m_log2ClusterSize;
+				const hkUint32 m_clusterSizeMask;
+			};
+
+			virtual ~IRefit() {}
+			virtual void refitBranch(const hkVector4f* points, int log2ClusterSize, hkcdSimdTree::Node* __restrict nodes, int firstNode, int numNodes) const = 0;
+			virtual void refitNode(const hkVector4f* points, int log2ClusterSize, const hkcdSimdTree::Node* base, hkcdSimdTree::Node* __restrict node) const = 0;
+
+		protected:
+			template <int I, typename GET_LEAF_AABB>
+			static __forceinline void _getAabb(
+				const GET_LEAF_AABB& getLeafAabb,
+				const hkcdSimdTree::Node* base,
+				hkcdSimdTree::Node* __restrict node,
+				hkAabb* __restrict outAabb)
+			{
+				if (node->m_data[I] != 0)
+				{
+					if (node->m_data[I] & 1)
+					{
+						getLeafAabb(node->m_data[I] >> 1, outAabb);
+					}
+					else
+					{
+						base[node->m_data[I] >> 1].getCompoundAabb(outAabb);
+					}
+				}
+				else
+				{
+					outAabb->m_min = hkVector4f::getConstant<HK_QUADREAL_MAX>();
+					outAabb->m_max.setNeg<4>(outAabb->m_min);
+				}
+			}
+
+			template <typename GET_LEAF_AABB>
+			static void _refitNode(
+				const GET_LEAF_AABB& getLeafAabb,
+				const hkcdSimdTree::Node* base,
+				hkcdSimdTree::Node* __restrict node);
+
+			template <typename GET_LEAF_AABB>
+			static void _refitBranch(
+				const GET_LEAF_AABB& getLeafAabb,
+				hkcdSimdTree::Node* __restrict nodes,
+				int firstNode,
+				int numNodes);
+		};
+
+		template <typename GET_LEAF_AABB>
+		struct RefitT : IRefit
+		{
+			__forceinline RefitT(const GET_LEAF_AABB& getLeafAabb) : m_getLeafAabb(getLeafAabb) {}
+			virtual void refitBranch(const hkVector4f* points, int log2ClusterSize, hkcdSimdTree::Node* __restrict nodes, int firstNode, int numNodes) const;
+			virtual void refitNode(const hkVector4f* points, int log2ClusterSize, const hkcdSimdTree::Node* base, hkcdSimdTree::Node* __restrict node) const;
+			const GET_LEAF_AABB m_getLeafAabb;
+		};
+	};
+}
+
+template <typename GET_LEAF_AABB>
+__forceinline void hkcdSimdTreeUtils::Build::IRefit::_refitNode(
+	const GET_LEAF_AABB& getLeafAabb,
+	const hkcdSimdTree::Node* base,
+	hkcdSimdTree::Node* __restrict node)
+{
+	hkAabb a0, a1, a2, a3;
+	_getAabb<0>(getLeafAabb, base, node, &a0);
+	_getAabb<1>(getLeafAabb, base, node, &a1);
+	_getAabb<2>(getLeafAabb, base, node, &a2);
+	_getAabb<3>(getLeafAabb, base, node, &a3);
+	_MM_TRANSPOSE4_PS(a0.m_min.m_quad, a1.m_min.m_quad, a2.m_min.m_quad, a3.m_min.m_quad);
+	_MM_TRANSPOSE4_PS(a0.m_max.m_quad, a1.m_max.m_quad, a2.m_max.m_quad, a3.m_max.m_quad);
+	node->m_lx = a0.m_min;
+	node->m_hx = a0.m_max;
+	node->m_ly = a1.m_min;
+	node->m_hy = a1.m_max;
+	node->m_lz = a2.m_min;
+	node->m_hz = a2.m_max;
+}
+
+template <>
+void hkcdSimdTreeUtils::Build::RefitT<hkcdSimdTreeUtils::Build::GetLeafAabbFromSpheres>::refitNode(
+	const hkVector4f* points,
+	int log2ClusterSize,
+	const hkcdSimdTree::Node* base,
+	hkcdSimdTree::Node* __restrict node) const
+{
+	if (log2ClusterSize != 0)
+	{
+		_refitNode(GetClusterAabb<hkcdSimdTreeUtils::Build::GetLeafAabbFromSpheres>(m_getLeafAabb, points, log2ClusterSize), base, node);
+	}
+	else
+	{
+		_refitNode(m_getLeafAabb, base, node);
+	}
+}
+}   // namespace ns_hkcdSimdTreeUtils_Build_RefitT_refitNode_GetLeafAabbFromSpheres
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+#pragma pop_macro("HK_MASKTOCMP_F")

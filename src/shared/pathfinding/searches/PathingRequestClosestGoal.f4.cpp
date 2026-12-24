@@ -515,7 +515,7 @@ public:
     bool PiecewiseSmoothPath(BSPathingRequest& arRequest, class BSPathingSolution& arSolution, const NiPoint3& arStart, const NiPoint3& arGoal, const BSScrapArray<BSFastNavmeshTriLocation>& arTrianglePath, const BSScrapArray<BSFastNavmeshEdgeHandle>& arEdgePath) const;
 };
 
-extern Pathing* BSTSingletonSDMBase_pinstanceS_3;
+extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
 extern BSPathing* BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
 
 class BSVirtualPathingNode;
@@ -570,7 +570,7 @@ bool PathingRequestClosestGoal::PathBuilder::BuildPathToGoal(PathingRequest& arR
         && arRequest.Start.GetNavMeshAndTriangle(spstartMesh, usstartTri) && arRequest.Goal.GetNavMeshAndTriangle(spgoalMesh, usgoalTri)) {
         ExpiredNavmeshesAutoReadLock lockNavmeshes;
         BSScrapArray<const BSNavmeshInfo*> allLoadedMeshes(32);
-        bresult = BSTSingletonSDMBase_pinstanceS_3->GetLoadedNavmeshInfos(allLoadedMeshes);
+        bresult = BSTSingletonSDMBase_pinstanceS_Pathing->GetLoadedNavmeshInfos(allLoadedMeshes);
         if (bresult) {
             BSScrapArray<BSFastNavmeshEdgeHandle> ignoreBadNodes;
             BSScrapArray<BSFastNavmeshTriLocation> trianglePath(32);
@@ -710,11 +710,11 @@ struct __declspec(novtable) BSPathingRequest {
 };
 
 class PathingRequest;
-extern void PathingRequest_ctor_void(PathingRequest*);
+extern void PathingRequest_ctor(PathingRequest*);
 
 class __declspec(novtable) PathingRequest : public BSPathingRequest {
 protected:
-    PathingRequest() { PathingRequest_ctor_void(this); }
+    PathingRequest() { PathingRequest_ctor(this); }
     ~PathingRequest();
 };
 

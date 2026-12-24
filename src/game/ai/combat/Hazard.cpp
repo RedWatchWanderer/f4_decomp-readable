@@ -10,24 +10,26 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "BSSpinLock.h"
+#include "hkPlanarPrelude.h"
 #include "NiPoint3.h"
+#include "BSHandleRefObject.h"
 #include <new>
 
 // @f4 0x140fba9c0
-namespace ns_lambda_3917b636_operator_call_Hazard {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_Hazard_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_Hazard(unsigned int* apValue, void** appObject)
+bool Hazard_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_Hazard
+}   // namespace ns_Hazard_lambda_3917b636_operator_call
 
 // @f4 0x140fbaa10
-namespace ns_lambda_4b841932_operator_call_Hazard {
+namespace ns_Hazard_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -35,23 +37,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_Hazard(void* context, ManagedObject* const& object)
+bool Hazard_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_Hazard
+}   // namespace ns_Hazard_lambda_4b841932_operator_call
 
 // @f4 0x140fbaa60
 namespace ns_SpawnData_InheritAndScale {
@@ -108,7 +110,7 @@ namespace ns_Hazard_Manager_Add {
 
 // The engine's per-thread memory context, at offset 0x9c0 of the thread-local block.
 // src: reasoned name
-extern "C" __declspec(thread) unsigned int etMemContextS_2;
+extern "C" __declspec(thread) unsigned int etMemContextS;
 
 // The value a pointer handle holds when it names nothing.
 extern const unsigned int BSUntypedPointerHandle_21_5_hNull;
@@ -159,7 +161,7 @@ public:
 
 // A hazard reference: the form part, then the handle-counted part.
 // src: PC_PDB_2019 (Hazard)
-class Hazard_140fbab40
+class LocalHazard
 {
 public:
     unsigned char formData[0x20];    // 0x00
@@ -172,7 +174,7 @@ public:
 class HazardManager
 {
 public:
-    void Hazard_Manager_Add(Hazard_140fbab40* apHazard);
+    void Hazard_Manager_Add(LocalHazard* apHazard);
 
     void* pUnk00;                                // 0x00
     HazardHandleArray listData;        // 0x08
@@ -180,7 +182,7 @@ public:
 
 // Creates a handle for a hazard through its handle manager.
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<Hazard>::CreateHandle)
-HazardHandle BSPointerHandleManagerInterface_Hazard_HandleManager_CreateHandle(Hazard_140fbab40* apHazard);
+HazardHandle BSPointerHandleManagerInterface_Hazard_HandleManager_CreateHandle(LocalHazard* apHazard);
 
 // Sets the thread's memory context until it is put back.
 // src: reasoned name
@@ -188,8 +190,8 @@ class ThreadMemoryContextScope
 {
 public:
     explicit ThreadMemoryContextScope(unsigned int aContext)
-        : m_savedContext(etMemContextS_2) { etMemContextS_2 = aContext; }
-    void Leave() { etMemContextS_2 = m_savedContext; }
+        : m_savedContext(etMemContextS) { etMemContextS = aContext; }
+    void Leave() { etMemContextS = m_savedContext; }
 
 private:
     unsigned int m_savedContext;
@@ -197,7 +199,7 @@ private:
 
 // Registers a hazard with the manager: it takes a handle for the hazard and puts it in the list, once.
 // src: PC_PDB_2019 0x140fbab40
-void HazardManager::Hazard_Manager_Add(Hazard_140fbab40* apHazard)
+void HazardManager::Hazard_Manager_Add(LocalHazard* apHazard)
 {
     ThreadMemoryContextScope contextScope(0x5B);
     if (apHazard && (apHazard->uiRefCount & 0x3FF) != 0)
@@ -308,14 +310,14 @@ private:
 class AutoMemContext
 {
 public:
-    explicit AutoMemContext(uint32_t context) : previousContext(etMemContextS_2)
+    explicit AutoMemContext(uint32_t context) : previousContext(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
 
     ~AutoMemContext()
     {
-        etMemContextS_2 = previousContext;
+        etMemContextS = previousContext;
     }
 
 private:
@@ -371,20 +373,20 @@ void Hazard::Manager::Remove(Hazard* apHazard)
 }   // namespace ns_Hazard_Manager_Remove
 
 // @f4 0x140fbadc0
-namespace ns_Hazard_Manager_Update_void {
+namespace ns_Hazard_Manager_Update {
 extern float appTimer_fDelta;
 void Hazard_Manager_Update_float(void*, float);
 
-void Hazard_Manager_Update_void(void* apArg1)
+void Hazard_Manager_Update(void* apArg1)
 {
     Hazard_Manager_Update_float(apArg1, appTimer_fDelta);
 }
-}   // namespace ns_Hazard_Manager_Update_void
+}   // namespace ns_Hazard_Manager_Update
 
 // @f4 0x140fbb120
 namespace ns_Hazard_Manager_RemoveAtChecked {
 // The thread-local allocation tag at .tls offset 0x9c0.  src: reasoned name
-extern "C" __declspec(thread) int32_t etMemContextS_2;
+extern "C" __declspec(thread) int32_t etMemContextS;
 
 // Releases the sound handle held by one element.  src: traced callee
 extern "C" void BSPointerHandleManagerInterface_Hazard_HandleManager_Destroy(uint32_t* pHandle);
@@ -413,8 +415,8 @@ struct TagScope {
 void Hazard_Manager_RemoveAtChecked(ElementArray* self, uint32_t index)
 {
     TagScope scope;
-    scope.savedTag = etMemContextS_2;
-    etMemContextS_2 = 0x5b;
+    scope.savedTag = etMemContextS;
+    etMemContextS = 0x5b;
 
     BSPointerHandleManagerInterface_Hazard_HandleManager_Destroy(&((Element*)self->m_kAllocator.data)[index].m_uHandle);
 
@@ -428,12 +430,12 @@ void Hazard_Manager_RemoveAtChecked(ElementArray* self, uint32_t index)
                             sizeof(Element));
     --self->m_kBase.size;
 
-    etMemContextS_2 = scope.savedTag;
+    etMemContextS = scope.savedTag;
 }
 }   // namespace ns_Hazard_Manager_RemoveAtChecked
 
 // @f4 0x140fbb1d0
-namespace ns_operator_eq_BSPointerHandle_Hazard_BSUntypedPointerHandle_21_5_Hazard {
+namespace ns_operator_eq_Hazard {
 // A hazard keeps a live handle target in the low bits of its reference count.
 // src: PDB 1.10.155
 struct Hazard {
@@ -450,7 +452,7 @@ void BSPointerHandleManagerInterface_Hazard_HandleManager_CreateHandle(unsigned 
 
 // Compares a stored handle against a hazard object.
 // src: PDB 1.10.155 (operator==)
-bool operator_eq_BSPointerHandle_Hazard_BSUntypedPointerHandle_21_5_Hazard(unsigned int* aHandle, Hazard* apHazard)
+bool operator_eq_Hazard(unsigned int* aHandle, Hazard* apHazard)
 {
     unsigned int iBits;
 
@@ -469,23 +471,23 @@ bool operator_eq_BSPointerHandle_Hazard_BSUntypedPointerHandle_21_5_Hazard(unsig
 equal:
     return true;
 }
-}   // namespace ns_operator_eq_BSPointerHandle_Hazard_BSUntypedPointerHandle_21_5_Hazard
+}   // namespace ns_operator_eq_Hazard
 
 // @f4 0x140fbb230
-namespace ns_Hazard_ctor_void {
+namespace ns_Hazard_ctor {
 // src: RTTI (??_7Hazard@@6B... secondary vftables at 0x142d56e50..0x142d56fb8) —
 // default constructor of the Hazard reference object.
 
 extern "C" void TESObjectREFR_ctor(void* self);
 
-extern "C" char Hazard_vftable[];  // ??_7Hazard@@6B@
-extern "C" char Hazard_vftable_2[];  // ??_7Hazard@@6BBSHandleRefObject@@@
-extern "C" char Hazard_vftable_3[];  // ??_7Hazard@@6B?$BSTEventSink@UBSActiveGraphIfInactiveEvent@@@@@
-extern "C" char Hazard_vftable_4[];  // ??_7Hazard@@6B?$BSTEventSink@UBSAnimationGraphEvent@@@@@
-extern "C" char Hazard_vftable_5[];  // ??_7Hazard@@6B?$BSTEventSink@UEvent@BGSInventoryListEvent@@@@@
-extern "C" char Hazard_vftable_6[];  // ??_7Hazard@@6BIAnimationGraphManagerHolder@@@
-extern "C" char Hazard_vftable_7[];  // ??_7Hazard@@6BIKeywordFormBase@@@
-extern "C" char Hazard_vftable_8[];  // ??_7Hazard@@6BActorValueOwner@@@
+extern "C" char Hazard_vftable_TESForm[];  // ??_7Hazard@@6B@
+extern "C" char Hazard_vftable_BSHandleRefObject[];  // ??_7Hazard@@6BBSHandleRefObject@@@
+extern "C" char Hazard_vftable_BSActiveGraphIfInactiveEvent[];  // ??_7Hazard@@6B?$BSTEventSink@UBSActiveGraphIfInactiveEvent@@@@@
+extern "C" char Hazard_vftable_BSAnimationGraphEvent[];  // ??_7Hazard@@6B?$BSTEventSink@UBSAnimationGraphEvent@@@@@
+extern "C" char Hazard_vftable_BGSInventoryListEvent[];  // ??_7Hazard@@6B?$BSTEventSink@UEvent@BGSInventoryListEvent@@@@@
+extern "C" char Hazard_vftable_IAnimationGraphManagerHolder[];  // ??_7Hazard@@6BIAnimationGraphManagerHolder@@@
+extern "C" char Hazard_vftable_IKeywordFormBase[];  // ??_7Hazard@@6BIKeywordFormBase@@@
+extern "C" char Hazard_vftable_ActorValueOwner[];  // ??_7Hazard@@6BActorValueOwner@@@
 
 struct Hazard
 {
@@ -522,14 +524,14 @@ Hazard::Hazard()
 {
     TESObjectREFR_ctor(this);
 
-    m_pVtable = Hazard_vftable;
-    m_pVtableHandleRef = Hazard_vftable_2;
-    m_pVtableSinkActive = Hazard_vftable_3;
-    m_pVtableSinkAnim = Hazard_vftable_4;
-    m_pVtableSinkInventory = Hazard_vftable_5;
-    m_pVtableAnimHolder = Hazard_vftable_6;
-    m_pVtableKeywordForm = Hazard_vftable_7;
-    m_pVtableActorValue = Hazard_vftable_8;
+    m_pVtable = Hazard_vftable_TESForm;
+    m_pVtableHandleRef = Hazard_vftable_BSHandleRefObject;
+    m_pVtableSinkActive = Hazard_vftable_BSActiveGraphIfInactiveEvent;
+    m_pVtableSinkAnim = Hazard_vftable_BSAnimationGraphEvent;
+    m_pVtableSinkInventory = Hazard_vftable_BGSInventoryListEvent;
+    m_pVtableAnimHolder = Hazard_vftable_IAnimationGraphManagerHolder;
+    m_pVtableKeywordForm = Hazard_vftable_IKeywordFormBase;
+    m_pVtableActorValue = Hazard_vftable_ActorValueOwner;
 
     m_p110 = 0;
     m_p118 = 0;
@@ -546,7 +548,7 @@ Hazard::Hazard()
     m_i148 = 0;
     m_uFormSubtype = 0x49;
 }
-}   // namespace ns_Hazard_ctor_void
+}   // namespace ns_Hazard_ctor
 
 // @f4 0x140fbb430
 namespace ns_Hazard_dtor {
@@ -554,66 +556,66 @@ namespace ns_Hazard_dtor {
 // src: PC_PDB_2019 0x140fbb430
 // src: public symbol name, PC_PDB_2019 0x140fbb430 (Hazard destructor)
 
-extern void* Hazard_vftable[];   // Hazard vftable for TESForm
-extern void* Hazard_vftable_2[];   // Hazard vftable for BSHandleRefObject
-extern void* Hazard_vftable_3[];   // Hazard vftable for BSTEventSink of BSActiveGraphIfInactiveEvent
-extern void* Hazard_vftable_4[];   // Hazard vftable for BSTEventSink of BSAnimationGraphEvent
-extern void* Hazard_vftable_5[];   // Hazard vftable for BSTEventSink of BGSInventoryListEvent
-extern void* Hazard_vftable_6[];   // Hazard vftable for IAnimationGraphManagerHolder
-extern void* Hazard_vftable_7[];   // Hazard vftable for IKeywordFormBase
-extern void* Hazard_vftable_8[];   // Hazard vftable for ActorValueOwner
+extern void* Hazard_vftable_TESForm[];   // Hazard vftable for TESForm
+extern void* Hazard_vftable_BSHandleRefObject[];   // Hazard vftable for BSHandleRefObject
+extern void* Hazard_vftable_BSActiveGraphIfInactiveEvent[];   // Hazard vftable for BSTEventSink of BSActiveGraphIfInactiveEvent
+extern void* Hazard_vftable_BSAnimationGraphEvent[];   // Hazard vftable for BSTEventSink of BSAnimationGraphEvent
+extern void* Hazard_vftable_BGSInventoryListEvent[];   // Hazard vftable for BSTEventSink of BGSInventoryListEvent
+extern void* Hazard_vftable_IAnimationGraphManagerHolder[];   // Hazard vftable for IAnimationGraphManagerHolder
+extern void* Hazard_vftable_IKeywordFormBase[];   // Hazard vftable for IKeywordFormBase
+extern void* Hazard_vftable_ActorValueOwner[];   // Hazard vftable for ActorValueOwner
 
 // BSResource::EntryBase
-struct EntryBase_140fbb430;
+struct LocalEntryBase;
 
 // BSResource::EntryDBBaseUtil::ReleaseEntryAction
-bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(EntryBase_140fbb430* apEntry) throw();
+bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(LocalEntryBase* apEntry) throw();
 
 // BSResource::EntryQueue
-struct EntryQueue_140fbb430
+struct LocalEntryQueue
 {
-    EntryBase_140fbb430* pHead;
-    EntryBase_140fbb430* pTail;
+    LocalEntryBase* pHead;
+    LocalEntryBase* pTail;
     uint32_t uiCount;
     uint32_t uiPad;
 
     // Push
-    void BSResource_EntryQueue_Push_BGSDeferredPathHelper(EntryBase_140fbb430* apEntry) throw();
+    void BSResource_EntryQueue_Push_NiNode(LocalEntryBase* apEntry) throw();
 };
 
 // BSResource::EntryDB for models
-struct EntryDB_140fbb430
+struct LocalEntryDB
 {
     uint8_t pad00000[0x88700];
-    EntryQueue_140fbb430 queues[512];
+    LocalEntryQueue queues[512];
     uint32_t uiQueueIndex;
 };
 
-extern EntryDB_140fbb430* BSTSingletonSDMBase_pinstanceS_4;
+extern LocalEntryDB* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 // BSResource::RHandleType
 struct RHandle
 {
-    EntryBase_140fbb430* pEntry;
+    LocalEntryBase* pEntry;
 
     ~RHandle()
     {
-        EntryBase_140fbb430* pOld = pEntry;
+        LocalEntryBase* pOld = pEntry;
         if (pOld)
         {
-            EntryDB_140fbb430* pDB = BSTSingletonSDMBase_pinstanceS_4;
+            LocalEntryDB* pDB = BSTSingletonSDMBase_pinstanceS_BSModelDB;
             if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(pOld))
             {
                 uint32_t uiPrev = pDB->uiQueueIndex + 511;
                 uint64_t uiSlot = uiPrev ^ (uiPrev & ~511u);
-                ((EntryQueue_140fbb430*)&((void**)pDB->queues)[uiSlot + uiSlot * 2])->BSResource_EntryQueue_Push_BGSDeferredPathHelper(pOld);
+                ((LocalEntryQueue*)&((void**)pDB->queues)[uiSlot + uiSlot * 2])->BSResource_EntryQueue_Push_NiNode(pOld);
             }
         }
     }
 };
 
 // NiRefObject
-struct NiRefObject_140fbb430
+struct LocalNiRefObject
 {
     virtual void V00() throw();
     virtual void DeleteThis() throw();
@@ -621,13 +623,13 @@ struct NiRefObject_140fbb430
 };
 
 // NiPointer
-struct NiPointer_140fbb430
+struct LocalNiPointer
 {
-    NiRefObject_140fbb430* m_pObject;
+    LocalNiRefObject* m_pObject;
 
-    ~NiPointer_140fbb430()
+    ~LocalNiPointer()
     {
-        NiRefObject_140fbb430* pObject = m_pObject;
+        LocalNiRefObject* pObject = m_pObject;
         if (pObject != 0)
         {
             long lNewCount = _InterlockedDecrement(&pObject->m_uiRefCount);
@@ -638,7 +640,7 @@ struct NiPointer_140fbb430
 };
 
 // TESObjectREFR
-struct TESObjectREFR_140fbb430
+struct LocalTESObjectREFR
 {
     void* vftable;          // 0x00
     char pad08[0x18];
@@ -657,7 +659,7 @@ struct TESObjectREFR_140fbb430
 };
 
 // Hazard
-struct Hazard_140fbb430 : TESObjectREFR_140fbb430
+struct LocalHazard : LocalTESObjectREFR
 {
     RHandle spArt;            // 0x110
     uint32_t hOwner;                    // 0x118
@@ -667,22 +669,22 @@ struct Hazard_140fbb430 : TESObjectREFR_140fbb430
     float fRadius;                      // 0x128
     float fMagnitude;                   // 0x12c
     void* pHazard;                      // 0x130
-    NiPointer_140fbb430 spLight;        // 0x138
+    LocalNiPointer spLight;        // 0x138
 
     void Hazard_dtor();
 };
 
-void Hazard_140fbb430::Hazard_dtor()
+void LocalHazard::Hazard_dtor()
 {
-    vftable = Hazard_vftable;
-    vftable20 = Hazard_vftable_2;
-    vftable30 = Hazard_vftable_3;
-    vftable38 = Hazard_vftable_4;
-    vftable40 = Hazard_vftable_5;
-    vftable48 = Hazard_vftable_6;
-    vftable50 = Hazard_vftable_7;
-    vftable58 = Hazard_vftable_8;
-    spLight.~NiPointer_140fbb430();
+    vftable = Hazard_vftable_TESForm;
+    vftable20 = Hazard_vftable_BSHandleRefObject;
+    vftable30 = Hazard_vftable_BSActiveGraphIfInactiveEvent;
+    vftable38 = Hazard_vftable_BSAnimationGraphEvent;
+    vftable40 = Hazard_vftable_BGSInventoryListEvent;
+    vftable48 = Hazard_vftable_IAnimationGraphManagerHolder;
+    vftable50 = Hazard_vftable_IKeywordFormBase;
+    vftable58 = Hazard_vftable_ActorValueOwner;
+    spLight.~LocalNiPointer();
     spArt.~RHandle();
     TESObjectREFR_dtor();
 }
@@ -1004,7 +1006,7 @@ uint64_t Hazard_Manager_Add(uint64_t, uint64_t);
 
 extern unsigned char BGSHazard_RTTI_Type_Descriptor[];
 extern unsigned char TESBoundObject_RTTI_Type_Descriptor[];
-extern uint64_t BSTSingletonSDMBase_pinstanceS_264;
+extern uint64_t BSTSingletonSDMBase_pinstanceS_Hazard;
 
 uint64_t Hazard_InitItemImpl(uint64_t arg1)
 {
@@ -1015,7 +1017,7 @@ uint64_t Hazard_InitItemImpl(uint64_t arg1)
     *reinterpret_cast<uint64_t*>(arg1 + 0x130) = callResult2;
     const uint32_t value6 = *reinterpret_cast<const uint32_t*>(callResult2 + 0xc4);
     *reinterpret_cast<uint32_t*>(arg1 + 0x128) = value6;
-    const uint64_t value8 = BSTSingletonSDMBase_pinstanceS_264;
+    const uint64_t value8 = BSTSingletonSDMBase_pinstanceS_Hazard;
     return Hazard_Manager_Add(value8, arg1);
 }
 }   // namespace ns_Hazard_InitItemImpl
@@ -1354,7 +1356,7 @@ public:
 	unsigned int u10;
 };
 
-extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_264;
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_Hazard;
 extern unsigned __int64 TaskQueueInterface_pInstance;
 void Hazard_Manager_Add(unsigned __int64, Object*);
 void TaskQueueInterface_QueueAttachHazardLight(unsigned __int64, Object*);
@@ -1362,7 +1364,7 @@ void Hazard_StartSounds(Object*);
 
 void Hazard_FinishLoadGame(Object* apThis)
 {
-	Hazard_Manager_Add(BSTSingletonSDMBase_pinstanceS_264, apThis);
+	Hazard_Manager_Add(BSTSingletonSDMBase_pinstanceS_Hazard, apThis);
 	unsigned int v0 = apThis->u10;
 	if (!((unsigned char)(v0 >> 0xb) & 1))
 	{
@@ -1728,7 +1730,7 @@ struct ControllerOwner;
 struct TimedTarget;
 struct TimedController;
 
-void TESObjectLIGH_Update_NiPointer_NiLight_TESObjectREFR_float(void* handler, TimedTarget** target, TimedController* controller, float delta);
+void TESObjectLIGH_Update_NiPointer(void* handler, TimedTarget** target, TimedController* controller, float delta);
 void TaskQueueInterface_QueueDetachHazardLight(void* manager, TimedController* controller);
 
 extern void* TaskQueueInterface_pInstance;
@@ -1769,13 +1771,1245 @@ void TimedController::Hazard_UpdateLight(float delta)
         }
         void* handler = Owner()->Handler();
         if (handler)
-            TESObjectLIGH_Update_NiPointer_NiLight_TESObjectREFR_float(handler, slot, this, delta);
+            TESObjectLIGH_Update_NiPointer(handler, slot, this, delta);
     }
 }
 }   // namespace ns_Hazard_UpdateLight
 
+// @f4 0x140fbc000
+namespace ns_Hazard_DetachLight {
+extern "C" void* BSShaderManager_St;
+extern "C" void ShadowSceneNode_RemoveLight_NiLight(void* a, void* b);
+
+struct Cls {
+    uint8_t unk00[0x138];
+    void* ptr138;
+};
+
+struct Vtable {
+    void* slot0;
+    void (*dtor)(void*);
+};
+
+struct RefCounted {
+    Vtable* vtable;
+    volatile long refCount;
+};
+
+extern "C" void Hazard_DetachLight(Cls* self)
+{
+    void* p = self->ptr138;
+    if (p != nullptr) {
+        ShadowSceneNode_RemoveLight_NiLight(BSShaderManager_St, p);
+        RefCounted* q = static_cast<RefCounted*>(self->ptr138);
+        if (q != nullptr) {
+            self->ptr138 = nullptr;
+            if (_InterlockedDecrement(&q->refCount) == 0) {
+                q->vtable->dtor(q);
+            }
+        }
+    }
+}
+}   // namespace ns_Hazard_DetachLight
+
+// @f4 0x140fbc060
+namespace ns_Hazard_IsEditorCreated {
+extern uint64_t BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+
+bool TESDataHandler_IsFormIDCreated(void* registry, int index);
+
+bool Hazard_IsEditorCreated(void* object)
+{
+    return !TESDataHandler_IsFormIDCreated((void*)BSTSingletonSDMBase_pinstanceS_TESDataHandler, *(int*)((uint8_t*)object + 0x14));
+}
+}   // namespace ns_Hazard_IsEditorCreated
+
+// @f4 0x140fbc090
+namespace ns_Hazard_IsPermanent {
+extern uint64_t BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+
+bool TESDataHandler_IsFormIDCreated(void* registry, int index);
+
+bool Hazard_IsPermanent(void* object)
+{
+    return !TESDataHandler_IsFormIDCreated((void*)BSTSingletonSDMBase_pinstanceS_TESDataHandler, *(int*)((uint8_t*)object + 0x14));
+}
+}   // namespace ns_Hazard_IsPermanent
+
+// @f4 0x140fbc120
+namespace ns_Hazard_HandleInitializeHazard3D {
+
+struct Object;
+struct Object2;
+struct Object3;
+struct Object5;
+
+struct Object
+{
+    void* m0; // +0x0
+    uint8_t pad8[0xb0];
+    Object* mb8; // +0xb8
+    uint8_t padc0[0x10];
+    float md0; // +0xd0
+    float md4; // +0xd4
+    float md8; // +0xd8
+    uint8_t paddc[0x54];
+    Object2* m130; // +0x130
+    uint8_t pad138[0x10];
+    unsigned int m148; // +0x148
+};
+
+struct Object2
+{
+    uint8_t pad0[0x14];
+    unsigned int m14; // +0x14
+};
+
+struct Object3
+{
+    uint8_t pad0[0x60];
+    float m60; // +0x60
+    float m64; // +0x64
+    float m68; // +0x68
+};
+
+struct Object5
+{
+    uint8_t pad0[0x360];
+    unsigned int m360; // +0x360
+};
+
+struct Point
+{
+    float x; // +0x0
+    float y; // +0x4
+    float z; // +0x8
+};
+
+struct UpdateData
+{
+    float m0; // +0x0
+    uint8_t pad4[0x4];
+    void* m8; // +0x8
+    void* m10; // +0x10
+    int m18; // +0x18
+};
+
+struct PickData
+{
+    uint8_t pad0[0xc0];
+    hkReferencedObject* mc0; // +0xc0
+    uint64_t mc8; // +0xc8
+    uint8_t pad[0x10];
+};
+
+extern Object5* pSaveLoadGame;
+extern __m128 hkVector4fComparison_maskToComparison_4_Hazard;
+extern __m128 hkVector4fComparison_maskToComparison_8_Hazard;
+extern __m128 hkVector4fComparison_maskToComparison_16_Hazard;
+extern float fHazardDropMaxDistance_uValue_str;
+extern float fHk2BSScaleSC_Hazard;
+extern void* tes_2;
+extern void* TaskQueueInterface_pInstance;
+
+void* TES_AttachModel(void*, Object*, Object*, int, bool, void*);
+void* TES_Pick(void*, void*);
+void* bhkPickData_ctor_NiPoint3(void*, int, void*, void*);
+Object2* BGSHazard_GetData(void*);
+void* TESObjectREFR_SetLocationOnReference(void*, void*);
+void* TaskQueueInterface_QueueAttachHazardLight(void*, Object*);
+void Hazard_StartSounds(Object*);
+void* NiAVObject_Update(void*, void*);
+bool bhkPickData_HasHit(void*);
+
+static inline float Reduce(__m128 v, __m128 mask)
+{
+    __m128 a = _mm_and_ps(v, mask);
+    a = _mm_or_ps(_mm_shuffle_ps(a, a, 0x4e), a);
+    a = _mm_or_ps(_mm_shuffle_ps(a, a, 0xb1), a);
+    return _mm_cvtss_f32(a);
+}
+
+static inline void ReleaseRef(hkReferencedObject* obj)
+{
+    if (obj->getMemorySizeAndFlags() != 0)
+    {
+        hkUint32* addr = (hkUint32*)((uint8_t*)obj + 8);
+        hkUint32 oldVal, newVal;
+        do
+        {
+            oldVal = *addr;
+            newVal = (oldVal & 0xFFFF0000) | (((oldVal & 0xFFFF) - 1) & 0xFFFF);
+        } while (!hkAtomic::compareAndSwap<hkUint32>(addr, oldVal, newVal));
+        if ((newVal & 0xFFFF) == 0)
+        {
+            void** vt = *(void***)obj;
+            ((void (*)(hkReferencedObject*))vt[3])(obj);
+        }
+    }
+}
+
+typedef Object3* (*Get3DFn)(Object*);
+
+void Hazard_HandleInitializeHazard3D(Object* apThis)
+{
+    apThis->m148 |= 4;
+    Object* cell = apThis->mb8;
+    Object3* p3D = ((Get3DFn)(*(void***)apThis)[0x8c])(apThis);
+    if (cell == 0 || p3D == 0)
+    {
+        return;
+    }
+    Object2* pData = BGSHazard_GetData(apThis->m130);
+    if (((uint8_t)(pData->m14 >> 4) & 1) != 0)
+    {
+        Point location;
+        location.x = apThis->md0;
+        location.y = apThis->md4;
+        location.z = apThis->md8;
+        Point from;
+        from.x = location.x;
+        from.y = location.y;
+        from.z = location.z + 32.0f;
+        Point to;
+        to.x = location.x;
+        to.y = location.y;
+        to.z = location.z - fHazardDropMaxDistance_uValue_str;
+        PickData pd;
+        bhkPickData_ctor_NiPoint3(&pd, 0x60000, &from, &to);
+        pd.mc8 = 0x22802;
+        TES_Pick(tes_2, &pd);
+        if (bhkPickData_HasHit(&pd))
+        {
+            __m128 hit = *(const __m128*)((const uint8_t*)&pd + 0x60);
+            location.x = Reduce(hit, hkVector4fComparison_maskToComparison_4_Hazard) * fHk2BSScaleSC_Hazard;
+            location.y = Reduce(hit, hkVector4fComparison_maskToComparison_8_Hazard) * fHk2BSScaleSC_Hazard;
+            location.z = Reduce(hit, hkVector4fComparison_maskToComparison_16_Hazard) * fHk2BSScaleSC_Hazard;
+            TESObjectREFR_SetLocationOnReference(apThis, &location);
+            p3D->m60 = location.x;
+            p3D->m64 = location.y;
+            (&p3D->m68)[0] = location.z;
+            UpdateData update;
+            update.m0 = 0.0f;
+            update.m8 = 0;
+            update.m10 = 0;
+            update.m18 = 0;
+            NiAVObject_Update(p3D, &update);
+        }
+        if (pd.mc0 != 0)
+        {
+            ReleaseRef(pd.mc0);
+        }
+    }
+    TES_AttachModel(tes_2, apThis, cell, 0, false, 0);
+    TaskQueueInterface_QueueAttachHazardLight(TaskQueueInterface_pInstance, apThis);
+    if (((uint8_t)(pSaveLoadGame->m360 >> 1) & 1) == 0)
+    {
+        Hazard_StartSounds(apThis);
+    }
+}
+}   // namespace ns_Hazard_HandleInitializeHazard3D
+
+// @f4 0x140fbc430
+namespace ns_Hazard_OnAddCellPerformQueueReference {
+class Hazard;
+
+bool Hazard_OnAddCellPerformQueueReference(const Hazard*)
+{
+    return false;
+}
+}   // namespace ns_Hazard_OnAddCellPerformQueueReference
+
+// @f4 0x140fbc440
+namespace ns_Hazard_StartSounds {
+struct Object {
+    uint8_t unk00[0x10];
+};
+
+struct SubObject {
+    uint8_t unk00[0x20];
+    void* unk20;
+};
+
+struct Result {
+    uint8_t unk00[0xa0];
+    void* unkA0;
+};
+
+struct Source {
+    uint8_t unk00[0xf0];
+    SubObject* sub;
+};
+
+struct Context {
+    uint8_t unk00[0x130];
+    Source* source;
+    uint8_t unk138[8];
+    Object buffer;
+};
+void BSSoundHandle_Stop(void**);
+Result* TESObjectREFR_Get3D(Context* context);
+void* BSAudioManager_QInstance();
+float BSAudioManager_GetListenerDistance(void* context, void* value);
+void BSAudioManager_GetSoundHandle(void* context, Object* buffer, void* field, float value, int count, uint64_t flags);
+void BSSoundHandle_SetObjectToFollow(Object* buffer, Result* result);
+void BSSoundHandle_Play(Object* buffer);
+
+void Hazard_StartSounds(Context* context)
+{
+    BSSoundHandle_Stop((void**)&context->buffer);
+
+    Source* source = context->source;
+    if (!source)
+        return;
+
+    SubObject* sub = source->sub;
+    if (!sub)
+        return;
+
+    Result* result = TESObjectREFR_Get3D(context);
+
+    float value;
+    if (result) {
+        value = BSAudioManager_GetListenerDistance(BSAudioManager_QInstance(), &result->unkA0);
+    } else {
+        value = 0.0f;
+    }
+
+    BSAudioManager_GetSoundHandle(BSAudioManager_QInstance(), &context->buffer, &sub->unk20, value, 0x10, 0);
+
+    if (result)
+        BSSoundHandle_SetObjectToFollow(&context->buffer, result);
+
+    BSSoundHandle_Play(&context->buffer);
+}
+}   // namespace ns_Hazard_StartSounds
+
+// @f4 0x140fbc540
+namespace ns_Hazard_FindTargets {
+struct ReferenceCount
+{
+    virtual ~ReferenceCount();
+    virtual void DeleteThis();
+
+    volatile long packedCount;
+
+    void Release()
+    {
+        if ((_InterlockedDecrement(&packedCount) & 0x3ff) == 0)
+            DeleteThis();
+    }
+};
+
+struct Reference
+{
+    uint8_t formHeader[0x20];
+    ReferenceCount count;
+};
+
+struct QueryTemplate;
+struct QueryManager;
+struct QuerySink;
+
+struct QueryFlags
+{
+    uint8_t formHeader[0x14];
+    uint8_t flags;
+};
+
+struct SearchOrigin
+{
+    uint8_t objectHeader[0x118];
+    uint32_t referenceHandle;
+    uint8_t referenceState[0xc];
+    float scale;
+    QueryTemplate* queryTemplate;
+};
+
+extern float fBSUnitsPerFoot_uValue_str;
+extern QueryManager* BSTSingletonSDMBase_pinstanceS_ProcessLists;
+extern QuerySink hPlayer_2;
+
+bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(const uint32_t& handle, Reference** reference) throw();
+QueryFlags* BGSHazard_GetData(QueryTemplate* queryTemplate);
+
+struct ResolvedReference
+{
+    Reference* pointer;
+
+    ResolvedReference() : pointer(0) {}
+    ~ResolvedReference()
+    {
+        if (pointer)
+            pointer->count.Release();
+    }
+};
+
+struct SearchQuery
+{
+    Reference* reference;
+    SearchOrigin* origin;
+    float radius;
+    float radiusSquared;
+
+    explicit SearchQuery(SearchOrigin* source) : reference(0), origin(source), radiusSquared(0.0f)
+    {
+        if (source)
+        {
+            radius = fBSUnitsPerFoot_uValue_str * source->scale;
+            radiusSquared = radius * radius;
+
+            uint32_t handle = source->referenceHandle;
+            ResolvedReference resolved;
+            BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(handle, &resolved.pointer);
+            reference = resolved.pointer;
+        }
+    }
+};
+
+void ProcessLists_ForHighProcessArray_FindTargetsHighProcessVisitor(QueryManager* manager, SearchQuery& query);
+void FindTargetsHighProcessVisitor_operator_call(SearchQuery& query, QuerySink* sink);
+
+void Hazard_FindTargets(SearchOrigin* origin)
+{
+    SearchQuery query(origin);
+    if ((BGSHazard_GetData(origin->queryTemplate)->flags & 1) == 0)
+        ProcessLists_ForHighProcessArray_FindTargetsHighProcessVisitor(BSTSingletonSDMBase_pinstanceS_ProcessLists, query);
+    FindTargetsHighProcessVisitor_operator_call(query, &hPlayer_2);
+}
+}   // namespace ns_Hazard_FindTargets
+
+// @f4 0x140fbc610
+namespace ns_Hazard_GetHazardArtReady {
+// addr: 0x140fbc610
+// src: public PC_PDB_2019 0x140fbc610
+
+struct HazardArtEntry {
+    char pad00[0xc];
+    uint32_t uiFlags;
+};
+
+struct Hazard {
+    virtual void vf000(); virtual void vf001(); virtual void vf002(); virtual void vf003();
+    virtual void vf004(); virtual void vf005(); virtual void vf006(); virtual void vf007();
+    virtual void vf008(); virtual void vf009(); virtual void vf010(); virtual void vf011();
+    virtual void vf012(); virtual void vf013(); virtual void vf014(); virtual void vf015();
+    virtual void vf016(); virtual void vf017(); virtual void vf018(); virtual void vf019();
+    virtual void vf020(); virtual void vf021(); virtual void vf022(); virtual void vf023();
+    virtual void vf024(); virtual void vf025(); virtual void vf026(); virtual void vf027();
+    virtual void vf028(); virtual void vf029(); virtual void vf030(); virtual void vf031();
+    virtual void vf032(); virtual void vf033(); virtual void vf034(); virtual void vf035();
+    virtual void vf036(); virtual void vf037(); virtual void vf038(); virtual void vf039();
+    virtual void vf040(); virtual void vf041(); virtual void vf042(); virtual void vf043();
+    virtual void vf044(); virtual void vf045(); virtual void vf046(); virtual void vf047();
+    virtual void vf048(); virtual void vf049(); virtual void vf050(); virtual void vf051();
+    virtual void vf052(); virtual void vf053(); virtual void vf054(); virtual void vf055();
+    virtual void vf056(); virtual void vf057(); virtual void vf058(); virtual void vf059();
+    virtual void vf060(); virtual void vf061(); virtual void vf062(); virtual void vf063();
+    virtual void vf064(); virtual void vf065(); virtual void vf066(); virtual void vf067();
+    virtual void vf068(); virtual void vf069(); virtual void vf070(); virtual void vf071();
+    virtual void vf072(); virtual void vf073(); virtual void vf074(); virtual void vf075();
+    virtual void vf076(); virtual void vf077(); virtual void vf078(); virtual void vf079();
+    virtual void vf080(); virtual void vf081(); virtual void vf082(); virtual void vf083();
+    virtual void vf084(); virtual void vf085(); virtual void vf086(); virtual void vf087();
+    virtual void vf088(); virtual void vf089(); virtual void vf090(); virtual void vf091();
+    virtual void vf092(); virtual void vf093(); virtual void vf094(); virtual void vf095();
+    virtual void vf096(); virtual void vf097(); virtual void vf098(); virtual void vf099();
+    virtual void vf100(); virtual void vf101(); virtual void vf102(); virtual void vf103();
+    virtual void vf104(); virtual void vf105(); virtual void vf106(); virtual void vf107();
+    virtual void vf108(); virtual void vf109(); virtual void vf110(); virtual void vf111();
+    virtual void vf112(); virtual void vf113(); virtual void vf114(); virtual void vf115();
+    virtual void vf116(); virtual void vf117(); virtual void vf118(); virtual void vf119();
+    virtual void vf120(); virtual void vf121(); virtual void vf122(); virtual void vf123();
+    virtual void vf124(); virtual void vf125(); virtual void vf126(); virtual void vf127();
+    virtual void vf128(); virtual void vf129(); virtual void vf130(); virtual void vf131();
+    virtual void vf132(); virtual void vf133();
+    virtual void Load3D(bool bBackgroundLoading);
+    virtual void vf135(); virtual void vf136(); virtual void vf137(); virtual void vf138();
+    virtual void vf139();
+    virtual void* Get3D();
+
+    char pad008[0x110 - 0x8];
+    HazardArtEntry* spArt;
+
+    bool IsArtLoaded()
+    {
+        HazardArtEntry* pEntry = spArt;
+        if (pEntry) {
+            uint32_t state = pEntry->uiFlags & 0x70000000u;
+            return state == 0x30000000u || state == 0x40000000u;
+        }
+        return false;
+    }
+
+    bool GetHazardArtReady();
+};
+
+bool Hazard::GetHazardArtReady()
+{
+    if (spArt && !Get3D()) {
+        if (!IsArtLoaded()) {
+            return false;
+        }
+        Load3D(false);
+    }
+    return true;
+}
+
+extern "C" bool Hazard_GetHazardArtReady(Hazard* self) { return self->GetHazardArtReady(); }
+}   // namespace ns_Hazard_GetHazardArtReady
+
+// @f4 0x140fbc680
+namespace ns_Hazard_KillNow {
+extern char FixedStrings_strStopEffect;
+extern float fHazardMaxWaitTime_uValue_str;
+
+struct Provider {
+	virtual void Dummy0();
+	virtual bool Query(const void* key);
+};
+
+struct Sub {
+	void BSSoundHandle_Stop();
+};
+
+struct Object {
+	char pad0[0x48];
+	Provider provider;
+	char pad1[0x11c - 0x50];
+	float f11c;
+	float f120;
+	char pad2[0x140 - 0x124];
+	Sub sub;
+	char pad3[0x148 - 0x141];
+	uint32_t flags;
+
+	bool IsFirst() const { return (flags & 1) != 0; }
+	bool IsSecond() const { return (flags >> 1) & 1; }
+	void Hazard_KillNow();
+};
+
+void Object::Hazard_KillNow()
+{
+	if (!IsFirst() && !IsSecond()) {
+		sub.BSSoundHandle_Stop();
+		if (provider.Query(&FixedStrings_strStopEffect)) {
+			flags |= 1;
+			float value = fHazardMaxWaitTime_uValue_str;
+			f11c = 0.0f;
+			f120 = value;
+		} else {
+			flags |= 2;
+		}
+	}
+}
+}   // namespace ns_Hazard_KillNow
+
+// @f4 0x140fbc700
+namespace ns_Hazard_CheckInit3D {
+// src: PC_PDB_2019 0x140fbc700 (Hazard::CheckInit3D, Game/AI/Combat/Hazard.cpp)
+
+class NiAVObject;
+class TESObjectCELL;
+class Hazard;
+
+class TES
+{
+public:
+    bool IsCellLoaded(TESObjectCELL* pCell, bool bIgnoreBuffered);
+};
+
+class TaskQueueInterface
+{
+public:
+    void QueueInitializeHazard3D(Hazard* pHazard);
+};
+
+extern TES* tes_2;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
+
+namespace BSModelDB
+{
+    struct Entry
+    {
+        unsigned char pad[0xc];
+        unsigned int uiCtrl;
+
+        bool IsLoaded() const
+        {
+            unsigned int uiState = uiCtrl & 0x70000000;
+            return uiState == 0x30000000 || uiState == 0x40000000;
+        }
+    };
+}
+
+class TESObjectREFR
+{
+public:
+    virtual void VirtualSlot00();
+    virtual void VirtualSlot01();
+    virtual void VirtualSlot02();
+    virtual void VirtualSlot03();
+    virtual void VirtualSlot04();
+    virtual void VirtualSlot05();
+    virtual void VirtualSlot06();
+    virtual void VirtualSlot07();
+    virtual void VirtualSlot08();
+    virtual void VirtualSlot09();
+    virtual void VirtualSlot10();
+    virtual void VirtualSlot11();
+    virtual void VirtualSlot12();
+    virtual void VirtualSlot13();
+    virtual void VirtualSlot14();
+    virtual void VirtualSlot15();
+    virtual void VirtualSlot16();
+    virtual void VirtualSlot17();
+    virtual void VirtualSlot18();
+    virtual void VirtualSlot19();
+    virtual void VirtualSlot20();
+    virtual void VirtualSlot21();
+    virtual void VirtualSlot22();
+    virtual void VirtualSlot23();
+    virtual void VirtualSlot24();
+    virtual void VirtualSlot25();
+    virtual void VirtualSlot26();
+    virtual void VirtualSlot27();
+    virtual void VirtualSlot28();
+    virtual void VirtualSlot29();
+    virtual void VirtualSlot30();
+    virtual void VirtualSlot31();
+    virtual void VirtualSlot32();
+    virtual void VirtualSlot33();
+    virtual void VirtualSlot34();
+    virtual void VirtualSlot35();
+    virtual void VirtualSlot36();
+    virtual void VirtualSlot37();
+    virtual void VirtualSlot38();
+    virtual void VirtualSlot39();
+    virtual void VirtualSlot40();
+    virtual void VirtualSlot41();
+    virtual void VirtualSlot42();
+    virtual void VirtualSlot43();
+    virtual void VirtualSlot44();
+    virtual void VirtualSlot45();
+    virtual void VirtualSlot46();
+    virtual void VirtualSlot47();
+    virtual void VirtualSlot48();
+    virtual void VirtualSlot49();
+    virtual void VirtualSlot50();
+    virtual void VirtualSlot51();
+    virtual void VirtualSlot52();
+    virtual void VirtualSlot53();
+    virtual void VirtualSlot54();
+    virtual void VirtualSlot55();
+    virtual void VirtualSlot56();
+    virtual void VirtualSlot57();
+    virtual void VirtualSlot58();
+    virtual void VirtualSlot59();
+    virtual void VirtualSlot60();
+    virtual void VirtualSlot61();
+    virtual void VirtualSlot62();
+    virtual void VirtualSlot63();
+    virtual void VirtualSlot64();
+    virtual void VirtualSlot65();
+    virtual void VirtualSlot66();
+    virtual void VirtualSlot67();
+    virtual void VirtualSlot68();
+    virtual void VirtualSlot69();
+    virtual void VirtualSlot70();
+    virtual void VirtualSlot71();
+    virtual void VirtualSlot72();
+    virtual void VirtualSlot73();
+    virtual void VirtualSlot74();
+    virtual void VirtualSlot75();
+    virtual void VirtualSlot76();
+    virtual void VirtualSlot77();
+    virtual void VirtualSlot78();
+    virtual void VirtualSlot79();
+    virtual void VirtualSlot80();
+    virtual void VirtualSlot81();
+    virtual void VirtualSlot82();
+    virtual void VirtualSlot83();
+    virtual void VirtualSlot84();
+    virtual void VirtualSlot85();
+    virtual void VirtualSlot86();
+    virtual void VirtualSlot87();
+    virtual void VirtualSlot88();
+    virtual void VirtualSlot89();
+    virtual void VirtualSlot90();
+    virtual void VirtualSlot91();
+    virtual void VirtualSlot92();
+    virtual void VirtualSlot93();
+    virtual void VirtualSlot94();
+    virtual void VirtualSlot95();
+    virtual void VirtualSlot96();
+    virtual void VirtualSlot97();
+    virtual void VirtualSlot98();
+    virtual void VirtualSlot99();
+    virtual void VirtualSlot100();
+    virtual void VirtualSlot101();
+    virtual void VirtualSlot102();
+    virtual void VirtualSlot103();
+    virtual void VirtualSlot104();
+    virtual void VirtualSlot105();
+    virtual void VirtualSlot106();
+    virtual void VirtualSlot107();
+    virtual void VirtualSlot108();
+    virtual void VirtualSlot109();
+    virtual void VirtualSlot110();
+    virtual void VirtualSlot111();
+    virtual void VirtualSlot112();
+    virtual void VirtualSlot113();
+    virtual void VirtualSlot114();
+    virtual void VirtualSlot115();
+    virtual void VirtualSlot116();
+    virtual void VirtualSlot117();
+    virtual void VirtualSlot118();
+    virtual void VirtualSlot119();
+    virtual void VirtualSlot120();
+    virtual void VirtualSlot121();
+    virtual void VirtualSlot122();
+    virtual void VirtualSlot123();
+    virtual void VirtualSlot124();
+    virtual void VirtualSlot125();
+    virtual void VirtualSlot126();
+    virtual void VirtualSlot127();
+    virtual void VirtualSlot128();
+    virtual void VirtualSlot129();
+    virtual void VirtualSlot130();
+    virtual void VirtualSlot131();
+    virtual void VirtualSlot132();
+    virtual void VirtualSlot133();
+    virtual NiAVObject* Load3D(bool bBackgroundLoading);
+    virtual void VirtualSlot135();
+    virtual void VirtualSlot136();
+    virtual void VirtualSlot137();
+    virtual void VirtualSlot138();
+    virtual void VirtualSlot139();
+    virtual NiAVObject* Get3D() const;
+
+    unsigned char unk08[0xb8 - 0x8];
+    TESObjectCELL* parentCell;
+};
+
+class Hazard : public TESObjectREFR
+{
+public:
+    bool CheckInit3D();
+    bool IsFlagSet(unsigned int uiBit) const { return (uiFlags >> uiBit) & 1; }
+
+    unsigned char unkC0[0x110 - 0xc0];
+    BSModelDB::Entry* hHazardDBHandle;
+    unsigned char unk118[0x148 - 0x118];
+    unsigned int uiFlags;
+};
+
+bool Hazard::CheckInit3D()
+{
+    TESObjectCELL* pCell = parentCell;
+    if (hHazardDBHandle && !Get3D())
+    {
+        if (!hHazardDBHandle || !hHazardDBHandle->IsLoaded())
+            return false;
+        Load3D(false);
+    }
+    if (!pCell || !tes_2->IsCellLoaded(pCell, false))
+        return false;
+
+    bool bInited = IsFlagSet(2);
+    NiAVObject* p3D = Get3D();
+    if (!bInited && p3D && !IsFlagSet(4))
+    {
+        TaskQueueInterface_pInstance->QueueInitializeHazard3D(this);
+        uiFlags |= 0x10;
+    }
+    return bInited;
+}
+}   // namespace ns_Hazard_CheckInit3D
+
+// @f4 0x140fbc7e0
+namespace ns_GetTimeSinceLastSpawn {
+extern "C" {
+    float ProcessLists_GetSystemTimeClock(void* param);
+}
+
+extern "C" void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
+extern "C" float fLastSpawnTime;
+
+float GetTimeSinceLastSpawn()
+{
+    float res = ProcessLists_GetSystemTimeClock(BSTSingletonSDMBase_pinstanceS_ProcessLists);
+    res -= fLastSpawnTime;
+    return res;
+}
+}   // namespace ns_GetTimeSinceLastSpawn
+
+// @f4 0x140fbc810
+namespace ns_SetLastSpawnTime {
+float ProcessLists_GetSystemTimeClock(uint64_t, uint64_t, uint64_t, uint64_t);
+
+extern uint64_t BSTSingletonSDMBase_pinstanceS_ProcessLists;
+extern float fLastSpawnTime;
+
+float SetLastSpawnTime(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+{
+    const uint64_t value1 = BSTSingletonSDMBase_pinstanceS_ProcessLists;
+    const float value2 = ProcessLists_GetSystemTimeClock(value1, arg2, arg3, arg4);
+    fLastSpawnTime = value2;
+    return value2;
+}
+}   // namespace ns_SetLastSpawnTime
+
+// @f4 0x140fbc840
+namespace ns_PerformRadiusCheck {
+namespace BSContainer
+{
+    enum ForEachResult
+    {
+        Stop = 0,
+        Continue = 1,
+    };
+}
+
+// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
+template <int INDEX_BITS, int AGE_BITS>
+class BSUntypedPointerHandle
+{
+public:
+    BSUntypedPointerHandle() {}
+    BSUntypedPointerHandle(const BSUntypedPointerHandle& arHandle) : uiBits(arHandle.uiBits) {}
+
+    unsigned int uiBits;
+};
+
+template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle
+{
+public:
+    Handle kHandle;
+};
+
+// src: modding community (BSTArray over the shared allocator and base)
+template <class T>
+class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
+{
+public:
+    class iterator
+    {
+    public:
+        explicit iterator(T* apItem) : pItem(apItem) {}
+        bool operator!=(const iterator& arRhs) const { return pItem != arRhs.pItem; }
+        iterator& operator++()
+        {
+            ++pItem;
+            return *this;
+        }
+        T& operator*() const { return *pItem; }
+
+        T* pItem;
+    };
+
+    iterator begin() { return iterator(size == 0 ? 0 : static_cast<T*>(data)); }
+    iterator end() { return iterator(size == 0 ? 0 : static_cast<T*>(data) + size); }
+
+    template <class F>
+    BSContainer::ForEachResult ForEach(F& arFunctor)
+    {
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (iterator it = begin(), itEnd = end(); it != itEnd; ++it)
+        {
+            eResult = arFunctor(*it);
+            if (eResult != BSContainer::Continue)
+                break;
+        }
+        return eResult;
+    }
+};
+
+class ActorCause;
+class BGSHazard;
+class TESObjectCELL;
+
+// src: PC_PDB_2019 (Hazard::Manager by name; its layout here is only what this function reads: the handles of the
+// placed hazards at 0x08)
+class Hazard
+{
+public:
+    class Manager
+    {
+    public:
+        void* unknown_0000;
+        BSTArray<BSPointerHandle<Hazard> > Hazards;   // 0x08
+    };
+};
+
+// Hazard::Manager's instance pointer (pinstanceS).
+// Q14: __restrict lets the array's size load move above the store of the visitor's result, as in the game
+extern Hazard::Manager* __restrict BSTSingletonSDMBase_pinstanceS_Hazard;
+
+// src: PC_PDB_2019 (SpawnData, 80 bytes)
+struct SpawnData
+{
+    BGSHazard* pHazard;         // 0x00
+    TESObjectCELL* pCell;       // 0x08
+    NiPoint3 Location;          // 0x10
+    NiPoint3 ImpactNormal;      // 0x1c
+    NiPoint3 ForwardVector;     // 0x28
+    ActorCause* pActorCause;    // 0x38
+    float fDuration;            // 0x40
+    float fRadius;              // 0x44
+    float fMagnitude;           // 0x48
+    bool bMustSpawn;            // 0x4c
+    bool bPersistent;           // 0x4d
+    bool bIgnoreRadiusCheck;    // 0x4e
+};
+
+namespace
+{
+    // src: PC_PDB_2019 (RadiusCheckVisitor: notes whether a placed hazard of the same kind is within its radius)
+    class RadiusCheckVisitor
+    {
+    public:
+        RadiusCheckVisitor(const SpawnData& arSpawnData) : rSpawnData(arSpawnData), bFound(false) {}
+        BSContainer::ForEachResult operator()(BSPointerHandle<Hazard> aHazard);
+
+        const SpawnData& rSpawnData;   // 0x00
+        bool bFound;                   // 0x08
+    };
+
+    // src: PC_PDB_2019 0x140fbc840
+    bool PerformRadiusCheck(const SpawnData& arSpawnData)
+    {
+        if (arSpawnData.pActorCause && !arSpawnData.bIgnoreRadiusCheck)
+        {
+            RadiusCheckVisitor visitor(arSpawnData);
+            BSTSingletonSDMBase_pinstanceS_Hazard->Hazards.ForEach(visitor);
+            return visitor.bFound;
+        }
+        return false;
+    }
+}
+}   // namespace ns_PerformRadiusCheck
+
+// @f4 0x140fbc8f0
+namespace ns_Hazard_lambda_775c0392_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
+
+bool Hazard_lambda_775c0392_operator_call(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_Hazard_lambda_775c0392_operator_call
+
+// @f4 0x140fbc970
+namespace ns_Hazard_lambda_d5b7ebda_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
+
+bool Hazard_lambda_d5b7ebda_operator_call(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_Hazard_lambda_d5b7ebda_operator_call
+
+// @f4 0x140fbc9f0
+namespace ns_Hazard_lambda_eaf2eac6_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
+
+bool Hazard_lambda_eaf2eac6_operator_call(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_Hazard_lambda_eaf2eac6_operator_call
+
+// @f4 0x140fbca80
+namespace ns_Hazard_lambda_cf73f06b_operator_call {
+// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
+struct Entry {
+    char pad00[0xc];
+    volatile uint32_t flags;  // 0C
+};
+
+struct EntryManager {
+    char pad000[0x100];
+    char pending[1];  // 100
+};
+
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+// Queue an entry on the manager's pending list.
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
+
+// Visitor: queue entries in state 1 or 2; always continue.
+bool Hazard_lambda_cf73f06b_operator_call(void* context, Entry** item)
+{
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+    Entry* entry = *item;
+    uint32_t state = entry->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000)
+    {
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
+        entry->flags;
+    }
+    return true;
+}
+}   // namespace ns_Hazard_lambda_cf73f06b_operator_call
+
+// @f4 0x140fbcad0
+namespace ns_Hazard_lambda_cf73f06b_helper_func_cdecl {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool Hazard_lambda_cf73f06b_helper_func_cdecl(ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_Hazard_lambda_cf73f06b_helper_func_cdecl
+
+// @f4 0x140fbcb50
+namespace ns_Hazard_lambda_c159825e_operator_call {
+// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
+
+bool Hazard_lambda_c159825e_operator_call(void*, void** handle)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    return true;
+}
+}   // namespace ns_Hazard_lambda_c159825e_operator_call
+
+// @f4 0x140fbcb70
+namespace ns_Hazard_lambda_c159825e_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
+
+bool Hazard_lambda_c159825e_helper_func_cdecl(void* entry)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    return true;
+}
+}   // namespace ns_Hazard_lambda_c159825e_helper_func_cdecl
+
+// @f4 0x140fbcbc0
+namespace ns_Hazard_lambda_f83d6735_operator_call {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool Hazard_lambda_f83d6735_operator_call(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_Hazard_lambda_f83d6735_operator_call
+
+// @f4 0x140fbcc10
+namespace ns_Hazard_lambda_f83d6735_helper_func_cdecl {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool Hazard_lambda_f83d6735_helper_func_cdecl(ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_Hazard_lambda_f83d6735_helper_func_cdecl
+
+// @f4 0x140fbcce0
+namespace ns_Find_BSPointerHandle_Hazard_BSUntypedPointerHandle_Hazard {
+class TESForm {
+public:
+    virtual ~TESForm();
+    void* sourceFiles;
+    unsigned formFlags, formID;
+    unsigned short inGameFormFlags;
+    unsigned char formType;
+};
+class Hazard : public TESObjectREFR {};
+template<unsigned IndexBits, unsigned AgeBits>
+struct BSUntypedPointerHandle {
+    unsigned value;
+};
+template<class T, class Handle>
+struct BSPointerHandle : Handle {
+    BSPointerHandle() {}
+    BSPointerHandle(const BSPointerHandle& other) { value = other.value; }
+};
+typedef BSPointerHandle<Hazard, BSUntypedPointerHandle<21,5> > HazardHandle;
+extern HazardHandle BSUntypedPointerHandle_21_5_hNull;
+extern HazardHandle BSPointerHandleManagerInterface_Hazard_HandleManager_CreateHandle(Hazard* apPtr);
+
+template<class T, class A> struct BSTArray : A, BSTArrayBase {};
+static inline HazardHandle GetHandle(Hazard* ptr) {
+    if (!(ptr->m_uiRefCount & 0x3ff))
+        return BSUntypedPointerHandle_21_5_hNull;
+    return BSPointerHandleManagerInterface_Hazard_HandleManager_CreateHandle(ptr);
+}
+template<class T, class U> struct ArrayEqualFunctor {
+    bool operator()(T handle, U ptr) const {
+        return (ptr && GetHandle(ptr).value == handle.value) ||
+               (!ptr && handle.value == BSUntypedPointerHandle_21_5_hNull.value);
+    }
+};
+template<class T, class F, class A, class U>
+unsigned Find(const BSTArray<T,A>&, const U&, unsigned, const F&);
+typedef ArrayEqualFunctor<HazardHandle, Hazard*> HazardEqual;
+template<>
+// src: PC_PDB_2019 0x140fbcce0
+unsigned Find<HazardHandle, HazardEqual, BSTArrayHeapAllocator, Hazard*>(
+    const BSTArray<HazardHandle,BSTArrayHeapAllocator>& arArray, Hazard* const& arValue,
+    unsigned aiStartIndex, const HazardEqual& arFunctor)
+{
+    unsigned found = -1;
+    unsigned size = arArray.size;
+    for (unsigned i = aiStartIndex; i < size && found == -1; ++i)
+        if (arFunctor(static_cast<const HazardHandle*>(arArray.data)[i], arValue))
+            found = i;
+    return found;
+}
+}   // namespace ns_Find_BSPointerHandle_Hazard_BSUntypedPointerHandle_Hazard
+
+// @f4 0x140fbcda0
+namespace ns_Find_BSPointerHandle_Hazard_BSUntypedPointerHandle_Hazard_2 {
+// Linear search of a dynamic array for a 32-bit key, returning its index or -1.
+// src: reasoned name (shape found on 530 template instantiations)
+
+struct Arr : BSTArrayHeapAllocator, BSTArrayBase {};
+
+int Find_Hazard(const Arr* self, const uint32_t* key, uint32_t start)
+{
+    int index = -1;
+    for (uint32_t i = start; i < self->size && index == -1; ++i) {
+        if (((const uint32_t*)self->data)[i] == *key)
+            index = i;
+    }
+    return index;
+}
+}   // namespace ns_Find_BSPointerHandle_Hazard_BSUntypedPointerHandle_Hazard_2
+
+// @f4 0x140fbce00
+namespace ns_BSTArray_ForEach_CheckHazardLimitVisitor {
+class Visitor
+{
+public:
+    uint32_t CheckHazardLimitVisitor_operator_call(uint32_t* value);
+};
+
+class ValueArray
+{
+public:
+    uint32_t BSTArray_ForEach_CheckHazardLimitVisitor(Visitor* visitor);
+
+    uint32_t* data;
+    uint8_t unknown008[0x8];
+    uint32_t count;
+};
+
+uint32_t ValueArray::BSTArray_ForEach_CheckHazardLimitVisitor(Visitor* visitor)
+{
+    uint32_t result = 1;
+    uint32_t* begin = count == 0 ? 0 : data;
+    uint32_t* end = count == 0 ? 0 : data + count;
+    for (uint32_t* element = begin; element != end; ++element)
+    {
+        uint32_t value = *element;
+        result = visitor->CheckHazardLimitVisitor_operator_call(&value);
+        if (result != 1)
+            break;
+    }
+    return result;
+}
+}   // namespace ns_BSTArray_ForEach_CheckHazardLimitVisitor
+
+// @f4 0x140fbce90
+namespace ns_BSTArray_ForEach_RadiusCheckVisitor {
+class Visitor
+{
+public:
+    uint32_t RadiusCheckVisitor_operator_call(uint32_t* value);
+};
+
+class ValueArray
+{
+public:
+    uint32_t BSTArray_ForEach_RadiusCheckVisitor(Visitor* visitor);
+
+    uint32_t* data;
+    uint8_t unknown008[0x8];
+    uint32_t count;
+};
+
+uint32_t ValueArray::BSTArray_ForEach_RadiusCheckVisitor(Visitor* visitor)
+{
+    uint32_t result = 1;
+    uint32_t* begin = count == 0 ? 0 : data;
+    uint32_t* end = count == 0 ? 0 : data + count;
+    for (uint32_t* element = begin; element != end; ++element)
+    {
+        uint32_t value = *element;
+        result = visitor->RadiusCheckVisitor_operator_call(&value);
+        if (result != 1)
+            break;
+    }
+    return result;
+}
+}   // namespace ns_BSTArray_ForEach_RadiusCheckVisitor
+
 // @f4 0x140fbd1c0
-namespace ns_IsInArray_Hazard {
+namespace ns_IsInArray_BSPointerHandle_Hazard_BSUntypedPointerHandle_21_5_ArrayEqualFunctor {
 // IsInArray_Hazard: reports whether an array of 32-bit values contains a_item.
 
 struct UIntArray
@@ -1799,10 +3033,10 @@ bool UIntArray::IsInArray_Hazard(const uint32_t& a_item) const
     }
     return found != -1;
 }
-}   // namespace ns_IsInArray_Hazard
+}   // namespace ns_IsInArray_BSPointerHandle_Hazard_BSUntypedPointerHandle_21_5_ArrayEqualFunctor
 
 // @f4 0x140fbd220
-namespace ns_IsInArray_Hazard_2 {
+namespace ns_IsInArray_Hazard {
 // src: REASONED reports whether an entry has a matching key.
 bool ContainsDwordKeyAt0Stride4(const BSTArrayHeapAllocator* entries, const uint32_t* key) {
     const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
@@ -1815,7 +3049,7 @@ bool ContainsDwordKeyAt0Stride4(const BSTArrayHeapAllocator* entries, const uint
     }
     return result != UINT32_MAX;
 }
-}   // namespace ns_IsInArray_Hazard_2
+}   // namespace ns_IsInArray_Hazard
 
 // @f4 0x140fbd280
 namespace ns_BGSLoadGameBuffer_LoadFormID_BGSHazard {
@@ -1838,7 +3072,7 @@ bool BGSLoadGameBuffer_LoadFormID_BGSHazard(Reader* reader, BGSHazard** out)
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSHazard
 
 // @f4 0x140fbd400
-namespace ns_ArrayEqualFunctor_operator_call_BSPointerHandle_Hazard_BSUntypedPointerHandle_21_5_Hazard {
+namespace ns_ArrayEqualFunctor_operator_call_Hazard {
 // The part of a handle-bearing object this comparison inspects.  src: reasoned
 // name (BSHandleRefObject and its handle word)
 struct HandleRefObject {
@@ -1855,7 +3089,7 @@ extern "C" void BSPointerHandleManagerInterface_Hazard_HandleManager_CreateHandl
 
 // Compares a stored handle with the handle of the given object.  src: reasoned
 // name (handle equality test)
-bool ArrayEqualFunctor_operator_call_BSPointerHandle_Hazard_BSUntypedPointerHandle_21_5_Hazard(void* unused, const uint32_t* value, HandleRefObject** objectPtr)
+bool ArrayEqualFunctor_operator_call_Hazard(void* unused, const uint32_t* value, HandleRefObject** objectPtr)
 {
     (void)unused;
 
@@ -1881,7 +3115,7 @@ bool ArrayEqualFunctor_operator_call_BSPointerHandle_Hazard_BSUntypedPointerHand
 pass:
     return true;
 }
-}   // namespace ns_ArrayEqualFunctor_operator_call_BSPointerHandle_Hazard_BSUntypedPointerHandle_21_5_Hazard
+}   // namespace ns_ArrayEqualFunctor_operator_call_Hazard
 
 // @f4 0x140fbd460
 namespace ns_CheckHazardLimitVisitor_operator_call {
@@ -2297,70 +3531,70 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Hazard
 
 // @f4 0x142ab53c0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Hazard {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Hazard {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Hazard();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Hazard();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_Hazard()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Hazard()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_Hazard);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Hazard);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Hazard
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Hazard
 
 // @f4 0x142ab53d0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Hazard_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Hazard {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Hazard_2();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Hazard();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_Hazard_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Hazard()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_Hazard_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Hazard);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Hazard_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Hazard
 
 // @f4 0x142ab53e0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Hazard_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Hazard {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Hazard_3();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Hazard();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_Hazard_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Hazard()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_Hazard_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Hazard);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Hazard_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Hazard
 
 // @f4 0x142ab53f0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Hazard_4 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Hazard {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Hazard_4();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Hazard();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_Hazard_4()
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Hazard()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_Hazard_4);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Hazard);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Hazard_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Hazard
 
 // @f4 0x142ab5400
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Hazard_5 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Hazard {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Hazard_5();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Hazard();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_Hazard_5()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Hazard()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_Hazard_5);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Hazard);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Hazard_5
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Hazard
 
 // @f4 0x142ab5410
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Hazard_6 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Hazard {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Hazard_6();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Hazard();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_Hazard_6()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Hazard()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_Hazard_6);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Hazard);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Hazard_6
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Hazard
 
 // @f4 0x142ab5420
 namespace ns_init_DEG_15_Hazard {
@@ -2388,11 +3622,11 @@ void init_DEG_1_Hazard()
 // @f4 0x142ab5460
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Hazard {
 extern unsigned char EmptyIdentifierSC_Hazard[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_Hazard()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_Hazard, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_Hazard, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Hazard
 
@@ -2509,55 +3743,55 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Haz
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Hazard
 
 // @f4 0x142be88f0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Hazard {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Hazard {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Hazard()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Hazard()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Hazard
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Hazard
 
 // @f4 0x142be8900
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Hazard_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Hazard {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Hazard_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Hazard()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Hazard_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Hazard
 
 // @f4 0x142be8910
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Hazard_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Hazard {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Hazard_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Hazard()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Hazard_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Hazard
 
 // @f4 0x142be8920
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Hazard_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Hazard {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Hazard_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Hazard()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Hazard_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Hazard
 
 // @f4 0x142be8930
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Hazard_5 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Hazard {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Hazard_5()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Hazard()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Hazard_5
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Hazard
 
 // @f4 0x142be8940
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Hazard_6 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Hazard {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Hazard_6()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Hazard()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Hazard_6
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Hazard

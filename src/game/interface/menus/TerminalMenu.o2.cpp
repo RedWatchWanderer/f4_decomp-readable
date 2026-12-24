@@ -3,7 +3,7 @@
 #include <string.h>
 
 // @f4 0x140bd3040
-namespace ns_BSTObjectArena_RemoveHeadPage_TerminalMenu {
+namespace ns_BSTObjectArena_RemoveHeadPage_BSFixedStringCS {
 struct QueueNode
 {
 	uint8_t unk00[0x100];
@@ -24,7 +24,7 @@ struct NodeQueue
 void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
 
 // Removes the head node; frees it, or keeps it on the free list for reuse.
-void BSTObjectArena_RemoveHeadPage_TerminalMenu(NodeQueue* queue, bool release)
+void BSTObjectArena_RemoveHeadPage_BSFixedStringCS(NodeQueue* queue, bool release)
 {
 	QueueNode* node = queue->head;
 	QueueNode* next = node->next;
@@ -52,7 +52,7 @@ void BSTObjectArena_RemoveHeadPage_TerminalMenu(NodeQueue* queue, bool release)
 		queue->freeList = reused;
 	}
 }
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_TerminalMenu
+}   // namespace ns_BSTObjectArena_RemoveHeadPage_BSFixedStringCS
 
 // @f4 0x140bd30d0
 namespace ns_BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_Reserve {
@@ -153,7 +153,7 @@ void TerminalRunResultsCallback_Save(void)
 
 // @f4 0x140bd31f0
 namespace ns_BSStringT_char_21_FixedLengthMemoryManagementPol_Set {
-struct _140bd31f0_StaticString {
+struct StaticString {
     char buf[0x15];
     char* data;
     uint16_t len;
@@ -165,7 +165,7 @@ struct _140bd31f0_StaticString {
 };
 
 
-bool _140bd31f0_StaticString::Set(const char* src, size_t maxLen) {
+bool StaticString::Set(const char* src, size_t maxLen) {
     size_t slen = src ? strlen(src) : 0;
     if (!maxLen) {
         maxLen = slen + 1;
@@ -255,7 +255,7 @@ extern "C" {
 // src: reasoned
 BSTScatterTable::Entry* BSTScatterTableKernel_GetNewEntry_TerminalMenu(BSTScatterTable* table, BSTScatterTable::Entry* entries);
 // src: reasoned
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 }
 
 bool BSTScatterTable::BSTScatterTableKernel_SetAt_TerminalMenu_2(Entry* entries, uint32_t hash, const Entry* entry) {
@@ -269,7 +269,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_TerminalMenu_2(Entry* entries,
         } else {
             Entry* freeSlot = BSTScatterTableKernel_GetNewEntry_TerminalMenu(this, entries);
             uint32_t existingHash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&existingHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_uint64(&existingHash, bucket->key, 0);
             Entry* home = &entries[existingHash & (capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeSlot, sizeof(Entry), entry, sizeof(Entry));
@@ -292,7 +292,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_TerminalMenu_2(Entry* entries,
 }   // namespace ns_BSTScatterTableKernel_SetAt_TerminalMenu_2
 
 // @f4 0x140bd34b0
-namespace ns_BSTScatterTableBase_SetAtImpl_void_u_int {
+namespace ns_BSTScatterTableBase_SetAtImpl_TerminalMenu_2 {
 struct HashMap
 {
     uint64_t unk00;
@@ -302,23 +302,23 @@ struct HashMap
     void* entries;  // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, void* key, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_TerminalMenu(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_TerminalMenu(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_void_u_int(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_TerminalMenu_2(HashMap* map, void** key, void** value)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
     while (!BSTScatterTableKernel_SetAt_TerminalMenu(map, map->entries, keyHash, key, value, &result))
         BSTScatterTableBase_Rehash_TerminalMenu(map);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_void_u_int
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_TerminalMenu_2
 
 // @f4 0x140bd35c0
-namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_SetNext_TerminalMenu {
+namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_SetNext_TerminalRunResultsCallback {
 // Replaces the item held at +0x58; when one was held, the new item is first told about it (virtual slot 4).
 struct Item
 {
@@ -344,16 +344,16 @@ struct ItemSlot
 	void* unk50;
 	Item* item;
 
-	void REFREventCallbacks_ConcreteEventCallbackFactory_SetNext_TerminalMenu(Item* a_item);
+	void REFREventCallbacks_ConcreteEventCallbackFactory_SetNext_TerminalRunResultsCallback(Item* a_item);
 };
 
-void ItemSlot::REFREventCallbacks_ConcreteEventCallbackFactory_SetNext_TerminalMenu(Item* a_item)
+void ItemSlot::REFREventCallbacks_ConcreteEventCallbackFactory_SetNext_TerminalRunResultsCallback(Item* a_item)
 {
 	if (item)
 		a_item->TakeOver(item);
 	item = a_item;
 }
-}   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_SetNext_TerminalMenu
+}   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_SetNext_TerminalRunResultsCallback
 
 // @f4 0x140bd3690
 namespace ns_BSTArray_HackingGame_WordMapping_BSTArrayHeapAllocator_Swap {
@@ -395,7 +395,7 @@ void BSTArrayInternal_SwapItems_HackingGame_WordMapping_16_Swap(Arg* a, Arg* b)
 }   // namespace ns_BSTArrayInternal_SwapItems_HackingGame_WordMapping_16_Swap
 
 // @f4 0x140bd3760
-namespace ns_BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_begin_TerminalMenu {
+namespace ns_BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_begin {
 struct Cursor {
     char* position;
     void* owner;
@@ -436,9 +436,9 @@ inline Cursor FilledCursor(Container* container)
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
-Cursor* BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_begin_TerminalMenu(Container* container, Cursor* result)
+Cursor* BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_begin(Container* container, Cursor* result)
 {
     *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
-}   // namespace ns_BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_begin_TerminalMenu
+}   // namespace ns_BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_begin

@@ -10,7 +10,7 @@ struct CbBase {
     virtual ~CbBase() {}
 };
 extern size_t bnet_impl_StringUtil_CodePointLength_char(const char *);
-extern void bnet_impl_detail_FixedString_Append_14(void *dst, const char *text, size_t length);
+extern void bnet_impl_detail_FixedString_Append_char_512_0_uint64(void *dst, const char *text, size_t length);
 
 namespace bnet {
 struct JobHandle_bnet_impl_UniquePtrFactory_StaticCast_bnet_Job_bnet_HttpTransport;
@@ -72,7 +72,7 @@ struct FixedString {
     FixedString() : length(0) { text[0] = 0; }
     FixedString(const char *s) : length(0) {
         text[0] = 0;
-        bnet_impl_detail_FixedString_Append_14(this, s, bnet_impl_StringUtil_CodePointLength_char(s));
+        bnet_impl_detail_FixedString_Append_char_512_0_uint64(this, s, bnet_impl_StringUtil_CodePointLength_char(s));
     }
 };
 class HttpResponseInfo {
@@ -292,7 +292,7 @@ public:
 };
 } // namespace bnet
 
-extern void bnet_impl_detail_FixedString_Append_14(void *dst, const char *text, size_t length);
+extern void bnet_impl_detail_FixedString_Append_char_512_0_uint64(void *dst, const char *text, size_t length);
 
 namespace bnet {
 struct FixedString {
@@ -303,7 +303,7 @@ struct FixedString {
   void CopyFrom(const FixedString &other) {
     length = 0;
     text[0] = 0;
-    bnet_impl_detail_FixedString_Append_14(this, other.text, other.length);
+    bnet_impl_detail_FixedString_Append_char_512_0_uint64(this, other.text, other.length);
   }
 };
 class HttpResponseInfo {
@@ -458,10 +458,10 @@ public:
   char pairStorage[0x20];
   static void *operator new(size_t, void *storage) { return storage; }
 };
-extern void bnet_impl_Memory_Deleter_35(void *);
+extern void bnet_impl_Memory_Deleter_FixedVector_LegalDocument(void *);
 // @f4-second-body 0x1426513c0
-Handle bnet_impl_UniquePtrFactory_Create_32(StringBuffer *buffer) {
-  return Handle(buffer, bnet_impl_Memory_Deleter_35);
+Handle bnet_impl_UniquePtrFactory_Create_LegalDocument_5(StringBuffer *buffer) {
+  return Handle(buffer, bnet_impl_Memory_Deleter_FixedVector_LegalDocument);
 }
 
 extern bnet::StateJob bnet_impl_UniquePtrFactory_Create_bnet_BeamAuthResult(HandlePair *);
@@ -513,7 +513,7 @@ void bnet_AccountQuickCreateFlow_OnUserCreated(AccountQuickCreateFlow *self, voi
         JobOptions()));
   } else {
     StringBuffer *buffer = new (bnet_impl_Memory_s_allocator(sizeof(StringBuffer))) StringBuffer;
-    Handle created = bnet_impl_UniquePtrFactory_Create_32(buffer);
+    Handle created = bnet_impl_UniquePtrFactory_Create_LegalDocument_5(buffer);
     HandlePair *pair = new (bnet_impl_Memory_s_allocator(sizeof(HandlePair)))
         HandlePair(stateIn, created);
     StateJob job = bnet_impl_UniquePtrFactory_Create_bnet_BeamAuthResult(pair);

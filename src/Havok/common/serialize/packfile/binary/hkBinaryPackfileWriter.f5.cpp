@@ -274,7 +274,7 @@ private:
     hkBool m_writeSerializeIgnore;
 };
 
-extern "C" void saveFileHeader_hkBinaryPackfileWriter(hkPlatformObjectWriter* writer, hkStreamWriter* stream, const hkPackfileWriter::Options& options, int numSections); // saveFileHeader
+extern "C" void saveFileHeader(hkPlatformObjectWriter* writer, hkStreamWriter* stream, const hkPackfileWriter::Options& options, int numSections); // saveFileHeader
 
 hkResult hkBinaryPackfileWriter::save(hkStreamWriter* origStream, const Options& options)
 {
@@ -290,7 +290,7 @@ hkResult hkBinaryPackfileWriter::save(hkStreamWriter* origStream, const Options&
 
     fillSectionTags(context);
 
-    saveFileHeader_hkBinaryPackfileWriter(&context.m_writer, context.m_stream, options, context.m_sectionHeaders.getSize());
+    saveFileHeader(&context.m_writer, context.m_stream, options, context.m_sectionHeaders.getSize());
 
     int sectionListStart = stream->tell();
 

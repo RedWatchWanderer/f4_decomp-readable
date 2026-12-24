@@ -818,9 +818,9 @@ public:
 };
 
 struct SubgraphIdentifier;
-extern void SubgraphIdentifier_ctor_void(SubgraphIdentifier* apIdentifier);   // SubgraphIdentifier's constructor (no name in the map)
+extern void SubgraphIdentifier_ctor_BSSubGraphDataTypes(SubgraphIdentifier* apIdentifier);   // SubgraphIdentifier's constructor (no name in the map)
 struct SubgraphIdentifier {
-    SubgraphIdentifier() { SubgraphIdentifier_ctor_void(this); }
+    SubgraphIdentifier() { SubgraphIdentifier_ctor_BSSubGraphDataTypes(this); }
     uint64_t ulIdentifier;
 };
 
@@ -830,7 +830,7 @@ public:
     bool GetSubGraphID(BShkbAnimationGraph& arAnimationGraph, unsigned __int64 auiRootSubGraph,
                        SubgraphIdentifier& arIdentifier);
 };
-extern BSBehaviorGraphSwapSingleton* BSTSingletonSDMBase_pinstanceS_100;   // the singleton's instance pointer
+extern BSBehaviorGraphSwapSingleton* BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton;   // the singleton's instance pointer
 
 namespace BSBehaviorGraphSwapUtils {
     hkbStateMachine& GetTemplateStateMachine();
@@ -871,7 +871,7 @@ inline const BSFixedString& BSShaderDataEmptyPath() {
 }
 
 // hkbContext's constructor and destructor are not declared by the shared header: called by address.
-extern void hkbContext_ctor_hkbCharacter_hkbPhysicsInterface_hkbAttachmentManager(hkbContext* apContext, hkbCharacter* apCharacter, hkbPhysicsInterface* apPhysicsInterface,
+extern void hkbContext_ctor_hkbCharacter(hkbContext* apContext, hkbCharacter* apCharacter, hkbPhysicsInterface* apPhysicsInterface,
                           hkbAttachmentManager* apAttachmentManager);
 extern void hkbContext_dtor(hkbContext* apContext);
 // hkbPoseMatchingGenerator::staticClass (no name in the map)
@@ -1206,7 +1206,7 @@ template <>
 BSTTuple<BSFixedString, BShkbUtils::SavedTweenerModifierData>::BSTTuple(const BSTTuple& aRhs);
 
 // `anonymous namespace'::CreateIntervalSaveInformation (its namespace hash cannot be reproduced: bound by address)
-extern unsigned int CreateIntervalSaveInformation_BShkbSaveLoadUtils(
+extern unsigned int CreateIntervalSaveInformation(
     const hkbBehaviorGraph& arLocalBehavior, const hkbStateMachine& arStateMachine,
     BSTObjectArena<BShkbUtils::SavedIntervalTransitionInfo, BSTObjectArenaScrapAlloc, 32>& arIntervalDataA);
 
@@ -1221,7 +1221,7 @@ static __forceinline void GetStateSubgraphID(const hkbBehaviorGraph& arRootBehav
                                                    ? static_cast<hkbBehaviorGraph*>(pGenerator)
                                                    : 0;
         if (pAnimationGraph && pSubBehavior)
-            BSTSingletonSDMBase_pinstanceS_100->GetSubGraphID(*pAnimationGraph, pSubBehavior->m_userData, arIdentifier);
+            BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton->GetSubGraphID(*pAnimationGraph, pSubBehavior->m_userData, arIdentifier);
     }
 }
 
@@ -1269,7 +1269,7 @@ void BShkbUtils::CollectSaveInformation(hkbCharacter& arCharacter, bool abSaveCl
             const unsigned int uiFirstInterval = arData.IntervalTransitionDataA.QSize();
             const unsigned int uiNumIntervals =
                 (*ppNodeInfo)->m_behavior
-                    ? CreateIntervalSaveInformation_BShkbSaveLoadUtils(*(*ppNodeInfo)->m_behavior, *pStateMachine, arData.IntervalTransitionDataA)
+                    ? CreateIntervalSaveInformation(*(*ppNodeInfo)->m_behavior, *pStateMachine, arData.IntervalTransitionDataA)
                     : 0;
             SubgraphIdentifier activeSubgraphIdentifier;
             if (bTemplateStateMachine)
@@ -1411,7 +1411,7 @@ void BShkbUtils::CollectSaveInformation(hkbCharacter& arCharacter, bool abSaveCl
                                     // Raw storage: the shared hkbContext header declares no constructor or destructor.
                                     __declspec(align(16)) char tempContext[sizeof(hkbContext)];
                                     hkbContext* pTempContext = reinterpret_cast<hkbContext*>(tempContext);
-                                    hkbContext_ctor_hkbCharacter_hkbPhysicsInterface_hkbAttachmentManager(pTempContext, &arCharacter, 0, 0);
+                                    hkbContext_ctor_hkbCharacter(pTempContext, &arCharacter, 0, 0);
                                     pTempContext->m_behavior = info.m_behaviorTemplate;
                                     SubgraphIdentifier identifier;
                                     if (BSBehaviorGraphSwapUtils::GetIDForContext(

@@ -1,4 +1,5 @@
 // Functions of game/script/BGSGameScriptProfiler in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -529,6 +530,152 @@ void Profiler::RegisterStackRootForProfile(const BSFixedString& aScriptName, uin
 
 }
 }   // namespace ns_GameScript_Profiler_RegisterStackRootForProfile
+
+// @f4 0x141342e30
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+namespace ns_GameScript_Profiler_UnregisterStackRootForProfile {
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+
+class BSLog;
+class BSTDefaultScatterTable;
+
+namespace BSContainer {
+    enum ForEachResult {
+        Stop = 0,
+        Continue = 1
+    };
+}
+
+template <class TFirst, class TSecond>
+struct BSTTuple {
+    TFirst First;
+    TSecond Second;
+};
+
+template <class T>
+class BSTArrayConstIterator {
+public:
+    BSTArrayConstIterator() : pCurrent(0) {}
+    BSTArrayConstIterator(const T* apItem) : pCurrent(apItem) {}
+    BSTArrayConstIterator(const BSTArrayConstIterator& arOther) : pCurrent(arOther.pCurrent) {}
+    ~BSTArrayConstIterator() {}
+
+    bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent != arOther.pCurrent; }
+    const T& operator*() const { return *pCurrent; }
+    BSTArrayConstIterator& operator++() { ++pCurrent; return *this; }
+
+protected:
+    const T* pCurrent;
+};
+
+template <class T>
+class BSTArrayIterator : public BSTArrayConstIterator<T> {
+    template <class TElement, class TAllocator>
+    friend class BSTArray;
+
+public:
+    BSTArrayIterator() : BSTArrayConstIterator<T>(0) {}
+    BSTArrayIterator(T* apItem) : BSTArrayConstIterator<T>(apItem) {}
+    BSTArrayIterator(const BSTArrayIterator& arOther) : BSTArrayConstIterator<T>(arOther) {}
+    ~BSTArrayIterator() {}
+
+    T& operator*() const { return *const_cast<T*>(this->pCurrent); }
+    BSTArrayIterator& operator++() { ++this->pCurrent; return *this; }
+
+protected:
+    using BSTArrayConstIterator<T>::pCurrent;
+};
+
+template <class T, class TAllocator = BSTArrayHeapAllocator>
+class BSTArray : protected TAllocator, public BSTArrayBase {
+public:
+    typedef BSTArrayIterator<T> iterator;
+
+    iterator begin() {
+        return iterator(size == 0 ? 0 : static_cast<T*>(this->QBuffer()));
+    }
+
+    iterator end() {
+        return iterator(size == 0 ? 0 : static_cast<T*>(this->QBuffer()) + size);
+    }
+
+    void Remove(uint32_t auiIndex, uint32_t auiCount);
+
+    iterator RemoveAt(iterator aIter) {
+        uint32_t uiIndex = static_cast<uint32_t>(aIter.pCurrent - static_cast<T*>(this->QBuffer()));
+        Remove(uiIndex, 1);
+        if (size == 0) {
+            return iterator(0);
+        }
+        return iterator(static_cast<T*>(this->QBuffer()) + uiIndex);
+    }
+};
+
+template <class TKey, class TValue, class TTable = BSTDefaultScatterTable>
+struct BSTHashMap {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+};
+
+struct BSTimer {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint64_t unk38;
+};
+
+namespace BSScript {
+    class IProfilePolicy {
+    public:
+        void* vftable;
+    };
+}
+
+namespace GameScript {
+    class Profiler : public BSScript::IProfilePolicy {
+    public:
+        void UnregisterStackRootForProfile(const BSFixedString& aScriptName, unsigned __int64 aObject);
+
+        BSSpinLock kDataLock;
+        BSLog* pGlobalProfilingLog;
+        BSTHashMap<unsigned int, BSLog*, BSTDefaultScatterTable> kWatchedStacks;
+        BSTHashMap<BSFixedString, BSLog*, BSTDefaultScatterTable> kWatchedScripts;
+        BSTHashMap<unsigned __int64, BSLog*, BSTDefaultScatterTable> kWatchedObjects;
+        BSTArray<BSTTuple<BSFixedString, unsigned __int64>, BSTArrayHeapAllocator> WatchedStackRoots;
+        BSTimer ktimer;
+    };
+}
+
+// src: PC_PDB_2019 0x141342e30
+void GameScript::Profiler::UnregisterStackRootForProfile(const BSFixedString& aScriptName, unsigned __int64 aObject) {
+    BSAutoLock<BSSpinLock> lock(kDataLock);
+    // Q14: inlined BSTArray::ConditionalRemove loop with its lambda predicate
+    auto pred = [&](const BSTTuple<BSFixedString, unsigned __int64>& item, bool& bRemove) -> BSContainer::ForEachResult {
+        bRemove = (item.First.pData == aScriptName.pData && item.Second == aObject);
+        return bRemove ? BSContainer::Stop : BSContainer::Continue;
+    };
+    BSTArrayIterator<BSTTuple<BSFixedString, unsigned __int64> > iter = WatchedStackRoots.begin();
+    BSContainer::ForEachResult eContinue = BSContainer::Continue;
+    while (iter != WatchedStackRoots.end() && eContinue == BSContainer::Continue) {
+        bool bRemove = false;
+        eContinue = pred(*iter, bRemove);
+        if (bRemove) {
+            iter = WatchedStackRoots.RemoveAt(iter);
+        } else {
+            ++iter;
+        }
+    }
+}
+}   // namespace ns_GameScript_Profiler_UnregisterStackRootForProfile
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
 // @f4 0x141342f60
 namespace ns_GameScript_Profiler_RegisterScriptForProfile {
@@ -1377,13 +1524,13 @@ struct RefPtr1343c50 {
 };
 
 extern void* sUninitializedC;
-extern void BSFixedString_ctor_BSFixedString(void* s, void* d);
+extern void BSFixedString_ctor_2(void* s, void* d);
 extern void BSFixedString_dtor(void* s);
 extern void BSScript_Variable_Cleanup(void* arr);
 
 struct BSFixedStr {
     void* p;
-    BSFixedStr() { BSFixedString_ctor_BSFixedString(this, &sUninitializedC); }
+    BSFixedStr() { BSFixedString_ctor_2(this, &sUninitializedC); }
     ~BSFixedStr() { BSFixedString_dtor(this); }
 };
 
@@ -1422,7 +1569,7 @@ extern void GameScript_Profiler_RegisterStackForProfile(Obj1343c50* self, uint32
 extern void GameScript_Profiler_EvaluateStackMessage(Obj1343c50* self, const char* msg, uint32_t id, uint32_t flag, QueueItem1343c50* item);
 
 // src: PC_PDB_2019 0x141343c50
-void fn_141343c50(Obj1343c50* self, uint32_t id, uint32_t flag, RefObj1343c50** ppObj) {
+void LocalFn(Obj1343c50* self, uint32_t id, uint32_t flag, RefObj1343c50** ppObj) {
     QueueItem1343c50 item(*ppObj);
     {
         BSAutoLock<BSSpinLock> guard(self->lock8);
@@ -1724,13 +1871,13 @@ namespace ns_GameScript_Profiler_MatchesStackRoots {
 class BSFixedStringRef : public BSFixedString
 {
 public:
-    BSFixedStringRef(const BSFixedString& arString) { BSFixedString_ctor_BSFixedString(arString); }
-    BSFixedStringRef(const BSFixedStringRef& arString) { BSFixedString_ctor_BSFixedString(arString); }
+    BSFixedStringRef(const BSFixedString& arString) { BSFixedString_ctor_2(arString); }
+    BSFixedStringRef(const BSFixedStringRef& arString) { BSFixedString_ctor_2(arString); }
     ~BSFixedStringRef() { BSFixedString_dtor(); }
     bool operator==(const BSFixedString& arString) const { return pData == arString.pData; }
 
     // BSFixedString::BSFixedString(const BSFixedString&) and BSFixedString::~BSFixedString (pdb names)
-    void BSFixedString_ctor_BSFixedString(const BSFixedString& arString);
+    void BSFixedString_ctor_2(const BSFixedString& arString);
     void BSFixedString_dtor();
 };
 
@@ -1913,7 +2060,7 @@ public:
     BSScript::IVirtualMachine* pImpl;
 };
 
-extern GameVM* BSTSingletonSDMBase_pinstanceS_45;
+extern GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;
 
 namespace GameScript
 {
@@ -1990,7 +2137,7 @@ namespace GameScript
         if (WatchedStackRoots.size > 0)
         {
             BSFixedStringRef scriptName(aQuery.GetScriptName());
-            BSScript::VMPointer spvm(BSTSingletonSDMBase_pinstanceS_45->pImpl);
+            BSScript::VMPointer spvm(BSTSingletonSDMBase_pinstanceS_GameVM->pImpl);
             unsigned __int64 uiEmptyHandle = spvm->GetObjectHandlePolicy().EmptyHandle();
             BSScript::Variable kSelfVar;
             aQuery.GetSelf(kSelfVar);
@@ -2005,7 +2152,7 @@ namespace GameScript
 }   // namespace ns_GameScript_Profiler_MatchesStackRoots
 
 // @f4 0x141345000
-namespace ns_BSTArray_ConditionalRemove_lambda_7722992b_bool {
+namespace ns_BSTArray_ConditionalRemove_uint64 {
 namespace BSContainer
 {
     enum ForEachResult
@@ -2138,4 +2285,4 @@ void BSTArray<T, Allocator>::ConditionalRemove(const F& aFunctor, bool abRemoveF
 
 template void BSTArray<NamedValue>::ConditionalRemove<lambda_7722992b5816cc26b2c72b1f6e43764f>(
     const lambda_7722992b5816cc26b2c72b1f6e43764f& aFunctor, bool abRemoveFast);
-}   // namespace ns_BSTArray_ConditionalRemove_lambda_7722992b_bool
+}   // namespace ns_BSTArray_ConditionalRemove_uint64

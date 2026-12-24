@@ -66,7 +66,7 @@ extern void LoadModelChildDataChunkIntoArrays_Helper_BSScrapArrayAllocator(Resou
                           ResourceArray &, TESFile *);
 
 // src: TESModel resource members and file identifier layout
-void TESModel_LoadModelChildDataChunkIntoArrays_TESModel_2(BSResource::ID *&textures, signed char &numTextures,
+void TESModel_LoadModelChildDataChunkIntoArrays(BSResource::ID *&textures, signed char &numTextures,
                    signed char &numTexturesSRGB, unsigned *&addons,
                    signed char &numAddons, BSResource::ID *&materials,
                    signed char &numMaterials, TESFile *file) {

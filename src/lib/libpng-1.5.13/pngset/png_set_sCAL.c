@@ -3,8 +3,8 @@ typedef struct png_struct_def png_struct;
 typedef struct png_info_def png_info;
 
 void png_warning(png_struct *png_ptr, const char *message);
-void png_ascii_from_fp_2(png_struct *png_ptr, char *ascii, unsigned __int64 size, double fp, int precision);
-void png_set_sCAL_s_2(png_struct *png_ptr, png_info *info_ptr, int unit, const char *swidth, const char *sheight);
+void png_ascii_from_fp(png_struct *png_ptr, char *ascii, unsigned __int64 size, double fp, int precision);
+void png_set_sCAL_s(png_struct *png_ptr, png_info *info_ptr, int unit, const char *swidth, const char *sheight);
 
 #include <string.h>
 __declspec(dllimport) int __stdcall lstrlenA(const char*);
@@ -18,13 +18,13 @@ struct png_info_def {
     char* scal_s_width;
     char* scal_s_height;
 };
-__declspec(noreturn) void png_error_2(png_struct*, const char*);
+__declspec(noreturn) void png_error(png_struct*, const char*);
 int png_check_fp_string(const char*, size_t);
 void* png_malloc_warn(png_struct*, size_t);
 void png_free(png_struct*, void*);
 
 // Adapted from libpng 1.5.13 pngset.c, distributed under the libpng license.
-void png_set_sCAL_s_2(png_struct* png_ptr, png_info* info_ptr,
+void png_set_sCAL_s(png_struct* png_ptr, png_info* info_ptr,
     int unit, const char* swidth, const char* sheight)
 {
    size_t lengthw = 0, lengthh = 0;
@@ -33,15 +33,15 @@ void png_set_sCAL_s_2(png_struct* png_ptr, png_info* info_ptr,
       return;
 
    if (unit != 1 && unit != 2)
-      png_error_2(png_ptr, "Invalid sCAL unit");
+      png_error(png_ptr, "Invalid sCAL unit");
 
    if (swidth == NULL || (lengthw = lstrlenA(swidth)) == 0 ||
        swidth[0] == '-' || !png_check_fp_string(swidth, lengthw))
-      png_error_2(png_ptr, "Invalid sCAL width");
+      png_error(png_ptr, "Invalid sCAL width");
 
    if (sheight == NULL || (lengthh = lstrlenA(sheight)) == 0 ||
        sheight[0] == '-' || !png_check_fp_string(sheight, lengthh))
-      png_error_2(png_ptr, "Invalid sCAL height");
+      png_error(png_ptr, "Invalid sCAL height");
 
    info_ptr->scal_unit = (unsigned char)unit;
 
@@ -86,9 +86,9 @@ void png_set_sCAL(png_struct *png_ptr, png_info *info_ptr, int unit, double widt
     {
         char swidth[18];
         char sheight[18];
-        png_ascii_from_fp_2(png_ptr, swidth, sizeof swidth, width, 5);
-        png_ascii_from_fp_2(png_ptr, sheight, sizeof sheight, height, 5);
-        png_set_sCAL_s_2(png_ptr, info_ptr, unit, swidth, sheight);
+        png_ascii_from_fp(png_ptr, swidth, sizeof swidth, width, 5);
+        png_ascii_from_fp(png_ptr, sheight, sizeof sheight, height, 5);
+        png_set_sCAL_s(png_ptr, info_ptr, unit, swidth, sheight);
     }
 }
 

@@ -70,14 +70,14 @@ void* getDefaulthkbComputeDirectionModifierName()
 // @f4 0x142afa9c0
 namespace ns_init_hkbComputeDirectionModifierClass {
 extern unsigned char hkbComputeDirectionModifier_Members[];
-extern unsigned char hkbModifierClass_2[];
+extern unsigned char hkbModifierClass[];
 extern unsigned char hkbComputeDirectionModifierClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
 
 void init_hkbComputeDirectionModifierClass()
 {
-    hkClass_ctor(hkbComputeDirectionModifierClass, "hkbComputeDirectionModifier", hkbModifierClass_2, 160, 0, 0, 0, 0, hkbComputeDirectionModifier_Members, 11, 0, 0, 0, 0);
+    hkClass_ctor(hkbComputeDirectionModifierClass, "hkbComputeDirectionModifier", hkbModifierClass, 160, 0, 0, 0, 0, hkbComputeDirectionModifier_Members, 11, 0, 0, 0, 0);
 }
 }   // namespace ns_init_hkbComputeDirectionModifierClass
 
@@ -89,8 +89,8 @@ extern void (*hkbComputeDirectionModifierTypeInfo_m_finishLoadedObjectFunction)(
 extern void (*hkbComputeDirectionModifierTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkbComputeDirectionModifierTypeInfo_m_vtable;
 extern unsigned __int64 hkbComputeDirectionModifierTypeInfo_m_size;
-extern char string_2014[];
-extern char string_2015[];
+extern char str_hkbComputeDirectionModifier[];
+extern char str_hkbComputeDirectionModifier_2[];
 void* getVtablehkbComputeDirectionModifier();
 void finishLoadedObjecthkbComputeDirectionModifier();
 void cleanupLoadedObjecthkbComputeDirectionModifier();
@@ -98,8 +98,8 @@ void cleanupLoadedObjecthkbComputeDirectionModifier();
 void init_hkbComputeDirectionModifierTypeInfo()
 {
 	void* pResult = getVtablehkbComputeDirectionModifier();
-	hkbComputeDirectionModifierTypeInfo = string_2014;
-	hkbComputeDirectionModifierTypeInfo_m_scopedName = string_2015;
+	hkbComputeDirectionModifierTypeInfo = str_hkbComputeDirectionModifier;
+	hkbComputeDirectionModifierTypeInfo_m_scopedName = str_hkbComputeDirectionModifier_2;
 	hkbComputeDirectionModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbComputeDirectionModifier;
 	hkbComputeDirectionModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbComputeDirectionModifier;
 	hkbComputeDirectionModifierTypeInfo_m_vtable = pResult;

@@ -260,13 +260,13 @@ namespace bnet
     }
 }
 
-void bnet_Allocator_ctor_bnet_Allocator(void* member, const bnet::Allocator& alloc);
+void bnet_Allocator_ctor(void* member, const bnet::Allocator& alloc);
 
 // src: PDB 1.10.155
 template <>
 bnet::_impl::FixedPool<0x28000, 3>::FixedPool(const bnet::Allocator& alloc)
 {
-    bnet_Allocator_ctor_bnet_Allocator(m_member, alloc);
+    bnet_Allocator_ctor(m_member, alloc);
     m_countersLow = 0;
     m_countersHigh = 0;
     m_freeHeads[0] = m_blocks[0];

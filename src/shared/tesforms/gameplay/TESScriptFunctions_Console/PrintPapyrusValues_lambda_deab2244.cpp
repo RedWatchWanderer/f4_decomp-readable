@@ -33,13 +33,13 @@ public:
     void PrintLine(const char* format, ...) throw();
 };
 
-extern const char string_2[];  // src: empty string literal
+extern const char str_empty[];  // src: empty string literal
 extern BSFixedString BSFixedString_QEmptyString_empty;  // src: empty filter string
 extern unsigned int BSFixedString_QEmptyString_local_static_guard;  // src: empty string initialization flags
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;  // src: console log singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // src: console log singleton
 extern "C" void atexit_BSFixedString_QEmptyString_empty();
 extern "C" void BSFixedString_dtor(BSFixedString*);  // src: empty string cleanup
-extern "C" void MakeSubstringMatch_BSFixedString(BSFixedString* pattern);  // src: MakeSubstringMatch
+extern "C" void MakeSubstringMatch(BSFixedString* pattern);  // src: MakeSubstringMatch
 
 struct ListHeader;
 // src: heading printed before the first Papyrus entry
@@ -118,7 +118,7 @@ struct ScriptMachinePtr
     ScriptVirtualMachine* machine;
 };
 
-extern const ScriptVisitorVTable std_Func_impl_vftable_27;  // src: RTTI for the bound-script visitor
+extern const ScriptVisitorVTable std_Func_impl_vftable_lambda_4ebcbf81;  // src: RTTI for the bound-script visitor
 
 // src: captures of the bound-script visitor and its scrap allocation
 struct ScriptVisitCaptures
@@ -138,7 +138,7 @@ struct ScriptVisitorImpl
     ScriptVisitCaptures captures;
     struct ThreadScrapAllocator {} allocator;
 
-    ScriptVisitorImpl() : virtualTable(std_Func_impl_vftable_27) {}
+    ScriptVisitorImpl() : virtualTable(std_Func_impl_vftable_lambda_4ebcbf81) {}
 
     static ScriptVisitorImpl* Bind(void* memory, const ScriptVisitCaptures& bindings)
     {
@@ -176,7 +176,7 @@ void PrintPapyrusValues_lambda_deab2244(uint64_t handle, const ScriptMachinePtr&
         if ((initFlags & 1) == 0)
         {
             // Q14: Keep the guard update in the placement expression.
-            new ((BSFixedString_QEmptyString_local_static_guard = initFlags | 1, &BSFixedString_QEmptyString_empty)) BSFixedString(string_2);
+            new ((BSFixedString_QEmptyString_local_static_guard = initFlags | 1, &BSFixedString_QEmptyString_empty)) BSFixedString(str_empty);
             atexit(atexit_BSFixedString_QEmptyString_empty);
         }
         scriptFilter = BSFixedString_QEmptyString_empty;
@@ -194,8 +194,8 @@ void PrintPapyrusValues_lambda_deab2244(uint64_t handle, const ScriptMachinePtr&
             memberFilter = separator + 1;
         }
 
-        MakeSubstringMatch_BSFixedString(&scriptFilter);
-        MakeSubstringMatch_BSFixedString(&memberFilter);
+        MakeSubstringMatch(&scriptFilter);
+        MakeSubstringMatch(&memberFilter);
     }
 
     union
@@ -229,11 +229,11 @@ void PrintPapyrusValues_lambda_deab2244(uint64_t handle, const ScriptMachinePtr&
         if (!*output.printedHeader)
         {
             *output.printedHeader = true;
-            BSTSingletonSDMBase_pinstanceS_54->PrintLine("--- Papyrus ---------------------------------");
+            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("--- Papyrus ---------------------------------");
         }
         const char* message =
             (hasScriptFilter || hasMemberFilter) ? "No matches found" : "No papyrus scripts attached";
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine(message);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(message);
     }
 
     BSFixedString_dtor(&memberFilter);

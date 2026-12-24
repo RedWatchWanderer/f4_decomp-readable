@@ -16,13 +16,13 @@ namespace ns_GameScript_TimerEventHandler_WaitLatent {
 // atexit_BSScript_Variable_QNoneValue_noneVar) on the "no wait" path.
 #define BSTARRAY_SPECIAL_MEMBERS
 
-extern __declspec(thread) int etMemContextS_2;   // the thread's memory context
+extern __declspec(thread) int etMemContextS;   // the thread's memory context
 
 // inline TLS memory-context guard (same form as verified 0x14005c1d0)
 struct AutoMemContext
 {
-    AutoMemContext(int aiContext) : iOld(etMemContextS_2) { etMemContextS_2 = aiContext; }
-    ~AutoMemContext() { etMemContextS_2 = iOld; }
+    AutoMemContext(int aiContext) : iOld(etMemContextS) { etMemContextS = aiContext; }
+    ~AutoMemContext() { etMemContextS = iOld; }
     int iOld;
 };
 
@@ -246,13 +246,13 @@ namespace ns_GameScript_TimerEventHandler_WaitMenuModeLatent {
 // atexit_BSScript_Variable_QNoneValue_noneVar) on the "no wait" path.
 #define BSTARRAY_SPECIAL_MEMBERS
 
-extern __declspec(thread) int etMemContextS_2;   // the thread's memory context
+extern __declspec(thread) int etMemContextS;   // the thread's memory context
 
 // inline TLS memory-context guard (same form as verified 0x14005c1d0)
 struct AutoMemContext
 {
-    AutoMemContext(int aiContext) : iOld(etMemContextS_2) { etMemContextS_2 = aiContext; }
-    ~AutoMemContext() { etMemContextS_2 = iOld; }
+    AutoMemContext(int aiContext) : iOld(etMemContextS) { etMemContextS = aiContext; }
+    ~AutoMemContext() { etMemContextS = iOld; }
     int iOld;
 };
 
@@ -476,13 +476,13 @@ namespace ns_GameScript_TimerEventHandler_WaitGameTimeLatent {
 // atexit_BSScript_Variable_QNoneValue_noneVar) on the "no wait" path.
 #define BSTARRAY_SPECIAL_MEMBERS
 
-extern __declspec(thread) int etMemContextS_2;   // the thread's memory context
+extern __declspec(thread) int etMemContextS;   // the thread's memory context
 
 // inline TLS memory-context guard (same form as verified 0x14005c1d0)
 struct AutoMemContext
 {
-    AutoMemContext(int aiContext) : iOld(etMemContextS_2) { etMemContextS_2 = aiContext; }
-    ~AutoMemContext() { etMemContextS_2 = iOld; }
+    AutoMemContext(int aiContext) : iOld(etMemContextS) { etMemContextS = aiContext; }
+    ~AutoMemContext() { etMemContextS = iOld; }
     int iOld;
 };
 
@@ -632,7 +632,7 @@ public:
 };
 
 // Calendar::pinstanceS
-extern Calendar* BSTSingletonSDMBase_pinstanceS_34;
+extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
 
 class GameVM
 {
@@ -687,7 +687,7 @@ namespace GameScript
         AutoMemContext kContext(0x12);
         if (afTimeInHours > 0.0f)
         {
-            unsigned int uiTargetTime = (unsigned int)((BSTSingletonSDMBase_pinstanceS_34->GetDaysPassedExact() + afTimeInHours * (1.0f / 24.0f)) * 1000.0f);
+            unsigned int uiTargetTime = (unsigned int)((BSTSingletonSDMBase_pinstanceS_Calendar->GetDaysPassedExact() + afTimeInHours * (1.0f / 24.0f)) * 1000.0f);
             BSAutoLock<BSSpinLock> kLock(WaitTimerLock);
             GameTimeWaitingTimers.Push(WaitingTimer(uiTargetTime, auiStackID, apVM));
         }
@@ -712,13 +712,13 @@ namespace ns_GameScript_TimerEventHandler_StartTimer {
 // TimerEventHandler::StartTimer: restarts the object's timer with this ID in the timer queue, or queues a new one.
 #define BSTARRAY_SPECIAL_MEMBERS
 
-extern __declspec(thread) int etMemContextS_2;   // the thread's memory context
+extern __declspec(thread) int etMemContextS;   // the thread's memory context
 
 // inline TLS memory-context guard (same form as verified 0x14005c1d0)
 struct AutoMemContext
 {
-    AutoMemContext(int aiContext) : iOld(etMemContextS_2) { etMemContextS_2 = aiContext; }
-    ~AutoMemContext() { etMemContextS_2 = iOld; }
+    AutoMemContext(int aiContext) : iOld(etMemContextS) { etMemContextS = aiContext; }
+    ~AutoMemContext() { etMemContextS = iOld; }
     int iOld;
 };
 
@@ -1015,13 +1015,13 @@ namespace ns_GameScript_TimerEventHandler_StartGameTimeTimer {
 // TimerEventHandler::StartGameTimeTimer: restarts the object's game-time timer with this ID, or queues a new one.
 #define BSTARRAY_SPECIAL_MEMBERS
 
-extern __declspec(thread) int etMemContextS_2;   // the thread's memory context
+extern __declspec(thread) int etMemContextS;   // the thread's memory context
 
 // inline TLS memory-context guard (same form as verified 0x14005c1d0)
 struct AutoMemContext
 {
-    AutoMemContext(int aiContext) : iOld(etMemContextS_2) { etMemContextS_2 = aiContext; }
-    ~AutoMemContext() { etMemContextS_2 = iOld; }
+    AutoMemContext(int aiContext) : iOld(etMemContextS) { etMemContextS = aiContext; }
+    ~AutoMemContext() { etMemContextS = iOld; }
     int iOld;
 };
 

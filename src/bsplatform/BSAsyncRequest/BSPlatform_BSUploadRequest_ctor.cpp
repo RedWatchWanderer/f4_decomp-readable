@@ -4,7 +4,7 @@ extern const unsigned char BSPlatform_BSAsyncRequestBase_vftable[];
 extern const unsigned char BSPlatform_BSAsyncRequest_vftable[];
 extern const unsigned char BSPlatform_BSUploadRequest_vftable[];
 
-extern "C" void bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy(void* aDest, void* aSrc);
+extern "C" void bnet_AsyncOperationProxy_ctor(void* aDest, void* aSrc);
 extern "C" __declspec(dllimport) __int64 _Xtime_get_ticks(void);
 
 namespace BSPlatform {
@@ -44,7 +44,7 @@ struct BSFixedString {
 
 struct AsyncProxyStorage {
     unsigned char bytes[0x20];
-    __forceinline AsyncProxyStorage(AsyncProxyStorage&& src) { bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy(this, &src); }
+    __forceinline AsyncProxyStorage(AsyncProxyStorage&& src) { bnet_AsyncOperationProxy_ctor(this, &src); }
     ~AsyncProxyStorage();
 };
 

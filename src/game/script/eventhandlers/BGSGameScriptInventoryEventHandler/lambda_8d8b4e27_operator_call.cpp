@@ -28,7 +28,7 @@ namespace BSScript
 
 extern const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_5eb4f15b_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* message);
-void BSFixedString_ctor_void(void* str);
+void BSFixedString_ctor(void* str);
 void BSFixedString_dtor(void* str);
 void BSScript_ICachedErrorMessage_dtor(void* message);
 
@@ -49,7 +49,7 @@ struct CachedErrorMessageImpl
         BSScript_ICachedErrorMessage_ctor(this);
         vtable = BSScript_Internal_CachedErrorMessageImpl_lambda_5eb4f15b_vftable;
         capture = aCapture;
-        BSFixedString_ctor_void(&cachedText);
+        BSFixedString_ctor(&cachedText);
     }
 
     ~CachedErrorMessageImpl()
@@ -64,10 +64,10 @@ struct InventoryErrorFunctor
     BSScript::ErrorLogger* logger;
     void** holder;
 
-    int lambda_8d8b4e27_operator_call(uint32_t aFormID) const;
+    int BGSGameScriptInventoryEventHandler_lambda_8d8b4e27_operator_call(uint32_t aFormID) const;
 };
 
-int InventoryErrorFunctor::lambda_8d8b4e27_operator_call(uint32_t aFormID) const
+int InventoryErrorFunctor::BGSGameScriptInventoryEventHandler_lambda_8d8b4e27_operator_call(uint32_t aFormID) const
 {
     TESForm* form = TESForm::GetFormByNumericID(aFormID);
     void* owner = *holder;

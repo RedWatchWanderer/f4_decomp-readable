@@ -19,23 +19,23 @@
 #include <atomic>
 
 // @f4 0x140330b60
-namespace ns_lambda_3917b636_operator_call_TESObjectARMO {
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+namespace ns_TESObjectARMO_lambda_3917b636_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_3917b636_operator_call_TESObjectARMO(const uint32_t& key, void* const& item)
+bool TESObjectARMO_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_TESObjectARMO
+}   // namespace ns_TESObjectARMO_lambda_3917b636_operator_call
 
 // @f4 0x140330bb0
-namespace ns_lambda_4b841932_operator_call_TESObjectARMO {
+namespace ns_TESObjectARMO_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -43,26 +43,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_TESObjectARMO(void* context, ManagedObject* const& object)
+bool TESObjectARMO_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_TESObjectARMO
+}   // namespace ns_TESObjectARMO_lambda_4b841932_operator_call
 
 // @f4 0x140330c20
-namespace ns_lambda_b4f61d57_operator_call_TESObjectARMO {
+namespace ns_TESObjectARMO_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -75,7 +75,7 @@ struct FlagHolder14b5 {
     MaskResponder14b5* consulted;    // 0x08
 };
 
-int lambda_b4f61d57_operator_call_TESObjectARMO(FlagHolder14b5* self, void* unused, void* arg)
+int TESObjectARMO_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
@@ -86,11 +86,11 @@ int lambda_b4f61d57_operator_call_TESObjectARMO(FlagHolder14b5* self, void* unus
     }
     return true;
 }
-}   // namespace ns_lambda_b4f61d57_operator_call_TESObjectARMO
+}   // namespace ns_TESObjectARMO_lambda_b4f61d57_operator_call
 
 // @f4 0x140330c80
-namespace ns_lambda_8070c6ed_operator_call_TESObjectARMO {
-// lambda_8070c6ed_operator_call_TESObjectARMO: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
+namespace ns_TESObjectARMO_lambda_8070c6ed_operator_call {
+// TESObjectARMO_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
 
@@ -109,17 +109,17 @@ struct Callback {
     bool*              result;   // 00
     Checker* checker;  // 08
 
-    uint32_t lambda_8070c6ed_operator_call_TESObjectARMO(void* a_key, Item* a_item);
+    uint32_t TESObjectARMO_lambda_8070c6ed_operator_call(void* a_key, Item* a_item);
 };
 
-uint32_t Callback::lambda_8070c6ed_operator_call_TESObjectARMO(void* a_key, Item* a_item)
+uint32_t Callback::TESObjectARMO_lambda_8070c6ed_operator_call(void* a_key, Item* a_item)
 {
     if (a_item) {
         *result &= checker->Unk04(a_item);
     }
     return 1;
 }
-}   // namespace ns_lambda_8070c6ed_operator_call_TESObjectARMO
+}   // namespace ns_TESObjectARMO_lambda_8070c6ed_operator_call
 
 // @f4 0x140330cc0
 namespace ns_GetComponentsARMO {
@@ -441,8 +441,8 @@ void* BGSBlockBashData_ctor(Object6*);
 void* BGSKeywordForm_ctor(Object6*);
 void* BGSTypedFormValuePair_Copy(void*, void*);
 void* BGSTypedFormValuePair_Clear(void*, void*);
-void* BSTArray_CopyTo_BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator(void*, void*);
-void* BSTArray_CopyTo_BSTArray_EnchantmentItem_BSTArrayHeapAllocator(void*, void*);
+void* BSTArray_CopyTo_BGSMaterialSwap(void*, void*);
+void* BSTArray_CopyTo_EnchantmentItem(void*, void*);
 Object6* MemoryManager_Allocate(void*, int, int, int);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
@@ -514,7 +514,7 @@ void* TESObjectARMO_InstanceData_operator_assign(Object2* apArg1, Object* apArg2
             }
             apArg1->m10 = (Object7*)value12;
         }
-        BSTArray_CopyTo_BSTArray_EnchantmentItem_BSTArrayHeapAllocator(apArg2->m10, apArg1->m10);
+        BSTArray_CopyTo_EnchantmentItem(apArg2->m10, apArg1->m10);
     }
     else
     {
@@ -562,7 +562,7 @@ void* TESObjectARMO_InstanceData_operator_assign(Object2* apArg1, Object* apArg2
             }
             apArg1->m18 = (Object9*)value27;
         }
-        BSTArray_CopyTo_BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator(apArg2->m18, apArg1->m18);
+        BSTArray_CopyTo_BGSMaterialSwap(apArg2->m18, apArg1->m18);
     }
     else
     {
@@ -639,7 +639,7 @@ void* TESObjectARMO_InstanceData_operator_assign(Object2* apArg1, Object* apArg2
 namespace ns_TESObjectARMO_InstanceData_Clear {
 extern "C" void BGSTypedFormValuePair_Clear(void* p);
 
-struct VT140331110 {
+struct LocalVT {
     void* s0; void* s1; void (*s2)(void* self); void* s3;
     void* s4; void (*s5)(void* self); void* s6; void* s7;
     void (*s8)(void* self); void* s9; void* s10;
@@ -647,7 +647,7 @@ struct VT140331110 {
 };
 
 struct Self {
-    VT140331110* vt;
+    LocalVT* vt;
     void* f08; void* f10; void* f18; void* f20; void* f28;
     void* f30; void* f38;
 };
@@ -695,7 +695,7 @@ struct Reader
     uint16_t field;          // +0x60
 };
 
-extern "C" void TESFile_GetChunkData_void_u_int(Stream* stream, uint8_t* buffer, uint32_t size);
+extern "C" void TESFile_GetChunkData_uint(Stream* stream, uint8_t* buffer, uint32_t size);
 
 // Reads the serialized bytes into the object.  src: reasoned name
 void TESObjectARMO_InstanceData_Load(Object* self, Stream* stream)
@@ -703,7 +703,7 @@ void TESObjectARMO_InstanceData_Load(Object* self, Stream* stream)
     Reader reader;
     reader.field = 0;
     reader.cursor = reader.buffer;
-    TESFile_GetChunkData_void_u_int(stream, reader.buffer, 0x58);
+    TESFile_GetChunkData_uint(stream, reader.buffer, 0x58);
 
     self->field54 = *reader.cursor++;
     self->field55 = *reader.cursor++;
@@ -1224,21 +1224,21 @@ extern void BSFixedStringCS_dtor(void* self);   // BSFixedStringCS::~BSFixedStri
 
 extern const unsigned __int64 TESObjectARMO_dtor_data; // InstanceData::DeleteBlockBashData
 extern const unsigned char TESObjectARMO_InstanceData_vftable[];  // InstanceData vftable
-extern const unsigned char TESObjectARMO_vftable[];  // TESBoundObject vftable
+extern const unsigned char TESObjectARMO_vftable_TESBoundObject[];  // TESBoundObject vftable
 extern const unsigned char BaseFormComponent_vftable[];  // BaseFormComponent vftable
-extern const unsigned char TESObjectARMO_vftable_2[];  // TESFullName vftable
-extern const unsigned char TESObjectARMO_vftable_3[];  // TESRaceForm vftable
-extern const unsigned char TESObjectARMO_vftable_4[];  // TESEnchantableForm vftable
-extern const unsigned char TESObjectARMO_vftable_5[];  // BGSDestructibleObjectForm vftable
-extern const unsigned char TESObjectARMO_vftable_6[];  // BGSPickupPutdownSounds vftable
-extern const unsigned char TESObjectARMO_vftable_7[];  // TESBipedModelForm vftable
-extern const unsigned char TESObjectARMO_vftable_8[];  // BGSEquipType vftable
-extern const unsigned char TESObjectARMO_vftable_9[];  // BGSBipedObjectForm vftable
-extern const unsigned char TESObjectARMO_vftable_10[];  // BGSBlockBashData vftable
-extern const unsigned char TESObjectARMO_vftable_11[];  // BGSKeywordForm::BaseFormComponent vftable
-extern const unsigned char TESObjectARMO_vftable_12[];  // BGSKeywordForm::IKeywordFormBase vftable
-extern const unsigned char TESObjectARMO_vftable_13[];  // TESDescription vftable
-extern const unsigned char TESObjectARMO_vftable_14[];  // BGSInstanceNamingRulesForm vftable
+extern const unsigned char TESObjectARMO_vftable_TESFullName[];  // TESFullName vftable
+extern const unsigned char TESObjectARMO_vftable_TESRaceForm[];  // TESRaceForm vftable
+extern const unsigned char TESObjectARMO_vftable_TESEnchantableForm[];  // TESEnchantableForm vftable
+extern const unsigned char TESObjectARMO_vftable_BGSDestructibleObjectForm[];  // BGSDestructibleObjectForm vftable
+extern const unsigned char TESObjectARMO_vftable_BGSPickupPutdownSounds[];  // BGSPickupPutdownSounds vftable
+extern const unsigned char TESObjectARMO_vftable_TESBipedModelForm[];  // TESBipedModelForm vftable
+extern const unsigned char TESObjectARMO_vftable_BGSEquipType[];  // BGSEquipType vftable
+extern const unsigned char TESObjectARMO_vftable_BGSBipedObjectForm[];  // BGSBipedObjectForm vftable
+extern const unsigned char TESObjectARMO_vftable_BGSBlockBashData[];  // BGSBlockBashData vftable
+extern const unsigned char TESObjectARMO_vftable_BaseFormComponent[];  // BGSKeywordForm::BaseFormComponent vftable
+extern const unsigned char TESObjectARMO_vftable_IKeywordFormBase[];  // BGSKeywordForm::IKeywordFormBase vftable
+extern const unsigned char TESObjectARMO_vftable_TESDescription[];  // TESDescription vftable
+extern const unsigned char TESObjectARMO_vftable_BGSInstanceNamingRulesForm[];  // BGSInstanceNamingRulesForm vftable
 
 struct VftHolder {
     void* vftable;
@@ -1293,20 +1293,20 @@ struct TESObjectARMO {
 
 void TESObjectARMO_dtor(TESObjectARMO* self)
 {
-    self->boundObject.vftable = (void*)TESObjectARMO_vftable;
-    self->fullName.vftable = (void*)TESObjectARMO_vftable_2;
-    self->raceForm.vftable = (void*)TESObjectARMO_vftable_3;
-    self->enchantableForm.vftable = (void*)TESObjectARMO_vftable_4;
-    self->destructibleForm.vftable = (void*)TESObjectARMO_vftable_5;
-    self->pickupPutdown.vftable = (void*)TESObjectARMO_vftable_6;
-    self->bipedModel.vftable = (void*)TESObjectARMO_vftable_7;
-    self->equipType.vftable = (void*)TESObjectARMO_vftable_8;
-    self->bipedObject.vftable = (void*)TESObjectARMO_vftable_9;
-    self->blockBash.vftable = (void*)TESObjectARMO_vftable_10;
-    self->keywordForm.vftable = (void*)TESObjectARMO_vftable_11;
-    self->keywordBase.vftable = (void*)TESObjectARMO_vftable_12;
-    self->description.vftable = (void*)TESObjectARMO_vftable_13;
-    self->instanceNaming.vftable = (void*)TESObjectARMO_vftable_14;
+    self->boundObject.vftable = (void*)TESObjectARMO_vftable_TESBoundObject;
+    self->fullName.vftable = (void*)TESObjectARMO_vftable_TESFullName;
+    self->raceForm.vftable = (void*)TESObjectARMO_vftable_TESRaceForm;
+    self->enchantableForm.vftable = (void*)TESObjectARMO_vftable_TESEnchantableForm;
+    self->destructibleForm.vftable = (void*)TESObjectARMO_vftable_BGSDestructibleObjectForm;
+    self->pickupPutdown.vftable = (void*)TESObjectARMO_vftable_BGSPickupPutdownSounds;
+    self->bipedModel.vftable = (void*)TESObjectARMO_vftable_TESBipedModelForm;
+    self->equipType.vftable = (void*)TESObjectARMO_vftable_BGSEquipType;
+    self->bipedObject.vftable = (void*)TESObjectARMO_vftable_BGSBipedObjectForm;
+    self->blockBash.vftable = (void*)TESObjectARMO_vftable_BGSBlockBashData;
+    self->keywordForm.vftable = (void*)TESObjectARMO_vftable_BaseFormComponent;
+    self->keywordBase.vftable = (void*)TESObjectARMO_vftable_IKeywordFormBase;
+    self->description.vftable = (void*)TESObjectARMO_vftable_TESDescription;
+    self->instanceNaming.vftable = (void*)TESObjectARMO_vftable_BGSInstanceNamingRulesForm;
 
     TESObjectARMO_ClearData(self);
     BGSAttachParentArray_dtor(&self->attachParents);
@@ -2825,7 +2825,7 @@ void ModActorValues(Object* apThis, unsigned __int64 auiArg1, Arg2* apArg2, unsi
 
 // @f4 0x1403330a0
 namespace ns_GetActorValues {
-struct GetActorValues_TESObjectARMO_InstanceData_BGSMod_Filter_Value_Result
+struct GetActorValues_Result
 {
     uint32_t kind;  // 0x00
     uint32_t unk04;
@@ -2833,15 +2833,15 @@ struct GetActorValues_TESObjectARMO_InstanceData_BGSMod_Filter_Value_Result
 };
 
 // Reasoned: reports the object at 0x38 as a kind-3 result.
-struct GetActorValues_TESObjectARMO_InstanceData_BGSMod_Filter_Value_Object
+struct GetActorValues_Object
 {
-    bool GetActorValues_TESObjectARMO_InstanceData_BGSMod_Filter_Value(GetActorValues_TESObjectARMO_InstanceData_BGSMod_Filter_Value_Result* result) const;
+    bool GetActorValues(GetActorValues_Result* result) const;
 
     uint8_t unk00[0x38];
     void*   value; // 0x38
 };
 
-bool GetActorValues_TESObjectARMO_InstanceData_BGSMod_Filter_Value_Object::GetActorValues_TESObjectARMO_InstanceData_BGSMod_Filter_Value(GetActorValues_TESObjectARMO_InstanceData_BGSMod_Filter_Value_Result* result) const
+bool GetActorValues_Object::GetActorValues(GetActorValues_Result* result) const
 {
     void* v = value;
     result->kind = 3;
@@ -2896,7 +2896,7 @@ void ModBlockBashMaterial(void)
 
 // @f4 0x140333100
 namespace ns_ModfWeight {
-extern "C" float BGSMod_Property_Mod_StepValue_float_float_u_char(void* a, float b, float c, uint8_t d);
+extern "C" float BGSMod_Property_Mod_StepValue_float(void* a, float b, float c, uint8_t d);
 
 struct Cls {
     uint8_t unk00[0x40];
@@ -2920,7 +2920,7 @@ extern "C" void ModfWeight(Cls* self, void* a, void* b, uint8_t c)
         xmm2 = 0.0f;
     }
     float xmm1 = self->unk40;
-    float result = BGSMod_Property_Mod_StepValue_float_float_u_char(a, xmm1, xmm2, c);
+    float result = BGSMod_Property_Mod_StepValue_float(a, xmm1, xmm2, c);
     self->unk40 = result;
 }
 }   // namespace ns_ModfWeight
@@ -3052,13 +3052,13 @@ public:
     virtual LinkedHandleOwner* GetLinkedOwner();  // slot 87
 };
 
-uint32_t BGSMod_Property_Mod_StepValue_int_int_u_char(void* table, uint32_t oldHandle, uint32_t newHandle, bool flag);
+uint32_t BGSMod_Property_Mod_StepValue_int(void* table, uint32_t oldHandle, uint32_t newHandle, bool flag);
 
 // src: reasoned name (replaces the owner's handle with the one the source links to, or none)
 void UpdateLinkedHandle(LinkedHandleOwner* owner, void* table, LinkedHandleSource* source, bool flag)
 {
     uint32_t newHandle = source && source->GetLinkedOwner() ? source->GetLinkedOwner()->handle : 0;
-    owner->handle = BGSMod_Property_Mod_StepValue_int_int_u_char(table, owner->handle, newHandle, flag);
+    owner->handle = BGSMod_Property_Mod_StepValue_int(table, owner->handle, newHandle, flag);
 }
 }   // namespace ns_ModuiValue
 
@@ -3115,14 +3115,14 @@ struct ValueSource
 };
 
 struct ValueModifier;
-int32_t BGSMod_Property_Mod_StepValue_int_int_u_char(const ValueModifier* modifier, int32_t value, int32_t sourceValue,
+int32_t BGSMod_Property_Mod_StepValue_int(const ValueModifier* modifier, int32_t value, int32_t sourceValue,
     uint8_t rank);
 
 void ModuiHealth(ValueData* target, const ValueModifier* modifier, ValueSource* source,
     uint8_t rank)
 {
     int32_t sourceValue = source && source->GetValueData() ? source->GetValueData()->value : 0;
-    target->value = BGSMod_Property_Mod_StepValue_int_int_u_char(modifier, target->value, sourceValue, rank);
+    target->value = BGSMod_Property_Mod_StepValue_int(modifier, target->value, sourceValue, rank);
 }
 }   // namespace ns_ModuiHealth
 
@@ -3254,7 +3254,7 @@ public:
     virtual Data* GetData();      // 0x2b8
 };
 
-uint16_t BGSMod_Property_Mod_StepValue_int_int_u_char(void* a, uint32_t current, uint32_t other, uint32_t flag);
+uint16_t BGSMod_Property_Mod_StepValue_int(void* a, uint32_t current, uint32_t other, uint32_t flag);
 
 struct Holder
 {
@@ -3271,7 +3271,7 @@ void Holder::ModusRating(void* a, Source* source, uint8_t flag)
         other = source->GetData()->value;
     else
         other = 0;
-    value = BGSMod_Property_Mod_StepValue_int_int_u_char(a, value, other, flag);
+    value = BGSMod_Property_Mod_StepValue_int(a, value, other, flag);
 }
 }   // namespace ns_ModusRating
 
@@ -3305,7 +3305,7 @@ extern "C" uint8_t GetusRating(SourceStruct* self, TargetStruct* out)
 namespace ns_ModusIndex {
 typedef uint64_t (*StoredCallback1)(uint64_t);
 typedef uint64_t (*StoredCallback2)(uint64_t);
-uint64_t BGSMod_Property_Mod_StepValue_int_int_u_char(uint64_t, uint64_t, uint64_t, uint64_t);
+uint64_t BGSMod_Property_Mod_StepValue_int(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void ModusIndex(int64_t argument1,uint64_t argument2,int64_t *argument3,uint8_t argument4)
 
@@ -3323,7 +3323,7 @@ void ModusIndex(int64_t argument1,uint64_t argument2,int64_t *argument3,uint8_t 
   }
   value1 = 0;
 finish:
-  value1 = (uint16_t)(BGSMod_Property_Mod_StepValue_int_int_u_char((uint64_t)(argument2),(uint64_t)(*(uint16_t *)(argument1 + 0x56)),(uint64_t)(value1),(uint64_t)(argument4)));
+  value1 = (uint16_t)(BGSMod_Property_Mod_StepValue_int((uint64_t)(argument2),(uint64_t)(*(uint16_t *)(argument1 + 0x56)),(uint64_t)(value1),(uint64_t)(argument4)));
   *(uint16_t *)(argument1 + 0x56) = value1;
   return;
 }
@@ -3462,19 +3462,19 @@ struct AlphaTarget {
     void ModfColorRemappingIndex_TESObjectARMO(void* target, RenderSource* source, bool clamp);
 };
 
-float BGSMod_Property_Mod_StepValue_float_float_u_char(void* target, float current, float limit, bool clamp);
+float BGSMod_Property_Mod_StepValue_float(void* target, float current, float limit, bool clamp);
 
 void AlphaTarget::ModfColorRemappingIndex_TESObjectARMO(void* target, RenderSource* source, bool clamp)
 {
-    this->alpha = BGSMod_Property_Mod_StepValue_float_float_u_char(target, this->alpha,
+    this->alpha = BGSMod_Property_Mod_StepValue_float(target, this->alpha,
                                 (source != 0 && source->getData() != 0) ? source->getData()->alpha : 0.0f,
                                 clamp);
 }
 }   // namespace ns_ModfColorRemappingIndex_TESObjectARMO
 
 // @f4 0x1403334a0
-namespace ns_GetfColorRemappingIndex_TESObjectARMO_InstanceData_BGSMod_Filter_Value {
-struct GetfColorRemappingIndex_TESObjectARMO_InstanceData_BGSMod_Filter_Value_Result
+namespace ns_GetfColorRemappingIndex_TESObjectARMO {
+struct GetfColorRemappingIndex_TESObjectARMO_Result
 {
     uint32_t kind;  // 0x00
     uint32_t unk04;
@@ -3482,83 +3482,83 @@ struct GetfColorRemappingIndex_TESObjectARMO_InstanceData_BGSMod_Filter_Value_Re
 };
 
 // Reasoned: reports the float at 0x44 as a kind-0 result.
-struct GetfColorRemappingIndex_TESObjectARMO_InstanceData_BGSMod_Filter_Value_Object
+struct GetfColorRemappingIndex_TESObjectARMO_Object
 {
-    bool GetfColorRemappingIndex_TESObjectARMO_InstanceData_BGSMod_Filter_Value(GetfColorRemappingIndex_TESObjectARMO_InstanceData_BGSMod_Filter_Value_Result* result) const;
+    bool GetfColorRemappingIndex_TESObjectARMO(GetfColorRemappingIndex_TESObjectARMO_Result* result) const;
 
     uint8_t unk00[0x44];
     float   value; // 0x44
 };
 
-bool GetfColorRemappingIndex_TESObjectARMO_InstanceData_BGSMod_Filter_Value_Object::GetfColorRemappingIndex_TESObjectARMO_InstanceData_BGSMod_Filter_Value(GetfColorRemappingIndex_TESObjectARMO_InstanceData_BGSMod_Filter_Value_Result* result) const
+bool GetfColorRemappingIndex_TESObjectARMO_Object::GetfColorRemappingIndex_TESObjectARMO(GetfColorRemappingIndex_TESObjectARMO_Result* result) const
 {
     float v = value;
     result->kind = 0;
     result->value = v;
     return true;
 }
-}   // namespace ns_GetfColorRemappingIndex_TESObjectARMO_InstanceData_BGSMod_Filter_Value
+}   // namespace ns_GetfColorRemappingIndex_TESObjectARMO
 
 // @f4 0x1403334c0
-namespace ns_lambda_34395131_ctor {
+namespace ns_TESObjectARMO_lambda_34395131_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_34395131_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* TESObjectARMO_lambda_34395131_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_34395131_ctor
+}   // namespace ns_TESObjectARMO_lambda_34395131_ctor
 
 // @f4 0x1403334d0
-namespace ns_lambda_34395131_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS;
+namespace ns_TESObjectARMO_lambda_34395131_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_34395131_operator_call(const uint32_t& key, void* const& item)
+bool TESObjectARMO_lambda_34395131_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(static_cast<char*>(BSTSingletonSDMBase_pinstanceS) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_34395131_operator_call
+}   // namespace ns_TESObjectARMO_lambda_34395131_operator_call
 
 // @f4 0x140333550
-namespace ns_lambda_c08968f6_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESObjectARMO_lambda_c08968f6_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_c08968f6_operator_call(const uint32_t& key, void* const& item)
+bool TESObjectARMO_lambda_c08968f6_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_c08968f6_operator_call
+}   // namespace ns_TESObjectARMO_lambda_c08968f6_operator_call
 
 // @f4 0x1403335d0
-namespace ns_lambda_c7627856_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+namespace ns_TESObjectARMO_lambda_c7627856_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_c7627856_operator_call(const uint32_t& key, void* const& item)
+bool TESObjectARMO_lambda_c7627856_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_c7627856_operator_call
+}   // namespace ns_TESObjectARMO_lambda_c7627856_operator_call
 
 // @f4 0x140333660
-namespace ns_lambda_cf880af0_operator_call {
+namespace ns_TESObjectARMO_lambda_cf880af0_operator_call {
 struct ObjectTarget
 {
     void* unknown000;
@@ -3592,7 +3592,7 @@ struct HandlerEntry
 
 extern HandlerEntry BGSMod_Property_Bridge_TESObjectARMO_InstanceData_PropertyA[];
 
-int lambda_cf880af0_operator_call(Object* object, Source* source, Indexed* indexed, void* context)
+int TESObjectARMO_lambda_cf880af0_operator_call(Object* object, Source* source, Indexed* indexed, void* context)
 {
     if (source == NULL || source->unknown0c2 == 0 || source->unknown0c2 == 0x1d)
     {
@@ -3608,10 +3608,10 @@ int lambda_cf880af0_operator_call(Object* object, Source* source, Indexed* index
     }
     return 1;
 }
-}   // namespace ns_lambda_cf880af0_operator_call
+}   // namespace ns_TESObjectARMO_lambda_cf880af0_operator_call
 
 // @f4 0x1403336f0
-namespace ns_lambda_ba64cfdf_operator_call {
+namespace ns_TESObjectARMO_lambda_ba64cfdf_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -3619,26 +3619,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_ba64cfdf_operator_call(void* context, ManagedObject* const& object)
+bool TESObjectARMO_lambda_ba64cfdf_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_ba64cfdf_operator_call
+}   // namespace ns_TESObjectARMO_lambda_ba64cfdf_operator_call
 
 // @f4 0x140333740
-namespace ns_lambda_ba64cfdf_helper_func_cdecl {
+namespace ns_TESObjectARMO_lambda_ba64cfdf_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -3646,51 +3646,51 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_ba64cfdf_helper_func_cdecl(ManagedObject* const& object)
+bool TESObjectARMO_lambda_ba64cfdf_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_ba64cfdf_helper_func_cdecl
+}   // namespace ns_TESObjectARMO_lambda_ba64cfdf_helper_func_cdecl
 
 // @f4 0x1403337c0
-namespace ns_lambda_8a4aac9b_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESObjectARMO_lambda_8a4aac9b_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_8a4aac9b_operator_call(void*, void* entry)
+bool TESObjectARMO_lambda_8a4aac9b_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_8a4aac9b_operator_call
+}   // namespace ns_TESObjectARMO_lambda_8a4aac9b_operator_call
 
 // @f4 0x1403337e0
-namespace ns_lambda_8a4aac9b_helper_func_cdecl {
+namespace ns_TESObjectARMO_lambda_8a4aac9b_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_8a4aac9b_helper_func_cdecl(void** handle)
+bool TESObjectARMO_lambda_8a4aac9b_helper_func_cdecl(void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_8a4aac9b_helper_func_cdecl
+}   // namespace ns_TESObjectARMO_lambda_8a4aac9b_helper_func_cdecl
 
 // @f4 0x140333830
-namespace ns_lambda_174d3e14_operator_call {
+namespace ns_TESObjectARMO_lambda_174d3e14_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -3698,26 +3698,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_174d3e14_operator_call(void* context, ManagedObject* const& object)
+bool TESObjectARMO_lambda_174d3e14_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_174d3e14_operator_call
+}   // namespace ns_TESObjectARMO_lambda_174d3e14_operator_call
 
 // @f4 0x140333880
-namespace ns_lambda_174d3e14_helper_func_cdecl {
+namespace ns_TESObjectARMO_lambda_174d3e14_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -3725,26 +3725,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_174d3e14_helper_func_cdecl(ManagedObject* const& object)
+bool TESObjectARMO_lambda_174d3e14_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_174d3e14_helper_func_cdecl
+}   // namespace ns_TESObjectARMO_lambda_174d3e14_helper_func_cdecl
 
 // @f4 0x140333910
-namespace ns_lambda_f58185c5_operator_call {
+namespace ns_TESObjectARMO_lambda_f58185c5_operator_call {
 struct ConditionEntry {
     uint64_t unk00;
     uint32_t flags;
@@ -3779,7 +3779,7 @@ struct ConditionVisitor {
 };
 
 // Records which group the entry is in and runs its handler when it matches the mode.
-uint32_t lambda_f58185c5_operator_call(ConditionVisitor* visitor, ConditionEntry* entry) {
+uint32_t TESObjectARMO_lambda_f58185c5_operator_call(ConditionVisitor* visitor, ConditionEntry* entry) {
     if (*visitor->mode != 3) {
         uint32_t group = (entry->flags >> 11) & 3;
         if (group == 1) {
@@ -3805,10 +3805,10 @@ uint32_t lambda_f58185c5_operator_call(ConditionVisitor* visitor, ConditionEntry
     }
     return 1;
 }
-}   // namespace ns_lambda_f58185c5_operator_call
+}   // namespace ns_TESObjectARMO_lambda_f58185c5_operator_call
 
 // @f4 0x1403339e0
-namespace ns_lambda_60d6435b_operator_call {
+namespace ns_TESObjectARMO_lambda_60d6435b_operator_call {
 namespace BSContainer { enum ForEachResult { Stop, Continue, SkipChildren }; }
 namespace BGSMod { namespace Attachment {
     class Mod {
@@ -3852,13 +3852,13 @@ BSContainer::ForEachResult ArmorModPriorityCollector::operator()(const BGSMod::A
         priorities.Insert(i, priority);
     return BSContainer::Continue;
 }
-}   // namespace ns_lambda_60d6435b_operator_call
+}   // namespace ns_TESObjectARMO_lambda_60d6435b_operator_call
 
 // @f4 0x140333ab0
-namespace ns_lambda_f59740d4_operator_call {
+namespace ns_TESObjectARMO_lambda_f59740d4_operator_call {
 extern "C" void BGSMod_Container_ForEachPropertyMod_lambda_f58185c5(void* self, void* param);
 
-struct lambda_f59740d4_operator_call_Struct
+struct TESObjectARMO_lambda_f59740d4_operator_call_Struct
 {
     uint8_t* unk00;
     uint8_t* unk08;
@@ -3867,7 +3867,7 @@ struct lambda_f59740d4_operator_call_Struct
     void* unk20;
 };
 
-extern "C" int32_t lambda_f59740d4_operator_call(lambda_f59740d4_operator_call_Struct* self, uint8_t* param_rdx, void* param_r8, uint8_t param_r9b)
+extern "C" int32_t TESObjectARMO_lambda_f59740d4_operator_call(TESObjectARMO_lambda_f59740d4_operator_call_Struct* self, uint8_t* param_rdx, void* param_r8, uint8_t param_r9b)
 {
     if (*self->unk00 != 0)
     {
@@ -3885,10 +3885,10 @@ extern "C" int32_t lambda_f59740d4_operator_call(lambda_f59740d4_operator_call_S
     *self->unk18 = 1;
     return 1;
 }
-}   // namespace ns_lambda_f59740d4_operator_call
+}   // namespace ns_TESObjectARMO_lambda_f59740d4_operator_call
 
 // @f4 0x140333ba0
-namespace ns_lambda_42a667ec_operator_call {
+namespace ns_TESObjectARMO_lambda_42a667ec_operator_call {
 struct WorkItem;
 
 // Pointers to the fields a worker writes its progress into.
@@ -3933,7 +3933,7 @@ struct WorkRequest
 
 extern void BGSMod_Container_ForEachPropertyMod_lambda_f58185c5(WorkSection* section, void* context);
 
-int lambda_42a667ec_operator_call(WorkerContext* context, WorkItem* item, WorkRequest* request)
+int TESObjectARMO_lambda_42a667ec_operator_call(WorkerContext* context, WorkItem* item, WorkRequest* request)
 {
     if (request->skip)
         return 1;
@@ -3957,10 +3957,10 @@ int lambda_42a667ec_operator_call(WorkerContext* context, WorkItem* item, WorkRe
     *state->state = 1;
     return 1;
 }
-}   // namespace ns_lambda_42a667ec_operator_call
+}   // namespace ns_TESObjectARMO_lambda_42a667ec_operator_call
 
 // @f4 0x140333c40
-namespace ns_lambda_aed367fd_operator_call {
+namespace ns_TESObjectARMO_lambda_aed367fd_operator_call {
 // addr: 0x140333c40
 // src: reasoned
 
@@ -3986,7 +3986,7 @@ struct Entry
 
 struct Target
 {
-    int lambda_60d6435b_operator_call(TESForm* form, uint8_t value);
+    int TESObjectARMO_lambda_60d6435b_operator_call(TESForm* form, uint8_t value);
 };
 
 struct VisitContext
@@ -3998,7 +3998,7 @@ struct VisitContext
     {
         int result = 1;
         if (!entry->unk06 && (!*skipFlagged || !form->IsFlagged()))
-            result = target->lambda_60d6435b_operator_call(form, entry->unk04);
+            result = target->TESObjectARMO_lambda_60d6435b_operator_call(form, entry->unk04);
         return result;
     }
 };
@@ -4007,10 +4007,10 @@ struct EntryVisitor
 {
     VisitContext* context;
 
-    int lambda_aed367fd_operator_call(const Entry* entry);
+    int TESObjectARMO_lambda_aed367fd_operator_call(const Entry* entry);
 };
 
-int EntryVisitor::lambda_aed367fd_operator_call(const Entry* entry)
+int EntryVisitor::TESObjectARMO_lambda_aed367fd_operator_call(const Entry* entry)
 {
     int result = 1;
     TESForm* form = BGSObjectInstanceExtra_GetModFromID(entry->formID);
@@ -4018,30 +4018,30 @@ int EntryVisitor::lambda_aed367fd_operator_call(const Entry* entry)
         result = context->Visit(form, entry);
     return result;
 }
-}   // namespace ns_lambda_aed367fd_operator_call
+}   // namespace ns_TESObjectARMO_lambda_aed367fd_operator_call
 
 // @f4 0x140333cc0
-namespace ns_lambda_714ba34b_operator_call {
+namespace ns_TESObjectARMO_lambda_714ba34b_operator_call {
 void* BGSObjectInstanceExtra_GetModFromID(uint32_t value);
-int lambda_42a667ec_operator_call(void* object, void* found, uint32_t* source);
+int TESObjectARMO_lambda_42a667ec_operator_call(void* object, void* found, uint32_t* source);
 
-int lambda_714ba34b_operator_call(void** object, uint32_t* source)
+int TESObjectARMO_lambda_714ba34b_operator_call(void** object, uint32_t* source)
 {
     void* found = BGSObjectInstanceExtra_GetModFromID(*source);
     if (found != NULL)
-        return lambda_42a667ec_operator_call(*object, found, source);
+        return TESObjectARMO_lambda_42a667ec_operator_call(*object, found, source);
     return 1;
 }
-}   // namespace ns_lambda_714ba34b_operator_call
+}   // namespace ns_TESObjectARMO_lambda_714ba34b_operator_call
 
 // @f4 0x140333d90
 namespace ns_BGSMod_Property_Mod_Apply_unsigned_short {
-extern "C" int BGSMod_Property_Mod_StepValue_int_int_u_char(void* object, uint32_t value, uint32_t other, bool flag);
+extern "C" int BGSMod_Property_Mod_StepValue_int(void* object, uint32_t value, uint32_t other, bool flag);
 
 // src: reasoned name — recomputes a 16-bit coordinate from the object grid state.
 void BGSMod_Property_Mod_Apply_unsigned_short(void* object, uint16_t* value, uint16_t* other, bool flag)
 {
-    *value = (uint16_t)BGSMod_Property_Mod_StepValue_int_int_u_char(object, *value, *other, flag);
+    *value = (uint16_t)BGSMod_Property_Mod_StepValue_int(object, *value, *other, flag);
 }
 }   // namespace ns_BGSMod_Property_Mod_Apply_unsigned_short
 
@@ -4060,11 +4060,11 @@ struct Arg1
 	unsigned int u0;
 };
 
-unsigned int BGSMod_Property_Mod_StepValue_int_int_u_char(unsigned __int64, unsigned int, unsigned int);
+unsigned int BGSMod_Property_Mod_StepValue_int(unsigned __int64, unsigned int, unsigned int);
 
 void BGSMod_Property_Mod_Apply_int(unsigned __int64 auiArg0, Arg1* apArg1, Arg2* apArg2)
 {
-	unsigned int r0 = BGSMod_Property_Mod_StepValue_int_int_u_char(auiArg0, apArg1->u0, apArg2->u0);
+	unsigned int r0 = BGSMod_Property_Mod_StepValue_int(auiArg0, apArg1->u0, apArg2->u0);
 	unsigned __int64 v0 = r0;
 	apArg1->u0 = (unsigned int)v0;
 }
@@ -4072,20 +4072,20 @@ void BGSMod_Property_Mod_Apply_int(unsigned __int64 auiArg0, Arg1* apArg1, Arg2*
 
 // @f4 0x140333dd0
 namespace ns_BGSMod_Property_Mod_Apply_float {
-float BGSMod_Property_Mod_StepValue_float_float_u_char(uint64_t, float, float);
+float BGSMod_Property_Mod_StepValue_float(uint64_t, float, float);
 
 float BGSMod_Property_Mod_Apply_float(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 {
     const float value1 = *reinterpret_cast<const float*>(arg3);
     const float value2 = *reinterpret_cast<const float*>(arg2);
-    const float callResult1 = BGSMod_Property_Mod_StepValue_float_float_u_char(arg1, value2, value1);
+    const float callResult1 = BGSMod_Property_Mod_StepValue_float(arg1, value2, value1);
     *reinterpret_cast<float*>(arg2) = callResult1;
     return callResult1;
 }
 }   // namespace ns_BGSMod_Property_Mod_Apply_float
 
 // @f4 0x140333e50
-namespace ns_BSTArray_CopyTo_BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator {
+namespace ns_BSTArray_CopyTo_BGSMaterialSwap {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -4171,7 +4171,7 @@ public:
 
 // Copies the items of source into target, reusing target's items first and adding the rest; false when target
 // cannot be grown.
-bool BSTArray_CopyTo_BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator(const Unknown_Array* source, Unknown_Array* target)
+bool BSTArray_CopyTo_BGSMaterialSwap(const Unknown_Array* source, Unknown_Array* target)
 {
     bool result = true;
     if (target->size >= source->size) {
@@ -4196,10 +4196,10 @@ bool BSTArray_CopyTo_BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator(const Unknow
     }
     return result;
 }
-}   // namespace ns_BSTArray_CopyTo_BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator
+}   // namespace ns_BSTArray_CopyTo_BGSMaterialSwap
 
 // @f4 0x140333fe0
-namespace ns_BSTArray_CopyTo_BSTArray_EnchantmentItem_BSTArrayHeapAllocator {
+namespace ns_BSTArray_CopyTo_EnchantmentItem {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -4285,7 +4285,7 @@ public:
 
 // Copies the items of source into target, reusing target's items first and adding the rest; false when target
 // cannot be grown.
-bool BSTArray_CopyTo_BSTArray_EnchantmentItem_BSTArrayHeapAllocator(const Unknown_Array* source, Unknown_Array* target)
+bool BSTArray_CopyTo_EnchantmentItem(const Unknown_Array* source, Unknown_Array* target)
 {
     bool result = true;
     if (target->size >= source->size) {
@@ -4310,7 +4310,7 @@ bool BSTArray_CopyTo_BSTArray_EnchantmentItem_BSTArrayHeapAllocator(const Unknow
     }
     return result;
 }
-}   // namespace ns_BSTArray_CopyTo_BSTArray_EnchantmentItem_BSTArrayHeapAllocator
+}   // namespace ns_BSTArray_CopyTo_EnchantmentItem
 
 // @f4 0x140334170
 namespace ns_BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_60d6435b {
@@ -4398,7 +4398,7 @@ struct TableOwner {
     RecordTable* table;
 };
 
-int lambda_42a667ec_operator_call(void* context, void* record, TableEntry* entry);
+int TESObjectARMO_lambda_42a667ec_operator_call(void* context, void* record, TableEntry* entry);
 
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_714ba34b(void* object, void* contextPtr)
 {
@@ -4445,7 +4445,7 @@ scan:
         void* record = BGSObjectInstanceExtra_GetModFromID(entry->formId);
         if (record != 0)
         {
-            if (lambda_42a667ec_operator_call(*context, record, entry) == 0)
+            if (TESObjectARMO_lambda_42a667ec_operator_call(*context, record, entry) == 0)
                 break;
         }
     }
@@ -4527,7 +4527,7 @@ struct FormData
 };
 
 TESForm* BGSObjectInstanceExtra_GetModFromID(uint32_t formId);
-uint32_t lambda_60d6435b_operator_call(void* result, TESForm* form, uint8_t kind);
+uint32_t TESObjectARMO_lambda_60d6435b_operator_call(void* result, TESForm* form, uint8_t kind);
 
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_aed367fd(const FormData* data, FormFilter* const* filter)
 {
@@ -4545,7 +4545,7 @@ void BGSObjectInstanceExtra_ForEachModIndexData_lambda_aed367fd(const FormData* 
                 FormFilter* settings = *filter;
                 if (!entry.skip && (!*settings->excludeFlagged || !form->IsExcluded()))
                 {
-                    if (lambda_60d6435b_operator_call(settings->result, form, entry.kind) == 0)
+                    if (TESObjectARMO_lambda_60d6435b_operator_call(settings->result, form, entry.kind) == 0)
                         break;
                 }
             }
@@ -4567,7 +4567,7 @@ struct TableEntry {
     uint64_t unk08;
 };
 
-int lambda_f58185c5_operator_call(void* context, TableEntry* entry);
+int TESObjectARMO_lambda_f58185c5_operator_call(void* context, TableEntry* entry);
 
 int BGSMod_Container_ForEachPropertyMod_lambda_f58185c5(RecordTable* table, void* context)
 {
@@ -4610,7 +4610,7 @@ scanLoop:
     {
         if (index >= count)
             break;
-        result = lambda_f58185c5_operator_call(context, &entries[index]);
+        result = TESObjectARMO_lambda_f58185c5_operator_call(context, &entries[index]);
         ++index;
     } while (result == 1);
 
@@ -4621,7 +4621,7 @@ scanLoop:
 // @f4 0x140334970
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma push_macro("F4_FORM_REFERENCE_TESObjectARMO_DEFINED")
-namespace ns_TESForm_InitItemTT_TESObjectARMO_u_int_TESForm {
+namespace ns_TESForm_InitItemTT_TESObjectARMO {
 class TESFile;
 #ifndef F4_FORM_REFERENCE_BASE_DEFINED
 #define F4_FORM_REFERENCE_BASE_DEFINED
@@ -4641,7 +4641,7 @@ extern TESFile* TESForm_GetFile(TESForm* owner, int index);
 extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-bool TESForm_InitItemTT_TESObjectARMO_u_int_TESForm(FormReference<TESObjectARMO>& reference, uint32_t& id, TESForm* owner)
+bool TESForm_InitItemTT_TESObjectARMO(FormReference<TESObjectARMO>& reference, uint32_t& id, TESForm* owner)
 {
     bool resolved = true;
     id = reference.id;
@@ -4653,7 +4653,7 @@ bool TESForm_InitItemTT_TESObjectARMO_u_int_TESForm(FormReference<TESObjectARMO>
     }
     return resolved;
 }
-}   // namespace ns_TESForm_InitItemTT_TESObjectARMO_u_int_TESForm
+}   // namespace ns_TESForm_InitItemTT_TESObjectARMO
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma pop_macro("F4_FORM_REFERENCE_TESObjectARMO_DEFINED")
 
@@ -5180,7 +5180,7 @@ void* TESObjectARMO_scalar_deleting_dtor(void* object, uint32_t flags)
 }   // namespace ns_TESObjectARMO_scalar_deleting_dtor
 
 // @f4 0x140335240
-namespace ns_BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_Add_TESObjectARMO {
+namespace ns_BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_Add {
 // TESObjectARMO::ArmorAddon
 struct TESObjectARMO_ArmorAddon {
     TESObjectARMO_ArmorAddon(const TESObjectARMO_ArmorAddon& other)
@@ -5207,10 +5207,10 @@ uint32_t TESObjectARMO_ArmorAddonArray::Add(TESObjectARMO_ArmorAddon&& item)
     new (&static_cast<TESObjectARMO_ArmorAddon*>(data)[index]) TESObjectARMO_ArmorAddon(static_cast<TESObjectARMO_ArmorAddon&&>(item));
     return index;
 }
-}   // namespace ns_BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_Add_TESObjectARMO
+}   // namespace ns_BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_Add
 
 // @f4 0x1403352a0
-namespace ns_BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_Add_TESObjectARMO_2 {
+namespace ns_BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_Add_2 {
 // One element of the array: two words.  src: reasoned name
 struct PairEntry
 {
@@ -5232,7 +5232,7 @@ uint32_t BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_Add(PairEntryAr
         ::new (static_cast<PairEntry*>(array->data) + index) PairEntry(value);
     return index;
 }
-}   // namespace ns_BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_Add_TESObjectARMO_2
+}   // namespace ns_BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_Add_2
 
 // @f4 0x140335310
 namespace ns_BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_AddUninitialized {
@@ -5253,7 +5253,7 @@ uint32_t TESObjectARMO_ArmorAddonArray::AddUninitialized()
 }   // namespace ns_BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_AddUninitialized
 
 // @f4 0x140335350
-namespace ns_BGSMod_Property_Bridge_TESObjectARMO_InstanceData_ApplyMods_void_BGSObjectInstanceExtra_TESBoundObject {
+namespace ns_BGSMod_Property_Bridge_TESObjectARMO_InstanceData_ApplyMods_BGSObjectInstanceExtra {
 struct Object
 {
     virtual void unknown000();
@@ -5283,21 +5283,21 @@ struct ArgList
     void* unknown008;
 };
 
-extern "C" void BGSObjectInstanceExtra_ForEachObjectModPropertyModAndRank_lambda_cf880af0_TESBoundObject_bool(void* context, ArgList* args, void* value, bool flag);
+extern "C" void BGSObjectInstanceExtra_ForEachObjectModPropertyModAndRank_lambda_cf880af0(void* context, ArgList* args, void* value, bool flag);
 
 void BGSMod_Property_Bridge_TESObjectARMO_InstanceData_ApplyMods(void* owner, Object* object, void* context, void* value)
 {
     ArgList args;
     args.unknown000 = &object;
     args.unknown008 = &value;
-    BGSObjectInstanceExtra_ForEachObjectModPropertyModAndRank_lambda_cf880af0_TESBoundObject_bool(context, &args, value, true);
+    BGSObjectInstanceExtra_ForEachObjectModPropertyModAndRank_lambda_cf880af0(context, &args, value, true);
     if (object != 0)
         object->unknown090(value);
 }
-}   // namespace ns_BGSMod_Property_Bridge_TESObjectARMO_InstanceData_ApplyMods_void_BGSObjectInstanceExtra_TESBoundObject
+}   // namespace ns_BGSMod_Property_Bridge_TESObjectARMO_InstanceData_ApplyMods_BGSObjectInstanceExtra
 
 // @f4 0x1403353b0
-namespace ns_BGSMod_Property_Bridge_TESObjectARMO_InstanceData_ApplyMods_void_BGSMod_Property_Mod_TESBoundObject_u_int {
+namespace ns_BGSMod_Property_Bridge_TESObjectARMO_InstanceData_ApplyMods_Mod {
 class TESBoundObject;
 
 struct TESObjectARMO
@@ -5389,7 +5389,7 @@ void BGSMod::Property::Bridge<TESObjectARMO::InstanceData>::ApplyMods(
         pData->PostApplyMods(apObj);
     }
 }
-}   // namespace ns_BGSMod_Property_Bridge_TESObjectARMO_InstanceData_ApplyMods_void_BGSMod_Property_Mod_TESBoundObject_u_int
+}   // namespace ns_BGSMod_Property_Bridge_TESObjectARMO_InstanceData_ApplyMods_Mod
 
 // @f4 0x140335450
 namespace ns_BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_Clear {
@@ -6041,54 +6041,54 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESObjectARMO
 
 // @f4 0x1429c5160
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESObjectARMO {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectARMO;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectARMO {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectARMO;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_TESObjectARMO(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectARMO);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectARMO(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectARMO);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESObjectARMO
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectARMO
 
 // @f4 0x1429c5170
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESObjectARMO_2 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectARMO_2;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectARMO {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectARMO;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_TESObjectARMO_2(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectARMO_2);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectARMO(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectARMO);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESObjectARMO_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectARMO
 
 // @f4 0x1429c5180
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESObjectARMO_3 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectARMO_3;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectARMO {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectARMO;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_TESObjectARMO_3(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectARMO_3);
+void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectARMO(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectARMO);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESObjectARMO_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectARMO
 
 // @f4 0x1429c5190
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESObjectARMO_4 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectARMO_4;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectARMO {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectARMO;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_TESObjectARMO_4(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectARMO_4);
+void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectARMO(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectARMO);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESObjectARMO_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectARMO
 
 // @f4 0x1429c51a0
 namespace ns_init_ARMOregister {
 extern unsigned char ARMOregister[];
 void RegisterComponentAccessFunction_ctor(void*, unsigned char, void (*)());
-void GetComponentsARMO_TESForm_u_int();
+void GetComponentsARMO();
 
 void init_ARMOregister()
 {
-    RegisterComponentAccessFunction_ctor(ARMOregister, 0x1d, GetComponentsARMO_TESForm_u_int);
+    RegisterComponentAccessFunction_ctor(ARMOregister, 0x1d, GetComponentsARMO);
 }
 }   // namespace ns_init_ARMOregister
 
@@ -6118,11 +6118,11 @@ void init_DEG_1_TESObjectARMO()
 // @f4 0x1429c5200
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectARMO {
 extern unsigned char EmptyIdentifierSC_TESObjectARMO[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectARMO()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_TESObjectARMO, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESObjectARMO, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectARMO
 
@@ -6218,37 +6218,37 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectARMO
 
 // @f4 0x142b64ae0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectARMO {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectARMO {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectARMO()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectARMO()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectARMO
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectARMO
 
 // @f4 0x142b64af0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectARMO_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectARMO {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectARMO_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectARMO()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectARMO_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectARMO
 
 // @f4 0x142b64b00
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectARMO_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectARMO {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectARMO_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectARMO()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectARMO_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectARMO
 
 // @f4 0x142b64b10
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectARMO_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectARMO {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectARMO_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectARMO()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectARMO_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectARMO

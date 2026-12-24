@@ -86,14 +86,14 @@ void init_hkbAttributeModifierAssignmentClass()
 // @f4 0x142af9b20
 namespace ns_init_hkbAttributeModifierClass {
 extern unsigned char hkbAttributeModifierClass_Members[];
-extern unsigned char hkbModifierClass_2[];
+extern unsigned char hkbModifierClass[];
 extern unsigned char hkbAttributeModifierClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
 
 void init_hkbAttributeModifierClass()
 {
-    hkClass_ctor(hkbAttributeModifierClass, "hkbAttributeModifier", hkbModifierClass_2, 104, 0, 0, 0, 0, hkbAttributeModifierClass_Members, 1, 0, 0, 0, 0);
+    hkClass_ctor(hkbAttributeModifierClass, "hkbAttributeModifier", hkbModifierClass, 104, 0, 0, 0, 0, hkbAttributeModifierClass_Members, 1, 0, 0, 0, 0);
 }
 }   // namespace ns_init_hkbAttributeModifierClass
 

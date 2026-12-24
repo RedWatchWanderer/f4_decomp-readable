@@ -25,12 +25,12 @@ public:
     {
         m_uiSize = 0;
         m_acBuffer[0] = 0;
-        bnet_impl_detail_FixedString_Append_14(apText, bnet_impl_StringUtil_CodePointLength_char(apText));
+        bnet_impl_detail_FixedString_Append_char_512_0_uint64(apText, bnet_impl_StringUtil_CodePointLength_char(apText));
         return *this;
     }
 
     // Appends text (FixedString::Append).
-    void bnet_impl_detail_FixedString_Append_14(const char* apText, size_t auiLength);
+    void bnet_impl_detail_FixedString_Append_char_512_0_uint64(const char* apText, size_t auiLength);
     // char_traits length.
     static size_t bnet_impl_StringUtil_CodePointLength_char(const char* apText);
 
@@ -54,7 +54,7 @@ struct StringRef;
 }  // namespace bnet
 
 // Parses a \u escape at the text into the string; returns how many characters it used.
-size_t bnet_impl_StringUtil_UTF16toUTF8_4(const char* apText, int aiLength, bnet::_impl::ShortString* apString);
+size_t bnet_impl_StringUtil_UTF16toUTF8_32_1(const char* apText, int aiLength, bnet::_impl::ShortString* apString);
 // The character an escape letter stands for.
 char bnet_JsonSubString_GetSpecialChar(char acLetter);
 
@@ -103,10 +103,10 @@ typedef _detail::FixedString<char, 64, 1, 1, StdAllocator<char> > NameString;
 }  // namespace bnet
 
 // An id string.  src: f4decomp_symbols.json (its move constructor)
-struct FixedString_1426a90a0 {
-    FixedString_1426a90a0(FixedString_1426a90a0& arOther);
-    FixedString_1426a90a0(FixedString_1426a90a0&& arOther);
-    ~FixedString_1426a90a0()
+struct LocalFixedString {
+    LocalFixedString(LocalFixedString& arOther);
+    LocalFixedString(LocalFixedString&& arOther);
+    ~LocalFixedString()
     {
         if (m_pFirst) {
             bnet_impl_detail_ToValue_ctor_helper(m_pFirst);
@@ -132,15 +132,15 @@ struct StringRef {
     }
 
     // Copies into an id string.
-    void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char(FixedString_1426a90a0* apString) const;
+    void bnet_JsonSubString_CopyTo_40_1(LocalFixedString* apString) const;
     // Copies into a name string.
-    void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char(_impl::NameString* apString) const;
+    void bnet_JsonSubString_CopyTo_64_1(_impl::NameString* apString) const;
     // The text as a name string.
-    _impl::NameString bnet_JsonSubString_str_8() const;
+    _impl::NameString bnet_JsonSubString_str_64_1() const;
     // The text as a short string.
-    _impl::ShortString bnet_JsonSubString_str_9() const;
+    _impl::ShortString bnet_JsonSubString_str_32_1() const;
     // The text as an id string.
-    FixedString_1426a90a0 bnet_JsonSubString_str_10() const;
+    LocalFixedString bnet_JsonSubString_str_40_1() const;
 
     const char* pText;
     size_t uiLength;
@@ -159,7 +159,7 @@ __forceinline void UnescapeInto(const StringRef& arView, ShortString& arString)
         char cChar;
         if (bEscaped) {
             if (*pText == 'u') {
-                pText += bnet_impl_StringUtil_UTF16toUTF8_4(pText - 1, 6, &arString) - 2;
+                pText += bnet_impl_StringUtil_UTF16toUTF8_32_1(pText - 1, 6, &arString) - 2;
                 bEscaped = false;
                 continue;
             }
@@ -217,8 +217,8 @@ struct Unknown_ConvertTime {
 class Unknown_ExternalAccount {
 public:
     // Builds the account from its strings (the constructor).
-    static Unknown_ExternalAccount bnet_SessionExternalAccountInfo_ctor(bnet::_impl::NameString aName, bnet::_impl::ShortString aPlatform,
-        FixedString_1426a90a0 aId, FixedString_1426a90a0 aSecondaryId);
+    static Unknown_ExternalAccount bnet_SessionExternalAccountInfo_ctor_FixedString(bnet::_impl::NameString aName, bnet::_impl::ShortString aPlatform,
+        LocalFixedString aId, LocalFixedString aSecondaryId);
     __forceinline ~Unknown_ExternalAccount() { bnet_SessionExternalAccountInfo_dtor(); }
 
     // Copies the account (operator=).
@@ -239,8 +239,8 @@ __forceinline int64_t GetTicks(const Unknown_ConvertTime& arConvert, const char*
 
 // A validated session.  src: layout from the code
 struct Unknown_Session {
-    FixedString_1426a90a0 kToken;                   // 000
-    FixedString_1426a90a0 kMasterAccountId;         // 048
+    LocalFixedString kToken;                   // 000
+    LocalFixedString kMasterAccountId;         // 048
     bnet::_impl::NameString kUsername;              // 090
     bnet::_impl::NameString kApplicationId;         // 0f0
     char acUnk150[0x18];                            // 150
@@ -250,31 +250,31 @@ struct Unknown_Session {
 };
 
 // Formats into the error text.
-void bnet_impl_detail_FixedString_format_8(bnet::ErrorText* apText, const char* apFormat, ...);
+void bnet_impl_detail_FixedString_format_512_0(bnet::ErrorText* apText, const char* apFormat, ...);
 // The scope flags of a scope string.
 int bnet_SessionType_AccountScopeStringToEnum(const char* apScope);
 // The language code of a language name.
 int bnet_LanguageStringToEnum(const char* apLanguage);
 
 // The field names, the caller's name, the "not found" formats.
-extern const char string_3084[];
-extern const char string_3085[];
-extern const char string_3092[];
-extern const char string_3088[];
-extern const char string_3091[];
-extern const char string_3093[];
-extern const char string_3090[];
-extern const char string_560[];
-extern const char string_3086[];
-extern const char string_3087[];
-extern const char string_3094[];
-extern const char string_3095[];
-extern const char string_2935[];
-extern const char string_2967[];
-extern const char string_3089[];
-extern const char string_557[];
-extern const char string_1717[];
-extern const char string_3096[];
+extern const char str_ConvertValidateSession[];
+extern const char str_application_id[];
+extern const char str_external_account_id[];
+extern const char str_external_account[];
+extern const char str_external_platform[];
+extern const char str_external_secondary_id[];
+extern const char str_external_username[];
+extern const char str_lang[];
+extern const char str_master_account_id[];
+extern const char str_scope[];
+extern const char str_time_to_expire[];
+extern const char str_time_to_refresh[];
+extern const char str_username[];
+extern const char str_s_s_not_found_in_JSON[];
+extern const char str_external_account_not_found_in_Json[];
+extern const char str_id[];
+extern const char str_exp[];
+extern const char str_Expiration_point_was_set_before_the_refr[];
 
 // Reads a validated session: token, names, scope, language, the external account and the times.
 // src: reasoned from the code (bnet SDK ConvertValidateSession, named by its own error text)
@@ -283,44 +283,44 @@ void bnet_SessionValidateConverter_CreateValidateSessionData(const bnet::Element
 {
     {
         bnet::StringRef kValue;
-        if (apNode->GetString(string_557, &kValue) == bnet::ElementNode::kOK) {
-            kValue.bnet_JsonSubString_CopyTo_bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char(&apSession->kToken);
+        if (apNode->GetString(str_id, &kValue) == bnet::ElementNode::kOK) {
+            kValue.bnet_JsonSubString_CopyTo_40_1(&apSession->kToken);
             kValue.clear();
-            if (apNode->GetString(string_2935, &kValue) == bnet::ElementNode::kOK) {
-                kValue.bnet_JsonSubString_CopyTo_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char(&apSession->kUsername);
+            if (apNode->GetString(str_username, &kValue) == bnet::ElementNode::kOK) {
+                kValue.bnet_JsonSubString_CopyTo_64_1(&apSession->kUsername);
                 kValue.clear();
-                if (apNode->GetString(string_3085, &kValue) == bnet::ElementNode::kOK) {
-                    kValue.bnet_JsonSubString_CopyTo_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char(&apSession->kApplicationId);
+                if (apNode->GetString(str_application_id, &kValue) == bnet::ElementNode::kOK) {
+                    kValue.bnet_JsonSubString_CopyTo_64_1(&apSession->kApplicationId);
                 } else {
-                    bnet_impl_detail_FixedString_format_8(apErrorText, string_2967, string_3084, string_3085);
+                    bnet_impl_detail_FixedString_format_512_0(apErrorText, str_s_s_not_found_in_JSON, str_ConvertValidateSession, str_application_id);
                     *apError = 0x0002000000000005ull;
                     return;
                 }
             } else {
-                bnet_impl_detail_FixedString_format_8(apErrorText, string_2967, string_3084, string_2935);
+                bnet_impl_detail_FixedString_format_512_0(apErrorText, str_s_s_not_found_in_JSON, str_ConvertValidateSession, str_username);
                 *apError = 0x0002000000000005ull;
                 return;
             }
         } else {
-            bnet_impl_detail_FixedString_format_8(apErrorText, string_2967, string_3084, string_557);
+            bnet_impl_detail_FixedString_format_512_0(apErrorText, str_s_s_not_found_in_JSON, str_ConvertValidateSession, str_id);
             *apError = 0x0002000000000005ull;
             return;
         }
         kValue.clear();
-        if (apNode->GetString(string_3086, &kValue) == bnet::ElementNode::kOK) {
-            kValue.bnet_JsonSubString_CopyTo_bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char(&apSession->kMasterAccountId);
+        if (apNode->GetString(str_master_account_id, &kValue) == bnet::ElementNode::kOK) {
+            kValue.bnet_JsonSubString_CopyTo_40_1(&apSession->kMasterAccountId);
         } else {
-            bnet_impl_detail_FixedString_format_8(apErrorText, string_2967, string_3084, string_3086);
+            bnet_impl_detail_FixedString_format_512_0(apErrorText, str_s_s_not_found_in_JSON, str_ConvertValidateSession, str_master_account_id);
             *apError = 0x0002000000000005ull;
         }
         {
             bnet::_impl::ShortString kScope;
             kValue.clear();
-            if (apNode->GetString(string_3087, &kValue) == bnet::ElementNode::kOK) {
+            if (apNode->GetString(str_scope, &kValue) == bnet::ElementNode::kOK) {
                 UnescapeInto(kValue, kScope);
                 apSession->iScope = bnet_SessionType_AccountScopeStringToEnum(kScope.c_str());
             } else {
-                bnet_impl_detail_FixedString_format_8(apErrorText, string_2967, string_3084, string_3087);
+                bnet_impl_detail_FixedString_format_512_0(apErrorText, str_s_s_not_found_in_JSON, str_ConvertValidateSession, str_scope);
                 *apError = 0x0002000000000005ull;
                 return;
             }
@@ -328,10 +328,10 @@ void bnet_SessionValidateConverter_CreateValidateSessionData(const bnet::Element
         {
             bnet::_impl::ShortString kLanguage;
             kValue.clear();
-            if (apNode->GetString(string_560, &kValue) == bnet::ElementNode::kOK) {
+            if (apNode->GetString(str_lang, &kValue) == bnet::ElementNode::kOK) {
                 UnescapeInto(kValue, kLanguage);
             } else {
-                bnet_impl_detail_FixedString_format_8(apErrorText, string_2967, string_3084, string_560);
+                bnet_impl_detail_FixedString_format_512_0(apErrorText, str_s_s_not_found_in_JSON, str_ConvertValidateSession, str_lang);
                 *apError = 0x0002000000000005ull;
             }
             apSession->iLanguage = bnet_LanguageStringToEnum(kLanguage.c_str());
@@ -339,34 +339,34 @@ void bnet_SessionValidateConverter_CreateValidateSessionData(const bnet::Element
     }
     {
         const bnet::ElementNode* pExternal;
-        if (apNode->GetNode(string_3088, &pExternal) != bnet::ElementNode::kOK) {
+        if (apNode->GetNode(str_external_account, &pExternal) != bnet::ElementNode::kOK) {
             *apError = 0x0002000000000005ull;
-            *apErrorText = string_3089;
+            *apErrorText = str_external_account_not_found_in_Json;
         }
         bnet::StringRef kUsername;
-        pExternal->GetString(string_3090, &kUsername);
+        pExternal->GetString(str_external_username, &kUsername);
         bnet::StringRef kPlatform;
-        pExternal->GetString(string_3091, &kPlatform);
+        pExternal->GetString(str_external_platform, &kPlatform);
         bnet::StringRef kAccountId;
-        pExternal->GetString(string_3092, &kAccountId);
+        pExternal->GetString(str_external_account_id, &kAccountId);
         bnet::StringRef kSecondaryId;
-        pExternal->GetString(string_3093, &kSecondaryId);
-        Unknown_ExternalAccount kAccount = Unknown_ExternalAccount::bnet_SessionExternalAccountInfo_ctor(
-            kUsername.bnet_JsonSubString_str_8(), kPlatform.bnet_JsonSubString_str_9(), kAccountId.bnet_JsonSubString_str_10(), kSecondaryId.bnet_JsonSubString_str_10());
+        pExternal->GetString(str_external_secondary_id, &kSecondaryId);
+        Unknown_ExternalAccount kAccount = Unknown_ExternalAccount::bnet_SessionExternalAccountInfo_ctor_FixedString(
+            kUsername.bnet_JsonSubString_str_64_1(), kPlatform.bnet_JsonSubString_str_32_1(), kAccountId.bnet_JsonSubString_str_40_1(), kSecondaryId.bnet_JsonSubString_str_40_1());
         apSession->kExternal.bnet_SessionExternalAccountInfo_operator_assign(kAccount);
         {
             Unknown_ConvertTime kConvertTime = { apNode, apErrorText };
-            int64_t iExpire = GetTicks(kConvertTime, string_3094);
+            int64_t iExpire = GetTicks(kConvertTime, str_time_to_expire);
             if (iExpire == 0) {
                 *apError = 0x0002000000000005ull;
-            } else if (GetTicks(kConvertTime, string_1717) == 0) {
+            } else if (GetTicks(kConvertTime, str_exp) == 0) {
                 *apError = 0x0002000000000005ull;
             } else {
-                int64_t iRefresh = GetTicks(kConvertTime, string_3095);
+                int64_t iRefresh = GetTicks(kConvertTime, str_time_to_refresh);
                 if (iRefresh == 0) {
                     *apError = 0x0002000000000005ull;
                 } else if (iExpire < iRefresh) {
-                    *apErrorText = string_3096;
+                    *apErrorText = str_Expiration_point_was_set_before_the_refr;
                     *apError = 0x0002000000000006ull;
                 } else {
                     *apError = 0;

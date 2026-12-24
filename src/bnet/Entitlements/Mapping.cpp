@@ -5,29 +5,29 @@
 #include <vector>
 
 // @f4 0x1426cf2b0
-namespace ns_bnet_Entitlements_Mapping_ctor_bnet_Entitlements_Mapping {
+namespace ns_bnet_Entitlements_Mapping_ctor {
 struct Object {
     char pad00[0x728];
     void* extra;  // 728
 };
-void bnet_EntitlementsType_BaseMapping_ctor_bnet_EntitlementsType_BaseMapping(Object* object, Object* other);
+void bnet_EntitlementsType_BaseMapping_ctor_2(Object* object, Object* other);
 
-// Copies through bnet_EntitlementsType_BaseMapping_ctor_bnet_EntitlementsType_BaseMapping, then the pointer at +0x728.
-Object* bnet_Entitlements_Mapping_ctor_bnet_Entitlements_Mapping(Object* object, Object* other)
+// Copies through bnet_EntitlementsType_BaseMapping_ctor_2, then the pointer at +0x728.
+Object* bnet_Entitlements_Mapping_ctor(Object* object, Object* other)
 {
-    bnet_EntitlementsType_BaseMapping_ctor_bnet_EntitlementsType_BaseMapping(object, other);
+    bnet_EntitlementsType_BaseMapping_ctor_2(object, other);
     object->extra = other->extra;
     return object;
 }
-}   // namespace ns_bnet_Entitlements_Mapping_ctor_bnet_Entitlements_Mapping
+}   // namespace ns_bnet_Entitlements_Mapping_ctor
 
 // @f4 0x1426cf2f0
-namespace ns_bnet_Entitlements_Mapping_ctor_void {
-void bnet_EntitlementsType_BaseMapping_ctor_void(void* apThis);
+namespace ns_bnet_Entitlements_Mapping_ctor_2 {
+void bnet_EntitlementsType_BaseMapping_ctor(void* apThis);
 
-void* bnet_Entitlements_Mapping_ctor_void(void* apThis)
+void* bnet_Entitlements_Mapping_ctor_2(void* apThis)
 {
-	bnet_EntitlementsType_BaseMapping_ctor_void(apThis);
+	bnet_EntitlementsType_BaseMapping_ctor(apThis);
 	return apThis;
 }
-}   // namespace ns_bnet_Entitlements_Mapping_ctor_void
+}   // namespace ns_bnet_Entitlements_Mapping_ctor_2

@@ -12,8 +12,8 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 extern unsigned char TESObjectREFR_RTTI_Type_Descriptor[];
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;
-extern const char string_394[];
-extern const char string_395[];
+extern const char str_Unknown_reference_object_for_function_s[];
+extern const char str_Unknown_reference_object_Execution_of_sc[];
 
 void CExpression_dtor(CExpression* expression);
 void ScriptLocals_dtor(ScriptLocals* locals);
@@ -251,10 +251,10 @@ bool ScriptRunner::Run(Script* apScript, TESObjectREFR* apOwnerObject, ScriptLoc
             {
                 SCRIPT_FUNCTION* pFunctionDef = ScriptCompiler::GetFunctionDef(eOutput);
                 if (pFunctionDef != nullptr)
-                    ScriptError(apScript, string_394, pFunctionDef->pFunctionName,
+                    ScriptError(apScript, str_Unknown_reference_object_for_function_s, pFunctionDef->pFunctionName,
                                              apScript->GetFormEditorID());
                 else
-                    ScriptError(apScript, string_395, apScript->GetFormEditorID());
+                    ScriptError(apScript, str_Unknown_reference_object_Execution_of_sc, apScript->GetFormEditorID());
 
                 apScript->m_header.dataSize = 0;
                 break;

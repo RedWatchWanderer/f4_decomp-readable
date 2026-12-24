@@ -142,10 +142,10 @@ class hkbCharacter;
 struct ErrString {
   const char *m_stringAndFlag;
 };
-extern void hkStringPtr_ctor_void(ErrString *self) throw();
+extern void hkStringPtr_ctor(ErrString *self) throw();
 extern void hkStringPtr_dtor(ErrString *self) throw();
 struct LocalErrString : ErrString {
-  __forceinline LocalErrString() throw() { hkStringPtr_ctor_void(this); }
+  __forceinline LocalErrString() throw() { hkStringPtr_ctor(this); }
   __forceinline ~LocalErrString() throw() { hkStringPtr_dtor(this); }
 };
 

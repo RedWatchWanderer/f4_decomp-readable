@@ -13,7 +13,7 @@
 namespace ns_NiStringsExtraData_CopyMembers {
 // Reference: FNV nistringsextradata.cpp; target preserves null entries.
 
-void* NiMalloc_u_int64(unsigned __int64 bytes);
+void* NiMalloc_uint64(unsigned __int64 bytes);
 struct StringData
 {
     virtual void slot0();
@@ -32,13 +32,13 @@ void StringData::NiStringsExtraData_CopyMembers(StringData* destination,void* cl
     if(strings && count>0)
     {
         destination->count=count;
-        destination->strings=static_cast<char**>(NiMalloc_u_int64(count*sizeof(char*)));
+        destination->strings=static_cast<char**>(NiMalloc_uint64(count*sizeof(char*)));
         for(i=0;i<count;++i)
         {
             if(strings[i])
             {
                 length=strlen(strings[i])+1;
-                destination->strings[i]=static_cast<char*>(NiMalloc_u_int64(length));
+                destination->strings[i]=static_cast<char*>(NiMalloc_uint64(length));
                 strcpy_s(destination->strings[i],length,strings[i]);
             }
             else destination->strings[i]=0;
@@ -174,9 +174,9 @@ void* field380;
 void* field388;
 void* field390;
 BinaryStream* underlying;void NiStream_LoadCString(void**);};
-extern void* NiMalloc_u_int64(unsigned __int64);
+extern void* NiMalloc_uint64(unsigned __int64);
 struct Data {void* field0;void* field8;void* field10;unsigned int count;void** objects;void NiExtraData_LoadBinary(Stream&);void NiStringsExtraData_LoadBinary(Stream&);};
-void Data::NiStringsExtraData_LoadBinary(Stream& stream){NiExtraData_LoadBinary(stream);Load(stream.underlying,&count,1);if(count>0){objects=(void**)NiMalloc_u_int64(count*sizeof(void*));for(unsigned int i=0;i<count;++i){objects[i]=0;stream.NiStream_LoadCString(&objects[i]);}}else objects=0;}
+void Data::NiStringsExtraData_LoadBinary(Stream& stream){NiExtraData_LoadBinary(stream);Load(stream.underlying,&count,1);if(count>0){objects=(void**)NiMalloc_uint64(count*sizeof(void*));for(unsigned int i=0;i<count;++i){objects[i]=0;stream.NiStream_LoadCString(&objects[i]);}}else objects=0;}
 }   // namespace ns_NiStringsExtraData_LoadBinary
 
 // @f4 0x141bd4db0
@@ -296,7 +296,7 @@ bool Data::NiStringsExtraData_IsEqual(Data* pkObject)
 // @f4 0x141bd4f40
 namespace ns_NiStringsExtraData_CreateObject {
 // The per-thread allocation context id.  src: reasoned name
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // The engine's heap.  src: reasoned name
 struct MemoryManager {
@@ -314,7 +314,7 @@ struct ExtraDataBase {
     char unknown008[0x10];
 };
 
-void NiExtraData_ctor_void(ExtraDataBase* base) throw();
+void NiExtraData_ctor(ExtraDataBase* base) throw();
 
 // src: RTTI NiStringsExtraData
 extern void* NiStringsExtraData_vftable[];
@@ -323,7 +323,7 @@ extern void* NiStringsExtraData_vftable[];
 struct NiStringsExtraData : ExtraDataBase {
     NiStringsExtraData()
     {
-        NiExtraData_ctor_void(this);
+        NiExtraData_ctor(this);
         vtable = NiStringsExtraData_vftable;
         values = 0;
         count = 0;
@@ -336,8 +336,8 @@ struct NiStringsExtraData : ExtraDataBase {
 // Sets the thread's allocation context for a scope.  src: reasoned name
 struct ContextScope {
     uint32_t saved;
-    explicit ContextScope(uint32_t id) : saved(etMemContextS_2) { etMemContextS_2 = id; }
-    ~ContextScope() { etMemContextS_2 = saved; }
+    explicit ContextScope(uint32_t id) : saved(etMemContextS) { etMemContextS = id; }
+    ~ContextScope() { etMemContextS = saved; }
 };
 
 // Creates a NiStringsExtraData with the thread context set to 0x3c.
@@ -354,7 +354,7 @@ NiStringsExtraData* NiStringsExtraData_CreateObject()
 }   // namespace ns_NiStringsExtraData_CreateObject
 
 // @f4 0x141bd5000
-namespace ns_NiStringsExtraData_ctor_u_int_char {
+namespace ns_NiStringsExtraData_ctor_uint {
 struct Object;
 
 struct Object
@@ -367,19 +367,19 @@ struct Object
 };
 
 extern void* NiStringsExtraData_vftable[];
-void NiExtraData_ctor_void();
+void NiExtraData_ctor();
 void NiStringsExtraData_SetArray(Object*, unsigned int, unsigned __int64);
 
-Object* NiStringsExtraData_ctor_u_int_char(Object* apThis, unsigned int auiArg1, unsigned __int64 auiArg2)
+Object* NiStringsExtraData_ctor_uint(Object* apThis, unsigned int auiArg1, unsigned __int64 auiArg2)
 {
-	NiExtraData_ctor_void();
+	NiExtraData_ctor();
 	apThis->pVtable = NiStringsExtraData_vftable;
 	apThis->u20 = 0;
 	apThis->u18 = 0;
 	NiStringsExtraData_SetArray(apThis, (unsigned int)auiArg1, auiArg2);
 	return apThis;
 }
-}   // namespace ns_NiStringsExtraData_ctor_u_int_char
+}   // namespace ns_NiStringsExtraData_ctor_uint
 
 // @f4 0x141bd5060
 namespace ns_NiStringsExtraData_SetArray {
@@ -432,7 +432,7 @@ void NiStringsExtraData::SetArray(uint32_t uiSize, const char** ppcValue) {
 // @f4 0x141bd5160
 namespace ns_NiStringsExtraData_SetValue {
 void NiFree(void* memory);
-void* NiMalloc_u_int64(size_t size);
+void* NiMalloc_uint64(size_t size);
 
 struct NameTable {
     bool NiStringsExtraData_SetValue(uint32_t index, const char* name);
@@ -452,7 +452,7 @@ bool NameTable::NiStringsExtraData_SetValue(uint32_t index, const char* name) {
         }
         if (name && strlen(name)) {
             size_t size = strlen(name) + 1;
-            names[index] = static_cast<char*>(NiMalloc_u_int64(size));
+            names[index] = static_cast<char*>(NiMalloc_uint64(size));
             strcpy_s(names[index], size, name);
         }
         return true;
@@ -462,15 +462,15 @@ bool NameTable::NiStringsExtraData_SetValue(uint32_t index, const char* name) {
 }   // namespace ns_NiStringsExtraData_SetValue
 
 // @f4 0x141bd5250
-namespace ns_NiStringsExtraData_ctor_void {
-extern void* NiStringsExtraData_vftable[];struct Object{void* vtable;void* field8;void* field10;unsigned count;void* data;void NiExtraData_ctor_void();Object* NiStringsExtraData_ctor_void();};Object* Object::NiStringsExtraData_ctor_void(){NiExtraData_ctor_void();vtable=NiStringsExtraData_vftable;data=0;count=0;return this;}
-}   // namespace ns_NiStringsExtraData_ctor_void
+namespace ns_NiStringsExtraData_ctor {
+extern void* NiStringsExtraData_vftable[];struct Object{void* vtable;void* field8;void* field10;unsigned count;void* data;void NiExtraData_ctor();Object* NiStringsExtraData_ctor();};Object* Object::NiStringsExtraData_ctor(){NiExtraData_ctor();vtable=NiStringsExtraData_vftable;data=0;count=0;return this;}
+}   // namespace ns_NiStringsExtraData_ctor
 
 // @f4 0x141bd5280
 namespace ns_NiStringsExtraData_dtor {
 // src: New Vegas reference; FO4 target uses its address-specific name.
 extern int NiStringsExtraData_vftable;
-void __cdecl NiFree_void(void*);
+void __cdecl NiFree_NiMemoryDefines(void*);
 struct NiStringsExtraData
 {
     void* m_vtbl;
@@ -486,8 +486,8 @@ void __thiscall NiStringsExtraData::NiStringsExtraData_dtor()
 {
     m_vtbl = &NiStringsExtraData_vftable;
     for (unsigned int i = 0; i < m_uiItemCount; ++i)
-        NiFree_void(m_ppData[i]);
-    NiFree_void(m_ppData);
+        NiFree_NiMemoryDefines(m_ppData[i]);
+    NiFree_NiMemoryDefines(m_ppData);
     m_ppData = 0;
     NiExtraData_dtor();
 }
@@ -513,7 +513,7 @@ inline void GameHeapFree(void* memory)
 
 class NiExtraData;
 
-void NiFree_void(void* memory);
+void NiFree_NiMemoryDefines(void* memory);
 void NiExtraData_dtor(NiExtraData* data);
 
 // Named data attached to a scene-graph object (base of the extra-data types).
@@ -533,8 +533,8 @@ public:
     virtual ~NiStringsExtraData()
     {
         for (uint32_t i = 0; i < stringCount; ++i)
-            NiFree_void(strings[i]);
-        NiFree_void(strings);
+            NiFree_NiMemoryDefines(strings[i]);
+        NiFree_NiMemoryDefines(strings);
         strings = 0;
         NiExtraData_dtor(this);
     }

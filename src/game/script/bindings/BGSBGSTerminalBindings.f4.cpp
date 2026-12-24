@@ -5,7 +5,7 @@
 
 // @f4 0x1413b8570
 namespace ns_GameScript_BindBGSTerminalToScript {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
@@ -13,15 +13,15 @@ void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
 
 class BGSTerminal;
-extern const char string_1162[];
-extern const char string_149[];
+extern const char str_ShowOnPipboy[];
+extern const char str_Terminal[];
 
 namespace BSScript
 {
@@ -42,11 +42,11 @@ namespace BSScript
         TypeInfo type;
     };
 
-    class BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int_
+    class BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2_
     {
     public:
-        BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int_(const char* name, const char* className, bool isStatic, uint32_t parameterCount) throw();
-        virtual ~BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int_();
+        BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2_(const char* name, const char* className, bool isStatic, uint32_t parameterCount) throw();
+        virtual ~BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2_();
 
         char pad08[0x20];
         TypeInfo returnType;         // 0x28
@@ -55,11 +55,11 @@ namespace BSScript
     };
 
     template <class Base, class R>
-    class NativeFunction0 : public BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int_
+    class NativeFunction0 : public BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2_
     {
     public:
         NativeFunction0(const char* name, const char* className, void (*function)(void*)) throw()
-            : BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int_(name, className, false, 0), callback(function)
+            : BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2_(name, className, false, 0), callback(function)
         {
             ScopedMemoryContext context(0x12);
             returnType = TypeInfo(0);
@@ -100,7 +100,7 @@ public:
     virtual void v24();
     virtual void v25();
     virtual void v26();
-    virtual void RegisterFunction(BSScript::BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int_* fn);
+    virtual void RegisterFunction(BSScript::BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2_* fn);
 };
 
 void GameScript_mem_Terminal_ShowOnPipboy(void* self);
@@ -113,7 +113,7 @@ void GameScript_BindBGSTerminalToScript(IVirtualMachine** vm)
     void* memory = ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(0x58, 0, false);
     BSScript::NativeFunction0<BGSTerminal, void>* fn;
     if (memory)
-        fn = new (memory) BSScript::NativeFunction0<BGSTerminal, void>(string_1162, string_149, GameScript_mem_Terminal_ShowOnPipboy);
+        fn = new (memory) BSScript::NativeFunction0<BGSTerminal, void>(str_ShowOnPipboy, str_Terminal, GameScript_mem_Terminal_ShowOnPipboy);
     else
         fn = 0;
     (*vm)->RegisterFunction(fn);

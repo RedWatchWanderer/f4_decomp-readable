@@ -49,7 +49,7 @@ class hknpStaticCompoundShapeInternals
 };
 
 template <class TR>
-class hknpCompoundShapeInternals_Target_14153c2f0
+class hknpCompoundShapeInternals_Target
 {
 public:
     class ScaleAndTransformCollector : public hknpCollisionQueryCollector
@@ -65,7 +65,7 @@ public:
 };
 
 template <class TR>
-void hknpCompoundShapeInternals_Target_14153c2f0<TR>::ScaleAndTransformCollector::addHit(hknpCollisionResult const& flippedHit)
+void hknpCompoundShapeInternals_Target<TR>::ScaleAndTransformCollector::addHit(hknpCollisionResult const& flippedHit)
 {
     hknpCollisionResult hit = flippedHit;
     hit.m_position.mul(m_scale);
@@ -77,4 +77,4 @@ void hknpCompoundShapeInternals_Target_14153c2f0<TR>::ScaleAndTransformCollector
     m_field10.m_quad = m_childCollector->m_field10.m_quad;
 }
 
-template class hknpCompoundShapeInternals_Target_14153c2f0<hknpStaticCompoundShapeInternals>;
+template class hknpCompoundShapeInternals_Target<hknpStaticCompoundShapeInternals>;

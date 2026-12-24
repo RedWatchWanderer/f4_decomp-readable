@@ -96,12 +96,12 @@ struct PluginFile
 };
 
 
-extern __declspec(thread) int etMemContextS_2;
-struct AllocationContext{int previous;void Enter(int n){previous=etMemContextS_2;etMemContextS_2=n;}void Leave(){etMemContextS_2=previous;}};
-struct ScratchChunk{void* data;};void MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(ScratchChunk*,uint64_t,uint64_t);void MemoryManager_AutoScrapBuffer_dtor(ScratchChunk*);
+extern __declspec(thread) int etMemContextS;
+struct AllocationContext{int previous;void Enter(int n){previous=etMemContextS;etMemContextS=n;}void Leave(){etMemContextS=previous;}};
+struct ScratchChunk{void* data;};void MemoryManager_AutoScrapBuffer_ctor_uint64(ScratchChunk*,uint64_t,uint64_t);void MemoryManager_AutoScrapBuffer_dtor(ScratchChunk*);
 struct VoiceData{void* owner;void* location;unsigned char rank,minimum,flags,maximum;};
 struct Voice{void** dispatch;unsigned long long unk08,unk10,unk18;VoiceData data;bool BGSVoiceType_Load(PluginFile*);};
-unsigned TESFile_GetTESForm(PluginFile*);void TESForm_LoadForm(Voice*,PluginFile*);void TESForm_SetInitialized(Voice*,bool);int TESFile_GetTESChunk(PluginFile*);bool TESFile_NextChunk(PluginFile*);bool TESFile_GetChunkData_void_u_int(PluginFile*,void*,unsigned);void TESForm_LoadVMData(Voice*,PluginFile*);void TESForm_LoadSoundTagComponent(Voice*,PluginFile*);void TESFile_GetChunkDataStructStream_ENCOUNTER_ZONE_DATA(PluginFile*,VoiceData*);void BGSMod_Template_Items_Load(void*,PluginFile*);
+unsigned TESFile_GetTESForm(PluginFile*);void TESForm_LoadForm(Voice*,PluginFile*);void TESForm_SetInitialized(Voice*,bool);int TESFile_GetTESChunk(PluginFile*);bool TESFile_NextChunk(PluginFile*);bool TESFile_GetChunkData_uint(PluginFile*,void*,unsigned);void TESForm_LoadVMData(Voice*,PluginFile*);void TESForm_LoadSoundTagComponent(Voice*,PluginFile*);void TESFile_GetChunkDataStructStream_ENCOUNTER_ZONE_DATA(PluginFile*,VoiceData*);void BGSMod_Template_Items_Load(void*,PluginFile*);
 // src: PC_PDB_2019 0x1405a1330
 bool Voice::BGSVoiceType_Load(PluginFile* file){
  if(TESFile_GetTESForm(file)!=0x65)return false;TESForm_LoadForm(this,file);int chunk=TESFile_GetTESChunk(file);
@@ -109,8 +109,8 @@ bool Voice::BGSVoiceType_Load(PluginFile* file){
  while(chunk){switch(chunk){
  case 0x44414d56:TESForm_LoadVMData(this,file);break;
  case 0x444e424f:reinterpret_cast<Read>(dispatch[43])(this,file);break;
- case 0x44494445:{AllocationContext context;context.Enter(98);ScratchChunk text;MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(&text,file->chunkSize,8);char* name=(char*)text.data;TESFile_GetChunkData_void_u_int(file,name,file->chunkSize);reinterpret_cast<Name>(dispatch[59])(this,name);MemoryManager_AutoScrapBuffer_dtor(&text);context.Leave();break;}
- case 0x4d414e44:TESFile_GetChunkData_void_u_int(file,&data,1);break;
+ case 0x44494445:{AllocationContext context;context.Enter(98);ScratchChunk text;MemoryManager_AutoScrapBuffer_ctor_uint64(&text,file->chunkSize,8);char* name=(char*)text.data;TESFile_GetChunkData_uint(file,name,file->chunkSize);reinterpret_cast<Name>(dispatch[59])(this,name);MemoryManager_AutoScrapBuffer_dtor(&text);context.Leave();break;}
+ case 0x4d414e44:TESFile_GetChunkData_uint(file,&data,1);break;
  case 0x4554424f:case 0x4c4d424f:case 0x544c424f:{void* t=reinterpret_cast<Template>(dispatch[68])(this);if(t)BGSMod_Template_Items_Load(t,file);break;}
  case 0x50435453:TESForm_LoadSoundTagComponent(this,file);break;
  case 0x4e525450:reinterpret_cast<Read>(dispatch[45])(this,file);break;
@@ -367,7 +367,7 @@ template TESForm* ConcreteFormFactory<BGSVoiceType, 101>::Create();
 
 // @f4 0x1405a17f0
 namespace ns_BGSVoiceType_GetFormEditorID {
-extern const char string_2[]; // ""
+extern const char str_empty[]; // ""
 
 // Reasoned: the name at 0x28, or "" when there is none.
 struct BGSVoiceType_GetFormEditorID_Object
@@ -380,7 +380,7 @@ struct BGSVoiceType_GetFormEditorID_Object
 
 const char* BGSVoiceType_GetFormEditorID_Object::BGSVoiceType_GetFormEditorID() const
 {
-    return (uintptr_t)name >= 1 ? name : string_2;
+    return (uintptr_t)name >= 1 ? name : str_empty;
 }
 }   // namespace ns_BGSVoiceType_GetFormEditorID
 

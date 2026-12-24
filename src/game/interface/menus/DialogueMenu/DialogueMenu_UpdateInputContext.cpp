@@ -40,12 +40,12 @@ public:
 };
 
 extern char bUseDialogueCursor_uValue_str;
-extern uint8_t * BSTSingletonSDMBase_pinstanceS_6;
-extern uint8_t * BSTSingletonSDMBase_pinstanceS_20;
-extern uint8_t * BSTSingletonSDMBase_pinstanceS_26;
-extern uint8_t * BSTSingletonSDMBase_pinstanceS_84;
-extern uint8_t * BSTSingletonSDMBase_pinstanceS_85;
-extern uint64_t BSTSingletonSDMBase_pinstanceS_116;
+extern uint8_t * BSTSingletonSDMBase_pinstanceS_PlayerCamera;
+extern uint8_t * BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
+extern uint8_t * BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
+extern uint8_t * BSTSingletonSDMBase_pinstanceS_ControlMap;
+extern uint8_t * BSTSingletonSDMBase_pinstanceS_PlayerControls;
+extern uint64_t BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
 
 char BSInputDeviceManager_QUsingGamepad(uint64_t);
 
@@ -58,35 +58,35 @@ void DialogueMenu::UpdateInputContext()
     uint32_t IVar3;
 
     if (self[0x164] == (uint8_t)0x0) {
-        v1 = ((::PlayerCamera *)(BSTSingletonSDMBase_pinstanceS_6))->QCameraEquals(0xc);
-        if (v1) goto LAB_14126be30;
+        v1 = ((::PlayerCamera *)(BSTSingletonSDMBase_pinstanceS_PlayerCamera))->QCameraEquals(0xc);
+        if (v1) goto LAB;
         IVar3 = 0x22;
     }
     else {
-LAB_14126be30:
+LAB:
         IVar3 = 0xf;
     }
     if (IVar3 != *(uint32_t *)(self + 0x160)) {
-        ((::ControlMap *)(BSTSingletonSDMBase_pinstanceS_84))->PopInputContext((::UserEvents::INPUT_CONTEXT_ID)(*(uint32_t *)(self + 0x160)));
-        ((::ControlMap *)(BSTSingletonSDMBase_pinstanceS_84))->PushInputContext((::UserEvents::INPUT_CONTEXT_ID)(IVar3));
+        ((::ControlMap *)(BSTSingletonSDMBase_pinstanceS_ControlMap))->PopInputContext((::UserEvents::INPUT_CONTEXT_ID)(*(uint32_t *)(self + 0x160)));
+        ((::ControlMap *)(BSTSingletonSDMBase_pinstanceS_ControlMap))->PushInputContext((::UserEvents::INPUT_CONTEXT_ID)(IVar3));
         *(uint32_t *)(self + 0x160) = IVar3;
         if (*(uint32_t **)(self + 0x158) != (uint32_t *)0x0) {
-            ((::BSInputEnableManager *)(BSTSingletonSDMBase_pinstanceS_20))->EnableUserEvent(**(uint32_t **)(self + 0x158), 0x940, IVar3 != 0xf, (::UserEvents::SENDER_ID)(2));
+            ((::BSInputEnableManager *)(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager))->EnableUserEvent(**(uint32_t **)(self + 0x158), 0x940, IVar3 != 0xf, (::UserEvents::SENDER_ID)(2));
         }
         if (IVar3 == 0xf) {
-            ((::PlayerControls *)(BSTSingletonSDMBase_pinstanceS_85))->SetupHeldStatesForForceRelease();
-            ((::PlayerControls *)(BSTSingletonSDMBase_pinstanceS_85))->ForceReleaseHeldStateHandlers();
+            ((::PlayerControls *)(BSTSingletonSDMBase_pinstanceS_PlayerControls))->SetupHeldStatesForForceRelease();
+            ((::PlayerControls *)(BSTSingletonSDMBase_pinstanceS_PlayerControls))->ForceReleaseHeldStateHandlers();
         }
     }
     if (self[0x165] != (uint8_t)0x0) {
-        v2 = BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_116);
+        v2 = BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager);
         if ((v2 == '\0') && (bUseDialogueCursor_uValue_str != '\0')) {
             *(uint32_t *)(self + 0x58) = *(uint32_t *)(self + 0x58) | 4;
-            goto LAB_14126bed6;
+            goto LocalLAB;
         }
     }
     *(uint32_t *)(self + 0x58) = *(uint32_t *)(self + 0x58) & 0xfffffffb;
-LAB_14126bed6:
-    ((::UI *)(BSTSingletonSDMBase_pinstanceS_26))->RefreshCursor();
+LocalLAB:
+    ((::UI *)(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer))->RefreshCursor();
     return;
 }

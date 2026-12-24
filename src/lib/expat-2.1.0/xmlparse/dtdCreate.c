@@ -95,7 +95,7 @@ typedef struct {
   int scaffLevel;
   int *scaffIndex;
 } DTD;
-DTD * dtdCreate_2(const XML_Memory_Handling_Suite *ms);
+DTD * dtdCreate(const XML_Memory_Handling_Suite *ms);
 static void 
 hashTableInit(HASH_TABLE *, const XML_Memory_Handling_Suite *ms);
 static void 
@@ -122,7 +122,7 @@ poolInit(STRING_POOL *pool, const XML_Memory_Handling_Suite *ms)
 
 /* src: expat 2.1.0, the library's own source (name bound in the shared map) */
 DTD *
-dtdCreate_2(const XML_Memory_Handling_Suite *ms)
+dtdCreate(const XML_Memory_Handling_Suite *ms)
 {
   DTD *p = (DTD *)ms->malloc_fcn(sizeof(DTD));
   if (p == NULL)

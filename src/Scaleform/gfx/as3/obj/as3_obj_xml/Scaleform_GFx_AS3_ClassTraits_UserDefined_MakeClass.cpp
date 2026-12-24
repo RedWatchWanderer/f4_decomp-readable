@@ -90,7 +90,7 @@ private:
 };
 
 // Value::Value(Object*) is not in the shared map: the constructor body at 0x142065d20.
-Value* Scaleform_GFx_AS3_Value_ctor_Scaleform_GFx_AS3_Class(Value* result, Object* object);
+Value* Scaleform_GFx_AS3_Value_ctor_Class(Value* result, Object* object);
 
 // Scaleform::GFx::AS3::Object: refcount at +0x20.
 class Object
@@ -205,7 +205,7 @@ Pickable<Classes::UserDefined> UserDefined::MakeClass()
         // Q14: the class as a Value is a temporary of the Add2StoredScopeStack call; its destructor runs at the end
         // of that statement, before the static constructor is called.
         Value classValue;
-        Scaleform_GFx_AS3_Traits_Add2StoredScopeStack(pLinked, *Scaleform_GFx_AS3_Value_ctor_Scaleform_GFx_AS3_Class(&classValue, result.GetPtr()));
+        Scaleform_GFx_AS3_Traits_Add2StoredScopeStack(pLinked, *Scaleform_GFx_AS3_Value_ctor_Class(&classValue, result.GetPtr()));
     }
 
     result->CallStaticConstructor();

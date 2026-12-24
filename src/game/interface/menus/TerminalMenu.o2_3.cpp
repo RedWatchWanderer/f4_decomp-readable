@@ -96,8 +96,8 @@ class UIMessageQueue {
 public:
   void AddMessage(const BSFixedString &arMenu, UI_MESSAGE_TYPE aeType) throw();
 };
-extern UI *BSTSingletonSDMBase_pinstanceS_26;
-extern UIMessageQueue *BSTSingletonSDMBase_pinstanceS_35;
+extern UI *BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
+extern UIMessageQueue *BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern void *TerminalMenuUtils_pTerminalObj;
 extern bool TerminalMenuUtils_bHolotapeButtonVisible, TerminalMenuUtils_bHolotapeButtonEnabled;
 extern unsigned char HackingGame_ucFlags;
@@ -128,11 +128,11 @@ public:
 
 // src: PC_PDB_2019 0x140bca870
 bool TerminalMenu::OnButtonEventRelease(const BSFixedString &arUserEvent) {
-  UI *pUI = BSTSingletonSDMBase_pinstanceS_26;
+  UI *pUI = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
   bool bHandled = false;
   if (pUI->GetMenuOpen(InterfaceStrings::QMessageBoxMenu())) {
     if (arUserEvent == QCancel()) {
-      UIMessageQueue *pQueue = BSTSingletonSDMBase_pinstanceS_35;
+      UIMessageQueue *pQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
       pQueue->AddMessage(InterfaceStrings::QMessageBoxMenu(), UI_MESSAGE_HIDE);
       bHandled = true;
     }
@@ -143,7 +143,7 @@ bool TerminalMenu::OnButtonEventRelease(const BSFixedString &arUserEvent) {
         SetMode(MODE_3);
         bHandled = true;
       } else if (stack.size == 0) {
-        UIMessageQueue *pQueue = BSTSingletonSDMBase_pinstanceS_35;
+        UIMessageQueue *pQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         pQueue->AddMessage(InterfaceStrings::QTerminalMenu(), UI_MESSAGE_HIDE);
         bHandled = true;
       } else if (eMode == MODE_3) {

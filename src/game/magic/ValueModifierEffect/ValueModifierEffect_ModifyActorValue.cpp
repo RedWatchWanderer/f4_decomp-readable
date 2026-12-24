@@ -106,7 +106,7 @@ extern const BGSEquipSlot *Actor_GetMagicEquipSlot(const Actor *, int);
 extern void Actor_HandleKillBlowRecharge(Actor *, Actor *, TESBoundObject *, MagicItem *,
                           int);
 extern bool PlayerCharacter_IsGodMode();
-extern void Actor_ModActorValue_ACTOR_VALUE_MODIFIER_ActorValueInfo_float_Actor(Actor *, int, const ActorValueInfo &, float,
+extern void Actor_ModActorValue_Actor_ActorValueOwner_2(Actor *, int, const ActorValueInfo &, float,
                           Actor *);
 
 // src: PC_PDB_2019 0x140c8b180
@@ -152,7 +152,7 @@ void ValueModifierEffect::ModifyActorValue(
     if (!EffectItem_IsHostile(pEffect))
       spcasterActor = 0;
     if (ActiveEffect_QEffectSetting(this)->Recovers()) {
-      Actor_ModActorValue_ACTOR_VALUE_MODIFIER_ActorValueInfo_float_Actor(apActor, 1, *apOverrideActorValue, afModifier,
+      Actor_ModActorValue_Actor_ActorValueOwner_2(apActor, 1, *apOverrideActorValue, afModifier,
                     spcasterActor);
     } else if (ActorValue::QInstance().pHEALTH == apOverrideActorValue &&
                afModifier < 0) {
@@ -173,7 +173,7 @@ void ValueModifierEffect::ModifyActorValue(
                         eCastingSource);
       }
     } else if (apActor != TESObjectREFR_pPlayerRefr || !PlayerCharacter_IsGodMode()) {
-      Actor_ModActorValue_ACTOR_VALUE_MODIFIER_ActorValueInfo_float_Actor(apActor, 2, *apOverrideActorValue, afModifier,
+      Actor_ModActorValue_Actor_ActorValueOwner_2(apActor, 2, *apOverrideActorValue, afModifier,
                     spcasterActor);
     }
   }

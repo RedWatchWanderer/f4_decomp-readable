@@ -85,7 +85,7 @@ public:
 };
 
 // The map's DynFixedString: a FixedString of 0xfb0 characters.
-class DynFixedString_142684670 {
+class LocalDynFixedString {
 public:
     const char* c_str() const { return kHeap.capacity() ? &*kHeap.begin() : acBuffer; }
 
@@ -97,9 +97,9 @@ public:
 unsigned __int64 bnet_impl_StringUtil_CodePointLength_char(const char* apText);   // std::char_traits<char>::length
 
 // The map's FixedWString: wide text with inline storage, assigned from narrow text.
-class FixedWString_14260edc0 {
+class LocalFixedWString {
 public:
-    FixedWString_14260edc0() : uiLength(0)
+    LocalFixedWString() : uiLength(0)
     {
         acBuffer[0] = 0;
         Clear();
@@ -147,7 +147,7 @@ public:
         unsigned __int64 auiReason, unsigned __int64 auiTime, const char* apPersistentUuid, const char* apBuid, const CbBase& arCallback);
     virtual ~LogEventRequest();
 
-    FixedWString_14260edc0 kPath;           // 0x22668
+    LocalFixedWString kPath;           // 0x22668
 };
 
 }  // namespace EventLog
@@ -159,7 +159,7 @@ struct Telemetry {
 };
 
 extern Telemetry* bnet_g_bnet;
-extern const char string_2[];   // ""
+extern const char str_empty[];   // ""
 
 void bnet_BaseHttpRequest_AddBNETKey(bnet::EventLog::LogEventRequest* apRequest);                                          // sets the request up
 void bnet_BaseHttpRequest_AddContentType(bnet::EventLog::LogEventRequest* apRequest, const char* apContentType);               // sets the content type
@@ -172,19 +172,19 @@ void bnet_EventLog_AddGenericHeader(const void* apContext, bnet::_impl::JsonBuil
     unsigned __int64 auiProductId, unsigned __int64 auiTime);                                            // writes the event header
 void bnet_impl_JsonBuilder_AddKey(bnet::_impl::JsonBuilder* apBuilder, const char* apKey);                              // writes a member's key
 String bnet_impl_detail_ToValue_ctor_nullptr_t(int aiValue);                                                             // the text of an absent value ("null")
-void bnet_impl_detail_FixedString_Append_16(bnet::_impl::JsonBuilder* apBuilder, const char* apValue);                            // writes a string value
+void bnet_impl_detail_FixedString_Append_char_4096(bnet::_impl::JsonBuilder* apBuilder, const char* apValue);                            // writes a string value
 double* bnet_InternalBNet_GetHeartbeatInterval(Telemetry* apTelemetry, double* apInterval);                             // the heartbeat interval in seconds
 void bnet_impl_JsonBuilder_ObjectEnd(bnet::_impl::JsonBuilder* apBuilder);                                                 // closes an object
 bool bnet_GlobalInfo_HasBNETKey(const void* apContext);                                                               // whether paths name the product
-int bnet_impl_detail_FixedString_format_7(ShortString* apText, const char* apFormat, unsigned __int64 auiValue);       // formats into a string
+int bnet_impl_detail_FixedString_format_20_1(ShortString* apText, const char* apFormat, unsigned __int64 auiValue);       // formats into a string
 bnet::_impl::FixedString<0x708, true, false, bnet::_impl::StdAllocator<char> > bnet_EventLog_GenerateSignature_2(const char* apBody, unsigned __int64 auiPathArg);                         // the log path's prefix
-DynFixedString_142684670 BuildCollectLogDataPath(const char* apPrefix, const char* apProductId);
+LocalDynFixedString BuildCollectLogDataPath(const char* apPrefix, const char* apProductId);
 
 // src: RTTI bnet::EventLog::LogEventRequest (its constructor, 0x142676b30)
 bnet::EventLog::LogEventRequest::LogEventRequest(const void* apContext, unsigned __int64 auiProductId, unsigned __int64 auiPathArg,
     unsigned __int64 auiEventType, unsigned __int64 auiReason, unsigned __int64 auiTime, const char* apPersistentUuid,
     const char* apBuid, const CbBase& arCallback)
-    : HttpRequest<Callback<bnet_std::void_t, HttpResponseInfo> >(14, apContext, string_2, 1, arCallback, false)
+    : HttpRequest<Callback<bnet_std::void_t, HttpResponseInfo> >(14, apContext, str_empty, 1, arCallback, false)
 {
     bnet_BaseHttpRequest_AddBNETKey(this);
     bnet_BaseHttpRequest_AddContentType(this, "application/json");
@@ -204,7 +204,7 @@ bnet::EventLog::LogEventRequest::LogEventRequest(const void* apContext, unsigned
     } else {
         m_kBody.AddSeparator();
         bnet_impl_JsonBuilder_AddKey(&m_kBody, "persistent_uuid");
-        bnet_impl_detail_FixedString_Append_16(&m_kBody, bnet_impl_detail_ToValue_ctor_nullptr_t(0).c_str());
+        bnet_impl_detail_FixedString_Append_char_4096(&m_kBody, bnet_impl_detail_ToValue_ctor_nullptr_t(0).c_str());
     }
 
     if (apBuid && *apBuid) {
@@ -212,7 +212,7 @@ bnet::EventLog::LogEventRequest::LogEventRequest(const void* apContext, unsigned
     } else {
         m_kBody.AddSeparator();
         bnet_impl_JsonBuilder_AddKey(&m_kBody, "buid");
-        bnet_impl_detail_FixedString_Append_16(&m_kBody, bnet_impl_detail_ToValue_ctor_nullptr_t(0).c_str());
+        bnet_impl_detail_FixedString_Append_char_4096(&m_kBody, bnet_impl_detail_ToValue_ctor_nullptr_t(0).c_str());
     }
 
     if (auiEventType == 4) {
@@ -233,7 +233,7 @@ bnet::EventLog::LogEventRequest::LogEventRequest(const void* apContext, unsigned
     const char* pProductId = 0;
     ShortString kProductId;
     if (bnet_GlobalInfo_HasBNETKey(apContext) && auiProductId) {
-        bnet_impl_detail_FixedString_format_7(&kProductId, "%llu", auiProductId);
+        bnet_impl_detail_FixedString_format_20_1(&kProductId, "%llu", auiProductId);
         pProductId = kProductId.c_str();
     }
     kPath.Assign(BuildCollectLogDataPath(bnet_EventLog_GenerateSignature_2(m_kBody.c_str(), auiPathArg).c_str(), pProductId).c_str());

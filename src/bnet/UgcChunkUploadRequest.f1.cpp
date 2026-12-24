@@ -6,18 +6,18 @@
 // @f4 0x142698580
 namespace ns_bnet_UgcChunkUploadRequest_ctor {
 struct CbBase;
-struct Container_142698410;
-struct Container_1426982c0;
+struct LocalContainer;
+struct Container;
 
-void AppendKV_142698410(Container_142698410* apContainer, const void* apKey, const void* apValue);
-void AppendKV_1426982c0(Container_1426982c0* apContainer, const void* apKey, const void* apValue);
+void LocalAppendKV(LocalContainer* apContainer, const void* apKey, const void* apValue);
+void AppendKV(Container* apContainer, const void* apKey, const void* apValue);
 
 extern const void* bnet_UgcChunkUploadRequest_ENDPOINT;
-extern const char string_2977[];
-extern const char string_2976[];
-extern const char string_2978[];
-extern const char string_2979[];
-extern const char string_2980[];
+extern const char str_X_Ugc_Content_Id[];
+extern const char str_d_3[];
+extern const char str_X_Ugc_Part_Num[];
+extern const char str_llu[];
+extern const char str_X_Upload_Id[];
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* apMemory);
 
 namespace bnet
@@ -68,7 +68,7 @@ namespace bnet
         char m_buffer[0x1f98];
     };
 
-    void bnet_impl_detail_FixedString_format_10(StackString* apResult, const char* apFormat, uint64_t auiValue);
+    void bnet_impl_detail_FixedString_format_wchar_t_4048(StackString* apResult, const char* apFormat, uint64_t auiValue);
 
     template <class CallbackType>
     class HttpRequest
@@ -80,7 +80,7 @@ namespace bnet
 
         void bnet_BaseHttpRequest_AddBNETKey();
         void bnet_BaseHttpRequest_AddFingerprint();
-        void bnet_BaseHttpRequest_AddUserToken_bnet_InternalUser(const void* apBody);
+        void bnet_BaseHttpRequest_AddUserToken_InternalUser(const void* apBody);
         void bnet_BaseHttpRequest_AddContentType(const char* apContentType);
         void bnet_BaseHttpRequest_AddHeader_wchar_t_17_char(const char* apName, const uint64_t* apValue);
 
@@ -110,16 +110,16 @@ bnet::UgcChunkUploadRequest::UgcChunkUploadRequest(const void* apBody, const voi
 {
     bnet_BaseHttpRequest_AddBNETKey();
     bnet_BaseHttpRequest_AddFingerprint();
-    bnet_BaseHttpRequest_AddUserToken_bnet_InternalUser(apBody);
+    bnet_BaseHttpRequest_AddUserToken_InternalUser(apBody);
     bnet_BaseHttpRequest_AddContentType("application/octet-stream");
-    bnet_BaseHttpRequest_AddHeader_wchar_t_17_char(string_2977, &auiContentLength);
+    bnet_BaseHttpRequest_AddHeader_wchar_t_17_char(str_X_Ugc_Content_Id, &auiContentLength);
 
     StackString uploadId;
-    bnet_impl_detail_FixedString_format_10(&uploadId, string_2976, auiUploadId);
-    AppendKV_142698410(reinterpret_cast<Container_142698410*>(this), string_2978, &uploadId);
+    bnet_impl_detail_FixedString_format_wchar_t_4048(&uploadId, str_d_3, auiUploadId);
+    LocalAppendKV(reinterpret_cast<LocalContainer*>(this), str_X_Ugc_Part_Num, &uploadId);
 
     StackString chunkIndex;
-    bnet_impl_detail_FixedString_format_10(&chunkIndex, string_2979, auiChunkIndex);
-    AppendKV_1426982c0(reinterpret_cast<Container_1426982c0*>(this), string_2980, &chunkIndex);
+    bnet_impl_detail_FixedString_format_wchar_t_4048(&chunkIndex, str_llu, auiChunkIndex);
+    AppendKV(reinterpret_cast<Container*>(this), str_X_Upload_Id, &chunkIndex);
 }
 }   // namespace ns_bnet_UgcChunkUploadRequest_ctor

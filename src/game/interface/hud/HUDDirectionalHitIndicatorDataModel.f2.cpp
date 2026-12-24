@@ -3,7 +3,7 @@
 #include <math.h>
 
 // @f4 0x140a27820
-namespace ns_lambda_932a4241_operator_call {
+namespace ns_HUDDirectionalHitIndicatorDataModel_lambda_932a4241_operator_call {
 // addr: 0x140a27820
 // src: reasoned name (PC_PDB_2019 0x140a27820, hit indicator lambda)
 
@@ -44,7 +44,7 @@ extern const float real_42c80000;
 extern const float real_3f800000;
 extern const float real_40800000;
 
-void lambda_932a4241_operator_call(HitIndicatorLambda* self, HitIndicatorData* arHit, ActorPtr* arspActor)
+void HUDDirectionalHitIndicatorDataModel_lambda_932a4241_operator_call(HitIndicatorLambda* self, HitIndicatorData* arHit, ActorPtr* arspActor)
 {
     float ratio = (float)(appTimer_uiLastTime - arHit->uiTimestamp) / (float)uDirectionalHitIndicatorLifespan_uValue_str;
     float alpha;
@@ -65,10 +65,10 @@ void lambda_932a4241_operator_call(HitIndicatorLambda* self, HitIndicatorData* a
     float angle = lenSq == 0.0f ? 0.0f : -atan2f(dy, dx) - *self->pPlayerHeading;
     arHit->fAngle = angle;
 }
-}   // namespace ns_lambda_932a4241_operator_call
+}   // namespace ns_HUDDirectionalHitIndicatorDataModel_lambda_932a4241_operator_call
 
 // @f4 0x140a27b70
-namespace ns_CompareArrays_HUDDirectionalHitIndicatorDataModel {
+namespace ns_CompareArrays_HUDDirectionalHitIndicatorData {
 struct WeightedEntry {
     void* item;
     float lower, upper;
@@ -88,7 +88,7 @@ struct WeightedEntries {
     unsigned count;
 };
 
-bool CompareArrays_HUDDirectionalHitIndicatorDataModel(const WeightedEntries& left, const WeightedEntries& right) {
+bool CompareArrays_HUDDirectionalHitIndicatorData(const WeightedEntries& left, const WeightedEntries& right) {
     bool equal = false;
     if (right.count == left.count) {
         equal = true;
@@ -97,4 +97,4 @@ bool CompareArrays_HUDDirectionalHitIndicatorDataModel(const WeightedEntries& le
     }
     return equal;
 }
-}   // namespace ns_CompareArrays_HUDDirectionalHitIndicatorDataModel
+}   // namespace ns_CompareArrays_HUDDirectionalHitIndicatorData

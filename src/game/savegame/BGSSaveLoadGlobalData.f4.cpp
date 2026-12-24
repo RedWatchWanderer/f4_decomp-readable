@@ -5,7 +5,7 @@
 #include <string.h>
 
 // @f4 0x140ce50b0
-namespace ns_BGSSaveLoadGlobalData_LoadGlobalData_u_int_BGSSaveLoadFile {
+namespace ns_BGSSaveLoadGlobalData_LoadGlobalData_BGSSaveLoadFile_2 {
 class BGSSaveLoadFile;
 class BSStorage;
 extern "C" void BSStorage_dtor(BSStorage* storage);  // BSStorage destructor.
@@ -35,9 +35,9 @@ public:
     void LoadGame(const BSStorage& storage);
 };
 
-extern "C" BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_20;
-extern "C" GameVM* BSTSingletonSDMBase_pinstanceS_45;
-extern "C" const char string_767[];
+extern "C" BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
+extern "C" GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;
+extern "C" const char str_Unknown_global_data_type_u_in_LoadGlobal[];
 void SaveGameWarning(const char* format, ...);
 
 class BGSSaveLoadGlobalData {
@@ -51,19 +51,19 @@ bool BGSSaveLoadGlobalData::LoadGlobalData(uint32_t type, BGSSaveLoadFile* file)
     bool loaded = false;
     switch (type) {
     case 9:
-        loaded = BSTSingletonSDMBase_pinstanceS_20->LoadGame(storage);
+        loaded = BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->LoadGame(storage);
         break;
     case 1001:
-        BSTSingletonSDMBase_pinstanceS_45->LoadGame(storage);
+        BSTSingletonSDMBase_pinstanceS_GameVM->LoadGame(storage);
         loaded = true;
         break;
     default:
-        SaveGameWarning(string_767, type);
+        SaveGameWarning(str_Unknown_global_data_type_u_in_LoadGlobal, type);
         break;
     }
     return loaded;
 }
-}   // namespace ns_BGSSaveLoadGlobalData_LoadGlobalData_u_int_BGSSaveLoadFile
+}   // namespace ns_BGSSaveLoadGlobalData_LoadGlobalData_BGSSaveLoadFile_2
 
 // @f4 0x140ce64e0
 namespace ns_BGSSaveLoadGlobalData_LoadGlobals {
@@ -107,7 +107,7 @@ struct BSTScatterTableTraits {
     typedef A allocator_type;
 };
 
-extern unsigned char BSTScatterTableKernel_deadbeef_220;
+extern unsigned char BSTScatterTableKernel_deadbeef_TESGlobal_bool;
 
 template <class T>
 class BSTScatterTableKernel {
@@ -123,7 +123,7 @@ public:
         uiCapacity = 0;
         uiFreeCount = 0;
         uiFreeIdx = 0;
-        pEOL = reinterpret_cast<entry_type*>(&BSTScatterTableKernel_deadbeef_220);
+        pEOL = reinterpret_cast<entry_type*>(&BSTScatterTableKernel_deadbeef_TESGlobal_bool);
     }
 
     template <class F>
@@ -211,9 +211,9 @@ struct FormSystem {
     BGSConstructFormsInAllFilesMap kConstructFormsMap;
 };
 
-extern GlobalFormArray* BSTSingletonSDMBase_pinstanceS_17;
-extern FormSystem* pSaveLoadGame_2;
-extern Calendar* BSTSingletonSDMBase_pinstanceS_34;
+extern GlobalFormArray* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+extern FormSystem* pSaveLoadGame;
+extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
 TESForm* TESForm_GetFormByNumericID(unsigned int auiFormID);
 
 class BGSSaveLoadGlobalData {
@@ -227,10 +227,10 @@ void BGSSaveLoadGlobalData::LoadGlobals(BGSLoadGameBuffer* apLoadGameBuffer)
     typedef BSTScrapHashMap<TESGlobal*, bool> GlobalsMapType;
     typedef GlobalsMapType::entry_type Entry;
 
-    BGSConstructFormsInAllFilesMap* pConstructMap = &pSaveLoadGame_2->kConstructFormsMap;
+    BGSConstructFormsInAllFilesMap* pConstructMap = &pSaveLoadGame->kConstructFormsMap;
     GlobalsMapType GlobalsMap;
 
-    GlobalFormArray* pArray = BSTSingletonSDMBase_pinstanceS_17;
+    GlobalFormArray* pArray = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
     for (TESGlobal** pIt = pArray->begin(), **pEnd = pArray->end(); pIt != pEnd; ++pIt) {
         TESGlobal* pGlobal = *pIt;
         if (!pGlobal)
@@ -315,6 +315,6 @@ void BGSSaveLoadGlobalData::LoadGlobals(BGSLoadGameBuffer* apLoadGameBuffer)
             ++pCur;
         while (pCur < pLimit && !pCur->next);
     }
-    BSTSingletonSDMBase_pinstanceS_34->SetRawDaysPassed();
+    BSTSingletonSDMBase_pinstanceS_Calendar->SetRawDaysPassed();
 }
 }   // namespace ns_BGSSaveLoadGlobalData_LoadGlobals

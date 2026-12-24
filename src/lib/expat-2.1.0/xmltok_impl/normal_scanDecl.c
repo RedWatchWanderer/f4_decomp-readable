@@ -120,7 +120,7 @@ enum {
 #define XML_TOK_INVALID 0
 #define XML_TOK_DECL_OPEN 16              /* <!foo */
 #define XML_TOK_COND_SECT_OPEN 33         /* <![ */
-int normal_scanComment_2(const ENCODING *enc, const char *ptr, const char *end, const char **nextTokPtr); /* normal_scanComment */
+int normal_scanComment(const ENCODING *enc, const char *ptr, const char *end, const char **nextTokPtr); /* normal_scanComment */
 /* src: Expat 2.1.0 xmltok_impl.c */
 int
 normal_scanDecl(const ENCODING *enc, const char *ptr,
@@ -130,7 +130,7 @@ normal_scanDecl(const ENCODING *enc, const char *ptr,
     return XML_TOK_PARTIAL;
   switch (((const struct normal_encoding *)enc)->type[(unsigned char)*ptr]) {
   case BT_MINUS:
-    return normal_scanComment_2(enc, ptr + 1, end, nextTokPtr);
+    return normal_scanComment(enc, ptr + 1, end, nextTokPtr);
   case BT_LSQB:
     *nextTokPtr = ptr + 1;
     return XML_TOK_COND_SECT_OPEN;

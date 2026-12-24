@@ -7,7 +7,7 @@
 namespace ns_bnet_SessionValidateRequest_ctor {
 struct CbBase;
 struct RequestBodyWriter {
-    void bnet_impl_JsonBuilder_ObjectBegin_void();
+    void bnet_impl_JsonBuilder_ObjectBegin();
     void bnet_impl_JsonBuilder_AddKeyValue_char(const char* name, const char* value);
     void bnet_impl_JsonBuilder_ObjectEnd();
 };
@@ -46,7 +46,7 @@ SessionValidateRequest::SessionValidateRequest(const char* token, const void* se
 {
     bnet_BaseHttpRequest_AddFingerprint();
     bnet_BaseHttpRequest_AddContentType("application/json");
-    writer.bnet_impl_JsonBuilder_ObjectBegin_void();
+    writer.bnet_impl_JsonBuilder_ObjectBegin();
     writer.bnet_impl_JsonBuilder_AddKeyValue_char("session_token", token);
     writer.bnet_impl_JsonBuilder_ObjectEnd();
 }

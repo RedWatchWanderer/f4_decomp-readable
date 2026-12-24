@@ -13,7 +13,7 @@ public:
     uint32_t capacity;
 };
 
-extern bool BSTArray_CopyTo_BSTArray_EditorNavMeshBoundsTriangle_BSScrapArrayAllocator(void* self, void* arDestArray);
+extern bool BSTArray_CopyTo_EditorNavMeshBoundsTriangle(void* self, void* arDestArray);
 extern float BSNavmeshMath_ComputeTriangleXYArea(const NiPoint3& aVert1, const NiPoint3& aVert2, const NiPoint3& aVert3);
 extern void BSNavmeshMath_ComputeTriangleNormalAndXYArea(const NiPoint3& aVert1, const NiPoint3& aVert2, const NiPoint3& aVert3, NiPoint3* apRetNormal, float* apRetArea);
 extern bool BSNavmeshMath_IsPointInsideTriangle(const NiPoint3& aTriVert1Loc, const NiPoint3& aTriVert2Loc, const NiPoint3& aTriVert3Loc, const NiPoint3& aLocation, float& afZDiff, float afMaxZdistAbove, float afMaxZdistBelow);
@@ -64,7 +64,7 @@ private:
 float EditorNavMeshBounds::ComputeVertCollapseBoundsAreaDelta(const EditorNavMeshBoundsVertex* apVertToCollapse, const EditorNavMeshBoundsVertex* apVertToCollapseTo) const
 {
     ScrapTriangles modifiedTris;
-    BSTArray_CopyTo_BSTArray_EditorNavMeshBoundsTriangle_BSScrapArrayAllocator(const_cast<ScrapTriangles*>(&apVertToCollapse->Triangles), &modifiedTris);
+    BSTArray_CopyTo_EditorNavMeshBoundsTriangle(const_cast<ScrapTriangles*>(&apVertToCollapse->Triangles), &modifiedTris);
 
     float fArea = 0.0f;
     for (unsigned i = 0; i < modifiedTris.base.size; ++i) {

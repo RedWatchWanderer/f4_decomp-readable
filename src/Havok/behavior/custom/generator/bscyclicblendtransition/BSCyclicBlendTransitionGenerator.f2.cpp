@@ -7,8 +7,8 @@
 // @f4 0x141f63e60
 namespace ns_BSCyclicBlendTransitionGenerator_update {
 extern unsigned long hkMonitorStream_m_instance;
-extern const char string_92[];
-extern const char string_2348[];
+extern const char str_Et[];
+extern const char str_TtBSCyclicBlendTransitionGenerator_updat[];
 struct hkMonitorStream {
     struct TimerCommand {
         const char *name;
@@ -83,7 +83,7 @@ static float MaxBlendRateTimeMultiplier = 3.0f;
 // src: PC_PDB_2019 0x141f63e60
 void BSCyclicBlendTransitionGenerator::update(const hkbContext& arContext, float afTimestep)
 {
-    hkMonitorStream::getInstance().timer(string_2348);
+    hkMonitorStream::getInstance().timer(str_TtBSCyclicBlendTransitionGenerator_updat);
     if (m_currentMode != 1 && m_currentMode != 4 && m_pBlenderGenerator->m_type == 3) {
         hkbBlenderGenerator* active = GetActiveBlenderFromTemplate(arContext, m_pBlenderGenerator);
         if (active->m_flags & hkbBlenderGenerator::FLAG_PARAMETRIC_BLEND) {
@@ -135,6 +135,6 @@ void BSCyclicBlendTransitionGenerator::update(const hkbContext& arContext, float
         }
         active->update(arContext, afTimestep);
     }
-    hkMonitorStream::getInstance().timer(string_92);
+    hkMonitorStream::getInstance().timer(str_Et);
 }
 }   // namespace ns_BSCyclicBlendTransitionGenerator_update

@@ -3,16 +3,16 @@
 #include <intrin.h>
 
 // @f4 0x14071ff90
-namespace ns_TESCustomPackageData_ctor_void {
+namespace ns_TESCustomPackageData_ctor_PackageDataCustom {
 // The thread's current memory context.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.
 class MemoryContextScope
 {
 public:
-    explicit MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    explicit MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 
     uint32_t uiPrevious;
 };
@@ -69,16 +69,16 @@ TESCustomPackageData::TESCustomPackageData()
 {
     MemoryContextScope kContext(0);
 }
-}   // namespace ns_TESCustomPackageData_ctor_void
+}   // namespace ns_TESCustomPackageData_ctor_PackageDataCustom
 
 // @f4 0x1407201d0
 namespace ns_TESCustomPackageData_Copy {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -130,8 +130,8 @@ template <class T> struct IBSTCreator {
     virtual T* Create() const;
 };
 
-extern void* BSTSingletonImplicit_QInstance_BGSPackageProcedureSDM_2() throw();
-extern const IBSTCreator<IProcedureTreeItem>* BSTFactoryManager_GetFactory_BGSProcedureTree(void* self, const BSFixedString& arName) throw();
+extern void* BSTSingletonImplicit_QInstance_IProcedureTreeItem() throw();
+extern const IBSTCreator<IProcedureTreeItem>* BSTFactoryManager_GetFactory_IProcedureTreeItem(void* self, const BSFixedString& arName) throw();
 
 class BGSPackageDataNameMap {
 public:
@@ -196,7 +196,7 @@ void TESCustomPackageData::Copy(TESPackageData* apCopy, TESForm* apOwner)
                 delete pProcedureTree;
             const BSFixedString& name = pCopy->pProcedureTree->GetTypeName();
             IProcedureTreeItem* pItem = 0;
-            const IBSTCreator<IProcedureTreeItem>* pCreator = BSTFactoryManager_GetFactory_BGSProcedureTree(BSTSingletonImplicit_QInstance_BGSPackageProcedureSDM_2(), name);
+            const IBSTCreator<IProcedureTreeItem>* pCreator = BSTFactoryManager_GetFactory_IProcedureTreeItem(BSTSingletonImplicit_QInstance_IProcedureTreeItem(), name);
             if (pCreator)
                 pItem = pCreator->Create();
             pProcedureTree = pItem;

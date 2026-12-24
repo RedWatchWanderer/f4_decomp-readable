@@ -48,8 +48,8 @@ private:
     hknpConstraintId m_peakConstraintId;
 };
 
-extern const char string_1451[];
-extern const char string_1452[];
+extern const char str_Constraint_buffer_is_full[];
+extern const char str_Dynamics_Constraint_hknpConstraintManage[];
 
 void hkString_memSet(void* destination, int value, int size);
 
@@ -70,8 +70,8 @@ hknpConstraintId hknpConstraintManager::allocateConstraint()
     {
         char assertBuf[512];
         hkErrStream ostr(assertBuf, sizeof(assertBuf));
-        ostr << string_1451;
-        if (hkError::messageError(0x606609a5, assertBuf, string_1452, 230))
+        ostr << str_Constraint_buffer_is_full;
+        if (hkError::messageError(0x606609a5, assertBuf, str_Dynamics_Constraint_hknpConstraintManage, 230))
         {
             __debugbreak();
         }

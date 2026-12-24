@@ -121,7 +121,7 @@ Object* hclConstraintSet_ctor_hkFinishLoadedObjectFlag(Object* apThis)
 }   // namespace ns_hclConstraintSet_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141df4030
-namespace ns_hkArray_dtor_hclAntiPinchConstraintSetReflection {
+namespace ns_hkArray_dtor_hclAntiPinchConstraintSet {
 // The heap every buffer's block comes from: an object with a virtual free entry.
 class Allocator {
 public:
@@ -142,7 +142,7 @@ struct ValueBuffer {
 };
 
 // Frees the buffer's block and marks the buffer empty.
-void hkArray_dtor_hclAntiPinchConstraintSetReflection(ValueBuffer* buffer)
+void hkArray_dtor_hclAntiPinchConstraintSet(ValueBuffer* buffer)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -155,7 +155,7 @@ void hkArray_dtor_hclAntiPinchConstraintSetReflection(ValueBuffer* buffer)
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
 }
-}   // namespace ns_hkArray_dtor_hclAntiPinchConstraintSetReflection
+}   // namespace ns_hkArray_dtor_hclAntiPinchConstraintSet
 
 // @f4 0x141df40b0
 namespace ns_hclAntiPinchConstraintSet_operator_delete {
@@ -416,7 +416,7 @@ void hkArrayBase_hclAntiPinchConstraintSet_PerParticle_clearAndDeallocate(hkArra
 }   // namespace ns_hkArrayBase_hclAntiPinchConstraintSet_PerParticle_clearAndDeallocate
 
 // @f4 0x141df4290
-namespace ns_hkArray_clearAndDeallocate_hclAntiPinchConstraintSetReflection {
+namespace ns_hkArray_clearAndDeallocate_hclAntiPinchConstraintSet {
 struct PhysicsArrayStorage {
     void* data;
     int32_t size;
@@ -426,7 +426,7 @@ typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
 extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
 
 // src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_clearAndDeallocate_hclAntiPinchConstraintSetReflection(PhysicsArrayStorage* array) {
+void hkArray_clearAndDeallocate_hclAntiPinchConstraintSet(PhysicsArrayStorage* array) {
     const int32_t capacityAndFlags = array->capacityAndFlags;
     array->size = 0;
     if (capacityAndFlags >= 0) {
@@ -435,7 +435,7 @@ void hkArray_clearAndDeallocate_hclAntiPinchConstraintSetReflection(PhysicsArray
     array->data = nullptr;
     array->capacityAndFlags = INT32_MIN;
 }
-}   // namespace ns_hkArray_clearAndDeallocate_hclAntiPinchConstraintSetReflection
+}   // namespace ns_hkArray_clearAndDeallocate_hclAntiPinchConstraintSet
 
 // @f4 0x142b0a9e0
 namespace ns_init_hclAntiPinchConstraintSetClass {

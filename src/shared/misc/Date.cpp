@@ -7,7 +7,7 @@
 #include "NiPoint3.h"
 
 // @f4 0x1401ce2e0
-namespace ns_Date_ctor_void {
+namespace ns_Date_ctor {
 // Value-initializes a two-halfword struct and returns this.
 // src: reasoned
 struct CompactPairHeader {
@@ -17,10 +17,10 @@ struct CompactPairHeader {
 };
 
 CompactPairHeader::CompactPairHeader() : first(0), second(0) {}
-}   // namespace ns_Date_ctor_void
+}   // namespace ns_Date_ctor
 
 // @f4 0x1401ce2f0
-namespace ns_Date_ctor_u_short_u_short {
+namespace ns_Date_ctor_ushort {
 // src: reasoned (a pair of 16-bit values)
 struct WordPair
 {
@@ -34,10 +34,10 @@ struct WordPair
 WordPair::WordPair(uint16_t a, uint16_t b) : first(a), second(b)
 {
 }
-}   // namespace ns_Date_ctor_u_short_u_short
+}   // namespace ns_Date_ctor_ushort
 
 // @f4 0x1401ce310
-namespace ns_Date_ctor_u_short_u_short_u_short {
+namespace ns_Date_ctor_ushort_2 {
 extern const uint16_t Date_DaysInMonth[];
 extern const uint16_t Date_DaysBeforeMonth[];
 
@@ -62,10 +62,10 @@ Date::Date(uint16_t asDay, uint16_t asMonth, uint16_t asYear)
     usDayOfYear = (uint16_t)((iDay < iLast ? iDay : iLast) + Date_DaysBeforeMonth[asMonth]);
     usYear = asYear;
 }
-}   // namespace ns_Date_ctor_u_short_u_short_u_short
+}   // namespace ns_Date_ctor_ushort_2
 
 // @f4 0x1401ce380
-namespace ns_Date_ctor_Date {
+namespace ns_Date_ctor_2 {
 struct Arg1;
 struct Object;
 
@@ -81,13 +81,13 @@ struct Object
 	unsigned short u2;
 };
 
-Object* Date_ctor_Date(Object* apThis, Arg1* apArg1)
+Object* Date_ctor_2(Object* apThis, Arg1* apArg1)
 {
 	apThis->u0 = (unsigned short)apArg1->u0;
 	apThis->u2 = (unsigned short)apArg1->u2;
 	return apThis;
 }
-}   // namespace ns_Date_ctor_Date
+}   // namespace ns_Date_ctor_2
 
 // @f4 0x1401ce3a0
 namespace ns_Date_dtor {
@@ -507,12 +507,12 @@ uint32_t Date_GetDaysInYear()
 }   // namespace ns_Date_GetDaysInYear
 
 // @f4 0x1401ce870
-namespace ns_Date_CalculateDate_u_short_u_short {
+namespace ns_Date_CalculateDate_ushort {
 extern const uint16_t Date_DaysInMonth[];
 extern const uint16_t Date_DaysBeforeMonth[];
 
 // Day of the year (0-based) for a day and month, clamping both.
-uint32_t Date_CalculateDate_u_short_u_short(uint16_t day, uint16_t month) {
+uint32_t Date_CalculateDate_ushort(uint16_t day, uint16_t month) {
     int32_t dayIndex = day - 1;
     uint16_t clamped = month;
     if (clamped > 12) {
@@ -523,7 +523,7 @@ uint32_t Date_CalculateDate_u_short_u_short(uint16_t day, uint16_t month) {
     int32_t lastDay = Date_DaysInMonth[clamped] - 1;
     return (dayIndex < lastDay ? dayIndex : lastDay) + Date_DaysBeforeMonth[clamped];
 }
-}   // namespace ns_Date_CalculateDate_u_short_u_short
+}   // namespace ns_Date_CalculateDate_ushort
 
 // @f4 0x1401ce8c0
 namespace ns_Date_CalculateDate_FullDate {

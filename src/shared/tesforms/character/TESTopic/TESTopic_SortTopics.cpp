@@ -22,7 +22,7 @@ public:
     BSTArray<TESForm*, BSTArrayHeapAllocator> formArrays[kFormTypeCount];
 };
 
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 template<class T, class Compare, class Allocator>
 void HeapSort(BSTArray<T, Allocator>&, Compare&);
@@ -85,9 +85,9 @@ void TESTopic::SortTopics(bool abSortByPriority, TopicList* apTopicList)
 {
     if (!apTopicList) {
         if (abSortByPriority)
-            HeapSort(BSTSingletonSDMBase_pinstanceS_17->formArrays[TESDataHandler::kTopic], QuickSortTopicCompareByPriority);
+            HeapSort(BSTSingletonSDMBase_pinstanceS_TESDataHandler->formArrays[TESDataHandler::kTopic], QuickSortTopicCompareByPriority);
         else
-            HeapSort(BSTSingletonSDMBase_pinstanceS_17->formArrays[TESDataHandler::kTopic], QuickSortTopicCompare);
+            HeapSort(BSTSingletonSDMBase_pinstanceS_TESDataHandler->formArrays[TESDataHandler::kTopic], QuickSortTopicCompare);
         return;
     }
 

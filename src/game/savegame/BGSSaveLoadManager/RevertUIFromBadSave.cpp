@@ -18,13 +18,13 @@ public:
     bool GetMenuOpen(::BSFixedString const &);
 };
 
-extern uint8_t * BSTSingletonSDMBase_pinstanceS_26;
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern uint8_t * BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
+extern __declspec(thread) uint32_t etMemContextS;
 
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 void RevertUIFromBadSave(void)
@@ -35,7 +35,7 @@ void RevertUIFromBadSave(void)
     uint8_t *v4;
 
     MemoryContextScope ctx0(0x42);
-    self = BSTSingletonSDMBase_pinstanceS_26;
+    self = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     v3 = ((uint8_t *)&(::InterfaceStrings::QPauseMenu()));
     v2 = ((::UI *)(self))->GetMenuOpen(*(::BSFixedString const *)(v3));
     if (v2) {

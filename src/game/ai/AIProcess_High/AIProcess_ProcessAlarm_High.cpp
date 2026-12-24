@@ -173,8 +173,8 @@ public:
 // GetTargReference writes its handle to a result slot and returns that address.
 extern Handle *PackageTarget_GetTargReference(const PackageTarget *, Handle *);
 extern NiPointer<PlayerCharacter> pPlayer;
-extern BSInputEnableManager *BSTSingletonSDMBase_pinstanceS_20;
-extern MenuTopicManager *BSTSingletonSDMBase_pinstanceS_7;
+extern BSInputEnableManager *BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
+extern MenuTopicManager *BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 extern TaskQueueInterface *TaskQueueInterface_pInstance;
 extern Handle hPlayer_2;
 extern const float real_3f800000;
@@ -220,7 +220,7 @@ void ProcessAlarm_High(AIProcess *process, Actor *apActor) {
         return;
       }
     }
-    if (speaker == pPlayer && !BSTSingletonSDMBase_pinstanceS_20->UserEventEnabled(0x40))
+    if (speaker == pPlayer && !BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->UserEventEnabled(0x40))
       Actor_StopMoving(apActor, real_3f800000);
     bool bAttack = false;
     if (Actor_IsInSittingSleepingState(apActor, false)) {
@@ -228,12 +228,12 @@ void ProcessAlarm_High(AIProcess *process, Actor *apActor) {
       return;
     }
     RefPointer spspeaker;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(BSTSingletonSDMBase_pinstanceS_7->GetSpeakerHandle(), spspeaker);
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(BSTSingletonSDMBase_pinstanceS_MenuTopicManager->GetSpeakerHandle(), spspeaker);
     Actor *speakerActor = 0;
     if (spspeaker.m_pObject) {
       if (spspeaker.m_pObject->cFormType == 0x41)
         speakerActor = static_cast<Actor *>(spspeaker.m_pObject);
-      if (BSTSingletonSDMBase_pinstanceS_7->bMenuOpen && speakerActor && HasFlag(speakerActor, 30)) {
+      if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bMenuOpen && speakerActor && HasFlag(speakerActor, 30)) {
         AIProcess_SetDefaultHeadTrackTarget(process, speakerActor, pPlayer);
         return;
       }

@@ -36,7 +36,7 @@ enum MEM_CONTEXT
 };
 
 // The thread's current memory context.
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 extern NiRTTI BSParabolicCullingProcess_ms_RTTI;              // BSParabolicCullingProcess::ms_RTTI
 extern ShadowSceneNode* BSShaderManager_St;    // the world's shadow scene node
@@ -44,8 +44,8 @@ extern ShadowSceneNode* BSShaderManager_St;    // the world's shadow scene node
 // Switches the thread's memory context for its scope.
 struct AutoMemContext
 {
-    explicit AutoMemContext(MEM_CONTEXT aeContext) : iOldMemContext(etMemContextS_2) { etMemContextS_2 = aeContext; }
-    ~AutoMemContext() { etMemContextS_2 = iOldMemContext; }
+    explicit AutoMemContext(MEM_CONTEXT aeContext) : iOldMemContext(etMemContextS) { etMemContextS = aeContext; }
+    ~AutoMemContext() { etMemContextS = iOldMemContext; }
 
     MEM_CONTEXT iOldMemContext;
 };

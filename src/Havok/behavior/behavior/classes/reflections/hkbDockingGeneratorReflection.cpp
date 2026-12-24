@@ -97,17 +97,17 @@ extern void (*hkbDockingGeneratorTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hkbDockingGeneratorTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkbDockingGeneratorTypeInfo_m_vtable;
 extern unsigned __int64 hkbDockingGeneratorTypeInfo_m_size;
-extern char string_2025[];
-extern char string_2026[];
-void* getVtablehkbDockingGenerator_hkbDockingGeneratorReflection();
+extern char str_hkbDockingGenerator[];
+extern char str_hkbDockingGenerator_2[];
+void* getVtablehkbDockingGenerator();
 void finishLoadedObjecthkbDockingGenerator();
 void cleanupLoadedObjecthkbDockingGenerator();
 
 void init_hkbDockingGeneratorTypeInfo()
 {
-	void* pResult = getVtablehkbDockingGenerator_hkbDockingGeneratorReflection();
-	hkbDockingGeneratorTypeInfo = string_2025;
-	hkbDockingGeneratorTypeInfo_m_scopedName = string_2026;
+	void* pResult = getVtablehkbDockingGenerator();
+	hkbDockingGeneratorTypeInfo = str_hkbDockingGenerator;
+	hkbDockingGeneratorTypeInfo_m_scopedName = str_hkbDockingGenerator_2;
 	hkbDockingGeneratorTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbDockingGenerator;
 	hkbDockingGeneratorTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbDockingGenerator;
 	hkbDockingGeneratorTypeInfo_m_vtable = pResult;

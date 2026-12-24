@@ -6,12 +6,16 @@
 #include <memory>
 #include <vector>
 #include <string.h>
+#include <stdint.h>
+#include <utility>
+#include <windows.h>
+#include <winhttp.h>
+#include <assert.h>
 #include <stddef.h>
 #include <algorithm>
 #include <bitset>
 #include <type_traits>
 #include <atomic>
-#include <utility>
 #include <stdexcept>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -61,8 +65,105 @@ extern "C" void bnet_ConnectionInfo_Server_dtor(bnet_ConnectionInfo_Server_dtor_
 }
 }   // namespace ns_bnet_ConnectionInfo_Server_dtor
 
+// @f4 0x142620150
+namespace ns_bnet_ConnectionInfo_Server_GetUrl {
+void* bnet_ConnectionInfo_Server_GetUrl(void* value)
+{
+    return value;
+}
+}   // namespace ns_bnet_ConnectionInfo_Server_GetUrl
+
+// @f4 0x142620180
+namespace ns_bnet_ConnectionInfo_Server_IsSecure {
+uint32_t bnet_ConnectionInfo_Server_IsSecure(const void* self)
+{
+    return *reinterpret_cast<const uint8_t*>(static_cast<const unsigned char*>(self) + 0x242);
+}
+}   // namespace ns_bnet_ConnectionInfo_Server_IsSecure
+
+// @f4 0x142643f80
+namespace ns_bnet_ConnectionInfo_Server_ctor {
+// FixedString: bnet's string with a 0x800-character inline buffer (0x142644e60 is its Append).
+// The heap block of a string, freed when anything after it fails.
+struct CharBlock
+{
+    char* pFirst;
+    char* pLast;
+    char* pEnd;
+
+    CharBlock() : pFirst(0), pLast(0), pEnd(0) {}
+    ~CharBlock();
+};
+
+class FixedString
+{
+	public:
+		FixedString( const FixedString& arOther ) : uiLength( 0 )
+		{
+			acBuffer[ 0 ] = 0;
+			kHeap.pLast = kHeap.pFirst;
+			size_t uiOther = arOther.uiLength;
+			Append( arOther.c_str(), uiOther );
+		}
+		~FixedString();
+
+		const char* c_str() const { return kHeap.pEnd == kHeap.pFirst ? acBuffer : kHeap.pFirst; }
+		void Append( const char* apText, size_t auiLength );
+
+		CharBlock kHeap;
+		volatile size_t uiLength;
+		char acBuffer[0x80];
+};
+
+namespace bnet
+{
+	struct FixedStringW128
+	{
+		FixedStringW128( FixedStringW128&& arOther );
+		~FixedStringW128();
+
+		uint8_t unk000[0x120];   // 000
+	};
+}
+
+// A wide name whose constructor forwards to bnet::FixedStringW128's move constructor.
+struct LabelT : bnet::FixedStringW128
+{
+	LabelT( bnet::FixedStringW128&& arOther )
+		: bnet::FixedStringW128( static_cast<bnet::FixedStringW128&&>( arOther ) )
+	{
+	}
+	~LabelT();
+};
+
+// A record of two wide names, three small values and a narrow string (0x142643f80 is its move constructor).
+// src: reasoned name: the struct whose copy constructor the map binds at 0x142644040
+struct IdentityRecord
+{
+	IdentityRecord( IdentityRecord&& arOther );
+
+	bnet::FixedStringW128 Name;        // 000
+	LabelT Label;                      // 120
+	uint16_t usValue;                  // 240
+	uint8_t ucValue;                   // 242
+	uint32_t uiValue;                  // 244
+	FixedString Text;                  // 248
+};
+
+// src: map size match 0x142643f80
+IdentityRecord::IdentityRecord( IdentityRecord&& arOther )
+	: Name( static_cast<bnet::FixedStringW128&&>( arOther.Name ) )
+	, Label( static_cast<bnet::FixedStringW128&&>( arOther.Label ) )
+	, usValue( arOther.usValue )
+	, ucValue( arOther.ucValue )
+	, uiValue( arOther.uiValue )
+	, Text( arOther.Text )
+{
+}
+}   // namespace ns_bnet_ConnectionInfo_Server_ctor
+
 // @f4 0x142644180
-namespace ns_bnet_ConnectionInfo_Server_ctor_void {
+namespace ns_bnet_ConnectionInfo_Server_ctor_3 {
 struct Object;
 
 struct Object
@@ -90,7 +191,7 @@ struct Object
 };
 
 
-Object* bnet_ConnectionInfo_Server_ctor_void(Object* apArg1)
+Object* bnet_ConnectionInfo_Server_ctor_3(Object* apArg1)
 {
     apArg1->m0 = 0;
     (&apArg1->m8)[0] = 0;
@@ -114,7 +215,7 @@ Object* bnet_ConnectionInfo_Server_ctor_void(Object* apArg1)
     apArg1->m250 = (&apArg1->m248)[0];
     return apArg1;
 }
-}   // namespace ns_bnet_ConnectionInfo_Server_ctor_void
+}   // namespace ns_bnet_ConnectionInfo_Server_ctor_3
 
 // @f4 0x142644aa0
 namespace ns_bnet_ConnectionInfo_Server_operator_assign {
@@ -140,13 +241,13 @@ struct Object
 };
 
 void std_vector_char_bnet_impl_StdAllocator_char_operator_assign(FixedString*, FixedString*);
-void bnet_impl_detail_FixedString_operator_assign_19(void*, void*);
-void bnet_impl_detail_FixedString_Append_41(FixedString*, char*, uint64_t);
+void bnet_impl_detail_FixedString_operator_assign_wchar_t_128_1(void*, void*);
+void bnet_impl_detail_FixedString_Append_2048_uint64(FixedString*, char*, uint64_t);
 
 Object* bnet_ConnectionInfo_Server_operator_assign(Object* apArg1, Object* apArg2)
 {
-    bnet_impl_detail_FixedString_operator_assign_19(apArg1, apArg2);
-    bnet_impl_detail_FixedString_operator_assign_19(&apArg1->m120, &apArg2->m120);
+    bnet_impl_detail_FixedString_operator_assign_wchar_t_128_1(apArg1, apArg2);
+    bnet_impl_detail_FixedString_operator_assign_wchar_t_128_1(&apArg1->m120, &apArg2->m120);
     apArg1->m240 = apArg2->m240;
     apArg1->m242 = apArg2->m242;
     apArg1->m244 = apArg2->m244;
@@ -162,7 +263,7 @@ Object* bnet_ConnectionInfo_Server_operator_assign(Object* apArg1, Object* apArg
     }
     else
     {
-        bnet_impl_detail_FixedString_Append_41(sub, &sub2->m20, sub2->m18);
+        bnet_impl_detail_FixedString_Append_2048_uint64(sub, &sub2->m20, sub2->m18);
     }
     sub2->m18 = 0;
     (&sub2->m20)[0] = 0;
@@ -175,7 +276,7 @@ Object* bnet_ConnectionInfo_Server_operator_assign(Object* apArg1, Object* apArg
 namespace ns_bnet_ConnectionInfo_Server_operator_assign_2 {
 // bnet-style fixed wide string (same shape as bnet::_impl::_detail::FixedString, PC_PDB_2019 0x1425dc310,
 // instantiated for wchar_t): std::vector<wchar_t> storage + length + 128-wchar inline buffer.
-// Neutral stand-in name: this instantiation's Append (bnet_impl_detail_FixedString_Append_42) is not in the symbol map.
+// Neutral stand-in name: this instantiation's Append (bnet_impl_detail_FixedString_Append_wchar_t_128) is not in the symbol map.
 class FixedWString
 {
 public:
@@ -184,12 +285,12 @@ public:
         m_length = 0;
         m_buffer[0] = 0;
         m_data.clear();
-        bnet_impl_detail_FixedString_Append_42(that.c_str(), that.length());
+        bnet_impl_detail_FixedString_Append_wchar_t_128(that.c_str(), that.length());
         return *this;
     }
 
 private:
-    void bnet_impl_detail_FixedString_Append_42(const wchar_t* ptr, size_t len);     // Append
+    void bnet_impl_detail_FixedString_Append_wchar_t_128(const wchar_t* ptr, size_t len);     // Append
     const wchar_t* c_str() const { return m_data.capacity() > 0 ? &m_data[0] : m_buffer; }
     size_t length() const { return m_length; }
 
@@ -249,7 +350,7 @@ Strings* Strings::bnet_ConnectionInfo_Server_operator_assign_2(const Strings& ot
 
 // @f4 0x142644d60
 namespace ns_bnet_ConnectionInfo_Server_operator_eq {
-struct Part{void* field000;void* field008;void* field010;void* field018;void* field020;void* field028;void* field030;void* field038;void* field040;void* field048;void* field050;void* field058;void* field060;void* field068;void* field070;void* field078;void* field080;void* field088;void* field090;void* field098;void* field0a0;void* field0a8;void* field0b0;void* field0b8;void* field0c0;void* field0c8;void* field0d0;void* field0d8;void* field0e0;void* field0e8;void* field0f0;void* field0f8;void* field100;void* field108;void* field110;void* field118;bool bnet_impl_detail_FixedString_operator_eq_2(const Part*);};struct Tail{bool bnet_impl_detail_FixedString_operator_eq(const Tail*);};struct Object{Part first,second;unsigned short field240;unsigned char field242,field243;unsigned field244;Tail tail;bool bnet_ConnectionInfo_Server_operator_eq(const Object*);};bool Object::bnet_ConnectionInfo_Server_operator_eq(const Object* other){if(first.bnet_impl_detail_FixedString_operator_eq_2(&other->first)&&second.bnet_impl_detail_FixedString_operator_eq_2(&other->second)&&field240==other->field240&&field242==other->field242&&field244==other->field244&&tail.bnet_impl_detail_FixedString_operator_eq(&other->tail))return true;return false;}
+struct Part{void* field000;void* field008;void* field010;void* field018;void* field020;void* field028;void* field030;void* field038;void* field040;void* field048;void* field050;void* field058;void* field060;void* field068;void* field070;void* field078;void* field080;void* field088;void* field090;void* field098;void* field0a0;void* field0a8;void* field0b0;void* field0b8;void* field0c0;void* field0c8;void* field0d0;void* field0d8;void* field0e0;void* field0e8;void* field0f0;void* field0f8;void* field100;void* field108;void* field110;void* field118;bool bnet_impl_detail_FixedString_operator_eq_wchar_t_128(const Part*);};struct Tail{bool bnet_impl_detail_FixedString_operator_eq_char(const Tail*);};struct Object{Part first,second;unsigned short field240;unsigned char field242,field243;unsigned field244;Tail tail;bool bnet_ConnectionInfo_Server_operator_eq(const Object*);};bool Object::bnet_ConnectionInfo_Server_operator_eq(const Object* other){if(first.bnet_impl_detail_FixedString_operator_eq_wchar_t_128(&other->first)&&second.bnet_impl_detail_FixedString_operator_eq_wchar_t_128(&other->second)&&field240==other->field240&&field242==other->field242&&field244==other->field244&&tail.bnet_impl_detail_FixedString_operator_eq_char(&other->tail))return true;return false;}
 }   // namespace ns_bnet_ConnectionInfo_Server_operator_eq
 
 // @f4 0x142647050

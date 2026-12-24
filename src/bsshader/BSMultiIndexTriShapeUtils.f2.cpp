@@ -7,8 +7,8 @@
 namespace ns_BSMultiIndexTriShapeUtils_ProcessMultiIndexGeometry {
 // Sets the thread's memory context for a scope; Restore puts the previous one back.
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    void Restore() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    void Restore() { etMemContextS = saved; }
 
     uint32_t saved;
 };

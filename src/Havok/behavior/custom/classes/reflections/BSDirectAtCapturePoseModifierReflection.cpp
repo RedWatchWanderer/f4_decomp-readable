@@ -69,7 +69,7 @@ namespace ns_init_BSDirectAtCapturePoseModifierClass {
 // Registers the BSDirectAtCapturePoseModifier type with the pose-modifier registry.
 extern "C" {
 extern char BSDirectAtCapturePoseModifierClass[];
-extern char hkbModifierClass_2[];
+extern char hkbModifierClass[];
 extern char BSDirectAtCapturePoseModifier_Members[];
 extern char BSDirectAtCapturePoseModifier_Default[];
 void hkClass_ctor(void*, const char*, void*, int,
@@ -78,7 +78,7 @@ void hkClass_ctor(void*, const char*, void*, int,
 
 void init_BSDirectAtCapturePoseModifierClass()
 {
-    hkClass_ctor(BSDirectAtCapturePoseModifierClass, "BSDirectAtCapturePoseModifier", hkbModifierClass_2, 0x60,
+    hkClass_ctor(BSDirectAtCapturePoseModifierClass, "BSDirectAtCapturePoseModifier", hkbModifierClass, 0x60,
                   nullptr, 0, nullptr, 0, BSDirectAtCapturePoseModifier_Members, 3, BSDirectAtCapturePoseModifier_Default, nullptr, 0, 0);
 }
 }   // namespace ns_init_BSDirectAtCapturePoseModifierClass

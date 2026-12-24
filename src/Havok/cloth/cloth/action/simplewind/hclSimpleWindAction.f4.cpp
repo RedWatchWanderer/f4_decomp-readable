@@ -16,7 +16,7 @@ namespace ns_hclSimpleWindAction_ctor_hkVector4f {
 class hclAction : public hkReferencedObject
 {
 public:
-    hclAction();  // hclAction_ctor_void
+    hclAction();  // hclAction_ctor
 };
 
 class hclSimpleWindAction : public hclAction

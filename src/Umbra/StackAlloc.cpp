@@ -1,10 +1,13 @@
 // Functions of Umbra/StackAlloc in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <xmmintrin.h>
+#include <math.h>
+#include <stdint.h>
+#include <intrin.h>
 
 // @f4 0x142902af0
-namespace ns_Umbra_StackAlloc_ctor_Umbra_StackAlloc {
-// Umbra_StackAlloc_ctor_Umbra_StackAlloc: a sub-arena that takes all of the parent arena's free space (unnamed in every source).
+namespace ns_Umbra_StackAlloc_ctor {
+// Umbra_StackAlloc_ctor: a sub-arena that takes all of the parent arena's free space (unnamed in every source).
 
 struct LinearArena
 {
@@ -25,7 +28,7 @@ struct LinearArena
 
 struct SubArena
 {
-    SubArena* Umbra_StackAlloc_ctor_Umbra_StackAlloc(LinearArena* parent);   // constructor body; unnamed in every source
+    SubArena* Umbra_StackAlloc_ctor(LinearArena* parent);   // constructor body; unnamed in every source
 
     LinearArena* pParent;   // 00
     char* begin;            // 08
@@ -34,7 +37,7 @@ struct SubArena
     size_t capacity;        // 20
 };
 
-SubArena* SubArena::Umbra_StackAlloc_ctor_Umbra_StackAlloc(LinearArena* parent)
+SubArena* SubArena::Umbra_StackAlloc_ctor(LinearArena* parent)
 {
     pParent = parent;
     size_t size = (parent->end - parent->cur - 16) & ~(size_t)15;
@@ -45,10 +48,10 @@ SubArena* SubArena::Umbra_StackAlloc_ctor_Umbra_StackAlloc(LinearArena* parent)
     capacity = end - p;
     return this;
 }
-}   // namespace ns_Umbra_StackAlloc_ctor_Umbra_StackAlloc
+}   // namespace ns_Umbra_StackAlloc_ctor
 
 // @f4 0x142902b40
-namespace ns_Umbra_StackAlloc_ctor_void_u_int64 {
+namespace ns_Umbra_StackAlloc_ctor_uint64 {
 struct Range
 {
     uint64_t unknown000;
@@ -58,7 +61,7 @@ struct Range
     uint64_t unknown020;
 };
 
-Range* Umbra_StackAlloc_ctor_void_u_int64(Range* range, uint64_t start, uint64_t length)
+Range* Umbra_StackAlloc_ctor_uint64(Range* range, uint64_t start, uint64_t length)
 {
     uint64_t alignedStart = (start + 0xf) & 0xfffffffffffffff0ULL;
     uint64_t end = start + length;
@@ -69,7 +72,7 @@ Range* Umbra_StackAlloc_ctor_void_u_int64(Range* range, uint64_t start, uint64_t
     range->unknown020 = end - alignedStart;
     return range;
 }
-}   // namespace ns_Umbra_StackAlloc_ctor_void_u_int64
+}   // namespace ns_Umbra_StackAlloc_ctor_uint64
 
 // @f4 0x142902d70
 namespace ns_Umbra_StackAlloc_dtor {
@@ -93,3 +96,60 @@ extern "C" void Umbra_StackAlloc_dtor(Umbra_StackAlloc_dtor_Target* self)
     }
 }
 }   // namespace ns_Umbra_StackAlloc_dtor
+
+// @f4 0x1429034c0
+namespace ns_Umbra_StackAlloc_allocate {
+namespace Umbra
+{
+class StackAlloc
+{
+ public:
+    void* allocate(size_t size, const char* info);
+
+ private:
+    StackAlloc* m_parent;
+    char* m_base;
+    char* m_end;
+    char* m_top;
+    size_t m_size;
+};
+
+// src: PDB 1.10.155 0x1429034c0 (Umbra::StackAlloc::allocate)
+void* StackAlloc::allocate(size_t size, const char* info)
+{
+    size = (size + 15) & ~(size_t)15;
+    if (m_top + size > m_end)
+        return 0;
+    char* memory = m_top;
+    m_top += size;
+    return memory;
+}
+}
+}   // namespace ns_Umbra_StackAlloc_allocate
+
+// @f4 0x1429036e0
+namespace ns_Umbra_StackAlloc_deallocate {
+namespace Umbra {
+
+// StackAlloc: a stack (last in, first out) allocator over one buffer.
+class StackAlloc {
+public:
+    void deallocate(void* block);  // src: modding community (Buffout 4 PDB)
+
+private:
+    void* buffer;
+    void* end;
+    void* reserved10;
+    void* top;  // 0x18: the next free byte
+};
+
+// Frees a block and everything allocated after it, by moving the top back to it.
+void StackAlloc::deallocate(void* block)
+{
+    if (block) {
+        top = block;
+    }
+}
+
+}  // namespace Umbra
+}   // namespace ns_Umbra_StackAlloc_deallocate

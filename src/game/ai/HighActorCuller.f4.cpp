@@ -8,7 +8,7 @@
 namespace ns_HighActorCuller_dtor {
 // Thread-local marker manipulated by the destructor.  // src: PDB 1.10.155
 extern unsigned tls_index;
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 // NiCullingProcess::~NiCullingProcess  // src: PDB 1.10.155
 extern void NiCullingProcess_dtor(void* arThis);
@@ -48,12 +48,12 @@ struct NiPointer {
 struct AllocationTagScope {
     int saved;
 
-    AllocationTagScope(int tag) : saved(etMemContextS_2) {
-        etMemContextS_2 = tag;
+    AllocationTagScope(int tag) : saved(etMemContextS) {
+        etMemContextS = tag;
     }
 
     ~AllocationTagScope() {
-        etMemContextS_2 = saved;
+        etMemContextS = saved;
     }
 };
 
@@ -98,7 +98,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *, unsigned int *);
 extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned int, bool);
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 
 inline MemoryManager *getMemoryManager() {
   if (MemoryManager_Instance_uiinitFence != 2)
@@ -188,10 +188,10 @@ public:
 
 struct MemoryContext {
   unsigned previous;
-  MemoryContext(unsigned value) : previous(etMemContextS_2) {
-    etMemContextS_2 = value;
+  MemoryContext(unsigned value) : previous(etMemContextS) {
+    etMemContextS = value;
   }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 // src: PC_PDB_2019 0x140e92d30
 void HighActorCuller::Init(NiCamera *apCamera) {
@@ -207,7 +207,7 @@ void HighActorCuller::Init(NiCamera *apCamera) {
 }   // namespace ns_HighActorCuller_Init
 
 // @f4 0x140e93480
-namespace ns_lambda_264b3742_operator_call {
+namespace ns_HighActorCuller_lambda_264b3742_operator_call {
 class HandleManager;
 
 // src: PC_PDB_2019 (BSContainer::ForEachResult, the answer of a for-each callback)
@@ -346,7 +346,7 @@ BSContainer::ForEachResult HighActorCullerEditorDeadLambda::operator()(const uin
     }
     return BSContainer::FOR_EACH_CONTINUE;
 }
-}   // namespace ns_lambda_264b3742_operator_call
+}   // namespace ns_HighActorCuller_lambda_264b3742_operator_call
 
 // @f4 0x140e93520
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_264b3742 {

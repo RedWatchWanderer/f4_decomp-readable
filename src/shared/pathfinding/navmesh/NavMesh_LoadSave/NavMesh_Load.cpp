@@ -42,13 +42,13 @@ public:
   virtual bool DoReadNumericID(unsigned &, bool &);
 };
 
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
   unsigned previous;
-  MemoryContext(unsigned context) : previous(etMemContextS_2) {
-    etMemContextS_2 = context;
+  MemoryContext(unsigned context) : previous(etMemContextS) {
+    etMemContextS = context;
   }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 
 class BSNavmeshInfo;
@@ -86,7 +86,7 @@ public:
 };
 extern TES *tes_2;
 // The precut map is passed by address and only the file reader accesses it.
-extern void LoadPrecutMap_NavMesh_LoadSave(TESFile *, void *);
+extern void LoadPrecutMap(TESFile *, void *);
 class NavMesh : public TESForm, public TESChildCell, public BSNavmesh {
 public:
   bool IsDeleted() const { return ((unsigned char)(iFormFlags >> 5) & 1) != 0; }
@@ -144,7 +144,7 @@ struct FormIdSet {
 };
 
 // Rehash takes the scatter table as its only argument.
-extern void BSTScatterTableBase_Rehash_ExtraDataList(FormIdSet *);
+extern void BSTScatterTableBase_Rehash_uint_BSTSetKeyValuePolicy(FormIdSet *);
 extern FormIdSet DeletedNavMeshIDs_at_8;
 
 __forceinline void FormIdSet::insert(unsigned id) {
@@ -172,7 +172,7 @@ __forceinline void FormIdSet::insert(unsigned id) {
         return;
       }
     }
-    BSTScatterTableBase_Rehash_ExtraDataList(this);
+    BSTScatterTableBase_Rehash_uint_BSTSetKeyValuePolicy(this);
   }
 }
 
@@ -234,7 +234,7 @@ bool NavMesh::Load(TESFile *apFile) {
         LoadPreviewTransform(apFile);
         break;
       case 'MANM':
-        LoadPrecutMap_NavMesh_LoadSave(apFile, Precuts);
+        LoadPrecutMap(apFile, Precuts);
         break;
       case 'MNVN': {
         unsigned size = apFile->uiChunkSize;

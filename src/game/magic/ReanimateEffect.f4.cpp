@@ -161,7 +161,7 @@ public:
 };
 
 // IAnimationGraphManagerHolder::SetGraphVariable, int value form (not bound in the symbol map)
-bool IAnimationGraphManagerHolder_SetGraphVariable_BSFixedString_int(IAnimationGraphManagerHolder* apHolder, const BSFixedString& arName, int aiValue);
+bool IAnimationGraphManagerHolder_SetGraphVariable_int(IAnimationGraphManagerHolder* apHolder, const BSFixedString& arName, int aiValue);
 
 class BaseFormComponent
 {
@@ -699,7 +699,7 @@ void ReanimateEffect::Start()
 
             if (hasRagdollFunct.bHasRagdoll)
             {
-                IAnimationGraphManagerHolder_SetGraphVariable_BSFixedString_int(spcommandedActor, FixedStrings_strGetUpType, 0);
+                IAnimationGraphManagerHolder_SetGraphVariable_int(spcommandedActor, FixedStrings_strGetUpType, 0);
                 // default object 104: the get-up action (name is a guess)
                 BGSDefaultObjectManager& rDefaults = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance();
                 TESActionData getUpAction(ActionInput::ACTIONPRIORITY(2), spcommandedActor, static_cast<BGSAction*>(rDefaults.objects[104]), 0, ActionInput::Data(0.0f));

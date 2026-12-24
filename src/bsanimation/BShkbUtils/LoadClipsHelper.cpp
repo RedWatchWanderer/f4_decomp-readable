@@ -23,7 +23,7 @@ namespace BSCRC32
 const char* BSConvertStringData(const char* apString);
 const char* hkString_strRchr(const char* apString, int aiCharacter);   // hkString::strRchr (src: PDB 1.10.155)
 
-extern hkClass hkaAnimationBindingClass_2;   // hkaAnimationBinding::staticClass
+extern hkClass hkaAnimationBindingClass;   // hkaAnimationBinding::staticClass
 
 class hkaSkeleton;
 
@@ -214,20 +214,20 @@ struct BSTScatterTableTraits
 	typedef TAllocator AllocatorType;
 };
 
-extern BSTScatterTableEntry<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage> BSTScatterTableKernel_deadbeef_342;   // terminator of the string to string tables
-extern BSTScatterTableEntry<BSFixedString, short, BSTScatterTableDefaultKVStorage> BSTScatterTableKernel_deadbeef_333;   // terminator of the string to index tables
+extern BSTScatterTableEntry<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage> BSTScatterTableKernel_deadbeef_BSTScatterTableTraits_BSFixedString_BSTScatterTableDefaultKVStorage;   // terminator of the string to string tables
+extern BSTScatterTableEntry<BSFixedString, short, BSTScatterTableDefaultKVStorage> BSTScatterTableKernel_deadbeef_BSFixedString_short_BSTScatterTableScrapAllocator;   // terminator of the string to index tables
 
 template <class TEntry>
 struct TerminatorOf;
 template <>
 struct TerminatorOf<BSTScatterTableEntry<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage> >
 {
-	static BSTScatterTableEntry<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage>* Get() { return &BSTScatterTableKernel_deadbeef_342; }
+	static BSTScatterTableEntry<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage>* Get() { return &BSTScatterTableKernel_deadbeef_BSTScatterTableTraits_BSFixedString_BSTScatterTableDefaultKVStorage; }
 };
 template <>
 struct TerminatorOf<BSTScatterTableEntry<BSFixedString, short, BSTScatterTableDefaultKVStorage> >
 {
-	static BSTScatterTableEntry<BSFixedString, short, BSTScatterTableDefaultKVStorage>* Get() { return &BSTScatterTableKernel_deadbeef_333; }
+	static BSTScatterTableEntry<BSFixedString, short, BSTScatterTableDefaultKVStorage>* Get() { return &BSTScatterTableKernel_deadbeef_BSFixedString_short_BSTScatterTableScrapAllocator; }
 };
 
 template <class TTraits>
@@ -683,7 +683,7 @@ namespace
 				hkbAnimationBindingWithTriggers* pBinding = new hkbAnimationBindingWithTriggers();
 				// Q14: named local keeps the asset-loader load after QString()
 				const char* pAnimFilename = animationFilename.QString();
-				hkaAnimationBinding* pAnimationBinding = static_cast<hkaAnimationBinding*>(arAssetLoader.loadAsset(apAnimationPath, pAnimFilename, hkaAnimationBindingClass_2));
+				hkaAnimationBinding* pAnimationBinding = static_cast<hkaAnimationBinding*>(arAssetLoader.loadAsset(apAnimationPath, pAnimFilename, hkaAnimationBindingClass));
 				pBinding->animationBinding = pAnimationBinding;
 				if (pAnimationBinding && pAnimationBinding->animation && pAnimationBinding->animation->type == hkaAnimation::HK_QUANTIZED_COMPRESSED_ANIMATION)
 					pAnimationBinding->animation->setSkeleton(apSkeleton);

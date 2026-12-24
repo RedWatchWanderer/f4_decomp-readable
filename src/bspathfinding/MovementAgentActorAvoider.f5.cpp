@@ -11,7 +11,7 @@ SettingT<INISettingCollection> fAvoidNodeCostSC("fAvoidNodeCost:Pathfinding", 24
 
 // @f4 0x142b3daf0
 namespace ns_init_fAvoidanceTimeDeltaSC {
-extern __declspec(thread) int32_t etMemContextS_2;  // allocation context
+extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
 class SettingCollection
 {
@@ -30,18 +30,18 @@ int atexit_atonexit(void (*a_func)());
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
 int init_fAvoidanceTimeDeltaSC()
 {
-	int32_t saved = etMemContextS_2;
-	etMemContextS_2 = 99;
+	int32_t saved = etMemContextS;
+	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Register(&fAvoidanceTimeDeltaSC);
-	etMemContextS_2 = saved;
+	etMemContextS = saved;
 	return atexit_atonexit(DestroyINISetting_fAvoidanceTimeDelta_Pathfinding);
 }
 }   // namespace ns_init_fAvoidanceTimeDeltaSC
 
 // @f4 0x142b3db80
 namespace ns_init_fMaxAvoidanceRadiusSC {
-extern __declspec(thread) int32_t etMemContextS_2;  // allocation context
+extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
 class SettingCollection
 {
@@ -60,18 +60,18 @@ int atexit_atonexit(void (*a_func)());
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
 int init_fMaxAvoidanceRadiusSC()
 {
-	int32_t saved = etMemContextS_2;
-	etMemContextS_2 = 99;
+	int32_t saved = etMemContextS;
+	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Register(&fMaxAvoidanceRadiusSC);
-	etMemContextS_2 = saved;
+	etMemContextS = saved;
 	return atexit_atonexit(DestroyINISetting_fMaxAvoidanceRadius_Pathfinding);
 }
 }   // namespace ns_init_fMaxAvoidanceRadiusSC
 
 // @f4 0x142b3dbf0
 namespace ns_init_fMaxDistanceMovedSC {
-extern __declspec(thread) int32_t etMemContextS_2;  // allocation context
+extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
 class SettingCollection
 {
@@ -90,24 +90,24 @@ int atexit_atonexit(void (*a_func)());
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
 int init_fMaxDistanceMovedSC()
 {
-	int32_t saved = etMemContextS_2;
-	etMemContextS_2 = 99;
+	int32_t saved = etMemContextS;
+	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Register(&fMaxDistanceMovedSC);
-	etMemContextS_2 = saved;
+	etMemContextS = saved;
 	return atexit_atonexit(atexit_fMaxDistanceMovedSC);
 }
 }   // namespace ns_init_fMaxDistanceMovedSC
 
 // @f4 0x142b3dc60
 namespace ns_init_fMaxTimeBlockedByActorsSC {
-extern __declspec(thread) uint32_t etMemContextS_2;   // the thread's memory-context id
+extern __declspec(thread) uint32_t etMemContextS;   // the thread's memory-context id
 
 // Sets the thread's memory context for its lifetime and restores the previous one.
 struct MemoryContextScope
 {
-	explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-	~MemoryContextScope() { etMemContextS_2 = saved; }
+	explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+	~MemoryContextScope() { etMemContextS = saved; }
 	uint32_t saved;
 };
 
@@ -139,7 +139,7 @@ void InitINISetting_fMaxTimeBlockedByActors_Pathfinding()
 
 // @f4 0x142b3dcd0
 namespace ns_init_fMaxTimeSizeAvoidNodeSC {
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_fMaxTimeSizeAvoidNodeSC();
@@ -149,18 +149,18 @@ extern "C" void** SettingT_INISettingCollection_pCollection;
 // Initializes and registers the static INISetting entry.
 // src: reasoned name
 void RegisterINISetting() {
-    uint32_t prev = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    uint32_t prev = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &fMaxTimeSizeAvoidNodeSC);
-    etMemContextS_2 = prev;
+    etMemContextS = prev;
     atexit_atonexit(atexit_fMaxTimeSizeAvoidNodeSC);
 }
 }   // namespace ns_init_fMaxTimeSizeAvoidNodeSC
 
 // @f4 0x142b3dd40
 namespace ns_init_fMinAvoidanceRadiusSC {
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_fMinAvoidanceRadiusSC();
@@ -170,18 +170,18 @@ extern "C" void** SettingT_INISettingCollection_pCollection;
 // Initializes and registers the static INISetting entry.
 // src: reasoned name
 void RegisterINISetting() {
-    uint32_t prev = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    uint32_t prev = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &fMinAvoidanceRadiusSC);
-    etMemContextS_2 = prev;
+    etMemContextS = prev;
     atexit_atonexit(atexit_fMinAvoidanceRadiusSC);
 }
 }   // namespace ns_init_fMinAvoidanceRadiusSC
 
 // @f4 0x142b3ddb0
 namespace ns_init_fMinDistanceMovedSC {
-extern __declspec(thread) int32_t etMemContextS_2;  // allocation context
+extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
 class SettingCollection
 {
@@ -200,11 +200,11 @@ int atexit_atonexit(void (*a_func)());
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
 int init_fMinDistanceMovedSC()
 {
-	int32_t saved = etMemContextS_2;
-	etMemContextS_2 = 99;
+	int32_t saved = etMemContextS;
+	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Register(&fMinDistanceMovedSC);
-	etMemContextS_2 = saved;
+	etMemContextS = saved;
 	return atexit_atonexit(atexit_fMinDistanceMovedSC);
 }
 }   // namespace ns_init_fMinDistanceMovedSC

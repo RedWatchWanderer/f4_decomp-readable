@@ -7,7 +7,7 @@
 #include <xmmintrin.h>
 
 // @f4 0x141ef63f0
-namespace ns_hkbTransformVectorModifier_ctor_void {
+namespace ns_hkbTransformVectorModifier_ctor {
 struct Object;
 
 struct Object
@@ -29,7 +29,7 @@ extern __m128 g_vectorfConstants_32_m128_f32_0;
 extern unsigned char hkbTransformVectorModifier_vftable[];
 void hkbNode_ctor_hkbNodeType(void*, int);
 
-void* hkbTransformVectorModifier_ctor_void(Object* apArg1)
+void* hkbTransformVectorModifier_ctor(Object* apArg1)
 {
     hkbNode_ctor_hkbNodeType(apArg1, 0x5a);
     apArg1->m50 = 1;
@@ -41,14 +41,14 @@ void* hkbTransformVectorModifier_ctor_void(Object* apArg1)
     (&apArg1->ma0)[0] = 0x10000;
     return apArg1;
 }
-}   // namespace ns_hkbTransformVectorModifier_ctor_void
+}   // namespace ns_hkbTransformVectorModifier_ctor
 
 // @f4 0x141ef6460
-namespace ns_hkbTransformVectorModifier_ctor_hkbTransformVectorModifier {
+namespace ns_hkbTransformVectorModifier_ctor_2 {
 extern "C" uint8_t hkbModifier_vftable;
 extern "C" uint8_t hkbTransformVectorModifier_vftable;
 
-void hkbNode_ctor_hkbNode(void* dest, const void* source);
+void hkbNode_ctor(void* dest, const void* source);
 void hkString_memCpy(void* dest, const void* source, size_t count);
 
 struct Data {
@@ -87,9 +87,9 @@ struct Object {
     Data data;
 };
 
-void* hkbTransformVectorModifier_ctor_hkbTransformVectorModifier(Object* dest, const Object* source)
+void* hkbTransformVectorModifier_ctor_2(Object* dest, const Object* source)
 {
-    hkbNode_ctor_hkbNode(dest, source);
+    hkbNode_ctor(dest, source);
     dest->vtable = &hkbModifier_vftable;
     dest->flag = source->flag;
     dest->vtable = &hkbTransformVectorModifier_vftable;
@@ -97,13 +97,13 @@ void* hkbTransformVectorModifier_ctor_hkbTransformVectorModifier(Object* dest, c
     dest->data.vec = _mm_setzero_ps();
     return dest;
 }
-}   // namespace ns_hkbTransformVectorModifier_ctor_hkbTransformVectorModifier
+}   // namespace ns_hkbTransformVectorModifier_ctor_2
 
 // @f4 0x141ef64d0
 namespace ns_hkbTransformVectorModifier_activate {
-struct Object_141ef6540;
+struct LocalObject;
 
-struct Object_141ef64d0
+struct Object
 {
     uint8_t unk00[0x90];
     float unk90;
@@ -113,13 +113,13 @@ struct Object_141ef64d0
     uint8_t unkA0[2];
     uint8_t flagA2;
 };
-void hkbTransformVectorModifierUtils_modifyInternal(Object_141ef6540*);
+void hkbTransformVectorModifierUtils_modifyInternal(LocalObject*);
 
-void hkbTransformVectorModifier_activate(Object_141ef64d0* object)
+void hkbTransformVectorModifier_activate(Object* object)
 {
     if (object->flagA2 != 0)
     {
-        hkbTransformVectorModifierUtils_modifyInternal((Object_141ef6540*)object);
+        hkbTransformVectorModifierUtils_modifyInternal((LocalObject*)object);
         return;
     }
     __m128 zero = _mm_setzero_ps();
@@ -132,7 +132,7 @@ namespace ns_hkbTransformVectorModifier_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkbTransformVectorModifier_ctor_hkbTransformVectorModifier(uint64_t, uint64_t);
+extern void hkbTransformVectorModifier_ctor_2(uint64_t, uint64_t);
 
 void hkbTransformVectorModifier_cloneNode(uint64_t argument1)
 {
@@ -143,21 +143,21 @@ void hkbTransformVectorModifier_cloneNode(uint64_t argument1)
   if (value1 == 0) {
     return;
   }
-  hkbTransformVectorModifier_ctor_hkbTransformVectorModifier((uint64_t)(value1), (uint64_t)(argument1));
+  hkbTransformVectorModifier_ctor_2((uint64_t)(value1), (uint64_t)(argument1));
   return;
 }
 }   // namespace ns_hkbTransformVectorModifier_cloneNode
 
 // @f4 0x141ef6540
 namespace ns_hkbTransformVectorModifier_modify {
-struct Object_141ef6540 {
+struct LocalObject {
     char pad00[0xa3];
     uint8_t flag;
 };
 
-void hkbTransformVectorModifierUtils_modifyInternal(Object_141ef6540* object);
+void hkbTransformVectorModifierUtils_modifyInternal(LocalObject* object);
 
-void hkbTransformVectorModifier_modify(Object_141ef6540* object)
+void hkbTransformVectorModifier_modify(LocalObject* object)
 {
     if (object->flag != 0)
         hkbTransformVectorModifierUtils_modifyInternal(object);

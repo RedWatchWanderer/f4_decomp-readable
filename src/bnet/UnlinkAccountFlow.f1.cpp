@@ -5,7 +5,7 @@
 
 // @f4 0x14265b980
 namespace ns_bnet_UnlinkAccountFlow_ctor {
-extern const char string_2[];
+extern const char str_empty[];
 extern void *(*bnet_impl_Memory_s_allocator)(size_t);
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void *);
 struct CbBase {
@@ -199,7 +199,7 @@ UnlinkAccountFlow::UnlinkAccountFlow(const SessionContext& session, const void* 
     : context(owner), output(completion), cancelled(false), status(0), provider(platform) {
     output->observer = GetObserver();
     const char* username = bnet_User_GetUsername(token);
-    UpgradeDetails details(1, username, password, 0, string_2);
+    UpgradeDetails details(1, username, password, 0, str_empty);
 
 
     bnet_detail_Composite_Push(bnet_TransportFactory_Create(
@@ -211,8 +211,8 @@ UnlinkAccountFlow::UnlinkAccountFlow(const SessionContext& session, const void* 
 }   // namespace ns_bnet_UnlinkAccountFlow_ctor
 
 // @f4 0x14265bbf0
-namespace ns_bnet_UnlinkAccountFlow_ctor_2 {
-extern const char string_2[];
+namespace ns_bnet_UnlinkAccountFlow_ctor_SecretQuestion {
+extern const char str_empty[];
 extern void *(*bnet_impl_Memory_s_allocator)(size_t);
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void *);
 struct CbBase {
@@ -404,7 +404,7 @@ UnlinkAccountFlow::UnlinkAccountFlow(const SessionContext& session, const void* 
                                      const Completion& completion)
     : context(owner), output(completion), cancelled(false), status(0), provider(platform) {
     output->observer = GetObserver();
-    UpgradeDetails details(2, string_2, string_2, question, answer);
+    UpgradeDetails details(2, str_empty, str_empty, question, answer);
 
 
     bnet_detail_Composite_Push(bnet_TransportFactory_Create(
@@ -413,7 +413,7 @@ UnlinkAccountFlow::UnlinkAccountFlow(const SessionContext& session, const void* 
         JobOptions()));
 }
 }
-}   // namespace ns_bnet_UnlinkAccountFlow_ctor_2
+}   // namespace ns_bnet_UnlinkAccountFlow_ctor_SecretQuestion
 
 // @f4 0x14265c830
 namespace ns_bnet_UnlinkAccountFlow_OnTokenUpgraded {
@@ -613,7 +613,7 @@ struct SinkPtr
     ~SinkPtr() { if (m_deleter) m_deleter(m_ptr); }
 };
 
-SinkPtr bnet_impl_UniquePtrFactory_StaticCast_6(Operation*& operation);
+SinkPtr bnet_impl_UniquePtrFactory_StaticCast_bnet_std_void_t(Operation*& operation);
 
 class IListener
 {
@@ -688,7 +688,7 @@ void bnet::UnlinkAccountFlow::OnTokenUpgraded(unsigned __int64 tokenId, UniquePt
         CurrentOperation()->bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_SetStatus(info);
         if (Cancelled())
             CurrentOperation()->Error() = kBNetErrorCancelled;
-        Notify(bnet_impl_UniquePtrFactory_StaticCast_6(CurrentOperation()));
+        Notify(bnet_impl_UniquePtrFactory_StaticCast_bnet_std_void_t(CurrentOperation()));
     }
 }
 }   // namespace ns_bnet_UnlinkAccountFlow_OnTokenUpgraded

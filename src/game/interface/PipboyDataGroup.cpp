@@ -173,13 +173,13 @@ void Object::PipboyDataGroup_DispatchChanges()
 }   // namespace ns_PipboyDataGroup_DispatchChanges
 
 // @f4 0x140c051b0
-namespace ns_Find_PipboyDataGroup {
+namespace ns_Find_PipboyValueChangedEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-int32_t Find_PipboyDataGroup(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_PipboyValueChangedEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -188,17 +188,17 @@ int32_t Find_PipboyDataGroup(BSTPointerArray* array, void* const* key, uint32_t 
     }
     return index;
 }
-}   // namespace ns_Find_PipboyDataGroup
+}   // namespace ns_Find_PipboyValueChangedEvent_ArrayEqualFunctor
 
 // @f4 0x140c05200
-namespace ns_Find_PipboyDataGroup_2 {
+namespace ns_Find_BSTEventSink_PipboyValueChangedEvent {
 struct PointerArray {
     void** elements;
     uint32_t capacity;
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_PipboyDataGroup_2(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_PipboyValueChangedEvent(PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -208,10 +208,10 @@ int32_t Find_PipboyDataGroup_2(PointerArray* array, void* const& item)
     }
     return index;
 }
-}   // namespace ns_Find_PipboyDataGroup_2
+}   // namespace ns_Find_BSTEventSink_PipboyValueChangedEvent
 
 // @f4 0x140c05250
-namespace ns_IsInArray_PipboyDataGroup {
+namespace ns_IsInArray_PipboyValueChangedEvent_ArrayEqualFunctor {
 struct BSTEventSinkPipboyValueChangedEvent;  // BSTEventSink<PipboyValueChangedEvent>
 
 // BSTArray<BSTEventSink<PipboyValueChangedEvent>*, BSTArrayHeapAllocator>
@@ -235,10 +235,10 @@ bool IsInArray(BSTEventSinkPipboyValueChangedEventPtrArray& array, BSTEventSinkP
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_PipboyDataGroup
+}   // namespace ns_IsInArray_PipboyValueChangedEvent_ArrayEqualFunctor
 
 // @f4 0x140c052b0
-namespace ns_IsInArray_PipboyDataGroup_2 {
+namespace ns_IsInArray_BSTEventSink_PipboyValueChangedEvent {
 struct BSTEventSinkPipboyValueChangedEvent;  // BSTEventSink<PipboyValueChangedEvent>
 
 // BSTArray<BSTEventSink<PipboyValueChangedEvent>*, BSTArrayHeapAllocator>
@@ -257,7 +257,7 @@ bool IsInArray(BSTEventSinkPipboyValueChangedEventPtrArray& array, BSTEventSinkP
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_PipboyDataGroup_2
+}   // namespace ns_IsInArray_BSTEventSink_PipboyValueChangedEvent
 
 // @f4 0x140c05310
 namespace ns_BSTArray_BSTEventSink_PipboyValueChangedEvent_BSTArrayHeapAllocator_ctor {
@@ -467,7 +467,7 @@ uint32_t BSTArray_BSTEventSink_PipboyValueChangedEvent_BSTArrayHeapAllocator_Add
 }   // namespace ns_BSTArray_BSTEventSink_PipboyValueChangedEvent_BSTArrayHeapAllocator_Add
 
 // @f4 0x140c05610
-namespace ns_BSTArray_AddUninitialized_PipboyDataGroup {
+namespace ns_BSTArray_AddUninitialized_PipboyValueChangedEvent {
 struct BSTEventSinkPipboyValueChangedEvent;  // BSTEventSink<PipboyValueChangedEvent>
 
 // BSTArray<BSTEventSink<PipboyValueChangedEvent>*, BSTArrayHeapAllocator>
@@ -482,10 +482,10 @@ uint32_t BSTEventSinkPipboyValueChangedEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkPipboyValueChangedEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_PipboyDataGroup
+}   // namespace ns_BSTArray_AddUninitialized_PipboyValueChangedEvent
 
 // @f4 0x140c05650
-namespace ns_BSTArray_Clear_PipboyDataGroup {
+namespace ns_BSTArray_Clear_PipboyValueChangedEvent {
 struct BSTEventSinkPipboyValueChangedEvent;  // BSTEventSink<PipboyValueChangedEvent>
 
 // BSTArray<BSTEventSink<PipboyValueChangedEvent>*, BSTArrayHeapAllocator>
@@ -503,10 +503,10 @@ void BSTEventSinkPipboyValueChangedEventPtrArray::Clear(bool freeMemory)
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_PipboyDataGroup
+}   // namespace ns_BSTArray_Clear_PipboyValueChangedEvent
 
 // @f4 0x140c05690
-namespace ns_BSTArray_MoveItems_PipboyDataGroup {
+namespace ns_BSTArray_MoveItems_PipboyValueChangedEvent {
 struct BSTEventSinkPipboyValueChangedEvent;  // BSTEventSink<PipboyValueChangedEvent>
 
 // BSTArray<BSTEventSink<PipboyValueChangedEvent>*, BSTArrayHeapAllocator>
@@ -519,7 +519,7 @@ void BSTEventSinkPipboyValueChangedEventPtrArray::MoveItems(uint32_t destIndex, 
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkPipboyValueChangedEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_PipboyDataGroup
+}   // namespace ns_BSTArray_MoveItems_PipboyValueChangedEvent
 
 // @f4 0x140c056c0
 namespace ns_BSTEventSource_PipboyValueChangedEvent_Notify {
@@ -681,8 +681,8 @@ void Unknown::BSTEventSource_PipboyValueChangedEvent_Notify(const UnknownEvent* 
 }   // namespace ns_BSTEventSource_PipboyValueChangedEvent_Notify
 
 // @f4 0x140c059c0
-namespace ns_BSTArray_RemoveFast_PipboyDataGroup {
-void BSTArray_RemoveFast_PipboyDataGroup(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_PipboyValueChangedEvent {
+void BSTArray_RemoveFast_PipboyValueChangedEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -695,4 +695,4 @@ void BSTArray_RemoveFast_PipboyDataGroup(void* storage, uint32_t first, uint32_t
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_PipboyDataGroup
+}   // namespace ns_BSTArray_RemoveFast_PipboyValueChangedEvent

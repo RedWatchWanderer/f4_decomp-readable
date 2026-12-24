@@ -7,10 +7,10 @@ struct MemoryContextScope
     uint32_t uiPrevious;
     MemoryContextScope(uint32_t auiContext)
     {
-        uiPrevious = etMemContextS_2;
-        etMemContextS_2 = auiContext;
+        uiPrevious = etMemContextS;
+        etMemContextS = auiContext;
     }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 };
 
 void operator delete[](void* pMemory);

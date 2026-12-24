@@ -144,7 +144,7 @@ template <class Data, class Link> struct DefaultConstructNodeHelper {
 };
 struct NodeIndex;
 // The insertion passes the map policy and the addresses of both stack slots.
-extern bool BSTBTreePolicy_SetAtImpl_u_int64_AStarNode_ParentSpaceNode_TeleportLink(NodeIndex *self, const unsigned __int64 &arKey,
+extern bool BSTBTreePolicy_SetAtImpl_uint64_AStarNode_ParentSpaceNode_TeleportDoorSearch_2(NodeIndex *self, const unsigned __int64 &arKey,
                           Node *const &arValue);
 struct NodeIndex {
   struct Entry {
@@ -206,7 +206,7 @@ protected:
     pnode = arHelper.Create();
     pnode->iKey = key;
     pnode->fCost = cost;
-    BSTBTreePolicy_SetAtImpl_u_int64_AStarNode_ParentSpaceNode_TeleportLink(&index, key, pnode);
+    BSTBTreePolicy_SetAtImpl_uint64_AStarNode_ParentSpaceNode_TeleportDoorSearch_2(&index, key, pnode);
     return Created;
   }
   __forceinline NodeResult GetOrCreateAStarNode(unsigned __int64 aiKey,
@@ -241,7 +241,7 @@ extern float TESObjectREFR_GetDistanceFromPoint(const TESObjectREFR *self, const
 struct CanOpenLock {
   TeleportDoorSearch *pSearch;
 };
-extern bool lambda_61c32295_operator_call(const CanOpenLock *self, unsigned int formID);
+extern bool TeleportDoorSearch_lambda_61c32295_operator_call(const CanOpenLock *self, unsigned int formID);
 extern const float fMinimalUsePathingCostSC_uValue_str;
 
 namespace BSPathing {
@@ -304,11 +304,11 @@ bool TeleportDoorSearch::GetNodeConnections(const Node *apNode, Connections &aRe
         penalty = 0.0f;
         switch (DoorLockDisposition) {
         case BSPathing::CheckLocks:
-          if (!lambda_61c32295_operator_call(&canOpenLock, door->GetFormID()))
+          if (!TeleportDoorSearch_lambda_61c32295_operator_call(&canOpenLock, door->GetFormID()))
             continue;
           break;
         case BSPathing::PenalizeLocks:
-          if (!lambda_61c32295_operator_call(&canOpenLock, door->GetFormID()))
+          if (!TeleportDoorSearch_lambda_61c32295_operator_call(&canOpenLock, door->GetFormID()))
             penalty = fMinimalUsePathingCostSC_uValue_str;
           break;
         }

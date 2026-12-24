@@ -25,7 +25,7 @@ extern unsigned char BSUIScaleformData_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 Object* MemoryManager_Allocate(void*, int, int, int);
 void* MemoryManager_UpdateInitState(void*, void*);
-void* UIMessage_ctor_void(Object*);
+void* UIMessage_ctor(Object*);
 
 void* UIMessageDataFactory_CreateT_BSUIScaleformData(Object2* apArg1)
 {
@@ -36,7 +36,7 @@ void* UIMessageDataFactory_CreateT_BSUIScaleformData(Object2* apArg1)
     Object* result2 = (Object*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x20, 0, 0));
     if (result2 != 0)
     {
-        UIMessage_ctor_void(result2);
+        UIMessage_ctor(result2);
         result2->m18 = 0;
         result2->m0 = BSUIScaleformData_vftable;
         apArg1->m0 = result2;
@@ -59,11 +59,11 @@ struct Object
 };
 
 extern unsigned char BSUIScaleformData_vftable[];
-void UIMessage_ctor_void(void*);
+void UIMessage_ctor(void*);
 
 void* BSUIScaleformData_ctor(Object* apArg1)
 {
-    UIMessage_ctor_void(apArg1);
+    UIMessage_ctor(apArg1);
     apArg1->m0 = BSUIScaleformData_vftable;
     apArg1->m18 = 0;
     return apArg1;

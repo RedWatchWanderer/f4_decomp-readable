@@ -52,14 +52,14 @@ namespace DirectX
     };
 }
 
-extern const DirectX::ConvertData g_ConvertTable_DirectXTexConvert[73];   // g_ConvertTable
+extern const DirectX::ConvertData g_ConvertTable[73];   // g_ConvertTable
 extern const DirectX::XMVECTORI32 DirectX_g_XMSelect1110;       // DirectX::g_XMSelect1110 (the game's copy; unnamed in the symbols)
 extern const DirectX::XMVECTORF32 DirectX_g_XMOneHalf;       // DirectX::g_XMOneHalf (the game's copy; unnamed in the symbols)
 extern const DirectX::XMVECTORF32 DirectX_g_XMZero;       // DirectX::g_XMZero (the game's copy; unnamed in the symbols)
 // Q14: the source's function-local `static XMVECTORF32 two = { 2.0f, 2.0f, 2.0f, 2.0f };`, referenced by address.
 extern DirectX::XMVECTORF32 two_DirectXTexConvert;
-extern const uint32_t g_fEncodeGamma22_DirectXTexConvert[256];              // g_fEncodeGamma22
-extern const uint32_t g_fDecodeGamma22_DirectXTexConvert[256];              // g_fDecodeGamma22
+extern const uint32_t g_fEncodeGamma22[256];              // g_fEncodeGamma22
+extern const uint32_t g_fDecodeGamma22[256];              // g_fDecodeGamma22
 int __cdecl DirectX_ConvertCompare(void* context, const void* ptr1, const void* ptr2);   // DirectX::_ConvertCompare (file-static)
 
 namespace DirectX
@@ -88,8 +88,8 @@ namespace DirectX
             i2 = std::min<uint32_t>(i2, 256 - 2);
 
             float fS = f2 - (float)i2;
-            float fA = ((float*)g_fEncodeGamma22_DirectXTexConvert)[i2];
-            float fB = ((float*)g_fEncodeGamma22_DirectXTexConvert)[i2 + 1];
+            float fA = ((float*)g_fEncodeGamma22)[i2];
+            float fB = ((float*)g_fEncodeGamma22)[i2 + 1];
 
             f[i] = fA + fS * (fB - fA);
         }
@@ -110,8 +110,8 @@ namespace DirectX
             i2 = std::min<uint32_t>(i2, 256 - 2);
 
             float fS = f2 - (float)i2;
-            float fA = ((float*)g_fDecodeGamma22_DirectXTexConvert)[i2];
-            float fB = ((float*)g_fDecodeGamma22_DirectXTexConvert)[i2 + 1];
+            float fA = ((float*)g_fDecodeGamma22)[i2];
+            float fB = ((float*)g_fDecodeGamma22)[i2 + 1];
 
             f[i] = fA + fS * (fB - fA);
         }
@@ -129,9 +129,9 @@ namespace DirectX
 
         // Determine conversion details about source and dest formats
         ConvertData key = { inFormat, 0 };
-        const ConvertData* in = (const ConvertData*)bsearch_s(&key, g_ConvertTable_DirectXTexConvert, 73, sizeof(ConvertData), DirectX_ConvertCompare, 0);
+        const ConvertData* in = (const ConvertData*)bsearch_s(&key, g_ConvertTable, 73, sizeof(ConvertData), DirectX_ConvertCompare, 0);
         key.format = outFormat;
-        const ConvertData* out = (const ConvertData*)bsearch_s(&key, g_ConvertTable_DirectXTexConvert, 73, sizeof(ConvertData), DirectX_ConvertCompare, 0);
+        const ConvertData* out = (const ConvertData*)bsearch_s(&key, g_ConvertTable, 73, sizeof(ConvertData), DirectX_ConvertCompare, 0);
         if (!in || !out)
         {
             return;

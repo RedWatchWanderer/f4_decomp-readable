@@ -15,13 +15,13 @@ struct Obj
     Sub m_sub;
 };
 
-extern "C" void BSFixedString_operator_assign_BSFixedString(void* a1, void* a2);
+extern "C" void BSFixedString_operator_assign(void* a1, void* a2);
 
-void BSTHashMapBase_GetAt_AnimationClipDataSingleton(void* self, Obj** a2, void* a3, Sub* a4)
+void BSTHashMapBase_GetAt_BSTTuple_bool(void* self, Obj** a2, void* a3, Sub* a4)
 {
     if (*a2 == NULL)
         return;
-    BSFixedString_operator_assign_BSFixedString(a3, *a2);
+    BSFixedString_operator_assign(a3, *a2);
     if (&(*a2)->m_sub == a4)
         return;
     *a4 = (*a2)->m_sub;

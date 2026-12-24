@@ -6,7 +6,7 @@
 
 // @f4 0x141d44bb0
 namespace ns_DirectX_TableEncodeGamma22 {
-extern "C" const float g_fEncodeGamma22_DirectXTexConvert[257];
+extern "C" const float g_fEncodeGamma22[257];
 
 // src: PC_PDB_2019 0x141d44bb0
 namespace DirectX
@@ -21,7 +21,7 @@ __m128 _TableEncodeGamma22(const __m128& v)
         float x = sqrtf(f[i]) * 254.0f;
         unsigned int tmp = static_cast<unsigned int>(x);
         unsigned int i2 = std::min(tmp, 254u);
-        f[i] = g_fEncodeGamma22_DirectXTexConvert[i2] + (g_fEncodeGamma22_DirectXTexConvert[i2 + 1] - g_fEncodeGamma22_DirectXTexConvert[i2]) * (x - static_cast<float>(i2));
+        f[i] = g_fEncodeGamma22[i2] + (g_fEncodeGamma22[i2 + 1] - g_fEncodeGamma22[i2]) * (x - static_cast<float>(i2));
     }
 
     return _mm_loadu_ps(f);

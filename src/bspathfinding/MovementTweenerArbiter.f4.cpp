@@ -38,14 +38,14 @@ extern "C" {
 extern uint32_t S4_MovementTweenerArbiter;
 extern BSFixedString typeString_MovementTweenerArbiter;
 extern void* autoRegisterMovementTweenerArbiter;
-extern const void* AutoRegisterFactory_vftable_565;
+extern const void* AutoRegisterFactory_vftable_MovementTweenerArbiter;
 extern const void* AutoRegisterMovementArbiterCreator_MovementTweenerArbiter_vftable;
 void atexit_MovementTweenerArbiter_QClassArbiterType_typeString();
 void atexit_autoRegisterMovementTweenerArbiter();
 int atexit(void (*func)(void));
-BSTFactoryManager& BSTSingletonImplicit_QInstance_MovementControllerNPC_2();
-bool BSTScatterTableKernel_SetAt_MovementHandlerArbiter(BSTScatterTable* table, void* entries, uint32_t hash, const BSFixedString& key, void* const& value, NoOpPreviousValueFunctor& functor);
-void BSTScatterTableBase_Rehash_MovementHandlerArbiter(BSTScatterTable* table);
+BSTFactoryManager& BSTSingletonImplicit_QInstance_MovementArbiter();
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerArbiter(BSTScatterTable* table, void* entries, uint32_t hash, const BSFixedString& key, void* const& value, NoOpPreviousValueFunctor& functor);
+void BSTScatterTableBase_Rehash_MovementArbiter(BSTScatterTable* table);
 }
 
 static inline uint32_t HashFixedString(const BSFixedString& str) {
@@ -57,8 +57,8 @@ static inline uint32_t HashFixedString(const BSFixedString& str) {
 static inline void InsertEntry(BSTScatterTable* table, const BSFixedString& key, void* const& value) {
     uint32_t hash = HashFixedString(key);
     NoOpPreviousValueFunctor functor;
-    while (!BSTScatterTableKernel_SetAt_MovementHandlerArbiter(table, table->entries, hash, key, value, functor)) {
-        BSTScatterTableBase_Rehash_MovementHandlerArbiter(table);
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerArbiter(table, table->entries, hash, key, value, functor)) {
+        BSTScatterTableBase_Rehash_MovementArbiter(table);
     }
 }
 
@@ -71,9 +71,9 @@ int InitMovementTweenerArbiterCreator() {
             new (&typeString_MovementTweenerArbiter) BSFixedString("Tweener Arbiter");
             atexit(atexit_MovementTweenerArbiter_QClassArbiterType_typeString);
         }
-        autoRegisterMovementTweenerArbiter = const_cast<void*>(static_cast<const void*>(&AutoRegisterFactory_vftable_565));
+        autoRegisterMovementTweenerArbiter = const_cast<void*>(static_cast<const void*>(&AutoRegisterFactory_vftable_MovementTweenerArbiter));
         void* creator = &autoRegisterMovementTweenerArbiter;
-        BSTFactoryManager& mgr = BSTSingletonImplicit_QInstance_MovementControllerNPC_2();
+        BSTFactoryManager& mgr = BSTSingletonImplicit_QInstance_MovementArbiter();
         InsertEntry(&mgr.table, typeString_MovementTweenerArbiter, creator);
         autoRegisterMovementTweenerArbiter = const_cast<void*>(static_cast<const void*>(&AutoRegisterMovementArbiterCreator_MovementTweenerArbiter_vftable));
         MovementArbiter::RegisterSaveType(4, typeString_MovementTweenerArbiter);

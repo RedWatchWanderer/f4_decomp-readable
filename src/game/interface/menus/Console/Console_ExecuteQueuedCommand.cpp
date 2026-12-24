@@ -80,7 +80,7 @@ public:
   bool bUseConsoleOverlay;
   void PrintLine(const char *, ...) throw();
 };
-extern ConsoleLog *BSTSingletonSDMBase_pinstanceS_54;
+extern ConsoleLog *BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 class Main {
 public:
   static void DoBeforeNewOrLoad() throw();
@@ -92,7 +92,7 @@ class UI {
 public:
   bool GetMenuOpen(const BSFixedString &) throw();
 };
-extern UI *BSTSingletonSDMBase_pinstanceS_26;
+extern UI *BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern RefHandle Console_hPickRef;
 class ScriptCompiler;
 extern ScriptCompiler *Console_pCompiler;
@@ -203,8 +203,8 @@ void Console::ExecuteQueuedCommand() throw() {
     return;
   if (!Main_bGameDataLoaded)
     Main::DoBeforeNewOrLoad();
-  UI *ui = BSTSingletonSDMBase_pinstanceS_26;
-  ConsoleLog *log = BSTSingletonSDMBase_pinstanceS_54;
+  UI *ui = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
+  ConsoleLog *log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
   log->bUseConsoleOverlay = !ui->GetMenuOpen(InterfaceStrings::QConsole());
   for (QueuedCommand &queued : Console_QueuedCommandArray) {
     if (!queued.condition.pText) {
@@ -223,7 +223,7 @@ void Console::ExecuteQueuedCommand() throw() {
           static_cast<unsigned>(strlen(queued.condition.pText)) &&
           !queued.condition.CompilePartialScript(Console_pCompiler,
                                                  ScriptCompilerName, 0)) {
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("Invalid ForEach command");
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Invalid ForEach command");
         continue;
       }
       ScriptLocals *pscriptVariables = queued.condition.CloneLocals();
@@ -234,6 +234,6 @@ void Console::ExecuteQueuedCommand() throw() {
       delete pscriptVariables;
     }
   }
-  BSTSingletonSDMBase_pinstanceS_54->bUseConsoleOverlay = false;
+  BSTSingletonSDMBase_pinstanceS_ConsoleLog->bUseConsoleOverlay = false;
   Console_QueuedCommandArray.Clear();
 }

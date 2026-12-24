@@ -43,7 +43,7 @@ struct FinalizeDismembermentData {
     ~FinalizeDismembermentData();
 };
 
-void FinalizeDismembermentForActor_BSDismember(
+void FinalizeDismembermentForActor(
     const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >& ahActor,
     FinalizeDismembermentData* apData);
 
@@ -211,7 +211,7 @@ void BGSDismembermentManager::FinalizeDismemberment(
         if (FinalizeDismembermentMap.Remove(hRef, &pfinalizeData)) {
             BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hCallRef;
             hCallRef.iBits = arInput.hActor.iBits;
-            FinalizeDismembermentForActor_BSDismember(hCallRef, pfinalizeData);
+            FinalizeDismembermentForActor(hCallRef, pfinalizeData);
             if (pfinalizeData) {
                 pfinalizeData->~FinalizeDismembermentData();
                 MemoryManager::Instance().Deallocate(pfinalizeData, false);

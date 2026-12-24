@@ -593,7 +593,7 @@ public:
 };
 
 // ProcessLists' singleton pointer (src: PDB 1.10.155), read at its use through its placeholder.
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
 // src: PC_PDB_2019 0x140c7c490
 void ReferenceEffect::FinishLoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
@@ -624,7 +624,7 @@ void ReferenceEffect::FinishLoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
                     {
                         BIPOBJECT* pBipObject = spBiped->GetBipObject(static_cast<BIPED_OBJECT>(uiIndex));
                         if (pBipObject && pBipObject->pArmorAddon && pBipObject->pArmorAddon->pArtObject)
-                            pBipObject->spHitEffect = static_cast<ModelReferenceEffect*>(BSTSingletonSDMBase_pinstanceS_15->FindBipedAnimHitEffect(hTarget, pBipObject->pArmorAddon->pArtObject));
+                            pBipObject->spHitEffect = static_cast<ModelReferenceEffect*>(BSTSingletonSDMBase_pinstanceS_ProcessLists->FindBipedAnimHitEffect(hTarget, pBipObject->pArmorAddon->pArtObject));
                     }
                 }
             }

@@ -114,7 +114,7 @@ extern const uint8_t BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];  
 
 extern void MemoryManager_UpdateInitState(void* buffer, void* initState);
 extern void* MemoryManager_Allocate(void* buffer, uint32_t size, uint32_t alignment, bool zeroed);
-extern ActorValueInfo* ActorValueInfo_ctor_int_char_ActorValue_AVType_u_int(void* memory, int aiOldActorValue, const char* apEditorID, int aeAVType, uint32_t auFlags);
+extern ActorValueInfo* ActorValueInfo_ctor_int(void* memory, int aiOldActorValue, const char* apEditorID, int aeAVType, uint32_t auFlags);
 extern void std_function_float_cdecl_ActorValueOwner_ActorValueInfo_operator_assign(void* destination, const void* source);
 
 // ActorValue::RegisterActorValue  src: PDB 1.10.155
@@ -128,7 +128,7 @@ ActorValueInfo* ActorValue::RegisterActorValue(int aiOldActorValue, const char* 
     ActorValueInfo* pMemory = reinterpret_cast<ActorValueInfo*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x190, 0, false));
     ActorValueInfo* info;
     if (pMemory != nullptr)
-        info = ActorValueInfo_ctor_int_char_ActorValue_AVType_u_int(pMemory, aiOldActorValue, apEditorID, aeAVType, auFlags);
+        info = ActorValueInfo_ctor_int(pMemory, aiOldActorValue, apEditorID, aeAVType, auFlags);
     else
         info = nullptr;
 
@@ -175,7 +175,7 @@ ActorValueInfo* ActorValue::RegisterActorValue(int aiOldActorValue, const char* 
 }   // namespace ns_ActorValue_RegisterActorValue
 
 // @f4 0x14069f210
-namespace ns_ActorValueInfo_ctor_int_char_ActorValue_AVType_u_int {
+namespace ns_ActorValueInfo_ctor_int {
 class Actor;
 class ActorValueOwner;
 namespace ActorValue { enum AVType { Attribute }; }
@@ -229,10 +229,10 @@ ActorValueInfo::ActorValueInfo(int aiOldActorValue, const char *apEditorID, Acto
     for (unsigned i = 0; i < 10; ++i)
         sEnumNames[i] = 0;
 }
-}   // namespace ns_ActorValueInfo_ctor_int_char_ActorValue_AVType_u_int
+}   // namespace ns_ActorValueInfo_ctor_int
 
 // @f4 0x14069f380
-namespace ns_ActorValueInfo_ctor_void {
+namespace ns_ActorValueInfo_ctor {
 // A game object loaded from the data files.  src: PC_PDB_2019 (class name); layout src: modding community
 // (CommonLibF4: the form type at +1A)
 class TESForm {
@@ -415,7 +415,7 @@ ActorValueInfo::ActorValueInfo()
     for (int i = 0; i < 10; ++i)
         sEnumNames[i] = 0;
 }
-}   // namespace ns_ActorValueInfo_ctor_void
+}   // namespace ns_ActorValueInfo_ctor
 
 // @f4 0x14069fc30
 namespace ns_ActorValueInfo_SetFormEditorID {
@@ -510,7 +510,7 @@ bool ActorValueInfo::SetFormEditorID(const char* apEditorID)
 }   // namespace ns_ActorValueInfo_SetFormEditorID
 
 // @f4 0x14069ff20
-namespace ns_lambda_c07e0742_operator_call {
+namespace ns_ActorValue_lambda_c07e0742_operator_call {
 class Actor;
 class ActorValueInfo;
 
@@ -523,7 +523,7 @@ struct Sub
 
 typedef std::function<void (Actor*, const ActorValueInfo&, float, float, Actor*)> Callback;
 
-void std_function_operator_assign_function_void_Actor_ActorValueInfo_float_float_Actor(Sub* sub, const Callback& cb);
+void std_function_operator_assign_Actor(Sub* sub, const Callback& cb);
 
 struct Obj
 {
@@ -533,13 +533,13 @@ struct Obj
     int type;                   // 0x170
 };
 
-int lambda_c07e0742_operator_call(void* unused, Obj* obj)
+int ActorValue_lambda_c07e0742_operator_call(void* unused, Obj* obj)
 {
     if (obj && obj->type == 5)
-        std_function_operator_assign_function_void_Actor_ActorValueInfo_float_float_Actor(&obj->sub, Callback(Actor_ConditionModifiedCallback));
+        std_function_operator_assign_Actor(&obj->sub, Callback(Actor_ConditionModifiedCallback));
     return 1;
 }
-}   // namespace ns_lambda_c07e0742_operator_call
+}   // namespace ns_ActorValue_lambda_c07e0742_operator_call
 
 // @f4 0x1406a0f80
 namespace ns_ConcreteObjectFormFactory_ActorValueInfo_98_119_4_ctor {
@@ -549,21 +549,21 @@ namespace ns_ConcreteObjectFormFactory_ActorValueInfo_98_119_4_ctor {
 class ActorValueInfo;  // src: RTTI
 
 // The base of every form factory: holds the factory's name.  src: RTTI (IFormFactory)
-class __declspec(novtable) IFormFactory_1406a0f80 {
+class __declspec(novtable) LocalIFormFactory {
 public:
-    IFormFactory_1406a0f80(const char* a_name) : name(a_name) {}
-    virtual ~IFormFactory_1406a0f80();
+    LocalIFormFactory(const char* a_name) : name(a_name) {}
+    virtual ~LocalIFormFactory();
 
     const char* name;  // 08
 };
 
-void IFormFactory_RegisterFormFactory(uint8_t a_formType, IFormFactory_1406a0f80* a_factory);  // registers the factory for a form type
+void IFormFactory_RegisterFormFactory(uint8_t a_formType, LocalIFormFactory* a_factory);  // registers the factory for a form type
 
 // The factory for one form class and its form type.  src: RTTI
 template <class T, uint32_t FORM_TYPE>
-class ConcreteFormFactory : public IFormFactory_1406a0f80 {
+class ConcreteFormFactory : public LocalIFormFactory {
 public:
-    ConcreteFormFactory(const char* a_name) : IFormFactory_1406a0f80(a_name) { IFormFactory_RegisterFormFactory(FORM_TYPE, this); }
+    ConcreteFormFactory(const char* a_name) : LocalIFormFactory(a_name) { IFormFactory_RegisterFormFactory(FORM_TYPE, this); }
     virtual ~ConcreteFormFactory();
 };
 

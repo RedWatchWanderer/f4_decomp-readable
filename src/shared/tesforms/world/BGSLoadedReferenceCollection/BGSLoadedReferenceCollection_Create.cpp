@@ -17,7 +17,7 @@ protected:
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint64_t pLoadedReferenceCollection;
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 uint64_t BGSLoadedReferenceCollection_ctor(uint8_t *);
 
 // src: PC_PDB_2019 0x14037a0d0
@@ -28,18 +28,18 @@ void BGSLoadedReferenceCollection::Create()
     bool v3;
 
     v3 = MemoryManager_Instance_uiinitFence != 2;
-    w_v1.v = etMemContextS_2;
-    etMemContextS_2 = 0x56;
+    w_v1.v = etMemContextS;
+    etMemContextS = 0x56;
     if (v3) {
         ::MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
     }
     self = ((uint8_t *)(((::MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x2d8, 0, false)));
     if (self != (uint8_t *)0x0) {
         pLoadedReferenceCollection = BGSLoadedReferenceCollection_ctor(self);
-        etMemContextS_2 = w_v1.v;
+        etMemContextS = w_v1.v;
         return;
     }
-    etMemContextS_2 = w_v1.v;
+    etMemContextS = w_v1.v;
     pLoadedReferenceCollection = 0;
     return;
 }

@@ -7,7 +7,7 @@
 
 // @f4 0x1429771c0
 namespace ns_BSParabolicCullingProcess_ctor {
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
@@ -69,13 +69,13 @@ public:
     void* field1a0;
 };
 
-struct CullingBounds_NiPlane_ctor_void {
-    CullingBounds_NiPlane_ctor_void();
+struct CullingBounds_NiPlane_ctor {
+    CullingBounds_NiPlane_ctor();
     uint64_t data[2];
 };
 
 struct ScaleSet {
-    ScaleSet() : x(NiPoint3_ZERO_2), y(NiPoint3_ZERO_y), z(NiPoint3_ZERO_z) {}
+    ScaleSet() : x(NiPoint3_ZERO), y(NiPoint3_ZERO_y), z(NiPoint3_ZERO_z) {}
     float x;
     float y;
     float z;
@@ -97,7 +97,7 @@ public:
     BSParabolicCullingProcess();
     virtual void Slot0();
     ZeroPtr field1a8;
-    CullingBounds_NiPlane_ctor_void bounds;
+    CullingBounds_NiPlane_ctor bounds;
     ScaleSet scale;
     ZeroPair zeroA;
     uint32_t field1d4;
@@ -180,7 +180,7 @@ void BSParabolicCullingProcess::BSParabolicCullingProcess_dtor()
 }   // namespace ns_BSParabolicCullingProcess_dtor
 
 // @f4 0x1429772b0
-namespace ns_BSParabolicCullingProcess_Process_NiAVObject {
+namespace ns_BSParabolicCullingProcess_Process {
 struct NiBound {
   float center[3];
   union {
@@ -312,10 +312,10 @@ void BSParabolicCullingProcess::Process(NiAVObject *apObject) {
     if (bUpdateAccumulateFlag) apObject->accumulated(true);
   } else BSParabolicCullingProcess_DoParabolicCulling(this, apObject);
 }
-}   // namespace ns_BSParabolicCullingProcess_Process_NiAVObject
+}   // namespace ns_BSParabolicCullingProcess_Process
 
 // @f4 0x142977510
-namespace ns_BSParabolicCullingProcess_Process_NiCamera_NiAVObject_NiVisibleArray {
+namespace ns_BSParabolicCullingProcess_Process_NiCamera {
 struct Worker { char fields[0x160]; char view; };
 struct Hook { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void Apply(Worker*); };
 struct Context;
@@ -339,7 +339,7 @@ void Context::BSParabolicCullingProcess_Process(Worker* current,Handler* handler
   if(replacement)temporary=previous;
  }
 }
-}   // namespace ns_BSParabolicCullingProcess_Process_NiCamera_NiAVObject_NiVisibleArray
+}   // namespace ns_BSParabolicCullingProcess_Process_NiCamera
 
 // @f4 0x1429775c0
 namespace ns_BSParabolicCullingProcess_SetCamera {
@@ -782,7 +782,7 @@ struct ParabolicQuery {
     uint32_t unk0C;          // 0C (zeroed)
 };
 
-extern ParabolicPoint3 NiPoint3_ZERO_2;  // the point every query starts from
+extern ParabolicPoint3 NiPoint3_ZERO;  // the point every query starts from
 
 // src: modding community (NiAVObject: slot 46 fills the query block)
 class ParabolicCulledObject {
@@ -885,9 +885,9 @@ void BSParabolicCullingProcess_TestBaseVisibility_BSMultiBound(ParabolicCullingP
 {
     ParabolicQuery query;
     query.unk0C = 0;
-    query.center.x = NiPoint3_ZERO_2.x;
-    query.center.y = NiPoint3_ZERO_2.y;
-    query.center.z = NiPoint3_ZERO_2.z;
+    query.center.x = NiPoint3_ZERO.x;
+    query.center.y = NiPoint3_ZERO.y;
+    query.center.z = NiPoint3_ZERO.z;
     argument->object->Slot46(query);
     process->Slot31(query);
 }

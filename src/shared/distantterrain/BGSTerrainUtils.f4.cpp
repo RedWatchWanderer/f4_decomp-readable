@@ -3,7 +3,7 @@
 
 // @f4 0x1407caf30
 namespace ns_BGSTerrainUtils_ReadSettingsFile {
-extern const char string_491[];
+extern const char str_LODSettings_s_LOD[];
 int BSsprintf(char* buf, size_t size, const char* fmt, ...);
 
 namespace BSResource { class Location; }
@@ -45,7 +45,7 @@ public:
 BGSTerrainSettings BGSTerrainUtils::ReadSettingsFile(const char* apWorldName)
 {
     char pfilename[260];
-    BSsprintf(pfilename, 260, string_491, apWorldName);
+    BSsprintf(pfilename, 260, str_LODSettings_s_LOD, apWorldName);
     BGSTerrainSettings settings;
     BSIStream stream(pfilename, 0, false);
     if (stream.valid)

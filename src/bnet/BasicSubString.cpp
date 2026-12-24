@@ -4,15 +4,18 @@
 #include <new>
 #include <memory>
 #include <stdexcept>
+#include <windows.h>
+#include <intrin.h>
+#include <vector>
+#include <assert.h>
+#include <string.h>
+#include <stddef.h>
 #include <algorithm>
 #include <cstring>
 #include <type_traits>
 #include <stdlib.h>
-#include <string.h>
-#include <vector>
 #include <cstdarg>
 #include <atomic>
-#include <intrin.h>
 #include <ctype.h>
 #include <utility>
 
@@ -42,44 +45,28 @@ void bnet_BasicSubString_char_CopyTo_bnet_JsonSubString(Object* apThis, Arg1* ap
 }
 }   // namespace ns_bnet_BasicSubString_char_CopyTo_bnet_JsonSubString
 
-// @f4 0x1426820a0
-namespace ns_bnet_BasicSubString_char_operator_eq_bnet_BasicSubString_char {
-// Character compare over `count` characters (memcmp-like); not named in the map yet.
-extern int bnet_impl_StringUtil_Compare_char_char_u_int64(const char* lhs, const char* rhs, unsigned __int64 count);
-
-namespace bnet
+// @f4 0x142643940
+namespace ns_bnet_BasicSubString_char_ctor {
+struct Holder
 {
-    // Non-owning view of a character range (data pointer + length), as used by bnet::HttpHeader.
-    template <class T>
-    class BasicSubString
-    {
-    public:
-        const T*         m_data;    // 00
-        unsigned __int64 m_length;  // 08
+    void* first;        // 0x00
+    void* second;       // 0x08
+};
 
-        unsigned __int64 Length() const { return m_length; }
+void* bnet_impl_StringUtil_CodePointLength_char(void* p);
 
-        int Compare(const BasicSubString& rhs) const
-        {
-            int result = bnet_impl_StringUtil_Compare_char_char_u_int64(m_data, rhs.m_data, std::min(Length(), rhs.Length()));
-            if (result == 0 && Length() != rhs.Length())
-                return Length() > rhs.Length() ? 1 : -1;
-            return result;
-        }
-    };
-}
-
-// Equality of two bnet::BasicSubString<char>: same length and same characters.
-bool bnet_BasicSubString_char_operator_eq_bnet_BasicSubString_char(const bnet::BasicSubString<char>& lhs, const bnet::BasicSubString<char>& rhs)
+Holder* bnet_BasicSubString_char_ctor(Holder* self, void* p)
 {
-    return lhs.Length() == rhs.Length() && lhs.Compare(rhs) == 0;
+    self->first = p;
+    self->second = bnet_impl_StringUtil_CodePointLength_char(p);
+    return self;
 }
-}   // namespace ns_bnet_BasicSubString_char_operator_eq_bnet_BasicSubString_char
+}   // namespace ns_bnet_BasicSubString_char_ctor
 
 // @f4 0x142682130
-namespace ns_bnet_BasicSubString_char_operator_eq_char {
+namespace ns_bnet_BasicSubString_char_operator_eq_2 {
 size_t bnet_impl_StringUtil_CodePointLength_char(const char* str);
-int bnet_impl_StringUtil_Compare_char_char_u_int64(const char* lhs, const char* rhs, size_t count);
+int bnet_impl_StringUtil_Compare_char_uint64(const char* lhs, const char* rhs, size_t count);
 
 struct StringView
 {
@@ -93,7 +80,7 @@ struct StringView
     int compare(const StringView& other) const
     {
         size_t cmpLen = (std::min)(size(), other.size());
-        int cmp = bnet_impl_StringUtil_Compare_char_char_u_int64(data, other.data, cmpLen);
+        int cmp = bnet_impl_StringUtil_Compare_char_uint64(data, other.data, cmpLen);
         if (cmp != 0) {
             return cmp;
         }
@@ -104,31 +91,31 @@ struct StringView
         return res;
     }
 
-    bool bnet_BasicSubString_char_operator_eq_char(const char* str) const;
+    bool bnet_BasicSubString_char_operator_eq_2(const char* str) const;
 };
 
-bool StringView::bnet_BasicSubString_char_operator_eq_char(const char* str) const
+bool StringView::bnet_BasicSubString_char_operator_eq_2(const char* str) const
 {
     StringView other(str);
     return length == other.length && compare(other) == 0;
 }
-}   // namespace ns_bnet_BasicSubString_char_operator_eq_char
+}   // namespace ns_bnet_BasicSubString_char_operator_eq_2
 
 // @f4 0x1426821f0
-namespace ns_bnet_BasicSubString_char_operator_lt_bnet_BasicSubString_char {
+namespace ns_bnet_BasicSubString_char_operator_lt {
 int32_t bnet_BasicSubString_char_Compare(void* a, void* b, void* c, void* d);
 
 // True when bnet_BasicSubString_char_Compare returns a negative value.
-bool bnet_BasicSubString_char_operator_lt_bnet_BasicSubString_char(void* a, void* b, void* c, void* d)
+bool bnet_BasicSubString_char_operator_lt(void* a, void* b, void* c, void* d)
 {
     return bnet_BasicSubString_char_Compare(a, b, c, d) < 0;
 }
-}   // namespace ns_bnet_BasicSubString_char_operator_lt_bnet_BasicSubString_char
+}   // namespace ns_bnet_BasicSubString_char_operator_lt
 
 // @f4 0x142682210
-namespace ns_bnet_BasicSubString_char_operator_lt_char {
+namespace ns_bnet_BasicSubString_char_operator_lt_2 {
 extern "C" uint64_t bnet_impl_StringUtil_CodePointLength_char(uint64_t);
-extern "C" uint32_t bnet_impl_StringUtil_Compare_char_char_u_int64(void*, void*, uint64_t);
+extern "C" uint32_t bnet_impl_StringUtil_Compare_char_uint64(void*, void*, uint64_t);
 
 struct SubString
 {
@@ -136,7 +123,7 @@ struct SubString
     uint64_t m8;
 };
 
-bool bnet_BasicSubString_char_operator_lt_char(const SubString* a1, const char* a2)
+bool bnet_BasicSubString_char_operator_lt_2(const SubString* a1, const char* a2)
 {
     uint64_t u2 = bnet_impl_StringUtil_CodePointLength_char((uint64_t)a2);
     uint64_t rdi = u2;
@@ -145,7 +132,7 @@ bool bnet_BasicSubString_char_operator_lt_char(const SubString* a1, const char* 
     uint64_t h38 = r9;
     uint64_t* r8 = (rdi < r9) ? &h30 : &h38;
     auto t1 = (void*)a2;
-    int ecx = bnet_impl_StringUtil_Compare_char_char_u_int64(a1->m0, t1, *r8);
+    int ecx = bnet_impl_StringUtil_Compare_char_uint64(a1->m0, t1, *r8);
     if (ecx == 0)
     {
         uint64_t rax = a1->m8;
@@ -158,11 +145,11 @@ bool bnet_BasicSubString_char_operator_lt_char(const SubString* a1, const char* 
     }
     return ecx < 0;
 }
-}   // namespace ns_bnet_BasicSubString_char_operator_lt_char
+}   // namespace ns_bnet_BasicSubString_char_operator_lt_2
 
 // @f4 0x142682470
 namespace ns_bnet_BasicSubString_char_Compare {
-int bnet_impl_StringUtil_Compare_char_char_u_int64(const void* a, const void* b, size_t count);
+int bnet_impl_StringUtil_Compare_char_uint64(const void* a, const void* b, size_t count);
 
 struct StringView
 {
@@ -179,7 +166,7 @@ int bnet_BasicSubString_char_Compare(const StringView* a, const StringView* b)
 {
     size_t lengthB = b->length;
     size_t lengthA = a->length;
-    int result = bnet_impl_StringUtil_Compare_char_char_u_int64(a->data, b->data, Min(lengthA, lengthB));
+    int result = bnet_impl_StringUtil_Compare_char_uint64(a->data, b->data, Min(lengthA, lengthB));
     if (result == 0 && a->length != b->length)
         result = a->length > b->length ? 1 : -1;
     return result;
@@ -258,9 +245,9 @@ struct String
     String(const char* text, unsigned __int64 length) : extra(0), flags(0)
     {
         buffer.last = buffer.first;
-        bnet_impl_detail_FixedString_Append_BSModsManager_12(text, length);
+        bnet_impl_detail_FixedString_Append_128_uint64(text, length);
     }
-    void bnet_impl_detail_FixedString_Append_BSModsManager_12(const char* text, unsigned __int64 length); // FixedString::Append
+    void bnet_impl_detail_FixedString_Append_128_uint64(const char* text, unsigned __int64 length); // FixedString::Append
 };
 
 struct View
@@ -277,7 +264,7 @@ String View::bnet_BasicSubString_char_str() const
 }   // namespace ns_bnet_BasicSubString_char_str
 
 // @f4 0x14269f0a0
-namespace ns_bnet_BasicSubString_str {
+namespace ns_bnet_BasicSubString_str_32 {
 // A bnet string value (bnet::_impl::_detail::FixedString storage), built from a pointer and a length and returned by value.
 struct Buffer
 {
@@ -296,23 +283,23 @@ struct String
     String(const char* text, unsigned __int64 length) : extra(0), flags(0)
     {
         buffer.last = buffer.first;
-        bnet_impl_detail_FixedString_Append_BSBNetAccountManager_2(text, length);
+        bnet_impl_detail_FixedString_Append_32_uint64(text, length);
     }
-    void bnet_impl_detail_FixedString_Append_BSBNetAccountManager_2(const char* text, unsigned __int64 length); // FixedString::Append
+    void bnet_impl_detail_FixedString_Append_32_uint64(const char* text, unsigned __int64 length); // FixedString::Append
 };
 
 struct View
 {
     const char* text;
     unsigned __int64 length;
-    String bnet_BasicSubString_str() const;
+    String bnet_BasicSubString_str_32() const;
 };
 
-String View::bnet_BasicSubString_str() const
+String View::bnet_BasicSubString_str_32() const
 {
     return String(text, length);
 }
-}   // namespace ns_bnet_BasicSubString_str
+}   // namespace ns_bnet_BasicSubString_str_32
 
 // @f4 0x1426b6220
 namespace ns_bnet_BasicSubString_wchar_t_ctor {
@@ -405,8 +392,191 @@ StrSlice* bnet_BasicSubString_char_LTrim_lambda_7322c27f(StrSlice* self) {
 }
 }   // namespace ns_bnet_BasicSubString_char_LTrim_lambda_7322c27f
 
+// @f4 0x1426ca010
+namespace ns_bnet_BasicSubString_char_RTrim_lambda_0c139dae {
+struct TrimmedString
+{
+    char* data;
+    int64_t length;
+};
+
+TrimmedString* bnet_BasicSubString_char_RTrim_lambda_0c139dae(TrimmedString* str)
+{
+    int64_t index = str->length - 1;
+    if (index >= 0)
+    {
+        do
+        {
+            char ch = str->data[index];
+            if (!isspace((int)ch))
+            {
+                char shifted = (char)(ch - 0x5b);
+                if ((shifted & 0xfd) != 0)
+                    break;
+            }
+            --index;
+        } while (index >= 0);
+    }
+    ++index;
+    str->length = index;
+    return str;
+}
+}   // namespace ns_bnet_BasicSubString_char_RTrim_lambda_0c139dae
+
+// @f4 0x1426ca070
+namespace ns_bnet_BasicSubString_char_RTrim_lambda_5e995de1 {
+struct StringView
+{
+    const char* data;
+    int64_t length;
+};
+
+StringView* bnet_BasicSubString_char_RTrim_lambda_5e995de1(StringView* text)
+{
+    int64_t index = text->length - 1;
+    while (index >= 0)
+    {
+        char character = text->data[index];
+        if (isspace(character) || character == '\\' || character == '"')
+            --index;
+        else
+            break;
+    }
+    text->length = index + 1;
+    return text;
+}
+}   // namespace ns_bnet_BasicSubString_char_RTrim_lambda_5e995de1
+
+// @f4 0x1426ca0d0
+namespace ns_bnet_BasicSubString_char_RTrim_lambda_7322c27f {
+struct StringView
+{
+    const char* data;
+    int64_t length;
+};
+
+StringView* bnet_BasicSubString_char_RTrim_lambda_7322c27f(StringView* text)
+{
+    int64_t index = text->length - 1;
+    while (index >= 0)
+    {
+        char character = text->data[index];
+        if (isspace(character) || character == '\\' || character == '"')
+            --index;
+        else
+            break;
+    }
+    text->length = index + 1;
+    return text;
+}
+}   // namespace ns_bnet_BasicSubString_char_RTrim_lambda_7322c27f
+
+// @f4 0x1426ca130
+namespace ns_bnet_BasicSubString_char_Trim_lambda_0c139dae {
+// A string view the trim works on.  src: reasoned name
+struct TextView {
+    const char* data;  // +0x00
+    size_t length;     // +0x08
+};
+
+// Trims whitespace and brackets from both ends of the view.  src: reasoned name
+TextView* bnet_BasicSubString_char_Trim_lambda_0c139dae(TextView* self)
+{
+    while (self->length > 0)
+    {
+        char value = self->data[0];
+        if (!isspace(value) && value != '[' && value != ']')
+            break;
+
+        ++self->data;
+        --self->length;
+    }
+
+    intptr_t index = static_cast<intptr_t>(self->length) - 1;
+    while (index >= 0)
+    {
+        char value = self->data[index];
+        if (!isspace(value) && value != '[' && value != ']')
+            break;
+
+        --index;
+    }
+
+    self->length = static_cast<size_t>(index + 1);
+    return self;
+}
+}   // namespace ns_bnet_BasicSubString_char_Trim_lambda_0c139dae
+
+// @f4 0x1426ca1d0
+namespace ns_bnet_BasicSubString_char_Trim_lambda_5e995de1 {
+extern "C" void* imp_isspace;
+
+struct Cls {
+    const char* data;
+    uint64_t size;
+};
+
+extern "C" Cls* bnet_BasicSubString_char_Trim_lambda_5e995de1(Cls* self)
+{
+    while (self->size > 0) {
+        char c = *self->data;
+        if ((reinterpret_cast<int(__cdecl*)(int)>(imp_isspace))(static_cast<int>(c)) == 0 && c != '\\' && c != '"') {
+            break;
+        }
+        ++self->data;
+        --self->size;
+    }
+    int64_t i = static_cast<int64_t>(self->size) - 1;
+    if (i >= 0) {
+        do {
+            char c = self->data[i];
+            if ((reinterpret_cast<int(__cdecl*)(int)>(imp_isspace))(static_cast<int>(c)) == 0 && c != '\\' && c != '"') {
+                break;
+            }
+            --i;
+        } while (i >= 0);
+    }
+    self->size = static_cast<uint64_t>(i + 1);
+    return self;
+}
+}   // namespace ns_bnet_BasicSubString_char_Trim_lambda_5e995de1
+
+// @f4 0x1426ca270
+namespace ns_bnet_BasicSubString_char_Trim_lambda_7322c27f {
+extern "C" void* imp_isspace;
+
+struct Cls {
+    const char* data;
+    uint64_t size;
+};
+
+extern "C" Cls* bnet_BasicSubString_char_Trim_lambda_7322c27f(Cls* self)
+{
+    while (self->size > 0) {
+        char c = *self->data;
+        if ((reinterpret_cast<int(__cdecl*)(int)>(imp_isspace))(static_cast<int>(c)) == 0 && c != '\\' && c != '"') {
+            break;
+        }
+        ++self->data;
+        --self->size;
+    }
+    int64_t i = static_cast<int64_t>(self->size) - 1;
+    if (i >= 0) {
+        do {
+            char c = self->data[i];
+            if ((reinterpret_cast<int(__cdecl*)(int)>(imp_isspace))(static_cast<int>(c)) == 0 && c != '\\' && c != '"') {
+                break;
+            }
+            --i;
+        } while (i >= 0);
+    }
+    self->size = static_cast<uint64_t>(i + 1);
+    return self;
+}
+}   // namespace ns_bnet_BasicSubString_char_Trim_lambda_7322c27f
+
 // @f4 0x1426d1940
-namespace ns_bnet_BasicSubString_str_2 {
+namespace ns_bnet_BasicSubString_str_40 {
 // A bnet string value (bnet::_impl::_detail::FixedString storage), built from a pointer and a length and returned by value.
 struct Buffer
 {
@@ -425,20 +595,20 @@ struct String
     String(const char* text, unsigned __int64 length) : extra(0), flags(0)
     {
         buffer.last = buffer.first;
-        bnet_impl_detail_FixedString_Append_3(text, length);
+        bnet_impl_detail_FixedString_Append_40_uint64(text, length);
     }
-    void bnet_impl_detail_FixedString_Append_3(const char* text, unsigned __int64 length); // FixedString::Append
+    void bnet_impl_detail_FixedString_Append_40_uint64(const char* text, unsigned __int64 length); // FixedString::Append
 };
 
 struct View
 {
     const char* text;
     unsigned __int64 length;
-    String bnet_BasicSubString_str_2() const;
+    String bnet_BasicSubString_str_40() const;
 };
 
-String View::bnet_BasicSubString_str_2() const
+String View::bnet_BasicSubString_str_40() const
 {
     return String(text, length);
 }
-}   // namespace ns_bnet_BasicSubString_str_2
+}   // namespace ns_bnet_BasicSubString_str_40

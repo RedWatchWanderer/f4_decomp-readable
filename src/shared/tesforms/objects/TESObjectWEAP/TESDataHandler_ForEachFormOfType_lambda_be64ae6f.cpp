@@ -73,7 +73,7 @@ public:
     void ForEachDataOfRace(uint32_t aiFormID, IRaceSubGraphDataFunctor& arFunctor) const;
 };
 
-extern BGSAnimationSubGraphDataSingleton* BSTSingletonSDMBase_pinstanceS_12; // BGSAnimationSubGraphDataSingleton::pinstanceS
+extern BGSAnimationSubGraphDataSingleton* BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton; // BGSAnimationSubGraphDataSingleton::pinstanceS
 
 namespace
 {
@@ -87,7 +87,7 @@ namespace
             if (apForm && apForm->cFormType == 0x11) {
                 TESRace* pRace = static_cast<TESRace*>(apForm);
                 pKeywords->Add(pRace);
-                BSTSingletonSDMBase_pinstanceS_12->ForEachDataOfRace(pRace->iFormID, *pFunctor);
+                BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton->ForEachDataOfRace(pRace->iFormID, *pFunctor);
                 pKeywords->Clear();
             }
         }

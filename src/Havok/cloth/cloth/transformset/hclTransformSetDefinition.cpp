@@ -6,7 +6,7 @@
 #include <atomic>
 
 // @f4 0x141f8f200
-namespace ns_hclTransformSetDefinition_ctor_void {
+namespace ns_hclTransformSetDefinition_ctor {
 // src: RTTI (??_7hclTransformSetDefinition@@6B@ at 0x142e8ec08)
 extern "C" void hkStringPtr_ctor_char(void* string, const char* text);
 
@@ -26,7 +26,7 @@ hclTransformSetDefinition::hclTransformSetDefinition()
     hkStringPtr_ctor_char(&name, "Unnamed");
     memset(&link, 0, sizeof(link));
 }
-}   // namespace ns_hclTransformSetDefinition_ctor_void
+}   // namespace ns_hclTransformSetDefinition_ctor
 
 // @f4 0x141f8f240
 namespace ns_hclTransformSetDefinition_checkTransformSetValidity {
@@ -36,8 +36,8 @@ struct hkOstream
 };
 
 void hkErrStream_ctor(hkOstream* stream, char* buffer, int size) throw();
-hkOstream* hkOstream_operator_shl_hkOStream_2(hkOstream* stream, const char* text) throw();
-hkOstream* hkOstream_operator_shl_u_int(hkOstream* stream, int value) throw();
+hkOstream* hkOstream_operator_shl_char_2(hkOstream* stream, const char* text) throw();
+hkOstream* hkOstream_operator_shl_uint(hkOstream* stream, int value) throw();
 void hkError_messageWarning(uint32_t id, const char* message, const char* file, int line) throw();
 void hkErrStream_dtor(hkOstream* stream) throw();
 
@@ -74,7 +74,7 @@ hkBool hclTransformSetDefinition::checkTransformSetValidity(const TransformInput
         char buffer[0x200];
         hkOstream stream;
         hkErrStream_ctor(&stream, buffer, 0x200);
-        hkOstream_operator_shl_hkOStream_2(hkOstream_operator_shl_u_int(hkOstream_operator_shl_hkOStream_2(hkOstream_operator_shl_u_int(hkOstream_operator_shl_hkOStream_2(&stream, "Invalid number of transforms ("), actual),
+        hkOstream_operator_shl_char_2(hkOstream_operator_shl_uint(hkOstream_operator_shl_char_2(hkOstream_operator_shl_uint(hkOstream_operator_shl_char_2(&stream, "Invalid number of transforms ("), actual),
                                     "). Expected "), numTransforms), " transforms.");
         hkError_messageWarning(0xc1014116, buffer, "TransformSet\\hclTransformSetDefinition.cpp", 0x1e);
         hkErrStream_dtor(&stream);

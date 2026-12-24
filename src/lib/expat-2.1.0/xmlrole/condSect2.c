@@ -49,7 +49,7 @@ enum {
     XML_TOK_PROLOG_S = 15
 };
 
-int externalSubset1_2(PROLOG_STATE *state, int tok, const char *ptr, const char *end, const struct encoding *enc);  /* externalSubset1 */
+int externalSubset1(PROLOG_STATE *state, int tok, const char *ptr, const char *end, const struct encoding *enc);  /* externalSubset1 */
 int xmlrole_common(PROLOG_STATE *state, int tok);  /* common */
 
 /* src: Expat 2.1.0 xmlrole.c */
@@ -63,7 +63,7 @@ int condSect2(PROLOG_STATE *state,
   case XML_TOK_PROLOG_S:
     return XML_ROLE_NONE;
   case XML_TOK_OPEN_BRACKET:
-    state->handler = externalSubset1_2;
+    state->handler = externalSubset1;
     return XML_ROLE_IGNORE_SECT;
   }
   return xmlrole_common(state, tok);

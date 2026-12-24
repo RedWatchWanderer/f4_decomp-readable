@@ -1,4 +1,5 @@
 // Functions of game/interface/Inventory3DManager in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -12,13 +13,14 @@
 #include "BSFixedString.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
-#include <stdint.h>
 #include <string.h>
+#include <xmmintrin.h>
+#include <stdint.h>
 #include <type_traits>
 #include "MemoryManager.h"
 
 // @f4 0x141289b70
-namespace ns_lambda_3917b636_operator_call_Inventory3DManager {
+namespace ns_Inventory3DManager_lambda_3917b636_operator_call {
 // Object whose first word keys the handle it owns.
 struct HandleOwner
 {
@@ -29,24 +31,24 @@ struct HandleOwner
 struct HandleEntry;
 
 // The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* BSTSingletonSDMBase_pinstanceS_4;
+extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* table, void* entry, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool lambda_3917b636_operator_call_Inventory3DManager(HandleOwner* owner, void** handle)
+bool Inventory3DManager_lambda_3917b636_operator_call(HandleOwner* owner, void** handle)
 {
     void* entry = *handle;
     if (entry)
     {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper((char*)BSTSingletonSDMBase_pinstanceS_4 + 0x200, entry, owner->key);
+        BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, entry, owner->key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_Inventory3DManager
+}   // namespace ns_Inventory3DManager_lambda_3917b636_operator_call
 
 // @f4 0x141289c00
-namespace ns_lambda_4b841932_operator_call_Inventory3DManager {
+namespace ns_Inventory3DManager_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -58,27 +60,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b841932_operator_call_Inventory3DManager(void* context, Entry** item)
+bool Inventory3DManager_lambda_4b841932_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_Inventory3DManager
+}   // namespace ns_Inventory3DManager_lambda_4b841932_operator_call
 
 // @f4 0x141289c70
-namespace ns_BaseLoadedInventoryModel_ctor_TESForm_TESBoundObject_NiPointer_NiAVObject_float {
+namespace ns_BaseLoadedInventoryModel_ctor_TESForm {
 struct Object;
 struct Object2;
 struct Object3;
@@ -115,16 +117,16 @@ struct Object4
 };
 
 
-extern void* BSTSingletonSDMBase_pinstanceS_21;
+extern void* BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
 unsigned char TESForm_IsCreated(void*, void*, void*, void*);
 void BGSCreatedObjectManager_IncrementRef(void*, void*);
 
-void* BaseLoadedInventoryModel_ctor_TESForm_TESBoundObject_NiPointer_NiAVObject_float(Object* apArg1, Object2* apArg2, void* apArg3, Object3* apArg4, float apArg5)
+void* BaseLoadedInventoryModel_ctor_TESForm(Object* apArg1, Object2* apArg2, void* apArg3, Object3* apArg4, float apArg5)
 {
     apArg1->m0 = apArg2;
     if ((apArg2 != 0 && (TESForm_IsCreated(apArg2, apArg2, apArg3, apArg4)) != 0) && apArg2->m1a == 0x30)
     {
-        BGSCreatedObjectManager_IncrementRef(BSTSingletonSDMBase_pinstanceS_21, apArg2);
+        BGSCreatedObjectManager_IncrementRef(BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager, apArg2);
     }
     apArg1->m8 = apArg3;
     apArg1->m10 = apArg4->m0;
@@ -144,7 +146,7 @@ void* BaseLoadedInventoryModel_ctor_TESForm_TESBoundObject_NiPointer_NiAVObject_
     apArg1->m28 = 0x7f7fffff;
     return apArg1;
 }
-}   // namespace ns_BaseLoadedInventoryModel_ctor_TESForm_TESBoundObject_NiPointer_NiAVObject_float
+}   // namespace ns_BaseLoadedInventoryModel_ctor_TESForm
 
 // @f4 0x141289d20
 namespace ns_BaseLoadedInventoryModel_dtor {
@@ -184,7 +186,7 @@ struct Type3_0
 	unsigned char u1a;
 };
 
-extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_21;
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
 unsigned char TESForm_IsCreated(Type3_0*);
 void BGSCreatedObjectManager_DecrementRef(unsigned __int64, Type3_0*);
 
@@ -214,7 +216,7 @@ void BaseLoadedInventoryModel_dtor(Object* apThis)
 	{
 	if (v2->u1a == 0x30)
 	{
-	BGSCreatedObjectManager_DecrementRef(BSTSingletonSDMBase_pinstanceS_21, v2);
+	BGSCreatedObjectManager_DecrementRef(BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager, v2);
 	return;
 	}
 	}
@@ -436,12 +438,12 @@ extern uint8_t * nsInventory3DManager_Active3DManagers_pTerminator;
 extern int64_t nsInventory3DManager_Active3DManagers_pTable;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-extern int64_t * BSTSingletonSDMBase_pinstanceS_4;
-extern int64_t * BSTSingletonSDMBase_pinstanceS_16;
-extern int64_t * BSTSingletonSDMBase_pinstanceS_23;
+extern int64_t * BSTSingletonSDMBase_pinstanceS_BSModelDB;
+extern int64_t * BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
+extern int64_t * BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
 void BGSInventoryItem_dtor(uint8_t *);
-void BSTScatterTableBase_dtor_TESScriptFunctions_Console_2(uint8_t *);
+void BSTScatterTableBase_dtor_BSFixedString_BSTSetKeyValuePolicy(uint8_t *);
 void BSTArray_LoadedInventoryModel_BSTArrayHeapAllocator_DestructItems(uint8_t *, uint32_t, uint32_t);
 
 void BSTArrayBase_dtor(uint8_t *);
@@ -487,10 +489,10 @@ void Inventory3DManager_dtor(uint8_t *self)
             } while (_Dst != (int64_t *)nsInventory3DManager_Active3DManagers_pTerminator);
         }
     }
-    (*(void (**)(int64_t *))(*BSTSingletonSDMBase_pinstanceS_16 + 0x10))(BSTSingletonSDMBase_pinstanceS_16);
-    (*(void (**)(int64_t *))(*BSTSingletonSDMBase_pinstanceS_4 + 0x10))(BSTSingletonSDMBase_pinstanceS_4);
-    (*(void (**)(int64_t *))(*BSTSingletonSDMBase_pinstanceS_23 + 0x10))(BSTSingletonSDMBase_pinstanceS_23);
-    BSTScatterTableBase_dtor_TESScriptFunctions_Console_2 ((uint8_t *)(self + 0xf8));
+    (*(void (**)(int64_t *))(*BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x10))(BSTSingletonSDMBase_pinstanceS_BSMaterialDB);
+    (*(void (**)(int64_t *))(*BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x10))(BSTSingletonSDMBase_pinstanceS_BSModelDB);
+    (*(void (**)(int64_t *))(*BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x10))(BSTSingletonSDMBase_pinstanceS_BSTextureDB);
+    BSTScatterTableBase_dtor_BSFixedString_BSTSetKeyValuePolicy ((uint8_t *)(self + 0xf8));
     BGSInventoryItem_dtor((uint8_t *)(self + 200));
     BSFixedString_dtor((uint8_t *)(self + 0xc0));
     v3 = *(uint8_t **)(self + 0xb8);
@@ -531,7 +533,7 @@ extern float fInventory3DItemScreenPosY_uValue_str;
 extern uint64_t pPlayer_2;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t MemoryManager_Instance_uiinitFence[];
-uint8_t* BSTSmartPointer_operator_assign_ExtraDataList_TESDataHandler(uint8_t*, uint8_t*);
+uint8_t* BSTSmartPointer_operator_assign_ExtraDataList_BSTSmartPointerIntrusiveRefCount_TESDataHandler_2(uint8_t*, uint8_t*);
 uint8_t* TESObjectREFR_ctor(uint8_t*);
 uint8_t* MemoryManager_Allocate(uint8_t*, uint64_t, uint32_t, bool);
 void TESForm_SetTemporary(uint8_t*);
@@ -564,7 +566,7 @@ void Inventory3DManager_Begin3D(uint8_t* self)
     *(uint64_t*)(self + 0xb0) = (uint64_t)v0;
     TESForm_SetTemporary(v0);
     TESObjectREFR_SetOwner((uint8_t*)*(uint64_t*)(self + 0xb0), (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)pPlayer_2 + 0xe0));
-    BSTSmartPointer_operator_assign_ExtraDataList_TESDataHandler((self + 0xb8), (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0xb0) + 0x100));
+    BSTSmartPointer_operator_assign_ExtraDataList_BSTSmartPointerIntrusiveRefCount_TESDataHandler_2((self + 0xb8), (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0xb0) + 0x100));
     *(uint64_t*)(self + 0x124) = (uint64_t)0;
     *(uint8_t*)(self + 0x139) = (uint8_t)0x0;
 }
@@ -649,11 +651,11 @@ struct Inventory3DManager
 };
 
 extern "C" void BGSInventoryItem_dtor(BGSInventoryItem* item);
-extern "C" void BGSInventoryItem_operator_assign_BGSInventoryItem_2(BGSInventoryItem* item, const BGSInventoryItem* source);
+extern "C" void BGSInventoryItem_operator_assign_2(BGSInventoryItem* item, const BGSInventoryItem* source);
 extern "C" ExtraDataList* BGSInventoryItem_GetExtraDataAt(BGSInventoryItem* item, unsigned int extraIndex);
 extern "C" InventoryItemStack* BGSInventoryItem_GetStackAt(BGSInventoryItem* item, unsigned int extraIndex);
 extern "C" void LoadedInventoryModel_Update(LoadedInventoryModel* model);
-extern "C" void Inventory3DManager_LoadInventoryItem_TESForm_ExtraDataList_u_int(Inventory3DManager* manager, TESForm* item, const ExtraDataList* extraData, unsigned int count);
+extern "C" void Inventory3DManager_LoadInventoryItem_TESForm(Inventory3DManager* manager, TESForm* item, const ExtraDataList* extraData, unsigned int count);
 extern "C" void Inventory3DManager_ClearModel(Inventory3DManager* manager);
 extern "C" void Inventory3DManager_FinishItemLoadTask(Inventory3DManager* manager);
 extern "C" void NiAVObject_Update(NiAVObject* object, NiUpdateData* update);
@@ -681,10 +683,10 @@ void Inventory3DManager::Display()
         Inventory3DManager_ClearModel(this);
         unsigned int uiCount = BGSInventoryItem_GetStackAt(&QueuedDisplayItem, uiItemExtraIndex)->uiCount;
         const ExtraDataList* ExtraDataAt = BGSInventoryItem_GetExtraDataAt(&QueuedDisplayItem, uiItemExtraIndex);
-        Inventory3DManager_LoadInventoryItem_TESForm_ExtraDataList_u_int(this, pItemBase, ExtraDataAt, uiCount);
+        Inventory3DManager_LoadInventoryItem_TESForm(this, pItemBase, ExtraDataAt, uiCount);
         BGSInventoryItem clearedItem = { reinterpret_cast<void*>(static_cast<unsigned __int64>(zero)),
                                          reinterpret_cast<void*>(static_cast<unsigned __int64>(zero)) };
-        BGSInventoryItem_operator_assign_BGSInventoryItem_2(&QueuedDisplayItem, &clearedItem);
+        BGSInventoryItem_operator_assign_2(&QueuedDisplayItem, &clearedItem);
         BGSInventoryItem_dtor(&clearedItem);
         uiItemExtraIndex = zero;
         pItemBase = reinterpret_cast<TESForm*>(static_cast<unsigned __int64>(zero));
@@ -813,7 +815,7 @@ class BGSCreatedObjectManager {
 public:
     void DecrementRef(class AlchemyItem *apAlchItem);
 };
-extern BGSCreatedObjectManager *BSTSingletonSDMBase_pinstanceS_21;
+extern BGSCreatedObjectManager *BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
 extern bool TESForm_IsCreated(const TESForm *self);
 
 namespace Interface3D {
@@ -845,7 +847,7 @@ struct LoadedInventoryModel {
             spModel->DecRefCount();
         TESForm *item = pItemBase;
         if (item && TESForm_IsCreated(item) && item->cFormType == 0x30)
-            BSTSingletonSDMBase_pinstanceS_21->DecrementRef(reinterpret_cast<AlchemyItem *>(item));
+            BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager->DecrementRef(reinterpret_cast<AlchemyItem *>(item));
     }
 };
 
@@ -959,7 +961,7 @@ public:
     const BGSInventoryItem* RequestInventoryItem(const unsigned int& handle) const;
 };
 
-extern "C" BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_49;
+extern "C" BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 void* GetIndexedStackNodeValue(const void* item, unsigned int index);
 
 class InventoryUserUIInterfaceEntry {
@@ -1007,7 +1009,7 @@ public:
     template <class Function>
     void ForEachSelectedStack(Function& function) const
     {
-        const BGSInventoryItem* item = BSTSingletonSDMBase_pinstanceS_49->RequestInventoryItem(hInvHandle);
+        const BGSInventoryItem* item = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(hInvHandle);
         if (item) {
             SelectedStackVisitor<Function> visit = {usStackIndexA, function, 0, 0};
             item->ForEachStack(visit);
@@ -1036,7 +1038,7 @@ public:
 // src: PC_PDB_2019 0x14128a810
 void Inventory3DManager::LoadInventoryItem(const InventoryUserUIInterfaceEntry& arEntry)
 {
-    const BGSInventoryItem* item = BSTSingletonSDMBase_pinstanceS_49->RequestInventoryItem(arEntry.hInvHandle);
+    const BGSInventoryItem* item = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(arEntry.hInvHandle);
     if (item) {
         short count = 0;
         const ExtraDataList* pextra = nullptr;
@@ -1050,6 +1052,1316 @@ void Inventory3DManager::LoadInventoryItem(const InventoryUserUIInterfaceEntry& 
     }
 }
 }   // namespace ns_Inventory3DManager_LoadInventoryItem_InventoryUserUIInterfaceEntry
+
+// @f4 0x14128b2a0
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_Inventory3DManager_Pan {
+#define NIPOINT3_SPECIAL_MEMBERS
+
+// A point or a direction on a plane.
+class NiPoint2
+{
+public:
+    NiPoint2() {}
+    NiPoint2(float a_x, float a_y) { x = a_x; y = a_y; }
+
+    float x;   // 0x00
+    float y;   // 0x04
+};
+
+// A sphere around a node.
+class NiBound
+{
+public:
+    NiBound() {}
+
+    NiPoint3 center;   // 0x00
+    union
+    {
+        float radius;             // 0x0C
+        unsigned int radiusBits;  // 0x0C
+    };
+};
+
+// Data the scene update carries down the node tree.  src: PC_PDB_2019 0x141ba3be0 takes it by reference
+class NiUpdateData
+{
+public:
+    NiUpdateData()
+    {
+        fTime = 0.0f;
+        unk08 = 0;
+        unk10 = 0;
+        unk18 = 0;
+    }
+
+    float fTime;                   // 0x00
+    float unk04;                   // 0x04
+    unsigned __int64 unk08;        // 0x08
+    unsigned __int64 unk10;        // 0x10
+    unsigned int unk18;            // 0x18
+};
+
+// A node of the scene graph that has a transform of its own.
+class NiAVObject
+{
+public:
+    void Update(NiUpdateData& a_data);   // src: PC_PDB_2019 0x141ba3be0
+
+    void* unk00;                   // 0x000
+    void* unk08;                   // 0x008
+    void* unk10;                   // 0x010
+    void* unk18;                   // 0x018
+    void* unk20;                   // 0x020
+    NiAVObject* pParent;           // 0x028
+    void* unk30;                   // 0x030
+    void* unk38;                   // 0x038
+    float unk40;                   // 0x040
+    float unk44;                   // 0x044
+    float unk48;                   // 0x048
+    float unk4C;                   // 0x04C
+    float unk50;                   // 0x050
+    float unk54;                   // 0x054
+    float unk58;                   // 0x058
+    float unk5C;                   // 0x05C
+    NiPoint3 m_kLocalTranslate;    // 0x060
+    float m_fLocalScale;           // 0x06C
+};
+
+// One item the inventory's 3D view has loaded.
+class LoadedInventoryModel
+{
+public:
+    void* unk00;                   // 0x000
+    void* unk08;                   // 0x008
+    NiAVObject* pObject;           // 0x010
+    float unk18;                   // 0x018
+    float unk1C;                   // 0x01C
+    float unk20;                   // 0x020
+    float unk24;                   // 0x024
+    float unk28;                   // 0x028
+    float unk2C;                   // 0x02C
+    float unk30;                   // 0x030
+    float unk34;                   // 0x034
+    float unk38;                   // 0x038
+    float unk3C;                   // 0x03C
+    void* unk40;                   // 0x040
+    void* unk48;                   // 0x048
+    void* unk50;                   // 0x050
+    void* unk58;                   // 0x058
+    void* unk60;                   // 0x060
+    void* unk68;                   // 0x068
+    void* unk70;                   // 0x070
+    void* unk78;                   // 0x078
+    void* unk80;                   // 0x080
+    void* unk88;                   // 0x088
+    void* unk90;                   // 0x090
+    void* unk98;                   // 0x098
+};
+
+// The engine's dynamic array over the heap allocator.
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    typedef uint32_t size_type;
+    size_type size() const { return (size_type)BSTArrayBase::size; }
+    bool empty() const { return BSTArrayBase::size == 0; }
+    T& operator[](size_type a_index) { return reinterpret_cast<T*>(Allocator::data)[a_index]; }
+    T& back() { return reinterpret_cast<T*>(Allocator::data)[(BSTArrayBase::size - 1)]; }
+};
+
+// The 3D view of the item shown by the inventory.
+class Inventory3DManager
+{
+public:
+    void Pan(const NiPoint2& arDelta);   // src: PC_PDB_2019 0x14128b2a0
+
+    void* unk00;                              // 0x000
+    void* unk08;                              // 0x008
+    void* unk10;                              // 0x010
+    void* unk18;                              // 0x018
+    void* unk20;                              // 0x020
+    void* unk28;                              // 0x028
+    BSTArray<LoadedInventoryModel> LoadedModelsA;   // 0x030
+};
+
+// A node's bound in world space.
+namespace nsInventory3DManager
+{
+    void CalcWorldBound(NiAVObject* a_object, NiBound& a_bound);   // src: PC_PDB_2019 0x14128e9b0
+}
+
+extern NiPoint3 NiPoint3_ZERO;          // the origin
+
+// The smaller and the larger of two values.
+template <class T> inline T Min(T a_a, T a_b) { return a_a <= a_b ? a_a : a_b; }
+template <class T> inline T Max(T a_a, T a_b) { return a_b > a_a ? a_b : a_a; }
+
+// src: PC_PDB_2019 0x14128b2a0
+void Inventory3DManager::Pan(const NiPoint2& arDelta)
+{
+    if (LoadedModelsA.empty())
+        return;
+    LoadedInventoryModel& model = LoadedModelsA.back();
+    NiAVObject* pObject = model.pObject;
+    if (!pObject)
+        return;
+    NiBound bound;
+    bound.radiusBits = 0;
+    bound.center = NiPoint3_ZERO;
+    nsInventory3DManager::CalcWorldBound(pObject, bound);
+
+    // Move the item by the stick, scaled by its size; the height does not change.
+    NiAVObject* p = model.pObject;
+    float fX = bound.radius * arDelta.x + p->m_kLocalTranslate.x;
+    float fZ = bound.radius * arDelta.y + p->m_kLocalTranslate.z;
+    NiPoint3 kPos(fX, p->m_kLocalTranslate.y, fZ);
+
+    // Keep the item inside the area it may occupy.
+    kPos.x = Max(kPos.x, model.unk18 - (bound.center.x - model.pObject->m_kLocalTranslate.x));
+    kPos.x = Min(kPos.x, model.unk20 - (bound.center.x - model.pObject->m_kLocalTranslate.x));
+    kPos.z = Max(kPos.z, model.unk1C);
+    kPos.z = Min(kPos.z, model.unk24);
+
+    NiPoint3& kT = model.pObject->m_kLocalTranslate;
+    kT.z = kPos.z;
+    kT.x = kPos.x;
+    kT.y = kPos.y;
+    model.pObject->Update(NiUpdateData());
+}
+}   // namespace ns_Inventory3DManager_Pan
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
+
+// @f4 0x14128b3d0
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_Inventory3DManager_Zoom {
+#define NIPOINT3_SPECIAL_MEMBERS
+
+// Data the scene update carries down the node tree.  src: PC_PDB_2019 0x141ba3be0 takes it by reference
+class NiUpdateData
+{
+public:
+    NiUpdateData()
+    {
+        fTime = 0.0f;
+        unk08 = 0;
+        unk10 = 0;
+        unk18 = 0;
+    }
+
+    float fTime;                   // 0x00
+    float unk04;                   // 0x04
+    unsigned __int64 unk08;        // 0x08
+    unsigned __int64 unk10;        // 0x10
+    unsigned int unk18;            // 0x18
+};
+
+// A node of the scene graph that has a transform of its own.
+class NiAVObject
+{
+public:
+    void Update(NiUpdateData& a_data);   // src: PC_PDB_2019 0x141ba3be0
+
+    void* unk00;                   // 0x000
+    void* unk08;                   // 0x008
+    void* unk10;                   // 0x010
+    void* unk18;                   // 0x018
+    void* unk20;                   // 0x020
+    NiAVObject* pParent;           // 0x028
+    void* unk30;                   // 0x030
+    void* unk38;                   // 0x038
+    float unk40;                   // 0x040
+    float unk44;                   // 0x044
+    float unk48;                   // 0x048
+    float unk4C;                   // 0x04C
+    float unk50;                   // 0x050
+    float unk54;                   // 0x054
+    float unk58;                   // 0x058
+    float unk5C;                   // 0x05C
+    NiPoint3 m_kLocalTranslate;    // 0x060
+    float m_fLocalScale;           // 0x06C
+};
+
+// One item the inventory's 3D view has loaded.
+class LoadedInventoryModel
+{
+public:
+    void* unk00;                   // 0x000
+    void* unk08;                   // 0x008
+    NiAVObject* pObject;           // 0x010
+    float unk18;                   // 0x018
+    float unk1C;                   // 0x01C
+    float unk20;                   // 0x020
+    float unk24;                   // 0x024
+    float unk28;                   // 0x028
+    float unk2C;                   // 0x02C
+    float unk30;                   // 0x030
+    float unk34;                   // 0x034
+    float unk38;                   // 0x038
+    float unk3C;                   // 0x03C
+    void* unk40;                   // 0x040
+    void* unk48;                   // 0x048
+    void* unk50;                   // 0x050
+    void* unk58;                   // 0x058
+    void* unk60;                   // 0x060
+    void* unk68;                   // 0x068
+    void* unk70;                   // 0x070
+    void* unk78;                   // 0x078
+    void* unk80;                   // 0x080
+    void* unk88;                   // 0x088
+    void* unk90;                   // 0x090
+    void* unk98;                   // 0x098
+};
+
+// The engine's dynamic array over the heap allocator.
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    typedef uint32_t size_type;
+    size_type size() const { return (size_type)BSTArrayBase::size; }
+    bool empty() const { return BSTArrayBase::size == 0; }
+    T& operator[](size_type a_index) { return reinterpret_cast<T*>(Allocator::data)[a_index]; }
+    T& back() { return reinterpret_cast<T*>(Allocator::data)[(BSTArrayBase::size - 1)]; }
+};
+
+// The 3D view of the item shown by the inventory.
+class Inventory3DManager
+{
+public:
+    void Zoom(float aDelta);   // src: PC_PDB_2019 0x14128b3d0
+
+    void* unk00;                              // 0x000
+    void* unk08;                              // 0x008
+    void* unk10;                              // 0x010
+    void* unk18;                              // 0x018
+    void* unk20;                              // 0x020
+    void* unk28;                              // 0x028
+    BSTArray<LoadedInventoryModel> LoadedModelsA;   // 0x030
+};
+
+// src: PC_PDB_2019 0x14128b3d0
+void Inventory3DManager::Zoom(float aDelta)
+{
+    if (LoadedModelsA.empty())
+        return;
+    LoadedInventoryModel& model = LoadedModelsA.back();
+    if (!model.pObject)
+        return;
+    NiAVObject* pObject = model.pObject;
+
+    // Move the item up or down by the zoom amount, scaled like the item itself.
+    NiPoint3& kTranslate = pObject->m_kLocalTranslate;
+    NiPoint3 kPos = kTranslate;
+    kPos.y += aDelta * pObject->m_fLocalScale;
+    kTranslate = kPos;
+
+    NiUpdateData update;
+    pObject->Update(update);
+}
+}   // namespace ns_Inventory3DManager_Zoom
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
+
+// @f4 0x14128b450
+namespace ns_Inventory3DManager_GetModelAvailable {
+struct Object;
+
+struct Object
+{
+	char pad00[0x40];
+	unsigned int u40;
+	char pad44[0x64];
+	unsigned __int64 ua8;
+	char padb0[0x88];
+	unsigned char u138;
+};
+
+unsigned char Inventory3DManager_GetModelAvailable(Object* apThis)
+{
+	if (!apThis->ua8)
+	{
+	if (apThis->u40)
+	{
+	if (!apThis->u138)
+	{
+	return 1;
+	}
+	}
+	}
+	return 0;
+}
+}   // namespace ns_Inventory3DManager_GetModelAvailable
+
+// @f4 0x14128b480
+namespace ns_Inventory3DManager_GetModelTranslate {
+extern NiPoint3 NiPoint3_ZERO;
+
+struct PathNode {
+    uint8_t unk00[0xa0];
+    NiPoint3 worldTranslate;
+};
+
+struct PathStage {
+    uint64_t unk00;
+    uint64_t unk08;
+    PathNode* node;
+    uint8_t unk18[0x88];
+};
+
+struct StageArray {
+    bool empty() const { return size == 0; }
+    const PathStage& back() const { return data[size - 1]; }
+
+    PathStage* data;
+    uint64_t capacity;
+    uint32_t size;
+};
+
+struct PathFollower {
+    NiPoint3 Inventory3DManager_GetModelTranslate() const;
+
+    uint8_t unk00[0x30];
+    StageArray stages;
+    uint8_t unk48[0x60];
+    void* override;
+    uint8_t unkb0[0x88];
+    bool finished;
+};
+
+// The last stage's node position, or the zero point when overridden, empty or finished.
+NiPoint3 PathFollower::Inventory3DManager_GetModelTranslate() const {
+    const NiPoint3* position;
+    if (!override && !stages.empty() && !finished) {
+        position = &stages.back().node->worldTranslate;
+    } else {
+        position = &NiPoint3_ZERO;
+    }
+    return *position;
+}
+}   // namespace ns_Inventory3DManager_GetModelTranslate
+
+// @f4 0x14128b4f0
+namespace ns_Inventory3DManager_GetModelRotation {
+struct Matrix3
+{
+    __m128 m0; // +0x0
+    __m128 m10; // +0x10
+    __m128 m20; // +0x20
+};
+
+struct CountHolder
+{
+    volatile int value; // +0x0
+};
+
+struct CountPlain
+{
+    int value; // +0x0
+};
+
+extern Matrix3 NiMatrix3_IDENTITY;
+
+Matrix3* Inventory3DManager_GetModelRotation(void* self, Matrix3* result)
+{
+    CountPlain* plain = (CountPlain*)((uint8_t*)self + 0x40);
+    CountHolder* count = (CountHolder*)((uint8_t*)self + 0x40);
+    const Matrix3* matrix;
+    if (*(void**)((uint8_t*)self + 0xa8) == 0 && plain->value != 0 && *((uint8_t*)self + 0x138) == 0)
+    {
+        unsigned int index = (unsigned int)count->value - 1;
+        uint8_t* data = *(uint8_t**)((uint8_t*)self + 0x30);
+        uint8_t* element = data + (uint64_t)index * 0xa0;
+        void* model = *(void**)(element + 0x10);
+        matrix = (const Matrix3*)((uint8_t*)model + 0x70);
+    }
+    else
+    {
+        matrix = &NiMatrix3_IDENTITY;
+    }
+    _mm_store_ps((float*)result, _mm_load_ps((const float*)matrix));
+    _mm_store_ps((float*)((uint8_t*)result + 0x10), _mm_load_ps((const float*)((uint8_t*)matrix + 0x10)));
+    _mm_store_ps((float*)((uint8_t*)result + 0x20), _mm_load_ps((const float*)((uint8_t*)matrix + 0x20)));
+    return result;
+}
+}   // namespace ns_Inventory3DManager_GetModelRotation
+
+// @f4 0x14128b560
+namespace ns_Inventory3DManager_GetModelInitialRotation {
+// A matrix row. Assignment goes through the by-value setter: the game copies the first component through a general
+// register and the other three through SSE registers, which is how this forwarding compiles.
+class NiPoint4
+{
+public:
+    NiPoint4& operator=(const NiPoint4& src)
+    {
+        Set(src.x, src.y, src.z, src.w);
+        return *this;
+    }
+
+    void Set(float fX, float fY, float fZ, float fW)
+    {
+        x = fX;
+        y = fY;
+        z = fZ;
+        w = fW;
+    }
+
+    float x;
+    float y;
+    float z;
+    float w;
+};
+
+class NiMatrix3
+{
+public:
+    NiPoint4 m_pEntry[3];
+};
+
+class NiTransform
+{
+public:
+    NiMatrix3 m_Rotate;
+    NiPoint3 m_Translate;
+    float m_fScale;
+};
+
+struct LoadedInventoryModel;
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+};
+
+class BSInputEventUser
+{
+public:
+    virtual ~BSInputEventUser();
+
+    bool bInputEventHandlingEnabled;
+};
+
+class Inventory3DManager : public BSInputEventUser
+{
+public:
+    void GetModelInitialRotation(NiMatrix3& arMatrix);
+
+    bool bUseBoundForScale : 1;
+    bool bStartedZoomThisFrame : 1;
+    bool bUseStoredModelPosition : 1;
+    bool bRotating : 1;
+    bool bModelPositionInScreenCoords : 1;
+    bool bCenterOnBoundCenter : 1;
+    NiPoint3 ModelPosition;
+    float ModelScale;
+    void* unk28;
+    BSTArray<LoadedInventoryModel, BSTArrayHeapAllocator> LoadedModelsA;
+    NiPoint3 InitialPosition;
+    NiPoint3 StoredPostion;
+    NiMatrix3 InitialRotation;
+};
+
+// src: PC_PDB_2019 0x14128b560
+void Inventory3DManager::GetModelInitialRotation(NiMatrix3& arMatrix)
+{
+    arMatrix = InitialRotation;
+}
+}   // namespace ns_Inventory3DManager_GetModelInitialRotation
+
+// @f4 0x14128b5e0
+namespace ns_Inventory3DManager_GetModelScale {
+extern const float real_3f800000; // 1.0
+
+struct Data
+{
+    uint8_t unk00[0x6c];
+    float   value; // 0x6c
+};
+
+// A 0xa0-byte entry.
+struct Entry
+{
+    uint8_t         unk00[0x10];
+    Data* data; // 0x10
+    uint8_t         unk18[0x88];
+};
+
+struct Object
+{
+    float Inventory3DManager_GetModelScale() const;
+
+    uint8_t          unk000[0x30];
+
+    // A BSTArray of entries.
+    struct Array
+    {
+        bool             empty() const { return size == 0; }
+        Entry& back() const { return data[size - 1]; }
+
+        Entry* data;     // 0x30
+        uint32_t         capacity; // 0x38
+        uint32_t         pad3C;
+        uint32_t         size;     // 0x40
+    } entries;
+    uint8_t          unk048[0x60];
+    void*            unkA8;   // 0xa8
+    uint8_t          unk0B0[0x88];
+    bool             unk138;  // 0x138
+};
+
+// The last entry's value, or 1 when there is none or the object is busy.
+float Object::Inventory3DManager_GetModelScale() const
+{
+    if (unkA8 || entries.empty() || unk138)
+    {
+        return real_3f800000;
+    }
+    return entries.back().data->value;
+}
+}   // namespace ns_Inventory3DManager_GetModelScale
+
+// @f4 0x14128b630
+namespace ns_Inventory3DManager_SetModelScreenPosition {
+// Inventory3DManager  // src: PDB 1.10.155
+struct Inventory3DManager
+{
+    unsigned char pad0[0x10];
+    signed char bUseBoundForScale : 1;
+    signed char bStartedZoomThisFrame : 1;
+    signed char bUseStoredModelPosition : 1;
+    signed char bRotating : 1;
+    signed char bModelPositionInScreenCoords : 1;
+    signed char bCenterOnBoundCenter : 1;
+    NiPoint3 ModelPosition;
+};
+
+// Inventory3DManager::SetModelScreenPosition  // src: PDB 1.10.155
+void Inventory3DManager_SetModelScreenPosition(Inventory3DManager* self, const NiPoint3* arPosition, bool abScreenCoords)
+{
+    NiPoint3* pos = &self->ModelPosition;
+    pos->x = arPosition->x;
+    pos->y = arPosition->y;
+    pos->z = arPosition->z;
+    self->bModelPositionInScreenCoords = abScreenCoords;
+}
+}   // namespace ns_Inventory3DManager_SetModelScreenPosition
+
+// @f4 0x14128b660
+namespace ns_Inventory3DManager_SetModelScale {
+struct Self {
+    void* f000; void* f008; void* f010; void* f018;
+    float value;
+};
+
+// src: reasoned - float accessor at offset 0x20
+void Inventory3DManager_SetModelScale(Self* self, float value)
+{
+    self->value = value;
+}
+}   // namespace ns_Inventory3DManager_SetModelScale
+
+// @f4 0x14128b670
+namespace ns_Inventory3DManager_EnableRendering {
+namespace Interface3D {
+    class Renderer {
+    public:
+        uint8_t pad0[0x4d];
+        unsigned char m4d;
+    };
+}
+
+struct ScatterTable {
+    uint32_t pad0;
+    uint32_t size;
+    uint32_t capacity;
+    uint8_t padc[0x14];
+    void* table;
+};
+
+class Inventory3DManager {
+public:
+    uint8_t pad0[0xc0];
+    BSFixedString rendererName;
+    uint8_t padC8[0x30];
+    ScatterTable scatter;
+};
+
+extern unsigned char Inventory3DManager_AllRenderingDisabled;
+
+void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
+void BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_BSTSetKeyValuePolicy(void*, void*, uint32_t, const BSFixedString*, void*);
+Interface3D::Renderer* Interface3D_Renderer_GetByName(const BSFixedString*);
+
+void Inventory3DManager_EnableRendering(Inventory3DManager* pThis, const BSFixedString& aUserID) {
+    uint8_t result;
+    __declspec(align(16)) uint32_t uiHash;
+    ScatterTable& users = pThis->scatter;
+    BSCRC32_GenerateCRC_uint64(&uiHash, (uint64_t)aUserID.pData, 0);
+    BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_BSTSetKeyValuePolicy(&users, users.table, uiHash, &aUserID, &result);
+    Interface3D::Renderer* pRenderer = Interface3D_Renderer_GetByName(&pThis->rendererName);
+    if (pRenderer != 0) {
+        unsigned char enabled;
+        if (Inventory3DManager_AllRenderingDisabled != 0 || (users.size - users.capacity) != 0) {
+            enabled = 0;
+        } else {
+            enabled = 1;
+        }
+        pRenderer->m4d = enabled;
+    }
+}
+}   // namespace ns_Inventory3DManager_EnableRendering
+
+// @f4 0x14128b720
+namespace ns_Inventory3DManager_DisableRendering {
+class BSFixedString {
+public:
+    const void* pData;
+};
+
+struct BSTSetKeyValuePolicy;
+template <class K> struct BSTScatterTableDefaultHashPolicy;
+template <class K, class V, class P> struct BSTScatterTableEntry;
+template <class E> struct BSTScatterTableHeapAllocator;
+template <class K, class V, class KVP, class Hash, class Alloc, unsigned int N> struct BSTScatterTableTraits;
+
+template <class Traits>
+struct BSTScatterTableBase {
+protected:
+    bool SetAtIfNotPresentImpl(const BSFixedString& arKey, const BSFixedString& arValue);
+
+public:
+    uint32_t uiPad00;           // 0x00
+    uint32_t uiSize;            // 0x04 (capacity)
+    uint32_t uiFree;            // 0x08
+};
+
+typedef BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSFixedString, BSTSetKeyValuePolicy,
+    BSTScatterTableDefaultHashPolicy<BSFixedString>,
+    BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSFixedString, BSTSetKeyValuePolicy> >, 8> >
+    FixedStringTableBase;
+
+struct FixedStringSet : FixedStringTableBase {
+    bool Insert(const BSFixedString& arKey) { return SetAtIfNotPresentImpl(arKey, arKey); }
+    bool IsEmpty() const { return uiSize - uiFree == 0; }
+};
+
+extern bool Inventory3DManager_AllRenderingDisabled;
+
+namespace Interface3D {
+class Renderer {
+public:
+    static Renderer* GetByName(const BSFixedString& arName);
+
+    void SetEnabled(bool abEnabled) { bEnabled = abEnabled; }
+
+    uint8_t unk00[0x4d];
+    bool bEnabled;              // 0x4d
+};
+}
+
+class Inventory3DManager {
+public:
+    void DisableRendering(const BSFixedString& aUserID);
+
+    void UpdateRendererEnabled()
+    {
+        Interface3D::Renderer* renderer = Interface3D::Renderer::GetByName(str3DRendererName);
+        if (renderer)
+            renderer->SetEnabled(!Inventory3DManager_AllRenderingDisabled && DisableRendererUsers.IsEmpty());
+    }
+
+    uint8_t unk00[0xc0];
+    BSFixedString str3DRendererName;    // 0xc0
+    uint8_t unkC8[0x28];
+    uint64_t unkF0;                     // 0xf0
+    FixedStringSet DisableRendererUsers; // 0xf8
+};
+
+// src: PC_PDB_2019 0x14128b720
+void Inventory3DManager::DisableRendering(const BSFixedString& aUserID)
+{
+    DisableRendererUsers.Insert(aUserID);
+    UpdateRendererEnabled();
+}
+}   // namespace ns_Inventory3DManager_DisableRendering
+
+// @f4 0x14128b790
+namespace ns_Inventory3DManager_UpdateRenderingEnable {
+struct Target
+{
+	char pad00[0x4d];
+	uint8_t flag;               // 0x4d
+};
+
+struct Obj
+{
+	char pad00[0xc0];
+	char sub[0x3c];             // 0xc0
+	uint32_t a;                 // 0xfc
+	uint32_t b;                 // 0x100
+};
+
+extern uint8_t Inventory3DManager_AllRenderingDisabled;
+
+Target* Interface3D_Renderer_GetByName(void* sub);
+
+void Inventory3DManager_UpdateRenderingEnable(Obj* self)
+{
+	Target* t = Interface3D_Renderer_GetByName(self->sub);
+	if (t) {
+		bool v = !Inventory3DManager_AllRenderingDisabled && self->a - self->b == 0;
+		t->flag = v;
+	}
+}
+}   // namespace ns_Inventory3DManager_UpdateRenderingEnable
+
+// @f4 0x14128b7e0
+namespace ns_Inventory3DManager_SetAllRenderingDisabled {
+// The global input state.  src: reasoned name
+extern "C" char Inventory3DManager_AllRenderingDisabled;
+
+// The global handler object.  src: reasoned name
+extern "C" char nsInventory3DManager_Active3DManagers_at_8[];
+
+// Notifies the handler of the new state.  src: reasoned name
+extern "C" void BSTScatterTableBase_ForEachImpl_Inventory3DManager(void* aHandler, void** aFlag);
+
+// Stores the input mode and notifies the handler.
+// src: reasoned name
+void Inventory3DManager_SetAllRenderingDisabled(unsigned char a1)
+{
+    Inventory3DManager_AllRenderingDisabled = a1;
+    unsigned char flag;
+    memset(&flag, 0, sizeof(flag));
+    void* p = &flag;
+    BSTScatterTableBase_ForEachImpl_Inventory3DManager(nsInventory3DManager_Active3DManagers_at_8, &p);
+}
+}   // namespace ns_Inventory3DManager_SetAllRenderingDisabled
+
+// @f4 0x14128b820
+namespace ns_Inventory3DManager_StartMouseRotation {
+struct Record
+{
+    unsigned char unknown[0x139];
+    unsigned char value;
+};
+
+void Inventory3DManager_StartMouseRotation(Record* self)
+{
+    self->value = 1;
+}
+}   // namespace ns_Inventory3DManager_StartMouseRotation
+
+// @f4 0x14128b830
+namespace ns_Inventory3DManager_StopMouseRotation {
+// src: REASONED sets the field to the observed constant.
+void SetByteAt139To0(uint8_t* fields) {
+    fields[313] = 0x0;
+}
+}   // namespace ns_Inventory3DManager_StopMouseRotation
+
+// @f4 0x14128b840
+namespace ns_Inventory3DManager_ShouldHandleEvent {
+class BSFixedString;
+class BSInputDeviceManager;
+
+// src: modding community (InputEvent: slot 2 gives the control name; the device at +0x10)
+class Inventory3DInputEvent {
+public:
+    virtual void v00();
+    virtual void v01();
+    virtual const BSFixedString* v02();
+
+    uint32_t unk08;
+    uint32_t unk0C;
+    uint32_t device;   // 10
+};
+
+// src: RTTI (.?AVInventory3DManager@@); fields from this function
+struct Inventory3DManagerView {
+    uint8_t unk00[0xb0];
+    void* unkB0;     // B0 (the shown item)
+    uint8_t unkB8[0x30];
+    bool unkE8;      // E8
+};
+
+extern BSInputDeviceManager* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;              // the input device manager
+const BSFixedString* UserEvents_QRightStick();                    // the control the manager takes
+bool BSInputDeviceManager_IsGamepadConnected(BSInputDeviceManager* manager);       // whether a gamepad is in use
+
+// src: RTTI (slot 1 of Inventory3DManager's vtable, its input handler); the function's name is not known. Takes
+// events while an item is shown: its own control, or (without a gamepad) keyboard and mouse events.
+bool Inventory3DManager_ShouldHandleEvent(Inventory3DManagerView* manager, Inventory3DInputEvent* event)
+{
+    if (!manager->unkB0 || manager->unkE8) {
+        return false;
+    }
+    const BSFixedString* control = UserEvents_QRightStick();
+    if (*reinterpret_cast<const void* const*>(event->v02()) == *reinterpret_cast<const void* const*>(control) ||
+        (!BSInputDeviceManager_IsGamepadConnected(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) && event->device <= 1)) {
+        return true;
+    }
+    return false;
+}
+}   // namespace ns_Inventory3DManager_ShouldHandleEvent
+
+// @f4 0x14128bc00
+namespace ns_Inventory3DManager_HighlightPart_uint {
+class NiAVObject;
+class BSFixedString;
+
+extern "C" {
+    extern char MemoryManager_Instance_cbuffer[];
+    extern unsigned int MemoryManager_Instance_uiinitFence;
+    extern const BSFixedString BSGeometrySegmentFlagData_SegmentBoneDisabledC;
+    extern const BSFixedString BSGeometrySegmentFlagData_SegmentBoneDefaultC;
+}
+
+class MemoryManager {
+public:
+    void* Allocate(size_t auiSize, unsigned int auiAlignment, bool abAligned) throw();
+    void Deallocate(void* apMemory, bool abAligned) throw();
+
+    static MemoryManager& GetSingleton() throw() {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
+    }
+
+protected:
+    static void UpdateInitState(char* apBuffer, unsigned int* apInitFence) throw();
+};
+
+class BSGeometrySegmentFlagData {
+public:
+    void SetAllSegmentBoneNames(const BSFixedString& aBoneName) throw();
+    void SetSegmentBoneName(unsigned int auiSegmentId, const BSFixedString& aBoneName) throw();
+
+    uint8_t pad00[0x68];
+};
+
+class VatsEffectTarget {
+public:
+    VatsEffectTarget(NiAVObject* apObject) throw();
+    ~VatsEffectTarget() throw();
+
+    static void* operator new(size_t aSize) throw() {
+        return MemoryManager::GetSingleton().Allocate(aSize, 0, false);
+    }
+
+    static void operator delete(void* apPtr) throw() {
+        MemoryManager::GetSingleton().Deallocate(apPtr, false);
+    }
+
+    volatile long uiRefCount;                  // 0x00
+    uint8_t pad04[0x34];                       // 0x04
+    BSGeometrySegmentFlagData segmentFlagData; // 0x38
+    bool bSingleSegment;                       // 0xA0
+    uint8_t padA1[7];                          // 0xA1
+};
+
+struct BSTSmartPointerIntrusiveRefCount {
+    static void Acquire(VatsEffectTarget* apPtr) throw() {
+        if (apPtr) {
+            _InterlockedIncrement(&apPtr->uiRefCount);
+        }
+    }
+
+    static void Release(VatsEffectTarget* apPtr) throw() {
+        if (apPtr && _InterlockedDecrement(&apPtr->uiRefCount) == 0) {
+            delete apPtr;
+        }
+    }
+};
+
+template <class T, class RefCount = BSTSmartPointerIntrusiveRefCount>
+class BSTSmartPointer {
+public:
+    explicit BSTSmartPointer(T* apPtr = 0) throw() : pPtr(apPtr) {
+        RefCount::Acquire(pPtr);
+    }
+
+    ~BSTSmartPointer() throw() {
+        RefCount::Release(pPtr);
+    }
+
+    T* operator->() const throw() { return pPtr; }
+
+    T* pPtr;
+};
+
+class VatsEffectControl {
+public:
+    static void ClearTargets() throw();
+    static void Enable(bool abEnable, bool abUnknown) throw();
+    static void AddTarget(const BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount>& arTarget) throw();
+};
+
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    T& operator[](uint32_t auiIndex) throw() {
+        return static_cast<T*>(this->data)[auiIndex];
+    }
+};
+
+struct LoadedInventoryModel {
+    uint8_t pad00[0x10];
+    NiAVObject* spModel;
+    uint8_t pad18[0x88];
+};
+
+class BSInputEventUser {
+public:
+    uint8_t pad00[0x10];
+};
+
+class Inventory3DManager : public BSInputEventUser {
+public:
+    void HighlightPart(unsigned int auiIndex);
+    __forceinline NiAVObject* GetLastModel() const throw() {
+        uint32_t i = nModels - 1;
+        return pModels[i].spModel;
+    }
+
+    uint8_t pad10[0x20];                                             // 0x10
+    LoadedInventoryModel* pModels;                                   // 0x30
+    uint8_t pad38[8];                                                // 0x38
+    uint32_t nModels;                                                // 0x40
+    uint8_t pad44[0x64];                                             // 0x44
+    void* spLoadTask;                                                // 0xA8
+    uint8_t padB0[0x84];                                             // 0xB0
+    unsigned int uiHightlightedPart;                                 // 0x134
+    bool bQueueShowItem;                                             // 0x138
+};
+
+// src: PC_PDB_2019 0x14128bc00
+void Inventory3DManager::HighlightPart(unsigned int auiIndex) {
+    uiHightlightedPart = auiIndex;
+    if (!spLoadTask && nModels != 0 && !bQueueShowItem) {
+        VatsEffectControl::ClearTargets();
+        VatsEffectControl::Enable(false, false);
+        BSTSmartPointer<VatsEffectTarget> sptarget(
+            new VatsEffectTarget(GetLastModel()));
+        VatsEffectTarget* pTarget = sptarget.pPtr;
+        if (!pTarget->bSingleSegment) {
+            pTarget->segmentFlagData.SetAllSegmentBoneNames(BSGeometrySegmentFlagData_SegmentBoneDisabledC);
+        }
+        pTarget->segmentFlagData.SetSegmentBoneName(
+            (static_cast<uint32_t>(static_cast<uint8_t>(auiIndex)) << 16) | 0xff00,
+            BSGeometrySegmentFlagData_SegmentBoneDefaultC);
+        pTarget->bSingleSegment = true;
+        VatsEffectControl::AddTarget(sptarget);
+    }
+}
+}   // namespace ns_Inventory3DManager_HighlightPart_uint
+
+// @f4 0x14128bd60
+namespace ns_Inventory3DManager_HighlightPart_NiAVObject {
+// src: PC_PDB_2019 0x14128bd60
+
+class NiAVObject;
+class VatsEffectTarget;
+
+class MemoryManager
+{
+public:
+    void* Allocate(unsigned __int64 size, unsigned int alignment, bool zero);
+    void Deallocate(void* pMemory, bool flag);
+
+protected:
+    static void UpdateInitState(char* pBuffer, unsigned int* pState);
+
+    friend class VatsEffectTarget;
+};
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern unsigned int MemoryManager_Instance_uiinitFence;
+
+class VatsEffectTarget
+{
+public:
+    __declspec(nothrow) VatsEffectTarget(NiAVObject* pWeaponPart);
+    ~VatsEffectTarget();
+
+    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
+    long DecRefCount() { return _InterlockedDecrement(&m_uiRefCount); }
+
+    static void* operator new(size_t size)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager::UpdateInitState((char*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+    }
+
+    static void operator delete(void* pMemory)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager::UpdateInitState((char*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Instance_cbuffer.Deallocate(pMemory, false);
+    }
+
+private:
+    volatile long m_uiRefCount;
+    void* m_pUnk08;
+    void* m_pUnk10;
+    void* m_pUnk18;
+    void* m_pUnk20;
+    void* m_pUnk28;
+    void* m_pUnk30;
+    void* m_pUnk38;
+    void* m_pUnk40;
+    void* m_pUnk48;
+    void* m_pUnk50;
+    void* m_pUnk58;
+    void* m_pUnk60;
+    void* m_pUnk68;
+    void* m_pUnk70;
+    void* m_pUnk78;
+    void* m_pUnk80;
+    void* m_pUnk88;
+    void* m_pUnk90;
+    void* m_pUnk98;
+    void* m_pUnkA0;
+};
+
+struct BSTSmartPointerIntrusiveRefCount
+{
+};
+
+template <class T, class RefCountPolicy = BSTSmartPointerIntrusiveRefCount>
+class BSTSmartPointer
+{
+public:
+    BSTSmartPointer() : m_pObject(0) {}
+    BSTSmartPointer(T* pObject) : m_pObject(pObject)
+    {
+        if (m_pObject)
+            m_pObject->IncRefCount();
+    }
+
+    T* Get() const { return m_pObject; }
+
+    void Release()
+    {
+        T* pObject = m_pObject;
+        if (pObject && pObject->DecRefCount() == 0)
+            delete pObject;
+    }
+
+private:
+    T* m_pObject;
+};
+
+class VatsEffectControl
+{
+public:
+    static void ClearTargets();
+    static void Enable(bool abEnable, bool abReset);
+    static void AddTarget(const BSTSmartPointer<VatsEffectTarget>& spTarget);
+};
+
+class Inventory3DManager
+{
+public:
+    void HighlightPart(NiAVObject* pWeaponPart);
+};
+
+void Inventory3DManager::HighlightPart(NiAVObject* pWeaponPart)
+{
+    VatsEffectControl::ClearTargets();
+    VatsEffectControl::Enable(false, false);
+    BSTSmartPointer<VatsEffectTarget> sptarget = new VatsEffectTarget(pWeaponPart);
+    VatsEffectControl::AddTarget(sptarget);
+    sptarget.Release();
+}
+}   // namespace ns_Inventory3DManager_HighlightPart_NiAVObject
+
+// @f4 0x14128be30
+namespace ns_Inventory3DManager_StoreModelPosition {
+class NiPoint3
+{
+public:
+    float x;
+    float y;
+    float z;
+    NiPoint3& operator=(const NiPoint3& o) { x = o.x; y = o.y; z = o.z; return *this; }
+};
+
+class NiPoint2
+{
+public:
+    float x;
+    float y;
+};
+
+class NiMatrix3
+{
+public:
+    float entry[3][4];
+};
+
+class NiQuaternion
+{
+public:
+    void FromRotation(const NiMatrix3& rotation);
+
+    float w;
+    float x;
+    float y;
+    float z;
+};
+
+class NiTransform
+{
+public:
+    NiMatrix3 rotate;
+    NiPoint3 translate;
+    float scale;
+};
+
+class NiNode;
+
+class NiAVObject
+{
+public:
+    virtual ~NiAVObject();
+
+    uint32_t refCount;
+    void* name;
+    void* controllers;
+    void* extraData;
+    NiNode* parent;
+    NiTransform local;
+};
+
+struct LoadedInventoryModel
+{
+    void* item;
+    void* extra;
+    NiAVObject* spModel;
+    uint8_t unk18[0x88];
+};
+
+struct LoadedInventoryModelArray : BSTArrayHeapAllocator, BSTArrayBase
+{
+    bool empty() const { return size <= 0; }
+    LoadedInventoryModel& back() { return static_cast<LoadedInventoryModel*>(data)[size - 1]; }
+    LoadedInventoryModel& operator[](uint32_t index) { return static_cast<LoadedInventoryModel*>(data)[index]; }
+};
+
+class BSInputEventUser
+{
+public:
+    virtual ~BSInputEventUser();
+
+    bool inputEventHandlingEnabled;
+};
+
+class Inventory3DManager : public BSInputEventUser
+{
+public:
+    void StoreModelPosition();
+
+    bool bUseBoundForScale : 1;
+    bool bStartedZoomThisFrame : 1;
+    bool bUseStoredModelPosition : 1;
+    bool bRotating : 1;
+    bool bModelPositionInScreenCoords : 1;
+    bool bCenterOnBoundCenter : 1;
+    NiPoint3 ModelPosition;
+    float ModelScale;
+    uint32_t unk24;
+    uint64_t unk28;
+    LoadedInventoryModelArray LoadedModelsA;
+    NiPoint3 InitialPosition;
+    NiPoint3 StoredPostion;
+    NiMatrix3 InitialRotation;
+    NiQuaternion StoredRotation;
+};
+
+// src: PC_PDB_2019 0x14128be30
+void Inventory3DManager::StoreModelPosition()
+{
+    if (!LoadedModelsA.empty())
+    {
+        bUseStoredModelPosition = true;
+        LoadedInventoryModel& model = LoadedModelsA.back();
+        StoredPostion = model.spModel->local.translate;
+        StoredRotation.FromRotation(model.spModel->local.rotate);
+    }
+}
+}   // namespace ns_Inventory3DManager_StoreModelPosition
+
+// @f4 0x14128be80
+namespace ns_Inventory3DManager_StoreModelXRotation {
+template <class T>
+class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
+{
+public:
+    T& back() { return ((T*)data)[size - 1]; }
+    uint32_t GetSize() const { return size; }
+};
+
+
+class NiPoint4
+{
+public:
+    __m128 v;
+};
+
+__declspec(align(16)) class NiMatrix3
+{
+public:
+    bool ToEulerAnglesZYX(float& arfZAngle, float& arfYAngle, float& arfXAngle) const;
+
+    NiPoint4 entry[3];
+};
+
+class NiAVObject
+{
+public:
+    char pad000[0x70];
+    NiMatrix3 localRotate;              // 0x70 (local NiTransform)
+};
+
+class LoadedInventoryModel
+{
+public:
+    char pad00[0x10];
+    NiAVObject* spModel;      // 0x10
+    char pad18[0xa0 - 0x18];
+};
+
+class Inventory3DManager
+{
+public:
+    void StoreModelXRotation();
+
+    char pad000[0x30];
+    BSTArray<LoadedInventoryModel> LoadedModelsA;   // 0x30
+    char pad48[0x60 - 0x48];
+    NiMatrix3 InitialRotation;          // 0x60
+    char pad90[0x120 - 0x90];
+    float fStoredXRotation;             // 0x120
+};
+
+// src: PC_PDB_2019 0x14128be80
+void Inventory3DManager::StoreModelXRotation()
+{
+    if (LoadedModelsA.GetSize() > 0)
+    {
+        NiMatrix3 rot = LoadedModelsA.back().spModel->localRotate;
+        float fx, fy, fz;
+        rot.ToEulerAnglesZYX(fx, fy, fz);
+        float fxInitial, fyInitial, fzInitial;
+        InitialRotation.ToEulerAnglesZYX(fxInitial, fyInitial, fzInitial);
+        fStoredXRotation = fx - fxInitial;
+    }
+}
+}   // namespace ns_Inventory3DManager_StoreModelXRotation
 
 // @f4 0x14128c6e0
 namespace ns_Inventory3DManager_ClearModel {
@@ -1238,19 +2550,19 @@ namespace nsInventory3DManager {
 
 typedef nsInventory3DManager::WorkshopMenuItemLoadTask WorkshopLoadTask;
 
-extern const void* const nsInventory3DManager_WorkshopMenuItemLoadTask_vftable[];
-extern const void* const nsInventory3DManager_WorkshopMenuItemLoadTask_vftable_2[];
+extern const void* const nsInventory3DManager_WorkshopMenuItemLoadTask_vftable_QueuedFile[];
+extern const void* const nsInventory3DManager_WorkshopMenuItemLoadTask_vftable_BSResource[];
 
 uint32_t* TESObjectREFR_GetHandle(TESObjectREFR* reference, uint32_t* handle);
-void DeferredDeleter_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5(const uint32_t* handle);
+void DeferredDeleter_Add_BSPointerHandle(const uint32_t* handle);
 void nsInventory3DManager_NewInventoryMenuItemLoadTask_dtor(WorkshopLoadTask* task);
 
 // src: RTTI (WorkshopMenuItemLoadTask) and the reference cleanup before base destruction.
 void DestroyWorkshopMenuItemLoadTask(WorkshopLoadTask* task)
 {
     unsigned char* storage = reinterpret_cast<unsigned char*>(task);
-    *reinterpret_cast<const void* const**>(storage) = nsInventory3DManager_WorkshopMenuItemLoadTask_vftable;
-    *reinterpret_cast<const void* const**>(storage + 0x60) = nsInventory3DManager_WorkshopMenuItemLoadTask_vftable_2;
+    *reinterpret_cast<const void* const**>(storage) = nsInventory3DManager_WorkshopMenuItemLoadTask_vftable_QueuedFile;
+    *reinterpret_cast<const void* const**>(storage + 0x60) = nsInventory3DManager_WorkshopMenuItemLoadTask_vftable_BSResource;
     TESObjectREFR*& preview = *reinterpret_cast<TESObjectREFR**>(storage + 0xe0);
 
     if (preview) {
@@ -1259,7 +2571,7 @@ void DestroyWorkshopMenuItemLoadTask(WorkshopLoadTask* task)
         dispatch[136](preview, nullptr, true);
 
         uint32_t handle;
-        DeferredDeleter_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5(TESObjectREFR_GetHandle(preview, &handle));
+        DeferredDeleter_Add_BSPointerHandle(TESObjectREFR_GetHandle(preview, &handle));
     }
     nsInventory3DManager_NewInventoryMenuItemLoadTask_dtor(task);
 }
@@ -1279,8 +2591,8 @@ void nsInventory3DManager_NewInventoryMenuItemMaterialSwapMaterialLoadTask_Queue
 }   // namespace ns_nsInventory3DManager_NewInventoryMenuItemMaterialSwapMaterialLoadTask_QueueMaterialSwap
 
 // @f4 0x14128ec60
-namespace ns_lambda_e8e2c18f_operator_call {
-// lambda_e8e2c18f_operator_call: 317 bytes.
+namespace ns_Inventory3DManager_lambda_e8e2c18f_operator_call {
+// Inventory3DManager_lambda_e8e2c18f_operator_call: 317 bytes.
 // Real name (PC_PDB_2019): <lambda_e8e2c18fc34949482e59d0caae4d60e5>::operator()
 // Original source file: Game/Interface/Inventory3DManager.cpp
 // Tag it: // src: PC_PDB_2019 0x14128ec60
@@ -1406,7 +2718,7 @@ enum BSVisitControl {
 };
 
 struct CalcWorldBoundVisitor;
-BSVisitControl lambda_e8e2c18f_operator_call(CalcWorldBoundVisitor* visitor, NiAVObject* apObj);
+BSVisitControl Inventory3DManager_lambda_e8e2c18f_operator_call(CalcWorldBoundVisitor* visitor, NiAVObject* apObj);
 
 template <class Key, class Value>
 struct BSTScatterTableDefaultKVStorage {
@@ -1481,7 +2793,7 @@ public:
     entry_type* pTable;
 
 private:
-    friend BSVisitControl lambda_e8e2c18f_operator_call(CalcWorldBoundVisitor* visitor, NiAVObject* apObj);
+    friend BSVisitControl Inventory3DManager_lambda_e8e2c18f_operator_call(CalcWorldBoundVisitor* visitor, NiAVObject* apObj);
     void Rehash();
 };
 
@@ -1506,7 +2818,7 @@ struct CalcWorldBoundVisitor {
 };
 
 // src: PC_PDB_2019 0x14128ec60
-BSVisitControl lambda_e8e2c18f_operator_call(CalcWorldBoundVisitor* visitor, NiAVObject* apObj)
+BSVisitControl Inventory3DManager_lambda_e8e2c18f_operator_call(CalcWorldBoundVisitor* visitor, NiAVObject* apObj)
 {
     if (!apObj->IsLight() && !apObj->IsParticleSystem()) {
         const NiRTTI* rtti = apObj->GetRTTI();
@@ -1536,22 +2848,22 @@ addToTable:
         apObj->DeleteThis();
     return kContinue;
 }
-}   // namespace ns_lambda_e8e2c18f_operator_call
+}   // namespace ns_Inventory3DManager_lambda_e8e2c18f_operator_call
 
 // @f4 0x14128edb0
-namespace ns_lambda_fd0cb865_operator_call {
+namespace ns_Inventory3DManager_lambda_fd0cb865_operator_call {
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint32_t lambda_fd0cb865_operator_call(void* p0, char* p1, char* p2)
+uint32_t Inventory3DManager_lambda_fd0cb865_operator_call(void* p0, char* p1, char* p2)
 {
     char* v1 = *reinterpret_cast<char**>(p2);
     char* v2 = *reinterpret_cast<char**>(p1);
     (*reinterpret_cast<void (***)(char*, char*)>(p2))[61](p2, v2);
     return 1;
 }
-}   // namespace ns_lambda_fd0cb865_operator_call
+}   // namespace ns_Inventory3DManager_lambda_fd0cb865_operator_call
 
 // @f4 0x14128ede0
-namespace ns_lambda_fd0cb865_helper_func_cdecl {
+namespace ns_Inventory3DManager_lambda_fd0cb865_helper_func_cdecl {
 struct ApplyArgument;
 
 // Object receiving the argument through virtual slot 61.
@@ -1627,19 +2939,19 @@ struct ApplyVisitor
 {
     ApplyArgument* argument;
 
-    int lambda_fd0cb865_helper_func_cdecl(ApplyTarget* target);
+    int Inventory3DManager_lambda_fd0cb865_helper_func_cdecl(ApplyTarget* target);
 };
 
 // Applies the argument to the target and continues the visit.
-int ApplyVisitor::lambda_fd0cb865_helper_func_cdecl(ApplyTarget* target)
+int ApplyVisitor::Inventory3DManager_lambda_fd0cb865_helper_func_cdecl(ApplyTarget* target)
 {
     target->Apply(argument);
     return 1;
 }
-}   // namespace ns_lambda_fd0cb865_helper_func_cdecl
+}   // namespace ns_Inventory3DManager_lambda_fd0cb865_helper_func_cdecl
 
 // @f4 0x14128ee20
-namespace ns_lambda_97904d57_operator_call {
+namespace ns_Inventory3DManager_lambda_97904d57_operator_call {
 struct Object
 {
     virtual void unknown000();
@@ -1703,15 +3015,15 @@ struct Object
     virtual void unknown1d0(void* value, bool flag);
 };
 
-int lambda_97904d57_operator_call(void* context, void* const& value, Object* object)
+int Inventory3DManager_lambda_97904d57_operator_call(void* context, void* const& value, Object* object)
 {
     object->unknown1d0(value, true);
     return 1;
 }
-}   // namespace ns_lambda_97904d57_operator_call
+}   // namespace ns_Inventory3DManager_lambda_97904d57_operator_call
 
 // @f4 0x14128ee50
-namespace ns_lambda_97904d57_helper_func_cdecl {
+namespace ns_Inventory3DManager_lambda_97904d57_helper_func_cdecl {
 struct Object
 {
     virtual void unknown000();
@@ -1775,15 +3087,15 @@ struct Object
     virtual void unknown1d0(uint64_t value, bool flag);
 };
 
-int lambda_97904d57_helper_func_cdecl(const uint64_t& value, Object* object)
+int Inventory3DManager_lambda_97904d57_helper_func_cdecl(const uint64_t& value, Object* object)
 {
     object->unknown1d0(value, true);
     return 1;
 }
-}   // namespace ns_lambda_97904d57_helper_func_cdecl
+}   // namespace ns_Inventory3DManager_lambda_97904d57_helper_func_cdecl
 
 // @f4 0x14128f020
-namespace ns_lambda_c6c95ac0_operator_call {
+namespace ns_Inventory3DManager_lambda_c6c95ac0_operator_call {
 // A runtime type information node; the base-type chain hangs off it.  // src: PDB 1.10.155
 struct NiRTTI {
     const char* m_pcName;       // 0x00
@@ -1850,20 +3162,20 @@ struct NiPointer {
     T* m_pObject; // 0x00
 };
 
-extern const char string_1030[];    // "TritiumDot"
-extern const char string_1031[];    // "ScreenGlowEffect"
+extern const char str_TritiumDot[];    // "TritiumDot"
+extern const char str_ScreenGlowEffect[];    // "ScreenGlowEffect"
 extern unsigned char NiBillboardNode_ms_RTTI[]; // NiBillboardNode::ms_RTTI
 
 extern const char* BSFixedString_QString(BSFixedString* apString);                      // BSFixedString::QString
 extern const char* BSstristr_BGSModelMaterialSwap(const char* apString, const char* apSubstring); // BSstristr
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned int* apuiCRC, __int64 ullData, __int64 ullCRC); // BSCRC32::GenerateCRC
-extern bool BSTScatterTableKernel_SetAt_Inventory3DManager_2(SceneGraphMap* apMap, ScatterTableEntry* apTable, unsigned int auiHash,
+extern void BSCRC32_GenerateCRC_uint64(unsigned int* apuiCRC, __int64 ullData, __int64 ullCRC); // BSCRC32::GenerateCRC
+extern bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiAVObject_Inventory3DManager(SceneGraphMap* apMap, ScatterTableEntry* apTable, unsigned int auiHash,
     NiPointer<NiAVObject>* apKey, NiNode** apValue,
     NoOpPreviousValueFunctor* apFunctor); // SetAt
-extern void BSTScatterTableBase_Rehash_Inventory3DManager_2(SceneGraphMap* apMap); // Rehash
+extern void BSTScatterTableBase_Rehash_NiAVObject_NiNode(SceneGraphMap* apMap); // Rehash
 
 // Records one walked scene-graph object in the map, under the names that mark it as a display glow.
-__int64 __fastcall lambda_c6c95ac0_operator_call(SceneGraphVisitor* apVisitor, NiAVObject* apObject)
+__int64 __fastcall Inventory3DManager_lambda_c6c95ac0_operator_call(SceneGraphVisitor* apVisitor, NiAVObject* apObject)
 {
     unsigned int aiCRC;
     char cPrevious;
@@ -1878,8 +3190,8 @@ __int64 __fastcall lambda_c6c95ac0_operator_call(SceneGraphVisitor* apVisitor, N
             if (pRTTI == (const NiRTTI*)NiBillboardNode_ms_RTTI)
                 goto add_entry;
         }
-        if (BSstristr_BGSModelMaterialSwap(BSFixedString_QString(&apObject->m_kName), string_1030) == nullptr
-            && BSstristr_BGSModelMaterialSwap(BSFixedString_QString(&apObject->m_kName), string_1031) == nullptr)
+        if (BSstristr_BGSModelMaterialSwap(BSFixedString_QString(&apObject->m_kName), str_TritiumDot) == nullptr
+            && BSstristr_BGSModelMaterialSwap(BSFixedString_QString(&apObject->m_kName), str_ScreenGlowEffect) == nullptr)
             return 0;
     }
 
@@ -1889,33 +3201,33 @@ add_entry:
     _InterlockedIncrement(&apObject->m_uiRefCount);
 
     SceneGraphMap* pMap = &apVisitor->m_pCollector->m_kMap;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&aiCRC, (__int64)apObject, 0);
+    BSCRC32_GenerateCRC_uint64(&aiCRC, (__int64)apObject, 0);
     unsigned int uiHash = aiCRC;
-    while (!BSTScatterTableKernel_SetAt_Inventory3DManager_2(pMap, pMap->m_pkTable, uiHash, &aKey, &aValue,
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiAVObject_Inventory3DManager(pMap, pMap->m_pkTable, uiHash, &aKey, &aValue,
         (NoOpPreviousValueFunctor*)&cPrevious))
-        BSTScatterTableBase_Rehash_Inventory3DManager_2(pMap);
+        BSTScatterTableBase_Rehash_NiAVObject_NiNode(pMap);
 
     if (_InterlockedDecrement(&apObject->m_uiRefCount) == 0)
         ((void (__fastcall*)(NiAVObject*))(*(void***)apObject)[0x08 / 8])(apObject);
 
     return 0;
 }
-}   // namespace ns_lambda_c6c95ac0_operator_call
+}   // namespace ns_Inventory3DManager_lambda_c6c95ac0_operator_call
 
 // @f4 0x14128f170
-namespace ns_lambda_e25afece_operator_call {
+namespace ns_Inventory3DManager_lambda_e25afece_operator_call {
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint32_t lambda_e25afece_operator_call(void* p0, char* p1, char* p2)
+uint32_t Inventory3DManager_lambda_e25afece_operator_call(void* p0, char* p1, char* p2)
 {
     char* v1 = *reinterpret_cast<char**>(p2);
     char* v2 = *reinterpret_cast<char**>(p1);
     (*reinterpret_cast<void (***)(char*, char*)>(p2))[61](p2, v2);
     return 1;
 }
-}   // namespace ns_lambda_e25afece_operator_call
+}   // namespace ns_Inventory3DManager_lambda_e25afece_operator_call
 
 // @f4 0x14128f1a0
-namespace ns_lambda_e25afece_helper_func_cdecl {
+namespace ns_Inventory3DManager_lambda_e25afece_helper_func_cdecl {
 struct Object
 {
     virtual void unknown000();
@@ -1982,15 +3294,15 @@ struct Object
     virtual void unknown1e8(void* value);
 };
 
-int lambda_e25afece_helper_func_cdecl(void* const& source, Object* object)
+int Inventory3DManager_lambda_e25afece_helper_func_cdecl(void* const& source, Object* object)
 {
     object->unknown1e8(source);
     return 1;
 }
-}   // namespace ns_lambda_e25afece_helper_func_cdecl
+}   // namespace ns_Inventory3DManager_lambda_e25afece_helper_func_cdecl
 
 // @f4 0x14128f7f0
-namespace ns_lambda_91954997_operator_call {
+namespace ns_Inventory3DManager_lambda_91954997_operator_call {
 struct Object
 {
     virtual void unknown000();
@@ -2054,15 +3366,15 @@ struct Object
     virtual void unknown1d0(void* value, bool flag);
 };
 
-int lambda_91954997_operator_call(void* context, void* const& value, Object* object)
+int Inventory3DManager_lambda_91954997_operator_call(void* context, void* const& value, Object* object)
 {
     object->unknown1d0(value, true);
     return 1;
 }
-}   // namespace ns_lambda_91954997_operator_call
+}   // namespace ns_Inventory3DManager_lambda_91954997_operator_call
 
 // @f4 0x14128f820
-namespace ns_lambda_91954997_helper_func_cdecl {
+namespace ns_Inventory3DManager_lambda_91954997_helper_func_cdecl {
 struct Object
 {
     virtual void unknown000();
@@ -2126,15 +3438,15 @@ struct Object
     virtual void unknown1d0(uint64_t value, bool flag);
 };
 
-int lambda_91954997_helper_func_cdecl(const uint64_t& value, Object* object)
+int Inventory3DManager_lambda_91954997_helper_func_cdecl(const uint64_t& value, Object* object)
 {
     object->unknown1d0(value, true);
     return 1;
 }
-}   // namespace ns_lambda_91954997_helper_func_cdecl
+}   // namespace ns_Inventory3DManager_lambda_91954997_helper_func_cdecl
 
 // @f4 0x14128fb60
-namespace ns_lambda_130e467d_operator_call {
+namespace ns_Inventory3DManager_lambda_130e467d_operator_call {
 extern "C" void* Interface3D_Renderer_GetByName(void* self);
 extern "C" uint8_t Inventory3DManager_AllRenderingDisabled;
 
@@ -2145,7 +3457,7 @@ struct Cls {
     uint32_t f100;
 };
 
-extern "C" int lambda_130e467d_operator_call(void* self, Cls* obj)
+extern "C" int Inventory3DManager_lambda_130e467d_operator_call(void* self, Cls* obj)
 {
     void* result = Interface3D_Renderer_GetByName(&obj->unkC0);
     if (result != nullptr) {
@@ -2159,10 +3471,10 @@ extern "C" int lambda_130e467d_operator_call(void* self, Cls* obj)
     }
     return 1;
 }
-}   // namespace ns_lambda_130e467d_operator_call
+}   // namespace ns_Inventory3DManager_lambda_130e467d_operator_call
 
 // @f4 0x14128fbc0
-namespace ns_lambda_130e467d_helper_func_cdecl {
+namespace ns_Inventory3DManager_lambda_130e467d_helper_func_cdecl {
 extern "C" void* Interface3D_Renderer_GetByName(void* self);
 extern "C" uint8_t Inventory3DManager_AllRenderingDisabled;
 
@@ -2173,7 +3485,7 @@ struct Cls {
     uint32_t f100;
 };
 
-extern "C" int lambda_130e467d_helper_func_cdecl(Cls* self)
+extern "C" int Inventory3DManager_lambda_130e467d_helper_func_cdecl(Cls* self)
 {
     uint8_t* result = static_cast<uint8_t*>(Interface3D_Renderer_GetByName(&self->unkC0));
     if (result != nullptr) {
@@ -2187,10 +3499,10 @@ extern "C" int lambda_130e467d_helper_func_cdecl(Cls* self)
     }
     return 1;
 }
-}   // namespace ns_lambda_130e467d_helper_func_cdecl
+}   // namespace ns_Inventory3DManager_lambda_130e467d_helper_func_cdecl
 
 // @f4 0x14128fc50
-namespace ns_lambda_69226b11_operator_call {
+namespace ns_Inventory3DManager_lambda_69226b11_operator_call {
 // src: PC_PDB_2019 0x14128fc50 (a lambda's operator())
 // Queues the first-person model of a form: folds the FNV-1a hash of the form's model name into the queued file's
 // checksum, then requests "<model>_1.nif" (falling back to the third-person model) and adds the handle to the queue.
@@ -2232,9 +3544,9 @@ struct ModelNameString {
     const char* Data() const { return capacity >= 16 ? pointer : buffer; }
 };
 
-ModelNameString* std_basic_string_char_std_char_traits_char_std_allocator_char_assign_char_u_int64(ModelNameString* text, const char* value, size_t length);  // basic_string::assign
+ModelNameString* std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(ModelNameString* text, const char* value, size_t length);  // basic_string::assign
 
-BSFixedString* BSFixedString_ctor_void(BSFixedString* text);  // BSFixedString::BSFixedString
+BSFixedString* BSFixedString_ctor(BSFixedString* text);  // BSFixedString::BSFixedString
 void BSFixedString_dtor(BSFixedString* text);            // BSFixedString::~BSFixedString
 
 struct TESModel;
@@ -2292,7 +3604,7 @@ public:
 
 int TESModelDB_Request(TESModel* model, ModelHandle& handle, QueuedModelFile* file, const ModelRequestArgs& args);  // TESModelDB::Request
 void BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_1_Add(QueuedModelFile* collection, ModelHandle& handle, bool queued, BSFixedString& name);       // BSQueuedResourceCollection::Add
-int BSsprintf_char_u_int64_char(char* buffer, size_t size, const char* format, ...);                                        // FormatTextBuffer
+int BSsprintf_char_uint64(char* buffer, size_t size, const char* format, ...);                                        // FormatTextBuffer
 char* BSstristr_TESDataHandler(char* text, const char* search);                                                         // BSstristr
 
 inline uint64_t HashModelName(const char* text, size_t length) {
@@ -2309,14 +3621,14 @@ struct QueueFirstPersonModel {
     ModelRequestArgs* args;      // 10
     ModelHandle* handle;         // 18
 
-    int lambda_69226b11_operator_call(TESForm* form);
+    int Inventory3DManager_lambda_69226b11_operator_call(TESForm* form);
 };
 
-int QueueFirstPersonModel::lambda_69226b11_operator_call(TESForm* form) {
+int QueueFirstPersonModel::Inventory3DManager_lambda_69226b11_operator_call(TESForm* form) {
     {
         const char* name = form->modelSource.GetModelName();
         ModelNameString modelName;
-        std_basic_string_char_std_char_traits_char_std_allocator_char_assign_char_u_int64(&modelName, name, *name == 0 ? 0 : strlen(name));
+        std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(&modelName, name, *name == 0 ? 0 : strlen(name));
         uint64_t hash = HashModelName(modelName.Data(), modelName.size);
         file->nameChecksum += (hash >> 32) ^ hash;
         modelName.Release();
@@ -2325,7 +3637,7 @@ int QueueFirstPersonModel::lambda_69226b11_operator_call(TESForm* form) {
     TESModel firstPersonModModel;
     TESModel_ctor(&firstPersonModModel);
     char cmodelName[0x106];
-    BSsprintf_char_u_int64_char(cmodelName, sizeof(cmodelName), "%s", form->model.vtable->GetModel(&form->model));
+    BSsprintf_char_uint64(cmodelName, sizeof(cmodelName), "%s", form->model.vtable->GetModel(&form->model));
     char* extension = BSstristr_TESDataHandler(cmodelName, ".nif");
     if (extension) {
         *extension = 0;
@@ -2341,68 +3653,68 @@ int QueueFirstPersonModel::lambda_69226b11_operator_call(TESForm* form) {
     if (error == 0 || error == 6) {
         ModelHandle& queuedHandle = *handle;
         BSFixedString emptyName;
-        BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_1_Add(file, queuedHandle, error == 6, *BSFixedString_ctor_void(&emptyName));
+        BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_1_Add(file, queuedHandle, error == 6, *BSFixedString_ctor(&emptyName));
         BSFixedString_dtor(&emptyName);
     }
     TESModel_dtor(&firstPersonModModel);
     return 1;
 }
-}   // namespace ns_lambda_69226b11_operator_call
+}   // namespace ns_Inventory3DManager_lambda_69226b11_operator_call
 
 // @f4 0x14128fe70
-namespace ns_lambda_08ce4627_operator_call {
+namespace ns_Inventory3DManager_lambda_08ce4627_operator_call {
 void BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_BGSPluginsFile(char*, void*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint32_t lambda_08ce4627_operator_call(char* p0, void* p1, void* p2)
+uint32_t Inventory3DManager_lambda_08ce4627_operator_call(char* p0, void* p1, void* p2)
 {
     char* v1 = *reinterpret_cast<char**>(p0);
     BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_BGSPluginsFile((v1 + 0xB8), p2);
     return 1;
 }
-}   // namespace ns_lambda_08ce4627_operator_call
+}   // namespace ns_Inventory3DManager_lambda_08ce4627_operator_call
 
 // @f4 0x14128feb0
-namespace ns_lambda_5e612388_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_Inventory3DManager_lambda_5e612388_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_5e612388_operator_call(unsigned int* apValue, void** appObject)
+bool Inventory3DManager_lambda_5e612388_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_5e612388_operator_call
+}   // namespace ns_Inventory3DManager_lambda_5e612388_operator_call
 
 // @f4 0x14128ff30
-namespace ns_lambda_713cfb1c_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
-void BSResource_Streamer_RescheduleEntry_TES_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_Inventory3DManager_lambda_713cfb1c_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_713cfb1c_operator_call(unsigned int* apValue, void** appObject)
+bool Inventory3DManager_lambda_713cfb1c_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_TES_2(BSTSingletonSDMBase_pinstanceS_23 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_713cfb1c_operator_call
+}   // namespace ns_Inventory3DManager_lambda_713cfb1c_operator_call
 
 // @f4 0x14128ffb0
-namespace ns_lambda_fc345401_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_16;
-void BSResource_Streamer_RescheduleEntry_TES(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_Inventory3DManager_lambda_fc345401_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
+void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_fc345401_operator_call(unsigned int* apValue, void** appObject)
+bool Inventory3DManager_lambda_fc345401_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_TES(BSTSingletonSDMBase_pinstanceS_16 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_fc345401_operator_call
+}   // namespace ns_Inventory3DManager_lambda_fc345401_operator_call
 
 // @f4 0x141290030
-namespace ns_lambda_ece5f08e_operator_call {
+namespace ns_Inventory3DManager_lambda_ece5f08e_operator_call {
 // Object whose first word keys the handle it owns.
 struct HandleOwner
 {
@@ -2413,37 +3725,37 @@ struct HandleOwner
 struct HandleEntry;
 
 // The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* BSTSingletonSDMBase_pinstanceS_2;
+extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* table, void* entry, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool lambda_ece5f08e_operator_call(HandleOwner* owner, void** handle)
+bool Inventory3DManager_lambda_ece5f08e_operator_call(HandleOwner* owner, void** handle)
 {
     void* entry = *handle;
     if (entry)
     {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation((char*)BSTSingletonSDMBase_pinstanceS_2 + 0x200, entry, owner->key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
     }
     return false;
 }
-}   // namespace ns_lambda_ece5f08e_operator_call
+}   // namespace ns_Inventory3DManager_lambda_ece5f08e_operator_call
 
 // @f4 0x1412900b0
-namespace ns_lambda_3fbd210b_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_Inventory3DManager_lambda_3fbd210b_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3fbd210b_operator_call(unsigned int* apValue, void** appObject)
+bool Inventory3DManager_lambda_3fbd210b_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3fbd210b_operator_call
+}   // namespace ns_Inventory3DManager_lambda_3fbd210b_operator_call
 
 // @f4 0x141290120
-namespace ns_lambda_b440dda1_operator_call {
+namespace ns_Inventory3DManager_lambda_b440dda1_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -2451,26 +3763,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_b440dda1_operator_call(void* context, ManagedObject* const& object)
+bool Inventory3DManager_lambda_b440dda1_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_b440dda1_operator_call
+}   // namespace ns_Inventory3DManager_lambda_b440dda1_operator_call
 
 // @f4 0x141290170
-namespace ns_lambda_b440dda1_helper_func_cdecl {
+namespace ns_Inventory3DManager_lambda_b440dda1_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -2478,101 +3790,101 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_b440dda1_helper_func_cdecl(ManagedObject* const& object)
+bool Inventory3DManager_lambda_b440dda1_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_b440dda1_helper_func_cdecl
+}   // namespace ns_Inventory3DManager_lambda_b440dda1_helper_func_cdecl
 
 // @f4 0x1412901d0
-namespace ns_lambda_31a88824_operator_call {
+namespace ns_Inventory3DManager_lambda_31a88824_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_31a88824_operator_call(void*, void** handle)
+bool Inventory3DManager_lambda_31a88824_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_lambda_31a88824_operator_call
+}   // namespace ns_Inventory3DManager_lambda_31a88824_operator_call
 
 // @f4 0x1412901f0
-namespace ns_lambda_31a88824_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_23;
+namespace ns_Inventory3DManager_lambda_31a88824_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* owner, void* entry);
 
-bool lambda_31a88824_helper_func_cdecl(void* entry)
+bool Inventory3DManager_lambda_31a88824_helper_func_cdecl(void* entry)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, entry);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, entry);
     return true;
 }
-}   // namespace ns_lambda_31a88824_helper_func_cdecl
+}   // namespace ns_Inventory3DManager_lambda_31a88824_helper_func_cdecl
 
 // @f4 0x141290220
-namespace ns_lambda_da656769_operator_call {
+namespace ns_Inventory3DManager_lambda_da656769_operator_call {
 // The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_16;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_da656769_operator_call(void*, void** handle)
+bool Inventory3DManager_lambda_da656769_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_16, handle);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, handle);
     return true;
 }
-}   // namespace ns_lambda_da656769_operator_call
+}   // namespace ns_Inventory3DManager_lambda_da656769_operator_call
 
 // @f4 0x141290240
-namespace ns_lambda_da656769_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_16;
+namespace ns_Inventory3DManager_lambda_da656769_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* owner, void* entry);
 
-bool lambda_da656769_helper_func_cdecl(void* entry)
+bool Inventory3DManager_lambda_da656769_helper_func_cdecl(void* entry)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_16, entry);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, entry);
     return true;
 }
-}   // namespace ns_lambda_da656769_helper_func_cdecl
+}   // namespace ns_Inventory3DManager_lambda_da656769_helper_func_cdecl
 
 // @f4 0x141290290
-namespace ns_lambda_6f19b897_operator_call {
+namespace ns_Inventory3DManager_lambda_6f19b897_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_6f19b897_operator_call(void*, void** handle)
+bool Inventory3DManager_lambda_6f19b897_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_6f19b897_operator_call
+}   // namespace ns_Inventory3DManager_lambda_6f19b897_operator_call
 
 // @f4 0x1412902b0
-namespace ns_lambda_6f19b897_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_Inventory3DManager_lambda_6f19b897_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool lambda_6f19b897_helper_func_cdecl(void* entry)
+bool Inventory3DManager_lambda_6f19b897_helper_func_cdecl(void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_6f19b897_helper_func_cdecl
+}   // namespace ns_Inventory3DManager_lambda_6f19b897_helper_func_cdecl
 
 // @f4 0x141290300
-namespace ns_lambda_c0b9a224_operator_call {
+namespace ns_Inventory3DManager_lambda_c0b9a224_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -2580,26 +3892,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_c0b9a224_operator_call(void* context, ManagedObject* const& object)
+bool Inventory3DManager_lambda_c0b9a224_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_c0b9a224_operator_call
+}   // namespace ns_Inventory3DManager_lambda_c0b9a224_operator_call
 
 // @f4 0x141290350
-namespace ns_lambda_c0b9a224_helper_func_cdecl {
+namespace ns_Inventory3DManager_lambda_c0b9a224_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -2607,26 +3919,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_c0b9a224_helper_func_cdecl(ManagedObject* const& object)
+bool Inventory3DManager_lambda_c0b9a224_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_c0b9a224_helper_func_cdecl
+}   // namespace ns_Inventory3DManager_lambda_c0b9a224_helper_func_cdecl
 
 // @f4 0x141290520
-namespace ns_lambda_4a3d8279_operator_call {
+namespace ns_Inventory3DManager_lambda_4a3d8279_operator_call {
 // addr: 0x1403546d0
 // src: reasoned
 
@@ -2650,7 +3962,7 @@ struct Entry
 
 struct Target;
 
-int32_t lambda_925c7cc0_operator_call(Target* target, LookupForm* form, bool option);
+int32_t Inventory3DManager_lambda_925c7cc0_operator_call(Target* target, LookupForm* form, bool option);
 
 struct VisitContext
 {
@@ -2661,7 +3973,7 @@ struct VisitContext
     {
         int32_t result = 1;
         if (!entry->unk06 && (!*filtered || !form->IsFlag7()))
-            result = lambda_925c7cc0_operator_call(target, form, entry->unk04);
+            result = Inventory3DManager_lambda_925c7cc0_operator_call(target, form, entry->unk04);
         return result;
     }
 };
@@ -2670,10 +3982,10 @@ struct EntryVisitor
 {
     VisitContext* context;
 
-    int32_t lambda_4a3d8279_operator_call(const Entry* entry);
+    int32_t Inventory3DManager_lambda_4a3d8279_operator_call(const Entry* entry);
 };
 
-int32_t EntryVisitor::lambda_4a3d8279_operator_call(const Entry* entry)
+int32_t EntryVisitor::Inventory3DManager_lambda_4a3d8279_operator_call(const Entry* entry)
 {
     int32_t result = 1;
     LookupForm* form = BGSObjectInstanceExtra_GetModFromID(entry->formID);
@@ -2681,10 +3993,10 @@ int32_t EntryVisitor::lambda_4a3d8279_operator_call(const Entry* entry)
         result = context->Visit(form, entry);
     return result;
 }
-}   // namespace ns_lambda_4a3d8279_operator_call
+}   // namespace ns_Inventory3DManager_lambda_4a3d8279_operator_call
 
 // @f4 0x1412905a0
-namespace ns_lambda_1eff7c84_operator_call {
+namespace ns_Inventory3DManager_lambda_1eff7c84_operator_call {
 // addr: 0x1403546d0
 // src: reasoned
 
@@ -2708,7 +4020,7 @@ struct Entry
 
 struct Target;
 
-int32_t lambda_69226b11_operator_call(Target* target, LookupForm* form, bool option);
+int32_t Inventory3DManager_lambda_69226b11_operator_call(Target* target, LookupForm* form, bool option);
 
 struct VisitContext
 {
@@ -2719,7 +4031,7 @@ struct VisitContext
     {
         int32_t result = 1;
         if (!entry->unk06 && (!*filtered || !form->IsFlag7()))
-            result = lambda_69226b11_operator_call(target, form, entry->unk04);
+            result = Inventory3DManager_lambda_69226b11_operator_call(target, form, entry->unk04);
         return result;
     }
 };
@@ -2728,10 +4040,10 @@ struct EntryVisitor
 {
     VisitContext* context;
 
-    int32_t lambda_1eff7c84_operator_call(const Entry* entry);
+    int32_t Inventory3DManager_lambda_1eff7c84_operator_call(const Entry* entry);
 };
 
-int32_t EntryVisitor::lambda_1eff7c84_operator_call(const Entry* entry)
+int32_t EntryVisitor::Inventory3DManager_lambda_1eff7c84_operator_call(const Entry* entry)
 {
     int32_t result = 1;
     LookupForm* form = BGSObjectInstanceExtra_GetModFromID(entry->formID);
@@ -2739,7 +4051,7 @@ int32_t EntryVisitor::lambda_1eff7c84_operator_call(const Entry* entry)
         result = context->Visit(form, entry);
     return result;
 }
-}   // namespace ns_lambda_1eff7c84_operator_call
+}   // namespace ns_Inventory3DManager_lambda_1eff7c84_operator_call
 
 // @f4 0x141290610
 namespace ns_GetCurrentRotationPositionFunctor_RotationPositionInfo_operator_call {
@@ -2782,31 +4094,31 @@ template void GetCurrentRotationPositionFunctor<RotationPositionInfo>::operator(
 }   // namespace ns_GetCurrentRotationPositionFunctor_RotationPositionInfo_operator_call
 
 // @f4 0x141290d10
-namespace ns_BSCRC32_CRC_Inventory3DManager_Inventory3DManager_u_int {
+namespace ns_BSCRC32_CRC_Inventory3DManager {
 extern "C" {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* out, uint64_t value, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
-// BSCRC32_CRC_Inventory3DManager_Inventory3DManager_u_int: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_Inventory3DManager_Inventory3DManager_u_int(uint64_t* value, uint32_t seed)
+// BSCRC32_CRC_Inventory3DManager: hash a 64-bit value with the supplied seed.
+uint32_t BSCRC32_CRC_Inventory3DManager(uint64_t* value, uint32_t seed)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_Inventory3DManager_Inventory3DManager_u_int
+}   // namespace ns_BSCRC32_CRC_Inventory3DManager
 
 // @f4 0x141290d30
-namespace ns_BSCRC32_CRC_Inventory3DManager_Inventory3DManager_u_int_BSIntToType_8 {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t*, uint64_t, uint32_t);
+namespace ns_BSCRC32_CRC_Inventory3DManager_BSIntToType {
+void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
-uint32_t BSCRC32_CRC_Inventory3DManager_Inventory3DManager_u_int_BSIntToType_8(uint64_t* source, uint32_t scale, uint32_t count)
+uint32_t BSCRC32_CRC_Inventory3DManager_BSIntToType(uint64_t* source, uint32_t scale, uint32_t count)
 {
     uint32_t value;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&value, *source, scale);
+    BSCRC32_GenerateCRC_uint64(&value, *source, scale);
     return value;
 }
-}   // namespace ns_BSCRC32_CRC_Inventory3DManager_Inventory3DManager_u_int_BSIntToType_8
+}   // namespace ns_BSCRC32_CRC_Inventory3DManager_BSIntToType
 
 // @f4 0x141290d50
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_Inventory3DManager {
@@ -2859,7 +4171,7 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_Inventory3DManager
 
 // @f4 0x141290e10
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_Inventory3DManager_2 {
+namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_BSTSetKeyValuePolicy {
 // BSFixedString: one pooled string pointer; equality compares the pointers.  src: symbol map (dtor name)
 class BSFixedString {
 public:
@@ -2917,10 +4229,10 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_Inventory3DManager_2
+}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_BSTSetKeyValuePolicy
 
 // @f4 0x141290f00
-namespace ns_BSTArray_ConstructItems_Inventory3DManager {
+namespace ns_BSTArray_ConstructItems_LoadedInventoryModel {
 // Atomic decrement that keeps the new count in a named local (as the engine's DecRefCount does).
 inline long AtomicDecrement(volatile long* value)
 {
@@ -2953,7 +4265,7 @@ struct Ref
 
 void LoadedInventoryModel_ctor(Elem* elem, void* a, void* b, Ref* ref, float f, void* c, void* d);
 
-void BSTArray_ConstructItems_Inventory3DManager(Holder* self, uint32_t index, uint32_t count, void* a, void* b, Ref* ref, float f, void* c, void* d)
+void BSTArray_ConstructItems_LoadedInventoryModel(Holder* self, uint32_t index, uint32_t count, void* a, void* b, Ref* ref, float f, void* c, void* d)
 {
     Elem* elem = &self->elems[index];
     for (uint32_t i = 0; i < count; ++i)
@@ -2969,10 +4281,10 @@ void BSTArray_ConstructItems_Inventory3DManager(Holder* self, uint32_t index, ui
             p->Destroy();
     }
 }
-}   // namespace ns_BSTArray_ConstructItems_Inventory3DManager
+}   // namespace ns_BSTArray_ConstructItems_LoadedInventoryModel
 
 // @f4 0x141290ff0
-namespace ns_Find_Inventory3DManager {
+namespace ns_Find_LoadedInventoryModel {
 template<class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {};
 
@@ -3027,18 +4339,18 @@ unsigned Find<LoadedInventoryModel, ModelSearchFunctor, BSTArrayHeapAllocator, T
     }
     return found;
 }
-}   // namespace ns_Find_Inventory3DManager
+}   // namespace ns_Find_LoadedInventoryModel
 
 // @f4 0x1412910b0
-namespace ns_BSTSetBase_ForEach_lambda_130e467d {
+namespace ns_BSTSetBase_ForEach_Inventory3DManager {
 void BSTScatterTableBase_ForEachImpl_Inventory3DManager(void* self, void** value);
 
-void BSTSetBase_ForEach_lambda_130e467d(void* self, void* value)
+void BSTSetBase_ForEach_Inventory3DManager(void* self, void* value)
 {
     void* saved = value;
     BSTScatterTableBase_ForEachImpl_Inventory3DManager((uint8_t*)self + 8, &saved);
 }
-}   // namespace ns_BSTSetBase_ForEach_lambda_130e467d
+}   // namespace ns_BSTSetBase_ForEach_Inventory3DManager
 
 // @f4 0x141291110
 namespace ns_BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_69226b11 {
@@ -3108,7 +4420,7 @@ public:
     const BGSInventoryItem* RequestInventoryItem(const uint32_t& auiHandleID) const;
 };
 
-extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_49;
+extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 
 namespace InventoryInterface {
 struct Handle {
@@ -3165,7 +4477,7 @@ struct StackTotals {
 template <class T>
 void InventoryUserUIInterfaceEntry::ForEachEntryStack(const T& arFunctor) const
 {
-    const BGSInventoryItem* pItem = BSTSingletonSDMBase_pinstanceS_49->RequestInventoryItem(hInvHandle.id);
+    const BGSInventoryItem* pItem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(hInvHandle.id);
     if (pItem) {
         uint32_t uiIndex = 0;
         uint32_t uiStackIndex = 0;
@@ -3194,23 +4506,23 @@ template void InventoryUserUIInterfaceEntry::ForEachEntryStack<StackTotals>(cons
 
 // @f4 0x141291320
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_91954997 {
-struct _141291320_Obj {
+struct Obj {
     void (**vtbl)(...);
     void Call1d0(uint64_t key, bool flag) {
-        reinterpret_cast<void (*)(_141291320_Obj*, uint64_t, bool)>(vtbl[0x1d0 / 8])(this, key, flag);
+        reinterpret_cast<void (*)(Obj*, uint64_t, bool)>(vtbl[0x1d0 / 8])(this, key, flag);
     }
 };
-struct _141291320_Entry {
+struct Entry {
     uint64_t key;
-    _141291320_Obj* val;
-    _141291320_Entry* next;
+    Obj* val;
+    Entry* next;
 };
 
-struct _141291320_Iter {
-    _141291320_Entry* cur;
-    _141291320_Entry* end;
+struct Iter {
+    Entry* cur;
+    Entry* end;
 
-    _141291320_Iter(_141291320_Entry* entries, uint32_t cap) : cur(0), end(0) {
+    Iter(Entry* entries, uint32_t cap) : cur(0), end(0) {
         if (entries) {
             cur = entries;
             end = entries + cap;
@@ -3232,26 +4544,26 @@ struct _141291320_Iter {
     }
 };
 
-struct _141291320_Table {
+struct Table {
     uint32_t pad0;
     uint32_t cap;
     uint8_t pad1[0x18];
-    _141291320_Entry* entries;
+    Entry* entries;
 
-    _141291320_Iter Begin() const {
-        return _141291320_Iter(entries, cap);
+    Iter Begin() const {
+        return Iter(entries, cap);
     }
 
-    _141291320_Entry* End() const {
+    Entry* End() const {
         return entries ? entries + cap : 0;
     }
 };
 
 // Iterates occupied hash-table entries and invokes the entry visitor.
 // src: PC_PDB_2019 0x141291320
-void _141291320_TraverseEntries(_141291320_Table* table) {
-    _141291320_Iter it = table->Begin();
-    _141291320_Entry* end = table->End();
+void TraverseEntries(Table* table) {
+    Iter it = table->Begin();
+    Entry* end = table->End();
     while (it.cur != end) {
         it.cur->val->Call1d0(it.cur->key, true);
         it.Advance();
@@ -3261,23 +4573,23 @@ void _141291320_TraverseEntries(_141291320_Table* table) {
 
 // @f4 0x1412913c0
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_97904d57 {
-struct _1412913c0_Obj {
+struct Obj {
     void (**vtbl)(...);
     void Call1d0(uint64_t key, bool flag) {
-        reinterpret_cast<void (*)(_1412913c0_Obj*, uint64_t, bool)>(vtbl[0x1d0 / 8])(this, key, flag);
+        reinterpret_cast<void (*)(Obj*, uint64_t, bool)>(vtbl[0x1d0 / 8])(this, key, flag);
     }
 };
-struct _1412913c0_Entry {
+struct Entry {
     uint64_t key;
-    _1412913c0_Obj* val;
-    _1412913c0_Entry* next;
+    Obj* val;
+    Entry* next;
 };
 
-struct _1412913c0_Iter {
-    _1412913c0_Entry* cur;
-    _1412913c0_Entry* end;
+struct Iter {
+    Entry* cur;
+    Entry* end;
 
-    _1412913c0_Iter(_1412913c0_Entry* entries, uint32_t cap) : cur(0), end(0) {
+    Iter(Entry* entries, uint32_t cap) : cur(0), end(0) {
         if (entries) {
             cur = entries;
             end = entries + cap;
@@ -3299,26 +4611,26 @@ struct _1412913c0_Iter {
     }
 };
 
-struct _1412913c0_Table {
+struct Table {
     uint32_t pad0;
     uint32_t cap;
     uint8_t pad1[0x18];
-    _1412913c0_Entry* entries;
+    Entry* entries;
 
-    _1412913c0_Iter Begin() const {
-        return _1412913c0_Iter(entries, cap);
+    Iter Begin() const {
+        return Iter(entries, cap);
     }
 
-    _1412913c0_Entry* End() const {
+    Entry* End() const {
         return entries ? entries + cap : 0;
     }
 };
 
 // Iterates occupied hash-table entries and invokes the entry visitor.
 // src: PC_PDB_2019 0x1412913c0
-void _1412913c0_TraverseEntries(_1412913c0_Table* table) {
-    _1412913c0_Iter it = table->Begin();
-    _1412913c0_Entry* end = table->End();
+void TraverseEntries(Table* table) {
+    Iter it = table->Begin();
+    Entry* end = table->End();
     while (it.cur != end) {
         it.cur->val->Call1d0(it.cur->key, true);
         it.Advance();
@@ -3328,23 +4640,23 @@ void _1412913c0_TraverseEntries(_1412913c0_Table* table) {
 
 // @f4 0x141291460
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_e25afece {
-struct _141291460_Obj {
+struct Obj {
     void (**vtbl)(...);
     void Call1e8(uint64_t key) {
-        reinterpret_cast<void (*)(_141291460_Obj*, uint64_t)>(vtbl[0x1e8 / 8])(this, key);
+        reinterpret_cast<void (*)(Obj*, uint64_t)>(vtbl[0x1e8 / 8])(this, key);
     }
 };
-struct _141291460_Entry {
+struct Entry {
     uint64_t key;
-    _141291460_Obj* val;
-    _141291460_Entry* next;
+    Obj* val;
+    Entry* next;
 };
 
-struct _141291460_Iter {
-    _141291460_Entry* cur;
-    _141291460_Entry* end;
+struct Iter {
+    Entry* cur;
+    Entry* end;
 
-    _141291460_Iter(_141291460_Entry* entries, uint32_t cap) : cur(0), end(0) {
+    Iter(Entry* entries, uint32_t cap) : cur(0), end(0) {
         if (entries) {
             cur = entries;
             end = entries + cap;
@@ -3366,26 +4678,26 @@ struct _141291460_Iter {
     }
 };
 
-struct _141291460_Table {
+struct Table {
     uint32_t pad0;
     uint32_t cap;
     uint8_t pad1[0x18];
-    _141291460_Entry* entries;
+    Entry* entries;
 
-    _141291460_Iter Begin() const {
-        return _141291460_Iter(entries, cap);
+    Iter Begin() const {
+        return Iter(entries, cap);
     }
 
-    _141291460_Entry* End() const {
+    Entry* End() const {
         return entries ? entries + cap : 0;
     }
 };
 
 // Iterates occupied hash-table entries and invokes the entry visitor.
 // src: PC_PDB_2019 0x141291460
-void _141291460_TraverseEntries(_141291460_Table* table) {
-    _141291460_Iter it = table->Begin();
-    _141291460_Entry* end = table->End();
+void TraverseEntries(Table* table) {
+    Iter it = table->Begin();
+    Entry* end = table->End();
     while (it.cur != end) {
         it.cur->val->Call1e8(it.cur->key);
         it.Advance();
@@ -3395,23 +4707,23 @@ void _141291460_TraverseEntries(_141291460_Table* table) {
 
 // @f4 0x141291500
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_fd0cb865 {
-struct _141291500_Obj {
+struct Obj {
     void (**vtbl)(...);
     void Call1e8(uint64_t key) {
-        reinterpret_cast<void (*)(_141291500_Obj*, uint64_t)>(vtbl[0x1e8 / 8])(this, key);
+        reinterpret_cast<void (*)(Obj*, uint64_t)>(vtbl[0x1e8 / 8])(this, key);
     }
 };
-struct _141291500_Entry {
+struct Entry {
     uint64_t key;
-    _141291500_Obj* val;
-    _141291500_Entry* next;
+    Obj* val;
+    Entry* next;
 };
 
-struct _141291500_Iter {
-    _141291500_Entry* cur;
-    _141291500_Entry* end;
+struct Iter {
+    Entry* cur;
+    Entry* end;
 
-    _141291500_Iter(_141291500_Entry* entries, uint32_t cap) : cur(0), end(0) {
+    Iter(Entry* entries, uint32_t cap) : cur(0), end(0) {
         if (entries) {
             cur = entries;
             end = entries + cap;
@@ -3433,26 +4745,26 @@ struct _141291500_Iter {
     }
 };
 
-struct _141291500_Table {
+struct Table {
     uint32_t pad0;
     uint32_t cap;
     uint8_t pad1[0x18];
-    _141291500_Entry* entries;
+    Entry* entries;
 
-    _141291500_Iter Begin() const {
-        return _141291500_Iter(entries, cap);
+    Iter Begin() const {
+        return Iter(entries, cap);
     }
 
-    _141291500_Entry* End() const {
+    Entry* End() const {
         return entries ? entries + cap : 0;
     }
 };
 
 // Iterates occupied hash-table entries and invokes the entry visitor.
 // src: PC_PDB_2019 0x141291500
-void _141291500_TraverseEntries(_141291500_Table* table) {
-    _141291500_Iter it = table->Begin();
-    _141291500_Entry* end = table->End();
+void TraverseEntries(Table* table) {
+    Iter it = table->Begin();
+    Entry* end = table->End();
     while (it.cur != end) {
         it.cur->val->Call1e8(it.cur->key);
         it.Advance();
@@ -3788,7 +5100,7 @@ void BGSObjectInstanceExtra_ForEachMod_lambda_42cf04e4(void* owner, void* value)
 // @f4 0x1412916a0
 namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_1eff7c84 {
 extern "C" void* BGSObjectInstanceExtra_GetModFromID(uint32_t value);
-extern "C" uint32_t lambda_69226b11_operator_call(void* context, void* record, uint8_t kind);
+extern "C" uint32_t Inventory3DManager_lambda_69226b11_operator_call(void* context, void* record, uint8_t kind);
 
 struct SubBlock {
     void* base;
@@ -3859,7 +5171,7 @@ loop_check:
                 if (check)
                     goto next_item;
             }
-            if (!lambda_69226b11_operator_call(node[1], resolved, cur[0]))
+            if (!Inventory3DManager_lambda_69226b11_operator_call(node[1], resolved, cur[0]))
                 return;
         next_item:
             ;
@@ -3914,7 +5226,7 @@ struct Owner {
 };
 
 extern Object* BGSObjectInstanceExtra_GetModFromID(uint32_t id);
-extern int lambda_925c7cc0_operator_call(void* target, Object* object, uint8_t arg);
+extern int Inventory3DManager_lambda_925c7cc0_operator_call(void* target, Object* object, uint8_t arg);
 
 // Visits each item of a packed table until a visitor stops it.
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_4a3d8279(Owner* self, Context** context)
@@ -3954,7 +5266,7 @@ void BGSObjectInstanceExtra_ForEachModIndexData_lambda_4a3d8279(Owner* self, Con
         if (object) {
             Context* current = *context;
             if (!item->skip && (!*current->flags || !(static_cast<bool>(object->flags >> 7 & 1)))) {
-                if (!lambda_925c7cc0_operator_call(current->target, object, item->arg))
+                if (!Inventory3DManager_lambda_925c7cc0_operator_call(current->target, object, item->arg))
                     return;
             }
         }
@@ -3963,7 +5275,7 @@ void BGSObjectInstanceExtra_ForEachModIndexData_lambda_4a3d8279(Owner* self, Con
 }   // namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_4a3d8279
 
 // @f4 0x141291920
-namespace ns_BSTScatterTableBase_KillTable_void_Inventory3DManager_Inventory3DManager_bool {
+namespace ns_BSTScatterTableBase_KillTable_Inventory3DManager {
 struct Entry {
     void* field_00;
     void* payload;
@@ -3985,7 +5297,7 @@ void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Runs a callback on every occupied entry, clears it, and optionally frees the storage.
-void BSTScatterTableBase_KillTable_void_Inventory3DManager_Inventory3DManager_bool(EntryTable* table, void (*callback)(Entry*, Entry*), bool freeStorage)
+void BSTScatterTableBase_KillTable_Inventory3DManager(EntryTable* table, void (*callback)(Entry*, Entry*), bool freeStorage)
 {
     Entry* entry = table->entries;
     if (entry) {
@@ -4014,10 +5326,10 @@ void BSTScatterTableBase_KillTable_void_Inventory3DManager_Inventory3DManager_bo
     table->field_08 = table->count;
     table->field_0c = table->count;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_void_Inventory3DManager_Inventory3DManager_bool
+}   // namespace ns_BSTScatterTableBase_KillTable_Inventory3DManager
 
 // @f4 0x1412919e0
-namespace ns_BSTScatterTableBase_KillTable_void_NiPointer_NiAVObject_NiNode_bool {
+namespace ns_BSTScatterTableBase_KillTable_NiAVObject_NiNode {
 // Reference-counted payload held by an element.
 struct Payload;
 struct PayloadVtbl {
@@ -4051,7 +5363,7 @@ void ScrapHeap_Deallocate(void* allocator, void* block);
 
 // Destroys the container's elements, running the visitor on each, and frees
 // the block when asked.  src: reasoned name
-void BSTScatterTableBase_KillTable_void_NiPointer_NiAVObject_NiNode_bool(Container* self, void (*visitor)(Element*, uint64_t*),
+void BSTScatterTableBase_KillTable_NiAVObject_NiNode(Container* self, void (*visitor)(Element*, uint64_t*),
                    bool freeBlock)
 {
     Element* element = self->data;
@@ -4084,11 +5396,11 @@ void BSTScatterTableBase_KillTable_void_NiPointer_NiAVObject_NiNode_bool(Contain
     self->field08 = self->count;
     self->field0c = self->count;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_void_NiPointer_NiAVObject_NiNode_bool
+}   // namespace ns_BSTScatterTableBase_KillTable_NiAVObject_NiNode
 
 // @f4 0x141291b30
 namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_31a88824 {
-extern "C" void* BSTSingletonSDMBase_pinstanceS_23;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern "C" void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* db, void* handle);
 
 struct ResourceEntry {
@@ -4132,7 +5444,7 @@ uint32_t QueuedResourceList::DrainPending() {
         if (entry != nullptr) {
             uint32_t state = entry->stateFlags & 0x70000000u;
             if (state == 0x10000000u || state == 0x20000000u) {
-                BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, &Data()[idx]);
+                BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, &Data()[idx]);
             }
         }
         *pCur = Data()[idx].nextIndex;
@@ -4177,8 +5489,8 @@ struct RescheduleFunctor {
 };
 
 extern "C" {
-extern uint8_t* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apStreamer, ResourceEntry* apEntry, uint32_t auiPriority);
+extern uint8_t* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apStreamer, ResourceEntry* apEntry, uint32_t auiPriority);
 }
 
 class BSQueuedResourceCollection {
@@ -4204,7 +5516,7 @@ uint32_t BSQueuedResourceCollection::ProcessBusyHandles(const RescheduleFunctor&
             if (state == 0x10000000u || state == 0x20000000u) {
                 ResourceEntry* pResched = HandlesA.Data()[idx].pEntry;
                 if (pResched) {
-                    BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, pResched, aFunctor.uiPriority);
+                    BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, pResched, aFunctor.uiPriority);
                 }
                 pCur = &HandlesA.Data()[idx].uiNext;
                 idx = *pCur;
@@ -4253,8 +5565,8 @@ struct RescheduleFunctor {
 };
 
 extern "C" {
-extern uint8_t* BSTSingletonSDMBase_pinstanceS_23;
-void BSResource_Streamer_RescheduleEntry_TES_2(void* apStreamer, ResourceEntry* apEntry, uint32_t auiPriority);
+extern uint8_t* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* apStreamer, ResourceEntry* apEntry, uint32_t auiPriority);
 }
 
 class BSQueuedResourceCollection {
@@ -4280,7 +5592,7 @@ uint32_t BSQueuedResourceCollection::ProcessBusyHandles(const RescheduleFunctor&
             if (state == 0x10000000u || state == 0x20000000u) {
                 ResourceEntry* pResched = HandlesA.Data()[idx].pEntry;
                 if (pResched) {
-                    BSResource_Streamer_RescheduleEntry_TES_2(BSTSingletonSDMBase_pinstanceS_23 + 0x200, pResched, aFunctor.uiPriority);
+                    BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, pResched, aFunctor.uiPriority);
                 }
                 pCur = &HandlesA.Data()[idx].uiNext;
                 idx = *pCur;
@@ -4409,8 +5721,8 @@ struct LoadArguments : CArgs {
 
 struct ModelLoadQueue;
 
-extern "C" ModelResource* BSResource_Streamer_PopMatchingEntry_BGSDeferredPathHelper(void* streamer, const ModelResource* resource, LoadArguments& args);
-extern "C" bool BSResource_EntryDBBase_LoadEntryFromQueue_BGSDeferredPathHelper(ModelLoadQueue* database, ModelResource* resource, const LoadArguments& args,
+extern "C" ModelResource* BSResource_Streamer_PopMatchingEntry_NiNode(void* streamer, const ModelResource* resource, LoadArguments& args);
+extern "C" bool BSResource_EntryDBBase_LoadEntryFromQueue_BSModelDB(ModelLoadQueue* database, ModelResource* resource, const LoadArguments& args,
                             bool background);
 
 // src: reasoned from the database and streamer calls.
@@ -4421,8 +5733,8 @@ struct ModelLoadQueue {
         if (ModelResource::IsQueued(state)) {
             {
                 LoadArguments args;
-                if (BSResource_Streamer_PopMatchingEntry_BGSDeferredPathHelper(&streamer, resource, args)) {
-                    BSResource_EntryDBBase_LoadEntryFromQueue_BGSDeferredPathHelper(this, resource, args, false);
+                if (BSResource_Streamer_PopMatchingEntry_NiNode(&streamer, resource, args)) {
+                    BSResource_EntryDBBase_LoadEntryFromQueue_BSModelDB(this, resource, args, false);
                 }
             }
             return resource->state;
@@ -4440,7 +5752,7 @@ struct ModelDatabase {
     ModelLoadQueue entryDatabase;
 };
 
-extern "C" ModelDatabase* BSTSingletonSDMBase_pinstanceS_4;
+extern "C" ModelDatabase* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 // src: PC_PDB_2019 0x1402e5f40
 uint32_t BSQueuedResourceCollection::ProcessBusyHandles()
@@ -4451,7 +5763,7 @@ uint32_t BSQueuedResourceCollection::ProcessBusyHandles()
             ModelResource* resource = HandlesA.Entries()[index].resource;
             if (resource && resource->IsQueued()) {
                 resource = HandlesA.Entries()[index].resource;
-                ModelDatabase* database = BSTSingletonSDMBase_pinstanceS_4;
+                ModelDatabase* database = BSTSingletonSDMBase_pinstanceS_BSModelDB;
                 database->entryDatabase.LoadIfQueued(resource);
             }
             index = BusyList = HandlesA.Entries()[index].next;
@@ -4466,7 +5778,7 @@ uint32_t BSQueuedResourceCollection::ProcessBusyHandles()
 namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_da656769 {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 
-extern "C" void* BSTSingletonSDMBase_pinstanceS_16;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern "C" void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* db, void* handle);
 
 struct ResourceEntry {
@@ -4510,7 +5822,7 @@ uint32_t QueuedResourceList::DrainPending() {
         if (entry != nullptr) {
             uint32_t state = entry->stateFlags & 0x70000000u;
             if (state == 0x10000000u || state == 0x20000000u) {
-                BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_16, &Data()[idx]);
+                BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, &Data()[idx]);
             }
         }
         *pCur = Data()[idx].nextIndex;
@@ -4555,8 +5867,8 @@ struct RescheduleFunctor {
 };
 
 extern "C" {
-extern uint8_t* BSTSingletonSDMBase_pinstanceS_16;
-void BSResource_Streamer_RescheduleEntry_TES(void* apStreamer, ResourceEntry* apEntry, uint32_t auiPriority);
+extern uint8_t* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
+void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apStreamer, ResourceEntry* apEntry, uint32_t auiPriority);
 }
 
 class BSQueuedResourceCollection {
@@ -4582,7 +5894,7 @@ uint32_t BSQueuedResourceCollection::ProcessBusyHandles(const RescheduleFunctor&
             if (state == 0x10000000u || state == 0x20000000u) {
                 ResourceEntry* pResched = HandlesA.Data()[idx].pEntry;
                 if (pResched) {
-                    BSResource_Streamer_RescheduleEntry_TES(BSTSingletonSDMBase_pinstanceS_16 + 0x200, pResched, aFunctor.uiPriority);
+                    BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, pResched, aFunctor.uiPriority);
                 }
                 pCur = &HandlesA.Data()[idx].uiNext;
                 idx = *pCur;
@@ -4598,7 +5910,7 @@ uint32_t BSQueuedResourceCollection::ProcessBusyHandles(const RescheduleFunctor&
 }   // namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_fc345401
 
 // @f4 0x141292340
-namespace ns_BSTScatterTableKernel_SetAt_Inventory3DManager {
+namespace ns_BSTScatterTableKernel_SetAt_Inventory3DManager_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor {
 struct ScatterEntry {
     uint64_t key;
     ScatterEntry* next;
@@ -4609,7 +5921,7 @@ struct ScatterEntry {
 
 struct ScatterTable;
 extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_Inventory3DManager(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 
 struct ScatterTable {
     uint32_t flagsOrReserved;
@@ -4644,7 +5956,7 @@ bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t hash, const uint6
                 ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_Inventory3DManager(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&existingHash, entry->key, 0);
+                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
                         new (freeEntry) ScatterEntry(*key, entry->next);
@@ -4664,10 +5976,10 @@ bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t hash, const uint6
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_Inventory3DManager
+}   // namespace ns_BSTScatterTableKernel_SetAt_Inventory3DManager_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor
 
 // @f4 0x141292470
-namespace ns_BSTScatterTableKernel_SetAt_Inventory3DManager_2 {
+namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiAVObject_Inventory3DManager {
 struct NiObj {
     uint64_t unk00;
     volatile long refCount;
@@ -4691,8 +6003,8 @@ struct ScatterEntry {
 };
 
 struct ScatterTable;
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_Inventory3DManager_2(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, NiObj* key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_NiAVObject_NiNode(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, NiObj* key, uint32_t seed);
 
 struct ScatterTable {
     uint32_t flagsOrReserved;
@@ -4723,10 +6035,10 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const NiPtr* key,
                 cur = cur->next;
             } while (cur != sentinel);
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_Inventory3DManager_2(this, entries);
+                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_NiAVObject_NiNode(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&existingHash, entry->key.ptr, 0);
+                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key.ptr, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
                         new (freeEntry) ScatterEntry(*key, *value, entry->next);
@@ -4746,10 +6058,10 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const NiPtr* key,
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_Inventory3DManager_2
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiAVObject_Inventory3DManager
 
 // @f4 0x141292610
-namespace ns_BSTScatterTableBase_SetAtImpl_Inventory3DManager {
+namespace ns_BSTScatterTableBase_SetAtImpl_Inventory3DManager_BSTSetKeyValuePolicy_BSTScatterTableKernel {
 struct ScatterTable {
     uint64_t state;
     uint64_t count;
@@ -4759,23 +6071,23 @@ struct ScatterTable {
 };
 
 void BSTScatterTableBase_Rehash_Inventory3DManager(ScatterTable* table);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt_Inventory3DManager(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
+bool BSTScatterTableKernel_SetAt_Inventory3DManager_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_Inventory3DManager(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+void BSTScatterTableBase_SetAtImpl_Inventory3DManager_BSTSetKeyValuePolicy_BSTScatterTableKernel(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_Inventory3DManager(table, table->entries, keyHash, key, value, extra)) {
+    while (!BSTScatterTableKernel_SetAt_Inventory3DManager_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(table, table->entries, keyHash, key, value, extra)) {
         BSTScatterTableBase_Rehash_Inventory3DManager(table);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_Inventory3DManager
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_Inventory3DManager_BSTSetKeyValuePolicy_BSTScatterTableKernel
 
 // @f4 0x1412926a0
-namespace ns_BSTScatterTableBase_SetAtImpl_Inventory3DManager_2 {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_NiPointer_NiAVObject_Inventory3DManager {
 struct ScatterTable {
     uint64_t state;
     uint64_t count;
@@ -4784,21 +6096,21 @@ struct ScatterTable {
     void* entries;
 };
 
-void BSTScatterTableBase_Rehash_Inventory3DManager_2(ScatterTable* table);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt_Inventory3DManager_2(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
+void BSTScatterTableBase_Rehash_NiAVObject_NiNode(ScatterTable* table);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiAVObject_Inventory3DManager(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_Inventory3DManager_2(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_NiPointer_NiAVObject_Inventory3DManager(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_Inventory3DManager_2(table, table->entries, keyHash, key, value, extra)) {
-        BSTScatterTableBase_Rehash_Inventory3DManager_2(table);
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiAVObject_Inventory3DManager(table, table->entries, keyHash, key, value, extra)) {
+        BSTScatterTableBase_Rehash_NiAVObject_NiNode(table);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_Inventory3DManager_2
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_NiPointer_NiAVObject_Inventory3DManager
 
 // @f4 0x141292730
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_c6c95ac0 {
@@ -4819,7 +6131,7 @@ struct TraversalNode {
 
 struct TraversalVisitor;
 
-int lambda_c6c95ac0_operator_call(TraversalVisitor* visitor, TraversalNode* node);
+int Inventory3DManager_lambda_c6c95ac0_operator_call(TraversalVisitor* visitor, TraversalNode* node);
 
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
 int BSVisit_TraverseScenegraphAVObjects_lambda_c6c95ac0(TraversalNode* node, TraversalVisitor* visitor)
@@ -4827,7 +6139,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_c6c95ac0(TraversalNode* node, Tra
     unsigned int index = 0;
     int result = 0;
     if (node) {
-        result = lambda_c6c95ac0_operator_call(visitor, node);
+        result = Inventory3DManager_lambda_c6c95ac0_operator_call(visitor, node);
         if (result == 2) {
             result = 0;
         } else {
@@ -4864,7 +6176,7 @@ struct TraversalNode {
 
 struct TraversalVisitor;
 
-int lambda_e8e2c18f_operator_call(TraversalVisitor* visitor, TraversalNode* node);
+int Inventory3DManager_lambda_e8e2c18f_operator_call(TraversalVisitor* visitor, TraversalNode* node);
 
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
 int BSVisit_TraverseScenegraphAVObjects_lambda_e8e2c18f(TraversalNode* node, TraversalVisitor* visitor)
@@ -4872,7 +6184,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_e8e2c18f(TraversalNode* node, Tra
     unsigned int index = 0;
     int result = 0;
     if (node) {
-        result = lambda_e8e2c18f_operator_call(visitor, node);
+        result = Inventory3DManager_lambda_e8e2c18f_operator_call(visitor, node);
         if (result == 2) {
             result = 0;
         } else {
@@ -4917,7 +6229,7 @@ struct Node {
 };
 
 // Visits one leaf; 1 stops the walk.
-int lambda_cf545824_operator_call(void* visitor, Leaf* leaf);
+int Inventory3DManager_lambda_cf545824_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
 int BSVisit_TraverseScenegraphGeometries_lambda_cf545824(Object* object, void* visitor)
@@ -4925,7 +6237,7 @@ int BSVisit_TraverseScenegraphGeometries_lambda_cf545824(Object* object, void* v
     int result = 0;
     if (object) {
         if (Leaf* leaf = object->AsLeaf()) {
-            result = lambda_cf545824_operator_call(visitor, leaf);
+            result = Inventory3DManager_lambda_cf545824_operator_call(visitor, leaf);
         } else if (Node* node = object->AsNode()) {
             uint32_t count = node->count;
             for (uint32_t i = 0; i < count; ++i) {
@@ -4941,7 +6253,7 @@ int BSVisit_TraverseScenegraphGeometries_lambda_cf545824(Object* object, void* v
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_cf545824
 
 // @f4 0x1412929c0
-namespace ns_BSQueuedResourceCollection_ctor_Inventory3DManager {
+namespace ns_BSQueuedResourceCollection_ctor_BSMaterialDB_1 {
 struct Membera8
 {
 	char data[0x8];
@@ -4958,28 +6270,28 @@ struct Object
 	Membera8 ka8;
 	unsigned int ub0;
 };
-void BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY_QueuedFile_bool(Object* apThis);
-extern void* BSQueuedResourceCollection_vftable_11[];
-extern void* BSQueuedResourceCollection_vftable_12[];
+void BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(Object* apThis);
+extern void* BSQueuedResourceCollection_vftable_BSMaterialDB_1_QueuedFile[];
+extern void* BSQueuedResourceCollection_vftable_BSMaterialDB_1_IEntryDB[];
 void BSTArrayBase_ctor(void* apThis);
 
-Object* BSQueuedResourceCollection_ctor_Inventory3DManager(Object* apThis)
+Object* BSQueuedResourceCollection_ctor_BSMaterialDB(Object* apThis)
 {
-	BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY_QueuedFile_bool(apThis);
-	apThis->pVtable = BSQueuedResourceCollection_vftable_11;
-	apThis->pVtable60 = BSQueuedResourceCollection_vftable_12;
+	BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(apThis);
+	apThis->pVtable = BSQueuedResourceCollection_vftable_BSMaterialDB_1_QueuedFile;
+	apThis->pVtable60 = BSQueuedResourceCollection_vftable_BSMaterialDB_1_IEntryDB;
 	apThis->u88 = 0x80000000;
 	BSTArrayBase_ctor(&apThis->ka8);
 	apThis->ub0 = 0xffffffff;
 	return apThis;
 }
-}   // namespace ns_BSQueuedResourceCollection_ctor_Inventory3DManager
+}   // namespace ns_BSQueuedResourceCollection_ctor_BSMaterialDB_1
 
 // @f4 0x141292a10
-namespace ns_BSQueuedResourceCollection_ctor_Inventory3DManager_2 {
+namespace ns_BSQueuedResourceCollection_ctor_BSTextureDB_1 {
 // The texture collection's virtual table and the table stored in its 0x60 slot.
-extern const void* const BSQueuedResourceCollection_vftable_9[];
-extern const void* const BSQueuedResourceCollection_vftable_10[];
+extern const void* const BSQueuedResourceCollection_vftable_BSTextureDB_1_QueuedFile[];
+extern const void* const BSQueuedResourceCollection_vftable_BSTextureDB_1_IEntryDB[];
 
 struct TextureEntryDatabase
 {
@@ -5014,22 +6326,22 @@ struct BSQueuedResourceCollection
     uint32_t unkB0;            // 0xB0
 };
 
-void BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY_QueuedFile_bool(BSQueuedResourceCollection* object);
+void BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(BSQueuedResourceCollection* object);
 void BSTArrayBase_ctor(TextureEntryDatabase* database);
 
-void* BSQueuedResourceCollection_ctor_Inventory3DManager_2(BSQueuedResourceCollection* object)
+void* BSQueuedResourceCollection_ctor_BSTextureDB(BSQueuedResourceCollection* object)
 {
-    BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY_QueuedFile_bool(object);
+    BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(object);
 
-    object->vtable = BSQueuedResourceCollection_vftable_9;
-    object->unk60 = BSQueuedResourceCollection_vftable_10;
+    object->vtable = BSQueuedResourceCollection_vftable_BSTextureDB_1_QueuedFile;
+    object->unk60 = BSQueuedResourceCollection_vftable_BSTextureDB_1_IEntryDB;
     object->unk88 = 0x80000000;
     BSTArrayBase_ctor(&object->unkA8);
     object->unkB0 = 0xffffffff;
 
     return object;
 }
-}   // namespace ns_BSQueuedResourceCollection_ctor_Inventory3DManager_2
+}   // namespace ns_BSQueuedResourceCollection_ctor_BSTextureDB_1
 
 // @f4 0x141292a60
 namespace ns_BSTArray_BSTTuple_BSFixedString_bool_BSTArrayHeapAllocator_ctor {
@@ -5048,28 +6360,28 @@ void* BSTArray_BSTTuple_BSFixedString_bool_BSTArrayHeapAllocator_ctor(void* arra
 }   // namespace ns_BSTArray_BSTTuple_BSFixedString_bool_BSTArrayHeapAllocator_ctor
 
 // @f4 0x141292a80
-namespace ns_BSTArray_ctor_Inventory3DManager {
+namespace ns_BSTArray_ctor_BSMaterialDB_24 {
 void BSTArrayBase_ctor(void*);
 
-void* BSTArray_ctor_Inventory3DManager(void* apArg1)
+void* BSTArray_ctor_BSMaterialDB_1(void* apArg1)
 {
     *reinterpret_cast<int32_t*>(apArg1) = 0x80000000;
     BSTArrayBase_ctor(reinterpret_cast<uint8_t*>(apArg1) + 0x20);
     return apArg1;
 }
-}   // namespace ns_BSTArray_ctor_Inventory3DManager
+}   // namespace ns_BSTArray_ctor_BSMaterialDB_24
 
 // @f4 0x141292ab0
-namespace ns_BSTArray_ctor_Inventory3DManager_2 {
+namespace ns_BSTArray_ctor_BSTextureDB_24 {
 void BSTArrayBase_ctor(void*);
 
-void* BSTArray_ctor_Inventory3DManager_2(void* apArg1)
+void* BSTArray_ctor_BSTextureDB_1(void* apArg1)
 {
     *reinterpret_cast<int32_t*>(apArg1) = 0x80000000;
     BSTArrayBase_ctor(reinterpret_cast<uint8_t*>(apArg1) + 0x20);
     return apArg1;
 }
-}   // namespace ns_BSTArray_ctor_Inventory3DManager_2
+}   // namespace ns_BSTArray_ctor_BSTextureDB_24
 
 // @f4 0x141292ae0
 namespace ns_BSTArray_LoadedInventoryModel_BSTArrayHeapAllocator_ctor {
@@ -5091,7 +6403,7 @@ uint8_t* InitializeHeapArrayForA0ByteEntries(uint8_t* fields, uint32_t count) {
 
 // @f4 0x141292ba0
 namespace ns_BSTDefaultScrapScatterTable_NiPointer_NiAVObject_NiNode_ctor {
-extern const char BSTScatterTableKernel_deadbeef_272[];
+extern const char BSTScatterTableKernel_deadbeef_NiAVObject_NiNode[];
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
 void MemoryManager_UpdateInitState(char* storage, int* flag);
@@ -5113,7 +6425,7 @@ struct Entry {
 
 Entry* BSTDefaultScrapScatterTable_NiPointer_NiAVObject_NiNode_ctor(Entry* entry)
 {
-    entry->field_10 = BSTScatterTableKernel_deadbeef_272;
+    entry->field_10 = BSTScatterTableKernel_deadbeef_NiAVObject_NiNode;
     entry->field_04 = 0;
     entry->field_08 = 0;
     entry->field_0c = 0;
@@ -5127,9 +6439,9 @@ Entry* BSTDefaultScrapScatterTable_NiPointer_NiAVObject_NiNode_ctor(Entry* entry
 }   // namespace ns_BSTDefaultScrapScatterTable_NiPointer_NiAVObject_NiNode_ctor
 
 // @f4 0x141292c00
-namespace ns_BSTHashMapBase_ctor_Inventory3DManager {
+namespace ns_BSTHashMapBase_ctor_NiPointer_NiAVObject_NiNode {
 // src: RTTI (the referenced global sits beside the Inventory3DManager type descriptor)
-extern void* BSTScatterTableKernel_deadbeef_272;
+extern void* BSTScatterTableKernel_deadbeef_NiAVObject_NiNode;
 extern int MemoryManager_Instance_uiinitFence;
 extern void* MemoryManager_Instance_cbuffer;
 
@@ -5152,10 +6464,10 @@ struct InventoryState {
     Tail tail;
 };
 
-InventoryState* BSTHashMapBase_ctor_Inventory3DManager(InventoryState* self)
+InventoryState* BSTHashMapBase_ctor_NiPointer_NiAVObject_NiNode(InventoryState* self)
 {
     uint64_t zero = 0;
-    self->field18 = &BSTScatterTableKernel_deadbeef_272;
+    self->field18 = &BSTScatterTableKernel_deadbeef_NiAVObject_NiNode;
     self->fieldC = 0;
     self->field10 = 0;
     self->field14 = 0;
@@ -5165,11 +6477,11 @@ InventoryState* BSTHashMapBase_ctor_Inventory3DManager(InventoryState* self)
     self->tail = t;
     return self;
 }
-}   // namespace ns_BSTHashMapBase_ctor_Inventory3DManager
+}   // namespace ns_BSTHashMapBase_ctor_NiPointer_NiAVObject_NiNode
 
 // @f4 0x141292cb0
-namespace ns_BSTScatterTableBase_ctor_Inventory3DManager {
-extern const char BSTScatterTableKernel_deadbeef_272[];
+namespace ns_BSTScatterTableBase_ctor_NiAVObject_NiNode {
+extern const char BSTScatterTableKernel_deadbeef_NiAVObject_NiNode[];
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
 void MemoryManager_UpdateInitState(char* storage, int* flag);
@@ -5189,9 +6501,9 @@ struct Entry {
     Handle handle;
 };
 
-Entry* BSTScatterTableBase_ctor_Inventory3DManager(Entry* entry)
+Entry* BSTScatterTableBase_ctor_NiAVObject_NiNode(Entry* entry)
 {
-    entry->field_10 = BSTScatterTableKernel_deadbeef_272;
+    entry->field_10 = BSTScatterTableKernel_deadbeef_NiAVObject_NiNode;
     entry->field_04 = 0;
     entry->field_08 = 0;
     entry->field_0c = 0;
@@ -5202,16 +6514,16 @@ Entry* BSTScatterTableBase_ctor_Inventory3DManager(Entry* entry)
     entry->handle = handle;
     return entry;
 }
-}   // namespace ns_BSTScatterTableBase_ctor_Inventory3DManager
+}   // namespace ns_BSTScatterTableBase_ctor_NiAVObject_NiNode
 
 // @f4 0x141292dd0
-namespace ns_BSTScatterTableScrapAllocator_ctor_Inventory3DManager {
+namespace ns_BSTScatterTableScrapAllocator_ctor_NiPointer {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_GetThreadScrapHeap(void*);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTScatterTableScrapAllocator_ctor_Inventory3DManager(void* apArg1)
+void* BSTScatterTableScrapAllocator_ctor_NiPointer(void* apArg1)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
@@ -5221,7 +6533,7 @@ void* BSTScatterTableScrapAllocator_ctor_Inventory3DManager(void* apArg1)
     *reinterpret_cast<void**>(apArg1) = result;
     return apArg1;
 }
-}   // namespace ns_BSTScatterTableScrapAllocator_ctor_Inventory3DManager
+}   // namespace ns_BSTScatterTableScrapAllocator_ctor_NiPointer
 
 // @f4 0x141292e10
 namespace ns_BSTScrapHashMap_NiPointer_NiAVObject_NiNode_ctor {
@@ -5247,7 +6559,7 @@ struct InitObject
 
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint8_t BSTScatterTableKernel_deadbeef_272;
+extern uint8_t BSTScatterTableKernel_deadbeef_NiAVObject_NiNode;
 
 void MemoryManager_UpdateInitState(void*, int*);
 uint64_t MemoryManager_GetThreadScrapHeap(void*);
@@ -5255,7 +6567,7 @@ uint64_t MemoryManager_GetThreadScrapHeap(void*);
 // Initializes the object and takes its database handle.
 InitObject* BSTScrapHashMap_NiPointer_NiAVObject_NiNode_ctor(InitObject* self)
 {
-    self->vtable = &BSTScatterTableKernel_deadbeef_272;
+    self->vtable = &BSTScatterTableKernel_deadbeef_NiAVObject_NiNode;
     self->unk0c = 0;
     self->unk10 = 0;
     self->unk14 = 0;
@@ -5271,51 +6583,51 @@ InitObject* BSTScrapHashMap_NiPointer_NiAVObject_NiNode_ctor(InitObject* self)
 }   // namespace ns_BSTScrapHashMap_NiPointer_NiAVObject_NiNode_ctor
 
 // @f4 0x141292ec0
-namespace ns_BSTSmallArray_ctor_Inventory3DManager {
+namespace ns_BSTSmallArray_ctor_BSMaterialDB_1 {
 void BSTArrayBase_ctor(void*);
 
-void* BSTSmallArray_ctor_Inventory3DManager(void* apArg1)
+void* BSTSmallArray_ctor_BSMaterialDB_1(void* apArg1)
 {
     *reinterpret_cast<int32_t*>(apArg1) = 0x80000000;
     BSTArrayBase_ctor(reinterpret_cast<uint8_t*>(apArg1) + 0x20);
     return apArg1;
 }
-}   // namespace ns_BSTSmallArray_ctor_Inventory3DManager
+}   // namespace ns_BSTSmallArray_ctor_BSMaterialDB_1
 
 // @f4 0x141292ef0
-namespace ns_BSTSmallArray_ctor_Inventory3DManager_2 {
+namespace ns_BSTSmallArray_ctor_BSTextureDB_1 {
 void BSTArrayBase_ctor(void*);
 
-void* BSTSmallArray_ctor_Inventory3DManager_2(void* apArg1)
+void* BSTSmallArray_ctor_BSTextureDB_1(void* apArg1)
 {
     *reinterpret_cast<int32_t*>(apArg1) = 0x80000000;
     BSTArrayBase_ctor(reinterpret_cast<uint8_t*>(apArg1) + 0x20);
     return apArg1;
 }
-}   // namespace ns_BSTSmallArray_ctor_Inventory3DManager_2
+}   // namespace ns_BSTSmallArray_ctor_BSTextureDB_1
 
 // @f4 0x141292f20
-namespace ns_BSTSmartPointer_ctor_TESForm {
+namespace ns_BSTSmartPointer_ctor_Inventory3DManager {
 extern "C" bool TESForm_IsCreated(void* obj);
 extern "C" void BGSCreatedObjectManager_IncrementRef(void* mgr, void* obj);
-extern "C" void* BSTSingletonSDMBase_pinstanceS_21;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
 
-extern "C" void** BSTSmartPointer_ctor_TESForm(void** self, void* obj)
+extern "C" void** BSTSmartPointer_ctor_Inventory3DManager(void** self, void* obj)
 {
     *self = obj;
     if (obj != nullptr) {
         if (TESForm_IsCreated(obj)) {
             if (*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(obj) + 0x1A) == 0x30) {
-                BGSCreatedObjectManager_IncrementRef(BSTSingletonSDMBase_pinstanceS_21, obj);
+                BGSCreatedObjectManager_IncrementRef(BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager, obj);
             }
         }
     }
     return self;
 }
-}   // namespace ns_BSTSmartPointer_ctor_TESForm
+}   // namespace ns_BSTSmartPointer_ctor_Inventory3DManager
 
 // @f4 0x141293010
-namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_Inventory3DManager {
+namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BSMaterialDB_1 {
 struct Object
 {
     uint64_t unknown000;
@@ -5323,35 +6635,35 @@ struct Object
     uint32_t unknown010;
 };
 
-void BSFixedString_ctor_BSFixedString_2(uint8_t* destination, uint8_t* source);
+void BSFixedString_ctor_3(uint8_t* destination, uint8_t* source);
 
-Object* BSQueuedResourceCollection_HandleEntry_ctor_Inventory3DManager(Object* destination, Object* source)
+Object* BSQueuedResourceCollection_HandleEntry_ctor_BSMaterialDB_1(Object* destination, Object* source)
 {
     destination->unknown000 = source->unknown000;
     source->unknown000 = 0;
-    BSFixedString_ctor_BSFixedString_2(destination->unknown008, source->unknown008);
+    BSFixedString_ctor_3(destination->unknown008, source->unknown008);
     destination->unknown010 = source->unknown010;
     source->unknown010 = 0xffffffff;
     return destination;
 }
-}   // namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_Inventory3DManager
+}   // namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BSMaterialDB_1
 
 // @f4 0x141293060
-namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_Inventory3DManager_2 {
-void BSFixedString_ctor_BSFixedString_2(void* apThis, void* apArg);
+namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BSMaterialDB_1_BSShaderData {
+void BSFixedString_ctor_3(void* apThis, void* apArg);
 
-void** BSQueuedResourceCollection_HandleEntry_ctor_Inventory3DManager_2(void** apThis, void** apOther, void* apArg)
+void** BSQueuedResourceCollection_HandleEntry_ctor_BSMaterialDB_1_BSShaderData(void** apThis, void** apOther, void* apArg)
 {
 	apThis[0] = *apOther;
 	*apOther = 0;
-	BSFixedString_ctor_BSFixedString_2(apThis + 1, apArg);
+	BSFixedString_ctor_3(apThis + 1, apArg);
 	*reinterpret_cast<int*>(apThis + 2) = -1;
 	return apThis;
 }
-}   // namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_Inventory3DManager_2
+}   // namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BSMaterialDB_1_BSShaderData
 
 // @f4 0x1412930a0
-namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_Inventory3DManager_3 {
+namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BSTextureDB_1 {
 struct Object
 {
     uint64_t unknown000;
@@ -5359,32 +6671,32 @@ struct Object
     uint32_t unknown010;
 };
 
-void BSFixedString_ctor_BSFixedString_2(uint8_t* destination, uint8_t* source);
+void BSFixedString_ctor_3(uint8_t* destination, uint8_t* source);
 
-Object* BSQueuedResourceCollection_HandleEntry_ctor_Inventory3DManager_3(Object* destination, Object* source)
+Object* BSQueuedResourceCollection_HandleEntry_ctor_BSTextureDB_1(Object* destination, Object* source)
 {
     destination->unknown000 = source->unknown000;
     source->unknown000 = 0;
-    BSFixedString_ctor_BSFixedString_2(destination->unknown008, source->unknown008);
+    BSFixedString_ctor_3(destination->unknown008, source->unknown008);
     destination->unknown010 = source->unknown010;
     source->unknown010 = 0xffffffff;
     return destination;
 }
-}   // namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_Inventory3DManager_3
+}   // namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BSTextureDB_1
 
 // @f4 0x1412930f0
-namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_Inventory3DManager_4 {
-void BSFixedString_ctor_BSFixedString_2(void* apThis, void* apArg);
+namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BSTextureDB_1_NiPointer_NiTexture {
+void BSFixedString_ctor_3(void* apThis, void* apArg);
 
-void** BSQueuedResourceCollection_HandleEntry_ctor_Inventory3DManager_4(void** apThis, void** apOther, void* apArg)
+void** BSQueuedResourceCollection_HandleEntry_ctor_BSTextureDB_1_NiPointer_NiTexture(void** apThis, void** apOther, void* apArg)
 {
 	apThis[0] = *apOther;
 	*apOther = 0;
-	BSFixedString_ctor_BSFixedString_2(apThis + 1, apArg);
+	BSFixedString_ctor_3(apThis + 1, apArg);
 	*reinterpret_cast<int*>(apThis + 2) = -1;
 	return apThis;
 }
-}   // namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_Inventory3DManager_4
+}   // namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BSTextureDB_1_NiPointer_NiTexture
 
 // @f4 0x141293140
 namespace ns_nsInventory3DManager_NewInventoryMenuItemMaterialSwapMaterialLoadTask_ctor {
@@ -5493,12 +6805,12 @@ NewInventoryMenuItemMaterialSwapMaterialLoadTask::NewInventoryMenuItemMaterialSw
 }   // namespace ns_nsInventory3DManager_NewInventoryMenuItemMaterialSwapMaterialLoadTask_ctor
 
 // @f4 0x1412932b0
-namespace ns_BSQueuedResourceCollection_dtor_Inventory3DManager {
+namespace ns_BSQueuedResourceCollection_dtor_BSMaterialDB_1 {
 struct Member60;
 struct ArrayCount;
 struct Member88;
 struct OwnerBase;
-void BSTArray_Clear_Inventory3DManager(Member88* member, bool freeBlock) throw();
+void BSTArray_Clear_BSMaterialDB_1(Member88* member, bool freeBlock) throw();
 void BSTArrayBase_dtor(ArrayCount* count) throw();
 void BSResource_IEntryDB_PostFlushNotify_dtor(Member60* member) throw();
 void QueuedFile_dtor(OwnerBase* base) throw();
@@ -5519,7 +6831,7 @@ struct ArrayCount {
 struct Member88 {
     char unknown000[0x20];
     ArrayCount count;
-    ~Member88() { BSTArray_Clear_Inventory3DManager(this, true); }
+    ~Member88() { BSTArray_Clear_BSMaterialDB_1(this, true); }
 };
 
 // src: reasoned name
@@ -5542,15 +6854,15 @@ struct Owner : OwnerBase {
 Owner::~Owner()
 {
 }
-}   // namespace ns_BSQueuedResourceCollection_dtor_Inventory3DManager
+}   // namespace ns_BSQueuedResourceCollection_dtor_BSMaterialDB_1
 
 // @f4 0x141293300
-namespace ns_BSQueuedResourceCollection_dtor_Inventory3DManager_2 {
+namespace ns_BSQueuedResourceCollection_dtor_BSTextureDB_1 {
 struct Member60;
 struct ArrayCount;
 struct Member88;
 struct OwnerBase;
-void BSTArray_Clear_Inventory3DManager_2(Member88* member, bool freeBlock) throw();
+void BSTArray_Clear_BSTextureDB_1(Member88* member, bool freeBlock) throw();
 void BSTArrayBase_dtor(ArrayCount* count) throw();
 void BSResource_IEntryDB_PostFlushNotify_dtor(Member60* member) throw();
 void QueuedFile_dtor(OwnerBase* base) throw();
@@ -5571,7 +6883,7 @@ struct ArrayCount {
 struct Member88 {
     char unknown000[0x20];
     ArrayCount count;
-    ~Member88() { BSTArray_Clear_Inventory3DManager_2(this, true); }
+    ~Member88() { BSTArray_Clear_BSTextureDB_1(this, true); }
 };
 
 // src: reasoned name
@@ -5594,7 +6906,7 @@ struct Owner : OwnerBase {
 Owner::~Owner()
 {
 }
-}   // namespace ns_BSQueuedResourceCollection_dtor_Inventory3DManager_2
+}   // namespace ns_BSQueuedResourceCollection_dtor_BSTextureDB_1
 
 // @f4 0x141293350
 namespace ns_BSTArray_BSTTuple_BSFixedString_bool_BSTArrayHeapAllocator_dtor {
@@ -5624,28 +6936,28 @@ void BSTArray_BSTTuple_BSFixedString_bool_BSTArrayHeapAllocator_dtor(BSTArrayHea
 }   // namespace ns_BSTArray_BSTTuple_BSFixedString_bool_BSTArrayHeapAllocator_dtor
 
 // @f4 0x1412933c0
-namespace ns_BSTArray_dtor_Inventory3DManager {
-void BSTArray_Clear_Inventory3DManager(void*, unsigned char);
+namespace ns_BSTArray_dtor_BSMaterialDB_1 {
+void BSTArray_Clear_BSMaterialDB_1(void*, unsigned char);
 void BSTArrayBase_dtor(void*);
 
-void BSTArray_dtor_Inventory3DManager(void* apArg1)
+void BSTArray_dtor_BSMaterialDB_1(void* apArg1)
 {
-    BSTArray_Clear_Inventory3DManager(apArg1, 1);
+    BSTArray_Clear_BSMaterialDB_1(apArg1, 1);
     BSTArrayBase_dtor(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) + 0x20));
 }
-}   // namespace ns_BSTArray_dtor_Inventory3DManager
+}   // namespace ns_BSTArray_dtor_BSMaterialDB_1
 
 // @f4 0x1412933e0
-namespace ns_BSTArray_dtor_Inventory3DManager_2 {
-void BSTArray_Clear_Inventory3DManager_2(void*, unsigned char);
+namespace ns_BSTArray_dtor_BSTextureDB_1 {
+void BSTArray_Clear_BSTextureDB_1(void*, unsigned char);
 void BSTArrayBase_dtor(void*);
 
-void BSTArray_dtor_Inventory3DManager_2(void* apArg1)
+void BSTArray_dtor_BSTextureDB_1(void* apArg1)
 {
-    BSTArray_Clear_Inventory3DManager_2(apArg1, 1);
+    BSTArray_Clear_BSTextureDB_1(apArg1, 1);
     BSTArrayBase_dtor(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) + 0x20));
 }
-}   // namespace ns_BSTArray_dtor_Inventory3DManager_2
+}   // namespace ns_BSTArray_dtor_BSTextureDB_1
 
 // @f4 0x141293400
 namespace ns_BSTArray_LoadedInventoryModel_BSTArrayHeapAllocator_dtor {
@@ -5692,7 +7004,7 @@ struct Container {
     Entry* entries;
 };
 
-void BSTScatterTableKernel_NoOpFunctor_Inventory3DManager_Inventory3DManager(Entry* entry, Entry* source);
+void BSTScatterTableKernel_NoOpFunctor_Inventory3DManager(Entry* entry, Entry* source);
 void MemoryManager_UpdateInitState(void* heap, void* guard);
 void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
 extern char MemoryManager_Instance_cbuffer;
@@ -5709,7 +7021,7 @@ void BSTScatterTableBase_dtor_Inventory3DManager(Container* container)
             do {
                 --remaining;
                 if (entry->resource) {
-                    BSTScatterTableKernel_NoOpFunctor_Inventory3DManager_Inventory3DManager(entry, entry);
+                    BSTScatterTableKernel_NoOpFunctor_Inventory3DManager(entry, entry);
                     entry->resource = 0;
                 }
                 ++entry;
@@ -5732,7 +7044,7 @@ void BSTScatterTableBase_dtor_Inventory3DManager(Container* container)
 }   // namespace ns_BSTScatterTableBase_dtor_Inventory3DManager
 
 // @f4 0x141293590
-namespace ns_BSTScatterTableBase_dtor_Inventory3DManager_2 {
+namespace ns_BSTScatterTableBase_dtor_NiAVObject_NiNode {
 // Atomic decrement that keeps the new count in a named local (as the engine's DecRefCount does).
 inline long AtomicDecrement(volatile long* value)
 {
@@ -5762,13 +7074,13 @@ struct Table {
     void* allocator;
     Entry* entries;
 
-    void BSTScatterTableBase_dtor_Inventory3DManager_2();
+    void BSTScatterTableBase_dtor_NiAVObject_NiNode();
 };
 
-void BSTScatterTableKernel_NoOpFunctor_NiPointer_NiAVObject_NiNode(Entry* e, void* key);
+void BSTScatterTableKernel_NoOpFunctor_NiAVObject_NiNode(Entry* e, void* key);
 void ScrapHeap_Deallocate(void* heap, void* block);
 
-void Table::BSTScatterTableBase_dtor_Inventory3DManager_2()
+void Table::BSTScatterTableBase_dtor_NiAVObject_NiNode()
 {
     Entry* e = entries;
     if (e) {
@@ -5776,7 +7088,7 @@ void Table::BSTScatterTableBase_dtor_Inventory3DManager_2()
         while (n) {
             --n;
             if (e->next) {
-                BSTScatterTableKernel_NoOpFunctor_NiPointer_NiAVObject_NiNode(e, &e->key);
+                BSTScatterTableKernel_NoOpFunctor_NiAVObject_NiNode(e, &e->key);
                 RefObj* o = e->object;
                 e->next = 0;
                 if (o) {
@@ -5797,31 +7109,31 @@ void Table::BSTScatterTableBase_dtor_Inventory3DManager_2()
         free = 0;
     }
 }
-}   // namespace ns_BSTScatterTableBase_dtor_Inventory3DManager_2
+}   // namespace ns_BSTScatterTableBase_dtor_NiAVObject_NiNode
 
 // @f4 0x141293720
-namespace ns_BSTSmallArray_dtor_Inventory3DManager {
-void BSTArray_Clear_Inventory3DManager(void*, unsigned char);
+namespace ns_BSTSmallArray_dtor_BSMaterialDB_1 {
+void BSTArray_Clear_BSMaterialDB_1(void*, unsigned char);
 void BSTArrayBase_dtor(void*);
 
-void BSTSmallArray_dtor_Inventory3DManager(void* apArg1)
+void BSTSmallArray_dtor_BSMaterialDB_1(void* apArg1)
 {
-    BSTArray_Clear_Inventory3DManager(apArg1, 1);
+    BSTArray_Clear_BSMaterialDB_1(apArg1, 1);
     BSTArrayBase_dtor(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) + 0x20));
 }
-}   // namespace ns_BSTSmallArray_dtor_Inventory3DManager
+}   // namespace ns_BSTSmallArray_dtor_BSMaterialDB_1
 
 // @f4 0x141293740
-namespace ns_BSTSmallArray_dtor_Inventory3DManager_2 {
-void BSTArray_Clear_Inventory3DManager_2(void*, unsigned char);
+namespace ns_BSTSmallArray_dtor_BSTextureDB_1 {
+void BSTArray_Clear_BSTextureDB_1(void*, unsigned char);
 void BSTArrayBase_dtor(void*);
 
-void BSTSmallArray_dtor_Inventory3DManager_2(void* apArg1)
+void BSTSmallArray_dtor_BSTextureDB_1(void* apArg1)
 {
-    BSTArray_Clear_Inventory3DManager_2(apArg1, 1);
+    BSTArray_Clear_BSTextureDB_1(apArg1, 1);
     BSTArrayBase_dtor(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) + 0x20));
 }
-}   // namespace ns_BSTSmallArray_dtor_Inventory3DManager_2
+}   // namespace ns_BSTSmallArray_dtor_BSTextureDB_1
 
 // @f4 0x141293850
 namespace ns_nsInventory3DManager_NewInventoryMenuItemMaterialSwapMaterialLoadTask_dtor {
@@ -5847,7 +7159,7 @@ void BSTArrayBase_dtor(uint32_t* size);
 void BSTArrayHeapAllocator_dtor(void* array);
 
 // Destroys the object at +0x88.  src: reasoned name
-void BSTArray_Clear_Inventory3DManager(void* object, uint8_t mode);
+void BSTArray_Clear_BSMaterialDB_1(void* object, uint8_t mode);
 
 // Destroys the object at +0x60.  src: reasoned name
 void BSResource_IEntryDB_PostFlushNotify_dtor(void* object);
@@ -5881,7 +7193,7 @@ void nsInventory3DManager_NewInventoryMenuItemMaterialSwapMaterialLoadTask_dtor(
 
     BSTArrayBase_dtor(&strings->size);
     BSTArrayHeapAllocator_dtor(strings);
-    BSTArray_Clear_Inventory3DManager(self->member088, 1);
+    BSTArray_Clear_BSMaterialDB_1(self->member088, 1);
     BSTArrayBase_dtor((uint32_t*)self->member0a8);
     BSResource_IEntryDB_PostFlushNotify_dtor(self->member060);
     QueuedFile_dtor(self);
@@ -5923,7 +7235,7 @@ struct Object3
 };
 
 
-void BSTArray_Clear_Inventory3DManager_2(void*, unsigned char);
+void BSTArray_Clear_BSTextureDB_1(void*, unsigned char);
 void BSTArrayBase_dtor(void*);
 void BSTArrayHeapAllocator_Deallocate(Object3*);
 void BSTArrayHeapAllocator_dtor(Object3*);
@@ -5967,7 +7279,7 @@ void nsInventory3DManager_NewInventoryMenuItemMaterialSwapTextureLoadTask_dtor(O
     }
     BSTArrayBase_dtor(&sub->m10);
     BSTArrayHeapAllocator_dtor(sub);
-    BSTArray_Clear_Inventory3DManager_2(&apArg1->m88, 1);
+    BSTArray_Clear_BSTextureDB_1(&apArg1->m88, 1);
     BSTArrayBase_dtor(&apArg1->ma8);
     BSResource_IEntryDB_PostFlushNotify_dtor(&apArg1->m60);
     QueuedFile_dtor(apArg1);
@@ -5975,7 +7287,7 @@ void nsInventory3DManager_NewInventoryMenuItemMaterialSwapTextureLoadTask_dtor(O
 }   // namespace ns_nsInventory3DManager_NewInventoryMenuItemMaterialSwapTextureLoadTask_dtor
 
 // @f4 0x1412939b0
-namespace ns_NiPointer_operator_assign_Inventory3DManager {
+namespace ns_NiPointer_operator_assign_NewInventoryMenuItemMaterialSwapMaterialLoadTask {
 struct RefCounted
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -5983,7 +7295,7 @@ struct RefCounted
 	long iRefCount;
 };
 
-RefCounted** NiPointer_operator_assign_Inventory3DManager(RefCounted** apThis, RefCounted* apObject)
+RefCounted** NiPointer_operator_assign_NewInventoryMenuItemMaterialSwapMaterialLoadTask(RefCounted** apThis, RefCounted* apObject)
 {
 	RefCounted* pOld = *apThis;
 	if (pOld != apObject)
@@ -5996,10 +7308,10 @@ RefCounted** NiPointer_operator_assign_Inventory3DManager(RefCounted** apThis, R
 	}
 	return apThis;
 }
-}   // namespace ns_NiPointer_operator_assign_Inventory3DManager
+}   // namespace ns_NiPointer_operator_assign_NewInventoryMenuItemMaterialSwapMaterialLoadTask
 
 // @f4 0x1412939f0
-namespace ns_NiPointer_operator_assign_Inventory3DManager_2 {
+namespace ns_NiPointer_operator_assign_NewInventoryMenuItemMaterialSwapTextureLoadTask {
 struct RefCounted
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -6007,7 +7319,7 @@ struct RefCounted
 	long iRefCount;
 };
 
-RefCounted** NiPointer_operator_assign_Inventory3DManager_2(RefCounted** apThis, RefCounted* apObject)
+RefCounted** NiPointer_operator_assign_NewInventoryMenuItemMaterialSwapTextureLoadTask(RefCounted** apThis, RefCounted* apObject)
 {
 	RefCounted* pOld = *apThis;
 	if (pOld != apObject)
@@ -6020,7 +7332,7 @@ RefCounted** NiPointer_operator_assign_Inventory3DManager_2(RefCounted** apThis,
 	}
 	return apThis;
 }
-}   // namespace ns_NiPointer_operator_assign_Inventory3DManager_2
+}   // namespace ns_NiPointer_operator_assign_NewInventoryMenuItemMaterialSwapTextureLoadTask
 
 // @f4 0x141293c70
 namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_130e467d_operator_call {
@@ -6074,7 +7386,7 @@ float EaseInEaseOutInterpolator_operator_call(uint8_t *self,float a1)
 }   // namespace ns_EaseInEaseOutInterpolator_operator_call
 
 // @f4 0x141293e60
-namespace ns_BSQueuedResourceCollection_scalar_deleting_dtor_Inventory3DManager {
+namespace ns_BSQueuedResourceCollection_scalar_deleting_dtor_BSMaterialDB_1 {
 // src: PC_PDB_2019 0x141293e60
 // BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>,1>::`scalar deleting destructor'
 
@@ -6083,7 +7395,7 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(void* allocator, int* lockState) throw();
 void MemoryManager_Deallocate(void* allocator, void* block, bool aligned) throw();
-void BSTArray_Clear_Inventory3DManager(void* state, bool flag) throw();
+void BSTArray_Clear_BSMaterialDB_1(void* state, bool flag) throw();
 void BSTArrayBase_dtor(void* array) throw();
 void BSResource_IEntryDB_PostFlushNotify_dtor(void* subObject) throw();
 void QueuedFile_dtor(void* object) throw();
@@ -6118,7 +7430,7 @@ struct PostFlushNotify {
 // src: PC_PDB_2019 HandlesA
 struct HandleArray {
     ~HandleArray() throw() {
-        BSTArray_Clear_Inventory3DManager(this, true);
+        BSTArray_Clear_BSMaterialDB_1(this, true);
         BSTArrayBase_dtor(&count);
     }
     uint64_t slot00;
@@ -6142,16 +7454,16 @@ static inline void HeapFree(void* block) {
 }
 
 // Destroys the queued collection and, when asked, returns its memory to the heap.
-QueuedCollection* BSQueuedResourceCollection_scalar_deleting_dtor_Inventory3DManager(QueuedCollection* self, unsigned int flags) {
+QueuedCollection* BSQueuedResourceCollection_scalar_deleting_dtor_BSMaterialDB_1(QueuedCollection* self, unsigned int flags) {
     self->~QueuedCollection();
     if (flags & 1)
         HeapFree(self);
     return self;
 }
-}   // namespace ns_BSQueuedResourceCollection_scalar_deleting_dtor_Inventory3DManager
+}   // namespace ns_BSQueuedResourceCollection_scalar_deleting_dtor_BSMaterialDB_1
 
 // @f4 0x141293ef0
-namespace ns_BSQueuedResourceCollection_scalar_deleting_dtor_Inventory3DManager_2 {
+namespace ns_BSQueuedResourceCollection_scalar_deleting_dtor_BSTextureDB_1 {
 // src: PC_PDB_2019 0x141293ef0
 // BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>,1>::`scalar deleting destructor'
 
@@ -6160,7 +7472,7 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(void* allocator, int* lockState) throw();
 void MemoryManager_Deallocate(void* allocator, void* block, bool aligned) throw();
-void BSTArray_Clear_Inventory3DManager_2(void* state, bool flag) throw();
+void BSTArray_Clear_BSTextureDB_1(void* state, bool flag) throw();
 void BSTArrayBase_dtor(void* array) throw();
 void BSResource_IEntryDB_PostFlushNotify_dtor(void* subObject) throw();
 void QueuedFile_dtor(void* object) throw();
@@ -6195,7 +7507,7 @@ struct PostFlushNotify {
 // src: PC_PDB_2019 HandlesA
 struct HandleArray {
     ~HandleArray() throw() {
-        BSTArray_Clear_Inventory3DManager_2(this, true);
+        BSTArray_Clear_BSTextureDB_1(this, true);
         BSTArrayBase_dtor(&count);
     }
     uint64_t slot00;
@@ -6219,13 +7531,13 @@ static inline void HeapFree(void* block) {
 }
 
 // Destroys the queued collection and, when asked, returns its memory to the heap.
-QueuedCollection* BSQueuedResourceCollection_scalar_deleting_dtor_Inventory3DManager_2(QueuedCollection* self, unsigned int flags) {
+QueuedCollection* BSQueuedResourceCollection_scalar_deleting_dtor_BSTextureDB_1(QueuedCollection* self, unsigned int flags) {
     self->~QueuedCollection();
     if (flags & 1)
         HeapFree(self);
     return self;
 }
-}   // namespace ns_BSQueuedResourceCollection_scalar_deleting_dtor_Inventory3DManager_2
+}   // namespace ns_BSQueuedResourceCollection_scalar_deleting_dtor_BSTextureDB_1
 
 // @f4 0x141293f80
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_Inventory3DManager {
@@ -6253,7 +7565,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_Inventory3DManager(void** self, 
 }   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_Inventory3DManager
 
 // @f4 0x141293fd0
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_Inventory3DManager_2 {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_NiAVObject_NiNode {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
@@ -6273,7 +7585,7 @@ struct Object
 };
 
 
-Object* BSTScatterTableEntry_scalar_deleting_dtor_Inventory3DManager_2(Object* apThis, unsigned int auiFlags)
+Object* BSTScatterTableEntry_scalar_deleting_dtor_NiAVObject_NiNode(Object* apThis, unsigned int auiFlags)
 {
 	apThis->u10 = 0;
 	if (NiRefObject* p0 = apThis->p0)
@@ -6289,7 +7601,7 @@ Object* BSTScatterTableEntry_scalar_deleting_dtor_Inventory3DManager_2(Object* a
 	}
 	return apThis;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_Inventory3DManager_2
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_NiAVObject_NiNode
 
 // @f4 0x141294040
 namespace ns_BSTTuple_BSFixedString_bool_scalar_deleting_dtor {
@@ -6315,7 +7627,7 @@ void* BSTTuple_BSFixedString_bool_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_BSTTuple_BSFixedString_bool_scalar_deleting_dtor
 
 // @f4 0x1412940a0
-namespace ns_BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_Inventory3DManager {
+namespace ns_BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BSMaterialDB_1 {
 // Handles queued resource entries of the material database.
 struct BSFixedString;          // src: PDB 1.10.155
 struct Entry;                  // src: PDB 1.10.155
@@ -6323,14 +7635,14 @@ struct EntryQueue;             // src: PDB 1.10.155
 struct EntryDBBase;            // src: PDB 1.10.155
 
 extern void BSFixedString_dtor(BSFixedString* str);           // BSFixedString::~BSFixedString  src: PDB 1.10.155
-extern void BSResource_EntryQueue_Push_BGSModelMaterialSwap(EntryQueue* queue, Entry* item); // EntryQueue::Push             src: PDB 1.10.155
+extern void BSResource_EntryQueue_Push_BSShaderData(EntryQueue* queue, Entry* item); // EntryQueue::Push             src: PDB 1.10.155
 extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(Entry* item);                  // ReleaseEntryAction           src: PDB 1.10.155
 extern void MemoryManager_UpdateInitState(void* initialized, unsigned int* initFence); // MemoryManager::UpdateInitState
 extern void MemoryManager_Deallocate(void* buffer, void* block, bool aligned);    // MemoryManager::Deallocate
 
 extern unsigned char MemoryManager_Instance_cbuffer[];   // MemoryManager instance buffer
 extern unsigned int MemoryManager_Instance_uiinitFence;      // MemoryManager init fence
-extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_16;  // material entry database singleton
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSMaterialDB;  // material entry database singleton
 
 struct BSFixedString {
     const char* data;
@@ -6366,18 +7678,18 @@ struct EntryDBBase {
 
 // BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>,1>::HandleEntry::`scalar deleting destructor'
 // src: PDB 1.10.155
-HandleEntry* BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_Inventory3DManager(HandleEntry* this_, int deleteFlag)
+HandleEntry* BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BSMaterialDB_1(HandleEntry* this_, int deleteFlag)
 {
     BSFixedString_dtor(&this_->Name);
     Entry* pEntry = this_->pEntry;
     if (pEntry)
     {
-        EntryDBBase* db = (EntryDBBase*)BSTSingletonSDMBase_pinstanceS_16;
+        EntryDBBase* db = (EntryDBBase*)BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
         if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(pEntry))
         {
             unsigned int bucket = db->ReleaseQueue.uiStep + 31;
             bucket &= 0x1F;
-            BSResource_EntryQueue_Push_BGSModelMaterialSwap(&db->ReleaseQueue.Buckets[bucket], pEntry);
+            BSResource_EntryQueue_Push_BSShaderData(&db->ReleaseQueue.Buckets[bucket], pEntry);
         }
     }
     if (deleteFlag & 1)
@@ -6388,10 +7700,10 @@ HandleEntry* BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_Invento
     }
     return this_;
 }
-}   // namespace ns_BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_Inventory3DManager
+}   // namespace ns_BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BSMaterialDB_1
 
 // @f4 0x141294150
-namespace ns_BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_Inventory3DManager_2 {
+namespace ns_BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BSTextureDB_1 {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
 struct Bucket {
@@ -6406,13 +7718,13 @@ struct Registry {
     volatile uint32_t nextIndex;
 };
 
-extern Registry* BSTSingletonSDMBase_pinstanceS_23;
+extern Registry* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
 extern "C" void BSFixedString_dtor(void* apString);
 extern "C" bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(void* apObject);
-extern "C" void BSResource_EntryQueue_Push_ModelLoader_5(void* apBucket, void* apObject);
+extern "C" void BSResource_EntryQueue_Push_NiTexture(void* apBucket, void* apObject);
 extern "C" void MemoryManager_UpdateInitState(uint64_t* apBuffer, int* apFence);
 extern "C" void MemoryManager_Deallocate(uint64_t* apBuffer, void* apObject, bool abFlag);
 
@@ -6420,21 +7732,21 @@ struct NativeClosure {
     void* data;
     uint64_t name;
 
-    void* BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_Inventory3DManager_2(uint32_t flags);
+    void* BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BSTextureDB_1(uint32_t flags);
 };
 
 // BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>,1>::HandleEntry::`scalar deleting destructor' in the 2019 PC symbols; placeholder name kept (deleting destructor with 1 parameters)
-void* NativeClosure::BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_Inventory3DManager_2(uint32_t flags)
+void* NativeClosure::BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BSTextureDB_1(uint32_t flags)
 {
     BSFixedString_dtor(reinterpret_cast<uint8_t*>(this) + 8);
 
     void* object = data;
     if (object != 0) {
-        Registry* registry = BSTSingletonSDMBase_pinstanceS_23;
+        Registry* registry = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
         if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(object)) {
             uint32_t index = registry->nextIndex + 0x3f;
             index &= 0x3f;
-            BSResource_EntryQueue_Push_ModelLoader_5(&registry->buckets[index], object);
+            BSResource_EntryQueue_Push_NiTexture(&registry->buckets[index], object);
         }
     }
 
@@ -6446,7 +7758,7 @@ void* NativeClosure::BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor
 
     return this;
 }
-}   // namespace ns_BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_Inventory3DManager_2
+}   // namespace ns_BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BSTextureDB_1
 
 // @f4 0x141294200
 namespace ns_Inventory3DManager_scalar_deleting_dtor {
@@ -6589,7 +7901,7 @@ uint32_t Unknown_Array::BSTArray_BSTTuple_BSFixedString_bool_BSTArrayHeapAllocat
 }   // namespace ns_BSTArray_BSTTuple_BSFixedString_bool_BSTArrayHeapAllocator_Add
 
 // @f4 0x141294630
-namespace ns_BSTArray_Add_Inventory3DManager_2 {
+namespace ns_BSTArray_Add_BSMaterialDB_24 {
 extern const unsigned char BSTArrayBase_IAllocatorFunctor_vftable[];  // BSTArrayBase::IAllocatorFunctor vftable  // src: PDB 1.10.155
 extern const unsigned char BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_24_vftable[];  // BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<24>> vftable  // src: PDB 1.10.155
 
@@ -6599,7 +7911,7 @@ struct BSFixedString {
 };
 
 // BSFixedString's copy constructor holds a reference to the pool entry.  // src: PDB 1.10.155
-void BSFixedString_ctor_BSFixedString_2(BSFixedString* aDestination, const BSFixedString* aSource);
+void BSFixedString_ctor_3(BSFixedString* aDestination, const BSFixedString* aSource);
 
 // A queued resource handle together with its name and busy state.  // src: PDB 1.10.155
 struct HandleEntry {
@@ -6634,7 +7946,7 @@ struct SmallArray24Functor {
 };
 
 // BSTArray<HandleEntry, BSTSmallArrayHeapAllocator<24>>::Add  // src: PDB 1.10.155
-uint32_t BSTArray_Add_Inventory3DManager_2(HandleEntryArray* aArray, HandleEntry* aValue)
+uint32_t BSTArray_Add_BSMaterialDB_24(HandleEntryArray* aArray, HandleEntry* aValue)
 {
     uint32_t core = aArray->ExtendedBuffer.Core;
     SmallArray24Functor functor(aArray);
@@ -6653,16 +7965,16 @@ uint32_t BSTArray_Add_Inventory3DManager_2(HandleEntryArray* aArray, HandleEntry
     if (slot != nullptr) {
         slot->pEntry = aValue->pEntry;
         aValue->pEntry = nullptr;
-        BSFixedString_ctor_BSFixedString_2(&slot->Name, &aValue->Name);
+        BSFixedString_ctor_3(&slot->Name, &aValue->Name);
         slot->NextBusy = aValue->NextBusy;
         aValue->NextBusy = 0xFFFFFFFF;
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_Inventory3DManager_2
+}   // namespace ns_BSTArray_Add_BSMaterialDB_24
 
 // @f4 0x141294850
-namespace ns_BSTArray_AddUninitialized_Inventory3DManager {
+namespace ns_BSTArray_AddUninitialized_BSFixedString_bool {
 struct BSTTupleBSFixedStringBool;  // BSTTuple<BSFixedString,bool>
 
 // BSTArray<BSTTuple<BSFixedString,bool>, BSTArrayHeapAllocator>
@@ -6677,10 +7989,10 @@ uint32_t BSTTupleBSFixedStringBoolArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BSTTuple<BSFixedString,bool>) */);
 }
-}   // namespace ns_BSTArray_AddUninitialized_Inventory3DManager
+}   // namespace ns_BSTArray_AddUninitialized_BSFixedString_bool
 
 // @f4 0x141294890
-namespace ns_BSTArray_AddUninitialized_Inventory3DManager_2 {
+namespace ns_BSTArray_AddUninitialized_BSMaterialDB_1 {
 // The block of a BSTSmallArray: a few items inline, the top bit of the capacity says which storage is live.
 // src: RTTI (class key and template argument); layout: modding community
 template <uint32_t N>
@@ -6694,20 +8006,20 @@ public:
 // src: modding community (BSTSmallArray layout)
 class Array : public BSTSmallArrayHeapAllocator<0x18>, public BSTArrayBase {
 public:
-    uint32_t BSTArray_AddUninitialized_Inventory3DManager();
+    uint32_t BSTArray_AddUninitialized_BSMaterialDB_1();
 };
 
 // Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_AddUninitialized_Inventory3DManager()
+uint32_t Array::BSTArray_AddUninitialized_BSMaterialDB_1()
 {
     uint32_t oldCapacity = capacity & 0x7fffffff;
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x18> > functor(this);
     return AddUninitialized(functor, oldCapacity, 24);
 }
-}   // namespace ns_BSTArray_AddUninitialized_Inventory3DManager_2
+}   // namespace ns_BSTArray_AddUninitialized_BSMaterialDB_1
 
 // @f4 0x1412948d0
-namespace ns_BSTArray_AddUninitialized_Inventory3DManager_3 {
+namespace ns_BSTArray_AddUninitialized_BSTextureDB_1 {
 // The block of a BSTSmallArray: a few items inline, the top bit of the capacity says which storage is live.
 // src: RTTI (class key and template argument); layout: modding community
 template <uint32_t N>
@@ -6721,17 +8033,17 @@ public:
 // src: modding community (BSTSmallArray layout)
 class Array : public BSTSmallArrayHeapAllocator<0x18>, public BSTArrayBase {
 public:
-    uint32_t BSTArray_AddUninitialized_Inventory3DManager_2();
+    uint32_t BSTArray_AddUninitialized_BSTextureDB_1();
 };
 
 // Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_AddUninitialized_Inventory3DManager_2()
+uint32_t Array::BSTArray_AddUninitialized_BSTextureDB_1()
 {
     uint32_t oldCapacity = capacity & 0x7fffffff;
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x18> > functor(this);
     return AddUninitialized(functor, oldCapacity, 24);
 }
-}   // namespace ns_BSTArray_AddUninitialized_Inventory3DManager_3
+}   // namespace ns_BSTArray_AddUninitialized_BSTextureDB_1
 
 // @f4 0x141294910
 namespace ns_BSTArray_LoadedInventoryModel_BSTArrayHeapAllocator_AddUninitialized {
@@ -6883,51 +8195,51 @@ void BSTArray_BSTTuple_BSFixedString_bool_BSTArrayHeapAllocator_DestructItems(Ow
 }   // namespace ns_BSTArray_BSTTuple_BSFixedString_bool_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x141294f90
-namespace ns_BSQueuedResourceCollection_DoClearHandles_Inventory3DManager {
-void BSTArray_Clear_Inventory3DManager(void*, bool);
+namespace ns_BSQueuedResourceCollection_DoClearHandles_BSMaterialDB_1 {
+void BSTArray_Clear_BSMaterialDB_1(void*, bool);
 
-void BSQueuedResourceCollection_DoClearHandles_Inventory3DManager(void* apArg1)
+void BSQueuedResourceCollection_DoClearHandles_BSMaterialDB_1(void* apArg1)
 {
-    BSTArray_Clear_Inventory3DManager((uint8_t*)apArg1 + 0x88, true);
+    BSTArray_Clear_BSMaterialDB_1((uint8_t*)apArg1 + 0x88, true);
 }
-}   // namespace ns_BSQueuedResourceCollection_DoClearHandles_Inventory3DManager
+}   // namespace ns_BSQueuedResourceCollection_DoClearHandles_BSMaterialDB_1
 
 // @f4 0x141294fa0
-namespace ns_BSQueuedResourceCollection_DoClearHandles_Inventory3DManager_2 {
-void BSTArray_Clear_Inventory3DManager_2(void*, bool);
+namespace ns_BSQueuedResourceCollection_DoClearHandles_BSTextureDB_1 {
+void BSTArray_Clear_BSTextureDB_1(void*, bool);
 
-void BSQueuedResourceCollection_DoClearHandles_Inventory3DManager_2(void* apArg1)
+void BSQueuedResourceCollection_DoClearHandles_BSTextureDB_1(void* apArg1)
 {
-    BSTArray_Clear_Inventory3DManager_2((uint8_t*)apArg1 + 0x88, true);
+    BSTArray_Clear_BSTextureDB_1((uint8_t*)apArg1 + 0x88, true);
 }
-}   // namespace ns_BSQueuedResourceCollection_DoClearHandles_Inventory3DManager_2
+}   // namespace ns_BSQueuedResourceCollection_DoClearHandles_BSTextureDB_1
 
 // @f4 0x141294fb0
-namespace ns_BSQueuedResourceCollection_DoForceLoad_Inventory3DManager {
+namespace ns_BSQueuedResourceCollection_DoForceLoad_BSMaterialDB_1 {
 void BSQueuedResourceCollection_ProcessBusyHandles_lambda_da656769(void* apThis, void* apOut);
 
-void BSQueuedResourceCollection_DoForceLoad_Inventory3DManager(char* apThis)
+void BSQueuedResourceCollection_DoForceLoad_BSMaterialDB_1(char* apThis)
 {
 	char acBuffer[8];
 	BSQueuedResourceCollection_ProcessBusyHandles_lambda_da656769(apThis, acBuffer);
 	*reinterpret_cast<int*>(apThis + 0x78) = 0;
 }
-}   // namespace ns_BSQueuedResourceCollection_DoForceLoad_Inventory3DManager
+}   // namespace ns_BSQueuedResourceCollection_DoForceLoad_BSMaterialDB_1
 
 // @f4 0x141294fd0
-namespace ns_BSQueuedResourceCollection_DoForceLoad_Inventory3DManager_2 {
+namespace ns_BSQueuedResourceCollection_DoForceLoad_BSTextureDB_1 {
 void BSQueuedResourceCollection_ProcessBusyHandles_lambda_31a88824(void* apThis, void* apOut);
 
-void BSQueuedResourceCollection_DoForceLoad_Inventory3DManager_2(char* apThis)
+void BSQueuedResourceCollection_DoForceLoad_BSTextureDB_1(char* apThis)
 {
 	char acBuffer[8];
 	BSQueuedResourceCollection_ProcessBusyHandles_lambda_31a88824(apThis, acBuffer);
 	*reinterpret_cast<int*>(apThis + 0x78) = 0;
 }
-}   // namespace ns_BSQueuedResourceCollection_DoForceLoad_Inventory3DManager_2
+}   // namespace ns_BSQueuedResourceCollection_DoForceLoad_BSTextureDB_1
 
 // @f4 0x141294ff0
-namespace ns_BSQueuedResourceCollection_DoGetBusyHandleCount_Inventory3DManager {
+namespace ns_BSQueuedResourceCollection_DoGetBusyHandleCount_BSMaterialDB_1 {
 // addr: 0x1402e6b20
 // src: public symbol PC_PDB_2019 0x1402e6b20
 // BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>,1>::DoGetBusyHandleCount()
@@ -6953,7 +8265,7 @@ struct QueuedElementArray {
     };
 };
 
-struct BSQueuedResourceCollection_1402e6b20 {
+struct LocalBSQueuedResourceCollection {
     void* vtable;
     char pad08[0x70];
     uint32_t uiBusyCount;
@@ -6963,7 +8275,7 @@ struct BSQueuedResourceCollection_1402e6b20 {
     uint32_t BusyList;
 };
 
-unsigned int BSQueuedResourceCollection_DoGetBusyHandleCount_Inventory3DManager(BSQueuedResourceCollection_1402e6b20* self)
+unsigned int BSQueuedResourceCollection_DoGetBusyHandleCount_BSMaterialDB_1(LocalBSQueuedResourceCollection* self)
 {
     uint32_t* pLink = &self->BusyList;
     uint32_t index;
@@ -6986,10 +8298,10 @@ unsigned int BSQueuedResourceCollection_DoGetBusyHandleCount_Inventory3DManager(
     }
     return self->uiBusyCount;
 }
-}   // namespace ns_BSQueuedResourceCollection_DoGetBusyHandleCount_Inventory3DManager
+}   // namespace ns_BSQueuedResourceCollection_DoGetBusyHandleCount_BSMaterialDB_1
 
 // @f4 0x141295090
-namespace ns_BSQueuedResourceCollection_DoGetBusyHandleCount_Inventory3DManager_2 {
+namespace ns_BSQueuedResourceCollection_DoGetBusyHandleCount_BSTextureDB_1 {
 // addr: 0x1402e6b20
 // src: public symbol PC_PDB_2019 0x1402e6b20
 // BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>,1>::DoGetBusyHandleCount()
@@ -7015,7 +8327,7 @@ struct QueuedElementArray {
     };
 };
 
-struct BSQueuedResourceCollection_1402e6b20 {
+struct LocalBSQueuedResourceCollection {
     void* vtable;
     char pad08[0x70];
     uint32_t uiBusyCount;
@@ -7025,7 +8337,7 @@ struct BSQueuedResourceCollection_1402e6b20 {
     uint32_t BusyList;
 };
 
-unsigned int BSQueuedResourceCollection_DoGetBusyHandleCount_Inventory3DManager_2(BSQueuedResourceCollection_1402e6b20* self)
+unsigned int BSQueuedResourceCollection_DoGetBusyHandleCount_BSTextureDB_1(LocalBSQueuedResourceCollection* self)
 {
     uint32_t* pLink = &self->BusyList;
     uint32_t index;
@@ -7048,21 +8360,21 @@ unsigned int BSQueuedResourceCollection_DoGetBusyHandleCount_Inventory3DManager_
     }
     return self->uiBusyCount;
 }
-}   // namespace ns_BSQueuedResourceCollection_DoGetBusyHandleCount_Inventory3DManager_2
+}   // namespace ns_BSQueuedResourceCollection_DoGetBusyHandleCount_BSTextureDB_1
 
 // @f4 0x141295130
-namespace ns_BSQueuedResourceCollection_DoOnRequeue_Inventory3DManager {
+namespace ns_BSQueuedResourceCollection_DoOnRequeue_BSMaterialDB_1 {
 void BSQueuedResourceCollection_ProcessBusyHandles_lambda_fc345401(void* apThis, int* apValue);
 
-void BSQueuedResourceCollection_DoOnRequeue_Inventory3DManager(void* apThis, void* apUnused, int aiValue)
+void BSQueuedResourceCollection_DoOnRequeue_BSMaterialDB_1(void* apThis, void* apUnused, int aiValue)
 {
 	int iValue = aiValue;
 	BSQueuedResourceCollection_ProcessBusyHandles_lambda_fc345401(apThis, &iValue);
 }
-}   // namespace ns_BSQueuedResourceCollection_DoOnRequeue_Inventory3DManager
+}   // namespace ns_BSQueuedResourceCollection_DoOnRequeue_BSMaterialDB_1
 
 // @f4 0x141295150
-namespace ns_BSQueuedResourceCollection_DoOnRequeue_Inventory3DManager_2 {
+namespace ns_BSQueuedResourceCollection_DoOnRequeue_BSTextureDB_1 {
 struct Value
 {
     Value(uint32_t v) : value(v) {}
@@ -7072,14 +8384,14 @@ struct Value
 
 void BSQueuedResourceCollection_ProcessBusyHandles_lambda_713cfb1c(void* self, Value value);
 
-void BSQueuedResourceCollection_DoOnRequeue_Inventory3DManager_2(void* self, void* unused, uint32_t value)
+void BSQueuedResourceCollection_DoOnRequeue_BSTextureDB_1(void* self, void* unused, uint32_t value)
 {
     BSQueuedResourceCollection_ProcessBusyHandles_lambda_713cfb1c(self, Value(value));
 }
-}   // namespace ns_BSQueuedResourceCollection_DoOnRequeue_Inventory3DManager_2
+}   // namespace ns_BSQueuedResourceCollection_DoOnRequeue_BSTextureDB_1
 
 // @f4 0x141295170
-namespace ns_BSQueuedResourceCollection_DoRegisterPostFlush_Inventory3DManager {
+namespace ns_BSQueuedResourceCollection_DoRegisterPostFlush_BSMaterialDB_1 {
 struct Object
 {
     uint8_t unknown000[0xf];
@@ -7088,19 +8400,19 @@ struct Object
     uint8_t unknown060;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_16;
+extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 
 void BSResource_IEntryDB_RegisterPostFlushNotify(void* manager, void* field, uint8_t flag);
 
-void BSQueuedResourceCollection_DoRegisterPostFlush_Inventory3DManager(Object* object)
+void BSQueuedResourceCollection_DoRegisterPostFlush_BSMaterialDB_1(Object* object)
 {
     void* field = object ? &object->unknown060 : nullptr;
-    BSResource_IEntryDB_RegisterPostFlushNotify(BSTSingletonSDMBase_pinstanceS_16, field, object->unknown00f);
+    BSResource_IEntryDB_RegisterPostFlushNotify(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, field, object->unknown00f);
 }
-}   // namespace ns_BSQueuedResourceCollection_DoRegisterPostFlush_Inventory3DManager
+}   // namespace ns_BSQueuedResourceCollection_DoRegisterPostFlush_BSMaterialDB_1
 
 // @f4 0x141295190
-namespace ns_BSQueuedResourceCollection_DoRegisterPostFlush_Inventory3DManager_2 {
+namespace ns_BSQueuedResourceCollection_DoRegisterPostFlush_BSTextureDB_1 {
 struct Object
 {
     uint8_t unknown000[0xf];
@@ -7109,16 +8421,16 @@ struct Object
     uint8_t unknown060;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_23;
+extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
 void BSResource_IEntryDB_RegisterPostFlushNotify(void* manager, void* field, uint8_t flag);
 
-void BSQueuedResourceCollection_DoRegisterPostFlush_Inventory3DManager_2(Object* object)
+void BSQueuedResourceCollection_DoRegisterPostFlush_BSTextureDB_1(Object* object)
 {
     void* field = object ? &object->unknown060 : nullptr;
-    BSResource_IEntryDB_RegisterPostFlushNotify(BSTSingletonSDMBase_pinstanceS_23, field, object->unknown00f);
+    BSResource_IEntryDB_RegisterPostFlushNotify(BSTSingletonSDMBase_pinstanceS_BSTextureDB, field, object->unknown00f);
 }
-}   // namespace ns_BSQueuedResourceCollection_DoRegisterPostFlush_Inventory3DManager_2
+}   // namespace ns_BSQueuedResourceCollection_DoRegisterPostFlush_BSTextureDB_1
 
 // @f4 0x1412951b0
 namespace ns_BSTScatterTableBase_EndImpl_Inventory3DManager {
@@ -7156,7 +8468,7 @@ extern "C" ResultStruct* BSTScatterTableBase_EndImpl_Inventory3DManager(SourceCo
 }   // namespace ns_BSTScatterTableBase_EndImpl_Inventory3DManager
 
 // @f4 0x1412951e0
-namespace ns_BSTScatterTableBase_EndImpl_Inventory3DManager_2 {
+namespace ns_BSTScatterTableBase_EndImpl_NiAVObject {
 struct ScatterEntry
 {
     uint64_t key;
@@ -7182,19 +8494,19 @@ struct ScatterTable
     void* allocator;
     ScatterEntry* entries;
 
-    ScatterIterator BSTScatterTableBase_EndImpl_Inventory3DManager_2();
+    ScatterIterator BSTScatterTableBase_EndImpl_NiAVObject();
 };
 
 // end(): an iterator positioned one past the last bucket.
-ScatterIterator ScatterTable::BSTScatterTableBase_EndImpl_Inventory3DManager_2()
+ScatterIterator ScatterTable::BSTScatterTableBase_EndImpl_NiAVObject()
 {
     ScatterEntry* last = entries ? entries + capacity : 0;
     return ScatterIterator(last, last);
 }
-}   // namespace ns_BSTScatterTableBase_EndImpl_Inventory3DManager_2
+}   // namespace ns_BSTScatterTableBase_EndImpl_NiAVObject
 
 // @f4 0x141295210
-namespace ns_BSQueuedResourceCollection_ForceLoad_Inventory3DManager {
+namespace ns_BSQueuedResourceCollection_ForceLoad_BSMaterialDB_1 {
 struct ClearVisitor {
 };
 
@@ -7216,32 +8528,32 @@ struct PendingQueue {
     uint64_t unk70;
     uint32_t pendingCount;
     uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_da656769(ClearVisitor& visitor);
-    void BSQueuedResourceCollection_ForceLoad_Inventory3DManager();
+    void BSQueuedResourceCollection_ForceLoad_BSMaterialDB_1();
 };
 
 // Drains every pending entry, then resets the pending count.
-void PendingQueue::BSQueuedResourceCollection_ForceLoad_Inventory3DManager()
+void PendingQueue::BSQueuedResourceCollection_ForceLoad_BSMaterialDB_1()
 {
     ClearVisitor visitor;
     BSQueuedResourceCollection_ProcessBusyHandles_lambda_da656769(visitor);
     pendingCount = 0;
 }
-}   // namespace ns_BSQueuedResourceCollection_ForceLoad_Inventory3DManager
+}   // namespace ns_BSQueuedResourceCollection_ForceLoad_BSMaterialDB_1
 
 // @f4 0x141295230
-namespace ns_BSQueuedResourceCollection_ForceLoad_Inventory3DManager_2 {
+namespace ns_BSQueuedResourceCollection_ForceLoad_BSTextureDB_1 {
 void BSQueuedResourceCollection_ProcessBusyHandles_lambda_31a88824(void* apThis, void* apOut);
 
-void BSQueuedResourceCollection_ForceLoad_Inventory3DManager_2(char* apThis)
+void BSQueuedResourceCollection_ForceLoad_BSTextureDB_1(char* apThis)
 {
 	char acBuffer[8];
 	BSQueuedResourceCollection_ProcessBusyHandles_lambda_31a88824(apThis, acBuffer);
 	*reinterpret_cast<int*>(apThis + 0x78) = 0;
 }
-}   // namespace ns_BSQueuedResourceCollection_ForceLoad_Inventory3DManager_2
+}   // namespace ns_BSQueuedResourceCollection_ForceLoad_BSTextureDB_1
 
 // @f4 0x141295250
-namespace ns_BSQueuedResourceCollection_GenerateKey_Inventory3DManager {
+namespace ns_BSQueuedResourceCollection_GenerateKey_BSMaterialDB_1 {
 extern volatile long IOTask_iStaticCounter;
 extern volatile long IOTask_iStaticOffset;
 
@@ -7282,10 +8594,10 @@ void BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 1>:
     key.value = static_cast<unsigned short>(sequence) +
                 ((uint64_t(1) << 48) + ((int64_t(serial) << 16) + (uint64_t(priority) << 56)));
 }
-}   // namespace ns_BSQueuedResourceCollection_GenerateKey_Inventory3DManager
+}   // namespace ns_BSQueuedResourceCollection_GenerateKey_BSMaterialDB_1
 
 // @f4 0x1412952a0
-namespace ns_BSQueuedResourceCollection_GenerateKey_Inventory3DManager_2 {
+namespace ns_BSQueuedResourceCollection_GenerateKey_BSTextureDB_1 {
 extern volatile long IOTask_iStaticCounter;
 extern volatile long IOTask_iStaticOffset;
 
@@ -7311,10 +8623,76 @@ void BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>, 1>::
     const unsigned int serial = _InterlockedIncrement(&IOTask_iStaticOffset);
     key.value = static_cast<unsigned short>(sequence) + ((uint64_t(1) << 48) + ((int64_t(serial) << 16) + (uint64_t(priority) << 56)));
 }
-}   // namespace ns_BSQueuedResourceCollection_GenerateKey_Inventory3DManager_2
+}   // namespace ns_BSQueuedResourceCollection_GenerateKey_BSTextureDB_1
+
+// @f4 0x1412952f0
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_BSTInterpolator_GetCurrent_RotationPositionInfo {
+#define NIPOINT3_SPECIAL_MEMBERS
+
+// src: PC_PDB_2019 0x1412952f0 (type name)
+class NiQuaternion {
+public:
+    // src: reasoned names for the scalar and vector components
+    float w;
+    float x;
+    float y;
+    float z;
+};
+
+// src: PC_PDB_2019 0x1412952f0
+struct RotationPositionInfo {
+    RotationPositionInfo(const RotationPositionInfo& other)
+        : Position(other.Position.x, other.Position.y, other.Position.z),
+          Rotation(other.Rotation)
+    {}
+
+    NiPoint3 Position;
+    NiQuaternion Rotation;
+};
+
+// src: PC_PDB_2019 0x1412952f0
+class EaseInEaseOutInterpolator {};
+
+// src: PC_PDB_2019 0x141290610
+template <class T>
+class GetCurrentRotationPositionFunctor {
+public:
+    template <class U>
+    void operator()(U& aCurrent, U aStart, U aFinish, float aInterpolation) const;
+};
+
+// src: PC_PDB_2019 0x1412952f0
+template <class T, class Interpolator, template <class> class CurrentFunctor>
+class BSTInterpolator {
+public:
+    void GetCurrent(T& aCurrent);
+
+protected:
+    float GetInterpolationValue(); // src: PC_PDB_2019 0x1412953e0
+
+private:
+    Interpolator Interpolate;
+    CurrentFunctor<T> GetCurr;
+    T Start;
+    T Finish;
+    float fDuration;
+    float fStartTime;
+    bool bFinished;
+};
+
+// src: PC_PDB_2019 0x1412952f0
+template <>
+void BSTInterpolator<RotationPositionInfo, EaseInEaseOutInterpolator,
+    GetCurrentRotationPositionFunctor>::GetCurrent(RotationPositionInfo& aCurrent)
+{
+    GetCurr(aCurrent, Start, Finish, GetInterpolationValue());
+}
+}   // namespace ns_BSTInterpolator_GetCurrent_RotationPositionInfo
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x1412953e0
-namespace ns_BSTInterpolator_GetInterpolationValue_Inventory3DManager {
+namespace ns_BSTInterpolator_GetInterpolationValue_RotationPositionInfo {
 extern uint64_t appTimer_uiLastTime;
 
 struct RotationPositionInfo {
@@ -7360,7 +8738,7 @@ float BSTInterpolator<RotationPositionInfo, EaseInEaseOutInterpolator, GetCurren
         value = 0.0f;
     return value;
 }
-}   // namespace ns_BSTInterpolator_GetInterpolationValue_Inventory3DManager
+}   // namespace ns_BSTInterpolator_GetInterpolationValue_RotationPositionInfo
 
 // @f4 0x1412954c0
 namespace ns_BSTScatterTableKernel_GetNewEntry_Inventory3DManager {
@@ -7398,7 +8776,7 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_Inventory3DManager(HashTable* table
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_Inventory3DManager
 
 // @f4 0x141295510
-namespace ns_BSTScatterTableKernel_GetNewEntry_Inventory3DManager_2 {
+namespace ns_BSTScatterTableKernel_GetNewEntry_NiAVObject_NiNode {
 // BSTScatterTableEntry<NiPointer<NiAVObject>, NiNode*>: one slot of the hash table.
 struct NiPointerNiAVObjectNiNodeEntry {
     void* key;
@@ -7433,16 +8811,16 @@ NiPointerNiAVObjectNiNodeEntry* NiPointerNiAVObjectNiNodeEntryKernel::GetNewEntr
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_Inventory3DManager_2
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_NiAVObject_NiNode
 
 // @f4 0x141295620
 namespace ns_BSTScatterTableDefaultHashPolicy_Inventory3DManager_Hash {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t value, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
 
 uint32_t BSTScatterTableDefaultHashPolicy_Inventory3DManager_Hash(void* unused, const uint64_t* value)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *value, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *value, 0);
     return hash;
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_Inventory3DManager_Hash
@@ -7484,20 +8862,20 @@ void LoadedInventoryModelArray::MoveItems(uint32_t destIndex, uint32_t srcIndex,
 }   // namespace ns_BSTArray_LoadedInventoryModel_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x141295770
-namespace ns_BSTScatterTableKernel_NoOpFunctor_Inventory3DManager_Inventory3DManager {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_Inventory3DManager {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_Inventory3DManager_Inventory3DManager()
+void BSTScatterTableKernel_NoOpFunctor_Inventory3DManager()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_Inventory3DManager_Inventory3DManager
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_Inventory3DManager
 
 // @f4 0x141295780
-namespace ns_BSTScatterTableKernel_NoOpFunctor_NiPointer_NiAVObject_NiNode {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_NiAVObject_NiNode {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_NiPointer_NiAVObject_NiNode()
+void BSTScatterTableKernel_NoOpFunctor_NiAVObject_NiNode()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_NiPointer_NiAVObject_NiNode
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_NiAVObject_NiNode
 
 // @f4 0x141295790
 namespace ns_Interface3D_Renderer_Offscreen_Enable3D {
@@ -7532,20 +8910,20 @@ void Interface3D_Renderer_Offscreen_Enable3D(UnknownRecord* record, unsigned cha
 }   // namespace ns_Interface3D_Renderer_Offscreen_Enable3D
 
 // @f4 0x1412957a0
-namespace ns_BSQueuedResourceCollection_OnErrorImpl_Inventory3DManager {
+namespace ns_BSQueuedResourceCollection_OnErrorImpl_BSMaterialDB_1_BSShaderData {
 // Does nothing (an empty override or callback).
-void BSQueuedResourceCollection_OnErrorImpl_Inventory3DManager()
+void BSQueuedResourceCollection_OnErrorImpl_BSMaterialDB_1_BSShaderData()
 {
 }
-}   // namespace ns_BSQueuedResourceCollection_OnErrorImpl_Inventory3DManager
+}   // namespace ns_BSQueuedResourceCollection_OnErrorImpl_BSMaterialDB_1_BSShaderData
 
 // @f4 0x1412957b0
-namespace ns_BSQueuedResourceCollection_OnErrorImpl_Inventory3DManager_2 {
+namespace ns_BSQueuedResourceCollection_OnErrorImpl_BSTextureDB_1_NiTexture {
 // Does nothing (an empty override or callback).
-void BSQueuedResourceCollection_OnErrorImpl_Inventory3DManager_2()
+void BSQueuedResourceCollection_OnErrorImpl_BSTextureDB_1_NiTexture()
 {
 }
-}   // namespace ns_BSQueuedResourceCollection_OnErrorImpl_Inventory3DManager_2
+}   // namespace ns_BSQueuedResourceCollection_OnErrorImpl_BSTextureDB_1_NiTexture
 
 // @f4 0x1412957c0
 namespace ns_Inventory3DManager_QActive {
@@ -7633,12 +9011,12 @@ void* BSTScatterTableEntry_QKey_Inventory3DManager(void* value)
 }   // namespace ns_BSTScatterTableEntry_QKey_Inventory3DManager
 
 // @f4 0x141295830
-namespace ns_BSTScatterTableEntry_QKey_Inventory3DManager_2 {
-void* BSTScatterTableEntry_QKey_Inventory3DManager_2(void* value)
+namespace ns_BSTScatterTableEntry_QKey_NiAVObject_NiNode {
+void* BSTScatterTableEntry_QKey_NiAVObject_NiNode(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_Inventory3DManager_2
+}   // namespace ns_BSTScatterTableEntry_QKey_NiAVObject_NiNode
 
 // @f4 0x141295840
 namespace ns_BSTSetKeyValuePolicy_Inventory3DManager_Inventory3DManager_QKey {
@@ -7656,39 +9034,39 @@ Obj* nsInventory3DManager_NewInventoryMenuItemLoadTask_QModelHandles(Obj* self) 
 }   // namespace ns_nsInventory3DManager_NewInventoryMenuItemLoadTask_QModelHandles
 
 // @f4 0x141295860
+namespace ns_BSQueuedResourceCollection_QRequestedHandles_BSMaterialDB {
+struct Obj { char m_pad[1]; };
+Obj* BSQueuedResourceCollection_QRequestedHandles_BSMaterialDB(Obj* self) { return (Obj*)((char*)self + 0x88); }
+}   // namespace ns_BSQueuedResourceCollection_QRequestedHandles_BSMaterialDB
+
+// @f4 0x141295870
 namespace ns_BSQueuedResourceCollection_QRequestedHandles_Inventory3DManager {
 struct Obj { char m_pad[1]; };
 Obj* BSQueuedResourceCollection_QRequestedHandles_Inventory3DManager(Obj* self) { return (Obj*)((char*)self + 0x88); }
 }   // namespace ns_BSQueuedResourceCollection_QRequestedHandles_Inventory3DManager
 
-// @f4 0x141295870
-namespace ns_BSQueuedResourceCollection_QRequestedHandles_Inventory3DManager_2 {
-struct Obj { char m_pad[1]; };
-Obj* BSQueuedResourceCollection_QRequestedHandles_Inventory3DManager_2(Obj* self) { return (Obj*)((char*)self + 0x88); }
-}   // namespace ns_BSQueuedResourceCollection_QRequestedHandles_Inventory3DManager_2
-
 // @f4 0x141295880
-namespace ns_BSTHashMapBase_QSize_Inventory3DManager {
+namespace ns_BSTHashMapBase_QSize_NiNode {
 struct Obj {
     char m_pad_0x0[0xc];
     int m_a;
     int m_b;
 };
-int BSTHashMapBase_QSize_Inventory3DManager(Obj* self) { return self->m_a - self->m_b; }
-}   // namespace ns_BSTHashMapBase_QSize_Inventory3DManager
+int BSTHashMapBase_QSize_NiNode(Obj* self) { return self->m_a - self->m_b; }
+}   // namespace ns_BSTHashMapBase_QSize_NiNode
 
 // @f4 0x141295890
-namespace ns_BSTSetBase_QSize_Inventory3DManager {
+namespace ns_BSTSetBase_QSize_BSFixedString {
 struct Obj {
     char m_pad_0x0[0xc];
     int m_a;
     int m_b;
 };
-int BSTSetBase_QSize_Inventory3DManager(Obj* self) { return self->m_a - self->m_b; }
-}   // namespace ns_BSTSetBase_QSize_Inventory3DManager
+int BSTSetBase_QSize_BSFixedString(Obj* self) { return self->m_a - self->m_b; }
+}   // namespace ns_BSTSetBase_QSize_BSFixedString
 
 // @f4 0x1412958a0
-namespace ns_BSTScatterTableBase_QSizeImpl_Inventory3DManager {
+namespace ns_BSTScatterTableBase_QSizeImpl_NiNode {
 struct UnkObject {
     int unk00;
     int unk04;
@@ -7696,29 +9074,29 @@ struct UnkObject {
 };
 
 // Difference between the two counters held by the object.
-int BSTScatterTableBase_QSizeImpl_Inventory3DManager(UnkObject* obj)
+int BSTScatterTableBase_QSizeImpl_NiNode(UnkObject* obj)
 {
     return obj->unk04 - obj->unk08;
 }
-}   // namespace ns_BSTScatterTableBase_QSizeImpl_Inventory3DManager
+}   // namespace ns_BSTScatterTableBase_QSizeImpl_NiNode
 
 // @f4 0x1412958b0
-namespace ns_BSTScatterTableBase_QSizeImpl_Inventory3DManager_2 {
+namespace ns_BSTScatterTableBase_QSizeImpl_BSFixedString_BSTSetKeyValuePolicy {
 struct Record
 {
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
 };
-unsigned int BSTScatterTableBase_QSizeImpl_Inventory3DManager_2(const Record* record)
+unsigned int BSTScatterTableBase_QSizeImpl_BSFixedString_BSTSetKeyValuePolicy(const Record* record)
 {
     return record->unk04 - record->unk08;
 }
-}   // namespace ns_BSTScatterTableBase_QSizeImpl_Inventory3DManager_2
+}   // namespace ns_BSTScatterTableBase_QSizeImpl_BSFixedString_BSTSetKeyValuePolicy
 
 // @f4 0x1412958c0
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_Inventory3DManager {
-extern char BSTScatterTableKernel_deadbeef_271;
+extern char BSTScatterTableKernel_deadbeef_Inventory3DManager;
 
 class BGSProcedureRangeExecState
 {
@@ -7728,25 +9106,25 @@ public:
 
 const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_Inventory3DManager() const
 {
-    return &BSTScatterTableKernel_deadbeef_271;
+    return &BSTScatterTableKernel_deadbeef_Inventory3DManager;
 }
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_Inventory3DManager
 
 // @f4 0x1412958d0
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_Inventory3DManager_2 {
-extern char BSTScatterTableKernel_deadbeef_272;
+namespace ns_BSTScatterTableKernel_QTerminatorAddr_NiAVObject_NiNode {
+extern char BSTScatterTableKernel_deadbeef_NiAVObject_NiNode;
 
 class BGSProcedureRangeExecState
 {
 public:
-    const void* BSTScatterTableKernel_QTerminatorAddr_Inventory3DManager_2() const;
+    const void* BSTScatterTableKernel_QTerminatorAddr_NiAVObject_NiNode() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_Inventory3DManager_2() const
+const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_NiAVObject_NiNode() const
 {
-    return &BSTScatterTableKernel_deadbeef_272;
+    return &BSTScatterTableKernel_deadbeef_NiAVObject_NiNode;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_Inventory3DManager_2
+}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_NiAVObject_NiNode
 
 // @f4 0x1412958e0
 namespace ns_BSTScatterTableDefaultKVStorage_NiPointer_NiAVObject_NiNode_QValue {
@@ -7769,16 +9147,16 @@ void* BSTScatterTableEntry_QValue_Inventory3DManager(void* value)
 }   // namespace ns_BSTScatterTableEntry_QValue_Inventory3DManager
 
 // @f4 0x141295900
-namespace ns_BSTScatterTableEntry_QValue_Inventory3DManager_2 {
+namespace ns_BSTScatterTableEntry_QValue_NiAVObject_NiNode {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* BSTScatterTableEntry_QValue_Inventory3DManager_2(UnkObject* self) {
+void* BSTScatterTableEntry_QValue_NiAVObject_NiNode(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_BSTScatterTableEntry_QValue_Inventory3DManager_2
+}   // namespace ns_BSTScatterTableEntry_QValue_NiAVObject_NiNode
 
 // @f4 0x141295910
 namespace ns_BSTSetKeyValuePolicy_Inventory3DManager_Inventory3DManager_QValue {
@@ -7829,7 +9207,7 @@ extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* initState);
 void* MemoryManager_Allocate(void* heap, size_t size, unsigned int alignment, bool aligned);
 void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned int* hash, unsigned __int64 key, unsigned int seed);
+void BSCRC32_GenerateCRC_uint64(unsigned int* hash, unsigned __int64 key, unsigned int seed);
 
 struct Entry_BSTScatterTableBase_Rehash_Inventory3DManager
 {
@@ -7848,7 +9226,7 @@ struct Table_BSTScatterTableBase_Rehash_Inventory3DManager
     Entry_BSTScatterTableBase_Rehash_Inventory3DManager* entries;
 };
 
-void BSTScatterTableKernel_SetAt_Inventory3DManager_3(Table_BSTScatterTableBase_Rehash_Inventory3DManager* table, Entry_BSTScatterTableBase_Rehash_Inventory3DManager* entries, unsigned int hash, Entry_BSTScatterTableBase_Rehash_Inventory3DManager* source);
+void BSTScatterTableKernel_SetAt_Inventory3DManager_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(Table_BSTScatterTableBase_Rehash_Inventory3DManager* table, Entry_BSTScatterTableBase_Rehash_Inventory3DManager* entries, unsigned int hash, Entry_BSTScatterTableBase_Rehash_Inventory3DManager* source);
 
 void BSTScatterTableBase_Rehash_Inventory3DManager(Table_BSTScatterTableBase_Rehash_Inventory3DManager* table)
 {
@@ -7882,8 +9260,8 @@ void BSTScatterTableBase_Rehash_Inventory3DManager(Table_BSTScatterTableBase_Reh
             if (e->next)
             {
                 unsigned int hash;
-                BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, e->key, 0);
-                BSTScatterTableKernel_SetAt_Inventory3DManager_3(table, table->entries, hash, e);
+                BSCRC32_GenerateCRC_uint64(&hash, e->key, 0);
+                BSTScatterTableKernel_SetAt_Inventory3DManager_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(table, table->entries, hash, e);
             }
             ++e;
         }
@@ -7895,7 +9273,7 @@ void BSTScatterTableBase_Rehash_Inventory3DManager(Table_BSTScatterTableBase_Reh
 }   // namespace ns_BSTScatterTableBase_Rehash_Inventory3DManager
 
 // @f4 0x141295a60
-namespace ns_BSTScatterTableBase_Rehash_Inventory3DManager_2 {
+namespace ns_BSTScatterTableBase_Rehash_NiAVObject_NiNode {
 // Element of the hashed array (0x18 bytes).
 struct Node {
     void* key;
@@ -7915,20 +9293,20 @@ public:
     void* f18;              // +0x18 allocator context
     Node* f20;     // +0x20 data
 
-    void BSTScatterTableBase_Rehash_Inventory3DManager_2();
+    void BSTScatterTableBase_Rehash_NiAVObject_NiNode();
 };
 
-extern void* ScrapHeap_Allocate_u_int64_u_int64(void*, uint64_t, int);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(int*, void*, int);
-extern void BSTScatterTableKernel_SetAt_Inventory3DManager_4(Cls*, Node*, int, Node*);
+extern void* ScrapHeap_Allocate(void*, uint64_t, int);
+extern void BSCRC32_GenerateCRC_uint64(int*, void*, int);
+extern void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiAVObject_Inventory3DManager_2(Cls*, Node*, int, Node*);
 extern void ScrapHeap_Deallocate(void*, void*);
 
-void Cls::BSTScatterTableBase_Rehash_Inventory3DManager_2()
+void Cls::BSTScatterTableBase_Rehash_NiAVObject_NiNode()
 {
     uint32_t count = f04;
     Node* old = f20;
     uint32_t cap = count ? count * 2 : 8;
-    Node* data = (Node*)ScrapHeap_Allocate_u_int64_u_int64(f18, (uint64_t)cap * sizeof(Node), 16);
+    Node* data = (Node*)ScrapHeap_Allocate(f18, (uint64_t)cap * sizeof(Node), 16);
     f04 = cap;
     f08 = cap;
     f20 = data;
@@ -7947,15 +9325,15 @@ void Cls::BSTScatterTableBase_Rehash_Inventory3DManager_2()
             --i;
             if (p->f10) {
                 int h;
-                BSCRC32_GenerateCRC_u_int_u_int64_u_int(&h, p->key, 0);
-                BSTScatterTableKernel_SetAt_Inventory3DManager_4(this, f20, h, p);
+                BSCRC32_GenerateCRC_uint64(&h, p->key, 0);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiAVObject_Inventory3DManager_2(this, f20, h, p);
             }
             ++p;
         }
         ScrapHeap_Deallocate(f18, old);
     }
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_Inventory3DManager_2
+}   // namespace ns_BSTScatterTableBase_Rehash_NiAVObject_NiNode
 
 // @f4 0x141295b30
 namespace ns_BSTArray_LoadedInventoryModel_BSTArrayHeapAllocator_Remove {
@@ -8001,7 +9379,7 @@ bool BSTScatterTableKernel_Remove_Inventory3DManager(ScatterTable64* table, Scat
 }   // namespace ns_BSTScatterTableKernel_Remove_Inventory3DManager
 
 // @f4 0x141295be0
-namespace ns_BSTScatterTableKernel_Remove_Inventory3DManager_2 {
+namespace ns_BSTScatterTableKernel_Remove_BSFixedString_BSTSetKeyValuePolicy {
 struct ScatterTable64;
 struct ScatterTableEntry64;
 
@@ -8011,15 +9389,15 @@ struct RemovedEntry {
     uint64_t value;
 };
 
-bool BSTScatterTableKernel_ConditionalRemoveAt_Inventory3DManager_2(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
+bool BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_BSTSetKeyValuePolicy(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
 
 // Removes the key, discarding the removed entry.
-bool BSTScatterTableKernel_Remove_Inventory3DManager_2(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key)
+bool BSTScatterTableKernel_Remove_BSFixedString_BSTSetKeyValuePolicy(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key)
 {
     RemovedEntry removed;
-    return BSTScatterTableKernel_ConditionalRemoveAt_Inventory3DManager_2(table, entries, count, key, &removed);
+    return BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_BSTSetKeyValuePolicy(table, entries, count, key, &removed);
 }
-}   // namespace ns_BSTScatterTableKernel_Remove_Inventory3DManager_2
+}   // namespace ns_BSTScatterTableKernel_Remove_BSFixedString_BSTSetKeyValuePolicy
 
 // @f4 0x141295c00
 namespace ns_BSTSetBase_RemoveElement_Inventory3DManager {
@@ -8038,7 +9416,7 @@ struct UnkOwner
     UnkTable table;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 void BSTScatterTableKernel_ConditionalRemoveAt_Inventory3DManager(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
 
 void BSTSetBase_RemoveElement_Inventory3DManager(UnkOwner* owner, uint64_t* key)
@@ -8046,7 +9424,7 @@ void BSTSetBase_RemoveElement_Inventory3DManager(UnkOwner* owner, uint64_t* key)
     UnkTable* table = &owner->table;
     uint32_t hash;
     bool result;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     BSTScatterTableKernel_ConditionalRemoveAt_Inventory3DManager(table, table->unk20, hash, key, &result);
 }
 }   // namespace ns_BSTSetBase_RemoveElement_Inventory3DManager
@@ -8068,16 +9446,16 @@ struct UnkOwner
     UnkTable table;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
-void BSTScatterTableKernel_ConditionalRemoveAt_Inventory3DManager_2(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
+void BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_BSTSetKeyValuePolicy(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
 
 void BSTSetBase_RemoveElement_BSFixedString(UnkOwner* owner, uint64_t* key)
 {
     UnkTable* table = &owner->table;
     uint32_t hash;
     bool result;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_Inventory3DManager_2(table, table->unk20, hash, key, &result);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_BSTSetKeyValuePolicy(table, table->unk20, hash, key, &result);
 }
 }   // namespace ns_BSTSetBase_RemoveElement_BSFixedString
 
@@ -8092,20 +9470,20 @@ struct HashMap
 	void* entries;   // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* a_hash, void* a_key, uint32_t a_seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_Inventory3DManager(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
 bool BSTScatterTableBase_RemoveImpl_Inventory3DManager(HashMap* a_map, void** a_key)
 {
 	uint32_t hash;
 	bool result;
-	BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *a_key, 0);
+	BSCRC32_GenerateCRC_uint64(&hash, *a_key, 0);
 	return BSTScatterTableKernel_ConditionalRemoveAt_Inventory3DManager(a_map, a_map->entries, hash, a_key, &result);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_Inventory3DManager
 
 // @f4 0x141295cf0
-namespace ns_BSTScatterTableBase_RemoveImpl_BSFixedString_Inventory3DManager {
+namespace ns_BSTScatterTableBase_RemoveImpl_BSFixedString_BSTSetKeyValuePolicy {
 struct HashMap
 {
 	uint64_t unk00;  // 00
@@ -8115,20 +9493,20 @@ struct HashMap
 	void* entries;   // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* a_hash, void* a_key, uint32_t a_seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt_Inventory3DManager_2(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
+void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
+bool BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_BSTSetKeyValuePolicy(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
-bool BSTScatterTableBase_RemoveImpl_BSFixedString_Inventory3DManager(HashMap* a_map, void** a_key)
+bool BSTScatterTableBase_RemoveImpl_BSFixedString_BSTSetKeyValuePolicy(HashMap* a_map, void** a_key)
 {
 	uint32_t hash;
 	bool result;
-	BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *a_key, 0);
-	return BSTScatterTableKernel_ConditionalRemoveAt_Inventory3DManager_2(a_map, a_map->entries, hash, a_key, &result);
+	BSCRC32_GenerateCRC_uint64(&hash, *a_key, 0);
+	return BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_BSTSetKeyValuePolicy(a_map, a_map->entries, hash, a_key, &result);
 }
-}   // namespace ns_BSTScatterTableBase_RemoveImpl_BSFixedString_Inventory3DManager
+}   // namespace ns_BSTScatterTableBase_RemoveImpl_BSFixedString_BSTSetKeyValuePolicy
 
 // @f4 0x141295d50
-namespace ns_BSTScatterTableKernel_SetAt_Inventory3DManager_3 {
+namespace ns_BSTScatterTableKernel_SetAt_Inventory3DManager_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
 struct SetEntry
 {
     uint64_t key;
@@ -8144,7 +9522,7 @@ struct SetTable
     SetEntry* chainEnd;
 };
 
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t key, uint32_t seed);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 {
@@ -8163,7 +9541,7 @@ inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 }
 
 // Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_Inventory3DManager_3(SetTable* table, SetEntry* entries, uint32_t hash, const SetEntry* value)
+bool BSTScatterTableKernel_SetAt_Inventory3DManager_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(SetTable* table, SetEntry* entries, uint32_t hash, const SetEntry* value)
 {
     if (entries) {
     SetEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
@@ -8175,7 +9553,7 @@ bool BSTScatterTableKernel_SetAt_Inventory3DManager_3(SetTable* table, SetEntry*
     }
     SetEntry* freeEntry = GetFreeEntry(table, entries);
     uint32_t residentHash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&residentHash, bucket->key, 0);
+    BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
     SetEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
     if (bucket == home) {
         memcpy_s(freeEntry, sizeof(*freeEntry), value, sizeof(*value));
@@ -8194,10 +9572,10 @@ bool BSTScatterTableKernel_SetAt_Inventory3DManager_3(SetTable* table, SetEntry*
     }
     return false;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_Inventory3DManager_3
+}   // namespace ns_BSTScatterTableKernel_SetAt_Inventory3DManager_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator
 
 // @f4 0x141295ef0
-namespace ns_BSTScatterTableKernel_SetAt_Inventory3DManager_4 {
+namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiAVObject_Inventory3DManager_2 {
 struct ScatterEntry
 {
     uint64_t key;
@@ -8214,11 +9592,11 @@ struct ScatterTable
     ScatterEntry* chainEnd;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_Inventory3DManager_2(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_NiAVObject_NiNode(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_Inventory3DManager_4(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiAVObject_Inventory3DManager_2(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
 {
     bool inserted = false;
     if (entries) {
@@ -8229,9 +9607,9 @@ bool BSTScatterTableKernel_SetAt_Inventory3DManager_4(ScatterTable* table, Scatt
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_Inventory3DManager_2(table, entries);
+            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_NiAVObject_NiNode(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
@@ -8251,10 +9629,10 @@ bool BSTScatterTableKernel_SetAt_Inventory3DManager_4(ScatterTable* table, Scatt
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_Inventory3DManager_4
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiAVObject_Inventory3DManager_2
 
 // @f4 0x141296040
-namespace ns_BSTScatterTableBase_SetAtImpl_Inventory3DManager_Inventory3DManager {
+namespace ns_BSTScatterTableBase_SetAtImpl_Inventory3DManager_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
 struct HashMap
 {
     uint64_t unk00;
@@ -8264,23 +9642,23 @@ struct HashMap
     void* entries;  // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_Inventory3DManager(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_Inventory3DManager_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_Inventory3DManager(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_Inventory3DManager_Inventory3DManager(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_Inventory3DManager_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(HashMap* map, void** key, void** value)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_Inventory3DManager(map, map->entries, keyHash, key, value, &result))
+    while (!BSTScatterTableKernel_SetAt_Inventory3DManager_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
         BSTScatterTableBase_Rehash_Inventory3DManager(map);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_Inventory3DManager_Inventory3DManager
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_Inventory3DManager_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator
 
 // @f4 0x1412960d0
-namespace ns_BSTScatterTableBase_SetAtImpl_NiPointer_NiAVObject_NiNode {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_NiPointer_NiAVObject_Inventory3DManager_2 {
 struct HashMap
 {
     uint64_t unk00;
@@ -8290,20 +9668,20 @@ struct HashMap
     void* entries;  // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_Inventory3DManager_2(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_Inventory3DManager_2(HashMap* map);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiAVObject_Inventory3DManager(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
+void BSTScatterTableBase_Rehash_NiAVObject_NiNode(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_NiPointer_NiAVObject_NiNode(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_NiPointer_NiAVObject_Inventory3DManager_2(HashMap* map, void** key, void** value)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_Inventory3DManager_2(map, map->entries, keyHash, key, value, &result))
-        BSTScatterTableBase_Rehash_Inventory3DManager_2(map);
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiAVObject_Inventory3DManager(map, map->entries, keyHash, key, value, &result))
+        BSTScatterTableBase_Rehash_NiAVObject_NiNode(map);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_NiPointer_NiAVObject_NiNode
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_NiPointer_NiAVObject_Inventory3DManager_2
 
 // @f4 0x1412963e0
 namespace ns_BSTArray_LoadedInventoryModel_BSTArrayHeapAllocator_Swap {
@@ -8389,64 +9767,64 @@ void InitIdentityMatrix()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Inventory3DManager
 
 // @f4 0x142ac9e90
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Inventory3DManager {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Inventory3DManager();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Inventory3DManager {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Inventory3DManager();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_Inventory3DManager()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Inventory3DManager()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_Inventory3DManager);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Inventory3DManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Inventory3DManager
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Inventory3DManager
 
 // @f4 0x142ac9ea0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Inventory3DManager_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Inventory3DManager_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Inventory3DManager {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Inventory3DManager();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_Inventory3DManager_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Inventory3DManager()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_Inventory3DManager_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Inventory3DManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Inventory3DManager_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Inventory3DManager
 
 // @f4 0x142ac9eb0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Inventory3DManager_3 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Inventory3DManager_3();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_Inventory3DManager {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_Inventory3DManager();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_Inventory3DManager_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_Inventory3DManager()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_Inventory3DManager_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_Inventory3DManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Inventory3DManager_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_Inventory3DManager
 
 // @f4 0x142ac9ec0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Inventory3DManager_4 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Inventory3DManager_4();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_Inventory3DManager {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_Inventory3DManager();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_Inventory3DManager_4()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_Inventory3DManager()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_Inventory3DManager_4);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_Inventory3DManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Inventory3DManager_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_Inventory3DManager
 
 // @f4 0x142ac9ed0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Inventory3DManager_5 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Inventory3DManager_5();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_Inventory3DManager {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_Inventory3DManager();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_Inventory3DManager_5()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_Inventory3DManager()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_Inventory3DManager_5);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_Inventory3DManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Inventory3DManager_5
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_Inventory3DManager
 
 // @f4 0x142ac9ee0
 namespace ns_init_nsInventory3DManager_Active3DManagers {
@@ -8486,11 +9864,11 @@ void init_DEG_1_Inventory3DManager()
 // @f4 0x142ac9f30
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Inventory3DManager {
 extern unsigned char EmptyIdentifierSC_Inventory3DManager[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_Inventory3DManager()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_Inventory3DManager, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_Inventory3DManager, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Inventory3DManager
 
@@ -8582,12 +9960,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -8599,49 +9977,49 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Inventory3DManager
 
 // @f4 0x142bf25f0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Inventory3DManager {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Inventory3DManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Inventory3DManager()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Inventory3DManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Inventory3DManager
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Inventory3DManager
 
 // @f4 0x142bf2600
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Inventory3DManager_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Inventory3DManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Inventory3DManager_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Inventory3DManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Inventory3DManager_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Inventory3DManager
 
 // @f4 0x142bf2610
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Inventory3DManager_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_Inventory3DManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Inventory3DManager_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_Inventory3DManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Inventory3DManager_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_Inventory3DManager
 
 // @f4 0x142bf2620
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Inventory3DManager_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_Inventory3DManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Inventory3DManager_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_Inventory3DManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Inventory3DManager_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_Inventory3DManager
 
 // @f4 0x142bf2630
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Inventory3DManager_5 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_Inventory3DManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Inventory3DManager_5()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_Inventory3DManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Inventory3DManager_5
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_Inventory3DManager
 
 // @f4 0x142bf2640
 namespace ns_atexit_nsInventory3DManager_Active3DManagers {

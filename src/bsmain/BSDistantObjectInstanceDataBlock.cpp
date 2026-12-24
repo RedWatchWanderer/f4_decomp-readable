@@ -12,7 +12,7 @@
 #include <stdlib.h>
 
 // @f4 0x141d025e0
-namespace ns_BSDistantObjectInstanceDataBlock_ctor_u_int_u_int {
+namespace ns_BSDistantObjectInstanceDataBlock_ctor_uint {
 // src: PC_PDB_2019 0x141d025e0 (declaration types; members are read and written at byte offsets)
 
 extern uint8_t BSDistantObjectInstanceDataBlock_vftable[];
@@ -42,7 +42,7 @@ struct Slot4 {
     }
 };
 
-uint64_t BSDistantObjectInstanceDataBlock_ctor_u_int_u_int(uint64_t a0, uint32_t a1, uint32_t a2)
+uint64_t BSDistantObjectInstanceDataBlock_ctor_uint(uint64_t a0, uint32_t a1, uint32_t a2)
 {
     uint8_t* r0;
     uint8_t* r1;
@@ -56,10 +56,10 @@ uint64_t BSDistantObjectInstanceDataBlock_ctor_u_int_u_int(uint64_t a0, uint32_t
     *(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x18) = (uint64_t)r1;
     return a0;
 }
-}   // namespace ns_BSDistantObjectInstanceDataBlock_ctor_u_int_u_int
+}   // namespace ns_BSDistantObjectInstanceDataBlock_ctor_uint
 
 // @f4 0x141d026c0
-namespace ns_BSDistantObjectInstanceDataBlock_ctor_void {
+namespace ns_BSDistantObjectInstanceDataBlock_ctor {
 struct Object
 {
 	void** pVtable;
@@ -71,7 +71,7 @@ struct Object
 extern void* BSDistantObjectInstanceDataBlock_vftable[];
 void NiObject_ctor(Object* apThis);
 
-Object* BSDistantObjectInstanceDataBlock_ctor_void(Object* apThis)
+Object* BSDistantObjectInstanceDataBlock_ctor(Object* apThis)
 {
 	NiObject_ctor(apThis);
 	apThis->pVtable = BSDistantObjectInstanceDataBlock_vftable;
@@ -80,7 +80,7 @@ Object* BSDistantObjectInstanceDataBlock_ctor_void(Object* apThis)
 	apThis->u20 = 0;
 	return apThis;
 }
-}   // namespace ns_BSDistantObjectInstanceDataBlock_ctor_void
+}   // namespace ns_BSDistantObjectInstanceDataBlock_ctor
 
 // @f4 0x141d027a0
 namespace ns_BSDistantObjectInstanceDataBlock_SetInstance {
@@ -109,14 +109,14 @@ void RecordTable::BSDistantObjectInstanceDataBlock_SetInstance(uint32_t index, c
 
 // @f4 0x141d027f0
 namespace ns_BSDistantObjectInstanceDataBlock_CreateClone {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -671,7 +671,7 @@ class NiRTTI;
 class BSDistantObjectInstanceDataBlock;
 extern const NiRTTI BSDistantObjectInstanceDataBlock_ms_RTTI;
 
-// src: RTTI identifies the receiver of BSDistantObjectInstanceDataBlock_GetRTTI_void. The modding community identifies slot 2 as GetRTTI.
+// src: RTTI identifies the receiver of BSDistantObjectInstanceDataBlock_GetRTTI_2. The modding community identifies slot 2 as GetRTTI.
 const NiRTTI* BSDistantObjectInstanceDataBlock_GetRTTI(const BSDistantObjectInstanceDataBlock*)
 {
     return &BSDistantObjectInstanceDataBlock_ms_RTTI;

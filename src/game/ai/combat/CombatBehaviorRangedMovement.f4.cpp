@@ -753,7 +753,7 @@ class CombatBehaviorContextRangedMovement;
 // When the actor may crouch again.
 extern unsigned int CrouchRestrictionTimer_uiOffset;
 class CombatBehaviorCrouch;
-extern char* CombatBehaviorContextChild_GetContext_CombatBehaviorRangedMovement(CombatBehaviorCrouch* apBehavior);
+extern char* CombatBehaviorContextChild_GetContext_CombatBehaviorContextRangedMovement(CombatBehaviorCrouch* apBehavior);
 
 class CombatBehaviorAction;
 template <class TContext, class TParent>
@@ -787,7 +787,7 @@ void CombatBehaviorCrouch::Enter()
     if (spattacker->CanSneak()) {
         CombatController* pController = CombatBehaviorController_pCurrentThread->pController->pCombatController;
         if (pController->pCombatState->bUnk27) {
-            if (spattacker->nStance == 1 || reinterpret_cast<AITimer*>(CombatBehaviorContextChild_GetContext_CombatBehaviorRangedMovement(this) + CrouchRestrictionTimer_uiOffset)->IsDone()) {
+            if (spattacker->nStance == 1 || reinterpret_cast<AITimer*>(CombatBehaviorContextChild_GetContext_CombatBehaviorContextRangedMovement(this) + CrouchRestrictionTimer_uiOffset)->IsDone()) {
                 CombatHandlePtr<Actor> sptarget(pController->GetTarget());
                 const float fMinDistance = fCombatCrouchMinTargetDistance.uValue.f;
                 if (CheckDist(spattacker, sptarget) > fMinDistance) {
@@ -1430,7 +1430,7 @@ protected:
 };
 
 // The context's base address, and the offset its timer sits at from there.
-extern char* CombatBehaviorContextChild_GetContext_CombatBehaviorRangedMovement(CombatBehaviorMaintainOptimalRange* apBehavior);
+extern char* CombatBehaviorContextChild_GetContext_CombatBehaviorContextRangedMovement(CombatBehaviorMaintainOptimalRange* apBehavior);
 extern unsigned int MaintainOptimalRangeRestrictionTimer_uiOffset;
 
 // src: PC_PDB_2019 0x14118c740
@@ -1481,7 +1481,7 @@ void CombatBehaviorMaintainOptimalRange::Update()
             AITimer timer;
             timer.fStartTime = AITimer_fTimer;
             timer.fTargetTime = fCombatMaintainOptimalRangeDelayTime.uValue.f;
-            *reinterpret_cast<AITimer*>(CombatBehaviorContextChild_GetContext_CombatBehaviorRangedMovement(this) + MaintainOptimalRangeRestrictionTimer_uiOffset) = timer;
+            *reinterpret_cast<AITimer*>(CombatBehaviorContextChild_GetContext_CombatBehaviorContextRangedMovement(this) + MaintainOptimalRangeRestrictionTimer_uiOffset) = timer;
             CombatBehaviorAccessors::Ascend();
         }
 
@@ -1593,7 +1593,7 @@ public:
     BSFixedString(const char* text) throw();
     BSFixedString(const BSFixedString& other) throw();
     ~BSFixedString() throw();
-    BSFixedString& BSFixedString_operator_assign_BSFixedString_2(const BSFixedString& other) throw();
+    BSFixedString& BSFixedString_operator_assign_2(const BSFixedString& other) throw();
     const char* data;
 };
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...) throw();
@@ -1616,7 +1616,7 @@ public:
     enum PRIORITY { PRIORITY_0, PRIORITY_1 };
 };
 
-bool RandomBoolChance_float(float chance);
+bool RandomBoolChance(float chance);
 float CombatAIFormulas_CalcRangedMovementWaitTime(Actor* actor);
 float CombatAIFormulas_CalcCrouchChance(Actor* actor);
 float CombatAIFormulas_CalcAdjustRangeChance(Actor* actor);
@@ -1819,7 +1819,7 @@ inline NodeHolder CreateHeld2(const A& arg1, B arg2) {
 template <class T, class V, class E>
 inline TreeBuilder CreateValueNode(const char* name, const E& e, TreeNode* child) {
     TreeNode* node = new CombatBehaviorTreeValueNodeT<V, E>(child, e);
-    child->name.BSFixedString_operator_assign_BSFixedString_2(BSFixedString(name));
+    child->name.BSFixedString_operator_assign_2(BSFixedString(name));
     char buffer[260];
     FormatTextBuffer(buffer, sizeof(buffer), "ValueNode - %s", name);
     return TreeBuilder(buffer, node);
@@ -1830,7 +1830,7 @@ inline TreeBuilder CreateConditional(const char* name, const E& e, bool flag, Tr
     TreeNode* node = new CombatBehaviorTreeConditionalNode<E>(e, flag);
     char buffer[260];
     FormatTextBuffer(buffer, sizeof(buffer), "ConditionalNode - %s", name);
-    node->name.BSFixedString_operator_assign_BSFixedString_2(BSFixedString(buffer));
+    node->name.BSFixedString_operator_assign_2(BSFixedString(buffer));
     CombatBehaviorTreeNode_AddChild(node, child);
     return TreeBuilder(name, child);
 }
@@ -1840,7 +1840,7 @@ inline TreeBuilder CreateRandom(const char* name, const E& e, bool flag, TreeNod
     TreeNode* node = new CombatBehaviorTreeConditionalNode<E>(e, flag);
     char buffer[260];
     FormatTextBuffer(buffer, sizeof(buffer), "RandomNode - %s", name);
-    node->name.BSFixedString_operator_assign_BSFixedString_2(BSFixedString(buffer));
+    node->name.BSFixedString_operator_assign_2(BSFixedString(buffer));
     CombatBehaviorTreeNode_AddChild(node, child);
     return TreeBuilder(name, child);
 }
@@ -1897,14 +1897,14 @@ void CombatBehaviorTreeRangedMovement_Initialize(CombatBehaviorTree* tree) {
                                     .CombatBehaviorTree_TreeBuilder_operator_comma(
                                         TreeBuilder("Change Movement Resource Priority", CreateHeld2<CombatBehaviorChangeResourcePriority, BSFixedString, CombatBehaviorResource::PRIORITY>(CombatMovementResource, CombatBehaviorResource::PRIORITY_1)).CombatBehaviorTree_TreeBuilder_operator_index(
                                             TreeBuilder("Ranged Movement Idle Selector", CreateObject<NextFallback>()).CombatBehaviorTree_TreeBuilder_operator_index(
-                                                CreateRandom<CrouchCheckTarget, AttackerChance>("Crouch", ChanceTest(RandomBoolChance_float, AttackerValue(CombatAIFormulas_CalcCrouchChance)), true, CreateObject<CrouchCheckTarget>()).CombatBehaviorTree_TreeBuilder_operator_comma(
+                                                CreateRandom<CrouchCheckTarget, AttackerChance>("Crouch", ChanceTest(RandomBoolChance, AttackerValue(CombatAIFormulas_CalcCrouchChance)), true, CreateObject<CrouchCheckTarget>()).CombatBehaviorTree_TreeBuilder_operator_comma(
                                                     TreeBuilder("Wait", new CombatBehaviorTreeNodeObject1<IdleCheckTarget, AttackerFloat>(waitCheck)))))))))))))
         .CombatBehaviorTree_TreeBuilder_GetNode());
 }
 }   // namespace ns_CombatBehaviorTreeRangedMovement_Initialize
 
 // @f4 0x141190810
-namespace ns_CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorRangedMovement {
+namespace ns_CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorContextRangedMovement {
 struct BSFixedString {
     const char* data;
     BSFixedString(const char* text);
@@ -1917,26 +1917,26 @@ struct Node {
 };
 
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
-Node* CombatBehaviorTree_CreateConditionalNode_CombatBehaviorRangedMovement(void* owner, bool flag);
-void BSFixedString_operator_assign_BSFixedString_2(void* destination, const BSFixedString& source);
+Node* CombatBehaviorTree_CreateConditionalNode_CombatBehaviorContextRangedMovement(void* owner, bool flag);
+void BSFixedString_operator_assign_2(void* destination, const BSFixedString& source);
 void CombatBehaviorTreeNode_AddChild(Node* node, void* context);
 void CombatBehaviorTree_AddNode(void* result, void* name, void* context);
 
 // Creates a named node, labels it and registers it.
-void* CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorRangedMovement(void* result, void* name, void* owner, void* context)
+void* CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorContextRangedMovement(void* result, void* name, void* owner, void* context)
 {
-    Node* node = CombatBehaviorTree_CreateConditionalNode_CombatBehaviorRangedMovement(owner, true);
+    Node* node = CombatBehaviorTree_CreateConditionalNode_CombatBehaviorContextRangedMovement(owner, true);
     char buffer[260];
     FormatTextBuffer(buffer, 260, "ConditionalNode - %s", name);
-    BSFixedString_operator_assign_BSFixedString_2(node->name, BSFixedString(buffer));
+    BSFixedString_operator_assign_2(node->name, BSFixedString(buffer));
     CombatBehaviorTreeNode_AddChild(node, context);
     CombatBehaviorTree_AddNode(result, name, context);
     return result;
 }
-}   // namespace ns_CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorRangedMovement
+}   // namespace ns_CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorContextRangedMovement
 
 // @f4 0x141190ab0
-namespace ns_CombatBehaviorTree_AddValueNodeT_CombatBehaviorRangedMovement_2 {
+namespace ns_CombatBehaviorTree_AddValueNodeT_CombatBehaviorFunc2_CombatBehaviorTarget {
 struct BSFixedString
 {
     const char* data;
@@ -1966,16 +1966,16 @@ struct Owner
 
 extern int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
-extern char CombatBehaviorTreeValueNodeT_vftable_31;
+extern char CombatBehaviorTreeValueNodeT_vftable_CombatBehaviorFunc2_CombatBehaviorTarget;
 
 void MemoryManager_UpdateInitState(MemoryManager* heap, int* state);
 void CombatBehaviorTreeNode_ctor(NodeBase* node);
-void BSFixedString_operator_assign_BSFixedString_2(void* registry, const BSFixedString& name);
+void BSFixedString_operator_assign_2(void* registry, const BSFixedString& name);
 void* CombatBehaviorTree_AddNode(void* result, const char* label, NodeBase* node);
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 
 // Builds a node, registers its name with the owner and wraps it in a labelled result.
-void* CombatBehaviorTree_AddValueNodeT_CombatBehaviorRangedMovement_2(void* result, const char* name, const NodeData* data, Owner* owner)
+void* CombatBehaviorTree_AddValueNodeT_CombatBehaviorFunc2_CombatBehaviorTarget(void* result, const char* name, const NodeData* data, Owner* owner)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1985,7 +1985,7 @@ void* CombatBehaviorTree_AddValueNodeT_CombatBehaviorRangedMovement_2(void* resu
     {
         CombatBehaviorTreeNode_ctor(memory);
         memory->owner = owner;
-        memory->vtable = &CombatBehaviorTreeValueNodeT_vftable_31;
+        memory->vtable = &CombatBehaviorTreeValueNodeT_vftable_CombatBehaviorFunc2_CombatBehaviorTarget;
         memory->data = *data;
         node = memory;
     }
@@ -1993,16 +1993,16 @@ void* CombatBehaviorTree_AddValueNodeT_CombatBehaviorRangedMovement_2(void* resu
     {
         node = 0;
     }
-    BSFixedString_operator_assign_BSFixedString_2(owner->registry, BSFixedString(name));
+    BSFixedString_operator_assign_2(owner->registry, BSFixedString(name));
     char label[0x104];
     FormatTextBuffer(label, sizeof(label), "ValueNode - %s", name);
     CombatBehaviorTree_AddNode(result, label, node);
     return result;
 }
-}   // namespace ns_CombatBehaviorTree_AddValueNodeT_CombatBehaviorRangedMovement_2
+}   // namespace ns_CombatBehaviorTree_AddValueNodeT_CombatBehaviorFunc2_CombatBehaviorTarget
 
 // @f4 0x141194180
-namespace ns_CombatBehaviorTreeCreateContextNode_Enter_CombatBehaviorRangedMovement {
+namespace ns_CombatBehaviorTreeCreateContextNode_Enter_CombatBehaviorContextRangedMovement {
 // The stack of objects a combat behavior thread works on.  src: modding community (Buffout 4 PDB)
 class CombatBehaviorStack {
 public:
@@ -2041,7 +2041,7 @@ public:
 class CombatBehaviorThread {
 public:
     // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
-    void CombatBehaviorThread_Descend_u_int(uint32_t child);
+    void CombatBehaviorThread_Descend_uint(uint32_t child);
 
     CombatBehaviorStack stack;
     uint8_t pad010[0x108];
@@ -2086,18 +2086,18 @@ class BSTSingletonImplicit<CombatStaticBlackboardMemberArray<ContextBlackboard> 
 public:
     // BSTSingletonImplicit<CombatStaticBlackboardMemberArray<...CombatBehaviorContextRangedMovement...>>::QInstance(void)  // src: modding
     // community (Buffout 4 PDB)
-    static CombatStaticBlackboardMemberArray<ContextBlackboard>* BSTSingletonImplicit_QInstance_CombatBehaviorRangedMovement();
-    static CombatStaticBlackboardMemberArray<ContextBlackboard>* QInstance() { return BSTSingletonImplicit_QInstance_CombatBehaviorRangedMovement(); }
+    static CombatStaticBlackboardMemberArray<ContextBlackboard>* BSTSingletonImplicit_QInstance_CombatBehaviorContextRangedMovement();
+    static CombatStaticBlackboardMemberArray<ContextBlackboard>* QInstance() { return BSTSingletonImplicit_QInstance_CombatBehaviorContextRangedMovement(); }
 };
 
 // The blackboard part of a context.  src: modding community (Buffout 4 PDB)
 template <class Blackboard>
 class CombatStaticBlackboard {
 public:
-    CombatStaticBlackboard() { CombatStaticBlackboard_ctor_CombatBehaviorRangedMovement(); }
+    CombatStaticBlackboard() { CombatStaticBlackboard_ctor_CombatBehaviorContextRangedMovement(); }
 
     // CombatStaticBlackboard<...RangedMovement...>::CombatStaticBlackboard(void)  // src: modding community (Buffout 4 PDB)
-    CombatStaticBlackboard* CombatStaticBlackboard_ctor_CombatBehaviorRangedMovement();
+    CombatStaticBlackboard* CombatStaticBlackboard_ctor_CombatBehaviorContextRangedMovement();
 };
 
 // The context CombatBehaviorContextRangedMovement behaviors run in.  src: RTTI (name); layout src: reasoned (8 bytes)
@@ -2134,7 +2134,7 @@ public:
         if (node == thread->activeNode) {
             context->Update();
             if (thread->state != 1) {
-                thread->CombatBehaviorThread_Descend_u_int(0);
+                thread->CombatBehaviorThread_Descend_uint(0);
             }
         }
     }
@@ -2153,10 +2153,10 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextRangedMovement>::E
     new (thread->stack.buffer + object.offset) CombatBehaviorContextRangedMovement();
     EnterContext(thread, object);
 }
-}   // namespace ns_CombatBehaviorTreeCreateContextNode_Enter_CombatBehaviorRangedMovement
+}   // namespace ns_CombatBehaviorTreeCreateContextNode_Enter_CombatBehaviorContextRangedMovement
 
 // @f4 0x1411951a0
-namespace ns_CombatBehaviorTreeCreateContextNode_LoadGame_CombatBehaviorRangedMovement {
+namespace ns_CombatBehaviorTreeCreateContextNode_LoadGame_CombatBehaviorContextRangedMovement {
 class BGSLoadGameBuffer {
 public:
     virtual ~BGSLoadGameBuffer();
@@ -2303,10 +2303,10 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextRangedMovement>::L
     pSaved->CopyFrom((&apThread->ContextPtr)[0]);
     apThread->ContextPtr = CombatBehaviorThread::ObjectPtr(apThread, apThread->uiStackFrameCount - 1);
 }
-}   // namespace ns_CombatBehaviorTreeCreateContextNode_LoadGame_CombatBehaviorRangedMovement
+}   // namespace ns_CombatBehaviorTreeCreateContextNode_LoadGame_CombatBehaviorContextRangedMovement
 
 // @f4 0x141195320
-namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorRangedMovement_2 {
+namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorMovementIdle_CombatBehaviorCheckRangedTarget {
 struct CombatBehaviorStack;
 void CombatBehaviorStack_CheckBuffer(CombatBehaviorStack* stack, uint32_t size);
 
@@ -2342,7 +2342,7 @@ void AITimer_LoadGame(void* state, void* context);
 extern float real_3e800000;
 
 // Pushes a fresh 16-byte timer onto the stack, then starts the current frame with context.
-void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorRangedMovement_2(void* node, CombatBehaviorStack* stack, void* context) {
+void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorMovementIdle_CombatBehaviorCheckRangedTarget(void* node, CombatBehaviorStack* stack, void* context) {
     uint32_t newTop = stack->top + 0x10;
     CombatBehaviorStack_CheckBuffer(stack, newTop);
     uint32_t offset = stack->top;
@@ -2355,4 +2355,4 @@ void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorRangedMovement_2(vo
     CombatBehaviorIdle_LoadGame(frame, context);
     AITimer_LoadGame(reinterpret_cast<char*>(frame) + 8, context);
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorRangedMovement_2
+}   // namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorMovementIdle_CombatBehaviorCheckRangedTarget

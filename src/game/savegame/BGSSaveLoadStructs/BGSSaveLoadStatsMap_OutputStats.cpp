@@ -186,7 +186,7 @@ public:
     unsigned char GetMinorVersion();
 };
 
-extern BGSSaveLoadManager* pSaveLoadManager_2_;
+extern BGSSaveLoadManager* pSaveLoadManager_;
 
 struct SavedFormData
 {
@@ -431,7 +431,7 @@ public:
     BGSSaveLoadHistory History;
 };
 
-extern BGSSaveLoadGame* pSaveLoadGame_2_;
+extern BGSSaveLoadGame* pSaveLoadGame_;
 
 template <class TMapKey, class TMapValue>
 struct NiTMapItem
@@ -493,7 +493,7 @@ class NiTMap : public NiTMapBase<TMapKey, TMapValue>
 {
 };
 
-extern unsigned char BSTScatterTableKernel_deadbeef_228_[4];
+extern unsigned char BSTScatterTableKernel_deadbeef_BGSSaveLoadBaseObjectStats_[4];
 
 template <class TKey, class TValue>
 struct BSTScatterTableDefaultKVStorage
@@ -557,7 +557,7 @@ public:
 
     static EntryType* QTerminatorAddr()
     {
-        return reinterpret_cast<EntryType*>(&BSTScatterTableKernel_deadbeef_228_);
+        return reinterpret_cast<EntryType*>(&BSTScatterTableKernel_deadbeef_BGSSaveLoadBaseObjectStats_);
     }
 
     BSTScatterTableKernel()
@@ -866,7 +866,7 @@ struct FORM_ENUM_STRING
     unsigned int iFormString;
 };
 
-extern FORM_ENUM_STRING formEnumString_2_[159];
+extern FORM_ENUM_STRING formEnumString_[159];
 
 class BGSSaveLoadStatsMap : public NiTMap<ENUM_FORM_ID, BSSimpleList<SavedFormData*>*>
 {
@@ -887,7 +887,7 @@ public:
         apSaveFormBuffer->ClearPosition();
         ENUM_FORM_ID eType = static_cast<ENUM_FORM_ID>(apForm->cFormType);
         unsigned int uiID = apForm->GetFormID();
-        apSaveFormBuffer->SetHeader(uiID, aiChangeFlags, eType, pSaveLoadManager_2_->GetMinorVersion());
+        apSaveFormBuffer->SetHeader(uiID, aiChangeFlags, eType, pSaveLoadManager_->GetMinorVersion());
         apSaveFormBuffer->SetForm(apForm);
         BGSSaveLoadInitialData::SaveInitialData(apSaveFormBuffer, apForm, aiChangeFlags);
         apForm->SaveGame(apSaveFormBuffer);
@@ -920,7 +920,7 @@ void BGSSaveLoadStatsMap::OutputStats()
         BSSimpleList<SavedFormData*>* pList;
         GetNext(pos, eFormType, pList);
 
-        BSsprintf(pstring, sizeof(pstring), "%ss:\r\n\r\n", formEnumString_2_[eFormType].pFormString);
+        BSsprintf(pstring, sizeof(pstring), "%ss:\r\n\r\n", formEnumString_[eFormType].pFormString);
         WriteFile(pstring);
 
         BSTArray<BGSChangeFlagStats, BSTArrayHeapAllocator> changeFlagStatsArray(33);
@@ -1031,17 +1031,17 @@ void BGSSaveLoadStatsMap::OutputStats()
 
         BSsprintf(pstring, sizeof(pstring),
             "\r\nTotal %s Count: %u  Total %s Size: %u/%u - Data: %u/%u Overhead: %u Debug: %u Min %s Size: %u  Max %s Size: %u  Average %s Size: %.2f\r\n\r\n",
-            formEnumString_2_[eFormType].pFormString, formSize.iCount,
-            formEnumString_2_[eFormType].pFormString, formSize.GetTotalCompressedSize(), formSize.GetTotalSize(),
+            formEnumString_[eFormType].pFormString, formSize.iCount,
+            formEnumString_[eFormType].pFormString, formSize.GetTotalCompressedSize(), formSize.GetTotalSize(),
             formSize.iTotalCompressedSize, formSize.iTotalDataSize, formSize.iTotalOverhead, formSize.iTotalDebugOverhead,
-            formEnumString_2_[eFormType].pFormString, formSize.iMinSize,
-            formEnumString_2_[eFormType].pFormString, formSize.iMaxSize,
-            formEnumString_2_[eFormType].pFormString, formSize.GetAverageSize());
+            formEnumString_[eFormType].pFormString, formSize.iMinSize,
+            formEnumString_[eFormType].pFormString, formSize.iMaxSize,
+            formEnumString_[eFormType].pFormString, formSize.GetAverageSize());
         WriteFile(pstring);
 
         QuickSort(changeFlagStatsArray);
 
-        BSsprintf(pstring, sizeof(pstring), "%s Change Flag Data:\r\n\r\n", formEnumString_2_[eFormType].pFormString);
+        BSsprintf(pstring, sizeof(pstring), "%s Change Flag Data:\r\n\r\n", formEnumString_[eFormType].pFormString);
         WriteFile(pstring);
         for (unsigned int i = 0; i < 33; ++i)
         {
@@ -1071,7 +1071,7 @@ void BGSSaveLoadStatsMap::OutputStats()
 
             QuickSort(baseObjectStatsArray);
 
-            BSsprintf(pstring, sizeof(pstring), "%s Base Object Data:\r\n\r\n", formEnumString_2_[eFormType].pFormString);
+            BSsprintf(pstring, sizeof(pstring), "%s Base Object Data:\r\n\r\n", formEnumString_[eFormType].pFormString);
             WriteFile(pstring);
             for (unsigned int i = 0; i < baseObjectStatsArray.size; ++i)
             {
@@ -1128,7 +1128,7 @@ void BGSSaveLoadStatsMap::OutputStats()
         miscSize.iMinSize, miscSize.iMaxSize, miscSize.GetAverageSize());
     WriteFile(pstring);
 
-    BGSSaveLoadHistory* pHistory = pSaveLoadGame_2_->GetHistory();
+    BGSSaveLoadHistory* pHistory = pSaveLoadGame_->GetHistory();
     int iIndent = 0;
     unsigned int uiHistoryCount = pHistory->GetCount();
     if (uiHistoryCount)

@@ -26,7 +26,7 @@ public:
   void *handle;
   void release(int);
 };
-extern void hkSemaphore_acquire_void(hkSemaphore *);
+extern void hkSemaphore_acquire_hkWin32Semaphore(hkSemaphore *);
 class hkTaskGraph {
 public:
   struct TaskIdDiscriminant;
@@ -182,7 +182,7 @@ hkTaskQueue::GetNextTaskResult hkTaskQueueEx::finishTaskAndGetNextImpl<0>(
       m_signalWhenNoTasksRemaining = true;
     ++m_numThreadsWaiting;
     LeaveCriticalSection(m_queueLock);
-    hkSemaphore_acquire_void(&m_taskAvailableSignal);
+    hkSemaphore_acquire_hkWin32Semaphore(&m_taskAvailableSignal);
     EnterCriticalSection(m_queueLock);
   }
   LeaveCriticalSection(m_queueLock);

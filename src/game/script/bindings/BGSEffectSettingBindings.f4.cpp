@@ -6,7 +6,7 @@
 
 // @f4 0x1413bece0
 namespace ns_GameScript_latentMem_MagicEffect_GetAssociatedSkill {
-extern const char string_2[];
+extern const char str_empty[];
 
 class BSFixedString
 {
@@ -178,7 +178,7 @@ public:
 
 bool GameScript_latentMem_MagicEffect_GetAssociatedSkill(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, EffectSetting* apSelf)
 {
-    const char* skillName = apSelf->associatedSkill ? apSelf->associatedSkill->GetFormEditorID() : string_2;
+    const char* skillName = apSelf->associatedSkill ? apSelf->associatedSkill->GetFormEditorID() : str_empty;
     BSFixedString name(skillName);
     BSScript::Variable result(BSScript::TypeInfo(2));
     result.FromString(name);
@@ -245,12 +245,12 @@ struct BSAutoMemContext {
     uint32_t prev;
     explicit BSAutoMemContext(uint32_t ctx)
     {
-        prev = etMemContextS_2;
-        etMemContextS_2 = ctx;
+        prev = etMemContextS;
+        etMemContextS = ctx;
     }
     ~BSAutoMemContext()
     {
-        etMemContextS_2 = prev;
+        etMemContextS = prev;
     }
 };
 

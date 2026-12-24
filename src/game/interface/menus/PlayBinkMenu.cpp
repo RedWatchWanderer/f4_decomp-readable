@@ -13,16 +13,16 @@ namespace ns_PlayBinkMenu_dtor {
 void GameMenuBase_dtor(char*);
 void BSFixedString_dtor(char*);
 extern char BSTEventSink_BinkMovieStoppedPlayingEvent_vftable[];
+extern char PlayBinkMenu_vftable_SWFToCodeFunctionHandler[];
+extern char PlayBinkMenu_vftable_BSInputEventUser[];
 extern char PlayBinkMenu_vftable[];
-extern char PlayBinkMenu_vftable_2[];
-extern char PlayBinkMenu_vftable_3[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 void PlayBinkMenu_dtor(char* arg0)
 {
-    *reinterpret_cast<char**>(((arg0 + 0xF8) - 0xF8)) = PlayBinkMenu_vftable;
-    *reinterpret_cast<char**>(((arg0 + 0xF8) - 0xE8)) = PlayBinkMenu_vftable_2;
-    *reinterpret_cast<char**>(((arg0 + 0xF8) - 0x18)) = PlayBinkMenu_vftable_3;
+    *reinterpret_cast<char**>(((arg0 + 0xF8) - 0xF8)) = PlayBinkMenu_vftable_SWFToCodeFunctionHandler;
+    *reinterpret_cast<char**>(((arg0 + 0xF8) - 0xE8)) = PlayBinkMenu_vftable_BSInputEventUser;
+    *reinterpret_cast<char**>(((arg0 + 0xF8) - 0x18)) = PlayBinkMenu_vftable;
     BSFixedString_dtor((arg0 + 0xF8));
     *reinterpret_cast<char**>((arg0 + 0xE0)) = BSTEventSink_BinkMovieStoppedPlayingEvent_vftable;
     GameMenuBase_dtor(arg0);
@@ -62,7 +62,7 @@ struct BinkUIView {
     }
 };
 
-extern BinkUIView* pMoviePlayer_2;
+extern BinkUIView* pMoviePlayer;
 
 // src: modding community (InputEvent: its event type at +0x10; slot 2 gives the user-event name)
 class BinkInputEvent {
@@ -117,7 +117,7 @@ struct PlayBinkMenuInputView {
 // at +0xE0 only the event whose name is the wanted control.
 bool ShouldHandleEvent(PlayBinkMenuInputView* menu, BinkInputEvent* event)
 {
-    BinkUIView* ui = pMoviePlayer_2;
+    BinkUIView* ui = pMoviePlayer;
     if (ui->HasMenus() && !ui->unk41 && (menu->flagsF0 & 1)) {
         if (event->eventType == 0 || event->eventType == 3) {
             const BinkControlName* name = event->GetUserEvent();
@@ -137,19 +137,19 @@ uint64_t InterfaceStrings_QPlayBinkMenu();
 uint64_t UIMessageQueue_AddMessage(uint64_t, uint64_t, uint32_t);
 uint64_t SendUIMessage_SetImmediateWhiteFullFade();
 
-extern uint64_t BSTSingletonSDMBase_pinstanceS_35;
+extern uint64_t BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 uint32_t PlayBinkMenu_ProcessEvent(uint64_t arg1)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x20);
     if ((static_cast<uint8_t>((value1 >> 4)) & 1) == 0) {
-        const uint64_t value2 = BSTSingletonSDMBase_pinstanceS_35;
+        const uint64_t value2 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         const uint64_t callResult1 = InterfaceStrings_QPlayBinkMenu();
         const uint64_t callResult2 = UIMessageQueue_AddMessage(value2, callResult1, 3);
         return 0;
     }
     const uint64_t callResult1 = SendUIMessage_SetImmediateWhiteFullFade();
-    const uint64_t value3 = BSTSingletonSDMBase_pinstanceS_35;
+    const uint64_t value3 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     const uint64_t callResult2 = InterfaceStrings_QPlayBinkMenu();
     UIMessageQueue_AddMessage(value3, callResult2, 3);
     return 0;
@@ -224,33 +224,33 @@ char* nsPlayBinkMenu_GetInitDataFromMessage(char* arg0)
 }   // namespace ns_nsPlayBinkMenu_GetInitDataFromMessage
 
 // @f4 0x140ba19b0
-namespace ns_lambda_fb5c2ee6_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_PlayBinkMenu_lambda_fb5c2ee6_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_fb5c2ee6_operator_call(unsigned int* apValue, void** appObject)
+bool PlayBinkMenu_lambda_fb5c2ee6_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_fb5c2ee6_operator_call
+}   // namespace ns_PlayBinkMenu_lambda_fb5c2ee6_operator_call
 
 // @f4 0x140ba1a30
-namespace ns_lambda_b85ec746_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_PlayBinkMenu_lambda_b85ec746_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_b85ec746_operator_call(unsigned int* apValue, void** appObject)
+bool PlayBinkMenu_lambda_b85ec746_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_b85ec746_operator_call
+}   // namespace ns_PlayBinkMenu_lambda_b85ec746_operator_call
 
 // @f4 0x140ba1ac0
-namespace ns_lambda_23a33e4c_operator_call {
+namespace ns_PlayBinkMenu_lambda_23a33e4c_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -258,26 +258,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_23a33e4c_operator_call(void* context, ManagedObject* const& object)
+bool PlayBinkMenu_lambda_23a33e4c_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_23a33e4c_operator_call
+}   // namespace ns_PlayBinkMenu_lambda_23a33e4c_operator_call
 
 // @f4 0x140ba1b10
-namespace ns_lambda_23a33e4c_helper_func_cdecl {
+namespace ns_PlayBinkMenu_lambda_23a33e4c_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -285,61 +285,61 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_23a33e4c_helper_func_cdecl(ManagedObject* const& object)
+bool PlayBinkMenu_lambda_23a33e4c_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_23a33e4c_helper_func_cdecl
+}   // namespace ns_PlayBinkMenu_lambda_23a33e4c_helper_func_cdecl
 
 // @f4 0x140ba1b90
-namespace ns_lambda_c3dba1ed_operator_call {
+namespace ns_PlayBinkMenu_lambda_c3dba1ed_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_c3dba1ed_operator_call(void*, void** handle)
+bool PlayBinkMenu_lambda_c3dba1ed_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_c3dba1ed_operator_call
+}   // namespace ns_PlayBinkMenu_lambda_c3dba1ed_operator_call
 
 // @f4 0x140ba1bb0
-namespace ns_lambda_c3dba1ed_helper_func_cdecl {
+namespace ns_PlayBinkMenu_lambda_c3dba1ed_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
 
-extern EventSource* BSTSingletonSDMBase_pinstanceS_2;
+extern EventSource* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool lambda_c3dba1ed_helper_func_cdecl(EventSink* sink)
+bool PlayBinkMenu_lambda_c3dba1ed_helper_func_cdecl(EventSink* sink)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, sink);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
     return true;
 }
-}   // namespace ns_lambda_c3dba1ed_helper_func_cdecl
+}   // namespace ns_PlayBinkMenu_lambda_c3dba1ed_helper_func_cdecl
 
 // @f4 0x140ba1d60
-namespace ns_Find_PlayBinkMenu {
+namespace ns_Find_BinkMovieStoppedPlayingEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-int32_t Find_PlayBinkMenu(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BinkMovieStoppedPlayingEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -348,17 +348,17 @@ int32_t Find_PlayBinkMenu(BSTPointerArray* array, void* const* key, uint32_t sta
     }
     return index;
 }
-}   // namespace ns_Find_PlayBinkMenu
+}   // namespace ns_Find_BinkMovieStoppedPlayingEvent_ArrayEqualFunctor
 
 // @f4 0x140ba1db0
-namespace ns_Find_PlayBinkMenu_2 {
+namespace ns_Find_BSTEventSink_BinkMovieStoppedPlayingEvent {
 struct PointerArray {
     void** elements;
     uint32_t capacity;
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_PlayBinkMenu_2(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_BinkMovieStoppedPlayingEvent(PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -368,40 +368,40 @@ int32_t Find_PlayBinkMenu_2(PointerArray* array, void* const& item)
     }
     return index;
 }
-}   // namespace ns_Find_PlayBinkMenu_2
+}   // namespace ns_Find_BSTEventSink_BinkMovieStoppedPlayingEvent
 
 // @f4 0x140ba1e00
-namespace ns_BSTSingletonSDM_InitSDM_PlayBinkMenu {
-extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_152[];
-extern void* BSTSingletonSDMBase_pinstanceS_258;
+namespace ns_BSTSingletonSDM_InitSDM_BinkMovieStoppedPlayingEvent {
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BinkMovieStoppedPlayingEvent[];
+extern void* BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent;
 void* BSTGlobalEvent_EventSource_BinkMovieStoppedPlayingEvent_ctor(void*, void*);
 
-void BSTSingletonSDM_InitSDM_PlayBinkMenu(void* apArg1)
+void BSTSingletonSDM_InitSDM_BinkMovieStoppedPlayingEvent(void* apArg1)
 {
-    if (BSTSingletonSDMBase_pinstanceS_258 == 0)
+    if (BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_258 = BSTGlobalEvent_EventSource_BinkMovieStoppedPlayingEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_152, apArg1);
+        BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent = BSTGlobalEvent_EventSource_BinkMovieStoppedPlayingEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BinkMovieStoppedPlayingEvent, apArg1);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_PlayBinkMenu
+}   // namespace ns_BSTSingletonSDM_InitSDM_BinkMovieStoppedPlayingEvent
 
 // @f4 0x140ba1e30
-namespace ns_BSTSingletonSDMBase_InitSDM_PlayBinkMenu {
-extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_152[];
-extern void* BSTSingletonSDMBase_pinstanceS_258;
+namespace ns_BSTSingletonSDMBase_InitSDM_BinkMovieStoppedPlayingEvent {
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BinkMovieStoppedPlayingEvent[];
+extern void* BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent;
 void* BSTGlobalEvent_EventSource_BinkMovieStoppedPlayingEvent_ctor(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_PlayBinkMenu(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_BinkMovieStoppedPlayingEvent(void* apArg1)
 {
-    if (BSTSingletonSDMBase_pinstanceS_258 == 0)
+    if (BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_258 = BSTGlobalEvent_EventSource_BinkMovieStoppedPlayingEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_152, apArg1);
+        BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent = BSTGlobalEvent_EventSource_BinkMovieStoppedPlayingEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BinkMovieStoppedPlayingEvent, apArg1);
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_PlayBinkMenu
+}   // namespace ns_BSTSingletonSDMBase_InitSDM_BinkMovieStoppedPlayingEvent
 
 // @f4 0x140ba1e60
-namespace ns_IsInArray_PlayBinkMenu {
+namespace ns_IsInArray_BinkMovieStoppedPlayingEvent_ArrayEqualFunctor {
 struct BSTEventSinkBinkMovieStoppedPlayingEvent;  // BSTEventSink<BinkMovieStoppedPlayingEvent>
 
 // BSTArray<BSTEventSink<BinkMovieStoppedPlayingEvent>*, BSTArrayHeapAllocator>
@@ -425,10 +425,10 @@ bool IsInArray(BSTEventSinkBinkMovieStoppedPlayingEventPtrArray& array, BSTEvent
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_PlayBinkMenu
+}   // namespace ns_IsInArray_BinkMovieStoppedPlayingEvent_ArrayEqualFunctor
 
 // @f4 0x140ba1ec0
-namespace ns_IsInArray_PlayBinkMenu_2 {
+namespace ns_IsInArray_BSTEventSink_BinkMovieStoppedPlayingEvent {
 struct BSTEventSinkBinkMovieStoppedPlayingEvent;  // BSTEventSink<BinkMovieStoppedPlayingEvent>
 
 // BSTArray<BSTEventSink<BinkMovieStoppedPlayingEvent>*, BSTArrayHeapAllocator>
@@ -447,7 +447,7 @@ bool IsInArray(BSTEventSinkBinkMovieStoppedPlayingEventPtrArray& array, BSTEvent
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_PlayBinkMenu_2
+}   // namespace ns_IsInArray_BSTEventSink_BinkMovieStoppedPlayingEvent
 
 // @f4 0x140ba1f20
 namespace ns_BSTGlobalEvent_RegisterSink_BinkMovieStoppedPlayingEvent {
@@ -462,38 +462,38 @@ struct Source {
 };
 
 // The lazily created manager, the source it is built from, and the creator.
-extern Manager* BSTSingletonSDMBase_pinstanceS_258;
-extern Source* BSTSingletonSDMBase_pinstanceS_8;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_152[];
+extern Manager* BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent;
+extern Source* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BinkMovieStoppedPlayingEvent[];
 Manager* BSTGlobalEvent_EventSource_BinkMovieStoppedPlayingEvent_ctor(void* storage, void* source);
 void BSTEventSource_BinkMovieStoppedPlayingEvent_RegisterSink(void* items, void* item);
 
 // Add `item` to the manager, creating the manager on first use.
 void BSTGlobalEvent_RegisterSink_BinkMovieStoppedPlayingEvent(void* item)
 {
-    Manager* manager = BSTSingletonSDMBase_pinstanceS_258;
+    Manager* manager = BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent;
     if (manager == NULL)
     {
-        manager = BSTGlobalEvent_EventSource_BinkMovieStoppedPlayingEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_152, BSTSingletonSDMBase_pinstanceS_8->data);
-        BSTSingletonSDMBase_pinstanceS_258 = manager;
+        manager = BSTGlobalEvent_EventSource_BinkMovieStoppedPlayingEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BinkMovieStoppedPlayingEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->data);
+        BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent = manager;
     }
     BSTEventSource_BinkMovieStoppedPlayingEvent_RegisterSink(manager->items, item);
 }
 }   // namespace ns_BSTGlobalEvent_RegisterSink_BinkMovieStoppedPlayingEvent
 
 // @f4 0x140ba1fb0
-namespace ns_BSTArray_ctor_PlayBinkMenu {
+namespace ns_BSTArray_ctor_BinkMovieStoppedPlayingEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_ctor_PlayBinkMenu(Obj* self)
+Obj* BSTArray_ctor_BinkMovieStoppedPlayingEvent(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_PlayBinkMenu
+}   // namespace ns_BSTArray_ctor_BinkMovieStoppedPlayingEvent
 
 // @f4 0x140ba1fe0
 namespace ns_BSTEventSource_BinkMovieStoppedPlayingEvent_ctor {
@@ -546,7 +546,7 @@ struct Menu;
 struct Registration;
 struct Argument;
 
-extern UI* BSTSingletonSDMBase_pinstanceS_26;
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern UIPool BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
 UI* UI_ctor(UIPool* pool);
 Menu* TMenuFactory_PlayBinkMenu_g_pPlayBinkMenuNameA_CreateMenu(Argument* argument);
@@ -555,30 +555,30 @@ void UI_RegisterMenu(UI* ui, const char* name, Menu* (*create)(Argument*), Argum
 // Registers the PlayBinkMenu creator with the UI, creating the UI on first use.  src: STRING "PlayBinkMenu"
 Registration* TMenuFactory_PlayBinkMenu_g_pPlayBinkMenuNameA_ctor(Registration* registration, Argument* argument)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_26)
-        BSTSingletonSDMBase_pinstanceS_26 = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
-    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_26, "PlayBinkMenu", TMenuFactory_PlayBinkMenu_g_pPlayBinkMenuNameA_CreateMenu, argument);
+    if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
+        BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "PlayBinkMenu", TMenuFactory_PlayBinkMenu_g_pPlayBinkMenuNameA_CreateMenu, argument);
     return registration;
 }
 }   // namespace ns_TMenuFactory_PlayBinkMenu_g_pPlayBinkMenuNameA_ctor
 
 // @f4 0x140ba2200
-namespace ns_nsPlayBinkMenu_InitData_ctor_nsPlayBinkMenu_InitData {
-void BSFixedString_ctor_BSFixedString(void*, void*);
+namespace ns_nsPlayBinkMenu_InitData_ctor {
+void BSFixedString_ctor_2(void*, void*);
 
-void* nsPlayBinkMenu_InitData_ctor_nsPlayBinkMenu_InitData(void* apArg1, void* apArg2)
+void* nsPlayBinkMenu_InitData_ctor(void* apArg1, void* apArg2)
 {
-    BSFixedString_ctor_BSFixedString(apArg1, apArg2);
+    BSFixedString_ctor_2(apArg1, apArg2);
     int32_t value = *(int32_t*)((uint8_t*)apArg2 + 8);
     *(int32_t*)((uint8_t*)apArg1 + 8) = value;
     return apArg1;
 }
-}   // namespace ns_nsPlayBinkMenu_InitData_ctor_nsPlayBinkMenu_InitData
+}   // namespace ns_nsPlayBinkMenu_InitData_ctor
 
 // @f4 0x140ba2230
 namespace ns_nsPlayBinkMenu_InitDataMessage_ctor {
 // src: RTTI (nsPlayBinkMenu::InitDataMessage : IUIMessageData). Constructor from the menu's init data: the message
-// base part (UIMessage_ctor_void), then the movie name and the play flags.
+// base part (UIMessage_ctor), then the movie name and the play flags.
 
 // src: symbol map (BSFixedString copy constructor is bound)
 class BSFixedString
@@ -590,13 +590,13 @@ public:
 };
 
 class IUIMessageData;
-void UIMessage_ctor_void(IUIMessageData* data) throw();   // IUIMessageData::IUIMessageData
+void UIMessage_ctor(IUIMessageData* data) throw();   // IUIMessageData::IUIMessageData
 
 // src: RTTI (IUIMessageData)
 class __declspec(novtable) IUIMessageData
 {
 public:
-    IUIMessageData() { UIMessage_ctor_void(this); }
+    IUIMessageData() { UIMessage_ctor(this); }
     virtual ~IUIMessageData() throw();
 
     char unk08[0x18 - 0x08];
@@ -628,7 +628,7 @@ InitDataMessage::InitDataMessage(const InitData& initData) : data(initData)
 }   // namespace ns_nsPlayBinkMenu_InitDataMessage_ctor
 
 // @f4 0x140ba2280
-namespace ns_BSTArray_dtor_PlayBinkMenu {
+namespace ns_BSTArray_dtor_BinkMovieStoppedPlayingEvent {
 struct BSTEventSinkBinkMovieStoppedPlayingEvent;  // BSTEventSink<BinkMovieStoppedPlayingEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -637,11 +637,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSTEventSink<BinkMovieStoppedPlayingEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkBinkMovieStoppedPlayingEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_PlayBinkMenu();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_BinkMovieStoppedPlayingEvent();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkBinkMovieStoppedPlayingEventPtrArray::BSTArray_dtor_PlayBinkMenu()
+void BSTEventSinkBinkMovieStoppedPlayingEventPtrArray::BSTArray_dtor_BinkMovieStoppedPlayingEvent()
 {
     if (data) {
         Deallocate();
@@ -650,7 +650,7 @@ void BSTEventSinkBinkMovieStoppedPlayingEventPtrArray::BSTArray_dtor_PlayBinkMen
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_PlayBinkMenu
+}   // namespace ns_BSTArray_dtor_BinkMovieStoppedPlayingEvent
 
 // @f4 0x140ba22d0
 namespace ns_BSTEventSource_BinkMovieStoppedPlayingEvent_dtor {
@@ -708,13 +708,13 @@ namespace ns_BSTGlobalEvent_EventSource_BinkMovieStoppedPlayingEvent_dtor {
 struct RegisteredObject { const void* dispatch; void* state; unsigned char cleanupMember; };
 void BSTEventSource_BinkMovieStoppedPlayingEvent_dtor(void* member);
 extern const char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
-extern void* BSTSingletonSDMBase_pinstanceS_258;
+extern void* BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent;
 
 void BSTGlobalEvent_EventSource_BinkMovieStoppedPlayingEvent_dtor(RegisteredObject* self)
 {
     BSTEventSource_BinkMovieStoppedPlayingEvent_dtor(&self->cleanupMember);
     self->dispatch = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_258 = nullptr;
+    BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent = nullptr;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_BinkMovieStoppedPlayingEvent_dtor
 
@@ -780,8 +780,8 @@ void* ScalarDeletingDestructor(BSTEventSink<BinkMovieStoppedPlayingEvent>* objec
 }   // namespace ns_BSTEventSink_BinkMovieStoppedPlayingEvent_scalar_deleting_dtor
 
 // @f4 0x140ba24e0
-namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_PlayBinkMenu {
-extern void* BSTSingletonSDMBase_pinstanceS_258;
+namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_BinkMovieStoppedPlayingEvent {
+extern void* BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_BinkMovieStoppedPlayingEvent_dtor(void* object);
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -793,7 +793,7 @@ void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 void* DeleteEventSourceOfBinkMovieStoppedPlayingEvent(void* object, uint32_t flags) {
     BSTEventSource_BinkMovieStoppedPlayingEvent_dtor(static_cast<unsigned char*>(object) + 0x10);
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_258 = nullptr;
+    BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent = nullptr;
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -802,7 +802,7 @@ void* DeleteEventSourceOfBinkMovieStoppedPlayingEvent(void* object, uint32_t fla
     }
     return object;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_PlayBinkMenu
+}   // namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_BinkMovieStoppedPlayingEvent
 
 // @f4 0x140ba2550
 namespace ns_nsPlayBinkMenu_InitDataMessage_scalar_deleting_dtor {
@@ -833,13 +833,13 @@ extern "C" void* nsPlayBinkMenu_InitDataMessage_scalar_deleting_dtor(void* self,
 // @f4 0x140ba25c0
 namespace ns_PlayBinkMenu_scalar_deleting_dtor {
 // The primary vtable of PlayBinkMenu.  src: RTTI
-extern "C" void* PlayBinkMenu_vftable[];
+extern "C" void* PlayBinkMenu_vftable_SWFToCodeFunctionHandler[];
 
 // The BSInputEventUser base vtable.  src: RTTI
-extern "C" void* PlayBinkMenu_vftable_2[];
+extern "C" void* PlayBinkMenu_vftable_BSInputEventUser[];
 
 // The BinkMovieStoppedPlayingEvent sink vtable.  src: RTTI
-extern "C" void* PlayBinkMenu_vftable_3[];
+extern "C" void* PlayBinkMenu_vftable[];
 
 // The base BSTEventSink vtable restored before the base destructor.  src: RTTI
 extern "C" void* BSTEventSink_BinkMovieStoppedPlayingEvent_vftable[];
@@ -880,9 +880,9 @@ struct Manager {
 // Scalar deleting destructor of PlayBinkMenu.  src: RTTI
 PlayBinkMenu* PlayBinkMenu_Destroy(PlayBinkMenu* self, uint32_t flag)
 {
-    self->vtable = PlayBinkMenu_vftable;
-    self->inputVtable = PlayBinkMenu_vftable_2;
-    self->sinkVtable = PlayBinkMenu_vftable_3;
+    self->vtable = PlayBinkMenu_vftable_SWFToCodeFunctionHandler;
+    self->inputVtable = PlayBinkMenu_vftable_BSInputEventUser;
+    self->sinkVtable = PlayBinkMenu_vftable;
 
     self->string.~BSFixedString();
 
@@ -899,7 +899,7 @@ PlayBinkMenu* PlayBinkMenu_Destroy(PlayBinkMenu* self, uint32_t flag)
 }   // namespace ns_PlayBinkMenu_scalar_deleting_dtor
 
 // @f4 0x140ba2640
-namespace ns_BSTArray_Add_BSTEventSink_BinkMovieStoppedPlayingEvent {
+namespace ns_BSTArray_Add_BinkMovieStoppedPlayingEvent {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
@@ -907,7 +907,7 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_BSTEventSink_BinkMovieStoppedPlayingEvent(PointerArray* array, void* const& item) {
+uint32_t BSTArray_Add_BinkMovieStoppedPlayingEvent(PointerArray* array, void* const& item) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
@@ -919,10 +919,10 @@ uint32_t BSTArray_Add_BSTEventSink_BinkMovieStoppedPlayingEvent(PointerArray* ar
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSTEventSink_BinkMovieStoppedPlayingEvent
+}   // namespace ns_BSTArray_Add_BinkMovieStoppedPlayingEvent
 
 // @f4 0x140ba26a0
-namespace ns_BSTArray_AddUninitialized_PlayBinkMenu {
+namespace ns_BSTArray_AddUninitialized_BinkMovieStoppedPlayingEvent {
 struct BSTEventSinkBinkMovieStoppedPlayingEvent;  // BSTEventSink<BinkMovieStoppedPlayingEvent>
 
 // BSTArray<BSTEventSink<BinkMovieStoppedPlayingEvent>*, BSTArrayHeapAllocator>
@@ -937,10 +937,10 @@ uint32_t BSTEventSinkBinkMovieStoppedPlayingEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBinkMovieStoppedPlayingEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_PlayBinkMenu
+}   // namespace ns_BSTArray_AddUninitialized_BinkMovieStoppedPlayingEvent
 
 // @f4 0x140ba26f0
-namespace ns_BSTArray_Clear_PlayBinkMenu {
+namespace ns_BSTArray_Clear_BinkMovieStoppedPlayingEvent {
 struct BSTEventSinkBinkMovieStoppedPlayingEvent;  // BSTEventSink<BinkMovieStoppedPlayingEvent>
 
 // BSTArray<BSTEventSink<BinkMovieStoppedPlayingEvent>*, BSTArrayHeapAllocator>
@@ -958,17 +958,17 @@ void BSTEventSinkBinkMovieStoppedPlayingEventPtrArray::Clear(bool freeMemory)
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_PlayBinkMenu
+}   // namespace ns_BSTArray_Clear_BinkMovieStoppedPlayingEvent
 
 // @f4 0x140ba27d0
-namespace ns_BSTSingletonSDM_KillSDM_PlayBinkMenu {
+namespace ns_BSTSingletonSDM_KillSDM_BinkMovieStoppedPlayingEvent {
 // BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBinkMovieStoppedPlayingEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceBinkMovieStoppedPlayingEvent();
 };
 
-extern BSTGlobalEvent_EventSourceBinkMovieStoppedPlayingEvent* BSTSingletonSDMBase_pinstanceS_258_global;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceBinkMovieStoppedPlayingEvent* BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>,BSTSingletonSDMOpStaticBuffer>
 struct BSTGlobalEvent_EventSourceBinkMovieStoppedPlayingEventSDM {
@@ -979,22 +979,22 @@ struct BSTGlobalEvent_EventSourceBinkMovieStoppedPlayingEventSDM {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceBinkMovieStoppedPlayingEventSDM::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_258_global) {
-        BSTSingletonSDMBase_pinstanceS_258_global->~BSTGlobalEvent_EventSourceBinkMovieStoppedPlayingEvent();
-        BSTSingletonSDMBase_pinstanceS_258_global = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent_global) {
+        BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent_global->~BSTGlobalEvent_EventSourceBinkMovieStoppedPlayingEvent();
+        BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent_global = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDM_KillSDM_PlayBinkMenu
+}   // namespace ns_BSTSingletonSDM_KillSDM_BinkMovieStoppedPlayingEvent
 
 // @f4 0x140ba2800
-namespace ns_BSTSingletonSDMBase_KillSDM_PlayBinkMenu {
+namespace ns_BSTSingletonSDMBase_KillSDM_BinkMovieStoppedPlayingEvent {
 // BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBinkMovieStoppedPlayingEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceBinkMovieStoppedPlayingEvent();
 };
 
-extern BSTGlobalEvent_EventSourceBinkMovieStoppedPlayingEvent* BSTSingletonSDMBase_pinstanceS_258_global;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceBinkMovieStoppedPlayingEvent* BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>,BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>>>>
 struct BSTGlobalEvent_EventSourceBinkMovieStoppedPlayingEventSDMBase {
@@ -1005,15 +1005,15 @@ struct BSTGlobalEvent_EventSourceBinkMovieStoppedPlayingEventSDMBase {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceBinkMovieStoppedPlayingEventSDMBase::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_258_global) {
-        BSTSingletonSDMBase_pinstanceS_258_global->~BSTGlobalEvent_EventSourceBinkMovieStoppedPlayingEvent();
-        BSTSingletonSDMBase_pinstanceS_258_global = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent_global) {
+        BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent_global->~BSTGlobalEvent_EventSourceBinkMovieStoppedPlayingEvent();
+        BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent_global = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_PlayBinkMenu
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_BinkMovieStoppedPlayingEvent
 
 // @f4 0x140ba2830
-namespace ns_BSTArray_MoveItems_PlayBinkMenu {
+namespace ns_BSTArray_MoveItems_BinkMovieStoppedPlayingEvent {
 struct BSTEventSinkBinkMovieStoppedPlayingEvent;  // BSTEventSink<BinkMovieStoppedPlayingEvent>
 
 // BSTArray<BSTEventSink<BinkMovieStoppedPlayingEvent>*, BSTArrayHeapAllocator>
@@ -1026,7 +1026,7 @@ void BSTEventSinkBinkMovieStoppedPlayingEventPtrArray::MoveItems(uint32_t destIn
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBinkMovieStoppedPlayingEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_PlayBinkMenu
+}   // namespace ns_BSTArray_MoveItems_BinkMovieStoppedPlayingEvent
 
 // @f4 0x140ba2860
 namespace ns_BSTGlobalEvent_EventSource_BinkMovieStoppedPlayingEvent_ProcessEvent {
@@ -1072,7 +1072,7 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent >* BSTSingletonSDMBase_pinstanceS_258_global;  // the singleton, in a static buffer
+extern BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent >* BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent_global;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -1080,9 +1080,9 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent >:
                                                                      BSTEventSource<KillSDMEvent>* source)
 {
     source->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_258_global) {
-        BSTSingletonSDMBase_pinstanceS_258_global->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_258_global = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent_global) {
+        BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent_global->~EventSource();
+        BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent_global = nullptr;
     }
     return BSEventNotifyControl_Continue;
 }
@@ -1184,8 +1184,8 @@ void BSTEventSource::RegisterSink(BSTEventSink* sink) {
 }   // namespace ns_BSTEventSource_BinkMovieStoppedPlayingEvent_RegisterSink
 
 // @f4 0x140ba2ab0
-namespace ns_BSTArray_RemoveFast_PlayBinkMenu {
-void BSTArray_RemoveFast_PlayBinkMenu(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_BinkMovieStoppedPlayingEvent {
+void BSTArray_RemoveFast_BinkMovieStoppedPlayingEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -1198,13 +1198,13 @@ void BSTArray_RemoveFast_PlayBinkMenu(void* storage, uint32_t first, uint32_t co
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_PlayBinkMenu
+}   // namespace ns_BSTArray_RemoveFast_BinkMovieStoppedPlayingEvent
 
 // @f4 0x140ba2b10
 namespace ns_BSTEventSource_BinkMovieStoppedPlayingEvent_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_PlayBinkMenu(void* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_BinkMovieStoppedPlayingEvent(void* array, uint32_t index, uint32_t count);
 }
 
 static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
@@ -1289,7 +1289,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
     } else {
         uint32_t sinkIdx = sinks.Find(sink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_PlayBinkMenu(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_BinkMovieStoppedPlayingEvent(&sinks, sinkIdx, 1);
         }
     }
 
@@ -1361,26 +1361,26 @@ void InitIdentityMatrix()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_PlayBinkMenu
 
 // @f4 0x142a89da0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PlayBinkMenu {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PlayBinkMenu {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PlayBinkMenu();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PlayBinkMenu();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_PlayBinkMenu()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PlayBinkMenu()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_PlayBinkMenu);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PlayBinkMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PlayBinkMenu
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PlayBinkMenu
 
 // @f4 0x142a89db0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PlayBinkMenu_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PlayBinkMenu {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PlayBinkMenu_2();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PlayBinkMenu();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_PlayBinkMenu_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PlayBinkMenu()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_PlayBinkMenu_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PlayBinkMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PlayBinkMenu_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PlayBinkMenu
 
 // @f4 0x142a89dc0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PlayBinkMenu {
@@ -1388,18 +1388,18 @@ struct GlobalObject;
 
 extern GlobalObject EmptyIdentifierSC_PlayBinkMenu;
 
-void SubgraphIdentifier_ctor_u_int64(GlobalObject* object, int value);
+void SubgraphIdentifier_ctor_uint64(GlobalObject* object, int value);
 
 // Initializes the global object at startup.
 void init_SubgraphDataUtils_EmptyIdentifierSC_PlayBinkMenu()
 {
-    SubgraphIdentifier_ctor_u_int64(&EmptyIdentifierSC_PlayBinkMenu, 0);
+    SubgraphIdentifier_ctor_uint64(&EmptyIdentifierSC_PlayBinkMenu, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PlayBinkMenu
 
 // @f4 0x142a89dd0
 namespace ns_init_g_PlayBinkMenuFactory {
-extern void* BSTSingletonSDMBase_pinstanceS_26;
+extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
 void* UI_ctor(const char* registry);
 uint64_t UI_RegisterMenu(void* manager, const char* name, void* callback, int flags);
@@ -1407,12 +1407,12 @@ void TMenuFactory_PlayBinkMenu_g_pPlayBinkMenuNameA_CreateMenu();
 
 uint64_t init_g_PlayBinkMenuFactory()
 {
-    if (!BSTSingletonSDMBase_pinstanceS_26)
+    if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
     {
-        BSTSingletonSDMBase_pinstanceS_26 = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
+        BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
     }
 
-    return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_26, "PlayBinkMenu", (void*)&TMenuFactory_PlayBinkMenu_g_pPlayBinkMenuNameA_CreateMenu, 0);
+    return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "PlayBinkMenu", (void*)&TMenuFactory_PlayBinkMenu_g_pPlayBinkMenuNameA_CreateMenu, 0);
 }
 }   // namespace ns_init_g_PlayBinkMenuFactory
 
@@ -1462,19 +1462,19 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pla
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PlayBinkMenu
 
 // @f4 0x142bcfab0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PlayBinkMenu {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PlayBinkMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PlayBinkMenu()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PlayBinkMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PlayBinkMenu
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PlayBinkMenu
 
 // @f4 0x142bcfac0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PlayBinkMenu_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PlayBinkMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PlayBinkMenu_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PlayBinkMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PlayBinkMenu_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PlayBinkMenu

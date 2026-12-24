@@ -161,12 +161,12 @@ static inline float DistanceSquared(const NiPoint3& a, const NiPoint3& b)
     return dx * dx + dy * dy + dz * dz;
 }
 
-extern NiPoint3 NiPoint3_ZERO_2;
+extern NiPoint3 NiPoint3_ZERO;
 
 void BSPathingAvoidNodeArray_ComputeCenter(void* node, NiPoint3* point, NiPoint3* center);
 void* AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_AddNode(Tracker* tracker, uint32_t key, TrackInfo* info, float delay, float duration);
 void NavMeshSearchFlee_SetNodeData(Tracker* tracker, void* entry, KeySource* source, uint16_t id);
-bool AStarSearch_Search_NavMeshSearchClosePoint(Tracker* tracker, TrackList* list, void* context, bool flag);
+bool AStarSearch_Search_BSFastNavmeshTriLocation_BSScrapArrayAllocator(Tracker* tracker, TrackList* list, void* context, bool flag);
 
 bool NavMeshSearchFlee_BuildNodePath(Tracker* tracker, TargetObject** targetRef, TrackInfo* info, TrackList* list, void* context)
 {
@@ -189,7 +189,7 @@ bool NavMeshSearchFlee_BuildNodePath(Tracker* tracker, TargetObject** targetRef,
     tracker->field_188 = info->field_18;
 
     NiPoint3 position = (*targetRef)->position;
-    tracker->bound.SetCenter(NiPoint3_ZERO_2);
+    tracker->bound.SetCenter(NiPoint3_ZERO);
     tracker->bound.radius = (*targetRef)->radius;
     if (tracker->target->parent) {
         BSPathingAvoidNodeArray_ComputeCenter(tracker->target->parent, &position, &tracker->bound.center);
@@ -208,7 +208,7 @@ bool NavMeshSearchFlee_BuildNodePath(Tracker* tracker, TargetObject** targetRef,
         tracker->center = tracker->target->field_58;
     }
 
-    bool result = AStarSearch_Search_NavMeshSearchClosePoint(tracker, list, context, tracker->target->field_ba & 1);
+    bool result = AStarSearch_Search_BSFastNavmeshTriLocation_BSScrapArrayAllocator(tracker, list, context, tracker->target->field_ba & 1);
     if (!result && list->array.size != 0) {
         NiPoint3 last = (*list)[list->array.size - 1].position;
         float limit = tracker->GetLimit();

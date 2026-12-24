@@ -3,6 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <intrin.h>
+#include <cstdint>
 
 // @f4 0x14198c900
 namespace ns_hkbCharacter_clearLuaState {
@@ -28,8 +29,8 @@ void hkbCharacter_clearLuaState(Object* apArg1)
 
 // @f4 0x14198cba0
 namespace ns_hkbCharacter_rebuildLuaScripts {
-struct Object_14198cce0;
-struct Object_14198cd00;
+struct Object;
+struct LocalObject;
 struct Outer;
 
 struct Context
@@ -71,10 +72,10 @@ struct Task
     uint64_t handle;
 };
 
-void hkbContext_ctor_hkbCharacter_hkbPhysicsInterface_hkbAttachmentManager(Context* context, Task* task, uint64_t arg3, uint64_t arg4);
+void hkbContext_ctor_hkbCharacter(Context* context, Task* task, uint64_t arg3, uint64_t arg4);
 void hkbContext_dtor(Context* context);
-bool hkbCharacter_isLuaDebuggerConnected(Object_14198cd00*);
-void hkbCharacter_disconnectLuaDebugger(Object_14198cce0*);
+bool hkbCharacter_isLuaDebuggerConnected(LocalObject*);
+void hkbCharacter_disconnectLuaDebugger(Object*);
 void hkbCharacter_clearLuaState(Task* task);
 uint64_t hkbLuaBase_initLua();
 void hkbCharacter_initScriptFiles(Task* task);
@@ -94,7 +95,7 @@ void hkbCharacter_rebuildLuaScripts(Task* task)
         arg4 = source->field_f0;
         arg3 = source->field_f8;
     }
-    hkbContext_ctor_hkbCharacter_hkbPhysicsInterface_hkbAttachmentManager(&context, task, arg3, arg4);
+    hkbContext_ctor_hkbCharacter(&context, task, arg3, arg4);
 
     bool flag;
     Interface* listener = task->listener;
@@ -105,8 +106,8 @@ void hkbCharacter_rebuildLuaScripts(Task* task)
         flag = false;
     }
 
-    bool changed = hkbCharacter_isLuaDebuggerConnected(reinterpret_cast<Object_14198cd00*>(task));
-    hkbCharacter_disconnectLuaDebugger(reinterpret_cast<Object_14198cce0*>(task));
+    bool changed = hkbCharacter_isLuaDebuggerConnected(reinterpret_cast<LocalObject*>(task));
+    hkbCharacter_disconnectLuaDebugger(reinterpret_cast<Object*>(task));
     hkbCharacter_clearLuaState(task);
     task->handle = hkbLuaBase_initLua();
     hkbCharacter_initScriptFiles(task);
@@ -154,16 +155,16 @@ bool hkbCharacter_connectLuaDebugger(Outer* obj)
 
 // @f4 0x14198cce0
 namespace ns_hkbCharacter_disconnectLuaDebugger {
-struct Object_14198cce0 {
+struct Object {
     char pad00[0xc0];
     void* pTarget;
 };
 
-void hkbLuaBase_closeLuaDebugger(Object_14198cce0* object);
+void hkbLuaBase_closeLuaDebugger(Object* object);
 
-void hkbCharacter_disconnectLuaDebugger(Object_14198cce0* object)
+void hkbCharacter_disconnectLuaDebugger(Object* object)
 {
-    Object_14198cce0* target = (Object_14198cce0*)object->pTarget;
+    Object* target = (Object*)object->pTarget;
     if (target != 0)
         hkbLuaBase_closeLuaDebugger(target);
 }
@@ -171,14 +172,14 @@ void hkbCharacter_disconnectLuaDebugger(Object_14198cce0* object)
 
 // @f4 0x14198cd00
 namespace ns_hkbCharacter_isLuaDebuggerConnected {
-struct Object_14198cd00 {
+struct LocalObject {
     char pad00[0xc0];
     void* pTarget;
 };
 
 bool hkbLuaBase_isLuaDebuggerConnected(void* target);
 
-bool hkbCharacter_isLuaDebuggerConnected(Object_14198cd00* object)
+bool hkbCharacter_isLuaDebuggerConnected(LocalObject* object)
 {
     void* target = object->pTarget;
     if (target != 0)
@@ -189,10 +190,10 @@ bool hkbCharacter_isLuaDebuggerConnected(Object_14198cd00* object)
 
 // @f4 0x14198cd20
 namespace ns_hkbCharacter_getFilenameFromFunction {
-extern uint8_t string_2[];
-extern void hkStringPtr_ctor_void(uint64_t);
+extern uint8_t str_empty[];
+extern void hkStringPtr_ctor(uint64_t);
 extern void hkStringPtr_ctor_char(uint64_t, uint64_t);
-extern void hkStringPtr_ctor_hkStringPtr(uint64_t, uint64_t);
+extern void hkStringPtr_ctor_2(uint64_t, uint64_t);
 extern void hkStringPtr_dtor(uint64_t);
 extern uint64_t hkbLuaBase_getFileInfoFromFunction(uint64_t, uint64_t, uint64_t);
 
@@ -202,16 +203,16 @@ uint64_t hkbCharacter_getFilenameFromFunction(int64_t argument1,uint64_t argumen
   uint8_t buffer18 [16];
 
   if (*(int64_t *)(argument1 + 0xc0) != 0) {
-    hkStringPtr_ctor_void((uint64_t)(buffer18));
+    hkStringPtr_ctor((uint64_t)(buffer18));
     value1 = (int)hkbLuaBase_getFileInfoFromFunction((uint64_t)(*(uint64_t *)(argument1 + 0xc0)), (uint64_t)(*argument3 & 0xfffffffffffffffe), (uint64_t)(buffer18));
     if (value1 != 0) {
-      hkStringPtr_ctor_hkStringPtr((uint64_t)(argument2), (uint64_t)(buffer18));
+      hkStringPtr_ctor_2((uint64_t)(argument2), (uint64_t)(buffer18));
       hkStringPtr_dtor((uint64_t)(buffer18));
       return argument2;
     }
     hkStringPtr_dtor((uint64_t)(buffer18));
   }
-  hkStringPtr_ctor_char((uint64_t)(argument2), (uint64_t)(string_2));
+  hkStringPtr_ctor_char((uint64_t)(argument2), (uint64_t)(str_empty));
   return argument2;
 }
 }   // namespace ns_hkbCharacter_getFilenameFromFunction
@@ -228,7 +229,7 @@ struct LookupResult {
     uint32_t value08;
 };
 
-void hkStringPtr_ctor_void(LookupResult* result);
+void hkStringPtr_ctor(LookupResult* result);
 void hkStringPtr_dtor(LookupResult* result);
 int hkbLuaBase_getFileInfoFromFunction(void* container, uint64_t key, LookupResult* result);
 
@@ -238,7 +239,7 @@ int hkbCharacter_getLineNumberFromFunction(LookupContext* context, uint64_t* key
         return -1;
 
     LookupResult result;
-    hkStringPtr_ctor_void(&result);
+    hkStringPtr_ctor(&result);
 
     uint64_t key = *keyPtr & 0xfffffffffffffffe;
     if (hkbLuaBase_getFileInfoFromFunction(context->container, key, &result))
@@ -252,3 +253,215 @@ int hkbCharacter_getLineNumberFromFunction(LookupContext* context, uint64_t* key
     return -1;
 }
 }   // namespace ns_hkbCharacter_getLineNumberFromFunction
+
+// @f4 0x14198d0e0
+namespace ns_hkbCharacter_activateInternal {
+struct LookupResult;
+
+struct Object
+{
+    uint8_t unk00[0x78];
+    void* linkA;
+    uint8_t unk80[0x8];
+    void* linkB;
+    uint8_t unk90[0x30];
+    uint64_t active;
+};
+
+struct ChainA
+{
+    uint8_t unk00[0x40];
+    void* next;
+};
+
+struct ChainB
+{
+    uint8_t unk00[0xb0];
+    void* next;
+};
+
+struct ChainC
+{
+    uint8_t unk00[0xc0];
+    uint64_t taggedValue;
+};
+
+struct ChainD
+{
+    uint8_t unk00[0x20];
+    void* next;
+};
+
+struct ChainE
+{
+    uint8_t unk00[0x68];
+    uint64_t taggedValue;
+};
+
+struct EventData
+{
+    uint64_t first;
+    uint64_t second;
+    uint8_t unk10[0x28];
+    uint32_t code;
+    uint64_t third;
+    uint8_t unk48[0x8];
+};
+
+struct Scratch
+{
+    uint64_t result;
+};
+
+void hkbCharacter_initializeLua(Object* source, void* argument);
+void hkbLuaBase_LuaOptions_ctor(EventData* data, void* argument);
+uint64_t* hkbCharacter_getName(Object* source, Scratch* scratch);
+void hkStringPtr_dtor(LookupResult*);
+void hkbLuaBase_callLua(EventData* data, uint32_t first, uint32_t second);
+
+void hkbCharacter_activateInternal(Object* source, void* argument)
+{
+    hkbCharacter_initializeLua(source, argument);
+    if (source->active == 0)
+        return;
+
+    EventData data;
+    hkbLuaBase_LuaOptions_ctor(&data, argument);
+
+    uint64_t first = ((ChainC*)((ChainB*)((ChainA*)source->linkA)->next)->next)->taggedValue;
+    data.first = first & ~1ULL;
+
+    ChainE* chain = (ChainE*)((ChainD*)source->linkB)->next;
+    Scratch scratch;
+    uint64_t second = chain->taggedValue;
+    data.code = 0x7344ee80;
+    data.second = second & ~1ULL;
+
+    uint64_t* result = hkbCharacter_getName(source, &scratch);
+    data.third = *result & ~1ULL;
+
+    hkStringPtr_dtor((LookupResult*)&scratch);
+    hkbLuaBase_callLua(&data, 0, 0);
+}
+}   // namespace ns_hkbCharacter_activateInternal
+
+// @f4 0x14198d1a0
+namespace ns_hkbCharacter_deactivateInternal {
+class hkbContext;
+class hkbEvent;
+class hkbGeneratorOutput;
+class hkbLuaBase {
+public:
+    class LuaOptions {
+    public:
+        const char *m_script, *m_rootPath;
+        const hkbContext *m_context;
+        hkbGeneratorOutput *m_output;
+        const hkbEvent *m_event;
+        void *m_queryInterface;
+        float m_timestep;
+        int m_refId;
+        unsigned m_internalData;
+        const char *m_callerName;
+        LuaOptions(const hkbContext *);
+    };
+    static int callLua(const LuaOptions *, bool, bool *);
+};
+struct hkbCharacterStringDataX { char pad[0xc8]; hkStringPtr m_script; };
+struct hkbCharacterDataX { char pad[0xb0]; hkbCharacterStringDataX *m_stringData; };
+struct hkbCharacterSetupX { char pad[0x40]; hkbCharacterDataX *m_data; };
+struct hkbRoot2X { char pad[0x68]; hkStringPtr m_root; };
+struct hkbBehaviorGraphX { char pad[0x20]; hkbRoot2X *m_next; };
+class hkbCharacter {
+public:
+    char pad0[0x78];
+    hkbCharacterSetupX *m_setup;
+    char pad1[0x8];
+    hkbBehaviorGraphX *m_graph;
+    char pad2[0x30];
+    void *m_world;
+    hkStringPtr getName() const;
+    void deactivateInternal(const hkbContext *context);
+};
+
+// src: PC_PDB_2019 0x14198d1a0
+void hkbCharacter::deactivateInternal(const hkbContext *context)
+{
+    if (m_world) {
+        hkbLuaBase::LuaOptions options(context);
+        options.m_script = m_setup->m_data->m_stringData->m_script.cString();
+        options.m_rootPath = m_graph->m_next->m_root.cString();
+        options.m_internalData = 0x7344ee80;
+        options.m_callerName = getName().cString();
+        hkbLuaBase::callLua(&options, false, 0);
+    }
+}
+}   // namespace ns_hkbCharacter_deactivateInternal
+
+// @f4 0x14198d250
+namespace ns_hkbCharacter_hasScriptConditional {
+struct Element {
+    uint8_t unk00[0x28];
+    void* unk28;
+    uint8_t unk30[0x48 - 0x30];
+};
+
+struct ElementOwner {
+    Element* items;
+    int32_t count;
+};
+
+struct Checkable {
+    virtual void unk00();
+    virtual void unk08();
+    virtual void unk10();
+    virtual void unk18();
+    virtual void unk20();
+    virtual bool unk28();
+};
+
+bool hkbCharacter_hasScriptConditional(ElementOwner* owner)
+{
+    if (owner == 0)
+        return false;
+
+    int index = 0;
+    if (owner->count > 0)
+    {
+        do
+        {
+            Checkable* item = (Checkable*)owner->items[index].unk28;
+            if (item != 0 && item->unk28())
+                return true;
+            ++index;
+        } while (index < owner->count);
+    }
+    return false;
+}
+}   // namespace ns_hkbCharacter_hasScriptConditional
+
+// @f4 0x14198d2d0
+namespace ns_hkbLuaBase_LuaFileInfo_ctor {
+void hkStringPtr_ctor(void*);
+
+void* hkbLuaBase_LuaFileInfo_ctor(void* apArg1)
+{
+    hkStringPtr_ctor(apArg1);
+    return apArg1;
+}
+}   // namespace ns_hkbLuaBase_LuaFileInfo_ctor
+
+// @f4 0x14198d340
+namespace ns_hkStringMap_hasKey {
+extern uint64_t hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey(uint64_t, uint64_t);
+extern void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(uint64_t, uint64_t, uint64_t);
+
+uint64_t hkStringMap_hasKey(uint64_t argument1,uint64_t argument2,uint64_t argument3)
+{
+  uint64_t value1;
+
+  value1 = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey((uint64_t)(argument1), (uint64_t)(argument3));
+  hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(value1));
+  return argument2;
+}
+}   // namespace ns_hkStringMap_hasKey

@@ -197,9 +197,9 @@ struct InheritVelocityModifier;
 
 extern "C" {
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
-extern char string_2;
+extern char str_empty;
 extern char atexit_BSFixedString_QEmptyString_empty;
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 extern const char BSPSysInheritVelocityModifier_vftable;
@@ -207,7 +207,7 @@ extern BSFixedString BSFixedString_QEmptyString_empty;
 
 void BSFixedString_ctor_char(BSFixedString* str, const char* value);
 void atexit_atonexit(void* arg);
-void NiPSysModifier_ctor_BSFixedString_u_int(InheritVelocityModifier* self, const BSFixedString* name, int count);
+void NiPSysModifier_ctor_BSFixedString(InheritVelocityModifier* self, const BSFixedString* name, int count);
 }
 
 struct Vector {
@@ -215,7 +215,7 @@ struct Vector {
     float y;
     float z;
 
-    inline Vector() : x(NiPoint3_ZERO_2), y(NiPoint3_ZERO_y), z(NiPoint3_ZERO_z) {}
+    inline Vector() : x(NiPoint3_ZERO), y(NiPoint3_ZERO_y), z(NiPoint3_ZERO_z) {}
 };
 
 struct InheritVelocityModifier {
@@ -239,10 +239,10 @@ InheritVelocityModifier* BSPSysInheritVelocityModifier_ctor(InheritVelocityModif
     uint32_t flags = BSFixedString_QEmptyString_local_static_guard;
     if ((flags & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard = flags | 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &string_2);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
         atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
     }
-    NiPSysModifier_ctor_BSFixedString_u_int(self, &BSFixedString_QEmptyString_empty, 1000);
+    NiPSysModifier_ctor_BSFixedString(self, &BSFixedString_QEmptyString_empty, 1000);
     self->dispatch = &BSPSysInheritVelocityModifier_vftable;
     self->unk30 = 0;
     self->unk38.Vector::Vector();
@@ -364,14 +364,14 @@ struct Object
 	unsigned int u50;
 };
 
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
 void BSPSysInheritVelocityModifier_HandleReset(Object* apThis)
 {
 	apThis->u50 = 0x7f7fffff;
-	apThis->f44 = NiPoint3_ZERO_2;
+	apThis->f44 = NiPoint3_ZERO;
 	apThis->f48 = NiPoint3_ZERO_y;
 	float v0 = NiPoint3_ZERO_z;
 	apThis->f4c = v0;

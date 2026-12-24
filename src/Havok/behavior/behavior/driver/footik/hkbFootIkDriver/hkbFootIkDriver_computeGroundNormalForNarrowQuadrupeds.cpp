@@ -5,8 +5,8 @@
 class hkbFootIkDriverInfo;
 class hkbSpatialQueryInterface;
 
-extern float MIN_DOT_PRODUCT_hkbFootIkDriver;
-extern float MAX_DOT_PRODUCT_hkbFootIkDriver;
+extern float MIN_DOT_PRODUCT;
+extern float MAX_DOT_PRODUCT;
 
 const hkVector4f& hkbContext_getWorldUpWS(const hkbContext* context) throw();
 
@@ -143,7 +143,7 @@ void hkbFootIkDriver::computeGroundNormalForNarrowQuadrupeds(hkVector4f* legPosi
     hkVector4f rightWS;
     rightWS.load<4>(modelRightWS.m_quad.m128_f32);
     const hkReal dotWithWorldUp = rightWS.dot<3>(worldUpWS).getReal();
-    if (dotWithWorldUp >= MIN_DOT_PRODUCT_hkbFootIkDriver && dotWithWorldUp <= MAX_DOT_PRODUCT_hkbFootIkDriver)
+    if (dotWithWorldUp >= MIN_DOT_PRODUCT && dotWithWorldUp <= MAX_DOT_PRODUCT)
     {
         worldForwardWS.setCross(worldUpWS, rightWS);
         worldForwardWS.normalize<3>();
@@ -162,7 +162,7 @@ void hkbFootIkDriver::computeGroundNormalForNarrowQuadrupeds(hkVector4f* legPosi
             groundNormalSum.normalize<3>();
 
             const hkReal dotWithGroundNormal = desiredForwardWS.dot<3>(groundNormalSum).getReal();
-            if (!(dotWithGroundNormal >= MIN_DOT_PRODUCT_hkbFootIkDriver && dotWithGroundNormal <= MAX_DOT_PRODUCT_hkbFootIkDriver))
+            if (!(dotWithGroundNormal >= MIN_DOT_PRODUCT && dotWithGroundNormal <= MAX_DOT_PRODUCT))
             {
                 groundNormal.setRotatedDir(worldFromModel.m_rotation, context.m_character->m_setup->m_data->m_modelUpMS);
                 return;
@@ -248,7 +248,7 @@ void hkbFootIkDriver::computeGroundNormalForNarrowQuadrupeds(hkVector4f* legPosi
         computeAxis(info->m_forwardAlignFraction, worldForwardWS, desiredForwardWS);
 
         const hkReal cosAngle = desiredRightWS.dot<3>(desiredForwardWS).getReal();
-        if (cosAngle >= MIN_DOT_PRODUCT_hkbFootIkDriver && cosAngle <= MAX_DOT_PRODUCT_hkbFootIkDriver)
+        if (cosAngle >= MIN_DOT_PRODUCT && cosAngle <= MAX_DOT_PRODUCT)
         {
             groundNormal.setCross(desiredRightWS, desiredForwardWS);
         }

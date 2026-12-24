@@ -1,34 +1,794 @@
 // Functions of game/ai/combat/Projectile in the original source (src: PDB 1.10.155).
+#define HK_DISABLE_MATH_CONSTRUCTORS
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include <xmmintrin.h>
+#include <intrin.h>
+#include <stdint.h>
+#include "BSPointerHandle.h"
+#include "NiTransform.h"
+#include "BSHandleRefObject.h"
+#include "NiMatrix3.h"
+#include <math.h>
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include "TESForm.h"
-#include <intrin.h>
 #include <stddef.h>
-#include <stdint.h>
 #include <atomic>
-#include <math.h>
 #include <emmintrin.h>
+#include "TESObjectREFR.h"
 #include "NiRefObject.h"
+#include <DirectXMath.h>
+#include "hkPlanarPrelude.h"
 #include <type_traits>
 #include "BSSpinLock.h"
 #include "BSSimpleList.h"
 #include "Setting.h"
 #include <cstdint>
 #include <new>
+#include <utility>
 #include "MemoryManager.h"
+
+// @f4 0x140fc80e0
+namespace ns_Projectile_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
+
+bool Projectile_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_Projectile_lambda_3917b636_operator_call
+
+// @f4 0x140fc8130
+namespace ns_Projectile_lambda_4b841932_operator_call {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool Projectile_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_Projectile_lambda_4b841932_operator_call
+
+// @f4 0x140fc81b0
+namespace ns_InventoryKill_RegisterSink {
+struct Object;
+struct Owner;
+Owner* InventoryKill_QEventSource(Object* object);
+void BSTEventSource_InventoryKill_Event_RegisterSink(Owner* owner, Object* object);
+
+// Passes the object to the owner the first helper finds for it.
+void InventoryKill_RegisterSink(Object* object)
+{
+    BSTEventSource_InventoryKill_Event_RegisterSink(InventoryKill_QEventSource(object), object);
+}
+}   // namespace ns_InventoryKill_RegisterSink
+
+// @f4 0x140fc81e0
+namespace ns_InventoryKill_UnregisterSink {
+struct Object;
+struct Owner;
+Owner* InventoryKill_QEventSource(Object* object);
+void BSTEventSource_InventoryKill_Event_UnregisterSink(Owner* owner, Object* object);
+
+// Passes the object to the owner the first helper finds for it.
+void InventoryKill_UnregisterSink(Object* object)
+{
+    BSTEventSource_InventoryKill_Event_UnregisterSink(InventoryKill_QEventSource(object), object);
+}
+}   // namespace ns_InventoryKill_UnregisterSink
+
+// @f4 0x140fc8210
+namespace ns_Projectile_ImpactCreation_ctor {
+// Minimal stand-ins for engine types not yet modelled in the shared headers.
+// src: Havok Content Tools 2012.1.0
+struct hkVector4f {
+    __m128 v;
+};
+
+struct hknpBodyId {
+    unsigned int m_id;
+};
+
+struct hknpCollisionResult {
+    hkVector4f m_position;                       // 0x00
+    hkVector4f m_normal;                         // 0x10
+    float m_fraction;                            // 0x20
+    unsigned char m_pad0[4];                     // 0x24
+    struct BodyInfo {
+        hknpBodyId m_bodyId;                     // 0x00
+        unsigned short m_triggerBodyIndex;       // 0x04
+        unsigned short m_pad0;                   // 0x06
+        unsigned int m_shapeKey;                 // 0x08
+        unsigned int m_collisionFilter;          // 0x0c
+        unsigned int m_pad1[2];                  // 0x10
+    };
+    BodyInfo m_queryBodyInfo;                    // 0x28
+    BodyInfo m_hitBodyInfo;                      // 0x40
+    int m_queryType;                             // 0x58
+    unsigned int m_hitResult;                    // 0x5c
+};
+
+struct hknpRayCastQueryResult {
+    hknpCollisionResult m_result;
+};
+
+struct hknpShapeCastQueryResult {
+    hknpCollisionResult m_result;
+};
+
+struct hknpThreadSafetyCheck {
+    void acquireReadAccess();                    // 0x1414b2500
+    void releaseReadAccess();                    // 0x1414b2640
+    unsigned char m_pad[8];
+};
+
+struct hknpBodyTagEntry {
+    unsigned char m_pad[0x10];
+    bool m_isTrigger;
+    unsigned char m_pad2[80 - 0x11];
+};
+
+struct hknpDispatchTable {
+    unsigned char m_pad[0x28];
+    hknpBodyTagEntry* m_bodyTags;                // 0x28
+};
+
+struct hknpWorld {
+    unsigned char m_pad0[0x5c8];
+    hknpDispatchTable* m_dispatchTable;          // 0x5c8
+    unsigned char m_pad1[0x690 - 0x5d0];
+    hknpThreadSafetyCheck m_threadSafetyCheck;   // 0x690
+};
+
+class bhkWorld {
+public:
+    unsigned char m_pad0[0x60];
+    hknpWorld* m_pWorld;                         // 0x60
+};
+
+class TESObjectCELL {
+public:
+    bhkWorld* GetHavokWorld();                   // 0x1403b49a0
+};
+
+class TESObjectREFR {
+public:
+    unsigned char m_pad0[0xb8];
+    TESObjectCELL* pParentCell;                  // 0xb8
+};
+
+namespace bhkUtilFunctions {
+bool IsRaycastResultBackfaceHit(hknpRayCastQueryResult const& aResult, bhkWorld const& aWorld);    // 0x141d8d220
+bool IsShapecastResultBackfaceHit(hknpShapeCastQueryResult const& aResult, bhkWorld const& aWorld); // 0x141d8d5e0
+}
+
+extern __m128 vHk2BSScaleSC_Projectile;                     // __m128 vHk2BSScaleSC
+
+struct NiPoint3A {
+    __m128 v;
+};
+
+namespace Projectile {
+struct ImpactCreation {
+    NiPoint3A ContactPoint;                      // 0x00
+    NiPoint3A ContactNormal;                     // 0x10
+    TESObjectREFR* pCollidee;                    // 0x20
+    unsigned int CollisionFilter;                // 0x28
+    hknpBodyId CollisionBodyId;                  // 0x2c
+    unsigned int iCollisionShapeKey;             // 0x30
+    volatile bool bSpellCast;                    // 0x34
+    bool bBackface;                              // 0x35
+    unsigned char bTrigger;                      // 0x36
+
+    ImpactCreation(TESObjectREFR* apCollidee, hknpCollisionResult const& arResult, bool abSpellCast);
+};
+} // namespace Projectile
+
+// src: PC_PDB_2019 0x140fc8210
+Projectile::ImpactCreation::ImpactCreation(TESObjectREFR* apCollidee, hknpCollisionResult const& arResult, bool abSpellCast)
+{
+    int bTriggerHit = 0;
+    bhkWorld* pWorld;
+
+    pCollidee = apCollidee;
+    CollisionFilter = 0;
+    bSpellCast = abSpellCast;
+    ContactPoint.v = _mm_mul_ps(arResult.m_position.v, vHk2BSScaleSC_Projectile);
+    ContactNormal.v = arResult.m_normal.v;
+
+    if (apCollidee != nullptr && apCollidee->pParentCell != nullptr) {
+        pWorld = apCollidee->pParentCell->GetHavokWorld();
+        if (pWorld != nullptr) {
+            hknpWorld* pInternalWorld = pWorld->m_pWorld;
+            if (pInternalWorld != nullptr) {
+                hknpThreadSafetyCheck& check = pInternalWorld->m_threadSafetyCheck;
+                check.acquireReadAccess();
+                hknpDispatchTable* pTable = pInternalWorld->m_dispatchTable;
+                check.releaseReadAccess();
+                unsigned short bodyIndex = arResult.m_hitBodyInfo.m_triggerBodyIndex;
+                if (pTable->m_bodyTags[bodyIndex].m_isTrigger)
+                    bTriggerHit = 1;
+            }
+        }
+    } else {
+        pWorld = nullptr;
+    }
+
+    bTrigger = bTriggerHit;
+
+    if (pWorld != nullptr) {
+        if (arResult.m_queryType == 1)
+            bBackface = bhkUtilFunctions::IsRaycastResultBackfaceHit(
+                reinterpret_cast<hknpRayCastQueryResult const&>(arResult), *pWorld);
+        else if (arResult.m_queryType == 2)
+            bBackface = bhkUtilFunctions::IsShapecastResultBackfaceHit(
+                reinterpret_cast<hknpShapeCastQueryResult const&>(arResult), *pWorld);
+    }
+
+    CollisionFilter = arResult.m_hitBodyInfo.m_collisionFilter;
+    iCollisionShapeKey = arResult.m_hitBodyInfo.m_shapeKey;
+    CollisionBodyId = arResult.m_hitBodyInfo.m_bodyId;
+}
+}   // namespace ns_Projectile_ImpactCreation_ctor
+
+// @f4 0x140fc8320
+namespace ns_Projectile_ImpactData_dtor {
+struct InterlockedWord4At8 {
+    uint8_t precedingFields[8];
+    volatile long value;
+};
+class DispatchInterface_43 {
+public:
+    virtual void ReservedSlot0() = 0;
+    virtual uint64_t Invoke() = 0;
+};
+class DispatchInterface_2e {
+public:
+    virtual void ReservedSlot0() = 0;
+    virtual uint64_t Invoke() = 0;
+};
+uint64_t bhkCollisionQuery_CancelQuery(uint64_t);
+
+struct ObservedLayout1 {
+    uint8_t unknown0[40];
+    uint64_t field28;
+    uint8_t unknown30[16];
+    uint64_t field40;
+};
+
+void Projectile_ImpactData_dtor(const ObservedLayout1* typed1)
+{
+    const uint64_t value171 = *reinterpret_cast<const uint64_t*>((reinterpret_cast<uintptr_t>(typed1) + 0x18));
+    if (!(value171 == 0xffffffffffffffffULL)) {
+        bhkCollisionQuery_CancelQuery((reinterpret_cast<uintptr_t>(typed1) + 0x18));
+    }
+    const uint64_t value281 = typed1->field40;
+    if (!(value281 == 0)) {
+        const uint32_t atomicValue371 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value281)->value));
+        if (!(atomicValue371 != 0)) {
+            const uint64_t value431 = *reinterpret_cast<const uint64_t*>(value281);
+            reinterpret_cast<DispatchInterface_2e*>(value281)->Invoke();
+        }
+    }
+    const uint64_t value491 = typed1->field28;
+    if (!(value491 == 0)) {
+        const uint32_t atomicValue581 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value491)->value));
+        if (!(atomicValue581 != 0)) {
+            const uint64_t value641 = *reinterpret_cast<const uint64_t*>(value491);
+            reinterpret_cast<DispatchInterface_43*>(value491)->Invoke();
+        }
+    }
+}
+}   // namespace ns_Projectile_ImpactData_dtor
+
+// @f4 0x140fc8680
+namespace ns_Projectile_ImpactData_LoadGame {
+// generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
+
+struct ImpactData;
+
+struct ImpactData
+{
+    void LoadGame(void* apLoadGameBuffer);
+    uint8_t pad0[0xc];
+    unsigned char mc; // +0xc
+    uint8_t padd[0x13];
+    unsigned char m20; // +0x20
+    uint8_t pad21[0xf];
+    void* m30; // +0x30
+    unsigned char m38; // +0x38
+    uint8_t pad39[0x3];
+    unsigned char m3c; // +0x3c
+    uint8_t pad3d[0xb];
+    unsigned char m48; // +0x48
+    uint8_t pad49[0x3];
+    unsigned char m4c; // +0x4c
+    uint8_t pad4d[0x3];
+    unsigned char m50; // +0x50
+    uint8_t pad51[0x3];
+    unsigned char m54; // +0x54
+    uint8_t pad55[0x1];
+    unsigned char m56; // +0x56
+    uint8_t pad57[0x1];
+    unsigned char m58; // +0x58
+    unsigned char m59; // +0x59
+    unsigned char m5a; // +0x5a
+    unsigned char m5b; // +0x5b
+};
+
+extern unsigned char TESForm_RTTI_Type_Descriptor[];
+extern unsigned char BGSMaterialType_RTTI_Type_Descriptor[];
+void* BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(void*, void*);
+void* TESForm_GetFormByNumericID(int);
+void* BGSLoadGameBuffer_LoadFormID(void*, void*);
+void* BGSLoadGameBuffer_LoadDataEndian(void*, void*, int, int);
+void* RTDynamicCast(void*, int, void*, void*, int);
+
+// src: PC_PDB_2019 0x140fc8680
+void ImpactData::LoadGame(void* apLoadGameBuffer)
+{
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, this, 4 + 8, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->mc, 4 + 8, 4);
+    void* result4;
+    {
+        int tmp;
+        tmp = 0;
+        BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, &tmp);
+        result4 = TESForm_GetFormByNumericID(tmp);
+    }
+    void* result5 = RTDynamicCast(result4, 0, TESForm_RTTI_Type_Descriptor, BGSMaterialType_RTTI_Type_Descriptor, 0);
+    this->m30 = result5;
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->m38, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->m58, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->m54, 2, 2);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->m56, 2, 2);
+    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &this->m20);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->m3c, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->m48, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->m59, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->m4c, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->m5a, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->m5b, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->m50, 4, 4);
+}
+}   // namespace ns_Projectile_ImpactData_LoadGame
+
+// @f4 0x140fc8b50
+namespace ns_Projectile_WobbleControl_ctor {
+extern uint32_t BSUntypedPointerHandle_21_5_hNull;
+
+struct TESObjectREFR;
+
+// Handle naming a reference; created through the handle table.
+struct ReferenceHandle
+{
+    uint32_t value;
+
+    ReferenceHandle() {}
+    explicit ReferenceHandle(TESObjectREFR* reference);
+};
+
+void BSPointerHandleManagerInterface_Projectile_HandleManager_CreateHandle(ReferenceHandle* handle, TESObjectREFR* reference);
+
+// Three-component float vector (NiPoint3 layout).
+struct Point3
+{
+    float x;
+    float y;
+    float z;
+
+    Point3() {}
+    Point3(float px, float py, float pz) : x(px), y(py), z(pz) {}
+};
+
+// One tracked point: an id and a position.
+struct TrackedPoint
+{
+    uint32_t id;
+    Point3 position;  // 0x04
+
+    void Set(uint32_t newId, float x, float y, float z)
+    {
+        id = newId;
+        position.x = x;
+        position.y = y;
+        position.z = z;
+    }
+
+    TrackedPoint& operator=(const TrackedPoint& other)
+    {
+        Set(other.id, other.position.x, other.position.y, other.position.z);
+        return *this;
+    }
+};
+
+// The reference's tracked points.
+struct TrackedPoints
+{
+    uint8_t pad00[0x30];
+    TrackedPoint points[3];  // 0x30
+};
+
+// Placed reference; slot 140 returns its tracked points, and the handle count sits at 0x28.
+struct TESObjectREFR
+{
+    virtual void Slot000();
+    virtual void Slot001();
+    virtual void Slot002();
+    virtual void Slot003();
+    virtual void Slot004();
+    virtual void Slot005();
+    virtual void Slot006();
+    virtual void Slot007();
+    virtual void Slot008();
+    virtual void Slot009();
+    virtual void Slot010();
+    virtual void Slot011();
+    virtual void Slot012();
+    virtual void Slot013();
+    virtual void Slot014();
+    virtual void Slot015();
+    virtual void Slot016();
+    virtual void Slot017();
+    virtual void Slot018();
+    virtual void Slot019();
+    virtual void Slot020();
+    virtual void Slot021();
+    virtual void Slot022();
+    virtual void Slot023();
+    virtual void Slot024();
+    virtual void Slot025();
+    virtual void Slot026();
+    virtual void Slot027();
+    virtual void Slot028();
+    virtual void Slot029();
+    virtual void Slot030();
+    virtual void Slot031();
+    virtual void Slot032();
+    virtual void Slot033();
+    virtual void Slot034();
+    virtual void Slot035();
+    virtual void Slot036();
+    virtual void Slot037();
+    virtual void Slot038();
+    virtual void Slot039();
+    virtual void Slot040();
+    virtual void Slot041();
+    virtual void Slot042();
+    virtual void Slot043();
+    virtual void Slot044();
+    virtual void Slot045();
+    virtual void Slot046();
+    virtual void Slot047();
+    virtual void Slot048();
+    virtual void Slot049();
+    virtual void Slot050();
+    virtual void Slot051();
+    virtual void Slot052();
+    virtual void Slot053();
+    virtual void Slot054();
+    virtual void Slot055();
+    virtual void Slot056();
+    virtual void Slot057();
+    virtual void Slot058();
+    virtual void Slot059();
+    virtual void Slot060();
+    virtual void Slot061();
+    virtual void Slot062();
+    virtual void Slot063();
+    virtual void Slot064();
+    virtual void Slot065();
+    virtual void Slot066();
+    virtual void Slot067();
+    virtual void Slot068();
+    virtual void Slot069();
+    virtual void Slot070();
+    virtual void Slot071();
+    virtual void Slot072();
+    virtual void Slot073();
+    virtual void Slot074();
+    virtual void Slot075();
+    virtual void Slot076();
+    virtual void Slot077();
+    virtual void Slot078();
+    virtual void Slot079();
+    virtual void Slot080();
+    virtual void Slot081();
+    virtual void Slot082();
+    virtual void Slot083();
+    virtual void Slot084();
+    virtual void Slot085();
+    virtual void Slot086();
+    virtual void Slot087();
+    virtual void Slot088();
+    virtual void Slot089();
+    virtual void Slot090();
+    virtual void Slot091();
+    virtual void Slot092();
+    virtual void Slot093();
+    virtual void Slot094();
+    virtual void Slot095();
+    virtual void Slot096();
+    virtual void Slot097();
+    virtual void Slot098();
+    virtual void Slot099();
+    virtual void Slot100();
+    virtual void Slot101();
+    virtual void Slot102();
+    virtual void Slot103();
+    virtual void Slot104();
+    virtual void Slot105();
+    virtual void Slot106();
+    virtual void Slot107();
+    virtual void Slot108();
+    virtual void Slot109();
+    virtual void Slot110();
+    virtual void Slot111();
+    virtual void Slot112();
+    virtual void Slot113();
+    virtual void Slot114();
+    virtual void Slot115();
+    virtual void Slot116();
+    virtual void Slot117();
+    virtual void Slot118();
+    virtual void Slot119();
+    virtual void Slot120();
+    virtual void Slot121();
+    virtual void Slot122();
+    virtual void Slot123();
+    virtual void Slot124();
+    virtual void Slot125();
+    virtual void Slot126();
+    virtual void Slot127();
+    virtual void Slot128();
+    virtual void Slot129();
+    virtual void Slot130();
+    virtual void Slot131();
+    virtual void Slot132();
+    virtual void Slot133();
+    virtual void Slot134();
+    virtual void Slot135();
+    virtual void Slot136();
+    virtual void Slot137();
+    virtual void Slot138();
+    virtual void Slot139();
+    virtual TrackedPoints* GetTrackedPoints();  // slot 140
+
+    uint8_t pad08[0x20];
+    uint32_t handleRefCount;  // 0x28
+};
+
+// Creates a handle for the reference; a reference no handle points at gets the invalid handle.
+inline ReferenceHandle::ReferenceHandle(TESObjectREFR* reference)
+{
+    if (reference && (reference->handleRefCount & 0x3ff) == 0)
+        value = BSUntypedPointerHandle_21_5_hNull;
+    else
+        BSPointerHandleManagerInterface_Projectile_HandleManager_CreateHandle(this, reference);
+}
+
+class TrackedPointsCache
+{
+public:
+    TrackedPoint points[3];
+    ReferenceHandle reference;  // 0x30
+    uint32_t pad34;
+
+    TrackedPointsCache* Projectile_WobbleControl_ctor(TESObjectREFR* source);
+};
+
+// Constructor: records a handle to the source and copies its tracked points.
+TrackedPointsCache* TrackedPointsCache::Projectile_WobbleControl_ctor(TESObjectREFR* source)
+{
+    reference.value = 0;
+    pad34 = 0;
+    reference = ReferenceHandle(source);
+    TrackedPoints* tracked = source->GetTrackedPoints();
+    if (tracked)
+    {
+        for (int i = 0; i < 3; ++i)
+            points[i] = tracked->points[i];
+    }
+    return this;
+}
+}   // namespace ns_Projectile_WobbleControl_ctor
+
+// @f4 0x140fc8c20
+namespace ns_Projectile_WobbleControl_Update {
+extern void DirectX_XMScalarSinCos(float *sine, float *cosine, float radians);
+extern const __m128 DirectX_g_XMIdentityR0, DirectX_g_XMNegateY;
+extern const __m128 DirectX_g_XMIdentityR3;
+struct RotationMatrix {
+    __m128 x, y, z, w;
+    static RotationMatrix aroundX(float angle) {
+        RotationMatrix matrix;
+        float sinAngle, cosAngle;
+        DirectX_XMScalarSinCos(&sinAngle, &cosAngle, angle);
+        __m128 c = _mm_set_ss(cosAngle), s = _mm_set_ss(sinAngle);
+        __m128 yAxis = _mm_shuffle_ps(c, s, 0xc3);
+        matrix.x = DirectX_g_XMIdentityR0;
+        matrix.y = yAxis;
+        matrix.z = _mm_mul_ps(_mm_shuffle_ps(yAxis, yAxis, 0xd8), DirectX_g_XMNegateY);
+        matrix.w = DirectX_g_XMIdentityR3;
+        return matrix;
+    }
+};
+
+struct PackedRow {
+    __m128 lanes;
+    PackedRow() {}
+    PackedRow(__m128 v) : lanes(v) {}
+    PackedRow operator*(PackedRow v) const { return _mm_mul_ps(lanes, v.lanes); }
+    PackedRow operator+(PackedRow rhs) const { return _mm_add_ps(lanes, rhs.lanes); }
+    template <int N> PackedRow splat() const { return _mm_shuffle_ps(lanes, lanes, _MM_SHUFFLE(N, N, N, N)); }
+};
+
+struct PackedBasis {
+    PackedRow x, y, z;
+    void set(const RotationMatrix &basis) {
+        _mm_store_ps(x.lanes.m128_f32, basis.x);
+        _mm_store_ps(y.lanes.m128_f32, basis.y);
+        _mm_store_ps(z.lanes.m128_f32, basis.z);
+    }
+    NiMatrix3 operator*(const NiMatrix3 &base) const {
+        NiMatrix3 result;
+        PackedRow basex = _mm_load_ps(base.m_pEntry[0].m_pt);
+        PackedRow basey = _mm_load_ps(base.m_pEntry[1].m_pt);
+        PackedRow basez = _mm_load_ps(base.m_pEntry[2].m_pt);
+        PackedRow xx = basex * x.splat<0>();
+        _mm_store_ps(result.m_pEntry[0].m_pt, (basey * x.splat<1>() + xx + basez * x.splat<2>()).lanes);
+        PackedRow yx = basex * y.splat<0>();
+        _mm_store_ps(result.m_pEntry[1].m_pt, (basey * y.splat<1>() + yx + basez * y.splat<2>()).lanes);
+        PackedRow zx = basex * z.splat<0>();
+        _mm_store_ps(result.m_pEntry[2].m_pt, (zx + basey * z.splat<1>() + basez * z.splat<2>()).lanes);
+        return result;
+    }
+};
+
+static inline void StoreRow(NiPoint4 &dest, const NiPoint4 &row) {
+    dest.v.x = row.v.x;
+    dest.v.y = row.v.y;
+    dest.v.z = row.v.z;
+    dest.v.w = row.v.w;
+}
+
+static inline void StoreRotation(NiMatrix3 &rotation, const NiMatrix3 &basis) {
+    for (int i = 0; i < 3; ++i)
+        StoreRow(rotation.m_pEntry[i], basis.m_pEntry[i]);
+}
+
+struct ProjectileNode {
+    char sceneState[0x30];
+    NiTransform m_kLocal;
+};
+class Projectile;
+// The scene node getter is virtual slot 140.
+struct ProjectileMethods {
+    void *referenceMethods[140];
+    ProjectileNode *(*Get3D)(Projectile *);
+};
+class Projectile {
+  public:
+    ProjectileMethods *methods;
+    char formData[0x18];
+    BSHandleRefObject references;
+    char projectileState[0x1e8];
+    float fPower;
+    class WobbleControl;
+};
+extern float appTimer_fDelta;
+typedef BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>> ProjectileHandle;
+template <class T> class NiPointer {
+  public:
+    T *m_pObject;
+};
+// The resolver writes one pointer. Update releases the acquired reference at the common exit.
+extern bool BSPointerHandleManagerInterface_Projectile_HandleManager_GetSmartPointer_MagicCaster(ProjectileHandle &, NiPointer<Projectile> &);
+class Projectile::WobbleControl {
+  public:
+    bool Update();
+    NiMatrix3 OriginalRotation;
+    ProjectileHandle hProjectile;
+    float fElapsedTime;
+    bool CalcWobble(float afPower, float &arfWobbleOut) const;
+};
+
+// src: PC_PDB_2019 0x140fc8c20
+bool Projectile::WobbleControl::Update() {
+    NiPointer<Projectile> spprojectile = {0};
+    BSPointerHandleManagerInterface_Projectile_HandleManager_GetSmartPointer_MagicCaster(hProjectile, spprojectile);
+    bool rotated = false;
+    if (spprojectile.m_pObject) {
+        Projectile *target = spprojectile.m_pObject;
+        fElapsedTime += appTimer_fDelta;
+        ProjectileMethods *methods = target->methods;
+        float fwobbleX = 0;
+        ProjectileNode *node = methods->Get3D(target);
+        if (node) {
+            if (CalcWobble(target->fPower, fwobbleX)) {
+                rotated = true;
+                PackedBasis rot;
+                rot.set(RotationMatrix::aroundX(-fwobbleX));
+                StoreRotation(node->m_kLocal.m_Rotate, rot * OriginalRotation);
+            } else {
+                rotated = false;
+            }
+        } else {
+            rotated = false;
+        }
+        target->references.DecRefCount();
+    }
+    return rotated;
+}
+}   // namespace ns_Projectile_WobbleControl_Update
+
+// @f4 0x140fc8ed0
+namespace ns_Projectile_WobbleControl_CalcWobble {
+extern const float fArrowWobbleDuration_uValue_str;
+extern const float fArrowWobbleCurve_uValue_str;
+extern const float fArrowWobbleAmplitude_uValue_str;
+extern const float fArrowWobblePeriod_uValue_str;
+extern const float TWOPI_Projectile;   // 2*pi
+
+class Projectile;
+struct NiMatrix3 { float entry[3][4]; };
+class Projectile {
+public:
+    class WobbleControl {
+    public:
+        bool CalcWobble(float afPower, float& arfWobbleOut) const;
+        NiMatrix3 OriginalRotation;   // 00
+        uint32_t hProjectile;         // 30
+        float fElapsedTime;           // 34
+        uint64_t unk38;
+    };
+};
+
+// src: PC_PDB_2019 0x140fc8ed0
+bool Projectile::WobbleControl::CalcWobble(float afPower, float& arfWobbleOut) const {
+    float fT;
+    if (afPower > 0.0f)
+        fT = fElapsedTime / (fArrowWobbleDuration_uValue_str * afPower);
+    else
+        fT = 1.0f;
+    float fAmp = (1.0f - fT) / (fArrowWobbleCurve_uValue_str + fT) * (fArrowWobbleAmplitude_uValue_str * afPower) * fArrowWobbleCurve_uValue_str;
+    bool bWobble = fAmp > 0.0f;
+    arfWobbleOut = bWobble ? sinf(fElapsedTime / fArrowWobblePeriod_uValue_str * TWOPI_Projectile) * fAmp : 0.0f;
+    return bWobble;
+}
+}   // namespace ns_Projectile_WobbleControl_CalcWobble
 
 // @f4 0x140fc9120
 namespace ns_Projectile_Manager_dtor {
 void BSTArrayBase_dtor(BSTArrayBase*) throw();
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator*) throw();
-void BSTArray_dtor_Projectile_2(void*) throw();
+void BSTArray_dtor_BSPointerHandleSmartPointer_Projectile(void*) throw();
 void BSTEventSource_ProjectileBeginUpdateEvent_dtor(void*) throw();
 void BSClonePools_dtor(void*) throw();
 void Projectile_FreeCachedCollisionShapes() throw();
 
-extern void* BSTSingletonSDMBase_pinstanceS_51;
-extern void* BSTSingletonSDMBase_pinstanceS_42;
+extern void* BSTSingletonSDMBase_pinstanceS_BSClonePools;
+extern void* BSTSingletonSDMBase_pinstanceS_Projectile;
 
 struct StoredArray {
     BSTArrayHeapAllocator allocator;
@@ -46,7 +806,7 @@ struct StoredArray {
 
 struct Part {
     unsigned char data[0x18];
-    ~Part() throw() { BSTArray_dtor_Projectile_2(this); }
+    ~Part() throw() { BSTArray_dtor_BSPointerHandleSmartPointer_Projectile(this); }
 };
 
 struct Tail {
@@ -68,9 +828,9 @@ struct Owner {
 
 void Owner::Projectile_Manager_dtor()
 {
-    if (BSTSingletonSDMBase_pinstanceS_51) {
-        BSClonePools_dtor(BSTSingletonSDMBase_pinstanceS_51);
-        BSTSingletonSDMBase_pinstanceS_51 = 0;
+    if (BSTSingletonSDMBase_pinstanceS_BSClonePools) {
+        BSClonePools_dtor(BSTSingletonSDMBase_pinstanceS_BSClonePools);
+        BSTSingletonSDMBase_pinstanceS_BSClonePools = 0;
     }
     Projectile_FreeCachedCollisionShapes();
     tail.~Tail();
@@ -78,7 +838,7 @@ void Owner::Projectile_Manager_dtor()
     c.~Part();
     b.~Part();
     a.~Part();
-    BSTSingletonSDMBase_pinstanceS_42 = 0;
+    BSTSingletonSDMBase_pinstanceS_Projectile = 0;
 }
 }   // namespace ns_Projectile_Manager_dtor
 
@@ -203,25 +963,25 @@ struct Obj
     void* child;            // 0xb8
 };
 
-extern Mgr* BSTSingletonSDMBase_pinstanceS_17;
+extern Mgr* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern void* TaskQueueInterface_pInstance;
 
 bool TESDataHandler_IsFormIDCreated(Mgr* mgr, uint32_t id);
 bool TESObjectREFR_GetRefPersists(Obj* obj);
-void TESObjectCELL_RemoveReference_TESObjectREFR(void* child, Obj* obj);
+void TESObjectCELL_RemoveReference(void* child, Obj* obj);
 void TaskQueueInterface_QueueSet3DNull(void* mgr, Obj* obj);
 void* TESObjectREFR_GetHandle(Obj* obj, Tmp* tmp);
-void DeferredDeleter_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5(void* p);
+void DeferredDeleter_Add_BSPointerHandle(void* p);
 
 void Projectile_Manager_DeleteProjectile(void* unused, Obj* obj)
 {
-    if (TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_17, obj->id) && !TESObjectREFR_GetRefPersists(obj))
+    if (TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, obj->id) && !TESObjectREFR_GetRefPersists(obj))
     {
         if (obj->child)
-            TESObjectCELL_RemoveReference_TESObjectREFR(obj->child, obj);
+            TESObjectCELL_RemoveReference(obj->child, obj);
         TaskQueueInterface_QueueSet3DNull(TaskQueueInterface_pInstance, obj);
         Tmp tmp;
-        DeferredDeleter_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5(TESObjectREFR_GetHandle(obj, &tmp));
+        DeferredDeleter_Add_BSPointerHandle(TESObjectREFR_GetHandle(obj, &tmp));
     }
 }
 }   // namespace ns_Projectile_Manager_DeleteProjectile
@@ -346,7 +1106,7 @@ void BSSoundHandle_ClearFollowedObject(void* p);
 bool TESObjectREFR_HasAddonFlags(Node* n);
 void TESObjectREFR_RemoveMasterParticleAddonNodes(Node* n);
 bool TESDataHandler_IsFormIDCreated(void* mgr, uint32_t id);
-extern void* BSTSingletonSDMBase_pinstanceS_17;
+extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 struct Obj
 {
@@ -576,7 +1336,7 @@ void Projectile_Kill(Obj* self)
                 TESObjectREFR_RemoveMasterParticleAddonNodes(n);
         }
         self->Func140(true);
-        if (!TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_17, self->id))
+        if (!TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, self->id))
             self->V580();
         self->flags |= 0x2000000;
         self->Fin660();
@@ -692,24 +1452,24 @@ void Projectile_DetachHavok(Object* apThis, unsigned __int64 auiArg1)
 }   // namespace ns_Projectile_DetachHavok
 
 // @f4 0x140fcc100
-namespace ns_Projectile_IsProjectile_Projectile {
+namespace ns_Projectile_IsProjectile {
 class ArrowProjectile;
 
-ArrowProjectile* Projectile_IsProjectile_Projectile(ArrowProjectile* self)
+ArrowProjectile* Projectile_IsProjectile(ArrowProjectile* self)
 {
     return self;
 }
-}   // namespace ns_Projectile_IsProjectile_Projectile
+}   // namespace ns_Projectile_IsProjectile
 
 // @f4 0x140fcc110
-namespace ns_Projectile_IsProjectile_Projectile_2 {
+namespace ns_Projectile_IsProjectile_2 {
 class ArrowProjectile;
 
-ArrowProjectile* Projectile_IsProjectile_Projectile_2(ArrowProjectile* self)
+ArrowProjectile* Projectile_IsProjectile_2(ArrowProjectile* self)
 {
     return self;
 }
-}   // namespace ns_Projectile_IsProjectile_Projectile_2
+}   // namespace ns_Projectile_IsProjectile_2
 
 // @f4 0x140fcc120
 namespace ns_Projectile_OnAddCellPerformQueueReference {
@@ -1348,7 +2108,7 @@ namespace CELLJobs {
     };
 }
 
-extern float fCellAppTime_2;       // the current update time
+extern float fCellAppTime;       // the current update time
 
 // src: RTTI; the slots after TESForm's are placeholders up to Get3D (slot 140, +0x460)
 class Projectile : public TESForm {
@@ -1429,11 +2189,11 @@ void Projectile::Update3D(CELLJobs::AnimatedRefJobData& arData)
     NiAVObject* p3D = Get3D();
     if (p3D) {
         if (arData.bSelectedOnly) {
-            NiUpdateData updatedata(fCellAppTime_2, 0x203);
+            NiUpdateData updatedata(fCellAppTime, 0x203);
             p3D->UpdateSelected(updatedata);
             arData.uiUpdateFlags = updatedata.uiFlags & 0x30000;
         } else {
-            NiUpdateData updatedata(fCellAppTime_2, 0x201);
+            NiUpdateData updatedata(fCellAppTime, 0x201);
             updatedata.pCamera = Main_WorldRootCamera();
             p3D->Update(updatedata);
         }
@@ -1464,11 +2224,11 @@ bool Projectile_IsMine(const ArrowProjectile*)
 
 // @f4 0x140fcd570
 namespace ns_Projectile_Load {
-void TESObjectREFR_Load_TESFile();
+void TESObjectREFR_Load();
 
 void Projectile_Load(void)
 {
-    TESObjectREFR_Load_TESFile();
+    TESObjectREFR_Load();
     return;
 }
 }   // namespace ns_Projectile_Load
@@ -1528,7 +2288,7 @@ void TESObjectREFR_FinishLoadGame(Projectile* self, void* arg);
 void Projectile_ImpactData_FinishLoadGame(Entry* entry, void* arg);
 bool Projectile_Manager_ContainsProjectile(Manager* mgr, Projectile* p);
 void Projectile_Manager_Add(Manager* mgr, Projectile* p);
-extern Manager* BSTSingletonSDMBase_pinstanceS_42;
+extern Manager* BSTSingletonSDMBase_pinstanceS_Projectile;
 
 class Projectile
 {
@@ -1696,7 +2456,7 @@ void Projectile::FinishLoadGame(void* arg)
     if (!Slot140())
         flags &= ~0x100ull;
     if (!IsBit16()) {
-        Manager* mgr = BSTSingletonSDMBase_pinstanceS_42;
+        Manager* mgr = BSTSingletonSDMBase_pinstanceS_Projectile;
         if (!Projectile_Manager_ContainsProjectile(mgr, this))
             Projectile_Manager_Add(mgr, this);
     }
@@ -1721,7 +2481,7 @@ struct DamageTypeEntry {
 };
 
 template <class T>
-class BSTArray_140fce5e0 : public BSTArrayHeapAllocator, public BSTArrayBase {
+class LocalBSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
     struct Iterator {
         T* ptr;
@@ -1737,7 +2497,7 @@ public:
 
 struct TBO_InstanceData {
     uint64_t unk00[22];
-    BSTArray_140fce5e0<DamageTypeEntry>* pDamageTypes;
+    LocalBSTArray<DamageTypeEntry>* pDamageTypes;
 };
 
 class TESObjectWEAP {
@@ -1832,7 +2592,7 @@ public:
     virtual TBO_InstanceData* GetBaseInstanceData() const;
 };
 
-struct WeaponSource_140fce5e0 {
+struct LocalWeaponSource {
     TESObjectWEAP* weapon;
     TBO_InstanceData* instanceData;
 };
@@ -1846,7 +2606,7 @@ public:
     float fDamage;
     uint32_t unk22c;
     uint64_t unk230;
-    WeaponSource_140fce5e0 WeaponSource;
+    LocalWeaponSource WeaponSource;
 
     float GetTotalDamage() const;
 };
@@ -1863,10 +2623,10 @@ float Projectile::GetTotalDamage() const
         }
     }
     if (instanceData) {
-        BSTArray_140fce5e0<DamageTypeEntry>* damageTypes = instanceData->pDamageTypes;
+        LocalBSTArray<DamageTypeEntry>* damageTypes = instanceData->pDamageTypes;
         if (damageTypes) {
-            BSTArray_140fce5e0<DamageTypeEntry>::Iterator it = damageTypes->begin();
-            BSTArray_140fce5e0<DamageTypeEntry>::Iterator end = damageTypes->end();
+            LocalBSTArray<DamageTypeEntry>::Iterator it = damageTypes->begin();
+            LocalBSTArray<DamageTypeEntry>::Iterator end = damageTypes->end();
             for (; it != end; ++it) {
                 total += (float)it->amount;
             }
@@ -2837,7 +3597,7 @@ struct Object {
 extern void* TESObjectREFR_pPlayerRefr;
 
 void BSSoundHandle_Stop(void* member);
-void BGSAudio_PlayOneShot_BGSSoundDescriptorForm_u_int_NiPoint3_NiAVObject(void* target, uint32_t a, void* b, uint32_t c);
+void BGSAudio_PlayOneShot_BGSSoundDescriptorForm(void* target, uint32_t a, void* b, uint32_t c);
 void TESObjectREFR_SetOwner(Object* object, uint32_t arg);
 void MineDisarmed_NotifyOfMineDisarmed();
 
@@ -2850,7 +3610,7 @@ bool Projectile_TurnOff(Object* self, void* other, uint8_t skip)
 		if (!skip) {
 			void* target = self->data->target;
 			if (target)
-				BGSAudio_PlayOneShot_BGSSoundDescriptorForm_u_int_NiPoint3_NiAVObject(target, 0, self->unkd0, 0);
+				BGSAudio_PlayOneShot_BGSSoundDescriptorForm(target, 0, self->unkd0, 0);
 		}
 		self->state |= 0x200;
 		TESObjectREFR_SetOwner(self, 0);
@@ -2864,13 +3624,13 @@ bool Projectile_TurnOff(Object* self, void* other, uint8_t skip)
 
 // @f4 0x140fcec90
 namespace ns_Projectile_IsEditorCreated {
-extern uint64_t BSTSingletonSDMBase_pinstanceS_17;
+extern uint64_t BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 bool TESDataHandler_IsFormIDCreated(void* registry, int index);
 
 bool Projectile_IsEditorCreated(void* object)
 {
-    return !TESDataHandler_IsFormIDCreated((void*)BSTSingletonSDMBase_pinstanceS_17, *(int*)((uint8_t*)object + 0x14));
+    return !TESDataHandler_IsFormIDCreated((void*)BSTSingletonSDMBase_pinstanceS_TESDataHandler, *(int*)((uint8_t*)object + 0x14));
 }
 }   // namespace ns_Projectile_IsEditorCreated
 
@@ -2882,12 +3642,12 @@ namespace ns_Projectile_IsPermanent {
 
 // Private stand-ins until include/ has the types.
 class TESDataHandler;
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;                  // TESDataHandler::singleton (src: CommonLibF4 TESDataHandler.h, id 711558)
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;                  // TESDataHandler::singleton (src: CommonLibF4 TESDataHandler.h, id 711558)
 
 class TESDataHandler
 {
 public:
-    static TESDataHandler* GetSingleton() { return BSTSingletonSDMBase_pinstanceS_17; }   // src: CommonLibF4 TESDataHandler.h
+    static TESDataHandler* GetSingleton() { return BSTSingletonSDMBase_pinstanceS_TESDataHandler; }   // src: CommonLibF4 TESDataHandler.h
     bool TESDataHandler_IsFormIDCreated(uint32_t formID);
 };
 
@@ -3001,7 +3761,7 @@ float Projectile::GetGravity() const
 }   // namespace ns_Projectile_GetGravity
 
 // @f4 0x140fceef0
-namespace ns_Projectile_PickSceneGraph_bhkPickData_NiAVObject_bool_bool {
+namespace ns_Projectile_PickSceneGraph_bhkPickData {
 struct SceneNode;
 
 struct VisitContext {
@@ -3028,7 +3788,7 @@ bool SceneNode::Projectile_PickSceneGraph(NodeList* list, bool force, bool updat
     }
     return changed;
 }
-}   // namespace ns_Projectile_PickSceneGraph_bhkPickData_NiAVObject_bool_bool
+}   // namespace ns_Projectile_PickSceneGraph_bhkPickData
 
 // @f4 0x140fcf5a0
 namespace ns_Projectile_FindBlastNodes {
@@ -3155,7 +3915,7 @@ extern unsigned tls_index;  // _tls_index  // src: PDB 1.10.155
 extern unsigned BSUntypedPointerHandle_21_5_hNull;  // BSUntypedPointerHandle::hNull.iBits
 
 // Thread-local marker at .tls + 0x9c0.  // src: PDB 1.10.155
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 void Projectile_RemoveImpacts(void* self);  // Projectile::RemoveImpacts  // src: PDB 1.10.155
 void ActorCause_DecRefCount(void* cause);  // ActorCause::DecRefCount  // src: PDB 1.10.155
@@ -3173,7 +3933,7 @@ struct Projectile
 struct Marker
 {
     int saved;
-    Marker() : saved(etMemContextS_2) { etMemContextS_2 = 0x6a; }
+    Marker() : saved(etMemContextS) { etMemContextS = 0x6a; }
 };
 
 // Projectile::CleanUpPointersOnDisable  // src: PDB 1.10.155
@@ -3191,7 +3951,7 @@ void Projectile_CleanUpPointersOnDisable(Projectile* self)
     }
 
     self->desiredTarget = BSUntypedPointerHandle_21_5_hNull;
-    etMemContextS_2 = marker.saved;
+    etMemContextS = marker.saved;
 }
 }   // namespace ns_Projectile_CleanUpPointersOnDisable
 
@@ -3431,7 +4191,7 @@ extern "C" void Projectile_CalcVelocityVector(Cls* self)
 }   // namespace ns_Projectile_CalcVelocityVector
 
 // @f4 0x140fd1d60
-namespace ns_Projectile_GetMaterialAtImpact_Projectile {
+namespace ns_Projectile_GetMaterialAtImpact_hknpCollisionResult {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 class BGSMaterialType;
@@ -3454,7 +4214,7 @@ struct hknpCollisionResult {
     uint32_t unknown04c;
 };
 
-BGSMaterialType* Projectile_GetMaterialAtImpact_Projectile_2(
+BGSMaterialType* Projectile_GetMaterialAtImpact_CFilter(
     Projectile* projectile,
     TESObjectREFR* target,
     const NiPoint3& point,
@@ -3464,7 +4224,7 @@ BGSMaterialType* Projectile_GetMaterialAtImpact_Projectile_2(
     NiNode* node,
     BGSBodyPartDefs::LIMB_ENUM limb);
 
-BGSMaterialType* Projectile_GetMaterialAtImpact_Projectile(
+BGSMaterialType* Projectile_GetMaterialAtImpact_hknpCollisionResult(
     Projectile* projectile,
     TESObjectREFR* target,
     const NiPoint3& point,
@@ -3473,7 +4233,7 @@ BGSMaterialType* Projectile_GetMaterialAtImpact_Projectile(
     BGSBodyPartDefs::LIMB_ENUM limb)
 {
     uint32_t thirdValue = collisionResult.unknown048;
-    return Projectile_GetMaterialAtImpact_Projectile_2(
+    return Projectile_GetMaterialAtImpact_CFilter(
         projectile,
         target,
         point,
@@ -3483,7 +4243,981 @@ BGSMaterialType* Projectile_GetMaterialAtImpact_Projectile(
         node,
         limb);
 }
-}   // namespace ns_Projectile_GetMaterialAtImpact_Projectile
+}   // namespace ns_Projectile_GetMaterialAtImpact_hknpCollisionResult
+
+// @f4 0x140fd1da0
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_Projectile_GetMaterialAtImpact_CFilter {
+#define NIPOINT3_SPECIAL_MEMBERS
+
+class BGSMaterialType;
+class NiNode;
+class bhkWorld;
+class hknpShape;
+
+namespace BGSBodyPartDefs
+{
+    enum LIMB_ENUM
+    {
+        LIMB_NONE = -1,
+    };
+}
+
+// src: PC_PDB_2019 (CFilter: the collision filter info, 4 bytes)
+class CFilter
+{
+public:
+    unsigned int uiFilter;
+};
+
+// src: Havok SDK (hknpBodyId)
+struct hknpBodyId
+{
+    int m_serialAndIndex;
+};
+
+// src: Havok SDK (hknpThreadSafetyCheck)
+class hknpThreadSafetyCheck
+{
+public:
+    void acquireReadAccess();
+    void releaseReadAccess();
+};
+
+// Holds a read check of the world for its scope.
+class hknpReadLock
+{
+public:
+    explicit hknpReadLock(hknpThreadSafetyCheck& arCheck) : rCheck(arCheck) { rCheck.acquireReadAccess(); }
+    ~hknpReadLock() { rCheck.releaseReadAccess(); }
+
+    hknpThreadSafetyCheck& rCheck;
+};
+
+// src: Havok SDK (hknpBody, 0x90 bytes)
+class hknpBody
+{
+public:
+    char cData00[0x48];
+    const hknpShape* m_shape;   // 0x48
+    char cData50[0x90 - 0x50];
+};
+
+// src: Havok SDK (hknpWorld)
+class hknpWorld
+{
+public:
+    char cData00[0x20];
+    hknpBody* m_bodies;                          // 0x20
+    char cData28[0x690 - 0x28];
+    hknpThreadSafetyCheck m_threadSafetyCheck;   // 0x690
+};
+
+// src: PC_PDB_2019 (bhkWorld: the game's wrapper of the Havok world)
+class bhkWorld
+{
+public:
+    char cData00[0x60];
+    hknpWorld* pWorld;   // 0x60
+};
+
+namespace bhkUtilFunctions
+{
+    unsigned int GetMaterialForShape(const hknpShape* apShape, unsigned int aShapeKey);
+}
+
+// src: PC_PDB_2019 (BGSMaterialType)
+class BGSMaterialType
+{
+public:
+    static BGSMaterialType* GetMaterialFromID(unsigned int auiID);
+};
+
+// src: PC_PDB_2019 (TESObjectCELL)
+class TESObjectCELL
+{
+public:
+    bhkWorld* GetHavokWorld();
+};
+
+// The form type of a placed actor (ACHR).  src: modding community
+const unsigned char kFormTypeActor = 0x41;
+
+// src: PC_PDB_2019 (TESObjectREFR; private copy of the fields used here)
+class TESObjectREFR
+{
+public:
+    char cData00[0x1a];
+    unsigned char cFormType;        // 0x1a
+    char cData1B[0xb8 - 0x1b];
+    TESObjectCELL* parentCell;      // 0xb8
+};
+
+// src: PC_PDB_2019 (Actor)
+class Actor : public TESObjectREFR
+{
+public:
+    NiNode* GetClosestBone(NiPoint3& arPoint, const NiPoint3& arFrom);
+    BGSBodyPartDefs::LIMB_ENUM GetDamageLocation(NiNode* apBone);
+    BGSMaterialType* GetBloodImpactMaterial(BGSBodyPartDefs::LIMB_ENUM aeDamagedLimb);
+};
+
+// src: PC_PDB_2019 (Projectile)
+class Projectile : public TESObjectREFR
+{
+public:
+    BGSMaterialType* GetMaterialAtImpact(TESObjectREFR* apTargetRef, const NiPoint3& arHitLocation, CFilter aCollisionFilter,
+        hknpBodyId aBodyId, unsigned int aShapeKey, NiNode* apClosestBone, BGSBodyPartDefs::LIMB_ENUM aeDamagedLimb);
+
+    char cDataC0[0x180 - 0xc0];
+    NiPoint3 MovementDirection;     // 0x180
+};
+
+// src: PC_PDB_2019 0x140fd1da0
+BGSMaterialType* Projectile::GetMaterialAtImpact(TESObjectREFR* apTargetRef, const NiPoint3& arHitLocation, CFilter aCollisionFilter,
+    hknpBodyId aBodyId, unsigned int aShapeKey, NiNode* apClosestBone, BGSBodyPartDefs::LIMB_ENUM aeDamagedLimb)
+{
+    BGSMaterialType* pMaterial = 0;
+    bhkWorld* pWorld = 0;
+    if (apTargetRef)
+    {
+        Actor* pActor = apTargetRef->cFormType == kFormTypeActor ? static_cast<Actor*>(apTargetRef) : 0;
+        if (pActor)
+        {
+            if (aeDamagedLimb == BGSBodyPartDefs::LIMB_NONE)
+            {
+                NiPoint3 loc(arHitLocation.x, arHitLocation.y, arHitLocation.z);
+                NiNode* pBone = apClosestBone;
+                if (!pBone)
+                    pBone = pActor->GetClosestBone(loc, MovementDirection);
+                if (pBone)
+                    pMaterial = pActor->GetBloodImpactMaterial(pActor->GetDamageLocation(pBone));
+            }
+            else
+            {
+                pMaterial = pActor->GetBloodImpactMaterial(aeDamagedLimb);
+            }
+            if (pMaterial)
+                return pMaterial;
+        }
+        if (apTargetRef->parentCell)
+            pWorld = apTargetRef->parentCell->GetHavokWorld();
+    }
+    if (!pWorld && parentCell)
+        pWorld = parentCell->GetHavokWorld();
+    if (pWorld)
+    {
+        hknpWorld* pHavokWorld = pWorld->pWorld;
+        if (pHavokWorld)
+        {
+            const hknpBody* pBody;
+            {
+                hknpReadLock kLock(pHavokWorld->m_threadSafetyCheck);
+                pBody = &pHavokWorld->m_bodies[aBodyId.m_serialAndIndex];
+            }
+            return BGSMaterialType::GetMaterialFromID(bhkUtilFunctions::GetMaterialForShape(pBody->m_shape, aShapeKey));
+        }
+    }
+    return pMaterial;
+}
+}   // namespace ns_Projectile_GetMaterialAtImpact_CFilter
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
+
+// @f4 0x140fd2230
+namespace ns_Projectile_GetCollisionFilter {
+extern "C" uint32_t BGSProjectile_GetCollisionLayer(void* self);
+
+struct Cls {
+    uint8_t unk00[0xe0];
+    void* ptr0e0;
+};
+
+extern "C" void Projectile_GetCollisionFilter(Cls* self, uint32_t* out)
+{
+    *out = 0;
+    uint32_t v = BGSProjectile_GetCollisionLayer(self->ptr0e0);
+    *out = (*out & 0xffffff80U) | (v & 0x7fU);
+    void** vtable = *reinterpret_cast<void***>(self);
+    typedef uint32_t (__fastcall *Fn)(Cls*);
+    uint32_t r = reinterpret_cast<Fn>(vtable[0xe0])(self);
+    *reinterpret_cast<uint16_t*>(reinterpret_cast<uint8_t*>(out) + 2) = 0;
+    *out |= r << 16;
+}
+}   // namespace ns_Projectile_GetCollisionFilter
+
+// @f4 0x140fd2290
+namespace ns_Projectile_GetCollisionLayer {
+// Projectile_GetCollisionLayer: passes the call on to the object held at +0xE0.
+// src: reasoned (name unknown)
+struct Inner {
+    uint64_t unk00;  // 00
+
+    void BGSProjectile_GetCollisionLayer();
+};
+
+struct Object {
+    uint64_t unk00;  // 00
+    uint64_t unk08;  // 08
+    uint64_t unk10;  // 10
+    uint64_t unk18;  // 18
+    uint64_t unk20;  // 20
+    uint64_t unk28;  // 28
+    uint64_t unk30;  // 30
+    uint64_t unk38;  // 38
+    uint64_t unk40;  // 40
+    uint64_t unk48;  // 48
+    uint64_t unk50;  // 50
+    uint64_t unk58;  // 58
+    uint64_t unk60;  // 60
+    uint64_t unk68;  // 68
+    uint64_t unk70;  // 70
+    uint64_t unk78;  // 78
+    uint64_t unk80;  // 80
+    uint64_t unk88;  // 88
+    uint64_t unk90;  // 90
+    uint64_t unk98;  // 98
+    uint64_t unkA0;  // A0
+    uint64_t unkA8;  // A8
+    uint64_t unkB0;  // B0
+    uint64_t unkB8;  // B8
+    uint64_t unkC0;  // C0
+    uint64_t unkC8;  // C8
+    uint64_t unkD0;  // D0
+    uint64_t unkD8;  // D8
+    Inner* inner;  // E0
+
+    void Projectile_GetCollisionLayer();
+};
+
+void Object::Projectile_GetCollisionLayer()
+{
+    inner->BGSProjectile_GetCollisionLayer();
+}
+}   // namespace ns_Projectile_GetCollisionLayer
+
+// @f4 0x140fd24e0
+namespace ns_Projectile_Move_float {
+class NiPoint3
+{
+public:
+    NiPoint3() throw() {}
+    NiPoint3(float ax, float ay, float az) throw() : x(ax), y(ay), z(az) {}
+    float x, y, z;
+};
+
+inline NiPoint3 operator*(const NiPoint3& v, float s) { return NiPoint3(v.x * s, v.y * s, v.z * s); }
+
+class Projectile
+{
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void v23();
+    virtual void v24();
+    virtual void v25();
+    virtual void v26();
+    virtual void v27();
+    virtual void v28();
+    virtual void v29();
+    virtual void v30();
+    virtual void v31();
+    virtual void v32();
+    virtual void v33();
+    virtual void v34();
+    virtual void v35();
+    virtual void v36();
+    virtual void v37();
+    virtual void v38();
+    virtual void v39();
+    virtual void v40();
+    virtual void v41();
+    virtual void v42();
+    virtual void v43();
+    virtual void v44();
+    virtual void v45();
+    virtual void v46();
+    virtual void v47();
+    virtual void v48();
+    virtual void v49();
+    virtual void v50();
+    virtual void v51();
+    virtual void v52();
+    virtual void v53();
+    virtual void v54();
+    virtual void v55();
+    virtual void v56();
+    virtual void v57();
+    virtual void v58();
+    virtual void v59();
+    virtual void v60();
+    virtual void v61();
+    virtual void v62();
+    virtual void v63();
+    virtual void v64();
+    virtual void v65();
+    virtual void v66();
+    virtual void v67();
+    virtual void v68();
+    virtual void v69();
+    virtual void v70();
+    virtual void v71();
+    virtual void v72();
+    virtual void v73();
+    virtual void v74();
+    virtual void v75();
+    virtual void v76();
+    virtual void v77();
+    virtual void v78();
+    virtual void v79();
+    virtual void v80();
+    virtual void v81();
+    virtual void v82();
+    virtual void v83();
+    virtual void v84();
+    virtual void v85();
+    virtual void v86();
+    virtual void v87();
+    virtual void v88();
+    virtual void v89();
+    virtual void v90();
+    virtual void v91();
+    virtual void v92();
+    virtual void v93();
+    virtual void v94();
+    virtual void v95();
+    virtual void v96();
+    virtual void v97();
+    virtual void v98();
+    virtual void v99();
+    virtual void v100();
+    virtual void v101();
+    virtual void v102();
+    virtual void v103();
+    virtual void v104();
+    virtual void v105();
+    virtual void v106();
+    virtual void v107();
+    virtual void v108();
+    virtual void v109();
+    virtual void v110();
+    virtual void v111();
+    virtual void v112();
+    virtual void v113();
+    virtual void v114();
+    virtual void v115();
+    virtual void v116();
+    virtual void v117();
+    virtual void v118();
+    virtual void v119();
+    virtual void v120();
+    virtual void v121();
+    virtual void v122();
+    virtual void v123();
+    virtual void v124();
+    virtual void v125();
+    virtual void v126();
+    virtual void v127();
+    virtual void v128();
+    virtual void v129();
+    virtual void v130();
+    virtual void v131();
+    virtual void v132();
+    virtual void v133();
+    virtual void v134();
+    virtual void v135();
+    virtual void v136();
+    virtual void v137();
+    virtual void v138();
+    virtual void v139();
+    virtual void v140();
+    virtual void v141();
+    virtual void v142();
+    virtual void v143();
+    virtual void v144();
+    virtual void v145();
+    virtual void v146();
+    virtual void v147();
+    virtual void v148();
+    virtual void v149();
+    virtual void v150();
+    virtual void v151();
+    virtual void v152();
+    virtual void v153();
+    virtual void v154();
+    virtual void v155();
+    virtual void v156();
+    virtual void v157();
+    virtual void v158();
+    virtual void v159();
+    virtual void v160();
+    virtual void v161();
+    virtual void v162();
+    virtual void v163();
+    virtual void v164();
+    virtual void v165();
+    virtual void v166();
+    virtual void v167();
+    virtual void v168();
+    virtual void v169();
+    virtual void v170();
+    virtual void v171();
+    virtual void GetVelocity(NiPoint3& arVelocity);   // slot 172
+
+    void Move(float afDeltaTime);
+    void Move(const NiPoint3& arDeltaMove);
+    bool ApplyGravity(const NiPoint3& arDeltaMove, float afDeltaTime);
+
+    char pad08[0x258];
+    uint64_t uiFlags;               // 0x260
+};
+
+// src: PC_PDB_2019 0x140fd24e0
+void Projectile::Move(float afDeltaTime)
+{
+    if (afDeltaTime > 0.0f)
+    {
+        bool noFlag = !((uiFlags >> 32) & 1);
+        NiPoint3 velocity;
+        GetVelocity(velocity);
+        NiPoint3 rdeltaMove = velocity * afDeltaTime;
+        ApplyGravity(rdeltaMove, afDeltaTime);
+        if (noFlag)
+            uiFlags |= 0x100000000ULL;
+        Move(rdeltaMove);
+    }
+}
+}   // namespace ns_Projectile_Move_float
+
+// @f4 0x140fd25a0
+namespace ns_Projectile_Move_NiPoint3 {
+// src: PC_PDB_2019 0x140fd25a0 (function name, parameter name)
+// src: PDB 1.10.155 (class, base, member, method, parameter, local and function names, layouts)
+
+// src: PDB 1.10.155 (members, the default constructor and the sum with their parameters); a private stand-in until
+// include/ has it
+class NiPoint3
+{
+public:
+    NiPoint3() {}
+    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
+    NiPoint3(const NiPoint3& arOther) : x(arOther.x), y(arOther.y), z(arOther.z) {}
+
+    NiPoint3 operator+(const NiPoint3& pt) const { return NiPoint3(x + pt.x, y + pt.y, z + pt.z); }
+
+    float x;
+    float y;
+    float z;
+};
+
+// src: PDB 1.10.155 (the union's array member, SetXMVector and its parameter, with the body of the game's own copy
+// 0x14000b180); the union's other member is not used here
+class NiPoint4
+{
+public:
+    void SetXMVector(const __m128& arVector) { _mm_store_ps(m_pt, arVector); }
+
+    union
+    {
+        float m_pt[4];
+        uint8_t unknown000[0x10];
+    };
+};
+
+// src: PDB 1.10.155 (member, SetXMCol and its parameters, with the body of the game's own copy 0x14000b170)
+class NiMatrix3
+{
+public:
+    void SetXMCol(unsigned int auiIndex, const __m128& arRow) { m_pEntry[auiIndex].SetXMVector(arRow); }
+
+    NiPoint4 m_pEntry[3];
+};
+
+// src: PDB 1.10.155 (members, the default constructor, QTranslateScale and SetTranslateScale with its parameter, with
+// the bodies of the game's own copies 0x14001f640, 0x14000b060 and 0x14000b160: the translation and the scale are read
+// and written as one vector); a private stand-in until include/ has it
+class NiTransform
+{
+public:
+    NiTransform() : m_fScale(1.0f) {}
+
+    __m128 QTranslateScale() const { return _mm_load_ps(&m_Translate.x); }
+    void SetTranslateScale(const __m128& aXM) { _mm_store_ps(&m_Translate.x, aXM); }
+
+    NiMatrix3 m_Rotate;
+    NiPoint3 m_Translate;
+    float m_fScale;
+};
+
+// vHk2BSScaleSC (src: PDB 1.10.155): the Havok-to-game scale as a vector, a header's file-static variable that each
+// unit holds a copy of; this unit's copy, which the shared map does not name
+extern __m128 vHk2BSScaleSC_Projectile;
+
+// src: PDB 1.10.155 (the function and its parameter names), with the body of the game's own copy 0x140243b30: the
+// Havok rotation's columns are the matrix's rows without their fourth lane, and the translation is scaled to game
+// units while the transform keeps its scale in the fourth lane
+inline NiTransform& HK2NI(NiTransform& arNiTran, const hkTransformf& arhkTran)
+{
+    arNiTran.m_Rotate.SetXMCol(0, DirectX::XMVectorAndInt(arhkTran.getRotation().getColumn(0).m_quad, DirectX::g_XMMask3));
+    arNiTran.m_Rotate.SetXMCol(1, DirectX::XMVectorAndInt(arhkTran.getRotation().getColumn(1).m_quad, DirectX::g_XMMask3));
+    arNiTran.m_Rotate.SetXMCol(2, DirectX::XMVectorAndInt(arhkTran.getRotation().getColumn(2).m_quad, DirectX::g_XMMask3));
+    arNiTran.SetTranslateScale(
+        DirectX::XMVectorOrInt(DirectX::XMVectorAndInt(arNiTran.QTranslateScale(), DirectX::g_XMMaskW),
+                               DirectX::XMVectorMultiply(arhkTran.getTranslation().m_quad, vHk2BSScaleSC_Projectile)));
+    return arNiTran;
+}
+
+// src: PDB 1.10.155 (member); hknp's headers are not in the Havok 2014.1.0 SDK; a private stand-in until include/ has
+// it
+class hknpBody
+{
+public:
+    hkTransformf m_transform;
+
+private:
+    uint8_t unknown040[0x50];
+};
+
+// src: PDB 1.10.155 (GetBody); a private stand-in until include/ has it
+class bhkNPCollisionObject
+{
+public:
+    const hknpBody* GetBody() const;
+};
+
+// src: PDB 1.10.155 (member, the conversion and the member access)
+template <class T>
+class NiPointer
+{
+public:
+    operator T*() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
+
+private:
+    T* m_pObject;
+};
+
+// src: PDB 1.10.155 (the virtual destructor; the size, 0x20)
+class TESForm
+{
+public:
+    virtual ~TESForm();
+
+private:
+    uint8_t unknown008[0x18];
+};
+
+// src: PDB 1.10.155 (base, member, both Move overloads and their parameters); a private stand-in until include/ has it
+class Projectile : public TESObjectREFR
+{
+public:
+    void Move(const NiPoint3& arDeltaMove);
+    void Move(const NiPoint3& arFrom, const NiPoint3& arTo);
+
+private:
+    uint8_t unknown110[0x60];
+    NiPointer<bhkNPCollisionObject> spCollisionObject;
+};
+
+// Moves the projectile by the given offset from where its collision body is now.
+void Projectile::Move(const NiPoint3& arDeltaMove)
+{
+    if (spCollisionObject)
+    {
+        NiTransform transform;
+        HK2NI(transform, spCollisionObject->GetBody()->m_transform);
+        NiPoint3 ptfrom = transform.m_Translate;
+        NiPoint3 ptto = ptfrom + arDeltaMove;
+        Move(ptfrom, ptto);
+    }
+}
+}   // namespace ns_Projectile_Move_NiPoint3
+
+// @f4 0x140fd2f30
+namespace ns_Projectile_CombatHit {
+struct HandleRefCount
+{
+    virtual ~HandleRefCount();
+    virtual void DeleteThis();
+    volatile long references;
+
+    void Release()
+    {
+        if (!(_InterlockedDecrement(&references) & 0x3ff))
+            DeleteThis();
+    }
+};
+
+struct Reference;
+struct Event;
+struct Action;
+
+struct ReferenceDispatch
+{
+    void (*referenceOperations[0x7a0 / sizeof(void*)])();
+    bool (*acceptsEvent)(Reference*, Event*);
+    void (*actorOperations[(0x7f0 - 0x7a8) / sizeof(void*)])();
+    bool (*canPerformAction)(Reference*);
+};
+
+struct Reference
+{
+    ReferenceDispatch* dispatch;
+    uint8_t formState[0x12];
+    uint8_t type;
+    HandleRefCount handle;
+};
+
+struct Actor : Reference {};
+
+struct Action
+{
+    uint8_t actionState[0x1a8];
+    uint32_t targetHandle;
+    uint8_t eventState[0xa4];
+    uint32_t eventId;
+    uint32_t eventArguments[3];
+    uint64_t flags : 32;
+};
+
+struct ReferencePointer
+{
+    Reference* object;
+
+    void Release()
+    {
+        if (object)
+            object->handle.Release();
+    }
+};
+
+void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const uint32_t& handle, Reference*& result);
+void Actor_CombatHit(Actor* actor, Event* event, uint32_t eventId, Action* action);
+
+void Projectile_CombatHit(Action* action, Event* event)
+{
+    uint32_t target = action->targetHandle;
+    ReferencePointer resolved = {0};
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(target, resolved.object);
+    ReferencePointer reference = resolved;
+    if (reference.object) {
+        Actor* actor = reference.object->type == 0x41 ? static_cast<Actor*>(reference.object) : 0;
+        if (actor && actor->dispatch->acceptsEvent(actor, event) &&
+            (!(static_cast<uint8_t>(action->flags >> 19) & 1) ||
+             actor->dispatch->canPerformAction(actor))) {
+            Actor_CombatHit(actor, event, action->eventId, action);
+        }
+    }
+    reference.Release();
+}
+}   // namespace ns_Projectile_CombatHit
+
+// @f4 0x140fd2ff0
+namespace ns_Projectile_Do3DLoaded {
+struct GlobalSettings
+{
+    uint8_t unk00[0x360];
+    uint32_t flags360;
+};
+
+struct NiPoint3
+{
+    float x;
+    float y;
+    float z;
+};
+
+struct RefCounted
+{
+    virtual void Release(int flags) = 0;
+    long refCount;
+};
+
+struct BGSObjectInstance
+{
+    void* unk00;
+    RefCounted* reference;
+};
+
+struct TESForm
+{
+    uint8_t unk00[0xc0];
+    uint32_t flagsC0;
+    uint8_t unkc4[0x1c];
+    float floatE0;
+    uint32_t unkE4;
+    uint8_t unke8[8];
+    void* unkF0;
+    uint8_t unkF8[0x20];
+    void* unk118;
+};
+
+struct NiAVObject
+{
+    void** vtable;
+    uint8_t unk08[0x98];
+    NiPoint3 positionA0;
+    uint8_t unka8[0x5c];
+    uint64_t flags108;
+    uint8_t unk110[0x90];
+    float float1a0;
+    float float1a4;
+    uint8_t unk1a8[0xc];
+    float float1b4;
+};
+
+struct CasterObject
+{
+    void** vtable;
+    uint8_t unk08[0x98];
+    NiPoint3 positionA0;
+};
+
+struct MagicCaster
+{
+    void** vtable;
+};
+
+struct ProjectileFlags
+{
+    uint64_t low : 8;
+    uint64_t bit8 : 1;
+    uint64_t middle : 33;
+    uint64_t bit42 : 1;
+    uint64_t high : 21;
+};
+
+struct Projectile
+{
+    void Do3DLoaded();
+    void** vtable;
+    uint8_t unk08[8];
+    uint32_t flags10;
+    uint8_t unk14[0xa4];
+    void* queuedReference;
+    uint8_t unkc0[0x10];
+    float positionX;
+    float positionY;
+    float positionZ;
+    TESForm* form;
+    uint8_t unke8[0xc0];
+    uint32_t unk1a8;
+    uint8_t unk1ac[4];
+    uint8_t unk1b0[0x80];
+    uint32_t unk230;
+    uint8_t unk234[4];
+    BGSObjectInstance object238;
+    uint8_t unk248[0x18];
+    union
+    {
+        uint64_t flags260;
+        ProjectileFlags flagBits260;
+    };
+};
+
+struct ModelAttachArgs
+{
+    float value;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint32_t unk18;
+};
+
+extern GlobalSettings* pSaveLoadGame;
+extern void* tes_2;
+extern float fCellAppTime;
+extern uint32_t hPlayer_2;
+extern void* BSTSingletonSDMBase_pinstanceS_CombatThreatMap;
+
+void BGSObjectInstance_ctor_TESForm(BGSObjectInstance* object, void* form, void* data);
+void BGSObjectInstance_operator_assign(BGSObjectInstance* destination, const BGSObjectInstance* source);
+bool BGSDestructibleObjectForm_IsDestructible(TESForm* form);
+void TESForm_SetDestructible(Projectile* self, bool destructible);
+void TESForm_SetInitialized(unsigned int* value, bool set);
+void Projectile_Init3D(Projectile* self);
+void Projectile_AttachLight(Projectile* self);
+void TES_AttachModel(void* cell, void* refr, void* queued, void* unused, bool flag, void* model);
+MagicCaster* Projectile_DetermineMagicCaster(Projectile* self);
+void TESObjectREFR_SetLocationOnReference(Projectile* self, const NiPoint3& position);
+void Projectile_Sync3DWithReference(Projectile* self, bool flag, int mode, void* model);
+void NiAVObject_UpdateSelected(void* node, const ModelAttachArgs& args);
+void Projectile_SpawnMuzzleFlash(Projectile* self);
+void Projectile_TestProjectileInTriggerZone(Projectile* self);
+void Projectile_AimProjectile(Projectile* self);
+void* BSAudioManager_QInstance();
+float BSAudioManager_GetListenerDistance(void* context, const NiPoint3* position);
+void SetupActiveSound(void* state, void* source, float value);
+void BSSoundHandle_SetObjectToFollow(void* state, void* model);
+void BSSoundHandle_Play(void* state);
+void Projectile_CalcVelocityVector(Projectile* self);
+void CombatThreatMap_AddThreat_Projectile(void* manager, Projectile* self);
+
+inline bool Bit2(uint32_t f) { return (f >> 2) & 1; }
+inline bool Bit64(uint64_t f, int n) { return (f >> n) & 1; }
+typedef void (*VoidFn)(void*);
+typedef bool (*BoolFn)(void*);
+typedef void* (*PtrFn)(void*);
+
+// src: PC_PDB_2019 0x140fd2ff0 (Game/Ai/Combat/Projectile.cpp)
+void Projectile::Do3DLoaded()
+{
+    bool special = ((static_cast<uint8_t>(pSaveLoadGame->flags360 >> 1) & 1) != 0)
+                || ((static_cast<uint8_t>(this->flags10 >> 0x15) & 1) != 0);
+
+    if (this->object238.unk00 == 0)
+    {
+        BGSObjectInstance instance;
+        BGSObjectInstance_ctor_TESForm(&instance, this->form->unk118, 0);
+        BGSObjectInstance_operator_assign(&this->object238, &instance);
+        RefCounted* reference = (&instance)[0].reference;
+        if (reference)
+        {
+            if (_InterlockedDecrement(&reference->refCount) == 0)
+                reference->Release(1);
+        }
+    }
+
+    if (BGSDestructibleObjectForm_IsDestructible(this->form))
+        TESForm_SetDestructible(this, true);
+    TESForm_SetInitialized(reinterpret_cast<unsigned int*>(this), true);
+
+    this->flagBits260.bit8 = 1;
+    this->flagBits260.bit42 = 0;
+    Projectile_Init3D(this);
+
+    reinterpret_cast<VoidFn>(this->vtable[0x428 / 8])(this);
+    NiAVObject* model = static_cast<NiAVObject*>(
+        reinterpret_cast<PtrFn>(this->vtable[0x460 / 8])(this));
+
+    if (model)
+    {
+        if ((static_cast<uint8_t>(model->flags108 >> 0xe) & 1) != 0)
+        {
+            NiAVObject* effect = static_cast<NiAVObject*>(
+                reinterpret_cast<PtrFn>(model->vtable[0x30 / 8])(model));
+            if (effect)
+            {
+                effect->float1b4 = 1.0f;
+                effect->float1a4 = 1.0f;
+                effect->float1a0 = 1.0f;
+                (&effect->flags108)[0] |= 0x2000000000ULL;
+            }
+        }
+    }
+
+    Projectile_AttachLight(this);
+
+    if (!Bit64(this->flags260, 1))
+    {
+        TES_AttachModel(tes_2, this, this->queuedReference, 0, false, model);
+        reinterpret_cast<VoidFn>(this->vtable[0x740 / 8])(this);
+        reinterpret_cast<VoidFn>(this->vtable[0x668 / 8])(this);
+    }
+
+    float zero = 0.0f;
+
+    if (model)
+    {
+        MagicCaster* caster = Projectile_DetermineMagicCaster(this);
+        if (caster)
+        {
+            uint64_t casterFlags = this->flags260;
+            uint8_t bit28 = static_cast<uint8_t>(casterFlags >> 0x1c);
+            uint8_t bit29 = static_cast<uint8_t>(casterFlags >> 0x1d);
+            if ((bit28 & 1) == 0 && (bit29 & 1) == 0)
+            {
+                if (!reinterpret_cast<BoolFn>(this->vtable[0x638 / 8])(this))
+                {
+                    CasterObject* casterObject = static_cast<CasterObject*>(
+                        reinterpret_cast<PtrFn>(caster->vtable[0x78 / 8])(caster));
+                    if (casterObject)
+                    {
+                        NiPoint3* point = &casterObject->positionA0;
+                        float dx = point->x - this->positionX;
+                        float dy = point->y - this->positionY;
+                        float dz = point->z - this->positionZ;
+                        float distanceSquared = dy * dy + dx * dx + dz * dz;
+                        if (distanceSquared > zero)
+                        {
+                            TESObjectREFR_SetLocationOnReference(this, *point);
+                            Projectile_Sync3DWithReference(this, true, 0, model);
+                        }
+                    }
+                }
+            }
+        }
+
+        ModelAttachArgs args;
+        args.value = fCellAppTime;
+        args.unk08 = 0;
+        args.unk10 = 0x201;
+        args.unk18 = 0;
+        NiAVObject_UpdateSelected(model, args);
+    }
+
+    if (!special)
+        Projectile_SpawnMuzzleFlash(this);
+
+    TESForm* form = this->form;
+    if (!Bit2(form->flagsC0) || form->floatE0 <= zero )
+        this->unk230 = form->unkE4;
+
+    if (!special)
+    {
+        Projectile_TestProjectileInTriggerZone(this);
+        if (this->unk1a8 == hPlayer_2 && ((static_cast<uint8_t>(this->flags260 >> 0x15) & 1) != 0))
+            Projectile_AimProjectile(this);
+        reinterpret_cast<VoidFn>(this->vtable[0x738 / 8])(this);
+        if (this->flags260 & 1)
+            reinterpret_cast<VoidFn>(this->vtable[0x6d8 / 8])(this);
+    }
+
+    void* child = this->form->unkF0;
+    if (child)
+    {
+        if (reinterpret_cast<BoolFn>(this->vtable[0x630 / 8])(this)
+         || reinterpret_cast<BoolFn>(this->vtable[0x638 / 8])(this))
+        {
+            if ((static_cast<uint8_t>(this->flags260 >> 0x16) & 1) == 0
+             || !reinterpret_cast<BoolFn>(this->vtable[0x6a8 / 8])(this))
+            {
+                float value = zero;
+                if (model)
+                {
+                    void* context = BSAudioManager_QInstance();
+                    value = BSAudioManager_GetListenerDistance(context, &model->positionA0);
+                }
+                SetupActiveSound(&this->unk1b0, child, value);
+                BSSoundHandle_SetObjectToFollow(&this->unk1b0, model);
+                BSSoundHandle_Play(&this->unk1b0);
+            }
+        }
+    }
+
+    Projectile_CalcVelocityVector(this);
+    return CombatThreatMap_AddThreat_Projectile(BSTSingletonSDMBase_pinstanceS_CombatThreatMap, this);
+}
+}   // namespace ns_Projectile_Do3DLoaded
 
 // @f4 0x140fd33e0
 namespace ns_Projectile_InitializeImpl {
@@ -4045,7 +5779,7 @@ namespace ns_Projectile_AddInitialVelocity {
 struct TESDataHandler {
 };
 extern "C" bool TESDataHandler_IsFormIDCreated(TESDataHandler* handler, unsigned int formID);
-extern "C" TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern "C" TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 struct NiUpdateData {
     float fTime;
@@ -4075,7 +5809,7 @@ struct Projectile {
 extern "C" float Projectile_GetSpeed(Projectile* self);
 
 extern "C" bool bhkWorld_Enable(NiAVObject* obj, bool first, bool second, bool third);
-extern "C" void bhkUtilFunctions_AddVelocity_NiAVObject_NiPoint3_bool(NiAVObject* obj, const NiPoint3& velocity, bool first);
+extern "C" void bhkUtilFunctions_AddVelocity_NiPoint3(NiAVObject* obj, const NiPoint3& velocity, bool first);
 
 typedef NiAVObject* (*FnGet3D)(Projectile*);
 typedef void (*FnUpdateWorld)(NiAVObject*, NiUpdateData*);
@@ -4084,7 +5818,7 @@ typedef void (*FnAddChange)(Projectile*, unsigned int);
 void Projectile::AddInitialVelocity()
 {
     if (!TestFlag(3) && TestFlag(2)
-        && TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_17, iFormID))
+        && TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, iFormID))
     {
         NiAVObject* obj = ((FnGet3D)vftable[0x460 / 8])(this);
         if (obj != nullptr)
@@ -4110,7 +5844,7 @@ void Projectile::AddInitialVelocity()
             velocity.y = velocity.y * speed;
             velocity.z = velocity.z * speed;
 
-            bhkUtilFunctions_AddVelocity_NiAVObject_NiPoint3_bool(obj, velocity, true);
+            bhkUtilFunctions_AddVelocity_NiPoint3(obj, velocity, true);
             ((FnAddChange)vftable[0x68 / 8])(this, 4);
         }
     }
@@ -4206,6 +5940,1802 @@ extern "C" void Projectile_SpawnMuzzleFlash(Cls* self)
 }
 }   // namespace ns_Projectile_SpawnMuzzleFlash
 
+// @f4 0x140fd75f0
+namespace ns_Projectile_Check3DLoaded {
+// Reports whether the object's sound handle is still valid.  src: traced callee
+extern "C" bool Projectile_GetProjectileArtReady(void* pObject);
+// Reports whether the object may play its sound.  src: traced callee
+extern "C" bool Projectile_GetMuzzleFlashReady(void* pObject);
+// Reports whether the attached object is ready.  src: traced callee
+extern "C" bool BSMagicShaderParticles_QReady(void* pObject);
+// Reports whether the object may start its sound.  src: traced callee
+extern "C" bool TES_IsCellLoaded(void* pManager, void* pObject, bool bFlag);
+// Starts the object's sound.  src: traced callee
+extern "C" void TaskQueueInterface_QueueProjectile3DLoaded(void* pManager, void* pObject);
+
+// The sound manager.  src: data in the executable
+extern "C" void* tes_2;
+// The sound starter.  src: data in the executable
+extern "C" void* TaskQueueInterface_pInstance;
+
+// The object that owns the sound state.  src: reasoned name
+struct Object {
+    uint8_t m_pad00[0x10];
+    uint32_t m_uFlags10;        // +0x10
+    uint8_t m_pad14[0xa4];
+    void* m_pFieldB8;           // +0xb8
+    uint8_t m_padC0[0x20];
+    void* m_pFieldE0;           // +0xe0
+    uint8_t m_padE8[0x110];
+    void* m_pField1F8;          // +0x1f8
+    uint8_t m_pad200[0x60];
+    uint64_t m_uFlags260;       // +0x260
+};
+
+// Tells whether the object's sound should start now.  src: reasoned name
+bool Projectile_Check3DLoaded(Object* self)
+{
+    uint8_t bit8 = (uint8_t)(self->m_uFlags260 >> 8) & 1;
+    if (bit8 != 0)
+        return true;
+
+    uint8_t bit0b = (uint8_t)(self->m_uFlags10 >> 0xb) & 1;
+    if (bit0b != 0)
+        return false;
+
+    if (self->m_pFieldE0 == NULL)
+        return false;
+
+    if (!Projectile_GetProjectileArtReady(self))
+        return false;
+
+    if (!Projectile_GetMuzzleFlashReady(self))
+        return false;
+
+    if (self->m_pField1F8 != NULL && !BSMagicShaderParticles_QReady(self->m_pField1F8))
+        return false;
+
+    if (!TES_IsCellLoaded(tes_2, self->m_pFieldB8, true))
+        return false;
+
+    uint8_t bit2a = (uint8_t)(self->m_uFlags260 >> 0x2a) & 1;
+    if (bit2a != 0)
+        return false;
+
+    TaskQueueInterface_QueueProjectile3DLoaded(TaskQueueInterface_pInstance, self);
+    self->m_uFlags260 |= 0x40000000000;
+
+    return false;
+}
+}   // namespace ns_Projectile_Check3DLoaded
+
+// @f4 0x140fd76b0
+namespace ns_Projectile_GetProjectileArtReady {
+class NiAVObject;
+class QueuedFile;
+
+class Projectile
+{
+public:
+    virtual void Vf000();
+    virtual void Vf001();
+    virtual void Vf002();
+    virtual void Vf003();
+    virtual void Vf004();
+    virtual void Vf005();
+    virtual void Vf006();
+    virtual void Vf007();
+    virtual void Vf008();
+    virtual void Vf009();
+    virtual void Vf010();
+    virtual void Vf011();
+    virtual void Vf012();
+    virtual void Vf013();
+    virtual void Vf014();
+    virtual void Vf015();
+    virtual void Vf016();
+    virtual void Vf017();
+    virtual void Vf018();
+    virtual void Vf019();
+    virtual void Vf020();
+    virtual void Vf021();
+    virtual void Vf022();
+    virtual void Vf023();
+    virtual void Vf024();
+    virtual void Vf025();
+    virtual void Vf026();
+    virtual void Vf027();
+    virtual void Vf028();
+    virtual void Vf029();
+    virtual void Vf030();
+    virtual void Vf031();
+    virtual void Vf032();
+    virtual void Vf033();
+    virtual void Vf034();
+    virtual void Vf035();
+    virtual void Vf036();
+    virtual void Vf037();
+    virtual void Vf038();
+    virtual void Vf039();
+    virtual void Vf040();
+    virtual void Vf041();
+    virtual void Vf042();
+    virtual void Vf043();
+    virtual void Vf044();
+    virtual void Vf045();
+    virtual void Vf046();
+    virtual void Vf047();
+    virtual void Vf048();
+    virtual void Vf049();
+    virtual void Vf050();
+    virtual void Vf051();
+    virtual void Vf052();
+    virtual void Vf053();
+    virtual void Vf054();
+    virtual void Vf055();
+    virtual void Vf056();
+    virtual void Vf057();
+    virtual void Vf058();
+    virtual void Vf059();
+    virtual void Vf060();
+    virtual void Vf061();
+    virtual void Vf062();
+    virtual void Vf063();
+    virtual void Vf064();
+    virtual void Vf065();
+    virtual void Vf066();
+    virtual void Vf067();
+    virtual void Vf068();
+    virtual void Vf069();
+    virtual void Vf070();
+    virtual void Vf071();
+    virtual void Vf072();
+    virtual void Vf073();
+    virtual void Vf074();
+    virtual void Vf075();
+    virtual void Vf076();
+    virtual void Vf077();
+    virtual void Vf078();
+    virtual void Vf079();
+    virtual void Vf080();
+    virtual void Vf081();
+    virtual void Vf082();
+    virtual void Vf083();
+    virtual void Vf084();
+    virtual void Vf085();
+    virtual void Vf086();
+    virtual void Vf087();
+    virtual void Vf088();
+    virtual void Vf089();
+    virtual void Vf090();
+    virtual void Vf091();
+    virtual void Vf092();
+    virtual void Vf093();
+    virtual void Vf094();
+    virtual void Vf095();
+    virtual void Vf096();
+    virtual void Vf097();
+    virtual void Vf098();
+    virtual void Vf099();
+    virtual void Vf100();
+    virtual void Vf101();
+    virtual void Vf102();
+    virtual void Vf103();
+    virtual void Vf104();
+    virtual void Vf105();
+    virtual void Vf106();
+    virtual void Vf107();
+    virtual void Vf108();
+    virtual void Vf109();
+    virtual void Vf110();
+    virtual void Vf111();
+    virtual void Vf112();
+    virtual void Vf113();
+    virtual void Vf114();
+    virtual void Vf115();
+    virtual void Vf116();
+    virtual void Vf117();
+    virtual void Vf118();
+    virtual void Vf119();
+    virtual void Vf120();
+    virtual void Vf121();
+    virtual void Vf122();
+    virtual void Vf123();
+    virtual void Vf124();
+    virtual void Vf125();
+    virtual void Vf126();
+    virtual void Vf127();
+    virtual void Vf128();
+    virtual void Vf129();
+    virtual void Vf130();
+    virtual void Vf131();
+    virtual void Vf132();
+    virtual void Vf133();
+    virtual NiAVObject* Vf134(bool abArg);
+    virtual void Vf135();
+    virtual void Vf136();
+    virtual void Vf137();
+    virtual void Vf138();
+    virtual void Vf139();
+    virtual NiAVObject* Get3D() const;
+    uint8_t pad008[0x1e0 - 8];
+    QueuedFile* spProjectileDBFiles;
+    uint8_t pad1e8[0x268 - 0x1e8];
+    bool bArtRequested;
+    bool bAnimationsLoaded;
+    uint8_t pad26a[6];
+protected:
+    bool GetProjectileArtReady();
+private:
+    void RequestArt();
+};
+
+// src: PC_PDB_2019 0x140fd76b0
+bool Projectile::GetProjectileArtReady()
+{
+    bool bReady = (!spProjectileDBFiles && bArtRequested) || Get3D();
+    if (!bReady)
+    {
+        if (!bArtRequested)
+            RequestArt();
+        else if (spProjectileDBFiles && bAnimationsLoaded && Vf134(false))
+            bReady = true;
+    }
+    return bReady;
+}
+}   // namespace ns_Projectile_GetProjectileArtReady
+
+// @f4 0x140fd7750
+namespace ns_Projectile_HasMuzzleFlash {
+struct Name { int BSFixedString_QLength(); };
+struct Data { char pad[0xc0]; unsigned int flags; char pad2[0x94]; Name name; };
+struct Obj {
+    char pad[0xe0]; Data* data;
+    bool Projectile_HasMuzzleFlash();
+};
+bool Obj::Projectile_HasMuzzleFlash() {
+    Data* d = data;
+    return (static_cast<unsigned char>(d->flags >> 3) & 1) && d->name.BSFixedString_QLength() != 0;
+}
+}   // namespace ns_Projectile_HasMuzzleFlash
+
+// @f4 0x140fd7790
+namespace ns_Projectile_GetMuzzleFlashReady {
+// src: PC_PDB_2019 0x140fd7790 (declaration types; members are read and written at byte offsets)
+
+uint32_t BSFixedString_QLength(uint8_t*);
+uint8_t* NiObject_Clone(uint8_t*);
+
+struct Vol_c_uint32_t
+{
+    uint8_t pad0[0xc];
+    uint32_t volatile f;
+};
+
+bool Projectile_GetMuzzleFlashReady(uint8_t* self)
+{
+    uint8_t* v0;
+    uint64_t t0;
+    uint32_t r1;
+    uint64_t t2;
+    uint64_t t3;
+    uint8_t* r4;
+    uint64_t t5;
+    int32_t r6;
+    t0 = *(uint64_t*)(self + 0xe0);
+    if (((uint8_t)((uint8_t)(*(uint32_t*)((uint8_t*)(uint8_t*)t0 + 0xc0) >> (uint8_t)0x3) & (uint8_t)0x1) != (uint8_t)0x0)) {
+        r1 = BSFixedString_QLength((uint8_t*)(t0 + (uint64_t)0x158));
+        if ((r1 != 0)) {
+            if ((*(uint64_t*)(self + 0x1e8) != (uint64_t)0)) {
+                if ((*(uint64_t*)(self + 0x1f0) == (uint64_t)0)) {
+                    uint32_t tt = ((Vol_c_uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0x1e8)))->f & 0x70000000;
+                    if (((tt - 0x30000000) & 0xefffffff) == 0) {
+                        t2 = *(uint64_t*)(self + 0x1e8);
+                        t3 = *(uint64_t*)((uint8_t*)(uint8_t*)t2 + 0x20);
+                        r4 = NiObject_Clone((uint8_t*)t3);
+                        t5 = *(uint64_t*)(self + 0x1f0);
+                        if ((t5 != (uint64_t)r4)) {
+                            if (((uint64_t)r4 != (uint64_t)0)) {
+                                _InterlockedIncrement((long*)(r4 + 0x8));
+                                v0 = r4;
+                            } else {
+                                v0 = 0;
+                            }
+                            *(uint64_t*)(self + 0x1f0) = (uint64_t)v0;
+                            if ((t5 != (uint64_t)0)) {
+                                r6 = _InterlockedExchangeAdd((long*)((uint8_t*)(uint8_t*)t5 + 0x8), -1);
+                                if ((((uint32_t)r6 - 1) == 0)) {
+                                    ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t5) + 0x8))(t5);
+                                }
+                            }
+                        }
+                        return true;
+                    } else {
+                        return false;
+                    }
+                } else {
+                    return false;
+                }
+            } else {
+                return true;
+            }
+        } else {
+            return true;
+        }
+    } else {
+        return true;
+    }
+}
+}   // namespace ns_Projectile_GetMuzzleFlashReady
+
+// @f4 0x140fd7840
+namespace ns_Projectile_ShouldUseDesiredTarget {
+class ArrowProjectile;
+
+bool Projectile_ShouldUseDesiredTarget(const ArrowProjectile*)
+{
+    return false;
+}
+}   // namespace ns_Projectile_ShouldUseDesiredTarget
+
+// @f4 0x140fd7ad0
+namespace ns_Projectile_AnimationsLoadedCallback {
+struct Record { unsigned char unknown[0x269]; bool enabled; };
+
+void Projectile_AnimationsLoadedCallback(Record* self)
+{
+    if (self)
+        self->enabled = true;
+}
+}   // namespace ns_Projectile_AnimationsLoadedCallback
+
+// @f4 0x140fd7af0
+namespace ns_HealthDamageFunctor_operator_call {
+extern "C" {
+bool EffectItem_IsHostile(const void*);
+void* BSTSingletonImplicit_ActorValue_QInstance();
+bool EffectSetting_CheckConditions(void*, void*, void*);
+float EffectItem_GetMagnitude(const void*);
+}
+
+struct ActorValueSingleton {
+    uint8_t pad0[0xd8];
+    void* healthAV;
+};
+
+struct EffectSetting {
+    uint8_t pad0[0x70];
+    uint32_t flags70;
+    uint8_t pad74[0x58];
+    float weightCC;
+    uint8_t padD0[8];
+    void* primaryAV;
+    uint8_t padE0[0x18];
+    void* secondaryAV;
+    bool IsDetrimental() const { return (flags70 >> 2) & 1; }
+};
+
+struct EffectItem {
+    uint8_t pad0[0x10];
+    EffectSetting* setting;
+};
+
+struct DamageVisitor {
+    uint64_t pad0;
+    float total;
+    uint32_t padC;
+    void* target;
+    void* caster;
+};
+
+extern "C" int32_t HealthDamageFunctor_operator_call(DamageVisitor* self, EffectItem* eff) {
+    if (EffectItem_IsHostile(eff)) {
+        EffectSetting* es = eff->setting;
+        if (es->IsDetrimental()) {
+            void* av = es->primaryAV;
+            if (((ActorValueSingleton*)BSTSingletonImplicit_ActorValue_QInstance())->healthAV == av &&
+                EffectSetting_CheckConditions(eff->setting, self->caster, self->target)) {
+                float cur1 = self->total;
+                self->total = EffectItem_GetMagnitude(eff) + cur1;
+            }
+            void* av2 = eff->setting->secondaryAV;
+            if (((ActorValueSingleton*)BSTSingletonImplicit_ActorValue_QInstance())->healthAV == av2 &&
+                EffectSetting_CheckConditions(eff->setting, self->caster, self->target)) {
+                float cur = self->total;
+                EffectSetting* es2 = eff->setting;
+                float weight = es2->secondaryAV ? es2->weightCC : 0.0f;
+                self->total = EffectItem_GetMagnitude(eff) * weight + cur;
+            }
+        }
+    }
+    return 1;
+}
+}   // namespace ns_HealthDamageFunctor_operator_call
+
+// @f4 0x140fd7c40
+namespace ns_Projectile_lambda_32d8f282_operator_call {
+struct Target;
+void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
+
+// Visits the target held by an iterator slot; tells the caller to continue.
+int Projectile_lambda_32d8f282_operator_call(Target** slot)
+{
+    BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
+    return 1;
+}
+}   // namespace ns_Projectile_lambda_32d8f282_operator_call
+
+// @f4 0x140fd7c70
+namespace ns_Projectile_lambda_2837d0a9_operator_call {
+struct Target;
+void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
+
+// Visits the target held by an iterator slot; tells the caller to continue.
+int Projectile_lambda_2837d0a9_operator_call(Target** slot)
+{
+    BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
+    return 1;
+}
+}   // namespace ns_Projectile_lambda_2837d0a9_operator_call
+
+// @f4 0x140fd7cd0
+namespace ns_hknpClosestPointFuncs_convexVsConvex_Projectile {
+extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
+
+class hkcdVertex : public hkVector4f {};
+
+struct hkRelArrayVertices {
+    uint16_t m_size;
+    uint16_t m_offset;
+
+    __forceinline const hkcdVertex* begin() const
+    {
+        return reinterpret_cast<const hkcdVertex*>(reinterpret_cast<const uint8_t*>(this) + m_offset);
+    }
+};
+
+class __declspec(align(16)) hknpShape : public hkReferencedObject {
+public:
+    uint16_t m_flags;
+    uint8_t m_numShapeKeyBits;
+    uint8_t m_dispatchType;
+    float m_convexRadius;
+    uint64_t m_userData;
+    void* m_properties;
+
+    __forceinline const class hknpConvexShape* asConvexShape() const
+    {
+        return (m_flags & 1) ? reinterpret_cast<const class hknpConvexShape*>(this) : 0;
+    }
+};
+
+class hknpConvexShape : public hknpShape {
+public:
+    __declspec(align(16)) hkRelArrayVertices m_vertices;
+};
+
+struct hknpBodyId {
+    uint32_t m_serialAndIndex;
+
+    static __forceinline hknpBodyId invalid()
+    {
+        hknpBodyId id;
+        id.m_serialAndIndex = 0x7fffffff;
+        return id;
+    }
+};
+
+struct hkAabb16 {
+    uint16_t m_min[4];
+    uint16_t m_max[4];
+};
+
+class hknpBody {
+public:
+    hkTransformf m_transform;
+    uint32_t m_flags;
+    uint32_t m_collisionFilterInfo;
+    const hknpShape* m_shape;
+    hkAabb16 m_aabb;
+    hknpBodyId m_id;
+};
+
+struct hknpQueryFilterData {
+    uint16_t m_materialId;
+    uint32_t m_collisionFilterInfo;
+    uint64_t m_userData;
+};
+
+struct hknpCollisionQuery {
+    hkPadSpu<void*> m_filter;
+    hknpQueryFilterData m_filterData;
+    uint8_t m_levelOfDetail;
+};
+
+struct hknpClosestPointsQuery : public hknpCollisionQuery {
+    hkPadSpu<const hknpShape*> m_shape;
+    hkPadSpu<float> m_maxDistance;
+    hkPadSpu<const hknpBody*> m_body;
+};
+
+struct hknpShapeKeyPath {
+    uint32_t m_key;
+    int32_t m_size;
+};
+
+struct hknpShapeQueryInfo {
+    hkPadSpu<const hknpBody*> m_body;
+    hkPadSpu<const hknpShape*> m_rootShape;
+    hkPadSpu<const hknpShape*> m_parentShape;
+    hknpShapeKeyPath m_shapeKeyPath;
+    hkPadSpu<const hkTransformf*> m_shapeToWorld;
+    hkPadSpu<const void*> m_shapeKeyMask;
+    hkPadSpu<float> m_shapeConvexRadius;
+    hkPadSpu<uint32_t> m_shapeIsScaled;
+    hkPadSpu<uint32_t> m_shapeScaleMode;
+    hkVector4f m_shapeScale;
+    hkVector4f m_shapeScaleOffset;
+};
+
+struct hknpCollisionResult {
+    struct BodyInfo {
+        hknpBodyId m_bodyId;
+        uint16_t m_shapeMaterialId;
+        hkPadSpu<uint32_t> m_shapeKey;
+        hkPadSpu<uint32_t> m_shapeCollisionFilterInfo;
+        hkPadSpu<uint64_t> m_shapeUserData;
+
+        __forceinline BodyInfo()
+        {
+            m_bodyId.m_serialAndIndex = 0x7fffffff;
+            m_shapeMaterialId = 0xffff;
+            m_shapeKey = 0xffffffff;
+            m_shapeCollisionFilterInfo = 0;
+            m_shapeUserData = 0;
+        }
+    };
+
+    hkVector4f m_position;
+    hkVector4f m_normal;
+    hkPadSpu<float> m_fraction;
+    BodyInfo m_queryBodyInfo;
+    BodyInfo m_hitBodyInfo;
+    uint64_t m_queryType;
+
+    __forceinline hknpCollisionResult()
+    {
+        m_position.setZero();
+        m_normal.setZero();
+        m_queryType = 4;
+    }
+};
+
+class hknpCollisionQueryCollector : public hkBaseObject {
+public:
+    virtual void reset();
+    virtual void addHit(const hknpCollisionResult& hit);
+    int32_t m_hints;
+    hkSimdFloat32 m_earlyOutThreshold;
+};
+
+namespace hkcdGsk {
+    enum GetClosestPointStatus { STATUS_OK = 0 };
+    struct GetClosestPointInput {
+        hkTransformf m_aTb;
+        hkPadSpu<uint32_t> m_handlePenetration;
+        hkSimdFloat32 m_coreCollisionTolerance;
+        hkPadSpu<float> m_terminationGrowthRate;
+
+        __forceinline GetClosestPointInput()
+        {
+            m_handlePenetration = 0;
+            m_coreCollisionTolerance = hkSimdFloat32::fromFloat(3.40282e+38f);
+            m_terminationGrowthRate = 1.4f;
+        }
+    };
+    struct Cache {
+        uint8_t m_vertexIds[4];
+        uint8_t m_dimAb;
+
+        __forceinline void initEmpty()
+        {
+            *reinterpret_cast<uint32_t*>(m_vertexIds) = 0;
+            m_dimAb = 0x41;
+        }
+    };
+    struct GetClosestPointOutput {
+        hkSimdFloat32 m_distance;
+        hkVector4f m_normalInA;
+        hkVector4f m_pointAinA;
+    };
+    GetClosestPointStatus __cdecl getClosestPoint(
+        const hkcdVertex* vertsA, int numVertsA,
+        const hkcdVertex* vertsB, int numVertsB,
+        const GetClosestPointInput& input, Cache* __restrict cache, GetClosestPointOutput& output);
+}
+
+class hkLifoAccess : public hkLifoAllocator {
+public:
+    __forceinline void* alloc128(int numBytes)
+    {
+        void* next = static_cast<char*>(m_cur) + numBytes;
+        if (numBytes <= m_slabSize && hkUlong(next) <= hkUlong(m_end)) {
+            void* ret = m_cur;
+            m_cur = next;
+            return ret;
+        }
+        return allocateFromNewSlab(numBytes);
+    }
+};
+
+static __forceinline const hkcdVertex* AllocScaledVerts(const hknpShapeQueryInfo& info, const hkcdVertex* verts, int numVerts)
+{
+    hkLifoAccess* lifo = static_cast<hkLifoAccess*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    int numBytes = (numVerts * static_cast<int>(sizeof(hkcdVertex)) + 127) & ~127;
+    hkcdVertex* scaled = static_cast<hkcdVertex*>(lifo->alloc128(numBytes));
+    for (int i = 0; i < numVerts; i++) {
+        const hkcdVertex& src = verts[i];
+        hkcdVertex& dst = scaled[i];
+        hkVector4f v;
+        v.setAddMul(info.m_shapeScaleOffset, info.m_shapeScale, src);
+        dst.setXYZ_W(v, src);
+    }
+    return scaled;
+}
+
+static __forceinline void FreeScaledVerts(const hkcdVertex* verts, int numVerts)
+{
+    int numBytes = (numVerts * static_cast<int>(sizeof(hkcdVertex)) + 127) & ~127;
+    hkLifoAllocator* lifo = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    lifo->fastBlockFree(const_cast<hkcdVertex*>(verts), numBytes);
+}
+
+extern "C" const hkVector4f g_vectorfConstants_2_m128_f32_0;
+extern "C" const hkVector4f g_vectorfConstants_38_m128_f32_0;
+extern "C" const hkVector4f g_vectorfConstants_3_m128_f32_0;
+extern "C" const hkVector4f g_vectorfConstants_33_m128_f32_0;
+extern "C" const float real_3fb33333;
+
+extern "C" const __m128 hkMath_hkSse_floatThree;
+extern "C" const __m128 hkMath_hkSse_floatHalf;
+
+static __forceinline void Dot3_3vs3(const hkVector4f& a0, const hkVector4f& b0, const hkVector4f& a1, const hkVector4f& b1,
+                                    const hkVector4f& a2, const hkVector4f& b2, hkVector4f& dotsOut)
+{
+    hkVector4f c0; c0.setMul(a0, b0);
+    hkVector4f c1; c1.setMul(a1, b1);
+    hkVector4f c2; c2.setMul(a2, b2);
+    {
+        const __m128 tmp = _mm_unpacklo_ps(c0.m_quad, c1.m_quad);
+        const __m128 tmp2 = _mm_unpackhi_ps(c0.m_quad, c1.m_quad);
+        c0.m_quad = _mm_movelh_ps(tmp, c2.m_quad);
+        c1.m_quad = _mm_shuffle_ps(_mm_movehl_ps(c0.m_quad, tmp), c2.m_quad, _MM_SHUFFLE(3, 1, 1, 0));
+        c2.m_quad = _mm_shuffle_ps(tmp2, c2.m_quad, _MM_SHUFFLE(3, 2, 1, 0));
+    }
+    hkVector4f s; s.setAdd(c0, c1);
+    dotsOut.setAdd(s, c2);
+}
+
+
+struct hknpCollisionQueryContext;
+
+namespace anon {
+namespace hknpClosestPointFuncs {
+
+// src: PC_PDB_2019 0x140fd7cd0
+void convexVsConvex(hknpCollisionQueryContext* queryContext,
+                    const hknpClosestPointsQuery& query,
+                    const hknpShapeQueryInfo& queryShapeInfo,
+                    const hknpShape* targetShape,
+                    const hknpQueryFilterData& targetShapeFilterData,
+                    const hknpShapeQueryInfo& targetShapeInfo,
+                    const hkTransformf& queryToTarget,
+                    bool queryAndTargetSwapped,
+                    hknpCollisionQueryCollector* collector)
+{
+    const hknpConvexShape* convexA = query.m_shape->asConvexShape();
+    const hknpConvexShape* convexB = targetShape->asConvexShape();
+    const hkcdVertex* vertsA = convexA->m_vertices.begin();
+    const hkcdVertex* vertsB = convexB->m_vertices.begin();
+    int numA = convexA->m_vertices.m_size;
+    int numB = convexB->m_vertices.m_size;
+
+    if (queryShapeInfo.m_shapeIsScaled) {
+        vertsA = AllocScaledVerts(queryShapeInfo, vertsA, numA);
+    }
+    if (targetShapeInfo.m_shapeIsScaled) {
+        vertsB = AllocScaledVerts(targetShapeInfo, vertsB, numB);
+    }
+
+    const float radiusB = targetShapeInfo.m_shapeConvexRadius;
+    const float radiusA = queryShapeInfo.m_shapeConvexRadius;
+    hkSimdFloat32 maxDistance = collector->m_earlyOutThreshold;
+    hkSimdFloat32 rB; rB.setFromFloat(radiusB);
+    hkSimdFloat32 rA; rA.setFromFloat(radiusA);
+    hkSimdFloat32 radiusSum; radiusSum.setAdd(rA, rB);
+
+    hkVector4f hitNormal; hitNormal.setZero();
+    hkVector4f hitPoint; hitPoint.setZero();
+    bool hit;
+
+    if (numA == 1 && numB == 3) {
+        hkVector4f p; p._setTransformedPos(queryToTarget, vertsA[0]);
+        hkVector4f lo; lo.setXYZ_W(g_vectorfConstants_2_m128_f32_0, g_vectorfConstants_38_m128_f32_0);
+        hkVector4f hi; hi.setXYZ_W(g_vectorfConstants_3_m128_f32_0, g_vectorfConstants_33_m128_f32_0);
+        hkVector4f e0; e0.setSub(vertsB[1], vertsB[0]);
+        hkVector4f e1; e1.setSub(vertsB[2], vertsB[1]);
+        hkVector4f e2; e2.setSub(vertsB[0], vertsB[2]);
+        hkVector4f d0; d0.setSub(p, vertsB[0]);
+        hkVector4f d1; d1.setSub(p, vertsB[1]);
+        hkVector4f d2; d2.setSub(p, vertsB[2]);
+        hkVector4f n; n.setCross(e0, e1);
+        hkVector4f c0; c0.setCross(e0, d0);
+        hkVector4f c1; c1.setCross(e1, d1);
+        hkVector4f c2; c2.setCross(e2, d2);
+
+        hkVector4f dots;
+        Dot3_3vs3(c0, n, c1, n, c2, n, dots);
+
+        hkVector4f closest;
+        if (lo.less(dots).allAreSet<hkVector4ComparisonMask::MASK_XYZ>()) {
+            hkSimdFloat32 nn = n.dot<3>(n);
+            hkSimdFloat32 nd = n.dot<3>(d0);
+            hkSimdFloat32 t; t.setDiv<HK_ACC_12_BIT, HK_DIV_SET_ZERO>(nd, nn);
+            closest.setSubMul(p, n, t);
+        } else {
+            hkVector4f lens; Dot3_3vs3(e0, e0, e1, e1, e2, e2, lens);
+            hkVector4f proj; Dot3_3vs3(d0, e0, d1, e1, d2, e2, proj);
+            hkVector4f t; t.setDiv<HK_ACC_12_BIT, HK_DIV_SET_ZERO>(proj, lens);
+            t.setClamped(t, lo, hi);
+
+            hkVector4f ty; ty.setBroadcast<1>(t);
+            hkVector4f q1; q1.setSubMul(d1, ty, e1);
+            hkVector4f tz; tz.setBroadcast<2>(t);
+            hkVector4f tx; tx.setBroadcast<0>(t);
+            hkVector4f q2; q2.setSubMul(d2, tz, e2);
+            hkVector4f q0; q0.setSubMul(d0, tx, e0);
+
+            q0.setSelect(q1.dot<3>(q1).greater(q0.dot<3>(q0)), q0, q1);
+            q0.setSelect(q0.dot<3>(q0).less(q2.dot<3>(q2)), q0, q2);
+            closest.setSub(p, q0);
+        }
+
+        p.sub(closest);
+        hkSimdFloat32 lenSq = p.dot<3>(p);
+        hkSimdFloat32 invLen;
+        {
+            const __m128 equalsZero = _mm_cmple_ps(lenSq.m_real, _mm_setzero_ps());
+            hkSimdFloat32 selfNonZero = lenSq;
+            hkSimdReal_AdvancedInterface::avoidDivideByZeroInDebug<HK_ACC_23_BIT>(equalsZero, selfNonZero.m_real);
+            const __m128 e = _mm_rsqrt_ps(selfNonZero.m_real);
+            const __m128 he = _mm_mul_ps(hkMath_hkSse_floatHalf, e);
+            const __m128 ree = _mm_mul_ps(_mm_mul_ps(selfNonZero.m_real, e), e);
+            invLen.m_real = _mm_andnot_ps(equalsZero, _mm_mul_ps(he, _mm_sub_ps(hkMath_hkSse_floatThree, ree)));
+        }
+        p.mul(invLen);
+        hkSimdFloat32 distance;
+        distance.m_real = _mm_sub_ps(_mm_mul_ps(invLen.m_real, lenSq.m_real), radiusSum.m_real);
+        if (distance.isLess(maxDistance)) {
+            hitPoint.setAddMul(closest, p, rB);
+            hitNormal = p;
+            maxDistance = distance;
+            hit = true;
+        } else {
+            hit = false;
+        }
+    } else {
+        hkcdGsk::GetClosestPointInput input;
+        input.m_terminationGrowthRate = real_3fb33333;
+        input.m_coreCollisionTolerance.m_real = g_vectorfConstants_33_m128_f32_0.m_quad;
+        input.m_handlePenetration = 1;
+        hkcdGsk::Cache cache;
+        cache.initEmpty();
+        input.m_aTb = queryToTarget;
+        hkcdGsk::GetClosestPointOutput output;
+        int status = hkcdGsk::getClosestPoint(vertsB, numB, vertsA, numA, input, &cache, output);
+        hkSimdFloat32 distance; distance.setSub(output.m_distance, radiusSum);
+        if (status <= 4 && distance.isLess(maxDistance)) {
+            hitPoint.setSubMul(output.m_pointAinA, output.m_normalInA, rB);
+            hitNormal.setNeg<4>(output.m_normalInA);
+            maxDistance = distance;
+            hit = true;
+        } else {
+            hit = false;
+        }
+    }
+
+    if (targetShapeInfo.m_shapeIsScaled) {
+        FreeScaledVerts(vertsB, numB);
+    }
+    if (queryShapeInfo.m_shapeIsScaled) {
+        FreeScaledVerts(vertsA, numA);
+    }
+
+    if (hit) {
+        hknpCollisionResult result;
+        result.m_fraction = maxDistance.getReal();
+        result.m_position._setTransformedPos(*targetShapeInfo.m_shapeToWorld.val(), hitPoint);
+        result.m_normal._setRotatedDir(targetShapeInfo.m_shapeToWorld->getRotation(), hitNormal);
+
+        const hknpBody* bodyA = queryShapeInfo.m_body;
+        result.m_queryBodyInfo.m_bodyId = bodyA ? bodyA->m_id : hknpBodyId::invalid();
+        result.m_queryBodyInfo.m_shapeKey = queryShapeInfo.m_shapeKeyPath.m_key;
+        result.m_queryBodyInfo.m_shapeMaterialId = query.m_filterData.m_materialId;
+        result.m_queryBodyInfo.m_shapeCollisionFilterInfo = query.m_filterData.m_collisionFilterInfo;
+        result.m_queryBodyInfo.m_shapeUserData = query.m_filterData.m_userData;
+
+        const hknpBody* bodyB = targetShapeInfo.m_body;
+        result.m_hitBodyInfo.m_bodyId = bodyB ? bodyB->m_id : hknpBodyId::invalid();
+        result.m_hitBodyInfo.m_shapeKey = targetShapeInfo.m_shapeKeyPath.m_key;
+        result.m_hitBodyInfo.m_shapeMaterialId = targetShapeFilterData.m_materialId;
+        result.m_hitBodyInfo.m_shapeCollisionFilterInfo = targetShapeFilterData.m_collisionFilterInfo;
+        result.m_hitBodyInfo.m_shapeUserData = targetShapeFilterData.m_userData;
+
+        collector->addHit(result);
+    }
+}
+
+} // namespace hknpClosestPointFuncs
+} // namespace anon
+}   // namespace ns_hknpClosestPointFuncs_convexVsConvex_Projectile
+
+// @f4 0x140fd8730
+namespace ns_hknpClosestPointFuncs_externMeshVsShape_Projectile {
+// The masks that keep the leading bits of a key, indexed by the bits in use.
+extern unsigned int hknpShapeKeyPath_usedBitsMaskTable[];
+
+// A sub-shape key and the number of bits it uses so far.
+struct KeyPath
+{
+    // Appends a child index in the next numBits bits; the unused low bits stay set.
+    void Append(int index, int numBits)
+    {
+        int newSize = size + numBits;
+        key = (key & hknpShapeKeyPath_usedBitsMaskTable[size]) | (((index + 1) << (sizeof(key) * 8 - newSize)) - 1);
+        size += numBits;
+    }
+
+    unsigned int key;           // 0x00
+    int size;                   // 0x04
+};
+
+// A collection of child shapes.
+struct ChildCollection
+{
+    virtual void Unk00();
+    virtual void Unk08();
+    virtual void Unk10();
+    virtual void Unk18();
+    virtual int GetCount();
+    virtual void GetChild(int index, void* child);
+    virtual unsigned short GetChildKey(int index);
+};
+
+// A shape whose children are walked.
+struct Shape
+{
+    char pad00[0x12];
+    unsigned char keyBits;                  // 0x12
+    char pad13[0x60 - 0x13];
+    ChildCollection* children;    // 0x60
+};
+
+// The shape a child is unpacked into.
+struct ChildShape
+{
+    char pad00[0x14];
+    unsigned int filterInfo;    // 0x14
+};
+
+// The query being run (0x38 bytes).
+struct Query
+{
+    void* unk00;                // 0x00
+    void* unk08;                // 0x08
+    void* unk10;                // 0x10
+    void* unk18;                // 0x18
+    void* shape;                // 0x20
+    void* unk28;                // 0x28
+    void* unk30;                // 0x30
+};
+
+// The per-shape context of the query (0x60 bytes).
+struct Context
+{
+    Context(const Context& other)
+        : unk00(other.unk00), unk08(other.unk08), unk10(other.unk10), path(other.path), unk20(other.unk20),
+          unk34(other.unk34), unk38(other.unk38), unk40(other.unk40), unk50(other.unk50)
+    {
+        unk28 = 0;
+        unk30 = other.unk30;
+    }
+
+    void* unk00;                // 0x00
+    void* unk08;                // 0x08
+    void* unk10;                // 0x10
+    KeyPath path;     // 0x18
+    void* unk20;                // 0x20
+    void* unk28;                // 0x28
+    int unk30;                  // 0x30
+    int unk34;                  // 0x34
+    int unk38;                  // 0x38
+    __m128 unk40;               // 0x40
+    __m128 unk50;               // 0x50
+};
+
+struct Filter
+{
+    char pad00[0x14];
+    unsigned int filterInfo;    // 0x14
+};
+
+// Told about each child before it is processed.
+struct ChildListener
+{
+    virtual void Unk00();
+    virtual void Unk08();
+    virtual void Unk10();
+    virtual void Unk18();
+    virtual void Unk20();
+    virtual void OnChild(unsigned short childKey, int kind, void* context0, void* context8, Shape* shape,
+                         unsigned int key, ChildShape* child, void** queryData);
+};
+
+struct Walker
+{
+    void* dispatcher;                       // 0x00
+    ChildListener* listener;      // 0x08
+    ChildShape* childShape;       // 0x10
+};
+
+struct ChildData
+{
+    __m128 unk00;
+};
+
+// The bounds of a child: lower and upper corner.
+struct ChildBounds
+{
+    ChildData lower;
+    ChildData upper;
+};
+
+void hknpTriangleShape_setVertices(ChildShape* child, ChildData* data, ChildData* out0,
+                   ChildData* out1);
+void hknpCollisionQueryDispatcherBase_getClosestPoints(void* dispatcher, Walker* walker, Query* query, Context* context,
+                   const Filter* filter, void* arg5, void* arg6, void* arg7, bool arg8, void* arg9);
+
+void hknpClosestPointFuncs_externMeshVsShape_Projectile(Walker* walker, const Query* query, const Context* context,
+                   const Filter* filter, void* arg5, void* arg6, void* arg7, bool arg8, void* arg9)
+{
+    Shape* shape = (Shape*)query->shape;
+    ChildCollection* children = shape->children;
+    for (int i = 0; i < children->GetCount(); ++i)
+    {
+        ChildData data;
+        children->GetChild(i, &data);
+        ChildShape* child = walker->childShape;
+        ChildBounds bounds;
+        hknpTriangleShape_setVertices(child, &data, &bounds.lower, &bounds.upper);
+        child->filterInfo = filter->filterInfo;
+
+        Context childContext(*context);
+        childContext.path.Append(i, shape->keyBits);
+
+        Query childQuery = *query;
+        childQuery.shape = child;
+
+        if (walker->listener)
+        {
+            unsigned short childKey = children->GetChildKey(i);
+            walker->listener->OnChild(childKey, 4, context->unk00, context->unk08, shape, childContext.path.key, child,
+                                      &childQuery.unk08);
+        }
+        hknpCollisionQueryDispatcherBase_getClosestPoints(walker->dispatcher, walker, &childQuery, &childContext, filter, arg5, arg6, arg7, arg8, arg9);
+    }
+}
+}   // namespace ns_hknpClosestPointFuncs_externMeshVsShape_Projectile
+
+// @f4 0x140fd8970
+namespace ns_hknpClosestPointFuncs_compoundVsShape_Projectile {
+// stand-in: hkVector4 (Havok SIMD vector)
+struct hkVector4 {
+    hkVector4() {}
+    hkVector4(const hkVector4& v) { m_quad = v.m_quad; }
+    void operator=(const hkVector4& v) { m_quad = v.m_quad; }
+
+    __m128 m_quad;
+};
+
+// stand-in: hkTransform (rotation columns, then the translation)
+struct hkTransform {
+    // sets this to the transform from the query space into the instance space (not bound yet)
+    void hkTransformf_setMul(const hkTransform& a, const hkTransform& b);
+
+    hkVector4 m_col[4];
+};
+
+// aTc = aTb * bTc
+inline void SetMul(hkTransform& out, const hkTransform& aTb, const hkTransform& bTc)
+{
+    const __m128 c0 = aTb.m_col[0].m_quad;
+    const __m128 c1 = aTb.m_col[1].m_quad;
+    const __m128 c2 = aTb.m_col[2].m_quad;
+    for (int i = 3; i >= 0; i--) {
+        const hkVector4& b = bTc.m_col[i];
+        const __m128 b0 = _mm_shuffle_ps(b.m_quad, b.m_quad, _MM_SHUFFLE(0, 0, 0, 0));
+        const __m128 b1 = _mm_shuffle_ps(b.m_quad, b.m_quad, _MM_SHUFFLE(1, 1, 1, 1));
+        const __m128 b2 = _mm_shuffle_ps(b.m_quad, b.m_quad, _MM_SHUFFLE(2, 2, 2, 2));
+        out.m_col[i].m_quad = _mm_add_ps(_mm_add_ps(_mm_mul_ps(c0, b0), _mm_mul_ps(c1, b1)), _mm_mul_ps(c2, b2));
+    }
+    out.m_col[3].m_quad = _mm_add_ps(out.m_col[3].m_quad, aTb.m_col[3].m_quad);
+}
+
+extern const hkVector4 g_vectorfConstants_3_m128_f32_0;   // (1, 1, 1, 1)
+extern const hkVector4 g_vectorfConstants_35_m128_f32_0;   // the scale tolerance
+extern const uint32_t hknpShapeKeyPath_usedBitsMaskTable[];  // key masks by the number of bits used
+
+// stand-in: hknpShape
+struct hknpShape {
+    uint8_t pad00[0x12];
+    uint8_t m_numShapeKeyBits;          // 12
+    uint8_t pad13;
+    float m_convexRadius;               // 14
+};
+
+// stand-in: hknpShapeInstance (0x80 bytes)
+struct hknpShapeInstance {
+    hkTransform m_transform;            // 00 (w of the first column holds flags)
+    hkVector4 m_scale;                  // 40
+    const hknpShape* m_shape;           // 50
+    uint16_t m_shapeTag;                // 58
+    uint8_t pad5a[0x60 - 0x5a];
+    uint8_t m_isFree;                   // 60
+    uint8_t pad61[0x80 - 0x61];
+};
+
+// stand-in: hknpStaticCompoundShape
+struct hknpStaticCompoundShape : hknpShape {
+    uint8_t pad18[0x60 - 0x18];
+    // walks the instances in use (free slots are skipped)
+    struct Iterator {
+        Iterator(const hknpStaticCompoundShape& shape) : m_shape(shape), m_index(-1) { next(); }
+        void next()
+        {
+            while (++m_index < m_shape.m_instanceCount) {
+                if (!m_shape.m_instances[(int16_t)m_index].m_isFree)
+                    return;
+            }
+            m_index = -1;
+        }
+        bool isValid() const { return m_index != -1; }
+        int16_t getIndex() const { return (int16_t)m_index; }
+
+        const hknpStaticCompoundShape& m_shape;
+        int m_index;
+    };
+
+    hknpShapeInstance* m_instances;     // 60
+    int m_instanceCount;                // 68
+};
+
+// stand-in: the shape key path of a query
+struct hknpShapeKeyPath {
+    // appends the key of a child to the path
+    void appendSubKey(uint32_t subKey, uint8_t numBits)
+    {
+        const int newSize = m_size + numBits;
+        m_key = (((subKey + 1) << (sizeof(m_key) * 8 - newSize)) - 1) | (m_key & hknpShapeKeyPath_usedBitsMaskTable[m_size]);
+        m_size += numBits;
+    }
+
+    uint32_t m_key;
+    int m_size;
+};
+
+// stand-in: hkPadSpu<T> (a plain wrapper on PC)
+template <class T>
+class hkPadSpu {
+public:
+    hkPadSpu() {}
+    hkPadSpu(T v) : m_storage(v) {}
+    operator T() const { return m_storage; }
+    T operator->() const { return m_storage; }
+
+private:
+    T m_storage;
+};
+
+// stand-in: hknpShapeQueryInfo
+struct hknpShapeQueryInfo {
+    hknpShapeQueryInfo(const hknpShapeQueryInfo& other)
+    {
+        m_body = other.m_body;
+        m_rootShape = other.m_rootShape;
+        m_parentShape = other.m_parentShape;
+        m_shapeKeyPath = other.m_shapeKeyPath;
+        m_shapeToWorld = other.m_shapeToWorld;
+        m_shapeAabb = other.m_shapeAabb;
+        m_shapeIsScaled = other.m_shapeIsScaled;
+        m_shapeHasFlippedFaces = other.m_shapeHasFlippedFaces;
+        m_shapeConvexRadius = other.m_shapeConvexRadius;
+        m_shapeScale = other.m_shapeScale;
+        m_shapeScaleOffset = other.m_shapeScaleOffset;
+    }
+
+    hkPadSpu<const void*> m_body;                 // 00
+    hkPadSpu<const hknpShape*> m_rootShape;       // 08
+    hkPadSpu<const hknpShape*> m_parentShape;     // 10
+    hknpShapeKeyPath m_shapeKeyPath;    // 18
+    hkPadSpu<const hkTransform*> m_shapeToWorld;  // 20
+    hkPadSpu<const void*> m_shapeAabb;            // 28
+    hkPadSpu<float> m_shapeConvexRadius;          // 30
+    hkPadSpu<int> m_shapeIsScaled;                // 34
+    hkPadSpu<int> m_shapeHasFlippedFaces;         // 38
+    hkVector4 m_shapeScale;             // 40
+    hkVector4 m_shapeScaleOffset;       // 50
+};
+
+// stand-in: the target of the query and its filter data
+struct hknpQueryFilterData {
+    uint64_t q0;
+    uint64_t q1;
+};
+
+struct QueryTarget {
+    uint64_t q00;                       // 00
+    hknpQueryFilterData m_filterData;   // 08
+    uint64_t q18;                       // 18
+    const hknpShape* m_shape;           // 20
+    uint64_t q28;                       // 28
+    uint64_t q30;                       // 30
+};
+
+// stand-in: hknpShapeTagCodec
+struct hknpShapeTagCodec {
+    virtual void vf00();
+    virtual void vf08();
+    virtual void vf10();
+    virtual void vf18();
+    virtual void vf20();
+    virtual void decode(uint16_t shapeTag, int context, const void* body, const hknpShape* rootShape,
+        const hknpShape* parentShape, uint32_t shapeKey, const hknpShape* shape, hknpQueryFilterData* filterData);
+};
+
+struct hknpCollisionQueryContext;
+
+// stand-in: the dispatcher of shape queries
+struct hknpCollisionQueryDispatcher {
+    // runs the query against a shape (not bound yet)
+    void hknpCollisionQueryDispatcherBase_getClosestPoints(hknpCollisionQueryContext* context, const QueryTarget& target, const hknpShapeQueryInfo& targetInfo,
+        const void* query, const void* queryInfo, const void* queryFilterData, const hkTransform& queryToTarget,
+        bool swapped, void* collector);
+};
+
+struct hknpCollisionQueryContext {
+    hknpCollisionQueryDispatcher* m_dispatcher;     // 00
+    hknpShapeTagCodec* m_shapeTagCodec;             // 08
+};
+
+// src: reasoned name (Havok hknp: the shape query of a static compound shape, run against every instance in use)
+void hknpClosestPointFuncs_compoundVsShape_Projectile(hknpCollisionQueryContext* context, const QueryTarget& target, const hknpShapeQueryInfo& targetInfo,
+    const void* query, const void* queryInfo, const void* queryFilterData, const hkTransform& queryToTarget, bool swapped,
+    void* collector)
+{
+    const hknpStaticCompoundShape* shape = (const hknpStaticCompoundShape*)target.m_shape;
+    for (hknpStaticCompoundShape::Iterator it(*shape); it.isValid(); it.next()) {
+        const hknpShapeInstance& instance = shape->m_instances[it.getIndex()];
+
+        hkTransform queryToInstance;
+        queryToInstance.hkTransformf_setMul(queryToTarget, instance.m_transform);
+
+        hkTransform instanceToWorld;
+        SetMul(instanceToWorld, *targetInfo.m_shapeToWorld, instance.m_transform);
+
+        const hknpShape* childShape = instance.m_shape;
+        hknpShapeQueryInfo instanceInfo = targetInfo;
+        instanceInfo.m_shapeKeyPath.appendSubKey(it.getIndex(), shape->m_numShapeKeyBits);
+        instanceInfo.m_shapeToWorld = &instanceToWorld;
+        instanceInfo.m_shapeAabb = 0;
+        instanceInfo.m_shapeConvexRadius = childShape->m_convexRadius;
+
+        __m128 scale = instance.m_scale.m_quad;
+        __m128 diff = _mm_sub_ps(scale, g_vectorfConstants_3_m128_f32_0.m_quad);
+        diff = _mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(diff), 1), 1));
+        if ((_mm_movemask_ps(_mm_cmple_ps(diff, g_vectorfConstants_35_m128_f32_0.m_quad)) & 7) != 7) {
+            instanceInfo.m_shapeIsScaled = 1;
+            instanceInfo.m_shapeHasFlippedFaces = ~(instance.m_transform.m_col[0].m_quad.m128_u32[3] >> 5) & 1;
+            instanceInfo.m_shapeScale.m_quad = scale;
+            instanceInfo.m_shapeScaleOffset.m_quad = _mm_setzero_ps();
+        }
+
+        QueryTarget instanceTarget = target;
+        instanceTarget.m_shape = childShape;
+        if (context->m_shapeTagCodec)
+            context->m_shapeTagCodec->decode(instance.m_shapeTag, 4, targetInfo.m_body, targetInfo.m_rootShape, shape,
+                instanceInfo.m_shapeKeyPath.m_key, childShape, &instanceTarget.m_filterData);
+
+        context->m_dispatcher->hknpCollisionQueryDispatcherBase_getClosestPoints(context, instanceTarget, instanceInfo, query, queryInfo, queryFilterData,
+            queryToInstance, swapped, collector);
+    }
+}
+}   // namespace ns_hknpClosestPointFuncs_compoundVsShape_Projectile
+
+// @f4 0x140fd8cb0
+namespace ns_hknpClosestPointFuncs_compoundVsCompound_Projectile {
+struct DispatchField
+{
+    uint8_t unknown000[0x12];
+    uint8_t unknown012;
+};
+
+struct DispatchSource
+{
+    uint8_t unknown000[0x20];
+    DispatchField* unknown020;
+};
+
+void hknpClosestPointFuncs_getClosestPointsFlipped_Projectile(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
+void hknpClosestPointFuncs_compoundVsShape_Projectile(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
+
+void hknpClosestPointFuncs_compoundVsCompound_Projectile(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data)
+{
+    if (source->unknown020->unknown012 > context->unknown012)
+        hknpClosestPointFuncs_getClosestPointsFlipped_Projectile(object, source, count, context, value, index, flags, mode, data);
+    else
+        hknpClosestPointFuncs_compoundVsShape_Projectile(object, source, count, context, value, index, flags, mode, data);
+}
+}   // namespace ns_hknpClosestPointFuncs_compoundVsCompound_Projectile
+
+// @f4 0x140fd8d20
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+namespace ns_hknpCastShapeFuncs_castShapeConvex_Projectile {
+#define HK_DISABLE_MATH_CONSTRUCTORS
+
+struct hknpBodyIdDiscriminant {};
+typedef hkHandle<hkUint32, 0x7fffffff, hknpBodyIdDiscriminant> hknpBodyId;
+
+struct hknpMaterialIdDiscriminant {};
+typedef hkHandle<hkUint16, 0xffff, hknpMaterialIdDiscriminant> hknpMaterialId;
+
+struct hknpQueryFilterData {
+    hknpMaterialId m_materialId;             // 0x00
+    hkUint16 m_pad02;                        // 0x02
+    hkUint32 m_collisionFilterInfo;          // 0x04
+    hkUint64 m_userData;                     // 0x08
+};
+
+struct hknpCollisionQuery {
+    const class hknpCollisionFilter* m_filter; // 0x00
+    hknpQueryFilterData m_filterData;          // 0x08
+    hkUint8 m_levelOfDetail;                   // 0x18
+    hkUint8 m_pad19[7];                        // 0x19
+};
+
+struct hknpShapeKeyPath {
+    hkUint32 m_key;  // 0x00
+    hkInt32 m_size;  // 0x04
+};
+
+class hknpBody {
+public:
+    hkTransformf m_transform;                 // 0x00
+    hkUint32 m_flags;                         // 0x40
+    hkUint32 m_collisionFilterInfo;           // 0x44
+    const class hknpShape* m_shape;           // 0x48
+    hkUint8 m_aabb[16];                       // 0x50
+    hknpBodyId m_id;                          // 0x60
+    __forceinline hknpBodyId getId() const { return m_id; }
+    hkUint8 m_pad64[0x2c];                    // 0x64
+};
+
+class hkcdVertex : public hkVector4f {
+};
+
+struct hkRelArrayHeader {
+    hkUint16 m_size;
+    hkUint16 m_offset;
+    __forceinline const hkcdVertex* begin() const {
+        return reinterpret_cast<const hkcdVertex*>(
+            reinterpret_cast<const char*>(this) + m_offset);
+    }
+};
+
+class hknpConvexShape {
+public:
+    hkUint8 m_pad00[0x14];                    // 0x00
+    hkFloat32 m_convexRadius;                 // 0x14
+    hkUint8 m_pad18[0x18];                    // 0x18
+    union {
+        struct {
+            hkUint16 m_numVertices;                   // 0x30
+            hkUint16 m_verticesOffset;                // 0x32
+        };
+        hkRelArrayHeader m_vertices;
+    };
+
+    __forceinline const hkcdVertex* getVertices() const {
+        return m_vertices.begin();
+    }
+};
+
+struct hknpShapeCastQuery : public hknpCollisionQuery {
+    const hknpConvexShape* m_shape;           // 0x20
+    hkUint8 m_pad28[0x18];                    // 0x28
+    hkVector4f m_ray;                         // 0x40
+    hkUint8 m_pad50[0x10];                    // 0x50
+    hkFloat32 m_maxExtraPenetration;          // 0x60
+    hkFloat32 m_startFraction;                // 0x64
+    hkFloat32 m_accuracy;                     // 0x68
+};
+
+struct hknpShapeQueryInfo {
+    const hknpBody* m_body;                   // 0x00
+    const class hknpShape* m_rootShape;       // 0x08
+    const class hknpShape* m_parentShape;     // 0x10
+    hknpShapeKeyPath m_shapeKeyPath;          // 0x18
+    const hkTransformf* m_shapeToWorld;       // 0x20
+    const void* m_scalingInternals;           // 0x28
+    hkFloat32 m_scaledRadius;                 // 0x30
+    hkBool32 m_isScaled;                      // 0x34
+    hkUint64 m_pad38;                         // 0x38
+    hkVector4f m_scale;                       // 0x40
+    hkVector4f m_offset;                      // 0x50
+};
+
+struct hknpCollisionResult {
+    struct BodyInfo {
+        hknpBodyId m_bodyId;                  // 0x00
+        hknpMaterialId m_shapeMaterialId;     // 0x04
+        hkUint16 m_pad06;                     // 0x06
+        hkUint32 m_shapeKey;                  // 0x08
+        hkUint32 m_shapeCollisionFilterInfo;  // 0x0c
+        hkUint64 m_shapeUserData;             // 0x10
+
+        __forceinline BodyInfo()
+            : m_bodyId(0x7fffffff)
+            , m_shapeKey(0xffffffffU)
+        {
+            m_shapeMaterialId = hknpMaterialId(0xffff);
+            m_shapeCollisionFilterInfo = 0;
+            m_shapeUserData = 0;
+        }
+    };
+
+    hkVector4f m_position;                    // 0x00
+    hkVector4f m_normal;                      // 0x10
+    hkFloat32 m_fraction;                     // 0x20
+    hkUint32 m_pad24;                         // 0x24
+    BodyInfo m_queryBodyInfo;                 // 0x28
+    BodyInfo m_hitBodyInfo;                   // 0x40
+    hkUint64 m_queryType;                     // 0x58
+
+    __forceinline hknpCollisionResult()
+    {
+        m_position.setZero();
+        m_normal.setZero();
+        m_fraction = 3.402820018375656e38f;
+    }
+};
+
+class hknpCollisionQueryCollector : public hkBaseObject {
+public:
+    virtual void reset() = 0;                                  // 0x10
+    virtual void addHit(const hknpCollisionResult& hit) = 0;   // 0x18
+    virtual bool hasHit() const = 0;                           // 0x20
+    virtual int getNumHits() const = 0;                        // 0x28
+    virtual const hknpCollisionResult* getHits() const = 0;    // 0x30
+
+    hkInt32 m_numHits;                        // 0x08
+    hkSimdFloat32 m_earlyOutThreshold;        // 0x10
+};
+
+namespace hkcdGsk {
+    enum GetClosestPointStatus {
+        GET_CLOSEST_POINT_STATUS_OK = 0
+    };
+
+    struct GetClosestPointInput {
+        hkTransformf m_aTb;                   // 0x00
+        hkUint32 m_enableGjk;                 // 0x40
+        hkUint32 m_pad44[3];                  // 0x44
+        hkSimdFloat32 m_maxDistance;          // 0x50
+        hkFloat32 m_tolerance;                // 0x60
+        hkUint32 m_pad64[3];                  // 0x64
+    };
+
+    struct Cache {
+        hkUint8 m_data[4];                    // 0x00
+        hkUint8 m_gskFlags;                   // 0x04
+    };
+
+    struct GetClosestPointOutput {
+        hkSimdFloat32 m_distance;             // 0x00
+        hkVector4f m_normalInA;               // 0x10
+        hkVector4f m_closestPointOnA;         // 0x20
+    };
+
+    GetClosestPointStatus __cdecl getClosestPoint(
+        const hkcdVertex* vertsA,
+        int numVertsA,
+        const hkcdVertex* vertsB,
+        int numVertsB,
+        const GetClosestPointInput& input,
+        Cache* __restrict cache,
+        GetClosestPointOutput& output);
+}
+
+class hknpCollisionQueryContext;
+
+extern "C" {
+    extern const __m128 hkMath_hkSse_floatThree;
+    extern const __m128 hkMath_hkSse_floatHalf;
+}
+static __forceinline __m128 quadRsqrt23(const __m128& r)
+{
+    const __m128 e = _mm_rsqrt_ps(r);
+    const __m128 he = _mm_mul_ps(e, *reinterpret_cast<const __m128*>(&hkMath_hkSse_floatHalf));
+    const __m128 ree = _mm_mul_ps(_mm_mul_ps(r, e), e);
+    return _mm_mul_ps(he, _mm_sub_ps(*reinterpret_cast<const __m128*>(&hkMath_hkSse_floatThree), ree));
+}
+
+static __forceinline hkSimdFloat32 rsqrt23SetZero(const hkSimdFloat32& r)
+{
+    const __m128 equalsZero = _mm_cmple_ps(r.m_real, _mm_setzero_ps());
+    hkSimdFloat32 rNonZero = r;
+    const __m128 e = quadRsqrt23(rNonZero.m_real);
+    hkSimdFloat32 out; out.m_real = _mm_andnot_ps(equalsZero, e);
+    return out;
+}
+
+static __forceinline void setDiv12ZeroP_B(hkSimdFloat32& self, hkSimdFloat32Parameter a, hkSimdFloat32Parameter b, hkSimdFloat32Parameter z) {
+    hkSimdFloat32 bNonZero = b;
+    const hkSingleFloat32 equalsZero = _mm_cmpeq_ps(bNonZero.m_real, z.m_real);
+    hkSingleFloat32 e;
+    hkSimdReal_AdvancedInterface::unrollf_setDiv<HK_ACC_12_BIT, HK_DIV_IGNORE>::apply(e, a, bNonZero);
+    self.m_real = _mm_andnot_ps(equalsZero, e);
+}
+static __forceinline void setDiv12ZeroP_B(hkVector4f& self, hkVector4fParameter a, hkVector4fParameter b, hkSimdFloat32Parameter z) {
+    hkVector4f bNonZero = b;
+    const hkQuadFloat32 equalsZero = _mm_cmpeq_ps(bNonZero.m_quad, z.m_real);
+    hkQuadFloat32 e;
+    hkVector4_AdvancedInterface::unrollf_setDiv<HK_ACC_12_BIT, HK_DIV_IGNORE>::apply(e, a, bNonZero);
+    self.m_quad = _mm_andnot_ps(equalsZero, e);
+}
+static __forceinline void setDiv12ZeroP(hkSimdFloat32& self, hkSimdFloat32Parameter a, hkSimdFloat32Parameter b, hkSimdFloat32Parameter z) {
+    const hkSingleFloat32 equalsZero = _mm_cmpeq_ps(b.m_real, z.m_real);
+    hkSimdFloat32 bNonZero = b;
+    hkSingleFloat32 e;
+    hkSimdReal_AdvancedInterface::unrollf_setDiv<HK_ACC_12_BIT, HK_DIV_IGNORE>::apply(e, a, bNonZero);
+    self.m_real = _mm_andnot_ps(equalsZero, e);
+}
+static __forceinline void setDiv12ZeroP(hkVector4f& self, hkVector4fParameter a, hkVector4fParameter b, hkSimdFloat32Parameter z) {
+    const hkQuadFloat32 equalsZero = _mm_cmpeq_ps(b.m_quad, z.m_real);
+    hkVector4f bNonZero = b;
+    hkQuadFloat32 e;
+    hkVector4_AdvancedInterface::unrollf_setDiv<HK_ACC_12_BIT, HK_DIV_IGNORE>::apply(e, a, bNonZero);
+    self.m_quad = _mm_andnot_ps(equalsZero, e);
+}
+static __forceinline void closestPointOnTriangleRef(
+    const hkVector4f& p,
+    const hkcdVertex* targetVerts,
+    hkVector4f& closestPoint,
+    hkSimdFloat32Parameter zeroParam)
+{
+    hkVector4f zeroVec;
+    zeroVec.setXYZ_W(
+        hkVector4f::getConstant<HK_QUADREAL_0>(),
+        hkSimdFloat32::getConstant<HK_QUADREAL_MINUS_MAX>());
+    hkVector4f oneVec;
+    oneVec.setXYZ_W(
+        hkVector4f::getConstant<HK_QUADREAL_1>(),
+        hkSimdFloat32::getConstant<HK_QUADREAL_MAX>());
+
+    const hkVector4f v0 = targetVerts[0];
+    const hkVector4f v1 = targetVerts[1];
+    const hkVector4f v2 = targetVerts[2];
+
+    hkVector4f e01; e01.setSub(v1, v0);
+    hkVector4f e12; e12.setSub(v2, v1);
+    hkVector4f e20; e20.setSub(v0, v2);
+    hkVector4f p0; p0.setSub(p, v0);
+    hkVector4f p2; p2.setSub(p, v2);
+    hkVector4f p1; p1.setSub(p, v1);
+
+    hkVector4f n; n.setCross(e01, e12);
+    hkVector4f c0; c0.setCross(e01, p0);
+    hkVector4f c1; c1.setCross(e12, p1);
+    hkVector4f c2; c2.setCross(e20, p2);
+
+    hkVector4f dots;
+    hkVector4fUtil::dot3_3vs3(c0, n, c1, n, c2, n, dots);
+
+    if (dots.greater(zeroVec).allAreSet<hkVector4ComparisonMask::MASK_XYZ>()) {
+        const hkSimdFloat32 nLenSq = n.lengthSquared<3>();
+        const hkSimdFloat32 nDotP0 = n.dot<3>(p0);
+        hkSimdFloat32 d;
+        setDiv12ZeroP_B(d, nDotP0, nLenSq, zeroParam);
+        closestPoint.setSubMul(p, n, d);
+    } else {
+        hkVector4f edgeLenSq;
+        hkVector4fUtil::dot3_3vs3(e01, e01, e12, e12, e20, e20, edgeLenSq);
+        hkVector4f edgeDots;
+        hkVector4fUtil::dot3_3vs3(p0, e01, p1, e12, p2, e20, edgeDots);
+
+        hkVector4f t;
+        setDiv12ZeroP_B(t, edgeDots, edgeLenSq, zeroParam);
+        hkVector4fComparison cmp = t.less(oneVec);
+        t.setSelect(cmp, t, oneVec);
+        t.setMax(zeroVec, t);
+
+        hkVector4f d1; d1.setSubMul(p1, e12, t.getComponent<1>());
+        hkVector4f d2; d2.setSubMul(p2, e20, t.getComponent<2>());
+        hkVector4f d0; d0.setSubMul(p0, e01, t.getComponent<0>());
+
+        const hkSimdFloat32 len0 = d0.lengthSquared<3>();
+        const hkSimdFloat32 len1 = d1.lengthSquared<3>();
+        hkVector4fComparison cmp01 = len0.less(len1);
+        hkVector4f bestD;
+        bestD.setSelect(cmp01, d0, d1);
+        const hkSimdFloat32 len2 = d2.lengthSquared<3>();
+        const hkSimdFloat32 lenBest = bestD.lengthSquared<3>();
+        hkVector4fComparison cmp2 = lenBest.less(len2);
+        bestD.setSelect(cmp2, bestD, d2);
+        closestPoint.setSub(p, bestD);
+    }
+}
+
+static __forceinline bool sphereVsTriangleStep(
+    const hkTransformf& curBToA,
+    const hkcdVertex* queryVerts,
+    const hkcdVertex* targetVerts,
+    const hkSimdFloat32& zero,
+    const hkSimdFloat32& combinedRadius,
+    const hkSimdFloat32& radB,
+    hkSimdFloat32& bestFrac,
+    hkVector4f& hitPos,
+    hkVector4f& hitNormal)
+{
+    hkVector4f b0; b0.setMul(curBToA.getColumn<0>(), queryVerts[0].getComponent<0>());
+    hkVector4f b1; b1.setMul(curBToA.getColumn<1>(), queryVerts[0].getComponent<1>());
+    hkVector4f b2; b2.setMul(curBToA.getColumn<2>(), queryVerts[0].getComponent<2>());
+    hkVector4f p;
+    p.setAdd(b0, b1);
+    p.add(b2);
+    p.add(curBToA.getTranslation());
+    hkVector4f closestPoint;
+    closestPointOnTriangleRef(p, targetVerts, closestPoint, zero);
+    hkVector4f normalInA;
+    normalInA.setSub(p, closestPoint);
+    const hkSimdFloat32 len2 = normalInA.lengthSquared<3>();
+    const hkSimdFloat32 lenInv = rsqrt23SetZero(len2);
+    normalInA.mul(lenInv);
+    const hkSimdFloat32 rawDist = len2 * lenInv;
+    hkSimdFloat32 dist;
+    dist.setSub(rawDist, combinedRadius);
+    if (dist >= bestFrac) {
+        return false;
+    }
+    hitPos.setAddMul(closestPoint, normalInA, radB);
+    hitNormal = normalInA;
+    bestFrac = dist;
+    return true;
+}
+
+static __forceinline void loadBothRadiiSwapOrder(
+    hkFloat32 t, hkFloat32 q,
+    hkSimdFloat32& combined, hkSimdFloat32& radB)
+{
+    __m128 tb = _mm_load_ss(&t);
+    __m128 qa = _mm_load_ss(&q);
+    qa = _mm_shuffle_ps(qa, qa, 0);
+    tb = _mm_shuffle_ps(tb, tb, 0);
+    radB.m_real = tb;
+    combined.m_real = _mm_add_ps(qa, tb);
+}
+
+static __forceinline hkSimdFloat32 byvalFromFloat(hkFloat32 val)
+{
+    return hkSimdFloat32::fromFloat(val);
+}
+
+static __forceinline hkSimdFloat32 simdFromFloatVal(hkFloat32 val)
+{
+    hkSimdFloat32 r;
+    r.m_real = _mm_set1_ps(val);
+    return r;
+}
+
+static __forceinline const hkcdVertex* scaleVerticesPtr(
+    const hkcdVertex* srcVerts,
+    int numVerts,
+    const hknpShapeQueryInfo& info)
+{
+    hkcdVertex* dst = hkAllocateStack<hkcdVertex>(numVerts);
+    const hkcdVertex* src = srcVerts;
+    hkInt64 n = numVerts;
+    if (numVerts > 0) {
+        hkInt64 diff = reinterpret_cast<const char*>(dst) - reinterpret_cast<const char*>(src);
+        do {
+            const __m128 sc = _mm_load_ps(reinterpret_cast<const float*>(&info.m_scale));
+            const hkcdVertex cur = *src;
+            hkVector4f v;
+            v.m_quad = _mm_mul_ps(sc, cur.m_quad);
+            v.add(info.m_offset);
+            reinterpret_cast<hkcdVertex*>(const_cast<char*>(reinterpret_cast<const char*>(src) + diff))->setXYZ_W(v, cur);
+            ++src;
+            --n;
+        } while (n != 0);
+    }
+    return dst;
+}
+
+static __forceinline void freeScaledVertices(
+    const hkcdVertex* verts,
+    int numVerts,
+    const hknpShapeQueryInfo& info)
+{
+    if (info.m_isScaled) {
+        hkDeallocateStack<hkcdVertex>(const_cast<hkcdVertex*>(verts), numVerts);
+    }
+}
+
+static __forceinline void fillCollisionResult(
+    hknpCollisionResult& hit,
+    const hkVector4f& posLocal,
+    const hkVector4f& normalLocal,
+    hkSimdFloat32Parameter fraction,
+    const hknpShapeCastQuery& query,
+    const hknpShapeQueryInfo& queryShapeInfo,
+    const hknpConvexShape* targetShape,
+    const hknpQueryFilterData& targetFilterData,
+    const hknpShapeQueryInfo& targetShapeInfo,
+    hkUint64 queryType)
+{
+    (void)targetShape;
+    hit.m_queryType = queryType;
+    hit.m_position._setTransformedPos(*targetShapeInfo.m_shapeToWorld, posLocal);
+    hit.m_normal._setRotatedDir(targetShapeInfo.m_shapeToWorld->getRotation(), normalLocal);
+    hit.m_fraction = fraction.getReal();
+    {
+        const hknpBodyId& qBodyId = queryShapeInfo.m_body ? queryShapeInfo.m_body->getId() : hknpBodyId(0x7fffffff);
+        hit.m_queryBodyInfo.m_bodyId = qBodyId;
+    }
+    hit.m_queryBodyInfo.m_shapeKey = queryShapeInfo.m_shapeKeyPath.m_key;
+    hit.m_queryBodyInfo.m_shapeMaterialId = query.m_filterData.m_materialId;
+    hit.m_queryBodyInfo.m_shapeCollisionFilterInfo = query.m_filterData.m_collisionFilterInfo;
+    hit.m_queryBodyInfo.m_shapeUserData = query.m_filterData.m_userData;
+    {
+        const hknpBodyId& tBodyId = targetShapeInfo.m_body ? targetShapeInfo.m_body->getId() : hknpBodyId(0x7fffffff);
+        hit.m_hitBodyInfo.m_bodyId = tBodyId;
+    }
+    hit.m_hitBodyInfo.m_shapeKey = targetShapeInfo.m_shapeKeyPath.m_key;
+    hit.m_hitBodyInfo.m_shapeMaterialId = targetFilterData.m_materialId;
+    hit.m_hitBodyInfo.m_shapeCollisionFilterInfo = targetFilterData.m_collisionFilterInfo;
+    hit.m_hitBodyInfo.m_shapeUserData = targetFilterData.m_userData;
+}
+
+// src: PC_PDB_2019 0x140fd8d20
+void hknpCastShapeFuncs_castShapeConvex_Projectile(
+    hknpCollisionQueryContext* /*queryContext*/,
+    const hknpShapeCastQuery& query,
+    const hknpShapeQueryInfo& queryShapeInfo,
+    const hknpConvexShape* targetShape,
+    const hknpQueryFilterData& targetFilterData,
+    const hknpShapeQueryInfo& targetShapeInfo,
+    const hkTransformf& bToA,
+    bool /*queryAndTargetSwapped*/,
+    hknpCollisionQueryCollector* collector,
+    hknpCollisionQueryCollector* startCollector)
+{
+    bool hitFound = false;
+    const hknpConvexShape* queryShape = query.m_shape;
+    hkTransformf curBToA = bToA;
+    hkSimdFloat32 bestFrac = hkSimdFloat32::getConstant<HK_QUADREAL_MAX>();
+    const hkcdVertex* queryVerts = queryShape->getVertices();
+    int numTargetVerts = targetShape->m_numVertices;
+    hkSimdFloat32 frac; frac.setZero();
+    hkSimdFloat32 maxPen = byvalFromFloat(query.m_maxExtraPenetration);
+    hkFloat32 targetRadius = targetShape->m_convexRadius;
+    int numQueryVerts = queryShape->m_numVertices;
+    hkVector4f hitNormal; hitNormal.setZero();
+    hkSimdFloat32 zero; zero.setZero();
+    hkFloat32 queryRadius = queryShape->m_convexRadius;
+    hkVector4f hitPos; hitPos.setZero();
+    const hkcdVertex* targetVerts = targetShape->getVertices();
+    hkSimdFloat32 startThresh = byvalFromFloat(query.m_startFraction);
+    if (queryShapeInfo.m_isScaled) {
+        queryVerts = scaleVerticesPtr(queryVerts, numQueryVerts, queryShapeInfo);
+        queryRadius = queryShapeInfo.m_scaledRadius;
+    }
+    if (targetShapeInfo.m_isScaled) {
+        targetVerts = scaleVerticesPtr(targetVerts, numTargetVerts, targetShapeInfo);
+        targetRadius = targetShapeInfo.m_scaledRadius;
+    }
+
+    int iter = 0;
+    hkSimdFloat32 radB, combinedRadius;
+    loadBothRadiiSwapOrder(targetRadius, queryRadius, combinedRadius, radB);
+
+    do {
+        if (numQueryVerts == 1 && numTargetVerts == 3) {
+            if (!sphereVsTriangleStep(curBToA, queryVerts, targetVerts, zero, combinedRadius, radB, bestFrac, hitPos, hitNormal)) {
+                break;
+            }
+        } else {
+            hkcdGsk::GetClosestPointInput input;
+            input.m_maxDistance = hkSimdFloat32::getConstant<HK_QUADREAL_MAX>();
+            input.m_aTb = curBToA;
+            input.m_enableGjk = 1;
+            input.m_tolerance = 1.4f;
+
+            hkcdGsk::Cache cache;
+            *reinterpret_cast<hkUint32*>(cache.m_data) = 0;
+            cache.m_gskFlags = 0x41;
+
+            hkcdGsk::GetClosestPointOutput output;
+            hkcdGsk::GetClosestPointStatus st = hkcdGsk::getClosestPoint(
+                targetVerts, numTargetVerts,
+                queryVerts, numQueryVerts,
+                input, &cache, output);
+            hkSimdFloat32 dist;
+            dist.setSub(output.m_distance, combinedRadius);
+            if (st > 4 || dist >= bestFrac) {
+                break;
+            }
+            hitPos.setSubMul(output.m_closestPointOnA, output.m_normalInA, radB);
+            hitNormal.setNeg<4>(output.m_normalInA);
+            bestFrac = dist;
+        }
+
+        hkSimdFloat32 accuracy = byvalFromFloat(query.m_accuracy);
+        hkSimdFloat32 distWithAcc;
+        distWithAcc.setAdd(bestFrac, accuracy);
+
+        if (iter == 0 && startCollector != 0 && bestFrac <= startThresh) {
+            hknpCollisionResult hit;
+            fillCollisionResult(
+                hit, hitPos, hitNormal, bestFrac,
+                query, queryShapeInfo, targetShape, targetFilterData, targetShapeInfo, 4);
+            startCollector->addHit(hit);
+        }
+
+        if (distWithAcc <= maxPen) {
+            hitFound = true;
+            break;
+        }
+        curBToA.getTranslation() = query.m_ray;
+        hkSimdFloat32 proj = curBToA.getTranslation().dot3(hitNormal);
+        if (proj >= zero) {
+            break;
+        }
+        hkSimdFloat32 step;
+        step.setDiv<HK_ACC_23_BIT, HK_DIV_IGNORE>(distWithAcc, proj);
+        hkSimdFloat32 nextFrac;
+        nextFrac.setSub(frac, step);
+        if (nextFrac > collector->m_earlyOutThreshold) {
+            break;
+        }
+        curBToA.getTranslation().mul(nextFrac);
+        curBToA.getTranslation().add(bToA.getTranslation());
+        frac = nextFrac;
+        ++iter;
+    } while (iter < 0x100);
+
+    freeScaledVertices(targetVerts, numTargetVerts, targetShapeInfo);
+    freeScaledVertices(queryVerts, numQueryVerts, queryShapeInfo);
+
+    if (hitFound) {
+        hknpCollisionResult hit;
+        fillCollisionResult(
+            hit, hitPos, hitNormal, frac,
+            query, queryShapeInfo, targetShape, targetFilterData, targetShapeInfo, 2);
+        collector->addHit(hit);
+    }
+}
+}   // namespace ns_hknpCastShapeFuncs_castShapeConvex_Projectile
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+
 // @f4 0x140fd98f0
 namespace ns_InventoryKill_QEventSource {
 struct Array
@@ -4283,7 +7813,7 @@ void BSAudioManager_GetSoundHandle(AudioManager* manager, AudioSource* source, A
 bool BSSoundHandle_IsValid(AudioSource* source);
 
 // Plays the source for the emitter unless it is muted.
-void SetupActiveSound_BSSoundHandle_BGSSoundDescriptorForm_float(AudioSource* source, AudioEmitter* emitter, float volume) {
+void SetupActiveSound(AudioSource* source, AudioEmitter* emitter, float volume) {
     if (BSSoundHandle_IsValid(source)) {
         return;
     }
@@ -4303,7 +7833,7 @@ struct RefCounted {
     volatile long refCount;
 };
 
-extern "C" void UpdateJob_void()
+extern "C" void UpdateJob()
 {
     void* rax = CELLJobs_GetJobData();
     void* rdi = rax;
@@ -4324,7 +7854,7 @@ extern "C" void UpdateJob_void()
 }   // namespace ns_UpdateJob
 
 // @f4 0x140fd9aa0
-namespace ns_DoUpdate_Projectile_RunAnimationsParams {
+namespace ns_DoUpdate_Projectile {
 struct Ref {
     int refCount;
     virtual void v0();
@@ -4485,7 +8015,7 @@ public:
     virtual void v138();
     virtual void v139();
     virtual void* GetContext();
-    void DoUpdate_Projectile_RunAnimationsParams(Param* p);
+    void DoUpdate_Projectile(Param* p);
 };
 
 void* TESObjectREFR_GetHandle(Owner* owner, void** tmp) throw();
@@ -4493,17 +8023,17 @@ int CELLJobs_AddJobData(float f, void* a, void* b, bool flag) throw();
 void CELLJobs_AnimatedRefJobData_ctor(RefHolder* out, float f, void* a, void* b, bool flag) throw();
 void Projectile_Update(Owner* self, RefHolder* ref) throw();
 void BSJobs_JobList_AddJob(void* target, void* fn, int arg, void* extra) throw();
-void UpdateJob_void();
+void UpdateJob();
 void CELLJobs_PostRenderUpdateJob();
 
-void Owner::DoUpdate_Projectile_RunAnimationsParams(Param* p)
+void Owner::DoUpdate_Projectile(Param* p)
 {
     if (p->first) {
         void* ctx = GetContext();
         void* tmp;
         void* a = TESObjectREFR_GetHandle(this, &tmp);
         int id = CELLJobs_AddJobData(p->scale, a, ctx, true);
-        BSJobs_JobList_AddJob(p->first, (void*)UpdateJob_void, id, 0);
+        BSJobs_JobList_AddJob(p->first, (void*)UpdateJob, id, 0);
         BSJobs_JobList_AddJob(p->second, (void*)CELLJobs_PostRenderUpdateJob, id, 0);
     } else {
         void* ctx = GetContext();
@@ -4518,10 +8048,10 @@ void Owner::DoUpdate_Projectile_RunAnimationsParams(Param* p)
         }
     }
 }
-}   // namespace ns_DoUpdate_Projectile_RunAnimationsParams
+}   // namespace ns_DoUpdate_Projectile
 
 // @f4 0x140fd9ba0
-namespace ns_lambda_18394d3d_operator_call {
+namespace ns_Projectile_lambda_18394d3d_operator_call {
 class HandleManager;
 
 struct ProjectileCheckLoadedLambda;
@@ -4606,12 +8136,12 @@ uint32_t ProjectileCheckLoadedLambda::operator()(const BSPointerHandleSmartPoint
     }
     return 1;
 }
-}   // namespace ns_lambda_18394d3d_operator_call
+}   // namespace ns_Projectile_lambda_18394d3d_operator_call
 
 // @f4 0x140fd9c70
-namespace ns_lambda_d5e3f59c_operator_call {
+namespace ns_Projectile_lambda_d5e3f59c_operator_call {
 // A live projectile, as far as the update predicate looks at it.
-struct Projectile_140fd9c70
+struct LocalProjectile
 {
     char pad00[0xb8];
     void* pParentCell;              // 0xb8  // src: PDB 1.10.155
@@ -4627,9 +8157,9 @@ struct ProjectileManager
 };
 
 // src: PDB 1.10.155 `anonymous namespace'::DoUpdate
-void DoUpdate_Projectile_RunAnimationsParams(Projectile_140fd9c70* projectile, void* params);
+void DoUpdate_Projectile(LocalProjectile* projectile, void* params);
 // src: PDB 1.10.155 Projectile::Manager::DeleteProjectile
-void Projectile_Manager_DeleteProjectile(ProjectileManager* manager, Projectile_140fd9c70* projectile);
+void Projectile_Manager_DeleteProjectile(ProjectileManager* manager, LocalProjectile* projectile);
 
 // The functor run over the active projectiles; it keeps the manager that owns
 // them and the parameters of the animation update.
@@ -4639,12 +8169,12 @@ struct Lambda
     ProjectileManager* manager;   // 0x00
     void* params;                           // 0x08
 
-    int operator()(Projectile_140fd9c70** arProjectile, bool* arRemove) const;
+    int operator()(LocalProjectile** arProjectile, bool* arRemove) const;
 };
 
-int Lambda::operator()(Projectile_140fd9c70** arProjectile, bool* arRemove) const
+int Lambda::operator()(LocalProjectile** arProjectile, bool* arRemove) const
 {
-    Projectile_140fd9c70* projectile = *arProjectile;
+    LocalProjectile* projectile = *arProjectile;
 
     if (!projectile)
     {
@@ -4659,26 +8189,26 @@ int Lambda::operator()(Projectile_140fd9c70** arProjectile, bool* arRemove) cons
             || (projectile->impactsSize != 0
                 && ((unsigned char)(projectile->uiFlags >> 22) & 1) == 0)))
     {
-        DoUpdate_Projectile_RunAnimationsParams(projectile, this->params);
+        DoUpdate_Projectile(projectile, this->params);
         return 1;
     }
     Projectile_Manager_DeleteProjectile(this->manager, projectile);
     *arRemove = true;
     return 1;
 }
-}   // namespace ns_lambda_d5e3f59c_operator_call
+}   // namespace ns_Projectile_lambda_d5e3f59c_operator_call
 
 // @f4 0x140fd9d10
-namespace ns_lambda_8640bcf2_operator_call {
+namespace ns_Projectile_lambda_8640bcf2_operator_call {
 // addr: 0x140fd9d10
 // src: public symbol name, PC_PDB_2019 0x140fd9d10
 
 extern "C" {
 void Projectile_Manager_DeleteProjectile(void* manager, void* projectile);
 void Projectile_Kill(void* projectile);
-void DoUpdate_Projectile_RunAnimationsParams(void* projectile, void* context);
-void BSTArray_Add_Projectile_2(void* array, void* element);
-void BSTArray_Remove_Projectile(void* array, unsigned int index, unsigned int count);
+void DoUpdate_Projectile(void* projectile, void* context);
+void BSTArray_Add_Projectile(void* array, void* element);
+void BSTArray_Remove_BSPointerHandleSmartPointer(void* array, unsigned int index, unsigned int count);
 extern unsigned int iProjectileMaxRefCount_uValue_str;
 }
 
@@ -4733,7 +8263,7 @@ struct LambdaCtx {
 };
 
 // src: public symbol name, PC_PDB_2019 0x140fd9d10
-int lambda_8640bcf2_operator_call(LambdaCtx* self, Projectile** projectileHandle, bool* remove)
+int Projectile_lambda_8640bcf2_operator_call(LambdaCtx* self, Projectile** projectileHandle, bool* remove)
 {
     Manager* mgr = self->manager;
     Projectile* projectile = *projectileHandle;
@@ -4743,13 +8273,13 @@ int lambda_8640bcf2_operator_call(LambdaCtx* self, Projectile** projectileHandle
             Projectile_Manager_DeleteProjectile(mgr, projectile);
             *remove = true;
         } else if (projectile->vtable->isAvailable(projectile)) {
-            BSTArray_Add_Projectile_2(&self->manager->arrayData, projectileHandle);
+            BSTArray_Add_Projectile(&self->manager->arrayData, projectileHandle);
             if (self->manager->arraySize > iProjectileMaxRefCount_uValue_str) {
                 Projectile* front = (Projectile*)self->manager->arrayData[0];
                 if (front) {
                     _InterlockedIncrement((long*)&front->ref.count);
                     Projectile_Kill(front);
-                    BSTArray_Remove_Projectile(&self->manager->arrayData, 0, 1);
+                    BSTArray_Remove_BSPointerHandleSmartPointer(&self->manager->arrayData, 0, 1);
                     RefObj* ref = &front->ref;
                     long previous = _InterlockedExchangeAdd((long*)&ref->count, -1);
                     if (((previous - 1) & 0x3ff) == 0) {
@@ -4759,44 +8289,44 @@ int lambda_8640bcf2_operator_call(LambdaCtx* self, Projectile** projectileHandle
             }
             *remove = true;
         } else {
-            DoUpdate_Projectile_RunAnimationsParams(*projectileHandle, self->context);
+            DoUpdate_Projectile(*projectileHandle, self->context);
         }
     } else {
         *remove = true;
     }
     return 1;
 }
-}   // namespace ns_lambda_8640bcf2_operator_call
+}   // namespace ns_Projectile_lambda_8640bcf2_operator_call
 
 // @f4 0x140fd9e20
-namespace ns_lambda_e7cf0c67_operator_call {
+namespace ns_Projectile_lambda_e7cf0c67_operator_call {
 class NegatedResultSource;
 bool Projectile_WobbleControl_Update(NegatedResultSource* source);   // the check
 
 // src: the function's name is not known. Stores the inverse of Projectile_WobbleControl_Update(second argument) through the third and
 // returns 1.
-uint32_t lambda_e7cf0c67_operator_call(void* owner, NegatedResultSource* source, bool* result)
+uint32_t Projectile_lambda_e7cf0c67_operator_call(void* owner, NegatedResultSource* source, bool* result)
 {
     *result = !Projectile_WobbleControl_Update(source);
     return 1;
 }
-}   // namespace ns_lambda_e7cf0c67_operator_call
+}   // namespace ns_Projectile_lambda_e7cf0c67_operator_call
 
 // @f4 0x140fd9e50
-namespace ns_lambda_e7cf0c67_helper_func_cdecl {
+namespace ns_Projectile_lambda_e7cf0c67_helper_func_cdecl {
 class NegatedResultSource;
 bool Projectile_WobbleControl_Update(NegatedResultSource* source, bool* result);   // the check
 
 // src: the function's name is not known. Stores the inverse of Projectile_WobbleControl_Update through the second argument and returns 1.
-uint32_t lambda_e7cf0c67_helper_func_cdecl(NegatedResultSource* source, bool* result)
+uint32_t Projectile_lambda_e7cf0c67_helper_func_cdecl(NegatedResultSource* source, bool* result)
 {
     *result = !Projectile_WobbleControl_Update(source, result);
     return 1;
 }
-}   // namespace ns_lambda_e7cf0c67_helper_func_cdecl
+}   // namespace ns_Projectile_lambda_e7cf0c67_helper_func_cdecl
 
 // @f4 0x140fd9f60
-namespace ns_lambda_b505f105_operator_call {
+namespace ns_Projectile_lambda_b505f105_operator_call {
 namespace BSContainer {
 enum ForEachResult {
     kStop = 0,
@@ -4880,11 +8410,11 @@ struct NiPointer {
 struct ProjectileRemoveLambda {
     Projectile::Manager* pManager;
 
-    BSContainer::ForEachResult lambda_b505f105_operator_call(NiPointer<Projectile>& arProjectile, bool& arRemove) const;
+    BSContainer::ForEachResult Projectile_lambda_b505f105_operator_call(NiPointer<Projectile>& arProjectile, bool& arRemove) const;
 };
 
 // src: PC_PDB_2019 0x140fd9f60
-BSContainer::ForEachResult ProjectileRemoveLambda::lambda_b505f105_operator_call(NiPointer<Projectile>& arProjectile, bool& arRemove) const {
+BSContainer::ForEachResult ProjectileRemoveLambda::Projectile_lambda_b505f105_operator_call(NiPointer<Projectile>& arProjectile, bool& arRemove) const {
     arRemove = (arProjectile == 0);
     if (arProjectile) {
         arRemove = arProjectile->ShouldDelete();
@@ -4896,19 +8426,19 @@ BSContainer::ForEachResult ProjectileRemoveLambda::lambda_b505f105_operator_call
     }
     return BSContainer::kContinue;
 }
-}   // namespace ns_lambda_b505f105_operator_call
+}   // namespace ns_Projectile_lambda_b505f105_operator_call
 
 // @f4 0x140fda010
-namespace ns_lambda_e1a4d50e_operator_call {
+namespace ns_Projectile_lambda_e1a4d50e_operator_call {
 extern "C" void BSTArray_unsigned_int_BSScrapArrayAllocator_Add(void* self, void* arg);
 
-struct lambda_e1a4d50e_operator_call_Struct {
+struct Projectile_lambda_e1a4d50e_operator_call_Struct {
     uint32_t* unk00;
     uint64_t unk08;
     uint64_t unk10;
 };
 
-extern "C" int lambda_e1a4d50e_operator_call(lambda_e1a4d50e_operator_call_Struct* self, void** param)
+extern "C" int Projectile_lambda_e1a4d50e_operator_call(Projectile_lambda_e1a4d50e_operator_call_Struct* self, void** param)
 {
     void* p = *param;
     if (p != nullptr) {
@@ -4920,10 +8450,10 @@ extern "C" int lambda_e1a4d50e_operator_call(lambda_e1a4d50e_operator_call_Struc
     ++*reinterpret_cast<uint32_t*>(self->unk10);
     return 1;
 }
-}   // namespace ns_lambda_e1a4d50e_operator_call
+}   // namespace ns_Projectile_lambda_e1a4d50e_operator_call
 
 // @f4 0x140fda060
-namespace ns_lambda_f0055337_operator_call {
+namespace ns_Projectile_lambda_f0055337_operator_call {
 struct Object;
 struct Object2;
 struct Object3;
@@ -5189,7 +8719,7 @@ struct Object5
 };
 
 
-int lambda_f0055337_operator_call(Object2* apArg1, Object* apArg2)
+int Projectile_lambda_f0055337_operator_call(Object2* apArg1, Object* apArg2)
 {
     if (apArg2 != 0)
     {
@@ -5206,12 +8736,12 @@ int lambda_f0055337_operator_call(Object2* apArg1, Object* apArg2)
     }
     return 1;
 }
-}   // namespace ns_lambda_f0055337_operator_call
+}   // namespace ns_Projectile_lambda_f0055337_operator_call
 
 // @f4 0x140fda120
-namespace ns_lambda_00d81bc3_operator_call {
+namespace ns_Projectile_lambda_00d81bc3_operator_call {
 // Callee from the shared symbol map; result is unused by this function.
-void TESObjectREFR_QuickRelease_MagicItem_TESObjectREFR_TESBoundObject(void* a, void* b, void* c, int d);
+void TESObjectREFR_QuickRelease_MagicItem(void* a, void* b, void* c, int d);
 
 // Stand-in vtable layout for the object passed as the second argument.
 // Unknown slots are declared by name at their byte offsets.  src: vtable offsets
@@ -5336,24 +8866,24 @@ struct Pair {
 };
 
 // Returns 1 when the object satisfies both virtual checks.
-int lambda_00d81bc3_operator_call(Pair* a1, Object* a2)
+int Projectile_lambda_00d81bc3_operator_call(Pair* a1, Object* a2)
 {
     if (a2 != 0) {
         if (a2->vtable->fn348(a2) == 1) {
             if (a2->vtable->fn358(a2) == 1) {
-                TESObjectREFR_QuickRelease_MagicItem_TESObjectREFR_TESBoundObject(*a1->first, a2, *a1->second, 0);
+                TESObjectREFR_QuickRelease_MagicItem(*a1->first, a2, *a1->second, 0);
             }
         }
     }
     return 1;
 }
-}   // namespace ns_lambda_00d81bc3_operator_call
+}   // namespace ns_Projectile_lambda_00d81bc3_operator_call
 
 // @f4 0x140fda190
 namespace ns_NodeHasGeometry {
 void BSVisit_TraverseScenegraphGeometries_lambda_e365d7fe(void* apThis, bool** appResult);
 
-bool NodeHasGeometry_NiAVObject(void* apThis)
+bool NodeHasGeometry(void* apThis)
 {
 	bool bResult = false;
 	bool* pResult = &bResult;
@@ -5363,7 +8893,7 @@ bool NodeHasGeometry_NiAVObject(void* apThis)
 }   // namespace ns_NodeHasGeometry
 
 // @f4 0x140fda240
-namespace ns_lambda_cbc23d4a_operator_call {
+namespace ns_Projectile_lambda_cbc23d4a_operator_call {
 class NiAVObject;
 class BGSDecalGroup;
 
@@ -5408,7 +8938,7 @@ public:
     bool IsBodyStatic() const throw();
 };
 
-extern BGSDecalManager* BSTSingletonSDMBase_pinstanceS_48;
+extern BGSDecalManager* BSTSingletonSDMBase_pinstanceS_BGSDecalManager;
 
 struct GeometryProbe {
     bool* pFound;
@@ -5429,7 +8959,7 @@ struct DecalLambda {
 };
 
 // src: PC_PDB_2019 0x140fda240
-int lambda_cbc23d4a_operator_call(DecalLambda* self, NiAVObject* apNode) throw()
+int Projectile_lambda_cbc23d4a_operator_call(DecalLambda* self, NiAVObject* apNode) throw()
 {
     int iResult = 0;
     bool bDynamic = false;
@@ -5455,13 +8985,13 @@ int lambda_cbc23d4a_operator_call(DecalLambda* self, NiAVObject* apNode) throw()
             if (!*self->pbDoneDynamic && bDynamic) {
                 self->pData->spNode = reinterpret_cast<IntrusiveSharedObject*>(apNode);
                 self->pData->bFlag = true;
-                BSTSingletonSDMBase_pinstanceS_48->AddDecal(*self->pData, *self->pbFlag, (BGSDecalGroup*)*self->ppGroup);
+                BSTSingletonSDMBase_pinstanceS_BGSDecalManager->AddDecal(*self->pData, *self->pbFlag, (BGSDecalGroup*)*self->ppGroup);
                 *self->pbDoneDynamic = true;
             } else if (!*self->pbDoneStatic && !bDynamic) {
                 *self->pbDoneStatic = true;
                 self->pData->spNode.Reset();
                 self->pData->bFlag = false;
-                BSTSingletonSDMBase_pinstanceS_48->AddDecal(*self->pData, *self->pbFlag, (BGSDecalGroup*)*self->ppGroup);
+                BSTSingletonSDMBase_pinstanceS_BGSDecalManager->AddDecal(*self->pData, *self->pbFlag, (BGSDecalGroup*)*self->ppGroup);
             }
         } else {
             iResult = 2;
@@ -5477,10 +9007,10 @@ int lambda_cbc23d4a_operator_call(DecalLambda* self, NiAVObject* apNode) throw()
     }
     return iResult;
 }
-}   // namespace ns_lambda_cbc23d4a_operator_call
+}   // namespace ns_Projectile_lambda_cbc23d4a_operator_call
 
 // @f4 0x140fda970
-namespace ns_lambda_198dabe5_operator_call {
+namespace ns_Projectile_lambda_198dabe5_operator_call {
 struct RefCounted {
     void* vtable;
     volatile long refCount;
@@ -5492,7 +9022,7 @@ struct Cls {
     RefCounted** unk10;
 };
 
-extern "C" uint32_t lambda_198dabe5_operator_call(Cls* self, RefCounted* ptr)
+extern "C" uint32_t Projectile_lambda_198dabe5_operator_call(Cls* self, RefCounted* ptr)
 {
     uint16_t* counter = self->unk08;
     void* head = self->unk00;
@@ -5516,10 +9046,10 @@ extern "C" uint32_t lambda_198dabe5_operator_call(Cls* self, RefCounted* ptr)
     ++*self->unk08;
     return 0;
 }
-}   // namespace ns_lambda_198dabe5_operator_call
+}   // namespace ns_Projectile_lambda_198dabe5_operator_call
 
 // @f4 0x140fdaa20
-namespace ns_lambda_123b9b57_operator_call {
+namespace ns_Projectile_lambda_123b9b57_operator_call {
 // Object whose first word keys the handle it owns.
 struct HandleOwner
 {
@@ -5530,50 +9060,50 @@ struct HandleOwner
 struct HandleEntry;
 
 // The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* BSTSingletonSDMBase_pinstanceS;
+extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* table, void* entry, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool lambda_123b9b57_operator_call(HandleOwner* owner, void** handle)
+bool Projectile_lambda_123b9b57_operator_call(HandleOwner* owner, void** handle)
 {
     void* entry = *handle;
     if (entry)
     {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2((char*)BSTSingletonSDMBase_pinstanceS + 0x200, entry, owner->key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, entry, owner->key);
     }
     return false;
 }
-}   // namespace ns_lambda_123b9b57_operator_call
+}   // namespace ns_Projectile_lambda_123b9b57_operator_call
 
 // @f4 0x140fdaaa0
-namespace ns_lambda_1960066f_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_Projectile_lambda_1960066f_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_1960066f_operator_call(unsigned int* apValue, void** appObject)
+bool Projectile_lambda_1960066f_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_1960066f_operator_call
+}   // namespace ns_Projectile_lambda_1960066f_operator_call
 
 // @f4 0x140fdab20
-namespace ns_lambda_802bcb61_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_Projectile_lambda_802bcb61_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_802bcb61_operator_call(unsigned int* apValue, void** appObject)
+bool Projectile_lambda_802bcb61_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_802bcb61_operator_call
+}   // namespace ns_Projectile_lambda_802bcb61_operator_call
 
 // @f4 0x140fdabb0
-namespace ns_lambda_52b130d0_operator_call {
+namespace ns_Projectile_lambda_52b130d0_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -5585,27 +9115,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_52b130d0_operator_call(void* context, Entry** item)
+bool Projectile_lambda_52b130d0_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_52b130d0_operator_call
+}   // namespace ns_Projectile_lambda_52b130d0_operator_call
 
 // @f4 0x140fdac00
-namespace ns_lambda_52b130d0_helper_func_cdecl {
+namespace ns_Projectile_lambda_52b130d0_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -5613,51 +9143,51 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_52b130d0_helper_func_cdecl(ManagedObject* const& object)
+bool Projectile_lambda_52b130d0_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_52b130d0_helper_func_cdecl
+}   // namespace ns_Projectile_lambda_52b130d0_helper_func_cdecl
 
 // @f4 0x140fdac80
-namespace ns_lambda_f4504bd4_operator_call {
+namespace ns_Projectile_lambda_f4504bd4_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_f4504bd4_operator_call(void*, void** handle)
+bool Projectile_lambda_f4504bd4_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_f4504bd4_operator_call
+}   // namespace ns_Projectile_lambda_f4504bd4_operator_call
 
 // @f4 0x140fdaca0
-namespace ns_lambda_f4504bd4_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_Projectile_lambda_f4504bd4_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool lambda_f4504bd4_helper_func_cdecl(void* entry)
+bool Projectile_lambda_f4504bd4_helper_func_cdecl(void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_f4504bd4_helper_func_cdecl
+}   // namespace ns_Projectile_lambda_f4504bd4_helper_func_cdecl
 
 // @f4 0x140fdacf0
-namespace ns_lambda_3c86ea2e_operator_call {
+namespace ns_Projectile_lambda_3c86ea2e_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -5665,26 +9195,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_3c86ea2e_operator_call(void* context, ManagedObject* const& object)
+bool Projectile_lambda_3c86ea2e_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_3c86ea2e_operator_call
+}   // namespace ns_Projectile_lambda_3c86ea2e_operator_call
 
 // @f4 0x140fdad40
-namespace ns_lambda_3c86ea2e_helper_func_cdecl {
+namespace ns_Projectile_lambda_3c86ea2e_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -5692,26 +9222,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_3c86ea2e_helper_func_cdecl(ManagedObject* const& object)
+bool Projectile_lambda_3c86ea2e_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_3c86ea2e_helper_func_cdecl
+}   // namespace ns_Projectile_lambda_3c86ea2e_helper_func_cdecl
 
 // @f4 0x140fdae00
-namespace ns_lambda_cf24051f_operator_call {
+namespace ns_Projectile_lambda_cf24051f_operator_call {
 // The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
 struct Form {
     char unknown000[0x1a];
@@ -5729,28 +9259,28 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int lambda_cf24051f_operator_call(TypeMatcher* matcher, Form** slot)
+int Projectile_lambda_cf24051f_operator_call(TypeMatcher* matcher, Form** slot)
 {
     if ((*slot)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
     return 1;
 }
-}   // namespace ns_lambda_cf24051f_operator_call
+}   // namespace ns_Projectile_lambda_cf24051f_operator_call
 
 // @f4 0x140fdae40
-namespace ns_lambda_f60ee4b5_operator_call {
+namespace ns_Projectile_lambda_f60ee4b5_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
-int lambda_f60ee4b5_operator_call(void* apArg1)
+int Projectile_lambda_f60ee4b5_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
     return 1;
 }
-}   // namespace ns_lambda_f60ee4b5_operator_call
+}   // namespace ns_Projectile_lambda_f60ee4b5_operator_call
 
 // @f4 0x140fdae80
-namespace ns_lambda_b4aa06fd_operator_call {
+namespace ns_Projectile_lambda_b4aa06fd_operator_call {
 void BSTArray_unsigned_int_BSScrapArrayAllocator_Add(void* list, uint32_t* index);
 
 // The part of a form this visitor reads.
@@ -5809,10 +9339,10 @@ uint32_t StackVisitorVisit(StackVisitor* visitor, StackVisitEntry* entry)
     }
     return 1;
 }
-}   // namespace ns_lambda_b4aa06fd_operator_call
+}   // namespace ns_Projectile_lambda_b4aa06fd_operator_call
 
 // @f4 0x140fdaf30
-namespace ns_lambda_05db31bb_operator_call {
+namespace ns_Projectile_lambda_05db31bb_operator_call {
 struct Form
 {
     uint64_t unk00;
@@ -5842,15 +9372,15 @@ struct Functor
     }
 };
 
-uint32_t lambda_05db31bb_operator_call(Functor* self, Form** form)
+uint32_t Projectile_lambda_05db31bb_operator_call(Functor* self, Form** form)
 {
     return (*self)(form);
 }
-}   // namespace ns_lambda_05db31bb_operator_call
+}   // namespace ns_Projectile_lambda_05db31bb_operator_call
 
 // @f4 0x140fdaf60
 namespace ns_BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_Add_Projectile {
-extern void BSTArray_ConstructItems_u_int_u_int_Projectile(uint8_t*, uint32_t, uint32_t, const void*);
+extern void BSTArray_ConstructItems_WobbleControl(uint8_t*, uint32_t, uint32_t, const void*);
 
 // src: REASONED adds a slot, copies one entry into it on success, and returns the index.
 uint32_t InsertHeapArrayValueOfSize40(uint8_t* fields, const void* value) {
@@ -5859,14 +9389,14 @@ uint32_t InsertHeapArrayValueOfSize40(uint8_t* fields, const void* value) {
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
     uint32_t index = entries->AddUninitialized(callback, heap->capacity, 0x40);
     if (index != UINT32_MAX) {
-        BSTArray_ConstructItems_u_int_u_int_Projectile(fields, index, 1, value);
+        BSTArray_ConstructItems_WobbleControl(fields, index, 1, value);
     }
     return index;
 }
 }   // namespace ns_BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_Add_Projectile
 
 // @f4 0x140fdafd0
-namespace ns_BSTArray_Add_Projectile {
+namespace ns_BSTArray_Add_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Projectile_HandleManager_BSPointerHandle {
 extern void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
 extern void* BSTArrayBase_IAllocatorFunctor_vftable;
 extern uint32_t __fastcall BSTArrayBase_AddUninitialized(void* a1, void* a2, uint32_t a3, uint32_t a4);
@@ -5877,7 +9407,7 @@ struct Functor {
     void* m_o8;
 };
 
-uint32_t __fastcall BSTArray_Add_Projectile(void* pThis, uint32_t* a2) {
+uint32_t __fastcall BSTArray_Add_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Projectile_HandleManager_BSPointerHandle(void* pThis, uint32_t* a2) {
     Functor functor;
     functor.m_o0 = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.m_o8 = pThis;
@@ -5893,10 +9423,10 @@ uint32_t __fastcall BSTArray_Add_Projectile(void* pThis, uint32_t* a2) {
     }
     return idx;
 }
-}   // namespace ns_BSTArray_Add_Projectile
+}   // namespace ns_BSTArray_Add_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Projectile_HandleManager_BSPointerHandle
 
 // @f4 0x140fdb710
-namespace ns_BSTArray_ConditionalRemove_lambda_e7cf0c67_bool {
+namespace ns_BSTArray_ConditionalRemove_WobbleControl {
 struct Elem {
     uint64_t words[8];
 };
@@ -5970,10 +9500,10 @@ void Array::ForEachRemovable(void* ctx, bool fastRemove) {
         }
     }
 }
-}   // namespace ns_BSTArray_ConditionalRemove_lambda_e7cf0c67_bool
+}   // namespace ns_BSTArray_ConditionalRemove_WobbleControl
 
 // @f4 0x140fdba20
-namespace ns_BSTArray_ConstructItems_Projectile {
+namespace ns_BSTArray_ConstructItems_BSPointerHandleSmartPointer_Projectile {
 void BSPointerHandleManagerInterface_Projectile_HandleManager_GetSmartPointer_MagicCaster(void* context, void** slot);
 
 struct SlotTable
@@ -5981,7 +9511,7 @@ struct SlotTable
     void** items;
 };
 
-void BSTArray_ConstructItems_Projectile(SlotTable* table, uint32_t index, uint32_t count, void* context)
+void BSTArray_ConstructItems_BSPointerHandleSmartPointer(SlotTable* table, uint32_t index, uint32_t count, void* context)
 {
     void** slot = &table->items[index];
     for (uint32_t i = 0; i < count; ++i)
@@ -5994,13 +9524,13 @@ void BSTArray_ConstructItems_Projectile(SlotTable* table, uint32_t index, uint32
         ++slot;
     }
 }
-}   // namespace ns_BSTArray_ConstructItems_Projectile
+}   // namespace ns_BSTArray_ConstructItems_BSPointerHandleSmartPointer_Projectile
 
 // @f4 0x140fdba90
-namespace ns_Find_Projectile {
+namespace ns_Find_InventoryKill_Event_ArrayEqualFunctor {
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_Projectile(Arr* arr, void* key, uint32_t start)
+int Find_InventoryKill_Event_ArrayEqualFunctor(Arr* arr, void* key, uint32_t start)
 {
     int result = -1;
     uint32_t count = arr->count;
@@ -6010,17 +9540,17 @@ int Find_Projectile(Arr* arr, void* key, uint32_t start)
     }
     return result;
 }
-}   // namespace ns_Find_Projectile
+}   // namespace ns_Find_InventoryKill_Event_ArrayEqualFunctor
 
 // @f4 0x140fdbae0
-namespace ns_Find_Projectile_2 {
+namespace ns_Find_BSTEventSink_InventoryKill_Event {
 struct PointerArray {
     void** elements;
     uint32_t capacity;
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_Projectile_2(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_InventoryKill_Event(PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -6030,16 +9560,16 @@ int32_t Find_Projectile_2(PointerArray* array, void* const& item)
     }
     return index;
 }
-}   // namespace ns_Find_Projectile_2
+}   // namespace ns_Find_BSTEventSink_InventoryKill_Event
 
 // @f4 0x140fdbb30
-namespace ns_Find_Projectile_3 {
+namespace ns_Find_ProjectileBeginUpdateEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-int32_t Find_Projectile_3(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_ProjectileBeginUpdateEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -6048,17 +9578,17 @@ int32_t Find_Projectile_3(BSTPointerArray* array, void* const* key, uint32_t sta
     }
     return index;
 }
-}   // namespace ns_Find_Projectile_3
+}   // namespace ns_Find_ProjectileBeginUpdateEvent_ArrayEqualFunctor
 
 // @f4 0x140fdbb80
-namespace ns_Find_Projectile_4 {
+namespace ns_Find_BSTEventSink_ProjectileBeginUpdateEvent {
 struct PointerArray {
     void** elements;
     uint32_t capacity;
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_Projectile_4(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_ProjectileBeginUpdateEvent(PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -6068,13 +9598,13 @@ int32_t Find_Projectile_4(PointerArray* array, void* const& item)
     }
     return index;
 }
-}   // namespace ns_Find_Projectile_4
+}   // namespace ns_Find_BSTEventSink_ProjectileBeginUpdateEvent
 
 // @f4 0x140fdbbd0
-namespace ns_Find_Projectile_5 {
+namespace ns_Find_BSPointerHandleSmartPointer_Projectile {
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_Projectile_5(Arr* arr, void* key, uint32_t start)
+int Find_BSPointerHandleSmartPointer_Projectile(Arr* arr, void* key, uint32_t start)
 {
     int result = -1;
     uint32_t count = arr->count;
@@ -6084,10 +9614,10 @@ int Find_Projectile_5(Arr* arr, void* key, uint32_t start)
     }
     return result;
 }
-}   // namespace ns_Find_Projectile_5
+}   // namespace ns_Find_BSPointerHandleSmartPointer_Projectile
 
 // @f4 0x140fdbc20
-namespace ns_Find_Projectile_6 {
+namespace ns_Find_lambda_e7f9581a {
 // src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
 uint32_t FindDwordKeyAt20Stride60FromIndex(const BSTArrayHeapAllocator* entries, const uint32_t* key, uint32_t start) {
     const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
@@ -6100,7 +9630,7 @@ uint32_t FindDwordKeyAt20Stride60FromIndex(const BSTArrayHeapAllocator* entries,
     }
     return result;
 }
-}   // namespace ns_Find_Projectile_6
+}   // namespace ns_Find_lambda_e7f9581a
 
 // @f4 0x140fdbc70
 namespace ns_BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_00d81bc3 {
@@ -6124,7 +9654,7 @@ class TESBoundObject;
 class TESObjectREFR
 {
 public:
-    void TESObjectREFR_QuickRelease_MagicItem_TESObjectREFR_TESBoundObject(MagicItem* apItem, TESObjectREFR* apOther, TESBoundObject* apBound);
+    void TESObjectREFR_QuickRelease_MagicItem(MagicItem* apItem, TESObjectREFR* apOther, TESBoundObject* apBound);
 };
 
 class EnchantmentItem
@@ -6170,7 +9700,7 @@ struct QuickReleaseLambda
     BSContainer::ForEachResult operator()(EnchantmentItem* apItem) const
     {
         if (apItem && apItem->GetCastingType() == 1 && apItem->GetDelivery() == 1)
-            (*m_ppRef)->TESObjectREFR_QuickRelease_MagicItem_TESObjectREFR_TESBoundObject((MagicItem*)apItem, *m_ppOther, 0);
+            (*m_ppRef)->TESObjectREFR_QuickRelease_MagicItem((MagicItem*)apItem, *m_ppOther, 0);
         return BSContainer::kContinue;
     }
 };
@@ -6391,7 +9921,7 @@ namespace ns_BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_f0055
 struct Item;
 struct Context;
 
-uint32_t lambda_f0055337_operator_call(Context* context, Item* item);
+uint32_t Projectile_lambda_f0055337_operator_call(Context* context, Item* item);
 
 // The engine array as the shared header lays it out: allocator (data, capacity), then the count.
 struct ItemArray {
@@ -6409,7 +9939,7 @@ uint32_t BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_f0055337(
     Item** end = items->end();
     uint32_t result = 1;
     while (it != end) {
-        result = lambda_f0055337_operator_call(context, *it);
+        result = Projectile_lambda_f0055337_operator_call(context, *it);
         if (result != 1)
             break;
         ++it;
@@ -6555,21 +10085,1080 @@ BSContainer::ForEachResult TESContainer::ForEachContainerObject(const Unknown_Vi
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_b4aa06fd
 
-// @f4 0x140fdd010
-namespace ns_BSTArray_dtor_Projectile {
+// @f4 0x140fdc030
+namespace ns_TESEnchantableForm_ForEachEnchantingOnForm_lambda_00d81bc3 {
+typedef uint64_t (*Callback1R)(uint64_t);
+extern uint8_t TESForm_RTTI_Type_Descriptor[];
+extern uint8_t TESEnchantableForm_RTTI_Type_Descriptor[];
+extern uint64_t ExtraDataList_GetInstanceData(uint64_t);
+extern uint64_t ExtraDataList_GetEnchantment(uint64_t);
+extern void TESObjectREFR_QuickRelease_MagicItem(uint64_t, uint64_t, uint64_t, uint64_t);
+extern void BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_00d81bc3(uint64_t, uint64_t);
+
+void TESEnchantableForm_ForEachEnchantingOnForm_lambda_00d81bc3(uint64_t argument1,int64_t argument2,int64_t *argument3,uint64_t *argument4)
+{
+  int value1;
+  int64_t value2;
+  int64_t value3;
+  int64_t *value4;
+
+  value2 = (int64_t)__RTDynamicCast((void *)(argument1), (int32_t)(0), (void *)(TESForm_RTTI_Type_Descriptor), (void *)(TESEnchantableForm_RTTI_Type_Descriptor), (int)(0));
+  if (value2 == 0) {
+    return;
+  }
+  if (((argument3 != (int64_t *)0x0) ||
+      ((argument2 != 0 && (argument3 = (int64_t *)ExtraDataList_GetInstanceData((uint64_t)(argument2)), argument3 != (int64_t *)0x0)))
+      ) && (value3 = ((Callback1R)(*(uint64_t *)(*argument3 + 0x38)))((uint64_t)(argument3)), value3 != 0)) {
+    BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_00d81bc3((uint64_t)(value3), (uint64_t)(argument4));
+  }
+  value4 = *(int64_t **)(value2 + 8);
+  if (value4 == (int64_t *)0x0) {
+    if (argument2 == 0) {
+      return;
+    }
+    value4 = (int64_t *)ExtraDataList_GetEnchantment((uint64_t)(argument2));
+    if (value4 == (int64_t *)0x0) {
+      return;
+    }
+  }
+  value1 = (int32_t)(((Callback1R)(*(uint64_t *)(*value4 + 0x348)))((uint64_t)(value4)));
+  if ((value1 == 1) && (value1 = (int32_t)(((Callback1R)(*(uint64_t *)(*value4 + 0x358))))((uint64_t)(value4)), value1 == 1)) {
+    TESObjectREFR_QuickRelease_MagicItem((uint64_t)(*(uint64_t *)*argument4), (uint64_t)(value4), (uint64_t)(*(uint64_t *)argument4[1]), (uint64_t)(0));
+  }
+  return;
+}
+}   // namespace ns_TESEnchantableForm_ForEachEnchantingOnForm_lambda_00d81bc3
+
+// @f4 0x140fdc120
+namespace ns_TESEnchantableForm_ForEachEnchantingOnForm_lambda_f0055337 {
+class TESEnchantableForm {public:
+    virtual ~TESEnchantableForm();
+    void* field_08;
+};
+
+struct Node {
+    virtual void* slot_00();
+    virtual void* slot_01();
+    virtual void* slot_02();
+    virtual void* slot_03();
+    virtual void* slot_04();
+    virtual void* slot_05();
+    virtual void* slot_06();
+    virtual void* GetTarget();
+};
+
+struct Owner {};
+struct Output {};
+
+Node* ExtraDataList_GetInstanceData(Owner* owner);
+void* ExtraDataList_GetEnchantment(Owner* owner);
+void BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_f0055337(void* target, Output* output);
+void Projectile_lambda_f0055337_operator_call(Output* output, void* value);
+
+// Casts the form, passes a target and a value to the output.
+void TESEnchantableForm_ForEachEnchantingOnForm_lambda_f0055337(TESForm* form, Owner* owner, Node* node, Output* output)
+{
+    TESEnchantableForm* enchantable = dynamic_cast<TESEnchantableForm*>(form);
+    if (enchantable) {
+        if (!node && owner) {
+            node = ExtraDataList_GetInstanceData(owner);
+        }
+        if (node) {
+            void* target = node->GetTarget();
+            if (target) {
+                BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_f0055337(target, output);
+            }
+        }
+        void* value = enchantable->field_08;
+        if (!value && owner) {
+            value = ExtraDataList_GetEnchantment(owner);
+        }
+        Projectile_lambda_f0055337_operator_call(output, value);
+    }
+}
+}   // namespace ns_TESEnchantableForm_ForEachEnchantingOnForm_lambda_f0055337
+
+// @f4 0x140fdc1d0
+namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_e1a4d50e {
+struct BSReadWriteLock
+{
+    void BSReadWriteLock_LockForRead() throw(); // locks for reading
+    void BSReadWriteLock_UnlockRead() throw(); // unlocks for reading
+
+    uint64_t unk00;
+};
+
+// Holds a read lock for a scope.
+struct ReadLocker
+{
+    ReadLocker(BSReadWriteLock* lock) : lock(lock) { lock->BSReadWriteLock_LockForRead(); }
+    ~ReadLocker()
+    {
+        if (lock)
+        {
+            lock->BSReadWriteLock_UnlockRead();
+        }
+    }
+
+    BSReadWriteLock* lock;
+};
+
+struct Table
+{
+    void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e1a4d50e(void* item) throw(); // adds the item
+};
+
+struct Process
+{
+    uint8_t                   unk00[0x58];
+    Table           table; // 0x58
+    uint8_t                   unk59[0x1F];
+    BSReadWriteLock lock;  // 0x78
+};
+
+// A queued request for an actor without a process.
+struct Request
+{
+    void* source; // 0x00
+    void* item;   // 0x08
+};
+
+struct Queue
+{
+    void TESContainer_ForEachContainerObject_lambda_b4aa06fd(Request* request); // queues the request
+};
+
+Queue* TESObjectREFR_HasContainer(); // the queue, if it exists
+void*            BGSInventoryItem_GetScratchItem(); // the current source
+
+struct Actor
+{
+    void TESObjectREFR_ForEachInventoryItem_lambda_e1a4d50e(void* item, bool immediateOnly);
+
+    uint8_t            unk00[0xF8];
+    Process* process; // 0xF8
+};
+
+// Adds the item to the actor's process, or queues it when the actor has none (unless only immediate adds are wanted).
+void Actor::TESObjectREFR_ForEachInventoryItem_lambda_e1a4d50e(void* item, bool immediateOnly)
+{
+    Process* p = process;
+    if (p)
+    {
+        ReadLocker locker(&p->lock);
+        p->table.BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e1a4d50e(item);
+        return;
+    }
+    if (!immediateOnly)
+    {
+        Queue* queue = TESObjectREFR_HasContainer();
+        if (queue)
+        {
+            Request request;
+            request.source = BGSInventoryItem_GetScratchItem();
+            request.item = item;
+            queue->TESContainer_ForEachContainerObject_lambda_b4aa06fd(&request);
+        }
+    }
+}
+}   // namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_e1a4d50e
+
+// @f4 0x140fdc2b0
+namespace ns_IsInArray_InventoryKill_Event_ArrayEqualFunctor {
+// The same machine code as IsInArray<BSTEventSink<MovementMessageUpdateRequestImmediate>*,ArrayEqualFunctor<BSTEventSink<MovementMessageUpdateRequestImmediate>*,BSTEventSink<MovementMessageUpdateRequestImmediate>*>,BSTArrayHeapAllocator,BSTEventSink<MovementMessageUpdateRequestImmediate>*>(BSTArray<BSTEventSink<MovementMessageUpdateRequestImmediate>*,BSTArrayHeapAllocator>&,BSTEventSink<MovementMessageUpdateRequestImmediate>*&,ArrayEqualFunctor<BSTEventSink<MovementMessageUpdateRequestImmediate>*,BSTEventSink<MovementMessageUpdateRequestImmediate>*>&) (0x14001d910); the declarations below are named after that copy's types.
+
+struct BSTEventSinkMovementMessageUpdateRequestImmediate;  // BSTEventSink<MovementMessageUpdateRequestImmediate>
+
+// BSTArray<BSTEventSink<MovementMessageUpdateRequestImmediate>*, BSTArrayHeapAllocator>
+struct BSTEventSinkMovementMessageUpdateRequestImmediatePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
+};
+
+// ArrayEqualFunctor<BSTEventSink<MovementMessageUpdateRequestImmediate>*, BSTEventSink<MovementMessageUpdateRequestImmediate>*>: tells whether two items are the same.
+struct BSTEventSinkMovementMessageUpdateRequestImmediateEqualFunctor {
+    bool operator()(const BSTEventSinkMovementMessageUpdateRequestImmediate* a, const BSTEventSinkMovementMessageUpdateRequestImmediate* b) const { return a == b; }
+};
+
+// IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
+// Tells whether equal() matches any item with key.
+bool IsInArray_InventoryKill(BSTEventSinkMovementMessageUpdateRequestImmediatePtrArray& array, BSTEventSinkMovementMessageUpdateRequestImmediate*& key, BSTEventSinkMovementMessageUpdateRequestImmediateEqualFunctor& equal)
+{
+    uint32_t index = (uint32_t)-1;
+    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
+        if (equal(static_cast<BSTEventSinkMovementMessageUpdateRequestImmediate**>(array.data)[i], key)) {
+            index = i;
+        }
+    }
+    return index != (uint32_t)-1;
+}
+}   // namespace ns_IsInArray_InventoryKill_Event_ArrayEqualFunctor
+
+// @f4 0x140fdc310
+namespace ns_IsInArray_BSTEventSink_InventoryKill_Event {
+struct BSTEventSinkInventoryKill_Event;  // BSTEventSink<InventoryKill::Event>
+
+// BSTArray<BSTEventSink<InventoryKill::Event>*, BSTArrayHeapAllocator>
+struct BSTEventSinkInventoryKill_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
+};
+
+// IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
+// Tells whether any item equals key.
+bool IsInArray(BSTEventSinkInventoryKill_EventPtrArray& array, BSTEventSinkInventoryKill_Event*& key)
+{
+    uint32_t index = (uint32_t)-1;
+    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkInventoryKill_Event**>(array.data)[i] == key) {
+            index = i;
+        }
+    }
+    return index != (uint32_t)-1;
+}
+}   // namespace ns_IsInArray_BSTEventSink_InventoryKill_Event
+
+// @f4 0x140fdc370
+namespace ns_IsInArray_ProjectileBeginUpdateEvent_ArrayEqualFunctor {
 struct BSTEventSinkProjectileBeginUpdateEvent;  // BSTEventSink<ProjectileBeginUpdateEvent>
+
+// BSTArray<BSTEventSink<ProjectileBeginUpdateEvent>*, BSTArrayHeapAllocator>
+struct BSTEventSinkProjectileBeginUpdateEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
+};
+
+// ArrayEqualFunctor<BSTEventSink<ProjectileBeginUpdateEvent>*, BSTEventSink<ProjectileBeginUpdateEvent>*>: tells whether two items are the same.
+struct BSTEventSinkProjectileBeginUpdateEventEqualFunctor {
+    bool operator()(const BSTEventSinkProjectileBeginUpdateEvent* a, const BSTEventSinkProjectileBeginUpdateEvent* b) const { return a == b; }
+};
+
+// IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
+// Tells whether equal() matches any item with key.
+bool IsInArray(BSTEventSinkProjectileBeginUpdateEventPtrArray& array, BSTEventSinkProjectileBeginUpdateEvent*& key, BSTEventSinkProjectileBeginUpdateEventEqualFunctor& equal)
+{
+    uint32_t index = (uint32_t)-1;
+    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
+        if (equal(static_cast<BSTEventSinkProjectileBeginUpdateEvent**>(array.data)[i], key)) {
+            index = i;
+        }
+    }
+    return index != (uint32_t)-1;
+}
+}   // namespace ns_IsInArray_ProjectileBeginUpdateEvent_ArrayEqualFunctor
+
+// @f4 0x140fdc3d0
+namespace ns_IsInArray_BSTEventSink_ProjectileBeginUpdateEvent {
+struct BSTEventSinkProjectileBeginUpdateEvent;  // BSTEventSink<ProjectileBeginUpdateEvent>
+
+// BSTArray<BSTEventSink<ProjectileBeginUpdateEvent>*, BSTArrayHeapAllocator>
+struct BSTEventSinkProjectileBeginUpdateEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
+};
+
+// IsInArray<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
+// Tells whether any item equals key.
+bool IsInArray(BSTEventSinkProjectileBeginUpdateEventPtrArray& array, BSTEventSinkProjectileBeginUpdateEvent*& key)
+{
+    uint32_t index = (uint32_t)-1;
+    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkProjectileBeginUpdateEvent**>(array.data)[i] == key) {
+            index = i;
+        }
+    }
+    return index != (uint32_t)-1;
+}
+}   // namespace ns_IsInArray_BSTEventSink_ProjectileBeginUpdateEvent
+
+// @f4 0x140fdc430
+namespace ns_IsInArray_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Projectile_HandleManager_ArrayEqualFunctor {
+// Private type for IsInArray_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Projectile_HandleManager_ArrayEqualFunctor (shared headers do not define it yet — Q5 debt).
+struct PointerArray {
+    void** items;              // 0x000
+    char pad0008[8];
+    unsigned int count;        // 0x010
+};
+
+// True when one of the array's entries equals the referenced candidate;
+// reports the first index in found.
+bool IsInArray_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Projectile_HandleManager_ArrayEqualFunctor(PointerArray* self, void* const* candidate)
+{
+    int found = -1;
+
+    for (unsigned int i = 0; i < self->count; ++i) {
+        if (found != -1) {
+            break;
+        }
+        if (self->items[i] == *candidate) {
+            found = i;
+        }
+    }
+
+    return found != -1;
+}
+}   // namespace ns_IsInArray_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Projectile_HandleManager_ArrayEqualFunctor
+
+// @f4 0x140fdc490
+namespace ns_IsInArray_Projectile {
+struct SceneObject;
+
+struct ObjectArray
+{
+    SceneObject** objects;
+    uint32_t capacity;
+    uint32_t growth;
+    uint32_t count;
+};
+
+bool IsInArray_Projectile(const ObjectArray* array, SceneObject* const& object)
+{
+    const uint32_t count = array->count;
+    uint32_t found = uint32_t(-1);
+    for (uint32_t index = 0; index < count; ++index)
+    {
+        if (found != uint32_t(-1))
+            break;
+        if (array->objects[index] == object)
+            found = index;
+    }
+    return found != uint32_t(-1);
+}
+}   // namespace ns_IsInArray_Projectile
+
+// @f4 0x140fdc4f0
+namespace ns_BGSLoadGameBuffer_LoadFormID_BGSExplosion {
+// src: RTTI
+class BGSExplosion : public TESForm {
+};
+
+struct Reader;
+bool BGSLoadGameBuffer_LoadFormID(Reader* reader, uint32_t* formID);
+TESForm* TESForm_GetFormByNumericID(uint32_t formID);
+
+// Reads a form id and resolves it to a BGSExplosion; returns whether the read worked.
+bool BGSLoadGameBuffer_LoadFormID_BGSExplosion(Reader* reader, BGSExplosion** out)
+{
+    uint32_t formID = 0;
+    bool result = BGSLoadGameBuffer_LoadFormID(reader, &formID);
+    *out = dynamic_cast<BGSExplosion*>(TESForm_GetFormByNumericID(formID));
+    return result;
+}
+}   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSExplosion
+
+// @f4 0x140fdc550
+namespace ns_BGSLoadGameBuffer_LoadFormID_BGSMaterialType {
+// src: RTTI
+class BGSMaterialType : public TESForm {
+};
+
+struct Reader;
+bool BGSLoadGameBuffer_LoadFormID(Reader* reader, uint32_t* formID);
+TESForm* TESForm_GetFormByNumericID(uint32_t formID);
+
+// Reads a form id and resolves it to a BGSMaterialType; returns whether the read worked.
+bool BGSLoadGameBuffer_LoadFormID_BGSMaterialType(Reader* reader, BGSMaterialType** out)
+{
+    uint32_t formID = 0;
+    bool result = BGSLoadGameBuffer_LoadFormID(reader, &formID);
+    *out = dynamic_cast<BGSMaterialType*>(TESForm_GetFormByNumericID(formID));
+    return result;
+}
+}   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSMaterialType
+
+// @f4 0x140fdc5b0
+namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_e365d7fe {
+struct Node;
+struct Leaf;
+
+class Object {
+public:
+    virtual void unk00();
+    virtual void unk08();
+    virtual void unk10();
+    virtual void unk18();
+    virtual Node* unk20();
+    virtual void unk28();
+    virtual void unk30();
+    virtual void unk38();
+    virtual Leaf* unk40();
+};
+
+struct Node {
+    uint8_t field00[0x128];
+    Object** children;
+    uint16_t capacity;
+    uint16_t count;
+};
+
+struct Visitor {
+    uint8_t* flag;
+};
+
+int BSVisit_TraverseScenegraphGeometries_lambda_e365d7fe(Object* object, Visitor* visitor)
+{
+    int result = 0;
+    if (object)
+    {
+        if (object->unk40() != 0)
+        {
+            *visitor->flag = 1;
+            result = 1;
+        }
+        else
+        {
+            Node* node = object->unk20();
+            if (node != 0)
+            {
+                uint32_t count = node->count;
+                uint32_t index = 0;
+                while (index < count)
+                {
+                    if (result == 1)
+                        break;
+                    Object* child = node->children[index];
+                    result = BSVisit_TraverseScenegraphGeometries_lambda_e365d7fe(child, visitor);
+                    ++index;
+                }
+            }
+        }
+    }
+    return result;
+}
+}   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_e365d7fe
+
+// @f4 0x140fdc670
+namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_198dabe5 {
+struct Node;
+struct Context;
+
+struct NodeVtable {
+    void* slots_00_1f[4];
+    Node* (*getOwner)(Node* self);
+    void* slots_28_c7[20];
+    void* (*queryChild)(Node* self);
+};
+
+struct Node {
+    NodeVtable* vtable;
+    char pad_08[0xf8];
+    Node* child;
+    char pad_108[0x20];
+    Node** items;
+    char pad_130[2];
+    unsigned short itemCount;
+};
+
+int Projectile_lambda_198dabe5_operator_call(Context* context, Node* node);
+
+// Visits a node's child, then recurses through the items of its owner.
+int BSVisit_TraverseScenegraphNPCollision_lambda_198dabe5(Node* node, Context* context)
+{
+    unsigned int index = 0;
+    int result = 0;
+    if (node) {
+        Node* child = node->child;
+        if (child && child->vtable->queryChild(child)) {
+            result = Projectile_lambda_198dabe5_operator_call(context, child);
+        }
+        if (result == 2) {
+            result = 0;
+        } else {
+            Node* owner = node->vtable->getOwner(node);
+            if (owner) {
+                unsigned int count = owner->itemCount;
+                for (; index < count && result != 1; ++index) {
+                    Node* item = owner->items[index];
+                    result = BSVisit_TraverseScenegraphNPCollision_lambda_198dabe5(item, context);
+                }
+            }
+        }
+    }
+    return result;
+}
+}   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_198dabe5
+
+// @f4 0x140fdc750
+namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_3951ba7e {
+struct Node;
+struct Context;
+
+struct NodeVtable {
+    void* slots_00_1f[4];
+    Node* (*getOwner)(Node* self);
+    void* slots_28_c7[20];
+    void* (*queryChild)(Node* self);
+};
+
+struct Node {
+    NodeVtable* vtable;
+    char pad_08[0xf8];
+    Node* child;
+    char pad_108[0x20];
+    Node** items;
+    char pad_130[2];
+    unsigned short itemCount;
+};
+
+int Projectile_lambda_3951ba7e_operator_call(Context* context, Node* node);
+
+// Visits a node's child, then recurses through the items of its owner.
+int BSVisit_TraverseScenegraphNPCollision_lambda_3951ba7e(Node* node, Context* context)
+{
+    unsigned int index = 0;
+    int result = 0;
+    if (node) {
+        Node* child = node->child;
+        if (child && child->vtable->queryChild(child)) {
+            result = Projectile_lambda_3951ba7e_operator_call(context, child);
+        }
+        if (result == 2) {
+            result = 0;
+        } else {
+            Node* owner = node->vtable->getOwner(node);
+            if (owner) {
+                unsigned int count = owner->itemCount;
+                for (; index < count && result != 1; ++index) {
+                    Node* item = owner->items[index];
+                    result = BSVisit_TraverseScenegraphNPCollision_lambda_3951ba7e(item, context);
+                }
+            }
+        }
+    }
+    return result;
+}
+}   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_3951ba7e
+
+// @f4 0x140fdc830
+namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_515f4878 {
+struct Target { uint8_t pad00[0x28]; void* match; uint8_t pad30[0x24]; uint16_t cur; uint16_t found; };
+
+struct NiNode;
+struct ColObj {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void v23();
+    virtual void v24();
+    virtual void* Check();
+
+};
+struct NiAVObject {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual NiNode* IsNode();
+    uint8_t pad08[0xf8];
+    ColObj* colObj;
+};
+struct NiNode : public NiAVObject {
+    uint8_t pad108[0x20];
+    NiAVObject** children;
+    uint16_t arraySize;
+    uint16_t childrenCount;
+};
+struct Functor {
+    Target* tgt;
+    uint32_t operator()(ColObj* c) const {
+        if (c == tgt->match) {
+            tgt->found = tgt->cur;
+        }
+        ++tgt->cur;
+        return 0;
+    }
+};
+
+// Recursively traverses scenegraph collision objects and applies the visitor.
+// src: PC_PDB_2019 0x140fdc830
+uint32_t Traverse(NiAVObject* obj, Functor& fn) {
+    uint32_t res = 0;
+    if (obj) {
+        ColObj* col = obj->colObj;
+        if (col && col->Check()) {
+            res = fn(col);
+        }
+        NiNode* node = obj->IsNode();
+        if (node) {
+            uint32_t count = node->childrenCount;
+            for (uint32_t i = 0; i < count && res != 1; ++i) {
+                NiAVObject* child = node->children[i];
+                res = Traverse(child, fn);
+            }
+        }
+    }
+    return res;
+}
+}   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_515f4878
+
+// @f4 0x140fdc900
+namespace ns_BSVisit_TraverseScenegraphNodes_lambda_cbc23d4a {
+// BSVisit_TraverseScenegraphNodes_lambda_cbc23d4a: walks a scene graph depth first. Each node is handed to Projectile_lambda_cbc23d4a_operator_call with the visitor; its result 0
+// goes on, 1 stops the whole walk and 2 skips the node's children. Objects that are not nodes are passed over.
+// NiObject's slots follow CommonLibF4 NiObject.h (overloads declared in reverse); NiNode and its child array are
+// private stand-ins with CommonLibF4's field names (NiNode.h, NiTArray.h); the visitor is opaque.
+
+class NiRTTI;
+class NiNode;
+
+class NiObject
+{
+public:
+    virtual ~NiObject();
+    virtual void DeleteThis();
+    virtual const NiRTTI* GetRTTI() const;
+    virtual NiNode* IsNode();
+    virtual const NiNode* IsNode() const;
+};
+
+class NiAVObject : public NiObject
+{
+};
+
+struct NiTObjectArray
+{
+    uint8_t unknown000[0x8];
+    NiAVObject** _data;
+    uint8_t unknown010[0x2];
+    uint16_t _freeIdx;
+};
+
+class NiNode : public NiAVObject
+{
+public:
+    uint8_t unknown008[0x118];
+    NiTObjectArray children;
+};
+
+class Visitor;
+
+uint32_t Projectile_lambda_cbc23d4a_operator_call(Visitor* visitor, NiNode* node);
+
+uint32_t BSVisit_TraverseScenegraphNodes_lambda_cbc23d4a(NiAVObject* object, Visitor* visitor)
+{
+    uint32_t result = 0;
+    if (object)
+    {
+        NiNode* node = object->IsNode();
+        if (node)
+        {
+            result = Projectile_lambda_cbc23d4a_operator_call(visitor, node);
+            if (result == 2)
+            {
+                result = 0;
+            }
+            else
+            {
+                uint32_t count = node->children._freeIdx;
+                for (uint32_t i = 0; i < count && result != 1; ++i)
+                {
+                    NiAVObject* child = node->children._data[i];
+                    if (child)
+                        result = BSVisit_TraverseScenegraphNodes_lambda_cbc23d4a(child, visitor);
+                }
+            }
+        }
+    }
+    return result;
+}
+}   // namespace ns_BSVisit_TraverseScenegraphNodes_lambda_cbc23d4a
+
+// @f4 0x140fdc9c0
+namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_Projectile {
+struct hkVector4
+{
+    __m128 m_quad;
+};
+
+struct hkTransform
+{
+    hkVector4 m_col0;
+    hkVector4 m_col1;
+    hkVector4 m_col2;
+    hkVector4 m_translation;
+};
+
+struct QueryFilterData
+{
+    uint16_t materialId;
+    uint32_t collisionFilterInfo;
+    uint64_t userData;
+};
+
+struct CollisionQuery
+{
+    uint64_t unk00;
+    QueryFilterData filterData;
+    uint64_t unk18;
+    void* shapeInfo;
+    uint64_t unk28;
+    uint64_t unk30;
+};
+
+extern const hkVector4 g_vectorfConstants_34_m128_f32_0;
+
+class hknpCollisionQueryCollector
+{
+public:
+    hknpCollisionQueryCollector() : m_hints(0) { m_earlyOutHitFraction.m_quad = g_vectorfConstants_34_m128_f32_0.m_quad; }
+
+    virtual void reset();
+    virtual void addHit(const void* hit);
+
+    int32_t m_hints;
+    hkVector4 m_earlyOutHitFraction;
+};
+
+class hknpFlippedGetClosestPointsQueryCollector : public hknpCollisionQueryCollector
+{
+public:
+    hknpFlippedGetClosestPointsQueryCollector(hknpCollisionQueryCollector* childCollector)
+    {
+        m_childCollector = childCollector;
+        m_hints = m_childCollector->m_hints;
+        m_earlyOutHitFraction.m_quad = m_childCollector->m_earlyOutHitFraction.m_quad;
+    }
+
+    virtual void reset();
+    virtual void addHit(const void* hit);
+
+    hknpCollisionQueryCollector* m_childCollector;
+};
+
+struct CollisionDetector
+{
+    uint64_t unk00;
+    uint64_t unk08;
+    void* shapeA;
+    void* shapeB;
+};
+
+void hknpClosestPointFuncs_compoundVsShape_Projectile(CollisionDetector* detector, CollisionQuery* query, void* targetInfo, void* queryShapeInfo,
+                   const QueryFilterData* queryFilterData, void* targetShape, hkTransform* queryToTarget, bool flipped,
+                   hknpCollisionQueryCollector* collector);
+
+void hknpClosestPointFuncs_getClosestPointsFlipped_Projectile(CollisionDetector* detector, const CollisionQuery* query, void* queryShape, void* targetShapeInfo,
+                   const QueryFilterData* targetFilterData, void* queryInfo, const hkTransform* queryToTarget,
+                   bool flipped, hknpCollisionQueryCollector* collector)
+{
+    hkTransform targetToQuery;
+    __m128 c0 = queryToTarget->m_col0.m_quad;
+    __m128 c1 = queryToTarget->m_col1.m_quad;
+    __m128 c2 = queryToTarget->m_col2.m_quad;
+    __m128 lo = _mm_unpacklo_ps(c0, c1);
+    __m128 hi = _mm_unpackhi_ps(c0, c1);
+    c0 = _mm_movelh_ps(lo, c2);
+    hi = _mm_shuffle_ps(hi, c2, _MM_SHUFFLE(3, 2, 1, 0));
+    c1 = _mm_movehl_ps(c0, lo);
+    c1 = _mm_shuffle_ps(c1, c2, _MM_SHUFFLE(3, 1, 1, 0));
+    c2 = hi;
+    targetToQuery.m_col0.m_quad = c0;
+    targetToQuery.m_col1.m_quad = c1;
+    targetToQuery.m_col2.m_quad = c2;
+
+    __m128 signMask = _mm_castsi128_ps(_mm_shuffle_epi32(_mm_insert_epi16(_mm_setzero_si128(), 0x8000, 1), 0));
+    __m128 t = _mm_xor_ps(queryToTarget->m_translation.m_quad, signMask);
+    __m128 x = _mm_shuffle_ps(t, t, _MM_SHUFFLE(0, 0, 0, 0));
+    __m128 y = _mm_shuffle_ps(t, t, _MM_SHUFFLE(1, 1, 1, 1));
+    __m128 z = _mm_shuffle_ps(t, t, _MM_SHUFFLE(2, 2, 2, 2));
+    targetToQuery.m_translation.m_quad =
+        _mm_add_ps(_mm_add_ps(_mm_mul_ps(x, c0), _mm_mul_ps(y, c1)), _mm_mul_ps(z, c2));
+
+    CollisionQuery flippedQuery = *query;
+    flippedQuery.shapeInfo = targetShapeInfo;
+    flippedQuery.filterData.materialId = targetFilterData->materialId;
+    flippedQuery.filterData.collisionFilterInfo = targetFilterData->collisionFilterInfo;
+    flippedQuery.filterData.userData = targetFilterData->userData;
+
+    hknpFlippedGetClosestPointsQueryCollector flippedCollector(collector);
+
+    std::swap(detector->shapeA, detector->shapeB);
+
+    hknpClosestPointFuncs_compoundVsShape_Projectile(detector, &flippedQuery, queryInfo, query->shapeInfo, &query->filterData,
+                  queryShape, &targetToQuery, !flipped, &flippedCollector);
+
+    std::swap(detector->shapeA, detector->shapeB);
+}
+}   // namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_Projectile
+
+// @f4 0x140fdcb40
+namespace ns_BSTArray_BSTEventSink_InventoryKill_Event_BSTArrayHeapAllocator_ctor {
+void BSTArrayHeapAllocator_ctor(void* alloc);
+void BSTArrayBase_ctor(void* base);
+struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
+// Constructs the array's allocator and base.
+Obj* BSTArray_BSTEventSink_InventoryKill_Event_BSTArrayHeapAllocator_ctor(Obj* self)
+{
+    BSTArrayHeapAllocator_ctor(self);
+    BSTArrayBase_ctor(&self->base);
+    return self;
+}
+}   // namespace ns_BSTArray_BSTEventSink_InventoryKill_Event_BSTArrayHeapAllocator_ctor
+
+// @f4 0x140fdcb60
+namespace ns_BSTArray_ctor_ProjectileBeginUpdateEvent {
+void BSTArrayHeapAllocator_ctor(void* alloc);
+void BSTArrayBase_ctor(void* base);
+struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
+// Constructs the array's allocator and base.
+Obj* BSTArray_ctor_ProjectileBeginUpdateEvent(Obj* self)
+{
+    BSTArrayHeapAllocator_ctor(self);
+    BSTArrayBase_ctor(&self->base);
+    return self;
+}
+}   // namespace ns_BSTArray_ctor_ProjectileBeginUpdateEvent
+
+// @f4 0x140fdcb80
+namespace ns_BSTArray_ctor_BSPointerHandleSmartPointer_Projectile {
+void BSTArrayHeapAllocator_ctor(void* alloc);
+void BSTArrayBase_ctor(void* base);
+struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
+// Constructs the array's allocator and base.
+Obj* BSTArray_ctor_BSPointerHandleSmartPointer_Projectile(Obj* self)
+{
+    BSTArrayHeapAllocator_ctor(self);
+    BSTArrayBase_ctor(&self->base);
+    return self;
+}
+}   // namespace ns_BSTArray_ctor_BSPointerHandleSmartPointer_Projectile
+
+// @f4 0x140fdcba0
+namespace ns_BSTArray_Projectile_ImpactData_BSTArrayHeapAllocator_ctor {
+void BSTArrayHeapAllocator_ctor(void* alloc);
+void BSTArrayBase_ctor(void* base);
+struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
+// Constructs the array's allocator and base.
+Obj* BSTArray_Projectile_ImpactData_BSTArrayHeapAllocator_ctor(Obj* self)
+{
+    BSTArrayHeapAllocator_ctor(self);
+    BSTArrayBase_ctor(&self->base);
+    return self;
+}
+}   // namespace ns_BSTArray_Projectile_ImpactData_BSTArrayHeapAllocator_ctor
+
+// @f4 0x140fdcbc0
+namespace ns_BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_ctor {
+void BSTArrayHeapAllocator_ctor(void* alloc);
+void BSTArrayBase_ctor(void* base);
+struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
+// Constructs the array's allocator and base.
+Obj* BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_ctor(Obj* self)
+{
+    BSTArrayHeapAllocator_ctor(self);
+    BSTArrayBase_ctor(&self->base);
+    return self;
+}
+}   // namespace ns_BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_ctor
+
+// @f4 0x140fdcc80
+namespace ns_BSTEventSource_InventoryKill_Event_ctor {
+// The array halves' constructors.  src: BSTArray.h note
+void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
+void BSTArrayBase_ctor(BSTArrayBase* base);
+
+// A heap array: the block, then the count.  src: modding community (BSTArray layout)
+struct Array {
+    BSTArrayHeapAllocator heap;
+    BSTArrayBase base;
+
+    Array()
+    {
+        BSTArrayHeapAllocator_ctor(&heap);
+        BSTArrayBase_ctor(&base);
+    }
+};
+
+// A spin lock whose fields are shared between threads.  src: modding community (BSSpinLock)
+struct Lock {
+    volatile uint32_t owningThread;
+    volatile uint32_t lockCount;
+
+    Lock() : owningThread(0), lockCount(0) {}
+};
+
+// Three lists behind one lock.  src: reasoned name
+struct LockedLists140FDCC80 {
+    Lock lock;
+    Array first;
+    Array second;
+    Array third;
+    bool flag;
+
+    LockedLists140FDCC80();
+};
+
+// Starts unlocked with empty lists.
+LockedLists140FDCC80::LockedLists140FDCC80() : flag(false)
+{
+}
+}   // namespace ns_BSTEventSource_InventoryKill_Event_ctor
+
+// @f4 0x140fdccf0
+namespace ns_BSTEventSource_ProjectileBeginUpdateEvent_ctor {
+// The array halves' constructors.  src: BSTArray.h note
+void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
+void BSTArrayBase_ctor(BSTArrayBase* base);
+
+// A heap array: the block, then the count.  src: modding community (BSTArray layout)
+struct Array {
+    BSTArrayHeapAllocator heap;
+    BSTArrayBase base;
+
+    Array()
+    {
+        BSTArrayHeapAllocator_ctor(&heap);
+        BSTArrayBase_ctor(&base);
+    }
+};
+
+// A spin lock whose fields are shared between threads.  src: modding community (BSSpinLock)
+struct Lock {
+    volatile uint32_t owningThread;
+    volatile uint32_t lockCount;
+
+    Lock() : owningThread(0), lockCount(0) {}
+};
+
+// Three lists behind one lock.  src: reasoned name
+struct LockedLists140FDCCF0 {
+    Lock lock;
+    Array first;
+    Array second;
+    Array third;
+    bool flag;
+
+    LockedLists140FDCCF0();
+};
+
+// Starts unlocked with empty lists.
+LockedLists140FDCCF0::LockedLists140FDCCF0() : flag(false)
+{
+}
+}   // namespace ns_BSTEventSource_ProjectileBeginUpdateEvent_ctor
+
+// @f4 0x140fdcee0
+namespace ns_hknpShapeCastQuery_ctor_hknpBody {
+struct hknpShape;
+
+struct hkcdRay
+{
+    hkVector4f m_origin;
+    hkVector4f m_direction;
+    hkVector4f m_invDirection;
+};
+
+class hknpBody
+{
+public:
+    hkTransformf m_transform;               // 00
+    uint32_t m_flags;                       // 40
+    uint32_t m_collisionFilterInfo;         // 44
+    const hknpShape* m_shape;               // 48
+    uint64_t m_aabbLow;                     // 50 (hkAabb16, first half)
+    uint64_t m_aabbHigh;                    // 58 (hkAabb16, second half)
+    uint32_t m_id;                          // 60
+    uint32_t m_nextAttachedBodyId;          // 64
+    uint32_t m_motionId;                    // 68
+    uint32_t m_broadPhaseId;                // 6c
+    uint16_t m_materialId;                  // 70
+    uint8_t m_qualityId;                    // 72
+    uint8_t m_timAngle;                     // 73
+    uint16_t m_maxTimDistance;              // 74
+    uint16_t m_maxContactDistance;          // 76
+    uint32_t m_indexIntoActiveListOrDeactivatedIslandId; // 78
+    uint16_t m_radiusOfComCenteredBoundingSphere; // 7c
+    uint8_t m_spuFlags;                     // 7e
+    uint8_t m_shapeSizeDiv16;               // 7f
+    uint64_t m_motionToBodyRotation;        // 80
+    uint64_t m_userData;                    // 88
+};
+
+class hknpCollisionQuery
+{
+public:
+    hknpCollisionQuery()
+    {
+        uiUnknown00 = 0;
+        m_materialId = 0xffff;
+        m_collisionFilterInfo = 0;
+        m_userData = 0;
+        ucUnknown18 = 0;
+    }
+
+    uint64_t uiUnknown00;                   // meaning unknown
+    uint16_t m_materialId;                  // 08 (guess: filter data, copied from hknpBody)
+    uint32_t m_collisionFilterInfo;         // 0c (guess: filter data, copied from hknpBody)
+    uint64_t m_userData;                    // 10 (guess: filter data, copied from hknpBody)
+    uint8_t ucUnknown18;                    // meaning unknown
+    const hknpShape* m_shape;               // 20
+    uint64_t uiUnknown28;                   // meaning unknown
+};
+
+class hknpShapeCastQuery : public hknpCollisionQuery
+{
+public:
+    hknpShapeCastQuery(const hknpBody& body, const hkVector4f& end);
+
+    hkcdRay m_ray;                          // 30
+    float m_accuracy;                       // 60
+    float m_startTolerance;                 // 64
+    float m_hitTolerance;                   // 68
+    const hknpBody* m_body;                 // 70
+};
+
+// src: PC_PDB_2019 0x140fdcee0
+hknpShapeCastQuery::hknpShapeCastQuery(const hknpBody& body, const hkVector4f& end)
+{
+    m_materialId = body.m_materialId;
+    m_collisionFilterInfo = body.m_collisionFilterInfo;
+    m_userData = body.m_userData;
+    m_shape = body.m_shape;
+    m_body = &body;
+    m_accuracy = 0.001f;
+    m_startTolerance = 0.0f;
+    m_hitTolerance = 0.0f;
+
+    hkVector4f direction;
+    direction.setSub(end, body.m_transform.getTranslation());
+    direction.setW(hkVector4f::getConstant<HK_QUADREAL_1>());
+    direction.zeroIfTrue(direction.equalZero());
+    hkVector4f inverse;
+    inverse.setReciprocal<HK_ACC_23_BIT, HK_DIV_SET_MAX>(direction);
+    inverse.setInt24W(direction.greaterEqualZero().getMask<hkVector4ComparisonMask::MASK_XYZ>());
+    m_ray.m_direction = direction;
+    m_ray.m_invDirection = inverse;
+    m_ray.m_origin = body.m_transform.getTranslation();
+}
+}   // namespace ns_hknpShapeCastQuery_ctor_hknpBody
+
+// @f4 0x140fdcfd0
+namespace ns_BSTArray_BSTEventSink_InventoryKill_Event_BSTArrayHeapAllocator_dtor {
+struct BSTEventSinkInventoryKill_Event;  // BSTEventSink<InventoryKill::Event>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
 // BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
-// BSTArray<BSTEventSink<ProjectileBeginUpdateEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkProjectileBeginUpdateEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_Projectile();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+// BSTArray<BSTEventSink<InventoryKill::Event>*, BSTArrayHeapAllocator>
+struct BSTEventSinkInventoryKill_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
+    void BSTArray_BSTEventSink_InventoryKill_Event_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkProjectileBeginUpdateEventPtrArray::BSTArray_dtor_Projectile()
+void BSTEventSinkInventoryKill_EventPtrArray::BSTArray_BSTEventSink_InventoryKill_Event_BSTArrayHeapAllocator_dtor()
 {
     if (data) {
         Deallocate();
@@ -6578,10 +11167,35 @@ void BSTEventSinkProjectileBeginUpdateEventPtrArray::BSTArray_dtor_Projectile()
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_Projectile
+}   // namespace ns_BSTArray_BSTEventSink_InventoryKill_Event_BSTArrayHeapAllocator_dtor
+
+// @f4 0x140fdd010
+namespace ns_BSTArray_dtor_ProjectileBeginUpdateEvent {
+struct BSTEventSinkProjectileBeginUpdateEvent;  // BSTEventSink<ProjectileBeginUpdateEvent>
+// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
+void BSTArrayBase_dtor(BSTArrayBase* array);
+// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
+void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
+
+// BSTArray<BSTEventSink<ProjectileBeginUpdateEvent>*, BSTArrayHeapAllocator>
+struct BSTEventSinkProjectileBeginUpdateEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
+    void BSTArray_dtor_ProjectileBeginUpdateEvent();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+};
+
+// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
+void BSTEventSinkProjectileBeginUpdateEventPtrArray::BSTArray_dtor_ProjectileBeginUpdateEvent()
+{
+    if (data) {
+        Deallocate();
+        size = 0;
+    }
+    BSTArrayBase_dtor(this);
+    BSTArrayHeapAllocator_dtor(this);
+}
+}   // namespace ns_BSTArray_dtor_ProjectileBeginUpdateEvent
 
 // @f4 0x140fdd050
-namespace ns_BSTArray_dtor_Projectile_2 {
+namespace ns_BSTArray_dtor_BSPointerHandleSmartPointer_Projectile {
 // src: reasoned name unknown; kept as the placeholder.
 
 // The handle reference count of a projectile.
@@ -6620,11 +11234,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* apAllocator);
 
 // An array of projectile references.
 struct ProjectileArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_Projectile_2();
+    void BSTArray_dtor_BSPointerHandleSmartPointer_Projectile();
 };
 
 // Releases every reference, frees the block and destroys the bases.
-void ProjectileArray::BSTArray_dtor_Projectile_2()
+void ProjectileArray::BSTArray_dtor_BSPointerHandleSmartPointer_Projectile()
 {
     ProjectilePointer* pItems = static_cast<ProjectilePointer*>(data);
     if (pItems) {
@@ -6638,7 +11252,7 @@ void ProjectileArray::BSTArray_dtor_Projectile_2()
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_Projectile_2
+}   // namespace ns_BSTArray_dtor_BSPointerHandleSmartPointer_Projectile
 
 // @f4 0x140fdd0d0
 namespace ns_BSTArray_Projectile_ImpactData_BSTArrayHeapAllocator_dtor {
@@ -6853,7 +11467,7 @@ void BSTEventSource_ProjectileBeginUpdateEvent_dtor(Object* object) {
 // @f4 0x140fdd5b0
 namespace ns_ApplyTypedDamageFunctor_operator_call {
 extern "C" float EffectItem_GetMagnitude(void* self);
-extern "C" void TESObjectREFR_DamageObject_BGSDamageType_float_bool(void* self, void* a, float f, int c);
+extern "C" void TESObjectREFR_DamageObject_BGSDamageType(void* self, void* a, float f, int c);
 
 struct Cls {
     uint8_t unk00[0x10];
@@ -6872,7 +11486,7 @@ extern "C" int ApplyTypedDamageFunctor_operator_call(Cls* self, Cls_arg* arg)
         if (*reinterpret_cast<int*>(p + 0xd0) == 0x2d) {
             void* rbx = *reinterpret_cast<void**>(p + 0x78);
             float f = EffectItem_GetMagnitude(arg);
-            TESObjectREFR_DamageObject_BGSDamageType_float_bool(self->f10, rbx, f, 0);
+            TESObjectREFR_DamageObject_BGSDamageType(self->f10, rbx, f, 0);
         }
     }
     return 1;
@@ -7063,7 +11677,7 @@ uint32_t BSTEventSinkInventoryKill_EventPtrArray::Add(BSTEventSinkInventoryKill_
 }   // namespace ns_BSTArray_BSTEventSink_InventoryKill_Event_BSTArrayHeapAllocator_Add
 
 // @f4 0x140fdd8c0
-namespace ns_BSTArray_Add_BSTEventSink_ProjectileBeginUpdateEvent {
+namespace ns_BSTArray_Add_ProjectileBeginUpdateEvent {
 struct BSTEventSinkProjectileBeginUpdateEvent;  // BSTEventSink<ProjectileBeginUpdateEvent>
 
 // BSTArray<BSTEventSink<ProjectileBeginUpdateEvent>*, BSTArrayHeapAllocator>
@@ -7081,10 +11695,10 @@ uint32_t BSTEventSinkProjectileBeginUpdateEventPtrArray::Add(BSTEventSinkProject
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSTEventSink_ProjectileBeginUpdateEvent
+}   // namespace ns_BSTArray_Add_ProjectileBeginUpdateEvent
 
 // @f4 0x140fdd920
-namespace ns_BSTArray_Add_Projectile_2 {
+namespace ns_BSTArray_Add_Projectile {
 // A reference-counted engine object stored by pointer.  Only the reference
 // count is touched here; it sits at 0x28 in the engine's layout.
 struct RefObject {
@@ -7100,7 +11714,7 @@ class RefArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // Appends a reference and takes its own reference on it, returning the new
 // element's index (or -1).  src: reasoned name
-uint32_t BSTArray_Add_Projectile_2(RefArray* array, RefObject* const& item)
+uint32_t BSTArray_Add_Projectile(RefArray* array, RefObject* const& item)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
     uint32_t index = array->AddUninitialized(functor, array->capacity, sizeof(RefObject*));
@@ -7117,7 +11731,7 @@ uint32_t BSTArray_Add_Projectile_2(RefArray* array, RefObject* const& item)
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_Projectile_2
+}   // namespace ns_BSTArray_Add_Projectile
 
 // @f4 0x140fdd990
 namespace ns_BSTArray_Projectile_ImpactData_BSTArrayHeapAllocator_Add {
@@ -7139,7 +11753,7 @@ uint32_t AppendDefaultHeapEntryOfSize60(uint8_t* fields) {
 }   // namespace ns_BSTArray_Projectile_ImpactData_BSTArrayHeapAllocator_Add
 
 // @f4 0x140fdd9f0
-namespace ns_BSTArray_AddUninitialized_Projectile {
+namespace ns_BSTArray_AddUninitialized_InventoryKill {
 struct BSTEventSinkInventoryKill_Event;  // BSTEventSink<InventoryKill::Event>
 
 // BSTArray<BSTEventSink<InventoryKill::Event>*, BSTArrayHeapAllocator>
@@ -7154,10 +11768,10 @@ uint32_t BSTEventSinkInventoryKill_EventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkInventoryKill_Event*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_Projectile
+}   // namespace ns_BSTArray_AddUninitialized_InventoryKill
 
 // @f4 0x140fdda30
-namespace ns_BSTArray_AddUninitialized_Projectile_2 {
+namespace ns_BSTArray_AddUninitialized_ProjectileBeginUpdateEvent {
 struct BSTEventSinkProjectileBeginUpdateEvent;  // BSTEventSink<ProjectileBeginUpdateEvent>
 
 // BSTArray<BSTEventSink<ProjectileBeginUpdateEvent>*, BSTArrayHeapAllocator>
@@ -7172,10 +11786,10 @@ uint32_t BSTEventSinkProjectileBeginUpdateEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkProjectileBeginUpdateEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_Projectile_2
+}   // namespace ns_BSTArray_AddUninitialized_ProjectileBeginUpdateEvent
 
 // @f4 0x140fdda70
-namespace ns_BSTArray_AddUninitialized_Projectile_3 {
+namespace ns_BSTArray_AddUninitialized_BSPointerHandleSmartPointer_Projectile {
 struct BSPointerHandleSmartPointerBSPointerHandleManagerInterfaceProjectileHandleManager;  // BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Projectile,HandleManager>>
 
 // BSTArray<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Projectile,HandleManager>>, BSTArrayHeapAllocator>
@@ -7190,7 +11804,7 @@ uint32_t BSPointerHandleSmartPointerBSPointerHandleManagerInterfaceProjectileHan
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Projectile,HandleManager>>) */);
 }
-}   // namespace ns_BSTArray_AddUninitialized_Projectile_3
+}   // namespace ns_BSTArray_AddUninitialized_BSPointerHandleSmartPointer_Projectile
 
 // @f4 0x140fddab0
 namespace ns_BSTArray_Projectile_ImpactData_BSTArrayHeapAllocator_AddUninitialized {
@@ -7250,7 +11864,7 @@ void BSTEventSinkInventoryKill_EventPtrArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_BSTEventSink_InventoryKill_Event_BSTArrayHeapAllocator_Clear
 
 // @f4 0x140fddb60
-namespace ns_BSTArray_Clear_Projectile {
+namespace ns_BSTArray_Clear_ProjectileBeginUpdateEvent {
 struct BSTEventSinkProjectileBeginUpdateEvent;  // BSTEventSink<ProjectileBeginUpdateEvent>
 
 // BSTArray<BSTEventSink<ProjectileBeginUpdateEvent>*, BSTArrayHeapAllocator>
@@ -7268,10 +11882,10 @@ void BSTEventSinkProjectileBeginUpdateEventPtrArray::Clear(bool freeMemory)
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_Projectile
+}   // namespace ns_BSTArray_Clear_ProjectileBeginUpdateEvent
 
 // @f4 0x140fddb90
-namespace ns_BSTArray_Clear_Projectile_2 {
+namespace ns_BSTArray_Clear_BSPointerHandleSmartPointer_Projectile {
 // A handle-counted object: the low ten bits of the count at +8 are the references.
 struct HandleRefObject
 {
@@ -7336,7 +11950,7 @@ void ReferencePtrArray::BSTArray_Clear_Projectile(bool a_freeMemory)
 		base.size = 0;
 	}
 }
-}   // namespace ns_BSTArray_Clear_Projectile_2
+}   // namespace ns_BSTArray_Clear_BSPointerHandleSmartPointer_Projectile
 
 // @f4 0x140fddc20
 namespace ns_BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_Clear {
@@ -7361,7 +11975,7 @@ void Projectile_WobbleControlArray::Clear(bool freeMemory)
 
 // @f4 0x140fddc50
 namespace ns_BSTArray_ConstructDefaultItems_Projectile {
-extern "C" const float NiPoint3_ZERO_2;
+extern "C" const float NiPoint3_ZERO;
 extern "C" const float NiPoint3_ZERO_y;
 extern "C" const float NiPoint3_ZERO_z;
 extern "C" const uint32_t BSUntypedPointerHandle_21_5_hNull;
@@ -7369,7 +11983,7 @@ extern "C" const uint32_t BSUntypedPointerHandle_21_5_hNull;
 namespace bst_cdi {
 struct Vec3 {
     float x, y, z;
-    __forceinline Vec3() : x(NiPoint3_ZERO_2), y(NiPoint3_ZERO_y), z(NiPoint3_ZERO_z) {}
+    __forceinline Vec3() : x(NiPoint3_ZERO), y(NiPoint3_ZERO_y), z(NiPoint3_ZERO_z) {}
 };
 struct HandleVal {
     uint32_t v;
@@ -7479,24 +12093,24 @@ void BSTSingletonSDMOpStaticBuffer_BSClonePools_Destroy(void)
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_BSClonePools_Destroy
 
 // @f4 0x140fddde0
-namespace ns_BSTArray_DestructItems_Projectile {
+namespace ns_BSTArray_DestructItems_InventoryKill {
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_Projectile()
+void BSTArray_DestructItems_InventoryKill()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_Projectile
+}   // namespace ns_BSTArray_DestructItems_InventoryKill
 
 // @f4 0x140fdddf0
-namespace ns_BSTArray_DestructItems_Projectile_2 {
+namespace ns_BSTArray_DestructItems_ProjectileBeginUpdateEvent {
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_Projectile_2()
+void BSTArray_DestructItems_ProjectileBeginUpdateEvent()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_Projectile_2
+}   // namespace ns_BSTArray_DestructItems_ProjectileBeginUpdateEvent
 
 // @f4 0x140fdde00
-namespace ns_BSTArray_DestructItems_Projectile_3 {
-// BSTArray_DestructItems_Projectile_3: destroys a_count reference pointers starting at a_first (dropping each
+namespace ns_BSTArray_DestructItems_Projectile {
+// BSTArray_DestructItems_Projectile: destroys a_count reference pointers starting at a_first (dropping each
 // reference).
 
 struct RangeHandleRef
@@ -7515,12 +12129,12 @@ struct RangeReference
 
 struct ReferencePtrArray
 {
-    void BSTArray_DestructItems_Projectile_3(unsigned int a_first, unsigned int a_count);
+    void BSTArray_DestructItems_Projectile(unsigned int a_first, unsigned int a_count);
 
     RangeReference** data;
 };
 
-void ReferencePtrArray::BSTArray_DestructItems_Projectile_3(unsigned int a_first, unsigned int a_count)
+void ReferencePtrArray::BSTArray_DestructItems_Projectile(unsigned int a_first, unsigned int a_count)
 {
     RangeReference** entry = &data[a_first];
     for (unsigned int i = 0; i < a_count; ++i, ++entry) {
@@ -7533,74 +12147,74 @@ void ReferencePtrArray::BSTArray_DestructItems_Projectile_3(unsigned int a_first
         }
     }
 }
-}   // namespace ns_BSTArray_DestructItems_Projectile_3
+}   // namespace ns_BSTArray_DestructItems_Projectile
 
 // @f4 0x140fddf50
 namespace ns_BSTSingletonSDM_BSClonePools_BSTSingletonSDMOpStaticBuffer_InitSDM {
 struct Singleton;
 struct SingletonSource;
-extern Singleton* BSTSingletonSDMBase_pinstanceS_51;
+extern Singleton* BSTSingletonSDMBase_pinstanceS_BSClonePools;
 extern SingletonSource BSTSingletonSDMOpStaticBuffer_BSClonePools_QBuffer_cBuffer;
 Singleton* BSClonePools_ctor(SingletonSource* source);
 
 // Creates the global object on first use.
 void BSTSingletonSDM_BSClonePools_BSTSingletonSDMOpStaticBuffer_InitSDM()
 {
-    if (!BSTSingletonSDMBase_pinstanceS_51)
-        BSTSingletonSDMBase_pinstanceS_51 = BSClonePools_ctor(&BSTSingletonSDMOpStaticBuffer_BSClonePools_QBuffer_cBuffer);
+    if (!BSTSingletonSDMBase_pinstanceS_BSClonePools)
+        BSTSingletonSDMBase_pinstanceS_BSClonePools = BSClonePools_ctor(&BSTSingletonSDMOpStaticBuffer_BSClonePools_QBuffer_cBuffer);
 }
 }   // namespace ns_BSTSingletonSDM_BSClonePools_BSTSingletonSDMOpStaticBuffer_InitSDM
 
 // @f4 0x140fddf80
-namespace ns_BSTSingletonSDMBase_InitSDM_Projectile {
+namespace ns_BSTSingletonSDMBase_InitSDM_BSClonePools {
 struct Singleton;
 struct SingletonSource;
-extern Singleton* BSTSingletonSDMBase_pinstanceS_51;
+extern Singleton* BSTSingletonSDMBase_pinstanceS_BSClonePools;
 extern SingletonSource BSTSingletonSDMOpStaticBuffer_BSClonePools_QBuffer_cBuffer;
 Singleton* BSClonePools_ctor(SingletonSource* source);
 
 // Creates the global object on first use.
-void BSTSingletonSDMBase_InitSDM_Projectile()
+void BSTSingletonSDMBase_InitSDM_BSClonePools()
 {
-    if (!BSTSingletonSDMBase_pinstanceS_51)
-        BSTSingletonSDMBase_pinstanceS_51 = BSClonePools_ctor(&BSTSingletonSDMOpStaticBuffer_BSClonePools_QBuffer_cBuffer);
+    if (!BSTSingletonSDMBase_pinstanceS_BSClonePools)
+        BSTSingletonSDMBase_pinstanceS_BSClonePools = BSClonePools_ctor(&BSTSingletonSDMOpStaticBuffer_BSClonePools_QBuffer_cBuffer);
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_Projectile
+}   // namespace ns_BSTSingletonSDMBase_InitSDM_BSClonePools
 
 // @f4 0x140fddfb0
 namespace ns_BSTSingletonSDM_BSClonePools_BSTSingletonSDMOpStaticBuffer_KillSDM {
-extern void* BSTSingletonSDMBase_pinstanceS_51;
+extern void* BSTSingletonSDMBase_pinstanceS_BSClonePools;
 
 void BSClonePools_dtor(void* object);
 
-// Releases BSTSingletonSDMBase_pinstanceS_51 through BSClonePools_dtor and clears it.
+// Releases BSTSingletonSDMBase_pinstanceS_BSClonePools through BSClonePools_dtor and clears it.
 void BSTSingletonSDM_BSClonePools_BSTSingletonSDMOpStaticBuffer_KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_51)
+    if (BSTSingletonSDMBase_pinstanceS_BSClonePools)
     {
-        BSClonePools_dtor(BSTSingletonSDMBase_pinstanceS_51);
-        BSTSingletonSDMBase_pinstanceS_51 = 0;
+        BSClonePools_dtor(BSTSingletonSDMBase_pinstanceS_BSClonePools);
+        BSTSingletonSDMBase_pinstanceS_BSClonePools = 0;
     }
 }
 }   // namespace ns_BSTSingletonSDM_BSClonePools_BSTSingletonSDMOpStaticBuffer_KillSDM
 
 // @f4 0x140fddfe0
-namespace ns_BSTSingletonSDMBase_KillSDM_Projectile {
-extern void* BSTSingletonSDMBase_pinstanceS_51;
+namespace ns_BSTSingletonSDMBase_KillSDM_BSClonePools {
+extern void* BSTSingletonSDMBase_pinstanceS_BSClonePools;
 void BSClonePools_dtor(void*);
 
-void BSTSingletonSDMBase_KillSDM_Projectile()
+void BSTSingletonSDMBase_KillSDM_BSClonePools()
 {
-    if (BSTSingletonSDMBase_pinstanceS_51 != 0)
+    if (BSTSingletonSDMBase_pinstanceS_BSClonePools != 0)
     {
-        BSClonePools_dtor(BSTSingletonSDMBase_pinstanceS_51);
-        BSTSingletonSDMBase_pinstanceS_51 = 0;
+        BSClonePools_dtor(BSTSingletonSDMBase_pinstanceS_BSClonePools);
+        BSTSingletonSDMBase_pinstanceS_BSClonePools = 0;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_Projectile
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_BSClonePools
 
 // @f4 0x140fde010
-namespace ns_BSTArray_MoveItems_Projectile {
+namespace ns_BSTArray_MoveItems_InventoryKill {
 struct BSTEventSinkInventoryKill_Event;  // BSTEventSink<InventoryKill::Event>
 
 // BSTArray<BSTEventSink<InventoryKill::Event>*, BSTArrayHeapAllocator>
@@ -7613,10 +12227,10 @@ void BSTEventSinkInventoryKill_EventPtrArray::MoveItems(uint32_t destIndex, uint
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkInventoryKill_Event*));
 }
-}   // namespace ns_BSTArray_MoveItems_Projectile
+}   // namespace ns_BSTArray_MoveItems_InventoryKill
 
 // @f4 0x140fde040
-namespace ns_BSTArray_MoveItems_Projectile_2 {
+namespace ns_BSTArray_MoveItems_ProjectileBeginUpdateEvent {
 struct BSTEventSinkProjectileBeginUpdateEvent;  // BSTEventSink<ProjectileBeginUpdateEvent>
 
 // BSTArray<BSTEventSink<ProjectileBeginUpdateEvent>*, BSTArrayHeapAllocator>
@@ -7629,10 +12243,10 @@ void BSTEventSinkProjectileBeginUpdateEventPtrArray::MoveItems(uint32_t destInde
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkProjectileBeginUpdateEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_Projectile_2
+}   // namespace ns_BSTArray_MoveItems_ProjectileBeginUpdateEvent
 
 // @f4 0x140fde070
-namespace ns_BSTArray_MoveItems_Projectile_3 {
+namespace ns_BSTArray_MoveItems_BSPointerHandleSmartPointer {
 struct BSPointerHandleSmartPointerBSPointerHandleManagerInterfaceProjectileHandleManager;  // BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Projectile,HandleManager>>
 
 // BSTArray<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Projectile,HandleManager>>, BSTArrayHeapAllocator>
@@ -7645,7 +12259,7 @@ void BSPointerHandleSmartPointerBSPointerHandleManagerInterfaceProjectileHandleM
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 8  /* sizeof(BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Projectile,HandleManager>>) */);
 }
-}   // namespace ns_BSTArray_MoveItems_Projectile_3
+}   // namespace ns_BSTArray_MoveItems_BSPointerHandleSmartPointer
 
 // @f4 0x140fde0a0
 namespace ns_BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_MoveItems {
@@ -8172,7 +12786,7 @@ void BSTEventSource::RegisterSink(BSTEventSink* sink) {
 }   // namespace ns_BSTEventSource_ProjectileBeginUpdateEvent_RegisterSink
 
 // @f4 0x140fdeae0
-namespace ns_BSTArray_Remove_Projectile {
+namespace ns_BSTArray_Remove_BSPointerHandleSmartPointer {
 struct RefInner {
     virtual void V0();
     virtual void DeleteThis();
@@ -8192,7 +12806,7 @@ struct Arr {
 };
 
 // src: PC_PDB_2019 0x140fdeae0
-void BSTArray_Remove_Projectile(Arr* arr, uint32_t index, uint32_t count) {
+void BSTArray_Remove_BSPointerHandleSmartPointer(Arr* arr, uint32_t index, uint32_t count) {
     uint32_t size = arr->base.size;
     if (count == size) {
         Ref** it = arr->data;
@@ -8234,7 +12848,7 @@ void BSTArray_Remove_Projectile(Arr* arr, uint32_t index, uint32_t count) {
     arr->base.MoveItems(arr->data, index, index + count, moveCount, sizeof(Ref*));
     arr->base.size -= count;
 }
-}   // namespace ns_BSTArray_Remove_Projectile
+}   // namespace ns_BSTArray_Remove_BSPointerHandleSmartPointer
 
 // @f4 0x140fdebe0
 namespace ns_BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_Remove {
@@ -8262,7 +12876,7 @@ void BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_Remove(LargeArray* 
 }   // namespace ns_BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_Remove
 
 // @f4 0x140fdec40
-namespace ns_BSTArray_RemoveAt_Projectile {
+namespace ns_BSTArray_RemoveAt_BSPointerHandleSmartPointer {
 // addr: 0x140fdee10
 // src: reasoned from PC_PDB_2019 0x140fdee10 (BSTArray<BSPointerHandleSmartPointer<Projectile handle>,BSTArrayHeapAllocator>::RemoveFast)
 
@@ -8298,8 +12912,8 @@ public:
         return Iterator(pData + auiIndex);
     }
 
-    void BSTArray_Remove_Projectile(unsigned int auiIndex, unsigned int auiHowMany);
-    Iterator BSTArray_RemoveAt_Projectile(Iterator aWhere);
+    void BSTArray_Remove_BSPointerHandleSmartPointer(unsigned int auiIndex, unsigned int auiHowMany);
+    Iterator BSTArray_RemoveAt_BSPointerHandleSmartPointer(Iterator aWhere);
 
     Item* pData;   // 00
     uint32_t uiCapacity;     // 08
@@ -8307,13 +12921,13 @@ public:
     uint32_t uiSize;         // 10
 };
 
-Iterator Array::BSTArray_RemoveAt_Projectile(Iterator aWhere)
+Iterator Array::BSTArray_RemoveAt_BSPointerHandleSmartPointer(Iterator aWhere)
 {
     unsigned int uiIndex = IndexOf(aWhere);
-    BSTArray_Remove_Projectile(uiIndex, 1);
+    BSTArray_Remove_BSPointerHandleSmartPointer(uiIndex, 1);
     return At(uiIndex);
 }
-}   // namespace ns_BSTArray_RemoveAt_Projectile
+}   // namespace ns_BSTArray_RemoveAt_BSPointerHandleSmartPointer
 
 // @f4 0x140fdecb0
 namespace ns_BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_RemoveAt {
@@ -8388,8 +13002,8 @@ template BSTArrayIterator<Projectile::WobbleControl> BSTArray<Projectile::Wobble
 }   // namespace ns_BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_RemoveAt
 
 // @f4 0x140fded50
-namespace ns_BSTArray_RemoveFast_Projectile {
-void BSTArray_RemoveFast_Projectile(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_InventoryKill {
+void BSTArray_RemoveFast_InventoryKill(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -8402,11 +13016,11 @@ void BSTArray_RemoveFast_Projectile(void* storage, uint32_t first, uint32_t coun
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_Projectile
+}   // namespace ns_BSTArray_RemoveFast_InventoryKill
 
 // @f4 0x140fdedb0
-namespace ns_BSTArray_RemoveFast_Projectile_2 {
-void BSTArray_RemoveFast_Projectile_2(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_ProjectileBeginUpdateEvent {
+void BSTArray_RemoveFast_ProjectileBeginUpdateEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -8419,10 +13033,10 @@ void BSTArray_RemoveFast_Projectile_2(void* storage, uint32_t first, uint32_t co
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_Projectile_2
+}   // namespace ns_BSTArray_RemoveFast_ProjectileBeginUpdateEvent
 
 // @f4 0x140fdee10
-namespace ns_BSTArray_RemoveFast_Projectile_3 {
+namespace ns_BSTArray_RemoveFast_Projectile {
 // addr: 0x140fdee10
 // src: reasoned from PC_PDB_2019 0x140fdee10 (BSTArray<BSPointerHandleSmartPointer<Projectile handle>,BSTArrayHeapAllocator>::RemoveFast)
 
@@ -8458,8 +13072,8 @@ public:
         return Iterator(pData + auiIndex);
     }
 
-    void BSTArray_RemoveFast_Projectile_4(unsigned int auiIndex, unsigned int auiHowMany);
-    Iterator BSTArray_RemoveFast_Projectile_3(Iterator aWhere);
+    void BSTArray_RemoveFast_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Projectile_HandleManager_uint(unsigned int auiIndex, unsigned int auiHowMany);
+    Iterator BSTArray_RemoveFast_Projectile(Iterator aWhere);
 
     Item* pData;   // 00
     uint32_t uiCapacity;     // 08
@@ -8467,17 +13081,17 @@ public:
     uint32_t uiSize;         // 10
 };
 
-Iterator Array::BSTArray_RemoveFast_Projectile_3(Iterator aWhere)
+Iterator Array::BSTArray_RemoveFast_Projectile(Iterator aWhere)
 {
     unsigned int uiIndex = IndexOf(aWhere);
-    BSTArray_RemoveFast_Projectile_4(uiIndex, 1);
+    BSTArray_RemoveFast_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Projectile_HandleManager_uint(uiIndex, 1);
     return At(uiIndex);
 }
-}   // namespace ns_BSTArray_RemoveFast_Projectile_3
+}   // namespace ns_BSTArray_RemoveFast_Projectile
 
 // @f4 0x140fdee80
-namespace ns_BSTArray_RemoveFast_Projectile_4 {
-// BSTArray_RemoveFast_Projectile_4: removes a run of counted reference pointers from an array without keeping the order: each pointer
+namespace ns_BSTArray_RemoveFast_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Projectile_HandleManager_uint {
+// BSTArray_RemoveFast_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Projectile_HandleManager_uint: removes a run of counted reference pointers from an array without keeping the order: each pointer
 // in the run is destroyed (releasing its reference), the gap is filled from the end of the array (as many elements
 // as the run has, or the tail after it when that is shorter), and the size drops by the run's length. References keep
 // their BSHandleRefObject part at +0x20 (CommonLibF4 TESObjectREFRs.h: the count in the low 10 bits). The array uses
@@ -8525,7 +13139,7 @@ public:
 
 struct ReferencePointerArray
 {
-    void BSTArray_RemoveFast_Projectile_4(uint32_t index, uint32_t count);
+    void BSTArray_RemoveFast_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Projectile_HandleManager_uint(uint32_t index, uint32_t count);
 
     ReferencePointer* data() { return static_cast<ReferencePointer*>(allocator.data); }
 
@@ -8533,7 +13147,7 @@ struct ReferencePointerArray
     BSTArrayBase base;
 };
 
-void ReferencePointerArray::BSTArray_RemoveFast_Projectile_4(uint32_t index, uint32_t count)
+void ReferencePointerArray::BSTArray_RemoveFast_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Projectile_HandleManager_uint(uint32_t index, uint32_t count)
 {
     uint32_t tail = base.size - index - count;
     uint32_t moveCount = tail < count ? tail : count;
@@ -8543,10 +13157,10 @@ void ReferencePointerArray::BSTArray_RemoveFast_Projectile_4(uint32_t index, uin
     base.MoveItems(allocator.data, index, base.size - moveCount, moveCount, sizeof(ReferencePointer));
     base.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_Projectile_4
+}   // namespace ns_BSTArray_RemoveFast_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Projectile_HandleManager_uint
 
 // @f4 0x140fdef40
-namespace ns_BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator_Projectile_WobbleControl {
+namespace ns_BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator {
 typedef std::aligned_storage<0x40, 8>::type ArrayEntry;
 
 struct ArrayIterator {
@@ -8567,13 +13181,13 @@ struct EntryArray {
         return static_cast<uint32_t>(position.entry - entries);
     }
 
-    ArrayIterator BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator_Projectile_WobbleControl(const ArrayIterator& position);
+    ArrayIterator BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(const ArrayIterator& position);
 };
 
 void BSTArrayBase_MoveItems(uint32_t* count, ArrayEntry* entries, uint32_t destination,
     uint32_t source, uint32_t moveCount, uint32_t elementSize);
 
-ArrayIterator EntryArray::BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator_Projectile_WobbleControl(const ArrayIterator& position)
+ArrayIterator EntryArray::BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(const ArrayIterator& position)
 {
     const uint32_t index = IndexOf(position);
     const uint32_t removed = 1;
@@ -8584,11 +13198,11 @@ ArrayIterator EntryArray::BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocato
         return ArrayIterator(0);
     return ArrayIterator(entries + index);
 }
-}   // namespace ns_BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator_Projectile_WobbleControl
+}   // namespace ns_BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator
 
 // @f4 0x140fdefd0
-namespace ns_BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_RemoveFast_u_int_u_int {
-void BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_RemoveFast_u_int_u_int(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_RemoveFast_uint {
+void BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_RemoveFast_uint(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -8601,26 +13215,26 @@ void BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_RemoveFast_u_int_u_
                               moved, 64);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_RemoveFast_u_int_u_int
+}   // namespace ns_BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_RemoveFast_uint
 
 // @f4 0x140fdf040
-namespace ns_BSTArray_SetAllocSize_Projectile {
+namespace ns_BSTArray_SetAllocSize_BSPointerHandleSmartPointer {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
-    void BSTArray_SetAllocSize_Projectile(uint32_t count);
+    void BSTArray_SetAllocSize_BSPointerHandleSmartPointer(uint32_t count);
 };
 
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize_Projectile(uint32_t count)
+void Array::BSTArray_SetAllocSize_BSPointerHandleSmartPointer(uint32_t count)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
     BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 8);
 }
-}   // namespace ns_BSTArray_SetAllocSize_Projectile
+}   // namespace ns_BSTArray_SetAllocSize_BSPointerHandleSmartPointer
 
 // @f4 0x140fdf0f0
 namespace ns_BSTArray_Projectile_ImpactData_BSTArrayHeapAllocator_SetSize {
@@ -8812,7 +13426,7 @@ struct ObjectLists {
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_Projectile(ListedObjectArray* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_InventoryKill(ListedObjectArray* array, uint32_t index, uint32_t count);
 
 void BSTEventSource_InventoryKill_Event_UnregisterSink(ObjectLists* lists, ListedObject* object)
 {
@@ -8847,7 +13461,7 @@ void BSTEventSource_InventoryKill_Event_UnregisterSink(ObjectLists* lists, Liste
             }
         }
         if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_Projectile(&active, index, 1);
+            BSTArray_RemoveFast_InventoryKill(&active, index, 1);
         }
     }
 
@@ -8899,7 +13513,7 @@ struct ObjectLists {
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_Projectile_2(ListedObjectArray* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_ProjectileBeginUpdateEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
 void BSTEventSource_ProjectileBeginUpdateEvent_UnregisterSink(ObjectLists* lists, ListedObject* object)
 {
@@ -8934,7 +13548,7 @@ void BSTEventSource_ProjectileBeginUpdateEvent_UnregisterSink(ObjectLists* lists
             }
         }
         if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_Projectile_2(&active, index, 1);
+            BSTArray_RemoveFast_ProjectileBeginUpdateEvent(&active, index, 1);
         }
     }
 
@@ -8998,70 +13612,70 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Projectile
 
 // @f4 0x142ab5bc0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Projectile {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Projectile {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Projectile();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Projectile();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_Projectile()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Projectile()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_Projectile);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Projectile);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Projectile
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Projectile
 
 // @f4 0x142ab5bd0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Projectile_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Projectile {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Projectile_2();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Projectile();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_Projectile_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Projectile()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_Projectile_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Projectile);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Projectile_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Projectile
 
 // @f4 0x142ab5be0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Projectile_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Projectile {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Projectile_3();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Projectile();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_Projectile_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Projectile()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_Projectile_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Projectile);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Projectile_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Projectile
 
 // @f4 0x142ab5bf0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Projectile_4 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Projectile {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Projectile_4();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Projectile();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_Projectile_4()
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Projectile()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_Projectile_4);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Projectile);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Projectile_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Projectile
 
 // @f4 0x142ab5c00
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Projectile_5 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Projectile {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Projectile_5();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Projectile();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_Projectile_5()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Projectile()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_Projectile_5);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Projectile);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Projectile_5
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Projectile
 
 // @f4 0x142ab5c10
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Projectile_6 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Projectile {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Projectile_6();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Projectile();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_Projectile_6()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Projectile()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_Projectile_6);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Projectile);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Projectile_6
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Projectile
 
 // @f4 0x142ab5d70
 namespace ns_init_Projectile_spAtLargeCachedShapeS {
@@ -9145,11 +13759,11 @@ void init_DEG_360_Projectile()
 // @f4 0x142ab5e10
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Projectile {
 extern unsigned char EmptyIdentifierSC_Projectile[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_Projectile()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_Projectile, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_Projectile, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Projectile
 
@@ -9197,9 +13811,9 @@ struct Registry
     virtual void Register(const RegistrationEntry* entry);
 };
 
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 extern Registry* SettingT_INISettingCollection_pCollection;
-extern RegistrationEntry cImpactDecalMaxResults_2;
+extern RegistrationEntry cImpactDecalMaxResults;
 
 void SettingT_INISettingCollection_InitCollection();
 void atexit_cImpactDecalMaxResults();
@@ -9212,9 +13826,9 @@ struct AllocationContext
 
     void Enter(int32_t selected)
     {
-        active = &etMemContextS_2;
-        previous = etMemContextS_2;
-        etMemContextS_2 = selected;
+        active = &etMemContextS;
+        previous = etMemContextS;
+        etMemContextS = selected;
     }
 
     void Leave()
@@ -9228,7 +13842,7 @@ void init_cImpactDecalMaxResults()
     AllocationContext context;
     context.Enter(0x63);
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->Register(&cImpactDecalMaxResults_2);
+    SettingT_INISettingCollection_pCollection->Register(&cImpactDecalMaxResults);
     context.Leave();
     atexit_atonexit(atexit_cImpactDecalMaxResults);
 }
@@ -9268,6 +13882,58 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_Projectile
 
+// @f4 0x142ab61c0
+namespace ns_init_Movement_Constants_fSmallAngleS_Projectile {
+extern float DEG_1_Projectile;
+extern float fSmallAngleS_Projectile;
+
+void init_Movement_Constants_fSmallAngleS_Projectile()
+{
+    fSmallAngleS_Projectile = DEG_1_Projectile;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleS_Projectile
+
+// @f4 0x142ab61e0
+namespace ns_init_Movement_Constants_fSmallAngleSpeedS_Projectile {
+extern float DEG_1_Projectile;
+extern float fSmallAngleSpeedS_Projectile;
+
+void init_Movement_Constants_fSmallAngleSpeedS_Projectile()
+{
+    fSmallAngleSpeedS_Projectile = DEG_1_Projectile;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_Projectile
+
+// @f4 0x142ab6200
+namespace ns_init_bhkConvert_vBS2HkScaleSC_Projectile {
+extern float fBS2HkScaleSC_Projectile;
+extern float vBS2HkScaleSC_Projectile;
+extern float vBS2HkScaleSC_m128_f32_1_Projectile;
+extern float vBS2HkScaleSC_m128_f32_2_Projectile;
+
+// Fills three global settings from one at startup.
+void init_bhkConvert_vBS2HkScaleSC_Projectile()
+{
+    vBS2HkScaleSC_Projectile = fBS2HkScaleSC_Projectile;
+    vBS2HkScaleSC_m128_f32_1_Projectile = fBS2HkScaleSC_Projectile;
+    vBS2HkScaleSC_m128_f32_2_Projectile = fBS2HkScaleSC_Projectile;
+}
+}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_Projectile
+
+// @f4 0x142ab6230
+namespace ns_init_bhkConvert_vHk2BSScaleSC_Projectile {
+extern const float fHk2BSScaleSC_Projectile;
+extern float vHk2BSScaleSC_Projectile[3];
+
+// Fills a static three-float vector with the same value in every component.
+void init_bhkConvert_vHk2BSScaleSC_Projectile()
+{
+    vHk2BSScaleSC_Projectile[0] = fHk2BSScaleSC_Projectile;
+    vHk2BSScaleSC_Projectile[1] = fHk2BSScaleSC_Projectile;
+    vHk2BSScaleSC_Projectile[2] = fHk2BSScaleSC_Projectile;
+}
+}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_Projectile
+
 // @f4 0x142be8bb0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Projectile {
 // A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
@@ -9304,58 +13970,58 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pro
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Projectile
 
 // @f4 0x142be8c10
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Projectile {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Projectile {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Projectile()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Projectile()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Projectile
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Projectile
 
 // @f4 0x142be8c20
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Projectile_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Projectile {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Projectile_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Projectile()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Projectile_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Projectile
 
 // @f4 0x142be8c30
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Projectile_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Projectile {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Projectile_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Projectile()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Projectile_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Projectile
 
 // @f4 0x142be8c40
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Projectile_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Projectile {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Projectile_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Projectile()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Projectile_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Projectile
 
 // @f4 0x142be8c50
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Projectile_5 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Projectile {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Projectile_5()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Projectile()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Projectile_5
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Projectile
 
 // @f4 0x142be8c60
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Projectile_6 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Projectile {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Projectile_6()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Projectile()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Projectile_6
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Projectile
 
 // @f4 0x142be8c70
 namespace ns_atexit_Projectile_fMostCommonRadius1S {
@@ -9642,18 +14308,18 @@ public:
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
-extern void* cImpactDecalMaxResults_2;
+extern void* cImpactDecalMaxResults;
 extern unsigned char SettingT_INISettingCollection_vftable[];
 void SettingT_INISettingCollection_InitCollection();
 void Setting_dtor(void* apSetting);
 
-// src: STRING "cImpactDecalMaxResults:Combat" (the key of the setting at cImpactDecalMaxResults_2)
+// src: STRING "cImpactDecalMaxResults:Combat" (the key of the setting at cImpactDecalMaxResults)
 void DestroyINISetting_cImpactDecalMaxResults_Combat()
 {
-	cImpactDecalMaxResults_2 = SettingT_INISettingCollection_vftable;
+	cImpactDecalMaxResults = SettingT_INISettingCollection_vftable;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&cImpactDecalMaxResults_2));
-	Setting_dtor(&cImpactDecalMaxResults_2);
+	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&cImpactDecalMaxResults));
+	Setting_dtor(&cImpactDecalMaxResults);
 }
 }   // namespace ns_atexit_cImpactDecalMaxResults
 
@@ -9664,7 +14330,7 @@ struct ElementArray {
     BSTArrayBase base;
 };
 
-void BSTArray_DestructItems_Projectile(BSTArrayHeapAllocator* allocator, uint32_t first, uint32_t count);
+void BSTArray_DestructItems_InventoryKill(BSTArrayHeapAllocator* allocator, uint32_t first, uint32_t count);
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
@@ -9675,7 +14341,7 @@ extern ElementArray evtSource_pSinksA_pBuffer_Projectile;
 // Releases the elements and storage of an array, then runs its member destructors.
 inline void DestroyArray(ElementArray* array) {
     if (array->allocator.data) {
-        BSTArray_DestructItems_Projectile(&array->allocator, 0, array->base.size);
+        BSTArray_DestructItems_InventoryKill(&array->allocator, 0, array->base.size);
         array->allocator.Deallocate();
         array->base.size = 0;
     }

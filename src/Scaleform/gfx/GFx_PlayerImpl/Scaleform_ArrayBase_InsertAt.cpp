@@ -52,7 +52,7 @@ struct ElementArray {
 };
 
 // Grows or shrinks the array block.  src: reasoned name
-extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct_AS3_All_3(ElementArray* self, ElementArray* context, size_t newSize);
+extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct_LevelInfo(ElementArray* self, ElementArray* context, size_t newSize);
 
 // Inserts a record before the given index, shifting the rest up by one.
 // src: reasoned name
@@ -60,7 +60,7 @@ void ElementArray_Insert(ElementArray* self, size_t index, const Element* value)
 {
     size_t oldSize = self->size;
     size_t newSize = oldSize + 1;
-    Scaleform_ArrayDataBase_ResizeNoConstruct_AS3_All_3(self, self, newSize);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_LevelInfo(self, self, newSize);
     if (newSize > oldSize)
     {
         Element* item = self->items + oldSize;

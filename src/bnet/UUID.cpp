@@ -10,6 +10,11 @@
 #include <atomic>
 #include <vector>
 #include <chrono>
+#include <stdarg.h>
+#include <cstdint>
+#include <string.h>
+#include <new>
+#include <cstdarg>
 
 // @f4 0x14264ad20
 namespace ns_bnet_impl_UUID_dtor {
@@ -33,3 +38,23 @@ void bnet_impl_UUID_dtor(Object* apArg1)
     }
 }
 }   // namespace ns_bnet_impl_UUID_dtor
+
+// @f4 0x1426b9870
+namespace ns_bnet_impl_UUID_ToString {
+struct StandInStruct {
+    void* field0;
+    uint8_t pad8[0x8];
+    void* field10;
+    uint8_t pad18[0x8];
+    void* field20;
+};
+
+void* bnet_impl_UUID_ToString(StandInStruct* obj)
+{
+    void* rax = obj->field0;
+    if (obj->field10 != rax) {
+        return rax;
+    }
+    return &obj->field20;
+}
+}   // namespace ns_bnet_impl_UUID_ToString

@@ -155,8 +155,8 @@ public:
 extern PipboyPrimitiveValue<BSFixedStringCS> &
 PipboyObject_CreateMember_BSFixedStringCS(PipboyObject *self, const BSFixedString &arName, const BSFixedStringCS &aValue);
 
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned &aiCRC, unsigned __int64 auiData, unsigned aInitialValue);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned &aiCRC, unsigned auiData, unsigned aInitialValue);
+extern void BSCRC32_GenerateCRC_uint64(unsigned &aiCRC, unsigned __int64 auiData, unsigned aInitialValue);
+extern void BSCRC32_GenerateCRC_2(unsigned &aiCRC, unsigned auiData, unsigned aInitialValue);
 
 struct NoOpPreviousValueFunctor {};
 typedef unsigned (*GetValueFunction)(const TESObjectREFR &);
@@ -164,14 +164,14 @@ typedef int (*RatingFunction)(const TESObjectREFR &);
 // SetAt receives the kernel, table, key and value by address. The handler is empty.
 struct ObjectKernel;
 struct FunctionKernel;
-extern bool BSTScatterTableKernel_SetAt_PipboyWorkshopData(ObjectKernel *self, void *apTable, unsigned auiHashValue,
+extern bool BSTScatterTableKernel_SetAt_PipboyObject_NoOpPreviousValueFunctor(ObjectKernel *self, void *apTable, unsigned auiHashValue,
                           const unsigned &aKey, PipboyObject *const &aValue,
                           NoOpPreviousValueFunctor &arPreviousValueHandler);
-extern void BSTScatterTableBase_Rehash_PipboyWorkshopData(ObjectKernel *self);
-extern bool BSTScatterTableKernel_SetAt_PipboyWorkshopData_3(FunctionKernel *self, void *apTable, unsigned auiHashValue,
+extern void BSTScatterTableBase_Rehash_uint_PipboyObject(ObjectKernel *self);
+extern bool BSTScatterTableKernel_SetAt_BSFixedStringCS_TESObjectREFR_NoOpPreviousValueFunctor(FunctionKernel *self, void *apTable, unsigned auiHashValue,
                           const BSFixedStringCS &aKey, const GetValueFunction &aValue,
                           NoOpPreviousValueFunctor &arPreviousValueHandler);
-extern void BSTScatterTableBase_Rehash_PipboyWorkshopData_3(FunctionKernel *self);
+extern void BSTScatterTableBase_Rehash_BSFixedStringCS_TESObjectREFR(FunctionKernel *self);
 
 struct ObjectKernel {
   unsigned flags, capacity, freeCount, lastFree;
@@ -180,11 +180,11 @@ struct ObjectKernel {
   void *entries;
   __forceinline void SetAt(const unsigned &key, PipboyObject *const &value) {
     unsigned hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(hash, key, 0);
+    BSCRC32_GenerateCRC_2(hash, key, 0);
     unsigned hashValue = hash;
     NoOpPreviousValueFunctor handler;
-    while (!BSTScatterTableKernel_SetAt_PipboyWorkshopData(this, entries, hashValue, key, value, handler))
-      BSTScatterTableBase_Rehash_PipboyWorkshopData(this);
+    while (!BSTScatterTableKernel_SetAt_PipboyObject_NoOpPreviousValueFunctor(this, entries, hashValue, key, value, handler))
+      BSTScatterTableBase_Rehash_uint_PipboyObject(this);
   }
 };
 struct FunctionKernel {
@@ -194,11 +194,11 @@ struct FunctionKernel {
   void *entries;
   __forceinline void SetAt(const BSFixedStringCS &key, const GetValueFunction &value) {
     unsigned hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, (unsigned __int64)key.data, 0);
+    BSCRC32_GenerateCRC_uint64(hash, (unsigned __int64)key.data, 0);
     unsigned hashValue = hash;
     NoOpPreviousValueFunctor handler;
-    while (!BSTScatterTableKernel_SetAt_PipboyWorkshopData_3(this, entries, hashValue, key, value, handler))
-      BSTScatterTableBase_Rehash_PipboyWorkshopData_3(this);
+    while (!BSTScatterTableKernel_SetAt_BSFixedStringCS_TESObjectREFR_NoOpPreviousValueFunctor(this, entries, hashValue, key, value, handler))
+      BSTScatterTableBase_Rehash_BSFixedStringCS_TESObjectREFR(this);
   }
 };
 struct ObjectMap {
@@ -253,7 +253,7 @@ public:
 };
 extern void PipboyWorkshopData_SetRatingAndGetFunctions(PipboyWorkshopData *self, const ActorValueInfo &arInfo,
                           const RatingFunction &arRating, const GetValueFunction &arGet);
-extern void PipboyWorkshopData_PopulateEntry_TESObjectREFR_BSFixedStringCS_u_int_int_PipboyArray(const TESObjectREFR &arWorkshop, const BSFixedStringCS &arTextKey,
+extern void PipboyWorkshopData_PopulateEntry_BSFixedStringCS(const TESObjectREFR &arWorkshop, const BSFixedStringCS &arTextKey,
                           unsigned aValue, int aRating, PipboyArray &arWorkshopDataSection);
 extern void PipboyWorkshopData_UpdateWorkshopRatings(PipboyWorkshopData *self, PipboyObject &arWorkshopEntry,
                           TESObjectREFR &arWorkshop);
@@ -290,31 +290,31 @@ void PipboyWorkshopData::Populate(bool) {
       PipboyArray *ratings = entry.CreateMemberObject<PipboyArray>(PipboyWorkshopData_WorkshopDataListKeySC, 0x80);
       if (WorkshopPopulation_DO_pForm) {
         BSFixedStringCS actorName(ActorValueInfo_GetActorValueName(WorkshopPopulation_DO_pForm));
-        PipboyWorkshopData_PopulateEntry_TESObjectREFR_BSFixedStringCS_u_int_int_PipboyArray(workshop, actorName, Workshop_GetPopulation(workshop), 0, *ratings);
+        PipboyWorkshopData_PopulateEntry_BSFixedStringCS(workshop, actorName, Workshop_GetPopulation(workshop), 0, *ratings);
       }
       {
         BSFixedStringCS actorName(ActorValueInfo_GetActorValueName(BSTSingletonImplicit_ActorValue_QInstance().pRESOURCE_FOOD));
-        PipboyWorkshopData_PopulateEntry_TESObjectREFR_BSFixedStringCS_u_int_int_PipboyArray(workshop, actorName, Workshop_GetFood(workshop), 0, *ratings);
+        PipboyWorkshopData_PopulateEntry_BSFixedStringCS(workshop, actorName, Workshop_GetFood(workshop), 0, *ratings);
       }
       {
         BSFixedStringCS actorName(ActorValueInfo_GetActorValueName(BSTSingletonImplicit_ActorValue_QInstance().pRESOURCE_WATER));
-        PipboyWorkshopData_PopulateEntry_TESObjectREFR_BSFixedStringCS_u_int_int_PipboyArray(workshop, actorName, Workshop_GetWater(workshop), 0, *ratings);
+        PipboyWorkshopData_PopulateEntry_BSFixedStringCS(workshop, actorName, Workshop_GetWater(workshop), 0, *ratings);
       }
       {
         BSFixedStringCS actorName(ActorValueInfo_GetActorValueName(BSTSingletonImplicit_ActorValue_QInstance().pPOWER_GENERATED));
-        PipboyWorkshopData_PopulateEntry_TESObjectREFR_BSFixedStringCS_u_int_int_PipboyArray(workshop, actorName, Workshop_GetGeneratedPower(workshop), 0, *ratings);
+        PipboyWorkshopData_PopulateEntry_BSFixedStringCS(workshop, actorName, Workshop_GetGeneratedPower(workshop), 0, *ratings);
       }
       {
         BSFixedStringCS actorName(ActorValueInfo_GetActorValueName(BSTSingletonImplicit_ActorValue_QInstance().pRESOURCE_SAFETY));
-        PipboyWorkshopData_PopulateEntry_TESObjectREFR_BSFixedStringCS_u_int_int_PipboyArray(workshop, actorName, Workshop_GetSafety(workshop), 0, *ratings);
+        PipboyWorkshopData_PopulateEntry_BSFixedStringCS(workshop, actorName, Workshop_GetSafety(workshop), 0, *ratings);
       }
       {
         BSFixedStringCS actorName(ActorValueInfo_GetActorValueName(BSTSingletonImplicit_ActorValue_QInstance().pRESOURCE_BED));
-        PipboyWorkshopData_PopulateEntry_TESObjectREFR_BSFixedStringCS_u_int_int_PipboyArray(workshop, actorName, Workshop_GetBeds(workshop), 0, *ratings);
+        PipboyWorkshopData_PopulateEntry_BSFixedStringCS(workshop, actorName, Workshop_GetBeds(workshop), 0, *ratings);
       }
       if (WorkshopHappiness_DO_pForm) {
         BSFixedStringCS actorName(ActorValueInfo_GetActorValueName(WorkshopHappiness_DO_pForm));
-        PipboyWorkshopData_PopulateEntry_TESObjectREFR_BSFixedStringCS_u_int_int_PipboyArray(workshop, actorName, Workshop_GetHappiness(workshop), 0, *ratings);
+        PipboyWorkshopData_PopulateEntry_BSFixedStringCS(workshop, actorName, Workshop_GetHappiness(workshop), 0, *ratings);
       }
       entry.CreateMember<bool>(PipboyWorkshopData_RaiderKeySC, reinterpret_cast<const KeywordQuery &>(
                                                   static_cast<const IKeywordFormBase &>(workshop))

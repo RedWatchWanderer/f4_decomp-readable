@@ -1,9 +1,89 @@
 // Functions of game/ai/BGSFootstepManager in the original source (src: PDB 1.10.155).
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSTArray.h"
+#include "BSSpinLock.h"
+#include <intrin.h>
 #include "MemoryManager.h"
 #include <string.h>
 #include <new>
-#include <intrin.h>
+
+// @f4 0x140e8f250
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BGSFootstepManager_ctor {
+#define BSTARRAY_SPECIAL_MEMBERS
+
+// src: PC_PDB_2019 0x140e8f250
+extern char BSTEventSink_MainStatus_StageEvent_vftable;
+extern char BGSFootstepManager_vftable;
+extern void* BSTSingletonSDMBase_pinstanceS_BGSFootstepManager;
+void MainStatus_RegisterForStageEvents(void* self);
+
+struct PublicAllocator : public BSTArrayHeapAllocator
+{
+    PublicAllocator() {}
+    ~PublicAllocator() {}
+};
+struct PublicArrayBase : public BSTArrayBase
+{
+    PublicArrayBase() {}
+    ~PublicArrayBase() {}
+};
+struct EventArray
+{
+    PublicAllocator allocator;
+    PublicArrayBase base;
+};
+struct PublicSpinLock : public BSSpinLock
+{
+    PublicSpinLock() { owningThread = 0; lockCount = 0; }
+};
+struct EventSource
+{
+    PublicSpinLock mLock;
+    EventArray pSinksA;
+    EventArray pPendingRegistersA;
+    EventArray pPendingUnregistersA;
+    uint8_t cNotifying;
+    uint8_t pad[7];
+
+    __forceinline EventSource()
+        : mLock(), pSinksA(), pPendingRegistersA(), pPendingUnregistersA()
+    {
+        *(void**)((char*)this - 8) = &BSTEventSink_MainStatus_StageEvent_vftable;
+        cNotifying = 0;
+    }
+};
+struct Sink
+{
+    void* vptr;
+    Sink() {}
+};
+struct Singleton
+{
+    void* ptr;
+    Singleton()
+    {
+        void* p = this;
+        if (p)
+            BSTSingletonSDMBase_pinstanceS_BGSFootstepManager = (char*)p - 0x60;
+        else
+            BSTSingletonSDMBase_pinstanceS_BGSFootstepManager = 0;
+    }
+};
+class BGSFootstepManager : public Sink, public EventSource, public Singleton
+{
+public:
+    BGSFootstepManager();
+};
+
+BGSFootstepManager::BGSFootstepManager()
+{
+    *(void**)this = &BGSFootstepManager_vftable;
+    MainStatus_RegisterForStageEvents(this);
+}
+}   // namespace ns_BGSFootstepManager_ctor
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x140e8f300
 namespace ns_BGSFootstepManager_dtor {
@@ -16,7 +96,7 @@ public:
 };
 
 // BSTScatterTableKernel<...>::NoOpFunctor (empty; folded, no map name)
-void BSTScatterTableKernel_NoOpFunctor_TESScriptFunctions_Console(const BSFixedString& arKey, const BSFixedString& arValue);
+void BSTScatterTableKernel_NoOpFunctor_BSFixedString_BSTSetKeyValuePolicy(const BSFixedString& arKey, const BSFixedString& arValue);
 
 // BSTSet<BSFixedString> storage: entry = {key, next}
 template <class Key>
@@ -40,7 +120,7 @@ public:
                 --uiCount;
                 if (pEntry->pNext)
                 {
-                    BSTScatterTableKernel_NoOpFunctor_TESScriptFunctions_Console(pEntry->kKey, pEntry->kKey);
+                    BSTScatterTableKernel_NoOpFunctor_BSFixedString_BSTSetKeyValuePolicy(pEntry->kKey, pEntry->kKey);
                     pEntry->pNext = 0;
                     pEntry->kKey.~Key();
                 }
@@ -75,7 +155,7 @@ extern BSTSetStandIn<BSFixedString> ValidMidairTags_at_8;
 
 class BGSFootstepManager;
 // the manager singleton pointer
-extern BGSFootstepManager* BSTSingletonSDMBase_pinstanceS_288;
+extern BGSFootstepManager* BSTSingletonSDMBase_pinstanceS_BGSFootstepManager;
 
 namespace MainStatus
 {
@@ -117,7 +197,7 @@ BGSFootstepManager::~BGSFootstepManager()
     MainStatus_UnregisterForStageEvents(this);
     ValidFootstepTags_at_8.Free();
     ValidMidairTags_at_8.Free();
-    BSTSingletonSDMBase_pinstanceS_288 = 0;
+    BSTSingletonSDMBase_pinstanceS_BGSFootstepManager = 0;
 }
 }   // namespace ns_BGSFootstepManager_dtor
 
@@ -137,15 +217,15 @@ public:
 };
 
 // The per-thread memory context (TLS 0x9c0), set for the scope.
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 struct MemoryContextScope
 {
-    MemoryContextScope(unsigned int auiContext) : uiSaved(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiSaved; }
+    MemoryContextScope(unsigned int auiContext) : uiSaved(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiSaved; }
     unsigned int uiSaved;
 };
 
-void BSTScatterTableKernel_NoOpFunctor_TESScriptFunctions_Console(const BSFixedString&, const BSFixedString&);   // the set's per-entry clear functor (not in the shared map)
+void BSTScatterTableKernel_NoOpFunctor_BSFixedString_BSTSetKeyValuePolicy(const BSFixedString&, const BSFixedString&);   // the set's per-entry clear functor (not in the shared map)
 
 namespace BSCRC32
 {
@@ -277,7 +357,7 @@ public:
                 --uiCount;
                 if (pEntry->pNext)
                 {
-                    BSTScatterTableKernel_NoOpFunctor_TESScriptFunctions_Console(pEntry->kKey, pEntry->kKey);
+                    BSTScatterTableKernel_NoOpFunctor_BSFixedString_BSTSetKeyValuePolicy(pEntry->kKey, pEntry->kKey);
                     pEntry->pNext = 0;
                     pEntry->kKey.~key_type();
                 }
@@ -545,10 +625,10 @@ struct CacheFormNameLambda
     }
 };
 
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern FixedStringSetTable ValidMidairTags_at_8;   // the names from the setting
 extern const char* sValidMidairFootsteps_uValue_str;           // the setting's comma-separated list
-extern const char string_60[];          // ","
+extern const char str_empty_14[];          // ","
 
 namespace
 {
@@ -558,7 +638,7 @@ void InitCachedFormData()
     MemoryContextScope kScope(0x2e);
 
     ValidFootstepTags_at_8.Free();
-    const FormArray<NamedForm*>& kForms = BSTSingletonSDMBase_pinstanceS_17->kNamedForms;
+    const FormArray<NamedForm*>& kForms = BSTSingletonSDMBase_pinstanceS_TESDataHandler->kNamedForms;
     for (FormArray<NamedForm*>::const_iterator it = kForms.begin(), itEnd = kForms.end(); it != itEnd; ++it)
     {
         NamedForm* pForm = *it;
@@ -581,13 +661,13 @@ void InitCachedFormData()
             char* pText = static_cast<char*>(kBuffer.pPtr);
             strcpy_s(pText, uiLength, pList);
             char* pContext = 0;
-            char* pToken = strtok_s(pText, string_60, &pContext);
+            char* pToken = strtok_s(pText, str_empty_14, &pContext);
             while (pToken)
             {
                 BSFixedString sName(pToken);
                 if (sName.QLength())
                     ValidMidairTags_at_8.InsertInline(sName);
-                pToken = strtok_s(0, string_60, &pContext);
+                pToken = strtok_s(0, str_empty_14, &pContext);
             }
         }
     }

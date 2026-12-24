@@ -215,8 +215,8 @@ PNG_EXPORT(20, void, png_write_info_before_PLTE,
     (png_structp png_ptr, png_infop info_ptr));
 #define PNG_FILTER_VALUE_LAST  5
 
-// png_error (src: libpng 1.5.13 png.h), declared and called through its placeholder png_error_2: the shared symbol map does not name it
-PNG_EXPORTA(102, void, png_error_2,
+// png_error (src: libpng 1.5.13 png.h), declared and called through its placeholder png_error: the shared symbol map does not name it
+PNG_EXPORTA(102, void, png_error,
     (png_structp png_ptr, png_const_charp error_message),
     PNG_NORETURN);
 
@@ -762,7 +762,7 @@ png_write_info(png_structp png_ptr, png_infop info_ptr)
           (png_uint_32)info_ptr->num_palette);
 
    else if (info_ptr->color_type == PNG_COLOR_TYPE_PALETTE)
-      png_error_2(png_ptr, "Valid palette required for paletted images");
+      png_error(png_ptr, "Valid palette required for paletted images");
 
 #ifdef PNG_WRITE_tRNS_SUPPORTED
    if (info_ptr->valid & PNG_INFO_tRNS)

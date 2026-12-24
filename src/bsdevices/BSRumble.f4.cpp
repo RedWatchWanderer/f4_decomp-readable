@@ -17,17 +17,17 @@ struct RumbleArr : public BSTArrayHeapAllocator, public BSTArrayBase {
     }
 };
 
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
-extern "C" BSSpinLock RumbleLock_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
+extern "C" BSSpinLock RumbleLock;
 extern "C" RumbleArr BigMotorDiscreteA;
 extern "C" RumbleArr SmallMotorDiscreteA;
 
 struct AutoMemContext {
-    explicit AutoMemContext(uint32_t id) : prev(etMemContextS_2) {
-        etMemContextS_2 = id;
+    explicit AutoMemContext(uint32_t id) : prev(etMemContextS) {
+        etMemContextS = id;
     }
     ~AutoMemContext() {
-        etMemContextS_2 = prev;
+        etMemContextS = prev;
     }
     uint32_t prev;
 };
@@ -41,7 +41,7 @@ enum RUMBLE_TYPE {
 // src: PC_PDB_2019 0x141b26070
 void AddDiscreteRumble(RUMBLE_TYPE aeType, float afIntensity, float afTime) {
     AutoMemContext ctx(0x56);
-    RumbleLock_2.Lock();
+    RumbleLock.Lock();
     RumbleEntry dtemp;
     dtemp.time = afTime;
     dtemp.intensity = afIntensity;
@@ -64,7 +64,7 @@ void AddDiscreteRumble(RUMBLE_TYPE aeType, float afIntensity, float afTime) {
             }
         }
     }
-    RumbleLock_2.Unlock();
+    RumbleLock.Unlock();
 }
 }
 }   // namespace ns_Rumble_AddDiscreteRumble
@@ -107,8 +107,8 @@ struct Entry {
     uint32_t key;     // +0x04
 };
 
-extern BSSpinLock RumbleLock_2;
-extern Array<Entry> SmallMotorContinuousA_2;
+extern BSSpinLock RumbleLock;
+extern Array<Entry> SmallMotorContinuousA;
 extern Array<Entry> BigMotorContinuousA;
 
 namespace Rumble { void ModifyContinuous(unsigned int auiKey, float afIntensity); }
@@ -117,8 +117,8 @@ namespace Rumble { void ModifyContinuous(unsigned int auiKey, float afIntensity)
 // Sets the intensity of the continuous rumble with that key, in whichever list holds it, under the rumble lock.
 void Rumble::ModifyContinuous(unsigned int auiKey, float afIntensity)
 {
-    BSAutoLock<BSSpinLock> guard(RumbleLock_2);
-    for (Entry& entry : SmallMotorContinuousA_2) {
+    BSAutoLock<BSSpinLock> guard(RumbleLock);
+    for (Entry& entry : SmallMotorContinuousA) {
         if (entry.key == auiKey) {
             entry.value = afIntensity;
             return;

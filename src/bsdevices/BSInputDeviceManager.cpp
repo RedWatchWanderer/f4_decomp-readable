@@ -29,20 +29,20 @@ struct Flags {
     uint8_t flag;
 };
 
-extern Obj* BSTSingletonSDMBase_pinstanceS_116;
-extern void* BSTSingletonSDMBase_pinstanceS_120;
+extern Obj* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
+extern void* BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
 extern char BSTSingletonSDMOpStaticBuffer_BSInputEventQueue_QBuffer_cBuffer;
-extern Flags* BSTSingletonSDMBase_pinstanceS_84;
+extern Flags* BSTSingletonSDMBase_pinstanceS_ControlMap;
 void* BSInputEventQueue_ctor(void* p);
 void BSInputDeviceManager_CreateInputDevices(Obj* self);
 
 Obj* BSInputDeviceManager_ctor(Obj* self) {
-    BSTSingletonSDMBase_pinstanceS_116 = self;
+    BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager = self;
     self->b33 = 1;
     self->b34 = 0;
     self->b35 = 1;
-    if (!BSTSingletonSDMBase_pinstanceS_120)
-        BSTSingletonSDMBase_pinstanceS_120 = BSInputEventQueue_ctor(&BSTSingletonSDMOpStaticBuffer_BSInputEventQueue_QBuffer_cBuffer);
+    if (!BSTSingletonSDMBase_pinstanceS_BSInputEventQueue)
+        BSTSingletonSDMBase_pinstanceS_BSInputEventQueue = BSInputEventQueue_ctor(&BSTSingletonSDMOpStaticBuffer_BSInputEventQueue_QBuffer_cBuffer);
     self->f8 = 0;
     self->f10 = 0;
     self->dev = 0;
@@ -50,9 +50,9 @@ Obj* BSInputDeviceManager_ctor(Obj* self) {
     self->f28 = 0;
     BSInputDeviceManager_CreateInputDevices(self);
     if (self->dev && self->dev->Check())
-        BSTSingletonSDMBase_pinstanceS_84->flag = 1;
+        BSTSingletonSDMBase_pinstanceS_ControlMap->flag = 1;
     else
-        BSTSingletonSDMBase_pinstanceS_84->flag = 0;
+        BSTSingletonSDMBase_pinstanceS_ControlMap->flag = 0;
     return self;
 }
 }   // namespace ns_BSInputDeviceManager_ctor
@@ -60,8 +60,8 @@ Obj* BSInputDeviceManager_ctor(Obj* self) {
 // @f4 0x141b2bdb0
 namespace ns_BSInputDeviceManager_dtor {
 extern "C" void BSInputEventQueue_dtor(void* ptr);
-extern "C" void* BSTSingletonSDMBase_pinstanceS_120;
-extern "C" void* BSTSingletonSDMBase_pinstanceS_116;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
 
 struct Cls {
     uint8_t unk00[8];
@@ -70,10 +70,10 @@ struct Cls {
 
 extern "C" void BSInputDeviceManager_dtor(Cls* self)
 {
-    void* p = BSTSingletonSDMBase_pinstanceS_120;
+    void* p = BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
     if (p != nullptr) {
         BSInputEventQueue_dtor(p);
-        BSTSingletonSDMBase_pinstanceS_120 = nullptr;
+        BSTSingletonSDMBase_pinstanceS_BSInputEventQueue = nullptr;
     }
     void** slot = &self->slots[0];
     uint64_t count = 5;
@@ -91,7 +91,7 @@ extern "C" void BSInputDeviceManager_dtor(Cls* self)
         }
         ++slot;
     } while (--count);
-    BSTSingletonSDMBase_pinstanceS_116 = nullptr;
+    BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager = nullptr;
 }
 }   // namespace ns_BSInputDeviceManager_dtor
 
@@ -598,13 +598,13 @@ struct Object
 };
 void IDEvent_ctor(Object* apThis);
 extern void* KinectEvent_vftable[];
-void BSFixedString_ctor_void(void* apThis);
+void BSFixedString_ctor(void* apThis);
 
 Object* KinectEvent_ctor(Object* apThis)
 {
 	IDEvent_ctor(apThis);
 	apThis->pVtable = KinectEvent_vftable;
-	BSFixedString_ctor_void(&apThis->k38);
+	BSFixedString_ctor(&apThis->k38);
 	apThis->u8 = 3;
 	apThis->u10 = 6;
 	return apThis;
@@ -682,7 +682,7 @@ Object* ThumbstickEvent_ctor(Object* apThis)
 namespace ns_BSInputEventQueue_dtor {
 extern "C" void BSFixedString_dtor(void* self);
 extern "C" void* InputEvent_vftable;
-extern "C" void* BSTSingletonSDMBase_pinstanceS_120;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
 
 struct Cls {
     uint8_t unk00[0x788];
@@ -755,7 +755,7 @@ extern "C" void BSInputEventQueue_dtor(Cls* self)
         *reinterpret_cast<void**>(rbx) = vft;
     } while (edi >= 0);
 
-    BSTSingletonSDMBase_pinstanceS_120 = nullptr;
+    BSTSingletonSDMBase_pinstanceS_BSInputEventQueue = nullptr;
 }
 }   // namespace ns_BSInputEventQueue_dtor
 
@@ -1093,59 +1093,59 @@ extern "C" InputEvent* ThumbstickEvent_scalar_deleting_dtor(InputEvent* self, ui
 // @f4 0x141b2cf00
 namespace ns_BSTSingletonSDM_BSInputEventQueue_BSTSingletonSDMOpStaticBuffer_InitSDM {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_BSInputEventQueue_QBuffer_cBuffer[];
-extern void* BSTSingletonSDMBase_pinstanceS_120;
+extern void* BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
 void* BSInputEventQueue_ctor(void*);
 
 void BSTSingletonSDM_BSInputEventQueue_BSTSingletonSDMOpStaticBuffer_InitSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_120 == 0)
+    if (BSTSingletonSDMBase_pinstanceS_BSInputEventQueue == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_120 = BSInputEventQueue_ctor(BSTSingletonSDMOpStaticBuffer_BSInputEventQueue_QBuffer_cBuffer);
+        BSTSingletonSDMBase_pinstanceS_BSInputEventQueue = BSInputEventQueue_ctor(BSTSingletonSDMOpStaticBuffer_BSInputEventQueue_QBuffer_cBuffer);
     }
 }
 }   // namespace ns_BSTSingletonSDM_BSInputEventQueue_BSTSingletonSDMOpStaticBuffer_InitSDM
 
 // @f4 0x141b2cf30
-namespace ns_BSTSingletonSDMBase_InitSDM_BSInputDeviceManager {
+namespace ns_BSTSingletonSDMBase_InitSDM_BSInputEventQueue {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_BSInputEventQueue_QBuffer_cBuffer[];
-extern void* BSTSingletonSDMBase_pinstanceS_120;
+extern void* BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
 void* BSInputEventQueue_ctor(void*);
 
-void BSTSingletonSDMBase_InitSDM_BSInputDeviceManager()
+void BSTSingletonSDMBase_InitSDM_BSInputEventQueue()
 {
-    if (BSTSingletonSDMBase_pinstanceS_120 == 0)
+    if (BSTSingletonSDMBase_pinstanceS_BSInputEventQueue == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_120 = BSInputEventQueue_ctor(BSTSingletonSDMOpStaticBuffer_BSInputEventQueue_QBuffer_cBuffer);
+        BSTSingletonSDMBase_pinstanceS_BSInputEventQueue = BSInputEventQueue_ctor(BSTSingletonSDMOpStaticBuffer_BSInputEventQueue_QBuffer_cBuffer);
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_BSInputDeviceManager
+}   // namespace ns_BSTSingletonSDMBase_InitSDM_BSInputEventQueue
 
 // @f4 0x141b2cf60
 namespace ns_BSTSingletonSDM_BSInputEventQueue_BSTSingletonSDMOpStaticBuffer_KillSDM {
-extern void* BSTSingletonSDMBase_pinstanceS_120;
+extern void* BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
 void BSInputEventQueue_dtor(void*);
 
 void BSTSingletonSDM_BSInputEventQueue_BSTSingletonSDMOpStaticBuffer_KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_120 != 0)
+    if (BSTSingletonSDMBase_pinstanceS_BSInputEventQueue != 0)
     {
-        BSInputEventQueue_dtor(BSTSingletonSDMBase_pinstanceS_120);
-        BSTSingletonSDMBase_pinstanceS_120 = 0;
+        BSInputEventQueue_dtor(BSTSingletonSDMBase_pinstanceS_BSInputEventQueue);
+        BSTSingletonSDMBase_pinstanceS_BSInputEventQueue = 0;
     }
 }
 }   // namespace ns_BSTSingletonSDM_BSInputEventQueue_BSTSingletonSDMOpStaticBuffer_KillSDM
 
 // @f4 0x141b2cf90
-namespace ns_BSTSingletonSDMBase_KillSDM_BSInputDeviceManager {
-extern void* BSTSingletonSDMBase_pinstanceS_120;
+namespace ns_BSTSingletonSDMBase_KillSDM_BSInputEventQueue {
+extern void* BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
 void BSInputEventQueue_dtor(void*);
 
-void BSTSingletonSDMBase_KillSDM_BSInputDeviceManager()
+void BSTSingletonSDMBase_KillSDM_BSInputEventQueue()
 {
-    if (BSTSingletonSDMBase_pinstanceS_120 != 0)
+    if (BSTSingletonSDMBase_pinstanceS_BSInputEventQueue != 0)
     {
-        BSInputEventQueue_dtor(BSTSingletonSDMBase_pinstanceS_120);
-        BSTSingletonSDMBase_pinstanceS_120 = 0;
+        BSInputEventQueue_dtor(BSTSingletonSDMBase_pinstanceS_BSInputEventQueue);
+        BSTSingletonSDMBase_pinstanceS_BSInputEventQueue = 0;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_BSInputDeviceManager
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_BSInputEventQueue

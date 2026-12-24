@@ -28,7 +28,7 @@ static __inline void png_save_uint_32(png_bytep buf, png_uint_32 i)
 
 extern void png_warning(png_structp, const char *);
 extern void png_write_chunk_header(png_structp, png_uint_32, png_uint_32);
-extern void png_write_data_2(png_structp, png_const_bytep, png_size_t);
+extern void png_write_data(png_structp, png_const_bytep, png_size_t);
 extern png_uint_32 png_calculate_crc(png_structp, png_const_bytep, png_size_t);
 
 void png_write_pHYs(png_structp png_ptr, png_uint_32 x_pixels_per_unit, png_uint_32 y_pixels_per_unit, int unit_type)
@@ -47,13 +47,13 @@ void png_write_pHYs(png_structp png_ptr, png_uint_32 x_pixels_per_unit, png_uint
       return;
 
    png_write_chunk_header(png_ptr, 0x70485973, (png_uint_32)9);
-   png_write_data_2(png_ptr, buf, (png_size_t)9);
+   png_write_data(png_ptr, buf, (png_size_t)9);
    png_calculate_crc(png_ptr, buf, (png_size_t)9);
 
    {
       png_byte crcbuf[4];
       png_ptr->io_state = 0x82;
       png_save_uint_32(crcbuf, png_ptr->crc);
-      png_write_data_2(png_ptr, crcbuf, (png_size_t)4);
+      png_write_data(png_ptr, crcbuf, (png_size_t)4);
    }
 }

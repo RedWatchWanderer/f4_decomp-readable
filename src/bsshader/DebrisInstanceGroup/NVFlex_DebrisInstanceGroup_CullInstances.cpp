@@ -76,7 +76,7 @@ struct CullInstancesLambda
 };
 
 // vftable of the _Func_impl holding CullInstances' lambda
-extern const void* const std_Func_impl_vftable_215[];
+extern const void* const std_Func_impl_vftable_lambda_2f6d6b02[];
 
 // the allocator of the _Func_impl: the game's operator new
 struct DebrisWriteLambdaAllocator
@@ -96,7 +96,7 @@ class __declspec(novtable) DebrisWriteLambdaImpl : public DebrisWriteFunctionImp
 public:
     DebrisWriteLambdaImpl(CullInstancesLambda&& arLambda, const DebrisWriteLambdaAllocator& arAllocator)
     {
-        *(const void**)this = std_Func_impl_vftable_215;
+        *(const void**)this = std_Func_impl_vftable_lambda_2f6d6b02;
         (&kLambda.pGroup)[0] = arLambda.pGroup;
         kLambda.pFunction = arLambda.pFunction;
     }

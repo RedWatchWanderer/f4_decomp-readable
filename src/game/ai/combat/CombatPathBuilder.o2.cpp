@@ -152,9 +152,9 @@ public:
         float radius, BSScrapArray<BSNavmeshEdgeLocation>& edges);
 };
 
-extern Pathing* BSTSingletonSDMBase_pinstanceS_3;
+extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
 extern BSPathing* BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
-void Pathing_FindConnectedNavmeshes_Pathfind_2(Pathing* pathing, const BSNavmeshInfo* startNavmesh,
+void Pathing_FindConnectedNavmeshes_BSScrapArray_BSTSmartPointer(Pathing* pathing, const BSNavmeshInfo* startNavmesh,
     BSScrapArray<NavmeshPointer>& connectedNavmeshes);
 
 // src: PC_PDB_2019 CombatPathingRequest class name. The request byte supplies the edge query flags.
@@ -219,13 +219,13 @@ bool CombatPathBuilder::FindCloseEdges(BSPathingLocation& arLocation, float afRa
         arEdgeArray.size = 0;
 
     BSScrapArray<NavmeshPointer> potentialNavmeshArray;
-    BSTSingletonSDMBase_pinstanceS_3->FindPotentialNavmeshesForLocation(arLocation, afRadius, potentialNavmeshArray);
+    BSTSingletonSDMBase_pinstanceS_Pathing->FindPotentialNavmeshesForLocation(arLocation, afRadius, potentialNavmeshArray);
 
     const BSNavmeshInfo* startNavmesh = StartLocation.pNavMesh;
     if (startNavmesh)
     {
         BSScrapArray<NavmeshPointer> connectedNavmeshArray;
-        Pathing_FindConnectedNavmeshes_Pathfind_2(BSTSingletonSDMBase_pinstanceS_3, StartLocation.pNavMesh, connectedNavmeshArray);
+        Pathing_FindConnectedNavmeshes_BSScrapArray_BSTSmartPointer(BSTSingletonSDMBase_pinstanceS_Pathing, StartLocation.pNavMesh, connectedNavmeshArray);
         const ArrayQuickSortFunctor<NavmeshPointer> compare = {};
         if (connectedNavmeshArray.size > 1)
         {

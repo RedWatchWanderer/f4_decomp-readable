@@ -1,16 +1,1821 @@
 // Functions of bshavok/BSClothExtraData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include <intrin.h>
-#include "BSTArray.h"
-#include <stdint.h>
-#include <stddef.h>
-#include <new>
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
+#include "BSTArray_inst.h"
+#include "NiTransform.h"
+#include "NiPointer.h"
 #include "BSFixedString.h"
+#include "BSTArray.h"
+#include "NiExtraData.h"
+#include <intrin.h>
+#include <new>
+#include <stdint.h>
+#include <string.h>
+#include <stddef.h>
 #include "MemoryManager.h"
+#include "Setting.h"
+#include <stdlib.h>
+#include <windows.h>
+#include <xmmintrin.h>
 #include "BSSpinLock.h"
 
+// @f4 0x141da6040
+namespace ns_BSClothExtraData_LinkObject {
+void NiExtraData_LinkObject();
+
+void BSClothExtraData_LinkObject(void)
+{
+    NiExtraData_LinkObject();
+    return;
+}
+}   // namespace ns_BSClothExtraData_LinkObject
+
+// @f4 0x141da6050
+namespace ns_BSClothExtraData_RegisterStreamables {
+void NiExtraData_RegisterStreamables();
+
+void BSClothExtraData_RegisterStreamables(void)
+{
+    NiExtraData_RegisterStreamables();
+    return;
+}
+}   // namespace ns_BSClothExtraData_RegisterStreamables
+
+// @f4 0x141da6230
+namespace ns_BSClothExtraData_IsEqual {
+void NiObject_IsEqual();
+
+void BSClothExtraData_IsEqual(void)
+{
+    NiObject_IsEqual();
+    return;
+}
+}   // namespace ns_BSClothExtraData_IsEqual
+
+// @f4 0x141da6240
+namespace ns_BSClothExtraData_CreateObject {
+extern "C" uint8_t MemoryManager_Instance_cbuffer;
+extern "C" uint32_t MemoryManager_Instance_uiinitFence;
+extern "C" void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
+extern "C" void* BSClothExtraData_ctor(void* obj);
+extern "C" __declspec(thread) uint32_t etMemContextS;
+extern "C" void* MemoryManager_Allocate(void* mgr, size_t size, uint32_t align, bool zero);
+
+struct AutoTag {
+    uint32_t prev;
+
+    AutoTag(uint32_t v)
+    {
+        prev = etMemContextS;
+        etMemContextS = v;
+    }
+
+    ~AutoTag()
+    {
+        etMemContextS = prev;
+    }
+};
+
+static inline void* GetMemMgr()
+{
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    return &MemoryManager_Instance_cbuffer;
+}
+
+// Allocates and constructs a 0x80-byte object under TLS tag 0x32.
+// src: reasoned name
+void* AllocWithTag()
+{
+    AutoTag guard(0x32);
+    void* obj = MemoryManager_Allocate(GetMemMgr(), 0x80, 0, false);
+    if (obj) {
+        return BSClothExtraData_ctor(obj);
+    }
+    return 0;
+}
+}   // namespace ns_BSClothExtraData_CreateObject
+
+// @f4 0x141da6410
+namespace ns_BSClothExtraData_ctor {
+extern unsigned char BSClothExtraData_vftable[];
+extern unsigned char BSTScatterTableKernel_deadbeef_hkRefPtr[];
+extern unsigned char BSClothExtraData_ExtraDataStr[];
+void BSTArrayBase_ctor(void*);
+void BSTArrayHeapAllocator_ctor(void*);
+void NiExtraData_ctor_BSFixedString(void*, void*);
+
+static inline void InitArray(void* array)
+{
+    BSTArrayHeapAllocator_ctor(array);
+    BSTArrayBase_ctor((uint8_t*)array + 0x10);
+}
+
+void* BSClothExtraData_ctor(void* self)
+{
+    uint64_t zero = 0;
+    NiExtraData_ctor_BSFixedString(self, &BSClothExtraData_ExtraDataStr);
+    ((void**)self)[0] = &BSClothExtraData_vftable;
+    InitArray((uint8_t*)self + 0x18);
+    *(uint64_t*)((uint8_t*)self + 0x3c) = zero;
+    *(uint32_t*)((uint8_t*)self + 0x44) = (uint32_t)zero;
+    *(uint64_t*)((uint8_t*)self + 0x48) = (uint64_t)&BSTScatterTableKernel_deadbeef_hkRefPtr;
+    *(uint64_t*)((uint8_t*)self + 0x58) = zero;
+    InitArray((uint8_t*)self + 0x60);
+    *(uint64_t*)((uint8_t*)self + 0x78) = zero;
+    return self;
+}
+}   // namespace ns_BSClothExtraData_ctor
+
+// @f4 0x141da6880
+namespace ns_BSClothExtraData_KeepForExport {
+class BSClothExtraData;
+
+bool BSClothExtraData_KeepForExport(const BSClothExtraData*)
+{
+    return true;
+}
+}   // namespace ns_BSClothExtraData_KeepForExport
+
+// @f4 0x141da6c00
+namespace ns_BSClothExtraData_ReleaseInstances {
+void BSTArray_hkRefPtr_hclClothInstance_BSTArrayHeapAllocator_Clear(void* member, bool flag);
+
+// Answers whether the count at +0x70 was non-zero, after calling BSTArray_hkRefPtr_hclClothInstance_BSTArrayHeapAllocator_Clear on the member at +0x60 with the flag set.
+bool BSClothExtraData_ReleaseInstances(char* object)
+{
+    bool had = *reinterpret_cast<uint32_t*>(object + 0x70) != 0;
+    BSTArray_hkRefPtr_hclClothInstance_BSTArrayHeapAllocator_Clear(object + 0x60, true);
+    return had;
+}
+}   // namespace ns_BSClothExtraData_ReleaseInstances
+
+// @f4 0x141da6e10
+namespace ns_BSClothExtraData_HasWorld {
+// BSClothExtraData_HasWorld: whether the pointer at +0x78 is set.
+// src: reasoned (name unknown)
+struct Object {
+    uint64_t unk00;  // 00
+    uint64_t unk08;  // 08
+    uint64_t unk10;  // 10
+    uint64_t unk18;  // 18
+    uint64_t unk20;  // 20
+    uint64_t unk28;  // 28
+    uint64_t unk30;  // 30
+    uint64_t unk38;  // 38
+    uint64_t unk40;  // 40
+    uint64_t unk48;  // 48
+    uint64_t unk50;  // 50
+    uint64_t unk58;  // 58
+    uint64_t unk60;  // 60
+    uint64_t unk68;  // 68
+    uint64_t unk70;  // 70
+    void*    value;  // 78
+
+    bool BSClothExtraData_HasWorld();
+};
+
+bool Object::BSClothExtraData_HasWorld()
+{
+    return value != 0;
+}
+}   // namespace ns_BSClothExtraData_HasWorld
+
+// @f4 0x141da6e20
+namespace ns_BSClothExtraData_Teleport {
+// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
+
+class hclClothInstance;
+class hkBitField;
+class hkQsTransformf {};
+
+namespace BSClothUtils
+{
+    void Teleport(hclClothInstance*, const hkQsTransformf&, const hkQsTransformf&, const hkBitField*, hkQsTransformf*);
+}
+
+extern hkQsTransformf hkQsTransformf_identityStorage_2;
+
+class BSClothExtraData
+{
+public:
+    void Teleport(const hkQsTransformf& transform);
+
+    uint8_t unknown000[0x60];
+    hclClothInstance** cloths;
+    uint8_t unknown068[0x8];
+    uint32_t count;
+};
+
+void BSClothExtraData::Teleport(const hkQsTransformf& transform)
+{
+    hclClothInstance** current = count == 0 ? 0 : cloths;
+    hclClothInstance** end = count == 0 ? 0 : cloths + count;
+    for (; current != end; ++current)
+        BSClothUtils::Teleport(*current, hkQsTransformf_identityStorage_2, transform, 0, 0);
+}
+}   // namespace ns_BSClothExtraData_Teleport
+
+// @f4 0x141da6eb0
+namespace ns_BSClothExtraData_TeleportToMatchBoneTransform {
+extern unsigned long hkMonitorStream_m_instance;
+extern const char str_Et[];
+class hkMonitorStream {
+public:
+    struct Command {
+        const char *m_commandAndMonitor;
+    };
+    struct TimerCommand : public Command {
+        hkUint32 m_time0;
+        hkUint32 m_time1;
+        __forceinline void setTime() { m_time0 = static_cast<hkUint32>(__rdtsc()); }
+    };
+    static __forceinline hkMonitorStream &getInstance() {
+        return *static_cast<hkMonitorStream *>(TlsGetValue(hkMonitorStream_m_instance));
+    }
+    __forceinline char *getEnd() { return m_end.val(); }
+    __forceinline char *getCapacityMinus16() { return m_capacityMinus16.val(); }
+    __forceinline hkBool memoryAvailable() { return getEnd() < getCapacityMinus16(); }
+    __forceinline void setEnd(char *ptr) { m_end = ptr; }
+
+    hkPadSpu<char *> m_start;
+    hkPadSpu<char *> m_end;
+    hkPadSpu<char *> m_capacity;
+    hkPadSpu<char *> m_capacityMinus16;
+};
+
+// The body of Havok's HK_TIMER_INTERN macro.
+static __forceinline void hkTimerIntern(hkMonitorStream &mStream, const char *name) {
+    if (mStream.memoryAvailable()) {
+        hkMonitorStream::TimerCommand *h = reinterpret_cast<hkMonitorStream::TimerCommand *>(mStream.getEnd());
+        h->m_commandAndMonitor = name;
+        h->setTime();
+        mStream.setEnd(reinterpret_cast<char *>(h + 1));
+    }
+}
+
+class hkBitField {
+public:
+    hkArray<hkUint32> m_words;
+    int m_numBits;
+};
+
+class NiQuaternion {
+public:
+    void FromRotation(const NiMatrix3 &rot);
+
+    float m_fW, m_fX, m_fY, m_fZ;
+};
+
+class NiAVObject {
+public:
+    char objectState00[0x10];
+    BSFixedString m_name;
+    char objectState18[0x18];
+    NiTransform m_kLocal;
+};
+
+template <class T>
+static inline T *arrayBegin(BSTArray<T, BSTArrayHeapAllocator> &array) {
+    if (!array.size)
+        return 0;
+    return static_cast<T *>(array.data);
+}
+
+template <class T>
+static inline T *arrayEnd(BSTArray<T, BSTArrayHeapAllocator> &array) {
+    if (!array.size)
+        return 0;
+    return static_cast<T *>(array.data) + array.size;
+}
+
+class hkaSkeleton : public hkReferencedObject {
+public:
+    const char *m_name;
+    hkArray<hkInt16> m_parentIndices;
+    hkArray<void *> m_bones;
+    hkArray<hkQsTransformf> m_referencePose;
+};
+
+namespace BSClothUtils {
+class BSTransformSet;
+}
+
+class hclClothInstance {
+public:
+    char clothState00[0x40];
+    hkArray<BSClothUtils::BSTransformSet *> m_transformSets;
+};
+
+class hclTransformSet : public hkReferencedObject {
+public:
+    virtual ~hclTransformSet();
+
+    hkArray<hkMatrix4f> m_transforms;
+    hkArray<hkMatrix4f> m_inverseTransposes;
+};
+
+namespace BSClothUtils {
+class BSTransformSet : public hclTransformSet {
+public:
+    const NiTransform &GetRootTransform() const;
+    void TransformUnparentedBones(const hkQsTransformf &arTransform);
+
+    hkRefPtr<hkaSkeleton> spSkeleton;
+    void *spUnparentedClothNode;
+    hkBitField TransformsWritten;
+    hkBitField TransformsNeededForScaling;
+    hkBitField TransformsToPredict;
+    BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator> BoneMap;
+    NiAVObject *GetBone(unsigned index) const {
+        return static_cast<NiPointer<NiAVObject> *>(BoneMap.data)[index];
+    }
+    char setStateA0[0x188 - 0xa0];
+    unsigned uiRootIdx;
+};
+
+void Teleport(hclClothInstance *apCloth, const hkQsTransformf &arPreviousWorldFromModel, const hkQsTransformf &arNewWorldFromModel, const hkBitField *apTransformsToUpdate, hkQsTransformf *apWorldDelta);
+}
+
+// Mask off the scale lane when extracting translation.
+extern const __m128 DirectX_g_XMMask3;
+
+static __forceinline void NI2HK(const NiTransform &arNiTran, hkQsTransformf &arhkTran) {
+    NiQuaternion niRotation;
+    hkQuaternionf &rotation = arhkTran.m_rotation;
+    niRotation.FromRotation(arNiTran.m_Rotate);
+    rotation.m_vec(0) = niRotation.m_fX;
+    rotation.m_vec(1) = niRotation.m_fY;
+    rotation.m_vec(2) = niRotation.m_fZ;
+    rotation.m_vec(3) = niRotation.m_fW;
+    rotation.normalize();
+    hkVector4f translate;
+    translate.load<4>(&arNiTran.m_Translate.x);
+    hkVector4f& translation = arhkTran.m_translation;
+    translation.m_quad = _mm_and_ps(translate.m_quad, DirectX_g_XMMask3);
+    arhkTran.m_scale.setAll(translate.getComponent<3>());
+}
+
+template <class T>
+struct ArrayIterator {
+    T* current;
+    T& operator*() const { return *current; }
+    ArrayIterator& operator++() { ++current; return *this; }
+    bool operator!=(const ArrayIterator& rhs) const { return current != rhs.current; }
+};
+
+class hclClothData;
+class hclBSWorld;
+class BSClothExtraData {
+public:
+    void TeleportToMatchBoneTransform(const BSFixedString &arBoneName);
+
+    char extraData[24];
+    BSTArray<hkRefPtr<hclClothData>, BSTArrayHeapAllocator> ClothDataA;
+    char SkeletonSet[48];
+    BSTArray<hkRefPtr<hclClothInstance>, BSTArrayHeapAllocator> ClothInstanceA;
+    hkRefPtr<hclBSWorld> spClothWorld;
+};
+
+// src: PC_PDB_2019 0x141da6eb0
+void BSClothExtraData::TeleportToMatchBoneTransform(const BSFixedString &arBoneName) {
+    {
+        hkMonitorStream &mStream = hkMonitorStream::getInstance();
+        hkTimerIntern(mStream, "TtTeleportToMatchBoneTransform");
+    }
+    typedef ArrayIterator<hkRefPtr<hclClothInstance> > Iterator;
+    Iterator it = { arrayBegin(ClothInstanceA) };
+    Iterator itEnd = { arrayEnd(ClothInstanceA) };
+    for (; it != itEnd; ++it) {
+        hclClothInstance *pCloth = *it;
+        if (pCloth->m_transformSets.getSize() == 0)
+            continue;
+        BSClothUtils::BSTransformSet *pTransformSet = pCloth->m_transformSets[0];
+        unsigned uiBoneCount = pTransformSet->BoneMap.size;
+        unsigned uiRootIdx = pTransformSet->uiRootIdx;
+        hkaSkeleton *pSkeleton = pTransformSet->spSkeleton;
+        unsigned uiBone = 0;
+        for (; uiBone < uiBoneCount; ++uiBone) {
+            NiAVObject *pBone = pTransformSet->GetBone(uiBone);
+            if (pBone && pBone->m_name.pData == arBoneName.pData)
+                break;
+        }
+        if (uiBone == uiBoneCount)
+            continue;
+        hkQsTransformf rootFromBoneReferencePose = pSkeleton->m_referencePose[uiBone];
+        hkQsTransformf rootFromBoneCurrent;
+        NI2HK(pTransformSet->GetBone(uiBone)->m_kLocal, rootFromBoneCurrent);
+        hkInt16 sParent = pSkeleton->m_parentIndices[uiBone];
+        bool bReachedRoot = true;
+        while (sParent != (hkInt16)uiRootIdx) {
+            if (sParent == -1 || !pTransformSet->GetBone(sParent)) {
+                bReachedRoot = false;
+                break;
+            }
+            rootFromBoneReferencePose.setMul(pSkeleton->m_referencePose[sParent], rootFromBoneReferencePose);
+            hkQsTransformf parentFromCur;
+            NI2HK(pTransformSet->GetBone(sParent)->m_kLocal, parentFromCur);
+            rootFromBoneCurrent.setMul(parentFromCur, rootFromBoneCurrent);
+            sParent = pSkeleton->m_parentIndices[sParent];
+        }
+        if (!bReachedRoot)
+            continue;
+        hkQsTransformf rootDelta;
+        rootDelta.setMulMulInverse(rootFromBoneCurrent, rootFromBoneReferencePose);
+        hkQsTransformf originalTransform;
+        NI2HK(pTransformSet->GetRootTransform(), originalTransform);
+        hkQsTransformf newTransform = originalTransform;
+        newTransform.setMulEq(rootDelta);
+        hkQsTransformf worldDelta;
+        BSClothUtils::Teleport(pCloth, originalTransform, newTransform, 0, &worldDelta);
+        worldDelta.setMulMulInverse(newTransform, originalTransform);
+        for (int i = 0; i < pCloth->m_transformSets.getSize(); ++i)
+            pCloth->m_transformSets[i]->TransformUnparentedBones(worldDelta);
+    }
+    {
+        hkMonitorStream &mStream = hkMonitorStream::getInstance();
+        hkTimerIntern(mStream, str_Et);
+    }
+}
+}   // namespace ns_BSClothExtraData_TeleportToMatchBoneTransform
+
+// @f4 0x141da7920
+namespace ns_BSClothExtraData_ScaleSkinBones {
+class Entry;
+class Target;
+
+extern "C" void BSClothUtils_ScaleSkinBones(Entry* entry, Target* target);
+
+class EntryArray
+{
+public:
+    void BSClothExtraData_ScaleSkinBones(Target* target);
+
+    uint8_t unknown000[0x60];
+    Entry** entries;
+    uint8_t unknown068[0x8];
+    uint32_t count;
+};
+
+void EntryArray::BSClothExtraData_ScaleSkinBones(Target* target)
+{
+    Entry** current = count == 0 ? 0 : entries;
+    Entry** end = count == 0 ? 0 : entries + count;
+    for (; current != end; ++current)
+    {
+        Entry* entry = *current;
+        BSClothUtils_ScaleSkinBones(entry, target);
+    }
+}
+}   // namespace ns_BSClothExtraData_ScaleSkinBones
+
+// @f4 0x141da7980
+namespace ns_BSClothExtraData_GetTimingData {
+template<class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    class const_iterator
+    {
+        const T* ptr;
+    public:
+        const_iterator(const T* p) : ptr(p) {}
+        const T& operator*() const { return *ptr; }
+        const_iterator& operator++() { ++ptr; return *this; }
+        bool operator!=(const const_iterator& other) const { return ptr != other.ptr; }
+    };
+    const T* buffer() const { return static_cast<const T*>(this->data); }
+    const_iterator begin() const { return size == 0 ? 0 : buffer(); }
+    const_iterator end() const { return size ? buffer() + size : 0; }
+};
+
+class hclClothData;
+class hclClothInstance
+{
+    unsigned char instanceState[0x1c];
+public:
+    float timing;
+};
+class BSClothExtraData : public NiExtraData
+{
+    BSTArray<hkRefPtr<hclClothData> > ClothDataA;
+    struct SkeletonSetStorage { unsigned char storage[0x30]; } SkeletonSet;
+    BSTArray<hkRefPtr<hclClothInstance> > ClothInstanceA;
+public:
+    float GetTimingData() const;
+};
+
+extern unsigned int bhkWorld_uiNumClothStepsS;
+
+// src: PC_PDB_2019 0x141da7980
+float BSClothExtraData::GetTimingData() const
+{
+    float total = 0.0f;
+    for (const auto& instance : ClothInstanceA)
+    {
+        const float time = bhkWorld_uiNumClothStepsS * instance->timing;
+        total += time > 0.0f ? time : 0.0f;
+    }
+    return total;
+}
+}   // namespace ns_BSClothExtraData_GetTimingData
+
+// @f4 0x141da79f0
+namespace ns_BSClothExtraData_SetTargetLODLevel {
+struct SimClothInstance {
+    uint8_t pad00[0x194];
+    uint32_t targetLODLevel;
+};
+
+struct ClothInstance {
+    uint8_t pad00[0x40];
+    SimClothInstance** simCloths;
+    int32_t simClothCount;
+};
+
+struct ClothInstanceArray {
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+
+    struct iterator {
+        ClothInstance** ptr;
+        iterator(ClothInstance** p) : ptr(p) {}
+        ClothInstance*& operator*() const { return *ptr; }
+        iterator& operator++() { ++ptr; return *this; }
+        bool operator!=(const iterator& rhs) const { return ptr != rhs.ptr; }
+    };
+
+    iterator begin() const {
+        return iterator(base.size == 0 ? 0 : static_cast<ClothInstance**>(allocator.data));
+    }
+
+    iterator end() const {
+        return iterator(base.size == 0 ? 0 : static_cast<ClothInstance**>(allocator.data) + base.size);
+    }
+};
+
+struct BSClothExtraData {
+    uint8_t pad00[0x60];
+    ClothInstanceArray instances;
+};
+
+void BSClothExtraData_SetTargetLODLevel(BSClothExtraData* extraData, uint32_t targetLODLevel) {
+    for (ClothInstance* instance : extraData->instances) {
+        if (instance->simClothCount > 0) {
+            instance->simCloths[0]->targetLODLevel = targetLODLevel;
+        }
+    }
+}
+}   // namespace ns_BSClothExtraData_SetTargetLODLevel
+
+// @f4 0x141da7a40
+namespace ns_BSClothExtraData_SetSettleOnTransitionToSim {
+template <class Entry>
+struct EntryArray
+{
+    Entry* entries;
+    uint32_t capacity;
+    uint32_t growth;
+    uint32_t count;
+
+    Entry* Iterator(size_t index, uint32_t length) const
+    {
+        Entry* iterator = 0;
+        if (length)
+            iterator = entries + index;
+        return iterator;
+    }
+};
+
+struct BehaviorNode
+{
+    uint8_t runtimeState[0x1b7];
+    bool enabled;
+};
+
+struct NodeGroup
+{
+    uint8_t groupState[0x40];
+    BehaviorNode** nodes;
+    int32_t nodeCount;
+};
+
+struct NodeGraph
+{
+    uint8_t graphState[0x60];
+    EntryArray<NodeGroup*> groups;
+
+    void BSClothExtraData_SetSettleOnTransitionToSim(bool enabled);
+};
+
+void NodeGraph::BSClothExtraData_SetSettleOnTransitionToSim(bool enabled)
+{
+    const uint32_t count = groups.count;
+    NodeGroup** current = groups.Iterator(0, count);
+    NodeGroup** end = groups.Iterator(count, count);
+    while (current != end)
+    {
+        NodeGroup* group = *current;
+        if (group->nodeCount > 0)
+            group->nodes[0]->enabled = enabled;
+        ++current;
+    }
+}
+}   // namespace ns_BSClothExtraData_SetSettleOnTransitionToSim
+
+// @f4 0x141da7a90
+namespace ns_BSClothExtraData_GatherDeformationBones {
+struct SceneResource;
+struct ResourceCollector;
+
+struct ResourceGroup
+{
+    void* dispatch;
+    uint64_t stateAt08;
+    uint64_t stateAt10;
+    uint64_t stateAt18;
+    uint64_t stateAt20;
+    uint64_t stateAt28;
+    uint64_t stateAt30;
+    uint64_t stateAt38;
+    SceneResource** resources;
+    int32_t resourceCount;
+};
+
+struct GroupArray
+{
+    ResourceGroup** entries;
+    uint64_t capacity;
+    uint32_t count;
+
+    ResourceGroup** IteratorAt(uint32_t index, uint32_t available) const
+    {
+        ResourceGroup** iterator = 0;
+        if (available)
+            iterator = entries + index;
+        return iterator;
+    }
+};
+
+struct ResourceGroups
+{
+    void* dispatch;
+    uint64_t stateAt08;
+    uint64_t stateAt10;
+    uint64_t stateAt18;
+    uint64_t stateAt20;
+    uint64_t stateAt28;
+    uint64_t stateAt30;
+    uint64_t stateAt38;
+    uint64_t stateAt40;
+    uint64_t stateAt48;
+    uint64_t stateAt50;
+    uint64_t stateAt58;
+    GroupArray groups;
+
+    void BSClothExtraData_GatherDeformationBones(ResourceCollector* collector) const;
+};
+
+void BSClothUtils_BSTransformSet_GatherDeformationBones(SceneResource* resource, ResourceCollector* collector);
+
+void ResourceGroups::BSClothExtraData_GatherDeformationBones(ResourceCollector* collector) const
+{
+    const uint32_t count = groups.count;
+    ResourceGroup** current = groups.IteratorAt(0, count);
+    ResourceGroup** end = groups.IteratorAt(count, count);
+    for (; current != end; ++current)
+    {
+        ResourceGroup* group = *current;
+        if (group->resourceCount > 0)
+            BSClothUtils_BSTransformSet_GatherDeformationBones(group->resources[0], collector);
+    }
+}
+}   // namespace ns_BSClothExtraData_GatherDeformationBones
+
+// @f4 0x141da7b10
+namespace ns_BSClothExtraData_lambda_85e82267_operator_call {
+union RefCountWord {
+    long raw;
+    struct {
+        uint32_t count : 16;
+        uint32_t flags : 16;
+    } bits;
+};
+
+// Object with a 16-bit reference count in the low half of its count word.
+class SharedResource {
+public:
+    virtual void V00();
+    virtual void V01();
+    virtual void V02();
+    virtual void DeleteThis();
+
+    bool IsCounted() const { return refFlags != 0; }
+    void IncRef() {
+        long oldValue;
+        long newValue;
+        do {
+            oldValue = refWord;
+            RefCountWord word;
+            word.raw = oldValue;
+            word.bits.count = word.bits.count + 1;
+            newValue = word.raw;
+        } while (_InterlockedCompareExchange(&refWord, newValue, oldValue) != oldValue);
+    }
+    uint16_t DecRef() {
+        long oldValue;
+        long newValue;
+        do {
+            oldValue = refWord;
+            RefCountWord word;
+            word.raw = oldValue;
+            word.bits.count = word.bits.count - 1;
+            newValue = word.raw;
+        } while (_InterlockedCompareExchange(&refWord, newValue, oldValue) != oldValue);
+        return static_cast<uint16_t>(newValue);
+    }
+
+    union {
+        volatile long refWord;
+        struct {
+            uint16_t refCount;
+            uint16_t refFlags;
+        };
+    };
+};
+
+struct ResourceInsertHint {};
+
+void BSCRC32_GenerateCRC_uint64(uint32_t& crc, SharedResource* key, uint32_t seed);
+
+struct ResourceSet {
+    uint8_t unk00[0x20];
+    void* entries;
+
+    bool BSTScatterTableKernel_SetAt_hkRefPtr_hkaSkeleton_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(void* tableEntries, uint32_t hash, SharedResource* const& key, SharedResource* const& value,
+                       ResourceInsertHint& hint);
+    void BSTScatterTableBase_Rehash_hkRefPtr();
+};
+
+struct ResourceOwner {
+    uint8_t unk00[0x38];
+    ResourceSet resources;
+};
+
+struct ResourceRegistrar {
+    ResourceOwner* owner;
+
+    int BSClothExtraData_lambda_85e82267_operator_call(SharedResource* resource);
+};
+
+// Adds the resource to the owner's set, growing the set until the insert succeeds.
+int ResourceRegistrar::BSClothExtraData_lambda_85e82267_operator_call(SharedResource* resource) {
+    if (resource && resource->IsCounted())
+        resource->IncRef();
+    SharedResource* key = resource;
+    ResourceSet& set = owner->resources;
+    ResourceInsertHint hint;
+    uint32_t crc;
+    BSCRC32_GenerateCRC_uint64(crc, resource, 0);
+    uint32_t hash = crc;
+    while (!set.BSTScatterTableKernel_SetAt_hkRefPtr_hkaSkeleton_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(set.entries, hash, key, key, hint))
+        set.BSTScatterTableBase_Rehash_hkRefPtr();
+    if (resource && resource->IsCounted() && resource->DecRef() == 0)
+        resource->DeleteThis();
+    return 1;
+}
+}   // namespace ns_BSClothExtraData_lambda_85e82267_operator_call
+
+// @f4 0x141da7ec0
+namespace ns_CreateNS_BSClothExtraData_Create {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void BSClothExtraData_CreateObject();
+
+void CreateNS_BSClothExtraData_Create(void)
+{
+    BSClothExtraData_CreateObject();
+    return;
+}
+}   // namespace ns_CreateNS_BSClothExtraData_Create
+
+// @f4 0x141da7ed0
+namespace ns_BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_Add_hclClothData {
+// An object whose low 16 bits at +08 hold the reference count.
+class RefCountedObject {
+public:
+    virtual void Unk00();
+
+    void IncRef()
+    {
+        uint32_t oldValue;
+        uint32_t newValue;
+        do {
+            oldValue = refCount;
+            newValue = ((oldValue + 1) ^ oldValue) & 0xFFFF ^ oldValue;
+        } while ((uint32_t)_InterlockedCompareExchange((long*)&refCount, (long)newValue, (long)oldValue) != oldValue);
+    }
+
+    uint32_t refCount;
+};
+
+// A pointer that holds a reference while the object is live.
+class RefCountedPointer {
+public:
+    RefCountedPointer(RefCountedObject* newObject)
+    {
+        if (newObject && (uint16_t)(newObject->refCount >> 16) != 0) {
+            newObject->IncRef();
+        }
+        object = newObject;
+    }
+
+    RefCountedObject* object;
+};
+
+struct RefCountedPointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
+};
+
+uint32_t BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_Add_hclClothData(RefCountedPointerArray* array, RefCountedObject* item)
+{
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
+    uint32_t index = array->AddUninitialized(functor, array->capacity, sizeof(RefCountedPointer));
+    if (index != 0xFFFFFFFF) {
+        new (static_cast<RefCountedPointer*>(array->data) + index) RefCountedPointer(item);
+    }
+    return index;
+}
+}   // namespace ns_BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_Add_hclClothData
+
+// @f4 0x141da7f60
+namespace ns_BSTArray_Add_hclClothInstance {
+// An object whose low 16 bits at +08 hold the reference count.
+class RefCountedObject {
+public:
+    virtual void Unk00();
+
+    void IncRef()
+    {
+        uint32_t oldValue;
+        uint32_t newValue;
+        do {
+            oldValue = refCount;
+            newValue = ((oldValue + 1) ^ oldValue) & 0xFFFF ^ oldValue;
+        } while ((uint32_t)_InterlockedCompareExchange((long*)&refCount, (long)newValue, (long)oldValue) != oldValue);
+    }
+
+    uint32_t refCount;
+};
+
+// A pointer that holds a reference while the object is live.
+class RefCountedPointer {
+public:
+    RefCountedPointer(RefCountedObject* newObject)
+    {
+        if (newObject && (uint16_t)(newObject->refCount >> 16) != 0) {
+            newObject->IncRef();
+        }
+        object = newObject;
+    }
+
+    RefCountedObject* object;
+};
+
+struct RefCountedPointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
+};
+
+uint32_t BSTArray_Add_hclClothInstance(RefCountedPointerArray* array, RefCountedObject* item)
+{
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
+    uint32_t index = array->AddUninitialized(functor, array->capacity, sizeof(RefCountedPointer));
+    if (index != 0xFFFFFFFF) {
+        new (static_cast<RefCountedPointer*>(array->data) + index) RefCountedPointer(item);
+    }
+    return index;
+}
+}   // namespace ns_BSTArray_Add_hclClothInstance
+
+// @f4 0x141da7ff0
+namespace ns_BSCRC32_CRC_hkRefPtr_hkaSkeleton_BSClothExtraData {
+extern "C" {
+void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
+}
+
+// BSCRC32_CRC_hkRefPtr_hkaSkeleton_BSClothExtraData: hash a 64-bit value with the supplied seed.
+uint32_t BSCRC32_CRC_hkRefPtr_hkaSkeleton_BSClothExtraData(uint64_t* value, uint32_t seed)
+{
+    uint32_t hash;
+    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    return hash;
+}
+}   // namespace ns_BSCRC32_CRC_hkRefPtr_hkaSkeleton_BSClothExtraData
+
+// @f4 0x141da8010
+namespace ns_BSCRC32_CRC_hkRefPtr_hkaSkeleton_BSIntToType {
+void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
+
+uint32_t BSCRC32_CRC_hkRefPtr_hkaSkeleton_BSIntToType(uint64_t* source, uint32_t scale, uint32_t count)
+{
+    uint32_t value;
+    BSCRC32_GenerateCRC_uint64(&value, *source, scale);
+    return value;
+}
+}   // namespace ns_BSCRC32_CRC_hkRefPtr_hkaSkeleton_BSIntToType
+
+// @f4 0x141da8150
+namespace ns_BSTSetBase_CopyTo_hkRefPtr {
+// src: PC_PDB_2019 0x141da8150
+// BSTSetBase<BSTSetTraits<hkRefPtr<hkaSkeleton>,BSTScatterTableDefaultHashPolicy,BSTScatterTableHeapAllocator> >::CopyTo<BSTSetTraits<hkRefPtr<hkaSkeleton>,BSTScatterTableDefaultHashPolicy,BSTScatterTableHeapAllocator> >
+
+extern "C" {
+    void BSTScatterTableKernel_NoOpFunctor_hkRefPtr(const void* a, const void* b);
+    void BSTScatterTableBase_ForEachImpl_hkRefPtr_hkaSkeleton(const void* table, const void* shim);
+}
+
+struct HkRefObj {
+    void* vptr;
+    union {
+        struct {
+            unsigned short m_memSizeAndFlags;
+            short m_referenceCount;
+        };
+        unsigned int m_sizeAndCount;
+    };
+
+    void removeReference() const
+    {
+        if (m_referenceCount != 0)
+        {
+            long oldVal, newVal;
+            do
+            {
+                oldVal = (long)m_sizeAndCount;
+                newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xffff);
+            } while (_InterlockedCompareExchange((long*)&m_sizeAndCount, newVal, oldVal) != oldVal);
+            if ((unsigned short)newVal == 0)
+                ((void (**)(const HkRefObj*))vptr)[3](this);
+        }
+    }
+};
+
+struct HkRefPtr {
+    HkRefObj* ptr;
+    __forceinline HkRefPtr& operator=(HkRefObj* p)
+    {
+        if (ptr) ptr->removeReference();
+        ptr = p;
+        return *this;
+    }
+};
+
+struct Entry {
+    HkRefPtr key;
+    Entry* next;
+};
+
+struct Table {
+    unsigned char pad0[4];
+    unsigned int count;
+    unsigned int field8;
+    unsigned int fieldC;
+    unsigned char pad1[0x10];
+    Entry* entries;
+};
+
+struct SetBase {
+    unsigned char base[8];
+    Table table;
+};
+
+struct CopyValues {
+    SetBase* dst;
+};
+
+struct Shim {
+    const CopyValues* inner;
+};
+
+// src: PC_PDB_2019 0x141da8150
+void CopyTo(const SetBase* this_, SetBase& rhs)
+{
+    if (this_ == &rhs)
+        return;
+
+    Entry* e = rhs.table.entries;
+    unsigned int z = 0;
+    if (e != (Entry*)z)
+    {
+        unsigned int count = rhs.table.count;
+        if (count != 0)
+        {
+            do
+            {
+                --count;
+                if (e->next != (Entry*)z)
+                {
+                    BSTScatterTableKernel_NoOpFunctor_hkRefPtr(&e->key, &e->key);
+                    e->next = (Entry*)z;
+                    e->key = (HkRefObj*)z;
+                }
+                e = e + 1;
+            } while (count != 0);
+        }
+    }
+    else
+    {
+        rhs.table.count = z;
+    }
+
+    unsigned int n = rhs.table.count;
+    rhs.table.field8 = n;
+    rhs.table.fieldC = n;
+    CopyValues cv = { &rhs };
+    Shim shim = { &cv };
+    BSTScatterTableBase_ForEachImpl_hkRefPtr_hkaSkeleton((const char*)this_ + 8, &shim);
+}
+}   // namespace ns_BSTSetBase_CopyTo_hkRefPtr
+
+// @f4 0x141da8230
+namespace ns_BSTArray_CopyTo_hkRefPtr {
+class hclClothData : public hkReferencedObject {};
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    bool empty() const { return size == 0; }
+
+    const T* begin() const
+    {
+        return empty() ? 0 : static_cast<const T*>(data);
+    }
+
+    const T* end() const
+    {
+        return empty() ? 0 : static_cast<const T*>(data) + size;
+    }
+
+    T& operator[](uint32_t index)
+    {
+        return static_cast<T*>(data)[index];
+    }
+
+    bool SetAllocSize(uint32_t newCapacity)
+    {
+        BSTArrayAllocatorFunctor<Allocator> functor(this);
+        return BSTArrayBase::SetAllocSize(functor, capacity, newCapacity, sizeof(T));
+    }
+
+    bool SetSize(uint32_t newSize);
+    uint32_t Add(const T& item);
+
+    // src: PC_PDB_2019 0x141da8230
+    template <class U, class A>
+    bool CopyTo(BSTArray<U, A>& arDestArray) const;
+};
+
+template <class T, class Allocator>
+template <class U, class A>
+bool BSTArray<T, Allocator>::CopyTo(BSTArray<U, A>& arDestArray) const
+{
+    bool result = false;
+    if (arDestArray.size >= size) {
+        uint32_t index = 0;
+        for (const T& item : *this) {
+            arDestArray[index++] = item;
+        }
+        arDestArray.SetSize(size);
+        result = true;
+    } else if (arDestArray.capacity >= size || arDestArray.SetAllocSize(size)) {
+        uint32_t index = 0;
+        const uint32_t destSize = arDestArray.size;
+        for (const T& item : *this) {
+            if (index < destSize) {
+                arDestArray[index++] = item;
+            } else {
+                arDestArray.Add(item);
+            }
+        }
+        result = true;
+    }
+    return result;
+}
+
+template bool BSTArray<hkRefPtr<hclClothData>, BSTArrayHeapAllocator>::CopyTo<hkRefPtr<hclClothData>, BSTArrayHeapAllocator>(
+    BSTArray<hkRefPtr<hclClothData>, BSTArrayHeapAllocator>& arDestArray) const;
+}   // namespace ns_BSTArray_CopyTo_hkRefPtr
+
+// @f4 0x141da8450
+namespace ns_BSTSetBase_ForEach_hkRefPtr_hkaSkeleton {
+void BSTScatterTableBase_ForEachImpl_hkRefPtr_hkaSkeleton(void* self, void** value);
+
+void BSTSetBase_ForEach_hkRefPtr_hkaSkeleton(void* self, void* value)
+{
+    void* saved = value;
+    BSTScatterTableBase_ForEachImpl_hkRefPtr_hkaSkeleton((uint8_t*)self + 8, &saved);
+}
+}   // namespace ns_BSTSetBase_ForEach_hkRefPtr_hkaSkeleton
+
+// @f4 0x141da8470
+namespace ns_BSTArray_ForEach_hclClothData {
+struct Item;
+struct Context;
+
+uint32_t BSClothExtraData_lambda_044ceb00_operator_call(Context* context, Item* item);
+
+// The engine array as the shared header lays it out: allocator (data, capacity), then the count.
+struct ItemArray {
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+
+    Item** begin() const { return base.size == 0 ? 0 : static_cast<Item**>(allocator.data); }
+    Item** end() const { return base.size == 0 ? 0 : static_cast<Item**>(allocator.data) + base.size; }
+};
+
+// Calls a function on each element until one returns something other than 1.
+uint32_t BSTArray_ForEach_hclClothData(ItemArray* items, Context* context)
+{
+    Item** it = items->begin();
+    Item** end = items->end();
+    uint32_t result = 1;
+    while (it != end) {
+        result = BSClothExtraData_lambda_044ceb00_operator_call(context, *it);
+        if (result != 1)
+            break;
+        ++it;
+    }
+    return result;
+}
+}   // namespace ns_BSTArray_ForEach_hclClothData
+
+// @f4 0x141da84e0
+namespace ns_BSTScrapSet_hkRefPtr_hkaSkeleton_ForEach_lambda_85e82267 {
+// Walks the node's slot table: each slot's object is offered to the first callee, then the paired
+// leading slot is offered to the second callee, and the walk stops at the first refusal. The slot
+// after the table is offered to the first callee once more.
+
+struct SlotNode {
+    void* leadingSlot;                  // 0x00: first of the paired leading slots
+    unsigned char field_0x08[0x28];
+    void* firstSlot;                    // 0x30: first of the slot table
+    unsigned char field_0x38[0x30];
+    unsigned int count;                 // 0x68
+};
+
+struct SlotOwner {
+    unsigned char field_0x00[0x10];
+    SlotNode* node;                     // 0x10
+};
+
+int BSTBTreePolicy_IterateNode_hkRefPtr(void* object, void** value);
+int BSClothExtraData_lambda_85e82267_operator_call(void* value, void* object);
+
+void BSTScrapSet_hkRefPtr_hkaSkeleton_ForEach_lambda_85e82267(SlotOwner* owner, void* initialValue)
+{
+    void* value = initialValue;
+    SlotNode* node = owner->node;
+    if (node != nullptr) {
+        unsigned int remaining = node->count;
+        if (remaining != 0) {
+            void** slot = &node->firstSlot;
+            void** leading = &node->leadingSlot;
+            do {
+                if (*slot != nullptr) {
+                    if (BSTBTreePolicy_IterateNode_hkRefPtr(*slot, &value) != 1) {
+                        return;
+                    }
+                }
+                if (BSClothExtraData_lambda_85e82267_operator_call(value, *leading) != 1) {
+                    return;
+                }
+                ++slot;
+                ++leading;
+            } while (--remaining != 0);
+            if (*slot != nullptr) {
+                BSTBTreePolicy_IterateNode_hkRefPtr(*slot, &value);
+            }
+        }
+    }
+}
+}   // namespace ns_BSTScrapSet_hkRefPtr_hkaSkeleton_ForEach_lambda_85e82267
+
+// @f4 0x141da8570
+namespace ns_BSTSetBase_ForEach_lambda_aad48b3b {
+extern "C" uint32_t BSClothExtraData_lambda_aad48b3b_operator_call(void* visitor, uint64_t key);
+
+struct Entry {
+    uint64_t key;
+    Entry* next;
+};
+
+struct Iter {
+    Entry* cur;
+    Entry* end;
+
+    Iter(Entry* entries, uint32_t cap) : cur(0), end(0) {
+        if (entries) {
+            cur = entries;
+            end = entries + cap;
+            bool go = true;
+            while (go) {
+                if (cur >= end || cur->next) {
+                    go = false;
+                } else {
+                    ++cur;
+                }
+            }
+        }
+    }
+
+    void Advance() {
+        do {
+            ++cur;
+        } while (cur < end && !cur->next);
+    }
+};
+
+struct Table {
+    uint8_t pad0[0xC];
+    uint32_t cap;
+    uint8_t pad1[0x18];
+    Entry* entries;
+
+    Iter Begin() const {
+        return Iter(entries, cap);
+    }
+
+    Entry* End() const {
+        return entries ? entries + cap : 0;
+    }
+};
+
+// Iterates occupied hash-table entries until visitor returns 0.
+// src: reasoned name
+void TraverseEntries(Table* table, void* visitor) {
+    Iter it = table->Begin();
+    Entry* end = table->End();
+    uint32_t cont = 1;
+    while (it.cur != end && cont == 1) {
+        cont = BSClothExtraData_lambda_aad48b3b_operator_call(visitor, it.cur->key);
+        it.Advance();
+    }
+}
+}   // namespace ns_BSTSetBase_ForEach_lambda_aad48b3b
+
+// @f4 0x141da8620
+namespace ns_BSTScatterTableBase_ForEachImpl_hkRefPtr_hkaSkeleton {
+extern "C" {
+    void BSCRC32_GenerateCRC_uint64(void* outHash, uint64_t key, int seed);
+    bool BSTScatterTableKernel_SetAt_hkRefPtr_hkaSkeleton_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(void* tbl, void* entries, uint32_t hash, const uint64_t* keyPtr, const uint64_t* valPtr, void* outCreated);
+    void BSTScatterTableBase_Rehash_hkRefPtr(void* tbl);
+}
+
+struct Entry {
+    uint64_t key;
+    Entry* next;
+};
+
+struct Table {
+    uint32_t pad00;
+    uint32_t capacity;
+    uint64_t pad08[3];
+    Entry* entries;
+
+    void InsertOrGrow(const uint64_t& k) {
+        uint32_t h;
+        bool created;
+        BSCRC32_GenerateCRC_uint64(&h, k, 0);
+        uint32_t hh = h;
+        if (!BSTScatterTableKernel_SetAt_hkRefPtr_hkaSkeleton_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(this, entries, hh, &k, &k, &created)) {
+            do {
+                BSTScatterTableBase_Rehash_hkRefPtr(this);
+            } while (!BSTScatterTableKernel_SetAt_hkRefPtr_hkaSkeleton_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(this, entries, hh, &k, &k, &created));
+        }
+    }
+};
+
+struct Outer {
+    uint64_t pad0;
+    Table tbl;
+};
+
+struct Mid {
+    Outer* outer;
+};
+
+struct DstWrap {
+    Mid* inner;
+};
+
+struct SrcTable {
+    uint32_t pad00;
+    uint32_t capacity;
+    uint64_t pad08[3];
+    Entry* entries;
+    void CopyTo(DstWrap* dst);
+};
+
+// Copies all occupied 16-byte set entries into the destination wrapper scatter table.
+// src: PC_PDB_2019 0x141da8620
+void SrcTable::CopyTo(DstWrap* dst) {
+    Entry* cur = NULL;
+    Entry* end = NULL;
+    if (entries) {
+        cur = entries;
+        end = entries + capacity;
+        bool go = true;
+        while (go) {
+            if (cur >= end || cur->next) {
+                go = false;
+            } else {
+                ++cur;
+            }
+        }
+    }
+    Entry* end2 = entries ? entries + capacity : NULL;
+    while (cur != end2) {
+        dst->inner->outer->tbl.InsertOrGrow(cur->key);
+        do {
+            ++cur;
+        } while (cur < end && !cur->next);
+    }
+}
+}   // namespace ns_BSTScatterTableBase_ForEachImpl_hkRefPtr_hkaSkeleton
+
+// @f4 0x141da8740
+namespace ns_BSTScatterTableBase_ForEachImpl_lambda_aad48b3b {
+extern "C" uint32_t BSClothExtraData_lambda_aad48b3b_operator_call(void* visitor, uint64_t key);
+
+struct Entry {
+    uint64_t key;
+    Entry* next;
+};
+
+struct Iter {
+    Entry* cur;
+    Entry* end;
+
+    Iter(Entry* entries, uint32_t cap) : cur(0), end(0) {
+        if (entries) {
+            cur = entries;
+            end = entries + cap;
+            bool go = true;
+            while (go) {
+                if (cur >= end || cur->next) {
+                    go = false;
+                } else {
+                    ++cur;
+                }
+            }
+        }
+    }
+
+    void Advance() {
+        do {
+            ++cur;
+        } while (cur < end && !cur->next);
+    }
+};
+
+struct Table {
+    uint32_t pad0;
+    uint32_t cap;
+    uint8_t pad1[0x18];
+    Entry* entries;
+
+    Iter Begin() const {
+        return Iter(entries, cap);
+    }
+
+    Entry* End() const {
+        return entries ? entries + cap : 0;
+    }
+};
+
+// Iterates occupied hash-table entries until indirect visitor returns 0.
+// src: reasoned name
+void TraverseEntries(Table* table, void** visitorPtr) {
+    Iter it = table->Begin();
+    Entry* end = table->End();
+    uint32_t cont = 1;
+    while (it.cur != end && cont == 1) {
+        cont = BSClothExtraData_lambda_aad48b3b_operator_call(*visitorPtr, it.cur->key);
+        it.Advance();
+    }
+}
+}   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_aad48b3b
+
+// @f4 0x141da87e0
+namespace ns_BSTBTreePolicy_IterateNode_hkRefPtr {
+int BSClothExtraData_lambda_85e82267_operator_call(void* a, void* b);
+
+struct Node {
+    void* items[6];
+    Node* kids[1];
+};
+
+int BSTBTreePolicy_IterateNode_hkRefPtr(Node* node, void** arg)
+{
+    uint32_t count = *(uint32_t*)((uint8_t*)node + 0x68);
+    int r = 1;
+    if (count != 0)
+    {
+        Node** kid = (Node**)((uint8_t*)node + 0x30);
+        void** item = (void**)node;
+        do
+        {
+            if (*kid)
+            {
+                r = BSTBTreePolicy_IterateNode_hkRefPtr(*kid, arg);
+                if (r != 1)
+                    return r;
+            }
+            r = BSClothExtraData_lambda_85e82267_operator_call(*arg, *item);
+            if (r != 1)
+                return r;
+            kid++;
+            item++;
+            count--;
+        } while (count != 0);
+        if (*kid)
+            r = BSTBTreePolicy_IterateNode_hkRefPtr(*kid, arg);
+        return r;
+    }
+    return 1;
+}
+}   // namespace ns_BSTBTreePolicy_IterateNode_hkRefPtr
+
+// @f4 0x141da8870
+namespace ns_BSTScatterTableBase_KillTable_hkRefPtr {
+struct Object;
+struct Object2;
+
+struct Object
+{
+    uint8_t pad0[0x4];
+    int m4;
+    int m8;
+    int mc;
+    uint8_t pad10[0x10];
+    void* m20;
+};
+
+struct Object2
+{
+    void* m0;
+    void* m8;
+};
+
+struct HkObj
+{
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    unsigned int m8;
+};
+
+static inline void HkRemoveReference(void* p)
+{
+    HkObj* o = (HkObj*)p;
+    if (((o->m8 >> 16) & 0xffff) != 0)
+    {
+        long* word = (long*)&o->m8;
+        long oldVal, newVal;
+        do
+        {
+            oldVal = *word;
+            newVal = (oldVal & 0xffff0000) | ((oldVal - 1) & 0xffff);
+        } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
+        if ((newVal & 0xffff) == 0)
+        {
+            o->vf3();
+        }
+    }
+}
+
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void MemoryManager_UpdateInitState(void*, void*);
+void MemoryManager_Deallocate(void*, void*, int);
+
+void BSTScatterTableBase_KillTable_hkRefPtr(Object* apArg1, void* apArg2, unsigned char apArg3)
+{
+    Object2* pTable = (Object2*)apArg1->m20;
+    void* zero = nullptr;
+    if (pTable != nullptr)
+    {
+        uint32_t count = (uint32_t)apArg1->m4;
+        if (count != 0)
+        {
+            do
+            {
+                --count;
+                if (pTable->m8 != zero)
+                {
+                    ((void (*)(void*, void*))apArg2)(pTable, pTable);
+                    (&pTable->m8)[0] = zero;
+                    void* value = pTable->m0;
+                    if (value != nullptr)
+                    {
+                        HkRemoveReference(value);
+                    }
+                    pTable->m0 = zero;
+                }
+                pTable = (Object2*)((uint8_t*)pTable + 0x10);
+            } while (count != 0);
+        }
+        if (apArg3 != 0)
+        {
+            Object2* block = (Object2*)apArg1->m20;
+            if (MemoryManager_Instance_uiinitFence != 2)
+            {
+                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer[0], &MemoryManager_Instance_uiinitFence);
+            }
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer[0], block, 0);
+            (&apArg1->m4)[0] = 0;
+            apArg1->m20 = zero;
+        }
+    }
+    else
+    {
+        (&apArg1->m4)[0] = 0;
+    }
+    int value = apArg1->m4;
+    apArg1->m8 = value;
+    apArg1->mc = value;
+}
+}   // namespace ns_BSTScatterTableBase_KillTable_hkRefPtr
+
+// @f4 0x141da8970
+namespace ns_BSTScatterTableKernel_SetAt_hkRefPtr_hkaSkeleton_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor {
+namespace BSCRC32
+{
+void GenerateCRC(unsigned int& auiCRC, unsigned __int64 auiData, unsigned int auiSeed);
+}
+
+// src: PC_PDB_2019 (hkaSkeleton: a reference-counted Havok object)
+class hkaSkeleton : public hkReferencedObject
+{
+};
+
+struct BSTSetKeyValuePolicy
+{
+};
+
+template <class Key, class Value, class Storage>
+struct BSTScatterTableEntry;
+
+// src: PC_PDB_2019 (BSTSetKeyValuePolicy: a set's entry holds the key only, 16 bytes: key, next)
+template <class Key, class Value>
+struct BSTScatterTableEntry<Key, Value, BSTSetKeyValuePolicy>
+{
+    BSTScatterTableEntry(const Key& akKey, const Value&, BSTScatterTableEntry* apNext) : key(akKey), pNext(apNext) {}
+
+    Key key;
+    BSTScatterTableEntry* pNext;
+};
+
+template <class Key>
+struct BSTScatterTableDefaultHashPolicy
+{
+    unsigned int operator()(const Key& akKey) const
+    {
+        unsigned int uiHash;
+        BSCRC32::GenerateCRC(uiHash, reinterpret_cast<unsigned __int64>(akKey.val()), 0);
+        return uiHash;
+    }
+};
+
+template <class Entry>
+struct BSTScatterTableHeapAllocator
+{
+};
+
+template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
+struct BSTScatterTableTraits
+{
+    typedef Key KeyType;
+    typedef Value ValueType;
+    typedef BSTScatterTableEntry<Key, Value, Storage> EntryType;
+    typedef HashPolicy HashPolicyType;
+};
+
+template <class Traits>
+class BSTScatterTableKernel : public Traits::HashPolicyType
+{
+public:
+    typedef typename Traits::KeyType Key;
+    typedef typename Traits::ValueType Value;
+    typedef typename Traits::EntryType Entry;
+
+    struct NoOpPreviousValueFunctor
+    {
+        void operator()(const Value&) {}
+    };
+
+    static void ConstructEntry(Entry* apEntry, Entry* apNext, const Key& akKey, const Value& akValue)
+    {
+        new (apEntry) Entry(akKey, akValue, apNext);
+    }
+    Entry* GetNewEntry(Entry* apEntries);
+
+    template <class Functor>
+    bool SetAt(Entry* apTable, unsigned int auiHashValue, const Key& aKey, const Value& aValue, Functor& arPreviousValueHandler)
+    {
+        bool bResult = false;
+        if (apTable)
+        {
+            Entry* pEntry = &apTable[auiHashValue & (uiCapacity - 1)];
+            if (!pEntry->pNext)
+            {
+                ConstructEntry(pEntry, const_cast<Entry*>(pSentinel), aKey, aValue);
+                --uiFree;
+                bResult = true;
+            }
+            else
+            {
+                Entry* pCurrent = pEntry;
+                do
+                {
+                    if (pCurrent->key == aKey)
+                    {
+                        // a set keeps the key it already holds
+                        bResult = true;
+                        break;
+                    }
+                    pCurrent = pCurrent->pNext;
+                } while (pCurrent != pSentinel);
+                if (!bResult)
+                {
+                    Entry* pFree = GetNewEntry(apTable);
+                    if (pFree)
+                    {
+                        Entry* pHome = &apTable[(*this)(pEntry->key) & (uiCapacity - 1)];
+                        if (pEntry == pHome)
+                        {
+                            ConstructEntry(pFree, pEntry->pNext, aKey, aValue);
+                            pEntry->pNext = pFree;
+                        }
+                        else
+                        {
+                            while (pHome->pNext != pEntry)
+                                pHome = pHome->pNext;
+                            memcpy_s(pFree, sizeof(Entry), pEntry, sizeof(Entry));
+                            pHome->pNext = pFree;
+                            ConstructEntry(pEntry, const_cast<Entry*>(pSentinel), aKey, aValue);
+                        }
+                        bResult = true;
+                    }
+                }
+            }
+        }
+        return bResult;
+    }
+
+    unsigned int uiPad00;       // 0x00
+    unsigned int uiCapacity;    // 0x04
+    unsigned int uiFree;        // 0x08
+    unsigned int uiGood;        // 0x0c
+    const Entry* pSentinel;     // 0x10
+};
+
+typedef BSTScatterTableTraits<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<hkRefPtr<hkaSkeleton>>,
+                              BSTScatterTableHeapAllocator<BSTScatterTableEntry<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, BSTSetKeyValuePolicy> >, 8>
+    SkeletonSetTraits_t;
+typedef BSTScatterTableKernel<SkeletonSetTraits_t> SkeletonSetKernel_t;
+
+// src: PC_PDB_2019 0x141da8970
+template bool SkeletonSetKernel_t::SetAt<SkeletonSetKernel_t::NoOpPreviousValueFunctor>(
+    SkeletonSetKernel_t::Entry* apTable, unsigned int auiHashValue, const SkeletonSetKernel_t::Key& aKey, const SkeletonSetKernel_t::Value& aValue,
+    SkeletonSetKernel_t::NoOpPreviousValueFunctor& arPreviousValueHandler);
+}   // namespace ns_BSTScatterTableKernel_SetAt_hkRefPtr_hkaSkeleton_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor
+
+// @f4 0x141da8b00
+namespace ns_BSTScatterTableBase_SetAtImpl_hkRefPtr_hkaSkeleton_BSTSetKeyValuePolicy_BSTScatterTableKernel {
+struct ScatterTable {
+    uint64_t state;
+    uint64_t count;
+    uint64_t capacity;
+    uint64_t flags;
+    void* entries;
+};
+
+void BSTScatterTableBase_Rehash_hkRefPtr(ScatterTable* table);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
+bool BSTScatterTableKernel_SetAt_hkRefPtr_hkaSkeleton_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
+
+// Inserts a key and value into the table, growing it until the insert succeeds.
+void BSTScatterTableBase_SetAtImpl_hkRefPtr_hkaSkeleton_BSTSetKeyValuePolicy_BSTScatterTableKernel(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+{
+    uint32_t hash;
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    const uint32_t keyHash = hash;
+    while (!BSTScatterTableKernel_SetAt_hkRefPtr_hkaSkeleton_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(table, table->entries, keyHash, key, value, extra)) {
+        BSTScatterTableBase_Rehash_hkRefPtr(table);
+    }
+}
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_hkRefPtr_hkaSkeleton_BSTSetKeyValuePolicy_BSTScatterTableKernel
+
+// @f4 0x141da8b90
+namespace ns_hkArrayUtil_constructWithCopy_hkRootLevelContainer_NamedVariant {
+// Copies one member object.  src: traced callee
+extern "C" void* hkStringPtr_ctor_2(void* destination, const void* source);
+
+// The flag word of a reference-counted object: low 16 bits are the count, high
+// 16 bits are flags.  src: reasoned name
+union RefWord {
+    volatile long m_iWord;           // +0x08
+    struct {
+        unsigned short m_uCount;     // +0x08
+        unsigned short m_uFlags;     // +0x0a
+    };
+};
+
+// A reference-counted object referenced by one element.  src: reasoned name
+struct RefObject {
+    uint8_t m_pad00[0x08];
+    RefWord m_uRefWord;  // +0x08
+};
+
+// One 0x18-byte element of the destination array.  src: reasoned name
+struct Element {
+    uint8_t m_member00[0x08];  // +0x00
+    uint8_t m_member08[0x08];  // +0x08
+    RefObject* m_pField10;     // +0x10
+};
+
+// Atomically increments the low 16 bits of the word, preserving the high 16.
+// src: reasoned name
+static void IncrementRef(volatile long* word)
+{
+    long old;
+    long next;
+    do {
+        old = *word;
+        next = (old & ~0xFFFF) | ((old + 1) & 0xFFFF);
+    } while (_InterlockedCompareExchange(word, next, old) != old);
+}
+
+// src: reasoned name — fills count elements with copies of one element.
+void hkArrayUtil_constructWithCopy_hkRootLevelContainer_NamedVariant(Element* destination, int32_t count, const Element* source)
+{
+    int64_t remaining = count;
+    if (count <= 0)
+        return;
+
+    do {
+        if (destination != NULL) {
+            hkStringPtr_ctor_2(destination->m_member00, source->m_member00);
+            hkStringPtr_ctor_2(destination->m_member08, source->m_member08);
+
+            RefObject* object = source->m_pField10;
+            if (object != NULL && object->m_uRefWord.m_uFlags != 0)
+                IncrementRef(&object->m_uRefWord.m_iWord);
+
+            destination->m_pField10 = source->m_pField10;
+        }
+
+        destination = (Element*)((char*)destination + 0x18);
+    } while (--remaining != 0);
+}
+}   // namespace ns_hkArrayUtil_constructWithCopy_hkRootLevelContainer_NamedVariant
+
+// @f4 0x141da8c30
+namespace ns_BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_ctor {
+extern "C" {
+void BSTArrayHeapAllocator_ctor(void* self);
+void BSTArrayBase_ctor(void* self);
+}
+
+// BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_ctor: construct the array allocator and base, then return it.
+void* BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_ctor(void* array)
+{
+    BSTArrayHeapAllocator_ctor(array);
+    BSTArrayBase_ctor((char*)array + 0x10);
+    return array;
+}
+}   // namespace ns_BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_ctor
+
+// @f4 0x141da8c50
+namespace ns_BSTArray_hkRefPtr_hclClothInstance_BSTArrayHeapAllocator_ctor {
+extern "C" {
+void BSTArrayHeapAllocator_ctor(void* self);
+void BSTArrayBase_ctor(void* self);
+}
+
+// BSTArray_hkRefPtr_hclClothInstance_BSTArrayHeapAllocator_ctor: construct the array allocator and base, then return it.
+void* BSTArray_hkRefPtr_hclClothInstance_BSTArrayHeapAllocator_ctor(void* array)
+{
+    BSTArrayHeapAllocator_ctor(array);
+    BSTArrayBase_ctor((char*)array + 0x10);
+    return array;
+}
+}   // namespace ns_BSTArray_hkRefPtr_hclClothInstance_BSTArrayHeapAllocator_ctor
+
 // @f4 0x141da9030
-namespace ns_hkRootLevelContainer_NamedVariant_ctor_hkRootLevelContainer_NamedVariant {
+namespace ns_hkRootLevelContainer_NamedVariant_ctor_BSClothExtraData {
 struct Object;
 struct Object2;
 
@@ -31,7 +1836,7 @@ struct Object2
 };
 
 
-void hkStringPtr_ctor_hkStringPtr(void*, void*);
+void hkStringPtr_ctor_2(void*, void*);
 
 struct HkReferencedObject
 {
@@ -57,10 +1862,10 @@ static inline void HkAddReference(void* p)
     }
 }
 
-void* hkRootLevelContainer_NamedVariant_ctor_hkRootLevelContainer_NamedVariant(Object2* apArg1, Object* apArg2)
+void* hkRootLevelContainer_NamedVariant_ctor_BSClothExtraData(Object2* apArg1, Object* apArg2)
 {
-    hkStringPtr_ctor_hkStringPtr(apArg1, apArg2);
-    hkStringPtr_ctor_hkStringPtr(&apArg1->m8, &apArg2->m8);
+    hkStringPtr_ctor_2(apArg1, apArg2);
+    hkStringPtr_ctor_2(&apArg1->m8, &apArg2->m8);
     if (apArg2->m10 != 0)
     {
         HkAddReference(apArg2->m10);
@@ -68,7 +1873,7 @@ void* hkRootLevelContainer_NamedVariant_ctor_hkRootLevelContainer_NamedVariant(O
     apArg1->m10 = apArg2->m10;
     return apArg1;
 }
-}   // namespace ns_hkRootLevelContainer_NamedVariant_ctor_hkRootLevelContainer_NamedVariant
+}   // namespace ns_hkRootLevelContainer_NamedVariant_ctor_BSClothExtraData
 
 // @f4 0x141da90d0
 namespace ns_BSScrapArray_BSDynamicTriShape_dtor {
@@ -172,7 +1977,7 @@ HkRefPtrArray::~HkRefPtrArray()
 }   // namespace ns_BSTArray_hkRefPtr_hclClothInstance_BSTArrayHeapAllocator_dtor
 
 // @f4 0x141da91c0
-namespace ns_BSTObjectArena_dtor_BSClothExtraData {
+namespace ns_BSTObjectArena_dtor_BSClothUtils {
 extern "C" {
 void __fastcall BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
 void __fastcall BSScrapArrayAllocator_Deallocate(void* alloc);
@@ -242,10 +2047,10 @@ MeshArena::~MeshArena() {
     }
     BSTObjectArenaScrapAllocBase_dtor(this);
 }
-}   // namespace ns_BSTObjectArena_dtor_BSClothExtraData
+}   // namespace ns_BSTObjectArena_dtor_BSClothUtils
 
 // @f4 0x141da9320
-namespace ns_BSTScatterTableEntry_dtor_BSClothExtraData {
+namespace ns_BSTScatterTableEntry_dtor_hkRefPtr {
 // Releases a handle: clears its second word, then, when the object is live (upper half of its count word set),
 // atomically decrements the 16-bit reference count in the low half of +8 and destroys the object (virtual slot 3)
 // when it reaches zero; finally clears the object pointer. Real names unknown.
@@ -307,7 +2112,7 @@ void Handle::Release()
     extra = 0;
     ptr.Reset();
 }
-}   // namespace ns_BSTScatterTableEntry_dtor_BSClothExtraData
+}   // namespace ns_BSTScatterTableEntry_dtor_hkRefPtr
 
 // @f4 0x141da9400
 namespace ns_BSTSetKeyValuePolicy_hkRefPtr_hkaSkeleton_hkRefPtr_hkaSkeleton_dtor {
@@ -429,12 +2234,12 @@ struct Object
 	char pad08[0x20];
 	Member28 k28;
 };
-void BSTObjectArena_dtor_BSClothExtraData(void* apThis);
+void BSTObjectArena_dtor_BSClothUtils(void* apThis);
 extern void* hkBaseObject_vftable[];
 
 void BSClothUtils_BSInstantiationUtil_dtor(Object* apThis)
 {
-	BSTObjectArena_dtor_BSClothExtraData(&apThis->k28);
+	BSTObjectArena_dtor_BSClothUtils(&apThis->k28);
 	apThis->pVtable = hkBaseObject_vftable;
 }
 }   // namespace ns_BSClothUtils_BSInstantiationUtil_dtor
@@ -554,18 +2359,18 @@ void RefHandle::assign(const RefHandle& other)
 }   // namespace ns_hkRefPtr_hclClothData_operator_assign
 
 // @f4 0x141da9850
-namespace ns_BSTSetBase_CopyValues_operator_call_hkRefPtr_hkaSkeleton {
-void BSTScatterTableBase_SetAtImpl_hkRefPtr_hkaSkeleton_hkRefPtr_hkaSkeleton(void* apThis, void* apA, void* apB);
+namespace ns_BSTSetBase_CopyValues_operator_call_hkRefPtr {
+void BSTScatterTableBase_SetAtImpl_hkRefPtr_hkaSkeleton_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(void* apThis, void* apA, void* apB);
 
-int BSTSetBase_CopyValues_operator_call_hkRefPtr_hkaSkeleton(char** apThis, void* apA)
+int BSTSetBase_CopyValues_operator_call_hkRefPtr(char** apThis, void* apA)
 {
-	BSTScatterTableBase_SetAtImpl_hkRefPtr_hkaSkeleton_hkRefPtr_hkaSkeleton(*apThis + 8, apA, apA);
+	BSTScatterTableBase_SetAtImpl_hkRefPtr_hkaSkeleton_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(*apThis + 8, apA, apA);
 	return 1;
 }
-}   // namespace ns_BSTSetBase_CopyValues_operator_call_hkRefPtr_hkaSkeleton
+}   // namespace ns_BSTSetBase_CopyValues_operator_call_hkRefPtr
 
 // @f4 0x141da9870
-namespace ns_BSTSetBase_SetForEachConstShimFunctor_operator_call_hkRefPtr_hkaSkeleton_hkRefPtr_hkaSkeleton {
+namespace ns_BSTSetBase_SetForEachConstShimFunctor_operator_call_hkRefPtr {
 struct Field
 {
     uint8_t unknown000[8];
@@ -582,27 +2387,27 @@ struct Outer
     Inner* unknown000;
 };
 
-void BSTScatterTableBase_SetAtImpl_hkRefPtr_hkaSkeleton_hkRefPtr_hkaSkeleton(uint8_t* field, void* source, void* other);
+void BSTScatterTableBase_SetAtImpl_hkRefPtr_hkaSkeleton_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(uint8_t* field, void* source, void* other);
 
-int BSTSetBase_SetForEachConstShimFunctor_operator_call_hkRefPtr_hkaSkeleton_hkRefPtr_hkaSkeleton(Outer* object, void* source)
+int BSTSetBase_SetForEachConstShimFunctor_operator_call_hkRefPtr(Outer* object, void* source)
 {
     Inner* inner = object->unknown000;
-    BSTScatterTableBase_SetAtImpl_hkRefPtr_hkaSkeleton_hkRefPtr_hkaSkeleton(&inner->unknown000->unknown008, source, source);
+    BSTScatterTableBase_SetAtImpl_hkRefPtr_hkaSkeleton_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(&inner->unknown000->unknown008, source, source);
     return 1;
 }
-}   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_operator_call_hkRefPtr_hkaSkeleton_hkRefPtr_hkaSkeleton
+}   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_operator_call_hkRefPtr
 
 // @f4 0x141da98b0
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSClothExtraData {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_hkRefPtr {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
-void BSTScatterTableEntry_dtor_BSClothExtraData(void*, int);
+void BSTScatterTableEntry_dtor_hkRefPtr(void*, int);
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_BSClothExtraData(void* apArg1, int apArg2)
+void* BSTScatterTableEntry_scalar_deleting_dtor_hkRefPtr(void* apArg1, int apArg2)
 {
-    BSTScatterTableEntry_dtor_BSClothExtraData(apArg1, apArg2);
+    BSTScatterTableEntry_dtor_hkRefPtr(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -613,7 +2418,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSClothExtraData(void* apArg1, i
     }
     return apArg1;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSClothExtraData
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_hkRefPtr
 
 // @f4 0x141da9910
 namespace ns_hkRefPtr_hclClothData_scalar_deleting_dtor {
@@ -649,14 +2454,14 @@ public:
 };
 
 // An hkRefPtr<T> (one reference-counted Havok object pointer).  src: reasoned
-struct hkRefPtr_141da9910 {
-    hkRefPtr_141da9910& Clear();
+struct LocalHkRefPtr {
+    LocalHkRefPtr& Clear();
 
     hkReferencedObject* object;
 };
 
 // src: reasoned name (drops the reference and clears the pointer)
-hkRefPtr_141da9910& hkRefPtr_141da9910::Clear()
+LocalHkRefPtr& LocalHkRefPtr::Clear()
 {
     if (object)
         object->removeReference();
@@ -699,14 +2504,14 @@ public:
 };
 
 // An hkRefPtr<T> (one reference-counted Havok object pointer).  src: reasoned
-struct hkRefPtr_141da9980 {
-    hkRefPtr_141da9980& Clear();
+struct LocalHkRefPtr {
+    LocalHkRefPtr& Clear();
 
     hkReferencedObject* object;
 };
 
 // src: reasoned name (drops the reference and clears the pointer)
-hkRefPtr_141da9980& hkRefPtr_141da9980::Clear()
+LocalHkRefPtr& LocalHkRefPtr::Clear()
 {
     if (object)
         object->removeReference();
@@ -885,7 +2690,7 @@ uint32_t HkRefPtrHclClothDataArray::AddUninitialized()
 }   // namespace ns_BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_AddUninitialized
 
 // @f4 0x141da9bb0
-namespace ns_BSTArray_AddUninitialized_BSClothExtraData {
+namespace ns_BSTArray_AddUninitialized_hclClothInstance {
 struct HkRefPtrHclClothInstance;  // hkRefPtr<hclClothInstance>
 
 // BSTArray<hkRefPtr<hclClothInstance>, BSTArrayHeapAllocator>
@@ -900,10 +2705,10 @@ uint32_t HkRefPtrHclClothInstanceArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(hkRefPtr<hclClothInstance>) */);
 }
-}   // namespace ns_BSTArray_AddUninitialized_BSClothExtraData
+}   // namespace ns_BSTArray_AddUninitialized_hclClothInstance
 
 // @f4 0x141da9bf0
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BSClothExtraData {
+namespace ns_BSTScatterTableHeapAllocator_Allocate_hkRefPtr {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -913,7 +2718,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_BSClothExtraData(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_hkRefPtr(ArrayAllocator*, uint32_t count)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -921,10 +2726,10 @@ void* BSTScatterTableHeapAllocator_Allocate_BSClothExtraData(ArrayAllocator*, ui
     const size_t elementSize = 16;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSClothExtraData
+}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_hkRefPtr
 
 // @f4 0x141da9c40
-namespace ns_BSTObjectArena_hkRefPtr_hclClothData_BSTObjectArenaScrapAlloc_32_Begin_void {
+namespace ns_BSTObjectArena_hkRefPtr_hclClothData_BSTObjectArenaScrapAlloc_32_Begin {
 struct Cursor {
     char* position;
     void* owner;
@@ -965,12 +2770,12 @@ inline Cursor FilledCursor(Container* container)
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
-Cursor* BSTObjectArena_hkRefPtr_hclClothData_BSTObjectArenaScrapAlloc_32_Begin_void(Container* container, Cursor* result)
+Cursor* BSTObjectArena_hkRefPtr_hclClothData_BSTObjectArenaScrapAlloc_32_Begin(Container* container, Cursor* result)
 {
     *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
-}   // namespace ns_BSTObjectArena_hkRefPtr_hclClothData_BSTObjectArenaScrapAlloc_32_Begin_void
+}   // namespace ns_BSTObjectArena_hkRefPtr_hclClothData_BSTObjectArenaScrapAlloc_32_Begin
 
 // @f4 0x141da9cf0
 namespace ns_BSTArray_BSDynamicTriShape_BSScrapArrayAllocator_Clear {
@@ -1110,7 +2915,7 @@ void ReleaseAll(ElementArray* self, bool deallocate)
 }   // namespace ns_BSTArray_hkRefPtr_hclClothInstance_BSTArrayHeapAllocator_Clear
 
 // @f4 0x141da9e80
-namespace ns_BSTObjectArena_Clear_BSClothExtraData {
+namespace ns_BSTObjectArena_Clear_BSClothUtils {
 extern "C" {
 void __fastcall BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
 void __fastcall BSScrapArrayAllocator_Deallocate(void* alloc);
@@ -1184,13 +2989,13 @@ void MeshArena::Clear(bool freePages) {
         }
     }
 }
-}   // namespace ns_BSTObjectArena_Clear_BSClothExtraData
+}   // namespace ns_BSTObjectArena_Clear_BSClothUtils
 
 // @f4 0x141daa010
-namespace ns_BSTObjectArena_ClearFront_BSClothExtraData {
+namespace ns_BSTObjectArena_ClearFront_BSClothUtils {
 extern "C" void BSScrapArrayAllocator_Deallocate(void* self);
 extern "C" void BSTArrayBase_dtor(void* self);
-extern "C" void BSTObjectArena_RemoveHeadPage_BSClothExtraData(void* self, uint8_t flag);
+extern "C" void BSTObjectArena_RemoveHeadPage_BSClothUtils(void* self, uint8_t flag);
 
 struct Cls {
     uint8_t unk00[8];
@@ -1208,7 +3013,7 @@ struct Sub {
     uint32_t unk20;
 };
 
-extern "C" void BSTObjectArena_ClearFront_BSClothExtraData(Cls* self, uint8_t flag)
+extern "C" void BSTObjectArena_ClearFront_BSClothUtils(Cls* self, uint8_t flag)
 {
     Sub* rdi = static_cast<Sub*>(self->unk30);
     if (rdi->unk10 != nullptr) {
@@ -1222,13 +3027,13 @@ extern "C" void BSTObjectArena_ClearFront_BSClothExtraData(Cls* self, uint8_t fl
         --self->unk38;
         return;
     }
-    BSTObjectArena_RemoveHeadPage_BSClothExtraData(self, flag);
+    BSTObjectArena_RemoveHeadPage_BSClothUtils(self, flag);
     --self->unk38;
 }
-}   // namespace ns_BSTObjectArena_ClearFront_BSClothExtraData
+}   // namespace ns_BSTObjectArena_ClearFront_BSClothUtils
 
 // @f4 0x141daa0c0
-namespace ns_BSTScatterTableKernel_ConstructEntry_BSClothExtraData {
+namespace ns_BSTScatterTableKernel_ConstructEntry_hkRefPtr {
 // src: reasoned (Havok hkReferencedObject: the low 16 bits of the word count references, the high 16 bits hold the
 // memory size, 0 for objects that are not reference counted)
 class hkReferencedObject {
@@ -1272,9 +3077,9 @@ public:
 };
 
 // An hkRefPtr<T> (one reference-counted Havok object pointer).  src: reasoned
-struct hkRefPtr_141daa0c0 {
+struct LocalHkRefPtr {
     // Takes a reference.
-    hkRefPtr_141daa0c0(const hkRefPtr_141daa0c0& other)
+    LocalHkRefPtr(const LocalHkRefPtr& other)
     {
         if (other.object)
             other.object->addReference();
@@ -1286,20 +3091,20 @@ struct hkRefPtr_141daa0c0 {
 // A reference-counted object paired with a second pointer.  src: reasoned
 struct hkRefPtrPair {
     // Copies the reference, keeps the pointer.
-    hkRefPtrPair(void* second, const hkRefPtr_141daa0c0& first) : first(first), second(second) {}
-    hkRefPtr_141daa0c0 first;
+    hkRefPtrPair(void* second, const LocalHkRefPtr& first) : first(first), second(second) {}
+    LocalHkRefPtr first;
     void* second;
 };
 
 // src: reasoned name (constructs a pair in place)
-void ConstructHavokReferencePair(void* where, void* second, const hkRefPtr_141daa0c0& first)
+void ConstructHavokReferencePair(void* where, void* second, const LocalHkRefPtr& first)
 {
     new (where) hkRefPtrPair(second, first);
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_BSClothExtraData
+}   // namespace ns_BSTScatterTableKernel_ConstructEntry_hkRefPtr
 
 // @f4 0x141daa110
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSClothExtraData {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_hkRefPtr {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1308,14 +3113,14 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BSClothExtraData(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_hkRefPtr(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSClothExtraData
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_hkRefPtr
 
 // @f4 0x141daa170
 namespace ns_BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_DestructItems {
@@ -1440,7 +3245,7 @@ void ClearReferences(hkRefPtrArray* array, unsigned int start, unsigned int coun
 }   // namespace ns_BSTArray_hkRefPtr_hclClothInstance_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x141daa2e0
-namespace ns_BSTScatterTableKernel_GetNewEntry_BSClothExtraData {
+namespace ns_BSTScatterTableKernel_GetNewEntry_hkRefPtr {
 struct HashEntry
 {
     uint64_t value;     // 00
@@ -1456,7 +3261,7 @@ struct HashTable
 };
 
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
-HashEntry* BSTScatterTableKernel_GetNewEntry_BSClothExtraData(HashTable* table, HashEntry* entries)
+HashEntry* BSTScatterTableKernel_GetNewEntry_hkRefPtr(HashTable* table, HashEntry* entries)
 {
     HashEntry* result = 0;
     if (table->freeCount != 0) {
@@ -1472,11 +3277,11 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_BSClothExtraData(HashTable* table, 
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSClothExtraData
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_hkRefPtr
 
 // @f4 0x141daa330
-namespace ns_BSTScatterTableKernel_GetOccupied_BSClothExtraData {
-// BSTScatterTableKernel_GetOccupied_BSClothExtraData: the first entry in [a_begin, a_end) whose pointer at +0x08 is set (a_end when none is).
+namespace ns_BSTScatterTableKernel_GetOccupied_hkRefPtr {
+// BSTScatterTableKernel_GetOccupied_hkRefPtr: the first entry in [a_begin, a_end) whose pointer at +0x08 is set (a_end when none is).
 // src: reasoned (name unknown); the skip test as a call keeps the loop top-tested (chaosen3)
 struct Entry {
     uint64_t unk00;  // 00
@@ -1489,14 +3294,14 @@ static bool IsEmpty(const Entry* a_it, const Entry* a_end)
     return a_it < a_end && a_it->value == 0;
 }
 
-Entry* BSTScatterTableKernel_GetOccupied_BSClothExtraData(Entry* a_begin, Entry* a_end)
+Entry* BSTScatterTableKernel_GetOccupied_hkRefPtr(Entry* a_begin, Entry* a_end)
 {
     while (IsEmpty(a_begin, a_end)) {
         ++a_begin;
     }
     return a_begin;
 }
-}   // namespace ns_BSTScatterTableKernel_GetOccupied_BSClothExtraData
+}   // namespace ns_BSTScatterTableKernel_GetOccupied_hkRefPtr
 
 // @f4 0x141daa350
 namespace ns_BSClothExtraData_GetRTTI {
@@ -1517,23 +3322,23 @@ const NiRTTI* BSClothExtraData::GetRTTI() const
 
 // @f4 0x141daa360
 namespace ns_BSTScatterTableDefaultHashPolicy_hkRefPtr_hkaSkeleton_Hash {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t value, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
 
 uint32_t BSTScatterTableDefaultHashPolicy_hkRefPtr_hkaSkeleton_Hash(void* unused, const uint64_t* value)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *value, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *value, 0);
     return hash;
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_hkRefPtr_hkaSkeleton_Hash
 
 // @f4 0x141daa3d0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_hkRefPtr_hkaSkeleton_hkRefPtr_hkaSkeleton {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_hkRefPtr {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_hkRefPtr_hkaSkeleton_hkRefPtr_hkaSkeleton()
+void BSTScatterTableKernel_NoOpFunctor_hkRefPtr()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_hkRefPtr_hkaSkeleton_hkRefPtr_hkaSkeleton
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_hkRefPtr
 
 // @f4 0x141daa3e0
 namespace ns_BSTObjectArena_hkRefPtr_hclClothData_BSTObjectArenaScrapAlloc_32_PageEnd {
@@ -1544,12 +3349,12 @@ void* BSTObjectArena_hkRefPtr_hclClothData_BSTObjectArenaScrapAlloc_32_PageEnd(v
 }   // namespace ns_BSTObjectArena_hkRefPtr_hclClothData_BSTObjectArenaScrapAlloc_32_PageEnd
 
 // @f4 0x141daa3f0
-namespace ns_BSTObjectArena_PageEndT_BSClothExtraData {
-void* BSTObjectArena_PageEndT_BSClothExtraData(void* rcx)
+namespace ns_BSTObjectArena_PageEndT_hkRefPtr {
+void* BSTObjectArena_PageEndT_hkRefPtr(void* rcx)
 {
     return (void*)((uintptr_t)rcx + 0x100);
 }
-}   // namespace ns_BSTObjectArena_PageEndT_BSClothExtraData
+}   // namespace ns_BSTObjectArena_PageEndT_hkRefPtr
 
 // @f4 0x141daa400
 namespace ns_BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_QAllocSize {
@@ -1566,20 +3371,20 @@ int BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_QAllocSize(const Unknow
 }   // namespace ns_BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_QAllocSize
 
 // @f4 0x141daa410
-namespace ns_BSTObjectArena_QEmpty_BSClothExtraData {
-bool BSTObjectArena_QEmpty_BSClothExtraData(const void *object) {
+namespace ns_BSTObjectArena_QEmpty_BSClothUtils {
+bool BSTObjectArena_QEmpty_BSClothUtils(const void *object) {
   const char *bytes = static_cast<const char *>(object);
   return *reinterpret_cast<const uint32_t *>(bytes + 0x38) == 0;
 }
-}   // namespace ns_BSTObjectArena_QEmpty_BSClothExtraData
+}   // namespace ns_BSTObjectArena_QEmpty_BSClothUtils
 
 // @f4 0x141daa420
-namespace ns_BSTScatterTableEntry_QKey_BSClothExtraData {
-void* BSTScatterTableEntry_QKey_BSClothExtraData(void* value)
+namespace ns_BSTScatterTableEntry_QKey_hkRefPtr {
+void* BSTScatterTableEntry_QKey_hkRefPtr(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_BSClothExtraData
+}   // namespace ns_BSTScatterTableEntry_QKey_hkRefPtr
 
 // @f4 0x141daa430
 namespace ns_BSTSetKeyValuePolicy_hkRefPtr_hkaSkeleton_hkRefPtr_hkaSkeleton_QKey {
@@ -1590,13 +3395,13 @@ void* BSTSetKeyValuePolicy_hkRefPtr_hkaSkeleton_hkRefPtr_hkaSkeleton_QKey(void* 
 }   // namespace ns_BSTSetKeyValuePolicy_hkRefPtr_hkaSkeleton_hkRefPtr_hkaSkeleton_QKey
 
 // @f4 0x141daa440
-namespace ns_BSTScrapSet_Entry_QKey_BSClothExtraData {
+namespace ns_BSTScrapSet_Entry_QKey_hkRefPtr {
 // Returns its argument unchanged.
-void* BSTScrapSet_Entry_QKey_BSClothExtraData(void* object)
+void* BSTScrapSet_Entry_QKey_hkRefPtr(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScrapSet_Entry_QKey_BSClothExtraData
+}   // namespace ns_BSTScrapSet_Entry_QKey_hkRefPtr
 
 // @f4 0x141daa450
 namespace ns_bhkWorld_QNumClothUpdateSteps {
@@ -1621,19 +3426,19 @@ void* BSClothUtils_BSTransformSet_QSkeleton(void* self, void* a2)
 }   // namespace ns_BSClothUtils_BSTransformSet_QSkeleton
 
 // @f4 0x141daa470
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSClothExtraData {
-extern char BSTScatterTableKernel_deadbeef_378;
+namespace ns_BSTScatterTableKernel_QTerminatorAddr_hkRefPtr {
+extern char BSTScatterTableKernel_deadbeef_hkRefPtr;
 
-char *BSTScatterTableKernel_QTerminatorAddr_BSClothExtraData() { return &BSTScatterTableKernel_deadbeef_378; }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSClothExtraData
+char *BSTScatterTableKernel_QTerminatorAddr_hkRefPtr() { return &BSTScatterTableKernel_deadbeef_hkRefPtr; }
+}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_hkRefPtr
 
 // @f4 0x141daa480
-namespace ns_BSTScatterTableEntry_QValue_BSClothExtraData {
-void* BSTScatterTableEntry_QValue_BSClothExtraData(void* value)
+namespace ns_BSTScatterTableEntry_QValue_hkRefPtr {
+void* BSTScatterTableEntry_QValue_hkRefPtr(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QValue_BSClothExtraData
+}   // namespace ns_BSTScatterTableEntry_QValue_hkRefPtr
 
 // @f4 0x141daa490
 namespace ns_BSTSetKeyValuePolicy_hkRefPtr_hkaSkeleton_hkRefPtr_hkaSkeleton_QValue {
@@ -1644,15 +3449,15 @@ void* BSTSetKeyValuePolicy_hkRefPtr_hkaSkeleton_hkRefPtr_hkaSkeleton_QValue(void
 }   // namespace ns_BSTSetKeyValuePolicy_hkRefPtr_hkaSkeleton_hkRefPtr_hkaSkeleton_QValue
 
 // @f4 0x141daa4a0
-namespace ns_BSTScrapSet_Entry_QValue_BSClothExtraData {
-void* BSTScrapSet_Entry_QValue_BSClothExtraData(void* value)
+namespace ns_BSTScrapSet_Entry_QValue_hkRefPtr {
+void* BSTScrapSet_Entry_QValue_hkRefPtr(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScrapSet_Entry_QValue_BSClothExtraData
+}   // namespace ns_BSTScrapSet_Entry_QValue_hkRefPtr
 
 // @f4 0x141daa4b0
-namespace ns_BSTScatterTableBase_Rehash_BSClothExtraData {
+namespace ns_BSTScatterTableBase_Rehash_hkRefPtr {
 // Hash table grow: doubles the slot count (8 when empty), makes a new slot
 // array, marks every slot empty, then re-inserts each used old slot and frees
 // the old array.
@@ -1663,15 +3468,15 @@ extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* initState);
 void* MemoryManager_Allocate(void* heap, size_t size, unsigned int alignment, bool aligned);
 void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned int* hash, unsigned __int64 key, unsigned int seed);
+void BSCRC32_GenerateCRC_uint64(unsigned int* hash, unsigned __int64 key, unsigned int seed);
 
-struct Entry_BSTScatterTableBase_Rehash_BSClothExtraData
+struct Entry_BSTScatterTableBase_Rehash_hkRefPtr
 {
     unsigned __int64 key;
-    Entry_BSTScatterTableBase_Rehash_BSClothExtraData* next;
+    Entry_BSTScatterTableBase_Rehash_hkRefPtr* next;
 };
 
-struct Table_BSTScatterTableBase_Rehash_BSClothExtraData
+struct Table_BSTScatterTableBase_Rehash_hkRefPtr
 {
     unsigned int pad00;
     unsigned int capacity;
@@ -1679,20 +3484,20 @@ struct Table_BSTScatterTableBase_Rehash_BSClothExtraData
     unsigned int freeIndex;
     void* pad10;
     void* sentinel;
-    Entry_BSTScatterTableBase_Rehash_BSClothExtraData* entries;
+    Entry_BSTScatterTableBase_Rehash_hkRefPtr* entries;
 };
 
-void BSTScatterTableKernel_SetAt_BSClothExtraData_2(Table_BSTScatterTableBase_Rehash_BSClothExtraData* table, Entry_BSTScatterTableBase_Rehash_BSClothExtraData* entries, unsigned int hash, Entry_BSTScatterTableBase_Rehash_BSClothExtraData* source);
+void BSTScatterTableKernel_SetAt_hkRefPtr_hkaSkeleton_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(Table_BSTScatterTableBase_Rehash_hkRefPtr* table, Entry_BSTScatterTableBase_Rehash_hkRefPtr* entries, unsigned int hash, Entry_BSTScatterTableBase_Rehash_hkRefPtr* source);
 
-void BSTScatterTableBase_Rehash_BSClothExtraData(Table_BSTScatterTableBase_Rehash_BSClothExtraData* table)
+void BSTScatterTableBase_Rehash_hkRefPtr(Table_BSTScatterTableBase_Rehash_hkRefPtr* table)
 {
     unsigned int oldCapacity = table->capacity;
-    Entry_BSTScatterTableBase_Rehash_BSClothExtraData* oldEntries = table->entries;
+    Entry_BSTScatterTableBase_Rehash_hkRefPtr* oldEntries = table->entries;
     unsigned int newCapacity = oldCapacity ? oldCapacity * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    Entry_BSTScatterTableBase_Rehash_BSClothExtraData* entries = (Entry_BSTScatterTableBase_Rehash_BSClothExtraData*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(Entry_BSTScatterTableBase_Rehash_BSClothExtraData), 0, false);
+    Entry_BSTScatterTableBase_Rehash_hkRefPtr* entries = (Entry_BSTScatterTableBase_Rehash_hkRefPtr*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(Entry_BSTScatterTableBase_Rehash_hkRefPtr), 0, false);
     table->capacity = newCapacity;
     table->freeCount = newCapacity;
     table->entries = entries;
@@ -1709,15 +3514,15 @@ void BSTScatterTableBase_Rehash_BSClothExtraData(Table_BSTScatterTableBase_Rehas
 
     if (oldEntries)
     {
-        Entry_BSTScatterTableBase_Rehash_BSClothExtraData* e = oldEntries;
+        Entry_BSTScatterTableBase_Rehash_hkRefPtr* e = oldEntries;
         while (oldCapacity)
         {
             --oldCapacity;
             if (e->next)
             {
                 unsigned int hash;
-                BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, e->key, 0);
-                BSTScatterTableKernel_SetAt_BSClothExtraData_2(table, table->entries, hash, e);
+                BSCRC32_GenerateCRC_uint64(&hash, e->key, 0);
+                BSTScatterTableKernel_SetAt_hkRefPtr_hkaSkeleton_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(table, table->entries, hash, e);
             }
             ++e;
         }
@@ -1726,10 +3531,10 @@ void BSTScatterTableBase_Rehash_BSClothExtraData(Table_BSTScatterTableBase_Rehas
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
     }
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_BSClothExtraData
+}   // namespace ns_BSTScatterTableBase_Rehash_hkRefPtr
 
 // @f4 0x141daa5c0
-namespace ns_BSTObjectArena_RemoveHeadPage_BSClothExtraData {
+namespace ns_BSTObjectArena_RemoveHeadPage_BSClothUtils {
 // Scrap-arena page. The link / cell pointer sits at offset 0x500.
 struct ClothArenaPage
 {
@@ -1756,7 +3561,7 @@ struct ClothObjectArena
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(ClothObjectArena* arena, ClothArenaPage* page);
 
 // BSTObjectArena<BSClothUtils::BSInstantiationUtil::Mesh, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage  // src: PDB 1.10.155
-void BSTObjectArena_RemoveHeadPage_BSClothExtraData(ClothObjectArena* arena, bool abFreeMemory)
+void BSTObjectArena_RemoveHeadPage_BSClothUtils(ClothObjectArena* arena, bool abFreeMemory)
 {
     ClothArenaPage** headSlot = &arena->pHead;
     ClothArenaPage* head = arena->pHead;
@@ -1787,7 +3592,7 @@ void BSTObjectArena_RemoveHeadPage_BSClothExtraData(ClothObjectArena* arena, boo
         arena->pAvail = previousHead;
     }
 }
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_BSClothExtraData
+}   // namespace ns_BSTObjectArena_RemoveHeadPage_BSClothUtils
 
 // @f4 0x141daa640
 namespace ns_BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_SetAllocSize {
@@ -1809,7 +3614,7 @@ void Array::BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_SetAllocSize(ui
 }   // namespace ns_BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_SetAllocSize
 
 // @f4 0x141daa680
-namespace ns_BSTScatterTableKernel_SetAt_BSClothExtraData_2 {
+namespace ns_BSTScatterTableKernel_SetAt_hkRefPtr_hkaSkeleton_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
 struct SetEntry
 {
     uint64_t key;
@@ -1825,7 +3630,7 @@ struct SetTable
     SetEntry* chainEnd;
 };
 
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t key, uint32_t seed);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 {
@@ -1844,7 +3649,7 @@ inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 }
 
 // Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_BSClothExtraData_2(SetTable* table, SetEntry* entries, uint32_t hash, const SetEntry* value)
+bool BSTScatterTableKernel_SetAt_hkRefPtr_hkaSkeleton_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(SetTable* table, SetEntry* entries, uint32_t hash, const SetEntry* value)
 {
     if (entries) {
     SetEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
@@ -1856,7 +3661,7 @@ bool BSTScatterTableKernel_SetAt_BSClothExtraData_2(SetTable* table, SetEntry* e
     }
     SetEntry* freeEntry = GetFreeEntry(table, entries);
     uint32_t residentHash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&residentHash, bucket->key, 0);
+    BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
     SetEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
     if (bucket == home) {
         memcpy_s(freeEntry, sizeof(*freeEntry), value, sizeof(*value));
@@ -1875,10 +3680,10 @@ bool BSTScatterTableKernel_SetAt_BSClothExtraData_2(SetTable* table, SetEntry* e
     }
     return false;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSClothExtraData_2
+}   // namespace ns_BSTScatterTableKernel_SetAt_hkRefPtr_hkaSkeleton_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator
 
 // @f4 0x141daa820
-namespace ns_BSTScatterTableBase_SetAtImpl_hkRefPtr_hkaSkeleton_hkRefPtr_hkaSkeleton {
+namespace ns_BSTScatterTableBase_SetAtImpl_hkRefPtr_hkaSkeleton_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
 struct HashMap
 {
     uint64_t unk00;
@@ -1888,20 +3693,20 @@ struct HashMap
     void* entries;  // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BSClothExtraData(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_BSClothExtraData(HashMap* map);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_hkRefPtr_hkaSkeleton_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
+void BSTScatterTableBase_Rehash_hkRefPtr(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_hkRefPtr_hkaSkeleton_hkRefPtr_hkaSkeleton(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_hkRefPtr_hkaSkeleton_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(HashMap* map, void** key, void** value)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSClothExtraData(map, map->entries, keyHash, key, value, &result))
-        BSTScatterTableBase_Rehash_BSClothExtraData(map);
+    while (!BSTScatterTableKernel_SetAt_hkRefPtr_hkaSkeleton_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
+        BSTScatterTableBase_Rehash_hkRefPtr(map);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_hkRefPtr_hkaSkeleton_hkRefPtr_hkaSkeleton
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_hkRefPtr_hkaSkeleton_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator
 
 // @f4 0x141daa8c0
 namespace ns_BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_SetSize {
@@ -2019,7 +3824,7 @@ bool BSTArraySetSize::SetSize(uint32_t newSize) {
 }   // namespace ns_BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_SetSize
 
 // @f4 0x141daab80
-namespace ns_BSTObjectArena_hkRefPtr_hclClothData_BSTObjectArenaScrapAlloc_32_begin_BSClothExtraData {
+namespace ns_BSTObjectArena_hkRefPtr_hclClothData_BSTObjectArenaScrapAlloc_32_begin {
 struct StreamBlock
 {
     uint8_t bytes[256];
@@ -2064,28 +3869,28 @@ struct StreamReader
         return cursor;
     }
 
-    StreamCursor BSTObjectArena_hkRefPtr_hclClothData_BSTObjectArenaScrapAlloc_32_begin_BSClothExtraData() const;
+    StreamCursor BSTObjectArena_hkRefPtr_hclClothData_BSTObjectArenaScrapAlloc_32_begin() const;
 };
 
-StreamCursor StreamReader::BSTObjectArena_hkRefPtr_hclClothData_BSTObjectArenaScrapAlloc_32_begin_BSClothExtraData() const
+StreamCursor StreamReader::BSTObjectArena_hkRefPtr_hclClothData_BSTObjectArenaScrapAlloc_32_begin() const
 {
     return limit == position
         ? StreamCursor(GetContinuation(), 0)
         : StreamCursor(source ? limit : 0, source);
 }
-}   // namespace ns_BSTObjectArena_hkRefPtr_hclClothData_BSTObjectArenaScrapAlloc_32_begin_BSClothExtraData
+}   // namespace ns_BSTObjectArena_hkRefPtr_hclClothData_BSTObjectArenaScrapAlloc_32_begin
 
 // @f4 0x141daace0
-namespace ns_hkArray_pushBack_hkRootLevelContainer_NamedVariant {
+namespace ns_hkArray_pushBack_hkRootLevelContainer {
 extern uint8_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*, void*, int) throw();
-void hkStringPtr_ctor_hkStringPtr(void*, const void*) throw();
+void hkStringPtr_ctor_2(void*, const void*) throw();
 
 struct hkStringPtr {
     void* m_stringAndFlag;
 
     hkStringPtr(const hkStringPtr& other) throw() {
-        hkStringPtr_ctor_hkStringPtr(this, &other);
+        hkStringPtr_ctor_2(this, &other);
     }
 };
 
@@ -2149,7 +3954,66 @@ void hkArray::pushBack(const NamedVariant& e)
     new (&m_data[m_size]) NamedVariant(e);
     m_size++;
 }
-}   // namespace ns_hkArray_pushBack_hkRootLevelContainer_NamedVariant
+}   // namespace ns_hkArray_pushBack_hkRootLevelContainer
+
+// @f4 0x142af7ed0
+namespace ns_init_BSClothExtraData_ExtraDataStr {
+class BSFixedString;
+
+extern BSFixedString BSClothExtraData_ExtraDataStr;
+extern BSFixedString* BSFixedString_ctor_char(BSFixedString* string, const char* text);
+extern int atexit_atonexit(void (*callback)());
+extern void atexit_BSClothExtraData_ExtraDataStr();
+
+// src: The initializer's string literal supplies the name.
+void InitializeCEDFixedString()
+{
+    BSFixedString_ctor_char(&BSClothExtraData_ExtraDataStr, "CED");
+    atexit_atonexit(atexit_BSClothExtraData_ExtraDataStr);
+}
+}   // namespace ns_init_BSClothExtraData_ExtraDataStr
+
+// @f4 0x142af7f00
+namespace ns_init_BSClothExtraData_ms_RTTI {
+struct TypeRegistration;
+struct TypeInfo;
+extern TypeRegistration BSClothExtraData_ms_RTTI;
+extern TypeInfo NiExtraData_ms_RTTI;
+void NiRTTI_ctor(TypeRegistration* registration, const char* name, TypeInfo* info);
+
+// Registers the BSClothExtraData type by name.  src: STRING "BSClothExtraData"
+void init_BSClothExtraData_ms_RTTI()
+{
+    NiRTTI_ctor(&BSClothExtraData_ms_RTTI, "BSClothExtraData", &NiExtraData_ms_RTTI);
+}
+}   // namespace ns_init_BSClothExtraData_ms_RTTI
+
+// @f4 0x142af7f20
+namespace ns_init_bhkConvert_fBS2HkScaleSC_BSClothExtraData {
+extern float fHk2BSScaleSC_BSClothExtraData;
+extern float fBS2HkScaleSC_BSClothExtraData;
+
+// Derives one global setting from another at startup.
+void init_bhkConvert_fBS2HkScaleSC_BSClothExtraData()
+{
+    fBS2HkScaleSC_BSClothExtraData = 1.0f / fHk2BSScaleSC_BSClothExtraData;
+}
+}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BSClothExtraData
+
+// @f4 0x142af7f40
+namespace ns_init_bhkConvert_vBS2HkScaleSC_BSClothExtraData {
+extern float fBS2HkScaleSC_BSClothExtraData;
+extern float vBS2HkScaleSC_BSClothExtraData;
+extern float vBS2HkScaleSC_m128_f32_1_BSClothExtraData;
+extern float vBS2HkScaleSC_m128_f32_2_BSClothExtraData;
+
+void init_bhkConvert_vBS2HkScaleSC_BSClothExtraData()
+{
+	vBS2HkScaleSC_BSClothExtraData = fBS2HkScaleSC_BSClothExtraData;
+	vBS2HkScaleSC_m128_f32_1_BSClothExtraData = fBS2HkScaleSC_BSClothExtraData;
+	vBS2HkScaleSC_m128_f32_2_BSClothExtraData = fBS2HkScaleSC_BSClothExtraData;
+}
+}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BSClothExtraData
 
 // @f4 0x142c00110
 namespace ns_atexit_BSClothExtraData_ExtraDataStr {

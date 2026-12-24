@@ -1,9 +1,13 @@
 // Functions of Havok/cloth/cloth/operator/updatevertexframes/hclUpdateSomeVertexFramesOperatorCpu in the original source (src: PDB 1.10.155).
+#define HKVOLATILE_SPECIAL_MEMBERS
+#define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include <intrin.h>
+#include "havok_base.h"
 
 // @f4 0x141e2f830
-namespace ns_hclUpdateSomeVertexFramesOperator_ctor_void {
+namespace ns_hclUpdateSomeVertexFramesOperator_ctor_hclUpdateSomeVertexFramesOperatorCpu {
 extern "C" {
 extern void* hclOperator_vftable[];
 extern void* hclUpdateSomeVertexFramesOperator_vftable[];
@@ -96,7 +100,7 @@ void* hclUpdateSomeVertexFramesOperator_ctor(Object* apArg1)
     hkStringPtr_operator_assign_char(&apArg1->m10, "Update Some Vertex Frames");
     return apArg1;
 }
-}   // namespace ns_hclUpdateSomeVertexFramesOperator_ctor_void
+}   // namespace ns_hclUpdateSomeVertexFramesOperator_ctor_hclUpdateSomeVertexFramesOperatorCpu
 
 // @f4 0x141e2f940
 namespace ns_hclUpdateSomeVertexFramesOperator_spuElfsSupported {
@@ -297,17 +301,17 @@ struct Operator
     uint8_t dualOutput;
 };
 
-void hclUpdateSomeVertexFramesOperator_execute_N_hclUpdateSomeVertexFramesOperatorCpu_2(Operator* op, Object* buffer);
-void hclUpdateSomeVertexFramesOperator_execute_N_hclUpdateSomeVertexFramesOperatorCpu(Operator* op, Object* buffer);
-void hclUpdateSomeVertexFramesOperator_execute_TB_hclUpdateSomeVertexFramesOperatorCpu(Operator* op, Object* buffer);
-void hclUpdateSomeVertexFramesOperator_execute_TB_hclUpdateSomeVertexFramesOperatorCpu_4(Operator* op, Object* buffer);
-void hclUpdateSomeVertexFramesOperator_execute_TB_hclUpdateSomeVertexFramesOperatorCpu_5(Operator* op, Object* buffer);
-void hclUpdateSomeVertexFramesOperator_execute_TB_hclUpdateSomeVertexFramesOperatorCpu_2(Operator* op, Object* buffer);
-void hclUpdateSomeVertexFramesOperator_execute_TB_hclUpdateSomeVertexFramesOperatorCpu_3(Operator* op, Object* buffer);
-void hclUpdateSomeVertexFramesOperator_execute_T_hclUpdateSomeVertexFramesOperatorCpu(Operator* op, Object* buffer);
-void hclUpdateSomeVertexFramesOperator_execute_T_hclUpdateSomeVertexFramesOperatorCpu_4(Operator* op, Object* buffer);
-void hclUpdateSomeVertexFramesOperator_execute_T_hclUpdateSomeVertexFramesOperatorCpu_2(Operator* op, Object* buffer);
-void hclUpdateSomeVertexFramesOperator_execute_T_hclUpdateSomeVertexFramesOperatorCpu_3(Operator* op, Object* buffer);
+void hclUpdateSomeVertexFramesOperator_execute_N_SimdVertexFrameUpdateInput(Operator* op, Object* buffer);
+void hclUpdateSomeVertexFramesOperator_execute_N_FloatVertexFrameUpdateInput(Operator* op, Object* buffer);
+void hclUpdateSomeVertexFramesOperator_execute_TB_FloatVertexFrameUpdateInput(Operator* op, Object* buffer);
+void hclUpdateSomeVertexFramesOperator_execute_TB_SimdVertexFrameUpdateInput(Operator* op, Object* buffer);
+void hclUpdateSomeVertexFramesOperator_execute_TB_FloatVertexFrameUpdateInput_SimdVertexFrameUpdateOutput(Operator* op, Object* buffer);
+void hclUpdateSomeVertexFramesOperator_execute_TB_SimdVertexFrameUpdateInput_FloatVertexFrameUpdateOutput(Operator* op, Object* buffer);
+void hclUpdateSomeVertexFramesOperator_execute_TB_SimdVertexFrameUpdateInput_SimdVertexFrameUpdateOutput(Operator* op, Object* buffer);
+void hclUpdateSomeVertexFramesOperator_execute_T_FloatVertexFrameUpdateInput_FloatVertexFrameUpdateOutput(Operator* op, Object* buffer);
+void hclUpdateSomeVertexFramesOperator_execute_T_SimdVertexFrameUpdateInput_FloatVertexFrameUpdateInput(Operator* op, Object* buffer);
+void hclUpdateSomeVertexFramesOperator_execute_T_SimdVertexFrameUpdateInput_FloatVertexFrameUpdateOutput(Operator* op, Object* buffer);
+void hclUpdateSomeVertexFramesOperator_execute_T_SimdVertexFrameUpdateOutput(Operator* op, Object* buffer);
 
 static inline uint8_t AppendFlag(uint8_t index, uint8_t flag)
 {
@@ -324,10 +328,10 @@ void hclUpdateSomeVertexFramesOperator_executeCpu(Operator* op, Object* buffer)
         uint8_t index = AppendFlag(simdA, simdB);
         switch (index)
         {
-        case 0: hclUpdateSomeVertexFramesOperator_execute_N_hclUpdateSomeVertexFramesOperatorCpu(op, buffer); break;
-        case 1: hclUpdateSomeVertexFramesOperator_execute_N_hclUpdateSomeVertexFramesOperatorCpu(op, buffer); break;
-        case 2: hclUpdateSomeVertexFramesOperator_execute_N_hclUpdateSomeVertexFramesOperatorCpu(op, buffer); break;
-        case 3: hclUpdateSomeVertexFramesOperator_execute_N_hclUpdateSomeVertexFramesOperatorCpu_2(op, buffer); break;
+        case 0: hclUpdateSomeVertexFramesOperator_execute_N_FloatVertexFrameUpdateInput(op, buffer); break;
+        case 1: hclUpdateSomeVertexFramesOperator_execute_N_FloatVertexFrameUpdateInput(op, buffer); break;
+        case 2: hclUpdateSomeVertexFramesOperator_execute_N_FloatVertexFrameUpdateInput(op, buffer); break;
+        case 3: hclUpdateSomeVertexFramesOperator_execute_N_SimdVertexFrameUpdateInput(op, buffer); break;
         }
     }
 
@@ -345,19 +349,19 @@ void hclUpdateSomeVertexFramesOperator_executeCpu(Operator* op, Object* buffer)
         switch (index)
         {
         case 0: case 1: case 2: case 3: case 4: case 5: case 6: case 7:
-            hclUpdateSomeVertexFramesOperator_execute_TB_hclUpdateSomeVertexFramesOperatorCpu(op, buffer);
+            hclUpdateSomeVertexFramesOperator_execute_TB_FloatVertexFrameUpdateInput(op, buffer);
             break;
         case 8: case 9: case 10:
-            hclUpdateSomeVertexFramesOperator_execute_TB_hclUpdateSomeVertexFramesOperatorCpu_4(op, buffer);
+            hclUpdateSomeVertexFramesOperator_execute_TB_SimdVertexFrameUpdateInput(op, buffer);
             break;
         case 11:
-            hclUpdateSomeVertexFramesOperator_execute_TB_hclUpdateSomeVertexFramesOperatorCpu_5(op, buffer);
+            hclUpdateSomeVertexFramesOperator_execute_TB_FloatVertexFrameUpdateInput_SimdVertexFrameUpdateOutput(op, buffer);
             break;
         case 12: case 13: case 14:
-            hclUpdateSomeVertexFramesOperator_execute_TB_hclUpdateSomeVertexFramesOperatorCpu_2(op, buffer);
+            hclUpdateSomeVertexFramesOperator_execute_TB_SimdVertexFrameUpdateInput_FloatVertexFrameUpdateOutput(op, buffer);
             break;
         case 15:
-            hclUpdateSomeVertexFramesOperator_execute_TB_hclUpdateSomeVertexFramesOperatorCpu_3(op, buffer);
+            hclUpdateSomeVertexFramesOperator_execute_TB_SimdVertexFrameUpdateInput_SimdVertexFrameUpdateOutput(op, buffer);
             break;
         }
     }
@@ -369,16 +373,16 @@ void hclUpdateSomeVertexFramesOperator_executeCpu(Operator* op, Object* buffer)
         switch (index)
         {
         case 0: case 1: case 2: case 3:
-            hclUpdateSomeVertexFramesOperator_execute_T_hclUpdateSomeVertexFramesOperatorCpu(op, buffer);
+            hclUpdateSomeVertexFramesOperator_execute_T_FloatVertexFrameUpdateInput_FloatVertexFrameUpdateOutput(op, buffer);
             break;
         case 4: case 5:
-            hclUpdateSomeVertexFramesOperator_execute_T_hclUpdateSomeVertexFramesOperatorCpu_4(op, buffer);
+            hclUpdateSomeVertexFramesOperator_execute_T_SimdVertexFrameUpdateInput_FloatVertexFrameUpdateInput(op, buffer);
             break;
         case 6:
-            hclUpdateSomeVertexFramesOperator_execute_T_hclUpdateSomeVertexFramesOperatorCpu_2(op, buffer);
+            hclUpdateSomeVertexFramesOperator_execute_T_SimdVertexFrameUpdateInput_FloatVertexFrameUpdateOutput(op, buffer);
             break;
         case 7:
-            hclUpdateSomeVertexFramesOperator_execute_T_hclUpdateSomeVertexFramesOperatorCpu_3(op, buffer);
+            hclUpdateSomeVertexFramesOperator_execute_T_SimdVertexFrameUpdateOutput(op, buffer);
             break;
         }
     }
@@ -431,3 +435,1537 @@ void hclNormalsFlipper::flip_8_normals(hkUint8 byte_flip, hkVector4f& N0, hkVect
     N7.mul(f7);
 }
 }   // namespace ns_hclNormalsFlipper_flip_8_normals_hclUpdateSomeVertexFramesOperatorCpu
+
+// @f4 0x141e31d90
+#pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+namespace ns_hclUpdateSomeVertexFramesOperator_execute_T_FloatVertexFrameUpdateInput_FloatVertexFrameUpdateOutput {
+#define HK_DISABLE_MATH_CONSTRUCTORS
+#define HKVOLATILE_SPECIAL_MEMBERS
+
+class hkMonitorStream
+{
+public:
+    struct Command
+    {
+        const char* m_commandAndMonitor;
+    };
+
+    struct TimerCommand : public Command
+    {
+        hkUint32 m_time0;
+        hkUint32 m_time1;
+
+        __forceinline void setTime()
+        {
+            m_time0 = static_cast<hkUint32>(__rdtsc());
+        }
+    };
+
+    char* m_start;
+    char* m_end;
+    char* m_capacity;
+    char* m_capacityMinus16;
+    hkBool m_isBufferAllocatedOnTheHeap;
+
+    static __forceinline hkMonitorStream& getInstance();
+
+    __forceinline hkBool memoryAvailable() const
+    {
+        return m_end < m_capacityMinus16;
+    }
+
+    __forceinline void* expandby(int size)
+    {
+        void* h = m_end;
+        m_end = m_end + size;
+        return h;
+    }
+};
+
+extern hkThreadLocalData<hkMonitorStream*> hkMonitorStream__m_instance;
+
+__forceinline hkMonitorStream& hkMonitorStream::getInstance()
+{
+    return *hkMonitorStream__m_instance.getData();
+}
+
+static __forceinline void hkTimerBegin(const char* name)
+{
+    hkMonitorStream& mStream = hkMonitorStream::getInstance();
+    if (mStream.memoryAvailable())
+    {
+        hkMonitorStream::TimerCommand* h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.m_end);
+        h->m_commandAndMonitor = name;
+        h->setTime();
+        mStream.m_end = reinterpret_cast<char*>(h + 1);
+    }
+}
+
+static __forceinline void hkTimerEnd()
+{
+    hkMonitorStream& mStream = hkMonitorStream::getInstance();
+    if (mStream.memoryAvailable())
+    {
+        hkMonitorStream::TimerCommand* h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.m_end);
+        h->m_commandAndMonitor = "Et";
+        h->setTime();
+        mStream.m_end = reinterpret_cast<char*>(h + 1);
+    }
+}
+
+struct hclVectorBuffer
+{
+    void* m_bufferStart;
+    hkUint32 m_numElements;
+    hkUint8 m_stride;
+    hkUint32 m_flags;
+};
+
+struct hclTriangleBuffer
+{
+    void* m_bufferStart;
+    hkUint32 m_numElements;
+    hkUint8 m_stride;
+};
+
+class hclBuffer : public hkReferencedObject
+{
+public:
+    hclVectorBuffer m_positions;
+    hclTriangleBuffer m_triangles;
+    hclVectorBuffer m_normals;
+    hclVectorBuffer m_tangents;
+    hclVectorBuffer m_biTangents;
+    hkMatrix4f m_worldFromMesh;
+    hkMatrix4f m_meshFromWorld;
+    hkUint32 m_currentShadowIndex;
+};
+static_assert(sizeof(hclBuffer) == 272, "hclBuffer size");
+
+class FloatVertexFrameUpdateInput
+{
+public:
+    static __forceinline hkVector4f get(const hclVectorBuffer& buf, int idx)
+    {
+        hkVector4f v;
+        v.load<4, HK_IO_NATIVE_ALIGNED>(reinterpret_cast<const hkFloat32*>(
+            reinterpret_cast<const hkUint8*>(buf.m_bufferStart) + idx * buf.m_stride));
+        return v;
+    }
+};
+
+class FloatVertexFrameUpdateOutput
+{
+public:
+    static __forceinline void set(const hclVectorBuffer& buf, int idx, hkVector4fParameter v)
+    {
+        v.store<3>(reinterpret_cast<hkFloat32*>(
+            reinterpret_cast<hkUint8*>(buf.m_bufferStart) + idx * buf.m_stride));
+    }
+};
+
+class hclOperator : public hkReferencedObject
+{
+public:
+    const char* m_name;
+    hkUint32 m_type;
+};
+static_assert(sizeof(hclOperator) == 32, "hclOperator size");
+
+class hclUpdateSomeVertexFramesOperator : public hclOperator
+{
+public:
+    struct Triangle
+    {
+        hkUint16 m_indices[3];
+    };
+
+    hkArray<Triangle> m_involvedTriangles;
+    hkArray<hkUint16> m_involvedVertices;
+    hkArray<hkUint16> m_selectionVertexToInvolvedVertex;
+    hkArray<hkUint16> m_involvedVertexToNormalID;
+    hkArray<hkUint8> m_triangleFlips;
+    hkArray<hkUint16> m_referenceVertices;
+    hkArray<hkFloat32> m_tangentEdgeCosAngle;
+    hkArray<hkFloat32> m_tangentEdgeSinAngle;
+    hkArray<hkFloat32> m_biTangentFlip;
+    hkUint32 m_bufferIdx;
+    hkUint32 m_numUniqueNormalIDs;
+    hkBool m_updateNormals;
+    hkBool m_updateTangents;
+    hkBool m_updateBiTangents;
+
+protected:
+    template <typename PosInput, typename NormInput, typename TanOutput>
+    void _execute_T(hclBuffer& meshInOut) const;
+};
+static_assert(sizeof(hclUpdateSomeVertexFramesOperator) == 0xc0, "hclUpdateSomeVertexFramesOperator size");
+
+// src: PC_PDB_2019 0x141e31d90
+template <typename PosInput, typename NormInput, typename TanOutput>
+void hclUpdateSomeVertexFramesOperator::_execute_T(hclBuffer& meshInOut) const
+{
+    hkTimerBegin("TtUpdate Some Vertex Frames (T)");
+
+    hclVectorBuffer positionsPlug = meshInOut.m_positions;
+    hclVectorBuffer normalsPlug = meshInOut.m_normals;
+    hclVectorBuffer tangentsPlug = meshInOut.m_tangents;
+
+    const int numVertices = m_selectionVertexToInvolvedVertex.getSize();
+    const int numGroups = numVertices / 4;
+    int currentIdx = 0;
+    for (int g = 0; g < numGroups; ++g)
+    {
+        const int i = currentIdx;
+        const hkUint16 v0 = m_involvedVertices[m_selectionVertexToInvolvedVertex[i + 0]];
+        const hkUint16 v1 = m_involvedVertices[m_selectionVertexToInvolvedVertex[i + 1]];
+        const hkUint16 v2 = m_involvedVertices[m_selectionVertexToInvolvedVertex[i + 2]];
+        const hkUint16 v3 = m_involvedVertices[m_selectionVertexToInvolvedVertex[i + 3]];
+
+        const hkVector4f n0 = NormInput::get(normalsPlug, v0);
+        const hkVector4f n1 = NormInput::get(normalsPlug, v1);
+        const hkVector4f n2 = NormInput::get(normalsPlug, v2);
+        const hkVector4f n3 = NormInput::get(normalsPlug, v3);
+
+        const hkVector4f p0 = PosInput::get(positionsPlug, v0);
+        const hkVector4f p1 = PosInput::get(positionsPlug, v1);
+        const hkVector4f p2 = PosInput::get(positionsPlug, v2);
+        const hkVector4f p3 = PosInput::get(positionsPlug, v3);
+
+        const hkUint16 ref0 = m_referenceVertices[currentIdx + 0];
+        const hkUint16 ref1 = m_referenceVertices[currentIdx + 1];
+        const hkUint16 ref2 = m_referenceVertices[currentIdx + 2];
+        const hkUint16 ref3 = m_referenceVertices[currentIdx + 3];
+
+        const hkVector4f r0 = PosInput::get(positionsPlug, ref0);
+        const hkVector4f r1 = PosInput::get(positionsPlug, ref1);
+        const hkVector4f r2 = PosInput::get(positionsPlug, ref2);
+        const hkVector4f r3 = PosInput::get(positionsPlug, ref3);
+
+        hkVector4f e0, e1, e2, e3;
+        e0.setSub(r0, p0);
+        e1.setSub(r1, p1);
+        e2.setSub(r2, p2);
+        e3.setSub(r3, p3);
+
+        hkVector4f u0, u1, u2, u3;
+        const hkFloat32 f0 = n0.dot<3>(e0); u0.setSubMul(e0, n0, hkSimdFloat32(f0));
+        const hkFloat32 f1 = n1.dot<3>(e1); u1.setSubMul(e1, n1, hkSimdFloat32(f1));
+        const hkFloat32 f2 = n2.dot<3>(e2); u2.setSubMul(e2, n2, hkSimdFloat32(f2));
+        const hkFloat32 f3 = n3.dot<3>(e3); u3.setSubMul(e3, n3, hkSimdFloat32(f3));
+
+        u0.fastNormalize3();
+        u1.fastNormalize3();
+        u2.fastNormalize3();
+        u3.fastNormalize3();
+
+        hkVector4f t0, t1, t2, t3;
+        t0.setCross(n0, u0);
+        t1.setCross(n1, u1);
+        t2.setCross(n2, u2);
+        t3.setCross(n3, u3);
+        t0.mul(hkSimdFloat32(m_tangentEdgeSinAngle[i + 0]));
+        t0.addMul(hkSimdFloat32(m_tangentEdgeCosAngle[currentIdx + 0]), u0);
+        t1.mul(hkSimdFloat32(m_tangentEdgeSinAngle[i + 1]));
+        t1.addMul(hkSimdFloat32(m_tangentEdgeCosAngle[currentIdx + 1]), u1);
+        t2.mul(hkSimdFloat32(m_tangentEdgeSinAngle[i + 2]));
+        t2.addMul(hkSimdFloat32(m_tangentEdgeCosAngle[currentIdx + 2]), u2);
+        t3.mul(hkSimdFloat32(m_tangentEdgeSinAngle[i + 3]));
+        t3.addMul(hkSimdFloat32(m_tangentEdgeCosAngle[currentIdx + 3]), u3);
+
+        TanOutput::set(tangentsPlug, v0, t0);
+        TanOutput::set(tangentsPlug, v1, t1);
+        TanOutput::set(tangentsPlug, v2, t2);
+        TanOutput::set(tangentsPlug, v3, t3);
+        currentIdx += 4;
+    }
+
+    const hkUint8 numRemainder = static_cast<hkUint8>(static_cast<hkUint8>(m_selectionVertexToInvolvedVertex.getSize()) % 4);
+    for (hkUint8 r = 0; r < numRemainder; ++r)
+    {
+        const int v = m_involvedVertices[m_selectionVertexToInvolvedVertex[currentIdx]];
+        const hkVector4f n = NormInput::get(normalsPlug, v);
+        const hkUint16 ref = m_referenceVertices[currentIdx];
+        const hkVector4f p = PosInput::get(positionsPlug, v);
+        const hkVector4f refPos = PosInput::get(positionsPlug, ref);
+        hkVector4f e;
+        e.setSub(refPos, p);
+
+        hkVector4f u;
+        const hkFloat32 f = n.dot<3>(e); u.setSubMul(e, n, hkSimdFloat32(f));
+        u.fastNormalize3();
+
+        hkVector4f t;
+        t.setCross(n, u);
+        t.mul(hkSimdFloat32(m_tangentEdgeSinAngle[currentIdx]));
+        t.addMul(hkSimdFloat32(m_tangentEdgeCosAngle[currentIdx]), u);
+
+        TanOutput::set(tangentsPlug, v, t);
+        ++currentIdx;
+    }
+
+    hkTimerEnd();
+}
+
+template void hclUpdateSomeVertexFramesOperator::_execute_T<FloatVertexFrameUpdateInput, FloatVertexFrameUpdateInput, FloatVertexFrameUpdateOutput>(hclBuffer& meshInOut) const;
+}   // namespace ns_hclUpdateSomeVertexFramesOperator_execute_T_FloatVertexFrameUpdateInput_FloatVertexFrameUpdateOutput
+#pragma pop_macro("HKVOLATILE_SPECIAL_MEMBERS")
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+
+// @f4 0x141e333f0
+namespace ns_hclUpdateSomeVertexFramesOperator_execute_T_SimdVertexFrameUpdateInput_FloatVertexFrameUpdateInput {
+extern unsigned long hkMonitorStream_m_instance;
+extern const char str_Et[];
+struct hkMonitorStream {
+    struct Command {
+        const char *m_commandAndMonitor;
+    };
+    struct TimerCommand : Command {
+        unsigned m_time0, m_time1;
+    };
+    char *m_start;
+    TimerCommand *m_end;
+    char *m_capacity;
+    TimerCommand *m_capacityMinus16;
+    void timer(const char *name) {
+        TimerCommand *entry = m_end;
+        if (entry < m_capacityMinus16) {
+            entry->m_commandAndMonitor = name;
+            entry->m_time0 = static_cast<unsigned>(__rdtsc());
+            m_end = entry + 1;
+        }
+    }
+    static hkMonitorStream &getInstance() {
+        return *static_cast<hkMonitorStream *>(TlsGetValue(hkMonitorStream_m_instance));
+    }
+};
+struct hclVectorBuffer {
+    void *m_bufferStart;
+    unsigned m_numElements;
+    unsigned char m_stride;
+    unsigned m_flags;
+    const void *simdAddress(hkUlong vertex) const {
+        return static_cast<const char *>(m_bufferStart) + vertex * m_stride;
+    }
+    void *writeAddress(int vertex) const { return static_cast<char *>(m_bufferStart) + vertex * m_stride; }
+};
+struct hclTriangleBuffer {
+    const void *m_bufferStart;
+    unsigned m_numElements;
+    unsigned char m_stride;
+    hkBool m_use16BitsIndices;
+};
+class hclBuffer : public hkReferencedObject {
+  public:
+    hclVectorBuffer m_positions;
+    hclTriangleBuffer m_triangles;
+    hclVectorBuffer m_normals, m_tangents;
+};
+enum hclOperatorType {};
+class hclOperator : public hkReferencedObject {
+  protected:
+    hkStringPtr m_name;
+    hkEnum<hclOperatorType, unsigned> m_type;
+};
+class SimdVertexFrameUpdateInput {
+  public:
+    static __forceinline const hkVector4f &read(const hclVectorBuffer &buffer, unsigned vertex) {
+        return *reinterpret_cast<const hkVector4f *>(buffer.simdAddress(vertex));
+    }
+};
+class FloatVertexFrameUpdateInput {
+  public:
+    static __forceinline hkVector4f read(const hclVectorBuffer &buffer, int vertex) {
+        const char *start = static_cast<const char *>(buffer.m_bufferStart);
+        hkVector4f normal;
+        normal.load<4, HK_IO_NATIVE_ALIGNED>(
+            reinterpret_cast<const float *>(start + vertex * buffer.m_stride));
+        return normal;
+    }
+};
+class FloatVertexFrameUpdateOutput {
+  public:
+    static __forceinline void write(const hclVectorBuffer &buffer, int vertex, const hkVector4f &tangent) {
+        void *dst = buffer.writeAddress(vertex);
+        tangent.store<3, HK_IO_NATIVE_ALIGNED>(reinterpret_cast<float *>(dst));
+    }
+};
+class hclUpdateSomeVertexFramesOperator : public hclOperator {
+  protected:
+    struct Triangle {
+        hkUint16 m_indices[3];
+    };
+    hkArray<Triangle> m_involvedTriangles;
+    hkArray<hkUint16> m_involvedVertices, m_selectionVertexToInvolvedVertex, m_involvedVertexToNormalID;
+    hkArray<hkUint8> m_triangleFlips;
+    hkArray<hkUint16> m_referenceVertices;
+    hkArray<float> m_tangentEdgeCosAngle, m_tangentEdgeSinAngle, m_biTangentFlip;
+    hkUint32 m_bufferIdx, m_numUniqueNormalIDs;
+    hkBool m_updateNormals, m_updateTangents, m_updateBiTangents;
+    __forceinline void rotateTangent(hkVector4f &tangent, const hkVector4f &edge, hkLong index) const {
+        const hkSimdFloat32 sine = hkSimdFloat32::convert(_mm_set1_ps(m_tangentEdgeSinAngle.begin()[index]));
+        const hkSimdFloat32 cosine =
+            hkSimdFloat32::convert(_mm_set1_ps(m_tangentEdgeCosAngle.begin()[index]));
+        tangent.mul(sine);
+        tangent.addMul(edge, cosine);
+    }
+    template <class Position, class Normal, class Tangent> void _execute_T(hclBuffer &meshInOut) const;
+};
+
+static __forceinline void projectOntoPlane(hkVector4f &edge, const hkVector4f &normal) {
+    hkVector4f projection;
+    projection.setDot<3>(edge, normal);
+    edge.subMul(normal, hkSimdFloat32::fromFloat(projection(0)));
+}
+
+// src: PC_PDB_2019 0x141e333f0
+template <class Position, class Normal, class Tangent>
+void hclUpdateSomeVertexFramesOperator::_execute_T(hclBuffer &meshInOut) const {
+    hkMonitorStream::getInstance().timer("TtUpdate Some Vertex Frames (T)");
+    const hclVectorBuffer positionsPlug = meshInOut.m_positions;
+    const hclVectorBuffer normalsPlug = meshInOut.m_normals;
+    const hclVectorBuffer tangentsPlug = meshInOut.m_tangents;
+    int i = 0;
+    const int count = m_selectionVertexToInvolvedVertex.getSize();
+    const int groups = count / 4;
+    for (int group = 0; group < groups; ++group, i += 4) {
+        const hkUint16 *selectionMap = m_selectionVertexToInvolvedVertex.begin();
+        const hkLong start = i;
+        const hkLong second = start + 1, third = start + 2, fourth = start + 3;
+        hkVector4f edge0, edge1, edge2, edge3, tangent0, tangent1, tangent2, tangent3;
+        const hkUint16 vertex0 = m_involvedVertices[selectionMap[start]];
+        const hkUint16 vertex1 = m_involvedVertices[selectionMap[second]];
+        const hkUint16 vertex2 = m_involvedVertices[selectionMap[third]];
+        const hkUint16 vertex3 = m_involvedVertices[selectionMap[fourth]];
+        hkVector4f normal0 = Normal::read(normalsPlug, vertex0);
+        hkVector4f normal1 = Normal::read(normalsPlug, vertex1);
+        hkVector4f normal2 = Normal::read(normalsPlug, vertex2);
+        hkVector4f normal3 = Normal::read(normalsPlug, vertex3);
+        edge0.setSub(Position::read(positionsPlug, m_referenceVertices.begin()[start]),
+                     Position::read(positionsPlug, vertex0));
+        edge1.setSub(Position::read(positionsPlug, m_referenceVertices.begin()[second]),
+                     Position::read(positionsPlug, vertex1));
+        edge2.setSub(Position::read(positionsPlug, m_referenceVertices.begin()[third]),
+                     Position::read(positionsPlug, vertex2));
+        edge3.setSub(Position::read(positionsPlug, m_referenceVertices.begin()[fourth]),
+                     Position::read(positionsPlug, vertex3));
+        projectOntoPlane(edge0, normal0);
+        projectOntoPlane(edge1, normal1);
+        projectOntoPlane(edge2, normal2);
+        projectOntoPlane(edge3, normal3);
+        edge0.normalize<3, HK_ACC_12_BIT, HK_SQRT_SET_ZERO>();
+        edge1.normalize<3, HK_ACC_12_BIT, HK_SQRT_SET_ZERO>();
+        edge2.normalize<3, HK_ACC_12_BIT, HK_SQRT_SET_ZERO>();
+        edge3.normalize<3, HK_ACC_12_BIT, HK_SQRT_SET_ZERO>();
+        tangent0.setPermutation<hkVectorPermutation::YZXW>(edge0);
+        tangent0.mul(normal0);
+        normal0.setPermutation<hkVectorPermutation::YZXW>(normal0);
+        tangent0.subMul(normal0, edge0);
+        tangent0.setPermutation<hkVectorPermutation::YZXW>(tangent0);
+        tangent1.setPermutation<hkVectorPermutation::YZXW>(edge1);
+        tangent1.mul(normal1);
+        normal1.setPermutation<hkVectorPermutation::YZXW>(normal1);
+        tangent1.subMul(normal1, edge1);
+        tangent1.setPermutation<hkVectorPermutation::YZXW>(tangent1);
+        tangent2.setPermutation<hkVectorPermutation::YZXW>(edge2);
+        tangent2.mul(normal2);
+        normal2.setPermutation<hkVectorPermutation::YZXW>(normal2);
+        tangent2.subMul(normal2, edge2);
+        tangent2.setPermutation<hkVectorPermutation::YZXW>(tangent2);
+        tangent3.setPermutation<hkVectorPermutation::YZXW>(edge3);
+        tangent3.mul(normal3);
+        normal3.setPermutation<hkVectorPermutation::YZXW>(normal3);
+        tangent3.subMul(normal3, edge3);
+        tangent3.setPermutation<hkVectorPermutation::YZXW>(tangent3);
+        rotateTangent(tangent0, edge0, start);
+        rotateTangent(tangent1, edge1, second);
+        rotateTangent(tangent2, edge2, third);
+        rotateTangent(tangent3, edge3, fourth);
+        Tangent::write(tangentsPlug, vertex0, tangent0);
+        Tangent::write(tangentsPlug, vertex1, tangent1);
+        Tangent::write(tangentsPlug, vertex2, tangent2);
+        Tangent::write(tangentsPlug, vertex3, tangent3);
+    }
+    const hkUint8 selectionCountLow = hkUint8(m_selectionVertexToInvolvedVertex.getSize());
+    const int remaining = hkUint8(selectionCountLow % 4);
+    for (hkUint8 j = 0; j < remaining; ++j, ++i) {
+        const hkLong start = i;
+        hkUint16 vertex = m_involvedVertices[m_selectionVertexToInvolvedVertex.begin()[start]];
+        hkVector4f normal = Normal::read(normalsPlug, vertex);
+        hkVector4f edge, tangent;
+        edge.setSub(Position::read(positionsPlug, m_referenceVertices.begin()[start]),
+                    Position::read(positionsPlug, vertex));
+        projectOntoPlane(edge, normal);
+        edge.normalize<3, HK_ACC_12_BIT, HK_SQRT_SET_ZERO>();
+        tangent.setPermutation<hkVectorPermutation::YZXW>(edge);
+        tangent.mul(normal);
+        normal.setPermutation<hkVectorPermutation::YZXW>(normal);
+        tangent.subMul(normal, edge);
+        tangent.setPermutation<hkVectorPermutation::YZXW>(tangent);
+        const hkSimdFloat32 cosine =
+            hkSimdFloat32::convert(_mm_set1_ps(m_tangentEdgeCosAngle.begin()[start]));
+        const hkSimdFloat32 sine = hkSimdFloat32::convert(_mm_set1_ps(m_tangentEdgeSinAngle.begin()[start]));
+        tangent.mul(sine);
+        tangent.addMul(edge, cosine);
+        Tangent::write(tangentsPlug, vertex, tangent);
+    }
+    hkMonitorStream::getInstance().timer(str_Et);
+}
+template void
+hclUpdateSomeVertexFramesOperator::_execute_T<SimdVertexFrameUpdateInput, FloatVertexFrameUpdateInput,
+                                              FloatVertexFrameUpdateOutput>(hclBuffer &) const;
+}   // namespace ns_hclUpdateSomeVertexFramesOperator_execute_T_SimdVertexFrameUpdateInput_FloatVertexFrameUpdateInput
+
+// @f4 0x141e33b90
+namespace ns_hclUpdateSomeVertexFramesOperator_execute_TB_FloatVertexFrameUpdateInput {
+extern unsigned long hkMonitorStream_m_instance;
+extern const char str_Et[];
+struct hkMonitorStream {
+    struct Command {
+        const char *m_commandAndMonitor;
+    };
+    struct TimerCommand : Command {
+        unsigned m_time0, m_time1;
+    };
+    char *m_start;
+    TimerCommand *m_end;
+    char *m_capacity;
+    TimerCommand *m_capacityMinus16;
+    void timer(const char *name) {
+        TimerCommand *entry = m_end;
+        if (entry < m_capacityMinus16) {
+            entry->m_commandAndMonitor = name;
+            entry->m_time0 = static_cast<unsigned>(__rdtsc());
+            m_end = entry + 1;
+        }
+    }
+    static hkMonitorStream &getInstance() {
+        return *static_cast<hkMonitorStream *>(TlsGetValue(hkMonitorStream_m_instance));
+    }
+};
+struct hclVectorBuffer {
+    void *m_bufferStart;
+    unsigned m_numElements;
+    unsigned char m_stride;
+    unsigned m_flags;
+    __forceinline const float *components(int vertex) const {
+        const int offset = vertex * m_stride;
+        return reinterpret_cast<const float *>(static_cast<const char *>(m_bufferStart) + offset);
+    }
+
+};
+struct hclTriangleBuffer {
+    const void *m_bufferStart;
+    unsigned m_numElements;
+    unsigned char m_stride;
+    hkBool m_use16BitsIndices;
+};
+class hclBuffer : public hkReferencedObject {
+  public:
+    hclVectorBuffer m_positions;
+    hclTriangleBuffer m_triangles;
+    hclVectorBuffer m_normals, m_tangents, m_biTangents;
+};
+enum hclOperatorType {};
+class hclOperator : public hkReferencedObject {
+  protected:
+    hkStringPtr m_name;
+    hkEnum<hclOperatorType, unsigned> m_type;
+};
+class FloatVertexFrameUpdateInput {
+  public:
+    static __forceinline hkVector4f read(const hclVectorBuffer &buffer, int vertex) {
+        hkVector4f value;
+        value.load<4, HK_IO_NATIVE_ALIGNED>(buffer.components(vertex));
+        return value;
+    }
+};
+class FloatVertexFrameUpdateOutput {
+  public:
+    static __forceinline void write(const hclVectorBuffer &buffer, int vertex,
+                                    const hkVector4f &tangent) {
+        const int offset = vertex * buffer.m_stride;
+        char *dst = static_cast<char *>(buffer.m_bufferStart) + offset;
+        tangent.store<3, HK_IO_NATIVE_ALIGNED>(reinterpret_cast<float *>(dst));
+    }
+};
+class hclUpdateSomeVertexFramesOperator : public hclOperator {
+  protected:
+    struct Triangle {
+        hkUint16 m_indices[3];
+    };
+    hkArray<Triangle> m_involvedTriangles;
+    hkArray<hkUint16> m_involvedVertices, m_selectionVertexToInvolvedVertex, m_involvedVertexToNormalID;
+    hkArray<hkUint8> m_triangleFlips;
+    hkArray<hkUint16> m_referenceVertices;
+    hkArray<float> m_tangentEdgeCosAngle, m_tangentEdgeSinAngle, m_biTangentFlip;
+    hkUint32 m_bufferIdx, m_numUniqueNormalIDs;
+    hkBool m_updateNormals, m_updateTangents, m_updateBiTangents;
+    __forceinline void rotateTangent(hkVector4f &tangent, const hkVector4f &edge, hkLong index) const {
+        const hkSimdFloat32 sine = hkSimdFloat32::convert(_mm_set1_ps(m_tangentEdgeSinAngle.begin()[index]));
+        const hkSimdFloat32 cosine = hkSimdFloat32::convert(_mm_set1_ps(m_tangentEdgeCosAngle.begin()[index]));
+        tangent.mul(sine);
+        tangent.addMul(edge, cosine);
+    }
+    template <class Position, class Normal, class Tangent, class BiTangent> void _execute_TB(hclBuffer &meshInOut) const;
+};
+
+static __forceinline void projectOntoPlane(hkVector4f &edge, const hkVector4f &normal) {
+    hkVector4f projection;
+    projection.setDot<3>(edge, normal);
+    edge.subMul(normal, hkSimdFloat32::fromFloat(projection(0)));
+}
+
+// src: PC_PDB_2019 0x141e33b90
+template <class Position, class Normal, class Tangent, class BiTangent>
+void hclUpdateSomeVertexFramesOperator::_execute_TB(hclBuffer &meshInOut) const {
+    hkMonitorStream::getInstance().timer("TtUpdate Some Vertex Frames (TB)");
+    const hclVectorBuffer positionsPlug = meshInOut.m_positions;
+    const hclVectorBuffer normalsPlug = meshInOut.m_normals;
+    const hclVectorBuffer tangentsPlug = meshInOut.m_tangents;
+    const hclVectorBuffer biTangentsPlug = meshInOut.m_biTangents;
+    int i = 0;
+    const int groups = m_selectionVertexToInvolvedVertex.getSize() / 4;
+    for (int group = 0; group < groups; ++group, i += 4) {
+        const hkLong start = i;
+        const hkLong second = start + 1, third = start + 2, fourth = start + 3;
+        hkVector4f edge0, edge1, edge2, edge3;
+        hkVector4f tangent0, tangent1, tangent2, tangent3;
+
+        const hkUint16 vertex0 = m_involvedVertices[m_selectionVertexToInvolvedVertex.begin()[start]];
+        const hkUint16 vertex1 = m_involvedVertices[m_selectionVertexToInvolvedVertex.begin()[second]];
+        const hkUint16 vertex2 = m_involvedVertices[m_selectionVertexToInvolvedVertex.begin()[third]];
+        const hkUint16 vertex3 = m_involvedVertices[m_selectionVertexToInvolvedVertex.begin()[fourth]];
+        const hkVector4f normal0 = Normal::read(normalsPlug, vertex0);
+        const hkVector4f normal1 = Normal::read(normalsPlug, vertex1);
+        const hkVector4f normal2 = Normal::read(normalsPlug, vertex2);
+        const hkVector4f normal3 = Normal::read(normalsPlug, vertex3);
+
+        const hkVector4f position0 = Position::read(positionsPlug, vertex0);
+        const hkVector4f position1 = Position::read(positionsPlug, vertex1);
+        const hkVector4f position2 = Position::read(positionsPlug, vertex2);
+        const hkVector4f position3 = Position::read(positionsPlug, vertex3);
+        hkUint16 reference[4];
+        reference[0] = m_referenceVertices.begin()[start];
+        reference[1] = m_referenceVertices.begin()[second];
+        reference[2] = m_referenceVertices.begin()[third];
+        reference[3] = m_referenceVertices.begin()[fourth];
+
+        const hkVector4f referencePosition0 = Position::read(positionsPlug, reference[0]);
+        const hkVector4f referencePosition1 = Position::read(positionsPlug, reference[1]);
+        const hkVector4f referencePosition2 = Position::read(positionsPlug, reference[2]);
+        const hkVector4f referencePosition3 = Position::read(positionsPlug, reference[3]);
+        edge0.setSub(referencePosition0, position0);
+        edge1.setSub(referencePosition1, position1);
+        edge2.setSub(referencePosition2, position2);
+        edge3.setSub(referencePosition3, position3);
+        projectOntoPlane(edge0, normal0);
+        projectOntoPlane(edge1, normal1);
+        projectOntoPlane(edge2, normal2);
+        projectOntoPlane(edge3, normal3);
+        edge0.normalize<3, HK_ACC_12_BIT, HK_SQRT_SET_ZERO>();
+        edge1.normalize<3, HK_ACC_12_BIT, HK_SQRT_SET_ZERO>();
+        edge2.normalize<3, HK_ACC_12_BIT, HK_SQRT_SET_ZERO>();
+        edge3.normalize<3, HK_ACC_12_BIT, HK_SQRT_SET_ZERO>();
+
+        tangent0.setCross(normal0, edge0);
+        tangent1.setCross(normal1, edge1);
+        tangent2.setCross(normal2, edge2);
+        tangent3.setCross(normal3, edge3);
+
+        const hkSimdFloat32 sine0 = hkSimdFloat32::convert(_mm_set1_ps(m_tangentEdgeSinAngle.begin()[start]));
+        const hkSimdFloat32 cosine0 = hkSimdFloat32::convert(_mm_set1_ps(m_tangentEdgeCosAngle.begin()[start]));
+        tangent0.mul(sine0);
+        tangent0.addMul(edge0, cosine0);
+        const hkSimdFloat32 sine1 = hkSimdFloat32::convert(_mm_set1_ps(m_tangentEdgeSinAngle.begin()[second]));
+        const hkSimdFloat32 cosine1 = hkSimdFloat32::convert(_mm_set1_ps(m_tangentEdgeCosAngle.begin()[second]));
+        tangent1.mul(sine1);
+        tangent1.addMul(edge1, cosine1);
+        const hkSimdFloat32 sine2 = hkSimdFloat32::convert(_mm_set1_ps(m_tangentEdgeSinAngle.begin()[third]));
+        const hkSimdFloat32 cosine2 = hkSimdFloat32::convert(_mm_set1_ps(m_tangentEdgeCosAngle.begin()[third]));
+        tangent2.mul(sine2);
+        tangent2.addMul(edge2, cosine2);
+        const hkSimdFloat32 sine3 = hkSimdFloat32::convert(_mm_set1_ps(m_tangentEdgeSinAngle.begin()[fourth]));
+        const hkSimdFloat32 cosine3 = hkSimdFloat32::convert(_mm_set1_ps(m_tangentEdgeCosAngle.begin()[fourth]));
+        tangent3.mul(sine3);
+        tangent3.addMul(edge3, cosine3);
+
+        Tangent::write(tangentsPlug, vertex0, tangent0);
+        Tangent::write(tangentsPlug, vertex1, tangent1);
+        Tangent::write(tangentsPlug, vertex2, tangent2);
+        Tangent::write(tangentsPlug, vertex3, tangent3);
+
+        hkVector4f biTangent0, biTangent1, biTangent2, biTangent3;
+        biTangent0.setCross(normal0, tangent0);
+        biTangent1.setCross(normal1, tangent1);
+        biTangent2.setCross(normal2, tangent2);
+        biTangent3.setCross(normal3, tangent3);
+
+        const hkArray<float> &flips = m_biTangentFlip;
+        biTangent0.mul(hkSimdFloat32::convert(_mm_set1_ps(flips.begin()[start])));
+        biTangent1.mul(hkSimdFloat32::convert(_mm_set1_ps(flips.begin()[second])));
+        biTangent2.mul(hkSimdFloat32::convert(_mm_set1_ps(flips.begin()[third])));
+        biTangent3.mul(hkSimdFloat32::convert(_mm_set1_ps(flips.begin()[fourth])));
+        BiTangent::write(biTangentsPlug, vertex0, biTangent0);
+        BiTangent::write(biTangentsPlug, vertex1, biTangent1);
+        BiTangent::write(biTangentsPlug, vertex2, biTangent2);
+        BiTangent::write(biTangentsPlug, vertex3, biTangent3);
+    }
+    const hkUint8 selectionCountLow = hkUint8(m_selectionVertexToInvolvedVertex.getSize());
+    const int remaining = hkUint8(selectionCountLow % 4);
+    for (hkUint8 j = 0; j < remaining; ++j, ++i) {
+        const hkLong start = i;
+        hkUint16 vertex = m_involvedVertices[m_selectionVertexToInvolvedVertex.begin()[start]];
+        const hkVector4f normal = Normal::read(normalsPlug, vertex);
+        const hkUint16 reference = m_referenceVertices.begin()[start];
+        hkVector4f edge, tangent;
+        hkVector4f direction;
+        edge.setSub(Position::read(positionsPlug, reference), Position::read(positionsPlug, vertex));
+        projectOntoPlane(edge, normal);
+        hkVector4f normalYZX;
+        normalYZX.setPermutation<hkVectorPermutation::YZXW>(normal);
+        direction = edge;
+        direction.normalize<3, HK_ACC_12_BIT, HK_SQRT_SET_ZERO>();
+        tangent.setPermutation<hkVectorPermutation::YZXW>(direction);
+        tangent.mul(normal);
+        tangent.subMul(normalYZX, direction);
+        tangent.setPermutation<hkVectorPermutation::YZXW>(tangent);
+        rotateTangent(tangent, direction, start);
+        Tangent::write(tangentsPlug, vertex, tangent);
+        hkVector4f biTangent;
+        biTangent.setPermutation<hkVectorPermutation::YZXW>(tangent);
+        biTangent.mul(normal);
+        biTangent.subMul(normalYZX, tangent);
+        biTangent.setPermutation<hkVectorPermutation::YZXW>(biTangent);
+        biTangent.mul(hkSimdFloat32::convert(_mm_set1_ps(m_biTangentFlip.begin()[start])));
+        BiTangent::write(biTangentsPlug, vertex, biTangent);
+    }
+    hkMonitorStream::getInstance().timer(str_Et);
+}
+template void
+hclUpdateSomeVertexFramesOperator::_execute_TB<FloatVertexFrameUpdateInput, FloatVertexFrameUpdateInput,
+                                              FloatVertexFrameUpdateOutput, FloatVertexFrameUpdateOutput>(hclBuffer &) const;
+}   // namespace ns_hclUpdateSomeVertexFramesOperator_execute_TB_FloatVertexFrameUpdateInput
+
+// @f4 0x141e34500
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+namespace ns_hclUpdateSomeVertexFramesOperator_execute_TB_SimdVertexFrameUpdateInput_FloatVertexFrameUpdateOutput {
+#define HK_DISABLE_MATH_CONSTRUCTORS
+class hkMonitorStream;
+extern hkThreadLocalData<hkMonitorStream*> hkMonitorStream__m_instance;
+class hkMonitorStream
+{
+public:
+    struct TimerCommand
+    {
+        const char* m_commandAndMonitor;
+        hkUint32 m_time0;
+        void setTime()
+        {
+            hkUint64 ticks = __rdtsc();
+            m_time0 = hkUint32(ticks);
+        }
+    };
+    static hkMonitorStream* getInstancePtr() { return hkMonitorStream__m_instance.getData(); }
+    hkBool memoryAvailable() { return m_end < m_capacityMinusReserve; }
+    char* getEnd() { return m_end; }
+    void setEnd(char* ptr) { m_end = ptr; }
+    void addTimer(const char* name)
+    {
+        if (memoryAvailable())
+        {
+            TimerCommand* h = reinterpret_cast<TimerCommand*>(getEnd());
+            h->m_commandAndMonitor = name;
+            h->setTime();
+            setEnd(reinterpret_cast<char*>(h + 1));
+        }
+    }
+    char* m_start;
+    char* m_end;
+    char* m_capacity;
+    char* m_capacityMinusReserve;
+    hkBool m_isBufferAllocatedOnTheHeap;
+};
+
+struct hclVectorBuffer
+{
+    void* m_bufferStart;
+    hkUint32 m_numElements;
+    hkUint8 m_stride;
+    hkUint32 m_flags;
+};
+
+struct hclTriangleBuffer
+{
+    void* m_bufferStart;
+    hkUint32 m_numTriangles;
+    hkUint8 m_stride;
+};
+
+// src: PC_PDB_2019 0x141e34500
+class hclBuffer : public hkReferencedObject
+{
+public:
+    hclVectorBuffer m_positions;
+    hclTriangleBuffer m_triangles;
+    hclVectorBuffer m_normals;
+    hclVectorBuffer m_tangents;
+    hclVectorBuffer m_biTangents;
+    hkMatrix4f m_worldFromMesh;
+    hkMatrix4f m_meshFromWorld;
+    hkUint32 m_currentShadowIndex;
+};
+
+class hclOperator : public hkReferencedObject
+{
+public:
+    hkStringPtr m_name;
+    hkUint32 m_type;
+};
+
+// Q14: Each input keeps a copy of the stream descriptor and reads four lanes into an output reference.
+class SimdVertexFrameUpdateInput
+{
+public:
+    SimdVertexFrameUpdateInput(const hclVectorBuffer& buffer) : m_buffer(buffer) {}
+    void getVector(hkUint32 index, hkVector4f& vectorOut) const
+    {
+        vectorOut = *reinterpret_cast<const hkVector4f*>(static_cast<const hkUint8*>(m_buffer.m_bufferStart) + hkUlong(index) * m_buffer.m_stride);
+    }
+    hclVectorBuffer m_buffer;
+};
+
+// Q14: Only XYZ is written to each output stream.
+class FloatVertexFrameUpdateOutput
+{
+public:
+    FloatVertexFrameUpdateOutput(const hclVectorBuffer& buffer) : m_buffer(buffer) {}
+    void setVector(int index, hkVector4fParameter vector)
+    {
+        vector.store<3, HK_IO_NATIVE_ALIGNED>(reinterpret_cast<hkFloat32*>(static_cast<hkUint8*>(m_buffer.m_bufferStart) + index * m_buffer.m_stride));
+    }
+    hclVectorBuffer m_buffer;
+};
+
+class hclUpdateSomeVertexFramesOperator : public hclOperator
+{
+public:
+    struct Triangle;
+    hkArray<Triangle, hkContainerHeapAllocator> m_involvedTriangles;
+    hkArray<hkUint16, hkContainerHeapAllocator> m_involvedVertices;
+    hkArray<hkUint16, hkContainerHeapAllocator> m_selectionVertexToInvolvedVertex;
+    hkArray<hkUint16, hkContainerHeapAllocator> m_involvedVertexToNormalID;
+    hkArray<hkUint8, hkContainerHeapAllocator> m_triangleFlips;
+    hkArray<hkUint16, hkContainerHeapAllocator> m_referenceVertices;
+    hkArray<hkReal, hkContainerHeapAllocator> m_tangentEdgeCosAngle;
+    hkArray<hkReal, hkContainerHeapAllocator> m_tangentEdgeSinAngle;
+    hkArray<hkReal, hkContainerHeapAllocator> m_biTangentFlip;
+    hkUint32 m_bufferIdx;
+    hkUint32 m_numUniqueNormalIDs;
+    hkBool m_updateNormals;
+    hkBool m_updateTangents;
+    hkBool m_updateBiTangents;
+
+protected:
+    template <typename PositionsInput, typename NormalsInput, typename TangentsOutput, typename BiTangentsOutput>
+    void _execute_TB(hclBuffer& meshInOut) const;
+};
+
+// src: PC_PDB_2019 0x141e34500
+template <>
+void hclUpdateSomeVertexFramesOperator::_execute_TB<SimdVertexFrameUpdateInput, SimdVertexFrameUpdateInput, FloatVertexFrameUpdateOutput, FloatVertexFrameUpdateOutput>(hclBuffer& meshInOut) const
+{
+    hkMonitorStream::getInstancePtr()->addTimer("TtUpdate Some Vertex Frames (TB)");
+    SimdVertexFrameUpdateInput positionsPlug(meshInOut.m_positions);
+    SimdVertexFrameUpdateInput normalsPlug(meshInOut.m_normals);
+    FloatVertexFrameUpdateOutput tangentsPlug(meshInOut.m_tangents);
+    FloatVertexFrameUpdateOutput biTangentsPlug(meshInOut.m_biTangents);
+
+    const int numVertices = m_selectionVertexToInvolvedVertex.getSize();
+    const int numBatches = numVertices / 4;
+    int sv = 0;
+    for (int b = 0; b < numBatches; b++)
+    {
+        // Q14: Reuse the four selection indices for both vertex and reference lookups.
+        const int sv0 = sv;
+        const int sv1 = sv + 1;
+        const int sv2 = sv + 2;
+        const int sv3 = sv + 3;
+
+        // Q14: Keep the four mesh indices together for the input and output streams.
+        hkUint16 vertices[4];
+        vertices[0] = m_involvedVertices[m_selectionVertexToInvolvedVertex[sv0]];
+        vertices[1] = m_involvedVertices[m_selectionVertexToInvolvedVertex[sv1]];
+        vertices[2] = m_involvedVertices[m_selectionVertexToInvolvedVertex[sv2]];
+        vertices[3] = m_involvedVertices[m_selectionVertexToInvolvedVertex[sv3]];
+
+        hkVector4f normal0; normalsPlug.getVector(vertices[0], normal0);
+        hkVector4f normal1; normalsPlug.getVector(vertices[1], normal1);
+        hkVector4f normal2; normalsPlug.getVector(vertices[2], normal2);
+        hkVector4f normal3; normalsPlug.getVector(vertices[3], normal3);
+
+        hkVector4f referencePosition0; positionsPlug.getVector(m_referenceVertices[sv0], referencePosition0);
+        hkVector4f position0; positionsPlug.getVector(vertices[0], position0);
+        hkVector4f edge0; edge0.setSub(referencePosition0, position0);
+        hkVector4f referencePosition1; positionsPlug.getVector(m_referenceVertices[sv1], referencePosition1);
+        hkVector4f position1; positionsPlug.getVector(vertices[1], position1);
+        hkVector4f edge1; edge1.setSub(referencePosition1, position1);
+        hkVector4f referencePosition2; positionsPlug.getVector(m_referenceVertices[sv2], referencePosition2);
+        hkVector4f position2; positionsPlug.getVector(vertices[2], position2);
+        hkVector4f edge2; edge2.setSub(referencePosition2, position2);
+        hkVector4f referencePosition3; positionsPlug.getVector(m_referenceVertices[sv3], referencePosition3);
+        hkVector4f position3; positionsPlug.getVector(vertices[3], position3);
+        hkVector4f edge3; edge3.setSub(referencePosition3, position3);
+
+        // Q14: Broadcast each scalar dot product to remove the edge component along the normal.
+        { hkVector4f projection; projection.setAll(edge0.dot<3>(normal0).getReal()); edge0.subMul(normal0, projection); }
+        { hkVector4f projection; projection.setAll(edge1.dot<3>(normal1).getReal()); edge1.subMul(normal1, projection); }
+        { hkVector4f projection; projection.setAll(edge2.dot<3>(normal2).getReal()); edge2.subMul(normal2, projection); }
+        { hkVector4f projection; projection.setAll(edge3.dot<3>(normal3).getReal()); edge3.subMul(normal3, projection); }
+        edge0.normalize<3, HK_ACC_12_BIT, HK_SQRT_SET_ZERO>();
+        edge1.normalize<3, HK_ACC_12_BIT, HK_SQRT_SET_ZERO>();
+        edge2.normalize<3, HK_ACC_12_BIT, HK_SQRT_SET_ZERO>();
+        edge3.normalize<3, HK_ACC_12_BIT, HK_SQRT_SET_ZERO>();
+
+        hkVector4f tangent0; tangent0.setCross(normal0, edge0);
+        hkVector4f tangent1; tangent1.setCross(normal1, edge1);
+        hkVector4f tangent2; tangent2.setCross(normal2, edge2);
+        hkVector4f tangent3; tangent3.setCross(normal3, edge3);
+        { hkVector4f sinAngle; sinAngle.setAll(m_tangentEdgeSinAngle[sv]); tangent0.mul(sinAngle); }
+        { hkVector4f cosAngle; cosAngle.setAll(m_tangentEdgeCosAngle[sv]); tangent0.addMul(cosAngle, edge0); }
+        { hkVector4f sinAngle; sinAngle.setAll(m_tangentEdgeSinAngle[sv + 1]); tangent1.mul(sinAngle); }
+        { hkVector4f cosAngle; cosAngle.setAll(m_tangentEdgeCosAngle[sv + 1]); tangent1.addMul(cosAngle, edge1); }
+        { hkVector4f sinAngle; sinAngle.setAll(m_tangentEdgeSinAngle[sv + 2]); tangent2.mul(sinAngle); }
+        { hkVector4f cosAngle; cosAngle.setAll(m_tangentEdgeCosAngle[sv + 2]); tangent2.addMul(cosAngle, edge2); }
+        { hkVector4f sinAngle; sinAngle.setAll(m_tangentEdgeSinAngle[sv + 3]); tangent3.mul(sinAngle); }
+        { hkVector4f cosAngle; cosAngle.setAll(m_tangentEdgeCosAngle[sv + 3]); tangent3.addMul(cosAngle, edge3); }
+        tangentsPlug.setVector(vertices[0], tangent0);
+        tangentsPlug.setVector(vertices[1], tangent1);
+        tangentsPlug.setVector(vertices[2], tangent2);
+        tangentsPlug.setVector(vertices[3], tangent3);
+
+        hkVector4f biTangent0; biTangent0.setCross(normal0, tangent0);
+        hkVector4f biTangent1; biTangent1.setCross(normal1, tangent1);
+        hkVector4f biTangent2; biTangent2.setCross(normal2, tangent2);
+        hkVector4f biTangent3; biTangent3.setCross(normal3, tangent3);
+        { hkVector4f flip; flip.setAll(m_biTangentFlip[sv]); biTangent0.mul(flip); }
+        { hkVector4f flip; flip.setAll(m_biTangentFlip[sv + 1]); biTangent1.mul(flip); }
+        { hkVector4f flip; flip.setAll(m_biTangentFlip[sv + 2]); biTangent2.mul(flip); }
+        { hkVector4f flip; flip.setAll(m_biTangentFlip[sv + 3]); biTangent3.mul(flip); }
+        biTangentsPlug.setVector(vertices[0], biTangent0);
+        biTangentsPlug.setVector(vertices[1], biTangent1);
+        biTangentsPlug.setVector(vertices[2], biTangent2);
+        biTangentsPlug.setVector(vertices[3], biTangent3);
+        sv += 4;
+    }
+
+    // Q14: Read the selection size again and narrow to a byte before taking the remainder.
+    const hkUint8 rest = hkUint8(m_selectionVertexToInvolvedVertex.getSize()) % 4;
+    for (hkUint8 i = 0; i < rest; i++)
+    {
+        const hkUint16 vertex = m_involvedVertices[m_selectionVertexToInvolvedVertex[sv]];
+        hkVector4f normal; normalsPlug.getVector(vertex, normal);
+        hkVector4f referencePosition; positionsPlug.getVector(m_referenceVertices[sv], referencePosition);
+        hkVector4f position; positionsPlug.getVector(vertex, position);
+        hkVector4f edge; edge.setSub(referencePosition, position);
+        { hkVector4f projection; projection.setAll(edge.dot<3>(normal).getReal()); edge.subMul(normal, projection); }
+        edge.normalize<3, HK_ACC_12_BIT, HK_SQRT_SET_ZERO>();
+        // Q14: Reuse the YZX permutation of the normal in both cross products.
+        hkVector4f normalYZX;
+        normalYZX.setPermutation<hkVectorPermutation::YZXW>(normal);
+        hkVector4f tangent;
+        tangent.setPermutation<hkVectorPermutation::YZXW>(edge);
+        tangent.mul(normal);
+        tangent.subMul(normalYZX, edge);
+        tangent.setPermutation<hkVectorPermutation::YZXW>(tangent);
+        { hkVector4f sinAngle; sinAngle.setAll(m_tangentEdgeSinAngle[sv]); tangent.mul(sinAngle); }
+        { hkVector4f cosAngle; cosAngle.setAll(m_tangentEdgeCosAngle[sv]); tangent.addMul(cosAngle, edge); }
+        tangentsPlug.setVector(vertex, tangent);
+        hkVector4f biTangent;
+        biTangent.setPermutation<hkVectorPermutation::YZXW>(tangent);
+        biTangent.mul(normal);
+        biTangent.m_quad = _mm_sub_ps(biTangent.m_quad, _mm_mul_ps(normalYZX.m_quad, tangent.m_quad));
+        biTangent.setPermutation<hkVectorPermutation::YZXW>(biTangent);
+        { hkVector4f flip; flip.setAll(m_biTangentFlip[sv]); biTangent.mul(flip); }
+        biTangentsPlug.setVector(vertex, biTangent);
+        sv++;
+    }
+    hkMonitorStream::getInstancePtr()->addTimer("Et");
+}
+}   // namespace ns_hclUpdateSomeVertexFramesOperator_execute_TB_SimdVertexFrameUpdateInput_FloatVertexFrameUpdateOutput
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+
+// @f4 0x141e356f0
+namespace ns_hclUpdateSomeVertexFramesOperator_execute_TB_SimdVertexFrameUpdateInput {
+extern unsigned long hkMonitorStream_m_instance;
+extern const char str_Et[];
+struct hkMonitorStream {
+    struct Command {
+        const char *m_commandAndMonitor;
+    };
+    struct TimerCommand : Command {
+        unsigned m_time0, m_time1;
+    };
+    char *m_start;
+    TimerCommand *m_end;
+    char *m_capacity;
+    TimerCommand *m_capacityMinus16;
+    void timer(const char *name) {
+        TimerCommand *entry = m_end;
+        if (entry < m_capacityMinus16) {
+            entry->m_commandAndMonitor = name;
+            entry->m_time0 = static_cast<unsigned>(__rdtsc());
+            m_end = entry + 1;
+        }
+    }
+    static hkMonitorStream &getInstance() {
+        return *static_cast<hkMonitorStream *>(TlsGetValue(hkMonitorStream_m_instance));
+    }
+};
+struct hclVectorBuffer {
+    void *m_bufferStart;
+    unsigned m_numElements;
+    unsigned char m_stride;
+    unsigned m_flags;
+};
+struct hclTriangleBuffer {
+    const void *m_bufferStart;
+    unsigned m_numElements;
+    unsigned char m_stride;
+    hkBool m_use16BitsIndices;
+};
+class hclBuffer : public hkReferencedObject {
+  public:
+    hclVectorBuffer m_positions;
+    hclTriangleBuffer m_triangles;
+    hclVectorBuffer m_normals, m_tangents, m_biTangents;
+};
+enum hclOperatorType {};
+class hclOperator : public hkReferencedObject {
+  protected:
+    hkStringPtr m_name;
+    hkEnum<hclOperatorType, unsigned> m_type;
+};
+class SimdVertexFrameUpdateInput {
+  public:
+    static __forceinline const hkVector4f &read(const hclVectorBuffer &buffer, unsigned vertex) {
+        const char *start = static_cast<const char *>(buffer.m_bufferStart);
+        const hkUlong offset = hkUlong(vertex) * buffer.m_stride;
+        const char *src = start + offset;
+        return *reinterpret_cast<const hkVector4f *>(src);
+    }
+};
+class FloatVertexFrameUpdateInput {
+  public:
+    static __forceinline hkVector4f read(const hclVectorBuffer &buffer, int vertex, int stride) {
+        const char *src = static_cast<const char *>(buffer.m_bufferStart) + vertex * stride;
+        hkVector4f normal;
+        normal.load<4, HK_IO_NATIVE_ALIGNED>(reinterpret_cast<const float *>(src));
+        return normal;
+    }
+};
+class FloatVertexFrameUpdateOutput {
+  public:
+    static __forceinline void write(const hclVectorBuffer &buffer, int vertex,
+                                    const hkVector4f &tangent) {
+        const int offset = vertex * buffer.m_stride;
+        char *dst = static_cast<char *>(buffer.m_bufferStart) + offset;
+        tangent.store<3, HK_IO_NATIVE_ALIGNED>(reinterpret_cast<float *>(dst));
+    }
+};
+class hclUpdateSomeVertexFramesOperator : public hclOperator {
+  protected:
+    struct Triangle {
+        hkUint16 m_indices[3];
+    };
+    hkArray<Triangle> m_involvedTriangles;
+    hkArray<hkUint16> m_involvedVertices, m_selectionVertexToInvolvedVertex, m_involvedVertexToNormalID;
+    hkArray<hkUint8> m_triangleFlips;
+    hkArray<hkUint16> m_referenceVertices;
+    hkArray<float> m_tangentEdgeCosAngle, m_tangentEdgeSinAngle, m_biTangentFlip;
+    hkUint32 m_bufferIdx, m_numUniqueNormalIDs;
+    hkBool m_updateNormals, m_updateTangents, m_updateBiTangents;
+    __forceinline void rotateTangent(hkVector4f &tangent, const hkVector4f &edge, hkLong index) const {
+        const hkSimdFloat32 sine = hkSimdFloat32::convert(_mm_set1_ps(m_tangentEdgeSinAngle.begin()[index]));
+        const hkSimdFloat32 cosine = hkSimdFloat32::convert(_mm_set1_ps(m_tangentEdgeCosAngle.begin()[index]));
+        tangent.mul(sine);
+        tangent.addMul(edge, cosine);
+    }
+    template <class Position, class Normal, class Tangent, class BiTangent> void _execute_TB(hclBuffer &meshInOut) const;
+};
+
+static __forceinline void projectOntoPlane(hkVector4f &edge, const hkVector4f &normal) {
+    hkVector4f projection;
+    projection.setDot<3>(edge, normal);
+    edge.subMul(normal, hkSimdFloat32::fromFloat(projection(0)));
+}
+
+// src: PC_PDB_2019 0x141e356f0
+template <class Position, class Normal, class Tangent, class BiTangent>
+void hclUpdateSomeVertexFramesOperator::_execute_TB(hclBuffer &meshInOut) const {
+    hkMonitorStream::getInstance().timer("TtUpdate Some Vertex Frames (TB)");
+    const hclVectorBuffer positionsPlug = meshInOut.m_positions;
+    const hclVectorBuffer normalsPlug = meshInOut.m_normals;
+    const hclVectorBuffer tangentsPlug = meshInOut.m_tangents;
+    const hclVectorBuffer biTangentsPlug = meshInOut.m_biTangents;
+    int i = 0;
+    const int groups = m_selectionVertexToInvolvedVertex.getSize() / 4;
+    for (int group = 0; group < groups; ++group, i += 4) {
+        const hkLong start = i;
+        const hkLong second = start + 1, third = start + 2, fourth = start + 3;
+        hkUint16 vertex[4];
+        hkVector4f edge0, edge1, edge2, edge3;
+        hkVector4f tangent0, tangent1, tangent2, tangent3;
+
+        vertex[0] = m_involvedVertices[m_selectionVertexToInvolvedVertex.begin()[start]];
+        vertex[1] = m_involvedVertices[m_selectionVertexToInvolvedVertex.begin()[second]];
+        vertex[2] = m_involvedVertices[m_selectionVertexToInvolvedVertex.begin()[third]];
+        vertex[3] = m_involvedVertices[m_selectionVertexToInvolvedVertex.begin()[fourth]];
+        const hkUint8 normalStride = normalsPlug.m_stride;
+        const hkVector4f normal0 = Normal::read(normalsPlug, vertex[0], normalStride);
+        const hkVector4f normal1 = Normal::read(normalsPlug, vertex[1], normalStride);
+        const hkVector4f normal2 = Normal::read(normalsPlug, vertex[2], normalStride);
+        const hkVector4f normal3 = Normal::read(normalsPlug, vertex[3], normalStride);
+
+        const hkUint16 reference0 = m_referenceVertices.begin()[start];
+        edge0.setSub(Position::read(positionsPlug, reference0),
+                     Position::read(positionsPlug, vertex[0]));
+        const hkUint16 reference1 = m_referenceVertices.begin()[second];
+        edge1.setSub(Position::read(positionsPlug, reference1),
+                     Position::read(positionsPlug, vertex[1]));
+        const hkUint16 reference2 = m_referenceVertices.begin()[third];
+        edge2.setSub(Position::read(positionsPlug, reference2),
+                     Position::read(positionsPlug, vertex[2]));
+        const hkUint16 reference3 = m_referenceVertices.begin()[fourth];
+        edge3.setSub(Position::read(positionsPlug, reference3),
+                     Position::read(positionsPlug, vertex[3]));
+
+        projectOntoPlane(edge0, normal0);
+        projectOntoPlane(edge1, normal1);
+        projectOntoPlane(edge2, normal2);
+        projectOntoPlane(edge3, normal3);
+        edge0.normalize<3, HK_ACC_12_BIT, HK_SQRT_SET_ZERO>();
+        edge1.normalize<3, HK_ACC_12_BIT, HK_SQRT_SET_ZERO>();
+        edge2.normalize<3, HK_ACC_12_BIT, HK_SQRT_SET_ZERO>();
+        edge3.normalize<3, HK_ACC_12_BIT, HK_SQRT_SET_ZERO>();
+
+        tangent0.setCross(normal0, edge0);
+        tangent1.setCross(normal1, edge1);
+        tangent2.setCross(normal2, edge2);
+        tangent3.setCross(normal3, edge3);
+
+        const hkSimdFloat32 sine0 = hkSimdFloat32::convert(_mm_set1_ps(m_tangentEdgeSinAngle.begin()[start]));
+        const hkSimdFloat32 cosine0 = hkSimdFloat32::convert(_mm_set1_ps(m_tangentEdgeCosAngle.begin()[start]));
+        tangent0.mul(sine0);
+        tangent0.addMul(edge0, cosine0);
+        const hkSimdFloat32 sine1 = hkSimdFloat32::convert(_mm_set1_ps(m_tangentEdgeSinAngle.begin()[second]));
+        const hkSimdFloat32 cosine1 = hkSimdFloat32::convert(_mm_set1_ps(m_tangentEdgeCosAngle.begin()[second]));
+        tangent1.mul(sine1);
+        tangent1.addMul(edge1, cosine1);
+        const hkSimdFloat32 sine2 = hkSimdFloat32::convert(_mm_set1_ps(m_tangentEdgeSinAngle.begin()[third]));
+        const hkSimdFloat32 cosine2 = hkSimdFloat32::convert(_mm_set1_ps(m_tangentEdgeCosAngle.begin()[third]));
+        tangent2.mul(sine2);
+        tangent2.addMul(edge2, cosine2);
+        const hkSimdFloat32 sine3 = hkSimdFloat32::convert(_mm_set1_ps(m_tangentEdgeSinAngle.begin()[fourth]));
+        const hkSimdFloat32 cosine3 = hkSimdFloat32::convert(_mm_set1_ps(m_tangentEdgeCosAngle.begin()[fourth]));
+        tangent3.mul(sine3);
+        tangent3.addMul(edge3, cosine3);
+
+        Tangent::write(tangentsPlug, vertex[0], tangent0);
+        Tangent::write(tangentsPlug, vertex[1], tangent1);
+        Tangent::write(tangentsPlug, vertex[2], tangent2);
+        Tangent::write(tangentsPlug, vertex[3], tangent3);
+
+        hkVector4f biTangent0, biTangent1, biTangent2, biTangent3;
+        biTangent0.setCross(normal0, tangent0);
+        biTangent1.setCross(normal1, tangent1);
+        biTangent2.setCross(normal2, tangent2);
+        biTangent3.setCross(normal3, tangent3);
+
+        const hkArray<float> &flips = m_biTangentFlip;
+        biTangent0.mul(hkSimdFloat32::convert(_mm_set1_ps(flips.begin()[start])));
+        biTangent1.mul(hkSimdFloat32::convert(_mm_set1_ps(flips.begin()[second])));
+        biTangent2.mul(hkSimdFloat32::convert(_mm_set1_ps(flips.begin()[third])));
+        biTangent3.mul(hkSimdFloat32::convert(_mm_set1_ps(flips.begin()[fourth])));
+        BiTangent::write(biTangentsPlug, vertex[0], biTangent0);
+        BiTangent::write(biTangentsPlug, vertex[1], biTangent1);
+        BiTangent::write(biTangentsPlug, vertex[2], biTangent2);
+        BiTangent::write(biTangentsPlug, vertex[3], biTangent3);
+    }
+    const hkUint8 selectionCountLow = hkUint8(m_selectionVertexToInvolvedVertex.getSize());
+    const int remaining = hkUint8(selectionCountLow % 4);
+    for (hkUint8 j = 0; j < remaining; ++j, ++i) {
+        const hkLong start = i;
+        hkUint16 vertex = m_involvedVertices[m_selectionVertexToInvolvedVertex.begin()[start]];
+        const hkVector4f normal = Normal::read(normalsPlug, vertex, normalsPlug.m_stride);
+        hkVector4f edge, tangent;
+        edge.setSub(Position::read(positionsPlug, m_referenceVertices.begin()[start]),
+                    Position::read(positionsPlug, vertex));
+        projectOntoPlane(edge, normal);
+        edge.normalize<3, HK_ACC_12_BIT, HK_SQRT_SET_ZERO>();
+        tangent.setCross(normal, edge);
+        rotateTangent(tangent, edge, start);
+        Tangent::write(tangentsPlug, vertex, tangent);
+        hkVector4f biTangent;
+        biTangent.setCross(normal, tangent);
+        biTangent.mul(hkSimdFloat32::convert(_mm_set1_ps(m_biTangentFlip.begin()[start])));
+        BiTangent::write(biTangentsPlug, vertex, biTangent);
+    }
+    hkMonitorStream::getInstance().timer(str_Et);
+}
+template void
+hclUpdateSomeVertexFramesOperator::_execute_TB<SimdVertexFrameUpdateInput, FloatVertexFrameUpdateInput,
+                                              FloatVertexFrameUpdateOutput, FloatVertexFrameUpdateOutput>(hclBuffer &) const;
+}   // namespace ns_hclUpdateSomeVertexFramesOperator_execute_TB_SimdVertexFrameUpdateInput
+
+// @f4 0x141e36050
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+namespace ns_hclUpdateSomeVertexFramesOperator_execute_TB_FloatVertexFrameUpdateInput_SimdVertexFrameUpdateOutput {
+#define HK_DISABLE_MATH_CONSTRUCTORS
+// The monitor stores paired timer commands in its thread-local buffer.
+class hkMonitorStream
+{
+  public:
+    struct TimerCommand
+    {
+        const char *m_commandAndMonitor;
+        hkUint32 m_time0;
+        hkUint32 m_time1;
+    };
+    bool memoryAvailable() const
+    {
+        return m_end < m_capacityMinus16;
+    }
+    void timerCommand(const char *name)
+    {
+        if (memoryAvailable())
+        {
+            TimerCommand *h = (TimerCommand *)m_end;
+            h->m_commandAndMonitor = name;
+            h->m_time0 = (hkUint32)__rdtsc();
+            m_end = (char *)(h + 1);
+        }
+    }
+    char *m_start;
+    char *m_end;
+    char *m_capacity;
+    char *m_capacityMinus16;
+};
+extern hkThreadLocalData<hkMonitorStream *> hkMonitorStream__m_instance;
+// Buffer layouts are inferred from the position, normal and tangent streams.
+struct hclVectorBuffer
+{
+    void *m_bufferStart;
+    hkUint32 m_numElements;
+    hkUint8 m_stride;
+    hkUint8 m_unk0d;
+    hkUint16 m_unk0e;
+    hkUint32 m_flags;
+    hkUint32 m_unk14;
+};
+
+struct hclTriangleBuffer
+{
+    void *m_bufferStart;
+    hkUint32 m_numTriangles;
+    hkUint8 m_stride;
+    hkUint8 m_unk0d;
+    hkUint16 m_unk0e;
+};
+
+class hclBuffer : public hkReferencedObject
+{
+  public:
+    hclVectorBuffer m_positions;
+    hclTriangleBuffer m_triangles;
+    hclVectorBuffer m_normals;
+    hclVectorBuffer m_tangents;
+    hclVectorBuffer m_biTangents;
+    hkMatrix4f m_worldFromMesh;
+    hkMatrix4f m_meshFromWorld;
+    hkUint32 m_currentShadowIndex;
+};
+
+class hclOperator : public hkReferencedObject
+{
+  public:
+    hkUint64 m_unk10;
+    hkUint64 m_unk18;
+};
+
+// reads a four-lane vertex vector of a buffer
+class SimdVertexFrameUpdateInput
+{
+  public:
+    SimdVertexFrameUpdateInput(hclVectorBuffer buffer) : m_buffer(buffer)
+    {
+    }
+
+    void getVector(const hkUint32 &index, hkVector4f &vectorOut) const
+    {
+        vectorOut = *reinterpret_cast<const hkVector4f *>(static_cast<const hkUint8 *>(m_buffer.m_bufferStart) +
+                                                          hkUlong(index) * m_buffer.m_stride);
+    }
+
+    hclVectorBuffer m_buffer;
+};
+
+// reads the float components of a vertex vector of a buffer
+class FloatVertexFrameUpdateInput
+{
+  public:
+    FloatVertexFrameUpdateInput(hclVectorBuffer buffer) : m_buffer(buffer)
+    {
+    }
+
+    void getVector(const int &index, hkVector4f &vectorOut) const
+    {
+        vectorOut.load<4, HK_IO_BYTE_ALIGNED>(reinterpret_cast<const hkFloat32 *>(
+            static_cast<const hkUint8 *>(m_buffer.m_bufferStart) + index * m_buffer.m_stride));
+    }
+
+    hclVectorBuffer m_buffer;
+};
+
+// writes a four-lane vertex vector of a buffer
+class SimdVertexFrameUpdateOutput
+{
+  public:
+    SimdVertexFrameUpdateOutput(hclVectorBuffer buffer) : m_buffer(buffer)
+    {
+    }
+
+    hkVector4f &at(int index) const
+    {
+        const hkUint8 stride = m_buffer.m_stride;
+        return *reinterpret_cast<hkVector4f *>(
+            &static_cast<hkUint8 *>(m_buffer.m_bufferStart)[hkUlong(index) * stride]);
+    }
+
+    void setVector(const hkUint32 &index, hkVector4fParameter vector)
+    {
+        *reinterpret_cast<hkVector4f *>(static_cast<hkUint8 *>(m_buffer.m_bufferStart) +
+                                        hkUlong(index) * m_buffer.m_stride) = vector;
+    }
+
+    hclVectorBuffer m_buffer;
+};
+
+// Reuse the YZX permutation for both cross products in the scalar tail.
+static __forceinline hkVector4f crossNormal(const hkVector4f &direction, const hkVector4f &ny,
+                                            const hkVector4f &normal)
+{
+    hkVector4f n;
+    n.setMul(direction, ny);
+    hkVector4f dy;
+    dy.setPermutation<hkVectorPermutation::YZXW>(direction);
+    hkVector4f p;
+    p.setMul(normal, dy);
+    p.sub(n);
+    hkVector4f d;
+    d.setPermutation<hkVectorPermutation::YZXW>(p);
+    return d;
+}
+
+class hclUpdateSomeVertexFramesOperator : public hclOperator
+{
+  public:
+    struct Triangle
+    {
+        hkUint16 m_indices[3];
+    };
+
+    hkArray<Triangle, hkContainerHeapAllocator> m_involvedTriangles;
+    hkArray<hkUint16, hkContainerHeapAllocator> m_involvedVertices;
+    hkArray<hkUint16, hkContainerHeapAllocator> m_selectionVertexToInvolvedVertex;
+    hkArray<hkUint16, hkContainerHeapAllocator> m_involvedVertexToNormalID;
+    hkArray<hkUint8, hkContainerHeapAllocator> m_triangleFlips;
+    hkArray<hkUint16, hkContainerHeapAllocator> m_referenceVertices;
+    hkArray<hkReal, hkContainerHeapAllocator> m_tangentEdgeCosAngle;
+    hkArray<hkReal, hkContainerHeapAllocator> m_tangentEdgeSinAngle;
+    hkArray<hkReal, hkContainerHeapAllocator> m_biTangentFlip;
+    hkUint32 m_bufferIdx;
+    hkUint32 m_numUniqueNormalIDs;
+    hkBool m_updateNormals;
+    hkBool m_updateTangents;
+    hkBool m_updateBiTangents;
+
+  protected:
+    template <typename PositionsInput, typename NormalsInput, typename TangentsOutput, typename BiTangentsOutput>
+    void _execute_TB(hclBuffer &meshInOut) const;
+};
+
+// src: PC_PDB_2019 0x141e36050
+template <>
+void hclUpdateSomeVertexFramesOperator::_execute_TB<SimdVertexFrameUpdateInput, FloatVertexFrameUpdateInput,
+                                                    SimdVertexFrameUpdateOutput, SimdVertexFrameUpdateOutput>(
+    hclBuffer &meshInOut) const
+{
+    hkMonitorStream__m_instance.getData()->timerCommand("TtUpdate Some Vertex Frames (TB)");
+
+    SimdVertexFrameUpdateInput positionsPlug(meshInOut.m_positions);
+    FloatVertexFrameUpdateInput normalsPlug(meshInOut.m_normals);
+    SimdVertexFrameUpdateOutput tangentsPlug(meshInOut.m_tangents);
+    SimdVertexFrameUpdateOutput biTangentsPlug(meshInOut.m_biTangents);
+
+    // Project four reference edges into their tangent planes, then rotate them
+    // by the stored signed angles and apply the handedness of each bitangent.
+    hkUint32 done = 0;
+    const int numQuads = m_selectionVertexToInvolvedVertex.getSize() / 4;
+    if (numQuads > 0)
+    {
+        int angle = 0;
+        for (hkUint32 q = 0; q != hkUint32(numQuads); ++q)
+        {
+            const hkArray<hkReal, hkContainerHeapAllocator> &biTangentFlip = m_biTangentFlip;
+            const hkUint16 i0 = m_involvedVertices.begin()[m_selectionVertexToInvolvedVertex[done]];
+            const hkUint16 i1 = m_involvedVertices.begin()[m_selectionVertexToInvolvedVertex[done + 1]];
+            const hkUint16 i2 = m_involvedVertices.begin()[m_selectionVertexToInvolvedVertex[done + 2]];
+            const hkUint16 i3 = m_involvedVertices.begin()[m_selectionVertexToInvolvedVertex[done + 3]];
+
+            hkVector4f n0;
+            normalsPlug.getVector(i0, n0);
+            hkVector4f n1;
+            normalsPlug.getVector(i1, n1);
+            hkVector4f n2;
+            normalsPlug.getVector(i2, n2);
+            hkVector4f n3;
+            normalsPlug.getVector(i3, n3);
+
+            hkVector4f edge0;
+            positionsPlug.getVector(m_referenceVertices[done], edge0);
+            hkVector4f pos0;
+            positionsPlug.getVector(i0, pos0);
+            edge0.sub(pos0);
+            hkVector4f edge1;
+            positionsPlug.getVector(m_referenceVertices[done + 1], edge1);
+            hkVector4f pos1;
+            positionsPlug.getVector(i1, pos1);
+            edge1.sub(pos1);
+            hkVector4f edge2;
+            positionsPlug.getVector(m_referenceVertices[done + 2], edge2);
+            hkVector4f pos2;
+            positionsPlug.getVector(i2, pos2);
+            edge2.sub(pos2);
+            hkVector4f edge3;
+            positionsPlug.getVector(m_referenceVertices[done + 3], edge3);
+            hkVector4f pos3;
+            positionsPlug.getVector(i3, pos3);
+            edge3.sub(pos3);
+
+            const hkReal proj0 = (edge0.dot<3>(n0)).getReal();
+            const hkSimdFloat32 scalar0(proj0);
+            hkVector4f t0;
+            t0.setMul(n0, scalar0);
+            t0.setSub(edge0, t0);
+            const hkReal proj1 = (edge1.dot<3>(n1)).getReal();
+            const hkSimdFloat32 scalar1(proj1);
+            hkVector4f t1;
+            t1.setMul(n1, scalar1);
+            t1.setSub(edge1, t1);
+            const hkReal proj2 = (edge2.dot<3>(n2)).getReal();
+            const hkSimdFloat32 scalar2(proj2);
+            hkVector4f t2;
+            t2.setMul(n2, scalar2);
+            t2.setSub(edge2, t2);
+            const hkReal proj3 = (edge3.dot<3>(n3)).getReal();
+            const hkSimdFloat32 scalar3(proj3);
+            hkVector4f t3;
+            t3.setMul(n3, scalar3);
+            t3.setSub(edge3, t3);
+            t0.mul(t0.lengthInverse<3, HK_ACC_12_BIT, HK_SQRT_SET_ZERO>());
+            t1.mul(t1.lengthInverse<3, HK_ACC_12_BIT, HK_SQRT_SET_ZERO>());
+            t2.mul(t2.lengthInverse<3, HK_ACC_12_BIT, HK_SQRT_SET_ZERO>());
+            t3.mul(t3.lengthInverse<3, HK_ACC_12_BIT, HK_SQRT_SET_ZERO>());
+
+            hkVector4f b0;
+            b0.setCross(n0, t0);
+            hkVector4f b1;
+            b1.setCross(n1, t1);
+            hkVector4f b2;
+            b2.setCross(n2, t2);
+            hkVector4f b3;
+            b3.setCross(n3, t3);
+            hkVector4f out0;
+            out0.setMul(b0, hkSimdFloat32(m_tangentEdgeSinAngle.begin()[angle]));
+            out0.addMul(t0, hkSimdFloat32(m_tangentEdgeCosAngle.begin()[angle]));
+            hkVector4f out1;
+            out1.setMul(b1, hkSimdFloat32(m_tangentEdgeSinAngle.begin()[angle + 1]));
+            out1.addMul(t1, hkSimdFloat32(m_tangentEdgeCosAngle.begin()[angle + 1]));
+            hkVector4f out2;
+            out2.setMul(b2, hkSimdFloat32(m_tangentEdgeSinAngle.begin()[angle + 2]));
+            out2.addMul(t2, hkSimdFloat32(m_tangentEdgeCosAngle.begin()[angle + 2]));
+            hkVector4f out3;
+            out3.setMul(b3, hkSimdFloat32(m_tangentEdgeSinAngle.begin()[angle + 3]));
+            out3.addMul(t3, hkSimdFloat32(m_tangentEdgeCosAngle.begin()[angle + 3]));
+            tangentsPlug.setVector(i0, out0);
+            tangentsPlug.setVector(i1, out1);
+            tangentsPlug.setVector(i2, out2);
+            tangentsPlug.setVector(i3, out3);
+            hkVector4f bt0;
+            bt0.setCross(n0, out0);
+            hkVector4f bt1;
+            bt1.setCross(n1, out1);
+            hkVector4f bt2;
+            bt2.setCross(n2, out2);
+            hkVector4f bt3;
+            bt3.setCross(n3, out3);
+            bt0.mul(hkSimdFloat32(biTangentFlip.begin()[angle]));
+            bt1.mul(hkSimdFloat32(biTangentFlip.begin()[angle + 1]));
+            bt2.mul(hkSimdFloat32(biTangentFlip.begin()[angle + 2]));
+            bt3.mul(hkSimdFloat32(biTangentFlip.begin()[angle + 3]));
+            biTangentsPlug.setVector(i0, bt0);
+            biTangentsPlug.setVector(i1, bt1);
+            biTangentsPlug.setVector(i2, bt2);
+            biTangentsPlug.setVector(i3, bt3);
+
+            angle += 4;
+            done += 4;
+        }
+    }
+
+    // Process any remaining selected vertices one at a time.
+    const hkUint8 numRest = hkUint8(m_selectionVertexToInvolvedVertex.getSize()) % 4;
+    int index = done;
+    for (hkUint8 r = 0; r < numRest; r++, index++)
+    {
+        const hkArray<hkReal, hkContainerHeapAllocator> &tangentEdgeSinAngle = m_tangentEdgeSinAngle;
+        const hkUint16 i0 = m_involvedVertices.begin()[m_selectionVertexToInvolvedVertex.begin()[index]];
+        hkVector4f n0;
+        normalsPlug.getVector(i0, n0);
+        hkVector4f edge0;
+        positionsPlug.getVector(m_referenceVertices.begin()[index], edge0);
+        hkVector4f pos0;
+        positionsPlug.getVector(i0, pos0);
+        edge0.sub(pos0);
+        const hkReal proj0 = (n0.dot<3>(edge0)).getReal();
+        const hkSimdFloat32 scalar0(proj0);
+        hkVector4f t0;
+        t0.setMul(n0, scalar0);
+        t0.setSub(edge0, t0);
+        hkVector4f normalYzx;
+        normalYzx.setPermutation<hkVectorPermutation::YZXW>(n0);
+        t0.mul(t0.lengthInverse<3, HK_ACC_12_BIT, HK_SQRT_SET_ZERO>());
+        hkVector4f b0 = crossNormal(t0, normalYzx, n0);
+        b0.mul(hkSimdFloat32(tangentEdgeSinAngle[index]));
+        t0.mul(hkSimdFloat32(m_tangentEdgeCosAngle.begin()[index]));
+        b0.add(t0);
+        tangentsPlug.at(i0) = b0;
+        const hkVector4f &tangent = tangentsPlug.at(i0);
+        // The two shuffle inputs refer to the tangent just written to the buffer.
+        hkVector4f negative;
+        negative.setMul(normalYzx, tangentsPlug.at(i0));
+        hkVector4f bt0;
+        bt0.m_quad = _mm_shuffle_ps(tangent.m_quad, tangentsPlug.at(i0).m_quad, _MM_SHUFFLE(3, 0, 2, 1));
+        bt0.mul(n0);
+        bt0.sub(negative);
+        bt0.setPermutation<hkVectorPermutation::YZXW>(bt0);
+        bt0.mul(hkSimdFloat32(m_biTangentFlip.begin()[index]));
+        biTangentsPlug.at(i0) = bt0;
+    }
+
+    hkMonitorStream__m_instance.getData()->timerCommand("Et");
+}
+}   // namespace ns_hclUpdateSomeVertexFramesOperator_execute_TB_FloatVertexFrameUpdateInput_SimdVertexFrameUpdateOutput
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

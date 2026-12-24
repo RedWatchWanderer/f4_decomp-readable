@@ -1,17 +1,344 @@
 // Functions of shared/misc/BGSDecalManager in the original source (src: PDB 1.10.155).
+#define BSTARRAY_SPECIAL_MEMBERS
+#define NIPOINT3A_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT4_SPECIAL_MEMBERS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
-#include "BSTArray.h"
-#include <intrin.h>
-#include <new>
-#include "NiPoint3.h"
-#include "TESForm.h"
-#include "NiMatrix3.h"
-#include "NiPoint3A.h"
-#include "NiPointer_NiTexture.h"
-#include "MemoryManager.h"
-#include <emmintrin.h>
 #include "Setting.h"
+#include <xmmintrin.h>
+#include "BSFixedString.h"
+#include "BSTArray.h"
+#include "MemoryManager.h"
+#include <intrin.h>
+#include "hkPlanarPrelude.h"
+#include "NiAVObject.h"
+#include "NiPoint3.h"
+#include "NiPoint4.h"
+#include "NiPoint3A.h"
+#include "NiMatrix3.h"
+#include "hkcdRay.h"
+#include "NiPointer.h"
+#include "TESForm.h"
+#include "BSHandleRefObject.h"
+#include "TESObjectREFR.h"
+#include <emmintrin.h>
+#include <DirectXMath.h>
+#include <new>
+#include "NiPointer_NiTexture.h"
+
+// @f4 0x140180860
+namespace ns_BGSDecalManager_AddDecal {
+// src: PC_PDB_2019 0x140180860
+
+// Files the allocations of a scope under one memory context.
+struct MemoryContextScope {
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
+
+    uint32_t uiPrevious;
+};
+
+template <class T>
+class NiPointer {
+public:
+    NiPointer(T* apObject = 0) : m_pObject(apObject) { if (m_pObject) m_pObject->IncRefCount(); }
+    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
+    operator T*() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+extern const __m128 DirectX_g_XMInfinity;   // all lanes +infinity
+
+class __declspec(align(16)) NiPoint3A {
+public:
+    NiPoint3A() {}
+    NiPoint3A operator-(const NiPoint3A& arPoint) const
+    {
+        NiPoint3A kResult;
+        _mm_store_ps(&kResult.x, _mm_sub_ps(_mm_load_ps(&x), _mm_load_ps(&arPoint.x)));
+        return kResult;
+    }
+    float Length() const
+    {
+        __m128 kSq = _mm_load_ps(&x);
+        kSq = _mm_mul_ps(kSq, kSq);
+        __m128 kT = _mm_shuffle_ps(kSq, kSq, 0x66);
+        kSq = _mm_add_ss(kSq, kT);
+        kT = _mm_shuffle_ps(kT, kT, 0x55);
+        kSq = _mm_add_ss(kSq, kT);
+        kSq = _mm_shuffle_ps(kSq, kSq, 0);
+        __m128 kLen = _mm_sqrt_ps(kSq);
+        kLen = _mm_and_ps(_mm_cmpneq_ps(DirectX_g_XMInfinity, kLen), kLen);
+        return _mm_cvtss_f32(kLen);
+    }
+
+    float x;
+    float y;
+    float z;
+    float w;
+};
+
+class NiAVObject : public NiRefObject {
+public:
+    unsigned char pad010[0x108 - 0x10];
+    uint64_t uiFlags;   // 0x108
+};
+
+class NiNode : public NiAVObject {
+};
+
+class BSFadeNode : public NiNode {
+public:
+    static BSFadeNode* FindParentFadeNode(NiAVObject* apObject);
+};
+
+class PlayerCharacter {
+public:
+    virtual void Unk000();
+    virtual void Unk001();
+    virtual void Unk002();
+    virtual void Unk003();
+    virtual void Unk004();
+    virtual void Unk005();
+    virtual void Unk006();
+    virtual void Unk007();
+    virtual void Unk008();
+    virtual void Unk009();
+    virtual void Unk010();
+    virtual void Unk011();
+    virtual void Unk012();
+    virtual void Unk013();
+    virtual void Unk014();
+    virtual void Unk015();
+    virtual void Unk016();
+    virtual void Unk017();
+    virtual void Unk018();
+    virtual void Unk019();
+    virtual void Unk020();
+    virtual void Unk021();
+    virtual void Unk022();
+    virtual void Unk023();
+    virtual void Unk024();
+    virtual void Unk025();
+    virtual void Unk026();
+    virtual void Unk027();
+    virtual void Unk028();
+    virtual void Unk029();
+    virtual void Unk030();
+    virtual void Unk031();
+    virtual void Unk032();
+    virtual void Unk033();
+    virtual void Unk034();
+    virtual void Unk035();
+    virtual void Unk036();
+    virtual void Unk037();
+    virtual void Unk038();
+    virtual void Unk039();
+    virtual void Unk040();
+    virtual void Unk041();
+    virtual void Unk042();
+    virtual void Unk043();
+    virtual void Unk044();
+    virtual void Unk045();
+    virtual void Unk046();
+    virtual void Unk047();
+    virtual void Unk048();
+    virtual void Unk049();
+    virtual void Unk050();
+    virtual void Unk051();
+    virtual void Unk052();
+    virtual void Unk053();
+    virtual void Unk054();
+    virtual void Unk055();
+    virtual void Unk056();
+    virtual void Unk057();
+    virtual void Unk058();
+    virtual void Unk059();
+    virtual void Unk060();
+    virtual void Unk061();
+    virtual void Unk062();
+    virtual void Unk063();
+    virtual void Unk064();
+    virtual void Unk065();
+    virtual void Unk066();
+    virtual void Unk067();
+    virtual void Unk068();
+    virtual void Unk069();
+    virtual void Unk070();
+    virtual void Unk071();
+    virtual void Unk072();
+    virtual void Unk073();
+    virtual void Unk074();
+    virtual void Unk075();
+    virtual void Unk076();
+    virtual void Unk077();
+    virtual void Unk078();
+    virtual void Unk079();
+    virtual void Unk080();
+    virtual void Unk081();
+    virtual void Unk082();
+    virtual void Unk083();
+    virtual void Unk084();
+    virtual void Unk085();
+    virtual void Unk086();
+    virtual void Unk087();
+    virtual void Unk088();
+    virtual void Unk089();
+    virtual void Unk090();
+    virtual void Unk091();
+    virtual void Unk092();
+    virtual void Unk093();
+    virtual void Unk094();
+    virtual void Unk095();
+    virtual void Unk096();
+    virtual void Unk097();
+    virtual void Unk098();
+    virtual void Unk099();
+    virtual void Unk100();
+    virtual void Unk101();
+    virtual void Unk102();
+    virtual void Unk103();
+    virtual void Unk104();
+    virtual void Unk105();
+    virtual void Unk106();
+    virtual void Unk107();
+    virtual void Unk108();
+    virtual void Unk109();
+    virtual void Unk110();
+    virtual void Unk111();
+    virtual void Unk112();
+    virtual void Unk113();
+    virtual void Unk114();
+    virtual void Unk115();
+    virtual void Unk116();
+    virtual void Unk117();
+    virtual void Unk118();
+    virtual void Unk119();
+    virtual void Unk120();
+    virtual void Unk121();
+    virtual void Unk122();
+    virtual void Unk123();
+    virtual void Unk124();
+    virtual void Unk125();
+    virtual void Unk126();
+    virtual void Unk127();
+    virtual void Unk128();
+    virtual void Unk129();
+    virtual void Unk130();
+    virtual void Unk131();
+    virtual void Unk132();
+    virtual void Unk133();
+    virtual void Unk134();
+    virtual void Unk135();
+    virtual void Unk136();
+    virtual void Unk137();
+    virtual void Unk138();
+    virtual NiAVObject* Get3D(bool abFirstPerson);
+
+    unsigned char pad008[0xd0 - 8];
+    NiPoint3A kLocation;   // 0xd0
+};
+
+extern PlayerCharacter* pPlayer_2;
+
+class DECAL_CREATION_DATA {
+public:
+    unsigned char pad000[0x30];
+    NiPoint3A pOrigin;                 // 0x30
+    NiPoint3A pDirection;              // 0x40
+    NiPoint3A pSurfaceNormal;          // 0x50
+    uint32_t hObjRefr;                 // 0x60
+    NiPointer<NiAVObject> spAVObj;     // 0x68
+    unsigned char pad070[0xd3 - 0x70];
+    bool bModelSpace;                  // 0xd3
+    unsigned char pad0d4[4];
+    unsigned int uiSceneGraphIndex;    // 0xd8
+    float fDecalLifetime;              // 0xdc
+    bool bDynamic;                     // 0xe0
+    bool bUseGbufferNormal;            // 0xe1
+};
+
+class BGSDecalGroup {
+public:
+    void AddDecalID(unsigned int auiID);
+};
+
+template <class T, class Op>
+class BSTSingletonSDM {
+public:
+    bool bInitialized;
+};
+class BSTSingletonSDMOpStaticBuffer;
+
+extern SettingT<INISettingCollection> BGSDecalManager_bDecals;   // bDecals
+extern SettingT<INISettingCollection> BGSDecalManager_bForceAllDecals;   // bForceAllDecals
+extern SettingT<INIPrefSettingCollection> BGSDecalManager_iMaxDecalsPerFrame;   // iMaxDecalsPerFrame
+extern SettingT<GameSettingCollection> fDecalLODStart;   // the decal distance
+
+namespace {
+    struct DoAddDecal {
+        DoAddDecal(DECAL_CREATION_DATA& arData, unsigned int auiCount, bool abForce, bool abSceneGraph)
+            : pData(&arData), uiCount(auiCount), uiAdded(0), bForce(abForce), bSceneGraph(abSceneGraph) {}
+
+        DECAL_CREATION_DATA* pData;
+        unsigned int uiCount;
+        unsigned int uiAdded;
+        bool bForce;
+        bool bSceneGraph;
+    };
+}
+
+void BSVisit_TraverseScenegraphAVObjects_DoAddDecal(NiAVObject* apObject, DoAddDecal& arFunctor);
+
+class BGSDecalManager : public BSTSingletonSDM<BGSDecalManager, BSTSingletonSDMOpStaticBuffer> {
+public:
+    void AddDecal(DECAL_CREATION_DATA& arDecalData, bool abForceAdd, BGSDecalGroup* apDecalGroup);
+    unsigned int InitializeNonSkinnedDecal(DECAL_CREATION_DATA& arDecalData, bool abForceAdd);
+
+    unsigned int uiDecalsThisFrame;         // 0x4
+    unsigned int uiSkinnedDecalsThisFrame;  // 0x8
+    unsigned int uiDecalCount;              // 0xc
+    unsigned int uiSkinnedDecalCount;       // 0x10
+};
+
+extern BGSDecalManager* BSTSingletonSDMBase_pinstanceS_BGSDecalManager;
+
+void BGSDecalManager::AddDecal(DECAL_CREATION_DATA& arDecalData, bool abForceAdd, BGSDecalGroup* apDecalGroup)
+{
+    MemoryContextScope kContext(0x21);
+    if (!BGSDecalManager_bDecals.uValue.b && !abForceAdd)
+        return;
+    NiPoint3A kDiff = arDecalData.pOrigin - pPlayer_2->kLocation;
+    if (kDiff.Length() > fDecalLODStart.uValue.f && !arDecalData.bModelSpace && !abForceAdd)
+        return;
+    if (arDecalData.spAVObj && !arDecalData.bDynamic) {
+        NiAVObject* p3D = pPlayer_2->Get3D(true);
+        if (arDecalData.spAVObj != p3D) {
+            DoAddDecal doAddDecalFunctor(arDecalData, uiSkinnedDecalsThisFrame, BGSDecalManager_bForceAllDecals.uValue.b | abForceAdd,
+                                         arDecalData.uiSceneGraphIndex > 0);
+            BSVisit_TraverseScenegraphAVObjects_DoAddDecal(arDecalData.spAVObj, doAddDecalFunctor);
+        }
+    } else if (uiDecalsThisFrame < BGSDecalManager_iMaxDecalsPerFrame.uValue.u || abForceAdd) {
+        unsigned int uiID = BSTSingletonSDMBase_pinstanceS_BGSDecalManager->InitializeNonSkinnedDecal(arDecalData, abForceAdd);
+        if (uiID != (unsigned int)-1) {
+            ++uiDecalsThisFrame;
+            if (apDecalGroup)
+                apDecalGroup->AddDecalID(uiID);
+        }
+    }
+    BSFadeNode* pFadeNode = BSFadeNode::FindParentFadeNode(arDecalData.spAVObj);
+    if (pFadeNode) {
+        pFadeNode->IncRefCount();
+        pFadeNode->uiFlags &= ~0x40000000ULL;
+        pFadeNode->DecRefCount();
+    }
+}
+}   // namespace ns_BGSDecalManager_AddDecal
 
 // @f4 0x140181900
 namespace ns_BGSDecalManager_ProcessQueuedSkinnedDecals {
@@ -162,217 +489,961 @@ void BGSDecalManager::ProcessQueuedSkinnedDecals()
 }
 }   // namespace ns_BGSDecalManager_ProcessQueuedSkinnedDecals
 
-// @f4 0x140182000
-namespace ns_BGSDecalManager_SaveAllDecals {
-class BGSSaveGameBuffer;
-extern unsigned int BGSSaveGameBuffer_StartVariableSizedValue(BGSSaveGameBuffer *self);
-extern void BGSSaveGameBuffer_SaveVariableSizedValue_u_int_u_int(BGSSaveGameBuffer *self, unsigned int aiVariableValue, unsigned int aiPosition);
-extern void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer *self, unsigned int auiMinSize);
-extern void BSSaveGameAVObject_BGSSaveGameBuffer_NiAVObject_bool_bool_u_int(BGSSaveGameBuffer *apSaveGameBuffer, class NiAVObject const *apObject, bool aIgnoreDecal, bool aIgnoreSkinnedDecal, unsigned int aiUnusuedMetaDataArg);
+// @f4 0x140182210
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BGSDecalManager_LoadAllDecals {
+#define BSTARRAY_SPECIAL_MEMBERS
 
-class BGSSaveGameBuffer {
-public:
-  virtual ~BGSSaveGameBuffer();
-  char *data;
-  unsigned capacity, position;
-  void SaveDataEndian(const void *source, unsigned bytes, unsigned elementSize, unsigned flags);
-  template <class T>
-  void SaveData(const T *source, unsigned bytes, unsigned flags = 0) {
-    if (bytes == sizeof(T)) {
-      T value = *source;
-      unsigned end = position + sizeof(T);
-      if (end > capacity)
-        BGSSaveGameBuffer_ExpandBuffer(this, end);
-      *reinterpret_cast<T *>(data + position) = value;
-      position = end;
-    } else {
-      SaveDataEndian(source, bytes, sizeof(T), flags);
-    }
-  }
-  unsigned int StartVariableSizedValue() { return BGSSaveGameBuffer_StartVariableSizedValue(this); }
-  void SaveVariableSizedValue(unsigned int aiVariableValue, unsigned int aiPosition) { BGSSaveGameBuffer_SaveVariableSizedValue_u_int_u_int(this, aiVariableValue, aiPosition); }
-};
+void MemoryManager_UpdateInitState(char* apBuffer, uint32_t* apFence);
+extern char MemoryManager_Instance_cbuffer[];
+extern uint32_t MemoryManager_Instance_uiinitFence;
 
-template <class T>
-class NiPointer {
-public:
-  T *object;
-  NiPointer(const NiPointer &other) : object(other.object) {
-    if (object)
-      object->IncRefCount();
-  }
-  ~NiPointer() {
-    if (object)
-      object->DecRefCount();
-  }
-};
-
-class BSTArrayIteratorBase {
-public:
-  ~BSTArrayIteratorBase() {}
-};
-
-template <class T>
-class BSTArrayIterator : public BSTArrayIteratorBase {
-public:
-  BSTArrayIterator(T *apCurrent) : pCurrent(apCurrent) {}
-  T &operator*() const { return *pCurrent; }
-  BSTArrayIterator &operator++() {
-    ++pCurrent;
-    return *this;
-  }
-  bool operator!=(const BSTArrayIterator &other) const { return pCurrent != other.pCurrent; }
-  T *pCurrent;
-};
-
-template <class T>
-class NodeArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-  BSTArrayIterator<T> begin() { return BSTArrayIterator<T>(!size ? 0 : static_cast<T *>(data)); }
-  BSTArrayIterator<T> end() { return BSTArrayIterator<T>(!size ? 0 : static_cast<T *>(data) + size); }
-};
-
-class NiRTTI;
-extern const NiRTTI NiNode_ms_RTTI;
-
-class NiObject : public NiRefObject {
-public:
-  virtual const NiRTTI *GetRTTI() const;
-};
-
-class NiAVObject : public NiObject {
-public:
-  char pad10[0x18];
-  NiAVObject *m_pkParent;
-};
-
-struct NiTObjectArray {
-  void *vtable;
-  NiAVObject **m_pBase;
-  unsigned short m_usMaxSize;
-  unsigned short m_usSize;
-  unsigned short m_usESize;
-  unsigned short m_usGrowBy;
-};
-
-class NiNode : public NiAVObject {
-public:
-  char pad30[0x120 - 0x30];
-  NiTObjectArray m_kChildren;
-  unsigned int DirtyState;
-  float fMeshLODFadeAmount;
-};
-
-class BGSDecalNode : public NiNode {
-public:
-  char pad140[0x170 - 0x140];
-  bool bSkinned;
-};
-
-struct DecalInfo;
-
-class BSTempEffect : public NiObject {
-public:
-  virtual void Slot3();
-  virtual void Slot4();
-  virtual void Slot5();
-  virtual void Slot6();
-  virtual void Slot7();
-  virtual void Slot8();
-  virtual void Slot9();
-  virtual void Slot10();
-  virtual void Slot11();
-  virtual void Slot12();
-  virtual void Slot13();
-  virtual void Slot14();
-  virtual void Slot15();
-  virtual void Slot16();
-  virtual void Slot17();
-  virtual void Slot18();
-  virtual void Slot19();
-  virtual void Slot20();
-  virtual void Slot21();
-  virtual void Slot22();
-  virtual void Slot23();
-  virtual void Slot24();
-  virtual void Slot25();
-  virtual void Slot26();
-  virtual void Slot27();
-  virtual void Slot28();
-  virtual void Slot29();
-  virtual void Slot30();
-  virtual void Slot31();
-  virtual void Slot32();
-  virtual void Slot33();
-  virtual void Slot34();
-  virtual void Slot35();
-  virtual void Slot36();
-  virtual void Slot37();
-  virtual void Slot38();
-  virtual void Slot39();
-  virtual void Slot40();
-  virtual void Slot41();
-  virtual void Slot42();
-  virtual void Slot43();
-  virtual void Slot44();
-  virtual void Slot45();
-  virtual void Slot46();
-  virtual void Slot47();
-  virtual void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer);
-};
-
-class BSTempEffectScreenSpaceDecal : public BSTempEffect {
-public:
-  char pad10[0x20];
-  bool flag;
-  DecalInfo *info;
-};
-
-class BGSDecalManager {
-public:
-  void SaveAllDecals(BGSSaveGameBuffer *apSaveGameBuffer);
-
-  char pad[0x2198];
-  NodeArray<NiPointer<BGSDecalNode> > DecalNodeA;
-  char pad21b0[8];
-  NodeArray<NiPointer<BSTempEffect> > kDecalA;
-};
-
-// src: PC_PDB_2019 0x140182000
-void BGSDecalManager::SaveAllDecals(BGSSaveGameBuffer *apSaveGameBuffer) {
-  unsigned int position = apSaveGameBuffer->StartVariableSizedValue();
-  unsigned int decalCount = 0;
-  for (NiPointer<BSTempEffect> spEffect : kDecalA) {
-    BSTempEffectScreenSpaceDecal *pDecal = static_cast<BSTempEffectScreenSpaceDecal *>(spEffect.object);
-    if (pDecal->info) {
-      pDecal->SaveGame(apSaveGameBuffer);
-      ++decalCount;
-    }
-  }
-  apSaveGameBuffer->SaveVariableSizedValue(decalCount, position);
-  unsigned int nodePosition = apSaveGameBuffer->StartVariableSizedValue();
-  unsigned int nodes = 0;
-  for (NiPointer<BGSDecalNode> &spNode : DecalNodeA) {
-    NiAVObject *pParent = spNode.object->m_pkParent;
-    bool skinned = spNode.object->bSkinned;
-    apSaveGameBuffer->SaveData(&skinned, 1);
-    BSSaveGameAVObject_BGSSaveGameBuffer_NiAVObject_bool_bool_u_int(apSaveGameBuffer, pParent, true, true, 0);
-    unsigned int nodeCount = 0;
-    unsigned int childCount = spNode.object->m_kChildren.m_usSize;
-    for (unsigned int i = 0; i < childCount; ++i) {
-      NiAVObject *pChild = spNode.object->m_kChildren.m_pBase[i];
-      if (pChild && pChild->GetRTTI() == &NiNode_ms_RTTI)
-        ++nodeCount;
-    }
-    apSaveGameBuffer->SaveData(&nodeCount, 4);
-    ++nodes;
-  }
-  apSaveGameBuffer->SaveVariableSizedValue(nodes, nodePosition);
+inline MemoryManager& GetMemoryManager()
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
 }
-}   // namespace ns_BGSDecalManager_SaveAllDecals
+
+class BGSLoadGameBuffer
+{
+public:
+    uint32_t LoadVariableSizedValue();
+    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiEndianSize);
+};
+
+class NiRefObject
+{
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+
+    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
+    void DecRefCount()
+    {
+        if (_InterlockedDecrement(&uiRefCount) == 0)
+            DeleteThis();
+    }
+
+    volatile long uiRefCount;
+};
+
+class NiNode;
+
+class NiAVObject : public NiRefObject
+{
+public:
+    virtual void Unk10();
+    virtual void Unk18();
+    virtual NiNode* IsNode();
+
+    void NiObjectNET_SetName(const BSFixedString& arName);
+    void SetName(const BSFixedString& arName) { NiObjectNET_SetName(arName); }
+
+    char pad10[0x108 - 0x10];
+    uint64_t uiFlags;
+};
+
+class NiNode : public NiAVObject
+{
+public:
+    void* operator new(size_t auiSize) { return GetMemoryManager().Allocate(auiSize, 0x10, true); }
+    NiNode(uint32_t auiChildCount);
+    virtual void Node28();
+    virtual void Node30();
+    virtual void Node38();
+    virtual void Node40();
+    virtual void Node48();
+    virtual void Node50();
+    virtual void Node58();
+    virtual void Node60();
+    virtual void Node68();
+    virtual void Node70();
+    virtual void Node78();
+    virtual void Node80();
+    virtual void Node88();
+    virtual void Node90();
+    virtual void Node98();
+    virtual void Nodea0();
+    virtual void Nodea8();
+    virtual void Nodeb0();
+    virtual void Nodeb8();
+    virtual void Nodec0();
+    virtual void Nodec8();
+    virtual void Noded0();
+    virtual void Noded8();
+    virtual void Nodee0();
+    virtual void Nodee8();
+    virtual void Nodef0();
+    virtual void Nodef8();
+    virtual void Node100();
+    virtual void Node108();
+    virtual void Node110();
+    virtual void Node118();
+    virtual void Node120();
+    virtual void Node128();
+    virtual void Node130();
+    virtual void Node138();
+    virtual void Node140();
+    virtual void Node148();
+    virtual void Node150();
+    virtual void Node158();
+    virtual void Node160();
+    virtual void Node168();
+    virtual void Node170();
+    virtual void Node178();
+    virtual void Node180();
+    virtual void Node188();
+    virtual void Node190();
+    virtual void Node198();
+    virtual void Node1a0();
+    virtual void Node1a8();
+    virtual void Node1b0();
+    virtual void Node1b8();
+    virtual void Node1c0();
+    virtual void Node1c8();
+    virtual void AttachChild(NiAVObject* apChild, bool abFirstAvail);
+
+    char pad110[0x140 - 0x110];
+};
+
+class BSFadeNode : public NiNode
+{
+public:
+    static BSFadeNode* FindParentFadeNode(NiAVObject* apObject);
+};
+
+class BGSDecalNode : public NiNode
+{
+};
+
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer(T* apObject = 0) : pObject(apObject)
+    {
+        if (pObject)
+            pObject->IncRefCount();
+    }
+    ~NiPointer()
+    {
+        if (pObject)
+            pObject->DecRefCount();
+    }
+    T* operator->() const { return pObject; }
+    operator T*() const { return pObject; }
+
+    T* pObject;
+};
+
+struct BSDecalGeometry
+{
+    char pad00[0x60];
+    NiAVObject* pGeometry;
+    char pad68[0xc4 - 0x68];
+    uint16_t usLightIndex;
+};
+
+class BSTempEffect : public NiRefObject
+{
+public:
+    void* operator new(size_t auiSize) { return GetMemoryManager().Allocate(auiSize, 0, false); }
+    BSTempEffect();
+    virtual void TempEffect10();
+    virtual void TempEffect18();
+    virtual void TempEffect20();
+    virtual void TempEffect28();
+    virtual void TempEffect30();
+    virtual void TempEffect38();
+    virtual void TempEffect40();
+    virtual void TempEffect48();
+    virtual void TempEffect50();
+    virtual void TempEffect58();
+    virtual void TempEffect60();
+    virtual void TempEffect68();
+    virtual void TempEffect70();
+    virtual void TempEffect78();
+    virtual void TempEffect80();
+    virtual void TempEffect88();
+    virtual void TempEffect90();
+    virtual void TempEffect98();
+    virtual void TempEffecta0();
+    virtual void TempEffecta8();
+    virtual void TempEffectb0();
+    virtual void TempEffectb8();
+    virtual void TempEffectc0();
+    virtual void TempEffectc8();
+    virtual void TempEffectd0();
+    virtual void TempEffectd8();
+    virtual void TempEffecte0();
+    virtual void TempEffecte8();
+    virtual void TempEffectf0();
+    virtual void TempEffectf8();
+    virtual void TempEffect100();
+    virtual void TempEffect108();
+    virtual void TempEffect110();
+    virtual void TempEffect118();
+    virtual void TempEffect120();
+    virtual void TempEffect128();
+    virtual void TempEffect130();
+    virtual void TempEffect138();
+    virtual void TempEffect140();
+    virtual void TempEffect148();
+    virtual void TempEffect150();
+    virtual void TempEffect158();
+    virtual void TempEffect160();
+    virtual void TempEffect168();
+    virtual void TempEffect170();
+    virtual void TempEffect178();
+    virtual void TempEffect180();
+    virtual void LoadGame(BGSLoadGameBuffer* apBuffer);
+};
+
+extern const void* const BSTempEffectScreenSpaceDecal_vftable[];
+
+class BSTempEffectScreenSpaceDecal : public BSTempEffect
+{
+public:
+    BSTempEffectScreenSpaceDecal()
+    {
+        *reinterpret_cast<const void* const**>(this) = BSTempEffectScreenSpaceDecal_vftable;
+        bLoaded = false;
+        pDecal = 0;
+    }
+
+    BSDecalGeometry* GetDecal() const { return pDecal; }
+    NiAVObject* GetGeometry() const { return pDecal->pGeometry; }
+    char pad10[0x30 - 0x10];
+    bool bLoaded;
+    BSDecalGeometry* pDecal;
+};
+
+bool BSLoadGameAVObject(BGSLoadGameBuffer* apBuffer, NiAVObject*& arpObject, bool abA, bool abB);
+
+struct DecalArrayT : public BSTArrayHeapAllocator, public BSTArrayBase
+{
+    ~DecalArrayT();
+    void push_back(BSTempEffect* const& arItem)
+    {
+        uint32_t index = AddUninitialized(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(this), capacity, sizeof(void*));
+        if (index != 0xffffffff) {
+            BSTempEffect** pSlot = (BSTempEffect**)data + index;
+            if (pSlot) {
+                *pSlot = arItem;
+                arItem->IncRefCount();
+            }
+        }
+    }
+};
+
+class BGSDecalManager
+{
+public:
+    void LoadAllDecals(BGSLoadGameBuffer* apLoadGameBuffer);
+    void RemoveAllDecals();
+    BGSDecalNode* CreateDecalNode(NiNode* apParent, bool abSkinned);
+private:
+    void UpdateDecalLighting(NiAVObject& arObject, uint16_t& arIndex);
+public:
+    char pad00[0x10];
+    uint32_t uiDecalNodeCount;
+    char pad14[0x21b8 - 0x14];
+    DecalArrayT DecalArray;
+};
+
+extern BSFixedString FixedStrings_strSkinnedDecalNode;
+
+// src: PC_PDB_2019 0x140182210
+void BGSDecalManager::LoadAllDecals(BGSLoadGameBuffer* apLoadGameBuffer)
+{
+    RemoveAllDecals();
+    uint32_t decalCount = apLoadGameBuffer->LoadVariableSizedValue();
+    for (uint32_t i = 0; i < decalCount; ++i) {
+        BSTempEffectScreenSpaceDecal* pEffect = new BSTempEffectScreenSpaceDecal;
+        pEffect->LoadGame(apLoadGameBuffer);
+        if (pEffect->pDecal) {
+            uint16_t usIndex = pEffect->pDecal->usLightIndex;
+            if (usIndex) {
+                if (pEffect->pDecal->pGeometry) {
+                    uint16_t stencilRef = usIndex;
+                    UpdateDecalLighting(*pEffect->pDecal->pGeometry, stencilRef);
+                    pEffect->pDecal->usLightIndex = stencilRef;
+                } else {
+                    pEffect->pDecal->usLightIndex = 1;
+                }
+            }
+            BSFadeNode* pparent = BSFadeNode::FindParentFadeNode(pEffect->GetGeometry());
+            if (pparent) {
+                pparent->IncRefCount();
+                pparent->uiFlags &= ~0x40000000ull;
+            }
+            DecalArray.push_back(pEffect);
+            if (pparent)
+                pparent->DecRefCount();
+        } else {
+            delete pEffect;
+        }
+    }
+    uint32_t nodeCountTotal = apLoadGameBuffer->LoadVariableSizedValue();
+    for (uint32_t j = 0; j < nodeCountTotal; ++j) {
+        bool skinned = false;
+        apLoadGameBuffer->LoadDataEndian(&skinned, 1, 1);
+        NiAVObject* pObject = 0;
+        BSLoadGameAVObject(apLoadGameBuffer, pObject, true, true);
+        uint32_t nodeCount = 0;
+        apLoadGameBuffer->LoadDataEndian(&nodeCount, 4, 4);
+        if (pObject) {
+            NiNode* pNode = pObject->IsNode();
+            if (pNode) {
+                BGSDecalNode* pDecalNode = CreateDecalNode(pNode, skinned);
+                for (uint32_t i = 0; i < nodeCount; ++i) {
+                    NiNode* pChild = new NiNode(0);
+                    pChild->SetName(FixedStrings_strSkinnedDecalNode);
+                    pDecalNode->AttachChild(pChild, true);
+                    ++uiDecalNodeCount;
+                }
+            }
+        }
+    }
+}
+}   // namespace ns_BGSDecalManager_LoadAllDecals
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
+// @f4 0x140182e10
+#pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT4_SPECIAL_MEMBERS")
+#pragma push_macro("NIREFOBJECT_SPECIAL_MEMBERS")
+namespace ns_BGSDecalEmitter_Update {
+#define NIPOINT4_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIREFOBJECT_SPECIAL_MEMBERS
+#define NIPOINT3A_SPECIAL_MEMBERS
+
+class TESObjectCELL;
+class BGSTextureSet;
+
+extern const __m128 DirectX_g_XMInfinity;   // g_XMInfinity
+
+inline __m128 LoadRow(const NiPoint4& arRow)
+{
+	const NiPoint4* const& _r0 = &arRow + 0; (void)_r0;
+	const NiPoint4* const& _r1 = &arRow + 1; (void)_r1;
+	const NiPoint4* const& _r2 = &arRow + 2; (void)_r2;
+	const NiPoint4* const& _r3 = &arRow + 3; (void)_r3;
+	const NiPoint4* const& _r4 = &arRow + 4; (void)_r4;
+	const NiPoint4* const& _r5 = &arRow + 5; (void)_r5;
+	const NiPoint4* const& _r6 = &arRow + 6; (void)_r6;
+	const NiPoint4* const& _r7 = &arRow + 7; (void)_r7;
+	const NiPoint4* const& _r8 = &arRow + 8; (void)_r8;
+	const NiPoint4* const& _r9 = &arRow + 9; (void)_r9;
+	const NiPoint4* const& _r10 = &arRow + 10; (void)_r10;
+	return _mm_load_ps(arRow.m_pt);
+}
+
+struct __declspec(align(16)) AlignedPoint3A : public NiPoint3A
+{
+	AlignedPoint3A() {}
+	AlignedPoint3A(const NiPoint3& pt) { x = pt.x; y = pt.y; z = pt.z; }
+	AlignedPoint3A(const AlignedPoint3A& pt) { *reinterpret_cast<__m128*>(this) = pt; }
+	AlignedPoint3A(const __m128& kV) { *reinterpret_cast<__m128*>(this) = kV; }
+
+	void Unitize()
+	{
+		__m128 vValue = _mm_load_ps(&x);
+		__m128 vSquared = _mm_mul_ps(vValue, vValue);
+		__m128 vShuffle = _mm_shuffle_ps(vSquared, vSquared, 0x99);
+		__m128 vSum = _mm_add_ss(vSquared, vShuffle);
+		vShuffle = _mm_shuffle_ps(vShuffle, vShuffle, 0x55);
+		vSum = _mm_add_ss(vSum, vShuffle);
+		vSum = _mm_shuffle_ps(vSum, vSum, 0);
+		__m128 vLength = _mm_sqrt_ps(vSum);
+		vValue = _mm_div_ps(vValue, vLength);
+		__m128 vZero = _mm_setzero_ps();
+		__m128 vNotZero = _mm_cmpneq_ps(vLength, vZero);
+		__m128 vNotInf = _mm_cmpneq_ps(vLength, DirectX_g_XMInfinity);
+		vValue = _mm_and_ps(vValue, vNotZero);
+		vValue = _mm_and_ps(vValue, vNotInf);
+		_mm_store_ps(&x, vValue);
+	}
+
+	const AlignedPoint3A& operator=(const AlignedPoint3A& pt) { _mm_store_ps(&x, _mm_load_ps(&pt.x)); return *this; }
+	AlignedPoint3A operator-() const { AlignedPoint3A r; _mm_store_ps(&r.x, _mm_sub_ps(_mm_setzero_ps(), _mm_load_ps(&x))); return r; }
+	AlignedPoint3A operator+(const AlignedPoint3A& pt) const { AlignedPoint3A r; _mm_store_ps(&r.x, _mm_add_ps(_mm_load_ps(&x), _mm_load_ps(&pt.x))); return r; }
+	AlignedPoint3A operator*(float fScalar) const { AlignedPoint3A r; _mm_store_ps(&r.x, _mm_mul_ps(_mm_load_ps(&x), _mm_set1_ps(fScalar))); return r; }
+};
+
+namespace BSRandom
+{
+	float Float(float fMin, float fMax);
+	float FloatTwoPi();
+	int Int(int iMin, int iMax);
+}
+
+namespace DecalCaster
+{
+	enum CUSTOM_PICK
+	{
+		CUSTOM_PICK_DEFAULT = 0
+	};
+	unsigned __int64 GenerateDecalLayerCollisions(CUSTOM_PICK ePick, bool bGenerate);
+}
+
+class BSUtilities
+{
+public:
+	static void GetRotationZToVectorTranspose(const NiPoint3A& av3Dir, NiMatrix3& arMat);
+};
+
+// src: Havok 2014.1.0 SDK, hknpBodyId
+struct hknpBodyId : public hkHandle<hkUint32, 0x7fffffff, struct hknpBodyIdBaseDiscriminant>
+{
+	enum Preset
+	{
+		INVALID = 0x7fffffff,
+	};
+
+	hknpBodyId() {}
+	hknpBodyId(Preset aePreset) : hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant>(aePreset) {}
+};
+
+class hknpShape;
+
+// src: Havok 2014.1.0 SDK, hknpBody (the quality at its offset)
+struct hknpBody
+{
+	hkTransform m_transform;          // 0x00
+	hkUint32 m_flags;                 // 0x40
+	hkUint16 m_materialId;            // 0x44
+	hkUint16 m_qualityId;             // 0x46
+	const hknpShape* m_shape;         // 0x48
+	hkUint64 m_aabbMin;               // 0x50
+	hkUint64 m_aabbMax;               // 0x58
+	hknpBodyId m_id;                  // 0x60
+	hkUint32 m_motionId;              // 0x64
+	hkUint64 unknown068;
+	hkUint64 unknown070;
+	hkUint64 unknown078;
+	hkUint64 unknown080;
+	hkUint64 unknown088;
+};
+
+class hknpThreadSafetyCheck
+{
+public:
+	void acquireReadAccess();
+	void releaseReadAccess();
+};
+
+// src: Havok 2014.1.0 SDK, hknpWorld (the bodies and the thread check at their offsets)
+class hknpBSWorld
+{
+public:
+	__forceinline const hknpBody& getBody(hknpBodyId aId)
+	{
+		m_threadSafetyCheck.acquireReadAccess();
+		const hknpBody& rBody = m_bodies[aId.value()];
+		m_threadSafetyCheck.releaseReadAccess();
+		return rBody;
+	}
+
+	hkUint64 unknown000;
+	hkUint64 unknown008;
+	hkUint64 unknown010;
+	hkUint64 unknown018;
+	hkArray<hknpBody> m_bodies;       // 0x20
+	hkUint64 unknown030[0xcc];
+	hknpThreadSafetyCheck m_threadSafetyCheck;   // 0x690
+};
+
+// src: PC_PDB_2019 (bhkWorld: the Havok world at its offset)
+class bhkWorld
+{
+public:
+	bool PickObject(class bhkPickData& arPickData);
+
+	hkUint64 unknown000[0xc];
+	hknpBSWorld* pWorld;   // 0x60
+};
+
+class TESObjectCELL
+{
+public:
+	bhkWorld* GetHavokWorld();
+	void AddDecal(class DECAL_CREATION_DATA& arDecalData, bool abForceAdd);
+};
+
+class TES
+{
+public:
+	TESObjectCELL* GetCellForPoint(NiPoint3 kPoint);
+};
+
+extern TES* tes;
+
+namespace bhkUtilFunctions
+{
+	NiAVObject* GetAVObjectFromBodyID(const hknpBSWorld& arWorld, hknpBodyId aBodyId);
+}
+
+TESObjectREFR* TESObjectREFR_FindReferenceFor3D(NiAVObject* apObject);   // TESObjectREFR::FindReferenceFor3D
+
+// src: Havok 2014.1.0 SDK, hknpCollisionResult
+struct hknpCollisionResult
+{
+	struct BodyInfo
+	{
+		hknpBodyId m_bodyId;
+		hkUint16 m_shapeMaterialId;
+		hkPadSpu<hkUint32> m_shapeKey;
+		hkPadSpu<hkUint32> m_shapeCollisionFilterInfo;
+		hkPadSpu<hkUint64> m_shapeUserData;
+	};
+
+	hknpCollisionResult() { clear(); }
+
+	void clear()
+	{
+		m_queryType = 0;
+		m_position.setZero();
+		m_normal.setZero();
+		m_hitResult = 0;
+		m_fraction = 3.40282e+38f;
+		m_queryBodyInfo.m_bodyId = hknpBodyId::INVALID;
+		m_queryBodyInfo.m_shapeKey = 0xffffffff;
+		(&m_queryBodyInfo.m_shapeMaterialId)[0] = 0xffff;
+		m_queryBodyInfo.m_shapeCollisionFilterInfo = 0;
+		m_queryBodyInfo.m_shapeUserData = 0;
+		m_hitBodyInfo.m_bodyId = hknpBodyId::INVALID;
+		m_hitBodyInfo.m_shapeKey = 0xffffffff;
+		m_hitBodyInfo.m_shapeMaterialId = 0xffff;
+		m_hitBodyInfo.m_shapeCollisionFilterInfo = 0;
+		m_hitBodyInfo.m_shapeUserData = 0;
+	}
+
+	hkVector4 m_position;
+	hkVector4 m_normal;
+	hkPadSpu<hkReal> m_fraction;
+	BodyInfo m_queryBodyInfo;
+	BodyInfo m_hitBodyInfo;
+	hkUint32 m_queryType;
+	hkPadSpu<hkUint32> m_hitResult;
+};
+
+// src: Havok 2014.1.0 SDK, hknpCollisionQueryCollector.h
+class hknpCollisionQueryCollector : public hkBaseObject
+{
+public:
+	hknpCollisionQueryCollector() : m_hints(0) {}
+	virtual ~hknpCollisionQueryCollector() {}
+	virtual void reset() = 0;
+	virtual void addHit(const hknpCollisionResult& hit) = 0;
+	virtual bool hasHit() const = 0;
+	virtual int getNumHits() const = 0;
+	virtual const hknpCollisionResult* getHits() const = 0;
+
+	int m_hints;
+	hkSimdFloat32 m_earlyOutThreshold;
+};
+
+// src: Havok 2014.1.0 SDK, hknpAllHitsCollector.h
+class hknpAllHitsCollector : public hknpCollisionQueryCollector
+{
+public:
+	__forceinline hknpAllHitsCollector() { reset(); }
+	virtual __forceinline ~hknpAllHitsCollector() { reset(); }
+
+	virtual void reset()
+	{
+		m_earlyOutThreshold = hkSimdFloat32::getConstant<HK_QUADREAL_HIGH>();
+		m_hits.clear();
+	}
+	virtual void addHit(const hknpCollisionResult& hit);
+	virtual bool hasHit() const { return m_hits.getSize() > 0; }
+	virtual int getNumHits() const { return m_hits.getSize(); }
+	virtual const hknpCollisionResult* getHits() const { return m_hits.begin(); }
+
+	hkInplaceArray<hknpCollisionResult, 10> m_hits;
+};
+
+// src: PDB 1.10.155 (struct hknpCollisionQuery and its filter data: members at their offsets, the size, 0x20)
+struct hknpQueryFilterData
+{
+	hkUint16 m_materialId;               // 00
+	hkUint32 m_collisionFilterInfo;      // 04
+	hkUint64 m_userData;                 // 08
+};
+
+struct hknpCollisionQuery
+{
+	void* m_filter;                      // 00
+	hknpQueryFilterData m_filterData;    // 08
+	hkUint8 m_levelOfDetail;             // 18
+};
+
+// src: PDB 1.10.155 (struct hknpRayCastQuery: the ray and the flags at their offsets, the size, 0x60)
+struct hknpRayCastQuery : public hknpCollisionQuery
+{
+	hkcdRay m_ray;                       // 20
+	hkUint32 m_flags;                    // 50
+};
+
+extern float fBS2HkScaleSC_BGSDecalManager;   // the scale from game units to Havok units
+
+// src: PDB 1.10.155 (class bhkPickData: members at their offsets, the size, 0xe0)
+class bhkPickData
+{
+public:
+	enum COLLECTOR_TYPE
+	{
+		COLLECTOR_ALL_HITS = 0,
+		COLLECTOR_CLOSEST = 3
+	};
+
+	bhkPickData();
+	~bhkPickData();
+
+	void SetStartEnd(const NiPoint3& arFrom, const NiPoint3& arTo)
+	{
+		hkVector4f kstart;
+		hkVector4f kend;
+		kend.m_quad.m128_f32[0] = arTo.x * fBS2HkScaleSC_BGSDecalManager;
+		kend.m_quad.m128_f32[1] = arTo.y * fBS2HkScaleSC_BGSDecalManager;
+		kend.m_quad.m128_f32[2] = (&arTo.z)[0] * fBS2HkScaleSC_BGSDecalManager;
+		kend.m_quad.m128_f32[3] = 0.0f;
+		kstart.m_quad.m128_f32[0] = arFrom.x * fBS2HkScaleSC_BGSDecalManager;
+		kstart.m_quad.m128_f32[1] = arFrom.y * fBS2HkScaleSC_BGSDecalManager;
+		kstart.m_quad.m128_f32[2] = arFrom.z * fBS2HkScaleSC_BGSDecalManager;
+		kstart.m_quad.m128_f32[3] = 0.0f;
+		hkcdRay& rray = npCastQuery.m_ray;
+		hkVector4f kdir;
+		kdir.setSub(kend, kstart);
+		hkVector4f kdirection;
+		kdirection.setXYZ_W(kdir, hkSimdReal::getConstant<HK_QUADREAL_1>());
+		kdirection.zeroIfTrue(kdirection.equalZero());
+		hkVector4f kinvDirection;
+		kinvDirection.setReciprocal<HK_ACC_23_BIT, HK_DIV_SET_MAX>(kdirection);
+		kinvDirection.setInt24W(kdirection.greaterEqualZero().getMask<hkVector4ComparisonMask::MASK_XYZ>());
+		rray.m_direction = kdirection;
+		rray.m_origin = kstart;
+		rray.m_invDirection = kinvDirection;
+	}
+
+	hknpRayCastQuery npCastQuery;                  // 00
+	hknpCollisionResult npResult;                  // 60
+	hkUint64 spCastWorld;                          // c0
+	unsigned __int64 CustomCollideLayers;          // c8
+	hknpCollisionQueryCollector* pnpCollector;     // d0
+	COLLECTOR_TYPE eCollectorType;                 // d8
+	bool IncrementPickTime;                        // dc
+	bool AllowFailedPicks;                         // dd
+	bool bPickFailed;                              // de
+};
+
+// the engine's colour: red, green and blue
+class NiColor
+{
+public:
+	NiColor(float afR, float afG, float afB) : r(afR), g(afG), b(afB) {}
+
+	float r;
+	float g;
+	float b;
+};
+
+// src: PC_PDB_2019 (DECAL_CREATION_DATA: members at their offsets, the out-of-line constructor)
+class DECAL_CREATION_DATA
+{
+public:
+	DECAL_CREATION_DATA();
+
+	NiMatrix3 kProjection;                  // 0x00
+	AlignedPoint3A pOrigin;                      // 0x30
+	AlignedPoint3A pDirection;                   // 0x40
+	AlignedPoint3A pSurfaceNormal;               // 0x50
+	unsigned int hObjRefr;                  // 0x60
+	NiPointer<NiAVObject> spAVObj;          // 0x68
+	NiAVObject* pClone;                     // 0x70
+	BGSTextureSet* pTexSet;                 // 0x78
+	BGSTextureSet* pTexSet2;                // 0x80
+	int iIndex;                             // 0x88
+	float fDecalWidth;                      // 0x8c
+	float fDecalHeight;                     // 0x90
+	float fDecalDepth;                      // 0x94
+	TESObjectCELL* pParentCell;             // 0x98
+	float fParallaxOcclusionScale;          // 0xa0
+	NiAVObject* pSkinnedDecalNode;          // 0xa8
+	float fSpecular;                        // 0xb0
+	float fDecalEpsilon;                    // 0xb4
+	float fPlacementRadius;                 // 0xb8
+	NiColor kVertexColor;                   // 0xbc
+	int iBodyParts;                         // 0xc8
+	unsigned char cSubTex;                  // 0xcc
+	bool bPermanent;                        // 0xcd
+	bool bParallaxOcclusionShadows;         // 0xce
+	bool bAlphaTesting;                     // 0xcf
+	bool bAlphaBlending;                    // 0xd0
+	bool bMultiplicativeBlending;           // 0xd1
+	unsigned char ucParallaxOcclusionMaxPasses;   // 0xd2
+	bool bModelSpace;                       // 0xd3
+	bool bForceFade;                        // 0xd4
+	bool bTwoSided;                         // 0xd5
+	bool bPreprocessed;                     // 0xd6
+	bool bManualSaveLoad;                   // 0xd7
+	unsigned int uiSceneGraphIndex;         // 0xd8
+	float fDecalLifetime;                   // 0xdc
+	bool bDynamic;                          // 0xe0
+};
+
+class BGSDecalManager
+{
+public:
+	static bool IsValidDecalImpact(TESObjectREFR* apReference);
+};
+
+// src: PC_PDB_2019 (DecalData: the sizes, the parallax values, the flags and the colour)
+struct DecalData
+{
+	float fDecalMinWidth;                 // 0x00
+	float fDecalMaxWidth;                 // 0x04
+	float fDecalMinHeight;                // 0x08
+	float fDecalMaxHeight;                // 0x0c
+	float fDepth;                         // 0x10
+	float fShininess;                     // 0x14
+	float fParallaxScale;                 // 0x18
+	unsigned char cParallaxPasses;        // 0x1c
+	unsigned char cFlags;                 // 0x1d
+	unsigned char unknown01E;
+	unsigned char unknown01F;
+	unsigned char ucColorR;               // 0x20
+	unsigned char ucColorG;               // 0x21
+	unsigned char ucColorB;               // 0x22
+};
+
+// src: PC_PDB_2019 (BGSImpactData: Data, the texture sets and DData at their offsets)
+class BGSImpactData
+{
+public:
+	hkUint64 unknown000[0xa];
+	float fEffectDuration;                // 0x50
+	unsigned int eOrient;                 // 0x54
+	float fAngleThreshold;                // 0x58
+	float fPlacementRadius;               // 0x5c
+	hkUint64 unknown060;
+	BGSTextureSet* pDecalTextureSet;      // 0x68
+	BGSTextureSet* pDecalTextureSet2;     // 0x70
+	hkUint64 unknown078[4];
+	DecalData DData;                      // 0x98
+};
+
+// src: PC_PDB_2019 (NiAVObject: the world transform at its offset)
+class NiAVObjectWorld
+{
+public:
+	hkUint64 unknown000[0xe];
+	NiMatrix3 kWorldRotate;               // 0x70
+	NiPoint3 kWorldTranslate;             // 0xa0
+	float fWorldScale;                    // 0xac
+};
+
+// src: PC_PDB_2019 (BSTempEffect: the lifetime, the cell and the age; BSTempEffectParticle: the particle object)
+class BSTempEffectParticle : public NiRefObject
+{
+public:
+	float fLifetime;                      // 0x10
+	TESObjectCELL* pParentCell;           // 0x18
+	float fAge;                           // 0x20
+	bool bInitialized;                    // 0x24
+	unsigned int uiEffectID;              // 0x28
+	NiAVObjectWorld* spParticleObject;    // 0x30
+};
+
+class BGSDecalEmitter
+{
+public:
+	int iDecalsToEmit;
+	bool bFinished;
+	BGSImpactData* pDecalImpactData;
+	NiPointer<BSTempEffectParticle> spParticleData;
+
+	void Update();
+};
+
+struct DecalCountHolder
+{
+	hkUint64 unknown000[0x3c];
+	unsigned int uiCount;                 // 0x1e0
+};
+
+extern DecalCountHolder* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
+extern SettingT<GameSettingCollection> fSprayDecalsDistance;
+extern SettingT<GameSettingCollection> fSprayDecalsGravity;
+extern AlignedPoint3A vHk2BSScaleSC_BGSDecalManager;   // the scale from Havok units to game units
+extern unsigned __int64 customDecalLayerCollision_BGSDecalManager;
+extern unsigned int S20_BGSDecalManager;
+
+inline void MakeZRotation(NiMatrix3& arMatrix, float afAngle)
+{
+	float fSin;
+	float fCos;
+	DirectX::XMScalarSinCos(&fSin, &fCos, -afAngle);
+	__m128 vSin = _mm_set_ss(fSin);
+	__m128 vCos = _mm_set_ss(fCos);
+	vCos = _mm_unpacklo_ps(vCos, vSin);
+	DirectX::XMMATRIX kRotation;
+	kRotation.r[0] = vCos;
+	vCos = _mm_shuffle_ps(vCos, vCos, _MM_SHUFFLE(3, 2, 0, 1));
+	vCos = _mm_mul_ps(vCos, DirectX::g_XMNegateX);
+	kRotation.r[1] = vCos;
+	_mm_store_ps(arMatrix.m_pEntry[0].m_pt, kRotation.r[0]);
+	_mm_store_ps(arMatrix.m_pEntry[1].m_pt, kRotation.r[1]);
+	_mm_store_ps(arMatrix.m_pEntry[2].m_pt, DirectX::g_XMIdentityR2);
+}
+
+inline NiMatrix3 MulMatrix3(const NiMatrix3& arA, const NiMatrix3& arB)
+{
+	__m128 kR0 = LoadRow(arA.m_pEntry[0]);
+	__m128 kR1 = LoadRow(arA.m_pEntry[1]);
+	__m128 kR2 = LoadRow(arA.m_pEntry[2]);
+	NiMatrix3 kRes;
+	__m128 w = LoadRow(arB.m_pEntry[0]);
+	__m128 x = _mm_mul_ps(_mm_shuffle_ps(w, w, 0x00), kR0);
+	__m128 y = _mm_mul_ps(_mm_shuffle_ps(w, w, 0x55), kR1);
+	__m128 z = _mm_mul_ps(_mm_shuffle_ps(w, w, 0xaa), kR2);
+	w = LoadRow(arB.m_pEntry[1]);
+	_mm_store_ps(kRes.m_pEntry[0].m_pt, _mm_add_ps(_mm_add_ps(y, x), z));
+	x = _mm_mul_ps(_mm_shuffle_ps(w, w, 0x00), kR0);
+	y = _mm_mul_ps(_mm_shuffle_ps(w, w, 0x55), kR1);
+	z = _mm_mul_ps(_mm_shuffle_ps(w, w, 0xaa), kR2);
+	_mm_store_ps(kRes.m_pEntry[1].m_pt, _mm_add_ps(_mm_add_ps(y, x), z));
+	w = LoadRow(arB.m_pEntry[2]);
+	x = _mm_mul_ps(_mm_shuffle_ps(w, w, 0x00), kR0);
+	y = _mm_mul_ps(_mm_shuffle_ps(w, w, 0x55), kR1);
+	z = _mm_mul_ps(_mm_shuffle_ps(w, w, 0xaa), kR2);
+	_mm_store_ps(kRes.m_pEntry[2].m_pt, _mm_add_ps(_mm_add_ps(y, x), z));
+	return kRes;
+}
+
+// src: PC_PDB_2019 0x140182e10
+void BGSDecalEmitter::Update()
+{
+	BGSTextureSet* pTexSet = pDecalImpactData ? pDecalImpactData->pDecalTextureSet : 0;
+	if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->uiCount > 0 || !pTexSet)
+		return;
+	if (spParticleData->pParentCell && spParticleData->spParticleObject && iDecalsToEmit > 0 && pDecalImpactData &&
+		spParticleData->fAge <= spParticleData->fLifetime)
+	{
+		AlignedPoint3A dir(LoadRow(spParticleData->spParticleObject->kWorldRotate.m_pEntry[2]));
+		dir.Unitize();
+		AlignedPoint3A origin = spParticleData->spParticleObject->kWorldTranslate;
+
+		float fSize = BSRandom::Float(pDecalImpactData->DData.fDecalMinWidth, pDecalImpactData->DData.fDecalMaxWidth);
+
+		TESObjectCELL* pCell = spParticleData->pParentCell;
+		bhkWorld* pWorld = pCell ? pCell->GetHavokWorld() : 0;
+
+		bhkPickData pd;
+		if (pWorld)
+		{
+			AlignedPoint3A to = dir * fSprayDecalsDistance.Float() + origin;
+			to.x += BSRandom::Float(-20.0f, 20.0f);
+			to.y += BSRandom::Float(-20.0f, 20.0f);
+			float fRandZ = BSRandom::Float(-20.0f, 20.0f);
+			float fZ = fRandZ + to.z;
+			float fDrop = -(spParticleData->fAge / spParticleData->fLifetime * fSprayDecalsGravity.Float());
+			to.z = fDrop + fZ;
+
+			pd.npCastQuery.m_filterData.m_collisionFilterInfo = 0x60000;
+			pd.SetStartEnd(origin, to);
+			hknpAllHitsCollector collector;
+			pd.pnpCollector = &collector;
+			pd.eCollectorType = bhkPickData::COLLECTOR_ALL_HITS;
+
+			if ((S20_BGSDecalManager & 1) == 0)
+			{
+				S20_BGSDecalManager |= 1;
+				customDecalLayerCollision_BGSDecalManager = DecalCaster::GenerateDecalLayerCollisions(DecalCaster::CUSTOM_PICK_DEFAULT, true);
+			}
+			pd.CustomCollideLayers = customDecalLayerCollision_BGSDecalManager;
+
+			pWorld->PickObject(pd);
+
+			bool bDecalAdded = false;
+			unsigned int uiNumHits = collector.getNumHits();
+			for (unsigned int i = 0; !bDecalAdded && i < uiNumHits; ++i)
+			{
+				const hknpCollisionResult& rHit = collector.getHits()[i];
+				hknpBSWorld* pHkWorld = pWorld->pWorld;
+				const hknpBody& rBody = pHkWorld->getBody(rHit.m_hitBodyInfo.m_bodyId);
+
+				AlignedPoint3A hitpos(_mm_mul_ps(rHit.m_position.m_quad, vHk2BSScaleSC_BGSDecalManager));
+				AlignedPoint3A hitnormal(rHit.m_normal.m_quad);
+				bool bIsCharacter = (rBody.m_qualityId == 1 || (&rBody.m_qualityId)[0] == 7);
+
+				NiPointer<TESObjectREFR> spReference = TESObjectREFR_FindReferenceFor3D(bhkUtilFunctions::GetAVObjectFromBodyID(*pWorld->pWorld, rHit.m_hitBodyInfo.m_bodyId));
+
+				if (!bIsCharacter && (!spReference || !BGSDecalManager::IsValidDecalImpact(spReference)))
+					continue;
+				NiMatrix3 rot;
+				BSUtilities::GetRotationZToVectorTranspose(-hitnormal, rot);
+
+				NiMatrix3 kzrot;
+				MakeZRotation(kzrot, BSRandom::FloatTwoPi());
+				rot = MulMatrix3(rot, kzrot);
+
+				int iSubTex = BSRandom::Int(0, 4);
+
+				TESObjectCELL* pHitCell = tes->GetCellForPoint(hitpos);
+
+				DECAL_CREATION_DATA data;
+				data.fDecalWidth = fSize;
+				data.fDecalHeight = fSize;
+				data.kProjection = rot;
+				data.pOrigin = hitpos;
+				data.fDecalDepth = 48.0f;
+				data.pDirection = -hitnormal;
+				data.pSurfaceNormal = hitnormal;
+				data.cSubTex = (pDecalImpactData->DData.cFlags & 8) ? 0xff : static_cast<unsigned char>(iSubTex);
+				data.spAVObj = 0;
+				data.pTexSet = pTexSet;
+				data.pTexSet2 = pDecalImpactData->pDecalTextureSet2;
+				data.bParallaxOcclusionShadows = pDecalImpactData->DData.cFlags & 1;
+				data.fParallaxOcclusionScale = pDecalImpactData->DData.fParallaxScale;
+				data.ucParallaxOcclusionMaxPasses = pDecalImpactData->DData.cParallaxPasses;
+				data.bAlphaTesting = (pDecalImpactData->DData.cFlags >> 2) & 1;
+				data.bAlphaBlending = (pDecalImpactData->DData.cFlags >> 1) & 1;
+				data.bMultiplicativeBlending = (pDecalImpactData->DData.cFlags >> 4) & 1;
+				data.fSpecular = pDecalImpactData->DData.fShininess;
+				data.fDecalEpsilon = pDecalImpactData->fAngleThreshold;
+				data.fPlacementRadius = pDecalImpactData->fPlacementRadius;
+				data.kVertexColor = NiColor(pDecalImpactData->DData.ucColorR * (1.0f / 255.0f), pDecalImpactData->DData.ucColorG * (1.0f / 255.0f),
+					(&pDecalImpactData->DData.ucColorB)[0] * (1.0f / 255.0f));
+
+				pHitCell->AddDecal(data, false);
+
+				bDecalAdded = true;
+			}
+			if (bDecalAdded)
+				--iDecalsToEmit;
+		}
+	}
+	else
+	{
+		bFinished = true;
+	}
+}
+}   // namespace ns_BGSDecalEmitter_Update
+#pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT4_SPECIAL_MEMBERS")
+#pragma pop_macro("NIREFOBJECT_SPECIAL_MEMBERS")
 
 // @f4 0x140183be0
-namespace ns_lambda_b048149b_operator_call {
+namespace ns_BGSDecalManager_lambda_b048149b_operator_call {
 extern long NiRefObject_ms_uiObjects;
 extern const void* BSTempEffectScreenSpaceDecal_ms_RTTI;
 
@@ -541,11 +1612,11 @@ struct DecalRemoveFunctor
     const BSMultiBound* pMultiBound;
     const NiAVObject* pObject;
 
-    BSContainer::ForEachResult lambda_b048149b_operator_call(BSTempEffect* peffect, bool& abRemove) const;
+    BSContainer::ForEachResult BGSDecalManager_lambda_b048149b_operator_call(BSTempEffect* peffect, bool& abRemove) const;
 };
 
 // src: PC_PDB_2019 0x140183be0
-BSContainer::ForEachResult DecalRemoveFunctor::lambda_b048149b_operator_call(BSTempEffect* peffect, bool& abRemove) const
+BSContainer::ForEachResult DecalRemoveFunctor::BGSDecalManager_lambda_b048149b_operator_call(BSTempEffect* peffect, bool& abRemove) const
 {
     if (peffect && peffect->GetRTTI() == &BSTempEffectScreenSpaceDecal_ms_RTTI)
     {
@@ -569,10 +1640,10 @@ BSContainer::ForEachResult DecalRemoveFunctor::lambda_b048149b_operator_call(BST
     }
     return BSContainer::kContinue;
 }
-}   // namespace ns_lambda_b048149b_operator_call
+}   // namespace ns_BGSDecalManager_lambda_b048149b_operator_call
 
 // @f4 0x140184280
-namespace ns_BSTArray_ConditionalRemove_RemoveTempDecalNodeFunctor_bool {
+namespace ns_BSTArray_ConditionalRemove_BGSDecalNode {
 class BSTempEffect;
 template <class T> class NiPointer;
 
@@ -834,10 +1905,10 @@ struct RemoveTempDecalNodeFunctor
 // src: PC_PDB_2019 0x140184280
 template void BSTArray<NiPointer<BGSDecalNode>, BSTArrayHeapAllocator>::ConditionalRemove<const RemoveTempDecalNodeFunctor>(
     const RemoveTempDecalNodeFunctor& aFunctor, bool abRemoveFast);
-}   // namespace ns_BSTArray_ConditionalRemove_RemoveTempDecalNodeFunctor_bool
+}   // namespace ns_BSTArray_ConditionalRemove_BGSDecalNode
 
 // @f4 0x140184460
-namespace ns_BSTArray_ConditionalRemove_lambda_1a4c5243_bool {
+namespace ns_BSTArray_ConditionalRemove_lambda_1a4c5243 {
 class BSDynamicTriShape;
 class BSFadeNode;
 class BSGeometry;
@@ -1043,13 +2114,13 @@ public:
         --size;
         return at(index);
     }
-    template<class Predicate> void BSTArray_ConditionalRemove_lambda_1a4c5243_bool(const Predicate&, bool);
+    template<class Predicate> void BSTArray_ConditionalRemove_lambda_1a4c5243(const Predicate&, bool);
 };
 
 // BSTArray<NiPointer<BSTempEffect>,BSTArrayHeapAllocator>::ConditionalRemove<lambda_1a4c5243953402da975abf251f5e1129> (same body as 0x140184bd0)
 // src: PC_PDB_2019 0x140184460
 template<> template<>
-void BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>::BSTArray_ConditionalRemove_lambda_1a4c5243_bool(
+void BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>::BSTArray_ConditionalRemove_lambda_1a4c5243(
     const RemoveDecalsInCell& aFunctor, bool abRemoveFast) {
     iterator curr = begin();
     BSContainer::ForEachResult result = BSContainer::Continue;
@@ -1066,10 +2137,10 @@ void BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>::BSTArray_Conditio
         }
     }
 }
-}   // namespace ns_BSTArray_ConditionalRemove_lambda_1a4c5243_bool
+}   // namespace ns_BSTArray_ConditionalRemove_lambda_1a4c5243
 
 // @f4 0x1401845f0
-namespace ns_BSTArray_ConditionalRemove_lambda_5b5d2d1a_bool {
+namespace ns_BSTArray_ConditionalRemove_lambda_5b5d2d1a {
 // BSTArray<BGSDecalEmitter*,BSTArrayHeapAllocator>::ConditionalRemove over the cell test of
 // BGSDecalManager::RemoveAllDecalsFromCell: every emitter whose particle effect belongs to the cell
 // being unloaded loses its back pointer, is deleted, and is dropped from the array.
@@ -1212,7 +2283,7 @@ enum ForEachResult {
 }
 
 // The predicate of BGSDecalManager::RemoveAllDecalsFromCell over its emitter array: the cell is held by
-// reference, as the captured parameter.  src: lambda_5b5d2d1a_operator_call (the predicate's own out-of-line body)
+// reference, as the captured parameter.  src: BGSDecalManager_lambda_5b5d2d1a_operator_call (the predicate's own out-of-line body)
 struct DecalEmitterCellTest {
     BSContainer::ForEachResult operator()(BGSDecalEmitter* apEmitter, bool& abRemove) const
     {
@@ -1344,10 +2415,10 @@ void BSTArray<T, Allocator>::ConditionalRemove(const DecalEmitterCellTest& aFunc
 
 template void BSTArray<BGSDecalEmitter*, BSTArrayHeapAllocator>::ConditionalRemove(
     const DecalEmitterCellTest& aFunctor, bool abRemoveFast);
-}   // namespace ns_BSTArray_ConditionalRemove_lambda_5b5d2d1a_bool
+}   // namespace ns_BSTArray_ConditionalRemove_lambda_5b5d2d1a
 
 // @f4 0x140184a00
-namespace ns_BSTArray_ConditionalRemove_lambda_b048149b_bool {
+namespace ns_BSTArray_ConditionalRemove_lambda_b048149b {
 // ForEachResult, the iterator and the Remove helpers below are reasoned names (only ConditionalRemove, Remove and
 // the lambda's operator() are from the symbols).
 namespace BSContainer
@@ -1451,11 +2522,11 @@ public:
 
 // Stands in for the decal manager's lambda (its type has no source name); its operator() is not inlined here.
 struct DecalRemoveTest;
-BSContainer::ForEachResult lambda_b048149b_operator_call(const DecalRemoveTest* apThis, BSTempEffect* apEffect, bool& abRemove);
+BSContainer::ForEachResult BGSDecalManager_lambda_b048149b_operator_call(const DecalRemoveTest* apThis, BSTempEffect* apEffect, bool& abRemove);
 
 struct DecalRemoveTest
 {
-    BSContainer::ForEachResult operator()(BSTempEffect* apEffect, bool& abRemove) const { return lambda_b048149b_operator_call(this, apEffect, abRemove); }
+    BSContainer::ForEachResult operator()(BSTempEffect* apEffect, bool& abRemove) const { return BGSDecalManager_lambda_b048149b_operator_call(this, apEffect, abRemove); }
 };
 
 // src: PC_PDB_2019 0x140184a00
@@ -1486,10 +2557,10 @@ void BSTArray<T, Allocator>::ConditionalRemove(const Functor& aFunctor, bool abR
 }
 
 template void BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>::ConditionalRemove<DecalRemoveTest>(const DecalRemoveTest& aFunctor, bool abRemoveFast);
-}   // namespace ns_BSTArray_ConditionalRemove_lambda_b048149b_bool
+}   // namespace ns_BSTArray_ConditionalRemove_lambda_b048149b
 
 // @f4 0x140184bd0
-namespace ns_BSTArray_ConditionalRemove_lambda_c8617226_bool {
+namespace ns_BSTArray_ConditionalRemove_lambda_c8617226 {
 class BSDynamicTriShape;
 class BSFadeNode;
 class BSGeometry;
@@ -1695,13 +2766,13 @@ public:
         --size;
         return at(index);
     }
-    template<class Predicate> void BSTArray_ConditionalRemove_lambda_c8617226_bool(const Predicate&, bool);
+    template<class Predicate> void BSTArray_ConditionalRemove_lambda_c8617226(const Predicate&, bool);
 };
 
 // BSTArray<NiPointer<BSTempEffect>,BSTArrayHeapAllocator>::ConditionalRemove<lambda_c8617226e8860518f994fb8>
 // src: PC_PDB_2019 0x140184bd0
 template<> template<>
-void BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>::BSTArray_ConditionalRemove_lambda_c8617226_bool(
+void BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>::BSTArray_ConditionalRemove_lambda_c8617226(
     const RemoveDecalsInCell& aFunctor, bool abRemoveFast) {
     iterator curr = begin();
     BSContainer::ForEachResult result = BSContainer::Continue;
@@ -1718,10 +2789,10 @@ void BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>::BSTArray_Conditio
         }
     }
 }
-}   // namespace ns_BSTArray_ConditionalRemove_lambda_c8617226_bool
+}   // namespace ns_BSTArray_ConditionalRemove_lambda_c8617226
 
 // @f4 0x140184dc0
-namespace ns_BSTArray_ForEach_BSContainer_ArrayElementDeleter_BGSDecalEmitter {
+namespace ns_BSTArray_ForEach_BGSDecalEmitter {
 class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -1787,7 +2858,7 @@ template<> template<> BSContainer::ForEachResult BSTArray<BGSDecalEmitter*,BSTAr
     const auto last=EndPointer();
     return BSContainer::ForEach(current,last,functor);
 }
-}   // namespace ns_BSTArray_ForEach_BSContainer_ArrayElementDeleter_BGSDecalEmitter
+}   // namespace ns_BSTArray_ForEach_BGSDecalEmitter
 
 // @f4 0x140187a00
 namespace ns_BSTempEffectScreenSpaceDecal_LoadGame {
@@ -1881,7 +2952,7 @@ public:
     void release(EntryBase *entry) { pushAbsolute(entry, step + 63); }
 };
 }
-extern BSResource::TextureDB *BSTSingletonSDMBase_pinstanceS_23;
+extern BSResource::TextureDB *BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 namespace BSResource {
 template<class T, class DB> class RHandleType {
 public:
@@ -1890,7 +2961,7 @@ public:
     ~RHandleType() {
         T *entry = pEntry;
         if (entry) {
-            DB *db = BSTSingletonSDMBase_pinstanceS_23;
+            DB *db = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
             if (EntryDBBaseUtil::ReleaseEntryAction(entry))
                 db->release(entry);
         }
@@ -1903,7 +2974,7 @@ struct ID : FileID {
     ID(unsigned d, unsigned f, unsigned e) : FileID(f,e), dir(d) {}
 };
 }
-extern int BSTextureDB_Request_BSTextureDB_2(const BSResource::ID &, BSResource::TextureHandle &, bool, unsigned, unsigned, bool, bool, bool);
+extern int BSTextureDB_Request_ID(const BSResource::ID &, BSResource::TextureHandle &, bool, unsigned, unsigned, bool, bool, bool);
 namespace BSDeferredDecal {
 class BSDFDecal : public NiRefObject {
 public:
@@ -1964,7 +3035,7 @@ void BSTempEffectScreenSpaceDecal::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer)
             apLoadGameBuffer->Read(isSRGB);
             apLoadGameBuffer->Read(isCubeMap);
             BSResource::ID resource(dir,file,ext);
-            BSTextureDB_Request_BSTextureDB_2(resource,htextureHandles[i],isCubeMap,loadLevel,0,false,isSRGB,true);
+            BSTextureDB_Request_ID(resource,htextureHandles[i],isCubeMap,loadLevel,0,false,isSRGB,true);
         }
     }
     NiMatrix3 projection;

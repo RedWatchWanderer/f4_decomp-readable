@@ -7,7 +7,7 @@
 
 // @f4 0x1425451f0
 namespace ns_MovementAgentActorAvoider_IsActorOverlappingPath {
-extern NiPoint3 NiPoint3_ZERO_2;
+extern NiPoint3 NiPoint3_ZERO;
 
 struct __declspec(align(16)) NiPoint3A {
     float x, y, z;
@@ -105,7 +105,7 @@ bool MovementAgentActorAvoider::IsActorOverlappingPath(const AvoidActorInfo& arI
     bool bOverlapping = false;
     float fDistanceSquared = FLT_MAX;
     NiPoint3A closestPointOnPath(arInfo.CurrentLocation);
-    NiPoint3A ignoreTangent(NiPoint3_ZERO_2);
+    NiPoint3A ignoreTangent(NiPoint3_ZERO);
     if (pRegisterInterface) {
         IMovementPathManager* pPathManager = pRegisterInterface->QueryInterface(IMovementQueryPathFollowing_TypeString);
         if (pPathManager && pPathManager->GetClosestPointOnPath(arInfo.CurrentLocation, 0.0f, closestPointOnPath, ignoreTangent)) {

@@ -63,14 +63,14 @@ void* getVtableBSPassByTargetTriggerModifier()
 namespace ns_init_BSPassByTargetTriggerModifierClass {
 extern unsigned char BSPassByTargetTriggerModifier_Default[];
 extern unsigned char BSPassByTargetTriggerModifierClass_Members[];
-extern unsigned char hkbModifierClass_2[];
+extern unsigned char hkbModifierClass[];
 extern unsigned char BSPassByTargetTriggerModifierClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, void*, int64_t, int, uint32_t);
 
 void init_BSPassByTargetTriggerModifierClass()
 {
-    hkClass_ctor(BSPassByTargetTriggerModifierClass, "BSPassByTargetTriggerModifier", hkbModifierClass_2, 176, 0, 0, 0, 0, BSPassByTargetTriggerModifierClass_Members, 5, BSPassByTargetTriggerModifier_Default, 0, 0, 1);
+    hkClass_ctor(BSPassByTargetTriggerModifierClass, "BSPassByTargetTriggerModifier", hkbModifierClass, 176, 0, 0, 0, 0, BSPassByTargetTriggerModifierClass_Members, 5, BSPassByTargetTriggerModifier_Default, 0, 0, 1);
 }
 }   // namespace ns_init_BSPassByTargetTriggerModifierClass
 
@@ -82,17 +82,17 @@ extern void (*BSPassByTargetTriggerModifierTypeInfo_m_finishLoadedObjectFunction
 extern void (*BSPassByTargetTriggerModifierTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* BSPassByTargetTriggerModifierTypeInfo_m_vtable;
 extern unsigned __int64 BSPassByTargetTriggerModifierTypeInfo_m_size;
-extern char string_2151[];
-extern char string_2152[];
-void* getVtableBSPassByTargetTriggerModifier_BSPassByTargetTriggerModifierReflection();
+extern char str_BSPassByTargetTriggerModifier[];
+extern char str_BSPassByTargetTriggerModifier_2[];
+void* getVtableBSPassByTargetTriggerModifier();
 void finishLoadedObjectBSPassByTargetTriggerModifier();
 void cleanupLoadedObjectBSPassByTargetTriggerModifier();
 
 void init_BSPassByTargetTriggerModifierTypeInfo()
 {
-	void* pResult = getVtableBSPassByTargetTriggerModifier_BSPassByTargetTriggerModifierReflection();
-	BSPassByTargetTriggerModifierTypeInfo = string_2151;
-	BSPassByTargetTriggerModifierTypeInfo_m_scopedName = string_2152;
+	void* pResult = getVtableBSPassByTargetTriggerModifier();
+	BSPassByTargetTriggerModifierTypeInfo = str_BSPassByTargetTriggerModifier;
+	BSPassByTargetTriggerModifierTypeInfo_m_scopedName = str_BSPassByTargetTriggerModifier_2;
 	BSPassByTargetTriggerModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjectBSPassByTargetTriggerModifier;
 	BSPassByTargetTriggerModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjectBSPassByTargetTriggerModifier;
 	BSPassByTargetTriggerModifierTypeInfo_m_vtable = pResult;

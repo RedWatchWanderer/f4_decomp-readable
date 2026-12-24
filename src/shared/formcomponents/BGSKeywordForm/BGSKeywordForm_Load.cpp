@@ -4,19 +4,19 @@ class ScrapHeap;
 class TESFile;
 class BGSKeyword;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
-extern bool TESFile_GetChunkData_void_u_int(TESFile *self, void *apData, unsigned int auiMaxSize) throw();
+extern bool TESFile_GetChunkData_uint(TESFile *self, void *apData, unsigned int auiMaxSize) throw();
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence) throw();
 class MemoryManager;
 extern ScrapHeap *MemoryManager_GetThreadScrapHeap(MemoryManager *self) throw();
-extern void *ScrapHeap_Allocate_u_int64_u_int64(ScrapHeap *self, unsigned __int64 aSize, unsigned __int64 aAlignment) throw();
+extern void *ScrapHeap_Allocate(ScrapHeap *self, unsigned __int64 aSize, unsigned __int64 aAlignment) throw();
 class MemoryManager {
 public:
   ScrapHeap *GetThreadScrapHeap() { return MemoryManager_GetThreadScrapHeap(this); }
-  void *AllocateScrap(unsigned __int64 aSize) { return ScrapHeap_Allocate_u_int64_u_int64(GetThreadScrapHeap(), aSize, 8); }
+  void *AllocateScrap(unsigned __int64 aSize) { return ScrapHeap_Allocate(GetThreadScrapHeap(), aSize, 8); }
 };
 extern void *MemoryManager_Allocate(MemoryManager *self, unsigned __int64 aSize, unsigned int auiAlignment, bool abAlignmentRequired) throw();
 extern bool TESFile_NextChunk(TESFile *self) throw();
@@ -45,8 +45,8 @@ inline void *operator new[](size_t aSize, MemoryManagerAllocation) {
 }
 struct MemoryContext {
   unsigned int uiPrevious;
-  explicit MemoryContext(unsigned int auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-  ~MemoryContext() { etMemContextS_2 = uiPrevious; }
+  explicit MemoryContext(unsigned int auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+  ~MemoryContext() { etMemContextS = uiPrevious; }
 };
 class BaseFormComponent {
 public:
@@ -67,7 +67,7 @@ public:
 void BGSKeywordForm::Load(TESFile *apFile) {
   MemoryContext context(98);
   if (apFile) {
-    TESFile_GetChunkData_void_u_int(apFile, &uiNumKeywords, 4);
+    TESFile_GetChunkData_uint(apFile, &uiNumKeywords, 4);
     if (uiNumKeywords)
       pKeywordsA = new (kMemoryManager) BGSKeyword *[uiNumKeywords];
     TESFile_NextChunk(apFile);
@@ -76,7 +76,7 @@ void BGSKeywordForm::Load(TESFile *apFile) {
     unsigned int *kwdA = kwdBuffer;
     if (uiNumKeywords > 32)
       kwdA = static_cast<unsigned int *>(GetMemoryManager()->AllocateScrap(sizeof(unsigned int) * uiNumKeywords));
-    TESFile_GetChunkData_void_u_int(apFile, kwdA, uiNumKeywords * sizeof(unsigned int));
+    TESFile_GetChunkData_uint(apFile, kwdA, uiNumKeywords * sizeof(unsigned int));
     for (unsigned int i = 0; i < uiNumKeywords; ++i) {
       unsigned int v = kwdA[i];
       TESForm::AddCompileIndex(v, apFile);

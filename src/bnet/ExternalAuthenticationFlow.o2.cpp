@@ -79,7 +79,7 @@ class HttpResponseInfo;
 class RequestOutcome
 {
 public:
-    void bnet_AuthenticationFlow_AssignSystem_2(int failed, uint64_t error, const HttpResponseInfo& response);
+    void bnet_AuthenticationFlow_AssignSystem_Status(int failed, uint64_t error, const HttpResponseInfo& response);
 };
 
 struct FlowContext
@@ -145,7 +145,7 @@ private:
 void AuthenticationFlow::bnet_ExternalAuthenticationFlow_OnVCCSFulfillmentFirstPartyUpdated(uint64_t, void*, uint64_t error, const HttpResponseInfo& response)
 {
     if (context)
-        context->outcome.bnet_AuthenticationFlow_AssignSystem_2(error != 0, error, response);
+        context->outcome.bnet_AuthenticationFlow_AssignSystem_Status(error != 0, error, response);
 }
 
 }

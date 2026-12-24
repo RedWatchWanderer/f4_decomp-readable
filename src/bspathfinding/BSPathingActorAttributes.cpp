@@ -101,7 +101,7 @@ public:
     virtual void ReservedSlot7() = 0;
     virtual uint64_t Invoke(uint64_t) = 0;
 };
-uint64_t BSTPathingFactoryManager_Read_MovementPathManagerAgentAvoidBox(uint64_t, uint64_t);
+uint64_t BSTPathingFactoryManager_Read_BSPathingLockData(uint64_t, uint64_t);
 class DispatchInterface_6f {
 public:
     virtual void ReservedSlot0() = 0;
@@ -127,7 +127,7 @@ uint64_t BSPathingActorAttributes_Read(uint64_t arg1, uint64_t arg2)
     reinterpret_cast<DispatchInterface_33*>(arg2)->Invoke(arg1 + 0x8);
     reinterpret_cast<DispatchInterface_40*>(arg2)->Invoke(arg1 + 0x18);
     reinterpret_cast<DispatchInterface_4d*>(arg2)->Invoke(arg1 + 0x1c);
-    BSTPathingFactoryManager_Read_MovementPathManagerAgentAvoidBox(arg2, arg1 + 0x10);
+    BSTPathingFactoryManager_Read_BSPathingLockData(arg2, arg1 + 0x10);
     outputValue1 = 0;
     const uint64_t callResult7 = reinterpret_cast<DispatchInterface_6f*>(arg2)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
     return callResult7;

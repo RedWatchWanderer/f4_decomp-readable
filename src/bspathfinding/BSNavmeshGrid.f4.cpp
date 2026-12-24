@@ -224,7 +224,7 @@ public:
     CellList() throw() {}
     ~CellList() throw();
 
-    void BSTArray_CopyTo_BSTArray_u_short_BSTArrayHeapAllocator(CellList* target) const;   // copies this list into target
+    void BSTArray_CopyTo_ushort(CellList* target) const;   // copies this list into target
 
     static void* operator new[](size_t size)
     {
@@ -261,6 +261,6 @@ void Grid::BSNavmeshGrid_CopyTo(Grid* target) const
     uint32_t count = target->settings.dimension * target->settings.dimension;
     target->cells = new CellList[count];
     for (uint32_t i = 0; i < count; ++i)
-        cells[i].BSTArray_CopyTo_BSTArray_u_short_BSTArrayHeapAllocator(&target->cells[i]);
+        cells[i].BSTArray_CopyTo_ushort(&target->cells[i]);
 }
 }   // namespace ns_BSNavmeshGrid_CopyTo

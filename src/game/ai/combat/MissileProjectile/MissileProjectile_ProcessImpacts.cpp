@@ -703,7 +703,7 @@ public:
 
 // The VATS singleton's instance pointer, read at its use through its placeholder because the checker binds only
 // placeholders: the zero-initialised static pinstanceS of the singleton base's QInstancePtr for VATS (src: PDB 1.10.155).
-extern VATS* BSTSingletonSDMBase_pinstanceS_57;
+extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;
 
 // The invalid handle BSUntypedPointerHandle<21, 5>::hNull, read through its address: its bits (src: PDB 1.10.155).
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
@@ -749,8 +749,8 @@ bool MissileProjectile::ProcessImpacts()
 
         if (eImpactResult == IR_IMPALE) return GetImpactProcessed();
 
-        if (BSTSingletonSDMBase_pinstanceS_57->spFirstProjectile == this) BSTSingletonSDMBase_pinstanceS_57->SetFirstProjectile(NiPointer<Projectile>());
-        if (BSTSingletonSDMBase_pinstanceS_57->spLastProjectile == this) BSTSingletonSDMBase_pinstanceS_57->SetLastProjectile(NiPointer<Projectile>());
+        if (BSTSingletonSDMBase_pinstanceS_VATS->spFirstProjectile == this) BSTSingletonSDMBase_pinstanceS_VATS->SetFirstProjectile(NiPointer<Projectile>());
+        if (BSTSingletonSDMBase_pinstanceS_VATS->spLastProjectile == this) BSTSingletonSDMBase_pinstanceS_VATS->SetLastProjectile(NiPointer<Projectile>());
     }
 
     return GetImpactProcessed();

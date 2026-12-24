@@ -38,14 +38,14 @@ extern "C" {
 extern uint32_t S4_MovementHandlerAgentAnglePassThrough;
 extern BSFixedString typeString_MovementHandlerAgentAnglePassThrough;
 extern void* autoRegisterMovementHandlerAgentAnglePassThrough;
-extern const void* AutoRegisterFactory_vftable_589;
-extern const void* AutoRegisterMovementAgentCreator_vftable_20;
+extern const void* AutoRegisterFactory_vftable_MovementHandlerAgentAnglePassThrough;
+extern const void* AutoRegisterMovementAgentCreator_vftable_MovementHandlerAgentAnglePassThrough;
 void atexit_MovementHandlerAgentAnglePassThrough_QClassAgentType_typeString();
 void atexit_autoRegisterMovementHandlerAgentAnglePassThrough();
 int atexit(void (*func)(void));
-BSTFactoryManager& BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven();
-bool BSTScatterTableKernel_SetAt_MovementHandlerAgentAnimationDriven(BSTScatterTable* table, void* entries, uint32_t hash, const BSFixedString& key, void* const& value, NoOpPreviousValueFunctor& functor);
-void BSTScatterTableBase_Rehash_MovementHandlerAgentAnimationDriven(BSTScatterTable* table);
+BSTFactoryManager& BSTSingletonImplicit_QInstance_MovementAgent();
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerAgentAnimationDrive(BSTScatterTable* table, void* entries, uint32_t hash, const BSFixedString& key, void* const& value, NoOpPreviousValueFunctor& functor);
+void BSTScatterTableBase_Rehash_MovementAgent(BSTScatterTable* table);
 }
 
 static inline uint32_t HashFixedString(const BSFixedString& str) {
@@ -57,8 +57,8 @@ static inline uint32_t HashFixedString(const BSFixedString& str) {
 static inline void InsertEntry(BSTScatterTable* table, const BSFixedString& key, void* const& value) {
     uint32_t hash = HashFixedString(key);
     NoOpPreviousValueFunctor functor;
-    while (!BSTScatterTableKernel_SetAt_MovementHandlerAgentAnimationDriven(table, table->entries, hash, key, value, functor)) {
-        BSTScatterTableBase_Rehash_MovementHandlerAgentAnimationDriven(table);
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerAgentAnimationDrive(table, table->entries, hash, key, value, functor)) {
+        BSTScatterTableBase_Rehash_MovementAgent(table);
     }
 }
 
@@ -71,11 +71,11 @@ int InitMovementHandlerAgentAnglePassThroughCreator() {
             new (&typeString_MovementHandlerAgentAnglePassThrough) BSFixedString("Angle Pass Through");
             atexit(atexit_MovementHandlerAgentAnglePassThrough_QClassAgentType_typeString);
         }
-        autoRegisterMovementHandlerAgentAnglePassThrough = const_cast<void*>(static_cast<const void*>(&AutoRegisterFactory_vftable_589));
+        autoRegisterMovementHandlerAgentAnglePassThrough = const_cast<void*>(static_cast<const void*>(&AutoRegisterFactory_vftable_MovementHandlerAgentAnglePassThrough));
         void* creator = &autoRegisterMovementHandlerAgentAnglePassThrough;
-        BSTFactoryManager& mgr = BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven();
+        BSTFactoryManager& mgr = BSTSingletonImplicit_QInstance_MovementAgent();
         InsertEntry(&mgr.table, typeString_MovementHandlerAgentAnglePassThrough, creator);
-        autoRegisterMovementHandlerAgentAnglePassThrough = const_cast<void*>(static_cast<const void*>(&AutoRegisterMovementAgentCreator_vftable_20));
+        autoRegisterMovementHandlerAgentAnglePassThrough = const_cast<void*>(static_cast<const void*>(&AutoRegisterMovementAgentCreator_vftable_MovementHandlerAgentAnglePassThrough));
         MovementAgent::RegisterSaveType(4, typeString_MovementHandlerAgentAnglePassThrough);
     }
     return atexit(atexit_autoRegisterMovementHandlerAgentAnglePassThrough);

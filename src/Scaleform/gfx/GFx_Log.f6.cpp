@@ -243,7 +243,7 @@ UPInt Format(const MsgFormat::Sink& result, const char* fmt, const float& v1, co
 }   // namespace ns_Scaleform_Format_float_float_float_float_float_float_float_float
 
 // @f4 0x142129d40
-namespace ns_Scaleform_GFx_Format_char_u_int64_Scaleform_Render_Matrix2x4_float {
+namespace ns_Scaleform_GFx_Format_Matrix2x4 {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_Log.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
 // src: PC_PDB_2019 0x142129d40
@@ -568,4 +568,4 @@ char* Format(char* buf, size_t bufSize, const Render::Matrix2F& matrix)
     return buf;
 }
 }}
-}   // namespace ns_Scaleform_GFx_Format_char_u_int64_Scaleform_Render_Matrix2x4_float
+}   // namespace ns_Scaleform_GFx_Format_Matrix2x4

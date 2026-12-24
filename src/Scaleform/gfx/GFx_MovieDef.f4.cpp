@@ -1,9 +1,2884 @@
 // Functions of Scaleform/gfx/GFx_MovieDef in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include <new>
 #include <windows.h>
 #include <intrin.h>
-#include <new>
 #include <string.h>
+
+// @f4 0x1421ee6a0
+namespace ns_Scaleform_HashSetBase_add_ResourceId_StringLH_FixedSizeHash_HashsetCachedNodeEntry {
+namespace Scaleform {
+
+template <class T, int SID> struct AllocatorLH {};
+template <class T, int SID> struct AllocatorGH {};
+
+class String {
+protected:
+    struct NoInit {};
+    __forceinline String(NoInit) {}
+public:
+    uintptr_t HeapTypeBits;
+    String(const String& src);
+    void operator=(const String& src);
+    struct NoCaseHashFunctor {};
+};
+
+class StringLH : public String {
+private:
+    void CopyConstructHelper(const String& src);
+public:
+    __forceinline StringLH(const String& src) : String(NoInit()) {
+        CopyConstructHelper(src);
+    }
+    __forceinline StringLH(const StringLH& src) : String(NoInit()) {
+        CopyConstructHelper(src);
+    }
+    __forceinline void operator=(const String& src) {
+        String::operator=(src);
+    }
+    __forceinline void operator=(const StringLH& src) {
+        String::operator=(src);
+    }
+};
+
+template <class T>
+class IdentityHash {
+public:
+    __forceinline uint64_t operator()(const T& data) const {
+        return reinterpret_cast<uint64_t>(data);
+    }
+};
+
+template <class T>
+class FixedSizeHash {
+public:
+    __forceinline uint64_t operator()(const T& data) const {
+        const uint8_t* p = reinterpret_cast<const uint8_t*>(&data);
+        uint64_t h = 5381;
+        uint64_t n = sizeof(T);
+        while (n > 0) {
+            h = h * 65599 + p[--n];
+        }
+        return h;
+    }
+};
+
+template <class T>
+class Ptr {
+public:
+    T* pObject;
+    __forceinline Ptr(T* p) : pObject(p) {
+        if (p) {
+            p->AddRef();
+        }
+    }
+    __forceinline Ptr(const Ptr& o) : pObject(o.pObject) {
+        if (pObject) {
+            pObject->AddRef();
+        }
+    }
+    __forceinline Ptr& operator=(const Ptr& o) {
+        if (o.pObject) {
+            o.pObject->AddRef();
+        }
+        if (pObject) {
+            pObject->Release();
+        }
+        pObject = o.pObject;
+        return *this;
+    }
+    __forceinline Ptr& operator=(T* p) {
+        if (p) {
+            p->AddRef();
+        }
+        if (pObject) {
+            pObject->Release();
+        }
+        pObject = p;
+        return *this;
+    }
+};
+
+template <class T, class HashF>
+class HashsetEntry {
+public:
+    int64_t NextInChain;
+    T Value;
+
+    template <class K>
+    __forceinline HashsetEntry(const K& key, int64_t next) : NextInChain(next), Value(key) {}
+    __forceinline HashsetEntry(const HashsetEntry& e) : NextInChain(e.NextInChain), Value(e.Value) {}
+
+    bool IsEmpty() const { return NextInChain == -2; }
+    uint64_t GetCachedHash(uint64_t maskValue) const { return HashF()(Value) & maskValue; }
+    void SetCachedHash(uint64_t) {}
+};
+
+template <class T, class HashF>
+class HashsetCachedEntry {
+public:
+    int64_t NextInChain;
+    uint64_t HashValue;
+    T Value;
+
+    template <class K>
+    __forceinline HashsetCachedEntry(const K& key, int64_t next) : NextInChain(next), Value(key) {}
+    __forceinline HashsetCachedEntry(const HashsetCachedEntry& e) : NextInChain(e.NextInChain), HashValue(e.HashValue), Value(e.Value) {}
+
+    bool IsEmpty() const { return NextInChain == -2; }
+    uint64_t GetCachedHash(uint64_t) const { return HashValue; }
+    void SetCachedHash(uint64_t hashValue) { HashValue = hashValue; }
+};
+
+template <class T, class HashF>
+class HashsetNodeEntry {
+public:
+    int64_t NextInChain;
+    T Value;
+
+    template <class K>
+    __forceinline HashsetNodeEntry(const K& key, int64_t next) : NextInChain(next), Value(key) {}
+    __forceinline HashsetNodeEntry(const HashsetNodeEntry& e) : NextInChain(e.NextInChain), Value(e.Value) {}
+
+    bool IsEmpty() const { return NextInChain == -2; }
+    uint64_t GetCachedHash(uint64_t maskValue) const { return HashF()(Value) & maskValue; }
+    void SetCachedHash(uint64_t) {}
+};
+
+template <class T, class HashF>
+class HashsetCachedNodeEntry {
+public:
+    int64_t NextInChain;
+    uint64_t HashValue;
+    T Value;
+
+    template <class K>
+    __forceinline HashsetCachedNodeEntry(const K& key, int64_t next) : NextInChain(next), Value(key) {}
+    __forceinline HashsetCachedNodeEntry(const HashsetCachedNodeEntry& e) : NextInChain(e.NextInChain), HashValue(e.HashValue), Value(e.Value) {}
+
+    bool IsEmpty() const { return NextInChain == -2; }
+    uint64_t GetCachedHash(uint64_t) const { return HashValue; }
+    void SetCachedHash(uint64_t hashValue) { HashValue = hashValue; }
+};
+
+template <class C, class U, class HashF>
+struct HashNode {
+    struct NodeRef {
+        const C* pFirst;
+        const U* pSecond;
+    };
+
+    C First;
+    U Second;
+
+    __forceinline HashNode(const HashNode& src) : First(src.First), Second(src.Second) {}
+    __forceinline HashNode(const NodeRef& src) : First(*src.pFirst), Second(*src.pSecond) {}
+    __forceinline void operator=(const NodeRef& src) { First = *src.pFirst; Second = *src.pSecond; }
+
+    struct NodeHashF {
+        __forceinline uint64_t operator()(const HashNode& data) const {
+            return HashF()(data.First);
+        }
+    };
+    struct NodeAltHashF {};
+};
+
+template <class U, class HashF>
+struct StringLH_HashNode {
+    struct NodeRef {
+        const String* pFirst;
+        const U* pSecond;
+    };
+
+    StringLH First;
+    U Second;
+
+    __forceinline StringLH_HashNode(const StringLH_HashNode& src) : First(src.First), Second(src.Second) {}
+    __forceinline StringLH_HashNode(const NodeRef& src) : First(*src.pFirst), Second(*src.pSecond) {}
+
+    __forceinline void operator=(const NodeRef& src) { First = *src.pFirst; Second = *src.pSecond; }
+
+    struct NodeHashF {
+        __forceinline uint64_t operator()(const StringLH_HashNode& data) const {
+            return HashF()(data.First);
+        }
+    };
+    struct NodeAltHashF {};
+};
+
+template <class C, class HashF, class AltHashF, class Allocator, class Entry>
+class HashSetBase {
+public:
+    struct TableType {
+        uint64_t EntryCount;
+        uint64_t SizeMask;
+    };
+
+    TableType* pTable;
+
+    Entry& E(uint64_t index) { return reinterpret_cast<Entry*>(pTable + 1)[index]; }
+
+    void CheckExpand(void* pmemAddr);
+
+private:
+    void setRawCapacity(void* pheapAddr, uint64_t newSize);
+
+    __forceinline void checkExpandInline(void* pmemAddr) {
+        if (pTable == 0) {
+            setRawCapacity(pmemAddr, 8);
+        } else if (pTable->EntryCount * 5 > (pTable->SizeMask + 1) * 4) {
+            setRawCapacity(pmemAddr, (pTable->SizeMask + 1) * 2);
+        }
+    }
+
+    template <class K>
+    void add(void* pmemAddr, const K& key, uint64_t hashValue);
+};
+
+namespace GFx { class ResourceId { public: uint32_t Id; }; }
+
+typedef HashNode<GFx::ResourceId, StringLH, FixedSizeHash<GFx::ResourceId> > ValT;
+typedef HashsetCachedNodeEntry<ValT, ValT::NodeHashF> EntryT;
+typedef HashSetBase<ValT, ValT::NodeHashF, ValT::NodeAltHashF, AllocatorLH<GFx::ResourceId, 2>, EntryT> TargetHashSet;
+
+// src: PC_PDB_2019 0x1421ee6a0
+template <>
+template <>
+void TargetHashSet::add<ValT >(void* pmemAddr, const ValT& key, uint64_t hashValue)
+{
+    CheckExpand(pmemAddr);
+
+    hashValue &= pTable->SizeMask;
+    uint64_t index = hashValue;
+    pTable->EntryCount++;
+
+    EntryT* naturalEntry = &E(index);
+
+    if (naturalEntry->IsEmpty()) {
+        new (naturalEntry) EntryT(key, -1);
+    } else {
+        int64_t blankIndex = index;
+        do {
+            blankIndex = (blankIndex + 1) & pTable->SizeMask;
+        } while (!E(blankIndex).IsEmpty());
+
+        EntryT* blankEntry = &E(blankIndex);
+
+        if (naturalEntry->GetCachedHash(pTable->SizeMask) == index) {
+            new (blankEntry) EntryT(*naturalEntry);
+            naturalEntry->Value = key;
+            naturalEntry->NextInChain = blankIndex;
+        } else {
+            int64_t collidedIndex = naturalEntry->GetCachedHash(pTable->SizeMask);
+            for (;;) {
+                EntryT* e = &E(collidedIndex);
+                if (e->NextInChain == static_cast<int64_t>(index)) {
+                    new (blankEntry) EntryT(*naturalEntry);
+                    e->NextInChain = blankIndex;
+                    break;
+                }
+                collidedIndex = e->NextInChain;
+            }
+            naturalEntry->Value = key;
+            naturalEntry->NextInChain = -1;
+        }
+    }
+
+    naturalEntry->SetCachedHash(hashValue);
+}
+}
+}   // namespace ns_Scaleform_HashSetBase_add_ResourceId_StringLH_FixedSizeHash_HashsetCachedNodeEntry
+
+// @f4 0x1421ee810
+namespace ns_Scaleform_HashSetBase_add_HashNode_String_bool_GFx_MovieDef {
+namespace Scaleform {
+
+template <class T, int SID> struct AllocatorLH {};
+template <class T, int SID> struct AllocatorGH {};
+
+class String {
+protected:
+    struct NoInit {};
+    __forceinline String(NoInit) {}
+public:
+    uintptr_t HeapTypeBits;
+    String(const String& src);
+    void operator=(const String& src);
+    struct NoCaseHashFunctor {};
+};
+
+class StringLH : public String {
+private:
+    void CopyConstructHelper(const String& src);
+public:
+    __forceinline StringLH(const String& src) : String(NoInit()) {
+        CopyConstructHelper(src);
+    }
+    __forceinline StringLH(const StringLH& src) : String(NoInit()) {
+        CopyConstructHelper(src);
+    }
+    __forceinline void operator=(const String& src) {
+        String::operator=(src);
+    }
+    __forceinline void operator=(const StringLH& src) {
+        String::operator=(src);
+    }
+};
+
+template <class T>
+class IdentityHash {
+public:
+    __forceinline uint64_t operator()(const T& data) const {
+        return reinterpret_cast<uint64_t>(data);
+    }
+};
+
+template <class T>
+class FixedSizeHash {
+public:
+    __forceinline uint64_t operator()(const T& data) const {
+        const uint8_t* p = reinterpret_cast<const uint8_t*>(&data);
+        uint64_t h = 5381;
+        uint64_t n = sizeof(T);
+        while (n > 0) {
+            h = h * 65599 + p[--n];
+        }
+        return h;
+    }
+};
+
+template <class T>
+class Ptr {
+public:
+    T* pObject;
+    __forceinline Ptr(T* p) : pObject(p) {
+        if (p) {
+            p->AddRef();
+        }
+    }
+    __forceinline Ptr(const Ptr& o) : pObject(o.pObject) {
+        if (pObject) {
+            pObject->AddRef();
+        }
+    }
+    __forceinline Ptr& operator=(const Ptr& o) {
+        if (o.pObject) {
+            o.pObject->AddRef();
+        }
+        if (pObject) {
+            pObject->Release();
+        }
+        pObject = o.pObject;
+        return *this;
+    }
+    __forceinline Ptr& operator=(T* p) {
+        if (p) {
+            p->AddRef();
+        }
+        if (pObject) {
+            pObject->Release();
+        }
+        pObject = p;
+        return *this;
+    }
+};
+
+template <class T, class HashF>
+class HashsetEntry {
+public:
+    int64_t NextInChain;
+    T Value;
+
+    template <class K>
+    __forceinline HashsetEntry(const K& key, int64_t next) : NextInChain(next), Value(key) {}
+    __forceinline HashsetEntry(const HashsetEntry& e) : NextInChain(e.NextInChain), Value(e.Value) {}
+
+    bool IsEmpty() const { return NextInChain == -2; }
+    uint64_t GetCachedHash(uint64_t maskValue) const { return HashF()(Value) & maskValue; }
+    void SetCachedHash(uint64_t) {}
+};
+
+template <class T, class HashF>
+class HashsetCachedEntry {
+public:
+    int64_t NextInChain;
+    uint64_t HashValue;
+    T Value;
+
+    template <class K>
+    __forceinline HashsetCachedEntry(const K& key, int64_t next) : NextInChain(next), Value(key) {}
+    __forceinline HashsetCachedEntry(const HashsetCachedEntry& e) : NextInChain(e.NextInChain), HashValue(e.HashValue), Value(e.Value) {}
+
+    bool IsEmpty() const { return NextInChain == -2; }
+    uint64_t GetCachedHash(uint64_t) const { return HashValue; }
+    void SetCachedHash(uint64_t hashValue) { HashValue = hashValue; }
+};
+
+template <class T, class HashF>
+class HashsetNodeEntry {
+public:
+    int64_t NextInChain;
+    T Value;
+
+    template <class K>
+    __forceinline HashsetNodeEntry(const K& key, int64_t next) : NextInChain(next), Value(key) {}
+    __forceinline HashsetNodeEntry(const HashsetNodeEntry& e) : NextInChain(e.NextInChain), Value(e.Value) {}
+
+    bool IsEmpty() const { return NextInChain == -2; }
+    uint64_t GetCachedHash(uint64_t maskValue) const { return HashF()(Value) & maskValue; }
+    void SetCachedHash(uint64_t) {}
+};
+
+template <class T, class HashF>
+class HashsetCachedNodeEntry {
+public:
+    int64_t NextInChain;
+    uint64_t HashValue;
+    T Value;
+
+    template <class K>
+    __forceinline HashsetCachedNodeEntry(const K& key, int64_t next) : NextInChain(next), Value(key) {}
+    HashsetCachedNodeEntry(const HashsetCachedNodeEntry& e);
+
+    bool IsEmpty() const { return NextInChain == -2; }
+    uint64_t GetCachedHash(uint64_t) const { return HashValue; }
+    void SetCachedHash(uint64_t hashValue) { HashValue = hashValue; }
+};
+
+template <class C, class U, class HashF>
+struct HashNode {
+    struct NodeRef {
+        const C* pFirst;
+        const U* pSecond;
+    };
+
+    C First;
+    U Second;
+
+    __forceinline HashNode(const HashNode& src) : First(src.First), Second(src.Second) {}
+    __forceinline HashNode(const NodeRef& src) : First(*src.pFirst), Second(*src.pSecond) {}
+    __forceinline void operator=(const NodeRef& src) { First = *src.pFirst; Second = *src.pSecond; }
+
+    struct NodeHashF {
+        __forceinline uint64_t operator()(const HashNode& data) const {
+            return HashF()(data.First);
+        }
+    };
+    struct NodeAltHashF {};
+};
+
+template <class U, class HashF>
+struct StringLH_HashNode {
+    struct NodeRef {
+        const String* pFirst;
+        const U* pSecond;
+    };
+
+    StringLH First;
+    U Second;
+
+    __forceinline StringLH_HashNode(const StringLH_HashNode& src) : First(src.First), Second(src.Second) {}
+    __forceinline StringLH_HashNode(const NodeRef& src) : First(*src.pFirst), Second(*src.pSecond) {}
+
+    __forceinline void operator=(const NodeRef& src) { First = *src.pFirst; Second = *src.pSecond; }
+
+    struct NodeHashF {
+        __forceinline uint64_t operator()(const StringLH_HashNode& data) const {
+            return HashF()(data.First);
+        }
+    };
+    struct NodeAltHashF {};
+};
+
+template <class C, class HashF, class AltHashF, class Allocator, class Entry>
+class HashSetBase {
+public:
+    struct TableType {
+        uint64_t EntryCount;
+        uint64_t SizeMask;
+    };
+
+    TableType* pTable;
+
+    Entry& E(uint64_t index) { return reinterpret_cast<Entry*>(pTable + 1)[index]; }
+
+    void CheckExpand(void* pmemAddr);
+
+private:
+    void setRawCapacity(void* pheapAddr, uint64_t newSize);
+
+    __forceinline void checkExpandInline(void* pmemAddr) {
+        if (pTable == 0) {
+            setRawCapacity(pmemAddr, 8);
+        } else if (pTable->EntryCount * 5 > (pTable->SizeMask + 1) * 4) {
+            setRawCapacity(pmemAddr, (pTable->SizeMask + 1) * 2);
+        }
+    }
+
+    template <class K>
+    void add(void* pmemAddr, const K& key, uint64_t hashValue);
+};
+
+typedef HashNode<String, bool, String::NoCaseHashFunctor> ValT;
+typedef HashsetCachedNodeEntry<ValT, ValT::NodeHashF> EntryT;
+typedef HashSetBase<ValT, ValT::NodeHashF, ValT::NodeAltHashF, AllocatorGH<bool, 2>, EntryT> TargetHashSet;
+
+// src: PC_PDB_2019 0x1421ee810
+template <>
+template <>
+void TargetHashSet::add<ValT >(void* pmemAddr, const ValT& key, uint64_t hashValue)
+{
+    CheckExpand(pmemAddr);
+
+    hashValue &= pTable->SizeMask;
+    uint64_t index = hashValue;
+    pTable->EntryCount++;
+
+    EntryT* naturalEntry = &E(index);
+
+    if (naturalEntry->IsEmpty()) {
+        new (naturalEntry) EntryT(key, -1);
+    } else {
+        int64_t blankIndex = index;
+        do {
+            blankIndex = (blankIndex + 1) & pTable->SizeMask;
+        } while (!E(blankIndex).IsEmpty());
+
+        EntryT* blankEntry = &E(blankIndex);
+
+        if (naturalEntry->GetCachedHash(pTable->SizeMask) == index) {
+            new (blankEntry) EntryT(*naturalEntry);
+            naturalEntry->Value = key;
+            naturalEntry->NextInChain = blankIndex;
+        } else {
+            int64_t collidedIndex = naturalEntry->GetCachedHash(pTable->SizeMask);
+            for (;;) {
+                EntryT* e = &E(collidedIndex);
+                if (e->NextInChain == static_cast<int64_t>(index)) {
+                    new (blankEntry) EntryT(*naturalEntry);
+                    e->NextInChain = blankIndex;
+                    break;
+                }
+                collidedIndex = e->NextInChain;
+            }
+            naturalEntry->Value = key;
+            naturalEntry->NextInChain = -1;
+        }
+    }
+
+    naturalEntry->SetCachedHash(hashValue);
+}
+}
+}   // namespace ns_Scaleform_HashSetBase_add_HashNode_String_bool_GFx_MovieDef
+
+// @f4 0x1421ee960
+namespace ns_Scaleform_HashSetBase_add_StringLH_HashNode_uint_String_GFx_MovieDef {
+namespace Scaleform {
+
+template <class T, int SID> struct AllocatorLH {};
+template <class T, int SID> struct AllocatorGH {};
+
+class String {
+protected:
+    struct NoInit {};
+    __forceinline String(NoInit) {}
+public:
+    uintptr_t HeapTypeBits;
+    String(const String& src);
+    void operator=(const String& src);
+    struct NoCaseHashFunctor {};
+};
+
+class StringLH : public String {
+private:
+    void CopyConstructHelper(const String& src);
+public:
+    __forceinline StringLH(const String& src) : String(NoInit()) {
+        CopyConstructHelper(src);
+    }
+    __forceinline StringLH(const StringLH& src) : String(NoInit()) {
+        CopyConstructHelper(src);
+    }
+    __forceinline void operator=(const String& src) {
+        String::operator=(src);
+    }
+    __forceinline void operator=(const StringLH& src) {
+        String::operator=(src);
+    }
+};
+
+template <class T>
+class IdentityHash {
+public:
+    __forceinline uint64_t operator()(const T& data) const {
+        return reinterpret_cast<uint64_t>(data);
+    }
+};
+
+template <class T>
+class FixedSizeHash {
+public:
+    __forceinline uint64_t operator()(const T& data) const {
+        const uint8_t* p = reinterpret_cast<const uint8_t*>(&data);
+        uint64_t h = 5381;
+        uint64_t n = sizeof(T);
+        while (n > 0) {
+            h = h * 65599 + p[--n];
+        }
+        return h;
+    }
+};
+
+template <class T>
+class Ptr {
+public:
+    T* pObject;
+    __forceinline Ptr(T* p) : pObject(p) {
+        if (p) {
+            p->AddRef();
+        }
+    }
+    __forceinline Ptr(const Ptr& o) : pObject(o.pObject) {
+        if (pObject) {
+            pObject->AddRef();
+        }
+    }
+    __forceinline Ptr& operator=(const Ptr& o) {
+        if (o.pObject) {
+            o.pObject->AddRef();
+        }
+        if (pObject) {
+            pObject->Release();
+        }
+        pObject = o.pObject;
+        return *this;
+    }
+    __forceinline Ptr& operator=(T* p) {
+        if (p) {
+            p->AddRef();
+        }
+        if (pObject) {
+            pObject->Release();
+        }
+        pObject = p;
+        return *this;
+    }
+};
+
+template <class T, class HashF>
+class HashsetEntry {
+public:
+    int64_t NextInChain;
+    T Value;
+
+    template <class K>
+    __forceinline HashsetEntry(const K& key, int64_t next) : NextInChain(next), Value(key) {}
+    __forceinline HashsetEntry(const HashsetEntry& e) : NextInChain(e.NextInChain), Value(e.Value) {}
+
+    bool IsEmpty() const { return NextInChain == -2; }
+    uint64_t GetCachedHash(uint64_t maskValue) const { return HashF()(Value) & maskValue; }
+    void SetCachedHash(uint64_t) {}
+};
+
+template <class T, class HashF>
+class HashsetCachedEntry {
+public:
+    int64_t NextInChain;
+    uint64_t HashValue;
+    T Value;
+
+    template <class K>
+    __forceinline HashsetCachedEntry(const K& key, int64_t next) : NextInChain(next), Value(key) {}
+    __forceinline HashsetCachedEntry(const HashsetCachedEntry& e) : NextInChain(e.NextInChain), HashValue(e.HashValue), Value(e.Value) {}
+
+    bool IsEmpty() const { return NextInChain == -2; }
+    uint64_t GetCachedHash(uint64_t) const { return HashValue; }
+    void SetCachedHash(uint64_t hashValue) { HashValue = hashValue; }
+};
+
+template <class T, class HashF>
+class HashsetNodeEntry {
+public:
+    int64_t NextInChain;
+    T Value;
+
+    template <class K>
+    __forceinline HashsetNodeEntry(const K& key, int64_t next) : NextInChain(next), Value(key) {}
+    __forceinline HashsetNodeEntry(const HashsetNodeEntry& e) : NextInChain(e.NextInChain), Value(e.Value) {}
+
+    bool IsEmpty() const { return NextInChain == -2; }
+    uint64_t GetCachedHash(uint64_t maskValue) const { return HashF()(Value) & maskValue; }
+    void SetCachedHash(uint64_t) {}
+};
+
+template <class T, class HashF>
+class HashsetCachedNodeEntry {
+public:
+    int64_t NextInChain;
+    uint64_t HashValue;
+    T Value;
+
+    template <class K>
+    __forceinline HashsetCachedNodeEntry(const K& key, int64_t next) : NextInChain(next), Value(key) {}
+    HashsetCachedNodeEntry(const HashsetCachedNodeEntry& e);
+
+    bool IsEmpty() const { return NextInChain == -2; }
+    uint64_t GetCachedHash(uint64_t) const { return HashValue; }
+    void SetCachedHash(uint64_t hashValue) { HashValue = hashValue; }
+};
+
+template <class C, class U, class HashF>
+struct HashNode {
+    struct NodeRef {
+        const C* pFirst;
+        const U* pSecond;
+    };
+
+    C First;
+    U Second;
+
+    __forceinline HashNode(const HashNode& src) : First(src.First), Second(src.Second) {}
+    __forceinline HashNode(const NodeRef& src) : First(*src.pFirst), Second(*src.pSecond) {}
+    __forceinline void operator=(const NodeRef& src) { First = *src.pFirst; Second = *src.pSecond; }
+
+    struct NodeHashF {
+        __forceinline uint64_t operator()(const HashNode& data) const {
+            return HashF()(data.First);
+        }
+    };
+    struct NodeAltHashF {};
+};
+
+template <class U, class HashF>
+struct StringLH_HashNode {
+    struct NodeRef {
+        const String* pFirst;
+        const U* pSecond;
+    };
+
+    StringLH First;
+    U Second;
+
+    __forceinline StringLH_HashNode(const StringLH_HashNode& src) : First(src.First), Second(src.Second) {}
+    __forceinline StringLH_HashNode(const NodeRef& src) : First(*src.pFirst), Second(*src.pSecond) {}
+
+    __forceinline void operator=(const NodeRef& src) { First = *src.pFirst; Second = *src.pSecond; }
+
+    struct NodeHashF {
+        __forceinline uint64_t operator()(const StringLH_HashNode& data) const {
+            return HashF()(data.First);
+        }
+    };
+    struct NodeAltHashF {};
+};
+
+template <class C, class HashF, class AltHashF, class Allocator, class Entry>
+class HashSetBase {
+public:
+    struct TableType {
+        uint64_t EntryCount;
+        uint64_t SizeMask;
+    };
+
+    TableType* pTable;
+
+    Entry& E(uint64_t index) { return reinterpret_cast<Entry*>(pTable + 1)[index]; }
+
+    void CheckExpand(void* pmemAddr);
+
+private:
+    void setRawCapacity(void* pheapAddr, uint64_t newSize);
+
+    __forceinline void checkExpandInline(void* pmemAddr) {
+        if (pTable == 0) {
+            setRawCapacity(pmemAddr, 8);
+        } else if (pTable->EntryCount * 5 > (pTable->SizeMask + 1) * 4) {
+            setRawCapacity(pmemAddr, (pTable->SizeMask + 1) * 2);
+        }
+    }
+
+    template <class K>
+    void add(void* pmemAddr, const K& key, uint64_t hashValue);
+};
+
+typedef StringLH_HashNode<uint32_t, String::NoCaseHashFunctor> ValT;
+typedef HashsetCachedNodeEntry<ValT, ValT::NodeHashF> EntryT;
+typedef HashSetBase<ValT, ValT::NodeHashF, ValT::NodeAltHashF, AllocatorLH<uint32_t, 2>, EntryT> TargetHashSet;
+
+// src: PC_PDB_2019 0x1421ee960
+template <>
+template <>
+void TargetHashSet::add<ValT >(void* pmemAddr, const ValT& key, uint64_t hashValue)
+{
+    CheckExpand(pmemAddr);
+
+    hashValue &= pTable->SizeMask;
+    uint64_t index = hashValue;
+    pTable->EntryCount++;
+
+    EntryT* naturalEntry = &E(index);
+
+    if (naturalEntry->IsEmpty()) {
+        new (naturalEntry) EntryT(key, -1);
+    } else {
+        int64_t blankIndex = index;
+        do {
+            blankIndex = (blankIndex + 1) & pTable->SizeMask;
+        } while (!E(blankIndex).IsEmpty());
+
+        EntryT* blankEntry = &E(blankIndex);
+
+        if (naturalEntry->GetCachedHash(pTable->SizeMask) == index) {
+            new (blankEntry) EntryT(*naturalEntry);
+            naturalEntry->Value = key;
+            naturalEntry->NextInChain = blankIndex;
+        } else {
+            int64_t collidedIndex = naturalEntry->GetCachedHash(pTable->SizeMask);
+            for (;;) {
+                EntryT* e = &E(collidedIndex);
+                if (e->NextInChain == static_cast<int64_t>(index)) {
+                    new (blankEntry) EntryT(*naturalEntry);
+                    e->NextInChain = blankIndex;
+                    break;
+                }
+                collidedIndex = e->NextInChain;
+            }
+            naturalEntry->Value = key;
+            naturalEntry->NextInChain = -1;
+        }
+    }
+
+    naturalEntry->SetCachedHash(hashValue);
+}
+}
+}   // namespace ns_Scaleform_HashSetBase_add_StringLH_HashNode_uint_String_GFx_MovieDef
+
+// @f4 0x1421eeab0
+namespace ns_Scaleform_HashSetBase_add_StringLH_HashNode_GFx_ResourceHandle_GFx_MovieDef {
+namespace Scaleform {
+
+template <class T, int SID> struct AllocatorLH {};
+template <class T, int SID> struct AllocatorGH {};
+
+class String {
+protected:
+    struct NoInit {};
+    __forceinline String(NoInit) {}
+public:
+    uintptr_t HeapTypeBits;
+    String(const String& src);
+    void operator=(const String& src);
+    struct NoCaseHashFunctor {};
+};
+
+class StringLH : public String {
+private:
+    void CopyConstructHelper(const String& src);
+public:
+    __forceinline StringLH(const String& src) : String(NoInit()) {
+        CopyConstructHelper(src);
+    }
+    __forceinline StringLH(const StringLH& src) : String(NoInit()) {
+        CopyConstructHelper(src);
+    }
+    __forceinline void operator=(const String& src) {
+        String::operator=(src);
+    }
+    __forceinline void operator=(const StringLH& src) {
+        String::operator=(src);
+    }
+};
+
+template <class T>
+class IdentityHash {
+public:
+    __forceinline uint64_t operator()(const T& data) const {
+        return reinterpret_cast<uint64_t>(data);
+    }
+};
+
+template <class T>
+class FixedSizeHash {
+public:
+    __forceinline uint64_t operator()(const T& data) const {
+        const uint8_t* p = reinterpret_cast<const uint8_t*>(&data);
+        uint64_t h = 5381;
+        uint64_t n = sizeof(T);
+        while (n > 0) {
+            h = h * 65599 + p[--n];
+        }
+        return h;
+    }
+};
+
+template <class T>
+class Ptr {
+public:
+    T* pObject;
+    __forceinline Ptr(T* p) : pObject(p) {
+        if (p) {
+            p->AddRef();
+        }
+    }
+    __forceinline Ptr(const Ptr& o) : pObject(o.pObject) {
+        if (pObject) {
+            pObject->AddRef();
+        }
+    }
+    __forceinline Ptr& operator=(const Ptr& o) {
+        if (o.pObject) {
+            o.pObject->AddRef();
+        }
+        if (pObject) {
+            pObject->Release();
+        }
+        pObject = o.pObject;
+        return *this;
+    }
+    __forceinline Ptr& operator=(T* p) {
+        if (p) {
+            p->AddRef();
+        }
+        if (pObject) {
+            pObject->Release();
+        }
+        pObject = p;
+        return *this;
+    }
+};
+
+template <class T, class HashF>
+class HashsetEntry {
+public:
+    int64_t NextInChain;
+    T Value;
+
+    template <class K>
+    __forceinline HashsetEntry(const K& key, int64_t next) : NextInChain(next), Value(key) {}
+    __forceinline HashsetEntry(const HashsetEntry& e) : NextInChain(e.NextInChain), Value(e.Value) {}
+
+    bool IsEmpty() const { return NextInChain == -2; }
+    uint64_t GetCachedHash(uint64_t maskValue) const { return HashF()(Value) & maskValue; }
+    void SetCachedHash(uint64_t) {}
+};
+
+template <class T, class HashF>
+class HashsetCachedEntry {
+public:
+    int64_t NextInChain;
+    uint64_t HashValue;
+    T Value;
+
+    template <class K>
+    __forceinline HashsetCachedEntry(const K& key, int64_t next) : NextInChain(next), Value(key) {}
+    __forceinline HashsetCachedEntry(const HashsetCachedEntry& e) : NextInChain(e.NextInChain), HashValue(e.HashValue), Value(e.Value) {}
+
+    bool IsEmpty() const { return NextInChain == -2; }
+    uint64_t GetCachedHash(uint64_t) const { return HashValue; }
+    void SetCachedHash(uint64_t hashValue) { HashValue = hashValue; }
+};
+
+template <class T, class HashF>
+class HashsetNodeEntry {
+public:
+    int64_t NextInChain;
+    T Value;
+
+    template <class K>
+    __forceinline HashsetNodeEntry(const K& key, int64_t next) : NextInChain(next), Value(key) {}
+    __forceinline HashsetNodeEntry(const HashsetNodeEntry& e) : NextInChain(e.NextInChain), Value(e.Value) {}
+
+    bool IsEmpty() const { return NextInChain == -2; }
+    uint64_t GetCachedHash(uint64_t maskValue) const { return HashF()(Value) & maskValue; }
+    void SetCachedHash(uint64_t) {}
+};
+
+template <class T, class HashF>
+class HashsetCachedNodeEntry {
+public:
+    int64_t NextInChain;
+    uint64_t HashValue;
+    T Value;
+
+    template <class K>
+    __forceinline HashsetCachedNodeEntry(const K& key, int64_t next) : NextInChain(next), Value(key) {}
+    HashsetCachedNodeEntry(const HashsetCachedNodeEntry& e);
+
+    bool IsEmpty() const { return NextInChain == -2; }
+    uint64_t GetCachedHash(uint64_t) const { return HashValue; }
+    void SetCachedHash(uint64_t hashValue) { HashValue = hashValue; }
+};
+
+template <class C, class U, class HashF>
+struct HashNode {
+    struct NodeRef {
+        const C* pFirst;
+        const U* pSecond;
+    };
+
+    C First;
+    U Second;
+
+    __forceinline HashNode(const HashNode& src) : First(src.First), Second(src.Second) {}
+    __forceinline HashNode(const NodeRef& src) : First(*src.pFirst), Second(*src.pSecond) {}
+    __forceinline void operator=(const NodeRef& src) { First = *src.pFirst; Second = *src.pSecond; }
+
+    struct NodeHashF {
+        __forceinline uint64_t operator()(const HashNode& data) const {
+            return HashF()(data.First);
+        }
+    };
+    struct NodeAltHashF {};
+};
+
+template <class U, class HashF>
+struct StringLH_HashNode {
+    struct NodeRef {
+        const String* pFirst;
+        const U* pSecond;
+    };
+
+    StringLH First;
+    U Second;
+
+    __forceinline StringLH_HashNode(const StringLH_HashNode& src) : First(src.First), Second(src.Second) {}
+    __forceinline StringLH_HashNode(const NodeRef& src) : First(*src.pFirst), Second(*src.pSecond) {}
+
+    StringLH_HashNode& operator=(const StringLH_HashNode& src);
+    __forceinline void operator=(const NodeRef& src) { First = *src.pFirst; Second = *src.pSecond; }
+
+    struct NodeHashF {
+        __forceinline uint64_t operator()(const StringLH_HashNode& data) const {
+            return HashF()(data.First);
+        }
+    };
+    struct NodeAltHashF {};
+};
+
+template <class C, class HashF, class AltHashF, class Allocator, class Entry>
+class HashSetBase {
+public:
+    struct TableType {
+        uint64_t EntryCount;
+        uint64_t SizeMask;
+    };
+
+    TableType* pTable;
+
+    Entry& E(uint64_t index) { return reinterpret_cast<Entry*>(pTable + 1)[index]; }
+
+    void CheckExpand(void* pmemAddr);
+
+private:
+    void setRawCapacity(void* pheapAddr, uint64_t newSize);
+
+    __forceinline void checkExpandInline(void* pmemAddr) {
+        if (pTable == 0) {
+            setRawCapacity(pmemAddr, 8);
+        } else if (pTable->EntryCount * 5 > (pTable->SizeMask + 1) * 4) {
+            setRawCapacity(pmemAddr, (pTable->SizeMask + 1) * 2);
+        }
+    }
+
+    template <class K>
+    void add(void* pmemAddr, const K& key, uint64_t hashValue);
+};
+
+namespace GFx {
+class Resource {
+public:
+    void AddRef();
+    void Release();
+};
+class ResourceHandle {
+public:
+    uint32_t HType;
+    uint32_t unk04;
+    Resource* pResource;
+    __forceinline ResourceHandle(const ResourceHandle& src) : HType(src.HType), pResource(src.pResource) {
+        if (HType == 0 && pResource) {
+            pResource->AddRef();
+        }
+    }
+};
+class ResourceId {
+public:
+    uint32_t Id;
+    class HashOp {};
+};
+}
+
+typedef StringLH_HashNode<GFx::ResourceHandle, String::NoCaseHashFunctor> ValT;
+typedef HashsetCachedNodeEntry<ValT, ValT::NodeHashF> EntryT;
+typedef HashSetBase<ValT, ValT::NodeHashF, ValT::NodeAltHashF, AllocatorLH<GFx::ResourceHandle, 2>, EntryT> TargetHashSet;
+
+// src: PC_PDB_2019 0x1421eeab0
+template <>
+template <>
+void TargetHashSet::add<ValT >(void* pmemAddr, const ValT& key, uint64_t hashValue)
+{
+    CheckExpand(pmemAddr);
+
+    hashValue &= pTable->SizeMask;
+    uint64_t index = hashValue;
+    pTable->EntryCount++;
+
+    EntryT* naturalEntry = &E(index);
+
+    if (naturalEntry->IsEmpty()) {
+        new (naturalEntry) EntryT(key, -1);
+    } else {
+        int64_t blankIndex = index;
+        do {
+            blankIndex = (blankIndex + 1) & pTable->SizeMask;
+        } while (!E(blankIndex).IsEmpty());
+
+        EntryT* blankEntry = &E(blankIndex);
+
+        if (naturalEntry->GetCachedHash(pTable->SizeMask) == index) {
+            new (blankEntry) EntryT(*naturalEntry);
+            naturalEntry->Value = key;
+            naturalEntry->NextInChain = blankIndex;
+        } else {
+            int64_t collidedIndex = naturalEntry->GetCachedHash(pTable->SizeMask);
+            for (;;) {
+                EntryT* e = &E(collidedIndex);
+                if (e->NextInChain == static_cast<int64_t>(index)) {
+                    new (blankEntry) EntryT(*naturalEntry);
+                    e->NextInChain = blankIndex;
+                    break;
+                }
+                collidedIndex = e->NextInChain;
+            }
+            naturalEntry->Value = key;
+            naturalEntry->NextInChain = -1;
+        }
+    }
+
+    naturalEntry->SetCachedHash(hashValue);
+}
+}
+}   // namespace ns_Scaleform_HashSetBase_add_StringLH_HashNode_GFx_ResourceHandle_GFx_MovieDef
+
+// @f4 0x1421eefd0
+namespace ns_Scaleform_HashSetBase_add_ResourceId_StringLH_FixedSizeHash_NodeRef {
+namespace Scaleform {
+
+template <class T, int SID> struct AllocatorLH {};
+template <class T, int SID> struct AllocatorGH {};
+
+class String {
+protected:
+    struct NoInit {};
+    __forceinline String(NoInit) {}
+public:
+    uintptr_t HeapTypeBits;
+    String(const String& src);
+    void operator=(const String& src);
+    struct NoCaseHashFunctor {};
+};
+
+class StringLH : public String {
+private:
+    void CopyConstructHelper(const String& src);
+public:
+    __forceinline StringLH(const String& src) : String(NoInit()) {
+        CopyConstructHelper(src);
+    }
+    __forceinline StringLH(const StringLH& src) : String(NoInit()) {
+        CopyConstructHelper(src);
+    }
+    __forceinline void operator=(const String& src) {
+        String::operator=(src);
+    }
+    __forceinline void operator=(const StringLH& src) {
+        String::operator=(src);
+    }
+};
+
+template <class T>
+class IdentityHash {
+public:
+    __forceinline uint64_t operator()(const T& data) const {
+        return reinterpret_cast<uint64_t>(data);
+    }
+};
+
+template <class T>
+class FixedSizeHash {
+public:
+    __forceinline uint64_t operator()(const T& data) const {
+        const uint8_t* p = reinterpret_cast<const uint8_t*>(&data);
+        uint64_t h = 5381;
+        uint64_t n = sizeof(T);
+        while (n > 0) {
+            h = h * 65599 + p[--n];
+        }
+        return h;
+    }
+};
+
+template <class T>
+class Ptr {
+public:
+    T* pObject;
+    __forceinline Ptr(T* p) : pObject(p) {
+        if (p) {
+            p->AddRef();
+        }
+    }
+    __forceinline Ptr(const Ptr& o) : pObject(o.pObject) {
+        if (pObject) {
+            pObject->AddRef();
+        }
+    }
+    __forceinline Ptr& operator=(const Ptr& o) {
+        if (o.pObject) {
+            o.pObject->AddRef();
+        }
+        if (pObject) {
+            pObject->Release();
+        }
+        pObject = o.pObject;
+        return *this;
+    }
+    __forceinline Ptr& operator=(T* p) {
+        if (p) {
+            p->AddRef();
+        }
+        if (pObject) {
+            pObject->Release();
+        }
+        pObject = p;
+        return *this;
+    }
+};
+
+template <class T, class HashF>
+class HashsetEntry {
+public:
+    int64_t NextInChain;
+    T Value;
+
+    template <class K>
+    __forceinline HashsetEntry(const K& key, int64_t next) : NextInChain(next), Value(key) {}
+    __forceinline HashsetEntry(const HashsetEntry& e) : NextInChain(e.NextInChain), Value(e.Value) {}
+
+    bool IsEmpty() const { return NextInChain == -2; }
+    uint64_t GetCachedHash(uint64_t maskValue) const { return HashF()(Value) & maskValue; }
+    void SetCachedHash(uint64_t) {}
+};
+
+template <class T, class HashF>
+class HashsetCachedEntry {
+public:
+    int64_t NextInChain;
+    uint64_t HashValue;
+    T Value;
+
+    template <class K>
+    __forceinline HashsetCachedEntry(const K& key, int64_t next) : NextInChain(next), Value(key) {}
+    __forceinline HashsetCachedEntry(const HashsetCachedEntry& e) : NextInChain(e.NextInChain), HashValue(e.HashValue), Value(e.Value) {}
+
+    bool IsEmpty() const { return NextInChain == -2; }
+    uint64_t GetCachedHash(uint64_t) const { return HashValue; }
+    void SetCachedHash(uint64_t hashValue) { HashValue = hashValue; }
+};
+
+template <class T, class HashF>
+class HashsetNodeEntry {
+public:
+    int64_t NextInChain;
+    T Value;
+
+    template <class K>
+    __forceinline HashsetNodeEntry(const K& key, int64_t next) : NextInChain(next), Value(key) {}
+    __forceinline HashsetNodeEntry(const HashsetNodeEntry& e) : NextInChain(e.NextInChain), Value(e.Value) {}
+
+    bool IsEmpty() const { return NextInChain == -2; }
+    uint64_t GetCachedHash(uint64_t maskValue) const { return HashF()(Value) & maskValue; }
+    void SetCachedHash(uint64_t) {}
+};
+
+template <class T, class HashF>
+class HashsetCachedNodeEntry {
+public:
+    int64_t NextInChain;
+    uint64_t HashValue;
+    T Value;
+
+    template <class K>
+    __forceinline HashsetCachedNodeEntry(const K& key, int64_t next) : NextInChain(next), Value(key) {}
+    __forceinline HashsetCachedNodeEntry(const HashsetCachedNodeEntry& e) : NextInChain(e.NextInChain), HashValue(e.HashValue), Value(e.Value) {}
+
+    bool IsEmpty() const { return NextInChain == -2; }
+    uint64_t GetCachedHash(uint64_t) const { return HashValue; }
+    void SetCachedHash(uint64_t hashValue) { HashValue = hashValue; }
+};
+
+template <class C, class U, class HashF>
+struct HashNode {
+    struct NodeRef {
+        const C* pFirst;
+        const U* pSecond;
+    };
+
+    C First;
+    U Second;
+
+    __forceinline HashNode(const HashNode& src) : First(src.First), Second(src.Second) {}
+    __forceinline HashNode(const NodeRef& src) : First(*src.pFirst), Second(*src.pSecond) {}
+    __forceinline void operator=(const NodeRef& src) { First = *src.pFirst; Second = *src.pSecond; }
+
+    struct NodeHashF {
+        __forceinline uint64_t operator()(const HashNode& data) const {
+            return HashF()(data.First);
+        }
+    };
+    struct NodeAltHashF {};
+};
+
+template <class U, class HashF>
+struct StringLH_HashNode {
+    struct NodeRef {
+        const String* pFirst;
+        const U* pSecond;
+    };
+
+    StringLH First;
+    U Second;
+
+    __forceinline StringLH_HashNode(const StringLH_HashNode& src) : First(src.First), Second(src.Second) {}
+    __forceinline StringLH_HashNode(const NodeRef& src) : First(*src.pFirst), Second(*src.pSecond) {}
+
+    __forceinline void operator=(const NodeRef& src) { First = *src.pFirst; Second = *src.pSecond; }
+
+    struct NodeHashF {
+        __forceinline uint64_t operator()(const StringLH_HashNode& data) const {
+            return HashF()(data.First);
+        }
+    };
+    struct NodeAltHashF {};
+};
+
+template <class C, class HashF, class AltHashF, class Allocator, class Entry>
+class HashSetBase {
+public:
+    struct TableType {
+        uint64_t EntryCount;
+        uint64_t SizeMask;
+    };
+
+    TableType* pTable;
+
+    Entry& E(uint64_t index) { return reinterpret_cast<Entry*>(pTable + 1)[index]; }
+
+    void CheckExpand(void* pmemAddr);
+
+private:
+    void setRawCapacity(void* pheapAddr, uint64_t newSize);
+
+    __forceinline void checkExpandInline(void* pmemAddr) {
+        if (pTable == 0) {
+            setRawCapacity(pmemAddr, 8);
+        } else if (pTable->EntryCount * 5 > (pTable->SizeMask + 1) * 4) {
+            setRawCapacity(pmemAddr, (pTable->SizeMask + 1) * 2);
+        }
+    }
+
+    template <class K>
+    void add(void* pmemAddr, const K& key, uint64_t hashValue);
+};
+
+namespace GFx { class ResourceId { public: uint32_t Id; }; }
+
+typedef HashNode<GFx::ResourceId, StringLH, FixedSizeHash<GFx::ResourceId> > ValT;
+typedef HashsetCachedNodeEntry<ValT, ValT::NodeHashF> EntryT;
+typedef HashSetBase<ValT, ValT::NodeHashF, ValT::NodeAltHashF, AllocatorLH<GFx::ResourceId, 2>, EntryT> TargetHashSet;
+
+// src: PC_PDB_2019 0x1421eefd0
+template <>
+template <>
+void TargetHashSet::add<ValT::NodeRef >(void* pmemAddr, const ValT::NodeRef& key, uint64_t hashValue)
+{
+    checkExpandInline(pmemAddr);
+
+    hashValue &= pTable->SizeMask;
+    uint64_t index = hashValue;
+    pTable->EntryCount++;
+
+    EntryT* naturalEntry = &E(index);
+
+    if (naturalEntry->IsEmpty()) {
+        new (naturalEntry) EntryT(key, -1);
+    } else {
+        int64_t blankIndex = index;
+        do {
+            blankIndex = (blankIndex + 1) & pTable->SizeMask;
+        } while (!E(blankIndex).IsEmpty());
+
+        EntryT* blankEntry = &E(blankIndex);
+
+        if (naturalEntry->GetCachedHash(pTable->SizeMask) == index) {
+            new (blankEntry) EntryT(*naturalEntry);
+            naturalEntry->Value = key;
+            naturalEntry->NextInChain = blankIndex;
+        } else {
+            int64_t collidedIndex = naturalEntry->GetCachedHash(pTable->SizeMask);
+            for (;;) {
+                EntryT* e = &E(collidedIndex);
+                if (e->NextInChain == static_cast<int64_t>(index)) {
+                    new (blankEntry) EntryT(*naturalEntry);
+                    e->NextInChain = blankIndex;
+                    break;
+                }
+                collidedIndex = e->NextInChain;
+            }
+            naturalEntry->Value = key;
+            naturalEntry->NextInChain = -1;
+        }
+    }
+
+    naturalEntry->SetCachedHash(hashValue);
+}
+}
+}   // namespace ns_Scaleform_HashSetBase_add_ResourceId_StringLH_FixedSizeHash_NodeRef
+
+// @f4 0x1421ef180
+namespace ns_Scaleform_HashSetBase_add_HashNode_String_bool_GFx_MovieDef_2 {
+namespace Scaleform {
+
+template <class T, int SID> struct AllocatorLH {};
+template <class T, int SID> struct AllocatorGH {};
+
+class String {
+protected:
+    struct NoInit {};
+    __forceinline String(NoInit) {}
+public:
+    uintptr_t HeapTypeBits;
+    String(const String& src);
+    void operator=(const String& src);
+    struct NoCaseHashFunctor {};
+};
+
+class StringLH : public String {
+private:
+    void CopyConstructHelper(const String& src);
+public:
+    __forceinline StringLH(const String& src) : String(NoInit()) {
+        CopyConstructHelper(src);
+    }
+    __forceinline StringLH(const StringLH& src) : String(NoInit()) {
+        CopyConstructHelper(src);
+    }
+    __forceinline void operator=(const String& src) {
+        String::operator=(src);
+    }
+    __forceinline void operator=(const StringLH& src) {
+        String::operator=(src);
+    }
+};
+
+template <class T>
+class IdentityHash {
+public:
+    __forceinline uint64_t operator()(const T& data) const {
+        return reinterpret_cast<uint64_t>(data);
+    }
+};
+
+template <class T>
+class FixedSizeHash {
+public:
+    __forceinline uint64_t operator()(const T& data) const {
+        const uint8_t* p = reinterpret_cast<const uint8_t*>(&data);
+        uint64_t h = 5381;
+        uint64_t n = sizeof(T);
+        while (n > 0) {
+            h = h * 65599 + p[--n];
+        }
+        return h;
+    }
+};
+
+template <class T>
+class Ptr {
+public:
+    T* pObject;
+    __forceinline Ptr(T* p) : pObject(p) {
+        if (p) {
+            p->AddRef();
+        }
+    }
+    __forceinline Ptr(const Ptr& o) : pObject(o.pObject) {
+        if (pObject) {
+            pObject->AddRef();
+        }
+    }
+    __forceinline Ptr& operator=(const Ptr& o) {
+        if (o.pObject) {
+            o.pObject->AddRef();
+        }
+        if (pObject) {
+            pObject->Release();
+        }
+        pObject = o.pObject;
+        return *this;
+    }
+    __forceinline Ptr& operator=(T* p) {
+        if (p) {
+            p->AddRef();
+        }
+        if (pObject) {
+            pObject->Release();
+        }
+        pObject = p;
+        return *this;
+    }
+};
+
+template <class T, class HashF>
+class HashsetEntry {
+public:
+    int64_t NextInChain;
+    T Value;
+
+    template <class K>
+    __forceinline HashsetEntry(const K& key, int64_t next) : NextInChain(next), Value(key) {}
+    __forceinline HashsetEntry(const HashsetEntry& e) : NextInChain(e.NextInChain), Value(e.Value) {}
+
+    bool IsEmpty() const { return NextInChain == -2; }
+    uint64_t GetCachedHash(uint64_t maskValue) const { return HashF()(Value) & maskValue; }
+    void SetCachedHash(uint64_t) {}
+};
+
+template <class T, class HashF>
+class HashsetCachedEntry {
+public:
+    int64_t NextInChain;
+    uint64_t HashValue;
+    T Value;
+
+    template <class K>
+    __forceinline HashsetCachedEntry(const K& key, int64_t next) : NextInChain(next), Value(key) {}
+    __forceinline HashsetCachedEntry(const HashsetCachedEntry& e) : NextInChain(e.NextInChain), HashValue(e.HashValue), Value(e.Value) {}
+
+    bool IsEmpty() const { return NextInChain == -2; }
+    uint64_t GetCachedHash(uint64_t) const { return HashValue; }
+    void SetCachedHash(uint64_t hashValue) { HashValue = hashValue; }
+};
+
+template <class T, class HashF>
+class HashsetNodeEntry {
+public:
+    int64_t NextInChain;
+    T Value;
+
+    template <class K>
+    __forceinline HashsetNodeEntry(const K& key, int64_t next) : NextInChain(next), Value(key) {}
+    __forceinline HashsetNodeEntry(const HashsetNodeEntry& e) : NextInChain(e.NextInChain), Value(e.Value) {}
+
+    bool IsEmpty() const { return NextInChain == -2; }
+    uint64_t GetCachedHash(uint64_t maskValue) const { return HashF()(Value) & maskValue; }
+    void SetCachedHash(uint64_t) {}
+};
+
+template <class T, class HashF>
+class HashsetCachedNodeEntry {
+public:
+    int64_t NextInChain;
+    uint64_t HashValue;
+    T Value;
+
+    template <class K>
+    __forceinline HashsetCachedNodeEntry(const K& key, int64_t next) : NextInChain(next), Value(key) {}
+    HashsetCachedNodeEntry(const HashsetCachedNodeEntry& e);
+
+    bool IsEmpty() const { return NextInChain == -2; }
+    uint64_t GetCachedHash(uint64_t) const { return HashValue; }
+    void SetCachedHash(uint64_t hashValue) { HashValue = hashValue; }
+};
+
+template <class C, class U, class HashF>
+struct HashNode {
+    struct NodeRef {
+        const C* pFirst;
+        const U* pSecond;
+    };
+
+    C First;
+    U Second;
+
+    __forceinline HashNode(const HashNode& src) : First(src.First), Second(src.Second) {}
+    __forceinline HashNode(const NodeRef& src) : First(*src.pFirst), Second(*src.pSecond) {}
+    __forceinline void operator=(const NodeRef& src) { First = *src.pFirst; Second = *src.pSecond; }
+
+    struct NodeHashF {
+        __forceinline uint64_t operator()(const HashNode& data) const {
+            return HashF()(data.First);
+        }
+    };
+    struct NodeAltHashF {};
+};
+
+template <class U, class HashF>
+struct StringLH_HashNode {
+    struct NodeRef {
+        const String* pFirst;
+        const U* pSecond;
+    };
+
+    StringLH First;
+    U Second;
+
+    __forceinline StringLH_HashNode(const StringLH_HashNode& src) : First(src.First), Second(src.Second) {}
+    __forceinline StringLH_HashNode(const NodeRef& src) : First(*src.pFirst), Second(*src.pSecond) {}
+
+    __forceinline void operator=(const NodeRef& src) { First = *src.pFirst; Second = *src.pSecond; }
+
+    struct NodeHashF {
+        __forceinline uint64_t operator()(const StringLH_HashNode& data) const {
+            return HashF()(data.First);
+        }
+    };
+    struct NodeAltHashF {};
+};
+
+template <class C, class HashF, class AltHashF, class Allocator, class Entry>
+class HashSetBase {
+public:
+    struct TableType {
+        uint64_t EntryCount;
+        uint64_t SizeMask;
+    };
+
+    TableType* pTable;
+
+    Entry& E(uint64_t index) { return reinterpret_cast<Entry*>(pTable + 1)[index]; }
+
+    void CheckExpand(void* pmemAddr);
+
+private:
+    void setRawCapacity(void* pheapAddr, uint64_t newSize);
+
+    __forceinline void checkExpandInline(void* pmemAddr) {
+        if (pTable == 0) {
+            setRawCapacity(pmemAddr, 8);
+        } else if (pTable->EntryCount * 5 > (pTable->SizeMask + 1) * 4) {
+            setRawCapacity(pmemAddr, (pTable->SizeMask + 1) * 2);
+        }
+    }
+
+    template <class K>
+    void add(void* pmemAddr, const K& key, uint64_t hashValue);
+};
+
+typedef HashNode<String, bool, String::NoCaseHashFunctor> ValT;
+typedef HashsetCachedNodeEntry<ValT, ValT::NodeHashF> EntryT;
+typedef HashSetBase<ValT, ValT::NodeHashF, ValT::NodeAltHashF, AllocatorGH<bool, 2>, EntryT> TargetHashSet;
+
+// src: PC_PDB_2019 0x1421ef180
+template <>
+template <>
+void TargetHashSet::add<ValT::NodeRef >(void* pmemAddr, const ValT::NodeRef& key, uint64_t hashValue)
+{
+    checkExpandInline(pmemAddr);
+
+    hashValue &= pTable->SizeMask;
+    uint64_t index = hashValue;
+    pTable->EntryCount++;
+
+    EntryT* naturalEntry = &E(index);
+
+    if (naturalEntry->IsEmpty()) {
+        new (naturalEntry) EntryT(key, -1);
+    } else {
+        int64_t blankIndex = index;
+        do {
+            blankIndex = (blankIndex + 1) & pTable->SizeMask;
+        } while (!E(blankIndex).IsEmpty());
+
+        EntryT* blankEntry = &E(blankIndex);
+
+        if (naturalEntry->GetCachedHash(pTable->SizeMask) == index) {
+            new (blankEntry) EntryT(*naturalEntry);
+            naturalEntry->Value = key;
+            naturalEntry->NextInChain = blankIndex;
+        } else {
+            int64_t collidedIndex = naturalEntry->GetCachedHash(pTable->SizeMask);
+            for (;;) {
+                EntryT* e = &E(collidedIndex);
+                if (e->NextInChain == static_cast<int64_t>(index)) {
+                    new (blankEntry) EntryT(*naturalEntry);
+                    e->NextInChain = blankIndex;
+                    break;
+                }
+                collidedIndex = e->NextInChain;
+            }
+            naturalEntry->Value = key;
+            naturalEntry->NextInChain = -1;
+        }
+    }
+
+    naturalEntry->SetCachedHash(hashValue);
+}
+}
+}   // namespace ns_Scaleform_HashSetBase_add_HashNode_String_bool_GFx_MovieDef_2
+
+// @f4 0x1421ef310
+namespace ns_Scaleform_HashSetBase_add_StringLH_HashNode_uint_String_GFx_MovieDef_2 {
+namespace Scaleform {
+
+template <class T, int SID> struct AllocatorLH {};
+template <class T, int SID> struct AllocatorGH {};
+
+class String {
+protected:
+    struct NoInit {};
+    __forceinline String(NoInit) {}
+public:
+    uintptr_t HeapTypeBits;
+    String(const String& src);
+    void operator=(const String& src);
+    struct NoCaseHashFunctor {};
+};
+
+class StringLH : public String {
+private:
+    void CopyConstructHelper(const String& src);
+public:
+    __forceinline StringLH(const String& src) : String(NoInit()) {
+        CopyConstructHelper(src);
+    }
+    __forceinline StringLH(const StringLH& src) : String(NoInit()) {
+        CopyConstructHelper(src);
+    }
+    __forceinline void operator=(const String& src) {
+        String::operator=(src);
+    }
+    __forceinline void operator=(const StringLH& src) {
+        String::operator=(src);
+    }
+};
+
+template <class T>
+class IdentityHash {
+public:
+    __forceinline uint64_t operator()(const T& data) const {
+        return reinterpret_cast<uint64_t>(data);
+    }
+};
+
+template <class T>
+class FixedSizeHash {
+public:
+    __forceinline uint64_t operator()(const T& data) const {
+        const uint8_t* p = reinterpret_cast<const uint8_t*>(&data);
+        uint64_t h = 5381;
+        uint64_t n = sizeof(T);
+        while (n > 0) {
+            h = h * 65599 + p[--n];
+        }
+        return h;
+    }
+};
+
+template <class T>
+class Ptr {
+public:
+    T* pObject;
+    __forceinline Ptr(T* p) : pObject(p) {
+        if (p) {
+            p->AddRef();
+        }
+    }
+    __forceinline Ptr(const Ptr& o) : pObject(o.pObject) {
+        if (pObject) {
+            pObject->AddRef();
+        }
+    }
+    __forceinline Ptr& operator=(const Ptr& o) {
+        if (o.pObject) {
+            o.pObject->AddRef();
+        }
+        if (pObject) {
+            pObject->Release();
+        }
+        pObject = o.pObject;
+        return *this;
+    }
+    __forceinline Ptr& operator=(T* p) {
+        if (p) {
+            p->AddRef();
+        }
+        if (pObject) {
+            pObject->Release();
+        }
+        pObject = p;
+        return *this;
+    }
+};
+
+template <class T, class HashF>
+class HashsetEntry {
+public:
+    int64_t NextInChain;
+    T Value;
+
+    template <class K>
+    __forceinline HashsetEntry(const K& key, int64_t next) : NextInChain(next), Value(key) {}
+    __forceinline HashsetEntry(const HashsetEntry& e) : NextInChain(e.NextInChain), Value(e.Value) {}
+
+    bool IsEmpty() const { return NextInChain == -2; }
+    uint64_t GetCachedHash(uint64_t maskValue) const { return HashF()(Value) & maskValue; }
+    void SetCachedHash(uint64_t) {}
+};
+
+template <class T, class HashF>
+class HashsetCachedEntry {
+public:
+    int64_t NextInChain;
+    uint64_t HashValue;
+    T Value;
+
+    template <class K>
+    __forceinline HashsetCachedEntry(const K& key, int64_t next) : NextInChain(next), Value(key) {}
+    __forceinline HashsetCachedEntry(const HashsetCachedEntry& e) : NextInChain(e.NextInChain), HashValue(e.HashValue), Value(e.Value) {}
+
+    bool IsEmpty() const { return NextInChain == -2; }
+    uint64_t GetCachedHash(uint64_t) const { return HashValue; }
+    void SetCachedHash(uint64_t hashValue) { HashValue = hashValue; }
+};
+
+template <class T, class HashF>
+class HashsetNodeEntry {
+public:
+    int64_t NextInChain;
+    T Value;
+
+    template <class K>
+    __forceinline HashsetNodeEntry(const K& key, int64_t next) : NextInChain(next), Value(key) {}
+    __forceinline HashsetNodeEntry(const HashsetNodeEntry& e) : NextInChain(e.NextInChain), Value(e.Value) {}
+
+    bool IsEmpty() const { return NextInChain == -2; }
+    uint64_t GetCachedHash(uint64_t maskValue) const { return HashF()(Value) & maskValue; }
+    void SetCachedHash(uint64_t) {}
+};
+
+template <class T, class HashF>
+class HashsetCachedNodeEntry {
+public:
+    int64_t NextInChain;
+    uint64_t HashValue;
+    T Value;
+
+    template <class K>
+    __forceinline HashsetCachedNodeEntry(const K& key, int64_t next) : NextInChain(next), Value(key) {}
+    HashsetCachedNodeEntry(const HashsetCachedNodeEntry& e);
+
+    bool IsEmpty() const { return NextInChain == -2; }
+    uint64_t GetCachedHash(uint64_t) const { return HashValue; }
+    void SetCachedHash(uint64_t hashValue) { HashValue = hashValue; }
+};
+
+template <class C, class U, class HashF>
+struct HashNode {
+    struct NodeRef {
+        const C* pFirst;
+        const U* pSecond;
+    };
+
+    C First;
+    U Second;
+
+    __forceinline HashNode(const HashNode& src) : First(src.First), Second(src.Second) {}
+    __forceinline HashNode(const NodeRef& src) : First(*src.pFirst), Second(*src.pSecond) {}
+    __forceinline void operator=(const NodeRef& src) { First = *src.pFirst; Second = *src.pSecond; }
+
+    struct NodeHashF {
+        __forceinline uint64_t operator()(const HashNode& data) const {
+            return HashF()(data.First);
+        }
+    };
+    struct NodeAltHashF {};
+};
+
+template <class U, class HashF>
+struct StringLH_HashNode {
+    struct NodeRef {
+        const String* pFirst;
+        const U* pSecond;
+    };
+
+    StringLH First;
+    U Second;
+
+    __forceinline StringLH_HashNode(const StringLH_HashNode& src) : First(src.First), Second(src.Second) {}
+    __forceinline StringLH_HashNode(const NodeRef& src) : First(*src.pFirst), Second(*src.pSecond) {}
+
+    __forceinline void operator=(const NodeRef& src) { First = *src.pFirst; Second = *src.pSecond; }
+
+    struct NodeHashF {
+        __forceinline uint64_t operator()(const StringLH_HashNode& data) const {
+            return HashF()(data.First);
+        }
+    };
+    struct NodeAltHashF {};
+};
+
+template <class C, class HashF, class AltHashF, class Allocator, class Entry>
+class HashSetBase {
+public:
+    struct TableType {
+        uint64_t EntryCount;
+        uint64_t SizeMask;
+    };
+
+    TableType* pTable;
+
+    Entry& E(uint64_t index) { return reinterpret_cast<Entry*>(pTable + 1)[index]; }
+
+    void CheckExpand(void* pmemAddr);
+
+private:
+    void setRawCapacity(void* pheapAddr, uint64_t newSize);
+
+    __forceinline void checkExpandInline(void* pmemAddr) {
+        if (pTable == 0) {
+            setRawCapacity(pmemAddr, 8);
+        } else if (pTable->EntryCount * 5 > (pTable->SizeMask + 1) * 4) {
+            setRawCapacity(pmemAddr, (pTable->SizeMask + 1) * 2);
+        }
+    }
+
+    template <class K>
+    void add(void* pmemAddr, const K& key, uint64_t hashValue);
+};
+
+typedef StringLH_HashNode<uint32_t, String::NoCaseHashFunctor> ValT;
+typedef HashsetCachedNodeEntry<ValT, ValT::NodeHashF> EntryT;
+typedef HashSetBase<ValT, ValT::NodeHashF, ValT::NodeAltHashF, AllocatorLH<uint32_t, 2>, EntryT> TargetHashSet;
+
+// src: PC_PDB_2019 0x1421ef310
+template <>
+template <>
+void TargetHashSet::add<ValT::NodeRef >(void* pmemAddr, const ValT::NodeRef& key, uint64_t hashValue)
+{
+    checkExpandInline(pmemAddr);
+
+    hashValue &= pTable->SizeMask;
+    uint64_t index = hashValue;
+    pTable->EntryCount++;
+
+    EntryT* naturalEntry = &E(index);
+
+    if (naturalEntry->IsEmpty()) {
+        new (naturalEntry) EntryT(key, -1);
+    } else {
+        int64_t blankIndex = index;
+        do {
+            blankIndex = (blankIndex + 1) & pTable->SizeMask;
+        } while (!E(blankIndex).IsEmpty());
+
+        EntryT* blankEntry = &E(blankIndex);
+
+        if (naturalEntry->GetCachedHash(pTable->SizeMask) == index) {
+            new (blankEntry) EntryT(*naturalEntry);
+            naturalEntry->Value = key;
+            naturalEntry->NextInChain = blankIndex;
+        } else {
+            int64_t collidedIndex = naturalEntry->GetCachedHash(pTable->SizeMask);
+            for (;;) {
+                EntryT* e = &E(collidedIndex);
+                if (e->NextInChain == static_cast<int64_t>(index)) {
+                    new (blankEntry) EntryT(*naturalEntry);
+                    e->NextInChain = blankIndex;
+                    break;
+                }
+                collidedIndex = e->NextInChain;
+            }
+            naturalEntry->Value = key;
+            naturalEntry->NextInChain = -1;
+        }
+    }
+
+    naturalEntry->SetCachedHash(hashValue);
+}
+}
+}   // namespace ns_Scaleform_HashSetBase_add_StringLH_HashNode_uint_String_GFx_MovieDef_2
+
+// @f4 0x1421ef4a0
+namespace ns_Scaleform_HashSetBase_add_StringLH_HashNode_GFx_ResourceHandle_GFx_MovieDef_2 {
+namespace Scaleform {
+
+template <class T, int SID> struct AllocatorLH {};
+template <class T, int SID> struct AllocatorGH {};
+
+class String {
+protected:
+    struct NoInit {};
+    __forceinline String(NoInit) {}
+public:
+    uintptr_t HeapTypeBits;
+    String(const String& src);
+    void operator=(const String& src);
+    struct NoCaseHashFunctor {};
+};
+
+class StringLH : public String {
+private:
+    void CopyConstructHelper(const String& src);
+public:
+    __forceinline StringLH(const String& src) : String(NoInit()) {
+        CopyConstructHelper(src);
+    }
+    __forceinline StringLH(const StringLH& src) : String(NoInit()) {
+        CopyConstructHelper(src);
+    }
+    __forceinline void operator=(const String& src) {
+        String::operator=(src);
+    }
+    __forceinline void operator=(const StringLH& src) {
+        String::operator=(src);
+    }
+};
+
+template <class T>
+class IdentityHash {
+public:
+    __forceinline uint64_t operator()(const T& data) const {
+        return reinterpret_cast<uint64_t>(data);
+    }
+};
+
+template <class T>
+class FixedSizeHash {
+public:
+    __forceinline uint64_t operator()(const T& data) const {
+        const uint8_t* p = reinterpret_cast<const uint8_t*>(&data);
+        uint64_t h = 5381;
+        uint64_t n = sizeof(T);
+        while (n > 0) {
+            h = h * 65599 + p[--n];
+        }
+        return h;
+    }
+};
+
+template <class T>
+class Ptr {
+public:
+    T* pObject;
+    __forceinline Ptr(T* p) : pObject(p) {
+        if (p) {
+            p->AddRef();
+        }
+    }
+    __forceinline Ptr(const Ptr& o) : pObject(o.pObject) {
+        if (pObject) {
+            pObject->AddRef();
+        }
+    }
+    __forceinline Ptr& operator=(const Ptr& o) {
+        if (o.pObject) {
+            o.pObject->AddRef();
+        }
+        if (pObject) {
+            pObject->Release();
+        }
+        pObject = o.pObject;
+        return *this;
+    }
+    __forceinline Ptr& operator=(T* p) {
+        if (p) {
+            p->AddRef();
+        }
+        if (pObject) {
+            pObject->Release();
+        }
+        pObject = p;
+        return *this;
+    }
+};
+
+template <class T, class HashF>
+class HashsetEntry {
+public:
+    int64_t NextInChain;
+    T Value;
+
+    template <class K>
+    __forceinline HashsetEntry(const K& key, int64_t next) : NextInChain(next), Value(key) {}
+    __forceinline HashsetEntry(const HashsetEntry& e) : NextInChain(e.NextInChain), Value(e.Value) {}
+
+    bool IsEmpty() const { return NextInChain == -2; }
+    uint64_t GetCachedHash(uint64_t maskValue) const { return HashF()(Value) & maskValue; }
+    void SetCachedHash(uint64_t) {}
+};
+
+template <class T, class HashF>
+class HashsetCachedEntry {
+public:
+    int64_t NextInChain;
+    uint64_t HashValue;
+    T Value;
+
+    template <class K>
+    __forceinline HashsetCachedEntry(const K& key, int64_t next) : NextInChain(next), Value(key) {}
+    __forceinline HashsetCachedEntry(const HashsetCachedEntry& e) : NextInChain(e.NextInChain), HashValue(e.HashValue), Value(e.Value) {}
+
+    bool IsEmpty() const { return NextInChain == -2; }
+    uint64_t GetCachedHash(uint64_t) const { return HashValue; }
+    void SetCachedHash(uint64_t hashValue) { HashValue = hashValue; }
+};
+
+template <class T, class HashF>
+class HashsetNodeEntry {
+public:
+    int64_t NextInChain;
+    T Value;
+
+    template <class K>
+    __forceinline HashsetNodeEntry(const K& key, int64_t next) : NextInChain(next), Value(key) {}
+    __forceinline HashsetNodeEntry(const HashsetNodeEntry& e) : NextInChain(e.NextInChain), Value(e.Value) {}
+
+    bool IsEmpty() const { return NextInChain == -2; }
+    uint64_t GetCachedHash(uint64_t maskValue) const { return HashF()(Value) & maskValue; }
+    void SetCachedHash(uint64_t) {}
+};
+
+template <class T, class HashF>
+class HashsetCachedNodeEntry {
+public:
+    int64_t NextInChain;
+    uint64_t HashValue;
+    T Value;
+
+    template <class K>
+    __forceinline HashsetCachedNodeEntry(const K& key, int64_t next) : NextInChain(next), Value(key) {}
+    HashsetCachedNodeEntry(const HashsetCachedNodeEntry& e);
+
+    bool IsEmpty() const { return NextInChain == -2; }
+    uint64_t GetCachedHash(uint64_t) const { return HashValue; }
+    void SetCachedHash(uint64_t hashValue) { HashValue = hashValue; }
+};
+
+template <class C, class U, class HashF>
+struct HashNode {
+    struct NodeRef {
+        const C* pFirst;
+        const U* pSecond;
+    };
+
+    C First;
+    U Second;
+
+    __forceinline HashNode(const HashNode& src) : First(src.First), Second(src.Second) {}
+    __forceinline HashNode(const NodeRef& src) : First(*src.pFirst), Second(*src.pSecond) {}
+    __forceinline void operator=(const NodeRef& src) { First = *src.pFirst; Second = *src.pSecond; }
+
+    struct NodeHashF {
+        __forceinline uint64_t operator()(const HashNode& data) const {
+            return HashF()(data.First);
+        }
+    };
+    struct NodeAltHashF {};
+};
+
+template <class U, class HashF>
+struct StringLH_HashNode {
+    struct NodeRef {
+        const String* pFirst;
+        const U* pSecond;
+    };
+
+    StringLH First;
+    U Second;
+
+    __forceinline StringLH_HashNode(const StringLH_HashNode& src) : First(src.First), Second(src.Second) {}
+    __forceinline StringLH_HashNode(const NodeRef& src) : First(*src.pFirst), Second(*src.pSecond) {}
+
+    void operator=(const NodeRef& src);
+
+    struct NodeHashF {
+        __forceinline uint64_t operator()(const StringLH_HashNode& data) const {
+            return HashF()(data.First);
+        }
+    };
+    struct NodeAltHashF {};
+};
+
+template <class C, class HashF, class AltHashF, class Allocator, class Entry>
+class HashSetBase {
+public:
+    struct TableType {
+        uint64_t EntryCount;
+        uint64_t SizeMask;
+    };
+
+    TableType* pTable;
+
+    Entry& E(uint64_t index) { return reinterpret_cast<Entry*>(pTable + 1)[index]; }
+
+    void CheckExpand(void* pmemAddr);
+
+private:
+    void setRawCapacity(void* pheapAddr, uint64_t newSize);
+
+    __forceinline void checkExpandInline(void* pmemAddr) {
+        if (pTable == 0) {
+            setRawCapacity(pmemAddr, 8);
+        } else if (pTable->EntryCount * 5 > (pTable->SizeMask + 1) * 4) {
+            setRawCapacity(pmemAddr, (pTable->SizeMask + 1) * 2);
+        }
+    }
+
+    template <class K>
+    void add(void* pmemAddr, const K& key, uint64_t hashValue);
+};
+
+namespace GFx {
+class Resource {
+public:
+    void AddRef();
+    void Release();
+};
+class ResourceHandle {
+public:
+    uint32_t HType;
+    uint32_t unk04;
+    Resource* pResource;
+    __forceinline ResourceHandle(const ResourceHandle& src) : HType(src.HType), pResource(src.pResource) {
+        if (HType == 0 && pResource) {
+            pResource->AddRef();
+        }
+    }
+};
+class ResourceId {
+public:
+    uint32_t Id;
+    class HashOp {};
+};
+}
+
+typedef StringLH_HashNode<GFx::ResourceHandle, String::NoCaseHashFunctor> ValT;
+typedef HashsetCachedNodeEntry<ValT, ValT::NodeHashF> EntryT;
+typedef HashSetBase<ValT, ValT::NodeHashF, ValT::NodeAltHashF, AllocatorLH<GFx::ResourceHandle, 2>, EntryT> TargetHashSet;
+
+// src: PC_PDB_2019 0x1421ef4a0
+template <>
+template <>
+void TargetHashSet::add<ValT::NodeRef >(void* pmemAddr, const ValT::NodeRef& key, uint64_t hashValue)
+{
+    checkExpandInline(pmemAddr);
+
+    hashValue &= pTable->SizeMask;
+    uint64_t index = hashValue;
+    pTable->EntryCount++;
+
+    EntryT* naturalEntry = &E(index);
+
+    if (naturalEntry->IsEmpty()) {
+        new (naturalEntry) EntryT(key, -1);
+    } else {
+        int64_t blankIndex = index;
+        do {
+            blankIndex = (blankIndex + 1) & pTable->SizeMask;
+        } while (!E(blankIndex).IsEmpty());
+
+        EntryT* blankEntry = &E(blankIndex);
+
+        if (naturalEntry->GetCachedHash(pTable->SizeMask) == index) {
+            new (blankEntry) EntryT(*naturalEntry);
+            naturalEntry->Value = key;
+            naturalEntry->NextInChain = blankIndex;
+        } else {
+            int64_t collidedIndex = naturalEntry->GetCachedHash(pTable->SizeMask);
+            for (;;) {
+                EntryT* e = &E(collidedIndex);
+                if (e->NextInChain == static_cast<int64_t>(index)) {
+                    new (blankEntry) EntryT(*naturalEntry);
+                    e->NextInChain = blankIndex;
+                    break;
+                }
+                collidedIndex = e->NextInChain;
+            }
+            naturalEntry->Value = key;
+            naturalEntry->NextInChain = -1;
+        }
+    }
+
+    naturalEntry->SetCachedHash(hashValue);
+}
+}
+}   // namespace ns_Scaleform_HashSetBase_add_StringLH_HashNode_GFx_ResourceHandle_GFx_MovieDef_2
+
+// @f4 0x1421ef630
+namespace ns_Scaleform_HashSetBase_add_String_NoCaseHashFunctor_HashsetCachedEntry {
+namespace Scaleform {
+
+template <class T, int SID> struct AllocatorLH {};
+template <class T, int SID> struct AllocatorGH {};
+
+class String {
+protected:
+    struct NoInit {};
+    __forceinline String(NoInit) {}
+public:
+    uintptr_t HeapTypeBits;
+    String(const String& src);
+    void operator=(const String& src);
+    struct NoCaseHashFunctor {};
+};
+
+class StringLH : public String {
+private:
+    void CopyConstructHelper(const String& src);
+public:
+    __forceinline StringLH(const String& src) : String(NoInit()) {
+        CopyConstructHelper(src);
+    }
+    __forceinline StringLH(const StringLH& src) : String(NoInit()) {
+        CopyConstructHelper(src);
+    }
+    __forceinline void operator=(const String& src) {
+        String::operator=(src);
+    }
+    __forceinline void operator=(const StringLH& src) {
+        String::operator=(src);
+    }
+};
+
+template <class T>
+class IdentityHash {
+public:
+    __forceinline uint64_t operator()(const T& data) const {
+        return reinterpret_cast<uint64_t>(data);
+    }
+};
+
+template <class T>
+class FixedSizeHash {
+public:
+    __forceinline uint64_t operator()(const T& data) const {
+        const uint8_t* p = reinterpret_cast<const uint8_t*>(&data);
+        uint64_t h = 5381;
+        uint64_t n = sizeof(T);
+        while (n > 0) {
+            h = h * 65599 + p[--n];
+        }
+        return h;
+    }
+};
+
+template <class T>
+class Ptr {
+public:
+    T* pObject;
+    __forceinline Ptr(T* p) : pObject(p) {
+        if (p) {
+            p->AddRef();
+        }
+    }
+    __forceinline Ptr(const Ptr& o) : pObject(o.pObject) {
+        if (pObject) {
+            pObject->AddRef();
+        }
+    }
+    __forceinline Ptr& operator=(const Ptr& o) {
+        if (o.pObject) {
+            o.pObject->AddRef();
+        }
+        if (pObject) {
+            pObject->Release();
+        }
+        pObject = o.pObject;
+        return *this;
+    }
+    __forceinline Ptr& operator=(T* p) {
+        if (p) {
+            p->AddRef();
+        }
+        if (pObject) {
+            pObject->Release();
+        }
+        pObject = p;
+        return *this;
+    }
+};
+
+template <class T, class HashF>
+class HashsetEntry {
+public:
+    int64_t NextInChain;
+    T Value;
+
+    template <class K>
+    __forceinline HashsetEntry(const K& key, int64_t next) : NextInChain(next), Value(key) {}
+    __forceinline HashsetEntry(const HashsetEntry& e) : NextInChain(e.NextInChain), Value(e.Value) {}
+
+    bool IsEmpty() const { return NextInChain == -2; }
+    uint64_t GetCachedHash(uint64_t maskValue) const { return HashF()(Value) & maskValue; }
+    void SetCachedHash(uint64_t) {}
+};
+
+template <class T, class HashF>
+class HashsetCachedEntry {
+public:
+    int64_t NextInChain;
+    uint64_t HashValue;
+    T Value;
+
+    template <class K>
+    __forceinline HashsetCachedEntry(const K& key, int64_t next) : NextInChain(next), Value(key) {}
+    __forceinline HashsetCachedEntry(const HashsetCachedEntry& e) : NextInChain(e.NextInChain), HashValue(e.HashValue), Value(e.Value) {}
+
+    bool IsEmpty() const { return NextInChain == -2; }
+    uint64_t GetCachedHash(uint64_t) const { return HashValue; }
+    void SetCachedHash(uint64_t hashValue) { HashValue = hashValue; }
+};
+
+template <class T, class HashF>
+class HashsetNodeEntry {
+public:
+    int64_t NextInChain;
+    T Value;
+
+    template <class K>
+    __forceinline HashsetNodeEntry(const K& key, int64_t next) : NextInChain(next), Value(key) {}
+    __forceinline HashsetNodeEntry(const HashsetNodeEntry& e) : NextInChain(e.NextInChain), Value(e.Value) {}
+
+    bool IsEmpty() const { return NextInChain == -2; }
+    uint64_t GetCachedHash(uint64_t maskValue) const { return HashF()(Value) & maskValue; }
+    void SetCachedHash(uint64_t) {}
+};
+
+template <class T, class HashF>
+class HashsetCachedNodeEntry {
+public:
+    int64_t NextInChain;
+    uint64_t HashValue;
+    T Value;
+
+    template <class K>
+    __forceinline HashsetCachedNodeEntry(const K& key, int64_t next) : NextInChain(next), Value(key) {}
+    __forceinline HashsetCachedNodeEntry(const HashsetCachedNodeEntry& e) : NextInChain(e.NextInChain), HashValue(e.HashValue), Value(e.Value) {}
+
+    bool IsEmpty() const { return NextInChain == -2; }
+    uint64_t GetCachedHash(uint64_t) const { return HashValue; }
+    void SetCachedHash(uint64_t hashValue) { HashValue = hashValue; }
+};
+
+template <class C, class U, class HashF>
+struct HashNode {
+    struct NodeRef {
+        const C* pFirst;
+        const U* pSecond;
+    };
+
+    C First;
+    U Second;
+
+    __forceinline HashNode(const HashNode& src) : First(src.First), Second(src.Second) {}
+    __forceinline HashNode(const NodeRef& src) : First(*src.pFirst), Second(*src.pSecond) {}
+    __forceinline void operator=(const NodeRef& src) { First = *src.pFirst; Second = *src.pSecond; }
+
+    struct NodeHashF {
+        __forceinline uint64_t operator()(const HashNode& data) const {
+            return HashF()(data.First);
+        }
+    };
+    struct NodeAltHashF {};
+};
+
+template <class U, class HashF>
+struct StringLH_HashNode {
+    struct NodeRef {
+        const String* pFirst;
+        const U* pSecond;
+    };
+
+    StringLH First;
+    U Second;
+
+    __forceinline StringLH_HashNode(const StringLH_HashNode& src) : First(src.First), Second(src.Second) {}
+    __forceinline StringLH_HashNode(const NodeRef& src) : First(*src.pFirst), Second(*src.pSecond) {}
+
+    __forceinline void operator=(const NodeRef& src) { First = *src.pFirst; Second = *src.pSecond; }
+
+    struct NodeHashF {
+        __forceinline uint64_t operator()(const StringLH_HashNode& data) const {
+            return HashF()(data.First);
+        }
+    };
+    struct NodeAltHashF {};
+};
+
+template <class C, class HashF, class AltHashF, class Allocator, class Entry>
+class HashSetBase {
+public:
+    struct TableType {
+        uint64_t EntryCount;
+        uint64_t SizeMask;
+    };
+
+    TableType* pTable;
+
+    Entry& E(uint64_t index) { return reinterpret_cast<Entry*>(pTable + 1)[index]; }
+
+    void CheckExpand(void* pmemAddr);
+
+private:
+    void setRawCapacity(void* pheapAddr, uint64_t newSize);
+
+    __forceinline void checkExpandInline(void* pmemAddr) {
+        if (pTable == 0) {
+            setRawCapacity(pmemAddr, 8);
+        } else if (pTable->EntryCount * 5 > (pTable->SizeMask + 1) * 4) {
+            setRawCapacity(pmemAddr, (pTable->SizeMask + 1) * 2);
+        }
+    }
+
+    template <class K>
+    void add(void* pmemAddr, const K& key, uint64_t hashValue);
+};
+
+typedef String ValT;
+typedef String::NoCaseHashFunctor HashT;
+typedef HashsetCachedEntry<ValT, HashT> EntryT;
+typedef HashSetBase<ValT, HashT, HashT, AllocatorGH<String, 2>, EntryT> TargetHashSet;
+
+// src: PC_PDB_2019 0x1421ef630
+template <>
+template <>
+void TargetHashSet::add<String >(void* pmemAddr, const String& key, uint64_t hashValue)
+{
+    CheckExpand(pmemAddr);
+
+    hashValue &= pTable->SizeMask;
+    uint64_t index = hashValue;
+    pTable->EntryCount++;
+
+    EntryT* naturalEntry = &E(index);
+
+    if (naturalEntry->IsEmpty()) {
+        new (naturalEntry) EntryT(key, -1);
+    } else {
+        int64_t blankIndex = index;
+        do {
+            blankIndex = (blankIndex + 1) & pTable->SizeMask;
+        } while (!E(blankIndex).IsEmpty());
+
+        EntryT* blankEntry = &E(blankIndex);
+
+        if (naturalEntry->GetCachedHash(pTable->SizeMask) == index) {
+            new (blankEntry) EntryT(*naturalEntry);
+            naturalEntry->Value = key;
+            naturalEntry->NextInChain = blankIndex;
+        } else {
+            int64_t collidedIndex = naturalEntry->GetCachedHash(pTable->SizeMask);
+            for (;;) {
+                EntryT* e = &E(collidedIndex);
+                if (e->NextInChain == static_cast<int64_t>(index)) {
+                    new (blankEntry) EntryT(*naturalEntry);
+                    e->NextInChain = blankIndex;
+                    break;
+                }
+                collidedIndex = e->NextInChain;
+            }
+            naturalEntry->Value = key;
+            naturalEntry->NextInChain = -1;
+        }
+    }
+
+    naturalEntry->SetCachedHash(hashValue);
+}
+}
+}   // namespace ns_Scaleform_HashSetBase_add_String_NoCaseHashFunctor_HashsetCachedEntry
+
+// @f4 0x1421ef780
+namespace ns_Scaleform_HashSetBase_add_String_StringLH {
+namespace Scaleform {
+
+template <class T, int SID> struct AllocatorLH {};
+template <class T, int SID> struct AllocatorGH {};
+
+class String {
+protected:
+    struct NoInit {};
+    __forceinline String(NoInit) {}
+public:
+    uintptr_t HeapTypeBits;
+    String(const String& src);
+    void operator=(const String& src);
+    struct NoCaseHashFunctor {};
+};
+
+class StringLH : public String {
+private:
+    void CopyConstructHelper(const String& src);
+public:
+    __forceinline StringLH(const String& src) : String(NoInit()) {
+        CopyConstructHelper(src);
+    }
+    __forceinline StringLH(const StringLH& src) : String(NoInit()) {
+        CopyConstructHelper(src);
+    }
+    __forceinline void operator=(const String& src) {
+        String::operator=(src);
+    }
+    __forceinline void operator=(const StringLH& src) {
+        String::operator=(src);
+    }
+};
+
+template <class T>
+class IdentityHash {
+public:
+    __forceinline uint64_t operator()(const T& data) const {
+        return reinterpret_cast<uint64_t>(data);
+    }
+};
+
+template <class T>
+class FixedSizeHash {
+public:
+    __forceinline uint64_t operator()(const T& data) const {
+        const uint8_t* p = reinterpret_cast<const uint8_t*>(&data);
+        uint64_t h = 5381;
+        uint64_t n = sizeof(T);
+        while (n > 0) {
+            h = h * 65599 + p[--n];
+        }
+        return h;
+    }
+};
+
+template <class T>
+class Ptr {
+public:
+    T* pObject;
+    __forceinline Ptr(T* p) : pObject(p) {
+        if (p) {
+            p->AddRef();
+        }
+    }
+    __forceinline Ptr(const Ptr& o) : pObject(o.pObject) {
+        if (pObject) {
+            pObject->AddRef();
+        }
+    }
+    __forceinline Ptr& operator=(const Ptr& o) {
+        if (o.pObject) {
+            o.pObject->AddRef();
+        }
+        if (pObject) {
+            pObject->Release();
+        }
+        pObject = o.pObject;
+        return *this;
+    }
+    __forceinline Ptr& operator=(T* p) {
+        if (p) {
+            p->AddRef();
+        }
+        if (pObject) {
+            pObject->Release();
+        }
+        pObject = p;
+        return *this;
+    }
+};
+
+template <class T, class HashF>
+class HashsetEntry {
+public:
+    int64_t NextInChain;
+    T Value;
+
+    template <class K>
+    __forceinline HashsetEntry(const K& key, int64_t next) : NextInChain(next), Value(key) {}
+    __forceinline HashsetEntry(const HashsetEntry& e) : NextInChain(e.NextInChain), Value(e.Value) {}
+
+    bool IsEmpty() const { return NextInChain == -2; }
+    uint64_t GetCachedHash(uint64_t maskValue) const { return HashF()(Value) & maskValue; }
+    void SetCachedHash(uint64_t) {}
+};
+
+template <class T, class HashF>
+class HashsetCachedEntry {
+public:
+    int64_t NextInChain;
+    uint64_t HashValue;
+    T Value;
+
+    template <class K>
+    __forceinline HashsetCachedEntry(const K& key, int64_t next) : NextInChain(next), Value(key) {}
+    __forceinline HashsetCachedEntry(const HashsetCachedEntry& e) : NextInChain(e.NextInChain), HashValue(e.HashValue), Value(e.Value) {}
+
+    bool IsEmpty() const { return NextInChain == -2; }
+    uint64_t GetCachedHash(uint64_t) const { return HashValue; }
+    void SetCachedHash(uint64_t hashValue) { HashValue = hashValue; }
+};
+
+template <class T, class HashF>
+class HashsetNodeEntry {
+public:
+    int64_t NextInChain;
+    T Value;
+
+    template <class K>
+    __forceinline HashsetNodeEntry(const K& key, int64_t next) : NextInChain(next), Value(key) {}
+    __forceinline HashsetNodeEntry(const HashsetNodeEntry& e) : NextInChain(e.NextInChain), Value(e.Value) {}
+
+    bool IsEmpty() const { return NextInChain == -2; }
+    uint64_t GetCachedHash(uint64_t maskValue) const { return HashF()(Value) & maskValue; }
+    void SetCachedHash(uint64_t) {}
+};
+
+template <class T, class HashF>
+class HashsetCachedNodeEntry {
+public:
+    int64_t NextInChain;
+    uint64_t HashValue;
+    T Value;
+
+    template <class K>
+    __forceinline HashsetCachedNodeEntry(const K& key, int64_t next) : NextInChain(next), Value(key) {}
+    __forceinline HashsetCachedNodeEntry(const HashsetCachedNodeEntry& e) : NextInChain(e.NextInChain), HashValue(e.HashValue), Value(e.Value) {}
+
+    bool IsEmpty() const { return NextInChain == -2; }
+    uint64_t GetCachedHash(uint64_t) const { return HashValue; }
+    void SetCachedHash(uint64_t hashValue) { HashValue = hashValue; }
+};
+
+template <class C, class U, class HashF>
+struct HashNode {
+    struct NodeRef {
+        const C* pFirst;
+        const U* pSecond;
+    };
+
+    C First;
+    U Second;
+
+    __forceinline HashNode(const HashNode& src) : First(src.First), Second(src.Second) {}
+    __forceinline HashNode(const NodeRef& src) : First(*src.pFirst), Second(*src.pSecond) {}
+    __forceinline void operator=(const NodeRef& src) { First = *src.pFirst; Second = *src.pSecond; }
+
+    struct NodeHashF {
+        __forceinline uint64_t operator()(const HashNode& data) const {
+            return HashF()(data.First);
+        }
+    };
+    struct NodeAltHashF {};
+};
+
+template <class U, class HashF>
+struct StringLH_HashNode {
+    struct NodeRef {
+        const String* pFirst;
+        const U* pSecond;
+    };
+
+    StringLH First;
+    U Second;
+
+    __forceinline StringLH_HashNode(const StringLH_HashNode& src) : First(src.First), Second(src.Second) {}
+    __forceinline StringLH_HashNode(const NodeRef& src) : First(*src.pFirst), Second(*src.pSecond) {}
+
+    __forceinline void operator=(const NodeRef& src) { First = *src.pFirst; Second = *src.pSecond; }
+
+    struct NodeHashF {
+        __forceinline uint64_t operator()(const StringLH_HashNode& data) const {
+            return HashF()(data.First);
+        }
+    };
+    struct NodeAltHashF {};
+};
+
+template <class C, class HashF, class AltHashF, class Allocator, class Entry>
+class HashSetBase {
+public:
+    struct TableType {
+        uint64_t EntryCount;
+        uint64_t SizeMask;
+    };
+
+    TableType* pTable;
+
+    Entry& E(uint64_t index) { return reinterpret_cast<Entry*>(pTable + 1)[index]; }
+
+    void CheckExpand(void* pmemAddr);
+
+private:
+    void setRawCapacity(void* pheapAddr, uint64_t newSize);
+
+    __forceinline void checkExpandInline(void* pmemAddr) {
+        if (pTable == 0) {
+            setRawCapacity(pmemAddr, 8);
+        } else if (pTable->EntryCount * 5 > (pTable->SizeMask + 1) * 4) {
+            setRawCapacity(pmemAddr, (pTable->SizeMask + 1) * 2);
+        }
+    }
+
+    template <class K>
+    void add(void* pmemAddr, const K& key, uint64_t hashValue);
+};
+
+typedef String ValT;
+typedef String::NoCaseHashFunctor HashT;
+typedef HashsetCachedEntry<ValT, HashT> EntryT;
+typedef HashSetBase<ValT, HashT, HashT, AllocatorGH<String, 2>, EntryT> TargetHashSet;
+
+// src: PC_PDB_2019 0x1421ef780
+template <>
+template <>
+void TargetHashSet::add<StringLH >(void* pmemAddr, const StringLH& key, uint64_t hashValue)
+{
+    checkExpandInline(pmemAddr);
+
+    hashValue &= pTable->SizeMask;
+    uint64_t index = hashValue;
+    pTable->EntryCount++;
+
+    EntryT* naturalEntry = &E(index);
+
+    if (naturalEntry->IsEmpty()) {
+        new (naturalEntry) EntryT(key, -1);
+    } else {
+        int64_t blankIndex = index;
+        do {
+            blankIndex = (blankIndex + 1) & pTable->SizeMask;
+        } while (!E(blankIndex).IsEmpty());
+
+        EntryT* blankEntry = &E(blankIndex);
+
+        if (naturalEntry->GetCachedHash(pTable->SizeMask) == index) {
+            new (blankEntry) EntryT(*naturalEntry);
+            naturalEntry->Value = key;
+            naturalEntry->NextInChain = blankIndex;
+        } else {
+            int64_t collidedIndex = naturalEntry->GetCachedHash(pTable->SizeMask);
+            for (;;) {
+                EntryT* e = &E(collidedIndex);
+                if (e->NextInChain == static_cast<int64_t>(index)) {
+                    new (blankEntry) EntryT(*naturalEntry);
+                    e->NextInChain = blankIndex;
+                    break;
+                }
+                collidedIndex = e->NextInChain;
+            }
+            naturalEntry->Value = key;
+            naturalEntry->NextInChain = -1;
+        }
+    }
+
+    naturalEntry->SetCachedHash(hashValue);
+}
+}
+}   // namespace ns_Scaleform_HashSetBase_add_String_StringLH
 
 // @f4 0x1421f11d0
 #pragma push_macro("SF_NOVTABLE")
@@ -4910,8 +7785,174 @@ void MovieDefImpl::BindTaskData::SetBindState(unsigned int state)
 }
 }   // namespace ns_Scaleform_GFx_MovieBindProcess_BindNextFrame
 
+// @f4 0x1421f7cf0
+namespace ns_Scaleform_HashSetBase_Clear_StringLH_HashNode_ResourceHandle {
+namespace Scaleform
+{
+class MemoryHeap
+{
+public:
+    virtual ~MemoryHeap();
+    virtual void HeapOperation08();
+    virtual void HeapOperation10();
+    virtual void HeapOperation18();
+    virtual void HeapOperation20();
+    virtual void HeapOperation28();
+    virtual void HeapOperation30();
+    virtual void HeapOperation38();
+    virtual void HeapOperation40();
+    virtual void HeapOperation48();
+    virtual void HeapOperation50();
+    virtual void HeapOperation58();
+    virtual void Free(void* address);
+};
+
+extern "C" MemoryHeap* Scaleform_Memory_pGlobalHeap;
+
+class String
+{
+public:
+    struct NoCaseHashFunctor
+    {
+        size_t operator()(const String& key) const
+        {
+            return static_cast<size_t>(key.HeapTypeBits);
+        }
+    };
+
+    struct DataDesc
+    {
+        size_t Size;
+        long RefCount;
+        char Data[1];
+    };
+
+    const DataDesc* GetData() const
+    {
+        return reinterpret_cast<const DataDesc*>(HeapTypeBits & ~uintptr_t(3));
+    }
+
+private:
+    uintptr_t HeapTypeBits;
+};
+
+class StringLH : public String
+{
+public:
+    ~StringLH()
+    {
+        DataDesc* data = const_cast<DataDesc*>(GetData());
+        if (_InterlockedDecrement(&data->RefCount) == 0)
+            Scaleform_Memory_pGlobalHeap->Free(data);
+    }
+};
+
+namespace GFx
+{
+class Resource
+{
+public:
+    void Release();
+};
+
+class ResourceHandle
+{
+public:
+    ~ResourceHandle()
+    {
+        if (Flags == 0 && pResource)
+            pResource->Release();
+    }
+
+    unsigned int Flags;
+    Resource* pResource;
+};
+}
+
+template <class T, int SID>
+struct AllocatorLH
+{
+    static void Free(void* address)
+    {
+        Scaleform_Memory_pGlobalHeap->Free(address);
+    }
+};
+
+template <class V, class Hash>
+struct StringLH_HashNode
+{
+    struct NodeHashF
+    {
+        size_t operator()(const StringLH_HashNode& node) const { return Hash()(node.First); }
+    };
+
+    struct NodeAltHashF;
+
+    StringLH First;
+    V Second;
+};
+
+template <class Node, class Hash>
+class HashsetCachedNodeEntry
+{
+public:
+    enum { Empty = -2 };
+
+    void Clear()
+    {
+        if (NextInChain != Empty)
+        {
+            Value.~Node();
+            NextInChain = Empty;
+        }
+    }
+
+private:
+    intptr_t NextInChain;
+    size_t HashValue;
+    Node Value;
+};
+
+template <class Node, class Hash, class AltHash, class Allocator, class Entry>
+class HashSetBase
+{
+public:
+    void Clear();
+
+private:
+    struct TableType
+    {
+        size_t EntryCount;
+        size_t SizeMask;
+
+        Entry* Entries() { return reinterpret_cast<Entry*>(this + 1); }
+    };
+
+    TableType* pTable;
+};
+
+typedef StringLH_HashNode<GFx::ResourceHandle, String::NoCaseHashFunctor> ResourceNode;
+typedef HashsetCachedNodeEntry<ResourceNode, ResourceNode::NodeHashF> ResourceEntry;
+
+// src: PC_PDB_2019 0x1421f7cf0
+template <>
+void HashSetBase<ResourceNode, ResourceNode::NodeHashF, ResourceNode::NodeAltHashF,
+                 AllocatorLH<GFx::ResourceHandle, 2>, ResourceEntry>::Clear()
+{
+    if (pTable)
+    {
+        const size_t sizeMask = pTable->SizeMask;
+        for (size_t index = 0; index <= sizeMask; ++index)
+            pTable->Entries()[index].Clear();
+        AllocatorLH<GFx::ResourceHandle, 2>::Free(pTable);
+        pTable = 0;
+    }
+}
+}
+}   // namespace ns_Scaleform_HashSetBase_Clear_StringLH_HashNode_ResourceHandle
+
 // @f4 0x1421f8190
-namespace ns_Scaleform_GFx_MovieDefImpl_CreateInstance_GFx_MovieDef {
+namespace ns_Scaleform_GFx_MovieDefImpl_CreateInstance_MemoryParams {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_MovieDef.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
 // src: PC_PDB_2019 0x1421f8190
@@ -5582,10 +8623,10 @@ Movie* MovieDefImpl::CreateInstance(const MemoryParams& memParams, bool initFirs
     return 0;
 }
 }}
-}   // namespace ns_Scaleform_GFx_MovieDefImpl_CreateInstance_GFx_MovieDef
+}   // namespace ns_Scaleform_GFx_MovieDefImpl_CreateInstance_MemoryParams
 
 // @f4 0x1421f8270
-namespace ns_Scaleform_GFx_MovieDefImpl_CreateInstance_GFx_MovieDef_2 {
+namespace ns_Scaleform_GFx_MovieDefImpl_CreateInstance_MemoryContext {
 // src: PC_PDB_2019 0x1421f8270 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct, member and layout names of the stand-in types; gaps and unnamed virtual slots are named by offset)
 namespace Scaleform
@@ -5978,7 +9019,7 @@ namespace Scaleform
         }
     }
 }
-}   // namespace ns_Scaleform_GFx_MovieDefImpl_CreateInstance_GFx_MovieDef_2
+}   // namespace ns_Scaleform_GFx_MovieDefImpl_CreateInstance_MemoryContext
 
 // @f4 0x1421f83a0
 namespace ns_Scaleform_GFx_MovieDefImpl_CreateMemoryContext {
@@ -6709,7 +9750,7 @@ Ptr<ASSupport> MovieDefImpl::GetASSupport() const
 }   // namespace ns_Scaleform_GFx_MovieDefImpl_CreateMemoryContext
 
 // @f4 0x1421f8670
-namespace ns_Scaleform_ConstructorMov_DestructArray_Scaleform_GFx_MovieDataDef_SceneInfo_u_int64 {
+namespace ns_Scaleform_ConstructorMov_DestructArray_SceneInfo {
 // src: PC_PDB_2019 0x1421f8670
 // Scaleform ConstructorMov<GFx::MovieDataDef::SceneInfo>::DestructArray: destroys count scene records (their frame
 // labels, the label block and the scene name), last first.
@@ -6827,7 +9868,7 @@ void ConstructorMov<GFx::MovieDataDef::SceneInfo>::DestructArray(GFx::MovieDataD
         p->~SceneInfo();
 }
 }
-}   // namespace ns_Scaleform_ConstructorMov_DestructArray_Scaleform_GFx_MovieDataDef_SceneInfo_u_int64
+}   // namespace ns_Scaleform_ConstructorMov_DestructArray_SceneInfo
 
 // @f4 0x1421f8f00
 namespace ns_Scaleform_GFx_MovieBindProcess_FinishBinding {

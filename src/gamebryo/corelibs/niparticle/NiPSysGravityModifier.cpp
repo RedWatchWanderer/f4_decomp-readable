@@ -18,7 +18,7 @@ namespace ns_NiPSysGravityModifier_CreateClone {
 // the game heap (memory context 0x3E), copies the base modifier members, then
 // copies the gravity axis, decay, strength, force type, turbulence, scale and world-aligned flag.
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct Point3_NiPSysGravityModifier_CreateClone
 {
@@ -45,7 +45,7 @@ struct NiPSysGravityModifier
 
 void MemoryManager_UpdateInitState(void* heap, void* initState);
 void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
-NiPSysGravityModifier* NiPSysGravityModifier_ctor_void(void* memory);
+NiPSysGravityModifier* NiPSysGravityModifier_ctor(void* memory);
 void NiPSysModifier_CopyMembers(void* self, void* clone, void* cloning);
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -53,8 +53,8 @@ extern char MemoryManager_Instance_cbuffer;
 
 struct ContextSave_NiPSysGravityModifier_CreateClone
 {
-	explicit ContextSave_NiPSysGravityModifier_CreateClone(uint32_t a_context) : old(etMemContextS_2) { etMemContextS_2 = a_context; }
-	void Restore() { etMemContextS_2 = old; }
+	explicit ContextSave_NiPSysGravityModifier_CreateClone(uint32_t a_context) : old(etMemContextS) { etMemContextS = a_context; }
+	void Restore() { etMemContextS = old; }
 	uint32_t old;
 };
 
@@ -66,7 +66,7 @@ NiObject* NiPSysGravityModifier_CreateClone(NiPSysGravityModifier* self, NiCloni
 	void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiPSysGravityModifier), 0, false);
 	NiPSysGravityModifier* clone;
 	if (memory)
-		clone = NiPSysGravityModifier_ctor_void(memory);
+		clone = NiPSysGravityModifier_ctor(memory);
 	else
 		clone = 0;
 	NiPSysModifier_CopyMembers(self, clone, cloning);
@@ -165,7 +165,7 @@ inline void StreamRead(NiStream* stream, void* value, size_t bytes)
 }
 
 void NiStream_ReadLinkID(NiStream* stream);
-void NiPoint3_LoadBinary_NiStream(NiPoint3* point, NiStream* stream);
+void NiPoint3_LoadBinary(NiPoint3* point, NiStream* stream);
 struct NiPSysGravityModifier
 {
 	char pad00[0x38];
@@ -184,7 +184,7 @@ void NiPSysGravityModifier_LoadBinary(NiPSysGravityModifier* self, NiStream* str
 {
 	NiPSysModifier_LoadBinary(self, stream);
 	NiStream_ReadLinkID(stream);
-	NiPoint3_LoadBinary_NiStream(&self->gravityAxis, stream);
+	NiPoint3_LoadBinary(&self->gravityAxis, stream);
 	StreamRead(stream, &self->decay, 4);
 	StreamRead(stream, &self->strength, 4);
 	StreamRead(stream, &self->forceType, 4);
@@ -320,7 +320,7 @@ typedef uint64_t (*StoredCallback5)(uint64_t, uint64_t, uint64_t);
 typedef uint64_t (*StoredCallback6)(uint64_t, uint64_t, uint64_t);
 typedef uint64_t (*StoredCallback7)(uint64_t, uint64_t, uint64_t);
 void NiPSysModifier_SaveBinary();
-void NiPoint3_SaveBinary_NiStream(uint64_t, uint64_t);
+void NiPoint3_SaveBinary(uint64_t, uint64_t);
 
 void NiPSysGravityModifier_SaveBinary(int64_t argument1,int64_t *argument2)
 
@@ -334,7 +334,7 @@ void NiPSysGravityModifier_SaveBinary(int64_t argument1,int64_t *argument2)
 
   (*reinterpret_cast<const StoredCallback1*>((*argument2 + 0x58)))((uint64_t)(argument2), (uint64_t)(*(uint64_t *)(argument1 + 0x30)));
 
-  NiPoint3_SaveBinary_NiStream((uint64_t)(argument1 + 0x38),(uint64_t)(argument2));
+  NiPoint3_SaveBinary((uint64_t)(argument1 + 0x38),(uint64_t)(argument2));
 
   value1 = (int64_t *)argument2[0x74];
 
@@ -378,7 +378,7 @@ void NiPSysGravityModifier_SaveBinary(int64_t argument1,int64_t *argument2)
 }   // namespace ns_NiPSysGravityModifier_SaveBinary
 
 // @f4 0x141c5f3e0
-namespace ns_NiPSysGravityModifier_ctor_NiPSysGravityModifier {
+namespace ns_NiPSysGravityModifier_ctor_char {
 struct FixedString {
     const char* text;
 };
@@ -397,7 +397,7 @@ enum GravityForceType {
 class NiPSysGravityModifier;
 FixedString* BSFixedString_ctor_char(FixedString*, const char*);
 void BSFixedString_dtor(FixedString*);
-void NiPSysModifier_ctor_BSFixedString_u_int(NiPSysGravityModifier*, const FixedString*, uint32_t);
+void NiPSysModifier_ctor_BSFixedString(NiPSysGravityModifier*, const FixedString*, uint32_t);
 
 class NiPSysGravityModifier {
 public:
@@ -410,7 +410,7 @@ public:
     {
     }
 
-    NiPSysGravityModifier* NiPSysGravityModifier_ctor_NiPSysGravityModifier(const char* name, SceneObject* object,
+    NiPSysGravityModifier* NiPSysGravityModifier_ctor_char(const char* name, SceneObject* object,
                                        const Point3& axis, float decay, float strength,
                                        GravityForceType force, float turbulence, float scale);
 
@@ -430,18 +430,18 @@ private:
     bool worldAligned;
 };
 
-NiPSysGravityModifier* NiPSysGravityModifier::NiPSysGravityModifier_ctor_NiPSysGravityModifier(
+NiPSysGravityModifier* NiPSysGravityModifier::NiPSysGravityModifier_ctor_char(
     const char* name, SceneObject* object, const Point3& axis, float decay,
     float strength, GravityForceType force, float turbulence, float scale)
 {
     FixedString modifierName;
-    NiPSysModifier_ctor_BSFixedString_u_int(this, BSFixedString_ctor_char(&modifierName, name), 4000);
+    NiPSysModifier_ctor_BSFixedString(this, BSFixedString_ctor_char(&modifierName, name), 4000);
     BSFixedString_dtor(&modifierName);
     this->NiPSysGravityModifier::NiPSysGravityModifier(object, axis, decay, strength, force,
                                                       turbulence, scale);
     return this;
 }
-}   // namespace ns_NiPSysGravityModifier_ctor_NiPSysGravityModifier
+}   // namespace ns_NiPSysGravityModifier_ctor_char
 
 // @f4 0x141c601d0
 namespace ns_NiPSysGravityModifier_ProcessClone {
@@ -449,7 +449,7 @@ namespace ns_NiPSysGravityModifier_ProcessClone {
 // cloned field object when one was made, else keeps the original one.
 
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* out, uint64_t value, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 void NiPSysModifier_ProcessClone(NiObject* self, void* cloning);
 
 struct CloneMap {
@@ -462,7 +462,7 @@ struct CloneMap {
     bool Lookup(NiObject* k, NiObject*& v) const
     {
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, (uint64_t)k, 0);
+        BSCRC32_GenerateCRC_uint64(&hash, (uint64_t)k, 0);
         Entry* result = 0;
         if (entries) {
             Entry* e = &entries[hash & (capacity - 1)];
@@ -516,7 +516,7 @@ void NiPSysGravityModifier_ProcessClone(NiPSysGravityModifier* self, NiCloningPr
 }   // namespace ns_NiPSysGravityModifier_ProcessClone
 
 // @f4 0x141c602e0
-namespace ns_NiPSysGravityModifier_ctor_void {
+namespace ns_NiPSysGravityModifier_ctor {
 // src: PC_PDB_2019 0x141c602e0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
@@ -569,7 +569,7 @@ NiPSysGravityModifier::NiPSysGravityModifier()
     : NiPSysModifier(), m_pkGravityObj(0), m_kGravityAxis(NiPoint3_UNIT_X), m_fDecay(0.0f), m_fStrength(1.0f), m_eType(), m_fTurbulence(0.0f), m_fScale(1.0f), m_bWorldAligned(false)
 {
 }
-}   // namespace ns_NiPSysGravityModifier_ctor_void
+}   // namespace ns_NiPSysGravityModifier_ctor
 
 // @f4 0x141c60350
 namespace ns_CreateNS_NiPSysGravityModifier_Create {

@@ -386,13 +386,13 @@ extern void* hkbAssetBundleTypeInfo_m_finishLoadedObjectFunction;
 extern void* hkbAssetBundleTypeInfo_m_cleanupLoadedObjectFunction;
 extern void* hkbAssetBundleTypeInfo_m_vtable;
 extern unsigned __int64 hkbAssetBundleTypeInfo_m_size;
-void* getVtablehkbAssetBundle_hkbAssetLoaderReflection();
+void* getVtablehkbAssetBundle();
 void finishLoadedObjecthkbAssetBundle(void* apObject);
 void cleanupLoadedObjecthkbAssetBundle(void* apObject);
 
 void init_hkbAssetBundleTypeInfo()
 {
-	void* pType = getVtablehkbAssetBundle_hkbAssetLoaderReflection();
+	void* pType = getVtablehkbAssetBundle();
 	hkbAssetBundleTypeInfo = "hkbAssetBundle";
 	hkbAssetBundleTypeInfo_m_scopedName = "!hkbAssetBundle";
 	hkbAssetBundleTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbAssetBundle;

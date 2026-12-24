@@ -193,7 +193,7 @@ void ItemChangeComparator::CompareItem(const BGSInventoryItem &arItem,
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_lambda_446b67ed_operator_call {
+namespace ns_InventoryUserUIInterface_lambda_446b67ed_operator_call {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -378,16 +378,16 @@ class Handle;
 }
 
 // InventoryInterface::Handle construction (src: PDB 1.10.155); no public name is known for this address.
-void InventoryInterface_Handle_ctor_InventoryInterface_Handle(InventoryInterface::Handle* apHandle, const InventoryInterface::Handle& arOther) throw();
-void InventoryInterface_Handle_ctor_BGSInventoryInterface(InventoryInterface::Handle* apHandle, const CopyHandle* ahItemOwner, TESBoundObject* apObject) throw();
+void InventoryInterface_Handle_ctor_BGSInventoryInterface(InventoryInterface::Handle* apHandle, const InventoryInterface::Handle& arOther) throw();
+void InventoryInterface_Handle_ctor_TESBoundObject(InventoryInterface::Handle* apHandle, const CopyHandle* ahItemOwner, TESBoundObject* apObject) throw();
 
 namespace InventoryInterface
 {
 class Handle
 {
 public:
-    Handle(CopyHandle ahItemOwner, TESBoundObject* apObject) throw() { InventoryInterface_Handle_ctor_BGSInventoryInterface(this, &ahItemOwner, apObject); }
-    Handle(const Handle& arOther) throw() { InventoryInterface_Handle_ctor_InventoryInterface_Handle(this, arOther); }
+    Handle(CopyHandle ahItemOwner, TESBoundObject* apObject) throw() { InventoryInterface_Handle_ctor_TESBoundObject(this, &ahItemOwner, apObject); }
+    Handle(const Handle& arOther) throw() { InventoryInterface_Handle_ctor_BGSInventoryInterface(this, arOther); }
     ~Handle() throw();
 
     unsigned int uiID;
@@ -525,7 +525,7 @@ static_assert(offsetof(InventoryUserUIInterface,aEntries)==96,"entries");
 static_assert(offsetof(InventoryUserUIInterfaceEntry,usStackIndexA)==8,"indices");
 static_assert(offsetof(BSTSmallArrayHeapAllocatorCore,Buffer)==8,"buffer");
 static_assert(offsetof(BGSInventoryItem,pObject)==0,"object");
-BSContainer::ForEachResult lambda_446b67ed_operator_call(const AddEntriesFunctor* apClosure, const BGSInventoryItem& arItem)
+BSContainer::ForEachResult InventoryUserUIInterface_lambda_446b67ed_operator_call(const AddEntriesFunctor* apClosure, const BGSInventoryItem& arItem)
 {
     BSScrapArray<BSTTuple<const BGSInventoryItem::Stack*, BSTSmallArray<unsigned short, 4> > > processedStacksA;
     unsigned short uistackID = 0;
@@ -548,7 +548,7 @@ BSContainer::ForEachResult lambda_446b67ed_operator_call(const AddEntriesFunctor
 
     return BSContainer::Continue;
 }
-}   // namespace ns_lambda_446b67ed_operator_call
+}   // namespace ns_InventoryUserUIInterface_lambda_446b67ed_operator_call
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -557,7 +557,7 @@ BSContainer::ForEachResult lambda_446b67ed_operator_call(const AddEntriesFunctor
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_lambda_aca54ab5_operator_call {
+namespace ns_InventoryUserUIInterface_lambda_aca54ab5_operator_call {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -742,16 +742,16 @@ class Handle;
 }
 
 // InventoryInterface::Handle construction (src: PDB 1.10.155); no public name is known for this address.
-void InventoryInterface_Handle_ctor_InventoryInterface_Handle(InventoryInterface::Handle* apHandle, const InventoryInterface::Handle& arOther) throw();
-void InventoryInterface_Handle_ctor_BGSInventoryInterface(InventoryInterface::Handle* apHandle, const CopyHandle* ahItemOwner, TESBoundObject* apObject) throw();
+void InventoryInterface_Handle_ctor_BGSInventoryInterface(InventoryInterface::Handle* apHandle, const InventoryInterface::Handle& arOther) throw();
+void InventoryInterface_Handle_ctor_TESBoundObject(InventoryInterface::Handle* apHandle, const CopyHandle* ahItemOwner, TESBoundObject* apObject) throw();
 
 namespace InventoryInterface
 {
 class Handle
 {
 public:
-    Handle(CopyHandle ahItemOwner, TESBoundObject* apObject) throw() { InventoryInterface_Handle_ctor_BGSInventoryInterface(this, &ahItemOwner, apObject); }
-    Handle(const Handle& arOther) throw() { InventoryInterface_Handle_ctor_InventoryInterface_Handle(this, arOther); }
+    Handle(CopyHandle ahItemOwner, TESBoundObject* apObject) throw() { InventoryInterface_Handle_ctor_TESBoundObject(this, &ahItemOwner, apObject); }
+    Handle(const Handle& arOther) throw() { InventoryInterface_Handle_ctor_BGSInventoryInterface(this, arOther); }
     ~Handle() throw();
 
     unsigned int uiID;
@@ -889,7 +889,7 @@ static_assert(offsetof(InventoryUserUIInterface,aEntries)==96,"entries");
 static_assert(offsetof(InventoryUserUIInterfaceEntry,usStackIndexA)==8,"indices");
 static_assert(offsetof(BSTSmallArrayHeapAllocatorCore,Buffer)==8,"buffer");
 static_assert(offsetof(BGSInventoryItem,pObject)==0,"object");
-BSContainer::ForEachResult lambda_aca54ab5_operator_call(const AddEntriesFunctor* apClosure, const BGSInventoryItem& arItem)
+BSContainer::ForEachResult InventoryUserUIInterface_lambda_aca54ab5_operator_call(const AddEntriesFunctor* apClosure, const BGSInventoryItem& arItem)
 {
     BSScrapArray<BSTTuple<const BGSInventoryItem::Stack*, BSTSmallArray<unsigned short, 4> > > processedStacksA;
     unsigned short uistackID = 0;
@@ -912,7 +912,7 @@ BSContainer::ForEachResult lambda_aca54ab5_operator_call(const AddEntriesFunctor
 
     return BSContainer::Continue;
 }
-}   // namespace ns_lambda_aca54ab5_operator_call
+}   // namespace ns_InventoryUserUIInterface_lambda_aca54ab5_operator_call
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

@@ -11,7 +11,7 @@
 #include "NiPointer.h"
 
 // @f4 0x140560bf0
-namespace ns_lambda_3763db3e_ctor_BGSEntryPoint {
+namespace ns_BGSEntryPoint_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -19,16 +19,16 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* lambda_3763db3e_ctor_BGSEntryPoint(PairB220* self, void* first, void* second)
+PairB220* BGSEntryPoint_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
 {
     self->first = first;
     self->second = second;
     return self;
 }
-}   // namespace ns_lambda_3763db3e_ctor_BGSEntryPoint
+}   // namespace ns_BGSEntryPoint_lambda_3763db3e_ctor
 
 // @f4 0x140560c10
-namespace ns_lambda_3763db3e_operator_call_BGSEntryPoint {
+namespace ns_BGSEntryPoint_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -38,10 +38,10 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool lambda_3763db3e_operator_call_BGSEntryPoint(void **item);
+    bool BGSEntryPoint_lambda_3763db3e_operator_call(void **item);
 };
 
-bool HolderStub::lambda_3763db3e_operator_call_BGSEntryPoint(void **item)
+bool HolderStub::BGSEntryPoint_lambda_3763db3e_operator_call(void **item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
     void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
@@ -51,40 +51,40 @@ bool HolderStub::lambda_3763db3e_operator_call_BGSEntryPoint(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_lambda_3763db3e_operator_call_BGSEntryPoint
+}   // namespace ns_BGSEntryPoint_lambda_3763db3e_operator_call
 
 // @f4 0x140560c50
-namespace ns_lambda_3917b636_ctor_BGSEntryPoint {
+namespace ns_BGSEntryPoint_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_3917b636_ctor_BGSEntryPoint(unsigned int* self, const unsigned int* source)
+unsigned int* BGSEntryPoint_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_3917b636_ctor_BGSEntryPoint
+}   // namespace ns_BGSEntryPoint_lambda_3917b636_ctor
 
 // @f4 0x140560c60
-namespace ns_lambda_3917b636_operator_call_BGSEntryPoint {
+namespace ns_BGSEntryPoint_lambda_3917b636_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_3917b636_operator_call_BGSEntryPoint(uint32_t* key, uint64_t* value) {
+bool BGSEntryPoint_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(&BSTSingletonSDMBase_pinstanceS_4->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_BGSEntryPoint
+}   // namespace ns_BGSEntryPoint_lambda_3917b636_operator_call
 
 // @f4 0x140560cb0
-namespace ns_lambda_4b841932_operator_call_BGSEntryPoint {
+namespace ns_BGSEntryPoint_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -104,21 +104,21 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS_4;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool lambda_4b841932_operator_call_BGSEntryPoint(void* unused, Record** recordSlot) {
+bool BGSEntryPoint_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_4;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_BGSEntryPoint
+}   // namespace ns_BGSEntryPoint_lambda_4b841932_operator_call
 
 // @f4 0x140560d00
 namespace ns_BGSEntryPoint_HandleEntryPoint {
@@ -543,69 +543,69 @@ void CollectEntryPointArgumentForms(int entryPoint, EntryPointFormList* list, TE
 }   // namespace ns_BGSEntryPoint_SetConditionParams
 
 // @f4 0x140560fa0
-namespace ns_lambda_93a4f477_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSEntryPoint_lambda_93a4f477_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_93a4f477_operator_call(const uint32_t& key, void* const& item)
+bool BGSEntryPoint_lambda_93a4f477_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_93a4f477_operator_call
+}   // namespace ns_BGSEntryPoint_lambda_93a4f477_operator_call
 
 // @f4 0x140561020
-namespace ns_lambda_cdfa27e4_operator_call {
+namespace ns_BGSEntryPoint_lambda_cdfa27e4_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_cdfa27e4_operator_call(uint32_t* key, uint64_t* value) {
+bool BGSEntryPoint_lambda_cdfa27e4_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_cdfa27e4_operator_call
+}   // namespace ns_BGSEntryPoint_lambda_cdfa27e4_operator_call
 
 // @f4 0x1405610b0
-namespace ns_lambda_fe3bb49d_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSEntryPoint_lambda_fe3bb49d_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_fe3bb49d_operator_call(void*, void* entry)
+bool BGSEntryPoint_lambda_fe3bb49d_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_fe3bb49d_operator_call
+}   // namespace ns_BGSEntryPoint_lambda_fe3bb49d_operator_call
 
 // @f4 0x1405610d0
-namespace ns_lambda_fe3bb49d_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSEntryPoint_lambda_fe3bb49d_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_fe3bb49d_helper_func_cdecl(void* const& item)
+bool BGSEntryPoint_lambda_fe3bb49d_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_fe3bb49d_helper_func_cdecl
+}   // namespace ns_BGSEntryPoint_lambda_fe3bb49d_helper_func_cdecl
 
 // @f4 0x140561120
-namespace ns_lambda_64e18497_operator_call {
+namespace ns_BGSEntryPoint_lambda_64e18497_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -625,24 +625,24 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool lambda_64e18497_operator_call(void* unused, Record** recordSlot) {
+bool BGSEntryPoint_lambda_64e18497_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_64e18497_operator_call
+}   // namespace ns_BGSEntryPoint_lambda_64e18497_operator_call
 
 // @f4 0x140561170
-namespace ns_lambda_64e18497_helper_func_cdecl {
+namespace ns_BGSEntryPoint_lambda_64e18497_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -650,23 +650,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_64e18497_helper_func_cdecl(ManagedObject* const& object)
+bool BGSEntryPoint_lambda_64e18497_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_64e18497_helper_func_cdecl
+}   // namespace ns_BGSEntryPoint_lambda_64e18497_helper_func_cdecl
 
 // @f4 0x140561220
 namespace ns_HandleEntryPointVisitor_operator_call {
@@ -674,7 +674,7 @@ typedef void (*StoredCallback1)(uint64_t, uint64_t, uint64_t);
 typedef uint64_t (*StoredCallback2)(uint64_t, uint64_t, uint64_t, uint64_t);
 typedef uint64_t (*StoredCallback3)(uint64_t);
 typedef uint64_t (*StoredCallback4)(uint64_t);
-void ConditionCheckParams_ctor_void(uint64_t);
+void ConditionCheckParams_ctor_TESCondition(uint64_t);
 void BGSEntryPointFunction_ExecuteFunction(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
 uint64_t HandleEntryPointVisitor_operator_call(int64_t argument1,int64_t *argument2)
@@ -686,7 +686,7 @@ uint64_t HandleEntryPointVisitor_operator_call(int64_t argument1,int64_t *argume
   uint8_t value4 [112];
 
   if (argument2 != (int64_t *)0x0) {
-    ConditionCheckParams_ctor_void((uint64_t)(value4));
+    ConditionCheckParams_ctor_TESCondition((uint64_t)(value4));
     (*reinterpret_cast<const StoredCallback1*>((*argument2 + 0x40)))((uint64_t)(argument2), (uint64_t)(value4), (uint64_t)(*(uint64_t *)(argument1 + 0x18)));
     value1 = (char)((*reinterpret_cast<const StoredCallback2*>(*argument2))((uint64_t)(argument2), (uint64_t)(*(uint8_t *)(argument1 + 0x28)), (uint64_t)(*(uint64_t *)(argument1 + 0x18)), (uint64_t)(value4)));
     if (value1 != '\0') {
@@ -715,7 +715,7 @@ struct PerkEntryPoint {
 };
 
 extern PerkEntryPoint BGSEntryPoint_EntryPoints[];
-extern const ConditionSignature pPerkOwner_2;
+extern const ConditionSignature pPerkOwner;
 extern const ConditionSignature pPerkOwnerWeapon;
 extern const ConditionSignature pPerkOwnerWeaponSpell;
 extern const ConditionSignature pPerkOwnerWeaponTarget;
@@ -735,31 +735,31 @@ extern const ConditionSignature pPerkOwnerCasterSpellDamageType;
 extern const ConditionSignature pPerkOwnerTargetSpellDamageType;
 
 void init_BGSEntryPoint_EntryPoints() {
-    BGSEntryPoint_EntryPoints[0].conditions = pPerkOwner_2;  // Mod Breath Timer
+    BGSEntryPoint_EntryPoints[0].conditions = pPerkOwner;  // Mod Breath Timer
     BGSEntryPoint_EntryPoints[1].conditions = pPerkOwnerWeaponTarget;  // Mod My Critical Hit Chance
     BGSEntryPoint_EntryPoints[2].conditions = pPerkOwnerWeaponTarget;  // Mod My Critical Hit Damage Mult
     BGSEntryPoint_EntryPoints[3].conditions = pPerkOwnerMine;  // Mod Mine Explode Chance
     BGSEntryPoint_EntryPoints[4].conditions = pPerkOwnerAttackerWeapon;  // Mod Incoming Limb Damage
-    BGSEntryPoint_EntryPoints[5].conditions = pPerkOwner_2;  // Mod Book Actor Value Bonus
-    BGSEntryPoint_EntryPoints[6].conditions = pPerkOwner_2;  // Mod Recovered Health
+    BGSEntryPoint_EntryPoints[5].conditions = pPerkOwner;  // Mod Book Actor Value Bonus
+    BGSEntryPoint_EntryPoints[6].conditions = pPerkOwner;  // Mod Recovered Health
     BGSEntryPoint_EntryPoints[7].conditions = pPerkOwnerAttacker;  // Set Should Attack
     BGSEntryPoint_EntryPoints[8].conditions = pPerkOwnerTarget;  // Mod Buy Prices
     BGSEntryPoint_EntryPoints[9].conditions = pPerkOwnerTarget;  // Add Leveled List On Death
-    BGSEntryPoint_EntryPoints[10].conditions = pPerkOwner_2;  // Set Max Carry Weight
+    BGSEntryPoint_EntryPoints[10].conditions = pPerkOwner;  // Set Max Carry Weight
     BGSEntryPoint_EntryPoints[11].conditions = pPerkOwnerSpell;  // Mod Addiction Chance
-    BGSEntryPoint_EntryPoints[12].conditions = pPerkOwner_2;  // Mod Addiction Duration
-    BGSEntryPoint_EntryPoints[13].conditions = pPerkOwner_2;  // Mod Positive Chem Duration
+    BGSEntryPoint_EntryPoints[12].conditions = pPerkOwner;  // Mod Addiction Duration
+    BGSEntryPoint_EntryPoints[13].conditions = pPerkOwner;  // Mod Positive Chem Duration
     BGSEntryPoint_EntryPoints[14].conditions = pPerkOwnerTarget;  // Activate
-    BGSEntryPoint_EntryPoints[15].conditions = pPerkOwner_2;  // Ignore Running During Detection
-    BGSEntryPoint_EntryPoints[16].conditions = pPerkOwner_2;  // Ignore Broken Lock
+    BGSEntryPoint_EntryPoints[15].conditions = pPerkOwner;  // Ignore Running During Detection
+    BGSEntryPoint_EntryPoints[16].conditions = pPerkOwner;  // Ignore Broken Lock
     BGSEntryPoint_EntryPoints[17].conditions = pPerkOwnerWeaponTarget;  // Mod Enemy Critical Hit Chance
     BGSEntryPoint_EntryPoints[18].conditions = pPerkOwnerWeaponTarget;  // Mod Sneak Attack Mult
-    BGSEntryPoint_EntryPoints[19].conditions = pPerkOwner_2;  // Mod Max Placeable Mines
+    BGSEntryPoint_EntryPoints[19].conditions = pPerkOwner;  // Mod Max Placeable Mines
     BGSEntryPoint_EntryPoints[20].conditions = pPerkOwnerWeapon;  // Mod Bow Zoom
-    BGSEntryPoint_EntryPoints[21].conditions = pPerkOwner_2;  // Mod Recover Arrow Chance
+    BGSEntryPoint_EntryPoints[21].conditions = pPerkOwner;  // Mod Recover Arrow Chance
     BGSEntryPoint_EntryPoints[22].conditions = pPerkOwnerWeaponTarget;  // Mod Exp
-    BGSEntryPoint_EntryPoints[23].conditions = pPerkOwner_2;  // Mod Telekinesis Distance
-    BGSEntryPoint_EntryPoints[24].conditions = pPerkOwner_2;  // Mod Telekinesis Damage Mult
+    BGSEntryPoint_EntryPoints[23].conditions = pPerkOwner;  // Mod Telekinesis Distance
+    BGSEntryPoint_EntryPoints[24].conditions = pPerkOwner;  // Mod Telekinesis Damage Mult
     BGSEntryPoint_EntryPoints[25].conditions = pPerkOwnerTarget;  // Mod Telekinesis Damage
     BGSEntryPoint_EntryPoints[26].conditions = pPerkOwnerTarget;  // Mod Bashing Damage
     BGSEntryPoint_EntryPoints[27].conditions = pPerkOwnerWeapon;  // Mod Power Attack Action Points
@@ -774,8 +774,8 @@ void init_BGSEntryPoint_EntryPoints() {
     BGSEntryPoint_EntryPoints[36].conditions = pPerkOwnerAttackerWeapon;  // Mod Incoming Weapon Damage
     BGSEntryPoint_EntryPoints[37].conditions = pPerkOwnerWeaponTarget;  // Mod Target Damage Resistance
     BGSEntryPoint_EntryPoints[38].conditions = pPerkOwnerSpell;  // Mod Spell Cost
-    BGSEntryPoint_EntryPoints[39].conditions = pPerkOwner_2;  // Mod Percent Blocked
-    BGSEntryPoint_EntryPoints[40].conditions = pPerkOwner_2;  // Mod Shield Deflect Arrow Chance
+    BGSEntryPoint_EntryPoints[39].conditions = pPerkOwner;  // Mod Percent Blocked
+    BGSEntryPoint_EntryPoints[40].conditions = pPerkOwner;  // Mod Shield Deflect Arrow Chance
     BGSEntryPoint_EntryPoints[41].conditions = pPerkOwnerSpell;  // Mod Incoming Spell Magnitude
     BGSEntryPoint_EntryPoints[42].conditions = pPerkOwnerSpell;  // Mod Incoming Spell Duration
     BGSEntryPoint_EntryPoints[43].conditions = pPerkOwnerTarget;  // Mod Player Intimidation
@@ -784,31 +784,31 @@ void init_BGSEntryPoint_EntryPoints() {
     BGSEntryPoint_EntryPoints[46].conditions = pPerkOwnerTarget;  // Mod Bribe Amount
     BGSEntryPoint_EntryPoints[47].conditions = pPerkOwnerTarget;  // Mod Detection Light
     BGSEntryPoint_EntryPoints[48].conditions = pPerkOwnerTarget;  // Mod Detection Movement
-    BGSEntryPoint_EntryPoints[49].conditions = pPerkOwner_2;  // Mod Scrap Reward Mult
+    BGSEntryPoint_EntryPoints[49].conditions = pPerkOwner;  // Mod Scrap Reward Mult
     BGSEntryPoint_EntryPoints[50].conditions = pPerkOwnerWeapon;  // Set Sweep Attack
     BGSEntryPoint_EntryPoints[51].conditions = pPerkOwnerWeaponTarget;  // Apply Combat Hit Spell
     BGSEntryPoint_EntryPoints[52].conditions = pPerkOwnerTarget;  // Apply Bashing Spell
     BGSEntryPoint_EntryPoints[53].conditions = pPerkOwnerSpellTarget;  // Apply Reanimate Spell
-    BGSEntryPoint_EntryPoints[54].conditions = pPerkOwner_2;  // Set Boolean Graph Variable
+    BGSEntryPoint_EntryPoints[54].conditions = pPerkOwner;  // Set Boolean Graph Variable
     BGSEntryPoint_EntryPoints[55].conditions = pPerkOwnerSpell;  // Mod Spell Casting Sound Event
     BGSEntryPoint_EntryPoints[56].conditions = pPerkOwnerTargetItem;  // Mod Pickpocket Chance
     BGSEntryPoint_EntryPoints[57].conditions = pPerkOwnerTarget;  // Mod Detection Sneak Skill
-    BGSEntryPoint_EntryPoints[58].conditions = pPerkOwner_2;  // Mod Falling Damage
+    BGSEntryPoint_EntryPoints[58].conditions = pPerkOwner;  // Mod Falling Damage
     BGSEntryPoint_EntryPoints[59].conditions = pPerkOwnerLockedRef;  // Mod Lockpick Sweet Spot
     BGSEntryPoint_EntryPoints[60].conditions = pPerkOwnerTarget;  // Mod Sell Prices
     BGSEntryPoint_EntryPoints[61].conditions = pPerkOwnerTargetItem;  // Set Pickpocket Equipped Item
-    BGSEntryPoint_EntryPoints[62].conditions = pPerkOwner_2;  // Set Player Gate Lockpick
-    BGSEntryPoint_EntryPoints[63].conditions = pPerkOwner_2;  // Set Lockpick Starting Arc
-    BGSEntryPoint_EntryPoints[64].conditions = pPerkOwner_2;  // Set Progression Picking
-    BGSEntryPoint_EntryPoints[65].conditions = pPerkOwner_2;  // Set Lockpicks Unbreakable
-    BGSEntryPoint_EntryPoints[66].conditions = pPerkOwner_2;  // Mod Alchemy Effectiveness
+    BGSEntryPoint_EntryPoints[62].conditions = pPerkOwner;  // Set Player Gate Lockpick
+    BGSEntryPoint_EntryPoints[63].conditions = pPerkOwner;  // Set Lockpick Starting Arc
+    BGSEntryPoint_EntryPoints[64].conditions = pPerkOwner;  // Set Progression Picking
+    BGSEntryPoint_EntryPoints[65].conditions = pPerkOwner;  // Set Lockpicks Unbreakable
+    BGSEntryPoint_EntryPoints[66].conditions = pPerkOwner;  // Mod Alchemy Effectiveness
     BGSEntryPoint_EntryPoints[67].conditions = pPerkOwnerAttackerWeapon;  // Apply Weapon Swing Spell
     BGSEntryPoint_EntryPoints[68].conditions = pPerkOwnerSpell;  // Mod Commanded Actor Limit
-    BGSEntryPoint_EntryPoints[69].conditions = pPerkOwner_2;  // Apply Sneaking Spell
+    BGSEntryPoint_EntryPoints[69].conditions = pPerkOwner;  // Apply Sneaking Spell
     BGSEntryPoint_EntryPoints[70].conditions = pPerkOwnerSpell;  // Mod Player Magic Slowdown
     BGSEntryPoint_EntryPoints[71].conditions = pPerkOwnerSpell;  // Mod Ward Magicka Absorption Pct
     BGSEntryPoint_EntryPoints[72].conditions = pPerkOwnerSpell;  // Mod Initial Ingredient Effects Learned
-    BGSEntryPoint_EntryPoints[73].conditions = pPerkOwner_2;  // Purify Alchemy Ingredients
+    BGSEntryPoint_EntryPoints[73].conditions = pPerkOwner;  // Purify Alchemy Ingredients
     BGSEntryPoint_EntryPoints[74].conditions = pPerkOwnerTarget;  // Set Filter Activation
     BGSEntryPoint_EntryPoints[75].conditions = pPerkOwnerSpell;  // Set Dual Cast
     BGSEntryPoint_EntryPoints[76].conditions = pPerkOwnerTarget;  // Mod Outgoing Explosion Limb Damage
@@ -831,55 +831,55 @@ void init_BGSEntryPoint_EntryPoints() {
     BGSEntryPoint_EntryPoints[93].conditions = pPerkOwnerWeaponDamageTypeTarget;  // Mod Typed Weapon Attack Damage
     BGSEntryPoint_EntryPoints[94].conditions = pPerkOwnerAttackerWeaponDamageType;  // Mod Typed Incoming Weapon Damage
     BGSEntryPoint_EntryPoints[95].conditions = pPerkOwnerTarget;  // Mod Charisma Challenge Chance
-    BGSEntryPoint_EntryPoints[96].conditions = pPerkOwner_2;  // Mod Sprint AP Drain Rate
-    BGSEntryPoint_EntryPoints[97].conditions = pPerkOwner_2;  // Mod Drawn Weapon Weight Speed Effect
-    BGSEntryPoint_EntryPoints[98].conditions = pPerkOwner_2;  // Set Player Gate Hacking
+    BGSEntryPoint_EntryPoints[96].conditions = pPerkOwner;  // Mod Sprint AP Drain Rate
+    BGSEntryPoint_EntryPoints[97].conditions = pPerkOwner;  // Mod Drawn Weapon Weight Speed Effect
+    BGSEntryPoint_EntryPoints[98].conditions = pPerkOwner;  // Set Player Gate Hacking
     BGSEntryPoint_EntryPoints[99].conditions = pPerkOwnerWeapon;  // Mod Player Explosion Damage
-    BGSEntryPoint_EntryPoints[100].conditions = pPerkOwner_2;  // Mod Player Explosion Scale
-    BGSEntryPoint_EntryPoints[101].conditions = pPerkOwner_2;  // Set Rads To Health Mult
-    BGSEntryPoint_EntryPoints[102].conditions = pPerkOwner_2;  // Mod Actor Scope Stability
-    BGSEntryPoint_EntryPoints[103].conditions = pPerkOwner_2;  // Mod Actor Grenade Speed Mult
-    BGSEntryPoint_EntryPoints[104].conditions = pPerkOwner_2;  // Mod Explosion Force
+    BGSEntryPoint_EntryPoints[100].conditions = pPerkOwner;  // Mod Player Explosion Scale
+    BGSEntryPoint_EntryPoints[101].conditions = pPerkOwner;  // Set Rads To Health Mult
+    BGSEntryPoint_EntryPoints[102].conditions = pPerkOwner;  // Mod Actor Scope Stability
+    BGSEntryPoint_EntryPoints[103].conditions = pPerkOwner;  // Mod Actor Grenade Speed Mult
+    BGSEntryPoint_EntryPoints[104].conditions = pPerkOwner;  // Mod Explosion Force
     BGSEntryPoint_EntryPoints[105].conditions = pPerkOwnerWeapon;  // Mod VATS Penetration Min Visibility
-    BGSEntryPoint_EntryPoints[106].conditions = pPerkOwner_2;  // Mod Rads for Rad Health Max
+    BGSEntryPoint_EntryPoints[106].conditions = pPerkOwner;  // Mod Rads for Rad Health Max
     BGSEntryPoint_EntryPoints[107].conditions = pPerkOwnerWeaponTarget;  // Mod VATS Player AP On Kill Chance
     BGSEntryPoint_EntryPoints[108].conditions = pPerkOwnerWeaponTarget;  // Set VATS Fill Critical Bar On Hit
     BGSEntryPoint_EntryPoints[109].conditions = pPerkOwnerWeaponTarget;  // Mod VATS Concentrated Fire Chance Bonus
-    BGSEntryPoint_EntryPoints[110].conditions = pPerkOwner_2;  // Mod VATS Critical Count
+    BGSEntryPoint_EntryPoints[110].conditions = pPerkOwner;  // Mod VATS Critical Count
     BGSEntryPoint_EntryPoints[111].conditions = pPerkOwnerWeaponTarget;  // Mod VATS Hold Em Steady Bonus
     BGSEntryPoint_EntryPoints[112].conditions = pPerkOwnerTargetSpellDamageType;  // Mod Typed Spell Magnitude
     BGSEntryPoint_EntryPoints[113].conditions = pPerkOwnerCasterSpellDamageType;  // Mod Typed Incoming Spell Magnitude
     BGSEntryPoint_EntryPoints[114].conditions = pPerkOwnerWeapon;  // Set VATS Gun-Fu Num Targets For Crits
     BGSEntryPoint_EntryPoints[115].conditions = pPerkOwnerAttackerWeapon;  // Mod Outgoing Limb Damage
-    BGSEntryPoint_EntryPoints[116].conditions = pPerkOwner_2;  // Mod Restore Action Cost Value
-    BGSEntryPoint_EntryPoints[117].conditions = pPerkOwner_2;  // Mod VATS Reload Action Points
+    BGSEntryPoint_EntryPoints[116].conditions = pPerkOwner;  // Mod Restore Action Cost Value
+    BGSEntryPoint_EntryPoints[117].conditions = pPerkOwner;  // Mod VATS Reload Action Points
     BGSEntryPoint_EntryPoints[118].conditions = pPerkOwnerAttackerWeapon;  // Mod Incoming Battery Damage
-    BGSEntryPoint_EntryPoints[119].conditions = pPerkOwner_2;  // Mod VATS Critical Charge
-    BGSEntryPoint_EntryPoints[120].conditions = pPerkOwner_2;  // Mod Exp Location
+    BGSEntryPoint_EntryPoints[119].conditions = pPerkOwner;  // Mod VATS Critical Charge
+    BGSEntryPoint_EntryPoints[120].conditions = pPerkOwner;  // Mod Exp Location
     BGSEntryPoint_EntryPoints[121].conditions = pPerkOwnerTarget;  // Mod Exp Speech
     BGSEntryPoint_EntryPoints[122].conditions = pPerkOwnerWeapon;  // Mod VATS Head Shot Chance
-    BGSEntryPoint_EntryPoints[123].conditions = pPerkOwner_2;  // Mod VATS Hit Chance
-    BGSEntryPoint_EntryPoints[124].conditions = pPerkOwner_2;  // Mod Incoming Explosion Damage
+    BGSEntryPoint_EntryPoints[123].conditions = pPerkOwner;  // Mod VATS Hit Chance
+    BGSEntryPoint_EntryPoints[124].conditions = pPerkOwner;  // Mod Incoming Explosion Damage
     BGSEntryPoint_EntryPoints[125].conditions = pPerkOwnerTarget;  // Mod Ammo Health Mult
-    BGSEntryPoint_EntryPoints[126].conditions = pPerkOwner_2;  // Mod Hacking Guesses
-    BGSEntryPoint_EntryPoints[127].conditions = pPerkOwner_2;  // Mod Terminal Lockout Time
+    BGSEntryPoint_EntryPoints[126].conditions = pPerkOwner;  // Mod Hacking Guesses
+    BGSEntryPoint_EntryPoints[127].conditions = pPerkOwner;  // Mod Terminal Lockout Time
     BGSEntryPoint_EntryPoints[128].conditions = pPerkOwnerTarget;  // Set Undetectable
     BGSEntryPoint_EntryPoints[129].conditions = pPerkOwnerTarget;  // Invest In Vendor
     BGSEntryPoint_EntryPoints[130].conditions = pPerkOwnerWeaponTarget;  // Mod Outgoing Limb Bash Damage
-    BGSEntryPoint_EntryPoints[131].conditions = pPerkOwner_2;  // Set Run While Over Encumbered
-    BGSEntryPoint_EntryPoints[132].conditions = pPerkOwner_2;  // Get Component Radar Distance
-    BGSEntryPoint_EntryPoints[133].conditions = pPerkOwner_2;  // Show Grenade Trajectory
+    BGSEntryPoint_EntryPoints[131].conditions = pPerkOwner;  // Set Run While Over Encumbered
+    BGSEntryPoint_EntryPoints[132].conditions = pPerkOwner;  // Get Component Radar Distance
+    BGSEntryPoint_EntryPoints[133].conditions = pPerkOwner;  // Show Grenade Trajectory
     BGSEntryPoint_EntryPoints[134].conditions = pPerkOwnerWeapon;  // Mod Cone-of-fire Mult
-    BGSEntryPoint_EntryPoints[135].conditions = pPerkOwner_2;  // Mod VATS Concentrated Fire Damage Mult
+    BGSEntryPoint_EntryPoints[135].conditions = pPerkOwner;  // Mod VATS Concentrated Fire Damage Mult
     BGSEntryPoint_EntryPoints[136].conditions = pPerkOwnerWeaponTarget;  // Apply Bloody Mess Spell
-    BGSEntryPoint_EntryPoints[137].conditions = pPerkOwner_2;  // Mod VATS Critical Fill Chance On Bank
-    BGSEntryPoint_EntryPoints[138].conditions = pPerkOwner_2;  // Mod VATS Critical Fill Chance On Use
-    BGSEntryPoint_EntryPoints[139].conditions = pPerkOwner_2;  // Set VATS Critical Fill On AP Reward
-    BGSEntryPoint_EntryPoints[140].conditions = pPerkOwner_2;  // Set VATS Critical Fill On Stranger
+    BGSEntryPoint_EntryPoints[137].conditions = pPerkOwner;  // Mod VATS Critical Fill Chance On Bank
+    BGSEntryPoint_EntryPoints[138].conditions = pPerkOwner;  // Mod VATS Critical Fill Chance On Use
+    BGSEntryPoint_EntryPoints[139].conditions = pPerkOwner;  // Set VATS Critical Fill On AP Reward
+    BGSEntryPoint_EntryPoints[140].conditions = pPerkOwner;  // Set VATS Critical Fill On Stranger
     BGSEntryPoint_EntryPoints[141].conditions = pPerkOwnerWeapon;  // Mod Gun Range Mult
-    BGSEntryPoint_EntryPoints[142].conditions = pPerkOwner_2;  // Mod Scope Hold Breath AP Drain Mult
+    BGSEntryPoint_EntryPoints[142].conditions = pPerkOwner;  // Mod Scope Hold Breath AP Drain Mult
     BGSEntryPoint_EntryPoints[143].conditions = pPerkOwnerWeaponTarget;  // Set Force Decapitate
-    BGSEntryPoint_EntryPoints[144].conditions = pPerkOwner_2;  // Mod VATS Shoot Explosive Damage Mult
+    BGSEntryPoint_EntryPoints[144].conditions = pPerkOwner;  // Mod VATS Shoot Explosive Damage Mult
     BGSEntryPoint_EntryPoints[145].conditions = pPerkOwnerWeapon;  // Mod Scrounger Fill Ammo Chance
     BGSEntryPoint_EntryPoints[146].conditions = pPerkOwnerTarget;  // Set Can Explode Pants
     BGSEntryPoint_EntryPoints[147].conditions = pPerkOwnerWeapon;  // Set VATS Penetration Full Damage
@@ -891,8 +891,8 @@ void init_BGSEntryPoint_EntryPoints() {
     BGSEntryPoint_EntryPoints[153].conditions = pPerkOwnerWeapon;  // Mod VATS Blitz Dmg Bonus Dist
     BGSEntryPoint_EntryPoints[154].conditions = pPerkOwnerWeapon;  // Mod Bash Critical Chance
     BGSEntryPoint_EntryPoints[155].conditions = pPerkOwnerWeaponTarget;  // VATS Apply Paralyzing Palm Spell
-    BGSEntryPoint_EntryPoints[156].conditions = pPerkOwner_2;  // Mod Fatigue for Fatigue AP Max
-    BGSEntryPoint_EntryPoints[157].conditions = pPerkOwner_2;  // Set Fatigue to AP Mult
+    BGSEntryPoint_EntryPoints[156].conditions = pPerkOwner;  // Mod Fatigue for Fatigue AP Max
+    BGSEntryPoint_EntryPoints[157].conditions = pPerkOwner;  // Set Fatigue to AP Mult
 }
 }   // namespace ns_init_BGSEntryPoint_EntryPoints
 
@@ -922,11 +922,11 @@ void init_DEG_1_BGSEntryPoint()
 // @f4 0x1429d3810
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSEntryPoint {
 extern unsigned char EmptyIdentifierSC_BGSEntryPoint[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_BGSEntryPoint()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BGSEntryPoint, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSEntryPoint, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSEntryPoint
 
@@ -1018,12 +1018,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

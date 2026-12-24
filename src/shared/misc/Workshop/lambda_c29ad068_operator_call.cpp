@@ -4,7 +4,7 @@
 #include "TESForm.h"
 #include "TESObjectREFR.h"
 
-extern "C" const unsigned char std_Func_impl_vftable_12[];
+extern "C" const unsigned char std_Func_impl_vftable_lambda_9656ec23[];
 
 // src: PC_PDB_2019 0x14021c060
 namespace BSContainer
@@ -158,7 +158,7 @@ class GridFunction
 {
 public:
     GridFunction(BSTObjectArena<TESObjectREFR*, BSTObjectArenaScrapAlloc, 32>& wires) throw()
-        : pVtable(std_Func_impl_vftable_12), pWires(&wires), pTarget(this)
+        : pVtable(std_Func_impl_vftable_lambda_9656ec23), pWires(&wires), pTarget(this)
     {
     }
 
@@ -189,7 +189,7 @@ public:
 };
 
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int);
-extern "C" void BSTScatterTableBase_ForEachImpl_Workshop(GridScatterTable*, const GridSetShimFunctor&);
+extern "C" void BSTScatterTableBase_ForEachImpl_lambda_0befc65d(GridScatterTable*, const GridSetShimFunctor&);
 
 BSContainer::ForEachResult lambda_c29ad068b1cc55bbae20d4bf0f356e1f::operator()(
     PowerUtils::GridAdjacencyMapNode& arNode) const throw()
@@ -209,7 +209,7 @@ BSContainer::ForEachResult lambda_c29ad068b1cc55bbae20d4bf0f356e1f::operator()(
         {
             GridSetInnerShim innerShim(&func);
             GridSetShimFunctor shim(&innerShim);
-            BSTScatterTableBase_ForEachImpl_Workshop(&arNode.pConnectionSet->Table, shim);
+            BSTScatterTableBase_ForEachImpl_lambda_0befc65d(&arNode.pConnectionSet->Table, shim);
         }
     }
     return BSContainer::Continue;

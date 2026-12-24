@@ -1,7 +1,14 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysSphericalCollider in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <float.h>
+#include "NiRefObject.h"
+#include "NiAVObject.h"
+#include "NiTransform.h"
+#include <xmmintrin.h>
 #include <intrin.h>
 #include <new>
 #include "MemoryManager.h"
@@ -56,7 +63,7 @@ inline void StreamRead(NiStream* stream, void* value, size_t bytes)
 }
 
 void NiStream_ReadLinkID(NiStream* stream);
-void NiPoint3_LoadBinary_NiStream(NiPoint3* point, NiStream* stream);
+void NiPoint3_LoadBinary(NiPoint3* point, NiStream* stream);
 struct NiPSysSphericalCollider
 {
 	char pad00[0x48];
@@ -116,7 +123,7 @@ extern "C" void NiPSysSphericalCollider_SaveBinary(Cls* self, void* arg)
 
 // @f4 0x141c79d80
 namespace ns_NiPSysSphericalCollider_CreateObject {
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 extern char     MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
@@ -137,8 +144,8 @@ protected:
 
 struct AllocContext
 {
-	AllocContext(int32_t a_context) : saved(etMemContextS_2) { etMemContextS_2 = a_context; }
-	void Restore() { etMemContextS_2 = saved; }
+	AllocContext(int32_t a_context) : saved(etMemContextS) { etMemContextS = a_context; }
+	void Restore() { etMemContextS = saved; }
 	int32_t saved;
 };
 
@@ -220,7 +227,7 @@ struct NiPSysSphericalCollider : NiPSysCollider {
   ColliderPoint center;
   ColliderTransform previous, current;
 };
-extern const ColliderPoint NiPoint3_ZERO_2;
+extern const ColliderPoint NiPoint3_ZERO;
 extern const ColliderRotation NiMatrix3_ZERO;
 extern const void *const NiPSysSphericalCollider_vftable[];
 extern void NiPSysCollider_ctor(NiPSysCollider *, float, bool, bool,
@@ -236,7 +243,7 @@ InitializeSphericalCollider(NiPSysSphericalCollider *sphere, float bounce,
   sphere->radius = 1.0f;
   sphere->radiusSquared = 0.0f;
   sphere->worldRadius = 1.0f;
-  sphere->center = NiPoint3_ZERO_2;
+  sphere->center = NiPoint3_ZERO;
   sphere->previous.scale = 1.0f;
   sphere->current.scale = 1.0f;
   if (radius >= 0.0f)
@@ -249,6 +256,330 @@ InitializeSphericalCollider(NiPSysSphericalCollider *sphere, float bounce,
 }
 }   // namespace ns_NiPSysSphericalCollider_ctor
 
+// @f4 0x141c7a330
+#pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_NiPSysSphericalCollider_Update {
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+
+class NiAVObject;
+class NiColorA;
+
+// src: PC_PDB_2019 (class NiParticleInfo, 32 bytes); only what is used here is declared
+// Stands for the engine's member-wise NiPoint3::operator= (kept copy 0x1400079e0), which the shared NiPoint3.h does not
+// declare; 'a = b' with the header's trivial copy merges the stores and gives different bytes.
+inline void AssignMemberwise(NiPoint3& arDst, const NiPoint3& arSrc)
+{
+    arDst.x = arSrc.x;
+    arDst.y = arSrc.y;
+    arDst.z = arSrc.z;
+}
+
+class NiParticleInfo
+{
+public:
+    NiPoint3 m_kVelocity;   // 00
+    char cPad0C[0x20 - 0x0C];
+};
+
+// src: PC_PDB_2019 (class NiPSysData, 176 bytes); only what is used here is declared
+class NiPSysData
+{
+public:
+    NiParticleInfo* GetParticleInfo() { return m_pkParticleInfo; }
+
+    char cPad00[0x90];
+    NiParticleInfo* m_pkParticleInfo;   // 90
+};
+
+// src: PC_PDB_2019 (class NiPSysCollider); only what is used here is declared
+class NiPSysCollider : public NiRefObject
+{
+public:
+    virtual void Update(float fTime, NiPSysData* pkData, unsigned short usCurParticle, NiPoint3* apVerts, NiPoint3* apNormals, NiColorA* apColors);
+
+    float m_fBounce;               // 10
+    char cPad14[0x20 - 0x14];
+    NiPoint3 m_kCollisionPoint;    // 20
+    char cPad2C[0x40 - 0x2C];
+};
+
+// src: PC_PDB_2019 (class NiPSysSphericalCollider, 224 bytes); only what is used here is declared
+class NiPSysSphericalCollider : public NiPSysCollider
+{
+public:
+    virtual void Update(float fTime, NiPSysData* pkData, unsigned short usCurParticle, NiPoint3* apVerts, NiPoint3* apNormals, NiColorA* apColors);
+
+    NiAVObject* m_pkColliderObj;   // 40
+    float m_fRadius;               // 48
+    float m_fScaledRadius;         // 4C
+    float m_fRadiusSq;             // 50
+    NiPoint3 m_kPosition;          // 54
+};
+
+// src: PC_PDB_2019 0x141c7a330
+void NiPSysSphericalCollider::Update(float fTime, NiPSysData* pkData, unsigned short usCurParticle, NiPoint3* apVerts, NiPoint3* apNormals, NiColorA* apColors)
+{
+    NiParticleInfo* pkCurrentParticle = &pkData->GetParticleInfo()[usCurParticle];
+    NiPoint3 kNormal = m_kCollisionPoint - m_kPosition;
+    kNormal *= 1.0f / m_fScaledRadius;
+    float fDot = pkCurrentParticle->m_kVelocity.x * kNormal.x + pkCurrentParticle->m_kVelocity.y * kNormal.y + pkCurrentParticle->m_kVelocity.z * kNormal.z;
+    kNormal *= -fDot;
+    AssignMemberwise(pkCurrentParticle->m_kVelocity, pkCurrentParticle->m_kVelocity + kNormal);
+    AssignMemberwise(pkCurrentParticle->m_kVelocity, pkCurrentParticle->m_kVelocity + kNormal);
+    AssignMemberwise(pkCurrentParticle->m_kVelocity, pkCurrentParticle->m_kVelocity * m_fBounce);
+
+    NiPSysCollider::Update(fTime, pkData, usCurParticle, apVerts, apNormals, apColors);
+}
+}   // namespace ns_NiPSysSphericalCollider_Update
+#pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
+
+// @f4 0x141c7a460
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+namespace ns_NiPSysSphericalCollider_SetResolveConstants {
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+
+extern __declspec(align(16)) const float DirectX_g_XMIdentityR3[4];
+extern const __m128 DirectX_g_XMOne;
+extern const __m128 DirectX_g_XMMask3;
+extern const __m128 DirectX_g_XMMaskW;
+
+struct PackedRotation {
+  __m128 row[3];
+
+  __m128 rotate(__m128 v) const {
+    // Q14: Broadcast the lanes and weight the basis in XYZ order.
+    PackedRotation lanes;
+    lanes.row[0] = _mm_shuffle_ps(v, v, 0x0);
+    lanes.row[1] = _mm_shuffle_ps(v, v, 0x55);
+    lanes.row[2] = _mm_shuffle_ps(v, v, 0xaa);
+    PackedRotation weighted;
+    weighted.row[0] = _mm_mul_ps(lanes.row[0], row[0]);
+    weighted.row[1] = _mm_mul_ps(lanes.row[1], row[1]);
+    weighted.row[2] = _mm_mul_ps(lanes.row[2], row[2]);
+    return _mm_add_ps(_mm_add_ps(weighted.row[1], weighted.row[0]), weighted.row[2]);
+  }
+};
+
+struct AffineMatrix {
+  PackedRotation rotation;
+  __m128 origin;
+  __m128 vector() const { return origin; }
+  void setVector(__m128 v) { origin = v; }
+};
+
+// Q14: Reuse the packed X axis when rotating the translation.
+static inline __m128 Rotate(const __m128& xAxis, const NiPoint4* yz, __m128 v) {
+  __m128 y = _mm_mul_ps(_mm_load_ps(yz[0].m_pt), _mm_shuffle_ps(v, v, 0x55));
+  __m128 x = _mm_mul_ps(xAxis, _mm_shuffle_ps(v, v, 0));
+  __m128 z = _mm_mul_ps(_mm_load_ps(yz[1].m_pt), _mm_shuffle_ps(v, v, 0xaa));
+  return _mm_add_ps(_mm_add_ps(x, y), z);
+}
+
+static inline void InvertTransform(NiTransform &dest, const NiTransform &world) {
+  NiMatrix3 &rotation = dest.m_Rotate;
+  __m128 translation = _mm_load_ps(&world.m_Translate.x);
+  __m128 negative = _mm_sub_ps(_mm_setzero_ps(), translation);
+  const __m128 fourth = _mm_load_ps(DirectX_g_XMIdentityR3);
+  __m128 a = _mm_load_ps(world.m_Rotate.m_pEntry[0].m_pt);
+  __m128 b = _mm_load_ps(world.m_Rotate.m_pEntry[1].m_pt);
+  __m128 c = _mm_load_ps(world.m_Rotate.m_pEntry[2].m_pt);
+  __m128 abLow = _mm_shuffle_ps(a, b, 0x44);
+  __m128 abHigh = _mm_shuffle_ps(a, b, 0xee);
+  __m128 cdLow = _mm_shuffle_ps(c, fourth, 0x44);
+  __m128 cdHigh = _mm_shuffle_ps(c, fourth, 0xee);
+  PackedRotation inverse;
+  inverse.row[0] = _mm_shuffle_ps(abLow, cdLow, 0x88);
+  inverse.row[1] = _mm_shuffle_ps(abLow, cdLow, 0xdd);
+  inverse.row[2] = _mm_shuffle_ps(abHigh, cdHigh, 0x88);
+  __m128 reciprocal = _mm_div_ps(DirectX_g_XMOne, _mm_shuffle_ps(translation, translation, 0xff));
+  __m128 offset = inverse.rotate(negative);
+  _mm_store_ps(rotation.m_pEntry[0].m_pt, inverse.row[0]);
+  _mm_store_ps(rotation.m_pEntry[1].m_pt, inverse.row[1]);
+  _mm_store_ps(rotation.m_pEntry[2].m_pt, inverse.row[2]);
+  offset = _mm_mul_ps(offset, reciprocal);
+  // Exchange x and w to insert the inverse scale in the low lane.
+  offset = _mm_shuffle_ps(offset, offset, 0x27);
+  offset = _mm_move_ss(offset, reciprocal);
+  _mm_store_ps(&dest.m_Translate.x, _mm_shuffle_ps(offset, offset, 0x27));
+}
+
+static inline AffineMatrix loadTransform(const NiTransform &src) {
+  AffineMatrix value;
+  value.rotation.row[0] = _mm_load_ps(src.m_Rotate.m_pEntry[0].m_pt);
+  value.rotation.row[1] = _mm_load_ps(src.m_Rotate.m_pEntry[1].m_pt);
+  value.rotation.row[2] = _mm_load_ps(src.m_Rotate.m_pEntry[2].m_pt);
+  value.setVector(_mm_load_ps(&src.m_Translate.x));
+  return value;
+}
+
+static inline void storeTransform(NiTransform &dest, const AffineMatrix &src) {
+  _mm_store_ps(dest.m_Rotate.m_pEntry[0].m_pt, src.rotation.row[0]);
+  _mm_store_ps(dest.m_Rotate.m_pEntry[1].m_pt, src.rotation.row[1]);
+  _mm_store_ps(dest.m_Rotate.m_pEntry[2].m_pt, src.rotation.row[2]);
+  _mm_store_ps(&dest.m_Translate.x, src.vector());
+}
+
+static inline NiTransform compose(const NiTransform &left, const NiTransform &right) {
+  AffineMatrix product;
+  PackedRotation basis = loadTransform(left).rotation;
+  PackedRotation input;
+  input.row[0] = _mm_load_ps(right.m_Rotate.m_pEntry[0].m_pt);
+  input.row[1] = _mm_load_ps(right.m_Rotate.m_pEntry[1].m_pt);
+  product.rotation.row[0] = basis.rotate(input.row[0]);
+  input.row[2] = _mm_load_ps(right.m_Rotate.m_pEntry[2].m_pt);
+  product.rotation.row[1] = basis.rotate(input.row[1]);
+  product.rotation.row[2] = basis.rotate(input.row[2]);
+  __m128 origin = _mm_load_ps(&left.m_Translate.x);
+  __m128 position = _mm_load_ps(&right.m_Translate.x);
+  __m128 rotated = Rotate(basis.row[0], &left.m_Rotate.m_pEntry[1], position);
+  __m128 factor = _mm_shuffle_ps(origin, origin, 0xff);
+  __m128 translation = _mm_and_ps(origin, DirectX_g_XMMask3);
+  __m128 w = _mm_and_ps(position, DirectX_g_XMMaskW);
+  __m128 xyz = _mm_and_ps(rotated, DirectX_g_XMMask3);
+  __m128 composed = _mm_or_ps(w, xyz);
+  product.setVector(_mm_add_ps(_mm_mul_ps(composed, factor), translation));
+  NiTransform result;
+  _mm_store_ps(result.m_Rotate.m_pEntry[0].m_pt, product.rotation.row[0]);
+  // Q14: Initialize scale between the first two row stores.
+  result.m_fScale = 1.0f;
+  _mm_store_ps(result.m_Rotate.m_pEntry[1].m_pt, product.rotation.row[1]);
+  _mm_store_ps(result.m_Rotate.m_pEntry[2].m_pt, product.rotation.row[2]);
+  _mm_store_ps(&result.m_Translate.x, product.vector());
+  return result;
+}
+
+static inline void setRow(NiPoint4& row, float x, float y, float z, float w) {
+    row.v.x = x;
+    row.v.y = y;
+    row.v.z = z;
+    row.v.w = w;
+}
+
+static inline void copyRow(NiPoint4& dst, const NiPoint4& src) {
+    setRow(dst, src.v.x, src.v.y, src.v.z, src.v.w);
+}
+
+static __forceinline void copyTransform(NiTransform& dst, const NiTransform& src) {
+    for (int i = 0; i < 3; ++i)
+        copyRow(dst.m_Rotate.m_pEntry[i], src.m_Rotate.m_pEntry[i]);
+    dst.m_Translate = src.m_Translate;
+    dst.m_fScale = src.m_fScale;
+}
+
+extern bool NiTransform_operator_ne(const NiTransform* self, const NiTransform& xform);
+
+class NiParticleSystem : public NiAVObject {};
+
+class NiPSysColliderManager {
+public:
+    unsigned char modifierState[0x20];
+    NiParticleSystem* m_pkTarget;
+};
+
+class NiPSysSpawnModifier;
+class NiPSysData;
+class NiColorA;
+class NiPSysCollider : public NiRefObject {
+public:
+    float m_fBounce;
+    bool m_bSpawnOnCollide, m_bDieOnCollide;
+    NiPSysSpawnModifier* m_pkSpawnModifier;
+    NiPoint3 m_kCollisionPoint;
+    float m_fCollisionTime;
+    NiPSysColliderManager* m_pkManager;
+    NiPSysCollider* m_spNext;
+
+    // Slots 2 through 41 precede the collider chain update.
+    virtual void Slot02();
+    virtual void Slot03();
+    virtual void Slot04();
+    virtual void Slot05();
+    virtual void Slot06();
+    virtual void Slot07();
+    virtual void Slot08();
+    virtual void Slot09();
+    virtual void Slot10();
+    virtual void Slot11();
+    virtual void Slot12();
+    virtual void Slot13();
+    virtual void Slot14();
+    virtual void Slot15();
+    virtual void Slot16();
+    virtual void Slot17();
+    virtual void Slot18();
+    virtual void Slot19();
+    virtual void Slot20();
+    virtual void Slot21();
+    virtual void Slot22();
+    virtual void Slot23();
+    virtual void Slot24();
+    virtual void Slot25();
+    virtual void Slot26();
+    virtual void Slot27();
+    virtual void Slot28();
+    virtual void Slot29();
+    virtual void Slot30();
+    virtual void Slot31();
+    virtual void Slot32();
+    virtual void Slot33();
+    virtual void Slot34();
+    virtual void Slot35();
+    virtual void Slot36();
+    virtual void Slot37();
+    virtual void Slot38();
+    virtual void Slot39();
+    virtual NiPSysCollider* Resolve(float start, float& hitTime, NiPSysData* data,
+                                    unsigned short particle, const NiPoint3& position);
+    virtual void Update(float time, NiPSysData* data, unsigned short particle,
+                        NiPoint3* positions, NiPoint3* velocities, NiColorA* colors);
+    virtual void SetResolveConstants();
+};
+
+class NiPSysSphericalCollider : public NiPSysCollider {
+public:
+    NiAVObject* m_pkColliderObj;
+    float m_fRadius;
+    float m_fScaledRadius;
+    float m_fRadiusSq;
+    NiPoint3 m_kPosition;
+    NiTransform m_kLastColliderTransform;
+    NiTransform m_kLastPSysTransform;
+    virtual void SetResolveConstants();
+};
+
+// src: PC_PDB_2019 0x141c7a460
+void NiPSysSphericalCollider::SetResolveConstants() {
+    if (NiTransform_operator_ne(&m_kLastColliderTransform, m_pkColliderObj->m_kWorld) ||
+        NiTransform_operator_ne(&m_kLastPSysTransform, m_pkManager->m_pkTarget->m_kWorld)) {
+        NiTransform kCollider;
+        kCollider.m_fScale = 1.0f;
+        if (m_pkColliderObj)
+            copyTransform(kCollider, m_pkColliderObj->m_kWorld);
+        else
+            kCollider.MakeIdentity();
+
+        NiTransform kPSys;
+        kPSys.m_fScale = 1.0f;
+        storeTransform(kPSys, loadTransform(m_pkManager->m_pkTarget->m_kWorld));
+        NiTransform kInvPSys;
+        kInvPSys.m_fScale = 1.0f;
+        InvertTransform(kInvPSys, kPSys);
+        NiTransform kColliderToPSys = compose(kInvPSys, kCollider);
+        m_kPosition = kColliderToPSys.m_Translate;
+        m_fScaledRadius = m_fRadius * kColliderToPSys.m_fScale;
+        m_fRadiusSq = m_fScaledRadius * m_fScaledRadius;
+        copyTransform(m_kLastPSysTransform, kPSys);
+        copyTransform(m_kLastColliderTransform, kCollider);
+    }
+    if (m_spNext)
+        m_spNext->SetResolveConstants();
+}
+}   // namespace ns_NiPSysSphericalCollider_SetResolveConstants
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+
 // @f4 0x141c7ab10
 namespace ns_NiPSysSphericalCollider_ProcessClone {
 // ProcessClone (vtable slot 32): the clone takes the
@@ -256,7 +587,7 @@ namespace ns_NiPSysSphericalCollider_ProcessClone {
 
 struct NiObject;
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* out, uint64_t value, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 void NiPSysCollider_ProcessClone(NiObject* self, void* cloning);
 
 struct CloneMap {
@@ -269,7 +600,7 @@ struct CloneMap {
     bool Lookup(NiObject* k, NiObject*& v) const
     {
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, (uint64_t)k, 0);
+        BSCRC32_GenerateCRC_uint64(&hash, (uint64_t)k, 0);
         Entry* result = 0;
         if (entries) {
             Entry* e = &entries[hash & (capacity - 1)];

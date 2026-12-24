@@ -62,7 +62,7 @@ struct MenuModeChangeEvent;
 struct MenuModeCounterChangedEvent;
 struct TutorialEvent;
 
-extern BSReadWriteLock MenuStackRWLock_2;
+extern BSReadWriteLock MenuStackRWLock;
 void BSReadWriteLock_LockForRead(BSReadWriteLock*);
 void BSReadWriteLock_UnlockRead(BSReadWriteLock*);
 
@@ -87,7 +87,7 @@ public:
 
 template <> void UI::EnumerateMenuStack<RenderLambda>(const RenderLambda& apfRenderFunc)
 {
-    BSReadWriteLock_LockForRead(&MenuStackRWLock_2);
+    BSReadWriteLock_LockForRead(&MenuStackRWLock);
     BSTArray<Scaleform::Ptr<IMenu>, BSTArrayHeapAllocator>::iterator it = MenuStack.begin();
     Scaleform::Ptr<IMenu>* e = MenuStack.end();
     for (; it.p != e; ++it) {
@@ -95,5 +95,5 @@ template <> void UI::EnumerateMenuStack<RenderLambda>(const RenderLambda& apfRen
         if (apfRenderFunc(spMenu))
             break;
     }
-    BSReadWriteLock_UnlockRead(&MenuStackRWLock_2);
+    BSReadWriteLock_UnlockRead(&MenuStackRWLock);
 }

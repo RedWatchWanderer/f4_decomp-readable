@@ -55,14 +55,14 @@ void* getVtableBSIsActiveModifier()
 namespace ns_init_BSIsActiveModifierClass {
 extern unsigned char BSIsActiveModifierClass_Members[];
 extern unsigned char BSIsActiveModifier_Default[];
-extern unsigned char hkbModifierClass_2[];
+extern unsigned char hkbModifierClass[];
 extern unsigned char BSIsActiveModifierClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, void*, int64_t, int, uint32_t);
 
 void init_BSIsActiveModifierClass()
 {
-    hkClass_ctor(BSIsActiveModifierClass, "BSIsActiveModifier", hkbModifierClass_2, 104, 0, 0, 0, 0, BSIsActiveModifierClass_Members, 10, BSIsActiveModifier_Default, 0, 0, 1);
+    hkClass_ctor(BSIsActiveModifierClass, "BSIsActiveModifier", hkbModifierClass, 104, 0, 0, 0, 0, BSIsActiveModifierClass_Members, 10, BSIsActiveModifier_Default, 0, 0, 1);
 }
 }   // namespace ns_init_BSIsActiveModifierClass
 
@@ -74,8 +74,8 @@ extern void (*BSIsActiveModifierTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*BSIsActiveModifierTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* BSIsActiveModifierTypeInfo_m_vtable;
 extern unsigned __int64 BSIsActiveModifierTypeInfo_m_size;
-extern char string_2137[];
-extern char string_2138[];
+extern char str_BSIsActiveModifier[];
+extern char str_BSIsActiveModifier_2[];
 void* getVtableBSIsActiveModifier();
 void finishLoadedObjectBSIsActiveModifier();
 void cleanupLoadedObjectBSIsActiveModifier();
@@ -83,8 +83,8 @@ void cleanupLoadedObjectBSIsActiveModifier();
 void init_BSIsActiveModifierTypeInfo()
 {
 	void* pResult = getVtableBSIsActiveModifier();
-	BSIsActiveModifierTypeInfo = string_2137;
-	BSIsActiveModifierTypeInfo_m_scopedName = string_2138;
+	BSIsActiveModifierTypeInfo = str_BSIsActiveModifier;
+	BSIsActiveModifierTypeInfo_m_scopedName = str_BSIsActiveModifier_2;
 	BSIsActiveModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjectBSIsActiveModifier;
 	BSIsActiveModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjectBSIsActiveModifier;
 	BSIsActiveModifierTypeInfo_m_vtable = pResult;

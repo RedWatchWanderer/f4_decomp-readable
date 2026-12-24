@@ -25,7 +25,7 @@ streqci(const char *s1, const char *s2)
   }
   return 1;
 }
-int getEncodingIndex_2(const char *name) {
+int getEncodingIndex(const char *name) {
   int i;
   if (name == NULL) return NO_ENC;
   for (i = 0; i < (int)(sizeof(XmlInitEncoding_helper_data)/sizeof(XmlInitEncoding_helper_data[0])); i++)

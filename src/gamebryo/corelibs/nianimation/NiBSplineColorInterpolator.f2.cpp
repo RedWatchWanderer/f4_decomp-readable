@@ -48,7 +48,7 @@ bool IsEqual(NiBSplineColorInterpolator* interpolator, NiBSplineColorInterpolato
 }   // namespace ns_NiBSplineColorInterpolator_IsEqual
 
 // @f4 0x141c36710
-namespace ns_NiBSplineColorInterpolator_Update_float_NiObjectNET_NiColorA {
+namespace ns_NiBSplineColorInterpolator_Update_NiColorA {
 struct Color {float r,g,b,a;};
 struct Spline {
     void NiBSplineData_GetValueDegree3(float time,Color* output,int dimension,void* data,unsigned int start);
@@ -65,9 +65,9 @@ struct Interpolator {
     unsigned int startIndex;
 
 
-    bool NiBSplineColorInterpolator_Update_float_NiObjectNET_NiColorA(float time,void* object,Color* output);
+    bool NiBSplineColorInterpolator_Update_NiColorA(float time,void* object,Color* output);
 };
-bool Interpolator::NiBSplineColorInterpolator_Update_float_NiObjectNET_NiColorA(float time,void*,Color* output)
+bool Interpolator::NiBSplineColorInterpolator_Update_NiColorA(float time,void*,Color* output)
 {
     if(lastTime==time){*output=cached;return true;}
     if(startIndex!=0xffff) {
@@ -84,4 +84,4 @@ bool Interpolator::NiBSplineColorInterpolator_Update_float_NiObjectNET_NiColorA(
     lastTime=time;
     return true;
 }
-}   // namespace ns_NiBSplineColorInterpolator_Update_float_NiObjectNET_NiColorA
+}   // namespace ns_NiBSplineColorInterpolator_Update_NiColorA

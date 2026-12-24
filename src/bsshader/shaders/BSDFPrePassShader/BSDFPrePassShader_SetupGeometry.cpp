@@ -838,8 +838,8 @@ extern BSFixedString strBoneTintingED_BSDFPrePassShader;
 extern unsigned S19_BSDFPrePassShader;
 extern void atexit_BSDFPrePassShader_SetupGeometry_strBoneTintingED();
 extern void *NiObjectNET_GetExtraData(BSGeometry *, const BSFixedString &);
-extern void BSGraphics_Renderer_VSSetBufferSR_u_int_BSGraphics_VertexBuffer(Renderer*, unsigned int, void*);
-extern void BSGraphics_Renderer_VSSetBufferSR_u_int_BSGraphics_IndexBuffer(Renderer*, unsigned int, void*);
+extern void BSGraphics_Renderer_VSSetBufferSR_VertexBuffer(Renderer*, unsigned int, void*);
+extern void BSGraphics_Renderer_VSSetBufferSR_IndexBuffer(Renderer*, unsigned int, void*);
 
 // The current shadow state: the thread's own context when it has one, else the main one.
 __forceinline RendererShadowState* ShadowState() {
@@ -1307,8 +1307,8 @@ void BSDFPrePassShader::SetupGeometry(BSRenderPass* apCurrentPass) {
     bool hasMerge = merge != 0;
     if (hasMerge) {
         GeometryStreams* streams = merge->rendererData;
-        BSGraphics_Renderer_VSSetBufferSR_u_int_BSGraphics_VertexBuffer(&BSGraphics_gRenderer, 4, streams->vertexBuffer);
-        BSGraphics_Renderer_VSSetBufferSR_u_int_BSGraphics_IndexBuffer(&BSGraphics_gRenderer, 6, streams->indexBuffer);
+        BSGraphics_Renderer_VSSetBufferSR_VertexBuffer(&BSGraphics_gRenderer, 4, streams->vertexBuffer);
+        BSGraphics_Renderer_VSSetBufferSR_IndexBuffer(&BSGraphics_gRenderer, 6, streams->indexBuffer);
         BSGraphics_gRenderer.VSSetBufferSR(7, merge->pLookupTableBuffer);
         BSGraphics_gRenderer.VSSetStructuredBufferSR(8, merge->pShapeDataBuffer);
         if (ConstantSlot slot = ConstantSlot(vertex, BSShader_pCurrentVertexShader->offsets[22])) {

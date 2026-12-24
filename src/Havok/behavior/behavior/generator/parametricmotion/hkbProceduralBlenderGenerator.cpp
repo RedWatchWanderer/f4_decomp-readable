@@ -4,6 +4,9 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include <xmmintrin.h>
+#include <emmintrin.h>
+#include <cstdint>
 
 // @f4 0x141a661a0
 namespace ns_hkbProceduralBlenderGenerator_ctor_hkbNodeType {
@@ -22,14 +25,14 @@ struct Object
 
 extern unsigned char hkbGenerator_vftable[];
 extern unsigned char hkbProceduralBlenderGenerator_vftable[];
-void hkbGeneratorPartitionInfo_ctor_void(void*);
+void hkbGeneratorPartitionInfo_ctor(void*);
 void hkbNode_ctor_hkbNodeType(void*);
 
 void* hkbProceduralBlenderGenerator_ctor_hkbNodeType(Object* apArg1)
 {
     hkbNode_ctor_hkbNodeType(apArg1);
     apArg1->m0 = hkbGenerator_vftable;
-    hkbGeneratorPartitionInfo_ctor_void(&apArg1->m50);
+    hkbGeneratorPartitionInfo_ctor(&apArg1->m50);
     apArg1->m78 = 0;
     apArg1->m0 = hkbProceduralBlenderGenerator_vftable;
     (&apArg1->m88)[0] = 0;
@@ -107,21 +110,21 @@ struct Object
 
 extern unsigned char hkbGenerator_vftable[];
 extern unsigned char hkbProceduralBlenderGenerator_vftable[];
-void hkbGeneratorPartitionInfo_ctor_void(void*);
+void hkbGeneratorPartitionInfo_ctor(void*);
 void hkbNode_ctor_hkFinishLoadedObjectFlag(void*);
 
 void* hkbProceduralBlenderGenerator_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
 {
     hkbNode_ctor_hkFinishLoadedObjectFlag(apArg1);
     apArg1->m0 = hkbGenerator_vftable;
-    hkbGeneratorPartitionInfo_ctor_void(&apArg1->m50);
+    hkbGeneratorPartitionInfo_ctor(&apArg1->m50);
     apArg1->m0 = hkbProceduralBlenderGenerator_vftable;
     return apArg1;
 }
 }   // namespace ns_hkbProceduralBlenderGenerator_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141a662b0
-namespace ns_hkbProceduralBlenderGenerator_ctor_hkbProceduralBlenderGenerator {
+namespace ns_hkbProceduralBlenderGenerator_ctor {
 struct Object;
 struct Object2;
 
@@ -145,8 +148,8 @@ struct Object2
 
 extern unsigned char hkbGenerator_vftable[];
 extern unsigned char hkbProceduralBlenderGenerator_vftable[];
-void hkbGeneratorPartitionInfo_ctor_void(void*);
-void hkbNode_ctor_hkbNode(void*, void*);
+void hkbGeneratorPartitionInfo_ctor(void*);
+void hkbNode_ctor(void*, void*);
 
 struct HkReferencedObject
 {
@@ -172,11 +175,11 @@ static inline void HkAddReference(void* p)
     }
 }
 
-void* hkbProceduralBlenderGenerator_ctor_hkbProceduralBlenderGenerator(Object* apArg1, Object2* apArg2)
+void* hkbProceduralBlenderGenerator_ctor(Object* apArg1, Object2* apArg2)
 {
-    hkbNode_ctor_hkbNode(apArg1, apArg2);
+    hkbNode_ctor(apArg1, apArg2);
     apArg1->m0 = hkbGenerator_vftable;
-    hkbGeneratorPartitionInfo_ctor_void(&apArg1->m50);
+    hkbGeneratorPartitionInfo_ctor(&apArg1->m50);
     apArg1->m0 = hkbProceduralBlenderGenerator_vftable;
     apArg1->m78 = 0;
     if (apArg2->m88 != 0)
@@ -186,7 +189,7 @@ void* hkbProceduralBlenderGenerator_ctor_hkbProceduralBlenderGenerator(Object* a
     apArg1->m88 = apArg2->m88;
     return apArg1;
 }
-}   // namespace ns_hkbProceduralBlenderGenerator_ctor_hkbProceduralBlenderGenerator
+}   // namespace ns_hkbProceduralBlenderGenerator_ctor
 
 // @f4 0x141a66350
 namespace ns_hkbProceduralBlenderGenerator_activate {
@@ -339,7 +342,7 @@ bool hkbProceduralBlenderGenerator::isValid(hkbCharacter const* character, hkStr
 // @f4 0x141a665a0
 namespace ns_hkbProceduralBlenderGenerator_precompute {
 typedef uint64_t (*Callback3R)(uint64_t, uint64_t, uint64_t);
-extern void hkStringPtr_ctor_void(uint64_t);
+extern void hkStringPtr_ctor(uint64_t);
 extern void hkStringPtr_dtor(uint64_t);
 extern void hkbProceduralBlenderGenerator_createBlender(uint64_t, uint64_t);
 
@@ -348,7 +351,7 @@ void hkbProceduralBlenderGenerator_precompute(int64_t *argument1,uint64_t argume
   char value1;
   uint8_t buffer8 [8];
 
-  hkStringPtr_ctor_void((uint64_t)(buffer8));
+  hkStringPtr_ctor((uint64_t)(buffer8));
   value1 = (char)(((Callback3R)(*(uint64_t *)(*argument1 + 0x68)))((uint64_t)(argument1), (uint64_t)(0), (uint64_t)(buffer8)));
   if (value1 != '\0') {
     hkbProceduralBlenderGenerator_createBlender((uint64_t)(argument1), (uint64_t)(argument2));
@@ -1023,3 +1026,55 @@ hkbNodeChildInfo& hkArray<hkbNodeChildInfo, hkContainerHeapAllocator>::expandOne
     return m_data[m_size++];
 }
 }   // namespace ns_hkArray_hkbNodeChildInfo_hkContainerHeapAllocator_expandOne
+
+// @f4 0x141a67030
+namespace ns_hkRefPtr_hkbBlenderGenerator_setAndDontIncrementRefCount {
+class hkReferencedObject {
+public:
+    virtual ~hkReferencedObject();
+    virtual void calcContentStatistics();
+    virtual void getClassType();
+    virtual void deleteObj();
+
+    union {
+        struct {
+            uint16_t m_referenceCount;
+            uint16_t m_memSizeAndFlags;
+        };
+        long m_memSizeAndRefCount;
+    };
+
+    void removeReference() const {
+        if (m_memSizeAndFlags != 0) {
+            long* word = const_cast<long*>(&m_memSizeAndRefCount);
+            long oldVal;
+            long newVal;
+            do {
+                oldVal = *word;
+                newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
+            } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
+            if (static_cast<uint16_t>(newVal) == 0) {
+                const_cast<hkReferencedObject*>(this)->deleteObj();
+            }
+        }
+    }
+};
+
+struct Obj : public hkReferencedObject {};
+
+template <typename T>
+class hkRefPtr {
+public:
+    T* m_pntr;
+    void setAndDontIncrementRefCount(T* e);
+};
+
+// src: PC_PDB_2019 0x141a67030
+template <>
+void hkRefPtr<Obj>::setAndDontIncrementRefCount(Obj* e) {
+    if (m_pntr && m_pntr != e) {
+        m_pntr->removeReference();
+    }
+    m_pntr = e;
+}
+}   // namespace ns_hkRefPtr_hkbBlenderGenerator_setAndDontIncrementRefCount

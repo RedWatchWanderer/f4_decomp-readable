@@ -174,9 +174,9 @@ class hkVersionPatchManager : public hkReferencedObject
 hkBool32 isValidPatch(const hkVersionPatchManager::PatchInfo* patch);
 int walkDependencies( int curIndex, hkArray<int>& order, const hkSerializeMultiMap<int,int>& incoming, int counter, hkArray<int>& pending, const hkArray<const hkVersionPatchManager::PatchInfo*>& patchInfos );
 // findPatchIndexInDependencies (same unit)
-hkBool32 findPatchIndexInDependencies_hkVersionPatchManager(int indexToFind, int startIndex, const hkSerializeMultiMap<int, int>& incoming, hkPointerMap<int, int>& done);
+hkBool32 findPatchIndexInDependencies(int indexToFind, int startIndex, const hkSerializeMultiMap<int, int>& incoming, hkPointerMap<int, int>& done);
 // hkSerializeMultiMap<hkUint64, hkInt32>::getFirstIndex
-int hkSerializeMultiMap_getFirstIndex_u_int64(const hkSerializeMultiMap<hkUint64, hkInt32>& map, hkUint64 key);
+int hkSerializeMultiMap_getFirstIndex_uint64(const hkSerializeMultiMap<hkUint64, hkInt32>& map, hkUint64 key);
 // hkSerializeMultiMap<const char*, hkInt32>::getFirstIndex
 int hkSerializeMultiMap_getFirstIndex_char(const hkSerializeMultiMap<const char*, hkInt32>& map, const char* key);
 
@@ -258,7 +258,7 @@ hkResult hkVersionPatchManager::recomputePatchDependencies() const
 		else
 		{
 			curIdx = idxSrcFromUid.getWithDefault( curUid, -1 );
-			for( int it = hkSerializeMultiMap_getFirstIndex_u_int64( idxDstFromUid, curUid );
+			for( int it = hkSerializeMultiMap_getFirstIndex_uint64( idxDstFromUid, curUid );
 				it != -1;
 				it = idxDstFromUid.getNextIndex(it) )
 			{
@@ -282,7 +282,7 @@ hkResult hkVersionPatchManager::recomputePatchDependencies() const
 					}
 				}
 
-				for( int it = hkSerializeMultiMap_getFirstIndex_u_int64( idxDstFromUid, dpUid );
+				for( int it = hkSerializeMultiMap_getFirstIndex_uint64( idxDstFromUid, dpUid );
 					it != -1;
 					it = idxDstFromUid.getNextIndex(it) )
 				{
@@ -325,7 +325,7 @@ hkResult hkVersionPatchManager::recomputePatchDependencies() const
 		{
 			hkPointerMap<int, int> done;
 			int startIndex = multiIncoming.getValue(mi);
-			if( !findPatchIndexInDependencies_hkVersionPatchManager(beginPatchIndex, startIndex, incoming, done) )
+			if( !findPatchIndexInDependencies(beginPatchIndex, startIndex, incoming, done) )
 			{
 				incoming.insert(beginPatchIndex, startIndex);
 			}

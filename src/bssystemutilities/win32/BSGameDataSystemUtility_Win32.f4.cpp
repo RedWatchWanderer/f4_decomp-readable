@@ -75,7 +75,7 @@ struct EnumerateDLCClosure {
   char *pdlcFilename;
   BSWin32GameDataSystemUtility *self;
 };
-extern int lambda_c2bc3470_operator_call(EnumerateDLCClosure *, BSFixedString *);
+extern int BSGameDataSystemUtility_Win32_lambda_c2bc3470_operator_call(EnumerateDLCClosure *, BSFixedString *);
 
 // src: PC_PDB_2019 0x14292cb10
 void BSWin32GameDataSystemUtility::EnumerateDLCPackages(bool aWarnAboutNewDLC) {
@@ -93,7 +93,7 @@ void BSWin32GameDataSystemUtility::EnumerateDLCPackages(bool aWarnAboutNewDLC) {
   }
   EnumerateDLCClosure closure = {psearchPathA, &findFileData, pdlcFilename, this};
   for (FixedStringArray::iterator it = DLCPackages.begin(), end = DLCPackages.end(); it != end; ++it)
-    if (lambda_c2bc3470_operator_call(&closure, &*it) != 1)
+    if (BSGameDataSystemUtility_Win32_lambda_c2bc3470_operator_call(&closure, &*it) != 1)
       break;
 }
 }   // namespace ns_BSWin32GameDataSystemUtility_EnumerateDLCPackages

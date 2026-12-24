@@ -399,7 +399,7 @@ enum XML_Error
 processInternalEntity(XML_Parser parser, ENTITY *entity,
                       XML_Bool betweenDecl);
 enum XML_Error
-doContent_2(XML_Parser parser, int startTagLevel, const ENCODING *enc,
+doContent(XML_Parser parser, int startTagLevel, const ENCODING *enc,
           const char *start, const char *end, const char **endPtr,
           XML_Bool haveMore);
 struct XML_ParserStruct {
@@ -495,7 +495,7 @@ struct XML_ParserStruct {
   unsigned long m_hash_secret_salt;
 };
 enum XML_Error
-doContent_2(XML_Parser parser,
+doContent(XML_Parser parser,
           int startTagLevel,
           const ENCODING *enc,
           const char *s,
@@ -555,7 +555,7 @@ processInternalEntity(XML_Parser parser, ENTITY *entity,
                       next, &next, ((XML_Bool) 0));
   }
   else
-    result = doContent_2(parser, (parser->m_tagLevel), (parser->m_internalEncoding), textStart,
+    result = doContent(parser, (parser->m_tagLevel), (parser->m_internalEncoding), textStart,
                        textEnd, &next, ((XML_Bool) 0));
   if (result == XML_ERROR_NONE) {
     if (textEnd != next && (parser->m_parsingStatus.parsing) == XML_SUSPENDED) {

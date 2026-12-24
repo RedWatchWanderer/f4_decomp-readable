@@ -959,9 +959,9 @@ extern SettingT<GameSettingCollection> fGunRelaxedWaitTime;
 // the AI clock (AITimer's current time)
 extern float AITimer_fTimer;
 // the update times of the gun-down check, by combat state and gun-down state (pupdateTimeArraySC)
-extern Setting* const pupdateTimeArraySC_AIProcess_High[2][2];
+extern Setting* const pupdateTimeArraySC[2][2];
 // the collision filter singleton (pinstanceS)
-extern bhkCollisionFilter* BSTSingletonSDMBase_pinstanceS_53;
+extern bhkCollisionFilter* BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter;
 // the game to Havok scale (fBS2HkScaleSC)
 extern const float fBS2HkScaleSC_AIProcess_High;
 // the zero point
@@ -1162,7 +1162,7 @@ void AIProcess::UpdateGunState(Actor& arActor)
                         bGunDown = !bGunDown;
                 }
                 pHigh->hGunDownQuery.ullData = 0xffffffffffffffffui64;
-                StartTimer(pHigh->GunDownTimer, pupdateTimeArraySC_AIProcess_High[bInCombat][bGunDown]->Float());
+                StartTimer(pHigh->GunDownTimer, pupdateTimeArraySC[bInCombat][bGunDown]->Float());
             }
         }
         else
@@ -1209,12 +1209,12 @@ void AIProcess::UpdateGunState(Actor& arActor)
                         if (!(S45_AIProcess_High & 1))
                         {
                             S45_AIProcess_High |= 1;
-                            uicustomLayerSC = BSTSingletonSDMBase_pinstanceS_53->uiLayerMask | 0x40080000ui64;
+                            uicustomLayerSC = BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter->uiLayerMask | 0x40080000ui64;
                         }
                         if (!(S45_AIProcess_High & 2))
                         {
                             S45_AIProcess_High |= 2;
-                            uicustomCombatLayerSC = BSTSingletonSDMBase_pinstanceS_53->uiLayerMask | (1ui64 << 19);
+                            uicustomCombatLayerSC = BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter->uiLayerMask | (1ui64 << 19);
                         }
                         CFilter filter = arActor.GetCollisionFilter();
                         if (!(arActor.pLoadedData ? arActor.pLoadedData->GetFlag(1) : false))

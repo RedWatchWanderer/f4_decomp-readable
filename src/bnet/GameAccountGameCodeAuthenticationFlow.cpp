@@ -100,8 +100,8 @@ public:
     void bnet_AuthenticationFlow_OnSessionAuthenticated();
 };
 
-struct AuthCallbackBind_bnet_MakeCallback_14 : AuthCallback {
-    AuthCallbackBind_bnet_MakeCallback_14(GameAccountGameCodeAuthenticationFlow* flow,
+struct AuthCallbackBind_bnet_MakeCallback_GameAccountGameCodeAuthenticationFlow : AuthCallback {
+    AuthCallbackBind_bnet_MakeCallback_GameAccountGameCodeAuthenticationFlow(GameAccountGameCodeAuthenticationFlow* flow,
                                    GameAccountGameCodeAuthenticationFlow::Method method);
     GameAccountGameCodeAuthenticationFlow* flow;
     GameAccountGameCodeAuthenticationFlow::Method method;
@@ -166,7 +166,7 @@ GameAccountGameCodeAuthenticationFlow::GameAccountGameCodeAuthenticationFlow(
         bnet_detail_Composite_Push(this, JobHandle_bnet_impl_UniquePtrFactory_StaticCast_bnet_Job_bnet_HttpTransport(bnet_TransportFactory_Create(
                                 bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest(makeRequest(
                                     session, gameCode, bnet_GlobalInfo_GetProduct(session)->applicationId,
-                                    AuthCallbackBind_bnet_MakeCallback_14(this,
+                                    AuthCallbackBind_bnet_MakeCallback_GameAccountGameCodeAuthenticationFlow(this,
                                                                    &GameAccountGameCodeAuthenticationFlow::bnet_AuthenticationFlow_OnSessionAuthenticated))),
                                 JobOptions())));
     }

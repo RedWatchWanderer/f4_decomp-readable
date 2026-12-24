@@ -286,7 +286,7 @@ struct Path
     uint32_t count;             // 0xa0
 };
 
-bool BSPathingSolution_ComputeApproxLocationForDistance_float_float_float_NiPoint3(Path* path, float a, float b, float* out, void* extra) throw();
+bool BSPathingSolution_ComputeApproxLocationForDistance(Path* path, float a, float b, float* out, void* extra) throw();
 
 struct Segment
 {
@@ -328,7 +328,7 @@ bool Agent::MovementAgentPathFollowerFlight_CalculateAnticipatedLocation(float s
         else
         {
             float out = 0.0f;
-            BSPathingSolution_ComputeApproxLocationForDistance_float_float_float_NiPoint3(path, (float)(numPoints - 1), desired - limit, &out, extra);
+            BSPathingSolution_ComputeApproxLocationForDistance(path, (float)(numPoints - 1), desired - limit, &out, extra);
         }
         result = true;
     }
@@ -557,7 +557,7 @@ struct Unknown_Record {
 
 class Unknown_Target;
 
-void BSBezierCurve_GenerateCurve_BSScrapArray_NiPoint3_u_int(Unknown_Target* target, BSTArray<Unknown_Record, BSScrapArrayAllocator>& records, uint32_t value);
+void BSBezierCurve_GenerateCurve_BSScrapArray(Unknown_Target* target, BSTArray<Unknown_Record, BSScrapArrayAllocator>& records, uint32_t value);
 
 // Reads a counted list of three-value records and a trailing value, then hands them to the target.
 void ReadBezierCurve(Unknown_Reader* reader, Unknown_Target* target)
@@ -574,7 +574,7 @@ void ReadBezierCurve(Unknown_Reader* reader, Unknown_Target* target)
     uint32_t value = 0;
     reader->ReadCount(&value);
     if (count > 0) {
-        BSBezierCurve_GenerateCurve_BSScrapArray_NiPoint3_u_int(target, records, value);
+        BSBezierCurve_GenerateCurve_BSScrapArray(target, records, value);
     }
 }
 }   // namespace ns_ReadBezierCurve

@@ -12,8 +12,8 @@
 #include <utility>
 
 // @f4 0x142606220
-namespace ns_bnet_Entitlements_ConsumeMapping {
-extern "C" void* bnet_Entitlements_ConsumeMapping_4(void* a1, void* a2, int a3, int a4, void* a5);
+namespace ns_bnet_Entitlements_ConsumeMapping_Item {
+extern "C" void* bnet_Entitlements_ConsumeMapping_int_char(void* a1, void* a2, int a3, int a4, void* a5);
 
 struct Item
 {
@@ -28,17 +28,17 @@ struct ZeroLocal
 };
 
 // src: PDB 1.10.155
-void* bnet_Entitlements_ConsumeMapping(void* a1, void* a2, Item* a3, void* a4)
+void* bnet_Entitlements_ConsumeMapping_Item(void* a1, void* a2, Item* a3, void* a4)
 {
     ZeroLocal zero;
     zero.value = 0;
-    bnet_Entitlements_ConsumeMapping_4(a1, a2, a3->field, 0, a4);
+    bnet_Entitlements_ConsumeMapping_int_char(a1, a2, a3->field, 0, a4);
     return a1;
 }
-}   // namespace ns_bnet_Entitlements_ConsumeMapping
+}   // namespace ns_bnet_Entitlements_ConsumeMapping_Item
 
 // @f4 0x142606250
-namespace ns_bnet_Entitlements_ConsumeMapping_2 {
+namespace ns_bnet_Entitlements_ConsumeMapping_Item_char {
 struct Buffer {
     const void* data;
     uint32_t size;
@@ -49,32 +49,32 @@ struct Handle {
     ~Handle();
 };
 
-Handle bnet_Entitlements_ConsumeMapping_4(void* owner, uint32_t size, void* context, void* callback);
+Handle bnet_Entitlements_ConsumeMapping_int_char(void* owner, uint32_t size, void* context, void* callback);
 
-Handle bnet_Entitlements_ConsumeMapping_2(void* owner, const Buffer& buffer, void* context, void* callback)
+Handle bnet_Entitlements_ConsumeMapping_Item_char(void* owner, const Buffer& buffer, void* context, void* callback)
 {
-    return bnet_Entitlements_ConsumeMapping_4(owner, buffer.size, context, callback);
+    return bnet_Entitlements_ConsumeMapping_int_char(owner, buffer.size, context, callback);
 }
-}   // namespace ns_bnet_Entitlements_ConsumeMapping_2
+}   // namespace ns_bnet_Entitlements_ConsumeMapping_Item_char
 
 // @f4 0x142606280
-namespace ns_bnet_Entitlements_ConsumeMapping_3 {
+namespace ns_bnet_Entitlements_ConsumeMapping_int {
 struct RequestHandle
 {
     void* request;
     ~RequestHandle();
 };
 
-RequestHandle bnet_Entitlements_ConsumeMapping_4(void* owner, uint32_t size, void* context, void* callback);
+RequestHandle bnet_Entitlements_ConsumeMapping_int_char(void* owner, uint32_t size, void* context, void* callback);
 
-RequestHandle bnet_Entitlements_ConsumeMapping_3(void* owner, uint32_t size, void* callback)
+RequestHandle bnet_Entitlements_ConsumeMapping_int(void* owner, uint32_t size, void* callback)
 {
-    return bnet_Entitlements_ConsumeMapping_4(owner, size, 0, callback);
+    return bnet_Entitlements_ConsumeMapping_int_char(owner, size, 0, callback);
 }
-}   // namespace ns_bnet_Entitlements_ConsumeMapping_3
+}   // namespace ns_bnet_Entitlements_ConsumeMapping_int
 
 // @f4 0x1426062b0
-namespace ns_bnet_Entitlements_ConsumeMapping_4 {
+namespace ns_bnet_Entitlements_ConsumeMapping_int_char {
 // src: inferred bnet request helper 0x1426062b0
 namespace bnet {
 class AsyncOperationProxy {
@@ -117,13 +117,13 @@ struct Obj {
 };
 }
 
-bnet::AsyncOperationProxy bnet_Entitlements_ConsumeMapping_4(void* b, unsigned int c, void* d, void* e)
+bnet::AsyncOperationProxy bnet_Entitlements_ConsumeMapping_int_char(void* b, unsigned int c, void* d, void* e)
 {
     return bnet_g_bnet->bnet_Network_Push(
         bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest::Holder(
             new (bnet_impl_Memory_s_allocator(0x22668)) bnet_Entitlements_ConsumeRequest_ctor::Obj(b, Temp(), c, d, e)));
 }
-}   // namespace ns_bnet_Entitlements_ConsumeMapping_4
+}   // namespace ns_bnet_Entitlements_ConsumeMapping_int_char
 
 // @f4 0x1426063d0
 namespace ns_bnet_Entitlements_List {
@@ -272,7 +272,7 @@ void* bnet_Entitlements_Item_scalar_deleting_dtor(void* apArg1, int apArg2)
 // @f4 0x142671490
 namespace ns_bnet_Entitlements_ListRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -302,7 +302,7 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
@@ -311,7 +311,7 @@ void* scalar_dtor(HttpRequest* p, unsigned int flags) {
 // @f4 0x142673aa0
 namespace ns_bnet_Entitlements_ConsumeRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -341,7 +341,7 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
@@ -350,7 +350,7 @@ void* scalar_dtor(HttpRequest* p, unsigned int flags) {
 // @f4 0x142674670
 namespace ns_bnet_Entitlements_SearchRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -380,7 +380,7 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
@@ -388,7 +388,7 @@ void* scalar_dtor(HttpRequest* p, unsigned int flags) {
 
 // @f4 0x1426cbe20
 namespace ns_bnet_Entitlements_ConvertPlatformId {
-extern const char string_2[]; // ""
+extern const char str_empty[]; // ""
 
 // The request: its name and arguments.
 struct Request
@@ -409,7 +409,7 @@ void bnet_Entitlements_ConvertPlatformId(void* a, void* b, void** out, void* d)
     request.name = "ConvertEntitlement-PlatformId";
     request.a = a;
     request.d = d;
-    bnet_ConversionUtil_ConvertIntegerT_operator_call(&request, string_2, b, NULL);
+    bnet_ConversionUtil_ConvertIntegerT_operator_call(&request, str_empty, b, NULL);
 }
 }   // namespace ns_bnet_Entitlements_ConvertPlatformId
 

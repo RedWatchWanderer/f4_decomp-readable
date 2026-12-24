@@ -66,7 +66,7 @@ public:
     void MakePathingSpace(unsigned int auiSpaceID, BSTSmartPointer<PathingSpace>& arspSpace);
 };
 
-extern "C" Pathing* BSTSingletonSDMBase_pinstanceS_3;
+extern "C" Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
 
 class BSPathingCell
 {
@@ -95,9 +95,9 @@ void PathingCell::GetSpace(BSTSmartPointer<BSPathingSpace>& aspRetSpace) const
 {
     BSTSmartPointer<PathingSpace> sppace;
     if (Info.uiWorldSpaceID)
-        BSTSingletonSDMBase_pinstanceS_3->MakePathingSpace(Info.uiWorldSpaceID, sppace);
+        BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingSpace(Info.uiWorldSpaceID, sppace);
     else
-        BSTSingletonSDMBase_pinstanceS_3->MakePathingSpace(Info.uiCellID, sppace);
+        BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingSpace(Info.uiCellID, sppace);
     aspRetSpace = sppace;
 }
 }   // namespace ns_PathingCell_GetSpace

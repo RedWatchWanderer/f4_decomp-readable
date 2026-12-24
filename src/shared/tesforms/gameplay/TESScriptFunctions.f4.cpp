@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/gameplay/TESScriptFunctions in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "BSSimpleList.h"
@@ -14,6 +15,7 @@
 #include "TESObjectREFR.h"
 #include "BSHandleRefObject.h"
 #include "BSScrapArray.h"
+#include <stdlib.h>
 
 // @f4 0x1404ef090
 namespace ns_Script_MessageFunction {
@@ -91,7 +93,7 @@ public:
   void Create(const char *, const char *, IMessageBoxCallback *, WARNING_TYPES,
               const char *, const char *, const char *, const char *, bool);
 };
-extern MessageMenuManager *BSTSingletonSDMBase_pinstanceS_39;
+extern MessageMenuManager *BSTSingletonSDMBase_pinstanceS_MessageMenuManager;
 extern TESObjectREFR *pPlayer_2;
 extern signed char Script_m_cButtonValue;
 extern unsigned Script_m_iButtonOwner;
@@ -165,7 +167,7 @@ bool Script::MessageFunction(const SCRIPT_PARAMETER *apParameters,
   if (pmessage->Flags & 1) {
     IMessageBoxCallback *callback =
         new DefaultMessageBoxCallback(Script_HandleMessageMenu);
-    BSTSingletonSDMBase_pinstanceS_39->Create("", msgtext, callback, kScriptWarning, buttons[0],
+    BSTSingletonSDMBase_pinstanceS_MessageMenuManager->Create("", msgtext, callback, kScriptWarning, buttons[0],
                           buttons[1], buttons[2], 0, false);
   } else if (msgtext && *msgtext)
     SendHUDMessage::ShowHUDMessage(msgtext, 0, true, true);
@@ -977,10 +979,10 @@ extern bool Script_ParseParameters(struct SCRIPT_PARAMETER const *arg0, char con
                           class ScriptLocals *arg6, ...);
 enum UI_MESSAGE_TYPE { UI_MESSAGE_UPDATE = 0 };
 class UIMessageQueue;
-extern UIMessageQueue *BSTSingletonSDMBase_pinstanceS_35;
+extern UIMessageQueue *BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 class UIMessageQueue {
 public:
-  static UIMessageQueue *GetSingleton() { return BSTSingletonSDMBase_pinstanceS_35; }
+  static UIMessageQueue *GetSingleton() { return BSTSingletonSDMBase_pinstanceS_UIMessageQueue; }
   void AddMessage(const BSFixedString &arMenu, UI_MESSAGE_TYPE aeType);
 };
 namespace InterfaceStrings {
@@ -990,8 +992,8 @@ class ConsoleLog {
 public:
   void PrintLine(const char *apFormat, ...);
 };
-extern UIMessageQueue *BSTSingletonSDMBase_pinstanceS_35;
-extern ConsoleLog *BSTSingletonSDMBase_pinstanceS_54;
+extern UIMessageQueue *BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
+extern ConsoleLog *BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern __declspec(thread) bool Script_m_bSystemOutput;
 template <class T> struct FormArray {
   T *data;
@@ -1007,7 +1009,7 @@ public:
   char pad[0x758];
   FormArray<TESForm *> mapMarkers;
 };
-extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 struct ScrapStorage {
   void *heap;
   void *data;
@@ -1067,13 +1069,13 @@ bool Script::ToggleMapMarkersFunction(const SCRIPT_PARAMETER *apParameters,
                      &ienabletravel, &ishowall))
     return false;
   ModifyMapMarkerFunctor func(iturnon, ishowall, ienabletravel);
-  for (TESForm *form : BSTSingletonSDMBase_pinstanceS_17->mapMarkers) {
+  for (TESForm *form : BSTSingletonSDMBase_pinstanceS_TESDataHandler->mapMarkers) {
     if (form && !func.ModifyMapMarkerFunctor_operator_call(form))
       break;
   }
   UIMessageQueue::GetSingleton()->AddMessage(InterfaceStrings::QMapMenu(), UI_MESSAGE_UPDATE);
   if (Script_m_bSystemOutput)
-    BSTSingletonSDMBase_pinstanceS_54->PrintLine("All map markers %s",
+    BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("All map markers %s",
                              iturnon > 0 ? "shown." : "hidden.");
   return true;
 }
@@ -1216,7 +1218,7 @@ public:
 };
 
 // src: PC_PDB_2019 (ProcessLists::pinstanceS, the process lists singleton)
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
 // src: PC_PDB_2019 (Script; 0x80 bytes)
 class Script : public TESForm
@@ -1245,11 +1247,11 @@ bool Script::KillAllActorsFunction(const SCRIPT_PARAMETER* apParameters, const c
         return false;
 
     // Kill each actor of the high process list that is still loaded.
-    for (uint32_t i = 0; i < BSTSingletonSDMBase_pinstanceS_15->HighActorHandleArray.size; ++i) {
+    for (uint32_t i = 0; i < BSTSingletonSDMBase_pinstanceS_ProcessLists->HighActorHandleArray.size; ++i) {
         // Q14: the lookup goes through an inline helper whose result is copied into the owning holder; a counted
         // pointer handed straight to GetSmartPointer zeroes it before the handle address is formed and reloads it
         // from the stack after the kill.
-        BSScopedHandleRef<Actor> spactor(LookupActorByHandle(BSTSingletonSDMBase_pinstanceS_15->HighActorHandleArray[i]));
+        BSScopedHandleRef<Actor> spactor(LookupActorByHandle(BSTSingletonSDMBase_pinstanceS_ProcessLists->HighActorHandleArray[i]));
         if (spactor)
             spactor->Kill(pKiller, 0.0f, true, false);
     }
@@ -1405,7 +1407,7 @@ public:
 };
 
 // src: PC_PDB_2019 (ProcessLists::pinstanceS, the process lists singleton)
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
 // src: PC_PDB_2019 (Script; 0x80 bytes)
 class Script : public TESForm
@@ -1434,11 +1436,11 @@ bool Script::KillAllHostileFunction(const SCRIPT_PARAMETER* apParameters, const 
         return false;
 
     // Kill each loaded actor of the high process list that is hostile to the player.
-    for (uint32_t i = 0; i < BSTSingletonSDMBase_pinstanceS_15->HighActorHandleArray.size; ++i) {
+    for (uint32_t i = 0; i < BSTSingletonSDMBase_pinstanceS_ProcessLists->HighActorHandleArray.size; ++i) {
         // Q14: the lookup goes through an inline helper whose result is copied into the owning holder; a counted
         // pointer handed straight to GetSmartPointer zeroes it before the handle address is formed and reloads it
         // from the stack after each call.
-        BSScopedHandleRef<Actor> spactor(LookupActorByHandle(BSTSingletonSDMBase_pinstanceS_15->HighActorHandleArray[i]));
+        BSScopedHandleRef<Actor> spactor(LookupActorByHandle(BSTSingletonSDMBase_pinstanceS_ProcessLists->HighActorHandleArray[i]));
         if (spactor) {
             if (spactor->GetHostileToActor(pPlayer_2))
                 spactor->Kill(pKiller, 0.0f, true, false);
@@ -1707,14 +1709,14 @@ public:
 extern __declspec(thread) bool Script_m_bSystemOutput;
 
 class ConsoleLog;
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 class ConsoleLog {
 public:
-    static ConsoleLog* GetSingleton() { return BSTSingletonSDMBase_pinstanceS_54; }
+    static ConsoleLog* GetSingleton() { return BSTSingletonSDMBase_pinstanceS_ConsoleLog; }
     void PrintLine(const char* apFormat, ...);
 };
-extern const char string_244[];   // "Enable is being called on reference '%s' (%08X) even though it has enable state parent '%s' (%08X). ..."
+extern const char str_Enable_is_being_called_on_reference_s_08[];   // "Enable is being called on reference '%s' (%08X) even though it has enable state parent '%s' (%08X). ..."
 
 class TES {
 public:
@@ -1796,7 +1798,7 @@ bool Script::EnableFunction(const SCRIPT_PARAMETER* apParameters, const char* ap
             apRefObject->GetEnableStateParent());
         if (spparentRef) {
             if (Script_m_bSystemOutput)
-                ConsoleLog::GetSingleton()->PrintLine(string_244, apRefObject->GetFormEditorID(),
+                ConsoleLog::GetSingleton()->PrintLine(str_Enable_is_being_called_on_reference_s_08, apRefObject->GetFormEditorID(),
                                                       apRefObject->GetFormID(), spparentRef->GetFormEditorID(),
                                                       spparentRef->GetFormID());
             return true;
@@ -1832,10 +1834,10 @@ struct SCRIPT_PARAMETER;
 class TESObjectREFR;
 
 class ConsoleLog;
-extern ConsoleLog *BSTSingletonSDMBase_pinstanceS_54;
+extern ConsoleLog *BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 class ConsoleLog {
 public:
-    static ConsoleLog *GetSingleton() { return BSTSingletonSDMBase_pinstanceS_54; }
+    static ConsoleLog *GetSingleton() { return BSTSingletonSDMBase_pinstanceS_ConsoleLog; }
     void PrintLine(const char *apFormat, ...) throw();
 };
 extern __declspec(thread) bool Script_m_bSystemOutput;
@@ -2552,7 +2554,7 @@ namespace MiscStatManager
 
 extern BSFixedString TESTrackedEvents_strGameDifficulty;
 extern BSFixedString TESTrackedEvents_strSurvivalDenied;
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 bool Script_ModPCMiscStat(SCRIPT_PARAMETER const* apParams, char const* apFormat, TESObjectREFR* apRefr1,
                    TESObjectREFR* apRefr2, Script* apScript, ScriptLocals* apLocals, void* apUnused,
@@ -2567,7 +2569,7 @@ bool Script_ModPCMiscStat(SCRIPT_PARAMETER const* apParams, char const* apFormat
 
     BSFixedString kName(acName);
     if (kName == TESTrackedEvents_strGameDifficulty || kName == TESTrackedEvents_strSurvivalDenied)
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("Nice try.");
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Nice try.");
     else
         MiscStatManager::ModVal(kName, (int)uiValue, true);
 
@@ -2719,7 +2721,7 @@ public:
     TESIdleForm* GetIdleToPlay(TESObjectREFR* apActor, TESObjectREFR* apTarget, const BGSAction* apAction);   // GetIdleToPlay
 };
 
-extern TESIdleManager* BSTSingletonSDMBase_pinstanceS_30;   // TESIdleManager::pinstance
+extern TESIdleManager* BSTSingletonSDMBase_pinstanceS_TESIdleManager;   // TESIdleManager::pinstance
 
 struct SCRIPT_PARAMETER;
 class ScriptLocals;
@@ -2737,7 +2739,7 @@ bool Script::PickIdleFunction(SCRIPT_PARAMETER const* apParameters, char const* 
     if (pActor && pActor->pCurrentProcess)
     {
         SmartPtr spTarget = GetHandleReference(pActor->pCurrentProcess->GetTarget());
-        BSTSingletonSDMBase_pinstanceS_30->GetIdleToPlay(pActor, spTarget, 0);
+        BSTSingletonSDMBase_pinstanceS_TESIdleManager->GetIdleToPlay(pActor, spTarget, 0);
     }
     return true;
 }
@@ -3006,10 +3008,10 @@ public:
 };
 
 // plays an effect shader on a reference
-void ReferenceEffect_InstantiateTransientHitEffect_TESScriptFunctions(TESObjectREFR* ref, TESEffectShader* shader, float duration, TESObjectREFR* facingRef,
+void ReferenceEffect_InstantiateTransientHitEffect_BGSArtObject(TESObjectREFR* ref, TESEffectShader* shader, float duration, TESObjectREFR* facingRef,
     bool faceTarget, bool attachToCamera, NiAVObject* attachNode, bool interfaceEffect);
 // plays an art object on a reference
-void ReferenceEffect_InstantiateTransientHitEffect_TESObjectREFR(TESObjectREFR* ref, BGSArtObject* art, float duration, TESObjectREFR* facingRef,
+void ReferenceEffect_InstantiateTransientHitEffect_TESEffectShader(TESObjectREFR* ref, BGSArtObject* art, float duration, TESObjectREFR* facingRef,
     bool faceTarget, bool attachToCamera, NiAVObject* attachNode, bool interfaceEffect);
 
 // stand-in: TES (the loaded world)
@@ -3020,12 +3022,12 @@ public:
 
 extern TES* tes_2;              // the loaded world singleton
 extern TESObjectREFR* pPlayer_2;    // the player
-extern __declspec(thread) uint32_t etMemContextS_2;   // the form type of what plays visuals on this thread
+extern __declspec(thread) uint32_t etMemContextS;   // the form type of what plays visuals on this thread
 
 // stand-in: sets the thread's visual effect form type for a scope
 struct ScopedVisualFormType {
-    ScopedVisualFormType(uint32_t type) : m_saved(etMemContextS_2) { etMemContextS_2 = type; }
-    ~ScopedVisualFormType() { etMemContextS_2 = m_saved; }
+    ScopedVisualFormType(uint32_t type) : m_saved(etMemContextS) { etMemContextS = type; }
+    ~ScopedVisualFormType() { etMemContextS = m_saved; }
 
     uint32_t m_saved;
 };
@@ -3049,9 +3051,9 @@ bool Cmd_PlayMagicEffectVisuals_Execute(const SCRIPT_PARAMETER* paramInfo, const
             TESEffectShader* shader = effect->m_visuals ? effect->m_visuals->m_hitShader : effect->m_hitShader;
             BGSArtObject* art = effect->m_visuals ? effect->m_visuals->m_hitEffectArt : effect->m_hitEffectArt;
             if (shader)
-                ReferenceEffect_InstantiateTransientHitEffect_TESScriptFunctions(thisObj, shader, duration, 0, false, false, 0, false);
+                ReferenceEffect_InstantiateTransientHitEffect_BGSArtObject(thisObj, shader, duration, 0, false, false, 0, false);
             if (art)
-                ReferenceEffect_InstantiateTransientHitEffect_TESObjectREFR(thisObj, art, duration, 0, false, false, 0, false);
+                ReferenceEffect_InstantiateTransientHitEffect_TESEffectShader(thisObj, art, duration, 0, false, false, 0, false);
         }
     }
     return true;
@@ -3260,6 +3262,499 @@ bool Script::ShowInventoryFunction(const SCRIPT_PARAMETER* apParameters, const c
 }
 }   // namespace ns_Script_ShowInventoryFunction
 
+// @f4 0x140507740
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_Script_PlaceLeveledActorAtMeFunction {
+#define NIPOINT3_SPECIAL_MEMBERS
+
+struct SCRIPT_PARAMETER;
+class ScriptLocals;
+class TESBoundObject;
+class TESWorldSpace;
+class BGSEncounterZone;
+class TESObjectREFR;
+
+template <uint32_t INDEX_BITS, uint32_t AGE_BITS>
+class BSUntypedPointerHandle
+{
+public:
+    uint32_t uiHandle;
+};
+
+template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle : public Handle
+{
+};
+
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer() : m_pObject(0) {}
+    ~NiPointer()
+    {
+        if (m_pObject)
+            m_pObject->DecRefCount();
+    }
+    NiPointer& operator=(T* apObject)
+    {
+        if (m_pObject != apObject) {
+            if (apObject)
+                apObject->IncRefCount();
+            T* pOld = m_pObject;
+            m_pObject = apObject;
+            if (pOld)
+                pOld->DecRefCount();
+        }
+        return *this;
+    }
+    operator T*() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+__declspec(noalias) bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const BSPointerHandle<TESObjectREFR>& ahHandle, NiPointer<TESObjectREFR>& aspObject);
+
+inline NiPointer<TESObjectREFR> GetRefSmartPointer(const BSPointerHandle<TESObjectREFR>& ahHandle)
+{
+    NiPointer<TESObjectREFR> spResult;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(ahHandle, spResult);
+    return spResult;
+}
+
+class ExtraDataList;
+void ExtraDataList_dtor(ExtraDataList* apList);
+
+class ExtraDataList
+{
+public:
+    void SetLevCreaModifier(int aiModifier);
+    BSPointerHandle<TESObjectREFR> GetContainerReferenceHandle() const;
+
+    unsigned int DecRef() { return _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)); }
+
+    unsigned int uiRefCount;
+};
+
+template <class T>
+class BSTSmartPointer
+{
+public:
+    ~BSTSmartPointer()
+    {
+        T* p = pObject;
+        if (p && p->DecRef() == 0) {
+            ExtraDataList_dtor(p);
+            MemoryManager::Instance().Deallocate(p, false);
+        }
+    }
+
+    T* pObject;
+};
+
+class BSHandleRefObject : public NiRefObject
+{
+public:
+    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
+    void DecRefCount()
+    {
+        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
+            DeleteThis();
+    }
+};
+
+class TESForm
+{
+public:
+    virtual ~TESForm();
+
+    uint8_t pad008[0x1a - 0x8];
+    uint8_t cFormType;
+    uint8_t pad01b[0x20 - 0x1b];
+};
+
+struct OBJ_REFR
+{
+    NiPoint3 angle;
+    uint32_t pad0c;
+    NiPoint3 location;
+    uint32_t pad1c;
+    TESBoundObject* objectReference;
+};
+
+class TESObjectCELL
+{
+public:
+    bool IsInterior() const { return (cCellFlags & 1) != 0; }
+
+    uint8_t pad000[0x40];
+    uint8_t cCellFlags;
+};
+
+class TESObjectREFR : public TESForm, public BSHandleRefObject
+{
+public:
+    virtual void RefrSlot001();
+    virtual void RefrSlot002();
+    virtual void RefrSlot003();
+    virtual void RefrSlot004();
+    virtual void RefrSlot005();
+    virtual void RefrSlot006();
+    virtual void RefrSlot007();
+    virtual void RefrSlot008();
+    virtual void RefrSlot009();
+    virtual void RefrSlot010();
+    virtual void RefrSlot011();
+    virtual void RefrSlot012();
+    virtual void SetFormFlag(uint32_t auiFlag);
+    virtual void RefrSlot014();
+    virtual void RefrSlot015();
+    virtual void RefrSlot016();
+    virtual void RefrSlot017();
+    virtual void RefrSlot018();
+    virtual void RefrSlot019();
+    virtual void RefrSlot020();
+    virtual void RefrSlot021();
+    virtual void RefrSlot022();
+    virtual void RefrSlot023();
+    virtual void RefrSlot024();
+    virtual void RefrSlot025();
+    virtual void RefrSlot026();
+    virtual void RefrSlot027();
+    virtual void RefrSlot028();
+    virtual void RefrSlot029();
+    virtual void RefrSlot030();
+    virtual void RefrSlot031();
+    virtual void RefrSlot032();
+    virtual void RefrSlot033();
+    virtual void RefrSlot034();
+    virtual void RefrSlot035();
+    virtual void RefrSlot036();
+    virtual void RefrSlot037();
+    virtual void RefrSlot038();
+    virtual void RefrSlot039();
+    virtual void RefrSlot040();
+    virtual void RefrSlot041();
+    virtual void RefrSlot042();
+    virtual void RefrSlot043();
+    virtual void RefrSlot044();
+    virtual void RefrSlot045();
+    virtual void RefrSlot046();
+    virtual void RefrSlot047();
+    virtual void RefrSlot048();
+    virtual void RefrSlot049();
+    virtual void RefrSlot050();
+    virtual void RefrSlot051();
+    virtual void RefrSlot052();
+    virtual void RefrSlot053();
+    virtual void RefrSlot054();
+    virtual void RefrSlot055();
+    virtual void RefrSlot056();
+    virtual void RefrSlot057();
+    virtual void RefrSlot058();
+    virtual void RefrSlot059();
+    virtual void RefrSlot060();
+    virtual void RefrSlot061();
+    virtual void RefrSlot062();
+    virtual void RefrSlot063();
+    virtual void RefrSlot064();
+    virtual void RefrSlot065();
+    virtual void RefrSlot066();
+    virtual void RefrSlot067();
+    virtual void RefrSlot068();
+    virtual void RefrSlot069();
+    virtual void RefrSlot070();
+    virtual void RefrSlot071();
+    virtual void RefrSlot072();
+    virtual void RefrSlot073();
+    virtual void RefrSlot074();
+    virtual void RefrSlot075();
+    virtual void RefrSlot076();
+    virtual void RefrSlot077();
+    virtual void RefrSlot078();
+    virtual void RefrSlot079();
+    virtual void RefrSlot080();
+    virtual void RefrSlot081();
+    virtual void RefrSlot082();
+    virtual void RefrSlot083();
+    virtual void RefrSlot084();
+    virtual void RefrSlot085();
+    virtual void RefrSlot086();
+    virtual void RefrSlot087();
+    virtual void RefrSlot088();
+    virtual void RefrSlot089();
+    virtual void RefrSlot090();
+    virtual void RefrSlot091();
+    virtual void RefrSlot092();
+    virtual void RefrSlot093();
+    virtual void RefrSlot094();
+    virtual void RefrSlot095();
+    virtual void RefrSlot096();
+    virtual void RefrSlot097();
+    virtual void RefrSlot098();
+    virtual void RefrSlot099();
+    virtual void RefrSlot100();
+    virtual void RefrSlot101();
+    virtual void RefrSlot102();
+    virtual void RefrSlot103();
+    virtual void RefrSlot104();
+    virtual void RefrSlot105();
+    virtual void RefrSlot106();
+    virtual void RefrSlot107();
+    virtual void RefrSlot108();
+    virtual void RefrSlot109();
+    virtual void RefrSlot110();
+    virtual void RefrSlot111();
+    virtual void RefrSlot112();
+    virtual void RefrSlot113();
+    virtual void RefrSlot114();
+    virtual void RefrSlot115();
+    virtual void RefrSlot116();
+    virtual void RefrSlot117();
+    virtual void RefrSlot118();
+    virtual void RefrSlot119();
+    virtual void RefrSlot120();
+    virtual void RefrSlot121();
+    virtual void RefrSlot122();
+    virtual void RefrSlot123();
+    virtual void RefrSlot124();
+    virtual void RefrSlot125();
+    virtual void RefrSlot126();
+    virtual void RefrSlot127();
+    virtual void RefrSlot128();
+    virtual void RefrSlot129();
+    virtual void RefrSlot130();
+    virtual void RefrSlot131();
+    virtual void RefrSlot132();
+    virtual void RefrSlot133();
+    virtual void RefrSlot134();
+    virtual void RefrSlot135();
+    virtual void RefrSlot136();
+    virtual void RefrSlot137();
+    virtual void RefrSlot138();
+    virtual void RefrSlot139();
+    virtual void RefrSlot140();
+    virtual void RefrSlot141();
+    virtual void RefrSlot142();
+    virtual void RefrSlot143();
+    virtual void RefrSlot144();
+    virtual void RefrSlot145();
+    virtual void RefrSlot146();
+    virtual void RefrSlot147();
+    virtual void RefrSlot148();
+    virtual void RefrSlot149();
+    virtual void RefrSlot150();
+    virtual void RefrSlot151();
+    virtual void RefrSlot152();
+    virtual void RefrSlot153();
+    virtual void RefrSlot154();
+    virtual void RefrSlot155();
+    virtual void RefrSlot156();
+    virtual void RefrSlot157();
+    virtual void RefrSlot158();
+    virtual void RefrSlot159();
+    virtual void RefrSlot160();
+    virtual void RefrSlot161();
+    virtual void RefrSlot162();
+    virtual void RefrSlot163();
+    virtual void RefrSlot164();
+    virtual void RefrSlot165();
+    virtual void RefrSlot166();
+    virtual void RefrSlot167();
+    virtual void RefrSlot168();
+    virtual void RefrSlot169();
+    virtual void SetObjectReference(TESBoundObject* apObject);
+    virtual void RefrSlot171();
+    virtual void RefrSlot172();
+    virtual void RefrSlot173();
+    virtual void RefrSlot174();
+    virtual void RefrSlot175();
+    virtual void RefrSlot176();
+    virtual void RefrSlot177();
+    virtual void RefrSlot178();
+    virtual void RefrSlot179();
+    virtual void RefrSlot180();
+    virtual void RefrSlot181();
+    virtual void RefrSlot182();
+    virtual void RefrSlot183();
+    virtual void RefrSlot184();
+    virtual void RefrSlot185();
+    virtual void RefrSlot186();
+    virtual void RefrSlot187();
+    virtual void RefrSlot188();
+    virtual void RefrSlot189();
+    virtual void RefrSlot190();
+    virtual void SetParentCell(TESObjectCELL* apCell);
+
+    static void* operator new(size_t auiSize);
+    void SetEncounterZone(BGSEncounterZone* apZone);
+    TESWorldSpace* GetWorldspace();
+    BSPointerHandle<TESObjectREFR> GetHandle();
+
+    uint8_t pad030[0xb8 - 0x30];
+    TESObjectCELL* pParentCell;
+    OBJ_REFR data;
+    uint8_t pad0e8[0x100 - 0xe8];
+    ExtraDataList* spExtraList;
+    uint8_t pad108[0x110 - 0x108];
+};
+
+class Actor : public TESObjectREFR
+{
+public:
+    Actor(bool abNewlyCreated);
+
+    uint8_t pad110[0x490 - 0x110];
+};
+
+class TESActorBaseData
+{
+public:
+    bool GetUsesLeveledTemplate(unsigned int auiIndex) const;
+    void CalcTemplateForRef(TESObjectREFR* apRef, bool abForce);
+
+    uint8_t pad000[0x10];
+};
+
+class TESNPC
+{
+public:
+    uint8_t pad000[0x68];
+    TESActorBaseData actorData;
+};
+
+struct NEW_REFR_DATA
+{
+    NEW_REFR_DATA(const NiPoint3& arLocation, const NiPoint3& arDirection, TESBoundObject* apObject, TESObjectCELL* apInterior,
+                  TESWorldSpace* apWorld, TESObjectREFR* apReference)
+    {
+        location.x = arLocation.x;
+        location.y = arLocation.y;
+        location.z = arLocation.z;
+        direction.x = arDirection.x;
+        direction.y = arDirection.y;
+        direction.z = arDirection.z;
+        pObject = apObject;
+        pInterior = apInterior;
+        pWorld = apWorld;
+        pReference = apReference;
+        pPrimitive = 0;
+        pPersistentList = 0;
+        spExtra.pObject = 0;
+        pLinkedRef = 0;
+        uiFormID = 0;
+        uiExtraFlags = 0x1000000;
+        bInitScript = true;
+        bForcePersist = false;
+    }
+    virtual void PostCreate();
+
+    NiPoint3 location;
+    NiPoint3 direction;
+    TESBoundObject* pObject;
+    TESObjectCELL* pInterior;
+    TESWorldSpace* pWorld;
+    TESObjectREFR* pReference;
+    void* pPrimitive;
+    void* pPersistentList;
+    BSTSmartPointer<ExtraDataList> spExtra;
+    void* pLinkedRef;
+    uint64_t uiFormID;
+    uint32_t uiExtraFlags;
+    bool bInitScript;
+    bool bForcePersist;
+};
+
+class TESDataHandler
+{
+public:
+    BSPointerHandle<TESObjectREFR> CreateReferenceAtLocation(NEW_REFR_DATA& arData);
+};
+
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    uint32_t Add(T&& aItem);
+    void Clear()
+    {
+        if (this->data) {
+            Allocator::Deallocate();
+            size = 0;
+        }
+    }
+};
+
+extern BSTArray<BSPointerHandle<TESObjectREFR>, BSTArrayHeapAllocator> ScriptUtil_LastCreatedReferenceArray;
+
+void Script_PutNumericIDInFloat(const uint32_t* apID, float& afValue);
+
+class Script
+{
+public:
+    static bool ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, unsigned int& auiOffset,
+                                TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
+                                ScriptLocals* apScriptLocals, ...);
+    static bool PlaceLeveledActorAtMeFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams,
+                                              TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
+                                              ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
+};
+
+// src: PC_PDB_2019 0x140507740
+bool Script::PlaceLeveledActorAtMeFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams,
+                                           TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
+                                           ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
+{
+    afReturnValue = 0.0f;
+    int ilevmod;
+    TESForm* pItem;
+    BGSEncounterZone* pforcezone;
+    pItem = 0;
+    ilevmod = 4;
+    pforcezone = 0;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals,
+                         &pItem, &ilevmod, &pforcezone))
+        return false;
+
+    ScriptUtil_LastCreatedReferenceArray.Clear();
+    TESNPC* pNPC = reinterpret_cast<TESNPC*>(pItem);
+    if (pItem && pItem->cFormType == 0x2d && apRefObject) {
+        Actor* pActor = new Actor(true);
+        if (pActor) {
+            if (pforcezone)
+                pActor->SetEncounterZone(pforcezone);
+            pActor->spExtraList->SetLevCreaModifier(ilevmod);
+            pActor->SetFormFlag(0x40000000);
+            pActor->SetParentCell(apRefObject->pParentCell);
+            pActor->SetObjectReference(reinterpret_cast<TESBoundObject*>(pNPC));
+            if (pNPC->actorData.GetUsesLeveledTemplate(0xffffffff))
+                pNPC->actorData.CalcTemplateForRef(pActor, false);
+
+            NiPointer<TESObjectREFR> spplaceatref = GetRefSmartPointer(apRefObject->spExtraList->GetContainerReferenceHandle());
+            if (!spplaceatref)
+                spplaceatref = apRefObject;
+
+            TESObjectCELL* pcell = spplaceatref->pParentCell;
+            if (pcell && !pcell->IsInterior())
+                pcell = 0;
+
+            NEW_REFR_DATA refData(spplaceatref->data.location, spplaceatref->data.angle, pActor->data.objectReference, pcell,
+                                  spplaceatref->GetWorldspace(), pActor);
+            BSTSingletonSDMBase_pinstanceS_TESDataHandler->CreateReferenceAtLocation(refData);
+            ScriptUtil_LastCreatedReferenceArray.Add(pActor->GetHandle());
+            uint32_t iid = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(pActor) + 0x14);
+            *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(pActor) + 0x10) &= 0xffdfffff;
+            Script_PutNumericIDInFloat(&iid, afReturnValue);
+        }
+    }
+    return true;
+}
+}   // namespace ns_Script_PlaceLeveledActorAtMeFunction
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
+
 // @f4 0x140509f70
 namespace ns_Script_SendAnimEvent {
 class BSFixedString {
@@ -3348,7 +3843,7 @@ extern bool Script_ParseParameters(const SCRIPT_PARAMETER* apParameters, const c
 extern void BSAnimationGraphManager_VisitActiveGraph_RequestIdleFunctor(BSAnimationGraphManager const* self, RequestIdleFunctor const& arFunctorC);
 extern void RequestIdleFunctor_ctor(RequestIdleFunctor* self, const BSFixedString& a, const BSFixedString& b, BSAnimationGraphManager* const* c);
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern TESObjectREFR* pPlayer_2;
 
 class Script {
@@ -3372,7 +3867,7 @@ bool Script::SendAnimEvent(const SCRIPT_PARAMETER* apParameters, const char* apC
     if (ok && apRefObject) {
         if (!animPathA[0]) {
             if (!apRefObject->SendEvent(BSFixedString(eventNameA)))
-                BSTSingletonSDMBase_pinstanceS_54->PrintLine("The event was not processed by the graph.");
+                BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("The event was not processed by the graph.");
         } else if (eventNameA[0]) {
             ManagerPtr spmanager;
             spmanager.ptr = 0;
@@ -3458,10 +3953,10 @@ template <class F> struct VisithkbGraphFunctor {
 extern bool Script_ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, unsigned int& auiOffset,
                           TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
                           ScriptLocals* apScriptLocals, ...);
-extern void BSAnimationGraphManager_ForEachAnimationGraph_TESScriptFunctions(BSAnimationGraphManager* self,
+extern void BSAnimationGraphManager_ForEachAnimationGraph_SetAnimationGraphVarFunctor(BSAnimationGraphManager* self,
                           AnimationSystemUtils::VisithkbGraphFunctor<SetAnimationGraphVarFunctor>& arFunctor);
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern TESObjectREFR* pPlayer_2;
 
 class Script {
@@ -3490,15 +3985,15 @@ bool Script::SetAnimGraphVariable(const SCRIPT_PARAMETER* apParameters, const ch
         spmgr.ptr = 0;
         if (apRefObject->holder.methods->get(&apRefObject->holder, spmgr)) {
             if (spmgr->IsChannelRegistered(BSFixedString(varNameA))) {
-                BSTSingletonSDMBase_pinstanceS_54->PrintLine("Data channel mapped to variable %s. Value not set.", varNameA);
+                BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Data channel mapped to variable %s. Value not set.", varNameA);
             } else {
                 SetAnimationGraphVarFunctor setVarFunctor = {BSFixedString(varNameA), varValA, varValOpt1A,
                                                               varValOpt2A, false};
                 AnimationSystemUtils::VisithkbGraphFunctor<SetAnimationGraphVarFunctor> visithkbGraphFunctor = {
                     setVarFunctor};
-                BSAnimationGraphManager_ForEachAnimationGraph_TESScriptFunctions(spmgr.ptr, visithkbGraphFunctor);
+                BSAnimationGraphManager_ForEachAnimationGraph_SetAnimationGraphVarFunctor(spmgr.ptr, visithkbGraphFunctor);
                 if (!setVarFunctor.success)
-                    BSTSingletonSDMBase_pinstanceS_54->PrintLine("Could not find variable or variable not using supported type (%s)",
+                    BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Could not find variable or variable not using supported type (%s)",
                                              varNameA);
             }
         }
@@ -3509,11 +4004,11 @@ bool Script::SetAnimGraphVariable(const SCRIPT_PARAMETER* apParameters, const ch
 
 // @f4 0x14050d5d0
 namespace ns_Script_PlayReferenceEffect {
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContextScope {
   unsigned previous;
-  explicit MemoryContextScope(unsigned context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-  ~MemoryContextScope() { etMemContextS_2 = previous; }
+  explicit MemoryContextScope(unsigned context) : previous(etMemContextS) { etMemContextS = context; }
+  ~MemoryContextScope() { etMemContextS = previous; }
 };
 
 class BGSArtObject;
@@ -3854,7 +4349,7 @@ public:
     void PrintLine(const char*, ...);
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern __declspec(thread) bool Script_m_bSystemOutput;
 
 class Script {
@@ -3882,10 +4377,10 @@ bool Script::GetGraphVariableIntFunction(const SCRIPT_PARAMETER* apParameters, c
             result = GetGraphVariableIntConditionFunction(kdata, &param, nullptr, arReturnValue);
         }
         if (Script_m_bSystemOutput && result) {
-            BSTSingletonSDMBase_pinstanceS_54->PrintLine("GetGraphVariableInt >> %0.2f", arReturnValue);
+            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("GetGraphVariableInt >> %0.2f", arReturnValue);
             return result;
         } else if (Script_m_bSystemOutput)
-            BSTSingletonSDMBase_pinstanceS_54->PrintLine("GetGraphVariableInt: Variable '%s' was not found for ref %s %08X",
+            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("GetGraphVariableInt: Variable '%s' was not found for ref %s %08X",
                 pstring, apRefObject ? apRefObject->GetFormEditorID() : "None",
                 apRefObject ? apRefObject->iFormID : 0);
         return result;
@@ -4005,8 +4500,8 @@ public:
 
 ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* params, TESObjectREFR* subject);
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;
-extern const char string_253[];
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
+extern const char str_GetGraphVariableFloat_Variable_s_was_not[];
 extern __declspec(thread) bool Script_m_bSystemOutput;
 
 // src: PC_PDB_2019 0x14050dfb0
@@ -4029,9 +4524,9 @@ bool Script::GetGraphVariableFloatFunction(const SCRIPT_PARAMETER* apParameters,
         }
 
         if (Script_m_bSystemOutput && bResult)
-            BSTSingletonSDMBase_pinstanceS_54->PrintLine("GetGraphVariableFloat >> %0.2f", arReturnValue);
+            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("GetGraphVariableFloat >> %0.2f", arReturnValue);
         else if (Script_m_bSystemOutput)
-            BSTSingletonSDMBase_pinstanceS_54->PrintLine(string_253, pstring, apRefObject ? apRefObject->GetFormEditorID() : "None",
+            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_GetGraphVariableFloat_Variable_s_was_not, pstring, apRefObject ? apRefObject->GetFormEditorID() : "None",
                                      apRefObject ? apRefObject->formID : 0);
     }
     else
@@ -4128,7 +4623,7 @@ public:
     void PrintLine(const char* apFormat, ...);
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 struct SCRIPT_PARAMETER;
 class ScriptLocals;
@@ -4229,7 +4724,7 @@ bool Script::GetAliasedRefFunction(const SCRIPT_PARAMETER* apParamInfo, const ch
             }
         }
         if (Script_m_bSystemOutput)
-            BSTSingletonSDMBase_pinstanceS_54->PrintLine("GetAliasedRef >> (%08x)", uiFormID);
+            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("GetAliasedRef >> (%08x)", uiFormID);
     }
     return bResult;
 }
@@ -4726,9 +5221,9 @@ extern TBO_InstanceData *ExtraDataList_GetInstanceData(ExtraDataList *);
 struct BGSObjectInstance {
   TESForm *base;
   TBO_InstanceData *data;
-  void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(TESForm *, TBO_InstanceData *);
+  void BGSObjectInstance_ctor_TESForm(TESForm *, TBO_InstanceData *);
   BGSObjectInstance(TESForm *object, ExtraDataList *extra) {
-    BGSObjectInstance_ctor_TESForm_TBO_InstanceData(object, ExtraDataList_GetInstanceData(extra));
+    BGSObjectInstance_ctor_TESForm(object, ExtraDataList_GetInstanceData(extra));
   }
   ~BGSObjectInstance() {
     TBO_InstanceData *held = data;
@@ -4752,7 +5247,7 @@ struct InventoryReport {
 struct Console {
   void ConsoleLog_PrintLine(const char *, ...);
 };
-extern Console *BSTSingletonSDMBase_pinstanceS_54;
+extern Console *BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern const char *TESFullName_GetFullName_TESForm(TESForm *);
 struct BGSInventoryItem {
   TESForm *object;
@@ -4779,7 +5274,7 @@ struct InventoryLine {
                 const char *displayName, const char *equip) throw() {
     equipment = equip;
     name = displayName;
-    console = BSTSingletonSDMBase_pinstanceS_54;
+    console = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
     outfit = report->outfit ? report->outfit : "";
     id = entry->object->id;
     lock = entry->IsAnyStackFlagged(3) ? " - LOCKED" : "";
@@ -4817,7 +5312,7 @@ int DisplayInventoryFunctor_operator_call(InventoryReport *report, BGSInventoryI
             const char *id = part->methods->editorIDLength(part)
                                  ? part->methods->editorID(part)
                                  : "BAD EDITOR ID";
-            BSTSingletonSDMBase_pinstanceS_54->ConsoleLog_PrintLine("  ---> %s (%08X)", id, part->id);
+            BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("  ---> %s (%08X)", id, part->id);
           }
         }
       }
@@ -5038,3 +5533,154 @@ BSContainer::ForEachResult ModifyMapMarkerFunctor::ModifyMapMarkerFunctor_operat
     return BSContainer::kContinue;
 }
 }   // namespace ns_ModifyMapMarkerFunctor_operator_call
+
+// @f4 0x1405165f0
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_SetAnimationGraphVarFunctor_operator_call {
+// src: PC_PDB_2019 0x1405165f0
+// `anonymous namespace'::SetAnimationGraphVarFunctor::operator()(BShkbAnimationGraph&) (TESScriptFunctions.cpp)
+// Built without /EHsc (the game function has no exception frame). GraphVarTypeQuery is file-local (anonymous namespace).
+#define NIPOINT3_SPECIAL_MEMBERS
+
+namespace BSStringPool
+{
+    class Entry;
+}
+
+// Private copy (the kit header does not declare QString yet).
+class BSFixedString
+{
+public:
+    const char* QString() const;
+
+    BSStringPool::Entry* pData;
+};
+
+namespace BSContainer
+{
+    enum ForEachResult
+    {
+        kStop = 0,
+        kContinue = 1
+    };
+}
+
+class hkbCharacter;
+class hkbNode;
+
+namespace BSAnimGraphVisit
+{
+    enum BSVisitControl
+    {
+        kContinue = 0
+    };
+
+    class BShkbVisitor
+    {
+    public:
+        BShkbVisitor() : pCharacter(0), uiDepth(0) {}
+        virtual ~BShkbVisitor();
+        virtual BSVisitControl TraverseAnimationGraphNodes(hkbNode* apNode);
+
+        hkbCharacter* pCharacter;
+        unsigned int uiDepth;
+    };
+}
+
+namespace hkbVariableInfo
+{
+    enum VariableType
+    {
+        VARIABLE_TYPE_INVALID = -1,
+        VARIABLE_TYPE_BOOL = 0,
+        VARIABLE_TYPE_INT8,
+        VARIABLE_TYPE_INT16,
+        VARIABLE_TYPE_INT32,
+        VARIABLE_TYPE_REAL,
+        VARIABLE_TYPE_POINTER,
+        VARIABLE_TYPE_VECTOR3,
+        VARIABLE_TYPE_VECTOR4,
+        VARIABLE_TYPE_QUATERNION
+    };
+}
+
+class BShkbAnimationGraph
+{
+public:
+    void VisitGraph(BSAnimGraphVisit::BShkbVisitor& arVisitor) const;
+
+    // SetVariableImpl(const BSFixedString&, bool) 0x141626a00 and (.., int) 0x141626a20 are not in the symbol map.
+    bool SetVariableImpl(const BSFixedString& arName, bool abValue);
+    bool SetVariableImpl(const BSFixedString& arName, int aiValue);
+
+    __forceinline bool SetVariableBool(const BSFixedString& arName, bool abValue) { return SetVariableImpl(arName, abValue); }
+    __forceinline bool SetVariableInt(const BSFixedString& arName, int aiValue) { return SetVariableImpl(arName, aiValue); }
+    __forceinline bool SetVariableFloat(const BSFixedString& arName, float afValue) { return SetVariableImpl(arName, afValue); }
+    __forceinline bool SetVariableVector(const BSFixedString& arName, const NiPoint3& arValue) { return SetVariableImpl(arName, arValue); }
+
+private:
+    bool SetVariableImpl(const BSFixedString& arName, float afValue);
+    bool SetVariableImpl(const BSFixedString& arName, const NiPoint3& arValue);
+
+};
+
+// Private stand-in for the file-local visitor `anonymous namespace'::GraphVarTypeQuery (vftable 0x142c9b558).
+extern "C" void* GraphVarTypeQuery_vftable[];
+
+namespace
+{
+struct GraphVarTypeQuery : public BSAnimGraphVisit::BShkbVisitor
+{
+    GraphVarTypeQuery(const char* apName) : eType(hkbVariableInfo::VARIABLE_TYPE_INVALID), pName(apName) {}
+    virtual BSAnimGraphVisit::BSVisitControl TraverseAnimationGraphNodes(hkbNode* apNode);
+
+
+    hkbVariableInfo::VariableType eType;
+    const char* pName;
+};
+}
+
+struct SetAnimationGraphVarFunctor
+{
+    BSContainer::ForEachResult SetAnimationGraphVarFunctor_operator_call(BShkbAnimationGraph& arhkbGraph);
+
+    BSFixedString sVariable;
+    const char* pValueA[3];
+    bool bSuccess;
+};
+
+BSContainer::ForEachResult SetAnimationGraphVarFunctor::SetAnimationGraphVarFunctor_operator_call(BShkbAnimationGraph& arhkbGraph)
+{
+    GraphVarTypeQuery varType(sVariable.QString());
+    arhkbGraph.VisitGraph(varType);
+
+    bool bResult;
+    switch (varType.eType)
+    {
+    case hkbVariableInfo::VARIABLE_TYPE_BOOL:
+        bResult = arhkbGraph.SetVariableBool(sVariable, atoi(pValueA[0]) != 0);
+        break;
+    case hkbVariableInfo::VARIABLE_TYPE_INT8:
+    case hkbVariableInfo::VARIABLE_TYPE_INT16:
+    case hkbVariableInfo::VARIABLE_TYPE_INT32:
+        bResult = arhkbGraph.SetVariableInt(sVariable, atoi(pValueA[0]));
+        break;
+    case hkbVariableInfo::VARIABLE_TYPE_REAL:
+        bResult = arhkbGraph.SetVariableFloat(sVariable, (float)atof(pValueA[0]));
+        break;
+    case hkbVariableInfo::VARIABLE_TYPE_VECTOR3:
+    case hkbVariableInfo::VARIABLE_TYPE_VECTOR4:
+    case hkbVariableInfo::VARIABLE_TYPE_QUATERNION:
+        {
+            NiPoint3 vector((float)atof(pValueA[0]), (float)atof(pValueA[1]), (float)atof(pValueA[2]));
+            bResult = arhkbGraph.SetVariableVector(sVariable, vector);
+        }
+        break;
+    default:
+        return BSContainer::kContinue;
+    }
+    bSuccess = bResult || bSuccess;
+    return BSContainer::kContinue;
+}
+}   // namespace ns_SetAnimationGraphVarFunctor_operator_call
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

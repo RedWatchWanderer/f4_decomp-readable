@@ -85,7 +85,7 @@ typedef hkSerializeMultiMap<hkDataClassDict*, hkDataClassDict*, hkPointerMap<hkD
 typedef hkSerializeMultiMap<hkDataClassDict*, hkDataObjectDict*, hkPointerMap<hkDataClassDict*, int, hkContainerHeapAllocator> > ClassObjectMultiMap;
 
 // hkSerializeMultiMap<hkDataClassDict*, hkDataClassDict*, ...>::getFirstIndex
-extern "C" int hkSerializeMultiMap_getFirstIndex_hkDataObjectDict(const DerivedClassMultiMap* map, hkDataClassDict* key);
+extern "C" int hkSerializeMultiMap_getFirstIndex_hkDataClassDict_hkPointerMap(const DerivedClassMultiMap* map, hkDataClassDict* key);
 
 struct hkStringMapOperations
 {
@@ -187,7 +187,7 @@ void hkDataWorldDict::ObjectTracker::untrackClass(hkDataClassDict* klass)
 
     {
         hkLocalArray<hkDataClassDict*> classes(64);
-        int i = hkSerializeMultiMap_getFirstIndex_hkDataObjectDict(&m_derivedFromParent, klass);
+        int i = hkSerializeMultiMap_getFirstIndex_hkDataClassDict_hkPointerMap(&m_derivedFromParent, klass);
         bool foundDerivedClasses = i != -1;
         if (foundDerivedClasses)
         {

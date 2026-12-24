@@ -201,8 +201,8 @@ namespace ns_FileFinder_AddPath {
 class ScopedMemoryContext_
 {
 public:
-    explicit ScopedMemoryContext_(uint32_t auiContext) : uiOldContext(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~ScopedMemoryContext_() { etMemContextS_2 = uiOldContext; }
+    explicit ScopedMemoryContext_(uint32_t auiContext) : uiOldContext(etMemContextS) { etMemContextS = auiContext; }
+    ~ScopedMemoryContext_() { etMemContextS = uiOldContext; }
 
     uint32_t uiOldContext;
 };

@@ -1,197 +1,160 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysMeshEmitter in the original source (src: PDB 1.10.155).
+#define NIPOINT3A_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3MATH_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include <math.h>
-#include <xmmintrin.h>
+#include "BSFixedString.h"
+#include "BSTArray_inst.h"
+#include "NiPoint3A.h"
+#include "NiRefObject.h"
+#include <string.h>
 
-// @f4 0x141c59ce0
-namespace ns_NiPSysMeshEmitter_EmitFromSkinnedVertex {
-extern float NiPoint3_ZERO_2;
-extern float NiPoint3_ZERO_y;
-extern float NiPoint3_ZERO_z;
+// @f4 0x141c59e00
+#pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_NiPSysMeshEmitter_EmitFromSkinnedFace {
+#define NIPOINT3MATH_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3A_SPECIAL_MEMBERS
 
-union NiPoint3 {
-public:
-    NiPoint3() {}
-    NiPoint3(float fx, float fy, float fz) : x(fx), y(fy), z(fz) {}
-    NiPoint3& operator=(const NiPoint3& other) { x = other.x; y = other.y; z = other.z; return *this; }
 
-    struct { float x, y, z; };
-    __m128 v;
-};
-
-class BSGeometry {};
-class BSTriShape : public BSGeometry {
-public:
-    char reserved[0x160];
-    unsigned int TriangleCount;
-    unsigned short VertexCount;
-    char tail[8];
-};
-
+class NiExtraData;
 namespace BSRandom {
 float Float0To1();
 }
-
-void GetSkinnedVertex(BSTriShape*, int, NiPoint3&, NiPoint3&);
-
-class NiPSysMeshEmitter {
+// The key passed to GetExtraData is the address of a global string handle.
+extern const BSFixedString BSPositionData_TagS;
+extern unsigned int WeightedRandom_BinarySearch(float const *apCDF, unsigned int auiCount);
+extern void GetSkinnedVertex(class BSTriShape *apGeom, unsigned int auiIndex, class NiPoint3A &aVertex,
+                          class NiPoint3A &aNormal);
+extern void NiPoint3_UnitizeVector(class NiPoint3 &v);
+class NiObjectNET : public NiRefObject {
 public:
-    char reserved[0xe0];
-    int m_eInitVelocityType;
+  NiExtraData *GetExtraData(const BSFixedString &kKey) const;
+};
+
+class NiAVObject : public NiObjectNET {
+public:
+  char objectState[0x120 - sizeof(NiObjectNET)];
+};
+
+class BSTriShape : public NiAVObject {
+public:
+  char geometryState[0x40];
+  unsigned int TriangleCount;
+  unsigned short VertexCount;
+};
+
+class NiExtraData : public NiRefObject {
+public:
+  BSFixedString m_kName;
+};
+
+class NiBinaryExtraData : public NiExtraData {
+public:
+  char *m_pcBinaryData;
+};
+
+class NiPSysEmitter {
+public:
+  virtual ~NiPSysEmitter();
+  char emitterState[0x70 - 8];
+};
+
+class NiPSysMeshEmitter : public NiPSysEmitter {
+public:
+  enum InitialVelocityType { VELOCITY_USE_NORMALS = 0 };
+  enum MeshEmissionType { EMIT_FROM_FACE_SURFACE = 3 };
+  char geometryLists[0x70];
+  InitialVelocityType m_eInitVelocityType;
+  MeshEmissionType m_eEmissionType;
 
 protected:
-    bool EmitFromSkinnedVertex(BSTriShape* pkGeomEmitter, NiPoint3& kPosition, NiPoint3& kVelocity);
+  bool EmitFromSkinnedFace(BSTriShape *, const BSTArray<float, BSTArrayHeapAllocator> &, NiPoint3 &,
+                           NiPoint3 &);
 };
+static inline float FastSqrt(float x) {
+  float half = x * 0.5f;
+  int i;
+  memcpy(&i, &x, sizeof(i));
+  i = 0x5f3759df - (i >> 1);
+  float y;
+  memcpy(&y, &i, sizeof(y));
+  return (1.5f - half * y * y) * y * x;
+}
 
-// src: PC_PDB_2019 0x141c59ce0
-bool NiPSysMeshEmitter::EmitFromSkinnedVertex(BSTriShape* pkGeomEmitter, NiPoint3& kPosition, NiPoint3& kVelocity)
-{
-    const float fRandom = BSRandom::Float0To1();
-    const unsigned int uiCount = pkGeomEmitter->VertexCount - 1;
-    const int iVertex = static_cast<int>(static_cast<float>(uiCount) * fRandom);
+// src: PC_PDB_2019 0x141c59e00
+bool NiPSysMeshEmitter::EmitFromSkinnedFace(
+    BSTriShape *pkGeomEmitter, const BSTArray<float, BSTArrayHeapAllocator> &TriangleCDF,
+    NiPoint3 &kPosition, NiPoint3 &kVelocity) {
+  if (pkGeomEmitter) {
+    NiBinaryExtraData *pData =
+        static_cast<NiBinaryExtraData *>(pkGeomEmitter->GetExtraData(BSPositionData_TagS));
+    if (!pData)
+      return false;
 
-    NiPoint3 kVertex(NiPoint3_ZERO_2, NiPoint3_ZERO_y, NiPoint3_ZERO_z);
-    NiPoint3 kNormal(NiPoint3_ZERO_2, NiPoint3_ZERO_y, NiPoint3_ZERO_z);
-    GetSkinnedVertex(pkGeomEmitter, iVertex, kVertex, kNormal);
+    // The position and normal streams each contain three half floats per vertex.
+    unsigned count = pkGeomEmitter->VertexCount;
+    const unsigned short *positions =
+        reinterpret_cast<const unsigned short *>(pData->m_pcBinaryData);
+    const unsigned short *normals = positions + 3u * count;
+    const unsigned short *triangles = normals + 3u * count;
 
-    kPosition = kVertex;
+    unsigned int uiTriangle =
+        WeightedRandom_BinarySearch(static_cast<const float *>(TriangleCDF.data), pkGeomEmitter->TriangleCount);
+    const size_t offset = uiTriangle + uiTriangle + uiTriangle;
+    unsigned a = triangles[offset];
+    unsigned b = triangles[offset + 1];
+    unsigned c = triangles[offset + 2];
 
-    if (m_eInitVelocityType == 0)
-    {
-        const float fLen = sqrtf(kVelocity.x * kVelocity.x + kVelocity.y * kVelocity.y + kVelocity.z * kVelocity.z);
-        const __m128 scaled = _mm_mul_ps(_mm_set1_ps(fLen), kNormal.v);
-        kVelocity.y = _mm_cvtss_f32(_mm_shuffle_ps(scaled, scaled, 0x55));
-        kVelocity.x = _mm_cvtss_f32(scaled);
-        kVelocity.z = _mm_cvtss_f32(_mm_shuffle_ps(scaled, scaled, 0xaa));
+    __declspec(align(16)) NiPoint3A vertex0, vertex1, vertex2, normal0, normal1, normal2;
+    GetSkinnedVertex(pkGeomEmitter, a, vertex0, normal0);
+    GetSkinnedVertex(pkGeomEmitter, b, vertex1, normal1);
+    GetSkinnedVertex(pkGeomEmitter, c, vertex2, normal2);
+
+    kPosition.x = (vertex0.x + vertex1.x + vertex2.x) * (1.f / 3.f);
+    kPosition.y = (vertex0.y + vertex1.y + vertex2.y) * (1.f / 3.f);
+    kPosition.z = (vertex0.z + vertex1.z + vertex2.z) * (1.f / 3.f);
+
+    if (m_eInitVelocityType == VELOCITY_USE_NORMALS) {
+      NiPoint3 &kAvgNormal = normal1;
+      kAvgNormal = NiPoint3((normal0.x + normal1.x + normal2.x) * (1.f / 3.f),
+                            (normal0.y + normal1.y + normal2.y) * (1.f / 3.f),
+                            (normal0.z + normal1.z + normal2.z) * (1.f / 3.f));
+      NiPoint3_UnitizeVector(kAvgNormal);
+      float speed = kVelocity.Length();
+      kVelocity.x = _mm_cvtss_f32(_mm_load_ss(&kAvgNormal.x)) * speed;
+      kVelocity.y = _mm_cvtss_f32(_mm_load_ss(&kAvgNormal.y)) * speed;
+      kVelocity.z = _mm_cvtss_f32(_mm_load_ss(&kAvgNormal.z)) * speed;
     }
 
+    if (m_eEmissionType == EMIT_FROM_FACE_SURFACE) {
+      float r1 = FastSqrt(BSRandom::Float0To1());
+      float r2 = BSRandom::Float0To1();
+      float weight0 = 1.0f - r1;
+      float complement = 1.0f - r2;
+      float weight2 = r2 * r1;
+      float weight1 = complement * r1;
+      const NiPoint3A &term2 = _mm_mul_ps(vertex2, _mm_set1_ps(weight2));
+      const NiPoint3A &term1 = _mm_mul_ps(vertex1, _mm_set1_ps(weight1));
+      const __m128 &term0 = _mm_mul_ps(vertex0, _mm_set1_ps(weight0));
+      const __m128 &edge = _mm_add_ps(term0, term1);
+      __m128 p = _mm_add_ps(edge, term2);
+      kPosition.x = _mm_cvtss_f32(p);
+      kPosition.y = _mm_cvtss_f32(_mm_shuffle_ps(p, p, 0x55));
+      kPosition.z = _mm_cvtss_f32(_mm_shuffle_ps(p, p, 0xaa));
+    }
     return true;
-}
-}   // namespace ns_NiPSysMeshEmitter_EmitFromSkinnedVertex
-
-// @f4 0x141c5abf0
-namespace ns_GetSkinnedVertex {
-struct __declspec(align(16)) Point {
-  float x, y, z;
-  __m128 vector() const { return _mm_load_ps(&x); }
-  Point &operator+=(__m128 p) {
-    set(_mm_add_ps(p, vector()));
-    return *this;
-  }
-  void set(__m128 p) { _mm_store_ps(&x, p); }
-};
-struct Vector {
-  __m128 v;
-  Vector(__m128 value) : v(value) {}
-  operator __m128() const { return v; }
-  Vector operator+(const Vector &other) const { return _mm_add_ps(v, other.v); }
-  Vector operator*(const Vector &other) const { return _mm_mul_ps(v, other.v); }
-  Vector w() const { return _mm_shuffle_ps(v, v, 0xff); }
-  Vector rotate(const __m128 *rows) const {
-    Vector x = _mm_mul_ps(_mm_shuffle_ps(v, v, 0), rows[0]);
-    Vector y = _mm_mul_ps(_mm_shuffle_ps(v, v, 0x55), rows[1]);
-    Vector z = _mm_mul_ps(_mm_shuffle_ps(v, v, 0xaa), rows[2]);
-    return x + y + z;
-  }
-};
-struct __declspec(align(16)) TranslationScale {
-  float x, y, z, scale;
-  __m128 vector() const { return _mm_load_ps(&x); }
-};
-struct Transform {
-  Transform NiTransform_operator_mul_NiTransform(const Transform &) const;
-  __m128 basis[3];
-  TranslationScale translateScale;
-  Vector apply(Vector p) const {
-    Vector translation = translateScale.vector();
-    Vector rotated = p.rotate(basis);
-    Vector scale = translation.w();
-    return rotated * scale + translation;
-  }
-};
-
-struct BindPose {
-  char bound[0x10];
-  Transform transform;
-};
-struct BindData {
-  char header[16];
-  BindPose *bones;
-};
-struct Skin {
-  char state[0x28];
-  Transform **boneTransforms;
-  char options[0x10];
-  BindData *bind;
-};
-struct GeometryData {
-  char header[0x18];
-  unsigned short *vectors;
-  unsigned char *weights;
-};
-extern void *BSPositionData_TagS;
-struct Point3 {
-  float x, y, z;
-};
-extern const Point3 NiPoint3_ZERO_2;
-extern float DirectX_PackedVector_XMConvertHalfToFloat(unsigned short);
-static inline void readPoint(Point &point, const unsigned short *stream) {
-
-  point.x = DirectX_PackedVector_XMConvertHalfToFloat(stream[0]);
-  point.y = DirectX_PackedVector_XMConvertHalfToFloat(stream[1]);
-  point.z = DirectX_PackedVector_XMConvertHalfToFloat(stream[2]);
-}
-struct Geometry {
-  char header[0x140];
-  Skin *skin;
-  char meshData[0x1c];
-  unsigned short vertexCount;
-  GeometryData *NiObjectNET_GetExtraData(void **);
-  void GetSkinnedVertex(unsigned, Point &, Point &);
-};
-
-void Geometry::GetSkinnedVertex(unsigned vertex, Point &position, Point &normal) {
-  Skin *instance = skin;
-  GeometryData *data = NiObjectNET_GetExtraData(&BSPositionData_TagS);
-  if (data && instance) {
-    unsigned short *positions = data->vectors;
-    unsigned short *normals = positions + 3u * vertexCount;
-    unsigned offset = vertex * 3;
-    readPoint(position, positions + offset);
-    readPoint(normal, normals + offset);
-    float weights[4];
-    unsigned char indices[4];
-    unsigned char *stream = data->weights;
-    unsigned base = vertex * 12;
-    weights[0] = DirectX_PackedVector_XMConvertHalfToFloat(
-        *reinterpret_cast<const unsigned short *>(stream + (vertex * 12)));
-    weights[1] = DirectX_PackedVector_XMConvertHalfToFloat(
-        *reinterpret_cast<const unsigned short *>(stream + (vertex * 12 + 2)));
-    weights[2] = DirectX_PackedVector_XMConvertHalfToFloat(
-        *reinterpret_cast<const unsigned short *>(stream + (vertex * 12 + 4)));
-
-    indices[0] = stream[base + 8];
-    indices[1] = stream[base + 9];
-    indices[2] = stream[base + 10];
-    indices[3] = stream[base + 11];
-    weights[3] = 1.0f - (weights[0] + weights[1] + weights[2]);
-    Point result = {NiPoint3_ZERO_2.x, NiPoint3_ZERO_2.y, NiPoint3_ZERO_2.z};
-
-    for (unsigned i = 0; i < 4; ++i) {
-      float weight = weights[i];
-      if (weight == 0)
-        break;
-      unsigned index = indices[i];
-      Transform *bone = instance->boneTransforms[index];
-      if (bone) {
-        Transform transform =
-            bone->NiTransform_operator_mul_NiTransform(instance->bind->bones[index].transform);
-        __m128 weighted =
-            _mm_mul_ps(transform.apply(position.vector()), _mm_set1_ps(weight));
-        result += weighted;
-      }
-    }
-    position.set(result.vector());
+  } else {
+    return false;
   }
 }
-}   // namespace ns_GetSkinnedVertex
+}   // namespace ns_NiPSysMeshEmitter_EmitFromSkinnedFace
+#pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

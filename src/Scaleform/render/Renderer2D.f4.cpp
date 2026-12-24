@@ -10,14 +10,14 @@ extern const void* const Scaleform_RefCountImplCore_vftable[];   // Scaleform::R
 extern const void* const Scaleform_Render_Renderer2D_vftable[];   // Renderer2D vftable
 
 // Scaleform::AllocInfo (release build: stat id only)
-struct AllocInfo142141f90
+struct LocalAllocInfo
 {
     unsigned StatId;
-    AllocInfo142141f90(unsigned statId) : StatId(statId) {}
+    LocalAllocInfo(unsigned statId) : StatId(statId) {}
 };
 
 // Scaleform::MemoryHeap; AllocAutoHeap is vftable slot 14
-class MemoryHeap142141f90
+class LocalMemoryHeap
 {
 public:
     virtual void Slot00() = 0;
@@ -34,10 +34,10 @@ public:
     virtual void Slot0B() = 0;
     virtual void Free(void* ptr) = 0;
     virtual void Slot0D() = 0;
-    virtual void* AllocAutoHeap(const void* thisPtr, size_t size, const AllocInfo142141f90* info) = 0;
+    virtual void* AllocAutoHeap(const void* thisPtr, size_t size, const LocalAllocInfo* info) = 0;
 };
 
-extern MemoryHeap142141f90* Scaleform_Memory_pGlobalHeap;   // Scaleform::Memory::pGlobalHeap
+extern LocalMemoryHeap* Scaleform_Memory_pGlobalHeap;   // Scaleform::Memory::pGlobalHeap
 
 namespace Scaleform { namespace Render {
 
@@ -50,7 +50,7 @@ public:
     // auto-heap new: allocates from the heap that owns addr (StatRender_Mem)
     void* operator new(size_t sz, const void* addr)
     {
-        AllocInfo142141f90 info(0x41);
+        LocalAllocInfo info(0x41);
         return Scaleform_Memory_pGlobalHeap->AllocAutoHeap(addr, sz, &info);
     }
     void operator delete(void* p, const void*) { Scaleform_Memory_pGlobalHeap->Free(p); }
@@ -62,16 +62,16 @@ private:
 }}
 
 // Scaleform::RefCountImplCore with its vftable pointer spelled out
-struct RefCountImplCore142141f90
+struct LocalRefCountImplCore
 {
     const void* vt;
     volatile int RefCount;
-    RefCountImplCore142141f90() : vt(Scaleform_RefCountImplCore_vftable), RefCount(1) {}
-    ~RefCountImplCore142141f90();
+    LocalRefCountImplCore() : vt(Scaleform_RefCountImplCore_vftable), RefCount(1) {}
+    ~LocalRefCountImplCore();
 };
 
 // Scaleform::Render::Renderer2D
-class Scaleform_Render_Renderer2D_ctor : public RefCountImplCore142141f90
+class Scaleform_Render_Renderer2D_ctor : public LocalRefCountImplCore
 {
 public:
     Scaleform_Render_Renderer2D_ctor(Scaleform::Render::HAL* hal);

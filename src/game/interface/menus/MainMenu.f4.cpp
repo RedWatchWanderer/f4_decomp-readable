@@ -1,473 +1,19 @@
 // Functions of game/interface/menus/MainMenu in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
-#include <intrin.h>
 #include <functional>
+#include "MemoryManager.h"
 #include "Setting.h"
 #include <stddef.h>
 #include <stdint.h>
-
-// @f4 0x14129ff30
-namespace ns_MainMenu_ctor {
-// Supporting layout and member names: src: PDB 1.10.155
-class UIMessage;
-struct MenuOpenCloseEvent;
-struct NiTexture;
-struct UI;
-struct BackgroundScreenModel;
-struct MoviePlayer;
-struct MemoryManager;
-
-namespace Scaleform {
-namespace GFx {
-class Value {
-public:
-    class ObjectInterface;
-    enum ValueType {
-        VT_Undefined = 0,
-        VT_Boolean = 2,
-        VT_DisplayObject = 10,
-        VTC_Managed = 0x40,
-        VTC_TypeMask = 0x8f
-    };
-    union ValueUnion {
-        bool BValue;
-        void* pData;
-    };
-
-    Value() : pObjectInterface(nullptr), Type(VT_Undefined) {}
-    Value(bool value);
-    Value(const Value& rhs);
-    ~Value();
-    Value& operator=(const Value& rhs);
-    void Invoke(const char* name, const Value* args = nullptr, size_t count = 0) const;
-    bool IsManaged() const { return (Type & VTC_Managed) != 0; }
-
-    ObjectInterface* pObjectInterface;
-    ValueType Type;
-    ValueUnion mValue;
-    uint64_t DataAux;
-};
-}
-}
-
-using Scaleform::GFx::Value;
-
-struct DynamicString {
-    char* pString;
-    uint16_t sLen;
-    uint16_t sMaxLen;
-};
-
-struct FixedString260 {
-    char pMemberString[260];
-    char* pString;
-    uint16_t sLen;
-    uint16_t sMaxLen;
-};
-
-struct VideoList : BSTArrayHeapAllocator, BSTArrayBase {
-    VideoList();
-    ~VideoList();
-};
-
-namespace BSTextureDB {
-struct NameContext {
-    char cBuff[260];
-    const char* pName;
-    explicit NameContext(const char* name);
-    ~NameContext();
-};
-}
-
-struct PlaybackSettings {
-    unsigned PreferredAudioTrack;
-    const char* pFilename;
-    const char* pSuffix;
-    unsigned char Options;
-    enum {
-        PRELOAD = 4,
-        MUTE_GAME_AUDIO = 16,
-        PAUSE_GAME_MUSIC = 32
-    };
-};
-
-struct BSSystemUtility {
-    unsigned char state[0xe4];
-    bool UserEngaged;
-};
-
-struct NiRefObject {
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    volatile long m_uiRefCount;
-
-    uint32_t DecRefCount()
-    {
-        uint32_t newRefCount = static_cast<uint32_t>(_InterlockedDecrement(&m_uiRefCount));
-        if (newRefCount == 0)
-            DeleteThis();
-        return newRefCount;
-    }
-};
-
-struct NiTexture : NiRefObject {};
-
-struct TexturePtr {
-    NiTexture* m_pObject;
-    TexturePtr() : m_pObject(nullptr) {}
-    ~TexturePtr()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-};
-
-struct BSScaleformExternalTexture {
-    NiTexture* spGamebryoTexture;
-    unsigned uiRenderTarget;
-    const void* TexturePath;
-};
-
-struct StartMenuBase {
-    StartMenuBase();
-
-    const void* swfHandlerTable;
-    unsigned swfRefCount;
-    const void* inputEventUserTable;
-    bool inputEventEnabled;
-    Value MenuObj;
-    void* pUIMovie;
-    const void* CustomRendererName;
-    const void* MenuName;
-    unsigned uiMenuFlags;
-    unsigned AdvanceWithoutRenderCount;
-    bool bPassesTopMenuTest;
-    bool bMenuCanBeVisible;
-    bool bHasQuadsForCumstomRenderer;
-    bool bHasDoneFirstAdvanceMovie;
-    unsigned char ucDepthPriority;
-    unsigned eInputContext;
-    unsigned char menuState[0x1bc];
-};
-
-template <class Event>
-struct BSTEventSink {
-    const void* eventTable;
-};
-
-template <class Event>
-struct BSTEventSource {
-    const void* eventQueue;
-};
-
-struct UI {
-    unsigned char inputReceiver[0x18];
-    BSTEventSource<MenuOpenCloseEvent> openCloseEvents;
-};
-
-struct DLCSet {
-    unsigned char tablePolicy[12];
-    unsigned uiSize;
-    unsigned uiFree;
-    unsigned uiLastFree;
-    const void* pTerminator;
-    unsigned char allocatorPolicy[8];
-    void* pTable;
-
-    void Initialize(const void* terminator)
-    {
-        uiLastFree = uiFree = uiSize = 0;
-        pTable = nullptr;
-        pTerminator = terminator;
-    }
-};
-
-class MainMenu : public StartMenuBase, public BSTEventSink<MenuOpenCloseEvent> {
-public:
-    explicit MainMenu(const UIMessage&);
-    enum {
-        MMEC_NO_EXIT = 0,
-        kDisablePauseMenu = 0x80,
-        kUpdateUsesCursor = 0x400,
-        ICI_MAINMENU = 0x18,
-        kDLCCount = 7
-    };
-    unsigned eMainMenuExitCondition;
-    DLCSet OwnedDLC;
-    uint64_t CreationTime;
-    int iQueuedLoadIndex;
-    bool bChoseContinue;
-    bool bQueueStartNewGame;
-    bool bQueueContinueGame;
-    bool bCreditScreen;
-    bool UserEngaged;
-    bool bMainBinkShown;
-    bool bAllowSkip;
-    bool DebounceMainListPress;
-    bool NativeConsolePanelIsOpen;
-    bool ShouldDebounceMainListPress;
-    BSScaleformExternalTexture GamerIconTexture;
-    BSScaleformExternalTexture DLCImageTextures[kDLCCount * 2];
-};
-
-extern "C" {
-extern const char string_2[];
-extern const char string_64[];
-extern const char string_722[];
-extern const unsigned char MainMenu_vftable[];
-extern const unsigned char MainMenu_vftable_2[];
-extern const unsigned char MainMenu_vftable_3[];
-extern const char string_1033[];
-extern const char string_1035[];
-extern const char string_1036[];
-extern const char string_1037[];
-extern const char* const BSSysInfoSystemUtility_LanguageStringsA[];
-extern unsigned char BSTScatterTableKernel_deadbeef_12[];
-extern const char* sLanguage_uValue_str;
-extern const char* sStreamInstallVideoPlayList_uValue_str;
-extern const char* BGSMoviePlayer_sIntroSequence_uValue_str;
-extern float BGSMoviePlayer_fChancesToPlayAlternateIntro_uValue_str;
-extern bool LoginFunctions_bUpdateCreationClubAvailability;
-extern bool LoginFunctions_bCreationClubAvailable;
-extern bool nsMainMenu_bInitialLoad;
-extern bool MainMenu_bShowIntroBink;
-extern const char* sMainMenuMusic_uValue_str;
-extern unsigned short uMainMenuMusicAttnmB_uValue_str;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern UI* BSTSingletonSDMBase_pinstanceS_26;
-extern BackgroundScreenModel* BSTSingletonSDMBase_pinstanceS_119;
-extern unsigned StartMenuBase_DLC_DataVersion;
-extern bool nsMainMenu_MenuReadyForInput;
-extern unsigned short nsMainMenu_MainMusicAttenuation;
-extern bool MainMenu_bNewGameSelected;
-extern bool MainMenu_bLoadFromMainMenu;
-extern FixedString260 nsMainMenu_strMainMenuMusicFilename;
-extern Value LoginFunctions_ManagerObj;
-extern MoviePlayer* pMoviePlayer_2;
-
-void BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(FixedString260*, const char*);
-void BSStringT_char_260_FixedLengthMemoryManagementPol_Set(FixedString260*, const char*, uint32_t);
-int BSsprintf_char_u_int64_char(char*, size_t, const char*, ...);
-void BSStringT_char_1_DynamicMemoryManagementPol_Set(DynamicString*, const char*, uint32_t);
-void BSTEventSource_MenuOpenCloseEvent_RegisterSink(BSTEventSource<MenuOpenCloseEvent>*, BSTEventSink<MenuOpenCloseEvent>*);
-void BackgroundScreenModel_Show(BackgroundScreenModel*, bool, bool);
-void BSTArray_dtor_CreationClubMenu(VideoList*);
-void StartMenuBase_InitializeMovie(StartMenuBase*);
-void MainMenu_ShowEngagementPrompt(MainMenu*);
-void MainMenu_ShowMenu(MainMenu*);
-void BSStringUtilities_Split(const char*, const char*, VideoList&, bool);
-BSSystemUtility* BSSystemUtility_QInstance();
-void MemoryManager_Deallocate(MemoryManager*, void*, bool);
-void MemoryManager_UpdateInitState(MemoryManager*, unsigned*);
-void BSTArrayBase_ctor(BSTArrayBase*);
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
-unsigned BSRandom_UnsignedInt_u_int(unsigned);
-float BSRandom_Float0To1();
-int BSTextureDB_Demand(const char*, TexturePtr&, bool, bool, unsigned, bool, bool, bool);
-bool Scaleform_GFx_Value_ObjectInterface_Invoke(Value::ObjectInterface*, void*, Value*, const char*, const Value*, size_t, bool);
-void Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(Value::ObjectInterface*, Value*, void*);
-void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(Value::ObjectInterface*, Value*, void*);
-void BSScaleformExternalTexture_ctor(BSScaleformExternalTexture*);
-void BSScaleformExternalTexture_SetTexture(BSScaleformExternalTexture*, NiTexture*);
-PlaybackSettings* Movie_PlaybackSettings_Create(PlaybackSettings*, const char*, unsigned char, const char*, unsigned);
-void MoviePlayer_PlayBackground(MoviePlayer*, const PlaybackSettings&);
-void BSSysInfoSystemUtility_QInstance();
-int BSSysInfoSystemUtility_GetLanguage(const char*);
-unsigned BSSysInfoSystemUtility_GetEFIGSLanguage(int);
-}
-
-inline Value::Value(bool value) : pObjectInterface(nullptr), Type(VT_Boolean)
-{
-    mValue.BValue = value;
-}
-
-inline Value::Value(const Value& rhs) : pObjectInterface(nullptr), Type(rhs.Type), mValue(rhs.mValue), DataAux(rhs.DataAux)
-{
-    if (rhs.IsManaged()) {
-        pObjectInterface = rhs.pObjectInterface;
-        Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(pObjectInterface, this, mValue.pData);
-    }
-}
-
-inline Value::~Value()
-{
-    if (IsManaged()) {
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, mValue.pData);
-        pObjectInterface = nullptr;
-    }
-    Type = VT_Undefined;
-}
-
-inline Value& Value::operator=(const Value& rhs)
-{
-    if (this != &rhs) {
-        if (IsManaged()) {
-            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, mValue.pData);
-            pObjectInterface = nullptr;
-        }
-        Type = rhs.Type;
-        mValue = rhs.mValue;
-        DataAux = rhs.DataAux;
-        if (rhs.IsManaged()) {
-            pObjectInterface = rhs.pObjectInterface;
-            Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(pObjectInterface, this, mValue.pData);
-        }
-    }
-    return *this;
-}
-
-inline void Value::Invoke(const char* name, const Value* args, size_t count) const
-{
-    Scaleform_GFx_Value_ObjectInterface_Invoke(pObjectInterface, mValue.pData, nullptr, name, args, count,
-        (Type & VTC_TypeMask) == VT_DisplayObject);
-}
-
-inline VideoList::VideoList()
-{
-    BSTArrayHeapAllocator_ctor(this);
-    BSTArrayBase_ctor(this);
-}
-
-inline VideoList::~VideoList()
-{
-    BSTArray_dtor_CreationClubMenu(this);
-}
-
-// src: PC_PDB_2019 0x14129ff30
-MainMenu::MainMenu(const UIMessage&)
-{
-    eMainMenuExitCondition = MMEC_NO_EXIT;
-    swfHandlerTable = MainMenu_vftable;
-    inputEventUserTable = MainMenu_vftable_2;
-    BSTEventSink<MenuOpenCloseEvent>* sink = this;
-    sink->eventTable = MainMenu_vftable_3;
-    OwnedDLC.Initialize(BSTScatterTableKernel_deadbeef_12);
-    CreationTime = 0;
-    iQueuedLoadIndex = -1;
-    bChoseContinue = false;
-    bQueueStartNewGame = false;
-    bQueueContinueGame = false;
-    bCreditScreen = false;
-    UserEngaged = false;
-    bMainBinkShown = false;
-    bAllowSkip = false;
-    DebounceMainListPress = false;
-    NativeConsolePanelIsOpen = false;
-    ShouldDebounceMainListPress = true;
-    BSScaleformExternalTexture* gamerIcon = &GamerIconTexture;
-    BSScaleformExternalTexture_ctor(gamerIcon);
-    BSScaleformExternalTexture* banner = DLCImageTextures;
-    for (int remaining = kDLCCount * 2 - 1; remaining >= 0; --remaining)
-        BSScaleformExternalTexture_ctor(banner++);
-
-    MainMenu_bNewGameSelected = false;
-    MainMenu_bLoadFromMainMenu = true;
-    nsMainMenu_MenuReadyForInput = false;
-    BSStringT_char_260_FixedLengthMemoryManagementPol_Set(&nsMainMenu_strMainMenuMusicFilename, sMainMenuMusic_uValue_str, 0);
-    nsMainMenu_MainMusicAttenuation = uMainMenuMusicAttnmB_uValue_str;
-    uiMenuFlags |= kDisablePauseMenu;
-    ucDepthPriority = 14;
-    eInputContext = ICI_MAINMENU;
-    if (!nsMainMenu_bInitialLoad)
-        uiMenuFlags |= kUpdateUsesCursor;
-    bAllowSkip = !(nsMainMenu_bInitialLoad && MainMenu_bShowIntroBink && nsMainMenu_bInitialLoad);
-    StartMenuBase_InitializeMovie(this);
-
-    Value& menu = MenuObj;
-    LoginFunctions_ManagerObj = menu;
-    Value args[2];
-    args[0] = Value(false);
-    args[1] = Value(false);
-    LoginFunctions_ManagerObj.Invoke(string_1033, args, 2);
-    LoginFunctions_bUpdateCreationClubAvailability = true;
-    LoginFunctions_bCreationClubAvailable = true;
-    if (BSSystemUtility_QInstance()->UserEngaged)
-        MainMenu_ShowMenu(this);
-    else if (!nsMainMenu_bInitialLoad)
-        MainMenu_ShowEngagementPrompt(this);
-    else
-        menu.Invoke(string_1035);
-
-    if (MainMenu_bShowIntroBink && nsMainMenu_bInitialLoad) {
-        DynamicString videoToPlay;
-        videoToPlay.pString = nullptr;
-        videoToPlay.sLen = 0;
-        videoToPlay.sMaxLen = 0;
-        BSStringT_char_1_DynamicMemoryManagementPol_Set(&videoToPlay, BGSMoviePlayer_sIntroSequence_uValue_str, 0);
-        const float alternateIntroChance = BGSMoviePlayer_fChancesToPlayAlternateIntro_uValue_str;
-        if (!(BSRandom_Float0To1() >= alternateIntroChance)) {
-            VideoList alternateVideoA;
-            BSStringUtilities_Split(sStreamInstallVideoPlayList_uValue_str, string_722, alternateVideoA, false);
-            if (alternateVideoA.size) {
-                size_t index = BSRandom_UnsignedInt_u_int(alternateVideoA.size);
-                const char* path = "";
-                const DynamicString* pick = reinterpret_cast<const DynamicString*>(
-                    static_cast<const char*>(alternateVideoA.data) + index * sizeof(DynamicString));
-                if (pick->pString)
-                    path = pick->pString;
-                BSStringT_char_1_DynamicMemoryManagementPol_Set(&videoToPlay, path, 0);
-            }
-        }
-
-        char* videoPath = videoToPlay.pString;
-        const uint16_t storedLength = videoToPlay.sLen;
-        unsigned length = storedLength == static_cast<uint16_t>(-1)
-            ? static_cast<unsigned>(strlen(videoPath))
-            : storedLength;
-        if (length) {
-            BSSystemUtility_QInstance();
-            BSSysInfoSystemUtility_QInstance();
-            int language = BSSysInfoSystemUtility_GetLanguage(sLanguage_uValue_str);
-            FixedString260 suffix;
-            suffix.pString = nullptr;
-            suffix.sLen = 0;
-            suffix.sMaxLen = 0;
-            BSStringT_char_260_FixedLengthMemoryManagementPol_Set(&suffix, string_64, 0);
-            BSSystemUtility_QInstance();
-            BSSysInfoSystemUtility_QInstance();
-            BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(&suffix, BSSysInfoSystemUtility_LanguageStringsA[language]);
-            BSSystemUtility_QInstance();
-            BSSysInfoSystemUtility_QInstance();
-            const char* languageSuffix = suffix.pString ? suffix.pString : "";
-            const char* filename = videoPath ? videoPath : string_2;
-            unsigned audioTrack = BSSysInfoSystemUtility_GetEFIGSLanguage(language);
-            PlaybackSettings defaults;
-            PlaybackSettings settings = *Movie_PlaybackSettings_Create(&defaults, filename,
-                PlaybackSettings::PAUSE_GAME_MUSIC | PlaybackSettings::MUTE_GAME_AUDIO, languageSuffix, audioTrack);
-            settings.Options |= PlaybackSettings::PRELOAD;
-            MoviePlayer_PlayBackground(pMoviePlayer_2, settings);
-        }
-        MainMenu_bShowIntroBink = false;
-        if (videoPath) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, videoPath, false);
-        }
-    }
-
-    BackgroundScreenModel_Show(BSTSingletonSDMBase_pinstanceS_119, true, false);
-    BSScaleformExternalTexture_SetTexture(gamerIcon, nullptr);
-    if (StartMenuBase_DLC_DataVersion >= 4) {
-        TexturePtr sptexture;
-        for (unsigned index = 0; index < kDLCCount * 2; ++index) {
-            char filename[260];
-            unsigned dlc = index % kDLCCount + 1;
-            BSsprintf_char_u_int64_char(filename, sizeof(filename), string_1037, dlc,
-                index > dlc ? string_1036 : "");
-            BSTextureDB::NameContext ctx(filename);
-            if (BSTextureDB_Demand(ctx.pName, sptexture, true, false, 0, false, false, true) == 0)
-                BSScaleformExternalTexture_SetTexture(&DLCImageTextures[index], sptexture.m_pObject);
-        }
-    }
-    BSTEventSource_MenuOpenCloseEvent_RegisterSink(&BSTSingletonSDMBase_pinstanceS_26->openCloseEvents, sink);
-}
-}   // namespace ns_MainMenu_ctor
+#include <string.h>
+#include <new>
 
 // @f4 0x1412a07e0
 namespace ns_MainMenu_ProcessMessage {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 class BSFixedString {
 public:
@@ -633,7 +179,7 @@ struct NoUserWarningCallback_BSSystemUtility_SetNoUserWarningCallback {
     void* pImpl;
 };
 
-extern const void* const std_Func_impl_vftable_58[];
+extern const void* const std_Func_impl_vftable_lambda_c4414c9f[];
 
 class BSSystemUtility {
 public:
@@ -656,7 +202,7 @@ public:
 };
 
 void MainMenu_UserValidatedCB(unsigned __int64 auiFreeSpace);
-void lambda_c9ce6a58_helper_func_cdecl(bool abSuccess);
+void MainMenu_lambda_c9ce6a58_helper_func_cdecl(bool abSuccess);
 void AppResourceCaching_Resume();
 
 class DynamicMemoryManagementPol;
@@ -714,16 +260,16 @@ namespace SendHUDMessage {
 void ShowHUD();
 }
 
-extern "C" const char string_709[];
-extern "C" const char string_706[];
-extern "C" const char string_707[];
-extern "C" const char string_721[];
-extern BackgroundScreenModel* BSTSingletonSDMBase_pinstanceS_119;
-extern UISaveLoadManager* BSTSingletonSDMBase_pinstanceS_83;
-extern BGSSaveLoadManager* pSaveLoadManager_2;
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
-extern BSPlatform::BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_256;
-extern MainState* appMain_2;
+extern "C" const char str_BackOutFromLoadGame[];
+extern "C" const char str_shouldIgnoreInput[];
+extern "C" const char str_ReturnToMainState[];
+extern "C" const char str_InitMenu[];
+extern BackgroundScreenModel* BSTSingletonSDMBase_pinstanceS_BackgroundScreenModel;
+extern UISaveLoadManager* BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
+extern BGSSaveLoadManager* pSaveLoadManager;
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
+extern BSPlatform::BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_BSPlatform;
+extern MainState* appMain;
 extern InputState* tes_2;
 extern uint16_t uMainMenuMusicFadeTimeMS_uValue_str;
 extern BSSoundHandle nsMainMenu_hMainMenuMusicHandle;
@@ -815,8 +361,8 @@ public:
 };
 
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t aContext) : uiOld(etMemContextS_2) { etMemContextS_2 = aContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiOld; }
+    explicit MemoryContextScope(uint32_t aContext) : uiOld(etMemContextS) { etMemContextS = aContext; }
+    ~MemoryContextScope() { etMemContextS = uiOld; }
     uint32_t uiOld;
 };
 
@@ -841,10 +387,10 @@ UI_MESSAGE_RESULTS MainMenu::ProcessMessage(UIMessage& arMessage)
             }
         }
         if (arMessage.QData() && arMessage.QData()->fsData == InterfaceStrings::QClosingAllMenus())
-            BSTSingletonSDMBase_pinstanceS_119->Hide();
+            BSTSingletonSDMBase_pinstanceS_BackgroundScreenModel->Hide();
         InputState* input = tes_2;
         bool inputBusy = input && (input->unkC5 || input->unkC6);
-        bool exiting = appMain_2->bQuitGame || Main::CheckForExit() || appMain_2->bResetGame;
+        bool exiting = appMain->bQuitGame || Main::CheckForExit() || appMain->bResetGame;
         if (eMainMenuExitCondition == 0 && !inputBusy && !exiting) {
             Main::DoBeforeNewOrLoad();
             SendHUDMessage::ShowHUD();
@@ -859,13 +405,13 @@ UI_MESSAGE_RESULTS MainMenu::ProcessMessage(UIMessage& arMessage)
         }
         if (arMessage.QData() && arMessage.QData()->bData) {
             if (arMessage.QData()->fsData == InterfaceStrings::QRefreshMenu()) {
-                uiMovie.Invoke(string_709);
+                uiMovie.Invoke(str_BackOutFromLoadGame);
                 eMainMenuExitCondition = 0;
                 nsMainMenu_MenuReadyForInput = true;
                 if (bChoseContinue) {
-                    BSTSingletonSDMBase_pinstanceS_83->ResetSaveList();
+                    BSTSingletonSDMBase_pinstanceS_UISaveLoadManager->ResetSaveList();
                     bChoseContinue = false;
-                    pSaveLoadManager_2->QueueBuildSaveGameList(lambda_c9ce6a58_helper_func_cdecl);
+                    pSaveLoadManager->QueueBuildSaveGameList(MainMenu_lambda_c9ce6a58_helper_func_cdecl);
                     ShowLoading(false);
                 }
             } else {
@@ -876,7 +422,7 @@ UI_MESSAGE_RESULTS MainMenu::ProcessMessage(UIMessage& arMessage)
     case kScaleformEvent:
         if (BSSystemUtility::QInstance().bUserSignedIn && !NativeConsolePanelIsOpen) {
             Scaleform::GFx::Value ignoreInput;
-            uiMovie.GetMember(string_706, &ignoreInput);
+            uiMovie.GetMember(str_shouldIgnoreInput, &ignoreInput);
             if (ignoreInput.IsBool() && ignoreInput.GetBool())
                 result = kHandled;
             else
@@ -891,23 +437,23 @@ UI_MESSAGE_RESULTS MainMenu::ProcessMessage(UIMessage& arMessage)
                 if (ShouldUpdateModManager())
                     AttemptCloseModManager();
                 if (unchanged)
-                    BSSystemUtility::QInstance().BSSystemUtility_SetNoUserWarningCallback_(NoUserWarningCallback_BSSystemUtility_SetNoUserWarningCallback(std_Func_impl_vftable_58));
+                    BSSystemUtility::QInstance().BSSystemUtility_SetNoUserWarningCallback_(NoUserWarningCallback_BSSystemUtility_SetNoUserWarningCallback(std_Func_impl_vftable_lambda_c4414c9f));
                 if (data->bData) {
                     BSSaveDataSystemUtility::QInstance().ValidateUserAsync(MainMenu_UserValidatedCB);
                 } else {
-                    BSTSingletonSDMBase_pinstanceS_256->HandleFirstPartyUserSignedOut();
+                    BSTSingletonSDMBase_pinstanceS_BSPlatform->HandleFirstPartyUserSignedOut();
                     if (BSSystemUtility::QInstance().bUserSignedIn) {
                         BSSystemUtility::QInstance().DisplayNoUserWarningDialog();
-                        UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_35;
+                        UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
                         queue->AddMessage(InterfaceStrings::QCreationClubMenu(), kHide);
                     }
                 }
             } else if (data->fsData == MainMenu_ValidateUserFinishedFS) {
-                if (!BSTSingletonSDMBase_pinstanceS_256->bInitialized)
-                    BSTSingletonSDMBase_pinstanceS_256->Initialize(false, 0);
-                BSTSingletonSDMBase_pinstanceS_256->GetBlacklistAsync(StartMenuBase::InitialGetBlacklistCallback);
+                if (!BSTSingletonSDMBase_pinstanceS_BSPlatform->bInitialized)
+                    BSTSingletonSDMBase_pinstanceS_BSPlatform->Initialize(false, 0);
+                BSTSingletonSDMBase_pinstanceS_BSPlatform->GetBlacklistAsync(StartMenuBase::InitialGetBlacklistCallback);
                 if (data->bData) {
-                    BSTSingletonSDMBase_pinstanceS_256->HandleFirstPartyUserSignedIn();
+                    BSTSingletonSDMBase_pinstanceS_BSPlatform->HandleFirstPartyUserSignedIn();
                 } else if (BSSystemUtility::QInstance().bUserSignedIn) {
                     nsMainMenu_MenuReadyForInput = true;
                     if (!bAutoSkipMainMenuLogin_uValue_str && !LoginFunctions_bHasOpenedLogin) {
@@ -918,11 +464,11 @@ UI_MESSAGE_RESULTS MainMenu::ProcessMessage(UIMessage& arMessage)
                         LoginFunctions::OnLoginFinished();
                     }
                 } else {
-                    uiMovie.Invoke(string_707);
+                    uiMovie.Invoke(str_ReturnToMainState);
                     ShowEngagementPrompt();
                 }
             } else if (data->fsData == MainMenu_LoadSaveListFinishedFS) {
-                uiMovie.Invoke(string_721);
+                uiMovie.Invoke(str_InitMenu);
                 OnMenuInit();
                 nsMainMenu_MenuReadyForInput = true;
                 if (!bAutoSkipMainMenuLogin_uValue_str && !LoginFunctions_bHasOpenedLogin) {
@@ -1058,22 +604,22 @@ struct RequestSink {
     virtual void Send(LoginRequest* request);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 struct ContextScope {
-    explicit ContextScope(uint32_t context) : old(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ContextScope() { etMemContextS_2 = old; }
+    explicit ContextScope(uint32_t context) : old(etMemContextS) { etMemContextS = context; }
+    ~ContextScope() { etMemContextS = old; }
     uint32_t old;
 };
-extern void* BSTSingletonSDMBase_pinstanceS_83;
+extern void* BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
 extern void* sMenuNewGameSoundFile_uValue_str;
 extern uint32_t uMenuPreESMAttenmB_uValue_str;
 extern bool LoadingMenu_bLoadingToNewGame_S;
-extern void* pMoviePlayer_2;
-extern void* BSTSingletonSDMBase_pinstanceS_35;
+extern void* pMoviePlayer;
+extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern bool MainMenu_AddonsMenuOpen;
-extern void* BSTSingletonSDMBase_pinstanceS_17;
-extern void* BSTSingletonSDMBase_pinstanceS_39;
-extern "C" const char string_2[];
+extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+extern void* BSTSingletonSDMBase_pinstanceS_MessageMenuManager;
+extern "C" const char str_empty[];
 extern uint16_t uMainMenuMusicFadeTimeMS_uValue_str;
 extern void* nsMainMenu_hMainMenuMusicHandle;
 extern void* sMainMenuMusic_uValue_str;
@@ -1081,10 +627,10 @@ extern void* nsMainMenu_strMainMenuMusicFilename;
 extern bool nsMainMenu_MusicCategoryApplied;
 extern uint16_t uMainMenuMusicAttnmB_uValue_str;
 extern uint16_t nsMainMenu_MainMusicAttenuation;
-extern void* BSTSingletonSDMBase_pinstanceS_256;
+extern void* BSTSingletonSDMBase_pinstanceS_BSPlatform;
 extern void* LoginFunctions_LoginObj;
-extern void* BSTSingletonSDMBase_pinstanceS_84;
-extern void* BSTSingletonSDMBase_pinstanceS_116;
+extern void* BSTSingletonSDMBase_pinstanceS_ControlMap;
+extern void* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
 
 void StartMenuBase_Call(MainMenu*, CallParams*);
 void MainMenu_CreateContinueConfirmation();
@@ -1130,7 +676,7 @@ void MainMenu_Call(MainMenu* menu, CallParams* params) {
         if (menu->b27b)
             menu->b27b = false;
         else
-            UISaveLoadManager_PerformSaveValidityChecks(BSTSingletonSDMBase_pinstanceS_83, MainMenu_CreateContinueConfirmation, 0);
+            UISaveLoadManager_PerformSaveValidityChecks(BSTSingletonSDMBase_pinstanceS_UISaveLoadManager, MainMenu_CreateContinueConfirmation, 0);
         break;
     case 1:
         MainMenu_NotifyMenuOfNewGame(menu);
@@ -1167,12 +713,12 @@ void MainMenu_Call(MainMenu* menu, CallParams* params) {
         menu->flags |= 0x400;
         IMenu_RefreshPlatform(menu);
         if (!menu->b279)
-            MoviePlayer_StopCurrentMovie(pMoviePlayer_2);
+            MoviePlayer_StopCurrentMovie(pMoviePlayer);
         break;
     case 53: {
         menu->b277 = true;
         menu->menuObject.Invoke("SetToCredits", 0, 0, 0);
-        void* queue = BSTSingletonSDMBase_pinstanceS_35;
+        void* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         UIMessageQueue_AddMessage(queue, InterfaceStrings_QCreditsMenu(), 1);
         break;
     }
@@ -1223,12 +769,12 @@ void MainMenu_Call(MainMenu* menu, CallParams* params) {
         while (!changed) {
             if (i >= 7)
                 break;
-            bool known = TESDataHandler_GetListFile(BSTSingletonSDMBase_pinstanceS_17, BSGameDataSystemUtility_GetDLCMasterFile(i)) != 0;
+            bool known = TESDataHandler_GetListFile(BSTSingletonSDMBase_pinstanceS_TESDataHandler, BSGameDataSystemUtility_GetDLCMasterFile(i)) != 0;
             ++i;
             if (BSSystemUtility_GetAdditionalContentIsInstalled(BSSystemUtility_QInstance(), i))
                 changed = !known ? true : changed;
         }        if (changed) {
-            MessageMenuManager_CreateYesNoMessage(BSTSingletonSDMBase_pinstanceS_39, string_2, "$ChangedDLC_ConfirmReset",
+            MessageMenuManager_CreateYesNoMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, "$ChangedDLC_ConfirmReset",
                           new nsMainMenu::DLCChanged_ConfirmResetCallback(menu), 0x14, false, false);
         }
         break;
@@ -1246,7 +792,7 @@ void MainMenu_Call(MainMenu* menu, CallParams* params) {
         nsMainMenu_MusicCategoryApplied = false;
         BSStringT_char_260_FixedLengthMemoryManagementPol_Set(&nsMainMenu_strMainMenuMusicFilename, sMainMenuMusic_uValue_str, 0);
         nsMainMenu_MainMusicAttenuation = uMainMenuMusicAttnmB_uValue_str;
-        BSPlatform_BSBethesdaPlatform_SubmitBizIntClientTrackingEvent(BSTSingletonSDMBase_pinstanceS_256, 0);
+        BSPlatform_BSBethesdaPlatform_SubmitBizIntClientTrackingEvent(BSTSingletonSDMBase_pinstanceS_BSPlatform, 0);
         break;
     case 62:
         LoginFunctions_InitLoginObject(&params->args[0], &params->args[1]);
@@ -1261,7 +807,7 @@ void MainMenu_Call(MainMenu* menu, CallParams* params) {
         break;
     case 48:
         if (Scaleform_GFx_Value_operator_eq(&params->args[params->argCount - 1], &LoginFunctions_LoginObj)) {
-            ControlMap_SetTextEntryMode(BSTSingletonSDMBase_pinstanceS_84, true);
+            ControlMap_SetTextEntryMode(BSTSingletonSDMBase_pinstanceS_ControlMap, true);
             uint32_t count = params->argCount;
             LoginRequest request;
             if (count >= 1 && params->args[0].GetType() == MovieValue::String)
@@ -1271,12 +817,12 @@ void MainMenu_Call(MainMenu* menu, CallParams* params) {
             request.size = 0x40;
             request.callback = LoginFunctions_VirtualKeyboardDone;
             request.id = 0x15e;
-            BSInputDeviceManager_QVkeyboard(BSTSingletonSDMBase_pinstanceS_116)->Send(&request);
+            BSInputDeviceManager_QVkeyboard(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)->Send(&request);
         }
         break;
     case 49:
         if (Scaleform_GFx_Value_operator_eq(&params->args[0], &LoginFunctions_LoginObj))
-            ControlMap_SetTextEntryMode(BSTSingletonSDMBase_pinstanceS_84, false);
+            ControlMap_SetTextEntryMode(BSTSingletonSDMBase_pinstanceS_ControlMap, false);
         break;
     case 50:
         if (Scaleform_GFx_Value_operator_eq(&params->args[3], &LoginFunctions_LoginObj))
@@ -1424,11 +970,11 @@ public:
 }  // namespace Scaleform
 
 // The thread's memory context.  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 // Files the thread's allocations under one memory context while it exists.  src: reasoned
 struct ScopedMemoryContext {
-    explicit ScopedMemoryContext(uint32_t context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() { etMemContextS_2 = previous; }
+    explicit ScopedMemoryContext(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() { etMemContextS = previous; }
 
     uint32_t previous;
 };
@@ -1437,7 +983,7 @@ struct ScopedMemoryContext {
 extern bool nsMainMenu_MenuReadyForInput;
 
 // The name of the movie function ("SetToLoading").  src: reasoned
-extern const char string_1042[];
+extern const char str_SetToLoading[];
 
 // The main menu.  src: RTTI
 class MainMenu {
@@ -1455,7 +1001,7 @@ void MainMenu::ShowLoading(bool loading)
     nsMainMenu_MenuReadyForInput = false;
     ScopedMemoryContext context(0x44);
     Scaleform::GFx::Value arg(loading);
-    menuObj.Invoke(string_1042, 0, &arg, 1);
+    menuObj.Invoke(str_SetToLoading, 0, &arg, 1);
 }
 }   // namespace ns_MainMenu_ShowLoading
 
@@ -1541,7 +1087,7 @@ public:
     bool CheckModsLoaded(bool everModded);
 };
 
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern uint32_t StartMenuBase_DLC_DataVersion;
 
 // src: PC_PDB_2019
@@ -1572,7 +1118,7 @@ void MainMenu::NotifyMenuOfNewGame()
     if (StartMenuBase_DLC_DataVersion >= 1) {
         Scaleform::GFx::Value message(GetMenuDifficultyLevel() == kDifficulty_TrueSurvival ? "$ConfirmNew_HC"
                                                                                            : "$ConfirmNew");
-        if (BSTSingletonSDMBase_pinstanceS_17 && BSTSingletonSDMBase_pinstanceS_17->CheckModsLoaded(false)) {
+        if (BSTSingletonSDMBase_pinstanceS_TESDataHandler && BSTSingletonSDMBase_pinstanceS_TESDataHandler->CheckModsLoaded(false)) {
             message = GetMenuDifficultyLevel() == kDifficulty_TrueSurvival ? "$ConfirmNew_HC_Mods" : "$ConfirmNew_Mods";
         }
         menuObj.Invoke("ConfirmNewGame", 0, &message, 1);
@@ -1647,15 +1193,15 @@ private:
 }
 
 enum MEM_CONTEXT { kMenuMemory = 0x42 };
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 class AutoMemContext {
 public:
-    explicit AutoMemContext(MEM_CONTEXT context) : previousContext(etMemContextS_2)
+    explicit AutoMemContext(MEM_CONTEXT context) : previousContext(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
-    ~AutoMemContext() { etMemContextS_2 = previousContext; }
+    ~AutoMemContext() { etMemContextS = previousContext; }
 
 private:
     MEM_CONTEXT previousContext;
@@ -1718,8 +1264,8 @@ namespace BSPlatform
 typedef std::function<void (BSPlatform::BNetResult, uint64_t, const char*)> BNetMessageCallback;
 typedef std::function<void (BSPlatform::BNetResult, uint64_t, const BSPlatform::BSExternalServerStatusInfo&)> BNetServerStatusCallback;
 
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
-extern void* BSTSingletonSDMBase_pinstanceS_256;
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
+extern void* BSTSingletonSDMBase_pinstanceS_BSPlatform;
 extern bool nsMainMenu_MenuReadyForInput;
 
 void LoginFunctions_MessageOfTheDayCallback(BSPlatform::BNetResult result, uint64_t id, const char* message);
@@ -1741,25 +1287,25 @@ public:
 
 void State::MainMenu_ShowMenu()
 {
-    uint32_t savedContext = etMemContextS_2;
-    etMemContextS_2 = 0x44;
+    uint32_t savedContext = etMemContextS;
+    etMemContextS = 0x44;
     nsMainMenu_MenuReadyForInput = true;
-    BSPlatform_BSBethesdaPlatform_GetMOTDAsync(BSTSingletonSDMBase_pinstanceS_256, BNetMessageCallback(LoginFunctions_MessageOfTheDayCallback));
-    BSPlatform_BSBethesdaPlatform_GetExternalServerStatusAsync(BSTSingletonSDMBase_pinstanceS_256, BNetServerStatusCallback(LoginFunctions_BnetServerStatusCallback));
+    BSPlatform_BSBethesdaPlatform_GetMOTDAsync(BSTSingletonSDMBase_pinstanceS_BSPlatform, BNetMessageCallback(LoginFunctions_MessageOfTheDayCallback));
+    BSPlatform_BSBethesdaPlatform_GetExternalServerStatusAsync(BSTSingletonSDMBase_pinstanceS_BSPlatform, BNetServerStatusCallback(LoginFunctions_BnetServerStatusCallback));
     Scaleform_GFx_Value_ObjectInterface_Invoke(owner, data, 0, "ReturnToMainState", 0, 0, (flags & 0x8f) == 0xa);
-    etMemContextS_2 = savedContext;
+    etMemContextS = savedContext;
 }
 }   // namespace ns_MainMenu_ShowMenu
 
 // @f4 0x1412a2c10
 namespace ns_MainMenu_InvokeSetAllowSkip {
-extern __declspec(thread) uint32_t etMemContextS_2;   // the thread's memory context
+extern __declspec(thread) uint32_t etMemContextS;   // the thread's memory context
 
 // Files the allocations of a scope under one memory context.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 
     uint32_t uiPrevious;
 };
@@ -1889,30 +1435,6 @@ void MainMenu::InvokeSetAllowSkip(bool aSkip, bool aSplash)
 #pragma push_macro("SF_INLINE")
 namespace ns_LoginFunctions_SteamAuthLoginCallback {
 // The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // MemoryManager::Allocate  src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
 #define SF_INLINE __forceinline
 
@@ -2073,7 +1595,7 @@ namespace BSPlatform {
 }
 
 // The platform singleton.  src: reasoned
-extern BSPlatform::BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_256;
+extern BSPlatform::BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_BSPlatform;
 // An empty message.  src: reasoned (points at an empty string)
 extern const char* sBNetDeveloperUsername_uValue_str;
 
@@ -2100,7 +1622,7 @@ void LoginFunctions::SteamAuthLoginCallback(int result)
     uint64_t ticketSize;
     BSSystemUtility::QInstance().GetEncryptedAppTicket(ticket, ticketSize);
     if (ticket && *ticket) {
-        if (BSTSingletonSDMBase_pinstanceS_256->LoginSteamAsync(ticket, ticketSize, LinkedLoginCallback) == (uint64_t)-1) {
+        if (BSTSingletonSDMBase_pinstanceS_BSPlatform->LoginSteamAsync(ticket, ticketSize, LinkedLoginCallback) == (uint64_t)-1) {
             LoginFunctions_ManagerObj.Invoke("OnLoginSuccess", 0, 0, 0);
         }
     } else {
@@ -2108,8 +1630,8 @@ void LoginFunctions::SteamAuthLoginCallback(int result)
         Scaleform::GFx::Value message(sBNetDeveloperUsername_uValue_str);
         LoginFunctions_LoginObj.Invoke("ShowLoginScreen", 0, &message, 1);
     }
-    BSTSingletonSDMBase_pinstanceS_256->GetMOTDAsync(MessageOfTheDayCallback);
-    BSTSingletonSDMBase_pinstanceS_256->GetExternalServerStatusAsync(BnetServerStatusCallback);
+    BSTSingletonSDMBase_pinstanceS_BSPlatform->GetMOTDAsync(MessageOfTheDayCallback);
+    BSTSingletonSDMBase_pinstanceS_BSPlatform->GetExternalServerStatusAsync(BnetServerStatusCallback);
 }
 }   // namespace ns_LoginFunctions_SteamAuthLoginCallback
 #pragma pop_macro("SF_INLINE")
@@ -2118,30 +1640,6 @@ void LoginFunctions::SteamAuthLoginCallback(int result)
 #pragma push_macro("SF_INLINE")
 namespace ns_LoginFunctions_PopulateEULA {
 // The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // MemoryManager::Allocate  src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
 #define SF_INLINE __forceinline
 
@@ -2370,7 +1868,7 @@ namespace BSPlatform {
     };
 }
 // The platform singleton.  src: PC_PDB_2019 (BSPlatform::BSBethesdaPlatform* pinstanceS)
-extern BSPlatform::BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_256;
+extern BSPlatform::BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_BSPlatform;
 
 // The login screens' functions.  src: PC_PDB_2019 (namespace name)
 namespace LoginFunctions {
@@ -2420,30 +1918,6 @@ void LoginFunctions::PopulateEULA()
 #pragma push_macro("SF_INLINE")
 namespace ns_LoginFunctions_InitLoginObject {
 // The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // MemoryManager::Allocate  src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
 #define SF_INLINE __forceinline
 
@@ -2810,7 +2284,7 @@ void BnetServerStatusCallback(BSPlatform::BNetResult aeResult, unsigned __int64 
 }   // namespace ns_LoginFunctions_BnetServerStatusCallback
 
 // @f4 0x1412a47a0
-namespace ns_lambda_a83b60c3_operator_call {
+namespace ns_MainMenu_lambda_a83b60c3_operator_call {
 namespace BSPlatform {
     enum BNetResult {
         kBNetSuccess = 0
@@ -2919,8 +2393,8 @@ extern SimpleArray<bool> LoginFunctions_DocsAcceptedA;
 extern bool LoginFunctions_bDoUnamePassLoginAfterEula;
 extern const char* LoginFunctions_strLastUsername;
 extern const char* LoginFunctions_strLastPassword;
-extern const char string_2[];
-extern BSPlatform::BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_256;
+extern const char str_empty[];
+extern BSPlatform::BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_BSPlatform;
 extern Scaleform::GFx::Value LoginFunctions_LoginObj;
 extern Scaleform::GFx::Value LoginFunctions_ManagerObj;
 
@@ -2961,13 +2435,13 @@ void LoginCallbackLambda::operator()(BSPlatform::BNetResult aeResult, void* apFo
         }
 
         if (LoginFunctions_bDoUnamePassLoginAfterEula) {
-            const char* user = LoginFunctions_strLastUsername ? LoginFunctions_strLastUsername : string_2;
-            const char* pass = LoginFunctions_strLastPassword ? LoginFunctions_strLastPassword : string_2;
+            const char* user = LoginFunctions_strLastUsername ? LoginFunctions_strLastUsername : str_empty;
+            const char* pass = LoginFunctions_strLastPassword ? LoginFunctions_strLastPassword : str_empty;
             LoginFunctions::AttemptLogin(user, pass);
             return;
         }
 
-        BSTSingletonSDMBase_pinstanceS_256->Logout();
+        BSTSingletonSDMBase_pinstanceS_BSPlatform->Logout();
         if (LoginFunctions_LoginObj.IsDefined()) {
             Scaleform::GFx::Value arg("$Logging you in...");
             LoginFunctions_LoginObj.Invoke("ShowSpinner", 0, &arg, 1);
@@ -2979,10 +2453,10 @@ void LoginCallbackLambda::operator()(BSPlatform::BNetResult aeResult, void* apFo
         LoginFunctions::ReturnToLoginAfterFailure(aeResult);
     }
 }
-}   // namespace ns_lambda_a83b60c3_operator_call
+}   // namespace ns_MainMenu_lambda_a83b60c3_operator_call
 
 // @f4 0x1412a4a10
-namespace ns_lambda_6d435926_operator_call {
+namespace ns_MainMenu_lambda_6d435926_operator_call {
 // src: PDB 1.10.155 0x1412a4a10 (function name, parameters and locals; class, struct, enumeration, enumerator, member,
 // method and layout of the stand-in types; untouched ranges are gaps named by their offset)
 
@@ -3175,12 +2649,189 @@ void lambda_6d4359260f667c5c02878b9918893e31::operator()(BSPlatform::BNetResult 
         LoginFunctions_LoginObj.Invoke("ShowNewAccountPage", 0, args, 2);
     }
 }
-}   // namespace ns_lambda_6d435926_operator_call
+}   // namespace ns_MainMenu_lambda_6d435926_operator_call
+
+// @f4 0x1412a5600
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BSStringUtilities_Split_MainMenu {
+// Source: disassembly of 0x1412a5600 + PC_PDB_2019 facts: pdb_function name, params and locals (ptokContext, buff),
+// pdb_class BSStringT<char,-1,DynamicMemoryManagementPol> layout; shared BSTArray.h / MemoryManager.h; map callee names.
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+
+// src: PC_PDB_2019 DynamicMemoryManagementPol<char,-1> (empty policy base)
+template <class T, int N>
+class DynamicMemoryManagementPol {
+protected:
+    // src: PC_PDB_2019 DynamicMemoryManagementPol<char,-1>::Allocate (map ?Allocate@?$DynamicMemoryManagementPol@D$0?0@@IEAA_K_KAEAPEAD@Z)
+    uint64_t Allocate(uint64_t auiSize, T*& apString);
+    // src: reasoned (the policy's release of a string block, the pair of PC_PDB_2019 DynamicMemoryManagementPol::Allocate)
+    void Free(T* apString) { MemoryManager::Instance().Deallocate(apString, false); }
+};
+
+// src: PC_PDB_2019 DynamicMemoryManagementPol<char,-1>::Allocate (map name of 0x140043110), body from its disassembly
+// @f4-second-body 0x140043110
+template <class T, int N>
+uint64_t DynamicMemoryManagementPol<T, N>::Allocate(uint64_t auiSize, T*& apString)
+{
+    if (auiSize > (uint64_t)N)
+        auiSize = (uint64_t)N;
+    apString = static_cast<T*>(MemoryManager::Instance().Allocate(auiSize, 0, false));
+    return apString ? auiSize : 0;
+}
+
+// src: PC_PDB_2019 BSStringT<char,-1,DynamicMemoryManagementPol> (bscore/bsstring.h:459, 16 bytes)
+template <class T, int N, template <class, int> class Pol>
+class BSStringT : public Pol<T, N> {
+public:
+    BSStringT(const T* apString) : pString(0), sLen(0), sMaxLen(0) { Set(apString, 0); }
+    BSStringT(BSStringT&& arString) : sLen(arString.sLen)
+    {
+        unsigned short usMaxLen = arString.sMaxLen;   // src: reasoned (the taken max length, held while the source is cleared) // Q14: source lengths cleared before the copy is stored, as the game does
+        arString.sLen = 0;
+        arString.sMaxLen = 0;
+        sMaxLen = usMaxLen;
+        T* pTemp = arString.pString;   // src: reasoned (the taken buffer, held while the source is cleared) // Q14: source pointer cleared before the copy is stored, as the game does
+        arString.pString = 0;
+        pString = pTemp;
+    }
+    ~BSStringT()
+    {
+        if (pString) {
+            this->Free(pString);
+            pString = 0;
+        }
+    }
+    bool Set(const T* apString, uint64_t auiLength);
+
+    T* pString;               // 0x00
+    unsigned short sLen;      // 0x08
+    unsigned short sMaxLen;   // 0x0a
+};
+
+// src: PC_PDB_2019 bscore/bstarray.h:255 (BSTArray<T, Allocator> : Allocator, BSTArrayBase; flag-only copy of BSTArray_inst.h)
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    uint32_t Add(T&& arItem)
+    {
+        uint32_t uiIndex = AddUninitialized(BSTArrayAllocatorFunctor<Allocator>(this), Allocator::QAllocSize(), sizeof(T));
+        new (static_cast<T*>(Allocator::QBuffer()) + uiIndex) T(static_cast<T&&>(arItem));
+        return uiIndex;
+    }
+    void Clear(bool abFreeMemory)
+    {
+        if (Allocator::QBuffer()) {
+            DestructItems(0, size);
+            if (abFreeMemory)
+                Allocator::Deallocate();
+            size = 0;
+        }
+    }
+
+private:
+    void DestructItems(uint32_t auiStartIndex, uint32_t auiCount)
+    {
+        if (auiCount) {
+            T* pItem = static_cast<T*>(Allocator::QBuffer()) + auiStartIndex;
+            for (uint32_t i = 0; i < auiCount; ++i, ++pItem)
+                pItem->~T();
+        }
+    }
+};
+
+// src: PC_PDB_2019 BSStringT<char,-1,DynamicMemoryManagementPol>::Set (map name of 0x140044040), body from its disassembly
+// @f4-second-body 0x140044040
+template <class T, int N, template <class, int> class Pol>
+bool BSStringT<T, N, Pol>::Set(const T* apString, uint64_t auiLength)
+{
+    uint64_t uiLen = apString ? strlen(apString) : 0;   // src: reasoned (length of the new text)
+    if (!auiLength)   // Q14: the length parameter reused as the wanted size, branch order as in the game
+        auiLength = uiLen + 1;
+    else
+        ++auiLength;
+    uint64_t uiSize = auiLength;   // src: reasoned (bytes wanted, the null included)
+    T* pOldString = pString;   // src: reasoned (the buffer before a reallocation, freed after the copy)
+    if (uiSize > sMaxLen) {
+        uint64_t uiAllocated = this->Allocate(uiSize, pString);   // src: reasoned (bytes the policy gave back)
+        sMaxLen = (unsigned short)(uiAllocated <= 0xffff ? uiAllocated : 0xffff);   // Q14: clamp written in the game's compare order
+        if (sMaxLen < uiSize)
+            uiSize = sMaxLen;
+    }
+    if (uiSize <= uiLen)
+        uiLen = uiSize - 1;
+    if (pString) {
+        if (apString) {
+            if (sMaxLen >= 1) {
+                uint64_t uiDestSize = sMaxLen < uiLen ? sMaxLen : uiLen;   // src: reasoned (the size passed to the copy)
+                if (apString + uiLen > pString && pString + uiDestSize > apString)
+                    memmove_s(pString, uiDestSize, apString, uiLen);
+                else
+                    memcpy_s(pString, uiDestSize, apString, uiLen);
+                pString[uiLen] = 0;
+                sLen = (unsigned short)(uiLen <= 0xffff ? uiLen : 0xffff);
+            } else {
+                sLen = 0;
+            }
+        } else if (uiSize) {
+            *pString = 0;
+            sLen = 0;
+        } else {
+            pString = 0;
+            sLen = 0;
+            sMaxLen = 0;
+        }
+        if (pOldString != pString && pOldString)
+            this->Free(pOldString);
+    }
+    return uiLen != 0;
+}
+
+typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;   // src: reasoned (short name for the PDB string type)
+
+extern "C" const char str_empty[];
+
+namespace BSStringUtilities {
+template <class String, class Allocator>
+void Split(const char* apString, const char* apSplitOn, BSTArray<String, Allocator>& arSplitStrings, bool abAllowEmptyFields);
+
+// src: PC_PDB_2019 0x1412a5600
+template <>
+void Split<BSString, BSTArrayHeapAllocator>(const char* apString, const char* apSplitOn, BSTArray<BSString, BSTArrayHeapAllocator>& arSplitStrings, bool abAllowEmptyFields)
+{
+    uint32_t uiLen = (uint32_t)strlen(apString) + 1;
+    MemoryManager::AutoScrapBuffer buff(uiLen, 8);
+    char* pBuffer = static_cast<char*>(buff.pPtr);
+    strcpy_s(pBuffer, uiLen, apString);
+    arSplitStrings.Clear(true);
+
+    if (abAllowEmptyFields && uiLen > 1 && apSplitOn && *apString == *apSplitOn)
+        arSplitStrings.Add(BSString(str_empty));
+
+    char* ptokContext = 0;
+    for (char* pToken = strtok_s(pBuffer, apSplitOn, &ptokContext); pToken; pToken = strtok_s(0, apSplitOn, &ptokContext)) {
+        arSplitStrings.Add(BSString(pToken));
+        if (abAllowEmptyFields) {
+            for (; *ptokContext && strchr(apSplitOn, *ptokContext); ++ptokContext) {
+                *ptokContext = 0;
+                arSplitStrings.Add(BSString(ptokContext));
+            }
+        }
+    }
+
+    if (abAllowEmptyFields && uiLen > 1 && strchr(apSplitOn, apString[uiLen - 2]))
+        arSplitStrings.Add(BSString(str_empty));
+}
+}
+}   // namespace ns_BSStringUtilities_Split_MainMenu
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x1412a6680
-namespace ns_std_Func_impl_dtor_MainMenu {
-extern uint8_t std_Func_impl_vftable_57[];
-extern uint8_t std_Func_base_vftable_15[];
+namespace ns_std_Func_impl_dtor_lambda_6d435926 {
+extern uint8_t std_Func_impl_vftable_lambda_6d435926[];
+extern uint8_t std_Func_base_vftable_BSPlatform_BNetResult_uint64_3[];
 
 namespace Scaleform
 {
@@ -3232,7 +2883,7 @@ struct BNetCallbackFuncBase
 
     ~BNetCallbackFuncBase()
     {
-        pVtable = std_Func_base_vftable_15;
+        pVtable = std_Func_base_vftable_BSPlatform_BNetResult_uint64_3;
     }
 };
 
@@ -3247,9 +2898,9 @@ struct MainMenuBNetCallbackFuncImpl : public BNetCallbackFuncBase
 // src: PC_PDB_2019 0x1412a6680
 MainMenuBNetCallbackFuncImpl::~MainMenuBNetCallbackFuncImpl()
 {
-    pVtable = std_Func_impl_vftable_57;
+    pVtable = std_Func_impl_vftable_lambda_6d435926;
 }
-}   // namespace ns_std_Func_impl_dtor_MainMenu
+}   // namespace ns_std_Func_impl_dtor_lambda_6d435926
 
 // @f4 0x1412a6bc0
 namespace ns_TMenuFactory_MainMenu_g_pMainMenuNameA_CreateMenu {
@@ -3284,12 +2935,12 @@ public:
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 

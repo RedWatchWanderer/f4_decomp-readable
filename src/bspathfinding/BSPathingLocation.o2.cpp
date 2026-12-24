@@ -1,120 +1,75 @@
 // Functions of bspathfinding/BSPathingLocation in the original source (src: PDB 1.10.155).
-#define BSSCRAPARRAY_SPECIAL_MEMBERS
-#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSTArray.h"
+#include <intrin.h>
+#include <stdint.h>
 #include "BSScrapArray.h"
 #include "NiPoint3.h"
-#include <new>
 
-// @f4 0x14248a5b0
-#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_BSPathingLocation_ResolveNavMeshInfoOnly {
-#define BSTARRAY_SPECIAL_MEMBERS
-#define BSSCRAPARRAY_SPECIAL_MEMBERS
+// @f4 0x142489790
+namespace ns_BSPathingLocation_GetNavMeshInfos {
+class ScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
+};
 
-class BSNavmeshBounds {
+void BSTArray_CopyTo_BSNavmeshInfo_BSPathingLocation(void* p);
+
+class Source {
 public:
-  struct NavMeshBoundsTriangle {
-    unsigned short indices[3];
-  };
-  NiPoint3 BoundingBoxMin, BoundingBoxMax;
-  NavMeshBoundsTriangle *pTriangles;
-  NiPoint3 *pVertices;
-  unsigned short uiNumTriangles, uiNumVertices;
-  BSNavmeshBounds() throw();  /* Q14: nonthrowing bounds and array operations */
-  ~BSNavmeshBounds() throw(); /* Q14: nonthrowing bounds and array operations */
-  bool IsPointInBounds(const NiPoint3 &) const
-      throw(); /* Q14: nonthrowing bounds and array operations */
+    bool Fill(ScrapArray* out);
+
+    void* pad0;
+    void* pad1;
+    void* item;
+    void* other;
 };
-class BSNavmeshInfo {
-public:
-  bool GetBounds(BSNavmeshBounds &) const throw(); /* Q14: nonthrowing bounds and array operations */
-};
-typedef const BSNavmeshInfo *Mesh;
-class MeshArray : public BSTArrayHeapAllocator, public BSTArrayBase {};
-class ScrapMeshArray : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-  explicit ScrapMeshArray(unsigned reserve) throw() {
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    InitialReserve(allocator, reserve, sizeof(Mesh));
-  }
-  ~ScrapMeshArray() throw() {
-    if (data) {
-      Deallocate();
-      size = 0;
+
+bool Source::Fill(ScrapArray* out)
+{
+    if (out->data) {
+        out->size = 0;
     }
-  }
-  Mesh &operator[](unsigned i) { return static_cast<Mesh *>(data)[i]; }
-  void Append(Mesh mesh) throw() {
-    unsigned index;
-    {
-      BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-      index = AddUninitialized(allocator, capacity, sizeof(Mesh));
-    }
-    if (index != UINT32_MAX)
-      new (&(*this)[index]) Mesh(mesh);
-  }
-  void RemoveAt(unsigned i) throw() {
-    unsigned following = size - i - 1;
-    unsigned count = following < 1 ? following : 1;
-    MoveItems(data, i, size - count, count, sizeof(Mesh));
-    --size;
-  }
-};
-extern bool BSTArray_CopyTo_BSPathingLocation(const MeshArray *,
-                          ScrapMeshArray &) throw(); /* Q14: nonthrowing bounds and array operations */
-class BSPathingCell;
-
-class BSPathingLocation {
-  NiPoint3 Location;
-  Mesh pNavMesh;
-  const MeshArray *pNavMeshes;
-  BSPathingCell *spCell;
-  unsigned short usTriangle;
-  unsigned char uiFlags, uiClientData;
-  void SetReachable(unsigned value) { uiFlags = (uiFlags & ~1u) | value; }
-  bool AreAllMeshesReachable() const throw(); /* Q14: nonthrowing bounds and array operations */
-public:
-  bool ResolveNavMeshInfoOnly();
-};
-
-// src: PC_PDB_2019 0x14248a5b0
-bool BSPathingLocation::ResolveNavMeshInfoOnly() {
-  bool result = false;
-  if ((uiFlags & 2u) <= 0 && (pNavMesh || pNavMeshes)) {
-    if (pNavMesh) {
-      result = true;
-    } else {
-      ScrapMeshArray allMeshes(pNavMeshes->size);
-      BSTArray_CopyTo_BSPathingLocation(pNavMeshes, allMeshes);
-      for (unsigned i = 0; i < allMeshes.size; ++i) {
-        Mesh mesh = allMeshes[i];
-        BSNavmeshBounds bounds;
-        if (mesh->GetBounds(bounds)) {
-          if (bounds.IsPointInBounds(Location)) {
-            if (allMeshes.data)
-              allMeshes.size = 0;
-            allMeshes.Append(mesh);
-          } else {
-            allMeshes.RemoveAt(i);
-            --i;
-          }
+    if (item) {
+        BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(out);
+        uint32_t index = out->AddUninitialized(functor, out->capacity, 8);
+        if (index != 0xffffffff) {
+            void** slot = (void**)((uint8_t*)out->data + (uint64_t)index * 8);
+            if (slot) {
+                *slot = item;
+            }
         }
-      }
-      if (allMeshes.size == 1) {
-        pNavMesh = allMeshes[0];
-        pNavMeshes = 0;
-        SetReachable(true);
-        result = true;
-      } else {
-        SetReachable(AreAllMeshesReachable());
-        result = (uiFlags & 1) != 0;
-      }
+    } else {
+        if (other) {
+            BSTArray_CopyTo_BSNavmeshInfo_BSPathingLocation(other);
+        }
     }
-  }
-  return result;
+    return out->size != 0;
 }
-}   // namespace ns_BSPathingLocation_ResolveNavMeshInfoOnly
-#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+}   // namespace ns_BSPathingLocation_GetNavMeshInfos
+
+// @f4 0x14248c1b0
+namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_SetAllocSize {
+// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
+class BSScrapArrayAllocator {
+public:
+    void* allocator;
+    void* data;
+    uint32_t capacity;
+    uint32_t unknown014;
+};
+
+// An array: the allocator, then the count.  src: modding community (BSTArray layout)
+class Array : public BSScrapArrayAllocator, public BSTArrayBase {
+public:
+    void BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_SetAllocSize(uint32_t count);
+};
+
+void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
+
+// Resizes to the count, growing through the allocator.
+void Array::BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_SetAllocSize(uint32_t count)
+{
+    uint32_t oldCapacity = capacity;
+    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 8);
+}
+}   // namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_SetAllocSize

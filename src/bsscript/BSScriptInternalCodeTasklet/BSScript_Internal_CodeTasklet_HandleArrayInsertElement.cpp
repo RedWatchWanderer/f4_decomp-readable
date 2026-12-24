@@ -67,7 +67,7 @@ class BSTArray : public Allocator, public BSTArrayBase {
 
 namespace BSScript {
 
-struct ScrapFrame_142775d60;
+struct ScrapFrame;
 class Stack;
 namespace Internal { class CodeTasklet; }
 
@@ -103,7 +103,7 @@ public:
 };
 
 class Variable {
-    friend struct ScrapFrame_142775d60;
+    friend struct ScrapFrame;
     friend class Internal::CodeTasklet;
 
 public:
@@ -222,13 +222,13 @@ public:
 
 }  // namespace BSScript
 
-struct CachedMessage_142775d60 {
+struct CachedMessage {
     const void* vtable;
     const void* captured;
     char textBuf[8];
 };
 
-struct InsCap_142775d60 {
+struct InsCap {
     unsigned int* pInsertIndex;
     unsigned int* pCount;
     const void* tasklet;
@@ -237,7 +237,7 @@ struct InsCap_142775d60 {
 namespace BSScript {
 
 #pragma pack(push, 1)
-struct ScrapTop_142775d60 {
+struct ScrapTop {
     unsigned int uiarrayElementCount;
     ByteCode::Argument arrayArg;
     Variable newItemVar;
@@ -249,14 +249,14 @@ struct ScrapTop_142775d60 {
 };
 #pragma pack(pop)
 
-struct ScrapFrame_142775d60 {
-    ScrapFrame_142775d60()
+struct ScrapFrame {
+    ScrapFrame()
     {
         top.arrayArg.Init();
         top.indexArg.Init();
         top.newItemArg.Init();
     }
-    ~ScrapFrame_142775d60()
+    ~ScrapFrame()
     {
         top.newItemVar.Cleanup();
         top.indexVar.Cleanup();
@@ -265,21 +265,21 @@ struct ScrapFrame_142775d60 {
         top.arrayArg.Destroy();
     }
 
-    ScrapTop_142775d60 top;
+    ScrapTop top;
     TypeInfo intType;
     Variable* parrayVar;
-    CachedMessage_142775d60 kMsg6;
-    CachedMessage_142775d60 kMsg2;
-    CachedMessage_142775d60 kMsg5;
-    CachedMessage_142775d60 kMsg3;
-    CachedMessage_142775d60 kMsg1;
-    CachedMessage_142775d60 kMsg4;
+    CachedMessage kMsg6;
+    CachedMessage kMsg2;
+    CachedMessage kMsg5;
+    CachedMessage kMsg3;
+    CachedMessage kMsg1;
+    CachedMessage kMsg4;
     const void* pCap1;
     const void* pCap6;
     const void* pCap2;
     const void* pCap3;
     Variable kTemp;
-    InsCap_142775d60 insCap;
+    InsCap insCap;
     unsigned __int64 pad68;
     char serrorText[0x400];
 };
@@ -321,12 +321,12 @@ extern const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_de09c78
 extern const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_f096702f_vftable[];
 extern const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_9685fa74_vftable[];
 
-#define POST_ERR_THIS_142775d60(kMsgField, pCapField, vtablePtr) do { (pCapField) = this; BSScript::ErrorLogger* pLogger = pkErrorLogger; ::new (&(kMsgField)) BSScript::ICachedErrorMessage(); (kMsgField).vtable = (vtablePtr); (kMsgField).captured = &(pCapField); ::new ((kMsgField).textBuf) BSFixedString(); pLogger->PostCachedError(*reinterpret_cast<BSScript::ICachedErrorMessage*>(&(kMsgField)), BSScript::ErrorLogger::kSeverityError); reinterpret_cast<BSFixedString*>((kMsgField).textBuf)->~BSFixedString(); reinterpret_cast<BSScript::ICachedErrorMessage*>(&(kMsgField))->ICachedErrorMessage::~ICachedErrorMessage(); } while (0)
+#define POST_ERR_THIS(kMsgField, pCapField, vtablePtr) do { (pCapField) = this; BSScript::ErrorLogger* pLogger = pkErrorLogger; ::new (&(kMsgField)) BSScript::ICachedErrorMessage(); (kMsgField).vtable = (vtablePtr); (kMsgField).captured = &(pCapField); ::new ((kMsgField).textBuf) BSFixedString(); pLogger->PostCachedError(*reinterpret_cast<BSScript::ICachedErrorMessage*>(&(kMsgField)), BSScript::ErrorLogger::kSeverityError); reinterpret_cast<BSFixedString*>((kMsgField).textBuf)->~BSFixedString(); reinterpret_cast<BSScript::ICachedErrorMessage*>(&(kMsgField))->ICachedErrorMessage::~ICachedErrorMessage(); } while (0)
 
 // src: PC_PDB_2019 0x142775d60
 void BSScript::Internal::CodeTasklet::HandleArrayInsertElement(BSBitReader& arArgStream)
 {
-    ScrapFrame_142775d60 f;
+    ScrapFrame f;
 
     bool bRead = (ByteCode::Argument::ReadBitStream(f.top.arrayArg, arArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0);
     bRead = (ByteCode::Argument::ReadBitStream(f.top.newItemArg, arArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0) && bRead;
@@ -341,7 +341,7 @@ void BSScript::Internal::CodeTasklet::HandleArrayInsertElement(BSBitReader& arAr
 
     f.intType.Init(TypeInfo::kInt);
     if (f.intType != f.top.indexVar.VarType) {
-        POST_ERR_THIS_142775d60(f.kMsg1, f.pCap1, BSScript_Internal_CachedErrorMessageImpl_lambda_b223b0b0_vftable);
+        POST_ERR_THIS(f.kMsg1, f.pCap1, BSScript_Internal_CachedErrorMessageImpl_lambda_b223b0b0_vftable);
         return;
     }
 
@@ -357,7 +357,7 @@ void BSScript::Internal::CodeTasklet::HandleArrayInsertElement(BSBitReader& arAr
         if (f.top.indexVar.VarType.GetRawType() == TypeInfo::kInt) {
             int iInsertIndex = static_cast<int>(f.top.indexVar.uiValue);
             if (iInsertIndex < 0) {
-                POST_ERR_THIS_142775d60(f.kMsg2, f.pCap2, BSScript_Internal_CachedErrorMessageImpl_lambda_de09c78a_vftable);
+                POST_ERR_THIS(f.kMsg2, f.pCap2, BSScript_Internal_CachedErrorMessageImpl_lambda_de09c78a_vftable);
                 return;
             }
             uiinsertIndex = static_cast<unsigned int>(iInsertIndex);
@@ -378,7 +378,7 @@ void BSScript::Internal::CodeTasklet::HandleArrayInsertElement(BSBitReader& arAr
             f.top.uiinsertIndex = uiinsertIndex;
             f.top.uiarrayElementCount = uiCount;
             if (uiCount >= 0x80) {
-                POST_ERR_THIS_142775d60(f.kMsg3, f.pCap3, BSScript_Internal_CachedErrorMessageImpl_lambda_f096702f_vftable);
+                POST_ERR_THIS(f.kMsg3, f.pCap3, BSScript_Internal_CachedErrorMessageImpl_lambda_f096702f_vftable);
             } else if (uiinsertIndex > uiCount) {
                 f.insCap.pInsertIndex = &f.top.uiinsertIndex;
                 f.insCap.pCount = &f.top.uiarrayElementCount;
@@ -422,6 +422,6 @@ void BSScript::Internal::CodeTasklet::HandleArrayInsertElement(BSBitReader& arAr
             reinterpret_cast<ICachedErrorMessage*>(&f.kMsg5)->ICachedErrorMessage::~ICachedErrorMessage();
         }
     } else {
-        POST_ERR_THIS_142775d60(f.kMsg6, f.pCap6, BSScript_Internal_CachedErrorMessageImpl_lambda_8f75d074_vftable);
+        POST_ERR_THIS(f.kMsg6, f.pCap6, BSScript_Internal_CachedErrorMessageImpl_lambda_8f75d074_vftable);
     }
 }

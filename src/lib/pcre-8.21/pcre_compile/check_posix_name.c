@@ -5,7 +5,7 @@ extern const unsigned char pcre_posix_name_lengths[];
 
 int strncmp_2(const char *, const char *, size_t);
 
-int check_posix_name_2(const unsigned char *ptr, int len)
+int check_posix_name(const unsigned char *ptr, int len)
 {
   const char *pn = pcre_posix_names;
   int yield = 0;

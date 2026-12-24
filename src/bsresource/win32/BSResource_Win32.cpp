@@ -1,9 +1,50 @@
 // Functions of bsresource/win32/BSResource_Win32 in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include <string.h>
+#include <stdint.h>
 #include <intrin.h>
 #include <windows.h>
 #include "BSTArray.h"
-#include <stdint.h>
+
+// @f4 0x141b87fa0
+namespace ns_BSResource_GetModulePath {
+extern "C" __declspec(dllimport) unsigned long __stdcall GetModuleFileNameA(void* module, char* fileName, unsigned long size);
+
+// Per-thread cache of the executable's directory.
+extern __declspec(thread) char pexePath[0x104];
+
+struct PathPart
+{
+    char buffer[0x108];
+    const char* data;
+    uint16_t length;
+    uint16_t unk112;
+
+    PathPart() : data(0), length(0), unk112(0) {}
+
+    uint32_t GetLength() const
+    {
+        if (length == 0xffff)
+            return static_cast<uint32_t>(strlen(data));
+        return length;
+    }
+};
+
+void FilePathUtilities_SplitPath(const char* path, PathPart& directory, PathPart& fileName);
+
+void BSResource_GetModulePath(char* buffer, uint32_t size)
+{
+    if (pexePath[0] == 0)
+    {
+        PathPart directory;
+        PathPart fileName;
+        GetModuleFileNameA(0, pexePath, 0x104);
+        FilePathUtilities_SplitPath(pexePath, directory, fileName);
+        pexePath[static_cast<size_t>(directory.GetLength()) + 1] = 0;
+    }
+    strcpy_s(buffer, size, pexePath);
+}
+}   // namespace ns_BSResource_GetModulePath
 
 // @f4 0x141b88090
 namespace ns_BSResource_QPathSeparator {
@@ -22,12 +63,12 @@ struct Manager {
     void* current;  // 20
 };
 
-extern Manager* BSTSingletonSDMBase_pinstanceS_342;
+extern Manager* BSTSingletonSDMBase_pinstanceS_DefaultLocationData;
 
 // src: reasoned; copies the global manager current pointer into *result. Name unknown.
 void BSResource_GetCacheDrive(void** result)
 {
-    *result = BSTSingletonSDMBase_pinstanceS_342->current;
+    *result = BSTSingletonSDMBase_pinstanceS_DefaultLocationData->current;
 }
 }   // namespace ns_BSResource_GetCacheDrive
 
@@ -46,40 +87,40 @@ struct Holder
     BSResource::Location* second;   // 0x18
 };
 
-extern Holder* BSTSingletonSDMBase_pinstanceS_342;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_212;
+extern Holder* BSTSingletonSDMBase_pinstanceS_DefaultLocationData;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_DefaultLocationData;
 
 Holder* BSResource_DefaultLocationData_ctor(void* arg);
 
 void BSResource_Private_RegisterDefaultLocations()
 {
-    Holder* holder = BSTSingletonSDMBase_pinstanceS_342;
+    Holder* holder = BSTSingletonSDMBase_pinstanceS_DefaultLocationData;
     if (!holder)
     {
-        holder = BSResource_DefaultLocationData_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_212);
-        BSTSingletonSDMBase_pinstanceS_342 = holder;
+        holder = BSResource_DefaultLocationData_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_DefaultLocationData);
+        BSTSingletonSDMBase_pinstanceS_DefaultLocationData = holder;
     }
     BSResource::RegisterLocation(holder->first, 0x100);
-    BSResource::RegisterLocation(BSTSingletonSDMBase_pinstanceS_342->second, 0x100);
+    BSResource::RegisterLocation(BSTSingletonSDMBase_pinstanceS_DefaultLocationData->second, 0x100);
 }
 }   // namespace ns_BSResource_Private_RegisterDefaultLocations
 
 // @f4 0x141b88110
 namespace ns_BSResource_Private_UnregisterDefaultLocations {
 extern "C" void BSResource_UnregisterLocation(void* self);
-extern "C" void* BSTSingletonSDMBase_pinstanceS_342;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_DefaultLocationData;
 
 extern "C" void BSResource_Private_UnregisterDefaultLocations()
 {
-    void* obj = BSTSingletonSDMBase_pinstanceS_342;
+    void* obj = BSTSingletonSDMBase_pinstanceS_DefaultLocationData;
     BSResource_UnregisterLocation(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(obj) + 0x18));
-    obj = BSTSingletonSDMBase_pinstanceS_342;
+    obj = BSTSingletonSDMBase_pinstanceS_DefaultLocationData;
     BSResource_UnregisterLocation(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(obj) + 0x10));
-    obj = BSTSingletonSDMBase_pinstanceS_342;
+    obj = BSTSingletonSDMBase_pinstanceS_DefaultLocationData;
     if (obj != nullptr) {
         void** vtable = *reinterpret_cast<void***>(obj);
         reinterpret_cast<void(*)(void*, void*)>(vtable[0])(obj, nullptr);
-        BSTSingletonSDMBase_pinstanceS_342 = nullptr;
+        BSTSingletonSDMBase_pinstanceS_DefaultLocationData = nullptr;
     }
 }
 }   // namespace ns_BSResource_Private_UnregisterDefaultLocations
@@ -88,7 +129,7 @@ extern "C" void BSResource_Private_UnregisterDefaultLocations()
 namespace ns_BSResource_DefaultLocationData_ctor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-extern void* BSTSingletonSDMBase_pinstanceS_342;
+extern void* BSTSingletonSDMBase_pinstanceS_DefaultLocationData;
 extern const void* const BSResource_DefaultLocationData_vftable[];
 extern const void* const BSResource_LooseFileLocation_vftable[];
 
@@ -148,11 +189,11 @@ BSResource::A0x88e34fa2::DefaultLocationData::DefaultLocationData()
     if (base)
     {
         base = (uint8_t*)base - 8;
-        BSTSingletonSDMBase_pinstanceS_342 = base;
+        BSTSingletonSDMBase_pinstanceS_DefaultLocationData = base;
     }
     else
     {
-        BSTSingletonSDMBase_pinstanceS_342 = 0;
+        BSTSingletonSDMBase_pinstanceS_DefaultLocationData = 0;
     }
 
     modulePath = 0;
@@ -223,7 +264,7 @@ BSResource::A0x88e34fa2::DefaultLocationData::DefaultLocationData()
 }   // namespace ns_BSResource_DefaultLocationData_ctor
 
 // @f4 0x141b883a0
-namespace ns_BSResource_LooseFileLocation_ctor_char_u_int_bool {
+namespace ns_BSResource_LooseFileLocation_ctor_uint {
 extern "C" void* BSResource_LooseFileLocation_vftable;
 extern "C" void BSFixedString_ctor_char(void* self);
 
@@ -236,7 +277,7 @@ struct LooseFileLocation {
     uint8_t unk1c;
 };
 
-extern "C" LooseFileLocation* BSResource_LooseFileLocation_ctor_char_u_int_bool(LooseFileLocation* self, uint32_t a2, uint32_t a3, uint8_t a4)
+extern "C" LooseFileLocation* BSResource_LooseFileLocation_ctor_uint(LooseFileLocation* self, uint32_t a2, uint32_t a3, uint8_t a4)
 {
     self->unk08 = 0;
     self->vtable = &BSResource_LooseFileLocation_vftable;
@@ -245,12 +286,12 @@ extern "C" LooseFileLocation* BSResource_LooseFileLocation_ctor_char_u_int_bool(
     self->unk1c = a4;
     return self;
 }
-}   // namespace ns_BSResource_LooseFileLocation_ctor_char_u_int_bool
+}   // namespace ns_BSResource_LooseFileLocation_ctor_uint
 
 // @f4 0x141b88420
 namespace ns_BSResource_DefaultLocationData_dtor {
 extern "C" void* BSResource_DefaultLocationData_vftable;
-extern "C" void* BSTSingletonSDMBase_pinstanceS_342;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_DefaultLocationData;
 
 struct Cls {
     void* vtable;
@@ -275,7 +316,7 @@ extern "C" void BSResource_DefaultLocationData_dtor(Cls* self)
         void** vt = *reinterpret_cast<void***>(self->ptr20);
         reinterpret_cast<void(*)(void*, int)>(vt[0])(self->ptr20, 1);
     }
-    BSTSingletonSDMBase_pinstanceS_342 = nullptr;
+    BSTSingletonSDMBase_pinstanceS_DefaultLocationData = nullptr;
 }
 }   // namespace ns_BSResource_DefaultLocationData_dtor
 
@@ -283,54 +324,54 @@ extern "C" void BSResource_DefaultLocationData_dtor(Cls* self)
 namespace ns_BSResource_DefaultLocationData_scalar_deleting_dtor {
 // Reference: saved FNV niobbroot.cpp owned-polymorphic-child deleting destructor. Target adds three owned children and singleton reset.
 struct Child {virtual ~Child();};
-struct MemoryManager {void MemoryManager_UpdateInitState(int*);void Deallocate(void*,bool);};extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;extern void* BSTSingletonSDMBase_pinstanceS_342;
+struct MemoryManager {void MemoryManager_UpdateInitState(int*);void Deallocate(void*,bool);};extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;extern void* BSTSingletonSDMBase_pinstanceS_DefaultLocationData;
 extern const unsigned char BSResource_DefaultLocationData_vftable[];
 namespace BSResource {
 // src: RTTI DefaultLocationData in anonymous namespace under BSResource. Explicit ABI view avoids assigning a new anonymous-namespace hash.
 struct DefaultLocationData {const void* vtable;void* field8;Child* first;Child* second;Child* third;DefaultLocationData* BSResource_DefaultLocationData_scalar_deleting_dtor(unsigned);};
-DefaultLocationData* DefaultLocationData::BSResource_DefaultLocationData_scalar_deleting_dtor(unsigned flags){vtable=BSResource_DefaultLocationData_vftable;delete first;delete second;delete third;BSTSingletonSDMBase_pinstanceS_342=0;if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.Deallocate(this,false);}return this;}
+DefaultLocationData* DefaultLocationData::BSResource_DefaultLocationData_scalar_deleting_dtor(unsigned flags){vtable=BSResource_DefaultLocationData_vftable;delete first;delete second;delete third;BSTSingletonSDMBase_pinstanceS_DefaultLocationData=0;if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.Deallocate(this,false);}return this;}
 }
 }   // namespace ns_BSResource_DefaultLocationData_scalar_deleting_dtor
 
 // @f4 0x141b88550
-namespace ns_BSTSingletonSDM_InitSDM_BSResource_Win32 {
-extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_212[];
-extern void* BSTSingletonSDMBase_pinstanceS_342;
+namespace ns_BSTSingletonSDM_InitSDM_DefaultLocationData {
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_DefaultLocationData[];
+extern void* BSTSingletonSDMBase_pinstanceS_DefaultLocationData;
 void* BSResource_DefaultLocationData_ctor(void*);
 
-void BSTSingletonSDM_InitSDM_BSResource_Win32()
+void BSTSingletonSDM_InitSDM_DefaultLocationData()
 {
-    if (BSTSingletonSDMBase_pinstanceS_342 == 0)
+    if (BSTSingletonSDMBase_pinstanceS_DefaultLocationData == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_342 = BSResource_DefaultLocationData_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_212);
+        BSTSingletonSDMBase_pinstanceS_DefaultLocationData = BSResource_DefaultLocationData_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_DefaultLocationData);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_BSResource_Win32
+}   // namespace ns_BSTSingletonSDM_InitSDM_DefaultLocationData
 
 // @f4 0x141b88580
-namespace ns_BSTSingletonSDMBase_InitSDM_BSResource_Win32 {
-extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_212[];
-extern void* BSTSingletonSDMBase_pinstanceS_342;
+namespace ns_BSTSingletonSDMBase_InitSDM_DefaultLocationData {
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_DefaultLocationData[];
+extern void* BSTSingletonSDMBase_pinstanceS_DefaultLocationData;
 void* BSResource_DefaultLocationData_ctor(void*);
 
-void BSTSingletonSDMBase_InitSDM_BSResource_Win32()
+void BSTSingletonSDMBase_InitSDM_DefaultLocationData()
 {
-    if (BSTSingletonSDMBase_pinstanceS_342 == 0)
+    if (BSTSingletonSDMBase_pinstanceS_DefaultLocationData == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_342 = BSResource_DefaultLocationData_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_212);
+        BSTSingletonSDMBase_pinstanceS_DefaultLocationData = BSResource_DefaultLocationData_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_DefaultLocationData);
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_BSResource_Win32
+}   // namespace ns_BSTSingletonSDMBase_InitSDM_DefaultLocationData
 
 // @f4 0x141b885b0
-namespace ns_BSTSingletonSDM_KillSDM_BSResource_Win32 {
+namespace ns_BSTSingletonSDM_KillSDM_DefaultLocationData {
 // BSResource::`anonymous_namespace'::DefaultLocationData: the singleton object (destroyed through its virtual destructor).
 class BSResource_Anonymous_namespace_DefaultLocationData {
 public:
     virtual ~BSResource_Anonymous_namespace_DefaultLocationData();
 };
 
-extern BSResource_Anonymous_namespace_DefaultLocationData* BSTSingletonSDMBase_pinstanceS_342_global;  // the singleton, constructed in a static buffer
+extern BSResource_Anonymous_namespace_DefaultLocationData* BSTSingletonSDMBase_pinstanceS_DefaultLocationData_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<BSResource::`anonymous_namespace'::DefaultLocationData,BSTSingletonSDMOpStaticBuffer>
 struct BSResource_Anonymous_namespace_DefaultLocationDataSDM {
@@ -341,22 +382,22 @@ struct BSResource_Anonymous_namespace_DefaultLocationDataSDM {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSResource_Anonymous_namespace_DefaultLocationDataSDM::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_342_global) {
-        BSTSingletonSDMBase_pinstanceS_342_global->~BSResource_Anonymous_namespace_DefaultLocationData();
-        BSTSingletonSDMBase_pinstanceS_342_global = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_DefaultLocationData_global) {
+        BSTSingletonSDMBase_pinstanceS_DefaultLocationData_global->~BSResource_Anonymous_namespace_DefaultLocationData();
+        BSTSingletonSDMBase_pinstanceS_DefaultLocationData_global = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDM_KillSDM_BSResource_Win32
+}   // namespace ns_BSTSingletonSDM_KillSDM_DefaultLocationData
 
 // @f4 0x141b885e0
-namespace ns_BSTSingletonSDMBase_KillSDM_BSResource_Win32 {
+namespace ns_BSTSingletonSDMBase_KillSDM_DefaultLocationData {
 // BSResource::`anonymous_namespace'::DefaultLocationData: the singleton object (destroyed through its virtual destructor).
 class BSResource_Anonymous_namespace_DefaultLocationData {
 public:
     virtual ~BSResource_Anonymous_namespace_DefaultLocationData();
 };
 
-extern BSResource_Anonymous_namespace_DefaultLocationData* BSTSingletonSDMBase_pinstanceS_342_global;  // the singleton, constructed in a static buffer
+extern BSResource_Anonymous_namespace_DefaultLocationData* BSTSingletonSDMBase_pinstanceS_DefaultLocationData_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSResource::`anonymous_namespace'::DefaultLocationData,BSTSingletonSDMOpStaticBuffer<BSResource::`anonymous_namespace'::DefaultLocationData>>>
 struct BSResource_Anonymous_namespace_DefaultLocationDataSDMBase {
@@ -367,9 +408,9 @@ struct BSResource_Anonymous_namespace_DefaultLocationDataSDMBase {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSResource_Anonymous_namespace_DefaultLocationDataSDMBase::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_342_global) {
-        BSTSingletonSDMBase_pinstanceS_342_global->~BSResource_Anonymous_namespace_DefaultLocationData();
-        BSTSingletonSDMBase_pinstanceS_342_global = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_DefaultLocationData_global) {
+        BSTSingletonSDMBase_pinstanceS_DefaultLocationData_global->~BSResource_Anonymous_namespace_DefaultLocationData();
+        BSTSingletonSDMBase_pinstanceS_DefaultLocationData_global = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_BSResource_Win32
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_DefaultLocationData

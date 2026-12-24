@@ -591,8 +591,8 @@ extern ObjectRefHandle Workshop_hSnappedReference; // snapped target ref handle
 extern Workshop::PlacementItemData Workshop_CurrentPlacementItemData;
 extern unsigned int Workshop_MovingStackedItemsA_iSize;
 extern DirectX::XMVECTORF32 vBS2HkScaleSC_Workshop;          // vBS2HkScaleSC
-extern COL_LAYER enavCutLayer_Workshop;       // enavCutLayer
-extern bool bwasInvalid_Workshop;            // bwasInvalid
+extern COL_LAYER enavCutLayer;       // enavCutLayer
+extern bool bwasInvalid;            // bwasInvalid
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
 extern float appTimer_fDelta;           // frame delta time
 extern NiPointer<PlayerCharacter> pPlayer;
@@ -1278,7 +1278,7 @@ template <class T, class TAlloc>
 unsigned int AddUnique(BSTArray<T, TAlloc>& arArray, const T& arItem);
 
 // Functions defined elsewhere
-extern "C" bool BSTArray_CopyTo_BSTArray_TESObjectREFR_BSTArrayHeapAllocator(const BSTArray<TESObjectREFR*, BSTArrayHeapAllocator>* apSrc, BSTArray<TESObjectREFR*, BSTArrayHeapAllocator>* apDst);
+extern "C" bool BSTArray_CopyTo_TESObjectREFR(const BSTArray<TESObjectREFR*, BSTArrayHeapAllocator>* apSrc, BSTArray<TESObjectREFR*, BSTArrayHeapAllocator>* apDst);
 extern "C" void BSTObjectArena_ForEach_lambda_93215e38(const RefArena* apArena, TESObjectREFR*** apOut);
 inline BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(const BSTSmartPointer& arOther) : pPtr(arOther.pPtr)
 {
@@ -1315,8 +1315,8 @@ inline const BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveR
   return *this;
 }
 extern "C" NiCamera* Main_WorldRootCamera();
-extern "C" void SetVATShaderColor_VS_COLOR(int aColorIndex);
-extern "C" void SetHightlightedItem_NiAVObject(NiAVObject* apObj);
+extern "C" void SetVATShaderColor(int aColorIndex);
+extern "C" void SetHightlightedItem(NiAVObject* apObj);
 
 class ExtraDataList
 {
@@ -1345,7 +1345,7 @@ public:
 };
 typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> RefHandleInterface;
 
-struct Lambda_14022b290
+struct Lambda
 {
   bhkWorld** ppWorld;
 };
@@ -1441,7 +1441,7 @@ namespace Workshop
       CeilingHeight = arRhs.CeilingHeight;
       pCeilingRef = arRhs.pCeilingRef;
       CeilingBody = arRhs.CeilingBody;
-      BSTArray_CopyTo_BSTArray_TESObjectREFR_BSTArrayHeapAllocator(&arRhs.SupportingRefsA, &SupportingRefsA);
+      BSTArray_CopyTo_TESObjectREFR(&arRhs.SupportingRefsA, &SupportingRefsA);
       return *this;
     }
     bool ClampToGround(const PlacementItemData& arItemData, NiPoint3& arLoc, bool abFlag);
@@ -1876,10 +1876,10 @@ namespace TESHavokUtilities
 }
 
 extern "C" bool BSVisit_TraverseScenegraphNPCollision_lambda_e42b014b(NiAVObject* apObj, unsigned int** appCount);
-extern "C" NiPoint3* HK2NI_NiPoint3_hkVector4f(NiPoint3* apOut, const hkVector4f* apIn);
+extern "C" NiPoint3* HK2NI_NiPoint3(NiPoint3* apOut, const hkVector4f* apIn);
 void ComputeBodyTransf(NiAVObject* apObj, const NiTransform& arTransf, const bhkNPCollisionObject& arCol, hkTransformf& arOut);
 bool getBestFitPlane(unsigned int auiCount, const float* apPoints, unsigned int auiStride, const float* apWeights, unsigned int auiWeightStride, float* apPlaneOut);
-extern "C" void hkVector4f_setTransformedPos_hkTransformf_hkVector4f(hkVector4f* apOut, const hkTransformf* apTransf, const hkVector4f* apIn);
+extern "C" void hkVector4f_setTransformedPos_hkTransformf(hkVector4f* apOut, const hkTransformf* apTransf, const hkVector4f* apIn);
 extern "C" unsigned int* bhkNPCollisionObject_GetCollisionFilterInfo(const bhkNPCollisionObject* apCol, unsigned int* apOut);
 
 namespace Workshop
@@ -2072,7 +2072,7 @@ bool Workshop::CastSelection(const ContextData& arContext, const PlacementItemDa
 
     for (unsigned int i = 0; i < 4; ++i) {
       hkVector4f rayStart;
-      hkVector4f_setTransformedPos_hkTransformf_hkVector4f(&rayStart, &bodyTransf, &corners[i]);
+      hkVector4f_setTransformedPos_hkTransformf(&rayStart, &bodyTransf, &corners[i]);
       rayStart.m_quad = _mm_add_ps(rayStart.m_quad, pullBack.m_quad);
       hkVector4f rayEnd;
       rayEnd.m_quad = _mm_add_ps(rayStart.m_quad, castDir.m_quad);
@@ -2279,7 +2279,7 @@ bool Workshop::CastSelection(const ContextData& arContext, const PlacementItemDa
       hkVector4f offsetHK;
       offsetHK.m_quad = _mm_mul_ps(_mm_set_ps1(scale), arCastVec.m_quad);
       NiPoint3 offsetBS;
-      HK2NI_NiPoint3_hkVector4f(&offsetBS, &offsetHK);
+      HK2NI_NiPoint3(&offsetBS, &offsetHK);
       arLoc.x += offsetBS.x;
       arLoc.y += offsetBS.y;
       arLoc.z += offsetBS.z;
@@ -2486,7 +2486,7 @@ void Workshop::Update(const ContextData& arContext)
 
       bhkWorld* pw = arContext.pParentCell ? arContext.pParentCell->GetHavokWorld() : nullptr;
       if (pw) {
-        Lambda_14022b290 visitor = { &pw };
+        Lambda visitor = { &pw };
         BSVisit::TraverseScenegraphNPCollision(p3D, visitor);
       }
 
@@ -2960,12 +2960,12 @@ void Workshop::Update(const ContextData& arContext)
           hknpWorkshopIntersectCollector intersectCollector(*pbsWorld, ignoreIntersectRefsA, Workshop_CurrentPlacementItemData.SinkDepth > 0.0f, &ignoreBodiesA);
 
           for (bhkNPCollisionObject* pCol : Workshop_CurrentPlacementItemData.BodyA) {
-            if (static_cast<int>(enavCutLayer_Workshop) == 0)
-              GetNavcutCollisionLayer(enavCutLayer_Workshop);
+            if (static_cast<int>(enavCutLayer) == 0)
+              GetNavcutCollisionLayer(enavCutLayer);
             if (!pCol || !pCol->GetBody())
               continue;
             unsigned int layer = pCol->GetBody()->getCollisionLayer();
-            if (layer == 0x1f || layer == static_cast<unsigned int>(enavCutLayer_Workshop))
+            if (layer == 0x1f || layer == static_cast<unsigned int>(enavCutLayer))
               continue;
 
             intersectCollector.reset();
@@ -3057,20 +3057,20 @@ void Workshop::Update(const ContextData& arContext)
       Workshop_bSplineIntersecting = CheckSplineIntersections(arContext, *spworkshop, spfirst, splast);
       if (!IsSplineValid(spworkshopItem) && Workshop_InternalPlacementStatus != 2) {
         VatsEffectControl::Disable(true);
-        SetVATShaderColor_VS_COLOR(3);
-        SetHightlightedItem_NiAVObject(spworkshopItem->Get3D());
-        bwasInvalid_Workshop = true;
-      } else if (bwasInvalid_Workshop) {
-        bwasInvalid_Workshop = false;
+        SetVATShaderColor(3);
+        SetHightlightedItem(spworkshopItem->Get3D());
+        bwasInvalid = true;
+      } else if (bwasInvalid) {
+        bwasInvalid = false;
         VatsEffectControl::Disable(true);
-        SetVATShaderColor_VS_COLOR(2);
+        SetVATShaderColor(2);
         HighlightPowerConnections(spworkshopItem->pParentCell);
       }
     }
     if (bUpdateHighlight) {
-      SetVATShaderColor_VS_COLOR(bValid ? 1 : 3);
+      SetVATShaderColor(bValid ? 1 : 3);
       if (VatsEffectControl_Targets_iSize <= 0)
-        SetHightlightedItem_NiAVObject(spworkshopItem->Get3D());
+        SetHightlightedItem(spworkshopItem->Get3D());
     }
   }
 

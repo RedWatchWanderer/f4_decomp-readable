@@ -3,7 +3,7 @@
 #include <math.h>
 
 // @f4 0x141baad10
-namespace ns_NiPlane_ctor_NiPoint3_NiPoint3_NiPoint3 {
+namespace ns_NiPlane_ctor_NiPoint3_2 {
 class NiPoint3 {
 public:
     float x, y, z;
@@ -55,4 +55,4 @@ NiPlane::NiPlane(const NiPoint3& kP0, const NiPoint3& kP1, const NiPoint3& kP2)
     m_kNormal = edge0.UnitCross(edge1);
     m_fConstant = m_kNormal.Dot(kP0);
 }
-}   // namespace ns_NiPlane_ctor_NiPoint3_NiPoint3_NiPoint3
+}   // namespace ns_NiPlane_ctor_NiPoint3_2

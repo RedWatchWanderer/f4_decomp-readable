@@ -14,7 +14,7 @@ void cleanupLoadedObjecthknpVehicleDefaultBrakeWheelBrakingProperties() {
 namespace ns_finishLoadedObjecthknpVehicleDefaultBrake {
 extern uint8_t hknpVehicleDefaultBrake_vftable;
 
-void finishLoadedObjecthknpVehicleDefaultBrake_hknpVehicleDefaultBrakeReflection(void* p)
+void finishLoadedObjecthknpVehicleDefaultBrake(void* p)
 {
     if (p != nullptr)
     {
@@ -33,7 +33,7 @@ struct Object
 };
 
 
-void cleanupLoadedObjecthknpVehicleDefaultBrake_hknpVehicleDefaultBrakeReflection(Object* apArg1)
+void cleanupLoadedObjecthknpVehicleDefaultBrake(Object* apArg1)
 {
     apArg1->vf0(0);
 }
@@ -43,7 +43,7 @@ void cleanupLoadedObjecthknpVehicleDefaultBrake_hknpVehicleDefaultBrakeReflectio
 namespace ns_getVtablehknpVehicleDefaultBrake {
 extern unsigned char hknpVehicleDefaultBrake_vftable[];
 
-void* getVtablehknpVehicleDefaultBrake_hknpVehicleDefaultBrakeReflection()
+void* getVtablehknpVehicleDefaultBrake()
 {
     return hknpVehicleDefaultBrake_vftable;
 }
@@ -57,17 +57,17 @@ void hkArrayUtil_destruct_hknpVehicleDefaultBrake_WheelBrakingProperties() {
 }   // namespace ns_hkArrayUtil_destruct_hknpVehicleDefaultBrake_WheelBrakingProperties
 
 // @f4 0x141e08350
-namespace ns_hkArray_ctor_hknpVehicleDefaultBrakeReflection {
+namespace ns_hkArray_ctor_hknpVehicleDefaultBrake {
 struct Obj
 {
-    void* hkArray_ctor_hknpVehicleDefaultBrakeReflection();
+    void* hkArray_ctor_hknpVehicleDefaultBrake();
 };
 
-void* Obj::hkArray_ctor_hknpVehicleDefaultBrakeReflection()
+void* Obj::hkArray_ctor_hknpVehicleDefaultBrake()
 {
     return this;
 }
-}   // namespace ns_hkArray_ctor_hknpVehicleDefaultBrakeReflection
+}   // namespace ns_hkArray_ctor_hknpVehicleDefaultBrake
 
 // @f4 0x141e08360
 namespace ns_hkArrayBase_hknpVehicleDefaultBrake_WheelBrakingProperties_ctor {
@@ -119,7 +119,7 @@ Object* hknpVehicleDefaultBrake_ctor(Object* apArg1)
 }   // namespace ns_hknpVehicleDefaultBrake_ctor
 
 // @f4 0x141e08390
-namespace ns_hkArray_dtor_hknpVehicleDefaultBrakeReflection {
+namespace ns_hkArray_dtor_hknpVehicleDefaultBrake {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x141e08390)
 
 struct hkMemoryAllocator {
@@ -154,7 +154,7 @@ struct hkArray {
 };
 
 template struct hkArray<Elem>;
-}   // namespace ns_hkArray_dtor_hknpVehicleDefaultBrakeReflection
+}   // namespace ns_hkArray_dtor_hknpVehicleDefaultBrake
 
 // @f4 0x141e08410
 namespace ns_hknpVehicleDefaultBrake_dtor {
@@ -309,7 +309,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hknpVehicleBrake_scalar_deleting_dtor
 
 // @f4 0x141e08620
-namespace ns_hkArrayBase_clearAndDeallocate_hknpVehicleDefaultBrakeReflection {
+namespace ns_hkArrayBase_clearAndDeallocate_hknpVehicleDefaultBrake {
 class hkMemoryAllocator
 {
 public:
@@ -347,10 +347,10 @@ void hkArrayBase<hknpVehicleDefaultBrake::WheelBrakingProperties>::_clearAndDeal
     m_data = nullptr;
     m_capacityAndFlags = (int)0x80000000u;
 }
-}   // namespace ns_hkArrayBase_clearAndDeallocate_hknpVehicleDefaultBrakeReflection
+}   // namespace ns_hkArrayBase_clearAndDeallocate_hknpVehicleDefaultBrake
 
 // @f4 0x141e08680
-namespace ns_hkArray_clearAndDeallocate_hknpVehicleDefaultBrakeReflection {
+namespace ns_hkArray_clearAndDeallocate_hknpVehicleDefaultBrake {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x141e08680)
 
 struct hkMemoryAllocator {
@@ -385,7 +385,7 @@ struct hkArray {
 };
 
 template struct hkArray<Elem>;
-}   // namespace ns_hkArray_clearAndDeallocate_hknpVehicleDefaultBrakeReflection
+}   // namespace ns_hkArray_clearAndDeallocate_hknpVehicleDefaultBrake
 
 // @f4 0x142b12100
 namespace ns_init_hknpVehicleDefaultBrakeClass {
@@ -414,24 +414,24 @@ struct hkTypeInfo
     unsigned __int64 m_size;
 };
 
-extern hkTypeInfo hknpVehicleDefaultBrakeTypeInfo_2;
-extern const char string_2266[];  // "hknpVehicleDefaultBrake"
-extern const char string_2267[];  // "!hknpVehicleDefaultBrake"
+extern hkTypeInfo hknpVehicleDefaultBrakeTypeInfo;
+extern const char str_hknpVehicleDefaultBrake[];  // "hknpVehicleDefaultBrake"
+extern const char str_hknpVehicleDefaultBrake_2[];  // "!hknpVehicleDefaultBrake"
 
-void** getVtablehknpVehicleDefaultBrake_hknpVehicleDefaultBrakeReflection();          // getVtablehknpVehicleDefaultBrake
-void finishLoadedObjecthknpVehicleDefaultBrake_hknpVehicleDefaultBrakeReflection(void*, int);  // finishLoadedObjecthknpVehicleDefaultBrake
-void cleanupLoadedObjecthknpVehicleDefaultBrake_hknpVehicleDefaultBrakeReflection(void*);       // cleanupLoadedObjecthknpVehicleDefaultBrake
+void** getVtablehknpVehicleDefaultBrake();          // getVtablehknpVehicleDefaultBrake
+void finishLoadedObjecthknpVehicleDefaultBrake(void*, int);  // finishLoadedObjecthknpVehicleDefaultBrake
+void cleanupLoadedObjecthknpVehicleDefaultBrake(void*);       // cleanupLoadedObjecthknpVehicleDefaultBrake
 
 // dynamic initializer for 'hknpVehicleDefaultBrakeTypeInfo'  // src: PDB 1.10.155
 void init_hknpVehicleDefaultBrakeTypeInfo()
 {
-    void** vtable = getVtablehknpVehicleDefaultBrake_hknpVehicleDefaultBrakeReflection();
-    hknpVehicleDefaultBrakeTypeInfo_2.m_typeName = string_2266;
-    hknpVehicleDefaultBrakeTypeInfo_2.m_size = 40;  // sizeof(hknpVehicleDefaultBrake)
-    hknpVehicleDefaultBrakeTypeInfo_2.m_scopedName = string_2267;
-    hknpVehicleDefaultBrakeTypeInfo_2.m_finishLoadedObjectFunction = finishLoadedObjecthknpVehicleDefaultBrake_hknpVehicleDefaultBrakeReflection;
-    hknpVehicleDefaultBrakeTypeInfo_2.m_cleanupLoadedObjectFunction = cleanupLoadedObjecthknpVehicleDefaultBrake_hknpVehicleDefaultBrakeReflection;
-    hknpVehicleDefaultBrakeTypeInfo_2.m_vtable = vtable;
+    void** vtable = getVtablehknpVehicleDefaultBrake();
+    hknpVehicleDefaultBrakeTypeInfo.m_typeName = str_hknpVehicleDefaultBrake;
+    hknpVehicleDefaultBrakeTypeInfo.m_size = 40;  // sizeof(hknpVehicleDefaultBrake)
+    hknpVehicleDefaultBrakeTypeInfo.m_scopedName = str_hknpVehicleDefaultBrake_2;
+    hknpVehicleDefaultBrakeTypeInfo.m_finishLoadedObjectFunction = finishLoadedObjecthknpVehicleDefaultBrake;
+    hknpVehicleDefaultBrakeTypeInfo.m_cleanupLoadedObjectFunction = cleanupLoadedObjecthknpVehicleDefaultBrake;
+    hknpVehicleDefaultBrakeTypeInfo.m_vtable = vtable;
 }
 }   // namespace ns_init_hknpVehicleDefaultBrakeTypeInfo
 

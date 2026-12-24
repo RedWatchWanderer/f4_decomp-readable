@@ -1,5 +1,8 @@
 // Functions of game/ai/Actor_Combat in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSFixedString.h"
+#include <math.h>
+#include <xmmintrin.h>
 #include "BSTArray.h"
 #include <intrin.h>
 #include "Actor.h"
@@ -135,6 +138,95 @@ void Actor_CheckInCombat(void* self)
     }
 }
 }   // namespace ns_Actor_CheckInCombat
+
+// @f4 0x140e011c0
+namespace ns_Actor_SetHitDirection {
+// src: PC_PDB_2019 0x140e011c0
+extern const float DEG_360_Actor_Combat; // DEG_360
+extern const float TWOPI_Actor_Combat; // TWOPI
+
+class NiPoint3
+{
+public:
+    float GetZAngleFromVector() const;
+    float x, y, z;
+};
+
+class __declspec(align(16)) NiPoint3A
+{
+public:
+    NiPoint3A(__m128 v) : m_v(v) {}
+    NiPoint3A operator-(const NiPoint3A& rhs) const { return NiPoint3A(_mm_sub_ps(m_v, rhs.m_v)); }
+    operator NiPoint3() const
+    {
+        NiPoint3 p;
+        p.x = _mm_cvtss_f32(m_v);
+        p.y = _mm_cvtss_f32(_mm_shuffle_ps(m_v, m_v, 0x55));
+        p.z = _mm_cvtss_f32(_mm_shuffle_ps(m_v, m_v, 0xaa));
+        return p;
+    }
+    __m128 m_v;
+};
+
+extern BSFixedString FixedStrings_strStaggerDirection; // staggerDirection
+extern BSFixedString FixedStrings_strHitReactionDir; // iStaggerDirection
+
+class IAnimationGraphManagerHolder
+{
+public:
+    bool SetGraphVariable(const BSFixedString& arName, float afValue);
+    bool SetGraphVariable(const BSFixedString& arName, int aiValue); // SetGraphVariable(int)
+};
+
+class AIProcess
+{
+public:
+    void SetStaggerDirection(float afMagnitude); // AIProcess::SetStaggerMagnitude
+};
+
+class TESObjectREFR
+{
+public:
+    virtual void vf000();
+    char pad08[0x40];
+    IAnimationGraphManagerHolder kGraphHolder;  // +0x48
+    char pad49[0x87];
+    NiPoint3A kLocation;                        // +0xd0
+};
+
+class Actor : public TESObjectREFR
+{
+public:
+    float GetHeading() const { return (*(float (**)(const Actor*))((*(char**)this) + 0x638))(this); } // slot 199
+    void SetHitDirection(TESObjectREFR* apSource);
+    char padE0[0x220];
+    AIProcess* pCurrentProcess;                 // +0x300
+};
+
+void Actor::SetHitDirection(TESObjectREFR* apSource)
+{
+    AIProcess* pProcess = pCurrentProcess;
+    if (pProcess)
+    {
+        float fDirection = 0.0f;
+        if (apSource)
+        {
+            NiPoint3 vec = apSource->kLocation - kLocation;
+            if (vec.x != 0.0f || vec.y != 0.0f)
+            {
+                float fAngle = vec.GetZAngleFromVector();
+                fDirection = fmodf(GetHeading() - fAngle, DEG_360_Actor_Combat);
+                if (fDirection < 0.0f)
+                    fDirection += DEG_360_Actor_Combat;
+                fDirection /= TWOPI_Actor_Combat;
+            }
+        }
+        pProcess->SetStaggerDirection(fDirection);
+        kGraphHolder.SetGraphVariable(FixedStrings_strStaggerDirection, fDirection);
+        kGraphHolder.SetGraphVariable(FixedStrings_strHitReactionDir, (int)(fDirection * 4.0f + 0.5f) % 4);
+    }
+}
+}   // namespace ns_Actor_SetHitDirection
 
 // @f4 0x140e03700
 namespace ns_Actor_DoMeleeAttack {
@@ -317,7 +409,7 @@ float CombatFormulas_CalcAttackActionPointsDrain(ActorValueOwner* owner, BGSAtta
 float Actor_GetRestoreActorValueRate(Actor* actor, ActorValueInfo* info);
 void AIProcess_SetRegenDelay(AIProcess* process, ActorValueInfo* info, float delay);
 BGSDefaultObjectManager* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-void Actor_PerformAction_BGSAction_TESObjectREFR(Actor* actor, TESForm* action, TESObjectREFR* target);
+void Actor_PerformAction_BGSAction(Actor* actor, TESForm* action, TESObjectREFR* target);
 void SendHUDMessage_SendFlashMeterMessage(ActorValueInfo* info);
 bool PowerArmor_QActorInPowerArmor(Actor* actor);
 void PowerArmor_DrainPlayerBattery(float drain);
@@ -350,8 +442,8 @@ void BSTArrayBase_dtor(BSTArrayBase* base);
 
 extern float fPowerArmorPowerDrainPerMeleeAttack_uValue_str;          // fPowerArmorPowerDrainPerMeleeAttack  src: PDB 1.10.155
 extern Actor* TESObjectREFR_pPlayerRefr;         // the player  src: PDB 1.10.155
-extern VATS* BSTSingletonSDMBase_pinstanceS_57;          // src: PDB 1.10.155
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;  // src: PDB 1.10.155
+extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;          // src: PDB 1.10.155
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;  // src: PDB 1.10.155
 extern TESForm* ActionAttackMissed_pForm;       // ActionAttackMissed  src: PDB 1.10.155
 
 template <>
@@ -384,9 +476,9 @@ void Actor_DoMeleeAttack(Actor* actor, BGSEquipIndex equipIndex, bool inCombatAt
             if (!(actor->actorValueOwner.vtable->GetActorValue(&actor->actorValueOwner, costValue) > 0.0f) && actor->currentProcess != nullptr) {
                 float rate = Actor_GetRestoreActorValueRate(actor, costValue);
                 AIProcess_SetRegenDelay(actor->currentProcess, costValue, (drain - before) / rate);
-                Actor_PerformAction_BGSAction_TESObjectREFR(actor, BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->objects[39], nullptr);
-                Actor_PerformAction_BGSAction_TESObjectREFR(actor, BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->objects[35], nullptr);
-                Actor_PerformAction_BGSAction_TESObjectREFR(actor, BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->objects[42], nullptr);
+                Actor_PerformAction_BGSAction(actor, BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->objects[39], nullptr);
+                Actor_PerformAction_BGSAction(actor, BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->objects[35], nullptr);
+                Actor_PerformAction_BGSAction(actor, BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->objects[42], nullptr);
                 if (actor == TESObjectREFR_pPlayerRefr)
                     SendHUDMessage_SendFlashMeterMessage(costValue);
             }
@@ -404,9 +496,9 @@ void Actor_DoMeleeAttack(Actor* actor, BGSEquipIndex equipIndex, bool inCombatAt
 
     if (inCombatAttack) {
         Actor* target = nullptr;
-        if (BSTSingletonSDMBase_pinstanceS_57->mode != 0 && BSTSingletonSDMBase_pinstanceS_57->attacker != nullptr && actor == BSTSingletonSDMBase_pinstanceS_57->attacker) {
+        if (BSTSingletonSDMBase_pinstanceS_VATS->mode != 0 && BSTSingletonSDMBase_pinstanceS_VATS->attacker != nullptr && actor == BSTSingletonSDMBase_pinstanceS_VATS->attacker) {
             VATSCommand* command = nullptr;
-            if (VATS_GetCurrentAction(BSTSingletonSDMBase_pinstanceS_57, &command)) {
+            if (VATS_GetCurrentAction(BSTSingletonSDMBase_pinstanceS_VATS, &command)) {
                 TESObjectREFR* targetRef = nullptr;
                 BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&command->targetHandle, &targetRef);
                 if (targetRef != nullptr) {
@@ -418,7 +510,7 @@ void Actor_DoMeleeAttack(Actor* actor, BGSEquipIndex equipIndex, bool inCombatAt
             }
             BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(command);
         }
-        if (target == nullptr && BSTSingletonSDMBase_pinstanceS_57->mode == 0)
+        if (target == nullptr && BSTSingletonSDMBase_pinstanceS_VATS->mode == 0)
             target = Actor_FindMeleeTarget(actor, &weapon);
         if (target == nullptr || Actor_GetGhost(target)) {
             target = Actor_ObjectHit(actor, equipIndex);
@@ -446,14 +538,14 @@ void Actor_DoMeleeAttack(Actor* actor, BGSEquipIndex equipIndex, bool inCombatAt
                 visitor.reach = Actor_GetAttackReach(actor, &currentWeapon);
                 currentWeapon.Release();
             }
-            ProcessLists_ForHighProcessArray_SweepAttackFunctor(BSTSingletonSDMBase_pinstanceS_15, &visitor);
+            ProcessLists_ForHighProcessArray_SweepAttackFunctor(BSTSingletonSDMBase_pinstanceS_ProcessLists, &visitor);
         }
 
         if (target != nullptr) {
             Actor_CombatHit(actor, target, equipIndex, nullptr);
             Actor_DispelAlteredStates(actor, -1);
         } else {
-            Actor_PerformAction_BGSAction_TESObjectREFR(actor, ActionAttackMissed_pForm, nullptr);
+            Actor_PerformAction_BGSAction(actor, ActionAttackMissed_pForm, nullptr);
             if (*attackData != nullptr && (*attackData)->attackSpell != nullptr)
                 Actor_DoCombatSpellApply(actor, (*attackData)->attackSpell, nullptr);
         }
@@ -593,7 +685,7 @@ struct AnimationStanceNodeLocationData {
 };
 
 
-extern const NiPoint3 NiPoint3_ZERO_2;  // NiPoint3::ZERO
+extern const NiPoint3 NiPoint3_ZERO;  // NiPoint3::ZERO
 extern const float real_bf800000;     // -1.0f
 extern const float real_3f800000;     // 1.0f
 
@@ -610,9 +702,9 @@ bool Actor_GetStanceLocationOffset(Actor* actor, unsigned int aeStanceLocation, 
         AnimationStanceNodeLocationData* nodeLocationData = AIProcess_GetNodeLocationData(actor->pCurrentProcess, stanceKey);
         if (nodeLocationData != nullptr) {
             float x = nodeLocationData->NodeLocationArray[aeStanceLocation].x;
-            if (!(x == NiPoint3_ZERO_2.x
-                  && NiPoint3_ZERO_2.y == nodeLocationData->NodeLocationArray[aeStanceLocation].y
-                  && NiPoint3_ZERO_2.z == nodeLocationData->NodeLocationArray[aeStanceLocation].z)) {
+            if (!(x == NiPoint3_ZERO.x
+                  && NiPoint3_ZERO.y == nodeLocationData->NodeLocationArray[aeStanceLocation].y
+                  && NiPoint3_ZERO.z == nodeLocationData->NodeLocationArray[aeStanceLocation].z)) {
                 arStanceLocationOffset->x = x;
                 arStanceLocationOffset->y = nodeLocationData->NodeLocationArray[aeStanceLocation].y;
                 arStanceLocationOffset->z = nodeLocationData->NodeLocationArray[aeStanceLocation].z;

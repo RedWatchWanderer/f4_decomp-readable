@@ -351,7 +351,7 @@ struct PlayerCharacter {
 };
 
 extern PlayerCharacter* pPlayer_2;
-extern Calendar* BSTSingletonSDMBase_pinstanceS_34;
+extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
 extern float AITimer_fTimer;
 extern const float real_3f800000;
 extern float fKillWitnessesTimerSetting_uValue_str;
@@ -410,7 +410,7 @@ bool Crime::ShouldCrimeBeRemoved()
             } else {
                 const uint32_t uiCrimeDay = iCrimeDay;
                 const uint32_t uiDaysToExpire = iAINumberDaysToStayAngryforCrime_uValue_str;
-                if (uiCrimeDay + uiDaysToExpire <= Calendar_GetDaysPassed(BSTSingletonSDMBase_pinstanceS_34))
+                if (uiCrimeDay + uiDaysToExpire <= Calendar_GetDaysPassed(BSTSingletonSDMBase_pinstanceS_Calendar))
                     bRemove = true;
             }
         } else if (uiActorsknowofCrimeSize < 1) {
@@ -470,9 +470,9 @@ extern void AITimeStamp_SaveGame(const AITimeStamp *self,
                           BGSSaveGameBuffer *apSaveGameBuffer);
 extern bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void *aHandle, void *spSmartPointerOut);
 extern bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(void *aHandle, void *spSmartPointerOut);
-extern void BGSSaveGameBuffer_SaveFormID_TESForm_u_int(BGSSaveGameBuffer *self, const TESForm *apForm,
+extern void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveGameBuffer *self, const TESForm *apForm,
                           unsigned aiUnusuedMetaDataArg);
-extern void BGSSaveGameBuffer_SaveVariableSizedValue_u_int(BGSSaveGameBuffer *self, unsigned aiVariableValue);
+extern void BGSSaveGameBuffer_SaveVariableSizedValue(BGSSaveGameBuffer *self, unsigned aiVariableValue);
 template <class T> struct HeldForm {
   T *form;
   explicit HeldForm(T *value) : form(value) {}
@@ -504,7 +504,7 @@ public:
     T *held = 0;
     resolve(&handle, &held);
     HeldForm<T> owned(held);
-    BGSSaveGameBuffer_SaveFormID_TESForm_u_int(this, owned.form, 0);
+    BGSSaveGameBuffer_SaveFormID_TESForm(this, owned.form, 0);
   }
 };
 struct WitnessArray : BSTArrayHeapAllocator, BSTArrayBase {};
@@ -543,17 +543,17 @@ void Crime::SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) {
   AITimeStamp_SaveGame(&fCrimeTimeStamp, apSaveGameBuffer);
   apSaveGameBuffer->SaveHandle<TESObjectREFR>(hCrimetarget, BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive);
   apSaveGameBuffer->SaveHandle<Actor>(hCriminal, BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange);
-  BGSSaveGameBuffer_SaveFormID_TESForm_u_int(apSaveGameBuffer, pObjectStolen, 0);
-  BGSSaveGameBuffer_SaveFormID_TESForm_u_int(apSaveGameBuffer, pOwnership, 0);
+  BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, pObjectStolen, 0);
+  BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, pOwnership, 0);
   WitnessArray *witnesses = &pActorsknowofCrime;
   unsigned count = witnesses ? pActorsknowofCrime.size : 0;
-  BGSSaveGameBuffer_SaveVariableSizedValue_u_int(apSaveGameBuffer, count);
+  BGSSaveGameBuffer_SaveVariableSizedValue(apSaveGameBuffer, count);
   for (unsigned i = 0; i < count; ++i)
     apSaveGameBuffer->SaveHandle<Actor>(
         static_cast<unsigned *>(witnesses->data)[static_cast<int>(i)],
         BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange);
   apSaveGameBuffer->Save(&iCrimeGoldAdded, sizeof(iCrimeGoldAdded));
-  BGSSaveGameBuffer_SaveFormID_TESForm_u_int(apSaveGameBuffer, pCrimeFaction, 0);
+  BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, pCrimeFaction, 0);
   apSaveGameBuffer->Save(&bCanNotRemove, sizeof(bCanNotRemove));
   apSaveGameBuffer->Save(&iNumberComments, sizeof(iNumberComments));
   apSaveGameBuffer->Save(&bProcessed, sizeof(bProcessed));

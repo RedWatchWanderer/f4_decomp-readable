@@ -5,7 +5,7 @@
 #include <intrin.h>
 
 // @f4 0x141edee70
-namespace ns_hkbGetWorldFromModelModifier_ctor_void {
+namespace ns_hkbGetWorldFromModelModifier_ctor {
 // src: PC_PDB_2019 0x141edee70 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
@@ -37,10 +37,10 @@ hkbGetWorldFromModelModifier::hkbGetWorldFromModelModifier()
     m_translationOut.unk00 = g_vectorfConstants_2_m128_f32_0;
     m_rotationOut.unk00 = g_vectorfConstants_32_m128_f32_0;
 }
-}   // namespace ns_hkbGetWorldFromModelModifier_ctor_void
+}   // namespace ns_hkbGetWorldFromModelModifier_ctor
 
 // @f4 0x141edeec0
-namespace ns_hkbGetWorldFromModelModifier_ctor_hkbGetWorldFromModelModifier {
+namespace ns_hkbGetWorldFromModelModifier_ctor_2 {
 struct Object;
 struct Object2;
 
@@ -65,11 +65,11 @@ extern __m128 g_vectorfConstants_2_m128_f32_0;
 extern __m128 g_vectorfConstants_32_m128_f32_0;
 extern unsigned char hkbModifier_vftable[];
 extern unsigned char hkbGetWorldFromModelModifier_vftable[];
-void hkbNode_ctor_hkbNode(void*, void*);
+void hkbNode_ctor(void*, void*);
 
-void* hkbGetWorldFromModelModifier_ctor_hkbGetWorldFromModelModifier(Object* apArg1, Object2* apArg2)
+void* hkbGetWorldFromModelModifier_ctor(Object* apArg1, Object2* apArg2)
 {
-    hkbNode_ctor_hkbNode(apArg1, apArg2);
+    hkbNode_ctor(apArg1, apArg2);
     apArg1->m0 = hkbModifier_vftable;
     apArg1->m50 = apArg2->m50;
     apArg1->m0 = hkbGetWorldFromModelModifier_vftable;
@@ -77,14 +77,14 @@ void* hkbGetWorldFromModelModifier_ctor_hkbGetWorldFromModelModifier(Object* apA
     apArg1->m70 = g_vectorfConstants_32_m128_f32_0;
     return apArg1;
 }
-}   // namespace ns_hkbGetWorldFromModelModifier_ctor_hkbGetWorldFromModelModifier
+}   // namespace ns_hkbGetWorldFromModelModifier_ctor_2
 
 // @f4 0x141edef20
 namespace ns_hkbGetWorldFromModelModifier_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkbGetWorldFromModelModifier_ctor_hkbGetWorldFromModelModifier(uint64_t, uint64_t);
+extern void hkbGetWorldFromModelModifier_ctor(uint64_t, uint64_t);
 
 void hkbGetWorldFromModelModifier_cloneNode(uint64_t argument1)
 {
@@ -95,7 +95,7 @@ void hkbGetWorldFromModelModifier_cloneNode(uint64_t argument1)
   if (value1 == 0) {
     return;
   }
-  hkbGetWorldFromModelModifier_ctor_hkbGetWorldFromModelModifier((uint64_t)(value1), (uint64_t)(argument1));
+  hkbGetWorldFromModelModifier_ctor((uint64_t)(value1), (uint64_t)(argument1));
   return;
 }
 }   // namespace ns_hkbGetWorldFromModelModifier_cloneNode
@@ -205,3 +205,76 @@ void hkbGetWorldFromModelModifier_operator_new(unsigned long long value)
     data->handler->Handle(static_cast<uint32_t>(value));
 }
 }   // namespace ns_hkbGetWorldFromModelModifier_operator_new
+
+// @f4 0x141edf010
+namespace ns_hkbGetWorldFromModelModifier_operator_delete {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+extern unsigned long hkMemoryRouter_s_memoryRouter;
+
+struct GameObject
+{
+    uint8_t unknown000[0xa];
+    uint16_t storedIndex;
+};
+
+struct Handler;
+
+struct ThreadData
+{
+    uint8_t unknown000[0x58];
+    Handler* handler;
+};
+
+struct Handler
+{
+    virtual void unknown000();
+    virtual void unknown008();
+    virtual void unknown010(GameObject* object, unsigned int index);
+};
+
+void hkbGetWorldFromModelModifier_operator_delete(GameObject* object, uint64_t index)
+{
+    uint16_t stored = object->storedIndex;
+    if (stored != 0xffff)
+        index = stored;
+    ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    Handler* handler = data->handler;
+    handler->unknown010(object, (unsigned int)index);
+}
+}   // namespace ns_hkbGetWorldFromModelModifier_operator_delete
+
+// @f4 0x141edf060
+namespace ns_hkbGetWorldFromModelModifier_scalar_deleting_dtor {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
+extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
+extern "C" void hkbNode_dtor(void* self);
+
+struct Allocator {
+    virtual void v0();
+    virtual void v1();
+    virtual void Free(void* p, uint32_t size);
+};
+
+struct TlsBlock {
+    uint8_t unk00[0x58];
+    Allocator* alloc58;
+};
+
+struct hkObj {
+    void* vtbl;
+    uint16_t unk08;
+    uint16_t memSizeAndFlags;
+};
+
+hkObj* target(hkObj* self, uint32_t flags) {
+    hkbNode_dtor(self);
+    if (flags & 1) {
+        uint16_t sz = self->memSizeAndFlags;
+        uint32_t allocSize = (sz == 0xffff) ? 0x80 : sz;
+        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+        tls->alloc58->Free(self, allocSize);
+    }
+    return self;
+}
+}   // namespace ns_hkbGetWorldFromModelModifier_scalar_deleting_dtor

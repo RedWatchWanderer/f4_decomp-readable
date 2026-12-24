@@ -57,12 +57,12 @@ void BSNonUniformScaleExtraData_CopyMembers(Object* apThis, Arg1* apArg1)
 namespace ns_BSNonUniformScaleExtraData_LoadBinary {
 extern "C" {
     void NiExtraData_LoadBinary(void* self, void* stream);
-    void NiPoint3_LoadBinary_NiStream(void* param1, void* param2);
+    void NiPoint3_LoadBinary(void* param1, void* param2);
 }
 
 void BSNonUniformScaleExtraData_LoadBinary(NiExtraData* self, void* stream) {
     NiExtraData_LoadBinary(self, stream);
-    NiPoint3_LoadBinary_NiStream((uint8_t*)self + 0x18, stream);
+    NiPoint3_LoadBinary((uint8_t*)self + 0x18, stream);
 }
 }   // namespace ns_BSNonUniformScaleExtraData_LoadBinary
 
@@ -106,13 +106,13 @@ struct Owner {
 };
 
 void NiExtraData_SaveBinary(Owner* owner, Arg* arg);
-void NiPoint3_SaveBinary_NiStream(Member* member, Arg* arg);
+void NiPoint3_SaveBinary(Member* member, Arg* arg);
 
 // Lets the object and then its member handle the argument.
 void Owner::BSNonUniformScaleExtraData_SaveBinary(Arg* arg)
 {
     NiExtraData_SaveBinary(this, arg);
-    NiPoint3_SaveBinary_NiStream(&member, arg);
+    NiPoint3_SaveBinary(&member, arg);
 }
 }   // namespace ns_BSNonUniformScaleExtraData_SaveBinary
 
@@ -136,11 +136,11 @@ extern const FixedString BSNonUniformScaleExtraData_TagS;
 extern const Scale3 NiPoint3_UNIT_ALL;
 extern FixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
-extern const char string_2[];
+extern const char str_empty[];
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-void NiExtraData_ctor_void(ScaleExtraData* extra);
+void NiExtraData_ctor(ScaleExtraData* extra);
 void NiExtraData_SetName(ScaleExtraData* extra, const FixedString& name);
 void BSFixedString_ctor_char(FixedString* string, const char* text);
 int atexit_atonexit(void (*cleanup)());
@@ -155,7 +155,7 @@ struct ScaleExtraData
 
     ScaleExtraData* Initialize()
     {
-        NiExtraData_ctor_void(this);
+        NiExtraData_ctor(this);
         dispatch = BSNonUniformScaleExtraData_vftable;
         scale.x = NiPoint3_UNIT_ALL.x;
         scale.y = NiPoint3_UNIT_ALL.y;
@@ -178,7 +178,7 @@ ScaleExtraData* BSNonUniformScaleExtraData_CreateObject()
     if (!(BSFixedString_QEmptyString_local_static_guard & 1))
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, string_2);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     NiExtraData_SetName(extra, BSFixedString_QEmptyString_empty);
@@ -216,12 +216,12 @@ extern float NiPoint3_UNIT_ALL_y;
 extern float NiPoint3_UNIT_ALL_z;
 extern char BSNonUniformScaleExtraData_TagS[];
 extern void* BSNonUniformScaleExtraData_vftable[];
-void NiExtraData_ctor_void();
+void NiExtraData_ctor();
 void NiExtraData_SetName(Object*, void*);
 
 Object* BSNonUniformScaleExtraData_ctor(Object* apThis)
 {
-	NiExtraData_ctor_void();
+	NiExtraData_ctor();
 	apThis->pVtable = BSNonUniformScaleExtraData_vftable;
 	apThis->f18 = NiPoint3_UNIT_ALL;
 	float v0 = NiPoint3_UNIT_ALL_y;
@@ -272,7 +272,7 @@ class NiRTTI;
 class BSNonUniformScaleExtraData;
 extern const NiRTTI BSNonUniformScaleExtraData_ms_RTTI;
 
-// src: RTTI identifies the receiver of BSNonUniformScaleExtraData_GetRTTI_void. The modding community identifies slot 2 as GetRTTI.
+// src: RTTI identifies the receiver of BSNonUniformScaleExtraData_GetRTTI_2. The modding community identifies slot 2 as GetRTTI.
 const NiRTTI* BSNonUniformScaleExtraData_GetRTTI(const BSNonUniformScaleExtraData*)
 {
     return &BSNonUniformScaleExtraData_ms_RTTI;

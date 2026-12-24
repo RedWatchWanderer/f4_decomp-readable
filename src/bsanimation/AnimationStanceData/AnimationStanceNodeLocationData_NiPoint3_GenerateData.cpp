@@ -4,7 +4,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 
-extern const NiPoint3 NiPoint3_ZERO_2;   // NiPoint3::ZERO
+extern const NiPoint3 NiPoint3_ZERO;   // NiPoint3::ZERO
 
 // src: PC_PDB_2019 (NiTransform: rotation, translation, uniform scale)
 class NiTransform
@@ -49,7 +49,7 @@ void AnimationStanceNodeLocationData<T>::GenerateData(const NiAVObject* apSkelet
         const float fScale = apSkeleton ? apSkeleton->m_kLocal.m_fScale : 1.0f;
         const T& kLocation = NodeLocationArray[i];
         T& kResult = arNodeLocationData.NodeLocationArray[i];
-        kResult = NiPoint3_ZERO_2 + kLocation * fScale;
+        kResult = NiPoint3_ZERO + kLocation * fScale;
     }
 }
 

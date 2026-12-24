@@ -11,7 +11,7 @@ namespace ns_BSCompanionSocket_dtor {
 extern "C" char BSCompanionSocket_vftable[];
 
 // Closes the socket.  src: traced callee
-extern "C" void BSSocket_Disconnect_void(void* self);
+extern "C" void BSSocket_Disconnect(void* self);
 
 // Destroys the array sub-object at +0x10.  src: traced callee
 extern "C" void BSTEventSource_OnCompanionDisconnected_Event_dtor(void* pBase);
@@ -34,7 +34,7 @@ void BSCompanionSocket_dtor(BSCompanionSocket* self)
     self->m_pVTable = BSCompanionSocket_vftable;
 
     if (self->m_bFlag68)
-        BSSocket_Disconnect_void(self);
+        BSSocket_Disconnect(self);
 
     BSTEventSource_OnCompanionDisconnected_Event_dtor(&self->m_kBase10);
 }
@@ -269,13 +269,13 @@ void BSCompanionSocket_NotifyOnDisconnect(Owner* owner)
 }   // namespace ns_BSCompanionSocket_NotifyOnDisconnect
 
 // @f4 0x141b0d210
-namespace ns_Find_BSCompanionSocket {
+namespace ns_Find_OnCompanionDisconnected_Event_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-int32_t Find_BSCompanionSocket(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_OnCompanionDisconnected_Event_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -284,17 +284,17 @@ int32_t Find_BSCompanionSocket(BSTPointerArray* array, void* const* key, uint32_
     }
     return index;
 }
-}   // namespace ns_Find_BSCompanionSocket
+}   // namespace ns_Find_OnCompanionDisconnected_Event_ArrayEqualFunctor
 
 // @f4 0x141b0d260
-namespace ns_Find_BSCompanionSocket_2 {
+namespace ns_Find_BSTEventSink_OnCompanionDisconnected_Event {
 struct PointerArray {
     void** elements;
     uint32_t capacity;
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSCompanionSocket_2(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_OnCompanionDisconnected_Event(PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -304,10 +304,10 @@ int32_t Find_BSCompanionSocket_2(PointerArray* array, void* const& item)
     }
     return index;
 }
-}   // namespace ns_Find_BSCompanionSocket_2
+}   // namespace ns_Find_BSTEventSink_OnCompanionDisconnected_Event
 
 // @f4 0x141b0d2b0
-namespace ns_IsInArray_BSCompanionSocket {
+namespace ns_IsInArray_OnCompanionDisconnected_Event_ArrayEqualFunctor {
 struct BSTEventSinkOnCompanionDisconnected_Event;  // BSTEventSink<OnCompanionDisconnected::Event>
 
 // BSTArray<BSTEventSink<OnCompanionDisconnected::Event>*, BSTArrayHeapAllocator>
@@ -331,10 +331,10 @@ bool IsInArray(BSTEventSinkOnCompanionDisconnected_EventPtrArray& array, BSTEven
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_BSCompanionSocket
+}   // namespace ns_IsInArray_OnCompanionDisconnected_Event_ArrayEqualFunctor
 
 // @f4 0x141b0d310
-namespace ns_IsInArray_BSCompanionSocket_2 {
+namespace ns_IsInArray_BSTEventSink_OnCompanionDisconnected_Event {
 struct BSTEventSinkOnCompanionDisconnected_Event;  // BSTEventSink<OnCompanionDisconnected::Event>
 
 // BSTArray<BSTEventSink<OnCompanionDisconnected::Event>*, BSTArrayHeapAllocator>
@@ -353,10 +353,10 @@ bool IsInArray(BSTEventSinkOnCompanionDisconnected_EventPtrArray& array, BSTEven
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_BSCompanionSocket_2
+}   // namespace ns_IsInArray_BSTEventSink_OnCompanionDisconnected_Event
 
 // @f4 0x141b0d370
-namespace ns_BSTArray_ctor_BSCompanionSocket {
+namespace ns_BSTArray_ctor_OnCompanionDisconnected {
 // The allocator and the count are built by their own constructors, which the
 // shared headers do not declare yet: they are called by placeholder.
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* self);
@@ -369,13 +369,13 @@ struct RecordArray {
 };
 
 // Builds the allocator and the count of the array inside a record.
-RecordArray* BSTArray_ctor_BSCompanionSocket(RecordArray* self)
+RecordArray* BSTArray_ctor_OnCompanionDisconnected(RecordArray* self)
 {
     BSTArrayHeapAllocator_ctor(&self->allocator);
     BSTArrayBase_ctor(&self->count);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_BSCompanionSocket
+}   // namespace ns_BSTArray_ctor_OnCompanionDisconnected
 
 // @f4 0x141b0d3b0
 namespace ns_BSTEventSource_OnCompanionDisconnected_Event_ctor {
@@ -421,7 +421,7 @@ LockedLists141B0D3B0::LockedLists141B0D3B0() : flag(false)
 }   // namespace ns_BSTEventSource_OnCompanionDisconnected_Event_ctor
 
 // @f4 0x141b0d420
-namespace ns_BSTArray_dtor_BSCompanionSocket {
+namespace ns_BSTArray_dtor_OnCompanionDisconnected {
 struct BSTEventSinkOnCompanionDisconnected_Event;  // BSTEventSink<OnCompanionDisconnected::Event>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -430,11 +430,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSTEventSink<OnCompanionDisconnected::Event>*, BSTArrayHeapAllocator>
 struct BSTEventSinkOnCompanionDisconnected_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_BSCompanionSocket();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_OnCompanionDisconnected();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkOnCompanionDisconnected_EventPtrArray::BSTArray_dtor_BSCompanionSocket()
+void BSTEventSinkOnCompanionDisconnected_EventPtrArray::BSTArray_dtor_OnCompanionDisconnected()
 {
     if (data) {
         Deallocate();
@@ -443,7 +443,7 @@ void BSTEventSinkOnCompanionDisconnected_EventPtrArray::BSTArray_dtor_BSCompanio
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_BSCompanionSocket
+}   // namespace ns_BSTArray_dtor_OnCompanionDisconnected
 
 // @f4 0x141b0d480
 namespace ns_BSTEventSource_OnCompanionDisconnected_Event_dtor {
@@ -515,14 +515,14 @@ extern unsigned char BSCompanionSocket_vftable[];
 void BSTEventSource_OnCompanionDisconnected_Event_dtor(void*);
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
-void BSSocket_Disconnect_void(void*);
+void BSSocket_Disconnect(void*);
 
 void* BSCompanionSocket_scalar_deleting_dtor(Object* apArg1, uint32_t apArg2)
 {
     apArg1->m0 = BSCompanionSocket_vftable;
     if (apArg1->m68 != 0)
     {
-        BSSocket_Disconnect_void(apArg1);
+        BSSocket_Disconnect(apArg1);
     }
     BSTEventSource_OnCompanionDisconnected_Event_dtor((uint8_t*)apArg1 + 0x10);
     if ((apArg2 & 1) != 0)
@@ -538,7 +538,7 @@ void* BSCompanionSocket_scalar_deleting_dtor(Object* apArg1, uint32_t apArg2)
 }   // namespace ns_BSCompanionSocket_scalar_deleting_dtor
 
 // @f4 0x141b0d5f0
-namespace ns_BSTArray_Add_BSTEventSink_OnCompanionDisconnected_Event {
+namespace ns_BSTArray_Add_OnCompanionDisconnected {
 struct BSTEventSinkOnCompanionDisconnected_Event;  // BSTEventSink<OnCompanionDisconnected::Event>
 
 // BSTArray<BSTEventSink<OnCompanionDisconnected::Event>*, BSTArrayHeapAllocator>
@@ -556,10 +556,10 @@ uint32_t BSTEventSinkOnCompanionDisconnected_EventPtrArray::Add(BSTEventSinkOnCo
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSTEventSink_OnCompanionDisconnected_Event
+}   // namespace ns_BSTArray_Add_OnCompanionDisconnected
 
 // @f4 0x141b0d650
-namespace ns_BSTArray_AddUninitialized_BSCompanionSocket {
+namespace ns_BSTArray_AddUninitialized_OnCompanionDisconnected {
 struct BSTEventSinkOnCompanionDisconnected_Event;  // BSTEventSink<OnCompanionDisconnected::Event>
 
 // BSTArray<BSTEventSink<OnCompanionDisconnected::Event>*, BSTArrayHeapAllocator>
@@ -574,10 +574,10 @@ uint32_t BSTEventSinkOnCompanionDisconnected_EventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkOnCompanionDisconnected_Event*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_BSCompanionSocket
+}   // namespace ns_BSTArray_AddUninitialized_OnCompanionDisconnected
 
 // @f4 0x141b0d690
-namespace ns_BSTArray_Clear_BSCompanionSocket {
+namespace ns_BSTArray_Clear_OnCompanionDisconnected {
 struct BSTEventSinkOnCompanionDisconnected_Event;  // BSTEventSink<OnCompanionDisconnected::Event>
 
 // BSTArray<BSTEventSink<OnCompanionDisconnected::Event>*, BSTArrayHeapAllocator>
@@ -595,7 +595,7 @@ void BSTEventSinkOnCompanionDisconnected_EventPtrArray::Clear(bool freeMemory)
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_BSCompanionSocket
+}   // namespace ns_BSTArray_Clear_OnCompanionDisconnected
 
 // @f4 0x141b0d6d0
 namespace ns_BSSocket_DoClose {
@@ -616,7 +616,7 @@ void BSSocket_DoDisconnect(BSSocket*)
 }   // namespace ns_BSSocket_DoDisconnect
 
 // @f4 0x141b0d6f0
-namespace ns_BSTArray_MoveItems_BSCompanionSocket {
+namespace ns_BSTArray_MoveItems_OnCompanionDisconnected {
 struct BSTEventSinkOnCompanionDisconnected_Event;  // BSTEventSink<OnCompanionDisconnected::Event>
 
 // BSTArray<BSTEventSink<OnCompanionDisconnected::Event>*, BSTArrayHeapAllocator>
@@ -629,7 +629,7 @@ void BSTEventSinkOnCompanionDisconnected_EventPtrArray::MoveItems(uint32_t destI
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkOnCompanionDisconnected_Event*));
 }
-}   // namespace ns_BSTArray_MoveItems_BSCompanionSocket
+}   // namespace ns_BSTArray_MoveItems_OnCompanionDisconnected
 
 // @f4 0x141b0d720
 namespace ns_BSTEventSource_OnCompanionDisconnected_Event_Notify {
@@ -886,8 +886,8 @@ void BSTEventSource::BSTEventSource_OnCompanionDisconnected_Event_RegisterSink(B
 }   // namespace ns_BSTEventSource_OnCompanionDisconnected_Event_RegisterSink
 
 // @f4 0x141b0dbd0
-namespace ns_BSTArray_RemoveFast_BSCompanionSocket {
-void BSTArray_RemoveFast_BSCompanionSocket(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_OnCompanionDisconnected {
+void BSTArray_RemoveFast_OnCompanionDisconnected(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -900,7 +900,7 @@ void BSTArray_RemoveFast_BSCompanionSocket(void* storage, uint32_t first, uint32
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_BSCompanionSocket
+}   // namespace ns_BSTArray_RemoveFast_OnCompanionDisconnected
 
 // @f4 0x141b0dc30
 namespace ns_BSTEventSource_OnCompanionDisconnected_Event_UnregisterSink {
@@ -939,7 +939,7 @@ struct EventSinkLists
     uint8_t notifying;
 };
 
-void BSTArray_RemoveFast_BSCompanionSocket(SinkArray* list, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_OnCompanionDisconnected(SinkArray* list, uint32_t index, uint32_t count);
 
 // Removes a sink (or queues the removal while an event is being sent) and drops it from the pending additions.
 void BSTEventSource_OnCompanionDisconnected_Event_UnregisterSink(EventSinkLists* source, void* sink)
@@ -967,7 +967,7 @@ void BSTEventSource_OnCompanionDisconnected_Event_UnregisterSink(EventSinkLists*
         SinkArray* list = &source->sinks;
         uint32_t found = list->Find(sink);
         if (found != 0xFFFFFFFF)
-            BSTArray_RemoveFast_BSCompanionSocket(list, found, 1);
+            BSTArray_RemoveFast_OnCompanionDisconnected(list, found, 1);
     }
     uint32_t index = source->pendingRegisters.Find(sink);
     if (index != 0xFFFFFFFF)

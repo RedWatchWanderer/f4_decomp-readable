@@ -12,7 +12,7 @@ namespace ns_NiPSysAgeDeathModifier_CreateClone {
 // the game heap (memory context 0x3E), copies the base modifier members, then
 // copies the spawn-on-death flag.
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct NiCloningProcess;
 
@@ -29,7 +29,7 @@ extern void* NiPSysAgeDeathModifier_vftable;  // NiPSysAgeDeathModifier vtable
 
 void MemoryManager_UpdateInitState(void* heap, void* initState);
 void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
-void NiPSysModifier_ctor_void(void* memory);
+void NiPSysModifier_ctor(void* memory);
 void NiPSysModifier_CopyMembers(void* self, void* clone, void* cloning);
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -37,8 +37,8 @@ extern char MemoryManager_Instance_cbuffer;
 
 struct ContextSave_NiPSysAgeDeathModifier_CreateClone
 {
-	explicit ContextSave_NiPSysAgeDeathModifier_CreateClone(uint32_t a_context) : old(etMemContextS_2) { etMemContextS_2 = a_context; }
-	void Restore() { etMemContextS_2 = old; }
+	explicit ContextSave_NiPSysAgeDeathModifier_CreateClone(uint32_t a_context) : old(etMemContextS) { etMemContextS = a_context; }
+	void Restore() { etMemContextS = old; }
 	uint32_t old;
 };
 
@@ -50,7 +50,7 @@ NiObject* NiPSysAgeDeathModifier_CreateClone(NiPSysAgeDeathModifier* self, NiClo
 	void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiPSysAgeDeathModifier), 0, false);
 	NiPSysAgeDeathModifier* clone;
 	if (memory) {
-		NiPSysModifier_ctor_void(memory);
+		NiPSysModifier_ctor(memory);
 		clone = (NiPSysAgeDeathModifier*)memory;
 		clone->spawnOnDeath = false;
 		clone->vtbl = &NiPSysAgeDeathModifier_vftable;
@@ -122,7 +122,7 @@ inline void StreamRead(NiStream* stream, void* value, size_t bytes)
 }
 
 void NiStream_ReadLinkID(NiStream* stream);
-void NiPoint3_LoadBinary_NiStream(NiPoint3* point, NiStream* stream);
+void NiPoint3_LoadBinary(NiPoint3* point, NiStream* stream);
 struct NiPSysAgeDeathModifier
 {
 	char pad00[0x18];
@@ -276,14 +276,14 @@ bool NiPSysAgeDeathModifier_IsEqual(NiPSysAgeDeathModifier* self, NiPSysAgeDeath
 
 // @f4 0x141c6a1a0
 namespace ns_NiPSysAgeDeathModifier_CreateObject {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -296,12 +296,12 @@ public:
     void* Allocate(size_t size, uint32_t alignment, bool aligned) throw();
 };
 
-// Stand-in for NiPSysCollider base (src: RTTI); its constructor is NiPSysModifier_ctor_void.
-class NiPSysModifier_ctor_void_
+// Stand-in for NiPSysCollider base (src: RTTI); its constructor is NiPSysModifier_ctor.
+class NiPSysModifier_ctor_
 {
 public:
-    NiPSysModifier_ctor_void_() throw();
-    virtual ~NiPSysModifier_ctor_void_();
+    NiPSysModifier_ctor_() throw();
+    virtual ~NiPSysModifier_ctor_();
 
     char pad08[0x30 - 0x8];
 };
@@ -309,7 +309,7 @@ public:
 struct Ptr { Ptr() throw() : p(0) {} void* p; };
 
 // src: RTTI (class name)
-class NiPSysAgeDeathModifier : public NiPSysModifier_ctor_void_
+class NiPSysAgeDeathModifier : public NiPSysModifier_ctor_
 {
 public:
     NiPSysAgeDeathModifier() throw() : spawnOnDeath(false), spawnModifier(0) {}
@@ -330,28 +330,28 @@ NiPSysAgeDeathModifier* NiPSysAgeDeathModifier_CreateObject()
 }   // namespace ns_NiPSysAgeDeathModifier_CreateObject
 
 // @f4 0x141c6a260
-namespace ns_NiPSysAgeDeathModifier_ctor_char_bool_NiPSysSpawnModifier {
+namespace ns_NiPSysAgeDeathModifier_ctor_char {
 extern uint8_t NiPSysAgeDeathModifier_vftable[];
 uint64_t BSFixedString_ctor_char(uint64_t);
-void NiPSysModifier_ctor_BSFixedString_u_int(uint64_t, uint64_t, uint64_t);
+void NiPSysModifier_ctor_BSFixedString(uint64_t, uint64_t, uint64_t);
 void BSFixedString_dtor(uint64_t);
 
 uint64_t *
-NiPSysAgeDeathModifier_ctor_char_bool_NiPSysSpawnModifier(uint64_t *argument1,uint64_t argument2,uint8_t argument3,uint64_t argument4)
+NiPSysAgeDeathModifier_ctor_char(uint64_t *argument1,uint64_t argument2,uint8_t argument3,uint64_t argument4)
 
 {
   uint64_t value1;
   uint8_t auStackX_8 [8];
 
   value1 = BSFixedString_ctor_char((uint64_t)(auStackX_8));
-  NiPSysModifier_ctor_BSFixedString_u_int((uint64_t)(argument1),(uint64_t)(value1),(uint64_t)(0));
+  NiPSysModifier_ctor_BSFixedString((uint64_t)(argument1),(uint64_t)(value1),(uint64_t)(0));
   BSFixedString_dtor((uint64_t)(auStackX_8));
   *(uint8_t *)(argument1 + 6) = argument3;
   *argument1 = (uint64_t)NiPSysAgeDeathModifier_vftable;
   argument1[7] = argument4;
   return argument1;
 }
-}   // namespace ns_NiPSysAgeDeathModifier_ctor_char_bool_NiPSysSpawnModifier
+}   // namespace ns_NiPSysAgeDeathModifier_ctor_char
 
 // @f4 0x141c6a460
 namespace ns_NiPSysAgeDeathModifier_ProcessClone {
@@ -359,7 +359,7 @@ namespace ns_NiPSysAgeDeathModifier_ProcessClone {
 // cloned field object when one was made, else keeps the original one.
 
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* out, uint64_t value, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 void NiPSysModifier_ProcessClone(NiObject* self, void* cloning);
 
 struct CloneMap {
@@ -372,7 +372,7 @@ struct CloneMap {
     bool Lookup(NiObject* k, NiObject*& v) const
     {
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, (uint64_t)k, 0);
+        BSCRC32_GenerateCRC_uint64(&hash, (uint64_t)k, 0);
         Entry* result = 0;
         if (entries) {
             Entry* e = &entries[hash & (capacity - 1)];
@@ -426,7 +426,7 @@ void NiPSysAgeDeathModifier_ProcessClone(Owner* self, NiCloningProcess* cloning)
 }   // namespace ns_NiPSysAgeDeathModifier_ProcessClone
 
 // @f4 0x141c6a570
-namespace ns_NiPSysAgeDeathModifier_ctor_void {
+namespace ns_NiPSysAgeDeathModifier_ctor {
 struct Object
 {
 	void** pVtable;
@@ -436,17 +436,17 @@ struct Object
 	unsigned __int64 u38;
 };
 extern void* NiPSysAgeDeathModifier_vftable[];
-void NiPSysModifier_ctor_void(Object* apThis);
+void NiPSysModifier_ctor(Object* apThis);
 
-Object* NiPSysAgeDeathModifier_ctor_void(Object* apThis)
+Object* NiPSysAgeDeathModifier_ctor(Object* apThis)
 {
-	NiPSysModifier_ctor_void(apThis);
+	NiPSysModifier_ctor(apThis);
 	apThis->pVtable = NiPSysAgeDeathModifier_vftable;
 	apThis->u30 = 0;
 	apThis->u38 = 0;
 	return apThis;
 }
-}   // namespace ns_NiPSysAgeDeathModifier_ctor_void
+}   // namespace ns_NiPSysAgeDeathModifier_ctor
 
 // @f4 0x141c6a5b0
 namespace ns_CreateNS_NiPSysAgeDeathModifier_Create {

@@ -30,18 +30,18 @@ struct LoadOptions
     uint8_t f : 1;
 };
 
-extern Screen* BSTSingletonSDMBase_pinstanceS_119;
-extern const char string_552[];
+extern Screen* BSTSingletonSDMBase_pinstanceS_BackgroundScreenModel;
+extern const char str_Interface_Objects_LoadScreen_LoadScreenT[];
 
 void* InterfaceStrings_QBackgroundScreenModel();
 Node* Interface3D_Renderer_Create(void* manager, int id, float scale, bool flag);
 void NiTexture_SetAllowDegrade(bool flag);
-void BSModelDB_Demand_BSModelDB(const char* path, void** out, LoadOptions* options);
+void BSModelDB_Demand_BSResource(const char* path, void** out, LoadOptions* options);
 void BackgroundScreenModel_InitModels(Screen* self);
 
 Screen* BackgroundScreenModel_ctor(Screen* self)
 {
-    BSTSingletonSDMBase_pinstanceS_119 = self;
+    BSTSingletonSDMBase_pinstanceS_BackgroundScreenModel = self;
     self->model = 0;
     self->second = 0;
     self->third = 0;
@@ -57,8 +57,8 @@ Screen* BackgroundScreenModel_ctor(Screen* self)
     options.e = 1;
     options.f = 1;
     NiTexture_SetAllowDegrade(false);
-    BSModelDB_Demand_BSModelDB("Interface/Objects/LoadScreen/LoadScreen02.nif", &self->model, &options);
-    BSModelDB_Demand_BSModelDB(string_552, &self->second, &options);
+    BSModelDB_Demand_BSResource("Interface/Objects/LoadScreen/LoadScreen02.nif", &self->model, &options);
+    BSModelDB_Demand_BSResource(str_Interface_Objects_LoadScreen_LoadScreenT, &self->second, &options);
     BackgroundScreenModel_InitModels(self);
     NiTexture_SetAllowDegrade(true);
     return self;
@@ -107,10 +107,10 @@ extern "C" const BSFixedString& InterfaceStrings_QBackgroundScreenModel(void);
 extern "C" void* Interface3D_Renderer_GetByName(const BSFixedString& name);
 extern "C" void Interface3D_Renderer_Release(void* renderer);
 extern "C" bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(ModelEntry* entry);
-extern "C" void BSResource_EntryQueue_Push_BGSDeferredPathHelper(ReleaseBucket* bucket, ModelEntry* entry);
+extern "C" void BSResource_EntryQueue_Push_NiNode(ReleaseBucket* bucket, ModelEntry* entry);
 
-extern "C" ModelEntryDB* BSTSingletonSDMBase_pinstanceS_4;
-extern "C" BackgroundScreenModel* BSTSingletonSDMBase_pinstanceS_119;
+extern "C" ModelEntryDB* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+extern "C" BackgroundScreenModel* BSTSingletonSDMBase_pinstanceS_BackgroundScreenModel;
 
 // src: PC_PDB_2019 0x1409e5a10
 BackgroundScreenModel::~BackgroundScreenModel()
@@ -130,28 +130,28 @@ BackgroundScreenModel::~BackgroundScreenModel()
     ModelEntry* entry = hModelTranslucent;
     if (entry != nullptr)
     {
-        ModelEntryDB* db = BSTSingletonSDMBase_pinstanceS_4;
+        ModelEntryDB* db = BSTSingletonSDMBase_pinstanceS_BSModelDB;
         if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(entry))
         {
             uint32_t index = db->uiStep + 511;
             index &= 511;
-            BSResource_EntryQueue_Push_BGSDeferredPathHelper(&db->buckets[index], entry);
+            BSResource_EntryQueue_Push_NiNode(&db->buckets[index], entry);
         }
     }
 
     entry = hModel;
     if (entry != nullptr)
     {
-        ModelEntryDB* db = BSTSingletonSDMBase_pinstanceS_4;
+        ModelEntryDB* db = BSTSingletonSDMBase_pinstanceS_BSModelDB;
         if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(entry))
         {
             uint32_t index = db->uiStep + 511;
             index &= 511;
-            BSResource_EntryQueue_Push_BGSDeferredPathHelper(&db->buckets[index], entry);
+            BSResource_EntryQueue_Push_NiNode(&db->buckets[index], entry);
         }
     }
 
-    BSTSingletonSDMBase_pinstanceS_119 = nullptr;
+    BSTSingletonSDMBase_pinstanceS_BackgroundScreenModel = nullptr;
 }
 }   // namespace ns_BackgroundScreenModel_dtor
 

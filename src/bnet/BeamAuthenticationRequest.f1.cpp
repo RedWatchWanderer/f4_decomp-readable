@@ -199,10 +199,10 @@ bnet::UniquePtr<HandlePair> bnet_impl_UniquePtrFactory_Create_bnet_BeamAuthResul
 // The bnet result of an HTTP status.
 uint64_t bnet_StatusCodeToUslError(int aiStatus, int aiError);
 // The result of a finished request.
-bnet::UniquePtr<bnet::BaseCallback> bnet_impl_UniquePtrFactory_StaticCast_92(Unknown_Callback** appCallback);
+bnet::UniquePtr<bnet::BaseCallback> bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_BeamAuthResult(Unknown_Callback** appCallback);
 
 // "legal_documents".
-extern const char string_3158[];
+extern const char str_legal_documents[];
 
 // A request handler.  src: f4decomp_symbols.json (ReqHandler::OnHttpError)
 class ReqHandler {
@@ -237,7 +237,7 @@ bnet::UniquePtr<bnet::BaseCallback> ReqHandler::bnet_BeamAuthenticationRequest_A
     bnet::UniquePtr<Unknown_Documents> spDocuments;
     Unknown_Nodes kNodes;
     Unknown_ErrorText kDocumentsError;
-    if (apResp->bnet_HttpResponse_GetData()->GetElementNodeArray(string_3158, kNodes) == bnet::ElementNode::kOK) {
+    if (apResp->bnet_HttpResponse_GetData()->GetElementNodeArray(str_legal_documents, kNodes) == bnet::ElementNode::kOK) {
         uint64_t uiError = 0;
         spDocuments = bnet_LegalConverter_CreateLegalDocs(kNodes, &uiError, &kDocumentsError);
         if (uiError != 0) {
@@ -259,6 +259,6 @@ bnet::UniquePtr<bnet::BaseCallback> ReqHandler::bnet_BeamAuthenticationRequest_A
         new (bnet_impl_Memory_s_allocator(sizeof(HandlePair))) HandlePair(
             spAccount, spDocuments)));
     m_pCallback->uiResult = uiResult;
-    return bnet_impl_UniquePtrFactory_StaticCast_92(&m_pCallback);
+    return bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_BeamAuthResult(&m_pCallback);
 }
 }   // namespace ns_bnet_BeamAuthenticationRequest_ApplyResponse

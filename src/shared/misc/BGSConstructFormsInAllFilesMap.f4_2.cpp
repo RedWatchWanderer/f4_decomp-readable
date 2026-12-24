@@ -1,481 +1,51 @@
 // Functions of shared/misc/BGSConstructFormsInAllFilesMap in the original source (src: PDB 1.10.155).
-#define BSSCRAPARRAY_SPECIAL_MEMBERS
-#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "BSScrapArray.h"
-#include "BSTArray_inst.h"
-#include "TESForm.h"
+#include "BSTArray.h"
+#include "MemoryManager.h"
+#include "Setting.h"
+#include <intrin.h>
 #include <new>
+#include <string.h>
 
-// @f4 0x140177e50
-#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_BGSConstructFormsInFileMap_ConstructForms {
-#define BSTARRAY_SPECIAL_MEMBERS
-#define BSSCRAPARRAY_SPECIAL_MEMBERS
+// @f4 0x140178c50
+namespace ns_BGSConstructFormsInAllFilesMap_dtor {
+// Destructor: runs the cleanup of its own state, releases three arrays in reverse order,
+// then the base part that sits after the first word.
 
-namespace BSCRC32 {
-void GenerateCRC(unsigned int &aiCRC, unsigned int auiData,
-                 unsigned int aInitialValue);
-}
+void BSTArrayBase_dtor(BSTArrayBase* base) throw();
+void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator) throw();
+void BGSConstructFormsInAllFilesMap_Clear(void* self) throw();
 
-struct FORM {
-  unsigned int form;
-  unsigned int length;
-  unsigned int flags; // a group header keeps its label here
-  unsigned int iFormID; // a group header keeps its group type here
-  unsigned int iVersionControl; // an optimized file keeps a child offset here
-  unsigned short sFormVersion;
-  unsigned short sVCVersion;
+class Base_BSTScatterTableBase_dtor_BGSConstructFormsInFileMap {
+public:
+    ~Base_BSTScatterTableBase_dtor_BGSConstructFormsInFileMap() throw();
+    uint8_t unk[0x28];
 };
 
-class TESFile {
-public:
-  char fileState[0x29c];
-  FORM m_currentform;
-  CHUNK_ID m_currentchunkID;
-  unsigned int m_actualChunkSize;
-  unsigned int m_filesize;
-  unsigned int m_fileoffset;
-  void TESRewind(bool getform);
-  void TESRewindChunk();
-  bool NextForm(bool abSkipIgnored);
-  bool NextGroup();
-  bool GetOptimizedFile() const;
-  CHUNK_ID GetTESChunk();
-  bool NextChunk();
-  bool GetChunkData(void *apData, unsigned int auiMaxSize);
-  bool SetOffset(unsigned int newoffset);
-};
-
-class TESDataHandler {
-public:
-  bool ConstructObject(TESFile *pFile, bool abNoExistingForms,
-                       TESForm *apOldForm, bool abIgnoreMissingLastLoadedCell);
-};
-
-// File record signatures by form type (the form-type table's id column).
-extern unsigned int formEnumString_1_iFormString; // file header
-extern unsigned int formEnumString_2_iFormString; // group
-extern unsigned int formEnumString_63_iFormString; // cell
-extern unsigned int formEnumString_74_iFormString; // world space
-extern unsigned int formEnumString_89_iFormString; // temporary offset marker
-extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_17;
-// The world space and cell the forms under construction belong to.
-extern TESForm *pLastLoadedWorld_2;
-extern TESForm *pLastLoadedCell_2;
-
-extern TESForm *TESForm_GetFormByNumericID(unsigned int aiSearchID);
-extern void TESForm_AddCompileIndex(unsigned int &aiID, TESFile *apFile);
-
-template <class T>
-class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-  explicit BSScrapArray(unsigned int auiReserve) {
-    size = 0;
-    InitialReserve(BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(this),
-                   auiReserve, sizeof(T));
-  }
-  ~BSScrapArray() {
-    if (data) {
-      Deallocate();
-      size = 0;
-    }
-  }
-  T &operator[](unsigned int i) { return static_cast<T *>(data)[i]; }
-  void Add(const T &arValue) {
-    unsigned int i;
+struct CueArray {
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+    ~CueArray() throw()
     {
-      BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-      i = AddUninitialized(functor, capacity, sizeof(T));
+        if (allocator.data) {
+            allocator.Deallocate();
+            base.size = 0;
+        }
+        BSTArrayBase_dtor(&base);
+        BSTArrayHeapAllocator_dtor(&allocator);
     }
-    if (i != ~0u)
-      new (&(*this)[i]) T(arValue);
-  }
 };
 
-template <class T>
-inline void Add(BSTArray<T, BSTArrayHeapAllocator> &arArray, const T &arValue) {
-  unsigned int i;
-  {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&arArray);
-    i = arArray.AddUninitialized(functor, arArray.capacity, sizeof(T));
-  }
-  if (i != ~0u)
-    new (static_cast<T *>(arArray.data) + i) T(arValue);
+class Holder {
+public:
+    ~Holder() throw();
+    uint64_t unk00;
+    Base_BSTScatterTableBase_dtor_BGSConstructFormsInFileMap part;  // +0x08
+    CueArray arrays[3];       // +0x30
+};
+
+Holder::~Holder() throw()
+{
+    BGSConstructFormsInAllFilesMap_Clear(this);
 }
-
-// The scatter table behind the hash maps of this unit.
-template <class V> class ConstructMap {
-public:
-  struct Entry {
-    unsigned int key;
-    V value;
-    Entry *next;
-  };
-  void *pPolicy;
-  unsigned int uiTraits;
-  unsigned int uiCapacity;
-  unsigned int uiFreeCount;
-  unsigned int uiLastFree;
-  Entry *pSentinel;
-  void *pAllocator;
-  Entry *pEntries;
-
-  // __forceinline: the game expands the bucket walk at every lookup site;
-  // without it the walk stays a call and the extent falls short.
-  __forceinline Entry *Find(const unsigned int &arKey) const {
-    unsigned int hash;
-    BSCRC32::GenerateCRC(hash, arKey, 0);
-    Entry *found = 0;
-    if (pEntries) {
-      Entry *e = &pEntries[hash & (uiCapacity - 1)];
-      if (e && e->next) {
-        do {
-          if (e->key == arKey) {
-            found = e;
-            break;
-          }
-          e = e->next;
-          if (!e)
-            break;
-        } while (e != pSentinel);
-      }
-    }
-    return found;
-  }
-  // __forceinline: the game expands every lookup in place; without it the
-  // compiler keeps an out-of-line copy for most of the seven sites.
-  __forceinline bool GetAt(const unsigned int &arKey, V &arValue) const {
-    unsigned int hash;
-    BSCRC32::GenerateCRC(hash, arKey, 0);
-    Entry *found = 0;
-    if (pEntries) {
-      Entry *e = &pEntries[hash & (uiCapacity - 1)];
-      if (e && e->next) {
-        do {
-          if (e->key == arKey) {
-            found = e;
-            break;
-          }
-          e = e->next;
-          if (!e)
-            break;
-        } while (e != pSentinel);
-      }
-    }
-    bool bfound = found != 0;
-    if (bfound)
-      arValue = found->value;
-    return bfound;
-  }
-};
-
-// Bit flags of a form map; the listing reads them with shifts, as bit-fields.
-struct ConstructFormFlags {
-  unsigned int bConstruct : 1;
-  unsigned int bPersistent : 1;
-  unsigned int bTemporary : 1;
-  unsigned int bVisited : 1;
-};
-
-struct ConstructFormData {
-  TESForm *pForm;
-  ConstructFormFlags Flags;
-};
-
-class BGSConstructFormsMap : public ConstructMap<ConstructFormData> {
-public:
-  ConstructFormFlags Flags;
-};
-class BGSConstructCellsMap : public ConstructMap<BGSConstructFormsMap *> {};
-class BGSConstructCellSubBlocksMap
-    : public ConstructMap<BGSConstructCellsMap *> {};
-class BGSConstructCellBlocksMap
-    : public ConstructMap<BGSConstructCellSubBlocksMap *> {
-public:
-  BGSConstructFormsMap *pPersistentCellForms;
-  bool bExterior;
-  bool GetFormMapFlag(unsigned int aiFlags) const;
-};
-class BGSConstructWorldSpacesMap
-    : public ConstructMap<BGSConstructCellBlocksMap *> {};
-
-class BGSConstructedForms {
-public:
-  BSTArray<ConstructFormData, BSTArrayHeapAllocator> Forms;
-  BSTArray<ConstructFormData, BSTArrayHeapAllocator> Cells;
-  BSTArray<ConstructFormData, BSTArrayHeapAllocator> References;
-  // __forceinline: the game expands the routing at both construction sites.
-  __forceinline void AddForm(const ConstructFormData &arFormData) {
-    if (arFormData.pForm->IsReference())
-      Add(References, arFormData);
-    else if (arFormData.pForm->cFormType == 0x3f ||
-             arFormData.pForm->cFormType == 0x4a)
-      Add(Cells, arFormData);
-    else
-      Add(Forms, arFormData);
-  }
-};
-
-class BGSConstructFormsInFileMap : public ConstructMap<BGSConstructFormsMap *> {
-public:
-  struct OffsetData {
-    unsigned int iOffset;
-    BGSConstructFormsMap *pForms;
-    OffsetData() : iOffset(0), pForms(0) {}
-    OffsetData(unsigned int aiOffset, BGSConstructFormsMap *apForms)
-        : iOffset(aiOffset), pForms(apForms) {}
-  };
-  // On-disk record layout, byte packed like the other file records; the
-  // listing's slot for it sorts with the byte-aligned locals.
-#pragma pack(push, 1)
-  struct CellCoordData {
-    int iX;
-    int iY;
-    unsigned int iFlags;
-  };
-#pragma pack(pop)
-  BGSConstructCellBlocksMap *pInteriorCells;
-  BGSConstructWorldSpacesMap *pWorldSpaces;
-  unsigned int iCount;
-  void ConstructForms(TESFile *apFile,
-                      BGSConstructedForms *apConstructedForms);
-};
-
-// src: PC_PDB_2019 0x140177e50
-void BGSConstructFormsInFileMap::ConstructForms(
-    TESFile *apFile, BGSConstructedForms *apConstructedForms) {
-  if (iCount == 0)
-    return;
-  apFile->TESRewind(true);
-  while (apFile->m_currentform.form == formEnumString_1_iFormString)
-    apFile->NextForm(true);
-  BGSConstructCellBlocksMap *pcellBlocks = 0;
-  BGSConstructCellSubBlocksMap *psubBlocks = 0;
-  BGSConstructCellsMap *pcells = 0;
-  BGSConstructFormsMap *pforms = 0;
-  unsigned int icurrentWorldID = 0;
-  unsigned int icurrentCellID = 0;
-  pLastLoadedWorld_2 = 0;
-  pLastLoadedCell_2 = 0;
-  bool boptimized = apFile->GetOptimizedFile();
-  unsigned int iconstructed = 0;
-  BSScrapArray<OffsetData> offsetArray(32);
-  unsigned int ioffsetIndex = 0;
-  unsigned int iendOffset = 0;
-  while (apFile->m_currentform.form != 0 && iconstructed < iCount) {
-    OffsetData currentOffsetData;
-    if (apFile->m_currentform.form == formEnumString_2_iFormString) {
-      unsigned int ilabel = apFile->m_currentform.flags;
-      if (ilabel != formEnumString_63_iFormString && ilabel != formEnumString_74_iFormString) {
-        if (apFile->m_currentform.iFormID != 0) {
-          switch (apFile->m_currentform.iFormID) {
-          case 1: {
-            unsigned int iworldSpaceID = ilabel;
-            TESForm_AddCompileIndex(iworldSpaceID, apFile);
-            if (pWorldSpaces->GetAt(iworldSpaceID, pcellBlocks)) {
-              if (boptimized && pcellBlocks->GetFormMapFlag(5))
-                offsetArray.Add(
-                    OffsetData(apFile->m_currentform.iVersionControl, 0));
-              apFile->NextForm(true);
-            } else
-              apFile->NextGroup();
-            psubBlocks = 0;
-            pcells = 0;
-            pforms = 0;
-            break;
-          }
-          case 2:
-          case 4:
-            if (pcellBlocks->GetAt(apFile->m_currentform.flags, psubBlocks))
-              apFile->NextForm(true);
-            else
-              apFile->NextGroup();
-            pcells = 0;
-            pforms = 0;
-            break;
-          case 3:
-          case 5:
-            if (psubBlocks->GetAt(apFile->m_currentform.flags, pcells))
-              apFile->NextForm(true);
-            else
-              apFile->NextGroup();
-            pforms = 0;
-            break;
-          case 6:
-            if (pforms) {
-              bool bpersistent = pforms->Flags.bPersistent;
-              bool btemporary = pforms->Flags.bTemporary;
-              if (boptimized && icurrentWorldID == 0 && btemporary &&
-                  apFile->m_currentform.iVersionControl != 0) {
-                offsetArray.Add(
-                    OffsetData(apFile->m_currentform.iVersionControl, pforms));
-                btemporary = false;
-              }
-              if (bpersistent || btemporary)
-                apFile->NextForm(true);
-              else
-                apFile->NextGroup();
-            } else
-              apFile->NextGroup();
-            break;
-          case 8:
-            // The cast keeps the listing's shift-and-test read of the bit.
-            if (static_cast<bool>(pforms->Flags.bPersistent))
-              apFile->NextForm(true);
-            else
-              apFile->NextGroup();
-            break;
-          case 9:
-            if (static_cast<bool>(pforms->Flags.bTemporary))
-              apFile->NextForm(true);
-            else
-              apFile->NextGroup();
-            break;
-          default:
-            apFile->NextGroup();
-            break;
-          }
-        } else {
-          if (GetAt(apFile->m_currentform.flags, pforms))
-            apFile->NextForm(true);
-          else
-            apFile->NextGroup();
-        }
-      } else {
-        pcellBlocks = 0;
-        if (ilabel == formEnumString_74_iFormString) {
-          if (pWorldSpaces)
-            apFile->NextForm(true);
-          else
-            apFile->NextGroup();
-        } else {
-          if (pInteriorCells) {
-            pcellBlocks = pInteriorCells;
-            apFile->NextForm(true);
-          } else
-            apFile->NextGroup();
-        }
-        psubBlocks = 0;
-        pcells = 0;
-        pforms = 0;
-      }
-    } else if (apFile->m_currentform.form == formEnumString_74_iFormString) {
-      icurrentWorldID = apFile->m_currentform.iFormID;
-      apFile->NextForm(true);
-    } else if (apFile->m_currentform.form == formEnumString_63_iFormString) {
-      if (pcells) {
-        icurrentCellID = apFile->m_currentform.iFormID;
-        unsigned int icellKey = icurrentCellID;
-        if (pcellBlocks && pcellBlocks->bExterior) {
-          CellCoordData coorddata;
-          memset(&coorddata, 0, sizeof(coorddata));
-          for (CHUNK_ID chunk = apFile->GetTESChunk(); chunk;
-               chunk = apFile->GetTESChunk()) {
-            if (chunk == 'CLCX') {
-              apFile->GetChunkData(&coorddata, sizeof(coorddata));
-              break;
-            }
-            if (!apFile->NextChunk())
-              break;
-          }
-          apFile->TESRewindChunk();
-          icellKey = (static_cast<short>(coorddata.iX) << 16) |
-                     static_cast<unsigned short>(coorddata.iY);
-        }
-        pLastLoadedCell_2 = 0;
-        if (pcells->GetAt(icellKey, pforms)) {
-          pforms->Flags.bVisited = true;
-          if (pforms->Flags.bConstruct) {
-            BSTSingletonSDMBase_pinstanceS_17->ConstructObject(apFile, false, 0, false);
-            apFile->NextForm(true);
-            ConstructFormData formData;
-            formData.pForm = TESForm_GetFormByNumericID(icurrentCellID);
-            if (formData.pForm) {
-              formData.Flags = pforms->Flags;
-              apConstructedForms->AddForm(formData);
-            }
-            ++iconstructed;
-          } else
-            apFile->NextForm(true);
-        } else
-          apFile->NextForm(true);
-      } else {
-        pforms = pcellBlocks->pPersistentCellForms;
-        if (pforms)
-          pforms->Flags.bVisited = true;
-        icurrentCellID = apFile->m_currentform.iFormID;
-        pLastLoadedCell_2 = 0;
-        apFile->NextForm(true);
-      }
-    } else if (apFile->m_currentform.form == formEnumString_89_iFormString) {
-      if (static_cast<int>(apFile->m_currentform.iFormID) == -2 ||
-          static_cast<int>(apFile->m_currentform.iFormID) == -1) {
-        if (offsetArray.size != 0)
-          currentOffsetData = offsetArray[ioffsetIndex++];
-        else
-          apFile->m_currentform.form = 0;
-      } else
-        apFile->NextForm(true);
-    } else {
-      unsigned int iformID = apFile->m_currentform.iFormID;
-      ConstructFormData formData;
-      if (pforms->GetAt(iformID, formData)) {
-        if (icurrentWorldID != 0 &&
-            (!pLastLoadedWorld_2 || pLastLoadedWorld_2->iFormID != icurrentWorldID))
-          pLastLoadedWorld_2 = TESForm_GetFormByNumericID(icurrentWorldID);
-        if (icurrentCellID != 0 &&
-            (!pLastLoadedCell_2 || pLastLoadedCell_2->iFormID != icurrentCellID))
-          pLastLoadedCell_2 = TESForm_GetFormByNumericID(icurrentCellID);
-        BSTSingletonSDMBase_pinstanceS_17->ConstructObject(apFile, false, formData.pForm, true);
-        apFile->NextForm(true);
-        if (!formData.pForm)
-          formData.pForm = TESForm_GetFormByNumericID(iformID);
-        if (formData.pForm)
-          apConstructedForms->AddForm(formData);
-        ++iconstructed;
-      } else
-        apFile->NextForm(true);
-    }
-    if (iendOffset != 0 && iendOffset <= apFile->m_fileoffset) {
-      if (offsetArray.size > ioffsetIndex)
-        currentOffsetData = offsetArray[ioffsetIndex++];
-      else
-        apFile->m_currentform.form = 0;
-    }
-    if (currentOffsetData.iOffset != 0) {
-      apFile->SetOffset(currentOffsetData.iOffset);
-      unsigned int ilength = apFile->m_currentform.length;
-      unsigned int inewWorldID = 0;
-      if (apFile->m_currentform.iFormID == 1) {
-        inewWorldID = apFile->m_currentform.flags;
-        apFile->NextForm(true);
-      }
-      psubBlocks = 0;
-      icurrentCellID = 0;
-      icurrentWorldID = 0;
-      iendOffset = apFile->m_fileoffset + ilength;
-      pcellBlocks = 0;
-      pcells = 0;
-      pforms = 0;
-      if (inewWorldID != 0) {
-        icurrentWorldID = inewWorldID;
-        BGSConstructWorldSpacesMap::Entry *pentry =
-            pWorldSpaces->Find(inewWorldID);
-        if (pentry)
-          pcellBlocks = pentry->value;
-        if (apFile->m_currentform.iFormID == 9)
-          apFile->NextGroup();
-      } else {
-        icurrentCellID = apFile->m_currentform.flags;
-        pforms = currentOffsetData.pForms;
-      }
-    }
-  }
-  pLastLoadedWorld_2 = 0;
-  pLastLoadedCell_2 = 0;
-}
-}   // namespace ns_BGSConstructFormsInFileMap_ConstructForms
-#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+}   // namespace ns_BGSConstructFormsInAllFilesMap_dtor

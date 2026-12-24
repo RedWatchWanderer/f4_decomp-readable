@@ -42,7 +42,7 @@ public:
 template <int N>
 struct BSIntToType {};
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 enum MEM_CONTEXT {
     MC_VM_OBJECT = 0x14
@@ -50,10 +50,10 @@ enum MEM_CONTEXT {
 
 class AutoMemContext {
 public:
-    explicit AutoMemContext(MEM_CONTEXT aeMemContext) : iOldMemContext(static_cast<MEM_CONTEXT>(etMemContextS_2)) {
-        etMemContextS_2 = aeMemContext;
+    explicit AutoMemContext(MEM_CONTEXT aeMemContext) : iOldMemContext(static_cast<MEM_CONTEXT>(etMemContextS)) {
+        etMemContextS = aeMemContext;
     }
-    ~AutoMemContext() { etMemContextS_2 = iOldMemContext; }
+    ~AutoMemContext() { etMemContextS = iOldMemContext; }
 
     MEM_CONTEXT iOldMemContext;
 };

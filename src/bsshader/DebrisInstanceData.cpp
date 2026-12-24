@@ -7,6 +7,8 @@
 #include "NiRefObject.h"
 #include <new>
 #include <string.h>
+#include <xmmintrin.h>
+#include <emmintrin.h>
 
 // @f4 0x1428dc1a0
 namespace ns_NVFlex_DebrisInstanceData_ctor {
@@ -232,7 +234,7 @@ namespace ns_NVFlex_DebrisInstanceDataOwner_ctor {
 // The base constructor (0x141bb0bc0) and the array constructors are not bound yet, so they are called by
 // placeholder and the vtable is stored explicitly in the order the game's constructor does it.
 
-void BSGeometry_ctor_void(void* base);                         // the base class constructor
+void BSGeometry_ctor(void* base);                         // the base class constructor
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);   // BSTArrayHeapAllocator's constructor
 void BSTArrayBase_ctor(BSTArrayBase* base);                 // BSTArrayBase's constructor
 
@@ -263,7 +265,7 @@ namespace NVFlex
 
     DebrisInstanceDataOwner::DebrisInstanceDataOwner()
     {
-        BSGeometry_ctor_void(this);
+        BSGeometry_ctor(this);
         vtbl = NVFlex_DebrisInstanceDataOwner_vftable;
         Construct(&instances);
     }
@@ -489,7 +491,7 @@ void NVFlex_DebrisInstanceDataOwner_RecycleInstanceData(DebrisInstanceDataOwner*
 }   // namespace ns_NVFlex_DebrisInstanceDataOwner_RecycleInstanceData
 
 // @f4 0x1428dc670
-namespace ns_BSTArray_Add_NVFlex_DebrisInstanceData {
+namespace ns_BSTArray_Add_DebrisInstanceData {
 struct RefCounted {
     void* field_00;
     unsigned int refCount;
@@ -511,7 +513,7 @@ struct RefArray {
 };
 
 // Appends a reference-counted pointer to an array, taking a reference, and returns its index.
-unsigned int BSTArray_Add_NVFlex_DebrisInstanceData(RefArray* array, RefCounted* item)
+unsigned int BSTArray_Add_DebrisInstanceData(RefArray* array, RefCounted* item)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     unsigned int index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
@@ -520,10 +522,10 @@ unsigned int BSTArray_Add_NVFlex_DebrisInstanceData(RefArray* array, RefCounted*
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_NVFlex_DebrisInstanceData
+}   // namespace ns_BSTArray_Add_DebrisInstanceData
 
 // @f4 0x1428dc710
-namespace ns_BSTArray_ctor_DebrisInstanceData {
+namespace ns_BSTArray_ctor_DebrisData {
 struct AlignedArray;
 struct ArrayStorage;
 
@@ -561,15 +563,15 @@ struct AlignedArray
         BSTArrayBase_InitialReserve(Storage(), &binding, capacity, 0x90);
     }
 
-    AlignedArray* BSTArray_ctor_DebrisInstanceData(uint32_t capacity);
+    AlignedArray* BSTArray_ctor_DebrisData(uint32_t capacity);
 };
 
-AlignedArray* AlignedArray::BSTArray_ctor_DebrisInstanceData(uint32_t capacity)
+AlignedArray* AlignedArray::BSTArray_ctor_DebrisData(uint32_t capacity)
 {
     this->AlignedArray::AlignedArray(capacity);
     return this;
 }
-}   // namespace ns_BSTArray_ctor_DebrisInstanceData
+}   // namespace ns_BSTArray_ctor_DebrisData
 
 // @f4 0x1428dc770
 namespace ns_BSTArray_NiPointer_NVFlex_DebrisInstanceData_BSTArrayHeapAllocator_ctor {
@@ -594,13 +596,13 @@ RecordArray* BSTArray_NiPointer_NVFlex_DebrisInstanceData_BSTArrayHeapAllocator_
 }   // namespace ns_BSTArray_NiPointer_NVFlex_DebrisInstanceData_BSTArrayHeapAllocator_ctor
 
 // @f4 0x1428dc7e0
-namespace ns_BSTArray_dtor_DebrisInstanceData {
+namespace ns_BSTArray_dtor_DebrisData {
 void BSTArrayBase_dtor(void* base);
 void BSTAlignedHeapArrayAllocatorBase_dtor(void* allocator);
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* allocator);
 
 // src: REASONED; Releases the array storage and bases.
-void BSTArray_dtor_DebrisInstanceData(void* array) {
+void BSTArray_dtor_DebrisData(void* array) {
     auto bytes = static_cast<unsigned char*>(array);
     if (*static_cast<void**>(array)) {
         BSTAlignedHeapArrayAllocatorBase_Deallocate(array);
@@ -609,7 +611,7 @@ void BSTArray_dtor_DebrisInstanceData(void* array) {
     BSTArrayBase_dtor(bytes + 0x10);
     BSTAlignedHeapArrayAllocatorBase_dtor(array);
 }
-}   // namespace ns_BSTArray_dtor_DebrisInstanceData
+}   // namespace ns_BSTArray_dtor_DebrisData
 
 // @f4 0x1428dc820
 namespace ns_BSTArray_NiPointer_NVFlex_DebrisInstanceData_BSTArrayHeapAllocator_dtor {
@@ -700,7 +702,7 @@ RefCell42a* NiPointer_NVFlex_DebrisInstanceDataOwner_operator_assign(RefCell42a*
 }   // namespace ns_NiPointer_NVFlex_DebrisInstanceDataOwner_operator_assign
 
 // @f4 0x1428dc910
-namespace ns_std_Func_class_operator_call_DebrisInstanceData {
+namespace ns_std_Func_class_operator_call_BSTArray_NVFlex_DebrisData_DebrisInstanceData {
 namespace std
 {
 	__declspec(dllimport) __declspec(noreturn) void _Xbad_function_call();
@@ -712,17 +714,17 @@ struct Virtual3
 	virtual void F2();
 };
 
-void std_Func_class_operator_call_DebrisInstanceData(char* apThis)
+void std_Func_class_operator_call_BSTArray_NVFlex_DebrisData_DebrisInstanceData(char* apThis)
 {
 	Virtual3* pImpl = *reinterpret_cast<Virtual3**>(apThis + 0x18);
 	if (!pImpl)
 		std::_Xbad_function_call();
 	pImpl->F2();
 }
-}   // namespace ns_std_Func_class_operator_call_DebrisInstanceData
+}   // namespace ns_std_Func_class_operator_call_BSTArray_NVFlex_DebrisData_DebrisInstanceData
 
 // @f4 0x1428dc930
-namespace ns_std_Func_class_operator_call_DebrisInstanceData_2 {
+namespace ns_std_Func_class_operator_call_BSTArray_NVFlex_DebrisData_DebrisInstanceData_2 {
 namespace std
 {
 	__declspec(dllimport) __declspec(noreturn) void _Xbad_function_call();
@@ -734,14 +736,14 @@ struct Virtual3
 	virtual void F2();
 };
 
-void std_Func_class_operator_call_DebrisInstanceData_2(char* apThis)
+void std_Func_class_operator_call_BSTArray_NVFlex_DebrisData_DebrisInstanceData_2(char* apThis)
 {
 	Virtual3* pImpl = *reinterpret_cast<Virtual3**>(apThis + 0x18);
 	if (!pImpl)
 		std::_Xbad_function_call();
 	pImpl->F2();
 }
-}   // namespace ns_std_Func_class_operator_call_DebrisInstanceData_2
+}   // namespace ns_std_Func_class_operator_call_BSTArray_NVFlex_DebrisData_DebrisInstanceData_2
 
 // @f4 0x1428dc950
 namespace ns_NiPointer_NVFlex_DebrisInstanceData_scalar_deleting_dtor {
@@ -852,7 +854,7 @@ struct BhkNPCollisionObjectPtrArray {
 };
 
 // Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_DebrisInstanceData(BhkNPCollisionObjectPtrArray* array)
+uint32_t BSTArray_AddUninitialized_NVFlex(BhkNPCollisionObjectPtrArray* array)
 {
     uint32_t currentCapacity = array->heap.capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
@@ -861,11 +863,11 @@ uint32_t BSTArray_AddUninitialized_DebrisInstanceData(BhkNPCollisionObjectPtrArr
 }   // namespace ns_BSTArray_AddUninitialized_DebrisInstanceData
 
 // @f4 0x1428dcaf0
-namespace ns_BSTArray_Clear_DebrisInstanceData {
+namespace ns_BSTArray_Clear_DebrisData {
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* array);
 
 // src: REASONED; Clears the array and optionally frees its storage.
-void BSTArray_Clear_DebrisInstanceData(void* array, bool releaseStorage) {
+void BSTArray_Clear_DebrisData(void* array, bool releaseStorage) {
     if (*static_cast<void**>(array)) {
         if (releaseStorage) {
             BSTAlignedHeapArrayAllocatorBase_Deallocate(array);
@@ -874,7 +876,7 @@ void BSTArray_Clear_DebrisInstanceData(void* array, bool releaseStorage) {
         reinterpret_cast<BSTArrayBase*>(bytes + 0x10)->size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_DebrisInstanceData
+}   // namespace ns_BSTArray_Clear_DebrisData
 
 // @f4 0x1428dcb20
 namespace ns_BSTArray_NiPointer_NVFlex_DebrisInstanceData_BSTArrayHeapAllocator_Clear {
@@ -968,7 +970,7 @@ const void* BGSProcedureRangeExecState::NVFlex_DebrisInstanceDataOwner_GetRTTI()
 }   // namespace ns_NVFlex_DebrisInstanceDataOwner_GetRTTI
 
 // @f4 0x1428dcc20
-namespace ns_BSTArray_InitialReserve_DebrisInstanceData {
+namespace ns_BSTArray_InitialReserve_DebrisData {
 // src: RTTI (BSTAlignedHeapArrayAllocator<16>::AllocatorFunctor): an array allocator for 16-byte aligned heap
 // blocks, with its functor.
 template <uint32_t Alignment>
@@ -998,14 +1000,14 @@ void BSTArrayBase_InitialReserve(BSTArrayBase* base, const BSTArrayBase::IAlloca
 
 // src: reasoned name (BSTArray<T, BSTAlignedHeapArrayAllocator<16>>::reserve, one instance of the template). Makes
 // room for count items of 0x90 bytes through a temporary allocator functor.
-void BSTArray_InitialReserve_DebrisInstanceData(AlignedHeapArrayParts* array, uint32_t count)
+void BSTArray_InitialReserve_DebrisData(AlignedHeapArrayParts* array, uint32_t count)
 {
     BSTArrayBase_InitialReserve(&array->base, BSTAlignedHeapArrayAllocator<16>::AllocatorFunctor(&array->allocator), count, 0x90);
 }
-}   // namespace ns_BSTArray_InitialReserve_DebrisInstanceData
+}   // namespace ns_BSTArray_InitialReserve_DebrisData
 
 // @f4 0x1428dcc80
-namespace ns_BSTArray_RemoveLast_DebrisInstanceData {
+namespace ns_BSTArray_RemoveLast_NVFlex {
 class Ref {
 public:
     virtual void Unk00();
@@ -1019,7 +1021,7 @@ struct Stack {
 };
 
 // Pops the top reference, releasing it.
-void BSTArray_RemoveLast_DebrisInstanceData(Stack* stack)
+void BSTArray_RemoveLast_NVFlex(Stack* stack)
 {
     Ref* top = stack->items[stack->count - 1];
     if (top && _InterlockedDecrement(&top->refCount) == 0) {
@@ -1027,4 +1029,19 @@ void BSTArray_RemoveLast_DebrisInstanceData(Stack* stack)
     }
     --stack->count;
 }
-}   // namespace ns_BSTArray_RemoveLast_DebrisInstanceData
+}   // namespace ns_BSTArray_RemoveLast_NVFlex
+
+// @f4 0x142b502b0
+namespace ns_init_NVFlex_DebrisInstanceDataOwner_ms_RTTI {
+struct TypeRegistration;
+struct TypeInfo;
+extern TypeRegistration NVFlex_DebrisInstanceDataOwner_ms_RTTI;
+extern TypeInfo BSGeometry_ms_RTTI;
+void NiRTTI_ctor(TypeRegistration* registration, const char* name, TypeInfo* info);
+
+// Registers the DebrisInstanceDataOwner type by name.  src: STRING "DebrisInstanceDataOwner"
+void init_NVFlex_DebrisInstanceDataOwner_ms_RTTI()
+{
+    NiRTTI_ctor(&NVFlex_DebrisInstanceDataOwner_ms_RTTI, "DebrisInstanceDataOwner", &BSGeometry_ms_RTTI);
+}
+}   // namespace ns_init_NVFlex_DebrisInstanceDataOwner_ms_RTTI

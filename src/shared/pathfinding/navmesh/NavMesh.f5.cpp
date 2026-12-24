@@ -336,9 +336,9 @@ public:
 };
 void* ResolveOptionalFormReferenceAt0(const void* pathing, void* const* reference);
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned id);  // TESForm::GetFormByNumericID
-extern "C" const void* BSTSingletonSDMBase_pinstanceS_3;            // Pathing singleton
+extern "C" const void* BSTSingletonSDMBase_pinstanceS_Pathing;            // Pathing singleton
 extern "C" BSNavmeshInfoMap* BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;       // BSNavmeshInfoMap singleton
-extern "C" const unsigned NAVMESH_COVER_EDGE_HAS_COVER_MASK_NavMesh[3];     // NAVMESH_COVER_EDGE_HAS_COVER_MASK
+extern "C" const unsigned NAVMESH_COVER_EDGE_HAS_COVER_MASK[3];     // NAVMESH_COVER_EDGE_HAS_COVER_MASK
 extern "C" bool bFixPortalEdgeindices_uValue_str;                   // portal index repair switch
 extern "C" const __m128 DirectX_g_XMInfinity;           // packed positive infinity
 
@@ -379,7 +379,7 @@ struct __declspec(align(16)) AlignedPoint : public NiPoint3A {
 // Q14: ResolveCell is our helper for inlining the lookup through the pathing singleton.
 inline TESObjectCELL* ResolveCell(const BSTSmartPointer<BSPathingCell>* reference) {
     return static_cast<TESObjectCELL*>(
-        ResolveOptionalFormReferenceAt0(BSTSingletonSDMBase_pinstanceS_3, reinterpret_cast<void* const*>(&reference->object)));
+        ResolveOptionalFormReferenceAt0(BSTSingletonSDMBase_pinstanceS_Pathing, reinterpret_cast<void* const*>(&reference->object)));
 }
 }
 
@@ -637,7 +637,7 @@ bool NavMesh::CheckNavMesh(bool abFix, BSTArray<NavMeshWarningData, BSTArrayHeap
         const BSNavmeshTriangle& triangle = Triangles[i];
         for (unsigned edge = 0; edge < 3; ++edge) {
             const unsigned short cover = GetCoverIndexForEdge(i, edge);
-            if (triangle.HasFlag(NAVMESH_COVER_EDGE_HAS_COVER_MASK_NavMesh[edge])) {
+            if (triangle.HasFlag(NAVMESH_COVER_EDGE_HAS_COVER_MASK[edge])) {
                 // Q14: Separate the three repairs so the compiler keeps the mesh base live until it merges them.
                 if (cover == kNoIndex) {
                     RemoveCoverFromEdge(i, edge);

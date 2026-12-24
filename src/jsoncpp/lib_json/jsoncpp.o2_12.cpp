@@ -70,7 +70,7 @@ unsigned int ValueIteratorBase::index() const {
 }   // namespace ns_Json_ValueIteratorBase_index
 
 // @f4 0x141497a40
-namespace ns_std_Tree_insert_basic_string_char_char_traits_char_allocator_char {
+namespace ns_std_Tree_insert_Tset_traits_basic_string {
 // The result that is copied out.
 struct Out
 {
@@ -85,37 +85,37 @@ struct Result
 };
 
 extern "C" char Nil_obj;
-extern "C" Result* std_Tree_Insert_nohint_bool_basic_string_char_char_traits_char_allocator_char_Nil(void* self, void* buffer, void* zero,
+extern "C" Result* std_Tree_Insert_nohint_Tset_traits_basic_string(void* self, void* buffer, void* zero,
                                  void* argument, char value);
 
 // Looks a result up and copies it to the output.
-extern "C" Out* std_Tree_insert_basic_string_char_char_traits_char_allocator_char(void* self, Out* out, void* argument)
+extern "C" Out* std_Tree_insert_Tset_traits_basic_string(void* self, Out* out, void* argument)
 {
     char value = Nil_obj;
     unsigned char buffer[16];
-    Result* result = std_Tree_Insert_nohint_bool_basic_string_char_char_traits_char_allocator_char_Nil(self, buffer, 0, argument, value);
+    Result* result = std_Tree_Insert_nohint_Tset_traits_basic_string(self, buffer, 0, argument, value);
     void* first = result->first;
     out->byte8 = result->byte8;
     out->first = first;
     return out;
 }
-}   // namespace ns_std_Tree_insert_basic_string_char_char_traits_char_allocator_char
+}   // namespace ns_std_Tree_insert_Tset_traits_basic_string
 
 // @f4 0x141497e10
-namespace ns_std_set_insert_basic_string_char_char_traits_char_allocator_char {
+namespace ns_std_set_insert_char {
 extern uint8_t Nil_obj;
-uint64_t std_Tree_Insert_nohint_bool_basic_string_char_char_traits_char_allocator_char_Nil(uint8_t *, uint8_t *, uint64_t, uint8_t *, uint8_t);
+uint64_t std_Tree_Insert_nohint_Tset_traits_basic_string(uint8_t *, uint8_t *, uint64_t, uint8_t *, uint8_t);
 
-uint8_t * std_set_insert_basic_string_char_char_traits_char_allocator_char(uint8_t *self,uint8_t *a1,uint8_t *a2)
+uint8_t * std_set_insert_char(uint8_t *self,uint8_t *a1,uint8_t *a2)
 {
     uint8_t v1;
     struct { uint64_t *v; } w_v2;
     __m128 s18;
 
-    w_v2.v = (uint64_t *) std_Tree_Insert_nohint_bool_basic_string_char_char_traits_char_allocator_char_Nil ((uint8_t *)self,(uint8_t *)&s18,0,a2,Nil_obj);
+    w_v2.v = (uint64_t *) std_Tree_Insert_nohint_Tset_traits_basic_string ((uint8_t *)self,(uint8_t *)&s18,0,a2,Nil_obj);
     v1 = *(uint8_t *)(w_v2.v + 1);
     *(uint64_t *)a1 = *w_v2.v;
     a1[8] = v1;
     return a1;
 }
-}   // namespace ns_std_set_insert_basic_string_char_char_traits_char_allocator_char
+}   // namespace ns_std_set_insert_char

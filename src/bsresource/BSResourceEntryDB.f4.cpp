@@ -66,7 +66,7 @@ struct WriterPointer {
 
 BSResource::SDirectory2::ReaderPointer BSResource_SDirectory2_GetReader();
 BSResource::SDirectory2::WriterPointer BSResource_SDirectory2_GetWriter();
-bool BSResource_SDirectory2_Retrieve_BSResourceArchive2_2(BSResource::SDirectory2::Cursor& arCursor, const BSResource::ID& arID, BSTSmartPointer<BSResource::Stream>& arspStream);
+bool BSResource_SDirectory2_Retrieve_ID_Stream(BSResource::SDirectory2::Cursor& arCursor, const BSResource::ID& arID, BSTSmartPointer<BSResource::Stream>& arspStream);
 void BSResource_SDirectory2_Register(const BSResource::SDirectory2::WriterPointer& arWriter, const BSResource::ID& arID, const char* apName, BSResource::Location* apLocation);
 
 namespace BSResource {
@@ -83,7 +83,7 @@ ErrorCode IEntryDB::GetOrCreateStream(const char* apNameText, Location& arLocati
 {
     ID id(apNameText);
     ErrorCode result = EC_NONE;
-    if (!BSResource_SDirectory2_Retrieve_BSResourceArchive2_2(*BSResource_SDirectory2_GetReader().pCursor, id, arspStream)) {
+    if (!BSResource_SDirectory2_Retrieve_ID_Stream(*BSResource_SDirectory2_GetReader().pCursor, id, arspStream)) {
         Location* plocation = 0;
         if (apNameText) {
             result = arLocation.DoCreateStream(apNameText, arspStream, plocation, false, 0);

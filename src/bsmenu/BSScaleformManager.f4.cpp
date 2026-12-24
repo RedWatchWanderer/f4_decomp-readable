@@ -601,16 +601,16 @@ private:
 extern "C" const float fDebugFontSize_uValue_str;
 extern "C" const char* sDebugTextFont_uValue_str;
 enum MEM_CONTEXT { kScaleformTextContext = 0x42 };
-extern "C" __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern "C" __declspec(thread) MEM_CONTEXT etMemContextS;
 
 class AutoMemContext
 {
 public:
-    explicit AutoMemContext(MEM_CONTEXT context) : previousContext(etMemContextS_2)
+    explicit AutoMemContext(MEM_CONTEXT context) : previousContext(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
-    ~AutoMemContext() { etMemContextS_2 = previousContext; }
+    ~AutoMemContext() { etMemContextS = previousContext; }
 
 private:
     MEM_CONTEXT previousContext;
@@ -649,7 +649,7 @@ void BSScaleformManager::SetupTextManager(Scaleform::GFx::MovieDef* movieDef)
 }   // namespace ns_BSScaleformManager_SetupTextManager
 
 // @f4 0x142111c40
-namespace ns_BSTScatterTableBase_KillTable_void_BSFixedStringWCS_BSFixedStringWCS_bool {
+namespace ns_BSTScatterTableBase_KillTable_BSFixedStringWCS {
 // The engine heap.  src: PC_PDB_2019
 class MemoryManager {
 public:
@@ -775,7 +775,7 @@ typedef BSTScatterTableTraits<BSFixedStringWCS, BSFixedStringWCS, BSTScatterTabl
 
 template void BSTScatterTableBase<TableTraits>::KillTable(
     void (&functor)(BSFixedStringWCS const&, BSFixedStringWCS const&), bool freeEntries);
-}   // namespace ns_BSTScatterTableBase_KillTable_void_BSFixedStringWCS_BSFixedStringWCS_bool
+}   // namespace ns_BSTScatterTableBase_KillTable_BSFixedStringWCS
 
 // @f4 0x142b15540
 namespace ns_init_bFileUncacheOnMenuOpen {

@@ -100,12 +100,12 @@ struct Object
 	unsigned __int64 u88;
 };
 
-void Scaleform_Render_ShapeDataFloatTempl_EndShape_AS3_All(unsigned __int64);
+void Scaleform_Render_ShapeDataFloatTempl_EndShape_Array(unsigned __int64);
 void Scaleform_Render_ShapeMeshProvider_AttachShape(Object*, unsigned __int64, unsigned int);
 
 void Scaleform_Render_ShapeDataFloatMP_CountLayers(Object* apThis)
 {
-	Scaleform_Render_ShapeDataFloatTempl_EndShape_AS3_All(apThis->u88);
+	Scaleform_Render_ShapeDataFloatTempl_EndShape_Array(apThis->u88);
 	Scaleform_Render_ShapeMeshProvider_AttachShape(apThis, apThis->u88, 0);
 }
 }   // namespace ns_Scaleform_Render_ShapeDataFloatMP_CountLayers

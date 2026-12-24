@@ -6,11 +6,12 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "Setting.h"
 
 // @f4 0x1409e5f40
 namespace ns_BSIdleInputWatcher_ctor {
 class BSIdleInputWatcher;
-extern BSIdleInputWatcher* BSTSingletonSDMBase_pinstanceS_111;
+extern BSIdleInputWatcher* BSTSingletonSDMBase_pinstanceS_BSIdleInputWatcher;
 struct IdleSingleton
 {
     unsigned char storage;
@@ -49,7 +50,14 @@ public:
     BSIdleInputWatcher();
     virtual ~BSIdleInputWatcher();
 };
-inline IdleSingleton::IdleSingleton() {BSTSingletonSDMBase_pinstanceS_111=static_cast<BSIdleInputWatcher*>(this);}
+inline IdleSingleton::IdleSingleton() {BSTSingletonSDMBase_pinstanceS_BSIdleInputWatcher=static_cast<BSIdleInputWatcher*>(this);}
 // src: PC_PDB_2019 0x1409e5f40
 BSIdleInputWatcher::BSIdleInputWatcher() : uiLastInputTime(~static_cast<unsigned __int64>(0)), byDisableCount(0), bIsInputIdle(false) {}
 }   // namespace ns_BSIdleInputWatcher_ctor
+
+// @f4 0x142bc6d90
+namespace ns_atexit_fSecsBeforeIdle {
+// src: PC_PDB_2019 0x142a756f0: fSecsBeforeIdle. One definition, two functions: its dynamic initializer 0x142a756f0 and its atexit
+// destructor 0x142bc6d90.
+SettingT<INISettingCollection> fSecsBeforeIdle("fSecsBeforeIdle:General", 120.0f);
+}   // namespace ns_atexit_fSecsBeforeIdle

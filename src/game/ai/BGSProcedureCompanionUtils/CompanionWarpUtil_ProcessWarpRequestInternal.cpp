@@ -353,8 +353,8 @@ public:
     static bool CheckStraightPathNavmeshFast(TESObjectREFR* apRef, const NiPoint3& akStart, NiPoint3& akEnd, float afRadius);
 };
 
-extern Pathing* BSTSingletonSDMBase_pinstanceS_3;
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;
+extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern BSFixedString IMovementMessageInterface_TypeString;
 extern const float real_41200000;
 extern const float real_43c80000;
@@ -404,7 +404,7 @@ bool CompanionWarpUtil::ProcessWarpRequestInternal(const Actor& aWarpSubject, co
             bool bInWater = aWarpToTarget.GetRelevantWaterHeight() > aWarpToTarget.data.Location.z;
             if (bInWater)
             {
-                float fWaterHeight = BSTSingletonSDMBase_pinstanceS_3->WaterHeight.GetWaterHeight(targetLocation);
+                float fWaterHeight = BSTSingletonSDMBase_pinstanceS_Pathing->WaterHeight.GetWaterHeight(targetLocation);
                 float fSurface = targetLocation.Location.z > fWaterHeight ? targetLocation.Location.z : fWaterHeight;
                 goalPosition.z = aWarpSubject.GetFloatHeight() + fSurface + real_41200000;
             }
@@ -414,7 +414,7 @@ bool CompanionWarpUtil::ProcessWarpRequestInternal(const Actor& aWarpSubject, co
             {
                 BSPathingAvoidNodeArray avoidNodeArray;
                 Pathing::AddAvoidNodesForActorFunctor addAvoidNodes(avoidNodeArray, aWarpSubject, real_43c80000);
-                ProcessLists* pProcessLists = BSTSingletonSDMBase_pinstanceS_15;
+                ProcessLists* pProcessLists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
                 bool bContinue = true;
                 for (unsigned int i = 0; i < pProcessLists->highActorHandles.size && bContinue; ++i)
                     bContinue = addAvoidNodes(pProcessLists->highActorHandles[i]);
@@ -465,7 +465,7 @@ bool CompanionWarpUtil::ProcessWarpRequestInternal(const Actor& aWarpSubject, co
                     goalLocation = BSPathingLocation(goalPosition, targetLocation);
                     if (bInWater)
                     {
-                        goalPosition.z = BSTSingletonSDMBase_pinstanceS_3->WaterHeight.GetWaterHeight(goalLocation) + aWarpSubject.GetFloatHeight() + real_41200000;
+                        goalPosition.z = BSTSingletonSDMBase_pinstanceS_Pathing->WaterHeight.GetWaterHeight(goalLocation) + aWarpSubject.GetFloatHeight() + real_41200000;
                         goalLocation = BSPathingLocation(goalPosition, targetLocation);
                         goalLocation.ResolveNavMeshInfo(filter);
                     }

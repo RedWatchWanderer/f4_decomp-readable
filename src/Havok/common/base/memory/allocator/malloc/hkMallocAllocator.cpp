@@ -5,6 +5,10 @@
 #include <malloc.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include <stdint.h>
+#include <xmmintrin.h>
+#include <emmintrin.h>
+#include "BSTArray.h"
 
 // @f4 0x1417fb100
 namespace ns_hkMallocAllocator_blockAlloc {
@@ -176,3 +180,25 @@ void* hkMallocAllocator_scalar_deleting_dtor(void* apArg1)
     return apArg1;
 }
 }   // namespace ns_hkMallocAllocator_scalar_deleting_dtor
+
+// @f4 0x142ae1ea0
+namespace ns_init_s_defaultMallocAllocator {
+void atexit_s_defaultMallocAllocator();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_s_defaultMallocAllocator()
+{
+    atexit_atonexit(atexit_s_defaultMallocAllocator);
+}
+}   // namespace ns_init_s_defaultMallocAllocator
+
+// @f4 0x142bfcab0
+namespace ns_atexit_s_defaultMallocAllocator {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char s_defaultMallocAllocator;
+void hkMemoryAllocator_dtor(void *object);
+
+void atexit_s_defaultMallocAllocator() { hkMemoryAllocator_dtor(&s_defaultMallocAllocator); }
+}   // namespace ns_atexit_s_defaultMallocAllocator

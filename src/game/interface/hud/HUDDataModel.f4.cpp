@@ -41,7 +41,7 @@ public:
     uint8_t eventSources[8];   // +10
 };
 // The global event singleton.  src: PC_PDB_2019 (BSTGlobalEvent* pinstanceS)
-extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_8;
+extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 
 struct ColorUpdateEvent;
 struct RevertPlayerCharacterEvent;
@@ -50,72 +50,72 @@ class SaveLoadMessageTypeEvent;
 struct QueueSurvivalBumpDownMessage;
 
 // The source of the ColorUpdateEvent events, made in place on first use, and its storage.  src: reasoned
-extern BSTGlobalEvent::EventSource<ColorUpdateEvent>* BSTSingletonSDMBase_pinstanceS_176;
-extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_75[];
+extern BSTGlobalEvent::EventSource<ColorUpdateEvent>* BSTSingletonSDMBase_pinstanceS_ColorUpdateEvent;
+extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_ColorUpdateEvent[];
 __forceinline BSTGlobalEvent::EventSource<ColorUpdateEvent>* GetEventSource(ColorUpdateEvent*)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_176) {
-        BSTSingletonSDMBase_pinstanceS_176 = new (BSTSingletonSDMOpStaticBuffer_cBuffer_75) BSTGlobalEvent::EventSource<ColorUpdateEvent>(BSTSingletonSDMBase_pinstanceS_8->eventSources);
+    if (!BSTSingletonSDMBase_pinstanceS_ColorUpdateEvent) {
+        BSTSingletonSDMBase_pinstanceS_ColorUpdateEvent = new (BSTSingletonSDMOpStaticBuffer_cBuffer_ColorUpdateEvent) BSTGlobalEvent::EventSource<ColorUpdateEvent>(BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->eventSources);
     }
-    return BSTSingletonSDMBase_pinstanceS_176;
+    return BSTSingletonSDMBase_pinstanceS_ColorUpdateEvent;
 }
 // The source of the RevertPlayerCharacterEvent events, made in place on first use, and its storage.  src: reasoned
-extern BSTGlobalEvent::EventSource<RevertPlayerCharacterEvent>* BSTSingletonSDMBase_pinstanceS_175;
-extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_74[];
+extern BSTGlobalEvent::EventSource<RevertPlayerCharacterEvent>* BSTSingletonSDMBase_pinstanceS_RevertPlayerCharacterEvent;
+extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_RevertPlayerCharacterEvent[];
 __forceinline BSTGlobalEvent::EventSource<RevertPlayerCharacterEvent>* GetEventSource(RevertPlayerCharacterEvent*)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_175) {
-        BSTSingletonSDMBase_pinstanceS_175 = new (BSTSingletonSDMOpStaticBuffer_cBuffer_74) BSTGlobalEvent::EventSource<RevertPlayerCharacterEvent>(BSTSingletonSDMBase_pinstanceS_8->eventSources);
+    if (!BSTSingletonSDMBase_pinstanceS_RevertPlayerCharacterEvent) {
+        BSTSingletonSDMBase_pinstanceS_RevertPlayerCharacterEvent = new (BSTSingletonSDMOpStaticBuffer_cBuffer_RevertPlayerCharacterEvent) BSTGlobalEvent::EventSource<RevertPlayerCharacterEvent>(BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->eventSources);
     }
-    return BSTSingletonSDMBase_pinstanceS_175;
+    return BSTSingletonSDMBase_pinstanceS_RevertPlayerCharacterEvent;
 }
 // The source of the DoBeforeNewOrLoadCompletedEvent events, made in place on first use, and its storage.  src: reasoned
-extern BSTGlobalEvent::EventSource<DoBeforeNewOrLoadCompletedEvent>* BSTSingletonSDMBase_pinstanceS_174;
-extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_73[];
+extern BSTGlobalEvent::EventSource<DoBeforeNewOrLoadCompletedEvent>* BSTSingletonSDMBase_pinstanceS_DoBeforeNewOrLoadCompletedEvent;
+extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_DoBeforeNewOrLoadCompletedEvent[];
 __forceinline BSTGlobalEvent::EventSource<DoBeforeNewOrLoadCompletedEvent>* GetEventSource(DoBeforeNewOrLoadCompletedEvent*)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_174) {
-        BSTSingletonSDMBase_pinstanceS_174 = new (BSTSingletonSDMOpStaticBuffer_cBuffer_73) BSTGlobalEvent::EventSource<DoBeforeNewOrLoadCompletedEvent>(BSTSingletonSDMBase_pinstanceS_8->eventSources);
+    if (!BSTSingletonSDMBase_pinstanceS_DoBeforeNewOrLoadCompletedEvent) {
+        BSTSingletonSDMBase_pinstanceS_DoBeforeNewOrLoadCompletedEvent = new (BSTSingletonSDMOpStaticBuffer_cBuffer_DoBeforeNewOrLoadCompletedEvent) BSTGlobalEvent::EventSource<DoBeforeNewOrLoadCompletedEvent>(BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->eventSources);
     }
-    return BSTSingletonSDMBase_pinstanceS_174;
+    return BSTSingletonSDMBase_pinstanceS_DoBeforeNewOrLoadCompletedEvent;
 }
 // The source of the SaveLoadMessageTypeEvent events, made in place on first use, and its storage.  src: reasoned
-extern BSTGlobalEvent::EventSource<SaveLoadMessageTypeEvent>* BSTSingletonSDMBase_pinstanceS_173;
-extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_72[];
+extern BSTGlobalEvent::EventSource<SaveLoadMessageTypeEvent>* BSTSingletonSDMBase_pinstanceS_SaveLoadMessageTypeEvent;
+extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_SaveLoadMessageTypeEvent[];
 __forceinline BSTGlobalEvent::EventSource<SaveLoadMessageTypeEvent>* GetEventSource(SaveLoadMessageTypeEvent*)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_173) {
-        BSTSingletonSDMBase_pinstanceS_173 = new (BSTSingletonSDMOpStaticBuffer_cBuffer_72) BSTGlobalEvent::EventSource<SaveLoadMessageTypeEvent>(BSTSingletonSDMBase_pinstanceS_8->eventSources);
+    if (!BSTSingletonSDMBase_pinstanceS_SaveLoadMessageTypeEvent) {
+        BSTSingletonSDMBase_pinstanceS_SaveLoadMessageTypeEvent = new (BSTSingletonSDMOpStaticBuffer_cBuffer_SaveLoadMessageTypeEvent) BSTGlobalEvent::EventSource<SaveLoadMessageTypeEvent>(BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->eventSources);
     }
-    return BSTSingletonSDMBase_pinstanceS_173;
+    return BSTSingletonSDMBase_pinstanceS_SaveLoadMessageTypeEvent;
 }
 // The source of the QueueSurvivalBumpDownMessage events, made in place on first use, and its storage.  src: reasoned
-extern BSTGlobalEvent::EventSource<QueueSurvivalBumpDownMessage>* BSTSingletonSDMBase_pinstanceS_177;
-extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_76[];
+extern BSTGlobalEvent::EventSource<QueueSurvivalBumpDownMessage>* BSTSingletonSDMBase_pinstanceS_QueueSurvivalBumpDownMessage;
+extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_QueueSurvivalBumpDownMessage[];
 __forceinline BSTGlobalEvent::EventSource<QueueSurvivalBumpDownMessage>* GetEventSource(QueueSurvivalBumpDownMessage*)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_177) {
-        BSTSingletonSDMBase_pinstanceS_177 = new (BSTSingletonSDMOpStaticBuffer_cBuffer_76) BSTGlobalEvent::EventSource<QueueSurvivalBumpDownMessage>(BSTSingletonSDMBase_pinstanceS_8->eventSources);
+    if (!BSTSingletonSDMBase_pinstanceS_QueueSurvivalBumpDownMessage) {
+        BSTSingletonSDMBase_pinstanceS_QueueSurvivalBumpDownMessage = new (BSTSingletonSDMOpStaticBuffer_cBuffer_QueueSurvivalBumpDownMessage) BSTGlobalEvent::EventSource<QueueSurvivalBumpDownMessage>(BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->eventSources);
     }
-    return BSTSingletonSDMBase_pinstanceS_177;
+    return BSTSingletonSDMBase_pinstanceS_QueueSurvivalBumpDownMessage;
 }
 
 // The singleton base that keeps its instance in a static.  src: PC_PDB_2019 (class name)
 template <class T>
 class BSTSingletonSDM {
 public:
-    BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_172 = static_cast<T*>(this); }
+    BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_GameUIModel = static_cast<T*>(this); }
     // src: reasoned
     bool bUnk00;
     // The instance.  src: reasoned
-    static T* BSTSingletonSDMBase_pinstanceS_172;
+    static T* BSTSingletonSDMBase_pinstanceS_GameUIModel;
 };
 
 // The save and load message source, BSTValueEventSource<SaveLoadMessageStringEvent> (src: PC_PDB_2019), under the
 // name the symbols bind its constructor to.
-class EventSource_140a56c90 {
+class LocalEventSource {
 public:
-    EventSource_140a56c90();
+    LocalEventSource();
     uint64_t pad00[5];
 };
 // The fader menu state sink, BSTValueEventSink<FaderMenuDisplayState> (src: PC_PDB_2019), under the name the symbols
@@ -157,7 +157,7 @@ private:
     // src: PC_PDB_2019 (bound name)
     void SetGameColors() const;
 public:
-    EventSource_140a56c90 SaveLoadMessage;                        // +30
+    LocalEventSource SaveLoadMessage;                        // +30
     BSTValueEventSink_FaderMenuDisplayState FaderDisplayState;    // +58
     BSTOptional<SaveLoadMessageType> eSaveLoadMessageType;        // +80
     UICountdownTimer SaveLoadMessageDisplayTimer;                 // +88
@@ -224,11 +224,11 @@ public:
 	char pad08[0x8];
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_143; // HUDDataModel's singleton pointer
+extern void* BSTSingletonSDMBase_pinstanceS_HUDDataModel; // HUDDataModel's singleton pointer
 
 template <class T, class Op> struct BSTSingletonSDM
 {
-	~BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_143 = 0; }
+	~BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_HUDDataModel = 0; }
 };
 
 struct BSTSingletonSDMOpStaticBuffer;
@@ -269,10 +269,10 @@ public:
 };
 
 // HUDAmmoCountModel (its destructor is bound under this name)
-class EventSource_140a596d0
+class LocalEventSource
 {
 public:
-	~EventSource_140a596d0();
+	~LocalEventSource();
 	char pad00[0xa08 - 0x9e0];
 };
 
@@ -305,10 +305,10 @@ public:
 };
 
 // BSTValueEventSource<ConditionBoyEvent> (its destructor is bound under this name)
-class EventSource_140a595e0
+class EventSource
 {
 public:
-	~EventSource_140a595e0();
+	~EventSource();
 	char pad00[0x1340 - 0x1320];
 };
 
@@ -323,12 +323,12 @@ public:
 	HUDRadiationModel RadiationModel;
 	HUDExplosivesDataModel ExplosivesDataModel;
 	HUDDirectionalHitIndicatorDataModel DirectionalHitIndicatorDataModel;
-	EventSource_140a596d0 AmmoCountModel;
+	LocalEventSource AmmoCountModel;
 	HUDMessagesModel MessagesModel;
 	HUDPerkVaultBoyModel PerkVaultBoyModel;
 	HUDNotificationsModel NotificationsModel;
 	HUDActiveEffectsModel ActiveEffectsModel;
-	EventSource_140a595e0 ConditionBoy;
+	EventSource ConditionBoy;
 	CalculateCompassMarkersFunctor CompassMarkerFunctor;
 };
 
@@ -411,13 +411,13 @@ namespace InterfaceStrings
 class UI;
 
 // pinstanceS (src: PDB 1.10.155), QInstancePtr's function-local static of the UI singleton base: the UI instance pointer, read through its placeholder.
-extern UI* BSTSingletonSDMBase_pinstanceS_26;
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
 // src: PDB 1.10.155 (class, member; the singleton accessor of its base)
 class UI
 {
 public:
-    static UI* QInstance() { return BSTSingletonSDMBase_pinstanceS_26; }
+    static UI* QInstance() { return BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer; }
 
     bool GetMenuOpen(const BSFixedString& arMenuName);
 };
@@ -544,7 +544,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<ColorUpdateEvent>* BSTSingletonSDMBase_pinstanceS_176;
+extern BSTGlobalEvent::EventSource<ColorUpdateEvent>* BSTSingletonSDMBase_pinstanceS_ColorUpdateEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -586,7 +586,7 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_176 = static_cast<BSTGlobalEvent::EventSource<ColorUpdateEvent>*>(this);
+    BSTSingletonSDMBase_pinstanceS_ColorUpdateEvent = static_cast<BSTGlobalEvent::EventSource<ColorUpdateEvent>*>(this);
 }
 
 // src: RTTI (vtable)
@@ -620,7 +620,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<DoBeforeNewOrLoadCompletedEvent>* BSTSingletonSDMBase_pinstanceS_174;
+extern BSTGlobalEvent::EventSource<DoBeforeNewOrLoadCompletedEvent>* BSTSingletonSDMBase_pinstanceS_DoBeforeNewOrLoadCompletedEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -662,7 +662,7 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_174 = static_cast<BSTGlobalEvent::EventSource<DoBeforeNewOrLoadCompletedEvent>*>(this);
+    BSTSingletonSDMBase_pinstanceS_DoBeforeNewOrLoadCompletedEvent = static_cast<BSTGlobalEvent::EventSource<DoBeforeNewOrLoadCompletedEvent>*>(this);
 }
 
 // src: RTTI (vtable)
@@ -696,7 +696,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<QueueSurvivalBumpDownMessage>* BSTSingletonSDMBase_pinstanceS_177;
+extern BSTGlobalEvent::EventSource<QueueSurvivalBumpDownMessage>* BSTSingletonSDMBase_pinstanceS_QueueSurvivalBumpDownMessage;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -738,7 +738,7 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_177 = static_cast<BSTGlobalEvent::EventSource<QueueSurvivalBumpDownMessage>*>(this);
+    BSTSingletonSDMBase_pinstanceS_QueueSurvivalBumpDownMessage = static_cast<BSTGlobalEvent::EventSource<QueueSurvivalBumpDownMessage>*>(this);
 }
 
 // src: RTTI (vtable)
@@ -772,7 +772,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<RevertPlayerCharacterEvent>* BSTSingletonSDMBase_pinstanceS_175;
+extern BSTGlobalEvent::EventSource<RevertPlayerCharacterEvent>* BSTSingletonSDMBase_pinstanceS_RevertPlayerCharacterEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -814,7 +814,7 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_175 = static_cast<BSTGlobalEvent::EventSource<RevertPlayerCharacterEvent>*>(this);
+    BSTSingletonSDMBase_pinstanceS_RevertPlayerCharacterEvent = static_cast<BSTGlobalEvent::EventSource<RevertPlayerCharacterEvent>*>(this);
 }
 
 // src: RTTI (vtable)
@@ -849,7 +849,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<ConditionBoyEvent> >* BSTSingletonSDMBase_pinstanceS_189;
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<ConditionBoyEvent> >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ConditionBoyEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -891,7 +891,7 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_189 = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<ConditionBoyEvent> >*>(this);
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ConditionBoyEvent = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<ConditionBoyEvent> >*>(this);
 }
 
 // src: RTTI (vtable)
@@ -901,7 +901,7 @@ BSTGlobalEvent::EventSource<BSTValueRequestEvent<ConditionBoyEvent> >::EventSour
 }   // namespace ns_BSTGlobalEvent_EventSource_BSTValueRequestEvent_ConditionBoyEvent_ctor
 
 // @f4 0x140a570c0
-namespace ns_BSTGlobalEvent_EventSource_ctor_HUDDataModel {
+namespace ns_BSTGlobalEvent_EventSource_ctor_FaderMenuDisplayState {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(void* manager, void* source);
@@ -926,7 +926,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<FaderMenuDisplayState> >* BSTSingletonSDMBase_pinstanceS_186;
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<FaderMenuDisplayState> >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_FaderMenuDisplayState;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -968,17 +968,17 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_186 = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<FaderMenuDisplayState> >*>(this);
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_FaderMenuDisplayState = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<FaderMenuDisplayState> >*>(this);
 }
 
 // src: RTTI (vtable)
 BSTGlobalEvent::EventSource<BSTValueRequestEvent<FaderMenuDisplayState> >::EventSource(void* manager) {
     BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(manager, this);
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ctor_HUDDataModel
+}   // namespace ns_BSTGlobalEvent_EventSource_ctor_FaderMenuDisplayState
 
 // @f4 0x140a57170
-namespace ns_BSTGlobalEvent_EventSource_ctor_HUDDataModel_2 {
+namespace ns_BSTGlobalEvent_EventSource_ctor_PlayerActivatePickRefEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(void* manager, void* source);
@@ -1003,7 +1003,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerActivatePickRefEvent> >* BSTSingletonSDMBase_pinstanceS_183;
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerActivatePickRefEvent> >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerActivatePickRefEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -1045,17 +1045,17 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_183 = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerActivatePickRefEvent> >*>(this);
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerActivatePickRefEvent = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerActivatePickRefEvent> >*>(this);
 }
 
 // src: RTTI (vtable)
 BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerActivatePickRefEvent> >::EventSource(void* manager) {
     BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(manager, this);
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ctor_HUDDataModel_2
+}   // namespace ns_BSTGlobalEvent_EventSource_ctor_PlayerActivatePickRefEvent
 
 // @f4 0x140a57220
-namespace ns_BSTGlobalEvent_EventSource_ctor_HUDDataModel_3 {
+namespace ns_BSTGlobalEvent_EventSource_ctor_PlayerAutoAimActorEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(void* manager, void* source);
@@ -1080,7 +1080,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerAutoAimActorEvent> >* BSTSingletonSDMBase_pinstanceS_178;
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerAutoAimActorEvent> >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAutoAimActorEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -1122,17 +1122,17 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_178 = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerAutoAimActorEvent> >*>(this);
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAutoAimActorEvent = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerAutoAimActorEvent> >*>(this);
 }
 
 // src: RTTI (vtable)
 BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerAutoAimActorEvent> >::EventSource(void* manager) {
     BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(manager, this);
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ctor_HUDDataModel_3
+}   // namespace ns_BSTGlobalEvent_EventSource_ctor_PlayerAutoAimActorEvent
 
 // @f4 0x140a572d0
-namespace ns_BSTGlobalEvent_EventSource_ctor_HUDDataModel_4 {
+namespace ns_BSTGlobalEvent_EventSource_ctor_SaveLoadMessageStringEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(void* manager, void* source);
@@ -1157,7 +1157,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<SaveLoadMessageStringEvent> >* BSTSingletonSDMBase_pinstanceS_187;
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<SaveLoadMessageStringEvent> >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_SaveLoadMessageStringEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -1199,17 +1199,17 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_187 = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<SaveLoadMessageStringEvent> >*>(this);
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_SaveLoadMessageStringEvent = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<SaveLoadMessageStringEvent> >*>(this);
 }
 
 // src: RTTI (vtable)
 BSTGlobalEvent::EventSource<BSTValueRequestEvent<SaveLoadMessageStringEvent> >::EventSource(void* manager) {
     BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(manager, this);
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ctor_HUDDataModel_4
+}   // namespace ns_BSTGlobalEvent_EventSource_ctor_SaveLoadMessageStringEvent
 
 // @f4 0x140a57380
-namespace ns_BSTGlobalEvent_EventSource_ctor_HUDDataModel_5 {
+namespace ns_BSTGlobalEvent_EventSource_ctor_VATSCommandTargetEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(void* manager, void* source);
@@ -1234,7 +1234,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<VATSCommandTargetEvent> >* BSTSingletonSDMBase_pinstanceS_180;
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<VATSCommandTargetEvent> >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_VATSCommandTargetEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -1276,17 +1276,17 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_180 = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<VATSCommandTargetEvent> >*>(this);
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_VATSCommandTargetEvent = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<VATSCommandTargetEvent> >*>(this);
 }
 
 // src: RTTI (vtable)
 BSTGlobalEvent::EventSource<BSTValueRequestEvent<VATSCommandTargetEvent> >::EventSource(void* manager) {
     BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(manager, this);
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ctor_HUDDataModel_5
+}   // namespace ns_BSTGlobalEvent_EventSource_ctor_VATSCommandTargetEvent
 
 // @f4 0x140a57430
-namespace ns_BSTGlobalEvent_EventSource_ctor_HUDDataModel_6 {
+namespace ns_BSTGlobalEvent_EventSource_ctor_VATSForcedEnemyHealthPercentEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(void* manager, void* source);
@@ -1311,7 +1311,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<VATSForcedEnemyHealthPercentEvent> >* BSTSingletonSDMBase_pinstanceS_185;
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<VATSForcedEnemyHealthPercentEvent> >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -1353,14 +1353,14 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_185 = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<VATSForcedEnemyHealthPercentEvent> >*>(this);
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<VATSForcedEnemyHealthPercentEvent> >*>(this);
 }
 
 // src: RTTI (vtable)
 BSTGlobalEvent::EventSource<BSTValueRequestEvent<VATSForcedEnemyHealthPercentEvent> >::EventSource(void* manager) {
     BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(manager, this);
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ctor_HUDDataModel_6
+}   // namespace ns_BSTGlobalEvent_EventSource_ctor_VATSForcedEnemyHealthPercentEvent
 
 // @f4 0x140a574e0
 namespace ns_BSTGlobalEvent_EventSource_ConditionBoyEvent_ctor {
@@ -1387,7 +1387,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<ConditionBoyEvent>* BSTSingletonSDMBase_pinstanceS_190;
+extern BSTGlobalEvent::EventSource<ConditionBoyEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_ConditionBoyEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -1429,7 +1429,7 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_190 = static_cast<BSTGlobalEvent::EventSource<ConditionBoyEvent>*>(this);
+    BSTSingletonSDMBase_pinstanceS_EventSource_ConditionBoyEvent = static_cast<BSTGlobalEvent::EventSource<ConditionBoyEvent>*>(this);
 }
 
 // src: RTTI (vtable)
@@ -1463,7 +1463,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<FaderMenuDisplayState>* BSTSingletonSDMBase_pinstanceS_188;
+extern BSTGlobalEvent::EventSource<FaderMenuDisplayState>* BSTSingletonSDMBase_pinstanceS_EventSource_FaderMenuDisplayState;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -1505,7 +1505,7 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_188 = static_cast<BSTGlobalEvent::EventSource<FaderMenuDisplayState>*>(this);
+    BSTSingletonSDMBase_pinstanceS_EventSource_FaderMenuDisplayState = static_cast<BSTGlobalEvent::EventSource<FaderMenuDisplayState>*>(this);
 }
 
 // src: RTTI (vtable)
@@ -1539,7 +1539,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<PlayerActivatePickRefEvent>* BSTSingletonSDMBase_pinstanceS_182;
+extern BSTGlobalEvent::EventSource<PlayerActivatePickRefEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerActivatePickRefEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -1581,7 +1581,7 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_182 = static_cast<BSTGlobalEvent::EventSource<PlayerActivatePickRefEvent>*>(this);
+    BSTSingletonSDMBase_pinstanceS_EventSource_PlayerActivatePickRefEvent = static_cast<BSTGlobalEvent::EventSource<PlayerActivatePickRefEvent>*>(this);
 }
 
 // src: RTTI (vtable)
@@ -1615,7 +1615,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<PlayerAutoAimActorEvent>* BSTSingletonSDMBase_pinstanceS_181;
+extern BSTGlobalEvent::EventSource<PlayerAutoAimActorEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAutoAimActorEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -1657,7 +1657,7 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_181 = static_cast<BSTGlobalEvent::EventSource<PlayerAutoAimActorEvent>*>(this);
+    BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAutoAimActorEvent = static_cast<BSTGlobalEvent::EventSource<PlayerAutoAimActorEvent>*>(this);
 }
 
 // src: RTTI (vtable)
@@ -1691,7 +1691,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<SaveLoadMessageStringEvent>* BSTSingletonSDMBase_pinstanceS_191;
+extern BSTGlobalEvent::EventSource<SaveLoadMessageStringEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_SaveLoadMessageStringEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -1733,7 +1733,7 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_191 = static_cast<BSTGlobalEvent::EventSource<SaveLoadMessageStringEvent>*>(this);
+    BSTSingletonSDMBase_pinstanceS_EventSource_SaveLoadMessageStringEvent = static_cast<BSTGlobalEvent::EventSource<SaveLoadMessageStringEvent>*>(this);
 }
 
 // src: RTTI (vtable)
@@ -1767,7 +1767,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<SaveLoadMessageTypeEvent>* BSTSingletonSDMBase_pinstanceS_173;
+extern BSTGlobalEvent::EventSource<SaveLoadMessageTypeEvent>* BSTSingletonSDMBase_pinstanceS_SaveLoadMessageTypeEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -1809,7 +1809,7 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_173 = static_cast<BSTGlobalEvent::EventSource<SaveLoadMessageTypeEvent>*>(this);
+    BSTSingletonSDMBase_pinstanceS_SaveLoadMessageTypeEvent = static_cast<BSTGlobalEvent::EventSource<SaveLoadMessageTypeEvent>*>(this);
 }
 
 // src: RTTI (vtable)
@@ -1843,7 +1843,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<VATSCommandTargetEvent>* BSTSingletonSDMBase_pinstanceS_179;
+extern BSTGlobalEvent::EventSource<VATSCommandTargetEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_VATSCommandTargetEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -1885,7 +1885,7 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_179 = static_cast<BSTGlobalEvent::EventSource<VATSCommandTargetEvent>*>(this);
+    BSTSingletonSDMBase_pinstanceS_EventSource_VATSCommandTargetEvent = static_cast<BSTGlobalEvent::EventSource<VATSCommandTargetEvent>*>(this);
 }
 
 // src: RTTI (vtable)
@@ -1919,7 +1919,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<VATSForcedEnemyHealthPercentEvent>* BSTSingletonSDMBase_pinstanceS_184;
+extern BSTGlobalEvent::EventSource<VATSForcedEnemyHealthPercentEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_VATSForcedEnemyHealthPercentEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -1961,7 +1961,7 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_184 = static_cast<BSTGlobalEvent::EventSource<VATSForcedEnemyHealthPercentEvent>*>(this);
+    BSTSingletonSDMBase_pinstanceS_EventSource_VATSForcedEnemyHealthPercentEvent = static_cast<BSTGlobalEvent::EventSource<VATSForcedEnemyHealthPercentEvent>*>(this);
 }
 
 // src: RTTI (vtable)
@@ -2042,25 +2042,25 @@ public:
     BSFixedString(const BSFixedString& other);
     ~BSFixedString();
 
-    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign_BSFixedString(other); }
+    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign(other); }
 
     // BSFixedString::operator=(BSFixedString&)  // src: modding community (Buffout 4 PDB)
-    BSFixedString& BSFixedString_operator_assign_BSFixedString(const BSFixedString& other);
+    BSFixedString& BSFixedString_operator_assign(const BSFixedString& other);
 
     void* data;
 };
 // A case-sensitive shared string.  src: modding community (Buffout 4 PDB)
 class BSFixedStringCS {
 public:
-    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_BSFixedString(other); }
+    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_2(other); }
     ~BSFixedStringCS() { BSFixedStringCS_dtor(); }
-    BSFixedStringCS& operator=(BSFixedStringCS& other) { return BSFixedStringCS_operator_assign_BSFixedString(other); }
+    BSFixedStringCS& operator=(BSFixedStringCS& other) { return BSFixedStringCS_operator_assign(other); }
 
     // BSFixedStringCS::operator=(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    BSFixedStringCS& BSFixedStringCS_operator_assign_BSFixedString(BSFixedStringCS& other);
+    BSFixedStringCS& BSFixedStringCS_operator_assign(BSFixedStringCS& other);
 
     // BSFixedStringCS::BSFixedStringCS(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    void BSFixedStringCS_ctor_BSFixedString(BSFixedStringCS& other);
+    void BSFixedStringCS_ctor_2(BSFixedStringCS& other);
     // BSFixedStringCS::~BSFixedStringCS  // src: modding community (Buffout 4 PDB)
     void BSFixedStringCS_dtor();
 
@@ -2105,7 +2105,7 @@ template <class Event>
 class BSTEventSource {
 public:
     // BSTEventSource<BSTValueRequestEvent<HUDEnemyHealthDisplayEvent>>::UnregisterSink  // src: modding community (Buffout 4 PDB)
-    void BSTEventSource_UnregisterSink_BSTEventSink_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent(BSTEventSink<Event>* sink);
+    void BSTEventSource_UnregisterSink_HUDEnemyHealthDisplayEvent(BSTEventSink<Event>* sink);
 };
 
 namespace BSTGlobalEvent {
@@ -2149,14 +2149,14 @@ public:
 };
 
 // The global source of value requests for HUDEnemyHealthDisplayEvent, when it exists.  src: reasoned
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDEnemyHealthDisplayEvent> >* BSTSingletonSDMBase_pinstanceS_152;
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDEnemyHealthDisplayEvent> >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent;
 
 // Stops answering requests and announces that the value is gone.  src: modding community (Buffout 4 PDB)
 template <>
 BSTValueEventSource<HUDEnemyHealthDisplayEvent>::~BSTValueEventSource()
 {
-    if (BSTSingletonSDMBase_pinstanceS_152) {
-        BSTSingletonSDMBase_pinstanceS_152->source.BSTEventSource_UnregisterSink_BSTEventSink_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent(this);
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent->source.BSTEventSource_UnregisterSink_HUDEnemyHealthDisplayEvent(this);
     }
     BSTValueEventSource_HUDEnemyHealthDisplayEvent_ClearValue();
 }
@@ -2232,9 +2232,9 @@ struct ValueRequestEventSourceLayout
 	void* m_sinks;
 };
 
-extern ValueRequestEventSourceLayout* BSTSingletonSDMBase_pinstanceS_187;
+extern ValueRequestEventSourceLayout* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_SaveLoadMessageStringEvent;
 
-void BSTEventSource_UnregisterSink_BSTEventSink_BSTValueRequestEvent_SaveLoadMessageStringEvent(void* a_sinks, void* a_sink);
+void BSTEventSource_UnregisterSink_SaveLoadMessageStringEvent(void* a_sinks, void* a_sink);
 void BSTValueEventSource_SaveLoadMessageStringEvent_ClearValue(void* a_source);
 
 // A value event source: answers value requests for T with the value it holds (the lock after the value).
@@ -2254,8 +2254,8 @@ public:
 template <>
 BSTValueEventSource<SaveLoadMessageStringEvent>::~BSTValueEventSource()
 {
-	if (BSTSingletonSDMBase_pinstanceS_187)
-		BSTEventSource_UnregisterSink_BSTEventSink_BSTValueRequestEvent_SaveLoadMessageStringEvent(&BSTSingletonSDMBase_pinstanceS_187->m_sinks, this);
+	if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_SaveLoadMessageStringEvent)
+		BSTEventSource_UnregisterSink_SaveLoadMessageStringEvent(&BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_SaveLoadMessageStringEvent->m_sinks, this);
 	BSTValueEventSource_SaveLoadMessageStringEvent_ClearValue(this);
 }
 }   // namespace ns_BSTValueEventSource_SaveLoadMessageStringEvent_dtor
@@ -2432,17 +2432,17 @@ typedef BSTOptional<unsigned int> BSTOptionalHandle;
 struct GlobalSource { char pad[0x10]; char source[1]; };
 
 void BSTValueEventSource_HUDEnemyHealthDisplayEvent_ClearValue(void* source);
-void BSTEventSource_UnregisterSink_BSTEventSink_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent(void* source, void* sink);
+void BSTEventSource_UnregisterSink_HUDEnemyHealthDisplayEvent(void* source, void* sink);
 void BSTEventSource_PlayerActivatePickRefEvent_UnregisterSink(void* source, void* sink);
 void BSTEventSource_PlayerAutoAimActorEvent_UnregisterSink(void* source, void* sink);
 void BSTEventSource_VATSCommandTargetEvent_UnregisterSink(void* source, void* sink);
 void BSTEventSource_VATSForcedEnemyHealthPercentEvent_UnregisterSink(void* source, void* sink);
 
-extern GlobalSource* BSTSingletonSDMBase_pinstanceS_152;
-extern GlobalSource* BSTSingletonSDMBase_pinstanceS_179;
-extern GlobalSource* BSTSingletonSDMBase_pinstanceS_181;
-extern GlobalSource* BSTSingletonSDMBase_pinstanceS_182;
-extern GlobalSource* BSTSingletonSDMBase_pinstanceS_184;
+extern GlobalSource* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent;
+extern GlobalSource* BSTSingletonSDMBase_pinstanceS_EventSource_VATSCommandTargetEvent;
+extern GlobalSource* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAutoAimActorEvent;
+extern GlobalSource* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerActivatePickRefEvent;
+extern GlobalSource* BSTSingletonSDMBase_pinstanceS_EventSource_VATSForcedEnemyHealthPercentEvent;
 
 template <class T> struct BSTValueEventSink : BSTEventSink<T>
 {
@@ -2453,19 +2453,19 @@ template <class T> struct BSTValueEventSink : BSTEventSink<T>
 
 template <> inline BSTValueEventSink<VATSCommandTargetEvent>::~BSTValueEventSink()
 {
-    if (BSTSingletonSDMBase_pinstanceS_179) BSTEventSource_VATSCommandTargetEvent_UnregisterSink(BSTSingletonSDMBase_pinstanceS_179->source, this);
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_VATSCommandTargetEvent) BSTEventSource_VATSCommandTargetEvent_UnregisterSink(BSTSingletonSDMBase_pinstanceS_EventSource_VATSCommandTargetEvent->source, this);
 }
 template <> inline BSTValueEventSink<PlayerAutoAimActorEvent>::~BSTValueEventSink()
 {
-    if (BSTSingletonSDMBase_pinstanceS_181) BSTEventSource_PlayerAutoAimActorEvent_UnregisterSink(BSTSingletonSDMBase_pinstanceS_181->source, this);
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAutoAimActorEvent) BSTEventSource_PlayerAutoAimActorEvent_UnregisterSink(BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAutoAimActorEvent->source, this);
 }
 template <> inline BSTValueEventSink<PlayerActivatePickRefEvent>::~BSTValueEventSink()
 {
-    if (BSTSingletonSDMBase_pinstanceS_182) BSTEventSource_PlayerActivatePickRefEvent_UnregisterSink(BSTSingletonSDMBase_pinstanceS_182->source, this);
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_PlayerActivatePickRefEvent) BSTEventSource_PlayerActivatePickRefEvent_UnregisterSink(BSTSingletonSDMBase_pinstanceS_EventSource_PlayerActivatePickRefEvent->source, this);
 }
 template <> inline BSTValueEventSink<VATSForcedEnemyHealthPercentEvent>::~BSTValueEventSink()
 {
-    if (BSTSingletonSDMBase_pinstanceS_184) BSTEventSource_VATSForcedEnemyHealthPercentEvent_UnregisterSink(BSTSingletonSDMBase_pinstanceS_184->source, this);
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_VATSForcedEnemyHealthPercentEvent) BSTEventSource_VATSForcedEnemyHealthPercentEvent_UnregisterSink(BSTSingletonSDMBase_pinstanceS_EventSource_VATSForcedEnemyHealthPercentEvent->source, this);
 }
 
 template <class T>
@@ -2475,7 +2475,7 @@ struct BSTValueEventSource : BSTEventSink<BSTValueRequestEvent<T> >
     char pad[0x08];
     ~BSTValueEventSource()
     {
-        if (BSTSingletonSDMBase_pinstanceS_152) BSTEventSource_UnregisterSink_BSTEventSink_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent(BSTSingletonSDMBase_pinstanceS_152->source, this);
+        if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent) BSTEventSource_UnregisterSink_HUDEnemyHealthDisplayEvent(BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent->source, this);
         BSTValueEventSource_HUDEnemyHealthDisplayEvent_ClearValue(this);
     }
 };
@@ -2641,12 +2641,12 @@ class BSTValueRequestEvent
 };
 
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDEnemyHealthDisplayEvent> >'s singleton pointer
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDEnemyHealthDisplayEvent> >* BSTSingletonSDMBase_pinstanceS_152;
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDEnemyHealthDisplayEvent> >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent;
 
 template <>
 inline BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDEnemyHealthDisplayEvent> >* BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDEnemyHealthDisplayEvent> >::GetInstance()
 {
-    return BSTSingletonSDMBase_pinstanceS_152;
+    return BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent;
 }
 
 template <class Event>
@@ -2710,16 +2710,16 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<ConditionBoyEvent>* BSTSingletonSDMBase_pinstanceS_190;
-extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_89[];
-extern uint8_t* BSTSingletonSDMBase_pinstanceS_8;
+extern BSTGlobalEvent::EventSource<ConditionBoyEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_ConditionBoyEvent;
+extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ConditionBoyEvent[];
+extern uint8_t* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 
 inline BSTEventSource<ConditionBoyEvent>* GetEventSource()
 {
-    if (!BSTSingletonSDMBase_pinstanceS_190) {
-        BSTSingletonSDMBase_pinstanceS_190 = new (BSTSingletonSDMOpStaticBuffer_cBuffer_89) BSTGlobalEvent::EventSource<ConditionBoyEvent>(BSTSingletonSDMBase_pinstanceS_8 + 0x10);
+    if (!BSTSingletonSDMBase_pinstanceS_EventSource_ConditionBoyEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_ConditionBoyEvent = new (BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ConditionBoyEvent) BSTGlobalEvent::EventSource<ConditionBoyEvent>(BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
     }
-    return &BSTSingletonSDMBase_pinstanceS_190->source;
+    return &BSTSingletonSDMBase_pinstanceS_EventSource_ConditionBoyEvent->source;
 }
 
 template <class T>
@@ -2760,7 +2760,7 @@ public:
 };
 
 struct SDMName;
-SDMName* BSFixedStringCS_ctor_BSFixedString(SDMName* name, const SDMName& other);
+SDMName* BSFixedStringCS_ctor_2(SDMName* name, const SDMName& other);
 void BSFixedStringCS_dtor(SDMName* name);
 
 // Counted name string with its own copy and release.
@@ -2768,7 +2768,7 @@ struct SDMName
 {
     void* data;
 
-    SDMName(const SDMName& other) { BSFixedStringCS_ctor_BSFixedString(this, other); }
+    SDMName(const SDMName& other) { BSFixedStringCS_ctor_2(this, other); }
     ~SDMName() { BSFixedStringCS_dtor(this); }
 };
 
@@ -2824,16 +2824,16 @@ struct EventSourceOwner
     uint64_t unk10;
 };
 
-extern KillSDMEventHolder* BSTSingletonSDMBase_pinstanceS_191;
-extern KillSDMEventHolder BSTSingletonSDMOpStaticBuffer_cBuffer_90;
-extern EventSourceOwner* BSTSingletonSDMBase_pinstanceS_8;
+extern KillSDMEventHolder* BSTSingletonSDMBase_pinstanceS_EventSource_SaveLoadMessageStringEvent;
+extern KillSDMEventHolder BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_SaveLoadMessageStringEvent;
+extern EventSourceOwner* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 KillSDMEventHolder* BSTGlobalEvent_EventSource_SaveLoadMessageStringEvent_ctor(KillSDMEventHolder* holder, uint64_t* owner);
 
 inline KillSDMEventHolder* GetKillSDMEventHolder()
 {
-    if (!BSTSingletonSDMBase_pinstanceS_191)
-        BSTSingletonSDMBase_pinstanceS_191 = BSTGlobalEvent_EventSource_SaveLoadMessageStringEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_90, &BSTSingletonSDMBase_pinstanceS_8->unk10);
-    return BSTSingletonSDMBase_pinstanceS_191;
+    if (!BSTSingletonSDMBase_pinstanceS_EventSource_SaveLoadMessageStringEvent)
+        BSTSingletonSDMBase_pinstanceS_EventSource_SaveLoadMessageStringEvent = BSTGlobalEvent_EventSource_SaveLoadMessageStringEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_SaveLoadMessageStringEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->unk10);
+    return BSTSingletonSDMBase_pinstanceS_EventSource_SaveLoadMessageStringEvent;
 }
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts);
@@ -2958,25 +2958,25 @@ public:
     BSFixedString(const BSFixedString& other);
     ~BSFixedString();
 
-    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign_BSFixedString(other); }
+    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign(other); }
 
     // BSFixedString::operator=(BSFixedString&)  // src: modding community (Buffout 4 PDB)
-    BSFixedString& BSFixedString_operator_assign_BSFixedString(const BSFixedString& other);
+    BSFixedString& BSFixedString_operator_assign(const BSFixedString& other);
 
     void* data;
 };
 // A case-sensitive shared string.  src: modding community (Buffout 4 PDB)
 class BSFixedStringCS {
 public:
-    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_BSFixedString(other); }
+    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_2(other); }
     ~BSFixedStringCS() { BSFixedStringCS_dtor(); }
-    BSFixedStringCS& operator=(BSFixedStringCS& other) { return BSFixedStringCS_operator_assign_BSFixedString(other); }
+    BSFixedStringCS& operator=(BSFixedStringCS& other) { return BSFixedStringCS_operator_assign(other); }
 
     // BSFixedStringCS::operator=(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    BSFixedStringCS& BSFixedStringCS_operator_assign_BSFixedString(BSFixedStringCS& other);
+    BSFixedStringCS& BSFixedStringCS_operator_assign(BSFixedStringCS& other);
 
     // BSFixedStringCS::BSFixedStringCS(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    void BSFixedStringCS_ctor_BSFixedString(BSFixedStringCS& other);
+    void BSFixedStringCS_ctor_2(BSFixedStringCS& other);
     // BSFixedStringCS::~BSFixedStringCS  // src: modding community (Buffout 4 PDB)
     void BSFixedStringCS_dtor();
 
@@ -3064,11 +3064,11 @@ public:
 
 struct Name;
 // Copy constructor of the first name's string type.
-void BSFixedStringCS_ctor_BSFixedString(Name* name, const Name* source);
+void BSFixedStringCS_ctor_2(Name* name, const Name* source);
 
 struct Name {
     const char* data;
-    Name(const Name& other) { BSFixedStringCS_ctor_BSFixedString(this, &other); }
+    Name(const Name& other) { BSFixedStringCS_ctor_2(this, &other); }
 };
 
 // A pair of names.
@@ -3169,25 +3169,25 @@ public:
     BSFixedString(const BSFixedString& other);
     ~BSFixedString();
 
-    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign_BSFixedString(other); }
+    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign(other); }
 
     // BSFixedString::operator=(BSFixedString&)  // src: modding community (Buffout 4 PDB)
-    BSFixedString& BSFixedString_operator_assign_BSFixedString(const BSFixedString& other);
+    BSFixedString& BSFixedString_operator_assign(const BSFixedString& other);
 
     void* data;
 };
 // A case-sensitive shared string.  src: modding community (Buffout 4 PDB)
 class BSFixedStringCS {
 public:
-    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_BSFixedString(other); }
+    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_2(other); }
     ~BSFixedStringCS() { BSFixedStringCS_dtor(); }
-    BSFixedStringCS& operator=(BSFixedStringCS& other) { return BSFixedStringCS_operator_assign_BSFixedString(other); }
+    BSFixedStringCS& operator=(BSFixedStringCS& other) { return BSFixedStringCS_operator_assign(other); }
 
     // BSFixedStringCS::operator=(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    BSFixedStringCS& BSFixedStringCS_operator_assign_BSFixedString(BSFixedStringCS& other);
+    BSFixedStringCS& BSFixedStringCS_operator_assign(BSFixedStringCS& other);
 
     // BSFixedStringCS::BSFixedStringCS(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    void BSFixedStringCS_ctor_BSFixedString(BSFixedStringCS& other);
+    void BSFixedStringCS_ctor_2(BSFixedStringCS& other);
     // BSFixedStringCS::~BSFixedStringCS  // src: modding community (Buffout 4 PDB)
     void BSFixedStringCS_dtor();
 
@@ -3347,25 +3347,25 @@ public:
     BSFixedString(const BSFixedString& other);
     ~BSFixedString();
 
-    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign_BSFixedString(other); }
+    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign(other); }
 
     // BSFixedString::operator=(BSFixedString&)  // src: modding community (Buffout 4 PDB)
-    BSFixedString& BSFixedString_operator_assign_BSFixedString(const BSFixedString& other);
+    BSFixedString& BSFixedString_operator_assign(const BSFixedString& other);
 
     void* data;
 };
 // A case-sensitive shared string.  src: modding community (Buffout 4 PDB)
 class BSFixedStringCS {
 public:
-    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_BSFixedString(other); }
+    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_2(other); }
     ~BSFixedStringCS() { BSFixedStringCS_dtor(); }
-    BSFixedStringCS& operator=(BSFixedStringCS& other) { return BSFixedStringCS_operator_assign_BSFixedString(other); }
+    BSFixedStringCS& operator=(BSFixedStringCS& other) { return BSFixedStringCS_operator_assign(other); }
 
     // BSFixedStringCS::operator=(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    BSFixedStringCS& BSFixedStringCS_operator_assign_BSFixedString(BSFixedStringCS& other);
+    BSFixedStringCS& BSFixedStringCS_operator_assign(BSFixedStringCS& other);
 
     // BSFixedStringCS::BSFixedStringCS(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    void BSFixedStringCS_ctor_BSFixedString(BSFixedStringCS& other);
+    void BSFixedStringCS_ctor_2(BSFixedStringCS& other);
     // BSFixedStringCS::~BSFixedStringCS  // src: modding community (Buffout 4 PDB)
     void BSFixedStringCS_dtor();
 
@@ -3523,25 +3523,25 @@ public:
     BSFixedString(const BSFixedString& other);
     ~BSFixedString();
 
-    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign_BSFixedString(other); }
+    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign(other); }
 
     // BSFixedString::operator=(BSFixedString&)  // src: modding community (Buffout 4 PDB)
-    BSFixedString& BSFixedString_operator_assign_BSFixedString(const BSFixedString& other);
+    BSFixedString& BSFixedString_operator_assign(const BSFixedString& other);
 
     void* data;
 };
 // A case-sensitive shared string.  src: modding community (Buffout 4 PDB)
 class BSFixedStringCS {
 public:
-    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_BSFixedString(other); }
+    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_2(other); }
     ~BSFixedStringCS() { BSFixedStringCS_dtor(); }
-    BSFixedStringCS& operator=(BSFixedStringCS& other) { return BSFixedStringCS_operator_assign_BSFixedString(other); }
+    BSFixedStringCS& operator=(BSFixedStringCS& other) { return BSFixedStringCS_operator_assign(other); }
 
     // BSFixedStringCS::operator=(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    BSFixedStringCS& BSFixedStringCS_operator_assign_BSFixedString(BSFixedStringCS& other);
+    BSFixedStringCS& BSFixedStringCS_operator_assign(BSFixedStringCS& other);
 
     // BSFixedStringCS::BSFixedStringCS(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    void BSFixedStringCS_ctor_BSFixedString(BSFixedStringCS& other);
+    void BSFixedStringCS_ctor_2(BSFixedStringCS& other);
     // BSFixedStringCS::~BSFixedStringCS  // src: modding community (Buffout 4 PDB)
     void BSFixedStringCS_dtor();
 

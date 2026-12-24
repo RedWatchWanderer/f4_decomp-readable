@@ -112,13 +112,13 @@ extern float appTimer_fRealTimeDelta;
 extern float ImageSpaceEffectMotionBlur_fThreshold;
 extern int BSGraphics_gRenderTargetManager_pRenderTargetDataA_1_uiWidth;
 extern int BSGraphics_gRenderTargetManager_pRenderTargetDataA_1_uiHeight;
-void ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(void*, int, float, float, float, float);
+void ImageSpaceShaderParam_SetPixelConstant_2(void*, int, float, float, float, float);
 
 bool ImageSpaceEffectMotionBlur_UpdateParams(Object* apArg1)
 {
     void* value = apArg1->m30->m0;
-    ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(apArg1->m30->m0, 0, (ImageSpaceManager_pInstance->m124 * 0.001f) * (1.0f / appTimer_fRealTimeDelta), ImageSpaceManager_pInstance->m1ac, ImageSpaceEffectMotionBlur_fThreshold, 0.0f);
-    ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(value, 1, BSGraphics_gRenderTargetManager_fDynamicWidthRatio, BSGraphics_gRenderTargetManager_fDynamicHeightRatio, ((float)((__int64)((unsigned int)(((int)((__int64)(((float)((__int64)((unsigned int)BSGraphics_gRenderTargetManager_pRenderTargetDataA_1_uiWidth))) * BSGraphics_gRenderTargetManager_fDynamicWidthRatio))) - 1)))) / ((float)((__int64)((unsigned int)BSGraphics_gRenderTargetManager_pRenderTargetDataA_1_uiWidth))), ((float)((__int64)((unsigned int)(((int)((__int64)(((float)((__int64)((unsigned int)BSGraphics_gRenderTargetManager_pRenderTargetDataA_1_uiHeight))) * BSGraphics_gRenderTargetManager_fDynamicHeightRatio))) - 1)))) / ((float)((__int64)((unsigned int)BSGraphics_gRenderTargetManager_pRenderTargetDataA_1_uiHeight))));
+    ImageSpaceShaderParam_SetPixelConstant_2(apArg1->m30->m0, 0, (ImageSpaceManager_pInstance->m124 * 0.001f) * (1.0f / appTimer_fRealTimeDelta), ImageSpaceManager_pInstance->m1ac, ImageSpaceEffectMotionBlur_fThreshold, 0.0f);
+    ImageSpaceShaderParam_SetPixelConstant_2(value, 1, BSGraphics_gRenderTargetManager_fDynamicWidthRatio, BSGraphics_gRenderTargetManager_fDynamicHeightRatio, ((float)((__int64)((unsigned int)(((int)((__int64)(((float)((__int64)((unsigned int)BSGraphics_gRenderTargetManager_pRenderTargetDataA_1_uiWidth))) * BSGraphics_gRenderTargetManager_fDynamicWidthRatio))) - 1)))) / ((float)((__int64)((unsigned int)BSGraphics_gRenderTargetManager_pRenderTargetDataA_1_uiWidth))), ((float)((__int64)((unsigned int)(((int)((__int64)(((float)((__int64)((unsigned int)BSGraphics_gRenderTargetManager_pRenderTargetDataA_1_uiHeight))) * BSGraphics_gRenderTargetManager_fDynamicHeightRatio))) - 1)))) / ((float)((__int64)((unsigned int)BSGraphics_gRenderTargetManager_pRenderTargetDataA_1_uiHeight))));
     return true;
 }
 }   // namespace ns_ImageSpaceEffectMotionBlur_UpdateParams

@@ -114,7 +114,7 @@ class MenuTopicManager {
     bool bMenuOpen, bShutMenu, bCanSkip, bShuttingDown, bMenuSlow, bDoneFOV, bLeaveMenuOpen, bShowhelpbutton;
     bool bNeedEnterDialogueAction, bAllowInput;
 };
-extern MenuTopicManager *BSTSingletonSDMBase_pinstanceS_7;
+extern MenuTopicManager *BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 
 class PlayerCharacter : public Actor {
   public:
@@ -124,9 +124,9 @@ extern PlayerCharacter *pPlayer_2;
 extern ObjectRefHandle hPlayer_2;
 extern TESObjectREFR *TESObjectREFR_pPlayerRefr;
 
-extern Setting bDialogueCameraSkipNPCtoNPCCamera_2;
-extern Setting fDialogueCameraPlayerForceResponseDelay_2;
-extern Setting bDialgoueCameraPlayShootCameras_2;
+extern Setting bDialogueCameraSkipNPCtoNPCCamera;
+extern Setting fDialogueCameraPlayerForceResponseDelay;
+extern Setting bDialgoueCameraPlayShootCameras;
 extern float fPlayerForceResponseDelayTimer;
 extern float appTimer_fRealTimeDelta;
 
@@ -195,8 +195,8 @@ void DialogueCameraState::UpdateActorsAndAction(BGSScene *apScene) {
     bool bspeakerChanged = false;
     bool blistenerChanged = false;
 
-    if (BSTSingletonSDMBase_pinstanceS_7->bAllowInput)
-        spspeaker = NiPointer<TESObjectREFR>(BSTSingletonSDMBase_pinstanceS_7->GetSpeaker());
+    if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bAllowInput)
+        spspeaker = NiPointer<TESObjectREFR>(BSTSingletonSDMBase_pinstanceS_MenuTopicManager->GetSpeaker());
     else
         spspeaker = NiPointer<TESObjectREFR>(apScene->GetLastSpeaker());
 
@@ -217,7 +217,7 @@ void DialogueCameraState::UpdateActorsAndAction(BGSScene *apScene) {
             splistener = pPlayer_2;
     }
 
-    if (bDialogueCameraSkipNPCtoNPCCamera_2.uValue.b && spspeaker != TESObjectREFR_pPlayerRefr && splistener && splistener != TESObjectREFR_pPlayerRefr)
+    if (bDialogueCameraSkipNPCtoNPCCamera.uValue.b && spspeaker != TESObjectREFR_pPlayerRefr && splistener && splistener != TESObjectREFR_pPlayerRefr)
         splistener = pPlayer_2;
 
     if (splistener) {
@@ -237,7 +237,7 @@ void DialogueCameraState::UpdateActorsAndAction(BGSScene *apScene) {
 
     bool bswapped = false;
     bool bwait = false;
-    if (splistener && spspeaker != TESObjectREFR_pPlayerRefr && BSTSingletonSDMBase_pinstanceS_7->bMenuOpen) {
+    if (splistener && spspeaker != TESObjectREFR_pPlayerRefr && BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bMenuOpen) {
         Actor *pactor = spspeaker->cFormType == 0x41 ? static_cast<Actor *>(spspeaker.m_pObject) : 0;
         if (pactor && pactor->pCurrentProcess) {
             BSFaceGenAnimationData *pfaceData = AIProcess_GetFaceAnimationData(pactor->pCurrentProcess, *pactor);
@@ -273,7 +273,7 @@ void DialogueCameraState::UpdateActorsAndAction(BGSScene *apScene) {
                 bswapped = true;
             }
         } else {
-            fPlayerForceResponseDelayTimer = fDialogueCameraPlayerForceResponseDelay_2.uValue.f;
+            fPlayerForceResponseDelayTimer = fDialogueCameraPlayerForceResponseDelay.uValue.f;
             pPlayer_2->StartDialogueRotation(spspeaker, false);
         }
     } else {
@@ -301,7 +301,7 @@ void DialogueCameraState::UpdateActorsAndAction(BGSScene *apScene) {
                     break;
                 }
             }
-            if (bDialgoueCameraPlayShootCameras_2.uValue.b)
+            if (bDialgoueCameraPlayShootCameras.uValue.b)
                 bPlayOpening = false;
         } else {
             bboth = false;

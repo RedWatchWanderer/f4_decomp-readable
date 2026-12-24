@@ -319,8 +319,8 @@ public:
                                     float, bool (*)(TESObjectREFR*, int64_t), int64_t);
 };
 
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
-extern Calendar* BSTSingletonSDMBase_pinstanceS_34;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
 extern float appTimer_fDelta;
 extern float AIProcess_fCurrentGameHour;
 extern int AIProcess_iCurrentGameYear;
@@ -351,12 +351,12 @@ public:
     // proven body, kept copy 0x1400078e0; the file and line parameters are unused in this build
     AutoMemContext(MEM_CONTEXT memContext, bool overridable, const char* apFile, int aiLine)
     {
-        iOldMemContext = static_cast<MEM_CONTEXT>(etMemContextS_2);
-        etMemContextS_2 = memContext;
+        iOldMemContext = static_cast<MEM_CONTEXT>(etMemContextS);
+        etMemContextS = memContext;
     }
     ~AutoMemContext() { Leave(); }
     // proven body, kept copy 0x140007bd0
-    void Leave() { etMemContextS_2 = iOldMemContext; }
+    void Leave() { etMemContextS = iOldMemContext; }
 
     MEM_CONTEXT iOldMemContext;
 };
@@ -560,9 +560,9 @@ void AIProcess::UpdateMissedPackages(Actor* apActor, bool abActionflag)
 
                     Actor_UnlockLockDoorsProcedure(apActor);
                     if (pack->GetOncePerDay())
-                        Actor_SetRunOnceExtraPackage(apActor, pack, Calendar_GetDay(BSTSingletonSDMBase_pinstanceS_34));
+                        Actor_SetRunOnceExtraPackage(apActor, pack, Calendar_GetDay(BSTSingletonSDMBase_pinstanceS_Calendar));
                     if (pack->GetUnlockDoorsAtEnd()) {
-                        BSTSingletonSDMBase_pinstanceS_17->EnumReferencesCloseToPoint(
+                        BSTSingletonSDMBase_pinstanceS_TESDataHandler->EnumReferencesCloseToPoint(
                             apActor->pParentCell, apActor->data.Location, 5000.0f,
                             apActor->data.Location, 5000.0f, AIProcessUtils::UnLockDoorsatLocation,
                             reinterpret_cast<int64_t>(apActor));

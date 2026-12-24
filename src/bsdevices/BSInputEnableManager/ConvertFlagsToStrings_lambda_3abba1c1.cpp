@@ -26,8 +26,8 @@ extern BSFixedString sUnknownFlagC_BSInputEnableManager;
 extern uint32_t S1_BSInputEnableManager;
 extern uint8_t atexit_lambda_3abba1c1_operator_sUnknownFlagC;
 
-void BSFixedString_ctor_void(BSFixedString* str);
-void BSFixedString_operator_assign_BSFixedString(BSFixedString* dest, const BSFixedString* src);
+void BSFixedString_ctor(BSFixedString* str);
+void BSFixedString_operator_assign(BSFixedString* dest, const BSFixedString* src);
 void atexit_atonexit(void* arg);
 void* BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Reserve(void* arg);
 
@@ -35,7 +35,7 @@ void* BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Reserve(void* arg
 // by address. Declaring them extern "C" makes the relocation bind to the
 // exact symbol names carried by the original object.
 extern "C" void BSFixedString_operator_shl(BSFixedString* dest, const char* text);
-extern "C" void BSFixedString_ctor_BSFixedString(BSFixedString* dest, const BSFixedString* src);
+extern "C" void BSFixedString_ctor_2(BSFixedString* dest, const BSFixedString* src);
 
 inline void* operator new(size_t, void* ptr) throw() { return ptr; }
 
@@ -50,7 +50,7 @@ void ConvertFlagsToStrings_lambda_3abba1c1(uint32_t bits, bool invert, void* unu
         uint8_t cond = invert ? (bits & mask) != 0 : (bits & mask) == 0;
         if (cond)
         {
-            BSFixedString_ctor_void(name);
+            BSFixedString_ctor(name);
 
             uint32_t flags = S1_BSInputEnableManager;
             if ((flags & 1) == 0)
@@ -60,7 +60,7 @@ void ConvertFlagsToStrings_lambda_3abba1c1(uint32_t bits, bool invert, void* unu
                 atexit_atonexit(&atexit_lambda_3abba1c1_operator_sUnknownFlagC);
             }
 
-            BSFixedString_operator_assign_BSFixedString(name, &sUnknownFlagC_BSInputEnableManager);
+            BSFixedString_operator_assign(name, &sUnknownFlagC_BSInputEnableManager);
 
             uint8_t found = 0;
             uint32_t entryIndex = 0;
@@ -78,7 +78,7 @@ void ConvertFlagsToStrings_lambda_3abba1c1(uint32_t bits, bool invert, void* unu
             {
                 void* slot = BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Reserve(output);
                 if (slot != 0)
-                    BSFixedString_ctor_BSFixedString((BSFixedString*)slot, name);
+                    BSFixedString_ctor_2((BSFixedString*)slot, name);
             }
 
             name->~BSFixedString();

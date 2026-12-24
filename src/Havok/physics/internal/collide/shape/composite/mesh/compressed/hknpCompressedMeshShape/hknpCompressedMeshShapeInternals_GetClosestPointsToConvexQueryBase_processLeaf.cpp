@@ -6,11 +6,11 @@
 
 #include "hknpCollisionTypes.h"
 
-extern const hkVector4f hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_2;  // 1/2047, 1/2047, 1/1023
-extern const hkVector4f hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_3;  // 1/31, 1/31, 1/63
+extern const hkVector4f hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_uint;  // 1/2047, 1/2047, 1/1023
+extern const hkVector4f hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_ushort;  // 1/31, 1/31, 1/63
 extern const int hknpCompressedMeshShapeInternals_s_customPrimitiveToShapeType[];       // shape type of each custom primitive kind
 extern const unsigned hknpShapeKeyPath_usedBitsMaskTable[];  // used-bits mask per shape key path size
-extern const char string_1398[];      // source file name of the static mesh tree
+extern const char str_P_P4_Other_DevRel_Clients_Bethesda_Insti[];      // source file name of the static mesh tree
 
 namespace hknpCollisionQueryType {
 enum Enum { GET_CLOSEST_POINTS = 4 };
@@ -317,7 +317,7 @@ template <class Word, int XBits, int YBits> struct hkcdStaticMeshTreeBase::Verte
     static __forceinline void setupParameters(const hkAabb &aabb, CodecParameters &parms) {
         parms.m_offset = aabb.m_min;
         parms.m_scale.setSub(aabb.m_max, aabb.m_min);
-        parms.m_scale.mul(sizeof(Word) == 2 ? hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_3 : hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_2);
+        parms.m_scale.mul(sizeof(Word) == 2 ? hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_ushort : hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_uint);
     }
 
     static __forceinline void decode(const CodecParameters &params, const Word &packed, hkVector4f &out) {
@@ -500,7 +500,7 @@ template <class Config, class Run> struct hkcdStaticMeshTree : hkcdStaticMeshTre
                 hkErrStream ostr(assertBuf, sizeof(assertBuf));
                 ostr << "Compression method #" << getCustomPrimitiveCompressionMode(localIndex)
                      << " not implemented";
-                if (hkError::messageError(0x902f09ed, assertBuf, string_1398, 499))
+                if (hkError::messageError(0x902f09ed, assertBuf, str_P_P4_Other_DevRel_Clients_Bethesda_Insti, 499))
                     __debugbreak();
             } break;
             }

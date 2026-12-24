@@ -4,7 +4,7 @@
 #include <deque>
 
 // @f4 0x1414954a0
-namespace ns_std_Tree_erase_jsoncpp_4 {
+namespace ns_std_Tree_erase_Tset_traits_basic_string_char_jsoncpp {
 struct TreeNode
 {
     TreeNode* left;
@@ -68,17 +68,17 @@ struct Tree
     TreeNode* head;
     size_t count;
 
-    void std_Tree_Erase_jsoncpp(TreeNode* node);
-    TreeIterator std_Tree_erase_jsoncpp_5(TreeIterator position);
-    TreeIterator std_Tree_erase_jsoncpp_4(TreeIterator first, TreeIterator last);
+    void std_Tree_Erase_Tset_traits_basic_string(TreeNode* node);
+    TreeIterator std_Tree_erase_Tset_traits_basic_string_char_jsoncpp_2(TreeIterator position);
+    TreeIterator std_Tree_erase_Tset_traits_basic_string_char_jsoncpp(TreeIterator first, TreeIterator last);
 };
 
 // Erases the range [first, last) of a tree and returns the iterator after it.
-TreeIterator Tree::std_Tree_erase_jsoncpp_4(TreeIterator first, TreeIterator last)
+TreeIterator Tree::std_Tree_erase_Tset_traits_basic_string_char_jsoncpp(TreeIterator first, TreeIterator last)
 {
     if (first.node == head->left && last.node == head)
     {
-        std_Tree_Erase_jsoncpp(head->parent);
+        std_Tree_Erase_Tset_traits_basic_string(head->parent);
         head->parent = head;
         head->left = head;
         head->right = head;
@@ -86,17 +86,17 @@ TreeIterator Tree::std_Tree_erase_jsoncpp_4(TreeIterator first, TreeIterator las
         return TreeIterator(head->left);
     }
     while (first != last)
-        std_Tree_erase_jsoncpp_5(first++);
+        std_Tree_erase_Tset_traits_basic_string_char_jsoncpp_2(first++);
     return first;
 }
-}   // namespace ns_std_Tree_erase_jsoncpp_4
+}   // namespace ns_std_Tree_erase_Tset_traits_basic_string_char_jsoncpp
 
 // @f4 0x1414955a0
-namespace ns_std_Tree_erase_jsoncpp_5 {
+namespace ns_std_Tree_erase_Tset_traits_basic_string_char_jsoncpp_2 {
 namespace std {__declspec(dllimport) __declspec(noreturn) void _Xout_of_range(const char*);}
-extern const char string_118[];
-void operator_delete_void(void*);
-struct SmallString{union{char buffer[16];char* pointer;};size_t size,capacity;~SmallString(){if(capacity>=16)operator_delete_void(pointer);capacity=15;size=0;buffer[0]=0;}};
+extern const char str_invalid_map_set_T_iterator[];
+void operator_delete_BGSAIWorldLocation(void*);
+struct SmallString{union{char buffer[16];char* pointer;};size_t size,capacity;~SmallString(){if(capacity>=16)operator_delete_BGSAIWorldLocation(pointer);capacity=15;size=0;buffer[0]=0;}};
 struct EraseNode{EraseNode* _Left;EraseNode* _Parent;EraseNode* _Right;char _Color;char _Isnil;SmallString value;};
 template<class T> void SwapValue(T& a,T& b){T t=a;a=b;b=t;}
 struct EraseTree{
@@ -156,15 +156,15 @@ struct EraseTree{
  };
  struct iterator:const_iterator{iterator(_Nodeptr p,const EraseTree* t):const_iterator(p,t){}};
  iterator _Make_iter(const_iterator p)const{return iterator(p._Ptr,this);}
- void std_Tree_Lrotate_jsoncpp(_Nodeptr);void std_Tree_Rrotate_jsoncpp(_Nodeptr);
- iterator std_Tree_erase_jsoncpp_5(const_iterator);
+ void std_Tree_Lrotate_Tset_traits_basic_string(_Nodeptr);void std_Tree_Rrotate_Tset_traits_basic_string(_Nodeptr);
+ iterator std_Tree_erase_Tset_traits_basic_string_char_jsoncpp_2(const_iterator);
 };
-EraseTree::iterator EraseTree::std_Tree_erase_jsoncpp_5(const_iterator _Where)
+EraseTree::iterator EraseTree::std_Tree_erase_Tset_traits_basic_string_char_jsoncpp_2(const_iterator _Where)
 
 {  // erase element at _Where
 
     if (_Isnil(_Where._Mynode()))
-        std::_Xout_of_range(string_118);
+        std::_Xout_of_range(str_invalid_map_set_T_iterator);
     _Nodeptr _Erasednode = _Where._Mynode();  // node to erase
     _Where.Increment();                       // save successor iterator for return
 
@@ -241,7 +241,7 @@ EraseTree::iterator EraseTree::std_Tree_erase_jsoncpp_5(const_iterator _Where)
                 {  // rotate red up from right subtree
                     _Color(_Pnode) = _Black;
                     _Color(_Fixnodeparent) = _Red;
-                    std_Tree_Lrotate_jsoncpp(_Fixnodeparent);
+                    std_Tree_Lrotate_Tset_traits_basic_string(_Fixnodeparent);
                     _Pnode = _Right(_Fixnodeparent);
                 }
 
@@ -258,14 +258,14 @@ EraseTree::iterator EraseTree::std_Tree_erase_jsoncpp_5(const_iterator _Where)
                     {  // rotate red up from left sub-subtree
                         _Color(_Left(_Pnode)) = _Black;
                         _Color(_Pnode) = _Red;
-                        std_Tree_Rrotate_jsoncpp(_Pnode);
+                        std_Tree_Rrotate_Tset_traits_basic_string(_Pnode);
                         _Pnode = _Right(_Fixnodeparent);
                     }
 
                     _Color(_Pnode) = _Color(_Fixnodeparent);
                     _Color(_Fixnodeparent) = _Black;
                     _Color(_Right(_Pnode)) = _Black;
-                    std_Tree_Lrotate_jsoncpp(_Fixnodeparent);
+                    std_Tree_Lrotate_Tset_traits_basic_string(_Fixnodeparent);
                     break;  // tree now recolored/rebalanced
                 }
             }
@@ -276,7 +276,7 @@ EraseTree::iterator EraseTree::std_Tree_erase_jsoncpp_5(const_iterator _Where)
                 {  // rotate red up from left subtree
                     _Color(_Pnode) = _Black;
                     _Color(_Fixnodeparent) = _Red;
-                    std_Tree_Rrotate_jsoncpp(_Fixnodeparent);
+                    std_Tree_Rrotate_Tset_traits_basic_string(_Fixnodeparent);
                     _Pnode = _Left(_Fixnodeparent);
                 }
                 if (_Isnil(_Pnode))
@@ -292,14 +292,14 @@ EraseTree::iterator EraseTree::std_Tree_erase_jsoncpp_5(const_iterator _Where)
                     {  // rotate red up from right sub-subtree
                         _Color(_Right(_Pnode)) = _Black;
                         _Color(_Pnode) = _Red;
-                        std_Tree_Lrotate_jsoncpp(_Pnode);
+                        std_Tree_Lrotate_Tset_traits_basic_string(_Pnode);
                         _Pnode = _Left(_Fixnodeparent);
                     }
 
                     _Color(_Pnode) = _Color(_Fixnodeparent);
                     _Color(_Fixnodeparent) = _Black;
                     _Color(_Left(_Pnode)) = _Black;
-                    std_Tree_Rrotate_jsoncpp(_Fixnodeparent);
+                    std_Tree_Rrotate_Tset_traits_basic_string(_Fixnodeparent);
                     break;  // tree now recolored/rebalanced
                 }
             }
@@ -308,17 +308,17 @@ EraseTree::iterator EraseTree::std_Tree_erase_jsoncpp_5(const_iterator _Where)
     }
 
     _Erasednode->~EraseNode();
-    operator_delete_void(_Erasednode);
+    operator_delete_BGSAIWorldLocation(_Erasednode);
 
     if (0 < _Mysize)
         --_Mysize;
 
     return (_Make_iter(_Where));  // return successor iterator
 }
-}   // namespace ns_std_Tree_erase_jsoncpp_5
+}   // namespace ns_std_Tree_erase_Tset_traits_basic_string_char_jsoncpp_2
 
 // @f4 0x141495910
-namespace ns_std_deque_erase_jsoncpp {
+namespace ns_std_deque_erase_OurReader {
 // src: PC_PDB_2019 0x141495910
 // src: Visual C++ 2012 <deque> (std::deque::erase(first, last)), element type from jsoncpp 1.6.2 json_reader.cpp OurReader::ErrorInfo
 
@@ -347,18 +347,18 @@ public:
 }
 
 struct ErrorInfoDeque : public std::deque<Json::OurReader::ErrorInfo> {
-  iterator std_deque_begin_jsoncpp() _NOEXCEPT;
-  iterator std_deque_erase_jsoncpp(const_iterator firstArg, const_iterator lastArg);
+  iterator std_deque_begin_OurReader_jsoncpp() _NOEXCEPT;
+  iterator std_deque_erase_OurReader(const_iterator firstArg, const_iterator lastArg);
 };
 
-ErrorInfoDeque::iterator ErrorInfoDeque::std_deque_erase_jsoncpp(const_iterator firstArg, const_iterator lastArg) {
+ErrorInfoDeque::iterator ErrorInfoDeque::std_deque_erase_OurReader(const_iterator firstArg, const_iterator lastArg) {
   iterator first = _Make_iter(firstArg);
   iterator last = _Make_iter(lastArg);
-  size_type off = first - std_deque_begin_jsoncpp();
+  size_type off = first - std_deque_begin_OurReader_jsoncpp();
   size_type count = last - first;
 
   if (off < static_cast<size_type>(end() - last)) {
-    std::_Move_backward(std_deque_begin_jsoncpp(), first, last);
+    std::_Move_backward(std_deque_begin_OurReader_jsoncpp(), first, last);
     for (; 0 < count; --count)
       pop_front();
   } else {
@@ -367,12 +367,12 @@ ErrorInfoDeque::iterator ErrorInfoDeque::std_deque_erase_jsoncpp(const_iterator 
       pop_back();
   }
 
-  return std_deque_begin_jsoncpp() + off;
+  return std_deque_begin_OurReader_jsoncpp() + off;
 }
-}   // namespace ns_std_deque_erase_jsoncpp
+}   // namespace ns_std_deque_erase_OurReader
 
 // @f4 0x141495c60
-namespace ns_std_deque_erase_jsoncpp_2 {
+namespace ns_std_deque_erase_Reader {
 // body dedupe: copied from verified 0x141495910 (identical normalised body), references renamed positionally
 // src: PC_PDB_2019 0x141495910
 // src: Visual C++ 2012 <deque> (std::deque::erase(first, last)), element type from jsoncpp 1.6.2 json_reader.cpp Reader::ErrorInfo
@@ -402,19 +402,19 @@ public:
 }
 
 struct ErrorInfoDeque : public std::deque<Json::Reader::ErrorInfo> {
-  iterator std_deque_begin_jsoncpp_3() _NOEXCEPT;
+  iterator std_deque_begin_Reader_jsoncpp() _NOEXCEPT;
   iterator std_deque_Json_Reader_ErrorInfo_std_allocator_Json_Reader_ErrorInfo_end() _NOEXCEPT;
-  iterator std_deque_erase_jsoncpp_2(const_iterator firstArg, const_iterator lastArg);
+  iterator std_deque_erase_Reader(const_iterator firstArg, const_iterator lastArg);
 };
 
-ErrorInfoDeque::iterator ErrorInfoDeque::std_deque_erase_jsoncpp_2(const_iterator firstArg, const_iterator lastArg) {
+ErrorInfoDeque::iterator ErrorInfoDeque::std_deque_erase_Reader(const_iterator firstArg, const_iterator lastArg) {
   iterator first = _Make_iter(firstArg);
   iterator last = _Make_iter(lastArg);
-  size_type off = first - std_deque_begin_jsoncpp_3();
+  size_type off = first - std_deque_begin_Reader_jsoncpp();
   size_type count = last - first;
 
   if (off < static_cast<size_type>(std_deque_Json_Reader_ErrorInfo_std_allocator_Json_Reader_ErrorInfo_end() - last)) {
-    std::_Move_backward(std_deque_begin_jsoncpp_3(), first, last);
+    std::_Move_backward(std_deque_begin_Reader_jsoncpp(), first, last);
     for (; 0 < count; --count)
       pop_front();
   } else {
@@ -423,6 +423,6 @@ ErrorInfoDeque::iterator ErrorInfoDeque::std_deque_erase_jsoncpp_2(const_iterato
       pop_back();
   }
 
-  return std_deque_begin_jsoncpp_3() + off;
+  return std_deque_begin_Reader_jsoncpp() + off;
 }
-}   // namespace ns_std_deque_erase_jsoncpp_2
+}   // namespace ns_std_deque_erase_Reader

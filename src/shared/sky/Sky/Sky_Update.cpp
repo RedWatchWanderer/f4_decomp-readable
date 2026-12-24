@@ -97,7 +97,7 @@ class Main
 public:
     BSMultiBoundRoom* GetCameraRootMultiBound();
 };
-extern Main* appMain_2;
+extern Main* appMain;
 
 class Calendar
 {
@@ -105,7 +105,7 @@ public:
     float GetHour() const;
     unsigned int GetDaysPassed() const;
 };
-extern Calendar* BSTSingletonSDMBase_pinstanceS_34;
+extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
 
 struct ImageSpaceBaseData
 {
@@ -224,7 +224,7 @@ public:
     uint8_t unk000[0x360];
     unsigned int uiGlobalFlags;  // 360
 };
-extern BGSSaveLoadGame* pSaveLoadGame_2;
+extern BGSSaveLoadGame* pSaveLoadGame;
 
 class NiUpdateData
 {
@@ -318,7 +318,7 @@ extern SettingT<GameSettingCollection> fLightingTransitionDuration;
 extern SettingT<GameSettingCollection> fWeatherFlashDuration;
 extern float appTimer_fDelta;
 extern unsigned __int64 appTimer_uiLastTime;
-extern float fCellAppTime_2;
+extern float fCellAppTime;
 extern bool ImageSpaceEffectHDR_bClearAdaptedLight;
 extern NiColor BSShaderManager_kBackgroundColor;
 extern ImageSpaceBaseData TESWeather_kImageSpaceBaseData;
@@ -410,8 +410,8 @@ public:
 class MemoryContextScope
 {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPreviousContext(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPreviousContext; }
+    MemoryContextScope(uint32_t auiContext) : uiPreviousContext(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPreviousContext; }
 
     uint32_t uiPreviousContext;
 };
@@ -423,10 +423,10 @@ void Sky::Update(float afSecondsPassed)
     if (!pPlayer->pParentCell)
         return;
     {
-        fCurrentGameHour = BSTSingletonSDMBase_pinstanceS_34->GetHour();
+        fCurrentGameHour = BSTSingletonSDMBase_pinstanceS_Calendar->GetHour();
         RefHandle hroom;
         hroom.iBits = BSUntypedPointerHandle_21_5_hNull.iBits;
-        BSMultiBoundRoom* pRoom = appMain_2->GetCameraRootMultiBound();
+        BSMultiBoundRoom* pRoom = appMain->GetCameraRootMultiBound();
         if (pRoom && pPlayer->GetParentCell() && pPlayer->GetParentCell()->GetRefMultiboundMap())
             pPlayer->GetParentCell()->GetRefMultiboundMap()->GetAt(reinterpret_cast<BSMultiBoundNode*>(pRoom), hroom);
 
@@ -542,7 +542,7 @@ void Sky::Update(float afSecondsPassed)
             }
         }
 
-        if (eMode == SM_INTERIOR && !pSaveLoadGame_2->GetGlobalFlag(1))
+        if (eMode == SM_INTERIOR && !pSaveLoadGame->GetGlobalFlag(1))
         {
             UpdateInterior(afSecondsPassed);
         }
@@ -565,21 +565,21 @@ void Sky::Update(float afSecondsPassed)
                 pSun->Update(this, afSecondsPassed);
             if (spAuroraRoot)
             {
-                NiUpdateData kupdata(fCellAppTime_2, 1);
+                NiUpdateData kupdata(fCellAppTime, 1);
                 spAuroraRoot->Update(kupdata);
             }
             UpdateEffects();
             // Q14: both conditions read into flags and combined without short-circuit
-            const bool bNewDay = (uiFlags & 0x20) && uiLastMoonPhaseUpdate < BSTSingletonSDMBase_pinstanceS_34->GetDaysPassed();
-            const bool bLoading = pSaveLoadGame_2->GetGlobalFlag(1);
+            const bool bNewDay = (uiFlags & 0x20) && uiLastMoonPhaseUpdate < BSTSingletonSDMBase_pinstanceS_Calendar->GetDaysPassed();
+            const bool bLoading = pSaveLoadGame->GetGlobalFlag(1);
             if (bNewDay | bLoading)
             {
                 bool bPhaseChanged = Moon::UpdatePhase(this);
                 if (pMasser && bPhaseChanged && !pMasser->iUpdateMoonTexture)
-                    pMasser->iUpdateMoonTexture = pSaveLoadGame_2->GetGlobalFlag(1) ? 2 : 1;
+                    pMasser->iUpdateMoonTexture = pSaveLoadGame->GetGlobalFlag(1) ? 2 : 1;
                 if (pSecunda && bPhaseChanged && !pSecunda->iUpdateMoonTexture)
-                    pSecunda->iUpdateMoonTexture = pSaveLoadGame_2->GetGlobalFlag(1) ? 2 : 1;
-                uiLastMoonPhaseUpdate = BSTSingletonSDMBase_pinstanceS_34->GetDaysPassed();
+                    pSecunda->iUpdateMoonTexture = pSaveLoadGame->GetGlobalFlag(1) ? 2 : 1;
+                uiLastMoonPhaseUpdate = BSTSingletonSDMBase_pinstanceS_Calendar->GetDaysPassed();
             }
             if (pMasser)
                 pMasser->Update(this, afSecondsPassed);

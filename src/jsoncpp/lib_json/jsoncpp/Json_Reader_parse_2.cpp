@@ -1914,7 +1914,7 @@ static inline void fixNumericLocale(char* begin, char* end) {
 
 #endif // LIB_JSONCPP_JSON_TOOL_H_INCLUDED
 
-extern int stackDepth_g_jsoncpp; // stackDepth_g
+extern int stackDepth_g; // stackDepth_g
 
 #define JSON_ASSERT_UNREACHABLE assert(false)
 
@@ -1959,7 +1959,7 @@ bool Reader::parse(const char* beginDoc,
     nodes_.pop();
   nodes_.push(&root);
 
-  stackDepth_g_jsoncpp = 0;  // stackDepth_g. Yes, this is bad coding, but options are limited.
+  stackDepth_g = 0;  // stackDepth_g. Yes, this is bad coding, but options are limited.
   bool successful = readValue();
   Token token;
   skipCommentTokens(token);

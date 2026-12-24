@@ -156,7 +156,7 @@ void NiQuaternion_FromEulerAnglesXYZ(Quat* out, float a, float b, float c);
 Quat* NiQuaternion_operator_mul_assign(Quat* lhs, Quat* rhs);
 
 // src: RTTI (TweenMenuCameraState, virtual slot 12)
-class TweenMenuCameraState_141255f40 {
+class LocalTweenMenuCameraState {
 public:
     virtual void v0();
     virtual void v1();
@@ -179,7 +179,7 @@ public:
     float pitch;
 };
 
-void TweenMenuCameraState_141255f40::TweenMenuCameraState_GetRotation(Quat* out)
+void LocalTweenMenuCameraState::TweenMenuCameraState_GetRotation(Quat* out)
 {
     Quat offset;
     NiQuaternion_FromEulerAnglesXYZ(&offset, yaw, 0.0f, pitch);

@@ -378,7 +378,7 @@ void PipboyWorkshopData::DoClearSink()
 }   // namespace ns_PipboyWorkshopData_DoClearSink
 
 // @f4 0x140c48c50
-namespace ns_PipboyWorkshopData_ProcessEvent_PipboyWorkshopData_2 {
+namespace ns_PipboyWorkshopData_ProcessEvent_Workshop {
 // src: PC_PDB_2019 0x140c48c50
 
 namespace BSCRC32 {
@@ -598,10 +598,10 @@ BSEventNotifyControl PipboyWorkshopData::ProcessEvent(const Workshop::WorkshopMo
     }
     return kContinue;
 }
-}   // namespace ns_PipboyWorkshopData_ProcessEvent_PipboyWorkshopData_2
+}   // namespace ns_PipboyWorkshopData_ProcessEvent_Workshop
 
 // @f4 0x140c492b0
-namespace ns_PipboyWorkshopData_PopulateEntry_PipboyWorkshopData {
+namespace ns_PipboyWorkshopData_PopulateEntry_BGSDefaultObject {
 // src: PC_PDB_2019 0x140c492b0
 class TESObjectREFR;
 class PipboyArray;
@@ -643,10 +643,10 @@ void PipboyWorkshopData::PopulateEntry(const TESObjectREFR& arWorkshop, const BG
         PopulateEntry(arWorkshop, name, apFunc(arWorkshop), 0, arData);
     }
 }
-}   // namespace ns_PipboyWorkshopData_PopulateEntry_PipboyWorkshopData
+}   // namespace ns_PipboyWorkshopData_PopulateEntry_BGSDefaultObject
 
 // @f4 0x140c49320
-namespace ns_PipboyWorkshopData_PopulateEntry_TESObjectREFR_ActorValueInfo_u_int_TESObjectREFR_PipboyArray {
+namespace ns_PipboyWorkshopData_PopulateEntry_ActorValueInfo {
 struct NameSource;
 struct NameTarget;
 
@@ -663,19 +663,19 @@ struct NameString {
     const char* data;
 };
 
-void PipboyWorkshopData_PopulateEntry_TESObjectREFR_BSFixedStringCS_u_int_int_PipboyArray(NameTarget* target, const NameString& name, uint32_t value, void* unused, void* extra);
+void PipboyWorkshopData_PopulateEntry_BSFixedStringCS(NameTarget* target, const NameString& name, uint32_t value, void* unused, void* extra);
 
 typedef uint32_t (*ValueGetter)(NameTarget* target);
 
 // Applies the source's name with the getter's value to target.
-void PipboyWorkshopData_PopulateEntry_TESObjectREFR_ActorValueInfo_u_int_TESObjectREFR_PipboyArray(void* unused, NameTarget* target, NameSource* source, ValueGetter* getter, void* extra) {
+void PipboyWorkshopData_PopulateEntry_ActorValueInfo(void* unused, NameTarget* target, NameSource* source, ValueGetter* getter, void* extra) {
     NameString name(ActorValueInfo_GetActorValueName(source));
-    PipboyWorkshopData_PopulateEntry_TESObjectREFR_BSFixedStringCS_u_int_int_PipboyArray(target, name, (*getter)(target), 0, extra);
+    PipboyWorkshopData_PopulateEntry_BSFixedStringCS(target, name, (*getter)(target), 0, extra);
 }
-}   // namespace ns_PipboyWorkshopData_PopulateEntry_TESObjectREFR_ActorValueInfo_u_int_TESObjectREFR_PipboyArray
+}   // namespace ns_PipboyWorkshopData_PopulateEntry_ActorValueInfo
 
 // @f4 0x140c49390
-namespace ns_PipboyWorkshopData_PopulateEntry_TESObjectREFR_BSFixedStringCS_u_int_int_PipboyArray {
+namespace ns_PipboyWorkshopData_PopulateEntry_BSFixedStringCS {
 class BSFixedString;
 class BSFixedStringCS {
     const char* data;
@@ -778,7 +778,7 @@ void PipboyWorkshopData::PopulateEntry(const TESObjectREFR& workshop, const BSFi
     entry.CreateMember(PipboyWorkshopData_RatingKeySC, rating);
     entry.CreateMember(PipboyWorkshopData_RaiderKeySC, workshop.keywords.HasKeyword(MapMarkerRaider_DO_pForm, nullptr) != 0);
 }
-}   // namespace ns_PipboyWorkshopData_PopulateEntry_TESObjectREFR_BSFixedStringCS_u_int_int_PipboyArray
+}   // namespace ns_PipboyWorkshopData_PopulateEntry_BSFixedStringCS
 
 // @f4 0x140c49550
 namespace ns_PipboyWorkshopData_SetRatingAndGetFunctions {

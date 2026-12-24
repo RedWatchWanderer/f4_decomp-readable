@@ -7,7 +7,7 @@
 #include <string.h>
 
 // @f4 0x14268bd40
-namespace ns_bnet_VCCS_Catalog_LocalizationData_ctor_void {
+namespace ns_bnet_VCCS_Catalog_LocalizationData_ctor {
 struct TargetStruct
 {
     uint64_t unk00;
@@ -16,7 +16,7 @@ struct TargetStruct
     uint64_t unk18;
 };
 
-extern "C" TargetStruct* bnet_VCCS_Catalog_LocalizationData_ctor_void(TargetStruct* self)
+extern "C" TargetStruct* bnet_VCCS_Catalog_LocalizationData_ctor(TargetStruct* self)
 {
     self->unk00 = 0;
     self->unk08 = 0;
@@ -25,7 +25,7 @@ extern "C" TargetStruct* bnet_VCCS_Catalog_LocalizationData_ctor_void(TargetStru
 
     return self;
 }
-}   // namespace ns_bnet_VCCS_Catalog_LocalizationData_ctor_void
+}   // namespace ns_bnet_VCCS_Catalog_LocalizationData_ctor
 
 // @f4 0x14268c260
 namespace ns_bnet_VCCS_Catalog_LocalizationData_FieldData_scalar_deleting_dtor {
@@ -75,9 +75,9 @@ Object* Object::bnet_VCCS_Catalog_LocalizationData_FieldData_scalar_deleting_dto
 }   // namespace ns_bnet_VCCS_Catalog_LocalizationData_FieldData_scalar_deleting_dtor
 
 // @f4 0x14268f5c0
-namespace ns_bnet_VCCS_Catalog_LocalizationData_ctor_bnet_VCCS_Catalog_LocalizationData {
+namespace ns_bnet_VCCS_Catalog_LocalizationData_ctor_2 {
 
-void* bnet_impl_FixedVector_operator_assign_8(void* arg1, void* arg2);
+void* bnet_impl_FixedVector_operator_assign_Catalog(void* arg1, void* arg2);
 
 struct Storage {
 	Storage() { first = 0; last = 0; end = 0; }
@@ -89,7 +89,7 @@ struct Storage {
 };
 
 struct Vector : Storage {
-	__forceinline Vector(void* arg2) : size(0) { bnet_impl_FixedVector_operator_assign_8(this, arg2); }
+	__forceinline Vector(void* arg2) : size(0) { bnet_impl_FixedVector_operator_assign_Catalog(this, arg2); }
 
 	void* size;
 };
@@ -100,10 +100,10 @@ struct Object {
 	Vector vector;
 };
 
-void* bnet_VCCS_Catalog_LocalizationData_ctor_bnet_VCCS_Catalog_LocalizationData(void* arg1, void* arg2)
+void* bnet_VCCS_Catalog_LocalizationData_ctor_2(void* arg1, void* arg2)
 {
 	static_cast<Object*>(arg1)->Object::Object(arg2);
 	return arg1;
 }
 
-}   // namespace ns_bnet_VCCS_Catalog_LocalizationData_ctor_bnet_VCCS_Catalog_LocalizationData
+}   // namespace ns_bnet_VCCS_Catalog_LocalizationData_ctor_2

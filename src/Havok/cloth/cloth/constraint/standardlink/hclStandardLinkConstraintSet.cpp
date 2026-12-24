@@ -38,7 +38,7 @@ __m128 hkMath_quadReciprocalSquareRoot_hclStandardLinkConstraintSet(__m128 input
 }   // namespace ns_hkMath_quadReciprocalSquareRoot_hclStandardLinkConstraintSet
 
 // @f4 0x141f89e60
-namespace ns_hclStandardLinkConstraintSet_ctor_void {
+namespace ns_hclStandardLinkConstraintSet_ctor {
 struct hkArray { void* data; int size; int capacityAndFlags; void Init() { data = 0; size = 0; capacityAndFlags = 0x80000000; } };
 void* hclConstraintSet_ctor_hclConstraintSetType(void*, int);
 class hclStandardLinkConstraintSet {
@@ -53,7 +53,7 @@ hclStandardLinkConstraintSet* hclStandardLinkConstraintSet::hclStandardLinkConst
     links.Init();
     return this;
 }
-}   // namespace ns_hclStandardLinkConstraintSet_ctor_void
+}   // namespace ns_hclStandardLinkConstraintSet_ctor
 
 // @f4 0x141f89ea0
 namespace ns_hclStandardLinkConstraintSet_spuSupported {
@@ -79,7 +79,7 @@ namespace ns_hclStandardLinkConstraintSet_apply {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIndex);
 
 extern unsigned long hkMonitorStream_m_instance; // hkMonitorStream thread-local index
-extern const char string_92[];  // timer end marker
+extern const char str_Et[];  // timer end marker
 
 // Per-thread timer command stream.
 struct hkMonitorStream {
@@ -107,7 +107,7 @@ struct TtLinkSolver {
     int numLinks;
 };
 
-void solveStandardLinkBatch_hclStandardLinkConstraintSet(int numLinks, void* links, void* bodies, void* linkData, const __m128* step);
+void solveStandardLinkBatch_int_hkVector4f(int numLinks, void* links, void* bodies, void* linkData, const __m128* step);
 
 static inline void TimerCommand(hkMonitorStream* stream, const char* name)
 {
@@ -128,8 +128,8 @@ void TtLinkSolver_SolveLinks(TtLinkSolver* solver, TtLinkSolverInput* input, voi
         hkMonitorStream* stream = static_cast<hkMonitorStream*>(TlsGetValue(hkMonitorStream_m_instance));
         TimerCommand(stream, "TtSolve Links");
         __m128 step = _mm_set1_ps(stepSize);
-        solveStandardLinkBatch_hclStandardLinkConstraintSet(solver->numLinks, links, bodies, solver->linkData, &step);
-        TimerCommand(stream, string_92);
+        solveStandardLinkBatch_int_hkVector4f(solver->numLinks, links, bodies, solver->linkData, &step);
+        TimerCommand(stream, str_Et);
     }
 }
 }   // namespace ns_hclStandardLinkConstraintSet_apply

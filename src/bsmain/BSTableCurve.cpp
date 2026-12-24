@@ -7,7 +7,7 @@
 #include "NiRefObject.h"
 
 // @f4 0x141d094b0
-namespace ns_BSTableCurve_ctor_void {
+namespace ns_BSTableCurve_ctor {
 extern long NiRefObject_ms_uiObjects;
 
 struct NiRefObject
@@ -37,7 +37,7 @@ BSTableCurve* BSTableCurve_ctor(BSTableCurve* object)
     new (object) BSTableCurve();
     return object;
 }
-}   // namespace ns_BSTableCurve_ctor_void
+}   // namespace ns_BSTableCurve_ctor
 
 // @f4 0x141d094f0
 namespace ns_BSTableCurve_dtor {

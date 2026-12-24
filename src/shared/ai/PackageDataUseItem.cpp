@@ -30,7 +30,7 @@ class PackageLocation {
 public:
     virtual ~PackageLocation();
 };
-PackageLocation* PackageLocation_ctor_void(void* memory);
+PackageLocation* PackageLocation_ctor(void* memory);
 void PackageLocation_Copy(PackageLocation* location, PackageLocation* source, int32_t flags);
 
 class TESPackageData {
@@ -61,7 +61,7 @@ void TESUseItemPackageData::Copy(TESPackageData* source)
         }
         if (useItem->location) {
             void* memory = AllocatePackageLocation();
-            location = memory ? PackageLocation_ctor_void(memory) : 0;
+            location = memory ? PackageLocation_ctor(memory) : 0;
             PackageLocation_Copy(location, useItem->location, 0);
         }
     }
@@ -215,7 +215,7 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 unsigned __int64 BGSLoadGameBuffer_LoadDataEndian(unsigned __int64, void*, unsigned int, unsigned int);
 void MemoryManager_UpdateInitState(void*, void*);
-unsigned __int64 PackageLocation_ctor_void(unsigned __int64);
+unsigned __int64 PackageLocation_ctor(unsigned __int64);
 unsigned __int64 PackageLocation_LoadGame(unsigned __int64, unsigned __int64);
 
 void TESUseItemPackageData_LoadGame(Object* apThis, unsigned __int64 auiArg1)
@@ -236,7 +236,7 @@ void TESUseItemPackageData_LoadGame(Object* apThis, unsigned __int64 auiArg1)
 	v0 = r2;
 	if (r2)
 	{
-	unsigned __int64 r3 = PackageLocation_ctor_void(r2);
+	unsigned __int64 r3 = PackageLocation_ctor(r2);
 	v0 = r3;
 	}
 	apThis->u8 = v0;

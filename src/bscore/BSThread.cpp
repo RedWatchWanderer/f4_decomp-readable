@@ -1,13 +1,84 @@
 // Functions of bscore/BSThread in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include <string.h>
+#include <windows.h>
+#include "BSSpinLock.h"
+#include <Windows.h>
+#include <stdint.h>
+#include "MemoryManager.h"
 #include "BSTArray.h"
 #include <new>
-#include "BSSpinLock.h"
 #include <intrin.h>
+
+// @f4 0x141b1cfa0
+namespace ns_BSThread_ThreadProc {
+class BSThread;
+
+int BSThread_ThreadProc(const BSThread*)
+{
+    return 0;
+}
+}   // namespace ns_BSThread_ThreadProc
+
+// @f4 0x141b1cfb0
+namespace ns_BSThread_CallThreadProc {
+struct Operation;
+
+enum OperationPhase
+{
+    kStarting,
+    kFinished
+};
+
+struct OperationEvent
+{
+    Operation* operation;
+    OperationPhase phase;
+};
+
+struct OperationEventSource
+{
+    void BSTEventSource_BSThreadEvent_ThreadEvent_Notify(const OperationEvent& event);
+};
+
+struct OperationObserver
+{
+    void* vtable;
+    OperationEventSource events;
+};
+
+extern OperationObserver* BSTSingletonSDMBase_pinstanceS_BSThreadEvent;
+
+inline void NotifyOperation(Operation* operation, OperationPhase phase)
+{
+    OperationObserver* observer = BSTSingletonSDMBase_pinstanceS_BSThreadEvent;
+    if (observer)
+    {
+        OperationEvent event = { operation, phase };
+        observer->events.BSTEventSource_BSThreadEvent_ThreadEvent_Notify(event);
+    }
+}
+
+struct Operation
+{
+    virtual ~Operation();
+    virtual uint32_t Execute();
+
+    uint32_t BSThread_CallThreadProc();
+};
+
+uint32_t Operation::BSThread_CallThreadProc()
+{
+    NotifyOperation(this, kStarting);
+    uint32_t result = Execute();
+    NotifyOperation(this, kFinished);
+    return result;
+}
+}   // namespace ns_BSThread_CallThreadProc
 
 // @f4 0x141b1d030
 namespace ns_BSThreadEvent_InitSDM {
-extern void* BSTSingletonSDMBase_pinstanceS_334;
+extern void* BSTSingletonSDMBase_pinstanceS_BSThreadEvent;
 extern void* BSTSingletonSDMOpStaticBuffer_BSThreadEvent_Source_QBuffer_cBuffer;
 
 void* BSThreadEvent_Source_ctor(void** list);
@@ -20,8 +91,8 @@ struct BSThreadEvent {
 // Sets up the thread event's shared data the first time it is needed.  src: modding community (CommonLibF4 + Address Library)
 void BSThreadEvent::InitSDM()
 {
-    if (!BSTSingletonSDMBase_pinstanceS_334) {
-        BSTSingletonSDMBase_pinstanceS_334 = BSThreadEvent_Source_ctor(&BSTSingletonSDMOpStaticBuffer_BSThreadEvent_Source_QBuffer_cBuffer);
+    if (!BSTSingletonSDMBase_pinstanceS_BSThreadEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSThreadEvent = BSThreadEvent_Source_ctor(&BSTSingletonSDMOpStaticBuffer_BSThreadEvent_Source_QBuffer_cBuffer);
     }
 }
 }   // namespace ns_BSThreadEvent_InitSDM
@@ -34,14 +105,14 @@ struct Service
     char sub[8];                // 0x08
 };
 
-extern Service* BSTSingletonSDMBase_pinstanceS_334;
+extern Service* BSTSingletonSDMBase_pinstanceS_BSThreadEvent;
 
 void BSTEventSource_BSThreadEvent_ThreadEvent_RegisterSink(void* sub, void* arg);
 
 void BSThreadEvent_RegisterSink(void* arg)
 {
-    if (BSTSingletonSDMBase_pinstanceS_334)
-        BSTEventSource_BSThreadEvent_ThreadEvent_RegisterSink(BSTSingletonSDMBase_pinstanceS_334->sub, arg);
+    if (BSTSingletonSDMBase_pinstanceS_BSThreadEvent)
+        BSTEventSource_BSThreadEvent_ThreadEvent_RegisterSink(BSTSingletonSDMBase_pinstanceS_BSThreadEvent->sub, arg);
 }
 }   // namespace ns_BSThreadEvent_RegisterSink
 
@@ -53,14 +124,14 @@ struct Registry {
     char list[8];    // 08
 };
 
-extern Registry* BSTSingletonSDMBase_pinstanceS_334;
+extern Registry* BSTSingletonSDMBase_pinstanceS_BSThreadEvent;
 
 void BSTEventSource_BSThreadEvent_ThreadEvent_UnregisterSink(void* list, void* item);
 
 // src: reasoned; BSTEventSource_BSThreadEvent_ThreadEvent_UnregisterSink on the global registry list with the item, when the registry exists. Name unknown.
 void BSThreadEvent_UnregisterSink(void* item)
 {
-    Registry* registry = BSTSingletonSDMBase_pinstanceS_334;
+    Registry* registry = BSTSingletonSDMBase_pinstanceS_BSThreadEvent;
     if (registry) {
         BSTEventSource_BSThreadEvent_ThreadEvent_UnregisterSink(registry->list, item);
     }
@@ -73,25 +144,25 @@ class SharedObjectForShutdown {
 public:
     virtual void Destroy(bool releaseStorage);
 };
-extern SharedObjectForShutdown* BSTSingletonSDMBase_pinstanceS_334;
+extern SharedObjectForShutdown* BSTSingletonSDMBase_pinstanceS_BSThreadEvent;
 
 // src: REASONED; Runs the virtual destructor and clears the static pointer.
 void BSThreadEvent_KillSDM() {
-    if (BSTSingletonSDMBase_pinstanceS_334) {
-        BSTSingletonSDMBase_pinstanceS_334->Destroy(false);
-        BSTSingletonSDMBase_pinstanceS_334 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSThreadEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSThreadEvent->Destroy(false);
+        BSTSingletonSDMBase_pinstanceS_BSThreadEvent = nullptr;
     }
 }
 }   // namespace ns_BSThreadEvent_KillSDM
 
 // @f4 0x141b1d100
-namespace ns_Find_BSThread {
+namespace ns_Find_BSThreadEvent_ThreadEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-int32_t Find_BSThread(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BSThreadEvent_ThreadEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -100,17 +171,17 @@ int32_t Find_BSThread(BSTPointerArray* array, void* const* key, uint32_t startIn
     }
     return index;
 }
-}   // namespace ns_Find_BSThread
+}   // namespace ns_Find_BSThreadEvent_ThreadEvent_ArrayEqualFunctor
 
 // @f4 0x141b1d150
-namespace ns_Find_BSThread_2 {
+namespace ns_Find_BSTEventSink_BSThreadEvent_ThreadEvent {
 struct PointerArray {
     void** elements;
     uint32_t capacity;
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSThread_2(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_BSThreadEvent_ThreadEvent(PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -120,10 +191,10 @@ int32_t Find_BSThread_2(PointerArray* array, void* const& item)
     }
     return index;
 }
-}   // namespace ns_Find_BSThread_2
+}   // namespace ns_Find_BSTEventSink_BSThreadEvent_ThreadEvent
 
 // @f4 0x141b1d1a0
-namespace ns_IsInArray_BSThread {
+namespace ns_IsInArray_BSThreadEvent_ThreadEvent_ArrayEqualFunctor {
 struct BSTEventSinkBSThreadEvent_ThreadEvent;  // BSTEventSink<BSThreadEvent::ThreadEvent>
 
 // BSTArray<BSTEventSink<BSThreadEvent::ThreadEvent>*, BSTArrayHeapAllocator>
@@ -147,10 +218,10 @@ bool IsInArray(BSTEventSinkBSThreadEvent_ThreadEventPtrArray& array, BSTEventSin
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_BSThread
+}   // namespace ns_IsInArray_BSThreadEvent_ThreadEvent_ArrayEqualFunctor
 
 // @f4 0x141b1d200
-namespace ns_IsInArray_BSThread_2 {
+namespace ns_IsInArray_BSTEventSink_BSThreadEvent_ThreadEvent {
 struct BSTEventSinkBSThreadEvent_ThreadEvent;  // BSTEventSink<BSThreadEvent::ThreadEvent>
 
 // BSTArray<BSTEventSink<BSThreadEvent::ThreadEvent>*, BSTArrayHeapAllocator>
@@ -169,23 +240,23 @@ bool IsInArray(BSTEventSinkBSThreadEvent_ThreadEventPtrArray& array, BSTEventSin
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_BSThread_2
+}   // namespace ns_IsInArray_BSTEventSink_BSThreadEvent_ThreadEvent
 
 // @f4 0x141b1d260
-namespace ns_BSTArray_ctor_BSThread {
+namespace ns_BSTArray_ctor_BSThreadEvent {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
 }
 
-// BSTArray_ctor_BSThread: construct the array allocator and base, then return it.
-void* BSTArray_ctor_BSThread(void* array)
+// BSTArray_ctor_BSThreadEvent: construct the array allocator and base, then return it.
+void* BSTArray_ctor_BSThreadEvent(void* array)
 {
     BSTArrayHeapAllocator_ctor(array);
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_ctor_BSThread
+}   // namespace ns_BSTArray_ctor_BSThreadEvent
 
 // @f4 0x141b1d2a0
 namespace ns_BSTEventSource_BSThreadEvent_ThreadEvent_ctor {
@@ -235,7 +306,7 @@ namespace ns_BSThreadEvent_Source_ctor {
 extern "C" void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern "C" void BSTArrayBase_ctor(BSTArrayBase* base);
 
-extern void* BSTSingletonSDMBase_pinstanceS_334;
+extern void* BSTSingletonSDMBase_pinstanceS_BSThreadEvent;
 extern const void* const BSThreadEvent_Source_vftable[];
 
 namespace BSThreadEvent {
@@ -269,7 +340,7 @@ struct Source {
 Source::Source() : notifying(false)
 {
     void* storage = reinterpret_cast<uint8_t*>(this) + 0x60;
-    BSTSingletonSDMBase_pinstanceS_334 = storage ? reinterpret_cast<uint8_t*>(storage) - 0x60 : nullptr;
+    BSTSingletonSDMBase_pinstanceS_BSThreadEvent = storage ? reinterpret_cast<uint8_t*>(storage) - 0x60 : nullptr;
     vftable = BSThreadEvent_Source_vftable;
 }
 
@@ -278,7 +349,7 @@ Source::Source() : notifying(false)
 }   // namespace ns_BSThreadEvent_Source_ctor
 
 // @f4 0x141b1d430
-namespace ns_BSTArray_dtor_BSThread {
+namespace ns_BSTArray_dtor_BSThreadEvent {
 struct BSTEventSinkBSThreadEvent_ThreadEvent;  // BSTEventSink<BSThreadEvent::ThreadEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -287,11 +358,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSTEventSink<BSThreadEvent::ThreadEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkBSThreadEvent_ThreadEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_BSThread();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_BSThreadEvent();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkBSThreadEvent_ThreadEventPtrArray::BSTArray_dtor_BSThread()
+void BSTEventSinkBSThreadEvent_ThreadEventPtrArray::BSTArray_dtor_BSThreadEvent()
 {
     if (data) {
         Deallocate();
@@ -300,7 +371,7 @@ void BSTEventSinkBSThreadEvent_ThreadEventPtrArray::BSTArray_dtor_BSThread()
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_BSThread
+}   // namespace ns_BSTArray_dtor_BSThreadEvent
 
 // @f4 0x141b1d490
 namespace ns_BSTEventSource_BSThreadEvent_ThreadEvent_dtor {
@@ -366,7 +437,7 @@ struct Object
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSThreadEvent_Source_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
-extern void* BSTSingletonSDMBase_pinstanceS_334;
+extern void* BSTSingletonSDMBase_pinstanceS_BSThreadEvent;
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTEventSource_BSThreadEvent_ThreadEvent_dtor(void*, int);
@@ -374,7 +445,7 @@ void* BSTEventSource_BSThreadEvent_ThreadEvent_dtor(void*, int);
 void* BSThreadEvent_Source_scalar_deleting_dtor(Object* apArg1, int apArg2)
 {
     apArg1->m0 = BSThreadEvent_Source_vftable;
-    BSTSingletonSDMBase_pinstanceS_334 = 0;
+    BSTSingletonSDMBase_pinstanceS_BSThreadEvent = 0;
     BSTEventSource_BSThreadEvent_ThreadEvent_dtor(&apArg1->m8, apArg2);
     if ((apArg2 & 1) != 0)
     {
@@ -389,18 +460,18 @@ void* BSThreadEvent_Source_scalar_deleting_dtor(Object* apArg1, int apArg2)
 }   // namespace ns_BSThreadEvent_Source_scalar_deleting_dtor
 
 // @f4 0x141b1d640
-namespace ns_BSTArray_Add_BSTEventSink_BSThreadEvent_ThreadEvent {
+namespace ns_BSTArray_Add_BSThreadEvent {
 // The same machine code as BSTArray<BSTEventSink<AnimationDataCleanupEvent>*,BSTArrayHeapAllocator>::Add(BSTEventSink<AnimationDataCleanupEvent>*&) (0x14002e2d0); the declarations below are named after that copy's types.
 
 struct BSTEventSinkAnimationDataCleanupEvent;  // BSTEventSink<AnimationDataCleanupEvent>
 
 // BSTArray<BSTEventSink<AnimationDataCleanupEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkAnimationDataCleanupEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_Add_BSTEventSink_BSThreadEvent_ThreadEvent(BSTEventSinkAnimationDataCleanupEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
+    uint32_t BSTArray_Add_BSThreadEvent(BSTEventSinkAnimationDataCleanupEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_Add_BSTEventSink_BSThreadEvent_ThreadEvent(BSTEventSinkAnimationDataCleanupEvent* const& item)
+uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_Add_BSThreadEvent(BSTEventSinkAnimationDataCleanupEvent* const& item)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
@@ -409,10 +480,10 @@ uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_Add_BSTEventSin
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSTEventSink_BSThreadEvent_ThreadEvent
+}   // namespace ns_BSTArray_Add_BSThreadEvent
 
 // @f4 0x141b1d6a0
-namespace ns_BSTArray_AddUninitialized_BSThread {
+namespace ns_BSTArray_AddUninitialized_BSThreadEvent {
 struct BSTEventSinkBSThreadEvent_ThreadEvent;  // BSTEventSink<BSThreadEvent::ThreadEvent>
 
 // BSTArray<BSTEventSink<BSThreadEvent::ThreadEvent>*, BSTArrayHeapAllocator>
@@ -427,10 +498,10 @@ uint32_t BSTEventSinkBSThreadEvent_ThreadEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBSThreadEvent_ThreadEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_BSThread
+}   // namespace ns_BSTArray_AddUninitialized_BSThreadEvent
 
 // @f4 0x141b1d6e0
-namespace ns_BSTArray_Clear_BSThread {
+namespace ns_BSTArray_Clear_BSThreadEvent {
 struct BSTEventSinkBSThreadEvent_ThreadEvent;  // BSTEventSink<BSThreadEvent::ThreadEvent>
 
 // BSTArray<BSTEventSink<BSThreadEvent::ThreadEvent>*, BSTArrayHeapAllocator>
@@ -448,47 +519,47 @@ void BSTEventSinkBSThreadEvent_ThreadEventPtrArray::Clear(bool freeMemory)
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_BSThread
+}   // namespace ns_BSTArray_Clear_BSThreadEvent
 
 // @f4 0x141b1d740
-namespace ns_BSTSingletonSDM_InitSDM_BSThread {
+namespace ns_BSTSingletonSDM_InitSDM_BSThreadEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_BSThreadEvent_Source_QBuffer_cBuffer[];
-extern void* BSTSingletonSDMBase_pinstanceS_334;
+extern void* BSTSingletonSDMBase_pinstanceS_BSThreadEvent;
 void* BSThreadEvent_Source_ctor(void*);
 
-void BSTSingletonSDM_InitSDM_BSThread()
+void BSTSingletonSDM_InitSDM_BSThreadEvent()
 {
-    if (BSTSingletonSDMBase_pinstanceS_334 == 0)
+    if (BSTSingletonSDMBase_pinstanceS_BSThreadEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_334 = BSThreadEvent_Source_ctor(BSTSingletonSDMOpStaticBuffer_BSThreadEvent_Source_QBuffer_cBuffer);
+        BSTSingletonSDMBase_pinstanceS_BSThreadEvent = BSThreadEvent_Source_ctor(BSTSingletonSDMOpStaticBuffer_BSThreadEvent_Source_QBuffer_cBuffer);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_BSThread
+}   // namespace ns_BSTSingletonSDM_InitSDM_BSThreadEvent
 
 // @f4 0x141b1d770
-namespace ns_BSTSingletonSDMBase_InitSDM_BSThread {
+namespace ns_BSTSingletonSDMBase_InitSDM_BSThreadEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_BSThreadEvent_Source_QBuffer_cBuffer[];
-extern void* BSTSingletonSDMBase_pinstanceS_334;
+extern void* BSTSingletonSDMBase_pinstanceS_BSThreadEvent;
 void* BSThreadEvent_Source_ctor(void*);
 
-void BSTSingletonSDMBase_InitSDM_BSThread()
+void BSTSingletonSDMBase_InitSDM_BSThreadEvent()
 {
-    if (BSTSingletonSDMBase_pinstanceS_334 == 0)
+    if (BSTSingletonSDMBase_pinstanceS_BSThreadEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_334 = BSThreadEvent_Source_ctor(BSTSingletonSDMOpStaticBuffer_BSThreadEvent_Source_QBuffer_cBuffer);
+        BSTSingletonSDMBase_pinstanceS_BSThreadEvent = BSThreadEvent_Source_ctor(BSTSingletonSDMOpStaticBuffer_BSThreadEvent_Source_QBuffer_cBuffer);
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_BSThread
+}   // namespace ns_BSTSingletonSDMBase_InitSDM_BSThreadEvent
 
 // @f4 0x141b1d7a0
-namespace ns_BSTSingletonSDM_KillSDM_BSThread {
+namespace ns_BSTSingletonSDM_KillSDM_BSThreadEvent {
 // BSThreadEvent::`anonymous_namespace'::Source: the singleton object (destroyed through its virtual destructor).
 class BSThreadEvent_Anonymous_namespace_Source {
 public:
     virtual ~BSThreadEvent_Anonymous_namespace_Source();
 };
 
-extern BSThreadEvent_Anonymous_namespace_Source* BSTSingletonSDMBase_pinstanceS_334_global;  // the singleton, constructed in a static buffer
+extern BSThreadEvent_Anonymous_namespace_Source* BSTSingletonSDMBase_pinstanceS_BSThreadEvent_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<BSThreadEvent::`anonymous_namespace'::Source,BSTSingletonSDMOpStaticBuffer>
 struct BSThreadEvent_Anonymous_namespace_SourceSDM {
@@ -499,22 +570,22 @@ struct BSThreadEvent_Anonymous_namespace_SourceSDM {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSThreadEvent_Anonymous_namespace_SourceSDM::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_334_global) {
-        BSTSingletonSDMBase_pinstanceS_334_global->~BSThreadEvent_Anonymous_namespace_Source();
-        BSTSingletonSDMBase_pinstanceS_334_global = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSThreadEvent_global) {
+        BSTSingletonSDMBase_pinstanceS_BSThreadEvent_global->~BSThreadEvent_Anonymous_namespace_Source();
+        BSTSingletonSDMBase_pinstanceS_BSThreadEvent_global = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDM_KillSDM_BSThread
+}   // namespace ns_BSTSingletonSDM_KillSDM_BSThreadEvent
 
 // @f4 0x141b1d7d0
-namespace ns_BSTSingletonSDMBase_KillSDM_BSThread {
+namespace ns_BSTSingletonSDMBase_KillSDM_BSThreadEvent {
 // BSThreadEvent::`anonymous_namespace'::Source: the singleton object (destroyed through its virtual destructor).
 class BSThreadEvent_Anonymous_namespace_Source {
 public:
     virtual ~BSThreadEvent_Anonymous_namespace_Source();
 };
 
-extern BSThreadEvent_Anonymous_namespace_Source* BSTSingletonSDMBase_pinstanceS_334_global;  // the singleton, constructed in a static buffer
+extern BSThreadEvent_Anonymous_namespace_Source* BSTSingletonSDMBase_pinstanceS_BSThreadEvent_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSThreadEvent::`anonymous_namespace'::Source,BSTSingletonSDMOpStaticBuffer<BSThreadEvent::`anonymous_namespace'::Source>>>
 struct BSThreadEvent_Anonymous_namespace_SourceSDMBase {
@@ -525,15 +596,15 @@ struct BSThreadEvent_Anonymous_namespace_SourceSDMBase {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSThreadEvent_Anonymous_namespace_SourceSDMBase::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_334_global) {
-        BSTSingletonSDMBase_pinstanceS_334_global->~BSThreadEvent_Anonymous_namespace_Source();
-        BSTSingletonSDMBase_pinstanceS_334_global = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSThreadEvent_global) {
+        BSTSingletonSDMBase_pinstanceS_BSThreadEvent_global->~BSThreadEvent_Anonymous_namespace_Source();
+        BSTSingletonSDMBase_pinstanceS_BSThreadEvent_global = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_BSThread
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_BSThreadEvent
 
 // @f4 0x141b1d800
-namespace ns_BSTArray_MoveItems_BSThread {
+namespace ns_BSTArray_MoveItems_BSThreadEvent {
 struct BSTEventSinkBSThreadEvent_ThreadEvent;  // BSTEventSink<BSThreadEvent::ThreadEvent>
 
 // BSTArray<BSTEventSink<BSThreadEvent::ThreadEvent>*, BSTArrayHeapAllocator>
@@ -546,7 +617,7 @@ void BSTEventSinkBSThreadEvent_ThreadEventPtrArray::MoveItems(uint32_t destIndex
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBSThreadEvent_ThreadEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_BSThread
+}   // namespace ns_BSTArray_MoveItems_BSThreadEvent
 
 // @f4 0x141b1d830
 namespace ns_BSTEventSource_BSThreadEvent_ThreadEvent_Notify {
@@ -778,8 +849,8 @@ void BSTEventSource_BSThreadEvent_ThreadEvent_RegisterSink(RegistrationLists* li
 }   // namespace ns_BSTEventSource_BSThreadEvent_ThreadEvent_RegisterSink
 
 // @f4 0x141b1dd30
-namespace ns_BSTArray_RemoveFast_BSThread {
-void BSTArray_RemoveFast_BSThread(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_BSThreadEvent {
+void BSTArray_RemoveFast_BSThreadEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -792,7 +863,7 @@ void BSTArray_RemoveFast_BSThread(void* storage, uint32_t first, uint32_t count)
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_BSThread
+}   // namespace ns_BSTArray_RemoveFast_BSThreadEvent
 
 // @f4 0x141b1dd90
 namespace ns_BSTEventSource_BSThreadEvent_ThreadEvent_UnregisterSink {
@@ -831,7 +902,7 @@ struct EventSinkLists
     uint8_t notifying;
 };
 
-void BSTArray_RemoveFast_BSThread(SinkArray* list, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_BSThreadEvent(SinkArray* list, uint32_t index, uint32_t count);
 
 // Removes a sink (or queues the removal while an event is being sent) and drops it from the pending additions.
 void BSTEventSource_BSThreadEvent_ThreadEvent_UnregisterSink(EventSinkLists* source, void* sink)
@@ -859,7 +930,7 @@ void BSTEventSource_BSThreadEvent_ThreadEvent_UnregisterSink(EventSinkLists* sou
         SinkArray* list = &source->sinks;
         uint32_t found = list->Find(sink);
         if (found != 0xFFFFFFFF)
-            BSTArray_RemoveFast_BSThread(list, found, 1);
+            BSTArray_RemoveFast_BSThreadEvent(list, found, 1);
     }
     uint32_t index = source->pendingRegisters.Find(sink);
     if (index != 0xFFFFFFFF)

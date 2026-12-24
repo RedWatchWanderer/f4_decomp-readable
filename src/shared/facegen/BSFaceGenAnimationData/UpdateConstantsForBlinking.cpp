@@ -3,15 +3,15 @@
 
 class GameSettingCollection;
 
-extern SettingT<GameSettingCollection> fBlinkDownTime_2;   // fBlinkDownTime
-extern SettingT<GameSettingCollection> fBlinkUpTime_2;   // fBlinkUpTime
-extern SettingT<GameSettingCollection> fBlinkDelayMin_2;   // fBlinkDelayMin
-extern SettingT<GameSettingCollection> fBlinkDelayMax_2;   // fBlinkDelayMax
+extern SettingT<GameSettingCollection> fBlinkDownTime;   // fBlinkDownTime
+extern SettingT<GameSettingCollection> fBlinkUpTime;   // fBlinkUpTime
+extern SettingT<GameSettingCollection> fBlinkDelayMin;   // fBlinkDelayMin
+extern SettingT<GameSettingCollection> fBlinkDelayMax;   // fBlinkDelayMax
 extern bool bConstantsAllowForBlinking;   // blinking is possible with the present settings
 
 // src: reasoned name (the handler BSFaceGenAnimationData::InitSDM installs for fBlinkDelayMin and fBlinkDelayMax)
 void OnBlinkDelayChanged(const Setting& setting)
 {
-    bConstantsAllowForBlinking = fBlinkDownTime_2.Float() > 0.0f && fBlinkUpTime_2.Float() > 0.0f &&
-        fBlinkDelayMin_2.Float() > 0.0f && fBlinkDelayMax_2.Float() >= fBlinkDelayMin_2.Float();
+    bConstantsAllowForBlinking = fBlinkDownTime.Float() > 0.0f && fBlinkUpTime.Float() > 0.0f &&
+        fBlinkDelayMin.Float() > 0.0f && fBlinkDelayMax.Float() >= fBlinkDelayMin.Float();
 }

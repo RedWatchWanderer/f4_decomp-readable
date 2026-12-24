@@ -79,8 +79,8 @@ private:
     T* m_pObject;
 };
 
-extern const unsigned char BSTScatterTableKernel_deadbeef_38[];
-extern const unsigned char BSTScatterTableKernel_deadbeef_39[];
+extern const unsigned char BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256[];
+extern const unsigned char BSTScatterTableKernel_deadbeef_NiObject_bool_256[];
 extern unsigned int NiObjectNET_ms_eCopyType;
 extern unsigned char NiObjectNET_ms_cAppendCharacter;
 
@@ -137,8 +137,8 @@ class NiCloningProcess
 {
 public:
     NiCloningProcess()
-        : pkCloneMap(BSTScatterTableKernel_deadbeef_38)
-        , pkProcessMap(BSTScatterTableKernel_deadbeef_39)
+        : pkCloneMap(BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256)
+        , pkProcessMap(BSTScatterTableKernel_deadbeef_NiObject_bool_256)
         , eCopyType(NiObjectNET_ms_eCopyType)
         , cAppendChar(NiObjectNET_ms_cAppendCharacter)
     {}

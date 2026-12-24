@@ -113,7 +113,7 @@ Platform PlatformStringToEnum(const char* text);
 } // namespace bnet
 
 // FixedVector::CopyStaticToDynamic (src: PDB 1.10.155): the shared map names this holder at this address.
-class _1426cc090_Holder : public std::vector<bnet::Platform, bnet::_impl::StdAllocator<bnet::Platform>>
+class Holder : public std::vector<bnet::Platform, bnet::_impl::StdAllocator<bnet::Platform>>
 {
 public:
     void ReserveAndCopy(unsigned __int64 newSize);
@@ -124,7 +124,7 @@ namespace bnet
 namespace _impl
 {
 // src: PDB 1.10.155 (class FixedVector; smallest stand-in for the platform instantiation)
-class FixedVector : public ::_1426cc090_Holder
+class FixedVector : public ::Holder
 {
 public:
     enum

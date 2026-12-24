@@ -10,7 +10,7 @@
 #include <stdexcept>
 
 // @f4 0x1425f16d0
-namespace ns_bnet_Network_NetworkLoopArrayAllocator_ctor_bnet_Network_NetworkLoopArrayAllocator {
+namespace ns_bnet_Network_NetworkLoopArrayAllocator_ctor {
 struct ResourceSlot
 {
     uint8_t storage[0xa68];
@@ -32,11 +32,11 @@ struct ResourceSet
     void* fallbackResource;
 };
 
-ResourceSlots* bnet_ConnectionInfo_ctor_bnet_ConnectionInfo(ResourceSlots* destination, const ResourceSlots* source);
+ResourceSlots* bnet_ConnectionInfo_ctor(ResourceSlots* destination, const ResourceSlots* source);
 
-ResourceSet* bnet_Network_NetworkLoopArrayAllocator_ctor_bnet_Network_NetworkLoopArrayAllocator(ResourceSet* destination, const ResourceSet* source)
+ResourceSet* bnet_Network_NetworkLoopArrayAllocator_ctor(ResourceSet* destination, const ResourceSet* source)
 {
-    bnet_ConnectionInfo_ctor_bnet_ConnectionInfo(&destination->resources, &source->resources);
+    bnet_ConnectionInfo_ctor(&destination->resources, &source->resources);
     destination->activeCount = source->activeCount;
     destination->nextSlot = source->nextSlot;
     destination->owner = source->owner;
@@ -44,10 +44,10 @@ ResourceSet* bnet_Network_NetworkLoopArrayAllocator_ctor_bnet_Network_NetworkLoo
     destination->fallbackResource = source->fallbackResource;
     return destination;
 }
-}   // namespace ns_bnet_Network_NetworkLoopArrayAllocator_ctor_bnet_Network_NetworkLoopArrayAllocator
+}   // namespace ns_bnet_Network_NetworkLoopArrayAllocator_ctor
 
 // @f4 0x1425f1740
-namespace ns_bnet_Network_NetworkLoopArrayAllocator_ctor {
+namespace ns_bnet_Network_NetworkLoopArrayAllocator_ctor_ConnectionInfo {
 struct Arg2;
 struct Object;
 struct Arg5;
@@ -81,11 +81,11 @@ struct Arg4
 	unsigned __int64 u0;
 };
 
-void bnet_ConnectionInfo_ctor_bnet_ConnectionInfo();
+void bnet_ConnectionInfo_ctor();
 
-Object* bnet_Network_NetworkLoopArrayAllocator_ctor(Object* apThis, void*, Arg2* apArg2, unsigned __int64 auiArg3, Arg4* apArg4, Arg5* apArg5)
+Object* bnet_Network_NetworkLoopArrayAllocator_ctor_ConnectionInfo(Object* apThis, void*, Arg2* apArg2, unsigned __int64 auiArg3, Arg4* apArg4, Arg5* apArg5)
 {
-	bnet_ConnectionInfo_ctor_bnet_ConnectionInfo();
+	bnet_ConnectionInfo_ctor();
 	apThis->ud028 = apArg2->u14;
 	apThis->ud02c = apArg2->u1c8;
 	apThis->ud030 = auiArg3;
@@ -93,7 +93,7 @@ Object* bnet_Network_NetworkLoopArrayAllocator_ctor(Object* apThis, void*, Arg2*
 	apThis->ud040 = apArg4->u0;
 	return apThis;
 }
-}   // namespace ns_bnet_Network_NetworkLoopArrayAllocator_ctor
+}   // namespace ns_bnet_Network_NetworkLoopArrayAllocator_ctor_ConnectionInfo
 
 // @f4 0x1425f5270
 namespace ns_bnet_Network_NetworkLoopArrayAllocator_NewArray {

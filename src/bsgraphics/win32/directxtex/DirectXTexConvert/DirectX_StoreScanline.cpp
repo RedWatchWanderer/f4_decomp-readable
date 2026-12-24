@@ -162,7 +162,7 @@ extern const XMVECTORF32 DirectX_PackedVector_XMStoreU555_Max;
 extern const XMVECTORF32 clamp_DirectXTexConvert;
 extern const XMVECTORU32 DirectX_Internal_PermuteHelper_198_0_0_0_1_Permute_selectMask;
 extern XMVECTORI32 select1101;
-extern XMVECTORF32 s_Scale_DirectXTexConvert_3;
+extern XMVECTORF32 s_Scale_DirectXTexConvert_DirectX_StoreScanline;
 extern XMVECTORF32 s_Scale_DirectXTexConvert_4;
 
 namespace DirectX
@@ -1523,7 +1523,7 @@ bool _StoreScanline(void* pDestination, size_t size, DXGI_FORMAT format, const X
             {
                 if ( sPtr >= ePtr ) break;
                 XMVECTOR v = XMVectorSwizzle<2, 1, 0, 3>( *sPtr++ );
-                v = XMVectorMultiply( v, s_Scale_DirectXTexConvert_3 );
+                v = XMVectorMultiply( v, s_Scale_DirectXTexConvert_DirectX_StoreScanline );
                 XMStoreU565( dPtr++, v );
             }
         }

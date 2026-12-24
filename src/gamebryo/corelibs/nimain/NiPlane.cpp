@@ -7,9 +7,9 @@
 #include <new>
 
 // @f4 0x141baac60
-namespace ns_NiPlane_ctor_void {
+namespace ns_NiPlane_ctor {
 // src: PC_PDB_2019 0x141baac60
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
@@ -25,22 +25,22 @@ struct Point
 
 Point* Point::init()
 {
-    x = NiPoint3_ZERO_2;
+    x = NiPoint3_ZERO;
     y = NiPoint3_ZERO_y;
     z = NiPoint3_ZERO_z;
     w = 0;
     return this;
 }
-}   // namespace ns_NiPlane_ctor_void
+}   // namespace ns_NiPlane_ctor
 
 // @f4 0x141baaca0
-namespace ns_NiPlane_ctor_NiPoint3_float {
+namespace ns_NiPlane_ctor_float {
 struct Vector3 { float x,y,z; }; struct Plane { Vector3 normal; float constant; Plane(const Vector3& n,float c); };
 Plane::Plane(const Vector3& n,float c):normal(n),constant(c) {}
-}   // namespace ns_NiPlane_ctor_NiPoint3_float
+}   // namespace ns_NiPlane_ctor_float
 
 // @f4 0x141baacc0
-namespace ns_NiPlane_ctor_NiPoint3_NiPoint3 {
+namespace ns_NiPlane_ctor_NiPoint3 {
 struct Vec4
 {
     float x;
@@ -49,7 +49,7 @@ struct Vec4
     float w;
 };
 
-Vec4* NiPlane_ctor_NiPoint3_NiPoint3(Vec4* result, const Vec4* a, const Vec4* b)
+Vec4* NiPlane_ctor_NiPoint3(Vec4* result, const Vec4* a, const Vec4* b)
 {
     result->x = a->x;
     result->y = a->y;
@@ -57,7 +57,7 @@ Vec4* NiPlane_ctor_NiPoint3_NiPoint3(Vec4* result, const Vec4* a, const Vec4* b)
     result->w = a->x * b->x + a->y * b->y + a->z * b->z;
     return result;
 }
-}   // namespace ns_NiPlane_ctor_NiPoint3_NiPoint3
+}   // namespace ns_NiPlane_ctor_NiPoint3
 
 // @f4 0x141baae50
 namespace ns_NiPlane_LoadBinary {
@@ -86,12 +86,12 @@ struct Record {
     void NiPlane_LoadBinary(File* file);
 };
 
-void NiPoint3_LoadBinary_NiStream(Record* record, File* file);
+void NiPoint3_LoadBinary(Record* record, File* file);
 
 // Reads the field from the file after the shared setup.
 void Record::NiPlane_LoadBinary(File* file)
 {
-    NiPoint3_LoadBinary_NiStream(this, file);
+    NiPoint3_LoadBinary(this, file);
     Stream* s = file->stream;
     s->position += s->Read(&value, 4);
 }
@@ -125,12 +125,12 @@ struct Record {
     void NiPlane_SaveBinary(File* file);
 };
 
-void NiPoint3_SaveBinary_NiStream(Record* record, File* file);
+void NiPoint3_SaveBinary(Record* record, File* file);
 
 // Reads the field from the file after the shared setup.
 void Record::NiPlane_SaveBinary(File* file)
 {
-    NiPoint3_SaveBinary_NiStream(this, file);
+    NiPoint3_SaveBinary(this, file);
     Stream* s = file->stream;
     s->position += s->Read(&value, 4);
 }
